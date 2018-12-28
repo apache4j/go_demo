@@ -61,9 +61,8 @@ message BuyStackInCowBoyRoomResponse {
 message SetCurrentStacksInCowBoyRoomRequest{
     required int64 uuid = 1;
     required int64 lBillID = 2;
-    required int64 lStacks = 6;
-    required int32 iSNGRank = 7;
-    optional int64 lUnloadStacks = 8;
+    required int64 lStacks = 3;
+    optional int64 lUnloadStacks = 4;
 };
 
 message SetCurrentStacksInCowBoyRoomResponse{
@@ -84,7 +83,7 @@ message LoadBillIDsByUuidResponse{
 };
 
 message GetAllPlayerUuidsByRoomIdRequest{
-    required int64 lCrbRoomId = 1;                                  // 房间号
+    required int64 lRoomId = 1;                                  // 房间号
 }
 
 message GetAllPlayerUuidsByRoomIdResponse{
