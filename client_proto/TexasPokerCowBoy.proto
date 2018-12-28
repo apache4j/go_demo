@@ -194,7 +194,20 @@ message CowBoyBetInfo{
 // 创建牛仔俱乐部局
 message CSCreateCowBoyGameRoom {
     required int64 uuid = 1;                                            // 创建人uuid
-    required string sRoomName = 2;                                      // 房间名称
+    optional string sGameRoomName = 2;                                  // 房间名称
+    optional int64 lDuration = 3;                                       // 牌局持续时间
+    optional int32 bBuyinControl = 4;                                   // 房主是否需要买入控制
+    optional int32 iMinBetRate = 5;                                     // 最小下注倍率
+    optional int32 iMaxPlayerNumber = 6;                                // 最大（买入）玩家数
+    optional ROOM_STATE eRoomState = 7;                                 // 房间状态
+    optional int64 lBetDuration = 8;                                    // 下注时间（每手开始 留给玩家下注的时间）
+    optional CREATE_ROOM_TYPE eCreateRoomType = 9;                      // 开局类型
+    optional int64 lLeagueID = 10;                                      // 联盟ID 非联盟局为0
+    optional int64 lClubID = 11;                                        // 俱乐部ID 牌局归属俱乐部
+    optional int32 iAutoStartPlayerNumber = 12;                         // 自动开始人数，当房间内已经买入的玩家说不低于此值时房间自动进入开始状态
+    optional int64 lMinBuyinChips = 13;                                 // 带入筹码下限
+    optional int64 lMaxBuyinChips = 14;                                 // 带入筹码上限
+    optional int64 lLimitRed = 15;                                      // 最小限红
 }
 
 message SCCreateCowBoyGameRoomRsp {
