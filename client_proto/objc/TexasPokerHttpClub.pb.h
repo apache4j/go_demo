@@ -1149,7 +1149,9 @@ BOOL CREDIT_MSG_TYPEIsValidValue(CREDIT_MSG_TYPE value);
   BOOL hasLCreditBalance_:1;
   BOOL hasLCreditInGame_:1;
   BOOL hasLCreditFrozen_:1;
+  BOOL hasLAgentUuid_:1;
   BOOL hasIGender_:1;
+  BOOL hasBAgent_:1;
   BOOL hasStrNick_:1;
   BOOL hasSShowId_:1;
   BOOL hasStrSmallCover_:1;
@@ -1159,7 +1161,9 @@ BOOL CREDIT_MSG_TYPEIsValidValue(CREDIT_MSG_TYPE value);
   SInt64 lCreditBalance;
   SInt64 lCreditInGame;
   SInt64 lCreditFrozen;
+  SInt64 lAgentUuid;
   SInt32 iGender;
+  SInt32 bAgent;
   NSString* strNick;
   NSString* sShowId;
   NSString* strSmallCover;
@@ -1175,6 +1179,8 @@ BOOL CREDIT_MSG_TYPEIsValidValue(CREDIT_MSG_TYPE value);
 - (BOOL) hasLCreditBalance;
 - (BOOL) hasLCreditInGame;
 - (BOOL) hasLCreditFrozen;
+- (BOOL) hasBAgent;
+- (BOOL) hasLAgentUuid;
 @property (readonly) SInt64 uuid;
 @property (readonly, strong) NSString* strNick;
 @property (readonly, strong) NSString* sShowId;
@@ -1185,6 +1191,8 @@ BOOL CREDIT_MSG_TYPEIsValidValue(CREDIT_MSG_TYPE value);
 @property (readonly) SInt64 lCreditBalance;
 @property (readonly) SInt64 lCreditInGame;
 @property (readonly) SInt64 lCreditFrozen;
+@property (readonly) SInt32 bAgent;
+@property (readonly) SInt64 lAgentUuid;
 
 + (ClubUserInfo*) defaultInstance;
 - (ClubUserInfo*) defaultInstance;
@@ -1270,6 +1278,16 @@ BOOL CREDIT_MSG_TYPEIsValidValue(CREDIT_MSG_TYPE value);
 - (SInt64) lCreditFrozen;
 - (ClubUserInfoBuilder*) setLCreditFrozen:(SInt64) value;
 - (ClubUserInfoBuilder*) clearLCreditFrozen;
+
+- (BOOL) hasBAgent;
+- (SInt32) bAgent;
+- (ClubUserInfoBuilder*) setBAgent:(SInt32) value;
+- (ClubUserInfoBuilder*) clearBAgent;
+
+- (BOOL) hasLAgentUuid;
+- (SInt64) lAgentUuid;
+- (ClubUserInfoBuilder*) setLAgentUuid:(SInt64) value;
+- (ClubUserInfoBuilder*) clearLAgentUuid;
 @end
 
 @interface ClubUserCrditInfo : PBGeneratedMessage {
@@ -1279,22 +1297,30 @@ BOOL CREDIT_MSG_TYPEIsValidValue(CREDIT_MSG_TYPE value);
   BOOL hasLCreditBalance_:1;
   BOOL hasLCreditInGame_:1;
   BOOL hasLCreditFrozen_:1;
+  BOOL hasLAgentUuid_:1;
+  BOOL hasBAgent_:1;
   SInt64 uuid;
   SInt64 lClubId;
   SInt64 lCreditBalance;
   SInt64 lCreditInGame;
   SInt64 lCreditFrozen;
+  SInt64 lAgentUuid;
+  SInt32 bAgent;
 }
 - (BOOL) hasUuid;
 - (BOOL) hasLClubId;
 - (BOOL) hasLCreditBalance;
 - (BOOL) hasLCreditInGame;
 - (BOOL) hasLCreditFrozen;
+- (BOOL) hasBAgent;
+- (BOOL) hasLAgentUuid;
 @property (readonly) SInt64 uuid;
 @property (readonly) SInt64 lClubId;
 @property (readonly) SInt64 lCreditBalance;
 @property (readonly) SInt64 lCreditInGame;
 @property (readonly) SInt64 lCreditFrozen;
+@property (readonly) SInt32 bAgent;
+@property (readonly) SInt64 lAgentUuid;
 
 + (ClubUserCrditInfo*) defaultInstance;
 - (ClubUserCrditInfo*) defaultInstance;
@@ -1355,6 +1381,16 @@ BOOL CREDIT_MSG_TYPEIsValidValue(CREDIT_MSG_TYPE value);
 - (SInt64) lCreditFrozen;
 - (ClubUserCrditInfoBuilder*) setLCreditFrozen:(SInt64) value;
 - (ClubUserCrditInfoBuilder*) clearLCreditFrozen;
+
+- (BOOL) hasBAgent;
+- (SInt32) bAgent;
+- (ClubUserCrditInfoBuilder*) setBAgent:(SInt32) value;
+- (ClubUserCrditInfoBuilder*) clearBAgent;
+
+- (BOOL) hasLAgentUuid;
+- (SInt64) lAgentUuid;
+- (ClubUserCrditInfoBuilder*) setLAgentUuid:(SInt64) value;
+- (ClubUserCrditInfoBuilder*) clearLAgentUuid;
 @end
 
 @interface ClubInfo : PBGeneratedMessage {

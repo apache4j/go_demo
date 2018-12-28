@@ -896,6 +896,7 @@ message InsuranceDispatchRequest{
 
 message InsuranceDispatchResponse{
      required int32 iErrorCode = 1;                                    //成功码 0成功
+     optional double dClubInsurceBonus= 2;                             //俱乐部保险再分配（回包时携带）
 }
 
 message UpdateCreditClubFrozenRequest{
@@ -995,8 +996,9 @@ message DrawUserCreditInfo{
     optional double dLockCredit=4;                                  //之前锁水值
     optional double dDrawCredit=5;                                  //回包时携带 抽水部分
     optional int64 lClubID= 6;          
-    optional double dClubBonus=7;                                   //俱乐部再分配（回包时携带，取消）
+    optional double dClubBonus=7;                                   //俱乐部再分配（回包时携带）
     optional double dInsurceBonusCredit= 8;                         //保险盈亏
+    optional int64 lAgentUuid= 9;                                   //代理ID
 }
 
 //抽水接口
