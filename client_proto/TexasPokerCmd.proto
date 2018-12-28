@@ -368,6 +368,7 @@ enum TEXAS_CMD{
     Cmd_CSJoinCowBoyGame = 368;                          // 手动加入牛仔游戏，玩家只有处于有足够筹码且处于加入状态中才可以下注
     Cmd_SCCowBoyGameRoomStateChange = 369;               // 牛仔游戏房间最新状态
     Cmd_SCSystemCowBoyGameRoomMsg = 370;                 // 牛仔游戏方向信息
+    Cmd_CSBetInCowBoyGameRoom = 371;                     // 牛仔下注
    
  
 
@@ -727,6 +728,7 @@ enum TEXAS_CMD{
     Cmd_SCJoinCowBoyGameRsp = 10368;                         //手动加入牛仔游戏，玩家只有处于有足够筹码且处于加入状态中才可以下注
     Cmd_CSCowBoyGameRoomStateChangeRsp = 10369;              //牛仔游戏房间最新状态
     Cmd_CSSystemCowBoyGameRoomMsgRsp = 10370;                //牛仔游戏方向信息
+    Cmd_SCBetInCowBoyGameRoomRsp = 10371;                    //牛仔下注
 
 
     //小游戏
