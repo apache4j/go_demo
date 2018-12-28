@@ -39,6 +39,8 @@ message ClubUserInfo{
     optional int64 lCreditBalance = 8;                                  //联盟币余额，带小数
     optional int64 lCreditInGame = 9;                                   //游戏中联盟币数量，带小数
     optional int64 lCreditFrozen = 10;                                  //冻结联盟币数量，带小数
+    optional int32 bAgent = 11;                                         //是否是代理,默认是0 非代理
+    optional int64 lAgentUuid = 12;                                     //上级代理UUID
 }
 
 
@@ -49,6 +51,8 @@ message ClubUserCrditInfo{
     optional int64 lCreditBalance = 3;                                  //联盟币余额，带小数
     optional int64 lCreditInGame = 4;                                   //游戏中联盟币数量，带小数
     optional int64 lCreditFrozen = 5;                                   //冻结联盟币数量，带小数
+    optional int32 bAgent = 6;                                          //是否是代理,默认是0 非代理
+    optional int64 lAgentUuid = 7;                                      //上级代理UUID
 }
 
 //俱乐部信息新版

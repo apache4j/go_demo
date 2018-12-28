@@ -124,6 +124,8 @@ BOOL CREDIT_MSG_TYPEIsValidValue(CREDIT_MSG_TYPE value) {
 @property SInt64 lCreditBalance;
 @property SInt64 lCreditInGame;
 @property SInt64 lCreditFrozen;
+@property SInt32 bAgent;
+@property SInt64 lAgentUuid;
 @end
 
 @implementation ClubUserInfo
@@ -198,6 +200,20 @@ BOOL CREDIT_MSG_TYPEIsValidValue(CREDIT_MSG_TYPE value) {
   hasLCreditFrozen_ = !!value_;
 }
 @synthesize lCreditFrozen;
+- (BOOL) hasBAgent {
+  return !!hasBAgent_;
+}
+- (void) setHasBAgent:(BOOL) value_ {
+  hasBAgent_ = !!value_;
+}
+@synthesize bAgent;
+- (BOOL) hasLAgentUuid {
+  return !!hasLAgentUuid_;
+}
+- (void) setHasLAgentUuid:(BOOL) value_ {
+  hasLAgentUuid_ = !!value_;
+}
+@synthesize lAgentUuid;
 - (id) init {
   if ((self = [super init])) {
     self.uuid = 0L;
@@ -210,6 +226,8 @@ BOOL CREDIT_MSG_TYPEIsValidValue(CREDIT_MSG_TYPE value) {
     self.lCreditBalance = 0L;
     self.lCreditInGame = 0L;
     self.lCreditFrozen = 0L;
+    self.bAgent = 0;
+    self.lAgentUuid = 0L;
   }
   return self;
 }
@@ -277,6 +295,12 @@ static ClubUserInfo* defaultClubUserInfoInstance = nil;
   if (self.hasLCreditFrozen) {
     [output writeInt64:10 value:self.lCreditFrozen];
   }
+  if (self.hasBAgent) {
+    [output writeInt32:11 value:self.bAgent];
+  }
+  if (self.hasLAgentUuid) {
+    [output writeInt64:12 value:self.lAgentUuid];
+  }
   [self.unknownFields writeToCodedOutputStream:output];
 }
 - (SInt32) serializedSize {
@@ -315,6 +339,12 @@ static ClubUserInfo* defaultClubUserInfoInstance = nil;
   }
   if (self.hasLCreditFrozen) {
     size_ += computeInt64Size(10, self.lCreditFrozen);
+  }
+  if (self.hasBAgent) {
+    size_ += computeInt32Size(11, self.bAgent);
+  }
+  if (self.hasLAgentUuid) {
+    size_ += computeInt64Size(12, self.lAgentUuid);
   }
   size_ += self.unknownFields.serializedSize;
   memoizedSerializedSize = size_;
@@ -381,6 +411,12 @@ static ClubUserInfo* defaultClubUserInfoInstance = nil;
   if (self.hasLCreditFrozen) {
     [output appendFormat:@"%@%@: %@\n", indent, @"lCreditFrozen", [NSNumber numberWithLongLong:self.lCreditFrozen]];
   }
+  if (self.hasBAgent) {
+    [output appendFormat:@"%@%@: %@\n", indent, @"bAgent", [NSNumber numberWithInteger:self.bAgent]];
+  }
+  if (self.hasLAgentUuid) {
+    [output appendFormat:@"%@%@: %@\n", indent, @"lAgentUuid", [NSNumber numberWithLongLong:self.lAgentUuid]];
+  }
   [self.unknownFields writeDescriptionTo:output withIndent:indent];
 }
 - (BOOL) isEqual:(id)other {
@@ -412,6 +448,10 @@ static ClubUserInfo* defaultClubUserInfoInstance = nil;
       (!self.hasLCreditInGame || self.lCreditInGame == otherMessage.lCreditInGame) &&
       self.hasLCreditFrozen == otherMessage.hasLCreditFrozen &&
       (!self.hasLCreditFrozen || self.lCreditFrozen == otherMessage.lCreditFrozen) &&
+      self.hasBAgent == otherMessage.hasBAgent &&
+      (!self.hasBAgent || self.bAgent == otherMessage.bAgent) &&
+      self.hasLAgentUuid == otherMessage.hasLAgentUuid &&
+      (!self.hasLAgentUuid || self.lAgentUuid == otherMessage.lAgentUuid) &&
       (self.unknownFields == otherMessage.unknownFields || (self.unknownFields != nil && [self.unknownFields isEqual:otherMessage.unknownFields]));
 }
 - (NSUInteger) hash {
@@ -445,6 +485,12 @@ static ClubUserInfo* defaultClubUserInfoInstance = nil;
   }
   if (self.hasLCreditFrozen) {
     hashCode = hashCode * 31 + [[NSNumber numberWithLongLong:self.lCreditFrozen] hash];
+  }
+  if (self.hasBAgent) {
+    hashCode = hashCode * 31 + [[NSNumber numberWithInteger:self.bAgent] hash];
+  }
+  if (self.hasLAgentUuid) {
+    hashCode = hashCode * 31 + [[NSNumber numberWithLongLong:self.lAgentUuid] hash];
   }
   hashCode = hashCode * 31 + [self.unknownFields hash];
   return hashCode;
@@ -519,6 +565,12 @@ static ClubUserInfo* defaultClubUserInfoInstance = nil;
   if (other.hasLCreditFrozen) {
     [self setLCreditFrozen:other.lCreditFrozen];
   }
+  if (other.hasBAgent) {
+    [self setBAgent:other.bAgent];
+  }
+  if (other.hasLAgentUuid) {
+    [self setLAgentUuid:other.lAgentUuid];
+  }
   [self mergeUnknownFields:other.unknownFields];
   return self;
 }
@@ -583,6 +635,14 @@ static ClubUserInfo* defaultClubUserInfoInstance = nil;
       }
       case 80: {
         [self setLCreditFrozen:[input readInt64]];
+        break;
+      }
+      case 88: {
+        [self setBAgent:[input readInt32]];
+        break;
+      }
+      case 96: {
+        [self setLAgentUuid:[input readInt64]];
         break;
       }
     }
@@ -748,6 +808,38 @@ static ClubUserInfo* defaultClubUserInfoInstance = nil;
   result.lCreditFrozen = 0L;
   return self;
 }
+- (BOOL) hasBAgent {
+  return result.hasBAgent;
+}
+- (SInt32) bAgent {
+  return result.bAgent;
+}
+- (ClubUserInfoBuilder*) setBAgent:(SInt32) value {
+  result.hasBAgent = YES;
+  result.bAgent = value;
+  return self;
+}
+- (ClubUserInfoBuilder*) clearBAgent {
+  result.hasBAgent = NO;
+  result.bAgent = 0;
+  return self;
+}
+- (BOOL) hasLAgentUuid {
+  return result.hasLAgentUuid;
+}
+- (SInt64) lAgentUuid {
+  return result.lAgentUuid;
+}
+- (ClubUserInfoBuilder*) setLAgentUuid:(SInt64) value {
+  result.hasLAgentUuid = YES;
+  result.lAgentUuid = value;
+  return self;
+}
+- (ClubUserInfoBuilder*) clearLAgentUuid {
+  result.hasLAgentUuid = NO;
+  result.lAgentUuid = 0L;
+  return self;
+}
 @end
 
 @interface ClubUserCrditInfo ()
@@ -756,6 +848,8 @@ static ClubUserInfo* defaultClubUserInfoInstance = nil;
 @property SInt64 lCreditBalance;
 @property SInt64 lCreditInGame;
 @property SInt64 lCreditFrozen;
+@property SInt32 bAgent;
+@property SInt64 lAgentUuid;
 @end
 
 @implementation ClubUserCrditInfo
@@ -795,6 +889,20 @@ static ClubUserInfo* defaultClubUserInfoInstance = nil;
   hasLCreditFrozen_ = !!value_;
 }
 @synthesize lCreditFrozen;
+- (BOOL) hasBAgent {
+  return !!hasBAgent_;
+}
+- (void) setHasBAgent:(BOOL) value_ {
+  hasBAgent_ = !!value_;
+}
+@synthesize bAgent;
+- (BOOL) hasLAgentUuid {
+  return !!hasLAgentUuid_;
+}
+- (void) setHasLAgentUuid:(BOOL) value_ {
+  hasLAgentUuid_ = !!value_;
+}
+@synthesize lAgentUuid;
 - (id) init {
   if ((self = [super init])) {
     self.uuid = 0L;
@@ -802,6 +910,8 @@ static ClubUserInfo* defaultClubUserInfoInstance = nil;
     self.lCreditBalance = 0L;
     self.lCreditInGame = 0L;
     self.lCreditFrozen = 0L;
+    self.bAgent = 0;
+    self.lAgentUuid = 0L;
   }
   return self;
 }
@@ -836,6 +946,12 @@ static ClubUserCrditInfo* defaultClubUserCrditInfoInstance = nil;
   if (self.hasLCreditFrozen) {
     [output writeInt64:5 value:self.lCreditFrozen];
   }
+  if (self.hasBAgent) {
+    [output writeInt32:6 value:self.bAgent];
+  }
+  if (self.hasLAgentUuid) {
+    [output writeInt64:7 value:self.lAgentUuid];
+  }
   [self.unknownFields writeToCodedOutputStream:output];
 }
 - (SInt32) serializedSize {
@@ -859,6 +975,12 @@ static ClubUserCrditInfo* defaultClubUserCrditInfoInstance = nil;
   }
   if (self.hasLCreditFrozen) {
     size_ += computeInt64Size(5, self.lCreditFrozen);
+  }
+  if (self.hasBAgent) {
+    size_ += computeInt32Size(6, self.bAgent);
+  }
+  if (self.hasLAgentUuid) {
+    size_ += computeInt64Size(7, self.lAgentUuid);
   }
   size_ += self.unknownFields.serializedSize;
   memoizedSerializedSize = size_;
@@ -910,6 +1032,12 @@ static ClubUserCrditInfo* defaultClubUserCrditInfoInstance = nil;
   if (self.hasLCreditFrozen) {
     [output appendFormat:@"%@%@: %@\n", indent, @"lCreditFrozen", [NSNumber numberWithLongLong:self.lCreditFrozen]];
   }
+  if (self.hasBAgent) {
+    [output appendFormat:@"%@%@: %@\n", indent, @"bAgent", [NSNumber numberWithInteger:self.bAgent]];
+  }
+  if (self.hasLAgentUuid) {
+    [output appendFormat:@"%@%@: %@\n", indent, @"lAgentUuid", [NSNumber numberWithLongLong:self.lAgentUuid]];
+  }
   [self.unknownFields writeDescriptionTo:output withIndent:indent];
 }
 - (BOOL) isEqual:(id)other {
@@ -931,6 +1059,10 @@ static ClubUserCrditInfo* defaultClubUserCrditInfoInstance = nil;
       (!self.hasLCreditInGame || self.lCreditInGame == otherMessage.lCreditInGame) &&
       self.hasLCreditFrozen == otherMessage.hasLCreditFrozen &&
       (!self.hasLCreditFrozen || self.lCreditFrozen == otherMessage.lCreditFrozen) &&
+      self.hasBAgent == otherMessage.hasBAgent &&
+      (!self.hasBAgent || self.bAgent == otherMessage.bAgent) &&
+      self.hasLAgentUuid == otherMessage.hasLAgentUuid &&
+      (!self.hasLAgentUuid || self.lAgentUuid == otherMessage.lAgentUuid) &&
       (self.unknownFields == otherMessage.unknownFields || (self.unknownFields != nil && [self.unknownFields isEqual:otherMessage.unknownFields]));
 }
 - (NSUInteger) hash {
@@ -949,6 +1081,12 @@ static ClubUserCrditInfo* defaultClubUserCrditInfoInstance = nil;
   }
   if (self.hasLCreditFrozen) {
     hashCode = hashCode * 31 + [[NSNumber numberWithLongLong:self.lCreditFrozen] hash];
+  }
+  if (self.hasBAgent) {
+    hashCode = hashCode * 31 + [[NSNumber numberWithInteger:self.bAgent] hash];
+  }
+  if (self.hasLAgentUuid) {
+    hashCode = hashCode * 31 + [[NSNumber numberWithLongLong:self.lAgentUuid] hash];
   }
   hashCode = hashCode * 31 + [self.unknownFields hash];
   return hashCode;
@@ -1008,6 +1146,12 @@ static ClubUserCrditInfo* defaultClubUserCrditInfoInstance = nil;
   if (other.hasLCreditFrozen) {
     [self setLCreditFrozen:other.lCreditFrozen];
   }
+  if (other.hasBAgent) {
+    [self setBAgent:other.bAgent];
+  }
+  if (other.hasLAgentUuid) {
+    [self setLAgentUuid:other.lAgentUuid];
+  }
   [self mergeUnknownFields:other.unknownFields];
   return self;
 }
@@ -1047,6 +1191,14 @@ static ClubUserCrditInfo* defaultClubUserCrditInfoInstance = nil;
       }
       case 40: {
         [self setLCreditFrozen:[input readInt64]];
+        break;
+      }
+      case 48: {
+        [self setBAgent:[input readInt32]];
+        break;
+      }
+      case 56: {
+        [self setLAgentUuid:[input readInt64]];
         break;
       }
     }
@@ -1130,6 +1282,38 @@ static ClubUserCrditInfo* defaultClubUserCrditInfoInstance = nil;
 - (ClubUserCrditInfoBuilder*) clearLCreditFrozen {
   result.hasLCreditFrozen = NO;
   result.lCreditFrozen = 0L;
+  return self;
+}
+- (BOOL) hasBAgent {
+  return result.hasBAgent;
+}
+- (SInt32) bAgent {
+  return result.bAgent;
+}
+- (ClubUserCrditInfoBuilder*) setBAgent:(SInt32) value {
+  result.hasBAgent = YES;
+  result.bAgent = value;
+  return self;
+}
+- (ClubUserCrditInfoBuilder*) clearBAgent {
+  result.hasBAgent = NO;
+  result.bAgent = 0;
+  return self;
+}
+- (BOOL) hasLAgentUuid {
+  return result.hasLAgentUuid;
+}
+- (SInt64) lAgentUuid {
+  return result.lAgentUuid;
+}
+- (ClubUserCrditInfoBuilder*) setLAgentUuid:(SInt64) value {
+  result.hasLAgentUuid = YES;
+  result.lAgentUuid = value;
+  return self;
+}
+- (ClubUserCrditInfoBuilder*) clearLAgentUuid {
+  result.hasLAgentUuid = NO;
+  result.lAgentUuid = 0L;
   return self;
 }
 @end

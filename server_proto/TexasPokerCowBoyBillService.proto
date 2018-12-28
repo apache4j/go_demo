@@ -1,0 +1,134 @@
+// See README.txt for information and build instructions.
+
+import "client_proto/TexasPokerHttpBillCowBoy.proto";
+
+package texaspoker;
+
+option java_package = "com.texaspoker.moment";
+option java_outer_classname = "TexasPokerCowBoyBillService";
+
+message GetCowBoyRoomInfoRequest {
+	required int64 lBillID = 1;                                     // 要获取的账单ID
+    optional int64 uuid = 2;                                        // 要获取的玩家UUID
+} 
+
+message GetCowBoyRoomInfoResponse {
+    required int32 iErrorCode = 1;                                  // 内部唯一标识，未注册填0
+    optional CowBoyBillInfoNet stCowBoyBillInfoNet = 2;           // 返回值
+};
+
+message GetCowBoyBillInfoRequest {
+	required int64 lBillID = 1;                                     // 要获取的账单ID
+    optional int64 uuid = 2;                                        // 要获取的玩家UUID
+}
+
+message GetCowBoyBillInfoResponse {
+    required int32 iErrorCode = 1;                                  // 内部唯一标识，未注册填0
+    optional CowBoyBillBaseInfoNet stCowBoyBillBaseInfoNet = 2;           // 返回值
+}
+
+message CreateCowBoyBillInfoRequest {
+	required int64 lBillID = 1;                                     // 创建人UUID
+    optional int64 uuid = 2;                                        // 创建的账单Id
+    optional CowBoyBillInfoNet stCowBoyBillInfoNet = 3;         // 德州牛仔账单详情
+}
+
+message CreateCowBoyBillInfoResponse {
+	required int32 iErrorCode = 1;                                  // 内部唯一标识，未注册填0
+}
+
+message RemoveCowBoyBillInfoRequest {
+	required int64 uuid = 1;
+    required int64 lBillID = 2;
+}
+
+message RemoveCowBoyBillInfoResponse {
+    required int32 iErrorCode = 1;                      //内部唯一标识，未注册填0
+}
+
+message BuyStackInCowBoyRoomRequest {
+	required int64 uuid = 1;                                        // 玩家UUID
+    required int64 lBillID = 2;                                     // 账单ID
+    required int64 lBuyStacks = 3;                                  // 变更后的买入
+    optional int64 lRemainStacks = 4;                               // 变更后的剩余筹码
+}
+
+message BuyStackInCowBoyRoomResponse {
+    required int32 iErrorCode = 1;                      //内部唯一标识，未注册填0
+}
+
+//改变某个房间的某个用户的总筹码至
+message SetCurrentStacksInCowBoyRoomRequest{
+    required int64 uuid = 1;
+    required int64 lBillID = 2;
+    required int64 lStacks = 6;
+    required int32 iSNGRank = 7;
+    optional int64 lUnloadStacks = 8;
+};
+
+message SetCurrentStacksInCowBoyRoomResponse{
+    required int32 iErrorCode = 1;                    //内部唯一标识，未注册填0
+};
+
+//获取某人的账单ID，分页拉取
+message LoadBillIDsByUuidRequest{
+    required int64 uuid = 1;
+    required int64 lNewestTime = 2;
+    required int32 iNums = 3;
+    optional int64 lClubID = 4;
+};
+
+message LoadBillIDsByUuidResponse{
+    required int32 iErrorCode = 1;                                  // 内部唯一标识，未注册填0
+    repeated int64 vBillIDs = 2;                                    // 账单ID
+};
+
+message GetAllPlayerUuidsByRoomIdRequest{
+    required int64 lCrbRoomId = 1;                                  // 房间号
+}
+
+message GetAllPlayerUuidsByRoomIdResponse{
+    required int32 iErrorCode = 1;                                  // 内部唯一标识，未注册填0
+    repeated int64 vUuids = 2;                                      // 玩家UUID
+}
+
+//牌局结束，返回账单接口,账单服负责返回玩家金币
+message FinishCowBoyGameRoomAndReturnRequest{
+    required int64 lBillID = 1;                                     // 要返币的牌局ID
+};
+
+message FinishCowBoyGameRoomAndReturnResponse{
+    required int32 iErrorCode = 1;                                  // 内部唯一标识，未注册填0
+};
+
+//通过BillID获取账单详情，用于用户账单列表显示
+message GetCowBoyRoomBillBaseInfoRequest{
+    required int64 uuid = 1;
+    required int64 lBillID = 2;
+};
+
+message GetCowBoyRoomBillBaseInfoResponse{
+    required int32 iErrorCode = 1;                    //内部唯一标识，未注册填0
+    optional CowBoyBillBaseInfoNet stCowBoyBillBaseInfoNet = 2;           //返回值
+};
+
+service CowBoyBillService {
+	rpc getCowBoyRoomInfo(GetCowBoyRoomInfoRequest) returns (GetCowBoyRoomInfoResponse);                	 // 拉取进行中的牌局信息 不包含来源俱乐部相关信息
+    rpc getCowBoyBillInfo(GetCowBoyBillInfoRequest) returns (GetCowBoyBillInfoResponse);                                          // 拉取已结束的牌局信息 不包含来源俱乐部相关信息
+
+    rpc createCowBoyBillInfo(CreateCowBoyBillInfoRequest) returns (CreateCowBoyBillInfoResponse);                                 // 初始化创建一个大菠萝账单
+    rpc removeCowBoyBillInfo(RemoveCowBoyBillInfoRequest) returns (RemoveCowBoyBillInfoResponse);                                 // 移除账单
+    rpc buyStackInCowBoyRoom(BuyStackInCowBoyRoomRequest) returns (BuyStackInCowBoyRoomResponse);                                 // 在房间中买入
+
+    rpc setCurrentStacksInCowBoyRoom(SetCurrentStacksInCowBoyRoomRequest) returns (SetCurrentStacksInCowBoyRoomResponse);
+
+    rpc loadBillIDsByUuid(LoadBillIDsByUuidRequest) returns (LoadBillIDsByUuidResponse);
+
+    rpc getAllPlayerUuidsByRoomId(GetAllPlayerUuidsByRoomIdRequest) returns (GetAllPlayerUuidsByRoomIdResponse);
+    rpc finishCowBoyGameRoomAndReturn(FinishCowBoyGameRoomAndReturnRequest) returns (FinishCowBoyGameRoomAndReturnResponse);
+
+    rpc getCowBoyRoomBillBaseInfo(GetCowBoyRoomBillBaseInfoRequest) returns (GetCowBoyRoomBillBaseInfoResponse);
+
+};
+
+option java_generic_services = true;
