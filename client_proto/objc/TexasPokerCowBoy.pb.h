@@ -1207,6 +1207,7 @@ BOOL WIN_STATEIsValidValue(WIN_STATE value);
   BOOL hasLMinBuyinChips_:1;
   BOOL hasLMaxBuyinChips_:1;
   BOOL hasLMinBankChips_:1;
+  BOOL hasLLimitRed_:1;
   BOOL hasBBuyinControl_:1;
   BOOL hasIMinBetRate_:1;
   BOOL hasIMaxPlayerNumber_:1;
@@ -1229,6 +1230,7 @@ BOOL WIN_STATEIsValidValue(WIN_STATE value);
   SInt64 lMinBuyinChips;
   SInt64 lMaxBuyinChips;
   SInt64 lMinBankChips;
+  SInt64 lLimitRed;
   SInt32 bBuyinControl;
   SInt32 iMinBetRate;
   SInt32 iMaxPlayerNumber;
@@ -1262,6 +1264,7 @@ BOOL WIN_STATEIsValidValue(WIN_STATE value);
 - (BOOL) hasLMinBuyinChips;
 - (BOOL) hasLMaxBuyinChips;
 - (BOOL) hasLMinBankChips;
+- (BOOL) hasLLimitRed;
 @property (readonly) SInt64 lGameRoomId;
 @property (readonly, strong) NSString* sGameRoomName;
 @property (readonly, strong) UserBaseInfoNet* stCreaterBaseInfoNet;
@@ -1284,6 +1287,7 @@ BOOL WIN_STATEIsValidValue(WIN_STATE value);
 @property (readonly) SInt64 lMinBuyinChips;
 @property (readonly) SInt64 lMaxBuyinChips;
 @property (readonly) SInt64 lMinBankChips;
+@property (readonly) SInt64 lLimitRed;
 
 + (CowBoyGameRoomBaseInfo*) defaultInstance;
 - (CowBoyGameRoomBaseInfo*) defaultInstance;
@@ -1433,6 +1437,11 @@ BOOL WIN_STATEIsValidValue(WIN_STATE value);
 - (SInt64) lMinBankChips;
 - (CowBoyGameRoomBaseInfoBuilder*) setLMinBankChips:(SInt64) value;
 - (CowBoyGameRoomBaseInfoBuilder*) clearLMinBankChips;
+
+- (BOOL) hasLLimitRed;
+- (SInt64) lLimitRed;
+- (CowBoyGameRoomBaseInfoBuilder*) setLLimitRed:(SInt64) value;
+- (CowBoyGameRoomBaseInfoBuilder*) clearLLimitRed;
 @end
 
 @interface CowBoyBankInfo : PBGeneratedMessage {
@@ -1932,65 +1941,29 @@ BOOL WIN_STATEIsValidValue(WIN_STATE value);
 @private
   BOOL hasUuid_:1;
   BOOL hasLDuration_:1;
-  BOOL hasLBetDuration_:1;
   BOOL hasLLeagueId_:1;
-  BOOL hasLClubId_:1;
-  BOOL hasLMinBuyinChips_:1;
-  BOOL hasLMaxBuyinChips_:1;
   BOOL hasLLimitRed_:1;
-  BOOL hasBBuyinControl_:1;
-  BOOL hasIMinBetRate_:1;
   BOOL hasIMaxPlayerNumber_:1;
-  BOOL hasIAutoStartPlayerNumber_:1;
-  BOOL hasSGameRoomName_:1;
-  BOOL hasERoomState_:1;
-  BOOL hasECreateRoomType_:1;
+  BOOL hasSRoomName_:1;
   SInt64 uuid;
   SInt64 lDuration;
-  SInt64 lBetDuration;
   SInt64 lLeagueId;
-  SInt64 lClubId;
-  SInt64 lMinBuyinChips;
-  SInt64 lMaxBuyinChips;
   SInt64 lLimitRed;
-  SInt32 bBuyinControl;
-  SInt32 iMinBetRate;
   SInt32 iMaxPlayerNumber;
-  SInt32 iAutoStartPlayerNumber;
-  NSString* sGameRoomName;
-  ROOM_STATE eRoomState;
-  CREATE_ROOM_TYPE eCreateRoomType;
+  NSString* sRoomName;
 }
 - (BOOL) hasUuid;
-- (BOOL) hasSGameRoomName;
+- (BOOL) hasSRoomName;
 - (BOOL) hasLDuration;
-- (BOOL) hasBBuyinControl;
-- (BOOL) hasIMinBetRate;
-- (BOOL) hasIMaxPlayerNumber;
-- (BOOL) hasERoomState;
-- (BOOL) hasLBetDuration;
-- (BOOL) hasECreateRoomType;
 - (BOOL) hasLLeagueId;
-- (BOOL) hasLClubId;
-- (BOOL) hasIAutoStartPlayerNumber;
-- (BOOL) hasLMinBuyinChips;
-- (BOOL) hasLMaxBuyinChips;
 - (BOOL) hasLLimitRed;
+- (BOOL) hasIMaxPlayerNumber;
 @property (readonly) SInt64 uuid;
-@property (readonly, strong) NSString* sGameRoomName;
+@property (readonly, strong) NSString* sRoomName;
 @property (readonly) SInt64 lDuration;
-@property (readonly) SInt32 bBuyinControl;
-@property (readonly) SInt32 iMinBetRate;
-@property (readonly) SInt32 iMaxPlayerNumber;
-@property (readonly) ROOM_STATE eRoomState;
-@property (readonly) SInt64 lBetDuration;
-@property (readonly) CREATE_ROOM_TYPE eCreateRoomType;
 @property (readonly) SInt64 lLeagueId;
-@property (readonly) SInt64 lClubId;
-@property (readonly) SInt32 iAutoStartPlayerNumber;
-@property (readonly) SInt64 lMinBuyinChips;
-@property (readonly) SInt64 lMaxBuyinChips;
 @property (readonly) SInt64 lLimitRed;
+@property (readonly) SInt32 iMaxPlayerNumber;
 
 + (CSCreateCowBoyGameRoom*) defaultInstance;
 - (CSCreateCowBoyGameRoom*) defaultInstance;
@@ -2032,75 +2005,30 @@ BOOL WIN_STATEIsValidValue(WIN_STATE value);
 - (CSCreateCowBoyGameRoomBuilder*) setUuid:(SInt64) value;
 - (CSCreateCowBoyGameRoomBuilder*) clearUuid;
 
-- (BOOL) hasSGameRoomName;
-- (NSString*) sGameRoomName;
-- (CSCreateCowBoyGameRoomBuilder*) setSGameRoomName:(NSString*) value;
-- (CSCreateCowBoyGameRoomBuilder*) clearSGameRoomName;
+- (BOOL) hasSRoomName;
+- (NSString*) sRoomName;
+- (CSCreateCowBoyGameRoomBuilder*) setSRoomName:(NSString*) value;
+- (CSCreateCowBoyGameRoomBuilder*) clearSRoomName;
 
 - (BOOL) hasLDuration;
 - (SInt64) lDuration;
 - (CSCreateCowBoyGameRoomBuilder*) setLDuration:(SInt64) value;
 - (CSCreateCowBoyGameRoomBuilder*) clearLDuration;
 
-- (BOOL) hasBBuyinControl;
-- (SInt32) bBuyinControl;
-- (CSCreateCowBoyGameRoomBuilder*) setBBuyinControl:(SInt32) value;
-- (CSCreateCowBoyGameRoomBuilder*) clearBBuyinControl;
-
-- (BOOL) hasIMinBetRate;
-- (SInt32) iMinBetRate;
-- (CSCreateCowBoyGameRoomBuilder*) setIMinBetRate:(SInt32) value;
-- (CSCreateCowBoyGameRoomBuilder*) clearIMinBetRate;
-
-- (BOOL) hasIMaxPlayerNumber;
-- (SInt32) iMaxPlayerNumber;
-- (CSCreateCowBoyGameRoomBuilder*) setIMaxPlayerNumber:(SInt32) value;
-- (CSCreateCowBoyGameRoomBuilder*) clearIMaxPlayerNumber;
-
-- (BOOL) hasERoomState;
-- (ROOM_STATE) eRoomState;
-- (CSCreateCowBoyGameRoomBuilder*) setERoomState:(ROOM_STATE) value;
-- (CSCreateCowBoyGameRoomBuilder*) clearERoomState;
-
-- (BOOL) hasLBetDuration;
-- (SInt64) lBetDuration;
-- (CSCreateCowBoyGameRoomBuilder*) setLBetDuration:(SInt64) value;
-- (CSCreateCowBoyGameRoomBuilder*) clearLBetDuration;
-
-- (BOOL) hasECreateRoomType;
-- (CREATE_ROOM_TYPE) eCreateRoomType;
-- (CSCreateCowBoyGameRoomBuilder*) setECreateRoomType:(CREATE_ROOM_TYPE) value;
-- (CSCreateCowBoyGameRoomBuilder*) clearECreateRoomType;
-
 - (BOOL) hasLLeagueId;
 - (SInt64) lLeagueId;
 - (CSCreateCowBoyGameRoomBuilder*) setLLeagueId:(SInt64) value;
 - (CSCreateCowBoyGameRoomBuilder*) clearLLeagueId;
 
-- (BOOL) hasLClubId;
-- (SInt64) lClubId;
-- (CSCreateCowBoyGameRoomBuilder*) setLClubId:(SInt64) value;
-- (CSCreateCowBoyGameRoomBuilder*) clearLClubId;
-
-- (BOOL) hasIAutoStartPlayerNumber;
-- (SInt32) iAutoStartPlayerNumber;
-- (CSCreateCowBoyGameRoomBuilder*) setIAutoStartPlayerNumber:(SInt32) value;
-- (CSCreateCowBoyGameRoomBuilder*) clearIAutoStartPlayerNumber;
-
-- (BOOL) hasLMinBuyinChips;
-- (SInt64) lMinBuyinChips;
-- (CSCreateCowBoyGameRoomBuilder*) setLMinBuyinChips:(SInt64) value;
-- (CSCreateCowBoyGameRoomBuilder*) clearLMinBuyinChips;
-
-- (BOOL) hasLMaxBuyinChips;
-- (SInt64) lMaxBuyinChips;
-- (CSCreateCowBoyGameRoomBuilder*) setLMaxBuyinChips:(SInt64) value;
-- (CSCreateCowBoyGameRoomBuilder*) clearLMaxBuyinChips;
-
 - (BOOL) hasLLimitRed;
 - (SInt64) lLimitRed;
 - (CSCreateCowBoyGameRoomBuilder*) setLLimitRed:(SInt64) value;
 - (CSCreateCowBoyGameRoomBuilder*) clearLLimitRed;
+
+- (BOOL) hasIMaxPlayerNumber;
+- (SInt32) iMaxPlayerNumber;
+- (CSCreateCowBoyGameRoomBuilder*) setIMaxPlayerNumber:(SInt32) value;
+- (CSCreateCowBoyGameRoomBuilder*) clearIMaxPlayerNumber;
 @end
 
 @interface SCCreateCowBoyGameRoomRsp : PBGeneratedMessage {
