@@ -27,6 +27,7 @@ protoc  --java_out=./client_proto ./client_proto/TexasPokerHttpBillOFC.proto
 protoc  --java_out=./client_proto ./client_proto/TexasPokerCRB.proto
 protoc  --java_out=./client_proto ./client_proto/TexasPokerHttpBillCRB.proto
 protoc  --java_out=./client_proto ./client_proto/TexasPokerCowBoy.proto
+protoc  --java_out=./client_proto ./client_proto/TexasPokerHttpBillCowBoy.proto
 #客户端用协议
 protoc  --java_out=./cms_client_server ./cms_client_server/TexasPokerCMS.proto
 
@@ -64,6 +65,7 @@ protoc  --java_out=./server_proto ./server_proto/TexasPokerCRBBillService.proto
 protoc  --java_out=./server_proto ./server_proto/TexasPokerPotService.proto
 protoc  --java_out=./server_proto ./server_proto/TexasPokerCreditDataService.proto
 protoc  --java_out=./server_proto ./server_proto/TexasPokerCowBoyGameService.proto
+protoc  --java_out=./server_proto ./server_proto/TexasPokerCowBoyBillService.proto
 #dubbo相关协议
 protoc  --java_out=./dubbo_server_proto ./dubbo_server_proto/TexasPokerUserServiceDubbo.proto
 protoc  --java_out=./dubbo_server_proto ./dubbo_server_proto/TexasPokerSNGCMSDubbo.proto
@@ -99,5 +101,6 @@ protoc  --objc_out=./client_proto/objc ./client_proto/TexasPokerHttpBillOFC.prot
 protoc  --objc_out=./client_proto/objc ./client_proto/TexasPokerCRB.proto
 protoc  --objc_out=./client_proto/objc ./client_proto/TexasPokerHttpBillCRB.proto
 protoc  --objc_out=./client_proto/objc ./client_proto/TexasPokerCowBoy.proto
+protoc  --objc_out=./client_proto/objc ./client_proto/TexasPokerHttpBillCowBoy.proto
 
 
