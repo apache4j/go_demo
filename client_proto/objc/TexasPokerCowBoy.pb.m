@@ -4917,7 +4917,20 @@ static CowBoyBetInfo* defaultCowBoyBetInfoInstance = nil;
 
 @interface CSCreateCowBoyGameRoom ()
 @property SInt64 uuid;
-@property (strong) NSString* sRoomName;
+@property (strong) NSString* sGameRoomName;
+@property SInt64 lDuration;
+@property SInt32 bBuyinControl;
+@property SInt32 iMinBetRate;
+@property SInt32 iMaxPlayerNumber;
+@property ROOM_STATE eRoomState;
+@property SInt64 lBetDuration;
+@property CREATE_ROOM_TYPE eCreateRoomType;
+@property SInt64 lLeagueId;
+@property SInt64 lClubId;
+@property SInt32 iAutoStartPlayerNumber;
+@property SInt64 lMinBuyinChips;
+@property SInt64 lMaxBuyinChips;
+@property SInt64 lLimitRed;
 @end
 
 @implementation CSCreateCowBoyGameRoom
@@ -4929,17 +4942,121 @@ static CowBoyBetInfo* defaultCowBoyBetInfoInstance = nil;
   hasUuid_ = !!value_;
 }
 @synthesize uuid;
-- (BOOL) hasSRoomName {
-  return !!hasSRoomName_;
+- (BOOL) hasSGameRoomName {
+  return !!hasSGameRoomName_;
 }
-- (void) setHasSRoomName:(BOOL) value_ {
-  hasSRoomName_ = !!value_;
+- (void) setHasSGameRoomName:(BOOL) value_ {
+  hasSGameRoomName_ = !!value_;
 }
-@synthesize sRoomName;
+@synthesize sGameRoomName;
+- (BOOL) hasLDuration {
+  return !!hasLDuration_;
+}
+- (void) setHasLDuration:(BOOL) value_ {
+  hasLDuration_ = !!value_;
+}
+@synthesize lDuration;
+- (BOOL) hasBBuyinControl {
+  return !!hasBBuyinControl_;
+}
+- (void) setHasBBuyinControl:(BOOL) value_ {
+  hasBBuyinControl_ = !!value_;
+}
+@synthesize bBuyinControl;
+- (BOOL) hasIMinBetRate {
+  return !!hasIMinBetRate_;
+}
+- (void) setHasIMinBetRate:(BOOL) value_ {
+  hasIMinBetRate_ = !!value_;
+}
+@synthesize iMinBetRate;
+- (BOOL) hasIMaxPlayerNumber {
+  return !!hasIMaxPlayerNumber_;
+}
+- (void) setHasIMaxPlayerNumber:(BOOL) value_ {
+  hasIMaxPlayerNumber_ = !!value_;
+}
+@synthesize iMaxPlayerNumber;
+- (BOOL) hasERoomState {
+  return !!hasERoomState_;
+}
+- (void) setHasERoomState:(BOOL) value_ {
+  hasERoomState_ = !!value_;
+}
+@synthesize eRoomState;
+- (BOOL) hasLBetDuration {
+  return !!hasLBetDuration_;
+}
+- (void) setHasLBetDuration:(BOOL) value_ {
+  hasLBetDuration_ = !!value_;
+}
+@synthesize lBetDuration;
+- (BOOL) hasECreateRoomType {
+  return !!hasECreateRoomType_;
+}
+- (void) setHasECreateRoomType:(BOOL) value_ {
+  hasECreateRoomType_ = !!value_;
+}
+@synthesize eCreateRoomType;
+- (BOOL) hasLLeagueId {
+  return !!hasLLeagueId_;
+}
+- (void) setHasLLeagueId:(BOOL) value_ {
+  hasLLeagueId_ = !!value_;
+}
+@synthesize lLeagueId;
+- (BOOL) hasLClubId {
+  return !!hasLClubId_;
+}
+- (void) setHasLClubId:(BOOL) value_ {
+  hasLClubId_ = !!value_;
+}
+@synthesize lClubId;
+- (BOOL) hasIAutoStartPlayerNumber {
+  return !!hasIAutoStartPlayerNumber_;
+}
+- (void) setHasIAutoStartPlayerNumber:(BOOL) value_ {
+  hasIAutoStartPlayerNumber_ = !!value_;
+}
+@synthesize iAutoStartPlayerNumber;
+- (BOOL) hasLMinBuyinChips {
+  return !!hasLMinBuyinChips_;
+}
+- (void) setHasLMinBuyinChips:(BOOL) value_ {
+  hasLMinBuyinChips_ = !!value_;
+}
+@synthesize lMinBuyinChips;
+- (BOOL) hasLMaxBuyinChips {
+  return !!hasLMaxBuyinChips_;
+}
+- (void) setHasLMaxBuyinChips:(BOOL) value_ {
+  hasLMaxBuyinChips_ = !!value_;
+}
+@synthesize lMaxBuyinChips;
+- (BOOL) hasLLimitRed {
+  return !!hasLLimitRed_;
+}
+- (void) setHasLLimitRed:(BOOL) value_ {
+  hasLLimitRed_ = !!value_;
+}
+@synthesize lLimitRed;
 - (id) init {
   if ((self = [super init])) {
     self.uuid = 0L;
-    self.sRoomName = @"";
+    self.sGameRoomName = @"";
+    self.lDuration = 0L;
+    self.bBuyinControl = 0;
+    self.iMinBetRate = 0;
+    self.iMaxPlayerNumber = 0;
+    self.eRoomState = ROOM_STATERoomStateWait;
+    self.lBetDuration = 0L;
+    self.eCreateRoomType = CREATE_ROOM_TYPECahtRoom;
+    self.lLeagueId = 0L;
+    self.lClubId = 0L;
+    self.iAutoStartPlayerNumber = 0;
+    self.lMinBuyinChips = 0L;
+    self.lMaxBuyinChips = 0L;
+    self.lLimitRed = 0L;
   }
   return self;
 }
@@ -4959,17 +5076,53 @@ static CSCreateCowBoyGameRoom* defaultCSCreateCowBoyGameRoomInstance = nil;
   if (!self.hasUuid) {
     return NO;
   }
-  if (!self.hasSRoomName) {
-    return NO;
-  }
   return YES;
 }
 - (void) writeToCodedOutputStream:(PBCodedOutputStream*) output {
   if (self.hasUuid) {
     [output writeInt64:1 value:self.uuid];
   }
-  if (self.hasSRoomName) {
-    [output writeString:2 value:self.sRoomName];
+  if (self.hasSGameRoomName) {
+    [output writeString:2 value:self.sGameRoomName];
+  }
+  if (self.hasLDuration) {
+    [output writeInt64:3 value:self.lDuration];
+  }
+  if (self.hasBBuyinControl) {
+    [output writeInt32:4 value:self.bBuyinControl];
+  }
+  if (self.hasIMinBetRate) {
+    [output writeInt32:5 value:self.iMinBetRate];
+  }
+  if (self.hasIMaxPlayerNumber) {
+    [output writeInt32:6 value:self.iMaxPlayerNumber];
+  }
+  if (self.hasERoomState) {
+    [output writeEnum:7 value:self.eRoomState];
+  }
+  if (self.hasLBetDuration) {
+    [output writeInt64:8 value:self.lBetDuration];
+  }
+  if (self.hasECreateRoomType) {
+    [output writeEnum:9 value:self.eCreateRoomType];
+  }
+  if (self.hasLLeagueId) {
+    [output writeInt64:10 value:self.lLeagueId];
+  }
+  if (self.hasLClubId) {
+    [output writeInt64:11 value:self.lClubId];
+  }
+  if (self.hasIAutoStartPlayerNumber) {
+    [output writeInt32:12 value:self.iAutoStartPlayerNumber];
+  }
+  if (self.hasLMinBuyinChips) {
+    [output writeInt64:13 value:self.lMinBuyinChips];
+  }
+  if (self.hasLMaxBuyinChips) {
+    [output writeInt64:14 value:self.lMaxBuyinChips];
+  }
+  if (self.hasLLimitRed) {
+    [output writeInt64:15 value:self.lLimitRed];
   }
   [self.unknownFields writeToCodedOutputStream:output];
 }
@@ -4983,8 +5136,47 @@ static CSCreateCowBoyGameRoom* defaultCSCreateCowBoyGameRoomInstance = nil;
   if (self.hasUuid) {
     size_ += computeInt64Size(1, self.uuid);
   }
-  if (self.hasSRoomName) {
-    size_ += computeStringSize(2, self.sRoomName);
+  if (self.hasSGameRoomName) {
+    size_ += computeStringSize(2, self.sGameRoomName);
+  }
+  if (self.hasLDuration) {
+    size_ += computeInt64Size(3, self.lDuration);
+  }
+  if (self.hasBBuyinControl) {
+    size_ += computeInt32Size(4, self.bBuyinControl);
+  }
+  if (self.hasIMinBetRate) {
+    size_ += computeInt32Size(5, self.iMinBetRate);
+  }
+  if (self.hasIMaxPlayerNumber) {
+    size_ += computeInt32Size(6, self.iMaxPlayerNumber);
+  }
+  if (self.hasERoomState) {
+    size_ += computeEnumSize(7, self.eRoomState);
+  }
+  if (self.hasLBetDuration) {
+    size_ += computeInt64Size(8, self.lBetDuration);
+  }
+  if (self.hasECreateRoomType) {
+    size_ += computeEnumSize(9, self.eCreateRoomType);
+  }
+  if (self.hasLLeagueId) {
+    size_ += computeInt64Size(10, self.lLeagueId);
+  }
+  if (self.hasLClubId) {
+    size_ += computeInt64Size(11, self.lClubId);
+  }
+  if (self.hasIAutoStartPlayerNumber) {
+    size_ += computeInt32Size(12, self.iAutoStartPlayerNumber);
+  }
+  if (self.hasLMinBuyinChips) {
+    size_ += computeInt64Size(13, self.lMinBuyinChips);
+  }
+  if (self.hasLMaxBuyinChips) {
+    size_ += computeInt64Size(14, self.lMaxBuyinChips);
+  }
+  if (self.hasLLimitRed) {
+    size_ += computeInt64Size(15, self.lLimitRed);
   }
   size_ += self.unknownFields.serializedSize;
   memoizedSerializedSize = size_;
@@ -5024,8 +5216,47 @@ static CSCreateCowBoyGameRoom* defaultCSCreateCowBoyGameRoomInstance = nil;
   if (self.hasUuid) {
     [output appendFormat:@"%@%@: %@\n", indent, @"uuid", [NSNumber numberWithLongLong:self.uuid]];
   }
-  if (self.hasSRoomName) {
-    [output appendFormat:@"%@%@: %@\n", indent, @"sRoomName", self.sRoomName];
+  if (self.hasSGameRoomName) {
+    [output appendFormat:@"%@%@: %@\n", indent, @"sGameRoomName", self.sGameRoomName];
+  }
+  if (self.hasLDuration) {
+    [output appendFormat:@"%@%@: %@\n", indent, @"lDuration", [NSNumber numberWithLongLong:self.lDuration]];
+  }
+  if (self.hasBBuyinControl) {
+    [output appendFormat:@"%@%@: %@\n", indent, @"bBuyinControl", [NSNumber numberWithInteger:self.bBuyinControl]];
+  }
+  if (self.hasIMinBetRate) {
+    [output appendFormat:@"%@%@: %@\n", indent, @"iMinBetRate", [NSNumber numberWithInteger:self.iMinBetRate]];
+  }
+  if (self.hasIMaxPlayerNumber) {
+    [output appendFormat:@"%@%@: %@\n", indent, @"iMaxPlayerNumber", [NSNumber numberWithInteger:self.iMaxPlayerNumber]];
+  }
+  if (self.hasERoomState) {
+    [output appendFormat:@"%@%@: %d\n", indent, @"eRoomState", self.eRoomState];
+  }
+  if (self.hasLBetDuration) {
+    [output appendFormat:@"%@%@: %@\n", indent, @"lBetDuration", [NSNumber numberWithLongLong:self.lBetDuration]];
+  }
+  if (self.hasECreateRoomType) {
+    [output appendFormat:@"%@%@: %d\n", indent, @"eCreateRoomType", self.eCreateRoomType];
+  }
+  if (self.hasLLeagueId) {
+    [output appendFormat:@"%@%@: %@\n", indent, @"lLeagueId", [NSNumber numberWithLongLong:self.lLeagueId]];
+  }
+  if (self.hasLClubId) {
+    [output appendFormat:@"%@%@: %@\n", indent, @"lClubId", [NSNumber numberWithLongLong:self.lClubId]];
+  }
+  if (self.hasIAutoStartPlayerNumber) {
+    [output appendFormat:@"%@%@: %@\n", indent, @"iAutoStartPlayerNumber", [NSNumber numberWithInteger:self.iAutoStartPlayerNumber]];
+  }
+  if (self.hasLMinBuyinChips) {
+    [output appendFormat:@"%@%@: %@\n", indent, @"lMinBuyinChips", [NSNumber numberWithLongLong:self.lMinBuyinChips]];
+  }
+  if (self.hasLMaxBuyinChips) {
+    [output appendFormat:@"%@%@: %@\n", indent, @"lMaxBuyinChips", [NSNumber numberWithLongLong:self.lMaxBuyinChips]];
+  }
+  if (self.hasLLimitRed) {
+    [output appendFormat:@"%@%@: %@\n", indent, @"lLimitRed", [NSNumber numberWithLongLong:self.lLimitRed]];
   }
   [self.unknownFields writeDescriptionTo:output withIndent:indent];
 }
@@ -5040,8 +5271,34 @@ static CSCreateCowBoyGameRoom* defaultCSCreateCowBoyGameRoomInstance = nil;
   return
       self.hasUuid == otherMessage.hasUuid &&
       (!self.hasUuid || self.uuid == otherMessage.uuid) &&
-      self.hasSRoomName == otherMessage.hasSRoomName &&
-      (!self.hasSRoomName || [self.sRoomName isEqual:otherMessage.sRoomName]) &&
+      self.hasSGameRoomName == otherMessage.hasSGameRoomName &&
+      (!self.hasSGameRoomName || [self.sGameRoomName isEqual:otherMessage.sGameRoomName]) &&
+      self.hasLDuration == otherMessage.hasLDuration &&
+      (!self.hasLDuration || self.lDuration == otherMessage.lDuration) &&
+      self.hasBBuyinControl == otherMessage.hasBBuyinControl &&
+      (!self.hasBBuyinControl || self.bBuyinControl == otherMessage.bBuyinControl) &&
+      self.hasIMinBetRate == otherMessage.hasIMinBetRate &&
+      (!self.hasIMinBetRate || self.iMinBetRate == otherMessage.iMinBetRate) &&
+      self.hasIMaxPlayerNumber == otherMessage.hasIMaxPlayerNumber &&
+      (!self.hasIMaxPlayerNumber || self.iMaxPlayerNumber == otherMessage.iMaxPlayerNumber) &&
+      self.hasERoomState == otherMessage.hasERoomState &&
+      (!self.hasERoomState || self.eRoomState == otherMessage.eRoomState) &&
+      self.hasLBetDuration == otherMessage.hasLBetDuration &&
+      (!self.hasLBetDuration || self.lBetDuration == otherMessage.lBetDuration) &&
+      self.hasECreateRoomType == otherMessage.hasECreateRoomType &&
+      (!self.hasECreateRoomType || self.eCreateRoomType == otherMessage.eCreateRoomType) &&
+      self.hasLLeagueId == otherMessage.hasLLeagueId &&
+      (!self.hasLLeagueId || self.lLeagueId == otherMessage.lLeagueId) &&
+      self.hasLClubId == otherMessage.hasLClubId &&
+      (!self.hasLClubId || self.lClubId == otherMessage.lClubId) &&
+      self.hasIAutoStartPlayerNumber == otherMessage.hasIAutoStartPlayerNumber &&
+      (!self.hasIAutoStartPlayerNumber || self.iAutoStartPlayerNumber == otherMessage.iAutoStartPlayerNumber) &&
+      self.hasLMinBuyinChips == otherMessage.hasLMinBuyinChips &&
+      (!self.hasLMinBuyinChips || self.lMinBuyinChips == otherMessage.lMinBuyinChips) &&
+      self.hasLMaxBuyinChips == otherMessage.hasLMaxBuyinChips &&
+      (!self.hasLMaxBuyinChips || self.lMaxBuyinChips == otherMessage.lMaxBuyinChips) &&
+      self.hasLLimitRed == otherMessage.hasLLimitRed &&
+      (!self.hasLLimitRed || self.lLimitRed == otherMessage.lLimitRed) &&
       (self.unknownFields == otherMessage.unknownFields || (self.unknownFields != nil && [self.unknownFields isEqual:otherMessage.unknownFields]));
 }
 - (NSUInteger) hash {
@@ -5049,8 +5306,47 @@ static CSCreateCowBoyGameRoom* defaultCSCreateCowBoyGameRoomInstance = nil;
   if (self.hasUuid) {
     hashCode = hashCode * 31 + [[NSNumber numberWithLongLong:self.uuid] hash];
   }
-  if (self.hasSRoomName) {
-    hashCode = hashCode * 31 + [self.sRoomName hash];
+  if (self.hasSGameRoomName) {
+    hashCode = hashCode * 31 + [self.sGameRoomName hash];
+  }
+  if (self.hasLDuration) {
+    hashCode = hashCode * 31 + [[NSNumber numberWithLongLong:self.lDuration] hash];
+  }
+  if (self.hasBBuyinControl) {
+    hashCode = hashCode * 31 + [[NSNumber numberWithInteger:self.bBuyinControl] hash];
+  }
+  if (self.hasIMinBetRate) {
+    hashCode = hashCode * 31 + [[NSNumber numberWithInteger:self.iMinBetRate] hash];
+  }
+  if (self.hasIMaxPlayerNumber) {
+    hashCode = hashCode * 31 + [[NSNumber numberWithInteger:self.iMaxPlayerNumber] hash];
+  }
+  if (self.hasERoomState) {
+    hashCode = hashCode * 31 + self.eRoomState;
+  }
+  if (self.hasLBetDuration) {
+    hashCode = hashCode * 31 + [[NSNumber numberWithLongLong:self.lBetDuration] hash];
+  }
+  if (self.hasECreateRoomType) {
+    hashCode = hashCode * 31 + self.eCreateRoomType;
+  }
+  if (self.hasLLeagueId) {
+    hashCode = hashCode * 31 + [[NSNumber numberWithLongLong:self.lLeagueId] hash];
+  }
+  if (self.hasLClubId) {
+    hashCode = hashCode * 31 + [[NSNumber numberWithLongLong:self.lClubId] hash];
+  }
+  if (self.hasIAutoStartPlayerNumber) {
+    hashCode = hashCode * 31 + [[NSNumber numberWithInteger:self.iAutoStartPlayerNumber] hash];
+  }
+  if (self.hasLMinBuyinChips) {
+    hashCode = hashCode * 31 + [[NSNumber numberWithLongLong:self.lMinBuyinChips] hash];
+  }
+  if (self.hasLMaxBuyinChips) {
+    hashCode = hashCode * 31 + [[NSNumber numberWithLongLong:self.lMaxBuyinChips] hash];
+  }
+  if (self.hasLLimitRed) {
+    hashCode = hashCode * 31 + [[NSNumber numberWithLongLong:self.lLimitRed] hash];
   }
   hashCode = hashCode * 31 + [self.unknownFields hash];
   return hashCode;
@@ -5098,8 +5394,47 @@ static CSCreateCowBoyGameRoom* defaultCSCreateCowBoyGameRoomInstance = nil;
   if (other.hasUuid) {
     [self setUuid:other.uuid];
   }
-  if (other.hasSRoomName) {
-    [self setSRoomName:other.sRoomName];
+  if (other.hasSGameRoomName) {
+    [self setSGameRoomName:other.sGameRoomName];
+  }
+  if (other.hasLDuration) {
+    [self setLDuration:other.lDuration];
+  }
+  if (other.hasBBuyinControl) {
+    [self setBBuyinControl:other.bBuyinControl];
+  }
+  if (other.hasIMinBetRate) {
+    [self setIMinBetRate:other.iMinBetRate];
+  }
+  if (other.hasIMaxPlayerNumber) {
+    [self setIMaxPlayerNumber:other.iMaxPlayerNumber];
+  }
+  if (other.hasERoomState) {
+    [self setERoomState:other.eRoomState];
+  }
+  if (other.hasLBetDuration) {
+    [self setLBetDuration:other.lBetDuration];
+  }
+  if (other.hasECreateRoomType) {
+    [self setECreateRoomType:other.eCreateRoomType];
+  }
+  if (other.hasLLeagueId) {
+    [self setLLeagueId:other.lLeagueId];
+  }
+  if (other.hasLClubId) {
+    [self setLClubId:other.lClubId];
+  }
+  if (other.hasIAutoStartPlayerNumber) {
+    [self setIAutoStartPlayerNumber:other.iAutoStartPlayerNumber];
+  }
+  if (other.hasLMinBuyinChips) {
+    [self setLMinBuyinChips:other.lMinBuyinChips];
+  }
+  if (other.hasLMaxBuyinChips) {
+    [self setLMaxBuyinChips:other.lMaxBuyinChips];
+  }
+  if (other.hasLLimitRed) {
+    [self setLLimitRed:other.lLimitRed];
   }
   [self mergeUnknownFields:other.unknownFields];
   return self;
@@ -5127,7 +5462,69 @@ static CSCreateCowBoyGameRoom* defaultCSCreateCowBoyGameRoomInstance = nil;
         break;
       }
       case 18: {
-        [self setSRoomName:[input readString]];
+        [self setSGameRoomName:[input readString]];
+        break;
+      }
+      case 24: {
+        [self setLDuration:[input readInt64]];
+        break;
+      }
+      case 32: {
+        [self setBBuyinControl:[input readInt32]];
+        break;
+      }
+      case 40: {
+        [self setIMinBetRate:[input readInt32]];
+        break;
+      }
+      case 48: {
+        [self setIMaxPlayerNumber:[input readInt32]];
+        break;
+      }
+      case 56: {
+        ROOM_STATE value = (ROOM_STATE)[input readEnum];
+        if (ROOM_STATEIsValidValue(value)) {
+          [self setERoomState:value];
+        } else {
+          [unknownFields mergeVarintField:7 value:value];
+        }
+        break;
+      }
+      case 64: {
+        [self setLBetDuration:[input readInt64]];
+        break;
+      }
+      case 72: {
+        CREATE_ROOM_TYPE value = (CREATE_ROOM_TYPE)[input readEnum];
+        if (CREATE_ROOM_TYPEIsValidValue(value)) {
+          [self setECreateRoomType:value];
+        } else {
+          [unknownFields mergeVarintField:9 value:value];
+        }
+        break;
+      }
+      case 80: {
+        [self setLLeagueId:[input readInt64]];
+        break;
+      }
+      case 88: {
+        [self setLClubId:[input readInt64]];
+        break;
+      }
+      case 96: {
+        [self setIAutoStartPlayerNumber:[input readInt32]];
+        break;
+      }
+      case 104: {
+        [self setLMinBuyinChips:[input readInt64]];
+        break;
+      }
+      case 112: {
+        [self setLMaxBuyinChips:[input readInt64]];
+        break;
+      }
+      case 120: {
+        [self setLLimitRed:[input readInt64]];
         break;
       }
     }
@@ -5149,20 +5546,228 @@ static CSCreateCowBoyGameRoom* defaultCSCreateCowBoyGameRoomInstance = nil;
   result.uuid = 0L;
   return self;
 }
-- (BOOL) hasSRoomName {
-  return result.hasSRoomName;
+- (BOOL) hasSGameRoomName {
+  return result.hasSGameRoomName;
 }
-- (NSString*) sRoomName {
-  return result.sRoomName;
+- (NSString*) sGameRoomName {
+  return result.sGameRoomName;
 }
-- (CSCreateCowBoyGameRoomBuilder*) setSRoomName:(NSString*) value {
-  result.hasSRoomName = YES;
-  result.sRoomName = value;
+- (CSCreateCowBoyGameRoomBuilder*) setSGameRoomName:(NSString*) value {
+  result.hasSGameRoomName = YES;
+  result.sGameRoomName = value;
   return self;
 }
-- (CSCreateCowBoyGameRoomBuilder*) clearSRoomName {
-  result.hasSRoomName = NO;
-  result.sRoomName = @"";
+- (CSCreateCowBoyGameRoomBuilder*) clearSGameRoomName {
+  result.hasSGameRoomName = NO;
+  result.sGameRoomName = @"";
+  return self;
+}
+- (BOOL) hasLDuration {
+  return result.hasLDuration;
+}
+- (SInt64) lDuration {
+  return result.lDuration;
+}
+- (CSCreateCowBoyGameRoomBuilder*) setLDuration:(SInt64) value {
+  result.hasLDuration = YES;
+  result.lDuration = value;
+  return self;
+}
+- (CSCreateCowBoyGameRoomBuilder*) clearLDuration {
+  result.hasLDuration = NO;
+  result.lDuration = 0L;
+  return self;
+}
+- (BOOL) hasBBuyinControl {
+  return result.hasBBuyinControl;
+}
+- (SInt32) bBuyinControl {
+  return result.bBuyinControl;
+}
+- (CSCreateCowBoyGameRoomBuilder*) setBBuyinControl:(SInt32) value {
+  result.hasBBuyinControl = YES;
+  result.bBuyinControl = value;
+  return self;
+}
+- (CSCreateCowBoyGameRoomBuilder*) clearBBuyinControl {
+  result.hasBBuyinControl = NO;
+  result.bBuyinControl = 0;
+  return self;
+}
+- (BOOL) hasIMinBetRate {
+  return result.hasIMinBetRate;
+}
+- (SInt32) iMinBetRate {
+  return result.iMinBetRate;
+}
+- (CSCreateCowBoyGameRoomBuilder*) setIMinBetRate:(SInt32) value {
+  result.hasIMinBetRate = YES;
+  result.iMinBetRate = value;
+  return self;
+}
+- (CSCreateCowBoyGameRoomBuilder*) clearIMinBetRate {
+  result.hasIMinBetRate = NO;
+  result.iMinBetRate = 0;
+  return self;
+}
+- (BOOL) hasIMaxPlayerNumber {
+  return result.hasIMaxPlayerNumber;
+}
+- (SInt32) iMaxPlayerNumber {
+  return result.iMaxPlayerNumber;
+}
+- (CSCreateCowBoyGameRoomBuilder*) setIMaxPlayerNumber:(SInt32) value {
+  result.hasIMaxPlayerNumber = YES;
+  result.iMaxPlayerNumber = value;
+  return self;
+}
+- (CSCreateCowBoyGameRoomBuilder*) clearIMaxPlayerNumber {
+  result.hasIMaxPlayerNumber = NO;
+  result.iMaxPlayerNumber = 0;
+  return self;
+}
+- (BOOL) hasERoomState {
+  return result.hasERoomState;
+}
+- (ROOM_STATE) eRoomState {
+  return result.eRoomState;
+}
+- (CSCreateCowBoyGameRoomBuilder*) setERoomState:(ROOM_STATE) value {
+  result.hasERoomState = YES;
+  result.eRoomState = value;
+  return self;
+}
+- (CSCreateCowBoyGameRoomBuilder*) clearERoomState {
+  result.hasERoomState = NO;
+  result.eRoomState = ROOM_STATERoomStateWait;
+  return self;
+}
+- (BOOL) hasLBetDuration {
+  return result.hasLBetDuration;
+}
+- (SInt64) lBetDuration {
+  return result.lBetDuration;
+}
+- (CSCreateCowBoyGameRoomBuilder*) setLBetDuration:(SInt64) value {
+  result.hasLBetDuration = YES;
+  result.lBetDuration = value;
+  return self;
+}
+- (CSCreateCowBoyGameRoomBuilder*) clearLBetDuration {
+  result.hasLBetDuration = NO;
+  result.lBetDuration = 0L;
+  return self;
+}
+- (BOOL) hasECreateRoomType {
+  return result.hasECreateRoomType;
+}
+- (CREATE_ROOM_TYPE) eCreateRoomType {
+  return result.eCreateRoomType;
+}
+- (CSCreateCowBoyGameRoomBuilder*) setECreateRoomType:(CREATE_ROOM_TYPE) value {
+  result.hasECreateRoomType = YES;
+  result.eCreateRoomType = value;
+  return self;
+}
+- (CSCreateCowBoyGameRoomBuilder*) clearECreateRoomType {
+  result.hasECreateRoomType = NO;
+  result.eCreateRoomType = CREATE_ROOM_TYPECahtRoom;
+  return self;
+}
+- (BOOL) hasLLeagueId {
+  return result.hasLLeagueId;
+}
+- (SInt64) lLeagueId {
+  return result.lLeagueId;
+}
+- (CSCreateCowBoyGameRoomBuilder*) setLLeagueId:(SInt64) value {
+  result.hasLLeagueId = YES;
+  result.lLeagueId = value;
+  return self;
+}
+- (CSCreateCowBoyGameRoomBuilder*) clearLLeagueId {
+  result.hasLLeagueId = NO;
+  result.lLeagueId = 0L;
+  return self;
+}
+- (BOOL) hasLClubId {
+  return result.hasLClubId;
+}
+- (SInt64) lClubId {
+  return result.lClubId;
+}
+- (CSCreateCowBoyGameRoomBuilder*) setLClubId:(SInt64) value {
+  result.hasLClubId = YES;
+  result.lClubId = value;
+  return self;
+}
+- (CSCreateCowBoyGameRoomBuilder*) clearLClubId {
+  result.hasLClubId = NO;
+  result.lClubId = 0L;
+  return self;
+}
+- (BOOL) hasIAutoStartPlayerNumber {
+  return result.hasIAutoStartPlayerNumber;
+}
+- (SInt32) iAutoStartPlayerNumber {
+  return result.iAutoStartPlayerNumber;
+}
+- (CSCreateCowBoyGameRoomBuilder*) setIAutoStartPlayerNumber:(SInt32) value {
+  result.hasIAutoStartPlayerNumber = YES;
+  result.iAutoStartPlayerNumber = value;
+  return self;
+}
+- (CSCreateCowBoyGameRoomBuilder*) clearIAutoStartPlayerNumber {
+  result.hasIAutoStartPlayerNumber = NO;
+  result.iAutoStartPlayerNumber = 0;
+  return self;
+}
+- (BOOL) hasLMinBuyinChips {
+  return result.hasLMinBuyinChips;
+}
+- (SInt64) lMinBuyinChips {
+  return result.lMinBuyinChips;
+}
+- (CSCreateCowBoyGameRoomBuilder*) setLMinBuyinChips:(SInt64) value {
+  result.hasLMinBuyinChips = YES;
+  result.lMinBuyinChips = value;
+  return self;
+}
+- (CSCreateCowBoyGameRoomBuilder*) clearLMinBuyinChips {
+  result.hasLMinBuyinChips = NO;
+  result.lMinBuyinChips = 0L;
+  return self;
+}
+- (BOOL) hasLMaxBuyinChips {
+  return result.hasLMaxBuyinChips;
+}
+- (SInt64) lMaxBuyinChips {
+  return result.lMaxBuyinChips;
+}
+- (CSCreateCowBoyGameRoomBuilder*) setLMaxBuyinChips:(SInt64) value {
+  result.hasLMaxBuyinChips = YES;
+  result.lMaxBuyinChips = value;
+  return self;
+}
+- (CSCreateCowBoyGameRoomBuilder*) clearLMaxBuyinChips {
+  result.hasLMaxBuyinChips = NO;
+  result.lMaxBuyinChips = 0L;
+  return self;
+}
+- (BOOL) hasLLimitRed {
+  return result.hasLLimitRed;
+}
+- (SInt64) lLimitRed {
+  return result.lLimitRed;
+}
+- (CSCreateCowBoyGameRoomBuilder*) setLLimitRed:(SInt64) value {
+  result.hasLLimitRed = YES;
+  result.lLimitRed = value;
+  return self;
+}
+- (CSCreateCowBoyGameRoomBuilder*) clearLLimitRed {
+  result.hasLLimitRed = NO;
+  result.lLimitRed = 0L;
   return self;
 }
 @end
