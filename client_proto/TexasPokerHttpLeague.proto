@@ -1,0 +1,213 @@
+// See README.txt for information and build instructions.
+
+import "client_proto/TexasPokerCommon.proto";
+
+
+package texaspoker;
+
+option java_package = "com.texaspoker.moment";
+option java_outer_classname = "TexasPokerHttpLeague";
+
+
+//[联盟相关操作]
+enum LEAGUE_ACT{
+    LEAGUE_ACCEPT_INVITE = 1;           // 同意加入联盟
+    LEAGUE_DENY_INVITE = 2;             // 拒绝加入联盟
+    LEAGUE_REMOVE_INVITE = 3;           // 从联盟中删除
+};
+
+//联盟基本信息
+message LeagueBaseInfo{
+    required int64 lLeagueID=1;                                             //联盟ID
+    required int64 stLeagueCreator=2;                                       //联盟创建者
+    required string sLeagueName=3;                                          //联盟名字
+    optional int32 bLeagueMute=4;                                           //联盟免打扰模式
+    optional int32 iMaxMembers=5;                                           //最大允许的俱乐部数
+    optional int64 lCreateTime=6;                                           //联盟创建时间
+    optional int32 iStatus=7;                                               //联盟状态，默认0正常1被封
+    optional int32 bCredit=8;                                               //默认为0,非授信联盟 1授信联盟
+    optional int64 lCreditBalance = 9;                                      //联盟币余额，带小数
+    optional int64 lCreditIssued = 10;                                      //已发放联盟币，带小数
+    optional string sLeagueCreditName=11;                                   //联盟币名字默认为联盟名字的前四位
+    optional int64 lDrawNum=12;                                             //抽水比例，带小数
+    optional int64 lWinBackNum=13;                                          //水上反水，带小数
+    optional int64 lLoseBackNum=14;                                         //水下反水，带小数
+};
+
+//联盟信息
+message LeagueInfo{
+    required LeagueBaseInfo stLeagueBaseInfo=1;                             //联盟基本信息
+    repeated ClubBaseInfo vClubBaseInfos=2;                                 //联盟成员信息
+};
+
+//创建联盟
+message CSCreateLeague{
+    required int64 uuid=1;                                      //创建者uuid
+    required int64 lClubID=2;                                   //创建者所属俱乐部
+    required string sLeagueName=3;                              //联盟名称
+};
+
+message SCCreateLeagueRsp{
+    required ERROR_CODE_TYPE eErrCode = 1;                      //命令是否成功 0 成功 1 不成功
+    optional LeagueInfo stLeagueInfo = 2;                       //返回联盟信息
+};
+
+//申请加入联盟
+message CSEnterLeague{
+    required int64 uuid=1;                                      //申请者uuid
+    required int64 lClubID=2;                                   //申请者所属俱乐部ID
+    required int64 lLeagueID=3;                                 //要加入的联盟ID
+    optional string sHint=4;                                    //加入联盟的的留言
+};
+
+message SCEnterLeagueRsp{
+    required ERROR_CODE_TYPE eErrCode = 1;                      //命令是否成功 0 成功 1 不成功
+    optional int64 lLeagueID=2;                                 //返回要加入的联盟ID
+};
+
+//[加入联盟的请求处理]
+message CSLeagueAction{
+    required int64 uuid = 1;                                    //做出动作的uuid
+    required int64 lClubID=2;                                   //做出动作的用户所属俱乐部ID
+    required int64 lLeagueID=3;                                 //要处理的请求的联盟ID
+    required int64 lActionedClubdID=4;                          //发出加入请求的俱乐部ID
+    required LEAGUE_ACT eLeagueAct=5;                           //处理动作
+    optional string sHint=6;                                    //备注，拒绝理由
+};
+
+message SCLeagueActionRsp {
+    required ERROR_CODE_TYPE eErrCode = 1;						//0成功，1失败
+    optional LeagueInfo stLeagueInfo=2;                         //联盟目前的状态
+    optional LEAGUE_ACT eLeagueAct = 3;                         //处理动作
+    optional int64 lActionedClubdID=4;                          //被处理的俱乐部
+};
+
+//[联盟搜索类型]
+enum LEAGUE_SEARCH_TYPE{
+    LEAGUE_ID_SEARCH = 1;                                       //通过联盟ID搜索联盟
+};
+
+//搜索联盟
+message CSSearchLeague{
+    required int64 uuid=1;
+    required int64 lClubID=2;                                   //俱乐部ID
+    required string sKeyWord=3;                                 //关键字
+    optional LEAGUE_SEARCH_TYPE eClubSearchType=4;              //搜索类型
+};
+
+message SCSearchLeagueRsp{
+    required ERROR_CODE_TYPE eErrCode = 1;                      //0成功，1失败
+    optional LeagueInfo stLeagueInfo=2;                         //搜索结果,就一个
+};
+
+//设置联盟的设置信息
+message CSSetLeagueSetting{
+    required int64 uuid=1;
+    required int64 lLeagueID=2;                                 //联盟ID
+    optional int32 bLeagueMute=3;                               //是否进入免骚扰模式
+};
+
+message SCSetLeagueSettingRsp{
+    required ERROR_CODE_TYPE eErrCode = 1;                      //0成功，1失败
+    optional LeagueBaseInfo stLeagueBaseInfo=2;                 //设置后的联盟信息
+};
+
+//退出联盟的协议
+message CSQuitLeague{
+    required int64 uuid=1;                                       //操作的用户
+    required int64 lClubID=2;                                    //要退出联盟的俱乐部
+    required int64 lLeagueID=3;                                  //要退出的联盟
+};
+
+message SCQuitLeagueRsp{
+    required ERROR_CODE_TYPE eErrCode = 1;                        //0成功，1失败
+    optional int64 lClubID=2;                                     //要退出联盟的俱乐部
+    optional int64 lLeagueID=3;                                   //要退出的联盟
+};
+
+//获取联盟基本信息
+message CSGetLeagueBaseInfoByLeagueID{
+    required int64 uuid=1;
+    required int64 lLeagueID=2;                                   //联盟的ID
+};
+
+message SCGetLeagueBaseInfoByLeagueIDRsp{
+    required ERROR_CODE_TYPE eErrCode = 1;                        //0成功，1失败
+    optional LeagueBaseInfo stLeagueBaseInfo = 2;                 //返回联盟基本信息
+};
+
+//获取联盟信息
+message CSGetLeagueByLeagueID{
+    required int64 uuid=1;
+    required int64 lLeagueID=2;
+};
+
+message SCGetLeagueByLeagueIDRsp{
+    required ERROR_CODE_TYPE eErrCode = 1;                        //0成功，1失败
+    optional LeagueInfo stLeagueInfo = 2;                         //返回联盟信息
+};
+
+
+//获取某个俱乐部的联盟信息
+message CSGetLeagueInfoByClubID{
+    required int64 uuid=1;
+    required int64 lClubID=2;                                     //获取联盟的俱乐部ID
+};
+
+message SCGetLeagueInfoByClubIDRsp{
+    required ERROR_CODE_TYPE eErrCode = 1;                        //0成功，1失败
+    optional int64 lClubID=2;                                     //获取联盟的俱乐部ID
+    repeated LeagueInfo vLeagueInfos = 3;                         //联盟信息列表
+}
+
+
+//增加联盟上限协议
+message CSAddLeagueMaxMember{
+    required int64 uuid=1;                                        //要增加的用户的uuid
+    required int64 lClubID=2;                                     //要增加的联盟上限的俱乐部
+    required int64 lLeagueID=3;                                   //要增加上限的联盟ID
+    required int32 iNum = 4;                                      //增加的数量
+};
+
+message SCAddLeagueMaxMemberRsp{
+    required ERROR_CODE_TYPE eErrCode=1;
+    optional int64 lClubID = 2;                                   //增加上限的联盟ID
+    optional int32 iMaxMembers = 3;                               //增加后的最大俱乐部数
+};
+
+
+//[联盟系统消息类型]
+enum LEAGUE_MESSAGE_TYPE{
+    LEAGUE_MESSAGE_APPLY = 1;             //申请消息
+    LEAGUE_MESSAGE_ACCEPT = 2;            //同意成为联盟会员消息
+    LEAGUE_MESSAGE_DENY  = 3;             //拒绝成为联盟会员消息
+    LEAGUE_MESSAGE_REMOVE = 4;            //移除联盟会员消息
+    LEAGUE_MESSAGE_QUIT = 5;              //联盟会员退出消息
+    LEAGUE_MESSAGE_ENTER = 6;             //成为联盟会员消息
+};
+
+
+//联盟相关push
+message LeaguePushMsg
+{
+    required int64 lMsgID=1;                                            //消息ID
+    required LEAGUE_MESSAGE_TYPE eLeagueMessageType = 2;                //消息类型
+    optional ClubBaseInfo stFromClub=3;                                 //from 用户,产生消息的俱乐部
+    optional ClubBaseInfo stToClub=4;                                   //to 用户，接受消息的俱乐部
+    optional LeagueBaseInfo stLeagueBaseInfo=5;                         //相关的联盟
+    optional string sMsg=6;                                             //备注信息
+    optional int64 lFromUuid=7;                                         //操作用户的uuid
+    optional string sFromNick=8;                                        //操作用户的昵称
+};
+
+//下发联盟相关消息
+message SCSystemLeagueMsg{
+    repeated LeaguePushMsg vMsgs=1;
+};
+
+//下发联盟消息回包
+message CSSystemLeagueMsgRsp{
+    required int64 uuid=1;
+    repeated int64 vMsgIds=2;
+};
+

@@ -1,0 +1,154 @@
+// See README.txt for information and build instructions.
+// For all Integer represented booleans, zero mean false, any no-zero means true
+// Message here was used and only used by backend
+
+import "client_proto/TexasPokerCowBoy.proto";
+import "client_proto/TexasPokerCommon.proto";
+
+package texaspoker;
+
+option java_package = "com.texaspoker.moment";
+option java_outer_classname = "TexasPokerCowBoyGameService";
+
+// 创建快速局
+message CreateCowBoyQuickGameRoomRequest{
+    required int64 uuid = 1;                                        // 创建者uuid
+    required string sGameRoomName = 2;                              // 房间名
+}
+
+message CreateCowBoyQuickGameRoomResponse{
+    required ERROR_CODE_TYPE eErrCode = 1;                          // 错误码
+    required CowBoyQuickGameRoomInfo stCowBoyQuickGameRoomInfo = 2; // 快速局房间信息
+}
+
+// 创建牌局
+message CreateCowBoyGameRoomRequest{
+    required int64 uuid=1;                                          // 聊天室的创建者
+    optional CowBoyGameRoomBaseInfo stCowBoyGameRoomBaseInfo=3;     // 牌局的详细信息
+};
+
+message CreateCowBoyGameRoomResponse{
+    required ERROR_CODE_TYPE eErrCode = 1;                          // 错误码
+    optional CowBoyGameRoomBaseInfo stGameRoomBaseInfo=2;           // 牌局的详细信息
+};
+
+// 开始牌局
+message StartCowBoyGameRoomRequest{
+    required int64 uuid = 1;                                        // 房主uuid
+    required int64 lGameRoomId = 2;                                 // 房间ID
+}
+
+message StartCowBoyGameRoomResponse{
+    required ERROR_CODE_TYPE eErrCode = 1;                          // 错误码
+    required int64 uuid = 2;                                        // 房主uuid
+    required int64 lGameRoomId = 3;                                 // 房间ID
+    optional CowBoyGameRoomInfo stCowBoyGameRoomInfo = 4;           // 最新的牛仔房间信息
+}
+
+// 进入房间
+message EnterCowBoyGameRoomRequest{
+    required int64 uuid = 1;                                        // 进入的玩家的uuid
+    required int64 lGameRoomId = 2;                                 // 进入的房间Id
+}
+
+message EnterCowBoyGameRoomResponse{
+    required ERROR_CODE_TYPE eErrCode = 1;                          // 错误码
+    required int64 uuid = 2;                                        // 进入的玩家的uuid
+    required int64 lGameRoomId = 3;                                 // 进入的房间Id
+    optional CowBoyGameRoomInfo stCowBoyGameRoomInfo = 4;           // 最新的牛仔房间信息
+}
+
+// 加入游戏 已经进入房间后，需要买入并加入游戏后才可以下注
+message JoinCowBoyGameRequest{
+    required int64 uuid = 1;                                        // 申请加入的玩家的uuid
+    required int64 lGameRoomId = 2;                                 // 申请加入的房间Id
+}
+
+message JoinCowBoyGameResponse{
+    required ERROR_CODE_TYPE eErrCode = 1;                          // 错误码
+    required int64 uuid = 2;                                        // 申请加入的玩家的uuid
+    required int64 lGameRoomId = 3;                                 // 申请加入的房间Id
+    optional CowBoyGameRoomInfo stCowBoyGameRoomInfo = 4;           // 最新的牛仔房间信息
+}
+
+// 购买筹码 购买筹码后且已加入才可以下注
+message BuyChipsRequest{
+    required int64 uuid = 1;                                        // 申请筹码的玩家的uuid
+    required int64 lGameRoomId = 2;                                 // 申请筹码的房间Id
+    required int64 lChips = 3;                                      // 申请的筹码量
+}
+
+message BuyChipsResponse{
+    required ERROR_CODE_TYPE eErrCode = 1;                          // 错误码
+    required int64 uuid = 2;                                        // 申请加入的玩家的uuid
+    required int64 lGameRoomId = 3;                                 // 申请加入的房间Id
+    optional CowBoyUserGameInfoNet stCowBoyUserGameInfoNet = 4;     // 买入后的玩家信息
+}
+
+// 玩家下注
+message PlayerBetRequest{
+    required int64 uuid = 1;                                        // 下注的玩家的uuid
+    required int64 lGameRoomId = 2;                                 // 所在的房间Id
+    optional CowBoyBetInfos stCowBoyBetInfos = 3;                   // 下注信息 
+}
+
+message PlayerBetResponse{
+    required ERROR_CODE_TYPE eErrCode = 1;                          // 错误码
+    required int64 uuid = 2;                                        // 申请加入的玩家的uuid
+    required int64 lGameRoomId = 3;                                 // 申请加入的房间Id
+    optional CowBoyUserGameInfoNet stCowBoyUserGameInfoNet = 4;     // 下注后的玩家信息
+}
+
+// 购买上庄用的储备金
+message BuyBankChipRequest{
+    required int64 uuid = 1;                                        // 下注的玩家的uuid
+    required int64 lGameRoomId = 2;                                 // 所在的房间Id
+    required int64 lChips = 3;                                      // 购入的储备金 
+}
+
+message BuyBankChipResponse{
+    required ERROR_CODE_TYPE eErrCode = 1;                          // 错误码
+    required int64 uuid = 2;                                        // 申请加入的玩家的uuid
+    required int64 lGameRoomId = 3;                                 // 申请加入的房间Id
+    optional CowBoyGameRoomInfo stCowBoyGameRoomInfo = 4;           // 最新的牛仔房间信息
+}
+
+// 抢庄
+message CallHostRequest{
+    required int64 uuid = 1;                                        // 下注的玩家的uuid
+    required int64 lGameRoomId = 2;                                 // 所在的房间Id
+}
+
+message CallHostResponse{
+    required ERROR_CODE_TYPE eErrCode = 1;                          // 错误码
+    required int64 uuid = 2;                                        // 申请加入的玩家的uuid
+    required int64 lGameRoomId = 3;                                 // 申请加入的房间Id
+    optional CowBoyGameRoomInfo stCowBoyGameRoomInfo = 4;           // 最新的牛仔房间信息
+}
+
+// 用户主动站起
+// InitiativeStandUpReuqest
+
+
+service CowBoyGameService {
+    // 创建房间
+    rpc createCowBoyGameRoom(CreateCowBoyGameRoomRequest) returns (CreateCowBoyGameRoomResponse);
+    // 开始房间
+    rpc startCowBoyGameRoom(StartCowBoyGameRoomRequest) returns (StartCowBoyGameRoomResponse);
+    // 进入房间
+    rpc enterCowBoyGameRoom(EnterCowBoyGameRoomRequest) returns (EnterCowBoyGameRoomResponse);
+    // 加入游戏
+    rpc joinCowBoyGame(JoinCowBoyGameRequest) returns (JoinCowBoyGameResponse);
+    // 购买筹码
+    rpc buyChips(BuyChipsRequest) returns (BuyChipsResponse); 
+    // 玩家下注
+    rpc bet(PlayerBetRequest) returns (PlayerBetResponse); 
+    // 购买庄家储备金
+    rpc buyBankChip(BuyBankChipRequest) returns (BuyBankChipResponse);
+    // 抢庄
+    rpc callHost(CallHostRequest) returns (CallHostResponse);
+    // 主动站起
+    // rpc initiativeStandUp(InitiativeStandUpReuqest) returns (InitiativeStandUpResponse);
+};
+
+option java_generic_services = true;

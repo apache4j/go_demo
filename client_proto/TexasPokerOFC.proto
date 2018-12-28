@@ -1,0 +1,530 @@
+// See README.txt for information and build instructions.
+
+import "client_proto/TexasPokerCommon.proto";
+import "client_proto/TexasPoker.proto";
+
+package texaspoker;
+
+option java_package = "com.texaspoker.moment";
+option java_outer_classname = "TexasPokerOFC";
+
+// 大菠萝(OFC)房间游戏状态信息
+message OfcGameRoomInfo {
+    required OfcGameRoomBaseInfo stOfcGameRoomBaseInfo = 1;             // 大菠萝房间基本属性
+    required OFC_ROOM_GAME_STATE eOfcRoomGameState = 2;                 // 大菠萝游戏状态
+    repeated OfcUserGameInfoNet vOfcUserGameInfoNet = 3;                // 大菠萝玩家本手游戏数据，其中本手结果数据，仅在游戏处于结束状态下提供
+    optional int32 bStateChange = 4;                                    // 判断这个push是否改变了房间的游戏状态
+    optional int64 lGameHandId = 5;                                     // 每手游戏的 ID
+    repeated int64 vKickedUserIds = 6;                                  // 被禁止的玩家 ID 列表
+};
+
+// 大菠萝(OFC)游戏基本状态
+enum OFC_ROOM_GAME_STATE {
+    OFC_ROOM_GAME_STATE_GAME_WAIT = 1;                  // 每一手游戏未开始阶段
+    OFC_ROOM_GAME_STATE_GAME_START = 2;                 // 每一手游戏初始化阶段
+    OFC_ROOM_GAME_STATE_ROUND_ONE = 3;                  // 第一轮发牌阶段，17 张中的第 1 - 5 张，玩家需摆放 5 张
+    OFC_ROOM_GAME_STATE_ROUND_TWO = 4;                  // 第二轮发牌阶段，17 张中的第 6 - 8 张，玩家需摆放 2 张
+    OFC_ROOM_GAME_STATE_ROUND_THREE = 5;                // 第三轮发牌阶段，17 张中的第 9 - 11 张，玩家需摆放 2 张
+    OFC_ROOM_GAME_STATE_ROUND_FOUR = 6;                 // 第四轮发牌阶段，17 张中的第 12 - 14 张，玩家需摆放 2 张
+    OFC_ROOM_GAME_STATE_ROUND_FIVE = 7;                 // 第五轮发牌阶段，17 张中的第 15 - 17 张，玩家需摆放 2 张
+    OFC_ROOM_GAME_STATE_GAME_RESULT = 8;                // 每一手游戏结果统计、展示阶段
+    OFC_ROOM_GAME_STATE_GAME_OVER = 9;                  // 当前手游戏结束
+};
+
+// 用户个人状态变化命令
+message SCOfcGameRoomStateChange {
+    repeated int64 vUuid = 1;                           // 本条 push 涉及的所有玩家 ID 列表，在例如同步发牌下存在预摆牌时使用
+    required OfcGameRoomInfo stOfcGameRoomInfo = 2;
+};
+
+message CSOfcGameRoomStateChangeRsp {
+    optional int64 uuid = 1;
+};
+
+// 大菠萝(OFC)玩家个人牌面信息
+message OfcRowCardInfo {
+    required OFC_ROW_TYPE eOfcRowType = 1;          // 道类型
+    repeated int32 vRowCards = 2;                   // 牌面数组
+};
+
+// 大菠萝(OFC)玩家个人牌面分值信息
+message OfcRowScoreInfo {
+    required OFC_ROW_TYPE eOfcRowType = 1;          // 道类型
+    optional int64 lRowScores = 2;                  // 牌面分值，即比道分
+    optional PATTERN_TYPE ePatternType = 3;         // 每道牌的牌型
+    optional int64 lRowSuiteScores = 4;             // 牌型比分
+};
+
+// 每道牌的牌型
+enum PATTERN_TYPE {
+    PATTERN_TYPE_HIGH_CARD=1;
+    PATTERN_TYPE_ONE_PAIR=2;
+    PATTERN_TYPE_TWO_PAIR=3;
+    PATTERN_TYPE_THREE_OF_A_KIND=4;
+    PATTERN_TYPE_STRAIGHT=5;
+    PATTERN_TYPE_FLUSH=6;
+    PATTERN_TYPE_FULL_HOUSE=7;
+    PATTERN_TYPE_FOUR_OF_A_KIND=8;
+    PATTERN_TYPE_STRAIGHT_FLUSH=9;
+    PATTERN_TYPE_ROYAL_FLUSH=10;
+}
+
+// 大菠萝(OFC)游戏分道类型
+enum OFC_ROW_TYPE {
+    OFC_ROW_TYPE_TOP = 1;                           // 头道
+    OFC_ROW_TYPE_MIDDLE = 2;                        // 中道
+    OFC_ROW_TYPE_BOTTOM = 3;                        // 尾道
+    OFC_ROW_TYPE_DISCARDED = 4;                     // 弃牌列表
+};
+
+//牌谱基本信息
+message PokerOfcHistoryInfo{
+    optional int64 lSaveUuid=1;                             //牌局主人ID
+    optional int64 lGroupId=2;                              //房主所在组的id
+    optional int64 lRoomID=3;                               //牌局ID
+    optional int64 lHandID=4;                               //手ID
+    optional int32 iGameType=5;                             //9:大菠萝
+    optional int64 lTime=6;                                 //牌谱发生时间
+    optional int32 iScore=7;                                //牌局分值
+    optional int64 lGetPopularity=8;                        //当前用户输赢，（战绩即德普币）
+    optional int64 lMaxPot = 9;                             //本局最大赢取
+    optional string sPokerHistoryName=10;                   //牌谱名称
+    optional string sPokerHistoryUrl=11;                    //牌谱内部查看链接
+    optional string sPokerHistoryShareUrl=12;               //牌谱分享链接
+};
+
+//收藏大菠萝牌谱的信息
+message FavoritePokerOfcHistoryInfo{
+    required int64 lFavoriteUuid=1;                         //收藏牌谱的用户
+    required string sFavoriteName=2;                        //这个用户给这次收藏命的名
+    required PokerOfcHistoryInfo stPokerOfcHistoryInfo=3;   //收藏的牌谱
+    optional int64 lFavoriteSaveTime=4;                     //收藏牌谱的用户
+};
+
+//某人结果信息
+message PokerOfcResultUserInfo{
+    optional int64 lUuid=1;                                 //uuid
+    optional int32 iScore=2;                                //积分
+    optional int32 iWin=3;                                  //战绩
+    optional int32 iBreak=4;                                //是否爆牌 0：未爆 1：爆牌
+    optional int32 iTopScore=5;                             //头道积分
+    optional int32 iMiddleScore=6;                          //中道积分
+    optional int32 iBottomScore=7;                          //尾道积分
+    repeated int32 vTopCards=8;                             //头道手牌
+    repeated int32 vMiddleCards=9;                          //中道手牌
+    repeated int32 vBottomCards=10;                         //尾道手牌
+    repeated int32 vDiscardHands=11;                        //弃牌列表
+    optional PATTERN_TYPE eTopPattern=12;                   //头道牌型
+    optional PATTERN_TYPE eMiddlePattern=13;                //中道牌型
+    optional PATTERN_TYPE eBottomPattern=14;                //尾道牌型
+    optional int32 iDealer=15;                              //是否庄位 0：否 1：是
+    optional int32 iFantasy=16;                             //范特西次数
+}
+//上局回顾结构体
+message PokerOfcHandResult{
+    optional int64 lRoomId = 1;                                //牌局 ID
+    optional int64 lHandId = 2;                                //手数 ID
+    repeated PokerOfcResultUserInfo vPokerOfcResultUserInfo=3; //每个参与牌局的人的信息
+}
+
+//牌谱保存结构体
+message PokerOfcHandSaveInfo{
+    optional PokerOfcHistoryInfo baseInfo=1;                     //牌谱基本信息
+    repeated PokerOfcResultUserInfo vPokerOfcResultUserInfo=2;   //每个参与牌局的人的信息
+    repeated PokerHandAliasInfo aliases=3;                       //hand的每个用户起的别名
+}
+
+// 大菠萝(OFC)玩家本手游戏数据
+message OfcUserGameInfoNet {
+    required UserBaseInfoNet stUserInfo = 1;                // 玩家基本信息
+    repeated OfcRowCardInfo vOfcRowCardInfo = 2;            // 玩家个人牌面信息
+    repeated OfcRowScoreInfo stOfcRowScoreInfo = 3;         // 各道得分
+    optional int64 iScoreInVictory = 4;                     // 全胜得分
+    optional int32 bFoul = 6;                               // 本手是否爆牌
+    required OFC_USER_GAME_STATE eOfcUserGameState = 7;     // 玩家游戏状态
+    required int32 bGameRoleDealer = 8;                     // 玩家是否为庄家位
+    required int64 lRoomId = 9;                             // 所在房间 ID，用于断线重连
+    optional int64 lRemainStacks = 10;                      // 玩家剩余记分牌数量，用于断线重连
+    optional int32 bBuyin = 11;                             // 玩家是否可带入，用于断线重连
+    optional int64 lBettingId = 12;                         // 行动 ID
+    optional int32 lBuyinStacks = 13;                       // 玩家带入数量，用于断线重连
+    optional int64 lBuyinClubId = 14;                       // 带入所在的俱乐部
+    optional int32 iUserHandId = 15;                        // 该用户的手数 ID
+    optional int64 lPlacingEnterTime = 16;                  // 玩家进入摆牌状态时的时间戳
+    repeated int32 vInPlacingCards = 17;                    // 玩家当前轮待摆牌数据，请据 eOfcUserGameState 具体判断数据有效性
+    optional int32 bCurrentInFantasy = 18;                  // 当前手是否处于范特西模式，本字段始终有效
+    optional int32 bNextEnterFantasy = 19;                  // 下一手是否将进入范特西模式，本字段仅在结算状态有效
+    optional int64 lTimesRemainInFantasy = 20;              // 当前手为连续进入范特西模式的次数，起始于 1，本字段始终有效
+    optional int32 bWaitingBuyinConfirmation = 21;          // 是否处于等待房主确认带入请求状态
+    optional int64 lBuyinTime = 22;                         // 发起请求带入的时间
+    optional int32 bLeaveTable = 23;                        // 玩家是否处于离桌状态
+    optional int64 lLeaveTableEnterTime = 24;               // 玩家是否进入离桌状态时的时间戳
+    optional int32 bInDelegate = 25;                        // 玩家是否处于托管模式
+    optional int64 iDelayDuration = 26;                     // 玩家使用延时道具总时长
+    optional int32 iDelayCost = 27;                         // 玩家使用延时道具单次消耗的德扑币数量
+    optional int32 iDelayTimeUnit = 28;                     // 玩家使用延时道具单次延长的摆牌时间
+    optional int32 iDelayTotalTimes = 29;                   // 玩家已使用延时道具总次数
+    optional int32 bInForcedBuyIn = 30;                     // 玩家是否处于不足最低入局分而补分的状态
+    optional int64 lForcedBuyInEnterTime = 31;              // 玩家进入不足最低入局分而补分的时间
+};
+
+// 大菠萝(OFC)玩家游戏状态
+enum OFC_USER_GAME_STATE {
+    OFC_USER_GAME_STATE_STANDBY = 1;                        // 玩家正在旁观的状态
+    OFC_USER_GAME_STATE_WAIT = 2;                           // 入座后且非行动中的等待状态
+    OFC_USER_GAME_STATE_PLACING = 3;                        // 玩家处于摆牌中（通用于同时发牌 & 顺序发牌模式）
+    OFC_USER_GAME_STATE_PLACED = 4;                         // 玩家已完成摆牌（通用于同时发牌 & 顺序发牌模式）
+    OFC_USER_GAME_STATE_PRE_PLACING = 5;                    // 玩家处于预摆牌（仅适用于同时发牌模式）
+};
+
+// 创建大菠萝快速房间
+message CSCreateQuickOfcGameRoom {
+    required int64 uuid = 1;
+    required string sRoomName = 2;                              // 房间名称
+    optional OFC_PROGRESSIVE_MODE eOfcProgressiveMode = 3;      // 游戏模式
+    optional int64 lPoint = 4;                                  // 分值，分值x倍数x100=固定带入量
+    optional int64 lBuyInMultiple = 5;                          // 带入倍数，分值x带入倍数x100=固定带入量
+    optional int64 lMinimumToContinue = 6;                      // 最低入局分
+    optional int64 lRoomTimeLimit = 7;                          // 牌局时间上限，秒
+    optional int32 iRoomSeats = 8;                              // 座位数
+    optional int32 iPlacingTimeUpperLimit = 9;                  // 摆牌时间上限
+    optional int32 iThreeOfATypeInProgressive = 10;             // 三条进入范特西模式的发牌张数
+    optional OFC_DEAL_CARDS_TYPE eOfcDealCardsType = 11;        // 发牌顺序
+    optional int32 bEnableJoker = 12;                           // 是否开启癞子模式
+    optional int32 bBuyinControl = 13;                          // 是否开启控制玩家带入
+    optional int32 bIpLimit = 14;                               // 是否开启 IP 限制
+    optional int32 bGpsLimit = 15;                              // 是否开启 GPS 限制
+    optional int32 bEnableExitAnytime = 16;                     // 是否开启提前退出功能
+    optional int32 bPaidStart = 17;                             // 是否付费开局，默认0是不付费，1付费
+};
+
+message SCCreateQuickOfcGameRoomRsp {
+    required ERROR_CODE_TYPE eErrCode = 1;
+    optional OfcQuickGameRoomInfo stOfcQuickGameRoomInfo = 2;
+};
+
+// 开启大菠萝快速房间内游戏
+message CSStartQuickOfcGameRoom {
+    required int64 uuid = 1;
+    required int64 lOfcGameRoomId = 2;                          // 牌局 ID
+};
+
+message SCStartQuickOfcGameRoomRsp {
+    required ERROR_CODE_TYPE eErrCode = 1;
+    optional OfcQuickGameRoomInfo stOfcQuickGameRoomInfo = 2;   // 开启游戏的快速房间信息
+};
+
+// 获取个人相关快速房间信息
+message CSGetMyQuickOfcGameRoom {
+    required int64 uuid = 1;
+};
+
+message SCGetMyQuickOfcGameRoomRsp {
+    required ERROR_CODE_TYPE eErrCode = 1;
+    repeated OfcQuickGameRoomInfo vOfcQuickGameRoomInfos = 2;
+};
+
+// 创建大菠萝房间
+message CSCreateOfcGameRoom {
+    required int64 uuid = 1;
+    required string sRoomName = 2;                              // 房间名称
+    optional int64 lChatRoomId = 3;                             // 房间来源的群组 ID
+    optional OFC_PROGRESSIVE_MODE eOfcProgressiveMode = 4;      // 游戏模式
+    optional int64 lPoint = 5;                                  // 分值
+    optional int64 lBuyInMultiple = 6;                          // 带入倍数
+    optional int64 lMinimumToContinue = 7;                      // 最低入局分
+    optional int64 lRoomTimeLimit = 8;                          // 牌局时间上限，秒
+    optional int32 iRoomSeats = 9;                              // 座位数
+    optional int32 iPlacingTimeUpperLimit = 10;                 // 摆牌时间上限
+    optional int32 iThreeOfATypeInProgressive = 11;             // 三条进入范特西模式的发牌张数
+    optional OFC_DEAL_CARDS_TYPE eOfcDealCardsType = 12;        // 发牌顺序
+    optional int32 bEnableJoker = 13;                           // 是否开启癞子模式
+    optional int32 bBuyinControl = 14;                          // 是否开启控制玩家带入
+    optional int32 bIpLimit = 15;                               // 是否开启 IP 限制
+    optional int32 bGpsLimit = 16;                              // 是否开启 GPS 限制
+    optional int64 lSyncedLeagueId = 17;                        // 本字段请赋值 0 代表不同步到联盟，或赋值待同步的联盟 ID 代表同步到联盟
+    optional CREATE_ROOM_TYPE eCreateRoomType = 18;             // 是由那种类型的聊天室创建的牌局
+    optional int32 bEnableExitAnytime = 19;                     // 是否开启提前退出功能
+    optional int32 bPaidStart = 20;                             // 是否付费开局，默认0是不付费，1付费
+};
+
+// 创建大菠萝房间回包
+message SCCreateOfcGameRoomRsp {
+    required ERROR_CODE_TYPE eErrCode = 1;
+    optional OfcGameRoomBaseInfo stOfcGameRoomBaseInfo = 2;         // 已创建的大菠萝房间基本属性
+    optional UserBaseInfoNet stUserBaseInfoNet = 3;                 // 最新的创建玩家数据
+};
+
+// 进入大菠萝房间
+message CSEnterOfcGameRoom {
+    required int64 uuid = 1;
+    optional int64 lOfcGameRoomId = 2;                              // 房间 ID
+    optional int64 lClubId = 3;                                     // 前端上传俱乐部 ID，用于下行携带
+    optional string sClubName = 4;                                  // 前端上传俱乐部名称，用于下行携带
+};
+
+message SCEnterOfcGameRoomRsp {
+    required ERROR_CODE_TYPE eErrCode = 1;
+    optional OfcGameRoomInfo stOfcGameRoomInfo = 2;                 // 进入的牌局信息
+    optional int64 lClubId = 3;                                     // 前端上传俱乐部 ID，用于下行携带
+    optional string sClubName = 4;                                  // 前端上传俱乐部名称，用于下行携带
+    optional string sCryptCode= 5;                                  // 如果是快速局的话，则为快速码
+};
+
+// 入座大菠萝房间
+message CSSitDownOfcGameRoom {
+    required int64 uuid = 1;
+    required int64 lOfcGameRoomId = 2;                              // 房间 ID
+    required int32 iSeat = 3;                                       // 座位号
+};
+
+message SCSitDownOfcGameRoomRsp {
+    required ERROR_CODE_TYPE eErrCode = 1;
+    optional OfcGameRoomInfo stOfcGameRoomInfo = 2;                 // 离开的牌局信息
+};
+
+// 取消托管大菠萝房间
+message CSCancelDelegateOfcGameRoom {
+    required int64 uuid = 1;
+    required int64 lOfcGameRoomId = 2;                              // 房间 ID
+};
+
+message SCCancelDelegateOfcGameRoomRsp {
+    required ERROR_CODE_TYPE eErrCode = 1;
+    required int64 lOfcGameRoomId = 2;                              // 房间 ID
+};
+
+// 带入大菠萝房间
+message CSOfcBuyBuyIn {
+    required int64 uuid = 1;
+    required int64 lGameRoomId = 2;
+    optional int64 lPoints = 3;
+    optional int64 lClubId = 4;                                     // 带入玩家所在俱乐部
+};
+
+message SCOfcBuyBuyInRsp {
+    required ERROR_CODE_TYPE eErrCode = 1;
+    optional OfcGameRoomInfo stOfcGameRoomInfo = 2;                 // 带入的牌局信息
+    optional UserBaseInfoNet stUserBaseInfoNet = 3;                 // 更新玩家数据
+    optional int32 bWaitingBuyinConfirmation = 4;
+    optional int64 lBuyinTime = 5;                                  // 带入发起时间
+    optional int64 lGameRoomId = 6;                                 // 房间 ID
+};
+
+// 设置大菠萝房间带入控制
+message CSSetOfcBuyinControlState {
+    required int64 uuid = 1;                                        // 房主玩家 ID
+    required int64 lGameRoomId = 2;                                 // 房间 ID
+    optional int32 bBuyinControl = 3;                               // 是否开启带入控制
+};
+
+message SCSetOfcBuyinControlStateRsp {
+    required ERROR_CODE_TYPE eErrCode = 1;
+    optional OfcGameRoomBaseInfo stOfcGameRoomBaseInfo = 2;         // 房间详细信息
+    optional int64 lGameRoomId = 3;                                 // 房间 ID
+};
+
+// 暂停大菠萝房间游戏
+message CSPauseOfcGame {
+    required int64 uuid = 1;                                        // 房主玩家 ID
+    required int64 lGameRoomId = 2;                                 // 房间 ID
+    required int32 bPauseGame = 3;                                  // 是否暂停游戏
+};
+
+message SCPauseOfcGameRsp {
+    required ERROR_CODE_TYPE eErrCode = 1;
+    optional OfcGameRoomBaseInfo stOfcGameRoomBaseInfo = 2;         // 大菠萝房间基本属性
+    optional int64 lGameRoomId = 3;                                 // 房间 ID
+};
+
+// 结束大菠萝房间
+message CSEndUpOfcGame {
+    required int64 uuid = 1;                                        // 房主玩家 ID
+    required int64 lGameRoomId = 2;                                 // 房间 ID
+};
+
+message SCEndUpOfcGameRsp {
+    required ERROR_CODE_TYPE eErrCode = 1;
+    optional int64 lGameRoomId = 2;                                 // 房间 ID
+};
+
+// 大菠萝游戏动作
+message CSPlaceCards {
+    required int64 uuid = 1;
+    repeated OfcRowCardInfo vOfcRowCardInfo = 2;                    // 玩家个人牌面信息
+    required int64 lRoomId = 3;
+    optional int64 lBettingId = 4;
+};
+
+message SCPlaceCardsRsp {
+    required ERROR_CODE_TYPE eErrCode = 1;
+    optional int64 lRoomId = 2;
+    optional int64 lBettingId = 3;
+};
+
+// 获取大菠萝房间进行状态
+message CSGetOfcGameRoomInfoByRoomId {
+    required int64 uuid = 1;
+    required int64 lGameRoomId = 2;
+};
+
+message SCGetOfcGameRoomInfoByRoomIdRsp {
+    required ERROR_CODE_TYPE eErrCode = 1;
+    optional OfcGameRoomInfo stOfcGameRoomInfo = 2;
+    optional int64 lGameRoomId = 3;
+};
+
+// 获取大菠萝房间基本属性
+message CSGetOfcGameRoomBaseInfo {
+    required int64 lGameRoomId = 1;
+    optional int64 uuid = 2;
+};
+
+message SCGetOfcGameRoomBaseInfoRsp {
+    required ERROR_CODE_TYPE eErrCode = 1;
+    optional OfcGameRoomBaseInfo stOfcGameRoomBaseInfo = 2;
+};
+
+// 获取旁观列表
+message CSGetStandByUuids {
+    required int64 lGameRoomId = 1;                                 // 房间 ID
+};
+
+message SCGetStandByUuidsRsp {
+    required ERROR_CODE_TYPE eErrCode = 1;
+    repeated int64 vStandingByUuids = 2;                            // 正在旁观的人的信息
+    repeated int64 vStandByUuids = 3;                               // 所有的buyin信息
+};
+
+//获取试试账单信息
+message CSGetOfcStandByList{
+    required int64 uuid=1;                                   //要获取账单的用户
+    optional int64 lRoomID=2;                                //要获取的房间的账单
+};
+
+message SCGetOfcStandByListRsp{
+    required ERROR_CODE_TYPE eErrCode=1;
+    optional int64 lRoomID=2;                                //要获取的房间的账单
+    repeated UserBaseInfoNet vPlays=3;                        //玩家列表
+    repeated UserBaseInfoNet vStandBysOnline=4;               //旁观在线观列表
+    repeated UserBaseInfoNet vStandBysOffline=5;              //旁观不在线观列表
+};
+
+// 大菠萝房间系统消息
+message OfcGameRoomPushMsg {
+    required int64 lMsgId = 1;                                      // 消息 ID
+    required GAME_ROOM_MESSAGE_TYPE eGameMessageType = 2;           // push 类型
+    optional OfcUserGameInfoNet stFromUser = 3;                     // push 涉及的玩家
+    required string sMsg = 4;                                       // 系统消息内容
+    required int64 lCreateTime = 5;                                 // 创建时间的时间戳
+    optional OfcGameRoomInfo stOfcGameRoomInfo = 6;                 // 牌局信息
+    optional int32 iPos = 7;
+    optional int32 iThinkingInterval = 8;                           // 思考时间间隔
+    optional int64 lClubId = 9;                                     // 俱乐部 ID
+    optional string sClubName = 10;                                 // 俱乐部名称
+};
+
+// 推送大菠萝房间系统消息
+message SCSystemOfcGameRoomMsg {
+     repeated OfcGameRoomPushMsg vMsgs = 1;                         // push 涉及的房间
+};
+
+// 推送大菠萝房间系统消息回包
+message CSSystemOfcGameRoomMsgRsp {
+    required int64 uuid = 1;
+    repeated int64 vMsgIds = 2;
+};
+
+//离开大菠萝牌局
+message CSLeaveOfcGameRoom{
+    required int64 uuid=1;
+    required int64 lRoomID=2;
+};
+
+message SCLeaveOfcGameRoomRsp{
+    required ERROR_CODE_TYPE eErrCode = 1;                        //命令是否成功 0 成功 1 不成功
+    optional int64 lRoomID = 2;
+};
+
+// 同意 & 拒绝大菠萝的代入
+message CSOfcBuyinAction{
+    required int64 uuid=1;                                      //进行买入控制的用户，即房主
+    required int64 lMsgID=2;                                    //买入控制相关的ID
+    required int64 lGameRoomID=3;                               //进行买入控制的房间
+    required int64 lActionUuid=4;                               //买入请求的用户
+    required BUYIN_CONTROL_TYPE eBuyinControlMessageType=5;     //买入控制处理类型
+};
+
+message SCOfcBuyinActionRsp{
+    required ERROR_CODE_TYPE eErrCode=1;
+    optional int64 lActionUuid=2;                               //买入请求的用户
+    optional int64 lGameRoomID=3;                               //上来的房间id
+    optional int64 lMsgID = 4;                                  //本条msg的唯一标识
+    optional BUYIN_CONTROL_TYPE eBuyinControlMessageType=5;     //买入控制处理类型
+};
+
+//强制站起
+message CSOfcForceStandup{
+    required int64 uuid=1;                                                                      //操作的用户的uuid
+    required int64 lGameRoomId=2;                                                               //游戏房间id
+    required int32 lForceStandUpUuid=3;                                                         //被站起的用户的uuid
+};
+
+message SCOfcForceStandupRsp{
+    required ERROR_CODE_TYPE eErrCode=1;
+    optional int64 lGameRoomId = 2;
+    optional int64 lForceStandUpUuid=3;
+};
+
+//解散牌局
+message CSCancelOfcGame{
+    required int64 uuid = 1;                                                                    //用户的uuid
+    required int64 lGameRoomID = 2;                                                             //用户要解散的牌局
+};
+
+message SCCancelOfcGameRsp{
+    required ERROR_CODE_TYPE eErrCode=1;
+    optional int64 lGameRoomID = 2;                                                             //用户要解散的牌局
+};
+
+//延时道具
+message CSOfcUseDelayItem{
+    required int64 uuid=1;
+    required int64 lGameRoomID=2;
+    optional int64 lBettingID=3;
+};
+
+message SCOfcUseDelayItemRsp{
+    required ERROR_CODE_TYPE eErrCode = 1;                                  //0成功，1失败
+    optional UserBaseInfoNet stUserBaseInfoNet = 2;                         //使用后返回的结果
+    optional int64 lBettingID=3;
+    optional int64 lGameRoomID=4;                                           //牌局的id
+    optional int32 iDelayTotalTimes = 5;                                    //已经使用的次数
+    optional int64 lActTime = 6;                                            //用户做动作的时间
+    optional int64 iDelayLong = 7;                                          //延时的长度
+    optional int32 iDelayCost = 8;                                          //延时需要的金币
+    optional int32 iDelaySingleTime = 9;                                    //每次延时的时间
+};
+
+//获取联盟牌局相关的俱乐部
+message CSGetOfcGameRoomLeagueClubs{
+    required int64 uuid = 1;                                                                    //用户的uuid
+    required int64 lGameRoomID = 2;                                                             //需要看牌的牌局
+};
+
+message SCGetOfcGameRoomLeagueClubsRsp{
+    required ERROR_CODE_TYPE eErrCode=1;
+    optional int64 lGameRoomID = 2;                                                             //需要看牌的牌局
+    repeated ClubBaseInfo vClubBaseInfos = 3;                                                   //和联盟牌局相关的俱乐部基本信息
+};
+
+// 不足最低分玩家放弃补充记分牌
+message CSDismissAddonBuyin {
+    required int64 uuid = 1;
+    required int64 lGameRoomId = 2;
+};
+
+message SCDismissAddonBuyinRsp {
+    required ERROR_CODE_TYPE eErrCode = 1;
+    optional int64 lGameRoomId = 2;
+};

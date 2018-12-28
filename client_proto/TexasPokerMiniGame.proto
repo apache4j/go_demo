@@ -1,0 +1,119 @@
+import "client_proto/TexasPokerCommon.proto";
+import "client_proto/TexasPokerCmd.proto";
+package texaspoker;
+
+option java_package = "com.texaspoker.moment";
+option java_outer_classname = "TexasPokerMiniGame";
+
+
+
+//牌型
+enum PATTERNS_TYPE {
+
+  NONE =  9000;         //未中任何牌型
+  ONE_PAIR_JJ = 9001;    //不小于对JJ
+  TWO_PAIR = 9002;
+  THREE_OF_A_KIND = 9003;
+  STRAIGHT = 9004;
+  FLUSH = 9005;
+  FULL_HOUSE = 9006;
+  FOUR_OF_A_KIND = 9007;
+  STRAIGHT_FLUSH = 9008;
+  ROYAL_FLUSH = 9009;
+
+}
+
+
+//比牌结果
+enum CHECK_RESULT{
+	RESULT_LOST = 9000; //玩家输
+	RESULT_WIN = 9001;  //玩家赢
+	RESULT_DRAW = 9002;     //平局
+
+}
+
+//游戏开始命令
+message CSMiniGameIni{
+    required int64 uuid=1;
+  
+};
+message SCMiniGameIniRsp{
+    required ERROR_CODE_TYPE eErrorCode = 1;             //CODE_SUCCESS成功，其他失败
+	required int32 iFlag = 2;                            //当前玩家状态 0:无状态 1：有状态
+	optional TEXAS_CMD eCmd = 3;                         //当前命令，当iFlag=1时有值
+	optional int32 iPoolCoin = 4;                        //当前奖池，当iFlag=1时有值
+	optional int32 iCurCoin = 5;                         //当前德扑币数，当iFlag=1时有值
+
+    repeated int32 vCmd_start_cards = 6;                 //返回5张牌
+
+	optional PATTERNS_TYPE eCmd_change_pattern = 7;      //中的牌型
+	repeated int32 vCmd_change_seqs = 8 ;                //保留的牌的序号
+	repeated int32 vCmd_change_cards = 9;                //当前5张手牌
+	
+	optional int32 iCmd_double_card = 10;                 //返回一张牌
+
+	optional CHECK_RESULT eCmd_check_result= 11;         //玩家输赢结果
+	optional int32 iCmd_check_seq= 12;                   //选中牌的序号 ，第一张牌已经给出，比如选中第二张牌，值为1，以此类推
+	repeated int32 vCmd_check_cards = 13;                //当前5张手牌（包含选中的牌）
+}
+
+//游戏开始命令
+message CSMiniGameStart{
+    required int64 uuid=1;
+    required int32 iBet=2;			//赔率值0,1,2,3,4 五种,按数组下标，减少没必要的处理
+  
+};
+message SCMiniGameStartRsp{
+    required ERROR_CODE_TYPE eErrorCode = 1;   //CODE_SUCCESS成功，其他失败
+    repeated int32 vCards = 2;       //返回5张牌
+	optional int32 iCurCoin= 3;      //返回玩家当前德扑币数
+}
+
+//换牌命令
+message CSMiniGameChange{
+    required int64 uuid=1;
+    repeated int32 vSeqs=2;			//保留的牌，比如保留第一张和第三张，传值0,2
+  
+};
+message SCMiniGameChangeRsp{
+    required ERROR_CODE_TYPE eErrorCode = 1;   //CODE_SUCCESS成功，其他失败
+	optional int32 iPoolCoin= 2;          //奖池中德扑币，未中牌型奖池中德扑币为0，中牌型根据中的牌型大小翻倍
+	optional PATTERNS_TYPE ePattern = 3;  //中的牌型
+    repeated int32 vCards = 4 ;             //换的牌
+}
+
+//翻倍命令
+message CSMiniGameDouble{
+    required int64 uuid=1;
+  
+};
+message SCMiniGameDoubleRsp{
+    required ERROR_CODE_TYPE eErrorCode = 1;   //CODE_SUCCESS成功，其他失败
+	optional int32 iCard= 2;         //返回一张牌
+}
+
+//选牌比大小命令
+message CSMiniGameCheck{
+    required int64 uuid=1;
+	required int32 iSeq= 2;          //选中牌的序号 ，第一张牌已经给出，比如选中第二张牌，值为1，以此类推
+  
+};
+message SCMiniGameCheckRsp{
+    required ERROR_CODE_TYPE eErrorCode = 1;   //CODE_SUCCESS成功，其他失败
+	optional CHECK_RESULT eResult= 2;          //玩家输赢结果
+	optional int32 iPoolCoin= 3;     //奖池中德扑币数，当玩家赢了(iWin=1)，奖池中德扑币数翻倍，当玩家输了(iWin=1),奖池中德扑币为0
+	repeated int32 vCards = 4;       //返回4张牌（包含选中的牌）
+}
+
+//退出命令
+message CSMiniGameExit{
+    required int64 uuid=1;
+  
+};
+message SCMiniGameExitRsp{
+    required ERROR_CODE_TYPE eErrorCode = 1;   //CODE_SUCCESS成功，其他失败
+}
+
+
+
+

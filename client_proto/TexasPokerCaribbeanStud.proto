@@ -1,0 +1,135 @@
+import "client_proto/TexasPokerCommon.proto";
+package texaspoker;
+
+option java_package = "com.texaspoker.moment";
+option java_outer_classname = "TexasPokerCaribbeanStud";
+
+
+
+//牌型
+enum CARIBBEAN_PATTERNS_TYPE {
+
+  HIGH_CARD =  9000;    
+  ONE_PAIR = 9001;    
+  TWO_PAIR = 9002;
+  THREE_OF_A_KIND = 9003;
+  STRAIGHT = 9004;
+  FLUSH = 9005;
+  FULL_HOUSE = 9006;
+  FOUR_OF_A_KIND = 9007;
+  STRAIGHT_FLUSH = 9008;
+  ROYAL_FLUSH = 9009;
+
+}
+//玩家动作
+enum CHECK_ACTION{
+	ACTION_FOLD = 9000;                          //fold
+	ACTION_RAISE = 9001;                         //raise
+
+}
+
+//比牌结果
+enum CARIBBEAN_CHECK_RESULT{
+	RESULT_LOST = 9000;                          //玩家输
+	RESULT_WIN = 9001;                           //玩家赢
+	RESULT_DRAW = 9002;                          //平局
+}
+//中奖用户消息结构体
+message WinPlayerInfo{
+    optional string sNickName = 1;               //玩家昵称
+	optional CARIBBEAN_PATTERNS_TYPE ePattern = 2;         //中的牌型
+	optional int64 lWinCoin = 3;                 //赢取的德扑币
+}
+
+//游戏初始化命令
+message CSCaribbeanStudIni{
+    required int64 uuid = 1;
+  
+};
+message SCCaribbeanStudIniRsp{
+    required ERROR_CODE_TYPE eErrorCode = 1;     //CODE_SUCCESS成功，其他失败
+	optional int64 lPool = 2;                    //当前彩池金额
+	optional int64 lCurCoin = 3;                 //当前玩家德扑币数
+	optional int64 lPond = 4;                    //彩池投注金额
+	optional int64 lMinBet = 5;                  //最小下注金额
+}
+
+//游戏开始命令
+message CSCaribbeanStudStart{
+    required int64 uuid = 1;
+	required int64 lChip = 2;                   //用户下注筹码，比如1,5,10,20不同的德扑币
+    required int32 iBet = 3;			        //是否投注彩池，0未投注 1：投注
+  
+};
+message SCCaribbeanStudStartRsp{
+    required ERROR_CODE_TYPE eErrorCode = 1;    //CODE_SUCCESS成功，其他失败
+    repeated int32 vPlayerCards = 2;            //玩家5张手牌
+	optional CARIBBEAN_PATTERNS_TYPE ePlayerPattern = 3;  //玩家中的牌型
+	optional int32 iDealerCard = 4;             //庄家1张手牌
+	optional int64 lCurCoin = 5;                //当前玩家德扑币数
+	optional int32 iWinPool = 6;                //是否中彩池，0：未中 1：中
+    optional int64 lWinCoin = 7;                //赢取的彩池德扑币数
+	optional int64 lPool = 8;                   //当前彩池金额
+	
+}
+
+//Check命令
+message CSCaribbeanStudCheck{
+    required int64 uuid = 1;
+	required CHECK_ACTION eAction= 2;            //玩家动作,fold或者raise
+
+};
+message SCCaribbeanStudCheckRsp{
+    required ERROR_CODE_TYPE eErrorCode = 1;     //CODE_SUCCESS成功，其他失败
+	repeated int32 vDealerCards = 2;             //庄家4张手牌
+	optional CARIBBEAN_PATTERNS_TYPE eDealerPattern = 3;   //庄家牌型
+	optional int32 iValid = 4;                   //庄家牌型是否有效 0：无效 1：有效
+	optional CARIBBEAN_CHECK_RESULT eResult = 5;           //玩家输赢结果
+	optional int64 lCurCoin = 6;                 //当前玩家德扑币数
+	optional int64 lPool = 7;                    //当前彩池金额
+
+}
+
+//刷新彩池命令，比如每10秒刷新一次
+message CSCaribbeanStudRefresh{
+    required int64 uuid = 1;
+	
+};
+message SCCaribbeanStudRefreshRsp{
+    required ERROR_CODE_TYPE eErrorCode = 1;     //CODE_SUCCESS成功，其他失败
+	optional int64 lPool = 2;                    //当前彩池金额
+	repeated WinPlayerInfo vInfos = 3;           //中彩池的用户列表
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

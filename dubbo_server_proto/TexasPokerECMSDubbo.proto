@@ -1,0 +1,445 @@
+// See README.txt for information and build instructions.
+
+import "client_proto/TexasPokerCommon.proto";
+import "client_proto/TexasPokerHttp.proto";
+import "server_proto/TexasPokerServiceData.proto";
+package texaspoker;
+
+
+option java_package = "com.texaspoker.moment";
+option java_outer_classname = "TexasPokerECMSDubbo";
+
+
+////////////////////////////////////////////////////////////////////////////
+//给用户发送消息接口
+////////////////////////////////////////////////////////////////////////////
+message SendSystemMSGToUsersRequest{
+    required int64 uuid = 1;                //发起请求的用户ID
+    optional NEW_SYSTEM_MESSAGE_TYPE eNewSystemMessageType=2;               //系统消息类型
+    optional SYSTEM_MESSAGE_CONTENT_TYPE eSystemMessageContentType = 3;     //通知跳转类型
+    optional string sSystemMsgTitle = 4;                                    //系统消息标题
+    optional string sSystemMsgSummary = 5;                                  //系统消息简介
+    optional string sSystemMsgDetail = 6;                                   //系统消息详情
+    optional string sSystemMsgUrl = 7;                                      //系统消息url
+    optional string sSystemImgUrl = 8;                                      //系统消息配图url
+    optional SYSTEM_MESSAGE_BENFIT_TYPE eSystemMessageBenfitType=9;         //如果系统消息是SYSTEM_MESSAGE_BENEFITS型的，需要设置福利类型
+    optional int64 iCoin=10;                                                //系统消息，给予的钻石数量
+    optional int64 iPopularity=11;                                          //系统消息，给予的德扑币数量
+    repeated int64 vUsers=12;                                               //系统消息针对的对象
+    optional SERVICE_LANGUAGE_TYPE eLanguageType=13;                        //设置消息的语言类型
+    optional DEVICE_TYPE eDeviceType=14;                                    //设置消息的设备类型
+};
+
+message SendSystemMSGToUsersResponse{
+    required int32 iErrorCode = 1;
+};
+
+
+////////////////////////////////////////////////////////////////////////////
+//获取广告条协议
+////////////////////////////////////////////////////////////////////////////
+message GetAllBannerInfoRequest{
+    required int64 uuid=1;                                                          //用户的uuid
+    optional SERVICE_LANGUAGE_TYPE eLanguageType=2;                                         //获取的banner的语言类型
+}
+
+message GetAllBannerInfoResponse{
+    required int32 iErrCode = 1;
+    repeated BannerInfo vActiveBannerInfos=2;                                        //目前显示的三条广告
+    repeated BannerInfo vInActiveBannerInfos=3;                                      //目前没有显示，历史上曾经设置过的广告
+}
+
+////////////////////////////////////////////////////////////////////////////
+//设置广告的协议
+////////////////////////////////////////////////////////////////////////////
+message SetBannerInfoRequest{
+    required int64 uuid=1;                                                      //用户的uuid
+    required int64 lBannerID=2;                                                 //如果是0，代表新添加一条
+    required string sImageUrl=3;                                                //图片地址
+    required string sTargetUrl=4;                                               //目标网页
+    optional int32 bActive=5;                                                   //是否被激活
+    optional SERVICE_LANGUAGE_TYPE eLanguageType=6;                                     //设置的banner的语言类型
+}
+
+message SetBannerInfoResponse{
+    required int32 iErrCode = 1;
+}
+
+////////////////////////////////////////////////////////////////////////////
+//系统消息相关
+////////////////////////////////////////////////////////////////////////////
+enum SYSTEM_MESSAGE_BENFIT_TYPE
+{
+    SYSTEM_MESSAGE_BENFIT_COIN = 1;                                             //钻石福利
+    SYSTEM_MESSAGE_BENFIT_POPULARITY = 2;                                       //德扑币福利
+};
+
+message SystemMsgCMSInfo{
+    required int64 lSystemMsgID = 1;                                            //系统消息ID
+    required NEW_SYSTEM_MESSAGE_TYPE eSystemMessageType=2;                      //系统消息类型
+    optional string sSystemMsgTitle = 3;                                        //系统消息标题
+    optional int64 lSystemSendTime = 4;                                         //系统消息发送时间
+    optional int64 lReceiveTime = 5;                                            //系统消息收到的次数
+};
+
+
+////////////////////////////////////////////////////////////////////////////
+//根据类型获取所有消息
+////////////////////////////////////////////////////////////////////////////
+message GetSystemMsgsByTypeCMSRequest{
+    required int64 uuid=1;                                                                  //权限检查，目前必须是100
+    required NEW_SYSTEM_MESSAGE_TYPE eSystemMessageType=2;                                  //获取的消息类型
+    required int32 iOffset=3;                                                               //偏移量
+    required int32 iNum=4;                                                                  //获取的数量
+};
+
+message GetSystemMsgsByTypeCMSResponse{
+    required int32 iErrCode = 1;                                       //获取的数量
+    repeated SystemMsgCMSInfo vSystemMsgCMSInfos=2;                                         //返回的消息数据，所有类型的消息混在一起，不单独拆分
+    optional int32 iOffset=3;                                                               //偏移量
+    optional int32 iNum=4;                                                                  //获取的数量
+};
+
+////////////////////////////////////////////////////////////////////////////
+//获取信息详情
+////////////////////////////////////////////////////////////////////////////
+message GetSystemMsgByIDCMSRequest{
+    required int64 uuid=1;                                                                  //获取消息的用户
+    required int64 lSystemMsgID=2;                                                          //要获取的消息的ID
+};
+
+message GetSystemMsgByIDCMSResponse{
+    required int32 iErrCode=1;
+    optional SystemMsgInfo stSystemMsgInfo=2;                                               //要获取的消息的详情
+};
+
+
+////////////////////////////////////////////////////////////////////////////
+//发送信息详情
+////////////////////////////////////////////////////////////////////////////
+message SendSystemMsgCMSRequest{
+    required int64 uuid=1;                                                  //获取消息的用户
+    optional NEW_SYSTEM_MESSAGE_TYPE eNewSystemMessageType=2;               //系统消息类型
+    optional SYSTEM_MESSAGE_CONTENT_TYPE eSystemMessageContentType = 3;     //通知跳转类型
+    optional string sSystemMsgTitle = 4;                                    //系统消息标题
+    optional string sSystemMsgSummary = 5;                                  //系统消息简介
+    optional string sSystemMsgDetail = 6;                                   //系统消息详情
+    optional string sSystemMsgUrl = 7;                                      //系统消息详情
+    optional bytes vSystemMsgImgData=8;                                     //系统消息配图
+    optional SYSTEM_MESSAGE_BENFIT_TYPE eSystemMessageBenfitType=9;         //如果系统消息是SYSTEM_MESSAGE_BENEFITS型的，需要设置福利类型
+    optional int64 iCoin=10;                                                //系统消息，给予的钻石数量
+    optional int64 iPopularity=11;                                          //系统消息，给予的德扑币数量
+};
+
+message SendSystemMsgCMSResponse{
+    required int32 iErrCode=1;
+    optional SystemMsgInfo stSystemMsgInfo=2;                               //要发送的消息的详情
+};
+
+
+////////////////////////////////////////////////////////////////////////////
+//获取用户基本信息
+////////////////////////////////////////////////////////////////////////////
+message GetUserBaseInfoRequest
+{
+    required int64 uuid = 1;                    //内部唯一标识，未注册填0
+};
+
+message GetUserBaseInfoResponse
+{
+    required int32 iErrorCode = 1;
+    optional UserBaseInfoNet stUserBaseInfosNet = 2;                    //内部唯一标识，未注册填0
+};
+
+////////////////////////////////////////////////////////////////////////////
+//添加德扑币协议
+////////////////////////////////////////////////////////////////////////////
+message UserAddPopularityRequest
+{
+    required int64 uuid=1;                                  //俱乐部ID
+    required int64 lPopularity=2;                           //添加的德扑币
+    required DEVICE_TYPE eDeviceType=3;                     //平台信息
+};
+
+message UserAddPopularityResponse
+{
+    required int32 iErrorCode = 1;                                      //成功码
+    optional UserBaseInfoNet stUserBaseInfoNet = 2;                     //加完德扑币后的用户信息
+};
+
+////////////////////////////////////////////////////////////////////////////
+//添加钻石协议
+////////////////////////////////////////////////////////////////////////////
+message UserAddCoinRequest
+{
+    required int64 uuid=1;                                                                  //俱乐部ID
+    required int64 lCoin=2;                                                                 //添加的钻石
+    required DEVICE_TYPE eDeviceType=3;                                                     //平台信息
+};
+
+message UserAddCoinResponse
+{
+    required int32 iErrorCode = 1;                                                          //成功码
+    optional UserBaseInfoNet stUserBaseInfoNet = 2;                                         //加完钻石后的用户信息
+};
+
+////////////////////////////////////////////////////////////////////////////
+//用户登录命令
+////////////////////////////////////////////////////////////////////////////
+message UserLoginRequest{
+    required string sID=1;                                                                  //用户登陆ID
+    required string sPWDMD5=2;                                                              //用户密码的md
+    optional string sCountryCode=3;                                                         //用户的国别码
+    optional ID_TYPE eIDType = 4;                                                           //ID类型
+};
+
+message UserLoginResponse{
+    required int32 iErrorCode = 1;                                                          //成功码
+    optional UserBaseInfoNet stUserBaseInfoNet = 2;                                         //返回用户的基本信息
+};
+
+////////////////////////////////////////////////////////////////////////////
+//添加牌局基金接口
+////////////////////////////////////////////////////////////////////////////
+message AddClubFundRequest
+{
+    required int64 lClubID=1;                                                               //俱乐部ID
+    required int64 lFund = 2;                                                               //添加的基金值
+};
+
+message AddClubFundResponse
+{
+    required int32 iErrorCode = 1;                                                          //成功码
+    optional int64 lClubID=2;                                                               //俱乐部ID
+    optional int64 lFund=3;                                                                 //添加后的基金值
+};
+
+////////////////////////////////////////////////////////////////////////////
+//获取人数上限
+////////////////////////////////////////////////////////////////////////////
+message AddClubMaxRequest
+{
+    required int64 lClubID=1;                                           //俱乐部ID
+    required int32 iNum=2;                                              //要添加的人数，负数就是减
+};
+
+message AddClubMaxResponse
+{
+    required int32 iErrorCode=1;                                        //成功码
+};
+
+////////////////////////////////////////////////////////////////////////////
+//给所有在局玩家push消息
+////////////////////////////////////////////////////////////////////////////
+message SendGameMsgToAllRequest{
+    required int64 uuid=1;
+    optional string sMsg = 2;                                   //聊天内容 如果聊天内容是CHAT_MESSAGE_TYPE_TEXT,则启用这个字段
+    optional SERVICE_LANGUAGE_TYPE eLanguageType=3;             //发送消息的语言类型
+    required int64 lMsgId=4;                                    //这个字段是客户端带上来，后台不做任何处理，在回包的时候带回去，主要是为了客户端做那条消息发送成功的判断
+}
+
+message SendGameMsgToAllResponse{
+    required int32 iErrorCode = 1;
+    optional int64 lMsgId=2;                                        //用来做判断的msgid
+}
+
+
+
+////////////////////////////////////////////////////////////////////////////
+//迁移俱乐部接口
+////////////////////////////////////////////////////////////////////////////
+message MoveClubUserRequest
+{
+    required int64 uuid=1;                                              //操作用户的uuid
+    required int64 lFromClubID=2;                                       //被迁移俱乐部
+    required int64 lToClubID=3;                                         //迁移到俱乐部
+};
+
+message MoveClubUserResponse
+{
+    required int32 iErrorCode=1;                                        //成功码
+};
+
+////////////////////////////////////////////////////////////////////////////
+//升级联盟上限
+////////////////////////////////////////////////////////////////////////////
+message AddLeagueMaxRequest
+{
+    required int64 uuid=1;                                              //用户UUID
+    required int64 lLeagueID=2;                                         //联盟ID
+    required int32 iNum=3;                                              //增加端口数
+};
+
+message AddLeagueMaxResponse
+{
+    required int32 iErrorCode=1;                                        //成功码
+};
+
+////////////////////////////////////////////////////////////////////////////
+//赠送玩家VIP
+////////////////////////////////////////////////////////////////////////////
+message GiveVIPRequest
+{
+    required int64 uuid=1;                                              //用户UUID
+    required int32 iVipItemID=2;                                        //1月卡2年卡
+    optional int64 lFormUuid=3;                                         //赠送的用户
+};
+
+message GiveVIPResponse
+{
+    required int32 iErrorCode=1;                                        //成功码
+};
+
+
+////////////////////////////////////////////////////////////////////////////
+//设置俱乐部级别
+////////////////////////////////////////////////////////////////////////////
+message SetClubLevelRequest
+{
+    required int64 uuid=1;                                              //用户UUID
+    required int64 lClubID=2;                                           //俱乐部ID
+    required int32 iLevel=3;                                            //俱乐部级别
+    optional int32 iLimitTime=4;                                        //月数，0时表示设置自然等级
+};
+
+message SetClubLevelResponse
+{
+    required int32 iErrorCode=1;                                        //成功码
+};
+
+////////////////////////////////////////////////////////////////////////////
+//设置俱乐部状态
+////////////////////////////////////////////////////////////////////////////
+message SetClubStatusRequest{          
+    required int64 lClubID=1;  
+    required int32 iStatus=2;                                         //俱乐部状态，0正常1被封
+}
+message SetClubStatusResponse{ 
+     required int32 iErrorCode = 1;                                   //成功码 0成功 1不成功
+}
+
+////////////////////////////////////////////////////////////////////////////
+//添加俱乐部钻石接口
+////////////////////////////////////////////////////////////////////////////
+message AddClubDiamondRequest
+{
+    required int64 lClubID=1;                                                               //俱乐部ID
+    required int64 lDiamond = 2;                                                            //添加的钻石值
+};
+
+message AddClubDiamondResponse
+{
+    required int32 iErrorCode = 1;                                                          //成功码
+    optional int64 lClubID=2;                                                               //俱乐部ID
+    optional int64 lDiamond=3;                                                              //添加后的钻石值
+};
+
+////////////////////////////////////////////////////////////////////////////
+//设置联盟状态
+////////////////////////////////////////////////////////////////////////////
+message SetLeagueStatusRequest{          
+    required int64 lLeagueID=1;  
+    required int32 iStatus=2;                                         //联盟状态，0正常1被封
+}
+message SetLeagueStatusResponse{ 
+     required int32 iErrorCode = 1;                                   //成功码 0成功 1不成功
+}
+
+////////////////////////////////////////////////////////////////////////////
+//加入俱乐部申请
+////////////////////////////////////////////////////////////////////////////
+message EnterClubRequest{
+    required int64 uuid=1;                                            //申请者UUID
+    required int64 lClubID=2;                                         //要加入俱乐部的ID
+    required string sHint=3;                                          //加入俱乐部的留言
+}
+message EnterClubResponse{
+    required int32 iErrorCode = 1;                                   //成功码 0成功 1不成功
+}
+////////////////////////////////////////////////////////////////////////////
+//退出俱乐部
+////////////////////////////////////////////////////////////////////////////
+message QuitClubRequest{
+    required int64 uuid=1;                                            //要退出俱乐部的用户
+    required int64 lClubID=2;                                         //要退出的俱乐部ID
+}
+message QuitClubResponse{ 
+     required int32 iErrorCode = 1;                                   //成功码 0成功 1不成功
+}
+
+////////////////////////////////////////////////////////////////////////////
+//设置联盟开局限制
+////////////////////////////////////////////////////////////////////////////
+message UpdateLeagueGameLimitRequest{      
+    required int64 lLeagueID =1;                                      //联盟ID
+    optional GAME_ROOM_TYPE eGAME_ROOM_TYPE = 2;                      //游戏类型
+    optional int32 iLimitNum = 3;                                     //限制数量
+}
+message UpdateLeagueGameLimitResponse{
+    required int32 iErrorCode = 1;                                    //成功码 0成功
+}
+
+////////////////////////////////////////////////////////////////////////////
+//普通联盟转授信，授信转普通
+////////////////////////////////////////////////////////////////////////////
+message SetLeagueCreditTagRequest{
+    required int64 lLeagueID =1; 
+    optional int32 bIsCredit =2;       //0 非授信 1授信
+}
+
+message SetLeagueCreditTagResponse{
+    required int32 iErrorCode = 1;                                      //成功码 0成功   
+}
+
+
+//更新授信值余额 
+message AddCreditCoinRequest{
+    required int64 uuid= 1;
+    optional string sUserName= 2;
+    optional int64 lLeagueID= 3;
+    optional int64 lClubID= 4;
+    optional int32 iType = 5;                                           // 1更新玩家余额(需要俱乐部id 玩家id) 2更新俱乐部余额(需要联盟id，俱乐部id) 3 更新联盟余额(需要联盟id)  
+    optional int64 lOperateID =6;                                       //操作人id
+    optional string sOperateName = 7;                                   //操作人姓名
+    optional double dDcredit = 8;                                       //增减数量 分正负
+}
+message AddCreditCoinResponse{
+    required int32 iErrorCode = 1;                                      //错误码  
+}
+
+
+service ECMSService {
+    rpc sendSystemMSGToUsers(SendSystemMSGToUsersRequest) returns (SendSystemMSGToUsersResponse);
+    rpc getAllBannerInfo(GetAllBannerInfoRequest) returns (GetAllBannerInfoResponse);
+    rpc setBannerInfo(SetBannerInfoRequest) returns (SetBannerInfoResponse);
+    rpc getSystemMsgsByTypeCMS(GetSystemMsgsByTypeCMSRequest) returns (GetSystemMsgsByTypeCMSResponse);
+    rpc getSystemMsgByIDCMS(GetSystemMsgByIDCMSRequest) returns (GetSystemMsgByIDCMSResponse);
+    rpc sendSystemMsgCMS(SendSystemMsgCMSRequest) returns (SendSystemMsgCMSResponse);
+
+    rpc getUserBaseInfo(GetUserBaseInfoRequest) returns (GetUserBaseInfoResponse);
+    rpc addUserPopularity(UserAddPopularityRequest) returns(UserAddPopularityResponse);
+    rpc addUserCoin(UserAddCoinRequest) returns(UserAddCoinResponse);
+
+    rpc userLogin(UserLoginRequest) returns(UserLoginResponse);
+    rpc addClubFund(AddClubFundRequest) returns (AddClubFundResponse);
+    rpc addClubMax(AddClubMaxRequest) returns (AddClubMaxResponse);
+
+    rpc sendGameMsgToAll(SendGameMsgToAllRequest) returns (SendGameMsgToAllResponse);
+    rpc moveClubUser(MoveClubUserRequest) returns (MoveClubUserResponse);
+
+    rpc addLeagueMax(AddLeagueMaxRequest) returns (AddLeagueMaxResponse);
+    rpc giveVIPMax(GiveVIPRequest) returns (GiveVIPResponse);
+    rpc setClubLevel(SetClubLevelRequest) returns (SetClubLevelResponse);
+    rpc setClubStatus(SetClubStatusRequest) returns (SetClubStatusResponse);
+    rpc addClubDiamond(AddClubDiamondRequest) returns (AddClubDiamondResponse);
+
+    rpc setLeagueStatus(SetLeagueStatusRequest) returns (SetLeagueStatusResponse);
+
+    rpc enterClub(EnterClubRequest) returns (EnterClubResponse);
+    rpc quitClub(QuitClubRequest) returns (QuitClubResponse);
+    rpc updateLeagueGameLimit(UpdateLeagueGameLimitRequest) returns (UpdateLeagueGameLimitResponse);
+    rpc setLeagueCreditTag(SetLeagueCreditTagRequest) returns (SetLeagueCreditTagResponse);
+    rpc addCreditCoin(AddCreditCoinRequest) returns (AddCreditCoinResponse);
+};
+
+option java_generic_services = true;

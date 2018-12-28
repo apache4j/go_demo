@@ -1,0 +1,349 @@
+package texaspoker;
+
+option java_package = "com.texaspoker.moment";
+option java_outer_classname = "TexasPokerCMSCommonDubbo";
+
+
+// [ID类型]
+enum ID_TYPE
+{
+    ID_TYPE_PHONE = 1;          //手机账户
+    ID_TYPE_FACEBOOK = 2;       //FACEBOOK账户
+};
+
+//[用户的vip种类]
+enum VIP_TYPE{
+    BLUE_CARD = 1;
+    GOLD_CARD = 2;
+    PLATINUM_CARD = 3;
+    BLACK_CARD = 4;
+};
+
+enum DEVICE_TYPE
+{
+    DEVICE_TYPE_IOS = 1;                //IOS平台
+    DEVICE_TYPE_ANDROID = 2;            //ANDROID平台
+};
+
+enum LANGUAGE_TYPE
+{
+    LANGUAGE_TYPE_SIMPLIFIED_CHINESE = 1;               //简体中文
+    LANGUAGE_TYPE_ENGLISH= 2;                           //英文
+    LANGUAGE_TYPE_TRADITIONAL_CHINESE= 3;               //繁体中文
+};
+
+
+////////////////////////////////////////////////////////////////////////////
+//CMS用户信息
+////////////////////////////////////////////////////////////////////////////
+message CMSUserInfo
+{
+    required int64 uuid = 1;                    //内部唯一标识，未注册填0
+    required ID_TYPE eType = 2;                 //ID类型，详见ID_TYPE
+    required string strID = 3;                  //用户登录名
+    required string strCover = 4;               //邮箱
+    optional string strNick = 5;                //昵称
+    optional string strPhoneNumber = 6;         //手机号信息
+    optional VIP_TYPE eVipType = 7;             //获取VIP信息
+    optional int32 iGender = 8;                 //性别 0是女，1是男，好记，你们懂的
+    optional int64 lLoginTime = 9;              //logintime
+    optional string strDesc = 10;               //签名
+    optional int64 lCoin = 11;                  //用户的钻石
+    optional int64 lPopularity = 12;            //用户的德扑币
+    optional DEVICE_TYPE eDeviceType = 13;      //用户的设备类型
+    optional LANGUAGE_TYPE eLanguageType = 14;  //用户使用的语言包
+    optional string sCountryCode=15;            //用户的国家码
+    optional string sShowID = 16;               //展示的用户id
+}
+
+
+////////////////////////////////////////////////////////////////////////////
+//CMS俱乐部等级
+////////////////////////////////////////////////////////////////////////////
+enum CMS_CLUB_USER_LEVEL{
+    CMS_CLUB_USER_CREATOR = 1;                        //俱乐部的创始人
+    CMS_CLUB_USER_GAME_MANAGER= 2;                    //俱乐部牌局管理员
+    CMS_CLUB_USER_AFFAIRS_MANAGER = 3;                //俱乐部事务管理员
+    CMS_CLUB_USER_IUNIOR = 4;                         //俱乐部一般会员
+};
+
+////////////////////////////////////////////////////////////////////////////
+//CMS俱乐部信息
+////////////////////////////////////////////////////////////////////////////
+message CMSClubInfo{
+    required int64 lClubID=1;                                           //俱乐部的ID
+    required CMSUserInfo stCreateUserInfo=2;                            //创建者
+    required string sClubName=3;                                        //俱乐部名称
+    required string sClubLocation=4;                                    //俱乐部地址
+    repeated string sSmallAlbums=5;                                     //俱乐部相册小图
+    repeated string sBigAlbums=6;                                       //俱乐部相册大图
+    optional int64 lFund=7;                                             //俱乐部基金
+    optional string sSmallIcon=8;                                       //俱乐部小头像
+    optional string sBigIcon=9;                                         //俱乐部清晰头像
+    optional string sDesc=10;                                           //俱乐部描述
+    optional int32 bClubMsgMute=11;                                     //俱乐部信息
+    optional int32 bClubMsgVibrate=12;                                  //俱乐部震动
+    optional int32 bVerify=13;                                          //加入俱乐部是否需要验证
+    optional int32 iClubLevel=14;                                       //俱乐部等级
+    optional int32 iClubExperience=15;                                  //俱乐部经验
+    optional int64 lCreateTime=16;                                      //俱乐部创建时间
+    optional int32 iMaxMembers=17;                                      //俱乐部最多人数
+    optional int32 iCurMembers=18;                                      //俱乐部当前人数
+    optional int64 lClubScore=19;                                       //俱乐部的分数
+    optional int32 iManagerCreate=20;                                   //只能俱乐部管理员创建牌局
+    optional int32 iMaxManageMembers=21;                                //俱乐部管理员最多人数
+    optional int32 iCurManageMembers=22;                                //俱乐部管理员当前人数
+    optional int32 iClubBuyLevel=23;                                    //俱乐部购买等级
+    optional int64 lBuyLevelLimitTime = 24;                             //俱乐部购买的等级时间限制
+    optional int32 iClubChangeExp=25;                                   //俱乐部经验日变化值
+    optional int64 lDiamond=26;                                         //俱乐部钻石
+    optional int32 lCreditLeagueID = 27;                                //默认为0,非授信俱乐部 1 授信俱乐部的联盟ID
+    optional double dCreditBalance = 28;                                //联盟币余额，带小数
+    optional double dCreditIssued = 29;                                 //已发放联盟币，带小数
+    optional double dInsuranceShareNum=30;                              //保险分成，带小数
+    optional int64 lLimitBuyIn=31;                                      //最大买入，此处乘以100倍
+    optional int64 lLimitLose=32;                                       //允许亏损值，此处乘以100倍
+    optional double dCrbClubShareNum=33;                                //加勒比俱乐部分成，带小数
+    optional double dCrbLeagueShareNum=34;                              //加勒比联盟分成，带小数
+    optional int32 iCreditStatus=35;                                    //加勒比授信状态，1表示授信被封
+}
+////////////////////////////////////////////////////////////////////////////
+//CMS俱乐部用户信息
+////////////////////////////////////////////////////////////////////////////
+message CMSClubUserInfo{
+    required int64 uuid = 1;                                            //内部唯一标识，未注册填0
+    required string strNick = 2;                                        //昵称或者备注
+    required string sShowID = 3;                                        //展示的用户id
+    required int64 lLoginTime = 4;                                      //logintime
+    required string strSmallCover = 5;                                  //用户缩略头像
+    required CMS_CLUB_USER_LEVEL eCmsClubUserLevel=6;                   //用户的俱乐部会员等级
+    optional int32 iGender = 7;                                         //性别 0是女，1是男，好记，你们懂的
+    optional int32 iCreateGameNums = 8;                                 //开局数
+    optional int32 iAcceptBuyinNums = 9;                                //买入审核通过数
+    optional int32 iDennyBuyinNums = 10;                                //买入审核拒绝数
+    
+}
+////////////////////////////////////////////////////////////////////////////
+//CMS加币加钻类型(调加币接口，如有新类型往后加)
+////////////////////////////////////////////////////////////////////////////
+enum CMS_RECHARGE_TYPE{
+    CMS_RECHARGE_TYPE_PUSH_MESSAGE = 1;                        //发送俱乐部消息
+    CMS_RECHARGE_TYPE_CREATE_CUTECLUB = 2;                     //创建靓号
+};
+
+////////////////////////////////////////////////////////////////////////////
+//CMS创建MTT相关
+////////////////////////////////////////////////////////////////////////////
+// [MTT奖品类型]
+enum MTT_GAME_TYPE{
+    MTT_GAME_COIN = 1;                                                                             //钻石赛
+    MTT_GAME_OBJECTS = 2;                                                                          //实物赛
+    MTT_GAME_POPULARITY = 3;                                                                       //德扑币赛
+};
+
+// [MTT奖池类型]
+enum MTT_GAME_BONUS_TYPE{
+    MTT_GAME_BONUS_STATIC = 1;                                                                      //固定奖池
+    MTT_GAME_BONUS_DYNAMICS = 2;                                                                    //动态奖池
+};
+
+// [MTT报名费用类型]
+enum MTT_SIGNUP_FEE_TYPE{
+    MTT_SIGNUP_FEE_POPULARITY = 1;                                                                  //德扑币报名费，可以用德扑币报名，但是会优先扣除门票
+    MTT_SIGNUP_FEE_TICKET = 2;                                                                      //门票报名费，只能用门票报名
+};
+
+// [MTT比赛属性]
+enum MTT_TYPE{
+    MTT_TYPE_NORMAL = 1;                                                                            //普通赛
+    MTT_TYPE_TURBO = 2;                                                                             //快速赛
+    MTT_TYPE_HYPERTURBO = 3;                                                                        //超级快速赛
+};
+
+//[MTT玩家对于游戏的状态]
+enum MTT_GAME_STATUS{
+    MTT_GAME_NOT_START = 1;                                                                        //没有开始
+    MTT_GAME_START = 2;                                                                            //已经开始
+    MTT_GAME_FINISH = 3;                                                                           //已经结束
+};
+
+//[奖金类型牌型]
+enum CMS_BONUS_TYPE{
+    CMS_BONUS_TYPE_NORMAL = 1;                                                                      //普通奖池
+    CMS_BONUS_TYPE_SATELLITE = 2;                                                                   //卫星奖池
+    CMS_BONUS_TYPE_FIXED = 3;                                                                       //固定奖池
+};
+
+//普通奖池方案结构体
+message CMSNormalBonusInfo{
+    required int32 iNormalBonusInfoID = 1;                                                                  //普通奖池方案序号
+    required int64 lNormalInsuranceBonus = 2;                                                               //普通奖池方案保证金
+};
+
+//卫星赛奖池方案结构体
+message CMSSatelliteBonusInfo{
+    required int32 iTicketTypeID = 1;                                                                       //卫星赛奖池门票的TypeID
+    required int32 iSatelliteInsuranceTickets = 2;                                                          //卫星赛奖池保底门票数量
+    required int32 iTicketValue = 3;                                                                        //门票价值，主要用于计算浮动奖池门票数量
+};
+enum CMS_FIX_BONUS_TYPE{
+    CMS_FIX_BONUS_TYPE_OBJECT = 1;                                                                      //实物奖池
+    CMS_FIX_BONUS_TYPE_TICKET = 2;                                                                      //门票奖池
+    CMS_FIX_BONUS_TYPE_POPULARITY = 3;                                                                  //德扑币奖池
+};
+//每个每次奖池结构
+message CMSMTTBonusLevelInfo{
+    required int32 iLevel=1;                                                                            //名次
+    required CMS_FIX_BONUS_TYPE eCMSFixBonusType=2;                                                     //奖励类型
+    required int64 lPopularityBonus=3;                                                                  //德扑币奖励
+    required string sObjectBonus=4;                                                                     //实物奖励
+    required int32 iTicketIDBonus=5;                                                                    //门票奖励
+    optional string sENObjectBonus=6;                                                                   //实物奖励(英文)
+    optional string sZHTObjectBonus=7;                                                                  //实物奖励(繁体)
+    required int32  iLevelId=8;                                                                         //实物奖励级别ID，存排名用，便于做国际化
+}
+//固定奖池方案结构体
+message CMSFixedBonusInfo{
+    repeated CMSMTTBonusLevelInfo vCMSMTTBonusLevelInfos=1;                                             //每个奖励级别的情况
+    optional string sTotalBounds=2;                                                                     //总奖池
+    optional string sENTotalBounds=3;                                                                   //英文总奖池
+    optional string sZHTTotalBounds=4;                                                                  //繁体总奖池
+};
+//[牌局可见类型]
+enum CMS_LIMIT_TYPE{
+    CMS_LIMIT_TYPE_ALL = 1;                                                                         //全服比赛
+    CMS_LIMIT_TYPE_CLUB = 2;                                                                        //俱乐部比赛，部分可见
+    CMS_LIMIT_TYPE_CMS = 3;                                                                         //CMS俱乐部创建比赛
+};
+//CMS创建俱乐部MTT牌局结构体
+message CMSClubMTTGameInfo{
+    required string sMTTTitle = 2;                                                                 //MTT相关的标题
+    optional string eMTTBGImgUrl = 3;                                                              //MTT比赛背景图片
+    required int64 lCreateTime=4;                                                                  //MTT创建时间
+    required int64 lStartTime=5;                                                                   //MTT开始时间
+    required int64 lRegistrationFee=6;                                                             //MTT报名费
+    required int64 lServiceFee=7;                                                                  //手续费，注意不是百分比
+    optional int32 bReentry=8;                                                                     //是否可以reentry
+    optional int32 bSatellite=9;                                                                   //是否是卫星赛
+    optional int32 iMinSigupNums=12;                                                               //最小开赛人数
+    optional int32 iMaxSigupNums=13;                                                               //最大可以报名人数，-1代表不限制报名人数
+    required int32 iDelayLevel = 14;                                                               //延时报名等级
+    optional int32 iCurrentBlindLevel=15;                                                          //MTT当前的盲注级别,用于和延时报名等级一起判断报名按钮状态
+    required MTT_GAME_TYPE eMTTGameType= 16;                                                       //MTT比赛奖品
+    required MTT_SIGNUP_FEE_TYPE eSignUpFeeType= 17;                                               //MTT报名费类型
+    required MTT_TYPE eMTTType= 18;                                                                //MTT比赛类型
+    required int32 iReentryableNum = 19;                                                           //可重新reentry的次数
+    required int32 iReentryMinLevel = 20;                                                          //reentry最小等级
+    required int32 iReentryMaxLevel = 21;                                                          //reentry最大等级
+    repeated int32 vTicketTypeNos = 22;                                                            //门票类型编号
+    optional int64 lOriginStacks = 23;                                                             //MTT比赛初始筹码
+    optional int32 iTableMaxUser = 24;                                                             //每桌人数
+    optional CMS_BONUS_TYPE eCMSBonusType = 25;                                                    //奖池类型
+    optional CMSNormalBonusInfo stCMSNormalBonusInfo = 26;                                         //普通奖池类型
+    optional CMSSatelliteBonusInfo stCMSSatelliteBonusInfost = 27;                                 //卫星赛奖池类型
+    optional CMSFixedBonusInfo stCMSFixedBonusInfo = 28;                                           //固定奖池类型
+    optional int32 iMTTBlindTypeID = 29;                                                           //比赛对应的盲注类型ID
+    optional string sMTTDesc = 30;                                                                 //比赛的描述
+    optional int32 iThinkingInterval = 37;                                                         //思考的时间间隔
+    optional CMS_LIMIT_TYPE eCMSLimitType = 38;                                                    //比赛可见范围
+    repeated int64 vLimitClubs = 39;                                                               //如果是CMS_LIMIT_TYPE这个类型，本字段填写所有可见比赛俱乐部的id
+    optional int32 bSignUpControl = 43;                                                            //报名是否需要控制
+    optional int32 bReentryControl = 44;                                                           //重入是否需要控制
+    optional int64 lClubID = 45;                                                                   //所属俱乐部ID
+    optional int64 lLeagueID = 46;                                                                 //所属联盟ID
+    optional string sLeagueName = 47;                                                              //所属联盟名称
+    optional int32 bWhitelist = 48;                                                                //是否是白名单1是0不是
+}
+//报名申请动作类型
+enum CMS_MTT_BUYIN_CONTROL_TYPE{
+    CMS_MTT_BUYIN_CONTROL_TYPE_SIGNUP_ACCEPT = 1;                                       //同意报名
+    CMS_MTT_BUYIN_CONTROL_TYPE_SIGNUP_DENY  = 2;                                        //拒绝报名
+    CMS_MTT_BUYIN_CONTROL_TYPE_REENTRY_ACCEPT = 3;                                      //同意重入
+    CMS_MTT_BUYIN_CONTROL_TYPE_REENTRY_DENY=4;                                          //拒绝重入
+};
+
+//CMS俱乐部局MTT基本结构
+message CMSClubMTTGameRoomBaseInfo{
+    required int64 lMTTGameRoomID = 1;                                                             //MTT整体的Room ID
+    required string sMTTTitle = 2;                                                                 //MTT相关的标题
+    optional string eMTTBGImgUrl = 3;                                                              //MTT比赛背景图片
+    required int64 lCreateTime=4;                                                                  //MTT创建时间
+    required int64 lStartTime=5;                                                                   //MTT开始时间
+    required int64 lRegistrationFee=6;                                                             //MTT报名费
+    required int64 lServiceFee=7;                                                                  //手续费，注意不是百分比
+    optional int32 bReentry=8;                                                                     //是否可以reentry
+    optional int32 bSatellite=9;                                                                   //是否是卫星赛
+    optional int32 iCurrentSigupNums=10;                                                           //目前已经报名的玩家数量，没开赛显示这个
+    optional int32 iPlayingNums=11;                                                                //目前还在参赛的玩家数量，开赛后显示这个
+    optional int32 iMinSigupNums=12;                                                               //最大可以报名人数，-1代表不限制报名人数
+    optional int32 iMaxSigupNums=13;                                                               //最大可以报名人数，-1代表不限制报名人数
+    optional int32 bInGame=14;                                                                     //玩家是否已经报名参加MTT
+    optional MTT_GAME_STATUS eMTTGameStatus=15;                                                    //MTT游戏的状态
+    required int32 iDelayLevel = 16;                                                               //延时报名等级
+    optional int32 iCurrentBlindLevel=17;                                                          //MTT当前的盲注级别,用于和延时报名等级一起判断报名按钮状态
+    required MTT_GAME_TYPE eMTTGameType= 18;                                                       //MTT比赛奖品
+    required MTT_SIGNUP_FEE_TYPE eSignUpFeeType= 19;                                               //MTT报名费类型
+    required MTT_TYPE eMTTType= 20;                                                                //MTT比赛类型
+    required int32 iReentryableNum = 21;                                                           //可重新reentry的次数
+    required int32 iReentryMinLevel = 22;                                                          //reentry最小等级
+    required int32 iReentryMaxLevel = 23;                                                          //reentry最大等级
+    required int32 iCurrentReentryNum = 24;                                                        //目前reentry的次数
+    required int64 lDelayTime = 25;                                                                //延迟报名结束时间点
+    optional int32 iEliminated = 26;                                                               //被淘汰出局
+    optional int32 bSyncShuffle = 27;                                                              //目前是否为同步发牌阶段
+    optional int64 lClubID = 28;                                                                   //所属俱乐部ID
+    optional int64 lLeagueID = 29;                                                                 //所属联盟ID
+    optional string sLeagueName = 30;                                                              //所属联盟名称
+    optional int64 lSignUpClubID = 31;                                                             //报名俱乐部ID
+};
+
+//MTT玩家整体情况
+message CMSClubMTTUserInfos{
+    required int64 lMTTGameRoomID = 1;                                                              //MTT整体的Room ID
+    repeated CMSClubMTTUserInfo vCMSClubMTTUserInfos=2;                                             //玩家情况列表
+    optional int32 iMTTTotalUsers=3;                                                                //MTT总共玩家的数量，报名人数
+    optional int32 iMTTPerpageUsers=4;                                                              //MTT获取每页的数量
+    optional int32 iMTTRemainUsers=5;                                                               //MTT总共玩家的剩余人数
+    optional int32 iMTTTotalReentryUsers=6;                                                         //MTT总共的重进次数
+}
+
+//MTT每位玩家情况
+message CMSClubMTTUserInfo{
+    required int64 uuid=1;                                                                          //uuid牌局
+    required int32 iRank=2;                                                                         //总奖池
+    required string sNickname=3;                                                                    //昵称
+    required int64 lRemainStacks=4;                                                                 //剩余的记分牌
+    required int32 bPlaying=5;                                                                      //是否正在比赛，1代表正在打牌，0代表淘汰
+    optional int32 iTableIndex=6;                                                                   //用户所在桌子编号
+}
+
+//MTT战绩结构体
+message CMSClubMTTBillInfoNet{
+    required int64 lBillID=1;                                                  //账单ID
+    repeated CMSClubMTTUserBillInfoNet vMTTUserBillInfos=2;                    //牌局中获取用户的情况
+    optional int32 iTotalNum = 3;                                              //战绩总人数
+};
+
+//每个人的输赢信息,uuid 1000 背保险盈亏的专用账号
+message  CMSClubMTTUserBillInfoNet{
+    required int64 uuid=1;                                  //用户的基本信息
+    required string sNickName=2;                            //用户的昵称
+    required string sIcon=3;                                //用户的头像，牌局结束的时候前三名才赋值
+    optional int64 iMTTRank=4;                              //用户的MTT排名
+    optional string sMTTObjectBonus=5;                      //用户的MTT奖励
+    optional int32 iGender = 6;                             //性别 0是女，1是男，好记，你们懂的
+    optional int64 lClubID=7;                               //账单玩家属于那个俱乐部的id
+    optional string sClubName=8;                            //账单玩家属于那个俱乐部的名称
+};
+
+//彩池信息
+message  CMSPoolInfo{
+   required int64 lClubid =1 ;  //彩池所属俱乐部id
+   required int32 iPotType = 2;
+   required int64 lPotNum = 3; //彩池数量
+   required int64 lPotAnte = 4; //彩池投注额度
+}
+
+
+
+option java_generic_services = true;

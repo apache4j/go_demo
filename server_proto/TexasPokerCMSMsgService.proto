@@ -1,0 +1,27 @@
+// See README.txt for information and build instructions.
+
+import "server_proto/TexasPokerServiceData.proto";
+
+package texaspoker;
+
+option java_package = "com.texaspoker.moment";
+option java_outer_classname = "TexasPokerCMSMsgService";
+
+//给所有在局玩家push消息
+message SendGameMsgToAllRequest{
+    required int64 uuid=1;
+    optional string sMsg = 2;                                   //聊天内容 如果聊天内容是CHAT_MESSAGE_TYPE_TEXT,则启用这个字段
+    optional SERVICE_LANGUAGE_TYPE eLanguageType=3;             //发送消息的语言类型
+    required int64 lMsgId=4;                                    //这个字段是客户端带上来，后台不做任何处理，在回包的时候带回去，主要是为了客户端做那条消息发送成功的判断
+}
+
+message SendGameMsgToAllResponse{
+    required int32 iErrorCode = 1;
+    optional int64 lMsgId=2;                                        //用来做判断的msgid
+}
+
+service CMSMsgService {
+    rpc sendGameMsgToAll(SendGameMsgToAllRequest) returns(SendGameMsgToAllResponse);
+};
+
+option java_generic_services = true;

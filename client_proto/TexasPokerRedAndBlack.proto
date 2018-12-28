@@ -1,0 +1,198 @@
+import "client_proto/TexasPokerCommon.proto";
+package texaspoker;
+
+option java_package = "com.texaspoker.moment";
+option java_outer_classname = "TexasPokerRedAndBlack";
+
+
+
+//牌型
+enum REDANDBLACK_PATTERNS_TYPE {
+
+  HIGH_CARD =  1;          //单张
+  PAIR = 2;                //对子
+  STRAIGHT = 3;            //顺子
+  FLUSH = 4;               //同花
+  STRAIGHT_FLUSH = 5;      //同花顺
+  THREE_OF_A_KIND = 6;     //豹子
+
+}
+
+//比牌输赢结果
+enum REDANDBLACK_CHECK_RESULT{
+	DRAW = 0;                             //平局
+	BLACK_WIN = 1;                        //黑赢
+	RED_WIN = 2;                          //红赢
+}
+//下注区域定义
+enum REDANDBLACK_ZONE{
+	ZONE_BLACK_WIN = 1;                     //黑赢
+	ZONE_RED_WIN = 2;                       //红赢
+	ZONE_BLACK_IMMEDIATE_WIN = 3;           //黑直赢
+	ZONE_RED_IMMEDIATE_WIN = 4;             //红直赢
+	ZONE_LUCKY_STRIKE_WIN = 5;              //Lucky Strike赢
+}
+
+//牌桌状态
+enum REDANDBLACK_TABLE_STATUS{
+    INITING  = 0;                       //牌桌初始化状态，服务端用
+	BET_TIME = 1;                       //下注阶段（倒计时阶段）
+	SHOWDOWN = 2;                       //摊牌阶段，下发6张牌及结果
+}
+//各个下注区域已下筹码数
+message BetZone{
+	optional int64 lBlack = 1;            //黑赢区域筹码数
+	optional int64 lRed = 2;              //红赢区域筹码数
+	optional int64 lBlackImmediate = 3;   //黑直赢区域筹码数
+	optional int64 lRedImmediate = 4;     //红直赢区域筹码数
+	optional int64 lLuckyStrike = 5;      //Lucky Strike区域筹码数
+}
+//在桌可见玩家信息
+message TablePlayerInfo{
+	optional int64 lUuid = 1;              //玩家uuid
+	optional int64 lCurCoin = 2;           //玩家当前德扑币
+	optional int64 lWinCoin = 3;           //玩家赢取德扑币
+	optional string sUrl = 4;              //头像URL
+	optional int32 iGender = 5;            //性别 0 女  1 男
+}
+
+//进入或换桌返回信息结构体
+message EnterTableInfo{
+	optional int32 iTableId = 1;                              //牌桌ID，牌桌号
+	optional REDANDBLACK_TABLE_STATUS eTableStatus = 2;       //牌桌状态
+	repeated int32 vBlackCards = 3;                           //黑方牌，摊牌阶段有效
+	repeated int32 vRedCards = 4;                             //红方牌，摊牌阶段有效
+	optional BetZone stBetZone = 5;                           //下注区域已下的筹码
+	optional REDANDBLACK_PATTERNS_TYPE eBlack_Pattern = 6;    //黑方牌型，摊牌阶段有效
+	optional REDANDBLACK_PATTERNS_TYPE eRed_Pattern = 7;      //红方牌型，摊牌阶段有效
+	optional REDANDBLACK_CHECK_RESULT eResult = 8;            //比牌结果，摊牌阶段有效
+	repeated REDANDBLACK_ZONE vZoneResult = 9;                //获胜区域，摊牌阶段有效，有可能为空记录，比如平局，并且没有中lucky strike
+	repeated TablePlayerInfo vPlayers = 10;                   //在桌可见玩家信息
+	optional int32 iPlayerNum = 11;                           //当前玩家数
+	optional int32 iMaxNum = 12;                              //牌桌最大玩家数
+	optional int64 lCurCoin = 13;                             //玩家当前德扑币
+	repeated int32 vRecords = 14;                             //已发生的牌局结果列表 1：黑赢  2:红赢 0:平
+	optional int64 lGameStart = 15;                           //游戏开始时间，下注阶段有效
+	optional int64 lGameEnd = 16;                             //游戏结束时间，下注阶段有效
+	optional int32 iInterval = 17;                            //showdown间隔时间
+}
+
+
+//玩家进入房间命令
+message CSRedAndBlackEnterRoom{
+    optional int64 lUuid = 1;                       //玩家uuid
+  
+};
+message SCRedAndBlackEnterRoomRsp{
+    optional ERROR_CODE_TYPE eErrorCode = 1;                  //CODE_SUCCESS成功，其他失败
+    optional EnterTableInfo stEnterTableInfo = 2;              //进入或换桌返回的信息
+}
+
+//玩家刷新房间命令
+message CSRedAndBlackRefreshRoom{
+    optional int64 lUuid = 1;                       //玩家uuid
+    optional int32 iTableId = 2;                    //玩家当前所在牌桌号
+  
+};
+message SCRedAndBlackRefreshRoomRsp{
+    optional ERROR_CODE_TYPE eErrorCode = 1;                  //CODE_SUCCESS成功，其他失败
+    optional EnterTableInfo stEnterTableInfo = 2;              //牌桌信息
+}
+//玩家更换牌桌命令
+message CSRedAndBlackChangeTable{
+    optional int64 lUuid = 1;                   //玩家uuid
+	optional int32 iTableId = 2;                //玩家当前所在牌桌号
+  
+};
+message SCRedAndBlackChangeTableRsp{
+    optional ERROR_CODE_TYPE eErrorCode = 1;                  //CODE_SUCCESS成功，其他失败
+	optional EnterTableInfo stEnterTableInfo = 2;              //进入或换桌返回的信息
+}
+
+//玩家退出命令
+message CSRedAndBlackExit{
+    optional int64 lUuid = 1;                    //玩家uuid
+	optional int32 iTableId = 2;                 //玩家当前所在牌桌号
+  
+};
+message SCRedAndBlackExitRsp{
+    optional ERROR_CODE_TYPE eErrorCode = 1;    //CODE_SUCCESS成功，其他失败
+	
+}
+
+//玩家下注命令
+message CSRedAndBlackBet{
+    optional int64 lUuid = 1;                    //玩家uuid
+	optional int32 iTableId = 2;                 //玩家当前所在牌桌号
+	optional int64 lBetChips = 3;                //玩家下注筹码数
+	optional REDANDBLACK_ZONE eZone = 4;         //下注区域
+	
+  
+};
+message SCRedAndBlackBetRsp{
+    optional ERROR_CODE_TYPE eErrorCode = 1;    //CODE_SUCCESS成功，其他失败
+    optional int64 lCurCoin = 2;                //玩家当前德扑币
+    optional int64 lPlayerZoneCoin = 3;         //玩家当前下注区域筹码
+    optional int64 lTotalZoneCoin = 4;          //玩家当前下注区域总筹码
+    optional REDANDBLACK_ZONE eZone = 5;        //下注区域
+    optional int64 lBetChips = 6;               //玩家下注筹码数
+}
+
+
+//################### 推送消息 ########################
+
+//牌局开始消息，下注倒计时开始
+message SCRedAndBlackGameStart{
+    optional int64 lGameStart = 1;                          //游戏开始时间，时间戳，下注倒计时开始
+	optional int64 lGameEnd = 2;                            //游戏结束时间，时间戳，下注倒计时结束
+	
+}
+
+//比牌结果，包括6张牌，输赢等信息
+message SCRedAndBlackShowDown{
+	repeated int32 vBlackCards = 1;                           //黑方牌
+	optional REDANDBLACK_PATTERNS_TYPE eBlack_Pattern = 2;    //黑方牌型
+	repeated int32 vRedCards = 3;                             //红方牌
+	optional REDANDBLACK_PATTERNS_TYPE eRed_Pattern = 4;      //红方牌型
+	optional REDANDBLACK_CHECK_RESULT eResult = 5;            //比牌结果
+	optional BetZone stBetZone = 6;                           //下注区域已下的筹码
+	repeated REDANDBLACK_ZONE vZoneResult = 7;                //获胜区域，有可能为空记录，比如平局，并且没有中lucky strike
+	repeated TablePlayerInfo vPlayers = 8;                    //在桌可见玩家信息
+	optional int64 lCurCoin = 9;                              //玩家当前德扑币 
+	optional int64 lWinCoin = 10;                             //玩家赢取德扑币 （净利）
+	optional int32 iIsWin = 11;                               //玩家输赢结果 0：不赢 1：赢
+	repeated int32 vRecords = 12;                             //已发生的牌局结果列表 1：黑赢  2:红赢
+	optional int32 iPlayerNum = 13;                           //当前玩家数
+	
+}
+//在桌可见玩家下注消息
+message SCRedAndBlackTablePlayerBet{
+    optional int64 lUuid = 1;                    //下注玩家uuid
+	optional int64 lBetChips = 2;                //下注玩家下注筹码数
+	optional REDANDBLACK_ZONE eZone = 3;         //下注区域
+	optional BetZone stBetZone = 4;             //各个区域已下筹码
+    optional int64 lCurCoin = 5;                //玩家当前德扑币
+	
+}
+
+//下注阶段定时推送下注消息
+message SCRedAndBlackPushBetZone{
+	optional BetZone stBetZone = 1;             //各个区域已下筹码
+    
+}
+
+//在桌可见玩家离开此桌
+message SCRedAndBlackPlayerLeave{
+   	optional int64 lExitUuid = 1;               //退出玩家uuid
+   	optional int64 lNewUuid = 2;                //新玩家uuid
+	optional int64 lCurCoin = 3;                //新玩家德扑币
+	optional string sUrl = 4;                   //头像URL
+	optional int32 iGender = 5;                 //性别 0 女  1 男
+	
+}
+//链接断开消息
+message SCRedAndBlackLinkBroken{
+   	optional int32 iBreak = 1;               //链接断开 1
+
+}
+

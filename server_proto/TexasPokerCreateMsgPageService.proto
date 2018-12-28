@@ -1,0 +1,25 @@
+// See README.txt for information and build instructions.
+package texaspoker;
+
+option java_package = "com.texaspoker.moment";
+option java_outer_classname = "TexasPokerCreateMsgPageService";
+
+
+//请求生成网页数据
+message CreateMsgPageRequest{
+      required string sTitle = 1;                           //网页标题
+      required string sContent = 2;                         //网页内容
+};
+
+message CreateMsgPageResponse{
+    required int32 iErrCode=1;                                // 0:成功 1：失败
+    optional string sUrl = 2;                                 //生成的链接
+};
+
+
+
+service CreareMsgPageService {
+    rpc createMsgPage(CreateMsgPageRequest) returns (CreateMsgPageResponse);
+};
+
+option java_generic_services = true;

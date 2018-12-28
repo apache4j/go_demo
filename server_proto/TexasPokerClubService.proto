@@ -1,0 +1,1186 @@
+// See README.txt for information and build instructions.
+
+import "client_proto/TexasPokerHttpClub.proto";
+import "client_proto/TexasPokerHttpLeague.proto";
+import "client_proto/TexasPokerCommon.proto";
+
+package texaspoker;
+
+option java_package = "com.texaspoker.moment";
+option java_outer_classname = "TexasPokerClubService";
+
+
+
+message GetClubInfoRequest
+{
+    required int64 lClubID = 1;                    //内部唯一标识，未注册填0
+};
+
+message GetClubInfoResponse
+{
+    required int32 iErrorCode = 1;                                      //成功码
+    optional ClubInfo stClubInfo = 2;                                   //加完基金后的俱乐部信息
+};
+
+message GetClubBaseInfoRequest
+{
+    required int64 lClubID = 1;                    //内部唯一标识，未注册填0
+};
+
+message GetClubBaseInfoResponse
+{
+    required int32 iErrorCode = 1;                                      //成功码
+    optional ClubBaseInfo stClubBaseInfo = 2;                           //俱乐部基本信息
+};
+
+message ClubInfoClubID
+{
+    required int64 lClubID = 1;                                        //内部唯一标识，未注册填0
+};
+
+message ClubGameRequest
+{
+    required int64 lClubID=1;                           //俱乐部ID
+    required int64 lGameRoomID = 2;                     //牌局ID
+    optional int32 bLeagueGame = 3;                     //默认0非联盟牌局，1表示联盟局
+    optional GAME_ROOM_TYPE eGAME_ROOM_TYPE = 4;        //游戏类型
+    optional int64 lLeagueID = 5;                       //联盟ID
+};
+
+
+message GetClubGameRoomsRequest
+{
+    required int64 lClubID=1;                           //俱乐部ID
+    required int64 uuid=2;                              //获取的用户
+};
+
+message GetClubGameRoomsResponse
+{
+    required int32 iErrorCode = 1;                                      //成功码
+    optional int64 lClubID=2;                                           //俱乐部ID
+    repeated int64 vGameRoomIDs=3;                                      //牌局ID列表
+};
+
+//添加牌局基金接口
+message AddClubFundRequest
+{
+    required int64 lClubID=1;                                          //俱乐部ID
+    required int64 lFund = 2;                                          //添加的基金值
+};
+
+message AddClubFundResponse
+{
+    required int32 iErrorCode = 1;                                      //成功码
+    optional ClubBaseInfo stClubBaseInfo = 2;                           //加完基金后的俱乐部信息
+};
+
+//添加俱乐部积分接口
+message AddClubScoreRequest
+{
+    required int64 lClubID=1;                                          //俱乐部ID
+    required int64 lScore = 2;                                         //添加的基金值
+};
+
+message AddClubScoreResponse
+{
+    required int32 iErrorCode = 1;                                      //成功码
+    optional ClubBaseInfo stClubBaseInfo = 2;                           //加完基金后的俱乐部信息
+};
+
+//添加俱乐部用户接口
+message AddClubMemberRequest
+{
+    required int64 lClubID=1;                                           //俱乐部ID
+    required int64 uuid = 2;                                            //要添加的用户
+    required CLUB_USER_LEVEL eClubUserLevel = 3;                        //用户的级别
+};
+
+message AddClubMemberResponse
+{
+    required ERROR_CODE_TYPE eErrorCode = 1;                            //成功码
+    optional ClubInfo stClubInfo = 2;                                   //加完基金后的俱乐部信息
+};
+
+//删除俱乐部用户接口
+message DeleteClubMemberRequest
+{
+    required int64 lClubID=1;                                           //俱乐部ID
+    required int64 uuid = 2;                                            //要删除的用户
+};
+
+message DeleteClubMemberResponse
+{
+    required ERROR_CODE_TYPE eErrorCode = 1;                            //成功码
+    optional ClubInfo stClubInfo = 2;                                   //加完基金后的俱乐部信息
+};
+
+//设置俱乐部信息
+message SetClubBaseInfoRequest
+{
+    required int64 lClubID=1;                                           //俱乐部ID
+    required string sClubName=2;                                        //俱乐部名称
+    optional string sDesc=3;                                            //俱乐部描述
+    optional int32 iManagerCreate=4;                                    //只能管理员创建
+};
+
+message SetClubBaseInfoResponse
+{
+    required int32 iErrorCode = 1;                                      //成功码
+    optional ClubBaseInfo stClubBaseInfo = 2;                           //加完基金后的俱乐部信息
+};
+
+//设置俱乐部用户信息
+message SetClubUserLevelRequest
+{
+    required int64 lClubID=1;                                           //俱乐部ID
+    required int64 uuid=2;
+    required CLUB_USER_LEVEL eClubUserLevel=3;                          //用户的俱乐部会员等级
+};
+
+message SetClubUserLevelResponse
+{
+    required ERROR_CODE_TYPE eErrorCode = 1;                            //成功码
+    optional ClubInfo stClubInfo = 2;                                   //加完基金后的俱乐部信息
+};
+
+//上传俱乐部头像
+message UploadClubIconRequest{
+    required int64 uuid=1;
+    required int64 lClubID=2;
+    required string sSmallClubIcon=3;
+    required string sBigClubIcon=4;
+}
+
+message UploadClubIconResponse{
+    required int32 iErrorCode = 1;                                      //成功码
+    optional ClubBaseInfo stClubBaseInfo = 2;                                   //加完基金后的俱乐部信息
+}
+
+//上传俱乐部相册照片
+message UploadClubCoverRequest{
+    required int64 uuid=1;
+    required int64 lClubID=2;
+    optional int32 iPos = 3;                                           //插入照片在相册中的位置
+    required string sSmallAlbums=4;                                    //俱乐部相册小图
+    required string sBigAlbums=5;                                      //俱乐部相册大图
+}
+
+message UploadClubCoverResponse{
+    required int32 iErrorCode = 1;                                              //成功码
+    optional ClubBaseInfo stClubBaseInfo = 2;                                   //加完基金后的俱乐部信息
+}
+
+//删除俱乐部相册照片
+message DeleteClubCoverRequest{
+    required int64 uuid=1;
+    required int64 lClubID=2;
+    optional int32 iPos = 3;                                          //插入照片在相册中的位置
+}
+
+message DeleteClubCoverResponse{
+    required int32 iErrorCode = 1;                                      //成功码
+    optional ClubBaseInfo stClubBaseInfo = 2;                           //加完基金后的俱乐部信息
+}
+
+//设置俱乐部设置信息
+message SetClubSettingRequest
+{
+    required int64 lClubID=1;                                           //俱乐部ID
+    required int64 uuid = 2;                                            //要删除的用户
+    optional int32 iMute = 3;                                           //俱乐部静音
+    optional int32 iVibrate = 4;                                        //俱乐部震动
+};
+
+message SetClubSettingResponse
+{
+    required int32 iErrorCode = 1;                                      //成功码
+    optional int32 iMute = 2;                                           //俱乐部静音
+    optional int32 iVibrate = 3;                                        //俱乐部震动
+};
+
+
+//获取俱乐部用户设置
+message GetClubSettingRequest
+{
+    required int64 lClubID=1;                                           //俱乐部ID
+    required int64 uuid = 2;                                            //要删除的用户
+};
+
+message GetClubSettingResponse
+{
+    required int32 iErrorCode = 1;                                      //成功码
+    optional int32 iMute = 2;                                           //俱乐部静音
+    optional int32 iVibrate = 3;                                        //俱乐部震动
+};
+
+
+//获取人数上限
+message AddClubMaxRequest
+{
+    required int64 lClubID=1;                                           //俱乐部ID
+    required int32 iNum = 2;                                            //要删除的用户
+};
+
+message AddClubMaxResponse
+{
+    required int32 iErrorCode = 1;                                      //成功码
+    optional ClubBaseInfo stClubBaseInfo = 2;                           //加完基金后的俱乐部信息
+};
+
+//添加俱乐部加入申请
+message AddClubInvitationRequest
+{
+    required int64 lClubID=1;                                           //俱乐部ID
+    required int64 lInvitationUuid = 2;                                 //要加入俱乐部的用户
+};
+
+message AddClubInvitationResponse
+{
+    required int32 iErrorCode = 1;                                      //成功码
+};
+
+//删除俱乐部加入申请
+message RemoveClubInvitationRequest
+{
+    required int64 lClubID=1;                                           //俱乐部ID
+    required int64 lInvitationUuid = 2;                                 //要加入俱乐部的用户
+};
+
+message RemoveClubInvitationResponse
+{
+    required int32 iErrorCode = 1;                                      //成功码
+};
+
+
+//获取俱乐部加入申请
+message GetClubInvitationRequest
+{
+    required int64 lClubID=1;                                           //俱乐部ID
+};
+
+message GetClubInvitationResponse
+{
+    required int32 iErrorCode = 1;                                      //成功码
+    repeated int64 vUuids = 2;                                          //要加入俱乐部的用户
+};
+
+//加入俱乐部邀请处理
+message ClubInviteActionRequest
+{
+    required int64 uuid = 1;                                            // 做出动作的uuid
+    required int64 lClubID=2;                                           // 做出动作的俱乐部
+    required int64 lActionedID=3;                                       // 被动做的用户
+    required CLUB_ACT eClubAct = 4;                                     // 俱乐部动作
+    optional string sHint = 5;                                          // 备注，再邀请好友的时候有用
+};
+
+message ClubInviteActionResponse
+{
+    required ERROR_CODE_TYPE eErrorCode = 1;                                      //成功码
+    optional ClubInfo stClubInfo=2;                                               //Club目前的状态
+};
+
+//修正用户的
+message SetClubMemberLoginTimeRequest
+{
+    required int64 lClubID=1;                                           // 做出动作的俱乐部
+    required int64 lClubMemberUuid = 2;                                 // 做出动作的uuid
+    required int64 lLoginTime = 3;                                      // 登陆时间
+};
+
+message SetClubMemberLoginTimeResponse
+{
+    required ERROR_CODE_TYPE eErrorCode = 1;                            //成功码
+};
+
+
+//获取俱乐部管理员
+message GetClubManagerUuidsRequest
+{
+    required int64 uuid=1;
+    required int64 lClubID=2;                                           // 俱乐部ID
+};
+
+message GetClubManagerUuidsResponse
+{
+    required ERROR_CODE_TYPE eErrorCode = 1;                            //成功码
+    repeated int64 vClubManagerUuids = 2;                               //获取俱乐部管理员
+};
+
+//获取俱乐部创始人
+message GetClubCreatorUuidRequest
+{
+    required int64 uuid=1;
+    required int64 lClubID=2;                                           // 俱乐部ID
+};
+
+message GetClubCreatorUuidResponse
+{
+    required ERROR_CODE_TYPE eErrorCode = 1;                            //成功码
+    optional int64 lClubCreatorUuid = 2;                                //俱乐部创始人的uuid
+};
+
+
+//设置联盟信息接口
+message SetLeagueInfoRequest
+{
+    required LeagueInfo stLeagueInfo = 1;                               //要设置的联盟信息
+};
+
+message SetLeagueInfoResponse
+{
+    required int32 iErrorCode = 1;                                      //成功码
+    required int64 lLeagueID = 2;                                       //联盟ID
+};
+
+//获取联盟信息接口
+message GetLeagueInfoRequest
+{
+    required int64 lLeagueID = 1;                                       //联盟ID
+};
+
+message GetLeagueInfoResponse
+{
+    required int32 iErrorCode = 1;                                      //成功码
+    optional LeagueInfo stLeagueInfo = 2;                               //获取的联盟信息
+};
+
+//添加联盟新俱乐部的接口
+message AddLeagueMemberRequest
+{
+    required int64 uuid=1;                                              //操作的用户
+    required int64 lClubID=2;                                           //操作用户所属的俱乐部
+    required int64 lAddedClubID=3;                                      //被加入的俱乐部的ID
+    required int64 lLeagueID=4;                                         //要加入的联盟的ID
+};
+
+message AddLeagueMemberResponse
+{
+    required int32 iErrorCode = 1;                                      //成功码
+    optional LeagueInfo stLeagueInfo = 2;                               //完成的联盟的信息
+};
+
+//删除联盟俱乐部接口
+message DeleteLeagueMemberRequest
+{
+    required int64 uuid=1;                                              //操作的用户
+    required int64 lClubID=2;                                           //操作用户所属的俱乐部
+    required int64 lDeletedClubID=3;                                    //被删除的俱乐部的ID
+    required int64 lLeagueID=4;                                         //要删除的的联盟的ID
+};
+
+message DeleteLeagueMemberResponse
+{
+    required int32 iErrorCode = 1;                                      //成功码
+    optional LeagueInfo stLeagueInfo = 2;                               //完成的联盟的信息
+    optional ERROR_CODE_TYPE eErrorCode = 3;                            //成功码
+};
+
+//设置联盟基本信息
+message SetLeagueBaseInfoRequest
+{
+    required int64 lLeagueID=1;                                          //联盟ID
+    required string sLeagueName=2;                                       //联盟名称
+};
+
+message SetLeagueBaseInfoResponse
+{
+    required int32 iErrorCode = 1;                                      //成功码
+    optional LeagueBaseInfo stLeagueBaseInfo = 2;                       //设置完的联盟基本信息
+};
+
+//设置联盟基本信息
+message GetLeagueBaseInfoRequest
+{
+    required int64 lLeagueID=1;                                          //联盟ID
+};
+
+message GetLeagueBaseInfoResponse
+{
+    required int32 iErrorCode = 1;                                      //成功码
+    optional LeagueBaseInfo stLeagueBaseInfo = 2;                       //获取的联盟基本信息
+};
+
+//增加联盟俱乐部上限，默认是3
+message AddLeagueMaxRequest
+{
+    required int64 lLeagueID=1;                                         //联盟ID
+    required int32 iNum = 2;                                            //要增加的数量
+};
+
+message AddLeagueMaxResponse
+{
+    required int32 iErrorCode = 1;                                      //成功码
+    optional LeagueBaseInfo stLeagueBaseInfo = 2;                       //增加完成后的联盟基本信息
+};
+
+//设置联盟申请免打扰设置
+message SetLeagueSettingRequest
+{
+    required int64 lLeagueID=1;                                         //联盟ID
+    required int32 bLeagueMute = 2;                                     //免打扰设置
+};
+
+message SetLeagueSettingResponse
+{
+    required int32 iErrorCode = 1;                                      //成功码
+    optional LeagueBaseInfo stLeagueBaseInfo = 2;                       //设置后的联盟基本信息
+};
+
+
+//加入联盟请求处理
+message LeagueInviteActionRequest
+{
+    required int64 uuid = 1;                                    //做出动作的uuid
+    required int64 lClubID=2;                                   //做出动作的用户所属俱乐部ID
+    required int64 lLeagueID=3;                                 //要处理的请求的联盟ID
+    required int64 lActionedClubdID=4;                          //发出加入请求的俱乐部ID
+    required LEAGUE_ACT eLeagueAct=5;                           //处理动作
+    optional string sHint=6;                                    //备注，拒绝理由
+};
+
+message LeagueInviteActionResponse
+{
+    required ERROR_CODE_TYPE eErrorCode = 1;                    //成功码
+    optional LeagueInfo stLeagueInfo=2;                         //联盟目前的状态
+};
+
+//删除联盟
+message RemoveLeagueInfoRequest
+{
+    required int64 lLeagueID = 1;                                    //做出动作的uuid
+};
+
+message RemoveLeagueInfoResponse
+{
+    required ERROR_CODE_TYPE eErrorCode = 1;                    //成功码
+    optional int64 lLeagueID=2;                                 //被删除的联盟ID
+};
+
+
+//检查用户是否在俱乐部中
+message CheckInClubRequest
+{
+    required int64 lClubID = 1;                                     //俱乐部ID
+    required int64 lClubMemberUuid = 2;                             //俱乐部用户u的uid
+};
+
+message CheckInClubResponse
+{
+    required ERROR_CODE_TYPE eErrorCode = 1;                            //成功码
+    optional int32 bInClub=2;                                           //是否在俱乐部中
+};
+
+
+//检查用户是否是联盟俱乐部管理员
+message CheckLeagueClubManagerRequest
+{
+    required int64 lLeagueID = 1;                                       //联盟ID
+    required int64 lCheckUuid = 2;                                      //要检查的用户的UUID
+};
+
+message CheckLeagueClubManagerResponse
+{
+    required ERROR_CODE_TYPE eErrorCode = 1;                            //成功码
+    optional int32 bLeagueClubManager=2;                                //是否是联盟中俱乐部管理员，1是，0不是
+};
+
+message SyncClubInfoToLeagueRequest
+{
+    required int64 lClubID = 1;                                         //俱乐部ID
+};
+
+message SyncClubInfoToLeagueResponse
+{
+    required ERROR_CODE_TYPE eErrorCode = 1;                            //成功码
+};
+
+//根据UUID获取他所能管理的俱乐部ID
+message GetClubIdsByUuidRequest
+{
+    required int64 uuid=1;
+};
+
+message GetClubIdsByUuidResponse
+{
+    required ERROR_CODE_TYPE eErrorCode = 1;                            //成功码
+    repeated int64 vClubIds = 2;                                        //获取用户所能管理的俱乐部ID
+};
+
+//获取俱乐部成员信息
+message GetClubUserByLevelRequest
+{
+    required int64 uuid=1;
+    required int64 lClubID=2;                                           //俱乐部ID
+};
+
+message GetClubUserByLevelResponse
+{
+    required ERROR_CODE_TYPE eErrorCode = 1;                            //成功码
+    repeated ClubUserInfo vClubUserInfo = 2;                            //返回俱乐部成员信息
+};
+
+//更新俱乐部成员信息（玩家修改昵称或者头像）
+message UpdateClubUserRequest
+{
+    required int64 uuid=1;
+    required int64 lClubID=2;                                           //俱乐部ID              
+};
+
+message UpdateClubUserResponse
+{
+    required ERROR_CODE_TYPE eErrorCode = 1;                            //成功码
+};
+
+//新建一个俱乐部
+message AddNewClubRequest
+{
+    required int64 uuid=1;
+    required ClubInfo stClubInfo=2;          
+};
+
+message AddNewClubResponse
+{
+    required ERROR_CODE_TYPE eErrorCode = 1;                            //成功码
+};
+
+
+//判断一个人在俱乐部等级
+message CheckClubUserLevelRequest
+{
+    required int64 uuid=1;
+    required int64 lClubID=2;                                           //俱乐部ID 
+    repeated CLUB_USER_LEVEL  vCLUB_USER_LEVEL=3;                       //俱乐部等级list
+};
+
+message CheckClubUserLevelResponse
+{
+    required ERROR_CODE_TYPE eErrorCode = 1;                            //成功码
+    optional int32 iStatus=2;                                           //或运算，只要是其中一个角色就返回1，否则返回0
+};
+
+//判断是否满员
+message CheckFullByClubidAndLevelRequest
+{
+    required int64 uuid=1;
+    required int64 lClubID=2;                                           //俱乐部ID 
+    required int32 iLevel=3;                                            //0请求全员是否满，1请求管理员是否满
+};
+
+message CheckFullByClubidAndLevelResponse
+{
+    required ERROR_CODE_TYPE eErrorCode = 1;                            //成功码
+    optional int32 iStatus=2;                                           //满员就返回1，否则返回0
+};
+
+//检查用户是否在联盟中
+message CheckLeagueUserMemberRequest
+{
+    required int64 lLeagueID = 1;                                       //联盟ID
+    required int64 lCheckUuid = 2;                                      //要检查的用户的UUID
+};
+
+message CheckLeagueUserMemberResponse
+{
+    required ERROR_CODE_TYPE eErrorCode = 1;                            //成功码
+    optional int32 bLeagueUserMember=2;                                 //是否在联盟中，1在，0不在
+};
+
+//获取一个人在联盟中管理的俱乐部ID列表
+message GetManageClubIdsInleagueRequest
+{
+    required int64 uuid=1;
+    required int64 lLeagueID =2;                                           //联盟ID
+};
+
+message GetManageClubIdsInleagueResponse
+{
+    required int32 iErrorCode = 1;                                      //成功码，0就是没有有管理的俱乐部ID，1就是有
+    repeated int64 vClubID=2;                                           //返回管理的俱乐部列表,如果errorCode是0，则不返回
+};
+
+//设置俱乐部名字
+message SetClubNameRequest
+{
+    required int64 uuid = 1;
+    required int64 lClubID = 2;
+    required string sClubName = 3;                                     //俱乐部名字
+};
+
+message SetClubNameResponse
+{
+    required ERROR_CODE_TYPE eErrorCode = 1;                            //成功码
+};
+
+//设置俱乐部介绍
+message SetClubDescRequest{
+    required int64 uuid = 1;
+    required int64 lClubID = 2;              
+    required string sClubDesc = 3;                                      //俱乐部介绍            
+};
+
+message SetClubDescResponse{
+    required ERROR_CODE_TYPE eErrCode = 1;
+};
+
+//设置俱乐部地址
+message SetClubLocationRequest{
+    required int64 uuid = 1;
+    required int64 lClubID = 2;              
+    required string sClubLocation=3;                                   //俱乐部地址      
+};
+
+message SetClubLocationResponse{
+    required ERROR_CODE_TYPE eErrCode = 1;
+};
+
+//设置俱乐部的是否公开
+message SetClubIsOpenRequest{
+    required int64 uuid=1;
+    required int64 lClubID=2;
+    required int32 bClubIsOpen=3;                                       //俱乐部是否公开,0公开，1不公开
+}
+
+message SetClubIsOpenResponse{
+    required ERROR_CODE_TYPE eErrCode = 1;                                                                                              
+}
+//更新活跃度
+message UpdateClubExperienceRequest{          
+    required int64 lClubID=1;  
+    required int32 iClubExperience=2;                                 //累计活跃度
+    required int32 iClubChangeExp=3;                                  //日活跃度变化
+}	
+message UpdateClubExperienceResponse{
+    required int32 iErrorCode=1;                                      //成功码 1不成功
+}
+//更新等级	
+message UpdateClubLevelRequest{          
+    required int64 lClubID=1;  
+    required int32 iClubExperience=2;                                 //累计活跃度
+    required int32 iClubChangeExp=3;                                  //日活跃度变化
+    required int32 iClubLevel=4;                                      //等级
+    required int32 iMaxmembers=5;                                     //人数上限
+    required int32 iMaxmanagers=6;                                    //管理员上限
+}
+message UpdateClubLevelResponse{ 
+     required int32 iErrorCode = 1;                                     //成功码  1不成功
+}   
+//更新人数上限和管理员上限
+message UpdateClubMemberLimitRequest{          
+    required int64 lClubID=1;  
+    required int32 iMaxMembers=2;                                     //人数上限
+    required int32 iMaxManagers=3;                                    //管理员上限
+}	
+
+message UpdateClubMemberLimitResponse{ 
+     required int32 iErrorCode = 1;                                     //成功码  1不成功
+}      
+//更新购买等级
+message UpdateClubBuyLevelRequest{          
+    required int64 lClubID=1;  
+    required int32 iClubBuyLevel=2;                                  //购买等级
+    required int64 lBuyLevelLimitTime=3;                             //购买等级到期时间
+}	
+message UpdateClubBuyLevelResponse{  
+     required int32 iErrorCode = 1;                                    //成功码  1不成功
+}
+//更新等级	
+message UpdateClubLevelOnlyInMemoryRequest{          
+    required int64 lClubID=1;  
+    required int32 iClubExperience=2;                                 //累计活跃度
+    required int32 iClubChangeExp=3;                                  //日活跃度变化
+    required int32 iClubLevel=4;                                      //等级
+    required int32 iMaxmembers=5;                                     //人数上限
+    required int32 iMaxmanagers=6;                                    //管理员上限
+}
+message UpdateClubLevelOnlyInMemoryResponse{ 
+     required int32 iErrorCode = 1;                                   //成功码 0成功 1不成功 2俱乐部不在内存
+}
+
+//更新俱乐部状态	
+message UpdateClubStatusRequest{          
+    required int64 lClubID=1;  
+    required int32 iStatus=2;                                         //俱乐部状态，0正常1被封
+}
+message UpdateClubStatusResponse{ 
+     required int32 iErrorCode = 1;                                   //成功码 0成功 1不成功
+}
+//添加俱乐部钻石接口
+message AddClubDiamondRequest
+{
+    required int64 lClubID=1;                                          //俱乐部ID
+    required int64 lDiamond = 2;                                       //添加的钻石值
+};
+
+message AddClubDiamondResponse
+{
+    required int32 iErrorCode = 1;                                      //成功码
+    optional ClubBaseInfo stClubBaseInfo = 2;                           //加完钻石后的俱乐部信息
+};
+
+//更新联盟状态	
+message UpdateLeagueStatusRequest{          
+    required int64 lLeagueID =1;  
+    required int32 iStatus=2;                                         //联盟状态，0正常 1被封
+}
+message UpdateLeagueStatusResponse{ 
+     required int32 iErrorCode = 1;                                   //成功码 0成功 1不成功
+}
+
+//Check联盟开局限制	
+message CheckLeagueGameLimitRequest{          
+    required int64 lLeagueID =1;                                      //联盟ID
+    optional GAME_ROOM_TYPE eGAME_ROOM_TYPE = 2;                      //游戏类型
+}
+message CheckLeagueGameLimitResponse{ 
+    required int32 iErrorCode = 1;                                    //成功码 0成功
+    optional int32 iStatus=2;                                         //0可用 1达到上限
+}
+
+//设置联盟游戏类型限制
+message SetLeagueGameLimitRequest{          
+    required int64 lLeagueID =1;                                      //联盟ID
+    optional GAME_ROOM_TYPE eGAME_ROOM_TYPE = 2;                      //游戏类型
+    optional int32 iLimitNum = 3;                                     //限制数量
+}
+message SetLeagueGameLimitResponse{ 
+    required int32 iErrorCode = 1;                                    //成功码 0成功
+}
+
+
+//2.6.10 授信*************************************************************************************************************************************************************************************
+
+
+
+
+//授信房间结桌
+message OverCreditRoomRequest{
+     required int64 lClubID =1;   
+     optional int64 lRoomID =2; 
+     optional int64 lBonusCredit = 3;                                     //牌局盈亏值   100倍
+}
+
+message OverCreditRoomResponse{
+       required int32 iErrorCode = 1;                                      //成功码 0成功
+}
+
+//设置保险分成
+message SetInsuranceProportionRequest{
+    required int64 lClubID =1;          
+    optional int64 lLeagueID =2; 
+    optional double dInsuranceProportion =3;
+}
+message SetInsuranceProportionResponse{
+    required int32 iErrorCode = 1;                                      //成功码 0成功
+    optional ClubBaseInfo stClubBaseInfo = 2;                           //俱乐部信息  
+}
+
+//联盟 转授信设置
+message SetLeagueIsCreditRequest{
+    required int64 lLeagueID =1; 
+    optional int32 bIsCredit =2;       //0 非授信 1授信
+}
+
+message SetLeagueIsCreditResponse{
+    required int32 iErrorCode = 1;                                      //成功码 0成功   
+    optional LeagueBaseInfo stLeagueBaseInfo=2;      
+}
+
+
+
+//获取俱乐部实时数据
+message GetCreditClubDataRequest{
+    required int64 lClubID =1;
+}
+message GetCreditClubDataResponse{
+    required int32 iErrorCode = 1;                                      //成功码 0成功
+    optional ClubBaseInfo stClubBaseInfo = 2;                           //俱乐部信息  
+    optional int64 lcurrentBuyIn=3;                                     //当前买入
+}
+
+
+//设置授信俱乐部冻结
+message UpddateCreditClubFrozenRequest{
+    required int64 lClubID =1;
+    optional int64 lLeagueID =2; 
+    optional int32 bIsFroze =3;                                         //0 解冻 1 冻结
+        
+}
+message UpddateCreditClubFrozenResponse{
+    required int32 iErrorCode = 1;                                      //成功码 0成功
+    optional ClubBaseInfo stClubBaseInfo = 2;                           //俱乐部信息  
+}
+
+
+//设置最大买入和允许亏损
+message SetLoseAndBuyInThresholdRequest{
+    required int64 lClubID = 1;
+    required int64 lLeagueID =2; 
+    optional int64 lAllowloseNum = 3;                                   //-1 不修改   100 倍
+    optional int64 lMostbuyinNum = 4;                                   //-1 不修改   100 倍
+    
+}
+message SetLoseAndBuyInThresholdResponse{
+     required int32 iErrorCode = 1;                                      //成功码 0成功
+     optional ClubBaseInfo stClubBaseInfo = 2;                           //俱乐部信息  
+}
+
+
+//设置加勒比分成比例
+message SetCrbProportionRequest{
+    required int64 lClubID =1;
+    optional int64 lLeagueID =2; 
+    optional double dLeagueRate =3;
+    optional double dClubRate =4;
+    
+}
+message SetCrbProportionResponse{
+    required int32 iErrorCode = 1;                                      //成功码 0成功
+    optional ClubBaseInfo stClubBaseInfo = 2;                           //俱乐部信息  
+}
+
+
+//联盟设置俱乐部抽水比例
+message SetClubDrawRateRequest{
+    optional int64 lLeagueID =1; 
+    optional double dDrawNum =2;                                        //-1 为不修改
+}
+
+message SetClubDrawRateResponse{
+    required int32 iErrorCode = 1;                                      //成功码 0成功
+    optional LeagueBaseInfo stClubBaseInfo = 2;                           //俱乐部信息  
+}
+
+//联盟再分配设置
+message SetLeagueDispatchRequest{
+    required int64 lLeagueID =1; 
+    optional double dWinBackNum =2;                                    //-1 为不修改
+    optional double dLoseBackNum =3;                                   //-1 为不修改
+}
+message SetLeagueDispatchResponse{
+    required int32 iErrorCode = 1;                                    //成功码 0成功          
+    optional LeagueBaseInfo stLeagueBaseInfo=2;                                     
+}
+
+
+
+
+
+//加勒比再分配
+message CrbDispatchRequest{
+    optional int64 uuid = 1;
+    optional int64 lLeagueID= 2;
+    optional int64 lClubID= 3;
+    optional int64 lRoomID= 4;
+    optional string sRoomName = 5;
+    optional string sUserName = 6;
+    optional double dBonusCredit = 7;
+    optional double dLockCredit= 8 ;                                   //之前锁水值 >0 为
+    optional int32 iGameRoomType = 9;                                  //游戏类型，和common协议中GAME_ROOM_TYPE枚举对应
+}
+message CrbDispatchResponse{
+    required int32 iErrorCode = 1;                                    //成功码 0成功
+}
+
+//保险再分配
+message InsuranceDispatchRequest{
+    optional int64 uuid = 1;
+    optional int64 lLeagueID= 2;
+    optional int64 lClubID= 3;
+    optional int64 lRoomID= 4;
+    optional string sRoomName = 5;
+    optional string sUserName = 6;
+    optional double dBonusCredit =7;
+    optional int32 iGameRoomType =8;                                   //游戏类型，和common协议中GAME_ROOM_TYPE枚举对应
+}
+
+message InsuranceDispatchResponse{
+     required int32 iErrorCode = 1;                                    //成功码 0成功
+}
+
+message UpdateCreditClubFrozenRequest{
+     required int64 lClubID= 1;
+     optional int32 isFrozen = 2;                                      //0 不冻结 1 冻结
+}
+
+message UpdateCreditClubFrozenResponse{
+     required int32 iErrorCode = 1;                                    //成功码 0成功 1失败
+     optional ClubBaseInfo stClubBaseInfo = 2;                         //俱乐部信息  
+}
+
+
+//授信俱乐部是否冻结
+message IsCreditClubFrozenRequest{
+     required int64 lClubID= 1;
+}
+
+
+message IsCreditClubFrozenResponse{
+     required int32 iErrorCode = 1;                                    //成功码 0冻结 1不冻结
+}
+
+message IsLimitCreditClubBuyInRequest{
+    required int64 lClubID= 1;
+}
+
+message IsLimitCreditClubBuyInResponse {
+    required int32 iErrorCode = 1;                                    //成功码 0成功 1失败
+}
+
+
+//更新玩家在桌授信值  (只游戏服调用)
+message UpdateUserCreditInGameRequest{
+    required int64 uuid= 1;
+    optional int64 lLeagueID= 2;
+    optional int64 lClubID= 3;
+    optional int64 lDcredit = 4;                                       //买入为正值  带出为负值 
+    optional int32 bUpdateBalance=5;                                   //是否同步更新余额  0 更新  1 不更新 
+}
+message UpdateUserCreditInGameResponse{
+    required ERROR_CODE_TYPE eErrorCode = 1;                            //错误码  是否冻结
+
+}
+
+//更新授信值余额 
+message UpdateCreditRequest{
+    required int64 uuid= 1;
+    optional string sUserName= 2;
+    optional int64 lLeagueID= 3;
+    optional int64 lClubID= 4;
+    optional int32 iType = 5;                                           //1更新玩家余额(需要俱乐部id 玩家id) 2更新俱乐部余额(需要联盟id，俱乐部id) 3 更新联盟余额(需要联盟id)  
+    optional int64 lOperateID =6;                                       //操作人id
+    optional string sOperateName = 7;                                   //操作人姓名
+    optional double dDcredit = 8;                                       //增减数量 分正负
+    optional int32  iChannel = 9;                                       //渠道 1 客户端 2cms 3oms
+}
+message UpdateCreditResponse{
+    required ERROR_CODE_TYPE eErrorCode = 1;                            //错误码  
+}
+
+
+//离桌锁水 (增/减 在桌,余额,锁水)
+message LockUserCreditRequest{
+    required int64 uuid= 1;
+    optional int64 lLeagueID= 2;
+    optional int64 lClubID= 3;
+    optional int64 lRoomID = 4;
+    optional double dCurrentCredit = 5;                                 //当前授信
+    optional double dLastDcredit = 6;                                   //上一节点授信值 
+}
+
+message LockUserCreditResponse{
+    required ERROR_CODE_TYPE eErrorCode = 1;                            //错误码
+    optional double dLockCredit = 2;                                    //锁水值    
+}
+
+
+//返桌解锁 (超时时间内) (增/减 在桌,余额,锁水)
+message UnLockUserCreditRequest{
+    required int64 uuid= 1;
+    optional int64 lLeagueID= 2;
+    optional int64 lClubID= 3;
+    optional int64 lRoomID = 4;
+    optional double dLockDcredit =5;                                  //锁水值 无锁水 填0
+    optional double dCredit = 6;                                      //离桌前的授信值
+}
+
+message UnLockUserCreditResponse{
+    required ERROR_CODE_TYPE eErrorCode = 1;                           //错误码
+}
+
+message DrawUserCreditInfo{
+    required int64 uuid= 1;
+    optional string sUserName=2;
+    optional double dBonusCredit= 3;                                //授信盈亏
+    optional double dLockCredit=4;                                  //之前锁水值
+    optional double dDrawCredit=5;                                  //回包时携带 抽水部分
+    optional int64 lClubID= 6;          
+    optional double dClubBonus=7;                                   //俱乐部再分配（回包时携带，取消）
+    optional double dInsurceBonusCredit= 8;                         //保险盈亏
+}
+
+//抽水接口
+message DrawCreditRequest{
+    optional int64 lLeagueID= 1;
+    optional int64 lRoomID= 2;
+    optional string sRoomName = 3;
+    repeated DrawUserCreditInfo vDrawUserCreditInfos= 4;
+    optional int32 iGameRoomType = 5;                               //游戏类型，和common协议中GAME_ROOM_TYPE枚举对应
+}
+
+message DrawCreditResponse{
+    required ERROR_CODE_TYPE eErrorCode = 1;                           //错误码
+    repeated DrawUserCreditInfo vDrawUserCreditInfos=2;
+}
+
+//拉取授信俱乐部玩家信息 (仅仅为授信俱乐部调用) 
+message GetClubUserCreditInfoRequest{
+    required int64 uuid= 1;
+    optional int64 lLeagueID= 2;
+    optional int64 lClubID= 3;
+}
+
+
+message GetClubUserCreditInfoResponse{
+    required ERROR_CODE_TYPE eErrorCode = 1;                           //错误码
+    optional ClubUserCrditInfo stClubUserCrditInfo= 2;
+}
+
+
+//检查用户授信余额是否足够
+message CheckClubUserCreditRequest{
+    required int64 uuid= 1;
+    required int64 lClubID= 2;    
+    required int64 lCredit = 3;                            //授信余额值是否满足该值
+}
+message CheckClubUserCreditResponse{
+    required int32 iErrorCode = 1;                           //错误码  0足够 1不足
+}
+
+
+//调试接口
+message GetClubInfoDebugRequest
+{
+    required int64 lClubID = 1;                    //内部唯一标识，未注册填0
+};
+
+message GetClubInfoDebugResponse
+{
+    required int32 iErrorCode = 1;                                      //成功码
+    optional ClubInfo stClubInfo = 2;                                   //加完基金后的俱乐部信息
+};
+
+message SetClubInfoDebugRequest
+{
+    required int64 uuid = 1;                                            //用户uuid
+    optional ClubInfo stClubInfo = 2;                                   //加完基金后的俱乐部信息
+};
+
+message SetClubInfoDebugResponse
+{
+    required int32 iErrorCode = 1;                                      //成功码
+    optional int64 lClubID = 2;                                         //clubid
+};
+
+message RemoveClubInfoMemoryDebugRequest
+{
+    required int64 uuid = 1;                                            //用户uuid
+    optional int64 lClubID = 2;                                         //clubid
+};
+
+message RemoveClubInfoMemoryDebugResponse
+{
+    required int32 iErrorCode = 1;                                      //成功码
+    optional int64 lClubID = 2;                                         //clubid
+};
+
+//清除内存中联盟信息，调试用
+message RemoveLeagueInfoMemoryDebugRequest
+{
+    required int64 uuid = 1;                                            //用户uuid
+    optional int64 lLeagueID = 2;                                       //联盟ID
+};
+
+message RemoveLeagueInfoMemoryDebugResponse
+{
+    required int32 iErrorCode = 1;                                      //成功码
+    optional int64 lLeagueID = 2;                                       //联盟ID
+};
+
+service ClubService {
+    //俱乐部相关接口
+    rpc getClubInfo(GetClubInfoRequest) returns (GetClubInfoResponse);
+    rpc getClubBaseInfo(GetClubBaseInfoRequest) returns (GetClubBaseInfoResponse);
+    rpc removeClubInfo(ClubInfoClubID) returns (ClubInfoClubID);
+    rpc addClubFund(AddClubFundRequest) returns (AddClubFundResponse);
+    rpc addClubScore(AddClubScoreRequest) returns (AddClubScoreResponse);
+    rpc addClubMember(AddClubMemberRequest) returns (AddClubMemberResponse);
+    rpc deleteClubMember(DeleteClubMemberRequest) returns (DeleteClubMemberResponse);
+    rpc setClubBaseInfo(SetClubBaseInfoRequest) returns (SetClubBaseInfoResponse);
+    rpc SetClubUserLevel(SetClubUserLevelRequest) returns (SetClubUserLevelResponse);
+    rpc uploadClubIcon(UploadClubIconRequest) returns (UploadClubIconResponse);
+    rpc uploadClubCover(UploadClubCoverRequest) returns (UploadClubCoverResponse);
+    rpc deleteClubCover(DeleteClubCoverRequest) returns (DeleteClubCoverResponse);
+    rpc addClubMax(AddClubMaxRequest) returns (AddClubMaxResponse);
+    rpc setClubSetting(SetClubSettingRequest) returns (SetClubSettingResponse);
+    rpc getClubSetting(GetClubSettingRequest) returns (GetClubSettingResponse);
+    rpc addClubGameRooms(ClubGameRequest) returns (ClubInfoClubID);
+    rpc getClubGameRooms(GetClubGameRoomsRequest) returns(GetClubGameRoomsResponse);
+    rpc removeClubGameRooms(ClubGameRequest) returns(ClubInfoClubID);
+    rpc addClubInvitation(AddClubInvitationRequest) returns (AddClubInvitationResponse);
+    rpc removeClubInvitation(RemoveClubInvitationRequest) returns(RemoveClubInvitationResponse);
+    rpc getClubInvitation(GetClubInvitationRequest) returns(GetClubInvitationResponse);
+    rpc clubInviteAction(ClubInviteActionRequest) returns(ClubInviteActionResponse);
+    rpc setClubMemberLoginTime(SetClubMemberLoginTimeRequest) returns(SetClubMemberLoginTimeResponse);
+    rpc getClubManagerUuids(GetClubManagerUuidsRequest) returns(GetClubManagerUuidsResponse);
+    rpc getClubCreatorUuid(GetClubCreatorUuidRequest) returns(GetClubCreatorUuidResponse);
+    rpc checkInClub(CheckInClubRequest) returns(CheckInClubResponse);
+    rpc getClubidByUuid(GetClubIdsByUuidRequest) returns(GetClubIdsByUuidResponse);
+    rpc getClubUserByLevel(GetClubUserByLevelRequest) returns(GetClubUserByLevelResponse);
+    rpc updateClubUser(UpdateClubUserRequest) returns(UpdateClubUserResponse);
+    rpc addNewClub(AddNewClubRequest) returns(AddNewClubResponse);
+    rpc checkClubUserLevel(CheckClubUserLevelRequest) returns(CheckClubUserLevelResponse);
+    rpc checkFullByClubidAndLevel(CheckFullByClubidAndLevelRequest) returns(CheckFullByClubidAndLevelResponse);
+    rpc setClubName(SetClubNameRequest) returns(SetClubNameResponse);
+    rpc setClubDesc(SetClubDescRequest) returns(SetClubDescResponse);
+    rpc setClubLocation(SetClubLocationRequest) returns(SetClubLocationResponse);
+    rpc setClubIsOpen(SetClubIsOpenRequest) returns(SetClubIsOpenResponse);
+    rpc updateClubExperience(UpdateClubExperienceRequest) returns(UpdateClubExperienceResponse);
+    rpc updateClubLevel(UpdateClubLevelRequest) returns(UpdateClubLevelResponse);
+    rpc updateClubMemberLimit(UpdateClubMemberLimitRequest) returns(UpdateClubMemberLimitResponse);
+    rpc updateClubBuyLevel(UpdateClubBuyLevelRequest) returns(UpdateClubBuyLevelResponse);
+    rpc UpdateClubLevelOnlyInMemory(UpdateClubLevelOnlyInMemoryRequest) returns(UpdateClubLevelOnlyInMemoryResponse);
+    rpc updateClubStatus(UpdateClubStatusRequest) returns(UpdateClubStatusResponse);
+    rpc addClubDiamond(AddClubDiamondRequest) returns (AddClubDiamondResponse);
+
+    //联盟相关接口
+    rpc setLeagueInfo(SetLeagueInfoRequest) returns(SetLeagueInfoResponse);
+    rpc getLeagueInfo(GetLeagueInfoRequest) returns(GetLeagueInfoResponse);
+    rpc addLeagueMember(AddLeagueMemberRequest) returns(AddLeagueMemberResponse);
+    rpc deleteLeagueMember(DeleteLeagueMemberRequest) returns(DeleteLeagueMemberResponse);
+    rpc setLeagueBaseInfo(SetLeagueBaseInfoRequest) returns(SetLeagueBaseInfoResponse);
+    rpc getLeagueBaseInfo(GetLeagueBaseInfoRequest) returns(GetLeagueBaseInfoResponse);
+    rpc addLeagueMax(AddLeagueMaxRequest) returns(AddLeagueMaxResponse);
+    rpc setLeagueSetting(SetLeagueSettingRequest) returns(SetLeagueSettingResponse);
+    rpc leagueInviteAction(LeagueInviteActionRequest) returns(LeagueInviteActionResponse);
+    rpc removeLeagueInfo(RemoveLeagueInfoRequest) returns(RemoveLeagueInfoResponse);
+    rpc checkLeagueClubManager(CheckLeagueClubManagerRequest) returns(CheckLeagueClubManagerResponse);
+    rpc syncClubInfoToLeague(SyncClubInfoToLeagueRequest) returns(SyncClubInfoToLeagueResponse);
+    rpc checkLeagueUserMember(CheckLeagueUserMemberRequest) returns(CheckLeagueUserMemberResponse);
+    rpc getManageClubIdsInleague(GetManageClubIdsInleagueRequest) returns(GetManageClubIdsInleagueResponse);
+    rpc updateLeagueStatus(UpdateLeagueStatusRequest) returns(UpdateLeagueStatusResponse);
+    rpc checkLeagueGameLimit(CheckLeagueGameLimitRequest) returns(CheckLeagueGameLimitResponse);
+    rpc setLeagueGameLimit(SetLeagueGameLimitRequest) returns(SetLeagueGameLimitResponse);
+
+    //授信相关
+    rpc updateUserCreditInGame(UpdateUserCreditInGameRequest) returns(UpdateUserCreditInGameResponse);
+    rpc updateCredit(UpdateCreditRequest) returns(UpdateCreditResponse);
+    rpc lockUserCredit(LockUserCreditRequest) returns(LockUserCreditResponse);
+    rpc unLockUserCredit(UnLockUserCreditRequest) returns(UnLockUserCreditResponse);
+    rpc drawCredit(DrawCreditRequest) returns(DrawCreditResponse);
+    rpc getClubUserCreditInfo(GetClubUserCreditInfoRequest) returns(GetClubUserCreditInfoResponse);
+    rpc checkClubUserCredit(CheckClubUserCreditRequest) returns(CheckClubUserCreditResponse);
+    rpc isCreditClubFrozen(IsCreditClubFrozenRequest) returns(IsCreditClubFrozenResponse);
+    rpc isLimitCreditClubBuyIn(IsLimitCreditClubBuyInRequest) returns(IsLimitCreditClubBuyInResponse);
+    rpc updateCreditClubFrozen(UpdateCreditClubFrozenRequest) returns(UpdateCreditClubFrozenResponse);
+    rpc crbDispatch(CrbDispatchRequest) returns(CrbDispatchResponse);
+    rpc insuranceDispatch(InsuranceDispatchRequest) returns(InsuranceDispatchResponse);
+    rpc setLeagueDispatch(SetLeagueDispatchRequest) returns(SetLeagueDispatchResponse);
+    rpc setClubDrawRate(SetClubDrawRateRequest) returns(SetClubDrawRateResponse);
+    rpc setCrbProportion(SetCrbProportionRequest) returns(SetCrbProportionResponse);
+    rpc setLoseAndBuyInThreshold(SetLoseAndBuyInThresholdRequest) returns(SetLoseAndBuyInThresholdResponse);
+    rpc upddateCreditClubFrozenRequest(UpddateCreditClubFrozenRequest) returns(UpddateCreditClubFrozenResponse);
+    rpc getCreditClubData(GetCreditClubDataRequest) returns(GetCreditClubDataResponse);
+    rpc setLeagueIsCredit(SetLeagueIsCreditRequest) returns(SetLeagueIsCreditResponse);
+    rpc setInsuranceProportion(SetInsuranceProportionRequest) returns(SetInsuranceProportionResponse);
+    rpc overCreditRoom(OverCreditRoomRequest) returns(OverCreditRoomResponse);
+
+    //调试接口
+    rpc getClubInfoDebug(GetClubInfoDebugRequest) returns (GetClubInfoDebugResponse);
+    rpc setClubInfoDebug(SetClubInfoDebugRequest) returns (SetClubInfoDebugResponse);
+    rpc removeClubInfoMemoryDebug(RemoveClubInfoMemoryDebugRequest) returns (RemoveClubInfoMemoryDebugResponse);
+    rpc removeLeagueInfoMemoryDebug(RemoveLeagueInfoMemoryDebugRequest) returns (RemoveLeagueInfoMemoryDebugResponse);
+};
+
+option java_generic_services = true;
+

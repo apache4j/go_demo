@@ -1,0 +1,127 @@
+// See README.txt for information and build instructions.
+
+import "client_proto/TexasPokerCommon.proto";
+
+package texaspoker;
+
+option java_package = "com.texaspoker.moment";
+option java_outer_classname = "TexasPokerGamePotService";
+
+
+
+//拉取彩池使用情况
+message getUsePotStatusRequest{
+    optional int64 lClubID=1;                                   //俱乐部ID
+    optional int32 iPotType=2;                                  //彩池类型   1加勒比俱乐部  2加勒比联盟
+}
+
+message getUsePotStatusResponse{
+    required int32 iErrorCode=1;  
+    repeated int64 lRoomID=2;                                   //当前开局使用彩池的 房间id
+}
+
+
+//开启牌局使用彩池
+message setUsePotOpenTagRequest{
+    optional int64 lRoomID=1;                                   //牌局ID
+    optional int64 lClubID=2;                                   //俱乐部ID
+    optional int32 iPotType=3;                                  //彩池类型   1加勒比俱乐部  2加勒比联盟
+}
+
+message setUsePotOpenTagResponse{
+     required int32 iErrorCode=1;  
+}
+
+//设置彩池结束信息
+message setUsePotOverTagRequest{
+    optional int64 lRoomID=1;                                   //牌局ID
+    optional int64 lClubID=2;                                   //俱乐部ID
+    optional int32 iPotType=3;                                  //彩池类型   1加勒比俱乐部  2加勒比联盟
+}
+
+message setUsePotOverTagResponse{
+     required int32 iErrorCode=1;  
+}
+
+
+//获取彩池信息
+message getPotInfoRequest{
+    optional int64 lRoomID=1;                                   //牌局ID
+    optional int64 lClubID=2;                                   //俱乐部ID
+    optional int32 iPotType=3;                                  //彩池类型   1加勒比俱乐部  2加勒比联盟 3 加勒比联盟授信
+}
+
+
+message getPotInfoResponse{
+	required int32 iErrorCode=1;    
+	required int32 iPotType=2;                      
+	optional PoolInfo stPotInfo=3;     
+}
+
+
+//只能管理员操作 
+message  updatePotInfoRequest{
+    optional int64 uuid=1;                                      //获取战绩的用户
+    optional int64 lClubID=2;                                   //俱乐部ID
+    optional int32 iPotType=3;                                  //彩池类型
+    optional int64 lChangeNum=4;                                //彩池数目 <0 不修改  
+    optional int64 lPotAnte = 5;                                //彩金底注 <0 不修改
+    optional int64 lUpateTime =6;                               //更新的时间
+}
+
+message updatePotInfoResponse {
+	required int32 iErrorCode=1;  
+    optional PoolInfo stPotInfo=2;                             //彩池信息 
+}
+
+//玩家下彩池操作
+message addPotNumRequest {
+	optional int64 uuid=1;                                      //获取战绩的用户
+    optional int64 lClubID=2;                                   //俱乐部ID
+    optional int32 iPotType=3;                                  //彩池类型
+    optional int64 lChangeNum=4;                                //彩池数目
+    optional int32 iHandId = 5 ;                                //手数id
+    optional int64 lRoomId = 6;                                 //玩家下注的牌局id
+    optional int64 lUpateTime =7;                               //更新的时间
+}
+message addPotNumResponse{
+	required int32 iErrorCode=1;  
+}
+
+
+message addPotWinnerAndDealRequest{
+    repeated PoolWinner stWinnes=1;                           //中奖者彩池信息
+    optional int64 lRoomID=2;                                   //牌局ID
+    optional int64 lClubID=3;                                   //俱乐部ID
+    optional int32 iPotType=4;                                  //彩池类型  1加勒比俱乐部  2加勒比联盟
+    optional int32 iHandID =5;                                  //手数id
+}
+
+message addPotWinnerAndDealResponse{
+    required int32 iErrorCode=1;  
+    repeated PoolWinner stWinnes=2;                            //中奖者彩池信息 填写赢取数额
+}
+
+
+service PokerGamePotService {
+      
+   rpc getPotInfo(getPotInfoRequest) returns (getPotInfoResponse);
+   
+
+   rpc addPotNum(addPotNumRequest) returns(addPotNumResponse);            
+
+
+   rpc updatePotInfo(updatePotInfoRequest) returns(updatePotInfoResponse);
+
+   rpc addPotWinnerAndDeal(addPotWinnerAndDealRequest) returns(addPotWinnerAndDealResponse);
+
+   rpc getUsePotStatus(getUsePotStatusRequest) returns(getUsePotStatusResponse);
+
+   rpc setUsePotOpenTag(setUsePotOpenTagRequest) returns(setUsePotOpenTagResponse);
+
+   rpc setUsePotOverTag(setUsePotOverTagRequest) returns(setUsePotOverTagResponse);
+
+}
+
+
+option java_generic_services = true;

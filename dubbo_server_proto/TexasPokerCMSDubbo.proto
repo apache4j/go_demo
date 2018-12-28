@@ -1,0 +1,970 @@
+package texaspoker;
+
+import "dubbo_server_proto/TexasPokerCMSCommonDubbo.proto";
+
+
+option java_package = "com.texaspoker.moment";
+option java_outer_classname = "TexasPokerCMSDubbo";
+
+// [牌高级局类型]
+enum CMS_GAME_ROOM_SENIOR_TYPE
+{
+    CMS_GAME_ROOM_SENIOR_TYPE_NO = 0;                   //非高级局
+    CMS_GAME_ROOM_SENIOR_TYPE_NORMAL = 1;               //普通高级局
+};
+
+// [牌局类型]
+enum CMS_GAME_ROOM_TYPE
+{
+    CMS_GAME_ROOM_NORMAL = 1;                        //普通局
+    CMS_GAME_ROOM_SNG = 2;                           //SNG局
+    CMS_GAME_ROOM_NORMAL_INSURANCE = 3;              //保险局
+    CMS_GAME_ROOM_SIX = 4;                           //6+牌局
+    CMS_GAME_ROOM_OMAHA = 5;                         //奥马哈牌局
+    CMS_GAME_ROOM_OMAHA_INSURANCE=6;                 //奥马哈保险局
+    CMS_GAME_ROOM_OFC = 9;                           //大菠萝(OFC)牌局
+    CMS_GAME_ROOM_SHORT_DECK = 10;                   //短牌
+    CMS_GAME_ROOM_SHORT_DECK_INSURANCE = 11;         //短牌保险
+    CMS_GAME_ROOM_CRB = 12;                          //加勒比局
+   
+};
+
+// [SNG局类型]
+enum CMS_SNG_ROOM_TYPE
+{
+    CMS_QUICK_SNG = 1;          //快速赛
+    CMS_NORMAL_SNG = 2;         //标准赛
+    CMS_LONG_SNG = 3;           //长时赛
+    CMS_DEEP_SNG = 4;           //深筹赛
+};
+
+// [OFC局类型] 
+enum CMS_OFC_ROOM_TYPE
+{
+   CMS_OFC_PROGRESSIVE_MODE_NONE = 1;          // 普通模式大菠萝
+   CMS_OFC_PROGRESSIVE_MODE_SINGLE = 2;        // 血战模式大菠萝
+   CMS_OFC_PROGRESSIVE_MODE_MULTIPLE = 3;      // 血进血出模式大菠萝 
+}
+
+    
+////////////////////////////////////////////////////////////////////////////
+//CMS房间玩家基本信息
+////////////////////////////////////////////////////////////////////////////
+message CMSUserGameInfo{
+    required int64 uuid = 1;
+    optional int64 lCMSRemainStacks = 2;                                                   //玩家筹码数量
+    optional int64 lCMSBuyinStacks = 3;                                                    //玩家买入数量
+    optional int64 lCMSInsuranceGetStacks = 4;                                             //保险赔付数量
+    optional int64 lCMSInsuranceBuyStacks = 5;                                             //保险买入数量
+    optional int64 iCMSSngRank=6;                                                          //sng排名
+    optional int32 bInTable=7;                                                             //是否在牌桌上
+    optional int32 bTableIndex=8;                                                          //牌桌顺序
+    optional int32 bGameDealer = 9;                                                        //是否是dealer判断
+};
+
+////////////////////////////////////////////////////////////////////////////
+//普通局CMS房间基本信息
+////////////////////////////////////////////////////////////////////////////
+message CMSNormalGameRoomBaseInfo{
+    required int64 lGameRoomId = 1;                                                     //房间ID
+    required string strRoomName = 2;                                                    //房间名称
+    required int64 lCreateUuid=3;                                                       //创建房间的用户，也即房主信息
+    required int64 lSmallBlinds = 4;                                                    //小盲注
+    required int64 lBigBlinds = 5;                                                      //大盲注
+    required int64 lCreateTime = 6;                                                     //牌局开始时间
+    required int64 lDuration = 7;                                                       //牌局持续时间
+    optional int32 bStarted = 8;                                                        //牌局是否开始
+    optional int32 iGameRoomUserNums = 9;                                               //牌局人数
+    optional CMS_GAME_ROOM_SENIOR_TYPE eGameRoomSeniorType = 10;                        //是否是高级房
+    optional int32 iMaxBuyinRatio = 11;                                                 //最高买入倍数，因为pb没有小数，所以按照实际数值的10倍传入0.5串5 1传10
+    optional int32 iMinBuyinRatio = 12;                                                 //最低买入倍数，因为pb没有小数，所以按照实际数值的10倍传入0.5串5 1传10
+    optional int32 bBuyinControl = 13;                                                  //房主是否需要买入控制
+    optional int32 iGameRoomUserMaxNums = 14;                                           //牌局人数上限 2人局/6人局/9人局
+    optional int32 iAnte = 15;                                                          //前注
+    optional CMS_GAME_ROOM_TYPE eGameRoomType = 16;                                     //房间的基本类型
+    optional int32 iHandid = 17;                                                        //手牌ID
+    optional int32 bTwiceAnte = 18;                                                     //两倍ante
+    optional int32 bStraightBig = 19;                                                   //是否顺子大
+    optional int32 iStandbyPlayerCount = 20;                                            //等待玩家数量
+};
+
+////////////////////////////////////////////////////////////////////////////
+//SNG局CMS房间基本信息
+////////////////////////////////////////////////////////////////////////////
+message CMSSNGGameRoomBaseInfo{
+    required int64 lGameRoomId = 1;                                                     //房间ID
+    required string strRoomName = 2;                                                    //房间名称
+    required int64 lCreateUuid=3;                                                       //创建房间的用户，也即房主信息
+    optional int64 lSmallBlinds = 4;                                                    //小盲注(盲注等级对应的小盲)
+    optional int64 lBigBlinds = 5;                                                      //大盲注(盲注等级对应的大盲)
+    optional int32 iAnte = 6;                                                           //前注
+    optional int32 iBlindInterval = 7;                                                  //涨盲时间间隔
+    optional int32 iCurrentLevel = 8;                                                   //盲注等级
+    optional int32 iMaxLevel = 9;                                                       //最大盲注等级
+    optional int32 iGameRoomUserMaxNums = 10;                                           //牌局人数上限 2人局/6人局/9人局
+    optional int32 iGameRoomUserNums = 11;                                              //牌局人数
+    optional int64 lOriginalStacks = 12;                                                //初始筹码
+    optional int32 bStarted = 13;                                                       //牌局是否开始
+    optional int64 lCreateTime = 14;                                                    //牌局创建时间
+    optional int64 lStartTime = 15;                                                     //牌局开始时间
+    optional CMS_SNG_ROOM_TYPE eSNGRoomtype=16;                                         //SNG牌局类型
+    optional int32 bBuyinControl = 17;                                                  //房主是否需要买入控制
+    optional int32 iHandid = 18;                                                        //手牌ID
+    optional int32 iStandbyPlayerCount = 19;                                            //等待玩家数量
+};
+
+
+////////////////////////////////////////////////////////////////////////////
+//OFC局CMS房间基本信息
+////////////////////////////////////////////////////////////////////////////
+message CMSOFCGameRoomBaseInfo{
+    required int64 lGameRoomId = 1;                             // 房间 ID
+    required string strRoomName = 2;                            // 房间名称
+    required int64 lCreateUuid=3;                               // 创建房间的用户，也即房主信息
+    required int64 lCreateTime = 4;                             // 创建房间时间时间戳，毫秒
+    required int64 lStartTime = 5;                              // 开始游戏时间时间戳，毫秒
+    optional int64 lLevel = 6;                                  // 分值
+    optional int64 lBuyInMultiple = 7;                          // 带入倍数，分值x带入倍数x100=固定带入量
+    optional int32 iGameRoomUserMaxNums = 8;                    // 牌局人数上限 
+    optional int32 iGameRoomUserNums = 9;                       // 牌局人数
+    optional int32 iThreeOfATypeInProgressive = 10;             // 三条进入范特西模式的发牌张数
+    optional int32 bEnableJoker = 11;                           // 是否开启癞子模式
+    optional int32 bBuyinControl = 12;                          // 是否开启控制玩家带入
+    optional CMS_OFC_ROOM_TYPE eOFCRoomtype=13;                 // 房间类型
+    optional string sFromClubName = 14;                         // 房间所属俱乐部名称
+    optional string sFromClubCreatorName = 15;                  // 房间所属俱乐部创建者名称
+    optional int32 bStartedGame = 16;                           // 房间是否已开始
+    optional int32 bPausedGame = 17;                            // 房间是否已暂停
+    optional string sFromMsg = 18;                              // 房间来源信息
+    optional int64 lMaxPoint = 19;                              // 房间最大分值
+    optional int32 iStandbyPlayerCount = 20;                    // 等待玩家数量
+    optional int64 lDuration = 21;                              //牌局持续时间
+    optional int32 iHandid = 22;                                //手牌ID
+};
+
+
+////////////////////////////////////////////////////////////////////////////
+//CRB局CMS房间基本信息
+////////////////////////////////////////////////////////////////////////////
+message CMSCRBGameRoomBaseInfo{
+    required int64 lCrbGameRoomId = 1;                          // 房间ID
+    required string sRoomName = 2;                              // 房间名称
+    required int64 lMinBet = 3 ;                                // 玩家最小下注值
+    required int64 lMaxBet = 4 ;                                // 玩家最大下注值 
+    required int64 lBaseBuyin = 5 ;                             // 玩家带入记分牌 1倍
+    required int64 lCreateUuid=6;                               // 创建房间的用户，也即房主信息
+    required int32 iMinBuyInMultiple = 7;                       // 玩家最小带入倍数
+    required int32 iMaxBuyInMultiple = 8;                       // 玩家最大带入倍数
+    required int64 lMinDealerMinBuyin = 9 ;                     // 庄家最小带入
+    required int64 lMaxDealerMinBuyin = 10 ;                     // 庄家最小带入
+    optional int64 lCreateTime = 11 ;                           // 牌局创建时间
+    optional int64 lDuration = 12 ;                             // 牌局持续时间
+    optional string sFromClubName = 13;                         // 房间所属俱乐部名称
+    optional string sFromClubCreatorName = 14;                  // 房间所属俱乐部创建者名称
+    optional int64 sFromClubCreatorId = 15;                     // 房间所属俱乐部创建者 ID
+    optional string sFromMsg = 16;                              // 房间来源信息
+    optional int32 iPlayerTakeSeat = 17;                        // 已入座玩家
+    optional int32 iThinkingInterval= 18 ;                       // 思考的时间间隔
+    optional int32 IRoomSeat= 19;                                // 座位数
+    optional int32 bBuyinControl = 20;                          // 是否开启控制玩家带入
+    optional int64 lStartTime =21;                              // 开始游戏时间时间戳，毫秒
+    optional int64 lRoomTimeLimit = 22;                         // 牌局时间上限，秒
+    optional int32 iForcedBuyInInterval = 23;                   // 强制买入时间间隔 秒
+    optional int32 iStandbyPlayerCount = 24;                    // 等待玩家数量
+    optional int32 iHandid = 25;                                //手牌ID
+
+}
+
+
+////////////////////////////////////////////////////////////////////////////
+//普通局CMS房间基本信息
+////////////////////////////////////////////////////////////////////////////
+message CMSGameRoomBaseInfo{
+    required CMS_GAME_ROOM_TYPE eGameRoomType = 1;                                          //房间的基本类型
+    optional CMSNormalGameRoomBaseInfo stCMSNormalGameRoomBaseInfo = 2;                     //普通房间类型
+    optional CMSSNGGameRoomBaseInfo stCMSSNGGameRoomBaseInfo = 3;                           //SNG房间类型
+    optional CMSOFCGameRoomBaseInfo stCMSOFCGameRoomBaseInfo = 4;                           //OFC房间类型
+    optional CMSCRBGameRoomBaseInfo stCMSCRBGameRoomBaseInfo = 5;                           //加勒比房间类型
+};
+
+message CMSGameRoomInfo{
+    required CMS_GAME_ROOM_TYPE eGameRoomType = 1;                                          //房间的基本类型
+    optional CMSNormalGameRoomBaseInfo stCMSNormalGameRoomBaseInfo = 2;                     //普通房间类型
+    optional CMSSNGGameRoomBaseInfo stCMSSNGGameRoomBaseInfo = 3;                           //SNG房间类型
+    optional CMSOFCGameRoomBaseInfo stCMSOFCGameRoomBaseInfo = 4;                           //OFC房间类型
+    optional CMSCRBGameRoomBaseInfo stCMSCRBGameRoomBaseInfo = 5;                           //CRB房间类型              
+    repeated CMSUserGameInfo vCMSPlayUserGameInfos =6;                                      //实时战绩绩信息
+    repeated int64 vCMSStandbyUuids = 7;                                                    //在桌玩家信息,当玩家买入为0是，说明玩家是纯旁观
+};
+
+
+////////////////////////////////////////////////////////////////////////////
+//CMS买入请求信息
+////////////////////////////////////////////////////////////////////////////
+message CMSBuyinInfo{
+    required int64 lBuyUuid=1;                                                              //买入用户的uuid
+    optional int64 lBuyStacks=2;                                                            //买入的金额
+    optional int64 lGameRoomID=3;                                                           //相关的牌局ID
+    optional string strRoomName = 4;                                                        //房间名称
+    optional string strShowID = 5;                                                          //买入用户showid
+    optional string strNickName = 6;                                                        //买入用户昵称
+    optional int32 iBonus = 7;                                                              //买入用户在该俱乐部的总盈利
+    optional int32 iTotalBuyin = 8;                                                         //买入用户在该俱乐部的总买入
+    optional string strLeagueName = 9;                                                      //联盟名称,
+    optional int64 lLeagueId = 10;                                                          //联盟ID
+    optional int64 lClubId = 11;                                                            //俱乐部Id
+    optional string strPoolRate = 12;                                                       //玩家入池率
+    optional int64 lHandsCount = 13;                                                        //玩家总手数
+    optional int64 lGameTotal = 14;                                                         //玩家总局数
+};
+
+////////////////////////////////////////////////////////////////////////////
+//删除俱乐部用户的接口
+////////////////////////////////////////////////////////////////////////////
+message RemoveClubUserRequest{
+    required int64 uuid=1;                                                                  //俱乐部管理员uuid
+    required int64 lClubID=2;                                                               //俱乐部ID
+    required int64 lRemoveUuid=3;                                                           //被俱乐部删除的用户的uuid
+};
+
+message RemoveClubUserResponse{
+    required int32 iErrCode = 1;                                                            //命令是否成功 0 成功 1 不成功
+    optional int64 lClubID=2;                                                               //俱乐部ID
+    optional int64 lRemoveUuid=3;                                                           //被俱乐部删除的用户的uuid
+};
+
+////////////////////////////////////////////////////////////////////////////
+//俱乐部基金发送接口
+////////////////////////////////////////////////////////////////////////////
+message SetClubFundRequest{
+    required int64 uuid=1;                                                                  //俱乐部管理员uuid
+    required int64 lClubID=2;                                                               //俱乐部ID
+    required int64 lClubUserUuid=3;                                                         //要分配基金的用户
+    required int64 lFund=4;                                                                 //分配的基金数量
+};
+
+message SetClubFundResponse{
+    required int32 iErrCode = 1;                                                            //命令是否成功 0 成功 1 不成功
+    optional int64 lClubID=2;                                                               //俱乐部ID
+    optional int64 lClubUserUuid=3;                                                         //要分配基金的用户
+    optional int64 lFund=4;                                                                 //分配完后俱乐部基金数量
+    optional int64 lUserFund=5;                                                             //分配完后用户的基金数量
+};
+
+
+////////////////////////////////////////////////////////////////////////////
+//获取俱乐部申请接口
+////////////////////////////////////////////////////////////////////////////
+message GetClubInvitationRequest{
+    required int64 uuid=1;                                                                  //俱乐部管理员uuid
+    required int64 lClubID=2;                                                               //俱乐部ID
+};
+
+message GetClubInvitationResponse{
+    required int32 iErrCode = 1;                                                            //命令是否成功 0 成功 1 不成功
+    repeated int64 vUsers=2;                                                                //申请加入俱乐部的用户
+};
+
+
+////////////////////////////////////////////////////////////////////////////
+//通过玩家加入俱乐部请求的接口
+////////////////////////////////////////////////////////////////////////////
+message AcceptClubInviteRequest{
+    required int64 uuid=1;                                                                  //俱乐部管理员uuid
+    required int64 lClubID=2;                                                               //俱乐部ID
+    required int64 lClubUserUuid=3;                                                         //申请的用户的uuid
+};
+
+message AcceptClubInviteResponse{
+    required int32 iErrCode = 1;                                                            //命令是否成功 0 成功 1 不成功
+    optional int64 lClubID=2;                                                               //俱乐部ID
+    optional int64 lClubUserUuid=3;                                                         //申请的用户的uuid
+};
+
+
+////////////////////////////////////////////////////////////////////////////
+//拒绝玩家加入俱乐部请求的接口
+////////////////////////////////////////////////////////////////////////////
+message DenyClubInviteRequest{
+    required int64 uuid=1;                                                                  //俱乐部管理员uuid
+    required int64 lClubID=2;                                                               //俱乐部ID
+    required int64 lClubUserUuid=3;                                                         //申请的用户的uuid
+};
+
+message DenyClubInviteResponse{
+    required int32 iErrCode = 1;                                                            //命令是否成功 0 成功 1 不成功
+    optional int64 lClubID=2;                                                               //俱乐部ID
+    optional int64 lClubUserUuid=3;                                                         //申请的用户的uuid
+};
+
+
+////////////////////////////////////////////////////////////////////////////
+//获取俱乐部牌局信息
+////////////////////////////////////////////////////////////////////////////
+message GetClubGamesRequest{
+    required int64 uuid=1;                                                                  //俱乐部管理员uuid
+    required int64 lClubID=2;                                                               //俱乐部ID
+};
+
+message GetClubGamesResponse{
+    required int32 iErrCode = 1;                                                            //命令是否成功 0 成功 1 不成功
+    optional int64 lClubID=2;                                                               //俱乐部ID
+    repeated CMSGameRoomBaseInfo vCMSGameRoomBaseInfos=3;                                   //所有牌局基本信息
+};
+
+////////////////////////////////////////////////////////////////////////////
+//获取牌局的详细信息
+////////////////////////////////////////////////////////////////////////////
+message GetGameRoomInfoRequest{
+    required int64 uuid=1;                                                                  //俱乐部管理员uuid
+    required int64 lGameRoomID=2;                                                           //牌局ID
+};
+
+message GetGameRoomInfoResponse{
+    required int32 iErrCode = 1;                                                            //命令是否成功 0 成功 1 不成功
+    optional CMSGameRoomInfo stCMSGameRoomInfo=3;                                           //所有牌局基本信息
+};
+
+////////////////////////////////////////////////////////////////////////////
+//获取牌局的买入信息
+////////////////////////////////////////////////////////////////////////////
+message GetGameRoomBuyinInfoRequest{
+    required int64 uuid=1;                                                                  //俱乐部管理员uuid
+    required int64 lGameRoomID=2;                                                           //牌局ID
+    optional int64 lClubID=3;                                                               //俱乐部ID，若获取全部俱乐部的买入请求，此处置为0。此处后期随产品修改
+};
+
+message GetGameRoomBuyinInfoResponse{
+    required int32 iErrCode = 1;                                                            //命令是否成功 0 成功 1 不成功
+    repeated CMSBuyinInfo vCMSBuyinInfos=2;                                                 //牌局相关的买入信息
+};
+
+////////////////////////////////////////////////////////////////////////////
+//获取俱乐部所有牌局的买入信息
+////////////////////////////////////////////////////////////////////////////
+message GetAllGameRoomBuyinInfoRequest{
+    required int64 uuid=1;                                                                  //俱乐部管理员uuid
+    optional int64 lClubID=2;                                                               //俱乐部ID，若获取全部俱乐部的买入请求，此处置为0。此处后期随产品修改
+};
+
+message GetAllGameRoomBuyinInfoResponse{
+    required int32 iErrCode = 1;                                                            //命令是否成功 0 成功 1 不成功
+    repeated CMSBuyinInfo vCMSBuyinInfos=2;                                                 //牌局相关的买入信息
+};
+
+////////////////////////////////////////////////////////////////////////////
+//提交同意
+////////////////////////////////////////////////////////////////////////////
+message AcceptBuyinRequest{
+    required int64 uuid=1;                                                                  //俱乐部管理员uuid
+    required int64 lBuyUuid=2;                                                              //买入用户的uuid
+    optional int64 lGameRoomID=3;                                                           //相关的牌局ID
+};
+
+message AcceptBuyinResponse{
+    required int32 iErrCode = 1;                                                            //命令是否成功 0 成功 1 不成功
+};
+
+
+////////////////////////////////////////////////////////////////////////////
+//拒绝玩家加入俱乐部请求的接口
+////////////////////////////////////////////////////////////////////////////
+message DenyBuyinRequest{
+    required int64 uuid=1;                                                                  //俱乐部管理员uuid
+    required int64 lBuyUuid=2;                                                              //买入用户的uuid
+    optional int64 lGameRoomID=3;                                                           //相关的牌局ID
+};
+
+message DenyBuyinResponse{
+    required int32 iErrCode = 1;                                                            //命令是否成功 0 成功 1 不成功
+};
+
+////////////////////////////////////////////////////////////////////////////
+//用户登录命令
+////////////////////////////////////////////////////////////////////////////
+message UserLoginRequest{
+    required string sID=1;                                                                  //用户登陆手机号
+    required string sPWDMD5=2;                                                              //用户密码的md
+    optional string sCountryCode=3;                                                         //用户的国别码
+    optional ID_TYPE eIDType = 4;                                                           //ID类型
+};
+
+message UserLoginResponse{
+    required int32 iErrorCode = 1;                                                          //成功码
+    optional CMSUserInfo stCMSUserInfo = 2;                                                 //返回用户的基本信息
+};
+
+////////////////////////////////////////////////////////////////////////////
+//根据用户俱乐部等级查询用户名下俱乐部列表
+////////////////////////////////////////////////////////////////////////////
+message GetUserCMSClubListRequest{
+    required int64 uuid = 1;                                                                //要查询的uuid
+    repeated CMS_CLUB_USER_LEVEL vCmsClubUserLevel = 2;                                     //要查询的级别
+ 
+}
+
+message GetUserCMSClubListResponse{
+    required int32 iErrCode = 1;                                                             //命令是否成功 0 有结果 1 无结果
+    repeated CMSClubInfo vCmsClubInfo = 2;                                                   //所有查询级别下的结果
+}
+
+////////////////////////////////////////////////////////////////////////////
+//根据用户UUID和俱乐部ID查询用户在俱乐部等级
+////////////////////////////////////////////////////////////////////////////
+message GetUserCMSClubLevelRequest{
+    required int64 uuid = 1;                                                                  //要查询的uuid
+    required int64 clubid = 2;                                                                //要查询的clubbid 
+}
+
+message GetUserCMSClubLevelResponse{
+    required int32 iErrCode = 1;                                                             //命令是否成功 0 成功 1 不在俱乐部中
+    optional CMS_CLUB_USER_LEVEL eCmsClubUserLevel = 2;                                      //要查询的级别
+}
+
+///////////////////////////////////////////////////////////////////////////
+//创建靓号
+///////////////////////////////////////////////////////////////////////////
+message CreateCuteClubRequest{
+    required int64 uuid=1;                                          //创建者uuid
+    required int64 lNewClubid=2;                                    //俱乐部靓号ID
+    required int64 lFromClubid=3;                                   //来自哪个俱乐部
+    required int64 lCoin=4;                                         //钻石费用
+}
+
+message CreateCuteClubResponse{
+    required int32 iErrCode = 1;                                    //命令是否成功 0 成功 1 不成功
+    optional CMSClubInfo stCMSClubInfo = 2;                         //返回俱乐部信息
+}
+
+///////////////////////////////////////////////////////////////////////////
+//删除俱乐部接口
+///////////////////////////////////////////////////////////////////////////
+message DeleteClubRequest{
+    required int64 uuid=1;                                          //创建者uuid
+    required int64 lClubid=2;                                       //要删除的俱乐部ID
+}
+
+message DeleteClubResponse{
+    required int32 iErrCode = 1;                                    //命令是否成功 0 成功 1 不成功
+}
+
+///////////////////////////////////////////////////////////////////////////
+//获取用户信息
+///////////////////////////////////////////////////////////////////////////
+message GetCMSUserInfoRequest{
+    required int64 uuid = 1;                                         //玩家UUID
+}
+
+message GetCMSUserInfoResponse{
+    required int32 iErrCode = 1;                                    //命令是否成功 0 成功 1 不成功
+    optional CMSUserInfo stCMSUserInfo = 2;                         //返回玩家信息
+}
+
+///////////////////////////////////////////////////////////////////////////
+//获取俱乐部信息
+///////////////////////////////////////////////////////////////////////////
+message GetCMSClubInfoRequest{
+    required int64 uuid = 1;                                                                  //操作人uuid
+    required int64 clubid = 2;                                                                //要查询的clubbid
+}
+
+message GetCMSClubInfoResponse{
+    required int32 iErrCode = 1;                                    //命令是否成功 0 成功 1 不成功
+    optional CMSClubInfo stCMSClubInfo = 2;                         //返回玩家信息	
+}
+
+
+///////////////////////////////////////////////////////////////////////////
+//获取俱乐部管理员信息
+///////////////////////////////////////////////////////////////////////////
+message GetCMSClubManagersRequest{
+    required int64 uuid = 1;                                                 //操作人uuid
+    required int64 clubid = 2;                                               //要查询的clubbid
+}
+
+message GetCMSClubManagersResponse{
+    required int32 iErrCode = 1;                                            //命令是否成功 0 成功 1 不成功
+    repeated CMSClubUserInfo vCMSClubUserInfos = 2;                         //返回管理员列表
+}
+
+///////////////////////////////////////////////////////////////////////////
+//设置俱乐部会员级别,删除俱乐部管理员也用这个
+///////////////////////////////////////////////////////////////////////////
+message SetCMSClubUserLevelRequest{
+    required int64 uuid=1;                                                 //操作人UUID
+    required int64 lClubID=2;                                              //操作俱乐部ID
+    required int64 lClubUserUuid=3;                                        //所设置的UUID
+    required CMS_CLUB_USER_LEVEL eCMSClubUserLevel=4;                      //用户的俱乐部会员等级
+};
+
+message SetCMSClubUserLevelResponse{
+    required int32 iErrCode = 1;                             
+};
+
+////////////////////////////////////////////////////////////////////////////
+//添加德扑币协议
+////////////////////////////////////////////////////////////////////////////
+
+
+////////////////////////////////////////////////////////////////////////////
+//添加钻石协议
+////////////////////////////////////////////////////////////////////////////
+
+
+////////////////////////////////////////////////////////////////////////////
+//推送clubPush
+////////////////////////////////////////////////////////////////////////////
+message PushClubMessageRequest
+{
+    required int64 uuid=1;                                                                  
+    required int64 lClubID=2;                                                               //俱乐部ID
+    required string sPushMessage=3;                                                         //push内容
+};
+
+message PushClubMessageResponse
+{
+    required int32 iErrorCode = 1;                                                          //成功码
+    optional CMSUserInfo stCMSUserInfo = 2;                                                 //加完钻石后的用户信息
+};
+
+//俱乐部基金充值
+message AddClubFundRequest{
+    required int64 uuid=1;                                                                  //要增加的用户的uuid，只有该俱乐部的创建者能增加
+    required int64 lClubID=2;                                                               //要增加基金的俱乐部ID
+    required int32 iItemID=3;                                                               //购买的商品ID，为扩展，目前都是1
+    required int32 iItemNum=4;                                                              //购买的数量
+};
+
+message AddClubFundResponse{
+    required int32 iErrorCode = 1;                                                          //成功码   0 成功，1不成功
+    optional int64 lClubID=2;                                                               //增加基金的俱乐部ID
+    optional int32 iItemID=3;                                                               //购买的商品ID，为扩展，目前都是1
+    optional int64 lFund=4;                                                                 //购买后的基金值
+    optional int64 lCoin=5;                                                                 //购买后用户的金币
+};
+
+//确认升级
+message ConfirmClubBuyLevelRequest{
+    required int64 uuid=1;                                                                  //要增加的用户的uuid，只有该俱乐部的创建者能增加
+    required int64 lClubID=2;
+    required int32 iClubBuyLevel=3;                                                         //购买等级
+}
+message ConfirmClubBuyLevelResponse{
+    required int32 iErrorCode = 1;                                                          //成功码  1不成功
+}
+///////////////////////////////////////////////////////////////////////////
+//通过showid获取用户信息
+///////////////////////////////////////////////////////////////////////////
+message GetCMSUserInfoByShowidRequest{
+    required string sShowid = 1;                                         //玩家showid
+    required int64  lClubID = 2;                                         //俱乐部id
+}
+
+message GetCMSUserInfoByShowidResponse{
+    required int32 iErrCode = 1;                                    //命令是否成功 0 成功 1 不成功
+    optional CMSUserInfo stCMSUserInfo = 2;                         //返回玩家信息
+    optional int32 bCredit=3;                                       //是否是授信玩家，1是，0不是
+}
+
+////////////////////////////////////////////////////////////////////////////
+//俱乐部钻石发放接口
+////////////////////////////////////////////////////////////////////////////
+message SetClubDiamondRequest{
+    required int64 uuid=1;                                                                  //俱乐部管理员uuid
+    required int64 lClubID=2;                                                               //俱乐部ID
+    required int64 lClubUserUuid=3;                                                         //要分配钻石的用户
+    required int64 lDiamond=4;                                                              //分配的钻石数量
+};
+
+message SetClubDiamondResponse{
+    required int32 iErrCode = 1;                                                            //命令是否成功 0 成功 1 不成功
+    optional int64 lClubID=2;                                                               //俱乐部ID
+    optional int64 lClubUserUuid=3;                                                         //要分配钻石的用户
+    optional int64 lDiamond=4;                                                                 //分配完后俱乐部钻石数量
+};
+
+//备注用户名
+message RemarkUserRequest{
+    required int64 uuid=1;                                                  //备注人的uuid
+    required int64 remarkUuid=2;                                            //被备注人的uuid
+    optional string sRemark=3;                                              //打发标记
+    optional string sAlias = 4;                                             //备注名
+};
+
+message RemarkUserResponse{
+    required int32 iErrCode =1;
+};
+////////////////////////////////////////////////////////////////////////////
+//更改成员信息（）
+////////////////////////////////////////////////////////////////////////////
+message SetUserInfoRequest{
+    required int64 uuid=1;                                                                 //操作的用户的uuid
+    required int64 lRemarkUuid=2;                                                          //被备注人的uuid
+    optional string sPhone=3;                                                              //手机号信息
+    optional string sWcname=4;                                                             //微信名字
+    optional string sFbname=5;                                                             //facebook信息
+    optional string sLinename=6;                                                           //Line信息
+};
+
+message SetUserInfoResponse{
+    required int32 iErrCode=1;                                                            //命令是否成功 0 成功 1 不成功
+};
+
+/////////////////////////////////////////////////////////////////////  martin add
+//1.联盟资讯(/league/getLeagueInfo)
+message GetLeagueInfoRequest{
+    required int64 lLeagueId=1;                                                           //联盟id
+    optional int64 lClubId=2;  								                             //俱乐部id
+};
+
+message LeagueInfoResult{
+    optional int64 lLeagueId=1;                                                           //联盟id
+    optional string strLeagueName=2;                                                      //联盟名稱
+    optional int64 lCreateDate=3;                                                         //创建日期, 时间戳
+    optional int64 lClubId=4;                                                             //俱樂部ID
+    optional int64 lLimitPort=5;                                                          //最大端口数
+    optional int64 lUsedPort=6;                                                           //已经使用端口
+    optional int64 lTotalGames=7;                                                         //累计开局数
+    optional int64 lHands=8;                                                              //累计手数
+    repeated CMSClubInfo stCMSClubInfo=9;                                                 //俱乐部信息
+    optional int32 bCredit=10;                                                            //默认为0,非授信联盟 1授信联盟
+    optional double dCreditBalance = 11;                                                  //联盟币余额，带小数
+    optional double dCreditIssued = 12;                                                   //已发放联盟币，带小数
+    optional string sLeagueCreditName=13;                                                 //联盟币名字默认为联盟名字的前四位
+    optional double dDrawNum=14;                                                          //抽水比例，带小数
+    optional double dWinBackNum=15;                                                       //水上反水，带小数
+    optional double dLoseBackNum=16;                                                      //水下反水，带小数
+};
+
+message GetLeagueInfoResponse{
+    required int32 iErrCode=1;            					          //命令是否成功 0 成功 1 不成功                                                
+    optional LeagueInfoResult stLeagueInfoResult=2;					  //命令是否成功 0 成功 1 不成功
+};
+
+
+////////////////////////////////////////////////////////////////////////////
+//俱乐部盈亏信息以及带入信息
+////////////////////////////////////////////////////////////////////////////
+
+message ClubGameInfo{                                                                   
+    optional CMSClubInfo stCMSClubInfo=1;                                                //俱乐部信息
+    optional int64 lBuyin=2;                                                             //俱乐部未结束牌局总带入
+    optional int64 lProfit=3;                                                            //俱乐部总盈亏
+    optional string sClearTime=4;                                                        //清零时间
+}
+
+////////////////////////////////////////////////////////////////////////////
+//获取俱乐部参未结束牌以及已结束牌局局带入信息或者盈亏信息或者
+////////////////////////////////////////////////////////////////////////////
+
+message GetClubGameInfoRequest{
+    required int64 iuuid=1;                                                                 //操作的用户的uuid
+    required int64 lClubid=2;                                                               //登录的俱乐部ID
+    required int64 lLeagueid=3;                                                             //联盟ID
+};
+
+message GetClubGameInfoResponse{
+    required int32 iErrCode=1;                                                             //命令是否成功 0 成功 1 不成功
+    repeated ClubGameInfo vClubGameInfos=2;                                                //俱乐部信息
+};
+
+
+////////////////////////////////////////////////////////////////////////////
+//设置俱乐部盈亏清零时间
+////////////////////////////////////////////////////////////////////////////
+message SetClubClearTimeRequest{
+    required int64 uuid=1;                                                                 //操作的用户的uuid
+    required int64 lClubid=2;                                                              //登录的俱乐部ID
+    optional int64 lLeagueId=3;                                                            //联盟ID
+    optional string sClearTime=4;                                                          //清零时间
+    optional int64  lSetClubid=5;                                                          //需要设置的俱乐部ID
+};
+message SetClubClearTimeResponse{
+    required int32 iErrCode = 1;                                                           //命令是否成功 0 成功 1 不成功
+};
+
+////////////////////////////////////////////////////////////////////////////
+//联盟群主钻石发放到俱乐部钻石基金
+////////////////////////////////////////////////////////////////////////////
+message SetDiamondToClubGemFundRequest{
+    required int64 uuid=1;                                                                  //发放人uuid
+    required int64 lLeagueId=2;                                                             //联盟ID
+    required int64 lClubId=3;                                                               //要发放的俱乐部ID
+    required int64 lDiamond=4;                                                              //发放的钻石数量
+};
+
+message SetDiamondToClubGemFundResponse{
+    required int32 iErrCode = 1;                                                            //命令是否成功 0 成功 1 不成功
+};
+
+
+////////////////////////////////////////////////////////////////////////
+//获取彩池信息
+//////////////////////////////////////////////////////////////////////
+message GetCmsPotInfoRequest{
+    optional int64 luuid=1;                                     //用户ID
+    optional int64 lRoomID=2;                                   //牌局ID      传0即可
+    optional int64 lClubID=3;                                   //俱乐部ID
+    optional int32 iPotType=4;                                  //彩池类型   1加勒比俱乐部  2加勒比联盟
+};
+
+
+
+message GetCmsPotInfoResponse{
+    required int32 iErrorCode=1;    
+    required int32 iPotType=2;                      
+    optional CMSPoolInfo stPotInfo=3;     
+};
+
+
+/////////////////////////////////////////////////////////////////////
+//只能管理员操作 
+///////////////////////////////////////////////////////////////////
+message  UpdateCmsPotInfoRequest{
+    optional int64 uuid=1;                                      //获取战绩的用户
+    optional int64 lClubID=2;                                   //俱乐部ID
+    optional int32 iPotType=3;                                  //彩池类型   1加勒比俱乐部  2加勒比联盟
+    optional int64 lChangeNum=4;                                //彩池数目   增量   不变传0
+    optional int64 lPotAnte = 5;                                //彩金投注额  不变传 -1
+    optional int64 lUpateTime =6;                               //更新的时间
+}
+
+
+message UpdateCmsPotInfoResponse {
+    required int32 iErrorCode=1;  
+    optional CMSPoolInfo stPotInfo=2;                             //彩池信息 
+}
+
+
+/////////////////////////////////////////////////
+//以下是授信的协议
+////////////////////////////////////////////////
+
+
+
+
+/////////////////////////////////////////////
+//设置联盟再分配比例
+/////////////////////////////////////////////
+message SetCreditLeagueReDistriRequest {
+    required int64 lUuid=1;                       //用户UUID
+    required int64 lLeagueID=2;                   //授信联盟id
+    required double dUpRatio=3;                   //水上俱乐部分配比例
+    required double dDownRatio=4;                 //水下俱乐部分配比例
+}
+
+
+message SetCreditLeagueReDistriResponse {
+     required int32 iErrorCode=1;                  //命令是否成功 0 成功 1 不成功
+}
+
+
+///////////////////////////////////
+///设置联盟俱乐部抽水比例
+//////////////////////////////////
+message SetCreditClubDrawRatioRequest {
+    required int64 lUuid=1;                        //用户UUID
+    required int64 lLeagueID=2;                    //授信联盟ID
+    required double dDrawRatio=3;                  //抽水比例
+}
+
+message SetCreditClubDrawRatioResponse {
+    required int32 iErrorCode=1;                  //命令是否成功 0 成功 1 不成功
+}
+
+//////////////////////////////////
+//增俱乐部联盟币
+//////////////////////////////////
+
+message AddCreditClubCoinRequest {
+    required int64 lUuid=1;                         //操作用户UUID
+    required int64 lLeaguID=2;                      //授信联盟ID
+    required int64 lClubID=3;                       //俱乐部ID
+    required double dNum=4;                         //数量
+    optional string sClubName=5;                    //俱乐部名称
+    optional string sUserName=6;                    //操作用户名称
+}
+
+message AddCreditClubCoinResponse {
+    required int32 iErrorCode=1;                  //命令是否成功 0 成功 1 不成功
+    optional CMSClubInfo stCMSClubInfo = 2;       //添加联盟币后俱乐部信息
+}
+
+//////////////////////////////////
+//增加玩家联盟币
+/////////////////////////////////
+message AddCreditUserCoinRequest {
+    required int64 lUuid=1;                          //用户UUID
+    required int64 lClubID=2;                        //俱乐部ID
+    required double dNum=3;                          //数量
+    required int64 lUserID=4;                        //需要增加的玩家UUID
+    optional string sUserName=5;                     //操作玩家名字
+    optional string sClubName=6;                     //俱乐部名称
+    optional string sTargetName=7;                   //目标玩家名字
+}
+
+
+message AddCreditUserCoinResponse {
+    required int32 iErrorCode=1;                     //命令是否成功 0 成功 1 不成功 
+    optional CMSUserInfo stCMSUserInfo = 2;          //加完联盟币后的用户信息
+
+}
+
+
+//////////////////////////////////
+//修改俱乐部保险分成,加勒比分成
+//////////////////////////////////
+message SetCreditClubPercentRequest {
+    required int64 lUuid=1;                         //用户UUID
+    required int64 lLeagueID=2;                     //授信联盟ID
+    required int64 lClubID=3;                       //俱乐部ID
+    optional int32 iPercentType=4;                  //分成类型   1.俱乐部保险分成  2加勒比分成
+    optional double dInsuranceNum=5;                //保险分成比例
+    optional double dLeagueCrbNum=6;                //加勒比联盟分成
+    optional double dClubCrbNum=7;                  //加勒比俱乐部分成    
+}
+
+
+message SetCreditClubPercentResponse {
+    required int32 iErrorCode=1;                     //命令是否成功 0 成功 1 不成功 
+    optional CMSClubInfo stCMSClubInfo = 2;          //设置完分成后俱乐部信息
+}
+
+//////////////////////////////////
+//设置授信俱乐部最大买入和允许亏损
+//////////////////////////////////
+message SetCreditClubMaxValueRequest {
+    required int64 lUuid=1;                          //用户UUID
+    required int64 lLeagueID=2;                      //授信联盟ID
+    required int64 lClubID=3;                        //俱乐部ID
+    optional int32 iMaxType=4;                       //最大值类型  1 允许亏损值   2 最大买入
+    optional int64 lMaxNum=5;                        //最大值
+}
+
+message SetCreditClubMaxValueResponse {
+    required int32 iErrorCode=1;                     //命令是否成功 0 成功 1 不成功 
+    optional CMSClubInfo stCMSClubInfo = 2;          //设置完分成后俱乐部信息
+}
+
+//////////////////////////////////
+//将俱乐部踢出授信联盟
+//////////////////////////////////
+
+message KnickCreditClubRequest {
+    required int64 lUuid=1;                          //用户UUID
+    required int64 lLeagueID=2;                      //授信联盟ID
+    required int64 lClubID=3;                        //俱乐部ID
+    required int64 lTargetClubID=4;                  //目标俱乐部
+}
+
+message KnickCreditClubResponse { 
+    required int32 iErrorCode=1;                     //命令是否成功 0 成功 1 不成功
+}
+
+//////////////////////////////////
+//冻结或解冻授信俱乐部
+//////////////////////////////////
+
+message SetCreditClubFrozenTagRequest {
+    required int64 lUuid=1;                          //用户UUID
+    required int64 lLeagueID=2;                      //授信联盟ID
+    required int64 lClubID=3;                        //俱乐部ID
+    required int32 iNum=4;                           //冻结状态  0 解冻 1 冻结
+    required int64 lTargetClubID=5;                  //目标俱乐部
+
+}
+
+message SetCreditClubFrozenTagResponse {
+    required int32 iErrorCode=1;                     //命令是否成功 0 成功 1 不成功
+    optional CMSClubInfo stCMSClubInfo=2;            //冻结后俱乐部信息
+}
+
+
+//////////////////////////////////
+//获取授信俱乐部实时数据
+//////////////////////////////////
+
+message GetCreditClubClearTimeDataRequest {
+    required int64 lClubId =1;                        //授信俱乐部ClubID;
+}
+
+message GetCreditClubClearTimeDataResponse {
+    required int32 iErrCode =1;                     //错误码
+    required double dIsusedCreditCoin=2;            //已发放
+    optional double dcurrentLose=3;                 //当前亏损
+    optional double dcurrentBuyIn=4;                //当前买入
+
+}
+
+//封禁俱乐部
+//更新俱乐部状态   
+message UpdateCMSClubStatusRequest{          
+    required int64 lClubID=1;  
+    required int32 iStatus=2;                                         //俱乐部状态，0正常1被封
+}
+message UpdateCMSClubStatusResponse{ 
+     required int32 iErrorCode = 1;                                   //成功码 0成功 1不成功
+}
+
+
+
+service CMSService {
+    rpc removeClubUser(RemoveClubUserRequest) returns (RemoveClubUserResponse);
+    rpc setClubFund(SetClubFundRequest) returns (SetClubFundResponse);
+    rpc getClubInvitation(GetClubInvitationRequest) returns (GetClubInvitationResponse);
+    rpc acceptClubInvite(AcceptClubInviteRequest) returns (AcceptClubInviteResponse);
+    rpc denyClubInvite(DenyClubInviteRequest) returns (DenyClubInviteResponse);
+    rpc getClubGames(GetClubGamesRequest) returns (GetClubGamesResponse);
+
+    rpc getGameRoomBuyinInfo(GetGameRoomBuyinInfoRequest) returns (GetGameRoomBuyinInfoResponse);
+    rpc getAllGameRoomBuyinInfo(GetAllGameRoomBuyinInfoRequest) returns (GetAllGameRoomBuyinInfoResponse);
+    rpc acceptBuyin(AcceptBuyinRequest) returns (AcceptBuyinResponse);
+    rpc denyBuyin(DenyBuyinRequest) returns (DenyBuyinResponse);
+    rpc getGameRoomInfo(GetGameRoomInfoRequest) returns (GetGameRoomInfoResponse);
+
+    rpc userLogin(UserLoginRequest) returns(UserLoginResponse);
+    rpc getUserCMSClubList(GetUserCMSClubListRequest) returns (GetUserCMSClubListResponse);
+    rpc getUserCMSClubLevel(GetUserCMSClubLevelRequest) returns (GetUserCMSClubLevelResponse);
+    rpc createCuteClub(CreateCuteClubRequest) returns (CreateCuteClubResponse);
+    rpc deleteClub(DeleteClubRequest) returns (DeleteClubResponse);
+    rpc getCMSUserInfo(GetCMSUserInfoRequest) returns (GetCMSUserInfoResponse);
+    rpc getCMSClubInfo(GetCMSClubInfoRequest) returns (GetCMSClubInfoResponse);
+    rpc getCMSClubManagers(GetCMSClubManagersRequest) returns (GetCMSClubManagersResponse);
+    rpc setCMSClubUserLevel(SetCMSClubUserLevelRequest) returns (SetCMSClubUserLevelResponse);
+    rpc pushClubMessage(PushClubMessageRequest) returns (PushClubMessageResponse);
+    rpc updateCMSClubStatus(UpdateCMSClubStatusRequest) returns(UpdateCMSClubStatusRequest);
+    
+    rpc confirmClubBuyLevel(ConfirmClubBuyLevelRequest) returns(ConfirmClubBuyLevelResponse);
+
+    //基金充值
+    rpc addClubFund(AddClubFundRequest) returns(AddClubFundResponse);
+    rpc getCMSUserInfoByShowid(GetCMSUserInfoByShowidRequest) returns (GetCMSUserInfoByShowidResponse);
+    //钻石充值
+    rpc setClubDiamond(SetClubDiamondRequest) returns (SetClubDiamondResponse);
+    //打发标记和备注
+    rpc remarkUser(RemarkUserRequest) returns (RemarkUserResponse);
+    rpc setUserInfo(SetUserInfoRequest) returns (SetUserInfoResponse);
+	
+    //拉取联盟信息
+    rpc getClubGameInfo(GetClubGameInfoRequest) returns (GetClubGameInfoResponse);
+    //设置俱乐部盈亏清零时间
+    rpc setClubClearTime(SetClubClearTimeRequest) returns (SetClubClearTimeResponse);
+	//martin add
+    rpc getLeagueInfo(GetLeagueInfoRequest) returns (GetLeagueInfoResponse);
+    rpc setDiamondToClubGemFund(SetDiamondToClubGemFundRequest) returns (SetDiamondToClubGemFundResponse);
+    rpc getCMSPotInfo(GetCmsPotInfoRequest) returns (GetCmsPotInfoResponse);
+    rpc updateCMSPotInfo(UpdateCmsPotInfoRequest) returns (UpdateCmsPotInfoResponse);
+
+    //授信系统
+    rpc setCreditLeagueReDistri(SetCreditLeagueReDistriRequest) returns (SetCreditLeagueReDistriResponse);
+    rpc setCreditClubDrawRatio(SetCreditClubDrawRatioRequest) returns (SetCreditClubDrawRatioResponse);
+    rpc addCreditClubCoin(AddCreditClubCoinRequest) returns  (AddCreditClubCoinResponse);
+    rpc addCreditUserCoin(AddCreditUserCoinRequest) returns (AddCreditUserCoinResponse);
+    rpc setCreditClubPercent(SetCreditClubPercentRequest) returns (SetCreditClubPercentResponse);
+    rpc setCreditClubMaxValue(SetCreditClubMaxValueRequest) returns (SetCreditClubMaxValueResponse);
+    rpc knickCreditClub(KnickCreditClubRequest) returns(KnickCreditClubResponse);
+    rpc setCreditClubFrozenTag(SetCreditClubFrozenTagRequest) returns(SetCreditClubFrozenTagResponse);
+    rpc getCreditClubClearTimeData(GetCreditClubClearTimeDataRequest) returns(GetCreditClubClearTimeDataResponse);
+}
+
+option java_generic_services = true;

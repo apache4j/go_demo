@@ -1,0 +1,490 @@
+package texaspoker;
+
+option java_package = "com.texaspoker.moment";
+option java_outer_classname = "TexasPokerClubCreditService";
+
+
+////////////////////////////////////////////////////////////////////////////
+//设置授信俱乐部（新增和冻结）暂时不需要，由CMS权限控制
+////////////////////////////////////////////////////////////////////////////
+message SetClubCreditInfoRequest{
+    required int64 uuid=1;                                                                  //操作人uuid
+    required int64 lClubID=2;                                                               //俱乐部ID
+    required int32 iActType=3;                                                              //动作ID,1新增2冻结
+};
+
+message SetClubCreditInfoResponse{
+    required int32 iErrCode=1;                                                            //命令是否成功 0 成功 1 不成功
+};
+
+// [牌局类型]
+enum GAME_TYPE
+{
+    GAME_TYPE_NORMAL=1;                        //普通局
+    GAME_TYPE_OMAHA=2;                         //奥马哈
+    GAME_TYPE_OFC=3;                           //大菠萝
+};
+
+// [抽水类型]
+enum DRAW_TYPE
+{
+    DRAW_TYPE_NO=1;                            //无
+    DRAW_TYPE_WIN=2;                           //水上
+    DRAW_TYPE_FEE=3;                           //台费
+};
+
+// [计算类型]
+enum COUNT_TYPE
+{
+    COUNT_TYPE_REMOVE=1;                          //截去小数
+    COUNT_TYPE_ROUND=2;                           //四舍五入
+};
+
+////////////////////////////////////////////////////////////////////////////
+//游戏抽水设置类型
+////////////////////////////////////////////////////////////////////////////
+message GameDrawInfo{
+    required GAME_TYPE eGAME_TYPE=1;                                                        //牌局类型
+    required DRAW_TYPE eDRAW_TYPE=2;                                                        //抽水类型类型
+    required COUNT_TYPE eCOUNT_TYPE=3;                                                      //计算类型
+    required int32 iDrawNum=4;                                                              //数量
+}
+
+
+////////////////////////////////////////////////////////////////////////////
+//拉取俱乐部抽水设置信息
+////////////////////////////////////////////////////////////////////////////
+message GetClubDrawSettingRequest{
+    required int64 uuid=1;                                                                 //操作的用户的uuid
+    required int64 lClubID=2;                                                              //俱乐部ID
+};
+
+message GetClubDrawSettingResponse{
+    required int32 iErrCode=1;                                                            //命令是否成功 0 成功 1 不成功
+    repeated GameDrawInfo vGameDrawInfos=2;                                              //返回游戏抽水设置类型
+};
+
+
+
+////////////////////////////////////////////////////////////////////////////
+//设置俱乐部授信设置（针对各种牌局）
+////////////////////////////////////////////////////////////////////////////
+message SetClubCreditSettingRequest{
+    required int64 uuid=1;                                                                  //操作人uuid
+    required int64 lClubID=2;                                                               //俱乐部ID
+    required GameDrawInfo stGameDrawInfo=3;                                                 //牌局抽水类型
+};
+
+message SetClubCreditSettingResponse{
+    required int32 iErrCode = 1;                                                            //命令是否成功 0 成功 1 不成功
+};
+
+
+////////////////////////////////////////////////////////////////////////////
+//添加授信成员
+////////////////////////////////////////////////////////////////////////////
+message AddCreditUserRequest{
+    required int64 uuid=1;                                                                  //操作人uuid
+    required int64 lClubID=2;                                                               //俱乐部ID
+    required int64 lToAddUuid=3;                                                            //要添加的uuid
+};
+
+message AddCreditUserResponse{
+    required int32 iErrCode = 1;                                                            //命令是否成功 0 成功 1 不成功 
+};
+
+// [返水类型]
+enum FEEDBACK_TYPE
+{
+    FEEDBACK_TYPE_WIN=1;                            //水上返
+    FEEDBACK_TYPE_LOSE=2;                           //水下返
+    FEEDBACK_TYPE_FEE=3;                            //台费减免
+};
+
+////////////////////////////////////////////////////////////////////////////
+//反水设置类型
+////////////////////////////////////////////////////////////////////////////
+message FeedbackInfo{
+    required FEEDBACK_TYPE eFEEDBACK_TYPE=1;                                                 //反水类型
+    required int32 iFeedBackNum=2;                                                           //反水数量
+}
+
+////////////////////////////////////////////////////////////////////////////
+//游戏反水设置类型
+////////////////////////////////////////////////////////////////////////////
+message GameFeedbackInfo{
+    required GAME_TYPE eGAME_TYPE=1;                                                        //牌局类型
+    repeated FeedbackInfo vFeedbackInfos=2;                                                 //不同反水类型
+}
+
+
+////////////////////////////////////////////////////////////////////////////
+//授信成员信息
+////////////////////////////////////////////////////////////////////////////
+message CreditUserInfo{
+    required int64 uuid=1;                                                                 //内部唯一标识，未注册填0
+    required int64 lClubID=2;                                                              //俱乐部ID
+    optional string strNick=3;                                                             //昵称或者备注
+    optional string sShowID=4;                                                             //展示的用户id
+    optional int32 iDeposit=5;                                                             //存款额度
+    optional int32 iCredits=6;                                                             //信用额度
+    optional string sPhone=7;                                                              //手机号信息
+    optional string sWcname=8;                                                             //微信名字
+    optional string sFbname=9;                                                             //facebook信息
+    optional string sLinename=10;                                                          //Line信息
+    optional int32  bStatus=11;                                                            //用户状态，1在，0不在,2已冻结    
+    optional string sAlias=12;                                                             //备注信息
+    optional string sRemark=13;                                                            //打发标记信息
+    optional string strCover=14;                                                           //用户头像
+    repeated GameFeedbackInfo vGameFeedbackInfos=15;                                       //玩家返水设置
+}
+
+
+////////////////////////////////////////////////////////////////////////////
+//拉取单个授信成员
+////////////////////////////////////////////////////////////////////////////
+message GetCreditUserRequest{
+    required int64 uuid=1;                                                                 //操作的用户的uuid
+    required int64 lClubID=2;                                                              //俱乐部ID
+    required int64 lToLookUuid=3;                                                          //要查询的uuid
+};
+
+message GetCreditUserResponse{
+    required int32 iErrCode=1;                                                            //命令是否成功 0 成功 1 不成功
+    optional CreditUserInfo stCreditUserInfo=2;                                           //返回授信成员信息
+};
+
+
+////////////////////////////////////////////////////////////////////////////
+//拉取授信成员信息列表
+////////////////////////////////////////////////////////////////////////////
+message GetCreditUserListRequest{
+    required int64 uuid=1;                                                                 //操作的用户的uuid
+    required int64 lClubID=2;                                                              //俱乐部ID
+    required int32 iOffset=3;                                                              //页数
+    required int32 iNum=4;                                                                 //数量
+    optional int32 iSearchType=5;                                                          //搜索关键字类型1、昵称2、备注名3、showid4、电话5、微信6、Facebook7、Line名
+    optional string sKeyword=6;                                                            //搜索关键字
+    optional int32 iIndexType=7;                                                           //筛选类型1、全部2、当前成员3、已退出俱乐部4、冻结成员
+};
+
+message GetCreditUserListResponse{
+    required int32 iErrCode = 1;                                                            //命令是否成功 0 成功 1 不成功
+    repeated CreditUserInfo vCreditUserInfos = 2;                                           //返回授信成员信息表
+    optional int32 iOffset=3;                                                               //偏移量
+    optional int32 iTotalNum = 4;                                                           //开通授信总用户数
+};
+
+////////////////////////////////////////////////////////////////////////////
+//更改成员反水设置信息
+////////////////////////////////////////////////////////////////////////////
+message SetUserFeedBackSettingRequest{
+    required int64 uuid=1;                                                                 //操作的用户的uuid
+    required int64 lSetUuid=2;                                                             //被设置的uuid
+    required int64 lClubid=3;                                                              //俱乐部ID
+    repeated GameFeedbackInfo vGameFeedbackInfos=4;                                        //玩家返水设置
+    optional string sText=5;                                                               //备注信息
+};
+
+message SetUserFeedBackSettingResponse{
+    required int32 iErrCode = 1;                                                            //命令是否成功 0 成功 1 不成功
+};
+
+////////////////////////////////////////////////////////////////////////////
+//更改成员存款值
+////////////////////////////////////////////////////////////////////////////
+message SetUserDepositRequest{
+    required int64 uuid=1;                                                                 //操作的用户的uuid
+    required int64 lSetUuid=2;                                                             //被设置的uuid
+    required int64 lClubid=3;                                                              //俱乐部ID
+    optional int32 bAddType=4;                                                             //1是加，0是减
+    optional int32 iToAddDeposit=5;                                                        //要调整的存款额度，正数
+    optional string sText=6;                                                               //备注信息
+};
+
+message SetUserDepositResponse{
+    required int32 iErrCode = 1;                                                            //命令是否成功 0 成功 1 不成功
+};
+
+////////////////////////////////////////////////////////////////////////////
+//更新成员信用值
+////////////////////////////////////////////////////////////////////////////
+message SetUserCreditsRequest{
+    required int64 uuid=1;                                                                 //操作的用户的uuid
+    required int64 lSetUuid=2;                                                             //被设置的uuid
+    required int64 lClubid=3;                                                              //俱乐部ID
+    optional int32 iCredits=4;                                                             //调整之后的信用额度
+    optional string sText=5;                                                               //备注信息
+};
+
+message SetUserCreditsResponse{
+    required int32 iErrCode = 1;                                                            //命令是否成功 0 成功 1 不成功
+};
+
+////////////////////////////////////////////////////////////////////////////
+//冻结or解冻
+////////////////////////////////////////////////////////////////////////////
+message SetUserStatusRequest{
+    required int64 uuid=1;                                                                 //操作的用户的uuid
+    required int64 lSetUuid=2;                                                             //被设置的uuid
+    required int64 lClubid=3;                                                              //俱乐部ID
+    required int32 iActType=4;                                                              //2是冻结，1是解冻，3是删除
+};
+message SetUserStatusResponse{
+    required int32 iErrCode = 1;                                                            //命令是否成功 0 成功 1 不成功
+};
+
+////////////////////////////////////////////////////////////////////////////
+//俱乐部授信基本信息
+////////////////////////////////////////////////////////////////////////////
+message CreditBaseInfo{
+    optional int64 lOntableCredits=1;                                                      //可上桌总额度
+    optional int64 lDeposits=2;                                                            //存款总额度
+    optional int64 lCredits=3;                                                             //信用总额度（可透支部分）
+}
+
+////////////////////////////////////////////////////////////////////////////
+//获取俱乐部授信基本信息
+////////////////////////////////////////////////////////////////////////////
+message GetClubCreditBaseInfoRequest{
+    required int64 uuid=1;                                                                 //操作的用户的uuid
+    required int64 lClubid=2;                                                              //俱乐部ID
+};
+
+message GetClubCreditBaseInfoResponse{
+    required int32 iErrCode=1;                                                             //命令是否成功 0 成功 1 不成功
+    optional CreditBaseInfo stCreditBaseInfo=2;                                            //俱乐部授信基本信息
+};
+
+////////////////////////////////////////////////////////////////////////////
+//联盟信息
+////////////////////////////////////////////////////////////////////////////
+message LeagueGameInfo{
+    optional int64 lLeagueId=1;                                                            //联盟ID
+    optional string sLeagueName=2;                                                         //联盟名字
+    optional int64 lBuyin=3;                                                               //联盟总买入
+    optional int64 lProfit=4;                                                              //联盟总盈亏
+    optional string sClearTime=5;                                                          //清零时间
+}
+
+////////////////////////////////////////////////////////////////////////////
+//获取俱乐部参与联盟未结束牌局带入信息或者盈亏信息
+////////////////////////////////////////////////////////////////////////////
+message GetLeagueGameInfoRequest{
+    required int64 uuid=1;                                                                 //操作的用户的uuid
+    required int64 lClubid=2;                                                              //俱乐部ID
+    optional int32 iActType=3;                                                             //操作类型1、获取带入信息2、获取盈亏信息
+};
+
+message GetLeagueGameInfoResponse{
+    required int32 iErrCode=1;                                                             //命令是否成功 0 成功 1 不成功
+    repeated LeagueGameInfo vLeagueGameInfos=2;                                            //联盟信息
+    optional int64 lBuystacks=3;                                                           //总带入（因为包含非联盟局所以也加上）
+};
+
+////////////////////////////////////////////////////////////////////////////
+//设置联盟盈亏清零时间
+////////////////////////////////////////////////////////////////////////////
+message SetLeagueClearTimeRequest{
+    required int64 uuid=1;                                                                 //操作的用户的uuid
+    required int64 lClubid=2;                                                              //俱乐部ID
+    optional int64 lLeagueId=3;                                                            //联盟ID
+    optional string sClearTime=4;                                                          //清零时间
+};
+message SetLeagueClearTimeResponse{
+    required int32 iErrCode = 1;                                                           //命令是否成功 0 成功 1 不成功
+};
+
+
+////////////////////////////////////////////////////////////////////////////
+//牌局流水详情
+////////////////////////////////////////////////////////////////////////////
+message GameDetailInfo{
+    optional int64 uuid=1;                                                                 //内部唯一标识，未注册填0
+    optional int64 lClubID=2;                                                              //俱乐部ID
+    optional string sGameRoom=3;                                                           //牌局名字
+    optional int64 lCreateTime=4;                                                          //记录时间
+    optional int64 lBuyStacks=5;                                                           //买入数量
+    optional int64 lProfitStacks=6;                                                        //盈利数量
+    optional int64 lInsProfits=7;                                                          //保险盈利
+    optional int64 lDrawNum=8;                                                             //抽水数量
+    optional int64 lFeedBackNum=9;                                                         //反水数量
+    optional int64 lCreditChange=10;                                                       //信用变动值
+}
+
+////////////////////////////////////////////////////////////////////////////
+//个人流水详情
+////////////////////////////////////////////////////////////////////////////
+message PersonDetailInfo{
+    optional int64 uuid=1;                                                                 //内部唯一标识，未注册填0
+    optional int64 lClubID=2;                                                              //俱乐部ID
+    optional int64 lCreateTime=3;                                                          //记录时间
+    optional string sDetailType=4;                                                         //流水类型
+    optional string sOperater=5;                                                           //操作人
+    optional int32 iChangeDeposit=6;                                                       //存款变化值
+    optional int32 iDeposit=7;                                                             //变化后存款值
+    optional int32 iChangeCredits=8;                                                       //信用变化值
+    optional int32 iCredits=9;                                                             //变化后信用值
+    optional int32 iOntableCredits=10;                                                     //可上桌余额
+    optional string sRemark=11;                                                            //操作备注
+}
+
+////////////////////////////////////////////////////////////////////////////
+//拉取流水信息列表，5和6不需要
+////////////////////////////////////////////////////////////////////////////
+message GetCreditDetailInfoRequest{
+    required int64 uuid=1;                                                                 //操作的用户的uuid
+    required int64 lClubID=2;                                                              //俱乐部ID
+    optional int32 iOffset=3;                                                              //页数
+    optional int32 iNum=4;                                                                 //数量
+    optional int64 lToLookUuid=5;                                                          //要添加的uuid
+    optional int32 iType=6;                                                                //1、个人流水2、牌局流水3、导出（赋值全部）
+    optional int32 iIndexType=7;                                                           //筛选类型1、全部2、牌局 3、存款设置4、信用设置
+    optional int64 lStartTime=8;                                                           //开始时间
+    optional int64 lEndTime=9;                                                             //结束时间   
+};
+
+message GetCreditDetailInfoResponse{
+    required int32 iErrCode=1;                                                             //命令是否成功 0 成功 1 不成功
+    repeated PersonDetailInfo vPersonDetailInfos=2;                                        //个人流水详情
+    repeated GameDetailInfo vGameDetailInfos=3;                                            //牌局流水详情
+    optional CreditUserInfo stCreditUserInfo=4;                                            //返回授信成员信息
+    optional int32 iOffset=5;                                                              //偏移量
+    optional int32 iTotalNum=6;                                                            //流水总记录数
+};
+
+////////////////////////////////////////////////////////////////////////////
+//创建牌局，存储俱乐部抽水设置
+////////////////////////////////////////////////////////////////////////////
+message CreateGameToCreditRequest{
+    required int64 uuid=1;                                                                 //创建牌局的uuid
+    required int64 lGameRoomId=2;                                                          //牌局ID
+    optional int64 lClubId=3;                                                              //俱乐部ID
+    optional int64 lLeagueId=4;                                                            //联盟ID
+    optional int32 iBigBlind=5;                                                            //大盲
+    optional int32 iGameRoomType=6;                                                        //牌局类型
+    optional string sGameRoomName=7;                                                       //牌局名字
+};
+message CreateGameToCreditResponse{
+    required int32 iErrCode = 1;                                                           //命令是否成功 0 成功 1 不成功
+};
+
+////////////////////////////////////////////////////////////////////////////
+//买入调用检测接口
+////////////////////////////////////////////////////////////////////////////
+message CheckBuyInToCreditRequest{
+    required int64 uuid=1;                                                                 //买入申请的uuid
+    required int64 lGameRoomId=2;                                                          //牌局ID
+    optional int64 lClubId=3;                                                              //俱乐部ID
+};
+message CheckBuyInToCreditResponse{
+    required int32 iErrCode = 1;                                                           //命令是否成功 0 成功 1 不成功
+    optional int32 iState = 2;                                                             //0非授信玩家1授信玩家2授信玩家但是本局没有授信买入记录
+};
+
+////////////////////////////////////////////////////////////////////////////
+//买入调用接口
+////////////////////////////////////////////////////////////////////////////
+message BuyInToCreditRequest{
+    required int64 uuid=1;                                                                 //买入申请的uuid
+    required int64 lGameRoomId=2;                                                          //牌局ID
+    optional int64 lClubId=3;                                                              //俱乐部ID
+    optional int64 lBuyinStacks=4;                                                         //买入数量
+    optional int64 lHasBuyinStacks=5;                                                      //已经买入数量
+    optional int32 iOnTable=6;                                                             //是否在桌1在桌0不在桌
+    optional string sGameRoomName=7;                                                       //牌局名字
+    optional int64 lRemainStacks=8;                                                        //剩余筹码数量
+};
+message BuyInToCreditResponse{
+    required int32 iErrCode = 1;                                                           //命令是否成功 0 成功 1 不成功
+    optional int32 iState = 2;                                                             //0扣除授信成功1授信点不足2冻结玩家3非授信玩家
+};
+
+////////////////////////////////////////////////////////////////////////////
+//坐下调用接口
+////////////////////////////////////////////////////////////////////////////
+message SitDownToCreditRequest{
+    required int64 uuid=1;                                                                 //买入申请的uuid
+    required int64 lGameRoomId=2;                                                          //牌局ID
+    optional int64 lClubId=3;                                                              //俱乐部ID
+    optional int64 lRemainStacks=4;                                                        //剩余筹码数量
+    optional string sGameRoomName=5;                                                       //牌局名字
+    optional int64 lHasBuyinStacks=6;                                                      //已经买入数量
+};
+message SitDownToCreditResponse{
+    required int32 iErrCode = 1;                                                           //命令是否成功 0 成功 1 不成功
+    optional int32 iState = 2;                                                             //0扣除授信成功1授信点不足2冻结玩家3非授信玩家
+};
+
+////////////////////////////////////////////////////////////////////////////
+//站起调用接口
+////////////////////////////////////////////////////////////////////////////
+message StandUpToCreditRequest{
+    required int64 uuid=1;                                                                 //买入申请的uuid
+    required int64 lGameRoomId=2;                                                          //牌局ID
+    optional int64 lClubId=3;                                                              //俱乐部ID
+    optional int64 lRemainStacks=4;                                                        //剩余筹码数量
+    optional string sGameRoomName=5;                                                       //牌局名字
+    optional int64 lHasBuyinStacks=6;                                                      //已经买入数量
+};
+message StandUpToCreditResponse{
+    required int32 iErrCode = 1;                                                           //命令是否成功 0 成功 1 不成功
+};
+
+////////////////////////////////////////////////////////////////////////////
+//final结算在桌玩家战绩接口
+////////////////////////////////////////////////////////////////////////////
+message FinishToCreditRequest{
+    required int64 uuid=1;                                                                 //买入申请的uuid
+    required int64 lGameRoomId=2;                                                          //牌局ID
+    optional int64 lClubId=3;                                                              //俱乐部ID
+    optional int64 lRemainStacks=4;                                                        //剩余筹码数量
+    optional string sGameRoomName=5;                                                       //牌局名字
+    optional int64 lHasBuyinStacks=6;                                                      //已经买入数量
+};
+message FinishToCreditResponse{
+    required int32 iErrCode = 1;                                                           //命令是否成功 0 成功 1 不成功
+};
+
+
+service ClubCreditService {
+    //暂时不需要，由CMS权限控制
+    rpc setClubCreditInfo(SetClubCreditInfoRequest) returns (SetClubCreditInfoResponse);
+    //拉取和设置俱乐部授信设置
+    rpc getClubDrawSetting(GetClubDrawSettingRequest) returns (GetClubDrawSettingResponse);
+    rpc setClubCreditSetting(SetClubCreditSettingRequest) returns (SetClubCreditSettingResponse);
+    
+    //添加玩家，获取玩家，获取列表
+    rpc addCreditUser(AddCreditUserRequest) returns (AddCreditUserResponse);
+    rpc getCreditUser(GetCreditUserRequest) returns (GetCreditUserResponse);
+    rpc getCreditUserList(GetCreditUserListRequest) returns (GetCreditUserListResponse);
+  
+    //设置反水
+    rpc setUserFeedBackSetting(SetUserFeedBackSettingRequest) returns (SetUserFeedBackSettingResponse);
+
+    //更新存款信用
+    rpc setUserDeposit(SetUserDepositRequest) returns (SetUserDepositResponse);
+    rpc setUserCredits(SetUserCreditsRequest) returns (SetUserCreditsResponse);
+    //更新用户状态
+    rpc setUserStatus(SetUserStatusRequest) returns (SetUserStatusResponse);
+
+    //拉取俱乐部基本信息
+    rpc getClubCreditBaseInfo(GetClubCreditBaseInfoRequest) returns (GetClubCreditBaseInfoResponse);
+    //拉取联盟信息，设置清零时间点
+    rpc getLeagueGameInfo(GetLeagueGameInfoRequest) returns (GetLeagueGameInfoResponse);
+    rpc setLeagueClearTime(SetLeagueClearTimeRequest) returns (SetLeagueClearTimeResponse);
+
+    //拉取流水
+    rpc getCreditDetailInfo(GetCreditDetailInfoRequest) returns (GetCreditDetailInfoResponse);
+    
+    //游戏服调用
+    rpc createGameToCredit(CreateGameToCreditRequest) returns (CreateGameToCreditResponse);
+    rpc checkBuyInToCredit(CheckBuyInToCreditRequest) returns (CheckBuyInToCreditResponse);
+    rpc buyInToCredit(BuyInToCreditRequest) returns (BuyInToCreditResponse);
+    rpc sitDownToCredit(SitDownToCreditRequest) returns (SitDownToCreditResponse);
+    rpc standUpToCredit(StandUpToCreditRequest) returns (StandUpToCreditResponse);
+    rpc finishToCredit(FinishToCreditRequest) returns (FinishToCreditResponse);
+
+}
+
+option java_generic_services = true;

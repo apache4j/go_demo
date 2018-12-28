@@ -1,0 +1,2386 @@
+// See README.txt for information and build instructions.
+
+import "client_proto/TexasPokerCommon.proto";
+import "client_proto/TexasPokerHttpUser.proto";
+import "client_proto/TexasPokerHttpBill.proto";
+import "client_proto/TexasPokerHttpBillMTT.proto";
+import "client_proto/TexasPokerHttpBillOFC.proto";
+import "client_proto/TexasPokerHttpBillCRB.proto";
+
+package texaspoker;
+
+option java_package = "com.texaspoker.moment";
+option java_outer_classname = "TexasPoker";
+
+// [玩家游戏状态]
+enum USER_GAME_STATE
+{
+    //非本次动作玩家可能的状态
+    USER_GAME_STATE_STANDBY = 1;		//进入房间，处于旁观状态，
+    USER_GAME_STATE_WAIT = 2; 			//点击加入游戏并坐下，但是还在等待这轮游戏结束的状态
+    USER_GAME_STATE_READY=3;            //进入游戏但是没有下注的玩家
+    USER_GAME_STATE_BETTING = 4;        //玩家处于正在下注状态
+    USER_GAME_STATE_FOLD = 5;           //玩家处于弃牌状态
+    USER_GAME_STATE_CHECK = 7;          //玩家处于看牌狂态
+    USER_GAME_STATE_CALL = 8;           //玩家处于跟注状态
+    USER_GAME_STATE_RAISE = 9;          //玩家处于加注状态
+    USER_GAME_STATE_ALLIN = 10;         //玩家处于all-in状态
+    USER_GAME_STATE_BLIND = 11;         //玩家处于大小盲注状态
+    USER_GAME_STATE_DEAD = 12;          //玩家处于出局状态(sng)
+    USER_GAME_STATE_DEAL = 13;          //玩家处于庄家位
+};
+
+//[玩家游戏的角色]
+enum USER_GAME_ROLE{
+    USER_GAME_ROLE_DEAL = 1;                //DEAL
+    USER_GAME_ROLE_SMALL_BLIND = 2; 		//小盲注
+    USER_GAME_ROLE_BIG_BLIND = 3;           //大盲注
+    USER_GAME_ROLE_NORMAL = 4;              //除了大小盲注以外的玩家
+    USER_GAME_ROLE_STRADDLE = 5;            //Straddle标志位
+};
+
+//[手牌牌型]
+enum HAND_PATTERNS{
+    HAND_PATTERN_1 = 1;
+    HAND_PATTERN_2 = 2;
+    HAND_PATTERN_3 = 3;
+    HAND_PATTERN_4 = 4;
+    HAND_PATTERN_5 = 5;
+    HAND_PATTERN_6 = 6;
+    HAND_PATTERN_7 = 7;
+    HAND_PATTERN_8 = 8;
+    HAND_PATTERN_9 = 9;
+    HAND_PATTERN_10 = 10;
+};
+
+//[手牌牌型]
+enum RECOMMEND_USER_TYPE{
+    RECOMMEND_BEAUTY_USER = 1;
+    RECOMMEND_HUNTER_USER = 2;
+    RECOMMEND_DIAMOND_USER = 3;
+    RECOMMEND_FLOWER_GUARDIAN_USER = 4;
+};
+
+//[语音消息来源]
+enum CHAT_MESSAGE_FROM{
+    CHAT_MESSAGE_FROM_ME = 1;
+    CHAT_MESSAGE_FROM_FRIEND = 2;
+    CHAT_MESSAGE_FROM_TIME  = 3;
+    CHAT_MESSAGE_FROM_SYSTEM  = 4;
+};
+
+//[消息类型]
+enum CHAT_MESSAGE_TYPE{
+    CHAT_MESSAGE_TYPE_TEXT = 1;
+    CHAT_MESSAGE_TYPE_VOICE = 2;
+    CHAT_MESSAGE_TYPE_BILL = 3;
+    CHAT_MESSAGE_TYPE_POKER_PROCESS  = 4;            //牌谱
+    CHAT_MESSAGE_TYPE_GAME_CREATE = 5;               //创建牌局
+    CHAT_MESSAGE_TYPE_PIC = 6;
+    CHAT_MESSAGE_TYPE_ENTER_GAME = 7;
+    CHAT_MESSAGE_TYPE_OTHER = 8;                     //未来预留
+    CHAT_MESSAGE_TYPE_WEBPAGE = 9;                   //推广网页
+    CHAT_MESSAGE_TYPE_SYSTEM = 10;                   //系统公告
+    CHAT_MESSAGE_TYPE_GAME_SYSTEM = 11;              //游戏内的系统公告
+    CHAT_MESSAGE_TYPE_POKER_HISTORY = 12;            //新牌谱类型
+    CHAT_MESSAGE_TYPE_MTT_BILL = 13;
+    CHAT_MESSAGE_TYPE_SHARE_REWARDING = 14;          // 分享打赏型牌谱
+    CHAT_MESSAGE_TYPE_OFFER_REWARDING = 15;          // 奖赏打赏型牌谱
+    CHAT_MESSAGE_TYPE_BARRAGE = 16;                  // 牌局内展示的弹幕
+    CHAT_MESSAGE_TYPE_CLUB_PUSH = 17;                // 牌局内展示的俱乐部推送消息
+    CHAT_MESSAGE_TYPE_OFC_BILL = 18;                 // OFC 账单
+    CHAT_MESSAGE_TYPE_CRB_BILL = 19;                 // CRB 账单
+};
+
+//[好友动作系统消息类型]
+enum CLUB_MESSAGE_TYPE{
+    CLUB_MESSAGE_APPLY = 1;             //申请消息
+    CLUB_MESSAGE_ACCEPT = 2;            //同意成为会员消息
+    CLUB_MESSAGE_DENY  = 3;             //拒绝成为会员消息
+    CLUB_MESSAGE_REMOVE = 4;            //移除会员消息
+    CLUB_MESSAGE_QUIT = 5;              //退出会员消息
+    CLUB_MESSAGE_ENTER = 6;             //进入俱乐部成为会员
+    CLUB_MESSAGE_DELETE = 7;            //进入俱乐部成为会员
+    CLUB_MESSAGE_GAME_MANAGER = 8;      //设置为牌局管理员
+    CLUB_MESSAGE_JIUNIOR = 9;           //设置成初级会员
+    CLUB_MESSAGE_FUND = 10;             //设置基金数量
+    CLUB_MESSAGE_AFFAIRS_MANAGER = 11;  //设置为事务管理员
+};
+
+
+//[系统消息类型]
+enum SYSTEM_MESSAGE_TYPE{
+    SYSTEM_MESSAGE_NOTICE = 1;//公告型系统通知
+    SYSTEM_MESSAGE_PROMOTION = 2;//商店促销系统通知
+    SYSTEM_MESSAGE_CARD_TIMEOFF  = 3; //卡到期系统通知
+    SYSTEM_MESSAGE_FRIEND_GIFT = 4;//朋友赞助系统通知
+};
+
+
+//[聊天室系统消息类型]
+enum CHAT_ROOM_MESSAGE_TYPE{
+    CHAT_ROOM_MESSAGE_INVITE = 1;//邀请进入聊天室
+    CHAT_ROOM_MESSAGE_ENTER = 2;//进入聊天室
+    CHAT_ROOM_MESSAGE_LEAVE = 3;//离开聊天室
+    CHAT_ROOM_MESSAGE_KICK = 4;//离开聊天室
+    CHAT_ROOM_MESSAGE_SET = 5;//设置聊天室权限
+    CHAT_ROOM_MESSAGE_REMOVECHATROOM = 6;//删除聊天室
+};
+
+//[快速聊天室系统消息类型]
+enum QUICK_GAME_ROOM_MESSAGE_TYPE{
+    QUICK_GAME_ROOM_MESSAGE_ENTER = 1;//进入聊天室
+    QUICK_GAME_ROOM_MESSAGE_QUIT = 2;//离开聊天室
+    QUICK_GAME_ROOM_MESSAGE_REMOVEROOM = 3;//删除聊天室
+    QUICK_GAME_ROOM_MESSAGE_FINISH = 4;//删除聊天室
+    QUICK_GAME_ROOM_MESSAGE_STARTGAME = 5;//开始快速牌局
+};
+
+//[牌局系统消息类型]
+enum GAME_ROOM_MESSAGE_TYPE{
+    GAME_ROOM_MESSAGE_INVITE = 1;                           //邀请进入牌局
+    GAME_ROOM_MESSAGE_ENTER = 2;                            //进入牌局
+    GAME_ROOM_MESSAGE_LEAVE = 3;                            //离开牌局
+    GAME_ROOM_MESSAGE_OVER = 4;                             //离开牌局
+    GAME_ROOM_MESSAGE_SITDOWN = 5;                          //坐下
+    GAME_ROOM_MESSAGE_STANDUP = 6;                          //站起
+    GAME_ROOM_MESSAGE_BUYIN = 7;                            //有人买入
+    GAME_ROOM_MESSAGE_DELAY = 8;                            //延迟道具
+    GAME_ROOM_MESSAGE_RESET_BUYIN_RATIO = 9;                //重新设置买入率
+    GAME_ROOM_MESSAGE_PAUSE = 10;                           //暂停牌局
+    GAME_ROOM_MESSAGE_RESUME = 11;                          //暂停牌局
+    GAME_ROOM_MESSAGE_RETURNGAME = 12;                      //返回牌局，结束托管
+    GAME_ROOM_MESSAGE_BLINDRAISE = 13;                      //升忙提示
+    GAME_ROOM_MESSAGE_DELEGATE = 14;                        //进入代理状态
+    GAME_ROOM_MESSAGE_CANCEL = 15;                          //解散牌局
+    GAME_ROOM_MESSAGE_INSURANCEABLE_CHANGE = 16;            //保险变化
+    GAME_ROOM_MESSAGE_INSURANCE_DELAY = 17;                 //保险延时
+    GAME_ROOM_MESSAGE_BUY_INSURANCE = 18;                   //购买保险
+    GAME_ROOM_MESSAGE_INSURANCE_TIMEOUT = 19;               //保险超时
+    GAME_ROOM_MESSAGE_START = 20;                           //保险超时
+    GAME_ROOM_MESSAGE_KICK = 21;                            //被踢的push
+    GAME_ROOM_MESSAGE_FORCE_CANCEL = 22;                    //强制牌局结束通知消息
+    GAME_ROOM_MESSAGE_FORCE_STANDUP = 23;                   //强制站起通知
+    GAME_ROOM_MESSAGE_SET_STRADDLE = 24;                    //设置straddle状态
+    GAME_ROOM_MESSAGE_RESET_THINKING_INTERVAL = 25;         //重新设置思考时间
+    GAME_ROOM_MESSAGE_MTT_BREAK = 26;                       //马上进入休息的系统通知
+    GAME_ROOM_MESSAGE_MTT_SAMETIME = 27;                    //同时发牌通知
+    GAME_ROOM_MESSAGE_MTT_MOVETABLE=28;                     //换桌通知
+    GAME_ROOM_MESSAGE_MTT_READYTOPLAY=29;                   //准备开始通知
+    GAME_ROOM_MESSAGE_TEMPORARILY_LEAVE=30;                 //留座离桌通知
+    GAME_ROOM_MESSAGE_TEMPORARILY_LEAVE_RETURN=31;          //解除留座离桌状态，回到牌局
+    GAME_ROOM_MESSAGE_LEAVE_TEMPORARILY_LEAVE=32;           //解除留座离桌状态，离开牌局
+    GAME_ROOM_MESSAGE_FULL_TABLE=33;                        //满桌push
+    GAME_ROOM_MESSAGE_UNLOAD_SUCCESS=34;                    //带出成功
+    GAME_ROOM_MESSAGE_UNLOAD_FAILD=35;                      //带出失败
+    GAME_ROOM_MESSAGE_UNLOAD_STACK_NOT_ENOUGH=36;           //记分牌不足
+    GAME_ROOM_MESSAGE_WIN_POT=37;                           //彩池中奖信息
+};
+
+//[玩家状态] 主要用于在好友列表中的我的好友TAB中显示各种状态
+enum GAME_ACT_TYPE{
+    GAME_ACT_TYPE_FOLD = 1;     //弃牌
+    GAME_ACT_TYPE_CALL = 2;     //跟牌注
+    GAME_ACT_TYPE_BET = 3;      //下注
+    GAME_ACT_TYPE_CHECK = 4;    //过牌
+    GAME_ACT_TYPE_RAISE = 5;    //加注
+    GAME_ACT_TYPE_ALLIN = 6;    //全压
+};
+
+//[游戏相关的信息类型]
+enum GAME_INFO_TYPE{
+    ALL = 1;
+    MY_GAME = 2;
+    FRIENDS_GAME = 3;
+    BILLS = 4;
+};
+
+//[聊天类型]
+enum CHAT_TYPE{
+    CHAT_TYPE_SINGLE = 1;	// 单聊，私聊
+    CHAT_TYPE_GROUP	= 2;	// 群聊，聊天室聊天
+    CHAT_TYPE_CLUB = 3;     // 俱乐部聊天
+};
+
+// [牌局类型]
+enum GAME_ROOM_SENIOR_TYPE
+{
+    GAME_ROOM_SENIOR_TYPE_NO = 0;                   //非高级局
+    GAME_ROOM_SENIOR_TYPE_NORMAL = 2;               //普通高级局
+};
+
+
+enum QUICK_GAME_ROOM_STATUS{
+    QUICK_GAME_ROOM_NOTSTART = 1;//并未开局
+    QUICK_GAME_ROOM_START = 2;//已经开局
+    QUICK_GAME_ROOM_FINISH = 3;//牌局结束
+};
+
+
+// [玩家游戏信息]
+message UserGameInfoNet
+{
+    required UserBaseInfoNet stUserInfo = 1;
+    required USER_GAME_STATE eGameState = 2;		//目前玩家的状态（状态还需要细分一下），用于断线重练
+    required USER_GAME_ROLE eGameRole = 3;          //玩家在本局比赛的角色，主要分四种，小盲，大盲，deal，普通
+    required int64 lRoomId = 4;                     //所在房间ID，用于断线重连
+    optional int64 lRemainStacks = 5;				//玩家筹码数量，用于断线重连
+    optional int32 bBuyin = 6;                      //玩家筹码数量，用于断线重连
+    optional int64 lBetStacks = 7;                  //玩家下注的数量，用于断线重连
+    repeated int32 vCurrentHands = 8;               //目前玩家手上的排，用于断线重连
+    optional int32 bGameDealer = 9;                 //是否是dealer判断
+    optional int32 iDelayTotalTimes = 10;           //已经使用的次数
+    optional int64 lActTime = 11;                   //用户做动作的时间
+    optional int64 iDelayLong = 12;                 //延时的长度
+    optional int32 iDelayCost = 13;                 //延时需要的金币
+    optional int32 iDelaySingleTime = 14;           //每次延时的时间
+    optional int32 bShowCardOne = 15;               //是否亮手牌1
+    optional int32 bShowCardTwo = 16;               //是否亮手牌2
+    optional int64 lBettingID = 17;                 //出牌的ID
+    optional int32 lBuyinStacks = 18;               //玩家筹码数量，用于断线重连
+    optional int32 bWaitingBuyinConfirmation = 19;  //是否等待房主确认买入状态
+    optional int64 lBuyinTime = 20;                 //发起买入请求的时间
+    optional int32 iSNGRank = 21;                 	//SNG最终排名，当用户是DEAD状态时才有效
+    optional int32 bDelegate = 22;                 	//是否为托管状态
+    optional int32 bWaitBB = 23;                 	//是否为等待大盲，如果不是，则为强制下大盲
+    optional int32 bJustSit = 24;                 	//是否未刚坐下
+    optional int32 bShowCardThree = 25;             //是否亮手牌3
+    optional int32 bShowCardFour = 26;              //是否亮手牌4
+    optional int32 bKickedInGame = 27;              //是否是在卓被踢，只在kick push的时候有效
+    optional int64 lBuyinClubID = 28;               //买入所在的俱乐部
+    repeated int32 vPayTableCards = 29;             //打赏看牌的牌，给的是桌面上的所有牌
+    optional USER_GAME_STATE ePreAction = 30;       //用户的与动作
+    optional int32 iUserHandID = 31;                //该用户的手数ID
+    optional int32 bTemporarilyLeave=32;            //是否是留座离桌状态
+    optional int64 lTemporarilyLeaveTime=33;        //留座离桌时间点
+    optional int32 bUnloadingStacks=34;             //是否正在卸码，必须等一次卸码操作完成后，才能进行第二次卸码操作
+    optional int64 lUnloadStacks=35;                //用户已经卸码的数量
+};
+
+// [房间使用状态]
+enum TABLE_USE_STATE
+{
+    TABLE_STATE_Play = 1; 	//正在玩
+    TABLE_STATE_Ready = 2; 	//正在准备
+    TABLE_STATE_OVer = 3; 	//已经结束
+    TABLE_STATE_Empty = 4; 	//空
+};
+
+//SNG的盲注结构
+message SNGBlindsStructure{
+    required int64 lSNGSmallBlinds = 1;                         //小盲
+    required int64 lSNGBigBlinds = 2;                           //大盲
+    required int64 lSNGAnte = 3;                                //ante
+};
+
+
+//保险局的赔率表
+message OddsStructure{
+    required int32 iOuts = 1;                                   //Outs数量
+    required int32 iOdds = 2;                                   //赔率（因为赔率是小数，所以是赔率X100）
+};
+
+//翻翻看费率
+message ShowCardItemFee{
+    required int64 lSmallBlinds = 1;                            //小盲
+    required int32 iFee = 3;                                    //费用
+};
+
+//大菠萝联盟局收费
+message OfcLeagueGameFee{
+    required int64 lPoint = 1;                                  //点数
+    required int32 iFee = 2;                                    //非癞子费用
+    required int32 iFeeJoker = 3;                               //癞子费用
+};
+
+//创建联盟局收费
+message LeagueGameFee{
+    required int64 lSmallBlinds = 1;                            //小盲
+    required int32 iFee = 3;                                    //费用
+};
+
+//不同阶梯房间人数上限对应的创建联盟局收费
+message LeagueGameFeeLadders{
+    required int32 iGameRoomUserMaxNums = 1;                    //房间人数上限
+    repeated LeagueGameFee vLeagueGameFees = 2;                 //相应创建联盟局收费结构体
+}
+
+//服务费比率
+message GameServiceRate{
+    required int64 lSmallBlinds = 1;                            //小盲
+    required int32 iFeeRate = 3;                                //费用比率，按百分比
+};
+
+message DefaultSettingInfoNet
+{ 
+    required int32 iMaxInGameUserInfo = 1;                                   //最大进入游戏人数
+    required int32 iSimultaneousPlays = 2;                                   //同时开局数
+    required int32 iKickOff = 3;                                             //是否可以踢人
+    required int32 iFavoriteNum = 4;                                         //最大可收藏牌局数量
+    repeated int32 vSBs = 5 ;                                                //可以设置德州局的小盲
+    repeated int64 vPlayDuration = 6;                                        //可以设置的所有牌局持续时间
+    optional int32 iMaxLevel = 7;                                            //用户目前拥有的最大的权限
+    optional int32 iMaxClubNums = 8;                                         //可以最多创建的俱乐部
+    optional int32 iSeniorGamrRoomCost=9;                                    //高级房消耗金币
+    repeated SNGBlindsStructure vSNGBlindsStructures = 10;                   //SNG默认的盲注结构
+    repeated OddsStructure vOddsStructure = 11;                              //赔率结构表
+    required int32 bInsurance = 12;                                          //是否显示保险0不显示1显示
+    repeated ShowCardItemFee vShowCardItemFees=13;                           //看牌费率
+    repeated LeagueGameFeeLadders vLeagueGameFeeLadders=14;                  //不同阶梯房间人数上限对应的创建联盟局收费结构体，请使用lSmallBlinds和iGameRoomUserMaxNums作为索引遍历
+    repeated GameServiceRate vGameServiceRates=15;                           //服务费比率
+    optional int32 iEnableFourColorDeck = 16;                                //玩家个人是否启用四色牌面
+    optional int32 iEnableGamingMute = 17;                                   //玩家个人是否启用“牌局静音”
+    optional int32 iEnableChattingMute = 18;                                 //玩家个人是否启用“聊天静音”
+    optional int32 iEnableRaiseAssistant = 19;                               //玩家个人是否启用“拉杆确认”
+    repeated RaiseShortcutsOptions vRaiseShortcutsOptions = 20;              //非底池限注牌局（当前版本对应奥马哈以外的类型）个人“自定义加注按钮”数据结构，当前版本限定包含且仅包含5个元素、iOptionIndex取值[0,4]
+    repeated RaiseShortcutsOptions vRaiseShortcutsOptionsPotLimit = 21;      //底池限注牌局（当前版本仅对应奥马哈）个人“自定义加注按钮”数据结构，当前版本限定包含且仅包含5个元素、iOptionIndex取值[0,4]
+    optional int32 iTableThemeOrdinal = 22;                                  //玩家个人“桌面风格”对应的序号，后端负责原样下发前端上传的数值
+    optional int32 iOffstagingLevel = 23;                                    //用于前端校验展示级别，当前级别id为0代表无约束状态
+    repeated RaiseShortcutsOptions vRaiseShortcutsOptionsShortDeck = 24;     //仅短牌类型牌局 个人“自定义加注按钮”数据结构，当前版本限定包含且仅包含5个元素、iOptionIndex取值[0,4]
+    repeated OfcLeagueGameFee vOfcLeagueGameFee=25;                          //大菠萝联盟局费用
+    repeated int32 vOmahaSBs = 26 ;                                          //可以设置奥马哈小盲
+    repeated int32 vShortAntes = 27 ;                                        //可以设置短牌的前注
+    optional CrbGameRoomSetting stCrbGameRoomSetting = 28;                   //加勒比创建牌局设置
+};
+
+
+message GlobalDefaultSettingInfoNet
+{
+    required int32 iFavoriteNum = 1;                           //最大可收藏牌局数量
+    required int32 bInsurance = 2;                            //是否显示保险0不显示1显示
+    required int32 bMTT=3;                                    //是否有MTT比赛
+    required int32 iBillNumsPerpage=4;                        //每页战绩获取的数量
+    required int32 bHasSG=5;                                  //是否开启小游戏
+    repeated int32 vOnSaleCasualGameList = 6;                 //用于控制前端小游戏开关，初始定义为ID 1～5代表五款小游戏，规则为：本数组中包含的ID即为全部开放中的小游戏ID
+};
+
+
+////////////////////////////////////////////////////////////////////////////
+//注册,登录相关接口
+////////////////////////////////////////////////////////////////////////////
+//自由账号体系通用注册流程
+message CSRegister{
+    required UserBaseInfoNet stUserBaseInfo = 1;
+    required string pwd = 2;
+    optional int32 iAppType = 3;                      
+};
+
+message SCRegisterRsp{
+    required ERROR_CODE_TYPE eErrCode = 1;			//0登录成功，1登录失败 2后台维护登录失败
+};
+
+//验证码注册系统
+message CSRegisterV2{
+    required UserBaseInfoNet stUserBaseInfo = 1;
+    required string pwd = 2;
+    optional int32 iAppType = 3;
+    optional string sTicket = 4;                                //验证码票据信息
+    optional string sRandstr = 7;                               //验证码客户端验证回调的随机串         
+};
+
+message SCRegisterV2Rsp{
+    required ERROR_CODE_TYPE eErrCode = 1;			//0登录成功，1登录失败 2后台维护登录失败
+};
+
+//获取验证码协议
+message CSGetCaptcha{
+    optional int32 iAppType = 1;
+    optional int32 iRequestType = 2;                            //1注册2注册重发3忘记密码4忘记密码重发
+    optional int32 iLanguageType = 3;                           //用户使用的语言包   
+};
+
+message SCGetCaptchaRsp{
+    required ERROR_CODE_TYPE eErrCode = 1;			//成功或者unkown
+    optional string sCaptchaUrl = 2;                            //验证码URL
+    optional int32  iCaptchaType = 3;                           //验证码类型
+};
+
+//上传手机号协议
+message CSUploadPhoneNumber{
+    required UserBaseInfoNet stUserBaseInfo = 1;
+    required string sPhoneNumber = 2;
+    optional string sCountryCode=3;                        //用户的国家码
+};
+
+message SCUploadPhoneNumberRsp{
+    required ERROR_CODE_TYPE eErrCode = 1;			//0登录成功，1登录失败 2后台维护登录失败
+};
+
+//上传验证码协议
+message CSUploadVerifyCode{
+    required UserBaseInfoNet stUserBaseInfo = 1;
+    required string sVeryifyCode = 2;
+    optional string strIosToken = 3;
+    optional string strSSOToken = 4;
+    optional DEVICE_TYPE eDeviceType = 5;
+    optional LANGUAGE_TYPE eLanguageType = 6;               //用户使用的语言包
+    optional int32 bRegister = 7;                           //代表是否为登陆命令收到的验证码
+    optional string sExtra = 8;
+    optional int32 iLanguageType = 9;                      //用户使用的语言包
+};
+
+message SCUploadVerifyCodeRsp{
+    required ERROR_CODE_TYPE eErrCode = 1;                          //0登录成功，1登录失败 2后台维护登录失败
+    optional UserBaseInfoNet stUserBaseInfo = 2;                    //返回用户基本信息，用于客户端保存
+    optional DefaultSettingInfoNet stDefaultSettingInfo=3;          //用户对应权限所具有的默认设置
+    optional string sAccessToken = 4;                               //用户的Token
+    optional string sEncryptKey = 5;                                //加密密钥
+    optional int32 bRegister = 6;                                   //代表是否为登陆命令收到的验证码
+};
+
+message CSRegetVerifyCode{
+    required string sPhoneNumber = 1;
+    optional string sCountryCode = 2;                               //用户的国家码
+    optional LANGUAGE_TYPE eLanguageType = 3;                       //用户使用的语言包
+    optional int32 iLanguageType = 4;                               //用户使用的语言包
+    optional int32 iAppType = 5;                                    // 使用的App类型
+};
+
+message SCRegetVerifyCodeRsp{
+    required ERROR_CODE_TYPE eErrCode = 1;			//0登录成功，1登录失败 2后台维护登录失败
+};
+
+message CSRegetVerifyCodeV2{
+    required string sPhoneNumber = 1;
+    optional string sCountryCode = 2;                               //用户的国家码
+    optional LANGUAGE_TYPE eLanguageType = 3;                       //用户使用的语言包
+    optional int32 iLanguageType = 4;                               //用户使用的语言包
+    optional int32 iAppType = 5;                                    //使用的App类型
+    optional string sTicket = 6;                                    //验证码票据信息 
+    optional string sRandstr = 7;                                   //验证码客户端验证回调的随机串    
+};
+
+message SCRegetVerifyCodeV2Rsp{
+    required ERROR_CODE_TYPE eErrCode = 1;			//0登录成功，1登录失败 2后台维护登录失败
+};
+
+//使用开放平台认证并进行登录，有可能是新用户，也有可能是老用户
+//登陆
+message CSLogin
+{
+    required string strID = 1;
+    required string strPWD = 2;             //如果是使用自有账号体系登录的用户，登录的时候需要带上密码信息
+    required string strIosToken = 3;
+    optional string strSSOToken = 4;
+    optional string strSysVersion = 5;
+    optional string strPhoneType = 6;
+    optional string strScreenSize = 7;
+    optional DEVICE_TYPE eDeviceType = 8;
+    optional LANGUAGE_TYPE eLanguageType = 9;               //用户使用的语言包
+    optional string sCountryCode=10;                        //用户的国家码
+    optional string sExtra = 11;
+    optional int32 iLanguageType = 12;                      //用户使用的语言包
+    optional int32 iAppType = 13;                             
+};
+
+message SCLoginRsp
+{
+	 required ERROR_CODE_TYPE eErrCode = 1;			//0登录成功，1登录失败 2后台维护登录失败
+     optional UserBaseInfoNet stUserBaseInfoNet = 2;
+     optional DefaultSettingInfoNet stDefaultSettingInfo=3;     //用户对应权限所具有的默认设置
+     optional string sAccessToken = 4;                          //用户的Token
+     optional string sEncryptKey = 5;                           //加密密钥
+};
+
+message CSLoginThirdParty{
+    required string strID = 1;
+    required ID_TYPE eIDType = 2;
+    optional DEVICE_TYPE eDeviceType = 3;
+    required string strIosToken = 4;
+    optional string strSSOToken = 5;
+    optional string strSysVersion = 6;
+    optional string strPhoneType = 7;
+    optional string strScreenSize = 8;
+    optional string strCover = 9;                           //头像信息
+    optional string strNick = 10;                           //昵称或者备注
+    optional int32 iGender = 11;                            //性别 0是女，1是男，好记，你们懂的
+    optional LANGUAGE_TYPE eLanguageType = 12;               //用户使用的语言包
+    optional string sExtra = 13;
+    optional int32 iLanguageType = 14;                      //用户使用的语言包
+    optional int32 iAppType = 15;                      
+}
+
+message SCLoginThirdPartyRsp{
+    required ERROR_CODE_TYPE eErrCode = 1;                                                      //0登录成功，1登录失败 2后台维护登录失败
+    optional UserBaseInfoNet stUserBaseInfo = 2;
+    optional DefaultSettingInfoNet stDefaultSettingInfo=3;                                      //用户对应权限所具有的默认设置
+    optional int32 bNewUser = 4;                                                                //是否为新用户
+    optional string sAccessToken = 5;                               //用户的Token
+    optional string sEncryptKey = 6;                                //加密密钥
+}
+
+//快速登陆
+message CSQuickLogin
+{
+    required int64 uuid = 1;
+    required string strIosToken = 2;
+    optional string strSSOToken = 3;
+    optional string strSysVersion = 4;
+    optional string strPhoneType = 5;
+    optional string strScreenSize = 6;
+    optional DEVICE_TYPE eDeviceType = 7;
+    optional LANGUAGE_TYPE eLanguageType = 8;               //用户使用的语言包
+    optional string sExtra = 9;
+    optional int32 iLanguageType = 10;                      //用户使用的语言包
+    optional int32 iAppType = 11;                             
+};
+
+message SCQuickLoginRsp
+{
+	 required ERROR_CODE_TYPE eErrCode = 1;			//0登录成功，1登录失败 2后台维护登录失败
+     optional UserBaseInfoNet stUserBaseInfoNet = 2;
+     optional DefaultSettingInfoNet stDefaultSettingInfo=3;     //用户对应权限所具有的默认设置
+};
+
+//重练命令
+message CSReconnect{
+    required int64 uuid=1;
+    optional string strIosToken=2;                          //IOS app push需要的Token
+    optional string strSSOToken = 3;
+    optional string strSysVersion = 4;
+    optional string strPhoneType = 5;
+    optional string strScreenSize = 6;
+    optional DEVICE_TYPE eDeviceType = 7;
+    optional LANGUAGE_TYPE eLanguageType = 8;               //用户使用的语言包
+    optional string sAccessToken = 9;                       //用户的旧Token
+    optional string sExtra = 10;
+    optional int32 iLanguageType = 11;                              //用户使用的语言包
+    optional int32 iAppType = 12;                                     
+};
+
+message SCReconnectRsp{
+    required ERROR_CODE_TYPE eErrCode=1;                            //0重练成功，1重练失败 2后台维护登录失败
+    optional int64 lCurrentSystemTime=2;                            //对表的标准时间
+    optional int32 iUploadLog = 3;                                  //是否需要上传日志
+    optional string sAccessToken = 4;                               //用户的新Token
+};
+
+////////////////////////////////////////////////////////////////////////////
+//重新设置密码协议
+////////////////////////////////////////////////////////////////////////////
+message CSResetPwdUploadPhonenumber{
+    required string sPhoneNumber=1;
+    optional string sCountryCode=2;                        //用户的国家码
+    optional LANGUAGE_TYPE eLanguageType = 3;                       //用户使用的语言包
+    optional int32 iLanguageType = 4;                              //用户使用的语言包
+    optional int32 iAppType = 5;                                     
+};
+
+message SCResetPwdUploadPhonenumberRsp{
+    required ERROR_CODE_TYPE eErrCode=1;                          //0重练成功，1重练失败 2后台维护登录失败
+};
+
+message CSResetPwdUploadPhonenumberV2{
+    required string sPhoneNumber=1;
+    optional string sCountryCode=2;                                 //用户的国家码
+    optional LANGUAGE_TYPE eLanguageType = 3;                       //用户使用的语言包
+    optional int32 iLanguageType = 4;                               //用户使用的语言包
+    optional int32 iAppType = 5;  
+    optional string sTicket = 6;                                    //验证码票据信息
+    optional string sRandstr = 7;                                   //验证码客户端验证回调的随机串                                    
+};
+
+message SCResetPwdUploadPhonenumberV2Rsp{
+    required ERROR_CODE_TYPE eErrCode=1;                          //0重练成功，1重练失败 2后台维护登录失败
+};
+
+message CSResetPwdVerifyCode{
+    required string sPhoneNumber=1;
+    required string sVeryifyCode = 2;
+    required string sNewPassword = 3;
+    optional string sCountryCode = 4;                        //用户的国家码
+};
+
+message SCResetPwdVerifyCodeRsp{
+    required ERROR_CODE_TYPE eErrCode=1;                          //0重练成功，1重练失败 2后台维护登录失败
+    optional string sNewPassword = 2;
+};
+
+//////////////////////////////////////////////////////////////////////////////
+//其他功能性命令
+//////////////////////////////////////////////////////////////////////////////
+//hello包，建议半分钟发一次
+message CSHello{
+    required int64 uuid=1;
+};
+
+message SCHelloRsp{
+    required ERROR_CODE_TYPE eErrCode = 1;
+};
+
+message CSHelloGame{
+    required int64 uuid=1;
+    required int64 lGameRoomID=2;
+};
+
+message SCHelloGameRsp{
+    required ERROR_CODE_TYPE eErrCode = 1;
+};
+
+message CSGetDefaultSetting{
+    required int64 uuid = 1;
+};
+
+message SCGetDefaultSettingRsp{
+    required ERROR_CODE_TYPE eErrCode=1;
+    optional DefaultSettingInfoNet stDefaultSettingInfo=2;                //用户的baseinfo信息
+};
+
+message CSGetGlobalDefaultSetting{
+    required int64 uuid = 1;
+};
+
+message SCGetGlobalDefaultSettingRsp{
+    required ERROR_CODE_TYPE eErrCode=1;
+    optional GlobalDefaultSettingInfoNet stGlobalDefaultSettingInfo=2;                //用户的baseinfo信息
+};
+
+//分享协议
+message CSShareOut{
+    required int64 uuid=1;
+};
+
+message SCShareOutRsp{
+    required ERROR_CODE_TYPE eErrCode=1;
+    optional int64 lPopularity=2;
+};
+
+//单点登录相关协议
+message SCPushKickOff{
+    required int64 lTime=1;
+};
+
+//登出协议
+message CSLogout{
+    required int64 uuid=1;
+};
+
+message SCLogoutRsp{
+    required ERROR_CODE_TYPE eErrCode=1;
+};
+
+
+///////////////////////////////////////////////////////////////////////////
+//聊天相关功能
+///////////////////////////////////////////////////////////////////////////
+//聊天室基本信息
+message ChatRoomBaseInfo{
+    required int64 lChatRoomId = 1;                     //房价ID
+    required string strRoomName = 2;                    //房间名称
+    required int32 nMaxMembers = 3;                     //房间最大限制人数
+    required int32 nCurMembers = 4;                     //房价当前人数
+    required int64 lCreateUser = 5;                     //房间创建者
+    required int32 iRoomType = 6;                       //0 普通房间 1加密房间
+    required int32 nOwnerInvite=7;                      //只能房主邀请，0 否 1是
+    required int32 nOwnerCreate=8;                      //只能房主创建，0 否 1是
+    optional string strRoomIcon = 9;                    //群组头像
+    optional string strSmallRoomIcon = 10;              //群组缩略头像
+    optional int32 iMute=11;                            //聊天室静音选项
+    optional int32 iVibrate=12;                         //聊天室静音选项
+    optional string strRoomTempName = 13;               //群组头像
+};
+
+message ChatRoomInfo{
+    required ChatRoomBaseInfo stChatRoomBaseInfo = 1;   //房间的基本信息
+    repeated UserBaseInfoNet vUserBaseInfos=2;          //聊天室人员信息
+    repeated GameRoomBaseInfo vGameRoomBaseInfos=3;     //聊天室对应的牌局信息
+    repeated SNGGameRoomBaseInfo vGSNGameRoomBaseInfos=4;     //聊天室对应的牌局信息
+    repeated OfcGameRoomBaseInfo stOfcGameRoomBaseInfo = 5;     // 大菠萝房间基本属性
+};
+
+//上传群组头像协议
+message CSUploadChatRoomIcon{
+    required int64 lRoomID=1;
+    optional bytes vIconDatas=2;                       //用户的头像
+};
+
+message SCUploadChatRoomIconRsp{
+    required ERROR_CODE_TYPE eErrCode = 1;
+    optional string sIconUrl = 2;
+    optional int64 lRoomID = 3;
+    optional string sSmallIconUrl = 4;
+};
+
+//创建聊天室
+message CSCreateChatRoom{
+    required int64 uuid=1;                              //聊天室的创建者
+    required string sRoomName=2;                        //聊天室的名称
+    required int32 nMaxMembers = 3;                     //房间最大限制人数
+    required int32 nCurMembers = 4;                     //房价当前人数
+    required int64 lCreateUser = 5;                     //房间创建者
+    required int32 iRoomType = 6;                       //0 普通房间 1加密房间
+    required int32 nOwnerInvite=7;                      //只能房主邀请，0 否 1是
+    required int32 nOwnerCreate=8;                      //只能房主创建，0 否 1是
+    repeated UserBaseInfoNet vUserBaseInfos=9;         //聊天室最初的人员
+};
+
+message SCCreateChatRoomRsp{
+    required ERROR_CODE_TYPE eErrCode = 1;                          //命令是否成功 0 成功 1 不成功
+    optional ChatRoomInfo stChatRoomInfo=2;                         //聊天室信息
+};
+
+//设置聊天室人员
+message CSSetChatRoomUser{
+    required int64 uuid=1;                              //修改人的ID，主要用于权限检测，看是否具有修改房间的权限
+    required int64 lRoomID=2;                           //聊天室的ID
+    repeated UserBaseInfoNet vUserBaseInfos=3;          //聊天室最初的人员
+};
+
+message SCSetChatRoomUserRsp{
+    required ERROR_CODE_TYPE eErrCode = 1;                        //命令是否成功 0 成功 1 不成功
+    optional ChatRoomInfo stChatRoomInfo=2;             //聊天室信息
+};
+
+//增加聊天室人员
+message CSAddChatRoomUser{
+    required int64 uuid=1;                              //修改人的ID，主要用于权限检测，看是否具有修改房间的权限
+    required int64 lRoomID=2;                           //聊天室的ID
+    repeated UserBaseInfoNet vUserBaseInfos=3;          //要增加的人员
+};
+
+message SCAddChatRoomUserRsp{
+    required ERROR_CODE_TYPE eErrCode = 1;                        //命令是否成功 0 成功 1 不成功
+    optional ChatRoomInfo stChatRoomInfo=2;             //聊天室信息
+};
+
+//减少聊天室人员
+message CSRemoveChatRoomUser{
+    required int64 uuid=1;                              //修改人的ID，主要用于权限检测，看是否具有修改房间的权限
+    required int64 lRoomID=2;                           //聊天室的ID
+    repeated UserBaseInfoNet vUserBaseInfos=3;          //要增加的人员
+};
+
+message SCRemoveChatRoomUserRsp{
+    required ERROR_CODE_TYPE eErrCode = 1;                        //命令是否成功 0 成功 1 不成功
+    optional ChatRoomInfo stChatRoomInfo=2;             //聊天室信息
+};
+
+//设置聊天室属性
+message CSSetChatRoomInfo{
+    required int64 uuid=1;                              //修改人的ID，主要用于权限检测，看是否具有修改房间的权限
+    required int64 lRoomID=2;                           //聊天室的ID
+    required string sRoomName=3;                        //聊天室的名称
+    required int32 nOwnerInvite=4;                      //只能房主邀请，0 否 1是
+    required int32 nOwnerCreate=5;                      //只能房主创建，0 否 1是
+};
+
+message SCSetChatRoomInfoRsp{
+    required ERROR_CODE_TYPE eErrCode = 1;              //命令是否成功 0 成功 1 不成功
+    optional ChatRoomBaseInfo stChatRoomBaseInfo=2;             //聊天室信息
+};
+
+
+//通过房间uuid该用户所有相关的聊天室
+message CSGetChatRoomInfoByUuid{
+    required int64 uuid=1;                                          //用户的uuid
+    optional int32 lStartIndex=2;                                   //从哪里开始获取聊天室信息
+    optional int32 lNum=3;                                          //要获取多少聊天室信息
+};
+
+message SCGetChatRoomInfoByUuidRsp{
+    required ERROR_CODE_TYPE eErrCode = 1;                          //命令是否成功 0 成功 1 不成功
+    repeated ChatRoomBaseInfo vChatRoomBaseInfos=2;                 //聊天室信息
+};
+
+//通过房间ID获取房间信息
+message CSGetChatRoomInfoByRoomID{
+    required int64 uuid=1;                                          //用户的uuid
+    required int64 lRoomID=2;                                       //用户的uuid
+};
+
+message SCGetChatRoomInfoByRoomIDRsp{
+    required ERROR_CODE_TYPE eErrCode = 1;                          //命令是否成功 0 成功 1 不成功
+    optional ChatRoomInfo stChatRoomInfo=2;                         //聊天室信息
+};
+
+//通过房间ID获取房间信息
+message CSGetChatRoomUsersByRoomID{
+    required int64 uuid=1;                                          //用户的uuid
+    required int64 lRoomID=2;                                       //用户的uuid
+};
+
+message SCGetChatRoomUsersByRoomIDRsp{
+    required ERROR_CODE_TYPE eErrCode = 1;                          //命令是否成功 0 成功 1 不成功
+    optional ChatRoomBaseInfo stChatRoomBaseInfo=2;                 //聊天室信息
+    repeated UserBaseInfoNet vUserBaseInfos=3;                      //聊天室人员信息
+};
+
+//通过房间ID获取房间信息
+message CSGetChatRoomGamesByRoomID{
+    required int64 uuid=1;                                          //用户的uuid
+    required int64 lRoomID=2;                                       //用户的uuid
+};
+
+message SCGetChatRoomGamesByRoomIDRsp{
+    required ERROR_CODE_TYPE eErrCode = 1;                          //命令是否成功 0 成功 1 不成功
+    optional ChatRoomBaseInfo stChatRoomBaseInfo=2;                         //聊天室信息
+    repeated GameRoomBaseInfo vGameRoomBaseInfos=3;                 //聊天室对应的牌局信息
+    repeated SNGGameRoomBaseInfo vSNGGameRoomBaseInfos=4;                 //聊天室对应的牌局信息
+};
+
+//离开聊天室
+message CSLeaveChatRoom{
+    required int64 uuid=1;
+    required int64 lRoomID=2;
+};
+
+message SCLeaveChatRoomRsp{
+    required ERROR_CODE_TYPE eErrCode = 1;                        //命令是否成功 0 成功 1 不成功
+    optional int64 lRoomID = 2;
+};
+
+
+//删除牌局的用户
+message CSRemoveChatRoom{
+    required int64 uuid=1;
+    required int64 lRoomID=2;
+};
+
+message SCRemoveChatRoomRsp{
+    required ERROR_CODE_TYPE eErrCode = 1;                        //命令是否成功 0 成功 1 不成功
+    optional int64 lRoomID = 2;                         //删除的房间ID
+};
+
+//设置牌局的静音，震动选项
+message CSSetChatInfoSetting{
+    required int64 uuid = 1;
+    required CHAT_TYPE eChatType = 2;                       //聊天类型
+    optional int64 lRoomID = 3;                             //用户的uuid
+    optional int64 chatUuid = 4;                            //聊天的uuid
+    optional int32 iMute = 5;                               //用户是否静音
+    optional int32 iVibrate = 6;                            //用户是否震动
+};
+
+message SCSetChatInfoSettingRsp{
+    required ERROR_CODE_TYPE eErrCode = 1;                          //命令是否成功 0 成功 1 不成功
+    required CHAT_TYPE eChatType = 2;                       //聊天类型
+    optional int64 lRoomID = 3;                             //用户的uuid
+    optional int64 chatUuid = 4;                            //聊天的uuid
+    optional int32 iMute = 5;                               //用户是否静音
+    optional int32 iVibrate = 6;                            //用户是否震动
+};
+
+
+
+///////////////////////////////////////////////////////////////////////////
+//牌局相关功能
+///////////////////////////////////////////////////////////////////////////
+//游戏室基本信息
+message GameRoomBaseInfo{
+    required int64 lGameRoomId = 1;                     //房间ID
+    required string strRoomName = 2;                    //房间名称
+    required UserBaseInfoNet stCreateUserBaseInfo=3;    //创建房间的用户，也即房主信息
+    required int32 bPrivateRoom = 4;                    //0 银币房间 1金币房间
+    required int64 lSmallBlinds = 5;                    //小盲注
+    required int64 lBigBlinds = 6;                      //大盲注
+    required int64 lBuyIn = 7;                          //再次购买筹码的数量
+    required int32 bBuyIn = 8;                          //0 不能再buyin 1可以再buyin
+    required int64 lCreateTime = 9;                      //牌局创建时间
+    required int64 lDuration = 10;                      //牌局持续时间
+    optional int64 lChatRoomID = 11;                    //牌局对应的相关房间
+    optional int32 bStarted = 12;                       //牌局是否开始
+    optional int32 iGameRoomUserNums = 13;              //牌局人数
+    optional string sFromMsg = 14;                      //来源信息显示
+    optional CREATE_ROOM_TYPE eCreateRoomType = 15;     //是由那种类型的聊天室创建的牌局
+    optional GAME_ROOM_SENIOR_TYPE eGameRoomSeniorType = 16;        //是否是高级房
+    optional int32 iMaxBuyinRatio = 17;                             //最高买入倍数，因为pb没有小数，所以按照实际数值的10倍传入0.5串5 1传10
+    optional int32 iMinBuyinRatio = 18;                             //最低买入倍数，因为pb没有小数，所以按照实际数值的10倍传入0.5串5 1传10
+    optional int32 bBuyinControl = 19;                              //房主是否需要买入控制
+    optional int32 bGamePause = 20;                                 //房主暂停功能
+    optional int64 lGamePauseTime = 21;                             //房主暂停功能开始时间
+    optional int32 iGameRoomUserMaxNums = 22;                       //牌局人数上限 2人局/6人局/9人局
+    optional int32 iAnte = 23;                                      //前注
+    optional int32 bInsurance = 24;                                 //保险
+    optional int32 bInGame = 25;                                    //牌局和用户是否相关
+    optional GAME_ROOM_TYPE eGameRoomType = 26;                     //房间的基本类型
+    optional int64 lStartTime = 27;                                 //牌局开始时间
+    optional int32 bIPLimit = 28;                                   //IP限制
+    optional int32 bGPSLimit = 29;                                  //GPS限制
+    optional int64 lLeagueID = 30;                                  //所属联盟ID
+    optional string sLeagueName = 31;                               //所属联盟名称
+    optional string sFromClubName = 32;                             //显示的来源俱乐部名称
+    optional string sFromClubUrl = 33;                              //显示的来源俱乐部头像
+    optional int32 iThinkingInterval=34;                            //思考的时间间隔
+    optional int32 bStraddle=35;                                    //是否为straddle牌局
+    optional string sFromClubCreatorName = 36;                      //显示的来源俱乐部的创建者
+    optional int32 iTableIndex = 37;                                //牌桌的Index
+    optional int64 lFromClubCreatorNameUuid = 38;                   //显示的来源俱乐部的创建者uuid
+    optional int32 iMinRemainRatio = 39;                            //最小保留记分牌倍数
+    optional int32 iUnloadRatio = 40;                               //最小带出记分牌倍数
+    optional int32 bUnloadable = 41;                                //是否可以带出
+    optional int32 bTwiceAnte = 42;                                 //两倍ante
+    optional int32 bStraightBig = 43;                               //是否顺子大
+    optional int32 iAutoStartNum = 44;                              //自动开始字段，0不自动开始，其他为自动开始人数
+    optional int32 bNoLimitBet = 45;                                //是否是无限注，默认0是非无限注
+    optional int32 bPaidStart = 46;                                 //是否付费开局，默认0是不付费，1付费
+    optional int32 bCredit=47;                                      //默认为0,非授信牌局 1授信牌局
+};
+
+
+//SNG游戏室基本信息
+message SNGGameRoomBaseInfo{
+    required int64 lGameRoomId = 1;                    							//房间ID
+    required string strRoomName = 2;                    						//房间名称
+    required UserBaseInfoNet stCreateUserBaseInfo=3;    						//创建房间的用户，也即房主信息
+    optional int32 bPrivateRoom = 4;                   							//是否为私密房间
+    optional int64 lSmallBlinds = 5;                   					 		//小盲注(盲注等级对应的小盲)
+    optional int64 lBigBlinds = 6;                      						//大盲注(盲注等级对应的大盲)
+    optional int32 iCurrentLevel = 7;                                           //盲注等级
+    optional int32 iMaxiLevel = 8;                      						//最大盲注等级
+    optional int32 bLevelChanged = 9;                                           //盲注是否发生变化
+    repeated int64 vWinLadder = 10;												//奖金池
+    optional int64 lOriginalStacks = 11;                                        //初始筹码
+    optional int32 iBlindInterval = 12;                                         //涨盲时间间隔
+    optional CREATE_ROOM_TYPE eCreateRoomType = 13;     						//是由那种类型的聊天室创建的牌局
+    optional int64 lFromRoomID = 14;                                            //牌局对应的相关房间
+    optional int32 iGameRoomUserMaxNums = 15;                                   //牌局人数上限 2人局/6人局/9人局
+    optional string sFromMsg = 16;                      						//来源信息显示
+    optional int32 bStarted = 17;                       						//牌局是否开始
+    optional int64 lCreateTime = 18;                                            //牌局创建时间
+    optional int64 lStartTime = 19;                      						//牌局开始时间
+    optional SNG_ROOM_TYPE eSNGRoomtype=20;                                     //SNG牌局类型
+    optional int32 iGameRoomUserNums = 21;                                      //牌局人数
+    optional int32 bInGame = 22;                                                //是否参加sng牌局
+    optional int32 bSignupInviting = 23;                                        //是否已经发出报名申请
+    optional int32 bBuyinControl = 24;                                          //房主是否需要买入控制
+    optional int32 iAnte = 25;                                                  //前注
+    optional int64 lPrepareTime = 26;                                           //准备时间
+    optional int32 lCancelWaitInterval = 27;                                    //开始前的准备时间，按秒算
+    optional int32 bIPLimit = 28;                                               //IP限制
+    optional int32 bGPSLimit = 29;                                              //GPS限制
+    optional int64 lLeagueID = 30;                                              //所属联盟ID
+    optional string sLeagueName = 31;                                           //所属联盟名称
+    optional int32 iThinkingInterval=32;                                        //思考的时间间隔
+    optional int32 bBuyin = 33;                                                 //用户是否已经买入
+    optional int32 bPaidStart = 34;                                             //是否付费开局，默认0是不付费，1付费
+};
+
+//分池的基本信息
+message PotInfo{
+    required int64 lPotStacks = 1;
+    repeated int64 vUuids = 2;
+}
+
+//用户的保险设置
+message GameRoomInfo{
+    required GAME_ROOM_TYPE eGameRoomType = 1;                                  //房间的基本类型
+    optional GameRoomBaseInfo stGameRoomBaseInfo = 2;  				 			//普通房间的基本信息
+    optional SNGGameRoomBaseInfo stSNGGameRoomBaseInfo = 3;                     //SNG房间的基本信息
+    required GAME_ROOM_GAME_STATE eGameState = 4;       						//游戏状态
+    repeated int32 vCurrentCards = 5;                   						//目前牌桌上的牌
+    repeated int64 vCurrentPots = 6;                    						//目前牌桌上的注池的情况
+    repeated UserGameInfoNet vUserGameInfos = 7;        						//牌局中的所人员信息
+    optional GameResultInfo stGameResultInfo = 8;       						//牌局的结果
+    optional int32 bStateChange = 9;                    						//判断这个push是否改变了房间的游戏状态
+    optional int32 bAllAllin = 10;                      						//判断这个牌局里的所有玩家是不是已经都allin了，如果都allin了，则需要不需要显示用户的操作
+    optional int64 lGameHandID = 11;                     						//每局游戏的ID
+    optional int64 lEffectiveRaise = 12;                                        //有效加注到
+    optional INSURANCE_STATUS eInsuranceStatus = 13;                            //保险的状态
+    optional InsuranceInfo vInsuranceInfos = 14;                                //目前保险的相关状态
+    repeated PotInfo vPotInfos = 15;                                            //所有分池的情况
+    repeated int64 vKickUserIDs = 16;                                           //被提交的用户列表
+    optional int32 iDealTableIndex = 17;                                        //庄家位的牌桌位置，开局前赋值-1，不显示庄家位
+    repeated int64 vBeginStacks = 18;                    			     //一手牌开始时，玩家的筹码情况，用于计算玩家可以带出多少计分牌
+};
+
+//创建游戏室
+message CSCreateGameRoom{
+    required int64 uuid=1;                                                  //聊天室的创建者
+    required string sRoomName=2;                                            //聊天室的名称
+    required int64 lSmallBlinds = 3;                                        //设置小盲注
+    required int64 lBigBlinds = 4;                                          //设置大盲注
+    required int64 lBuyIn = 5;                                              //每次买入的筹码数
+    required int32 bBuyIn = 6;                                              //是否可以再buyin
+    required int64 lDuration = 7;                                           //牌局持续时间
+    required int64 lFromRoomID = 8;                                         //是由那个聊天室创建的牌局
+    required int32 bPrivateRoom = 9;                                        //是否是金币局还是银币局
+    repeated UserBaseInfoNet vUserBaseInfos=10;                             //牌局最初邀请的人员
+    optional GAME_ROOM_TYPE eGameRoomType = 11;                             //房间的类型，看是金币局还是银币局
+    optional CREATE_ROOM_TYPE eCreateRoomType = 12;                         //是由那种类型的聊天室创建的牌局
+    optional GAME_ROOM_SENIOR_TYPE eGameRoomSeniorType = 13;                //是否是高级房
+    optional int32 iMaxBuyinRatio = 14;                                     //最高买入倍数，因为pb没有小数，所以按照实际数值的10倍传入0.5串5 1传10
+    optional int32 iMinBuyinRatio = 15;                                     //最低买入倍数，因为pb没有小数，所以按照实际数值的10倍传入0.5串5 1传10
+    optional int32 bBuyinControl = 16;                                      //房主是否需要买入控制
+    optional int32 iGameRoomUserMaxNums = 17;                               //牌局人数上限 2人局/6人局/9人局
+    optional int32 iAnte = 18;                                              //前注
+    optional int32 bInsurance = 19;                                         //保险
+    optional int32 bIPLimit = 20;                                           //IP限制
+    optional int32 bGPSLimit = 21;                                          //GPS限制
+    optional int64 lLeagueID = 22;                                          //所属联盟ID
+    optional int32 bStraddle = 23;                                          //straddle设置
+    optional int32 iMinRemainRatio = 24;                                    //最小保留记分牌倍数
+    optional int32 iUnloadRatio = 25;                                       //最小带出记分牌倍数
+    optional int32 bUnloadable = 26;                                        //是否可以带出
+    optional int32 bTwiceAnte = 27;                                         //两倍ante
+    optional int32 bStraightBig = 28;                                       //是否顺子大
+    optional int32 iAutoStartNum = 29;                                      //自动开始字段，0不自动开始，其他为自动开始人数
+    optional int32 bNoLimitBet = 30;                                        //是否是无限注，默认0是非无限注
+    optional int32 bPaidStart = 31;                                         //是否付费开局，默认0是不付费，1付费
+};
+
+message SCCreateGameRoomRsp{
+    required ERROR_CODE_TYPE eErrCode = 1;                        //命令是否成功 0 成功 1 不成功
+    optional int64 lGameRoomId=2;                                 //牌局id
+    optional GameRoomBaseInfo stGameRoomBaseInfo=3;               //牌局的详细信息
+    optional UserBaseInfoNet stUserBaseInfoNet = 4;               //返回最新数据信息
+};
+
+//进入一个未加密的牌局
+message CSEnterGameRoom{
+    required int64 uuid=1;                                          //用户的uuid
+    required int64 lGameRoomID=2;                                   //牌局的id
+    optional int64 lClubID=3;                                       //俱乐部id
+    optional string sClubName=4;                                    //俱乐部名称
+};
+
+message SCEnterGameRoomRsp{
+    required ERROR_CODE_TYPE eErrCode = 1;                          //命令是否成功 0 成功 1 不成功
+    optional GameRoomInfo stGameRoomInfo=2;                         //牌局信息
+    optional int64 lGameRoomID=3;                                   //牌局的id
+    optional int64 lClubID=4;                                       //俱乐部id
+    optional string sClubName=5;                                    //俱乐部名称
+    optional string sCryptCode=6;                                   //如果是快速局的话，则为快速码
+};
+
+//创建SNG游戏室
+message CSCreateSNGGameRoom{
+    required int64 uuid=1;                                                      //SNG牌局的创建者
+    required string strRoomName = 2;                    						//房间名称
+    optional int32 bPrivateRoom = 3;                   							//是否为私密房间
+    optional SNG_ROOM_TYPE eSNGRoomType = 4;                                    //SNG比赛类型
+    optional CREATE_ROOM_TYPE eCreateRoomType = 5;                              //是由那种类型的聊天室创建的牌局
+    optional int64 lFromRoomID = 6;                                             //是由那种类型的聊天室创建的牌局
+    optional int32 iGameRoomUserMaxNums = 7;                                    //牌局人数上限 2人局/6人局/9人局
+    optional int32 bBuyinControl = 8;                                           //房主是否需要买入控制
+    optional int32 bIPLimit = 9;                                                //IP限制
+    optional int32 bGPSLimit = 10;                                              //GPS限制
+    optional int64 lLeagueID = 11;                                              //所属联盟ID
+    optional int32 bPaidStart = 12;                                             //是否付费开局，默认0是不付费，1付费
+};
+
+message SCCreateSNGGameRoomRsp{
+    required ERROR_CODE_TYPE eErrCode = 1;                                      //命令是否成功 0 成功 1 不成功
+    optional int64 lGameRoomId=2;                                               //牌局id
+    optional SNGGameRoomBaseInfo stSNGGameRoomBaseInfo=3;                       //牌局的详细信息
+    optional UserBaseInfoNet stUserBaseInfoNet = 4;                             //返回最新数据信息
+};
+
+//报名参加SNG
+message CSSignUpSNGGameRoom{
+    required int64 uuid=1;                          		  					 	//用户的uuid
+    required int64 lGameRoomID=2;                                                   //牌局的id
+    optional int64 lClubID=3;                                                       //俱乐部id
+    optional string sClubName=4;                                                    //俱乐部名称
+};
+
+message SCSignUpSNGGameRoomRsp{
+    required ERROR_CODE_TYPE eErrCode = 1;                                          //命令是否成功 0 成功 1 不成功
+    optional GameRoomInfo stGameRoomInfo=2;             							//牌局信息
+    optional UserBaseInfoNet stUserBaseInfoNet = 3;                                 //用户的信息
+    optional int64 lGameRoomID=4;                                                   //牌局的id
+    optional int64 lClubID=5;                                                       //俱乐部id
+    optional string sClubName=6;                                                    //俱乐部名称
+    optional string sCryptCode=7;                                                   //如果是快速局的话，则为快速码
+};
+
+
+//旁观SNG
+message CSWatchSNGGameRoom{
+    required int64 uuid=1;                          		  					 	//用户的uuid
+    required int64 lGameRoomID=2;                                                   //牌局的id
+    optional int64 lClubID=3;                                                       //俱乐部id
+    optional string sClubName=4;                                                    //俱乐部名称
+};
+
+message SCWatchSNGGameRoomRsp {
+    required ERROR_CODE_TYPE eErrCode = 1;                                          //命令是否成功 0 成功 1 不成功
+    optional GameRoomInfo stGameRoomInfo=2;             							//牌局信息
+    optional int64 lGameRoomID=3;                                                   //牌局的id
+    optional int64 lClubID=4;                                                       //俱乐部id
+	optional string sClubName=5;                                                    //俱乐部名称
+    optional string sCryptCode=6;                                                   //如果是快速局的话，则为快速码
+};
+
+//离开
+message CSLeaveSNGGameRoom{
+    required int64 uuid=1;
+    required int64 lGameRoomID=2;
+};
+
+message SCLeaveSNGGameRoomRsp{
+    required ERROR_CODE_TYPE eErrCode = 1;                        //命令是否成功 0 成功 1 不成功
+    optional int64 lGameRoomID = 2;
+};
+
+//分池输赢信息
+message GamePotResultInfo{
+    repeated UserBaseInfoNet stUserWiner = 1;                       //本分池获胜的人，加上lUserPots数量之后的最终的值
+    repeated int64 lUserPots = 2;                                   //每个人赢的数量
+};
+
+//游戏结果结构
+message GameResultInfo{
+    repeated GamePotResultInfo  stGamePotResultInfo = 1;                       //所有的分池胜利的相关信息
+    repeated int64 vlOriginalUserStacks = 2;                                   //玩家初始的凑码数
+};
+
+//发送红包协议
+message CSGiveMoney{
+    required int64 uuid=1;                                  //发红包的人
+    required int64 lRoomID=2;                               //发红包的房间
+    required int64 lPopularity=3;                           //发红包的数量
+};
+
+message SCGiveMoneyRsp{
+    required ERROR_CODE_TYPE eErrCode = 1;
+    optional int64 lPopularity=2;                           //发红包的人剩余的筹码数量
+};
+
+message GiveMoneyPushMsg{
+    required int64 lMsgID=1;                                    //消息ID
+    required int64 lFromUuid=2;                                 //使用道具的人
+    required int64 lToUuid=3;                                   //被使用的人
+    required int64 lRoomID=4;                                   //牌局房间ID
+    required int32 lPopularity=5;                               //收到的红包的筹码数量
+    optional string sExtra=6;                                   //附加信息
+};
+
+//下发牌局房间相关消息
+message SCGiveMoneyPushMsg{
+    repeated GiveMoneyPushMsg vMsgs=1;                             //push涉及的房间
+};
+
+//下发game相关消息的回包，用于判断客户端是否已经收到消息
+message CSGiveMoneyPushMsgRsp{
+    required int64 uuid=1;
+    repeated int64 vMsgIds=2;
+};
+
+//////////////////////////////////////买入控制相关///////////////////////////////////////
+//买入申请处理命令
+//牌局系统消息结构体
+enum BUYIN_CONTROL_MESSAGE_TYPE{
+    BUYIN_CONTROL_MESSAGE_TYPE_INVITE = 1;              //买入请求
+    BUYIN_CONTROL_MESSAGE_TYPE_ACCEPT = 2;              //同意买入
+    BUYIN_CONTROL_MESSAGE_TYPE_DENY = 3;                //拒绝买入
+    BUYIN_CONTROL_MESSAGE_TYPE_ENABLE = 4;              //房主开启买入控制模式
+    BUYIN_CONTROL_MESSAGE_TYPE_DISABLE = 5;             //房主关闭买入控制模式
+    BUYIN_CONTROL_MESSAGE_TYPE_SNG_START = 6;           //房主开启买入控制模式
+    BUYIN_CONTROL_MESSAGE_TYPE_SNG_CANCEL = 7;          //解散sng
+};
+
+message BuyinControlMsg{
+    required int64 lBuyinActionID=1;                                    //消息ID,也是每条控制命令的ID
+    optional UserBaseInfoNet stFromUser=2;                              //push涉及的用户
+    optional int64 lBuyStacks=3;                                        //买入的金额
+    optional GAME_ROOM_TYPE eGameRoomType=4;                            //房间类型
+    optional GameRoomBaseInfo stGameRoomBaseInfo=5;                     //牌局基本
+    optional SNGGameRoomBaseInfo stSNGGameRoomBaseInfo=6;               //牌局基本
+    optional BUYIN_CONTROL_MESSAGE_TYPE eBuyinControlMessageTypeDeny=7;//买入控制消息类型
+    optional int64 lActionUuid=8;                                       //处理人的昵称
+    optional string sActionNickname=9;                                  //处理人的昵称
+    optional int64 lMsgID=10;                                            //处理的相关的msgid
+    optional int64 lClubID=11;                                           //买入俱乐部ID
+    optional string sClubName=12;                                       //买入俱乐部名称
+    optional int64 lBuyinTime = 13;                                     //发起买入请求的时间
+    optional OfcGameRoomBaseInfo stOfcGameRoomBaseInfo = 14;            // 大菠萝房间基本属性
+    optional CrbGameRoomBaseInfo stCrbGameRoomBaseInfo = 15;            //加勒比房间基本属性
+};
+
+//下发牌局房间相关消息
+message SCBuyinControlMsg{
+    required BuyinControlMsg stBuyinControlMsg=1;                             //push涉及的房间
+};
+
+//下发game相关消息的回包，用于判断客户端是否已经收到消息
+message CSBuyinControlMsgRsp{
+    required int64 uuid=1;
+    optional int64 lMsgId=2;
+};
+
+enum BUYIN_CONTROL_TYPE{
+    BUYIN_CONTROL_TYPE_ACCEPT = 1;            //同意成为会员消息
+    BUYIN_CONTROL_TYPE_DENY  = 2;             //拒绝成为会员消息
+};
+
+//房主确认买入是否被允许的协议
+message CSBuyinAction{
+    required int64 uuid=1;                                      //进行买入控制的用户，即房主
+    required int64 lMsgID=2;                                    //买入控制相关的ID
+    required int64 lGameRoomID=3;                               //进行买入控制的房间
+    required int64 lActionUuid=4;                               //买入请求的用户
+    required BUYIN_CONTROL_TYPE eBuyinControlMessageType=5;     //买入控制处理类型
+};
+
+message SCBuyinActionRsp{
+    required ERROR_CODE_TYPE eErrCode=1;
+    optional int64 lActionUuid=2;                               //买入请求的用户
+    optional int64 lGameRoomID=3;                               //上来的房间id
+    optional int64 lMsgID = 4;                                  //本条msg的唯一标识
+    optional BUYIN_CONTROL_TYPE eBuyinControlMessageType=5;     //买入控制处理类型
+};
+
+//设置是否需要买入控制的协议
+message CSSetBuyinControlState{
+    required int64 uuid=1;                                          //进行买入控制的用户，即房主
+    required int64 lGameRoomID=2;                                   //买入控制相关的ID
+    optional int32 bBuyinControl=3;                                 //房主是否需要买入控制
+};
+
+message SCSetBuyinControlStateRsp{
+    required ERROR_CODE_TYPE eErrCode=1;
+    optional GameRoomBaseInfo stGameRoomBaseInfo=2;                 //牌局的详细信息
+    optional int64 lGameRoomID=3;                                   //牌局的id
+};
+
+
+//设置是否需要买入控制的协议
+message CSPauseGame{
+    required int64 uuid=1;                                          //进行买入控制的用户，即房主
+    required int64 lGameRoomID=2;                                   //买入控制相关的ID
+    required int32 bPauseGame=3;
+};
+
+message SCPauseGameRsp{
+    required ERROR_CODE_TYPE eErrCode=1;
+    optional GameRoomBaseInfo stGameRoomBaseInfo=2;             //牌局的详细信息
+    optional int64 lGameRoomID=3;                                   //牌局的id
+};
+
+//买入申请类型
+enum BUYIN_CONTROL_STATUS{
+    BUYIN_CONTROL_STATUS_BUYING = 1;                                  //申请买入状态
+    BUYIN_CONTROL_STATUS_BUYIN_OK = 2;                                //同意买入
+    BUYIN_CONTROL_STATUS_BUYIN_DENY = 3;                              //拒绝买入
+};
+
+//用户买入申请结构体
+message BuyinControl{
+    required int64 lGameRoomID=1;                                //牌局ID
+    optional string sGameRoomName=2;                             //牌局名称
+    optional GAME_ROOM_TYPE eGameRoomType=3;                     //牌局类型
+    required int64 lApplicantUuid=4;                             //申请人uuid
+    optional string sApplicantNickname=5;                        //申请人昵称
+    optional string sApplicantShowid=6;                          //申请人showid
+    optional int32 iApplicantGender=7;                           //申请人的性别
+    optional int64 lApplicantClubID=8;                           //申请的俱乐部id
+    optional string sApplicantClubName=9;                        //申请的俱乐部名称
+    required int64 lManagerUuid=10;                              //管理者的uuid
+    optional string sManagerNickname=11;                         //管理者昵称
+    optional BUYIN_CONTROL_STATUS eBuyinControlStatus=12;        //处理状态
+    optional int64 lBuyinStacks=13;                              //买入筹码的数量
+    optional int64 lActionTime=14;                               //动作时间，申请就是申请时间，同意买入或者拒绝买入就是俱乐部管理员处理这条买入消息的事件
+    optional string sApplyRemark=15;                             //申请的备注
+    optional int64 lCreateTime = 16;                             //本条buyin的创建时间，和gameroomid一起可以做主键
+    optional string sApplicantIcon=17;                           //申请人头像
+    optional int64 lHandsCount = 18;                             //历史总手数
+    optional int64 lDealtHands = 19;                             //历史入池手数
+};
+
+//获取所有买入控制申请的协议
+message CSGetAllBuyinControls{
+    required int64 uuid=1;                                          //获取的用户ID
+    required int64 lGameRoomID=2;                                   //房间ID
+};
+
+message SCGetAllBuyinControlsRsp{
+    required ERROR_CODE_TYPE eErrCode=1;
+    repeated BuyinControl vBuyinControls=2;                         //所有的buyin信息
+};
+
+//通过gameroomid获取历史买入控制申请的协议
+message CSGetHistoryBuyinControls{
+    required int64 uuid=1;                                          //获取的用户ID
+    required int64 lGameRoomID=2;                                   //房间ID
+    optional int64 lLeagueID=3;                                     //联盟相关id
+};
+
+message SCGetHistoryBuyinControlsRsp{
+    required ERROR_CODE_TYPE eErrCode=1;
+    repeated BuyinControl vBuyinControls=2;                         //所有的buyin信息
+};
+
+//////////////////////////////////////////////////////////////////////////////
+//游戏道具系统
+//////////////////////////////////////////////////////////////////////////////
+message CSUseItem{
+    required int64 uuid=1;
+    required int32 lItemID=2;                       //道具的id
+    required int64 touuid=3;                        //对谁使用道具
+    required int64 lRoomID=4;                       //那个牌局房间
+    optional int64 lMsgID=5;                        //客户端带上来的id，用于客户端分辨信息
+    optional string sExtra=6;                       //附加信息
+};
+
+message SCUseItemRsp{
+    required ERROR_CODE_TYPE eErrCode = 1;
+    optional int32 lItemID=2;                       //道具的id
+    optional int64 touuid=3;                        //对谁使用道具
+    optional int64 lRoomID=4;                       //那个牌局房间
+    optional int64 lPopularity=5;                   //领取首日登陆后的银币数量
+    optional int64 lCoin=6;                         //领取首日登陆后的金币数量
+    optional int64 lMsgID=7;                        //客户端带上来的id，用于客户端分辨信息
+    optional string sExtra=8;                       //附加信息
+};
+
+message UseItemPushMsg{
+    required int64 lMsgID=1;                                    //消息ID
+    required int64 lFromUuid=2;                                 //使用道具的人
+    required int64 lToUuid=3;                                   //被使用的人
+    required int64 lRoomID=4;                                   //牌局房间ID
+    required int32 lItemID=5;                                   //道具的id
+    optional string sExtra=6;                                   //附加信息
+};
+
+//下发牌局房间相关消息
+message SCUseItemPushMsg{
+    repeated UseItemPushMsg vMsgs=1;                             //push涉及的房间
+};
+
+//下发game相关消息的回包，用于判断客户端是否已经收到消息
+message CSUseItemPushMsgRsp{
+    required int64 uuid=1;
+    repeated int64 vMsgIds=2;
+};
+
+
+//////////////////////////////////////////////////////////////////////////////
+//游戏相关的命令
+//////////////////////////////////////////////////////////////////////////////
+//[游戏流程的基本状态]
+enum GAME_ROOM_GAME_STATE
+{
+    ROOM_GAME_STATE_GameWait = 1;               //游戏等待状态
+    ROOM_GAME_STATE_GameStart = 2;              //游戏开始状态，给出deal 牌局的座次状态
+    ROOM_GAME_STATE_PreFlop = 3;                //给出每个人的两张牌，然后等待大盲注后面的人的出牌（后台只会下发每个人的两张牌，没有单独的机构提，牌按照桌面上的牌显示就可以
+    ROOM_GAME_STATE_Flop = 4;                   //游戏处于翻牌状态
+    ROOM_GAME_STATE_Turn = 5;                   //游戏处于转牌状态
+    ROOM_GAME_STATE_River = 6;                  //游戏处于河牌状态
+    ROOM_GAME_STATE_Result = 7;                 //牌局处于结果状态
+    ROOM_GAME_STATE_SHOWCARD = 8;               //牌局处于战士牌型阶段
+    ROOM_GAME_STATE_Over =9;                    //牌局结束
+    ROOM_GAME_STATE_GamePrepare = 10;           //游戏开始状态，给出deal 牌局的座次状态
+    ROOM_GAME_STATE_Ante =11;                   //前注状态
+    ROOM_GAME_STATE_Flop_One = 12;              //保险状态，一张一张发牌,发第一张
+    ROOM_GAME_STATE_Flop_Two = 13;              //保险状态，一张一张发牌,发第二张
+    ROOM_GAME_STATE_Flop_Three = 14;            //保险状态，一张一张发牌,发第三张
+};
+
+//用户个人状态变化命令
+message SCGameRoomStateChange{
+    required GameRoomInfo stGameRoomInfo=1;             //房间的信息
+    repeated int32 vGivenCards = 3;                     //如果是发牌桌的牌的话，则取这个值
+    repeated int32 vGivenHands = 4;                     //如果是发手牌，则取这个值
+    optional int64 uuid = 5;
+};
+
+//游戏动作
+message CSGameAction{
+    required int64 uuid=1;
+    required int64 lRoomID=2;
+    required GAME_ACT_TYPE eGameActType=3;
+    required int64 lStacks = 4;                         //发的筹码数
+    optional int64 lBettingID = 5;
+};
+
+message SCGameActionRsp{
+    required ERROR_CODE_TYPE eErrCode = 1;
+    optional int64 lRoomID=2;
+    optional GAME_ACT_TYPE eGameActType=3;
+    optional int64 lStacks = 4;                         //发的筹码数
+    optional int64 lRemainStacks = 5;                   //目前还省得筹码数
+    optional int64 lBettingID = 6;
+};
+
+//站起命令
+message CSStandUp{
+    required int64 uuid=1;
+    required int64 lRoomID=2;
+}
+
+message SCStandUpRsp{
+    required ERROR_CODE_TYPE eErrCode = 1;
+    optional int64 lGameRoomID=2;                                   //牌局的id
+};
+
+//坐下命令
+message  CSSitDown{
+    required int64 uuid=1;
+    required int64 lRoomID=2;
+    required int32 iPos=3;
+};
+
+message SCSitDownRsp{
+    required ERROR_CODE_TYPE eErrCode = 1;
+    optional GameRoomInfo stGameRoomInfo=2;             //房间的信息
+    optional int64 lGameRoomID=3;                                   //牌局的id
+};
+
+//Buyin
+message CSBuyBuyInV2{
+    required int64 uuid=1;
+    required int64 lRoomID=2;
+    optional int64 lStacks=3;
+    optional int64 lClubID=4;                               //买入的人所在的俱乐部
+};
+
+message SCBuyBuyInV2Rsp{
+    required ERROR_CODE_TYPE eErrCode = 1;
+    optional GameRoomInfo stGameRoomInfo=2;                         //房间的信息
+    optional UserBaseInfoNet stUserBaseInfoNet = 3;                 //返回最新数据信息
+    optional int32 bWaitingBuyinConfirmation = 4;
+    optional int64 lBuyinTime = 5;                                  //发起buyin的时间
+    optional int64 lGameRoomID=6;                                   //牌局的id
+    optional int64 lCreditCoin=7;                                   //玩家联盟币余额
+    optional int64 lClubID=8;                                       //买入俱乐部ID
+};
+
+//在牌局踢人
+message CSKickUserGameRoom {
+    required int64 uuid=1;
+    required int64 lRoomID=2;
+    required int64 lKickOffUuid=3;
+};
+
+message SCKickUserGameRoomRsp {
+    required ERROR_CODE_TYPE eErrCode = 1;                        //命令是否成功 0 成功 1 不成功
+    optional int64 lRoomID = 2;
+    optional int64 lKickOffUuid=3;
+};
+
+//离开牌局
+message CSLeaveGameRoom{
+    required int64 uuid=1;
+    required int64 lRoomID=2;
+};
+
+message SCLeaveGameRoomRsp{
+    required ERROR_CODE_TYPE eErrCode = 1;                        //命令是否成功 0 成功 1 不成功
+    optional int64 lRoomID = 2;
+};
+
+
+/////////////////////////////////////////////////////////////////////////////////////////////////////
+//三期相关命令
+/////////////////////////////////////////////////////////////////////////////////////////////////////
+//亮牌逻辑
+message CSShowCard{
+    required int64 uuid=1;
+    required int64 lGameRoomID=2;
+    optional int64 lGameID = 3;
+    optional int32 bShowCardOne = 4;
+    optional int32 bShowCardTwo = 5;
+    optional int32 bShowCardThree = 6;
+    optional int32 bShowCardFour = 7;
+};
+
+message SCShowCardRsp{
+    required ERROR_CODE_TYPE eErrCode = 1;                                  //0成功，1失败
+    optional GameRoomInfo stGameRoomInfo=2;                                 //牌局信息
+    optional int64 lGameRoomID=3;                                           //牌局的id
+};
+
+
+//快速开局房间相关信息，基本上就是在聊天室的基础上加上牌局信息
+//同时加上一个标志位，用来判断牌局是否已经开始
+message QuickGameRoomInfo{
+    required ChatRoomInfo stChatRoomInfo = 1;                                   //房间的基本信息
+    optional string sCryptCode = 2;                                             //加密码
+    optional QUICK_GAME_ROOM_STATUS eQuickGameRoomStatus = 3;                   //检查牌局是否已经开始，如果开始可以通过GetGameRoomInfoByRoomID来获取具体的牌局信息，如果没有开始，则表示这个信息是创建牌局的信息
+    optional GAME_ROOM_TYPE eGameRoomType = 4;                                  //游戏类型
+    optional GameRoomBaseInfo stGameRoomBaseInfo=5;                             //牌局信息
+    optional SNGGameRoomBaseInfo stSNGGameRoomBaseInfo=6;                       //牌局信息
+};
+
+//生成快速局房间
+message CSCreateQuickGameRoom{
+    required int64 uuid=1;
+    required string sRoomName=2;                                //房间名称
+    required int64 lSmallBlinds = 3;                            //设置小盲注
+    required int64 lBigBlinds = 4;                              //设置大盲注
+    required int64 lBuyIn = 5;                                  //每次买入的筹码数
+    required int32 bBuyIn = 6;                                  //是否可以再buyin
+    required int64 lDuration = 7;                               //牌局持续时间
+    optional GAME_ROOM_SENIOR_TYPE eGameRoomSeniorType = 8;     //是否是高级房
+    optional int32 iMaxBuyinRatio = 9;                          //最高买入倍数，因为pb没有小数，所以按照实际数值的10倍传入0.5串5 1传10
+    optional int32 iMinBuyinRatio = 10;                         //最低买入倍数，因为pb没有小数，所以按照实际数值的10倍传入0.5串5 1传10
+    optional int32 bBuyinControl = 11;                          //房主是否需要买入控制
+    optional int32 iGameRoomUserMaxNums = 12;                   //牌局人数上限 2人局/6人局/9人局
+    optional int32 iAnte = 13;                                  //前注
+    optional int32 bInsurance = 14;                             //是否开启保险功能
+    optional GAME_ROOM_TYPE eGameRoomType = 15;                 //创建的快速房间类型
+    optional int32 bIPLimit = 16;                               //IP限制
+    optional int32 bGPSLimit = 17;                              //GPS限制
+    optional int32 bStraddle = 18;                              //straddle设置
+    optional int32 iMinRemainRatio = 19;                        //最小保留记分牌倍数
+    optional int32 iUnloadRatio = 20;                           //最小带出记分牌倍数
+    optional int32 bUnloadable = 21;                            //是否可以带出
+    optional int32 bTwiceAnte = 22;                             //两倍ante
+    optional int32 bStraightBig = 23;                           //是否顺子大
+    optional int32 iAutoStartNum = 24;                          //自动开始字段，0不自动开始，其他为自动开始人数
+    optional int32 bNoLimitBet = 25;                            //是否是无限注，默认0是非无限注
+    optional int32 bPaidStart = 26;                             //是否付费开局，默认0是不付费，1付费
+};
+
+message SCCreateQuickGameRoomRsp{
+    required ERROR_CODE_TYPE eErrCode = 1;
+    optional QuickGameRoomInfo stQuickGameRoomInfo = 2;
+};
+
+//生成快速SNG局房间
+message CSCreateQuickSNGGameRoom{
+    required int64 uuid=1;                                                      //SNG牌局的创建者
+    required string strRoomName = 2;                    						//房间名称
+    optional int32 bPrivateRoom = 3;                   							//是否为私密房间
+    optional SNG_ROOM_TYPE eSNGRoomType = 4;                                    //SNG比赛类型
+    optional CREATE_ROOM_TYPE eCreateRoomType = 5;                              //是由那种类型的聊天室创建的牌局
+    optional int64 lFromRoomID = 6;                                             //是由那种类型的聊天室创建的牌局
+    optional int32 iGameRoomUserMaxNums = 7;                                    //牌局人数上限 2人局/6人局/9人局
+    optional int32 bBuyinControl = 8;                                           //房主是否需要买入控制
+    optional int32 bIPLimit = 9;                                                //IP限制
+    optional int32 bGPSLimit = 10;                                              //GPS限制
+    optional int32 bPaidStart = 11;                                             //是否付费开局，默认0是不付费，1付费
+};
+
+message SCCreateQuickSNGGameRoomRsp{
+    required ERROR_CODE_TYPE eErrCode = 1;
+    optional QuickGameRoomInfo stQuickGameRoomInfo = 2;
+};
+
+
+//加入快速局房间
+message CSEnterQuickGameRoom{
+    required int64 uuid=1;
+    required string sCryptCode=2;                           //加密码
+};
+
+message SCEnterQuickGameRoomRsp{
+    required ERROR_CODE_TYPE eErrCode = 1;
+    optional QuickGameRoomInfo stQuickGameRoomInfo = 2;     //快速牌局相关
+    optional OfcQuickGameRoomInfo stOfcQuickGameRoomInfo = 3;   // 进入的快速房间信息
+};
+
+//开始牌局
+message CSStartQuickRoomGame{
+    required int64 uuid=1;
+    required int64 lRoomID=2;
+};
+
+message SCStartQuickRoomGameRsp{
+    required ERROR_CODE_TYPE eErrCode = 1;
+    optional GameRoomBaseInfo stGameRoomBaseInfo = 2;
+    optional int64 lRoomID=3;
+};
+
+//获取快速牌局房间
+message CSGetQuickGameRoom{
+    required int64 uuid=1;
+};
+
+message SCGetQuickGameRoomRsp{
+    required ERROR_CODE_TYPE eErrCode = 1;
+    repeated QuickGameRoomInfo vQuickGameRoomInfos = 2;
+};
+
+//退出快速牌局房间
+message CSQuitQuickGameRoom{
+    required int64 uuid=1;
+    required int64 lRoomID=2;
+};
+
+message SCQuitQuickGameRoomRsp{
+    required ERROR_CODE_TYPE eErrCode = 1;
+    optional int64 lRoomID = 2;
+};
+
+//可快速牌局房间相关push
+message QuickGameRoomPushMsg{
+    required int64 lMsgID=1;                                        //消息ID
+    required QUICK_GAME_ROOM_MESSAGE_TYPE eMessageType = 2;         //push类型
+    required string sMsg=3;                                         //系统消息的内容
+    required int64 lCreateTime=4;                                   //创建的时间，从1970年开始的毫秒
+    optional int64 lChatRoomID=5;                                   //push涉及的房间
+    optional int64 lGameRoomID=6;                                   //push涉及的房间
+    optional UserBaseInfoNet stFromUser=7;                          //引发push的用户
+    repeated UserBaseInfoNet vUsers=8;                              //push涉及的用户
+};
+
+message SCSystemQuickGameRoomMsg{
+    repeated QuickGameRoomPushMsg vMsgs=1;
+};
+
+message CSSystemQuickGameRoomMsRspg{
+    required int64 uuid=1;
+    repeated int64 vMsgIds=2;
+};
+
+//开始游戏协议
+message CSStartGame{
+    required int64 uuid=1;                                          //发起游戏的用户的uuid
+    required int64 lRoomID=2;                                       //要放弃游戏的房间ID
+};
+
+//开始游戏协议回包
+message SCStartGameRsp{
+    required ERROR_CODE_TYPE eErrCode=1;
+    optional int64 lRoomID=2;
+    optional int64 lStartTime=3;
+};
+
+//重新设置buyin协议
+message CSResetBuyinRatio{
+    required int64 uuid=1;                                  //要获取账单的用户，发送GAME_ROOM_MESSAGE_TYPEpush，推送最新买入比率
+    required int64 lRoomID=2;                               //要获取账单的用户，发送GAME_ROOM_MESSAGE_TYPEpush，推送最新买入比率
+    optional int32 iMaxBuyinRatio = 3;                           //最高买入倍数，因为pb没有小数，所以按照实际数值的10倍传入0.5串5 1传10
+    optional int32 iMinBuyinRatio = 4;                           //最低买入倍数，因为pb没有小数，所以按照实际数值的10倍传入0.5串5 1传10
+};
+
+//重新设置buyin协议
+message SCResetBuyinRatioRsp{
+    required ERROR_CODE_TYPE eErrCode=1;
+    optional GameRoomBaseInfo stGameRoomBaseInfo=2;
+};
+
+//延时道具
+message CSUseDelayItem{
+    required int64 uuid=1;
+    required int64 lGameRoomID=2;
+    optional int64 lBettingID=3;
+};
+
+message SCUseDelayItemRsp{
+    required ERROR_CODE_TYPE eErrCode = 1;                                  //0成功，1失败
+    optional UserBaseInfoNet stUserBaseInfoNet = 2;                         //使用后返回的结果
+    optional int64 lBettingID=3;
+    optional int64 lGameRoomID=4;                                           //牌局的id
+    optional int32 iDelayTotalTimes = 5;                                    //已经使用的次数
+    optional int64 lActTime = 6;                                            //用户做动作的时间
+    optional int64 iDelayLong = 7;                                          //延时的长度
+    optional int32 iDelayCost = 8;                                          //延时需要的金币
+    optional int32 iDelaySingleTime = 9;                                    //每次延时的时间
+};
+
+//延时道具
+message CSReturnGame{
+    required int64 uuid=1;
+    required int64 lGameRoomID=2;
+};
+
+message SCReturnGameRsp{
+    required ERROR_CODE_TYPE eErrCode = 1;                                  //0成功，1失败
+    optional int64 lGameRoomID=2;
+};
+
+////////////////////////////////////////////////////////////////////////////
+//各种系统消息
+////////////////////////////////////////////////////////////////////////////
+//仅仅负责聊天的push推送，不负责系统消息的push推送
+message PushMsg
+{
+    required int64 lMsgID=1;                                        //消息ID
+    required CHAT_TYPE eTalkType = 2;                               //聊天类型
+    required CHAT_MESSAGE_TYPE eChatMessageType = 3;                //聊天内容的类型
+    optional int32 bChatRoom=4;                                     //是否是聊天室
+    optional UserBaseInfoNet stFromUser=5;                          //from
+    optional UserBaseInfoNet stToUser=6;                            //to 单聊，启用这个字段
+    optional ChatRoomBaseInfo stChatRoomBaseInfo= 7;                //to 群聊，启用这个字段，聊天室群聊
+    optional int64 lGameRoomID= 8;                                  //to 群聊，启用这个字段，牌局群聊
+    optional ClubBaseInfo stCluBasebInfo=9;                                 //to 俱乐部聊
+    optional string sMsg=10;                                         //聊天内容 如果聊天内容是CHAT_MESSAGE_TYPE_TEXT或CHAT_MESSAGE_TYPE_BARRAGE,则启用这个字段
+    optional bytes vVoiceDatas=11;                                  //声音数据 如果聊天内容是CHAT_MESSAGE_TYPE_VOICE，则启用这个字段
+    optional ShareBillInfoNet stShareBillInfo=12;                   //账单数据 如果聊天内容是CHAT_MESSAGE_TYPE_BILL
+    optional PokerProcessInfo stPokerProcessBaseInfo = 13;          //牌谱数据 如果聊天内容是CHAT_MESSAGE_TYPE_POKER_PROCESS
+    optional string strPicUrl = 14;                                 //图片url 如果聊天内容是CHAT_MESSAGE_TYPE_PIC
+    optional int64 lCreateTime=15;                                  //创建的时间，从1970年开始的毫秒
+    optional int64 lDuration=16;                                    //通话时间
+    optional int32 iMute=17;                                        //该对话的静音设置
+    optional int32 iVibrate=18;                                     //该对话的震动设置
+    optional NetPageShareInfoNet stNetPageShareInfoNet=19;          //这个是下发一些推广网页的命令 如果聊天内容是CHAT_MESSAGE_TYPE_WEBPAGE
+    optional SharePokerHistoryInfo stSharePokerHistoryInfo=20;      //牌谱数据 如果聊天内容是CHAT_MESSAGE_TYPE_POKER_PROCESS
+    repeated string vExtras=21;                                     //聊天的附加信息
+    optional ShareMTTBillInfoNet stShareMTTBillInfoNet=22;          //MTT账单数据 如果聊天内容是CHAT_MESSAGE_TYPE_MTT_BILL
+    optional SharePokerHistoryInfo stShareRewardingInfo = 23;       //分享的打赏型牌谱数据，当eChatMessageType为CHAT_MESSAGE_TYPE_SHARE_REWARDING时启用该字段
+    optional BARRAGE_TYPE eBarrageType = 24;                        //弹幕样式类型
+    optional ShareOfcBillInfoNet stShareOfcBillInfoNet = 25;        //OFC 账单数据 如果聊天内容是CHAT_MESSAGE_TYPE_OFC_BILL
+    optional ShareCrbBillInfoNet stShareCrbBillInfoNet = 26;        //CRB 账单数据 如果聊天内容是CHAT_MESSAGE_TYPE_CRB_BILL
+};
+
+//图片结构体
+message PicPackageInfoNet
+{
+    required int32 lCurrentSeq=1;                                     //目前的发的分片序号，如果分片序号是0，则说明是是发起发送图片的请求，后台会下发msgid，后面的包同意需要把这个id带上来，判断是否是同一个上传图片
+    required int32 lMaxSeq=2;                                         //最大分片数
+    optional bytes vVoiceDatas=6;                                     //图片分片数据
+};
+
+//宣传网页结构体
+message NetPageShareInfoNet
+{
+    required int64 lPageID=1;                               //文章ID
+    optional string sPageTitle=2;                           //文章标题
+    optional string sCoverPicUrl=3;                         //文章简介icon的url
+    optional string sPageDesc=4;                            //文章简介
+    optional string sUrl=5;                                 //文章的url
+};
+
+// 弹幕样式类型，当前三种分别表示自左到右、花费由低到高的三种样式类型
+enum BARRAGE_TYPE {
+    BARRAGE_TYPE_LOW = 1;
+    BARRAGE_TYPE_MID = 2;
+    BARRAGE_TYPE_HIGH = 3;
+};
+
+message CSSendMsg {
+    required int64 uuid = 1 ;                                   //发送消息的用户的uuid
+    required int64 lTalkwith = 2;                               //聊天对象 如果是群聊，则给房间的id，即lroomid
+    required CHAT_TYPE eTalkType = 3;                           //聊天类型
+    required CHAT_MESSAGE_TYPE eChatMessageType = 4;            //聊天内容的类型
+    optional string sMsg = 5;                                   //聊天内容 如果聊天内容是CHAT_MESSAGE_TYPE_TEXT或CHAT_MESSAGE_TYPE_BARRAGE,则启用这个字段
+    optional bytes vVoiceDatas=6;                               //声音数据 如果聊天内容是CHAT_MESSAGE_TYPE_VOICE，则启用这个字段
+    optional ShareBillInfoNet stShareBillInfo=7;                //账单数据 如果聊天内容是CHAT_MESSAGE_TYPE_BILL
+    optional PokerProcessInfo stPokerProcessBaseInfo = 8;       //牌谱数据 如果聊天内容是CHAT_MESSAGE_TYPE_POKER_PROCESS
+    optional PicPackageInfoNet stPicPackageInfo=9;              //图片数据 如果聊天内容是CHAT_MESSAGE_TYPE_PIC
+    required int64 lMsgId=10;                                   //这个字段是客户端带上来，后台不做任何处理，在回包的时候带回去，主要是为了客户端做那条消息发送成功的判断
+    optional int64 lDuration=11;                                //通话时间
+    optional NetPageShareInfoNet stNetPageShareInfoNet=12;      //这个是下发一些推广网页的命令 如果聊天内容是CHAT_MESSAGE_TYPE_WEBPAGE
+    optional SharePokerHistoryInfo stSharePokerHistoryInfo=13;  //牌谱数据 如果聊天内容是CHAT_MESSAGE_TYPE_POKER_PROCESS
+    repeated string vExtras=14;                                 //客户端带上来的附加数据
+    optional ShareMTTBillInfoNet stShareMTTBillInfoNet=15;      //MTT账单数据 如果聊天内容是CHAT_MESSAGE_TYPE_MTT_BILL
+    optional SharePokerHistoryInfo stShareRewardingInfo = 16;   //分享的打赏型牌谱数据，当eChatMessageType为CHAT_MESSAGE_TYPE_SHARE_REWARDING时启用该字段
+    optional BARRAGE_TYPE eBarrageType = 17;                    //弹幕样式类型，如德扑币余额不足将通过Rsp中eErrCode反馈
+    optional ShareOfcBillInfoNet stShareOfcBillInfoNet = 18;    //OFC 账单数据 如果聊天内容是CHAT_MESSAGE_TYPE_OFC_BILL
+};
+
+message SCSendMsgRsp {
+    required ERROR_CODE_TYPE eErrCode = 1;                      //命令是否成功 0 成功 1 不成功
+    optional int64 lTalkwith = 2;                               //聊天对象 如果是群聊，则给房间的id，即lroomid
+    optional CHAT_TYPE eTalkType = 3;                           //聊天类型
+    optional int64 lMsgId=4;                                    //用来做判断的msgid
+    optional int64 lPicMsgId=5;                                 //仅仅在lCurrentSeq为1的时候使用
+    optional int32 lCurrentSeq=6;                               //分享图片的时候，返回目前已经接收到的分片序号
+    optional CHAT_MESSAGE_TYPE eChatMessageType = 7;            //聊天内容的类型，原样来自上行命令
+};
+
+// 对指定聊天或分享内容打赏
+message CSOfferRewards {
+    required int64 uuid = 1;                                    // offererId，点击气泡消息用户的uuid，即打赏者
+    required int64 lTalkwith = 2;                               // 聊天对象，如果是群聊，则给房间的id，即lroomid
+    required CHAT_TYPE eTalkType = 3;                           // 聊天类型
+    required int64 lMsgId = 4;                                  // 这个字段是客户端带上来，后台不做任何处理，在回包的时候带回去，主要是为了客户端做那条消息发送成功的判断
+    required int64 lRewardUnit = 5;                             // 每笔打赏数量，单位为德扑币
+    required string sFavoriteName = 6;                          // 这个用户给这次收藏命的名
+    required int64 lRoomID = 7;                                 // 需带上PokerHistoryInfo中存放的roomid，暂用于运营日志打印
+    required int64 lHandID = 8;                                 // 需带上PokerHistoryInfo中存放的handid，暂用于运营日志打印
+    required int64 lSharerUuid = 9;                             // sharerUid，发送气泡消息用户的uuid，即发布者
+};
+
+// 对指定聊天或分享内容打赏回包
+message SCOfferRewardsRsp {
+    required ERROR_CODE_TYPE eErrCode = 1;                      // 命令是否成功 0 成功 1 不成功
+    required int64 lTalkwith = 2;                               // 聊天对象，如果是群聊，则给房间的id，即lroomid
+    required CHAT_TYPE eTalkType = 3;                           // 聊天类型
+    required int64 lMsgId = 4;                                  // 用来做判断的msgid
+    required int64 lBalanceAfterReward = 5;                     // 打赏后当前剩余德扑币数量
+};
+
+//下发消息
+message SCPushMsg{
+    repeated PushMsg vMsgs=1;
+};
+
+//下发消息的回包，用于判断客户端是否已经收到消息
+message CSPushMsgRsp{
+    required int64 uuid=1;
+    repeated int64 vMsgIds=2;
+};
+
+//聊天室系统消息结构体
+message ChatRoomPushMsg{
+    required int64 lMsgID=1;                                        //消息ID
+    required CHAT_ROOM_MESSAGE_TYPE eGameMessageType = 2;           //push类型
+    required string sMsg=3;                                         //系统消息的内容
+    required int64 lCreateTime=4;                                   //创建的时间，从1970年开始的毫秒
+    optional int64 lRoomID=5;                                       //push涉及的房间
+    optional UserBaseInfoNet stFromUser=6;                          //引发push的用户
+    repeated UserBaseInfoNet vUsers=7;                              //push涉及的用户
+    optional ChatRoomBaseInfo stChatRoomBaseInfo=8;                 //聊天室信息
+};
+
+//下发聊天房间相关消息
+message SCSystemChatRoomMsg{
+    repeated ChatRoomPushMsg vMsgs=1;
+};
+
+//下发game相关消息的回包，用于判断客户端是否已经收到消息
+message CSSystemChatRoomMsgRsp{
+    required int64 uuid=1;
+    repeated int64 vMsgIds=2;
+};
+
+//牌局系统消息结构体
+message GameRoomPushMsg{
+    required int64 lMsgID=1;                                    //消息ID
+    required GAME_ROOM_MESSAGE_TYPE eGameMessageType = 2;       //push类型
+    optional UserGameInfoNet stFromUser=3;                      //push涉及的用户
+    required string sMsg=4;                                     //系统消息的内容
+    required int64 lCreateTime=5;                               //创建的时间，从1970年开始的毫秒
+    optional GameRoomInfo stGameRoomInfo=6;                     //牌局信息
+    optional int32 iPos=7;
+    optional int32 iThinkingInterval=8;                         //思考时间间隔
+    optional int64 lClubID=9;                                   //俱乐部id
+    optional string sClubName=10;                               //俱乐部名称
+    optional int64 lUnloadStacks = 11;                          //带出筹码量
+    optional int32 bCheat=12;                                  //传1表示是伙牌行为的站起
+};
+
+//下发牌局房间相关消息
+message SCSystemGameRoomMsg{
+     repeated GameRoomPushMsg vMsgs=1;                             //push涉及的房间
+};
+
+//下发game相关消息的回包，用于判断客户端是否已经收到消息
+message CSSystemGameRoomMsgRsp{
+    required int64 uuid=1;
+    repeated int64 vMsgIds=2;
+};
+
+//系统消息
+message SystemPushMsg
+{
+    required int64 lMsgID=1;                                //消息ID
+    required SYSTEM_MESSAGE_TYPE eSystemMessageType = 2;    //系统消息类型
+    required string sTitle=3;                               //系统消息标题
+    required string sUrl=4;                                 //系统消息url
+    required string sContent=5;                             //系统消息详情
+    required int64 lTimeoutTime=6;                          //系统消息到期时间
+};
+
+//下发系统消息
+message SCSystemMsg{
+    repeated SystemPushMsg vMsgs=1;
+};
+
+//下发系统消息的回包，用于判断客户端是否已经收到消息
+message CSSystemMsgRsp{
+    required int64 uuid=1;
+    repeated int64 vMsgIds=2;
+};
+
+
+//系统群发消息
+message CSSendMsgToAll{
+    required int64 uuid=1;
+    required CHAT_MESSAGE_TYPE eChatMessageType = 2;            //聊天内容的类型
+    optional string sMsg = 3;                                   //聊天内容 如果聊天内容是CHAT_MESSAGE_TYPE_TEXT,则启用这个字段
+    optional bytes vVoiceDatas=4;                               //声音数据 如果聊天内容是CHAT_MESSAGE_TYPE_VOICE，则启用这个字段
+    optional ShareBillInfoNet stShareBillInfo=5;                //账单数据 如果聊天内容是CHAT_MESSAGE_TYPE_BILL
+    optional PokerProcessInfo stPokerProcessBaseInfo = 6;       //牌谱数据 如果聊天内容是CHAT_MESSAGE_TYPE_POKER_PROCESS
+    required int64 lMsgId=7;                                    //这个字段是客户端带上来，后台不做任何处理，在回包的时候带回去，主要是为了客户端做那条消息发送成功的判断
+    optional int64 lDuration=8;                                 //通话时间
+    optional NetPageShareInfoNet stNetPageShareInfoNet=9;       //这个是下发一些推广网页的命令 如果聊天内容是CHAT_MESSAGE_TYPE_WEBPAGE
+    optional ShareMTTBillInfoNet stShareMTTBillInfoNet=10;      //MTT账单数据 如果聊天内容是CHAT_MESSAGE_TYPE_MTT_BILL
+    optional ShareOfcBillInfoNet stShareOfcBillInfoNet = 11;    //OFC 账单数据 如果聊天内容是CHAT_MESSAGE_TYPE_OFC_BILL
+};
+
+message SCSendMsgToAllRsp{
+    required ERROR_CODE_TYPE eErrCode = 1;                          //命令是否成功 0 成功 1 不成功
+    optional int64 lMsgId=2;                                        //用来做判断的msgid
+};
+
+
+//俱乐部相关push
+message ClubPushMsg
+{
+    required int64 lMsgID=1;                                //消息ID
+    required CLUB_MESSAGE_TYPE eClubMessageType = 2;        //俱乐部相关系统消息类型
+    optional UserBaseInfoNet stFromUser=3;                  //from 用户
+    optional UserBaseInfoNet stToUser=4;                    //to 用户
+    optional ClubBaseInfo stClubBaseInfo=5;                         //相关俱乐部信息
+    required string sMsg=6;                                 //这里面放置好友备注
+    optional int64 lCreateTime=7;                           //创建的时间，从1970年开始的毫秒
+    optional int64 lFund=8;                                 //被分配的基金数量
+};
+
+//下发俱乐部相关消息
+message SCSystemClubMsg{
+    repeated ClubPushMsg vMsgs=1;
+};
+
+//下发俱乐部消息的回包，用于判断客户端是否已经收到消息
+message CSSystemClubMsgRsp{
+    required int64 uuid=1;
+    repeated int64 vMsgIds=2;
+};
+
+
+///////////////////////////////////////////////////////////////////////////
+//获取主页信息
+////////////////////////////////////////////////////////////////////////////
+//获取主页信息，包括聊天室信息和牌局信息
+message CSGetFrontPageInfo{
+    required int64 uuid=1;                              //用户的uuid
+};
+
+message SCGetFrontPageInfoRsp{
+    required ERROR_CODE_TYPE eErrCode = 1;                          //命令是否成功 0 成功 1 不成功
+    repeated ChatRoomBaseInfo stChatRoomBaseInfo=2;                     //聊天室信息
+    repeated ClubBaseInfo vClubBaseInfos=3;                         //俱乐部信息
+};
+
+// 获取首页信息第二版，本协议向上刷新和向下刷新返回的结果不同
+// 向下刷新仅仅返回用户列表
+message CSGetFrontPageInfoV2{
+    required int64 uuid=1;                                          //用户的uuid
+    required int32 iOffset=2;                                       //获取的偏移量
+    required int32 iNum=3;                                          //获取的数量
+};
+
+message SCGetFrontPageInfoV2Rsp{
+    required ERROR_CODE_TYPE eErrCode = 1;                              //命令是否成功 0 成功 1 不成功
+    repeated BannerInfo vBannerInfos=2;                                 //三个广告条
+    repeated RecommendUserInfo vRecommendUserInfos=3;                   //推荐的两个用户
+    repeated ClubBaseInfo vRecommendClubBaseInfos=4;                    //推荐2个俱乐部信息(直接给12条)
+    repeated UserBaseInfoNet vUserBaseInfos=5;                          //其他展示的用户
+    optional int32 iOffset=6;                                               //偏移量
+};
+
+
+//拉取首页第三版
+message CSGetFrontPageInfoV3{
+    required int64 uuid=1;                                          //用户的uuid
+    required int32 iOffset=2;                                       //获取的偏移量
+    required int32 iNum=3;                                          //获取的数量
+};
+
+message SCGetFrontPageInfoV3Rsp{
+    required ERROR_CODE_TYPE eErrCode = 1;                                  //命令是否成功 0 成功 1 不成功
+    repeated GameRoomBaseInfo vGameRoomBaseInfos = 2;                       //牌局相关基本信息
+    repeated SNGGameRoomBaseInfo vSNGGameRoomBaseInfos = 3;                 //牌局相关基本信息
+    repeated QuickGameRoomInfo vQuickGameRoomInfos = 4;
+    optional int32 iOffset=5;                                               //偏移量
+};
+
+//拉取首页第四版
+message CSGetFrontPageInfoV4{
+    required int64 uuid=1;                                          //用户的uuid
+    required int32 iOffset=2;                                       //获取的偏移量
+    required int32 iNum=3;                                          //获取的数量
+};
+
+message SCGetFrontPageInfoV4Rsp{
+    required ERROR_CODE_TYPE eErrCode = 1;                                  //命令是否成功 0 成功 1 不成功
+    repeated GameRoomBaseInfo vGameRoomBaseInfos = 2;                       //牌局相关基本信息
+    repeated SNGGameRoomBaseInfo vSNGGameRoomBaseInfos = 3;                 //牌局相关基本信息
+    repeated QuickGameRoomInfo vQuickGameRoomInfos = 4;
+    optional int32 iOffset=5;                                               //偏移量
+    repeated MTTGameRoomBaseInfo vMTTGameRoomBaseInfos=6;                   //推荐的MTT列表
+    repeated MTTGameRoomBaseInfo vAttendedMTTGameRoomBaseInfos=7;           //推荐的参加的MTT列表
+    repeated OfcGameRoomBaseInfo vOfcGameRoomBaseInfo = 8;                  //大菠萝房间基本属性
+    repeated OfcQuickGameRoomInfo vOfcQuickGameRoomInfo = 9;                //大菠萝快速房间基本属性
+    repeated CrbGameRoomBaseInfo vCrbGameRoomBaseInfo = 10;                  //加勒比房间基本属性
+};
+
+message OfcQuickGameRoomInfo {
+    required ChatRoomInfo stChatRoomInfo = 1;                           // 来源聊天室的基本信息
+    required OfcGameRoomBaseInfo stOfcGameRoomBaseInfo = 2;             // 大菠萝房间基本属性
+    optional string sCryptCode = 3;                                     // 快速码
+    optional QUICK_GAME_ROOM_STATUS eQuickGameRoomStatus = 4;           // 大菠萝房间是否已开始
+};
+
+//通过牌局ID获取牌局信息
+message CSGetGameRoomInfoByRoomID{
+    required int64 lRoomID=1;                                           //用户的uuid
+    optional int64 uuid=2;                                              //用户的uuid
+};
+
+message SCGetGameRoomInfoByRoomIDRsp{
+    required ERROR_CODE_TYPE eErrCode = 1;                              //命令是否成功 0 成功 1 不成功
+    optional GameRoomInfo stGameRoomInfo=2;                             //聊天室信息
+    optional int64 lGameRoomID=3;                                       //牌局的id
+};
+
+// [广告条结构]
+message RecommendUserInfo{
+    required UserBaseInfoNet stUserBaseInfoNet = 1;                             //用户信息
+    required RECOMMEND_USER_TYPE eRecommendUserType = 2;                        //目标网页
+};
+
+//[终止sng局开局]
+message CSStopSNGGame{
+    required int64 uuid=1;                                          //用户的uuid
+    required int64 bStop=2;                                         //是否暂停
+};
+
+message SCStopSNGGameRsp{
+    required ERROR_CODE_TYPE eErrCode = 1;                          //命令是否成功 0 成功 1 不成功
+    optional int64 bStop=2;                                         //是否暂停
+};
+
+
+///////////////////////////////////////////////////////////////////////////////////////////////////////////////
+//保险相关结构体
+///////////////////////////////////////////////////////////////////////////////////////////////////////////////
+//[保险的动作方式]
+enum INSURANCE_BET_STATUS{
+    INSURANCE_BET_BETTING  = 1;                                                 //正在购买保险
+    INSURANCE_BET_FOLD = 2;                                                     //放弃买保险
+    INSURANCE_BET_BETED = 3;                                                    //购买保险
+};
+
+enum INSURANCE_ACT{
+    INSURANCE_ACT_BET  = 1;                                                     //购买保险
+    INSURANCE_ACT_FOLD = 2;                                                     //放弃买保险
+};
+
+//[保险模式的各种状态]
+enum INSURANCE_STATUS{
+    INSURANCE_STATUS_NO = 1;                                                    //非保险状态
+    INSURANCE_STATUS_BETTING = 2;                                               //触发购买保险阶段
+    INSURANCE_STATUS_RESULT = 3;                                                //保险购买结束
+};
+
+//[保险中池子的状态]
+message InsuranceInfo{
+    repeated InsuranceUserInfo vInsuranceUserInfos = 1;                                     //每个保险的用户的信息
+    optional int32 iFirstInsurance = 2;                                                     //每轮第一次保险
+    repeated int64 vNoOutsUuids = 3;                                                        //没有outs的用户
+    repeated int64 vNoPotsUuids = 4;                                                        //没有Pots的用户
+};
+
+//[保险中每个用户的状态]
+message InsuranceUserInfo{
+    required int64 uuid=1;                                                                  //需要交保险的用户信息
+    optional INSURANCE_BET_STATUS eInsuranceBetStatus=2;                                    //保险的操作状态
+    repeated InsurancePotInfo vInsurancePotInfos=3;                                         //每个用户的保险的池子信息
+    optional int64 lTotalGetStacks=4;                                                       //保险的赔额付金额,每个池子的赔付金
+    optional int32 bCanInsurance = 5;                                                       //房主设置是否可以买保险
+    optional int32 bDefaultInsurance = 6;                                                   //玩家默认是否买保险
+    optional int64 lInsuranceStartTime = 7;                                                 //用于客户端显示还需要多少时间购买保险
+    optional int64 lInsuranceActDuration = 8;                                               //用于表示用户可以花多少时间买入保险
+    optional int32 iInsuranceDelayCost = 9;                                                 //保险延时需要的金币
+    optional int32 iInsuranceDelayLong = 10;                                                //延时的时间，按秒计算
+    optional int32 bFirstInsurance = 11;                                                    //第一次触发保险
+};
+
+//[保险中池子的状态]
+message InsurancePotInfo{
+    required int64 lPotID=1;                                                                //PotID
+    required int64 lPotStacks=2;                                                            //Pot的大小
+    repeated int32 vOuts=3;                                                                 //outs相关
+    optional int32 iOdds=4;                                                                 //保险的赔率,小数 X100
+    optional int64 lTotalPotStacks=5;                                                       //底池需要下注的筹码
+    optional int64 lNoLosses=6;                                                             //保本需要下注的筹码
+    optional int64 lMinStacks=7;                                                            //保险需要下的最小值
+    optional int64 lMaxStacks=8;                                                            //保险需要下的最大值
+    optional int64 lBetStacks=9;                                                            //本轮用户购买保险的下注金额
+    optional int64 lGetStacks=10;                                                           //保险的赔额付金额,每个池子的赔付金
+    optional int32 iPotIndex=11;                                                            //底池索引
+    optional int64 lSysStacks=12;                                                           //系统强制购买的保险
+    repeated int32 vFailOuts=13;                                                            //输牌outs备选
+    repeated int32 vFailBetOuts=14;                                                         //选中购买保险的输牌outs
+    repeated int32 vEvenOuts=15;                                                            //平分outs备选
+    repeated int32 vEvenBetOuts=16;                                                         //选中购买保险的平分outs
+    optional int64 lSelectBetStack=17;                                                      //选中outs保险购买金额
+    optional int64 lForceBetStack=18;                                                       //背保险购买保险金额
+    optional int64 lPotBets=19;                                                             //这个边池用户下注筹码量
+    optional int64 lPreBetStacks=20;                                                        //上一轮这个边池购买保险金额
+    repeated int64 vPotUuids = 21;                                                          //这个边池参与人员
+    repeated int64 vPotWinners = 22;		                                                //这个边池领先玩家
+};
+
+message BuyInsuranceInfo{
+    required int64 lPotID=1;                                                                //Pot的ID
+    optional INSURANCE_ACT eInsuranceAct=2;                                                 //购买保险的动作
+    optional int64 lBetStacks=3;                                                            //购买保险金额
+    optional int64 lSelectBetStack = 4;                                                   //选中outs购买保险金额
+    optional int64 lForceBetStack = 5;                                                     //背保险购买保险金额
+    repeated int32 vFailBetOuts = 6;                                                        //选中的赢牌outs
+    repeated int32 vEvenBetOuts = 7;                                                        //选中的平分outs
+};
+
+//购买保险
+message CSBuyInsurance{
+    required int64 uuid=1;                                                                  //购买保险的用户
+    required int64 lGameRoomID=2;                                                           //购买保险的牌局
+    required int64 lGameHandID=3;                                                           //购买的手数ID
+    optional GAME_ROOM_GAME_STATE eGameRoomStatus=4;                                        //买保险时候的状态
+    repeated BuyInsuranceInfo stBuyInsuranceInfo=5;                                         //保险动作的队列。可以批量进行买入保险的操作
+};
+
+message SCBuyInsuranceRsp{
+    required ERROR_CODE_TYPE eErrCode=1;
+    optional int64 lGameRoomID=2;                                                           //牌局的id
+};
+
+
+//房主设置保险购买权限
+message CSCreatorInsuranceSetting{
+    required int64 uuid=1;                                                                  //房主的uuid
+    required int64 lGameRoomID=2;                                                           //购买保险的牌局
+    optional int64 lSettedUuid=3;                                                           //被设置的用户的uuid
+    optional int32 bCanInsurance=4;                                                         //被设置用户的状态
+};
+
+message SCCreatorInsuranceSettingRsp{
+    required ERROR_CODE_TYPE eErrCode=1;
+    optional int64 lGameRoomID=2;                                                           //购买保险的牌局
+    optional int64 lSettedUuid=3;                                                           //被设置的用户的uuid
+    optional int32 bCanInsurance=4;                                                         //被设置用户的状态
+};
+
+//自己设置保险购买权限
+message CSUserInsuranceSetting{
+    required int64 uuid=1;                                                                  //用户的uuid
+    required int64 lGameRoomID=2;                                                           //购买保险的牌局
+    optional int32 bDefaultInsurance=3;                                                         //被设置用户的状态
+};
+
+message SCUserInsuranceSettingRsp{
+    required ERROR_CODE_TYPE eErrCode=1;
+    optional int64 lGameRoomID=2;                                                           //购买保险的牌局
+    optional int32 bDefaultInsurance=3;                                                     //被设置的用户状态
+};
+
+//保险延时道具购买
+message CSBuyInsuranceDelay{
+    required int64 uuid=1;                                                                  //用户的uuid
+    required int64 lGameRoomID=2;                                                           //购买保险的牌局
+    required int64 lGameHandID=3;                                                           //购买的手数ID
+    optional GAME_ROOM_GAME_STATE eGameRoomStatus=4;                                        //买保险时候的状态
+};
+
+message SCBuyInsuranceDelayRsp{
+    required ERROR_CODE_TYPE eErrCode=1;
+    optional int64 lGameRoomID = 2;
+    optional InsuranceUserInfo stInsuranceUserInfo = 3;                                     //返回买入延时道具的用户的状态
+    optional int64 lCoin=4;                                                                 //购买钻石后的钻石数量
+};
+
+//强制下大盲
+message CSForceBB{
+    required int64 uuid=1;                                                                  //用户的uuid
+    required int64 lGameRoomID=2;                                                           //强制下大盲
+};
+
+message SCForceBBRsp{
+    required ERROR_CODE_TYPE eErrCode=1;
+    optional GameRoomInfo stGameRoomInfo = 2;                                               //牌局的基本情况
+};
+
+//获取保险默认设置
+message CSGetGameSetting{
+    required int64 uuid=1;                                                                  //用户的uuid
+    required int64 lGameRoomID=2;                                                           //房间ID
+};
+
+message SCGetGameSettingRsp{
+    required ERROR_CODE_TYPE eErrCode=1;
+    optional int64 lGameRoomID=2;                                                           //返回房间id，用于判断哪个房间的设置命令
+    optional int32 bNotBuyInsurance=3;                                                      //不买保险为1,买保险为0
+};
+
+//牌局代理
+message CSUserDelegate{
+    required int64 uuid=1;                                                                  //用户的uuid
+    required int64 lGameRoomID=2;                                                           //房间ID
+    optional int32 bDelegate = 3;                                                           //是否为托管状态
+};
+
+message SCUserDelegateRsp{
+    required ERROR_CODE_TYPE eErrCode=1;
+    optional int64 lGameRoomID=2;                                                           //返回房间id，用于判断哪个房间的设置命令
+    optional int32 bDelegate=3;                                                             //托管为1,不托管为0
+};
+
+//留座离桌协议
+message CSTemporarilyLeave{
+    required int64 uuid=1;                                                                  //用户的uuid
+    required int64 lGameRoomID=2;                                                           //房间ID
+    optional int32 bTemporarilyLeave = 3;                                                   //是否是留座离桌状态
+};
+
+message SCTemporarilyLeaveRsp{
+    required ERROR_CODE_TYPE eErrCode=1;
+    optional int64 lGameRoomID=2;                                                           //返回房间id，用于判断哪个房间的设置命令
+    optional int32 bTemporarilyLeave=3;                                                     //是否是留座离桌状态
+    optional int64 lTemporarilyLeaveTime=4;                                                 //留座离桌时间点
+};
+
+
+//踢人协议
+message CSKickUserInGame{
+    required int64 uuid = 1;                                                                  //用户的uuid
+    required int64 lGameRoomID = 2;                                                           //房间ID
+    optional int32 lKickUserUuid = 3;                                                         //被踢出的用户
+};
+
+message SCKickUserInGameRsp
+{
+    required ERROR_CODE_TYPE eErrCode=1;
+    optional int64 lGameRoomID=2;                                                               //返回房间id，用于判断哪个房间的设置命令
+    optional int32 lKickUserUuid=3;                                                             //被提出的用户
+};
+
+//上传push
+message CSUploadAPNToken{
+    required int64 uuid = 1;                                                                    //用户的uuid
+    required DEVICE_TYPE eDeviceType = 2;                                                       //设备类型
+    optional string strIosAPNToken = 3;                                                         //IOS设备Token
+    optional string strAndroidXingeAPNToken = 4;                                                //信鸽Token
+    optional string strAndroidFCMAPNToken = 5;                                                  //FCM的Token
+};
+
+message SCUploadAPNTokenRsp
+{
+    required ERROR_CODE_TYPE eErrCode=1;
+};
+
+
+//解散牌局
+message CSCancelGame{
+    required int64 uuid = 1;                                                                    //用户的uuid
+    required int64 lGameRoomID = 2;                                                             //用户要解散的牌局
+};
+
+message SCCancelGameRsp
+{
+    required ERROR_CODE_TYPE eErrCode=1;
+    optional int64 lGameRoomID = 2;                                                             //用户要解散的牌局
+};
+
+//看下一张牌
+message CSShowTableCards{
+    required int64 uuid = 1;                                                                    //用户的uuid
+    required int64 lGameRoomID = 2;                                                             //需要看牌的牌局
+    required int64 lGameHandID = 3;                                                             //需要看的手数
+};
+
+message SCShowTableCardsRsp
+{
+    required ERROR_CODE_TYPE eErrCode=1;
+    optional int64 lGameRoomID = 2;                                                             //需要看牌的牌局
+    optional int64 lGameHandID = 3;                                                             //需要看的手数
+    repeated int32 vTableCards = 4;                                                             //要显示的桌上的牌
+    optional int64 lPopularity = 5;                                                             //操作完后用户的德扑币
+};
+
+message UserClubCreditCoin
+{
+    optional int64 uuid = 1;                                                                   //俱乐部ID
+    optional int64 lClubID = 2;                                                                //uuid
+    optional int64 lCreditCoin = 3;                                                            //联盟币余额
+};
+
+
+//获取联盟牌局相关的俱乐部
+message CSGetGameRoomLeagueClubs{
+    required int64 uuid = 1;                                                                    //用户的uuid
+    required int64 lGameRoomID = 2;                                                             //需要看牌的牌局
+};
+
+message SCGetGameRoomLeagueClubsRsp
+{
+    required ERROR_CODE_TYPE eErrCode=1;
+    optional int64 lGameRoomID = 2;                                                             //需要看牌的牌局
+    repeated ClubBaseInfo vClubBaseInfos = 3;                                                   //和联盟牌局相关的俱乐部基本信息
+    repeated UserClubCreditCoin vUserClubCreditCoins = 4;                                       //玩家所在俱乐部的联盟币数量
+};
+
+//设置牌局思考时间间隔
+message CSSetGameThinkingInterval{
+    required int64 uuid=1;                                                                      //设置牌局思考时间的用户
+    required int64 lGameRoomID=2;                                                               //要设置的牌局
+    required int32 iThinkingInterval=3;                                                         //思考的时间间隔
+};
+
+message SCSetGameThinkingIntervalRsp{
+    required ERROR_CODE_TYPE eErrCode=1;
+    optional GameRoomBaseInfo stGameRoomBaseInfo=2;                                             //设置后的房间信息
+    optional int64 lGameRoomID = 3;
+};
+
+//强制站起
+message CSForceStandup{
+    required int64 uuid=1;                                                                      //操作的用户的uuid
+    required int64 lGameRoomID=2;                                                               //游戏房间id
+    required int32 lForceStandUpUuid=3;                                                         //被站起的用户的uuid
+};
+
+message SCForceStandupRsp{
+    required ERROR_CODE_TYPE eErrCode=1;
+    optional int64 lGameRoomID = 2;
+    optional int64 lForceStandUpUuid=3;
+};
+
+//设置straddle
+message CSSetStraddle{
+    required int64 uuid=1;                                                                      //操作的用户的uuid
+    required int64 lGameRoomID=2;                                                               //游戏房间id
+    required int32 bStraddle=3;                                                                 //是否为straddle牌局
+};
+
+message SCSetStraddleRsp{
+    required ERROR_CODE_TYPE eErrCode=1;
+    optional GameRoomBaseInfo stGameRoomBaseInfo=2;                                             //设置后的房间信息
+    optional int64 lGameRoomID=3;                                                               //牌局的id
+};
+
+//预动作协议
+message CSSetPreAction{
+    required int64 uuid=1;                                                                      //操作的用户的uuid
+    required int64 lGameRoomID=2;                                                               //游戏房间id
+    optional int64 lBettingID = 3;
+    optional USER_GAME_STATE ePreUserGameState = 4;                                             //要设置的预动作
+};
+
+message SCSetPreActionRsp{
+    required ERROR_CODE_TYPE eErrCode=1;
+    optional int64 lGameRoomID=2;                                                               //游戏房间id
+    optional int64 lGameHandID = 3;                                                             //需要看的手数
+    optional USER_GAME_STATE ePreUserGameState = 4;                                             //要设置的预动作
+};
+
+//预动作协议
+message CSUserUnloadStacks{
+    required int64 uuid=1;                                                                      //操作的用户的uuid
+    required int64 lGameRoomID=2;                                                               //游戏房间id
+    optional int64 lStacks=3;                                                                   //减少筹码的数量
+};
+
+message SCUserUnloadStacksRsp{
+    required ERROR_CODE_TYPE eErrCode=1;
+    optional int64 lGameRoomID=2;                                                               //游戏房间id
+    optional int64 lRemainStacks=3;                                                             //该用户目前的筹码数
+};
+
+//获取试试账单信息
+message CSGetStandbyInfos{
+    required int64 uuid=1;                                   //要获取账单的用户
+    optional int64 lRoomID=2;                                //要获取的房间的账单
+};
+
+message SCGetStandbyInfosRsp{
+    required ERROR_CODE_TYPE eErrCode=1;
+    optional int64 lRoomID=2;                                //要获取的房间的账单
+    repeated UserBaseInfoNet vPlays=3;                        //玩家列表
+    repeated UserBaseInfoNet vStandBysOnline=4;               //旁观在线观列表
+    repeated UserBaseInfoNet vStandBysOffline=5;              //旁观不在线观列表
+};
+
+
+///////////////////////////////////////////////////////////////////////////
+//CLUB MESSAGE PUSH相关功能
+///////////////////////////////////////////////////////////////////////////
+message CSPushClubMessage {
+    required int64 uuid = 1 ;                                                    //发送消息的用户的uuid
+    required ClubMessagePushInfo stClubMessagePushInfo = 2;                      //设置的俱乐部消息推送的消息，消息封装进该结构体
+    required int64 lMsgId = 3;                                                   //这个字段是客户端带上来，后台不做任何处理，在回包的时候带回去，主要是为了客户端做那条消息发送成功的判断
+    optional int64 lGameRoomID = 4;                                              //牌局ID，牌局内发送带上lGameRoomID，牌局外置0；该字段后台统计需求
+};
+
+message SCPushClubMessageRsp {
+    required ERROR_CODE_TYPE eErrCode = 1;                                      //错误类型，发送权限，钻石余额等
+    optional int64 lClubID = 2;                                                 //返回俱乐部ID
+    optional int64 lMsgId=3;                                                    //用来做判断的msgid
+    optional int64 lCoin = 4;                                                   //用户的钻石剩余数量
+};

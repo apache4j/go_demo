@@ -1,0 +1,99 @@
+// See README.txt for information and build instructions.
+//1、拉全部推荐用户
+//2、修改推荐用户的接口
+//3、banner配置接口
+
+import "client_proto/TexasPoker.proto";
+import "client_proto/TexasPokerCommon.proto";
+
+package texaspoker;
+
+option java_package = "com.texaspoker.moment";
+option java_outer_classname = "TexasPokerSNGCMSDubbo";
+
+
+////////////////////////////////////////////////////////////////////////////
+//创建SNG牌局协议
+////////////////////////////////////////////////////////////////////////////
+message CreateSNGGameCMSRequest{
+    required int64 uuid=1;                                                      //用户的uuid
+    required string strRoomName = 2;                    						//房间名称
+    optional SNG_ROOM_TYPE eSNGRoomType = 3;                                    //SNG比赛类型
+    optional int32 iGameRoomUserMaxNums = 4;                                    //牌局人数上限 2人局/6人局/9人局
+    optional int32 bBuyinControl = 5;                                           //房主是否需要买入控制
+    optional string sCode = 6;                                                  //快速房间的验证码
+}
+
+message CreateSNGGameCMSResponse{
+    required ERROR_CODE_TYPE eErrCode = 1;                                      //命令是否成功 0 成功 1 不成功
+    optional QuickGameRoomInfo stQuickGameRoomInfo=2;                                     //牌局的详细信息
+}
+
+////////////////////////////////////////////////////////////////////////////
+//获取所有运营创建的牌局
+////////////////////////////////////////////////////////////////////////////
+message GetSNGGamesCMSRequest{
+    required int64 uuid=1;                                                      //用户的uuid
+    optional int32 iOffset=2;                                                   //分页用，获取的偏移值
+    optional int32 iNum=3;                                                      //分页用，获取的数量
+}
+
+message GetSNGGamesCMSResponse{
+    required ERROR_CODE_TYPE eErrCode = 1;                                      //命令是否成功 0 成功 1 不成功
+    repeated int64 vQuickGameRoomIDs=2;                                     //牌局的详细信息
+}
+
+
+////////////////////////////////////////////////////////////////////////////
+//获取单个牌局的信息
+////////////////////////////////////////////////////////////////////////////
+message GetSNGGameInfoByIDCMSRequest{
+    required int64 uuid=1;                                                      //用户的uuid
+    optional int64 lQuickGameRoomID=2;                                               //要获取的房间的ID
+}
+
+message GetSNGGameInfoByIDCMSResponse{
+    required ERROR_CODE_TYPE eErrCode = 1;                                      //命令是否成功 0 成功 1 不成功
+    optional QuickGameRoomInfo stQuickGameRoomInfo=2;                           //牌局的详细信息
+    optional GameRoomInfo stGameRoomInfo=3;                                     //单个牌局的详细信息
+}
+
+
+//获取单个牌局的买入信息
+message GetAllBuyinControlsRequest{
+    required int64 uuid=1;                                          //获取的用户ID
+    required int64 lGameRoomID=2;                                   //房间ID
+}
+
+message GetAllBuyinControlsResponse{
+    required ERROR_CODE_TYPE eErrCode=1;
+    repeated BuyinControl vBuyinControls=2;                         //所有的buyin信息
+};
+
+//买入控制操作
+message BuyinActionRequest{
+    required int64 uuid=1;                                      //进行买入控制的用户，即房主
+    required int64 lBuyinActionID=2;                            //买入控制相关的ID
+    required int64 lGameRoomID=3;                               //进行买入控制的房间
+    required int64 lActionUuid=4;                               //买入请求的用户
+    required BUYIN_CONTROL_TYPE eBuyinControlMessageType=5;     //买入控制处理类型
+};
+
+message BuyinActionResponse{
+    required ERROR_CODE_TYPE eErrCode=1;
+    optional GameRoomInfo stGameRoomInfo=2;                     //买入控制后牌局的情况
+};
+
+
+service SNGService {
+    rpc createSNGGameCMS(CreateSNGGameCMSRequest) returns (CreateSNGGameCMSResponse);
+    rpc getSNGGamesCMS(GetSNGGamesCMSRequest) returns(GetSNGGamesCMSResponse);
+    rpc getSNGGameInfoByIDCMS(GetSNGGameInfoByIDCMSRequest) returns(GetSNGGameInfoByIDCMSResponse);
+
+    rpc buyinAction(BuyinActionRequest) returns (BuyinActionResponse);
+    rpc getAllBuyinControls(GetAllBuyinControlsRequest) returns (GetAllBuyinControlsResponse);
+}
+
+option java_generic_services = true;
+
+

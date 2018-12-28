@@ -1,0 +1,460 @@
+import "client_proto/TexasPokerCommon.proto";
+import "client_proto/TexasPoker.proto";
+package texaspoker;
+option java_package = "com.texaspoker.moment";
+option java_outer_classname = "TexasPokerCRB";
+
+// 加勒比(Crb)房间游戏状态信息
+message CrbGameRoomInfo {
+    required CrbGameRoomBaseInfo stCrbGameRoomBaseInfo = 1;             // 加勒比房间基本属性
+    required CRB_ROOM_GAME_STATE eCrbRoomGameState = 2;                 // 加勒比游戏状态
+    repeated CrbUserGameInfoNet vCrbUserGameInfoNet = 3;                // 加勒比玩家本手游戏数据，其中本手结果数据，仅在游戏处于结束状态下提供
+    optional int32 bStateChange = 4;                                    // 判断这个push是否改变了房间的游戏状态
+    optional int64 lGameHandId = 5;                                     // 每手游戏的 ID
+    optional PoolInfo stCrbPoolInfo= 6 ;                                // 彩池信息
+    repeated int64 vKickedUserIds = 7;                                  // 被禁止的玩家 ID 列表
+};
+
+
+// 加勒比(Crb)玩家本手游戏数据
+message CrbUserGameInfoNet {
+    required UserBaseInfoNet stUserInfo = 1;                // 玩家基本信息
+    required CRB_USER_GAME_STATE eCrbUserGameState = 2;     // 玩家游戏状态
+    required int32 bGameRoleDealer = 3;                     // 玩家是否为庄家位
+    required int64 lRoomId = 4;                             // 所在房间 ID，用于断线重连
+    repeated int32 vCurrentHands = 5;                       // 玩家手牌，用于断线重连
+    optional POKER_PATTERN_TYPE ePokerPatternType = 6;      // 牌型
+    optional int64 lRemainStacks = 7;                       // 玩家剩余筹码数量，用于断线重连
+    optional int32 bBuyin = 8;                              // 玩家是否可带入，用于断线重连
+    optional int32 lBuyinStacks = 9;                        // 玩家带入数量，用于断线重连
+    optional int64 lBettingId = 10;                         // 行动 ID
+    optional int64 lBuyinClubId = 11;                       // 带入所在的俱乐部
+    optional int32 iUserHandId = 12;                        // 该用户的手数 ID
+    optional int32 bWinPool=13;                             // 是否中彩池
+    optional int64 lWinPoolNum = 14;                        // 中彩池数量
+    optional int32 bWaitingBuyinConfirmation = 15;          // 是否处于等待房主确认带入请求状态
+    optional int64 lBuyinTime = 16;                         // 发起请求带入的时间
+    optional int32 bInDelegate = 17;                        // 玩家是否处于托管模式
+    optional int32 bJustSit = 18;                           // 是否 游戏已开始 刚坐下
+    optional int64 lActTime = 19;                           // 用户做动作的时间
+    optional int64 lBetStacks = 20;                         // 玩家下注的数量，用于断线重连
+    optional int32 iShowDealCard = 21;                      // 庄家显示的一张牌
+    optional int32 bInForcedBuyIn = 22;                     // 庄家是否处于不足最低入局分而补分的状态
+    optional int64 lForcedBuyInEnterTime = 23;              // 庄家进入不足最低入局分而补分的时间
+    optional int32 iGameResult = 24 ;                       // 每手游戏的结果  1赢 0平 -1输
+    optional int64 lGameResultStacks = 25 ;                 // 本局输赢的筹码
+    optional int64 iDelayDuration = 26;                     // 玩家使用延时道具总时长
+    optional int32 iDelayCost = 27;                         // 玩家使用延时道具单次消耗的德扑币数量
+    optional int32 iDelayTimeUnit = 28;                     // 玩家使用延时道具单次延长的摆牌时间
+    optional int32 iDelayTotalTimes = 29;                   // 玩家已使用延时道具总次数
+    optional int64 ltotalPotAnte = 30;                      // 玩家下彩金总数量
+    optional int64 ltotalWinPotNum = 31;                    // 玩家赢得彩金总数量
+    optional int64 lRaiseStacks = 32;                       // 玩家加注的数量
+    optional int64 lDealerProfitStacks = 33;                // 当庄家时总输赢筹码
+    optional int32 iTotalHandNum = 34 ;                     // 玩家玩的总手数
+    optional int64 lPotAnteNum = 35 ;                       // 玩家本回合下彩金数量 0为没有下
+    optional int32 bKickedInGame = 36;                      // 是否是在桌被踢，只在kick push的时候有效
+    optional int32 bInPreBuyIn = 37;                        // 闲是否处于不足最低入局分而补分的状态  闲家买入不需要等待时间
+    optional int64 lTotalBetStacks = 38;                    // 玩家下注总数量,记录到账单
+    optional int64 lTotalRaiseStacks= 39;                   // 玩家加注总数量,记录到账单
+};
+
+
+
+// 加勒比(Crb)玩家游戏状态
+enum CRB_USER_GAME_STATE {
+    CRB_USER_GAME_STATE_STANDBY = 1;                        // 玩家正在旁观的状态
+    CRB_USER_GAME_STATE_WAIT = 2;                           // 入座后且非行动中的等待状态 等待这轮游戏
+    CRB_USER_GAME_STATE_DEAL = 3;                           // 玩家处于庄家位状态
+    CRB_USER_GAME_STATE_BETTING = 4;                        // 玩家处于正在下注状态
+    CRB_USER_GAME_STATE_BETED = 5;                      // 玩家处于下完注等待其余玩家阶段
+    CRB_USER_GAME_STATE_CHECK = 6;                          // 玩家处于看牌狂态 (是否弃牌或加注)
+    CRB_USER_GAME_STATE_FOLD = 7;                           // 玩家处于弃牌状态
+    CRB_USER_GAME_STATE_RAISE = 8;                          // 玩家处于加注状态
+    CRB_USER_GAME_STATE_READY= 9;                           // 进入游戏但是没有下注的玩家
+};   
+
+// 加勒比(Crb)游戏基本状态
+enum CRB_ROOM_GAME_STATE {
+    CRB_ROOM_GAME_STATE_GAME_WAIT= 1 ;                   //游戏未开始阶段 需要群主点击开始并且满足游戏开始条件
+    CRB_ROOM_GAME_STATE_GAME_START = 2 ;                 //游戏符合开始条件 游戏开始   
+    CRB_ROOM_GAME_STATE_GAME_BET = 3 ;                   // 玩家下注   时间到后 如果没有任何一个玩家下注 进入over状态
+    CRB_ROOM_GAME_STATE_GAME_CHECK = 4 ;                 // 玩家选择弃牌 或者 加注 
+    CRB_ROOM_GAME_STATE_GAME_RESULT = 5 ;                // 每一手游戏结果统计、展示阶段
+    CRB_ROOM_GAME_STATE_GAME_OVER = 6 ;                  // 当前手游戏结束.  检测状态
+};
+
+enum CRB_GAME_ACT_TYPE{
+    CRB_GAME_ACT_TYPE_BET = 1;      //下注
+    CRB_GAME_ACT_TYPE_FOLD = 2;     //弃牌
+    CRB_GAME_ACT_TYPE_RAISE = 3;    //加注
+};
+
+
+
+//创建彩金池 仅联盟盟主可以创建
+message CSCreateCrbPot{
+   required int64 uuid = 1;
+   required int64 lInitPoll= 2;                                       //初始化联盟彩池
+   required int64 lStacks = 3;                                        //彩池投注额
+}
+
+message SCCreateCrbPotRsp{
+   required ERROR_CODE_TYPE eErrCode = 1;
+   optional PoolInfo stCrbPoolInfo = 2;                             //彩池信息  
+}
+
+
+
+// 创建加勒比房间  仅联盟盟主可以创建
+message CSCreateCrbGameRoom {
+    required int64 uuid = 1;
+    optional string sRoomName = 2;                              // 房间名称
+    optional int64 lMinBet = 3 ;                                // 玩家最小下注值
+    optional int64 lMaxBet = 4 ;                                // 玩家最大下注值 
+    optional int64 lBaseBuyin = 5 ;                             // 玩家带入记分牌  基本单位。
+    optional int32 lMinBuyInMultiple = 6;                       // 玩家带入倍数
+    optional int32 lMaxBuyInMultiple = 7;                       // 玩家带入倍数
+    optional int64 lMinDealerBuyin = 8 ;                        // 庄家最小带入
+    optional int64 lMaxDealerBuyin = 9 ;                        // 庄家最大带入
+    optional int64 lChatRoomId = 10;                            // 房间来源的群组 ID
+    optional int64 lDuration = 11;                              // 牌局持续时间
+    optional int32 iRoomSeats = 12;                             // 座位数
+    optional int64 lLeagueID = 13;                              // 所属联盟ID
+    optional int32 bIpLimit = 14;                               // 是否开启 IP 限制
+    optional int32 bGpsLimit = 15;                              // 是否开启 GPS 限制
+    optional int32 bBuyinControl = 16;                          // 是否开启控制玩家带入
+    optional int32 IMinDealerBuyinMultiple = 17;       
+    optional int32 bPaidStart = 18;                             //是否付费开局，默认0是不付费，1付费
+};
+
+// 创建加勒比房间回包
+message SCCreateCrbGameRoomRsp {
+    required ERROR_CODE_TYPE eErrCode = 1;
+    optional CrbGameRoomBaseInfo stCrbGameRoomBaseInfo = 2;         // 已创建的加勒比房间基本属性
+    optional UserBaseInfoNet stUserBaseInfoNet = 3;                 // 最新的创建玩家数据
+};
+
+
+
+
+// 进入加勒比房间
+message CSEnterCrbGameRoom {
+    required int64 uuid = 1;
+    optional int64 lCrbGameRoomId = 2;                              // 房间 ID
+    optional int64 lClubId = 3;                                     // 前端上传俱乐部 ID，用于下行携带
+    optional string sClubName = 4;                                  // 前端上传俱乐部名称，用于下行携带
+};
+
+message SCEnterCrbGameRoomRsp {
+    required ERROR_CODE_TYPE eErrCode = 1;
+    optional CrbGameRoomInfo stCrbGameRoomInfo = 2;                 // 进入的牌局信息
+    optional int64 lClubId = 3;                                     // 前端上传俱乐部 ID，用于下行携带
+    optional string sClubName = 4;                                  // 前端上传俱乐部名称，用于下行携带
+};
+
+
+
+
+// 入座加勒比房间庄家位始终为0
+message CSSitDownCrbGameRoom {
+    required int64 uuid = 1;
+    required int64 lCrbGameRoomId = 2;                              // 房间 ID
+    required int32 iSeat = 3;                                       // 座位号   
+};
+
+message SCSitDownCrbGameRoomRsp {
+    required ERROR_CODE_TYPE eErrCode = 1;
+    optional CrbGameRoomInfo stCrbGameRoomInfo = 2;                 // 牌局
+};
+
+
+//获取联盟牌局相关的俱乐部
+message CSGetCrbGameRoomLeagueClubs{
+    required int64 uuid = 1;                                                                    //用户的uuid
+    required int64 lGameRoomID = 2;                                                             //需要看牌的牌局
+};
+
+message SCGetCrbGameRoomLeagueClubsRsp{
+    required ERROR_CODE_TYPE eErrCode=1;
+    optional int64 lGameRoomID = 2;                                                             //需要看牌的牌局
+    repeated ClubBaseInfo vClubBaseInfos = 3;                                                   //和联盟牌局相关的俱乐部基本信息
+};
+
+
+// 带入加勒比房间
+message CSCrbBuyBuyIn {
+    required int64 uuid = 1;
+    required int64 lGameRoomId = 2;
+    optional int64 lStacks = 3;                                     // 带入的数量
+    optional int64 lClubId = 4;                                     // 带入玩家所在俱乐部
+};
+
+
+message SCCrbBuyBuyInRsp {
+    required ERROR_CODE_TYPE eErrCode = 1;
+    optional CrbGameRoomInfo stCrbGameRoomInfo = 2;                 // 带入的牌局信息
+    optional UserBaseInfoNet stUserBaseInfoNet = 3;                 // 更新玩家数据
+    optional int32 bWaitingBuyinConfirmation = 4;                   // 带入确认
+    optional int64 lBuyinTime = 5;                                  // 带入发起时间
+    optional int64 lGameRoomId = 6;                                 // 房间 ID
+};
+
+//游戏动作
+message CSCrbGameAction{
+    required int64 uuid=1;
+    required int64 lRoomID=2;
+    required CRB_GAME_ACT_TYPE eGameActType=3;
+    required int64 lStacks = 4;                         //下注筹码数
+    optional int64 lPotAnte = 5;                        //下彩金的数量 0为没有下   
+    optional int64 lBettingID = 6;                      //操作id 
+};
+
+message SCCrbGameActionRsp{
+    required ERROR_CODE_TYPE eErrCode = 1;
+    optional int64 lRoomID=2;
+    optional CRB_GAME_ACT_TYPE eGameActType=3;
+    optional int64 lStacks = 4;                         //筹码数   
+    optional int64 lPotAnte = 5;                        //下彩金的数量 0为没有下   
+    optional int64 lRemainStacks = 6;                   //目前还剩下得筹码数
+    optional int64 lBettingID = 7;
+};
+
+
+// 用户个人状态变化推送命令
+message SCCrbGameRoomStateChange {
+    repeated int64 vUuid = 1;                           // 本条 push 涉及的所有玩家 ID 列表
+    required CrbGameRoomInfo stCrbGameRoomInfo = 2;
+};
+
+message CSCrbGameRoomStateChangeRsp {
+    optional int64 uuid = 1;
+};
+
+
+
+
+// 加勒比房间系统消息
+message CrbGameRoomPushMsg {
+    required int64 lMsgId = 1;                                      // 消息 ID
+    required GAME_ROOM_MESSAGE_TYPE eGameMessageType = 2;           // 房间状态
+    optional CrbUserGameInfoNet stFromUser = 3;                     // push 涉及的玩家
+    required string sMsg = 4;                                       // 系统消息内容
+    required int64 lCreateTime = 5;                                 // 创建时间的时间戳
+    optional CrbGameRoomInfo stCrbGameRoomInfo = 6;                 // 加勒比牌局信息
+    optional int32 iPos = 7;       
+    optional int32 iThinkingInterval = 8;                           // 思考时间间隔
+    optional int64 lClubId = 9;                                     // 俱乐部 ID
+    optional string sClubName = 10;                                 // 俱乐部名称
+    repeated PoolWinner vPoolWinners = 11;                          // 彩池中奖者信息
+};
+
+// 推送加勒比房间系统消息
+message SCSystemCrbGameRoomMsg {
+     repeated CrbGameRoomPushMsg vMsgs = 1;                         // push 涉及的房间
+};
+
+
+// 推送加勒比房间系统消息回包
+message CSSystemCrbGameRoomMsgRsp {
+    required int64 uuid = 1;
+    repeated int64 vMsgIds = 2;
+};
+
+
+
+
+// 暂停加勒比房间游戏
+message CSPauseCrbGame {
+    required int64 uuid = 1;                                        // 房主玩家 ID
+    required int64 lGameRoomId = 2;                                 // 房间 ID
+    required int32 bPauseGame = 3;                                  // 是否暂停游戏
+};
+
+message SCPauseCrbGameRsp {
+    required ERROR_CODE_TYPE eErrCode = 1;
+    optional CrbGameRoomBaseInfo stCrbGameRoomBaseInfo = 2;         // 大菠萝房间基本属性
+    optional int64 lGameRoomId = 3;                                 // 房间 ID
+};
+
+
+//解散房间
+message CSCrbCancelGame{
+    required int64 uuid = 1;                                                                    //用户的uuid
+    required int64 lGameRoomID = 2;                                                             //用户要解散的牌局
+};
+
+message SCCrbCancelGameRsp
+{
+    required ERROR_CODE_TYPE eErrCode=1;
+    optional int64 lGameRoomID = 2;                                                             //用户要解散的牌局
+};
+
+
+// 获取加勒比房间进行状态
+message CSGetCrbGameRoomInfoByRoomId {
+    required int64 uuid = 1;
+    required int64 lGameRoomId = 2;
+};  
+
+message SCGetCrbGameRoomInfoByRoomIdRsp {
+    required ERROR_CODE_TYPE eErrCode = 1;
+    optional CrbGameRoomInfo stCrbGameRoomInfo = 2;
+    optional int64 lGameRoomId = 3;
+};
+
+
+// 获取加勒比房间基本属性
+message CSGetCrbGameRoomBaseInfo {
+    required int64 lGameRoomId = 1;
+    optional int64 uuid = 2;
+};
+
+message SCGetCrbGameRoomBaseInfoRsp {
+    required ERROR_CODE_TYPE eErrCode = 1;
+    optional CrbGameRoomBaseInfo stCrbGameRoomBaseInfo = 2;
+};
+
+// 获取旁观列表
+message CSGetCrbStandByUuids {
+    required int64 lGameRoomId = 1;                                 // 房间 ID
+};
+
+message SCGetCrbStandByUuidsRsp {
+    required ERROR_CODE_TYPE eErrCode = 1;
+    repeated int64 vStandingByUuids = 2;                            // 正在旁观的人的信息
+    repeated int64 vStandByUuids = 3;                               // 所有的buyin信息
+};
+
+//获取旁观列表
+message CSGetCrbStandByList{
+    required int64 uuid=1;                                   
+    optional int64 lRoomID=2;                                //房间id
+};
+
+message SCGetCrbStandByListRsp{
+    required ERROR_CODE_TYPE eErrCode=1;
+    optional int64 lRoomID=2;                                 //要获取的房间id
+    repeated UserBaseInfoNet vPlays=3;                        //玩家列表
+    repeated UserBaseInfoNet vStandBysOnline=4;               //旁观在线观列表
+    repeated UserBaseInfoNet vStandBysOffline=5;              //旁观不在线观列表
+};
+
+
+//站起
+message CSCrbStandup{
+    required int64 uuid=1;                                                                      //操作的用户的uuid
+    required int64 lGameRoomId=2;                                                               //游戏房间id
+};
+
+message SCCrbStandupRsp{
+    required ERROR_CODE_TYPE eErrCode=1;
+    optional int64 lGameRoomId = 2;
+};
+
+
+
+//强制站起
+message CSCrbForceStandup{
+    required int64 uuid=1;                                                                      //操作的用户的uuid
+    required int64 lGameRoomId=2;                                                               //游戏房间id
+    required int32 lForceStandUpUuid=3;                                                         //被站起的用户的uuid
+};
+
+message SCCrbForceStandupRsp{
+    required ERROR_CODE_TYPE eErrCode=1;
+    optional int64 lGameRoomId = 2;
+    optional int64 lForceStandUpUuid=3;
+};
+
+//设置是否需要买入控制的协议
+message CSSetCrbBuyinControlState{
+    required int64 uuid=1;                                          //进行买入控制的用户，即房主
+    required int64 lGameRoomID=2;                                   //买入控制相关的ID
+    optional int32 bBuyinControl=3;                                 //房主是否需要买入控制
+};
+
+message SCSetCrbBuyinControlStateRsp{
+    required ERROR_CODE_TYPE eErrCode=1;
+    optional CrbGameRoomBaseInfo stCrbGameRoomBaseInfo=2;                 //牌局的详细信息
+    optional int64 lGameRoomID=3;                                   //牌局的id
+};
+
+
+// 同意 & 拒绝加勒比的代入
+message CSCrbBuyinAction{
+    required int64 uuid=1;                                      //进行买入控制的用户，即房主
+    required int64 lMsgID=2;                                    //买入控制相关的ID
+    required int64 lGameRoomID=3;                               //进行买入控制的房间
+    required int64 lActionUuid=4;                               //买入请求的用户
+    required BUYIN_CONTROL_TYPE eBuyinControlMessageType=5;     //买入控制处理类型
+};
+
+message SCCrbBuyinActionRsp{
+    required ERROR_CODE_TYPE eErrCode=1;
+    optional int64 lActionUuid=2;                               //买入请求的用户
+    optional int64 lGameRoomID=3;                               //上来的房间id
+    optional int64 lMsgID = 4;                                  //本条msg的唯一标识
+    optional BUYIN_CONTROL_TYPE eBuyinControlMessageType=5;     //买入控制处理类型
+};
+
+//加勒比牌谱基本信息
+message PokerCrbHistoryInfo{
+    optional int64 lSaveUuid=1;                             //牌局主人ID
+    optional int64 lGroupId=2;                              //房主所在组的id
+    optional int64 lRoomID=3;                               //牌局ID
+    optional int64 lHandID=4;                               //手ID
+    optional int32 iGameType=5;                             //12:加勒比
+    optional int64 lTime=6;                                 //牌谱发生时间
+    optional int64 lGetPopularity=7;                        //当前用户输赢，（战绩即德普币）
+    optional string sPokerHistoryName=8;                    //牌谱名称
+    optional string sPokerHistoryUrl=9;                     //牌谱内部查看链接
+    optional string sPokerHistoryShareUrl=10;               //牌谱分享链接
+    optional int32  iDealerShowCard = 11;                   //牌谱庄家亮牌
+    required int64 lMinBet = 12 ;                           // 玩家最小下注值
+    required int64 lMaxBet = 13 ;                           // 玩家最大下注值 
+    optional int64 lMaxWinNum = 14;                         // 最大赢取
+    optional int64 lMaxWinPotNum = 15;                      // 最大彩池赢取
+};
+
+
+
+//收藏加勒比牌谱的信息
+message FavoritePokerCrbHistoryInfo{
+    required int64 lFavoriteUuid=1;                         //收藏牌谱的用户
+    required string sFavoriteName=2;                        //这个用户给这次收藏命的名
+    required PokerCrbHistoryInfo stPokerCrbHistoryInfo=3;   //收藏的牌谱
+    optional int64 lFavoriteSaveTime=4;                     //收藏牌谱的用户
+};
+
+
+//某人结果信息
+message PokerCrbResultUserInfo{
+    required int64 uuid= 1;                                 //uuid
+    optional POKER_PATTERN_TYPE ePokerPatternType= 2;       //牌型
+    optional int32 bDealer= 3;                              //是否庄位 0：否 1：是
+    optional int64 lResultStacks= 4;                        //每个用户最后输赢的筹码总数  
+    optional int32 iResult= 5;                               //比牌输赢  -1 输 0 平 1赢
+    optional int64 lPotAnte= 6 ;                            //彩池底注  0为没有下彩池
+    optional int32 bWinPot= 7;                              //是否中彩池
+    optional int64 lWinPotNum = 8;                          //中彩池数量
+    optional int64 lBetStacks = 9;                          //第一次下注 0为没有下注 
+    optional int32 bRaise = 10;                             //是否弃牌/加注    -1系统弃牌   0 玩家弃牌  1加注    
+    optional int64 lRaiseStacks = 11;                       //加注数量
+    repeated int32 vCards= 12;                              //手牌
+
+}
+//上局回顾结构体
+message PokerCrbHandResult{
+    optional int64 lRoomId = 1;                                //牌局 ID
+    optional int64 lHandId = 2;                                //手数 ID
+    optional int32 iDealerShowCard = 3;                        //公共牌
+    repeated PokerCrbResultUserInfo vPokerCrbResultUserInfo=4; //每个参与牌局的人的信息
+}
+
+//牌谱保存结构体
+message PokerCrbHandSaveInfo{
+    optional PokerCrbHistoryInfo baseInfo=1;                     //牌谱基本信息
+    repeated PokerCrbResultUserInfo vPokerCrbResultUserInfo=2;   //每个参与牌局的人的信息
+    repeated PokerHandAliasInfo aliases=3;                       //hand的每个用户起的别名
+}

@@ -1,0 +1,48 @@
+package texaspoker;
+
+option java_package = "com.texaspoker.moment";
+option java_outer_classname = "TexasPokerUserAuthenticationDubbo";
+
+
+////////////////////////////////////////////////////////////////////////////
+//第三方认证服务
+////////////////////////////////////////////////////////////////////////////
+//获取第三方认证证书
+message GenerageUserAuthenticationTokenRequest{
+    required int64 uuid=1;                                                      //用户的uuid
+}
+
+message GenerateUserAuthenticationTokenResponse{
+    required int32 iErrCode = 1;                                                //命令是否成功 0 成功 1 不成功
+    optional string sUserAuthenticationToken=2;                                 //用户的认证证书
+}
+
+//第三方通过认证证书登录
+message LoginAuthenticationTokenRequest{
+    required int64 uuid=1;                                                      //用户的uuid
+    optional string sUserAuthenticationToken=2;                                 //用户的认证证书
+}
+
+message LoginAuthenticationTokenResponse{
+    required int32 iErrCode = 1;                                                //命令是否成功 0 成功 1 不成功
+}
+
+//检查第三方证书是否有效
+message VerifyAuthenticationTokenRequest{
+    required int64 uuid=1;                                                      //用户的uuid
+    optional string sUserAuthenticationToken=2;                                 //用户的认证证书
+}
+
+message VerifyAuthenticationTokenResponse{
+    required int32 iErrCode = 1;                                                //命令是否成功 0 成功 1 不成功
+}
+
+service UserAuthenticationService {
+    rpc generageUserAuthenticationToken(GenerageUserAuthenticationTokenRequest) returns (GenerateUserAuthenticationTokenResponse);
+    rpc verifyAuthenticationToken(VerifyAuthenticationTokenRequest) returns (VerifyAuthenticationTokenResponse);
+    rpc loginAuthenticationToken(LoginAuthenticationTokenRequest) returns (LoginAuthenticationTokenResponse);
+}
+
+option java_generic_services = true;
+
+

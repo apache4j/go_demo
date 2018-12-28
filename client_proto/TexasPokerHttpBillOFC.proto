@@ -1,0 +1,109 @@
+import "client_proto/TexasPokerCommon.proto";
+import "client_proto/TexasPokerHttpUser.proto";
+
+package texaspoker;
+
+option java_package = "com.texaspoker.moment";
+option java_outer_classname = "TexasPokerHttpBillOfc";
+
+// 大菠萝详细账单结构
+message OfcBillInfoNet {
+    required int64 lBillID = 1;                                                             // 账单 ID
+    optional int32 bOwnerDeleted = 2;                                                       // 账单是否已被玩家删除
+    optional string sRoomName = 3;                                                          // 账单记录的牌局的名称
+    optional UserBaseInfoNet stCreateUserBaseInfo = 4;                                      // 牌局创建者信息
+    optional int64 lCreateTime = 5;                                                         // 创建房间时间时间戳，毫秒
+    optional int64 lStartTime = 6;                                                          // 开始游戏时间时间戳，毫秒
+    optional OFC_PROGRESSIVE_MODE eOfcProgressiveMode = 7;                                  // 大菠萝的游戏模式
+    optional int64 lPoint = 8;                                                              // 分值，分值x倍数x100=固定带入量
+    optional int64 lRoomTimeLimit = 9;                                                      // 牌局时间上限，秒
+    optional int32 iRoomSeats = 10;                                                         // 座位数
+    optional int64 lTotalBuyin = 11;                                                        // 牌局总带入
+    optional int64 lTotalGameNum = 12;                                                      // 牌局总手数
+    repeated UserOfcBillInfoNet vUserOfcBillInfoNet = 13;                                   // 每位参与玩家游戏得分数据
+    optional CREATE_ROOM_TYPE eCreateRoomType = 14;                                         // 牌局创建类型
+    optional string sFromText = 15;                                                         // 牌局来源信息
+    optional int64 lFromRoomId = 16;                                                        // 牌局来源 ID
+    optional int64 lSyncedLeagueId = 17;                                                    // 已同步的联盟 ID
+    optional string sSyncedLeagueName = 18;                                                 // 已同步的联盟名称
+    optional int64 lProfitStacks = 19;                                                      // 用户盈利筹码
+    optional int64 lMaxPoint = 20;                                                          // 单局最大分值
+};                      
+
+// 大菠萝账单外层结构体 主要是联盟相关内容                       
+message OfcBillBaseInfoNet{                     
+    optional OfcBillInfoNet stOfcBillInfoNet = 1;                                           // 大菠萝具体账单
+    optional int32 bClubManager=2;                                                          // 俱乐部局（包括联盟局），获取账单的用户是否为管理员
+    optional string sFromClubName=3;                                                        // 来源俱乐部昵称
+    optional string sFromClubUrl=4;                                                         // 来源俱乐部头像
+    optional string sFromClubCreatorName=5;                                                 // 来源俱乐部创建昵称
+    optional int64 lFromClubCreatorNameUuid=6;                                              // 来源俱乐部创建Uuid
+};                      
+                        
+// 大菠萝玩家个人游戏得分数据                        
+message UserOfcBillInfoNet {                        
+    required int64 uuid = 1;                                                                // 玩家 ID
+    optional int64 lTotalBuyStacks = 2;                                                     // 玩家带入记分牌
+    optional int64 lRemainBuyStacks = 3;                                                    // 玩家剩余记分牌
+    optional int64 lClubId = 4;                                                             // 俱乐部 ID
+    optional string sClubName = 5;                                                          // 俱乐部名称
+};
+
+// 分享OFC账单信息
+message ShareOfcBillInfoNet{
+    required OfcBillBaseInfoNet stOfcBillBaseInfoNet=1;                                     // 分享的账单信息
+    optional int64 lShareUuid=2;                                                            // 分享人的uuid
+};
+
+//获取实时账单信息
+message CSGetOfcBillInfoByRoomID{
+    required int64 uuid=1;                                                                  // 要获取账单的用户
+    optional int64 lRoomID=2;                                                               // 要获取的房间的账单
+};
+message SCGetOfcBillInfoByRoomIDRsp{
+    required ERROR_CODE_TYPE eErrCode=1;
+    optional OfcBillBaseInfoNet stOfcBillBaseInfoNet=2;                                     // 用户的baseinfo信息
+    repeated UserBaseInfoNet vPlays=3;                                                      // 玩家列表
+    repeated UserBaseInfoNet vStandBysOnline=4;                                             // 旁观在线观列表
+    repeated UserBaseInfoNet vStandBysOffline=5;                                            // 旁观不在线观列表
+    optional int64 lGameRoomID=6;                                                           // 牌局的id
+};
+
+//删除账单
+message CSRemoveOfcBill{
+    required int64 lBillID=1;                                                               // 要删除的账单的ID
+    required int64 uuid=2;                                                                  // 要删除的账单的用户的uuid
+};    
+message SCRemoveOfcBillRsp{ 
+    required ERROR_CODE_TYPE eErrCode=1;    
+    optional int64 lBillID=2;                                                               // 要删除的账单的ID
+};
+
+//获取OFC账单列表 战绩列表
+message CSGetOfcBillInfos{
+    required int64 uuid=1;                                                                  // 要获取账单的用户
+    optional int64 lClubId = 2;                                                             // 俱乐部 ID, 不限制填0
+    optional int64 lNewestTime=3;                                                           // 客户端账单中最新的那个，0代表获取最新的iNum条，如果有数值，则获取这个时间以后的iNum条
+    optional int32 iNum = 4;                                                                // 获取数量
+    required string sTimeZoneId = 5;                                                        // 客户端所处时区ID的字符串，例如"Asia/Shanghai"，请使用java获取或转换，用于确定1/7/30日战绩统计的准确日期划分
+};
+message SCGetOfcBillInfosRsp{
+    required ERROR_CODE_TYPE eErrCode=1;
+    optional int64 lClubId = 2;                                                             // 俱乐部 ID, 不限制填0
+    optional int32 iNum = 3;                                                                // 获取账单数量
+    repeated OfcBillBaseInfoNet vOfcBillBaseInfoNet = 4;                                    // 大菠萝账单数据
+    optional int64 lNewestTime = 5;                                                         // 客户端账单中最新的那个，0代表获取最新的iNum条，如果有数值，则获取这个时间以后的iNum条
+    repeated UserStatisticsInfoNetOfc stUserStatisticsInfoNetOfc = 6;                       // 个人大菠萝牌局相应类型生涯数据数组，一次性包含1/7/30日的部分，请以UNIT_OF_DAYS_TYPE区分
+};
+
+// 获取一个已经结束的具体一个大菠萝账单
+message CSGetOfcBillInfoByBillID {
+    required int64 uuid = 1;                                                                // 要获取账单的用户
+    required int64 lBillID=2;                                                               // 账单ID
+    optional int32 iShareFlag = 3;                                                          // 是否分享
+};                              
+message SCGetOfcBillInfoByBillIDRsp {                                
+    required ERROR_CODE_TYPE eErrCode = 1;                              
+    optional OfcBillBaseInfoNet stOfcBillBaseInfoNet = 2;                               
+    optional int32 iShareFlag = 3;                                                          // 是否分享
+};

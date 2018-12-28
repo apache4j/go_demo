@@ -1,0 +1,172 @@
+import "client_proto/TexasPokerCommon.proto";
+import "client_proto/TexasPokerHttpUser.proto";
+
+package texaspoker;
+
+option java_package = "com.texaspoker.moment";
+option java_outer_classname = "TexasPokerHttpBill";
+
+/////////////////////////////////////////////////////////////////////////////
+//账单相关
+//////////////////////////////////////////////////////////////////////////////
+// 所有类型牌局通用的个人本局战绩统计，适用于新版战绩统计
+message GameUserStatisticsInfoNet{
+    required int64 lHandsCount = 1;                         // 本局总手数
+    required int64 lDealtHands = 2;                         // 本局入池次数，用于结合总手数计算界面中“入池率”
+    required int64 lWonPots = 3;                            // 本局收Pot次数，用于结合入池次数计算界面中“收Pot率”
+    required int64 lAllinsCount = 4;                        // 本局All-in次数
+    required int64 lWonAllins = 5;                          // 本局All-in获胜次数，用于结合All-in次数计算界面中“All-in胜率”
+    required int64 lSurvivedFlops = 6;                      // 本局进入翻牌圈次数，用于计算翻牌率
+    required int64 lFlopWins = 7;                           // 翻牌圈获胜次数，用于计算翻牌胜率
+    required int64 lSurvivedTurns = 8;                      // 本局进入转牌圈次数，用于计算转牌率
+    required int64 lTurnWins = 9;                           // 转牌圈获胜次数，用于计算转牌胜率
+    required int64 lSurvivedRivers = 10;                    // 本局进入河牌圈次数，用于计算河牌率
+    required int64 lRiverWins = 11;                         // 河牌圈获胜次数，用于计算河牌胜率
+    required int64 lSurvivedShowdowns = 12;                 // 本局进入摊牌圈次数，用于计算摊牌率
+    required int64 lShowdownWins = 13;                      // 摊牌圈获胜次数，用于计算摊牌胜率
+};
+
+//每个人的输赢信息,uuid 1000 背保险盈亏的专用账号
+message UserBillInfoNet{
+    required int64 uuid=1;                                  //用户的基本信息
+    optional int64 lTotalBuyStacks=2;                       //用户一共买入了多少筹码
+    optional int64 lRemainBuyStacks=3;                      //用户最后还剩下多少筹码(包括保险的盈亏)(包括玩家卸下的筹码)
+    optional int64 iSngRank=4;                              //sng排名
+    optional int64 lInsuranceBuyin=5;                       //保险买入
+    optional int64 lInsuranceGetStacks=6;                   //保险获利
+    optional int64 lClubID=7;                               //账单玩家属于那个俱乐部的id
+    optional string sClubName=8;                            //账单玩家属于那个俱乐部的名称
+    optional int64 lUnloadStacks=9;                         //用户卸下的筹码
+    optional int64 lPlayTime=10;                            //游戏时间
+};
+
+//账单结构
+message NormalBillInfoNet{
+    required int64 lBillID=1;                               //账单ID
+    optional int32 bOwnerDeleted=2;                         //账单主人是否已经删除了账单
+    optional string sPlayName=3;                            //账单记录的牌局的名称
+    optional UserBaseInfoNet stCreateUserBaseInfo=4;        //牌局创建者
+    optional int64 lCreateTime=5;                           //牌局创建的时间
+    optional int64 lDuration=6;                             //牌局持续的时间
+    optional int64 lSmallBlind=7;                           //牌局的大盲注
+    optional int64 lBigBlind=8;                             //牌局的小盲注
+    optional int64 lBuyin=9;                                //牌局的出事买入
+    optional int64 lTotalBuyin=10;                          //牌局总的buyin
+    optional int64 lTotalGameNum=11;                        //牌局总局数
+    optional int64 lMaxPot=12;                              //牌局最大锅
+    repeated UserBillInfoNet vUserBillInfos=13;             //牌局中每个人的情况
+    optional string sFromText=14;                           //牌局来源
+    optional CREATE_ROOM_TYPE eCreateRoomType=15;           //牌局创建类型
+    optional int64 lFromRoomID=16;                          //牌局的小盲注
+    optional int32 iGameRoomUserMaxNums = 17;       		//牌局人数上限 2人局/6人局/9人局
+    optional GameUserStatisticsInfoNet stGameUserStatisticsInfoNet = 18;
+    optional int32 iAnte = 19;                              //前注
+    optional int32 bInsurance = 20;                         //是否为保险局
+    optional int64 lLeagueID = 21;                          //联盟ID
+    optional string sLeagueName = 22;                       //联盟名称
+    optional int64 lProfitStacks=23;                        //用户盈利筹码
+};
+
+message SNGBillInfoNet{
+    required int64 lBillID=1;                               //账单ID
+    optional int32 bOwnerDeleted=2;                         //账单主人是否已经删除了账单
+    optional string sPlayName=3;                            //账单记录的牌局的名称
+    optional UserBaseInfoNet stCreateUserBaseInfo=4;        //牌局创建者
+    optional int64 lCreateTime=5;                           //牌局创建的时间
+    optional string sFromText=6;                            //牌局来源
+    optional CREATE_ROOM_TYPE eCreateRoomType=7;            //牌局创建类型
+    optional int64 lFromRoomID=8;                          	//牌局的小盲注
+    repeated UserBillInfoNet vUserBillInfos=9;              //牌局中每个人的情况
+    optional int32 bPrivateRoom = 10;                   	//是否为私密房间
+    optional int64 lOriginalStacks = 11;                    //初始筹码
+    optional int32 iBlindInterval = 12;                     //涨盲时间间隔
+    optional int32 iGameRoomUserMaxNums = 13;       		//牌局人数上限 2人局/6人局/9人局
+    optional SNG_ROOM_TYPE eSNGRoomType=14;                 //SNG牌局类型
+    optional int64 lMaxPot=15;                              //牌局最大锅
+    optional int64 lTotalGameNum=16;                        //牌局总局数
+    optional int64 lLeagueID = 17;                          //联盟ID
+    optional string sLeagueName = 18;                       //联盟名称
+    optional GameUserStatisticsInfoNet stGameUserStatisticsInfoNet = 19;
+    optional int64 lProfitStacks=20;                        //用户盈利筹码
+};
+
+//分享账单信息
+message ShareBillInfoNet{
+    required BillInfoNet stBillInfo=1;                        //分享的账单信息
+    optional int64 lShareUuid=2;                              //分享人的uuid
+};
+
+message BillInfoNet{
+    required GAME_ROOM_TYPE eGameRoomType=1;                //牌局类型
+    optional NormalBillInfoNet stNormalBillInfoNet=2;       //普通牌局账单
+    optional SNGBillInfoNet stSNGBillInfoNet=3;             //SNG牌局账单
+    optional int32 bClubManager=4;                          //俱乐部局（包括联盟局），获取账单的用户是否为管理员
+    optional string sFromClubName=5;                        //来源俱乐部昵称
+    optional string sFromClubUrl=6;                         //来源俱乐部头像
+    optional string sFromClubCreatorName=7;                 //来源俱乐部创建昵称
+    optional int64 lFromClubCreatorNameUuid=8;              //来源俱乐部创建Uuid
+    optional int32 bCredit=9;                               //默认为0,非授信牌局账单 1授信牌局账单
+};
+
+//获取试试账单信息
+message CSGetBillInfoByRoomID{
+    required int64 uuid=1;                                   //要获取账单的用户
+    optional int64 lRoomID=2;                                //要获取的房间的账单
+};
+
+message SCGetBillInfoByRoomIDRsp{
+    required ERROR_CODE_TYPE eErrCode=1;
+    optional BillInfoNet stBillInfoNet=2;                     //用户的baseinfo信息
+    repeated UserBaseInfoNet vPlays=3;                        //玩家列表
+    repeated UserBaseInfoNet vStandBysOnline=4;               //旁观在线观列表
+    repeated UserBaseInfoNet vStandBysOffline=5;              //旁观不在线观列表
+    optional int64 lGameRoomID=6;                             //牌局的id
+};
+
+//删除账单
+message CSRemoveBill{
+    required int64 lBillID=1;                               //要删除的账单的ID
+    required int64 uuid=2;                                  //要删除的账单的用户的uuid
+};
+
+message SCRemoveBillRsp{
+    required ERROR_CODE_TYPE eErrCode=1;
+    optional int64 lBillID=2;                               //要删除的账单的ID
+};
+
+// 获取账单列表协议V3
+message CSGetBillInfosV3 {
+    required int64 uuid = 1;                                // 要获取账单的用户
+    optional int64 lNewestTime = 2;                         // 客户端账单中最新的那个，0代表获取最新的iNum条，如果有数值，则获取这个时间以后的iNum条
+    optional int32 iNum = 3;                                // 获取数量
+    optional int64 lClubID = 4;                             // 俱乐部ID，如果ID为0，则说明要获取的不是俱乐部数据，而是所有的账单数据
+    required GAME_ROOM_TYPE eGameRoomType = 5;              // 牌局类型，仅当下划时提供该类型对应的生涯数据数组，生涯数据会一次性包含1/7/30日的部分
+    required string sTimeZoneId = 6;                        // 客户端所处时区ID的字符串，例如"Asia/Shanghai"，请使用java获取或转换，用于确定1/7/30日战绩统计的准确日期划分
+};
+
+// 获取账单列表协议V3回包
+message SCGetBillInfosV3Rsp {
+    required ERROR_CODE_TYPE eErrCode = 1;
+    repeated BillInfoNet stBillInfoNet = 2;
+    optional int32 iUnReadNum = 3;                          // 获取账单数量
+    optional int64 lNewestTime = 4;                         // 客户端账单中最新的那个，0代表获取最新的iNum条，如果有数值，则获取这个时间以后的iNum条
+    optional int64 lClubID = 5;                             // 俱乐部ID，如果ID为0，则说明要获取的不是俱乐部数据，而是所有的账单数据
+    required GAME_ROOM_TYPE eGameRoomType = 6;              // 牌局类型，仅当下划时提供该类型对应的生涯数据数组，生涯数据会一次性包含1/7/30日的部分
+    repeated UserStatisticsInfoNetNormals stUserStatisticsInfoNetNormals = 7;               // 个人普通牌局相应类型生涯数据数组，一次性包含1/7/30日的部分，请以UNIT_OF_DAYS_TYPE区分
+    optional UserStatisticsInfoNetTournaments stUserStatisticsInfoNetTournaments = 8;       // 个人锦标赛相应类型生涯数据由于已取消1/7/30日维度，不再以数组形式提供
+    repeated UserStatisticsInfoNetOfc stUserStatisticsInfoNetOfc = 9;                       // 个人大菠萝牌局相应类型生涯数据数组，一次性包含1/7/30日的部分，请以UNIT_OF_DAYS_TYPE区分
+};
+
+// 获取具体一个账单协议V3
+message CSGetBillInfoByBillIDV3 {
+    required int64 uuid = 1;                                // 要获取账单的用户
+    required int64 lBillID=2;                               //账单ID
+    optional int32 iShareFlag = 3;                          //是否分享
+};
+
+// 获取具体一个账单协议V3回包
+message SCGetBillInfoByBillIDV3Rsp {
+    required ERROR_CODE_TYPE eErrCode = 1;
+    optional BillInfoNet stBillInfoNet = 2;
+    optional int32 iShareFlag = 3;                          //是否分享
+};

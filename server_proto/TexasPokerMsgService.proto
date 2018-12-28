@@ -1,0 +1,382 @@
+// See README.txt for information and build instructions.
+
+import "client_proto/TexasPoker.proto";
+import "client_proto/TexasPokerHttpUser.proto";
+import "client_proto/TexasPokerHttpLeague.proto";
+import "client_proto/TexasPokerCommon.proto";
+import "client_proto/TexasPokerMTT.proto";
+import "client_proto/TexasPokerOFC.proto";
+import "client_proto/TexasPokerCRB.proto";
+import "client_proto/TexasPokerCowBoy.proto";
+
+package texaspoker;
+
+option java_package = "com.texaspoker.moment";
+option java_outer_classname = "TexasPokerMsgService";
+
+//好友相关push
+message FriendMsgRequest{
+    required int64 uuid = 1;
+    repeated FriendPushMsg vFriendPushMsgs = 2;
+};
+
+message FriendMsgResponse{
+    required int32 iErrorCode = 1;                    //内部唯一标识，未注册填0
+};
+
+//俱乐部相关push
+message ClubMsgRequest{
+    required int64 uuid = 1;
+    repeated ClubPushMsg vClubPushMsgs = 2;
+    required int32 bSave=3;
+};
+
+message ClubMsgResponse{
+    required int32 iErrorCode = 1;                    //内部唯一标识，未注册填0
+};
+
+//联盟相关push
+message LeagueMsgRequest{
+    required int64 uuid = 1;
+    repeated LeaguePushMsg vLeaguePushMsgs = 2;
+    required int32 bSave=3;
+};
+
+message LeagueMsgResponse{
+    required int32 iErrorCode = 1;                    //内部唯一标识，未注册填0
+};
+
+//聊天室push
+message ChatRoomMsgRequest{
+    required int64 uuid = 1;
+    repeated ChatRoomPushMsg vChatRoomPushMsgs = 2;
+};
+
+message ChatRoomMsgResponse{
+    required int32 iErrorCode = 1;                    //内部唯一标识，未注册填0
+};
+
+//快速牌局push
+message QuickGameRoomPushMsgRequest{
+    required int64 uuid = 1;
+    repeated QuickGameRoomPushMsg vQuickGameRoomPushMsgs = 2;
+};
+
+message QuickGameRoomPushMsgResponse{
+    required int32 iErrorCode = 1;                    //内部唯一标识，未注册填0
+};
+
+//快速牌局push
+message PushMsgRequest{
+    required int64 uuid = 1;
+    repeated PushMsg vPushMsgs = 2;
+};
+
+message PushMsgResponse{
+    required int32 iErrorCode = 1;                    //内部唯一标识，未注册填0
+};
+
+//快速牌局push
+message GetLastGameHandIDRequest{
+    required int64 uuid = 1;
+    optional int64 lGameRoomID = 2;
+};
+
+message GetLastGameHandIDResponse{
+    required int32 iErrorCode = 1;                    //内部唯一标识，未注册填0
+    optional int64 lLastGameHandID = 2;
+};
+
+//游戏房间相关push
+message GameRoomPushMsgRequest{
+    required int64 uuid = 1;
+    repeated GameRoomPushMsg vPushMsgs = 2;
+};
+
+message GameRoomPushMsgResponse{
+    required int32 iErrorCode = 1;                    //内部唯一标识，未注册填0
+};
+
+// 推送大菠萝房间系统消息
+message OfcGameRoomPushMsgRequest {
+    required int64 uuid = 1;
+    repeated OfcGameRoomPushMsg vPushMsgs = 2;
+};
+
+message OfcGameRoomPushMsgResponse {
+    required int32 iErrorCode = 1;
+};
+
+// 推送加勒比房间系统消息
+message CrbGameRoomPushMsgRequest {
+    required int64 uuid = 1;
+    repeated CrbGameRoomPushMsg vPushMsgs = 2;
+};
+
+message CrbGameRoomPushMsgResponse {
+    required int32 iErrorCode = 1;
+};
+
+message CowBoyGameRoomPushMsgRequest {
+    required int64 uuid = 1;
+    repeated CowBoyGameRoomPushMsg vPushMsgs = 2;
+}
+
+message CowBoyGameRoomPushMsgResponse {
+    required int32 iErrorCode = 1;
+}
+
+//游戏房间相关push
+message MTTGameRoomPushMsgRequest{
+    repeated int64 uuid = 1;
+    required MTTGameRoomPushMsg stPushMsgs = 2;
+};
+
+message MTTGameRoomPushMsgResponse{
+    required int32 iErrorCode = 1;                    //内部唯一标识，未注册填0
+};
+
+//房间状态改变push
+message GameRoomStateChangePushRequest{
+    required int64 uuid = 1;
+    optional SCGameRoomStateChange stSCGameRoomStateChange= 2;
+};
+
+message GameRoomStateChangePushResponse{
+    required int32 iErrorCode = 1;                    //内部唯一标识，未注册填0
+};
+
+// 大菠萝房间状态改变消息推送
+message OfcGameRoomStateChangePushRequest {
+    required int64 uuid = 1;
+    optional SCOfcGameRoomStateChange stSCOfcGameRoomStateChange = 2;
+};
+
+message OfcGameRoomStateChangePushResponse {
+    required int32 iErrorCode = 1;
+};
+
+// 加勒比房间状态改变消息推送
+message CrbGameRoomStateChangePushRequest {
+    required int64 uuid = 1;
+    optional SCCrbGameRoomStateChange stSCCrbGameRoomStateChange = 2;
+};
+
+message CrbGameRoomStateChangePushResponse {
+    required int32 iErrorCode = 1;
+};
+
+message CowBoyGameRoomStateChangePushRequest {
+    required int64 uuid = 1;
+    optional SCCowBoyGameRoomStateChange stSCCowBoyGameRoomStateChange= 2;
+}
+
+message CowBoyGameRoomStateChangePushResponse {
+    required int32 iErrorCode = 1;
+}
+
+//道具使用push
+message UseItemPushMsgRequest{
+    required int64 uuid = 1;
+    repeated UseItemPushMsg vPushMsgs = 2;
+};
+
+message UseItemPushMsgResponse{
+    required int32 iErrorCode = 1;                    //内部唯一标识，未注册填0
+};
+
+//买入控制push
+message BuyinControlMsgRequest{
+    required int64 uuid = 1;
+    repeated BuyinControlMsg vPushMsgs = 2;
+};
+
+message BuyinControlMsgResponse{
+    required int32 iErrorCode = 1;                    //内部唯一标识，未注册填0
+};
+
+//红包相关push
+message GiveMoneyPushMsgRequest{
+    required int64 uuid = 1;
+    repeated GiveMoneyPushMsgRequest vPushMsgs = 2;
+};
+
+message GiveMoneyPushMsgResponse{
+    required int32 iErrorCode = 1;                    //内部唯一标识，未注册填0
+};
+
+//添加用户和聊天室关系的数据
+message AddChatGameRoomsRequest{
+    required int64 lChatRoomID=1;
+    optional int64 lGameRoomID=2;                                        //牌局ID
+}
+
+message AddChatGameRoomsResponse{
+    required int32 iErrorCode = 1;
+}
+
+//删除用户和聊天室关系的数据
+message RemoveChatGameRoomsRequest{
+    required int64 lChatRoomID=1;
+    optional int64 lGameRoomID=2;                                        //牌局ID
+}
+
+message RemoveChatGameRoomsResponse{
+    required int32 iErrorCode = 1;
+}
+
+//获取用户聊天室关系的数据
+message GetChatGameRoomsRequest{
+    required int64 lChatRoomID=1;
+}
+
+message GetChatGameRoomsResponse{
+    required int32 iErrorCode = 1;
+    repeated int64 vGameRoomIDs = 2;
+}
+
+
+//添加用户和聊天室关系的数据
+message SetChatRoomInfoRequest{
+    required int64 lChatRoomID=1;
+    optional ChatRoomInfo stChatRoomInfo = 2;                                        //聊天室信息
+}
+
+message SetChatRoomInfoResponse{
+    required int32 iErrorCode = 1;
+}
+
+//删除用户和聊天室关系的数据
+message RemoveChatRoomInfoRequest{
+    optional int64 lChatRoomID = 1;                                                 //牌局ID
+}
+
+message RemoveChatRoomInfoResponse{
+    required int32 iErrorCode = 1;
+}
+
+//删除用户创建的牌局的数据
+message GetChatRoomInfoRequest{
+    required int64 lChatRoomID=1;
+}
+
+message GetChatRoomInfoResponse{
+    required int32 iErrorCode = 1;
+    optional ChatRoomInfo stChatRoomInfo = 2;                                        //聊天室信息
+}
+
+//获取快速牌局数据
+message GetQuickGameRoomInfoRequest{
+    required int64 lQuickGameRoomID=1;
+}
+
+message GetQuickGameRoomInfoResponse{
+    required int32 iErrorCode = 1;
+    optional QuickGameRoomInfo stQuickGameRoomInfo = 2;                                        //聊天室信息
+}
+
+//获取牌局信息，CMS用
+message GetGameRoomInfoRequest{
+    required int64 lGameRoomID=1;
+}
+
+message GetGameRoomInfoResponse{
+    required int32 iErrorCode = 1;
+    required GameRoomInfo stGameRoomInfo = 2;
+}
+
+//获取牌局的类型
+message GetGameRoomTypeRequest{
+    required int64 lGameRoomID=1;                                   //房间ID
+};
+
+message GetGameRoomTypeResponse{
+    required int32 iErrCode=1;
+    optional GAME_ROOM_TYPE eGameRoomType=2;                          //牌局类型
+};
+
+//设置牌局的类型
+message SetGameRoomTypeRequest{
+    required int64 lGameRoomID=1;                                   //房间ID
+    optional GAME_ROOM_TYPE eGameRoomType=2;                        //牌局类型
+};
+
+message SetGameRoomTypeResponse{
+    required int32 iErrCode=1;
+};
+
+//设置使用的游戏服务器ID
+message SetBootServerRequest{
+    required int64 uuid=1;                                          //设置人的uuid
+    optional GAME_ROOM_TYPE eGameRoomType=2;                        //牌局类型
+    optional int32 iServerIndex = 3;                                //需要使用的服务器列表
+};
+
+message SetBootServerResponse{
+    required int32 iErrCode=1;
+};
+
+// 刷新玩家自身计时时间的消息，所有字段均用于构造 SCUseDelayItemRsp
+message RefreshLocalThinkTimingRequest {
+    required ERROR_CODE_TYPE eErrCode = 1;
+    optional UserBaseInfoNet stUserBaseInfoNet = 2;
+    optional int64 lBettingID = 3;
+    optional int64 lGameRoomID = 4;
+    optional int32 iDelayTotalTimes = 5;
+    optional int64 lActTime = 6;
+    optional int64 iDelayLong = 7;
+    optional int32 iDelayCost = 8;
+    optional int32 iDelaySingleTime = 9;
+};
+
+message RefreshLocalThinkTimingResponse {
+    required int32 iErrorCode = 1;
+};
+
+service MsgService {
+    rpc pushFriendMsg(FriendMsgRequest) returns (FriendMsgResponse);
+    rpc pushClubMsg(ClubMsgRequest) returns (ClubMsgResponse);
+    rpc pushLeagueMsg(LeagueMsgRequest) returns (LeagueMsgResponse);
+    rpc pushChatRoomMsg(ChatRoomMsgRequest) returns (ChatRoomMsgResponse);
+    rpc pushQuickRoomMsg(QuickGameRoomPushMsgRequest) returns (QuickGameRoomPushMsgResponse);
+    rpc pushGameRoomPushMsg(GameRoomPushMsgRequest) returns (GameRoomPushMsgResponse);
+    rpc pushPushMsg(PushMsgRequest) returns (PushMsgResponse);
+    rpc pushGameRoomStateChange(GameRoomStateChangePushRequest) returns (GameRoomStateChangePushResponse);
+    rpc pushOfcGameRoomStateChange(OfcGameRoomStateChangePushRequest) returns (OfcGameRoomStateChangePushResponse);
+    rpc pushCrbGameRoomStateChange(CrbGameRoomStateChangePushRequest) returns (CrbGameRoomStateChangePushResponse);
+    rpc pushCowBoyGameRoomStateChange(CowBoyGameRoomStateChangePushRequest) returns (CowBoyGameRoomStateChangePushResponse);
+
+    rpc pushUseItemPushMsg(UseItemPushMsgRequest) returns (UseItemPushMsgResponse);
+    rpc pushBuyinControlMsg(BuyinControlMsgRequest) returns (BuyinControlMsgResponse);
+    rpc pushGiveMoneyPushMsg(GiveMoneyPushMsgRequest) returns (GiveMoneyPushMsgResponse);
+    rpc pushMTTGameRoomPushMsg(MTTGameRoomPushMsgRequest) returns (MTTGameRoomPushMsgResponse);
+    rpc pushOfcGameRoomPushMsg(OfcGameRoomPushMsgRequest) returns (OfcGameRoomPushMsgResponse);
+    rpc pushCrbGameRoomPushMsg(CrbGameRoomPushMsgRequest) returns (CrbGameRoomPushMsgResponse);
+    rpc pushCowBoyGameRoomPushMsg(CowBoyGameRoomPushMsgRequest) returns (CowBoyGameRoomPushMsgResponse);
+
+    rpc getLastGameHandID(GetLastGameHandIDRequest) returns (GetLastGameHandIDResponse);
+
+
+    rpc addChatGameRooms(AddChatGameRoomsRequest) returns (AddChatGameRoomsResponse);
+    rpc removeChatGameRooms(RemoveChatGameRoomsRequest) returns(RemoveChatGameRoomsResponse);
+    rpc getChatGameRooms(GetChatGameRoomsRequest) returns(GetChatGameRoomsResponse);
+
+    rpc setChatRoomInfo(SetChatRoomInfoRequest) returns (SetChatRoomInfoResponse);
+    rpc removeChatRoomInfo(RemoveChatRoomInfoRequest) returns(RemoveChatRoomInfoResponse);
+    rpc getChatRoomInfo(GetChatRoomInfoRequest) returns(GetChatRoomInfoResponse);
+
+    rpc getQuickGameRoomInfo(GetQuickGameRoomInfoRequest) returns(GetQuickGameRoomInfoResponse);
+
+
+    rpc getGameRoomInfo(GetGameRoomInfoRequest) returns(GetGameRoomInfoResponse);
+
+    rpc getGameRoomType(GetGameRoomTypeRequest) returns (GetGameRoomTypeResponse);
+
+    rpc setGameRoomType(SetGameRoomTypeRequest) returns (SetGameRoomTypeResponse);
+
+    rpc setBootServer(SetBootServerRequest) returns (SetBootServerResponse);
+    // 该接口仅用于时间银行激活时，游戏服通过延时道具的方式通知客户端刷新自身计时
+    rpc refreshLocalThinkTiming(RefreshLocalThinkTimingRequest) returns (RefreshLocalThinkTimingResponse);
+};
+
+option java_generic_services = true;

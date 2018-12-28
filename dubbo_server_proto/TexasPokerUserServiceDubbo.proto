@@ -1,0 +1,142 @@
+// See README.txt for information and build instructions.
+import "client_proto/TexasPokerCommon.proto";
+package texaspoker;
+
+option java_package = "com.texaspoker.moment";
+option java_outer_classname = "TexasPokerUserServiceDubbo";
+
+
+message GetUserBaseInfoRequest
+{
+    required int64 uuid = 1;                    //内部唯一标识，未注册填0
+};
+
+//批量获取数据
+message GetUserBaseInfoResponse
+{
+    required int32 iErrorCode = 1;
+    optional UserBaseInfoNet stUserBaseInfosNet = 2;                    //内部唯一标识，未注册填0
+};
+
+//添加德扑币协议
+message UserAddPopularityRequest
+{
+    required int64 uuid=1;                                  //俱乐部ID
+    required int64 lPopularity=2;                           //添加的德扑币
+    optional int32 iChannelNo = 3;                          //渠道号
+};
+
+message UserAddPopularityResponse
+{
+    required int32 iErrorCode = 1;                                      //成功码
+    optional UserBaseInfoNet stUserBaseInfoNet = 2;                     //加完德扑币后的用户信息
+};
+
+//添加钻石协议
+message UserAddCoinRequest
+{
+    required int64 uuid=1;                                  //俱乐部ID
+    required int64 lCoin=2;                                 //添加的钻石
+    optional int32 iChannelNo = 3;                          //渠道号
+};
+
+message UserAddCoinResponse
+{
+    required int32 iErrorCode = 1;                                      //成功码
+    optional UserBaseInfoNet stUserBaseInfoNet = 2;                     //加完钻石后的用户信息
+};
+
+//用户登录命令
+message UserLoginRequest{
+    required string sID=1;                                              //用户uuid
+    required string sPWDMD5=2;                                          //用户密码的md5
+}
+
+message UserLoginResponse{
+    required int32 iErrorCode = 1;                                      //成功码
+    optional UserBaseInfoNet stUserBaseInfoNet = 2;                     //返回用户的基本信息
+}
+
+//用户获取历史牌局ID
+message GetUserGameBillIDSRequest{
+    required int64 uuid=1;                                              //用户uuid
+    optional int32 iOffset=2;                                           //从第几条数据开始获取
+    optional int32 iNum=3;                                              //一共要获取多少条数据
+}
+
+message GetUserGameBillIDSResponse{
+    required int32 iErrorCode = 1;                                      //成功码
+    repeated int64 vBillIDs = 2;                                        //用户的历史牌局ID列表
+}
+
+//牌局ID结构体
+message FavoriteID{
+    required int64 lOwnerUuid=1;                                        //牌局主人ID
+    required int64 lRoomID=2;                                           //牌局ID
+    required int64 lHandID=3;                                           //手ID
+}
+
+//获取历史收藏记录
+message GetUserFavoriteIDSRequest{
+    required int64 uuid=1;                                              //用户uuid
+    optional int32 iOffset=2;                                           //从第几条数据开始获取,目前后两个字段先不用，一次性返回所有数据
+    optional int32 iNum=3;                                              //一共要获取多少条数据
+}
+
+message GetUserFavoriteIDSResponse{
+    required int32 iErrorCode = 1;                                      //成功码
+    repeated FavoriteID vFavoriteIDvs = 2;                              //用户的收藏ID列表
+}
+
+message GetUserBaseInfoByShowidRequest
+{
+    required string showid = 1;                                         //内部唯一标识，未注册填0
+};
+
+message GetUserBaseInfoByShowidResponse
+{
+    required int32 iErrorCode = 1;
+    optional UserBaseInfoNet stUserBaseInfosNet = 2;                    //内部唯一标识，未注册填0
+};
+
+//添加俱乐部钻石协议
+message AddClubCoinRequest
+{
+    required int64 lClubID=1;                                //俱乐部ID
+    required int64 lCoin=2;                                  //添加的钻石
+    optional int32 iChannelNo = 3;                           //渠道号
+};
+
+message AddClubCoinResponse
+{
+    required int32 iErrorCode = 1;                                      //成功码
+    optional ClubBaseInfo stClubBaseInfo = 2;                           //加完钻石后的俱乐部信息
+};
+
+//获取俱乐部基本信息
+message GetClubBaseInfoRequest
+{
+    required int64 lClubID = 1;                              //内部唯一标识，未注册填0
+};
+
+
+message GetClubBaseInfoResponse
+{
+    required int32 iErrorCode = 1;
+    optional ClubBaseInfo stClubBaseInfo = 2;  
+};
+
+service UserService {
+    rpc getUserBaseInfo(GetUserBaseInfoRequest) returns (GetUserBaseInfoResponse);
+    rpc addUserPopularity(UserAddPopularityRequest) returns(UserAddPopularityResponse);
+    rpc addUserCoin(UserAddCoinRequest) returns(UserAddCoinResponse);
+    rpc userLogin(UserLoginRequest) returns(UserLoginResponse);
+    rpc getUserGameBillIDS(GetUserGameBillIDSRequest) returns(GetUserGameBillIDSResponse);
+    rpc GetUserFavoriteIDS(GetUserFavoriteIDSRequest) returns(GetUserFavoriteIDSResponse);
+    rpc getUserBaseInfoByShowid(GetUserBaseInfoByShowidRequest) returns(GetUserBaseInfoByShowidResponse);
+    rpc addClubCoin(AddClubCoinRequest) returns(AddClubCoinResponse);
+    rpc getClubBaseInfo(GetClubBaseInfoRequest) returns(GetClubBaseInfoResponse);
+}
+
+option java_generic_services = true;
+

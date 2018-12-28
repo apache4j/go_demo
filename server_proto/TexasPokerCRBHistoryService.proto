@@ -1,0 +1,113 @@
+// See README.txt for information and build instructions.
+
+import "client_proto/TexasPokerCRB.proto";
+import "server_proto/TexasPokerServiceData.proto";
+
+package texaspoker;
+
+option java_package = "com.texaspoker.moment";
+option java_outer_classname = "TexasPokerCRBHistoryService";
+
+//获取上级回顾
+message CrbResultInfoByIDRequest{
+    optional int64 uuid=1;                                      //获取战绩的用户
+    optional int64 lRoomID=2;                                   //牌局ID
+    optional int64 lHandID=3;                                   //手数ID
+};
+
+message CrbResultInfoByIDResponse{
+    optional int32 iErrorCode = 1;                              //0，成功，1失败
+    optional PokerCrbHandResult stPokerCrbHandResult = 2;       //牌局战报
+};
+
+
+
+
+//获取牌谱
+message PokerCrbHistoryRequest{
+    optional int64 lSaveUuid=1;                                 //牌局主人ID
+    optional int64 lRoomID=2;                                   //牌局ID
+    optional int64 lHandID=3;                                   //手ID
+    optional int32 bSaved=4;                                    //是否收藏过0:否;1:是
+    optional SERVICE_LANGUAGE_TYPE eLanguageType=5;             //中英文结构体
+};
+
+message PokerCrbHistoryResponse{
+    optional int32 iErrorCode = 1;                              //0，成功，1失败
+    optional PokerCrbHistoryInfo stPokerCrbHistoryInfo = 2;     //返回牌谱
+};
+
+
+
+//保存牌谱,或重命名
+message SavePokerCrbHistoryRequest{
+    optional int64 lSaveUuid=1;                                 //牌局主人ID
+    optional int64 lRoomID=2;                                   //牌局ID
+    optional int64 lHandID=3;                                   //手ID
+    optional string sPokerHistoryName=4;                        //要修改的牌谱名称
+    optional SERVICE_LANGUAGE_TYPE eLanguageType=5;             //中英文结构体
+};
+
+message SavePokerCrbHistoryResponse{
+    optional int32 iErrorCode = 1;                              //0，成功，1失败
+    optional PokerCrbHistoryInfo stPokerCrbHistoryInfo = 2;     //返回牌谱
+};
+
+
+
+//给牌谱重新命名
+message ResetPokerCrbHistoryNameRequest{
+    optional int64 lSaveUuid=1;                                 //牌局主人ID
+    optional int64 lRoomID=2;                                   //牌局ID
+    optional int64 lHandID=3;                                   //手ID
+    optional string sPokerHistoryName=4;                        //要修改的牌谱名称
+    optional int32 bSaved=5;                                    //是否收藏过0:否,1:是
+    optional SERVICE_LANGUAGE_TYPE eLanguageType=6;             //中英文结构体
+};
+
+message ResetPokerCrbHistoryNameResponse{
+    optional int32 iErrorCode = 1;                              //0，成功，1失败
+    optional PokerCrbHistoryInfo stPokerCrbHistoryInfo = 2;     //返回牌谱
+};
+
+
+
+//解析牌谱的url来获得roomid,handid,saveUuid
+message ParsePokerCrbHistoryUrlRequest{
+    optional string sUrl=1;                                     //需要解析的url
+}
+
+message ParsePokerCrbHistoryUrlResponse{
+    required int32 iErrorCode=1;                                
+    optional int64 lSaveUuid=2;                                 //牌局主人id
+    optional int64 lRoomID=3;                                   //牌局ID
+    optional int64 lHandID=4;                                   //手id
+}
+
+
+
+service PokerCRBHistoryService {
+
+	
+    //上局回顾
+    rpc getCrbResultInfoByID(CrbResultInfoByIDRequest) returns (CrbResultInfoByIDResponse);
+	
+ 
+	
+    //获取牌谱单手信息
+    rpc getPokerCrbHistory(PokerCrbHistoryRequest) returns (PokerCrbHistoryResponse);
+
+	//保存牌谱
+    rpc SavePokerCrbHistory(SavePokerCrbHistoryRequest) returns (SavePokerCrbHistoryResponse);
+
+    //解析牌谱播放URL
+    rpc ParsePokerHistoryUrl(ParsePokerCrbHistoryUrlRequest) returns (ParsePokerCrbHistoryUrlResponse);
+
+	//重命名牌谱名称
+    rpc ResetPokerCrbHistoryName(ResetPokerCrbHistoryNameRequest) returns (ResetPokerCrbHistoryNameResponse);
+	
+
+};
+
+option java_generic_services = true;
+

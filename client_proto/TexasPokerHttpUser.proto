@@ -1,0 +1,651 @@
+// See README.txt for information and build instructions.
+
+import "client_proto/TexasPokerCommon.proto";
+
+package texaspoker;
+
+option java_package = "com.texaspoker.moment";
+option java_outer_classname = "TexasPokerHttpUser";
+
+//[搜索类型]
+enum SEARCH_TYPE{
+    NICKNAME_SEARCH_TYPE = 1;       //通过昵称进行搜索
+    UUID_SEARCH_TYPE = 2;           //通过uuid进行搜索
+    ALL_SEARCH_TYPE = 3;            //通过以上所有的方式进行搜索，智能搜索
+};
+
+//[上传好友关系]
+enum UPLOAD_FRIEND_RELATION_TYPE{
+    UPLOAD_FRIEND_RELATION_SINA = 1;
+    UPLOAD_FRIEND_RELATION_PHONE = 2;
+    UPLOAD_FRIEND_RELATION_FACEBOOK = 3;
+};
+
+//[邀请相关操作]
+enum MSG_ACT{
+    ACT_ACCEPT_INVITE = 1;	// 接受好友邀请
+    ACT_DENY_INVITE	= 2;	// 拒绝好友邀请
+    ACT_LAUNCH_INVITE = 3; 	// 添加好友邀请
+};
+
+///////////////////////////////////////////////////////////////////////////
+//用户功能接口
+///////////////////////////////////////////////////////////////////////////
+//检查升级，客户端自己配置，每次程序进入时检查
+//小游戏结果上传
+message CSUploadSGScore{
+    required int64 uuid=1;
+    required int64 lPopularity=2;                                   //赢取的银币
+    required int32 iBetTimes=3;                                     //下注的倍数
+    required int32 iWinTimes=4;                                     //获胜的倍数
+    required int32 iDoubleWinTimes=5;                               //double模式赢取的倍数
+    optional int64 lMsg=6;
+};
+
+
+// [好友玩家游戏状态]
+enum USER_FRIEND_STATE
+{
+    USER_FRIEND_STATE_NOT_USER = 0;		//不是德州用户
+    USER_FRIEND_STATE_NOT_FRIEND = 1;	//不是好友
+    USER_FRIEND_STATE_RECOMMAND = 2;    //推荐
+    USER_FRIEND_STATE_FRIEND = 3;		//正式的好友关系
+    USER_FRIEND_STATE_INVITED = 4; 		//邀请我的用户
+    USER_FRIEND_STATE_INVITING= 5;		//我邀请的用户
+    USER_FRIEND_STATE_ALL= 6;           //所有的好友状态
+};
+
+message SCUploadSGScoreRsp{
+    required ERROR_CODE_TYPE eErrCode = 1;                          //0成功，1失败
+    optional int64 lPopularity = 2;
+    optional int64 lMsg = 3;
+};
+
+//[上传好友操作类型]
+enum UPLOAD_ACTION_TYPE{
+    UPLOAD_ACTION_TYPE_ADD = 1;
+    UPLOAD_ACTION_TYPE_DELETE = 2;
+};
+
+//获取登陆奖励协议
+message CSGetLoginReward{
+    required int64 uuid=1;
+};
+
+message SCGetLoginRewardRsp{
+    required ERROR_CODE_TYPE eErrCode=1;
+    optional int64 lPopularity=2;               //领取首日登陆后的银币数量
+    optional int64 lCoin = 3;                   //领取首日登陆后的金币数量
+    optional int64 lAddPopularity = 4;          //领取首日登陆后的增加的银币数量
+    optional int64 lAddCoin = 5;                //领取首日登陆后的增加的金币数量
+    repeated int32 vCards = 6;                  //每日登陆的卡牌
+};
+
+//获取登陆奖励信息协议
+message CSLoginReward{
+    required int64 uuid=1;
+};
+
+message SCLoginRewardRsp{
+    required ERROR_CODE_TYPE eErrCode=1;
+    optional int32 bLoginReward=2;
+};
+
+////////////////////////////////////////////////////////////////////////////////////
+//用户个人信息相关接口
+/////////////////////////////////////////////////////////////////////////////////////
+
+// 时间范围单位的枚举类型
+enum UNIT_OF_DAYS_TYPE {
+    UNIT_OF_DAYS_TYPE_DAILY = 1;                            // 今日范围内
+    UNIT_OF_DAYS_TYPE_WEEKLY = 2;                           // 七日范围内，其中包含今日
+    UNIT_OF_DAYS_TYPE_MONTHLY = 3;                          // 三十日范围内，其中包含今日，并且与每月天数无关，固定为30日
+};
+
+// 个人锦标赛的战绩统计相关信息，适用于新版战绩统计，替代之前的V2版本
+message UserStatisticsInfoNetTournaments {
+    required GAME_ROOM_TYPE eGameRoomType = 1;          // 锦标赛中的详细类型，该数值可用于类型的标示与确认，适用于SNG／MTT
+    optional int64 lTournamentsCount = 2;               // 总锦标赛局数，对应界面中“参赛数”，适用于SNG
+    required int64 lTopsCount = 3;                      // 获得冠军次数，对应界面中“冠军数”，适用于SNG／MTT
+    optional int64 lSecondsCount = 4;                   // 获得亚军次数，对应界面中“亚军数”，适用于SNG
+    optional int64 lThirdsCount = 5;                    // 获得季军次数，对应界面中“季军数”，适用于SNG
+    optional int64 lTopThreesCount = 6;                 // 获得前三次数，对应界面中“前3数”，适用于MTT
+    optional int64 lProfitedCount = 7;                  // 进入奖励圈次数，对应界面中“奖励圈数”，适用于MTT
+    optional int64 lHandsCount = 8;                     // 历史总手数，仅用于公式计算，界面中无需显示，适用于MTT
+    optional int64 lDealtHands = 9;                     // 历史入池手数，用于结合总手数计算界面中“入池率”，适用于MTT
+    optional int64 lPreflopRaises = 10;                 // 历史PFR次数，用于结合总手数计算界面中“翻前加注率”，适用于MTT
+    optional int64 lAllinsCount = 11;                   // 历史All-in次数，仅用于公式计算，界面中无需显示，适用于MTT
+    optional int64 lWonAllins = 12;                     // 历史All-in获胜次数，用于结合All-in次数计算界面中“Allin胜率”，适用于MTT
+};
+
+// 个人普通牌局的战绩统计相关信息V2
+message UserStatisticsInfoNetNormals {
+    required GAME_ROOM_TYPE eGameRoomType = 1;          // 普通牌局中的详细类型，该数值可用于类型的标示与确认
+    required UNIT_OF_DAYS_TYPE eUnitOfDaysType = 2;     // 本组数据对应的时间范围单位，当前仅分为1/7/30三档
+    required int64 lGamesCount = 3;                     // 总局数，对应界面中“局数”
+    required int64 lWonGames = 4;                       // 胜局数，用于结合总局数计算界面中“胜局占比”
+    required int64 lHandsCount = 5;                     // 总手数，对应界面中“手数”
+    required int64 lDealtHands = 6;                     // 入池手数，用于结合总手数计算界面中“入池率”
+    required int64 lAllinsCount = 7;                    // All-in次数
+    required int64 lWonAllins = 8;                      // All-in获胜次数，用于结合All-in次数计算界面中“Allin胜率”
+    required int64 lProfitTotally = 9;                  // 生涯盈利，对应界面中“盈利”
+    required int64 lPreflopRaises = 10;                 // PFR次数，即翻牌前加注次数
+};
+
+// 个人大菠萝牌局的战绩统计相关信息
+message UserStatisticsInfoNetOfc {
+    required UNIT_OF_DAYS_TYPE eUnitOfDaysType = 1;     // 本组数据对应的时间范围单位，当前仅分为1/7/30三档
+    required int64 lGamesCount = 2;                     // 总局数，对应界面中“局数”
+    required int64 lProfitTotally = 3;                  // 盈利，对应界面中“盈亏”
+    required int64 lHandsCount = 4;                     // 总手数，对应界面中“手数”
+};
+
+//[玩家成就结构体]
+message AchievementInfoNet{
+    required int32 iAchievementID=1;                        //成就ID
+    required string sAchievementName=2;                     //成就名称
+    optional string sAchievementIcon=3;                     //成就图标
+    optional string sAchievementDescription=4;              //成就描述
+};
+
+// 玩家详细信息，适用于新版战绩统计V4
+message UserInfoNetV4 {
+    required UserBaseInfoNet stBaseInfo = 1;                                            // 玩家基本信息
+    repeated UserStatisticsInfoNetNormals stUserStatisticsInfoNetNormals = 2;           // 个人普通牌局相应类型生涯数据数组，一次性包含1/7/30日的部分，请以UNIT_OF_DAYS_TYPE区分
+    repeated UserStatisticsInfoNetTournaments stUserStatisticsInfoNetTournaments = 3;   // 个人锦标赛相应类型生涯数据，会根据所需牌局类型，包含一种或全部类型的锦标赛生涯总战绩数据
+    repeated UserStatisticsInfoNetOfc stUserStatisticsInfoNetOfc = 4;                   // 个人大菠萝牌局相应类型生涯数据数组，一次性包含1/7/30日的部分，请以UNIT_OF_DAYS_TYPE区分
+};
+
+//获取用户基本信息
+message CSGetUserBaseInfo
+{
+    required int64 uuid = 1;                //申请人的uuid
+    required int64 lGetUuid = 2;            //要获取的uuid
+    optional int32 bRemark = 3;             //是需要备注
+};
+
+message SCGetUserBaseInfoRsp
+{
+    required ERROR_CODE_TYPE eErrCode = 1;
+    optional UserBaseInfoNet stUserBaseInfoNet = 2;
+    optional int32 bRemark = 3;                             //是需要备注
+};
+
+message CSGetUserInfoV4
+{
+    required int64 uuid = 1;
+    required int64 lGetUuid = 2;
+    optional int64 lClubID = 3;                     // 如果clubid为0，则根据用户的账号类型，把所有数据给用户，如果clubid大于0，则根据用户的账号类型，把该俱乐部的数据给用户
+    optional int32 bRemark = 4;                     // 是需要备注
+    required string sTimeZoneId = 5;                // 客户端所处时区ID的字符串，例如"Asia/Shanghai"，请使用java获取或转换，用于确定1/7/30日战绩统计的准确日期划分
+    optional int64 lGameRoomID = 6;                 // 牌局的id
+    required GAME_ROOM_TYPE eGameRoomType = 7;      // 仅用于标记统计数据所需类型（普／6+／奥／SNG／MTT／全部），保险局依旧统一赋值非_INSURANCE后缀的TYPE
+    optional int64 lLeagueID = 8;                   // 所属联盟ID(非联盟局为0)
+};
+
+message SCGetUserInfoV4Rsp
+{
+    required ERROR_CODE_TYPE eErrCode = 1;
+    required UserInfoNetV4 stUserInfoNetV4 = 2;
+    optional int32 bRemark = 3;                     // 是需要备注
+    optional int64 lGameRoomID = 4;                 // 牌局的id
+    optional int32 lDistance = 5;                   // 玩家的距离
+};
+
+//背包道具的基本信息
+message PackageItem
+{
+    required TicketInfo vTicketInfos=1;             //门票道具基本类型
+    optional int32 iNum=2;                          //道具数量
+};
+
+
+//背包系统
+message ItemPackage
+{
+    repeated PackageItem vTicketInfos=1;            //分类后的道具
+};
+
+//获取用户的背包
+message CSGetItemPackage
+{
+    required int64 uuid = 1;
+};
+
+message SCGetItemPackageRsp
+{
+    required ERROR_CODE_TYPE eErrCode = 1;
+    optional ItemPackage stItemPackage = 2;
+};
+
+//赠送背包物品
+message CSPresentItem
+{
+    required int64 lFromUuid = 1;
+    required string lToUuidStr = 2;
+    optional PackageItem stPackageItem = 3;
+};
+
+message SCPresentItemRsp
+{
+    required ERROR_CODE_TYPE eErrCode = 1;
+    optional ItemPackage stItemPackage = 2;
+};
+
+
+//设置新用户的个人信息协议
+message CSSetUserInfoNew{
+    required int64 uuid=1;
+    required string sNickname=2;                    //用户昵称
+    required int32 iGender=3;                       //用户性别
+    required string sIconUrl=4;                     //用户头像
+    required string sPhhoneNumber=5;                //用户手机号
+    required string sDesc=6;                        //用户签名
+    optional int32 bMute=7;                         //静音设置
+    optional int32 bVibrate=8;                      //震动设置
+}
+
+message SCSetUserInfoNewRsp{
+    required ERROR_CODE_TYPE eErrCode = 1;
+    optional string sNickname=2;                    //用户昵称
+    optional int32 iGender=3;                       //用户性别
+    optional string sIconUrl=4;                     //用户头像
+    optional string sPhhoneNumber=5;                //用户手机号
+    optional string sDesc=6;                        //用户签名
+    optional int32 bMute=7;                         //静音设置
+    optional int32 bVibrate=8;                      //震动设置
+}
+
+//设置个人信息协议
+message CSSetUserInfo{
+    required int64 uuid=1;
+    required string sNickname=2;                    //用户昵称
+    required int32 iGender=3;                       //用户性别
+    required string sIconUrl=4;                     //用户头像
+    required string sPhhoneNumber=5;                //用户手机号
+    required string sDesc=6;                        //用户签名
+    optional int32 bMute=7;                         //静音设置
+    optional int32 bVibrate=8;                      //震动设置
+}
+
+message SCSetUserInfoRsp{
+    required ERROR_CODE_TYPE eErrCode = 1;
+    optional string sNickname=2;                    //用户昵称
+    optional int32 iGender=3;                       //用户性别
+    optional string sIconUrl=4;                     //用户头像
+    optional string sPhhoneNumber=5;                //用户手机号
+    optional string sDesc=6;                        //用户签名
+    optional int32 bMute=7;                         //静音设置
+    optional int32 bVibrate=8;                      //震动设置
+}
+
+//设置个人的静音设置，震动选项
+message CSSetUserInfoSetting{
+    required int64 uuid=1;                                  //用户的uuid
+    optional int32 iMute = 2;                               //用户是否静音
+    optional int32 iVibrate = 3;                            //用户是否震动
+    optional int32 iFriendInviteMute = 4;                   //好友申请免打扰
+};
+
+message SCSetUserInfoSettingRsp{
+    required ERROR_CODE_TYPE eErrCode = 1;                          //命令是否成功 0 成功 1 不成功
+    required int64 uuid = 2;                                        //用户的uuid
+    optional int32 iMute = 3;                                       //用户是否静音
+    optional int32 iVibrate = 4;                                    //用户是否震动
+    optional int32 iFriendInviteMute = 5;                           //好友申请免打扰
+};
+
+//上传头像协议
+message CSUploadIcon{
+    required int64 uuid=1;
+    optional bytes vIconDatas=2;                       //用户的头像
+}
+
+message SCUploadIconRsp{
+    required ERROR_CODE_TYPE eErrCode = 1;
+    optional string sIconUrl = 2;
+    optional string sSmallIconUrl = 3;
+}
+
+//上传用户相册照片
+message CSUploadUserCover{
+    required int64 uuid=1;
+    optional bytes vIconDatas=2;                                    //俱乐部的相册
+    optional int32 iPos = 3;                                        //插入照片在相册中的位置
+}
+
+message SCUploadUserCoverRsp{
+    required ERROR_CODE_TYPE eErrCode = 1;                          //0成功，1失败
+    repeated string sSmallAlbums=2;                                     //俱乐部相册小图
+    repeated string sBigAlbums=3;                                      //俱乐部相册大图
+}
+
+//删除用户相册照片
+message CSDeleteUserCover{
+    required int64 uuid=1;
+    optional int32 iPos = 2;                                        //插入照片在相册中的位置
+}
+
+message SCDeleteUserCoverRsp{
+    required ERROR_CODE_TYPE eErrCode = 1;                          //0成功，1失败
+    repeated string sSmallAlbums=2;                                     //俱乐部相册小图
+    repeated string sBigAlbums=3;                                      //俱乐部相册大图
+}
+
+//设置玩家性别
+message CSSetUserGender{
+    required int64 uuid = 1;                                        //玩家唯一标示
+    required int32 iGender = 2;                                     //性别
+}
+
+message SCSetUserGenderRsp{
+   required ERROR_CODE_TYPE eErrCode = 1;                          //0成功，1失败
+   optional int64 uuid = 2;                                        //玩家唯一标示
+   optional int32 iGender = 3;                                     //设置以后的性别
+}
+
+// 设置玩家签名
+message CSSetUserDesc {
+    required int64 uuid = 1;                                       //玩家唯一标示
+    optional string sDesc = 2;                                     //用户签名
+}
+
+message SCSetUserDescRsp {
+    required ERROR_CODE_TYPE eErrCode = 1;                          //0成功，1失败
+    optional int64 uuid = 2;                                        //玩家唯一标示 
+    optional string sDesc = 3;                                      //设置以后的用户签名
+}
+///////////////////////////////////////////////////////////////////////////
+//好友相关接口
+//////////////////////////////////////////////////////////////////////////
+//上传的需要匹配的用户结构体
+message UploadUserInfoNet{
+    required string strIDMD5=1;                         //用户ID的MD5(countcode+phonenumber)
+    required ID_TYPE eType = 2;                         //ID类型，详见ID_TYPE
+    required UPLOAD_ACTION_TYPE eUploadActionType=3;
+    optional string sNickname = 4;                      //用户昵称
+    optional string sIcon = 5;                          //用户头像
+    optional int32 iGender = 6;                         //用户性别
+    optional string sPhonenumber = 7;                   //用户的手机号
+};
+
+//[玩家游戏信息]
+message UserFriendInfoNet
+{
+    optional UserBaseInfoNet stUserBaseInfo=1;
+    required USER_STATE eUserState=2;
+    required USER_FRIEND_STATE eFriendState=3;
+    required int64 lRoomId=4;                           //所在房间ID
+    optional int32 iMute=5;                             //聊天室静音选项
+    optional int32 iVibrate=6;                          //聊天室静音选项
+};
+
+//[上传互粉好友]
+message CSUploadFriendRelation
+{
+    required int64 uuid = 1;
+    required UPLOAD_FRIEND_RELATION_TYPE eUploadType = 2;
+    repeated UploadUserInfoNet vFriendsInfo = 3;
+};
+
+message SCUploadFriendRelationRsp
+{
+    required ERROR_CODE_TYPE eErrCode = 1;
+    required UPLOAD_FRIEND_RELATION_TYPE eUploadType = 2;
+    repeated UserFriendInfoNet vFriendsInfo = 3;
+};
+
+//[获取各种状态的好友 好友/邀请/被邀请](俱乐部也是好友的一种)
+message CSGetFriendStatus
+{
+    required int64 uuid = 1;
+    required USER_FRIEND_STATE eStatus = 2;//返回各种好友的列表 0 全部状态好友 1代表是正式好友 2 别人邀请我的 3 我邀请别人的
+};
+
+message SCGetFriendStatusRsp
+{
+    required ERROR_CODE_TYPE eErrCode = 1;
+    repeated UserFriendInfoNet vFriendsInfo = 2;
+};
+
+//[加入好友邀请]
+message CSInviteAction{
+    required int64 uuid = 1;  			// 自己的uuid
+    required int64 frienduuid=2;        // 邀请好友的uuid
+    required MSG_ACT ePartyAct = 3; 	// 邀请动作
+    optional string sHint = 4;          // 备注，再邀请好友的时候有用
+};
+
+message SCInviteActionRsp {
+required ERROR_CODE_TYPE eErrCode = 1;						//0成功，1失败
+    optional UserFriendInfoNet  stInviteUser = 2;         	//请求的对方信息
+    optional USER_FRIEND_STATE bState = 3;          //请求后对方状态 //0:未邀请 1:已邀请 2:已是好友 3:曾拒绝 4:被邀请 5:已解除好友关系 6:对方未开通爱享
+    optional string strMessage = 4; 		// 操作提示
+};
+
+//删除好友
+message CSRemoveFriend{
+    required int64 uuid = 1;
+    required int64 friendUuid=2;
+}
+
+message SCRemoveFriendRsp{
+    required ERROR_CODE_TYPE eErrCode = 1;
+    optional int64 friendUuid = 2;
+}
+
+//搜索好友
+message CSSearchFriend{
+    required int64 uuid = 1;
+    required SEARCH_TYPE eSearchType = 2;               //搜索类型
+    optional string sSearchWord = 3;                    //搜索关键词
+    optional int64 lSearchUuid = 4;                     //搜索uuid
+}
+
+message SCSearchFriendRsp{
+    required ERROR_CODE_TYPE eErrCode = 1;
+    repeated UserFriendInfoNet vUserFriendIfos=2;          //搜索出的好友
+}
+
+//[玩家状态] 主要用于在好友列表中的我的好友TAB中显示各种状态
+enum USER_STATE
+{
+    USER_STATE_OFFLINE = 1;		//离线
+    USER_STATE_ONLINE = 2; 		//在线，除了游戏中和房间中以外的状态
+    USER_STATE_GAMING = 3;		//游戏中
+    USER_STATE_ROOM = 4;		//在房间中，但是还没有开始游戏的状态
+};
+
+//[好友动作系统消息类型]
+enum FRIEND_MESSAGE_TYPE{
+    FRIEND_MESSAGE_INVITED = 1;//被邀请关系
+    FRIEND_MESSAGE_ACCEPT_FRIEND = 2;//成为好友的消息
+    FRIEND_MESSAGE_DENY_FRIEND  = 3; //被拒绝成为好友
+    FRIEND_MESSAGE_DELETE_FRIEND = 4;//被删除好友
+    FRIEND_MESSAGE_RECOMMAND_FRIEND = 5; //推荐好友
+};
+
+//好友消息结构体
+message FriendPushMsg
+{
+    required int64 lMsgID=1;                                //消息ID
+    required FRIEND_MESSAGE_TYPE eFriendMessageType = 2;    //好友相关系统消息类型
+    required UserBaseInfoNet stFromUser=3;                  //from
+    required UserBaseInfoNet stToUser=4;                    //to 单聊，启用这个字段
+    required string sMsg=5;                                 //这里面放置好友备注
+    optional int64 lCreateTime=6;                           //创建的时间，从1970年开始的毫秒
+};
+
+//下发friend相关消息
+message SCSystemFriendMsg{
+    repeated FriendPushMsg vMsgs=1;
+};
+
+//下发friend消息的回包，用于判断客户端是否已经收到消息
+message CSSystemFriendMsgRsp{
+    required int64 uuid=1;
+    repeated int64 vMsgIds=2;
+};
+
+//金币设置昵称
+message CSBuyNickname{
+    required int64 uuid = 1;
+    required string sNickname = 2;
+};
+
+message SCBuyNicknameRsp{
+    required ERROR_CODE_TYPE eErrCode = 1;
+    optional string sNickname=2;                    //用户昵称
+    optional int64 lCoin=3;                         //加完昵称后用户的钻石数量
+};
+
+//金币设置昵称
+message CSCheckNicknameStatus{
+    required int64 uuid = 1;
+};
+
+message SCCheckNicknameStatusRsp{
+    required ERROR_CODE_TYPE eErrCode = 1;
+    optional int32 bModifyed = 2;                    //是否被修改过
+    optional int64 lSpendCoin = 3;                   //消耗的钻石数量
+};
+
+//备注用户名
+message CSRemarkUserNickName{
+    required int64 uuid=1;                                                  //备注人的uuid
+    required int64 remarkUuid=2;                                            //被备注人的uuid
+    required string sRemarContent=3;                                        //被备注的内容
+    optional int64 lGameRoomID=4;                                   //牌局的id
+    optional string sAlias = 5;                                             // 为玩家添加的备注名
+};
+
+message SCRemarkUserNickNameRsp{
+    required ERROR_CODE_TYPE eErrCode=1;
+    optional int64 remarkUuid=2;                                            //被备注人的uuid
+    optional string sRemarContent=3;                                        //被备注的内容
+    optional int64 lGameRoomID=4;                                   //牌局的id
+    optional string sAlias = 5;                                             // 为玩家添加的备注名
+};
+
+//获取用户基本信息
+message CSGetUserBaseInfoByShowID
+{
+    required int64 uuid = 1;                //申请人的uuid
+    required string sShowID = 2;            //要获的用户的showid
+};
+
+message SCGetUserBaseInfoByShowIDRsp
+{
+    required ERROR_CODE_TYPE eErrCode = 1;
+    required string sShowID = 2;                //要获的用户的showid
+    required string strCover = 3;               //头像
+    optional string strNick = 4;              	//昵称或者备注
+    optional int32 iGender = 5;                 //性别 0是女，1是男，好记，你们懂的
+    required int64 uuid = 6;                    //要获的用户的uuid
+};
+
+// 玩家备注名数据结构
+message MyAliasData {
+    required int64 uuid = 1;                                // 被添加备注名的玩家uuid
+    required string sAlias = 2;                             // 备注名内容
+}
+
+// 获取玩家全部备注名数据
+message CSGetAllMyAliasData {
+    required int64 uuid = 1;                                // 玩家自身uuid
+};
+
+// 获取玩家全部备注名数据回包
+message SCGetAllMyAliasDataRsp {
+    required ERROR_CODE_TYPE eErrCode = 1;
+    repeated MyAliasData vMyAliasData = 2;                  // 玩家全部备注名数据
+};
+
+// 上传个人四色牌面设置项，若需设置项信息请从带有DefaultSettingInfoNet的命令中获取
+message CSSetFourColorDeckSettings {
+    required int64 uuid = 1;                                // 玩家自身uuid
+    required int32 iEnabled = 2;                            // 是否启用四色牌面显示
+};
+
+// 上传个人四色牌面设置项回包
+message SCSetFourColorDeckSettingsRsp {
+    required ERROR_CODE_TYPE eErrCode = 1;
+    required int64 uuid = 2;                                // 玩家自身uuid
+    required int32 iEnabled = 3;                            // 是否启用四色牌面显示
+};
+
+// 上传个人“牌局静音”设置项，若需设置项信息请从带有DefaultSettingInfoNet的命令中获取
+message CSSetGamingMute {
+    required int64 uuid = 1;                                // 玩家自身uuid
+    required int32 iEnabled = 2;                            // 是否启用四色牌面显示
+};
+
+// 上传个人“牌局静音”设置项回包
+message SCSetGamingMuteRsp {
+    required ERROR_CODE_TYPE eErrCode = 1;
+    required int64 uuid = 2;                                // 玩家自身uuid
+    required int32 iEnabled = 3;                            // 是否启用四色牌面显示
+};
+
+// 上传个人“聊天静音”设置项，若需设置项信息请从带有DefaultSettingInfoNet的命令中获取
+message CSSetChattingMute {
+    required int64 uuid = 1;                                // 玩家自身uuid
+    required int32 iEnabled = 2;                            // 是否启用四色牌面显示
+};
+
+// 上传个人“聊天静音”设置项回包
+message SCSetChattingMuteRsp {
+    required ERROR_CODE_TYPE eErrCode = 1;
+    required int64 uuid = 2;                                // 玩家自身uuid
+    required int32 iEnabled = 3;                            // 是否启用四色牌面显示
+};
+
+// 上传个人“拉杆确认”设置项，若需设置项信息请从带有DefaultSettingInfoNet的命令中获取
+message CSSetRaiseAssistant {
+    required int64 uuid = 1;                                // 玩家自身uuid
+    required int32 iEnabled = 2;                            // 是否启用四色牌面显示
+};
+
+// 上传个人“拉杆确认”设置项回包
+message SCSetRaiseAssistantRsp {
+    required ERROR_CODE_TYPE eErrCode = 1;
+    required int64 uuid = 2;                                // 玩家自身uuid
+    required int32 iEnabled = 3;                            // 是否启用四色牌面显示
+};
+
+// 上传个人“自定义快捷加注”设置项，若需设置项信息请从带有DefaultSettingInfoNet的命令中获取
+message CSSetRaiseShortcuts {
+    required int64 uuid = 1;                                        // 玩家自身uuid
+    repeated RaiseShortcutsOptions vRaiseShortcutsOptions = 2;      // 个人“自定义加注按钮”数据结构，当前版本限定包含且仅包含5个元素、iOptionIndex取值[0,4]
+    required GAME_ROOM_TYPE eGameRoomType = 3;                      // 牌局类型，当前版本后台仅识别是否为GAME_ROOM_TYPE中的GAME_ROOM_OMAHA来存储设置项
+};
+
+// 个人“自定义加注按钮”数据结构
+message RaiseShortcutsOptions {
+    required int32 bFixedRatio = 1;                         // 是否采用固定分子分母的形式，取值范围[0,1]，1代表仅提供iRatioUp和iRatioDown字段，0代表仅提供iCustomized字段
+    required int32 iOptionIndex = 2;                        // 个人“自定义加注按钮”序号，取值范围从0起计
+    optional int32 iRatioUp = 3;                            // 分子数值，取值范围大于0小于等于int32最大值
+    optional int32 iRatioDown = 4;                          // 分母数值，取值范围大于0小于等于int32最大值
+    optional int64 iCustomized = 5;                         // 特殊值或自定义数值，取值范围[-999,-1,(0,+∞)]，-999代表“All-in”，-1代表“无”，(0,+∞)暂留作备用
+}
+
+// 上传个人“自定义快捷加注”设置项回包
+message SCSetRaiseShortcutsRsp {
+    required ERROR_CODE_TYPE eErrCode = 1;
+    required int64 uuid = 2;                                        // 玩家自身uuid
+    repeated RaiseShortcutsOptions vRaiseShortcutsOptions = 3;      // 个人“自定义加注按钮”数据结构，当前版本限定包含且仅包含5个元素、iOptionIndex取值[0,4]
+    required GAME_ROOM_TYPE eGameRoomType = 4;                      // 牌局类型，后台将直接赋值上传时的数值
+};
+
+// 上传个人“桌面风格”设置项，若需设置项信息请从带有DefaultSettingInfoNet的命令中获取
+message CSSetTableTheme {
+    required int64 uuid = 1;                                // 玩家自身uuid
+    required int32 iOrdinal = 2;                            // 指定“桌面风格”对应的序号，后端负责原样保存前端上传的数值
+};
+
+// 上传个人“桌面风格”设置项回包
+message SCSetTableThemeRsp {
+    required ERROR_CODE_TYPE eErrCode = 1;
+    required int64 uuid = 2;                                // 玩家自身uuid
+    required int32 iOrdinal = 3;                            // 指定“桌面风格”对应的序号，后端负责原样保存前端上传的数值
+};

@@ -1,0 +1,223 @@
+// See README.txt for information and build instructions.
+
+import "client_proto/TexasPokerCommon.proto";
+
+package texaspoker;
+
+option java_package = "com.texaspoker.moment";
+option java_outer_classname = "TexasPokerHttpTransaction";
+
+
+/////////////////////////////////////////////////////////////////////////////////
+//商店相关协议
+//////////////////////////////////////////////////////////////////////////////////
+// [货币结算单位]
+enum UNIT_TYPE
+{
+    UNIT_TYPE_COIN = 1; //用金币结算
+    UNIT_TYPE_POPULARITY = 2; //用人气进行结算
+};
+
+// [支付方式]
+enum PAYMENT_TYPE
+{
+    PAYMENT_TYPE_WEIXIN = 1;                            //微信支付
+    PAYMENT_TYPE_ZHIFUBAO = 2;                          //淘宝支付
+};
+
+// [订单状态]
+enum ORDER_TYPE
+{
+    ORDER_TYPE_ORDERED = 1;                             //已下订单，但是还没有支付
+    ORDER_TYPE_PAIDED = 2;                              //已经支付
+    ORDER_TYPE_ADDED = 3;                               //已经添加
+};
+
+// [商品类型单位]
+enum ITEM_TYPE
+{
+    ITEM_TYPE_HOT = 1;          //热门商品类型
+    ITEM_TYPE_NEW = 2;          //最新商品类型
+    ITEM_TYPE_CHEAP = 3;        //特惠商品类型
+    ITEM_TYPE_NORMAL = 0;       //普通商品类型
+};
+
+//金币数据机构，主要是为了示意，客户端暂时不用到这个数据结构
+//购买金币协议
+message CSBuyCoin {
+    required int64 uuid = 1;
+    required int32 iCoinStoreItemID=2;				//道具ID
+    required int32 iMobleSystem=3;					//系统
+    optional bytes encodingStr=4;                  //验证票据信息
+};
+
+message SCBuyCoinRsp {
+    required ERROR_CODE_TYPE eErrCode=1;
+    optional int64 lCoin=2;                                     //购买后玩家的金币数量
+    optional UserBaseInfoNet stUserBaseInfo=3;                  //用户的baseinfo信息
+    optional int32 iMaxLevel=4;                                 //用户的等级
+    optional int32 iMaxClubNums = 5;                            //可以最多创建的俱乐部
+    optional int32 iFavoriteNum = 6;                            //最大可收藏牌局数量
+};
+
+
+//购买道具协议
+message CSBuySellingItem{
+    required int64 uuid=2;
+    required int32 iSellingItemID=1;
+};
+
+message SCBuySellingItemRsp{
+    required ERROR_CODE_TYPE eErrCode=1;
+    repeated GameItemInfo vItemsList=2;                         //目前用户具有的道具列表，所有道具
+    optional UserBaseInfoNet stUserBaseInfo=3;                  //用户的baseinfo信息
+    optional int32 iMaxLevel=4;                                 //用户的等级
+    optional int32 iMaxClubNums = 5;                            //可以最多创建的俱乐部
+    optional int32 iFavoriteNum = 6;                            //最大可收藏牌局数量
+};
+
+//获取道具协议
+message CSGetItemList{
+    required int64 uuid=1;
+};
+
+message SCGetItemListRsp{
+    required ERROR_CODE_TYPE eErrCode=1;
+    repeated GameItemInfo vItemsList=2;
+};
+
+message CoinStoreItemInfo{
+    required int32 iCoinStoreItemID=1;                      //金币商品ID
+    required string sCoinStoreItemName=2;					//金币商品名称
+    optional string sCoinStoreItemIcon=3;					//金币商品图标
+    optional int32 iCoinStoreItemCost=4;					//金币商品的钱数
+    optional string sCoinStoreItemDescription=5;			//金币商品的描述
+    optional string sAdditionalInfo=6;                      //金币商品的附加信息
+    optional ITEM_TYPE  eCoinStoreItemType=7;               //金币商品的类型
+    optional string  sProductID=8;                          //商品在app store的id
+    optional string  sDisplayPrice=9;                       //商品显示的价格
+};
+
+//商店中卖的道具的结构体
+message SellingItemInfo
+{
+    required int32 iSellingItemID=1;                //商店道具ID
+    required string sSellingItemName=2;				//商店道具名称
+    optional string sSellingItemIcon=3;             //商店道具图标
+    optional ITEM_TYPE eSellingItemType=4;          //商店道具类型
+    optional int32 iSellingItemCost=5;              //商店道具价格
+    optional string sSellingItemDescription=6;		//商店道具描述
+    optional UNIT_TYPE eSellingStoreUnitType=7;     //商店道具的结算单位
+    optional string sSellingItemDetailDescription=8;//商店道具详细描述
+    optional string sProductID=9;                   //商店的PRODUCTID
+};
+
+//获取金币列表，客户端暂时不用，直接用appstore的接口获取
+message CSGetCoinStoreList
+{
+    required int64 uuid=1;
+    required int32 iMobleSystem=2;
+};
+
+message SCGetCoinStoreListRsp
+{
+    required ERROR_CODE_TYPE eErrCode=1;
+    repeated CoinStoreItemInfo vCoinItemsList=2;
+};
+
+
+//获取道具信息列表
+message CSGetSellingItemList{
+    required int64 uuid=1;
+    required int32 iGetType=2;              //分类型获取道具 0代表素有道具
+};
+
+message SCGetSellingItemListRsp
+{
+    required ERROR_CODE_TYPE eErrCode=1;
+    optional int32 iGetType=2;
+    repeated SellingItemInfo vSellingItemList=3;
+};
+
+//管理员添加货币
+message CSAdminAddCoin{
+    required int64 uuid=1;                                      //聊天室的创建者
+    required int64 lAddedUuid=2;                                //聊天室的创建者
+    required int64 lCoin=3;                                     //添加的金币
+    required int64 lPopularity=4;                               //聊天室的创建者
+};
+
+message SCAdminAddCoinRsp{
+    required ERROR_CODE_TYPE eErrCode = 1;                                                  //命令是否成功 0 成功 1 不成功
+};
+
+message CSAdminAddClubFund{
+    required int64 uuid=1;                                              //用户的uuid
+    required int64 lClubID=2;                                           //club ID
+    required int64 lFund=3;                                             //添加fund数量
+};
+
+message SCAdminAddClubFundRsp{
+    required ERROR_CODE_TYPE eErrCode = 1;                              //命令是否成功 0 成功 1 不成功
+    optional ClubBaseInfo stClubBaseInfo = 2;                           //俱乐部ID
+};
+
+//////////////////////////////////////////android相关购买//////////////////////////////////////
+// [微信订单基本信息]
+message WXOrderInfo{
+    required string lPrepayId = 1;                                       //微信的预支付订单号
+    optional string sNonceStr = 2;                                      //微信随机码
+    optional int64 lTimeStamp = 3;                                      //微信时间戳
+    optional string sSign = 4;                                          //微信签名
+};
+
+// [订单基本信息]
+message AndroidOrderInfo
+{
+    required int64 lOrderID=1;                                          //订单号，废弃
+    required int32 iCoinStoreItemID=2;                                  //道具ID
+    optional int64 lOrderTime = 3;                                      //订单下单时间
+    optional ORDER_TYPE eOrderType = 4;                                 //订单状态
+    optional PAYMENT_TYPE ePaymentType = 5;                             //订单支付方式
+    optional WXOrderInfo stWXOrderInfo = 6;                             //微信的支付订单
+    optional string sOrderID=7;                                         //订单号
+};
+
+//进行微信支付之前的步骤
+message CSPreBuyCoinAndroid {
+    required int64 uuid = 1;
+    required int32 iCoinStoreItemID=2;                                  //道具ID
+    required int32 iMobleSystem=3;                                      //系统
+};
+
+message SCPreBuyCoinAndroidRsp {
+    required ERROR_CODE_TYPE eErrCode=1;
+    optional AndroidOrderInfo stAndroidOrderInfo=2;                     //生成的订单，供微信支付
+};
+
+//进行微信支付之前的步骤
+message CSPreBuyCoinAndroidV2 {
+    required int64 uuid = 1;
+    required int32 iCoinStoreItemID=2;                                  //道具ID
+    required int32 iMobleSystem=3;                                      //系统
+};
+
+message SCPreBuyCoinAndroidV2Rsp {
+    required ERROR_CODE_TYPE eErrCode=1;
+    optional AndroidOrderInfo stAndroidOrderInfo=2;                     //生成的订单，供微信支付
+};
+
+//微信支付后获取用户状态
+message CSBuyCoinAndroid {
+    required int64 uuid = 1;
+    required int32 iCoinStoreItemID=2;                                  //道具ID
+    optional string sPurchaseData=3;                                    //购买信息
+    optional string sPurchaseSignature=4;                               //购买签名
+};
+
+message SCBuyCoinAndroidRsp {
+    required ERROR_CODE_TYPE eErrCode=1;
+    optional ORDER_TYPE eOrderType = 2;                                  //订单状态
+    optional int64 lCoin = 3;                                            //购买后金币的数量
+    optional int64 lOrderID=4;                                           //购买的订单ID
+};

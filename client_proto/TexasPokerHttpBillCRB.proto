@@ -1,0 +1,122 @@
+import "client_proto/TexasPokerCommon.proto";
+
+package texaspoker;
+
+option java_package = "com.texaspoker.moment";
+option java_outer_classname = "TexasPokerHttpBillCrb";
+
+//加勒比详细账单结构
+message CrbBillInfoNet {
+    required int64 lBillID = 1;                                                             // 账单 ID
+    optional int32 bOwnerDeleted = 2;                                                       // 账单是否已被玩家删除
+    optional string sRoomName = 3;                                                          // 账单记录的牌局的名称
+    optional UserBaseInfoNet stCreateUserBaseInfo = 4;                                      // 牌局创建者信息
+    optional int64 lCreateTime = 5;                                                         // 创建房间时间时间戳，毫秒
+    optional int64 lStartTime = 6;                                                          // 开始游戏时间时间戳，毫秒
+    optional int64 lMinBet = 7;                                                             // 最小下注值
+    optional int64 lMaxBet = 8;                                                             // 最大下注值
+    optional int64 lDuration = 9;                                                           // 牌局持续时间
+    optional int32 iRoomSeats = 10;                                                         // 座位数
+    optional int64 lTotalBuyin = 11;                                                        // 牌局总带入
+    optional int64 lTotalGameNum = 12;                                                      // 牌局总手数
+    repeated UserCrbBillInfoNet vUserCrbBillInfoNet = 13;                                   // 每位参与玩家游戏得分数据
+    optional CREATE_ROOM_TYPE eCreateRoomType = 14;                                         // 牌局创建类型
+    optional string sFromText = 15;                                                         // 牌局来源信息
+    optional int64 lFromRoomId = 16;                                                        // 牌局来源 ID
+    optional int64 lSyncedLeagueId = 17;                                                    // 已同步的联盟 ID
+    optional string sSyncedLeagueName = 18;                                                 // 已同步的联盟名称
+    optional int64 lProfitStacks = 19;                                                      // 用户盈利筹码
+    optional int64 lMaxPoint = 20;                                                          // 单局最大分值
+    optional int64 lPotResult =21;                                                          // 彩池输赢结果
+};                      
+
+//加勒比账单外层结构体 主要是联盟相关内容                       
+message CrbBillBaseInfoNet{
+    optional CrbBillInfoNet stCrbBillInfoNet = 1;                                           // 加勒比具体账单
+    optional int32 bClubManager=2;                                                          // 俱乐部局（包括联盟局），获取账单的用户是否为管理员
+    optional string sFromClubName=3;                                                        // 来源俱乐部昵称
+    optional string sFromClubUrl=4;                                                         // 来源俱乐部头像
+    optional string sFromClubCreatorName=5;                                                 // 来源俱乐部创建昵称
+    optional int64 lFromClubCreatorNameUuid=6;                                              // 来源俱乐部创建Uuid
+    optional string sBillUrl=7;                                                             // 战绩详情url
+    optional string sBillShareUrl=8;                                                        // 战绩详情分享url
+};                      
+                        
+//加勒比玩家个人游戏得分数据                        
+message UserCrbBillInfoNet {
+    required int64 uuid = 1;                                                                // 玩家 ID
+    optional int64 lTotalBuyStacks = 2;                                                     // 玩家带入记分牌
+    optional int64 lRemainBuyStacks = 3;                                                    // 玩家剩余记分牌
+    optional int64 lClubId = 4;                                                             // 俱乐部 ID
+    optional string sClubName = 5;                                                          // 俱乐部名称
+    optional int32 bDealer = 6;                                                             // 是否为庄家，庄家为1
+    optional int64 lDealerProfitStacks = 7;                                                 // 做庄盈亏
+    optional int64 lPotAnte = 8;                                                            // 玩家彩池下注总金额
+    optional int64 lWinPoolNum = 9;                                                         // 玩家彩池赔付总金额
+};
+
+// 分享Crb账单信息
+message ShareCrbBillInfoNet{
+    required CrbBillBaseInfoNet stCrbBillBaseInfoNet=1;                                     // 分享的账单信息
+    optional int64 lShareUuid=2;                                                            // 分享人的uuid
+};
+
+//获取实时账单信息，游戏内调用
+message CSGetCrbBillInfoByRoomID{
+    required int64 uuid=1;                                                                  // 要获取账单的用户
+    optional int64 lRoomID=2;                                                               // 要获取的房间的账单
+};
+
+message SCGetCrbBillInfoByRoomIDRsp{
+    required ERROR_CODE_TYPE eErrCode=1;
+    optional CrbBillBaseInfoNet stCrbBillBaseInfoNet=2;                                     // 用户的baseinfo信息
+    repeated UserBaseInfoNet vPlays=3;                                                      // 玩家列表
+    repeated UserBaseInfoNet vStandBysOnline=4;                                             // 旁观在线观列表
+    repeated UserBaseInfoNet vStandBysOffline=5;                                            // 旁观不在线观列表
+    optional int64 lGameRoomID=6;                                                           // 牌局的id
+};
+
+//删除账单,暂时不用
+message CSRemoveCrbBill{
+    required int64 lBillID=1;                                                               // 要删除的账单的ID
+    required int64 uuid=2;                                                                  // 要删除的账单的用户的uuid
+};    
+message SCRemoveCrbBillRsp{ 
+    required ERROR_CODE_TYPE eErrCode=1;    
+    optional int64 lBillID=2;                                                               // 要删除的账单的ID
+};
+
+//获取Crb账单列表 战绩列表
+message CSGetCrbBillInfos{
+    required int64 uuid=1;                                                                  // 要获取账单的用户
+    optional int64 lClubId = 2;                                                             // 俱乐部 ID, 不限制填0
+    optional int64 lNewestTime=3;                                                           // 客户端账单中最新的那个，0代表获取最新的iNum条，如果有数值，则获取这个时间以后的iNum条
+    optional int32 iNum = 4;                                                                // 获取数量
+    required string sTimeZoneId = 5;                                                        //客户端所处时区ID的字符串，例如"Asia/Shanghai"，请使用java获取或转换，用于确定1/7/30日战绩统计的准确日期划分
+};
+message SCGetCrbBillInfosRsp{
+    required ERROR_CODE_TYPE eErrCode=1;
+    optional int64 lClubId = 2;                                                             // 俱乐部 ID, 不限制填0
+    optional int32 iNum = 3;                                                                // 获取账单数量
+    repeated CrbBillBaseInfoNet vCrbBillBaseInfoNet = 4;                                    // 大菠萝账单数据
+    optional int64 lNewestTime = 5;                                                         // 客户端账单中最新的那个，0代表获取最新的iNum条，如果有数值，则获取这个时间以后的iNum条
+};
+
+// 获取一个已经结束的具体一个加勒比账单，这个不用，加勒比战绩详情采用web页面来做，客户端访问CrbBillBaseInfoNet中的sBillUrl
+message CSGetCrbBillInfoByBillID {
+    required int64 uuid = 1;                                                                // 要获取账单的用户
+    required int64 lBillID=2;                                                               // 账单ID
+    optional int32 iShareFlag = 3;                                                          // 是否分享
+};                              
+message SCGetCrbBillInfoByBillIDRsp {                                
+    required ERROR_CODE_TYPE eErrCode = 1;                              
+    optional CrbBillBaseInfoNet stCrbBillBaseInfoNet = 2;                               
+    optional int32 iShareFlag = 3;                                                          // 是否分享
+};
+
+
+
+
+
+
+

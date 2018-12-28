@@ -1,0 +1,47 @@
+// See README.txt for information and build instructions.
+
+import "server_proto/TexasPokerMTTGameService.proto";
+
+package texaspoker;
+
+option java_package = "com.texaspoker.moment";
+option java_outer_classname = "TexasPokerMttRankService";
+
+message MTTPlayerInfo{
+	 required string sPlayerNickname = 1;                //玩家昵称
+     optional string sBonus=2;                           //奖励信息
+}
+
+//获取一场比赛的排名信息
+message GetMTTRankInfoRequest{
+    required int64 lRoomID=1;                                   //MTT比赛编号
+    optional string sGameName = 2;                              //MTT比赛名称
+    optional int64 lGameTime = 3;                               //MTT比赛开始时间
+	optional string sGamePool = 4;                               //总奖池
+	optional int32 iPlayerNum = 5;                              //参数人数
+	optional int32 iAward =6;                                   //奖励圈
+	optional string sFirstName = 7;                             //第一名昵称
+	optional string sSecondName = 8;                            //第二名昵称
+	optional string sThirdName = 9;                             //第三名昵称
+	optional string sFirstImg = 10;                             //第一名头像
+	optional string sSecondImg = 11;                            //第二名头像
+	optional string sThirdImg = 12;                             //第三名头像
+	repeated MTTPlayerInfo vPlayerRank =13;                     //玩家排名列表，从第一名开始
+	optional int32 ilanguage = 14;                              //国际化语言类型 1：简体 2：英文 3：繁体
+	optional CMSMTTGameInfo stCMSMTTGameInfo = 15;              //比赛详细信息
+	
+};
+
+message GetMTTRankInfoResponse{
+    required int32 iErrCode=1;                                // 0:成功 1：失败
+    optional string sUrl = 2;                                //排名页面访问链接
+};
+
+
+
+service MttRankService {
+    rpc getMTTRankInfo(GetMTTRankInfoRequest) returns (GetMTTRankInfoResponse);
+ 
+};
+
+option java_generic_services = true;

@@ -1,0 +1,86 @@
+package texaspoker;
+
+import "dubbo_server_proto/TexasPokerCMSCommonDubbo.proto";
+
+option java_package = "com.texaspoker.moment";
+option java_outer_classname = "TexasPokerMttDubbo";
+
+////////////////////////////////////////////////////////////////////////////
+// MTT
+////////////////////////////////////////////////////////////////////////////
+
+//CMS创建俱乐部MTT牌局
+message CreateCMSClubMTTRequest{
+    required int64 uuid=1;                                                                         //聊天室的创建者
+    optional CMSClubMTTGameInfo stCMSClubMTTGameInfo =2;                                           //MTT创建参数结构体
+};
+
+message CreateCMSClubMTTResponse{
+    required int32 iErrorCode = 1;                                                                 //成功码  1不成功
+    optional int64 lRoomID=2;                                                                      //比赛ID
+};
+
+//通过MTTRoomID获取MTT的基本信息
+message GetCMSClubMTTGameRoomBaseInfoRequest{
+    required int64 lMTTGameRoomID=1;                                                                //MTT RoomID
+    optional int64 uuid=2;
+};
+
+message GetCMSClubMTTGameRoomBaseInfoResponse{
+    required int32 iErrorCode = 1;                                                                 //成功码  1不成功
+    optional CMSClubMTTGameRoomBaseInfo stCMSClubMTTGameRoomBaseInfo=2;
+};
+
+//取消报名MTT牌局
+message CancelCMSClubMTTGameRoomRequest{
+    required int64 uuid=1;                                                                          //用户的uuid
+    required int64 lMTTGameRoomID=2;                                                                //MTT牌局的id
+};
+
+message CancelCMSClubMTTGameRoomResponse{
+    required int32 iErrorCode = 1;                                                                 //成功码  1不成功
+    optional CMSClubMTTGameRoomBaseInfo stCMSClubMTTGameRoomBaseInfo = 2;                           //MTT牌局的信息
+};
+
+//通过ID获取MTT玩家信息（最多1000人）
+message GetCMSClubMTTUserInfosByRoomIDRequest
+{
+    required int64 lMTTGameRoomID=1;                                                                //MTT RoomID
+    optional int64 uuid=2;                                                                          //获取的用户的uuid
+    optional int32 iOffset=3;                                                                       //获取用户的偏移量，从第几个用户开始获取
+    optional int32 iNum=4;                                                                          //获取的用户数量，如果本参数为0，则返回所有的变量
+};
+
+message GetCMSClubMTTUserInfosByRoomIDResponse{
+    required int32 iErrorCode = 1;                                                                 //成功码  1不成功
+    optional CMSClubMTTUserInfos stCMSClubMTTUserInfos = 2;                                                       //MTT的玩家信息
+    optional int32 iOffset=3;                                                                       //获取用户的偏移量，从第几个用户开始获取,直接赋值客户端带上来的数据
+    optional MTT_GAME_STATUS eMTTGameStatus = 4;                                                    //MTT牌局状态
+    optional int32 iCurrentBlindLevel = 5;                                                          //当前的盲注级别
+};
+
+//获取某一牌局账单信息
+message GetCMSClubMTTBillInfoByRoomIDRequest{
+    required int64 uuid=1;                                      //要获取账单的用户
+    optional int64 lRoomID=2;                                   //要获取的房间的账单
+    optional int32 iOffset = 3;                                 //获取的偏移量
+    optional int32 iNum = 4;                                    //获取数量，当给0是，为默认值，是20个
+};
+
+message GetCMSClubMTTBillInfoByRoomIDResponse{
+    required int32 iErrorCode = 1;                                                                 //成功码  1不成功
+    optional CMSClubMTTBillInfoNet stCMSClubMTTBillInfoNet=2;                  //获取的MTT战绩情况
+    optional int32 iTotalNum = 3;                                //战绩总人数
+};
+
+service MttService {
+    // MTT
+    rpc createCMSClubMTT(CreateCMSClubMTTRequest)returns(CreateCMSClubMTTResponse);
+    rpc getCMSClubMTTGameRoomBaseInfo(GetCMSClubMTTGameRoomBaseInfoRequest) returns (GetCMSClubMTTGameRoomBaseInfoResponse);
+    rpc cancelCMSClubMTTGameRoom (CancelCMSClubMTTGameRoomRequest) returns (CancelCMSClubMTTGameRoomResponse);
+    rpc getCMSClubMTTUserInfosByRoomID(GetCMSClubMTTUserInfosByRoomIDRequest) returns (GetCMSClubMTTUserInfosByRoomIDResponse);
+    rpc getCMSClubMTTBillInfoByRoomID(GetCMSClubMTTBillInfoByRoomIDRequest) returns (GetCMSClubMTTBillInfoByRoomIDResponse);
+
+}
+
+option java_generic_services = true;
