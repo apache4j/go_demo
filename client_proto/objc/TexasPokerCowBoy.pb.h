@@ -877,24 +877,6 @@
 #endif
 
 typedef enum {
-  BET_POSITIONBetPositionWinStatBoyWin = 1,
-  BET_POSITIONBetPositionWinStatDeuce = 2,
-  BET_POSITIONBetPositionWinStatCowWin = 3,
-  BET_POSITIONBetPositionHandCardOnePair = 11,
-  BET_POSITIONBetPositionHandCardStraight = 12,
-  BET_POSITIONBetPositionHandCardFlush = 13,
-  BET_POSITIONBetPositionHandCardFlushStraight = 14,
-  BET_POSITIONBetPositionHandCardDoubleAce = 15,
-  BET_POSITIONBetPositionWinCardHighCardOrOnePair = 21,
-  BET_POSITIONBetPositionWinCardTwoPair = 22,
-  BET_POSITIONBetPositionWinCardFullHouse = 23,
-  BET_POSITIONBetPositionWinCardThreeOfAKindOrStraightOrFlush = 24,
-  BET_POSITIONBetPositionWinCardFourOfAKindOrStraightFlushOrRoyalFlush = 25,
-} BET_POSITION;
-
-BOOL BET_POSITIONIsValidValue(BET_POSITION value);
-
-typedef enum {
   CARD_TYPECardTypeHighCard = 1,
   CARD_TYPECardTypeOnePair = 2,
   CARD_TYPECardTypeTwoPair = 3,
@@ -941,14 +923,6 @@ typedef enum {
 } GAME_STATE;
 
 BOOL GAME_STATEIsValidValue(GAME_STATE value);
-
-typedef enum {
-  ROOM_STATERoomStateWait = 1,
-  ROOM_STATERoomStateStart = 2,
-  ROOM_STATERoomStateOver = 3,
-} ROOM_STATE;
-
-BOOL ROOM_STATEIsValidValue(ROOM_STATE value);
 
 typedef enum {
   WIN_STATEDeuce = 1,
@@ -1193,257 +1167,6 @@ BOOL WIN_STATEIsValidValue(WIN_STATE value);
 - (CowBoyGameRoomInfoBuilder*) clearStCowBoyBetInfos;
 @end
 
-@interface CowBoyGameRoomBaseInfo : PBGeneratedMessage {
-@private
-  BOOL hasLGameRoomId_:1;
-  BOOL hasLCreateTime_:1;
-  BOOL hasLStartTime_:1;
-  BOOL hasLEndTime_:1;
-  BOOL hasLDuration_:1;
-  BOOL hasLBetDuration_:1;
-  BOOL hasLRoomDuration_:1;
-  BOOL hasLLeagueId_:1;
-  BOOL hasLClubId_:1;
-  BOOL hasLMinBuyinChips_:1;
-  BOOL hasLMaxBuyinChips_:1;
-  BOOL hasLMinBankChips_:1;
-  BOOL hasLLimitRed_:1;
-  BOOL hasBBuyinControl_:1;
-  BOOL hasIMinBetRate_:1;
-  BOOL hasIMaxPlayerNumber_:1;
-  BOOL hasIAutoStartPlayerNumber_:1;
-  BOOL hasSGameRoomName_:1;
-  BOOL hasStCreaterBaseInfoNet_:1;
-  BOOL hasStCowBoyOddsAndLimitInfos_:1;
-  BOOL hasERoomState_:1;
-  BOOL hasECreateRoomType_:1;
-  BOOL hasEGameRoomType_:1;
-  SInt64 lGameRoomId;
-  SInt64 lCreateTime;
-  SInt64 lStartTime;
-  SInt64 lEndTime;
-  SInt64 lDuration;
-  SInt64 lBetDuration;
-  SInt64 lRoomDuration;
-  SInt64 lLeagueId;
-  SInt64 lClubId;
-  SInt64 lMinBuyinChips;
-  SInt64 lMaxBuyinChips;
-  SInt64 lMinBankChips;
-  SInt64 lLimitRed;
-  SInt32 bBuyinControl;
-  SInt32 iMinBetRate;
-  SInt32 iMaxPlayerNumber;
-  SInt32 iAutoStartPlayerNumber;
-  NSString* sGameRoomName;
-  UserBaseInfoNet* stCreaterBaseInfoNet;
-  CowBoyOddsAndLimitInfos* stCowBoyOddsAndLimitInfos;
-  ROOM_STATE eRoomState;
-  CREATE_ROOM_TYPE eCreateRoomType;
-  GAME_ROOM_TYPE eGameRoomType;
-}
-- (BOOL) hasLGameRoomId;
-- (BOOL) hasSGameRoomName;
-- (BOOL) hasStCreaterBaseInfoNet;
-- (BOOL) hasLCreateTime;
-- (BOOL) hasLStartTime;
-- (BOOL) hasLEndTime;
-- (BOOL) hasLDuration;
-- (BOOL) hasBBuyinControl;
-- (BOOL) hasIMinBetRate;
-- (BOOL) hasIMaxPlayerNumber;
-- (BOOL) hasERoomState;
-- (BOOL) hasStCowBoyOddsAndLimitInfos;
-- (BOOL) hasLBetDuration;
-- (BOOL) hasLRoomDuration;
-- (BOOL) hasECreateRoomType;
-- (BOOL) hasLLeagueId;
-- (BOOL) hasLClubId;
-- (BOOL) hasEGameRoomType;
-- (BOOL) hasIAutoStartPlayerNumber;
-- (BOOL) hasLMinBuyinChips;
-- (BOOL) hasLMaxBuyinChips;
-- (BOOL) hasLMinBankChips;
-- (BOOL) hasLLimitRed;
-@property (readonly) SInt64 lGameRoomId;
-@property (readonly, strong) NSString* sGameRoomName;
-@property (readonly, strong) UserBaseInfoNet* stCreaterBaseInfoNet;
-@property (readonly) SInt64 lCreateTime;
-@property (readonly) SInt64 lStartTime;
-@property (readonly) SInt64 lEndTime;
-@property (readonly) SInt64 lDuration;
-@property (readonly) SInt32 bBuyinControl;
-@property (readonly) SInt32 iMinBetRate;
-@property (readonly) SInt32 iMaxPlayerNumber;
-@property (readonly) ROOM_STATE eRoomState;
-@property (readonly, strong) CowBoyOddsAndLimitInfos* stCowBoyOddsAndLimitInfos;
-@property (readonly) SInt64 lBetDuration;
-@property (readonly) SInt64 lRoomDuration;
-@property (readonly) CREATE_ROOM_TYPE eCreateRoomType;
-@property (readonly) SInt64 lLeagueId;
-@property (readonly) SInt64 lClubId;
-@property (readonly) GAME_ROOM_TYPE eGameRoomType;
-@property (readonly) SInt32 iAutoStartPlayerNumber;
-@property (readonly) SInt64 lMinBuyinChips;
-@property (readonly) SInt64 lMaxBuyinChips;
-@property (readonly) SInt64 lMinBankChips;
-@property (readonly) SInt64 lLimitRed;
-
-+ (CowBoyGameRoomBaseInfo*) defaultInstance;
-- (CowBoyGameRoomBaseInfo*) defaultInstance;
-
-- (BOOL) isInitialized;
-- (void) writeToCodedOutputStream:(PBCodedOutputStream*) output;
-- (CowBoyGameRoomBaseInfoBuilder*) builder;
-+ (CowBoyGameRoomBaseInfoBuilder*) builder;
-+ (CowBoyGameRoomBaseInfoBuilder*) builderWithPrototype:(CowBoyGameRoomBaseInfo*) prototype;
-- (CowBoyGameRoomBaseInfoBuilder*) toBuilder;
-
-+ (CowBoyGameRoomBaseInfo*) parseFromData:(NSData*) data;
-+ (CowBoyGameRoomBaseInfo*) parseFromData:(NSData*) data extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
-+ (CowBoyGameRoomBaseInfo*) parseFromInputStream:(NSInputStream*) input;
-+ (CowBoyGameRoomBaseInfo*) parseFromInputStream:(NSInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
-+ (CowBoyGameRoomBaseInfo*) parseFromCodedInputStream:(PBCodedInputStream*) input;
-+ (CowBoyGameRoomBaseInfo*) parseFromCodedInputStream:(PBCodedInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
-@end
-
-@interface CowBoyGameRoomBaseInfoBuilder : PBGeneratedMessageBuilder {
-@private
-  CowBoyGameRoomBaseInfo* result;
-}
-
-- (CowBoyGameRoomBaseInfo*) defaultInstance;
-
-- (CowBoyGameRoomBaseInfoBuilder*) clear;
-- (CowBoyGameRoomBaseInfoBuilder*) clone;
-
-- (CowBoyGameRoomBaseInfo*) build;
-- (CowBoyGameRoomBaseInfo*) buildPartial;
-
-- (CowBoyGameRoomBaseInfoBuilder*) mergeFrom:(CowBoyGameRoomBaseInfo*) other;
-- (CowBoyGameRoomBaseInfoBuilder*) mergeFromCodedInputStream:(PBCodedInputStream*) input;
-- (CowBoyGameRoomBaseInfoBuilder*) mergeFromCodedInputStream:(PBCodedInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
-
-- (BOOL) hasLGameRoomId;
-- (SInt64) lGameRoomId;
-- (CowBoyGameRoomBaseInfoBuilder*) setLGameRoomId:(SInt64) value;
-- (CowBoyGameRoomBaseInfoBuilder*) clearLGameRoomId;
-
-- (BOOL) hasSGameRoomName;
-- (NSString*) sGameRoomName;
-- (CowBoyGameRoomBaseInfoBuilder*) setSGameRoomName:(NSString*) value;
-- (CowBoyGameRoomBaseInfoBuilder*) clearSGameRoomName;
-
-- (BOOL) hasStCreaterBaseInfoNet;
-- (UserBaseInfoNet*) stCreaterBaseInfoNet;
-- (CowBoyGameRoomBaseInfoBuilder*) setStCreaterBaseInfoNet:(UserBaseInfoNet*) value;
-- (CowBoyGameRoomBaseInfoBuilder*) setStCreaterBaseInfoNetBuilder:(UserBaseInfoNetBuilder*) builderForValue;
-- (CowBoyGameRoomBaseInfoBuilder*) mergeStCreaterBaseInfoNet:(UserBaseInfoNet*) value;
-- (CowBoyGameRoomBaseInfoBuilder*) clearStCreaterBaseInfoNet;
-
-- (BOOL) hasLCreateTime;
-- (SInt64) lCreateTime;
-- (CowBoyGameRoomBaseInfoBuilder*) setLCreateTime:(SInt64) value;
-- (CowBoyGameRoomBaseInfoBuilder*) clearLCreateTime;
-
-- (BOOL) hasLStartTime;
-- (SInt64) lStartTime;
-- (CowBoyGameRoomBaseInfoBuilder*) setLStartTime:(SInt64) value;
-- (CowBoyGameRoomBaseInfoBuilder*) clearLStartTime;
-
-- (BOOL) hasLEndTime;
-- (SInt64) lEndTime;
-- (CowBoyGameRoomBaseInfoBuilder*) setLEndTime:(SInt64) value;
-- (CowBoyGameRoomBaseInfoBuilder*) clearLEndTime;
-
-- (BOOL) hasLDuration;
-- (SInt64) lDuration;
-- (CowBoyGameRoomBaseInfoBuilder*) setLDuration:(SInt64) value;
-- (CowBoyGameRoomBaseInfoBuilder*) clearLDuration;
-
-- (BOOL) hasBBuyinControl;
-- (SInt32) bBuyinControl;
-- (CowBoyGameRoomBaseInfoBuilder*) setBBuyinControl:(SInt32) value;
-- (CowBoyGameRoomBaseInfoBuilder*) clearBBuyinControl;
-
-- (BOOL) hasIMinBetRate;
-- (SInt32) iMinBetRate;
-- (CowBoyGameRoomBaseInfoBuilder*) setIMinBetRate:(SInt32) value;
-- (CowBoyGameRoomBaseInfoBuilder*) clearIMinBetRate;
-
-- (BOOL) hasIMaxPlayerNumber;
-- (SInt32) iMaxPlayerNumber;
-- (CowBoyGameRoomBaseInfoBuilder*) setIMaxPlayerNumber:(SInt32) value;
-- (CowBoyGameRoomBaseInfoBuilder*) clearIMaxPlayerNumber;
-
-- (BOOL) hasERoomState;
-- (ROOM_STATE) eRoomState;
-- (CowBoyGameRoomBaseInfoBuilder*) setERoomState:(ROOM_STATE) value;
-- (CowBoyGameRoomBaseInfoBuilder*) clearERoomState;
-
-- (BOOL) hasStCowBoyOddsAndLimitInfos;
-- (CowBoyOddsAndLimitInfos*) stCowBoyOddsAndLimitInfos;
-- (CowBoyGameRoomBaseInfoBuilder*) setStCowBoyOddsAndLimitInfos:(CowBoyOddsAndLimitInfos*) value;
-- (CowBoyGameRoomBaseInfoBuilder*) setStCowBoyOddsAndLimitInfosBuilder:(CowBoyOddsAndLimitInfosBuilder*) builderForValue;
-- (CowBoyGameRoomBaseInfoBuilder*) mergeStCowBoyOddsAndLimitInfos:(CowBoyOddsAndLimitInfos*) value;
-- (CowBoyGameRoomBaseInfoBuilder*) clearStCowBoyOddsAndLimitInfos;
-
-- (BOOL) hasLBetDuration;
-- (SInt64) lBetDuration;
-- (CowBoyGameRoomBaseInfoBuilder*) setLBetDuration:(SInt64) value;
-- (CowBoyGameRoomBaseInfoBuilder*) clearLBetDuration;
-
-- (BOOL) hasLRoomDuration;
-- (SInt64) lRoomDuration;
-- (CowBoyGameRoomBaseInfoBuilder*) setLRoomDuration:(SInt64) value;
-- (CowBoyGameRoomBaseInfoBuilder*) clearLRoomDuration;
-
-- (BOOL) hasECreateRoomType;
-- (CREATE_ROOM_TYPE) eCreateRoomType;
-- (CowBoyGameRoomBaseInfoBuilder*) setECreateRoomType:(CREATE_ROOM_TYPE) value;
-- (CowBoyGameRoomBaseInfoBuilder*) clearECreateRoomType;
-
-- (BOOL) hasLLeagueId;
-- (SInt64) lLeagueId;
-- (CowBoyGameRoomBaseInfoBuilder*) setLLeagueId:(SInt64) value;
-- (CowBoyGameRoomBaseInfoBuilder*) clearLLeagueId;
-
-- (BOOL) hasLClubId;
-- (SInt64) lClubId;
-- (CowBoyGameRoomBaseInfoBuilder*) setLClubId:(SInt64) value;
-- (CowBoyGameRoomBaseInfoBuilder*) clearLClubId;
-
-- (BOOL) hasEGameRoomType;
-- (GAME_ROOM_TYPE) eGameRoomType;
-- (CowBoyGameRoomBaseInfoBuilder*) setEGameRoomType:(GAME_ROOM_TYPE) value;
-- (CowBoyGameRoomBaseInfoBuilder*) clearEGameRoomType;
-
-- (BOOL) hasIAutoStartPlayerNumber;
-- (SInt32) iAutoStartPlayerNumber;
-- (CowBoyGameRoomBaseInfoBuilder*) setIAutoStartPlayerNumber:(SInt32) value;
-- (CowBoyGameRoomBaseInfoBuilder*) clearIAutoStartPlayerNumber;
-
-- (BOOL) hasLMinBuyinChips;
-- (SInt64) lMinBuyinChips;
-- (CowBoyGameRoomBaseInfoBuilder*) setLMinBuyinChips:(SInt64) value;
-- (CowBoyGameRoomBaseInfoBuilder*) clearLMinBuyinChips;
-
-- (BOOL) hasLMaxBuyinChips;
-- (SInt64) lMaxBuyinChips;
-- (CowBoyGameRoomBaseInfoBuilder*) setLMaxBuyinChips:(SInt64) value;
-- (CowBoyGameRoomBaseInfoBuilder*) clearLMaxBuyinChips;
-
-- (BOOL) hasLMinBankChips;
-- (SInt64) lMinBankChips;
-- (CowBoyGameRoomBaseInfoBuilder*) setLMinBankChips:(SInt64) value;
-- (CowBoyGameRoomBaseInfoBuilder*) clearLMinBankChips;
-
-- (BOOL) hasLLimitRed;
-- (SInt64) lLimitRed;
-- (CowBoyGameRoomBaseInfoBuilder*) setLLimitRed:(SInt64) value;
-- (CowBoyGameRoomBaseInfoBuilder*) clearLLimitRed;
-@end
-
 @interface CowBoyBankInfo : PBGeneratedMessage {
 @private
   BOOL hasLCurrentBankChips_:1;
@@ -1502,131 +1225,6 @@ BOOL WIN_STATEIsValidValue(WIN_STATE value);
 - (SInt64) lCurrentBankChips;
 - (CowBoyBankInfoBuilder*) setLCurrentBankChips:(SInt64) value;
 - (CowBoyBankInfoBuilder*) clearLCurrentBankChips;
-@end
-
-@interface CowBoyOddsAndLimitInfos : PBGeneratedMessage {
-@private
-  BOOL hasLTotalChipsLimit_:1;
-  SInt64 lTotalChipsLimit;
-  NSMutableArray * vCowBoyOddsAndLimitInfoArray;
-}
-- (BOOL) hasLTotalChipsLimit;
-@property (readonly, strong) NSArray * vCowBoyOddsAndLimitInfo;
-@property (readonly) SInt64 lTotalChipsLimit;
-- (CowBoyOddsAndLimitInfo*)vCowBoyOddsAndLimitInfoAtIndex:(NSUInteger)index;
-
-+ (CowBoyOddsAndLimitInfos*) defaultInstance;
-- (CowBoyOddsAndLimitInfos*) defaultInstance;
-
-- (BOOL) isInitialized;
-- (void) writeToCodedOutputStream:(PBCodedOutputStream*) output;
-- (CowBoyOddsAndLimitInfosBuilder*) builder;
-+ (CowBoyOddsAndLimitInfosBuilder*) builder;
-+ (CowBoyOddsAndLimitInfosBuilder*) builderWithPrototype:(CowBoyOddsAndLimitInfos*) prototype;
-- (CowBoyOddsAndLimitInfosBuilder*) toBuilder;
-
-+ (CowBoyOddsAndLimitInfos*) parseFromData:(NSData*) data;
-+ (CowBoyOddsAndLimitInfos*) parseFromData:(NSData*) data extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
-+ (CowBoyOddsAndLimitInfos*) parseFromInputStream:(NSInputStream*) input;
-+ (CowBoyOddsAndLimitInfos*) parseFromInputStream:(NSInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
-+ (CowBoyOddsAndLimitInfos*) parseFromCodedInputStream:(PBCodedInputStream*) input;
-+ (CowBoyOddsAndLimitInfos*) parseFromCodedInputStream:(PBCodedInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
-@end
-
-@interface CowBoyOddsAndLimitInfosBuilder : PBGeneratedMessageBuilder {
-@private
-  CowBoyOddsAndLimitInfos* result;
-}
-
-- (CowBoyOddsAndLimitInfos*) defaultInstance;
-
-- (CowBoyOddsAndLimitInfosBuilder*) clear;
-- (CowBoyOddsAndLimitInfosBuilder*) clone;
-
-- (CowBoyOddsAndLimitInfos*) build;
-- (CowBoyOddsAndLimitInfos*) buildPartial;
-
-- (CowBoyOddsAndLimitInfosBuilder*) mergeFrom:(CowBoyOddsAndLimitInfos*) other;
-- (CowBoyOddsAndLimitInfosBuilder*) mergeFromCodedInputStream:(PBCodedInputStream*) input;
-- (CowBoyOddsAndLimitInfosBuilder*) mergeFromCodedInputStream:(PBCodedInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
-
-- (NSMutableArray *)vCowBoyOddsAndLimitInfo;
-- (CowBoyOddsAndLimitInfo*)vCowBoyOddsAndLimitInfoAtIndex:(NSUInteger)index;
-- (CowBoyOddsAndLimitInfosBuilder *)addVCowBoyOddsAndLimitInfo:(CowBoyOddsAndLimitInfo*)value;
-- (CowBoyOddsAndLimitInfosBuilder *)setVCowBoyOddsAndLimitInfoArray:(NSArray *)array;
-- (CowBoyOddsAndLimitInfosBuilder *)clearVCowBoyOddsAndLimitInfo;
-
-- (BOOL) hasLTotalChipsLimit;
-- (SInt64) lTotalChipsLimit;
-- (CowBoyOddsAndLimitInfosBuilder*) setLTotalChipsLimit:(SInt64) value;
-- (CowBoyOddsAndLimitInfosBuilder*) clearLTotalChipsLimit;
-@end
-
-@interface CowBoyOddsAndLimitInfo : PBGeneratedMessage {
-@private
-  BOOL hasIOdd_:1;
-  BOOL hasIBetUpperLimit_:1;
-  BOOL hasEBetPosition_:1;
-  SInt32 iOdd;
-  SInt32 iBetUpperLimit;
-  BET_POSITION eBetPosition;
-}
-- (BOOL) hasEBetPosition;
-- (BOOL) hasIOdd;
-- (BOOL) hasIBetUpperLimit;
-@property (readonly) BET_POSITION eBetPosition;
-@property (readonly) SInt32 iOdd;
-@property (readonly) SInt32 iBetUpperLimit;
-
-+ (CowBoyOddsAndLimitInfo*) defaultInstance;
-- (CowBoyOddsAndLimitInfo*) defaultInstance;
-
-- (BOOL) isInitialized;
-- (void) writeToCodedOutputStream:(PBCodedOutputStream*) output;
-- (CowBoyOddsAndLimitInfoBuilder*) builder;
-+ (CowBoyOddsAndLimitInfoBuilder*) builder;
-+ (CowBoyOddsAndLimitInfoBuilder*) builderWithPrototype:(CowBoyOddsAndLimitInfo*) prototype;
-- (CowBoyOddsAndLimitInfoBuilder*) toBuilder;
-
-+ (CowBoyOddsAndLimitInfo*) parseFromData:(NSData*) data;
-+ (CowBoyOddsAndLimitInfo*) parseFromData:(NSData*) data extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
-+ (CowBoyOddsAndLimitInfo*) parseFromInputStream:(NSInputStream*) input;
-+ (CowBoyOddsAndLimitInfo*) parseFromInputStream:(NSInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
-+ (CowBoyOddsAndLimitInfo*) parseFromCodedInputStream:(PBCodedInputStream*) input;
-+ (CowBoyOddsAndLimitInfo*) parseFromCodedInputStream:(PBCodedInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
-@end
-
-@interface CowBoyOddsAndLimitInfoBuilder : PBGeneratedMessageBuilder {
-@private
-  CowBoyOddsAndLimitInfo* result;
-}
-
-- (CowBoyOddsAndLimitInfo*) defaultInstance;
-
-- (CowBoyOddsAndLimitInfoBuilder*) clear;
-- (CowBoyOddsAndLimitInfoBuilder*) clone;
-
-- (CowBoyOddsAndLimitInfo*) build;
-- (CowBoyOddsAndLimitInfo*) buildPartial;
-
-- (CowBoyOddsAndLimitInfoBuilder*) mergeFrom:(CowBoyOddsAndLimitInfo*) other;
-- (CowBoyOddsAndLimitInfoBuilder*) mergeFromCodedInputStream:(PBCodedInputStream*) input;
-- (CowBoyOddsAndLimitInfoBuilder*) mergeFromCodedInputStream:(PBCodedInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
-
-- (BOOL) hasEBetPosition;
-- (BET_POSITION) eBetPosition;
-- (CowBoyOddsAndLimitInfoBuilder*) setEBetPosition:(BET_POSITION) value;
-- (CowBoyOddsAndLimitInfoBuilder*) clearEBetPosition;
-
-- (BOOL) hasIOdd;
-- (SInt32) iOdd;
-- (CowBoyOddsAndLimitInfoBuilder*) setIOdd:(SInt32) value;
-- (CowBoyOddsAndLimitInfoBuilder*) clearIOdd;
-
-- (BOOL) hasIBetUpperLimit;
-- (SInt32) iBetUpperLimit;
-- (CowBoyOddsAndLimitInfoBuilder*) setIBetUpperLimit:(SInt32) value;
-- (CowBoyOddsAndLimitInfoBuilder*) clearIBetUpperLimit;
 @end
 
 @interface CowBoyHandResultInfo : PBGeneratedMessage {
@@ -1943,12 +1541,14 @@ BOOL WIN_STATEIsValidValue(WIN_STATE value);
   BOOL hasLDuration_:1;
   BOOL hasLLeagueId_:1;
   BOOL hasLLimitRed_:1;
+  BOOL hasLClubId_:1;
   BOOL hasIMaxPlayerNumber_:1;
   BOOL hasSRoomName_:1;
   SInt64 uuid;
   SInt64 lDuration;
   SInt64 lLeagueId;
   SInt64 lLimitRed;
+  SInt64 lClubId;
   SInt32 iMaxPlayerNumber;
   NSString* sRoomName;
 }
@@ -1958,12 +1558,14 @@ BOOL WIN_STATEIsValidValue(WIN_STATE value);
 - (BOOL) hasLLeagueId;
 - (BOOL) hasLLimitRed;
 - (BOOL) hasIMaxPlayerNumber;
+- (BOOL) hasLClubId;
 @property (readonly) SInt64 uuid;
 @property (readonly, strong) NSString* sRoomName;
 @property (readonly) SInt64 lDuration;
 @property (readonly) SInt64 lLeagueId;
 @property (readonly) SInt64 lLimitRed;
 @property (readonly) SInt32 iMaxPlayerNumber;
+@property (readonly) SInt64 lClubId;
 
 + (CSCreateCowBoyGameRoom*) defaultInstance;
 - (CSCreateCowBoyGameRoom*) defaultInstance;
@@ -2029,6 +1631,11 @@ BOOL WIN_STATEIsValidValue(WIN_STATE value);
 - (SInt32) iMaxPlayerNumber;
 - (CSCreateCowBoyGameRoomBuilder*) setIMaxPlayerNumber:(SInt32) value;
 - (CSCreateCowBoyGameRoomBuilder*) clearIMaxPlayerNumber;
+
+- (BOOL) hasLClubId;
+- (SInt64) lClubId;
+- (CSCreateCowBoyGameRoomBuilder*) setLClubId:(SInt64) value;
+- (CSCreateCowBoyGameRoomBuilder*) clearLClubId;
 @end
 
 @interface SCCreateCowBoyGameRoomRsp : PBGeneratedMessage {

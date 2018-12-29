@@ -41,6 +41,12 @@
 @class CmdResultBuilder;
 @class CoinStoreItemInfo;
 @class CoinStoreItemInfoBuilder;
+@class CowBoyGameRoomBaseInfo;
+@class CowBoyGameRoomBaseInfoBuilder;
+@class CowBoyOddsAndLimitInfo;
+@class CowBoyOddsAndLimitInfoBuilder;
+@class CowBoyOddsAndLimitInfos;
+@class CowBoyOddsAndLimitInfosBuilder;
 @class CrbFeeSetting;
 @class CrbFeeSettingBuilder;
 @class CrbGameRoomBaseInfo;

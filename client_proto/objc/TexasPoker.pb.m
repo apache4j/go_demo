@@ -79294,6 +79294,7 @@ static CSGetFrontPageInfoV4* defaultCSGetFrontPageInfoV4Instance = nil;
 @property (strong) NSMutableArray * vOfcGameRoomBaseInfoArray;
 @property (strong) NSMutableArray * vOfcQuickGameRoomInfoArray;
 @property (strong) NSMutableArray * vCrbGameRoomBaseInfoArray;
+@property (strong) NSMutableArray * vCowBoyGameRoomBaseInfoArray;
 @end
 
 @implementation SCGetFrontPageInfoV4Rsp
@@ -79328,6 +79329,8 @@ static CSGetFrontPageInfoV4* defaultCSGetFrontPageInfoV4Instance = nil;
 @dynamic vOfcQuickGameRoomInfo;
 @synthesize vCrbGameRoomBaseInfoArray;
 @dynamic vCrbGameRoomBaseInfo;
+@synthesize vCowBoyGameRoomBaseInfoArray;
+@dynamic vCowBoyGameRoomBaseInfo;
 - (id) init {
   if ((self = [super init])) {
     self.eErrCode = ERROR_CODE_TYPEErrorCodeTypeSuccess;
@@ -79394,6 +79397,12 @@ static SCGetFrontPageInfoV4Rsp* defaultSCGetFrontPageInfoV4RspInstance = nil;
 }
 - (CrbGameRoomBaseInfo*)vCrbGameRoomBaseInfoAtIndex:(NSUInteger)index {
   return [vCrbGameRoomBaseInfoArray objectAtIndex:index];
+}
+- (NSArray *)vCowBoyGameRoomBaseInfo {
+  return vCowBoyGameRoomBaseInfoArray;
+}
+- (CowBoyGameRoomBaseInfo*)vCowBoyGameRoomBaseInfoAtIndex:(NSUInteger)index {
+  return [vCowBoyGameRoomBaseInfoArray objectAtIndex:index];
 }
 - (BOOL) isInitialized {
   if (!self.hasEErrCode) {
@@ -79463,6 +79472,14 @@ static SCGetFrontPageInfoV4Rsp* defaultSCGetFrontPageInfoV4RspInstance = nil;
     }
   }];
   if (!isInitvCrbGameRoomBaseInfo) return isInitvCrbGameRoomBaseInfo;
+  __block BOOL isInitvCowBoyGameRoomBaseInfo = YES;
+   [self.vCowBoyGameRoomBaseInfo enumerateObjectsUsingBlock:^(CowBoyGameRoomBaseInfo *element, NSUInteger idx, BOOL *stop) {
+    if (!element.isInitialized) {
+      isInitvCowBoyGameRoomBaseInfo = NO;
+      *stop = YES;
+    }
+  }];
+  if (!isInitvCowBoyGameRoomBaseInfo) return isInitvCowBoyGameRoomBaseInfo;
   return YES;
 }
 - (void) writeToCodedOutputStream:(PBCodedOutputStream*) output {
@@ -79495,6 +79512,9 @@ static SCGetFrontPageInfoV4Rsp* defaultSCGetFrontPageInfoV4RspInstance = nil;
   }];
   [self.vCrbGameRoomBaseInfoArray enumerateObjectsUsingBlock:^(CrbGameRoomBaseInfo *element, NSUInteger idx, BOOL *stop) {
     [output writeMessage:10 value:element];
+  }];
+  [self.vCowBoyGameRoomBaseInfoArray enumerateObjectsUsingBlock:^(CowBoyGameRoomBaseInfo *element, NSUInteger idx, BOOL *stop) {
+    [output writeMessage:11 value:element];
   }];
   [self.unknownFields writeToCodedOutputStream:output];
 }
@@ -79534,6 +79554,9 @@ static SCGetFrontPageInfoV4Rsp* defaultSCGetFrontPageInfoV4RspInstance = nil;
   }];
   [self.vCrbGameRoomBaseInfoArray enumerateObjectsUsingBlock:^(CrbGameRoomBaseInfo *element, NSUInteger idx, BOOL *stop) {
     size_ += computeMessageSize(10, element);
+  }];
+  [self.vCowBoyGameRoomBaseInfoArray enumerateObjectsUsingBlock:^(CowBoyGameRoomBaseInfo *element, NSUInteger idx, BOOL *stop) {
+    size_ += computeMessageSize(11, element);
   }];
   size_ += self.unknownFields.serializedSize;
   memoizedSerializedSize = size_;
@@ -79624,6 +79647,12 @@ static SCGetFrontPageInfoV4Rsp* defaultSCGetFrontPageInfoV4RspInstance = nil;
                      withIndent:[NSString stringWithFormat:@"%@  ", indent]];
     [output appendFormat:@"%@}\n", indent];
   }];
+  [self.vCowBoyGameRoomBaseInfoArray enumerateObjectsUsingBlock:^(CowBoyGameRoomBaseInfo *element, NSUInteger idx, BOOL *stop) {
+    [output appendFormat:@"%@%@ {\n", indent, @"vCowBoyGameRoomBaseInfo"];
+    [element writeDescriptionTo:output
+                     withIndent:[NSString stringWithFormat:@"%@  ", indent]];
+    [output appendFormat:@"%@}\n", indent];
+  }];
   [self.unknownFields writeDescriptionTo:output withIndent:indent];
 }
 - (BOOL) isEqual:(id)other {
@@ -79647,6 +79676,7 @@ static SCGetFrontPageInfoV4Rsp* defaultSCGetFrontPageInfoV4RspInstance = nil;
       [self.vOfcGameRoomBaseInfoArray isEqualToArray:otherMessage.vOfcGameRoomBaseInfoArray] &&
       [self.vOfcQuickGameRoomInfoArray isEqualToArray:otherMessage.vOfcQuickGameRoomInfoArray] &&
       [self.vCrbGameRoomBaseInfoArray isEqualToArray:otherMessage.vCrbGameRoomBaseInfoArray] &&
+      [self.vCowBoyGameRoomBaseInfoArray isEqualToArray:otherMessage.vCowBoyGameRoomBaseInfoArray] &&
       (self.unknownFields == otherMessage.unknownFields || (self.unknownFields != nil && [self.unknownFields isEqual:otherMessage.unknownFields]));
 }
 - (NSUInteger) hash {
@@ -79679,6 +79709,9 @@ static SCGetFrontPageInfoV4Rsp* defaultSCGetFrontPageInfoV4RspInstance = nil;
     hashCode = hashCode * 31 + [element hash];
   }];
   [self.vCrbGameRoomBaseInfoArray enumerateObjectsUsingBlock:^(CrbGameRoomBaseInfo *element, NSUInteger idx, BOOL *stop) {
+    hashCode = hashCode * 31 + [element hash];
+  }];
+  [self.vCowBoyGameRoomBaseInfoArray enumerateObjectsUsingBlock:^(CowBoyGameRoomBaseInfo *element, NSUInteger idx, BOOL *stop) {
     hashCode = hashCode * 31 + [element hash];
   }];
   hashCode = hashCode * 31 + [self.unknownFields hash];
@@ -79786,6 +79819,13 @@ static SCGetFrontPageInfoV4Rsp* defaultSCGetFrontPageInfoV4RspInstance = nil;
       [result.vCrbGameRoomBaseInfoArray addObjectsFromArray:other.vCrbGameRoomBaseInfoArray];
     }
   }
+  if (other.vCowBoyGameRoomBaseInfoArray.count > 0) {
+    if (result.vCowBoyGameRoomBaseInfoArray == nil) {
+      result.vCowBoyGameRoomBaseInfoArray = [[NSMutableArray alloc] initWithArray:other.vCowBoyGameRoomBaseInfoArray];
+    } else {
+      [result.vCowBoyGameRoomBaseInfoArray addObjectsFromArray:other.vCowBoyGameRoomBaseInfoArray];
+    }
+  }
   [self mergeUnknownFields:other.unknownFields];
   return self;
 }
@@ -79866,6 +79906,12 @@ static SCGetFrontPageInfoV4Rsp* defaultSCGetFrontPageInfoV4RspInstance = nil;
         CrbGameRoomBaseInfoBuilder* subBuilder = [CrbGameRoomBaseInfo builder];
         [input readMessage:subBuilder extensionRegistry:extensionRegistry];
         [self addVCrbGameRoomBaseInfo:[subBuilder buildPartial]];
+        break;
+      }
+      case 90: {
+        CowBoyGameRoomBaseInfoBuilder* subBuilder = [CowBoyGameRoomBaseInfo builder];
+        [input readMessage:subBuilder extensionRegistry:extensionRegistry];
+        [self addVCowBoyGameRoomBaseInfo:[subBuilder buildPartial]];
         break;
       }
     }
@@ -80069,6 +80115,27 @@ static SCGetFrontPageInfoV4Rsp* defaultSCGetFrontPageInfoV4RspInstance = nil;
 }
 - (SCGetFrontPageInfoV4RspBuilder *)clearVCrbGameRoomBaseInfo {
   result.vCrbGameRoomBaseInfoArray = nil;
+  return self;
+}
+- (NSMutableArray *)vCowBoyGameRoomBaseInfo {
+  return result.vCowBoyGameRoomBaseInfoArray;
+}
+- (CowBoyGameRoomBaseInfo*)vCowBoyGameRoomBaseInfoAtIndex:(NSUInteger)index {
+  return [result vCowBoyGameRoomBaseInfoAtIndex:index];
+}
+- (SCGetFrontPageInfoV4RspBuilder *)addVCowBoyGameRoomBaseInfo:(CowBoyGameRoomBaseInfo*)value {
+  if (result.vCowBoyGameRoomBaseInfoArray == nil) {
+    result.vCowBoyGameRoomBaseInfoArray = [[NSMutableArray alloc]init];
+  }
+  [result.vCowBoyGameRoomBaseInfoArray addObject:value];
+  return self;
+}
+- (SCGetFrontPageInfoV4RspBuilder *)setVCowBoyGameRoomBaseInfoArray:(NSArray *)array {
+  result.vCowBoyGameRoomBaseInfoArray = [[NSMutableArray alloc]initWithArray:array];
+  return self;
+}
+- (SCGetFrontPageInfoV4RspBuilder *)clearVCowBoyGameRoomBaseInfo {
+  result.vCowBoyGameRoomBaseInfoArray = nil;
   return self;
 }
 @end

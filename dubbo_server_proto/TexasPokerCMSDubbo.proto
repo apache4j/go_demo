@@ -907,6 +907,49 @@ message UpdateCMSClubStatusResponse{
 }
 
 
+//设置玩家为代理玩家
+message SetCMSAgentUserRequest
+{
+    required int64 uuid = 1;                                            //用户uuid
+    required int64 lClubID = 2;                                         //clubid
+    required int64 lAgentUuid = 3;                                     //代理UUID
+};
+
+message SetCMSAgentUserResponse
+{
+    required int32 iErrorCode = 1;                                      // 0 失败  1 成功
+};
+
+//设置玩家的上级代理
+message SetCMSUpAgentUserRequest
+{
+    required int64 uuid = 1;                                            //用户uuid
+    required int64 lClubID = 2;                                         //clubid
+    required int64 lAgentUuid = 3;                                      //代理uuid   传0 表示 清楚次玩家的代理关系
+    required int64 lDownlineUuid = 4;                                   //下线uuid
+};
+
+message SetCMSUpAgentUserResponse
+{
+    required int32 iErrorCode = 1;                                      // 0 失败  1 成功
+};
+
+//删除代理玩家为普通玩家
+message DeleteCMSAgentUserRequest
+{
+    required int64 uuid = 1;                                            //用户uuid
+    required int64 lClubID = 2;                                         //clubid
+    required int64 lAgentUuid = 3;                                      //代理玩家uuid
+};
+
+message DeleteCMSAgentUserResponse
+{
+    required int32 iErrorCode = 1;                                      // 0 失败  1 成功
+};
+
+
+
+
 
 service CMSService {
     rpc removeClubUser(RemoveClubUserRequest) returns (RemoveClubUserResponse);
@@ -965,6 +1008,9 @@ service CMSService {
     rpc knickCreditClub(KnickCreditClubRequest) returns(KnickCreditClubResponse);
     rpc setCreditClubFrozenTag(SetCreditClubFrozenTagRequest) returns(SetCreditClubFrozenTagResponse);
     rpc getCreditClubClearTimeData(GetCreditClubClearTimeDataRequest) returns(GetCreditClubClearTimeDataResponse);
+    rpc setCMSAgentUser(SetCMSAgentUserRequest) returns(SetCMSAgentUserResponse);
+    rpc setCMSUpAgentUser(SetCMSUpAgentUserRequest) returns (SetCMSUpAgentUserResponse);
+    rpc deleteCMSAgentUser(DeleteCMSAgentUserRequest) returns(DeleteCMSAgentUserResponse);
 }
 
 option java_generic_services = true;

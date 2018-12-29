@@ -9,26 +9,6 @@ package texaspoker;
 option java_package = "com.texaspoker.moment";
 option java_outer_classname = "TexasPokerCowBoy";
 
-// 下注的位置
-enum BET_POSITION{
-    // 胜负
-    BET_POSITION_WIN_STAT_BOY_WIN = 1;                                   // 牛仔胜利
-    BET_POSITION_WIN_STAT_DEUCE = 2;                                     // 平局
-    BET_POSITION_WIN_STAT_COW_WIN = 3;                                   // 牛胜利
-    // 手牌（两张）
-    BET_POSITION_HAND_CARD_ONE_PAIR = 11;                                // 一对
-    BET_POSITION_HAND_CARD_STRAIGHT = 12;                                // 连牌
-    BET_POSITION_HAND_CARD_FLUSH = 13;                                   // 同花
-    BET_POSITION_HAND_CARD_FLUSH_STRAIGHT = 14;                          // 连牌同花
-    BET_POSITION_HAND_CARD_DOUBLE_ACE = 15;                              // 对A
-    // 获胜者牌型
-    BET_POSITION_WIN_CARD_HIGH_CARD_OR_ONE_PAIR = 21;                    // 高牌一对
-    BET_POSITION_WIN_CARD_TWO_PAIR = 22;                                 // 两对
-    BET_POSITION_WIN_CARD_FULL_HOUSE = 23;                               // 葫芦
-    BET_POSITION_WIN_CARD_THREE_OF_A_KIND_OR_STRAIGHT_OR_FLUSH = 24;     // 三条、顺子、同花
-    BET_POSITION_WIN_CARD_FOUR_OF_A_KIND_OR_STRAIGHT_FLUSH_OR_ROYAL_FLUSH = 25;  // 金刚or四条、同花顺、皇家同花顺
-};
-
 // 牌型
 enum CARD_TYPE{
     CARD_TYPE_HIGH_CARD = 1;                                             // 高牌
@@ -74,13 +54,6 @@ enum GAME_STATE{
     GAME_STATE_BANK_REFILL_CHIPS = 18;                                   // 庄家筹码不足 补充筹码
 };
 
-// 房间状态
-enum ROOM_STATE{
-    ROOM_STATE_WAIT = 1;                                                 // 房间创建完毕后游戏尚未开始
-    ROOM_STATE_START = 2;                                                // 房间已经开始，可能是房主主动开始，也可能是自动开始
-    ROOM_STATE_OVER = 3;                                                 // 房间已经结束                  
-}
-
 // 胜负情况
 enum WIN_STATE{
     DEUCE = 1;                                                          // 平局
@@ -111,52 +84,10 @@ message CowBoyGameRoomInfo{
     optional CowBoyBetInfos stCowBoyBetInfos = 12;                      // 当手牌桌上下注信息
 }
 
-// 牛仔的房间基本信息，该结构体内的信息创建后基本不会改变或只会改一次
-message CowBoyGameRoomBaseInfo{
-    required int64 lGameRoomId = 1;                                     // 房间ID　
-    optional string sGameRoomName = 2;                                  // 房间名称
-    optional UserBaseInfoNet stCreaterBaseInfoNet = 3;                  // 创建人信息
-    optional int64 lCreateTime = 4;                                     // 牌局创建时间
-    optional int64 lStartTime = 5;                                      // 牌局开始时间
-    optional int64 lEndTime = 6;                                        // 牌局结束时间
-    optional int64 lDuration = 7;                                       // 牌局持续时间
-    optional int32 bBuyinControl = 8;                                   // 房主是否需要买入控制
-    optional int32 iMinBetRate = 9;                                     // 最小下注倍率
-    optional int32 iMaxPlayerNumber = 10;                               // 最大（买入）玩家数
-    optional ROOM_STATE eRoomState = 11;                                // 房间状态
-    optional CowBoyOddsAndLimitInfos stCowBoyOddsAndLimitInfos = 12;    // 下注区域信息
-    optional int64 lBetDuration = 13;                                   // 下注时间（每手开始 留给玩家下注的时间）
-    optional int64 lRoomDuration = 14;                                  // 下注时间（每手开始 留给玩家下注的时间）
-    optional CREATE_ROOM_TYPE eCreateRoomType = 15;                     // 开局类型
-    optional int64 lLeagueID = 16;                                      // 联盟ID 非联盟局为0
-    optional int64 lClubID = 17;                                        // 俱乐部ID 牌局归属俱乐部
-    optional GAME_ROOM_TYPE eGameRoomType = 18;                         // 游戏类型
-    optional int32 iAutoStartPlayerNumber = 19;                         // 自动开始人数，当房间内已经买入的玩家说不低于此值时房间自动进入开始状态
-    optional int64 lMinBuyinChips = 20;                                 // 带入筹码下限
-    optional int64 lMaxBuyinChips = 21;                                 // 带入筹码上限
-    optional int64 lMinBankChips = 22;                                  // 坐庄所需筹码下限
-    optional int64 lLimitRed = 23;                                      // 最小限红
-}
-
 // 庄家信息
 message CowBoyBankInfo{
     required UserBaseInfoNet stUserBaseInfoNet = 1;                     // 庄家信息
     optional int64 lCurrentBankChips = 2;                               // 当前庄的存款
-}
-
-
-// 下注区域信息
-message CowBoyOddsAndLimitInfos{
-    repeated CowBoyOddsAndLimitInfo vCowBoyOddsAndLimitInfo = 1;        // 具体某个下注区域的下注信息的集合
-    optional int64 lTotalChipsLimit = 2;                                // 个人押注上限（整个区域）
-    // 如果有总量限制 可以加在这里 etc
-}
-
-// 具体某个下注区域的下注信息
-message CowBoyOddsAndLimitInfo{
-    required BET_POSITION eBetPosition = 1;                             // 下注区域
-    required int32 iOdd = 2;                                            // 赔率 * 100， pb没float
-    required int32 iBetUpperLimit = 3;                                  // 该区域下注上限
 }
 
 // 每手的结果
@@ -200,6 +131,7 @@ message CSCreateCowBoyGameRoom {
     optional int64 lLeagueID = 4;                                       // 联盟ID 非联盟局为0
     optional int64 lLimitRed = 5;                                       // 最小限红
     optional int32 iMaxPlayerNumber = 6;                                // 最大（买入）玩家数
+    optional int64 lClubID= 7;                                          // 建局俱乐部ID
 }
 
 message SCCreateCowBoyGameRoomRsp {

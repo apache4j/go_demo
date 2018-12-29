@@ -1978,6 +1978,7 @@ message SCGetFrontPageInfoV4Rsp{
     repeated OfcGameRoomBaseInfo vOfcGameRoomBaseInfo = 8;                  //大菠萝房间基本属性
     repeated OfcQuickGameRoomInfo vOfcQuickGameRoomInfo = 9;                //大菠萝快速房间基本属性
     repeated CrbGameRoomBaseInfo vCrbGameRoomBaseInfo = 10;                  //加勒比房间基本属性
+    repeated CowBoyGameRoomBaseInfo vCowBoyGameRoomBaseInfo = 11;           //德州牛仔房间基本属性
 };
 
 message OfcQuickGameRoomInfo {
