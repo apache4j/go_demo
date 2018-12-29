@@ -105552,7 +105552,7 @@ public final class TexasPokerClubService {
      * <code>required int32 iErrorCode = 1;</code>
      *
      * <pre>
-     * 0 失败  1 成功
+     * 0 失败  1 成功  2 玩家已经是代理了
      * </pre>
      */
     boolean hasIErrorCode();
@@ -105560,7 +105560,7 @@ public final class TexasPokerClubService {
      * <code>required int32 iErrorCode = 1;</code>
      *
      * <pre>
-     * 0 失败  1 成功
+     * 0 失败  1 成功  2 玩家已经是代理了
      * </pre>
      */
     int getIErrorCode();
@@ -105668,7 +105668,7 @@ public final class TexasPokerClubService {
      * <code>required int32 iErrorCode = 1;</code>
      *
      * <pre>
-     * 0 失败  1 成功
+     * 0 失败  1 成功  2 玩家已经是代理了
      * </pre>
      */
     public boolean hasIErrorCode() {
@@ -105678,7 +105678,7 @@ public final class TexasPokerClubService {
      * <code>required int32 iErrorCode = 1;</code>
      *
      * <pre>
-     * 0 失败  1 成功
+     * 0 失败  1 成功  2 玩家已经是代理了
      * </pre>
      */
     public int getIErrorCode() {
@@ -105927,7 +105927,7 @@ public final class TexasPokerClubService {
        * <code>required int32 iErrorCode = 1;</code>
        *
        * <pre>
-       * 0 失败  1 成功
+       * 0 失败  1 成功  2 玩家已经是代理了
        * </pre>
        */
       public boolean hasIErrorCode() {
@@ -105937,7 +105937,7 @@ public final class TexasPokerClubService {
        * <code>required int32 iErrorCode = 1;</code>
        *
        * <pre>
-       * 0 失败  1 成功
+       * 0 失败  1 成功  2 玩家已经是代理了
        * </pre>
        */
       public int getIErrorCode() {
@@ -105947,7 +105947,7 @@ public final class TexasPokerClubService {
        * <code>required int32 iErrorCode = 1;</code>
        *
        * <pre>
-       * 0 失败  1 成功
+       * 0 失败  1 成功  2 玩家已经是代理了
        * </pre>
        */
       public Builder setIErrorCode(int value) {
@@ -105960,7 +105960,7 @@ public final class TexasPokerClubService {
        * <code>required int32 iErrorCode = 1;</code>
        *
        * <pre>
-       * 0 失败  1 成功
+       * 0 失败  1 成功  2 玩家已经是代理了
        * </pre>
        */
       public Builder clearIErrorCode() {
@@ -106670,7 +106670,7 @@ public final class TexasPokerClubService {
      * <code>required int32 iErrorCode = 1;</code>
      *
      * <pre>
-     * 0 失败  1 成功
+     * 0 失败  1 成功   2 玩家已经是代理了(代理暂时只支持一级)
      * </pre>
      */
     boolean hasIErrorCode();
@@ -106678,7 +106678,7 @@ public final class TexasPokerClubService {
      * <code>required int32 iErrorCode = 1;</code>
      *
      * <pre>
-     * 0 失败  1 成功
+     * 0 失败  1 成功   2 玩家已经是代理了(代理暂时只支持一级)
      * </pre>
      */
     int getIErrorCode();
@@ -106786,7 +106786,7 @@ public final class TexasPokerClubService {
      * <code>required int32 iErrorCode = 1;</code>
      *
      * <pre>
-     * 0 失败  1 成功
+     * 0 失败  1 成功   2 玩家已经是代理了(代理暂时只支持一级)
      * </pre>
      */
     public boolean hasIErrorCode() {
@@ -106796,7 +106796,7 @@ public final class TexasPokerClubService {
      * <code>required int32 iErrorCode = 1;</code>
      *
      * <pre>
-     * 0 失败  1 成功
+     * 0 失败  1 成功   2 玩家已经是代理了(代理暂时只支持一级)
      * </pre>
      */
     public int getIErrorCode() {
@@ -107045,7 +107045,7 @@ public final class TexasPokerClubService {
        * <code>required int32 iErrorCode = 1;</code>
        *
        * <pre>
-       * 0 失败  1 成功
+       * 0 失败  1 成功   2 玩家已经是代理了(代理暂时只支持一级)
        * </pre>
        */
       public boolean hasIErrorCode() {
@@ -107055,7 +107055,7 @@ public final class TexasPokerClubService {
        * <code>required int32 iErrorCode = 1;</code>
        *
        * <pre>
-       * 0 失败  1 成功
+       * 0 失败  1 成功   2 玩家已经是代理了(代理暂时只支持一级)
        * </pre>
        */
       public int getIErrorCode() {
@@ -107065,7 +107065,7 @@ public final class TexasPokerClubService {
        * <code>required int32 iErrorCode = 1;</code>
        *
        * <pre>
-       * 0 失败  1 成功
+       * 0 失败  1 成功   2 玩家已经是代理了(代理暂时只支持一级)
        * </pre>
        */
       public Builder setIErrorCode(int value) {
@@ -107078,7 +107078,7 @@ public final class TexasPokerClubService {
        * <code>required int32 iErrorCode = 1;</code>
        *
        * <pre>
-       * 0 失败  1 成功
+       * 0 失败  1 成功   2 玩家已经是代理了(代理暂时只支持一级)
        * </pre>
        */
       public Builder clearIErrorCode() {
