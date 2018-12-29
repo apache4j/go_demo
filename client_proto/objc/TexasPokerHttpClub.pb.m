@@ -25449,7 +25449,6 @@ static SCBuyClubLevelAndroidResp* defaultSCBuyClubLevelAndroidRespInstance = nil
 @interface CSGetUserLeagueCreditInfo ()
 @property SInt64 uuid;
 @property SInt64 lClubId;
-@property SInt64 lActionUuid;
 @end
 
 @implementation CSGetUserLeagueCreditInfo
@@ -25468,18 +25467,10 @@ static SCBuyClubLevelAndroidResp* defaultSCBuyClubLevelAndroidRespInstance = nil
   hasLClubId_ = !!value_;
 }
 @synthesize lClubId;
-- (BOOL) hasLActionUuid {
-  return !!hasLActionUuid_;
-}
-- (void) setHasLActionUuid:(BOOL) value_ {
-  hasLActionUuid_ = !!value_;
-}
-@synthesize lActionUuid;
 - (id) init {
   if ((self = [super init])) {
     self.uuid = 0L;
     self.lClubId = 0L;
-    self.lActionUuid = 0L;
   }
   return self;
 }
@@ -25511,9 +25502,6 @@ static CSGetUserLeagueCreditInfo* defaultCSGetUserLeagueCreditInfoInstance = nil
   if (self.hasLClubId) {
     [output writeInt64:2 value:self.lClubId];
   }
-  if (self.hasLActionUuid) {
-    [output writeInt64:3 value:self.lActionUuid];
-  }
   [self.unknownFields writeToCodedOutputStream:output];
 }
 - (SInt32) serializedSize {
@@ -25528,9 +25516,6 @@ static CSGetUserLeagueCreditInfo* defaultCSGetUserLeagueCreditInfoInstance = nil
   }
   if (self.hasLClubId) {
     size_ += computeInt64Size(2, self.lClubId);
-  }
-  if (self.hasLActionUuid) {
-    size_ += computeInt64Size(3, self.lActionUuid);
   }
   size_ += self.unknownFields.serializedSize;
   memoizedSerializedSize = size_;
@@ -25573,9 +25558,6 @@ static CSGetUserLeagueCreditInfo* defaultCSGetUserLeagueCreditInfoInstance = nil
   if (self.hasLClubId) {
     [output appendFormat:@"%@%@: %@\n", indent, @"lClubId", [NSNumber numberWithLongLong:self.lClubId]];
   }
-  if (self.hasLActionUuid) {
-    [output appendFormat:@"%@%@: %@\n", indent, @"lActionUuid", [NSNumber numberWithLongLong:self.lActionUuid]];
-  }
   [self.unknownFields writeDescriptionTo:output withIndent:indent];
 }
 - (BOOL) isEqual:(id)other {
@@ -25591,8 +25573,6 @@ static CSGetUserLeagueCreditInfo* defaultCSGetUserLeagueCreditInfoInstance = nil
       (!self.hasUuid || self.uuid == otherMessage.uuid) &&
       self.hasLClubId == otherMessage.hasLClubId &&
       (!self.hasLClubId || self.lClubId == otherMessage.lClubId) &&
-      self.hasLActionUuid == otherMessage.hasLActionUuid &&
-      (!self.hasLActionUuid || self.lActionUuid == otherMessage.lActionUuid) &&
       (self.unknownFields == otherMessage.unknownFields || (self.unknownFields != nil && [self.unknownFields isEqual:otherMessage.unknownFields]));
 }
 - (NSUInteger) hash {
@@ -25602,9 +25582,6 @@ static CSGetUserLeagueCreditInfo* defaultCSGetUserLeagueCreditInfoInstance = nil
   }
   if (self.hasLClubId) {
     hashCode = hashCode * 31 + [[NSNumber numberWithLongLong:self.lClubId] hash];
-  }
-  if (self.hasLActionUuid) {
-    hashCode = hashCode * 31 + [[NSNumber numberWithLongLong:self.lActionUuid] hash];
   }
   hashCode = hashCode * 31 + [self.unknownFields hash];
   return hashCode;
@@ -25655,9 +25632,6 @@ static CSGetUserLeagueCreditInfo* defaultCSGetUserLeagueCreditInfoInstance = nil
   if (other.hasLClubId) {
     [self setLClubId:other.lClubId];
   }
-  if (other.hasLActionUuid) {
-    [self setLActionUuid:other.lActionUuid];
-  }
   [self mergeUnknownFields:other.unknownFields];
   return self;
 }
@@ -25685,10 +25659,6 @@ static CSGetUserLeagueCreditInfo* defaultCSGetUserLeagueCreditInfoInstance = nil
       }
       case 16: {
         [self setLClubId:[input readInt64]];
-        break;
-      }
-      case 24: {
-        [self setLActionUuid:[input readInt64]];
         break;
       }
     }
@@ -25724,22 +25694,6 @@ static CSGetUserLeagueCreditInfo* defaultCSGetUserLeagueCreditInfoInstance = nil
 - (CSGetUserLeagueCreditInfoBuilder*) clearLClubId {
   result.hasLClubId = NO;
   result.lClubId = 0L;
-  return self;
-}
-- (BOOL) hasLActionUuid {
-  return result.hasLActionUuid;
-}
-- (SInt64) lActionUuid {
-  return result.lActionUuid;
-}
-- (CSGetUserLeagueCreditInfoBuilder*) setLActionUuid:(SInt64) value {
-  result.hasLActionUuid = YES;
-  result.lActionUuid = value;
-  return self;
-}
-- (CSGetUserLeagueCreditInfoBuilder*) clearLActionUuid {
-  result.hasLActionUuid = NO;
-  result.lActionUuid = 0L;
   return self;
 }
 @end
