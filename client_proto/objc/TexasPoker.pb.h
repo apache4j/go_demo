@@ -336,6 +336,12 @@
 @class ClubPushMsgBuilder;
 @class CmdResult;
 @class CmdResultBuilder;
+@class CowBoyGameRoomBaseInfo;
+@class CowBoyGameRoomBaseInfoBuilder;
+@class CowBoyOddsAndLimitInfo;
+@class CowBoyOddsAndLimitInfoBuilder;
+@class CowBoyOddsAndLimitInfos;
+@class CowBoyOddsAndLimitInfosBuilder;
 @class CrbBillBaseInfoNet;
 @class CrbBillBaseInfoNetBuilder;
 @class CrbBillInfoNet;
@@ -17518,6 +17524,7 @@ BOOL INSURANCE_STATUSIsValidValue(INSURANCE_STATUS value);
   NSMutableArray * vOfcGameRoomBaseInfoArray;
   NSMutableArray * vOfcQuickGameRoomInfoArray;
   NSMutableArray * vCrbGameRoomBaseInfoArray;
+  NSMutableArray * vCowBoyGameRoomBaseInfoArray;
 }
 - (BOOL) hasEErrCode;
 - (BOOL) hasIOffset;
@@ -17531,6 +17538,7 @@ BOOL INSURANCE_STATUSIsValidValue(INSURANCE_STATUS value);
 @property (readonly, strong) NSArray * vOfcGameRoomBaseInfo;
 @property (readonly, strong) NSArray * vOfcQuickGameRoomInfo;
 @property (readonly, strong) NSArray * vCrbGameRoomBaseInfo;
+@property (readonly, strong) NSArray * vCowBoyGameRoomBaseInfo;
 - (GameRoomBaseInfo*)vGameRoomBaseInfosAtIndex:(NSUInteger)index;
 - (SNGGameRoomBaseInfo*)vSnggameRoomBaseInfosAtIndex:(NSUInteger)index;
 - (QuickGameRoomInfo*)vQuickGameRoomInfosAtIndex:(NSUInteger)index;
@@ -17539,6 +17547,7 @@ BOOL INSURANCE_STATUSIsValidValue(INSURANCE_STATUS value);
 - (OfcGameRoomBaseInfo*)vOfcGameRoomBaseInfoAtIndex:(NSUInteger)index;
 - (OfcQuickGameRoomInfo*)vOfcQuickGameRoomInfoAtIndex:(NSUInteger)index;
 - (CrbGameRoomBaseInfo*)vCrbGameRoomBaseInfoAtIndex:(NSUInteger)index;
+- (CowBoyGameRoomBaseInfo*)vCowBoyGameRoomBaseInfoAtIndex:(NSUInteger)index;
 
 + (SCGetFrontPageInfoV4Rsp*) defaultInstance;
 - (SCGetFrontPageInfoV4Rsp*) defaultInstance;
@@ -17632,6 +17641,12 @@ BOOL INSURANCE_STATUSIsValidValue(INSURANCE_STATUS value);
 - (SCGetFrontPageInfoV4RspBuilder *)addVCrbGameRoomBaseInfo:(CrbGameRoomBaseInfo*)value;
 - (SCGetFrontPageInfoV4RspBuilder *)setVCrbGameRoomBaseInfoArray:(NSArray *)array;
 - (SCGetFrontPageInfoV4RspBuilder *)clearVCrbGameRoomBaseInfo;
+
+- (NSMutableArray *)vCowBoyGameRoomBaseInfo;
+- (CowBoyGameRoomBaseInfo*)vCowBoyGameRoomBaseInfoAtIndex:(NSUInteger)index;
+- (SCGetFrontPageInfoV4RspBuilder *)addVCowBoyGameRoomBaseInfo:(CowBoyGameRoomBaseInfo*)value;
+- (SCGetFrontPageInfoV4RspBuilder *)setVCowBoyGameRoomBaseInfoArray:(NSArray *)array;
+- (SCGetFrontPageInfoV4RspBuilder *)clearVCowBoyGameRoomBaseInfo;
 @end
 
 @interface OfcQuickGameRoomInfo : PBGeneratedMessage {

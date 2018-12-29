@@ -1413,7 +1413,7 @@ public final class TexasPokerCowBoyGameService {
      * 牌局的详细信息
      * </pre>
      */
-    com.texaspoker.moment.TexasPokerCowBoy.CowBoyGameRoomBaseInfo getStCowBoyGameRoomBaseInfo();
+    com.texaspoker.moment.TexasPokerCommon.CowBoyGameRoomBaseInfo getStCowBoyGameRoomBaseInfo();
     /**
      * <code>optional .texaspoker.CowBoyGameRoomBaseInfo stCowBoyGameRoomBaseInfo = 3;</code>
      *
@@ -1421,7 +1421,7 @@ public final class TexasPokerCowBoyGameService {
      * 牌局的详细信息
      * </pre>
      */
-    com.texaspoker.moment.TexasPokerCowBoy.CowBoyGameRoomBaseInfoOrBuilder getStCowBoyGameRoomBaseInfoOrBuilder();
+    com.texaspoker.moment.TexasPokerCommon.CowBoyGameRoomBaseInfoOrBuilder getStCowBoyGameRoomBaseInfoOrBuilder();
   }
   /**
    * Protobuf type {@code texaspoker.CreateCowBoyGameRoomRequest}
@@ -1485,11 +1485,11 @@ public final class TexasPokerCowBoyGameService {
               break;
             }
             case 26: {
-              com.texaspoker.moment.TexasPokerCowBoy.CowBoyGameRoomBaseInfo.Builder subBuilder = null;
+              com.texaspoker.moment.TexasPokerCommon.CowBoyGameRoomBaseInfo.Builder subBuilder = null;
               if (((bitField0_ & 0x00000002) == 0x00000002)) {
                 subBuilder = stCowBoyGameRoomBaseInfo_.toBuilder();
               }
-              stCowBoyGameRoomBaseInfo_ = input.readMessage(com.texaspoker.moment.TexasPokerCowBoy.CowBoyGameRoomBaseInfo.PARSER, extensionRegistry);
+              stCowBoyGameRoomBaseInfo_ = input.readMessage(com.texaspoker.moment.TexasPokerCommon.CowBoyGameRoomBaseInfo.PARSER, extensionRegistry);
               if (subBuilder != null) {
                 subBuilder.mergeFrom(stCowBoyGameRoomBaseInfo_);
                 stCowBoyGameRoomBaseInfo_ = subBuilder.buildPartial();
@@ -1561,7 +1561,7 @@ public final class TexasPokerCowBoyGameService {
     }
 
     public static final int STCOWBOYGAMEROOMBASEINFO_FIELD_NUMBER = 3;
-    private com.texaspoker.moment.TexasPokerCowBoy.CowBoyGameRoomBaseInfo stCowBoyGameRoomBaseInfo_;
+    private com.texaspoker.moment.TexasPokerCommon.CowBoyGameRoomBaseInfo stCowBoyGameRoomBaseInfo_;
     /**
      * <code>optional .texaspoker.CowBoyGameRoomBaseInfo stCowBoyGameRoomBaseInfo = 3;</code>
      *
@@ -1579,7 +1579,7 @@ public final class TexasPokerCowBoyGameService {
      * 牌局的详细信息
      * </pre>
      */
-    public com.texaspoker.moment.TexasPokerCowBoy.CowBoyGameRoomBaseInfo getStCowBoyGameRoomBaseInfo() {
+    public com.texaspoker.moment.TexasPokerCommon.CowBoyGameRoomBaseInfo getStCowBoyGameRoomBaseInfo() {
       return stCowBoyGameRoomBaseInfo_;
     }
     /**
@@ -1589,13 +1589,13 @@ public final class TexasPokerCowBoyGameService {
      * 牌局的详细信息
      * </pre>
      */
-    public com.texaspoker.moment.TexasPokerCowBoy.CowBoyGameRoomBaseInfoOrBuilder getStCowBoyGameRoomBaseInfoOrBuilder() {
+    public com.texaspoker.moment.TexasPokerCommon.CowBoyGameRoomBaseInfoOrBuilder getStCowBoyGameRoomBaseInfoOrBuilder() {
       return stCowBoyGameRoomBaseInfo_;
     }
 
     private void initFields() {
       uuid_ = 0L;
-      stCowBoyGameRoomBaseInfo_ = com.texaspoker.moment.TexasPokerCowBoy.CowBoyGameRoomBaseInfo.getDefaultInstance();
+      stCowBoyGameRoomBaseInfo_ = com.texaspoker.moment.TexasPokerCommon.CowBoyGameRoomBaseInfo.getDefaultInstance();
     }
     private byte memoizedIsInitialized = -1;
     public final boolean isInitialized() {
@@ -1768,7 +1768,7 @@ public final class TexasPokerCowBoyGameService {
         uuid_ = 0L;
         bitField0_ = (bitField0_ & ~0x00000001);
         if (stCowBoyGameRoomBaseInfoBuilder_ == null) {
-          stCowBoyGameRoomBaseInfo_ = com.texaspoker.moment.TexasPokerCowBoy.CowBoyGameRoomBaseInfo.getDefaultInstance();
+          stCowBoyGameRoomBaseInfo_ = com.texaspoker.moment.TexasPokerCommon.CowBoyGameRoomBaseInfo.getDefaultInstance();
         } else {
           stCowBoyGameRoomBaseInfoBuilder_.clear();
         }
@@ -1920,9 +1920,9 @@ public final class TexasPokerCowBoyGameService {
         return this;
       }
 
-      private com.texaspoker.moment.TexasPokerCowBoy.CowBoyGameRoomBaseInfo stCowBoyGameRoomBaseInfo_ = com.texaspoker.moment.TexasPokerCowBoy.CowBoyGameRoomBaseInfo.getDefaultInstance();
+      private com.texaspoker.moment.TexasPokerCommon.CowBoyGameRoomBaseInfo stCowBoyGameRoomBaseInfo_ = com.texaspoker.moment.TexasPokerCommon.CowBoyGameRoomBaseInfo.getDefaultInstance();
       private com.google.protobuf.SingleFieldBuilder<
-          com.texaspoker.moment.TexasPokerCowBoy.CowBoyGameRoomBaseInfo, com.texaspoker.moment.TexasPokerCowBoy.CowBoyGameRoomBaseInfo.Builder, com.texaspoker.moment.TexasPokerCowBoy.CowBoyGameRoomBaseInfoOrBuilder> stCowBoyGameRoomBaseInfoBuilder_;
+          com.texaspoker.moment.TexasPokerCommon.CowBoyGameRoomBaseInfo, com.texaspoker.moment.TexasPokerCommon.CowBoyGameRoomBaseInfo.Builder, com.texaspoker.moment.TexasPokerCommon.CowBoyGameRoomBaseInfoOrBuilder> stCowBoyGameRoomBaseInfoBuilder_;
       /**
        * <code>optional .texaspoker.CowBoyGameRoomBaseInfo stCowBoyGameRoomBaseInfo = 3;</code>
        *
@@ -1940,7 +1940,7 @@ public final class TexasPokerCowBoyGameService {
        * 牌局的详细信息
        * </pre>
        */
-      public com.texaspoker.moment.TexasPokerCowBoy.CowBoyGameRoomBaseInfo getStCowBoyGameRoomBaseInfo() {
+      public com.texaspoker.moment.TexasPokerCommon.CowBoyGameRoomBaseInfo getStCowBoyGameRoomBaseInfo() {
         if (stCowBoyGameRoomBaseInfoBuilder_ == null) {
           return stCowBoyGameRoomBaseInfo_;
         } else {
@@ -1954,7 +1954,7 @@ public final class TexasPokerCowBoyGameService {
        * 牌局的详细信息
        * </pre>
        */
-      public Builder setStCowBoyGameRoomBaseInfo(com.texaspoker.moment.TexasPokerCowBoy.CowBoyGameRoomBaseInfo value) {
+      public Builder setStCowBoyGameRoomBaseInfo(com.texaspoker.moment.TexasPokerCommon.CowBoyGameRoomBaseInfo value) {
         if (stCowBoyGameRoomBaseInfoBuilder_ == null) {
           if (value == null) {
             throw new NullPointerException();
@@ -1975,7 +1975,7 @@ public final class TexasPokerCowBoyGameService {
        * </pre>
        */
       public Builder setStCowBoyGameRoomBaseInfo(
-          com.texaspoker.moment.TexasPokerCowBoy.CowBoyGameRoomBaseInfo.Builder builderForValue) {
+          com.texaspoker.moment.TexasPokerCommon.CowBoyGameRoomBaseInfo.Builder builderForValue) {
         if (stCowBoyGameRoomBaseInfoBuilder_ == null) {
           stCowBoyGameRoomBaseInfo_ = builderForValue.build();
           onChanged();
@@ -1992,12 +1992,12 @@ public final class TexasPokerCowBoyGameService {
        * 牌局的详细信息
        * </pre>
        */
-      public Builder mergeStCowBoyGameRoomBaseInfo(com.texaspoker.moment.TexasPokerCowBoy.CowBoyGameRoomBaseInfo value) {
+      public Builder mergeStCowBoyGameRoomBaseInfo(com.texaspoker.moment.TexasPokerCommon.CowBoyGameRoomBaseInfo value) {
         if (stCowBoyGameRoomBaseInfoBuilder_ == null) {
           if (((bitField0_ & 0x00000002) == 0x00000002) &&
-              stCowBoyGameRoomBaseInfo_ != com.texaspoker.moment.TexasPokerCowBoy.CowBoyGameRoomBaseInfo.getDefaultInstance()) {
+              stCowBoyGameRoomBaseInfo_ != com.texaspoker.moment.TexasPokerCommon.CowBoyGameRoomBaseInfo.getDefaultInstance()) {
             stCowBoyGameRoomBaseInfo_ =
-              com.texaspoker.moment.TexasPokerCowBoy.CowBoyGameRoomBaseInfo.newBuilder(stCowBoyGameRoomBaseInfo_).mergeFrom(value).buildPartial();
+              com.texaspoker.moment.TexasPokerCommon.CowBoyGameRoomBaseInfo.newBuilder(stCowBoyGameRoomBaseInfo_).mergeFrom(value).buildPartial();
           } else {
             stCowBoyGameRoomBaseInfo_ = value;
           }
@@ -2017,7 +2017,7 @@ public final class TexasPokerCowBoyGameService {
        */
       public Builder clearStCowBoyGameRoomBaseInfo() {
         if (stCowBoyGameRoomBaseInfoBuilder_ == null) {
-          stCowBoyGameRoomBaseInfo_ = com.texaspoker.moment.TexasPokerCowBoy.CowBoyGameRoomBaseInfo.getDefaultInstance();
+          stCowBoyGameRoomBaseInfo_ = com.texaspoker.moment.TexasPokerCommon.CowBoyGameRoomBaseInfo.getDefaultInstance();
           onChanged();
         } else {
           stCowBoyGameRoomBaseInfoBuilder_.clear();
@@ -2032,7 +2032,7 @@ public final class TexasPokerCowBoyGameService {
        * 牌局的详细信息
        * </pre>
        */
-      public com.texaspoker.moment.TexasPokerCowBoy.CowBoyGameRoomBaseInfo.Builder getStCowBoyGameRoomBaseInfoBuilder() {
+      public com.texaspoker.moment.TexasPokerCommon.CowBoyGameRoomBaseInfo.Builder getStCowBoyGameRoomBaseInfoBuilder() {
         bitField0_ |= 0x00000002;
         onChanged();
         return getStCowBoyGameRoomBaseInfoFieldBuilder().getBuilder();
@@ -2044,7 +2044,7 @@ public final class TexasPokerCowBoyGameService {
        * 牌局的详细信息
        * </pre>
        */
-      public com.texaspoker.moment.TexasPokerCowBoy.CowBoyGameRoomBaseInfoOrBuilder getStCowBoyGameRoomBaseInfoOrBuilder() {
+      public com.texaspoker.moment.TexasPokerCommon.CowBoyGameRoomBaseInfoOrBuilder getStCowBoyGameRoomBaseInfoOrBuilder() {
         if (stCowBoyGameRoomBaseInfoBuilder_ != null) {
           return stCowBoyGameRoomBaseInfoBuilder_.getMessageOrBuilder();
         } else {
@@ -2059,11 +2059,11 @@ public final class TexasPokerCowBoyGameService {
        * </pre>
        */
       private com.google.protobuf.SingleFieldBuilder<
-          com.texaspoker.moment.TexasPokerCowBoy.CowBoyGameRoomBaseInfo, com.texaspoker.moment.TexasPokerCowBoy.CowBoyGameRoomBaseInfo.Builder, com.texaspoker.moment.TexasPokerCowBoy.CowBoyGameRoomBaseInfoOrBuilder> 
+          com.texaspoker.moment.TexasPokerCommon.CowBoyGameRoomBaseInfo, com.texaspoker.moment.TexasPokerCommon.CowBoyGameRoomBaseInfo.Builder, com.texaspoker.moment.TexasPokerCommon.CowBoyGameRoomBaseInfoOrBuilder> 
           getStCowBoyGameRoomBaseInfoFieldBuilder() {
         if (stCowBoyGameRoomBaseInfoBuilder_ == null) {
           stCowBoyGameRoomBaseInfoBuilder_ = new com.google.protobuf.SingleFieldBuilder<
-              com.texaspoker.moment.TexasPokerCowBoy.CowBoyGameRoomBaseInfo, com.texaspoker.moment.TexasPokerCowBoy.CowBoyGameRoomBaseInfo.Builder, com.texaspoker.moment.TexasPokerCowBoy.CowBoyGameRoomBaseInfoOrBuilder>(
+              com.texaspoker.moment.TexasPokerCommon.CowBoyGameRoomBaseInfo, com.texaspoker.moment.TexasPokerCommon.CowBoyGameRoomBaseInfo.Builder, com.texaspoker.moment.TexasPokerCommon.CowBoyGameRoomBaseInfoOrBuilder>(
                   getStCowBoyGameRoomBaseInfo(),
                   getParentForChildren(),
                   isClean());
@@ -2119,7 +2119,7 @@ public final class TexasPokerCowBoyGameService {
      * 牌局的详细信息
      * </pre>
      */
-    com.texaspoker.moment.TexasPokerCowBoy.CowBoyGameRoomBaseInfo getStGameRoomBaseInfo();
+    com.texaspoker.moment.TexasPokerCommon.CowBoyGameRoomBaseInfo getStGameRoomBaseInfo();
     /**
      * <code>optional .texaspoker.CowBoyGameRoomBaseInfo stGameRoomBaseInfo = 2;</code>
      *
@@ -2127,7 +2127,7 @@ public final class TexasPokerCowBoyGameService {
      * 牌局的详细信息
      * </pre>
      */
-    com.texaspoker.moment.TexasPokerCowBoy.CowBoyGameRoomBaseInfoOrBuilder getStGameRoomBaseInfoOrBuilder();
+    com.texaspoker.moment.TexasPokerCommon.CowBoyGameRoomBaseInfoOrBuilder getStGameRoomBaseInfoOrBuilder();
   }
   /**
    * Protobuf type {@code texaspoker.CreateCowBoyGameRoomResponse}
@@ -2193,11 +2193,11 @@ public final class TexasPokerCowBoyGameService {
               break;
             }
             case 18: {
-              com.texaspoker.moment.TexasPokerCowBoy.CowBoyGameRoomBaseInfo.Builder subBuilder = null;
+              com.texaspoker.moment.TexasPokerCommon.CowBoyGameRoomBaseInfo.Builder subBuilder = null;
               if (((bitField0_ & 0x00000002) == 0x00000002)) {
                 subBuilder = stGameRoomBaseInfo_.toBuilder();
               }
-              stGameRoomBaseInfo_ = input.readMessage(com.texaspoker.moment.TexasPokerCowBoy.CowBoyGameRoomBaseInfo.PARSER, extensionRegistry);
+              stGameRoomBaseInfo_ = input.readMessage(com.texaspoker.moment.TexasPokerCommon.CowBoyGameRoomBaseInfo.PARSER, extensionRegistry);
               if (subBuilder != null) {
                 subBuilder.mergeFrom(stGameRoomBaseInfo_);
                 stGameRoomBaseInfo_ = subBuilder.buildPartial();
@@ -2269,7 +2269,7 @@ public final class TexasPokerCowBoyGameService {
     }
 
     public static final int STGAMEROOMBASEINFO_FIELD_NUMBER = 2;
-    private com.texaspoker.moment.TexasPokerCowBoy.CowBoyGameRoomBaseInfo stGameRoomBaseInfo_;
+    private com.texaspoker.moment.TexasPokerCommon.CowBoyGameRoomBaseInfo stGameRoomBaseInfo_;
     /**
      * <code>optional .texaspoker.CowBoyGameRoomBaseInfo stGameRoomBaseInfo = 2;</code>
      *
@@ -2287,7 +2287,7 @@ public final class TexasPokerCowBoyGameService {
      * 牌局的详细信息
      * </pre>
      */
-    public com.texaspoker.moment.TexasPokerCowBoy.CowBoyGameRoomBaseInfo getStGameRoomBaseInfo() {
+    public com.texaspoker.moment.TexasPokerCommon.CowBoyGameRoomBaseInfo getStGameRoomBaseInfo() {
       return stGameRoomBaseInfo_;
     }
     /**
@@ -2297,13 +2297,13 @@ public final class TexasPokerCowBoyGameService {
      * 牌局的详细信息
      * </pre>
      */
-    public com.texaspoker.moment.TexasPokerCowBoy.CowBoyGameRoomBaseInfoOrBuilder getStGameRoomBaseInfoOrBuilder() {
+    public com.texaspoker.moment.TexasPokerCommon.CowBoyGameRoomBaseInfoOrBuilder getStGameRoomBaseInfoOrBuilder() {
       return stGameRoomBaseInfo_;
     }
 
     private void initFields() {
       eErrCode_ = com.texaspoker.moment.TexasPokerCommon.ERROR_CODE_TYPE.ERROR_CODE_TYPE_SUCCESS;
-      stGameRoomBaseInfo_ = com.texaspoker.moment.TexasPokerCowBoy.CowBoyGameRoomBaseInfo.getDefaultInstance();
+      stGameRoomBaseInfo_ = com.texaspoker.moment.TexasPokerCommon.CowBoyGameRoomBaseInfo.getDefaultInstance();
     }
     private byte memoizedIsInitialized = -1;
     public final boolean isInitialized() {
@@ -2472,7 +2472,7 @@ public final class TexasPokerCowBoyGameService {
         eErrCode_ = com.texaspoker.moment.TexasPokerCommon.ERROR_CODE_TYPE.ERROR_CODE_TYPE_SUCCESS;
         bitField0_ = (bitField0_ & ~0x00000001);
         if (stGameRoomBaseInfoBuilder_ == null) {
-          stGameRoomBaseInfo_ = com.texaspoker.moment.TexasPokerCowBoy.CowBoyGameRoomBaseInfo.getDefaultInstance();
+          stGameRoomBaseInfo_ = com.texaspoker.moment.TexasPokerCommon.CowBoyGameRoomBaseInfo.getDefaultInstance();
         } else {
           stGameRoomBaseInfoBuilder_.clear();
         }
@@ -2627,9 +2627,9 @@ public final class TexasPokerCowBoyGameService {
         return this;
       }
 
-      private com.texaspoker.moment.TexasPokerCowBoy.CowBoyGameRoomBaseInfo stGameRoomBaseInfo_ = com.texaspoker.moment.TexasPokerCowBoy.CowBoyGameRoomBaseInfo.getDefaultInstance();
+      private com.texaspoker.moment.TexasPokerCommon.CowBoyGameRoomBaseInfo stGameRoomBaseInfo_ = com.texaspoker.moment.TexasPokerCommon.CowBoyGameRoomBaseInfo.getDefaultInstance();
       private com.google.protobuf.SingleFieldBuilder<
-          com.texaspoker.moment.TexasPokerCowBoy.CowBoyGameRoomBaseInfo, com.texaspoker.moment.TexasPokerCowBoy.CowBoyGameRoomBaseInfo.Builder, com.texaspoker.moment.TexasPokerCowBoy.CowBoyGameRoomBaseInfoOrBuilder> stGameRoomBaseInfoBuilder_;
+          com.texaspoker.moment.TexasPokerCommon.CowBoyGameRoomBaseInfo, com.texaspoker.moment.TexasPokerCommon.CowBoyGameRoomBaseInfo.Builder, com.texaspoker.moment.TexasPokerCommon.CowBoyGameRoomBaseInfoOrBuilder> stGameRoomBaseInfoBuilder_;
       /**
        * <code>optional .texaspoker.CowBoyGameRoomBaseInfo stGameRoomBaseInfo = 2;</code>
        *
@@ -2647,7 +2647,7 @@ public final class TexasPokerCowBoyGameService {
        * 牌局的详细信息
        * </pre>
        */
-      public com.texaspoker.moment.TexasPokerCowBoy.CowBoyGameRoomBaseInfo getStGameRoomBaseInfo() {
+      public com.texaspoker.moment.TexasPokerCommon.CowBoyGameRoomBaseInfo getStGameRoomBaseInfo() {
         if (stGameRoomBaseInfoBuilder_ == null) {
           return stGameRoomBaseInfo_;
         } else {
@@ -2661,7 +2661,7 @@ public final class TexasPokerCowBoyGameService {
        * 牌局的详细信息
        * </pre>
        */
-      public Builder setStGameRoomBaseInfo(com.texaspoker.moment.TexasPokerCowBoy.CowBoyGameRoomBaseInfo value) {
+      public Builder setStGameRoomBaseInfo(com.texaspoker.moment.TexasPokerCommon.CowBoyGameRoomBaseInfo value) {
         if (stGameRoomBaseInfoBuilder_ == null) {
           if (value == null) {
             throw new NullPointerException();
@@ -2682,7 +2682,7 @@ public final class TexasPokerCowBoyGameService {
        * </pre>
        */
       public Builder setStGameRoomBaseInfo(
-          com.texaspoker.moment.TexasPokerCowBoy.CowBoyGameRoomBaseInfo.Builder builderForValue) {
+          com.texaspoker.moment.TexasPokerCommon.CowBoyGameRoomBaseInfo.Builder builderForValue) {
         if (stGameRoomBaseInfoBuilder_ == null) {
           stGameRoomBaseInfo_ = builderForValue.build();
           onChanged();
@@ -2699,12 +2699,12 @@ public final class TexasPokerCowBoyGameService {
        * 牌局的详细信息
        * </pre>
        */
-      public Builder mergeStGameRoomBaseInfo(com.texaspoker.moment.TexasPokerCowBoy.CowBoyGameRoomBaseInfo value) {
+      public Builder mergeStGameRoomBaseInfo(com.texaspoker.moment.TexasPokerCommon.CowBoyGameRoomBaseInfo value) {
         if (stGameRoomBaseInfoBuilder_ == null) {
           if (((bitField0_ & 0x00000002) == 0x00000002) &&
-              stGameRoomBaseInfo_ != com.texaspoker.moment.TexasPokerCowBoy.CowBoyGameRoomBaseInfo.getDefaultInstance()) {
+              stGameRoomBaseInfo_ != com.texaspoker.moment.TexasPokerCommon.CowBoyGameRoomBaseInfo.getDefaultInstance()) {
             stGameRoomBaseInfo_ =
-              com.texaspoker.moment.TexasPokerCowBoy.CowBoyGameRoomBaseInfo.newBuilder(stGameRoomBaseInfo_).mergeFrom(value).buildPartial();
+              com.texaspoker.moment.TexasPokerCommon.CowBoyGameRoomBaseInfo.newBuilder(stGameRoomBaseInfo_).mergeFrom(value).buildPartial();
           } else {
             stGameRoomBaseInfo_ = value;
           }
@@ -2724,7 +2724,7 @@ public final class TexasPokerCowBoyGameService {
        */
       public Builder clearStGameRoomBaseInfo() {
         if (stGameRoomBaseInfoBuilder_ == null) {
-          stGameRoomBaseInfo_ = com.texaspoker.moment.TexasPokerCowBoy.CowBoyGameRoomBaseInfo.getDefaultInstance();
+          stGameRoomBaseInfo_ = com.texaspoker.moment.TexasPokerCommon.CowBoyGameRoomBaseInfo.getDefaultInstance();
           onChanged();
         } else {
           stGameRoomBaseInfoBuilder_.clear();
@@ -2739,7 +2739,7 @@ public final class TexasPokerCowBoyGameService {
        * 牌局的详细信息
        * </pre>
        */
-      public com.texaspoker.moment.TexasPokerCowBoy.CowBoyGameRoomBaseInfo.Builder getStGameRoomBaseInfoBuilder() {
+      public com.texaspoker.moment.TexasPokerCommon.CowBoyGameRoomBaseInfo.Builder getStGameRoomBaseInfoBuilder() {
         bitField0_ |= 0x00000002;
         onChanged();
         return getStGameRoomBaseInfoFieldBuilder().getBuilder();
@@ -2751,7 +2751,7 @@ public final class TexasPokerCowBoyGameService {
        * 牌局的详细信息
        * </pre>
        */
-      public com.texaspoker.moment.TexasPokerCowBoy.CowBoyGameRoomBaseInfoOrBuilder getStGameRoomBaseInfoOrBuilder() {
+      public com.texaspoker.moment.TexasPokerCommon.CowBoyGameRoomBaseInfoOrBuilder getStGameRoomBaseInfoOrBuilder() {
         if (stGameRoomBaseInfoBuilder_ != null) {
           return stGameRoomBaseInfoBuilder_.getMessageOrBuilder();
         } else {
@@ -2766,11 +2766,11 @@ public final class TexasPokerCowBoyGameService {
        * </pre>
        */
       private com.google.protobuf.SingleFieldBuilder<
-          com.texaspoker.moment.TexasPokerCowBoy.CowBoyGameRoomBaseInfo, com.texaspoker.moment.TexasPokerCowBoy.CowBoyGameRoomBaseInfo.Builder, com.texaspoker.moment.TexasPokerCowBoy.CowBoyGameRoomBaseInfoOrBuilder> 
+          com.texaspoker.moment.TexasPokerCommon.CowBoyGameRoomBaseInfo, com.texaspoker.moment.TexasPokerCommon.CowBoyGameRoomBaseInfo.Builder, com.texaspoker.moment.TexasPokerCommon.CowBoyGameRoomBaseInfoOrBuilder> 
           getStGameRoomBaseInfoFieldBuilder() {
         if (stGameRoomBaseInfoBuilder_ == null) {
           stGameRoomBaseInfoBuilder_ = new com.google.protobuf.SingleFieldBuilder<
-              com.texaspoker.moment.TexasPokerCowBoy.CowBoyGameRoomBaseInfo, com.texaspoker.moment.TexasPokerCowBoy.CowBoyGameRoomBaseInfo.Builder, com.texaspoker.moment.TexasPokerCowBoy.CowBoyGameRoomBaseInfoOrBuilder>(
+              com.texaspoker.moment.TexasPokerCommon.CowBoyGameRoomBaseInfo, com.texaspoker.moment.TexasPokerCommon.CowBoyGameRoomBaseInfo.Builder, com.texaspoker.moment.TexasPokerCommon.CowBoyGameRoomBaseInfoOrBuilder>(
                   getStGameRoomBaseInfo(),
                   getParentForChildren(),
                   isClean());

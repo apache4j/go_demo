@@ -376,6 +376,12 @@
 @class ClubPushMsgBuilder;
 @class CmdResult;
 @class CmdResultBuilder;
+@class CowBoyGameRoomBaseInfo;
+@class CowBoyGameRoomBaseInfoBuilder;
+@class CowBoyOddsAndLimitInfo;
+@class CowBoyOddsAndLimitInfoBuilder;
+@class CowBoyOddsAndLimitInfos;
+@class CowBoyOddsAndLimitInfosBuilder;
 @class CrbBillBaseInfoNet;
 @class CrbBillBaseInfoNetBuilder;
 @class CrbBillInfoNet;
