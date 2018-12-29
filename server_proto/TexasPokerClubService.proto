@@ -1098,7 +1098,7 @@ message setAgentUserRequest
 
 message setAgentUserResponse
 {
-    required int32 iErrorCode = 1;                                      // 0 失败  1 成功
+    required int32 iErrorCode = 1;                                      // 0 失败  1 成功  2 玩家已经是代理了
 };
 
 //设置玩家的上级代理
@@ -1111,7 +1111,7 @@ message setUpAgentUserRequest
 
 message setUpAgentUserResponse
 {
-    required int32 iErrorCode = 1;                                      // 0 失败  1 成功
+    required int32 iErrorCode = 1;                                      // 0 失败  1 成功   2 玩家已经是代理了(代理暂时只支持一级)
 };
 
 //删除代理玩家为普通玩家
