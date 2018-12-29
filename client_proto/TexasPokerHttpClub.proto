@@ -594,8 +594,9 @@ message SCBuyClubLevelAndroidResp {
 //------------------------------------开始授信------------------------------------
 // 获取玩家联盟币信息
 message CSGetUserLeagueCreditInfo{
-    required int64 uuid = 1;                                 // 玩家ID
+    required int64 uuid = 1;                                 // 玩家ID，当前操作人UUID
     required int64 lClubID = 2;                              // 当前俱乐部ID
+    optional int64 lActionUuid=3;                            // 要查询的UUID
 }
 
 message SCGetUserLeagueCreditInfoRsp {

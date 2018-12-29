@@ -16580,6 +16580,3342 @@ public final class TexasPokerCowBoyGameService {
     // @@protoc_insertion_point(class_scope:texaspoker.QuitGameRoomResponse)
   }
 
+  public interface GetCowBoyGameRoomBaseInfosRequestOrBuilder extends
+      // @@protoc_insertion_point(interface_extends:texaspoker.GetCowBoyGameRoomBaseInfosRequest)
+      com.google.protobuf.MessageOrBuilder {
+
+    /**
+     * <code>repeated int64 vGameRoomIds = 1;</code>
+     *
+     * <pre>
+     * 要查询的房间ID 集合
+     * </pre>
+     */
+    java.util.List<java.lang.Long> getVGameRoomIdsList();
+    /**
+     * <code>repeated int64 vGameRoomIds = 1;</code>
+     *
+     * <pre>
+     * 要查询的房间ID 集合
+     * </pre>
+     */
+    int getVGameRoomIdsCount();
+    /**
+     * <code>repeated int64 vGameRoomIds = 1;</code>
+     *
+     * <pre>
+     * 要查询的房间ID 集合
+     * </pre>
+     */
+    long getVGameRoomIds(int index);
+  }
+  /**
+   * Protobuf type {@code texaspoker.GetCowBoyGameRoomBaseInfosRequest}
+   *
+   * <pre>
+   * 拉取房间基本信息（BaseInfo）
+   * </pre>
+   */
+  public static final class GetCowBoyGameRoomBaseInfosRequest extends
+      com.google.protobuf.GeneratedMessage implements
+      // @@protoc_insertion_point(message_implements:texaspoker.GetCowBoyGameRoomBaseInfosRequest)
+      GetCowBoyGameRoomBaseInfosRequestOrBuilder {
+    // Use GetCowBoyGameRoomBaseInfosRequest.newBuilder() to construct.
+    private GetCowBoyGameRoomBaseInfosRequest(com.google.protobuf.GeneratedMessage.Builder<?> builder) {
+      super(builder);
+      this.unknownFields = builder.getUnknownFields();
+    }
+    private GetCowBoyGameRoomBaseInfosRequest(boolean noInit) { this.unknownFields = com.google.protobuf.UnknownFieldSet.getDefaultInstance(); }
+
+    private static final GetCowBoyGameRoomBaseInfosRequest defaultInstance;
+    public static GetCowBoyGameRoomBaseInfosRequest getDefaultInstance() {
+      return defaultInstance;
+    }
+
+    public GetCowBoyGameRoomBaseInfosRequest getDefaultInstanceForType() {
+      return defaultInstance;
+    }
+
+    private final com.google.protobuf.UnknownFieldSet unknownFields;
+    @java.lang.Override
+    public final com.google.protobuf.UnknownFieldSet
+        getUnknownFields() {
+      return this.unknownFields;
+    }
+    private GetCowBoyGameRoomBaseInfosRequest(
+        com.google.protobuf.CodedInputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      initFields();
+      int mutable_bitField0_ = 0;
+      com.google.protobuf.UnknownFieldSet.Builder unknownFields =
+          com.google.protobuf.UnknownFieldSet.newBuilder();
+      try {
+        boolean done = false;
+        while (!done) {
+          int tag = input.readTag();
+          switch (tag) {
+            case 0:
+              done = true;
+              break;
+            default: {
+              if (!parseUnknownField(input, unknownFields,
+                                     extensionRegistry, tag)) {
+                done = true;
+              }
+              break;
+            }
+            case 8: {
+              if (!((mutable_bitField0_ & 0x00000001) == 0x00000001)) {
+                vGameRoomIds_ = new java.util.ArrayList<java.lang.Long>();
+                mutable_bitField0_ |= 0x00000001;
+              }
+              vGameRoomIds_.add(input.readInt64());
+              break;
+            }
+            case 10: {
+              int length = input.readRawVarint32();
+              int limit = input.pushLimit(length);
+              if (!((mutable_bitField0_ & 0x00000001) == 0x00000001) && input.getBytesUntilLimit() > 0) {
+                vGameRoomIds_ = new java.util.ArrayList<java.lang.Long>();
+                mutable_bitField0_ |= 0x00000001;
+              }
+              while (input.getBytesUntilLimit() > 0) {
+                vGameRoomIds_.add(input.readInt64());
+              }
+              input.popLimit(limit);
+              break;
+            }
+          }
+        }
+      } catch (com.google.protobuf.InvalidProtocolBufferException e) {
+        throw e.setUnfinishedMessage(this);
+      } catch (java.io.IOException e) {
+        throw new com.google.protobuf.InvalidProtocolBufferException(
+            e.getMessage()).setUnfinishedMessage(this);
+      } finally {
+        if (((mutable_bitField0_ & 0x00000001) == 0x00000001)) {
+          vGameRoomIds_ = java.util.Collections.unmodifiableList(vGameRoomIds_);
+        }
+        this.unknownFields = unknownFields.build();
+        makeExtensionsImmutable();
+      }
+    }
+    public static final com.google.protobuf.Descriptors.Descriptor
+        getDescriptor() {
+      return com.texaspoker.moment.TexasPokerCowBoyGameService.internal_static_texaspoker_GetCowBoyGameRoomBaseInfosRequest_descriptor;
+    }
+
+    protected com.google.protobuf.GeneratedMessage.FieldAccessorTable
+        internalGetFieldAccessorTable() {
+      return com.texaspoker.moment.TexasPokerCowBoyGameService.internal_static_texaspoker_GetCowBoyGameRoomBaseInfosRequest_fieldAccessorTable
+          .ensureFieldAccessorsInitialized(
+              com.texaspoker.moment.TexasPokerCowBoyGameService.GetCowBoyGameRoomBaseInfosRequest.class, com.texaspoker.moment.TexasPokerCowBoyGameService.GetCowBoyGameRoomBaseInfosRequest.Builder.class);
+    }
+
+    public static com.google.protobuf.Parser<GetCowBoyGameRoomBaseInfosRequest> PARSER =
+        new com.google.protobuf.AbstractParser<GetCowBoyGameRoomBaseInfosRequest>() {
+      public GetCowBoyGameRoomBaseInfosRequest parsePartialFrom(
+          com.google.protobuf.CodedInputStream input,
+          com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+          throws com.google.protobuf.InvalidProtocolBufferException {
+        return new GetCowBoyGameRoomBaseInfosRequest(input, extensionRegistry);
+      }
+    };
+
+    @java.lang.Override
+    public com.google.protobuf.Parser<GetCowBoyGameRoomBaseInfosRequest> getParserForType() {
+      return PARSER;
+    }
+
+    public static final int VGAMEROOMIDS_FIELD_NUMBER = 1;
+    private java.util.List<java.lang.Long> vGameRoomIds_;
+    /**
+     * <code>repeated int64 vGameRoomIds = 1;</code>
+     *
+     * <pre>
+     * 要查询的房间ID 集合
+     * </pre>
+     */
+    public java.util.List<java.lang.Long>
+        getVGameRoomIdsList() {
+      return vGameRoomIds_;
+    }
+    /**
+     * <code>repeated int64 vGameRoomIds = 1;</code>
+     *
+     * <pre>
+     * 要查询的房间ID 集合
+     * </pre>
+     */
+    public int getVGameRoomIdsCount() {
+      return vGameRoomIds_.size();
+    }
+    /**
+     * <code>repeated int64 vGameRoomIds = 1;</code>
+     *
+     * <pre>
+     * 要查询的房间ID 集合
+     * </pre>
+     */
+    public long getVGameRoomIds(int index) {
+      return vGameRoomIds_.get(index);
+    }
+
+    private void initFields() {
+      vGameRoomIds_ = java.util.Collections.emptyList();
+    }
+    private byte memoizedIsInitialized = -1;
+    public final boolean isInitialized() {
+      byte isInitialized = memoizedIsInitialized;
+      if (isInitialized == 1) return true;
+      if (isInitialized == 0) return false;
+
+      memoizedIsInitialized = 1;
+      return true;
+    }
+
+    public void writeTo(com.google.protobuf.CodedOutputStream output)
+                        throws java.io.IOException {
+      getSerializedSize();
+      for (int i = 0; i < vGameRoomIds_.size(); i++) {
+        output.writeInt64(1, vGameRoomIds_.get(i));
+      }
+      getUnknownFields().writeTo(output);
+    }
+
+    private int memoizedSerializedSize = -1;
+    public int getSerializedSize() {
+      int size = memoizedSerializedSize;
+      if (size != -1) return size;
+
+      size = 0;
+      {
+        int dataSize = 0;
+        for (int i = 0; i < vGameRoomIds_.size(); i++) {
+          dataSize += com.google.protobuf.CodedOutputStream
+            .computeInt64SizeNoTag(vGameRoomIds_.get(i));
+        }
+        size += dataSize;
+        size += 1 * getVGameRoomIdsList().size();
+      }
+      size += getUnknownFields().getSerializedSize();
+      memoizedSerializedSize = size;
+      return size;
+    }
+
+    private static final long serialVersionUID = 0L;
+    @java.lang.Override
+    protected java.lang.Object writeReplace()
+        throws java.io.ObjectStreamException {
+      return super.writeReplace();
+    }
+
+    public static com.texaspoker.moment.TexasPokerCowBoyGameService.GetCowBoyGameRoomBaseInfosRequest parseFrom(
+        com.google.protobuf.ByteString data)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data);
+    }
+    public static com.texaspoker.moment.TexasPokerCowBoyGameService.GetCowBoyGameRoomBaseInfosRequest parseFrom(
+        com.google.protobuf.ByteString data,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data, extensionRegistry);
+    }
+    public static com.texaspoker.moment.TexasPokerCowBoyGameService.GetCowBoyGameRoomBaseInfosRequest parseFrom(byte[] data)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data);
+    }
+    public static com.texaspoker.moment.TexasPokerCowBoyGameService.GetCowBoyGameRoomBaseInfosRequest parseFrom(
+        byte[] data,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data, extensionRegistry);
+    }
+    public static com.texaspoker.moment.TexasPokerCowBoyGameService.GetCowBoyGameRoomBaseInfosRequest parseFrom(java.io.InputStream input)
+        throws java.io.IOException {
+      return PARSER.parseFrom(input);
+    }
+    public static com.texaspoker.moment.TexasPokerCowBoyGameService.GetCowBoyGameRoomBaseInfosRequest parseFrom(
+        java.io.InputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws java.io.IOException {
+      return PARSER.parseFrom(input, extensionRegistry);
+    }
+    public static com.texaspoker.moment.TexasPokerCowBoyGameService.GetCowBoyGameRoomBaseInfosRequest parseDelimitedFrom(java.io.InputStream input)
+        throws java.io.IOException {
+      return PARSER.parseDelimitedFrom(input);
+    }
+    public static com.texaspoker.moment.TexasPokerCowBoyGameService.GetCowBoyGameRoomBaseInfosRequest parseDelimitedFrom(
+        java.io.InputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws java.io.IOException {
+      return PARSER.parseDelimitedFrom(input, extensionRegistry);
+    }
+    public static com.texaspoker.moment.TexasPokerCowBoyGameService.GetCowBoyGameRoomBaseInfosRequest parseFrom(
+        com.google.protobuf.CodedInputStream input)
+        throws java.io.IOException {
+      return PARSER.parseFrom(input);
+    }
+    public static com.texaspoker.moment.TexasPokerCowBoyGameService.GetCowBoyGameRoomBaseInfosRequest parseFrom(
+        com.google.protobuf.CodedInputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws java.io.IOException {
+      return PARSER.parseFrom(input, extensionRegistry);
+    }
+
+    public static Builder newBuilder() { return Builder.create(); }
+    public Builder newBuilderForType() { return newBuilder(); }
+    public static Builder newBuilder(com.texaspoker.moment.TexasPokerCowBoyGameService.GetCowBoyGameRoomBaseInfosRequest prototype) {
+      return newBuilder().mergeFrom(prototype);
+    }
+    public Builder toBuilder() { return newBuilder(this); }
+
+    @java.lang.Override
+    protected Builder newBuilderForType(
+        com.google.protobuf.GeneratedMessage.BuilderParent parent) {
+      Builder builder = new Builder(parent);
+      return builder;
+    }
+    /**
+     * Protobuf type {@code texaspoker.GetCowBoyGameRoomBaseInfosRequest}
+     *
+     * <pre>
+     * 拉取房间基本信息（BaseInfo）
+     * </pre>
+     */
+    public static final class Builder extends
+        com.google.protobuf.GeneratedMessage.Builder<Builder> implements
+        // @@protoc_insertion_point(builder_implements:texaspoker.GetCowBoyGameRoomBaseInfosRequest)
+        com.texaspoker.moment.TexasPokerCowBoyGameService.GetCowBoyGameRoomBaseInfosRequestOrBuilder {
+      public static final com.google.protobuf.Descriptors.Descriptor
+          getDescriptor() {
+        return com.texaspoker.moment.TexasPokerCowBoyGameService.internal_static_texaspoker_GetCowBoyGameRoomBaseInfosRequest_descriptor;
+      }
+
+      protected com.google.protobuf.GeneratedMessage.FieldAccessorTable
+          internalGetFieldAccessorTable() {
+        return com.texaspoker.moment.TexasPokerCowBoyGameService.internal_static_texaspoker_GetCowBoyGameRoomBaseInfosRequest_fieldAccessorTable
+            .ensureFieldAccessorsInitialized(
+                com.texaspoker.moment.TexasPokerCowBoyGameService.GetCowBoyGameRoomBaseInfosRequest.class, com.texaspoker.moment.TexasPokerCowBoyGameService.GetCowBoyGameRoomBaseInfosRequest.Builder.class);
+      }
+
+      // Construct using com.texaspoker.moment.TexasPokerCowBoyGameService.GetCowBoyGameRoomBaseInfosRequest.newBuilder()
+      private Builder() {
+        maybeForceBuilderInitialization();
+      }
+
+      private Builder(
+          com.google.protobuf.GeneratedMessage.BuilderParent parent) {
+        super(parent);
+        maybeForceBuilderInitialization();
+      }
+      private void maybeForceBuilderInitialization() {
+        if (com.google.protobuf.GeneratedMessage.alwaysUseFieldBuilders) {
+        }
+      }
+      private static Builder create() {
+        return new Builder();
+      }
+
+      public Builder clear() {
+        super.clear();
+        vGameRoomIds_ = java.util.Collections.emptyList();
+        bitField0_ = (bitField0_ & ~0x00000001);
+        return this;
+      }
+
+      public Builder clone() {
+        return create().mergeFrom(buildPartial());
+      }
+
+      public com.google.protobuf.Descriptors.Descriptor
+          getDescriptorForType() {
+        return com.texaspoker.moment.TexasPokerCowBoyGameService.internal_static_texaspoker_GetCowBoyGameRoomBaseInfosRequest_descriptor;
+      }
+
+      public com.texaspoker.moment.TexasPokerCowBoyGameService.GetCowBoyGameRoomBaseInfosRequest getDefaultInstanceForType() {
+        return com.texaspoker.moment.TexasPokerCowBoyGameService.GetCowBoyGameRoomBaseInfosRequest.getDefaultInstance();
+      }
+
+      public com.texaspoker.moment.TexasPokerCowBoyGameService.GetCowBoyGameRoomBaseInfosRequest build() {
+        com.texaspoker.moment.TexasPokerCowBoyGameService.GetCowBoyGameRoomBaseInfosRequest result = buildPartial();
+        if (!result.isInitialized()) {
+          throw newUninitializedMessageException(result);
+        }
+        return result;
+      }
+
+      public com.texaspoker.moment.TexasPokerCowBoyGameService.GetCowBoyGameRoomBaseInfosRequest buildPartial() {
+        com.texaspoker.moment.TexasPokerCowBoyGameService.GetCowBoyGameRoomBaseInfosRequest result = new com.texaspoker.moment.TexasPokerCowBoyGameService.GetCowBoyGameRoomBaseInfosRequest(this);
+        int from_bitField0_ = bitField0_;
+        if (((bitField0_ & 0x00000001) == 0x00000001)) {
+          vGameRoomIds_ = java.util.Collections.unmodifiableList(vGameRoomIds_);
+          bitField0_ = (bitField0_ & ~0x00000001);
+        }
+        result.vGameRoomIds_ = vGameRoomIds_;
+        onBuilt();
+        return result;
+      }
+
+      public Builder mergeFrom(com.google.protobuf.Message other) {
+        if (other instanceof com.texaspoker.moment.TexasPokerCowBoyGameService.GetCowBoyGameRoomBaseInfosRequest) {
+          return mergeFrom((com.texaspoker.moment.TexasPokerCowBoyGameService.GetCowBoyGameRoomBaseInfosRequest)other);
+        } else {
+          super.mergeFrom(other);
+          return this;
+        }
+      }
+
+      public Builder mergeFrom(com.texaspoker.moment.TexasPokerCowBoyGameService.GetCowBoyGameRoomBaseInfosRequest other) {
+        if (other == com.texaspoker.moment.TexasPokerCowBoyGameService.GetCowBoyGameRoomBaseInfosRequest.getDefaultInstance()) return this;
+        if (!other.vGameRoomIds_.isEmpty()) {
+          if (vGameRoomIds_.isEmpty()) {
+            vGameRoomIds_ = other.vGameRoomIds_;
+            bitField0_ = (bitField0_ & ~0x00000001);
+          } else {
+            ensureVGameRoomIdsIsMutable();
+            vGameRoomIds_.addAll(other.vGameRoomIds_);
+          }
+          onChanged();
+        }
+        this.mergeUnknownFields(other.getUnknownFields());
+        return this;
+      }
+
+      public final boolean isInitialized() {
+        return true;
+      }
+
+      public Builder mergeFrom(
+          com.google.protobuf.CodedInputStream input,
+          com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+          throws java.io.IOException {
+        com.texaspoker.moment.TexasPokerCowBoyGameService.GetCowBoyGameRoomBaseInfosRequest parsedMessage = null;
+        try {
+          parsedMessage = PARSER.parsePartialFrom(input, extensionRegistry);
+        } catch (com.google.protobuf.InvalidProtocolBufferException e) {
+          parsedMessage = (com.texaspoker.moment.TexasPokerCowBoyGameService.GetCowBoyGameRoomBaseInfosRequest) e.getUnfinishedMessage();
+          throw e;
+        } finally {
+          if (parsedMessage != null) {
+            mergeFrom(parsedMessage);
+          }
+        }
+        return this;
+      }
+      private int bitField0_;
+
+      private java.util.List<java.lang.Long> vGameRoomIds_ = java.util.Collections.emptyList();
+      private void ensureVGameRoomIdsIsMutable() {
+        if (!((bitField0_ & 0x00000001) == 0x00000001)) {
+          vGameRoomIds_ = new java.util.ArrayList<java.lang.Long>(vGameRoomIds_);
+          bitField0_ |= 0x00000001;
+         }
+      }
+      /**
+       * <code>repeated int64 vGameRoomIds = 1;</code>
+       *
+       * <pre>
+       * 要查询的房间ID 集合
+       * </pre>
+       */
+      public java.util.List<java.lang.Long>
+          getVGameRoomIdsList() {
+        return java.util.Collections.unmodifiableList(vGameRoomIds_);
+      }
+      /**
+       * <code>repeated int64 vGameRoomIds = 1;</code>
+       *
+       * <pre>
+       * 要查询的房间ID 集合
+       * </pre>
+       */
+      public int getVGameRoomIdsCount() {
+        return vGameRoomIds_.size();
+      }
+      /**
+       * <code>repeated int64 vGameRoomIds = 1;</code>
+       *
+       * <pre>
+       * 要查询的房间ID 集合
+       * </pre>
+       */
+      public long getVGameRoomIds(int index) {
+        return vGameRoomIds_.get(index);
+      }
+      /**
+       * <code>repeated int64 vGameRoomIds = 1;</code>
+       *
+       * <pre>
+       * 要查询的房间ID 集合
+       * </pre>
+       */
+      public Builder setVGameRoomIds(
+          int index, long value) {
+        ensureVGameRoomIdsIsMutable();
+        vGameRoomIds_.set(index, value);
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>repeated int64 vGameRoomIds = 1;</code>
+       *
+       * <pre>
+       * 要查询的房间ID 集合
+       * </pre>
+       */
+      public Builder addVGameRoomIds(long value) {
+        ensureVGameRoomIdsIsMutable();
+        vGameRoomIds_.add(value);
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>repeated int64 vGameRoomIds = 1;</code>
+       *
+       * <pre>
+       * 要查询的房间ID 集合
+       * </pre>
+       */
+      public Builder addAllVGameRoomIds(
+          java.lang.Iterable<? extends java.lang.Long> values) {
+        ensureVGameRoomIdsIsMutable();
+        com.google.protobuf.AbstractMessageLite.Builder.addAll(
+            values, vGameRoomIds_);
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>repeated int64 vGameRoomIds = 1;</code>
+       *
+       * <pre>
+       * 要查询的房间ID 集合
+       * </pre>
+       */
+      public Builder clearVGameRoomIds() {
+        vGameRoomIds_ = java.util.Collections.emptyList();
+        bitField0_ = (bitField0_ & ~0x00000001);
+        onChanged();
+        return this;
+      }
+
+      // @@protoc_insertion_point(builder_scope:texaspoker.GetCowBoyGameRoomBaseInfosRequest)
+    }
+
+    static {
+      defaultInstance = new GetCowBoyGameRoomBaseInfosRequest(true);
+      defaultInstance.initFields();
+    }
+
+    // @@protoc_insertion_point(class_scope:texaspoker.GetCowBoyGameRoomBaseInfosRequest)
+  }
+
+  public interface GetCowBoyGameRoomBaseInfosResponseOrBuilder extends
+      // @@protoc_insertion_point(interface_extends:texaspoker.GetCowBoyGameRoomBaseInfosResponse)
+      com.google.protobuf.MessageOrBuilder {
+
+    /**
+     * <code>required .texaspoker.ERROR_CODE_TYPE eErrCode = 1;</code>
+     *
+     * <pre>
+     * 错误码
+     * </pre>
+     */
+    boolean hasEErrCode();
+    /**
+     * <code>required .texaspoker.ERROR_CODE_TYPE eErrCode = 1;</code>
+     *
+     * <pre>
+     * 错误码
+     * </pre>
+     */
+    com.texaspoker.moment.TexasPokerCommon.ERROR_CODE_TYPE getEErrCode();
+
+    /**
+     * <code>repeated int64 vGameRoomIds = 2;</code>
+     *
+     * <pre>
+     * 查询的房间ID
+     * </pre>
+     */
+    java.util.List<java.lang.Long> getVGameRoomIdsList();
+    /**
+     * <code>repeated int64 vGameRoomIds = 2;</code>
+     *
+     * <pre>
+     * 查询的房间ID
+     * </pre>
+     */
+    int getVGameRoomIdsCount();
+    /**
+     * <code>repeated int64 vGameRoomIds = 2;</code>
+     *
+     * <pre>
+     * 查询的房间ID
+     * </pre>
+     */
+    long getVGameRoomIds(int index);
+
+    /**
+     * <code>repeated .texaspoker.CowBoyGameRoomBaseInfo vCowBoyGameRoomBaseInfos = 3;</code>
+     *
+     * <pre>
+     * 对应的房间基本信息
+     * </pre>
+     */
+    java.util.List<com.texaspoker.moment.TexasPokerCommon.CowBoyGameRoomBaseInfo> 
+        getVCowBoyGameRoomBaseInfosList();
+    /**
+     * <code>repeated .texaspoker.CowBoyGameRoomBaseInfo vCowBoyGameRoomBaseInfos = 3;</code>
+     *
+     * <pre>
+     * 对应的房间基本信息
+     * </pre>
+     */
+    com.texaspoker.moment.TexasPokerCommon.CowBoyGameRoomBaseInfo getVCowBoyGameRoomBaseInfos(int index);
+    /**
+     * <code>repeated .texaspoker.CowBoyGameRoomBaseInfo vCowBoyGameRoomBaseInfos = 3;</code>
+     *
+     * <pre>
+     * 对应的房间基本信息
+     * </pre>
+     */
+    int getVCowBoyGameRoomBaseInfosCount();
+    /**
+     * <code>repeated .texaspoker.CowBoyGameRoomBaseInfo vCowBoyGameRoomBaseInfos = 3;</code>
+     *
+     * <pre>
+     * 对应的房间基本信息
+     * </pre>
+     */
+    java.util.List<? extends com.texaspoker.moment.TexasPokerCommon.CowBoyGameRoomBaseInfoOrBuilder> 
+        getVCowBoyGameRoomBaseInfosOrBuilderList();
+    /**
+     * <code>repeated .texaspoker.CowBoyGameRoomBaseInfo vCowBoyGameRoomBaseInfos = 3;</code>
+     *
+     * <pre>
+     * 对应的房间基本信息
+     * </pre>
+     */
+    com.texaspoker.moment.TexasPokerCommon.CowBoyGameRoomBaseInfoOrBuilder getVCowBoyGameRoomBaseInfosOrBuilder(
+        int index);
+  }
+  /**
+   * Protobuf type {@code texaspoker.GetCowBoyGameRoomBaseInfosResponse}
+   */
+  public static final class GetCowBoyGameRoomBaseInfosResponse extends
+      com.google.protobuf.GeneratedMessage implements
+      // @@protoc_insertion_point(message_implements:texaspoker.GetCowBoyGameRoomBaseInfosResponse)
+      GetCowBoyGameRoomBaseInfosResponseOrBuilder {
+    // Use GetCowBoyGameRoomBaseInfosResponse.newBuilder() to construct.
+    private GetCowBoyGameRoomBaseInfosResponse(com.google.protobuf.GeneratedMessage.Builder<?> builder) {
+      super(builder);
+      this.unknownFields = builder.getUnknownFields();
+    }
+    private GetCowBoyGameRoomBaseInfosResponse(boolean noInit) { this.unknownFields = com.google.protobuf.UnknownFieldSet.getDefaultInstance(); }
+
+    private static final GetCowBoyGameRoomBaseInfosResponse defaultInstance;
+    public static GetCowBoyGameRoomBaseInfosResponse getDefaultInstance() {
+      return defaultInstance;
+    }
+
+    public GetCowBoyGameRoomBaseInfosResponse getDefaultInstanceForType() {
+      return defaultInstance;
+    }
+
+    private final com.google.protobuf.UnknownFieldSet unknownFields;
+    @java.lang.Override
+    public final com.google.protobuf.UnknownFieldSet
+        getUnknownFields() {
+      return this.unknownFields;
+    }
+    private GetCowBoyGameRoomBaseInfosResponse(
+        com.google.protobuf.CodedInputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      initFields();
+      int mutable_bitField0_ = 0;
+      com.google.protobuf.UnknownFieldSet.Builder unknownFields =
+          com.google.protobuf.UnknownFieldSet.newBuilder();
+      try {
+        boolean done = false;
+        while (!done) {
+          int tag = input.readTag();
+          switch (tag) {
+            case 0:
+              done = true;
+              break;
+            default: {
+              if (!parseUnknownField(input, unknownFields,
+                                     extensionRegistry, tag)) {
+                done = true;
+              }
+              break;
+            }
+            case 8: {
+              int rawValue = input.readEnum();
+              com.texaspoker.moment.TexasPokerCommon.ERROR_CODE_TYPE value = com.texaspoker.moment.TexasPokerCommon.ERROR_CODE_TYPE.valueOf(rawValue);
+              if (value == null) {
+                unknownFields.mergeVarintField(1, rawValue);
+              } else {
+                bitField0_ |= 0x00000001;
+                eErrCode_ = value;
+              }
+              break;
+            }
+            case 16: {
+              if (!((mutable_bitField0_ & 0x00000002) == 0x00000002)) {
+                vGameRoomIds_ = new java.util.ArrayList<java.lang.Long>();
+                mutable_bitField0_ |= 0x00000002;
+              }
+              vGameRoomIds_.add(input.readInt64());
+              break;
+            }
+            case 18: {
+              int length = input.readRawVarint32();
+              int limit = input.pushLimit(length);
+              if (!((mutable_bitField0_ & 0x00000002) == 0x00000002) && input.getBytesUntilLimit() > 0) {
+                vGameRoomIds_ = new java.util.ArrayList<java.lang.Long>();
+                mutable_bitField0_ |= 0x00000002;
+              }
+              while (input.getBytesUntilLimit() > 0) {
+                vGameRoomIds_.add(input.readInt64());
+              }
+              input.popLimit(limit);
+              break;
+            }
+            case 26: {
+              if (!((mutable_bitField0_ & 0x00000004) == 0x00000004)) {
+                vCowBoyGameRoomBaseInfos_ = new java.util.ArrayList<com.texaspoker.moment.TexasPokerCommon.CowBoyGameRoomBaseInfo>();
+                mutable_bitField0_ |= 0x00000004;
+              }
+              vCowBoyGameRoomBaseInfos_.add(input.readMessage(com.texaspoker.moment.TexasPokerCommon.CowBoyGameRoomBaseInfo.PARSER, extensionRegistry));
+              break;
+            }
+          }
+        }
+      } catch (com.google.protobuf.InvalidProtocolBufferException e) {
+        throw e.setUnfinishedMessage(this);
+      } catch (java.io.IOException e) {
+        throw new com.google.protobuf.InvalidProtocolBufferException(
+            e.getMessage()).setUnfinishedMessage(this);
+      } finally {
+        if (((mutable_bitField0_ & 0x00000002) == 0x00000002)) {
+          vGameRoomIds_ = java.util.Collections.unmodifiableList(vGameRoomIds_);
+        }
+        if (((mutable_bitField0_ & 0x00000004) == 0x00000004)) {
+          vCowBoyGameRoomBaseInfos_ = java.util.Collections.unmodifiableList(vCowBoyGameRoomBaseInfos_);
+        }
+        this.unknownFields = unknownFields.build();
+        makeExtensionsImmutable();
+      }
+    }
+    public static final com.google.protobuf.Descriptors.Descriptor
+        getDescriptor() {
+      return com.texaspoker.moment.TexasPokerCowBoyGameService.internal_static_texaspoker_GetCowBoyGameRoomBaseInfosResponse_descriptor;
+    }
+
+    protected com.google.protobuf.GeneratedMessage.FieldAccessorTable
+        internalGetFieldAccessorTable() {
+      return com.texaspoker.moment.TexasPokerCowBoyGameService.internal_static_texaspoker_GetCowBoyGameRoomBaseInfosResponse_fieldAccessorTable
+          .ensureFieldAccessorsInitialized(
+              com.texaspoker.moment.TexasPokerCowBoyGameService.GetCowBoyGameRoomBaseInfosResponse.class, com.texaspoker.moment.TexasPokerCowBoyGameService.GetCowBoyGameRoomBaseInfosResponse.Builder.class);
+    }
+
+    public static com.google.protobuf.Parser<GetCowBoyGameRoomBaseInfosResponse> PARSER =
+        new com.google.protobuf.AbstractParser<GetCowBoyGameRoomBaseInfosResponse>() {
+      public GetCowBoyGameRoomBaseInfosResponse parsePartialFrom(
+          com.google.protobuf.CodedInputStream input,
+          com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+          throws com.google.protobuf.InvalidProtocolBufferException {
+        return new GetCowBoyGameRoomBaseInfosResponse(input, extensionRegistry);
+      }
+    };
+
+    @java.lang.Override
+    public com.google.protobuf.Parser<GetCowBoyGameRoomBaseInfosResponse> getParserForType() {
+      return PARSER;
+    }
+
+    private int bitField0_;
+    public static final int EERRCODE_FIELD_NUMBER = 1;
+    private com.texaspoker.moment.TexasPokerCommon.ERROR_CODE_TYPE eErrCode_;
+    /**
+     * <code>required .texaspoker.ERROR_CODE_TYPE eErrCode = 1;</code>
+     *
+     * <pre>
+     * 错误码
+     * </pre>
+     */
+    public boolean hasEErrCode() {
+      return ((bitField0_ & 0x00000001) == 0x00000001);
+    }
+    /**
+     * <code>required .texaspoker.ERROR_CODE_TYPE eErrCode = 1;</code>
+     *
+     * <pre>
+     * 错误码
+     * </pre>
+     */
+    public com.texaspoker.moment.TexasPokerCommon.ERROR_CODE_TYPE getEErrCode() {
+      return eErrCode_;
+    }
+
+    public static final int VGAMEROOMIDS_FIELD_NUMBER = 2;
+    private java.util.List<java.lang.Long> vGameRoomIds_;
+    /**
+     * <code>repeated int64 vGameRoomIds = 2;</code>
+     *
+     * <pre>
+     * 查询的房间ID
+     * </pre>
+     */
+    public java.util.List<java.lang.Long>
+        getVGameRoomIdsList() {
+      return vGameRoomIds_;
+    }
+    /**
+     * <code>repeated int64 vGameRoomIds = 2;</code>
+     *
+     * <pre>
+     * 查询的房间ID
+     * </pre>
+     */
+    public int getVGameRoomIdsCount() {
+      return vGameRoomIds_.size();
+    }
+    /**
+     * <code>repeated int64 vGameRoomIds = 2;</code>
+     *
+     * <pre>
+     * 查询的房间ID
+     * </pre>
+     */
+    public long getVGameRoomIds(int index) {
+      return vGameRoomIds_.get(index);
+    }
+
+    public static final int VCOWBOYGAMEROOMBASEINFOS_FIELD_NUMBER = 3;
+    private java.util.List<com.texaspoker.moment.TexasPokerCommon.CowBoyGameRoomBaseInfo> vCowBoyGameRoomBaseInfos_;
+    /**
+     * <code>repeated .texaspoker.CowBoyGameRoomBaseInfo vCowBoyGameRoomBaseInfos = 3;</code>
+     *
+     * <pre>
+     * 对应的房间基本信息
+     * </pre>
+     */
+    public java.util.List<com.texaspoker.moment.TexasPokerCommon.CowBoyGameRoomBaseInfo> getVCowBoyGameRoomBaseInfosList() {
+      return vCowBoyGameRoomBaseInfos_;
+    }
+    /**
+     * <code>repeated .texaspoker.CowBoyGameRoomBaseInfo vCowBoyGameRoomBaseInfos = 3;</code>
+     *
+     * <pre>
+     * 对应的房间基本信息
+     * </pre>
+     */
+    public java.util.List<? extends com.texaspoker.moment.TexasPokerCommon.CowBoyGameRoomBaseInfoOrBuilder> 
+        getVCowBoyGameRoomBaseInfosOrBuilderList() {
+      return vCowBoyGameRoomBaseInfos_;
+    }
+    /**
+     * <code>repeated .texaspoker.CowBoyGameRoomBaseInfo vCowBoyGameRoomBaseInfos = 3;</code>
+     *
+     * <pre>
+     * 对应的房间基本信息
+     * </pre>
+     */
+    public int getVCowBoyGameRoomBaseInfosCount() {
+      return vCowBoyGameRoomBaseInfos_.size();
+    }
+    /**
+     * <code>repeated .texaspoker.CowBoyGameRoomBaseInfo vCowBoyGameRoomBaseInfos = 3;</code>
+     *
+     * <pre>
+     * 对应的房间基本信息
+     * </pre>
+     */
+    public com.texaspoker.moment.TexasPokerCommon.CowBoyGameRoomBaseInfo getVCowBoyGameRoomBaseInfos(int index) {
+      return vCowBoyGameRoomBaseInfos_.get(index);
+    }
+    /**
+     * <code>repeated .texaspoker.CowBoyGameRoomBaseInfo vCowBoyGameRoomBaseInfos = 3;</code>
+     *
+     * <pre>
+     * 对应的房间基本信息
+     * </pre>
+     */
+    public com.texaspoker.moment.TexasPokerCommon.CowBoyGameRoomBaseInfoOrBuilder getVCowBoyGameRoomBaseInfosOrBuilder(
+        int index) {
+      return vCowBoyGameRoomBaseInfos_.get(index);
+    }
+
+    private void initFields() {
+      eErrCode_ = com.texaspoker.moment.TexasPokerCommon.ERROR_CODE_TYPE.ERROR_CODE_TYPE_SUCCESS;
+      vGameRoomIds_ = java.util.Collections.emptyList();
+      vCowBoyGameRoomBaseInfos_ = java.util.Collections.emptyList();
+    }
+    private byte memoizedIsInitialized = -1;
+    public final boolean isInitialized() {
+      byte isInitialized = memoizedIsInitialized;
+      if (isInitialized == 1) return true;
+      if (isInitialized == 0) return false;
+
+      if (!hasEErrCode()) {
+        memoizedIsInitialized = 0;
+        return false;
+      }
+      for (int i = 0; i < getVCowBoyGameRoomBaseInfosCount(); i++) {
+        if (!getVCowBoyGameRoomBaseInfos(i).isInitialized()) {
+          memoizedIsInitialized = 0;
+          return false;
+        }
+      }
+      memoizedIsInitialized = 1;
+      return true;
+    }
+
+    public void writeTo(com.google.protobuf.CodedOutputStream output)
+                        throws java.io.IOException {
+      getSerializedSize();
+      if (((bitField0_ & 0x00000001) == 0x00000001)) {
+        output.writeEnum(1, eErrCode_.getNumber());
+      }
+      for (int i = 0; i < vGameRoomIds_.size(); i++) {
+        output.writeInt64(2, vGameRoomIds_.get(i));
+      }
+      for (int i = 0; i < vCowBoyGameRoomBaseInfos_.size(); i++) {
+        output.writeMessage(3, vCowBoyGameRoomBaseInfos_.get(i));
+      }
+      getUnknownFields().writeTo(output);
+    }
+
+    private int memoizedSerializedSize = -1;
+    public int getSerializedSize() {
+      int size = memoizedSerializedSize;
+      if (size != -1) return size;
+
+      size = 0;
+      if (((bitField0_ & 0x00000001) == 0x00000001)) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeEnumSize(1, eErrCode_.getNumber());
+      }
+      {
+        int dataSize = 0;
+        for (int i = 0; i < vGameRoomIds_.size(); i++) {
+          dataSize += com.google.protobuf.CodedOutputStream
+            .computeInt64SizeNoTag(vGameRoomIds_.get(i));
+        }
+        size += dataSize;
+        size += 1 * getVGameRoomIdsList().size();
+      }
+      for (int i = 0; i < vCowBoyGameRoomBaseInfos_.size(); i++) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeMessageSize(3, vCowBoyGameRoomBaseInfos_.get(i));
+      }
+      size += getUnknownFields().getSerializedSize();
+      memoizedSerializedSize = size;
+      return size;
+    }
+
+    private static final long serialVersionUID = 0L;
+    @java.lang.Override
+    protected java.lang.Object writeReplace()
+        throws java.io.ObjectStreamException {
+      return super.writeReplace();
+    }
+
+    public static com.texaspoker.moment.TexasPokerCowBoyGameService.GetCowBoyGameRoomBaseInfosResponse parseFrom(
+        com.google.protobuf.ByteString data)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data);
+    }
+    public static com.texaspoker.moment.TexasPokerCowBoyGameService.GetCowBoyGameRoomBaseInfosResponse parseFrom(
+        com.google.protobuf.ByteString data,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data, extensionRegistry);
+    }
+    public static com.texaspoker.moment.TexasPokerCowBoyGameService.GetCowBoyGameRoomBaseInfosResponse parseFrom(byte[] data)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data);
+    }
+    public static com.texaspoker.moment.TexasPokerCowBoyGameService.GetCowBoyGameRoomBaseInfosResponse parseFrom(
+        byte[] data,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data, extensionRegistry);
+    }
+    public static com.texaspoker.moment.TexasPokerCowBoyGameService.GetCowBoyGameRoomBaseInfosResponse parseFrom(java.io.InputStream input)
+        throws java.io.IOException {
+      return PARSER.parseFrom(input);
+    }
+    public static com.texaspoker.moment.TexasPokerCowBoyGameService.GetCowBoyGameRoomBaseInfosResponse parseFrom(
+        java.io.InputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws java.io.IOException {
+      return PARSER.parseFrom(input, extensionRegistry);
+    }
+    public static com.texaspoker.moment.TexasPokerCowBoyGameService.GetCowBoyGameRoomBaseInfosResponse parseDelimitedFrom(java.io.InputStream input)
+        throws java.io.IOException {
+      return PARSER.parseDelimitedFrom(input);
+    }
+    public static com.texaspoker.moment.TexasPokerCowBoyGameService.GetCowBoyGameRoomBaseInfosResponse parseDelimitedFrom(
+        java.io.InputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws java.io.IOException {
+      return PARSER.parseDelimitedFrom(input, extensionRegistry);
+    }
+    public static com.texaspoker.moment.TexasPokerCowBoyGameService.GetCowBoyGameRoomBaseInfosResponse parseFrom(
+        com.google.protobuf.CodedInputStream input)
+        throws java.io.IOException {
+      return PARSER.parseFrom(input);
+    }
+    public static com.texaspoker.moment.TexasPokerCowBoyGameService.GetCowBoyGameRoomBaseInfosResponse parseFrom(
+        com.google.protobuf.CodedInputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws java.io.IOException {
+      return PARSER.parseFrom(input, extensionRegistry);
+    }
+
+    public static Builder newBuilder() { return Builder.create(); }
+    public Builder newBuilderForType() { return newBuilder(); }
+    public static Builder newBuilder(com.texaspoker.moment.TexasPokerCowBoyGameService.GetCowBoyGameRoomBaseInfosResponse prototype) {
+      return newBuilder().mergeFrom(prototype);
+    }
+    public Builder toBuilder() { return newBuilder(this); }
+
+    @java.lang.Override
+    protected Builder newBuilderForType(
+        com.google.protobuf.GeneratedMessage.BuilderParent parent) {
+      Builder builder = new Builder(parent);
+      return builder;
+    }
+    /**
+     * Protobuf type {@code texaspoker.GetCowBoyGameRoomBaseInfosResponse}
+     */
+    public static final class Builder extends
+        com.google.protobuf.GeneratedMessage.Builder<Builder> implements
+        // @@protoc_insertion_point(builder_implements:texaspoker.GetCowBoyGameRoomBaseInfosResponse)
+        com.texaspoker.moment.TexasPokerCowBoyGameService.GetCowBoyGameRoomBaseInfosResponseOrBuilder {
+      public static final com.google.protobuf.Descriptors.Descriptor
+          getDescriptor() {
+        return com.texaspoker.moment.TexasPokerCowBoyGameService.internal_static_texaspoker_GetCowBoyGameRoomBaseInfosResponse_descriptor;
+      }
+
+      protected com.google.protobuf.GeneratedMessage.FieldAccessorTable
+          internalGetFieldAccessorTable() {
+        return com.texaspoker.moment.TexasPokerCowBoyGameService.internal_static_texaspoker_GetCowBoyGameRoomBaseInfosResponse_fieldAccessorTable
+            .ensureFieldAccessorsInitialized(
+                com.texaspoker.moment.TexasPokerCowBoyGameService.GetCowBoyGameRoomBaseInfosResponse.class, com.texaspoker.moment.TexasPokerCowBoyGameService.GetCowBoyGameRoomBaseInfosResponse.Builder.class);
+      }
+
+      // Construct using com.texaspoker.moment.TexasPokerCowBoyGameService.GetCowBoyGameRoomBaseInfosResponse.newBuilder()
+      private Builder() {
+        maybeForceBuilderInitialization();
+      }
+
+      private Builder(
+          com.google.protobuf.GeneratedMessage.BuilderParent parent) {
+        super(parent);
+        maybeForceBuilderInitialization();
+      }
+      private void maybeForceBuilderInitialization() {
+        if (com.google.protobuf.GeneratedMessage.alwaysUseFieldBuilders) {
+          getVCowBoyGameRoomBaseInfosFieldBuilder();
+        }
+      }
+      private static Builder create() {
+        return new Builder();
+      }
+
+      public Builder clear() {
+        super.clear();
+        eErrCode_ = com.texaspoker.moment.TexasPokerCommon.ERROR_CODE_TYPE.ERROR_CODE_TYPE_SUCCESS;
+        bitField0_ = (bitField0_ & ~0x00000001);
+        vGameRoomIds_ = java.util.Collections.emptyList();
+        bitField0_ = (bitField0_ & ~0x00000002);
+        if (vCowBoyGameRoomBaseInfosBuilder_ == null) {
+          vCowBoyGameRoomBaseInfos_ = java.util.Collections.emptyList();
+          bitField0_ = (bitField0_ & ~0x00000004);
+        } else {
+          vCowBoyGameRoomBaseInfosBuilder_.clear();
+        }
+        return this;
+      }
+
+      public Builder clone() {
+        return create().mergeFrom(buildPartial());
+      }
+
+      public com.google.protobuf.Descriptors.Descriptor
+          getDescriptorForType() {
+        return com.texaspoker.moment.TexasPokerCowBoyGameService.internal_static_texaspoker_GetCowBoyGameRoomBaseInfosResponse_descriptor;
+      }
+
+      public com.texaspoker.moment.TexasPokerCowBoyGameService.GetCowBoyGameRoomBaseInfosResponse getDefaultInstanceForType() {
+        return com.texaspoker.moment.TexasPokerCowBoyGameService.GetCowBoyGameRoomBaseInfosResponse.getDefaultInstance();
+      }
+
+      public com.texaspoker.moment.TexasPokerCowBoyGameService.GetCowBoyGameRoomBaseInfosResponse build() {
+        com.texaspoker.moment.TexasPokerCowBoyGameService.GetCowBoyGameRoomBaseInfosResponse result = buildPartial();
+        if (!result.isInitialized()) {
+          throw newUninitializedMessageException(result);
+        }
+        return result;
+      }
+
+      public com.texaspoker.moment.TexasPokerCowBoyGameService.GetCowBoyGameRoomBaseInfosResponse buildPartial() {
+        com.texaspoker.moment.TexasPokerCowBoyGameService.GetCowBoyGameRoomBaseInfosResponse result = new com.texaspoker.moment.TexasPokerCowBoyGameService.GetCowBoyGameRoomBaseInfosResponse(this);
+        int from_bitField0_ = bitField0_;
+        int to_bitField0_ = 0;
+        if (((from_bitField0_ & 0x00000001) == 0x00000001)) {
+          to_bitField0_ |= 0x00000001;
+        }
+        result.eErrCode_ = eErrCode_;
+        if (((bitField0_ & 0x00000002) == 0x00000002)) {
+          vGameRoomIds_ = java.util.Collections.unmodifiableList(vGameRoomIds_);
+          bitField0_ = (bitField0_ & ~0x00000002);
+        }
+        result.vGameRoomIds_ = vGameRoomIds_;
+        if (vCowBoyGameRoomBaseInfosBuilder_ == null) {
+          if (((bitField0_ & 0x00000004) == 0x00000004)) {
+            vCowBoyGameRoomBaseInfos_ = java.util.Collections.unmodifiableList(vCowBoyGameRoomBaseInfos_);
+            bitField0_ = (bitField0_ & ~0x00000004);
+          }
+          result.vCowBoyGameRoomBaseInfos_ = vCowBoyGameRoomBaseInfos_;
+        } else {
+          result.vCowBoyGameRoomBaseInfos_ = vCowBoyGameRoomBaseInfosBuilder_.build();
+        }
+        result.bitField0_ = to_bitField0_;
+        onBuilt();
+        return result;
+      }
+
+      public Builder mergeFrom(com.google.protobuf.Message other) {
+        if (other instanceof com.texaspoker.moment.TexasPokerCowBoyGameService.GetCowBoyGameRoomBaseInfosResponse) {
+          return mergeFrom((com.texaspoker.moment.TexasPokerCowBoyGameService.GetCowBoyGameRoomBaseInfosResponse)other);
+        } else {
+          super.mergeFrom(other);
+          return this;
+        }
+      }
+
+      public Builder mergeFrom(com.texaspoker.moment.TexasPokerCowBoyGameService.GetCowBoyGameRoomBaseInfosResponse other) {
+        if (other == com.texaspoker.moment.TexasPokerCowBoyGameService.GetCowBoyGameRoomBaseInfosResponse.getDefaultInstance()) return this;
+        if (other.hasEErrCode()) {
+          setEErrCode(other.getEErrCode());
+        }
+        if (!other.vGameRoomIds_.isEmpty()) {
+          if (vGameRoomIds_.isEmpty()) {
+            vGameRoomIds_ = other.vGameRoomIds_;
+            bitField0_ = (bitField0_ & ~0x00000002);
+          } else {
+            ensureVGameRoomIdsIsMutable();
+            vGameRoomIds_.addAll(other.vGameRoomIds_);
+          }
+          onChanged();
+        }
+        if (vCowBoyGameRoomBaseInfosBuilder_ == null) {
+          if (!other.vCowBoyGameRoomBaseInfos_.isEmpty()) {
+            if (vCowBoyGameRoomBaseInfos_.isEmpty()) {
+              vCowBoyGameRoomBaseInfos_ = other.vCowBoyGameRoomBaseInfos_;
+              bitField0_ = (bitField0_ & ~0x00000004);
+            } else {
+              ensureVCowBoyGameRoomBaseInfosIsMutable();
+              vCowBoyGameRoomBaseInfos_.addAll(other.vCowBoyGameRoomBaseInfos_);
+            }
+            onChanged();
+          }
+        } else {
+          if (!other.vCowBoyGameRoomBaseInfos_.isEmpty()) {
+            if (vCowBoyGameRoomBaseInfosBuilder_.isEmpty()) {
+              vCowBoyGameRoomBaseInfosBuilder_.dispose();
+              vCowBoyGameRoomBaseInfosBuilder_ = null;
+              vCowBoyGameRoomBaseInfos_ = other.vCowBoyGameRoomBaseInfos_;
+              bitField0_ = (bitField0_ & ~0x00000004);
+              vCowBoyGameRoomBaseInfosBuilder_ = 
+                com.google.protobuf.GeneratedMessage.alwaysUseFieldBuilders ?
+                   getVCowBoyGameRoomBaseInfosFieldBuilder() : null;
+            } else {
+              vCowBoyGameRoomBaseInfosBuilder_.addAllMessages(other.vCowBoyGameRoomBaseInfos_);
+            }
+          }
+        }
+        this.mergeUnknownFields(other.getUnknownFields());
+        return this;
+      }
+
+      public final boolean isInitialized() {
+        if (!hasEErrCode()) {
+          
+          return false;
+        }
+        for (int i = 0; i < getVCowBoyGameRoomBaseInfosCount(); i++) {
+          if (!getVCowBoyGameRoomBaseInfos(i).isInitialized()) {
+            
+            return false;
+          }
+        }
+        return true;
+      }
+
+      public Builder mergeFrom(
+          com.google.protobuf.CodedInputStream input,
+          com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+          throws java.io.IOException {
+        com.texaspoker.moment.TexasPokerCowBoyGameService.GetCowBoyGameRoomBaseInfosResponse parsedMessage = null;
+        try {
+          parsedMessage = PARSER.parsePartialFrom(input, extensionRegistry);
+        } catch (com.google.protobuf.InvalidProtocolBufferException e) {
+          parsedMessage = (com.texaspoker.moment.TexasPokerCowBoyGameService.GetCowBoyGameRoomBaseInfosResponse) e.getUnfinishedMessage();
+          throw e;
+        } finally {
+          if (parsedMessage != null) {
+            mergeFrom(parsedMessage);
+          }
+        }
+        return this;
+      }
+      private int bitField0_;
+
+      private com.texaspoker.moment.TexasPokerCommon.ERROR_CODE_TYPE eErrCode_ = com.texaspoker.moment.TexasPokerCommon.ERROR_CODE_TYPE.ERROR_CODE_TYPE_SUCCESS;
+      /**
+       * <code>required .texaspoker.ERROR_CODE_TYPE eErrCode = 1;</code>
+       *
+       * <pre>
+       * 错误码
+       * </pre>
+       */
+      public boolean hasEErrCode() {
+        return ((bitField0_ & 0x00000001) == 0x00000001);
+      }
+      /**
+       * <code>required .texaspoker.ERROR_CODE_TYPE eErrCode = 1;</code>
+       *
+       * <pre>
+       * 错误码
+       * </pre>
+       */
+      public com.texaspoker.moment.TexasPokerCommon.ERROR_CODE_TYPE getEErrCode() {
+        return eErrCode_;
+      }
+      /**
+       * <code>required .texaspoker.ERROR_CODE_TYPE eErrCode = 1;</code>
+       *
+       * <pre>
+       * 错误码
+       * </pre>
+       */
+      public Builder setEErrCode(com.texaspoker.moment.TexasPokerCommon.ERROR_CODE_TYPE value) {
+        if (value == null) {
+          throw new NullPointerException();
+        }
+        bitField0_ |= 0x00000001;
+        eErrCode_ = value;
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>required .texaspoker.ERROR_CODE_TYPE eErrCode = 1;</code>
+       *
+       * <pre>
+       * 错误码
+       * </pre>
+       */
+      public Builder clearEErrCode() {
+        bitField0_ = (bitField0_ & ~0x00000001);
+        eErrCode_ = com.texaspoker.moment.TexasPokerCommon.ERROR_CODE_TYPE.ERROR_CODE_TYPE_SUCCESS;
+        onChanged();
+        return this;
+      }
+
+      private java.util.List<java.lang.Long> vGameRoomIds_ = java.util.Collections.emptyList();
+      private void ensureVGameRoomIdsIsMutable() {
+        if (!((bitField0_ & 0x00000002) == 0x00000002)) {
+          vGameRoomIds_ = new java.util.ArrayList<java.lang.Long>(vGameRoomIds_);
+          bitField0_ |= 0x00000002;
+         }
+      }
+      /**
+       * <code>repeated int64 vGameRoomIds = 2;</code>
+       *
+       * <pre>
+       * 查询的房间ID
+       * </pre>
+       */
+      public java.util.List<java.lang.Long>
+          getVGameRoomIdsList() {
+        return java.util.Collections.unmodifiableList(vGameRoomIds_);
+      }
+      /**
+       * <code>repeated int64 vGameRoomIds = 2;</code>
+       *
+       * <pre>
+       * 查询的房间ID
+       * </pre>
+       */
+      public int getVGameRoomIdsCount() {
+        return vGameRoomIds_.size();
+      }
+      /**
+       * <code>repeated int64 vGameRoomIds = 2;</code>
+       *
+       * <pre>
+       * 查询的房间ID
+       * </pre>
+       */
+      public long getVGameRoomIds(int index) {
+        return vGameRoomIds_.get(index);
+      }
+      /**
+       * <code>repeated int64 vGameRoomIds = 2;</code>
+       *
+       * <pre>
+       * 查询的房间ID
+       * </pre>
+       */
+      public Builder setVGameRoomIds(
+          int index, long value) {
+        ensureVGameRoomIdsIsMutable();
+        vGameRoomIds_.set(index, value);
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>repeated int64 vGameRoomIds = 2;</code>
+       *
+       * <pre>
+       * 查询的房间ID
+       * </pre>
+       */
+      public Builder addVGameRoomIds(long value) {
+        ensureVGameRoomIdsIsMutable();
+        vGameRoomIds_.add(value);
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>repeated int64 vGameRoomIds = 2;</code>
+       *
+       * <pre>
+       * 查询的房间ID
+       * </pre>
+       */
+      public Builder addAllVGameRoomIds(
+          java.lang.Iterable<? extends java.lang.Long> values) {
+        ensureVGameRoomIdsIsMutable();
+        com.google.protobuf.AbstractMessageLite.Builder.addAll(
+            values, vGameRoomIds_);
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>repeated int64 vGameRoomIds = 2;</code>
+       *
+       * <pre>
+       * 查询的房间ID
+       * </pre>
+       */
+      public Builder clearVGameRoomIds() {
+        vGameRoomIds_ = java.util.Collections.emptyList();
+        bitField0_ = (bitField0_ & ~0x00000002);
+        onChanged();
+        return this;
+      }
+
+      private java.util.List<com.texaspoker.moment.TexasPokerCommon.CowBoyGameRoomBaseInfo> vCowBoyGameRoomBaseInfos_ =
+        java.util.Collections.emptyList();
+      private void ensureVCowBoyGameRoomBaseInfosIsMutable() {
+        if (!((bitField0_ & 0x00000004) == 0x00000004)) {
+          vCowBoyGameRoomBaseInfos_ = new java.util.ArrayList<com.texaspoker.moment.TexasPokerCommon.CowBoyGameRoomBaseInfo>(vCowBoyGameRoomBaseInfos_);
+          bitField0_ |= 0x00000004;
+         }
+      }
+
+      private com.google.protobuf.RepeatedFieldBuilder<
+          com.texaspoker.moment.TexasPokerCommon.CowBoyGameRoomBaseInfo, com.texaspoker.moment.TexasPokerCommon.CowBoyGameRoomBaseInfo.Builder, com.texaspoker.moment.TexasPokerCommon.CowBoyGameRoomBaseInfoOrBuilder> vCowBoyGameRoomBaseInfosBuilder_;
+
+      /**
+       * <code>repeated .texaspoker.CowBoyGameRoomBaseInfo vCowBoyGameRoomBaseInfos = 3;</code>
+       *
+       * <pre>
+       * 对应的房间基本信息
+       * </pre>
+       */
+      public java.util.List<com.texaspoker.moment.TexasPokerCommon.CowBoyGameRoomBaseInfo> getVCowBoyGameRoomBaseInfosList() {
+        if (vCowBoyGameRoomBaseInfosBuilder_ == null) {
+          return java.util.Collections.unmodifiableList(vCowBoyGameRoomBaseInfos_);
+        } else {
+          return vCowBoyGameRoomBaseInfosBuilder_.getMessageList();
+        }
+      }
+      /**
+       * <code>repeated .texaspoker.CowBoyGameRoomBaseInfo vCowBoyGameRoomBaseInfos = 3;</code>
+       *
+       * <pre>
+       * 对应的房间基本信息
+       * </pre>
+       */
+      public int getVCowBoyGameRoomBaseInfosCount() {
+        if (vCowBoyGameRoomBaseInfosBuilder_ == null) {
+          return vCowBoyGameRoomBaseInfos_.size();
+        } else {
+          return vCowBoyGameRoomBaseInfosBuilder_.getCount();
+        }
+      }
+      /**
+       * <code>repeated .texaspoker.CowBoyGameRoomBaseInfo vCowBoyGameRoomBaseInfos = 3;</code>
+       *
+       * <pre>
+       * 对应的房间基本信息
+       * </pre>
+       */
+      public com.texaspoker.moment.TexasPokerCommon.CowBoyGameRoomBaseInfo getVCowBoyGameRoomBaseInfos(int index) {
+        if (vCowBoyGameRoomBaseInfosBuilder_ == null) {
+          return vCowBoyGameRoomBaseInfos_.get(index);
+        } else {
+          return vCowBoyGameRoomBaseInfosBuilder_.getMessage(index);
+        }
+      }
+      /**
+       * <code>repeated .texaspoker.CowBoyGameRoomBaseInfo vCowBoyGameRoomBaseInfos = 3;</code>
+       *
+       * <pre>
+       * 对应的房间基本信息
+       * </pre>
+       */
+      public Builder setVCowBoyGameRoomBaseInfos(
+          int index, com.texaspoker.moment.TexasPokerCommon.CowBoyGameRoomBaseInfo value) {
+        if (vCowBoyGameRoomBaseInfosBuilder_ == null) {
+          if (value == null) {
+            throw new NullPointerException();
+          }
+          ensureVCowBoyGameRoomBaseInfosIsMutable();
+          vCowBoyGameRoomBaseInfos_.set(index, value);
+          onChanged();
+        } else {
+          vCowBoyGameRoomBaseInfosBuilder_.setMessage(index, value);
+        }
+        return this;
+      }
+      /**
+       * <code>repeated .texaspoker.CowBoyGameRoomBaseInfo vCowBoyGameRoomBaseInfos = 3;</code>
+       *
+       * <pre>
+       * 对应的房间基本信息
+       * </pre>
+       */
+      public Builder setVCowBoyGameRoomBaseInfos(
+          int index, com.texaspoker.moment.TexasPokerCommon.CowBoyGameRoomBaseInfo.Builder builderForValue) {
+        if (vCowBoyGameRoomBaseInfosBuilder_ == null) {
+          ensureVCowBoyGameRoomBaseInfosIsMutable();
+          vCowBoyGameRoomBaseInfos_.set(index, builderForValue.build());
+          onChanged();
+        } else {
+          vCowBoyGameRoomBaseInfosBuilder_.setMessage(index, builderForValue.build());
+        }
+        return this;
+      }
+      /**
+       * <code>repeated .texaspoker.CowBoyGameRoomBaseInfo vCowBoyGameRoomBaseInfos = 3;</code>
+       *
+       * <pre>
+       * 对应的房间基本信息
+       * </pre>
+       */
+      public Builder addVCowBoyGameRoomBaseInfos(com.texaspoker.moment.TexasPokerCommon.CowBoyGameRoomBaseInfo value) {
+        if (vCowBoyGameRoomBaseInfosBuilder_ == null) {
+          if (value == null) {
+            throw new NullPointerException();
+          }
+          ensureVCowBoyGameRoomBaseInfosIsMutable();
+          vCowBoyGameRoomBaseInfos_.add(value);
+          onChanged();
+        } else {
+          vCowBoyGameRoomBaseInfosBuilder_.addMessage(value);
+        }
+        return this;
+      }
+      /**
+       * <code>repeated .texaspoker.CowBoyGameRoomBaseInfo vCowBoyGameRoomBaseInfos = 3;</code>
+       *
+       * <pre>
+       * 对应的房间基本信息
+       * </pre>
+       */
+      public Builder addVCowBoyGameRoomBaseInfos(
+          int index, com.texaspoker.moment.TexasPokerCommon.CowBoyGameRoomBaseInfo value) {
+        if (vCowBoyGameRoomBaseInfosBuilder_ == null) {
+          if (value == null) {
+            throw new NullPointerException();
+          }
+          ensureVCowBoyGameRoomBaseInfosIsMutable();
+          vCowBoyGameRoomBaseInfos_.add(index, value);
+          onChanged();
+        } else {
+          vCowBoyGameRoomBaseInfosBuilder_.addMessage(index, value);
+        }
+        return this;
+      }
+      /**
+       * <code>repeated .texaspoker.CowBoyGameRoomBaseInfo vCowBoyGameRoomBaseInfos = 3;</code>
+       *
+       * <pre>
+       * 对应的房间基本信息
+       * </pre>
+       */
+      public Builder addVCowBoyGameRoomBaseInfos(
+          com.texaspoker.moment.TexasPokerCommon.CowBoyGameRoomBaseInfo.Builder builderForValue) {
+        if (vCowBoyGameRoomBaseInfosBuilder_ == null) {
+          ensureVCowBoyGameRoomBaseInfosIsMutable();
+          vCowBoyGameRoomBaseInfos_.add(builderForValue.build());
+          onChanged();
+        } else {
+          vCowBoyGameRoomBaseInfosBuilder_.addMessage(builderForValue.build());
+        }
+        return this;
+      }
+      /**
+       * <code>repeated .texaspoker.CowBoyGameRoomBaseInfo vCowBoyGameRoomBaseInfos = 3;</code>
+       *
+       * <pre>
+       * 对应的房间基本信息
+       * </pre>
+       */
+      public Builder addVCowBoyGameRoomBaseInfos(
+          int index, com.texaspoker.moment.TexasPokerCommon.CowBoyGameRoomBaseInfo.Builder builderForValue) {
+        if (vCowBoyGameRoomBaseInfosBuilder_ == null) {
+          ensureVCowBoyGameRoomBaseInfosIsMutable();
+          vCowBoyGameRoomBaseInfos_.add(index, builderForValue.build());
+          onChanged();
+        } else {
+          vCowBoyGameRoomBaseInfosBuilder_.addMessage(index, builderForValue.build());
+        }
+        return this;
+      }
+      /**
+       * <code>repeated .texaspoker.CowBoyGameRoomBaseInfo vCowBoyGameRoomBaseInfos = 3;</code>
+       *
+       * <pre>
+       * 对应的房间基本信息
+       * </pre>
+       */
+      public Builder addAllVCowBoyGameRoomBaseInfos(
+          java.lang.Iterable<? extends com.texaspoker.moment.TexasPokerCommon.CowBoyGameRoomBaseInfo> values) {
+        if (vCowBoyGameRoomBaseInfosBuilder_ == null) {
+          ensureVCowBoyGameRoomBaseInfosIsMutable();
+          com.google.protobuf.AbstractMessageLite.Builder.addAll(
+              values, vCowBoyGameRoomBaseInfos_);
+          onChanged();
+        } else {
+          vCowBoyGameRoomBaseInfosBuilder_.addAllMessages(values);
+        }
+        return this;
+      }
+      /**
+       * <code>repeated .texaspoker.CowBoyGameRoomBaseInfo vCowBoyGameRoomBaseInfos = 3;</code>
+       *
+       * <pre>
+       * 对应的房间基本信息
+       * </pre>
+       */
+      public Builder clearVCowBoyGameRoomBaseInfos() {
+        if (vCowBoyGameRoomBaseInfosBuilder_ == null) {
+          vCowBoyGameRoomBaseInfos_ = java.util.Collections.emptyList();
+          bitField0_ = (bitField0_ & ~0x00000004);
+          onChanged();
+        } else {
+          vCowBoyGameRoomBaseInfosBuilder_.clear();
+        }
+        return this;
+      }
+      /**
+       * <code>repeated .texaspoker.CowBoyGameRoomBaseInfo vCowBoyGameRoomBaseInfos = 3;</code>
+       *
+       * <pre>
+       * 对应的房间基本信息
+       * </pre>
+       */
+      public Builder removeVCowBoyGameRoomBaseInfos(int index) {
+        if (vCowBoyGameRoomBaseInfosBuilder_ == null) {
+          ensureVCowBoyGameRoomBaseInfosIsMutable();
+          vCowBoyGameRoomBaseInfos_.remove(index);
+          onChanged();
+        } else {
+          vCowBoyGameRoomBaseInfosBuilder_.remove(index);
+        }
+        return this;
+      }
+      /**
+       * <code>repeated .texaspoker.CowBoyGameRoomBaseInfo vCowBoyGameRoomBaseInfos = 3;</code>
+       *
+       * <pre>
+       * 对应的房间基本信息
+       * </pre>
+       */
+      public com.texaspoker.moment.TexasPokerCommon.CowBoyGameRoomBaseInfo.Builder getVCowBoyGameRoomBaseInfosBuilder(
+          int index) {
+        return getVCowBoyGameRoomBaseInfosFieldBuilder().getBuilder(index);
+      }
+      /**
+       * <code>repeated .texaspoker.CowBoyGameRoomBaseInfo vCowBoyGameRoomBaseInfos = 3;</code>
+       *
+       * <pre>
+       * 对应的房间基本信息
+       * </pre>
+       */
+      public com.texaspoker.moment.TexasPokerCommon.CowBoyGameRoomBaseInfoOrBuilder getVCowBoyGameRoomBaseInfosOrBuilder(
+          int index) {
+        if (vCowBoyGameRoomBaseInfosBuilder_ == null) {
+          return vCowBoyGameRoomBaseInfos_.get(index);  } else {
+          return vCowBoyGameRoomBaseInfosBuilder_.getMessageOrBuilder(index);
+        }
+      }
+      /**
+       * <code>repeated .texaspoker.CowBoyGameRoomBaseInfo vCowBoyGameRoomBaseInfos = 3;</code>
+       *
+       * <pre>
+       * 对应的房间基本信息
+       * </pre>
+       */
+      public java.util.List<? extends com.texaspoker.moment.TexasPokerCommon.CowBoyGameRoomBaseInfoOrBuilder> 
+           getVCowBoyGameRoomBaseInfosOrBuilderList() {
+        if (vCowBoyGameRoomBaseInfosBuilder_ != null) {
+          return vCowBoyGameRoomBaseInfosBuilder_.getMessageOrBuilderList();
+        } else {
+          return java.util.Collections.unmodifiableList(vCowBoyGameRoomBaseInfos_);
+        }
+      }
+      /**
+       * <code>repeated .texaspoker.CowBoyGameRoomBaseInfo vCowBoyGameRoomBaseInfos = 3;</code>
+       *
+       * <pre>
+       * 对应的房间基本信息
+       * </pre>
+       */
+      public com.texaspoker.moment.TexasPokerCommon.CowBoyGameRoomBaseInfo.Builder addVCowBoyGameRoomBaseInfosBuilder() {
+        return getVCowBoyGameRoomBaseInfosFieldBuilder().addBuilder(
+            com.texaspoker.moment.TexasPokerCommon.CowBoyGameRoomBaseInfo.getDefaultInstance());
+      }
+      /**
+       * <code>repeated .texaspoker.CowBoyGameRoomBaseInfo vCowBoyGameRoomBaseInfos = 3;</code>
+       *
+       * <pre>
+       * 对应的房间基本信息
+       * </pre>
+       */
+      public com.texaspoker.moment.TexasPokerCommon.CowBoyGameRoomBaseInfo.Builder addVCowBoyGameRoomBaseInfosBuilder(
+          int index) {
+        return getVCowBoyGameRoomBaseInfosFieldBuilder().addBuilder(
+            index, com.texaspoker.moment.TexasPokerCommon.CowBoyGameRoomBaseInfo.getDefaultInstance());
+      }
+      /**
+       * <code>repeated .texaspoker.CowBoyGameRoomBaseInfo vCowBoyGameRoomBaseInfos = 3;</code>
+       *
+       * <pre>
+       * 对应的房间基本信息
+       * </pre>
+       */
+      public java.util.List<com.texaspoker.moment.TexasPokerCommon.CowBoyGameRoomBaseInfo.Builder> 
+           getVCowBoyGameRoomBaseInfosBuilderList() {
+        return getVCowBoyGameRoomBaseInfosFieldBuilder().getBuilderList();
+      }
+      private com.google.protobuf.RepeatedFieldBuilder<
+          com.texaspoker.moment.TexasPokerCommon.CowBoyGameRoomBaseInfo, com.texaspoker.moment.TexasPokerCommon.CowBoyGameRoomBaseInfo.Builder, com.texaspoker.moment.TexasPokerCommon.CowBoyGameRoomBaseInfoOrBuilder> 
+          getVCowBoyGameRoomBaseInfosFieldBuilder() {
+        if (vCowBoyGameRoomBaseInfosBuilder_ == null) {
+          vCowBoyGameRoomBaseInfosBuilder_ = new com.google.protobuf.RepeatedFieldBuilder<
+              com.texaspoker.moment.TexasPokerCommon.CowBoyGameRoomBaseInfo, com.texaspoker.moment.TexasPokerCommon.CowBoyGameRoomBaseInfo.Builder, com.texaspoker.moment.TexasPokerCommon.CowBoyGameRoomBaseInfoOrBuilder>(
+                  vCowBoyGameRoomBaseInfos_,
+                  ((bitField0_ & 0x00000004) == 0x00000004),
+                  getParentForChildren(),
+                  isClean());
+          vCowBoyGameRoomBaseInfos_ = null;
+        }
+        return vCowBoyGameRoomBaseInfosBuilder_;
+      }
+
+      // @@protoc_insertion_point(builder_scope:texaspoker.GetCowBoyGameRoomBaseInfosResponse)
+    }
+
+    static {
+      defaultInstance = new GetCowBoyGameRoomBaseInfosResponse(true);
+      defaultInstance.initFields();
+    }
+
+    // @@protoc_insertion_point(class_scope:texaspoker.GetCowBoyGameRoomBaseInfosResponse)
+  }
+
+  public interface GetCowBoyGameRoomInfosRequestOrBuilder extends
+      // @@protoc_insertion_point(interface_extends:texaspoker.GetCowBoyGameRoomInfosRequest)
+      com.google.protobuf.MessageOrBuilder {
+
+    /**
+     * <code>repeated int64 vGameRoomIds = 1;</code>
+     *
+     * <pre>
+     * 要查询的房间ID 集合
+     * </pre>
+     */
+    java.util.List<java.lang.Long> getVGameRoomIdsList();
+    /**
+     * <code>repeated int64 vGameRoomIds = 1;</code>
+     *
+     * <pre>
+     * 要查询的房间ID 集合
+     * </pre>
+     */
+    int getVGameRoomIdsCount();
+    /**
+     * <code>repeated int64 vGameRoomIds = 1;</code>
+     *
+     * <pre>
+     * 要查询的房间ID 集合
+     * </pre>
+     */
+    long getVGameRoomIds(int index);
+  }
+  /**
+   * Protobuf type {@code texaspoker.GetCowBoyGameRoomInfosRequest}
+   *
+   * <pre>
+   * 拉取房间信息
+   * </pre>
+   */
+  public static final class GetCowBoyGameRoomInfosRequest extends
+      com.google.protobuf.GeneratedMessage implements
+      // @@protoc_insertion_point(message_implements:texaspoker.GetCowBoyGameRoomInfosRequest)
+      GetCowBoyGameRoomInfosRequestOrBuilder {
+    // Use GetCowBoyGameRoomInfosRequest.newBuilder() to construct.
+    private GetCowBoyGameRoomInfosRequest(com.google.protobuf.GeneratedMessage.Builder<?> builder) {
+      super(builder);
+      this.unknownFields = builder.getUnknownFields();
+    }
+    private GetCowBoyGameRoomInfosRequest(boolean noInit) { this.unknownFields = com.google.protobuf.UnknownFieldSet.getDefaultInstance(); }
+
+    private static final GetCowBoyGameRoomInfosRequest defaultInstance;
+    public static GetCowBoyGameRoomInfosRequest getDefaultInstance() {
+      return defaultInstance;
+    }
+
+    public GetCowBoyGameRoomInfosRequest getDefaultInstanceForType() {
+      return defaultInstance;
+    }
+
+    private final com.google.protobuf.UnknownFieldSet unknownFields;
+    @java.lang.Override
+    public final com.google.protobuf.UnknownFieldSet
+        getUnknownFields() {
+      return this.unknownFields;
+    }
+    private GetCowBoyGameRoomInfosRequest(
+        com.google.protobuf.CodedInputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      initFields();
+      int mutable_bitField0_ = 0;
+      com.google.protobuf.UnknownFieldSet.Builder unknownFields =
+          com.google.protobuf.UnknownFieldSet.newBuilder();
+      try {
+        boolean done = false;
+        while (!done) {
+          int tag = input.readTag();
+          switch (tag) {
+            case 0:
+              done = true;
+              break;
+            default: {
+              if (!parseUnknownField(input, unknownFields,
+                                     extensionRegistry, tag)) {
+                done = true;
+              }
+              break;
+            }
+            case 8: {
+              if (!((mutable_bitField0_ & 0x00000001) == 0x00000001)) {
+                vGameRoomIds_ = new java.util.ArrayList<java.lang.Long>();
+                mutable_bitField0_ |= 0x00000001;
+              }
+              vGameRoomIds_.add(input.readInt64());
+              break;
+            }
+            case 10: {
+              int length = input.readRawVarint32();
+              int limit = input.pushLimit(length);
+              if (!((mutable_bitField0_ & 0x00000001) == 0x00000001) && input.getBytesUntilLimit() > 0) {
+                vGameRoomIds_ = new java.util.ArrayList<java.lang.Long>();
+                mutable_bitField0_ |= 0x00000001;
+              }
+              while (input.getBytesUntilLimit() > 0) {
+                vGameRoomIds_.add(input.readInt64());
+              }
+              input.popLimit(limit);
+              break;
+            }
+          }
+        }
+      } catch (com.google.protobuf.InvalidProtocolBufferException e) {
+        throw e.setUnfinishedMessage(this);
+      } catch (java.io.IOException e) {
+        throw new com.google.protobuf.InvalidProtocolBufferException(
+            e.getMessage()).setUnfinishedMessage(this);
+      } finally {
+        if (((mutable_bitField0_ & 0x00000001) == 0x00000001)) {
+          vGameRoomIds_ = java.util.Collections.unmodifiableList(vGameRoomIds_);
+        }
+        this.unknownFields = unknownFields.build();
+        makeExtensionsImmutable();
+      }
+    }
+    public static final com.google.protobuf.Descriptors.Descriptor
+        getDescriptor() {
+      return com.texaspoker.moment.TexasPokerCowBoyGameService.internal_static_texaspoker_GetCowBoyGameRoomInfosRequest_descriptor;
+    }
+
+    protected com.google.protobuf.GeneratedMessage.FieldAccessorTable
+        internalGetFieldAccessorTable() {
+      return com.texaspoker.moment.TexasPokerCowBoyGameService.internal_static_texaspoker_GetCowBoyGameRoomInfosRequest_fieldAccessorTable
+          .ensureFieldAccessorsInitialized(
+              com.texaspoker.moment.TexasPokerCowBoyGameService.GetCowBoyGameRoomInfosRequest.class, com.texaspoker.moment.TexasPokerCowBoyGameService.GetCowBoyGameRoomInfosRequest.Builder.class);
+    }
+
+    public static com.google.protobuf.Parser<GetCowBoyGameRoomInfosRequest> PARSER =
+        new com.google.protobuf.AbstractParser<GetCowBoyGameRoomInfosRequest>() {
+      public GetCowBoyGameRoomInfosRequest parsePartialFrom(
+          com.google.protobuf.CodedInputStream input,
+          com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+          throws com.google.protobuf.InvalidProtocolBufferException {
+        return new GetCowBoyGameRoomInfosRequest(input, extensionRegistry);
+      }
+    };
+
+    @java.lang.Override
+    public com.google.protobuf.Parser<GetCowBoyGameRoomInfosRequest> getParserForType() {
+      return PARSER;
+    }
+
+    public static final int VGAMEROOMIDS_FIELD_NUMBER = 1;
+    private java.util.List<java.lang.Long> vGameRoomIds_;
+    /**
+     * <code>repeated int64 vGameRoomIds = 1;</code>
+     *
+     * <pre>
+     * 要查询的房间ID 集合
+     * </pre>
+     */
+    public java.util.List<java.lang.Long>
+        getVGameRoomIdsList() {
+      return vGameRoomIds_;
+    }
+    /**
+     * <code>repeated int64 vGameRoomIds = 1;</code>
+     *
+     * <pre>
+     * 要查询的房间ID 集合
+     * </pre>
+     */
+    public int getVGameRoomIdsCount() {
+      return vGameRoomIds_.size();
+    }
+    /**
+     * <code>repeated int64 vGameRoomIds = 1;</code>
+     *
+     * <pre>
+     * 要查询的房间ID 集合
+     * </pre>
+     */
+    public long getVGameRoomIds(int index) {
+      return vGameRoomIds_.get(index);
+    }
+
+    private void initFields() {
+      vGameRoomIds_ = java.util.Collections.emptyList();
+    }
+    private byte memoizedIsInitialized = -1;
+    public final boolean isInitialized() {
+      byte isInitialized = memoizedIsInitialized;
+      if (isInitialized == 1) return true;
+      if (isInitialized == 0) return false;
+
+      memoizedIsInitialized = 1;
+      return true;
+    }
+
+    public void writeTo(com.google.protobuf.CodedOutputStream output)
+                        throws java.io.IOException {
+      getSerializedSize();
+      for (int i = 0; i < vGameRoomIds_.size(); i++) {
+        output.writeInt64(1, vGameRoomIds_.get(i));
+      }
+      getUnknownFields().writeTo(output);
+    }
+
+    private int memoizedSerializedSize = -1;
+    public int getSerializedSize() {
+      int size = memoizedSerializedSize;
+      if (size != -1) return size;
+
+      size = 0;
+      {
+        int dataSize = 0;
+        for (int i = 0; i < vGameRoomIds_.size(); i++) {
+          dataSize += com.google.protobuf.CodedOutputStream
+            .computeInt64SizeNoTag(vGameRoomIds_.get(i));
+        }
+        size += dataSize;
+        size += 1 * getVGameRoomIdsList().size();
+      }
+      size += getUnknownFields().getSerializedSize();
+      memoizedSerializedSize = size;
+      return size;
+    }
+
+    private static final long serialVersionUID = 0L;
+    @java.lang.Override
+    protected java.lang.Object writeReplace()
+        throws java.io.ObjectStreamException {
+      return super.writeReplace();
+    }
+
+    public static com.texaspoker.moment.TexasPokerCowBoyGameService.GetCowBoyGameRoomInfosRequest parseFrom(
+        com.google.protobuf.ByteString data)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data);
+    }
+    public static com.texaspoker.moment.TexasPokerCowBoyGameService.GetCowBoyGameRoomInfosRequest parseFrom(
+        com.google.protobuf.ByteString data,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data, extensionRegistry);
+    }
+    public static com.texaspoker.moment.TexasPokerCowBoyGameService.GetCowBoyGameRoomInfosRequest parseFrom(byte[] data)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data);
+    }
+    public static com.texaspoker.moment.TexasPokerCowBoyGameService.GetCowBoyGameRoomInfosRequest parseFrom(
+        byte[] data,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data, extensionRegistry);
+    }
+    public static com.texaspoker.moment.TexasPokerCowBoyGameService.GetCowBoyGameRoomInfosRequest parseFrom(java.io.InputStream input)
+        throws java.io.IOException {
+      return PARSER.parseFrom(input);
+    }
+    public static com.texaspoker.moment.TexasPokerCowBoyGameService.GetCowBoyGameRoomInfosRequest parseFrom(
+        java.io.InputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws java.io.IOException {
+      return PARSER.parseFrom(input, extensionRegistry);
+    }
+    public static com.texaspoker.moment.TexasPokerCowBoyGameService.GetCowBoyGameRoomInfosRequest parseDelimitedFrom(java.io.InputStream input)
+        throws java.io.IOException {
+      return PARSER.parseDelimitedFrom(input);
+    }
+    public static com.texaspoker.moment.TexasPokerCowBoyGameService.GetCowBoyGameRoomInfosRequest parseDelimitedFrom(
+        java.io.InputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws java.io.IOException {
+      return PARSER.parseDelimitedFrom(input, extensionRegistry);
+    }
+    public static com.texaspoker.moment.TexasPokerCowBoyGameService.GetCowBoyGameRoomInfosRequest parseFrom(
+        com.google.protobuf.CodedInputStream input)
+        throws java.io.IOException {
+      return PARSER.parseFrom(input);
+    }
+    public static com.texaspoker.moment.TexasPokerCowBoyGameService.GetCowBoyGameRoomInfosRequest parseFrom(
+        com.google.protobuf.CodedInputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws java.io.IOException {
+      return PARSER.parseFrom(input, extensionRegistry);
+    }
+
+    public static Builder newBuilder() { return Builder.create(); }
+    public Builder newBuilderForType() { return newBuilder(); }
+    public static Builder newBuilder(com.texaspoker.moment.TexasPokerCowBoyGameService.GetCowBoyGameRoomInfosRequest prototype) {
+      return newBuilder().mergeFrom(prototype);
+    }
+    public Builder toBuilder() { return newBuilder(this); }
+
+    @java.lang.Override
+    protected Builder newBuilderForType(
+        com.google.protobuf.GeneratedMessage.BuilderParent parent) {
+      Builder builder = new Builder(parent);
+      return builder;
+    }
+    /**
+     * Protobuf type {@code texaspoker.GetCowBoyGameRoomInfosRequest}
+     *
+     * <pre>
+     * 拉取房间信息
+     * </pre>
+     */
+    public static final class Builder extends
+        com.google.protobuf.GeneratedMessage.Builder<Builder> implements
+        // @@protoc_insertion_point(builder_implements:texaspoker.GetCowBoyGameRoomInfosRequest)
+        com.texaspoker.moment.TexasPokerCowBoyGameService.GetCowBoyGameRoomInfosRequestOrBuilder {
+      public static final com.google.protobuf.Descriptors.Descriptor
+          getDescriptor() {
+        return com.texaspoker.moment.TexasPokerCowBoyGameService.internal_static_texaspoker_GetCowBoyGameRoomInfosRequest_descriptor;
+      }
+
+      protected com.google.protobuf.GeneratedMessage.FieldAccessorTable
+          internalGetFieldAccessorTable() {
+        return com.texaspoker.moment.TexasPokerCowBoyGameService.internal_static_texaspoker_GetCowBoyGameRoomInfosRequest_fieldAccessorTable
+            .ensureFieldAccessorsInitialized(
+                com.texaspoker.moment.TexasPokerCowBoyGameService.GetCowBoyGameRoomInfosRequest.class, com.texaspoker.moment.TexasPokerCowBoyGameService.GetCowBoyGameRoomInfosRequest.Builder.class);
+      }
+
+      // Construct using com.texaspoker.moment.TexasPokerCowBoyGameService.GetCowBoyGameRoomInfosRequest.newBuilder()
+      private Builder() {
+        maybeForceBuilderInitialization();
+      }
+
+      private Builder(
+          com.google.protobuf.GeneratedMessage.BuilderParent parent) {
+        super(parent);
+        maybeForceBuilderInitialization();
+      }
+      private void maybeForceBuilderInitialization() {
+        if (com.google.protobuf.GeneratedMessage.alwaysUseFieldBuilders) {
+        }
+      }
+      private static Builder create() {
+        return new Builder();
+      }
+
+      public Builder clear() {
+        super.clear();
+        vGameRoomIds_ = java.util.Collections.emptyList();
+        bitField0_ = (bitField0_ & ~0x00000001);
+        return this;
+      }
+
+      public Builder clone() {
+        return create().mergeFrom(buildPartial());
+      }
+
+      public com.google.protobuf.Descriptors.Descriptor
+          getDescriptorForType() {
+        return com.texaspoker.moment.TexasPokerCowBoyGameService.internal_static_texaspoker_GetCowBoyGameRoomInfosRequest_descriptor;
+      }
+
+      public com.texaspoker.moment.TexasPokerCowBoyGameService.GetCowBoyGameRoomInfosRequest getDefaultInstanceForType() {
+        return com.texaspoker.moment.TexasPokerCowBoyGameService.GetCowBoyGameRoomInfosRequest.getDefaultInstance();
+      }
+
+      public com.texaspoker.moment.TexasPokerCowBoyGameService.GetCowBoyGameRoomInfosRequest build() {
+        com.texaspoker.moment.TexasPokerCowBoyGameService.GetCowBoyGameRoomInfosRequest result = buildPartial();
+        if (!result.isInitialized()) {
+          throw newUninitializedMessageException(result);
+        }
+        return result;
+      }
+
+      public com.texaspoker.moment.TexasPokerCowBoyGameService.GetCowBoyGameRoomInfosRequest buildPartial() {
+        com.texaspoker.moment.TexasPokerCowBoyGameService.GetCowBoyGameRoomInfosRequest result = new com.texaspoker.moment.TexasPokerCowBoyGameService.GetCowBoyGameRoomInfosRequest(this);
+        int from_bitField0_ = bitField0_;
+        if (((bitField0_ & 0x00000001) == 0x00000001)) {
+          vGameRoomIds_ = java.util.Collections.unmodifiableList(vGameRoomIds_);
+          bitField0_ = (bitField0_ & ~0x00000001);
+        }
+        result.vGameRoomIds_ = vGameRoomIds_;
+        onBuilt();
+        return result;
+      }
+
+      public Builder mergeFrom(com.google.protobuf.Message other) {
+        if (other instanceof com.texaspoker.moment.TexasPokerCowBoyGameService.GetCowBoyGameRoomInfosRequest) {
+          return mergeFrom((com.texaspoker.moment.TexasPokerCowBoyGameService.GetCowBoyGameRoomInfosRequest)other);
+        } else {
+          super.mergeFrom(other);
+          return this;
+        }
+      }
+
+      public Builder mergeFrom(com.texaspoker.moment.TexasPokerCowBoyGameService.GetCowBoyGameRoomInfosRequest other) {
+        if (other == com.texaspoker.moment.TexasPokerCowBoyGameService.GetCowBoyGameRoomInfosRequest.getDefaultInstance()) return this;
+        if (!other.vGameRoomIds_.isEmpty()) {
+          if (vGameRoomIds_.isEmpty()) {
+            vGameRoomIds_ = other.vGameRoomIds_;
+            bitField0_ = (bitField0_ & ~0x00000001);
+          } else {
+            ensureVGameRoomIdsIsMutable();
+            vGameRoomIds_.addAll(other.vGameRoomIds_);
+          }
+          onChanged();
+        }
+        this.mergeUnknownFields(other.getUnknownFields());
+        return this;
+      }
+
+      public final boolean isInitialized() {
+        return true;
+      }
+
+      public Builder mergeFrom(
+          com.google.protobuf.CodedInputStream input,
+          com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+          throws java.io.IOException {
+        com.texaspoker.moment.TexasPokerCowBoyGameService.GetCowBoyGameRoomInfosRequest parsedMessage = null;
+        try {
+          parsedMessage = PARSER.parsePartialFrom(input, extensionRegistry);
+        } catch (com.google.protobuf.InvalidProtocolBufferException e) {
+          parsedMessage = (com.texaspoker.moment.TexasPokerCowBoyGameService.GetCowBoyGameRoomInfosRequest) e.getUnfinishedMessage();
+          throw e;
+        } finally {
+          if (parsedMessage != null) {
+            mergeFrom(parsedMessage);
+          }
+        }
+        return this;
+      }
+      private int bitField0_;
+
+      private java.util.List<java.lang.Long> vGameRoomIds_ = java.util.Collections.emptyList();
+      private void ensureVGameRoomIdsIsMutable() {
+        if (!((bitField0_ & 0x00000001) == 0x00000001)) {
+          vGameRoomIds_ = new java.util.ArrayList<java.lang.Long>(vGameRoomIds_);
+          bitField0_ |= 0x00000001;
+         }
+      }
+      /**
+       * <code>repeated int64 vGameRoomIds = 1;</code>
+       *
+       * <pre>
+       * 要查询的房间ID 集合
+       * </pre>
+       */
+      public java.util.List<java.lang.Long>
+          getVGameRoomIdsList() {
+        return java.util.Collections.unmodifiableList(vGameRoomIds_);
+      }
+      /**
+       * <code>repeated int64 vGameRoomIds = 1;</code>
+       *
+       * <pre>
+       * 要查询的房间ID 集合
+       * </pre>
+       */
+      public int getVGameRoomIdsCount() {
+        return vGameRoomIds_.size();
+      }
+      /**
+       * <code>repeated int64 vGameRoomIds = 1;</code>
+       *
+       * <pre>
+       * 要查询的房间ID 集合
+       * </pre>
+       */
+      public long getVGameRoomIds(int index) {
+        return vGameRoomIds_.get(index);
+      }
+      /**
+       * <code>repeated int64 vGameRoomIds = 1;</code>
+       *
+       * <pre>
+       * 要查询的房间ID 集合
+       * </pre>
+       */
+      public Builder setVGameRoomIds(
+          int index, long value) {
+        ensureVGameRoomIdsIsMutable();
+        vGameRoomIds_.set(index, value);
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>repeated int64 vGameRoomIds = 1;</code>
+       *
+       * <pre>
+       * 要查询的房间ID 集合
+       * </pre>
+       */
+      public Builder addVGameRoomIds(long value) {
+        ensureVGameRoomIdsIsMutable();
+        vGameRoomIds_.add(value);
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>repeated int64 vGameRoomIds = 1;</code>
+       *
+       * <pre>
+       * 要查询的房间ID 集合
+       * </pre>
+       */
+      public Builder addAllVGameRoomIds(
+          java.lang.Iterable<? extends java.lang.Long> values) {
+        ensureVGameRoomIdsIsMutable();
+        com.google.protobuf.AbstractMessageLite.Builder.addAll(
+            values, vGameRoomIds_);
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>repeated int64 vGameRoomIds = 1;</code>
+       *
+       * <pre>
+       * 要查询的房间ID 集合
+       * </pre>
+       */
+      public Builder clearVGameRoomIds() {
+        vGameRoomIds_ = java.util.Collections.emptyList();
+        bitField0_ = (bitField0_ & ~0x00000001);
+        onChanged();
+        return this;
+      }
+
+      // @@protoc_insertion_point(builder_scope:texaspoker.GetCowBoyGameRoomInfosRequest)
+    }
+
+    static {
+      defaultInstance = new GetCowBoyGameRoomInfosRequest(true);
+      defaultInstance.initFields();
+    }
+
+    // @@protoc_insertion_point(class_scope:texaspoker.GetCowBoyGameRoomInfosRequest)
+  }
+
+  public interface GetCowBoyGameRoomInfosResponseOrBuilder extends
+      // @@protoc_insertion_point(interface_extends:texaspoker.GetCowBoyGameRoomInfosResponse)
+      com.google.protobuf.MessageOrBuilder {
+
+    /**
+     * <code>required .texaspoker.ERROR_CODE_TYPE eErrCode = 1;</code>
+     *
+     * <pre>
+     * 错误码
+     * </pre>
+     */
+    boolean hasEErrCode();
+    /**
+     * <code>required .texaspoker.ERROR_CODE_TYPE eErrCode = 1;</code>
+     *
+     * <pre>
+     * 错误码
+     * </pre>
+     */
+    com.texaspoker.moment.TexasPokerCommon.ERROR_CODE_TYPE getEErrCode();
+
+    /**
+     * <code>repeated int64 vGameRoomIds = 2;</code>
+     *
+     * <pre>
+     * 查询的房间ID
+     * </pre>
+     */
+    java.util.List<java.lang.Long> getVGameRoomIdsList();
+    /**
+     * <code>repeated int64 vGameRoomIds = 2;</code>
+     *
+     * <pre>
+     * 查询的房间ID
+     * </pre>
+     */
+    int getVGameRoomIdsCount();
+    /**
+     * <code>repeated int64 vGameRoomIds = 2;</code>
+     *
+     * <pre>
+     * 查询的房间ID
+     * </pre>
+     */
+    long getVGameRoomIds(int index);
+
+    /**
+     * <code>repeated .texaspoker.CowBoyGameRoomInfo vCowBoyGameRoomInfos = 3;</code>
+     *
+     * <pre>
+     * 对应的房间信息
+     * </pre>
+     */
+    java.util.List<com.texaspoker.moment.TexasPokerCowBoy.CowBoyGameRoomInfo> 
+        getVCowBoyGameRoomInfosList();
+    /**
+     * <code>repeated .texaspoker.CowBoyGameRoomInfo vCowBoyGameRoomInfos = 3;</code>
+     *
+     * <pre>
+     * 对应的房间信息
+     * </pre>
+     */
+    com.texaspoker.moment.TexasPokerCowBoy.CowBoyGameRoomInfo getVCowBoyGameRoomInfos(int index);
+    /**
+     * <code>repeated .texaspoker.CowBoyGameRoomInfo vCowBoyGameRoomInfos = 3;</code>
+     *
+     * <pre>
+     * 对应的房间信息
+     * </pre>
+     */
+    int getVCowBoyGameRoomInfosCount();
+    /**
+     * <code>repeated .texaspoker.CowBoyGameRoomInfo vCowBoyGameRoomInfos = 3;</code>
+     *
+     * <pre>
+     * 对应的房间信息
+     * </pre>
+     */
+    java.util.List<? extends com.texaspoker.moment.TexasPokerCowBoy.CowBoyGameRoomInfoOrBuilder> 
+        getVCowBoyGameRoomInfosOrBuilderList();
+    /**
+     * <code>repeated .texaspoker.CowBoyGameRoomInfo vCowBoyGameRoomInfos = 3;</code>
+     *
+     * <pre>
+     * 对应的房间信息
+     * </pre>
+     */
+    com.texaspoker.moment.TexasPokerCowBoy.CowBoyGameRoomInfoOrBuilder getVCowBoyGameRoomInfosOrBuilder(
+        int index);
+  }
+  /**
+   * Protobuf type {@code texaspoker.GetCowBoyGameRoomInfosResponse}
+   */
+  public static final class GetCowBoyGameRoomInfosResponse extends
+      com.google.protobuf.GeneratedMessage implements
+      // @@protoc_insertion_point(message_implements:texaspoker.GetCowBoyGameRoomInfosResponse)
+      GetCowBoyGameRoomInfosResponseOrBuilder {
+    // Use GetCowBoyGameRoomInfosResponse.newBuilder() to construct.
+    private GetCowBoyGameRoomInfosResponse(com.google.protobuf.GeneratedMessage.Builder<?> builder) {
+      super(builder);
+      this.unknownFields = builder.getUnknownFields();
+    }
+    private GetCowBoyGameRoomInfosResponse(boolean noInit) { this.unknownFields = com.google.protobuf.UnknownFieldSet.getDefaultInstance(); }
+
+    private static final GetCowBoyGameRoomInfosResponse defaultInstance;
+    public static GetCowBoyGameRoomInfosResponse getDefaultInstance() {
+      return defaultInstance;
+    }
+
+    public GetCowBoyGameRoomInfosResponse getDefaultInstanceForType() {
+      return defaultInstance;
+    }
+
+    private final com.google.protobuf.UnknownFieldSet unknownFields;
+    @java.lang.Override
+    public final com.google.protobuf.UnknownFieldSet
+        getUnknownFields() {
+      return this.unknownFields;
+    }
+    private GetCowBoyGameRoomInfosResponse(
+        com.google.protobuf.CodedInputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      initFields();
+      int mutable_bitField0_ = 0;
+      com.google.protobuf.UnknownFieldSet.Builder unknownFields =
+          com.google.protobuf.UnknownFieldSet.newBuilder();
+      try {
+        boolean done = false;
+        while (!done) {
+          int tag = input.readTag();
+          switch (tag) {
+            case 0:
+              done = true;
+              break;
+            default: {
+              if (!parseUnknownField(input, unknownFields,
+                                     extensionRegistry, tag)) {
+                done = true;
+              }
+              break;
+            }
+            case 8: {
+              int rawValue = input.readEnum();
+              com.texaspoker.moment.TexasPokerCommon.ERROR_CODE_TYPE value = com.texaspoker.moment.TexasPokerCommon.ERROR_CODE_TYPE.valueOf(rawValue);
+              if (value == null) {
+                unknownFields.mergeVarintField(1, rawValue);
+              } else {
+                bitField0_ |= 0x00000001;
+                eErrCode_ = value;
+              }
+              break;
+            }
+            case 16: {
+              if (!((mutable_bitField0_ & 0x00000002) == 0x00000002)) {
+                vGameRoomIds_ = new java.util.ArrayList<java.lang.Long>();
+                mutable_bitField0_ |= 0x00000002;
+              }
+              vGameRoomIds_.add(input.readInt64());
+              break;
+            }
+            case 18: {
+              int length = input.readRawVarint32();
+              int limit = input.pushLimit(length);
+              if (!((mutable_bitField0_ & 0x00000002) == 0x00000002) && input.getBytesUntilLimit() > 0) {
+                vGameRoomIds_ = new java.util.ArrayList<java.lang.Long>();
+                mutable_bitField0_ |= 0x00000002;
+              }
+              while (input.getBytesUntilLimit() > 0) {
+                vGameRoomIds_.add(input.readInt64());
+              }
+              input.popLimit(limit);
+              break;
+            }
+            case 26: {
+              if (!((mutable_bitField0_ & 0x00000004) == 0x00000004)) {
+                vCowBoyGameRoomInfos_ = new java.util.ArrayList<com.texaspoker.moment.TexasPokerCowBoy.CowBoyGameRoomInfo>();
+                mutable_bitField0_ |= 0x00000004;
+              }
+              vCowBoyGameRoomInfos_.add(input.readMessage(com.texaspoker.moment.TexasPokerCowBoy.CowBoyGameRoomInfo.PARSER, extensionRegistry));
+              break;
+            }
+          }
+        }
+      } catch (com.google.protobuf.InvalidProtocolBufferException e) {
+        throw e.setUnfinishedMessage(this);
+      } catch (java.io.IOException e) {
+        throw new com.google.protobuf.InvalidProtocolBufferException(
+            e.getMessage()).setUnfinishedMessage(this);
+      } finally {
+        if (((mutable_bitField0_ & 0x00000002) == 0x00000002)) {
+          vGameRoomIds_ = java.util.Collections.unmodifiableList(vGameRoomIds_);
+        }
+        if (((mutable_bitField0_ & 0x00000004) == 0x00000004)) {
+          vCowBoyGameRoomInfos_ = java.util.Collections.unmodifiableList(vCowBoyGameRoomInfos_);
+        }
+        this.unknownFields = unknownFields.build();
+        makeExtensionsImmutable();
+      }
+    }
+    public static final com.google.protobuf.Descriptors.Descriptor
+        getDescriptor() {
+      return com.texaspoker.moment.TexasPokerCowBoyGameService.internal_static_texaspoker_GetCowBoyGameRoomInfosResponse_descriptor;
+    }
+
+    protected com.google.protobuf.GeneratedMessage.FieldAccessorTable
+        internalGetFieldAccessorTable() {
+      return com.texaspoker.moment.TexasPokerCowBoyGameService.internal_static_texaspoker_GetCowBoyGameRoomInfosResponse_fieldAccessorTable
+          .ensureFieldAccessorsInitialized(
+              com.texaspoker.moment.TexasPokerCowBoyGameService.GetCowBoyGameRoomInfosResponse.class, com.texaspoker.moment.TexasPokerCowBoyGameService.GetCowBoyGameRoomInfosResponse.Builder.class);
+    }
+
+    public static com.google.protobuf.Parser<GetCowBoyGameRoomInfosResponse> PARSER =
+        new com.google.protobuf.AbstractParser<GetCowBoyGameRoomInfosResponse>() {
+      public GetCowBoyGameRoomInfosResponse parsePartialFrom(
+          com.google.protobuf.CodedInputStream input,
+          com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+          throws com.google.protobuf.InvalidProtocolBufferException {
+        return new GetCowBoyGameRoomInfosResponse(input, extensionRegistry);
+      }
+    };
+
+    @java.lang.Override
+    public com.google.protobuf.Parser<GetCowBoyGameRoomInfosResponse> getParserForType() {
+      return PARSER;
+    }
+
+    private int bitField0_;
+    public static final int EERRCODE_FIELD_NUMBER = 1;
+    private com.texaspoker.moment.TexasPokerCommon.ERROR_CODE_TYPE eErrCode_;
+    /**
+     * <code>required .texaspoker.ERROR_CODE_TYPE eErrCode = 1;</code>
+     *
+     * <pre>
+     * 错误码
+     * </pre>
+     */
+    public boolean hasEErrCode() {
+      return ((bitField0_ & 0x00000001) == 0x00000001);
+    }
+    /**
+     * <code>required .texaspoker.ERROR_CODE_TYPE eErrCode = 1;</code>
+     *
+     * <pre>
+     * 错误码
+     * </pre>
+     */
+    public com.texaspoker.moment.TexasPokerCommon.ERROR_CODE_TYPE getEErrCode() {
+      return eErrCode_;
+    }
+
+    public static final int VGAMEROOMIDS_FIELD_NUMBER = 2;
+    private java.util.List<java.lang.Long> vGameRoomIds_;
+    /**
+     * <code>repeated int64 vGameRoomIds = 2;</code>
+     *
+     * <pre>
+     * 查询的房间ID
+     * </pre>
+     */
+    public java.util.List<java.lang.Long>
+        getVGameRoomIdsList() {
+      return vGameRoomIds_;
+    }
+    /**
+     * <code>repeated int64 vGameRoomIds = 2;</code>
+     *
+     * <pre>
+     * 查询的房间ID
+     * </pre>
+     */
+    public int getVGameRoomIdsCount() {
+      return vGameRoomIds_.size();
+    }
+    /**
+     * <code>repeated int64 vGameRoomIds = 2;</code>
+     *
+     * <pre>
+     * 查询的房间ID
+     * </pre>
+     */
+    public long getVGameRoomIds(int index) {
+      return vGameRoomIds_.get(index);
+    }
+
+    public static final int VCOWBOYGAMEROOMINFOS_FIELD_NUMBER = 3;
+    private java.util.List<com.texaspoker.moment.TexasPokerCowBoy.CowBoyGameRoomInfo> vCowBoyGameRoomInfos_;
+    /**
+     * <code>repeated .texaspoker.CowBoyGameRoomInfo vCowBoyGameRoomInfos = 3;</code>
+     *
+     * <pre>
+     * 对应的房间信息
+     * </pre>
+     */
+    public java.util.List<com.texaspoker.moment.TexasPokerCowBoy.CowBoyGameRoomInfo> getVCowBoyGameRoomInfosList() {
+      return vCowBoyGameRoomInfos_;
+    }
+    /**
+     * <code>repeated .texaspoker.CowBoyGameRoomInfo vCowBoyGameRoomInfos = 3;</code>
+     *
+     * <pre>
+     * 对应的房间信息
+     * </pre>
+     */
+    public java.util.List<? extends com.texaspoker.moment.TexasPokerCowBoy.CowBoyGameRoomInfoOrBuilder> 
+        getVCowBoyGameRoomInfosOrBuilderList() {
+      return vCowBoyGameRoomInfos_;
+    }
+    /**
+     * <code>repeated .texaspoker.CowBoyGameRoomInfo vCowBoyGameRoomInfos = 3;</code>
+     *
+     * <pre>
+     * 对应的房间信息
+     * </pre>
+     */
+    public int getVCowBoyGameRoomInfosCount() {
+      return vCowBoyGameRoomInfos_.size();
+    }
+    /**
+     * <code>repeated .texaspoker.CowBoyGameRoomInfo vCowBoyGameRoomInfos = 3;</code>
+     *
+     * <pre>
+     * 对应的房间信息
+     * </pre>
+     */
+    public com.texaspoker.moment.TexasPokerCowBoy.CowBoyGameRoomInfo getVCowBoyGameRoomInfos(int index) {
+      return vCowBoyGameRoomInfos_.get(index);
+    }
+    /**
+     * <code>repeated .texaspoker.CowBoyGameRoomInfo vCowBoyGameRoomInfos = 3;</code>
+     *
+     * <pre>
+     * 对应的房间信息
+     * </pre>
+     */
+    public com.texaspoker.moment.TexasPokerCowBoy.CowBoyGameRoomInfoOrBuilder getVCowBoyGameRoomInfosOrBuilder(
+        int index) {
+      return vCowBoyGameRoomInfos_.get(index);
+    }
+
+    private void initFields() {
+      eErrCode_ = com.texaspoker.moment.TexasPokerCommon.ERROR_CODE_TYPE.ERROR_CODE_TYPE_SUCCESS;
+      vGameRoomIds_ = java.util.Collections.emptyList();
+      vCowBoyGameRoomInfos_ = java.util.Collections.emptyList();
+    }
+    private byte memoizedIsInitialized = -1;
+    public final boolean isInitialized() {
+      byte isInitialized = memoizedIsInitialized;
+      if (isInitialized == 1) return true;
+      if (isInitialized == 0) return false;
+
+      if (!hasEErrCode()) {
+        memoizedIsInitialized = 0;
+        return false;
+      }
+      for (int i = 0; i < getVCowBoyGameRoomInfosCount(); i++) {
+        if (!getVCowBoyGameRoomInfos(i).isInitialized()) {
+          memoizedIsInitialized = 0;
+          return false;
+        }
+      }
+      memoizedIsInitialized = 1;
+      return true;
+    }
+
+    public void writeTo(com.google.protobuf.CodedOutputStream output)
+                        throws java.io.IOException {
+      getSerializedSize();
+      if (((bitField0_ & 0x00000001) == 0x00000001)) {
+        output.writeEnum(1, eErrCode_.getNumber());
+      }
+      for (int i = 0; i < vGameRoomIds_.size(); i++) {
+        output.writeInt64(2, vGameRoomIds_.get(i));
+      }
+      for (int i = 0; i < vCowBoyGameRoomInfos_.size(); i++) {
+        output.writeMessage(3, vCowBoyGameRoomInfos_.get(i));
+      }
+      getUnknownFields().writeTo(output);
+    }
+
+    private int memoizedSerializedSize = -1;
+    public int getSerializedSize() {
+      int size = memoizedSerializedSize;
+      if (size != -1) return size;
+
+      size = 0;
+      if (((bitField0_ & 0x00000001) == 0x00000001)) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeEnumSize(1, eErrCode_.getNumber());
+      }
+      {
+        int dataSize = 0;
+        for (int i = 0; i < vGameRoomIds_.size(); i++) {
+          dataSize += com.google.protobuf.CodedOutputStream
+            .computeInt64SizeNoTag(vGameRoomIds_.get(i));
+        }
+        size += dataSize;
+        size += 1 * getVGameRoomIdsList().size();
+      }
+      for (int i = 0; i < vCowBoyGameRoomInfos_.size(); i++) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeMessageSize(3, vCowBoyGameRoomInfos_.get(i));
+      }
+      size += getUnknownFields().getSerializedSize();
+      memoizedSerializedSize = size;
+      return size;
+    }
+
+    private static final long serialVersionUID = 0L;
+    @java.lang.Override
+    protected java.lang.Object writeReplace()
+        throws java.io.ObjectStreamException {
+      return super.writeReplace();
+    }
+
+    public static com.texaspoker.moment.TexasPokerCowBoyGameService.GetCowBoyGameRoomInfosResponse parseFrom(
+        com.google.protobuf.ByteString data)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data);
+    }
+    public static com.texaspoker.moment.TexasPokerCowBoyGameService.GetCowBoyGameRoomInfosResponse parseFrom(
+        com.google.protobuf.ByteString data,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data, extensionRegistry);
+    }
+    public static com.texaspoker.moment.TexasPokerCowBoyGameService.GetCowBoyGameRoomInfosResponse parseFrom(byte[] data)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data);
+    }
+    public static com.texaspoker.moment.TexasPokerCowBoyGameService.GetCowBoyGameRoomInfosResponse parseFrom(
+        byte[] data,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data, extensionRegistry);
+    }
+    public static com.texaspoker.moment.TexasPokerCowBoyGameService.GetCowBoyGameRoomInfosResponse parseFrom(java.io.InputStream input)
+        throws java.io.IOException {
+      return PARSER.parseFrom(input);
+    }
+    public static com.texaspoker.moment.TexasPokerCowBoyGameService.GetCowBoyGameRoomInfosResponse parseFrom(
+        java.io.InputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws java.io.IOException {
+      return PARSER.parseFrom(input, extensionRegistry);
+    }
+    public static com.texaspoker.moment.TexasPokerCowBoyGameService.GetCowBoyGameRoomInfosResponse parseDelimitedFrom(java.io.InputStream input)
+        throws java.io.IOException {
+      return PARSER.parseDelimitedFrom(input);
+    }
+    public static com.texaspoker.moment.TexasPokerCowBoyGameService.GetCowBoyGameRoomInfosResponse parseDelimitedFrom(
+        java.io.InputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws java.io.IOException {
+      return PARSER.parseDelimitedFrom(input, extensionRegistry);
+    }
+    public static com.texaspoker.moment.TexasPokerCowBoyGameService.GetCowBoyGameRoomInfosResponse parseFrom(
+        com.google.protobuf.CodedInputStream input)
+        throws java.io.IOException {
+      return PARSER.parseFrom(input);
+    }
+    public static com.texaspoker.moment.TexasPokerCowBoyGameService.GetCowBoyGameRoomInfosResponse parseFrom(
+        com.google.protobuf.CodedInputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws java.io.IOException {
+      return PARSER.parseFrom(input, extensionRegistry);
+    }
+
+    public static Builder newBuilder() { return Builder.create(); }
+    public Builder newBuilderForType() { return newBuilder(); }
+    public static Builder newBuilder(com.texaspoker.moment.TexasPokerCowBoyGameService.GetCowBoyGameRoomInfosResponse prototype) {
+      return newBuilder().mergeFrom(prototype);
+    }
+    public Builder toBuilder() { return newBuilder(this); }
+
+    @java.lang.Override
+    protected Builder newBuilderForType(
+        com.google.protobuf.GeneratedMessage.BuilderParent parent) {
+      Builder builder = new Builder(parent);
+      return builder;
+    }
+    /**
+     * Protobuf type {@code texaspoker.GetCowBoyGameRoomInfosResponse}
+     */
+    public static final class Builder extends
+        com.google.protobuf.GeneratedMessage.Builder<Builder> implements
+        // @@protoc_insertion_point(builder_implements:texaspoker.GetCowBoyGameRoomInfosResponse)
+        com.texaspoker.moment.TexasPokerCowBoyGameService.GetCowBoyGameRoomInfosResponseOrBuilder {
+      public static final com.google.protobuf.Descriptors.Descriptor
+          getDescriptor() {
+        return com.texaspoker.moment.TexasPokerCowBoyGameService.internal_static_texaspoker_GetCowBoyGameRoomInfosResponse_descriptor;
+      }
+
+      protected com.google.protobuf.GeneratedMessage.FieldAccessorTable
+          internalGetFieldAccessorTable() {
+        return com.texaspoker.moment.TexasPokerCowBoyGameService.internal_static_texaspoker_GetCowBoyGameRoomInfosResponse_fieldAccessorTable
+            .ensureFieldAccessorsInitialized(
+                com.texaspoker.moment.TexasPokerCowBoyGameService.GetCowBoyGameRoomInfosResponse.class, com.texaspoker.moment.TexasPokerCowBoyGameService.GetCowBoyGameRoomInfosResponse.Builder.class);
+      }
+
+      // Construct using com.texaspoker.moment.TexasPokerCowBoyGameService.GetCowBoyGameRoomInfosResponse.newBuilder()
+      private Builder() {
+        maybeForceBuilderInitialization();
+      }
+
+      private Builder(
+          com.google.protobuf.GeneratedMessage.BuilderParent parent) {
+        super(parent);
+        maybeForceBuilderInitialization();
+      }
+      private void maybeForceBuilderInitialization() {
+        if (com.google.protobuf.GeneratedMessage.alwaysUseFieldBuilders) {
+          getVCowBoyGameRoomInfosFieldBuilder();
+        }
+      }
+      private static Builder create() {
+        return new Builder();
+      }
+
+      public Builder clear() {
+        super.clear();
+        eErrCode_ = com.texaspoker.moment.TexasPokerCommon.ERROR_CODE_TYPE.ERROR_CODE_TYPE_SUCCESS;
+        bitField0_ = (bitField0_ & ~0x00000001);
+        vGameRoomIds_ = java.util.Collections.emptyList();
+        bitField0_ = (bitField0_ & ~0x00000002);
+        if (vCowBoyGameRoomInfosBuilder_ == null) {
+          vCowBoyGameRoomInfos_ = java.util.Collections.emptyList();
+          bitField0_ = (bitField0_ & ~0x00000004);
+        } else {
+          vCowBoyGameRoomInfosBuilder_.clear();
+        }
+        return this;
+      }
+
+      public Builder clone() {
+        return create().mergeFrom(buildPartial());
+      }
+
+      public com.google.protobuf.Descriptors.Descriptor
+          getDescriptorForType() {
+        return com.texaspoker.moment.TexasPokerCowBoyGameService.internal_static_texaspoker_GetCowBoyGameRoomInfosResponse_descriptor;
+      }
+
+      public com.texaspoker.moment.TexasPokerCowBoyGameService.GetCowBoyGameRoomInfosResponse getDefaultInstanceForType() {
+        return com.texaspoker.moment.TexasPokerCowBoyGameService.GetCowBoyGameRoomInfosResponse.getDefaultInstance();
+      }
+
+      public com.texaspoker.moment.TexasPokerCowBoyGameService.GetCowBoyGameRoomInfosResponse build() {
+        com.texaspoker.moment.TexasPokerCowBoyGameService.GetCowBoyGameRoomInfosResponse result = buildPartial();
+        if (!result.isInitialized()) {
+          throw newUninitializedMessageException(result);
+        }
+        return result;
+      }
+
+      public com.texaspoker.moment.TexasPokerCowBoyGameService.GetCowBoyGameRoomInfosResponse buildPartial() {
+        com.texaspoker.moment.TexasPokerCowBoyGameService.GetCowBoyGameRoomInfosResponse result = new com.texaspoker.moment.TexasPokerCowBoyGameService.GetCowBoyGameRoomInfosResponse(this);
+        int from_bitField0_ = bitField0_;
+        int to_bitField0_ = 0;
+        if (((from_bitField0_ & 0x00000001) == 0x00000001)) {
+          to_bitField0_ |= 0x00000001;
+        }
+        result.eErrCode_ = eErrCode_;
+        if (((bitField0_ & 0x00000002) == 0x00000002)) {
+          vGameRoomIds_ = java.util.Collections.unmodifiableList(vGameRoomIds_);
+          bitField0_ = (bitField0_ & ~0x00000002);
+        }
+        result.vGameRoomIds_ = vGameRoomIds_;
+        if (vCowBoyGameRoomInfosBuilder_ == null) {
+          if (((bitField0_ & 0x00000004) == 0x00000004)) {
+            vCowBoyGameRoomInfos_ = java.util.Collections.unmodifiableList(vCowBoyGameRoomInfos_);
+            bitField0_ = (bitField0_ & ~0x00000004);
+          }
+          result.vCowBoyGameRoomInfos_ = vCowBoyGameRoomInfos_;
+        } else {
+          result.vCowBoyGameRoomInfos_ = vCowBoyGameRoomInfosBuilder_.build();
+        }
+        result.bitField0_ = to_bitField0_;
+        onBuilt();
+        return result;
+      }
+
+      public Builder mergeFrom(com.google.protobuf.Message other) {
+        if (other instanceof com.texaspoker.moment.TexasPokerCowBoyGameService.GetCowBoyGameRoomInfosResponse) {
+          return mergeFrom((com.texaspoker.moment.TexasPokerCowBoyGameService.GetCowBoyGameRoomInfosResponse)other);
+        } else {
+          super.mergeFrom(other);
+          return this;
+        }
+      }
+
+      public Builder mergeFrom(com.texaspoker.moment.TexasPokerCowBoyGameService.GetCowBoyGameRoomInfosResponse other) {
+        if (other == com.texaspoker.moment.TexasPokerCowBoyGameService.GetCowBoyGameRoomInfosResponse.getDefaultInstance()) return this;
+        if (other.hasEErrCode()) {
+          setEErrCode(other.getEErrCode());
+        }
+        if (!other.vGameRoomIds_.isEmpty()) {
+          if (vGameRoomIds_.isEmpty()) {
+            vGameRoomIds_ = other.vGameRoomIds_;
+            bitField0_ = (bitField0_ & ~0x00000002);
+          } else {
+            ensureVGameRoomIdsIsMutable();
+            vGameRoomIds_.addAll(other.vGameRoomIds_);
+          }
+          onChanged();
+        }
+        if (vCowBoyGameRoomInfosBuilder_ == null) {
+          if (!other.vCowBoyGameRoomInfos_.isEmpty()) {
+            if (vCowBoyGameRoomInfos_.isEmpty()) {
+              vCowBoyGameRoomInfos_ = other.vCowBoyGameRoomInfos_;
+              bitField0_ = (bitField0_ & ~0x00000004);
+            } else {
+              ensureVCowBoyGameRoomInfosIsMutable();
+              vCowBoyGameRoomInfos_.addAll(other.vCowBoyGameRoomInfos_);
+            }
+            onChanged();
+          }
+        } else {
+          if (!other.vCowBoyGameRoomInfos_.isEmpty()) {
+            if (vCowBoyGameRoomInfosBuilder_.isEmpty()) {
+              vCowBoyGameRoomInfosBuilder_.dispose();
+              vCowBoyGameRoomInfosBuilder_ = null;
+              vCowBoyGameRoomInfos_ = other.vCowBoyGameRoomInfos_;
+              bitField0_ = (bitField0_ & ~0x00000004);
+              vCowBoyGameRoomInfosBuilder_ = 
+                com.google.protobuf.GeneratedMessage.alwaysUseFieldBuilders ?
+                   getVCowBoyGameRoomInfosFieldBuilder() : null;
+            } else {
+              vCowBoyGameRoomInfosBuilder_.addAllMessages(other.vCowBoyGameRoomInfos_);
+            }
+          }
+        }
+        this.mergeUnknownFields(other.getUnknownFields());
+        return this;
+      }
+
+      public final boolean isInitialized() {
+        if (!hasEErrCode()) {
+          
+          return false;
+        }
+        for (int i = 0; i < getVCowBoyGameRoomInfosCount(); i++) {
+          if (!getVCowBoyGameRoomInfos(i).isInitialized()) {
+            
+            return false;
+          }
+        }
+        return true;
+      }
+
+      public Builder mergeFrom(
+          com.google.protobuf.CodedInputStream input,
+          com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+          throws java.io.IOException {
+        com.texaspoker.moment.TexasPokerCowBoyGameService.GetCowBoyGameRoomInfosResponse parsedMessage = null;
+        try {
+          parsedMessage = PARSER.parsePartialFrom(input, extensionRegistry);
+        } catch (com.google.protobuf.InvalidProtocolBufferException e) {
+          parsedMessage = (com.texaspoker.moment.TexasPokerCowBoyGameService.GetCowBoyGameRoomInfosResponse) e.getUnfinishedMessage();
+          throw e;
+        } finally {
+          if (parsedMessage != null) {
+            mergeFrom(parsedMessage);
+          }
+        }
+        return this;
+      }
+      private int bitField0_;
+
+      private com.texaspoker.moment.TexasPokerCommon.ERROR_CODE_TYPE eErrCode_ = com.texaspoker.moment.TexasPokerCommon.ERROR_CODE_TYPE.ERROR_CODE_TYPE_SUCCESS;
+      /**
+       * <code>required .texaspoker.ERROR_CODE_TYPE eErrCode = 1;</code>
+       *
+       * <pre>
+       * 错误码
+       * </pre>
+       */
+      public boolean hasEErrCode() {
+        return ((bitField0_ & 0x00000001) == 0x00000001);
+      }
+      /**
+       * <code>required .texaspoker.ERROR_CODE_TYPE eErrCode = 1;</code>
+       *
+       * <pre>
+       * 错误码
+       * </pre>
+       */
+      public com.texaspoker.moment.TexasPokerCommon.ERROR_CODE_TYPE getEErrCode() {
+        return eErrCode_;
+      }
+      /**
+       * <code>required .texaspoker.ERROR_CODE_TYPE eErrCode = 1;</code>
+       *
+       * <pre>
+       * 错误码
+       * </pre>
+       */
+      public Builder setEErrCode(com.texaspoker.moment.TexasPokerCommon.ERROR_CODE_TYPE value) {
+        if (value == null) {
+          throw new NullPointerException();
+        }
+        bitField0_ |= 0x00000001;
+        eErrCode_ = value;
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>required .texaspoker.ERROR_CODE_TYPE eErrCode = 1;</code>
+       *
+       * <pre>
+       * 错误码
+       * </pre>
+       */
+      public Builder clearEErrCode() {
+        bitField0_ = (bitField0_ & ~0x00000001);
+        eErrCode_ = com.texaspoker.moment.TexasPokerCommon.ERROR_CODE_TYPE.ERROR_CODE_TYPE_SUCCESS;
+        onChanged();
+        return this;
+      }
+
+      private java.util.List<java.lang.Long> vGameRoomIds_ = java.util.Collections.emptyList();
+      private void ensureVGameRoomIdsIsMutable() {
+        if (!((bitField0_ & 0x00000002) == 0x00000002)) {
+          vGameRoomIds_ = new java.util.ArrayList<java.lang.Long>(vGameRoomIds_);
+          bitField0_ |= 0x00000002;
+         }
+      }
+      /**
+       * <code>repeated int64 vGameRoomIds = 2;</code>
+       *
+       * <pre>
+       * 查询的房间ID
+       * </pre>
+       */
+      public java.util.List<java.lang.Long>
+          getVGameRoomIdsList() {
+        return java.util.Collections.unmodifiableList(vGameRoomIds_);
+      }
+      /**
+       * <code>repeated int64 vGameRoomIds = 2;</code>
+       *
+       * <pre>
+       * 查询的房间ID
+       * </pre>
+       */
+      public int getVGameRoomIdsCount() {
+        return vGameRoomIds_.size();
+      }
+      /**
+       * <code>repeated int64 vGameRoomIds = 2;</code>
+       *
+       * <pre>
+       * 查询的房间ID
+       * </pre>
+       */
+      public long getVGameRoomIds(int index) {
+        return vGameRoomIds_.get(index);
+      }
+      /**
+       * <code>repeated int64 vGameRoomIds = 2;</code>
+       *
+       * <pre>
+       * 查询的房间ID
+       * </pre>
+       */
+      public Builder setVGameRoomIds(
+          int index, long value) {
+        ensureVGameRoomIdsIsMutable();
+        vGameRoomIds_.set(index, value);
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>repeated int64 vGameRoomIds = 2;</code>
+       *
+       * <pre>
+       * 查询的房间ID
+       * </pre>
+       */
+      public Builder addVGameRoomIds(long value) {
+        ensureVGameRoomIdsIsMutable();
+        vGameRoomIds_.add(value);
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>repeated int64 vGameRoomIds = 2;</code>
+       *
+       * <pre>
+       * 查询的房间ID
+       * </pre>
+       */
+      public Builder addAllVGameRoomIds(
+          java.lang.Iterable<? extends java.lang.Long> values) {
+        ensureVGameRoomIdsIsMutable();
+        com.google.protobuf.AbstractMessageLite.Builder.addAll(
+            values, vGameRoomIds_);
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>repeated int64 vGameRoomIds = 2;</code>
+       *
+       * <pre>
+       * 查询的房间ID
+       * </pre>
+       */
+      public Builder clearVGameRoomIds() {
+        vGameRoomIds_ = java.util.Collections.emptyList();
+        bitField0_ = (bitField0_ & ~0x00000002);
+        onChanged();
+        return this;
+      }
+
+      private java.util.List<com.texaspoker.moment.TexasPokerCowBoy.CowBoyGameRoomInfo> vCowBoyGameRoomInfos_ =
+        java.util.Collections.emptyList();
+      private void ensureVCowBoyGameRoomInfosIsMutable() {
+        if (!((bitField0_ & 0x00000004) == 0x00000004)) {
+          vCowBoyGameRoomInfos_ = new java.util.ArrayList<com.texaspoker.moment.TexasPokerCowBoy.CowBoyGameRoomInfo>(vCowBoyGameRoomInfos_);
+          bitField0_ |= 0x00000004;
+         }
+      }
+
+      private com.google.protobuf.RepeatedFieldBuilder<
+          com.texaspoker.moment.TexasPokerCowBoy.CowBoyGameRoomInfo, com.texaspoker.moment.TexasPokerCowBoy.CowBoyGameRoomInfo.Builder, com.texaspoker.moment.TexasPokerCowBoy.CowBoyGameRoomInfoOrBuilder> vCowBoyGameRoomInfosBuilder_;
+
+      /**
+       * <code>repeated .texaspoker.CowBoyGameRoomInfo vCowBoyGameRoomInfos = 3;</code>
+       *
+       * <pre>
+       * 对应的房间信息
+       * </pre>
+       */
+      public java.util.List<com.texaspoker.moment.TexasPokerCowBoy.CowBoyGameRoomInfo> getVCowBoyGameRoomInfosList() {
+        if (vCowBoyGameRoomInfosBuilder_ == null) {
+          return java.util.Collections.unmodifiableList(vCowBoyGameRoomInfos_);
+        } else {
+          return vCowBoyGameRoomInfosBuilder_.getMessageList();
+        }
+      }
+      /**
+       * <code>repeated .texaspoker.CowBoyGameRoomInfo vCowBoyGameRoomInfos = 3;</code>
+       *
+       * <pre>
+       * 对应的房间信息
+       * </pre>
+       */
+      public int getVCowBoyGameRoomInfosCount() {
+        if (vCowBoyGameRoomInfosBuilder_ == null) {
+          return vCowBoyGameRoomInfos_.size();
+        } else {
+          return vCowBoyGameRoomInfosBuilder_.getCount();
+        }
+      }
+      /**
+       * <code>repeated .texaspoker.CowBoyGameRoomInfo vCowBoyGameRoomInfos = 3;</code>
+       *
+       * <pre>
+       * 对应的房间信息
+       * </pre>
+       */
+      public com.texaspoker.moment.TexasPokerCowBoy.CowBoyGameRoomInfo getVCowBoyGameRoomInfos(int index) {
+        if (vCowBoyGameRoomInfosBuilder_ == null) {
+          return vCowBoyGameRoomInfos_.get(index);
+        } else {
+          return vCowBoyGameRoomInfosBuilder_.getMessage(index);
+        }
+      }
+      /**
+       * <code>repeated .texaspoker.CowBoyGameRoomInfo vCowBoyGameRoomInfos = 3;</code>
+       *
+       * <pre>
+       * 对应的房间信息
+       * </pre>
+       */
+      public Builder setVCowBoyGameRoomInfos(
+          int index, com.texaspoker.moment.TexasPokerCowBoy.CowBoyGameRoomInfo value) {
+        if (vCowBoyGameRoomInfosBuilder_ == null) {
+          if (value == null) {
+            throw new NullPointerException();
+          }
+          ensureVCowBoyGameRoomInfosIsMutable();
+          vCowBoyGameRoomInfos_.set(index, value);
+          onChanged();
+        } else {
+          vCowBoyGameRoomInfosBuilder_.setMessage(index, value);
+        }
+        return this;
+      }
+      /**
+       * <code>repeated .texaspoker.CowBoyGameRoomInfo vCowBoyGameRoomInfos = 3;</code>
+       *
+       * <pre>
+       * 对应的房间信息
+       * </pre>
+       */
+      public Builder setVCowBoyGameRoomInfos(
+          int index, com.texaspoker.moment.TexasPokerCowBoy.CowBoyGameRoomInfo.Builder builderForValue) {
+        if (vCowBoyGameRoomInfosBuilder_ == null) {
+          ensureVCowBoyGameRoomInfosIsMutable();
+          vCowBoyGameRoomInfos_.set(index, builderForValue.build());
+          onChanged();
+        } else {
+          vCowBoyGameRoomInfosBuilder_.setMessage(index, builderForValue.build());
+        }
+        return this;
+      }
+      /**
+       * <code>repeated .texaspoker.CowBoyGameRoomInfo vCowBoyGameRoomInfos = 3;</code>
+       *
+       * <pre>
+       * 对应的房间信息
+       * </pre>
+       */
+      public Builder addVCowBoyGameRoomInfos(com.texaspoker.moment.TexasPokerCowBoy.CowBoyGameRoomInfo value) {
+        if (vCowBoyGameRoomInfosBuilder_ == null) {
+          if (value == null) {
+            throw new NullPointerException();
+          }
+          ensureVCowBoyGameRoomInfosIsMutable();
+          vCowBoyGameRoomInfos_.add(value);
+          onChanged();
+        } else {
+          vCowBoyGameRoomInfosBuilder_.addMessage(value);
+        }
+        return this;
+      }
+      /**
+       * <code>repeated .texaspoker.CowBoyGameRoomInfo vCowBoyGameRoomInfos = 3;</code>
+       *
+       * <pre>
+       * 对应的房间信息
+       * </pre>
+       */
+      public Builder addVCowBoyGameRoomInfos(
+          int index, com.texaspoker.moment.TexasPokerCowBoy.CowBoyGameRoomInfo value) {
+        if (vCowBoyGameRoomInfosBuilder_ == null) {
+          if (value == null) {
+            throw new NullPointerException();
+          }
+          ensureVCowBoyGameRoomInfosIsMutable();
+          vCowBoyGameRoomInfos_.add(index, value);
+          onChanged();
+        } else {
+          vCowBoyGameRoomInfosBuilder_.addMessage(index, value);
+        }
+        return this;
+      }
+      /**
+       * <code>repeated .texaspoker.CowBoyGameRoomInfo vCowBoyGameRoomInfos = 3;</code>
+       *
+       * <pre>
+       * 对应的房间信息
+       * </pre>
+       */
+      public Builder addVCowBoyGameRoomInfos(
+          com.texaspoker.moment.TexasPokerCowBoy.CowBoyGameRoomInfo.Builder builderForValue) {
+        if (vCowBoyGameRoomInfosBuilder_ == null) {
+          ensureVCowBoyGameRoomInfosIsMutable();
+          vCowBoyGameRoomInfos_.add(builderForValue.build());
+          onChanged();
+        } else {
+          vCowBoyGameRoomInfosBuilder_.addMessage(builderForValue.build());
+        }
+        return this;
+      }
+      /**
+       * <code>repeated .texaspoker.CowBoyGameRoomInfo vCowBoyGameRoomInfos = 3;</code>
+       *
+       * <pre>
+       * 对应的房间信息
+       * </pre>
+       */
+      public Builder addVCowBoyGameRoomInfos(
+          int index, com.texaspoker.moment.TexasPokerCowBoy.CowBoyGameRoomInfo.Builder builderForValue) {
+        if (vCowBoyGameRoomInfosBuilder_ == null) {
+          ensureVCowBoyGameRoomInfosIsMutable();
+          vCowBoyGameRoomInfos_.add(index, builderForValue.build());
+          onChanged();
+        } else {
+          vCowBoyGameRoomInfosBuilder_.addMessage(index, builderForValue.build());
+        }
+        return this;
+      }
+      /**
+       * <code>repeated .texaspoker.CowBoyGameRoomInfo vCowBoyGameRoomInfos = 3;</code>
+       *
+       * <pre>
+       * 对应的房间信息
+       * </pre>
+       */
+      public Builder addAllVCowBoyGameRoomInfos(
+          java.lang.Iterable<? extends com.texaspoker.moment.TexasPokerCowBoy.CowBoyGameRoomInfo> values) {
+        if (vCowBoyGameRoomInfosBuilder_ == null) {
+          ensureVCowBoyGameRoomInfosIsMutable();
+          com.google.protobuf.AbstractMessageLite.Builder.addAll(
+              values, vCowBoyGameRoomInfos_);
+          onChanged();
+        } else {
+          vCowBoyGameRoomInfosBuilder_.addAllMessages(values);
+        }
+        return this;
+      }
+      /**
+       * <code>repeated .texaspoker.CowBoyGameRoomInfo vCowBoyGameRoomInfos = 3;</code>
+       *
+       * <pre>
+       * 对应的房间信息
+       * </pre>
+       */
+      public Builder clearVCowBoyGameRoomInfos() {
+        if (vCowBoyGameRoomInfosBuilder_ == null) {
+          vCowBoyGameRoomInfos_ = java.util.Collections.emptyList();
+          bitField0_ = (bitField0_ & ~0x00000004);
+          onChanged();
+        } else {
+          vCowBoyGameRoomInfosBuilder_.clear();
+        }
+        return this;
+      }
+      /**
+       * <code>repeated .texaspoker.CowBoyGameRoomInfo vCowBoyGameRoomInfos = 3;</code>
+       *
+       * <pre>
+       * 对应的房间信息
+       * </pre>
+       */
+      public Builder removeVCowBoyGameRoomInfos(int index) {
+        if (vCowBoyGameRoomInfosBuilder_ == null) {
+          ensureVCowBoyGameRoomInfosIsMutable();
+          vCowBoyGameRoomInfos_.remove(index);
+          onChanged();
+        } else {
+          vCowBoyGameRoomInfosBuilder_.remove(index);
+        }
+        return this;
+      }
+      /**
+       * <code>repeated .texaspoker.CowBoyGameRoomInfo vCowBoyGameRoomInfos = 3;</code>
+       *
+       * <pre>
+       * 对应的房间信息
+       * </pre>
+       */
+      public com.texaspoker.moment.TexasPokerCowBoy.CowBoyGameRoomInfo.Builder getVCowBoyGameRoomInfosBuilder(
+          int index) {
+        return getVCowBoyGameRoomInfosFieldBuilder().getBuilder(index);
+      }
+      /**
+       * <code>repeated .texaspoker.CowBoyGameRoomInfo vCowBoyGameRoomInfos = 3;</code>
+       *
+       * <pre>
+       * 对应的房间信息
+       * </pre>
+       */
+      public com.texaspoker.moment.TexasPokerCowBoy.CowBoyGameRoomInfoOrBuilder getVCowBoyGameRoomInfosOrBuilder(
+          int index) {
+        if (vCowBoyGameRoomInfosBuilder_ == null) {
+          return vCowBoyGameRoomInfos_.get(index);  } else {
+          return vCowBoyGameRoomInfosBuilder_.getMessageOrBuilder(index);
+        }
+      }
+      /**
+       * <code>repeated .texaspoker.CowBoyGameRoomInfo vCowBoyGameRoomInfos = 3;</code>
+       *
+       * <pre>
+       * 对应的房间信息
+       * </pre>
+       */
+      public java.util.List<? extends com.texaspoker.moment.TexasPokerCowBoy.CowBoyGameRoomInfoOrBuilder> 
+           getVCowBoyGameRoomInfosOrBuilderList() {
+        if (vCowBoyGameRoomInfosBuilder_ != null) {
+          return vCowBoyGameRoomInfosBuilder_.getMessageOrBuilderList();
+        } else {
+          return java.util.Collections.unmodifiableList(vCowBoyGameRoomInfos_);
+        }
+      }
+      /**
+       * <code>repeated .texaspoker.CowBoyGameRoomInfo vCowBoyGameRoomInfos = 3;</code>
+       *
+       * <pre>
+       * 对应的房间信息
+       * </pre>
+       */
+      public com.texaspoker.moment.TexasPokerCowBoy.CowBoyGameRoomInfo.Builder addVCowBoyGameRoomInfosBuilder() {
+        return getVCowBoyGameRoomInfosFieldBuilder().addBuilder(
+            com.texaspoker.moment.TexasPokerCowBoy.CowBoyGameRoomInfo.getDefaultInstance());
+      }
+      /**
+       * <code>repeated .texaspoker.CowBoyGameRoomInfo vCowBoyGameRoomInfos = 3;</code>
+       *
+       * <pre>
+       * 对应的房间信息
+       * </pre>
+       */
+      public com.texaspoker.moment.TexasPokerCowBoy.CowBoyGameRoomInfo.Builder addVCowBoyGameRoomInfosBuilder(
+          int index) {
+        return getVCowBoyGameRoomInfosFieldBuilder().addBuilder(
+            index, com.texaspoker.moment.TexasPokerCowBoy.CowBoyGameRoomInfo.getDefaultInstance());
+      }
+      /**
+       * <code>repeated .texaspoker.CowBoyGameRoomInfo vCowBoyGameRoomInfos = 3;</code>
+       *
+       * <pre>
+       * 对应的房间信息
+       * </pre>
+       */
+      public java.util.List<com.texaspoker.moment.TexasPokerCowBoy.CowBoyGameRoomInfo.Builder> 
+           getVCowBoyGameRoomInfosBuilderList() {
+        return getVCowBoyGameRoomInfosFieldBuilder().getBuilderList();
+      }
+      private com.google.protobuf.RepeatedFieldBuilder<
+          com.texaspoker.moment.TexasPokerCowBoy.CowBoyGameRoomInfo, com.texaspoker.moment.TexasPokerCowBoy.CowBoyGameRoomInfo.Builder, com.texaspoker.moment.TexasPokerCowBoy.CowBoyGameRoomInfoOrBuilder> 
+          getVCowBoyGameRoomInfosFieldBuilder() {
+        if (vCowBoyGameRoomInfosBuilder_ == null) {
+          vCowBoyGameRoomInfosBuilder_ = new com.google.protobuf.RepeatedFieldBuilder<
+              com.texaspoker.moment.TexasPokerCowBoy.CowBoyGameRoomInfo, com.texaspoker.moment.TexasPokerCowBoy.CowBoyGameRoomInfo.Builder, com.texaspoker.moment.TexasPokerCowBoy.CowBoyGameRoomInfoOrBuilder>(
+                  vCowBoyGameRoomInfos_,
+                  ((bitField0_ & 0x00000004) == 0x00000004),
+                  getParentForChildren(),
+                  isClean());
+          vCowBoyGameRoomInfos_ = null;
+        }
+        return vCowBoyGameRoomInfosBuilder_;
+      }
+
+      // @@protoc_insertion_point(builder_scope:texaspoker.GetCowBoyGameRoomInfosResponse)
+    }
+
+    static {
+      defaultInstance = new GetCowBoyGameRoomInfosResponse(true);
+      defaultInstance.initFields();
+    }
+
+    // @@protoc_insertion_point(class_scope:texaspoker.GetCowBoyGameRoomInfosResponse)
+  }
+
   /**
    * Protobuf service {@code texaspoker.CowBoyGameService}
    */
@@ -16708,6 +20044,30 @@ public final class TexasPokerCowBoyGameService {
           com.texaspoker.moment.TexasPokerCowBoyGameService.QuitGameRoomRequest request,
           com.google.protobuf.RpcCallback<com.texaspoker.moment.TexasPokerCowBoyGameService.QuitGameRoomResponse> done);
 
+      /**
+       * <code>rpc getCowBoyGameRoomBaseInfos(.texaspoker.GetCowBoyGameRoomBaseInfosRequest) returns (.texaspoker.GetCowBoyGameRoomBaseInfosResponse);</code>
+       *
+       * <pre>
+       * 拉取房间基本信息
+       * </pre>
+       */
+      public abstract void getCowBoyGameRoomBaseInfos(
+          com.google.protobuf.RpcController controller,
+          com.texaspoker.moment.TexasPokerCowBoyGameService.GetCowBoyGameRoomBaseInfosRequest request,
+          com.google.protobuf.RpcCallback<com.texaspoker.moment.TexasPokerCowBoyGameService.GetCowBoyGameRoomBaseInfosResponse> done);
+
+      /**
+       * <code>rpc getCowBoyGameRoomInfos(.texaspoker.GetCowBoyGameRoomInfosRequest) returns (.texaspoker.GetCowBoyGameRoomInfosResponse);</code>
+       *
+       * <pre>
+       * 拉取房间信息
+       * </pre>
+       */
+      public abstract void getCowBoyGameRoomInfos(
+          com.google.protobuf.RpcController controller,
+          com.texaspoker.moment.TexasPokerCowBoyGameService.GetCowBoyGameRoomInfosRequest request,
+          com.google.protobuf.RpcCallback<com.texaspoker.moment.TexasPokerCowBoyGameService.GetCowBoyGameRoomInfosResponse> done);
+
     }
 
     public static com.google.protobuf.Service newReflectiveService(
@@ -16793,6 +20153,22 @@ public final class TexasPokerCowBoyGameService {
           impl.quitGameRoom(controller, request, done);
         }
 
+        @java.lang.Override
+        public  void getCowBoyGameRoomBaseInfos(
+            com.google.protobuf.RpcController controller,
+            com.texaspoker.moment.TexasPokerCowBoyGameService.GetCowBoyGameRoomBaseInfosRequest request,
+            com.google.protobuf.RpcCallback<com.texaspoker.moment.TexasPokerCowBoyGameService.GetCowBoyGameRoomBaseInfosResponse> done) {
+          impl.getCowBoyGameRoomBaseInfos(controller, request, done);
+        }
+
+        @java.lang.Override
+        public  void getCowBoyGameRoomInfos(
+            com.google.protobuf.RpcController controller,
+            com.texaspoker.moment.TexasPokerCowBoyGameService.GetCowBoyGameRoomInfosRequest request,
+            com.google.protobuf.RpcCallback<com.texaspoker.moment.TexasPokerCowBoyGameService.GetCowBoyGameRoomInfosResponse> done) {
+          impl.getCowBoyGameRoomInfos(controller, request, done);
+        }
+
       };
     }
 
@@ -16835,6 +20211,10 @@ public final class TexasPokerCowBoyGameService {
               return impl.initiativeStandUp(controller, (com.texaspoker.moment.TexasPokerCowBoyGameService.InitiativeStandUpReuqest)request);
             case 9:
               return impl.quitGameRoom(controller, (com.texaspoker.moment.TexasPokerCowBoyGameService.QuitGameRoomRequest)request);
+            case 10:
+              return impl.getCowBoyGameRoomBaseInfos(controller, (com.texaspoker.moment.TexasPokerCowBoyGameService.GetCowBoyGameRoomBaseInfosRequest)request);
+            case 11:
+              return impl.getCowBoyGameRoomInfos(controller, (com.texaspoker.moment.TexasPokerCowBoyGameService.GetCowBoyGameRoomInfosRequest)request);
             default:
               throw new java.lang.AssertionError("Can't get here.");
           }
@@ -16869,6 +20249,10 @@ public final class TexasPokerCowBoyGameService {
               return com.texaspoker.moment.TexasPokerCowBoyGameService.InitiativeStandUpReuqest.getDefaultInstance();
             case 9:
               return com.texaspoker.moment.TexasPokerCowBoyGameService.QuitGameRoomRequest.getDefaultInstance();
+            case 10:
+              return com.texaspoker.moment.TexasPokerCowBoyGameService.GetCowBoyGameRoomBaseInfosRequest.getDefaultInstance();
+            case 11:
+              return com.texaspoker.moment.TexasPokerCowBoyGameService.GetCowBoyGameRoomInfosRequest.getDefaultInstance();
             default:
               throw new java.lang.AssertionError("Can't get here.");
           }
@@ -16903,6 +20287,10 @@ public final class TexasPokerCowBoyGameService {
               return com.texaspoker.moment.TexasPokerCowBoyGameService.InitiativeStandUpResponse.getDefaultInstance();
             case 9:
               return com.texaspoker.moment.TexasPokerCowBoyGameService.QuitGameRoomResponse.getDefaultInstance();
+            case 10:
+              return com.texaspoker.moment.TexasPokerCowBoyGameService.GetCowBoyGameRoomBaseInfosResponse.getDefaultInstance();
+            case 11:
+              return com.texaspoker.moment.TexasPokerCowBoyGameService.GetCowBoyGameRoomInfosResponse.getDefaultInstance();
             default:
               throw new java.lang.AssertionError("Can't get here.");
           }
@@ -17031,6 +20419,30 @@ public final class TexasPokerCowBoyGameService {
         com.texaspoker.moment.TexasPokerCowBoyGameService.QuitGameRoomRequest request,
         com.google.protobuf.RpcCallback<com.texaspoker.moment.TexasPokerCowBoyGameService.QuitGameRoomResponse> done);
 
+    /**
+     * <code>rpc getCowBoyGameRoomBaseInfos(.texaspoker.GetCowBoyGameRoomBaseInfosRequest) returns (.texaspoker.GetCowBoyGameRoomBaseInfosResponse);</code>
+     *
+     * <pre>
+     * 拉取房间基本信息
+     * </pre>
+     */
+    public abstract void getCowBoyGameRoomBaseInfos(
+        com.google.protobuf.RpcController controller,
+        com.texaspoker.moment.TexasPokerCowBoyGameService.GetCowBoyGameRoomBaseInfosRequest request,
+        com.google.protobuf.RpcCallback<com.texaspoker.moment.TexasPokerCowBoyGameService.GetCowBoyGameRoomBaseInfosResponse> done);
+
+    /**
+     * <code>rpc getCowBoyGameRoomInfos(.texaspoker.GetCowBoyGameRoomInfosRequest) returns (.texaspoker.GetCowBoyGameRoomInfosResponse);</code>
+     *
+     * <pre>
+     * 拉取房间信息
+     * </pre>
+     */
+    public abstract void getCowBoyGameRoomInfos(
+        com.google.protobuf.RpcController controller,
+        com.texaspoker.moment.TexasPokerCowBoyGameService.GetCowBoyGameRoomInfosRequest request,
+        com.google.protobuf.RpcCallback<com.texaspoker.moment.TexasPokerCowBoyGameService.GetCowBoyGameRoomInfosResponse> done);
+
     public static final
         com.google.protobuf.Descriptors.ServiceDescriptor
         getDescriptor() {
@@ -17103,6 +20515,16 @@ public final class TexasPokerCowBoyGameService {
             com.google.protobuf.RpcUtil.<com.texaspoker.moment.TexasPokerCowBoyGameService.QuitGameRoomResponse>specializeCallback(
               done));
           return;
+        case 10:
+          this.getCowBoyGameRoomBaseInfos(controller, (com.texaspoker.moment.TexasPokerCowBoyGameService.GetCowBoyGameRoomBaseInfosRequest)request,
+            com.google.protobuf.RpcUtil.<com.texaspoker.moment.TexasPokerCowBoyGameService.GetCowBoyGameRoomBaseInfosResponse>specializeCallback(
+              done));
+          return;
+        case 11:
+          this.getCowBoyGameRoomInfos(controller, (com.texaspoker.moment.TexasPokerCowBoyGameService.GetCowBoyGameRoomInfosRequest)request,
+            com.google.protobuf.RpcUtil.<com.texaspoker.moment.TexasPokerCowBoyGameService.GetCowBoyGameRoomInfosResponse>specializeCallback(
+              done));
+          return;
         default:
           throw new java.lang.AssertionError("Can't get here.");
       }
@@ -17137,6 +20559,10 @@ public final class TexasPokerCowBoyGameService {
           return com.texaspoker.moment.TexasPokerCowBoyGameService.InitiativeStandUpReuqest.getDefaultInstance();
         case 9:
           return com.texaspoker.moment.TexasPokerCowBoyGameService.QuitGameRoomRequest.getDefaultInstance();
+        case 10:
+          return com.texaspoker.moment.TexasPokerCowBoyGameService.GetCowBoyGameRoomBaseInfosRequest.getDefaultInstance();
+        case 11:
+          return com.texaspoker.moment.TexasPokerCowBoyGameService.GetCowBoyGameRoomInfosRequest.getDefaultInstance();
         default:
           throw new java.lang.AssertionError("Can't get here.");
       }
@@ -17171,6 +20597,10 @@ public final class TexasPokerCowBoyGameService {
           return com.texaspoker.moment.TexasPokerCowBoyGameService.InitiativeStandUpResponse.getDefaultInstance();
         case 9:
           return com.texaspoker.moment.TexasPokerCowBoyGameService.QuitGameRoomResponse.getDefaultInstance();
+        case 10:
+          return com.texaspoker.moment.TexasPokerCowBoyGameService.GetCowBoyGameRoomBaseInfosResponse.getDefaultInstance();
+        case 11:
+          return com.texaspoker.moment.TexasPokerCowBoyGameService.GetCowBoyGameRoomInfosResponse.getDefaultInstance();
         default:
           throw new java.lang.AssertionError("Can't get here.");
       }
@@ -17341,6 +20771,36 @@ public final class TexasPokerCowBoyGameService {
             com.texaspoker.moment.TexasPokerCowBoyGameService.QuitGameRoomResponse.class,
             com.texaspoker.moment.TexasPokerCowBoyGameService.QuitGameRoomResponse.getDefaultInstance()));
       }
+
+      public  void getCowBoyGameRoomBaseInfos(
+          com.google.protobuf.RpcController controller,
+          com.texaspoker.moment.TexasPokerCowBoyGameService.GetCowBoyGameRoomBaseInfosRequest request,
+          com.google.protobuf.RpcCallback<com.texaspoker.moment.TexasPokerCowBoyGameService.GetCowBoyGameRoomBaseInfosResponse> done) {
+        channel.callMethod(
+          getDescriptor().getMethods().get(10),
+          controller,
+          request,
+          com.texaspoker.moment.TexasPokerCowBoyGameService.GetCowBoyGameRoomBaseInfosResponse.getDefaultInstance(),
+          com.google.protobuf.RpcUtil.generalizeCallback(
+            done,
+            com.texaspoker.moment.TexasPokerCowBoyGameService.GetCowBoyGameRoomBaseInfosResponse.class,
+            com.texaspoker.moment.TexasPokerCowBoyGameService.GetCowBoyGameRoomBaseInfosResponse.getDefaultInstance()));
+      }
+
+      public  void getCowBoyGameRoomInfos(
+          com.google.protobuf.RpcController controller,
+          com.texaspoker.moment.TexasPokerCowBoyGameService.GetCowBoyGameRoomInfosRequest request,
+          com.google.protobuf.RpcCallback<com.texaspoker.moment.TexasPokerCowBoyGameService.GetCowBoyGameRoomInfosResponse> done) {
+        channel.callMethod(
+          getDescriptor().getMethods().get(11),
+          controller,
+          request,
+          com.texaspoker.moment.TexasPokerCowBoyGameService.GetCowBoyGameRoomInfosResponse.getDefaultInstance(),
+          com.google.protobuf.RpcUtil.generalizeCallback(
+            done,
+            com.texaspoker.moment.TexasPokerCowBoyGameService.GetCowBoyGameRoomInfosResponse.class,
+            com.texaspoker.moment.TexasPokerCowBoyGameService.GetCowBoyGameRoomInfosResponse.getDefaultInstance()));
+      }
     }
 
     public static BlockingInterface newBlockingStub(
@@ -17397,6 +20857,16 @@ public final class TexasPokerCowBoyGameService {
       public com.texaspoker.moment.TexasPokerCowBoyGameService.QuitGameRoomResponse quitGameRoom(
           com.google.protobuf.RpcController controller,
           com.texaspoker.moment.TexasPokerCowBoyGameService.QuitGameRoomRequest request)
+          throws com.google.protobuf.ServiceException;
+
+      public com.texaspoker.moment.TexasPokerCowBoyGameService.GetCowBoyGameRoomBaseInfosResponse getCowBoyGameRoomBaseInfos(
+          com.google.protobuf.RpcController controller,
+          com.texaspoker.moment.TexasPokerCowBoyGameService.GetCowBoyGameRoomBaseInfosRequest request)
+          throws com.google.protobuf.ServiceException;
+
+      public com.texaspoker.moment.TexasPokerCowBoyGameService.GetCowBoyGameRoomInfosResponse getCowBoyGameRoomInfos(
+          com.google.protobuf.RpcController controller,
+          com.texaspoker.moment.TexasPokerCowBoyGameService.GetCowBoyGameRoomInfosRequest request)
           throws com.google.protobuf.ServiceException;
     }
 
@@ -17526,6 +20996,30 @@ public final class TexasPokerCowBoyGameService {
           com.texaspoker.moment.TexasPokerCowBoyGameService.QuitGameRoomResponse.getDefaultInstance());
       }
 
+
+      public com.texaspoker.moment.TexasPokerCowBoyGameService.GetCowBoyGameRoomBaseInfosResponse getCowBoyGameRoomBaseInfos(
+          com.google.protobuf.RpcController controller,
+          com.texaspoker.moment.TexasPokerCowBoyGameService.GetCowBoyGameRoomBaseInfosRequest request)
+          throws com.google.protobuf.ServiceException {
+        return (com.texaspoker.moment.TexasPokerCowBoyGameService.GetCowBoyGameRoomBaseInfosResponse) channel.callBlockingMethod(
+          getDescriptor().getMethods().get(10),
+          controller,
+          request,
+          com.texaspoker.moment.TexasPokerCowBoyGameService.GetCowBoyGameRoomBaseInfosResponse.getDefaultInstance());
+      }
+
+
+      public com.texaspoker.moment.TexasPokerCowBoyGameService.GetCowBoyGameRoomInfosResponse getCowBoyGameRoomInfos(
+          com.google.protobuf.RpcController controller,
+          com.texaspoker.moment.TexasPokerCowBoyGameService.GetCowBoyGameRoomInfosRequest request)
+          throws com.google.protobuf.ServiceException {
+        return (com.texaspoker.moment.TexasPokerCowBoyGameService.GetCowBoyGameRoomInfosResponse) channel.callBlockingMethod(
+          getDescriptor().getMethods().get(11),
+          controller,
+          request,
+          com.texaspoker.moment.TexasPokerCowBoyGameService.GetCowBoyGameRoomInfosResponse.getDefaultInstance());
+      }
+
     }
 
     // @@protoc_insertion_point(class_scope:texaspoker.CowBoyGameService)
@@ -17641,6 +21135,26 @@ public final class TexasPokerCowBoyGameService {
   private static
     com.google.protobuf.GeneratedMessage.FieldAccessorTable
       internal_static_texaspoker_QuitGameRoomResponse_fieldAccessorTable;
+  private static final com.google.protobuf.Descriptors.Descriptor
+    internal_static_texaspoker_GetCowBoyGameRoomBaseInfosRequest_descriptor;
+  private static
+    com.google.protobuf.GeneratedMessage.FieldAccessorTable
+      internal_static_texaspoker_GetCowBoyGameRoomBaseInfosRequest_fieldAccessorTable;
+  private static final com.google.protobuf.Descriptors.Descriptor
+    internal_static_texaspoker_GetCowBoyGameRoomBaseInfosResponse_descriptor;
+  private static
+    com.google.protobuf.GeneratedMessage.FieldAccessorTable
+      internal_static_texaspoker_GetCowBoyGameRoomBaseInfosResponse_fieldAccessorTable;
+  private static final com.google.protobuf.Descriptors.Descriptor
+    internal_static_texaspoker_GetCowBoyGameRoomInfosRequest_descriptor;
+  private static
+    com.google.protobuf.GeneratedMessage.FieldAccessorTable
+      internal_static_texaspoker_GetCowBoyGameRoomInfosRequest_fieldAccessorTable;
+  private static final com.google.protobuf.Descriptors.Descriptor
+    internal_static_texaspoker_GetCowBoyGameRoomInfosResponse_descriptor;
+  private static
+    com.google.protobuf.GeneratedMessage.FieldAccessorTable
+      internal_static_texaspoker_GetCowBoyGameRoomInfosResponse_fieldAccessorTable;
 
   public static com.google.protobuf.Descriptors.FileDescriptor
       getDescriptor() {
@@ -17717,31 +21231,49 @@ public final class TexasPokerCowBoyGameService {
       "uitGameRoomRequest\022\014\n\004uuid\030\001 \002(\003\022\023\n\013lGam" +
       "eRoomId\030\002 \002(\003\"h\n\024QuitGameRoomResponse\022-\n" +
       "\010eErrCode\030\001 \002(\0162\033.texaspoker.ERROR_CODE_" +
-      "TYPE\022\014\n\004uuid\030\002 \002(\003\022\023\n\013lGameRoomId\030\003 \002(\0032" +
-      "\376\006\n\021CowBoyGameService\022i\n\024createCowBoyGam" +
-      "eRoom\022\'.texaspoker.CreateCowBoyGameRoomR",
-      "equest\032(.texaspoker.CreateCowBoyGameRoom" +
-      "Response\022f\n\023startCowBoyGameRoom\022&.texasp" +
-      "oker.StartCowBoyGameRoomRequest\032\'.texasp" +
-      "oker.StartCowBoyGameRoomResponse\022f\n\023ente" +
-      "rCowBoyGameRoom\022&.texaspoker.EnterCowBoy" +
-      "GameRoomRequest\032\'.texaspoker.EnterCowBoy" +
-      "GameRoomResponse\022W\n\016joinCowBoyGame\022!.tex" +
-      "aspoker.JoinCowBoyGameRequest\032\".texaspok" +
-      "er.JoinCowBoyGameResponse\022E\n\010buyChips\022\033." +
-      "texaspoker.BuyChipsRequest\032\034.texaspoker.",
-      "BuyChipsResponse\022B\n\003bet\022\034.texaspoker.Pla" +
-      "yerBetRequest\032\035.texaspoker.PlayerBetResp" +
-      "onse\022N\n\013buyBankChip\022\036.texaspoker.BuyBank" +
-      "ChipRequest\032\037.texaspoker.BuyBankChipResp" +
-      "onse\022E\n\010callHost\022\033.texaspoker.CallHostRe" +
-      "quest\032\034.texaspoker.CallHostResponse\022`\n\021i" +
-      "nitiativeStandUp\022$.texaspoker.Initiative" +
-      "StandUpReuqest\032%.texaspoker.InitiativeSt" +
-      "andUpResponse\022Q\n\014quitGameRoom\022\037.texaspok" +
-      "er.QuitGameRoomRequest\032 .texaspoker.Quit",
-      "GameRoomResponseB7\n\025com.texaspoker.momen" +
-      "tB\033TexasPokerCowBoyGameService\210\001\001"
+      "TYPE\022\014\n\004uuid\030\002 \002(\003\022\023\n\013lGameRoomId\030\003 \002(\003\"" +
+      "9\n!GetCowBoyGameRoomBaseInfosRequest\022\024\n\014" +
+      "vGameRoomIds\030\001 \003(\003\"\257\001\n\"GetCowBoyGameRoom",
+      "BaseInfosResponse\022-\n\010eErrCode\030\001 \002(\0162\033.te" +
+      "xaspoker.ERROR_CODE_TYPE\022\024\n\014vGameRoomIds" +
+      "\030\002 \003(\003\022D\n\030vCowBoyGameRoomBaseInfos\030\003 \003(\013" +
+      "2\".texaspoker.CowBoyGameRoomBaseInfo\"5\n\035" +
+      "GetCowBoyGameRoomInfosRequest\022\024\n\014vGameRo" +
+      "omIds\030\001 \003(\003\"\243\001\n\036GetCowBoyGameRoomInfosRe" +
+      "sponse\022-\n\010eErrCode\030\001 \002(\0162\033.texaspoker.ER" +
+      "ROR_CODE_TYPE\022\024\n\014vGameRoomIds\030\002 \003(\003\022<\n\024v" +
+      "CowBoyGameRoomInfos\030\003 \003(\0132\036.texaspoker.C" +
+      "owBoyGameRoomInfo2\354\010\n\021CowBoyGameService\022",
+      "i\n\024createCowBoyGameRoom\022\'.texaspoker.Cre" +
+      "ateCowBoyGameRoomRequest\032(.texaspoker.Cr" +
+      "eateCowBoyGameRoomResponse\022f\n\023startCowBo" +
+      "yGameRoom\022&.texaspoker.StartCowBoyGameRo" +
+      "omRequest\032\'.texaspoker.StartCowBoyGameRo" +
+      "omResponse\022f\n\023enterCowBoyGameRoom\022&.texa" +
+      "spoker.EnterCowBoyGameRoomRequest\032\'.texa" +
+      "spoker.EnterCowBoyGameRoomResponse\022W\n\016jo" +
+      "inCowBoyGame\022!.texaspoker.JoinCowBoyGame" +
+      "Request\032\".texaspoker.JoinCowBoyGameRespo",
+      "nse\022E\n\010buyChips\022\033.texaspoker.BuyChipsReq" +
+      "uest\032\034.texaspoker.BuyChipsResponse\022B\n\003be" +
+      "t\022\034.texaspoker.PlayerBetRequest\032\035.texasp" +
+      "oker.PlayerBetResponse\022N\n\013buyBankChip\022\036." +
+      "texaspoker.BuyBankChipRequest\032\037.texaspok" +
+      "er.BuyBankChipResponse\022E\n\010callHost\022\033.tex" +
+      "aspoker.CallHostRequest\032\034.texaspoker.Cal" +
+      "lHostResponse\022`\n\021initiativeStandUp\022$.tex" +
+      "aspoker.InitiativeStandUpReuqest\032%.texas" +
+      "poker.InitiativeStandUpResponse\022Q\n\014quitG",
+      "ameRoom\022\037.texaspoker.QuitGameRoomRequest" +
+      "\032 .texaspoker.QuitGameRoomResponse\022{\n\032ge" +
+      "tCowBoyGameRoomBaseInfos\022-.texaspoker.Ge" +
+      "tCowBoyGameRoomBaseInfosRequest\032..texasp" +
+      "oker.GetCowBoyGameRoomBaseInfosResponse\022" +
+      "o\n\026getCowBoyGameRoomInfos\022).texaspoker.G" +
+      "etCowBoyGameRoomInfosRequest\032*.texaspoke" +
+      "r.GetCowBoyGameRoomInfosResponseB7\n\025com." +
+      "texaspoker.momentB\033TexasPokerCowBoyGameS" +
+      "ervice\210\001\001"
     };
     com.google.protobuf.Descriptors.FileDescriptor.InternalDescriptorAssigner assigner =
         new com.google.protobuf.Descriptors.FileDescriptor.    InternalDescriptorAssigner() {
@@ -17889,6 +21421,30 @@ public final class TexasPokerCowBoyGameService {
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_texaspoker_QuitGameRoomResponse_descriptor,
         new java.lang.String[] { "EErrCode", "Uuid", "LGameRoomId", });
+    internal_static_texaspoker_GetCowBoyGameRoomBaseInfosRequest_descriptor =
+      getDescriptor().getMessageTypes().get(22);
+    internal_static_texaspoker_GetCowBoyGameRoomBaseInfosRequest_fieldAccessorTable = new
+      com.google.protobuf.GeneratedMessage.FieldAccessorTable(
+        internal_static_texaspoker_GetCowBoyGameRoomBaseInfosRequest_descriptor,
+        new java.lang.String[] { "VGameRoomIds", });
+    internal_static_texaspoker_GetCowBoyGameRoomBaseInfosResponse_descriptor =
+      getDescriptor().getMessageTypes().get(23);
+    internal_static_texaspoker_GetCowBoyGameRoomBaseInfosResponse_fieldAccessorTable = new
+      com.google.protobuf.GeneratedMessage.FieldAccessorTable(
+        internal_static_texaspoker_GetCowBoyGameRoomBaseInfosResponse_descriptor,
+        new java.lang.String[] { "EErrCode", "VGameRoomIds", "VCowBoyGameRoomBaseInfos", });
+    internal_static_texaspoker_GetCowBoyGameRoomInfosRequest_descriptor =
+      getDescriptor().getMessageTypes().get(24);
+    internal_static_texaspoker_GetCowBoyGameRoomInfosRequest_fieldAccessorTable = new
+      com.google.protobuf.GeneratedMessage.FieldAccessorTable(
+        internal_static_texaspoker_GetCowBoyGameRoomInfosRequest_descriptor,
+        new java.lang.String[] { "VGameRoomIds", });
+    internal_static_texaspoker_GetCowBoyGameRoomInfosResponse_descriptor =
+      getDescriptor().getMessageTypes().get(25);
+    internal_static_texaspoker_GetCowBoyGameRoomInfosResponse_fieldAccessorTable = new
+      com.google.protobuf.GeneratedMessage.FieldAccessorTable(
+        internal_static_texaspoker_GetCowBoyGameRoomInfosResponse_descriptor,
+        new java.lang.String[] { "EErrCode", "VGameRoomIds", "VCowBoyGameRoomInfos", });
     com.texaspoker.moment.TexasPokerCowBoy.getDescriptor();
     com.texaspoker.moment.TexasPokerCommon.getDescriptor();
   }

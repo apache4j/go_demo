@@ -6608,13 +6608,17 @@ BOOL CREDIT_MSG_TYPEIsValidValue(CREDIT_MSG_TYPE value);
 @private
   BOOL hasUuid_:1;
   BOOL hasLClubId_:1;
+  BOOL hasLActionUuid_:1;
   SInt64 uuid;
   SInt64 lClubId;
+  SInt64 lActionUuid;
 }
 - (BOOL) hasUuid;
 - (BOOL) hasLClubId;
+- (BOOL) hasLActionUuid;
 @property (readonly) SInt64 uuid;
 @property (readonly) SInt64 lClubId;
+@property (readonly) SInt64 lActionUuid;
 
 + (CSGetUserLeagueCreditInfo*) defaultInstance;
 - (CSGetUserLeagueCreditInfo*) defaultInstance;
@@ -6660,6 +6664,11 @@ BOOL CREDIT_MSG_TYPEIsValidValue(CREDIT_MSG_TYPE value);
 - (SInt64) lClubId;
 - (CSGetUserLeagueCreditInfoBuilder*) setLClubId:(SInt64) value;
 - (CSGetUserLeagueCreditInfoBuilder*) clearLClubId;
+
+- (BOOL) hasLActionUuid;
+- (SInt64) lActionUuid;
+- (CSGetUserLeagueCreditInfoBuilder*) setLActionUuid:(SInt64) value;
+- (CSGetUserLeagueCreditInfoBuilder*) clearLActionUuid;
 @end
 
 @interface SCGetUserLeagueCreditInfoRsp : PBGeneratedMessage {
