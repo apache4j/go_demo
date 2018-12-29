@@ -151,6 +151,29 @@ message QuitGameRoomResponse{
     required int64 lGameRoomId = 3;                                 // 主动站起的房间Id
 }
 
+// 拉取房间基本信息（BaseInfo）
+message GetCowBoyGameRoomBaseInfosRequest{
+    repeated int64 vGameRoomIds = 1;                                // 要查询的房间ID 集合
+}
+
+message GetCowBoyGameRoomBaseInfosResponse{
+    required ERROR_CODE_TYPE eErrCode = 1;                          // 错误码
+    repeated int64 vGameRoomIds = 2;                                // 查询的房间ID
+    repeated CowBoyGameRoomBaseInfo vCowBoyGameRoomBaseInfos = 3;   // 对应的房间基本信息
+} 
+
+// 拉取房间信息
+message GetCowBoyGameRoomInfosRequest{
+    repeated int64 vGameRoomIds = 1;                                // 要查询的房间ID 集合
+
+}
+
+message GetCowBoyGameRoomInfosResponse{
+    required ERROR_CODE_TYPE eErrCode = 1;                          // 错误码
+    repeated int64 vGameRoomIds = 2;                                // 查询的房间ID
+    repeated CowBoyGameRoomInfo vCowBoyGameRoomInfos = 3;           // 对应的房间信息
+}
+
 service CowBoyGameService {
     // 创建房间
     rpc createCowBoyGameRoom(CreateCowBoyGameRoomRequest) returns (CreateCowBoyGameRoomResponse);
@@ -172,6 +195,11 @@ service CowBoyGameService {
     rpc initiativeStandUp(InitiativeStandUpReuqest) returns (InitiativeStandUpResponse);
     // 退出房间
     rpc quitGameRoom(QuitGameRoomRequest) returns (QuitGameRoomResponse);
+    // 拉取房间基本信息
+    rpc getCowBoyGameRoomBaseInfos(GetCowBoyGameRoomBaseInfosRequest) returns (GetCowBoyGameRoomBaseInfosResponse);
+    // 拉取房间信息
+    rpc getCowBoyGameRoomInfos(GetCowBoyGameRoomInfosRequest) returns (GetCowBoyGameRoomInfosResponse);
+
 };
 
 option java_generic_services = true;
