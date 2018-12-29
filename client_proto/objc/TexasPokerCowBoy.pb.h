@@ -1943,12 +1943,14 @@ BOOL WIN_STATEIsValidValue(WIN_STATE value);
   BOOL hasLDuration_:1;
   BOOL hasLLeagueId_:1;
   BOOL hasLLimitRed_:1;
+  BOOL hasLClubId_:1;
   BOOL hasIMaxPlayerNumber_:1;
   BOOL hasSRoomName_:1;
   SInt64 uuid;
   SInt64 lDuration;
   SInt64 lLeagueId;
   SInt64 lLimitRed;
+  SInt64 lClubId;
   SInt32 iMaxPlayerNumber;
   NSString* sRoomName;
 }
@@ -1958,12 +1960,14 @@ BOOL WIN_STATEIsValidValue(WIN_STATE value);
 - (BOOL) hasLLeagueId;
 - (BOOL) hasLLimitRed;
 - (BOOL) hasIMaxPlayerNumber;
+- (BOOL) hasLClubId;
 @property (readonly) SInt64 uuid;
 @property (readonly, strong) NSString* sRoomName;
 @property (readonly) SInt64 lDuration;
 @property (readonly) SInt64 lLeagueId;
 @property (readonly) SInt64 lLimitRed;
 @property (readonly) SInt32 iMaxPlayerNumber;
+@property (readonly) SInt64 lClubId;
 
 + (CSCreateCowBoyGameRoom*) defaultInstance;
 - (CSCreateCowBoyGameRoom*) defaultInstance;
@@ -2029,6 +2033,11 @@ BOOL WIN_STATEIsValidValue(WIN_STATE value);
 - (SInt32) iMaxPlayerNumber;
 - (CSCreateCowBoyGameRoomBuilder*) setIMaxPlayerNumber:(SInt32) value;
 - (CSCreateCowBoyGameRoomBuilder*) clearIMaxPlayerNumber;
+
+- (BOOL) hasLClubId;
+- (SInt64) lClubId;
+- (CSCreateCowBoyGameRoomBuilder*) setLClubId:(SInt64) value;
+- (CSCreateCowBoyGameRoomBuilder*) clearLClubId;
 @end
 
 @interface SCCreateCowBoyGameRoomRsp : PBGeneratedMessage {

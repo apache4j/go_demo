@@ -4968,6 +4968,7 @@ static CowBoyBetInfo* defaultCowBoyBetInfoInstance = nil;
 @property SInt64 lLeagueId;
 @property SInt64 lLimitRed;
 @property SInt32 iMaxPlayerNumber;
+@property SInt64 lClubId;
 @end
 
 @implementation CSCreateCowBoyGameRoom
@@ -5014,6 +5015,13 @@ static CowBoyBetInfo* defaultCowBoyBetInfoInstance = nil;
   hasIMaxPlayerNumber_ = !!value_;
 }
 @synthesize iMaxPlayerNumber;
+- (BOOL) hasLClubId {
+  return !!hasLClubId_;
+}
+- (void) setHasLClubId:(BOOL) value_ {
+  hasLClubId_ = !!value_;
+}
+@synthesize lClubId;
 - (id) init {
   if ((self = [super init])) {
     self.uuid = 0L;
@@ -5022,6 +5030,7 @@ static CowBoyBetInfo* defaultCowBoyBetInfoInstance = nil;
     self.lLeagueId = 0L;
     self.lLimitRed = 0L;
     self.iMaxPlayerNumber = 0;
+    self.lClubId = 0L;
   }
   return self;
 }
@@ -5065,6 +5074,9 @@ static CSCreateCowBoyGameRoom* defaultCSCreateCowBoyGameRoomInstance = nil;
   if (self.hasIMaxPlayerNumber) {
     [output writeInt32:6 value:self.iMaxPlayerNumber];
   }
+  if (self.hasLClubId) {
+    [output writeInt64:7 value:self.lClubId];
+  }
   [self.unknownFields writeToCodedOutputStream:output];
 }
 - (SInt32) serializedSize {
@@ -5091,6 +5103,9 @@ static CSCreateCowBoyGameRoom* defaultCSCreateCowBoyGameRoomInstance = nil;
   }
   if (self.hasIMaxPlayerNumber) {
     size_ += computeInt32Size(6, self.iMaxPlayerNumber);
+  }
+  if (self.hasLClubId) {
+    size_ += computeInt64Size(7, self.lClubId);
   }
   size_ += self.unknownFields.serializedSize;
   memoizedSerializedSize = size_;
@@ -5145,6 +5160,9 @@ static CSCreateCowBoyGameRoom* defaultCSCreateCowBoyGameRoomInstance = nil;
   if (self.hasIMaxPlayerNumber) {
     [output appendFormat:@"%@%@: %@\n", indent, @"iMaxPlayerNumber", [NSNumber numberWithInteger:self.iMaxPlayerNumber]];
   }
+  if (self.hasLClubId) {
+    [output appendFormat:@"%@%@: %@\n", indent, @"lClubId", [NSNumber numberWithLongLong:self.lClubId]];
+  }
   [self.unknownFields writeDescriptionTo:output withIndent:indent];
 }
 - (BOOL) isEqual:(id)other {
@@ -5168,6 +5186,8 @@ static CSCreateCowBoyGameRoom* defaultCSCreateCowBoyGameRoomInstance = nil;
       (!self.hasLLimitRed || self.lLimitRed == otherMessage.lLimitRed) &&
       self.hasIMaxPlayerNumber == otherMessage.hasIMaxPlayerNumber &&
       (!self.hasIMaxPlayerNumber || self.iMaxPlayerNumber == otherMessage.iMaxPlayerNumber) &&
+      self.hasLClubId == otherMessage.hasLClubId &&
+      (!self.hasLClubId || self.lClubId == otherMessage.lClubId) &&
       (self.unknownFields == otherMessage.unknownFields || (self.unknownFields != nil && [self.unknownFields isEqual:otherMessage.unknownFields]));
 }
 - (NSUInteger) hash {
@@ -5189,6 +5209,9 @@ static CSCreateCowBoyGameRoom* defaultCSCreateCowBoyGameRoomInstance = nil;
   }
   if (self.hasIMaxPlayerNumber) {
     hashCode = hashCode * 31 + [[NSNumber numberWithInteger:self.iMaxPlayerNumber] hash];
+  }
+  if (self.hasLClubId) {
+    hashCode = hashCode * 31 + [[NSNumber numberWithLongLong:self.lClubId] hash];
   }
   hashCode = hashCode * 31 + [self.unknownFields hash];
   return hashCode;
@@ -5251,6 +5274,9 @@ static CSCreateCowBoyGameRoom* defaultCSCreateCowBoyGameRoomInstance = nil;
   if (other.hasIMaxPlayerNumber) {
     [self setIMaxPlayerNumber:other.iMaxPlayerNumber];
   }
+  if (other.hasLClubId) {
+    [self setLClubId:other.lClubId];
+  }
   [self mergeUnknownFields:other.unknownFields];
   return self;
 }
@@ -5294,6 +5320,10 @@ static CSCreateCowBoyGameRoom* defaultCSCreateCowBoyGameRoomInstance = nil;
       }
       case 48: {
         [self setIMaxPlayerNumber:[input readInt32]];
+        break;
+      }
+      case 56: {
+        [self setLClubId:[input readInt64]];
         break;
       }
     }
@@ -5393,6 +5423,22 @@ static CSCreateCowBoyGameRoom* defaultCSCreateCowBoyGameRoomInstance = nil;
 - (CSCreateCowBoyGameRoomBuilder*) clearIMaxPlayerNumber {
   result.hasIMaxPlayerNumber = NO;
   result.iMaxPlayerNumber = 0;
+  return self;
+}
+- (BOOL) hasLClubId {
+  return result.hasLClubId;
+}
+- (SInt64) lClubId {
+  return result.lClubId;
+}
+- (CSCreateCowBoyGameRoomBuilder*) setLClubId:(SInt64) value {
+  result.hasLClubId = YES;
+  result.lClubId = value;
+  return self;
+}
+- (CSCreateCowBoyGameRoomBuilder*) clearLClubId {
+  result.hasLClubId = NO;
+  result.lClubId = 0L;
   return self;
 }
 @end
