@@ -60,7 +60,7 @@ enum WIN_STATE{
     COW_BOY_WIN = 2;                                                    // 牛仔胜利
     COW_WIN = 3;                                                        // 牛胜利  
 }
-
+4
 // 牛仔快速局房间信息
 message CowBoyQuickGameRoomInfo {
     required CowBoyGameRoomBaseInfo stCowBoyGameRoomBaseInfo = 1;       // 牛仔快速局房间基本属性
@@ -82,6 +82,7 @@ message CowBoyGameRoomInfo{
     optional int64 lBetStartTime = 10;                                  // 当手下注开始时间
     repeated BET_POSITION vWinBetPosition = 11;                         // 当手命中区域 
     optional CowBoyBetInfos stCowBoyBetInfos = 12;                      // 当手牌桌上下注信息
+    optional int32 isRoomStateChange = 13;                              // 是否为房间状态变化
 }
 
 // 庄家信息
@@ -223,7 +224,6 @@ message SCStandUpCowBoyGameRoomRsp{
 message SCCowBoyGameRoomStateChange {
     repeated int64 vUuid = 1;                                           // PUSH 涉及的玩家的 uuid
     required CowBoyGameRoomInfo stCowBoyGameRoomInfo = 2;               // 游戏房间的状态 
-    optional int32 isRoomStateChange = 3;                               // 是否为房间状态变化
 }
 
 message CSCowGameRoomStateChangeRsp {
@@ -247,7 +247,7 @@ message CowBoyGameRoomPushMsg{
     required int64 lMsgId = 1;                                          // 消息 ID
     required GAME_ROOM_MESSAGE_TYPE eGameMessageType = 2;               // 房间状态
     optional CowBoyUserGameInfoNet stFromUser = 3;                      // 引发push的用户
-    required string sMsg = 4;                                           // 系统消息内容
+    optional string sMsg = 4;                                           // 系统消息内容
     required int64 lCreateTime = 5;                                     // 创建时间的时间戳
     optional CowBoyGameRoomInfo stCowBoyGameRoomInfo = 6;               // 加勒比牌局信息
     repeated CowBoyUserGameInfoNet vUsers=8;                            // push涉及的用户
