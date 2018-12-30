@@ -252,3 +252,14 @@ message CowBoyGameRoomPushMsg{
     optional CowBoyGameRoomInfo stCowBoyGameRoomInfo = 6;               // 加勒比牌局信息
     repeated CowBoyUserGameInfoNet vUsers=8;                            // push涉及的用户
 }
+
+// 拉取某个房间的全部历史手的胜负情况
+message CSGetAllCowBoyGameRoomHandHistory {
+    required int64 lGameRoomId = 1;                                 // 要查询的房间ID
+}
+
+message SCGetAllCowBoyGameRoomHandHistoryRsp {
+    required ERROR_CODE_TYPE eErrCode = 1;                          // 错误码
+    repeated int64 lGameRoomId = 2;                                 // 要查询的房间ID
+    repeated CowBoyHandResultInfo vCowBoyHandResultInfo = 3;        // 每手胜负
+}
