@@ -85356,7 +85356,7 @@ public final class TexasPokerCMSDubbo {
      * <code>required int32 iErrorCode = 1;</code>
      *
      * <pre>
-     * 0 失败  1 成功
+     * 0 成功  1 失败
      * </pre>
      */
     boolean hasIErrorCode();
@@ -85364,7 +85364,7 @@ public final class TexasPokerCMSDubbo {
      * <code>required int32 iErrorCode = 1;</code>
      *
      * <pre>
-     * 0 失败  1 成功
+     * 0 成功  1 失败
      * </pre>
      */
     int getIErrorCode();
@@ -85472,7 +85472,7 @@ public final class TexasPokerCMSDubbo {
      * <code>required int32 iErrorCode = 1;</code>
      *
      * <pre>
-     * 0 失败  1 成功
+     * 0 成功  1 失败
      * </pre>
      */
     public boolean hasIErrorCode() {
@@ -85482,7 +85482,7 @@ public final class TexasPokerCMSDubbo {
      * <code>required int32 iErrorCode = 1;</code>
      *
      * <pre>
-     * 0 失败  1 成功
+     * 0 成功  1 失败
      * </pre>
      */
     public int getIErrorCode() {
@@ -85731,7 +85731,7 @@ public final class TexasPokerCMSDubbo {
        * <code>required int32 iErrorCode = 1;</code>
        *
        * <pre>
-       * 0 失败  1 成功
+       * 0 成功  1 失败
        * </pre>
        */
       public boolean hasIErrorCode() {
@@ -85741,7 +85741,7 @@ public final class TexasPokerCMSDubbo {
        * <code>required int32 iErrorCode = 1;</code>
        *
        * <pre>
-       * 0 失败  1 成功
+       * 0 成功  1 失败
        * </pre>
        */
       public int getIErrorCode() {
@@ -85751,7 +85751,7 @@ public final class TexasPokerCMSDubbo {
        * <code>required int32 iErrorCode = 1;</code>
        *
        * <pre>
-       * 0 失败  1 成功
+       * 0 成功  1 失败
        * </pre>
        */
       public Builder setIErrorCode(int value) {
@@ -85764,7 +85764,7 @@ public final class TexasPokerCMSDubbo {
        * <code>required int32 iErrorCode = 1;</code>
        *
        * <pre>
-       * 0 失败  1 成功
+       * 0 成功  1 失败
        * </pre>
        */
       public Builder clearIErrorCode() {
@@ -85841,21 +85841,29 @@ public final class TexasPokerCMSDubbo {
     long getLAgentUuid();
 
     /**
-     * <code>required int64 lDownlineUuid = 4;</code>
+     * <code>repeated int64 vCMSDownlineUuid = 4;</code>
      *
      * <pre>
-     *下线uuid
+     *下线uuid   列表
      * </pre>
      */
-    boolean hasLDownlineUuid();
+    java.util.List<java.lang.Long> getVCMSDownlineUuidList();
     /**
-     * <code>required int64 lDownlineUuid = 4;</code>
+     * <code>repeated int64 vCMSDownlineUuid = 4;</code>
      *
      * <pre>
-     *下线uuid
+     *下线uuid   列表
      * </pre>
      */
-    long getLDownlineUuid();
+    int getVCMSDownlineUuidCount();
+    /**
+     * <code>repeated int64 vCMSDownlineUuid = 4;</code>
+     *
+     * <pre>
+     *下线uuid   列表
+     * </pre>
+     */
+    long getVCMSDownlineUuid(int index);
   }
   /**
    * Protobuf type {@code texaspoker.SetCMSUpAgentUserRequest}
@@ -85929,8 +85937,24 @@ public final class TexasPokerCMSDubbo {
               break;
             }
             case 32: {
-              bitField0_ |= 0x00000008;
-              lDownlineUuid_ = input.readInt64();
+              if (!((mutable_bitField0_ & 0x00000008) == 0x00000008)) {
+                vCMSDownlineUuid_ = new java.util.ArrayList<java.lang.Long>();
+                mutable_bitField0_ |= 0x00000008;
+              }
+              vCMSDownlineUuid_.add(input.readInt64());
+              break;
+            }
+            case 34: {
+              int length = input.readRawVarint32();
+              int limit = input.pushLimit(length);
+              if (!((mutable_bitField0_ & 0x00000008) == 0x00000008) && input.getBytesUntilLimit() > 0) {
+                vCMSDownlineUuid_ = new java.util.ArrayList<java.lang.Long>();
+                mutable_bitField0_ |= 0x00000008;
+              }
+              while (input.getBytesUntilLimit() > 0) {
+                vCMSDownlineUuid_.add(input.readInt64());
+              }
+              input.popLimit(limit);
               break;
             }
           }
@@ -85941,6 +85965,9 @@ public final class TexasPokerCMSDubbo {
         throw new com.google.protobuf.InvalidProtocolBufferException(
             e.getMessage()).setUnfinishedMessage(this);
       } finally {
+        if (((mutable_bitField0_ & 0x00000008) == 0x00000008)) {
+          vCMSDownlineUuid_ = java.util.Collections.unmodifiableList(vCMSDownlineUuid_);
+        }
         this.unknownFields = unknownFields.build();
         makeExtensionsImmutable();
       }
@@ -86042,34 +86069,45 @@ public final class TexasPokerCMSDubbo {
       return lAgentUuid_;
     }
 
-    public static final int LDOWNLINEUUID_FIELD_NUMBER = 4;
-    private long lDownlineUuid_;
+    public static final int VCMSDOWNLINEUUID_FIELD_NUMBER = 4;
+    private java.util.List<java.lang.Long> vCMSDownlineUuid_;
     /**
-     * <code>required int64 lDownlineUuid = 4;</code>
+     * <code>repeated int64 vCMSDownlineUuid = 4;</code>
      *
      * <pre>
-     *下线uuid
+     *下线uuid   列表
      * </pre>
      */
-    public boolean hasLDownlineUuid() {
-      return ((bitField0_ & 0x00000008) == 0x00000008);
+    public java.util.List<java.lang.Long>
+        getVCMSDownlineUuidList() {
+      return vCMSDownlineUuid_;
     }
     /**
-     * <code>required int64 lDownlineUuid = 4;</code>
+     * <code>repeated int64 vCMSDownlineUuid = 4;</code>
      *
      * <pre>
-     *下线uuid
+     *下线uuid   列表
      * </pre>
      */
-    public long getLDownlineUuid() {
-      return lDownlineUuid_;
+    public int getVCMSDownlineUuidCount() {
+      return vCMSDownlineUuid_.size();
+    }
+    /**
+     * <code>repeated int64 vCMSDownlineUuid = 4;</code>
+     *
+     * <pre>
+     *下线uuid   列表
+     * </pre>
+     */
+    public long getVCMSDownlineUuid(int index) {
+      return vCMSDownlineUuid_.get(index);
     }
 
     private void initFields() {
       uuid_ = 0L;
       lClubID_ = 0L;
       lAgentUuid_ = 0L;
-      lDownlineUuid_ = 0L;
+      vCMSDownlineUuid_ = java.util.Collections.emptyList();
     }
     private byte memoizedIsInitialized = -1;
     public final boolean isInitialized() {
@@ -86089,10 +86127,6 @@ public final class TexasPokerCMSDubbo {
         memoizedIsInitialized = 0;
         return false;
       }
-      if (!hasLDownlineUuid()) {
-        memoizedIsInitialized = 0;
-        return false;
-      }
       memoizedIsInitialized = 1;
       return true;
     }
@@ -86109,8 +86143,8 @@ public final class TexasPokerCMSDubbo {
       if (((bitField0_ & 0x00000004) == 0x00000004)) {
         output.writeInt64(3, lAgentUuid_);
       }
-      if (((bitField0_ & 0x00000008) == 0x00000008)) {
-        output.writeInt64(4, lDownlineUuid_);
+      for (int i = 0; i < vCMSDownlineUuid_.size(); i++) {
+        output.writeInt64(4, vCMSDownlineUuid_.get(i));
       }
       getUnknownFields().writeTo(output);
     }
@@ -86133,9 +86167,14 @@ public final class TexasPokerCMSDubbo {
         size += com.google.protobuf.CodedOutputStream
           .computeInt64Size(3, lAgentUuid_);
       }
-      if (((bitField0_ & 0x00000008) == 0x00000008)) {
-        size += com.google.protobuf.CodedOutputStream
-          .computeInt64Size(4, lDownlineUuid_);
+      {
+        int dataSize = 0;
+        for (int i = 0; i < vCMSDownlineUuid_.size(); i++) {
+          dataSize += com.google.protobuf.CodedOutputStream
+            .computeInt64SizeNoTag(vCMSDownlineUuid_.get(i));
+        }
+        size += dataSize;
+        size += 1 * getVCMSDownlineUuidList().size();
       }
       size += getUnknownFields().getSerializedSize();
       memoizedSerializedSize = size;
@@ -86264,7 +86303,7 @@ public final class TexasPokerCMSDubbo {
         bitField0_ = (bitField0_ & ~0x00000002);
         lAgentUuid_ = 0L;
         bitField0_ = (bitField0_ & ~0x00000004);
-        lDownlineUuid_ = 0L;
+        vCMSDownlineUuid_ = java.util.Collections.emptyList();
         bitField0_ = (bitField0_ & ~0x00000008);
         return this;
       }
@@ -86306,10 +86345,11 @@ public final class TexasPokerCMSDubbo {
           to_bitField0_ |= 0x00000004;
         }
         result.lAgentUuid_ = lAgentUuid_;
-        if (((from_bitField0_ & 0x00000008) == 0x00000008)) {
-          to_bitField0_ |= 0x00000008;
+        if (((bitField0_ & 0x00000008) == 0x00000008)) {
+          vCMSDownlineUuid_ = java.util.Collections.unmodifiableList(vCMSDownlineUuid_);
+          bitField0_ = (bitField0_ & ~0x00000008);
         }
-        result.lDownlineUuid_ = lDownlineUuid_;
+        result.vCMSDownlineUuid_ = vCMSDownlineUuid_;
         result.bitField0_ = to_bitField0_;
         onBuilt();
         return result;
@@ -86335,8 +86375,15 @@ public final class TexasPokerCMSDubbo {
         if (other.hasLAgentUuid()) {
           setLAgentUuid(other.getLAgentUuid());
         }
-        if (other.hasLDownlineUuid()) {
-          setLDownlineUuid(other.getLDownlineUuid());
+        if (!other.vCMSDownlineUuid_.isEmpty()) {
+          if (vCMSDownlineUuid_.isEmpty()) {
+            vCMSDownlineUuid_ = other.vCMSDownlineUuid_;
+            bitField0_ = (bitField0_ & ~0x00000008);
+          } else {
+            ensureVCMSDownlineUuidIsMutable();
+            vCMSDownlineUuid_.addAll(other.vCMSDownlineUuid_);
+          }
+          onChanged();
         }
         this.mergeUnknownFields(other.getUnknownFields());
         return this;
@@ -86352,10 +86399,6 @@ public final class TexasPokerCMSDubbo {
           return false;
         }
         if (!hasLAgentUuid()) {
-          
-          return false;
-        }
-        if (!hasLDownlineUuid()) {
           
           return false;
         }
@@ -86525,50 +86568,96 @@ public final class TexasPokerCMSDubbo {
         return this;
       }
 
-      private long lDownlineUuid_ ;
-      /**
-       * <code>required int64 lDownlineUuid = 4;</code>
-       *
-       * <pre>
-       *下线uuid
-       * </pre>
-       */
-      public boolean hasLDownlineUuid() {
-        return ((bitField0_ & 0x00000008) == 0x00000008);
+      private java.util.List<java.lang.Long> vCMSDownlineUuid_ = java.util.Collections.emptyList();
+      private void ensureVCMSDownlineUuidIsMutable() {
+        if (!((bitField0_ & 0x00000008) == 0x00000008)) {
+          vCMSDownlineUuid_ = new java.util.ArrayList<java.lang.Long>(vCMSDownlineUuid_);
+          bitField0_ |= 0x00000008;
+         }
       }
       /**
-       * <code>required int64 lDownlineUuid = 4;</code>
+       * <code>repeated int64 vCMSDownlineUuid = 4;</code>
        *
        * <pre>
-       *下线uuid
+       *下线uuid   列表
        * </pre>
        */
-      public long getLDownlineUuid() {
-        return lDownlineUuid_;
+      public java.util.List<java.lang.Long>
+          getVCMSDownlineUuidList() {
+        return java.util.Collections.unmodifiableList(vCMSDownlineUuid_);
       }
       /**
-       * <code>required int64 lDownlineUuid = 4;</code>
+       * <code>repeated int64 vCMSDownlineUuid = 4;</code>
        *
        * <pre>
-       *下线uuid
+       *下线uuid   列表
        * </pre>
        */
-      public Builder setLDownlineUuid(long value) {
-        bitField0_ |= 0x00000008;
-        lDownlineUuid_ = value;
+      public int getVCMSDownlineUuidCount() {
+        return vCMSDownlineUuid_.size();
+      }
+      /**
+       * <code>repeated int64 vCMSDownlineUuid = 4;</code>
+       *
+       * <pre>
+       *下线uuid   列表
+       * </pre>
+       */
+      public long getVCMSDownlineUuid(int index) {
+        return vCMSDownlineUuid_.get(index);
+      }
+      /**
+       * <code>repeated int64 vCMSDownlineUuid = 4;</code>
+       *
+       * <pre>
+       *下线uuid   列表
+       * </pre>
+       */
+      public Builder setVCMSDownlineUuid(
+          int index, long value) {
+        ensureVCMSDownlineUuidIsMutable();
+        vCMSDownlineUuid_.set(index, value);
         onChanged();
         return this;
       }
       /**
-       * <code>required int64 lDownlineUuid = 4;</code>
+       * <code>repeated int64 vCMSDownlineUuid = 4;</code>
        *
        * <pre>
-       *下线uuid
+       *下线uuid   列表
        * </pre>
        */
-      public Builder clearLDownlineUuid() {
+      public Builder addVCMSDownlineUuid(long value) {
+        ensureVCMSDownlineUuidIsMutable();
+        vCMSDownlineUuid_.add(value);
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>repeated int64 vCMSDownlineUuid = 4;</code>
+       *
+       * <pre>
+       *下线uuid   列表
+       * </pre>
+       */
+      public Builder addAllVCMSDownlineUuid(
+          java.lang.Iterable<? extends java.lang.Long> values) {
+        ensureVCMSDownlineUuidIsMutable();
+        com.google.protobuf.AbstractMessageLite.Builder.addAll(
+            values, vCMSDownlineUuid_);
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>repeated int64 vCMSDownlineUuid = 4;</code>
+       *
+       * <pre>
+       *下线uuid   列表
+       * </pre>
+       */
+      public Builder clearVCMSDownlineUuid() {
+        vCMSDownlineUuid_ = java.util.Collections.emptyList();
         bitField0_ = (bitField0_ & ~0x00000008);
-        lDownlineUuid_ = 0L;
         onChanged();
         return this;
       }
@@ -86592,7 +86681,7 @@ public final class TexasPokerCMSDubbo {
      * <code>required int32 iErrorCode = 1;</code>
      *
      * <pre>
-     * 0 失败  1 成功
+     * 0 成功  1 失败
      * </pre>
      */
     boolean hasIErrorCode();
@@ -86600,10 +86689,60 @@ public final class TexasPokerCMSDubbo {
      * <code>required int32 iErrorCode = 1;</code>
      *
      * <pre>
-     * 0 失败  1 成功
+     * 0 成功  1 失败
      * </pre>
      */
     int getIErrorCode();
+
+    /**
+     * <code>repeated int64 vCMSFailUuids = 2;</code>
+     *
+     * <pre>
+     * 失败的uuids
+     * </pre>
+     */
+    java.util.List<java.lang.Long> getVCMSFailUuidsList();
+    /**
+     * <code>repeated int64 vCMSFailUuids = 2;</code>
+     *
+     * <pre>
+     * 失败的uuids
+     * </pre>
+     */
+    int getVCMSFailUuidsCount();
+    /**
+     * <code>repeated int64 vCMSFailUuids = 2;</code>
+     *
+     * <pre>
+     * 失败的uuids
+     * </pre>
+     */
+    long getVCMSFailUuids(int index);
+
+    /**
+     * <code>repeated int64 vCMSHaveAgentUuids = 3;</code>
+     *
+     * <pre>
+     * 已有代理的uuids
+     * </pre>
+     */
+    java.util.List<java.lang.Long> getVCMSHaveAgentUuidsList();
+    /**
+     * <code>repeated int64 vCMSHaveAgentUuids = 3;</code>
+     *
+     * <pre>
+     * 已有代理的uuids
+     * </pre>
+     */
+    int getVCMSHaveAgentUuidsCount();
+    /**
+     * <code>repeated int64 vCMSHaveAgentUuids = 3;</code>
+     *
+     * <pre>
+     * 已有代理的uuids
+     * </pre>
+     */
+    long getVCMSHaveAgentUuids(int index);
   }
   /**
    * Protobuf type {@code texaspoker.SetCMSUpAgentUserResponse}
@@ -86662,6 +86801,48 @@ public final class TexasPokerCMSDubbo {
               iErrorCode_ = input.readInt32();
               break;
             }
+            case 16: {
+              if (!((mutable_bitField0_ & 0x00000002) == 0x00000002)) {
+                vCMSFailUuids_ = new java.util.ArrayList<java.lang.Long>();
+                mutable_bitField0_ |= 0x00000002;
+              }
+              vCMSFailUuids_.add(input.readInt64());
+              break;
+            }
+            case 18: {
+              int length = input.readRawVarint32();
+              int limit = input.pushLimit(length);
+              if (!((mutable_bitField0_ & 0x00000002) == 0x00000002) && input.getBytesUntilLimit() > 0) {
+                vCMSFailUuids_ = new java.util.ArrayList<java.lang.Long>();
+                mutable_bitField0_ |= 0x00000002;
+              }
+              while (input.getBytesUntilLimit() > 0) {
+                vCMSFailUuids_.add(input.readInt64());
+              }
+              input.popLimit(limit);
+              break;
+            }
+            case 24: {
+              if (!((mutable_bitField0_ & 0x00000004) == 0x00000004)) {
+                vCMSHaveAgentUuids_ = new java.util.ArrayList<java.lang.Long>();
+                mutable_bitField0_ |= 0x00000004;
+              }
+              vCMSHaveAgentUuids_.add(input.readInt64());
+              break;
+            }
+            case 26: {
+              int length = input.readRawVarint32();
+              int limit = input.pushLimit(length);
+              if (!((mutable_bitField0_ & 0x00000004) == 0x00000004) && input.getBytesUntilLimit() > 0) {
+                vCMSHaveAgentUuids_ = new java.util.ArrayList<java.lang.Long>();
+                mutable_bitField0_ |= 0x00000004;
+              }
+              while (input.getBytesUntilLimit() > 0) {
+                vCMSHaveAgentUuids_.add(input.readInt64());
+              }
+              input.popLimit(limit);
+              break;
+            }
           }
         }
       } catch (com.google.protobuf.InvalidProtocolBufferException e) {
@@ -86670,6 +86851,12 @@ public final class TexasPokerCMSDubbo {
         throw new com.google.protobuf.InvalidProtocolBufferException(
             e.getMessage()).setUnfinishedMessage(this);
       } finally {
+        if (((mutable_bitField0_ & 0x00000002) == 0x00000002)) {
+          vCMSFailUuids_ = java.util.Collections.unmodifiableList(vCMSFailUuids_);
+        }
+        if (((mutable_bitField0_ & 0x00000004) == 0x00000004)) {
+          vCMSHaveAgentUuids_ = java.util.Collections.unmodifiableList(vCMSHaveAgentUuids_);
+        }
         this.unknownFields = unknownFields.build();
         makeExtensionsImmutable();
       }
@@ -86708,7 +86895,7 @@ public final class TexasPokerCMSDubbo {
      * <code>required int32 iErrorCode = 1;</code>
      *
      * <pre>
-     * 0 失败  1 成功
+     * 0 成功  1 失败
      * </pre>
      */
     public boolean hasIErrorCode() {
@@ -86718,15 +86905,85 @@ public final class TexasPokerCMSDubbo {
      * <code>required int32 iErrorCode = 1;</code>
      *
      * <pre>
-     * 0 失败  1 成功
+     * 0 成功  1 失败
      * </pre>
      */
     public int getIErrorCode() {
       return iErrorCode_;
     }
 
+    public static final int VCMSFAILUUIDS_FIELD_NUMBER = 2;
+    private java.util.List<java.lang.Long> vCMSFailUuids_;
+    /**
+     * <code>repeated int64 vCMSFailUuids = 2;</code>
+     *
+     * <pre>
+     * 失败的uuids
+     * </pre>
+     */
+    public java.util.List<java.lang.Long>
+        getVCMSFailUuidsList() {
+      return vCMSFailUuids_;
+    }
+    /**
+     * <code>repeated int64 vCMSFailUuids = 2;</code>
+     *
+     * <pre>
+     * 失败的uuids
+     * </pre>
+     */
+    public int getVCMSFailUuidsCount() {
+      return vCMSFailUuids_.size();
+    }
+    /**
+     * <code>repeated int64 vCMSFailUuids = 2;</code>
+     *
+     * <pre>
+     * 失败的uuids
+     * </pre>
+     */
+    public long getVCMSFailUuids(int index) {
+      return vCMSFailUuids_.get(index);
+    }
+
+    public static final int VCMSHAVEAGENTUUIDS_FIELD_NUMBER = 3;
+    private java.util.List<java.lang.Long> vCMSHaveAgentUuids_;
+    /**
+     * <code>repeated int64 vCMSHaveAgentUuids = 3;</code>
+     *
+     * <pre>
+     * 已有代理的uuids
+     * </pre>
+     */
+    public java.util.List<java.lang.Long>
+        getVCMSHaveAgentUuidsList() {
+      return vCMSHaveAgentUuids_;
+    }
+    /**
+     * <code>repeated int64 vCMSHaveAgentUuids = 3;</code>
+     *
+     * <pre>
+     * 已有代理的uuids
+     * </pre>
+     */
+    public int getVCMSHaveAgentUuidsCount() {
+      return vCMSHaveAgentUuids_.size();
+    }
+    /**
+     * <code>repeated int64 vCMSHaveAgentUuids = 3;</code>
+     *
+     * <pre>
+     * 已有代理的uuids
+     * </pre>
+     */
+    public long getVCMSHaveAgentUuids(int index) {
+      return vCMSHaveAgentUuids_.get(index);
+    }
+
     private void initFields() {
       iErrorCode_ = 0;
+      vCMSFailUuids_ = java.util.Collections.emptyList();
+      vCMSHaveAgentUuids_ = java.util.Collections.emptyList();
     }
     private byte memoizedIsInitialized = -1;
     public final boolean isInitialized() {
@@ -86748,6 +87005,12 @@ public final class TexasPokerCMSDubbo {
       if (((bitField0_ & 0x00000001) == 0x00000001)) {
         output.writeInt32(1, iErrorCode_);
       }
+      for (int i = 0; i < vCMSFailUuids_.size(); i++) {
+        output.writeInt64(2, vCMSFailUuids_.get(i));
+      }
+      for (int i = 0; i < vCMSHaveAgentUuids_.size(); i++) {
+        output.writeInt64(3, vCMSHaveAgentUuids_.get(i));
+      }
       getUnknownFields().writeTo(output);
     }
 
@@ -86760,6 +87023,24 @@ public final class TexasPokerCMSDubbo {
       if (((bitField0_ & 0x00000001) == 0x00000001)) {
         size += com.google.protobuf.CodedOutputStream
           .computeInt32Size(1, iErrorCode_);
+      }
+      {
+        int dataSize = 0;
+        for (int i = 0; i < vCMSFailUuids_.size(); i++) {
+          dataSize += com.google.protobuf.CodedOutputStream
+            .computeInt64SizeNoTag(vCMSFailUuids_.get(i));
+        }
+        size += dataSize;
+        size += 1 * getVCMSFailUuidsList().size();
+      }
+      {
+        int dataSize = 0;
+        for (int i = 0; i < vCMSHaveAgentUuids_.size(); i++) {
+          dataSize += com.google.protobuf.CodedOutputStream
+            .computeInt64SizeNoTag(vCMSHaveAgentUuids_.get(i));
+        }
+        size += dataSize;
+        size += 1 * getVCMSHaveAgentUuidsList().size();
       }
       size += getUnknownFields().getSerializedSize();
       memoizedSerializedSize = size;
@@ -86880,6 +87161,10 @@ public final class TexasPokerCMSDubbo {
         super.clear();
         iErrorCode_ = 0;
         bitField0_ = (bitField0_ & ~0x00000001);
+        vCMSFailUuids_ = java.util.Collections.emptyList();
+        bitField0_ = (bitField0_ & ~0x00000002);
+        vCMSHaveAgentUuids_ = java.util.Collections.emptyList();
+        bitField0_ = (bitField0_ & ~0x00000004);
         return this;
       }
 
@@ -86912,6 +87197,16 @@ public final class TexasPokerCMSDubbo {
           to_bitField0_ |= 0x00000001;
         }
         result.iErrorCode_ = iErrorCode_;
+        if (((bitField0_ & 0x00000002) == 0x00000002)) {
+          vCMSFailUuids_ = java.util.Collections.unmodifiableList(vCMSFailUuids_);
+          bitField0_ = (bitField0_ & ~0x00000002);
+        }
+        result.vCMSFailUuids_ = vCMSFailUuids_;
+        if (((bitField0_ & 0x00000004) == 0x00000004)) {
+          vCMSHaveAgentUuids_ = java.util.Collections.unmodifiableList(vCMSHaveAgentUuids_);
+          bitField0_ = (bitField0_ & ~0x00000004);
+        }
+        result.vCMSHaveAgentUuids_ = vCMSHaveAgentUuids_;
         result.bitField0_ = to_bitField0_;
         onBuilt();
         return result;
@@ -86930,6 +87225,26 @@ public final class TexasPokerCMSDubbo {
         if (other == com.texaspoker.moment.TexasPokerCMSDubbo.SetCMSUpAgentUserResponse.getDefaultInstance()) return this;
         if (other.hasIErrorCode()) {
           setIErrorCode(other.getIErrorCode());
+        }
+        if (!other.vCMSFailUuids_.isEmpty()) {
+          if (vCMSFailUuids_.isEmpty()) {
+            vCMSFailUuids_ = other.vCMSFailUuids_;
+            bitField0_ = (bitField0_ & ~0x00000002);
+          } else {
+            ensureVCMSFailUuidsIsMutable();
+            vCMSFailUuids_.addAll(other.vCMSFailUuids_);
+          }
+          onChanged();
+        }
+        if (!other.vCMSHaveAgentUuids_.isEmpty()) {
+          if (vCMSHaveAgentUuids_.isEmpty()) {
+            vCMSHaveAgentUuids_ = other.vCMSHaveAgentUuids_;
+            bitField0_ = (bitField0_ & ~0x00000004);
+          } else {
+            ensureVCMSHaveAgentUuidsIsMutable();
+            vCMSHaveAgentUuids_.addAll(other.vCMSHaveAgentUuids_);
+          }
+          onChanged();
         }
         this.mergeUnknownFields(other.getUnknownFields());
         return this;
@@ -86967,7 +87282,7 @@ public final class TexasPokerCMSDubbo {
        * <code>required int32 iErrorCode = 1;</code>
        *
        * <pre>
-       * 0 失败  1 成功
+       * 0 成功  1 失败
        * </pre>
        */
       public boolean hasIErrorCode() {
@@ -86977,7 +87292,7 @@ public final class TexasPokerCMSDubbo {
        * <code>required int32 iErrorCode = 1;</code>
        *
        * <pre>
-       * 0 失败  1 成功
+       * 0 成功  1 失败
        * </pre>
        */
       public int getIErrorCode() {
@@ -86987,7 +87302,7 @@ public final class TexasPokerCMSDubbo {
        * <code>required int32 iErrorCode = 1;</code>
        *
        * <pre>
-       * 0 失败  1 成功
+       * 0 成功  1 失败
        * </pre>
        */
       public Builder setIErrorCode(int value) {
@@ -87000,12 +87315,200 @@ public final class TexasPokerCMSDubbo {
        * <code>required int32 iErrorCode = 1;</code>
        *
        * <pre>
-       * 0 失败  1 成功
+       * 0 成功  1 失败
        * </pre>
        */
       public Builder clearIErrorCode() {
         bitField0_ = (bitField0_ & ~0x00000001);
         iErrorCode_ = 0;
+        onChanged();
+        return this;
+      }
+
+      private java.util.List<java.lang.Long> vCMSFailUuids_ = java.util.Collections.emptyList();
+      private void ensureVCMSFailUuidsIsMutable() {
+        if (!((bitField0_ & 0x00000002) == 0x00000002)) {
+          vCMSFailUuids_ = new java.util.ArrayList<java.lang.Long>(vCMSFailUuids_);
+          bitField0_ |= 0x00000002;
+         }
+      }
+      /**
+       * <code>repeated int64 vCMSFailUuids = 2;</code>
+       *
+       * <pre>
+       * 失败的uuids
+       * </pre>
+       */
+      public java.util.List<java.lang.Long>
+          getVCMSFailUuidsList() {
+        return java.util.Collections.unmodifiableList(vCMSFailUuids_);
+      }
+      /**
+       * <code>repeated int64 vCMSFailUuids = 2;</code>
+       *
+       * <pre>
+       * 失败的uuids
+       * </pre>
+       */
+      public int getVCMSFailUuidsCount() {
+        return vCMSFailUuids_.size();
+      }
+      /**
+       * <code>repeated int64 vCMSFailUuids = 2;</code>
+       *
+       * <pre>
+       * 失败的uuids
+       * </pre>
+       */
+      public long getVCMSFailUuids(int index) {
+        return vCMSFailUuids_.get(index);
+      }
+      /**
+       * <code>repeated int64 vCMSFailUuids = 2;</code>
+       *
+       * <pre>
+       * 失败的uuids
+       * </pre>
+       */
+      public Builder setVCMSFailUuids(
+          int index, long value) {
+        ensureVCMSFailUuidsIsMutable();
+        vCMSFailUuids_.set(index, value);
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>repeated int64 vCMSFailUuids = 2;</code>
+       *
+       * <pre>
+       * 失败的uuids
+       * </pre>
+       */
+      public Builder addVCMSFailUuids(long value) {
+        ensureVCMSFailUuidsIsMutable();
+        vCMSFailUuids_.add(value);
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>repeated int64 vCMSFailUuids = 2;</code>
+       *
+       * <pre>
+       * 失败的uuids
+       * </pre>
+       */
+      public Builder addAllVCMSFailUuids(
+          java.lang.Iterable<? extends java.lang.Long> values) {
+        ensureVCMSFailUuidsIsMutable();
+        com.google.protobuf.AbstractMessageLite.Builder.addAll(
+            values, vCMSFailUuids_);
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>repeated int64 vCMSFailUuids = 2;</code>
+       *
+       * <pre>
+       * 失败的uuids
+       * </pre>
+       */
+      public Builder clearVCMSFailUuids() {
+        vCMSFailUuids_ = java.util.Collections.emptyList();
+        bitField0_ = (bitField0_ & ~0x00000002);
+        onChanged();
+        return this;
+      }
+
+      private java.util.List<java.lang.Long> vCMSHaveAgentUuids_ = java.util.Collections.emptyList();
+      private void ensureVCMSHaveAgentUuidsIsMutable() {
+        if (!((bitField0_ & 0x00000004) == 0x00000004)) {
+          vCMSHaveAgentUuids_ = new java.util.ArrayList<java.lang.Long>(vCMSHaveAgentUuids_);
+          bitField0_ |= 0x00000004;
+         }
+      }
+      /**
+       * <code>repeated int64 vCMSHaveAgentUuids = 3;</code>
+       *
+       * <pre>
+       * 已有代理的uuids
+       * </pre>
+       */
+      public java.util.List<java.lang.Long>
+          getVCMSHaveAgentUuidsList() {
+        return java.util.Collections.unmodifiableList(vCMSHaveAgentUuids_);
+      }
+      /**
+       * <code>repeated int64 vCMSHaveAgentUuids = 3;</code>
+       *
+       * <pre>
+       * 已有代理的uuids
+       * </pre>
+       */
+      public int getVCMSHaveAgentUuidsCount() {
+        return vCMSHaveAgentUuids_.size();
+      }
+      /**
+       * <code>repeated int64 vCMSHaveAgentUuids = 3;</code>
+       *
+       * <pre>
+       * 已有代理的uuids
+       * </pre>
+       */
+      public long getVCMSHaveAgentUuids(int index) {
+        return vCMSHaveAgentUuids_.get(index);
+      }
+      /**
+       * <code>repeated int64 vCMSHaveAgentUuids = 3;</code>
+       *
+       * <pre>
+       * 已有代理的uuids
+       * </pre>
+       */
+      public Builder setVCMSHaveAgentUuids(
+          int index, long value) {
+        ensureVCMSHaveAgentUuidsIsMutable();
+        vCMSHaveAgentUuids_.set(index, value);
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>repeated int64 vCMSHaveAgentUuids = 3;</code>
+       *
+       * <pre>
+       * 已有代理的uuids
+       * </pre>
+       */
+      public Builder addVCMSHaveAgentUuids(long value) {
+        ensureVCMSHaveAgentUuidsIsMutable();
+        vCMSHaveAgentUuids_.add(value);
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>repeated int64 vCMSHaveAgentUuids = 3;</code>
+       *
+       * <pre>
+       * 已有代理的uuids
+       * </pre>
+       */
+      public Builder addAllVCMSHaveAgentUuids(
+          java.lang.Iterable<? extends java.lang.Long> values) {
+        ensureVCMSHaveAgentUuidsIsMutable();
+        com.google.protobuf.AbstractMessageLite.Builder.addAll(
+            values, vCMSHaveAgentUuids_);
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>repeated int64 vCMSHaveAgentUuids = 3;</code>
+       *
+       * <pre>
+       * 已有代理的uuids
+       * </pre>
+       */
+      public Builder clearVCMSHaveAgentUuids() {
+        vCMSHaveAgentUuids_ = java.util.Collections.emptyList();
+        bitField0_ = (bitField0_ & ~0x00000004);
         onChanged();
         return this;
       }
@@ -87710,7 +88213,7 @@ public final class TexasPokerCMSDubbo {
      * <code>required int32 iErrorCode = 1;</code>
      *
      * <pre>
-     * 0 失败  1 成功
+     * 0 成功  1 失败
      * </pre>
      */
     boolean hasIErrorCode();
@@ -87718,7 +88221,7 @@ public final class TexasPokerCMSDubbo {
      * <code>required int32 iErrorCode = 1;</code>
      *
      * <pre>
-     * 0 失败  1 成功
+     * 0 成功  1 失败
      * </pre>
      */
     int getIErrorCode();
@@ -87826,7 +88329,7 @@ public final class TexasPokerCMSDubbo {
      * <code>required int32 iErrorCode = 1;</code>
      *
      * <pre>
-     * 0 失败  1 成功
+     * 0 成功  1 失败
      * </pre>
      */
     public boolean hasIErrorCode() {
@@ -87836,7 +88339,7 @@ public final class TexasPokerCMSDubbo {
      * <code>required int32 iErrorCode = 1;</code>
      *
      * <pre>
-     * 0 失败  1 成功
+     * 0 成功  1 失败
      * </pre>
      */
     public int getIErrorCode() {
@@ -88085,7 +88588,7 @@ public final class TexasPokerCMSDubbo {
        * <code>required int32 iErrorCode = 1;</code>
        *
        * <pre>
-       * 0 失败  1 成功
+       * 0 成功  1 失败
        * </pre>
        */
       public boolean hasIErrorCode() {
@@ -88095,7 +88598,7 @@ public final class TexasPokerCMSDubbo {
        * <code>required int32 iErrorCode = 1;</code>
        *
        * <pre>
-       * 0 失败  1 成功
+       * 0 成功  1 失败
        * </pre>
        */
       public int getIErrorCode() {
@@ -88105,7 +88608,7 @@ public final class TexasPokerCMSDubbo {
        * <code>required int32 iErrorCode = 1;</code>
        *
        * <pre>
-       * 0 失败  1 成功
+       * 0 成功  1 失败
        * </pre>
        */
       public Builder setIErrorCode(int value) {
@@ -88118,7 +88621,7 @@ public final class TexasPokerCMSDubbo {
        * <code>required int32 iErrorCode = 1;</code>
        *
        * <pre>
-       * 0 失败  1 成功
+       * 0 成功  1 失败
        * </pre>
        */
       public Builder clearIErrorCode() {
@@ -92432,142 +92935,143 @@ public final class TexasPokerCMSDubbo {
       "\022\n\niErrorCode\030\001 \002(\005\"K\n\026SetCMSAgentUserRe" +
       "quest\022\014\n\004uuid\030\001 \002(\003\022\017\n\007lClubID\030\002 \002(\003\022\022\n\n",
       "lAgentUuid\030\003 \002(\003\"-\n\027SetCMSAgentUserRespo" +
-      "nse\022\022\n\niErrorCode\030\001 \002(\005\"d\n\030SetCMSUpAgent" +
+      "nse\022\022\n\niErrorCode\030\001 \002(\005\"g\n\030SetCMSUpAgent" +
       "UserRequest\022\014\n\004uuid\030\001 \002(\003\022\017\n\007lClubID\030\002 \002" +
-      "(\003\022\022\n\nlAgentUuid\030\003 \002(\003\022\025\n\rlDownlineUuid\030" +
-      "\004 \002(\003\"/\n\031SetCMSUpAgentUserResponse\022\022\n\niE" +
-      "rrorCode\030\001 \002(\005\"N\n\031DeleteCMSAgentUserRequ" +
-      "est\022\014\n\004uuid\030\001 \002(\003\022\017\n\007lClubID\030\002 \002(\003\022\022\n\nlA" +
-      "gentUuid\030\003 \002(\003\"0\n\032DeleteCMSAgentUserResp" +
-      "onse\022\022\n\niErrorCode\030\001 \002(\005*c\n\031CMS_GAME_ROO" +
-      "M_SENIOR_TYPE\022 \n\034CMS_GAME_ROOM_SENIOR_TY",
-      "PE_NO\020\000\022$\n CMS_GAME_ROOM_SENIOR_TYPE_NOR" +
-      "MAL\020\001*\260\002\n\022CMS_GAME_ROOM_TYPE\022\030\n\024CMS_GAME" +
-      "_ROOM_NORMAL\020\001\022\025\n\021CMS_GAME_ROOM_SNG\020\002\022\"\n" +
-      "\036CMS_GAME_ROOM_NORMAL_INSURANCE\020\003\022\025\n\021CMS" +
-      "_GAME_ROOM_SIX\020\004\022\027\n\023CMS_GAME_ROOM_OMAHA\020" +
-      "\005\022!\n\035CMS_GAME_ROOM_OMAHA_INSURANCE\020\006\022\025\n\021" +
-      "CMS_GAME_ROOM_OFC\020\t\022\034\n\030CMS_GAME_ROOM_SHO" +
-      "RT_DECK\020\n\022&\n\"CMS_GAME_ROOM_SHORT_DECK_IN" +
-      "SURANCE\020\013\022\025\n\021CMS_GAME_ROOM_CRB\020\014*^\n\021CMS_" +
-      "SNG_ROOM_TYPE\022\021\n\rCMS_QUICK_SNG\020\001\022\022\n\016CMS_",
-      "NORMAL_SNG\020\002\022\020\n\014CMS_LONG_SNG\020\003\022\020\n\014CMS_DE" +
-      "EP_SNG\020\004*\202\001\n\021CMS_OFC_ROOM_TYPE\022!\n\035CMS_OF" +
-      "C_PROGRESSIVE_MODE_NONE\020\001\022#\n\037CMS_OFC_PRO" +
-      "GRESSIVE_MODE_SINGLE\020\002\022%\n!CMS_OFC_PROGRE" +
-      "SSIVE_MODE_MULTIPLE\020\0032\276\"\n\nCMSService\022W\n\016" +
-      "removeClubUser\022!.texaspoker.RemoveClubUs" +
-      "erRequest\032\".texaspoker.RemoveClubUserRes" +
-      "ponse\022N\n\013setClubFund\022\036.texaspoker.SetClu" +
-      "bFundRequest\032\037.texaspoker.SetClubFundRes" +
-      "ponse\022`\n\021getClubInvitation\022$.texaspoker.",
-      "GetClubInvitationRequest\032%.texaspoker.Ge" +
-      "tClubInvitationResponse\022]\n\020acceptClubInv" +
-      "ite\022#.texaspoker.AcceptClubInviteRequest" +
-      "\032$.texaspoker.AcceptClubInviteResponse\022W" +
-      "\n\016denyClubInvite\022!.texaspoker.DenyClubIn" +
-      "viteRequest\032\".texaspoker.DenyClubInviteR" +
-      "esponse\022Q\n\014getClubGames\022\037.texaspoker.Get" +
-      "ClubGamesRequest\032 .texaspoker.GetClubGam" +
-      "esResponse\022i\n\024getGameRoomBuyinInfo\022\'.tex" +
-      "aspoker.GetGameRoomBuyinInfoRequest\032(.te",
-      "xaspoker.GetGameRoomBuyinInfoResponse\022r\n" +
-      "\027getAllGameRoomBuyinInfo\022*.texaspoker.Ge" +
-      "tAllGameRoomBuyinInfoRequest\032+.texaspoke" +
-      "r.GetAllGameRoomBuyinInfoResponse\022N\n\013acc" +
-      "eptBuyin\022\036.texaspoker.AcceptBuyinRequest" +
-      "\032\037.texaspoker.AcceptBuyinResponse\022H\n\tden" +
-      "yBuyin\022\034.texaspoker.DenyBuyinRequest\032\035.t" +
-      "exaspoker.DenyBuyinResponse\022Z\n\017getGameRo" +
-      "omInfo\022\".texaspoker.GetGameRoomInfoReque" +
-      "st\032#.texaspoker.GetGameRoomInfoResponse\022",
-      "H\n\tuserLogin\022\034.texaspoker.UserLoginReque" +
-      "st\032\035.texaspoker.UserLoginResponse\022c\n\022get" +
-      "UserCMSClubList\022%.texaspoker.GetUserCMSC" +
-      "lubListRequest\032&.texaspoker.GetUserCMSCl" +
-      "ubListResponse\022f\n\023getUserCMSClubLevel\022&." +
-      "texaspoker.GetUserCMSClubLevelRequest\032\'." +
-      "texaspoker.GetUserCMSClubLevelResponse\022W" +
-      "\n\016createCuteClub\022!.texaspoker.CreateCute" +
-      "ClubRequest\032\".texaspoker.CreateCuteClubR" +
-      "esponse\022K\n\ndeleteClub\022\035.texaspoker.Delet",
-      "eClubRequest\032\036.texaspoker.DeleteClubResp" +
-      "onse\022W\n\016getCMSUserInfo\022!.texaspoker.GetC" +
-      "MSUserInfoRequest\032\".texaspoker.GetCMSUse" +
-      "rInfoResponse\022W\n\016getCMSClubInfo\022!.texasp" +
-      "oker.GetCMSClubInfoRequest\032\".texaspoker." +
-      "GetCMSClubInfoResponse\022c\n\022getCMSClubMana" +
-      "gers\022%.texaspoker.GetCMSClubManagersRequ" +
-      "est\032&.texaspoker.GetCMSClubManagersRespo" +
-      "nse\022f\n\023setCMSClubUserLevel\022&.texaspoker." +
-      "SetCMSClubUserLevelRequest\032\'.texaspoker.",
-      "SetCMSClubUserLevelResponse\022Z\n\017pushClubM" +
-      "essage\022\".texaspoker.PushClubMessageReque" +
-      "st\032#.texaspoker.PushClubMessageResponse\022" +
-      "e\n\023updateCMSClubStatus\022&.texaspoker.Upda" +
-      "teCMSClubStatusRequest\032&.texaspoker.Upda" +
-      "teCMSClubStatusRequest\022f\n\023confirmClubBuy" +
-      "Level\022&.texaspoker.ConfirmClubBuyLevelRe" +
-      "quest\032\'.texaspoker.ConfirmClubBuyLevelRe" +
-      "sponse\022N\n\013addClubFund\022\036.texaspoker.AddCl" +
-      "ubFundRequest\032\037.texaspoker.AddClubFundRe",
-      "sponse\022o\n\026getCMSUserInfoByShowid\022).texas" +
-      "poker.GetCMSUserInfoByShowidRequest\032*.te" +
-      "xaspoker.GetCMSUserInfoByShowidResponse\022" +
-      "W\n\016setClubDiamond\022!.texaspoker.SetClubDi" +
-      "amondRequest\032\".texaspoker.SetClubDiamond" +
-      "Response\022K\n\nremarkUser\022\035.texaspoker.Rema" +
-      "rkUserRequest\032\036.texaspoker.RemarkUserRes" +
-      "ponse\022N\n\013setUserInfo\022\036.texaspoker.SetUse" +
-      "rInfoRequest\032\037.texaspoker.SetUserInfoRes" +
-      "ponse\022Z\n\017getClubGameInfo\022\".texaspoker.Ge",
-      "tClubGameInfoRequest\032#.texaspoker.GetClu" +
-      "bGameInfoResponse\022]\n\020setClubClearTime\022#." +
-      "texaspoker.SetClubClearTimeRequest\032$.tex" +
-      "aspoker.SetClubClearTimeResponse\022T\n\rgetL" +
-      "eagueInfo\022 .texaspoker.GetLeagueInfoRequ" +
-      "est\032!.texaspoker.GetLeagueInfoResponse\022r" +
-      "\n\027setDiamondToClubGemFund\022*.texaspoker.S" +
-      "etDiamondToClubGemFundRequest\032+.texaspok" +
-      "er.SetDiamondToClubGemFundResponse\022T\n\rge" +
-      "tCMSPotInfo\022 .texaspoker.GetCmsPotInfoRe",
-      "quest\032!.texaspoker.GetCmsPotInfoResponse" +
-      "\022]\n\020updateCMSPotInfo\022#.texaspoker.Update" +
-      "CmsPotInfoRequest\032$.texaspoker.UpdateCms" +
-      "PotInfoResponse\022r\n\027setCreditLeagueReDist" +
-      "ri\022*.texaspoker.SetCreditLeagueReDistriR" +
-      "equest\032+.texaspoker.SetCreditLeagueReDis" +
-      "triResponse\022o\n\026setCreditClubDrawRatio\022)." +
-      "texaspoker.SetCreditClubDrawRatioRequest" +
-      "\032*.texaspoker.SetCreditClubDrawRatioResp" +
-      "onse\022`\n\021addCreditClubCoin\022$.texaspoker.A",
-      "ddCreditClubCoinRequest\032%.texaspoker.Add" +
-      "CreditClubCoinResponse\022`\n\021addCreditUserC" +
-      "oin\022$.texaspoker.AddCreditUserCoinReques" +
-      "t\032%.texaspoker.AddCreditUserCoinResponse" +
-      "\022i\n\024setCreditClubPercent\022\'.texaspoker.Se" +
-      "tCreditClubPercentRequest\032(.texaspoker.S" +
-      "etCreditClubPercentResponse\022l\n\025setCredit" +
-      "ClubMaxValue\022(.texaspoker.SetCreditClubM" +
-      "axValueRequest\032).texaspoker.SetCreditClu" +
-      "bMaxValueResponse\022Z\n\017knickCreditClub\022\".t",
-      "exaspoker.KnickCreditClubRequest\032#.texas" +
-      "poker.KnickCreditClubResponse\022o\n\026setCred" +
-      "itClubFrozenTag\022).texaspoker.SetCreditCl" +
-      "ubFrozenTagRequest\032*.texaspoker.SetCredi" +
-      "tClubFrozenTagResponse\022{\n\032getCreditClubC" +
-      "learTimeData\022-.texaspoker.GetCreditClubC" +
-      "learTimeDataRequest\032..texaspoker.GetCred" +
-      "itClubClearTimeDataResponse\022Z\n\017setCMSAge" +
-      "ntUser\022\".texaspoker.SetCMSAgentUserReque" +
-      "st\032#.texaspoker.SetCMSAgentUserResponse\022",
-      "`\n\021setCMSUpAgentUser\022$.texaspoker.SetCMS" +
-      "UpAgentUserRequest\032%.texaspoker.SetCMSUp" +
-      "AgentUserResponse\022c\n\022deleteCMSAgentUser\022" +
-      "%.texaspoker.DeleteCMSAgentUserRequest\032&" +
-      ".texaspoker.DeleteCMSAgentUserResponseB." +
-      "\n\025com.texaspoker.momentB\022TexasPokerCMSDu" +
-      "bbo\210\001\001"
+      "(\003\022\022\n\nlAgentUuid\030\003 \002(\003\022\030\n\020vCMSDownlineUu" +
+      "id\030\004 \003(\003\"b\n\031SetCMSUpAgentUserResponse\022\022\n" +
+      "\niErrorCode\030\001 \002(\005\022\025\n\rvCMSFailUuids\030\002 \003(\003" +
+      "\022\032\n\022vCMSHaveAgentUuids\030\003 \003(\003\"N\n\031DeleteCM" +
+      "SAgentUserRequest\022\014\n\004uuid\030\001 \002(\003\022\017\n\007lClub" +
+      "ID\030\002 \002(\003\022\022\n\nlAgentUuid\030\003 \002(\003\"0\n\032DeleteCM" +
+      "SAgentUserResponse\022\022\n\niErrorCode\030\001 \002(\005*c",
+      "\n\031CMS_GAME_ROOM_SENIOR_TYPE\022 \n\034CMS_GAME_" +
+      "ROOM_SENIOR_TYPE_NO\020\000\022$\n CMS_GAME_ROOM_S" +
+      "ENIOR_TYPE_NORMAL\020\001*\260\002\n\022CMS_GAME_ROOM_TY" +
+      "PE\022\030\n\024CMS_GAME_ROOM_NORMAL\020\001\022\025\n\021CMS_GAME" +
+      "_ROOM_SNG\020\002\022\"\n\036CMS_GAME_ROOM_NORMAL_INSU" +
+      "RANCE\020\003\022\025\n\021CMS_GAME_ROOM_SIX\020\004\022\027\n\023CMS_GA" +
+      "ME_ROOM_OMAHA\020\005\022!\n\035CMS_GAME_ROOM_OMAHA_I" +
+      "NSURANCE\020\006\022\025\n\021CMS_GAME_ROOM_OFC\020\t\022\034\n\030CMS" +
+      "_GAME_ROOM_SHORT_DECK\020\n\022&\n\"CMS_GAME_ROOM" +
+      "_SHORT_DECK_INSURANCE\020\013\022\025\n\021CMS_GAME_ROOM",
+      "_CRB\020\014*^\n\021CMS_SNG_ROOM_TYPE\022\021\n\rCMS_QUICK" +
+      "_SNG\020\001\022\022\n\016CMS_NORMAL_SNG\020\002\022\020\n\014CMS_LONG_S" +
+      "NG\020\003\022\020\n\014CMS_DEEP_SNG\020\004*\202\001\n\021CMS_OFC_ROOM_" +
+      "TYPE\022!\n\035CMS_OFC_PROGRESSIVE_MODE_NONE\020\001\022" +
+      "#\n\037CMS_OFC_PROGRESSIVE_MODE_SINGLE\020\002\022%\n!" +
+      "CMS_OFC_PROGRESSIVE_MODE_MULTIPLE\020\0032\276\"\n\n" +
+      "CMSService\022W\n\016removeClubUser\022!.texaspoke" +
+      "r.RemoveClubUserRequest\032\".texaspoker.Rem" +
+      "oveClubUserResponse\022N\n\013setClubFund\022\036.tex" +
+      "aspoker.SetClubFundRequest\032\037.texaspoker.",
+      "SetClubFundResponse\022`\n\021getClubInvitation" +
+      "\022$.texaspoker.GetClubInvitationRequest\032%" +
+      ".texaspoker.GetClubInvitationResponse\022]\n" +
+      "\020acceptClubInvite\022#.texaspoker.AcceptClu" +
+      "bInviteRequest\032$.texaspoker.AcceptClubIn" +
+      "viteResponse\022W\n\016denyClubInvite\022!.texaspo" +
+      "ker.DenyClubInviteRequest\032\".texaspoker.D" +
+      "enyClubInviteResponse\022Q\n\014getClubGames\022\037." +
+      "texaspoker.GetClubGamesRequest\032 .texaspo" +
+      "ker.GetClubGamesResponse\022i\n\024getGameRoomB",
+      "uyinInfo\022\'.texaspoker.GetGameRoomBuyinIn" +
+      "foRequest\032(.texaspoker.GetGameRoomBuyinI" +
+      "nfoResponse\022r\n\027getAllGameRoomBuyinInfo\022*" +
+      ".texaspoker.GetAllGameRoomBuyinInfoReque" +
+      "st\032+.texaspoker.GetAllGameRoomBuyinInfoR" +
+      "esponse\022N\n\013acceptBuyin\022\036.texaspoker.Acce" +
+      "ptBuyinRequest\032\037.texaspoker.AcceptBuyinR" +
+      "esponse\022H\n\tdenyBuyin\022\034.texaspoker.DenyBu" +
+      "yinRequest\032\035.texaspoker.DenyBuyinRespons" +
+      "e\022Z\n\017getGameRoomInfo\022\".texaspoker.GetGam",
+      "eRoomInfoRequest\032#.texaspoker.GetGameRoo" +
+      "mInfoResponse\022H\n\tuserLogin\022\034.texaspoker." +
+      "UserLoginRequest\032\035.texaspoker.UserLoginR" +
+      "esponse\022c\n\022getUserCMSClubList\022%.texaspok" +
+      "er.GetUserCMSClubListRequest\032&.texaspoke" +
+      "r.GetUserCMSClubListResponse\022f\n\023getUserC" +
+      "MSClubLevel\022&.texaspoker.GetUserCMSClubL" +
+      "evelRequest\032\'.texaspoker.GetUserCMSClubL" +
+      "evelResponse\022W\n\016createCuteClub\022!.texaspo" +
+      "ker.CreateCuteClubRequest\032\".texaspoker.C",
+      "reateCuteClubResponse\022K\n\ndeleteClub\022\035.te" +
+      "xaspoker.DeleteClubRequest\032\036.texaspoker." +
+      "DeleteClubResponse\022W\n\016getCMSUserInfo\022!.t" +
+      "exaspoker.GetCMSUserInfoRequest\032\".texasp" +
+      "oker.GetCMSUserInfoResponse\022W\n\016getCMSClu" +
+      "bInfo\022!.texaspoker.GetCMSClubInfoRequest" +
+      "\032\".texaspoker.GetCMSClubInfoResponse\022c\n\022" +
+      "getCMSClubManagers\022%.texaspoker.GetCMSCl" +
+      "ubManagersRequest\032&.texaspoker.GetCMSClu" +
+      "bManagersResponse\022f\n\023setCMSClubUserLevel",
+      "\022&.texaspoker.SetCMSClubUserLevelRequest" +
+      "\032\'.texaspoker.SetCMSClubUserLevelRespons" +
+      "e\022Z\n\017pushClubMessage\022\".texaspoker.PushCl" +
+      "ubMessageRequest\032#.texaspoker.PushClubMe" +
+      "ssageResponse\022e\n\023updateCMSClubStatus\022&.t" +
+      "exaspoker.UpdateCMSClubStatusRequest\032&.t" +
+      "exaspoker.UpdateCMSClubStatusRequest\022f\n\023" +
+      "confirmClubBuyLevel\022&.texaspoker.Confirm" +
+      "ClubBuyLevelRequest\032\'.texaspoker.Confirm" +
+      "ClubBuyLevelResponse\022N\n\013addClubFund\022\036.te",
+      "xaspoker.AddClubFundRequest\032\037.texaspoker" +
+      ".AddClubFundResponse\022o\n\026getCMSUserInfoBy" +
+      "Showid\022).texaspoker.GetCMSUserInfoByShow" +
+      "idRequest\032*.texaspoker.GetCMSUserInfoByS" +
+      "howidResponse\022W\n\016setClubDiamond\022!.texasp" +
+      "oker.SetClubDiamondRequest\032\".texaspoker." +
+      "SetClubDiamondResponse\022K\n\nremarkUser\022\035.t" +
+      "exaspoker.RemarkUserRequest\032\036.texaspoker" +
+      ".RemarkUserResponse\022N\n\013setUserInfo\022\036.tex" +
+      "aspoker.SetUserInfoRequest\032\037.texaspoker.",
+      "SetUserInfoResponse\022Z\n\017getClubGameInfo\022\"" +
+      ".texaspoker.GetClubGameInfoRequest\032#.tex" +
+      "aspoker.GetClubGameInfoResponse\022]\n\020setCl" +
+      "ubClearTime\022#.texaspoker.SetClubClearTim" +
+      "eRequest\032$.texaspoker.SetClubClearTimeRe" +
+      "sponse\022T\n\rgetLeagueInfo\022 .texaspoker.Get" +
+      "LeagueInfoRequest\032!.texaspoker.GetLeague" +
+      "InfoResponse\022r\n\027setDiamondToClubGemFund\022" +
+      "*.texaspoker.SetDiamondToClubGemFundRequ" +
+      "est\032+.texaspoker.SetDiamondToClubGemFund",
+      "Response\022T\n\rgetCMSPotInfo\022 .texaspoker.G" +
+      "etCmsPotInfoRequest\032!.texaspoker.GetCmsP" +
+      "otInfoResponse\022]\n\020updateCMSPotInfo\022#.tex" +
+      "aspoker.UpdateCmsPotInfoRequest\032$.texasp" +
+      "oker.UpdateCmsPotInfoResponse\022r\n\027setCred" +
+      "itLeagueReDistri\022*.texaspoker.SetCreditL" +
+      "eagueReDistriRequest\032+.texaspoker.SetCre" +
+      "ditLeagueReDistriResponse\022o\n\026setCreditCl" +
+      "ubDrawRatio\022).texaspoker.SetCreditClubDr" +
+      "awRatioRequest\032*.texaspoker.SetCreditClu",
+      "bDrawRatioResponse\022`\n\021addCreditClubCoin\022" +
+      "$.texaspoker.AddCreditClubCoinRequest\032%." +
+      "texaspoker.AddCreditClubCoinResponse\022`\n\021" +
+      "addCreditUserCoin\022$.texaspoker.AddCredit" +
+      "UserCoinRequest\032%.texaspoker.AddCreditUs" +
+      "erCoinResponse\022i\n\024setCreditClubPercent\022\'" +
+      ".texaspoker.SetCreditClubPercentRequest\032" +
+      "(.texaspoker.SetCreditClubPercentRespons" +
+      "e\022l\n\025setCreditClubMaxValue\022(.texaspoker." +
+      "SetCreditClubMaxValueRequest\032).texaspoke",
+      "r.SetCreditClubMaxValueResponse\022Z\n\017knick" +
+      "CreditClub\022\".texaspoker.KnickCreditClubR" +
+      "equest\032#.texaspoker.KnickCreditClubRespo" +
+      "nse\022o\n\026setCreditClubFrozenTag\022).texaspok" +
+      "er.SetCreditClubFrozenTagRequest\032*.texas" +
+      "poker.SetCreditClubFrozenTagResponse\022{\n\032" +
+      "getCreditClubClearTimeData\022-.texaspoker." +
+      "GetCreditClubClearTimeDataRequest\032..texa" +
+      "spoker.GetCreditClubClearTimeDataRespons" +
+      "e\022Z\n\017setCMSAgentUser\022\".texaspoker.SetCMS",
+      "AgentUserRequest\032#.texaspoker.SetCMSAgen" +
+      "tUserResponse\022`\n\021setCMSUpAgentUser\022$.tex" +
+      "aspoker.SetCMSUpAgentUserRequest\032%.texas" +
+      "poker.SetCMSUpAgentUserResponse\022c\n\022delet" +
+      "eCMSAgentUser\022%.texaspoker.DeleteCMSAgen" +
+      "tUserRequest\032&.texaspoker.DeleteCMSAgent" +
+      "UserResponseB.\n\025com.texaspoker.momentB\022T" +
+      "exasPokerCMSDubbo\210\001\001"
     };
     com.google.protobuf.Descriptors.FileDescriptor.InternalDescriptorAssigner assigner =
         new com.google.protobuf.Descriptors.FileDescriptor.    InternalDescriptorAssigner() {
@@ -93175,13 +93679,13 @@ public final class TexasPokerCMSDubbo {
     internal_static_texaspoker_SetCMSUpAgentUserRequest_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_texaspoker_SetCMSUpAgentUserRequest_descriptor,
-        new java.lang.String[] { "Uuid", "LClubID", "LAgentUuid", "LDownlineUuid", });
+        new java.lang.String[] { "Uuid", "LClubID", "LAgentUuid", "VCMSDownlineUuid", });
     internal_static_texaspoker_SetCMSUpAgentUserResponse_descriptor =
       getDescriptor().getMessageTypes().get(99);
     internal_static_texaspoker_SetCMSUpAgentUserResponse_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_texaspoker_SetCMSUpAgentUserResponse_descriptor,
-        new java.lang.String[] { "IErrorCode", });
+        new java.lang.String[] { "IErrorCode", "VCMSFailUuids", "VCMSHaveAgentUuids", });
     internal_static_texaspoker_DeleteCMSAgentUserRequest_descriptor =
       getDescriptor().getMessageTypes().get(100);
     internal_static_texaspoker_DeleteCMSAgentUserRequest_fieldAccessorTable = new
