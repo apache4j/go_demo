@@ -60,7 +60,7 @@ enum WIN_STATE{
     COW_BOY_WIN = 2;                                                    // 牛仔胜利
     COW_WIN = 3;                                                        // 牛胜利  
 }
-4
+
 // 牛仔快速局房间信息
 message CowBoyQuickGameRoomInfo {
     required CowBoyGameRoomBaseInfo stCowBoyGameRoomBaseInfo = 1;       // 牛仔快速局房间基本属性
