@@ -917,7 +917,7 @@ message SetCMSAgentUserRequest
 
 message SetCMSAgentUserResponse
 {
-    required int32 iErrorCode = 1;                                      // 0 失败  1 成功
+    required int32 iErrorCode = 1;                                      // 0 成功  1 失败
 };
 
 //设置玩家的上级代理
@@ -926,12 +926,14 @@ message SetCMSUpAgentUserRequest
     required int64 uuid = 1;                                            //用户uuid
     required int64 lClubID = 2;                                         //clubid
     required int64 lAgentUuid = 3;                                      //代理uuid   传0 表示 清楚次玩家的代理关系
-    required int64 lDownlineUuid = 4;                                   //下线uuid
+    repeated int64 vCMSDownlineUuid = 4;                                //下线uuid   列表
 };
 
 message SetCMSUpAgentUserResponse
 {
-    required int32 iErrorCode = 1;                                      // 0 失败  1 成功
+    required int32 iErrorCode = 1;                                      // 0 成功  1 失败
+    repeated int64 vCMSFailUuids = 2;                                   // 失败的uuids
+    repeated int64 vCMSHaveAgentUuids = 3;                              // 已有代理的uuids
 };
 
 //删除代理玩家为普通玩家
@@ -944,7 +946,7 @@ message DeleteCMSAgentUserRequest
 
 message DeleteCMSAgentUserResponse
 {
-    required int32 iErrorCode = 1;                                      // 0 失败  1 成功
+    required int32 iErrorCode = 1;                                       // 0 成功  1 失败
 };
 
 
