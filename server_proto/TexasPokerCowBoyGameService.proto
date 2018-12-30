@@ -181,7 +181,8 @@ message GetAllCowBoyGameRoomHandHistoryRequest{
 
 message GetAllCowBoyGameRoomHandHistoryResponse{
     required ERROR_CODE_TYPE eErrCode = 1;                          // 错误码
-    repeated CowBoyHandResultInfo vCowBoyHandResultInfo = 2;        // 每手胜负
+    repeated int64 lGameRoomId = 2;                                 // 要查询的房间ID
+    repeated CowBoyHandResultInfo vCowBoyHandResultInfo = 3;        // 每手胜负
 }
 
 service CowBoyGameService {
