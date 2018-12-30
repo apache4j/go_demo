@@ -424,6 +424,7 @@ static CowBoyQuickGameRoomInfo* defaultCowBoyQuickGameRoomInfoInstance = nil;
 @property SInt64 lBetStartTime;
 @property (strong) PBAppendableArray * vWinBetPositionArray;
 @property (strong) CowBoyBetInfos* stCowBoyBetInfos;
+@property SInt32 isRoomStateChange;
 @end
 
 @implementation CowBoyGameRoomInfo
@@ -482,6 +483,13 @@ static CowBoyQuickGameRoomInfo* defaultCowBoyQuickGameRoomInfoInstance = nil;
   hasStCowBoyBetInfos_ = !!value_;
 }
 @synthesize stCowBoyBetInfos;
+- (BOOL) hasIsRoomStateChange {
+  return !!hasIsRoomStateChange_;
+}
+- (void) setHasIsRoomStateChange:(BOOL) value_ {
+  hasIsRoomStateChange_ = !!value_;
+}
+@synthesize isRoomStateChange;
 - (id) init {
   if ((self = [super init])) {
     self.stCowBoyGameRoomBaseInfo = [CowBoyGameRoomBaseInfo defaultInstance];
@@ -490,6 +498,7 @@ static CowBoyQuickGameRoomInfo* defaultCowBoyQuickGameRoomInfoInstance = nil;
     self.stCowBoyBankInfo = [CowBoyBankInfo defaultInstance];
     self.lBetStartTime = 0L;
     self.stCowBoyBetInfos = [CowBoyBetInfos defaultInstance];
+    self.isRoomStateChange = 0;
   }
   return self;
 }
@@ -622,6 +631,9 @@ static CowBoyGameRoomInfo* defaultCowBoyGameRoomInfoInstance = nil;
   if (self.hasStCowBoyBetInfos) {
     [output writeMessage:12 value:self.stCowBoyBetInfos];
   }
+  if (self.hasIsRoomStateChange) {
+    [output writeInt32:13 value:self.isRoomStateChange];
+  }
   [self.unknownFields writeToCodedOutputStream:output];
 }
 - (SInt32) serializedSize {
@@ -701,6 +713,9 @@ static CowBoyGameRoomInfo* defaultCowBoyGameRoomInfoInstance = nil;
   }
   if (self.hasStCowBoyBetInfos) {
     size_ += computeMessageSize(12, self.stCowBoyBetInfos);
+  }
+  if (self.hasIsRoomStateChange) {
+    size_ += computeInt32Size(13, self.isRoomStateChange);
   }
   size_ += self.unknownFields.serializedSize;
   memoizedSerializedSize = size_;
@@ -785,6 +800,9 @@ static CowBoyGameRoomInfo* defaultCowBoyGameRoomInfoInstance = nil;
                          withIndent:[NSString stringWithFormat:@"%@  ", indent]];
     [output appendFormat:@"%@}\n", indent];
   }
+  if (self.hasIsRoomStateChange) {
+    [output appendFormat:@"%@%@: %@\n", indent, @"isRoomStateChange", [NSNumber numberWithInteger:self.isRoomStateChange]];
+  }
   [self.unknownFields writeDescriptionTo:output withIndent:indent];
 }
 - (BOOL) isEqual:(id)other {
@@ -814,6 +832,8 @@ static CowBoyGameRoomInfo* defaultCowBoyGameRoomInfoInstance = nil;
       [self.vWinBetPositionArray isEqualToArray:otherMessage.vWinBetPositionArray] &&
       self.hasStCowBoyBetInfos == otherMessage.hasStCowBoyBetInfos &&
       (!self.hasStCowBoyBetInfos || [self.stCowBoyBetInfos isEqual:otherMessage.stCowBoyBetInfos]) &&
+      self.hasIsRoomStateChange == otherMessage.hasIsRoomStateChange &&
+      (!self.hasIsRoomStateChange || self.isRoomStateChange == otherMessage.isRoomStateChange) &&
       (self.unknownFields == otherMessage.unknownFields || (self.unknownFields != nil && [self.unknownFields isEqual:otherMessage.unknownFields]));
 }
 - (NSUInteger) hash {
@@ -853,6 +873,9 @@ static CowBoyGameRoomInfo* defaultCowBoyGameRoomInfoInstance = nil;
   }];
   if (self.hasStCowBoyBetInfos) {
     hashCode = hashCode * 31 + [self.stCowBoyBetInfos hash];
+  }
+  if (self.hasIsRoomStateChange) {
+    hashCode = hashCode * 31 + [[NSNumber numberWithInteger:self.isRoomStateChange] hash];
   }
   hashCode = hashCode * 31 + [self.unknownFields hash];
   return hashCode;
@@ -957,6 +980,9 @@ static CowBoyGameRoomInfo* defaultCowBoyGameRoomInfoInstance = nil;
   if (other.hasStCowBoyBetInfos) {
     [self mergeStCowBoyBetInfos:other.stCowBoyBetInfos];
   }
+  if (other.hasIsRoomStateChange) {
+    [self setIsRoomStateChange:other.isRoomStateChange];
+  }
   [self mergeUnknownFields:other.unknownFields];
   return self;
 }
@@ -1051,6 +1077,10 @@ static CowBoyGameRoomInfo* defaultCowBoyGameRoomInfoInstance = nil;
         }
         [input readMessage:subBuilder extensionRegistry:extensionRegistry];
         [self setStCowBoyBetInfos:[subBuilder buildPartial]];
+        break;
+      }
+      case 104: {
+        [self setIsRoomStateChange:[input readInt32]];
         break;
       }
     }
@@ -1338,6 +1368,22 @@ static CowBoyGameRoomInfo* defaultCowBoyGameRoomInfoInstance = nil;
 - (CowBoyGameRoomInfoBuilder*) clearStCowBoyBetInfos {
   result.hasStCowBoyBetInfos = NO;
   result.stCowBoyBetInfos = [CowBoyBetInfos defaultInstance];
+  return self;
+}
+- (BOOL) hasIsRoomStateChange {
+  return result.hasIsRoomStateChange;
+}
+- (SInt32) isRoomStateChange {
+  return result.isRoomStateChange;
+}
+- (CowBoyGameRoomInfoBuilder*) setIsRoomStateChange:(SInt32) value {
+  result.hasIsRoomStateChange = YES;
+  result.isRoomStateChange = value;
+  return self;
+}
+- (CowBoyGameRoomInfoBuilder*) clearIsRoomStateChange {
+  result.hasIsRoomStateChange = NO;
+  result.isRoomStateChange = 0;
   return self;
 }
 @end
@@ -7694,7 +7740,6 @@ static SCStandUpCowBoyGameRoomRsp* defaultSCStandUpCowBoyGameRoomRspInstance = n
 @interface SCCowBoyGameRoomStateChange ()
 @property (strong) PBAppendableArray * vUuidArray;
 @property (strong) CowBoyGameRoomInfo* stCowBoyGameRoomInfo;
-@property SInt32 isRoomStateChange;
 @end
 
 @implementation SCCowBoyGameRoomStateChange
@@ -7708,17 +7753,9 @@ static SCStandUpCowBoyGameRoomRsp* defaultSCStandUpCowBoyGameRoomRspInstance = n
   hasStCowBoyGameRoomInfo_ = !!value_;
 }
 @synthesize stCowBoyGameRoomInfo;
-- (BOOL) hasIsRoomStateChange {
-  return !!hasIsRoomStateChange_;
-}
-- (void) setHasIsRoomStateChange:(BOOL) value_ {
-  hasIsRoomStateChange_ = !!value_;
-}
-@synthesize isRoomStateChange;
 - (id) init {
   if ((self = [super init])) {
     self.stCowBoyGameRoomInfo = [CowBoyGameRoomInfo defaultInstance];
-    self.isRoomStateChange = 0;
   }
   return self;
 }
@@ -7760,9 +7797,6 @@ static SCCowBoyGameRoomStateChange* defaultSCCowBoyGameRoomStateChangeInstance =
   if (self.hasStCowBoyGameRoomInfo) {
     [output writeMessage:2 value:self.stCowBoyGameRoomInfo];
   }
-  if (self.hasIsRoomStateChange) {
-    [output writeInt32:3 value:self.isRoomStateChange];
-  }
   [self.unknownFields writeToCodedOutputStream:output];
 }
 - (SInt32) serializedSize {
@@ -7784,9 +7818,6 @@ static SCCowBoyGameRoomStateChange* defaultSCCowBoyGameRoomStateChangeInstance =
   }
   if (self.hasStCowBoyGameRoomInfo) {
     size_ += computeMessageSize(2, self.stCowBoyGameRoomInfo);
-  }
-  if (self.hasIsRoomStateChange) {
-    size_ += computeInt32Size(3, self.isRoomStateChange);
   }
   size_ += self.unknownFields.serializedSize;
   memoizedSerializedSize = size_;
@@ -7832,9 +7863,6 @@ static SCCowBoyGameRoomStateChange* defaultSCCowBoyGameRoomStateChangeInstance =
                          withIndent:[NSString stringWithFormat:@"%@  ", indent]];
     [output appendFormat:@"%@}\n", indent];
   }
-  if (self.hasIsRoomStateChange) {
-    [output appendFormat:@"%@%@: %@\n", indent, @"isRoomStateChange", [NSNumber numberWithInteger:self.isRoomStateChange]];
-  }
   [self.unknownFields writeDescriptionTo:output withIndent:indent];
 }
 - (BOOL) isEqual:(id)other {
@@ -7849,8 +7877,6 @@ static SCCowBoyGameRoomStateChange* defaultSCCowBoyGameRoomStateChangeInstance =
       [self.vUuidArray isEqualToArray:otherMessage.vUuidArray] &&
       self.hasStCowBoyGameRoomInfo == otherMessage.hasStCowBoyGameRoomInfo &&
       (!self.hasStCowBoyGameRoomInfo || [self.stCowBoyGameRoomInfo isEqual:otherMessage.stCowBoyGameRoomInfo]) &&
-      self.hasIsRoomStateChange == otherMessage.hasIsRoomStateChange &&
-      (!self.hasIsRoomStateChange || self.isRoomStateChange == otherMessage.isRoomStateChange) &&
       (self.unknownFields == otherMessage.unknownFields || (self.unknownFields != nil && [self.unknownFields isEqual:otherMessage.unknownFields]));
 }
 - (NSUInteger) hash {
@@ -7860,9 +7886,6 @@ static SCCowBoyGameRoomStateChange* defaultSCCowBoyGameRoomStateChangeInstance =
   }];
   if (self.hasStCowBoyGameRoomInfo) {
     hashCode = hashCode * 31 + [self.stCowBoyGameRoomInfo hash];
-  }
-  if (self.hasIsRoomStateChange) {
-    hashCode = hashCode * 31 + [[NSNumber numberWithInteger:self.isRoomStateChange] hash];
   }
   hashCode = hashCode * 31 + [self.unknownFields hash];
   return hashCode;
@@ -7917,9 +7940,6 @@ static SCCowBoyGameRoomStateChange* defaultSCCowBoyGameRoomStateChangeInstance =
   if (other.hasStCowBoyGameRoomInfo) {
     [self mergeStCowBoyGameRoomInfo:other.stCowBoyGameRoomInfo];
   }
-  if (other.hasIsRoomStateChange) {
-    [self setIsRoomStateChange:other.isRoomStateChange];
-  }
   [self mergeUnknownFields:other.unknownFields];
   return self;
 }
@@ -7952,10 +7972,6 @@ static SCCowBoyGameRoomStateChange* defaultSCCowBoyGameRoomStateChangeInstance =
         }
         [input readMessage:subBuilder extensionRegistry:extensionRegistry];
         [self setStCowBoyGameRoomInfo:[subBuilder buildPartial]];
-        break;
-      }
-      case 24: {
-        [self setIsRoomStateChange:[input readInt32]];
         break;
       }
     }
@@ -8014,22 +8030,6 @@ static SCCowBoyGameRoomStateChange* defaultSCCowBoyGameRoomStateChangeInstance =
 - (SCCowBoyGameRoomStateChangeBuilder*) clearStCowBoyGameRoomInfo {
   result.hasStCowBoyGameRoomInfo = NO;
   result.stCowBoyGameRoomInfo = [CowBoyGameRoomInfo defaultInstance];
-  return self;
-}
-- (BOOL) hasIsRoomStateChange {
-  return result.hasIsRoomStateChange;
-}
-- (SInt32) isRoomStateChange {
-  return result.isRoomStateChange;
-}
-- (SCCowBoyGameRoomStateChangeBuilder*) setIsRoomStateChange:(SInt32) value {
-  result.hasIsRoomStateChange = YES;
-  result.isRoomStateChange = value;
-  return self;
-}
-- (SCCowBoyGameRoomStateChangeBuilder*) clearIsRoomStateChange {
-  result.hasIsRoomStateChange = NO;
-  result.isRoomStateChange = 0;
   return self;
 }
 @end
@@ -8817,9 +8817,6 @@ static CowBoyGameRoomPushMsg* defaultCowBoyGameRoomPushMsgInstance = nil;
     return NO;
   }
   if (!self.hasEGameMessageType) {
-    return NO;
-  }
-  if (!self.hasSMsg) {
     return NO;
   }
   if (!self.hasLCreateTime) {

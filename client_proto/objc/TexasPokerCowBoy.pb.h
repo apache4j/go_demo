@@ -1016,12 +1016,14 @@ BOOL WIN_STATEIsValidValue(WIN_STATE value);
 @private
   BOOL hasLBetStartTime_:1;
   BOOL hasIHandId_:1;
+  BOOL hasIsRoomStateChange_:1;
   BOOL hasStCowBoyGameRoomBaseInfo_:1;
   BOOL hasStCowBoyBankInfo_:1;
   BOOL hasStCowBoyBetInfos_:1;
   BOOL hasEGameState_:1;
   SInt64 lBetStartTime;
   SInt32 iHandId;
+  SInt32 isRoomStateChange;
   CowBoyGameRoomBaseInfo* stCowBoyGameRoomBaseInfo;
   CowBoyBankInfo* stCowBoyBankInfo;
   CowBoyBetInfos* stCowBoyBetInfos;
@@ -1039,6 +1041,7 @@ BOOL WIN_STATEIsValidValue(WIN_STATE value);
 - (BOOL) hasStCowBoyBankInfo;
 - (BOOL) hasLBetStartTime;
 - (BOOL) hasStCowBoyBetInfos;
+- (BOOL) hasIsRoomStateChange;
 @property (readonly, strong) CowBoyGameRoomBaseInfo* stCowBoyGameRoomBaseInfo;
 @property (readonly, strong) NSArray * vCowBoyUserGameInfoNet;
 @property (readonly, strong) PBArray * vStandByUuid;
@@ -1051,6 +1054,7 @@ BOOL WIN_STATEIsValidValue(WIN_STATE value);
 @property (readonly) SInt64 lBetStartTime;
 @property (readonly, strong) PBArray * vWinBetPosition;
 @property (readonly, strong) CowBoyBetInfos* stCowBoyBetInfos;
+@property (readonly) SInt32 isRoomStateChange;
 - (CowBoyUserGameInfoNet*)vCowBoyUserGameInfoNetAtIndex:(NSUInteger)index;
 - (SInt64)vStandByUuidAtIndex:(NSUInteger)index;
 - (SInt32)vTableCardsAtIndex:(NSUInteger)index;
@@ -1169,6 +1173,11 @@ BOOL WIN_STATEIsValidValue(WIN_STATE value);
 - (CowBoyGameRoomInfoBuilder*) setStCowBoyBetInfosBuilder:(CowBoyBetInfosBuilder*) builderForValue;
 - (CowBoyGameRoomInfoBuilder*) mergeStCowBoyBetInfos:(CowBoyBetInfos*) value;
 - (CowBoyGameRoomInfoBuilder*) clearStCowBoyBetInfos;
+
+- (BOOL) hasIsRoomStateChange;
+- (SInt32) isRoomStateChange;
+- (CowBoyGameRoomInfoBuilder*) setIsRoomStateChange:(SInt32) value;
+- (CowBoyGameRoomInfoBuilder*) clearIsRoomStateChange;
 @end
 
 @interface CowBoyBankInfo : PBGeneratedMessage {
@@ -2536,17 +2545,13 @@ BOOL WIN_STATEIsValidValue(WIN_STATE value);
 
 @interface SCCowBoyGameRoomStateChange : PBGeneratedMessage {
 @private
-  BOOL hasIsRoomStateChange_:1;
   BOOL hasStCowBoyGameRoomInfo_:1;
-  SInt32 isRoomStateChange;
   CowBoyGameRoomInfo* stCowBoyGameRoomInfo;
   PBAppendableArray * vUuidArray;
 }
 - (BOOL) hasStCowBoyGameRoomInfo;
-- (BOOL) hasIsRoomStateChange;
 @property (readonly, strong) PBArray * vUuid;
 @property (readonly, strong) CowBoyGameRoomInfo* stCowBoyGameRoomInfo;
-@property (readonly) SInt32 isRoomStateChange;
 - (SInt64)vUuidAtIndex:(NSUInteger)index;
 
 + (SCCowBoyGameRoomStateChange*) defaultInstance;
@@ -2597,11 +2602,6 @@ BOOL WIN_STATEIsValidValue(WIN_STATE value);
 - (SCCowBoyGameRoomStateChangeBuilder*) setStCowBoyGameRoomInfoBuilder:(CowBoyGameRoomInfoBuilder*) builderForValue;
 - (SCCowBoyGameRoomStateChangeBuilder*) mergeStCowBoyGameRoomInfo:(CowBoyGameRoomInfo*) value;
 - (SCCowBoyGameRoomStateChangeBuilder*) clearStCowBoyGameRoomInfo;
-
-- (BOOL) hasIsRoomStateChange;
-- (SInt32) isRoomStateChange;
-- (SCCowBoyGameRoomStateChangeBuilder*) setIsRoomStateChange:(SInt32) value;
-- (SCCowBoyGameRoomStateChangeBuilder*) clearIsRoomStateChange;
 @end
 
 @interface CSCowGameRoomStateChangeRsp : PBGeneratedMessage {
