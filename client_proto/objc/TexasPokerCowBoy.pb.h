@@ -2064,20 +2064,24 @@ BOOL WIN_STATEIsValidValue(WIN_STATE value);
   BOOL hasUuid_:1;
   BOOL hasLGameRoomId_:1;
   BOOL hasLClubId_:1;
+  BOOL hasStCowBoyGameRoomInfo_:1;
   BOOL hasEErrCode_:1;
   SInt64 uuid;
   SInt64 lGameRoomId;
   SInt64 lClubId;
+  CowBoyGameRoomInfo* stCowBoyGameRoomInfo;
   ERROR_CODE_TYPE eErrCode;
 }
 - (BOOL) hasEErrCode;
 - (BOOL) hasUuid;
 - (BOOL) hasLGameRoomId;
 - (BOOL) hasLClubId;
+- (BOOL) hasStCowBoyGameRoomInfo;
 @property (readonly) ERROR_CODE_TYPE eErrCode;
 @property (readonly) SInt64 uuid;
 @property (readonly) SInt64 lGameRoomId;
 @property (readonly) SInt64 lClubId;
+@property (readonly, strong) CowBoyGameRoomInfo* stCowBoyGameRoomInfo;
 
 + (SCBuyChipInCowBoyGameRoomRsp*) defaultInstance;
 - (SCBuyChipInCowBoyGameRoomRsp*) defaultInstance;
@@ -2133,6 +2137,13 @@ BOOL WIN_STATEIsValidValue(WIN_STATE value);
 - (SInt64) lClubId;
 - (SCBuyChipInCowBoyGameRoomRspBuilder*) setLClubId:(SInt64) value;
 - (SCBuyChipInCowBoyGameRoomRspBuilder*) clearLClubId;
+
+- (BOOL) hasStCowBoyGameRoomInfo;
+- (CowBoyGameRoomInfo*) stCowBoyGameRoomInfo;
+- (SCBuyChipInCowBoyGameRoomRspBuilder*) setStCowBoyGameRoomInfo:(CowBoyGameRoomInfo*) value;
+- (SCBuyChipInCowBoyGameRoomRspBuilder*) setStCowBoyGameRoomInfoBuilder:(CowBoyGameRoomInfoBuilder*) builderForValue;
+- (SCBuyChipInCowBoyGameRoomRspBuilder*) mergeStCowBoyGameRoomInfo:(CowBoyGameRoomInfo*) value;
+- (SCBuyChipInCowBoyGameRoomRspBuilder*) clearStCowBoyGameRoomInfo;
 @end
 
 @interface CSJoinCowBoyGameRoom : PBGeneratedMessage {
@@ -2480,17 +2491,21 @@ BOOL WIN_STATEIsValidValue(WIN_STATE value);
 @private
   BOOL hasUuid_:1;
   BOOL hasLGameRoomId_:1;
+  BOOL hasStCowBoyGameRoomInfo_:1;
   BOOL hasEErrCode_:1;
   SInt64 uuid;
   SInt64 lGameRoomId;
+  CowBoyGameRoomInfo* stCowBoyGameRoomInfo;
   ERROR_CODE_TYPE eErrCode;
 }
 - (BOOL) hasEErrCode;
 - (BOOL) hasUuid;
 - (BOOL) hasLGameRoomId;
+- (BOOL) hasStCowBoyGameRoomInfo;
 @property (readonly) ERROR_CODE_TYPE eErrCode;
 @property (readonly) SInt64 uuid;
 @property (readonly) SInt64 lGameRoomId;
+@property (readonly, strong) CowBoyGameRoomInfo* stCowBoyGameRoomInfo;
 
 + (SCStandUpCowBoyGameRoomRsp*) defaultInstance;
 - (SCStandUpCowBoyGameRoomRsp*) defaultInstance;
@@ -2541,6 +2556,13 @@ BOOL WIN_STATEIsValidValue(WIN_STATE value);
 - (SInt64) lGameRoomId;
 - (SCStandUpCowBoyGameRoomRspBuilder*) setLGameRoomId:(SInt64) value;
 - (SCStandUpCowBoyGameRoomRspBuilder*) clearLGameRoomId;
+
+- (BOOL) hasStCowBoyGameRoomInfo;
+- (CowBoyGameRoomInfo*) stCowBoyGameRoomInfo;
+- (SCStandUpCowBoyGameRoomRspBuilder*) setStCowBoyGameRoomInfo:(CowBoyGameRoomInfo*) value;
+- (SCStandUpCowBoyGameRoomRspBuilder*) setStCowBoyGameRoomInfoBuilder:(CowBoyGameRoomInfoBuilder*) builderForValue;
+- (SCStandUpCowBoyGameRoomRspBuilder*) mergeStCowBoyGameRoomInfo:(CowBoyGameRoomInfo*) value;
+- (SCStandUpCowBoyGameRoomRspBuilder*) clearStCowBoyGameRoomInfo;
 @end
 
 @interface SCCowBoyGameRoomStateChange : PBGeneratedMessage {

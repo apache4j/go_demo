@@ -178,7 +178,8 @@ message SCBuyChipInCowBoyGameRoomRsp{
     required ERROR_CODE_TYPE eErrCode = 1;                              // 错误码
     optional int64 uuid = 2;                                            // 操作人uuid
     optional int64 lGameRoomId = 3;                                     // 房间ID
-    optional int64 lClubId = 4;                                         // 带入归属俱乐部 
+    optional int64 lClubId = 4;                                         // 带入归属俱乐部
+    optional CowBoyGameRoomInfo stCowBoyGameRoomInfo = 5;               // 最新的房间信息  
 }
 
 // 加入牛仔游戏
@@ -218,6 +219,7 @@ message SCStandUpCowBoyGameRoomRsp{
     required ERROR_CODE_TYPE eErrCode = 1;                              // 错误码
     optional int64 uuid = 2;                                            // 玩家uuid                        
     optional int64 lGameRoomId = 3;                                     // 房间ID
+    optional CowBoyGameRoomInfo stCowBoyGameRoomInfo = 4;               // 最新的房间信息  
 }
 
 // 牛仔游戏的房间状态变化
