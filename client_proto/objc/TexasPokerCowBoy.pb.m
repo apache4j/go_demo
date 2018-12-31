@@ -4261,12 +4261,6 @@ static SCStartCowBoyGameRoomRsp* defaultSCStartCowBoyGameRoomRspInstance = nil;
   if (!self.hasEErrCode) {
     return NO;
   }
-  if (!self.hasUuid) {
-    return NO;
-  }
-  if (!self.hasLGameRoomId) {
-    return NO;
-  }
   return YES;
 }
 - (void) writeToCodedOutputStream:(PBCodedOutputStream*) output {
@@ -4826,12 +4820,6 @@ static SCEnterCowBoyGameRoomRsp* defaultSCEnterCowBoyGameRoomRspInstance = nil;
 }
 - (BOOL) isInitialized {
   if (!self.hasEErrCode) {
-    return NO;
-  }
-  if (!self.hasUuid) {
-    return NO;
-  }
-  if (!self.hasLGameRoomId) {
     return NO;
   }
   if (self.hasStCowBoyGameRoomInfo) {
@@ -5554,12 +5542,6 @@ static SCBuyChipInCowBoyGameRoomRsp* defaultSCBuyChipInCowBoyGameRoomRspInstance
   if (!self.hasEErrCode) {
     return NO;
   }
-  if (!self.hasUuid) {
-    return NO;
-  }
-  if (!self.hasLGameRoomId) {
-    return NO;
-  }
   return YES;
 }
 - (void) writeToCodedOutputStream:(PBCodedOutputStream*) output {
@@ -6158,12 +6140,6 @@ static SCJoinCowBoyGameRoomRsp* defaultSCJoinCowBoyGameRoomRspInstance = nil;
   if (!self.hasEErrCode) {
     return NO;
   }
-  if (!self.hasUuid) {
-    return NO;
-  }
-  if (!self.hasLGameRoomId) {
-    return NO;
-  }
   if (self.hasStCowBoyGameRoomInfo) {
     if (!self.stCowBoyGameRoomInfo.isInitialized) {
       return NO;
@@ -6528,9 +6504,6 @@ static CSBetInCowBoyGameRoom* defaultCSBetInCowBoyGameRoomInstance = nil;
   if (!self.hasUuid) {
     return NO;
   }
-  if (!self.hasLGameRoomId) {
-    return NO;
-  }
   if (self.hasStCowBoyBetInfos) {
     if (!self.stCowBoyBetInfos.isInitialized) {
       return NO;
@@ -6860,12 +6833,6 @@ static SCBetInCowBoyGameRoom* defaultSCBetInCowBoyGameRoomInstance = nil;
 }
 - (BOOL) isInitialized {
   if (!self.hasEErrCode) {
-    return NO;
-  }
-  if (!self.hasUuid) {
-    return NO;
-  }
-  if (!self.hasLGameRoomId) {
     return NO;
   }
   if (self.hasStCowBoyGameRoomInfo) {
@@ -7482,12 +7449,6 @@ static SCStandUpCowBoyGameRoomRsp* defaultSCStandUpCowBoyGameRoomRspInstance = n
 }
 - (BOOL) isInitialized {
   if (!self.hasEErrCode) {
-    return NO;
-  }
-  if (!self.hasUuid) {
-    return NO;
-  }
-  if (!self.hasLGameRoomId) {
     return NO;
   }
   return YES;

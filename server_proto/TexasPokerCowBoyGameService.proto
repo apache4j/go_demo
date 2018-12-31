@@ -18,7 +18,7 @@ message CreateCowBoyQuickGameRoomRequest{
 
 message CreateCowBoyQuickGameRoomResponse{
     required ERROR_CODE_TYPE eErrCode = 1;                          // 错误码
-    required CowBoyQuickGameRoomInfo stCowBoyQuickGameRoomInfo = 2; // 快速局房间信息
+    optional CowBoyQuickGameRoomInfo stCowBoyQuickGameRoomInfo = 2; // 快速局房间信息
 }
 
 // 创建牌局
@@ -40,8 +40,8 @@ message StartCowBoyGameRoomRequest{
 
 message StartCowBoyGameRoomResponse{
     required ERROR_CODE_TYPE eErrCode = 1;                          // 错误码
-    required int64 uuid = 2;                                        // 房主uuid
-    required int64 lGameRoomId = 3;                                 // 房间ID
+    optional int64 uuid = 2;                                        // 房主uuid
+    optional int64 lGameRoomId = 3;                                 // 房间ID
     optional CowBoyGameRoomInfo stCowBoyGameRoomInfo = 4;           // 最新的牛仔房间信息
 }
 
@@ -53,8 +53,8 @@ message EnterCowBoyGameRoomRequest{
 
 message EnterCowBoyGameRoomResponse{
     required ERROR_CODE_TYPE eErrCode = 1;                          // 错误码
-    required int64 uuid = 2;                                        // 进入的玩家的uuid
-    required int64 lGameRoomId = 3;                                 // 进入的房间Id
+    optional int64 uuid = 2;                                        // 进入的玩家的uuid
+    optional int64 lGameRoomId = 3;                                 // 进入的房间Id
     optional CowBoyGameRoomInfo stCowBoyGameRoomInfo = 4;           // 最新的牛仔房间信息
 }
 
@@ -66,8 +66,8 @@ message JoinCowBoyGameRequest{
 
 message JoinCowBoyGameResponse{
     required ERROR_CODE_TYPE eErrCode = 1;                          // 错误码
-    required int64 uuid = 2;                                        // 申请加入的玩家的uuid
-    required int64 lGameRoomId = 3;                                 // 申请加入的房间Id
+    optional int64 uuid = 2;                                        // 申请加入的玩家的uuid
+    optional int64 lGameRoomId = 3;                                 // 申请加入的房间Id
     optional CowBoyGameRoomInfo stCowBoyGameRoomInfo = 4;           // 最新的牛仔房间信息
 }
 
@@ -81,8 +81,8 @@ message BuyChipsRequest{
 
 message BuyChipsResponse{
     required ERROR_CODE_TYPE eErrCode = 1;                          // 错误码
-    required int64 uuid = 2;                                        // 申请加入的玩家的uuid
-    required int64 lGameRoomId = 3;                                 // 申请加入的房间Id
+    optional int64 uuid = 2;                                        // 申请加入的玩家的uuid
+    optional int64 lGameRoomId = 3;                                 // 申请加入的房间Id
     optional CowBoyGameRoomInfo stCowBoyGameRoomInfo = 4;           // 最新的牛仔房间信息
 }
 
@@ -95,8 +95,8 @@ message PlayerBetRequest{
 
 message PlayerBetResponse{
     required ERROR_CODE_TYPE eErrCode = 1;                          // 错误码
-    required int64 uuid = 2;                                        // 申请加入的玩家的uuid
-    required int64 lGameRoomId = 3;                                 // 申请加入的房间Id
+    optional int64 uuid = 2;                                        // 申请加入的玩家的uuid
+    optional int64 lGameRoomId = 3;                                 // 申请加入的房间Id
     optional CowBoyGameRoomInfo stCowBoyGameRoomInfo = 4;           // 最新的牛仔房间信息
 }
 
@@ -109,8 +109,8 @@ message BuyBankChipRequest{
 
 message BuyBankChipResponse{
     required ERROR_CODE_TYPE eErrCode = 1;                          // 错误码
-    required int64 uuid = 2;                                        // 申请加入的玩家的uuid
-    required int64 lGameRoomId = 3;                                 // 申请加入的房间Id
+    optional int64 uuid = 2;                                        // 申请加入的玩家的uuid
+    optional int64 lGameRoomId = 3;                                 // 申请加入的房间Id
     optional CowBoyGameRoomInfo stCowBoyGameRoomInfo = 4;           // 最新的牛仔房间信息
 }
 
@@ -122,8 +122,8 @@ message CallHostRequest{
 
 message CallHostResponse{
     required ERROR_CODE_TYPE eErrCode = 1;                          // 错误码
-    required int64 uuid = 2;                                        // 申请加入的玩家的uuid
-    required int64 lGameRoomId = 3;                                 // 申请加入的房间Id
+    optional int64 uuid = 2;                                        // 申请加入的玩家的uuid
+    optional int64 lGameRoomId = 3;                                 // 申请加入的房间Id
     optional CowBoyGameRoomInfo stCowBoyGameRoomInfo = 4;           // 最新的牛仔房间信息
 }
 
@@ -135,8 +135,8 @@ message InitiativeStandUpReuqest{
 
 message InitiativeStandUpResponse{
     required ERROR_CODE_TYPE eErrCode = 1;                          // 错误码
-    required int64 uuid = 2;                                        // 主动站起的玩家的uuid
-    required int64 lGameRoomId = 3;                                 // 主动站起的房间Id
+    optional int64 uuid = 2;                                        // 主动站起的玩家的uuid
+    optional int64 lGameRoomId = 3;                                 // 主动站起的房间Id
     optional CowBoyGameRoomInfo stCowBoyGameRoomInfo = 4;           // 最新的牛仔房间信息
 }
 
@@ -148,8 +148,8 @@ message QuitGameRoomRequest{
 
 message QuitGameRoomResponse{
     required ERROR_CODE_TYPE eErrCode = 1;                          // 错误码
-    required int64 uuid = 2;                                        // 主动站起的玩家的uuid
-    required int64 lGameRoomId = 3;                                 // 主动站起的房间Id
+    optional int64 uuid = 2;                                        // 主动站起的玩家的uuid
+    optional int64 lGameRoomId = 3;                                 // 主动站起的房间Id
 }
 
 // 拉取房间基本信息（BaseInfo）

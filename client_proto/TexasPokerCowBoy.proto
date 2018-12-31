@@ -149,8 +149,8 @@ message CSStartCowBoyGameRoom{
 
 message SCStartCowBoyGameRoomRsp{
     required ERROR_CODE_TYPE eErrCode = 1;                              // 错误码
-    required int64 uuid = 2;                                            // 操作人uuid
-    required int64 lGameRoomId = 3;                                     // 房间ID
+    optional int64 uuid = 2;                                            // 操作人uuid
+    optional int64 lGameRoomId = 3;                                     // 房间ID
 }
 
 // 进入牛仔游戏房间
@@ -161,8 +161,8 @@ message CSEnterCowBoyGameRoom{
 
 message SCEnterCowBoyGameRoomRsp{
     required ERROR_CODE_TYPE eErrCode = 1;                              // 错误码
-    required int64 uuid = 2;                                            // 操作人uuid
-    required int64 lGameRoomId = 3;                                     // 房间ID
+    optional int64 uuid = 2;                                            // 操作人uuid
+    optional int64 lGameRoomId = 3;                                     // 房间ID
     optional CowBoyGameRoomInfo stCowBoyGameRoomInfo = 4;               // 最新的房间信息  
 }
 
@@ -176,8 +176,8 @@ message CSBuyChipInCowBoyGameRoom{
 
 message SCBuyChipInCowBoyGameRoomRsp{
     required ERROR_CODE_TYPE eErrCode = 1;                              // 错误码
-    required int64 uuid = 2;                                            // 操作人uuid
-    required int64 lGameRoomId = 3;                                     // 房间ID
+    optional int64 uuid = 2;                                            // 操作人uuid
+    optional int64 lGameRoomId = 3;                                     // 房间ID
     optional int64 lClubId = 4;                                         // 带入归属俱乐部 
 }
 
@@ -189,22 +189,22 @@ message CSJoinCowBoyGameRoom{
 
 message SCJoinCowBoyGameRoomRsp{
     required ERROR_CODE_TYPE eErrCode = 1;                              // 错误码
-    required int64 uuid = 2;                                            // 操作人uuid
-    required int64 lGameRoomId = 3;                                     // 房间ID
+    optional int64 uuid = 2;                                            // 操作人uuid
+    optional int64 lGameRoomId = 3;                                     // 房间ID
     optional CowBoyGameRoomInfo stCowBoyGameRoomInfo = 4;               // 最新的房间信息  
 }
 
 // 房间内押注
 message CSBetInCowBoyGameRoom{
    required int64 uuid = 1;                                             // 玩家UUID
-   required int64 lGameRoomId = 2;                                      // 所在房间
+   optional int64 lGameRoomId = 2;                                      // 所在房间
    optional CowBoyBetInfos stCowBoyBetInfos = 3;                        // 下注信息
 }
 
 message SCBetInCowBoyGameRoom{
     required ERROR_CODE_TYPE eErrCode = 1;                              // 错误码
-    required int64 uuid = 2;                                            // 操作人uuid
-    required int64 lGameRoomId = 3;                                     // 房间ID
+    optional int64 uuid = 2;                                            // 操作人uuid
+    optional int64 lGameRoomId = 3;                                     // 房间ID
     optional CowBoyGameRoomInfo stCowBoyGameRoomInfo = 4;               // 最新的房间信息  
 }
 
@@ -216,8 +216,8 @@ message CSStandUpCowBoyGameRoom{
 
 message SCStandUpCowBoyGameRoomRsp{
     required ERROR_CODE_TYPE eErrCode = 1;                              // 错误码
-    required int64 uuid = 2;                                            // 玩家uuid                        
-    required int64 lGameRoomId = 3;                                     // 房间ID
+    optional int64 uuid = 2;                                            // 玩家uuid                        
+    optional int64 lGameRoomId = 3;                                     // 房间ID
 }
 
 // 牛仔游戏的房间状态变化

@@ -12178,7 +12178,7 @@ public final class TexasPokerCowBoy {
     com.texaspoker.moment.TexasPokerCommon.ERROR_CODE_TYPE getEErrCode();
 
     /**
-     * <code>required int64 uuid = 2;</code>
+     * <code>optional int64 uuid = 2;</code>
      *
      * <pre>
      * 操作人uuid
@@ -12186,7 +12186,7 @@ public final class TexasPokerCowBoy {
      */
     boolean hasUuid();
     /**
-     * <code>required int64 uuid = 2;</code>
+     * <code>optional int64 uuid = 2;</code>
      *
      * <pre>
      * 操作人uuid
@@ -12195,7 +12195,7 @@ public final class TexasPokerCowBoy {
     long getUuid();
 
     /**
-     * <code>required int64 lGameRoomId = 3;</code>
+     * <code>optional int64 lGameRoomId = 3;</code>
      *
      * <pre>
      * 房间ID
@@ -12203,7 +12203,7 @@ public final class TexasPokerCowBoy {
      */
     boolean hasLGameRoomId();
     /**
-     * <code>required int64 lGameRoomId = 3;</code>
+     * <code>optional int64 lGameRoomId = 3;</code>
      *
      * <pre>
      * 房间ID
@@ -12350,7 +12350,7 @@ public final class TexasPokerCowBoy {
     public static final int UUID_FIELD_NUMBER = 2;
     private long uuid_;
     /**
-     * <code>required int64 uuid = 2;</code>
+     * <code>optional int64 uuid = 2;</code>
      *
      * <pre>
      * 操作人uuid
@@ -12360,7 +12360,7 @@ public final class TexasPokerCowBoy {
       return ((bitField0_ & 0x00000002) == 0x00000002);
     }
     /**
-     * <code>required int64 uuid = 2;</code>
+     * <code>optional int64 uuid = 2;</code>
      *
      * <pre>
      * 操作人uuid
@@ -12373,7 +12373,7 @@ public final class TexasPokerCowBoy {
     public static final int LGAMEROOMID_FIELD_NUMBER = 3;
     private long lGameRoomId_;
     /**
-     * <code>required int64 lGameRoomId = 3;</code>
+     * <code>optional int64 lGameRoomId = 3;</code>
      *
      * <pre>
      * 房间ID
@@ -12383,7 +12383,7 @@ public final class TexasPokerCowBoy {
       return ((bitField0_ & 0x00000004) == 0x00000004);
     }
     /**
-     * <code>required int64 lGameRoomId = 3;</code>
+     * <code>optional int64 lGameRoomId = 3;</code>
      *
      * <pre>
      * 房间ID
@@ -12405,14 +12405,6 @@ public final class TexasPokerCowBoy {
       if (isInitialized == 0) return false;
 
       if (!hasEErrCode()) {
-        memoizedIsInitialized = 0;
-        return false;
-      }
-      if (!hasUuid()) {
-        memoizedIsInitialized = 0;
-        return false;
-      }
-      if (!hasLGameRoomId()) {
         memoizedIsInitialized = 0;
         return false;
       }
@@ -12650,14 +12642,6 @@ public final class TexasPokerCowBoy {
           
           return false;
         }
-        if (!hasUuid()) {
-          
-          return false;
-        }
-        if (!hasLGameRoomId()) {
-          
-          return false;
-        }
         return true;
       }
 
@@ -12733,7 +12717,7 @@ public final class TexasPokerCowBoy {
 
       private long uuid_ ;
       /**
-       * <code>required int64 uuid = 2;</code>
+       * <code>optional int64 uuid = 2;</code>
        *
        * <pre>
        * 操作人uuid
@@ -12743,7 +12727,7 @@ public final class TexasPokerCowBoy {
         return ((bitField0_ & 0x00000002) == 0x00000002);
       }
       /**
-       * <code>required int64 uuid = 2;</code>
+       * <code>optional int64 uuid = 2;</code>
        *
        * <pre>
        * 操作人uuid
@@ -12753,7 +12737,7 @@ public final class TexasPokerCowBoy {
         return uuid_;
       }
       /**
-       * <code>required int64 uuid = 2;</code>
+       * <code>optional int64 uuid = 2;</code>
        *
        * <pre>
        * 操作人uuid
@@ -12766,7 +12750,7 @@ public final class TexasPokerCowBoy {
         return this;
       }
       /**
-       * <code>required int64 uuid = 2;</code>
+       * <code>optional int64 uuid = 2;</code>
        *
        * <pre>
        * 操作人uuid
@@ -12781,7 +12765,7 @@ public final class TexasPokerCowBoy {
 
       private long lGameRoomId_ ;
       /**
-       * <code>required int64 lGameRoomId = 3;</code>
+       * <code>optional int64 lGameRoomId = 3;</code>
        *
        * <pre>
        * 房间ID
@@ -12791,7 +12775,7 @@ public final class TexasPokerCowBoy {
         return ((bitField0_ & 0x00000004) == 0x00000004);
       }
       /**
-       * <code>required int64 lGameRoomId = 3;</code>
+       * <code>optional int64 lGameRoomId = 3;</code>
        *
        * <pre>
        * 房间ID
@@ -12801,7 +12785,7 @@ public final class TexasPokerCowBoy {
         return lGameRoomId_;
       }
       /**
-       * <code>required int64 lGameRoomId = 3;</code>
+       * <code>optional int64 lGameRoomId = 3;</code>
        *
        * <pre>
        * 房间ID
@@ -12814,7 +12798,7 @@ public final class TexasPokerCowBoy {
         return this;
       }
       /**
-       * <code>required int64 lGameRoomId = 3;</code>
+       * <code>optional int64 lGameRoomId = 3;</code>
        *
        * <pre>
        * 房间ID
@@ -13423,7 +13407,7 @@ public final class TexasPokerCowBoy {
     com.texaspoker.moment.TexasPokerCommon.ERROR_CODE_TYPE getEErrCode();
 
     /**
-     * <code>required int64 uuid = 2;</code>
+     * <code>optional int64 uuid = 2;</code>
      *
      * <pre>
      * 操作人uuid
@@ -13431,7 +13415,7 @@ public final class TexasPokerCowBoy {
      */
     boolean hasUuid();
     /**
-     * <code>required int64 uuid = 2;</code>
+     * <code>optional int64 uuid = 2;</code>
      *
      * <pre>
      * 操作人uuid
@@ -13440,7 +13424,7 @@ public final class TexasPokerCowBoy {
     long getUuid();
 
     /**
-     * <code>required int64 lGameRoomId = 3;</code>
+     * <code>optional int64 lGameRoomId = 3;</code>
      *
      * <pre>
      * 房间ID
@@ -13448,7 +13432,7 @@ public final class TexasPokerCowBoy {
      */
     boolean hasLGameRoomId();
     /**
-     * <code>required int64 lGameRoomId = 3;</code>
+     * <code>optional int64 lGameRoomId = 3;</code>
      *
      * <pre>
      * 房间ID
@@ -13633,7 +13617,7 @@ public final class TexasPokerCowBoy {
     public static final int UUID_FIELD_NUMBER = 2;
     private long uuid_;
     /**
-     * <code>required int64 uuid = 2;</code>
+     * <code>optional int64 uuid = 2;</code>
      *
      * <pre>
      * 操作人uuid
@@ -13643,7 +13627,7 @@ public final class TexasPokerCowBoy {
       return ((bitField0_ & 0x00000002) == 0x00000002);
     }
     /**
-     * <code>required int64 uuid = 2;</code>
+     * <code>optional int64 uuid = 2;</code>
      *
      * <pre>
      * 操作人uuid
@@ -13656,7 +13640,7 @@ public final class TexasPokerCowBoy {
     public static final int LGAMEROOMID_FIELD_NUMBER = 3;
     private long lGameRoomId_;
     /**
-     * <code>required int64 lGameRoomId = 3;</code>
+     * <code>optional int64 lGameRoomId = 3;</code>
      *
      * <pre>
      * 房间ID
@@ -13666,7 +13650,7 @@ public final class TexasPokerCowBoy {
       return ((bitField0_ & 0x00000004) == 0x00000004);
     }
     /**
-     * <code>required int64 lGameRoomId = 3;</code>
+     * <code>optional int64 lGameRoomId = 3;</code>
      *
      * <pre>
      * 房间ID
@@ -13722,14 +13706,6 @@ public final class TexasPokerCowBoy {
       if (isInitialized == 0) return false;
 
       if (!hasEErrCode()) {
-        memoizedIsInitialized = 0;
-        return false;
-      }
-      if (!hasUuid()) {
-        memoizedIsInitialized = 0;
-        return false;
-      }
-      if (!hasLGameRoomId()) {
         memoizedIsInitialized = 0;
         return false;
       }
@@ -13998,14 +13974,6 @@ public final class TexasPokerCowBoy {
           
           return false;
         }
-        if (!hasUuid()) {
-          
-          return false;
-        }
-        if (!hasLGameRoomId()) {
-          
-          return false;
-        }
         if (hasStCowBoyGameRoomInfo()) {
           if (!getStCowBoyGameRoomInfo().isInitialized()) {
             
@@ -14087,7 +14055,7 @@ public final class TexasPokerCowBoy {
 
       private long uuid_ ;
       /**
-       * <code>required int64 uuid = 2;</code>
+       * <code>optional int64 uuid = 2;</code>
        *
        * <pre>
        * 操作人uuid
@@ -14097,7 +14065,7 @@ public final class TexasPokerCowBoy {
         return ((bitField0_ & 0x00000002) == 0x00000002);
       }
       /**
-       * <code>required int64 uuid = 2;</code>
+       * <code>optional int64 uuid = 2;</code>
        *
        * <pre>
        * 操作人uuid
@@ -14107,7 +14075,7 @@ public final class TexasPokerCowBoy {
         return uuid_;
       }
       /**
-       * <code>required int64 uuid = 2;</code>
+       * <code>optional int64 uuid = 2;</code>
        *
        * <pre>
        * 操作人uuid
@@ -14120,7 +14088,7 @@ public final class TexasPokerCowBoy {
         return this;
       }
       /**
-       * <code>required int64 uuid = 2;</code>
+       * <code>optional int64 uuid = 2;</code>
        *
        * <pre>
        * 操作人uuid
@@ -14135,7 +14103,7 @@ public final class TexasPokerCowBoy {
 
       private long lGameRoomId_ ;
       /**
-       * <code>required int64 lGameRoomId = 3;</code>
+       * <code>optional int64 lGameRoomId = 3;</code>
        *
        * <pre>
        * 房间ID
@@ -14145,7 +14113,7 @@ public final class TexasPokerCowBoy {
         return ((bitField0_ & 0x00000004) == 0x00000004);
       }
       /**
-       * <code>required int64 lGameRoomId = 3;</code>
+       * <code>optional int64 lGameRoomId = 3;</code>
        *
        * <pre>
        * 房间ID
@@ -14155,7 +14123,7 @@ public final class TexasPokerCowBoy {
         return lGameRoomId_;
       }
       /**
-       * <code>required int64 lGameRoomId = 3;</code>
+       * <code>optional int64 lGameRoomId = 3;</code>
        *
        * <pre>
        * 房间ID
@@ -14168,7 +14136,7 @@ public final class TexasPokerCowBoy {
         return this;
       }
       /**
-       * <code>required int64 lGameRoomId = 3;</code>
+       * <code>optional int64 lGameRoomId = 3;</code>
        *
        * <pre>
        * 房间ID
@@ -15157,7 +15125,7 @@ public final class TexasPokerCowBoy {
     com.texaspoker.moment.TexasPokerCommon.ERROR_CODE_TYPE getEErrCode();
 
     /**
-     * <code>required int64 uuid = 2;</code>
+     * <code>optional int64 uuid = 2;</code>
      *
      * <pre>
      * 操作人uuid
@@ -15165,7 +15133,7 @@ public final class TexasPokerCowBoy {
      */
     boolean hasUuid();
     /**
-     * <code>required int64 uuid = 2;</code>
+     * <code>optional int64 uuid = 2;</code>
      *
      * <pre>
      * 操作人uuid
@@ -15174,7 +15142,7 @@ public final class TexasPokerCowBoy {
     long getUuid();
 
     /**
-     * <code>required int64 lGameRoomId = 3;</code>
+     * <code>optional int64 lGameRoomId = 3;</code>
      *
      * <pre>
      * 房间ID
@@ -15182,7 +15150,7 @@ public final class TexasPokerCowBoy {
      */
     boolean hasLGameRoomId();
     /**
-     * <code>required int64 lGameRoomId = 3;</code>
+     * <code>optional int64 lGameRoomId = 3;</code>
      *
      * <pre>
      * 房间ID
@@ -15351,7 +15319,7 @@ public final class TexasPokerCowBoy {
     public static final int UUID_FIELD_NUMBER = 2;
     private long uuid_;
     /**
-     * <code>required int64 uuid = 2;</code>
+     * <code>optional int64 uuid = 2;</code>
      *
      * <pre>
      * 操作人uuid
@@ -15361,7 +15329,7 @@ public final class TexasPokerCowBoy {
       return ((bitField0_ & 0x00000002) == 0x00000002);
     }
     /**
-     * <code>required int64 uuid = 2;</code>
+     * <code>optional int64 uuid = 2;</code>
      *
      * <pre>
      * 操作人uuid
@@ -15374,7 +15342,7 @@ public final class TexasPokerCowBoy {
     public static final int LGAMEROOMID_FIELD_NUMBER = 3;
     private long lGameRoomId_;
     /**
-     * <code>required int64 lGameRoomId = 3;</code>
+     * <code>optional int64 lGameRoomId = 3;</code>
      *
      * <pre>
      * 房间ID
@@ -15384,7 +15352,7 @@ public final class TexasPokerCowBoy {
       return ((bitField0_ & 0x00000004) == 0x00000004);
     }
     /**
-     * <code>required int64 lGameRoomId = 3;</code>
+     * <code>optional int64 lGameRoomId = 3;</code>
      *
      * <pre>
      * 房间ID
@@ -15430,14 +15398,6 @@ public final class TexasPokerCowBoy {
       if (isInitialized == 0) return false;
 
       if (!hasEErrCode()) {
-        memoizedIsInitialized = 0;
-        return false;
-      }
-      if (!hasUuid()) {
-        memoizedIsInitialized = 0;
-        return false;
-      }
-      if (!hasLGameRoomId()) {
         memoizedIsInitialized = 0;
         return false;
       }
@@ -15691,14 +15651,6 @@ public final class TexasPokerCowBoy {
           
           return false;
         }
-        if (!hasUuid()) {
-          
-          return false;
-        }
-        if (!hasLGameRoomId()) {
-          
-          return false;
-        }
         return true;
       }
 
@@ -15774,7 +15726,7 @@ public final class TexasPokerCowBoy {
 
       private long uuid_ ;
       /**
-       * <code>required int64 uuid = 2;</code>
+       * <code>optional int64 uuid = 2;</code>
        *
        * <pre>
        * 操作人uuid
@@ -15784,7 +15736,7 @@ public final class TexasPokerCowBoy {
         return ((bitField0_ & 0x00000002) == 0x00000002);
       }
       /**
-       * <code>required int64 uuid = 2;</code>
+       * <code>optional int64 uuid = 2;</code>
        *
        * <pre>
        * 操作人uuid
@@ -15794,7 +15746,7 @@ public final class TexasPokerCowBoy {
         return uuid_;
       }
       /**
-       * <code>required int64 uuid = 2;</code>
+       * <code>optional int64 uuid = 2;</code>
        *
        * <pre>
        * 操作人uuid
@@ -15807,7 +15759,7 @@ public final class TexasPokerCowBoy {
         return this;
       }
       /**
-       * <code>required int64 uuid = 2;</code>
+       * <code>optional int64 uuid = 2;</code>
        *
        * <pre>
        * 操作人uuid
@@ -15822,7 +15774,7 @@ public final class TexasPokerCowBoy {
 
       private long lGameRoomId_ ;
       /**
-       * <code>required int64 lGameRoomId = 3;</code>
+       * <code>optional int64 lGameRoomId = 3;</code>
        *
        * <pre>
        * 房间ID
@@ -15832,7 +15784,7 @@ public final class TexasPokerCowBoy {
         return ((bitField0_ & 0x00000004) == 0x00000004);
       }
       /**
-       * <code>required int64 lGameRoomId = 3;</code>
+       * <code>optional int64 lGameRoomId = 3;</code>
        *
        * <pre>
        * 房间ID
@@ -15842,7 +15794,7 @@ public final class TexasPokerCowBoy {
         return lGameRoomId_;
       }
       /**
-       * <code>required int64 lGameRoomId = 3;</code>
+       * <code>optional int64 lGameRoomId = 3;</code>
        *
        * <pre>
        * 房间ID
@@ -15855,7 +15807,7 @@ public final class TexasPokerCowBoy {
         return this;
       }
       /**
-       * <code>required int64 lGameRoomId = 3;</code>
+       * <code>optional int64 lGameRoomId = 3;</code>
        *
        * <pre>
        * 房间ID
@@ -16512,7 +16464,7 @@ public final class TexasPokerCowBoy {
     com.texaspoker.moment.TexasPokerCommon.ERROR_CODE_TYPE getEErrCode();
 
     /**
-     * <code>required int64 uuid = 2;</code>
+     * <code>optional int64 uuid = 2;</code>
      *
      * <pre>
      * 操作人uuid
@@ -16520,7 +16472,7 @@ public final class TexasPokerCowBoy {
      */
     boolean hasUuid();
     /**
-     * <code>required int64 uuid = 2;</code>
+     * <code>optional int64 uuid = 2;</code>
      *
      * <pre>
      * 操作人uuid
@@ -16529,7 +16481,7 @@ public final class TexasPokerCowBoy {
     long getUuid();
 
     /**
-     * <code>required int64 lGameRoomId = 3;</code>
+     * <code>optional int64 lGameRoomId = 3;</code>
      *
      * <pre>
      * 房间ID
@@ -16537,7 +16489,7 @@ public final class TexasPokerCowBoy {
      */
     boolean hasLGameRoomId();
     /**
-     * <code>required int64 lGameRoomId = 3;</code>
+     * <code>optional int64 lGameRoomId = 3;</code>
      *
      * <pre>
      * 房间ID
@@ -16722,7 +16674,7 @@ public final class TexasPokerCowBoy {
     public static final int UUID_FIELD_NUMBER = 2;
     private long uuid_;
     /**
-     * <code>required int64 uuid = 2;</code>
+     * <code>optional int64 uuid = 2;</code>
      *
      * <pre>
      * 操作人uuid
@@ -16732,7 +16684,7 @@ public final class TexasPokerCowBoy {
       return ((bitField0_ & 0x00000002) == 0x00000002);
     }
     /**
-     * <code>required int64 uuid = 2;</code>
+     * <code>optional int64 uuid = 2;</code>
      *
      * <pre>
      * 操作人uuid
@@ -16745,7 +16697,7 @@ public final class TexasPokerCowBoy {
     public static final int LGAMEROOMID_FIELD_NUMBER = 3;
     private long lGameRoomId_;
     /**
-     * <code>required int64 lGameRoomId = 3;</code>
+     * <code>optional int64 lGameRoomId = 3;</code>
      *
      * <pre>
      * 房间ID
@@ -16755,7 +16707,7 @@ public final class TexasPokerCowBoy {
       return ((bitField0_ & 0x00000004) == 0x00000004);
     }
     /**
-     * <code>required int64 lGameRoomId = 3;</code>
+     * <code>optional int64 lGameRoomId = 3;</code>
      *
      * <pre>
      * 房间ID
@@ -16811,14 +16763,6 @@ public final class TexasPokerCowBoy {
       if (isInitialized == 0) return false;
 
       if (!hasEErrCode()) {
-        memoizedIsInitialized = 0;
-        return false;
-      }
-      if (!hasUuid()) {
-        memoizedIsInitialized = 0;
-        return false;
-      }
-      if (!hasLGameRoomId()) {
         memoizedIsInitialized = 0;
         return false;
       }
@@ -17087,14 +17031,6 @@ public final class TexasPokerCowBoy {
           
           return false;
         }
-        if (!hasUuid()) {
-          
-          return false;
-        }
-        if (!hasLGameRoomId()) {
-          
-          return false;
-        }
         if (hasStCowBoyGameRoomInfo()) {
           if (!getStCowBoyGameRoomInfo().isInitialized()) {
             
@@ -17176,7 +17112,7 @@ public final class TexasPokerCowBoy {
 
       private long uuid_ ;
       /**
-       * <code>required int64 uuid = 2;</code>
+       * <code>optional int64 uuid = 2;</code>
        *
        * <pre>
        * 操作人uuid
@@ -17186,7 +17122,7 @@ public final class TexasPokerCowBoy {
         return ((bitField0_ & 0x00000002) == 0x00000002);
       }
       /**
-       * <code>required int64 uuid = 2;</code>
+       * <code>optional int64 uuid = 2;</code>
        *
        * <pre>
        * 操作人uuid
@@ -17196,7 +17132,7 @@ public final class TexasPokerCowBoy {
         return uuid_;
       }
       /**
-       * <code>required int64 uuid = 2;</code>
+       * <code>optional int64 uuid = 2;</code>
        *
        * <pre>
        * 操作人uuid
@@ -17209,7 +17145,7 @@ public final class TexasPokerCowBoy {
         return this;
       }
       /**
-       * <code>required int64 uuid = 2;</code>
+       * <code>optional int64 uuid = 2;</code>
        *
        * <pre>
        * 操作人uuid
@@ -17224,7 +17160,7 @@ public final class TexasPokerCowBoy {
 
       private long lGameRoomId_ ;
       /**
-       * <code>required int64 lGameRoomId = 3;</code>
+       * <code>optional int64 lGameRoomId = 3;</code>
        *
        * <pre>
        * 房间ID
@@ -17234,7 +17170,7 @@ public final class TexasPokerCowBoy {
         return ((bitField0_ & 0x00000004) == 0x00000004);
       }
       /**
-       * <code>required int64 lGameRoomId = 3;</code>
+       * <code>optional int64 lGameRoomId = 3;</code>
        *
        * <pre>
        * 房间ID
@@ -17244,7 +17180,7 @@ public final class TexasPokerCowBoy {
         return lGameRoomId_;
       }
       /**
-       * <code>required int64 lGameRoomId = 3;</code>
+       * <code>optional int64 lGameRoomId = 3;</code>
        *
        * <pre>
        * 房间ID
@@ -17257,7 +17193,7 @@ public final class TexasPokerCowBoy {
         return this;
       }
       /**
-       * <code>required int64 lGameRoomId = 3;</code>
+       * <code>optional int64 lGameRoomId = 3;</code>
        *
        * <pre>
        * 房间ID
@@ -17455,7 +17391,7 @@ public final class TexasPokerCowBoy {
     long getUuid();
 
     /**
-     * <code>required int64 lGameRoomId = 2;</code>
+     * <code>optional int64 lGameRoomId = 2;</code>
      *
      * <pre>
      * 所在房间
@@ -17463,7 +17399,7 @@ public final class TexasPokerCowBoy {
      */
     boolean hasLGameRoomId();
     /**
-     * <code>required int64 lGameRoomId = 2;</code>
+     * <code>optional int64 lGameRoomId = 2;</code>
      *
      * <pre>
      * 所在房间
@@ -17641,7 +17577,7 @@ public final class TexasPokerCowBoy {
     public static final int LGAMEROOMID_FIELD_NUMBER = 2;
     private long lGameRoomId_;
     /**
-     * <code>required int64 lGameRoomId = 2;</code>
+     * <code>optional int64 lGameRoomId = 2;</code>
      *
      * <pre>
      * 所在房间
@@ -17651,7 +17587,7 @@ public final class TexasPokerCowBoy {
       return ((bitField0_ & 0x00000002) == 0x00000002);
     }
     /**
-     * <code>required int64 lGameRoomId = 2;</code>
+     * <code>optional int64 lGameRoomId = 2;</code>
      *
      * <pre>
      * 所在房间
@@ -17706,10 +17642,6 @@ public final class TexasPokerCowBoy {
       if (isInitialized == 0) return false;
 
       if (!hasUuid()) {
-        memoizedIsInitialized = 0;
-        return false;
-      }
-      if (!hasLGameRoomId()) {
         memoizedIsInitialized = 0;
         return false;
       }
@@ -17966,10 +17898,6 @@ public final class TexasPokerCowBoy {
           
           return false;
         }
-        if (!hasLGameRoomId()) {
-          
-          return false;
-        }
         if (hasStCowBoyBetInfos()) {
           if (!getStCowBoyBetInfos().isInitialized()) {
             
@@ -18048,7 +17976,7 @@ public final class TexasPokerCowBoy {
 
       private long lGameRoomId_ ;
       /**
-       * <code>required int64 lGameRoomId = 2;</code>
+       * <code>optional int64 lGameRoomId = 2;</code>
        *
        * <pre>
        * 所在房间
@@ -18058,7 +17986,7 @@ public final class TexasPokerCowBoy {
         return ((bitField0_ & 0x00000002) == 0x00000002);
       }
       /**
-       * <code>required int64 lGameRoomId = 2;</code>
+       * <code>optional int64 lGameRoomId = 2;</code>
        *
        * <pre>
        * 所在房间
@@ -18068,7 +17996,7 @@ public final class TexasPokerCowBoy {
         return lGameRoomId_;
       }
       /**
-       * <code>required int64 lGameRoomId = 2;</code>
+       * <code>optional int64 lGameRoomId = 2;</code>
        *
        * <pre>
        * 所在房间
@@ -18081,7 +18009,7 @@ public final class TexasPokerCowBoy {
         return this;
       }
       /**
-       * <code>required int64 lGameRoomId = 2;</code>
+       * <code>optional int64 lGameRoomId = 2;</code>
        *
        * <pre>
        * 所在房间
@@ -18279,7 +18207,7 @@ public final class TexasPokerCowBoy {
     com.texaspoker.moment.TexasPokerCommon.ERROR_CODE_TYPE getEErrCode();
 
     /**
-     * <code>required int64 uuid = 2;</code>
+     * <code>optional int64 uuid = 2;</code>
      *
      * <pre>
      * 操作人uuid
@@ -18287,7 +18215,7 @@ public final class TexasPokerCowBoy {
      */
     boolean hasUuid();
     /**
-     * <code>required int64 uuid = 2;</code>
+     * <code>optional int64 uuid = 2;</code>
      *
      * <pre>
      * 操作人uuid
@@ -18296,7 +18224,7 @@ public final class TexasPokerCowBoy {
     long getUuid();
 
     /**
-     * <code>required int64 lGameRoomId = 3;</code>
+     * <code>optional int64 lGameRoomId = 3;</code>
      *
      * <pre>
      * 房间ID
@@ -18304,7 +18232,7 @@ public final class TexasPokerCowBoy {
      */
     boolean hasLGameRoomId();
     /**
-     * <code>required int64 lGameRoomId = 3;</code>
+     * <code>optional int64 lGameRoomId = 3;</code>
      *
      * <pre>
      * 房间ID
@@ -18489,7 +18417,7 @@ public final class TexasPokerCowBoy {
     public static final int UUID_FIELD_NUMBER = 2;
     private long uuid_;
     /**
-     * <code>required int64 uuid = 2;</code>
+     * <code>optional int64 uuid = 2;</code>
      *
      * <pre>
      * 操作人uuid
@@ -18499,7 +18427,7 @@ public final class TexasPokerCowBoy {
       return ((bitField0_ & 0x00000002) == 0x00000002);
     }
     /**
-     * <code>required int64 uuid = 2;</code>
+     * <code>optional int64 uuid = 2;</code>
      *
      * <pre>
      * 操作人uuid
@@ -18512,7 +18440,7 @@ public final class TexasPokerCowBoy {
     public static final int LGAMEROOMID_FIELD_NUMBER = 3;
     private long lGameRoomId_;
     /**
-     * <code>required int64 lGameRoomId = 3;</code>
+     * <code>optional int64 lGameRoomId = 3;</code>
      *
      * <pre>
      * 房间ID
@@ -18522,7 +18450,7 @@ public final class TexasPokerCowBoy {
       return ((bitField0_ & 0x00000004) == 0x00000004);
     }
     /**
-     * <code>required int64 lGameRoomId = 3;</code>
+     * <code>optional int64 lGameRoomId = 3;</code>
      *
      * <pre>
      * 房间ID
@@ -18578,14 +18506,6 @@ public final class TexasPokerCowBoy {
       if (isInitialized == 0) return false;
 
       if (!hasEErrCode()) {
-        memoizedIsInitialized = 0;
-        return false;
-      }
-      if (!hasUuid()) {
-        memoizedIsInitialized = 0;
-        return false;
-      }
-      if (!hasLGameRoomId()) {
         memoizedIsInitialized = 0;
         return false;
       }
@@ -18854,14 +18774,6 @@ public final class TexasPokerCowBoy {
           
           return false;
         }
-        if (!hasUuid()) {
-          
-          return false;
-        }
-        if (!hasLGameRoomId()) {
-          
-          return false;
-        }
         if (hasStCowBoyGameRoomInfo()) {
           if (!getStCowBoyGameRoomInfo().isInitialized()) {
             
@@ -18943,7 +18855,7 @@ public final class TexasPokerCowBoy {
 
       private long uuid_ ;
       /**
-       * <code>required int64 uuid = 2;</code>
+       * <code>optional int64 uuid = 2;</code>
        *
        * <pre>
        * 操作人uuid
@@ -18953,7 +18865,7 @@ public final class TexasPokerCowBoy {
         return ((bitField0_ & 0x00000002) == 0x00000002);
       }
       /**
-       * <code>required int64 uuid = 2;</code>
+       * <code>optional int64 uuid = 2;</code>
        *
        * <pre>
        * 操作人uuid
@@ -18963,7 +18875,7 @@ public final class TexasPokerCowBoy {
         return uuid_;
       }
       /**
-       * <code>required int64 uuid = 2;</code>
+       * <code>optional int64 uuid = 2;</code>
        *
        * <pre>
        * 操作人uuid
@@ -18976,7 +18888,7 @@ public final class TexasPokerCowBoy {
         return this;
       }
       /**
-       * <code>required int64 uuid = 2;</code>
+       * <code>optional int64 uuid = 2;</code>
        *
        * <pre>
        * 操作人uuid
@@ -18991,7 +18903,7 @@ public final class TexasPokerCowBoy {
 
       private long lGameRoomId_ ;
       /**
-       * <code>required int64 lGameRoomId = 3;</code>
+       * <code>optional int64 lGameRoomId = 3;</code>
        *
        * <pre>
        * 房间ID
@@ -19001,7 +18913,7 @@ public final class TexasPokerCowBoy {
         return ((bitField0_ & 0x00000004) == 0x00000004);
       }
       /**
-       * <code>required int64 lGameRoomId = 3;</code>
+       * <code>optional int64 lGameRoomId = 3;</code>
        *
        * <pre>
        * 房间ID
@@ -19011,7 +18923,7 @@ public final class TexasPokerCowBoy {
         return lGameRoomId_;
       }
       /**
-       * <code>required int64 lGameRoomId = 3;</code>
+       * <code>optional int64 lGameRoomId = 3;</code>
        *
        * <pre>
        * 房间ID
@@ -19024,7 +18936,7 @@ public final class TexasPokerCowBoy {
         return this;
       }
       /**
-       * <code>required int64 lGameRoomId = 3;</code>
+       * <code>optional int64 lGameRoomId = 3;</code>
        *
        * <pre>
        * 房间ID
@@ -19785,7 +19697,7 @@ public final class TexasPokerCowBoy {
     com.texaspoker.moment.TexasPokerCommon.ERROR_CODE_TYPE getEErrCode();
 
     /**
-     * <code>required int64 uuid = 2;</code>
+     * <code>optional int64 uuid = 2;</code>
      *
      * <pre>
      * 玩家uuid                        
@@ -19793,7 +19705,7 @@ public final class TexasPokerCowBoy {
      */
     boolean hasUuid();
     /**
-     * <code>required int64 uuid = 2;</code>
+     * <code>optional int64 uuid = 2;</code>
      *
      * <pre>
      * 玩家uuid                        
@@ -19802,7 +19714,7 @@ public final class TexasPokerCowBoy {
     long getUuid();
 
     /**
-     * <code>required int64 lGameRoomId = 3;</code>
+     * <code>optional int64 lGameRoomId = 3;</code>
      *
      * <pre>
      * 房间ID
@@ -19810,7 +19722,7 @@ public final class TexasPokerCowBoy {
      */
     boolean hasLGameRoomId();
     /**
-     * <code>required int64 lGameRoomId = 3;</code>
+     * <code>optional int64 lGameRoomId = 3;</code>
      *
      * <pre>
      * 房间ID
@@ -19957,7 +19869,7 @@ public final class TexasPokerCowBoy {
     public static final int UUID_FIELD_NUMBER = 2;
     private long uuid_;
     /**
-     * <code>required int64 uuid = 2;</code>
+     * <code>optional int64 uuid = 2;</code>
      *
      * <pre>
      * 玩家uuid                        
@@ -19967,7 +19879,7 @@ public final class TexasPokerCowBoy {
       return ((bitField0_ & 0x00000002) == 0x00000002);
     }
     /**
-     * <code>required int64 uuid = 2;</code>
+     * <code>optional int64 uuid = 2;</code>
      *
      * <pre>
      * 玩家uuid                        
@@ -19980,7 +19892,7 @@ public final class TexasPokerCowBoy {
     public static final int LGAMEROOMID_FIELD_NUMBER = 3;
     private long lGameRoomId_;
     /**
-     * <code>required int64 lGameRoomId = 3;</code>
+     * <code>optional int64 lGameRoomId = 3;</code>
      *
      * <pre>
      * 房间ID
@@ -19990,7 +19902,7 @@ public final class TexasPokerCowBoy {
       return ((bitField0_ & 0x00000004) == 0x00000004);
     }
     /**
-     * <code>required int64 lGameRoomId = 3;</code>
+     * <code>optional int64 lGameRoomId = 3;</code>
      *
      * <pre>
      * 房间ID
@@ -20012,14 +19924,6 @@ public final class TexasPokerCowBoy {
       if (isInitialized == 0) return false;
 
       if (!hasEErrCode()) {
-        memoizedIsInitialized = 0;
-        return false;
-      }
-      if (!hasUuid()) {
-        memoizedIsInitialized = 0;
-        return false;
-      }
-      if (!hasLGameRoomId()) {
         memoizedIsInitialized = 0;
         return false;
       }
@@ -20257,14 +20161,6 @@ public final class TexasPokerCowBoy {
           
           return false;
         }
-        if (!hasUuid()) {
-          
-          return false;
-        }
-        if (!hasLGameRoomId()) {
-          
-          return false;
-        }
         return true;
       }
 
@@ -20340,7 +20236,7 @@ public final class TexasPokerCowBoy {
 
       private long uuid_ ;
       /**
-       * <code>required int64 uuid = 2;</code>
+       * <code>optional int64 uuid = 2;</code>
        *
        * <pre>
        * 玩家uuid                        
@@ -20350,7 +20246,7 @@ public final class TexasPokerCowBoy {
         return ((bitField0_ & 0x00000002) == 0x00000002);
       }
       /**
-       * <code>required int64 uuid = 2;</code>
+       * <code>optional int64 uuid = 2;</code>
        *
        * <pre>
        * 玩家uuid                        
@@ -20360,7 +20256,7 @@ public final class TexasPokerCowBoy {
         return uuid_;
       }
       /**
-       * <code>required int64 uuid = 2;</code>
+       * <code>optional int64 uuid = 2;</code>
        *
        * <pre>
        * 玩家uuid                        
@@ -20373,7 +20269,7 @@ public final class TexasPokerCowBoy {
         return this;
       }
       /**
-       * <code>required int64 uuid = 2;</code>
+       * <code>optional int64 uuid = 2;</code>
        *
        * <pre>
        * 玩家uuid                        
@@ -20388,7 +20284,7 @@ public final class TexasPokerCowBoy {
 
       private long lGameRoomId_ ;
       /**
-       * <code>required int64 lGameRoomId = 3;</code>
+       * <code>optional int64 lGameRoomId = 3;</code>
        *
        * <pre>
        * 房间ID
@@ -20398,7 +20294,7 @@ public final class TexasPokerCowBoy {
         return ((bitField0_ & 0x00000004) == 0x00000004);
       }
       /**
-       * <code>required int64 lGameRoomId = 3;</code>
+       * <code>optional int64 lGameRoomId = 3;</code>
        *
        * <pre>
        * 房间ID
@@ -20408,7 +20304,7 @@ public final class TexasPokerCowBoy {
         return lGameRoomId_;
       }
       /**
-       * <code>required int64 lGameRoomId = 3;</code>
+       * <code>optional int64 lGameRoomId = 3;</code>
        *
        * <pre>
        * 房间ID
@@ -20421,7 +20317,7 @@ public final class TexasPokerCowBoy {
         return this;
       }
       /**
-       * <code>required int64 lGameRoomId = 3;</code>
+       * <code>optional int64 lGameRoomId = 3;</code>
        *
        * <pre>
        * 房间ID
@@ -26699,36 +26595,36 @@ public final class TexasPokerCowBoy {
       "rtCowBoyGameRoom\022\014\n\004uuid\030\001 \002(\003\022\023\n\013lGameR" +
       "oomId\030\002 \002(\003\"l\n\030SCStartCowBoyGameRoomRsp\022" +
       "-\n\010eErrCode\030\001 \002(\0162\033.texaspoker.ERROR_COD",
-      "E_TYPE\022\014\n\004uuid\030\002 \002(\003\022\023\n\013lGameRoomId\030\003 \002(" +
+      "E_TYPE\022\014\n\004uuid\030\002 \001(\003\022\023\n\013lGameRoomId\030\003 \001(" +
       "\003\":\n\025CSEnterCowBoyGameRoom\022\014\n\004uuid\030\001 \002(\003" +
       "\022\023\n\013lGameRoomId\030\002 \002(\003\"\252\001\n\030SCEnterCowBoyG" +
       "ameRoomRsp\022-\n\010eErrCode\030\001 \002(\0162\033.texaspoke" +
-      "r.ERROR_CODE_TYPE\022\014\n\004uuid\030\002 \002(\003\022\023\n\013lGame" +
-      "RoomId\030\003 \002(\003\022<\n\024stCowBoyGameRoomInfo\030\004 \001" +
+      "r.ERROR_CODE_TYPE\022\014\n\004uuid\030\002 \001(\003\022\023\n\013lGame" +
+      "RoomId\030\003 \001(\003\022<\n\024stCowBoyGameRoomInfo\030\004 \001" +
       "(\0132\036.texaspoker.CowBoyGameRoomInfo\"_\n\031CS" +
       "BuyChipInCowBoyGameRoom\022\014\n\004uuid\030\001 \002(\003\022\023\n" +
       "\013lGameRoomId\030\002 \002(\003\022\016\n\006lChips\030\003 \002(\003\022\017\n\007lC" +
       "lubId\030\004 \001(\003\"\201\001\n\034SCBuyChipInCowBoyGameRoo",
       "mRsp\022-\n\010eErrCode\030\001 \002(\0162\033.texaspoker.ERRO" +
-      "R_CODE_TYPE\022\014\n\004uuid\030\002 \002(\003\022\023\n\013lGameRoomId" +
-      "\030\003 \002(\003\022\017\n\007lClubId\030\004 \001(\003\"9\n\024CSJoinCowBoyG" +
+      "R_CODE_TYPE\022\014\n\004uuid\030\002 \001(\003\022\023\n\013lGameRoomId" +
+      "\030\003 \001(\003\022\017\n\007lClubId\030\004 \001(\003\"9\n\024CSJoinCowBoyG" +
       "ameRoom\022\014\n\004uuid\030\001 \002(\003\022\023\n\013lGameRoomId\030\002 \002" +
       "(\003\"\251\001\n\027SCJoinCowBoyGameRoomRsp\022-\n\010eErrCo" +
       "de\030\001 \002(\0162\033.texaspoker.ERROR_CODE_TYPE\022\014\n" +
-      "\004uuid\030\002 \002(\003\022\023\n\013lGameRoomId\030\003 \002(\003\022<\n\024stCo" +
+      "\004uuid\030\002 \001(\003\022\023\n\013lGameRoomId\030\003 \001(\003\022<\n\024stCo" +
       "wBoyGameRoomInfo\030\004 \001(\0132\036.texaspoker.CowB" +
       "oyGameRoomInfo\"p\n\025CSBetInCowBoyGameRoom\022" +
-      "\014\n\004uuid\030\001 \002(\003\022\023\n\013lGameRoomId\030\002 \002(\003\0224\n\020st",
+      "\014\n\004uuid\030\001 \002(\003\022\023\n\013lGameRoomId\030\002 \001(\003\0224\n\020st",
       "CowBoyBetInfos\030\003 \001(\0132\032.texaspoker.CowBoy" +
       "BetInfos\"\247\001\n\025SCBetInCowBoyGameRoom\022-\n\010eE" +
       "rrCode\030\001 \002(\0162\033.texaspoker.ERROR_CODE_TYP" +
-      "E\022\014\n\004uuid\030\002 \002(\003\022\023\n\013lGameRoomId\030\003 \002(\003\022<\n\024" +
+      "E\022\014\n\004uuid\030\002 \001(\003\022\023\n\013lGameRoomId\030\003 \001(\003\022<\n\024" +
       "stCowBoyGameRoomInfo\030\004 \001(\0132\036.texaspoker." +
       "CowBoyGameRoomInfo\"<\n\027CSStandUpCowBoyGam" +
       "eRoom\022\014\n\004uuid\030\001 \002(\003\022\023\n\013lGameRoomId\030\002 \002(\003" +
       "\"n\n\032SCStandUpCowBoyGameRoomRsp\022-\n\010eErrCo" +
       "de\030\001 \002(\0162\033.texaspoker.ERROR_CODE_TYPE\022\014\n" +
-      "\004uuid\030\002 \002(\003\022\023\n\013lGameRoomId\030\003 \002(\003\"j\n\033SCCo",
+      "\004uuid\030\002 \001(\003\022\023\n\013lGameRoomId\030\003 \001(\003\"j\n\033SCCo",
       "wBoyGameRoomStateChange\022\r\n\005vUuid\030\001 \003(\003\022<" +
       "\n\024stCowBoyGameRoomInfo\030\002 \002(\0132\036.texaspoke" +
       "r.CowBoyGameRoomInfo\"+\n\033CSCowGameRoomSta" +
