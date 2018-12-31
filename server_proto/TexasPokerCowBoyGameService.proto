@@ -76,13 +76,14 @@ message BuyChipsRequest{
     required int64 uuid = 1;                                        // 申请筹码的玩家的uuid
     required int64 lGameRoomId = 2;                                 // 申请筹码的房间Id
     required int64 lChips = 3;                                      // 申请的筹码量
-}
+    optional int64 lClubid = 4;                                     // 买入俱乐部ID
+}   
 
 message BuyChipsResponse{
     required ERROR_CODE_TYPE eErrCode = 1;                          // 错误码
     required int64 uuid = 2;                                        // 申请加入的玩家的uuid
     required int64 lGameRoomId = 3;                                 // 申请加入的房间Id
-    optional CowBoyUserGameInfoNet stCowBoyUserGameInfoNet = 4;     // 买入后的玩家信息   
+    optional CowBoyGameRoomInfo stCowBoyGameRoomInfo = 4;           // 最新的牛仔房间信息
 }
 
 // 玩家下注
