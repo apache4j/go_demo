@@ -82,7 +82,7 @@ message BuyChipsResponse{
     required ERROR_CODE_TYPE eErrCode = 1;                          // 错误码
     required int64 uuid = 2;                                        // 申请加入的玩家的uuid
     required int64 lGameRoomId = 3;                                 // 申请加入的房间Id
-    optional CowBoyGameRoomInfo stCowBoyGameRoomInfo = 4;           // 最新的牛仔房间信息
+    optional CowBoyUserGameInfoNet stCowBoyUserGameInfoNet = 4;     // 买入后的玩家信息   
 }
 
 // 玩家下注
@@ -96,7 +96,7 @@ message PlayerBetResponse{
     required ERROR_CODE_TYPE eErrCode = 1;                          // 错误码
     required int64 uuid = 2;                                        // 申请加入的玩家的uuid
     required int64 lGameRoomId = 3;                                 // 申请加入的房间Id
-    optional CowBoyUserGameInfoNet stCowBoyUserGameInfoNet = 4;     // 下注后的玩家信息
+    optional CowBoyGameRoomInfo stCowBoyGameRoomInfo = 4;           // 最新的牛仔房间信息
 }
 
 // 购买上庄用的储备金
