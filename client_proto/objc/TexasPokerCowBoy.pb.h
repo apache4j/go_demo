@@ -1500,11 +1500,14 @@ BOOL WIN_STATEIsValidValue(WIN_STATE value);
   BOOL hasEBetPosition_:1;
   SInt64 lBet;
   BET_POSITION eBetPosition;
+  PBAppendableArray * vBetsArray;
 }
 - (BOOL) hasEBetPosition;
 - (BOOL) hasLBet;
 @property (readonly) BET_POSITION eBetPosition;
 @property (readonly) SInt64 lBet;
+@property (readonly, strong) PBArray * vBets;
+- (SInt64)vBetsAtIndex:(NSUInteger)index;
 
 + (CowBoyBetInfo*) defaultInstance;
 - (CowBoyBetInfo*) defaultInstance;
@@ -1550,6 +1553,13 @@ BOOL WIN_STATEIsValidValue(WIN_STATE value);
 - (SInt64) lBet;
 - (CowBoyBetInfoBuilder*) setLBet:(SInt64) value;
 - (CowBoyBetInfoBuilder*) clearLBet;
+
+- (PBAppendableArray *)vBets;
+- (SInt64)vBetsAtIndex:(NSUInteger)index;
+- (CowBoyBetInfoBuilder *)addVBets:(SInt64)value;
+- (CowBoyBetInfoBuilder *)setVBetsArray:(NSArray *)array;
+- (CowBoyBetInfoBuilder *)setVBetsValues:(const SInt64 *)values count:(NSUInteger)count;
+- (CowBoyBetInfoBuilder *)clearVBets;
 @end
 
 @interface CSCreateCowBoyGameRoom : PBGeneratedMessage {

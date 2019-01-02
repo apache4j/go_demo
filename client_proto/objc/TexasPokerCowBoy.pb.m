@@ -2866,6 +2866,7 @@ static CowBoyBetInfos* defaultCowBoyBetInfosInstance = nil;
 @interface CowBoyBetInfo ()
 @property BET_POSITION eBetPosition;
 @property SInt64 lBet;
+@property (strong) PBAppendableArray * vBetsArray;
 @end
 
 @implementation CowBoyBetInfo
@@ -2884,6 +2885,8 @@ static CowBoyBetInfos* defaultCowBoyBetInfosInstance = nil;
   hasLBet_ = !!value_;
 }
 @synthesize lBet;
+@synthesize vBetsArray;
+@dynamic vBets;
 - (id) init {
   if ((self = [super init])) {
     self.eBetPosition = BET_POSITIONBetPositionWinStatBoyWin;
@@ -2903,6 +2906,12 @@ static CowBoyBetInfo* defaultCowBoyBetInfoInstance = nil;
 - (CowBoyBetInfo*) defaultInstance {
   return defaultCowBoyBetInfoInstance;
 }
+- (PBArray *)vBets {
+  return vBetsArray;
+}
+- (SInt64)vBetsAtIndex:(NSUInteger)index {
+  return [vBetsArray int64AtIndex:index];
+}
 - (BOOL) isInitialized {
   if (!self.hasEBetPosition) {
     return NO;
@@ -2919,6 +2928,13 @@ static CowBoyBetInfo* defaultCowBoyBetInfoInstance = nil;
   if (self.hasLBet) {
     [output writeInt64:2 value:self.lBet];
   }
+  const NSUInteger vBetsArrayCount = self.vBetsArray.count;
+  if (vBetsArrayCount > 0) {
+    const SInt64 *values = (const SInt64 *)self.vBetsArray.data;
+    for (NSUInteger i = 0; i < vBetsArrayCount; ++i) {
+      [output writeInt64:3 value:values[i]];
+    }
+  }
   [self.unknownFields writeToCodedOutputStream:output];
 }
 - (SInt32) serializedSize {
@@ -2933,6 +2949,16 @@ static CowBoyBetInfo* defaultCowBoyBetInfoInstance = nil;
   }
   if (self.hasLBet) {
     size_ += computeInt64Size(2, self.lBet);
+  }
+  {
+    __block SInt32 dataSize = 0;
+    const NSUInteger count = self.vBetsArray.count;
+    const SInt64 *values = (const SInt64 *)self.vBetsArray.data;
+    for (NSUInteger i = 0; i < count; ++i) {
+      dataSize += computeInt64SizeNoTag(values[i]);
+    }
+    size_ += dataSize;
+    size_ += (SInt32)(1 * count);
   }
   size_ += self.unknownFields.serializedSize;
   memoizedSerializedSize = size_;
@@ -2975,6 +3001,9 @@ static CowBoyBetInfo* defaultCowBoyBetInfoInstance = nil;
   if (self.hasLBet) {
     [output appendFormat:@"%@%@: %@\n", indent, @"lBet", [NSNumber numberWithLongLong:self.lBet]];
   }
+  [self.vBetsArray enumerateObjectsUsingBlock:^(id obj, NSUInteger idx, BOOL *stop) {
+    [output appendFormat:@"%@%@: %@\n", indent, @"vBets", obj];
+  }];
   [self.unknownFields writeDescriptionTo:output withIndent:indent];
 }
 - (BOOL) isEqual:(id)other {
@@ -2990,6 +3019,7 @@ static CowBoyBetInfo* defaultCowBoyBetInfoInstance = nil;
       (!self.hasEBetPosition || self.eBetPosition == otherMessage.eBetPosition) &&
       self.hasLBet == otherMessage.hasLBet &&
       (!self.hasLBet || self.lBet == otherMessage.lBet) &&
+      [self.vBetsArray isEqualToArray:otherMessage.vBetsArray] &&
       (self.unknownFields == otherMessage.unknownFields || (self.unknownFields != nil && [self.unknownFields isEqual:otherMessage.unknownFields]));
 }
 - (NSUInteger) hash {
@@ -3000,6 +3030,9 @@ static CowBoyBetInfo* defaultCowBoyBetInfoInstance = nil;
   if (self.hasLBet) {
     hashCode = hashCode * 31 + [[NSNumber numberWithLongLong:self.lBet] hash];
   }
+  [self.vBetsArray enumerateObjectsUsingBlock:^(id obj, NSUInteger idx, BOOL *stop) {
+    hashCode = hashCode * 31 + [obj longValue];
+  }];
   hashCode = hashCode * 31 + [self.unknownFields hash];
   return hashCode;
 }
@@ -3049,6 +3082,13 @@ static CowBoyBetInfo* defaultCowBoyBetInfoInstance = nil;
   if (other.hasLBet) {
     [self setLBet:other.lBet];
   }
+  if (other.vBetsArray.count > 0) {
+    if (result.vBetsArray == nil) {
+      result.vBetsArray = [other.vBetsArray copy];
+    } else {
+      [result.vBetsArray appendArray:other.vBetsArray];
+    }
+  }
   [self mergeUnknownFields:other.unknownFields];
   return self;
 }
@@ -3081,6 +3121,10 @@ static CowBoyBetInfo* defaultCowBoyBetInfoInstance = nil;
       }
       case 16: {
         [self setLBet:[input readInt64]];
+        break;
+      }
+      case 24: {
+        [self addVBets:[input readInt64]];
         break;
       }
     }
@@ -3116,6 +3160,31 @@ static CowBoyBetInfo* defaultCowBoyBetInfoInstance = nil;
 - (CowBoyBetInfoBuilder*) clearLBet {
   result.hasLBet = NO;
   result.lBet = 0L;
+  return self;
+}
+- (PBAppendableArray *)vBets {
+  return result.vBetsArray;
+}
+- (SInt64)vBetsAtIndex:(NSUInteger)index {
+  return [result vBetsAtIndex:index];
+}
+- (CowBoyBetInfoBuilder *)addVBets:(SInt64)value {
+  if (result.vBetsArray == nil) {
+    result.vBetsArray = [PBAppendableArray arrayWithValueType:PBArrayValueTypeInt64];
+  }
+  [result.vBetsArray addInt64:value];
+  return self;
+}
+- (CowBoyBetInfoBuilder *)setVBetsArray:(NSArray *)array {
+  result.vBetsArray = [PBAppendableArray arrayWithArray:array valueType:PBArrayValueTypeInt64];
+  return self;
+}
+- (CowBoyBetInfoBuilder *)setVBetsValues:(const SInt64 *)values count:(NSUInteger)count {
+  result.vBetsArray = [PBAppendableArray arrayWithValues:values count:count valueType:PBArrayValueTypeInt64];
+  return self;
+}
+- (CowBoyBetInfoBuilder *)clearVBets {
+  result.vBetsArray = nil;
   return self;
 }
 @end
