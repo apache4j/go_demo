@@ -122,6 +122,7 @@ message CowBoyBetInfos{
 message CowBoyBetInfo{
    required BET_POSITION eBetPosition = 1;                              // 下注位置
    required int64 lBet = 2;                                             // 下注量
+   repeated int64 vBets = 3;                                            // 具体的下注数 lBet = sum(vBets), 服务器不使用本字段仅作留存
 }
 
 // 创建牛仔俱乐部局
