@@ -996,6 +996,7 @@ typedef enum {
   GAME_ROOM_MESSAGE_TYPEGameRoomMessageUnloadFaild = 35,
   GAME_ROOM_MESSAGE_TYPEGameRoomMessageUnloadStackNotEnough = 36,
   GAME_ROOM_MESSAGE_TYPEGameRoomMessageWinPot = 37,
+  GAME_ROOM_MESSAGE_TYPEGameRoomMessageBankBoomed = 38,
 } GAME_ROOM_MESSAGE_TYPE;
 
 BOOL GAME_ROOM_MESSAGE_TYPEIsValidValue(GAME_ROOM_MESSAGE_TYPE value);
