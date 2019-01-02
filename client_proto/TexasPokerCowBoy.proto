@@ -163,7 +163,8 @@ message SCEnterCowBoyGameRoomRsp{
     required ERROR_CODE_TYPE eErrCode = 1;                              // 错误码
     optional int64 uuid = 2;                                            // 操作人uuid
     optional int64 lGameRoomId = 3;                                     // 房间ID
-    optional CowBoyGameRoomInfo stCowBoyGameRoomInfo = 4;               // 最新的房间信息  
+    optional CowBoyGameRoomInfo stCowBoyGameRoomInfo = 4;               // 最新的房间信息 
+    optional int64 lRemainChipsInRoom = 5;                              // 该进入的玩家在当前房间的预存
 }
 
 // 在牛仔房间内带入筹码
@@ -221,6 +222,18 @@ message SCStandUpCowBoyGameRoomRsp{
     optional int64 lGameRoomId = 3;                                     // 房间ID
     optional CowBoyGameRoomInfo stCowBoyGameRoomInfo = 4;               // 最新的房间信息  
 }
+
+//通过牌局ID获取牌局信息
+message CSGetCowBoyGameRoomInfoByRoomID{
+    required int64 lRoomID=1;                                           //用户的uuid
+    optional int64 uuid=2;                                              //用户的uuid
+};
+
+message SCGetCowBoyGameRoomInfoByRoomIDRsp{
+    required ERROR_CODE_TYPE eErrCode = 1;                              //命令是否成功 0 成功 1 不成功
+    optional CowBoyGameRoomInfo stCowBoyGameRoomInfo=2;                 //房间信息
+    optional int64 lGameRoomID=3;                                       //牌局的id
+};
 
 // 牛仔游戏的房间状态变化
 message SCCowBoyGameRoomStateChange {

@@ -96,6 +96,8 @@
 @class CSGetChatRoomInfoByUuidBuilder;
 @class CSGetChatRoomUsersByRoomID;
 @class CSGetChatRoomUsersByRoomIDBuilder;
+@class CSGetCowBoyGameRoomInfoByRoomID;
+@class CSGetCowBoyGameRoomInfoByRoomIDBuilder;
 @class CSGetCrbBillInfoByBillID;
 @class CSGetCrbBillInfoByBillIDBuilder;
 @class CSGetCrbBillInfoByRoomID;
@@ -570,6 +572,8 @@
 @class SCGetChatRoomInfoByUuidRspBuilder;
 @class SCGetChatRoomUsersByRoomIDRsp;
 @class SCGetChatRoomUsersByRoomIDRspBuilder;
+@class SCGetCowBoyGameRoomInfoByRoomIDRsp;
+@class SCGetCowBoyGameRoomInfoByRoomIDRspBuilder;
 @class SCGetCrbBillInfoByBillIDRsp;
 @class SCGetCrbBillInfoByBillIDRspBuilder;
 @class SCGetCrbBillInfoByRoomIDRsp;
@@ -1909,10 +1913,12 @@ BOOL WIN_STATEIsValidValue(WIN_STATE value);
 @private
   BOOL hasUuid_:1;
   BOOL hasLGameRoomId_:1;
+  BOOL hasLRemainChipsInRoom_:1;
   BOOL hasStCowBoyGameRoomInfo_:1;
   BOOL hasEErrCode_:1;
   SInt64 uuid;
   SInt64 lGameRoomId;
+  SInt64 lRemainChipsInRoom;
   CowBoyGameRoomInfo* stCowBoyGameRoomInfo;
   ERROR_CODE_TYPE eErrCode;
 }
@@ -1920,10 +1926,12 @@ BOOL WIN_STATEIsValidValue(WIN_STATE value);
 - (BOOL) hasUuid;
 - (BOOL) hasLGameRoomId;
 - (BOOL) hasStCowBoyGameRoomInfo;
+- (BOOL) hasLRemainChipsInRoom;
 @property (readonly) ERROR_CODE_TYPE eErrCode;
 @property (readonly) SInt64 uuid;
 @property (readonly) SInt64 lGameRoomId;
 @property (readonly, strong) CowBoyGameRoomInfo* stCowBoyGameRoomInfo;
+@property (readonly) SInt64 lRemainChipsInRoom;
 
 + (SCEnterCowBoyGameRoomRsp*) defaultInstance;
 - (SCEnterCowBoyGameRoomRsp*) defaultInstance;
@@ -1981,6 +1989,11 @@ BOOL WIN_STATEIsValidValue(WIN_STATE value);
 - (SCEnterCowBoyGameRoomRspBuilder*) setStCowBoyGameRoomInfoBuilder:(CowBoyGameRoomInfoBuilder*) builderForValue;
 - (SCEnterCowBoyGameRoomRspBuilder*) mergeStCowBoyGameRoomInfo:(CowBoyGameRoomInfo*) value;
 - (SCEnterCowBoyGameRoomRspBuilder*) clearStCowBoyGameRoomInfo;
+
+- (BOOL) hasLRemainChipsInRoom;
+- (SInt64) lRemainChipsInRoom;
+- (SCEnterCowBoyGameRoomRspBuilder*) setLRemainChipsInRoom:(SInt64) value;
+- (SCEnterCowBoyGameRoomRspBuilder*) clearLRemainChipsInRoom;
 @end
 
 @interface CSBuyChipInCowBoyGameRoom : PBGeneratedMessage {
@@ -2563,6 +2576,133 @@ BOOL WIN_STATEIsValidValue(WIN_STATE value);
 - (SCStandUpCowBoyGameRoomRspBuilder*) setStCowBoyGameRoomInfoBuilder:(CowBoyGameRoomInfoBuilder*) builderForValue;
 - (SCStandUpCowBoyGameRoomRspBuilder*) mergeStCowBoyGameRoomInfo:(CowBoyGameRoomInfo*) value;
 - (SCStandUpCowBoyGameRoomRspBuilder*) clearStCowBoyGameRoomInfo;
+@end
+
+@interface CSGetCowBoyGameRoomInfoByRoomID : PBGeneratedMessage {
+@private
+  BOOL hasLRoomId_:1;
+  BOOL hasUuid_:1;
+  SInt64 lRoomId;
+  SInt64 uuid;
+}
+- (BOOL) hasLRoomId;
+- (BOOL) hasUuid;
+@property (readonly) SInt64 lRoomId;
+@property (readonly) SInt64 uuid;
+
++ (CSGetCowBoyGameRoomInfoByRoomID*) defaultInstance;
+- (CSGetCowBoyGameRoomInfoByRoomID*) defaultInstance;
+
+- (BOOL) isInitialized;
+- (void) writeToCodedOutputStream:(PBCodedOutputStream*) output;
+- (CSGetCowBoyGameRoomInfoByRoomIDBuilder*) builder;
++ (CSGetCowBoyGameRoomInfoByRoomIDBuilder*) builder;
++ (CSGetCowBoyGameRoomInfoByRoomIDBuilder*) builderWithPrototype:(CSGetCowBoyGameRoomInfoByRoomID*) prototype;
+- (CSGetCowBoyGameRoomInfoByRoomIDBuilder*) toBuilder;
+
++ (CSGetCowBoyGameRoomInfoByRoomID*) parseFromData:(NSData*) data;
++ (CSGetCowBoyGameRoomInfoByRoomID*) parseFromData:(NSData*) data extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
++ (CSGetCowBoyGameRoomInfoByRoomID*) parseFromInputStream:(NSInputStream*) input;
++ (CSGetCowBoyGameRoomInfoByRoomID*) parseFromInputStream:(NSInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
++ (CSGetCowBoyGameRoomInfoByRoomID*) parseFromCodedInputStream:(PBCodedInputStream*) input;
++ (CSGetCowBoyGameRoomInfoByRoomID*) parseFromCodedInputStream:(PBCodedInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
+@end
+
+@interface CSGetCowBoyGameRoomInfoByRoomIDBuilder : PBGeneratedMessageBuilder {
+@private
+  CSGetCowBoyGameRoomInfoByRoomID* result;
+}
+
+- (CSGetCowBoyGameRoomInfoByRoomID*) defaultInstance;
+
+- (CSGetCowBoyGameRoomInfoByRoomIDBuilder*) clear;
+- (CSGetCowBoyGameRoomInfoByRoomIDBuilder*) clone;
+
+- (CSGetCowBoyGameRoomInfoByRoomID*) build;
+- (CSGetCowBoyGameRoomInfoByRoomID*) buildPartial;
+
+- (CSGetCowBoyGameRoomInfoByRoomIDBuilder*) mergeFrom:(CSGetCowBoyGameRoomInfoByRoomID*) other;
+- (CSGetCowBoyGameRoomInfoByRoomIDBuilder*) mergeFromCodedInputStream:(PBCodedInputStream*) input;
+- (CSGetCowBoyGameRoomInfoByRoomIDBuilder*) mergeFromCodedInputStream:(PBCodedInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
+
+- (BOOL) hasLRoomId;
+- (SInt64) lRoomId;
+- (CSGetCowBoyGameRoomInfoByRoomIDBuilder*) setLRoomId:(SInt64) value;
+- (CSGetCowBoyGameRoomInfoByRoomIDBuilder*) clearLRoomId;
+
+- (BOOL) hasUuid;
+- (SInt64) uuid;
+- (CSGetCowBoyGameRoomInfoByRoomIDBuilder*) setUuid:(SInt64) value;
+- (CSGetCowBoyGameRoomInfoByRoomIDBuilder*) clearUuid;
+@end
+
+@interface SCGetCowBoyGameRoomInfoByRoomIDRsp : PBGeneratedMessage {
+@private
+  BOOL hasLGameRoomId_:1;
+  BOOL hasStCowBoyGameRoomInfo_:1;
+  BOOL hasEErrCode_:1;
+  SInt64 lGameRoomId;
+  CowBoyGameRoomInfo* stCowBoyGameRoomInfo;
+  ERROR_CODE_TYPE eErrCode;
+}
+- (BOOL) hasEErrCode;
+- (BOOL) hasStCowBoyGameRoomInfo;
+- (BOOL) hasLGameRoomId;
+@property (readonly) ERROR_CODE_TYPE eErrCode;
+@property (readonly, strong) CowBoyGameRoomInfo* stCowBoyGameRoomInfo;
+@property (readonly) SInt64 lGameRoomId;
+
++ (SCGetCowBoyGameRoomInfoByRoomIDRsp*) defaultInstance;
+- (SCGetCowBoyGameRoomInfoByRoomIDRsp*) defaultInstance;
+
+- (BOOL) isInitialized;
+- (void) writeToCodedOutputStream:(PBCodedOutputStream*) output;
+- (SCGetCowBoyGameRoomInfoByRoomIDRspBuilder*) builder;
++ (SCGetCowBoyGameRoomInfoByRoomIDRspBuilder*) builder;
++ (SCGetCowBoyGameRoomInfoByRoomIDRspBuilder*) builderWithPrototype:(SCGetCowBoyGameRoomInfoByRoomIDRsp*) prototype;
+- (SCGetCowBoyGameRoomInfoByRoomIDRspBuilder*) toBuilder;
+
++ (SCGetCowBoyGameRoomInfoByRoomIDRsp*) parseFromData:(NSData*) data;
++ (SCGetCowBoyGameRoomInfoByRoomIDRsp*) parseFromData:(NSData*) data extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
++ (SCGetCowBoyGameRoomInfoByRoomIDRsp*) parseFromInputStream:(NSInputStream*) input;
++ (SCGetCowBoyGameRoomInfoByRoomIDRsp*) parseFromInputStream:(NSInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
++ (SCGetCowBoyGameRoomInfoByRoomIDRsp*) parseFromCodedInputStream:(PBCodedInputStream*) input;
++ (SCGetCowBoyGameRoomInfoByRoomIDRsp*) parseFromCodedInputStream:(PBCodedInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
+@end
+
+@interface SCGetCowBoyGameRoomInfoByRoomIDRspBuilder : PBGeneratedMessageBuilder {
+@private
+  SCGetCowBoyGameRoomInfoByRoomIDRsp* result;
+}
+
+- (SCGetCowBoyGameRoomInfoByRoomIDRsp*) defaultInstance;
+
+- (SCGetCowBoyGameRoomInfoByRoomIDRspBuilder*) clear;
+- (SCGetCowBoyGameRoomInfoByRoomIDRspBuilder*) clone;
+
+- (SCGetCowBoyGameRoomInfoByRoomIDRsp*) build;
+- (SCGetCowBoyGameRoomInfoByRoomIDRsp*) buildPartial;
+
+- (SCGetCowBoyGameRoomInfoByRoomIDRspBuilder*) mergeFrom:(SCGetCowBoyGameRoomInfoByRoomIDRsp*) other;
+- (SCGetCowBoyGameRoomInfoByRoomIDRspBuilder*) mergeFromCodedInputStream:(PBCodedInputStream*) input;
+- (SCGetCowBoyGameRoomInfoByRoomIDRspBuilder*) mergeFromCodedInputStream:(PBCodedInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
+
+- (BOOL) hasEErrCode;
+- (ERROR_CODE_TYPE) eErrCode;
+- (SCGetCowBoyGameRoomInfoByRoomIDRspBuilder*) setEErrCode:(ERROR_CODE_TYPE) value;
+- (SCGetCowBoyGameRoomInfoByRoomIDRspBuilder*) clearEErrCode;
+
+- (BOOL) hasStCowBoyGameRoomInfo;
+- (CowBoyGameRoomInfo*) stCowBoyGameRoomInfo;
+- (SCGetCowBoyGameRoomInfoByRoomIDRspBuilder*) setStCowBoyGameRoomInfo:(CowBoyGameRoomInfo*) value;
+- (SCGetCowBoyGameRoomInfoByRoomIDRspBuilder*) setStCowBoyGameRoomInfoBuilder:(CowBoyGameRoomInfoBuilder*) builderForValue;
+- (SCGetCowBoyGameRoomInfoByRoomIDRspBuilder*) mergeStCowBoyGameRoomInfo:(CowBoyGameRoomInfo*) value;
+- (SCGetCowBoyGameRoomInfoByRoomIDRspBuilder*) clearStCowBoyGameRoomInfo;
+
+- (BOOL) hasLGameRoomId;
+- (SInt64) lGameRoomId;
+- (SCGetCowBoyGameRoomInfoByRoomIDRspBuilder*) setLGameRoomId:(SInt64) value;
+- (SCGetCowBoyGameRoomInfoByRoomIDRspBuilder*) clearLGameRoomId;
 @end
 
 @interface SCCowBoyGameRoomStateChange : PBGeneratedMessage {

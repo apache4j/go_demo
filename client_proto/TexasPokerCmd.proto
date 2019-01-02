@@ -371,6 +371,7 @@ enum TEXAS_CMD{
     Cmd_CSBetInCowBoyGameRoom = 371;                     // 牛仔下注
     Cmd_CSGetAllCowBoyGameRoomHandHistory = 372;         // 拉取牛仔房间全部历史手的胜负
     Cmd_CSStandUpCowBoyGameRoom = 373;                   // 牛仔站起
+    Cmd_CSGetCowBoyGameRoomInfoByRoomID = 374;           // 获取牛仔房间信息
    
  
 
@@ -733,6 +734,7 @@ enum TEXAS_CMD{
     Cmd_SCBetInCowBoyGameRoomRsp = 10371;                    //牛仔下注
     Cmd_SCGetAllCowBoyGameRoomHandHistoryRsp = 10372;        //拉取牛仔房间全部历史手的胜负
     Cmd_SCStandUpCowBoyGameRoomRsp = 10373;                  //牛仔站起
+    Cmd_SCGetCowBoyGameRoomInfoByRoomIDRsp = 10374;          //获取牛仔房间信息
 
 
     //小游戏
