@@ -56,6 +56,7 @@ message EnterCowBoyGameRoomResponse{
     optional int64 uuid = 2;                                        // 进入的玩家的uuid
     optional int64 lGameRoomId = 3;                                 // 进入的房间Id
     optional CowBoyGameRoomInfo stCowBoyGameRoomInfo = 4;           // 最新的牛仔房间信息
+    optional int64 lRemainChipsInRoom = 5;                          // 该进入的玩家在当前房间的预存
 }
 
 // 加入游戏 已经进入房间后，需要买入并加入游戏后才可以下注
