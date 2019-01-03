@@ -1021,6 +1021,7 @@ BOOL WIN_STATEIsValidValue(WIN_STATE value);
   BOOL hasLBetStartTime_:1;
   BOOL hasIHandId_:1;
   BOOL hasIsRoomStateChange_:1;
+  BOOL hasIsBoom_:1;
   BOOL hasStCowBoyGameRoomBaseInfo_:1;
   BOOL hasStCowBoyBankInfo_:1;
   BOOL hasStCowBoyBetInfos_:1;
@@ -1028,6 +1029,7 @@ BOOL WIN_STATEIsValidValue(WIN_STATE value);
   SInt64 lBetStartTime;
   SInt32 iHandId;
   SInt32 isRoomStateChange;
+  SInt32 isBoom;
   CowBoyGameRoomBaseInfo* stCowBoyGameRoomBaseInfo;
   CowBoyBankInfo* stCowBoyBankInfo;
   CowBoyBetInfos* stCowBoyBetInfos;
@@ -1046,6 +1048,7 @@ BOOL WIN_STATEIsValidValue(WIN_STATE value);
 - (BOOL) hasLBetStartTime;
 - (BOOL) hasStCowBoyBetInfos;
 - (BOOL) hasIsRoomStateChange;
+- (BOOL) hasIsBoom;
 @property (readonly, strong) CowBoyGameRoomBaseInfo* stCowBoyGameRoomBaseInfo;
 @property (readonly, strong) NSArray * vCowBoyUserGameInfoNet;
 @property (readonly, strong) PBArray * vStandByUuid;
@@ -1059,6 +1062,7 @@ BOOL WIN_STATEIsValidValue(WIN_STATE value);
 @property (readonly, strong) PBArray * vWinBetPosition;
 @property (readonly, strong) CowBoyBetInfos* stCowBoyBetInfos;
 @property (readonly) SInt32 isRoomStateChange;
+@property (readonly) SInt32 isBoom;
 - (CowBoyUserGameInfoNet*)vCowBoyUserGameInfoNetAtIndex:(NSUInteger)index;
 - (SInt64)vStandByUuidAtIndex:(NSUInteger)index;
 - (SInt32)vTableCardsAtIndex:(NSUInteger)index;
@@ -1182,6 +1186,11 @@ BOOL WIN_STATEIsValidValue(WIN_STATE value);
 - (SInt32) isRoomStateChange;
 - (CowBoyGameRoomInfoBuilder*) setIsRoomStateChange:(SInt32) value;
 - (CowBoyGameRoomInfoBuilder*) clearIsRoomStateChange;
+
+- (BOOL) hasIsBoom;
+- (SInt32) isBoom;
+- (CowBoyGameRoomInfoBuilder*) setIsBoom:(SInt32) value;
+- (CowBoyGameRoomInfoBuilder*) clearIsBoom;
 @end
 
 @interface CowBoyBankInfo : PBGeneratedMessage {
