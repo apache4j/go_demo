@@ -83,6 +83,7 @@ message CowBoyGameRoomInfo{
     repeated BET_POSITION vWinBetPosition = 11;                         // 当手命中区域 
     optional CowBoyBetInfos stCowBoyBetInfos = 12;                      // 当手牌桌上下注信息
     optional int32 isRoomStateChange = 13;                              // 是否为房间状态变化
+    optional int32 isBoom = 14;                                         // 是否爆庄 0没爆 1爆了
 }
 
 // 庄家信息
