@@ -977,7 +977,7 @@ service CMSService {
     rpc getCMSClubManagers(GetCMSClubManagersRequest) returns (GetCMSClubManagersResponse);
     rpc setCMSClubUserLevel(SetCMSClubUserLevelRequest) returns (SetCMSClubUserLevelResponse);
     rpc pushClubMessage(PushClubMessageRequest) returns (PushClubMessageResponse);
-    rpc updateCMSClubStatus(UpdateCMSClubStatusRequest) returns(UpdateCMSClubStatusRequest);
+    rpc updateCMSClubStatus(UpdateCMSClubStatusRequest) returns(UpdateCMSClubStatusResponse);
     
     rpc confirmClubBuyLevel(ConfirmClubBuyLevelRequest) returns(ConfirmClubBuyLevelResponse);
 
