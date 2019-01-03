@@ -111,6 +111,7 @@ message CowBoyUserGameInfoNet {
     optional int64 lBuyinTime = 9;                                      // 发起请求带入的时间
     optional int64 lCurrentHandWinChip = 10;                            // 当手赢了多少（不计已押注量，为每个命中区域筹码 * 赔率的和）
     optional CowBoyBetInfos stCowBoyBetInfos = 11;                      // 当手玩家下注信息
+    optional int32 iHandsSinceLastBet = 12;                             // 玩家最后一次下注距今手数 
 }
 
 // 牛仔游戏房间中押注结构体 
