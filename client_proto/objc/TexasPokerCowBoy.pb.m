@@ -2027,6 +2027,7 @@ static CowBoyHandResultInfo* defaultCowBoyHandResultInfoInstance = nil;
 @property SInt64 lBuyinTime;
 @property SInt64 lCurrentHandWinChip;
 @property (strong) CowBoyBetInfos* stCowBoyBetInfos;
+@property SInt32 iHandsSinceLastBet;
 @end
 
 @implementation CowBoyUserGameInfoNet
@@ -2101,6 +2102,13 @@ static CowBoyHandResultInfo* defaultCowBoyHandResultInfoInstance = nil;
   hasStCowBoyBetInfos_ = !!value_;
 }
 @synthesize stCowBoyBetInfos;
+- (BOOL) hasIHandsSinceLastBet {
+  return !!hasIHandsSinceLastBet_;
+}
+- (void) setHasIHandsSinceLastBet:(BOOL) value_ {
+  hasIHandsSinceLastBet_ = !!value_;
+}
+@synthesize iHandsSinceLastBet;
 - (id) init {
   if ((self = [super init])) {
     self.stUserBaseInfoNet = [UserBaseInfoNet defaultInstance];
@@ -2113,6 +2121,7 @@ static CowBoyHandResultInfo* defaultCowBoyHandResultInfoInstance = nil;
     self.lBuyinTime = 0L;
     self.lCurrentHandWinChip = 0L;
     self.stCowBoyBetInfos = [CowBoyBetInfos defaultInstance];
+    self.iHandsSinceLastBet = 0;
   }
   return self;
 }
@@ -2176,6 +2185,9 @@ static CowBoyUserGameInfoNet* defaultCowBoyUserGameInfoNetInstance = nil;
   if (self.hasStCowBoyBetInfos) {
     [output writeMessage:11 value:self.stCowBoyBetInfos];
   }
+  if (self.hasIHandsSinceLastBet) {
+    [output writeInt32:12 value:self.iHandsSinceLastBet];
+  }
   [self.unknownFields writeToCodedOutputStream:output];
 }
 - (SInt32) serializedSize {
@@ -2214,6 +2226,9 @@ static CowBoyUserGameInfoNet* defaultCowBoyUserGameInfoNetInstance = nil;
   }
   if (self.hasStCowBoyBetInfos) {
     size_ += computeMessageSize(11, self.stCowBoyBetInfos);
+  }
+  if (self.hasIHandsSinceLastBet) {
+    size_ += computeInt32Size(12, self.iHandsSinceLastBet);
   }
   size_ += self.unknownFields.serializedSize;
   memoizedSerializedSize = size_;
@@ -2286,6 +2301,9 @@ static CowBoyUserGameInfoNet* defaultCowBoyUserGameInfoNetInstance = nil;
                          withIndent:[NSString stringWithFormat:@"%@  ", indent]];
     [output appendFormat:@"%@}\n", indent];
   }
+  if (self.hasIHandsSinceLastBet) {
+    [output appendFormat:@"%@%@: %@\n", indent, @"iHandsSinceLastBet", [NSNumber numberWithInteger:self.iHandsSinceLastBet]];
+  }
   [self.unknownFields writeDescriptionTo:output withIndent:indent];
 }
 - (BOOL) isEqual:(id)other {
@@ -2317,6 +2335,8 @@ static CowBoyUserGameInfoNet* defaultCowBoyUserGameInfoNetInstance = nil;
       (!self.hasLCurrentHandWinChip || self.lCurrentHandWinChip == otherMessage.lCurrentHandWinChip) &&
       self.hasStCowBoyBetInfos == otherMessage.hasStCowBoyBetInfos &&
       (!self.hasStCowBoyBetInfos || [self.stCowBoyBetInfos isEqual:otherMessage.stCowBoyBetInfos]) &&
+      self.hasIHandsSinceLastBet == otherMessage.hasIHandsSinceLastBet &&
+      (!self.hasIHandsSinceLastBet || self.iHandsSinceLastBet == otherMessage.iHandsSinceLastBet) &&
       (self.unknownFields == otherMessage.unknownFields || (self.unknownFields != nil && [self.unknownFields isEqual:otherMessage.unknownFields]));
 }
 - (NSUInteger) hash {
@@ -2350,6 +2370,9 @@ static CowBoyUserGameInfoNet* defaultCowBoyUserGameInfoNetInstance = nil;
   }
   if (self.hasStCowBoyBetInfos) {
     hashCode = hashCode * 31 + [self.stCowBoyBetInfos hash];
+  }
+  if (self.hasIHandsSinceLastBet) {
+    hashCode = hashCode * 31 + [[NSNumber numberWithInteger:self.iHandsSinceLastBet] hash];
   }
   hashCode = hashCode * 31 + [self.unknownFields hash];
   return hashCode;
@@ -2424,6 +2447,9 @@ static CowBoyUserGameInfoNet* defaultCowBoyUserGameInfoNetInstance = nil;
   if (other.hasStCowBoyBetInfos) {
     [self mergeStCowBoyBetInfos:other.stCowBoyBetInfos];
   }
+  if (other.hasIHandsSinceLastBet) {
+    [self setIHandsSinceLastBet:other.iHandsSinceLastBet];
+  }
   [self mergeUnknownFields:other.unknownFields];
   return self;
 }
@@ -2493,6 +2519,10 @@ static CowBoyUserGameInfoNet* defaultCowBoyUserGameInfoNetInstance = nil;
         }
         [input readMessage:subBuilder extensionRegistry:extensionRegistry];
         [self setStCowBoyBetInfos:[subBuilder buildPartial]];
+        break;
+      }
+      case 96: {
+        [self setIHandsSinceLastBet:[input readInt32]];
         break;
       }
     }
@@ -2684,6 +2714,22 @@ static CowBoyUserGameInfoNet* defaultCowBoyUserGameInfoNetInstance = nil;
 - (CowBoyUserGameInfoNetBuilder*) clearStCowBoyBetInfos {
   result.hasStCowBoyBetInfos = NO;
   result.stCowBoyBetInfos = [CowBoyBetInfos defaultInstance];
+  return self;
+}
+- (BOOL) hasIHandsSinceLastBet {
+  return result.hasIHandsSinceLastBet;
+}
+- (SInt32) iHandsSinceLastBet {
+  return result.iHandsSinceLastBet;
+}
+- (CowBoyUserGameInfoNetBuilder*) setIHandsSinceLastBet:(SInt32) value {
+  result.hasIHandsSinceLastBet = YES;
+  result.iHandsSinceLastBet = value;
+  return self;
+}
+- (CowBoyUserGameInfoNetBuilder*) clearIHandsSinceLastBet {
+  result.hasIHandsSinceLastBet = NO;
+  result.iHandsSinceLastBet = 0;
   return self;
 }
 @end

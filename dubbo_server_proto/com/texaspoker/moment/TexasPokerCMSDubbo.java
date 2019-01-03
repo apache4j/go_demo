@@ -88819,12 +88819,12 @@ public final class TexasPokerCMSDubbo {
           com.google.protobuf.RpcCallback<com.texaspoker.moment.TexasPokerCMSDubbo.PushClubMessageResponse> done);
 
       /**
-       * <code>rpc updateCMSClubStatus(.texaspoker.UpdateCMSClubStatusRequest) returns (.texaspoker.UpdateCMSClubStatusRequest);</code>
+       * <code>rpc updateCMSClubStatus(.texaspoker.UpdateCMSClubStatusRequest) returns (.texaspoker.UpdateCMSClubStatusResponse);</code>
        */
       public abstract void updateCMSClubStatus(
           com.google.protobuf.RpcController controller,
           com.texaspoker.moment.TexasPokerCMSDubbo.UpdateCMSClubStatusRequest request,
-          com.google.protobuf.RpcCallback<com.texaspoker.moment.TexasPokerCMSDubbo.UpdateCMSClubStatusRequest> done);
+          com.google.protobuf.RpcCallback<com.texaspoker.moment.TexasPokerCMSDubbo.UpdateCMSClubStatusResponse> done);
 
       /**
        * <code>rpc confirmClubBuyLevel(.texaspoker.ConfirmClubBuyLevelRequest) returns (.texaspoker.ConfirmClubBuyLevelResponse);</code>
@@ -89223,7 +89223,7 @@ public final class TexasPokerCMSDubbo {
         public  void updateCMSClubStatus(
             com.google.protobuf.RpcController controller,
             com.texaspoker.moment.TexasPokerCMSDubbo.UpdateCMSClubStatusRequest request,
-            com.google.protobuf.RpcCallback<com.texaspoker.moment.TexasPokerCMSDubbo.UpdateCMSClubStatusRequest> done) {
+            com.google.protobuf.RpcCallback<com.texaspoker.moment.TexasPokerCMSDubbo.UpdateCMSClubStatusResponse> done) {
           impl.updateCMSClubStatus(controller, request, done);
         }
 
@@ -89696,7 +89696,7 @@ public final class TexasPokerCMSDubbo {
             case 20:
               return com.texaspoker.moment.TexasPokerCMSDubbo.PushClubMessageResponse.getDefaultInstance();
             case 21:
-              return com.texaspoker.moment.TexasPokerCMSDubbo.UpdateCMSClubStatusRequest.getDefaultInstance();
+              return com.texaspoker.moment.TexasPokerCMSDubbo.UpdateCMSClubStatusResponse.getDefaultInstance();
             case 22:
               return com.texaspoker.moment.TexasPokerCMSDubbo.ConfirmClubBuyLevelResponse.getDefaultInstance();
             case 23:
@@ -89922,12 +89922,12 @@ public final class TexasPokerCMSDubbo {
         com.google.protobuf.RpcCallback<com.texaspoker.moment.TexasPokerCMSDubbo.PushClubMessageResponse> done);
 
     /**
-     * <code>rpc updateCMSClubStatus(.texaspoker.UpdateCMSClubStatusRequest) returns (.texaspoker.UpdateCMSClubStatusRequest);</code>
+     * <code>rpc updateCMSClubStatus(.texaspoker.UpdateCMSClubStatusRequest) returns (.texaspoker.UpdateCMSClubStatusResponse);</code>
      */
     public abstract void updateCMSClubStatus(
         com.google.protobuf.RpcController controller,
         com.texaspoker.moment.TexasPokerCMSDubbo.UpdateCMSClubStatusRequest request,
-        com.google.protobuf.RpcCallback<com.texaspoker.moment.TexasPokerCMSDubbo.UpdateCMSClubStatusRequest> done);
+        com.google.protobuf.RpcCallback<com.texaspoker.moment.TexasPokerCMSDubbo.UpdateCMSClubStatusResponse> done);
 
     /**
      * <code>rpc confirmClubBuyLevel(.texaspoker.ConfirmClubBuyLevelRequest) returns (.texaspoker.ConfirmClubBuyLevelResponse);</code>
@@ -90278,7 +90278,7 @@ public final class TexasPokerCMSDubbo {
           return;
         case 21:
           this.updateCMSClubStatus(controller, (com.texaspoker.moment.TexasPokerCMSDubbo.UpdateCMSClubStatusRequest)request,
-            com.google.protobuf.RpcUtil.<com.texaspoker.moment.TexasPokerCMSDubbo.UpdateCMSClubStatusRequest>specializeCallback(
+            com.google.protobuf.RpcUtil.<com.texaspoker.moment.TexasPokerCMSDubbo.UpdateCMSClubStatusResponse>specializeCallback(
               done));
           return;
         case 22:
@@ -90564,7 +90564,7 @@ public final class TexasPokerCMSDubbo {
         case 20:
           return com.texaspoker.moment.TexasPokerCMSDubbo.PushClubMessageResponse.getDefaultInstance();
         case 21:
-          return com.texaspoker.moment.TexasPokerCMSDubbo.UpdateCMSClubStatusRequest.getDefaultInstance();
+          return com.texaspoker.moment.TexasPokerCMSDubbo.UpdateCMSClubStatusResponse.getDefaultInstance();
         case 22:
           return com.texaspoker.moment.TexasPokerCMSDubbo.ConfirmClubBuyLevelResponse.getDefaultInstance();
         case 23:
@@ -90952,16 +90952,16 @@ public final class TexasPokerCMSDubbo {
       public  void updateCMSClubStatus(
           com.google.protobuf.RpcController controller,
           com.texaspoker.moment.TexasPokerCMSDubbo.UpdateCMSClubStatusRequest request,
-          com.google.protobuf.RpcCallback<com.texaspoker.moment.TexasPokerCMSDubbo.UpdateCMSClubStatusRequest> done) {
+          com.google.protobuf.RpcCallback<com.texaspoker.moment.TexasPokerCMSDubbo.UpdateCMSClubStatusResponse> done) {
         channel.callMethod(
           getDescriptor().getMethods().get(21),
           controller,
           request,
-          com.texaspoker.moment.TexasPokerCMSDubbo.UpdateCMSClubStatusRequest.getDefaultInstance(),
+          com.texaspoker.moment.TexasPokerCMSDubbo.UpdateCMSClubStatusResponse.getDefaultInstance(),
           com.google.protobuf.RpcUtil.generalizeCallback(
             done,
-            com.texaspoker.moment.TexasPokerCMSDubbo.UpdateCMSClubStatusRequest.class,
-            com.texaspoker.moment.TexasPokerCMSDubbo.UpdateCMSClubStatusRequest.getDefaultInstance()));
+            com.texaspoker.moment.TexasPokerCMSDubbo.UpdateCMSClubStatusResponse.class,
+            com.texaspoker.moment.TexasPokerCMSDubbo.UpdateCMSClubStatusResponse.getDefaultInstance()));
       }
 
       public  void confirmClubBuyLevel(
@@ -91436,7 +91436,7 @@ public final class TexasPokerCMSDubbo {
           com.texaspoker.moment.TexasPokerCMSDubbo.PushClubMessageRequest request)
           throws com.google.protobuf.ServiceException;
 
-      public com.texaspoker.moment.TexasPokerCMSDubbo.UpdateCMSClubStatusRequest updateCMSClubStatus(
+      public com.texaspoker.moment.TexasPokerCMSDubbo.UpdateCMSClubStatusResponse updateCMSClubStatus(
           com.google.protobuf.RpcController controller,
           com.texaspoker.moment.TexasPokerCMSDubbo.UpdateCMSClubStatusRequest request)
           throws com.google.protobuf.ServiceException;
@@ -91821,15 +91821,15 @@ public final class TexasPokerCMSDubbo {
       }
 
 
-      public com.texaspoker.moment.TexasPokerCMSDubbo.UpdateCMSClubStatusRequest updateCMSClubStatus(
+      public com.texaspoker.moment.TexasPokerCMSDubbo.UpdateCMSClubStatusResponse updateCMSClubStatus(
           com.google.protobuf.RpcController controller,
           com.texaspoker.moment.TexasPokerCMSDubbo.UpdateCMSClubStatusRequest request)
           throws com.google.protobuf.ServiceException {
-        return (com.texaspoker.moment.TexasPokerCMSDubbo.UpdateCMSClubStatusRequest) channel.callBlockingMethod(
+        return (com.texaspoker.moment.TexasPokerCMSDubbo.UpdateCMSClubStatusResponse) channel.callBlockingMethod(
           getDescriptor().getMethods().get(21),
           controller,
           request,
-          com.texaspoker.moment.TexasPokerCMSDubbo.UpdateCMSClubStatusRequest.getDefaultInstance());
+          com.texaspoker.moment.TexasPokerCMSDubbo.UpdateCMSClubStatusResponse.getDefaultInstance());
       }
 
 
@@ -92959,7 +92959,7 @@ public final class TexasPokerCMSDubbo {
       "NG\020\003\022\020\n\014CMS_DEEP_SNG\020\004*\202\001\n\021CMS_OFC_ROOM_" +
       "TYPE\022!\n\035CMS_OFC_PROGRESSIVE_MODE_NONE\020\001\022" +
       "#\n\037CMS_OFC_PROGRESSIVE_MODE_SINGLE\020\002\022%\n!" +
-      "CMS_OFC_PROGRESSIVE_MODE_MULTIPLE\020\0032\276\"\n\n" +
+      "CMS_OFC_PROGRESSIVE_MODE_MULTIPLE\020\0032\277\"\n\n" +
       "CMSService\022W\n\016removeClubUser\022!.texaspoke" +
       "r.RemoveClubUserRequest\032\".texaspoker.Rem" +
       "oveClubUserResponse\022N\n\013setClubFund\022\036.tex" +
@@ -93008,70 +93008,70 @@ public final class TexasPokerCMSDubbo {
       "\032\'.texaspoker.SetCMSClubUserLevelRespons" +
       "e\022Z\n\017pushClubMessage\022\".texaspoker.PushCl" +
       "ubMessageRequest\032#.texaspoker.PushClubMe" +
-      "ssageResponse\022e\n\023updateCMSClubStatus\022&.t" +
-      "exaspoker.UpdateCMSClubStatusRequest\032&.t" +
-      "exaspoker.UpdateCMSClubStatusRequest\022f\n\023" +
-      "confirmClubBuyLevel\022&.texaspoker.Confirm" +
-      "ClubBuyLevelRequest\032\'.texaspoker.Confirm" +
-      "ClubBuyLevelResponse\022N\n\013addClubFund\022\036.te",
-      "xaspoker.AddClubFundRequest\032\037.texaspoker" +
-      ".AddClubFundResponse\022o\n\026getCMSUserInfoBy" +
-      "Showid\022).texaspoker.GetCMSUserInfoByShow" +
-      "idRequest\032*.texaspoker.GetCMSUserInfoByS" +
-      "howidResponse\022W\n\016setClubDiamond\022!.texasp" +
-      "oker.SetClubDiamondRequest\032\".texaspoker." +
-      "SetClubDiamondResponse\022K\n\nremarkUser\022\035.t" +
-      "exaspoker.RemarkUserRequest\032\036.texaspoker" +
-      ".RemarkUserResponse\022N\n\013setUserInfo\022\036.tex" +
-      "aspoker.SetUserInfoRequest\032\037.texaspoker.",
-      "SetUserInfoResponse\022Z\n\017getClubGameInfo\022\"" +
-      ".texaspoker.GetClubGameInfoRequest\032#.tex" +
-      "aspoker.GetClubGameInfoResponse\022]\n\020setCl" +
-      "ubClearTime\022#.texaspoker.SetClubClearTim" +
-      "eRequest\032$.texaspoker.SetClubClearTimeRe" +
-      "sponse\022T\n\rgetLeagueInfo\022 .texaspoker.Get" +
-      "LeagueInfoRequest\032!.texaspoker.GetLeague" +
-      "InfoResponse\022r\n\027setDiamondToClubGemFund\022" +
-      "*.texaspoker.SetDiamondToClubGemFundRequ" +
-      "est\032+.texaspoker.SetDiamondToClubGemFund",
-      "Response\022T\n\rgetCMSPotInfo\022 .texaspoker.G" +
-      "etCmsPotInfoRequest\032!.texaspoker.GetCmsP" +
-      "otInfoResponse\022]\n\020updateCMSPotInfo\022#.tex" +
-      "aspoker.UpdateCmsPotInfoRequest\032$.texasp" +
-      "oker.UpdateCmsPotInfoResponse\022r\n\027setCred" +
-      "itLeagueReDistri\022*.texaspoker.SetCreditL" +
-      "eagueReDistriRequest\032+.texaspoker.SetCre" +
-      "ditLeagueReDistriResponse\022o\n\026setCreditCl" +
-      "ubDrawRatio\022).texaspoker.SetCreditClubDr" +
-      "awRatioRequest\032*.texaspoker.SetCreditClu",
-      "bDrawRatioResponse\022`\n\021addCreditClubCoin\022" +
-      "$.texaspoker.AddCreditClubCoinRequest\032%." +
-      "texaspoker.AddCreditClubCoinResponse\022`\n\021" +
-      "addCreditUserCoin\022$.texaspoker.AddCredit" +
-      "UserCoinRequest\032%.texaspoker.AddCreditUs" +
-      "erCoinResponse\022i\n\024setCreditClubPercent\022\'" +
-      ".texaspoker.SetCreditClubPercentRequest\032" +
-      "(.texaspoker.SetCreditClubPercentRespons" +
-      "e\022l\n\025setCreditClubMaxValue\022(.texaspoker." +
-      "SetCreditClubMaxValueRequest\032).texaspoke",
-      "r.SetCreditClubMaxValueResponse\022Z\n\017knick" +
-      "CreditClub\022\".texaspoker.KnickCreditClubR" +
-      "equest\032#.texaspoker.KnickCreditClubRespo" +
-      "nse\022o\n\026setCreditClubFrozenTag\022).texaspok" +
-      "er.SetCreditClubFrozenTagRequest\032*.texas" +
-      "poker.SetCreditClubFrozenTagResponse\022{\n\032" +
-      "getCreditClubClearTimeData\022-.texaspoker." +
-      "GetCreditClubClearTimeDataRequest\032..texa" +
-      "spoker.GetCreditClubClearTimeDataRespons" +
-      "e\022Z\n\017setCMSAgentUser\022\".texaspoker.SetCMS",
-      "AgentUserRequest\032#.texaspoker.SetCMSAgen" +
-      "tUserResponse\022`\n\021setCMSUpAgentUser\022$.tex" +
-      "aspoker.SetCMSUpAgentUserRequest\032%.texas" +
-      "poker.SetCMSUpAgentUserResponse\022c\n\022delet" +
-      "eCMSAgentUser\022%.texaspoker.DeleteCMSAgen" +
-      "tUserRequest\032&.texaspoker.DeleteCMSAgent" +
-      "UserResponseB.\n\025com.texaspoker.momentB\022T" +
-      "exasPokerCMSDubbo\210\001\001"
+      "ssageResponse\022f\n\023updateCMSClubStatus\022&.t" +
+      "exaspoker.UpdateCMSClubStatusRequest\032\'.t" +
+      "exaspoker.UpdateCMSClubStatusResponse\022f\n" +
+      "\023confirmClubBuyLevel\022&.texaspoker.Confir" +
+      "mClubBuyLevelRequest\032\'.texaspoker.Confir" +
+      "mClubBuyLevelResponse\022N\n\013addClubFund\022\036.t",
+      "exaspoker.AddClubFundRequest\032\037.texaspoke" +
+      "r.AddClubFundResponse\022o\n\026getCMSUserInfoB" +
+      "yShowid\022).texaspoker.GetCMSUserInfoBySho" +
+      "widRequest\032*.texaspoker.GetCMSUserInfoBy" +
+      "ShowidResponse\022W\n\016setClubDiamond\022!.texas" +
+      "poker.SetClubDiamondRequest\032\".texaspoker" +
+      ".SetClubDiamondResponse\022K\n\nremarkUser\022\035." +
+      "texaspoker.RemarkUserRequest\032\036.texaspoke" +
+      "r.RemarkUserResponse\022N\n\013setUserInfo\022\036.te" +
+      "xaspoker.SetUserInfoRequest\032\037.texaspoker",
+      ".SetUserInfoResponse\022Z\n\017getClubGameInfo\022" +
+      "\".texaspoker.GetClubGameInfoRequest\032#.te" +
+      "xaspoker.GetClubGameInfoResponse\022]\n\020setC" +
+      "lubClearTime\022#.texaspoker.SetClubClearTi" +
+      "meRequest\032$.texaspoker.SetClubClearTimeR" +
+      "esponse\022T\n\rgetLeagueInfo\022 .texaspoker.Ge" +
+      "tLeagueInfoRequest\032!.texaspoker.GetLeagu" +
+      "eInfoResponse\022r\n\027setDiamondToClubGemFund" +
+      "\022*.texaspoker.SetDiamondToClubGemFundReq" +
+      "uest\032+.texaspoker.SetDiamondToClubGemFun",
+      "dResponse\022T\n\rgetCMSPotInfo\022 .texaspoker." +
+      "GetCmsPotInfoRequest\032!.texaspoker.GetCms" +
+      "PotInfoResponse\022]\n\020updateCMSPotInfo\022#.te" +
+      "xaspoker.UpdateCmsPotInfoRequest\032$.texas" +
+      "poker.UpdateCmsPotInfoResponse\022r\n\027setCre" +
+      "ditLeagueReDistri\022*.texaspoker.SetCredit" +
+      "LeagueReDistriRequest\032+.texaspoker.SetCr" +
+      "editLeagueReDistriResponse\022o\n\026setCreditC" +
+      "lubDrawRatio\022).texaspoker.SetCreditClubD" +
+      "rawRatioRequest\032*.texaspoker.SetCreditCl",
+      "ubDrawRatioResponse\022`\n\021addCreditClubCoin" +
+      "\022$.texaspoker.AddCreditClubCoinRequest\032%" +
+      ".texaspoker.AddCreditClubCoinResponse\022`\n" +
+      "\021addCreditUserCoin\022$.texaspoker.AddCredi" +
+      "tUserCoinRequest\032%.texaspoker.AddCreditU" +
+      "serCoinResponse\022i\n\024setCreditClubPercent\022" +
+      "\'.texaspoker.SetCreditClubPercentRequest" +
+      "\032(.texaspoker.SetCreditClubPercentRespon" +
+      "se\022l\n\025setCreditClubMaxValue\022(.texaspoker" +
+      ".SetCreditClubMaxValueRequest\032).texaspok",
+      "er.SetCreditClubMaxValueResponse\022Z\n\017knic" +
+      "kCreditClub\022\".texaspoker.KnickCreditClub" +
+      "Request\032#.texaspoker.KnickCreditClubResp" +
+      "onse\022o\n\026setCreditClubFrozenTag\022).texaspo" +
+      "ker.SetCreditClubFrozenTagRequest\032*.texa" +
+      "spoker.SetCreditClubFrozenTagResponse\022{\n" +
+      "\032getCreditClubClearTimeData\022-.texaspoker" +
+      ".GetCreditClubClearTimeDataRequest\032..tex" +
+      "aspoker.GetCreditClubClearTimeDataRespon" +
+      "se\022Z\n\017setCMSAgentUser\022\".texaspoker.SetCM",
+      "SAgentUserRequest\032#.texaspoker.SetCMSAge" +
+      "ntUserResponse\022`\n\021setCMSUpAgentUser\022$.te" +
+      "xaspoker.SetCMSUpAgentUserRequest\032%.texa" +
+      "spoker.SetCMSUpAgentUserResponse\022c\n\022dele" +
+      "teCMSAgentUser\022%.texaspoker.DeleteCMSAge" +
+      "ntUserRequest\032&.texaspoker.DeleteCMSAgen" +
+      "tUserResponseB.\n\025com.texaspoker.momentB\022" +
+      "TexasPokerCMSDubbo\210\001\001"
     };
     com.google.protobuf.Descriptors.FileDescriptor.InternalDescriptorAssigner assigner =
         new com.google.protobuf.Descriptors.FileDescriptor.    InternalDescriptorAssigner() {
