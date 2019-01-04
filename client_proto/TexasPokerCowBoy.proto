@@ -273,7 +273,8 @@ message CowBoyGameRoomPushMsg{
 
 // 拉取某个房间的全部历史手的胜负情况
 message CSGetAllCowBoyGameRoomHandHistory {
-    required int64 lGameRoomId = 1;                                 // 要查询的房间ID
+    required int64 uuid=1;    
+    required int64 lGameRoomId = 2;                                 // 要查询的房间ID
 }
 
 message SCGetAllCowBoyGameRoomHandHistoryRsp {
@@ -281,6 +282,18 @@ message SCGetAllCowBoyGameRoomHandHistoryRsp {
     repeated int64 lGameRoomId = 2;                                 // 要查询的房间ID
     repeated CowBoyHandResultInfo vCowBoyHandResultInfo = 3;        // 每手胜负
 }
+
+//离开房间
+message CSLeaveCowBoyRoom{
+    required int64 uuid=1;
+    required int64 lRoomID=2;
+};
+
+message SCLeaveCowBoyRoomRsp{
+    required ERROR_CODE_TYPE eErrCode = 1;                        //命令是否成功 0 成功 1 不成功
+    optional int64 lRoomID = 2;
+};
+
 
 //获取旁观列表
 message CSGetCowBoyStandByList{

@@ -89163,7 +89163,7 @@ public final class TexasPokerClubService {
      * <code>optional int32 bUpdateBalance = 5;</code>
      *
      * <pre>
-     *是否同步更新余额  0 更新  1 不更新 
+     *是否同步更新余额  0 更新  1不更新（1暂时不用）
      * </pre>
      */
     boolean hasBUpdateBalance();
@@ -89171,7 +89171,7 @@ public final class TexasPokerClubService {
      * <code>optional int32 bUpdateBalance = 5;</code>
      *
      * <pre>
-     *是否同步更新余额  0 更新  1 不更新 
+     *是否同步更新余额  0 更新  1不更新（1暂时不用）
      * </pre>
      */
     int getBUpdateBalance();
@@ -89371,7 +89371,7 @@ public final class TexasPokerClubService {
      * <code>optional int32 bUpdateBalance = 5;</code>
      *
      * <pre>
-     *是否同步更新余额  0 更新  1 不更新 
+     *是否同步更新余额  0 更新  1不更新（1暂时不用）
      * </pre>
      */
     public boolean hasBUpdateBalance() {
@@ -89381,7 +89381,7 @@ public final class TexasPokerClubService {
      * <code>optional int32 bUpdateBalance = 5;</code>
      *
      * <pre>
-     *是否同步更新余额  0 更新  1 不更新 
+     *是否同步更新余额  0 更新  1不更新（1暂时不用）
      * </pre>
      */
     public int getBUpdateBalance() {
@@ -89846,7 +89846,7 @@ public final class TexasPokerClubService {
        * <code>optional int32 bUpdateBalance = 5;</code>
        *
        * <pre>
-       *是否同步更新余额  0 更新  1 不更新 
+       *是否同步更新余额  0 更新  1不更新（1暂时不用）
        * </pre>
        */
       public boolean hasBUpdateBalance() {
@@ -89856,7 +89856,7 @@ public final class TexasPokerClubService {
        * <code>optional int32 bUpdateBalance = 5;</code>
        *
        * <pre>
-       *是否同步更新余额  0 更新  1 不更新 
+       *是否同步更新余额  0 更新  1不更新（1暂时不用）
        * </pre>
        */
       public int getBUpdateBalance() {
@@ -89866,7 +89866,7 @@ public final class TexasPokerClubService {
        * <code>optional int32 bUpdateBalance = 5;</code>
        *
        * <pre>
-       *是否同步更新余额  0 更新  1 不更新 
+       *是否同步更新余额  0 更新  1不更新（1暂时不用）
        * </pre>
        */
       public Builder setBUpdateBalance(int value) {
@@ -89879,7 +89879,7 @@ public final class TexasPokerClubService {
        * <code>optional int32 bUpdateBalance = 5;</code>
        *
        * <pre>
-       *是否同步更新余额  0 更新  1 不更新 
+       *是否同步更新余额  0 更新  1不更新（1暂时不用）
        * </pre>
        */
       public Builder clearBUpdateBalance() {

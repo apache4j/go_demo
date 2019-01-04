@@ -170,6 +170,8 @@
 @class CSKickUserInGameBuilder;
 @class CSLeaveChatRoom;
 @class CSLeaveChatRoomBuilder;
+@class CSLeaveCowBoyRoom;
+@class CSLeaveCowBoyRoomBuilder;
 @class CSLeaveGameRoom;
 @class CSLeaveGameRoomBuilder;
 @class CSLeaveSNGGameRoom;
@@ -648,6 +650,8 @@
 @class SCKickUserInGameRspBuilder;
 @class SCLeaveChatRoomRsp;
 @class SCLeaveChatRoomRspBuilder;
+@class SCLeaveCowBoyRoomRsp;
+@class SCLeaveCowBoyRoomRspBuilder;
 @class SCLeaveGameRoomRsp;
 @class SCLeaveGameRoomRspBuilder;
 @class SCLeaveSNGGameRoomRsp;
@@ -3064,10 +3068,14 @@ BOOL WIN_STATEIsValidValue(WIN_STATE value);
 
 @interface CSGetAllCowBoyGameRoomHandHistory : PBGeneratedMessage {
 @private
+  BOOL hasUuid_:1;
   BOOL hasLGameRoomId_:1;
+  SInt64 uuid;
   SInt64 lGameRoomId;
 }
+- (BOOL) hasUuid;
 - (BOOL) hasLGameRoomId;
+@property (readonly) SInt64 uuid;
 @property (readonly) SInt64 lGameRoomId;
 
 + (CSGetAllCowBoyGameRoomHandHistory*) defaultInstance;
@@ -3104,6 +3112,11 @@ BOOL WIN_STATEIsValidValue(WIN_STATE value);
 - (CSGetAllCowBoyGameRoomHandHistoryBuilder*) mergeFrom:(CSGetAllCowBoyGameRoomHandHistory*) other;
 - (CSGetAllCowBoyGameRoomHandHistoryBuilder*) mergeFromCodedInputStream:(PBCodedInputStream*) input;
 - (CSGetAllCowBoyGameRoomHandHistoryBuilder*) mergeFromCodedInputStream:(PBCodedInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
+
+- (BOOL) hasUuid;
+- (SInt64) uuid;
+- (CSGetAllCowBoyGameRoomHandHistoryBuilder*) setUuid:(SInt64) value;
+- (CSGetAllCowBoyGameRoomHandHistoryBuilder*) clearUuid;
 
 - (BOOL) hasLGameRoomId;
 - (SInt64) lGameRoomId;
@@ -3177,6 +3190,122 @@ BOOL WIN_STATEIsValidValue(WIN_STATE value);
 - (SCGetAllCowBoyGameRoomHandHistoryRspBuilder *)addVCowBoyHandResultInfo:(CowBoyHandResultInfo*)value;
 - (SCGetAllCowBoyGameRoomHandHistoryRspBuilder *)setVCowBoyHandResultInfoArray:(NSArray *)array;
 - (SCGetAllCowBoyGameRoomHandHistoryRspBuilder *)clearVCowBoyHandResultInfo;
+@end
+
+@interface CSLeaveCowBoyRoom : PBGeneratedMessage {
+@private
+  BOOL hasUuid_:1;
+  BOOL hasLRoomId_:1;
+  SInt64 uuid;
+  SInt64 lRoomId;
+}
+- (BOOL) hasUuid;
+- (BOOL) hasLRoomId;
+@property (readonly) SInt64 uuid;
+@property (readonly) SInt64 lRoomId;
+
++ (CSLeaveCowBoyRoom*) defaultInstance;
+- (CSLeaveCowBoyRoom*) defaultInstance;
+
+- (BOOL) isInitialized;
+- (void) writeToCodedOutputStream:(PBCodedOutputStream*) output;
+- (CSLeaveCowBoyRoomBuilder*) builder;
++ (CSLeaveCowBoyRoomBuilder*) builder;
++ (CSLeaveCowBoyRoomBuilder*) builderWithPrototype:(CSLeaveCowBoyRoom*) prototype;
+- (CSLeaveCowBoyRoomBuilder*) toBuilder;
+
++ (CSLeaveCowBoyRoom*) parseFromData:(NSData*) data;
++ (CSLeaveCowBoyRoom*) parseFromData:(NSData*) data extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
++ (CSLeaveCowBoyRoom*) parseFromInputStream:(NSInputStream*) input;
++ (CSLeaveCowBoyRoom*) parseFromInputStream:(NSInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
++ (CSLeaveCowBoyRoom*) parseFromCodedInputStream:(PBCodedInputStream*) input;
++ (CSLeaveCowBoyRoom*) parseFromCodedInputStream:(PBCodedInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
+@end
+
+@interface CSLeaveCowBoyRoomBuilder : PBGeneratedMessageBuilder {
+@private
+  CSLeaveCowBoyRoom* result;
+}
+
+- (CSLeaveCowBoyRoom*) defaultInstance;
+
+- (CSLeaveCowBoyRoomBuilder*) clear;
+- (CSLeaveCowBoyRoomBuilder*) clone;
+
+- (CSLeaveCowBoyRoom*) build;
+- (CSLeaveCowBoyRoom*) buildPartial;
+
+- (CSLeaveCowBoyRoomBuilder*) mergeFrom:(CSLeaveCowBoyRoom*) other;
+- (CSLeaveCowBoyRoomBuilder*) mergeFromCodedInputStream:(PBCodedInputStream*) input;
+- (CSLeaveCowBoyRoomBuilder*) mergeFromCodedInputStream:(PBCodedInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
+
+- (BOOL) hasUuid;
+- (SInt64) uuid;
+- (CSLeaveCowBoyRoomBuilder*) setUuid:(SInt64) value;
+- (CSLeaveCowBoyRoomBuilder*) clearUuid;
+
+- (BOOL) hasLRoomId;
+- (SInt64) lRoomId;
+- (CSLeaveCowBoyRoomBuilder*) setLRoomId:(SInt64) value;
+- (CSLeaveCowBoyRoomBuilder*) clearLRoomId;
+@end
+
+@interface SCLeaveCowBoyRoomRsp : PBGeneratedMessage {
+@private
+  BOOL hasLRoomId_:1;
+  BOOL hasEErrCode_:1;
+  SInt64 lRoomId;
+  ERROR_CODE_TYPE eErrCode;
+}
+- (BOOL) hasEErrCode;
+- (BOOL) hasLRoomId;
+@property (readonly) ERROR_CODE_TYPE eErrCode;
+@property (readonly) SInt64 lRoomId;
+
++ (SCLeaveCowBoyRoomRsp*) defaultInstance;
+- (SCLeaveCowBoyRoomRsp*) defaultInstance;
+
+- (BOOL) isInitialized;
+- (void) writeToCodedOutputStream:(PBCodedOutputStream*) output;
+- (SCLeaveCowBoyRoomRspBuilder*) builder;
++ (SCLeaveCowBoyRoomRspBuilder*) builder;
++ (SCLeaveCowBoyRoomRspBuilder*) builderWithPrototype:(SCLeaveCowBoyRoomRsp*) prototype;
+- (SCLeaveCowBoyRoomRspBuilder*) toBuilder;
+
++ (SCLeaveCowBoyRoomRsp*) parseFromData:(NSData*) data;
++ (SCLeaveCowBoyRoomRsp*) parseFromData:(NSData*) data extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
++ (SCLeaveCowBoyRoomRsp*) parseFromInputStream:(NSInputStream*) input;
++ (SCLeaveCowBoyRoomRsp*) parseFromInputStream:(NSInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
++ (SCLeaveCowBoyRoomRsp*) parseFromCodedInputStream:(PBCodedInputStream*) input;
++ (SCLeaveCowBoyRoomRsp*) parseFromCodedInputStream:(PBCodedInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
+@end
+
+@interface SCLeaveCowBoyRoomRspBuilder : PBGeneratedMessageBuilder {
+@private
+  SCLeaveCowBoyRoomRsp* result;
+}
+
+- (SCLeaveCowBoyRoomRsp*) defaultInstance;
+
+- (SCLeaveCowBoyRoomRspBuilder*) clear;
+- (SCLeaveCowBoyRoomRspBuilder*) clone;
+
+- (SCLeaveCowBoyRoomRsp*) build;
+- (SCLeaveCowBoyRoomRsp*) buildPartial;
+
+- (SCLeaveCowBoyRoomRspBuilder*) mergeFrom:(SCLeaveCowBoyRoomRsp*) other;
+- (SCLeaveCowBoyRoomRspBuilder*) mergeFromCodedInputStream:(PBCodedInputStream*) input;
+- (SCLeaveCowBoyRoomRspBuilder*) mergeFromCodedInputStream:(PBCodedInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
+
+- (BOOL) hasEErrCode;
+- (ERROR_CODE_TYPE) eErrCode;
+- (SCLeaveCowBoyRoomRspBuilder*) setEErrCode:(ERROR_CODE_TYPE) value;
+- (SCLeaveCowBoyRoomRspBuilder*) clearEErrCode;
+
+- (BOOL) hasLRoomId;
+- (SInt64) lRoomId;
+- (SCLeaveCowBoyRoomRspBuilder*) setLRoomId:(SInt64) value;
+- (SCLeaveCowBoyRoomRspBuilder*) clearLRoomId;
 @end
 
 @interface CSGetCowBoyStandByList : PBGeneratedMessage {

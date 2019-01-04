@@ -935,7 +935,7 @@ message UpdateUserCreditInGameRequest{
     optional int64 lLeagueID= 2;
     optional int64 lClubID= 3;
     optional int64 lDcredit = 4;                                       //买入为正值  带出为负值 
-    optional int32 bUpdateBalance=5;                                   //是否同步更新余额  0 更新  1 不更新 
+    optional int32 bUpdateBalance=5;                                   //是否同步更新余额  0 更新  1不更新（1暂时不用）
 }
 message UpdateUserCreditInGameResponse{
     required ERROR_CODE_TYPE eErrorCode = 1;                            //错误码  是否冻结
