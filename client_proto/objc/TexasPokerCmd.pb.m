@@ -383,7 +383,7 @@ BOOL TEXAS_CMDIsValidValue(TEXAS_CMD value) {
     case TEXAS_CMDCmdCsgetAllCowBoyGameRoomHandHistory:
     case TEXAS_CMDCmdCsstandUpCowBoyGameRoom:
     case TEXAS_CMDCmdCsgetCowBoyGameRoomInfoByRoomId:
-    case TEXAS_CMDCmdCscsleaveCowBoyRoom:
+    case TEXAS_CMDCmdCsleaveCowBoyRoom:
     case TEXAS_CMDCmdScregisterRsp:
     case TEXAS_CMDCmdScuploadPhoneNumberRsp:
     case TEXAS_CMDCmdScuploadVerifyCodeRsp:
@@ -744,7 +744,7 @@ BOOL TEXAS_CMDIsValidValue(TEXAS_CMD value) {
     case TEXAS_CMDCmdScgetAllCowBoyGameRoomHandHistoryRsp:
     case TEXAS_CMDCmdScstandUpCowBoyGameRoomRsp:
     case TEXAS_CMDCmdScgetCowBoyGameRoomInfoByRoomIdrsp:
-    case TEXAS_CMDCmdSccsleaveCowBoyRoomRsp:
+    case TEXAS_CMDCmdScleaveCowBoyRoomRsp:
     case TEXAS_CMDCmdCsminiGameStart:
     case TEXAS_CMDCmdCsminiGameChange:
     case TEXAS_CMDCmdCsminiGameDouble:
