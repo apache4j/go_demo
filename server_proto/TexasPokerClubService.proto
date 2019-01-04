@@ -984,6 +984,8 @@ message UnLockUserCreditRequest{
     optional int64 lRoomID = 4;
     optional double dLockDcredit =5;                                  //锁水值 无锁水 填0
     optional double dCredit = 6;                                      //离桌前的授信值
+    optional int64 lBuyinStacks = 7;                                  //当前买入
+    optional int64 lUnloadStacks = 8;                                 //当前卸码值
 }
 
 message UnLockUserCreditResponse{
