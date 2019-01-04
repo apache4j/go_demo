@@ -186,6 +186,27 @@ message GetAllCowBoyGameRoomHandHistoryResponse{
     repeated CowBoyHandResultInfo vCowBoyHandResultInfo = 3;        // 每手胜负
 }
 
+// 心跳包
+message HelloGameRequest{
+    required int64 uuid = 1;                                        // 玩家uuid
+    required int64 lGameRoomId = 2;                                 // 房间ID
+}
+
+message HelloGameResponse{
+    required ERROR_CODE_TYPE eErrCode = 1;                          // 错误码
+}
+
+//拉取旁观列表
+message GetStandByInfosRequest{
+    required int64 lGameRoomId = 1;                                 // 房间ID
+    required int64 uuid = 2;                                        // 申请操作的玩家UUID
+}
+
+message GetStandByInfosResponse{
+    required ERROR_CODE_TYPE eErrCode = 1;                          // 错误码
+    repeated CowBoyUserGameInfoNet vCowBoyUserGameInfoNet = 2;      // 旁观玩家信息
+}
+
 service CowBoyGameService {
     // 创建房间
     rpc createCowBoyGameRoom(CreateCowBoyGameRoomRequest) returns (CreateCowBoyGameRoomResponse);
@@ -213,6 +234,10 @@ service CowBoyGameService {
     rpc getCowBoyGameRoomInfos(GetCowBoyGameRoomInfosRequest) returns (GetCowBoyGameRoomInfosResponse);
     // 拉取某个房间的全部历史手的胜负情况
     rpc getAllCowBoyGameRoomHandHistory(GetAllCowBoyGameRoomHandHistoryRequest) returns (GetAllCowBoyGameRoomHandHistoryResponse);
+    // 游戏心跳包
+    rpc helloGame(HelloGameRequest) returns (HelloGameResponse);
+    // 拉取旁观列表
+    rpc getStandByInfos(GetStandByInfosRequest) returns (GetStandByInfosResponse);
 };
 
 option java_generic_services = true;
