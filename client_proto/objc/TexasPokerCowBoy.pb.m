@@ -10729,5 +10729,575 @@ static SCGetAllCowBoyGameRoomHandHistoryRsp* defaultSCGetAllCowBoyGameRoomHandHi
 }
 @end
 
+@interface CSGetCowBoyStandByList ()
+@property SInt64 uuid;
+@property SInt64 lRoomId;
+@end
+
+@implementation CSGetCowBoyStandByList
+
+- (BOOL) hasUuid {
+  return !!hasUuid_;
+}
+- (void) setHasUuid:(BOOL) value_ {
+  hasUuid_ = !!value_;
+}
+@synthesize uuid;
+- (BOOL) hasLRoomId {
+  return !!hasLRoomId_;
+}
+- (void) setHasLRoomId:(BOOL) value_ {
+  hasLRoomId_ = !!value_;
+}
+@synthesize lRoomId;
+- (id) init {
+  if ((self = [super init])) {
+    self.uuid = 0L;
+    self.lRoomId = 0L;
+  }
+  return self;
+}
+static CSGetCowBoyStandByList* defaultCSGetCowBoyStandByListInstance = nil;
++ (void) initialize {
+  if (self == [CSGetCowBoyStandByList class]) {
+    defaultCSGetCowBoyStandByListInstance = [[CSGetCowBoyStandByList alloc] init];
+  }
+}
++ (CSGetCowBoyStandByList*) defaultInstance {
+  return defaultCSGetCowBoyStandByListInstance;
+}
+- (CSGetCowBoyStandByList*) defaultInstance {
+  return defaultCSGetCowBoyStandByListInstance;
+}
+- (BOOL) isInitialized {
+  if (!self.hasUuid) {
+    return NO;
+  }
+  return YES;
+}
+- (void) writeToCodedOutputStream:(PBCodedOutputStream*) output {
+  if (self.hasUuid) {
+    [output writeInt64:1 value:self.uuid];
+  }
+  if (self.hasLRoomId) {
+    [output writeInt64:2 value:self.lRoomId];
+  }
+  [self.unknownFields writeToCodedOutputStream:output];
+}
+- (SInt32) serializedSize {
+  __block SInt32 size_ = memoizedSerializedSize;
+  if (size_ != -1) {
+    return size_;
+  }
+
+  size_ = 0;
+  if (self.hasUuid) {
+    size_ += computeInt64Size(1, self.uuid);
+  }
+  if (self.hasLRoomId) {
+    size_ += computeInt64Size(2, self.lRoomId);
+  }
+  size_ += self.unknownFields.serializedSize;
+  memoizedSerializedSize = size_;
+  return size_;
+}
++ (CSGetCowBoyStandByList*) parseFromData:(NSData*) data {
+  return (CSGetCowBoyStandByList*)[[[CSGetCowBoyStandByList builder] mergeFromData:data] build];
+}
++ (CSGetCowBoyStandByList*) parseFromData:(NSData*) data extensionRegistry:(PBExtensionRegistry*) extensionRegistry {
+  return (CSGetCowBoyStandByList*)[[[CSGetCowBoyStandByList builder] mergeFromData:data extensionRegistry:extensionRegistry] build];
+}
++ (CSGetCowBoyStandByList*) parseFromInputStream:(NSInputStream*) input {
+  return (CSGetCowBoyStandByList*)[[[CSGetCowBoyStandByList builder] mergeFromInputStream:input] build];
+}
++ (CSGetCowBoyStandByList*) parseFromInputStream:(NSInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry {
+  return (CSGetCowBoyStandByList*)[[[CSGetCowBoyStandByList builder] mergeFromInputStream:input extensionRegistry:extensionRegistry] build];
+}
++ (CSGetCowBoyStandByList*) parseFromCodedInputStream:(PBCodedInputStream*) input {
+  return (CSGetCowBoyStandByList*)[[[CSGetCowBoyStandByList builder] mergeFromCodedInputStream:input] build];
+}
++ (CSGetCowBoyStandByList*) parseFromCodedInputStream:(PBCodedInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry {
+  return (CSGetCowBoyStandByList*)[[[CSGetCowBoyStandByList builder] mergeFromCodedInputStream:input extensionRegistry:extensionRegistry] build];
+}
++ (CSGetCowBoyStandByListBuilder*) builder {
+  return [[CSGetCowBoyStandByListBuilder alloc] init];
+}
++ (CSGetCowBoyStandByListBuilder*) builderWithPrototype:(CSGetCowBoyStandByList*) prototype {
+  return [[CSGetCowBoyStandByList builder] mergeFrom:prototype];
+}
+- (CSGetCowBoyStandByListBuilder*) builder {
+  return [CSGetCowBoyStandByList builder];
+}
+- (CSGetCowBoyStandByListBuilder*) toBuilder {
+  return [CSGetCowBoyStandByList builderWithPrototype:self];
+}
+- (void) writeDescriptionTo:(NSMutableString*) output withIndent:(NSString*) indent {
+  if (self.hasUuid) {
+    [output appendFormat:@"%@%@: %@\n", indent, @"uuid", [NSNumber numberWithLongLong:self.uuid]];
+  }
+  if (self.hasLRoomId) {
+    [output appendFormat:@"%@%@: %@\n", indent, @"lRoomId", [NSNumber numberWithLongLong:self.lRoomId]];
+  }
+  [self.unknownFields writeDescriptionTo:output withIndent:indent];
+}
+- (BOOL) isEqual:(id)other {
+  if (other == self) {
+    return YES;
+  }
+  if (![other isKindOfClass:[CSGetCowBoyStandByList class]]) {
+    return NO;
+  }
+  CSGetCowBoyStandByList *otherMessage = other;
+  return
+      self.hasUuid == otherMessage.hasUuid &&
+      (!self.hasUuid || self.uuid == otherMessage.uuid) &&
+      self.hasLRoomId == otherMessage.hasLRoomId &&
+      (!self.hasLRoomId || self.lRoomId == otherMessage.lRoomId) &&
+      (self.unknownFields == otherMessage.unknownFields || (self.unknownFields != nil && [self.unknownFields isEqual:otherMessage.unknownFields]));
+}
+- (NSUInteger) hash {
+  __block NSUInteger hashCode = 7;
+  if (self.hasUuid) {
+    hashCode = hashCode * 31 + [[NSNumber numberWithLongLong:self.uuid] hash];
+  }
+  if (self.hasLRoomId) {
+    hashCode = hashCode * 31 + [[NSNumber numberWithLongLong:self.lRoomId] hash];
+  }
+  hashCode = hashCode * 31 + [self.unknownFields hash];
+  return hashCode;
+}
+@end
+
+@interface CSGetCowBoyStandByListBuilder()
+@property (strong) CSGetCowBoyStandByList* result;
+@end
+
+@implementation CSGetCowBoyStandByListBuilder
+@synthesize result;
+- (id) init {
+  if ((self = [super init])) {
+    self.result = [[CSGetCowBoyStandByList alloc] init];
+  }
+  return self;
+}
+- (PBGeneratedMessage*) internalGetResult {
+  return result;
+}
+- (CSGetCowBoyStandByListBuilder*) clear {
+  self.result = [[CSGetCowBoyStandByList alloc] init];
+  return self;
+}
+- (CSGetCowBoyStandByListBuilder*) clone {
+  return [CSGetCowBoyStandByList builderWithPrototype:result];
+}
+- (CSGetCowBoyStandByList*) defaultInstance {
+  return [CSGetCowBoyStandByList defaultInstance];
+}
+- (CSGetCowBoyStandByList*) build {
+  [self checkInitialized];
+  return [self buildPartial];
+}
+- (CSGetCowBoyStandByList*) buildPartial {
+  CSGetCowBoyStandByList* returnMe = result;
+  self.result = nil;
+  return returnMe;
+}
+- (CSGetCowBoyStandByListBuilder*) mergeFrom:(CSGetCowBoyStandByList*) other {
+  if (other == [CSGetCowBoyStandByList defaultInstance]) {
+    return self;
+  }
+  if (other.hasUuid) {
+    [self setUuid:other.uuid];
+  }
+  if (other.hasLRoomId) {
+    [self setLRoomId:other.lRoomId];
+  }
+  [self mergeUnknownFields:other.unknownFields];
+  return self;
+}
+- (CSGetCowBoyStandByListBuilder*) mergeFromCodedInputStream:(PBCodedInputStream*) input {
+  return [self mergeFromCodedInputStream:input extensionRegistry:[PBExtensionRegistry emptyRegistry]];
+}
+- (CSGetCowBoyStandByListBuilder*) mergeFromCodedInputStream:(PBCodedInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry {
+  PBUnknownFieldSetBuilder* unknownFields = [PBUnknownFieldSet builderWithUnknownFields:self.unknownFields];
+  while (YES) {
+    SInt32 tag = [input readTag];
+    switch (tag) {
+      case 0:
+        [self setUnknownFields:[unknownFields build]];
+        return self;
+      default: {
+        if (![self parseUnknownField:input unknownFields:unknownFields extensionRegistry:extensionRegistry tag:tag]) {
+          [self setUnknownFields:[unknownFields build]];
+          return self;
+        }
+        break;
+      }
+      case 8: {
+        [self setUuid:[input readInt64]];
+        break;
+      }
+      case 16: {
+        [self setLRoomId:[input readInt64]];
+        break;
+      }
+    }
+  }
+}
+- (BOOL) hasUuid {
+  return result.hasUuid;
+}
+- (SInt64) uuid {
+  return result.uuid;
+}
+- (CSGetCowBoyStandByListBuilder*) setUuid:(SInt64) value {
+  result.hasUuid = YES;
+  result.uuid = value;
+  return self;
+}
+- (CSGetCowBoyStandByListBuilder*) clearUuid {
+  result.hasUuid = NO;
+  result.uuid = 0L;
+  return self;
+}
+- (BOOL) hasLRoomId {
+  return result.hasLRoomId;
+}
+- (SInt64) lRoomId {
+  return result.lRoomId;
+}
+- (CSGetCowBoyStandByListBuilder*) setLRoomId:(SInt64) value {
+  result.hasLRoomId = YES;
+  result.lRoomId = value;
+  return self;
+}
+- (CSGetCowBoyStandByListBuilder*) clearLRoomId {
+  result.hasLRoomId = NO;
+  result.lRoomId = 0L;
+  return self;
+}
+@end
+
+@interface SCGetCowBoyStandByListRsp ()
+@property ERROR_CODE_TYPE eErrCode;
+@property SInt64 lRoomId;
+@property (strong) NSMutableArray * vStandBysArray;
+@end
+
+@implementation SCGetCowBoyStandByListRsp
+
+- (BOOL) hasEErrCode {
+  return !!hasEErrCode_;
+}
+- (void) setHasEErrCode:(BOOL) value_ {
+  hasEErrCode_ = !!value_;
+}
+@synthesize eErrCode;
+- (BOOL) hasLRoomId {
+  return !!hasLRoomId_;
+}
+- (void) setHasLRoomId:(BOOL) value_ {
+  hasLRoomId_ = !!value_;
+}
+@synthesize lRoomId;
+@synthesize vStandBysArray;
+@dynamic vStandBys;
+- (id) init {
+  if ((self = [super init])) {
+    self.eErrCode = ERROR_CODE_TYPEErrorCodeTypeSuccess;
+    self.lRoomId = 0L;
+  }
+  return self;
+}
+static SCGetCowBoyStandByListRsp* defaultSCGetCowBoyStandByListRspInstance = nil;
++ (void) initialize {
+  if (self == [SCGetCowBoyStandByListRsp class]) {
+    defaultSCGetCowBoyStandByListRspInstance = [[SCGetCowBoyStandByListRsp alloc] init];
+  }
+}
++ (SCGetCowBoyStandByListRsp*) defaultInstance {
+  return defaultSCGetCowBoyStandByListRspInstance;
+}
+- (SCGetCowBoyStandByListRsp*) defaultInstance {
+  return defaultSCGetCowBoyStandByListRspInstance;
+}
+- (NSArray *)vStandBys {
+  return vStandBysArray;
+}
+- (UserBaseInfoNet*)vStandBysAtIndex:(NSUInteger)index {
+  return [vStandBysArray objectAtIndex:index];
+}
+- (BOOL) isInitialized {
+  if (!self.hasEErrCode) {
+    return NO;
+  }
+  __block BOOL isInitvStandBys = YES;
+   [self.vStandBys enumerateObjectsUsingBlock:^(UserBaseInfoNet *element, NSUInteger idx, BOOL *stop) {
+    if (!element.isInitialized) {
+      isInitvStandBys = NO;
+      *stop = YES;
+    }
+  }];
+  if (!isInitvStandBys) return isInitvStandBys;
+  return YES;
+}
+- (void) writeToCodedOutputStream:(PBCodedOutputStream*) output {
+  if (self.hasEErrCode) {
+    [output writeEnum:1 value:self.eErrCode];
+  }
+  if (self.hasLRoomId) {
+    [output writeInt64:2 value:self.lRoomId];
+  }
+  [self.vStandBysArray enumerateObjectsUsingBlock:^(UserBaseInfoNet *element, NSUInteger idx, BOOL *stop) {
+    [output writeMessage:3 value:element];
+  }];
+  [self.unknownFields writeToCodedOutputStream:output];
+}
+- (SInt32) serializedSize {
+  __block SInt32 size_ = memoizedSerializedSize;
+  if (size_ != -1) {
+    return size_;
+  }
+
+  size_ = 0;
+  if (self.hasEErrCode) {
+    size_ += computeEnumSize(1, self.eErrCode);
+  }
+  if (self.hasLRoomId) {
+    size_ += computeInt64Size(2, self.lRoomId);
+  }
+  [self.vStandBysArray enumerateObjectsUsingBlock:^(UserBaseInfoNet *element, NSUInteger idx, BOOL *stop) {
+    size_ += computeMessageSize(3, element);
+  }];
+  size_ += self.unknownFields.serializedSize;
+  memoizedSerializedSize = size_;
+  return size_;
+}
++ (SCGetCowBoyStandByListRsp*) parseFromData:(NSData*) data {
+  return (SCGetCowBoyStandByListRsp*)[[[SCGetCowBoyStandByListRsp builder] mergeFromData:data] build];
+}
++ (SCGetCowBoyStandByListRsp*) parseFromData:(NSData*) data extensionRegistry:(PBExtensionRegistry*) extensionRegistry {
+  return (SCGetCowBoyStandByListRsp*)[[[SCGetCowBoyStandByListRsp builder] mergeFromData:data extensionRegistry:extensionRegistry] build];
+}
++ (SCGetCowBoyStandByListRsp*) parseFromInputStream:(NSInputStream*) input {
+  return (SCGetCowBoyStandByListRsp*)[[[SCGetCowBoyStandByListRsp builder] mergeFromInputStream:input] build];
+}
++ (SCGetCowBoyStandByListRsp*) parseFromInputStream:(NSInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry {
+  return (SCGetCowBoyStandByListRsp*)[[[SCGetCowBoyStandByListRsp builder] mergeFromInputStream:input extensionRegistry:extensionRegistry] build];
+}
++ (SCGetCowBoyStandByListRsp*) parseFromCodedInputStream:(PBCodedInputStream*) input {
+  return (SCGetCowBoyStandByListRsp*)[[[SCGetCowBoyStandByListRsp builder] mergeFromCodedInputStream:input] build];
+}
++ (SCGetCowBoyStandByListRsp*) parseFromCodedInputStream:(PBCodedInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry {
+  return (SCGetCowBoyStandByListRsp*)[[[SCGetCowBoyStandByListRsp builder] mergeFromCodedInputStream:input extensionRegistry:extensionRegistry] build];
+}
++ (SCGetCowBoyStandByListRspBuilder*) builder {
+  return [[SCGetCowBoyStandByListRspBuilder alloc] init];
+}
++ (SCGetCowBoyStandByListRspBuilder*) builderWithPrototype:(SCGetCowBoyStandByListRsp*) prototype {
+  return [[SCGetCowBoyStandByListRsp builder] mergeFrom:prototype];
+}
+- (SCGetCowBoyStandByListRspBuilder*) builder {
+  return [SCGetCowBoyStandByListRsp builder];
+}
+- (SCGetCowBoyStandByListRspBuilder*) toBuilder {
+  return [SCGetCowBoyStandByListRsp builderWithPrototype:self];
+}
+- (void) writeDescriptionTo:(NSMutableString*) output withIndent:(NSString*) indent {
+  if (self.hasEErrCode) {
+    [output appendFormat:@"%@%@: %d\n", indent, @"eErrCode", self.eErrCode];
+  }
+  if (self.hasLRoomId) {
+    [output appendFormat:@"%@%@: %@\n", indent, @"lRoomId", [NSNumber numberWithLongLong:self.lRoomId]];
+  }
+  [self.vStandBysArray enumerateObjectsUsingBlock:^(UserBaseInfoNet *element, NSUInteger idx, BOOL *stop) {
+    [output appendFormat:@"%@%@ {\n", indent, @"vStandBys"];
+    [element writeDescriptionTo:output
+                     withIndent:[NSString stringWithFormat:@"%@  ", indent]];
+    [output appendFormat:@"%@}\n", indent];
+  }];
+  [self.unknownFields writeDescriptionTo:output withIndent:indent];
+}
+- (BOOL) isEqual:(id)other {
+  if (other == self) {
+    return YES;
+  }
+  if (![other isKindOfClass:[SCGetCowBoyStandByListRsp class]]) {
+    return NO;
+  }
+  SCGetCowBoyStandByListRsp *otherMessage = other;
+  return
+      self.hasEErrCode == otherMessage.hasEErrCode &&
+      (!self.hasEErrCode || self.eErrCode == otherMessage.eErrCode) &&
+      self.hasLRoomId == otherMessage.hasLRoomId &&
+      (!self.hasLRoomId || self.lRoomId == otherMessage.lRoomId) &&
+      [self.vStandBysArray isEqualToArray:otherMessage.vStandBysArray] &&
+      (self.unknownFields == otherMessage.unknownFields || (self.unknownFields != nil && [self.unknownFields isEqual:otherMessage.unknownFields]));
+}
+- (NSUInteger) hash {
+  __block NSUInteger hashCode = 7;
+  if (self.hasEErrCode) {
+    hashCode = hashCode * 31 + self.eErrCode;
+  }
+  if (self.hasLRoomId) {
+    hashCode = hashCode * 31 + [[NSNumber numberWithLongLong:self.lRoomId] hash];
+  }
+  [self.vStandBysArray enumerateObjectsUsingBlock:^(UserBaseInfoNet *element, NSUInteger idx, BOOL *stop) {
+    hashCode = hashCode * 31 + [element hash];
+  }];
+  hashCode = hashCode * 31 + [self.unknownFields hash];
+  return hashCode;
+}
+@end
+
+@interface SCGetCowBoyStandByListRspBuilder()
+@property (strong) SCGetCowBoyStandByListRsp* result;
+@end
+
+@implementation SCGetCowBoyStandByListRspBuilder
+@synthesize result;
+- (id) init {
+  if ((self = [super init])) {
+    self.result = [[SCGetCowBoyStandByListRsp alloc] init];
+  }
+  return self;
+}
+- (PBGeneratedMessage*) internalGetResult {
+  return result;
+}
+- (SCGetCowBoyStandByListRspBuilder*) clear {
+  self.result = [[SCGetCowBoyStandByListRsp alloc] init];
+  return self;
+}
+- (SCGetCowBoyStandByListRspBuilder*) clone {
+  return [SCGetCowBoyStandByListRsp builderWithPrototype:result];
+}
+- (SCGetCowBoyStandByListRsp*) defaultInstance {
+  return [SCGetCowBoyStandByListRsp defaultInstance];
+}
+- (SCGetCowBoyStandByListRsp*) build {
+  [self checkInitialized];
+  return [self buildPartial];
+}
+- (SCGetCowBoyStandByListRsp*) buildPartial {
+  SCGetCowBoyStandByListRsp* returnMe = result;
+  self.result = nil;
+  return returnMe;
+}
+- (SCGetCowBoyStandByListRspBuilder*) mergeFrom:(SCGetCowBoyStandByListRsp*) other {
+  if (other == [SCGetCowBoyStandByListRsp defaultInstance]) {
+    return self;
+  }
+  if (other.hasEErrCode) {
+    [self setEErrCode:other.eErrCode];
+  }
+  if (other.hasLRoomId) {
+    [self setLRoomId:other.lRoomId];
+  }
+  if (other.vStandBysArray.count > 0) {
+    if (result.vStandBysArray == nil) {
+      result.vStandBysArray = [[NSMutableArray alloc] initWithArray:other.vStandBysArray];
+    } else {
+      [result.vStandBysArray addObjectsFromArray:other.vStandBysArray];
+    }
+  }
+  [self mergeUnknownFields:other.unknownFields];
+  return self;
+}
+- (SCGetCowBoyStandByListRspBuilder*) mergeFromCodedInputStream:(PBCodedInputStream*) input {
+  return [self mergeFromCodedInputStream:input extensionRegistry:[PBExtensionRegistry emptyRegistry]];
+}
+- (SCGetCowBoyStandByListRspBuilder*) mergeFromCodedInputStream:(PBCodedInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry {
+  PBUnknownFieldSetBuilder* unknownFields = [PBUnknownFieldSet builderWithUnknownFields:self.unknownFields];
+  while (YES) {
+    SInt32 tag = [input readTag];
+    switch (tag) {
+      case 0:
+        [self setUnknownFields:[unknownFields build]];
+        return self;
+      default: {
+        if (![self parseUnknownField:input unknownFields:unknownFields extensionRegistry:extensionRegistry tag:tag]) {
+          [self setUnknownFields:[unknownFields build]];
+          return self;
+        }
+        break;
+      }
+      case 8: {
+        ERROR_CODE_TYPE value = (ERROR_CODE_TYPE)[input readEnum];
+        if (ERROR_CODE_TYPEIsValidValue(value)) {
+          [self setEErrCode:value];
+        } else {
+          [unknownFields mergeVarintField:1 value:value];
+        }
+        break;
+      }
+      case 16: {
+        [self setLRoomId:[input readInt64]];
+        break;
+      }
+      case 26: {
+        UserBaseInfoNetBuilder* subBuilder = [UserBaseInfoNet builder];
+        [input readMessage:subBuilder extensionRegistry:extensionRegistry];
+        [self addVStandBys:[subBuilder buildPartial]];
+        break;
+      }
+    }
+  }
+}
+- (BOOL) hasEErrCode {
+  return result.hasEErrCode;
+}
+- (ERROR_CODE_TYPE) eErrCode {
+  return result.eErrCode;
+}
+- (SCGetCowBoyStandByListRspBuilder*) setEErrCode:(ERROR_CODE_TYPE) value {
+  result.hasEErrCode = YES;
+  result.eErrCode = value;
+  return self;
+}
+- (SCGetCowBoyStandByListRspBuilder*) clearEErrCode {
+  result.hasEErrCode = NO;
+  result.eErrCode = ERROR_CODE_TYPEErrorCodeTypeSuccess;
+  return self;
+}
+- (BOOL) hasLRoomId {
+  return result.hasLRoomId;
+}
+- (SInt64) lRoomId {
+  return result.lRoomId;
+}
+- (SCGetCowBoyStandByListRspBuilder*) setLRoomId:(SInt64) value {
+  result.hasLRoomId = YES;
+  result.lRoomId = value;
+  return self;
+}
+- (SCGetCowBoyStandByListRspBuilder*) clearLRoomId {
+  result.hasLRoomId = NO;
+  result.lRoomId = 0L;
+  return self;
+}
+- (NSMutableArray *)vStandBys {
+  return result.vStandBysArray;
+}
+- (UserBaseInfoNet*)vStandBysAtIndex:(NSUInteger)index {
+  return [result vStandBysAtIndex:index];
+}
+- (SCGetCowBoyStandByListRspBuilder *)addVStandBys:(UserBaseInfoNet*)value {
+  if (result.vStandBysArray == nil) {
+    result.vStandBysArray = [[NSMutableArray alloc]init];
+  }
+  [result.vStandBysArray addObject:value];
+  return self;
+}
+- (SCGetCowBoyStandByListRspBuilder *)setVStandBysArray:(NSArray *)array {
+  result.vStandBysArray = [[NSMutableArray alloc]initWithArray:array];
+  return self;
+}
+- (SCGetCowBoyStandByListRspBuilder *)clearVStandBys {
+  result.vStandBysArray = nil;
+  return self;
+}
+@end
+
 
 // @@protoc_insertion_point(global_scope)
