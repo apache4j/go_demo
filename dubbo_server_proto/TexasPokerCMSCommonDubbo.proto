@@ -123,6 +123,21 @@ message CMSClubUserInfo{
     optional int32 iDennyBuyinNums = 10;                                //买入审核拒绝数
     
 }
+
+
+//俱乐部用户授信信息
+message ClubCMSUserCreditInfo{
+    optional int64 lUuid = 1;                                            //UUID
+    optional int64 lClubID = 2;                                         //俱乐部ID
+    optional int64 lCreditBalance = 3;                                  //联盟币余额，带小数
+    optional int64 lCreditInGame = 4;                                   //游戏中联盟币数量，带小数
+    optional int64 lCreditFrozen = 5;                                   //冻结联盟币数量，带小数
+    optional int32 bAgent = 6;                                          //是否是代理,默认是0 非代理
+    optional int64 lAgentUuid = 7;                                      //上级代理UUID
+}
+
+
+
 ////////////////////////////////////////////////////////////////////////////
 //CMS加币加钻类型(调加币接口，如有新类型往后加)
 ////////////////////////////////////////////////////////////////////////////
