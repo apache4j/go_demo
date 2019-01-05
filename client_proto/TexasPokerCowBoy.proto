@@ -84,6 +84,7 @@ message CowBoyGameRoomInfo{
     optional CowBoyBetInfos stCowBoyBetInfos = 12;                      // 当手牌桌上下注信息
     optional int32 isRoomStateChange = 13;                              // 是否为房间状态变化
     optional int32 isBoom = 14;                                         // 是否爆庄 0没爆 1爆了
+    optional CowBoyUserGameInfoNet stSelfCowBoyUserGameInfoNet = 15;    // 当前玩家的游戏信息
 }
 
 // 庄家信息
@@ -168,6 +169,7 @@ message SCEnterCowBoyGameRoomRsp{
     optional int64 lGameRoomId = 3;                                     // 房间ID
     optional CowBoyGameRoomInfo stCowBoyGameRoomInfo = 4;               // 最新的房间信息 
     optional int64 lRemainChipsInRoom = 5;                              // 该进入的玩家在当前房间的预存
+    optional CowBoyUserGameInfoNet stCowBoyUserGameInfoNet = 6;         // 当前玩家的游戏信息
 }
 
 // 在牛仔房间内带入筹码

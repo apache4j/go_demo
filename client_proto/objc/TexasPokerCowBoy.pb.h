@@ -1033,6 +1033,7 @@ BOOL WIN_STATEIsValidValue(WIN_STATE value);
   BOOL hasStCowBoyGameRoomBaseInfo_:1;
   BOOL hasStCowBoyBankInfo_:1;
   BOOL hasStCowBoyBetInfos_:1;
+  BOOL hasStSelfCowBoyUserGameInfoNet_:1;
   BOOL hasEGameState_:1;
   SInt64 lBetStartTime;
   SInt32 iHandId;
@@ -1041,6 +1042,7 @@ BOOL WIN_STATEIsValidValue(WIN_STATE value);
   CowBoyGameRoomBaseInfo* stCowBoyGameRoomBaseInfo;
   CowBoyBankInfo* stCowBoyBankInfo;
   CowBoyBetInfos* stCowBoyBetInfos;
+  CowBoyUserGameInfoNet* stSelfCowBoyUserGameInfoNet;
   GAME_STATE eGameState;
   PBAppendableArray * vStandByUuidArray;
   PBAppendableArray * vTableCardsArray;
@@ -1057,6 +1059,7 @@ BOOL WIN_STATEIsValidValue(WIN_STATE value);
 - (BOOL) hasStCowBoyBetInfos;
 - (BOOL) hasIsRoomStateChange;
 - (BOOL) hasIsBoom;
+- (BOOL) hasStSelfCowBoyUserGameInfoNet;
 @property (readonly, strong) CowBoyGameRoomBaseInfo* stCowBoyGameRoomBaseInfo;
 @property (readonly, strong) NSArray * vCowBoyUserGameInfoNet;
 @property (readonly, strong) PBArray * vStandByUuid;
@@ -1071,6 +1074,7 @@ BOOL WIN_STATEIsValidValue(WIN_STATE value);
 @property (readonly, strong) CowBoyBetInfos* stCowBoyBetInfos;
 @property (readonly) SInt32 isRoomStateChange;
 @property (readonly) SInt32 isBoom;
+@property (readonly, strong) CowBoyUserGameInfoNet* stSelfCowBoyUserGameInfoNet;
 - (CowBoyUserGameInfoNet*)vCowBoyUserGameInfoNetAtIndex:(NSUInteger)index;
 - (SInt64)vStandByUuidAtIndex:(NSUInteger)index;
 - (SInt32)vTableCardsAtIndex:(NSUInteger)index;
@@ -1199,6 +1203,13 @@ BOOL WIN_STATEIsValidValue(WIN_STATE value);
 - (SInt32) isBoom;
 - (CowBoyGameRoomInfoBuilder*) setIsBoom:(SInt32) value;
 - (CowBoyGameRoomInfoBuilder*) clearIsBoom;
+
+- (BOOL) hasStSelfCowBoyUserGameInfoNet;
+- (CowBoyUserGameInfoNet*) stSelfCowBoyUserGameInfoNet;
+- (CowBoyGameRoomInfoBuilder*) setStSelfCowBoyUserGameInfoNet:(CowBoyUserGameInfoNet*) value;
+- (CowBoyGameRoomInfoBuilder*) setStSelfCowBoyUserGameInfoNetBuilder:(CowBoyUserGameInfoNetBuilder*) builderForValue;
+- (CowBoyGameRoomInfoBuilder*) mergeStSelfCowBoyUserGameInfoNet:(CowBoyUserGameInfoNet*) value;
+- (CowBoyGameRoomInfoBuilder*) clearStSelfCowBoyUserGameInfoNet;
 @end
 
 @interface CowBoyBankInfo : PBGeneratedMessage {
@@ -1951,11 +1962,13 @@ BOOL WIN_STATEIsValidValue(WIN_STATE value);
   BOOL hasLGameRoomId_:1;
   BOOL hasLRemainChipsInRoom_:1;
   BOOL hasStCowBoyGameRoomInfo_:1;
+  BOOL hasStCowBoyUserGameInfoNet_:1;
   BOOL hasEErrCode_:1;
   SInt64 uuid;
   SInt64 lGameRoomId;
   SInt64 lRemainChipsInRoom;
   CowBoyGameRoomInfo* stCowBoyGameRoomInfo;
+  CowBoyUserGameInfoNet* stCowBoyUserGameInfoNet;
   ERROR_CODE_TYPE eErrCode;
 }
 - (BOOL) hasEErrCode;
@@ -1963,11 +1976,13 @@ BOOL WIN_STATEIsValidValue(WIN_STATE value);
 - (BOOL) hasLGameRoomId;
 - (BOOL) hasStCowBoyGameRoomInfo;
 - (BOOL) hasLRemainChipsInRoom;
+- (BOOL) hasStCowBoyUserGameInfoNet;
 @property (readonly) ERROR_CODE_TYPE eErrCode;
 @property (readonly) SInt64 uuid;
 @property (readonly) SInt64 lGameRoomId;
 @property (readonly, strong) CowBoyGameRoomInfo* stCowBoyGameRoomInfo;
 @property (readonly) SInt64 lRemainChipsInRoom;
+@property (readonly, strong) CowBoyUserGameInfoNet* stCowBoyUserGameInfoNet;
 
 + (SCEnterCowBoyGameRoomRsp*) defaultInstance;
 - (SCEnterCowBoyGameRoomRsp*) defaultInstance;
@@ -2030,6 +2045,13 @@ BOOL WIN_STATEIsValidValue(WIN_STATE value);
 - (SInt64) lRemainChipsInRoom;
 - (SCEnterCowBoyGameRoomRspBuilder*) setLRemainChipsInRoom:(SInt64) value;
 - (SCEnterCowBoyGameRoomRspBuilder*) clearLRemainChipsInRoom;
+
+- (BOOL) hasStCowBoyUserGameInfoNet;
+- (CowBoyUserGameInfoNet*) stCowBoyUserGameInfoNet;
+- (SCEnterCowBoyGameRoomRspBuilder*) setStCowBoyUserGameInfoNet:(CowBoyUserGameInfoNet*) value;
+- (SCEnterCowBoyGameRoomRspBuilder*) setStCowBoyUserGameInfoNetBuilder:(CowBoyUserGameInfoNetBuilder*) builderForValue;
+- (SCEnterCowBoyGameRoomRspBuilder*) mergeStCowBoyUserGameInfoNet:(CowBoyUserGameInfoNet*) value;
+- (SCEnterCowBoyGameRoomRspBuilder*) clearStCowBoyUserGameInfoNet;
 @end
 
 @interface CSBuyChipInCowBoyGameRoom : PBGeneratedMessage {
