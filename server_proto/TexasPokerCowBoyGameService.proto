@@ -155,7 +155,7 @@ message QuitGameRoomResponse{
 // 拉取房间基本信息（BaseInfo）
 message GetCowBoyGameRoomBaseInfosRequest{
     repeated int64 vGameRoomIds = 1;                                // 要查询的房间ID 集合
-    required int64 uuid = 2;                                        // 玩家的uuid
+    optional int64 uuid = 2;                                        // 玩家的uuid
 }
 
 message GetCowBoyGameRoomBaseInfosResponse{
@@ -167,7 +167,7 @@ message GetCowBoyGameRoomBaseInfosResponse{
 // 拉取房间信息
 message GetCowBoyGameRoomInfosRequest{
     repeated int64 vGameRoomIds = 1;                                // 要查询的房间ID 集合
-
+    optional int64 uuid = 2;                                        // 玩家的uuid
 }
 
 message GetCowBoyGameRoomInfosResponse{
