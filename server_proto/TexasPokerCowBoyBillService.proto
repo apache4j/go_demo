@@ -1,6 +1,7 @@
 // See README.txt for information and build instructions.
 
 import "client_proto/TexasPokerHttpBillCowBoy.proto";
+import "client_proto/TexasPokerCommon.proto";
 
 package texaspoker;
 
