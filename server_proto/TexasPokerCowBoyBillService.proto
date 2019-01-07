@@ -30,7 +30,7 @@ message GetCowBoyBillInfoResponse {
 message CreateCowBoyBillInfoRequest {
 	required int64 lBillID = 1;                                     // 创建人UUID
     optional int64 uuid = 2;                                        // 创建的账单Id
-    optional CowBoyBillInfoNet stCowBoyBillInfoNet = 3;         // 德州牛仔账单详情
+    optional CowBoyGameRoomBaseInfo stCowBoyGameRoomBaseInfo = 3;         // 德州牛仔账单详情
 }
 
 message CreateCowBoyBillInfoResponse {
