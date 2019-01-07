@@ -143,6 +143,26 @@ message ClearCrbGameRoomResponse{
 };
 
 
+//站起  玩家站起时调用，游戏服仅仅调用
+message StandUpToCrbBillRequest{
+    required int64 uuid = 1;
+    required int64 lGameRoomID= 2;
+    optional int64 lBetStacks=3;                         //该手玩家下注值
+};
+message StandUpToCrbBillResponse{
+    required int32 iErrorCode = 1;
+};
+
+//坐下  玩家坐下时调用，游戏服仅仅调用
+message SitDownToCrbBillRequest{
+    required int64 uuid = 1;
+    required int64 lGameRoomID= 2;
+};
+message SitDownToCrbBillResponse{
+    required ERROR_CODE_TYPE eErrorCode = 1;             //错误码
+};
+
+
 service CrbBillService {
     rpc getCrbRoomInfo(GetCrbRoomInfoRequest) returns (GetCrbRoomInfoResponse);                                          // 拉取进行中的牌局信息 不包含来源俱乐部相关信息
     rpc getCrbBillInfo(GetCrbBillInfoRequest) returns (GetCrbBillInfoResponse);                                          // 拉取已结束的牌局信息 不包含来源俱乐部相关信息
@@ -159,6 +179,10 @@ service CrbBillService {
     rpc getAllPlayerUuidsByRoomId (GetAllPlayerUuidsByRoomIdRequest) returns (GetAllPlayerUuidsByRoomIdResponse);        // 获取房间内 所有参与过牌局的玩家的uuid
 
     rpc setCrbRoomStart(setCrbRoomStartRequest) returns (setCrbRoomStartResponse);
+    //授信
+    rpc standUpToCrbBill(StandUpToCrbBillRequest) returns (StandUpToCrbBillResponse);
+    rpc sitDownToCrbBill(SitDownToCrbBillRequest) returns (SitDownToCrbBillResponse);
+    
     // 维护接口
     rpc clearCrbGameRoom(ClearCrbGameRoomRequest) returns (ClearCrbGameRoomResponse);
 };
