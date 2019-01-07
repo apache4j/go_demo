@@ -1549,7 +1549,7 @@ public final class TexasPokerCommon {
      * <code>ERROR_CODE_TYPE_CLUB_HAS_BEAN_FROZEN = 129;</code>
      *
      * <pre>
-     *俱乐部已经被冻结
+     *买入失败，俱乐部已经被冻结
      * </pre>
      */
     ERROR_CODE_TYPE_CLUB_HAS_BEAN_FROZEN(129, 129),
@@ -1557,7 +1557,7 @@ public final class TexasPokerCommon {
      * <code>ERROR_CODE_TYPE_CAN_NOT_DEL_ONTABLE_PLAYER = 130;</code>
      *
      * <pre>
-     *有玩家在桌，无法踢出
+     *有玩家在桌，无法踢出(踢出俱乐部玩家)
      * </pre>
      */
     ERROR_CODE_TYPE_CAN_NOT_DEL_ONTABLE_PLAYER(130, 130),
@@ -1570,13 +1570,77 @@ public final class TexasPokerCommon {
      */
     ERROR_CODE_TYPE_LEAGUE_CREDIT_NOT_ENOUGH(131, 131),
     /**
+     * <code>ERROR_CODE_TYPE_WAIT_LAST_APPLY = 132;</code>
+     *
+     * <pre>
+     *请等待上一次申请处理完毕
+     * </pre>
+     */
+    ERROR_CODE_TYPE_WAIT_LAST_APPLY(132, 132),
+    /**
+     * <code>ERROR_CODE_TYPE_LEAGUE_CREDIT_NOT_ENOUGH_CREATE = 133;</code>
+     *
+     * <pre>
+     *联盟的联盟币余额不足，不能新建牌桌
+     * </pre>
+     */
+    ERROR_CODE_TYPE_LEAGUE_CREDIT_NOT_ENOUGH_CREATE(133, 133),
+    /**
+     * <code>ERROR_CODE_TYPE_LEAGUE_CREDIT_NOT_ENOUGH_BUYIN = 134;</code>
+     *
+     * <pre>
+     *您的联盟币不足（买入失败
+     * </pre>
+     */
+    ERROR_CODE_TYPE_LEAGUE_CREDIT_NOT_ENOUGH_BUYIN(134, 134),
+    /**
+     * <code>ERROR_CODE_TYPE_CLUB_LOSE_LIMIT_BUYIN = 135;</code>
+     *
+     * <pre>
+     *买入失败,当前俱乐部已达亏损上限
+     * </pre>
+     */
+    ERROR_CODE_TYPE_CLUB_LOSE_LIMIT_BUYIN(135, 135),
+    /**
+     * <code>ERROR_CODE_TYPE_CLUB_BUYIN_LIMIT_BUYIN = 136;</code>
+     *
+     * <pre>
+     *买入失败,当前俱乐部已达买入上限
+     * </pre>
+     */
+    ERROR_CODE_TYPE_CLUB_BUYIN_LIMIT_BUYIN(136, 136),
+    /**
+     * <code>ERROR_CODE_TYPE_CAN_NOT_QUIT_ONTABLE_PLAYER = 137;</code>
+     *
+     * <pre>
+     *退出失败,您有游戏正在进行中(玩家退出俱乐部)
+     * </pre>
+     */
+    ERROR_CODE_TYPE_CAN_NOT_QUIT_ONTABLE_PLAYER(137, 137),
+    /**
+     * <code>ERROR_CODE_TYPE_CAN_NOT_DEAL_ONTABLE_CLUB = 138;</code>
+     *
+     * <pre>
+     *踢出失败,该俱乐部有人上桌。您可以先冻结该俱乐部，等待2小时后再踢(联盟踢出俱乐部)
+     * </pre>
+     */
+    ERROR_CODE_TYPE_CAN_NOT_DEAL_ONTABLE_CLUB(138, 138),
+    /**
+     * <code>ERROR_CODE_TYPE_CAN_NOT_QUIT_ONTABLE_CLUB = 139;</code>
+     *
+     * <pre>
+     *退出失败,有玩家正在游戏中(俱乐部退出联盟)
+     * </pre>
+     */
+    ERROR_CODE_TYPE_CAN_NOT_QUIT_ONTABLE_CLUB(139, 139),
+    /**
      * <code>ERROR_CODE_TYPE_MINI_GAME_INVALID_USER = 9001;</code>
      *
      * <pre>
      *非法用户
      * </pre>
      */
-    ERROR_CODE_TYPE_MINI_GAME_INVALID_USER(132, 9001),
+    ERROR_CODE_TYPE_MINI_GAME_INVALID_USER(140, 9001),
     /**
      * <code>ERROR_CODE_TYPE_MINI_GAME_NO_MONEY = 9002;</code>
      *
@@ -1584,7 +1648,7 @@ public final class TexasPokerCommon {
      *余额不足
      * </pre>
      */
-    ERROR_CODE_TYPE_MINI_GAME_NO_MONEY(133, 9002),
+    ERROR_CODE_TYPE_MINI_GAME_NO_MONEY(141, 9002),
     /**
      * <code>ERROR_CODE_TYPE_MINI_GAME_INVALID_CMD = 9003;</code>
      *
@@ -1592,7 +1656,7 @@ public final class TexasPokerCommon {
      *非法命令
      * </pre>
      */
-    ERROR_CODE_TYPE_MINI_GAME_INVALID_CMD(134, 9003),
+    ERROR_CODE_TYPE_MINI_GAME_INVALID_CMD(142, 9003),
     /**
      * <code>ERROR_CODE_TYPE_MINI_GAME_TIMEOUT = 9004;</code>
      *
@@ -1600,7 +1664,7 @@ public final class TexasPokerCommon {
      *超时，session失效
      * </pre>
      */
-    ERROR_CODE_TYPE_MINI_GAME_TIMEOUT(135, 9004),
+    ERROR_CODE_TYPE_MINI_GAME_TIMEOUT(143, 9004),
     /**
      * <code>ERROR_CODE_TYPE_CARIBBEAN_STUD_NO_MONEY = 9006;</code>
      *
@@ -1608,7 +1672,7 @@ public final class TexasPokerCommon {
      *余额不足
      * </pre>
      */
-    ERROR_CODE_TYPE_CARIBBEAN_STUD_NO_MONEY(136, 9006),
+    ERROR_CODE_TYPE_CARIBBEAN_STUD_NO_MONEY(144, 9006),
     /**
      * <code>ERROR_CODE_TYPE_CARIBBEAN_STUD_INVALID_CMD = 9007;</code>
      *
@@ -1616,7 +1680,7 @@ public final class TexasPokerCommon {
      *非法命令
      * </pre>
      */
-    ERROR_CODE_TYPE_CARIBBEAN_STUD_INVALID_CMD(137, 9007),
+    ERROR_CODE_TYPE_CARIBBEAN_STUD_INVALID_CMD(145, 9007),
     /**
      * <code>ERROR_CODE_TYPE_CARIBBEAN_STUD_TIMEOUT = 9008;</code>
      *
@@ -1624,7 +1688,7 @@ public final class TexasPokerCommon {
      *超时，session失效
      * </pre>
      */
-    ERROR_CODE_TYPE_CARIBBEAN_STUD_TIMEOUT(138, 9008),
+    ERROR_CODE_TYPE_CARIBBEAN_STUD_TIMEOUT(146, 9008),
     /**
      * <code>ERROR_CODE_TYPE_CARIBBEAN_STUD_ERROR = 9009;</code>
      *
@@ -1632,7 +1696,7 @@ public final class TexasPokerCommon {
      *内部异常
      * </pre>
      */
-    ERROR_CODE_TYPE_CARIBBEAN_STUD_ERROR(139, 9009),
+    ERROR_CODE_TYPE_CARIBBEAN_STUD_ERROR(147, 9009),
     /**
      * <code>ERROR_CODE_TYPE_CARIBBEAN_STUD_INVALID_USER = 9010;</code>
      *
@@ -1640,7 +1704,7 @@ public final class TexasPokerCommon {
      *非法用户
      * </pre>
      */
-    ERROR_CODE_TYPE_CARIBBEAN_STUD_INVALID_USER(140, 9010),
+    ERROR_CODE_TYPE_CARIBBEAN_STUD_INVALID_USER(148, 9010),
     /**
      * <code>ERROR_CODE_TYPE_RedAndBlack_NO_MONEY = 9012;</code>
      *
@@ -1648,7 +1712,7 @@ public final class TexasPokerCommon {
      *余额不足
      * </pre>
      */
-    ERROR_CODE_TYPE_RedAndBlack_NO_MONEY(141, 9012),
+    ERROR_CODE_TYPE_RedAndBlack_NO_MONEY(149, 9012),
     /**
      * <code>ERROR_CODE_TYPE_RedAndBlack_INVALID_CMD = 9013;</code>
      *
@@ -1656,7 +1720,7 @@ public final class TexasPokerCommon {
      *非法命令
      * </pre>
      */
-    ERROR_CODE_TYPE_RedAndBlack_INVALID_CMD(142, 9013),
+    ERROR_CODE_TYPE_RedAndBlack_INVALID_CMD(150, 9013),
     /**
      * <code>ERROR_CODE_TYPE_RedAndBlack_ERROR = 9014;</code>
      *
@@ -1664,7 +1728,7 @@ public final class TexasPokerCommon {
      *内部异常
      * </pre>
      */
-    ERROR_CODE_TYPE_RedAndBlack_ERROR(143, 9014),
+    ERROR_CODE_TYPE_RedAndBlack_ERROR(151, 9014),
     /**
      * <code>ERROR_CODE_TYPE_RedAndBlack_INVALID_USER = 9015;</code>
      *
@@ -1672,7 +1736,7 @@ public final class TexasPokerCommon {
      *非法用户
      * </pre>
      */
-    ERROR_CODE_TYPE_RedAndBlack_INVALID_USER(144, 9015),
+    ERROR_CODE_TYPE_RedAndBlack_INVALID_USER(152, 9015),
     /**
      * <code>ERROR_CODE_TYPE_RedAndBlack_INVALID_BET = 9016;</code>
      *
@@ -1680,7 +1744,7 @@ public final class TexasPokerCommon {
      *无效下注
      * </pre>
      */
-    ERROR_CODE_TYPE_RedAndBlack_INVALID_BET(145, 9016),
+    ERROR_CODE_TYPE_RedAndBlack_INVALID_BET(153, 9016),
     /**
      * <code>ERROR_CODE_TYPE_RedAndBlack_ROOM_FULL = 9017;</code>
      *
@@ -1688,7 +1752,7 @@ public final class TexasPokerCommon {
      *房间已满
      * </pre>
      */
-    ERROR_CODE_TYPE_RedAndBlack_ROOM_FULL(146, 9017),
+    ERROR_CODE_TYPE_RedAndBlack_ROOM_FULL(154, 9017),
     /**
      * <code>ERROR_CODE_TYPE_MINIGAME_NO_MONEY = 9018;</code>
      *
@@ -1696,7 +1760,7 @@ public final class TexasPokerCommon {
      *余额不足	
      * </pre>
      */
-    ERROR_CODE_TYPE_MINIGAME_NO_MONEY(147, 9018),
+    ERROR_CODE_TYPE_MINIGAME_NO_MONEY(155, 9018),
     /**
      * <code>ERROR_CODE_TYPE_MINIGAME_LINK_BROKEN = 9019;</code>
      *
@@ -1704,7 +1768,7 @@ public final class TexasPokerCommon {
      *链接断开  	
      * </pre>
      */
-    ERROR_CODE_TYPE_MINIGAME_LINK_BROKEN(148, 9019),
+    ERROR_CODE_TYPE_MINIGAME_LINK_BROKEN(156, 9019),
     ;
 
     /**
@@ -2743,7 +2807,7 @@ public final class TexasPokerCommon {
      * <code>ERROR_CODE_TYPE_CLUB_HAS_BEAN_FROZEN = 129;</code>
      *
      * <pre>
-     *俱乐部已经被冻结
+     *买入失败，俱乐部已经被冻结
      * </pre>
      */
     public static final int ERROR_CODE_TYPE_CLUB_HAS_BEAN_FROZEN_VALUE = 129;
@@ -2751,7 +2815,7 @@ public final class TexasPokerCommon {
      * <code>ERROR_CODE_TYPE_CAN_NOT_DEL_ONTABLE_PLAYER = 130;</code>
      *
      * <pre>
-     *有玩家在桌，无法踢出
+     *有玩家在桌，无法踢出(踢出俱乐部玩家)
      * </pre>
      */
     public static final int ERROR_CODE_TYPE_CAN_NOT_DEL_ONTABLE_PLAYER_VALUE = 130;
@@ -2763,6 +2827,70 @@ public final class TexasPokerCommon {
      * </pre>
      */
     public static final int ERROR_CODE_TYPE_LEAGUE_CREDIT_NOT_ENOUGH_VALUE = 131;
+    /**
+     * <code>ERROR_CODE_TYPE_WAIT_LAST_APPLY = 132;</code>
+     *
+     * <pre>
+     *请等待上一次申请处理完毕
+     * </pre>
+     */
+    public static final int ERROR_CODE_TYPE_WAIT_LAST_APPLY_VALUE = 132;
+    /**
+     * <code>ERROR_CODE_TYPE_LEAGUE_CREDIT_NOT_ENOUGH_CREATE = 133;</code>
+     *
+     * <pre>
+     *联盟的联盟币余额不足，不能新建牌桌
+     * </pre>
+     */
+    public static final int ERROR_CODE_TYPE_LEAGUE_CREDIT_NOT_ENOUGH_CREATE_VALUE = 133;
+    /**
+     * <code>ERROR_CODE_TYPE_LEAGUE_CREDIT_NOT_ENOUGH_BUYIN = 134;</code>
+     *
+     * <pre>
+     *您的联盟币不足（买入失败
+     * </pre>
+     */
+    public static final int ERROR_CODE_TYPE_LEAGUE_CREDIT_NOT_ENOUGH_BUYIN_VALUE = 134;
+    /**
+     * <code>ERROR_CODE_TYPE_CLUB_LOSE_LIMIT_BUYIN = 135;</code>
+     *
+     * <pre>
+     *买入失败,当前俱乐部已达亏损上限
+     * </pre>
+     */
+    public static final int ERROR_CODE_TYPE_CLUB_LOSE_LIMIT_BUYIN_VALUE = 135;
+    /**
+     * <code>ERROR_CODE_TYPE_CLUB_BUYIN_LIMIT_BUYIN = 136;</code>
+     *
+     * <pre>
+     *买入失败,当前俱乐部已达买入上限
+     * </pre>
+     */
+    public static final int ERROR_CODE_TYPE_CLUB_BUYIN_LIMIT_BUYIN_VALUE = 136;
+    /**
+     * <code>ERROR_CODE_TYPE_CAN_NOT_QUIT_ONTABLE_PLAYER = 137;</code>
+     *
+     * <pre>
+     *退出失败,您有游戏正在进行中(玩家退出俱乐部)
+     * </pre>
+     */
+    public static final int ERROR_CODE_TYPE_CAN_NOT_QUIT_ONTABLE_PLAYER_VALUE = 137;
+    /**
+     * <code>ERROR_CODE_TYPE_CAN_NOT_DEAL_ONTABLE_CLUB = 138;</code>
+     *
+     * <pre>
+     *踢出失败,该俱乐部有人上桌。您可以先冻结该俱乐部，等待2小时后再踢(联盟踢出俱乐部)
+     * </pre>
+     */
+    public static final int ERROR_CODE_TYPE_CAN_NOT_DEAL_ONTABLE_CLUB_VALUE = 138;
+    /**
+     * <code>ERROR_CODE_TYPE_CAN_NOT_QUIT_ONTABLE_CLUB = 139;</code>
+     *
+     * <pre>
+     *退出失败,有玩家正在游戏中(俱乐部退出联盟)
+     * </pre>
+     */
+    public static final int ERROR_CODE_TYPE_CAN_NOT_QUIT_ONTABLE_CLUB_VALUE = 139;
     /**
      * <code>ERROR_CODE_TYPE_MINI_GAME_INVALID_USER = 9001;</code>
      *
@@ -3037,6 +3165,14 @@ public final class TexasPokerCommon {
         case 129: return ERROR_CODE_TYPE_CLUB_HAS_BEAN_FROZEN;
         case 130: return ERROR_CODE_TYPE_CAN_NOT_DEL_ONTABLE_PLAYER;
         case 131: return ERROR_CODE_TYPE_LEAGUE_CREDIT_NOT_ENOUGH;
+        case 132: return ERROR_CODE_TYPE_WAIT_LAST_APPLY;
+        case 133: return ERROR_CODE_TYPE_LEAGUE_CREDIT_NOT_ENOUGH_CREATE;
+        case 134: return ERROR_CODE_TYPE_LEAGUE_CREDIT_NOT_ENOUGH_BUYIN;
+        case 135: return ERROR_CODE_TYPE_CLUB_LOSE_LIMIT_BUYIN;
+        case 136: return ERROR_CODE_TYPE_CLUB_BUYIN_LIMIT_BUYIN;
+        case 137: return ERROR_CODE_TYPE_CAN_NOT_QUIT_ONTABLE_PLAYER;
+        case 138: return ERROR_CODE_TYPE_CAN_NOT_DEAL_ONTABLE_CLUB;
+        case 139: return ERROR_CODE_TYPE_CAN_NOT_QUIT_ONTABLE_CLUB;
         case 9001: return ERROR_CODE_TYPE_MINI_GAME_INVALID_USER;
         case 9002: return ERROR_CODE_TYPE_MINI_GAME_NO_MONEY;
         case 9003: return ERROR_CODE_TYPE_MINI_GAME_INVALID_CMD;
@@ -79491,7 +79627,7 @@ public final class TexasPokerCommon {
       "ID\020\002*w\n\rLANGUAGE_TYPE\022$\n LANGUAGE_TYPE_S" +
       "IMPLIFIED_CHINESE\020\001\022\031\n\025LANGUAGE_TYPE_ENG" +
       "LISH\020\002\022%\n!LANGUAGE_TYPE_TRADITIONAL_CHIN",
-      "ESE\020\003*\264.\n\017ERROR_CODE_TYPE\022\033\n\027ERROR_CODE_" +
+      "ESE\020\003*\2601\n\017ERROR_CODE_TYPE\022\033\n\027ERROR_CODE_" +
       "TYPE_SUCCESS\020\000\022\033\n\027ERROR_CODE_TYPE_NO_USE" +
       "R\020\001\022\037\n\033ERROR_CODE_TYPE_NO_CHATROOM\020\002\022\'\n#" +
       "ERROR_CODE_TYPE_REGISTER_USER_EXIST\020\003\022%\n" +
@@ -79620,84 +79756,93 @@ public final class TexasPokerCommon {
       "OOM_OVER_LIMIT\020\200\001\022)\n$ERROR_CODE_TYPE_CLU" +
       "B_HAS_BEAN_FROZEN\020\201\001\022/\n*ERROR_CODE_TYPE_" +
       "CAN_NOT_DEL_ONTABLE_PLAYER\020\202\001\022-\n(ERROR_C" +
-      "ODE_TYPE_LEAGUE_CREDIT_NOT_ENOUGH\020\203\001\022+\n&",
-      "ERROR_CODE_TYPE_MINI_GAME_INVALID_USER\020\251" +
-      "F\022\'\n\"ERROR_CODE_TYPE_MINI_GAME_NO_MONEY\020" +
-      "\252F\022*\n%ERROR_CODE_TYPE_MINI_GAME_INVALID_" +
-      "CMD\020\253F\022&\n!ERROR_CODE_TYPE_MINI_GAME_TIME" +
-      "OUT\020\254F\022,\n\'ERROR_CODE_TYPE_CARIBBEAN_STUD" +
-      "_NO_MONEY\020\256F\022/\n*ERROR_CODE_TYPE_CARIBBEA" +
-      "N_STUD_INVALID_CMD\020\257F\022+\n&ERROR_CODE_TYPE" +
-      "_CARIBBEAN_STUD_TIMEOUT\020\260F\022)\n$ERROR_CODE" +
-      "_TYPE_CARIBBEAN_STUD_ERROR\020\261F\0220\n+ERROR_C" +
-      "ODE_TYPE_CARIBBEAN_STUD_INVALID_USER\020\262F\022",
-      ")\n$ERROR_CODE_TYPE_RedAndBlack_NO_MONEY\020" +
-      "\264F\022,\n\'ERROR_CODE_TYPE_RedAndBlack_INVALI" +
-      "D_CMD\020\265F\022&\n!ERROR_CODE_TYPE_RedAndBlack_" +
-      "ERROR\020\266F\022-\n(ERROR_CODE_TYPE_RedAndBlack_" +
-      "INVALID_USER\020\267F\022,\n\'ERROR_CODE_TYPE_RedAn" +
-      "dBlack_INVALID_BET\020\270F\022*\n%ERROR_CODE_TYPE" +
-      "_RedAndBlack_ROOM_FULL\020\271F\022&\n!ERROR_CODE_" +
-      "TYPE_MINIGAME_NO_MONEY\020\272F\022)\n$ERROR_CODE_" +
-      "TYPE_MINIGAME_LINK_BROKEN\020\273F*E\n\020CREATE_R" +
-      "OOM_TYPE\022\r\n\tCAHT_ROOM\020\001\022\r\n\tCLUB_ROOM\020\002\022\023",
-      "\n\017QUICK_GAME_ROOM\020\003*\303\002\n\016GAME_ROOM_TYPE\022\024" +
-      "\n\020GAME_ROOM_NORMAL\020\001\022\021\n\rGAME_ROOM_SNG\020\002\022" +
-      "\036\n\032GAME_ROOM_NORMAL_INSURANCE\020\003\022\021\n\rGAME_" +
-      "ROOM_SIX\020\004\022\023\n\017GAME_ROOM_OMAHA\020\005\022\035\n\031GAME_" +
-      "ROOM_OMAHA_INSURANCE\020\006\022\023\n\017GAME_ROOM_MIXE" +
-      "D\020\007\022\021\n\rGAME_ROOM_MTT\020\010\022\021\n\rGAME_ROOM_OFC\020" +
-      "\t\022\030\n\024GAME_ROOM_SHORT_DECK\020\n\022\"\n\036GAME_ROOM" +
-      "_SHORT_DECK_INSURANCE\020\013\022\021\n\rGAME_ROOM_CRB" +
-      "\020\014\022\025\n\021GAME_ROOM_COW_BOY\020\r*J\n\rSNG_ROOM_TY" +
-      "PE\022\r\n\tQUICK_SNG\020\001\022\016\n\nNORMAL_SNG\020\002\022\014\n\010LON",
-      "G_SNG\020\003\022\014\n\010DEEP_SNG\020\004*Q\n\rMTT_GAME_TYPE\022\021" +
-      "\n\rMTT_GAME_COIN\020\001\022\024\n\020MTT_GAME_OBJECTS\020\002\022" +
-      "\027\n\023MTT_GAME_POPULARITY\020\003*M\n\023MTT_GAME_BON" +
-      "US_TYPE\022\031\n\025MTT_GAME_BONUS_STATIC\020\001\022\033\n\027MT" +
-      "T_GAME_BONUS_DYNAMICS\020\002*O\n\023MTT_SIGNUP_FE" +
-      "E_TYPE\022\035\n\031MTT_SIGNUP_FEE_POPULARITY\020\001\022\031\n" +
-      "\025MTT_SIGNUP_FEE_TICKET\020\002*L\n\010MTT_TYPE\022\023\n\017" +
-      "MTT_TYPE_NORMAL\020\001\022\022\n\016MTT_TYPE_TURBO\020\002\022\027\n" +
-      "\023MTT_TYPE_HYPERTURBO\020\003*R\n\017MTT_GAME_STATU" +
-      "S\022\026\n\022MTT_GAME_NOT_START\020\001\022\022\n\016MTT_GAME_ST",
-      "ART\020\002\022\023\n\017MTT_GAME_FINISH\020\003*y\n\024OFC_PROGRE" +
-      "SSIVE_MODE\022\035\n\031OFC_PROGRESSIVE_MODE_NONE\020" +
-      "\001\022\037\n\033OFC_PROGRESSIVE_MODE_SINGLE\020\002\022!\n\035OF" +
-      "C_PROGRESSIVE_MODE_MULTIPLE\020\003*W\n\023OFC_DEA" +
-      "L_CARDS_TYPE\022\037\n\033OFC_DEAL_CARDS_TYPE_IN_S" +
-      "YNC\020\001\022\037\n\033OFC_DEAL_CARDS_TYPE_BY_TURN\020\002*\216" +
-      "\001\n\032CLUB_MESSAGE_PUSH_ACT_TYPE\022\"\n\036CLUB_ME" +
-      "SSAGE_PUSH_ACT_TYPE_ADD\020\001\022%\n!CLUB_MESSAG" +
-      "E_PUSH_ACT_TYPE_DELETE\020\002\022%\n!CLUB_MESSAGE" +
-      "_PUSH_ACT_TYPE_UPDATE\020\003*L\n\nROOM_STATE\022\023\n",
-      "\017ROOM_STATE_WAIT\020\001\022\024\n\020ROOM_STATE_START\020\002" +
-      "\022\023\n\017ROOM_STATE_OVER\020\003*\271\004\n\014BET_POSITION\022!" +
-      "\n\035BET_POSITION_WIN_STAT_BOY_WIN\020\001\022\037\n\033BET" +
-      "_POSITION_WIN_STAT_DEUCE\020\002\022!\n\035BET_POSITI" +
-      "ON_WIN_STAT_COW_WIN\020\003\022#\n\037BET_POSITION_HA" +
-      "ND_CARD_ONE_PAIR\020\013\022#\n\037BET_POSITION_HAND_" +
-      "CARD_STRAIGHT\020\014\022 \n\034BET_POSITION_HAND_CAR" +
-      "D_FLUSH\020\r\022)\n%BET_POSITION_HAND_CARD_FLUS" +
-      "H_STRAIGHT\020\016\022%\n!BET_POSITION_HAND_CARD_D" +
-      "OUBLE_ACE\020\017\022/\n+BET_POSITION_WIN_CARD_HIG",
-      "H_CARD_OR_ONE_PAIR\020\025\022\"\n\036BET_POSITION_WIN" +
-      "_CARD_TWO_PAIR\020\026\022$\n BET_POSITION_WIN_CAR" +
-      "D_FULL_HOUSE\020\027\022>\n:BET_POSITION_WIN_CARD_" +
-      "THREE_OF_A_KIND_OR_STRAIGHT_OR_FLUSH\020\030\022I" +
-      "\nEBET_POSITION_WIN_CARD_FOUR_OF_A_KIND_O" +
-      "R_STRAIGHT_FLUSH_OR_ROYAL_FLUSH\020\031*\364\002\n\022PO" +
-      "KER_PATTERN_TYPE\022 \n\034POKER_PATTERN_TYPE_H" +
-      "IGH_CARD\020\001\022\037\n\033POKER_PATTERN_TYPE_ONE_PAI" +
-      "R\020\002\022\037\n\033POKER_PATTERN_TYPE_TWO_PAIR\020\003\022&\n\"" +
-      "POKER_PATTERN_TYPE_THREE_OF_A_KIND\020\004\022\037\n\033",
-      "POKER_PATTERN_TYPE_STRAIGHT\020\005\022\034\n\030POKER_P" +
-      "ATTERN_TYPE_FLUSH\020\006\022!\n\035POKER_PATTERN_TYP" +
-      "E_FULL_HOUSE\020\007\022%\n!POKER_PATTERN_TYPE_FOU" +
-      "R_OF_A_KIND\020\010\022%\n!POKER_PATTERN_TYPE_STRA" +
-      "IGHT_FLUSH\020\t\022\"\n\036POKER_PATTERN_TYPE_ROYAL" +
-      "_FLUSH\020\nB)\n\025com.texaspoker.momentB\020Texas" +
-      "PokerCommon"
+      "ODE_TYPE_LEAGUE_CREDIT_NOT_ENOUGH\020\203\001\022$\n\037",
+      "ERROR_CODE_TYPE_WAIT_LAST_APPLY\020\204\001\0224\n/ER" +
+      "ROR_CODE_TYPE_LEAGUE_CREDIT_NOT_ENOUGH_C" +
+      "REATE\020\205\001\0223\n.ERROR_CODE_TYPE_LEAGUE_CREDI" +
+      "T_NOT_ENOUGH_BUYIN\020\206\001\022*\n%ERROR_CODE_TYPE" +
+      "_CLUB_LOSE_LIMIT_BUYIN\020\207\001\022+\n&ERROR_CODE_" +
+      "TYPE_CLUB_BUYIN_LIMIT_BUYIN\020\210\001\0220\n+ERROR_" +
+      "CODE_TYPE_CAN_NOT_QUIT_ONTABLE_PLAYER\020\211\001" +
+      "\022.\n)ERROR_CODE_TYPE_CAN_NOT_DEAL_ONTABLE" +
+      "_CLUB\020\212\001\022.\n)ERROR_CODE_TYPE_CAN_NOT_QUIT" +
+      "_ONTABLE_CLUB\020\213\001\022+\n&ERROR_CODE_TYPE_MINI",
+      "_GAME_INVALID_USER\020\251F\022\'\n\"ERROR_CODE_TYPE" +
+      "_MINI_GAME_NO_MONEY\020\252F\022*\n%ERROR_CODE_TYP" +
+      "E_MINI_GAME_INVALID_CMD\020\253F\022&\n!ERROR_CODE" +
+      "_TYPE_MINI_GAME_TIMEOUT\020\254F\022,\n\'ERROR_CODE" +
+      "_TYPE_CARIBBEAN_STUD_NO_MONEY\020\256F\022/\n*ERRO" +
+      "R_CODE_TYPE_CARIBBEAN_STUD_INVALID_CMD\020\257" +
+      "F\022+\n&ERROR_CODE_TYPE_CARIBBEAN_STUD_TIME" +
+      "OUT\020\260F\022)\n$ERROR_CODE_TYPE_CARIBBEAN_STUD" +
+      "_ERROR\020\261F\0220\n+ERROR_CODE_TYPE_CARIBBEAN_S" +
+      "TUD_INVALID_USER\020\262F\022)\n$ERROR_CODE_TYPE_R",
+      "edAndBlack_NO_MONEY\020\264F\022,\n\'ERROR_CODE_TYP" +
+      "E_RedAndBlack_INVALID_CMD\020\265F\022&\n!ERROR_CO" +
+      "DE_TYPE_RedAndBlack_ERROR\020\266F\022-\n(ERROR_CO" +
+      "DE_TYPE_RedAndBlack_INVALID_USER\020\267F\022,\n\'E" +
+      "RROR_CODE_TYPE_RedAndBlack_INVALID_BET\020\270" +
+      "F\022*\n%ERROR_CODE_TYPE_RedAndBlack_ROOM_FU" +
+      "LL\020\271F\022&\n!ERROR_CODE_TYPE_MINIGAME_NO_MON" +
+      "EY\020\272F\022)\n$ERROR_CODE_TYPE_MINIGAME_LINK_B" +
+      "ROKEN\020\273F*E\n\020CREATE_ROOM_TYPE\022\r\n\tCAHT_ROO" +
+      "M\020\001\022\r\n\tCLUB_ROOM\020\002\022\023\n\017QUICK_GAME_ROOM\020\003*",
+      "\303\002\n\016GAME_ROOM_TYPE\022\024\n\020GAME_ROOM_NORMAL\020\001" +
+      "\022\021\n\rGAME_ROOM_SNG\020\002\022\036\n\032GAME_ROOM_NORMAL_" +
+      "INSURANCE\020\003\022\021\n\rGAME_ROOM_SIX\020\004\022\023\n\017GAME_R" +
+      "OOM_OMAHA\020\005\022\035\n\031GAME_ROOM_OMAHA_INSURANCE" +
+      "\020\006\022\023\n\017GAME_ROOM_MIXED\020\007\022\021\n\rGAME_ROOM_MTT" +
+      "\020\010\022\021\n\rGAME_ROOM_OFC\020\t\022\030\n\024GAME_ROOM_SHORT" +
+      "_DECK\020\n\022\"\n\036GAME_ROOM_SHORT_DECK_INSURANC" +
+      "E\020\013\022\021\n\rGAME_ROOM_CRB\020\014\022\025\n\021GAME_ROOM_COW_" +
+      "BOY\020\r*J\n\rSNG_ROOM_TYPE\022\r\n\tQUICK_SNG\020\001\022\016\n" +
+      "\nNORMAL_SNG\020\002\022\014\n\010LONG_SNG\020\003\022\014\n\010DEEP_SNG\020",
+      "\004*Q\n\rMTT_GAME_TYPE\022\021\n\rMTT_GAME_COIN\020\001\022\024\n" +
+      "\020MTT_GAME_OBJECTS\020\002\022\027\n\023MTT_GAME_POPULARI" +
+      "TY\020\003*M\n\023MTT_GAME_BONUS_TYPE\022\031\n\025MTT_GAME_" +
+      "BONUS_STATIC\020\001\022\033\n\027MTT_GAME_BONUS_DYNAMIC" +
+      "S\020\002*O\n\023MTT_SIGNUP_FEE_TYPE\022\035\n\031MTT_SIGNUP" +
+      "_FEE_POPULARITY\020\001\022\031\n\025MTT_SIGNUP_FEE_TICK" +
+      "ET\020\002*L\n\010MTT_TYPE\022\023\n\017MTT_TYPE_NORMAL\020\001\022\022\n" +
+      "\016MTT_TYPE_TURBO\020\002\022\027\n\023MTT_TYPE_HYPERTURBO" +
+      "\020\003*R\n\017MTT_GAME_STATUS\022\026\n\022MTT_GAME_NOT_ST" +
+      "ART\020\001\022\022\n\016MTT_GAME_START\020\002\022\023\n\017MTT_GAME_FI",
+      "NISH\020\003*y\n\024OFC_PROGRESSIVE_MODE\022\035\n\031OFC_PR" +
+      "OGRESSIVE_MODE_NONE\020\001\022\037\n\033OFC_PROGRESSIVE" +
+      "_MODE_SINGLE\020\002\022!\n\035OFC_PROGRESSIVE_MODE_M" +
+      "ULTIPLE\020\003*W\n\023OFC_DEAL_CARDS_TYPE\022\037\n\033OFC_" +
+      "DEAL_CARDS_TYPE_IN_SYNC\020\001\022\037\n\033OFC_DEAL_CA" +
+      "RDS_TYPE_BY_TURN\020\002*\216\001\n\032CLUB_MESSAGE_PUSH" +
+      "_ACT_TYPE\022\"\n\036CLUB_MESSAGE_PUSH_ACT_TYPE_" +
+      "ADD\020\001\022%\n!CLUB_MESSAGE_PUSH_ACT_TYPE_DELE" +
+      "TE\020\002\022%\n!CLUB_MESSAGE_PUSH_ACT_TYPE_UPDAT" +
+      "E\020\003*L\n\nROOM_STATE\022\023\n\017ROOM_STATE_WAIT\020\001\022\024",
+      "\n\020ROOM_STATE_START\020\002\022\023\n\017ROOM_STATE_OVER\020" +
+      "\003*\271\004\n\014BET_POSITION\022!\n\035BET_POSITION_WIN_S" +
+      "TAT_BOY_WIN\020\001\022\037\n\033BET_POSITION_WIN_STAT_D" +
+      "EUCE\020\002\022!\n\035BET_POSITION_WIN_STAT_COW_WIN\020" +
+      "\003\022#\n\037BET_POSITION_HAND_CARD_ONE_PAIR\020\013\022#" +
+      "\n\037BET_POSITION_HAND_CARD_STRAIGHT\020\014\022 \n\034B" +
+      "ET_POSITION_HAND_CARD_FLUSH\020\r\022)\n%BET_POS" +
+      "ITION_HAND_CARD_FLUSH_STRAIGHT\020\016\022%\n!BET_" +
+      "POSITION_HAND_CARD_DOUBLE_ACE\020\017\022/\n+BET_P" +
+      "OSITION_WIN_CARD_HIGH_CARD_OR_ONE_PAIR\020\025",
+      "\022\"\n\036BET_POSITION_WIN_CARD_TWO_PAIR\020\026\022$\n " +
+      "BET_POSITION_WIN_CARD_FULL_HOUSE\020\027\022>\n:BE" +
+      "T_POSITION_WIN_CARD_THREE_OF_A_KIND_OR_S" +
+      "TRAIGHT_OR_FLUSH\020\030\022I\nEBET_POSITION_WIN_C" +
+      "ARD_FOUR_OF_A_KIND_OR_STRAIGHT_FLUSH_OR_" +
+      "ROYAL_FLUSH\020\031*\364\002\n\022POKER_PATTERN_TYPE\022 \n\034" +
+      "POKER_PATTERN_TYPE_HIGH_CARD\020\001\022\037\n\033POKER_" +
+      "PATTERN_TYPE_ONE_PAIR\020\002\022\037\n\033POKER_PATTERN" +
+      "_TYPE_TWO_PAIR\020\003\022&\n\"POKER_PATTERN_TYPE_T" +
+      "HREE_OF_A_KIND\020\004\022\037\n\033POKER_PATTERN_TYPE_S",
+      "TRAIGHT\020\005\022\034\n\030POKER_PATTERN_TYPE_FLUSH\020\006\022" +
+      "!\n\035POKER_PATTERN_TYPE_FULL_HOUSE\020\007\022%\n!PO" +
+      "KER_PATTERN_TYPE_FOUR_OF_A_KIND\020\010\022%\n!POK" +
+      "ER_PATTERN_TYPE_STRAIGHT_FLUSH\020\t\022\"\n\036POKE" +
+      "R_PATTERN_TYPE_ROYAL_FLUSH\020\nB)\n\025com.texa" +
+      "spoker.momentB\020TexasPokerCommon"
     };
     com.google.protobuf.Descriptors.FileDescriptor.InternalDescriptorAssigner assigner =
         new com.google.protobuf.Descriptors.FileDescriptor.    InternalDescriptorAssigner() {
