@@ -4725,23 +4725,6 @@ public final class TexasPokerCowBoyBillService {
      * </pre>
      */
     long getLBuyStacks();
-
-    /**
-     * <code>optional int64 lRemainStacks = 4;</code>
-     *
-     * <pre>
-     * 变更后的剩余筹码
-     * </pre>
-     */
-    boolean hasLRemainStacks();
-    /**
-     * <code>optional int64 lRemainStacks = 4;</code>
-     *
-     * <pre>
-     * 变更后的剩余筹码
-     * </pre>
-     */
-    long getLRemainStacks();
   }
   /**
    * Protobuf type {@code texaspoker.BuyStackInCowBoyRoomRequest}
@@ -4808,11 +4791,6 @@ public final class TexasPokerCowBoyBillService {
             case 24: {
               bitField0_ |= 0x00000004;
               lBuyStacks_ = input.readInt64();
-              break;
-            }
-            case 32: {
-              bitField0_ |= 0x00000008;
-              lRemainStacks_ = input.readInt64();
               break;
             }
           }
@@ -4924,34 +4902,10 @@ public final class TexasPokerCowBoyBillService {
       return lBuyStacks_;
     }
 
-    public static final int LREMAINSTACKS_FIELD_NUMBER = 4;
-    private long lRemainStacks_;
-    /**
-     * <code>optional int64 lRemainStacks = 4;</code>
-     *
-     * <pre>
-     * 变更后的剩余筹码
-     * </pre>
-     */
-    public boolean hasLRemainStacks() {
-      return ((bitField0_ & 0x00000008) == 0x00000008);
-    }
-    /**
-     * <code>optional int64 lRemainStacks = 4;</code>
-     *
-     * <pre>
-     * 变更后的剩余筹码
-     * </pre>
-     */
-    public long getLRemainStacks() {
-      return lRemainStacks_;
-    }
-
     private void initFields() {
       uuid_ = 0L;
       lBillID_ = 0L;
       lBuyStacks_ = 0L;
-      lRemainStacks_ = 0L;
     }
     private byte memoizedIsInitialized = -1;
     public final boolean isInitialized() {
@@ -4987,9 +4941,6 @@ public final class TexasPokerCowBoyBillService {
       if (((bitField0_ & 0x00000004) == 0x00000004)) {
         output.writeInt64(3, lBuyStacks_);
       }
-      if (((bitField0_ & 0x00000008) == 0x00000008)) {
-        output.writeInt64(4, lRemainStacks_);
-      }
       getUnknownFields().writeTo(output);
     }
 
@@ -5010,10 +4961,6 @@ public final class TexasPokerCowBoyBillService {
       if (((bitField0_ & 0x00000004) == 0x00000004)) {
         size += com.google.protobuf.CodedOutputStream
           .computeInt64Size(3, lBuyStacks_);
-      }
-      if (((bitField0_ & 0x00000008) == 0x00000008)) {
-        size += com.google.protobuf.CodedOutputStream
-          .computeInt64Size(4, lRemainStacks_);
       }
       size += getUnknownFields().getSerializedSize();
       memoizedSerializedSize = size;
@@ -5138,8 +5085,6 @@ public final class TexasPokerCowBoyBillService {
         bitField0_ = (bitField0_ & ~0x00000002);
         lBuyStacks_ = 0L;
         bitField0_ = (bitField0_ & ~0x00000004);
-        lRemainStacks_ = 0L;
-        bitField0_ = (bitField0_ & ~0x00000008);
         return this;
       }
 
@@ -5180,10 +5125,6 @@ public final class TexasPokerCowBoyBillService {
           to_bitField0_ |= 0x00000004;
         }
         result.lBuyStacks_ = lBuyStacks_;
-        if (((from_bitField0_ & 0x00000008) == 0x00000008)) {
-          to_bitField0_ |= 0x00000008;
-        }
-        result.lRemainStacks_ = lRemainStacks_;
         result.bitField0_ = to_bitField0_;
         onBuilt();
         return result;
@@ -5208,9 +5149,6 @@ public final class TexasPokerCowBoyBillService {
         }
         if (other.hasLBuyStacks()) {
           setLBuyStacks(other.getLBuyStacks());
-        }
-        if (other.hasLRemainStacks()) {
-          setLRemainStacks(other.getLRemainStacks());
         }
         this.mergeUnknownFields(other.getUnknownFields());
         return this;
@@ -5391,54 +5329,6 @@ public final class TexasPokerCowBoyBillService {
       public Builder clearLBuyStacks() {
         bitField0_ = (bitField0_ & ~0x00000004);
         lBuyStacks_ = 0L;
-        onChanged();
-        return this;
-      }
-
-      private long lRemainStacks_ ;
-      /**
-       * <code>optional int64 lRemainStacks = 4;</code>
-       *
-       * <pre>
-       * 变更后的剩余筹码
-       * </pre>
-       */
-      public boolean hasLRemainStacks() {
-        return ((bitField0_ & 0x00000008) == 0x00000008);
-      }
-      /**
-       * <code>optional int64 lRemainStacks = 4;</code>
-       *
-       * <pre>
-       * 变更后的剩余筹码
-       * </pre>
-       */
-      public long getLRemainStacks() {
-        return lRemainStacks_;
-      }
-      /**
-       * <code>optional int64 lRemainStacks = 4;</code>
-       *
-       * <pre>
-       * 变更后的剩余筹码
-       * </pre>
-       */
-      public Builder setLRemainStacks(long value) {
-        bitField0_ |= 0x00000008;
-        lRemainStacks_ = value;
-        onChanged();
-        return this;
-      }
-      /**
-       * <code>optional int64 lRemainStacks = 4;</code>
-       *
-       * <pre>
-       * 变更后的剩余筹码
-       * </pre>
-       */
-      public Builder clearLRemainStacks() {
-        bitField0_ = (bitField0_ & ~0x00000008);
-        lRemainStacks_ = 0L;
         onChanged();
         return this;
       }
@@ -14515,70 +14405,69 @@ public final class TexasPokerCowBoyBillService {
       "nfoResponse\022\022\n\niErrorCode\030\001 \002(\005\"<\n\033Remov" +
       "eCowBoyBillInfoRequest\022\014\n\004uuid\030\001 \002(\003\022\017\n\007" +
       "lBillID\030\002 \002(\003\"2\n\034RemoveCowBoyBillInfoRes" +
-      "ponse\022\022\n\niErrorCode\030\001 \002(\005\"g\n\033BuyStackInC",
+      "ponse\022\022\n\niErrorCode\030\001 \002(\005\"P\n\033BuyStackInC",
       "owBoyRoomRequest\022\014\n\004uuid\030\001 \002(\003\022\017\n\007lBillI" +
-      "D\030\002 \002(\003\022\022\n\nlBuyStacks\030\003 \002(\003\022\025\n\rlRemainSt" +
-      "acks\030\004 \001(\003\"2\n\034BuyStackInCowBoyRoomRespon" +
-      "se\022\022\n\niErrorCode\030\001 \002(\005\"l\n#SetCurrentStac" +
-      "ksInCowBoyRoomRequest\022\014\n\004uuid\030\001 \002(\003\022\017\n\007l" +
-      "BillID\030\002 \002(\003\022\017\n\007lStacks\030\003 \002(\003\022\025\n\rlUnload" +
-      "Stacks\030\004 \001(\003\":\n$SetCurrentStacksInCowBoy" +
-      "RoomResponse\022\022\n\niErrorCode\030\001 \002(\005\"]\n\030Load" +
-      "BillIDsByUuidRequest\022\014\n\004uuid\030\001 \002(\003\022\023\n\013lN" +
-      "ewestTime\030\002 \002(\003\022\r\n\005iNums\030\003 \002(\005\022\017\n\007lClubI",
-      "D\030\004 \001(\003\"A\n\031LoadBillIDsByUuidResponse\022\022\n\n" +
-      "iErrorCode\030\001 \002(\005\022\020\n\010vBillIDs\030\002 \003(\003\"3\n Ge" +
-      "tAllPlayerUuidsByRoomIdRequest\022\017\n\007lRoomI" +
-      "d\030\001 \002(\003\"G\n!GetAllPlayerUuidsByRoomIdResp" +
-      "onse\022\022\n\niErrorCode\030\001 \002(\005\022\016\n\006vUuids\030\002 \003(\003" +
-      "\"7\n$FinishCowBoyGameRoomAndReturnRequest" +
-      "\022\017\n\007lBillID\030\001 \002(\003\";\n%FinishCowBoyGameRoo" +
-      "mAndReturnResponse\022\022\n\niErrorCode\030\001 \002(\005\"A" +
-      "\n GetCowBoyRoomBillBaseInfoRequest\022\014\n\004uu" +
-      "id\030\001 \002(\003\022\017\n\007lBillID\030\002 \002(\003\"{\n!GetCowBoyRo",
-      "omBillBaseInfoResponse\022\022\n\niErrorCode\030\001 \002" +
-      "(\005\022B\n\027stCowBoyBillBaseInfoNet\030\002 \001(\0132!.te" +
-      "xaspoker.CowBoyBillBaseInfoNet\"5\n\024StandU" +
-      "pToBillRequest\022\014\n\004uuid\030\001 \002(\003\022\017\n\007lBillID\030" +
-      "\002 \002(\003\"+\n\025StandUpToBillResponse\022\022\n\niError" +
-      "Code\030\001 \002(\005\"5\n\024SitDownToBillRequest\022\014\n\004uu" +
-      "id\030\001 \002(\003\022\017\n\007lBillID\030\002 \002(\003\"+\n\025SitDownToBi" +
-      "llResponse\022\022\n\niErrorCode\030\001 \002(\0052\245\n\n\021CowBo" +
-      "yBillService\022`\n\021getCowBoyRoomInfo\022$.texa" +
-      "spoker.GetCowBoyRoomInfoRequest\032%.texasp",
-      "oker.GetCowBoyRoomInfoResponse\022`\n\021getCow" +
-      "BoyBillInfo\022$.texaspoker.GetCowBoyBillIn" +
-      "foRequest\032%.texaspoker.GetCowBoyBillInfo" +
-      "Response\022i\n\024createCowBoyBillInfo\022\'.texas" +
-      "poker.CreateCowBoyBillInfoRequest\032(.texa" +
-      "spoker.CreateCowBoyBillInfoResponse\022i\n\024r" +
-      "emoveCowBoyBillInfo\022\'.texaspoker.RemoveC" +
-      "owBoyBillInfoRequest\032(.texaspoker.Remove" +
-      "CowBoyBillInfoResponse\022i\n\024buyStackInCowB" +
-      "oyRoom\022\'.texaspoker.BuyStackInCowBoyRoom",
-      "Request\032(.texaspoker.BuyStackInCowBoyRoo" +
-      "mResponse\022\201\001\n\034setCurrentStacksInCowBoyRo" +
-      "om\022/.texaspoker.SetCurrentStacksInCowBoy" +
-      "RoomRequest\0320.texaspoker.SetCurrentStack" +
-      "sInCowBoyRoomResponse\022`\n\021loadBillIDsByUu" +
-      "id\022$.texaspoker.LoadBillIDsByUuidRequest" +
-      "\032%.texaspoker.LoadBillIDsByUuidResponse\022" +
-      "x\n\031getAllPlayerUuidsByRoomId\022,.texaspoke" +
-      "r.GetAllPlayerUuidsByRoomIdRequest\032-.tex" +
-      "aspoker.GetAllPlayerUuidsByRoomIdRespons",
-      "e\022\204\001\n\035finishCowBoyGameRoomAndReturn\0220.te" +
-      "xaspoker.FinishCowBoyGameRoomAndReturnRe" +
-      "quest\0321.texaspoker.FinishCowBoyGameRoomA" +
-      "ndReturnResponse\022x\n\031getCowBoyRoomBillBas" +
-      "eInfo\022,.texaspoker.GetCowBoyRoomBillBase" +
-      "InfoRequest\032-.texaspoker.GetCowBoyRoomBi" +
-      "llBaseInfoResponse\022T\n\rstandUpToBill\022 .te" +
-      "xaspoker.StandUpToBillRequest\032!.texaspok" +
-      "er.StandUpToBillResponse\022T\n\rsitDownToBil" +
-      "l\022 .texaspoker.SitDownToBillRequest\032!.te",
-      "xaspoker.SitDownToBillResponseB7\n\025com.te" +
-      "xaspoker.momentB\033TexasPokerCowBoyBillSer" +
-      "vice\210\001\001"
+      "D\030\002 \002(\003\022\022\n\nlBuyStacks\030\003 \002(\003\"2\n\034BuyStackI" +
+      "nCowBoyRoomResponse\022\022\n\niErrorCode\030\001 \002(\005\"" +
+      "l\n#SetCurrentStacksInCowBoyRoomRequest\022\014" +
+      "\n\004uuid\030\001 \002(\003\022\017\n\007lBillID\030\002 \002(\003\022\017\n\007lStacks" +
+      "\030\003 \002(\003\022\025\n\rlUnloadStacks\030\004 \001(\003\":\n$SetCurr" +
+      "entStacksInCowBoyRoomResponse\022\022\n\niErrorC" +
+      "ode\030\001 \002(\005\"]\n\030LoadBillIDsByUuidRequest\022\014\n" +
+      "\004uuid\030\001 \002(\003\022\023\n\013lNewestTime\030\002 \002(\003\022\r\n\005iNum" +
+      "s\030\003 \002(\005\022\017\n\007lClubID\030\004 \001(\003\"A\n\031LoadBillIDsB",
+      "yUuidResponse\022\022\n\niErrorCode\030\001 \002(\005\022\020\n\010vBi" +
+      "llIDs\030\002 \003(\003\"3\n GetAllPlayerUuidsByRoomId" +
+      "Request\022\017\n\007lRoomId\030\001 \002(\003\"G\n!GetAllPlayer" +
+      "UuidsByRoomIdResponse\022\022\n\niErrorCode\030\001 \002(" +
+      "\005\022\016\n\006vUuids\030\002 \003(\003\"7\n$FinishCowBoyGameRoo" +
+      "mAndReturnRequest\022\017\n\007lBillID\030\001 \002(\003\";\n%Fi" +
+      "nishCowBoyGameRoomAndReturnResponse\022\022\n\ni" +
+      "ErrorCode\030\001 \002(\005\"A\n GetCowBoyRoomBillBase" +
+      "InfoRequest\022\014\n\004uuid\030\001 \002(\003\022\017\n\007lBillID\030\002 \002" +
+      "(\003\"{\n!GetCowBoyRoomBillBaseInfoResponse\022",
+      "\022\n\niErrorCode\030\001 \002(\005\022B\n\027stCowBoyBillBaseI" +
+      "nfoNet\030\002 \001(\0132!.texaspoker.CowBoyBillBase" +
+      "InfoNet\"5\n\024StandUpToBillRequest\022\014\n\004uuid\030" +
+      "\001 \002(\003\022\017\n\007lBillID\030\002 \002(\003\"+\n\025StandUpToBillR" +
+      "esponse\022\022\n\niErrorCode\030\001 \002(\005\"5\n\024SitDownTo" +
+      "BillRequest\022\014\n\004uuid\030\001 \002(\003\022\017\n\007lBillID\030\002 \002" +
+      "(\003\"+\n\025SitDownToBillResponse\022\022\n\niErrorCod" +
+      "e\030\001 \002(\0052\245\n\n\021CowBoyBillService\022`\n\021getCowB" +
+      "oyRoomInfo\022$.texaspoker.GetCowBoyRoomInf" +
+      "oRequest\032%.texaspoker.GetCowBoyRoomInfoR",
+      "esponse\022`\n\021getCowBoyBillInfo\022$.texaspoke" +
+      "r.GetCowBoyBillInfoRequest\032%.texaspoker." +
+      "GetCowBoyBillInfoResponse\022i\n\024createCowBo" +
+      "yBillInfo\022\'.texaspoker.CreateCowBoyBillI" +
+      "nfoRequest\032(.texaspoker.CreateCowBoyBill" +
+      "InfoResponse\022i\n\024removeCowBoyBillInfo\022\'.t" +
+      "exaspoker.RemoveCowBoyBillInfoRequest\032(." +
+      "texaspoker.RemoveCowBoyBillInfoResponse\022" +
+      "i\n\024buyStackInCowBoyRoom\022\'.texaspoker.Buy" +
+      "StackInCowBoyRoomRequest\032(.texaspoker.Bu",
+      "yStackInCowBoyRoomResponse\022\201\001\n\034setCurren" +
+      "tStacksInCowBoyRoom\022/.texaspoker.SetCurr" +
+      "entStacksInCowBoyRoomRequest\0320.texaspoke" +
+      "r.SetCurrentStacksInCowBoyRoomResponse\022`" +
+      "\n\021loadBillIDsByUuid\022$.texaspoker.LoadBil" +
+      "lIDsByUuidRequest\032%.texaspoker.LoadBillI" +
+      "DsByUuidResponse\022x\n\031getAllPlayerUuidsByR" +
+      "oomId\022,.texaspoker.GetAllPlayerUuidsByRo" +
+      "omIdRequest\032-.texaspoker.GetAllPlayerUui" +
+      "dsByRoomIdResponse\022\204\001\n\035finishCowBoyGameR",
+      "oomAndReturn\0220.texaspoker.FinishCowBoyGa" +
+      "meRoomAndReturnRequest\0321.texaspoker.Fini" +
+      "shCowBoyGameRoomAndReturnResponse\022x\n\031get" +
+      "CowBoyRoomBillBaseInfo\022,.texaspoker.GetC" +
+      "owBoyRoomBillBaseInfoRequest\032-.texaspoke" +
+      "r.GetCowBoyRoomBillBaseInfoResponse\022T\n\rs" +
+      "tandUpToBill\022 .texaspoker.StandUpToBillR" +
+      "equest\032!.texaspoker.StandUpToBillRespons" +
+      "e\022T\n\rsitDownToBill\022 .texaspoker.SitDownT" +
+      "oBillRequest\032!.texaspoker.SitDownToBillR",
+      "esponseB7\n\025com.texaspoker.momentB\033TexasP" +
+      "okerCowBoyBillService\210\001\001"
     };
     com.google.protobuf.Descriptors.FileDescriptor.InternalDescriptorAssigner assigner =
         new com.google.protobuf.Descriptors.FileDescriptor.    InternalDescriptorAssigner() {
@@ -14647,7 +14536,7 @@ public final class TexasPokerCowBoyBillService {
     internal_static_texaspoker_BuyStackInCowBoyRoomRequest_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_texaspoker_BuyStackInCowBoyRoomRequest_descriptor,
-        new java.lang.String[] { "Uuid", "LBillID", "LBuyStacks", "LRemainStacks", });
+        new java.lang.String[] { "Uuid", "LBillID", "LBuyStacks", });
     internal_static_texaspoker_BuyStackInCowBoyRoomResponse_descriptor =
       getDescriptor().getMessageTypes().get(9);
     internal_static_texaspoker_BuyStackInCowBoyRoomResponse_fieldAccessorTable = new
