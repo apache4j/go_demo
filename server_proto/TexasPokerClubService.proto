@@ -1129,6 +1129,17 @@ message deleteAgentUserResponse
     required int32 iErrorCode = 1;                                      // 0 失败  1 成功
 };
 
+message getCreditLeagueInfoRequest{
+    required int64 lLeagueID =1 ;
+}
+message getCreditLeagueInfoResponse{
+    required int32 iErrorCode = 1;                                      // 0 失败  1 成功
+    optional LeagueInfo stLeagueInfo = 2;                               //获取的联盟信息
+
+}
+
+
+
 service ClubService {
     //俱乐部相关接口
     rpc getClubInfo(GetClubInfoRequest) returns (GetClubInfoResponse);
@@ -1219,6 +1230,7 @@ service ClubService {
     rpc setAgentUser(setAgentUserRequest) returns(setAgentUserResponse);
     rpc setUpAgentUser(setUpAgentUserRequest) returns(setUpAgentUserResponse);
     rpc deleteAgentUser(deleteAgentUserRequest) returns(deleteAgentUserResponse);
+    rpc getCreditLeagueInfo(getCreditLeagueInfoRequest) returns(getCreditLeagueInfoResponse)
 
     //调试接口
     rpc getClubInfoDebug(GetClubInfoDebugRequest) returns (GetClubInfoDebugResponse);
