@@ -199,6 +199,14 @@ BOOL ERROR_CODE_TYPEIsValidValue(ERROR_CODE_TYPE value) {
     case ERROR_CODE_TYPEErrorCodeTypeClubHasBeanFrozen:
     case ERROR_CODE_TYPEErrorCodeTypeCanNotDelOntablePlayer:
     case ERROR_CODE_TYPEErrorCodeTypeLeagueCreditNotEnough:
+    case ERROR_CODE_TYPEErrorCodeTypeWaitLastApply:
+    case ERROR_CODE_TYPEErrorCodeTypeLeagueCreditNotEnoughCreate:
+    case ERROR_CODE_TYPEErrorCodeTypeLeagueCreditNotEnoughBuyin:
+    case ERROR_CODE_TYPEErrorCodeTypeClubLoseLimitBuyin:
+    case ERROR_CODE_TYPEErrorCodeTypeClubBuyinLimitBuyin:
+    case ERROR_CODE_TYPEErrorCodeTypeCanNotQuitOntablePlayer:
+    case ERROR_CODE_TYPEErrorCodeTypeCanNotDealOntableClub:
+    case ERROR_CODE_TYPEErrorCodeTypeCanNotQuitOntableClub:
     case ERROR_CODE_TYPEErrorCodeTypeMiniGameInvalidUser:
     case ERROR_CODE_TYPEErrorCodeTypeMiniGameNoMoney:
     case ERROR_CODE_TYPEErrorCodeTypeMiniGameInvalidCmd:

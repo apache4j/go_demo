@@ -2537,29 +2537,29 @@ public final class TexasPokerCowBoyBillService {
     long getUuid();
 
     /**
-     * <code>optional .texaspoker.CowBoyBillInfoNet stCowBoyBillInfoNet = 3;</code>
+     * <code>optional .texaspoker.CowBoyGameRoomBaseInfo stCowBoyGameRoomBaseInfo = 3;</code>
      *
      * <pre>
      * 德州牛仔账单详情
      * </pre>
      */
-    boolean hasStCowBoyBillInfoNet();
+    boolean hasStCowBoyGameRoomBaseInfo();
     /**
-     * <code>optional .texaspoker.CowBoyBillInfoNet stCowBoyBillInfoNet = 3;</code>
+     * <code>optional .texaspoker.CowBoyGameRoomBaseInfo stCowBoyGameRoomBaseInfo = 3;</code>
      *
      * <pre>
      * 德州牛仔账单详情
      * </pre>
      */
-    com.texaspoker.moment.TexasPokerHttpBillCowBoy.CowBoyBillInfoNet getStCowBoyBillInfoNet();
+    com.texaspoker.moment.TexasPokerCommon.CowBoyGameRoomBaseInfo getStCowBoyGameRoomBaseInfo();
     /**
-     * <code>optional .texaspoker.CowBoyBillInfoNet stCowBoyBillInfoNet = 3;</code>
+     * <code>optional .texaspoker.CowBoyGameRoomBaseInfo stCowBoyGameRoomBaseInfo = 3;</code>
      *
      * <pre>
      * 德州牛仔账单详情
      * </pre>
      */
-    com.texaspoker.moment.TexasPokerHttpBillCowBoy.CowBoyBillInfoNetOrBuilder getStCowBoyBillInfoNetOrBuilder();
+    com.texaspoker.moment.TexasPokerCommon.CowBoyGameRoomBaseInfoOrBuilder getStCowBoyGameRoomBaseInfoOrBuilder();
   }
   /**
    * Protobuf type {@code texaspoker.CreateCowBoyBillInfoRequest}
@@ -2624,14 +2624,14 @@ public final class TexasPokerCowBoyBillService {
               break;
             }
             case 26: {
-              com.texaspoker.moment.TexasPokerHttpBillCowBoy.CowBoyBillInfoNet.Builder subBuilder = null;
+              com.texaspoker.moment.TexasPokerCommon.CowBoyGameRoomBaseInfo.Builder subBuilder = null;
               if (((bitField0_ & 0x00000004) == 0x00000004)) {
-                subBuilder = stCowBoyBillInfoNet_.toBuilder();
+                subBuilder = stCowBoyGameRoomBaseInfo_.toBuilder();
               }
-              stCowBoyBillInfoNet_ = input.readMessage(com.texaspoker.moment.TexasPokerHttpBillCowBoy.CowBoyBillInfoNet.PARSER, extensionRegistry);
+              stCowBoyGameRoomBaseInfo_ = input.readMessage(com.texaspoker.moment.TexasPokerCommon.CowBoyGameRoomBaseInfo.PARSER, extensionRegistry);
               if (subBuilder != null) {
-                subBuilder.mergeFrom(stCowBoyBillInfoNet_);
-                stCowBoyBillInfoNet_ = subBuilder.buildPartial();
+                subBuilder.mergeFrom(stCowBoyGameRoomBaseInfo_);
+                stCowBoyGameRoomBaseInfo_ = subBuilder.buildPartial();
               }
               bitField0_ |= 0x00000004;
               break;
@@ -2722,43 +2722,43 @@ public final class TexasPokerCowBoyBillService {
       return uuid_;
     }
 
-    public static final int STCOWBOYBILLINFONET_FIELD_NUMBER = 3;
-    private com.texaspoker.moment.TexasPokerHttpBillCowBoy.CowBoyBillInfoNet stCowBoyBillInfoNet_;
+    public static final int STCOWBOYGAMEROOMBASEINFO_FIELD_NUMBER = 3;
+    private com.texaspoker.moment.TexasPokerCommon.CowBoyGameRoomBaseInfo stCowBoyGameRoomBaseInfo_;
     /**
-     * <code>optional .texaspoker.CowBoyBillInfoNet stCowBoyBillInfoNet = 3;</code>
+     * <code>optional .texaspoker.CowBoyGameRoomBaseInfo stCowBoyGameRoomBaseInfo = 3;</code>
      *
      * <pre>
      * 德州牛仔账单详情
      * </pre>
      */
-    public boolean hasStCowBoyBillInfoNet() {
+    public boolean hasStCowBoyGameRoomBaseInfo() {
       return ((bitField0_ & 0x00000004) == 0x00000004);
     }
     /**
-     * <code>optional .texaspoker.CowBoyBillInfoNet stCowBoyBillInfoNet = 3;</code>
+     * <code>optional .texaspoker.CowBoyGameRoomBaseInfo stCowBoyGameRoomBaseInfo = 3;</code>
      *
      * <pre>
      * 德州牛仔账单详情
      * </pre>
      */
-    public com.texaspoker.moment.TexasPokerHttpBillCowBoy.CowBoyBillInfoNet getStCowBoyBillInfoNet() {
-      return stCowBoyBillInfoNet_;
+    public com.texaspoker.moment.TexasPokerCommon.CowBoyGameRoomBaseInfo getStCowBoyGameRoomBaseInfo() {
+      return stCowBoyGameRoomBaseInfo_;
     }
     /**
-     * <code>optional .texaspoker.CowBoyBillInfoNet stCowBoyBillInfoNet = 3;</code>
+     * <code>optional .texaspoker.CowBoyGameRoomBaseInfo stCowBoyGameRoomBaseInfo = 3;</code>
      *
      * <pre>
      * 德州牛仔账单详情
      * </pre>
      */
-    public com.texaspoker.moment.TexasPokerHttpBillCowBoy.CowBoyBillInfoNetOrBuilder getStCowBoyBillInfoNetOrBuilder() {
-      return stCowBoyBillInfoNet_;
+    public com.texaspoker.moment.TexasPokerCommon.CowBoyGameRoomBaseInfoOrBuilder getStCowBoyGameRoomBaseInfoOrBuilder() {
+      return stCowBoyGameRoomBaseInfo_;
     }
 
     private void initFields() {
       lBillID_ = 0L;
       uuid_ = 0L;
-      stCowBoyBillInfoNet_ = com.texaspoker.moment.TexasPokerHttpBillCowBoy.CowBoyBillInfoNet.getDefaultInstance();
+      stCowBoyGameRoomBaseInfo_ = com.texaspoker.moment.TexasPokerCommon.CowBoyGameRoomBaseInfo.getDefaultInstance();
     }
     private byte memoizedIsInitialized = -1;
     public final boolean isInitialized() {
@@ -2770,8 +2770,8 @@ public final class TexasPokerCowBoyBillService {
         memoizedIsInitialized = 0;
         return false;
       }
-      if (hasStCowBoyBillInfoNet()) {
-        if (!getStCowBoyBillInfoNet().isInitialized()) {
+      if (hasStCowBoyGameRoomBaseInfo()) {
+        if (!getStCowBoyGameRoomBaseInfo().isInitialized()) {
           memoizedIsInitialized = 0;
           return false;
         }
@@ -2790,7 +2790,7 @@ public final class TexasPokerCowBoyBillService {
         output.writeInt64(2, uuid_);
       }
       if (((bitField0_ & 0x00000004) == 0x00000004)) {
-        output.writeMessage(3, stCowBoyBillInfoNet_);
+        output.writeMessage(3, stCowBoyGameRoomBaseInfo_);
       }
       getUnknownFields().writeTo(output);
     }
@@ -2811,7 +2811,7 @@ public final class TexasPokerCowBoyBillService {
       }
       if (((bitField0_ & 0x00000004) == 0x00000004)) {
         size += com.google.protobuf.CodedOutputStream
-          .computeMessageSize(3, stCowBoyBillInfoNet_);
+          .computeMessageSize(3, stCowBoyGameRoomBaseInfo_);
       }
       size += getUnknownFields().getSerializedSize();
       memoizedSerializedSize = size;
@@ -2922,7 +2922,7 @@ public final class TexasPokerCowBoyBillService {
       }
       private void maybeForceBuilderInitialization() {
         if (com.google.protobuf.GeneratedMessage.alwaysUseFieldBuilders) {
-          getStCowBoyBillInfoNetFieldBuilder();
+          getStCowBoyGameRoomBaseInfoFieldBuilder();
         }
       }
       private static Builder create() {
@@ -2935,10 +2935,10 @@ public final class TexasPokerCowBoyBillService {
         bitField0_ = (bitField0_ & ~0x00000001);
         uuid_ = 0L;
         bitField0_ = (bitField0_ & ~0x00000002);
-        if (stCowBoyBillInfoNetBuilder_ == null) {
-          stCowBoyBillInfoNet_ = com.texaspoker.moment.TexasPokerHttpBillCowBoy.CowBoyBillInfoNet.getDefaultInstance();
+        if (stCowBoyGameRoomBaseInfoBuilder_ == null) {
+          stCowBoyGameRoomBaseInfo_ = com.texaspoker.moment.TexasPokerCommon.CowBoyGameRoomBaseInfo.getDefaultInstance();
         } else {
-          stCowBoyBillInfoNetBuilder_.clear();
+          stCowBoyGameRoomBaseInfoBuilder_.clear();
         }
         bitField0_ = (bitField0_ & ~0x00000004);
         return this;
@@ -2980,10 +2980,10 @@ public final class TexasPokerCowBoyBillService {
         if (((from_bitField0_ & 0x00000004) == 0x00000004)) {
           to_bitField0_ |= 0x00000004;
         }
-        if (stCowBoyBillInfoNetBuilder_ == null) {
-          result.stCowBoyBillInfoNet_ = stCowBoyBillInfoNet_;
+        if (stCowBoyGameRoomBaseInfoBuilder_ == null) {
+          result.stCowBoyGameRoomBaseInfo_ = stCowBoyGameRoomBaseInfo_;
         } else {
-          result.stCowBoyBillInfoNet_ = stCowBoyBillInfoNetBuilder_.build();
+          result.stCowBoyGameRoomBaseInfo_ = stCowBoyGameRoomBaseInfoBuilder_.build();
         }
         result.bitField0_ = to_bitField0_;
         onBuilt();
@@ -3007,8 +3007,8 @@ public final class TexasPokerCowBoyBillService {
         if (other.hasUuid()) {
           setUuid(other.getUuid());
         }
-        if (other.hasStCowBoyBillInfoNet()) {
-          mergeStCowBoyBillInfoNet(other.getStCowBoyBillInfoNet());
+        if (other.hasStCowBoyGameRoomBaseInfo()) {
+          mergeStCowBoyGameRoomBaseInfo(other.getStCowBoyGameRoomBaseInfo());
         }
         this.mergeUnknownFields(other.getUnknownFields());
         return this;
@@ -3019,8 +3019,8 @@ public final class TexasPokerCowBoyBillService {
           
           return false;
         }
-        if (hasStCowBoyBillInfoNet()) {
-          if (!getStCowBoyBillInfoNet().isInitialized()) {
+        if (hasStCowBoyGameRoomBaseInfo()) {
+          if (!getStCowBoyGameRoomBaseInfo().isInitialized()) {
             
             return false;
           }
@@ -3143,156 +3143,156 @@ public final class TexasPokerCowBoyBillService {
         return this;
       }
 
-      private com.texaspoker.moment.TexasPokerHttpBillCowBoy.CowBoyBillInfoNet stCowBoyBillInfoNet_ = com.texaspoker.moment.TexasPokerHttpBillCowBoy.CowBoyBillInfoNet.getDefaultInstance();
+      private com.texaspoker.moment.TexasPokerCommon.CowBoyGameRoomBaseInfo stCowBoyGameRoomBaseInfo_ = com.texaspoker.moment.TexasPokerCommon.CowBoyGameRoomBaseInfo.getDefaultInstance();
       private com.google.protobuf.SingleFieldBuilder<
-          com.texaspoker.moment.TexasPokerHttpBillCowBoy.CowBoyBillInfoNet, com.texaspoker.moment.TexasPokerHttpBillCowBoy.CowBoyBillInfoNet.Builder, com.texaspoker.moment.TexasPokerHttpBillCowBoy.CowBoyBillInfoNetOrBuilder> stCowBoyBillInfoNetBuilder_;
+          com.texaspoker.moment.TexasPokerCommon.CowBoyGameRoomBaseInfo, com.texaspoker.moment.TexasPokerCommon.CowBoyGameRoomBaseInfo.Builder, com.texaspoker.moment.TexasPokerCommon.CowBoyGameRoomBaseInfoOrBuilder> stCowBoyGameRoomBaseInfoBuilder_;
       /**
-       * <code>optional .texaspoker.CowBoyBillInfoNet stCowBoyBillInfoNet = 3;</code>
+       * <code>optional .texaspoker.CowBoyGameRoomBaseInfo stCowBoyGameRoomBaseInfo = 3;</code>
        *
        * <pre>
        * 德州牛仔账单详情
        * </pre>
        */
-      public boolean hasStCowBoyBillInfoNet() {
+      public boolean hasStCowBoyGameRoomBaseInfo() {
         return ((bitField0_ & 0x00000004) == 0x00000004);
       }
       /**
-       * <code>optional .texaspoker.CowBoyBillInfoNet stCowBoyBillInfoNet = 3;</code>
+       * <code>optional .texaspoker.CowBoyGameRoomBaseInfo stCowBoyGameRoomBaseInfo = 3;</code>
        *
        * <pre>
        * 德州牛仔账单详情
        * </pre>
        */
-      public com.texaspoker.moment.TexasPokerHttpBillCowBoy.CowBoyBillInfoNet getStCowBoyBillInfoNet() {
-        if (stCowBoyBillInfoNetBuilder_ == null) {
-          return stCowBoyBillInfoNet_;
+      public com.texaspoker.moment.TexasPokerCommon.CowBoyGameRoomBaseInfo getStCowBoyGameRoomBaseInfo() {
+        if (stCowBoyGameRoomBaseInfoBuilder_ == null) {
+          return stCowBoyGameRoomBaseInfo_;
         } else {
-          return stCowBoyBillInfoNetBuilder_.getMessage();
+          return stCowBoyGameRoomBaseInfoBuilder_.getMessage();
         }
       }
       /**
-       * <code>optional .texaspoker.CowBoyBillInfoNet stCowBoyBillInfoNet = 3;</code>
+       * <code>optional .texaspoker.CowBoyGameRoomBaseInfo stCowBoyGameRoomBaseInfo = 3;</code>
        *
        * <pre>
        * 德州牛仔账单详情
        * </pre>
        */
-      public Builder setStCowBoyBillInfoNet(com.texaspoker.moment.TexasPokerHttpBillCowBoy.CowBoyBillInfoNet value) {
-        if (stCowBoyBillInfoNetBuilder_ == null) {
+      public Builder setStCowBoyGameRoomBaseInfo(com.texaspoker.moment.TexasPokerCommon.CowBoyGameRoomBaseInfo value) {
+        if (stCowBoyGameRoomBaseInfoBuilder_ == null) {
           if (value == null) {
             throw new NullPointerException();
           }
-          stCowBoyBillInfoNet_ = value;
+          stCowBoyGameRoomBaseInfo_ = value;
           onChanged();
         } else {
-          stCowBoyBillInfoNetBuilder_.setMessage(value);
+          stCowBoyGameRoomBaseInfoBuilder_.setMessage(value);
         }
         bitField0_ |= 0x00000004;
         return this;
       }
       /**
-       * <code>optional .texaspoker.CowBoyBillInfoNet stCowBoyBillInfoNet = 3;</code>
+       * <code>optional .texaspoker.CowBoyGameRoomBaseInfo stCowBoyGameRoomBaseInfo = 3;</code>
        *
        * <pre>
        * 德州牛仔账单详情
        * </pre>
        */
-      public Builder setStCowBoyBillInfoNet(
-          com.texaspoker.moment.TexasPokerHttpBillCowBoy.CowBoyBillInfoNet.Builder builderForValue) {
-        if (stCowBoyBillInfoNetBuilder_ == null) {
-          stCowBoyBillInfoNet_ = builderForValue.build();
+      public Builder setStCowBoyGameRoomBaseInfo(
+          com.texaspoker.moment.TexasPokerCommon.CowBoyGameRoomBaseInfo.Builder builderForValue) {
+        if (stCowBoyGameRoomBaseInfoBuilder_ == null) {
+          stCowBoyGameRoomBaseInfo_ = builderForValue.build();
           onChanged();
         } else {
-          stCowBoyBillInfoNetBuilder_.setMessage(builderForValue.build());
+          stCowBoyGameRoomBaseInfoBuilder_.setMessage(builderForValue.build());
         }
         bitField0_ |= 0x00000004;
         return this;
       }
       /**
-       * <code>optional .texaspoker.CowBoyBillInfoNet stCowBoyBillInfoNet = 3;</code>
+       * <code>optional .texaspoker.CowBoyGameRoomBaseInfo stCowBoyGameRoomBaseInfo = 3;</code>
        *
        * <pre>
        * 德州牛仔账单详情
        * </pre>
        */
-      public Builder mergeStCowBoyBillInfoNet(com.texaspoker.moment.TexasPokerHttpBillCowBoy.CowBoyBillInfoNet value) {
-        if (stCowBoyBillInfoNetBuilder_ == null) {
+      public Builder mergeStCowBoyGameRoomBaseInfo(com.texaspoker.moment.TexasPokerCommon.CowBoyGameRoomBaseInfo value) {
+        if (stCowBoyGameRoomBaseInfoBuilder_ == null) {
           if (((bitField0_ & 0x00000004) == 0x00000004) &&
-              stCowBoyBillInfoNet_ != com.texaspoker.moment.TexasPokerHttpBillCowBoy.CowBoyBillInfoNet.getDefaultInstance()) {
-            stCowBoyBillInfoNet_ =
-              com.texaspoker.moment.TexasPokerHttpBillCowBoy.CowBoyBillInfoNet.newBuilder(stCowBoyBillInfoNet_).mergeFrom(value).buildPartial();
+              stCowBoyGameRoomBaseInfo_ != com.texaspoker.moment.TexasPokerCommon.CowBoyGameRoomBaseInfo.getDefaultInstance()) {
+            stCowBoyGameRoomBaseInfo_ =
+              com.texaspoker.moment.TexasPokerCommon.CowBoyGameRoomBaseInfo.newBuilder(stCowBoyGameRoomBaseInfo_).mergeFrom(value).buildPartial();
           } else {
-            stCowBoyBillInfoNet_ = value;
+            stCowBoyGameRoomBaseInfo_ = value;
           }
           onChanged();
         } else {
-          stCowBoyBillInfoNetBuilder_.mergeFrom(value);
+          stCowBoyGameRoomBaseInfoBuilder_.mergeFrom(value);
         }
         bitField0_ |= 0x00000004;
         return this;
       }
       /**
-       * <code>optional .texaspoker.CowBoyBillInfoNet stCowBoyBillInfoNet = 3;</code>
+       * <code>optional .texaspoker.CowBoyGameRoomBaseInfo stCowBoyGameRoomBaseInfo = 3;</code>
        *
        * <pre>
        * 德州牛仔账单详情
        * </pre>
        */
-      public Builder clearStCowBoyBillInfoNet() {
-        if (stCowBoyBillInfoNetBuilder_ == null) {
-          stCowBoyBillInfoNet_ = com.texaspoker.moment.TexasPokerHttpBillCowBoy.CowBoyBillInfoNet.getDefaultInstance();
+      public Builder clearStCowBoyGameRoomBaseInfo() {
+        if (stCowBoyGameRoomBaseInfoBuilder_ == null) {
+          stCowBoyGameRoomBaseInfo_ = com.texaspoker.moment.TexasPokerCommon.CowBoyGameRoomBaseInfo.getDefaultInstance();
           onChanged();
         } else {
-          stCowBoyBillInfoNetBuilder_.clear();
+          stCowBoyGameRoomBaseInfoBuilder_.clear();
         }
         bitField0_ = (bitField0_ & ~0x00000004);
         return this;
       }
       /**
-       * <code>optional .texaspoker.CowBoyBillInfoNet stCowBoyBillInfoNet = 3;</code>
+       * <code>optional .texaspoker.CowBoyGameRoomBaseInfo stCowBoyGameRoomBaseInfo = 3;</code>
        *
        * <pre>
        * 德州牛仔账单详情
        * </pre>
        */
-      public com.texaspoker.moment.TexasPokerHttpBillCowBoy.CowBoyBillInfoNet.Builder getStCowBoyBillInfoNetBuilder() {
+      public com.texaspoker.moment.TexasPokerCommon.CowBoyGameRoomBaseInfo.Builder getStCowBoyGameRoomBaseInfoBuilder() {
         bitField0_ |= 0x00000004;
         onChanged();
-        return getStCowBoyBillInfoNetFieldBuilder().getBuilder();
+        return getStCowBoyGameRoomBaseInfoFieldBuilder().getBuilder();
       }
       /**
-       * <code>optional .texaspoker.CowBoyBillInfoNet stCowBoyBillInfoNet = 3;</code>
+       * <code>optional .texaspoker.CowBoyGameRoomBaseInfo stCowBoyGameRoomBaseInfo = 3;</code>
        *
        * <pre>
        * 德州牛仔账单详情
        * </pre>
        */
-      public com.texaspoker.moment.TexasPokerHttpBillCowBoy.CowBoyBillInfoNetOrBuilder getStCowBoyBillInfoNetOrBuilder() {
-        if (stCowBoyBillInfoNetBuilder_ != null) {
-          return stCowBoyBillInfoNetBuilder_.getMessageOrBuilder();
+      public com.texaspoker.moment.TexasPokerCommon.CowBoyGameRoomBaseInfoOrBuilder getStCowBoyGameRoomBaseInfoOrBuilder() {
+        if (stCowBoyGameRoomBaseInfoBuilder_ != null) {
+          return stCowBoyGameRoomBaseInfoBuilder_.getMessageOrBuilder();
         } else {
-          return stCowBoyBillInfoNet_;
+          return stCowBoyGameRoomBaseInfo_;
         }
       }
       /**
-       * <code>optional .texaspoker.CowBoyBillInfoNet stCowBoyBillInfoNet = 3;</code>
+       * <code>optional .texaspoker.CowBoyGameRoomBaseInfo stCowBoyGameRoomBaseInfo = 3;</code>
        *
        * <pre>
        * 德州牛仔账单详情
        * </pre>
        */
       private com.google.protobuf.SingleFieldBuilder<
-          com.texaspoker.moment.TexasPokerHttpBillCowBoy.CowBoyBillInfoNet, com.texaspoker.moment.TexasPokerHttpBillCowBoy.CowBoyBillInfoNet.Builder, com.texaspoker.moment.TexasPokerHttpBillCowBoy.CowBoyBillInfoNetOrBuilder> 
-          getStCowBoyBillInfoNetFieldBuilder() {
-        if (stCowBoyBillInfoNetBuilder_ == null) {
-          stCowBoyBillInfoNetBuilder_ = new com.google.protobuf.SingleFieldBuilder<
-              com.texaspoker.moment.TexasPokerHttpBillCowBoy.CowBoyBillInfoNet, com.texaspoker.moment.TexasPokerHttpBillCowBoy.CowBoyBillInfoNet.Builder, com.texaspoker.moment.TexasPokerHttpBillCowBoy.CowBoyBillInfoNetOrBuilder>(
-                  getStCowBoyBillInfoNet(),
+          com.texaspoker.moment.TexasPokerCommon.CowBoyGameRoomBaseInfo, com.texaspoker.moment.TexasPokerCommon.CowBoyGameRoomBaseInfo.Builder, com.texaspoker.moment.TexasPokerCommon.CowBoyGameRoomBaseInfoOrBuilder> 
+          getStCowBoyGameRoomBaseInfoFieldBuilder() {
+        if (stCowBoyGameRoomBaseInfoBuilder_ == null) {
+          stCowBoyGameRoomBaseInfoBuilder_ = new com.google.protobuf.SingleFieldBuilder<
+              com.texaspoker.moment.TexasPokerCommon.CowBoyGameRoomBaseInfo, com.texaspoker.moment.TexasPokerCommon.CowBoyGameRoomBaseInfo.Builder, com.texaspoker.moment.TexasPokerCommon.CowBoyGameRoomBaseInfoOrBuilder>(
+                  getStCowBoyGameRoomBaseInfo(),
                   getParentForChildren(),
                   isClean());
-          stCowBoyBillInfoNet_ = null;
+          stCowBoyGameRoomBaseInfo_ = null;
         }
-        return stCowBoyBillInfoNetBuilder_;
+        return stCowBoyGameRoomBaseInfoBuilder_;
       }
 
       // @@protoc_insertion_point(builder_scope:texaspoker.CreateCowBoyBillInfoRequest)
@@ -14498,85 +14498,87 @@ public final class TexasPokerCowBoyBillService {
     java.lang.String[] descriptorData = {
       "\n.server_proto/TexasPokerCowBoyBillServi" +
       "ce.proto\022\ntexaspoker\032+client_proto/Texas" +
-      "PokerHttpBillCowBoy.proto\"9\n\030GetCowBoyRo" +
-      "omInfoRequest\022\017\n\007lBillID\030\001 \002(\003\022\014\n\004uuid\030\002" +
-      " \001(\003\"k\n\031GetCowBoyRoomInfoResponse\022\022\n\niEr" +
-      "rorCode\030\001 \002(\005\022:\n\023stCowBoyBillInfoNet\030\002 \001" +
-      "(\0132\035.texaspoker.CowBoyBillInfoNet\"9\n\030Get" +
-      "CowBoyBillInfoRequest\022\017\n\007lBillID\030\001 \002(\003\022\014" +
-      "\n\004uuid\030\002 \001(\003\"s\n\031GetCowBoyBillInfoRespons" +
-      "e\022\022\n\niErrorCode\030\001 \002(\005\022B\n\027stCowBoyBillBas",
-      "eInfoNet\030\002 \001(\0132!.texaspoker.CowBoyBillBa" +
-      "seInfoNet\"x\n\033CreateCowBoyBillInfoRequest" +
-      "\022\017\n\007lBillID\030\001 \002(\003\022\014\n\004uuid\030\002 \001(\003\022:\n\023stCow" +
-      "BoyBillInfoNet\030\003 \001(\0132\035.texaspoker.CowBoy" +
-      "BillInfoNet\"2\n\034CreateCowBoyBillInfoRespo" +
-      "nse\022\022\n\niErrorCode\030\001 \002(\005\"<\n\033RemoveCowBoyB" +
-      "illInfoRequest\022\014\n\004uuid\030\001 \002(\003\022\017\n\007lBillID\030" +
-      "\002 \002(\003\"2\n\034RemoveCowBoyBillInfoResponse\022\022\n" +
-      "\niErrorCode\030\001 \002(\005\"g\n\033BuyStackInCowBoyRoo" +
-      "mRequest\022\014\n\004uuid\030\001 \002(\003\022\017\n\007lBillID\030\002 \002(\003\022",
-      "\022\n\nlBuyStacks\030\003 \002(\003\022\025\n\rlRemainStacks\030\004 \001" +
-      "(\003\"2\n\034BuyStackInCowBoyRoomResponse\022\022\n\niE" +
-      "rrorCode\030\001 \002(\005\"l\n#SetCurrentStacksInCowB" +
-      "oyRoomRequest\022\014\n\004uuid\030\001 \002(\003\022\017\n\007lBillID\030\002" +
-      " \002(\003\022\017\n\007lStacks\030\003 \002(\003\022\025\n\rlUnloadStacks\030\004" +
-      " \001(\003\":\n$SetCurrentStacksInCowBoyRoomResp" +
-      "onse\022\022\n\niErrorCode\030\001 \002(\005\"]\n\030LoadBillIDsB" +
-      "yUuidRequest\022\014\n\004uuid\030\001 \002(\003\022\023\n\013lNewestTim" +
-      "e\030\002 \002(\003\022\r\n\005iNums\030\003 \002(\005\022\017\n\007lClubID\030\004 \001(\003\"" +
-      "A\n\031LoadBillIDsByUuidResponse\022\022\n\niErrorCo",
-      "de\030\001 \002(\005\022\020\n\010vBillIDs\030\002 \003(\003\"3\n GetAllPlay" +
-      "erUuidsByRoomIdRequest\022\017\n\007lRoomId\030\001 \002(\003\"" +
-      "G\n!GetAllPlayerUuidsByRoomIdResponse\022\022\n\n" +
-      "iErrorCode\030\001 \002(\005\022\016\n\006vUuids\030\002 \003(\003\"7\n$Fini" +
-      "shCowBoyGameRoomAndReturnRequest\022\017\n\007lBil" +
-      "lID\030\001 \002(\003\";\n%FinishCowBoyGameRoomAndRetu" +
-      "rnResponse\022\022\n\niErrorCode\030\001 \002(\005\"A\n GetCow" +
-      "BoyRoomBillBaseInfoRequest\022\014\n\004uuid\030\001 \002(\003" +
-      "\022\017\n\007lBillID\030\002 \002(\003\"{\n!GetCowBoyRoomBillBa" +
-      "seInfoResponse\022\022\n\niErrorCode\030\001 \002(\005\022B\n\027st",
-      "CowBoyBillBaseInfoNet\030\002 \001(\0132!.texaspoker" +
-      ".CowBoyBillBaseInfoNet\"5\n\024StandUpToBillR" +
-      "equest\022\014\n\004uuid\030\001 \002(\003\022\017\n\007lBillID\030\002 \002(\003\"+\n" +
-      "\025StandUpToBillResponse\022\022\n\niErrorCode\030\001 \002" +
-      "(\005\"5\n\024SitDownToBillRequest\022\014\n\004uuid\030\001 \002(\003" +
-      "\022\017\n\007lBillID\030\002 \002(\003\"+\n\025SitDownToBillRespon" +
-      "se\022\022\n\niErrorCode\030\001 \002(\0052\245\n\n\021CowBoyBillSer" +
-      "vice\022`\n\021getCowBoyRoomInfo\022$.texaspoker.G" +
-      "etCowBoyRoomInfoRequest\032%.texaspoker.Get" +
-      "CowBoyRoomInfoResponse\022`\n\021getCowBoyBillI",
-      "nfo\022$.texaspoker.GetCowBoyBillInfoReques" +
-      "t\032%.texaspoker.GetCowBoyBillInfoResponse" +
-      "\022i\n\024createCowBoyBillInfo\022\'.texaspoker.Cr" +
-      "eateCowBoyBillInfoRequest\032(.texaspoker.C" +
-      "reateCowBoyBillInfoResponse\022i\n\024removeCow" +
-      "BoyBillInfo\022\'.texaspoker.RemoveCowBoyBil" +
-      "lInfoRequest\032(.texaspoker.RemoveCowBoyBi" +
-      "llInfoResponse\022i\n\024buyStackInCowBoyRoom\022\'" +
-      ".texaspoker.BuyStackInCowBoyRoomRequest\032" +
-      "(.texaspoker.BuyStackInCowBoyRoomRespons",
-      "e\022\201\001\n\034setCurrentStacksInCowBoyRoom\022/.tex" +
-      "aspoker.SetCurrentStacksInCowBoyRoomRequ" +
-      "est\0320.texaspoker.SetCurrentStacksInCowBo" +
-      "yRoomResponse\022`\n\021loadBillIDsByUuid\022$.tex" +
-      "aspoker.LoadBillIDsByUuidRequest\032%.texas" +
-      "poker.LoadBillIDsByUuidResponse\022x\n\031getAl" +
-      "lPlayerUuidsByRoomId\022,.texaspoker.GetAll" +
-      "PlayerUuidsByRoomIdRequest\032-.texaspoker." +
-      "GetAllPlayerUuidsByRoomIdResponse\022\204\001\n\035fi" +
-      "nishCowBoyGameRoomAndReturn\0220.texaspoker",
-      ".FinishCowBoyGameRoomAndReturnRequest\0321." +
-      "texaspoker.FinishCowBoyGameRoomAndReturn" +
-      "Response\022x\n\031getCowBoyRoomBillBaseInfo\022,." +
-      "texaspoker.GetCowBoyRoomBillBaseInfoRequ" +
-      "est\032-.texaspoker.GetCowBoyRoomBillBaseIn" +
-      "foResponse\022T\n\rstandUpToBill\022 .texaspoker" +
-      ".StandUpToBillRequest\032!.texaspoker.Stand" +
-      "UpToBillResponse\022T\n\rsitDownToBill\022 .texa" +
-      "spoker.SitDownToBillRequest\032!.texaspoker" +
-      ".SitDownToBillResponseB7\n\025com.texaspoker",
-      ".momentB\033TexasPokerCowBoyBillService\210\001\001"
+      "PokerHttpBillCowBoy.proto\032#client_proto/" +
+      "TexasPokerCommon.proto\"9\n\030GetCowBoyRoomI" +
+      "nfoRequest\022\017\n\007lBillID\030\001 \002(\003\022\014\n\004uuid\030\002 \001(" +
+      "\003\"k\n\031GetCowBoyRoomInfoResponse\022\022\n\niError" +
+      "Code\030\001 \002(\005\022:\n\023stCowBoyBillInfoNet\030\002 \001(\0132" +
+      "\035.texaspoker.CowBoyBillInfoNet\"9\n\030GetCow" +
+      "BoyBillInfoRequest\022\017\n\007lBillID\030\001 \002(\003\022\014\n\004u" +
+      "uid\030\002 \001(\003\"s\n\031GetCowBoyBillInfoResponse\022\022",
+      "\n\niErrorCode\030\001 \002(\005\022B\n\027stCowBoyBillBaseIn" +
+      "foNet\030\002 \001(\0132!.texaspoker.CowBoyBillBaseI" +
+      "nfoNet\"\202\001\n\033CreateCowBoyBillInfoRequest\022\017" +
+      "\n\007lBillID\030\001 \002(\003\022\014\n\004uuid\030\002 \001(\003\022D\n\030stCowBo" +
+      "yGameRoomBaseInfo\030\003 \001(\0132\".texaspoker.Cow" +
+      "BoyGameRoomBaseInfo\"2\n\034CreateCowBoyBillI" +
+      "nfoResponse\022\022\n\niErrorCode\030\001 \002(\005\"<\n\033Remov" +
+      "eCowBoyBillInfoRequest\022\014\n\004uuid\030\001 \002(\003\022\017\n\007" +
+      "lBillID\030\002 \002(\003\"2\n\034RemoveCowBoyBillInfoRes" +
+      "ponse\022\022\n\niErrorCode\030\001 \002(\005\"g\n\033BuyStackInC",
+      "owBoyRoomRequest\022\014\n\004uuid\030\001 \002(\003\022\017\n\007lBillI" +
+      "D\030\002 \002(\003\022\022\n\nlBuyStacks\030\003 \002(\003\022\025\n\rlRemainSt" +
+      "acks\030\004 \001(\003\"2\n\034BuyStackInCowBoyRoomRespon" +
+      "se\022\022\n\niErrorCode\030\001 \002(\005\"l\n#SetCurrentStac" +
+      "ksInCowBoyRoomRequest\022\014\n\004uuid\030\001 \002(\003\022\017\n\007l" +
+      "BillID\030\002 \002(\003\022\017\n\007lStacks\030\003 \002(\003\022\025\n\rlUnload" +
+      "Stacks\030\004 \001(\003\":\n$SetCurrentStacksInCowBoy" +
+      "RoomResponse\022\022\n\niErrorCode\030\001 \002(\005\"]\n\030Load" +
+      "BillIDsByUuidRequest\022\014\n\004uuid\030\001 \002(\003\022\023\n\013lN" +
+      "ewestTime\030\002 \002(\003\022\r\n\005iNums\030\003 \002(\005\022\017\n\007lClubI",
+      "D\030\004 \001(\003\"A\n\031LoadBillIDsByUuidResponse\022\022\n\n" +
+      "iErrorCode\030\001 \002(\005\022\020\n\010vBillIDs\030\002 \003(\003\"3\n Ge" +
+      "tAllPlayerUuidsByRoomIdRequest\022\017\n\007lRoomI" +
+      "d\030\001 \002(\003\"G\n!GetAllPlayerUuidsByRoomIdResp" +
+      "onse\022\022\n\niErrorCode\030\001 \002(\005\022\016\n\006vUuids\030\002 \003(\003" +
+      "\"7\n$FinishCowBoyGameRoomAndReturnRequest" +
+      "\022\017\n\007lBillID\030\001 \002(\003\";\n%FinishCowBoyGameRoo" +
+      "mAndReturnResponse\022\022\n\niErrorCode\030\001 \002(\005\"A" +
+      "\n GetCowBoyRoomBillBaseInfoRequest\022\014\n\004uu" +
+      "id\030\001 \002(\003\022\017\n\007lBillID\030\002 \002(\003\"{\n!GetCowBoyRo",
+      "omBillBaseInfoResponse\022\022\n\niErrorCode\030\001 \002" +
+      "(\005\022B\n\027stCowBoyBillBaseInfoNet\030\002 \001(\0132!.te" +
+      "xaspoker.CowBoyBillBaseInfoNet\"5\n\024StandU" +
+      "pToBillRequest\022\014\n\004uuid\030\001 \002(\003\022\017\n\007lBillID\030" +
+      "\002 \002(\003\"+\n\025StandUpToBillResponse\022\022\n\niError" +
+      "Code\030\001 \002(\005\"5\n\024SitDownToBillRequest\022\014\n\004uu" +
+      "id\030\001 \002(\003\022\017\n\007lBillID\030\002 \002(\003\"+\n\025SitDownToBi" +
+      "llResponse\022\022\n\niErrorCode\030\001 \002(\0052\245\n\n\021CowBo" +
+      "yBillService\022`\n\021getCowBoyRoomInfo\022$.texa" +
+      "spoker.GetCowBoyRoomInfoRequest\032%.texasp",
+      "oker.GetCowBoyRoomInfoResponse\022`\n\021getCow" +
+      "BoyBillInfo\022$.texaspoker.GetCowBoyBillIn" +
+      "foRequest\032%.texaspoker.GetCowBoyBillInfo" +
+      "Response\022i\n\024createCowBoyBillInfo\022\'.texas" +
+      "poker.CreateCowBoyBillInfoRequest\032(.texa" +
+      "spoker.CreateCowBoyBillInfoResponse\022i\n\024r" +
+      "emoveCowBoyBillInfo\022\'.texaspoker.RemoveC" +
+      "owBoyBillInfoRequest\032(.texaspoker.Remove" +
+      "CowBoyBillInfoResponse\022i\n\024buyStackInCowB" +
+      "oyRoom\022\'.texaspoker.BuyStackInCowBoyRoom",
+      "Request\032(.texaspoker.BuyStackInCowBoyRoo" +
+      "mResponse\022\201\001\n\034setCurrentStacksInCowBoyRo" +
+      "om\022/.texaspoker.SetCurrentStacksInCowBoy" +
+      "RoomRequest\0320.texaspoker.SetCurrentStack" +
+      "sInCowBoyRoomResponse\022`\n\021loadBillIDsByUu" +
+      "id\022$.texaspoker.LoadBillIDsByUuidRequest" +
+      "\032%.texaspoker.LoadBillIDsByUuidResponse\022" +
+      "x\n\031getAllPlayerUuidsByRoomId\022,.texaspoke" +
+      "r.GetAllPlayerUuidsByRoomIdRequest\032-.tex" +
+      "aspoker.GetAllPlayerUuidsByRoomIdRespons",
+      "e\022\204\001\n\035finishCowBoyGameRoomAndReturn\0220.te" +
+      "xaspoker.FinishCowBoyGameRoomAndReturnRe" +
+      "quest\0321.texaspoker.FinishCowBoyGameRoomA" +
+      "ndReturnResponse\022x\n\031getCowBoyRoomBillBas" +
+      "eInfo\022,.texaspoker.GetCowBoyRoomBillBase" +
+      "InfoRequest\032-.texaspoker.GetCowBoyRoomBi" +
+      "llBaseInfoResponse\022T\n\rstandUpToBill\022 .te" +
+      "xaspoker.StandUpToBillRequest\032!.texaspok" +
+      "er.StandUpToBillResponse\022T\n\rsitDownToBil" +
+      "l\022 .texaspoker.SitDownToBillRequest\032!.te",
+      "xaspoker.SitDownToBillResponseB7\n\025com.te" +
+      "xaspoker.momentB\033TexasPokerCowBoyBillSer" +
+      "vice\210\001\001"
     };
     com.google.protobuf.Descriptors.FileDescriptor.InternalDescriptorAssigner assigner =
         new com.google.protobuf.Descriptors.FileDescriptor.    InternalDescriptorAssigner() {
@@ -14590,6 +14592,7 @@ public final class TexasPokerCowBoyBillService {
       .internalBuildGeneratedFileFrom(descriptorData,
         new com.google.protobuf.Descriptors.FileDescriptor[] {
           com.texaspoker.moment.TexasPokerHttpBillCowBoy.getDescriptor(),
+          com.texaspoker.moment.TexasPokerCommon.getDescriptor(),
         }, assigner);
     internal_static_texaspoker_GetCowBoyRoomInfoRequest_descriptor =
       getDescriptor().getMessageTypes().get(0);
@@ -14620,7 +14623,7 @@ public final class TexasPokerCowBoyBillService {
     internal_static_texaspoker_CreateCowBoyBillInfoRequest_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_texaspoker_CreateCowBoyBillInfoRequest_descriptor,
-        new java.lang.String[] { "LBillID", "Uuid", "StCowBoyBillInfoNet", });
+        new java.lang.String[] { "LBillID", "Uuid", "StCowBoyGameRoomBaseInfo", });
     internal_static_texaspoker_CreateCowBoyBillInfoResponse_descriptor =
       getDescriptor().getMessageTypes().get(5);
     internal_static_texaspoker_CreateCowBoyBillInfoResponse_fieldAccessorTable = new
@@ -14736,6 +14739,7 @@ public final class TexasPokerCowBoyBillService {
         internal_static_texaspoker_SitDownToBillResponse_descriptor,
         new java.lang.String[] { "IErrorCode", });
     com.texaspoker.moment.TexasPokerHttpBillCowBoy.getDescriptor();
+    com.texaspoker.moment.TexasPokerCommon.getDescriptor();
   }
 
   // @@protoc_insertion_point(outer_class_scope)

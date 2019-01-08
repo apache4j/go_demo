@@ -422,9 +422,17 @@ enum ERROR_CODE_TYPE{
     ERROR_CODE_TYPE_UNLOAD_STACKS_NOT_ENOUGH=126;           //计分牌不足
     ERROR_CODE_TYPE_UNLOAD_STACKS_FAILD=127;                //带出失败
     ERROR_CODE_TYPE_GAMEROOM_OVER_LIMIT =128;               //超过可开牌局上限
-    ERROR_CODE_TYPE_CLUB_HAS_BEAN_FROZEN =129;              //俱乐部已经被冻结
-    ERROR_CODE_TYPE_CAN_NOT_DEL_ONTABLE_PLAYER =130;        //有玩家在桌，无法踢出
+    ERROR_CODE_TYPE_CLUB_HAS_BEAN_FROZEN =129;              //买入失败，俱乐部已经被冻结
+    ERROR_CODE_TYPE_CAN_NOT_DEL_ONTABLE_PLAYER =130;        //有玩家在桌，无法踢出(踢出俱乐部玩家)
     ERROR_CODE_TYPE_LEAGUE_CREDIT_NOT_ENOUGH =131;          //联盟币不足
+    ERROR_CODE_TYPE_WAIT_LAST_APPLY=132;                    //请等待上一次申请处理完毕
+    ERROR_CODE_TYPE_LEAGUE_CREDIT_NOT_ENOUGH_CREATE =133;   //联盟的联盟币余额不足，不能新建牌桌
+    ERROR_CODE_TYPE_LEAGUE_CREDIT_NOT_ENOUGH_BUYIN =134;    //您的联盟币不足（买入失败
+    ERROR_CODE_TYPE_CLUB_LOSE_LIMIT_BUYIN=135;              //买入失败,当前俱乐部已达亏损上限
+    ERROR_CODE_TYPE_CLUB_BUYIN_LIMIT_BUYIN=136;             //买入失败,当前俱乐部已达买入上限
+    ERROR_CODE_TYPE_CAN_NOT_QUIT_ONTABLE_PLAYER=137;        //退出失败,您有游戏正在进行中(玩家退出俱乐部)
+    ERROR_CODE_TYPE_CAN_NOT_DEAL_ONTABLE_CLUB=138;          //踢出失败,该俱乐部有人上桌。您可以先冻结该俱乐部，等待2小时后再踢(联盟踢出俱乐部)
+    ERROR_CODE_TYPE_CAN_NOT_QUIT_ONTABLE_CLUB=139;          //退出失败,有玩家正在游戏中(俱乐部退出联盟)
     
 
 

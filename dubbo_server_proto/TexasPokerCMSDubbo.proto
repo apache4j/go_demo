@@ -811,6 +811,26 @@ message AddCreditUserCoinResponse {
 }
 
 
+////////////
+//增加联盟联盟币
+///////////
+message AddCreditLeagueCoinRequest {
+    required int64 lUuid=1;                         //操作用户UUID
+    required int64 lLeaguID=2;                      //授信联盟ID
+    required int64 lClubID=3;                       //俱乐部ID
+    required double dNum=4;                         //数量
+    optional string sClubName=5;                    //俱乐部名称
+}
+
+message AddCreditLeagueCoinResponse {
+    required int32 iErrorCode=1;                  //命令是否成功 0 成功 1 不成功
+    optional int64 lLeagueID=2;                   //跟新后的联盟ID
+    optional double dNum=3;                       //增加后联盟币余额
+    optional int64  lDiamonds=4;                  //增加后用户钻石余额
+}
+
+
+
 //////////////////////////////////
 //修改俱乐部保险分成,加勒比分成
 //////////////////////////////////
@@ -1031,6 +1051,7 @@ service CMSService {
     rpc setCMSUpAgentUser(SetCMSUpAgentUserRequest) returns (SetCMSUpAgentUserResponse);
     rpc deleteCMSAgentUser(DeleteCMSAgentUserRequest) returns(DeleteCMSAgentUserResponse);
     rpc getCMSClubUserCreditInfo(GetCMSClubUserCreditInfoRequest) returns(GetCMSClubUserCreditInfoResponse);
+    rpc addCreditLeagueCoin(AddCreditLeagueCoinRequest) returns(AddCreditLeagueCoinResponse);
 }
 
 option java_generic_services = true;
