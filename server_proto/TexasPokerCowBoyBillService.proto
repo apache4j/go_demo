@@ -50,7 +50,6 @@ message BuyStackInCowBoyRoomRequest {
 	required int64 uuid = 1;                                        // 玩家UUID
     required int64 lBillID = 2;                                     // 账单ID
     required int64 lBuyStacks = 3;                                  // 变更后的买入
-    optional int64 lRemainStacks = 4;                               // 变更后的剩余筹码
 }
 
 message BuyStackInCowBoyRoomResponse {
