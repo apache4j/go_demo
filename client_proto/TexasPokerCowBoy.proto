@@ -308,3 +308,16 @@ message SCGetCowBoyStandByListRsp{
     optional int64 lRoomID=2;                           //要获取的房间id
     repeated UserBaseInfoNet vStandBys=3;               //旁观列表
 };
+
+//获取联盟牌局相关的俱乐部
+message CSGetCowBoyGameRoomLeagueClubs{
+    required int64 uuid = 1;                                                                    //用户的uuid
+    required int64 lGameRoomID = 2;                                                             //需要看牌的牌局
+};
+
+message SCGetCowBoyGameRoomLeagueClubsRsp{
+    required ERROR_CODE_TYPE eErrCode=1;
+    optional int64 lGameRoomID = 2;                                                             //需要看牌的牌局
+    repeated ClubBaseInfo vClubBaseInfos = 3;                                                   //和联盟牌局相关的俱乐部基本信息
+};
+
