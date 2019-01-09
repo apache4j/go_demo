@@ -79032,7 +79032,7 @@ public final class TexasPokerHttpClub {
      * <code>optional int64 lOperateUserID = 16;</code>
      *
      * <pre>
-     *操作人UUID，
+     *操作人UUID，-1表示系统
      * </pre>
      */
     boolean hasLOperateUserID();
@@ -79040,7 +79040,7 @@ public final class TexasPokerHttpClub {
      * <code>optional int64 lOperateUserID = 16;</code>
      *
      * <pre>
-     *操作人UUID，
+     *操作人UUID，-1表示系统
      * </pre>
      */
     long getLOperateUserID();
@@ -79868,7 +79868,7 @@ public final class TexasPokerHttpClub {
      * <code>optional int64 lOperateUserID = 16;</code>
      *
      * <pre>
-     *操作人UUID，
+     *操作人UUID，-1表示系统
      * </pre>
      */
     public boolean hasLOperateUserID() {
@@ -79878,7 +79878,7 @@ public final class TexasPokerHttpClub {
      * <code>optional int64 lOperateUserID = 16;</code>
      *
      * <pre>
-     *操作人UUID，
+     *操作人UUID，-1表示系统
      * </pre>
      */
     public long getLOperateUserID() {
@@ -81637,7 +81637,7 @@ public final class TexasPokerHttpClub {
        * <code>optional int64 lOperateUserID = 16;</code>
        *
        * <pre>
-       *操作人UUID，
+       *操作人UUID，-1表示系统
        * </pre>
        */
       public boolean hasLOperateUserID() {
@@ -81647,7 +81647,7 @@ public final class TexasPokerHttpClub {
        * <code>optional int64 lOperateUserID = 16;</code>
        *
        * <pre>
-       *操作人UUID，
+       *操作人UUID，-1表示系统
        * </pre>
        */
       public long getLOperateUserID() {
@@ -81657,7 +81657,7 @@ public final class TexasPokerHttpClub {
        * <code>optional int64 lOperateUserID = 16;</code>
        *
        * <pre>
-       *操作人UUID，
+       *操作人UUID，-1表示系统
        * </pre>
        */
       public Builder setLOperateUserID(long value) {
@@ -81670,7 +81670,7 @@ public final class TexasPokerHttpClub {
        * <code>optional int64 lOperateUserID = 16;</code>
        *
        * <pre>
-       *操作人UUID，
+       *操作人UUID，-1表示系统
        * </pre>
        */
       public Builder clearLOperateUserID() {

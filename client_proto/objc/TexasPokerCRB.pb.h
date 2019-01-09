@@ -2752,6 +2752,7 @@ BOOL CRB_GAME_ACT_TYPEIsValidValue(CRB_GAME_ACT_TYPE value);
   BOOL hasLClubId_:1;
   BOOL hasIPos_:1;
   BOOL hasIThinkingInterval_:1;
+  BOOL hasBCheat_:1;
   BOOL hasSMsg_:1;
   BOOL hasSClubName_:1;
   BOOL hasStFromUser_:1;
@@ -2762,6 +2763,7 @@ BOOL CRB_GAME_ACT_TYPEIsValidValue(CRB_GAME_ACT_TYPE value);
   SInt64 lClubId;
   SInt32 iPos;
   SInt32 iThinkingInterval;
+  SInt32 bCheat;
   NSString* sMsg;
   NSString* sClubName;
   CrbUserGameInfoNet* stFromUser;
@@ -2779,6 +2781,7 @@ BOOL CRB_GAME_ACT_TYPEIsValidValue(CRB_GAME_ACT_TYPE value);
 - (BOOL) hasIThinkingInterval;
 - (BOOL) hasLClubId;
 - (BOOL) hasSClubName;
+- (BOOL) hasBCheat;
 @property (readonly) SInt64 lMsgId;
 @property (readonly) GAME_ROOM_MESSAGE_TYPE eGameMessageType;
 @property (readonly, strong) CrbUserGameInfoNet* stFromUser;
@@ -2790,6 +2793,7 @@ BOOL CRB_GAME_ACT_TYPEIsValidValue(CRB_GAME_ACT_TYPE value);
 @property (readonly) SInt64 lClubId;
 @property (readonly, strong) NSString* sClubName;
 @property (readonly, strong) NSArray * vPoolWinners;
+@property (readonly) SInt32 bCheat;
 - (PoolWinner*)vPoolWinnersAtIndex:(NSUInteger)index;
 
 + (CrbGameRoomPushMsg*) defaultInstance;
@@ -2886,6 +2890,11 @@ BOOL CRB_GAME_ACT_TYPEIsValidValue(CRB_GAME_ACT_TYPE value);
 - (CrbGameRoomPushMsgBuilder *)addVPoolWinners:(PoolWinner*)value;
 - (CrbGameRoomPushMsgBuilder *)setVPoolWinnersArray:(NSArray *)array;
 - (CrbGameRoomPushMsgBuilder *)clearVPoolWinners;
+
+- (BOOL) hasBCheat;
+- (SInt32) bCheat;
+- (CrbGameRoomPushMsgBuilder*) setBCheat:(SInt32) value;
+- (CrbGameRoomPushMsgBuilder*) clearBCheat;
 @end
 
 @interface SCSystemCrbGameRoomMsg : PBGeneratedMessage {

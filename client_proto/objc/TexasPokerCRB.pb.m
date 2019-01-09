@@ -8733,6 +8733,7 @@ static CSCrbGameRoomStateChangeRsp* defaultCSCrbGameRoomStateChangeRspInstance =
 @property SInt64 lClubId;
 @property (strong) NSString* sClubName;
 @property (strong) NSMutableArray * vPoolWinnersArray;
+@property SInt32 bCheat;
 @end
 
 @implementation CrbGameRoomPushMsg
@@ -8809,6 +8810,13 @@ static CSCrbGameRoomStateChangeRsp* defaultCSCrbGameRoomStateChangeRspInstance =
 @synthesize sClubName;
 @synthesize vPoolWinnersArray;
 @dynamic vPoolWinners;
+- (BOOL) hasBCheat {
+  return !!hasBCheat_;
+}
+- (void) setHasBCheat:(BOOL) value_ {
+  hasBCheat_ = !!value_;
+}
+@synthesize bCheat;
 - (id) init {
   if ((self = [super init])) {
     self.lMsgId = 0L;
@@ -8821,6 +8829,7 @@ static CSCrbGameRoomStateChangeRsp* defaultCSCrbGameRoomStateChangeRspInstance =
     self.iThinkingInterval = 0;
     self.lClubId = 0L;
     self.sClubName = @"";
+    self.bCheat = 0;
   }
   return self;
 }
@@ -8901,6 +8910,9 @@ static CrbGameRoomPushMsg* defaultCrbGameRoomPushMsgInstance = nil;
   [self.vPoolWinnersArray enumerateObjectsUsingBlock:^(PoolWinner *element, NSUInteger idx, BOOL *stop) {
     [output writeMessage:11 value:element];
   }];
+  if (self.hasBCheat) {
+    [output writeInt32:12 value:self.bCheat];
+  }
   [self.unknownFields writeToCodedOutputStream:output];
 }
 - (SInt32) serializedSize {
@@ -8943,6 +8955,9 @@ static CrbGameRoomPushMsg* defaultCrbGameRoomPushMsgInstance = nil;
   [self.vPoolWinnersArray enumerateObjectsUsingBlock:^(PoolWinner *element, NSUInteger idx, BOOL *stop) {
     size_ += computeMessageSize(11, element);
   }];
+  if (self.hasBCheat) {
+    size_ += computeInt32Size(12, self.bCheat);
+  }
   size_ += self.unknownFields.serializedSize;
   memoizedSerializedSize = size_;
   return size_;
@@ -9020,6 +9035,9 @@ static CrbGameRoomPushMsg* defaultCrbGameRoomPushMsgInstance = nil;
                      withIndent:[NSString stringWithFormat:@"%@  ", indent]];
     [output appendFormat:@"%@}\n", indent];
   }];
+  if (self.hasBCheat) {
+    [output appendFormat:@"%@%@: %@\n", indent, @"bCheat", [NSNumber numberWithInteger:self.bCheat]];
+  }
   [self.unknownFields writeDescriptionTo:output withIndent:indent];
 }
 - (BOOL) isEqual:(id)other {
@@ -9052,6 +9070,8 @@ static CrbGameRoomPushMsg* defaultCrbGameRoomPushMsgInstance = nil;
       self.hasSClubName == otherMessage.hasSClubName &&
       (!self.hasSClubName || [self.sClubName isEqual:otherMessage.sClubName]) &&
       [self.vPoolWinnersArray isEqualToArray:otherMessage.vPoolWinnersArray] &&
+      self.hasBCheat == otherMessage.hasBCheat &&
+      (!self.hasBCheat || self.bCheat == otherMessage.bCheat) &&
       (self.unknownFields == otherMessage.unknownFields || (self.unknownFields != nil && [self.unknownFields isEqual:otherMessage.unknownFields]));
 }
 - (NSUInteger) hash {
@@ -9089,6 +9109,9 @@ static CrbGameRoomPushMsg* defaultCrbGameRoomPushMsgInstance = nil;
   [self.vPoolWinnersArray enumerateObjectsUsingBlock:^(PoolWinner *element, NSUInteger idx, BOOL *stop) {
     hashCode = hashCode * 31 + [element hash];
   }];
+  if (self.hasBCheat) {
+    hashCode = hashCode * 31 + [[NSNumber numberWithInteger:self.bCheat] hash];
+  }
   hashCode = hashCode * 31 + [self.unknownFields hash];
   return hashCode;
 }
@@ -9168,6 +9191,9 @@ static CrbGameRoomPushMsg* defaultCrbGameRoomPushMsgInstance = nil;
     } else {
       [result.vPoolWinnersArray addObjectsFromArray:other.vPoolWinnersArray];
     }
+  }
+  if (other.hasBCheat) {
+    [self setBCheat:other.bCheat];
   }
   [self mergeUnknownFields:other.unknownFields];
   return self;
@@ -9249,6 +9275,10 @@ static CrbGameRoomPushMsg* defaultCrbGameRoomPushMsgInstance = nil;
         PoolWinnerBuilder* subBuilder = [PoolWinner builder];
         [input readMessage:subBuilder extensionRegistry:extensionRegistry];
         [self addVPoolWinners:[subBuilder buildPartial]];
+        break;
+      }
+      case 96: {
+        [self setBCheat:[input readInt32]];
         break;
       }
     }
@@ -9461,6 +9491,22 @@ static CrbGameRoomPushMsg* defaultCrbGameRoomPushMsgInstance = nil;
 }
 - (CrbGameRoomPushMsgBuilder *)clearVPoolWinners {
   result.vPoolWinnersArray = nil;
+  return self;
+}
+- (BOOL) hasBCheat {
+  return result.hasBCheat;
+}
+- (SInt32) bCheat {
+  return result.bCheat;
+}
+- (CrbGameRoomPushMsgBuilder*) setBCheat:(SInt32) value {
+  result.hasBCheat = YES;
+  result.bCheat = value;
+  return self;
+}
+- (CrbGameRoomPushMsgBuilder*) clearBCheat {
+  result.hasBCheat = NO;
+  result.bCheat = 0;
   return self;
 }
 @end
