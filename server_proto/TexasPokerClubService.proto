@@ -925,7 +925,7 @@ message IsLimitCreditClubBuyInRequest{
 }
 
 message IsLimitCreditClubBuyInResponse {
-    required int32 iErrorCode = 1;                                    //成功码 0成功 1失败
+    required ERROR_CODE_TYPE eErrorCode = 1;                            //错误码 
 }
 
 
