@@ -720,24 +720,26 @@ enum CREDIT_MSG_TYPE
 message CreditMsgData 
 {
     optional int32 iType = 1;                       //1玩家 2 俱乐部 3联盟
-    optional CREDIT_MSG_TYPE eMsgType = 2;   
-    optional int64 lTime = 3;
-    optional int64 lChangeNum = 4;   
-    optional int64 lBalanceNum = 5;   
-    optional int64 lExtraNum = 6;   
-    optional string sLeagueName = 7;   
-    optional int64 leagueID = 8; 
-    optional string sClubName = 9;   
-    optional int64 lClubID = 10;   
-    optional string sRoomName = 11;   
-    optional int64 lRoomID = 12;   
-    optional string sUserName = 13;   
-    optional int64 lUserID = 14;   
-    optional string sOperateUserName = 15;   
-    optional int64 lOperateUserID = 16;
-    optional int32 iChannel = 17;                   //1 oms 2 cms 3 add
+    optional CREDIT_MSG_TYPE eMsgType = 2;          //消息类型
+    optional int64 lTime = 3;                       //消息时间
+    optional int64 lChangeNum = 4;                  //变动数量
+    optional int64 lBalanceNum = 5;                 //目标联盟币余额
+    optional int64 lExtraNum = 6;                   //预置字段
+    optional string sLeagueName = 7;                //联盟名字   
+    optional int64 leagueID = 8;                    //联盟ID
+    optional string sClubName = 9;                  //俱乐部名字
+    optional int64 lClubID = 10;                    //俱乐部ID
+    optional string sRoomName = 11;                 //牌局名字
+    optional int64 lRoomID = 12;                    //牌局ID
+    optional string sUserName = 13;                 //用户名字
+    optional int64 lUserID = 14;                    //用户UUID
+    optional string sOperateUserName = 15;          //操作人名字
+    optional int64 lOperateUserID = 16;             //操作人UUID，
+    optional int32 iChannel = 17;                   //1 oms 2 cms 3 app
     optional int32 iMsgType = 18;                   //消息类型，客户端用，枚举类型兼容性差
     optional int32 iGameRoomType = 19;              //游戏类型，和common协议中GAME_ROOM_TYPE枚举对应
+    optional string sUserShowid = 20;               //用户showid
+    optional string sOperateUserShowid = 21;        //操作用户showid
 }
 
 //玩家拉取详情页

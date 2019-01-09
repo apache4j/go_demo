@@ -30264,6 +30264,8 @@ static SCSetCreditCoinToLeagueMemberRsp* defaultSCSetCreditCoinToLeagueMemberRsp
 @property SInt32 iChannel;
 @property SInt32 iMsgType;
 @property SInt32 iGameRoomType;
+@property (strong) NSString* sUserShowid;
+@property (strong) NSString* sOperateUserShowid;
 @end
 
 @implementation CreditMsgData
@@ -30401,6 +30403,20 @@ static SCSetCreditCoinToLeagueMemberRsp* defaultSCSetCreditCoinToLeagueMemberRsp
   hasIGameRoomType_ = !!value_;
 }
 @synthesize iGameRoomType;
+- (BOOL) hasSUserShowid {
+  return !!hasSUserShowid_;
+}
+- (void) setHasSUserShowid:(BOOL) value_ {
+  hasSUserShowid_ = !!value_;
+}
+@synthesize sUserShowid;
+- (BOOL) hasSOperateUserShowid {
+  return !!hasSOperateUserShowid_;
+}
+- (void) setHasSOperateUserShowid:(BOOL) value_ {
+  hasSOperateUserShowid_ = !!value_;
+}
+@synthesize sOperateUserShowid;
 - (id) init {
   if ((self = [super init])) {
     self.iType = 0;
@@ -30422,6 +30438,8 @@ static SCSetCreditCoinToLeagueMemberRsp* defaultSCSetCreditCoinToLeagueMemberRsp
     self.iChannel = 0;
     self.iMsgType = 0;
     self.iGameRoomType = 0;
+    self.sUserShowid = @"";
+    self.sOperateUserShowid = @"";
   }
   return self;
 }
@@ -30498,6 +30516,12 @@ static CreditMsgData* defaultCreditMsgDataInstance = nil;
   if (self.hasIGameRoomType) {
     [output writeInt32:19 value:self.iGameRoomType];
   }
+  if (self.hasSUserShowid) {
+    [output writeString:20 value:self.sUserShowid];
+  }
+  if (self.hasSOperateUserShowid) {
+    [output writeString:21 value:self.sOperateUserShowid];
+  }
   [self.unknownFields writeToCodedOutputStream:output];
 }
 - (SInt32) serializedSize {
@@ -30563,6 +30587,12 @@ static CreditMsgData* defaultCreditMsgDataInstance = nil;
   }
   if (self.hasIGameRoomType) {
     size_ += computeInt32Size(19, self.iGameRoomType);
+  }
+  if (self.hasSUserShowid) {
+    size_ += computeStringSize(20, self.sUserShowid);
+  }
+  if (self.hasSOperateUserShowid) {
+    size_ += computeStringSize(21, self.sOperateUserShowid);
   }
   size_ += self.unknownFields.serializedSize;
   memoizedSerializedSize = size_;
@@ -30656,6 +30686,12 @@ static CreditMsgData* defaultCreditMsgDataInstance = nil;
   if (self.hasIGameRoomType) {
     [output appendFormat:@"%@%@: %@\n", indent, @"iGameRoomType", [NSNumber numberWithInteger:self.iGameRoomType]];
   }
+  if (self.hasSUserShowid) {
+    [output appendFormat:@"%@%@: %@\n", indent, @"sUserShowid", self.sUserShowid];
+  }
+  if (self.hasSOperateUserShowid) {
+    [output appendFormat:@"%@%@: %@\n", indent, @"sOperateUserShowid", self.sOperateUserShowid];
+  }
   [self.unknownFields writeDescriptionTo:output withIndent:indent];
 }
 - (BOOL) isEqual:(id)other {
@@ -30705,6 +30741,10 @@ static CreditMsgData* defaultCreditMsgDataInstance = nil;
       (!self.hasIMsgType || self.iMsgType == otherMessage.iMsgType) &&
       self.hasIGameRoomType == otherMessage.hasIGameRoomType &&
       (!self.hasIGameRoomType || self.iGameRoomType == otherMessage.iGameRoomType) &&
+      self.hasSUserShowid == otherMessage.hasSUserShowid &&
+      (!self.hasSUserShowid || [self.sUserShowid isEqual:otherMessage.sUserShowid]) &&
+      self.hasSOperateUserShowid == otherMessage.hasSOperateUserShowid &&
+      (!self.hasSOperateUserShowid || [self.sOperateUserShowid isEqual:otherMessage.sOperateUserShowid]) &&
       (self.unknownFields == otherMessage.unknownFields || (self.unknownFields != nil && [self.unknownFields isEqual:otherMessage.unknownFields]));
 }
 - (NSUInteger) hash {
@@ -30765,6 +30805,12 @@ static CreditMsgData* defaultCreditMsgDataInstance = nil;
   }
   if (self.hasIGameRoomType) {
     hashCode = hashCode * 31 + [[NSNumber numberWithInteger:self.iGameRoomType] hash];
+  }
+  if (self.hasSUserShowid) {
+    hashCode = hashCode * 31 + [self.sUserShowid hash];
+  }
+  if (self.hasSOperateUserShowid) {
+    hashCode = hashCode * 31 + [self.sOperateUserShowid hash];
   }
   hashCode = hashCode * 31 + [self.unknownFields hash];
   return hashCode;
@@ -30866,6 +30912,12 @@ static CreditMsgData* defaultCreditMsgDataInstance = nil;
   if (other.hasIGameRoomType) {
     [self setIGameRoomType:other.iGameRoomType];
   }
+  if (other.hasSUserShowid) {
+    [self setSUserShowid:other.sUserShowid];
+  }
+  if (other.hasSOperateUserShowid) {
+    [self setSOperateUserShowid:other.sOperateUserShowid];
+  }
   [self mergeUnknownFields:other.unknownFields];
   return self;
 }
@@ -30966,6 +31018,14 @@ static CreditMsgData* defaultCreditMsgDataInstance = nil;
       }
       case 152: {
         [self setIGameRoomType:[input readInt32]];
+        break;
+      }
+      case 162: {
+        [self setSUserShowid:[input readString]];
+        break;
+      }
+      case 170: {
+        [self setSOperateUserShowid:[input readString]];
         break;
       }
     }
@@ -31273,6 +31333,38 @@ static CreditMsgData* defaultCreditMsgDataInstance = nil;
 - (CreditMsgDataBuilder*) clearIGameRoomType {
   result.hasIGameRoomType = NO;
   result.iGameRoomType = 0;
+  return self;
+}
+- (BOOL) hasSUserShowid {
+  return result.hasSUserShowid;
+}
+- (NSString*) sUserShowid {
+  return result.sUserShowid;
+}
+- (CreditMsgDataBuilder*) setSUserShowid:(NSString*) value {
+  result.hasSUserShowid = YES;
+  result.sUserShowid = value;
+  return self;
+}
+- (CreditMsgDataBuilder*) clearSUserShowid {
+  result.hasSUserShowid = NO;
+  result.sUserShowid = @"";
+  return self;
+}
+- (BOOL) hasSOperateUserShowid {
+  return result.hasSOperateUserShowid;
+}
+- (NSString*) sOperateUserShowid {
+  return result.sOperateUserShowid;
+}
+- (CreditMsgDataBuilder*) setSOperateUserShowid:(NSString*) value {
+  result.hasSOperateUserShowid = YES;
+  result.sOperateUserShowid = value;
+  return self;
+}
+- (CreditMsgDataBuilder*) clearSOperateUserShowid {
+  result.hasSOperateUserShowid = NO;
+  result.sOperateUserShowid = @"";
   return self;
 }
 @end

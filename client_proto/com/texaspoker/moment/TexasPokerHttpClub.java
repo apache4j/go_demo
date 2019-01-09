@@ -78747,161 +78747,301 @@ public final class TexasPokerHttpClub {
 
     /**
      * <code>optional .texaspoker.CREDIT_MSG_TYPE eMsgType = 2;</code>
+     *
+     * <pre>
+     *消息类型
+     * </pre>
      */
     boolean hasEMsgType();
     /**
      * <code>optional .texaspoker.CREDIT_MSG_TYPE eMsgType = 2;</code>
+     *
+     * <pre>
+     *消息类型
+     * </pre>
      */
     com.texaspoker.moment.TexasPokerHttpClub.CREDIT_MSG_TYPE getEMsgType();
 
     /**
      * <code>optional int64 lTime = 3;</code>
+     *
+     * <pre>
+     *消息时间
+     * </pre>
      */
     boolean hasLTime();
     /**
      * <code>optional int64 lTime = 3;</code>
+     *
+     * <pre>
+     *消息时间
+     * </pre>
      */
     long getLTime();
 
     /**
      * <code>optional int64 lChangeNum = 4;</code>
+     *
+     * <pre>
+     *变动数量
+     * </pre>
      */
     boolean hasLChangeNum();
     /**
      * <code>optional int64 lChangeNum = 4;</code>
+     *
+     * <pre>
+     *变动数量
+     * </pre>
      */
     long getLChangeNum();
 
     /**
      * <code>optional int64 lBalanceNum = 5;</code>
+     *
+     * <pre>
+     *目标联盟币余额
+     * </pre>
      */
     boolean hasLBalanceNum();
     /**
      * <code>optional int64 lBalanceNum = 5;</code>
+     *
+     * <pre>
+     *目标联盟币余额
+     * </pre>
      */
     long getLBalanceNum();
 
     /**
      * <code>optional int64 lExtraNum = 6;</code>
+     *
+     * <pre>
+     *预置字段
+     * </pre>
      */
     boolean hasLExtraNum();
     /**
      * <code>optional int64 lExtraNum = 6;</code>
+     *
+     * <pre>
+     *预置字段
+     * </pre>
      */
     long getLExtraNum();
 
     /**
      * <code>optional string sLeagueName = 7;</code>
+     *
+     * <pre>
+     *联盟名字   
+     * </pre>
      */
     boolean hasSLeagueName();
     /**
      * <code>optional string sLeagueName = 7;</code>
+     *
+     * <pre>
+     *联盟名字   
+     * </pre>
      */
     java.lang.String getSLeagueName();
     /**
      * <code>optional string sLeagueName = 7;</code>
+     *
+     * <pre>
+     *联盟名字   
+     * </pre>
      */
     com.google.protobuf.ByteString
         getSLeagueNameBytes();
 
     /**
      * <code>optional int64 leagueID = 8;</code>
+     *
+     * <pre>
+     *联盟ID
+     * </pre>
      */
     boolean hasLeagueID();
     /**
      * <code>optional int64 leagueID = 8;</code>
+     *
+     * <pre>
+     *联盟ID
+     * </pre>
      */
     long getLeagueID();
 
     /**
      * <code>optional string sClubName = 9;</code>
+     *
+     * <pre>
+     *俱乐部名字
+     * </pre>
      */
     boolean hasSClubName();
     /**
      * <code>optional string sClubName = 9;</code>
+     *
+     * <pre>
+     *俱乐部名字
+     * </pre>
      */
     java.lang.String getSClubName();
     /**
      * <code>optional string sClubName = 9;</code>
+     *
+     * <pre>
+     *俱乐部名字
+     * </pre>
      */
     com.google.protobuf.ByteString
         getSClubNameBytes();
 
     /**
      * <code>optional int64 lClubID = 10;</code>
+     *
+     * <pre>
+     *俱乐部ID
+     * </pre>
      */
     boolean hasLClubID();
     /**
      * <code>optional int64 lClubID = 10;</code>
+     *
+     * <pre>
+     *俱乐部ID
+     * </pre>
      */
     long getLClubID();
 
     /**
      * <code>optional string sRoomName = 11;</code>
+     *
+     * <pre>
+     *牌局名字
+     * </pre>
      */
     boolean hasSRoomName();
     /**
      * <code>optional string sRoomName = 11;</code>
+     *
+     * <pre>
+     *牌局名字
+     * </pre>
      */
     java.lang.String getSRoomName();
     /**
      * <code>optional string sRoomName = 11;</code>
+     *
+     * <pre>
+     *牌局名字
+     * </pre>
      */
     com.google.protobuf.ByteString
         getSRoomNameBytes();
 
     /**
      * <code>optional int64 lRoomID = 12;</code>
+     *
+     * <pre>
+     *牌局ID
+     * </pre>
      */
     boolean hasLRoomID();
     /**
      * <code>optional int64 lRoomID = 12;</code>
+     *
+     * <pre>
+     *牌局ID
+     * </pre>
      */
     long getLRoomID();
 
     /**
      * <code>optional string sUserName = 13;</code>
+     *
+     * <pre>
+     *用户名字
+     * </pre>
      */
     boolean hasSUserName();
     /**
      * <code>optional string sUserName = 13;</code>
+     *
+     * <pre>
+     *用户名字
+     * </pre>
      */
     java.lang.String getSUserName();
     /**
      * <code>optional string sUserName = 13;</code>
+     *
+     * <pre>
+     *用户名字
+     * </pre>
      */
     com.google.protobuf.ByteString
         getSUserNameBytes();
 
     /**
      * <code>optional int64 lUserID = 14;</code>
+     *
+     * <pre>
+     *用户UUID
+     * </pre>
      */
     boolean hasLUserID();
     /**
      * <code>optional int64 lUserID = 14;</code>
+     *
+     * <pre>
+     *用户UUID
+     * </pre>
      */
     long getLUserID();
 
     /**
      * <code>optional string sOperateUserName = 15;</code>
+     *
+     * <pre>
+     *操作人名字
+     * </pre>
      */
     boolean hasSOperateUserName();
     /**
      * <code>optional string sOperateUserName = 15;</code>
+     *
+     * <pre>
+     *操作人名字
+     * </pre>
      */
     java.lang.String getSOperateUserName();
     /**
      * <code>optional string sOperateUserName = 15;</code>
+     *
+     * <pre>
+     *操作人名字
+     * </pre>
      */
     com.google.protobuf.ByteString
         getSOperateUserNameBytes();
 
     /**
      * <code>optional int64 lOperateUserID = 16;</code>
+     *
+     * <pre>
+     *操作人UUID，
+     * </pre>
      */
     boolean hasLOperateUserID();
     /**
      * <code>optional int64 lOperateUserID = 16;</code>
+     *
+     * <pre>
+     *操作人UUID，
+     * </pre>
      */
     long getLOperateUserID();
 
@@ -78909,7 +79049,7 @@ public final class TexasPokerHttpClub {
      * <code>optional int32 iChannel = 17;</code>
      *
      * <pre>
-     *1 oms 2 cms 3 add
+     *1 oms 2 cms 3 app
      * </pre>
      */
     boolean hasIChannel();
@@ -78917,7 +79057,7 @@ public final class TexasPokerHttpClub {
      * <code>optional int32 iChannel = 17;</code>
      *
      * <pre>
-     *1 oms 2 cms 3 add
+     *1 oms 2 cms 3 app
      * </pre>
      */
     int getIChannel();
@@ -78955,6 +79095,58 @@ public final class TexasPokerHttpClub {
      * </pre>
      */
     int getIGameRoomType();
+
+    /**
+     * <code>optional string sUserShowid = 20;</code>
+     *
+     * <pre>
+     *用户showid
+     * </pre>
+     */
+    boolean hasSUserShowid();
+    /**
+     * <code>optional string sUserShowid = 20;</code>
+     *
+     * <pre>
+     *用户showid
+     * </pre>
+     */
+    java.lang.String getSUserShowid();
+    /**
+     * <code>optional string sUserShowid = 20;</code>
+     *
+     * <pre>
+     *用户showid
+     * </pre>
+     */
+    com.google.protobuf.ByteString
+        getSUserShowidBytes();
+
+    /**
+     * <code>optional string sOperateUserShowid = 21;</code>
+     *
+     * <pre>
+     *操作用户showid
+     * </pre>
+     */
+    boolean hasSOperateUserShowid();
+    /**
+     * <code>optional string sOperateUserShowid = 21;</code>
+     *
+     * <pre>
+     *操作用户showid
+     * </pre>
+     */
+    java.lang.String getSOperateUserShowid();
+    /**
+     * <code>optional string sOperateUserShowid = 21;</code>
+     *
+     * <pre>
+     *操作用户showid
+     * </pre>
+     */
+    com.google.protobuf.ByteString
+        getSOperateUserShowidBytes();
   }
   /**
    * Protobuf type {@code texaspoker.CreditMsgData}
@@ -79118,6 +79310,18 @@ public final class TexasPokerHttpClub {
               iGameRoomType_ = input.readInt32();
               break;
             }
+            case 162: {
+              com.google.protobuf.ByteString bs = input.readBytes();
+              bitField0_ |= 0x00080000;
+              sUserShowid_ = bs;
+              break;
+            }
+            case 170: {
+              com.google.protobuf.ByteString bs = input.readBytes();
+              bitField0_ |= 0x00100000;
+              sOperateUserShowid_ = bs;
+              break;
+            }
           }
         }
       } catch (com.google.protobuf.InvalidProtocolBufferException e) {
@@ -79185,12 +79389,20 @@ public final class TexasPokerHttpClub {
     private com.texaspoker.moment.TexasPokerHttpClub.CREDIT_MSG_TYPE eMsgType_;
     /**
      * <code>optional .texaspoker.CREDIT_MSG_TYPE eMsgType = 2;</code>
+     *
+     * <pre>
+     *消息类型
+     * </pre>
      */
     public boolean hasEMsgType() {
       return ((bitField0_ & 0x00000002) == 0x00000002);
     }
     /**
      * <code>optional .texaspoker.CREDIT_MSG_TYPE eMsgType = 2;</code>
+     *
+     * <pre>
+     *消息类型
+     * </pre>
      */
     public com.texaspoker.moment.TexasPokerHttpClub.CREDIT_MSG_TYPE getEMsgType() {
       return eMsgType_;
@@ -79200,12 +79412,20 @@ public final class TexasPokerHttpClub {
     private long lTime_;
     /**
      * <code>optional int64 lTime = 3;</code>
+     *
+     * <pre>
+     *消息时间
+     * </pre>
      */
     public boolean hasLTime() {
       return ((bitField0_ & 0x00000004) == 0x00000004);
     }
     /**
      * <code>optional int64 lTime = 3;</code>
+     *
+     * <pre>
+     *消息时间
+     * </pre>
      */
     public long getLTime() {
       return lTime_;
@@ -79215,12 +79435,20 @@ public final class TexasPokerHttpClub {
     private long lChangeNum_;
     /**
      * <code>optional int64 lChangeNum = 4;</code>
+     *
+     * <pre>
+     *变动数量
+     * </pre>
      */
     public boolean hasLChangeNum() {
       return ((bitField0_ & 0x00000008) == 0x00000008);
     }
     /**
      * <code>optional int64 lChangeNum = 4;</code>
+     *
+     * <pre>
+     *变动数量
+     * </pre>
      */
     public long getLChangeNum() {
       return lChangeNum_;
@@ -79230,12 +79458,20 @@ public final class TexasPokerHttpClub {
     private long lBalanceNum_;
     /**
      * <code>optional int64 lBalanceNum = 5;</code>
+     *
+     * <pre>
+     *目标联盟币余额
+     * </pre>
      */
     public boolean hasLBalanceNum() {
       return ((bitField0_ & 0x00000010) == 0x00000010);
     }
     /**
      * <code>optional int64 lBalanceNum = 5;</code>
+     *
+     * <pre>
+     *目标联盟币余额
+     * </pre>
      */
     public long getLBalanceNum() {
       return lBalanceNum_;
@@ -79245,12 +79481,20 @@ public final class TexasPokerHttpClub {
     private long lExtraNum_;
     /**
      * <code>optional int64 lExtraNum = 6;</code>
+     *
+     * <pre>
+     *预置字段
+     * </pre>
      */
     public boolean hasLExtraNum() {
       return ((bitField0_ & 0x00000020) == 0x00000020);
     }
     /**
      * <code>optional int64 lExtraNum = 6;</code>
+     *
+     * <pre>
+     *预置字段
+     * </pre>
      */
     public long getLExtraNum() {
       return lExtraNum_;
@@ -79260,12 +79504,20 @@ public final class TexasPokerHttpClub {
     private java.lang.Object sLeagueName_;
     /**
      * <code>optional string sLeagueName = 7;</code>
+     *
+     * <pre>
+     *联盟名字   
+     * </pre>
      */
     public boolean hasSLeagueName() {
       return ((bitField0_ & 0x00000040) == 0x00000040);
     }
     /**
      * <code>optional string sLeagueName = 7;</code>
+     *
+     * <pre>
+     *联盟名字   
+     * </pre>
      */
     public java.lang.String getSLeagueName() {
       java.lang.Object ref = sLeagueName_;
@@ -79283,6 +79535,10 @@ public final class TexasPokerHttpClub {
     }
     /**
      * <code>optional string sLeagueName = 7;</code>
+     *
+     * <pre>
+     *联盟名字   
+     * </pre>
      */
     public com.google.protobuf.ByteString
         getSLeagueNameBytes() {
@@ -79302,12 +79558,20 @@ public final class TexasPokerHttpClub {
     private long leagueID_;
     /**
      * <code>optional int64 leagueID = 8;</code>
+     *
+     * <pre>
+     *联盟ID
+     * </pre>
      */
     public boolean hasLeagueID() {
       return ((bitField0_ & 0x00000080) == 0x00000080);
     }
     /**
      * <code>optional int64 leagueID = 8;</code>
+     *
+     * <pre>
+     *联盟ID
+     * </pre>
      */
     public long getLeagueID() {
       return leagueID_;
@@ -79317,12 +79581,20 @@ public final class TexasPokerHttpClub {
     private java.lang.Object sClubName_;
     /**
      * <code>optional string sClubName = 9;</code>
+     *
+     * <pre>
+     *俱乐部名字
+     * </pre>
      */
     public boolean hasSClubName() {
       return ((bitField0_ & 0x00000100) == 0x00000100);
     }
     /**
      * <code>optional string sClubName = 9;</code>
+     *
+     * <pre>
+     *俱乐部名字
+     * </pre>
      */
     public java.lang.String getSClubName() {
       java.lang.Object ref = sClubName_;
@@ -79340,6 +79612,10 @@ public final class TexasPokerHttpClub {
     }
     /**
      * <code>optional string sClubName = 9;</code>
+     *
+     * <pre>
+     *俱乐部名字
+     * </pre>
      */
     public com.google.protobuf.ByteString
         getSClubNameBytes() {
@@ -79359,12 +79635,20 @@ public final class TexasPokerHttpClub {
     private long lClubID_;
     /**
      * <code>optional int64 lClubID = 10;</code>
+     *
+     * <pre>
+     *俱乐部ID
+     * </pre>
      */
     public boolean hasLClubID() {
       return ((bitField0_ & 0x00000200) == 0x00000200);
     }
     /**
      * <code>optional int64 lClubID = 10;</code>
+     *
+     * <pre>
+     *俱乐部ID
+     * </pre>
      */
     public long getLClubID() {
       return lClubID_;
@@ -79374,12 +79658,20 @@ public final class TexasPokerHttpClub {
     private java.lang.Object sRoomName_;
     /**
      * <code>optional string sRoomName = 11;</code>
+     *
+     * <pre>
+     *牌局名字
+     * </pre>
      */
     public boolean hasSRoomName() {
       return ((bitField0_ & 0x00000400) == 0x00000400);
     }
     /**
      * <code>optional string sRoomName = 11;</code>
+     *
+     * <pre>
+     *牌局名字
+     * </pre>
      */
     public java.lang.String getSRoomName() {
       java.lang.Object ref = sRoomName_;
@@ -79397,6 +79689,10 @@ public final class TexasPokerHttpClub {
     }
     /**
      * <code>optional string sRoomName = 11;</code>
+     *
+     * <pre>
+     *牌局名字
+     * </pre>
      */
     public com.google.protobuf.ByteString
         getSRoomNameBytes() {
@@ -79416,12 +79712,20 @@ public final class TexasPokerHttpClub {
     private long lRoomID_;
     /**
      * <code>optional int64 lRoomID = 12;</code>
+     *
+     * <pre>
+     *牌局ID
+     * </pre>
      */
     public boolean hasLRoomID() {
       return ((bitField0_ & 0x00000800) == 0x00000800);
     }
     /**
      * <code>optional int64 lRoomID = 12;</code>
+     *
+     * <pre>
+     *牌局ID
+     * </pre>
      */
     public long getLRoomID() {
       return lRoomID_;
@@ -79431,12 +79735,20 @@ public final class TexasPokerHttpClub {
     private java.lang.Object sUserName_;
     /**
      * <code>optional string sUserName = 13;</code>
+     *
+     * <pre>
+     *用户名字
+     * </pre>
      */
     public boolean hasSUserName() {
       return ((bitField0_ & 0x00001000) == 0x00001000);
     }
     /**
      * <code>optional string sUserName = 13;</code>
+     *
+     * <pre>
+     *用户名字
+     * </pre>
      */
     public java.lang.String getSUserName() {
       java.lang.Object ref = sUserName_;
@@ -79454,6 +79766,10 @@ public final class TexasPokerHttpClub {
     }
     /**
      * <code>optional string sUserName = 13;</code>
+     *
+     * <pre>
+     *用户名字
+     * </pre>
      */
     public com.google.protobuf.ByteString
         getSUserNameBytes() {
@@ -79473,12 +79789,20 @@ public final class TexasPokerHttpClub {
     private long lUserID_;
     /**
      * <code>optional int64 lUserID = 14;</code>
+     *
+     * <pre>
+     *用户UUID
+     * </pre>
      */
     public boolean hasLUserID() {
       return ((bitField0_ & 0x00002000) == 0x00002000);
     }
     /**
      * <code>optional int64 lUserID = 14;</code>
+     *
+     * <pre>
+     *用户UUID
+     * </pre>
      */
     public long getLUserID() {
       return lUserID_;
@@ -79488,12 +79812,20 @@ public final class TexasPokerHttpClub {
     private java.lang.Object sOperateUserName_;
     /**
      * <code>optional string sOperateUserName = 15;</code>
+     *
+     * <pre>
+     *操作人名字
+     * </pre>
      */
     public boolean hasSOperateUserName() {
       return ((bitField0_ & 0x00004000) == 0x00004000);
     }
     /**
      * <code>optional string sOperateUserName = 15;</code>
+     *
+     * <pre>
+     *操作人名字
+     * </pre>
      */
     public java.lang.String getSOperateUserName() {
       java.lang.Object ref = sOperateUserName_;
@@ -79511,6 +79843,10 @@ public final class TexasPokerHttpClub {
     }
     /**
      * <code>optional string sOperateUserName = 15;</code>
+     *
+     * <pre>
+     *操作人名字
+     * </pre>
      */
     public com.google.protobuf.ByteString
         getSOperateUserNameBytes() {
@@ -79530,12 +79866,20 @@ public final class TexasPokerHttpClub {
     private long lOperateUserID_;
     /**
      * <code>optional int64 lOperateUserID = 16;</code>
+     *
+     * <pre>
+     *操作人UUID，
+     * </pre>
      */
     public boolean hasLOperateUserID() {
       return ((bitField0_ & 0x00008000) == 0x00008000);
     }
     /**
      * <code>optional int64 lOperateUserID = 16;</code>
+     *
+     * <pre>
+     *操作人UUID，
+     * </pre>
      */
     public long getLOperateUserID() {
       return lOperateUserID_;
@@ -79547,7 +79891,7 @@ public final class TexasPokerHttpClub {
      * <code>optional int32 iChannel = 17;</code>
      *
      * <pre>
-     *1 oms 2 cms 3 add
+     *1 oms 2 cms 3 app
      * </pre>
      */
     public boolean hasIChannel() {
@@ -79557,7 +79901,7 @@ public final class TexasPokerHttpClub {
      * <code>optional int32 iChannel = 17;</code>
      *
      * <pre>
-     *1 oms 2 cms 3 add
+     *1 oms 2 cms 3 app
      * </pre>
      */
     public int getIChannel() {
@@ -79610,6 +79954,114 @@ public final class TexasPokerHttpClub {
       return iGameRoomType_;
     }
 
+    public static final int SUSERSHOWID_FIELD_NUMBER = 20;
+    private java.lang.Object sUserShowid_;
+    /**
+     * <code>optional string sUserShowid = 20;</code>
+     *
+     * <pre>
+     *用户showid
+     * </pre>
+     */
+    public boolean hasSUserShowid() {
+      return ((bitField0_ & 0x00080000) == 0x00080000);
+    }
+    /**
+     * <code>optional string sUserShowid = 20;</code>
+     *
+     * <pre>
+     *用户showid
+     * </pre>
+     */
+    public java.lang.String getSUserShowid() {
+      java.lang.Object ref = sUserShowid_;
+      if (ref instanceof java.lang.String) {
+        return (java.lang.String) ref;
+      } else {
+        com.google.protobuf.ByteString bs = 
+            (com.google.protobuf.ByteString) ref;
+        java.lang.String s = bs.toStringUtf8();
+        if (bs.isValidUtf8()) {
+          sUserShowid_ = s;
+        }
+        return s;
+      }
+    }
+    /**
+     * <code>optional string sUserShowid = 20;</code>
+     *
+     * <pre>
+     *用户showid
+     * </pre>
+     */
+    public com.google.protobuf.ByteString
+        getSUserShowidBytes() {
+      java.lang.Object ref = sUserShowid_;
+      if (ref instanceof java.lang.String) {
+        com.google.protobuf.ByteString b = 
+            com.google.protobuf.ByteString.copyFromUtf8(
+                (java.lang.String) ref);
+        sUserShowid_ = b;
+        return b;
+      } else {
+        return (com.google.protobuf.ByteString) ref;
+      }
+    }
+
+    public static final int SOPERATEUSERSHOWID_FIELD_NUMBER = 21;
+    private java.lang.Object sOperateUserShowid_;
+    /**
+     * <code>optional string sOperateUserShowid = 21;</code>
+     *
+     * <pre>
+     *操作用户showid
+     * </pre>
+     */
+    public boolean hasSOperateUserShowid() {
+      return ((bitField0_ & 0x00100000) == 0x00100000);
+    }
+    /**
+     * <code>optional string sOperateUserShowid = 21;</code>
+     *
+     * <pre>
+     *操作用户showid
+     * </pre>
+     */
+    public java.lang.String getSOperateUserShowid() {
+      java.lang.Object ref = sOperateUserShowid_;
+      if (ref instanceof java.lang.String) {
+        return (java.lang.String) ref;
+      } else {
+        com.google.protobuf.ByteString bs = 
+            (com.google.protobuf.ByteString) ref;
+        java.lang.String s = bs.toStringUtf8();
+        if (bs.isValidUtf8()) {
+          sOperateUserShowid_ = s;
+        }
+        return s;
+      }
+    }
+    /**
+     * <code>optional string sOperateUserShowid = 21;</code>
+     *
+     * <pre>
+     *操作用户showid
+     * </pre>
+     */
+    public com.google.protobuf.ByteString
+        getSOperateUserShowidBytes() {
+      java.lang.Object ref = sOperateUserShowid_;
+      if (ref instanceof java.lang.String) {
+        com.google.protobuf.ByteString b = 
+            com.google.protobuf.ByteString.copyFromUtf8(
+                (java.lang.String) ref);
+        sOperateUserShowid_ = b;
+        return b;
+      } else {
+        return (com.google.protobuf.ByteString) ref;
+      }
+    }
+
     private void initFields() {
       iType_ = 0;
       eMsgType_ = com.texaspoker.moment.TexasPokerHttpClub.CREDIT_MSG_TYPE.CREDIT_MSG_TYPE_COUNT;
@@ -79630,6 +80082,8 @@ public final class TexasPokerHttpClub {
       iChannel_ = 0;
       iMsgType_ = 0;
       iGameRoomType_ = 0;
+      sUserShowid_ = "";
+      sOperateUserShowid_ = "";
     }
     private byte memoizedIsInitialized = -1;
     public final boolean isInitialized() {
@@ -79700,6 +80154,12 @@ public final class TexasPokerHttpClub {
       }
       if (((bitField0_ & 0x00040000) == 0x00040000)) {
         output.writeInt32(19, iGameRoomType_);
+      }
+      if (((bitField0_ & 0x00080000) == 0x00080000)) {
+        output.writeBytes(20, getSUserShowidBytes());
+      }
+      if (((bitField0_ & 0x00100000) == 0x00100000)) {
+        output.writeBytes(21, getSOperateUserShowidBytes());
       }
       getUnknownFields().writeTo(output);
     }
@@ -79785,6 +80245,14 @@ public final class TexasPokerHttpClub {
       if (((bitField0_ & 0x00040000) == 0x00040000)) {
         size += com.google.protobuf.CodedOutputStream
           .computeInt32Size(19, iGameRoomType_);
+      }
+      if (((bitField0_ & 0x00080000) == 0x00080000)) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeBytesSize(20, getSUserShowidBytes());
+      }
+      if (((bitField0_ & 0x00100000) == 0x00100000)) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeBytesSize(21, getSOperateUserShowidBytes());
       }
       size += getUnknownFields().getSerializedSize();
       memoizedSerializedSize = size;
@@ -79945,6 +80413,10 @@ public final class TexasPokerHttpClub {
         bitField0_ = (bitField0_ & ~0x00020000);
         iGameRoomType_ = 0;
         bitField0_ = (bitField0_ & ~0x00040000);
+        sUserShowid_ = "";
+        bitField0_ = (bitField0_ & ~0x00080000);
+        sOperateUserShowid_ = "";
+        bitField0_ = (bitField0_ & ~0x00100000);
         return this;
       }
 
@@ -80049,6 +80521,14 @@ public final class TexasPokerHttpClub {
           to_bitField0_ |= 0x00040000;
         }
         result.iGameRoomType_ = iGameRoomType_;
+        if (((from_bitField0_ & 0x00080000) == 0x00080000)) {
+          to_bitField0_ |= 0x00080000;
+        }
+        result.sUserShowid_ = sUserShowid_;
+        if (((from_bitField0_ & 0x00100000) == 0x00100000)) {
+          to_bitField0_ |= 0x00100000;
+        }
+        result.sOperateUserShowid_ = sOperateUserShowid_;
         result.bitField0_ = to_bitField0_;
         onBuilt();
         return result;
@@ -80132,6 +80612,16 @@ public final class TexasPokerHttpClub {
         if (other.hasIGameRoomType()) {
           setIGameRoomType(other.getIGameRoomType());
         }
+        if (other.hasSUserShowid()) {
+          bitField0_ |= 0x00080000;
+          sUserShowid_ = other.sUserShowid_;
+          onChanged();
+        }
+        if (other.hasSOperateUserShowid()) {
+          bitField0_ |= 0x00100000;
+          sOperateUserShowid_ = other.sOperateUserShowid_;
+          onChanged();
+        }
         this.mergeUnknownFields(other.getUnknownFields());
         return this;
       }
@@ -80210,18 +80700,30 @@ public final class TexasPokerHttpClub {
       private com.texaspoker.moment.TexasPokerHttpClub.CREDIT_MSG_TYPE eMsgType_ = com.texaspoker.moment.TexasPokerHttpClub.CREDIT_MSG_TYPE.CREDIT_MSG_TYPE_COUNT;
       /**
        * <code>optional .texaspoker.CREDIT_MSG_TYPE eMsgType = 2;</code>
+       *
+       * <pre>
+       *消息类型
+       * </pre>
        */
       public boolean hasEMsgType() {
         return ((bitField0_ & 0x00000002) == 0x00000002);
       }
       /**
        * <code>optional .texaspoker.CREDIT_MSG_TYPE eMsgType = 2;</code>
+       *
+       * <pre>
+       *消息类型
+       * </pre>
        */
       public com.texaspoker.moment.TexasPokerHttpClub.CREDIT_MSG_TYPE getEMsgType() {
         return eMsgType_;
       }
       /**
        * <code>optional .texaspoker.CREDIT_MSG_TYPE eMsgType = 2;</code>
+       *
+       * <pre>
+       *消息类型
+       * </pre>
        */
       public Builder setEMsgType(com.texaspoker.moment.TexasPokerHttpClub.CREDIT_MSG_TYPE value) {
         if (value == null) {
@@ -80234,6 +80736,10 @@ public final class TexasPokerHttpClub {
       }
       /**
        * <code>optional .texaspoker.CREDIT_MSG_TYPE eMsgType = 2;</code>
+       *
+       * <pre>
+       *消息类型
+       * </pre>
        */
       public Builder clearEMsgType() {
         bitField0_ = (bitField0_ & ~0x00000002);
@@ -80245,18 +80751,30 @@ public final class TexasPokerHttpClub {
       private long lTime_ ;
       /**
        * <code>optional int64 lTime = 3;</code>
+       *
+       * <pre>
+       *消息时间
+       * </pre>
        */
       public boolean hasLTime() {
         return ((bitField0_ & 0x00000004) == 0x00000004);
       }
       /**
        * <code>optional int64 lTime = 3;</code>
+       *
+       * <pre>
+       *消息时间
+       * </pre>
        */
       public long getLTime() {
         return lTime_;
       }
       /**
        * <code>optional int64 lTime = 3;</code>
+       *
+       * <pre>
+       *消息时间
+       * </pre>
        */
       public Builder setLTime(long value) {
         bitField0_ |= 0x00000004;
@@ -80266,6 +80784,10 @@ public final class TexasPokerHttpClub {
       }
       /**
        * <code>optional int64 lTime = 3;</code>
+       *
+       * <pre>
+       *消息时间
+       * </pre>
        */
       public Builder clearLTime() {
         bitField0_ = (bitField0_ & ~0x00000004);
@@ -80277,18 +80799,30 @@ public final class TexasPokerHttpClub {
       private long lChangeNum_ ;
       /**
        * <code>optional int64 lChangeNum = 4;</code>
+       *
+       * <pre>
+       *变动数量
+       * </pre>
        */
       public boolean hasLChangeNum() {
         return ((bitField0_ & 0x00000008) == 0x00000008);
       }
       /**
        * <code>optional int64 lChangeNum = 4;</code>
+       *
+       * <pre>
+       *变动数量
+       * </pre>
        */
       public long getLChangeNum() {
         return lChangeNum_;
       }
       /**
        * <code>optional int64 lChangeNum = 4;</code>
+       *
+       * <pre>
+       *变动数量
+       * </pre>
        */
       public Builder setLChangeNum(long value) {
         bitField0_ |= 0x00000008;
@@ -80298,6 +80832,10 @@ public final class TexasPokerHttpClub {
       }
       /**
        * <code>optional int64 lChangeNum = 4;</code>
+       *
+       * <pre>
+       *变动数量
+       * </pre>
        */
       public Builder clearLChangeNum() {
         bitField0_ = (bitField0_ & ~0x00000008);
@@ -80309,18 +80847,30 @@ public final class TexasPokerHttpClub {
       private long lBalanceNum_ ;
       /**
        * <code>optional int64 lBalanceNum = 5;</code>
+       *
+       * <pre>
+       *目标联盟币余额
+       * </pre>
        */
       public boolean hasLBalanceNum() {
         return ((bitField0_ & 0x00000010) == 0x00000010);
       }
       /**
        * <code>optional int64 lBalanceNum = 5;</code>
+       *
+       * <pre>
+       *目标联盟币余额
+       * </pre>
        */
       public long getLBalanceNum() {
         return lBalanceNum_;
       }
       /**
        * <code>optional int64 lBalanceNum = 5;</code>
+       *
+       * <pre>
+       *目标联盟币余额
+       * </pre>
        */
       public Builder setLBalanceNum(long value) {
         bitField0_ |= 0x00000010;
@@ -80330,6 +80880,10 @@ public final class TexasPokerHttpClub {
       }
       /**
        * <code>optional int64 lBalanceNum = 5;</code>
+       *
+       * <pre>
+       *目标联盟币余额
+       * </pre>
        */
       public Builder clearLBalanceNum() {
         bitField0_ = (bitField0_ & ~0x00000010);
@@ -80341,18 +80895,30 @@ public final class TexasPokerHttpClub {
       private long lExtraNum_ ;
       /**
        * <code>optional int64 lExtraNum = 6;</code>
+       *
+       * <pre>
+       *预置字段
+       * </pre>
        */
       public boolean hasLExtraNum() {
         return ((bitField0_ & 0x00000020) == 0x00000020);
       }
       /**
        * <code>optional int64 lExtraNum = 6;</code>
+       *
+       * <pre>
+       *预置字段
+       * </pre>
        */
       public long getLExtraNum() {
         return lExtraNum_;
       }
       /**
        * <code>optional int64 lExtraNum = 6;</code>
+       *
+       * <pre>
+       *预置字段
+       * </pre>
        */
       public Builder setLExtraNum(long value) {
         bitField0_ |= 0x00000020;
@@ -80362,6 +80928,10 @@ public final class TexasPokerHttpClub {
       }
       /**
        * <code>optional int64 lExtraNum = 6;</code>
+       *
+       * <pre>
+       *预置字段
+       * </pre>
        */
       public Builder clearLExtraNum() {
         bitField0_ = (bitField0_ & ~0x00000020);
@@ -80373,12 +80943,20 @@ public final class TexasPokerHttpClub {
       private java.lang.Object sLeagueName_ = "";
       /**
        * <code>optional string sLeagueName = 7;</code>
+       *
+       * <pre>
+       *联盟名字   
+       * </pre>
        */
       public boolean hasSLeagueName() {
         return ((bitField0_ & 0x00000040) == 0x00000040);
       }
       /**
        * <code>optional string sLeagueName = 7;</code>
+       *
+       * <pre>
+       *联盟名字   
+       * </pre>
        */
       public java.lang.String getSLeagueName() {
         java.lang.Object ref = sLeagueName_;
@@ -80396,6 +80974,10 @@ public final class TexasPokerHttpClub {
       }
       /**
        * <code>optional string sLeagueName = 7;</code>
+       *
+       * <pre>
+       *联盟名字   
+       * </pre>
        */
       public com.google.protobuf.ByteString
           getSLeagueNameBytes() {
@@ -80412,6 +80994,10 @@ public final class TexasPokerHttpClub {
       }
       /**
        * <code>optional string sLeagueName = 7;</code>
+       *
+       * <pre>
+       *联盟名字   
+       * </pre>
        */
       public Builder setSLeagueName(
           java.lang.String value) {
@@ -80425,6 +81011,10 @@ public final class TexasPokerHttpClub {
       }
       /**
        * <code>optional string sLeagueName = 7;</code>
+       *
+       * <pre>
+       *联盟名字   
+       * </pre>
        */
       public Builder clearSLeagueName() {
         bitField0_ = (bitField0_ & ~0x00000040);
@@ -80434,6 +81024,10 @@ public final class TexasPokerHttpClub {
       }
       /**
        * <code>optional string sLeagueName = 7;</code>
+       *
+       * <pre>
+       *联盟名字   
+       * </pre>
        */
       public Builder setSLeagueNameBytes(
           com.google.protobuf.ByteString value) {
@@ -80449,18 +81043,30 @@ public final class TexasPokerHttpClub {
       private long leagueID_ ;
       /**
        * <code>optional int64 leagueID = 8;</code>
+       *
+       * <pre>
+       *联盟ID
+       * </pre>
        */
       public boolean hasLeagueID() {
         return ((bitField0_ & 0x00000080) == 0x00000080);
       }
       /**
        * <code>optional int64 leagueID = 8;</code>
+       *
+       * <pre>
+       *联盟ID
+       * </pre>
        */
       public long getLeagueID() {
         return leagueID_;
       }
       /**
        * <code>optional int64 leagueID = 8;</code>
+       *
+       * <pre>
+       *联盟ID
+       * </pre>
        */
       public Builder setLeagueID(long value) {
         bitField0_ |= 0x00000080;
@@ -80470,6 +81076,10 @@ public final class TexasPokerHttpClub {
       }
       /**
        * <code>optional int64 leagueID = 8;</code>
+       *
+       * <pre>
+       *联盟ID
+       * </pre>
        */
       public Builder clearLeagueID() {
         bitField0_ = (bitField0_ & ~0x00000080);
@@ -80481,12 +81091,20 @@ public final class TexasPokerHttpClub {
       private java.lang.Object sClubName_ = "";
       /**
        * <code>optional string sClubName = 9;</code>
+       *
+       * <pre>
+       *俱乐部名字
+       * </pre>
        */
       public boolean hasSClubName() {
         return ((bitField0_ & 0x00000100) == 0x00000100);
       }
       /**
        * <code>optional string sClubName = 9;</code>
+       *
+       * <pre>
+       *俱乐部名字
+       * </pre>
        */
       public java.lang.String getSClubName() {
         java.lang.Object ref = sClubName_;
@@ -80504,6 +81122,10 @@ public final class TexasPokerHttpClub {
       }
       /**
        * <code>optional string sClubName = 9;</code>
+       *
+       * <pre>
+       *俱乐部名字
+       * </pre>
        */
       public com.google.protobuf.ByteString
           getSClubNameBytes() {
@@ -80520,6 +81142,10 @@ public final class TexasPokerHttpClub {
       }
       /**
        * <code>optional string sClubName = 9;</code>
+       *
+       * <pre>
+       *俱乐部名字
+       * </pre>
        */
       public Builder setSClubName(
           java.lang.String value) {
@@ -80533,6 +81159,10 @@ public final class TexasPokerHttpClub {
       }
       /**
        * <code>optional string sClubName = 9;</code>
+       *
+       * <pre>
+       *俱乐部名字
+       * </pre>
        */
       public Builder clearSClubName() {
         bitField0_ = (bitField0_ & ~0x00000100);
@@ -80542,6 +81172,10 @@ public final class TexasPokerHttpClub {
       }
       /**
        * <code>optional string sClubName = 9;</code>
+       *
+       * <pre>
+       *俱乐部名字
+       * </pre>
        */
       public Builder setSClubNameBytes(
           com.google.protobuf.ByteString value) {
@@ -80557,18 +81191,30 @@ public final class TexasPokerHttpClub {
       private long lClubID_ ;
       /**
        * <code>optional int64 lClubID = 10;</code>
+       *
+       * <pre>
+       *俱乐部ID
+       * </pre>
        */
       public boolean hasLClubID() {
         return ((bitField0_ & 0x00000200) == 0x00000200);
       }
       /**
        * <code>optional int64 lClubID = 10;</code>
+       *
+       * <pre>
+       *俱乐部ID
+       * </pre>
        */
       public long getLClubID() {
         return lClubID_;
       }
       /**
        * <code>optional int64 lClubID = 10;</code>
+       *
+       * <pre>
+       *俱乐部ID
+       * </pre>
        */
       public Builder setLClubID(long value) {
         bitField0_ |= 0x00000200;
@@ -80578,6 +81224,10 @@ public final class TexasPokerHttpClub {
       }
       /**
        * <code>optional int64 lClubID = 10;</code>
+       *
+       * <pre>
+       *俱乐部ID
+       * </pre>
        */
       public Builder clearLClubID() {
         bitField0_ = (bitField0_ & ~0x00000200);
@@ -80589,12 +81239,20 @@ public final class TexasPokerHttpClub {
       private java.lang.Object sRoomName_ = "";
       /**
        * <code>optional string sRoomName = 11;</code>
+       *
+       * <pre>
+       *牌局名字
+       * </pre>
        */
       public boolean hasSRoomName() {
         return ((bitField0_ & 0x00000400) == 0x00000400);
       }
       /**
        * <code>optional string sRoomName = 11;</code>
+       *
+       * <pre>
+       *牌局名字
+       * </pre>
        */
       public java.lang.String getSRoomName() {
         java.lang.Object ref = sRoomName_;
@@ -80612,6 +81270,10 @@ public final class TexasPokerHttpClub {
       }
       /**
        * <code>optional string sRoomName = 11;</code>
+       *
+       * <pre>
+       *牌局名字
+       * </pre>
        */
       public com.google.protobuf.ByteString
           getSRoomNameBytes() {
@@ -80628,6 +81290,10 @@ public final class TexasPokerHttpClub {
       }
       /**
        * <code>optional string sRoomName = 11;</code>
+       *
+       * <pre>
+       *牌局名字
+       * </pre>
        */
       public Builder setSRoomName(
           java.lang.String value) {
@@ -80641,6 +81307,10 @@ public final class TexasPokerHttpClub {
       }
       /**
        * <code>optional string sRoomName = 11;</code>
+       *
+       * <pre>
+       *牌局名字
+       * </pre>
        */
       public Builder clearSRoomName() {
         bitField0_ = (bitField0_ & ~0x00000400);
@@ -80650,6 +81320,10 @@ public final class TexasPokerHttpClub {
       }
       /**
        * <code>optional string sRoomName = 11;</code>
+       *
+       * <pre>
+       *牌局名字
+       * </pre>
        */
       public Builder setSRoomNameBytes(
           com.google.protobuf.ByteString value) {
@@ -80665,18 +81339,30 @@ public final class TexasPokerHttpClub {
       private long lRoomID_ ;
       /**
        * <code>optional int64 lRoomID = 12;</code>
+       *
+       * <pre>
+       *牌局ID
+       * </pre>
        */
       public boolean hasLRoomID() {
         return ((bitField0_ & 0x00000800) == 0x00000800);
       }
       /**
        * <code>optional int64 lRoomID = 12;</code>
+       *
+       * <pre>
+       *牌局ID
+       * </pre>
        */
       public long getLRoomID() {
         return lRoomID_;
       }
       /**
        * <code>optional int64 lRoomID = 12;</code>
+       *
+       * <pre>
+       *牌局ID
+       * </pre>
        */
       public Builder setLRoomID(long value) {
         bitField0_ |= 0x00000800;
@@ -80686,6 +81372,10 @@ public final class TexasPokerHttpClub {
       }
       /**
        * <code>optional int64 lRoomID = 12;</code>
+       *
+       * <pre>
+       *牌局ID
+       * </pre>
        */
       public Builder clearLRoomID() {
         bitField0_ = (bitField0_ & ~0x00000800);
@@ -80697,12 +81387,20 @@ public final class TexasPokerHttpClub {
       private java.lang.Object sUserName_ = "";
       /**
        * <code>optional string sUserName = 13;</code>
+       *
+       * <pre>
+       *用户名字
+       * </pre>
        */
       public boolean hasSUserName() {
         return ((bitField0_ & 0x00001000) == 0x00001000);
       }
       /**
        * <code>optional string sUserName = 13;</code>
+       *
+       * <pre>
+       *用户名字
+       * </pre>
        */
       public java.lang.String getSUserName() {
         java.lang.Object ref = sUserName_;
@@ -80720,6 +81418,10 @@ public final class TexasPokerHttpClub {
       }
       /**
        * <code>optional string sUserName = 13;</code>
+       *
+       * <pre>
+       *用户名字
+       * </pre>
        */
       public com.google.protobuf.ByteString
           getSUserNameBytes() {
@@ -80736,6 +81438,10 @@ public final class TexasPokerHttpClub {
       }
       /**
        * <code>optional string sUserName = 13;</code>
+       *
+       * <pre>
+       *用户名字
+       * </pre>
        */
       public Builder setSUserName(
           java.lang.String value) {
@@ -80749,6 +81455,10 @@ public final class TexasPokerHttpClub {
       }
       /**
        * <code>optional string sUserName = 13;</code>
+       *
+       * <pre>
+       *用户名字
+       * </pre>
        */
       public Builder clearSUserName() {
         bitField0_ = (bitField0_ & ~0x00001000);
@@ -80758,6 +81468,10 @@ public final class TexasPokerHttpClub {
       }
       /**
        * <code>optional string sUserName = 13;</code>
+       *
+       * <pre>
+       *用户名字
+       * </pre>
        */
       public Builder setSUserNameBytes(
           com.google.protobuf.ByteString value) {
@@ -80773,18 +81487,30 @@ public final class TexasPokerHttpClub {
       private long lUserID_ ;
       /**
        * <code>optional int64 lUserID = 14;</code>
+       *
+       * <pre>
+       *用户UUID
+       * </pre>
        */
       public boolean hasLUserID() {
         return ((bitField0_ & 0x00002000) == 0x00002000);
       }
       /**
        * <code>optional int64 lUserID = 14;</code>
+       *
+       * <pre>
+       *用户UUID
+       * </pre>
        */
       public long getLUserID() {
         return lUserID_;
       }
       /**
        * <code>optional int64 lUserID = 14;</code>
+       *
+       * <pre>
+       *用户UUID
+       * </pre>
        */
       public Builder setLUserID(long value) {
         bitField0_ |= 0x00002000;
@@ -80794,6 +81520,10 @@ public final class TexasPokerHttpClub {
       }
       /**
        * <code>optional int64 lUserID = 14;</code>
+       *
+       * <pre>
+       *用户UUID
+       * </pre>
        */
       public Builder clearLUserID() {
         bitField0_ = (bitField0_ & ~0x00002000);
@@ -80805,12 +81535,20 @@ public final class TexasPokerHttpClub {
       private java.lang.Object sOperateUserName_ = "";
       /**
        * <code>optional string sOperateUserName = 15;</code>
+       *
+       * <pre>
+       *操作人名字
+       * </pre>
        */
       public boolean hasSOperateUserName() {
         return ((bitField0_ & 0x00004000) == 0x00004000);
       }
       /**
        * <code>optional string sOperateUserName = 15;</code>
+       *
+       * <pre>
+       *操作人名字
+       * </pre>
        */
       public java.lang.String getSOperateUserName() {
         java.lang.Object ref = sOperateUserName_;
@@ -80828,6 +81566,10 @@ public final class TexasPokerHttpClub {
       }
       /**
        * <code>optional string sOperateUserName = 15;</code>
+       *
+       * <pre>
+       *操作人名字
+       * </pre>
        */
       public com.google.protobuf.ByteString
           getSOperateUserNameBytes() {
@@ -80844,6 +81586,10 @@ public final class TexasPokerHttpClub {
       }
       /**
        * <code>optional string sOperateUserName = 15;</code>
+       *
+       * <pre>
+       *操作人名字
+       * </pre>
        */
       public Builder setSOperateUserName(
           java.lang.String value) {
@@ -80857,6 +81603,10 @@ public final class TexasPokerHttpClub {
       }
       /**
        * <code>optional string sOperateUserName = 15;</code>
+       *
+       * <pre>
+       *操作人名字
+       * </pre>
        */
       public Builder clearSOperateUserName() {
         bitField0_ = (bitField0_ & ~0x00004000);
@@ -80866,6 +81616,10 @@ public final class TexasPokerHttpClub {
       }
       /**
        * <code>optional string sOperateUserName = 15;</code>
+       *
+       * <pre>
+       *操作人名字
+       * </pre>
        */
       public Builder setSOperateUserNameBytes(
           com.google.protobuf.ByteString value) {
@@ -80881,18 +81635,30 @@ public final class TexasPokerHttpClub {
       private long lOperateUserID_ ;
       /**
        * <code>optional int64 lOperateUserID = 16;</code>
+       *
+       * <pre>
+       *操作人UUID，
+       * </pre>
        */
       public boolean hasLOperateUserID() {
         return ((bitField0_ & 0x00008000) == 0x00008000);
       }
       /**
        * <code>optional int64 lOperateUserID = 16;</code>
+       *
+       * <pre>
+       *操作人UUID，
+       * </pre>
        */
       public long getLOperateUserID() {
         return lOperateUserID_;
       }
       /**
        * <code>optional int64 lOperateUserID = 16;</code>
+       *
+       * <pre>
+       *操作人UUID，
+       * </pre>
        */
       public Builder setLOperateUserID(long value) {
         bitField0_ |= 0x00008000;
@@ -80902,6 +81668,10 @@ public final class TexasPokerHttpClub {
       }
       /**
        * <code>optional int64 lOperateUserID = 16;</code>
+       *
+       * <pre>
+       *操作人UUID，
+       * </pre>
        */
       public Builder clearLOperateUserID() {
         bitField0_ = (bitField0_ & ~0x00008000);
@@ -80915,7 +81685,7 @@ public final class TexasPokerHttpClub {
        * <code>optional int32 iChannel = 17;</code>
        *
        * <pre>
-       *1 oms 2 cms 3 add
+       *1 oms 2 cms 3 app
        * </pre>
        */
       public boolean hasIChannel() {
@@ -80925,7 +81695,7 @@ public final class TexasPokerHttpClub {
        * <code>optional int32 iChannel = 17;</code>
        *
        * <pre>
-       *1 oms 2 cms 3 add
+       *1 oms 2 cms 3 app
        * </pre>
        */
       public int getIChannel() {
@@ -80935,7 +81705,7 @@ public final class TexasPokerHttpClub {
        * <code>optional int32 iChannel = 17;</code>
        *
        * <pre>
-       *1 oms 2 cms 3 add
+       *1 oms 2 cms 3 app
        * </pre>
        */
       public Builder setIChannel(int value) {
@@ -80948,7 +81718,7 @@ public final class TexasPokerHttpClub {
        * <code>optional int32 iChannel = 17;</code>
        *
        * <pre>
-       *1 oms 2 cms 3 add
+       *1 oms 2 cms 3 app
        * </pre>
        */
       public Builder clearIChannel() {
@@ -81050,6 +81820,206 @@ public final class TexasPokerHttpClub {
       public Builder clearIGameRoomType() {
         bitField0_ = (bitField0_ & ~0x00040000);
         iGameRoomType_ = 0;
+        onChanged();
+        return this;
+      }
+
+      private java.lang.Object sUserShowid_ = "";
+      /**
+       * <code>optional string sUserShowid = 20;</code>
+       *
+       * <pre>
+       *用户showid
+       * </pre>
+       */
+      public boolean hasSUserShowid() {
+        return ((bitField0_ & 0x00080000) == 0x00080000);
+      }
+      /**
+       * <code>optional string sUserShowid = 20;</code>
+       *
+       * <pre>
+       *用户showid
+       * </pre>
+       */
+      public java.lang.String getSUserShowid() {
+        java.lang.Object ref = sUserShowid_;
+        if (!(ref instanceof java.lang.String)) {
+          com.google.protobuf.ByteString bs =
+              (com.google.protobuf.ByteString) ref;
+          java.lang.String s = bs.toStringUtf8();
+          if (bs.isValidUtf8()) {
+            sUserShowid_ = s;
+          }
+          return s;
+        } else {
+          return (java.lang.String) ref;
+        }
+      }
+      /**
+       * <code>optional string sUserShowid = 20;</code>
+       *
+       * <pre>
+       *用户showid
+       * </pre>
+       */
+      public com.google.protobuf.ByteString
+          getSUserShowidBytes() {
+        java.lang.Object ref = sUserShowid_;
+        if (ref instanceof String) {
+          com.google.protobuf.ByteString b = 
+              com.google.protobuf.ByteString.copyFromUtf8(
+                  (java.lang.String) ref);
+          sUserShowid_ = b;
+          return b;
+        } else {
+          return (com.google.protobuf.ByteString) ref;
+        }
+      }
+      /**
+       * <code>optional string sUserShowid = 20;</code>
+       *
+       * <pre>
+       *用户showid
+       * </pre>
+       */
+      public Builder setSUserShowid(
+          java.lang.String value) {
+        if (value == null) {
+    throw new NullPointerException();
+  }
+  bitField0_ |= 0x00080000;
+        sUserShowid_ = value;
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>optional string sUserShowid = 20;</code>
+       *
+       * <pre>
+       *用户showid
+       * </pre>
+       */
+      public Builder clearSUserShowid() {
+        bitField0_ = (bitField0_ & ~0x00080000);
+        sUserShowid_ = getDefaultInstance().getSUserShowid();
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>optional string sUserShowid = 20;</code>
+       *
+       * <pre>
+       *用户showid
+       * </pre>
+       */
+      public Builder setSUserShowidBytes(
+          com.google.protobuf.ByteString value) {
+        if (value == null) {
+    throw new NullPointerException();
+  }
+  bitField0_ |= 0x00080000;
+        sUserShowid_ = value;
+        onChanged();
+        return this;
+      }
+
+      private java.lang.Object sOperateUserShowid_ = "";
+      /**
+       * <code>optional string sOperateUserShowid = 21;</code>
+       *
+       * <pre>
+       *操作用户showid
+       * </pre>
+       */
+      public boolean hasSOperateUserShowid() {
+        return ((bitField0_ & 0x00100000) == 0x00100000);
+      }
+      /**
+       * <code>optional string sOperateUserShowid = 21;</code>
+       *
+       * <pre>
+       *操作用户showid
+       * </pre>
+       */
+      public java.lang.String getSOperateUserShowid() {
+        java.lang.Object ref = sOperateUserShowid_;
+        if (!(ref instanceof java.lang.String)) {
+          com.google.protobuf.ByteString bs =
+              (com.google.protobuf.ByteString) ref;
+          java.lang.String s = bs.toStringUtf8();
+          if (bs.isValidUtf8()) {
+            sOperateUserShowid_ = s;
+          }
+          return s;
+        } else {
+          return (java.lang.String) ref;
+        }
+      }
+      /**
+       * <code>optional string sOperateUserShowid = 21;</code>
+       *
+       * <pre>
+       *操作用户showid
+       * </pre>
+       */
+      public com.google.protobuf.ByteString
+          getSOperateUserShowidBytes() {
+        java.lang.Object ref = sOperateUserShowid_;
+        if (ref instanceof String) {
+          com.google.protobuf.ByteString b = 
+              com.google.protobuf.ByteString.copyFromUtf8(
+                  (java.lang.String) ref);
+          sOperateUserShowid_ = b;
+          return b;
+        } else {
+          return (com.google.protobuf.ByteString) ref;
+        }
+      }
+      /**
+       * <code>optional string sOperateUserShowid = 21;</code>
+       *
+       * <pre>
+       *操作用户showid
+       * </pre>
+       */
+      public Builder setSOperateUserShowid(
+          java.lang.String value) {
+        if (value == null) {
+    throw new NullPointerException();
+  }
+  bitField0_ |= 0x00100000;
+        sOperateUserShowid_ = value;
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>optional string sOperateUserShowid = 21;</code>
+       *
+       * <pre>
+       *操作用户showid
+       * </pre>
+       */
+      public Builder clearSOperateUserShowid() {
+        bitField0_ = (bitField0_ & ~0x00100000);
+        sOperateUserShowid_ = getDefaultInstance().getSOperateUserShowid();
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>optional string sOperateUserShowid = 21;</code>
+       *
+       * <pre>
+       *操作用户showid
+       * </pre>
+       */
+      public Builder setSOperateUserShowidBytes(
+          com.google.protobuf.ByteString value) {
+        if (value == null) {
+    throw new NullPointerException();
+  }
+  bitField0_ |= 0x00100000;
+        sOperateUserShowid_ = value;
         onChanged();
         return this;
       }
@@ -85502,7 +86472,7 @@ public final class TexasPokerHttpClub {
       "\0162\033.texaspoker.ERROR_CODE_TYPE\022\025\n\rlActio" +
       "nClubID\030\002 \001(\003\0220\n\016stClubBaseInfo\030\003 \001(\0132\030." +
       "texaspoker.ClubBaseInfo\0224\n\020stLeagueBaseI" +
-      "nfo\030\004 \001(\0132\032.texaspoker.LeagueBaseInfo\"\230\003",
+      "nfo\030\004 \001(\0132\032.texaspoker.LeagueBaseInfo\"\311\003",
       "\n\rCreditMsgData\022\r\n\005iType\030\001 \001(\005\022-\n\010eMsgTy" +
       "pe\030\002 \001(\0162\033.texaspoker.CREDIT_MSG_TYPE\022\r\n" +
       "\005lTime\030\003 \001(\003\022\022\n\nlChangeNum\030\004 \001(\003\022\023\n\013lBal" +
@@ -85513,50 +86483,51 @@ public final class TexasPokerHttpClub {
       "(\t\022\017\n\007lUserID\030\016 \001(\003\022\030\n\020sOperateUserName\030" +
       "\017 \001(\t\022\026\n\016lOperateUserID\030\020 \001(\003\022\020\n\010iChanne" +
       "l\030\021 \001(\005\022\020\n\010iMsgType\030\022 \001(\005\022\025\n\riGameRoomTy",
-      "pe\030\023 \001(\005\":\n\031CSGetUserCreditCoinDetail\022\014\n" +
-      "\004uuid\030\001 \002(\003\022\017\n\007lClubID\030\002 \002(\003\"\357\001\n\034SCGetUs" +
-      "erCreditCoinDetailRsp\022-\n\010eErrCode\030\001 \002(\0162" +
-      "\033.texaspoker.ERROR_CODE_TYPE\0222\n\017vCreditM" +
-      "sgDatas\030\002 \003(\0132\031.texaspoker.CreditMsgData" +
-      "\022:\n\023stClubUserCrditInfo\030\003 \001(\0132\035.texaspok" +
-      "er.ClubUserCrditInfo\0220\n\016stClubBaseInfo\030\004" +
-      " \001(\0132\030.texaspoker.ClubBaseInfo\":\n\031CSGetC" +
-      "lubCreditCoinDetail\022\014\n\004uuid\030\001 \002(\003\022\017\n\007lCl" +
-      "ubID\030\002 \002(\003\"\263\001\n\034SCGetClubCreditCoinDetail",
-      "Rsp\022-\n\010eErrCode\030\001 \002(\0162\033.texaspoker.ERROR" +
-      "_CODE_TYPE\0222\n\017vCreditMsgDatas\030\002 \003(\0132\031.te" +
-      "xaspoker.CreditMsgData\0220\n\016stClubBaseInfo" +
-      "\030\003 \001(\0132\030.texaspoker.ClubBaseInfo*P\n\010CLUB" +
-      "_ACT\022\026\n\022CLUB_ACCEPT_INVITE\020\001\022\024\n\020CLUB_DEN" +
-      "Y_INVITE\020\002\022\026\n\022CLUB_REMOVE_INVITE\020\003*y\n\017CL" +
-      "UB_USER_LEVEL\022\025\n\021CLUB_USER_CREATOR\020\001\022\032\n\026" +
-      "CLUB_USER_GAME_MANAGER\020\002\022\035\n\031CLUB_USER_AF" +
-      "FAIRS_MANAGER\020\003\022\024\n\020CLUB_USER_IUNIOR\020\004*=\n" +
-      "\020CLUB_SEARCH_TYPE\022\022\n\016CLUB_ID_SEARCH\020\001\022\025\n",
-      "\021CLUB_OTHER_SEARCH\020\002*K\n\021FUND_BILL_TO_TYP" +
-      "E\022\032\n\026FUND_BILL_TO_TYPE_USER\020\001\022\032\n\026FUND_BI" +
-      "LL_TO_TYPE_CLUB\020\002*N\n\016FUND_BILL_TYPE\022\020\n\014F" +
-      "UND_BILL_IN\020\001\022\021\n\rFUND_BILL_OUT\020\002\022\027\n\023FUND" +
-      "_BILL_MEMBER_IN\020\003*V\n\026CLUB_SELLING_ITEM_T" +
-      "YPE\022\032\n\026CLUB_SELLING_ITEM_COIN\020\001\022 \n\034CLUB_" +
-      "SELLING_ITEM_POPULARITY\020\002*o\n\023APPLY_CREDI" +
-      "T_STATUS\022\036\n\032APPLY_CREDIT_STATUS_BUYING\020\001" +
-      "\022\032\n\026APPLY_CREDIT_STATUS_OK\020\002\022\034\n\030APPLY_CR" +
-      "EDIT_STATUS_DENY\020\003*\374\003\n\017CREDIT_MSG_TYPE\022\031",
-      "\n\025CREDIT_MSG_TYPE_COUNT\020\001\022\030\n\024CREDIT_MSG_" +
-      "TYPE_DRAW\020\002\022#\n\037CREDIT_MSG_TYPE_LEAGUE_DI" +
-      "SPATCH\020\003\022\031\n\025CREDIT_MSG_TYPE_PROXY\020\004\022\035\n\031C" +
-      "REDIT_MSG_TYPE_INSURANCE\020\005\022&\n\"CREDIT_MSG" +
-      "_TYPE_LEAGUE_UPDATE_CLUB\020\006\022$\n CREDIT_MSG" +
-      "_TYPE_LEAGUE_KICK_CLUB\020\007\022$\n CREDIT_MSG_T" +
-      "YPE_CLUB_UPDATE_USER\020\010\022\"\n\036CREDIT_MSG_TYP" +
-      "E_CLUB_KICK_USER\020\t\022%\n!CREDIT_MSG_TYPE_LE" +
-      "AGUE_ADD_CREDIT\020\n\022 \n\034CREDIT_MSG_TYPE_CRB" +
-      "_DISPATCH\020\013\022\"\n\036CREDIT_MSG_TYPE_USER_QUIT",
-      "_CLUB\020\014\022$\n CREDIT_MSG_TYPE_CLUB_QUIT_LEA" +
-      "GUE\020\r\022*\n&CREDIT_MSG_TYPE_LEAGUE_RECHARG_" +
-      "POTPOOL\020\016B+\n\025com.texaspoker.momentB\022Texa" +
-      "sPokerHttpClub"
+      "pe\030\023 \001(\005\022\023\n\013sUserShowid\030\024 \001(\t\022\032\n\022sOperat" +
+      "eUserShowid\030\025 \001(\t\":\n\031CSGetUserCreditCoin" +
+      "Detail\022\014\n\004uuid\030\001 \002(\003\022\017\n\007lClubID\030\002 \002(\003\"\357\001" +
+      "\n\034SCGetUserCreditCoinDetailRsp\022-\n\010eErrCo" +
+      "de\030\001 \002(\0162\033.texaspoker.ERROR_CODE_TYPE\0222\n" +
+      "\017vCreditMsgDatas\030\002 \003(\0132\031.texaspoker.Cred" +
+      "itMsgData\022:\n\023stClubUserCrditInfo\030\003 \001(\0132\035" +
+      ".texaspoker.ClubUserCrditInfo\0220\n\016stClubB" +
+      "aseInfo\030\004 \001(\0132\030.texaspoker.ClubBaseInfo\"" +
+      ":\n\031CSGetClubCreditCoinDetail\022\014\n\004uuid\030\001 \002",
+      "(\003\022\017\n\007lClubID\030\002 \002(\003\"\263\001\n\034SCGetClubCreditC" +
+      "oinDetailRsp\022-\n\010eErrCode\030\001 \002(\0162\033.texaspo" +
+      "ker.ERROR_CODE_TYPE\0222\n\017vCreditMsgDatas\030\002" +
+      " \003(\0132\031.texaspoker.CreditMsgData\0220\n\016stClu" +
+      "bBaseInfo\030\003 \001(\0132\030.texaspoker.ClubBaseInf" +
+      "o*P\n\010CLUB_ACT\022\026\n\022CLUB_ACCEPT_INVITE\020\001\022\024\n" +
+      "\020CLUB_DENY_INVITE\020\002\022\026\n\022CLUB_REMOVE_INVIT" +
+      "E\020\003*y\n\017CLUB_USER_LEVEL\022\025\n\021CLUB_USER_CREA" +
+      "TOR\020\001\022\032\n\026CLUB_USER_GAME_MANAGER\020\002\022\035\n\031CLU" +
+      "B_USER_AFFAIRS_MANAGER\020\003\022\024\n\020CLUB_USER_IU",
+      "NIOR\020\004*=\n\020CLUB_SEARCH_TYPE\022\022\n\016CLUB_ID_SE" +
+      "ARCH\020\001\022\025\n\021CLUB_OTHER_SEARCH\020\002*K\n\021FUND_BI" +
+      "LL_TO_TYPE\022\032\n\026FUND_BILL_TO_TYPE_USER\020\001\022\032" +
+      "\n\026FUND_BILL_TO_TYPE_CLUB\020\002*N\n\016FUND_BILL_" +
+      "TYPE\022\020\n\014FUND_BILL_IN\020\001\022\021\n\rFUND_BILL_OUT\020" +
+      "\002\022\027\n\023FUND_BILL_MEMBER_IN\020\003*V\n\026CLUB_SELLI" +
+      "NG_ITEM_TYPE\022\032\n\026CLUB_SELLING_ITEM_COIN\020\001" +
+      "\022 \n\034CLUB_SELLING_ITEM_POPULARITY\020\002*o\n\023AP" +
+      "PLY_CREDIT_STATUS\022\036\n\032APPLY_CREDIT_STATUS" +
+      "_BUYING\020\001\022\032\n\026APPLY_CREDIT_STATUS_OK\020\002\022\034\n",
+      "\030APPLY_CREDIT_STATUS_DENY\020\003*\374\003\n\017CREDIT_M" +
+      "SG_TYPE\022\031\n\025CREDIT_MSG_TYPE_COUNT\020\001\022\030\n\024CR" +
+      "EDIT_MSG_TYPE_DRAW\020\002\022#\n\037CREDIT_MSG_TYPE_" +
+      "LEAGUE_DISPATCH\020\003\022\031\n\025CREDIT_MSG_TYPE_PRO" +
+      "XY\020\004\022\035\n\031CREDIT_MSG_TYPE_INSURANCE\020\005\022&\n\"C" +
+      "REDIT_MSG_TYPE_LEAGUE_UPDATE_CLUB\020\006\022$\n C" +
+      "REDIT_MSG_TYPE_LEAGUE_KICK_CLUB\020\007\022$\n CRE" +
+      "DIT_MSG_TYPE_CLUB_UPDATE_USER\020\010\022\"\n\036CREDI" +
+      "T_MSG_TYPE_CLUB_KICK_USER\020\t\022%\n!CREDIT_MS" +
+      "G_TYPE_LEAGUE_ADD_CREDIT\020\n\022 \n\034CREDIT_MSG",
+      "_TYPE_CRB_DISPATCH\020\013\022\"\n\036CREDIT_MSG_TYPE_" +
+      "USER_QUIT_CLUB\020\014\022$\n CREDIT_MSG_TYPE_CLUB" +
+      "_QUIT_LEAGUE\020\r\022*\n&CREDIT_MSG_TYPE_LEAGUE" +
+      "_RECHARG_POTPOOL\020\016B+\n\025com.texaspoker.mom" +
+      "entB\022TexasPokerHttpClub"
     };
     com.google.protobuf.Descriptors.FileDescriptor.InternalDescriptorAssigner assigner =
         new com.google.protobuf.Descriptors.FileDescriptor.    InternalDescriptorAssigner() {
@@ -86125,7 +87096,7 @@ public final class TexasPokerHttpClub {
     internal_static_texaspoker_CreditMsgData_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_texaspoker_CreditMsgData_descriptor,
-        new java.lang.String[] { "IType", "EMsgType", "LTime", "LChangeNum", "LBalanceNum", "LExtraNum", "SLeagueName", "LeagueID", "SClubName", "LClubID", "SRoomName", "LRoomID", "SUserName", "LUserID", "SOperateUserName", "LOperateUserID", "IChannel", "IMsgType", "IGameRoomType", });
+        new java.lang.String[] { "IType", "EMsgType", "LTime", "LChangeNum", "LBalanceNum", "LExtraNum", "SLeagueName", "LeagueID", "SClubName", "LClubID", "SRoomName", "LRoomID", "SUserName", "LUserID", "SOperateUserName", "LOperateUserID", "IChannel", "IMsgType", "IGameRoomType", "SUserShowid", "SOperateUserShowid", });
     internal_static_texaspoker_CSGetUserCreditCoinDetail_descriptor =
       getDescriptor().getMessageTypes().get(92);
     internal_static_texaspoker_CSGetUserCreditCoinDetail_fieldAccessorTable = new
