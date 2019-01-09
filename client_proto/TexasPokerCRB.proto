@@ -247,6 +247,7 @@ message CrbGameRoomPushMsg {
     optional int64 lClubId = 9;                                     // 俱乐部 ID
     optional string sClubName = 10;                                 // 俱乐部名称
     repeated PoolWinner vPoolWinners = 11;                          // 彩池中奖者信息
+    optional int32 bCheat = 12;                                     // 1 伙牌行为站起 2 俱乐部授信冻结站起
 };
 
 // 推送加勒比房间系统消息
