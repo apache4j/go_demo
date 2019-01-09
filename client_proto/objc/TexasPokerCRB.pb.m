@@ -6135,6 +6135,7 @@ static CSGetCrbGameRoomLeagueClubs* defaultCSGetCrbGameRoomLeagueClubsInstance =
 @property ERROR_CODE_TYPE eErrCode;
 @property SInt64 lGameRoomId;
 @property (strong) NSMutableArray * vClubBaseInfosArray;
+@property (strong) NSMutableArray * vUserClubCreditCoinsArray;
 @end
 
 @implementation SCGetCrbGameRoomLeagueClubsRsp
@@ -6155,6 +6156,8 @@ static CSGetCrbGameRoomLeagueClubs* defaultCSGetCrbGameRoomLeagueClubsInstance =
 @synthesize lGameRoomId;
 @synthesize vClubBaseInfosArray;
 @dynamic vClubBaseInfos;
+@synthesize vUserClubCreditCoinsArray;
+@dynamic vUserClubCreditCoins;
 - (id) init {
   if ((self = [super init])) {
     self.eErrCode = ERROR_CODE_TYPEErrorCodeTypeSuccess;
@@ -6180,6 +6183,12 @@ static SCGetCrbGameRoomLeagueClubsRsp* defaultSCGetCrbGameRoomLeagueClubsRspInst
 - (ClubBaseInfo*)vClubBaseInfosAtIndex:(NSUInteger)index {
   return [vClubBaseInfosArray objectAtIndex:index];
 }
+- (NSArray *)vUserClubCreditCoins {
+  return vUserClubCreditCoinsArray;
+}
+- (UserClubCreditCoin*)vUserClubCreditCoinsAtIndex:(NSUInteger)index {
+  return [vUserClubCreditCoinsArray objectAtIndex:index];
+}
 - (BOOL) isInitialized {
   if (!self.hasEErrCode) {
     return NO;
@@ -6204,6 +6213,9 @@ static SCGetCrbGameRoomLeagueClubsRsp* defaultSCGetCrbGameRoomLeagueClubsRspInst
   [self.vClubBaseInfosArray enumerateObjectsUsingBlock:^(ClubBaseInfo *element, NSUInteger idx, BOOL *stop) {
     [output writeMessage:3 value:element];
   }];
+  [self.vUserClubCreditCoinsArray enumerateObjectsUsingBlock:^(UserClubCreditCoin *element, NSUInteger idx, BOOL *stop) {
+    [output writeMessage:4 value:element];
+  }];
   [self.unknownFields writeToCodedOutputStream:output];
 }
 - (SInt32) serializedSize {
@@ -6221,6 +6233,9 @@ static SCGetCrbGameRoomLeagueClubsRsp* defaultSCGetCrbGameRoomLeagueClubsRspInst
   }
   [self.vClubBaseInfosArray enumerateObjectsUsingBlock:^(ClubBaseInfo *element, NSUInteger idx, BOOL *stop) {
     size_ += computeMessageSize(3, element);
+  }];
+  [self.vUserClubCreditCoinsArray enumerateObjectsUsingBlock:^(UserClubCreditCoin *element, NSUInteger idx, BOOL *stop) {
+    size_ += computeMessageSize(4, element);
   }];
   size_ += self.unknownFields.serializedSize;
   memoizedSerializedSize = size_;
@@ -6269,6 +6284,12 @@ static SCGetCrbGameRoomLeagueClubsRsp* defaultSCGetCrbGameRoomLeagueClubsRspInst
                      withIndent:[NSString stringWithFormat:@"%@  ", indent]];
     [output appendFormat:@"%@}\n", indent];
   }];
+  [self.vUserClubCreditCoinsArray enumerateObjectsUsingBlock:^(UserClubCreditCoin *element, NSUInteger idx, BOOL *stop) {
+    [output appendFormat:@"%@%@ {\n", indent, @"vUserClubCreditCoins"];
+    [element writeDescriptionTo:output
+                     withIndent:[NSString stringWithFormat:@"%@  ", indent]];
+    [output appendFormat:@"%@}\n", indent];
+  }];
   [self.unknownFields writeDescriptionTo:output withIndent:indent];
 }
 - (BOOL) isEqual:(id)other {
@@ -6285,6 +6306,7 @@ static SCGetCrbGameRoomLeagueClubsRsp* defaultSCGetCrbGameRoomLeagueClubsRspInst
       self.hasLGameRoomId == otherMessage.hasLGameRoomId &&
       (!self.hasLGameRoomId || self.lGameRoomId == otherMessage.lGameRoomId) &&
       [self.vClubBaseInfosArray isEqualToArray:otherMessage.vClubBaseInfosArray] &&
+      [self.vUserClubCreditCoinsArray isEqualToArray:otherMessage.vUserClubCreditCoinsArray] &&
       (self.unknownFields == otherMessage.unknownFields || (self.unknownFields != nil && [self.unknownFields isEqual:otherMessage.unknownFields]));
 }
 - (NSUInteger) hash {
@@ -6296,6 +6318,9 @@ static SCGetCrbGameRoomLeagueClubsRsp* defaultSCGetCrbGameRoomLeagueClubsRspInst
     hashCode = hashCode * 31 + [[NSNumber numberWithLongLong:self.lGameRoomId] hash];
   }
   [self.vClubBaseInfosArray enumerateObjectsUsingBlock:^(ClubBaseInfo *element, NSUInteger idx, BOOL *stop) {
+    hashCode = hashCode * 31 + [element hash];
+  }];
+  [self.vUserClubCreditCoinsArray enumerateObjectsUsingBlock:^(UserClubCreditCoin *element, NSUInteger idx, BOOL *stop) {
     hashCode = hashCode * 31 + [element hash];
   }];
   hashCode = hashCode * 31 + [self.unknownFields hash];
@@ -6354,6 +6379,13 @@ static SCGetCrbGameRoomLeagueClubsRsp* defaultSCGetCrbGameRoomLeagueClubsRspInst
       [result.vClubBaseInfosArray addObjectsFromArray:other.vClubBaseInfosArray];
     }
   }
+  if (other.vUserClubCreditCoinsArray.count > 0) {
+    if (result.vUserClubCreditCoinsArray == nil) {
+      result.vUserClubCreditCoinsArray = [[NSMutableArray alloc] initWithArray:other.vUserClubCreditCoinsArray];
+    } else {
+      [result.vUserClubCreditCoinsArray addObjectsFromArray:other.vUserClubCreditCoinsArray];
+    }
+  }
   [self mergeUnknownFields:other.unknownFields];
   return self;
 }
@@ -6392,6 +6424,12 @@ static SCGetCrbGameRoomLeagueClubsRsp* defaultSCGetCrbGameRoomLeagueClubsRspInst
         ClubBaseInfoBuilder* subBuilder = [ClubBaseInfo builder];
         [input readMessage:subBuilder extensionRegistry:extensionRegistry];
         [self addVClubBaseInfos:[subBuilder buildPartial]];
+        break;
+      }
+      case 34: {
+        UserClubCreditCoinBuilder* subBuilder = [UserClubCreditCoin builder];
+        [input readMessage:subBuilder extensionRegistry:extensionRegistry];
+        [self addVUserClubCreditCoins:[subBuilder buildPartial]];
         break;
       }
     }
@@ -6448,6 +6486,27 @@ static SCGetCrbGameRoomLeagueClubsRsp* defaultSCGetCrbGameRoomLeagueClubsRspInst
 }
 - (SCGetCrbGameRoomLeagueClubsRspBuilder *)clearVClubBaseInfos {
   result.vClubBaseInfosArray = nil;
+  return self;
+}
+- (NSMutableArray *)vUserClubCreditCoins {
+  return result.vUserClubCreditCoinsArray;
+}
+- (UserClubCreditCoin*)vUserClubCreditCoinsAtIndex:(NSUInteger)index {
+  return [result vUserClubCreditCoinsAtIndex:index];
+}
+- (SCGetCrbGameRoomLeagueClubsRspBuilder *)addVUserClubCreditCoins:(UserClubCreditCoin*)value {
+  if (result.vUserClubCreditCoinsArray == nil) {
+    result.vUserClubCreditCoinsArray = [[NSMutableArray alloc]init];
+  }
+  [result.vUserClubCreditCoinsArray addObject:value];
+  return self;
+}
+- (SCGetCrbGameRoomLeagueClubsRspBuilder *)setVUserClubCreditCoinsArray:(NSArray *)array {
+  result.vUserClubCreditCoinsArray = [[NSMutableArray alloc]initWithArray:array];
+  return self;
+}
+- (SCGetCrbGameRoomLeagueClubsRspBuilder *)clearVUserClubCreditCoins {
+  result.vUserClubCreditCoinsArray = nil;
   return self;
 }
 @end
@@ -6803,6 +6862,8 @@ static CSCrbBuyBuyIn* defaultCSCrbBuyBuyInInstance = nil;
 @property SInt32 bWaitingBuyinConfirmation;
 @property SInt64 lBuyinTime;
 @property SInt64 lGameRoomId;
+@property SInt64 lCreditCoin;
+@property SInt64 lClubId;
 @end
 
 @implementation SCCrbBuyBuyInRsp
@@ -6849,6 +6910,20 @@ static CSCrbBuyBuyIn* defaultCSCrbBuyBuyInInstance = nil;
   hasLGameRoomId_ = !!value_;
 }
 @synthesize lGameRoomId;
+- (BOOL) hasLCreditCoin {
+  return !!hasLCreditCoin_;
+}
+- (void) setHasLCreditCoin:(BOOL) value_ {
+  hasLCreditCoin_ = !!value_;
+}
+@synthesize lCreditCoin;
+- (BOOL) hasLClubId {
+  return !!hasLClubId_;
+}
+- (void) setHasLClubId:(BOOL) value_ {
+  hasLClubId_ = !!value_;
+}
+@synthesize lClubId;
 - (id) init {
   if ((self = [super init])) {
     self.eErrCode = ERROR_CODE_TYPEErrorCodeTypeSuccess;
@@ -6857,6 +6932,8 @@ static CSCrbBuyBuyIn* defaultCSCrbBuyBuyInInstance = nil;
     self.bWaitingBuyinConfirmation = 0;
     self.lBuyinTime = 0L;
     self.lGameRoomId = 0L;
+    self.lCreditCoin = 0L;
+    self.lClubId = 0L;
   }
   return self;
 }
@@ -6907,6 +6984,12 @@ static SCCrbBuyBuyInRsp* defaultSCCrbBuyBuyInRspInstance = nil;
   if (self.hasLGameRoomId) {
     [output writeInt64:6 value:self.lGameRoomId];
   }
+  if (self.hasLCreditCoin) {
+    [output writeInt64:7 value:self.lCreditCoin];
+  }
+  if (self.hasLClubId) {
+    [output writeInt64:8 value:self.lClubId];
+  }
   [self.unknownFields writeToCodedOutputStream:output];
 }
 - (SInt32) serializedSize {
@@ -6933,6 +7016,12 @@ static SCCrbBuyBuyInRsp* defaultSCCrbBuyBuyInRspInstance = nil;
   }
   if (self.hasLGameRoomId) {
     size_ += computeInt64Size(6, self.lGameRoomId);
+  }
+  if (self.hasLCreditCoin) {
+    size_ += computeInt64Size(7, self.lCreditCoin);
+  }
+  if (self.hasLClubId) {
+    size_ += computeInt64Size(8, self.lClubId);
   }
   size_ += self.unknownFields.serializedSize;
   memoizedSerializedSize = size_;
@@ -6993,6 +7082,12 @@ static SCCrbBuyBuyInRsp* defaultSCCrbBuyBuyInRspInstance = nil;
   if (self.hasLGameRoomId) {
     [output appendFormat:@"%@%@: %@\n", indent, @"lGameRoomId", [NSNumber numberWithLongLong:self.lGameRoomId]];
   }
+  if (self.hasLCreditCoin) {
+    [output appendFormat:@"%@%@: %@\n", indent, @"lCreditCoin", [NSNumber numberWithLongLong:self.lCreditCoin]];
+  }
+  if (self.hasLClubId) {
+    [output appendFormat:@"%@%@: %@\n", indent, @"lClubId", [NSNumber numberWithLongLong:self.lClubId]];
+  }
   [self.unknownFields writeDescriptionTo:output withIndent:indent];
 }
 - (BOOL) isEqual:(id)other {
@@ -7016,6 +7111,10 @@ static SCCrbBuyBuyInRsp* defaultSCCrbBuyBuyInRspInstance = nil;
       (!self.hasLBuyinTime || self.lBuyinTime == otherMessage.lBuyinTime) &&
       self.hasLGameRoomId == otherMessage.hasLGameRoomId &&
       (!self.hasLGameRoomId || self.lGameRoomId == otherMessage.lGameRoomId) &&
+      self.hasLCreditCoin == otherMessage.hasLCreditCoin &&
+      (!self.hasLCreditCoin || self.lCreditCoin == otherMessage.lCreditCoin) &&
+      self.hasLClubId == otherMessage.hasLClubId &&
+      (!self.hasLClubId || self.lClubId == otherMessage.lClubId) &&
       (self.unknownFields == otherMessage.unknownFields || (self.unknownFields != nil && [self.unknownFields isEqual:otherMessage.unknownFields]));
 }
 - (NSUInteger) hash {
@@ -7037,6 +7136,12 @@ static SCCrbBuyBuyInRsp* defaultSCCrbBuyBuyInRspInstance = nil;
   }
   if (self.hasLGameRoomId) {
     hashCode = hashCode * 31 + [[NSNumber numberWithLongLong:self.lGameRoomId] hash];
+  }
+  if (self.hasLCreditCoin) {
+    hashCode = hashCode * 31 + [[NSNumber numberWithLongLong:self.lCreditCoin] hash];
+  }
+  if (self.hasLClubId) {
+    hashCode = hashCode * 31 + [[NSNumber numberWithLongLong:self.lClubId] hash];
   }
   hashCode = hashCode * 31 + [self.unknownFields hash];
   return hashCode;
@@ -7099,6 +7204,12 @@ static SCCrbBuyBuyInRsp* defaultSCCrbBuyBuyInRspInstance = nil;
   if (other.hasLGameRoomId) {
     [self setLGameRoomId:other.lGameRoomId];
   }
+  if (other.hasLCreditCoin) {
+    [self setLCreditCoin:other.lCreditCoin];
+  }
+  if (other.hasLClubId) {
+    [self setLClubId:other.lClubId];
+  }
   [self mergeUnknownFields:other.unknownFields];
   return self;
 }
@@ -7157,6 +7268,14 @@ static SCCrbBuyBuyInRsp* defaultSCCrbBuyBuyInRspInstance = nil;
       }
       case 48: {
         [self setLGameRoomId:[input readInt64]];
+        break;
+      }
+      case 56: {
+        [self setLCreditCoin:[input readInt64]];
+        break;
+      }
+      case 64: {
+        [self setLClubId:[input readInt64]];
         break;
       }
     }
@@ -7284,6 +7403,38 @@ static SCCrbBuyBuyInRsp* defaultSCCrbBuyBuyInRspInstance = nil;
 - (SCCrbBuyBuyInRspBuilder*) clearLGameRoomId {
   result.hasLGameRoomId = NO;
   result.lGameRoomId = 0L;
+  return self;
+}
+- (BOOL) hasLCreditCoin {
+  return result.hasLCreditCoin;
+}
+- (SInt64) lCreditCoin {
+  return result.lCreditCoin;
+}
+- (SCCrbBuyBuyInRspBuilder*) setLCreditCoin:(SInt64) value {
+  result.hasLCreditCoin = YES;
+  result.lCreditCoin = value;
+  return self;
+}
+- (SCCrbBuyBuyInRspBuilder*) clearLCreditCoin {
+  result.hasLCreditCoin = NO;
+  result.lCreditCoin = 0L;
+  return self;
+}
+- (BOOL) hasLClubId {
+  return result.hasLClubId;
+}
+- (SInt64) lClubId {
+  return result.lClubId;
+}
+- (SCCrbBuyBuyInRspBuilder*) setLClubId:(SInt64) value {
+  result.hasLClubId = YES;
+  result.lClubId = value;
+  return self;
+}
+- (SCCrbBuyBuyInRspBuilder*) clearLClubId {
+  result.hasLClubId = NO;
+  result.lClubId = 0L;
   return self;
 }
 @end

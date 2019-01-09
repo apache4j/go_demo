@@ -373,6 +373,8 @@ enum TEXAS_CMD{
     Cmd_CSStandUpCowBoyGameRoom = 373;                   //牛仔站起
     Cmd_CSGetCowBoyGameRoomInfoByRoomID = 374;           //获取牛仔房间信息
     Cmd_CSLeaveCowBoyRoom = 375;                         //离开牛仔房间信息
+    Cmd_CSGetCowBoyStandByList = 376;                    //获取旁观列表
+    Cmd_CSGetCowBoyGameRoomLeagueClubs = 377;            //获取玩家在指定联盟的club列表
    
  
 
@@ -737,6 +739,8 @@ enum TEXAS_CMD{
     Cmd_SCStandUpCowBoyGameRoomRsp = 10373;                  //牛仔站起
     Cmd_SCGetCowBoyGameRoomInfoByRoomIDRsp = 10374;          //获取牛仔房间信息
     Cmd_SCLeaveCowBoyRoomRsp = 10375;                        //离开牛仔房间信息
+    Cmd_SCGetCowBoyStandByListRsp = 10376;                    //获取旁观列表
+    Cmd_SCGetCowBoyGameRoomLeagueClubsRsp = 10377;            //获取玩家在指定联盟的club列表
 
 
     //小游戏

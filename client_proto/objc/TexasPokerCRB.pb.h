@@ -2204,13 +2204,16 @@ BOOL CRB_GAME_ACT_TYPEIsValidValue(CRB_GAME_ACT_TYPE value);
   SInt64 lGameRoomId;
   ERROR_CODE_TYPE eErrCode;
   NSMutableArray * vClubBaseInfosArray;
+  NSMutableArray * vUserClubCreditCoinsArray;
 }
 - (BOOL) hasEErrCode;
 - (BOOL) hasLGameRoomId;
 @property (readonly) ERROR_CODE_TYPE eErrCode;
 @property (readonly) SInt64 lGameRoomId;
 @property (readonly, strong) NSArray * vClubBaseInfos;
+@property (readonly, strong) NSArray * vUserClubCreditCoins;
 - (ClubBaseInfo*)vClubBaseInfosAtIndex:(NSUInteger)index;
+- (UserClubCreditCoin*)vUserClubCreditCoinsAtIndex:(NSUInteger)index;
 
 + (SCGetCrbGameRoomLeagueClubsRsp*) defaultInstance;
 - (SCGetCrbGameRoomLeagueClubsRsp*) defaultInstance;
@@ -2262,6 +2265,12 @@ BOOL CRB_GAME_ACT_TYPEIsValidValue(CRB_GAME_ACT_TYPE value);
 - (SCGetCrbGameRoomLeagueClubsRspBuilder *)addVClubBaseInfos:(ClubBaseInfo*)value;
 - (SCGetCrbGameRoomLeagueClubsRspBuilder *)setVClubBaseInfosArray:(NSArray *)array;
 - (SCGetCrbGameRoomLeagueClubsRspBuilder *)clearVClubBaseInfos;
+
+- (NSMutableArray *)vUserClubCreditCoins;
+- (UserClubCreditCoin*)vUserClubCreditCoinsAtIndex:(NSUInteger)index;
+- (SCGetCrbGameRoomLeagueClubsRspBuilder *)addVUserClubCreditCoins:(UserClubCreditCoin*)value;
+- (SCGetCrbGameRoomLeagueClubsRspBuilder *)setVUserClubCreditCoinsArray:(NSArray *)array;
+- (SCGetCrbGameRoomLeagueClubsRspBuilder *)clearVUserClubCreditCoins;
 @end
 
 @interface CSCrbBuyBuyIn : PBGeneratedMessage {
@@ -2344,12 +2353,16 @@ BOOL CRB_GAME_ACT_TYPEIsValidValue(CRB_GAME_ACT_TYPE value);
 @private
   BOOL hasLBuyinTime_:1;
   BOOL hasLGameRoomId_:1;
+  BOOL hasLCreditCoin_:1;
+  BOOL hasLClubId_:1;
   BOOL hasBWaitingBuyinConfirmation_:1;
   BOOL hasStCrbGameRoomInfo_:1;
   BOOL hasStUserBaseInfoNet_:1;
   BOOL hasEErrCode_:1;
   SInt64 lBuyinTime;
   SInt64 lGameRoomId;
+  SInt64 lCreditCoin;
+  SInt64 lClubId;
   SInt32 bWaitingBuyinConfirmation;
   CrbGameRoomInfo* stCrbGameRoomInfo;
   UserBaseInfoNet* stUserBaseInfoNet;
@@ -2361,12 +2374,16 @@ BOOL CRB_GAME_ACT_TYPEIsValidValue(CRB_GAME_ACT_TYPE value);
 - (BOOL) hasBWaitingBuyinConfirmation;
 - (BOOL) hasLBuyinTime;
 - (BOOL) hasLGameRoomId;
+- (BOOL) hasLCreditCoin;
+- (BOOL) hasLClubId;
 @property (readonly) ERROR_CODE_TYPE eErrCode;
 @property (readonly, strong) CrbGameRoomInfo* stCrbGameRoomInfo;
 @property (readonly, strong) UserBaseInfoNet* stUserBaseInfoNet;
 @property (readonly) SInt32 bWaitingBuyinConfirmation;
 @property (readonly) SInt64 lBuyinTime;
 @property (readonly) SInt64 lGameRoomId;
+@property (readonly) SInt64 lCreditCoin;
+@property (readonly) SInt64 lClubId;
 
 + (SCCrbBuyBuyInRsp*) defaultInstance;
 - (SCCrbBuyBuyInRsp*) defaultInstance;
@@ -2436,6 +2453,16 @@ BOOL CRB_GAME_ACT_TYPEIsValidValue(CRB_GAME_ACT_TYPE value);
 - (SInt64) lGameRoomId;
 - (SCCrbBuyBuyInRspBuilder*) setLGameRoomId:(SInt64) value;
 - (SCCrbBuyBuyInRspBuilder*) clearLGameRoomId;
+
+- (BOOL) hasLCreditCoin;
+- (SInt64) lCreditCoin;
+- (SCCrbBuyBuyInRspBuilder*) setLCreditCoin:(SInt64) value;
+- (SCCrbBuyBuyInRspBuilder*) clearLCreditCoin;
+
+- (BOOL) hasLClubId;
+- (SInt64) lClubId;
+- (SCCrbBuyBuyInRspBuilder*) setLClubId:(SInt64) value;
+- (SCCrbBuyBuyInRspBuilder*) clearLClubId;
 @end
 
 @interface CSCrbGameAction : PBGeneratedMessage {

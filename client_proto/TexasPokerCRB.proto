@@ -179,6 +179,7 @@ message SCGetCrbGameRoomLeagueClubsRsp{
     required ERROR_CODE_TYPE eErrCode=1;
     optional int64 lGameRoomID = 2;                                                             //需要看牌的牌局
     repeated ClubBaseInfo vClubBaseInfos = 3;                                                   //和联盟牌局相关的俱乐部基本信息
+    repeated UserClubCreditCoin vUserClubCreditCoins = 4;                                       //玩家所在俱乐部的联盟币数量
 };
 
 
@@ -198,6 +199,8 @@ message SCCrbBuyBuyInRsp {
     optional int32 bWaitingBuyinConfirmation = 4;                   // 带入确认
     optional int64 lBuyinTime = 5;                                  // 带入发起时间
     optional int64 lGameRoomId = 6;                                 // 房间 ID
+    optional int64 lCreditCoin=7;                                   // 玩家联盟币余额
+    optional int64 lClubID=8;                                       // 买入俱乐部ID
 };
 
 //游戏动作

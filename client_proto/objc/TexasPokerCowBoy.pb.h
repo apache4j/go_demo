@@ -98,6 +98,8 @@
 @class CSGetChatRoomUsersByRoomIDBuilder;
 @class CSGetCowBoyGameRoomInfoByRoomID;
 @class CSGetCowBoyGameRoomInfoByRoomIDBuilder;
+@class CSGetCowBoyGameRoomLeagueClubs;
+@class CSGetCowBoyGameRoomLeagueClubsBuilder;
 @class CSGetCowBoyStandByList;
 @class CSGetCowBoyStandByListBuilder;
 @class CSGetCrbBillInfoByBillID;
@@ -578,6 +580,8 @@
 @class SCGetChatRoomUsersByRoomIDRspBuilder;
 @class SCGetCowBoyGameRoomInfoByRoomIDRsp;
 @class SCGetCowBoyGameRoomInfoByRoomIDRspBuilder;
+@class SCGetCowBoyGameRoomLeagueClubsRsp;
+@class SCGetCowBoyGameRoomLeagueClubsRspBuilder;
 @class SCGetCowBoyStandByListRsp;
 @class SCGetCowBoyStandByListRspBuilder;
 @class SCGetCrbBillInfoByBillIDRsp;
@@ -2135,11 +2139,13 @@ BOOL WIN_STATEIsValidValue(WIN_STATE value);
   BOOL hasUuid_:1;
   BOOL hasLGameRoomId_:1;
   BOOL hasLClubId_:1;
+  BOOL hasLCreditCoin_:1;
   BOOL hasStCowBoyGameRoomInfo_:1;
   BOOL hasEErrCode_:1;
   SInt64 uuid;
   SInt64 lGameRoomId;
   SInt64 lClubId;
+  SInt64 lCreditCoin;
   CowBoyGameRoomInfo* stCowBoyGameRoomInfo;
   ERROR_CODE_TYPE eErrCode;
 }
@@ -2148,11 +2154,13 @@ BOOL WIN_STATEIsValidValue(WIN_STATE value);
 - (BOOL) hasLGameRoomId;
 - (BOOL) hasLClubId;
 - (BOOL) hasStCowBoyGameRoomInfo;
+- (BOOL) hasLCreditCoin;
 @property (readonly) ERROR_CODE_TYPE eErrCode;
 @property (readonly) SInt64 uuid;
 @property (readonly) SInt64 lGameRoomId;
 @property (readonly) SInt64 lClubId;
 @property (readonly, strong) CowBoyGameRoomInfo* stCowBoyGameRoomInfo;
+@property (readonly) SInt64 lCreditCoin;
 
 + (SCBuyChipInCowBoyGameRoomRsp*) defaultInstance;
 - (SCBuyChipInCowBoyGameRoomRsp*) defaultInstance;
@@ -2215,6 +2223,11 @@ BOOL WIN_STATEIsValidValue(WIN_STATE value);
 - (SCBuyChipInCowBoyGameRoomRspBuilder*) setStCowBoyGameRoomInfoBuilder:(CowBoyGameRoomInfoBuilder*) builderForValue;
 - (SCBuyChipInCowBoyGameRoomRspBuilder*) mergeStCowBoyGameRoomInfo:(CowBoyGameRoomInfo*) value;
 - (SCBuyChipInCowBoyGameRoomRspBuilder*) clearStCowBoyGameRoomInfo;
+
+- (BOOL) hasLCreditCoin;
+- (SInt64) lCreditCoin;
+- (SCBuyChipInCowBoyGameRoomRspBuilder*) setLCreditCoin:(SInt64) value;
+- (SCBuyChipInCowBoyGameRoomRspBuilder*) clearLCreditCoin;
 @end
 
 @interface CSJoinCowBoyGameRoom : PBGeneratedMessage {
@@ -3453,6 +3466,140 @@ BOOL WIN_STATEIsValidValue(WIN_STATE value);
 - (SCGetCowBoyStandByListRspBuilder *)addVStandBys:(UserBaseInfoNet*)value;
 - (SCGetCowBoyStandByListRspBuilder *)setVStandBysArray:(NSArray *)array;
 - (SCGetCowBoyStandByListRspBuilder *)clearVStandBys;
+@end
+
+@interface CSGetCowBoyGameRoomLeagueClubs : PBGeneratedMessage {
+@private
+  BOOL hasUuid_:1;
+  BOOL hasLGameRoomId_:1;
+  SInt64 uuid;
+  SInt64 lGameRoomId;
+}
+- (BOOL) hasUuid;
+- (BOOL) hasLGameRoomId;
+@property (readonly) SInt64 uuid;
+@property (readonly) SInt64 lGameRoomId;
+
++ (CSGetCowBoyGameRoomLeagueClubs*) defaultInstance;
+- (CSGetCowBoyGameRoomLeagueClubs*) defaultInstance;
+
+- (BOOL) isInitialized;
+- (void) writeToCodedOutputStream:(PBCodedOutputStream*) output;
+- (CSGetCowBoyGameRoomLeagueClubsBuilder*) builder;
++ (CSGetCowBoyGameRoomLeagueClubsBuilder*) builder;
++ (CSGetCowBoyGameRoomLeagueClubsBuilder*) builderWithPrototype:(CSGetCowBoyGameRoomLeagueClubs*) prototype;
+- (CSGetCowBoyGameRoomLeagueClubsBuilder*) toBuilder;
+
++ (CSGetCowBoyGameRoomLeagueClubs*) parseFromData:(NSData*) data;
++ (CSGetCowBoyGameRoomLeagueClubs*) parseFromData:(NSData*) data extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
++ (CSGetCowBoyGameRoomLeagueClubs*) parseFromInputStream:(NSInputStream*) input;
++ (CSGetCowBoyGameRoomLeagueClubs*) parseFromInputStream:(NSInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
++ (CSGetCowBoyGameRoomLeagueClubs*) parseFromCodedInputStream:(PBCodedInputStream*) input;
++ (CSGetCowBoyGameRoomLeagueClubs*) parseFromCodedInputStream:(PBCodedInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
+@end
+
+@interface CSGetCowBoyGameRoomLeagueClubsBuilder : PBGeneratedMessageBuilder {
+@private
+  CSGetCowBoyGameRoomLeagueClubs* result;
+}
+
+- (CSGetCowBoyGameRoomLeagueClubs*) defaultInstance;
+
+- (CSGetCowBoyGameRoomLeagueClubsBuilder*) clear;
+- (CSGetCowBoyGameRoomLeagueClubsBuilder*) clone;
+
+- (CSGetCowBoyGameRoomLeagueClubs*) build;
+- (CSGetCowBoyGameRoomLeagueClubs*) buildPartial;
+
+- (CSGetCowBoyGameRoomLeagueClubsBuilder*) mergeFrom:(CSGetCowBoyGameRoomLeagueClubs*) other;
+- (CSGetCowBoyGameRoomLeagueClubsBuilder*) mergeFromCodedInputStream:(PBCodedInputStream*) input;
+- (CSGetCowBoyGameRoomLeagueClubsBuilder*) mergeFromCodedInputStream:(PBCodedInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
+
+- (BOOL) hasUuid;
+- (SInt64) uuid;
+- (CSGetCowBoyGameRoomLeagueClubsBuilder*) setUuid:(SInt64) value;
+- (CSGetCowBoyGameRoomLeagueClubsBuilder*) clearUuid;
+
+- (BOOL) hasLGameRoomId;
+- (SInt64) lGameRoomId;
+- (CSGetCowBoyGameRoomLeagueClubsBuilder*) setLGameRoomId:(SInt64) value;
+- (CSGetCowBoyGameRoomLeagueClubsBuilder*) clearLGameRoomId;
+@end
+
+@interface SCGetCowBoyGameRoomLeagueClubsRsp : PBGeneratedMessage {
+@private
+  BOOL hasLGameRoomId_:1;
+  BOOL hasEErrCode_:1;
+  SInt64 lGameRoomId;
+  ERROR_CODE_TYPE eErrCode;
+  NSMutableArray * vClubBaseInfosArray;
+  NSMutableArray * vUserClubCreditCoinsArray;
+}
+- (BOOL) hasEErrCode;
+- (BOOL) hasLGameRoomId;
+@property (readonly) ERROR_CODE_TYPE eErrCode;
+@property (readonly) SInt64 lGameRoomId;
+@property (readonly, strong) NSArray * vClubBaseInfos;
+@property (readonly, strong) NSArray * vUserClubCreditCoins;
+- (ClubBaseInfo*)vClubBaseInfosAtIndex:(NSUInteger)index;
+- (UserClubCreditCoin*)vUserClubCreditCoinsAtIndex:(NSUInteger)index;
+
++ (SCGetCowBoyGameRoomLeagueClubsRsp*) defaultInstance;
+- (SCGetCowBoyGameRoomLeagueClubsRsp*) defaultInstance;
+
+- (BOOL) isInitialized;
+- (void) writeToCodedOutputStream:(PBCodedOutputStream*) output;
+- (SCGetCowBoyGameRoomLeagueClubsRspBuilder*) builder;
++ (SCGetCowBoyGameRoomLeagueClubsRspBuilder*) builder;
++ (SCGetCowBoyGameRoomLeagueClubsRspBuilder*) builderWithPrototype:(SCGetCowBoyGameRoomLeagueClubsRsp*) prototype;
+- (SCGetCowBoyGameRoomLeagueClubsRspBuilder*) toBuilder;
+
++ (SCGetCowBoyGameRoomLeagueClubsRsp*) parseFromData:(NSData*) data;
++ (SCGetCowBoyGameRoomLeagueClubsRsp*) parseFromData:(NSData*) data extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
++ (SCGetCowBoyGameRoomLeagueClubsRsp*) parseFromInputStream:(NSInputStream*) input;
++ (SCGetCowBoyGameRoomLeagueClubsRsp*) parseFromInputStream:(NSInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
++ (SCGetCowBoyGameRoomLeagueClubsRsp*) parseFromCodedInputStream:(PBCodedInputStream*) input;
++ (SCGetCowBoyGameRoomLeagueClubsRsp*) parseFromCodedInputStream:(PBCodedInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
+@end
+
+@interface SCGetCowBoyGameRoomLeagueClubsRspBuilder : PBGeneratedMessageBuilder {
+@private
+  SCGetCowBoyGameRoomLeagueClubsRsp* result;
+}
+
+- (SCGetCowBoyGameRoomLeagueClubsRsp*) defaultInstance;
+
+- (SCGetCowBoyGameRoomLeagueClubsRspBuilder*) clear;
+- (SCGetCowBoyGameRoomLeagueClubsRspBuilder*) clone;
+
+- (SCGetCowBoyGameRoomLeagueClubsRsp*) build;
+- (SCGetCowBoyGameRoomLeagueClubsRsp*) buildPartial;
+
+- (SCGetCowBoyGameRoomLeagueClubsRspBuilder*) mergeFrom:(SCGetCowBoyGameRoomLeagueClubsRsp*) other;
+- (SCGetCowBoyGameRoomLeagueClubsRspBuilder*) mergeFromCodedInputStream:(PBCodedInputStream*) input;
+- (SCGetCowBoyGameRoomLeagueClubsRspBuilder*) mergeFromCodedInputStream:(PBCodedInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
+
+- (BOOL) hasEErrCode;
+- (ERROR_CODE_TYPE) eErrCode;
+- (SCGetCowBoyGameRoomLeagueClubsRspBuilder*) setEErrCode:(ERROR_CODE_TYPE) value;
+- (SCGetCowBoyGameRoomLeagueClubsRspBuilder*) clearEErrCode;
+
+- (BOOL) hasLGameRoomId;
+- (SInt64) lGameRoomId;
+- (SCGetCowBoyGameRoomLeagueClubsRspBuilder*) setLGameRoomId:(SInt64) value;
+- (SCGetCowBoyGameRoomLeagueClubsRspBuilder*) clearLGameRoomId;
+
+- (NSMutableArray *)vClubBaseInfos;
+- (ClubBaseInfo*)vClubBaseInfosAtIndex:(NSUInteger)index;
+- (SCGetCowBoyGameRoomLeagueClubsRspBuilder *)addVClubBaseInfos:(ClubBaseInfo*)value;
+- (SCGetCowBoyGameRoomLeagueClubsRspBuilder *)setVClubBaseInfosArray:(NSArray *)array;
+- (SCGetCowBoyGameRoomLeagueClubsRspBuilder *)clearVClubBaseInfos;
+
+- (NSMutableArray *)vUserClubCreditCoins;
+- (UserClubCreditCoin*)vUserClubCreditCoinsAtIndex:(NSUInteger)index;
+- (SCGetCowBoyGameRoomLeagueClubsRspBuilder *)addVUserClubCreditCoins:(UserClubCreditCoin*)value;
+- (SCGetCowBoyGameRoomLeagueClubsRspBuilder *)setVUserClubCreditCoinsArray:(NSArray *)array;
+- (SCGetCowBoyGameRoomLeagueClubsRspBuilder *)clearVUserClubCreditCoins;
 @end
 
 
