@@ -3161,16 +3161,17 @@ BOOL WIN_STATEIsValidValue(WIN_STATE value);
 
 @interface SCGetAllCowBoyGameRoomHandHistoryRsp : PBGeneratedMessage {
 @private
+  BOOL hasLGameRoomId_:1;
   BOOL hasEErrCode_:1;
+  SInt64 lGameRoomId;
   ERROR_CODE_TYPE eErrCode;
-  PBAppendableArray * lGameRoomIdArray;
   NSMutableArray * vCowBoyHandResultInfoArray;
 }
 - (BOOL) hasEErrCode;
+- (BOOL) hasLGameRoomId;
 @property (readonly) ERROR_CODE_TYPE eErrCode;
-@property (readonly, strong) PBArray * lGameRoomId;
+@property (readonly) SInt64 lGameRoomId;
 @property (readonly, strong) NSArray * vCowBoyHandResultInfo;
-- (SInt64)lGameRoomIdAtIndex:(NSUInteger)index;
 - (CowBoyHandResultInfo*)vCowBoyHandResultInfoAtIndex:(NSUInteger)index;
 
 + (SCGetAllCowBoyGameRoomHandHistoryRsp*) defaultInstance;
@@ -3213,12 +3214,10 @@ BOOL WIN_STATEIsValidValue(WIN_STATE value);
 - (SCGetAllCowBoyGameRoomHandHistoryRspBuilder*) setEErrCode:(ERROR_CODE_TYPE) value;
 - (SCGetAllCowBoyGameRoomHandHistoryRspBuilder*) clearEErrCode;
 
-- (PBAppendableArray *)lGameRoomId;
-- (SInt64)lGameRoomIdAtIndex:(NSUInteger)index;
-- (SCGetAllCowBoyGameRoomHandHistoryRspBuilder *)addLGameRoomId:(SInt64)value;
-- (SCGetAllCowBoyGameRoomHandHistoryRspBuilder *)setLGameRoomIdArray:(NSArray *)array;
-- (SCGetAllCowBoyGameRoomHandHistoryRspBuilder *)setLGameRoomIdValues:(const SInt64 *)values count:(NSUInteger)count;
-- (SCGetAllCowBoyGameRoomHandHistoryRspBuilder *)clearLGameRoomId;
+- (BOOL) hasLGameRoomId;
+- (SInt64) lGameRoomId;
+- (SCGetAllCowBoyGameRoomHandHistoryRspBuilder*) setLGameRoomId:(SInt64) value;
+- (SCGetAllCowBoyGameRoomHandHistoryRspBuilder*) clearLGameRoomId;
 
 - (NSMutableArray *)vCowBoyHandResultInfo;
 - (CowBoyHandResultInfo*)vCowBoyHandResultInfoAtIndex:(NSUInteger)index;

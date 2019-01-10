@@ -10628,7 +10628,7 @@ static CSGetAllCowBoyGameRoomHandHistory* defaultCSGetAllCowBoyGameRoomHandHisto
 
 @interface SCGetAllCowBoyGameRoomHandHistoryRsp ()
 @property ERROR_CODE_TYPE eErrCode;
-@property (strong) PBAppendableArray * lGameRoomIdArray;
+@property SInt64 lGameRoomId;
 @property (strong) NSMutableArray * vCowBoyHandResultInfoArray;
 @end
 
@@ -10641,13 +10641,19 @@ static CSGetAllCowBoyGameRoomHandHistory* defaultCSGetAllCowBoyGameRoomHandHisto
   hasEErrCode_ = !!value_;
 }
 @synthesize eErrCode;
-@synthesize lGameRoomIdArray;
-@dynamic lGameRoomId;
+- (BOOL) hasLGameRoomId {
+  return !!hasLGameRoomId_;
+}
+- (void) setHasLGameRoomId:(BOOL) value_ {
+  hasLGameRoomId_ = !!value_;
+}
+@synthesize lGameRoomId;
 @synthesize vCowBoyHandResultInfoArray;
 @dynamic vCowBoyHandResultInfo;
 - (id) init {
   if ((self = [super init])) {
     self.eErrCode = ERROR_CODE_TYPEErrorCodeTypeSuccess;
+    self.lGameRoomId = 0L;
   }
   return self;
 }
@@ -10663,12 +10669,6 @@ static SCGetAllCowBoyGameRoomHandHistoryRsp* defaultSCGetAllCowBoyGameRoomHandHi
 - (SCGetAllCowBoyGameRoomHandHistoryRsp*) defaultInstance {
   return defaultSCGetAllCowBoyGameRoomHandHistoryRspInstance;
 }
-- (PBArray *)lGameRoomId {
-  return lGameRoomIdArray;
-}
-- (SInt64)lGameRoomIdAtIndex:(NSUInteger)index {
-  return [lGameRoomIdArray int64AtIndex:index];
-}
 - (NSArray *)vCowBoyHandResultInfo {
   return vCowBoyHandResultInfoArray;
 }
@@ -10677,6 +10677,9 @@ static SCGetAllCowBoyGameRoomHandHistoryRsp* defaultSCGetAllCowBoyGameRoomHandHi
 }
 - (BOOL) isInitialized {
   if (!self.hasEErrCode) {
+    return NO;
+  }
+  if (!self.hasLGameRoomId) {
     return NO;
   }
   __block BOOL isInitvCowBoyHandResultInfo = YES;
@@ -10693,12 +10696,8 @@ static SCGetAllCowBoyGameRoomHandHistoryRsp* defaultSCGetAllCowBoyGameRoomHandHi
   if (self.hasEErrCode) {
     [output writeEnum:1 value:self.eErrCode];
   }
-  const NSUInteger lGameRoomIdArrayCount = self.lGameRoomIdArray.count;
-  if (lGameRoomIdArrayCount > 0) {
-    const SInt64 *values = (const SInt64 *)self.lGameRoomIdArray.data;
-    for (NSUInteger i = 0; i < lGameRoomIdArrayCount; ++i) {
-      [output writeInt64:2 value:values[i]];
-    }
+  if (self.hasLGameRoomId) {
+    [output writeInt64:2 value:self.lGameRoomId];
   }
   [self.vCowBoyHandResultInfoArray enumerateObjectsUsingBlock:^(CowBoyHandResultInfo *element, NSUInteger idx, BOOL *stop) {
     [output writeMessage:3 value:element];
@@ -10715,15 +10714,8 @@ static SCGetAllCowBoyGameRoomHandHistoryRsp* defaultSCGetAllCowBoyGameRoomHandHi
   if (self.hasEErrCode) {
     size_ += computeEnumSize(1, self.eErrCode);
   }
-  {
-    __block SInt32 dataSize = 0;
-    const NSUInteger count = self.lGameRoomIdArray.count;
-    const SInt64 *values = (const SInt64 *)self.lGameRoomIdArray.data;
-    for (NSUInteger i = 0; i < count; ++i) {
-      dataSize += computeInt64SizeNoTag(values[i]);
-    }
-    size_ += dataSize;
-    size_ += (SInt32)(1 * count);
+  if (self.hasLGameRoomId) {
+    size_ += computeInt64Size(2, self.lGameRoomId);
   }
   [self.vCowBoyHandResultInfoArray enumerateObjectsUsingBlock:^(CowBoyHandResultInfo *element, NSUInteger idx, BOOL *stop) {
     size_ += computeMessageSize(3, element);
@@ -10766,9 +10758,9 @@ static SCGetAllCowBoyGameRoomHandHistoryRsp* defaultSCGetAllCowBoyGameRoomHandHi
   if (self.hasEErrCode) {
     [output appendFormat:@"%@%@: %d\n", indent, @"eErrCode", self.eErrCode];
   }
-  [self.lGameRoomIdArray enumerateObjectsUsingBlock:^(id obj, NSUInteger idx, BOOL *stop) {
-    [output appendFormat:@"%@%@: %@\n", indent, @"lGameRoomId", obj];
-  }];
+  if (self.hasLGameRoomId) {
+    [output appendFormat:@"%@%@: %@\n", indent, @"lGameRoomId", [NSNumber numberWithLongLong:self.lGameRoomId]];
+  }
   [self.vCowBoyHandResultInfoArray enumerateObjectsUsingBlock:^(CowBoyHandResultInfo *element, NSUInteger idx, BOOL *stop) {
     [output appendFormat:@"%@%@ {\n", indent, @"vCowBoyHandResultInfo"];
     [element writeDescriptionTo:output
@@ -10788,7 +10780,8 @@ static SCGetAllCowBoyGameRoomHandHistoryRsp* defaultSCGetAllCowBoyGameRoomHandHi
   return
       self.hasEErrCode == otherMessage.hasEErrCode &&
       (!self.hasEErrCode || self.eErrCode == otherMessage.eErrCode) &&
-      [self.lGameRoomIdArray isEqualToArray:otherMessage.lGameRoomIdArray] &&
+      self.hasLGameRoomId == otherMessage.hasLGameRoomId &&
+      (!self.hasLGameRoomId || self.lGameRoomId == otherMessage.lGameRoomId) &&
       [self.vCowBoyHandResultInfoArray isEqualToArray:otherMessage.vCowBoyHandResultInfoArray] &&
       (self.unknownFields == otherMessage.unknownFields || (self.unknownFields != nil && [self.unknownFields isEqual:otherMessage.unknownFields]));
 }
@@ -10797,9 +10790,9 @@ static SCGetAllCowBoyGameRoomHandHistoryRsp* defaultSCGetAllCowBoyGameRoomHandHi
   if (self.hasEErrCode) {
     hashCode = hashCode * 31 + self.eErrCode;
   }
-  [self.lGameRoomIdArray enumerateObjectsUsingBlock:^(id obj, NSUInteger idx, BOOL *stop) {
-    hashCode = hashCode * 31 + [obj longValue];
-  }];
+  if (self.hasLGameRoomId) {
+    hashCode = hashCode * 31 + [[NSNumber numberWithLongLong:self.lGameRoomId] hash];
+  }
   [self.vCowBoyHandResultInfoArray enumerateObjectsUsingBlock:^(CowBoyHandResultInfo *element, NSUInteger idx, BOOL *stop) {
     hashCode = hashCode * 31 + [element hash];
   }];
@@ -10849,12 +10842,8 @@ static SCGetAllCowBoyGameRoomHandHistoryRsp* defaultSCGetAllCowBoyGameRoomHandHi
   if (other.hasEErrCode) {
     [self setEErrCode:other.eErrCode];
   }
-  if (other.lGameRoomIdArray.count > 0) {
-    if (result.lGameRoomIdArray == nil) {
-      result.lGameRoomIdArray = [other.lGameRoomIdArray copy];
-    } else {
-      [result.lGameRoomIdArray appendArray:other.lGameRoomIdArray];
-    }
+  if (other.hasLGameRoomId) {
+    [self setLGameRoomId:other.lGameRoomId];
   }
   if (other.vCowBoyHandResultInfoArray.count > 0) {
     if (result.vCowBoyHandResultInfoArray == nil) {
@@ -10894,7 +10883,7 @@ static SCGetAllCowBoyGameRoomHandHistoryRsp* defaultSCGetAllCowBoyGameRoomHandHi
         break;
       }
       case 16: {
-        [self addLGameRoomId:[input readInt64]];
+        [self setLGameRoomId:[input readInt64]];
         break;
       }
       case 26: {
@@ -10922,29 +10911,20 @@ static SCGetAllCowBoyGameRoomHandHistoryRsp* defaultSCGetAllCowBoyGameRoomHandHi
   result.eErrCode = ERROR_CODE_TYPEErrorCodeTypeSuccess;
   return self;
 }
-- (PBAppendableArray *)lGameRoomId {
-  return result.lGameRoomIdArray;
+- (BOOL) hasLGameRoomId {
+  return result.hasLGameRoomId;
 }
-- (SInt64)lGameRoomIdAtIndex:(NSUInteger)index {
-  return [result lGameRoomIdAtIndex:index];
+- (SInt64) lGameRoomId {
+  return result.lGameRoomId;
 }
-- (SCGetAllCowBoyGameRoomHandHistoryRspBuilder *)addLGameRoomId:(SInt64)value {
-  if (result.lGameRoomIdArray == nil) {
-    result.lGameRoomIdArray = [PBAppendableArray arrayWithValueType:PBArrayValueTypeInt64];
-  }
-  [result.lGameRoomIdArray addInt64:value];
+- (SCGetAllCowBoyGameRoomHandHistoryRspBuilder*) setLGameRoomId:(SInt64) value {
+  result.hasLGameRoomId = YES;
+  result.lGameRoomId = value;
   return self;
 }
-- (SCGetAllCowBoyGameRoomHandHistoryRspBuilder *)setLGameRoomIdArray:(NSArray *)array {
-  result.lGameRoomIdArray = [PBAppendableArray arrayWithArray:array valueType:PBArrayValueTypeInt64];
-  return self;
-}
-- (SCGetAllCowBoyGameRoomHandHistoryRspBuilder *)setLGameRoomIdValues:(const SInt64 *)values count:(NSUInteger)count {
-  result.lGameRoomIdArray = [PBAppendableArray arrayWithValues:values count:count valueType:PBArrayValueTypeInt64];
-  return self;
-}
-- (SCGetAllCowBoyGameRoomHandHistoryRspBuilder *)clearLGameRoomId {
-  result.lGameRoomIdArray = nil;
+- (SCGetAllCowBoyGameRoomHandHistoryRspBuilder*) clearLGameRoomId {
+  result.hasLGameRoomId = NO;
+  result.lGameRoomId = 0L;
   return self;
 }
 - (NSMutableArray *)vCowBoyHandResultInfo {

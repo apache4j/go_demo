@@ -28430,29 +28430,21 @@ public final class TexasPokerCowBoy {
     com.texaspoker.moment.TexasPokerCommon.ERROR_CODE_TYPE getEErrCode();
 
     /**
-     * <code>repeated int64 lGameRoomId = 2;</code>
+     * <code>required int64 lGameRoomId = 2;</code>
      *
      * <pre>
      * 要查询的房间ID
      * </pre>
      */
-    java.util.List<java.lang.Long> getLGameRoomIdList();
+    boolean hasLGameRoomId();
     /**
-     * <code>repeated int64 lGameRoomId = 2;</code>
+     * <code>required int64 lGameRoomId = 2;</code>
      *
      * <pre>
      * 要查询的房间ID
      * </pre>
      */
-    int getLGameRoomIdCount();
-    /**
-     * <code>repeated int64 lGameRoomId = 2;</code>
-     *
-     * <pre>
-     * 要查询的房间ID
-     * </pre>
-     */
-    long getLGameRoomId(int index);
+    long getLGameRoomId();
 
     /**
      * <code>repeated .texaspoker.CowBoyHandResultInfo vCowBoyHandResultInfo = 3;</code>
@@ -28562,24 +28554,8 @@ public final class TexasPokerCowBoy {
               break;
             }
             case 16: {
-              if (!((mutable_bitField0_ & 0x00000002) == 0x00000002)) {
-                lGameRoomId_ = new java.util.ArrayList<java.lang.Long>();
-                mutable_bitField0_ |= 0x00000002;
-              }
-              lGameRoomId_.add(input.readInt64());
-              break;
-            }
-            case 18: {
-              int length = input.readRawVarint32();
-              int limit = input.pushLimit(length);
-              if (!((mutable_bitField0_ & 0x00000002) == 0x00000002) && input.getBytesUntilLimit() > 0) {
-                lGameRoomId_ = new java.util.ArrayList<java.lang.Long>();
-                mutable_bitField0_ |= 0x00000002;
-              }
-              while (input.getBytesUntilLimit() > 0) {
-                lGameRoomId_.add(input.readInt64());
-              }
-              input.popLimit(limit);
+              bitField0_ |= 0x00000002;
+              lGameRoomId_ = input.readInt64();
               break;
             }
             case 26: {
@@ -28598,9 +28574,6 @@ public final class TexasPokerCowBoy {
         throw new com.google.protobuf.InvalidProtocolBufferException(
             e.getMessage()).setUnfinishedMessage(this);
       } finally {
-        if (((mutable_bitField0_ & 0x00000002) == 0x00000002)) {
-          lGameRoomId_ = java.util.Collections.unmodifiableList(lGameRoomId_);
-        }
         if (((mutable_bitField0_ & 0x00000004) == 0x00000004)) {
           vCowBoyHandResultInfo_ = java.util.Collections.unmodifiableList(vCowBoyHandResultInfo_);
         }
@@ -28660,37 +28633,26 @@ public final class TexasPokerCowBoy {
     }
 
     public static final int LGAMEROOMID_FIELD_NUMBER = 2;
-    private java.util.List<java.lang.Long> lGameRoomId_;
+    private long lGameRoomId_;
     /**
-     * <code>repeated int64 lGameRoomId = 2;</code>
+     * <code>required int64 lGameRoomId = 2;</code>
      *
      * <pre>
      * 要查询的房间ID
      * </pre>
      */
-    public java.util.List<java.lang.Long>
-        getLGameRoomIdList() {
+    public boolean hasLGameRoomId() {
+      return ((bitField0_ & 0x00000002) == 0x00000002);
+    }
+    /**
+     * <code>required int64 lGameRoomId = 2;</code>
+     *
+     * <pre>
+     * 要查询的房间ID
+     * </pre>
+     */
+    public long getLGameRoomId() {
       return lGameRoomId_;
-    }
-    /**
-     * <code>repeated int64 lGameRoomId = 2;</code>
-     *
-     * <pre>
-     * 要查询的房间ID
-     * </pre>
-     */
-    public int getLGameRoomIdCount() {
-      return lGameRoomId_.size();
-    }
-    /**
-     * <code>repeated int64 lGameRoomId = 2;</code>
-     *
-     * <pre>
-     * 要查询的房间ID
-     * </pre>
-     */
-    public long getLGameRoomId(int index) {
-      return lGameRoomId_.get(index);
     }
 
     public static final int VCOWBOYHANDRESULTINFO_FIELD_NUMBER = 3;
@@ -28750,7 +28712,7 @@ public final class TexasPokerCowBoy {
 
     private void initFields() {
       eErrCode_ = com.texaspoker.moment.TexasPokerCommon.ERROR_CODE_TYPE.ERROR_CODE_TYPE_SUCCESS;
-      lGameRoomId_ = java.util.Collections.emptyList();
+      lGameRoomId_ = 0L;
       vCowBoyHandResultInfo_ = java.util.Collections.emptyList();
     }
     private byte memoizedIsInitialized = -1;
@@ -28760,6 +28722,10 @@ public final class TexasPokerCowBoy {
       if (isInitialized == 0) return false;
 
       if (!hasEErrCode()) {
+        memoizedIsInitialized = 0;
+        return false;
+      }
+      if (!hasLGameRoomId()) {
         memoizedIsInitialized = 0;
         return false;
       }
@@ -28779,8 +28745,8 @@ public final class TexasPokerCowBoy {
       if (((bitField0_ & 0x00000001) == 0x00000001)) {
         output.writeEnum(1, eErrCode_.getNumber());
       }
-      for (int i = 0; i < lGameRoomId_.size(); i++) {
-        output.writeInt64(2, lGameRoomId_.get(i));
+      if (((bitField0_ & 0x00000002) == 0x00000002)) {
+        output.writeInt64(2, lGameRoomId_);
       }
       for (int i = 0; i < vCowBoyHandResultInfo_.size(); i++) {
         output.writeMessage(3, vCowBoyHandResultInfo_.get(i));
@@ -28798,14 +28764,9 @@ public final class TexasPokerCowBoy {
         size += com.google.protobuf.CodedOutputStream
           .computeEnumSize(1, eErrCode_.getNumber());
       }
-      {
-        int dataSize = 0;
-        for (int i = 0; i < lGameRoomId_.size(); i++) {
-          dataSize += com.google.protobuf.CodedOutputStream
-            .computeInt64SizeNoTag(lGameRoomId_.get(i));
-        }
-        size += dataSize;
-        size += 1 * getLGameRoomIdList().size();
+      if (((bitField0_ & 0x00000002) == 0x00000002)) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeInt64Size(2, lGameRoomId_);
       }
       for (int i = 0; i < vCowBoyHandResultInfo_.size(); i++) {
         size += com.google.protobuf.CodedOutputStream
@@ -28931,7 +28892,7 @@ public final class TexasPokerCowBoy {
         super.clear();
         eErrCode_ = com.texaspoker.moment.TexasPokerCommon.ERROR_CODE_TYPE.ERROR_CODE_TYPE_SUCCESS;
         bitField0_ = (bitField0_ & ~0x00000001);
-        lGameRoomId_ = java.util.Collections.emptyList();
+        lGameRoomId_ = 0L;
         bitField0_ = (bitField0_ & ~0x00000002);
         if (vCowBoyHandResultInfoBuilder_ == null) {
           vCowBoyHandResultInfo_ = java.util.Collections.emptyList();
@@ -28971,9 +28932,8 @@ public final class TexasPokerCowBoy {
           to_bitField0_ |= 0x00000001;
         }
         result.eErrCode_ = eErrCode_;
-        if (((bitField0_ & 0x00000002) == 0x00000002)) {
-          lGameRoomId_ = java.util.Collections.unmodifiableList(lGameRoomId_);
-          bitField0_ = (bitField0_ & ~0x00000002);
+        if (((from_bitField0_ & 0x00000002) == 0x00000002)) {
+          to_bitField0_ |= 0x00000002;
         }
         result.lGameRoomId_ = lGameRoomId_;
         if (vCowBoyHandResultInfoBuilder_ == null) {
@@ -29004,15 +28964,8 @@ public final class TexasPokerCowBoy {
         if (other.hasEErrCode()) {
           setEErrCode(other.getEErrCode());
         }
-        if (!other.lGameRoomId_.isEmpty()) {
-          if (lGameRoomId_.isEmpty()) {
-            lGameRoomId_ = other.lGameRoomId_;
-            bitField0_ = (bitField0_ & ~0x00000002);
-          } else {
-            ensureLGameRoomIdIsMutable();
-            lGameRoomId_.addAll(other.lGameRoomId_);
-          }
-          onChanged();
+        if (other.hasLGameRoomId()) {
+          setLGameRoomId(other.getLGameRoomId());
         }
         if (vCowBoyHandResultInfoBuilder_ == null) {
           if (!other.vCowBoyHandResultInfo_.isEmpty()) {
@@ -29046,6 +28999,10 @@ public final class TexasPokerCowBoy {
 
       public final boolean isInitialized() {
         if (!hasEErrCode()) {
+          
+          return false;
+        }
+        if (!hasLGameRoomId()) {
           
           return false;
         }
@@ -29128,96 +29085,50 @@ public final class TexasPokerCowBoy {
         return this;
       }
 
-      private java.util.List<java.lang.Long> lGameRoomId_ = java.util.Collections.emptyList();
-      private void ensureLGameRoomIdIsMutable() {
-        if (!((bitField0_ & 0x00000002) == 0x00000002)) {
-          lGameRoomId_ = new java.util.ArrayList<java.lang.Long>(lGameRoomId_);
-          bitField0_ |= 0x00000002;
-         }
-      }
+      private long lGameRoomId_ ;
       /**
-       * <code>repeated int64 lGameRoomId = 2;</code>
+       * <code>required int64 lGameRoomId = 2;</code>
        *
        * <pre>
        * 要查询的房间ID
        * </pre>
        */
-      public java.util.List<java.lang.Long>
-          getLGameRoomIdList() {
-        return java.util.Collections.unmodifiableList(lGameRoomId_);
+      public boolean hasLGameRoomId() {
+        return ((bitField0_ & 0x00000002) == 0x00000002);
       }
       /**
-       * <code>repeated int64 lGameRoomId = 2;</code>
+       * <code>required int64 lGameRoomId = 2;</code>
        *
        * <pre>
        * 要查询的房间ID
        * </pre>
        */
-      public int getLGameRoomIdCount() {
-        return lGameRoomId_.size();
+      public long getLGameRoomId() {
+        return lGameRoomId_;
       }
       /**
-       * <code>repeated int64 lGameRoomId = 2;</code>
+       * <code>required int64 lGameRoomId = 2;</code>
        *
        * <pre>
        * 要查询的房间ID
        * </pre>
        */
-      public long getLGameRoomId(int index) {
-        return lGameRoomId_.get(index);
-      }
-      /**
-       * <code>repeated int64 lGameRoomId = 2;</code>
-       *
-       * <pre>
-       * 要查询的房间ID
-       * </pre>
-       */
-      public Builder setLGameRoomId(
-          int index, long value) {
-        ensureLGameRoomIdIsMutable();
-        lGameRoomId_.set(index, value);
+      public Builder setLGameRoomId(long value) {
+        bitField0_ |= 0x00000002;
+        lGameRoomId_ = value;
         onChanged();
         return this;
       }
       /**
-       * <code>repeated int64 lGameRoomId = 2;</code>
-       *
-       * <pre>
-       * 要查询的房间ID
-       * </pre>
-       */
-      public Builder addLGameRoomId(long value) {
-        ensureLGameRoomIdIsMutable();
-        lGameRoomId_.add(value);
-        onChanged();
-        return this;
-      }
-      /**
-       * <code>repeated int64 lGameRoomId = 2;</code>
-       *
-       * <pre>
-       * 要查询的房间ID
-       * </pre>
-       */
-      public Builder addAllLGameRoomId(
-          java.lang.Iterable<? extends java.lang.Long> values) {
-        ensureLGameRoomIdIsMutable();
-        com.google.protobuf.AbstractMessageLite.Builder.addAll(
-            values, lGameRoomId_);
-        onChanged();
-        return this;
-      }
-      /**
-       * <code>repeated int64 lGameRoomId = 2;</code>
+       * <code>required int64 lGameRoomId = 2;</code>
        *
        * <pre>
        * 要查询的房间ID
        * </pre>
        */
       public Builder clearLGameRoomId() {
-        lGameRoomId_ = java.util.Collections.emptyList();
         bitField0_ = (bitField0_ & ~0x00000002);
+        lGameRoomId_ = 0L;
         onChanged();
         return this;
       }
@@ -34445,7 +34356,7 @@ public final class TexasPokerCowBoy {
       "\014\n\004uuid\030\001 \002(\003\022\023\n\013lGameRoomId\030\002 \002(\003\"\253\001\n$S" +
       "CGetAllCowBoyGameRoomHandHistoryRsp\022-\n\010e" +
       "ErrCode\030\001 \002(\0162\033.texaspoker.ERROR_CODE_TY" +
-      "PE\022\023\n\013lGameRoomId\030\002 \003(\003\022?\n\025vCowBoyHandRe" +
+      "PE\022\023\n\013lGameRoomId\030\002 \002(\003\022?\n\025vCowBoyHandRe" +
       "sultInfo\030\003 \003(\0132 .texaspoker.CowBoyHandRe" +
       "sultInfo\"2\n\021CSLeaveCowBoyRoom\022\014\n\004uuid\030\001 " +
       "\002(\003\022\017\n\007lRoomID\030\002 \002(\003\"V\n\024SCLeaveCowBoyRoo" +
