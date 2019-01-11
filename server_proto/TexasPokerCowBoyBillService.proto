@@ -61,8 +61,7 @@ message BuyStackInCowBoyRoomResponse {
 message SetCurrentStacksInCowBoyRoomRequest{
     required int64 uuid = 1;
     required int64 lBillID = 2;
-    required int64 lStacks = 3;
-    optional int64 lUnloadStacks = 4;
+    required int64 lcurrentStacks = 3;
 };
 
 message SetCurrentStacksInCowBoyRoomResponse{
