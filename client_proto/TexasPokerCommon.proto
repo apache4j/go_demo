@@ -149,6 +149,7 @@ message PokerHistoryInfo{
 	optional int64 lWinUuid=20;                              //牌局赢家ID
 	optional string sPokerAnonymousShareUrl=21;	             //匿名牌谱分享链接
 	optional string sPokerHistoryAnonymousName=22;           //匿名情况下牌局名称
+    optional int32 iCreditType=23;                           //0:非联盟币局1:联盟币局
 };
 
 //收藏牌谱的信息

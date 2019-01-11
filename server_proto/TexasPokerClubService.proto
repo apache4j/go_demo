@@ -876,6 +876,7 @@ message CrbDispatchRequest{
     optional string sRoomName = 5;
     optional string sUserName = 6;
     optional double dBonusCredit = 7;                                 //庄家盈亏
+    optional double dRemainStacks = 8;                                //庄家剩余筹码，返币用
 }
 message CrbDispatchResponse{
     required int32 iErrorCode = 1;                                    //成功码 0成功

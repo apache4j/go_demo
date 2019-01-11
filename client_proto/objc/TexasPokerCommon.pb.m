@@ -4122,6 +4122,7 @@ static PokerProcessInfo* defaultPokerProcessInfoInstance = nil;
 @property SInt64 lWinUuid;
 @property (strong) NSString* sPokerAnonymousShareUrl;
 @property (strong) NSString* sPokerHistoryAnonymousName;
+@property SInt32 iCreditType;
 @end
 
 @implementation PokerHistoryInfo
@@ -4275,6 +4276,13 @@ static PokerProcessInfo* defaultPokerProcessInfoInstance = nil;
   hasSPokerHistoryAnonymousName_ = !!value_;
 }
 @synthesize sPokerHistoryAnonymousName;
+- (BOOL) hasICreditType {
+  return !!hasICreditType_;
+}
+- (void) setHasICreditType:(BOOL) value_ {
+  hasICreditType_ = !!value_;
+}
+@synthesize iCreditType;
 - (id) init {
   if ((self = [super init])) {
     self.lSaveUuid = 0L;
@@ -4298,6 +4306,7 @@ static PokerProcessInfo* defaultPokerProcessInfoInstance = nil;
     self.lWinUuid = 0L;
     self.sPokerAnonymousShareUrl = @"";
     self.sPokerHistoryAnonymousName = @"";
+    self.iCreditType = 0;
   }
   return self;
 }
@@ -4417,6 +4426,9 @@ static PokerHistoryInfo* defaultPokerHistoryInfoInstance = nil;
   if (self.hasSPokerHistoryAnonymousName) {
     [output writeString:22 value:self.sPokerHistoryAnonymousName];
   }
+  if (self.hasICreditType) {
+    [output writeInt32:23 value:self.iCreditType];
+  }
   [self.unknownFields writeToCodedOutputStream:output];
 }
 - (SInt32) serializedSize {
@@ -4498,6 +4510,9 @@ static PokerHistoryInfo* defaultPokerHistoryInfoInstance = nil;
   }
   if (self.hasSPokerHistoryAnonymousName) {
     size_ += computeStringSize(22, self.sPokerHistoryAnonymousName);
+  }
+  if (self.hasICreditType) {
+    size_ += computeInt32Size(23, self.iCreditType);
   }
   size_ += self.unknownFields.serializedSize;
   memoizedSerializedSize = size_;
@@ -4600,6 +4615,9 @@ static PokerHistoryInfo* defaultPokerHistoryInfoInstance = nil;
   if (self.hasSPokerHistoryAnonymousName) {
     [output appendFormat:@"%@%@: %@\n", indent, @"sPokerHistoryAnonymousName", self.sPokerHistoryAnonymousName];
   }
+  if (self.hasICreditType) {
+    [output appendFormat:@"%@%@: %@\n", indent, @"iCreditType", [NSNumber numberWithInteger:self.iCreditType]];
+  }
   [self.unknownFields writeDescriptionTo:output withIndent:indent];
 }
 - (BOOL) isEqual:(id)other {
@@ -4654,6 +4672,8 @@ static PokerHistoryInfo* defaultPokerHistoryInfoInstance = nil;
       (!self.hasSPokerAnonymousShareUrl || [self.sPokerAnonymousShareUrl isEqual:otherMessage.sPokerAnonymousShareUrl]) &&
       self.hasSPokerHistoryAnonymousName == otherMessage.hasSPokerHistoryAnonymousName &&
       (!self.hasSPokerHistoryAnonymousName || [self.sPokerHistoryAnonymousName isEqual:otherMessage.sPokerHistoryAnonymousName]) &&
+      self.hasICreditType == otherMessage.hasICreditType &&
+      (!self.hasICreditType || self.iCreditType == otherMessage.iCreditType) &&
       (self.unknownFields == otherMessage.unknownFields || (self.unknownFields != nil && [self.unknownFields isEqual:otherMessage.unknownFields]));
 }
 - (NSUInteger) hash {
@@ -4723,6 +4743,9 @@ static PokerHistoryInfo* defaultPokerHistoryInfoInstance = nil;
   }
   if (self.hasSPokerHistoryAnonymousName) {
     hashCode = hashCode * 31 + [self.sPokerHistoryAnonymousName hash];
+  }
+  if (self.hasICreditType) {
+    hashCode = hashCode * 31 + [[NSNumber numberWithInteger:self.iCreditType] hash];
   }
   hashCode = hashCode * 31 + [self.unknownFields hash];
   return hashCode;
@@ -4837,6 +4860,9 @@ static PokerHistoryInfo* defaultPokerHistoryInfoInstance = nil;
   if (other.hasSPokerHistoryAnonymousName) {
     [self setSPokerHistoryAnonymousName:other.sPokerHistoryAnonymousName];
   }
+  if (other.hasICreditType) {
+    [self setICreditType:other.iCreditType];
+  }
   [self mergeUnknownFields:other.unknownFields];
   return self;
 }
@@ -4944,6 +4970,10 @@ static PokerHistoryInfo* defaultPokerHistoryInfoInstance = nil;
       }
       case 178: {
         [self setSPokerHistoryAnonymousName:[input readString]];
+        break;
+      }
+      case 184: {
+        [self setICreditType:[input readInt32]];
         break;
       }
     }
@@ -5308,6 +5338,22 @@ static PokerHistoryInfo* defaultPokerHistoryInfoInstance = nil;
 - (PokerHistoryInfoBuilder*) clearSPokerHistoryAnonymousName {
   result.hasSPokerHistoryAnonymousName = NO;
   result.sPokerHistoryAnonymousName = @"";
+  return self;
+}
+- (BOOL) hasICreditType {
+  return result.hasICreditType;
+}
+- (SInt32) iCreditType {
+  return result.iCreditType;
+}
+- (PokerHistoryInfoBuilder*) setICreditType:(SInt32) value {
+  result.hasICreditType = YES;
+  result.iCreditType = value;
+  return self;
+}
+- (PokerHistoryInfoBuilder*) clearICreditType {
+  result.hasICreditType = NO;
+  result.iCreditType = 0;
   return self;
 }
 @end
