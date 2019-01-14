@@ -1234,7 +1234,8 @@ service ClubService {
     rpc setLeagueDispatch(SetLeagueDispatchRequest) returns(SetLeagueDispatchResponse);
     rpc setClubDrawRate(SetClubDrawRateRequest) returns(SetClubDrawRateResponse);
     rpc setCrbProportion(SetCrbProportionRequest) returns(SetCrbProportionResponse);
-    rpc setLoseAndBuyInThreshold(SetLoseAndBuyInThresholdRequest) returns(SetLoseAndBuyInThresholdResponse);
+    rpc setBuyInThreshold(SetBuyInThresholdRequest) returns(SetBuyInThresholdResponse);
+    rpc setLoseThreshold(SetLoseThresholdRequest) returns(SetLoseThresholdResponse);
     rpc upddateCreditClubFrozenRequest(UpddateCreditClubFrozenRequest) returns(UpddateCreditClubFrozenResponse);
     rpc getCreditClubData(GetCreditClubDataRequest) returns(GetCreditClubDataResponse);
     rpc setLeagueIsCredit(SetLeagueIsCreditRequest) returns(SetLeagueIsCreditResponse);
