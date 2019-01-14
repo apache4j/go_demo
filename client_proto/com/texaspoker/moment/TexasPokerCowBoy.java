@@ -6748,7 +6748,7 @@ public final class TexasPokerCowBoy {
     int getBBuyin();
 
     /**
-     * <code>optional int32 lBuyinChip = 6;</code>
+     * <code>optional int64 lBuyinChip = 6;</code>
      *
      * <pre>
      * 玩家带入数量，用于断线重连
@@ -6756,13 +6756,13 @@ public final class TexasPokerCowBoy {
      */
     boolean hasLBuyinChip();
     /**
-     * <code>optional int32 lBuyinChip = 6;</code>
+     * <code>optional int64 lBuyinChip = 6;</code>
      *
      * <pre>
      * 玩家带入数量，用于断线重连
      * </pre>
      */
-    int getLBuyinChip();
+    long getLBuyinChip();
 
     /**
      * <code>optional int64 lBuyinClubId = 7;</code>
@@ -6960,7 +6960,7 @@ public final class TexasPokerCowBoy {
             }
             case 48: {
               bitField0_ |= 0x00000010;
-              lBuyinChip_ = input.readInt32();
+              lBuyinChip_ = input.readInt64();
               break;
             }
             case 56: {
@@ -7144,9 +7144,9 @@ public final class TexasPokerCowBoy {
     }
 
     public static final int LBUYINCHIP_FIELD_NUMBER = 6;
-    private int lBuyinChip_;
+    private long lBuyinChip_;
     /**
-     * <code>optional int32 lBuyinChip = 6;</code>
+     * <code>optional int64 lBuyinChip = 6;</code>
      *
      * <pre>
      * 玩家带入数量，用于断线重连
@@ -7156,13 +7156,13 @@ public final class TexasPokerCowBoy {
       return ((bitField0_ & 0x00000010) == 0x00000010);
     }
     /**
-     * <code>optional int32 lBuyinChip = 6;</code>
+     * <code>optional int64 lBuyinChip = 6;</code>
      *
      * <pre>
      * 玩家带入数量，用于断线重连
      * </pre>
      */
-    public int getLBuyinChip() {
+    public long getLBuyinChip() {
       return lBuyinChip_;
     }
 
@@ -7319,7 +7319,7 @@ public final class TexasPokerCowBoy {
       lRoomId_ = 0L;
       lRemainChip_ = 0L;
       bBuyin_ = 0;
-      lBuyinChip_ = 0;
+      lBuyinChip_ = 0L;
       lBuyinClubId_ = 0L;
       bWaitingBuyinConfirmation_ = 0;
       lBuyinTime_ = 0L;
@@ -7371,7 +7371,7 @@ public final class TexasPokerCowBoy {
         output.writeInt32(4, bBuyin_);
       }
       if (((bitField0_ & 0x00000010) == 0x00000010)) {
-        output.writeInt32(6, lBuyinChip_);
+        output.writeInt64(6, lBuyinChip_);
       }
       if (((bitField0_ & 0x00000020) == 0x00000020)) {
         output.writeInt64(7, lBuyinClubId_);
@@ -7418,7 +7418,7 @@ public final class TexasPokerCowBoy {
       }
       if (((bitField0_ & 0x00000010) == 0x00000010)) {
         size += com.google.protobuf.CodedOutputStream
-          .computeInt32Size(6, lBuyinChip_);
+          .computeInt64Size(6, lBuyinChip_);
       }
       if (((bitField0_ & 0x00000020) == 0x00000020)) {
         size += com.google.protobuf.CodedOutputStream
@@ -7579,7 +7579,7 @@ public final class TexasPokerCowBoy {
         bitField0_ = (bitField0_ & ~0x00000004);
         bBuyin_ = 0;
         bitField0_ = (bitField0_ & ~0x00000008);
-        lBuyinChip_ = 0;
+        lBuyinChip_ = 0L;
         bitField0_ = (bitField0_ & ~0x00000010);
         lBuyinClubId_ = 0L;
         bitField0_ = (bitField0_ & ~0x00000020);
@@ -8067,9 +8067,9 @@ public final class TexasPokerCowBoy {
         return this;
       }
 
-      private int lBuyinChip_ ;
+      private long lBuyinChip_ ;
       /**
-       * <code>optional int32 lBuyinChip = 6;</code>
+       * <code>optional int64 lBuyinChip = 6;</code>
        *
        * <pre>
        * 玩家带入数量，用于断线重连
@@ -8079,30 +8079,30 @@ public final class TexasPokerCowBoy {
         return ((bitField0_ & 0x00000010) == 0x00000010);
       }
       /**
-       * <code>optional int32 lBuyinChip = 6;</code>
+       * <code>optional int64 lBuyinChip = 6;</code>
        *
        * <pre>
        * 玩家带入数量，用于断线重连
        * </pre>
        */
-      public int getLBuyinChip() {
+      public long getLBuyinChip() {
         return lBuyinChip_;
       }
       /**
-       * <code>optional int32 lBuyinChip = 6;</code>
+       * <code>optional int64 lBuyinChip = 6;</code>
        *
        * <pre>
        * 玩家带入数量，用于断线重连
        * </pre>
        */
-      public Builder setLBuyinChip(int value) {
+      public Builder setLBuyinChip(long value) {
         bitField0_ |= 0x00000010;
         lBuyinChip_ = value;
         onChanged();
         return this;
       }
       /**
-       * <code>optional int32 lBuyinChip = 6;</code>
+       * <code>optional int64 lBuyinChip = 6;</code>
        *
        * <pre>
        * 玩家带入数量，用于断线重连
@@ -8110,7 +8110,7 @@ public final class TexasPokerCowBoy {
        */
       public Builder clearLBuyinChip() {
         bitField0_ = (bitField0_ & ~0x00000010);
-        lBuyinChip_ = 0;
+        lBuyinChip_ = 0L;
         onChanged();
         return this;
       }
@@ -34535,7 +34535,7 @@ public final class TexasPokerCowBoy {
       "\n\021stUserBaseInfoNet\030\001 \002(\0132\033.texaspoker.U",
       "serBaseInfoNet\022\017\n\007lRoomId\030\002 \002(\003\022\023\n\013lRema" +
       "inChip\030\003 \001(\003\022\016\n\006bBuyin\030\004 \001(\005\022\022\n\nlBuyinCh" +
-      "ip\030\006 \001(\005\022\024\n\014lBuyinClubId\030\007 \001(\003\022!\n\031bWaiti" +
+      "ip\030\006 \001(\003\022\024\n\014lBuyinClubId\030\007 \001(\003\022!\n\031bWaiti" +
       "ngBuyinConfirmation\030\010 \001(\005\022\022\n\nlBuyinTime\030" +
       "\t \001(\003\022\033\n\023lCurrentHandWinChip\030\n \001(\003\0224\n\020st" +
       "CowBoyBetInfos\030\013 \001(\0132\032.texaspoker.CowBoy" +

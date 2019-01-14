@@ -2094,7 +2094,7 @@ static CowBoyHandResultInfo* defaultCowBoyHandResultInfoInstance = nil;
 @property SInt64 lRoomId;
 @property SInt64 lRemainChip;
 @property SInt32 bBuyin;
-@property SInt32 lBuyinChip;
+@property SInt64 lBuyinChip;
 @property SInt64 lBuyinClubId;
 @property SInt32 bWaitingBuyinConfirmation;
 @property SInt64 lBuyinTime;
@@ -2188,7 +2188,7 @@ static CowBoyHandResultInfo* defaultCowBoyHandResultInfoInstance = nil;
     self.lRoomId = 0L;
     self.lRemainChip = 0L;
     self.bBuyin = 0;
-    self.lBuyinChip = 0;
+    self.lBuyinChip = 0L;
     self.lBuyinClubId = 0L;
     self.bWaitingBuyinConfirmation = 0;
     self.lBuyinTime = 0L;
@@ -2241,7 +2241,7 @@ static CowBoyUserGameInfoNet* defaultCowBoyUserGameInfoNetInstance = nil;
     [output writeInt32:4 value:self.bBuyin];
   }
   if (self.hasLBuyinChip) {
-    [output writeInt32:6 value:self.lBuyinChip];
+    [output writeInt64:6 value:self.lBuyinChip];
   }
   if (self.hasLBuyinClubId) {
     [output writeInt64:7 value:self.lBuyinClubId];
@@ -2283,7 +2283,7 @@ static CowBoyUserGameInfoNet* defaultCowBoyUserGameInfoNetInstance = nil;
     size_ += computeInt32Size(4, self.bBuyin);
   }
   if (self.hasLBuyinChip) {
-    size_ += computeInt32Size(6, self.lBuyinChip);
+    size_ += computeInt64Size(6, self.lBuyinChip);
   }
   if (self.hasLBuyinClubId) {
     size_ += computeInt64Size(7, self.lBuyinClubId);
@@ -2354,7 +2354,7 @@ static CowBoyUserGameInfoNet* defaultCowBoyUserGameInfoNetInstance = nil;
     [output appendFormat:@"%@%@: %@\n", indent, @"bBuyin", [NSNumber numberWithInteger:self.bBuyin]];
   }
   if (self.hasLBuyinChip) {
-    [output appendFormat:@"%@%@: %@\n", indent, @"lBuyinChip", [NSNumber numberWithInteger:self.lBuyinChip]];
+    [output appendFormat:@"%@%@: %@\n", indent, @"lBuyinChip", [NSNumber numberWithLongLong:self.lBuyinChip]];
   }
   if (self.hasLBuyinClubId) {
     [output appendFormat:@"%@%@: %@\n", indent, @"lBuyinClubId", [NSNumber numberWithLongLong:self.lBuyinClubId]];
@@ -2427,7 +2427,7 @@ static CowBoyUserGameInfoNet* defaultCowBoyUserGameInfoNetInstance = nil;
     hashCode = hashCode * 31 + [[NSNumber numberWithInteger:self.bBuyin] hash];
   }
   if (self.hasLBuyinChip) {
-    hashCode = hashCode * 31 + [[NSNumber numberWithInteger:self.lBuyinChip] hash];
+    hashCode = hashCode * 31 + [[NSNumber numberWithLongLong:self.lBuyinChip] hash];
   }
   if (self.hasLBuyinClubId) {
     hashCode = hashCode * 31 + [[NSNumber numberWithLongLong:self.lBuyinClubId] hash];
@@ -2566,7 +2566,7 @@ static CowBoyUserGameInfoNet* defaultCowBoyUserGameInfoNetInstance = nil;
         break;
       }
       case 48: {
-        [self setLBuyinChip:[input readInt32]];
+        [self setLBuyinChip:[input readInt64]];
         break;
       }
       case 56: {
@@ -2682,17 +2682,17 @@ static CowBoyUserGameInfoNet* defaultCowBoyUserGameInfoNetInstance = nil;
 - (BOOL) hasLBuyinChip {
   return result.hasLBuyinChip;
 }
-- (SInt32) lBuyinChip {
+- (SInt64) lBuyinChip {
   return result.lBuyinChip;
 }
-- (CowBoyUserGameInfoNetBuilder*) setLBuyinChip:(SInt32) value {
+- (CowBoyUserGameInfoNetBuilder*) setLBuyinChip:(SInt64) value {
   result.hasLBuyinChip = YES;
   result.lBuyinChip = value;
   return self;
 }
 - (CowBoyUserGameInfoNetBuilder*) clearLBuyinChip {
   result.hasLBuyinChip = NO;
-  result.lBuyinChip = 0;
+  result.lBuyinChip = 0L;
   return self;
 }
 - (BOOL) hasLBuyinClubId {
