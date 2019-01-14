@@ -357,6 +357,7 @@
 @private
   BOOL hasLFromClubCreatorNameUuid_:1;
   BOOL hasBClubManager_:1;
+  BOOL hasBCredit_:1;
   BOOL hasSFromClubName_:1;
   BOOL hasSFromClubUrl_:1;
   BOOL hasSFromClubCreatorName_:1;
@@ -365,6 +366,7 @@
   BOOL hasStCrbBillInfoNet_:1;
   SInt64 lFromClubCreatorNameUuid;
   SInt32 bClubManager;
+  SInt32 bCredit;
   NSString* sFromClubName;
   NSString* sFromClubUrl;
   NSString* sFromClubCreatorName;
@@ -380,6 +382,7 @@
 - (BOOL) hasLFromClubCreatorNameUuid;
 - (BOOL) hasSBillUrl;
 - (BOOL) hasSBillShareUrl;
+- (BOOL) hasBCredit;
 @property (readonly, strong) CrbBillInfoNet* stCrbBillInfoNet;
 @property (readonly) SInt32 bClubManager;
 @property (readonly, strong) NSString* sFromClubName;
@@ -388,6 +391,7 @@
 @property (readonly) SInt64 lFromClubCreatorNameUuid;
 @property (readonly, strong) NSString* sBillUrl;
 @property (readonly, strong) NSString* sBillShareUrl;
+@property (readonly) SInt32 bCredit;
 
 + (CrbBillBaseInfoNet*) defaultInstance;
 - (CrbBillBaseInfoNet*) defaultInstance;
@@ -465,6 +469,11 @@
 - (NSString*) sBillShareUrl;
 - (CrbBillBaseInfoNetBuilder*) setSBillShareUrl:(NSString*) value;
 - (CrbBillBaseInfoNetBuilder*) clearSBillShareUrl;
+
+- (BOOL) hasBCredit;
+- (SInt32) bCredit;
+- (CrbBillBaseInfoNetBuilder*) setBCredit:(SInt32) value;
+- (CrbBillBaseInfoNetBuilder*) clearBCredit;
 @end
 
 @interface UserCrbBillInfoNet : PBGeneratedMessage {

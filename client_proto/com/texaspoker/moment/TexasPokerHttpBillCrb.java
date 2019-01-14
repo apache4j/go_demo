@@ -3664,6 +3664,23 @@ public final class TexasPokerHttpBillCrb {
      */
     com.google.protobuf.ByteString
         getSBillShareUrlBytes();
+
+    /**
+     * <code>optional int32 bCredit = 9;</code>
+     *
+     * <pre>
+     * 默认为0,非授信牌局账单 1授信牌局账单
+     * </pre>
+     */
+    boolean hasBCredit();
+    /**
+     * <code>optional int32 bCredit = 9;</code>
+     *
+     * <pre>
+     * 默认为0,非授信牌局账单 1授信牌局账单
+     * </pre>
+     */
+    int getBCredit();
   }
   /**
    * Protobuf type {@code texaspoker.CrbBillBaseInfoNet}
@@ -3772,6 +3789,11 @@ public final class TexasPokerHttpBillCrb {
               com.google.protobuf.ByteString bs = input.readBytes();
               bitField0_ |= 0x00000080;
               sBillShareUrl_ = bs;
+              break;
+            }
+            case 72: {
+              bitField0_ |= 0x00000100;
+              bCredit_ = input.readInt32();
               break;
             }
           }
@@ -4163,6 +4185,29 @@ public final class TexasPokerHttpBillCrb {
       }
     }
 
+    public static final int BCREDIT_FIELD_NUMBER = 9;
+    private int bCredit_;
+    /**
+     * <code>optional int32 bCredit = 9;</code>
+     *
+     * <pre>
+     * 默认为0,非授信牌局账单 1授信牌局账单
+     * </pre>
+     */
+    public boolean hasBCredit() {
+      return ((bitField0_ & 0x00000100) == 0x00000100);
+    }
+    /**
+     * <code>optional int32 bCredit = 9;</code>
+     *
+     * <pre>
+     * 默认为0,非授信牌局账单 1授信牌局账单
+     * </pre>
+     */
+    public int getBCredit() {
+      return bCredit_;
+    }
+
     private void initFields() {
       stCrbBillInfoNet_ = com.texaspoker.moment.TexasPokerHttpBillCrb.CrbBillInfoNet.getDefaultInstance();
       bClubManager_ = 0;
@@ -4172,6 +4217,7 @@ public final class TexasPokerHttpBillCrb {
       lFromClubCreatorNameUuid_ = 0L;
       sBillUrl_ = "";
       sBillShareUrl_ = "";
+      bCredit_ = 0;
     }
     private byte memoizedIsInitialized = -1;
     public final boolean isInitialized() {
@@ -4216,6 +4262,9 @@ public final class TexasPokerHttpBillCrb {
       if (((bitField0_ & 0x00000080) == 0x00000080)) {
         output.writeBytes(8, getSBillShareUrlBytes());
       }
+      if (((bitField0_ & 0x00000100) == 0x00000100)) {
+        output.writeInt32(9, bCredit_);
+      }
       getUnknownFields().writeTo(output);
     }
 
@@ -4256,6 +4305,10 @@ public final class TexasPokerHttpBillCrb {
       if (((bitField0_ & 0x00000080) == 0x00000080)) {
         size += com.google.protobuf.CodedOutputStream
           .computeBytesSize(8, getSBillShareUrlBytes());
+      }
+      if (((bitField0_ & 0x00000100) == 0x00000100)) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeInt32Size(9, bCredit_);
       }
       size += getUnknownFields().getSerializedSize();
       memoizedSerializedSize = size;
@@ -4399,6 +4452,8 @@ public final class TexasPokerHttpBillCrb {
         bitField0_ = (bitField0_ & ~0x00000040);
         sBillShareUrl_ = "";
         bitField0_ = (bitField0_ & ~0x00000080);
+        bCredit_ = 0;
+        bitField0_ = (bitField0_ & ~0x00000100);
         return this;
       }
 
@@ -4463,6 +4518,10 @@ public final class TexasPokerHttpBillCrb {
           to_bitField0_ |= 0x00000080;
         }
         result.sBillShareUrl_ = sBillShareUrl_;
+        if (((from_bitField0_ & 0x00000100) == 0x00000100)) {
+          to_bitField0_ |= 0x00000100;
+        }
+        result.bCredit_ = bCredit_;
         result.bitField0_ = to_bitField0_;
         onBuilt();
         return result;
@@ -4512,6 +4571,9 @@ public final class TexasPokerHttpBillCrb {
           bitField0_ |= 0x00000080;
           sBillShareUrl_ = other.sBillShareUrl_;
           onChanged();
+        }
+        if (other.hasBCredit()) {
+          setBCredit(other.getBCredit());
         }
         this.mergeUnknownFields(other.getUnknownFields());
         return this;
@@ -5290,6 +5352,54 @@ public final class TexasPokerHttpBillCrb {
   }
   bitField0_ |= 0x00000080;
         sBillShareUrl_ = value;
+        onChanged();
+        return this;
+      }
+
+      private int bCredit_ ;
+      /**
+       * <code>optional int32 bCredit = 9;</code>
+       *
+       * <pre>
+       * 默认为0,非授信牌局账单 1授信牌局账单
+       * </pre>
+       */
+      public boolean hasBCredit() {
+        return ((bitField0_ & 0x00000100) == 0x00000100);
+      }
+      /**
+       * <code>optional int32 bCredit = 9;</code>
+       *
+       * <pre>
+       * 默认为0,非授信牌局账单 1授信牌局账单
+       * </pre>
+       */
+      public int getBCredit() {
+        return bCredit_;
+      }
+      /**
+       * <code>optional int32 bCredit = 9;</code>
+       *
+       * <pre>
+       * 默认为0,非授信牌局账单 1授信牌局账单
+       * </pre>
+       */
+      public Builder setBCredit(int value) {
+        bitField0_ |= 0x00000100;
+        bCredit_ = value;
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>optional int32 bCredit = 9;</code>
+       *
+       * <pre>
+       * 默认为0,非授信牌局账单 1授信牌局账单
+       * </pre>
+       */
+      public Builder clearBCredit() {
+        bitField0_ = (bitField0_ & ~0x00000100);
+        bCredit_ = 0;
         onChanged();
         return this;
       }
@@ -15005,48 +15115,49 @@ public final class TexasPokerHttpBillCrb {
       "\t\022\023\n\013lFromRoomId\030\020 \001(\003\022\027\n\017lSyncedLeagueI" +
       "d\030\021 \001(\003\022\031\n\021sSyncedLeagueName\030\022 \001(\t\022\025\n\rlP" +
       "rofitStacks\030\023 \001(\003\022\021\n\tlMaxPoint\030\024 \001(\003\022\022\n\n" +
-      "lPotResult\030\025 \001(\003\"\366\001\n\022CrbBillBaseInfoNet\022" +
+      "lPotResult\030\025 \001(\003\"\207\002\n\022CrbBillBaseInfoNet\022" +
       "4\n\020stCrbBillInfoNet\030\001 \001(\0132\032.texaspoker.C" +
       "rbBillInfoNet\022\024\n\014bClubManager\030\002 \001(\005\022\025\n\rs" +
       "FromClubName\030\003 \001(\t\022\024\n\014sFromClubUrl\030\004 \001(\t",
       "\022\034\n\024sFromClubCreatorName\030\005 \001(\t\022 \n\030lFromC" +
       "lubCreatorNameUuid\030\006 \001(\003\022\020\n\010sBillUrl\030\007 \001" +
-      "(\t\022\025\n\rsBillShareUrl\030\010 \001(\t\"\316\001\n\022UserCrbBil" +
-      "lInfoNet\022\014\n\004uuid\030\001 \002(\003\022\027\n\017lTotalBuyStack" +
-      "s\030\002 \001(\003\022\030\n\020lRemainBuyStacks\030\003 \001(\003\022\017\n\007lCl" +
-      "ubId\030\004 \001(\003\022\021\n\tsClubName\030\005 \001(\t\022\017\n\007bDealer" +
-      "\030\006 \001(\005\022\033\n\023lDealerProfitStacks\030\007 \001(\003\022\020\n\010l" +
-      "PotAnte\030\010 \001(\003\022\023\n\013lWinPoolNum\030\t \001(\003\"g\n\023Sh" +
-      "areCrbBillInfoNet\022<\n\024stCrbBillBaseInfoNe" +
-      "t\030\001 \002(\0132\036.texaspoker.CrbBillBaseInfoNet\022",
-      "\022\n\nlShareUuid\030\002 \001(\003\"9\n\030CSGetCrbBillInfoB" +
-      "yRoomID\022\014\n\004uuid\030\001 \002(\003\022\017\n\007lRoomID\030\002 \001(\003\"\271" +
-      "\002\n\033SCGetCrbBillInfoByRoomIDRsp\022-\n\010eErrCo" +
-      "de\030\001 \002(\0162\033.texaspoker.ERROR_CODE_TYPE\022<\n" +
-      "\024stCrbBillBaseInfoNet\030\002 \001(\0132\036.texaspoker" +
-      ".CrbBillBaseInfoNet\022+\n\006vPlays\030\003 \003(\0132\033.te" +
-      "xaspoker.UserBaseInfoNet\0224\n\017vStandBysOnl" +
-      "ine\030\004 \003(\0132\033.texaspoker.UserBaseInfoNet\0225" +
-      "\n\020vStandBysOffline\030\005 \003(\0132\033.texaspoker.Us" +
-      "erBaseInfoNet\022\023\n\013lGameRoomID\030\006 \001(\003\"0\n\017CS",
-      "RemoveCrbBill\022\017\n\007lBillID\030\001 \002(\003\022\014\n\004uuid\030\002" +
-      " \002(\003\"T\n\022SCRemoveCrbBillRsp\022-\n\010eErrCode\030\001" +
-      " \002(\0162\033.texaspoker.ERROR_CODE_TYPE\022\017\n\007lBi" +
-      "llID\030\002 \001(\003\"j\n\021CSGetCrbBillInfos\022\014\n\004uuid\030" +
-      "\001 \002(\003\022\017\n\007lClubId\030\002 \001(\003\022\023\n\013lNewestTime\030\003 " +
-      "\001(\003\022\014\n\004iNum\030\004 \001(\005\022\023\n\013sTimeZoneId\030\005 \002(\t\"\266" +
-      "\001\n\024SCGetCrbBillInfosRsp\022-\n\010eErrCode\030\001 \002(" +
-      "\0162\033.texaspoker.ERROR_CODE_TYPE\022\017\n\007lClubI" +
-      "d\030\002 \001(\003\022\014\n\004iNum\030\003 \001(\005\022;\n\023vCrbBillBaseInf" +
-      "oNet\030\004 \003(\0132\036.texaspoker.CrbBillBaseInfoN",
-      "et\022\023\n\013lNewestTime\030\005 \001(\003\"M\n\030CSGetCrbBillI" +
-      "nfoByBillID\022\014\n\004uuid\030\001 \002(\003\022\017\n\007lBillID\030\002 \002" +
-      "(\003\022\022\n\niShareFlag\030\003 \001(\005\"\236\001\n\033SCGetCrbBillI" +
-      "nfoByBillIDRsp\022-\n\010eErrCode\030\001 \002(\0162\033.texas" +
-      "poker.ERROR_CODE_TYPE\022<\n\024stCrbBillBaseIn" +
-      "foNet\030\002 \001(\0132\036.texaspoker.CrbBillBaseInfo" +
-      "Net\022\022\n\niShareFlag\030\003 \001(\005B.\n\025com.texaspoke" +
-      "r.momentB\025TexasPokerHttpBillCrb"
+      "(\t\022\025\n\rsBillShareUrl\030\010 \001(\t\022\017\n\007bCredit\030\t \001" +
+      "(\005\"\316\001\n\022UserCrbBillInfoNet\022\014\n\004uuid\030\001 \002(\003\022" +
+      "\027\n\017lTotalBuyStacks\030\002 \001(\003\022\030\n\020lRemainBuySt" +
+      "acks\030\003 \001(\003\022\017\n\007lClubId\030\004 \001(\003\022\021\n\tsClubName" +
+      "\030\005 \001(\t\022\017\n\007bDealer\030\006 \001(\005\022\033\n\023lDealerProfit" +
+      "Stacks\030\007 \001(\003\022\020\n\010lPotAnte\030\010 \001(\003\022\023\n\013lWinPo" +
+      "olNum\030\t \001(\003\"g\n\023ShareCrbBillInfoNet\022<\n\024st" +
+      "CrbBillBaseInfoNet\030\001 \002(\0132\036.texaspoker.Cr",
+      "bBillBaseInfoNet\022\022\n\nlShareUuid\030\002 \001(\003\"9\n\030" +
+      "CSGetCrbBillInfoByRoomID\022\014\n\004uuid\030\001 \002(\003\022\017" +
+      "\n\007lRoomID\030\002 \001(\003\"\271\002\n\033SCGetCrbBillInfoByRo" +
+      "omIDRsp\022-\n\010eErrCode\030\001 \002(\0162\033.texaspoker.E" +
+      "RROR_CODE_TYPE\022<\n\024stCrbBillBaseInfoNet\030\002" +
+      " \001(\0132\036.texaspoker.CrbBillBaseInfoNet\022+\n\006" +
+      "vPlays\030\003 \003(\0132\033.texaspoker.UserBaseInfoNe" +
+      "t\0224\n\017vStandBysOnline\030\004 \003(\0132\033.texaspoker." +
+      "UserBaseInfoNet\0225\n\020vStandBysOffline\030\005 \003(" +
+      "\0132\033.texaspoker.UserBaseInfoNet\022\023\n\013lGameR",
+      "oomID\030\006 \001(\003\"0\n\017CSRemoveCrbBill\022\017\n\007lBillI" +
+      "D\030\001 \002(\003\022\014\n\004uuid\030\002 \002(\003\"T\n\022SCRemoveCrbBill" +
+      "Rsp\022-\n\010eErrCode\030\001 \002(\0162\033.texaspoker.ERROR" +
+      "_CODE_TYPE\022\017\n\007lBillID\030\002 \001(\003\"j\n\021CSGetCrbB" +
+      "illInfos\022\014\n\004uuid\030\001 \002(\003\022\017\n\007lClubId\030\002 \001(\003\022" +
+      "\023\n\013lNewestTime\030\003 \001(\003\022\014\n\004iNum\030\004 \001(\005\022\023\n\013sT" +
+      "imeZoneId\030\005 \002(\t\"\266\001\n\024SCGetCrbBillInfosRsp" +
+      "\022-\n\010eErrCode\030\001 \002(\0162\033.texaspoker.ERROR_CO" +
+      "DE_TYPE\022\017\n\007lClubId\030\002 \001(\003\022\014\n\004iNum\030\003 \001(\005\022;" +
+      "\n\023vCrbBillBaseInfoNet\030\004 \003(\0132\036.texaspoker",
+      ".CrbBillBaseInfoNet\022\023\n\013lNewestTime\030\005 \001(\003" +
+      "\"M\n\030CSGetCrbBillInfoByBillID\022\014\n\004uuid\030\001 \002" +
+      "(\003\022\017\n\007lBillID\030\002 \002(\003\022\022\n\niShareFlag\030\003 \001(\005\"" +
+      "\236\001\n\033SCGetCrbBillInfoByBillIDRsp\022-\n\010eErrC" +
+      "ode\030\001 \002(\0162\033.texaspoker.ERROR_CODE_TYPE\022<" +
+      "\n\024stCrbBillBaseInfoNet\030\002 \001(\0132\036.texaspoke" +
+      "r.CrbBillBaseInfoNet\022\022\n\niShareFlag\030\003 \001(\005" +
+      "B.\n\025com.texaspoker.momentB\025TexasPokerHtt" +
+      "pBillCrb"
     };
     com.google.protobuf.Descriptors.FileDescriptor.InternalDescriptorAssigner assigner =
         new com.google.protobuf.Descriptors.FileDescriptor.    InternalDescriptorAssigner() {
@@ -15072,7 +15183,7 @@ public final class TexasPokerHttpBillCrb {
     internal_static_texaspoker_CrbBillBaseInfoNet_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_texaspoker_CrbBillBaseInfoNet_descriptor,
-        new java.lang.String[] { "StCrbBillInfoNet", "BClubManager", "SFromClubName", "SFromClubUrl", "SFromClubCreatorName", "LFromClubCreatorNameUuid", "SBillUrl", "SBillShareUrl", });
+        new java.lang.String[] { "StCrbBillInfoNet", "BClubManager", "SFromClubName", "SFromClubUrl", "SFromClubCreatorName", "LFromClubCreatorNameUuid", "SBillUrl", "SBillShareUrl", "BCredit", });
     internal_static_texaspoker_UserCrbBillInfoNet_descriptor =
       getDescriptor().getMessageTypes().get(2);
     internal_static_texaspoker_UserCrbBillInfoNet_fieldAccessorTable = new

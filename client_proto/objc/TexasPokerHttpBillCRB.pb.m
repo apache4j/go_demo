@@ -1206,6 +1206,7 @@ static CrbBillInfoNet* defaultCrbBillInfoNetInstance = nil;
 @property SInt64 lFromClubCreatorNameUuid;
 @property (strong) NSString* sBillUrl;
 @property (strong) NSString* sBillShareUrl;
+@property SInt32 bCredit;
 @end
 
 @implementation CrbBillBaseInfoNet
@@ -1266,6 +1267,13 @@ static CrbBillInfoNet* defaultCrbBillInfoNetInstance = nil;
   hasSBillShareUrl_ = !!value_;
 }
 @synthesize sBillShareUrl;
+- (BOOL) hasBCredit {
+  return !!hasBCredit_;
+}
+- (void) setHasBCredit:(BOOL) value_ {
+  hasBCredit_ = !!value_;
+}
+@synthesize bCredit;
 - (id) init {
   if ((self = [super init])) {
     self.stCrbBillInfoNet = [CrbBillInfoNet defaultInstance];
@@ -1276,6 +1284,7 @@ static CrbBillInfoNet* defaultCrbBillInfoNetInstance = nil;
     self.lFromClubCreatorNameUuid = 0L;
     self.sBillUrl = @"";
     self.sBillShareUrl = @"";
+    self.bCredit = 0;
   }
   return self;
 }
@@ -1324,6 +1333,9 @@ static CrbBillBaseInfoNet* defaultCrbBillBaseInfoNetInstance = nil;
   if (self.hasSBillShareUrl) {
     [output writeString:8 value:self.sBillShareUrl];
   }
+  if (self.hasBCredit) {
+    [output writeInt32:9 value:self.bCredit];
+  }
   [self.unknownFields writeToCodedOutputStream:output];
 }
 - (SInt32) serializedSize {
@@ -1356,6 +1368,9 @@ static CrbBillBaseInfoNet* defaultCrbBillBaseInfoNetInstance = nil;
   }
   if (self.hasSBillShareUrl) {
     size_ += computeStringSize(8, self.sBillShareUrl);
+  }
+  if (self.hasBCredit) {
+    size_ += computeInt32Size(9, self.bCredit);
   }
   size_ += self.unknownFields.serializedSize;
   memoizedSerializedSize = size_;
@@ -1419,6 +1434,9 @@ static CrbBillBaseInfoNet* defaultCrbBillBaseInfoNetInstance = nil;
   if (self.hasSBillShareUrl) {
     [output appendFormat:@"%@%@: %@\n", indent, @"sBillShareUrl", self.sBillShareUrl];
   }
+  if (self.hasBCredit) {
+    [output appendFormat:@"%@%@: %@\n", indent, @"bCredit", [NSNumber numberWithInteger:self.bCredit]];
+  }
   [self.unknownFields writeDescriptionTo:output withIndent:indent];
 }
 - (BOOL) isEqual:(id)other {
@@ -1446,6 +1464,8 @@ static CrbBillBaseInfoNet* defaultCrbBillBaseInfoNetInstance = nil;
       (!self.hasSBillUrl || [self.sBillUrl isEqual:otherMessage.sBillUrl]) &&
       self.hasSBillShareUrl == otherMessage.hasSBillShareUrl &&
       (!self.hasSBillShareUrl || [self.sBillShareUrl isEqual:otherMessage.sBillShareUrl]) &&
+      self.hasBCredit == otherMessage.hasBCredit &&
+      (!self.hasBCredit || self.bCredit == otherMessage.bCredit) &&
       (self.unknownFields == otherMessage.unknownFields || (self.unknownFields != nil && [self.unknownFields isEqual:otherMessage.unknownFields]));
 }
 - (NSUInteger) hash {
@@ -1473,6 +1493,9 @@ static CrbBillBaseInfoNet* defaultCrbBillBaseInfoNetInstance = nil;
   }
   if (self.hasSBillShareUrl) {
     hashCode = hashCode * 31 + [self.sBillShareUrl hash];
+  }
+  if (self.hasBCredit) {
+    hashCode = hashCode * 31 + [[NSNumber numberWithInteger:self.bCredit] hash];
   }
   hashCode = hashCode * 31 + [self.unknownFields hash];
   return hashCode;
@@ -1541,6 +1564,9 @@ static CrbBillBaseInfoNet* defaultCrbBillBaseInfoNetInstance = nil;
   if (other.hasSBillShareUrl) {
     [self setSBillShareUrl:other.sBillShareUrl];
   }
+  if (other.hasBCredit) {
+    [self setBCredit:other.bCredit];
+  }
   [self mergeUnknownFields:other.unknownFields];
   return self;
 }
@@ -1597,6 +1623,10 @@ static CrbBillBaseInfoNet* defaultCrbBillBaseInfoNetInstance = nil;
       }
       case 66: {
         [self setSBillShareUrl:[input readString]];
+        break;
+      }
+      case 72: {
+        [self setBCredit:[input readInt32]];
         break;
       }
     }
@@ -1742,6 +1772,22 @@ static CrbBillBaseInfoNet* defaultCrbBillBaseInfoNetInstance = nil;
 - (CrbBillBaseInfoNetBuilder*) clearSBillShareUrl {
   result.hasSBillShareUrl = NO;
   result.sBillShareUrl = @"";
+  return self;
+}
+- (BOOL) hasBCredit {
+  return result.hasBCredit;
+}
+- (SInt32) bCredit {
+  return result.bCredit;
+}
+- (CrbBillBaseInfoNetBuilder*) setBCredit:(SInt32) value {
+  result.hasBCredit = YES;
+  result.bCredit = value;
+  return self;
+}
+- (CrbBillBaseInfoNetBuilder*) clearBCredit {
+  result.hasBCredit = NO;
+  result.bCredit = 0;
   return self;
 }
 @end
