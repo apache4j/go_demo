@@ -2,6 +2,7 @@
 
 import "client_proto/TexasPokerHttpBillCowBoy.proto";
 import "client_proto/TexasPokerCommon.proto";
+import "client_proto/TexasPokerCowBoy.proto";
 
 package texaspoker;
 
@@ -15,7 +16,7 @@ message GetCowBoyRoomInfoRequest {
 
 message GetCowBoyRoomInfoResponse {
     required int32 iErrorCode = 1;                                  // 内部唯一标识，未注册填0
-    optional CowBoyBillInfoNet stCowBoyBillInfoNet = 2;           // 返回值
+    optional CowBoyGameRoomInfo stCowBoyGameRoomInfo = 2;           // 返回值
 };
 
 message GetCowBoyBillInfoRequest {
