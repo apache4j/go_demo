@@ -106,7 +106,7 @@ message CowBoyUserGameInfoNet {
     required int64 lRoomId = 2;                                         // 所在房间 ID，用于断线重连
     optional int64 lRemainChip = 3;                                     // 玩家剩余筹码，用于断线重连
     optional int32 bBuyin = 4;                                          // 玩家是否可带入，用于断线重连
-    optional int32 lBuyinChip = 6;                                      // 玩家带入数量，用于断线重连
+    optional int64 lBuyinChip = 6;                                      // 玩家带入数量，用于断线重连
     optional int64 lBuyinClubId = 7;                                    // 带入所在的俱乐部
     optional int32 bWaitingBuyinConfirmation = 8;                       // 是否处于等待房主确认带入请求状态
     optional int64 lBuyinTime = 9;                                      // 发起请求带入的时间
