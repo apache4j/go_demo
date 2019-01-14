@@ -814,17 +814,28 @@ message UpddateCreditClubFrozenResponse{
 
 
 //设置最大买入和允许亏损
-message SetLoseAndBuyInThresholdRequest{
+message SetLoseThresholdRequest{
     required int64 lClubID = 1;
     required int64 lLeagueID =2; 
-    optional int64 lAllowloseNum = 3;                                   //-1 不修改   100 倍
-    optional int64 lMostbuyinNum = 4;                                   //-1 不修改   100 倍
+    optional int64 lAllowloseNum = 3;                                   //当前值为默认值时 lAllowloseNum为要设置为改置  当前不为默认值 lAllowloseNum 为增量操作。  
     
 }
-message SetLoseAndBuyInThresholdResponse{
+message SetLoseThresholdResponse{
      required int32 iErrorCode = 1;                                      //成功码 0成功
      optional ClubBaseInfo stClubBaseInfo = 2;                           //俱乐部信息  
 }
+
+message SetBuyInThresholdRequest{
+    required int64 lClubID = 1;
+    required int64 lLeagueID =2; 
+    optional int64 lMostbuyinNum = 3;                                   //-1 不修改   100 倍
+    
+}
+message SetBuyInThresholdResponse{
+     required int32 iErrorCode = 1;                                      //成功码 0成功
+     optional ClubBaseInfo stClubBaseInfo = 2;                           //俱乐部信息  
+}
+
 
 
 //设置加勒比分成比例
