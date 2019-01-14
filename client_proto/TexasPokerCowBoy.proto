@@ -187,6 +187,7 @@ message SCBuyChipInCowBoyGameRoomRsp{
     optional int64 lClubId = 4;                                         // 带入归属俱乐部
     optional CowBoyGameRoomInfo stCowBoyGameRoomInfo = 5;               // 最新的房间信息  
     optional int64 lCreditCoin=6;                                       // 玩家联盟币余额
+    optional UserBaseInfoNet stUserBaseInfoNet = 7;                     // 最新的创建玩家数据
 }
 
 // 加入牛仔游戏

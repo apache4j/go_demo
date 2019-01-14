@@ -2141,12 +2141,14 @@ BOOL WIN_STATEIsValidValue(WIN_STATE value);
   BOOL hasLClubId_:1;
   BOOL hasLCreditCoin_:1;
   BOOL hasStCowBoyGameRoomInfo_:1;
+  BOOL hasStUserBaseInfoNet_:1;
   BOOL hasEErrCode_:1;
   SInt64 uuid;
   SInt64 lGameRoomId;
   SInt64 lClubId;
   SInt64 lCreditCoin;
   CowBoyGameRoomInfo* stCowBoyGameRoomInfo;
+  UserBaseInfoNet* stUserBaseInfoNet;
   ERROR_CODE_TYPE eErrCode;
 }
 - (BOOL) hasEErrCode;
@@ -2155,12 +2157,14 @@ BOOL WIN_STATEIsValidValue(WIN_STATE value);
 - (BOOL) hasLClubId;
 - (BOOL) hasStCowBoyGameRoomInfo;
 - (BOOL) hasLCreditCoin;
+- (BOOL) hasStUserBaseInfoNet;
 @property (readonly) ERROR_CODE_TYPE eErrCode;
 @property (readonly) SInt64 uuid;
 @property (readonly) SInt64 lGameRoomId;
 @property (readonly) SInt64 lClubId;
 @property (readonly, strong) CowBoyGameRoomInfo* stCowBoyGameRoomInfo;
 @property (readonly) SInt64 lCreditCoin;
+@property (readonly, strong) UserBaseInfoNet* stUserBaseInfoNet;
 
 + (SCBuyChipInCowBoyGameRoomRsp*) defaultInstance;
 - (SCBuyChipInCowBoyGameRoomRsp*) defaultInstance;
@@ -2228,6 +2232,13 @@ BOOL WIN_STATEIsValidValue(WIN_STATE value);
 - (SInt64) lCreditCoin;
 - (SCBuyChipInCowBoyGameRoomRspBuilder*) setLCreditCoin:(SInt64) value;
 - (SCBuyChipInCowBoyGameRoomRspBuilder*) clearLCreditCoin;
+
+- (BOOL) hasStUserBaseInfoNet;
+- (UserBaseInfoNet*) stUserBaseInfoNet;
+- (SCBuyChipInCowBoyGameRoomRspBuilder*) setStUserBaseInfoNet:(UserBaseInfoNet*) value;
+- (SCBuyChipInCowBoyGameRoomRspBuilder*) setStUserBaseInfoNetBuilder:(UserBaseInfoNetBuilder*) builderForValue;
+- (SCBuyChipInCowBoyGameRoomRspBuilder*) mergeStUserBaseInfoNet:(UserBaseInfoNet*) value;
+- (SCBuyChipInCowBoyGameRoomRspBuilder*) clearStUserBaseInfoNet;
 @end
 
 @interface CSJoinCowBoyGameRoom : PBGeneratedMessage {

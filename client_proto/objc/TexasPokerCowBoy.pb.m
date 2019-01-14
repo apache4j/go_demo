@@ -5840,6 +5840,7 @@ static CSBuyChipInCowBoyGameRoom* defaultCSBuyChipInCowBoyGameRoomInstance = nil
 @property SInt64 lClubId;
 @property (strong) CowBoyGameRoomInfo* stCowBoyGameRoomInfo;
 @property SInt64 lCreditCoin;
+@property (strong) UserBaseInfoNet* stUserBaseInfoNet;
 @end
 
 @implementation SCBuyChipInCowBoyGameRoomRsp
@@ -5886,6 +5887,13 @@ static CSBuyChipInCowBoyGameRoom* defaultCSBuyChipInCowBoyGameRoomInstance = nil
   hasLCreditCoin_ = !!value_;
 }
 @synthesize lCreditCoin;
+- (BOOL) hasStUserBaseInfoNet {
+  return !!hasStUserBaseInfoNet_;
+}
+- (void) setHasStUserBaseInfoNet:(BOOL) value_ {
+  hasStUserBaseInfoNet_ = !!value_;
+}
+@synthesize stUserBaseInfoNet;
 - (id) init {
   if ((self = [super init])) {
     self.eErrCode = ERROR_CODE_TYPEErrorCodeTypeSuccess;
@@ -5894,6 +5902,7 @@ static CSBuyChipInCowBoyGameRoom* defaultCSBuyChipInCowBoyGameRoomInstance = nil
     self.lClubId = 0L;
     self.stCowBoyGameRoomInfo = [CowBoyGameRoomInfo defaultInstance];
     self.lCreditCoin = 0L;
+    self.stUserBaseInfoNet = [UserBaseInfoNet defaultInstance];
   }
   return self;
 }
@@ -5918,6 +5927,11 @@ static SCBuyChipInCowBoyGameRoomRsp* defaultSCBuyChipInCowBoyGameRoomRspInstance
       return NO;
     }
   }
+  if (self.hasStUserBaseInfoNet) {
+    if (!self.stUserBaseInfoNet.isInitialized) {
+      return NO;
+    }
+  }
   return YES;
 }
 - (void) writeToCodedOutputStream:(PBCodedOutputStream*) output {
@@ -5938,6 +5952,9 @@ static SCBuyChipInCowBoyGameRoomRsp* defaultSCBuyChipInCowBoyGameRoomRspInstance
   }
   if (self.hasLCreditCoin) {
     [output writeInt64:6 value:self.lCreditCoin];
+  }
+  if (self.hasStUserBaseInfoNet) {
+    [output writeMessage:7 value:self.stUserBaseInfoNet];
   }
   [self.unknownFields writeToCodedOutputStream:output];
 }
@@ -5965,6 +5982,9 @@ static SCBuyChipInCowBoyGameRoomRsp* defaultSCBuyChipInCowBoyGameRoomRspInstance
   }
   if (self.hasLCreditCoin) {
     size_ += computeInt64Size(6, self.lCreditCoin);
+  }
+  if (self.hasStUserBaseInfoNet) {
+    size_ += computeMessageSize(7, self.stUserBaseInfoNet);
   }
   size_ += self.unknownFields.serializedSize;
   memoizedSerializedSize = size_;
@@ -6022,6 +6042,12 @@ static SCBuyChipInCowBoyGameRoomRsp* defaultSCBuyChipInCowBoyGameRoomRspInstance
   if (self.hasLCreditCoin) {
     [output appendFormat:@"%@%@: %@\n", indent, @"lCreditCoin", [NSNumber numberWithLongLong:self.lCreditCoin]];
   }
+  if (self.hasStUserBaseInfoNet) {
+    [output appendFormat:@"%@%@ {\n", indent, @"stUserBaseInfoNet"];
+    [self.stUserBaseInfoNet writeDescriptionTo:output
+                         withIndent:[NSString stringWithFormat:@"%@  ", indent]];
+    [output appendFormat:@"%@}\n", indent];
+  }
   [self.unknownFields writeDescriptionTo:output withIndent:indent];
 }
 - (BOOL) isEqual:(id)other {
@@ -6045,6 +6071,8 @@ static SCBuyChipInCowBoyGameRoomRsp* defaultSCBuyChipInCowBoyGameRoomRspInstance
       (!self.hasStCowBoyGameRoomInfo || [self.stCowBoyGameRoomInfo isEqual:otherMessage.stCowBoyGameRoomInfo]) &&
       self.hasLCreditCoin == otherMessage.hasLCreditCoin &&
       (!self.hasLCreditCoin || self.lCreditCoin == otherMessage.lCreditCoin) &&
+      self.hasStUserBaseInfoNet == otherMessage.hasStUserBaseInfoNet &&
+      (!self.hasStUserBaseInfoNet || [self.stUserBaseInfoNet isEqual:otherMessage.stUserBaseInfoNet]) &&
       (self.unknownFields == otherMessage.unknownFields || (self.unknownFields != nil && [self.unknownFields isEqual:otherMessage.unknownFields]));
 }
 - (NSUInteger) hash {
@@ -6066,6 +6094,9 @@ static SCBuyChipInCowBoyGameRoomRsp* defaultSCBuyChipInCowBoyGameRoomRspInstance
   }
   if (self.hasLCreditCoin) {
     hashCode = hashCode * 31 + [[NSNumber numberWithLongLong:self.lCreditCoin] hash];
+  }
+  if (self.hasStUserBaseInfoNet) {
+    hashCode = hashCode * 31 + [self.stUserBaseInfoNet hash];
   }
   hashCode = hashCode * 31 + [self.unknownFields hash];
   return hashCode;
@@ -6128,6 +6159,9 @@ static SCBuyChipInCowBoyGameRoomRsp* defaultSCBuyChipInCowBoyGameRoomRspInstance
   if (other.hasLCreditCoin) {
     [self setLCreditCoin:other.lCreditCoin];
   }
+  if (other.hasStUserBaseInfoNet) {
+    [self mergeStUserBaseInfoNet:other.stUserBaseInfoNet];
+  }
   [self mergeUnknownFields:other.unknownFields];
   return self;
 }
@@ -6181,6 +6215,15 @@ static SCBuyChipInCowBoyGameRoomRsp* defaultSCBuyChipInCowBoyGameRoomRspInstance
       }
       case 48: {
         [self setLCreditCoin:[input readInt64]];
+        break;
+      }
+      case 58: {
+        UserBaseInfoNetBuilder* subBuilder = [UserBaseInfoNet builder];
+        if (self.hasStUserBaseInfoNet) {
+          [subBuilder mergeFrom:self.stUserBaseInfoNet];
+        }
+        [input readMessage:subBuilder extensionRegistry:extensionRegistry];
+        [self setStUserBaseInfoNet:[subBuilder buildPartial]];
         break;
       }
     }
@@ -6294,6 +6337,36 @@ static SCBuyChipInCowBoyGameRoomRsp* defaultSCBuyChipInCowBoyGameRoomRspInstance
 - (SCBuyChipInCowBoyGameRoomRspBuilder*) clearLCreditCoin {
   result.hasLCreditCoin = NO;
   result.lCreditCoin = 0L;
+  return self;
+}
+- (BOOL) hasStUserBaseInfoNet {
+  return result.hasStUserBaseInfoNet;
+}
+- (UserBaseInfoNet*) stUserBaseInfoNet {
+  return result.stUserBaseInfoNet;
+}
+- (SCBuyChipInCowBoyGameRoomRspBuilder*) setStUserBaseInfoNet:(UserBaseInfoNet*) value {
+  result.hasStUserBaseInfoNet = YES;
+  result.stUserBaseInfoNet = value;
+  return self;
+}
+- (SCBuyChipInCowBoyGameRoomRspBuilder*) setStUserBaseInfoNetBuilder:(UserBaseInfoNetBuilder*) builderForValue {
+  return [self setStUserBaseInfoNet:[builderForValue build]];
+}
+- (SCBuyChipInCowBoyGameRoomRspBuilder*) mergeStUserBaseInfoNet:(UserBaseInfoNet*) value {
+  if (result.hasStUserBaseInfoNet &&
+      result.stUserBaseInfoNet != [UserBaseInfoNet defaultInstance]) {
+    result.stUserBaseInfoNet =
+      [[[UserBaseInfoNet builderWithPrototype:result.stUserBaseInfoNet] mergeFrom:value] buildPartial];
+  } else {
+    result.stUserBaseInfoNet = value;
+  }
+  result.hasStUserBaseInfoNet = YES;
+  return self;
+}
+- (SCBuyChipInCowBoyGameRoomRspBuilder*) clearStUserBaseInfoNet {
+  result.hasStUserBaseInfoNet = NO;
+  result.stUserBaseInfoNet = [UserBaseInfoNet defaultInstance];
   return self;
 }
 @end
