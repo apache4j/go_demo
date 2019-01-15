@@ -37,7 +37,8 @@ message UserBillInfoNet{
     optional int64 lClubID=7;                               //账单玩家属于那个俱乐部的id
     optional string sClubName=8;                            //账单玩家属于那个俱乐部的名称
     optional int64 lUnloadStacks=9;                         //用户卸下的筹码
-    optional int64 lPlayTime=10;                            //游戏时间
+    optional int64 lPlayTime=10;                            //游戏离桌时间
+    optional int32 iRound=11;                               //玩家玩的轮次
 };
 
 //账单结构

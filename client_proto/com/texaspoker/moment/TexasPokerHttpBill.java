@@ -2045,7 +2045,7 @@ public final class TexasPokerHttpBill {
      * <code>optional int64 lPlayTime = 10;</code>
      *
      * <pre>
-     *游戏时间
+     *游戏离桌时间
      * </pre>
      */
     boolean hasLPlayTime();
@@ -2053,10 +2053,27 @@ public final class TexasPokerHttpBill {
      * <code>optional int64 lPlayTime = 10;</code>
      *
      * <pre>
-     *游戏时间
+     *游戏离桌时间
      * </pre>
      */
     long getLPlayTime();
+
+    /**
+     * <code>optional int32 iRound = 11;</code>
+     *
+     * <pre>
+     *玩家玩的轮次
+     * </pre>
+     */
+    boolean hasIRound();
+    /**
+     * <code>optional int32 iRound = 11;</code>
+     *
+     * <pre>
+     *玩家玩的轮次
+     * </pre>
+     */
+    int getIRound();
   }
   /**
    * Protobuf type {@code texaspoker.UserBillInfoNet}
@@ -2163,6 +2180,11 @@ public final class TexasPokerHttpBill {
             case 80: {
               bitField0_ |= 0x00000200;
               lPlayTime_ = input.readInt64();
+              break;
+            }
+            case 88: {
+              bitField0_ |= 0x00000400;
+              iRound_ = input.readInt32();
               break;
             }
           }
@@ -2449,7 +2471,7 @@ public final class TexasPokerHttpBill {
      * <code>optional int64 lPlayTime = 10;</code>
      *
      * <pre>
-     *游戏时间
+     *游戏离桌时间
      * </pre>
      */
     public boolean hasLPlayTime() {
@@ -2459,11 +2481,34 @@ public final class TexasPokerHttpBill {
      * <code>optional int64 lPlayTime = 10;</code>
      *
      * <pre>
-     *游戏时间
+     *游戏离桌时间
      * </pre>
      */
     public long getLPlayTime() {
       return lPlayTime_;
+    }
+
+    public static final int IROUND_FIELD_NUMBER = 11;
+    private int iRound_;
+    /**
+     * <code>optional int32 iRound = 11;</code>
+     *
+     * <pre>
+     *玩家玩的轮次
+     * </pre>
+     */
+    public boolean hasIRound() {
+      return ((bitField0_ & 0x00000400) == 0x00000400);
+    }
+    /**
+     * <code>optional int32 iRound = 11;</code>
+     *
+     * <pre>
+     *玩家玩的轮次
+     * </pre>
+     */
+    public int getIRound() {
+      return iRound_;
     }
 
     private void initFields() {
@@ -2477,6 +2522,7 @@ public final class TexasPokerHttpBill {
       sClubName_ = "";
       lUnloadStacks_ = 0L;
       lPlayTime_ = 0L;
+      iRound_ = 0;
     }
     private byte memoizedIsInitialized = -1;
     public final boolean isInitialized() {
@@ -2524,6 +2570,9 @@ public final class TexasPokerHttpBill {
       }
       if (((bitField0_ & 0x00000200) == 0x00000200)) {
         output.writeInt64(10, lPlayTime_);
+      }
+      if (((bitField0_ & 0x00000400) == 0x00000400)) {
+        output.writeInt32(11, iRound_);
       }
       getUnknownFields().writeTo(output);
     }
@@ -2573,6 +2622,10 @@ public final class TexasPokerHttpBill {
       if (((bitField0_ & 0x00000200) == 0x00000200)) {
         size += com.google.protobuf.CodedOutputStream
           .computeInt64Size(10, lPlayTime_);
+      }
+      if (((bitField0_ & 0x00000400) == 0x00000400)) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeInt32Size(11, iRound_);
       }
       size += getUnknownFields().getSerializedSize();
       memoizedSerializedSize = size;
@@ -2715,6 +2768,8 @@ public final class TexasPokerHttpBill {
         bitField0_ = (bitField0_ & ~0x00000100);
         lPlayTime_ = 0L;
         bitField0_ = (bitField0_ & ~0x00000200);
+        iRound_ = 0;
+        bitField0_ = (bitField0_ & ~0x00000400);
         return this;
       }
 
@@ -2783,6 +2838,10 @@ public final class TexasPokerHttpBill {
           to_bitField0_ |= 0x00000200;
         }
         result.lPlayTime_ = lPlayTime_;
+        if (((from_bitField0_ & 0x00000400) == 0x00000400)) {
+          to_bitField0_ |= 0x00000400;
+        }
+        result.iRound_ = iRound_;
         result.bitField0_ = to_bitField0_;
         onBuilt();
         return result;
@@ -2830,6 +2889,9 @@ public final class TexasPokerHttpBill {
         }
         if (other.hasLPlayTime()) {
           setLPlayTime(other.getLPlayTime());
+        }
+        if (other.hasIRound()) {
+          setIRound(other.getIRound());
         }
         this.mergeUnknownFields(other.getUnknownFields());
         return this;
@@ -3351,7 +3413,7 @@ public final class TexasPokerHttpBill {
        * <code>optional int64 lPlayTime = 10;</code>
        *
        * <pre>
-       *游戏时间
+       *游戏离桌时间
        * </pre>
        */
       public boolean hasLPlayTime() {
@@ -3361,7 +3423,7 @@ public final class TexasPokerHttpBill {
        * <code>optional int64 lPlayTime = 10;</code>
        *
        * <pre>
-       *游戏时间
+       *游戏离桌时间
        * </pre>
        */
       public long getLPlayTime() {
@@ -3371,7 +3433,7 @@ public final class TexasPokerHttpBill {
        * <code>optional int64 lPlayTime = 10;</code>
        *
        * <pre>
-       *游戏时间
+       *游戏离桌时间
        * </pre>
        */
       public Builder setLPlayTime(long value) {
@@ -3384,12 +3446,60 @@ public final class TexasPokerHttpBill {
        * <code>optional int64 lPlayTime = 10;</code>
        *
        * <pre>
-       *游戏时间
+       *游戏离桌时间
        * </pre>
        */
       public Builder clearLPlayTime() {
         bitField0_ = (bitField0_ & ~0x00000200);
         lPlayTime_ = 0L;
+        onChanged();
+        return this;
+      }
+
+      private int iRound_ ;
+      /**
+       * <code>optional int32 iRound = 11;</code>
+       *
+       * <pre>
+       *玩家玩的轮次
+       * </pre>
+       */
+      public boolean hasIRound() {
+        return ((bitField0_ & 0x00000400) == 0x00000400);
+      }
+      /**
+       * <code>optional int32 iRound = 11;</code>
+       *
+       * <pre>
+       *玩家玩的轮次
+       * </pre>
+       */
+      public int getIRound() {
+        return iRound_;
+      }
+      /**
+       * <code>optional int32 iRound = 11;</code>
+       *
+       * <pre>
+       *玩家玩的轮次
+       * </pre>
+       */
+      public Builder setIRound(int value) {
+        bitField0_ |= 0x00000400;
+        iRound_ = value;
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>optional int32 iRound = 11;</code>
+       *
+       * <pre>
+       *玩家玩的轮次
+       * </pre>
+       */
+      public Builder clearIRound() {
+        bitField0_ = (bitField0_ & ~0x00000400);
+        iRound_ = 0;
         onChanged();
         return this;
       }
@@ -22211,90 +22321,90 @@ public final class TexasPokerHttpBill {
       "\030\010 \002(\003\022\021\n\tlTurnWins\030\t \002(\003\022\027\n\017lSurvivedRi" +
       "vers\030\n \002(\003\022\022\n\nlRiverWins\030\013 \002(\003\022\032\n\022lSurvi",
       "vedShowdowns\030\014 \002(\003\022\025\n\rlShowdownWins\030\r \002(" +
-      "\003\"\350\001\n\017UserBillInfoNet\022\014\n\004uuid\030\001 \002(\003\022\027\n\017l" +
+      "\003\"\370\001\n\017UserBillInfoNet\022\014\n\004uuid\030\001 \002(\003\022\027\n\017l" +
       "TotalBuyStacks\030\002 \001(\003\022\030\n\020lRemainBuyStacks" +
       "\030\003 \001(\003\022\020\n\010iSngRank\030\004 \001(\003\022\027\n\017lInsuranceBu" +
       "yin\030\005 \001(\003\022\033\n\023lInsuranceGetStacks\030\006 \001(\003\022\017" +
       "\n\007lClubID\030\007 \001(\003\022\021\n\tsClubName\030\010 \001(\t\022\025\n\rlU" +
-      "nloadStacks\030\t \001(\003\022\021\n\tlPlayTime\030\n \001(\003\"\206\005\n" +
-      "\021NormalBillInfoNet\022\017\n\007lBillID\030\001 \002(\003\022\025\n\rb" +
-      "OwnerDeleted\030\002 \001(\005\022\021\n\tsPlayName\030\003 \001(\t\0229\n" +
-      "\024stCreateUserBaseInfo\030\004 \001(\0132\033.texaspoker",
-      ".UserBaseInfoNet\022\023\n\013lCreateTime\030\005 \001(\003\022\021\n" +
-      "\tlDuration\030\006 \001(\003\022\023\n\013lSmallBlind\030\007 \001(\003\022\021\n" +
-      "\tlBigBlind\030\010 \001(\003\022\016\n\006lBuyin\030\t \001(\003\022\023\n\013lTot" +
-      "alBuyin\030\n \001(\003\022\025\n\rlTotalGameNum\030\013 \001(\003\022\017\n\007" +
-      "lMaxPot\030\014 \001(\003\0223\n\016vUserBillInfos\030\r \003(\0132\033." +
-      "texaspoker.UserBillInfoNet\022\021\n\tsFromText\030" +
-      "\016 \001(\t\0225\n\017eCreateRoomType\030\017 \001(\0162\034.texaspo" +
-      "ker.CREATE_ROOM_TYPE\022\023\n\013lFromRoomID\030\020 \001(" +
-      "\003\022\034\n\024iGameRoomUserMaxNums\030\021 \001(\005\022J\n\033stGam" +
-      "eUserStatisticsInfoNet\030\022 \001(\0132%.texaspoke",
-      "r.GameUserStatisticsInfoNet\022\r\n\005iAnte\030\023 \001" +
-      "(\005\022\022\n\nbInsurance\030\024 \001(\005\022\021\n\tlLeagueID\030\025 \001(" +
-      "\003\022\023\n\013sLeagueName\030\026 \001(\t\022\025\n\rlProfitStacks\030" +
-      "\027 \001(\003\"\370\004\n\016SNGBillInfoNet\022\017\n\007lBillID\030\001 \002(" +
-      "\003\022\025\n\rbOwnerDeleted\030\002 \001(\005\022\021\n\tsPlayName\030\003 " +
-      "\001(\t\0229\n\024stCreateUserBaseInfo\030\004 \001(\0132\033.texa" +
-      "spoker.UserBaseInfoNet\022\023\n\013lCreateTime\030\005 " +
-      "\001(\003\022\021\n\tsFromText\030\006 \001(\t\0225\n\017eCreateRoomTyp" +
-      "e\030\007 \001(\0162\034.texaspoker.CREATE_ROOM_TYPE\022\023\n" +
-      "\013lFromRoomID\030\010 \001(\003\0223\n\016vUserBillInfos\030\t \003",
-      "(\0132\033.texaspoker.UserBillInfoNet\022\024\n\014bPriv" +
-      "ateRoom\030\n \001(\005\022\027\n\017lOriginalStacks\030\013 \001(\003\022\026" +
-      "\n\016iBlindInterval\030\014 \001(\005\022\034\n\024iGameRoomUserM" +
-      "axNums\030\r \001(\005\022/\n\014eSNGRoomType\030\016 \001(\0162\031.tex" +
-      "aspoker.SNG_ROOM_TYPE\022\017\n\007lMaxPot\030\017 \001(\003\022\025" +
-      "\n\rlTotalGameNum\030\020 \001(\003\022\021\n\tlLeagueID\030\021 \001(\003" +
-      "\022\023\n\013sLeagueName\030\022 \001(\t\022J\n\033stGameUserStati" +
-      "sticsInfoNet\030\023 \001(\0132%.texaspoker.GameUser" +
-      "StatisticsInfoNet\022\025\n\rlProfitStacks\030\024 \001(\003" +
-      "\"S\n\020ShareBillInfoNet\022+\n\nstBillInfo\030\001 \002(\013",
-      "2\027.texaspoker.BillInfoNet\022\022\n\nlShareUuid\030" +
-      "\002 \001(\003\"\306\002\n\013BillInfoNet\0221\n\reGameRoomType\030\001" +
-      " \002(\0162\032.texaspoker.GAME_ROOM_TYPE\022:\n\023stNo" +
-      "rmalBillInfoNet\030\002 \001(\0132\035.texaspoker.Norma" +
-      "lBillInfoNet\0224\n\020stSNGBillInfoNet\030\003 \001(\0132\032" +
-      ".texaspoker.SNGBillInfoNet\022\024\n\014bClubManag" +
-      "er\030\004 \001(\005\022\025\n\rsFromClubName\030\005 \001(\t\022\024\n\014sFrom" +
-      "ClubUrl\030\006 \001(\t\022\034\n\024sFromClubCreatorName\030\007 " +
-      "\001(\t\022 \n\030lFromClubCreatorNameUuid\030\010 \001(\003\022\017\n" +
-      "\007bCredit\030\t \001(\005\"6\n\025CSGetBillInfoByRoomID\022",
-      "\014\n\004uuid\030\001 \002(\003\022\017\n\007lRoomID\030\002 \001(\003\"\250\002\n\030SCGet" +
-      "BillInfoByRoomIDRsp\022-\n\010eErrCode\030\001 \002(\0162\033." +
-      "texaspoker.ERROR_CODE_TYPE\022.\n\rstBillInfo" +
-      "Net\030\002 \001(\0132\027.texaspoker.BillInfoNet\022+\n\006vP" +
-      "lays\030\003 \003(\0132\033.texaspoker.UserBaseInfoNet\022" +
-      "4\n\017vStandBysOnline\030\004 \003(\0132\033.texaspoker.Us" +
-      "erBaseInfoNet\0225\n\020vStandBysOffline\030\005 \003(\0132" +
-      "\033.texaspoker.UserBaseInfoNet\022\023\n\013lGameRoo" +
-      "mID\030\006 \001(\003\"-\n\014CSRemoveBill\022\017\n\007lBillID\030\001 \002" +
-      "(\003\022\014\n\004uuid\030\002 \002(\003\"Q\n\017SCRemoveBillRsp\022-\n\010e",
+      "nloadStacks\030\t \001(\003\022\021\n\tlPlayTime\030\n \001(\003\022\016\n\006" +
+      "iRound\030\013 \001(\005\"\206\005\n\021NormalBillInfoNet\022\017\n\007lB" +
+      "illID\030\001 \002(\003\022\025\n\rbOwnerDeleted\030\002 \001(\005\022\021\n\tsP" +
+      "layName\030\003 \001(\t\0229\n\024stCreateUserBaseInfo\030\004 ",
+      "\001(\0132\033.texaspoker.UserBaseInfoNet\022\023\n\013lCre" +
+      "ateTime\030\005 \001(\003\022\021\n\tlDuration\030\006 \001(\003\022\023\n\013lSma" +
+      "llBlind\030\007 \001(\003\022\021\n\tlBigBlind\030\010 \001(\003\022\016\n\006lBuy" +
+      "in\030\t \001(\003\022\023\n\013lTotalBuyin\030\n \001(\003\022\025\n\rlTotalG" +
+      "ameNum\030\013 \001(\003\022\017\n\007lMaxPot\030\014 \001(\003\0223\n\016vUserBi" +
+      "llInfos\030\r \003(\0132\033.texaspoker.UserBillInfoN" +
+      "et\022\021\n\tsFromText\030\016 \001(\t\0225\n\017eCreateRoomType" +
+      "\030\017 \001(\0162\034.texaspoker.CREATE_ROOM_TYPE\022\023\n\013" +
+      "lFromRoomID\030\020 \001(\003\022\034\n\024iGameRoomUserMaxNum" +
+      "s\030\021 \001(\005\022J\n\033stGameUserStatisticsInfoNet\030\022",
+      " \001(\0132%.texaspoker.GameUserStatisticsInfo" +
+      "Net\022\r\n\005iAnte\030\023 \001(\005\022\022\n\nbInsurance\030\024 \001(\005\022\021" +
+      "\n\tlLeagueID\030\025 \001(\003\022\023\n\013sLeagueName\030\026 \001(\t\022\025" +
+      "\n\rlProfitStacks\030\027 \001(\003\"\370\004\n\016SNGBillInfoNet" +
+      "\022\017\n\007lBillID\030\001 \002(\003\022\025\n\rbOwnerDeleted\030\002 \001(\005" +
+      "\022\021\n\tsPlayName\030\003 \001(\t\0229\n\024stCreateUserBaseI" +
+      "nfo\030\004 \001(\0132\033.texaspoker.UserBaseInfoNet\022\023" +
+      "\n\013lCreateTime\030\005 \001(\003\022\021\n\tsFromText\030\006 \001(\t\0225" +
+      "\n\017eCreateRoomType\030\007 \001(\0162\034.texaspoker.CRE" +
+      "ATE_ROOM_TYPE\022\023\n\013lFromRoomID\030\010 \001(\003\0223\n\016vU",
+      "serBillInfos\030\t \003(\0132\033.texaspoker.UserBill" +
+      "InfoNet\022\024\n\014bPrivateRoom\030\n \001(\005\022\027\n\017lOrigin" +
+      "alStacks\030\013 \001(\003\022\026\n\016iBlindInterval\030\014 \001(\005\022\034" +
+      "\n\024iGameRoomUserMaxNums\030\r \001(\005\022/\n\014eSNGRoom" +
+      "Type\030\016 \001(\0162\031.texaspoker.SNG_ROOM_TYPE\022\017\n" +
+      "\007lMaxPot\030\017 \001(\003\022\025\n\rlTotalGameNum\030\020 \001(\003\022\021\n" +
+      "\tlLeagueID\030\021 \001(\003\022\023\n\013sLeagueName\030\022 \001(\t\022J\n" +
+      "\033stGameUserStatisticsInfoNet\030\023 \001(\0132%.tex" +
+      "aspoker.GameUserStatisticsInfoNet\022\025\n\rlPr" +
+      "ofitStacks\030\024 \001(\003\"S\n\020ShareBillInfoNet\022+\n\n",
+      "stBillInfo\030\001 \002(\0132\027.texaspoker.BillInfoNe" +
+      "t\022\022\n\nlShareUuid\030\002 \001(\003\"\306\002\n\013BillInfoNet\0221\n" +
+      "\reGameRoomType\030\001 \002(\0162\032.texaspoker.GAME_R" +
+      "OOM_TYPE\022:\n\023stNormalBillInfoNet\030\002 \001(\0132\035." +
+      "texaspoker.NormalBillInfoNet\0224\n\020stSNGBil" +
+      "lInfoNet\030\003 \001(\0132\032.texaspoker.SNGBillInfoN" +
+      "et\022\024\n\014bClubManager\030\004 \001(\005\022\025\n\rsFromClubNam" +
+      "e\030\005 \001(\t\022\024\n\014sFromClubUrl\030\006 \001(\t\022\034\n\024sFromCl" +
+      "ubCreatorName\030\007 \001(\t\022 \n\030lFromClubCreatorN" +
+      "ameUuid\030\010 \001(\003\022\017\n\007bCredit\030\t \001(\005\"6\n\025CSGetB",
+      "illInfoByRoomID\022\014\n\004uuid\030\001 \002(\003\022\017\n\007lRoomID" +
+      "\030\002 \001(\003\"\250\002\n\030SCGetBillInfoByRoomIDRsp\022-\n\010e" +
       "ErrCode\030\001 \002(\0162\033.texaspoker.ERROR_CODE_TY" +
-      "PE\022\017\n\007lBillID\030\002 \001(\003\"\234\001\n\020CSGetBillInfosV3" +
-      "\022\014\n\004uuid\030\001 \002(\003\022\023\n\013lNewestTime\030\002 \001(\003\022\014\n\004i" +
-      "Num\030\003 \001(\005\022\017\n\007lClubID\030\004 \001(\003\0221\n\reGameRoomT" +
-      "ype\030\005 \002(\0162\032.texaspoker.GAME_ROOM_TYPE\022\023\n" +
-      "\013sTimeZoneId\030\006 \002(\t\"\327\003\n\023SCGetBillInfosV3R" +
-      "sp\022-\n\010eErrCode\030\001 \002(\0162\033.texaspoker.ERROR_" +
-      "CODE_TYPE\022.\n\rstBillInfoNet\030\002 \003(\0132\027.texas" +
-      "poker.BillInfoNet\022\022\n\niUnReadNum\030\003 \001(\005\022\023\n" +
-      "\013lNewestTime\030\004 \001(\003\022\017\n\007lClubID\030\005 \001(\003\0221\n\re",
-      "GameRoomType\030\006 \002(\0162\032.texaspoker.GAME_ROO" +
-      "M_TYPE\022P\n\036stUserStatisticsInfoNetNormals" +
-      "\030\007 \003(\0132(.texaspoker.UserStatisticsInfoNe" +
-      "tNormals\022X\n\"stUserStatisticsInfoNetTourn" +
-      "aments\030\010 \001(\0132,.texaspoker.UserStatistics" +
-      "InfoNetTournaments\022H\n\032stUserStatisticsIn" +
-      "foNetOfc\030\t \003(\0132$.texaspoker.UserStatisti" +
-      "csInfoNetOfc\"L\n\027CSGetBillInfoByBillIDV3\022" +
-      "\014\n\004uuid\030\001 \002(\003\022\017\n\007lBillID\030\002 \002(\003\022\022\n\niShare" +
-      "Flag\030\003 \001(\005\"\217\001\n\032SCGetBillInfoByBillIDV3Rs",
-      "p\022-\n\010eErrCode\030\001 \002(\0162\033.texaspoker.ERROR_C" +
-      "ODE_TYPE\022.\n\rstBillInfoNet\030\002 \001(\0132\027.texasp" +
-      "oker.BillInfoNet\022\022\n\niShareFlag\030\003 \001(\005B+\n\025" +
-      "com.texaspoker.momentB\022TexasPokerHttpBil" +
-      "l"
+      "PE\022.\n\rstBillInfoNet\030\002 \001(\0132\027.texaspoker.B" +
+      "illInfoNet\022+\n\006vPlays\030\003 \003(\0132\033.texaspoker." +
+      "UserBaseInfoNet\0224\n\017vStandBysOnline\030\004 \003(\013" +
+      "2\033.texaspoker.UserBaseInfoNet\0225\n\020vStandB" +
+      "ysOffline\030\005 \003(\0132\033.texaspoker.UserBaseInf" +
+      "oNet\022\023\n\013lGameRoomID\030\006 \001(\003\"-\n\014CSRemoveBil" +
+      "l\022\017\n\007lBillID\030\001 \002(\003\022\014\n\004uuid\030\002 \002(\003\"Q\n\017SCRe",
+      "moveBillRsp\022-\n\010eErrCode\030\001 \002(\0162\033.texaspok" +
+      "er.ERROR_CODE_TYPE\022\017\n\007lBillID\030\002 \001(\003\"\234\001\n\020" +
+      "CSGetBillInfosV3\022\014\n\004uuid\030\001 \002(\003\022\023\n\013lNewes" +
+      "tTime\030\002 \001(\003\022\014\n\004iNum\030\003 \001(\005\022\017\n\007lClubID\030\004 \001" +
+      "(\003\0221\n\reGameRoomType\030\005 \002(\0162\032.texaspoker.G" +
+      "AME_ROOM_TYPE\022\023\n\013sTimeZoneId\030\006 \002(\t\"\327\003\n\023S" +
+      "CGetBillInfosV3Rsp\022-\n\010eErrCode\030\001 \002(\0162\033.t" +
+      "exaspoker.ERROR_CODE_TYPE\022.\n\rstBillInfoN" +
+      "et\030\002 \003(\0132\027.texaspoker.BillInfoNet\022\022\n\niUn" +
+      "ReadNum\030\003 \001(\005\022\023\n\013lNewestTime\030\004 \001(\003\022\017\n\007lC",
+      "lubID\030\005 \001(\003\0221\n\reGameRoomType\030\006 \002(\0162\032.tex" +
+      "aspoker.GAME_ROOM_TYPE\022P\n\036stUserStatisti" +
+      "csInfoNetNormals\030\007 \003(\0132(.texaspoker.User" +
+      "StatisticsInfoNetNormals\022X\n\"stUserStatis" +
+      "ticsInfoNetTournaments\030\010 \001(\0132,.texaspoke" +
+      "r.UserStatisticsInfoNetTournaments\022H\n\032st" +
+      "UserStatisticsInfoNetOfc\030\t \003(\0132$.texaspo" +
+      "ker.UserStatisticsInfoNetOfc\"L\n\027CSGetBil" +
+      "lInfoByBillIDV3\022\014\n\004uuid\030\001 \002(\003\022\017\n\007lBillID" +
+      "\030\002 \002(\003\022\022\n\niShareFlag\030\003 \001(\005\"\217\001\n\032SCGetBill",
+      "InfoByBillIDV3Rsp\022-\n\010eErrCode\030\001 \002(\0162\033.te" +
+      "xaspoker.ERROR_CODE_TYPE\022.\n\rstBillInfoNe" +
+      "t\030\002 \001(\0132\027.texaspoker.BillInfoNet\022\022\n\niSha" +
+      "reFlag\030\003 \001(\005B+\n\025com.texaspoker.momentB\022T" +
+      "exasPokerHttpBill"
     };
     com.google.protobuf.Descriptors.FileDescriptor.InternalDescriptorAssigner assigner =
         new com.google.protobuf.Descriptors.FileDescriptor.    InternalDescriptorAssigner() {
@@ -22321,7 +22431,7 @@ public final class TexasPokerHttpBill {
     internal_static_texaspoker_UserBillInfoNet_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_texaspoker_UserBillInfoNet_descriptor,
-        new java.lang.String[] { "Uuid", "LTotalBuyStacks", "LRemainBuyStacks", "ISngRank", "LInsuranceBuyin", "LInsuranceGetStacks", "LClubID", "SClubName", "LUnloadStacks", "LPlayTime", });
+        new java.lang.String[] { "Uuid", "LTotalBuyStacks", "LRemainBuyStacks", "ISngRank", "LInsuranceBuyin", "LInsuranceGetStacks", "LClubID", "SClubName", "LUnloadStacks", "LPlayTime", "IRound", });
     internal_static_texaspoker_NormalBillInfoNet_descriptor =
       getDescriptor().getMessageTypes().get(2);
     internal_static_texaspoker_NormalBillInfoNet_fieldAccessorTable = new

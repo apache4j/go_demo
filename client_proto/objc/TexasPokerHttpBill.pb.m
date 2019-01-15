@@ -824,6 +824,7 @@ static GameUserStatisticsInfoNet* defaultGameUserStatisticsInfoNetInstance = nil
 @property (strong) NSString* sClubName;
 @property SInt64 lUnloadStacks;
 @property SInt64 lPlayTime;
+@property SInt32 iRound;
 @end
 
 @implementation UserBillInfoNet
@@ -898,6 +899,13 @@ static GameUserStatisticsInfoNet* defaultGameUserStatisticsInfoNetInstance = nil
   hasLPlayTime_ = !!value_;
 }
 @synthesize lPlayTime;
+- (BOOL) hasIRound {
+  return !!hasIRound_;
+}
+- (void) setHasIRound:(BOOL) value_ {
+  hasIRound_ = !!value_;
+}
+@synthesize iRound;
 - (id) init {
   if ((self = [super init])) {
     self.uuid = 0L;
@@ -910,6 +918,7 @@ static GameUserStatisticsInfoNet* defaultGameUserStatisticsInfoNetInstance = nil
     self.sClubName = @"";
     self.lUnloadStacks = 0L;
     self.lPlayTime = 0L;
+    self.iRound = 0;
   }
   return self;
 }
@@ -962,6 +971,9 @@ static UserBillInfoNet* defaultUserBillInfoNetInstance = nil;
   if (self.hasLPlayTime) {
     [output writeInt64:10 value:self.lPlayTime];
   }
+  if (self.hasIRound) {
+    [output writeInt32:11 value:self.iRound];
+  }
   [self.unknownFields writeToCodedOutputStream:output];
 }
 - (SInt32) serializedSize {
@@ -1000,6 +1012,9 @@ static UserBillInfoNet* defaultUserBillInfoNetInstance = nil;
   }
   if (self.hasLPlayTime) {
     size_ += computeInt64Size(10, self.lPlayTime);
+  }
+  if (self.hasIRound) {
+    size_ += computeInt32Size(11, self.iRound);
   }
   size_ += self.unknownFields.serializedSize;
   memoizedSerializedSize = size_;
@@ -1066,6 +1081,9 @@ static UserBillInfoNet* defaultUserBillInfoNetInstance = nil;
   if (self.hasLPlayTime) {
     [output appendFormat:@"%@%@: %@\n", indent, @"lPlayTime", [NSNumber numberWithLongLong:self.lPlayTime]];
   }
+  if (self.hasIRound) {
+    [output appendFormat:@"%@%@: %@\n", indent, @"iRound", [NSNumber numberWithInteger:self.iRound]];
+  }
   [self.unknownFields writeDescriptionTo:output withIndent:indent];
 }
 - (BOOL) isEqual:(id)other {
@@ -1097,6 +1115,8 @@ static UserBillInfoNet* defaultUserBillInfoNetInstance = nil;
       (!self.hasLUnloadStacks || self.lUnloadStacks == otherMessage.lUnloadStacks) &&
       self.hasLPlayTime == otherMessage.hasLPlayTime &&
       (!self.hasLPlayTime || self.lPlayTime == otherMessage.lPlayTime) &&
+      self.hasIRound == otherMessage.hasIRound &&
+      (!self.hasIRound || self.iRound == otherMessage.iRound) &&
       (self.unknownFields == otherMessage.unknownFields || (self.unknownFields != nil && [self.unknownFields isEqual:otherMessage.unknownFields]));
 }
 - (NSUInteger) hash {
@@ -1130,6 +1150,9 @@ static UserBillInfoNet* defaultUserBillInfoNetInstance = nil;
   }
   if (self.hasLPlayTime) {
     hashCode = hashCode * 31 + [[NSNumber numberWithLongLong:self.lPlayTime] hash];
+  }
+  if (self.hasIRound) {
+    hashCode = hashCode * 31 + [[NSNumber numberWithInteger:self.iRound] hash];
   }
   hashCode = hashCode * 31 + [self.unknownFields hash];
   return hashCode;
@@ -1204,6 +1227,9 @@ static UserBillInfoNet* defaultUserBillInfoNetInstance = nil;
   if (other.hasLPlayTime) {
     [self setLPlayTime:other.lPlayTime];
   }
+  if (other.hasIRound) {
+    [self setIRound:other.iRound];
+  }
   [self mergeUnknownFields:other.unknownFields];
   return self;
 }
@@ -1263,6 +1289,10 @@ static UserBillInfoNet* defaultUserBillInfoNetInstance = nil;
       }
       case 80: {
         [self setLPlayTime:[input readInt64]];
+        break;
+      }
+      case 88: {
+        [self setIRound:[input readInt32]];
         break;
       }
     }
@@ -1426,6 +1456,22 @@ static UserBillInfoNet* defaultUserBillInfoNetInstance = nil;
 - (UserBillInfoNetBuilder*) clearLPlayTime {
   result.hasLPlayTime = NO;
   result.lPlayTime = 0L;
+  return self;
+}
+- (BOOL) hasIRound {
+  return result.hasIRound;
+}
+- (SInt32) iRound {
+  return result.iRound;
+}
+- (UserBillInfoNetBuilder*) setIRound:(SInt32) value {
+  result.hasIRound = YES;
+  result.iRound = value;
+  return self;
+}
+- (UserBillInfoNetBuilder*) clearIRound {
+  result.hasIRound = NO;
+  result.iRound = 0;
   return self;
 }
 @end
