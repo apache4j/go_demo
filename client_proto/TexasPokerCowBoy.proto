@@ -325,3 +325,13 @@ message SCGetCowBoyGameRoomLeagueClubsRsp{
     repeated UserClubCreditCoin vUserClubCreditCoins = 4;                                       //玩家所在俱乐部的联盟币数量
 };
 
+//解散牌局
+message CSCancelCowBoyGame{
+    required int64 uuid = 1;                                                                    //用户的uuid
+    required int64 lGameRoomID = 2;                                                             //用户要解散的牌局
+};
+
+message SCCancelCowBoyGameRsp{
+    required ERROR_CODE_TYPE eErrCode=1;
+    optional int64 lGameRoomID = 2;                                                             //用户要解散的牌局
+};

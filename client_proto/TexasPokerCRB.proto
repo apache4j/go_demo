@@ -155,7 +155,6 @@ message SCEnterCrbGameRoomRsp {
 
 
 
-
 // 入座加勒比房间庄家位始终为0
 message CSSitDownCrbGameRoom {
     required int64 uuid = 1;
@@ -166,6 +165,9 @@ message CSSitDownCrbGameRoom {
 message SCSitDownCrbGameRoomRsp {
     required ERROR_CODE_TYPE eErrCode = 1;
     optional CrbGameRoomInfo stCrbGameRoomInfo = 2;                 // 牌局
+    optional UserBaseInfoNet stUserBaseInfoNet = 4;                 //返回最新数据信息
+    optional int64 lCreditCoin=5;                                   //玩家联盟币余额
+    optional int64 lClubID=6;                                       //买入俱乐部ID
 };
 
 

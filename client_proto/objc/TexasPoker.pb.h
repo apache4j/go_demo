@@ -12230,18 +12230,30 @@ BOOL INSURANCE_STATUSIsValidValue(INSURANCE_STATUS value);
 @interface SCSitDownRsp : PBGeneratedMessage {
 @private
   BOOL hasLGameRoomId_:1;
+  BOOL hasLCreditCoin_:1;
+  BOOL hasLClubId_:1;
   BOOL hasStGameRoomInfo_:1;
+  BOOL hasStUserBaseInfoNet_:1;
   BOOL hasEErrCode_:1;
   SInt64 lGameRoomId;
+  SInt64 lCreditCoin;
+  SInt64 lClubId;
   GameRoomInfo* stGameRoomInfo;
+  UserBaseInfoNet* stUserBaseInfoNet;
   ERROR_CODE_TYPE eErrCode;
 }
 - (BOOL) hasEErrCode;
 - (BOOL) hasStGameRoomInfo;
 - (BOOL) hasLGameRoomId;
+- (BOOL) hasStUserBaseInfoNet;
+- (BOOL) hasLCreditCoin;
+- (BOOL) hasLClubId;
 @property (readonly) ERROR_CODE_TYPE eErrCode;
 @property (readonly, strong) GameRoomInfo* stGameRoomInfo;
 @property (readonly) SInt64 lGameRoomId;
+@property (readonly, strong) UserBaseInfoNet* stUserBaseInfoNet;
+@property (readonly) SInt64 lCreditCoin;
+@property (readonly) SInt64 lClubId;
 
 + (SCSitDownRsp*) defaultInstance;
 - (SCSitDownRsp*) defaultInstance;
@@ -12294,6 +12306,23 @@ BOOL INSURANCE_STATUSIsValidValue(INSURANCE_STATUS value);
 - (SInt64) lGameRoomId;
 - (SCSitDownRspBuilder*) setLGameRoomId:(SInt64) value;
 - (SCSitDownRspBuilder*) clearLGameRoomId;
+
+- (BOOL) hasStUserBaseInfoNet;
+- (UserBaseInfoNet*) stUserBaseInfoNet;
+- (SCSitDownRspBuilder*) setStUserBaseInfoNet:(UserBaseInfoNet*) value;
+- (SCSitDownRspBuilder*) setStUserBaseInfoNetBuilder:(UserBaseInfoNetBuilder*) builderForValue;
+- (SCSitDownRspBuilder*) mergeStUserBaseInfoNet:(UserBaseInfoNet*) value;
+- (SCSitDownRspBuilder*) clearStUserBaseInfoNet;
+
+- (BOOL) hasLCreditCoin;
+- (SInt64) lCreditCoin;
+- (SCSitDownRspBuilder*) setLCreditCoin:(SInt64) value;
+- (SCSitDownRspBuilder*) clearLCreditCoin;
+
+- (BOOL) hasLClubId;
+- (SInt64) lClubId;
+- (SCSitDownRspBuilder*) setLClubId:(SInt64) value;
+- (SCSitDownRspBuilder*) clearLClubId;
 @end
 
 @interface CSBuyBuyInV2 : PBGeneratedMessage {

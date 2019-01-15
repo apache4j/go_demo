@@ -5601,6 +5601,9 @@ static CSSitDownCrbGameRoom* defaultCSSitDownCrbGameRoomInstance = nil;
 @interface SCSitDownCrbGameRoomRsp ()
 @property ERROR_CODE_TYPE eErrCode;
 @property (strong) CrbGameRoomInfo* stCrbGameRoomInfo;
+@property (strong) UserBaseInfoNet* stUserBaseInfoNet;
+@property SInt64 lCreditCoin;
+@property SInt64 lClubId;
 @end
 
 @implementation SCSitDownCrbGameRoomRsp
@@ -5619,10 +5622,34 @@ static CSSitDownCrbGameRoom* defaultCSSitDownCrbGameRoomInstance = nil;
   hasStCrbGameRoomInfo_ = !!value_;
 }
 @synthesize stCrbGameRoomInfo;
+- (BOOL) hasStUserBaseInfoNet {
+  return !!hasStUserBaseInfoNet_;
+}
+- (void) setHasStUserBaseInfoNet:(BOOL) value_ {
+  hasStUserBaseInfoNet_ = !!value_;
+}
+@synthesize stUserBaseInfoNet;
+- (BOOL) hasLCreditCoin {
+  return !!hasLCreditCoin_;
+}
+- (void) setHasLCreditCoin:(BOOL) value_ {
+  hasLCreditCoin_ = !!value_;
+}
+@synthesize lCreditCoin;
+- (BOOL) hasLClubId {
+  return !!hasLClubId_;
+}
+- (void) setHasLClubId:(BOOL) value_ {
+  hasLClubId_ = !!value_;
+}
+@synthesize lClubId;
 - (id) init {
   if ((self = [super init])) {
     self.eErrCode = ERROR_CODE_TYPEErrorCodeTypeSuccess;
     self.stCrbGameRoomInfo = [CrbGameRoomInfo defaultInstance];
+    self.stUserBaseInfoNet = [UserBaseInfoNet defaultInstance];
+    self.lCreditCoin = 0L;
+    self.lClubId = 0L;
   }
   return self;
 }
@@ -5647,6 +5674,11 @@ static SCSitDownCrbGameRoomRsp* defaultSCSitDownCrbGameRoomRspInstance = nil;
       return NO;
     }
   }
+  if (self.hasStUserBaseInfoNet) {
+    if (!self.stUserBaseInfoNet.isInitialized) {
+      return NO;
+    }
+  }
   return YES;
 }
 - (void) writeToCodedOutputStream:(PBCodedOutputStream*) output {
@@ -5655,6 +5687,15 @@ static SCSitDownCrbGameRoomRsp* defaultSCSitDownCrbGameRoomRspInstance = nil;
   }
   if (self.hasStCrbGameRoomInfo) {
     [output writeMessage:2 value:self.stCrbGameRoomInfo];
+  }
+  if (self.hasStUserBaseInfoNet) {
+    [output writeMessage:4 value:self.stUserBaseInfoNet];
+  }
+  if (self.hasLCreditCoin) {
+    [output writeInt64:5 value:self.lCreditCoin];
+  }
+  if (self.hasLClubId) {
+    [output writeInt64:6 value:self.lClubId];
   }
   [self.unknownFields writeToCodedOutputStream:output];
 }
@@ -5670,6 +5711,15 @@ static SCSitDownCrbGameRoomRsp* defaultSCSitDownCrbGameRoomRspInstance = nil;
   }
   if (self.hasStCrbGameRoomInfo) {
     size_ += computeMessageSize(2, self.stCrbGameRoomInfo);
+  }
+  if (self.hasStUserBaseInfoNet) {
+    size_ += computeMessageSize(4, self.stUserBaseInfoNet);
+  }
+  if (self.hasLCreditCoin) {
+    size_ += computeInt64Size(5, self.lCreditCoin);
+  }
+  if (self.hasLClubId) {
+    size_ += computeInt64Size(6, self.lClubId);
   }
   size_ += self.unknownFields.serializedSize;
   memoizedSerializedSize = size_;
@@ -5715,6 +5765,18 @@ static SCSitDownCrbGameRoomRsp* defaultSCSitDownCrbGameRoomRspInstance = nil;
                          withIndent:[NSString stringWithFormat:@"%@  ", indent]];
     [output appendFormat:@"%@}\n", indent];
   }
+  if (self.hasStUserBaseInfoNet) {
+    [output appendFormat:@"%@%@ {\n", indent, @"stUserBaseInfoNet"];
+    [self.stUserBaseInfoNet writeDescriptionTo:output
+                         withIndent:[NSString stringWithFormat:@"%@  ", indent]];
+    [output appendFormat:@"%@}\n", indent];
+  }
+  if (self.hasLCreditCoin) {
+    [output appendFormat:@"%@%@: %@\n", indent, @"lCreditCoin", [NSNumber numberWithLongLong:self.lCreditCoin]];
+  }
+  if (self.hasLClubId) {
+    [output appendFormat:@"%@%@: %@\n", indent, @"lClubId", [NSNumber numberWithLongLong:self.lClubId]];
+  }
   [self.unknownFields writeDescriptionTo:output withIndent:indent];
 }
 - (BOOL) isEqual:(id)other {
@@ -5730,6 +5792,12 @@ static SCSitDownCrbGameRoomRsp* defaultSCSitDownCrbGameRoomRspInstance = nil;
       (!self.hasEErrCode || self.eErrCode == otherMessage.eErrCode) &&
       self.hasStCrbGameRoomInfo == otherMessage.hasStCrbGameRoomInfo &&
       (!self.hasStCrbGameRoomInfo || [self.stCrbGameRoomInfo isEqual:otherMessage.stCrbGameRoomInfo]) &&
+      self.hasStUserBaseInfoNet == otherMessage.hasStUserBaseInfoNet &&
+      (!self.hasStUserBaseInfoNet || [self.stUserBaseInfoNet isEqual:otherMessage.stUserBaseInfoNet]) &&
+      self.hasLCreditCoin == otherMessage.hasLCreditCoin &&
+      (!self.hasLCreditCoin || self.lCreditCoin == otherMessage.lCreditCoin) &&
+      self.hasLClubId == otherMessage.hasLClubId &&
+      (!self.hasLClubId || self.lClubId == otherMessage.lClubId) &&
       (self.unknownFields == otherMessage.unknownFields || (self.unknownFields != nil && [self.unknownFields isEqual:otherMessage.unknownFields]));
 }
 - (NSUInteger) hash {
@@ -5739,6 +5807,15 @@ static SCSitDownCrbGameRoomRsp* defaultSCSitDownCrbGameRoomRspInstance = nil;
   }
   if (self.hasStCrbGameRoomInfo) {
     hashCode = hashCode * 31 + [self.stCrbGameRoomInfo hash];
+  }
+  if (self.hasStUserBaseInfoNet) {
+    hashCode = hashCode * 31 + [self.stUserBaseInfoNet hash];
+  }
+  if (self.hasLCreditCoin) {
+    hashCode = hashCode * 31 + [[NSNumber numberWithLongLong:self.lCreditCoin] hash];
+  }
+  if (self.hasLClubId) {
+    hashCode = hashCode * 31 + [[NSNumber numberWithLongLong:self.lClubId] hash];
   }
   hashCode = hashCode * 31 + [self.unknownFields hash];
   return hashCode;
@@ -5789,6 +5866,15 @@ static SCSitDownCrbGameRoomRsp* defaultSCSitDownCrbGameRoomRspInstance = nil;
   if (other.hasStCrbGameRoomInfo) {
     [self mergeStCrbGameRoomInfo:other.stCrbGameRoomInfo];
   }
+  if (other.hasStUserBaseInfoNet) {
+    [self mergeStUserBaseInfoNet:other.stUserBaseInfoNet];
+  }
+  if (other.hasLCreditCoin) {
+    [self setLCreditCoin:other.lCreditCoin];
+  }
+  if (other.hasLClubId) {
+    [self setLClubId:other.lClubId];
+  }
   [self mergeUnknownFields:other.unknownFields];
   return self;
 }
@@ -5826,6 +5912,23 @@ static SCSitDownCrbGameRoomRsp* defaultSCSitDownCrbGameRoomRspInstance = nil;
         }
         [input readMessage:subBuilder extensionRegistry:extensionRegistry];
         [self setStCrbGameRoomInfo:[subBuilder buildPartial]];
+        break;
+      }
+      case 34: {
+        UserBaseInfoNetBuilder* subBuilder = [UserBaseInfoNet builder];
+        if (self.hasStUserBaseInfoNet) {
+          [subBuilder mergeFrom:self.stUserBaseInfoNet];
+        }
+        [input readMessage:subBuilder extensionRegistry:extensionRegistry];
+        [self setStUserBaseInfoNet:[subBuilder buildPartial]];
+        break;
+      }
+      case 40: {
+        [self setLCreditCoin:[input readInt64]];
+        break;
+      }
+      case 48: {
+        [self setLClubId:[input readInt64]];
         break;
       }
     }
@@ -5875,6 +5978,68 @@ static SCSitDownCrbGameRoomRsp* defaultSCSitDownCrbGameRoomRspInstance = nil;
 - (SCSitDownCrbGameRoomRspBuilder*) clearStCrbGameRoomInfo {
   result.hasStCrbGameRoomInfo = NO;
   result.stCrbGameRoomInfo = [CrbGameRoomInfo defaultInstance];
+  return self;
+}
+- (BOOL) hasStUserBaseInfoNet {
+  return result.hasStUserBaseInfoNet;
+}
+- (UserBaseInfoNet*) stUserBaseInfoNet {
+  return result.stUserBaseInfoNet;
+}
+- (SCSitDownCrbGameRoomRspBuilder*) setStUserBaseInfoNet:(UserBaseInfoNet*) value {
+  result.hasStUserBaseInfoNet = YES;
+  result.stUserBaseInfoNet = value;
+  return self;
+}
+- (SCSitDownCrbGameRoomRspBuilder*) setStUserBaseInfoNetBuilder:(UserBaseInfoNetBuilder*) builderForValue {
+  return [self setStUserBaseInfoNet:[builderForValue build]];
+}
+- (SCSitDownCrbGameRoomRspBuilder*) mergeStUserBaseInfoNet:(UserBaseInfoNet*) value {
+  if (result.hasStUserBaseInfoNet &&
+      result.stUserBaseInfoNet != [UserBaseInfoNet defaultInstance]) {
+    result.stUserBaseInfoNet =
+      [[[UserBaseInfoNet builderWithPrototype:result.stUserBaseInfoNet] mergeFrom:value] buildPartial];
+  } else {
+    result.stUserBaseInfoNet = value;
+  }
+  result.hasStUserBaseInfoNet = YES;
+  return self;
+}
+- (SCSitDownCrbGameRoomRspBuilder*) clearStUserBaseInfoNet {
+  result.hasStUserBaseInfoNet = NO;
+  result.stUserBaseInfoNet = [UserBaseInfoNet defaultInstance];
+  return self;
+}
+- (BOOL) hasLCreditCoin {
+  return result.hasLCreditCoin;
+}
+- (SInt64) lCreditCoin {
+  return result.lCreditCoin;
+}
+- (SCSitDownCrbGameRoomRspBuilder*) setLCreditCoin:(SInt64) value {
+  result.hasLCreditCoin = YES;
+  result.lCreditCoin = value;
+  return self;
+}
+- (SCSitDownCrbGameRoomRspBuilder*) clearLCreditCoin {
+  result.hasLCreditCoin = NO;
+  result.lCreditCoin = 0L;
+  return self;
+}
+- (BOOL) hasLClubId {
+  return result.hasLClubId;
+}
+- (SInt64) lClubId {
+  return result.lClubId;
+}
+- (SCSitDownCrbGameRoomRspBuilder*) setLClubId:(SInt64) value {
+  result.hasLClubId = YES;
+  result.lClubId = value;
+  return self;
+}
+- (SCSitDownCrbGameRoomRspBuilder*) clearLClubId {
+  result.hasLClubId = NO;
+  result.lClubId = 0L;
   return self;
 }
 @end

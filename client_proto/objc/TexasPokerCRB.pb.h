@@ -2081,15 +2081,27 @@ BOOL CRB_GAME_ACT_TYPEIsValidValue(CRB_GAME_ACT_TYPE value);
 
 @interface SCSitDownCrbGameRoomRsp : PBGeneratedMessage {
 @private
+  BOOL hasLCreditCoin_:1;
+  BOOL hasLClubId_:1;
   BOOL hasStCrbGameRoomInfo_:1;
+  BOOL hasStUserBaseInfoNet_:1;
   BOOL hasEErrCode_:1;
+  SInt64 lCreditCoin;
+  SInt64 lClubId;
   CrbGameRoomInfo* stCrbGameRoomInfo;
+  UserBaseInfoNet* stUserBaseInfoNet;
   ERROR_CODE_TYPE eErrCode;
 }
 - (BOOL) hasEErrCode;
 - (BOOL) hasStCrbGameRoomInfo;
+- (BOOL) hasStUserBaseInfoNet;
+- (BOOL) hasLCreditCoin;
+- (BOOL) hasLClubId;
 @property (readonly) ERROR_CODE_TYPE eErrCode;
 @property (readonly, strong) CrbGameRoomInfo* stCrbGameRoomInfo;
+@property (readonly, strong) UserBaseInfoNet* stUserBaseInfoNet;
+@property (readonly) SInt64 lCreditCoin;
+@property (readonly) SInt64 lClubId;
 
 + (SCSitDownCrbGameRoomRsp*) defaultInstance;
 - (SCSitDownCrbGameRoomRsp*) defaultInstance;
@@ -2137,6 +2149,23 @@ BOOL CRB_GAME_ACT_TYPEIsValidValue(CRB_GAME_ACT_TYPE value);
 - (SCSitDownCrbGameRoomRspBuilder*) setStCrbGameRoomInfoBuilder:(CrbGameRoomInfoBuilder*) builderForValue;
 - (SCSitDownCrbGameRoomRspBuilder*) mergeStCrbGameRoomInfo:(CrbGameRoomInfo*) value;
 - (SCSitDownCrbGameRoomRspBuilder*) clearStCrbGameRoomInfo;
+
+- (BOOL) hasStUserBaseInfoNet;
+- (UserBaseInfoNet*) stUserBaseInfoNet;
+- (SCSitDownCrbGameRoomRspBuilder*) setStUserBaseInfoNet:(UserBaseInfoNet*) value;
+- (SCSitDownCrbGameRoomRspBuilder*) setStUserBaseInfoNetBuilder:(UserBaseInfoNetBuilder*) builderForValue;
+- (SCSitDownCrbGameRoomRspBuilder*) mergeStUserBaseInfoNet:(UserBaseInfoNet*) value;
+- (SCSitDownCrbGameRoomRspBuilder*) clearStUserBaseInfoNet;
+
+- (BOOL) hasLCreditCoin;
+- (SInt64) lCreditCoin;
+- (SCSitDownCrbGameRoomRspBuilder*) setLCreditCoin:(SInt64) value;
+- (SCSitDownCrbGameRoomRspBuilder*) clearLCreditCoin;
+
+- (BOOL) hasLClubId;
+- (SInt64) lClubId;
+- (SCSitDownCrbGameRoomRspBuilder*) setLClubId:(SInt64) value;
+- (SCSitDownCrbGameRoomRspBuilder*) clearLClubId;
 @end
 
 @interface CSGetCrbGameRoomLeagueClubs : PBGeneratedMessage {

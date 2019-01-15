@@ -40,6 +40,8 @@
 @class CSBuyinActionBuilder;
 @class CSBuyinControlMsgRsp;
 @class CSBuyinControlMsgRspBuilder;
+@class CSCancelCowBoyGame;
+@class CSCancelCowBoyGameBuilder;
 @class CSCancelGame;
 @class CSCancelGameBuilder;
 @class CSCheckNicknameStatus;
@@ -520,6 +522,8 @@
 @class SCBuyinActionRspBuilder;
 @class SCBuyinControlMsg;
 @class SCBuyinControlMsgBuilder;
+@class SCCancelCowBoyGameRsp;
+@class SCCancelCowBoyGameRspBuilder;
 @class SCCancelGameRsp;
 @class SCCancelGameRspBuilder;
 @class SCCheckNicknameStatusRsp;
@@ -1053,6 +1057,7 @@ BOOL WIN_STATEIsValidValue(WIN_STATE value);
   PBAppendableArray * vCowBoyCardsArray;
   PBAppendableArray * vCowCardsArray;
   NSMutableArray * vCowBoyUserGameInfoNetArray;
+  NSMutableArray * vLastTenCowBoyHandResultInfoArray;
   PBAppendableArray * vWinBetPositionArray;
 }
 - (BOOL) hasStCowBoyGameRoomBaseInfo;
@@ -1079,12 +1084,14 @@ BOOL WIN_STATEIsValidValue(WIN_STATE value);
 @property (readonly) SInt32 isRoomStateChange;
 @property (readonly) SInt32 isBoom;
 @property (readonly, strong) CowBoyUserGameInfoNet* stSelfCowBoyUserGameInfoNet;
+@property (readonly, strong) NSArray * vLastTenCowBoyHandResultInfo;
 - (CowBoyUserGameInfoNet*)vCowBoyUserGameInfoNetAtIndex:(NSUInteger)index;
 - (SInt64)vStandByUuidAtIndex:(NSUInteger)index;
 - (SInt32)vTableCardsAtIndex:(NSUInteger)index;
 - (SInt32)vCowBoyCardsAtIndex:(NSUInteger)index;
 - (SInt32)vCowCardsAtIndex:(NSUInteger)index;
 - (BET_POSITION)vWinBetPositionAtIndex:(NSUInteger)index;
+- (CowBoyHandResultInfo*)vLastTenCowBoyHandResultInfoAtIndex:(NSUInteger)index;
 
 + (CowBoyGameRoomInfo*) defaultInstance;
 - (CowBoyGameRoomInfo*) defaultInstance;
@@ -1214,6 +1221,12 @@ BOOL WIN_STATEIsValidValue(WIN_STATE value);
 - (CowBoyGameRoomInfoBuilder*) setStSelfCowBoyUserGameInfoNetBuilder:(CowBoyUserGameInfoNetBuilder*) builderForValue;
 - (CowBoyGameRoomInfoBuilder*) mergeStSelfCowBoyUserGameInfoNet:(CowBoyUserGameInfoNet*) value;
 - (CowBoyGameRoomInfoBuilder*) clearStSelfCowBoyUserGameInfoNet;
+
+- (NSMutableArray *)vLastTenCowBoyHandResultInfo;
+- (CowBoyHandResultInfo*)vLastTenCowBoyHandResultInfoAtIndex:(NSUInteger)index;
+- (CowBoyGameRoomInfoBuilder *)addVLastTenCowBoyHandResultInfo:(CowBoyHandResultInfo*)value;
+- (CowBoyGameRoomInfoBuilder *)setVLastTenCowBoyHandResultInfoArray:(NSArray *)array;
+- (CowBoyGameRoomInfoBuilder *)clearVLastTenCowBoyHandResultInfo;
 @end
 
 @interface CowBoyBankInfo : PBGeneratedMessage {
@@ -3610,6 +3623,122 @@ BOOL WIN_STATEIsValidValue(WIN_STATE value);
 - (SCGetCowBoyGameRoomLeagueClubsRspBuilder *)addVUserClubCreditCoins:(UserClubCreditCoin*)value;
 - (SCGetCowBoyGameRoomLeagueClubsRspBuilder *)setVUserClubCreditCoinsArray:(NSArray *)array;
 - (SCGetCowBoyGameRoomLeagueClubsRspBuilder *)clearVUserClubCreditCoins;
+@end
+
+@interface CSCancelCowBoyGame : PBGeneratedMessage {
+@private
+  BOOL hasUuid_:1;
+  BOOL hasLGameRoomId_:1;
+  SInt64 uuid;
+  SInt64 lGameRoomId;
+}
+- (BOOL) hasUuid;
+- (BOOL) hasLGameRoomId;
+@property (readonly) SInt64 uuid;
+@property (readonly) SInt64 lGameRoomId;
+
++ (CSCancelCowBoyGame*) defaultInstance;
+- (CSCancelCowBoyGame*) defaultInstance;
+
+- (BOOL) isInitialized;
+- (void) writeToCodedOutputStream:(PBCodedOutputStream*) output;
+- (CSCancelCowBoyGameBuilder*) builder;
++ (CSCancelCowBoyGameBuilder*) builder;
++ (CSCancelCowBoyGameBuilder*) builderWithPrototype:(CSCancelCowBoyGame*) prototype;
+- (CSCancelCowBoyGameBuilder*) toBuilder;
+
++ (CSCancelCowBoyGame*) parseFromData:(NSData*) data;
++ (CSCancelCowBoyGame*) parseFromData:(NSData*) data extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
++ (CSCancelCowBoyGame*) parseFromInputStream:(NSInputStream*) input;
++ (CSCancelCowBoyGame*) parseFromInputStream:(NSInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
++ (CSCancelCowBoyGame*) parseFromCodedInputStream:(PBCodedInputStream*) input;
++ (CSCancelCowBoyGame*) parseFromCodedInputStream:(PBCodedInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
+@end
+
+@interface CSCancelCowBoyGameBuilder : PBGeneratedMessageBuilder {
+@private
+  CSCancelCowBoyGame* result;
+}
+
+- (CSCancelCowBoyGame*) defaultInstance;
+
+- (CSCancelCowBoyGameBuilder*) clear;
+- (CSCancelCowBoyGameBuilder*) clone;
+
+- (CSCancelCowBoyGame*) build;
+- (CSCancelCowBoyGame*) buildPartial;
+
+- (CSCancelCowBoyGameBuilder*) mergeFrom:(CSCancelCowBoyGame*) other;
+- (CSCancelCowBoyGameBuilder*) mergeFromCodedInputStream:(PBCodedInputStream*) input;
+- (CSCancelCowBoyGameBuilder*) mergeFromCodedInputStream:(PBCodedInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
+
+- (BOOL) hasUuid;
+- (SInt64) uuid;
+- (CSCancelCowBoyGameBuilder*) setUuid:(SInt64) value;
+- (CSCancelCowBoyGameBuilder*) clearUuid;
+
+- (BOOL) hasLGameRoomId;
+- (SInt64) lGameRoomId;
+- (CSCancelCowBoyGameBuilder*) setLGameRoomId:(SInt64) value;
+- (CSCancelCowBoyGameBuilder*) clearLGameRoomId;
+@end
+
+@interface SCCancelCowBoyGameRsp : PBGeneratedMessage {
+@private
+  BOOL hasLGameRoomId_:1;
+  BOOL hasEErrCode_:1;
+  SInt64 lGameRoomId;
+  ERROR_CODE_TYPE eErrCode;
+}
+- (BOOL) hasEErrCode;
+- (BOOL) hasLGameRoomId;
+@property (readonly) ERROR_CODE_TYPE eErrCode;
+@property (readonly) SInt64 lGameRoomId;
+
++ (SCCancelCowBoyGameRsp*) defaultInstance;
+- (SCCancelCowBoyGameRsp*) defaultInstance;
+
+- (BOOL) isInitialized;
+- (void) writeToCodedOutputStream:(PBCodedOutputStream*) output;
+- (SCCancelCowBoyGameRspBuilder*) builder;
++ (SCCancelCowBoyGameRspBuilder*) builder;
++ (SCCancelCowBoyGameRspBuilder*) builderWithPrototype:(SCCancelCowBoyGameRsp*) prototype;
+- (SCCancelCowBoyGameRspBuilder*) toBuilder;
+
++ (SCCancelCowBoyGameRsp*) parseFromData:(NSData*) data;
++ (SCCancelCowBoyGameRsp*) parseFromData:(NSData*) data extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
++ (SCCancelCowBoyGameRsp*) parseFromInputStream:(NSInputStream*) input;
++ (SCCancelCowBoyGameRsp*) parseFromInputStream:(NSInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
++ (SCCancelCowBoyGameRsp*) parseFromCodedInputStream:(PBCodedInputStream*) input;
++ (SCCancelCowBoyGameRsp*) parseFromCodedInputStream:(PBCodedInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
+@end
+
+@interface SCCancelCowBoyGameRspBuilder : PBGeneratedMessageBuilder {
+@private
+  SCCancelCowBoyGameRsp* result;
+}
+
+- (SCCancelCowBoyGameRsp*) defaultInstance;
+
+- (SCCancelCowBoyGameRspBuilder*) clear;
+- (SCCancelCowBoyGameRspBuilder*) clone;
+
+- (SCCancelCowBoyGameRsp*) build;
+- (SCCancelCowBoyGameRsp*) buildPartial;
+
+- (SCCancelCowBoyGameRspBuilder*) mergeFrom:(SCCancelCowBoyGameRsp*) other;
+- (SCCancelCowBoyGameRspBuilder*) mergeFromCodedInputStream:(PBCodedInputStream*) input;
+- (SCCancelCowBoyGameRspBuilder*) mergeFromCodedInputStream:(PBCodedInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
+
+- (BOOL) hasEErrCode;
+- (ERROR_CODE_TYPE) eErrCode;
+- (SCCancelCowBoyGameRspBuilder*) setEErrCode:(ERROR_CODE_TYPE) value;
+- (SCCancelCowBoyGameRspBuilder*) clearEErrCode;
+
+- (BOOL) hasLGameRoomId;
+- (SInt64) lGameRoomId;
+- (SCCancelCowBoyGameRspBuilder*) setLGameRoomId:(SInt64) value;
+- (SCCancelCowBoyGameRspBuilder*) clearLGameRoomId;
 @end
 
 

@@ -1413,8 +1413,11 @@ message  CSSitDown{
 
 message SCSitDownRsp{
     required ERROR_CODE_TYPE eErrCode = 1;
-    optional GameRoomInfo stGameRoomInfo=2;             //房间的信息
+    optional GameRoomInfo stGameRoomInfo=2;                         //房间的信息
     optional int64 lGameRoomID=3;                                   //牌局的id
+    optional UserBaseInfoNet stUserBaseInfoNet = 4;                 //返回最新数据信息
+    optional int64 lCreditCoin=5;                                   //玩家联盟币余额
+    optional int64 lClubID=6;                                       //买入俱乐部ID
 };
 
 //Buyin
@@ -1422,7 +1425,7 @@ message CSBuyBuyInV2{
     required int64 uuid=1;
     required int64 lRoomID=2;
     optional int64 lStacks=3;
-    optional int64 lClubID=4;                               //买入的人所在的俱乐部
+    optional int64 lClubID=4;                                       //买入的人所在的俱乐部
 };
 
 message SCBuyBuyInV2Rsp{

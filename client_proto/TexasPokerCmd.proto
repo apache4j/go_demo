@@ -360,21 +360,22 @@ enum TEXAS_CMD{
     Cmd_CSGetUserCreditCoinDetail= 361;                 //玩家拉取联盟币详情页
     Cmd_CSGetClubCreditCoinDetail= 362;                 //俱乐部拉取联盟币详情页
     //德州牛仔
-    Cmd_CSCreateCowBoyQuickGameRoom = 363;               //创建牛仔快速局
-    Cmd_CSCreateCowBoyGameRoom = 364;                    //创建牛仔普通局
-    Cmd_CSStartCowBoyGameRoom = 365;                     //开始牛仔游戏房间
-    Cmd_CSEnterCowBoyGameRoom = 366;                     //进入牛仔游戏房间
-    Cmd_CSBuyChipsInCowBoyGameRoom = 367;                //在牛仔房间内买入筹码
-    Cmd_CSJoinCowBoyGame = 368;                          //手动加入牛仔游戏，玩家只有处于有足够筹码且处于加入状态中才可以下注
-    Cmd_SCCowBoyGameRoomStateChange = 369;               //牛仔游戏房间最新状态
-    Cmd_SCSystemCowBoyGameRoomMsg = 370;                 //牛仔游戏方向信息
-    Cmd_CSBetInCowBoyGameRoom = 371;                     //牛仔下注
-    Cmd_CSGetAllCowBoyGameRoomHandHistory = 372;         //拉取牛仔房间全部历史手的胜负
-    Cmd_CSStandUpCowBoyGameRoom = 373;                   //牛仔站起
-    Cmd_CSGetCowBoyGameRoomInfoByRoomID = 374;           //获取牛仔房间信息
-    Cmd_CSLeaveCowBoyRoom = 375;                         //离开牛仔房间信息
-    Cmd_CSGetCowBoyStandByList = 376;                    //获取旁观列表
-    Cmd_CSGetCowBoyGameRoomLeagueClubs = 377;            //获取玩家在指定联盟的club列表
+    Cmd_CSCreateCowBoyQuickGameRoom = 363;              //创建牛仔快速局
+    Cmd_CSCreateCowBoyGameRoom = 364;                   //创建牛仔普通局
+    Cmd_CSStartCowBoyGameRoom = 365;                    //开始牛仔游戏房间
+    Cmd_CSEnterCowBoyGameRoom = 366;                    //进入牛仔游戏房间
+    Cmd_CSBuyChipsInCowBoyGameRoom = 367;               //在牛仔房间内买入筹码
+    Cmd_CSJoinCowBoyGame = 368;                         //手动加入牛仔游戏，玩家只有处于有足够筹码且处于加入状态中才可以下注
+    Cmd_SCCowBoyGameRoomStateChange = 369;              //牛仔游戏房间最新状态
+    Cmd_SCSystemCowBoyGameRoomMsg = 370;                //牛仔游戏方向信息
+    Cmd_CSBetInCowBoyGameRoom = 371;                    //牛仔下注
+    Cmd_CSGetAllCowBoyGameRoomHandHistory = 372;        //拉取牛仔房间全部历史手的胜负
+    Cmd_CSStandUpCowBoyGameRoom = 373;                  //牛仔站起
+    Cmd_CSGetCowBoyGameRoomInfoByRoomID = 374;          //获取牛仔房间信息
+    Cmd_CSLeaveCowBoyRoom = 375;                        //离开牛仔房间信息
+    Cmd_CSGetCowBoyStandByList = 376;                   //获取牛仔旁观列表
+    Cmd_CSGetCowBoyGameRoomLeagueClubs = 377;           //获取牛仔玩家在指定联盟的club列表
+    Cmd_CSCancelCowBoyGame = 378;                       //解散牛仔房间
    
  
 
@@ -739,8 +740,9 @@ enum TEXAS_CMD{
     Cmd_SCStandUpCowBoyGameRoomRsp = 10373;                  //牛仔站起
     Cmd_SCGetCowBoyGameRoomInfoByRoomIDRsp = 10374;          //获取牛仔房间信息
     Cmd_SCLeaveCowBoyRoomRsp = 10375;                        //离开牛仔房间信息
-    Cmd_SCGetCowBoyStandByListRsp = 10376;                    //获取旁观列表
-    Cmd_SCGetCowBoyGameRoomLeagueClubsRsp = 10377;            //获取玩家在指定联盟的club列表
+    Cmd_SCGetCowBoyStandByListRsp = 10376;                   //获取旁观列表
+    Cmd_SCGetCowBoyGameRoomLeagueClubsRsp = 10377;           //获取玩家在指定联盟的club列表
+    Cmd_SCCancelCowBoyGameRsp = 10378;                       //解散牛仔房间
 
 
     //小游戏
