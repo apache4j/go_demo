@@ -197,7 +197,7 @@ message HelloGameResponse{
     required ERROR_CODE_TYPE eErrCode = 1;                          // 错误码
 }
 
-//拉取旁观列表
+// 拉取旁观列表
 message GetStandByInfosRequest{
     required int64 lGameRoomId = 1;                                 // 房间ID
     required int64 uuid = 2;                                        // 申请操作的玩家UUID
@@ -206,6 +206,18 @@ message GetStandByInfosRequest{
 message GetStandByInfosResponse{
     required ERROR_CODE_TYPE eErrCode = 1;                          // 错误码
     repeated CowBoyUserGameInfoNet vCowBoyUserGameInfoNet = 2;      // 旁观玩家信息
+}
+
+// 解散房间
+message DisbandGameRoomRequest{
+    required int64 lGameRoomId = 1;                                 // 要解散的房间ID
+    required int64 uuid = 2;                                        // 操作人
+}
+
+message DisbandGameRoomResponse{
+    required ERROR_CODE_TYPE eErrCode = 1;                          // 错误码
+    required int64 lGameRoomId = 2;                                 // 要解散的房间ID
+    required int64 uuid = 3;                                        // 操作人
 }
 
 service CowBoyGameService {
@@ -239,6 +251,9 @@ service CowBoyGameService {
     rpc helloGame(HelloGameRequest) returns (HelloGameResponse);
     // 拉取旁观列表
     rpc getStandByInfos(GetStandByInfosRequest) returns (GetStandByInfosResponse);
+    // 解散房间
+    rpc disbandGameRoom(DisbandGameRoomRequest) returns (DisbandGameRoomResponse);
+
 };
 
 option java_generic_services = true;
