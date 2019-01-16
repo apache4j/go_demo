@@ -1151,9 +1151,6 @@ message getCreditLeagueInfoResponse{
     optional LeagueInfo stLeagueInfo=2;                               //获取的联盟信息
 };
 
-message 
-
-
 
 service ClubService {
     //俱乐部相关接口
