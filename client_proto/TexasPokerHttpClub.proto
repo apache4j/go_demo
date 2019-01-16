@@ -666,6 +666,7 @@ message SCCreditCoinApplyActionRsp{
     optional int64 lActionUuid=2;                               //申请联盟币的用户
     optional int64 lMsgID = 3;                                  //本条msg的唯一标识
     optional APPLY_CREDIT_STATUS eApplyCreditStatus=4;          //处理类型，同意或者拒绝
+    optional ApplayCreditMsg stApplayCreditMsg= 5;              //该条请求的最新状态
 };
 
 //俱乐部给成员发联盟币

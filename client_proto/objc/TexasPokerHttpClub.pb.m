@@ -28403,6 +28403,7 @@ static CSCreditCoinApplyAction* defaultCSCreditCoinApplyActionInstance = nil;
 @property SInt64 lActionUuid;
 @property SInt64 lMsgId;
 @property APPLY_CREDIT_STATUS eApplyCreditStatus;
+@property (strong) ApplayCreditMsg* stApplayCreditMsg;
 @end
 
 @implementation SCCreditCoinApplyActionRsp
@@ -28435,12 +28436,20 @@ static CSCreditCoinApplyAction* defaultCSCreditCoinApplyActionInstance = nil;
   hasEApplyCreditStatus_ = !!value_;
 }
 @synthesize eApplyCreditStatus;
+- (BOOL) hasStApplayCreditMsg {
+  return !!hasStApplayCreditMsg_;
+}
+- (void) setHasStApplayCreditMsg:(BOOL) value_ {
+  hasStApplayCreditMsg_ = !!value_;
+}
+@synthesize stApplayCreditMsg;
 - (id) init {
   if ((self = [super init])) {
     self.eErrCode = ERROR_CODE_TYPEErrorCodeTypeSuccess;
     self.lActionUuid = 0L;
     self.lMsgId = 0L;
     self.eApplyCreditStatus = APPLY_CREDIT_STATUSApplyCreditStatusBuying;
+    self.stApplayCreditMsg = [ApplayCreditMsg defaultInstance];
   }
   return self;
 }
@@ -28460,6 +28469,11 @@ static SCCreditCoinApplyActionRsp* defaultSCCreditCoinApplyActionRspInstance = n
   if (!self.hasEErrCode) {
     return NO;
   }
+  if (self.hasStApplayCreditMsg) {
+    if (!self.stApplayCreditMsg.isInitialized) {
+      return NO;
+    }
+  }
   return YES;
 }
 - (void) writeToCodedOutputStream:(PBCodedOutputStream*) output {
@@ -28474,6 +28488,9 @@ static SCCreditCoinApplyActionRsp* defaultSCCreditCoinApplyActionRspInstance = n
   }
   if (self.hasEApplyCreditStatus) {
     [output writeEnum:4 value:self.eApplyCreditStatus];
+  }
+  if (self.hasStApplayCreditMsg) {
+    [output writeMessage:5 value:self.stApplayCreditMsg];
   }
   [self.unknownFields writeToCodedOutputStream:output];
 }
@@ -28495,6 +28512,9 @@ static SCCreditCoinApplyActionRsp* defaultSCCreditCoinApplyActionRspInstance = n
   }
   if (self.hasEApplyCreditStatus) {
     size_ += computeEnumSize(4, self.eApplyCreditStatus);
+  }
+  if (self.hasStApplayCreditMsg) {
+    size_ += computeMessageSize(5, self.stApplayCreditMsg);
   }
   size_ += self.unknownFields.serializedSize;
   memoizedSerializedSize = size_;
@@ -28543,6 +28563,12 @@ static SCCreditCoinApplyActionRsp* defaultSCCreditCoinApplyActionRspInstance = n
   if (self.hasEApplyCreditStatus) {
     [output appendFormat:@"%@%@: %d\n", indent, @"eApplyCreditStatus", self.eApplyCreditStatus];
   }
+  if (self.hasStApplayCreditMsg) {
+    [output appendFormat:@"%@%@ {\n", indent, @"stApplayCreditMsg"];
+    [self.stApplayCreditMsg writeDescriptionTo:output
+                         withIndent:[NSString stringWithFormat:@"%@  ", indent]];
+    [output appendFormat:@"%@}\n", indent];
+  }
   [self.unknownFields writeDescriptionTo:output withIndent:indent];
 }
 - (BOOL) isEqual:(id)other {
@@ -28562,6 +28588,8 @@ static SCCreditCoinApplyActionRsp* defaultSCCreditCoinApplyActionRspInstance = n
       (!self.hasLMsgId || self.lMsgId == otherMessage.lMsgId) &&
       self.hasEApplyCreditStatus == otherMessage.hasEApplyCreditStatus &&
       (!self.hasEApplyCreditStatus || self.eApplyCreditStatus == otherMessage.eApplyCreditStatus) &&
+      self.hasStApplayCreditMsg == otherMessage.hasStApplayCreditMsg &&
+      (!self.hasStApplayCreditMsg || [self.stApplayCreditMsg isEqual:otherMessage.stApplayCreditMsg]) &&
       (self.unknownFields == otherMessage.unknownFields || (self.unknownFields != nil && [self.unknownFields isEqual:otherMessage.unknownFields]));
 }
 - (NSUInteger) hash {
@@ -28577,6 +28605,9 @@ static SCCreditCoinApplyActionRsp* defaultSCCreditCoinApplyActionRspInstance = n
   }
   if (self.hasEApplyCreditStatus) {
     hashCode = hashCode * 31 + self.eApplyCreditStatus;
+  }
+  if (self.hasStApplayCreditMsg) {
+    hashCode = hashCode * 31 + [self.stApplayCreditMsg hash];
   }
   hashCode = hashCode * 31 + [self.unknownFields hash];
   return hashCode;
@@ -28633,6 +28664,9 @@ static SCCreditCoinApplyActionRsp* defaultSCCreditCoinApplyActionRspInstance = n
   if (other.hasEApplyCreditStatus) {
     [self setEApplyCreditStatus:other.eApplyCreditStatus];
   }
+  if (other.hasStApplayCreditMsg) {
+    [self mergeStApplayCreditMsg:other.stApplayCreditMsg];
+  }
   [self mergeUnknownFields:other.unknownFields];
   return self;
 }
@@ -28678,6 +28712,15 @@ static SCCreditCoinApplyActionRsp* defaultSCCreditCoinApplyActionRspInstance = n
         } else {
           [unknownFields mergeVarintField:4 value:value];
         }
+        break;
+      }
+      case 42: {
+        ApplayCreditMsgBuilder* subBuilder = [ApplayCreditMsg builder];
+        if (self.hasStApplayCreditMsg) {
+          [subBuilder mergeFrom:self.stApplayCreditMsg];
+        }
+        [input readMessage:subBuilder extensionRegistry:extensionRegistry];
+        [self setStApplayCreditMsg:[subBuilder buildPartial]];
         break;
       }
     }
@@ -28745,6 +28788,36 @@ static SCCreditCoinApplyActionRsp* defaultSCCreditCoinApplyActionRspInstance = n
 - (SCCreditCoinApplyActionRspBuilder*) clearEApplyCreditStatus {
   result.hasEApplyCreditStatus = NO;
   result.eApplyCreditStatus = APPLY_CREDIT_STATUSApplyCreditStatusBuying;
+  return self;
+}
+- (BOOL) hasStApplayCreditMsg {
+  return result.hasStApplayCreditMsg;
+}
+- (ApplayCreditMsg*) stApplayCreditMsg {
+  return result.stApplayCreditMsg;
+}
+- (SCCreditCoinApplyActionRspBuilder*) setStApplayCreditMsg:(ApplayCreditMsg*) value {
+  result.hasStApplayCreditMsg = YES;
+  result.stApplayCreditMsg = value;
+  return self;
+}
+- (SCCreditCoinApplyActionRspBuilder*) setStApplayCreditMsgBuilder:(ApplayCreditMsgBuilder*) builderForValue {
+  return [self setStApplayCreditMsg:[builderForValue build]];
+}
+- (SCCreditCoinApplyActionRspBuilder*) mergeStApplayCreditMsg:(ApplayCreditMsg*) value {
+  if (result.hasStApplayCreditMsg &&
+      result.stApplayCreditMsg != [ApplayCreditMsg defaultInstance]) {
+    result.stApplayCreditMsg =
+      [[[ApplayCreditMsg builderWithPrototype:result.stApplayCreditMsg] mergeFrom:value] buildPartial];
+  } else {
+    result.stApplayCreditMsg = value;
+  }
+  result.hasStApplayCreditMsg = YES;
+  return self;
+}
+- (SCCreditCoinApplyActionRspBuilder*) clearStApplayCreditMsg {
+  result.hasStApplayCreditMsg = NO;
+  result.stApplayCreditMsg = [ApplayCreditMsg defaultInstance];
   return self;
 }
 @end
