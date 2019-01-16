@@ -4389,6 +4389,7 @@ BOOL CRB_GAME_ACT_TYPEIsValidValue(CRB_GAME_ACT_TYPE value);
   BOOL hasLMaxWinPotNum_:1;
   BOOL hasIGameType_:1;
   BOOL hasIDealerShowCard_:1;
+  BOOL hasICreditType_:1;
   BOOL hasSPokerHistoryName_:1;
   BOOL hasSPokerHistoryUrl_:1;
   BOOL hasSPokerHistoryShareUrl_:1;
@@ -4404,6 +4405,7 @@ BOOL CRB_GAME_ACT_TYPEIsValidValue(CRB_GAME_ACT_TYPE value);
   SInt64 lMaxWinPotNum;
   SInt32 iGameType;
   SInt32 iDealerShowCard;
+  SInt32 iCreditType;
   NSString* sPokerHistoryName;
   NSString* sPokerHistoryUrl;
   NSString* sPokerHistoryShareUrl;
@@ -4423,6 +4425,7 @@ BOOL CRB_GAME_ACT_TYPEIsValidValue(CRB_GAME_ACT_TYPE value);
 - (BOOL) hasLMaxBet;
 - (BOOL) hasLMaxWinNum;
 - (BOOL) hasLMaxWinPotNum;
+- (BOOL) hasICreditType;
 @property (readonly) SInt64 lSaveUuid;
 @property (readonly) SInt64 lGroupId;
 @property (readonly) SInt64 lRoomId;
@@ -4438,6 +4441,7 @@ BOOL CRB_GAME_ACT_TYPEIsValidValue(CRB_GAME_ACT_TYPE value);
 @property (readonly) SInt64 lMaxBet;
 @property (readonly) SInt64 lMaxWinNum;
 @property (readonly) SInt64 lMaxWinPotNum;
+@property (readonly) SInt32 iCreditType;
 
 + (PokerCrbHistoryInfo*) defaultInstance;
 - (PokerCrbHistoryInfo*) defaultInstance;
@@ -4548,6 +4552,11 @@ BOOL CRB_GAME_ACT_TYPEIsValidValue(CRB_GAME_ACT_TYPE value);
 - (SInt64) lMaxWinPotNum;
 - (PokerCrbHistoryInfoBuilder*) setLMaxWinPotNum:(SInt64) value;
 - (PokerCrbHistoryInfoBuilder*) clearLMaxWinPotNum;
+
+- (BOOL) hasICreditType;
+- (SInt32) iCreditType;
+- (PokerCrbHistoryInfoBuilder*) setICreditType:(SInt32) value;
+- (PokerCrbHistoryInfoBuilder*) clearICreditType;
 @end
 
 @interface FavoritePokerCrbHistoryInfo : PBGeneratedMessage {

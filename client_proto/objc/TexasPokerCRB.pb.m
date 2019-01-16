@@ -16365,6 +16365,7 @@ static SCCrbBuyinActionRsp* defaultSCCrbBuyinActionRspInstance = nil;
 @property SInt64 lMaxBet;
 @property SInt64 lMaxWinNum;
 @property SInt64 lMaxWinPotNum;
+@property SInt32 iCreditType;
 @end
 
 @implementation PokerCrbHistoryInfo
@@ -16474,6 +16475,13 @@ static SCCrbBuyinActionRsp* defaultSCCrbBuyinActionRspInstance = nil;
   hasLMaxWinPotNum_ = !!value_;
 }
 @synthesize lMaxWinPotNum;
+- (BOOL) hasICreditType {
+  return !!hasICreditType_;
+}
+- (void) setHasICreditType:(BOOL) value_ {
+  hasICreditType_ = !!value_;
+}
+@synthesize iCreditType;
 - (id) init {
   if ((self = [super init])) {
     self.lSaveUuid = 0L;
@@ -16491,6 +16499,7 @@ static SCCrbBuyinActionRsp* defaultSCCrbBuyinActionRspInstance = nil;
     self.lMaxBet = 0L;
     self.lMaxWinNum = 0L;
     self.lMaxWinPotNum = 0L;
+    self.iCreditType = 0;
   }
   return self;
 }
@@ -16561,6 +16570,9 @@ static PokerCrbHistoryInfo* defaultPokerCrbHistoryInfoInstance = nil;
   if (self.hasLMaxWinPotNum) {
     [output writeInt64:15 value:self.lMaxWinPotNum];
   }
+  if (self.hasICreditType) {
+    [output writeInt32:16 value:self.iCreditType];
+  }
   [self.unknownFields writeToCodedOutputStream:output];
 }
 - (SInt32) serializedSize {
@@ -16614,6 +16626,9 @@ static PokerCrbHistoryInfo* defaultPokerCrbHistoryInfoInstance = nil;
   }
   if (self.hasLMaxWinPotNum) {
     size_ += computeInt64Size(15, self.lMaxWinPotNum);
+  }
+  if (self.hasICreditType) {
+    size_ += computeInt32Size(16, self.iCreditType);
   }
   size_ += self.unknownFields.serializedSize;
   memoizedSerializedSize = size_;
@@ -16695,6 +16710,9 @@ static PokerCrbHistoryInfo* defaultPokerCrbHistoryInfoInstance = nil;
   if (self.hasLMaxWinPotNum) {
     [output appendFormat:@"%@%@: %@\n", indent, @"lMaxWinPotNum", [NSNumber numberWithLongLong:self.lMaxWinPotNum]];
   }
+  if (self.hasICreditType) {
+    [output appendFormat:@"%@%@: %@\n", indent, @"iCreditType", [NSNumber numberWithInteger:self.iCreditType]];
+  }
   [self.unknownFields writeDescriptionTo:output withIndent:indent];
 }
 - (BOOL) isEqual:(id)other {
@@ -16736,6 +16754,8 @@ static PokerCrbHistoryInfo* defaultPokerCrbHistoryInfoInstance = nil;
       (!self.hasLMaxWinNum || self.lMaxWinNum == otherMessage.lMaxWinNum) &&
       self.hasLMaxWinPotNum == otherMessage.hasLMaxWinPotNum &&
       (!self.hasLMaxWinPotNum || self.lMaxWinPotNum == otherMessage.lMaxWinPotNum) &&
+      self.hasICreditType == otherMessage.hasICreditType &&
+      (!self.hasICreditType || self.iCreditType == otherMessage.iCreditType) &&
       (self.unknownFields == otherMessage.unknownFields || (self.unknownFields != nil && [self.unknownFields isEqual:otherMessage.unknownFields]));
 }
 - (NSUInteger) hash {
@@ -16784,6 +16804,9 @@ static PokerCrbHistoryInfo* defaultPokerCrbHistoryInfoInstance = nil;
   }
   if (self.hasLMaxWinPotNum) {
     hashCode = hashCode * 31 + [[NSNumber numberWithLongLong:self.lMaxWinPotNum] hash];
+  }
+  if (self.hasICreditType) {
+    hashCode = hashCode * 31 + [[NSNumber numberWithInteger:self.iCreditType] hash];
   }
   hashCode = hashCode * 31 + [self.unknownFields hash];
   return hashCode;
@@ -16873,6 +16896,9 @@ static PokerCrbHistoryInfo* defaultPokerCrbHistoryInfoInstance = nil;
   if (other.hasLMaxWinPotNum) {
     [self setLMaxWinPotNum:other.lMaxWinPotNum];
   }
+  if (other.hasICreditType) {
+    [self setICreditType:other.iCreditType];
+  }
   [self mergeUnknownFields:other.unknownFields];
   return self;
 }
@@ -16952,6 +16978,10 @@ static PokerCrbHistoryInfo* defaultPokerCrbHistoryInfoInstance = nil;
       }
       case 120: {
         [self setLMaxWinPotNum:[input readInt64]];
+        break;
+      }
+      case 128: {
+        [self setICreditType:[input readInt32]];
         break;
       }
     }
@@ -17195,6 +17225,22 @@ static PokerCrbHistoryInfo* defaultPokerCrbHistoryInfoInstance = nil;
 - (PokerCrbHistoryInfoBuilder*) clearLMaxWinPotNum {
   result.hasLMaxWinPotNum = NO;
   result.lMaxWinPotNum = 0L;
+  return self;
+}
+- (BOOL) hasICreditType {
+  return result.hasICreditType;
+}
+- (SInt32) iCreditType {
+  return result.iCreditType;
+}
+- (PokerCrbHistoryInfoBuilder*) setICreditType:(SInt32) value {
+  result.hasICreditType = YES;
+  result.iCreditType = value;
+  return self;
+}
+- (PokerCrbHistoryInfoBuilder*) clearICreditType {
+  result.hasICreditType = NO;
+  result.iCreditType = 0;
   return self;
 }
 @end

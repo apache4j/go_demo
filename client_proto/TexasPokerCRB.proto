@@ -421,6 +421,7 @@ message PokerCrbHistoryInfo{
     required int64 lMaxBet = 13 ;                           // 玩家最大下注值 
     optional int64 lMaxWinNum = 14;                         // 最大赢取
     optional int64 lMaxWinPotNum = 15;                      // 最大彩池赢取
+    optional int32 iCreditType=16;                          // 0:非联盟币局1:联盟币局
 };
 
 
