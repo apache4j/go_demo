@@ -947,8 +947,8 @@ message UpdateUserCreditInGameRequest{
     required int64 uuid= 1;
     optional int64 lLeagueID= 2;
     optional int64 lClubID= 3;
-    optional int64 lDcredit = 4;                                       //买入为正值  带出为负值 
-    optional int32 bUpdateBalance=5;                                   //是否同步更新余额  0 更新  1不更新（1暂时不用）
+    optional int64 lDcredit = 4;                                       //买入,坐下(非抽水牌局) 为正值     结桌返币,站起(非抽水牌局) 为负值 
+    optional int64 lBuyInStacks = 5;                                   //玩家买入筹码值 (玩家离桌再次坐下时需要传入)   
 }
 message UpdateUserCreditInGameResponse{
     required ERROR_CODE_TYPE eErrorCode = 1;                            //错误码  是否冻结
@@ -1150,6 +1150,8 @@ message getCreditLeagueInfoResponse{
     required int32 iErrorCode = 1;                                   // 0 失败  1 成功
     optional LeagueInfo stLeagueInfo=2;                               //获取的联盟信息
 };
+
+message 
 
 
 
