@@ -14,10 +14,10 @@ enum CARD_TYPE{
     CARD_TYPE_HIGH_CARD = 1;                                             // 高牌
     CARD_TYPE_ONE_PAIR = 2;                                              // 一对
     CARD_TYPE_TWO_PAIR = 3;                                              // 两对
-    CARD_TYPE_THREE_OF_A_KIND = 5;                                       // 三条
-    CARD_TYPE_STRAIGHT = 6;                                              // 顺子
-    CARD_TYPE_FLUSH = 7;                                                 // 同花
-    CARD_TYPE_FULL_HOUSE = 4;                                            // 葫芦
+    CARD_TYPE_THREE_OF_A_KIND = 4;                                       // 三条
+    CARD_TYPE_STRAIGHT = 5;                                              // 顺子
+    CARD_TYPE_FLUSH = 6;                                                 // 同花
+    CARD_TYPE_FULL_HOUSE = 7;                                            // 葫芦
     CARD_TYPE_FOUR_OF_A_KIND = 8;                                        // 金刚 or 四条
     CARD_TYPE_STRAIGHT_FLUSH = 9;                                        // 同花顺
     CARD_TYPE_ROYAL_FLUSH = 10;                                          // 皇家同花顺
