@@ -58,14 +58,19 @@ message BuyStackInCowBoyRoomResponse {
     required int32 iErrorCode = 1;                      //内部唯一标识，未注册填0
 }
 
-//改变某个房间的某个用户的总筹码至
-message SetCurrentStacksInCowBoyRoomRequest{
+message CurrentStacksInCowBoyRoom{
     required int64 uuid = 1;
     required int64 lBillID = 2;
     required int64 lcurrentStacks = 3;
+}
+
+//改变某个房间的每个用户的总筹码值、总手数
+message SetCurrentStacksAndHandIdInCowBoyRoomRequest{
+    repeated CurrentStacksInCowBoyRoom stCurrentStacksInCowBoyRoom = 1;
+    optional int32 iHandId = 2;         //当前第几手
 };
 
-message SetCurrentStacksInCowBoyRoomResponse{
+message SetCurrentStacksAndHandIdInCowBoyRoomResponse{
     required int32 iErrorCode = 1;                    //内部唯一标识，未注册填0
 };
 
@@ -137,7 +142,7 @@ service CowBoyBillService {
     rpc removeCowBoyBillInfo(RemoveCowBoyBillInfoRequest) returns (RemoveCowBoyBillInfoResponse);                                 // 移除账单
     rpc buyStackInCowBoyRoom(BuyStackInCowBoyRoomRequest) returns (BuyStackInCowBoyRoomResponse);                                 // 在房间中买入
 
-    rpc setCurrentStacksInCowBoyRoom(SetCurrentStacksInCowBoyRoomRequest) returns (SetCurrentStacksInCowBoyRoomResponse);
+    rpc setCurrentStacksAndHandIdInCowBoyRoom(SetCurrentStacksAndHandIdInCowBoyRoomRequest) returns (SetCurrentStacksAndHandIdInCowBoyRoomResponse);
 
     rpc loadBillIDsByUuid(LoadBillIDsByUuidRequest) returns (LoadBillIDsByUuidResponse);
 
