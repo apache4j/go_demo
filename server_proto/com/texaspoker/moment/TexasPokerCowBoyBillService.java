@@ -5795,20 +5795,11 @@ public final class TexasPokerCowBoyBillService {
     long getUuid();
 
     /**
-     * <code>required int64 lBillID = 2;</code>
-     */
-    boolean hasLBillID();
-    /**
-     * <code>required int64 lBillID = 2;</code>
-     */
-    long getLBillID();
-
-    /**
-     * <code>required int64 lcurrentStacks = 3;</code>
+     * <code>required int64 lcurrentStacks = 2;</code>
      */
     boolean hasLcurrentStacks();
     /**
-     * <code>required int64 lcurrentStacks = 3;</code>
+     * <code>required int64 lcurrentStacks = 2;</code>
      */
     long getLcurrentStacks();
   }
@@ -5871,11 +5862,6 @@ public final class TexasPokerCowBoyBillService {
             }
             case 16: {
               bitField0_ |= 0x00000002;
-              lBillID_ = input.readInt64();
-              break;
-            }
-            case 24: {
-              bitField0_ |= 0x00000004;
               lcurrentStacks_ = input.readInt64();
               break;
             }
@@ -5934,31 +5920,16 @@ public final class TexasPokerCowBoyBillService {
       return uuid_;
     }
 
-    public static final int LBILLID_FIELD_NUMBER = 2;
-    private long lBillID_;
+    public static final int LCURRENTSTACKS_FIELD_NUMBER = 2;
+    private long lcurrentStacks_;
     /**
-     * <code>required int64 lBillID = 2;</code>
+     * <code>required int64 lcurrentStacks = 2;</code>
      */
-    public boolean hasLBillID() {
+    public boolean hasLcurrentStacks() {
       return ((bitField0_ & 0x00000002) == 0x00000002);
     }
     /**
-     * <code>required int64 lBillID = 2;</code>
-     */
-    public long getLBillID() {
-      return lBillID_;
-    }
-
-    public static final int LCURRENTSTACKS_FIELD_NUMBER = 3;
-    private long lcurrentStacks_;
-    /**
-     * <code>required int64 lcurrentStacks = 3;</code>
-     */
-    public boolean hasLcurrentStacks() {
-      return ((bitField0_ & 0x00000004) == 0x00000004);
-    }
-    /**
-     * <code>required int64 lcurrentStacks = 3;</code>
+     * <code>required int64 lcurrentStacks = 2;</code>
      */
     public long getLcurrentStacks() {
       return lcurrentStacks_;
@@ -5966,7 +5937,6 @@ public final class TexasPokerCowBoyBillService {
 
     private void initFields() {
       uuid_ = 0L;
-      lBillID_ = 0L;
       lcurrentStacks_ = 0L;
     }
     private byte memoizedIsInitialized = -1;
@@ -5976,10 +5946,6 @@ public final class TexasPokerCowBoyBillService {
       if (isInitialized == 0) return false;
 
       if (!hasUuid()) {
-        memoizedIsInitialized = 0;
-        return false;
-      }
-      if (!hasLBillID()) {
         memoizedIsInitialized = 0;
         return false;
       }
@@ -5998,10 +5964,7 @@ public final class TexasPokerCowBoyBillService {
         output.writeInt64(1, uuid_);
       }
       if (((bitField0_ & 0x00000002) == 0x00000002)) {
-        output.writeInt64(2, lBillID_);
-      }
-      if (((bitField0_ & 0x00000004) == 0x00000004)) {
-        output.writeInt64(3, lcurrentStacks_);
+        output.writeInt64(2, lcurrentStacks_);
       }
       getUnknownFields().writeTo(output);
     }
@@ -6018,11 +5981,7 @@ public final class TexasPokerCowBoyBillService {
       }
       if (((bitField0_ & 0x00000002) == 0x00000002)) {
         size += com.google.protobuf.CodedOutputStream
-          .computeInt64Size(2, lBillID_);
-      }
-      if (((bitField0_ & 0x00000004) == 0x00000004)) {
-        size += com.google.protobuf.CodedOutputStream
-          .computeInt64Size(3, lcurrentStacks_);
+          .computeInt64Size(2, lcurrentStacks_);
       }
       size += getUnknownFields().getSerializedSize();
       memoizedSerializedSize = size;
@@ -6143,10 +6102,8 @@ public final class TexasPokerCowBoyBillService {
         super.clear();
         uuid_ = 0L;
         bitField0_ = (bitField0_ & ~0x00000001);
-        lBillID_ = 0L;
-        bitField0_ = (bitField0_ & ~0x00000002);
         lcurrentStacks_ = 0L;
-        bitField0_ = (bitField0_ & ~0x00000004);
+        bitField0_ = (bitField0_ & ~0x00000002);
         return this;
       }
 
@@ -6182,10 +6139,6 @@ public final class TexasPokerCowBoyBillService {
         if (((from_bitField0_ & 0x00000002) == 0x00000002)) {
           to_bitField0_ |= 0x00000002;
         }
-        result.lBillID_ = lBillID_;
-        if (((from_bitField0_ & 0x00000004) == 0x00000004)) {
-          to_bitField0_ |= 0x00000004;
-        }
         result.lcurrentStacks_ = lcurrentStacks_;
         result.bitField0_ = to_bitField0_;
         onBuilt();
@@ -6206,9 +6159,6 @@ public final class TexasPokerCowBoyBillService {
         if (other.hasUuid()) {
           setUuid(other.getUuid());
         }
-        if (other.hasLBillID()) {
-          setLBillID(other.getLBillID());
-        }
         if (other.hasLcurrentStacks()) {
           setLcurrentStacks(other.getLcurrentStacks());
         }
@@ -6218,10 +6168,6 @@ public final class TexasPokerCowBoyBillService {
 
       public final boolean isInitialized() {
         if (!hasUuid()) {
-          
-          return false;
-        }
-        if (!hasLBillID()) {
           
           return false;
         }
@@ -6283,65 +6229,33 @@ public final class TexasPokerCowBoyBillService {
         return this;
       }
 
-      private long lBillID_ ;
+      private long lcurrentStacks_ ;
       /**
-       * <code>required int64 lBillID = 2;</code>
+       * <code>required int64 lcurrentStacks = 2;</code>
        */
-      public boolean hasLBillID() {
+      public boolean hasLcurrentStacks() {
         return ((bitField0_ & 0x00000002) == 0x00000002);
       }
       /**
-       * <code>required int64 lBillID = 2;</code>
-       */
-      public long getLBillID() {
-        return lBillID_;
-      }
-      /**
-       * <code>required int64 lBillID = 2;</code>
-       */
-      public Builder setLBillID(long value) {
-        bitField0_ |= 0x00000002;
-        lBillID_ = value;
-        onChanged();
-        return this;
-      }
-      /**
-       * <code>required int64 lBillID = 2;</code>
-       */
-      public Builder clearLBillID() {
-        bitField0_ = (bitField0_ & ~0x00000002);
-        lBillID_ = 0L;
-        onChanged();
-        return this;
-      }
-
-      private long lcurrentStacks_ ;
-      /**
-       * <code>required int64 lcurrentStacks = 3;</code>
-       */
-      public boolean hasLcurrentStacks() {
-        return ((bitField0_ & 0x00000004) == 0x00000004);
-      }
-      /**
-       * <code>required int64 lcurrentStacks = 3;</code>
+       * <code>required int64 lcurrentStacks = 2;</code>
        */
       public long getLcurrentStacks() {
         return lcurrentStacks_;
       }
       /**
-       * <code>required int64 lcurrentStacks = 3;</code>
+       * <code>required int64 lcurrentStacks = 2;</code>
        */
       public Builder setLcurrentStacks(long value) {
-        bitField0_ |= 0x00000004;
+        bitField0_ |= 0x00000002;
         lcurrentStacks_ = value;
         onChanged();
         return this;
       }
       /**
-       * <code>required int64 lcurrentStacks = 3;</code>
+       * <code>required int64 lcurrentStacks = 2;</code>
        */
       public Builder clearLcurrentStacks() {
-        bitField0_ = (bitField0_ & ~0x00000004);
+        bitField0_ = (bitField0_ & ~0x00000002);
         lcurrentStacks_ = 0L;
         onChanged();
         return this;
@@ -6387,7 +6301,16 @@ public final class TexasPokerCowBoyBillService {
         int index);
 
     /**
-     * <code>optional int32 iHandId = 2;</code>
+     * <code>required int64 lBillid = 2;</code>
+     */
+    boolean hasLBillid();
+    /**
+     * <code>required int64 lBillid = 2;</code>
+     */
+    long getLBillid();
+
+    /**
+     * <code>optional int32 iHandId = 3;</code>
      *
      * <pre>
      *当前第几手
@@ -6395,7 +6318,7 @@ public final class TexasPokerCowBoyBillService {
      */
     boolean hasIHandId();
     /**
-     * <code>optional int32 iHandId = 2;</code>
+     * <code>optional int32 iHandId = 3;</code>
      *
      * <pre>
      *当前第几手
@@ -6469,6 +6392,11 @@ public final class TexasPokerCowBoyBillService {
             }
             case 16: {
               bitField0_ |= 0x00000001;
+              lBillid_ = input.readInt64();
+              break;
+            }
+            case 24: {
+              bitField0_ |= 0x00000002;
               iHandId_ = input.readInt32();
               break;
             }
@@ -6550,20 +6478,35 @@ public final class TexasPokerCowBoyBillService {
       return stCurrentStacksInCowBoyRoom_.get(index);
     }
 
-    public static final int IHANDID_FIELD_NUMBER = 2;
+    public static final int LBILLID_FIELD_NUMBER = 2;
+    private long lBillid_;
+    /**
+     * <code>required int64 lBillid = 2;</code>
+     */
+    public boolean hasLBillid() {
+      return ((bitField0_ & 0x00000001) == 0x00000001);
+    }
+    /**
+     * <code>required int64 lBillid = 2;</code>
+     */
+    public long getLBillid() {
+      return lBillid_;
+    }
+
+    public static final int IHANDID_FIELD_NUMBER = 3;
     private int iHandId_;
     /**
-     * <code>optional int32 iHandId = 2;</code>
+     * <code>optional int32 iHandId = 3;</code>
      *
      * <pre>
      *当前第几手
      * </pre>
      */
     public boolean hasIHandId() {
-      return ((bitField0_ & 0x00000001) == 0x00000001);
+      return ((bitField0_ & 0x00000002) == 0x00000002);
     }
     /**
-     * <code>optional int32 iHandId = 2;</code>
+     * <code>optional int32 iHandId = 3;</code>
      *
      * <pre>
      *当前第几手
@@ -6575,6 +6518,7 @@ public final class TexasPokerCowBoyBillService {
 
     private void initFields() {
       stCurrentStacksInCowBoyRoom_ = java.util.Collections.emptyList();
+      lBillid_ = 0L;
       iHandId_ = 0;
     }
     private byte memoizedIsInitialized = -1;
@@ -6583,6 +6527,10 @@ public final class TexasPokerCowBoyBillService {
       if (isInitialized == 1) return true;
       if (isInitialized == 0) return false;
 
+      if (!hasLBillid()) {
+        memoizedIsInitialized = 0;
+        return false;
+      }
       for (int i = 0; i < getStCurrentStacksInCowBoyRoomCount(); i++) {
         if (!getStCurrentStacksInCowBoyRoom(i).isInitialized()) {
           memoizedIsInitialized = 0;
@@ -6600,7 +6548,10 @@ public final class TexasPokerCowBoyBillService {
         output.writeMessage(1, stCurrentStacksInCowBoyRoom_.get(i));
       }
       if (((bitField0_ & 0x00000001) == 0x00000001)) {
-        output.writeInt32(2, iHandId_);
+        output.writeInt64(2, lBillid_);
+      }
+      if (((bitField0_ & 0x00000002) == 0x00000002)) {
+        output.writeInt32(3, iHandId_);
       }
       getUnknownFields().writeTo(output);
     }
@@ -6617,7 +6568,11 @@ public final class TexasPokerCowBoyBillService {
       }
       if (((bitField0_ & 0x00000001) == 0x00000001)) {
         size += com.google.protobuf.CodedOutputStream
-          .computeInt32Size(2, iHandId_);
+          .computeInt64Size(2, lBillid_);
+      }
+      if (((bitField0_ & 0x00000002) == 0x00000002)) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeInt32Size(3, iHandId_);
       }
       size += getUnknownFields().getSerializedSize();
       memoizedSerializedSize = size;
@@ -6747,8 +6702,10 @@ public final class TexasPokerCowBoyBillService {
         } else {
           stCurrentStacksInCowBoyRoomBuilder_.clear();
         }
-        iHandId_ = 0;
+        lBillid_ = 0L;
         bitField0_ = (bitField0_ & ~0x00000002);
+        iHandId_ = 0;
+        bitField0_ = (bitField0_ & ~0x00000004);
         return this;
       }
 
@@ -6788,6 +6745,10 @@ public final class TexasPokerCowBoyBillService {
         }
         if (((from_bitField0_ & 0x00000002) == 0x00000002)) {
           to_bitField0_ |= 0x00000001;
+        }
+        result.lBillid_ = lBillid_;
+        if (((from_bitField0_ & 0x00000004) == 0x00000004)) {
+          to_bitField0_ |= 0x00000002;
         }
         result.iHandId_ = iHandId_;
         result.bitField0_ = to_bitField0_;
@@ -6832,6 +6793,9 @@ public final class TexasPokerCowBoyBillService {
             }
           }
         }
+        if (other.hasLBillid()) {
+          setLBillid(other.getLBillid());
+        }
         if (other.hasIHandId()) {
           setIHandId(other.getIHandId());
         }
@@ -6840,6 +6804,10 @@ public final class TexasPokerCowBoyBillService {
       }
 
       public final boolean isInitialized() {
+        if (!hasLBillid()) {
+          
+          return false;
+        }
         for (int i = 0; i < getStCurrentStacksInCowBoyRoomCount(); i++) {
           if (!getStCurrentStacksInCowBoyRoom(i).isInitialized()) {
             
@@ -7108,19 +7076,51 @@ public final class TexasPokerCowBoyBillService {
         return stCurrentStacksInCowBoyRoomBuilder_;
       }
 
+      private long lBillid_ ;
+      /**
+       * <code>required int64 lBillid = 2;</code>
+       */
+      public boolean hasLBillid() {
+        return ((bitField0_ & 0x00000002) == 0x00000002);
+      }
+      /**
+       * <code>required int64 lBillid = 2;</code>
+       */
+      public long getLBillid() {
+        return lBillid_;
+      }
+      /**
+       * <code>required int64 lBillid = 2;</code>
+       */
+      public Builder setLBillid(long value) {
+        bitField0_ |= 0x00000002;
+        lBillid_ = value;
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>required int64 lBillid = 2;</code>
+       */
+      public Builder clearLBillid() {
+        bitField0_ = (bitField0_ & ~0x00000002);
+        lBillid_ = 0L;
+        onChanged();
+        return this;
+      }
+
       private int iHandId_ ;
       /**
-       * <code>optional int32 iHandId = 2;</code>
+       * <code>optional int32 iHandId = 3;</code>
        *
        * <pre>
        *当前第几手
        * </pre>
        */
       public boolean hasIHandId() {
-        return ((bitField0_ & 0x00000002) == 0x00000002);
+        return ((bitField0_ & 0x00000004) == 0x00000004);
       }
       /**
-       * <code>optional int32 iHandId = 2;</code>
+       * <code>optional int32 iHandId = 3;</code>
        *
        * <pre>
        *当前第几手
@@ -7130,27 +7130,27 @@ public final class TexasPokerCowBoyBillService {
         return iHandId_;
       }
       /**
-       * <code>optional int32 iHandId = 2;</code>
+       * <code>optional int32 iHandId = 3;</code>
        *
        * <pre>
        *当前第几手
        * </pre>
        */
       public Builder setIHandId(int value) {
-        bitField0_ |= 0x00000002;
+        bitField0_ |= 0x00000004;
         iHandId_ = value;
         onChanged();
         return this;
       }
       /**
-       * <code>optional int32 iHandId = 2;</code>
+       * <code>optional int32 iHandId = 3;</code>
        *
        * <pre>
        *当前第几手
        * </pre>
        */
       public Builder clearIHandId() {
-        bitField0_ = (bitField0_ & ~0x00000002);
+        bitField0_ = (bitField0_ & ~0x00000004);
         iHandId_ = 0;
         onChanged();
         return this;
@@ -15137,13 +15137,13 @@ public final class TexasPokerCowBoyBillService {
       "onse\022\022\n\niErrorCode\030\001 \002(\005\"P\n\033BuyStackInCo" +
       "wBoyRoomRequest\022\014\n\004uuid\030\001 \002(\003\022\017\n\007lBillID" +
       "\030\002 \002(\003\022\022\n\nlBuyStacks\030\003 \002(\003\"2\n\034BuyStackIn" +
-      "CowBoyRoomResponse\022\022\n\niErrorCode\030\001 \002(\005\"R" +
+      "CowBoyRoomResponse\022\022\n\niErrorCode\030\001 \002(\005\"A" +
       "\n\031CurrentStacksInCowBoyRoom\022\014\n\004uuid\030\001 \002(" +
-      "\003\022\017\n\007lBillID\030\002 \002(\003\022\026\n\016lcurrentStacks\030\003 \002" +
-      "(\003\"\213\001\n,SetCurrentStacksAndHandIdInCowBoy" +
-      "RoomRequest\022J\n\033stCurrentStacksInCowBoyRo" +
-      "om\030\001 \003(\0132%.texaspoker.CurrentStacksInCow" +
-      "BoyRoom\022\017\n\007iHandId\030\002 \001(\005\"C\n-SetCurrentSt",
+      "\003\022\026\n\016lcurrentStacks\030\002 \002(\003\"\234\001\n,SetCurrent" +
+      "StacksAndHandIdInCowBoyRoomRequest\022J\n\033st" +
+      "CurrentStacksInCowBoyRoom\030\001 \003(\0132%.texasp" +
+      "oker.CurrentStacksInCowBoyRoom\022\017\n\007lBilli" +
+      "d\030\002 \002(\003\022\017\n\007iHandId\030\003 \001(\005\"C\n-SetCurrentSt",
       "acksAndHandIdInCowBoyRoomResponse\022\022\n\niEr" +
       "rorCode\030\001 \002(\005\"]\n\030LoadBillIDsByUuidReques" +
       "t\022\014\n\004uuid\030\001 \002(\003\022\023\n\013lNewestTime\030\002 \002(\003\022\r\n\005" +
@@ -15282,13 +15282,13 @@ public final class TexasPokerCowBoyBillService {
     internal_static_texaspoker_CurrentStacksInCowBoyRoom_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_texaspoker_CurrentStacksInCowBoyRoom_descriptor,
-        new java.lang.String[] { "Uuid", "LBillID", "LcurrentStacks", });
+        new java.lang.String[] { "Uuid", "LcurrentStacks", });
     internal_static_texaspoker_SetCurrentStacksAndHandIdInCowBoyRoomRequest_descriptor =
       getDescriptor().getMessageTypes().get(11);
     internal_static_texaspoker_SetCurrentStacksAndHandIdInCowBoyRoomRequest_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_texaspoker_SetCurrentStacksAndHandIdInCowBoyRoomRequest_descriptor,
-        new java.lang.String[] { "StCurrentStacksInCowBoyRoom", "IHandId", });
+        new java.lang.String[] { "StCurrentStacksInCowBoyRoom", "LBillid", "IHandId", });
     internal_static_texaspoker_SetCurrentStacksAndHandIdInCowBoyRoomResponse_descriptor =
       getDescriptor().getMessageTypes().get(12);
     internal_static_texaspoker_SetCurrentStacksAndHandIdInCowBoyRoomResponse_fieldAccessorTable = new
