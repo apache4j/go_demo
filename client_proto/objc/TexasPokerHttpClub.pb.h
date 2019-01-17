@@ -7238,10 +7238,12 @@ BOOL CREDIT_MSG_TYPEIsValidValue(CREDIT_MSG_TYPE value);
 @private
   BOOL hasLActionUuid_:1;
   BOOL hasLMsgId_:1;
+  BOOL hasStApplayCreditMsg_:1;
   BOOL hasEErrCode_:1;
   BOOL hasEApplyCreditStatus_:1;
   SInt64 lActionUuid;
   SInt64 lMsgId;
+  ApplayCreditMsg* stApplayCreditMsg;
   ERROR_CODE_TYPE eErrCode;
   APPLY_CREDIT_STATUS eApplyCreditStatus;
 }
@@ -7249,10 +7251,12 @@ BOOL CREDIT_MSG_TYPEIsValidValue(CREDIT_MSG_TYPE value);
 - (BOOL) hasLActionUuid;
 - (BOOL) hasLMsgId;
 - (BOOL) hasEApplyCreditStatus;
+- (BOOL) hasStApplayCreditMsg;
 @property (readonly) ERROR_CODE_TYPE eErrCode;
 @property (readonly) SInt64 lActionUuid;
 @property (readonly) SInt64 lMsgId;
 @property (readonly) APPLY_CREDIT_STATUS eApplyCreditStatus;
+@property (readonly, strong) ApplayCreditMsg* stApplayCreditMsg;
 
 + (SCCreditCoinApplyActionRsp*) defaultInstance;
 - (SCCreditCoinApplyActionRsp*) defaultInstance;
@@ -7308,6 +7312,13 @@ BOOL CREDIT_MSG_TYPEIsValidValue(CREDIT_MSG_TYPE value);
 - (APPLY_CREDIT_STATUS) eApplyCreditStatus;
 - (SCCreditCoinApplyActionRspBuilder*) setEApplyCreditStatus:(APPLY_CREDIT_STATUS) value;
 - (SCCreditCoinApplyActionRspBuilder*) clearEApplyCreditStatus;
+
+- (BOOL) hasStApplayCreditMsg;
+- (ApplayCreditMsg*) stApplayCreditMsg;
+- (SCCreditCoinApplyActionRspBuilder*) setStApplayCreditMsg:(ApplayCreditMsg*) value;
+- (SCCreditCoinApplyActionRspBuilder*) setStApplayCreditMsgBuilder:(ApplayCreditMsgBuilder*) builderForValue;
+- (SCCreditCoinApplyActionRspBuilder*) mergeStApplayCreditMsg:(ApplayCreditMsg*) value;
+- (SCCreditCoinApplyActionRspBuilder*) clearStApplayCreditMsg;
 @end
 
 @interface CSSetCreditCoinToClubMember : PBGeneratedMessage {
