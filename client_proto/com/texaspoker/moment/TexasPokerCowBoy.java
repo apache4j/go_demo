@@ -42,37 +42,37 @@ public final class TexasPokerCowBoy {
      */
     CARD_TYPE_TWO_PAIR(2, 3),
     /**
-     * <code>CARD_TYPE_THREE_OF_A_KIND = 5;</code>
+     * <code>CARD_TYPE_THREE_OF_A_KIND = 4;</code>
      *
      * <pre>
      * 三条
      * </pre>
      */
-    CARD_TYPE_THREE_OF_A_KIND(3, 5),
+    CARD_TYPE_THREE_OF_A_KIND(3, 4),
     /**
-     * <code>CARD_TYPE_STRAIGHT = 6;</code>
+     * <code>CARD_TYPE_STRAIGHT = 5;</code>
      *
      * <pre>
      * 顺子
      * </pre>
      */
-    CARD_TYPE_STRAIGHT(4, 6),
+    CARD_TYPE_STRAIGHT(4, 5),
     /**
-     * <code>CARD_TYPE_FLUSH = 7;</code>
+     * <code>CARD_TYPE_FLUSH = 6;</code>
      *
      * <pre>
      * 同花
      * </pre>
      */
-    CARD_TYPE_FLUSH(5, 7),
+    CARD_TYPE_FLUSH(5, 6),
     /**
-     * <code>CARD_TYPE_FULL_HOUSE = 4;</code>
+     * <code>CARD_TYPE_FULL_HOUSE = 7;</code>
      *
      * <pre>
      * 葫芦
      * </pre>
      */
-    CARD_TYPE_FULL_HOUSE(6, 4),
+    CARD_TYPE_FULL_HOUSE(6, 7),
     /**
      * <code>CARD_TYPE_FOUR_OF_A_KIND = 8;</code>
      *
@@ -124,37 +124,37 @@ public final class TexasPokerCowBoy {
      */
     public static final int CARD_TYPE_TWO_PAIR_VALUE = 3;
     /**
-     * <code>CARD_TYPE_THREE_OF_A_KIND = 5;</code>
+     * <code>CARD_TYPE_THREE_OF_A_KIND = 4;</code>
      *
      * <pre>
      * 三条
      * </pre>
      */
-    public static final int CARD_TYPE_THREE_OF_A_KIND_VALUE = 5;
+    public static final int CARD_TYPE_THREE_OF_A_KIND_VALUE = 4;
     /**
-     * <code>CARD_TYPE_STRAIGHT = 6;</code>
+     * <code>CARD_TYPE_STRAIGHT = 5;</code>
      *
      * <pre>
      * 顺子
      * </pre>
      */
-    public static final int CARD_TYPE_STRAIGHT_VALUE = 6;
+    public static final int CARD_TYPE_STRAIGHT_VALUE = 5;
     /**
-     * <code>CARD_TYPE_FLUSH = 7;</code>
+     * <code>CARD_TYPE_FLUSH = 6;</code>
      *
      * <pre>
      * 同花
      * </pre>
      */
-    public static final int CARD_TYPE_FLUSH_VALUE = 7;
+    public static final int CARD_TYPE_FLUSH_VALUE = 6;
     /**
-     * <code>CARD_TYPE_FULL_HOUSE = 4;</code>
+     * <code>CARD_TYPE_FULL_HOUSE = 7;</code>
      *
      * <pre>
      * 葫芦
      * </pre>
      */
-    public static final int CARD_TYPE_FULL_HOUSE_VALUE = 4;
+    public static final int CARD_TYPE_FULL_HOUSE_VALUE = 7;
     /**
      * <code>CARD_TYPE_FOUR_OF_A_KIND = 8;</code>
      *
@@ -188,10 +188,10 @@ public final class TexasPokerCowBoy {
         case 1: return CARD_TYPE_HIGH_CARD;
         case 2: return CARD_TYPE_ONE_PAIR;
         case 3: return CARD_TYPE_TWO_PAIR;
-        case 5: return CARD_TYPE_THREE_OF_A_KIND;
-        case 6: return CARD_TYPE_STRAIGHT;
-        case 7: return CARD_TYPE_FLUSH;
-        case 4: return CARD_TYPE_FULL_HOUSE;
+        case 4: return CARD_TYPE_THREE_OF_A_KIND;
+        case 5: return CARD_TYPE_STRAIGHT;
+        case 6: return CARD_TYPE_FLUSH;
+        case 7: return CARD_TYPE_FULL_HOUSE;
         case 8: return CARD_TYPE_FOUR_OF_A_KIND;
         case 9: return CARD_TYPE_STRAIGHT_FLUSH;
         case 10: return CARD_TYPE_ROYAL_FLUSH;
@@ -36225,9 +36225,9 @@ public final class TexasPokerCowBoy {
       "R_CODE_TYPE\022\023\n\013lGameRoomID\030\002 \001(\003*\221\002\n\tCAR" +
       "D_TYPE\022\027\n\023CARD_TYPE_HIGH_CARD\020\001\022\026\n\022CARD_",
       "TYPE_ONE_PAIR\020\002\022\026\n\022CARD_TYPE_TWO_PAIR\020\003\022" +
-      "\035\n\031CARD_TYPE_THREE_OF_A_KIND\020\005\022\026\n\022CARD_T" +
-      "YPE_STRAIGHT\020\006\022\023\n\017CARD_TYPE_FLUSH\020\007\022\030\n\024C" +
-      "ARD_TYPE_FULL_HOUSE\020\004\022\034\n\030CARD_TYPE_FOUR_" +
+      "\035\n\031CARD_TYPE_THREE_OF_A_KIND\020\004\022\026\n\022CARD_T" +
+      "YPE_STRAIGHT\020\005\022\023\n\017CARD_TYPE_FLUSH\020\006\022\030\n\024C" +
+      "ARD_TYPE_FULL_HOUSE\020\007\022\034\n\030CARD_TYPE_FOUR_" +
       "OF_A_KIND\020\010\022\034\n\030CARD_TYPE_STRAIGHT_FLUSH\020" +
       "\t\022\031\n\025CARD_TYPE_ROYAL_FLUSH\020\n*\240\001\n\016HAND_CA" +
       "RD_TYPE\022\030\n\024HAND_CARD_TYPE_FLUSH\020\001\022\033\n\027HAN" +
