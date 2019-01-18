@@ -972,7 +972,7 @@ message UpdateCreditRequest{
     optional int64 lOperateID =6;                                       //操作人id
     optional string sOperateName = 7;                                   //操作人姓名
     optional double dDcredit = 8;                                       //增减数量 分正负
-    optional int32  iChannel = 9;                                       //渠道 1 客户端 2cms 3oms
+    optional int32  iChannel = 9;                                       //渠道 1 客户端 2cms 3oms 4系统盈亏
 }
 message UpdateCreditResponse{
     required ERROR_CODE_TYPE eErrorCode = 1;                            //错误码  
