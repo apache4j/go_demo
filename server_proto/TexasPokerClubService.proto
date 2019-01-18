@@ -878,21 +878,28 @@ message SetLeagueDispatchResponse{
 
 
 
+message CrbDispathInfo{
+    required int64 uuid = 1;
+    optional int32 bDealer = 2 ;                                      //是否庄家  0 不是  1是
+    optional double dBonusCredit = 3;                                 //庄家盈亏
+    optional double dRemainStacks = 4;                                //庄家剩余筹码，返币用
+    
+    optional int64 lClubBonus = 5;                                    //俱乐部分配  回包携带
+    optional int64 lLeagueBonus = 6;                                  //联盟分配    回包携带
+    optional int64 lAgentUuid = 7 ;                                   //代理id     回包携带
+    
+}
 //加勒比再分配
 message CrbDispatchRequest{
-    optional int64 uuid = 1;
+    required int64 lClubID= 1;
     optional int64 lLeagueID= 2;
-    optional int64 lClubID= 3;
-    optional int64 lRoomID= 4;
-    optional string sRoomName = 5;
-    optional string sUserName = 6;
-    optional double dBonusCredit = 7;                                 //庄家盈亏
-    optional double dRemainStacks = 8;                                //庄家剩余筹码，返币用
+    optional int64 lRoomID= 3;
+    optional string sRoomName = 4;
+    repeated CrbDispathInfo stCrbInfos = 5;
 }
 message CrbDispatchResponse{
     required int32 iErrorCode = 1;                                    //成功码 0成功
-    optional int64 lClubBonus = 2;                                    //俱乐部分配
-    optional int64 lLeagueBonus = 3;                                  //联盟分配
+    repeated CrbDispathInfo stCrbInfos = 2;
 }
 
 //保险再分配
