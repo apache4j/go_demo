@@ -928,6 +928,22 @@ public final class TexasPokerHttpClub {
      * </pre>
      */
     CREDIT_MSG_TYPE_LEAGUE_RECHARG_POTPOOL(13, 14),
+    /**
+     * <code>CREDIT_MSG_TYPE_SYSTEM_MANAGER_MODIFY = 15;</code>
+     *
+     * <pre>
+     *系统管理员操作，OMS加减联盟的联盟币
+     * </pre>
+     */
+    CREDIT_MSG_TYPE_SYSTEM_MANAGER_MODIFY(14, 15),
+    /**
+     * <code>CREDIT_MSG_TYPE_SYSTEM_PROFIT_MODIFY = 16;</code>
+     *
+     * <pre>
+     *系统操作，系统盈利结算，执行的加减联盟的联盟币
+     * </pre>
+     */
+    CREDIT_MSG_TYPE_SYSTEM_PROFIT_MODIFY(15, 16),
     ;
 
     /**
@@ -1042,6 +1058,22 @@ public final class TexasPokerHttpClub {
      * </pre>
      */
     public static final int CREDIT_MSG_TYPE_LEAGUE_RECHARG_POTPOOL_VALUE = 14;
+    /**
+     * <code>CREDIT_MSG_TYPE_SYSTEM_MANAGER_MODIFY = 15;</code>
+     *
+     * <pre>
+     *系统管理员操作，OMS加减联盟的联盟币
+     * </pre>
+     */
+    public static final int CREDIT_MSG_TYPE_SYSTEM_MANAGER_MODIFY_VALUE = 15;
+    /**
+     * <code>CREDIT_MSG_TYPE_SYSTEM_PROFIT_MODIFY = 16;</code>
+     *
+     * <pre>
+     *系统操作，系统盈利结算，执行的加减联盟的联盟币
+     * </pre>
+     */
+    public static final int CREDIT_MSG_TYPE_SYSTEM_PROFIT_MODIFY_VALUE = 16;
 
 
     public final int getNumber() { return value; }
@@ -1062,6 +1094,8 @@ public final class TexasPokerHttpClub {
         case 12: return CREDIT_MSG_TYPE_USER_QUIT_CLUB;
         case 13: return CREDIT_MSG_TYPE_CLUB_QUIT_LEAGUE;
         case 14: return CREDIT_MSG_TYPE_LEAGUE_RECHARG_POTPOOL;
+        case 15: return CREDIT_MSG_TYPE_SYSTEM_MANAGER_MODIFY;
+        case 16: return CREDIT_MSG_TYPE_SYSTEM_PROFIT_MODIFY;
         default: return null;
       }
     }
@@ -86776,7 +86810,7 @@ public final class TexasPokerHttpClub {
       "PULARITY\020\002*o\n\023APPLY_CREDIT_STATUS\022\036\n\032APP",
       "LY_CREDIT_STATUS_BUYING\020\001\022\032\n\026APPLY_CREDI" +
       "T_STATUS_OK\020\002\022\034\n\030APPLY_CREDIT_STATUS_DEN" +
-      "Y\020\003*\374\003\n\017CREDIT_MSG_TYPE\022\031\n\025CREDIT_MSG_TY" +
+      "Y\020\003*\321\004\n\017CREDIT_MSG_TYPE\022\031\n\025CREDIT_MSG_TY" +
       "PE_COUNT\020\001\022\030\n\024CREDIT_MSG_TYPE_DRAW\020\002\022#\n\037" +
       "CREDIT_MSG_TYPE_LEAGUE_DISPATCH\020\003\022\031\n\025CRE" +
       "DIT_MSG_TYPE_PROXY\020\004\022\035\n\031CREDIT_MSG_TYPE_" +
@@ -86788,8 +86822,11 @@ public final class TexasPokerHttpClub {
       "\020\n\022 \n\034CREDIT_MSG_TYPE_CRB_DISPATCH\020\013\022\"\n\036" +
       "CREDIT_MSG_TYPE_USER_QUIT_CLUB\020\014\022$\n CRED" +
       "IT_MSG_TYPE_CLUB_QUIT_LEAGUE\020\r\022*\n&CREDIT" +
-      "_MSG_TYPE_LEAGUE_RECHARG_POTPOOL\020\016B+\n\025co" +
-      "m.texaspoker.momentB\022TexasPokerHttpClub"
+      "_MSG_TYPE_LEAGUE_RECHARG_POTPOOL\020\016\022)\n%CR" +
+      "EDIT_MSG_TYPE_SYSTEM_MANAGER_MODIFY\020\017\022(\n" +
+      "$CREDIT_MSG_TYPE_SYSTEM_PROFIT_MODIFY\020\020B" +
+      "+\n\025com.texaspoker.momentB\022TexasPokerHttp" +
+      "Club"
     };
     com.google.protobuf.Descriptors.FileDescriptor.InternalDescriptorAssigner assigner =
         new com.google.protobuf.Descriptors.FileDescriptor.    InternalDescriptorAssigner() {
