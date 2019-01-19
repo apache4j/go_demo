@@ -1575,19 +1575,19 @@ static CowBoyGameRoomInfo* defaultCowBoyGameRoomInfoInstance = nil;
 @end
 
 @interface CowBoyBankInfo ()
-@property (strong) UserBaseInfoNet* stUserBaseInfoNet;
+@property SInt64 bankUuid;
 @property SInt64 lCurrentBankChips;
 @end
 
 @implementation CowBoyBankInfo
 
-- (BOOL) hasStUserBaseInfoNet {
-  return !!hasStUserBaseInfoNet_;
+- (BOOL) hasBankUuid {
+  return !!hasBankUuid_;
 }
-- (void) setHasStUserBaseInfoNet:(BOOL) value_ {
-  hasStUserBaseInfoNet_ = !!value_;
+- (void) setHasBankUuid:(BOOL) value_ {
+  hasBankUuid_ = !!value_;
 }
-@synthesize stUserBaseInfoNet;
+@synthesize bankUuid;
 - (BOOL) hasLCurrentBankChips {
   return !!hasLCurrentBankChips_;
 }
@@ -1597,7 +1597,7 @@ static CowBoyGameRoomInfo* defaultCowBoyGameRoomInfoInstance = nil;
 @synthesize lCurrentBankChips;
 - (id) init {
   if ((self = [super init])) {
-    self.stUserBaseInfoNet = [UserBaseInfoNet defaultInstance];
+    self.bankUuid = 0L;
     self.lCurrentBankChips = 0L;
   }
   return self;
@@ -1615,17 +1615,14 @@ static CowBoyBankInfo* defaultCowBoyBankInfoInstance = nil;
   return defaultCowBoyBankInfoInstance;
 }
 - (BOOL) isInitialized {
-  if (!self.hasStUserBaseInfoNet) {
-    return NO;
-  }
-  if (!self.stUserBaseInfoNet.isInitialized) {
+  if (!self.hasBankUuid) {
     return NO;
   }
   return YES;
 }
 - (void) writeToCodedOutputStream:(PBCodedOutputStream*) output {
-  if (self.hasStUserBaseInfoNet) {
-    [output writeMessage:1 value:self.stUserBaseInfoNet];
+  if (self.hasBankUuid) {
+    [output writeInt64:1 value:self.bankUuid];
   }
   if (self.hasLCurrentBankChips) {
     [output writeInt64:2 value:self.lCurrentBankChips];
@@ -1639,8 +1636,8 @@ static CowBoyBankInfo* defaultCowBoyBankInfoInstance = nil;
   }
 
   size_ = 0;
-  if (self.hasStUserBaseInfoNet) {
-    size_ += computeMessageSize(1, self.stUserBaseInfoNet);
+  if (self.hasBankUuid) {
+    size_ += computeInt64Size(1, self.bankUuid);
   }
   if (self.hasLCurrentBankChips) {
     size_ += computeInt64Size(2, self.lCurrentBankChips);
@@ -1680,11 +1677,8 @@ static CowBoyBankInfo* defaultCowBoyBankInfoInstance = nil;
   return [CowBoyBankInfo builderWithPrototype:self];
 }
 - (void) writeDescriptionTo:(NSMutableString*) output withIndent:(NSString*) indent {
-  if (self.hasStUserBaseInfoNet) {
-    [output appendFormat:@"%@%@ {\n", indent, @"stUserBaseInfoNet"];
-    [self.stUserBaseInfoNet writeDescriptionTo:output
-                         withIndent:[NSString stringWithFormat:@"%@  ", indent]];
-    [output appendFormat:@"%@}\n", indent];
+  if (self.hasBankUuid) {
+    [output appendFormat:@"%@%@: %@\n", indent, @"bankUuid", [NSNumber numberWithLongLong:self.bankUuid]];
   }
   if (self.hasLCurrentBankChips) {
     [output appendFormat:@"%@%@: %@\n", indent, @"lCurrentBankChips", [NSNumber numberWithLongLong:self.lCurrentBankChips]];
@@ -1700,16 +1694,16 @@ static CowBoyBankInfo* defaultCowBoyBankInfoInstance = nil;
   }
   CowBoyBankInfo *otherMessage = other;
   return
-      self.hasStUserBaseInfoNet == otherMessage.hasStUserBaseInfoNet &&
-      (!self.hasStUserBaseInfoNet || [self.stUserBaseInfoNet isEqual:otherMessage.stUserBaseInfoNet]) &&
+      self.hasBankUuid == otherMessage.hasBankUuid &&
+      (!self.hasBankUuid || self.bankUuid == otherMessage.bankUuid) &&
       self.hasLCurrentBankChips == otherMessage.hasLCurrentBankChips &&
       (!self.hasLCurrentBankChips || self.lCurrentBankChips == otherMessage.lCurrentBankChips) &&
       (self.unknownFields == otherMessage.unknownFields || (self.unknownFields != nil && [self.unknownFields isEqual:otherMessage.unknownFields]));
 }
 - (NSUInteger) hash {
   __block NSUInteger hashCode = 7;
-  if (self.hasStUserBaseInfoNet) {
-    hashCode = hashCode * 31 + [self.stUserBaseInfoNet hash];
+  if (self.hasBankUuid) {
+    hashCode = hashCode * 31 + [[NSNumber numberWithLongLong:self.bankUuid] hash];
   }
   if (self.hasLCurrentBankChips) {
     hashCode = hashCode * 31 + [[NSNumber numberWithLongLong:self.lCurrentBankChips] hash];
@@ -1757,8 +1751,8 @@ static CowBoyBankInfo* defaultCowBoyBankInfoInstance = nil;
   if (other == [CowBoyBankInfo defaultInstance]) {
     return self;
   }
-  if (other.hasStUserBaseInfoNet) {
-    [self mergeStUserBaseInfoNet:other.stUserBaseInfoNet];
+  if (other.hasBankUuid) {
+    [self setBankUuid:other.bankUuid];
   }
   if (other.hasLCurrentBankChips) {
     [self setLCurrentBankChips:other.lCurrentBankChips];
@@ -1784,13 +1778,8 @@ static CowBoyBankInfo* defaultCowBoyBankInfoInstance = nil;
         }
         break;
       }
-      case 10: {
-        UserBaseInfoNetBuilder* subBuilder = [UserBaseInfoNet builder];
-        if (self.hasStUserBaseInfoNet) {
-          [subBuilder mergeFrom:self.stUserBaseInfoNet];
-        }
-        [input readMessage:subBuilder extensionRegistry:extensionRegistry];
-        [self setStUserBaseInfoNet:[subBuilder buildPartial]];
+      case 8: {
+        [self setBankUuid:[input readInt64]];
         break;
       }
       case 16: {
@@ -1800,34 +1789,20 @@ static CowBoyBankInfo* defaultCowBoyBankInfoInstance = nil;
     }
   }
 }
-- (BOOL) hasStUserBaseInfoNet {
-  return result.hasStUserBaseInfoNet;
+- (BOOL) hasBankUuid {
+  return result.hasBankUuid;
 }
-- (UserBaseInfoNet*) stUserBaseInfoNet {
-  return result.stUserBaseInfoNet;
+- (SInt64) bankUuid {
+  return result.bankUuid;
 }
-- (CowBoyBankInfoBuilder*) setStUserBaseInfoNet:(UserBaseInfoNet*) value {
-  result.hasStUserBaseInfoNet = YES;
-  result.stUserBaseInfoNet = value;
+- (CowBoyBankInfoBuilder*) setBankUuid:(SInt64) value {
+  result.hasBankUuid = YES;
+  result.bankUuid = value;
   return self;
 }
-- (CowBoyBankInfoBuilder*) setStUserBaseInfoNetBuilder:(UserBaseInfoNetBuilder*) builderForValue {
-  return [self setStUserBaseInfoNet:[builderForValue build]];
-}
-- (CowBoyBankInfoBuilder*) mergeStUserBaseInfoNet:(UserBaseInfoNet*) value {
-  if (result.hasStUserBaseInfoNet &&
-      result.stUserBaseInfoNet != [UserBaseInfoNet defaultInstance]) {
-    result.stUserBaseInfoNet =
-      [[[UserBaseInfoNet builderWithPrototype:result.stUserBaseInfoNet] mergeFrom:value] buildPartial];
-  } else {
-    result.stUserBaseInfoNet = value;
-  }
-  result.hasStUserBaseInfoNet = YES;
-  return self;
-}
-- (CowBoyBankInfoBuilder*) clearStUserBaseInfoNet {
-  result.hasStUserBaseInfoNet = NO;
-  result.stUserBaseInfoNet = [UserBaseInfoNet defaultInstance];
+- (CowBoyBankInfoBuilder*) clearBankUuid {
+  result.hasBankUuid = NO;
+  result.bankUuid = 0L;
   return self;
 }
 - (BOOL) hasLCurrentBankChips {

@@ -1231,14 +1231,14 @@ BOOL WIN_STATEIsValidValue(WIN_STATE value);
 
 @interface CowBoyBankInfo : PBGeneratedMessage {
 @private
+  BOOL hasBankUuid_:1;
   BOOL hasLCurrentBankChips_:1;
-  BOOL hasStUserBaseInfoNet_:1;
+  SInt64 bankUuid;
   SInt64 lCurrentBankChips;
-  UserBaseInfoNet* stUserBaseInfoNet;
 }
-- (BOOL) hasStUserBaseInfoNet;
+- (BOOL) hasBankUuid;
 - (BOOL) hasLCurrentBankChips;
-@property (readonly, strong) UserBaseInfoNet* stUserBaseInfoNet;
+@property (readonly) SInt64 bankUuid;
 @property (readonly) SInt64 lCurrentBankChips;
 
 + (CowBoyBankInfo*) defaultInstance;
@@ -1276,12 +1276,10 @@ BOOL WIN_STATEIsValidValue(WIN_STATE value);
 - (CowBoyBankInfoBuilder*) mergeFromCodedInputStream:(PBCodedInputStream*) input;
 - (CowBoyBankInfoBuilder*) mergeFromCodedInputStream:(PBCodedInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
 
-- (BOOL) hasStUserBaseInfoNet;
-- (UserBaseInfoNet*) stUserBaseInfoNet;
-- (CowBoyBankInfoBuilder*) setStUserBaseInfoNet:(UserBaseInfoNet*) value;
-- (CowBoyBankInfoBuilder*) setStUserBaseInfoNetBuilder:(UserBaseInfoNetBuilder*) builderForValue;
-- (CowBoyBankInfoBuilder*) mergeStUserBaseInfoNet:(UserBaseInfoNet*) value;
-- (CowBoyBankInfoBuilder*) clearStUserBaseInfoNet;
+- (BOOL) hasBankUuid;
+- (SInt64) bankUuid;
+- (CowBoyBankInfoBuilder*) setBankUuid:(SInt64) value;
+- (CowBoyBankInfoBuilder*) clearBankUuid;
 
 - (BOOL) hasLCurrentBankChips;
 - (SInt64) lCurrentBankChips;

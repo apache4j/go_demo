@@ -5763,29 +5763,21 @@ public final class TexasPokerCowBoy {
       com.google.protobuf.MessageOrBuilder {
 
     /**
-     * <code>required .texaspoker.UserBaseInfoNet stUserBaseInfoNet = 1;</code>
+     * <code>required int64 bankUuid = 1;</code>
      *
      * <pre>
-     * 庄家信息
+     * 庄家uuid
      * </pre>
      */
-    boolean hasStUserBaseInfoNet();
+    boolean hasBankUuid();
     /**
-     * <code>required .texaspoker.UserBaseInfoNet stUserBaseInfoNet = 1;</code>
+     * <code>required int64 bankUuid = 1;</code>
      *
      * <pre>
-     * 庄家信息
+     * 庄家uuid
      * </pre>
      */
-    com.texaspoker.moment.TexasPokerCommon.UserBaseInfoNet getStUserBaseInfoNet();
-    /**
-     * <code>required .texaspoker.UserBaseInfoNet stUserBaseInfoNet = 1;</code>
-     *
-     * <pre>
-     * 庄家信息
-     * </pre>
-     */
-    com.texaspoker.moment.TexasPokerCommon.UserBaseInfoNetOrBuilder getStUserBaseInfoNetOrBuilder();
+    long getBankUuid();
 
     /**
      * <code>optional int64 lCurrentBankChips = 2;</code>
@@ -5860,17 +5852,9 @@ public final class TexasPokerCowBoy {
               }
               break;
             }
-            case 10: {
-              com.texaspoker.moment.TexasPokerCommon.UserBaseInfoNet.Builder subBuilder = null;
-              if (((bitField0_ & 0x00000001) == 0x00000001)) {
-                subBuilder = stUserBaseInfoNet_.toBuilder();
-              }
-              stUserBaseInfoNet_ = input.readMessage(com.texaspoker.moment.TexasPokerCommon.UserBaseInfoNet.PARSER, extensionRegistry);
-              if (subBuilder != null) {
-                subBuilder.mergeFrom(stUserBaseInfoNet_);
-                stUserBaseInfoNet_ = subBuilder.buildPartial();
-              }
+            case 8: {
               bitField0_ |= 0x00000001;
+              bankUuid_ = input.readInt64();
               break;
             }
             case 16: {
@@ -5918,37 +5902,27 @@ public final class TexasPokerCowBoy {
     }
 
     private int bitField0_;
-    public static final int STUSERBASEINFONET_FIELD_NUMBER = 1;
-    private com.texaspoker.moment.TexasPokerCommon.UserBaseInfoNet stUserBaseInfoNet_;
+    public static final int BANKUUID_FIELD_NUMBER = 1;
+    private long bankUuid_;
     /**
-     * <code>required .texaspoker.UserBaseInfoNet stUserBaseInfoNet = 1;</code>
+     * <code>required int64 bankUuid = 1;</code>
      *
      * <pre>
-     * 庄家信息
+     * 庄家uuid
      * </pre>
      */
-    public boolean hasStUserBaseInfoNet() {
+    public boolean hasBankUuid() {
       return ((bitField0_ & 0x00000001) == 0x00000001);
     }
     /**
-     * <code>required .texaspoker.UserBaseInfoNet stUserBaseInfoNet = 1;</code>
+     * <code>required int64 bankUuid = 1;</code>
      *
      * <pre>
-     * 庄家信息
+     * 庄家uuid
      * </pre>
      */
-    public com.texaspoker.moment.TexasPokerCommon.UserBaseInfoNet getStUserBaseInfoNet() {
-      return stUserBaseInfoNet_;
-    }
-    /**
-     * <code>required .texaspoker.UserBaseInfoNet stUserBaseInfoNet = 1;</code>
-     *
-     * <pre>
-     * 庄家信息
-     * </pre>
-     */
-    public com.texaspoker.moment.TexasPokerCommon.UserBaseInfoNetOrBuilder getStUserBaseInfoNetOrBuilder() {
-      return stUserBaseInfoNet_;
+    public long getBankUuid() {
+      return bankUuid_;
     }
 
     public static final int LCURRENTBANKCHIPS_FIELD_NUMBER = 2;
@@ -5975,7 +5949,7 @@ public final class TexasPokerCowBoy {
     }
 
     private void initFields() {
-      stUserBaseInfoNet_ = com.texaspoker.moment.TexasPokerCommon.UserBaseInfoNet.getDefaultInstance();
+      bankUuid_ = 0L;
       lCurrentBankChips_ = 0L;
     }
     private byte memoizedIsInitialized = -1;
@@ -5984,11 +5958,7 @@ public final class TexasPokerCowBoy {
       if (isInitialized == 1) return true;
       if (isInitialized == 0) return false;
 
-      if (!hasStUserBaseInfoNet()) {
-        memoizedIsInitialized = 0;
-        return false;
-      }
-      if (!getStUserBaseInfoNet().isInitialized()) {
+      if (!hasBankUuid()) {
         memoizedIsInitialized = 0;
         return false;
       }
@@ -6000,7 +5970,7 @@ public final class TexasPokerCowBoy {
                         throws java.io.IOException {
       getSerializedSize();
       if (((bitField0_ & 0x00000001) == 0x00000001)) {
-        output.writeMessage(1, stUserBaseInfoNet_);
+        output.writeInt64(1, bankUuid_);
       }
       if (((bitField0_ & 0x00000002) == 0x00000002)) {
         output.writeInt64(2, lCurrentBankChips_);
@@ -6016,7 +5986,7 @@ public final class TexasPokerCowBoy {
       size = 0;
       if (((bitField0_ & 0x00000001) == 0x00000001)) {
         size += com.google.protobuf.CodedOutputStream
-          .computeMessageSize(1, stUserBaseInfoNet_);
+          .computeInt64Size(1, bankUuid_);
       }
       if (((bitField0_ & 0x00000002) == 0x00000002)) {
         size += com.google.protobuf.CodedOutputStream
@@ -6135,7 +6105,6 @@ public final class TexasPokerCowBoy {
       }
       private void maybeForceBuilderInitialization() {
         if (com.google.protobuf.GeneratedMessage.alwaysUseFieldBuilders) {
-          getStUserBaseInfoNetFieldBuilder();
         }
       }
       private static Builder create() {
@@ -6144,11 +6113,7 @@ public final class TexasPokerCowBoy {
 
       public Builder clear() {
         super.clear();
-        if (stUserBaseInfoNetBuilder_ == null) {
-          stUserBaseInfoNet_ = com.texaspoker.moment.TexasPokerCommon.UserBaseInfoNet.getDefaultInstance();
-        } else {
-          stUserBaseInfoNetBuilder_.clear();
-        }
+        bankUuid_ = 0L;
         bitField0_ = (bitField0_ & ~0x00000001);
         lCurrentBankChips_ = 0L;
         bitField0_ = (bitField0_ & ~0x00000002);
@@ -6183,11 +6148,7 @@ public final class TexasPokerCowBoy {
         if (((from_bitField0_ & 0x00000001) == 0x00000001)) {
           to_bitField0_ |= 0x00000001;
         }
-        if (stUserBaseInfoNetBuilder_ == null) {
-          result.stUserBaseInfoNet_ = stUserBaseInfoNet_;
-        } else {
-          result.stUserBaseInfoNet_ = stUserBaseInfoNetBuilder_.build();
-        }
+        result.bankUuid_ = bankUuid_;
         if (((from_bitField0_ & 0x00000002) == 0x00000002)) {
           to_bitField0_ |= 0x00000002;
         }
@@ -6208,8 +6169,8 @@ public final class TexasPokerCowBoy {
 
       public Builder mergeFrom(com.texaspoker.moment.TexasPokerCowBoy.CowBoyBankInfo other) {
         if (other == com.texaspoker.moment.TexasPokerCowBoy.CowBoyBankInfo.getDefaultInstance()) return this;
-        if (other.hasStUserBaseInfoNet()) {
-          mergeStUserBaseInfoNet(other.getStUserBaseInfoNet());
+        if (other.hasBankUuid()) {
+          setBankUuid(other.getBankUuid());
         }
         if (other.hasLCurrentBankChips()) {
           setLCurrentBankChips(other.getLCurrentBankChips());
@@ -6219,11 +6180,7 @@ public final class TexasPokerCowBoy {
       }
 
       public final boolean isInitialized() {
-        if (!hasStUserBaseInfoNet()) {
-          
-          return false;
-        }
-        if (!getStUserBaseInfoNet().isInitialized()) {
+        if (!hasBankUuid()) {
           
           return false;
         }
@@ -6249,156 +6206,52 @@ public final class TexasPokerCowBoy {
       }
       private int bitField0_;
 
-      private com.texaspoker.moment.TexasPokerCommon.UserBaseInfoNet stUserBaseInfoNet_ = com.texaspoker.moment.TexasPokerCommon.UserBaseInfoNet.getDefaultInstance();
-      private com.google.protobuf.SingleFieldBuilder<
-          com.texaspoker.moment.TexasPokerCommon.UserBaseInfoNet, com.texaspoker.moment.TexasPokerCommon.UserBaseInfoNet.Builder, com.texaspoker.moment.TexasPokerCommon.UserBaseInfoNetOrBuilder> stUserBaseInfoNetBuilder_;
+      private long bankUuid_ ;
       /**
-       * <code>required .texaspoker.UserBaseInfoNet stUserBaseInfoNet = 1;</code>
+       * <code>required int64 bankUuid = 1;</code>
        *
        * <pre>
-       * 庄家信息
+       * 庄家uuid
        * </pre>
        */
-      public boolean hasStUserBaseInfoNet() {
+      public boolean hasBankUuid() {
         return ((bitField0_ & 0x00000001) == 0x00000001);
       }
       /**
-       * <code>required .texaspoker.UserBaseInfoNet stUserBaseInfoNet = 1;</code>
+       * <code>required int64 bankUuid = 1;</code>
        *
        * <pre>
-       * 庄家信息
+       * 庄家uuid
        * </pre>
        */
-      public com.texaspoker.moment.TexasPokerCommon.UserBaseInfoNet getStUserBaseInfoNet() {
-        if (stUserBaseInfoNetBuilder_ == null) {
-          return stUserBaseInfoNet_;
-        } else {
-          return stUserBaseInfoNetBuilder_.getMessage();
-        }
+      public long getBankUuid() {
+        return bankUuid_;
       }
       /**
-       * <code>required .texaspoker.UserBaseInfoNet stUserBaseInfoNet = 1;</code>
+       * <code>required int64 bankUuid = 1;</code>
        *
        * <pre>
-       * 庄家信息
+       * 庄家uuid
        * </pre>
        */
-      public Builder setStUserBaseInfoNet(com.texaspoker.moment.TexasPokerCommon.UserBaseInfoNet value) {
-        if (stUserBaseInfoNetBuilder_ == null) {
-          if (value == null) {
-            throw new NullPointerException();
-          }
-          stUserBaseInfoNet_ = value;
-          onChanged();
-        } else {
-          stUserBaseInfoNetBuilder_.setMessage(value);
-        }
+      public Builder setBankUuid(long value) {
         bitField0_ |= 0x00000001;
-        return this;
-      }
-      /**
-       * <code>required .texaspoker.UserBaseInfoNet stUserBaseInfoNet = 1;</code>
-       *
-       * <pre>
-       * 庄家信息
-       * </pre>
-       */
-      public Builder setStUserBaseInfoNet(
-          com.texaspoker.moment.TexasPokerCommon.UserBaseInfoNet.Builder builderForValue) {
-        if (stUserBaseInfoNetBuilder_ == null) {
-          stUserBaseInfoNet_ = builderForValue.build();
-          onChanged();
-        } else {
-          stUserBaseInfoNetBuilder_.setMessage(builderForValue.build());
-        }
-        bitField0_ |= 0x00000001;
-        return this;
-      }
-      /**
-       * <code>required .texaspoker.UserBaseInfoNet stUserBaseInfoNet = 1;</code>
-       *
-       * <pre>
-       * 庄家信息
-       * </pre>
-       */
-      public Builder mergeStUserBaseInfoNet(com.texaspoker.moment.TexasPokerCommon.UserBaseInfoNet value) {
-        if (stUserBaseInfoNetBuilder_ == null) {
-          if (((bitField0_ & 0x00000001) == 0x00000001) &&
-              stUserBaseInfoNet_ != com.texaspoker.moment.TexasPokerCommon.UserBaseInfoNet.getDefaultInstance()) {
-            stUserBaseInfoNet_ =
-              com.texaspoker.moment.TexasPokerCommon.UserBaseInfoNet.newBuilder(stUserBaseInfoNet_).mergeFrom(value).buildPartial();
-          } else {
-            stUserBaseInfoNet_ = value;
-          }
-          onChanged();
-        } else {
-          stUserBaseInfoNetBuilder_.mergeFrom(value);
-        }
-        bitField0_ |= 0x00000001;
-        return this;
-      }
-      /**
-       * <code>required .texaspoker.UserBaseInfoNet stUserBaseInfoNet = 1;</code>
-       *
-       * <pre>
-       * 庄家信息
-       * </pre>
-       */
-      public Builder clearStUserBaseInfoNet() {
-        if (stUserBaseInfoNetBuilder_ == null) {
-          stUserBaseInfoNet_ = com.texaspoker.moment.TexasPokerCommon.UserBaseInfoNet.getDefaultInstance();
-          onChanged();
-        } else {
-          stUserBaseInfoNetBuilder_.clear();
-        }
-        bitField0_ = (bitField0_ & ~0x00000001);
-        return this;
-      }
-      /**
-       * <code>required .texaspoker.UserBaseInfoNet stUserBaseInfoNet = 1;</code>
-       *
-       * <pre>
-       * 庄家信息
-       * </pre>
-       */
-      public com.texaspoker.moment.TexasPokerCommon.UserBaseInfoNet.Builder getStUserBaseInfoNetBuilder() {
-        bitField0_ |= 0x00000001;
+        bankUuid_ = value;
         onChanged();
-        return getStUserBaseInfoNetFieldBuilder().getBuilder();
+        return this;
       }
       /**
-       * <code>required .texaspoker.UserBaseInfoNet stUserBaseInfoNet = 1;</code>
+       * <code>required int64 bankUuid = 1;</code>
        *
        * <pre>
-       * 庄家信息
+       * 庄家uuid
        * </pre>
        */
-      public com.texaspoker.moment.TexasPokerCommon.UserBaseInfoNetOrBuilder getStUserBaseInfoNetOrBuilder() {
-        if (stUserBaseInfoNetBuilder_ != null) {
-          return stUserBaseInfoNetBuilder_.getMessageOrBuilder();
-        } else {
-          return stUserBaseInfoNet_;
-        }
-      }
-      /**
-       * <code>required .texaspoker.UserBaseInfoNet stUserBaseInfoNet = 1;</code>
-       *
-       * <pre>
-       * 庄家信息
-       * </pre>
-       */
-      private com.google.protobuf.SingleFieldBuilder<
-          com.texaspoker.moment.TexasPokerCommon.UserBaseInfoNet, com.texaspoker.moment.TexasPokerCommon.UserBaseInfoNet.Builder, com.texaspoker.moment.TexasPokerCommon.UserBaseInfoNetOrBuilder> 
-          getStUserBaseInfoNetFieldBuilder() {
-        if (stUserBaseInfoNetBuilder_ == null) {
-          stUserBaseInfoNetBuilder_ = new com.google.protobuf.SingleFieldBuilder<
-              com.texaspoker.moment.TexasPokerCommon.UserBaseInfoNet, com.texaspoker.moment.TexasPokerCommon.UserBaseInfoNet.Builder, com.texaspoker.moment.TexasPokerCommon.UserBaseInfoNetOrBuilder>(
-                  getStUserBaseInfoNet(),
-                  getParentForChildren(),
-                  isClean());
-          stUserBaseInfoNet_ = null;
-        }
-        return stUserBaseInfoNetBuilder_;
+      public Builder clearBankUuid() {
+        bitField0_ = (bitField0_ & ~0x00000001);
+        bankUuid_ = 0L;
+        onChanged();
+        return this;
       }
 
       private long lCurrentBankChips_ ;
@@ -36108,146 +35961,145 @@ public final class TexasPokerCowBoy {
       "fCowBoyUserGameInfoNet\030\017 \001(\0132!.texaspoke" +
       "r.CowBoyUserGameInfoNet\022F\n\034vLastTenCowBo" +
       "yHandResultInfo\030\020 \003(\0132 .texaspoker.CowBo" +
-      "yHandResultInfo\"c\n\016CowBoyBankInfo\0226\n\021stU" +
-      "serBaseInfoNet\030\001 \002(\0132\033.texaspoker.UserBa" +
-      "seInfoNet\022\031\n\021lCurrentBankChips\030\002 \001(\003\"~\n\024" +
-      "CowBoyHandResultInfo\022\017\n\007lhandId\030\001 \001(\003\022(\n" +
-      "\teWinState\030\002 \002(\0162\025.texaspoker.WIN_STATE\022" +
-      "+\n\014eWinCardType\030\003 \002(\0162\025.texaspoker.CARD_",
-      "TYPE\"\325\002\n\025CowBoyUserGameInfoNet\0226\n\021stUser" +
-      "BaseInfoNet\030\001 \002(\0132\033.texaspoker.UserBaseI" +
-      "nfoNet\022\017\n\007lRoomId\030\002 \002(\003\022\023\n\013lRemainChip\030\003" +
-      " \001(\003\022\016\n\006bBuyin\030\004 \001(\005\022\022\n\nlBuyinChip\030\006 \001(\003" +
-      "\022\024\n\014lBuyinClubId\030\007 \001(\003\022!\n\031bWaitingBuyinC" +
-      "onfirmation\030\010 \001(\005\022\022\n\nlBuyinTime\030\t \001(\003\022\033\n" +
-      "\023lCurrentHandWinChip\030\n \001(\003\0224\n\020stCowBoyBe" +
-      "tInfos\030\013 \001(\0132\032.texaspoker.CowBoyBetInfos" +
-      "\022\032\n\022iHandsSinceLastBet\030\014 \001(\005\"C\n\016CowBoyBe" +
-      "tInfos\0221\n\016vCowBoyBetInfo\030\001 \003(\0132\031.texaspo",
-      "ker.CowBoyBetInfo\"\\\n\rCowBoyBetInfo\022.\n\014eB" +
-      "etPosition\030\001 \002(\0162\030.texaspoker.BET_POSITI" +
-      "ON\022\014\n\004lBet\030\002 \002(\003\022\r\n\005vBets\030\003 \003(\003\"\235\001\n\026CSCr" +
-      "eateCowBoyGameRoom\022\014\n\004uuid\030\001 \002(\003\022\021\n\tsRoo" +
-      "mName\030\002 \002(\t\022\021\n\tlDuration\030\003 \001(\003\022\021\n\tlLeagu" +
-      "eID\030\004 \001(\003\022\021\n\tlLimitRed\030\005 \001(\003\022\030\n\020iMaxPlay" +
-      "erNumber\030\006 \001(\005\022\017\n\007lClubID\030\007 \001(\003\"\310\001\n\031SCCr" +
-      "eateCowBoyGameRoomRsp\022-\n\010eErrCode\030\001 \002(\0162" +
-      "\033.texaspoker.ERROR_CODE_TYPE\022D\n\030stCowBoy" +
-      "GameRoomBaseInfo\030\002 \001(\0132\".texaspoker.CowB",
-      "oyGameRoomBaseInfo\0226\n\021stUserBaseInfoNet\030" +
-      "\003 \001(\0132\033.texaspoker.UserBaseInfoNet\":\n\025CS" +
-      "StartCowBoyGameRoom\022\014\n\004uuid\030\001 \002(\003\022\023\n\013lGa" +
-      "meRoomId\030\002 \002(\003\"l\n\030SCStartCowBoyGameRoomR" +
-      "sp\022-\n\010eErrCode\030\001 \002(\0162\033.texaspoker.ERROR_" +
-      "CODE_TYPE\022\014\n\004uuid\030\002 \001(\003\022\023\n\013lGameRoomId\030\003" +
-      " \001(\003\":\n\025CSEnterCowBoyGameRoom\022\014\n\004uuid\030\001 " +
-      "\002(\003\022\023\n\013lGameRoomId\030\002 \002(\003\"\212\002\n\030SCEnterCowB" +
-      "oyGameRoomRsp\022-\n\010eErrCode\030\001 \002(\0162\033.texasp" +
-      "oker.ERROR_CODE_TYPE\022\014\n\004uuid\030\002 \001(\003\022\023\n\013lG",
-      "ameRoomId\030\003 \001(\003\022<\n\024stCowBoyGameRoomInfo\030" +
-      "\004 \001(\0132\036.texaspoker.CowBoyGameRoomInfo\022\032\n" +
-      "\022lRemainChipsInRoom\030\005 \001(\003\022B\n\027stCowBoyUse" +
-      "rGameInfoNet\030\006 \001(\0132!.texaspoker.CowBoyUs" +
-      "erGameInfoNet\"_\n\031CSBuyChipInCowBoyGameRo" +
-      "om\022\014\n\004uuid\030\001 \002(\003\022\023\n\013lGameRoomId\030\002 \002(\003\022\016\n" +
-      "\006lChips\030\003 \002(\003\022\017\n\007lClubId\030\004 \001(\003\"\214\002\n\034SCBuy" +
-      "ChipInCowBoyGameRoomRsp\022-\n\010eErrCode\030\001 \002(" +
-      "\0162\033.texaspoker.ERROR_CODE_TYPE\022\014\n\004uuid\030\002" +
-      " \001(\003\022\023\n\013lGameRoomId\030\003 \001(\003\022\017\n\007lClubId\030\004 \001",
-      "(\003\022<\n\024stCowBoyGameRoomInfo\030\005 \001(\0132\036.texas" +
-      "poker.CowBoyGameRoomInfo\022\023\n\013lCreditCoin\030" +
-      "\006 \001(\003\0226\n\021stUserBaseInfoNet\030\007 \001(\0132\033.texas" +
-      "poker.UserBaseInfoNet\"9\n\024CSJoinCowBoyGam" +
+      "yHandResultInfo\"=\n\016CowBoyBankInfo\022\020\n\010ban" +
+      "kUuid\030\001 \002(\003\022\031\n\021lCurrentBankChips\030\002 \001(\003\"~" +
+      "\n\024CowBoyHandResultInfo\022\017\n\007lhandId\030\001 \001(\003\022" +
+      "(\n\teWinState\030\002 \002(\0162\025.texaspoker.WIN_STAT" +
+      "E\022+\n\014eWinCardType\030\003 \002(\0162\025.texaspoker.CAR" +
+      "D_TYPE\"\325\002\n\025CowBoyUserGameInfoNet\0226\n\021stUs",
+      "erBaseInfoNet\030\001 \002(\0132\033.texaspoker.UserBas" +
+      "eInfoNet\022\017\n\007lRoomId\030\002 \002(\003\022\023\n\013lRemainChip" +
+      "\030\003 \001(\003\022\016\n\006bBuyin\030\004 \001(\005\022\022\n\nlBuyinChip\030\006 \001" +
+      "(\003\022\024\n\014lBuyinClubId\030\007 \001(\003\022!\n\031bWaitingBuyi" +
+      "nConfirmation\030\010 \001(\005\022\022\n\nlBuyinTime\030\t \001(\003\022" +
+      "\033\n\023lCurrentHandWinChip\030\n \001(\003\0224\n\020stCowBoy" +
+      "BetInfos\030\013 \001(\0132\032.texaspoker.CowBoyBetInf" +
+      "os\022\032\n\022iHandsSinceLastBet\030\014 \001(\005\"C\n\016CowBoy" +
+      "BetInfos\0221\n\016vCowBoyBetInfo\030\001 \003(\0132\031.texas" +
+      "poker.CowBoyBetInfo\"\\\n\rCowBoyBetInfo\022.\n\014",
+      "eBetPosition\030\001 \002(\0162\030.texaspoker.BET_POSI" +
+      "TION\022\014\n\004lBet\030\002 \002(\003\022\r\n\005vBets\030\003 \003(\003\"\235\001\n\026CS" +
+      "CreateCowBoyGameRoom\022\014\n\004uuid\030\001 \002(\003\022\021\n\tsR" +
+      "oomName\030\002 \002(\t\022\021\n\tlDuration\030\003 \001(\003\022\021\n\tlLea" +
+      "gueID\030\004 \001(\003\022\021\n\tlLimitRed\030\005 \001(\003\022\030\n\020iMaxPl" +
+      "ayerNumber\030\006 \001(\005\022\017\n\007lClubID\030\007 \001(\003\"\310\001\n\031SC" +
+      "CreateCowBoyGameRoomRsp\022-\n\010eErrCode\030\001 \002(" +
+      "\0162\033.texaspoker.ERROR_CODE_TYPE\022D\n\030stCowB" +
+      "oyGameRoomBaseInfo\030\002 \001(\0132\".texaspoker.Co" +
+      "wBoyGameRoomBaseInfo\0226\n\021stUserBaseInfoNe",
+      "t\030\003 \001(\0132\033.texaspoker.UserBaseInfoNet\":\n\025" +
+      "CSStartCowBoyGameRoom\022\014\n\004uuid\030\001 \002(\003\022\023\n\013l" +
+      "GameRoomId\030\002 \002(\003\"l\n\030SCStartCowBoyGameRoo" +
+      "mRsp\022-\n\010eErrCode\030\001 \002(\0162\033.texaspoker.ERRO" +
+      "R_CODE_TYPE\022\014\n\004uuid\030\002 \001(\003\022\023\n\013lGameRoomId" +
+      "\030\003 \001(\003\":\n\025CSEnterCowBoyGameRoom\022\014\n\004uuid\030" +
+      "\001 \002(\003\022\023\n\013lGameRoomId\030\002 \002(\003\"\212\002\n\030SCEnterCo" +
+      "wBoyGameRoomRsp\022-\n\010eErrCode\030\001 \002(\0162\033.texa" +
+      "spoker.ERROR_CODE_TYPE\022\014\n\004uuid\030\002 \001(\003\022\023\n\013" +
+      "lGameRoomId\030\003 \001(\003\022<\n\024stCowBoyGameRoomInf",
+      "o\030\004 \001(\0132\036.texaspoker.CowBoyGameRoomInfo\022" +
+      "\032\n\022lRemainChipsInRoom\030\005 \001(\003\022B\n\027stCowBoyU" +
+      "serGameInfoNet\030\006 \001(\0132!.texaspoker.CowBoy" +
+      "UserGameInfoNet\"_\n\031CSBuyChipInCowBoyGame" +
+      "Room\022\014\n\004uuid\030\001 \002(\003\022\023\n\013lGameRoomId\030\002 \002(\003\022" +
+      "\016\n\006lChips\030\003 \002(\003\022\017\n\007lClubId\030\004 \001(\003\"\214\002\n\034SCB" +
+      "uyChipInCowBoyGameRoomRsp\022-\n\010eErrCode\030\001 " +
+      "\002(\0162\033.texaspoker.ERROR_CODE_TYPE\022\014\n\004uuid" +
+      "\030\002 \001(\003\022\023\n\013lGameRoomId\030\003 \001(\003\022\017\n\007lClubId\030\004" +
+      " \001(\003\022<\n\024stCowBoyGameRoomInfo\030\005 \001(\0132\036.tex",
+      "aspoker.CowBoyGameRoomInfo\022\023\n\013lCreditCoi" +
+      "n\030\006 \001(\003\0226\n\021stUserBaseInfoNet\030\007 \001(\0132\033.tex" +
+      "aspoker.UserBaseInfoNet\"9\n\024CSJoinCowBoyG" +
+      "ameRoom\022\014\n\004uuid\030\001 \002(\003\022\023\n\013lGameRoomId\030\002 \002" +
+      "(\003\"\251\001\n\027SCJoinCowBoyGameRoomRsp\022-\n\010eErrCo" +
+      "de\030\001 \002(\0162\033.texaspoker.ERROR_CODE_TYPE\022\014\n" +
+      "\004uuid\030\002 \001(\003\022\023\n\013lGameRoomId\030\003 \001(\003\022<\n\024stCo" +
+      "wBoyGameRoomInfo\030\004 \001(\0132\036.texaspoker.CowB" +
+      "oyGameRoomInfo\"p\n\025CSBetInCowBoyGameRoom\022" +
+      "\014\n\004uuid\030\001 \002(\003\022\023\n\013lGameRoomId\030\002 \001(\003\0224\n\020st",
+      "CowBoyBetInfos\030\003 \001(\0132\032.texaspoker.CowBoy" +
+      "BetInfos\"\247\001\n\025SCBetInCowBoyGameRoom\022-\n\010eE" +
+      "rrCode\030\001 \002(\0162\033.texaspoker.ERROR_CODE_TYP" +
+      "E\022\014\n\004uuid\030\002 \001(\003\022\023\n\013lGameRoomId\030\003 \001(\003\022<\n\024" +
+      "stCowBoyGameRoomInfo\030\004 \001(\0132\036.texaspoker." +
+      "CowBoyGameRoomInfo\"<\n\027CSStandUpCowBoyGam" +
       "eRoom\022\014\n\004uuid\030\001 \002(\003\022\023\n\013lGameRoomId\030\002 \002(\003" +
-      "\"\251\001\n\027SCJoinCowBoyGameRoomRsp\022-\n\010eErrCode" +
-      "\030\001 \002(\0162\033.texaspoker.ERROR_CODE_TYPE\022\014\n\004u" +
-      "uid\030\002 \001(\003\022\023\n\013lGameRoomId\030\003 \001(\003\022<\n\024stCowB" +
-      "oyGameRoomInfo\030\004 \001(\0132\036.texaspoker.CowBoy" +
-      "GameRoomInfo\"p\n\025CSBetInCowBoyGameRoom\022\014\n",
-      "\004uuid\030\001 \002(\003\022\023\n\013lGameRoomId\030\002 \001(\003\0224\n\020stCo" +
-      "wBoyBetInfos\030\003 \001(\0132\032.texaspoker.CowBoyBe" +
-      "tInfos\"\247\001\n\025SCBetInCowBoyGameRoom\022-\n\010eErr" +
-      "Code\030\001 \002(\0162\033.texaspoker.ERROR_CODE_TYPE\022" +
-      "\014\n\004uuid\030\002 \001(\003\022\023\n\013lGameRoomId\030\003 \001(\003\022<\n\024st" +
-      "CowBoyGameRoomInfo\030\004 \001(\0132\036.texaspoker.Co" +
-      "wBoyGameRoomInfo\"<\n\027CSStandUpCowBoyGameR" +
-      "oom\022\014\n\004uuid\030\001 \002(\003\022\023\n\013lGameRoomId\030\002 \002(\003\"\254" +
-      "\001\n\032SCStandUpCowBoyGameRoomRsp\022-\n\010eErrCod" +
-      "e\030\001 \002(\0162\033.texaspoker.ERROR_CODE_TYPE\022\014\n\004",
-      "uuid\030\002 \001(\003\022\023\n\013lGameRoomId\030\003 \001(\003\022<\n\024stCow" +
-      "BoyGameRoomInfo\030\004 \001(\0132\036.texaspoker.CowBo" +
-      "yGameRoomInfo\"@\n\037CSGetCowBoyGameRoomInfo" +
-      "ByRoomID\022\017\n\007lRoomID\030\001 \002(\003\022\014\n\004uuid\030\002 \001(\003\"" +
-      "\246\001\n\"SCGetCowBoyGameRoomInfoByRoomIDRsp\022-" +
-      "\n\010eErrCode\030\001 \002(\0162\033.texaspoker.ERROR_CODE" +
-      "_TYPE\022<\n\024stCowBoyGameRoomInfo\030\002 \001(\0132\036.te" +
-      "xaspoker.CowBoyGameRoomInfo\022\023\n\013lGameRoom" +
-      "ID\030\003 \001(\003\"j\n\033SCCowBoyGameRoomStateChange\022" +
-      "\r\n\005vUuid\030\001 \003(\003\022<\n\024stCowBoyGameRoomInfo\030\002",
-      " \002(\0132\036.texaspoker.CowBoyGameRoomInfo\"+\n\033" +
-      "CSCowGameRoomStateChangeRsp\022\014\n\004uuid\030\001 \001(" +
-      "\003\"M\n\031SCSystemCowBoyGameRoomMsg\0220\n\005vMsgs\030" +
-      "\001 \003(\0132!.texaspoker.CowBoyGameRoomPushMsg" +
-      "\"=\n\034CSSystemCowBoyGameRoomMsgRsp\022\014\n\004uuid" +
-      "\030\001 \002(\003\022\017\n\007vMsgIds\030\002 \003(\003\"\260\002\n\025CowBoyGameRo" +
-      "omPushMsg\022\016\n\006lMsgId\030\001 \002(\003\022<\n\020eGameMessag" +
-      "eType\030\002 \002(\0162\".texaspoker.GAME_ROOM_MESSA" +
-      "GE_TYPE\0225\n\nstFromUser\030\003 \001(\0132!.texaspoker" +
-      ".CowBoyUserGameInfoNet\022\014\n\004sMsg\030\004 \001(\t\022\023\n\013",
-      "lCreateTime\030\005 \002(\003\022<\n\024stCowBoyGameRoomInf" +
-      "o\030\006 \001(\0132\036.texaspoker.CowBoyGameRoomInfo\022" +
-      "1\n\006vUsers\030\010 \003(\0132!.texaspoker.CowBoyUserG" +
-      "ameInfoNet\"F\n!CSGetAllCowBoyGameRoomHand" +
-      "History\022\014\n\004uuid\030\001 \002(\003\022\023\n\013lGameRoomId\030\002 \002" +
-      "(\003\"\253\001\n$SCGetAllCowBoyGameRoomHandHistory" +
-      "Rsp\022-\n\010eErrCode\030\001 \002(\0162\033.texaspoker.ERROR" +
-      "_CODE_TYPE\022\023\n\013lGameRoomId\030\002 \002(\003\022?\n\025vCowB" +
-      "oyHandResultInfo\030\003 \003(\0132 .texaspoker.CowB" +
-      "oyHandResultInfo\"2\n\021CSLeaveCowBoyRoom\022\014\n",
-      "\004uuid\030\001 \002(\003\022\017\n\007lRoomID\030\002 \002(\003\"V\n\024SCLeaveC" +
-      "owBoyRoomRsp\022-\n\010eErrCode\030\001 \002(\0162\033.texaspo" +
-      "ker.ERROR_CODE_TYPE\022\017\n\007lRoomID\030\002 \001(\003\"7\n\026" +
-      "CSGetCowBoyStandByList\022\014\n\004uuid\030\001 \002(\003\022\017\n\007" +
-      "lRoomID\030\002 \001(\003\"\213\001\n\031SCGetCowBoyStandByList" +
-      "Rsp\022-\n\010eErrCode\030\001 \002(\0162\033.texaspoker.ERROR" +
-      "_CODE_TYPE\022\017\n\007lRoomID\030\002 \001(\003\022.\n\tvStandBys" +
-      "\030\003 \003(\0132\033.texaspoker.UserBaseInfoNet\"C\n\036C" +
-      "SGetCowBoyGameRoomLeagueClubs\022\014\n\004uuid\030\001 " +
-      "\002(\003\022\023\n\013lGameRoomID\030\002 \002(\003\"\327\001\n!SCGetCowBoy",
-      "GameRoomLeagueClubsRsp\022-\n\010eErrCode\030\001 \002(\016" +
-      "2\033.texaspoker.ERROR_CODE_TYPE\022\023\n\013lGameRo" +
-      "omID\030\002 \001(\003\0220\n\016vClubBaseInfos\030\003 \003(\0132\030.tex" +
-      "aspoker.ClubBaseInfo\022<\n\024vUserClubCreditC" +
-      "oins\030\004 \003(\0132\036.texaspoker.UserClubCreditCo" +
-      "in\"7\n\022CSCancelCowBoyGame\022\014\n\004uuid\030\001 \002(\003\022\023" +
-      "\n\013lGameRoomID\030\002 \002(\003\"[\n\025SCCancelCowBoyGam" +
-      "eRsp\022-\n\010eErrCode\030\001 \002(\0162\033.texaspoker.ERRO" +
-      "R_CODE_TYPE\022\023\n\013lGameRoomID\030\002 \001(\003*\221\002\n\tCAR" +
-      "D_TYPE\022\027\n\023CARD_TYPE_HIGH_CARD\020\001\022\026\n\022CARD_",
-      "TYPE_ONE_PAIR\020\002\022\026\n\022CARD_TYPE_TWO_PAIR\020\003\022" +
-      "\035\n\031CARD_TYPE_THREE_OF_A_KIND\020\004\022\026\n\022CARD_T" +
-      "YPE_STRAIGHT\020\005\022\023\n\017CARD_TYPE_FLUSH\020\006\022\030\n\024C" +
-      "ARD_TYPE_FULL_HOUSE\020\007\022\034\n\030CARD_TYPE_FOUR_" +
-      "OF_A_KIND\020\010\022\034\n\030CARD_TYPE_STRAIGHT_FLUSH\020" +
-      "\t\022\031\n\025CARD_TYPE_ROYAL_FLUSH\020\n*\240\001\n\016HAND_CA" +
-      "RD_TYPE\022\030\n\024HAND_CARD_TYPE_FLUSH\020\001\022\033\n\027HAN" +
-      "D_CARD_TYPE_STRAIGHT\020\002\022\027\n\023HAND_CARD_TYPE" +
-      "_PAIR\020\003\022!\n\035HAND_CARD_TYPE_FLUSH_STRAIGHT" +
-      "\020\004\022\033\n\027HAND_CARD_TYPE_PAIR_ACE\020\005*\304\003\n\nGAME",
-      "_STATE\022\023\n\017GAME_STATE_WAIT\020\001\022\030\n\024GAME_STAT" +
-      "E_GAMESTART\020\002\022\026\n\022GAME_STATE_PREFLOP\020\003\022\023\n" +
-      "\017GAME_STATE_FLOP\020\004\022\023\n\017GAME_STATE_TURN\020\005\022" +
-      "\024\n\020GAME_STATE_RIVER\020\006\022\025\n\021GAME_STATE_RESU" +
-      "LT\020\007\022\027\n\023GAME_STATE_SHOWCARD\020\010\022\023\n\017GAME_ST" +
-      "ATE_OVER\020\t\022\032\n\026GAME_STATE_GAMEPREPARE\020\n\022\023" +
-      "\n\017GAME_STATE_ANTE\020\013\022\027\n\023GAME_STATE_FLOP_O" +
-      "NE\020\014\022\027\n\023GAME_STATE_FLOP_TWO\020\r\022\031\n\025GAME_ST" +
-      "ATE_FLOP_THREE\020\016\022\030\n\024GAME_STATE_CALL_BANK" +
-      "\020\017\022\030\n\024GAME_STATE_BANK_WAIT\020\020\022\026\n\022GAME_STA",
-      "TE_BETTING\020\021\022 \n\034GAME_STATE_BANK_REFILL_C" +
-      "HIPS\020\022*4\n\tWIN_STATE\022\t\n\005DEUCE\020\001\022\017\n\013COW_BO" +
-      "Y_WIN\020\002\022\013\n\007COW_WIN\020\003B)\n\025com.texaspoker.m" +
-      "omentB\020TexasPokerCowBoy"
+      "\"\254\001\n\032SCStandUpCowBoyGameRoomRsp\022-\n\010eErrC" +
+      "ode\030\001 \002(\0162\033.texaspoker.ERROR_CODE_TYPE\022\014" +
+      "\n\004uuid\030\002 \001(\003\022\023\n\013lGameRoomId\030\003 \001(\003\022<\n\024stC",
+      "owBoyGameRoomInfo\030\004 \001(\0132\036.texaspoker.Cow" +
+      "BoyGameRoomInfo\"@\n\037CSGetCowBoyGameRoomIn" +
+      "foByRoomID\022\017\n\007lRoomID\030\001 \002(\003\022\014\n\004uuid\030\002 \001(" +
+      "\003\"\246\001\n\"SCGetCowBoyGameRoomInfoByRoomIDRsp" +
+      "\022-\n\010eErrCode\030\001 \002(\0162\033.texaspoker.ERROR_CO" +
+      "DE_TYPE\022<\n\024stCowBoyGameRoomInfo\030\002 \001(\0132\036." +
+      "texaspoker.CowBoyGameRoomInfo\022\023\n\013lGameRo" +
+      "omID\030\003 \001(\003\"j\n\033SCCowBoyGameRoomStateChang" +
+      "e\022\r\n\005vUuid\030\001 \003(\003\022<\n\024stCowBoyGameRoomInfo" +
+      "\030\002 \002(\0132\036.texaspoker.CowBoyGameRoomInfo\"+",
+      "\n\033CSCowGameRoomStateChangeRsp\022\014\n\004uuid\030\001 " +
+      "\001(\003\"M\n\031SCSystemCowBoyGameRoomMsg\0220\n\005vMsg" +
+      "s\030\001 \003(\0132!.texaspoker.CowBoyGameRoomPushM" +
+      "sg\"=\n\034CSSystemCowBoyGameRoomMsgRsp\022\014\n\004uu" +
+      "id\030\001 \002(\003\022\017\n\007vMsgIds\030\002 \003(\003\"\260\002\n\025CowBoyGame" +
+      "RoomPushMsg\022\016\n\006lMsgId\030\001 \002(\003\022<\n\020eGameMess" +
+      "ageType\030\002 \002(\0162\".texaspoker.GAME_ROOM_MES" +
+      "SAGE_TYPE\0225\n\nstFromUser\030\003 \001(\0132!.texaspok" +
+      "er.CowBoyUserGameInfoNet\022\014\n\004sMsg\030\004 \001(\t\022\023" +
+      "\n\013lCreateTime\030\005 \002(\003\022<\n\024stCowBoyGameRoomI",
+      "nfo\030\006 \001(\0132\036.texaspoker.CowBoyGameRoomInf" +
+      "o\0221\n\006vUsers\030\010 \003(\0132!.texaspoker.CowBoyUse" +
+      "rGameInfoNet\"F\n!CSGetAllCowBoyGameRoomHa" +
+      "ndHistory\022\014\n\004uuid\030\001 \002(\003\022\023\n\013lGameRoomId\030\002" +
+      " \002(\003\"\253\001\n$SCGetAllCowBoyGameRoomHandHisto" +
+      "ryRsp\022-\n\010eErrCode\030\001 \002(\0162\033.texaspoker.ERR" +
+      "OR_CODE_TYPE\022\023\n\013lGameRoomId\030\002 \002(\003\022?\n\025vCo" +
+      "wBoyHandResultInfo\030\003 \003(\0132 .texaspoker.Co" +
+      "wBoyHandResultInfo\"2\n\021CSLeaveCowBoyRoom\022" +
+      "\014\n\004uuid\030\001 \002(\003\022\017\n\007lRoomID\030\002 \002(\003\"V\n\024SCLeav",
+      "eCowBoyRoomRsp\022-\n\010eErrCode\030\001 \002(\0162\033.texas" +
+      "poker.ERROR_CODE_TYPE\022\017\n\007lRoomID\030\002 \001(\003\"7" +
+      "\n\026CSGetCowBoyStandByList\022\014\n\004uuid\030\001 \002(\003\022\017" +
+      "\n\007lRoomID\030\002 \001(\003\"\213\001\n\031SCGetCowBoyStandByLi" +
+      "stRsp\022-\n\010eErrCode\030\001 \002(\0162\033.texaspoker.ERR" +
+      "OR_CODE_TYPE\022\017\n\007lRoomID\030\002 \001(\003\022.\n\tvStandB" +
+      "ys\030\003 \003(\0132\033.texaspoker.UserBaseInfoNet\"C\n" +
+      "\036CSGetCowBoyGameRoomLeagueClubs\022\014\n\004uuid\030" +
+      "\001 \002(\003\022\023\n\013lGameRoomID\030\002 \002(\003\"\327\001\n!SCGetCowB" +
+      "oyGameRoomLeagueClubsRsp\022-\n\010eErrCode\030\001 \002",
+      "(\0162\033.texaspoker.ERROR_CODE_TYPE\022\023\n\013lGame" +
+      "RoomID\030\002 \001(\003\0220\n\016vClubBaseInfos\030\003 \003(\0132\030.t" +
+      "exaspoker.ClubBaseInfo\022<\n\024vUserClubCredi" +
+      "tCoins\030\004 \003(\0132\036.texaspoker.UserClubCredit" +
+      "Coin\"7\n\022CSCancelCowBoyGame\022\014\n\004uuid\030\001 \002(\003" +
+      "\022\023\n\013lGameRoomID\030\002 \002(\003\"[\n\025SCCancelCowBoyG" +
+      "ameRsp\022-\n\010eErrCode\030\001 \002(\0162\033.texaspoker.ER" +
+      "ROR_CODE_TYPE\022\023\n\013lGameRoomID\030\002 \001(\003*\221\002\n\tC" +
+      "ARD_TYPE\022\027\n\023CARD_TYPE_HIGH_CARD\020\001\022\026\n\022CAR" +
+      "D_TYPE_ONE_PAIR\020\002\022\026\n\022CARD_TYPE_TWO_PAIR\020",
+      "\003\022\035\n\031CARD_TYPE_THREE_OF_A_KIND\020\004\022\026\n\022CARD" +
+      "_TYPE_STRAIGHT\020\005\022\023\n\017CARD_TYPE_FLUSH\020\006\022\030\n" +
+      "\024CARD_TYPE_FULL_HOUSE\020\007\022\034\n\030CARD_TYPE_FOU" +
+      "R_OF_A_KIND\020\010\022\034\n\030CARD_TYPE_STRAIGHT_FLUS" +
+      "H\020\t\022\031\n\025CARD_TYPE_ROYAL_FLUSH\020\n*\240\001\n\016HAND_" +
+      "CARD_TYPE\022\030\n\024HAND_CARD_TYPE_FLUSH\020\001\022\033\n\027H" +
+      "AND_CARD_TYPE_STRAIGHT\020\002\022\027\n\023HAND_CARD_TY" +
+      "PE_PAIR\020\003\022!\n\035HAND_CARD_TYPE_FLUSH_STRAIG" +
+      "HT\020\004\022\033\n\027HAND_CARD_TYPE_PAIR_ACE\020\005*\304\003\n\nGA" +
+      "ME_STATE\022\023\n\017GAME_STATE_WAIT\020\001\022\030\n\024GAME_ST",
+      "ATE_GAMESTART\020\002\022\026\n\022GAME_STATE_PREFLOP\020\003\022" +
+      "\023\n\017GAME_STATE_FLOP\020\004\022\023\n\017GAME_STATE_TURN\020" +
+      "\005\022\024\n\020GAME_STATE_RIVER\020\006\022\025\n\021GAME_STATE_RE" +
+      "SULT\020\007\022\027\n\023GAME_STATE_SHOWCARD\020\010\022\023\n\017GAME_" +
+      "STATE_OVER\020\t\022\032\n\026GAME_STATE_GAMEPREPARE\020\n" +
+      "\022\023\n\017GAME_STATE_ANTE\020\013\022\027\n\023GAME_STATE_FLOP" +
+      "_ONE\020\014\022\027\n\023GAME_STATE_FLOP_TWO\020\r\022\031\n\025GAME_" +
+      "STATE_FLOP_THREE\020\016\022\030\n\024GAME_STATE_CALL_BA" +
+      "NK\020\017\022\030\n\024GAME_STATE_BANK_WAIT\020\020\022\026\n\022GAME_S" +
+      "TATE_BETTING\020\021\022 \n\034GAME_STATE_BANK_REFILL",
+      "_CHIPS\020\022*4\n\tWIN_STATE\022\t\n\005DEUCE\020\001\022\017\n\013COW_" +
+      "BOY_WIN\020\002\022\013\n\007COW_WIN\020\003B)\n\025com.texaspoker" +
+      ".momentB\020TexasPokerCowBoy"
     };
     com.google.protobuf.Descriptors.FileDescriptor.InternalDescriptorAssigner assigner =
         new com.google.protobuf.Descriptors.FileDescriptor.    InternalDescriptorAssigner() {
@@ -36280,7 +36132,7 @@ public final class TexasPokerCowBoy {
     internal_static_texaspoker_CowBoyBankInfo_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_texaspoker_CowBoyBankInfo_descriptor,
-        new java.lang.String[] { "StUserBaseInfoNet", "LCurrentBankChips", });
+        new java.lang.String[] { "BankUuid", "LCurrentBankChips", });
     internal_static_texaspoker_CowBoyHandResultInfo_descriptor =
       getDescriptor().getMessageTypes().get(3);
     internal_static_texaspoker_CowBoyHandResultInfo_fieldAccessorTable = new
