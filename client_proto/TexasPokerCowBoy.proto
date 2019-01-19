@@ -90,7 +90,7 @@ message CowBoyGameRoomInfo{
 
 // 庄家信息
 message CowBoyBankInfo{
-    required UserBaseInfoNet stUserBaseInfoNet = 1;                     // 庄家信息
+    required int64 bankUuid = 1;                                        // 庄家uuid
     optional int64 lCurrentBankChips = 2;                               // 当前庄的存款
 }
 
