@@ -4787,6 +4787,8 @@ static SCStartCowBoyGameRoomRsp* defaultSCStartCowBoyGameRoomRspInstance = nil;
 @interface CSEnterCowBoyGameRoom ()
 @property SInt64 uuid;
 @property SInt64 lGameRoomId;
+@property SInt64 lClubId;
+@property (strong) NSString* sClubName;
 @end
 
 @implementation CSEnterCowBoyGameRoom
@@ -4805,10 +4807,26 @@ static SCStartCowBoyGameRoomRsp* defaultSCStartCowBoyGameRoomRspInstance = nil;
   hasLGameRoomId_ = !!value_;
 }
 @synthesize lGameRoomId;
+- (BOOL) hasLClubId {
+  return !!hasLClubId_;
+}
+- (void) setHasLClubId:(BOOL) value_ {
+  hasLClubId_ = !!value_;
+}
+@synthesize lClubId;
+- (BOOL) hasSClubName {
+  return !!hasSClubName_;
+}
+- (void) setHasSClubName:(BOOL) value_ {
+  hasSClubName_ = !!value_;
+}
+@synthesize sClubName;
 - (id) init {
   if ((self = [super init])) {
     self.uuid = 0L;
     self.lGameRoomId = 0L;
+    self.lClubId = 0L;
+    self.sClubName = @"";
   }
   return self;
 }
@@ -4840,6 +4858,12 @@ static CSEnterCowBoyGameRoom* defaultCSEnterCowBoyGameRoomInstance = nil;
   if (self.hasLGameRoomId) {
     [output writeInt64:2 value:self.lGameRoomId];
   }
+  if (self.hasLClubId) {
+    [output writeInt64:3 value:self.lClubId];
+  }
+  if (self.hasSClubName) {
+    [output writeString:4 value:self.sClubName];
+  }
   [self.unknownFields writeToCodedOutputStream:output];
 }
 - (SInt32) serializedSize {
@@ -4854,6 +4878,12 @@ static CSEnterCowBoyGameRoom* defaultCSEnterCowBoyGameRoomInstance = nil;
   }
   if (self.hasLGameRoomId) {
     size_ += computeInt64Size(2, self.lGameRoomId);
+  }
+  if (self.hasLClubId) {
+    size_ += computeInt64Size(3, self.lClubId);
+  }
+  if (self.hasSClubName) {
+    size_ += computeStringSize(4, self.sClubName);
   }
   size_ += self.unknownFields.serializedSize;
   memoizedSerializedSize = size_;
@@ -4896,6 +4926,12 @@ static CSEnterCowBoyGameRoom* defaultCSEnterCowBoyGameRoomInstance = nil;
   if (self.hasLGameRoomId) {
     [output appendFormat:@"%@%@: %@\n", indent, @"lGameRoomId", [NSNumber numberWithLongLong:self.lGameRoomId]];
   }
+  if (self.hasLClubId) {
+    [output appendFormat:@"%@%@: %@\n", indent, @"lClubId", [NSNumber numberWithLongLong:self.lClubId]];
+  }
+  if (self.hasSClubName) {
+    [output appendFormat:@"%@%@: %@\n", indent, @"sClubName", self.sClubName];
+  }
   [self.unknownFields writeDescriptionTo:output withIndent:indent];
 }
 - (BOOL) isEqual:(id)other {
@@ -4911,6 +4947,10 @@ static CSEnterCowBoyGameRoom* defaultCSEnterCowBoyGameRoomInstance = nil;
       (!self.hasUuid || self.uuid == otherMessage.uuid) &&
       self.hasLGameRoomId == otherMessage.hasLGameRoomId &&
       (!self.hasLGameRoomId || self.lGameRoomId == otherMessage.lGameRoomId) &&
+      self.hasLClubId == otherMessage.hasLClubId &&
+      (!self.hasLClubId || self.lClubId == otherMessage.lClubId) &&
+      self.hasSClubName == otherMessage.hasSClubName &&
+      (!self.hasSClubName || [self.sClubName isEqual:otherMessage.sClubName]) &&
       (self.unknownFields == otherMessage.unknownFields || (self.unknownFields != nil && [self.unknownFields isEqual:otherMessage.unknownFields]));
 }
 - (NSUInteger) hash {
@@ -4920,6 +4960,12 @@ static CSEnterCowBoyGameRoom* defaultCSEnterCowBoyGameRoomInstance = nil;
   }
   if (self.hasLGameRoomId) {
     hashCode = hashCode * 31 + [[NSNumber numberWithLongLong:self.lGameRoomId] hash];
+  }
+  if (self.hasLClubId) {
+    hashCode = hashCode * 31 + [[NSNumber numberWithLongLong:self.lClubId] hash];
+  }
+  if (self.hasSClubName) {
+    hashCode = hashCode * 31 + [self.sClubName hash];
   }
   hashCode = hashCode * 31 + [self.unknownFields hash];
   return hashCode;
@@ -4970,6 +5016,12 @@ static CSEnterCowBoyGameRoom* defaultCSEnterCowBoyGameRoomInstance = nil;
   if (other.hasLGameRoomId) {
     [self setLGameRoomId:other.lGameRoomId];
   }
+  if (other.hasLClubId) {
+    [self setLClubId:other.lClubId];
+  }
+  if (other.hasSClubName) {
+    [self setSClubName:other.sClubName];
+  }
   [self mergeUnknownFields:other.unknownFields];
   return self;
 }
@@ -4997,6 +5049,14 @@ static CSEnterCowBoyGameRoom* defaultCSEnterCowBoyGameRoomInstance = nil;
       }
       case 16: {
         [self setLGameRoomId:[input readInt64]];
+        break;
+      }
+      case 24: {
+        [self setLClubId:[input readInt64]];
+        break;
+      }
+      case 34: {
+        [self setSClubName:[input readString]];
         break;
       }
     }
@@ -5034,6 +5094,38 @@ static CSEnterCowBoyGameRoom* defaultCSEnterCowBoyGameRoomInstance = nil;
   result.lGameRoomId = 0L;
   return self;
 }
+- (BOOL) hasLClubId {
+  return result.hasLClubId;
+}
+- (SInt64) lClubId {
+  return result.lClubId;
+}
+- (CSEnterCowBoyGameRoomBuilder*) setLClubId:(SInt64) value {
+  result.hasLClubId = YES;
+  result.lClubId = value;
+  return self;
+}
+- (CSEnterCowBoyGameRoomBuilder*) clearLClubId {
+  result.hasLClubId = NO;
+  result.lClubId = 0L;
+  return self;
+}
+- (BOOL) hasSClubName {
+  return result.hasSClubName;
+}
+- (NSString*) sClubName {
+  return result.sClubName;
+}
+- (CSEnterCowBoyGameRoomBuilder*) setSClubName:(NSString*) value {
+  result.hasSClubName = YES;
+  result.sClubName = value;
+  return self;
+}
+- (CSEnterCowBoyGameRoomBuilder*) clearSClubName {
+  result.hasSClubName = NO;
+  result.sClubName = @"";
+  return self;
+}
 @end
 
 @interface SCEnterCowBoyGameRoomRsp ()
@@ -5043,6 +5135,8 @@ static CSEnterCowBoyGameRoom* defaultCSEnterCowBoyGameRoomInstance = nil;
 @property (strong) CowBoyGameRoomInfo* stCowBoyGameRoomInfo;
 @property SInt64 lRemainChipsInRoom;
 @property (strong) CowBoyUserGameInfoNet* stCowBoyUserGameInfoNet;
+@property SInt64 lClubId;
+@property (strong) NSString* sClubName;
 @end
 
 @implementation SCEnterCowBoyGameRoomRsp
@@ -5089,6 +5183,20 @@ static CSEnterCowBoyGameRoom* defaultCSEnterCowBoyGameRoomInstance = nil;
   hasStCowBoyUserGameInfoNet_ = !!value_;
 }
 @synthesize stCowBoyUserGameInfoNet;
+- (BOOL) hasLClubId {
+  return !!hasLClubId_;
+}
+- (void) setHasLClubId:(BOOL) value_ {
+  hasLClubId_ = !!value_;
+}
+@synthesize lClubId;
+- (BOOL) hasSClubName {
+  return !!hasSClubName_;
+}
+- (void) setHasSClubName:(BOOL) value_ {
+  hasSClubName_ = !!value_;
+}
+@synthesize sClubName;
 - (id) init {
   if ((self = [super init])) {
     self.eErrCode = ERROR_CODE_TYPEErrorCodeTypeSuccess;
@@ -5097,6 +5205,8 @@ static CSEnterCowBoyGameRoom* defaultCSEnterCowBoyGameRoomInstance = nil;
     self.stCowBoyGameRoomInfo = [CowBoyGameRoomInfo defaultInstance];
     self.lRemainChipsInRoom = 0L;
     self.stCowBoyUserGameInfoNet = [CowBoyUserGameInfoNet defaultInstance];
+    self.lClubId = 0L;
+    self.sClubName = @"";
   }
   return self;
 }
@@ -5147,6 +5257,12 @@ static SCEnterCowBoyGameRoomRsp* defaultSCEnterCowBoyGameRoomRspInstance = nil;
   if (self.hasStCowBoyUserGameInfoNet) {
     [output writeMessage:6 value:self.stCowBoyUserGameInfoNet];
   }
+  if (self.hasLClubId) {
+    [output writeInt64:7 value:self.lClubId];
+  }
+  if (self.hasSClubName) {
+    [output writeString:8 value:self.sClubName];
+  }
   [self.unknownFields writeToCodedOutputStream:output];
 }
 - (SInt32) serializedSize {
@@ -5173,6 +5289,12 @@ static SCEnterCowBoyGameRoomRsp* defaultSCEnterCowBoyGameRoomRspInstance = nil;
   }
   if (self.hasStCowBoyUserGameInfoNet) {
     size_ += computeMessageSize(6, self.stCowBoyUserGameInfoNet);
+  }
+  if (self.hasLClubId) {
+    size_ += computeInt64Size(7, self.lClubId);
+  }
+  if (self.hasSClubName) {
+    size_ += computeStringSize(8, self.sClubName);
   }
   size_ += self.unknownFields.serializedSize;
   memoizedSerializedSize = size_;
@@ -5233,6 +5355,12 @@ static SCEnterCowBoyGameRoomRsp* defaultSCEnterCowBoyGameRoomRspInstance = nil;
                          withIndent:[NSString stringWithFormat:@"%@  ", indent]];
     [output appendFormat:@"%@}\n", indent];
   }
+  if (self.hasLClubId) {
+    [output appendFormat:@"%@%@: %@\n", indent, @"lClubId", [NSNumber numberWithLongLong:self.lClubId]];
+  }
+  if (self.hasSClubName) {
+    [output appendFormat:@"%@%@: %@\n", indent, @"sClubName", self.sClubName];
+  }
   [self.unknownFields writeDescriptionTo:output withIndent:indent];
 }
 - (BOOL) isEqual:(id)other {
@@ -5256,6 +5384,10 @@ static SCEnterCowBoyGameRoomRsp* defaultSCEnterCowBoyGameRoomRspInstance = nil;
       (!self.hasLRemainChipsInRoom || self.lRemainChipsInRoom == otherMessage.lRemainChipsInRoom) &&
       self.hasStCowBoyUserGameInfoNet == otherMessage.hasStCowBoyUserGameInfoNet &&
       (!self.hasStCowBoyUserGameInfoNet || [self.stCowBoyUserGameInfoNet isEqual:otherMessage.stCowBoyUserGameInfoNet]) &&
+      self.hasLClubId == otherMessage.hasLClubId &&
+      (!self.hasLClubId || self.lClubId == otherMessage.lClubId) &&
+      self.hasSClubName == otherMessage.hasSClubName &&
+      (!self.hasSClubName || [self.sClubName isEqual:otherMessage.sClubName]) &&
       (self.unknownFields == otherMessage.unknownFields || (self.unknownFields != nil && [self.unknownFields isEqual:otherMessage.unknownFields]));
 }
 - (NSUInteger) hash {
@@ -5277,6 +5409,12 @@ static SCEnterCowBoyGameRoomRsp* defaultSCEnterCowBoyGameRoomRspInstance = nil;
   }
   if (self.hasStCowBoyUserGameInfoNet) {
     hashCode = hashCode * 31 + [self.stCowBoyUserGameInfoNet hash];
+  }
+  if (self.hasLClubId) {
+    hashCode = hashCode * 31 + [[NSNumber numberWithLongLong:self.lClubId] hash];
+  }
+  if (self.hasSClubName) {
+    hashCode = hashCode * 31 + [self.sClubName hash];
   }
   hashCode = hashCode * 31 + [self.unknownFields hash];
   return hashCode;
@@ -5339,6 +5477,12 @@ static SCEnterCowBoyGameRoomRsp* defaultSCEnterCowBoyGameRoomRspInstance = nil;
   if (other.hasStCowBoyUserGameInfoNet) {
     [self mergeStCowBoyUserGameInfoNet:other.stCowBoyUserGameInfoNet];
   }
+  if (other.hasLClubId) {
+    [self setLClubId:other.lClubId];
+  }
+  if (other.hasSClubName) {
+    [self setSClubName:other.sClubName];
+  }
   [self mergeUnknownFields:other.unknownFields];
   return self;
 }
@@ -5397,6 +5541,14 @@ static SCEnterCowBoyGameRoomRsp* defaultSCEnterCowBoyGameRoomRspInstance = nil;
         }
         [input readMessage:subBuilder extensionRegistry:extensionRegistry];
         [self setStCowBoyUserGameInfoNet:[subBuilder buildPartial]];
+        break;
+      }
+      case 56: {
+        [self setLClubId:[input readInt64]];
+        break;
+      }
+      case 66: {
+        [self setSClubName:[input readString]];
         break;
       }
     }
@@ -5524,6 +5676,38 @@ static SCEnterCowBoyGameRoomRsp* defaultSCEnterCowBoyGameRoomRspInstance = nil;
 - (SCEnterCowBoyGameRoomRspBuilder*) clearStCowBoyUserGameInfoNet {
   result.hasStCowBoyUserGameInfoNet = NO;
   result.stCowBoyUserGameInfoNet = [CowBoyUserGameInfoNet defaultInstance];
+  return self;
+}
+- (BOOL) hasLClubId {
+  return result.hasLClubId;
+}
+- (SInt64) lClubId {
+  return result.lClubId;
+}
+- (SCEnterCowBoyGameRoomRspBuilder*) setLClubId:(SInt64) value {
+  result.hasLClubId = YES;
+  result.lClubId = value;
+  return self;
+}
+- (SCEnterCowBoyGameRoomRspBuilder*) clearLClubId {
+  result.hasLClubId = NO;
+  result.lClubId = 0L;
+  return self;
+}
+- (BOOL) hasSClubName {
+  return result.hasSClubName;
+}
+- (NSString*) sClubName {
+  return result.sClubName;
+}
+- (SCEnterCowBoyGameRoomRspBuilder*) setSClubName:(NSString*) value {
+  result.hasSClubName = YES;
+  result.sClubName = value;
+  return self;
+}
+- (SCEnterCowBoyGameRoomRspBuilder*) clearSClubName {
+  result.hasSClubName = NO;
+  result.sClubName = @"";
   return self;
 }
 @end

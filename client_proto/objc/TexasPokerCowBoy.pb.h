@@ -1917,13 +1917,21 @@ BOOL WIN_STATEIsValidValue(WIN_STATE value);
 @private
   BOOL hasUuid_:1;
   BOOL hasLGameRoomId_:1;
+  BOOL hasLClubId_:1;
+  BOOL hasSClubName_:1;
   SInt64 uuid;
   SInt64 lGameRoomId;
+  SInt64 lClubId;
+  NSString* sClubName;
 }
 - (BOOL) hasUuid;
 - (BOOL) hasLGameRoomId;
+- (BOOL) hasLClubId;
+- (BOOL) hasSClubName;
 @property (readonly) SInt64 uuid;
 @property (readonly) SInt64 lGameRoomId;
+@property (readonly) SInt64 lClubId;
+@property (readonly, strong) NSString* sClubName;
 
 + (CSEnterCowBoyGameRoom*) defaultInstance;
 - (CSEnterCowBoyGameRoom*) defaultInstance;
@@ -1969,6 +1977,16 @@ BOOL WIN_STATEIsValidValue(WIN_STATE value);
 - (SInt64) lGameRoomId;
 - (CSEnterCowBoyGameRoomBuilder*) setLGameRoomId:(SInt64) value;
 - (CSEnterCowBoyGameRoomBuilder*) clearLGameRoomId;
+
+- (BOOL) hasLClubId;
+- (SInt64) lClubId;
+- (CSEnterCowBoyGameRoomBuilder*) setLClubId:(SInt64) value;
+- (CSEnterCowBoyGameRoomBuilder*) clearLClubId;
+
+- (BOOL) hasSClubName;
+- (NSString*) sClubName;
+- (CSEnterCowBoyGameRoomBuilder*) setSClubName:(NSString*) value;
+- (CSEnterCowBoyGameRoomBuilder*) clearSClubName;
 @end
 
 @interface SCEnterCowBoyGameRoomRsp : PBGeneratedMessage {
@@ -1976,12 +1994,16 @@ BOOL WIN_STATEIsValidValue(WIN_STATE value);
   BOOL hasUuid_:1;
   BOOL hasLGameRoomId_:1;
   BOOL hasLRemainChipsInRoom_:1;
+  BOOL hasLClubId_:1;
+  BOOL hasSClubName_:1;
   BOOL hasStCowBoyGameRoomInfo_:1;
   BOOL hasStCowBoyUserGameInfoNet_:1;
   BOOL hasEErrCode_:1;
   SInt64 uuid;
   SInt64 lGameRoomId;
   SInt64 lRemainChipsInRoom;
+  SInt64 lClubId;
+  NSString* sClubName;
   CowBoyGameRoomInfo* stCowBoyGameRoomInfo;
   CowBoyUserGameInfoNet* stCowBoyUserGameInfoNet;
   ERROR_CODE_TYPE eErrCode;
@@ -1992,12 +2014,16 @@ BOOL WIN_STATEIsValidValue(WIN_STATE value);
 - (BOOL) hasStCowBoyGameRoomInfo;
 - (BOOL) hasLRemainChipsInRoom;
 - (BOOL) hasStCowBoyUserGameInfoNet;
+- (BOOL) hasLClubId;
+- (BOOL) hasSClubName;
 @property (readonly) ERROR_CODE_TYPE eErrCode;
 @property (readonly) SInt64 uuid;
 @property (readonly) SInt64 lGameRoomId;
 @property (readonly, strong) CowBoyGameRoomInfo* stCowBoyGameRoomInfo;
 @property (readonly) SInt64 lRemainChipsInRoom;
 @property (readonly, strong) CowBoyUserGameInfoNet* stCowBoyUserGameInfoNet;
+@property (readonly) SInt64 lClubId;
+@property (readonly, strong) NSString* sClubName;
 
 + (SCEnterCowBoyGameRoomRsp*) defaultInstance;
 - (SCEnterCowBoyGameRoomRsp*) defaultInstance;
@@ -2067,6 +2093,16 @@ BOOL WIN_STATEIsValidValue(WIN_STATE value);
 - (SCEnterCowBoyGameRoomRspBuilder*) setStCowBoyUserGameInfoNetBuilder:(CowBoyUserGameInfoNetBuilder*) builderForValue;
 - (SCEnterCowBoyGameRoomRspBuilder*) mergeStCowBoyUserGameInfoNet:(CowBoyUserGameInfoNet*) value;
 - (SCEnterCowBoyGameRoomRspBuilder*) clearStCowBoyUserGameInfoNet;
+
+- (BOOL) hasLClubId;
+- (SInt64) lClubId;
+- (SCEnterCowBoyGameRoomRspBuilder*) setLClubId:(SInt64) value;
+- (SCEnterCowBoyGameRoomRspBuilder*) clearLClubId;
+
+- (BOOL) hasSClubName;
+- (NSString*) sClubName;
+- (SCEnterCowBoyGameRoomRspBuilder*) setSClubName:(NSString*) value;
+- (SCEnterCowBoyGameRoomRspBuilder*) clearSClubName;
 @end
 
 @interface CSBuyChipInCowBoyGameRoom : PBGeneratedMessage {
