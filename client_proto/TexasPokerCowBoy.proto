@@ -162,6 +162,8 @@ message SCStartCowBoyGameRoomRsp{
 message CSEnterCowBoyGameRoom{
    required int64 uuid = 1;                                             // 进入房间的玩家uuid
    required int64 lGameRoomId = 2;                                      // 进入的房间ID
+   optional int64 lClubID = 3;                                          // 俱乐部id
+   optional string sClubName = 4;                                       // 俱乐部名称
 }
 
 message SCEnterCowBoyGameRoomRsp{
@@ -171,6 +173,8 @@ message SCEnterCowBoyGameRoomRsp{
     optional CowBoyGameRoomInfo stCowBoyGameRoomInfo = 4;               // 最新的房间信息 
     optional int64 lRemainChipsInRoom = 5;                              // 该进入的玩家在当前房间的预存
     optional CowBoyUserGameInfoNet stCowBoyUserGameInfoNet = 6;         // 当前玩家的游戏信息
+    optional int64 lClubID = 7;                                         // 俱乐部id
+    optional string sClubName = 8;                                      // 俱乐部名称
 }
 
 // 在牛仔房间内带入筹码
