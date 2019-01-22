@@ -17,6 +17,7 @@ message GetCowBoyRoomInfoRequest {
 message GetCowBoyRoomInfoResponse {
     required int32 iErrorCode = 1;                                  // 内部唯一标识，未注册填0
     optional CowBoyGameRoomInfo stCowBoyGameRoomInfo = 2;           // 返回值
+    optional CowBoyBankInfo stCowBoyBankInfo = 3;                   // 庄家信息
 };
 
 message GetCowBoyBillInfoRequest {
@@ -63,6 +64,7 @@ message SetCurrentStacksAndHandIdInCowBoyRoomRequest{
     repeated CowBoyUserGameInfoNet vCowBoyUserGameInfoNet = 1;          // 在玩（已经买入）玩家信息
     required int64 lBillid = 2;
     optional int32 iHandId = 3;         //当前第几手
+    optional CowBoyBankInfo stCowBoyBankInfo = 4;           //庄家信息
 };
 
 message SetCurrentStacksAndHandIdInCowBoyRoomResponse{
