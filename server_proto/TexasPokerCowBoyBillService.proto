@@ -17,7 +17,6 @@ message GetCowBoyRoomInfoRequest {
 message GetCowBoyRoomInfoResponse {
     required int32 iErrorCode = 1;                                  // 内部唯一标识，未注册填0
     optional CowBoyGameRoomInfo stCowBoyGameRoomInfo = 2;           // 返回值
-    optional CowBoyBankInfo stCowBoyBankInfo = 3;                   // 庄家信息
 };
 
 message GetCowBoyBillInfoRequest {
