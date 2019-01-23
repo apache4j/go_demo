@@ -6854,6 +6854,8 @@ static CSJoinCowBoyGameRoom* defaultCSJoinCowBoyGameRoomInstance = nil;
 @property SInt64 uuid;
 @property SInt64 lGameRoomId;
 @property (strong) CowBoyGameRoomInfo* stCowBoyGameRoomInfo;
+@property SInt64 lCreditCoin;
+@property SInt64 lClubId;
 @end
 
 @implementation SCJoinCowBoyGameRoomRsp
@@ -6886,12 +6888,28 @@ static CSJoinCowBoyGameRoom* defaultCSJoinCowBoyGameRoomInstance = nil;
   hasStCowBoyGameRoomInfo_ = !!value_;
 }
 @synthesize stCowBoyGameRoomInfo;
+- (BOOL) hasLCreditCoin {
+  return !!hasLCreditCoin_;
+}
+- (void) setHasLCreditCoin:(BOOL) value_ {
+  hasLCreditCoin_ = !!value_;
+}
+@synthesize lCreditCoin;
+- (BOOL) hasLClubId {
+  return !!hasLClubId_;
+}
+- (void) setHasLClubId:(BOOL) value_ {
+  hasLClubId_ = !!value_;
+}
+@synthesize lClubId;
 - (id) init {
   if ((self = [super init])) {
     self.eErrCode = ERROR_CODE_TYPEErrorCodeTypeSuccess;
     self.uuid = 0L;
     self.lGameRoomId = 0L;
     self.stCowBoyGameRoomInfo = [CowBoyGameRoomInfo defaultInstance];
+    self.lCreditCoin = 0L;
+    self.lClubId = 0L;
   }
   return self;
 }
@@ -6931,6 +6949,12 @@ static SCJoinCowBoyGameRoomRsp* defaultSCJoinCowBoyGameRoomRspInstance = nil;
   if (self.hasStCowBoyGameRoomInfo) {
     [output writeMessage:4 value:self.stCowBoyGameRoomInfo];
   }
+  if (self.hasLCreditCoin) {
+    [output writeInt64:5 value:self.lCreditCoin];
+  }
+  if (self.hasLClubId) {
+    [output writeInt64:6 value:self.lClubId];
+  }
   [self.unknownFields writeToCodedOutputStream:output];
 }
 - (SInt32) serializedSize {
@@ -6951,6 +6975,12 @@ static SCJoinCowBoyGameRoomRsp* defaultSCJoinCowBoyGameRoomRspInstance = nil;
   }
   if (self.hasStCowBoyGameRoomInfo) {
     size_ += computeMessageSize(4, self.stCowBoyGameRoomInfo);
+  }
+  if (self.hasLCreditCoin) {
+    size_ += computeInt64Size(5, self.lCreditCoin);
+  }
+  if (self.hasLClubId) {
+    size_ += computeInt64Size(6, self.lClubId);
   }
   size_ += self.unknownFields.serializedSize;
   memoizedSerializedSize = size_;
@@ -7002,6 +7032,12 @@ static SCJoinCowBoyGameRoomRsp* defaultSCJoinCowBoyGameRoomRspInstance = nil;
                          withIndent:[NSString stringWithFormat:@"%@  ", indent]];
     [output appendFormat:@"%@}\n", indent];
   }
+  if (self.hasLCreditCoin) {
+    [output appendFormat:@"%@%@: %@\n", indent, @"lCreditCoin", [NSNumber numberWithLongLong:self.lCreditCoin]];
+  }
+  if (self.hasLClubId) {
+    [output appendFormat:@"%@%@: %@\n", indent, @"lClubId", [NSNumber numberWithLongLong:self.lClubId]];
+  }
   [self.unknownFields writeDescriptionTo:output withIndent:indent];
 }
 - (BOOL) isEqual:(id)other {
@@ -7021,6 +7057,10 @@ static SCJoinCowBoyGameRoomRsp* defaultSCJoinCowBoyGameRoomRspInstance = nil;
       (!self.hasLGameRoomId || self.lGameRoomId == otherMessage.lGameRoomId) &&
       self.hasStCowBoyGameRoomInfo == otherMessage.hasStCowBoyGameRoomInfo &&
       (!self.hasStCowBoyGameRoomInfo || [self.stCowBoyGameRoomInfo isEqual:otherMessage.stCowBoyGameRoomInfo]) &&
+      self.hasLCreditCoin == otherMessage.hasLCreditCoin &&
+      (!self.hasLCreditCoin || self.lCreditCoin == otherMessage.lCreditCoin) &&
+      self.hasLClubId == otherMessage.hasLClubId &&
+      (!self.hasLClubId || self.lClubId == otherMessage.lClubId) &&
       (self.unknownFields == otherMessage.unknownFields || (self.unknownFields != nil && [self.unknownFields isEqual:otherMessage.unknownFields]));
 }
 - (NSUInteger) hash {
@@ -7036,6 +7076,12 @@ static SCJoinCowBoyGameRoomRsp* defaultSCJoinCowBoyGameRoomRspInstance = nil;
   }
   if (self.hasStCowBoyGameRoomInfo) {
     hashCode = hashCode * 31 + [self.stCowBoyGameRoomInfo hash];
+  }
+  if (self.hasLCreditCoin) {
+    hashCode = hashCode * 31 + [[NSNumber numberWithLongLong:self.lCreditCoin] hash];
+  }
+  if (self.hasLClubId) {
+    hashCode = hashCode * 31 + [[NSNumber numberWithLongLong:self.lClubId] hash];
   }
   hashCode = hashCode * 31 + [self.unknownFields hash];
   return hashCode;
@@ -7092,6 +7138,12 @@ static SCJoinCowBoyGameRoomRsp* defaultSCJoinCowBoyGameRoomRspInstance = nil;
   if (other.hasStCowBoyGameRoomInfo) {
     [self mergeStCowBoyGameRoomInfo:other.stCowBoyGameRoomInfo];
   }
+  if (other.hasLCreditCoin) {
+    [self setLCreditCoin:other.lCreditCoin];
+  }
+  if (other.hasLClubId) {
+    [self setLClubId:other.lClubId];
+  }
   [self mergeUnknownFields:other.unknownFields];
   return self;
 }
@@ -7137,6 +7189,14 @@ static SCJoinCowBoyGameRoomRsp* defaultSCJoinCowBoyGameRoomRspInstance = nil;
         }
         [input readMessage:subBuilder extensionRegistry:extensionRegistry];
         [self setStCowBoyGameRoomInfo:[subBuilder buildPartial]];
+        break;
+      }
+      case 40: {
+        [self setLCreditCoin:[input readInt64]];
+        break;
+      }
+      case 48: {
+        [self setLClubId:[input readInt64]];
         break;
       }
     }
@@ -7218,6 +7278,38 @@ static SCJoinCowBoyGameRoomRsp* defaultSCJoinCowBoyGameRoomRspInstance = nil;
 - (SCJoinCowBoyGameRoomRspBuilder*) clearStCowBoyGameRoomInfo {
   result.hasStCowBoyGameRoomInfo = NO;
   result.stCowBoyGameRoomInfo = [CowBoyGameRoomInfo defaultInstance];
+  return self;
+}
+- (BOOL) hasLCreditCoin {
+  return result.hasLCreditCoin;
+}
+- (SInt64) lCreditCoin {
+  return result.lCreditCoin;
+}
+- (SCJoinCowBoyGameRoomRspBuilder*) setLCreditCoin:(SInt64) value {
+  result.hasLCreditCoin = YES;
+  result.lCreditCoin = value;
+  return self;
+}
+- (SCJoinCowBoyGameRoomRspBuilder*) clearLCreditCoin {
+  result.hasLCreditCoin = NO;
+  result.lCreditCoin = 0L;
+  return self;
+}
+- (BOOL) hasLClubId {
+  return result.hasLClubId;
+}
+- (SInt64) lClubId {
+  return result.lClubId;
+}
+- (SCJoinCowBoyGameRoomRspBuilder*) setLClubId:(SInt64) value {
+  result.hasLClubId = YES;
+  result.lClubId = value;
+  return self;
+}
+- (SCJoinCowBoyGameRoomRspBuilder*) clearLClubId {
+  result.hasLClubId = NO;
+  result.lClubId = 0L;
   return self;
 }
 @end

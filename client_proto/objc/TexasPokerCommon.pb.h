@@ -19,6 +19,10 @@
 @class CmdResultBuilder;
 @class CowBoyGameRoomBaseInfo;
 @class CowBoyGameRoomBaseInfoBuilder;
+@class CowBoyGameRoomSetting;
+@class CowBoyGameRoomSettingBuilder;
+@class CowBoyLimitRedSetting;
+@class CowBoyLimitRedSettingBuilder;
 @class CowBoyOddsAndLimitInfo;
 @class CowBoyOddsAndLimitInfoBuilder;
 @class CowBoyOddsAndLimitInfos;
@@ -5220,6 +5224,151 @@ BOOL POKER_PATTERN_TYPEIsValidValue(POKER_PATTERN_TYPE value);
 - (SInt32) iBetUpperLimit;
 - (CowBoyOddsAndLimitInfoBuilder*) setIBetUpperLimit:(SInt32) value;
 - (CowBoyOddsAndLimitInfoBuilder*) clearIBetUpperLimit;
+@end
+
+@interface CowBoyLimitRedSetting : PBGeneratedMessage {
+@private
+  BOOL hasLLimitRed_:1;
+  BOOL hasLLeagueFee_:1;
+  BOOL hasLPlayerMinBuyin_:1;
+  BOOL hasLBankerMinBuyin_:1;
+  SInt64 lLimitRed;
+  SInt64 lLeagueFee;
+  SInt64 lPlayerMinBuyin;
+  SInt64 lBankerMinBuyin;
+}
+- (BOOL) hasLLimitRed;
+- (BOOL) hasLLeagueFee;
+- (BOOL) hasLPlayerMinBuyin;
+- (BOOL) hasLBankerMinBuyin;
+@property (readonly) SInt64 lLimitRed;
+@property (readonly) SInt64 lLeagueFee;
+@property (readonly) SInt64 lPlayerMinBuyin;
+@property (readonly) SInt64 lBankerMinBuyin;
+
++ (CowBoyLimitRedSetting*) defaultInstance;
+- (CowBoyLimitRedSetting*) defaultInstance;
+
+- (BOOL) isInitialized;
+- (void) writeToCodedOutputStream:(PBCodedOutputStream*) output;
+- (CowBoyLimitRedSettingBuilder*) builder;
++ (CowBoyLimitRedSettingBuilder*) builder;
++ (CowBoyLimitRedSettingBuilder*) builderWithPrototype:(CowBoyLimitRedSetting*) prototype;
+- (CowBoyLimitRedSettingBuilder*) toBuilder;
+
++ (CowBoyLimitRedSetting*) parseFromData:(NSData*) data;
++ (CowBoyLimitRedSetting*) parseFromData:(NSData*) data extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
++ (CowBoyLimitRedSetting*) parseFromInputStream:(NSInputStream*) input;
++ (CowBoyLimitRedSetting*) parseFromInputStream:(NSInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
++ (CowBoyLimitRedSetting*) parseFromCodedInputStream:(PBCodedInputStream*) input;
++ (CowBoyLimitRedSetting*) parseFromCodedInputStream:(PBCodedInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
+@end
+
+@interface CowBoyLimitRedSettingBuilder : PBGeneratedMessageBuilder {
+@private
+  CowBoyLimitRedSetting* result;
+}
+
+- (CowBoyLimitRedSetting*) defaultInstance;
+
+- (CowBoyLimitRedSettingBuilder*) clear;
+- (CowBoyLimitRedSettingBuilder*) clone;
+
+- (CowBoyLimitRedSetting*) build;
+- (CowBoyLimitRedSetting*) buildPartial;
+
+- (CowBoyLimitRedSettingBuilder*) mergeFrom:(CowBoyLimitRedSetting*) other;
+- (CowBoyLimitRedSettingBuilder*) mergeFromCodedInputStream:(PBCodedInputStream*) input;
+- (CowBoyLimitRedSettingBuilder*) mergeFromCodedInputStream:(PBCodedInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
+
+- (BOOL) hasLLimitRed;
+- (SInt64) lLimitRed;
+- (CowBoyLimitRedSettingBuilder*) setLLimitRed:(SInt64) value;
+- (CowBoyLimitRedSettingBuilder*) clearLLimitRed;
+
+- (BOOL) hasLLeagueFee;
+- (SInt64) lLeagueFee;
+- (CowBoyLimitRedSettingBuilder*) setLLeagueFee:(SInt64) value;
+- (CowBoyLimitRedSettingBuilder*) clearLLeagueFee;
+
+- (BOOL) hasLPlayerMinBuyin;
+- (SInt64) lPlayerMinBuyin;
+- (CowBoyLimitRedSettingBuilder*) setLPlayerMinBuyin:(SInt64) value;
+- (CowBoyLimitRedSettingBuilder*) clearLPlayerMinBuyin;
+
+- (BOOL) hasLBankerMinBuyin;
+- (SInt64) lBankerMinBuyin;
+- (CowBoyLimitRedSettingBuilder*) setLBankerMinBuyin:(SInt64) value;
+- (CowBoyLimitRedSettingBuilder*) clearLBankerMinBuyin;
+@end
+
+@interface CowBoyGameRoomSetting : PBGeneratedMessage {
+@private
+  PBAppendableArray * vDurationsArray;
+  PBAppendableArray * vLimitRedsArray;
+  NSMutableArray * vCowBoyLimitRedSettingsArray;
+}
+@property (readonly, strong) PBArray * vDurations;
+@property (readonly, strong) PBArray * vLimitReds;
+@property (readonly, strong) NSArray * vCowBoyLimitRedSettings;
+- (SInt64)vDurationsAtIndex:(NSUInteger)index;
+- (SInt64)vLimitRedsAtIndex:(NSUInteger)index;
+- (CowBoyLimitRedSetting*)vCowBoyLimitRedSettingsAtIndex:(NSUInteger)index;
+
++ (CowBoyGameRoomSetting*) defaultInstance;
+- (CowBoyGameRoomSetting*) defaultInstance;
+
+- (BOOL) isInitialized;
+- (void) writeToCodedOutputStream:(PBCodedOutputStream*) output;
+- (CowBoyGameRoomSettingBuilder*) builder;
++ (CowBoyGameRoomSettingBuilder*) builder;
++ (CowBoyGameRoomSettingBuilder*) builderWithPrototype:(CowBoyGameRoomSetting*) prototype;
+- (CowBoyGameRoomSettingBuilder*) toBuilder;
+
++ (CowBoyGameRoomSetting*) parseFromData:(NSData*) data;
++ (CowBoyGameRoomSetting*) parseFromData:(NSData*) data extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
++ (CowBoyGameRoomSetting*) parseFromInputStream:(NSInputStream*) input;
++ (CowBoyGameRoomSetting*) parseFromInputStream:(NSInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
++ (CowBoyGameRoomSetting*) parseFromCodedInputStream:(PBCodedInputStream*) input;
++ (CowBoyGameRoomSetting*) parseFromCodedInputStream:(PBCodedInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
+@end
+
+@interface CowBoyGameRoomSettingBuilder : PBGeneratedMessageBuilder {
+@private
+  CowBoyGameRoomSetting* result;
+}
+
+- (CowBoyGameRoomSetting*) defaultInstance;
+
+- (CowBoyGameRoomSettingBuilder*) clear;
+- (CowBoyGameRoomSettingBuilder*) clone;
+
+- (CowBoyGameRoomSetting*) build;
+- (CowBoyGameRoomSetting*) buildPartial;
+
+- (CowBoyGameRoomSettingBuilder*) mergeFrom:(CowBoyGameRoomSetting*) other;
+- (CowBoyGameRoomSettingBuilder*) mergeFromCodedInputStream:(PBCodedInputStream*) input;
+- (CowBoyGameRoomSettingBuilder*) mergeFromCodedInputStream:(PBCodedInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
+
+- (PBAppendableArray *)vDurations;
+- (SInt64)vDurationsAtIndex:(NSUInteger)index;
+- (CowBoyGameRoomSettingBuilder *)addVDurations:(SInt64)value;
+- (CowBoyGameRoomSettingBuilder *)setVDurationsArray:(NSArray *)array;
+- (CowBoyGameRoomSettingBuilder *)setVDurationsValues:(const SInt64 *)values count:(NSUInteger)count;
+- (CowBoyGameRoomSettingBuilder *)clearVDurations;
+
+- (PBAppendableArray *)vLimitReds;
+- (SInt64)vLimitRedsAtIndex:(NSUInteger)index;
+- (CowBoyGameRoomSettingBuilder *)addVLimitReds:(SInt64)value;
+- (CowBoyGameRoomSettingBuilder *)setVLimitRedsArray:(NSArray *)array;
+- (CowBoyGameRoomSettingBuilder *)setVLimitRedsValues:(const SInt64 *)values count:(NSUInteger)count;
+- (CowBoyGameRoomSettingBuilder *)clearVLimitReds;
+
+- (NSMutableArray *)vCowBoyLimitRedSettings;
+- (CowBoyLimitRedSetting*)vCowBoyLimitRedSettingsAtIndex:(NSUInteger)index;
+- (CowBoyGameRoomSettingBuilder *)addVCowBoyLimitRedSettings:(CowBoyLimitRedSetting*)value;
+- (CowBoyGameRoomSettingBuilder *)setVCowBoyLimitRedSettingsArray:(NSArray *)array;
+- (CowBoyGameRoomSettingBuilder *)clearVCowBoyLimitRedSettings;
 @end
 
 @interface PoolInfo : PBGeneratedMessage {

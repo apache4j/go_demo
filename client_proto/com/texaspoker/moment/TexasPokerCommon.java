@@ -73213,6 +73213,2003 @@ public final class TexasPokerCommon {
     // @@protoc_insertion_point(class_scope:texaspoker.CowBoyOddsAndLimitInfo)
   }
 
+  public interface CowBoyLimitRedSettingOrBuilder extends
+      // @@protoc_insertion_point(interface_extends:texaspoker.CowBoyLimitRedSetting)
+      com.google.protobuf.MessageOrBuilder {
+
+    /**
+     * <code>required int64 lLimitRed = 1;</code>
+     *
+     * <pre>
+     *最小限红
+     * </pre>
+     */
+    boolean hasLLimitRed();
+    /**
+     * <code>required int64 lLimitRed = 1;</code>
+     *
+     * <pre>
+     *最小限红
+     * </pre>
+     */
+    long getLLimitRed();
+
+    /**
+     * <code>optional int64 lLeagueFee = 2;</code>
+     *
+     * <pre>
+     *联盟局收取钻石数
+     * </pre>
+     */
+    boolean hasLLeagueFee();
+    /**
+     * <code>optional int64 lLeagueFee = 2;</code>
+     *
+     * <pre>
+     *联盟局收取钻石数
+     * </pre>
+     */
+    long getLLeagueFee();
+
+    /**
+     * <code>optional int64 lPlayerMinBuyin = 3;</code>
+     *
+     * <pre>
+     *玩家最低带入
+     * </pre>
+     */
+    boolean hasLPlayerMinBuyin();
+    /**
+     * <code>optional int64 lPlayerMinBuyin = 3;</code>
+     *
+     * <pre>
+     *玩家最低带入
+     * </pre>
+     */
+    long getLPlayerMinBuyin();
+
+    /**
+     * <code>optional int64 lBankerMinBuyin = 4;</code>
+     *
+     * <pre>
+     *庄家家最低带入
+     * </pre>
+     */
+    boolean hasLBankerMinBuyin();
+    /**
+     * <code>optional int64 lBankerMinBuyin = 4;</code>
+     *
+     * <pre>
+     *庄家家最低带入
+     * </pre>
+     */
+    long getLBankerMinBuyin();
+  }
+  /**
+   * Protobuf type {@code texaspoker.CowBoyLimitRedSetting}
+   *
+   * <pre>
+   *德州牛仔最小限红阶梯
+   * </pre>
+   */
+  public static final class CowBoyLimitRedSetting extends
+      com.google.protobuf.GeneratedMessage implements
+      // @@protoc_insertion_point(message_implements:texaspoker.CowBoyLimitRedSetting)
+      CowBoyLimitRedSettingOrBuilder {
+    // Use CowBoyLimitRedSetting.newBuilder() to construct.
+    private CowBoyLimitRedSetting(com.google.protobuf.GeneratedMessage.Builder<?> builder) {
+      super(builder);
+      this.unknownFields = builder.getUnknownFields();
+    }
+    private CowBoyLimitRedSetting(boolean noInit) { this.unknownFields = com.google.protobuf.UnknownFieldSet.getDefaultInstance(); }
+
+    private static final CowBoyLimitRedSetting defaultInstance;
+    public static CowBoyLimitRedSetting getDefaultInstance() {
+      return defaultInstance;
+    }
+
+    public CowBoyLimitRedSetting getDefaultInstanceForType() {
+      return defaultInstance;
+    }
+
+    private final com.google.protobuf.UnknownFieldSet unknownFields;
+    @java.lang.Override
+    public final com.google.protobuf.UnknownFieldSet
+        getUnknownFields() {
+      return this.unknownFields;
+    }
+    private CowBoyLimitRedSetting(
+        com.google.protobuf.CodedInputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      initFields();
+      int mutable_bitField0_ = 0;
+      com.google.protobuf.UnknownFieldSet.Builder unknownFields =
+          com.google.protobuf.UnknownFieldSet.newBuilder();
+      try {
+        boolean done = false;
+        while (!done) {
+          int tag = input.readTag();
+          switch (tag) {
+            case 0:
+              done = true;
+              break;
+            default: {
+              if (!parseUnknownField(input, unknownFields,
+                                     extensionRegistry, tag)) {
+                done = true;
+              }
+              break;
+            }
+            case 8: {
+              bitField0_ |= 0x00000001;
+              lLimitRed_ = input.readInt64();
+              break;
+            }
+            case 16: {
+              bitField0_ |= 0x00000002;
+              lLeagueFee_ = input.readInt64();
+              break;
+            }
+            case 24: {
+              bitField0_ |= 0x00000004;
+              lPlayerMinBuyin_ = input.readInt64();
+              break;
+            }
+            case 32: {
+              bitField0_ |= 0x00000008;
+              lBankerMinBuyin_ = input.readInt64();
+              break;
+            }
+          }
+        }
+      } catch (com.google.protobuf.InvalidProtocolBufferException e) {
+        throw e.setUnfinishedMessage(this);
+      } catch (java.io.IOException e) {
+        throw new com.google.protobuf.InvalidProtocolBufferException(
+            e.getMessage()).setUnfinishedMessage(this);
+      } finally {
+        this.unknownFields = unknownFields.build();
+        makeExtensionsImmutable();
+      }
+    }
+    public static final com.google.protobuf.Descriptors.Descriptor
+        getDescriptor() {
+      return com.texaspoker.moment.TexasPokerCommon.internal_static_texaspoker_CowBoyLimitRedSetting_descriptor;
+    }
+
+    protected com.google.protobuf.GeneratedMessage.FieldAccessorTable
+        internalGetFieldAccessorTable() {
+      return com.texaspoker.moment.TexasPokerCommon.internal_static_texaspoker_CowBoyLimitRedSetting_fieldAccessorTable
+          .ensureFieldAccessorsInitialized(
+              com.texaspoker.moment.TexasPokerCommon.CowBoyLimitRedSetting.class, com.texaspoker.moment.TexasPokerCommon.CowBoyLimitRedSetting.Builder.class);
+    }
+
+    public static com.google.protobuf.Parser<CowBoyLimitRedSetting> PARSER =
+        new com.google.protobuf.AbstractParser<CowBoyLimitRedSetting>() {
+      public CowBoyLimitRedSetting parsePartialFrom(
+          com.google.protobuf.CodedInputStream input,
+          com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+          throws com.google.protobuf.InvalidProtocolBufferException {
+        return new CowBoyLimitRedSetting(input, extensionRegistry);
+      }
+    };
+
+    @java.lang.Override
+    public com.google.protobuf.Parser<CowBoyLimitRedSetting> getParserForType() {
+      return PARSER;
+    }
+
+    private int bitField0_;
+    public static final int LLIMITRED_FIELD_NUMBER = 1;
+    private long lLimitRed_;
+    /**
+     * <code>required int64 lLimitRed = 1;</code>
+     *
+     * <pre>
+     *最小限红
+     * </pre>
+     */
+    public boolean hasLLimitRed() {
+      return ((bitField0_ & 0x00000001) == 0x00000001);
+    }
+    /**
+     * <code>required int64 lLimitRed = 1;</code>
+     *
+     * <pre>
+     *最小限红
+     * </pre>
+     */
+    public long getLLimitRed() {
+      return lLimitRed_;
+    }
+
+    public static final int LLEAGUEFEE_FIELD_NUMBER = 2;
+    private long lLeagueFee_;
+    /**
+     * <code>optional int64 lLeagueFee = 2;</code>
+     *
+     * <pre>
+     *联盟局收取钻石数
+     * </pre>
+     */
+    public boolean hasLLeagueFee() {
+      return ((bitField0_ & 0x00000002) == 0x00000002);
+    }
+    /**
+     * <code>optional int64 lLeagueFee = 2;</code>
+     *
+     * <pre>
+     *联盟局收取钻石数
+     * </pre>
+     */
+    public long getLLeagueFee() {
+      return lLeagueFee_;
+    }
+
+    public static final int LPLAYERMINBUYIN_FIELD_NUMBER = 3;
+    private long lPlayerMinBuyin_;
+    /**
+     * <code>optional int64 lPlayerMinBuyin = 3;</code>
+     *
+     * <pre>
+     *玩家最低带入
+     * </pre>
+     */
+    public boolean hasLPlayerMinBuyin() {
+      return ((bitField0_ & 0x00000004) == 0x00000004);
+    }
+    /**
+     * <code>optional int64 lPlayerMinBuyin = 3;</code>
+     *
+     * <pre>
+     *玩家最低带入
+     * </pre>
+     */
+    public long getLPlayerMinBuyin() {
+      return lPlayerMinBuyin_;
+    }
+
+    public static final int LBANKERMINBUYIN_FIELD_NUMBER = 4;
+    private long lBankerMinBuyin_;
+    /**
+     * <code>optional int64 lBankerMinBuyin = 4;</code>
+     *
+     * <pre>
+     *庄家家最低带入
+     * </pre>
+     */
+    public boolean hasLBankerMinBuyin() {
+      return ((bitField0_ & 0x00000008) == 0x00000008);
+    }
+    /**
+     * <code>optional int64 lBankerMinBuyin = 4;</code>
+     *
+     * <pre>
+     *庄家家最低带入
+     * </pre>
+     */
+    public long getLBankerMinBuyin() {
+      return lBankerMinBuyin_;
+    }
+
+    private void initFields() {
+      lLimitRed_ = 0L;
+      lLeagueFee_ = 0L;
+      lPlayerMinBuyin_ = 0L;
+      lBankerMinBuyin_ = 0L;
+    }
+    private byte memoizedIsInitialized = -1;
+    public final boolean isInitialized() {
+      byte isInitialized = memoizedIsInitialized;
+      if (isInitialized == 1) return true;
+      if (isInitialized == 0) return false;
+
+      if (!hasLLimitRed()) {
+        memoizedIsInitialized = 0;
+        return false;
+      }
+      memoizedIsInitialized = 1;
+      return true;
+    }
+
+    public void writeTo(com.google.protobuf.CodedOutputStream output)
+                        throws java.io.IOException {
+      getSerializedSize();
+      if (((bitField0_ & 0x00000001) == 0x00000001)) {
+        output.writeInt64(1, lLimitRed_);
+      }
+      if (((bitField0_ & 0x00000002) == 0x00000002)) {
+        output.writeInt64(2, lLeagueFee_);
+      }
+      if (((bitField0_ & 0x00000004) == 0x00000004)) {
+        output.writeInt64(3, lPlayerMinBuyin_);
+      }
+      if (((bitField0_ & 0x00000008) == 0x00000008)) {
+        output.writeInt64(4, lBankerMinBuyin_);
+      }
+      getUnknownFields().writeTo(output);
+    }
+
+    private int memoizedSerializedSize = -1;
+    public int getSerializedSize() {
+      int size = memoizedSerializedSize;
+      if (size != -1) return size;
+
+      size = 0;
+      if (((bitField0_ & 0x00000001) == 0x00000001)) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeInt64Size(1, lLimitRed_);
+      }
+      if (((bitField0_ & 0x00000002) == 0x00000002)) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeInt64Size(2, lLeagueFee_);
+      }
+      if (((bitField0_ & 0x00000004) == 0x00000004)) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeInt64Size(3, lPlayerMinBuyin_);
+      }
+      if (((bitField0_ & 0x00000008) == 0x00000008)) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeInt64Size(4, lBankerMinBuyin_);
+      }
+      size += getUnknownFields().getSerializedSize();
+      memoizedSerializedSize = size;
+      return size;
+    }
+
+    private static final long serialVersionUID = 0L;
+    @java.lang.Override
+    protected java.lang.Object writeReplace()
+        throws java.io.ObjectStreamException {
+      return super.writeReplace();
+    }
+
+    public static com.texaspoker.moment.TexasPokerCommon.CowBoyLimitRedSetting parseFrom(
+        com.google.protobuf.ByteString data)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data);
+    }
+    public static com.texaspoker.moment.TexasPokerCommon.CowBoyLimitRedSetting parseFrom(
+        com.google.protobuf.ByteString data,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data, extensionRegistry);
+    }
+    public static com.texaspoker.moment.TexasPokerCommon.CowBoyLimitRedSetting parseFrom(byte[] data)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data);
+    }
+    public static com.texaspoker.moment.TexasPokerCommon.CowBoyLimitRedSetting parseFrom(
+        byte[] data,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data, extensionRegistry);
+    }
+    public static com.texaspoker.moment.TexasPokerCommon.CowBoyLimitRedSetting parseFrom(java.io.InputStream input)
+        throws java.io.IOException {
+      return PARSER.parseFrom(input);
+    }
+    public static com.texaspoker.moment.TexasPokerCommon.CowBoyLimitRedSetting parseFrom(
+        java.io.InputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws java.io.IOException {
+      return PARSER.parseFrom(input, extensionRegistry);
+    }
+    public static com.texaspoker.moment.TexasPokerCommon.CowBoyLimitRedSetting parseDelimitedFrom(java.io.InputStream input)
+        throws java.io.IOException {
+      return PARSER.parseDelimitedFrom(input);
+    }
+    public static com.texaspoker.moment.TexasPokerCommon.CowBoyLimitRedSetting parseDelimitedFrom(
+        java.io.InputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws java.io.IOException {
+      return PARSER.parseDelimitedFrom(input, extensionRegistry);
+    }
+    public static com.texaspoker.moment.TexasPokerCommon.CowBoyLimitRedSetting parseFrom(
+        com.google.protobuf.CodedInputStream input)
+        throws java.io.IOException {
+      return PARSER.parseFrom(input);
+    }
+    public static com.texaspoker.moment.TexasPokerCommon.CowBoyLimitRedSetting parseFrom(
+        com.google.protobuf.CodedInputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws java.io.IOException {
+      return PARSER.parseFrom(input, extensionRegistry);
+    }
+
+    public static Builder newBuilder() { return Builder.create(); }
+    public Builder newBuilderForType() { return newBuilder(); }
+    public static Builder newBuilder(com.texaspoker.moment.TexasPokerCommon.CowBoyLimitRedSetting prototype) {
+      return newBuilder().mergeFrom(prototype);
+    }
+    public Builder toBuilder() { return newBuilder(this); }
+
+    @java.lang.Override
+    protected Builder newBuilderForType(
+        com.google.protobuf.GeneratedMessage.BuilderParent parent) {
+      Builder builder = new Builder(parent);
+      return builder;
+    }
+    /**
+     * Protobuf type {@code texaspoker.CowBoyLimitRedSetting}
+     *
+     * <pre>
+     *德州牛仔最小限红阶梯
+     * </pre>
+     */
+    public static final class Builder extends
+        com.google.protobuf.GeneratedMessage.Builder<Builder> implements
+        // @@protoc_insertion_point(builder_implements:texaspoker.CowBoyLimitRedSetting)
+        com.texaspoker.moment.TexasPokerCommon.CowBoyLimitRedSettingOrBuilder {
+      public static final com.google.protobuf.Descriptors.Descriptor
+          getDescriptor() {
+        return com.texaspoker.moment.TexasPokerCommon.internal_static_texaspoker_CowBoyLimitRedSetting_descriptor;
+      }
+
+      protected com.google.protobuf.GeneratedMessage.FieldAccessorTable
+          internalGetFieldAccessorTable() {
+        return com.texaspoker.moment.TexasPokerCommon.internal_static_texaspoker_CowBoyLimitRedSetting_fieldAccessorTable
+            .ensureFieldAccessorsInitialized(
+                com.texaspoker.moment.TexasPokerCommon.CowBoyLimitRedSetting.class, com.texaspoker.moment.TexasPokerCommon.CowBoyLimitRedSetting.Builder.class);
+      }
+
+      // Construct using com.texaspoker.moment.TexasPokerCommon.CowBoyLimitRedSetting.newBuilder()
+      private Builder() {
+        maybeForceBuilderInitialization();
+      }
+
+      private Builder(
+          com.google.protobuf.GeneratedMessage.BuilderParent parent) {
+        super(parent);
+        maybeForceBuilderInitialization();
+      }
+      private void maybeForceBuilderInitialization() {
+        if (com.google.protobuf.GeneratedMessage.alwaysUseFieldBuilders) {
+        }
+      }
+      private static Builder create() {
+        return new Builder();
+      }
+
+      public Builder clear() {
+        super.clear();
+        lLimitRed_ = 0L;
+        bitField0_ = (bitField0_ & ~0x00000001);
+        lLeagueFee_ = 0L;
+        bitField0_ = (bitField0_ & ~0x00000002);
+        lPlayerMinBuyin_ = 0L;
+        bitField0_ = (bitField0_ & ~0x00000004);
+        lBankerMinBuyin_ = 0L;
+        bitField0_ = (bitField0_ & ~0x00000008);
+        return this;
+      }
+
+      public Builder clone() {
+        return create().mergeFrom(buildPartial());
+      }
+
+      public com.google.protobuf.Descriptors.Descriptor
+          getDescriptorForType() {
+        return com.texaspoker.moment.TexasPokerCommon.internal_static_texaspoker_CowBoyLimitRedSetting_descriptor;
+      }
+
+      public com.texaspoker.moment.TexasPokerCommon.CowBoyLimitRedSetting getDefaultInstanceForType() {
+        return com.texaspoker.moment.TexasPokerCommon.CowBoyLimitRedSetting.getDefaultInstance();
+      }
+
+      public com.texaspoker.moment.TexasPokerCommon.CowBoyLimitRedSetting build() {
+        com.texaspoker.moment.TexasPokerCommon.CowBoyLimitRedSetting result = buildPartial();
+        if (!result.isInitialized()) {
+          throw newUninitializedMessageException(result);
+        }
+        return result;
+      }
+
+      public com.texaspoker.moment.TexasPokerCommon.CowBoyLimitRedSetting buildPartial() {
+        com.texaspoker.moment.TexasPokerCommon.CowBoyLimitRedSetting result = new com.texaspoker.moment.TexasPokerCommon.CowBoyLimitRedSetting(this);
+        int from_bitField0_ = bitField0_;
+        int to_bitField0_ = 0;
+        if (((from_bitField0_ & 0x00000001) == 0x00000001)) {
+          to_bitField0_ |= 0x00000001;
+        }
+        result.lLimitRed_ = lLimitRed_;
+        if (((from_bitField0_ & 0x00000002) == 0x00000002)) {
+          to_bitField0_ |= 0x00000002;
+        }
+        result.lLeagueFee_ = lLeagueFee_;
+        if (((from_bitField0_ & 0x00000004) == 0x00000004)) {
+          to_bitField0_ |= 0x00000004;
+        }
+        result.lPlayerMinBuyin_ = lPlayerMinBuyin_;
+        if (((from_bitField0_ & 0x00000008) == 0x00000008)) {
+          to_bitField0_ |= 0x00000008;
+        }
+        result.lBankerMinBuyin_ = lBankerMinBuyin_;
+        result.bitField0_ = to_bitField0_;
+        onBuilt();
+        return result;
+      }
+
+      public Builder mergeFrom(com.google.protobuf.Message other) {
+        if (other instanceof com.texaspoker.moment.TexasPokerCommon.CowBoyLimitRedSetting) {
+          return mergeFrom((com.texaspoker.moment.TexasPokerCommon.CowBoyLimitRedSetting)other);
+        } else {
+          super.mergeFrom(other);
+          return this;
+        }
+      }
+
+      public Builder mergeFrom(com.texaspoker.moment.TexasPokerCommon.CowBoyLimitRedSetting other) {
+        if (other == com.texaspoker.moment.TexasPokerCommon.CowBoyLimitRedSetting.getDefaultInstance()) return this;
+        if (other.hasLLimitRed()) {
+          setLLimitRed(other.getLLimitRed());
+        }
+        if (other.hasLLeagueFee()) {
+          setLLeagueFee(other.getLLeagueFee());
+        }
+        if (other.hasLPlayerMinBuyin()) {
+          setLPlayerMinBuyin(other.getLPlayerMinBuyin());
+        }
+        if (other.hasLBankerMinBuyin()) {
+          setLBankerMinBuyin(other.getLBankerMinBuyin());
+        }
+        this.mergeUnknownFields(other.getUnknownFields());
+        return this;
+      }
+
+      public final boolean isInitialized() {
+        if (!hasLLimitRed()) {
+          
+          return false;
+        }
+        return true;
+      }
+
+      public Builder mergeFrom(
+          com.google.protobuf.CodedInputStream input,
+          com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+          throws java.io.IOException {
+        com.texaspoker.moment.TexasPokerCommon.CowBoyLimitRedSetting parsedMessage = null;
+        try {
+          parsedMessage = PARSER.parsePartialFrom(input, extensionRegistry);
+        } catch (com.google.protobuf.InvalidProtocolBufferException e) {
+          parsedMessage = (com.texaspoker.moment.TexasPokerCommon.CowBoyLimitRedSetting) e.getUnfinishedMessage();
+          throw e;
+        } finally {
+          if (parsedMessage != null) {
+            mergeFrom(parsedMessage);
+          }
+        }
+        return this;
+      }
+      private int bitField0_;
+
+      private long lLimitRed_ ;
+      /**
+       * <code>required int64 lLimitRed = 1;</code>
+       *
+       * <pre>
+       *最小限红
+       * </pre>
+       */
+      public boolean hasLLimitRed() {
+        return ((bitField0_ & 0x00000001) == 0x00000001);
+      }
+      /**
+       * <code>required int64 lLimitRed = 1;</code>
+       *
+       * <pre>
+       *最小限红
+       * </pre>
+       */
+      public long getLLimitRed() {
+        return lLimitRed_;
+      }
+      /**
+       * <code>required int64 lLimitRed = 1;</code>
+       *
+       * <pre>
+       *最小限红
+       * </pre>
+       */
+      public Builder setLLimitRed(long value) {
+        bitField0_ |= 0x00000001;
+        lLimitRed_ = value;
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>required int64 lLimitRed = 1;</code>
+       *
+       * <pre>
+       *最小限红
+       * </pre>
+       */
+      public Builder clearLLimitRed() {
+        bitField0_ = (bitField0_ & ~0x00000001);
+        lLimitRed_ = 0L;
+        onChanged();
+        return this;
+      }
+
+      private long lLeagueFee_ ;
+      /**
+       * <code>optional int64 lLeagueFee = 2;</code>
+       *
+       * <pre>
+       *联盟局收取钻石数
+       * </pre>
+       */
+      public boolean hasLLeagueFee() {
+        return ((bitField0_ & 0x00000002) == 0x00000002);
+      }
+      /**
+       * <code>optional int64 lLeagueFee = 2;</code>
+       *
+       * <pre>
+       *联盟局收取钻石数
+       * </pre>
+       */
+      public long getLLeagueFee() {
+        return lLeagueFee_;
+      }
+      /**
+       * <code>optional int64 lLeagueFee = 2;</code>
+       *
+       * <pre>
+       *联盟局收取钻石数
+       * </pre>
+       */
+      public Builder setLLeagueFee(long value) {
+        bitField0_ |= 0x00000002;
+        lLeagueFee_ = value;
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>optional int64 lLeagueFee = 2;</code>
+       *
+       * <pre>
+       *联盟局收取钻石数
+       * </pre>
+       */
+      public Builder clearLLeagueFee() {
+        bitField0_ = (bitField0_ & ~0x00000002);
+        lLeagueFee_ = 0L;
+        onChanged();
+        return this;
+      }
+
+      private long lPlayerMinBuyin_ ;
+      /**
+       * <code>optional int64 lPlayerMinBuyin = 3;</code>
+       *
+       * <pre>
+       *玩家最低带入
+       * </pre>
+       */
+      public boolean hasLPlayerMinBuyin() {
+        return ((bitField0_ & 0x00000004) == 0x00000004);
+      }
+      /**
+       * <code>optional int64 lPlayerMinBuyin = 3;</code>
+       *
+       * <pre>
+       *玩家最低带入
+       * </pre>
+       */
+      public long getLPlayerMinBuyin() {
+        return lPlayerMinBuyin_;
+      }
+      /**
+       * <code>optional int64 lPlayerMinBuyin = 3;</code>
+       *
+       * <pre>
+       *玩家最低带入
+       * </pre>
+       */
+      public Builder setLPlayerMinBuyin(long value) {
+        bitField0_ |= 0x00000004;
+        lPlayerMinBuyin_ = value;
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>optional int64 lPlayerMinBuyin = 3;</code>
+       *
+       * <pre>
+       *玩家最低带入
+       * </pre>
+       */
+      public Builder clearLPlayerMinBuyin() {
+        bitField0_ = (bitField0_ & ~0x00000004);
+        lPlayerMinBuyin_ = 0L;
+        onChanged();
+        return this;
+      }
+
+      private long lBankerMinBuyin_ ;
+      /**
+       * <code>optional int64 lBankerMinBuyin = 4;</code>
+       *
+       * <pre>
+       *庄家家最低带入
+       * </pre>
+       */
+      public boolean hasLBankerMinBuyin() {
+        return ((bitField0_ & 0x00000008) == 0x00000008);
+      }
+      /**
+       * <code>optional int64 lBankerMinBuyin = 4;</code>
+       *
+       * <pre>
+       *庄家家最低带入
+       * </pre>
+       */
+      public long getLBankerMinBuyin() {
+        return lBankerMinBuyin_;
+      }
+      /**
+       * <code>optional int64 lBankerMinBuyin = 4;</code>
+       *
+       * <pre>
+       *庄家家最低带入
+       * </pre>
+       */
+      public Builder setLBankerMinBuyin(long value) {
+        bitField0_ |= 0x00000008;
+        lBankerMinBuyin_ = value;
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>optional int64 lBankerMinBuyin = 4;</code>
+       *
+       * <pre>
+       *庄家家最低带入
+       * </pre>
+       */
+      public Builder clearLBankerMinBuyin() {
+        bitField0_ = (bitField0_ & ~0x00000008);
+        lBankerMinBuyin_ = 0L;
+        onChanged();
+        return this;
+      }
+
+      // @@protoc_insertion_point(builder_scope:texaspoker.CowBoyLimitRedSetting)
+    }
+
+    static {
+      defaultInstance = new CowBoyLimitRedSetting(true);
+      defaultInstance.initFields();
+    }
+
+    // @@protoc_insertion_point(class_scope:texaspoker.CowBoyLimitRedSetting)
+  }
+
+  public interface CowBoyGameRoomSettingOrBuilder extends
+      // @@protoc_insertion_point(interface_extends:texaspoker.CowBoyGameRoomSetting)
+      com.google.protobuf.MessageOrBuilder {
+
+    /**
+     * <code>repeated int64 vDurations = 1;</code>
+     *
+     * <pre>
+     * 牌局持续时间列表，按秒计
+     * </pre>
+     */
+    java.util.List<java.lang.Long> getVDurationsList();
+    /**
+     * <code>repeated int64 vDurations = 1;</code>
+     *
+     * <pre>
+     * 牌局持续时间列表，按秒计
+     * </pre>
+     */
+    int getVDurationsCount();
+    /**
+     * <code>repeated int64 vDurations = 1;</code>
+     *
+     * <pre>
+     * 牌局持续时间列表，按秒计
+     * </pre>
+     */
+    long getVDurations(int index);
+
+    /**
+     * <code>repeated int64 vLimitReds = 2;</code>
+     *
+     * <pre>
+     * 最小限红列表
+     * </pre>
+     */
+    java.util.List<java.lang.Long> getVLimitRedsList();
+    /**
+     * <code>repeated int64 vLimitReds = 2;</code>
+     *
+     * <pre>
+     * 最小限红列表
+     * </pre>
+     */
+    int getVLimitRedsCount();
+    /**
+     * <code>repeated int64 vLimitReds = 2;</code>
+     *
+     * <pre>
+     * 最小限红列表
+     * </pre>
+     */
+    long getVLimitReds(int index);
+
+    /**
+     * <code>repeated .texaspoker.CowBoyLimitRedSetting vCowBoyLimitRedSettings = 3;</code>
+     *
+     * <pre>
+     * 收费标准，及玩家庄家最低带入                
+     * </pre>
+     */
+    java.util.List<com.texaspoker.moment.TexasPokerCommon.CowBoyLimitRedSetting> 
+        getVCowBoyLimitRedSettingsList();
+    /**
+     * <code>repeated .texaspoker.CowBoyLimitRedSetting vCowBoyLimitRedSettings = 3;</code>
+     *
+     * <pre>
+     * 收费标准，及玩家庄家最低带入                
+     * </pre>
+     */
+    com.texaspoker.moment.TexasPokerCommon.CowBoyLimitRedSetting getVCowBoyLimitRedSettings(int index);
+    /**
+     * <code>repeated .texaspoker.CowBoyLimitRedSetting vCowBoyLimitRedSettings = 3;</code>
+     *
+     * <pre>
+     * 收费标准，及玩家庄家最低带入                
+     * </pre>
+     */
+    int getVCowBoyLimitRedSettingsCount();
+    /**
+     * <code>repeated .texaspoker.CowBoyLimitRedSetting vCowBoyLimitRedSettings = 3;</code>
+     *
+     * <pre>
+     * 收费标准，及玩家庄家最低带入                
+     * </pre>
+     */
+    java.util.List<? extends com.texaspoker.moment.TexasPokerCommon.CowBoyLimitRedSettingOrBuilder> 
+        getVCowBoyLimitRedSettingsOrBuilderList();
+    /**
+     * <code>repeated .texaspoker.CowBoyLimitRedSetting vCowBoyLimitRedSettings = 3;</code>
+     *
+     * <pre>
+     * 收费标准，及玩家庄家最低带入                
+     * </pre>
+     */
+    com.texaspoker.moment.TexasPokerCommon.CowBoyLimitRedSettingOrBuilder getVCowBoyLimitRedSettingsOrBuilder(
+        int index);
+  }
+  /**
+   * Protobuf type {@code texaspoker.CowBoyGameRoomSetting}
+   *
+   * <pre>
+   *德州牛仔创建房间设置
+   * </pre>
+   */
+  public static final class CowBoyGameRoomSetting extends
+      com.google.protobuf.GeneratedMessage implements
+      // @@protoc_insertion_point(message_implements:texaspoker.CowBoyGameRoomSetting)
+      CowBoyGameRoomSettingOrBuilder {
+    // Use CowBoyGameRoomSetting.newBuilder() to construct.
+    private CowBoyGameRoomSetting(com.google.protobuf.GeneratedMessage.Builder<?> builder) {
+      super(builder);
+      this.unknownFields = builder.getUnknownFields();
+    }
+    private CowBoyGameRoomSetting(boolean noInit) { this.unknownFields = com.google.protobuf.UnknownFieldSet.getDefaultInstance(); }
+
+    private static final CowBoyGameRoomSetting defaultInstance;
+    public static CowBoyGameRoomSetting getDefaultInstance() {
+      return defaultInstance;
+    }
+
+    public CowBoyGameRoomSetting getDefaultInstanceForType() {
+      return defaultInstance;
+    }
+
+    private final com.google.protobuf.UnknownFieldSet unknownFields;
+    @java.lang.Override
+    public final com.google.protobuf.UnknownFieldSet
+        getUnknownFields() {
+      return this.unknownFields;
+    }
+    private CowBoyGameRoomSetting(
+        com.google.protobuf.CodedInputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      initFields();
+      int mutable_bitField0_ = 0;
+      com.google.protobuf.UnknownFieldSet.Builder unknownFields =
+          com.google.protobuf.UnknownFieldSet.newBuilder();
+      try {
+        boolean done = false;
+        while (!done) {
+          int tag = input.readTag();
+          switch (tag) {
+            case 0:
+              done = true;
+              break;
+            default: {
+              if (!parseUnknownField(input, unknownFields,
+                                     extensionRegistry, tag)) {
+                done = true;
+              }
+              break;
+            }
+            case 8: {
+              if (!((mutable_bitField0_ & 0x00000001) == 0x00000001)) {
+                vDurations_ = new java.util.ArrayList<java.lang.Long>();
+                mutable_bitField0_ |= 0x00000001;
+              }
+              vDurations_.add(input.readInt64());
+              break;
+            }
+            case 10: {
+              int length = input.readRawVarint32();
+              int limit = input.pushLimit(length);
+              if (!((mutable_bitField0_ & 0x00000001) == 0x00000001) && input.getBytesUntilLimit() > 0) {
+                vDurations_ = new java.util.ArrayList<java.lang.Long>();
+                mutable_bitField0_ |= 0x00000001;
+              }
+              while (input.getBytesUntilLimit() > 0) {
+                vDurations_.add(input.readInt64());
+              }
+              input.popLimit(limit);
+              break;
+            }
+            case 16: {
+              if (!((mutable_bitField0_ & 0x00000002) == 0x00000002)) {
+                vLimitReds_ = new java.util.ArrayList<java.lang.Long>();
+                mutable_bitField0_ |= 0x00000002;
+              }
+              vLimitReds_.add(input.readInt64());
+              break;
+            }
+            case 18: {
+              int length = input.readRawVarint32();
+              int limit = input.pushLimit(length);
+              if (!((mutable_bitField0_ & 0x00000002) == 0x00000002) && input.getBytesUntilLimit() > 0) {
+                vLimitReds_ = new java.util.ArrayList<java.lang.Long>();
+                mutable_bitField0_ |= 0x00000002;
+              }
+              while (input.getBytesUntilLimit() > 0) {
+                vLimitReds_.add(input.readInt64());
+              }
+              input.popLimit(limit);
+              break;
+            }
+            case 26: {
+              if (!((mutable_bitField0_ & 0x00000004) == 0x00000004)) {
+                vCowBoyLimitRedSettings_ = new java.util.ArrayList<com.texaspoker.moment.TexasPokerCommon.CowBoyLimitRedSetting>();
+                mutable_bitField0_ |= 0x00000004;
+              }
+              vCowBoyLimitRedSettings_.add(input.readMessage(com.texaspoker.moment.TexasPokerCommon.CowBoyLimitRedSetting.PARSER, extensionRegistry));
+              break;
+            }
+          }
+        }
+      } catch (com.google.protobuf.InvalidProtocolBufferException e) {
+        throw e.setUnfinishedMessage(this);
+      } catch (java.io.IOException e) {
+        throw new com.google.protobuf.InvalidProtocolBufferException(
+            e.getMessage()).setUnfinishedMessage(this);
+      } finally {
+        if (((mutable_bitField0_ & 0x00000001) == 0x00000001)) {
+          vDurations_ = java.util.Collections.unmodifiableList(vDurations_);
+        }
+        if (((mutable_bitField0_ & 0x00000002) == 0x00000002)) {
+          vLimitReds_ = java.util.Collections.unmodifiableList(vLimitReds_);
+        }
+        if (((mutable_bitField0_ & 0x00000004) == 0x00000004)) {
+          vCowBoyLimitRedSettings_ = java.util.Collections.unmodifiableList(vCowBoyLimitRedSettings_);
+        }
+        this.unknownFields = unknownFields.build();
+        makeExtensionsImmutable();
+      }
+    }
+    public static final com.google.protobuf.Descriptors.Descriptor
+        getDescriptor() {
+      return com.texaspoker.moment.TexasPokerCommon.internal_static_texaspoker_CowBoyGameRoomSetting_descriptor;
+    }
+
+    protected com.google.protobuf.GeneratedMessage.FieldAccessorTable
+        internalGetFieldAccessorTable() {
+      return com.texaspoker.moment.TexasPokerCommon.internal_static_texaspoker_CowBoyGameRoomSetting_fieldAccessorTable
+          .ensureFieldAccessorsInitialized(
+              com.texaspoker.moment.TexasPokerCommon.CowBoyGameRoomSetting.class, com.texaspoker.moment.TexasPokerCommon.CowBoyGameRoomSetting.Builder.class);
+    }
+
+    public static com.google.protobuf.Parser<CowBoyGameRoomSetting> PARSER =
+        new com.google.protobuf.AbstractParser<CowBoyGameRoomSetting>() {
+      public CowBoyGameRoomSetting parsePartialFrom(
+          com.google.protobuf.CodedInputStream input,
+          com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+          throws com.google.protobuf.InvalidProtocolBufferException {
+        return new CowBoyGameRoomSetting(input, extensionRegistry);
+      }
+    };
+
+    @java.lang.Override
+    public com.google.protobuf.Parser<CowBoyGameRoomSetting> getParserForType() {
+      return PARSER;
+    }
+
+    public static final int VDURATIONS_FIELD_NUMBER = 1;
+    private java.util.List<java.lang.Long> vDurations_;
+    /**
+     * <code>repeated int64 vDurations = 1;</code>
+     *
+     * <pre>
+     * 牌局持续时间列表，按秒计
+     * </pre>
+     */
+    public java.util.List<java.lang.Long>
+        getVDurationsList() {
+      return vDurations_;
+    }
+    /**
+     * <code>repeated int64 vDurations = 1;</code>
+     *
+     * <pre>
+     * 牌局持续时间列表，按秒计
+     * </pre>
+     */
+    public int getVDurationsCount() {
+      return vDurations_.size();
+    }
+    /**
+     * <code>repeated int64 vDurations = 1;</code>
+     *
+     * <pre>
+     * 牌局持续时间列表，按秒计
+     * </pre>
+     */
+    public long getVDurations(int index) {
+      return vDurations_.get(index);
+    }
+
+    public static final int VLIMITREDS_FIELD_NUMBER = 2;
+    private java.util.List<java.lang.Long> vLimitReds_;
+    /**
+     * <code>repeated int64 vLimitReds = 2;</code>
+     *
+     * <pre>
+     * 最小限红列表
+     * </pre>
+     */
+    public java.util.List<java.lang.Long>
+        getVLimitRedsList() {
+      return vLimitReds_;
+    }
+    /**
+     * <code>repeated int64 vLimitReds = 2;</code>
+     *
+     * <pre>
+     * 最小限红列表
+     * </pre>
+     */
+    public int getVLimitRedsCount() {
+      return vLimitReds_.size();
+    }
+    /**
+     * <code>repeated int64 vLimitReds = 2;</code>
+     *
+     * <pre>
+     * 最小限红列表
+     * </pre>
+     */
+    public long getVLimitReds(int index) {
+      return vLimitReds_.get(index);
+    }
+
+    public static final int VCOWBOYLIMITREDSETTINGS_FIELD_NUMBER = 3;
+    private java.util.List<com.texaspoker.moment.TexasPokerCommon.CowBoyLimitRedSetting> vCowBoyLimitRedSettings_;
+    /**
+     * <code>repeated .texaspoker.CowBoyLimitRedSetting vCowBoyLimitRedSettings = 3;</code>
+     *
+     * <pre>
+     * 收费标准，及玩家庄家最低带入                
+     * </pre>
+     */
+    public java.util.List<com.texaspoker.moment.TexasPokerCommon.CowBoyLimitRedSetting> getVCowBoyLimitRedSettingsList() {
+      return vCowBoyLimitRedSettings_;
+    }
+    /**
+     * <code>repeated .texaspoker.CowBoyLimitRedSetting vCowBoyLimitRedSettings = 3;</code>
+     *
+     * <pre>
+     * 收费标准，及玩家庄家最低带入                
+     * </pre>
+     */
+    public java.util.List<? extends com.texaspoker.moment.TexasPokerCommon.CowBoyLimitRedSettingOrBuilder> 
+        getVCowBoyLimitRedSettingsOrBuilderList() {
+      return vCowBoyLimitRedSettings_;
+    }
+    /**
+     * <code>repeated .texaspoker.CowBoyLimitRedSetting vCowBoyLimitRedSettings = 3;</code>
+     *
+     * <pre>
+     * 收费标准，及玩家庄家最低带入                
+     * </pre>
+     */
+    public int getVCowBoyLimitRedSettingsCount() {
+      return vCowBoyLimitRedSettings_.size();
+    }
+    /**
+     * <code>repeated .texaspoker.CowBoyLimitRedSetting vCowBoyLimitRedSettings = 3;</code>
+     *
+     * <pre>
+     * 收费标准，及玩家庄家最低带入                
+     * </pre>
+     */
+    public com.texaspoker.moment.TexasPokerCommon.CowBoyLimitRedSetting getVCowBoyLimitRedSettings(int index) {
+      return vCowBoyLimitRedSettings_.get(index);
+    }
+    /**
+     * <code>repeated .texaspoker.CowBoyLimitRedSetting vCowBoyLimitRedSettings = 3;</code>
+     *
+     * <pre>
+     * 收费标准，及玩家庄家最低带入                
+     * </pre>
+     */
+    public com.texaspoker.moment.TexasPokerCommon.CowBoyLimitRedSettingOrBuilder getVCowBoyLimitRedSettingsOrBuilder(
+        int index) {
+      return vCowBoyLimitRedSettings_.get(index);
+    }
+
+    private void initFields() {
+      vDurations_ = java.util.Collections.emptyList();
+      vLimitReds_ = java.util.Collections.emptyList();
+      vCowBoyLimitRedSettings_ = java.util.Collections.emptyList();
+    }
+    private byte memoizedIsInitialized = -1;
+    public final boolean isInitialized() {
+      byte isInitialized = memoizedIsInitialized;
+      if (isInitialized == 1) return true;
+      if (isInitialized == 0) return false;
+
+      for (int i = 0; i < getVCowBoyLimitRedSettingsCount(); i++) {
+        if (!getVCowBoyLimitRedSettings(i).isInitialized()) {
+          memoizedIsInitialized = 0;
+          return false;
+        }
+      }
+      memoizedIsInitialized = 1;
+      return true;
+    }
+
+    public void writeTo(com.google.protobuf.CodedOutputStream output)
+                        throws java.io.IOException {
+      getSerializedSize();
+      for (int i = 0; i < vDurations_.size(); i++) {
+        output.writeInt64(1, vDurations_.get(i));
+      }
+      for (int i = 0; i < vLimitReds_.size(); i++) {
+        output.writeInt64(2, vLimitReds_.get(i));
+      }
+      for (int i = 0; i < vCowBoyLimitRedSettings_.size(); i++) {
+        output.writeMessage(3, vCowBoyLimitRedSettings_.get(i));
+      }
+      getUnknownFields().writeTo(output);
+    }
+
+    private int memoizedSerializedSize = -1;
+    public int getSerializedSize() {
+      int size = memoizedSerializedSize;
+      if (size != -1) return size;
+
+      size = 0;
+      {
+        int dataSize = 0;
+        for (int i = 0; i < vDurations_.size(); i++) {
+          dataSize += com.google.protobuf.CodedOutputStream
+            .computeInt64SizeNoTag(vDurations_.get(i));
+        }
+        size += dataSize;
+        size += 1 * getVDurationsList().size();
+      }
+      {
+        int dataSize = 0;
+        for (int i = 0; i < vLimitReds_.size(); i++) {
+          dataSize += com.google.protobuf.CodedOutputStream
+            .computeInt64SizeNoTag(vLimitReds_.get(i));
+        }
+        size += dataSize;
+        size += 1 * getVLimitRedsList().size();
+      }
+      for (int i = 0; i < vCowBoyLimitRedSettings_.size(); i++) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeMessageSize(3, vCowBoyLimitRedSettings_.get(i));
+      }
+      size += getUnknownFields().getSerializedSize();
+      memoizedSerializedSize = size;
+      return size;
+    }
+
+    private static final long serialVersionUID = 0L;
+    @java.lang.Override
+    protected java.lang.Object writeReplace()
+        throws java.io.ObjectStreamException {
+      return super.writeReplace();
+    }
+
+    public static com.texaspoker.moment.TexasPokerCommon.CowBoyGameRoomSetting parseFrom(
+        com.google.protobuf.ByteString data)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data);
+    }
+    public static com.texaspoker.moment.TexasPokerCommon.CowBoyGameRoomSetting parseFrom(
+        com.google.protobuf.ByteString data,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data, extensionRegistry);
+    }
+    public static com.texaspoker.moment.TexasPokerCommon.CowBoyGameRoomSetting parseFrom(byte[] data)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data);
+    }
+    public static com.texaspoker.moment.TexasPokerCommon.CowBoyGameRoomSetting parseFrom(
+        byte[] data,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data, extensionRegistry);
+    }
+    public static com.texaspoker.moment.TexasPokerCommon.CowBoyGameRoomSetting parseFrom(java.io.InputStream input)
+        throws java.io.IOException {
+      return PARSER.parseFrom(input);
+    }
+    public static com.texaspoker.moment.TexasPokerCommon.CowBoyGameRoomSetting parseFrom(
+        java.io.InputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws java.io.IOException {
+      return PARSER.parseFrom(input, extensionRegistry);
+    }
+    public static com.texaspoker.moment.TexasPokerCommon.CowBoyGameRoomSetting parseDelimitedFrom(java.io.InputStream input)
+        throws java.io.IOException {
+      return PARSER.parseDelimitedFrom(input);
+    }
+    public static com.texaspoker.moment.TexasPokerCommon.CowBoyGameRoomSetting parseDelimitedFrom(
+        java.io.InputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws java.io.IOException {
+      return PARSER.parseDelimitedFrom(input, extensionRegistry);
+    }
+    public static com.texaspoker.moment.TexasPokerCommon.CowBoyGameRoomSetting parseFrom(
+        com.google.protobuf.CodedInputStream input)
+        throws java.io.IOException {
+      return PARSER.parseFrom(input);
+    }
+    public static com.texaspoker.moment.TexasPokerCommon.CowBoyGameRoomSetting parseFrom(
+        com.google.protobuf.CodedInputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws java.io.IOException {
+      return PARSER.parseFrom(input, extensionRegistry);
+    }
+
+    public static Builder newBuilder() { return Builder.create(); }
+    public Builder newBuilderForType() { return newBuilder(); }
+    public static Builder newBuilder(com.texaspoker.moment.TexasPokerCommon.CowBoyGameRoomSetting prototype) {
+      return newBuilder().mergeFrom(prototype);
+    }
+    public Builder toBuilder() { return newBuilder(this); }
+
+    @java.lang.Override
+    protected Builder newBuilderForType(
+        com.google.protobuf.GeneratedMessage.BuilderParent parent) {
+      Builder builder = new Builder(parent);
+      return builder;
+    }
+    /**
+     * Protobuf type {@code texaspoker.CowBoyGameRoomSetting}
+     *
+     * <pre>
+     *德州牛仔创建房间设置
+     * </pre>
+     */
+    public static final class Builder extends
+        com.google.protobuf.GeneratedMessage.Builder<Builder> implements
+        // @@protoc_insertion_point(builder_implements:texaspoker.CowBoyGameRoomSetting)
+        com.texaspoker.moment.TexasPokerCommon.CowBoyGameRoomSettingOrBuilder {
+      public static final com.google.protobuf.Descriptors.Descriptor
+          getDescriptor() {
+        return com.texaspoker.moment.TexasPokerCommon.internal_static_texaspoker_CowBoyGameRoomSetting_descriptor;
+      }
+
+      protected com.google.protobuf.GeneratedMessage.FieldAccessorTable
+          internalGetFieldAccessorTable() {
+        return com.texaspoker.moment.TexasPokerCommon.internal_static_texaspoker_CowBoyGameRoomSetting_fieldAccessorTable
+            .ensureFieldAccessorsInitialized(
+                com.texaspoker.moment.TexasPokerCommon.CowBoyGameRoomSetting.class, com.texaspoker.moment.TexasPokerCommon.CowBoyGameRoomSetting.Builder.class);
+      }
+
+      // Construct using com.texaspoker.moment.TexasPokerCommon.CowBoyGameRoomSetting.newBuilder()
+      private Builder() {
+        maybeForceBuilderInitialization();
+      }
+
+      private Builder(
+          com.google.protobuf.GeneratedMessage.BuilderParent parent) {
+        super(parent);
+        maybeForceBuilderInitialization();
+      }
+      private void maybeForceBuilderInitialization() {
+        if (com.google.protobuf.GeneratedMessage.alwaysUseFieldBuilders) {
+          getVCowBoyLimitRedSettingsFieldBuilder();
+        }
+      }
+      private static Builder create() {
+        return new Builder();
+      }
+
+      public Builder clear() {
+        super.clear();
+        vDurations_ = java.util.Collections.emptyList();
+        bitField0_ = (bitField0_ & ~0x00000001);
+        vLimitReds_ = java.util.Collections.emptyList();
+        bitField0_ = (bitField0_ & ~0x00000002);
+        if (vCowBoyLimitRedSettingsBuilder_ == null) {
+          vCowBoyLimitRedSettings_ = java.util.Collections.emptyList();
+          bitField0_ = (bitField0_ & ~0x00000004);
+        } else {
+          vCowBoyLimitRedSettingsBuilder_.clear();
+        }
+        return this;
+      }
+
+      public Builder clone() {
+        return create().mergeFrom(buildPartial());
+      }
+
+      public com.google.protobuf.Descriptors.Descriptor
+          getDescriptorForType() {
+        return com.texaspoker.moment.TexasPokerCommon.internal_static_texaspoker_CowBoyGameRoomSetting_descriptor;
+      }
+
+      public com.texaspoker.moment.TexasPokerCommon.CowBoyGameRoomSetting getDefaultInstanceForType() {
+        return com.texaspoker.moment.TexasPokerCommon.CowBoyGameRoomSetting.getDefaultInstance();
+      }
+
+      public com.texaspoker.moment.TexasPokerCommon.CowBoyGameRoomSetting build() {
+        com.texaspoker.moment.TexasPokerCommon.CowBoyGameRoomSetting result = buildPartial();
+        if (!result.isInitialized()) {
+          throw newUninitializedMessageException(result);
+        }
+        return result;
+      }
+
+      public com.texaspoker.moment.TexasPokerCommon.CowBoyGameRoomSetting buildPartial() {
+        com.texaspoker.moment.TexasPokerCommon.CowBoyGameRoomSetting result = new com.texaspoker.moment.TexasPokerCommon.CowBoyGameRoomSetting(this);
+        int from_bitField0_ = bitField0_;
+        if (((bitField0_ & 0x00000001) == 0x00000001)) {
+          vDurations_ = java.util.Collections.unmodifiableList(vDurations_);
+          bitField0_ = (bitField0_ & ~0x00000001);
+        }
+        result.vDurations_ = vDurations_;
+        if (((bitField0_ & 0x00000002) == 0x00000002)) {
+          vLimitReds_ = java.util.Collections.unmodifiableList(vLimitReds_);
+          bitField0_ = (bitField0_ & ~0x00000002);
+        }
+        result.vLimitReds_ = vLimitReds_;
+        if (vCowBoyLimitRedSettingsBuilder_ == null) {
+          if (((bitField0_ & 0x00000004) == 0x00000004)) {
+            vCowBoyLimitRedSettings_ = java.util.Collections.unmodifiableList(vCowBoyLimitRedSettings_);
+            bitField0_ = (bitField0_ & ~0x00000004);
+          }
+          result.vCowBoyLimitRedSettings_ = vCowBoyLimitRedSettings_;
+        } else {
+          result.vCowBoyLimitRedSettings_ = vCowBoyLimitRedSettingsBuilder_.build();
+        }
+        onBuilt();
+        return result;
+      }
+
+      public Builder mergeFrom(com.google.protobuf.Message other) {
+        if (other instanceof com.texaspoker.moment.TexasPokerCommon.CowBoyGameRoomSetting) {
+          return mergeFrom((com.texaspoker.moment.TexasPokerCommon.CowBoyGameRoomSetting)other);
+        } else {
+          super.mergeFrom(other);
+          return this;
+        }
+      }
+
+      public Builder mergeFrom(com.texaspoker.moment.TexasPokerCommon.CowBoyGameRoomSetting other) {
+        if (other == com.texaspoker.moment.TexasPokerCommon.CowBoyGameRoomSetting.getDefaultInstance()) return this;
+        if (!other.vDurations_.isEmpty()) {
+          if (vDurations_.isEmpty()) {
+            vDurations_ = other.vDurations_;
+            bitField0_ = (bitField0_ & ~0x00000001);
+          } else {
+            ensureVDurationsIsMutable();
+            vDurations_.addAll(other.vDurations_);
+          }
+          onChanged();
+        }
+        if (!other.vLimitReds_.isEmpty()) {
+          if (vLimitReds_.isEmpty()) {
+            vLimitReds_ = other.vLimitReds_;
+            bitField0_ = (bitField0_ & ~0x00000002);
+          } else {
+            ensureVLimitRedsIsMutable();
+            vLimitReds_.addAll(other.vLimitReds_);
+          }
+          onChanged();
+        }
+        if (vCowBoyLimitRedSettingsBuilder_ == null) {
+          if (!other.vCowBoyLimitRedSettings_.isEmpty()) {
+            if (vCowBoyLimitRedSettings_.isEmpty()) {
+              vCowBoyLimitRedSettings_ = other.vCowBoyLimitRedSettings_;
+              bitField0_ = (bitField0_ & ~0x00000004);
+            } else {
+              ensureVCowBoyLimitRedSettingsIsMutable();
+              vCowBoyLimitRedSettings_.addAll(other.vCowBoyLimitRedSettings_);
+            }
+            onChanged();
+          }
+        } else {
+          if (!other.vCowBoyLimitRedSettings_.isEmpty()) {
+            if (vCowBoyLimitRedSettingsBuilder_.isEmpty()) {
+              vCowBoyLimitRedSettingsBuilder_.dispose();
+              vCowBoyLimitRedSettingsBuilder_ = null;
+              vCowBoyLimitRedSettings_ = other.vCowBoyLimitRedSettings_;
+              bitField0_ = (bitField0_ & ~0x00000004);
+              vCowBoyLimitRedSettingsBuilder_ = 
+                com.google.protobuf.GeneratedMessage.alwaysUseFieldBuilders ?
+                   getVCowBoyLimitRedSettingsFieldBuilder() : null;
+            } else {
+              vCowBoyLimitRedSettingsBuilder_.addAllMessages(other.vCowBoyLimitRedSettings_);
+            }
+          }
+        }
+        this.mergeUnknownFields(other.getUnknownFields());
+        return this;
+      }
+
+      public final boolean isInitialized() {
+        for (int i = 0; i < getVCowBoyLimitRedSettingsCount(); i++) {
+          if (!getVCowBoyLimitRedSettings(i).isInitialized()) {
+            
+            return false;
+          }
+        }
+        return true;
+      }
+
+      public Builder mergeFrom(
+          com.google.protobuf.CodedInputStream input,
+          com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+          throws java.io.IOException {
+        com.texaspoker.moment.TexasPokerCommon.CowBoyGameRoomSetting parsedMessage = null;
+        try {
+          parsedMessage = PARSER.parsePartialFrom(input, extensionRegistry);
+        } catch (com.google.protobuf.InvalidProtocolBufferException e) {
+          parsedMessage = (com.texaspoker.moment.TexasPokerCommon.CowBoyGameRoomSetting) e.getUnfinishedMessage();
+          throw e;
+        } finally {
+          if (parsedMessage != null) {
+            mergeFrom(parsedMessage);
+          }
+        }
+        return this;
+      }
+      private int bitField0_;
+
+      private java.util.List<java.lang.Long> vDurations_ = java.util.Collections.emptyList();
+      private void ensureVDurationsIsMutable() {
+        if (!((bitField0_ & 0x00000001) == 0x00000001)) {
+          vDurations_ = new java.util.ArrayList<java.lang.Long>(vDurations_);
+          bitField0_ |= 0x00000001;
+         }
+      }
+      /**
+       * <code>repeated int64 vDurations = 1;</code>
+       *
+       * <pre>
+       * 牌局持续时间列表，按秒计
+       * </pre>
+       */
+      public java.util.List<java.lang.Long>
+          getVDurationsList() {
+        return java.util.Collections.unmodifiableList(vDurations_);
+      }
+      /**
+       * <code>repeated int64 vDurations = 1;</code>
+       *
+       * <pre>
+       * 牌局持续时间列表，按秒计
+       * </pre>
+       */
+      public int getVDurationsCount() {
+        return vDurations_.size();
+      }
+      /**
+       * <code>repeated int64 vDurations = 1;</code>
+       *
+       * <pre>
+       * 牌局持续时间列表，按秒计
+       * </pre>
+       */
+      public long getVDurations(int index) {
+        return vDurations_.get(index);
+      }
+      /**
+       * <code>repeated int64 vDurations = 1;</code>
+       *
+       * <pre>
+       * 牌局持续时间列表，按秒计
+       * </pre>
+       */
+      public Builder setVDurations(
+          int index, long value) {
+        ensureVDurationsIsMutable();
+        vDurations_.set(index, value);
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>repeated int64 vDurations = 1;</code>
+       *
+       * <pre>
+       * 牌局持续时间列表，按秒计
+       * </pre>
+       */
+      public Builder addVDurations(long value) {
+        ensureVDurationsIsMutable();
+        vDurations_.add(value);
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>repeated int64 vDurations = 1;</code>
+       *
+       * <pre>
+       * 牌局持续时间列表，按秒计
+       * </pre>
+       */
+      public Builder addAllVDurations(
+          java.lang.Iterable<? extends java.lang.Long> values) {
+        ensureVDurationsIsMutable();
+        com.google.protobuf.AbstractMessageLite.Builder.addAll(
+            values, vDurations_);
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>repeated int64 vDurations = 1;</code>
+       *
+       * <pre>
+       * 牌局持续时间列表，按秒计
+       * </pre>
+       */
+      public Builder clearVDurations() {
+        vDurations_ = java.util.Collections.emptyList();
+        bitField0_ = (bitField0_ & ~0x00000001);
+        onChanged();
+        return this;
+      }
+
+      private java.util.List<java.lang.Long> vLimitReds_ = java.util.Collections.emptyList();
+      private void ensureVLimitRedsIsMutable() {
+        if (!((bitField0_ & 0x00000002) == 0x00000002)) {
+          vLimitReds_ = new java.util.ArrayList<java.lang.Long>(vLimitReds_);
+          bitField0_ |= 0x00000002;
+         }
+      }
+      /**
+       * <code>repeated int64 vLimitReds = 2;</code>
+       *
+       * <pre>
+       * 最小限红列表
+       * </pre>
+       */
+      public java.util.List<java.lang.Long>
+          getVLimitRedsList() {
+        return java.util.Collections.unmodifiableList(vLimitReds_);
+      }
+      /**
+       * <code>repeated int64 vLimitReds = 2;</code>
+       *
+       * <pre>
+       * 最小限红列表
+       * </pre>
+       */
+      public int getVLimitRedsCount() {
+        return vLimitReds_.size();
+      }
+      /**
+       * <code>repeated int64 vLimitReds = 2;</code>
+       *
+       * <pre>
+       * 最小限红列表
+       * </pre>
+       */
+      public long getVLimitReds(int index) {
+        return vLimitReds_.get(index);
+      }
+      /**
+       * <code>repeated int64 vLimitReds = 2;</code>
+       *
+       * <pre>
+       * 最小限红列表
+       * </pre>
+       */
+      public Builder setVLimitReds(
+          int index, long value) {
+        ensureVLimitRedsIsMutable();
+        vLimitReds_.set(index, value);
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>repeated int64 vLimitReds = 2;</code>
+       *
+       * <pre>
+       * 最小限红列表
+       * </pre>
+       */
+      public Builder addVLimitReds(long value) {
+        ensureVLimitRedsIsMutable();
+        vLimitReds_.add(value);
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>repeated int64 vLimitReds = 2;</code>
+       *
+       * <pre>
+       * 最小限红列表
+       * </pre>
+       */
+      public Builder addAllVLimitReds(
+          java.lang.Iterable<? extends java.lang.Long> values) {
+        ensureVLimitRedsIsMutable();
+        com.google.protobuf.AbstractMessageLite.Builder.addAll(
+            values, vLimitReds_);
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>repeated int64 vLimitReds = 2;</code>
+       *
+       * <pre>
+       * 最小限红列表
+       * </pre>
+       */
+      public Builder clearVLimitReds() {
+        vLimitReds_ = java.util.Collections.emptyList();
+        bitField0_ = (bitField0_ & ~0x00000002);
+        onChanged();
+        return this;
+      }
+
+      private java.util.List<com.texaspoker.moment.TexasPokerCommon.CowBoyLimitRedSetting> vCowBoyLimitRedSettings_ =
+        java.util.Collections.emptyList();
+      private void ensureVCowBoyLimitRedSettingsIsMutable() {
+        if (!((bitField0_ & 0x00000004) == 0x00000004)) {
+          vCowBoyLimitRedSettings_ = new java.util.ArrayList<com.texaspoker.moment.TexasPokerCommon.CowBoyLimitRedSetting>(vCowBoyLimitRedSettings_);
+          bitField0_ |= 0x00000004;
+         }
+      }
+
+      private com.google.protobuf.RepeatedFieldBuilder<
+          com.texaspoker.moment.TexasPokerCommon.CowBoyLimitRedSetting, com.texaspoker.moment.TexasPokerCommon.CowBoyLimitRedSetting.Builder, com.texaspoker.moment.TexasPokerCommon.CowBoyLimitRedSettingOrBuilder> vCowBoyLimitRedSettingsBuilder_;
+
+      /**
+       * <code>repeated .texaspoker.CowBoyLimitRedSetting vCowBoyLimitRedSettings = 3;</code>
+       *
+       * <pre>
+       * 收费标准，及玩家庄家最低带入                
+       * </pre>
+       */
+      public java.util.List<com.texaspoker.moment.TexasPokerCommon.CowBoyLimitRedSetting> getVCowBoyLimitRedSettingsList() {
+        if (vCowBoyLimitRedSettingsBuilder_ == null) {
+          return java.util.Collections.unmodifiableList(vCowBoyLimitRedSettings_);
+        } else {
+          return vCowBoyLimitRedSettingsBuilder_.getMessageList();
+        }
+      }
+      /**
+       * <code>repeated .texaspoker.CowBoyLimitRedSetting vCowBoyLimitRedSettings = 3;</code>
+       *
+       * <pre>
+       * 收费标准，及玩家庄家最低带入                
+       * </pre>
+       */
+      public int getVCowBoyLimitRedSettingsCount() {
+        if (vCowBoyLimitRedSettingsBuilder_ == null) {
+          return vCowBoyLimitRedSettings_.size();
+        } else {
+          return vCowBoyLimitRedSettingsBuilder_.getCount();
+        }
+      }
+      /**
+       * <code>repeated .texaspoker.CowBoyLimitRedSetting vCowBoyLimitRedSettings = 3;</code>
+       *
+       * <pre>
+       * 收费标准，及玩家庄家最低带入                
+       * </pre>
+       */
+      public com.texaspoker.moment.TexasPokerCommon.CowBoyLimitRedSetting getVCowBoyLimitRedSettings(int index) {
+        if (vCowBoyLimitRedSettingsBuilder_ == null) {
+          return vCowBoyLimitRedSettings_.get(index);
+        } else {
+          return vCowBoyLimitRedSettingsBuilder_.getMessage(index);
+        }
+      }
+      /**
+       * <code>repeated .texaspoker.CowBoyLimitRedSetting vCowBoyLimitRedSettings = 3;</code>
+       *
+       * <pre>
+       * 收费标准，及玩家庄家最低带入                
+       * </pre>
+       */
+      public Builder setVCowBoyLimitRedSettings(
+          int index, com.texaspoker.moment.TexasPokerCommon.CowBoyLimitRedSetting value) {
+        if (vCowBoyLimitRedSettingsBuilder_ == null) {
+          if (value == null) {
+            throw new NullPointerException();
+          }
+          ensureVCowBoyLimitRedSettingsIsMutable();
+          vCowBoyLimitRedSettings_.set(index, value);
+          onChanged();
+        } else {
+          vCowBoyLimitRedSettingsBuilder_.setMessage(index, value);
+        }
+        return this;
+      }
+      /**
+       * <code>repeated .texaspoker.CowBoyLimitRedSetting vCowBoyLimitRedSettings = 3;</code>
+       *
+       * <pre>
+       * 收费标准，及玩家庄家最低带入                
+       * </pre>
+       */
+      public Builder setVCowBoyLimitRedSettings(
+          int index, com.texaspoker.moment.TexasPokerCommon.CowBoyLimitRedSetting.Builder builderForValue) {
+        if (vCowBoyLimitRedSettingsBuilder_ == null) {
+          ensureVCowBoyLimitRedSettingsIsMutable();
+          vCowBoyLimitRedSettings_.set(index, builderForValue.build());
+          onChanged();
+        } else {
+          vCowBoyLimitRedSettingsBuilder_.setMessage(index, builderForValue.build());
+        }
+        return this;
+      }
+      /**
+       * <code>repeated .texaspoker.CowBoyLimitRedSetting vCowBoyLimitRedSettings = 3;</code>
+       *
+       * <pre>
+       * 收费标准，及玩家庄家最低带入                
+       * </pre>
+       */
+      public Builder addVCowBoyLimitRedSettings(com.texaspoker.moment.TexasPokerCommon.CowBoyLimitRedSetting value) {
+        if (vCowBoyLimitRedSettingsBuilder_ == null) {
+          if (value == null) {
+            throw new NullPointerException();
+          }
+          ensureVCowBoyLimitRedSettingsIsMutable();
+          vCowBoyLimitRedSettings_.add(value);
+          onChanged();
+        } else {
+          vCowBoyLimitRedSettingsBuilder_.addMessage(value);
+        }
+        return this;
+      }
+      /**
+       * <code>repeated .texaspoker.CowBoyLimitRedSetting vCowBoyLimitRedSettings = 3;</code>
+       *
+       * <pre>
+       * 收费标准，及玩家庄家最低带入                
+       * </pre>
+       */
+      public Builder addVCowBoyLimitRedSettings(
+          int index, com.texaspoker.moment.TexasPokerCommon.CowBoyLimitRedSetting value) {
+        if (vCowBoyLimitRedSettingsBuilder_ == null) {
+          if (value == null) {
+            throw new NullPointerException();
+          }
+          ensureVCowBoyLimitRedSettingsIsMutable();
+          vCowBoyLimitRedSettings_.add(index, value);
+          onChanged();
+        } else {
+          vCowBoyLimitRedSettingsBuilder_.addMessage(index, value);
+        }
+        return this;
+      }
+      /**
+       * <code>repeated .texaspoker.CowBoyLimitRedSetting vCowBoyLimitRedSettings = 3;</code>
+       *
+       * <pre>
+       * 收费标准，及玩家庄家最低带入                
+       * </pre>
+       */
+      public Builder addVCowBoyLimitRedSettings(
+          com.texaspoker.moment.TexasPokerCommon.CowBoyLimitRedSetting.Builder builderForValue) {
+        if (vCowBoyLimitRedSettingsBuilder_ == null) {
+          ensureVCowBoyLimitRedSettingsIsMutable();
+          vCowBoyLimitRedSettings_.add(builderForValue.build());
+          onChanged();
+        } else {
+          vCowBoyLimitRedSettingsBuilder_.addMessage(builderForValue.build());
+        }
+        return this;
+      }
+      /**
+       * <code>repeated .texaspoker.CowBoyLimitRedSetting vCowBoyLimitRedSettings = 3;</code>
+       *
+       * <pre>
+       * 收费标准，及玩家庄家最低带入                
+       * </pre>
+       */
+      public Builder addVCowBoyLimitRedSettings(
+          int index, com.texaspoker.moment.TexasPokerCommon.CowBoyLimitRedSetting.Builder builderForValue) {
+        if (vCowBoyLimitRedSettingsBuilder_ == null) {
+          ensureVCowBoyLimitRedSettingsIsMutable();
+          vCowBoyLimitRedSettings_.add(index, builderForValue.build());
+          onChanged();
+        } else {
+          vCowBoyLimitRedSettingsBuilder_.addMessage(index, builderForValue.build());
+        }
+        return this;
+      }
+      /**
+       * <code>repeated .texaspoker.CowBoyLimitRedSetting vCowBoyLimitRedSettings = 3;</code>
+       *
+       * <pre>
+       * 收费标准，及玩家庄家最低带入                
+       * </pre>
+       */
+      public Builder addAllVCowBoyLimitRedSettings(
+          java.lang.Iterable<? extends com.texaspoker.moment.TexasPokerCommon.CowBoyLimitRedSetting> values) {
+        if (vCowBoyLimitRedSettingsBuilder_ == null) {
+          ensureVCowBoyLimitRedSettingsIsMutable();
+          com.google.protobuf.AbstractMessageLite.Builder.addAll(
+              values, vCowBoyLimitRedSettings_);
+          onChanged();
+        } else {
+          vCowBoyLimitRedSettingsBuilder_.addAllMessages(values);
+        }
+        return this;
+      }
+      /**
+       * <code>repeated .texaspoker.CowBoyLimitRedSetting vCowBoyLimitRedSettings = 3;</code>
+       *
+       * <pre>
+       * 收费标准，及玩家庄家最低带入                
+       * </pre>
+       */
+      public Builder clearVCowBoyLimitRedSettings() {
+        if (vCowBoyLimitRedSettingsBuilder_ == null) {
+          vCowBoyLimitRedSettings_ = java.util.Collections.emptyList();
+          bitField0_ = (bitField0_ & ~0x00000004);
+          onChanged();
+        } else {
+          vCowBoyLimitRedSettingsBuilder_.clear();
+        }
+        return this;
+      }
+      /**
+       * <code>repeated .texaspoker.CowBoyLimitRedSetting vCowBoyLimitRedSettings = 3;</code>
+       *
+       * <pre>
+       * 收费标准，及玩家庄家最低带入                
+       * </pre>
+       */
+      public Builder removeVCowBoyLimitRedSettings(int index) {
+        if (vCowBoyLimitRedSettingsBuilder_ == null) {
+          ensureVCowBoyLimitRedSettingsIsMutable();
+          vCowBoyLimitRedSettings_.remove(index);
+          onChanged();
+        } else {
+          vCowBoyLimitRedSettingsBuilder_.remove(index);
+        }
+        return this;
+      }
+      /**
+       * <code>repeated .texaspoker.CowBoyLimitRedSetting vCowBoyLimitRedSettings = 3;</code>
+       *
+       * <pre>
+       * 收费标准，及玩家庄家最低带入                
+       * </pre>
+       */
+      public com.texaspoker.moment.TexasPokerCommon.CowBoyLimitRedSetting.Builder getVCowBoyLimitRedSettingsBuilder(
+          int index) {
+        return getVCowBoyLimitRedSettingsFieldBuilder().getBuilder(index);
+      }
+      /**
+       * <code>repeated .texaspoker.CowBoyLimitRedSetting vCowBoyLimitRedSettings = 3;</code>
+       *
+       * <pre>
+       * 收费标准，及玩家庄家最低带入                
+       * </pre>
+       */
+      public com.texaspoker.moment.TexasPokerCommon.CowBoyLimitRedSettingOrBuilder getVCowBoyLimitRedSettingsOrBuilder(
+          int index) {
+        if (vCowBoyLimitRedSettingsBuilder_ == null) {
+          return vCowBoyLimitRedSettings_.get(index);  } else {
+          return vCowBoyLimitRedSettingsBuilder_.getMessageOrBuilder(index);
+        }
+      }
+      /**
+       * <code>repeated .texaspoker.CowBoyLimitRedSetting vCowBoyLimitRedSettings = 3;</code>
+       *
+       * <pre>
+       * 收费标准，及玩家庄家最低带入                
+       * </pre>
+       */
+      public java.util.List<? extends com.texaspoker.moment.TexasPokerCommon.CowBoyLimitRedSettingOrBuilder> 
+           getVCowBoyLimitRedSettingsOrBuilderList() {
+        if (vCowBoyLimitRedSettingsBuilder_ != null) {
+          return vCowBoyLimitRedSettingsBuilder_.getMessageOrBuilderList();
+        } else {
+          return java.util.Collections.unmodifiableList(vCowBoyLimitRedSettings_);
+        }
+      }
+      /**
+       * <code>repeated .texaspoker.CowBoyLimitRedSetting vCowBoyLimitRedSettings = 3;</code>
+       *
+       * <pre>
+       * 收费标准，及玩家庄家最低带入                
+       * </pre>
+       */
+      public com.texaspoker.moment.TexasPokerCommon.CowBoyLimitRedSetting.Builder addVCowBoyLimitRedSettingsBuilder() {
+        return getVCowBoyLimitRedSettingsFieldBuilder().addBuilder(
+            com.texaspoker.moment.TexasPokerCommon.CowBoyLimitRedSetting.getDefaultInstance());
+      }
+      /**
+       * <code>repeated .texaspoker.CowBoyLimitRedSetting vCowBoyLimitRedSettings = 3;</code>
+       *
+       * <pre>
+       * 收费标准，及玩家庄家最低带入                
+       * </pre>
+       */
+      public com.texaspoker.moment.TexasPokerCommon.CowBoyLimitRedSetting.Builder addVCowBoyLimitRedSettingsBuilder(
+          int index) {
+        return getVCowBoyLimitRedSettingsFieldBuilder().addBuilder(
+            index, com.texaspoker.moment.TexasPokerCommon.CowBoyLimitRedSetting.getDefaultInstance());
+      }
+      /**
+       * <code>repeated .texaspoker.CowBoyLimitRedSetting vCowBoyLimitRedSettings = 3;</code>
+       *
+       * <pre>
+       * 收费标准，及玩家庄家最低带入                
+       * </pre>
+       */
+      public java.util.List<com.texaspoker.moment.TexasPokerCommon.CowBoyLimitRedSetting.Builder> 
+           getVCowBoyLimitRedSettingsBuilderList() {
+        return getVCowBoyLimitRedSettingsFieldBuilder().getBuilderList();
+      }
+      private com.google.protobuf.RepeatedFieldBuilder<
+          com.texaspoker.moment.TexasPokerCommon.CowBoyLimitRedSetting, com.texaspoker.moment.TexasPokerCommon.CowBoyLimitRedSetting.Builder, com.texaspoker.moment.TexasPokerCommon.CowBoyLimitRedSettingOrBuilder> 
+          getVCowBoyLimitRedSettingsFieldBuilder() {
+        if (vCowBoyLimitRedSettingsBuilder_ == null) {
+          vCowBoyLimitRedSettingsBuilder_ = new com.google.protobuf.RepeatedFieldBuilder<
+              com.texaspoker.moment.TexasPokerCommon.CowBoyLimitRedSetting, com.texaspoker.moment.TexasPokerCommon.CowBoyLimitRedSetting.Builder, com.texaspoker.moment.TexasPokerCommon.CowBoyLimitRedSettingOrBuilder>(
+                  vCowBoyLimitRedSettings_,
+                  ((bitField0_ & 0x00000004) == 0x00000004),
+                  getParentForChildren(),
+                  isClean());
+          vCowBoyLimitRedSettings_ = null;
+        }
+        return vCowBoyLimitRedSettingsBuilder_;
+      }
+
+      // @@protoc_insertion_point(builder_scope:texaspoker.CowBoyGameRoomSetting)
+    }
+
+    static {
+      defaultInstance = new CowBoyGameRoomSetting(true);
+      defaultInstance.initFields();
+    }
+
+    // @@protoc_insertion_point(class_scope:texaspoker.CowBoyGameRoomSetting)
+  }
+
   public interface PoolInfoOrBuilder extends
       // @@protoc_insertion_point(interface_extends:texaspoker.PoolInfo)
       com.google.protobuf.MessageOrBuilder {
@@ -79480,6 +81477,16 @@ public final class TexasPokerCommon {
     com.google.protobuf.GeneratedMessage.FieldAccessorTable
       internal_static_texaspoker_CowBoyOddsAndLimitInfo_fieldAccessorTable;
   private static final com.google.protobuf.Descriptors.Descriptor
+    internal_static_texaspoker_CowBoyLimitRedSetting_descriptor;
+  private static
+    com.google.protobuf.GeneratedMessage.FieldAccessorTable
+      internal_static_texaspoker_CowBoyLimitRedSetting_fieldAccessorTable;
+  private static final com.google.protobuf.Descriptors.Descriptor
+    internal_static_texaspoker_CowBoyGameRoomSetting_descriptor;
+  private static
+    com.google.protobuf.GeneratedMessage.FieldAccessorTable
+      internal_static_texaspoker_CowBoyGameRoomSetting_fieldAccessorTable;
+  private static final com.google.protobuf.Descriptors.Descriptor
     internal_static_texaspoker_PoolInfo_descriptor;
   private static
     com.google.protobuf.GeneratedMessage.FieldAccessorTable
@@ -79759,256 +81766,262 @@ public final class TexasPokerCommon {
       "Limit\030\002 \001(\003\"n\n\026CowBoyOddsAndLimitInfo\022.\n" +
       "\014eBetPosition\030\001 \002(\0162\030.texaspoker.BET_POS",
       "ITION\022\014\n\004iOdd\030\002 \002(\005\022\026\n\016iBetUpperLimit\030\003 " +
-      "\002(\005\"{\n\010PoolInfo\022\014\n\004uuid\030\001 \002(\003\022\020\n\010iPotTyp" +
-      "e\030\002 \002(\005\022\017\n\007lPotNum\030\003 \002(\003\022\020\n\010lPotAnte\030\004 \002" +
-      "(\003\022,\n\014stPoolWinner\030\005 \003(\0132\026.texaspoker.Po" +
-      "olWinner\"\222\002\n\nPoolWinner\022\014\n\004uuid\030\001 \001(\003\022\r\n" +
-      "\005lTime\030\002 \001(\003\022\021\n\tsNickName\030\003 \001(\t\022\022\n\nsTabl" +
-      "eName\030\004 \001(\t\022\017\n\007lGameId\030\005 \001(\003\022\017\n\007lClubId\030" +
-      "\006 \001(\003\022\020\n\010iPotType\030\007 \001(\005\0229\n\021ePokerPattern" +
-      "Type\030\010 \001(\0162\036.texaspoker.POKER_PATTERN_TY" +
-      "PE\022\026\n\016lCurrentPotNum\030\t \001(\003\022\017\n\007lWinNum\030\n ",
-      "\001(\003\022\027\n\017lCurrentPotAnte\030\013 \001(\003\022\017\n\007lOweNum\030" +
-      "\014 \001(\003\"z\n\rCrbFeeSetting\022\017\n\007lMinBet\030\001 \002(\003\022" +
-      "\022\n\nlLeagueFee\030\002 \001(\003\022\030\n\020iPlayerBuyinRate\030" +
-      "\003 \001(\005\022\030\n\020iDealerBuyinRate\030\004 \001(\005\022\020\n\010vMaxB" +
-      "ets\030\005 \003(\003\"\361\001\n\022CrbGameRoomSetting\022\022\n\nvDur" +
-      "ations\030\001 \003(\003\022\020\n\010vMinBets\030\002 \003(\003\022\023\n\013vBaseB" +
-      "uyins\030\003 \003(\003\022\026\n\016vBuyInMultiple\030\004 \003(\005\022\037\n\027i" +
-      "MinDealerBuyinMultiple\030\005 \001(\005\022\037\n\027iMaxDeal" +
-      "erBuyinMultiple\030\006 \001(\005\022\022\n\nvRoomSeats\030\007 \003(" +
-      "\005\0222\n\017vCrbFeeSettings\030\010 \003(\0132\031.texaspoker.",
-      "CrbFeeSetting*\202\001\n\007ID_TYPE\022\025\n\021ID_TYPE_SIN" +
-      "AWEIBO\020\001\022\023\n\017ID_TYPE_QQWEIBO\020\002\022\022\n\016ID_TYPE" +
-      "_RENREN\020\003\022\021\n\rID_TYPE_PHONE\020\004\022\016\n\nID_TYPE_" +
-      "NA\020\005\022\024\n\020ID_TYPE_FACEBOOK\020\006*K\n\010VIP_TYPE\022\r" +
-      "\n\tBLUE_CARD\020\001\022\r\n\tGOLD_CARD\020\002\022\021\n\rPLATINUM" +
-      "_CARD\020\003\022\016\n\nBLACK_CARD\020\004*P\n\013DEVICE_TYPE\022\023" +
-      "\n\017DEVICE_TYPE_All\020\000\022\023\n\017DEVICE_TYPE_IOS\020\001" +
-      "\022\027\n\023DEVICE_TYPE_ANDROID\020\002*w\n\rLANGUAGE_TY" +
-      "PE\022$\n LANGUAGE_TYPE_SIMPLIFIED_CHINESE\020\001" +
-      "\022\031\n\025LANGUAGE_TYPE_ENGLISH\020\002\022%\n!LANGUAGE_",
-      "TYPE_TRADITIONAL_CHINESE\020\003*\3202\n\017ERROR_COD" +
-      "E_TYPE\022\033\n\027ERROR_CODE_TYPE_SUCCESS\020\000\022\033\n\027E" +
-      "RROR_CODE_TYPE_NO_USER\020\001\022\037\n\033ERROR_CODE_T" +
-      "YPE_NO_CHATROOM\020\002\022\'\n#ERROR_CODE_TYPE_REG" +
-      "ISTER_USER_EXIST\020\003\022%\n!ERROR_CODE_TYPE_VE" +
-      "RIFY_CODE_ERROR\020\004\022 \n\034ERROR_CODE_TYPE_ID_" +
-      "PWD_ERROR\020\005\022$\n ERROR_CODE_TYPE_FRIEND_NO" +
-      "T_EXIST\020\006\022\037\n\033ERROR_CODE_TYPE_NOT_INVITED" +
-      "\020\007\022%\n!ERROR_CODE_TYPE_CHATROOM_OVERFLOW\020" +
-      "\010\022%\n!ERROR_CODE_TYPE_GAMEROOM_OVERFLOW\020\t",
-      "\022 \n\034ERROR_CODE_TYPE_SERVER_ERROR\020\n\022 \n\034ER" +
-      "ROR_CODE_TYPE_NO_GAME_ROOM\020\013\022\"\n\036ERROR_CO" +
-      "DE_TYPE_GAME_ROOM_FULL\020\014\022)\n%ERROR_CODE_T" +
-      "YPE_NOT_ENOUGH_POPULARITY\020\r\022\036\n\032ERROR_COD" +
-      "E_TYPE_NOT_FRIEND\020\016\022 \n\034ERROR_CODE_TYPE_S" +
-      "HARE_ENOUGH\020\017\022!\n\035ERROR_CODE_TYPE_MORE_RE" +
-      "WARDED\020\020\022\033\n\027ERROR_CODE_TYPE_NO_BILL\020\021\022\037\n" +
-      "\033ERROR_CODE_TYPE_NO_FAVORITE\020\022\022\'\n#ERROR_" +
-      "CODE_TYPE_FAVORITE_DATA_ERROR\020\023\022#\n\037ERROR" +
-      "_CODE_TYPE_NO_SELLING_ITEM\020\024\022#\n\037ERROR_CO",
-      "DE_TYPE_NOT_ENOUGH_COIN\020\025\022+\n\'ERROR_CODE_" +
-      "TYPE_NO_AUTH_REMOVE_CHATROOM\020\026\0220\n,ERROR_" +
-      "CODE_TYPE_NO_AUTH_REMOVE_CHATROOM_USER\020\027" +
-      "\022+\n\'ERROR_CODE_TYPE_NO_AUTH_MODIFY_CHATR" +
-      "OOM\020\030\0220\n,ERROR_CODE_TYPE_NO_AUTH_MODIFY_" +
-      "CHATROOM_USER\020\031\022\'\n#ERROR_CODE_TYPE_NO_US" +
-      "ER_IN_CHATROOM\020\032\022\'\n#ERROR_CODE_TYPE_LOGI" +
-      "N_KICKOFF_ERROR\020\033\022\033\n\027ERROR_CODE_TYPE_UNK" +
-      "NOWN\020\034\022!\n\035ERROR_CODE_TYPE_NO_USER_INPOS\020" +
-      "\035\022\037\n\033ERROR_CODE_TYPE_BUY_LOW_VIP\020\036\022*\n&ER",
-      "ROR_CODE_TYPE_NO_AUTH_START_GAMEROOM\020\037\022\"" +
-      "\n\036ERROR_CODE_TYPE_FRIEND_ALREADY\020 \022\'\n#ER" +
-      "ROR_CODE_TYPE_OFFLINE_GAME_OVERED\020!\022!\n\035E" +
-      "RROR_CODE_TYPE_CLUB_OVERFLOW\020\"\022\033\n\027ERROR_" +
-      "CODE_TYPE_NO_CLUB\020#\022 \n\034ERROR_CODE_TYPE_N" +
-      "O_CLUB_AUTH\020$\022 \n\034ERROR_CODE_TYPE_CLUB_NO" +
-      "_USER\020%\0221\n-ERROR_CODE_TYPE_CREATE_QUICK_" +
-      "GAMEROOM_ALREADY\020&\022%\n!ERROR_CODE_TYPE_NO" +
-      "_QUICK_GAMEROOM\020\'\0220\n,ERROR_CODE_TYPE_QUI" +
-      "CK_GAMEROOM_ALREADY_START\020(\022%\n!ERROR_COD",
-      "E_TYPE_NO_USER_GET_MONEY\020)\022-\n)ERROR_CODE" +
-      "_TYPE_NO_USER_IN_QUICK_GAMEROOM\020*\022$\n ERR" +
-      "OR_CODE_TYPE_NO_TRANSACTIONID\020+\022(\n$ERROR" +
-      "_CODE_TYPE_TRANSACTIONID_REPEAT\020,\022\'\n#ERR" +
-      "OR_CODE_TYPE_TRANSACTIONID_ERROR\020-\022$\n ER" +
-      "ROR_CODE_TYPE_BUYIN_MAX_STACKS\020.\022&\n\"ERRO" +
-      "R_CODE_TYPE_GET_BENFIT_ALREADY\020/\022)\n%ERRO" +
-      "R_CODE_TYPE_CLUB_MAX_MEMBER_LIMIT\0200\022\'\n#E" +
-      "RROR_CODE_TYPE_CLUB_NO_AUTH_MANAGE\0201\022$\n " +
-      "ERROR_CODE_TYPE_CLUB_NO_MORE_MAX\0202\022*\n&ER",
-      "ROR_CODE_TYPE_NICKNAME_NOT_AVAILABLE\0203\022\'" +
-      "\n#ERROR_CODE_TYPE_NO_SENIOR_GAME_ROOM\0204\022" +
-      "\'\n#ERROR_CODE_TYPE_NOT_GAME_ROOM_OWNER\0205" +
-      "\022!\n\035ERROR_CODE_TYPE_NO_HANDRESULT\0206\022\"\n\036E" +
-      "RROR_CODE_TYPE_NO_BEFORE_GAME\0207\022#\n\037ERROR" +
-      "_CODE_TYPE_NO_POKERHISTORY\0208\022(\n$ERROR_CO" +
-      "DE_TYPE_ALREADY_INVITE_BUYIN\0209\022#\n\037ERROR_" +
-      "CODE_TYPE_NO_USER_IN_GAME\020:\022#\n\037ERROR_COD" +
-      "E_TYPE_NO_INVITE_BUYIN\020;\022\'\n#ERROR_CODE_T" +
-      "YPE_NO_AUTH_BUYINACTION\020<\022\032\n\026ERROR_CODE_",
-      "TYPE_PAUSED\020=\022\'\n#ERROR_CODE_TYPE_ERROR_P" +
-      "AUSE_COMMAND\020>\022\035\n\031ERROR_CODE_TYPE_NOT_ST" +
-      "ART\020?\022\035\n\031ERROR_CODE_TYPE_NOT_OWNER\020@\022#\n\037" +
-      "ERROR_CODE_TYPE_USER_ALREADY_IN\020A\022%\n!ERR" +
-      "OR_CODE_TYPE_FAVORITE_OVERFLOW\020B\022.\n*ERRO" +
-      "R_CODE_TYPE_SNG_GAMEROOM_ALREADY_START\020C" +
-      "\022)\n%ERROR_CODE_TYPE_SNG_BUYINCONTROL_WAI" +
-      "T\020D\022)\n%ERROR_CODE_TYPE_BUYINCONTROL_NO_M" +
-      "ONEY\020E\022)\n%ERROR_CODE_TYPE_SERVER_MAINTEN" +
-      "ANCEING\020F\022!\n\035ERROR_CODE_TYPE_SET_INSURAN",
-      "CE\020G\022%\n!ERROR_CODE_TYPE_NOT_ALLOW_STANDU" +
-      "P\020H\022!\n\035ERROR_CODE_TYPE_TOKEN_EXPIRED\020I\022\033" +
-      "\n\027ERROR_CODE_TYPE_BLACKED\020J\022\"\n\036ERROR_COD" +
-      "E_TYPE_IP_CHECK_ERROR\020K\022#\n\037ERROR_CODE_TY" +
-      "PE_GPS_CHECK_ERROR\020L\022)\n%ERROR_CODE_TYPE_" +
-      "IP_CHECK_NOT_ENTIRELY\020M\022*\n&ERROR_CODE_TY" +
-      "PE_GPS_CHECK_NOT_ENTIRELY\020N\022\036\n\032ERROR_COD" +
-      "E_TYPE_NOT_SITTED\020O\022)\n%ERROR_CODE_TYPE_B" +
-      "UYIN_LBS_CHECK_ERROR\020P\022#\n\037ERROR_CODE_TYP" +
-      "E_LEAGUE_OVERFLOW\020Q\022)\n%ERROR_CODE_TYPE_L",
-      "EAGUE_NO_AUTH_MANAGE\020R\022*\n&ERROR_CODE_TYP" +
-      "E_CREATE_LEAGUE_OVERFLOW\020S\022&\n\"ERROR_CODE" +
-      "_TYPE_IN_LEAGUE_OVERFLOW\020T\022)\n%ERROR_CODE" +
-      "_TYPE_LEAGUE_NO_AUTH_CREATE\020U\022\035\n\031ERROR_C" +
-      "ODE_TYPE_NO_LEAGUE\020V\022&\n\"ERROR_CODE_TYPE_" +
-      "LEAGUE_NO_AUTH_GET\020W\022.\n*ERROR_CODE_TYPE_" +
-      "LEAGUE_BUYIN_NOT_SAME_CLUB\020X\022\037\n\033ERROR_CO" +
-      "DE_TYPE_LEAGUE_MUTE\020Y\022%\n!ERROR_CODE_TYPE" +
-      "_IN_LEAGUE_ALREADY\020Z\022!\n\035ERROR_CODE_TYPE_" +
-      "NOT_IN_LEAGUE\020[\022*\n&ERROR_CODE_TYPE_INVIT",
-      "ED_LEAGUE_ALREADY\020\\\022$\n ERROR_CODE_TYPE_L" +
-      "EAGUE_SAME_NAME\020]\022%\n!ERROR_CODE_TYPE_CLU" +
-      "B_MANAGER_FULL\020^\022(\n$ERROR_CODE_TYPE_CLUB" +
-      "_LEAGUE_OVERFLOW\020_\022&\n\"ERROR_CODE_TYPE_IN" +
-      "VITE_FRIEND_MUTE\020`\022*\n&ERROR_CODE_TYPE_CL" +
-      "UB_NOT_REMOVE_LEAGUE\020a\022+\n\'ERROR_CODE_TYP" +
-      "E_LEAGUE_NOT_IN_WHITELIST\020b\022\"\n\036ERROR_COD" +
-      "E_TYPE_NO_TICKET_TYPE\020c\022%\n!ERROR_CODE_TY" +
-      "PE_NOT_ENOUGH_TICKET\020d\022+\n\'ERROR_CODE_TYP" +
-      "E_REDEEMCODE_DATE_EXPIRED\020e\022#\n\037ERROR_COD",
-      "E_TYPE_REDEEMCODE_USED\020f\022\'\n#ERROR_CODE_T" +
-      "YPE_REDEEMCODE_NOT_EXIT\020g\022\"\n\036ERROR_CODE_" +
-      "TYPE_SIGNUP_ALREADY\020h\022%\n!ERROR_CODE_TYPE" +
-      "_SIGNUP_OVER_LIMIT\020i\022)\n%ERROR_CODE_TYPE_" +
-      "SIGNUP_NO_DELAY_LEVEL\020j\022!\n\035ERROR_CODE_TY" +
-      "PE_SIGNUP_NO_FEE\020k\022\'\n#ERROR_CODE_TYPE_SI" +
-      "GNUP_CANCEL_START\020l\022*\n&ERROR_CODE_TYPE_R" +
-      "EENTRY_NO_DELAY_LEVEL\020m\022&\n\"ERROR_CODE_TY" +
-      "PE_REENTRY_OVER_LIMIT\020n\022\"\n\036ERROR_CODE_TY" +
-      "PE_REENTRY_NO_FEE\020o\022!\n\035ERROR_CODE_TYPE_M",
-      "TT_USER_QUIT\020p\022 \n\034ERROR_CODE_TYPE_MTT_NO" +
-      "_TABLE\020q\022\035\n\031ERROR_CODE_TYPE_MTT_CLOSE\020r\022" +
-      "$\n ERROR_CODE_TYPE_SIGNUP_NO_TICKET\020s\022%\n" +
-      "!ERROR_CODE_TYPE_SIGNUP_CANCEL_MTT\020t\022%\n!" +
-      "ERROR_CODE_TYPE_REENTRY_NO_TICKET\020u\022&\n\"E" +
-      "RROR_CODE_TYPE_HAS_SENSITIVE_WORD\020v\022\"\n\036E" +
-      "RROR_CODE_TYPE_MTT_WATCH_QUIT\020w\022.\n*ERROR" +
-      "_CODE_TYPE_OFFER_REWARDS_NOT_ACCESSED\020x\022" +
-      "\'\n#ERROR_CODE_TYPE_CAN_NOT_DEL_MANAGER\020y" +
-      "\022.\n*ERROR_CODE_TYPE_CLUB_NOT_REMOVE_ALL_",
-      "MEMBER\020z\0222\n.ERROR_CODE_TYPE_TEMPORARILY_" +
-      "LEAVE_NOT_IN_TABLE\020{\022+\n\'ERROR_CODE_TYPE_" +
-      "TEMPORARILY_LEAVE_LATER\020|\022*\n&ERROR_CODE_" +
-      "TYPE_HAND_HAS_UNLOAD_STACKS\020}\022,\n(ERROR_C" +
-      "ODE_TYPE_UNLOAD_STACKS_NOT_ENOUGH\020~\022\'\n#E" +
-      "RROR_CODE_TYPE_UNLOAD_STACKS_FAILD\020\177\022(\n#" +
-      "ERROR_CODE_TYPE_GAMEROOM_OVER_LIMIT\020\200\001\022)" +
-      "\n$ERROR_CODE_TYPE_CLUB_HAS_BEAN_FROZEN\020\201" +
-      "\001\022/\n*ERROR_CODE_TYPE_CAN_NOT_DEL_ONTABLE" +
-      "_PLAYER\020\202\001\022-\n(ERROR_CODE_TYPE_LEAGUE_CRE",
-      "DIT_NOT_ENOUGH\020\203\001\022$\n\037ERROR_CODE_TYPE_WAI" +
-      "T_LAST_APPLY\020\204\001\0224\n/ERROR_CODE_TYPE_LEAGU" +
-      "E_CREDIT_NOT_ENOUGH_CREATE\020\205\001\0223\n.ERROR_C" +
-      "ODE_TYPE_LEAGUE_CREDIT_NOT_ENOUGH_BUYIN\020" +
-      "\206\001\022*\n%ERROR_CODE_TYPE_CLUB_LOSE_LIMIT_BU" +
-      "YIN\020\207\001\022+\n&ERROR_CODE_TYPE_CLUB_BUYIN_LIM" +
-      "IT_BUYIN\020\210\001\0220\n+ERROR_CODE_TYPE_CAN_NOT_Q" +
-      "UIT_ONTABLE_PLAYER\020\211\001\022.\n)ERROR_CODE_TYPE" +
-      "_CAN_NOT_DEAL_ONTABLE_CLUB\020\212\001\022.\n)ERROR_C" +
-      "ODE_TYPE_CAN_NOT_QUIT_ONTABLE_CLUB\020\213\001\0224\n",
-      "/ERROR_CODE_TYPE_CAN_ONLY_JOIN_ONE_CREDI" +
-      "T_LEAGUE\020\214\001\022/\n*ERROR_CODE_TYPE_CAN_NOT_J" +
-      "OIN_COMMON_LEAGUE\020\215\001\0227\n2ERROR_CODE_TYPE_" +
-      "QUIT_COMMON_LEAGUE_FIRST_TO_CREDIT\020\216\001\022+\n" +
-      "&ERROR_CODE_TYPE_MINI_GAME_INVALID_USER\020" +
-      "\251F\022\'\n\"ERROR_CODE_TYPE_MINI_GAME_NO_MONEY" +
-      "\020\252F\022*\n%ERROR_CODE_TYPE_MINI_GAME_INVALID" +
-      "_CMD\020\253F\022&\n!ERROR_CODE_TYPE_MINI_GAME_TIM" +
-      "EOUT\020\254F\022,\n\'ERROR_CODE_TYPE_CARIBBEAN_STU" +
-      "D_NO_MONEY\020\256F\022/\n*ERROR_CODE_TYPE_CARIBBE",
-      "AN_STUD_INVALID_CMD\020\257F\022+\n&ERROR_CODE_TYP" +
-      "E_CARIBBEAN_STUD_TIMEOUT\020\260F\022)\n$ERROR_COD" +
-      "E_TYPE_CARIBBEAN_STUD_ERROR\020\261F\0220\n+ERROR_" +
-      "CODE_TYPE_CARIBBEAN_STUD_INVALID_USER\020\262F" +
-      "\022)\n$ERROR_CODE_TYPE_RedAndBlack_NO_MONEY" +
-      "\020\264F\022,\n\'ERROR_CODE_TYPE_RedAndBlack_INVAL" +
-      "ID_CMD\020\265F\022&\n!ERROR_CODE_TYPE_RedAndBlack" +
-      "_ERROR\020\266F\022-\n(ERROR_CODE_TYPE_RedAndBlack" +
-      "_INVALID_USER\020\267F\022,\n\'ERROR_CODE_TYPE_RedA" +
-      "ndBlack_INVALID_BET\020\270F\022*\n%ERROR_CODE_TYP",
-      "E_RedAndBlack_ROOM_FULL\020\271F\022&\n!ERROR_CODE" +
-      "_TYPE_MINIGAME_NO_MONEY\020\272F\022)\n$ERROR_CODE" +
-      "_TYPE_MINIGAME_LINK_BROKEN\020\273F*E\n\020CREATE_" +
-      "ROOM_TYPE\022\r\n\tCAHT_ROOM\020\001\022\r\n\tCLUB_ROOM\020\002\022" +
-      "\023\n\017QUICK_GAME_ROOM\020\003*\303\002\n\016GAME_ROOM_TYPE\022" +
-      "\024\n\020GAME_ROOM_NORMAL\020\001\022\021\n\rGAME_ROOM_SNG\020\002" +
-      "\022\036\n\032GAME_ROOM_NORMAL_INSURANCE\020\003\022\021\n\rGAME" +
-      "_ROOM_SIX\020\004\022\023\n\017GAME_ROOM_OMAHA\020\005\022\035\n\031GAME" +
-      "_ROOM_OMAHA_INSURANCE\020\006\022\023\n\017GAME_ROOM_MIX" +
-      "ED\020\007\022\021\n\rGAME_ROOM_MTT\020\010\022\021\n\rGAME_ROOM_OFC",
-      "\020\t\022\030\n\024GAME_ROOM_SHORT_DECK\020\n\022\"\n\036GAME_ROO" +
-      "M_SHORT_DECK_INSURANCE\020\013\022\021\n\rGAME_ROOM_CR" +
-      "B\020\014\022\025\n\021GAME_ROOM_COW_BOY\020\r*J\n\rSNG_ROOM_T" +
-      "YPE\022\r\n\tQUICK_SNG\020\001\022\016\n\nNORMAL_SNG\020\002\022\014\n\010LO" +
-      "NG_SNG\020\003\022\014\n\010DEEP_SNG\020\004*Q\n\rMTT_GAME_TYPE\022" +
-      "\021\n\rMTT_GAME_COIN\020\001\022\024\n\020MTT_GAME_OBJECTS\020\002" +
-      "\022\027\n\023MTT_GAME_POPULARITY\020\003*M\n\023MTT_GAME_BO" +
-      "NUS_TYPE\022\031\n\025MTT_GAME_BONUS_STATIC\020\001\022\033\n\027M" +
-      "TT_GAME_BONUS_DYNAMICS\020\002*O\n\023MTT_SIGNUP_F" +
-      "EE_TYPE\022\035\n\031MTT_SIGNUP_FEE_POPULARITY\020\001\022\031",
-      "\n\025MTT_SIGNUP_FEE_TICKET\020\002*L\n\010MTT_TYPE\022\023\n" +
-      "\017MTT_TYPE_NORMAL\020\001\022\022\n\016MTT_TYPE_TURBO\020\002\022\027" +
-      "\n\023MTT_TYPE_HYPERTURBO\020\003*R\n\017MTT_GAME_STAT" +
-      "US\022\026\n\022MTT_GAME_NOT_START\020\001\022\022\n\016MTT_GAME_S" +
-      "TART\020\002\022\023\n\017MTT_GAME_FINISH\020\003*y\n\024OFC_PROGR" +
-      "ESSIVE_MODE\022\035\n\031OFC_PROGRESSIVE_MODE_NONE" +
-      "\020\001\022\037\n\033OFC_PROGRESSIVE_MODE_SINGLE\020\002\022!\n\035O" +
-      "FC_PROGRESSIVE_MODE_MULTIPLE\020\003*W\n\023OFC_DE" +
-      "AL_CARDS_TYPE\022\037\n\033OFC_DEAL_CARDS_TYPE_IN_" +
-      "SYNC\020\001\022\037\n\033OFC_DEAL_CARDS_TYPE_BY_TURN\020\002*",
-      "\216\001\n\032CLUB_MESSAGE_PUSH_ACT_TYPE\022\"\n\036CLUB_M" +
-      "ESSAGE_PUSH_ACT_TYPE_ADD\020\001\022%\n!CLUB_MESSA" +
-      "GE_PUSH_ACT_TYPE_DELETE\020\002\022%\n!CLUB_MESSAG" +
-      "E_PUSH_ACT_TYPE_UPDATE\020\003*L\n\nROOM_STATE\022\023" +
-      "\n\017ROOM_STATE_WAIT\020\001\022\024\n\020ROOM_STATE_START\020" +
-      "\002\022\023\n\017ROOM_STATE_OVER\020\003*\271\004\n\014BET_POSITION\022" +
-      "!\n\035BET_POSITION_WIN_STAT_BOY_WIN\020\001\022\037\n\033BE" +
-      "T_POSITION_WIN_STAT_DEUCE\020\002\022!\n\035BET_POSIT" +
-      "ION_WIN_STAT_COW_WIN\020\003\022#\n\037BET_POSITION_H" +
-      "AND_CARD_ONE_PAIR\020\013\022#\n\037BET_POSITION_HAND",
-      "_CARD_STRAIGHT\020\014\022 \n\034BET_POSITION_HAND_CA" +
-      "RD_FLUSH\020\r\022)\n%BET_POSITION_HAND_CARD_FLU" +
-      "SH_STRAIGHT\020\016\022%\n!BET_POSITION_HAND_CARD_" +
-      "DOUBLE_ACE\020\017\022/\n+BET_POSITION_WIN_CARD_HI" +
-      "GH_CARD_OR_ONE_PAIR\020\025\022\"\n\036BET_POSITION_WI" +
-      "N_CARD_TWO_PAIR\020\026\022$\n BET_POSITION_WIN_CA" +
-      "RD_FULL_HOUSE\020\027\022>\n:BET_POSITION_WIN_CARD" +
-      "_THREE_OF_A_KIND_OR_STRAIGHT_OR_FLUSH\020\030\022" +
-      "I\nEBET_POSITION_WIN_CARD_FOUR_OF_A_KIND_" +
-      "OR_STRAIGHT_FLUSH_OR_ROYAL_FLUSH\020\031*\364\002\n\022P",
-      "OKER_PATTERN_TYPE\022 \n\034POKER_PATTERN_TYPE_" +
-      "HIGH_CARD\020\001\022\037\n\033POKER_PATTERN_TYPE_ONE_PA" +
-      "IR\020\002\022\037\n\033POKER_PATTERN_TYPE_TWO_PAIR\020\003\022&\n" +
-      "\"POKER_PATTERN_TYPE_THREE_OF_A_KIND\020\004\022\037\n" +
-      "\033POKER_PATTERN_TYPE_STRAIGHT\020\005\022\034\n\030POKER_" +
-      "PATTERN_TYPE_FLUSH\020\006\022!\n\035POKER_PATTERN_TY" +
-      "PE_FULL_HOUSE\020\007\022%\n!POKER_PATTERN_TYPE_FO" +
-      "UR_OF_A_KIND\020\010\022%\n!POKER_PATTERN_TYPE_STR" +
-      "AIGHT_FLUSH\020\t\022\"\n\036POKER_PATTERN_TYPE_ROYA" +
-      "L_FLUSH\020\nB)\n\025com.texaspoker.momentB\020Texa",
-      "sPokerCommon"
+      "\002(\005\"p\n\025CowBoyLimitRedSetting\022\021\n\tlLimitRe" +
+      "d\030\001 \002(\003\022\022\n\nlLeagueFee\030\002 \001(\003\022\027\n\017lPlayerMi" +
+      "nBuyin\030\003 \001(\003\022\027\n\017lBankerMinBuyin\030\004 \001(\003\"\203\001" +
+      "\n\025CowBoyGameRoomSetting\022\022\n\nvDurations\030\001 " +
+      "\003(\003\022\022\n\nvLimitReds\030\002 \003(\003\022B\n\027vCowBoyLimitR" +
+      "edSettings\030\003 \003(\0132!.texaspoker.CowBoyLimi" +
+      "tRedSetting\"{\n\010PoolInfo\022\014\n\004uuid\030\001 \002(\003\022\020\n" +
+      "\010iPotType\030\002 \002(\005\022\017\n\007lPotNum\030\003 \002(\003\022\020\n\010lPot" +
+      "Ante\030\004 \002(\003\022,\n\014stPoolWinner\030\005 \003(\0132\026.texas",
+      "poker.PoolWinner\"\222\002\n\nPoolWinner\022\014\n\004uuid\030" +
+      "\001 \001(\003\022\r\n\005lTime\030\002 \001(\003\022\021\n\tsNickName\030\003 \001(\t\022" +
+      "\022\n\nsTableName\030\004 \001(\t\022\017\n\007lGameId\030\005 \001(\003\022\017\n\007" +
+      "lClubId\030\006 \001(\003\022\020\n\010iPotType\030\007 \001(\005\0229\n\021ePoke" +
+      "rPatternType\030\010 \001(\0162\036.texaspoker.POKER_PA" +
+      "TTERN_TYPE\022\026\n\016lCurrentPotNum\030\t \001(\003\022\017\n\007lW" +
+      "inNum\030\n \001(\003\022\027\n\017lCurrentPotAnte\030\013 \001(\003\022\017\n\007" +
+      "lOweNum\030\014 \001(\003\"z\n\rCrbFeeSetting\022\017\n\007lMinBe" +
+      "t\030\001 \002(\003\022\022\n\nlLeagueFee\030\002 \001(\003\022\030\n\020iPlayerBu" +
+      "yinRate\030\003 \001(\005\022\030\n\020iDealerBuyinRate\030\004 \001(\005\022",
+      "\020\n\010vMaxBets\030\005 \003(\003\"\361\001\n\022CrbGameRoomSetting" +
+      "\022\022\n\nvDurations\030\001 \003(\003\022\020\n\010vMinBets\030\002 \003(\003\022\023" +
+      "\n\013vBaseBuyins\030\003 \003(\003\022\026\n\016vBuyInMultiple\030\004 " +
+      "\003(\005\022\037\n\027iMinDealerBuyinMultiple\030\005 \001(\005\022\037\n\027" +
+      "iMaxDealerBuyinMultiple\030\006 \001(\005\022\022\n\nvRoomSe" +
+      "ats\030\007 \003(\005\0222\n\017vCrbFeeSettings\030\010 \003(\0132\031.tex" +
+      "aspoker.CrbFeeSetting*\202\001\n\007ID_TYPE\022\025\n\021ID_" +
+      "TYPE_SINAWEIBO\020\001\022\023\n\017ID_TYPE_QQWEIBO\020\002\022\022\n" +
+      "\016ID_TYPE_RENREN\020\003\022\021\n\rID_TYPE_PHONE\020\004\022\016\n\n" +
+      "ID_TYPE_NA\020\005\022\024\n\020ID_TYPE_FACEBOOK\020\006*K\n\010VI",
+      "P_TYPE\022\r\n\tBLUE_CARD\020\001\022\r\n\tGOLD_CARD\020\002\022\021\n\r" +
+      "PLATINUM_CARD\020\003\022\016\n\nBLACK_CARD\020\004*P\n\013DEVIC" +
+      "E_TYPE\022\023\n\017DEVICE_TYPE_All\020\000\022\023\n\017DEVICE_TY" +
+      "PE_IOS\020\001\022\027\n\023DEVICE_TYPE_ANDROID\020\002*w\n\rLAN" +
+      "GUAGE_TYPE\022$\n LANGUAGE_TYPE_SIMPLIFIED_C" +
+      "HINESE\020\001\022\031\n\025LANGUAGE_TYPE_ENGLISH\020\002\022%\n!L" +
+      "ANGUAGE_TYPE_TRADITIONAL_CHINESE\020\003*\3202\n\017E" +
+      "RROR_CODE_TYPE\022\033\n\027ERROR_CODE_TYPE_SUCCES" +
+      "S\020\000\022\033\n\027ERROR_CODE_TYPE_NO_USER\020\001\022\037\n\033ERRO" +
+      "R_CODE_TYPE_NO_CHATROOM\020\002\022\'\n#ERROR_CODE_",
+      "TYPE_REGISTER_USER_EXIST\020\003\022%\n!ERROR_CODE" +
+      "_TYPE_VERIFY_CODE_ERROR\020\004\022 \n\034ERROR_CODE_" +
+      "TYPE_ID_PWD_ERROR\020\005\022$\n ERROR_CODE_TYPE_F" +
+      "RIEND_NOT_EXIST\020\006\022\037\n\033ERROR_CODE_TYPE_NOT" +
+      "_INVITED\020\007\022%\n!ERROR_CODE_TYPE_CHATROOM_O" +
+      "VERFLOW\020\010\022%\n!ERROR_CODE_TYPE_GAMEROOM_OV" +
+      "ERFLOW\020\t\022 \n\034ERROR_CODE_TYPE_SERVER_ERROR" +
+      "\020\n\022 \n\034ERROR_CODE_TYPE_NO_GAME_ROOM\020\013\022\"\n\036" +
+      "ERROR_CODE_TYPE_GAME_ROOM_FULL\020\014\022)\n%ERRO" +
+      "R_CODE_TYPE_NOT_ENOUGH_POPULARITY\020\r\022\036\n\032E",
+      "RROR_CODE_TYPE_NOT_FRIEND\020\016\022 \n\034ERROR_COD" +
+      "E_TYPE_SHARE_ENOUGH\020\017\022!\n\035ERROR_CODE_TYPE" +
+      "_MORE_REWARDED\020\020\022\033\n\027ERROR_CODE_TYPE_NO_B" +
+      "ILL\020\021\022\037\n\033ERROR_CODE_TYPE_NO_FAVORITE\020\022\022\'" +
+      "\n#ERROR_CODE_TYPE_FAVORITE_DATA_ERROR\020\023\022" +
+      "#\n\037ERROR_CODE_TYPE_NO_SELLING_ITEM\020\024\022#\n\037" +
+      "ERROR_CODE_TYPE_NOT_ENOUGH_COIN\020\025\022+\n\'ERR" +
+      "OR_CODE_TYPE_NO_AUTH_REMOVE_CHATROOM\020\026\0220" +
+      "\n,ERROR_CODE_TYPE_NO_AUTH_REMOVE_CHATROO" +
+      "M_USER\020\027\022+\n\'ERROR_CODE_TYPE_NO_AUTH_MODI",
+      "FY_CHATROOM\020\030\0220\n,ERROR_CODE_TYPE_NO_AUTH" +
+      "_MODIFY_CHATROOM_USER\020\031\022\'\n#ERROR_CODE_TY" +
+      "PE_NO_USER_IN_CHATROOM\020\032\022\'\n#ERROR_CODE_T" +
+      "YPE_LOGIN_KICKOFF_ERROR\020\033\022\033\n\027ERROR_CODE_" +
+      "TYPE_UNKNOWN\020\034\022!\n\035ERROR_CODE_TYPE_NO_USE" +
+      "R_INPOS\020\035\022\037\n\033ERROR_CODE_TYPE_BUY_LOW_VIP" +
+      "\020\036\022*\n&ERROR_CODE_TYPE_NO_AUTH_START_GAME" +
+      "ROOM\020\037\022\"\n\036ERROR_CODE_TYPE_FRIEND_ALREADY" +
+      "\020 \022\'\n#ERROR_CODE_TYPE_OFFLINE_GAME_OVERE" +
+      "D\020!\022!\n\035ERROR_CODE_TYPE_CLUB_OVERFLOW\020\"\022\033",
+      "\n\027ERROR_CODE_TYPE_NO_CLUB\020#\022 \n\034ERROR_COD" +
+      "E_TYPE_NO_CLUB_AUTH\020$\022 \n\034ERROR_CODE_TYPE" +
+      "_CLUB_NO_USER\020%\0221\n-ERROR_CODE_TYPE_CREAT" +
+      "E_QUICK_GAMEROOM_ALREADY\020&\022%\n!ERROR_CODE" +
+      "_TYPE_NO_QUICK_GAMEROOM\020\'\0220\n,ERROR_CODE_" +
+      "TYPE_QUICK_GAMEROOM_ALREADY_START\020(\022%\n!E" +
+      "RROR_CODE_TYPE_NO_USER_GET_MONEY\020)\022-\n)ER" +
+      "ROR_CODE_TYPE_NO_USER_IN_QUICK_GAMEROOM\020" +
+      "*\022$\n ERROR_CODE_TYPE_NO_TRANSACTIONID\020+\022" +
+      "(\n$ERROR_CODE_TYPE_TRANSACTIONID_REPEAT\020",
+      ",\022\'\n#ERROR_CODE_TYPE_TRANSACTIONID_ERROR" +
+      "\020-\022$\n ERROR_CODE_TYPE_BUYIN_MAX_STACKS\020." +
+      "\022&\n\"ERROR_CODE_TYPE_GET_BENFIT_ALREADY\020/" +
+      "\022)\n%ERROR_CODE_TYPE_CLUB_MAX_MEMBER_LIMI" +
+      "T\0200\022\'\n#ERROR_CODE_TYPE_CLUB_NO_AUTH_MANA" +
+      "GE\0201\022$\n ERROR_CODE_TYPE_CLUB_NO_MORE_MAX" +
+      "\0202\022*\n&ERROR_CODE_TYPE_NICKNAME_NOT_AVAIL" +
+      "ABLE\0203\022\'\n#ERROR_CODE_TYPE_NO_SENIOR_GAME" +
+      "_ROOM\0204\022\'\n#ERROR_CODE_TYPE_NOT_GAME_ROOM" +
+      "_OWNER\0205\022!\n\035ERROR_CODE_TYPE_NO_HANDRESUL",
+      "T\0206\022\"\n\036ERROR_CODE_TYPE_NO_BEFORE_GAME\0207\022" +
+      "#\n\037ERROR_CODE_TYPE_NO_POKERHISTORY\0208\022(\n$" +
+      "ERROR_CODE_TYPE_ALREADY_INVITE_BUYIN\0209\022#" +
+      "\n\037ERROR_CODE_TYPE_NO_USER_IN_GAME\020:\022#\n\037E" +
+      "RROR_CODE_TYPE_NO_INVITE_BUYIN\020;\022\'\n#ERRO" +
+      "R_CODE_TYPE_NO_AUTH_BUYINACTION\020<\022\032\n\026ERR" +
+      "OR_CODE_TYPE_PAUSED\020=\022\'\n#ERROR_CODE_TYPE" +
+      "_ERROR_PAUSE_COMMAND\020>\022\035\n\031ERROR_CODE_TYP" +
+      "E_NOT_START\020?\022\035\n\031ERROR_CODE_TYPE_NOT_OWN" +
+      "ER\020@\022#\n\037ERROR_CODE_TYPE_USER_ALREADY_IN\020",
+      "A\022%\n!ERROR_CODE_TYPE_FAVORITE_OVERFLOW\020B" +
+      "\022.\n*ERROR_CODE_TYPE_SNG_GAMEROOM_ALREADY" +
+      "_START\020C\022)\n%ERROR_CODE_TYPE_SNG_BUYINCON" +
+      "TROL_WAIT\020D\022)\n%ERROR_CODE_TYPE_BUYINCONT" +
+      "ROL_NO_MONEY\020E\022)\n%ERROR_CODE_TYPE_SERVER" +
+      "_MAINTENANCEING\020F\022!\n\035ERROR_CODE_TYPE_SET" +
+      "_INSURANCE\020G\022%\n!ERROR_CODE_TYPE_NOT_ALLO" +
+      "W_STANDUP\020H\022!\n\035ERROR_CODE_TYPE_TOKEN_EXP" +
+      "IRED\020I\022\033\n\027ERROR_CODE_TYPE_BLACKED\020J\022\"\n\036E" +
+      "RROR_CODE_TYPE_IP_CHECK_ERROR\020K\022#\n\037ERROR",
+      "_CODE_TYPE_GPS_CHECK_ERROR\020L\022)\n%ERROR_CO" +
+      "DE_TYPE_IP_CHECK_NOT_ENTIRELY\020M\022*\n&ERROR" +
+      "_CODE_TYPE_GPS_CHECK_NOT_ENTIRELY\020N\022\036\n\032E" +
+      "RROR_CODE_TYPE_NOT_SITTED\020O\022)\n%ERROR_COD" +
+      "E_TYPE_BUYIN_LBS_CHECK_ERROR\020P\022#\n\037ERROR_" +
+      "CODE_TYPE_LEAGUE_OVERFLOW\020Q\022)\n%ERROR_COD" +
+      "E_TYPE_LEAGUE_NO_AUTH_MANAGE\020R\022*\n&ERROR_" +
+      "CODE_TYPE_CREATE_LEAGUE_OVERFLOW\020S\022&\n\"ER" +
+      "ROR_CODE_TYPE_IN_LEAGUE_OVERFLOW\020T\022)\n%ER" +
+      "ROR_CODE_TYPE_LEAGUE_NO_AUTH_CREATE\020U\022\035\n",
+      "\031ERROR_CODE_TYPE_NO_LEAGUE\020V\022&\n\"ERROR_CO" +
+      "DE_TYPE_LEAGUE_NO_AUTH_GET\020W\022.\n*ERROR_CO" +
+      "DE_TYPE_LEAGUE_BUYIN_NOT_SAME_CLUB\020X\022\037\n\033" +
+      "ERROR_CODE_TYPE_LEAGUE_MUTE\020Y\022%\n!ERROR_C" +
+      "ODE_TYPE_IN_LEAGUE_ALREADY\020Z\022!\n\035ERROR_CO" +
+      "DE_TYPE_NOT_IN_LEAGUE\020[\022*\n&ERROR_CODE_TY" +
+      "PE_INVITED_LEAGUE_ALREADY\020\\\022$\n ERROR_COD" +
+      "E_TYPE_LEAGUE_SAME_NAME\020]\022%\n!ERROR_CODE_" +
+      "TYPE_CLUB_MANAGER_FULL\020^\022(\n$ERROR_CODE_T" +
+      "YPE_CLUB_LEAGUE_OVERFLOW\020_\022&\n\"ERROR_CODE",
+      "_TYPE_INVITE_FRIEND_MUTE\020`\022*\n&ERROR_CODE" +
+      "_TYPE_CLUB_NOT_REMOVE_LEAGUE\020a\022+\n\'ERROR_" +
+      "CODE_TYPE_LEAGUE_NOT_IN_WHITELIST\020b\022\"\n\036E" +
+      "RROR_CODE_TYPE_NO_TICKET_TYPE\020c\022%\n!ERROR" +
+      "_CODE_TYPE_NOT_ENOUGH_TICKET\020d\022+\n\'ERROR_" +
+      "CODE_TYPE_REDEEMCODE_DATE_EXPIRED\020e\022#\n\037E" +
+      "RROR_CODE_TYPE_REDEEMCODE_USED\020f\022\'\n#ERRO" +
+      "R_CODE_TYPE_REDEEMCODE_NOT_EXIT\020g\022\"\n\036ERR" +
+      "OR_CODE_TYPE_SIGNUP_ALREADY\020h\022%\n!ERROR_C" +
+      "ODE_TYPE_SIGNUP_OVER_LIMIT\020i\022)\n%ERROR_CO",
+      "DE_TYPE_SIGNUP_NO_DELAY_LEVEL\020j\022!\n\035ERROR" +
+      "_CODE_TYPE_SIGNUP_NO_FEE\020k\022\'\n#ERROR_CODE" +
+      "_TYPE_SIGNUP_CANCEL_START\020l\022*\n&ERROR_COD" +
+      "E_TYPE_REENTRY_NO_DELAY_LEVEL\020m\022&\n\"ERROR" +
+      "_CODE_TYPE_REENTRY_OVER_LIMIT\020n\022\"\n\036ERROR" +
+      "_CODE_TYPE_REENTRY_NO_FEE\020o\022!\n\035ERROR_COD" +
+      "E_TYPE_MTT_USER_QUIT\020p\022 \n\034ERROR_CODE_TYP" +
+      "E_MTT_NO_TABLE\020q\022\035\n\031ERROR_CODE_TYPE_MTT_" +
+      "CLOSE\020r\022$\n ERROR_CODE_TYPE_SIGNUP_NO_TIC" +
+      "KET\020s\022%\n!ERROR_CODE_TYPE_SIGNUP_CANCEL_M",
+      "TT\020t\022%\n!ERROR_CODE_TYPE_REENTRY_NO_TICKE" +
+      "T\020u\022&\n\"ERROR_CODE_TYPE_HAS_SENSITIVE_WOR" +
+      "D\020v\022\"\n\036ERROR_CODE_TYPE_MTT_WATCH_QUIT\020w\022" +
+      ".\n*ERROR_CODE_TYPE_OFFER_REWARDS_NOT_ACC" +
+      "ESSED\020x\022\'\n#ERROR_CODE_TYPE_CAN_NOT_DEL_M" +
+      "ANAGER\020y\022.\n*ERROR_CODE_TYPE_CLUB_NOT_REM" +
+      "OVE_ALL_MEMBER\020z\0222\n.ERROR_CODE_TYPE_TEMP" +
+      "ORARILY_LEAVE_NOT_IN_TABLE\020{\022+\n\'ERROR_CO" +
+      "DE_TYPE_TEMPORARILY_LEAVE_LATER\020|\022*\n&ERR" +
+      "OR_CODE_TYPE_HAND_HAS_UNLOAD_STACKS\020}\022,\n",
+      "(ERROR_CODE_TYPE_UNLOAD_STACKS_NOT_ENOUG" +
+      "H\020~\022\'\n#ERROR_CODE_TYPE_UNLOAD_STACKS_FAI" +
+      "LD\020\177\022(\n#ERROR_CODE_TYPE_GAMEROOM_OVER_LI" +
+      "MIT\020\200\001\022)\n$ERROR_CODE_TYPE_CLUB_HAS_BEAN_" +
+      "FROZEN\020\201\001\022/\n*ERROR_CODE_TYPE_CAN_NOT_DEL" +
+      "_ONTABLE_PLAYER\020\202\001\022-\n(ERROR_CODE_TYPE_LE" +
+      "AGUE_CREDIT_NOT_ENOUGH\020\203\001\022$\n\037ERROR_CODE_" +
+      "TYPE_WAIT_LAST_APPLY\020\204\001\0224\n/ERROR_CODE_TY" +
+      "PE_LEAGUE_CREDIT_NOT_ENOUGH_CREATE\020\205\001\0223\n" +
+      ".ERROR_CODE_TYPE_LEAGUE_CREDIT_NOT_ENOUG",
+      "H_BUYIN\020\206\001\022*\n%ERROR_CODE_TYPE_CLUB_LOSE_" +
+      "LIMIT_BUYIN\020\207\001\022+\n&ERROR_CODE_TYPE_CLUB_B" +
+      "UYIN_LIMIT_BUYIN\020\210\001\0220\n+ERROR_CODE_TYPE_C" +
+      "AN_NOT_QUIT_ONTABLE_PLAYER\020\211\001\022.\n)ERROR_C" +
+      "ODE_TYPE_CAN_NOT_DEAL_ONTABLE_CLUB\020\212\001\022.\n" +
+      ")ERROR_CODE_TYPE_CAN_NOT_QUIT_ONTABLE_CL" +
+      "UB\020\213\001\0224\n/ERROR_CODE_TYPE_CAN_ONLY_JOIN_O" +
+      "NE_CREDIT_LEAGUE\020\214\001\022/\n*ERROR_CODE_TYPE_C" +
+      "AN_NOT_JOIN_COMMON_LEAGUE\020\215\001\0227\n2ERROR_CO" +
+      "DE_TYPE_QUIT_COMMON_LEAGUE_FIRST_TO_CRED",
+      "IT\020\216\001\022+\n&ERROR_CODE_TYPE_MINI_GAME_INVAL" +
+      "ID_USER\020\251F\022\'\n\"ERROR_CODE_TYPE_MINI_GAME_" +
+      "NO_MONEY\020\252F\022*\n%ERROR_CODE_TYPE_MINI_GAME" +
+      "_INVALID_CMD\020\253F\022&\n!ERROR_CODE_TYPE_MINI_" +
+      "GAME_TIMEOUT\020\254F\022,\n\'ERROR_CODE_TYPE_CARIB" +
+      "BEAN_STUD_NO_MONEY\020\256F\022/\n*ERROR_CODE_TYPE" +
+      "_CARIBBEAN_STUD_INVALID_CMD\020\257F\022+\n&ERROR_" +
+      "CODE_TYPE_CARIBBEAN_STUD_TIMEOUT\020\260F\022)\n$E" +
+      "RROR_CODE_TYPE_CARIBBEAN_STUD_ERROR\020\261F\0220" +
+      "\n+ERROR_CODE_TYPE_CARIBBEAN_STUD_INVALID",
+      "_USER\020\262F\022)\n$ERROR_CODE_TYPE_RedAndBlack_" +
+      "NO_MONEY\020\264F\022,\n\'ERROR_CODE_TYPE_RedAndBla" +
+      "ck_INVALID_CMD\020\265F\022&\n!ERROR_CODE_TYPE_Red" +
+      "AndBlack_ERROR\020\266F\022-\n(ERROR_CODE_TYPE_Red" +
+      "AndBlack_INVALID_USER\020\267F\022,\n\'ERROR_CODE_T" +
+      "YPE_RedAndBlack_INVALID_BET\020\270F\022*\n%ERROR_" +
+      "CODE_TYPE_RedAndBlack_ROOM_FULL\020\271F\022&\n!ER" +
+      "ROR_CODE_TYPE_MINIGAME_NO_MONEY\020\272F\022)\n$ER" +
+      "ROR_CODE_TYPE_MINIGAME_LINK_BROKEN\020\273F*E\n" +
+      "\020CREATE_ROOM_TYPE\022\r\n\tCAHT_ROOM\020\001\022\r\n\tCLUB",
+      "_ROOM\020\002\022\023\n\017QUICK_GAME_ROOM\020\003*\303\002\n\016GAME_RO" +
+      "OM_TYPE\022\024\n\020GAME_ROOM_NORMAL\020\001\022\021\n\rGAME_RO" +
+      "OM_SNG\020\002\022\036\n\032GAME_ROOM_NORMAL_INSURANCE\020\003" +
+      "\022\021\n\rGAME_ROOM_SIX\020\004\022\023\n\017GAME_ROOM_OMAHA\020\005" +
+      "\022\035\n\031GAME_ROOM_OMAHA_INSURANCE\020\006\022\023\n\017GAME_" +
+      "ROOM_MIXED\020\007\022\021\n\rGAME_ROOM_MTT\020\010\022\021\n\rGAME_" +
+      "ROOM_OFC\020\t\022\030\n\024GAME_ROOM_SHORT_DECK\020\n\022\"\n\036" +
+      "GAME_ROOM_SHORT_DECK_INSURANCE\020\013\022\021\n\rGAME" +
+      "_ROOM_CRB\020\014\022\025\n\021GAME_ROOM_COW_BOY\020\r*J\n\rSN" +
+      "G_ROOM_TYPE\022\r\n\tQUICK_SNG\020\001\022\016\n\nNORMAL_SNG",
+      "\020\002\022\014\n\010LONG_SNG\020\003\022\014\n\010DEEP_SNG\020\004*Q\n\rMTT_GA" +
+      "ME_TYPE\022\021\n\rMTT_GAME_COIN\020\001\022\024\n\020MTT_GAME_O" +
+      "BJECTS\020\002\022\027\n\023MTT_GAME_POPULARITY\020\003*M\n\023MTT" +
+      "_GAME_BONUS_TYPE\022\031\n\025MTT_GAME_BONUS_STATI" +
+      "C\020\001\022\033\n\027MTT_GAME_BONUS_DYNAMICS\020\002*O\n\023MTT_" +
+      "SIGNUP_FEE_TYPE\022\035\n\031MTT_SIGNUP_FEE_POPULA" +
+      "RITY\020\001\022\031\n\025MTT_SIGNUP_FEE_TICKET\020\002*L\n\010MTT" +
+      "_TYPE\022\023\n\017MTT_TYPE_NORMAL\020\001\022\022\n\016MTT_TYPE_T" +
+      "URBO\020\002\022\027\n\023MTT_TYPE_HYPERTURBO\020\003*R\n\017MTT_G" +
+      "AME_STATUS\022\026\n\022MTT_GAME_NOT_START\020\001\022\022\n\016MT",
+      "T_GAME_START\020\002\022\023\n\017MTT_GAME_FINISH\020\003*y\n\024O" +
+      "FC_PROGRESSIVE_MODE\022\035\n\031OFC_PROGRESSIVE_M" +
+      "ODE_NONE\020\001\022\037\n\033OFC_PROGRESSIVE_MODE_SINGL" +
+      "E\020\002\022!\n\035OFC_PROGRESSIVE_MODE_MULTIPLE\020\003*W" +
+      "\n\023OFC_DEAL_CARDS_TYPE\022\037\n\033OFC_DEAL_CARDS_" +
+      "TYPE_IN_SYNC\020\001\022\037\n\033OFC_DEAL_CARDS_TYPE_BY" +
+      "_TURN\020\002*\216\001\n\032CLUB_MESSAGE_PUSH_ACT_TYPE\022\"" +
+      "\n\036CLUB_MESSAGE_PUSH_ACT_TYPE_ADD\020\001\022%\n!CL" +
+      "UB_MESSAGE_PUSH_ACT_TYPE_DELETE\020\002\022%\n!CLU" +
+      "B_MESSAGE_PUSH_ACT_TYPE_UPDATE\020\003*L\n\nROOM",
+      "_STATE\022\023\n\017ROOM_STATE_WAIT\020\001\022\024\n\020ROOM_STAT" +
+      "E_START\020\002\022\023\n\017ROOM_STATE_OVER\020\003*\271\004\n\014BET_P" +
+      "OSITION\022!\n\035BET_POSITION_WIN_STAT_BOY_WIN" +
+      "\020\001\022\037\n\033BET_POSITION_WIN_STAT_DEUCE\020\002\022!\n\035B" +
+      "ET_POSITION_WIN_STAT_COW_WIN\020\003\022#\n\037BET_PO" +
+      "SITION_HAND_CARD_ONE_PAIR\020\013\022#\n\037BET_POSIT" +
+      "ION_HAND_CARD_STRAIGHT\020\014\022 \n\034BET_POSITION" +
+      "_HAND_CARD_FLUSH\020\r\022)\n%BET_POSITION_HAND_" +
+      "CARD_FLUSH_STRAIGHT\020\016\022%\n!BET_POSITION_HA" +
+      "ND_CARD_DOUBLE_ACE\020\017\022/\n+BET_POSITION_WIN",
+      "_CARD_HIGH_CARD_OR_ONE_PAIR\020\025\022\"\n\036BET_POS" +
+      "ITION_WIN_CARD_TWO_PAIR\020\026\022$\n BET_POSITIO" +
+      "N_WIN_CARD_FULL_HOUSE\020\027\022>\n:BET_POSITION_" +
+      "WIN_CARD_THREE_OF_A_KIND_OR_STRAIGHT_OR_" +
+      "FLUSH\020\030\022I\nEBET_POSITION_WIN_CARD_FOUR_OF" +
+      "_A_KIND_OR_STRAIGHT_FLUSH_OR_ROYAL_FLUSH" +
+      "\020\031*\364\002\n\022POKER_PATTERN_TYPE\022 \n\034POKER_PATTE" +
+      "RN_TYPE_HIGH_CARD\020\001\022\037\n\033POKER_PATTERN_TYP" +
+      "E_ONE_PAIR\020\002\022\037\n\033POKER_PATTERN_TYPE_TWO_P" +
+      "AIR\020\003\022&\n\"POKER_PATTERN_TYPE_THREE_OF_A_K",
+      "IND\020\004\022\037\n\033POKER_PATTERN_TYPE_STRAIGHT\020\005\022\034" +
+      "\n\030POKER_PATTERN_TYPE_FLUSH\020\006\022!\n\035POKER_PA" +
+      "TTERN_TYPE_FULL_HOUSE\020\007\022%\n!POKER_PATTERN" +
+      "_TYPE_FOUR_OF_A_KIND\020\010\022%\n!POKER_PATTERN_" +
+      "TYPE_STRAIGHT_FLUSH\020\t\022\"\n\036POKER_PATTERN_T" +
+      "YPE_ROYAL_FLUSH\020\nB)\n\025com.texaspoker.mome" +
+      "ntB\020TexasPokerCommon"
     };
     com.google.protobuf.Descriptors.FileDescriptor.InternalDescriptorAssigner assigner =
         new com.google.protobuf.Descriptors.FileDescriptor.    InternalDescriptorAssigner() {
@@ -80221,26 +82234,38 @@ public final class TexasPokerCommon {
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_texaspoker_CowBoyOddsAndLimitInfo_descriptor,
         new java.lang.String[] { "EBetPosition", "IOdd", "IBetUpperLimit", });
-    internal_static_texaspoker_PoolInfo_descriptor =
+    internal_static_texaspoker_CowBoyLimitRedSetting_descriptor =
       getDescriptor().getMessageTypes().get(33);
+    internal_static_texaspoker_CowBoyLimitRedSetting_fieldAccessorTable = new
+      com.google.protobuf.GeneratedMessage.FieldAccessorTable(
+        internal_static_texaspoker_CowBoyLimitRedSetting_descriptor,
+        new java.lang.String[] { "LLimitRed", "LLeagueFee", "LPlayerMinBuyin", "LBankerMinBuyin", });
+    internal_static_texaspoker_CowBoyGameRoomSetting_descriptor =
+      getDescriptor().getMessageTypes().get(34);
+    internal_static_texaspoker_CowBoyGameRoomSetting_fieldAccessorTable = new
+      com.google.protobuf.GeneratedMessage.FieldAccessorTable(
+        internal_static_texaspoker_CowBoyGameRoomSetting_descriptor,
+        new java.lang.String[] { "VDurations", "VLimitReds", "VCowBoyLimitRedSettings", });
+    internal_static_texaspoker_PoolInfo_descriptor =
+      getDescriptor().getMessageTypes().get(35);
     internal_static_texaspoker_PoolInfo_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_texaspoker_PoolInfo_descriptor,
         new java.lang.String[] { "Uuid", "IPotType", "LPotNum", "LPotAnte", "StPoolWinner", });
     internal_static_texaspoker_PoolWinner_descriptor =
-      getDescriptor().getMessageTypes().get(34);
+      getDescriptor().getMessageTypes().get(36);
     internal_static_texaspoker_PoolWinner_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_texaspoker_PoolWinner_descriptor,
         new java.lang.String[] { "Uuid", "LTime", "SNickName", "STableName", "LGameId", "LClubId", "IPotType", "EPokerPatternType", "LCurrentPotNum", "LWinNum", "LCurrentPotAnte", "LOweNum", });
     internal_static_texaspoker_CrbFeeSetting_descriptor =
-      getDescriptor().getMessageTypes().get(35);
+      getDescriptor().getMessageTypes().get(37);
     internal_static_texaspoker_CrbFeeSetting_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_texaspoker_CrbFeeSetting_descriptor,
         new java.lang.String[] { "LMinBet", "LLeagueFee", "IPlayerBuyinRate", "IDealerBuyinRate", "VMaxBets", });
     internal_static_texaspoker_CrbGameRoomSetting_descriptor =
-      getDescriptor().getMessageTypes().get(36);
+      getDescriptor().getMessageTypes().get(38);
     internal_static_texaspoker_CrbGameRoomSetting_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_texaspoker_CrbGameRoomSetting_descriptor,

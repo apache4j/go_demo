@@ -342,6 +342,7 @@ message DefaultSettingInfoNet
     repeated int32 vOmahaSBs = 26 ;                                          //可以设置奥马哈小盲
     repeated int32 vShortAntes = 27 ;                                        //可以设置短牌的前注
     optional CrbGameRoomSetting stCrbGameRoomSetting = 28;                   //加勒比创建牌局设置
+    optional CowBoyGameRoomSetting stCowBoyGameRoomSetting = 29;             //德州牛仔创建牌局设置
 };
 
 
