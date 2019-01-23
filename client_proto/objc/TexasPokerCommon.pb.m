@@ -24223,6 +24223,706 @@ static CowBoyOddsAndLimitInfo* defaultCowBoyOddsAndLimitInfoInstance = nil;
 }
 @end
 
+@interface CowBoyLimitRedSetting ()
+@property SInt64 lLimitRed;
+@property SInt64 lLeagueFee;
+@property SInt64 lPlayerMinBuyin;
+@property SInt64 lBankerMinBuyin;
+@end
+
+@implementation CowBoyLimitRedSetting
+
+- (BOOL) hasLLimitRed {
+  return !!hasLLimitRed_;
+}
+- (void) setHasLLimitRed:(BOOL) value_ {
+  hasLLimitRed_ = !!value_;
+}
+@synthesize lLimitRed;
+- (BOOL) hasLLeagueFee {
+  return !!hasLLeagueFee_;
+}
+- (void) setHasLLeagueFee:(BOOL) value_ {
+  hasLLeagueFee_ = !!value_;
+}
+@synthesize lLeagueFee;
+- (BOOL) hasLPlayerMinBuyin {
+  return !!hasLPlayerMinBuyin_;
+}
+- (void) setHasLPlayerMinBuyin:(BOOL) value_ {
+  hasLPlayerMinBuyin_ = !!value_;
+}
+@synthesize lPlayerMinBuyin;
+- (BOOL) hasLBankerMinBuyin {
+  return !!hasLBankerMinBuyin_;
+}
+- (void) setHasLBankerMinBuyin:(BOOL) value_ {
+  hasLBankerMinBuyin_ = !!value_;
+}
+@synthesize lBankerMinBuyin;
+- (id) init {
+  if ((self = [super init])) {
+    self.lLimitRed = 0L;
+    self.lLeagueFee = 0L;
+    self.lPlayerMinBuyin = 0L;
+    self.lBankerMinBuyin = 0L;
+  }
+  return self;
+}
+static CowBoyLimitRedSetting* defaultCowBoyLimitRedSettingInstance = nil;
++ (void) initialize {
+  if (self == [CowBoyLimitRedSetting class]) {
+    defaultCowBoyLimitRedSettingInstance = [[CowBoyLimitRedSetting alloc] init];
+  }
+}
++ (CowBoyLimitRedSetting*) defaultInstance {
+  return defaultCowBoyLimitRedSettingInstance;
+}
+- (CowBoyLimitRedSetting*) defaultInstance {
+  return defaultCowBoyLimitRedSettingInstance;
+}
+- (BOOL) isInitialized {
+  if (!self.hasLLimitRed) {
+    return NO;
+  }
+  return YES;
+}
+- (void) writeToCodedOutputStream:(PBCodedOutputStream*) output {
+  if (self.hasLLimitRed) {
+    [output writeInt64:1 value:self.lLimitRed];
+  }
+  if (self.hasLLeagueFee) {
+    [output writeInt64:2 value:self.lLeagueFee];
+  }
+  if (self.hasLPlayerMinBuyin) {
+    [output writeInt64:3 value:self.lPlayerMinBuyin];
+  }
+  if (self.hasLBankerMinBuyin) {
+    [output writeInt64:4 value:self.lBankerMinBuyin];
+  }
+  [self.unknownFields writeToCodedOutputStream:output];
+}
+- (SInt32) serializedSize {
+  __block SInt32 size_ = memoizedSerializedSize;
+  if (size_ != -1) {
+    return size_;
+  }
+
+  size_ = 0;
+  if (self.hasLLimitRed) {
+    size_ += computeInt64Size(1, self.lLimitRed);
+  }
+  if (self.hasLLeagueFee) {
+    size_ += computeInt64Size(2, self.lLeagueFee);
+  }
+  if (self.hasLPlayerMinBuyin) {
+    size_ += computeInt64Size(3, self.lPlayerMinBuyin);
+  }
+  if (self.hasLBankerMinBuyin) {
+    size_ += computeInt64Size(4, self.lBankerMinBuyin);
+  }
+  size_ += self.unknownFields.serializedSize;
+  memoizedSerializedSize = size_;
+  return size_;
+}
++ (CowBoyLimitRedSetting*) parseFromData:(NSData*) data {
+  return (CowBoyLimitRedSetting*)[[[CowBoyLimitRedSetting builder] mergeFromData:data] build];
+}
++ (CowBoyLimitRedSetting*) parseFromData:(NSData*) data extensionRegistry:(PBExtensionRegistry*) extensionRegistry {
+  return (CowBoyLimitRedSetting*)[[[CowBoyLimitRedSetting builder] mergeFromData:data extensionRegistry:extensionRegistry] build];
+}
++ (CowBoyLimitRedSetting*) parseFromInputStream:(NSInputStream*) input {
+  return (CowBoyLimitRedSetting*)[[[CowBoyLimitRedSetting builder] mergeFromInputStream:input] build];
+}
++ (CowBoyLimitRedSetting*) parseFromInputStream:(NSInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry {
+  return (CowBoyLimitRedSetting*)[[[CowBoyLimitRedSetting builder] mergeFromInputStream:input extensionRegistry:extensionRegistry] build];
+}
++ (CowBoyLimitRedSetting*) parseFromCodedInputStream:(PBCodedInputStream*) input {
+  return (CowBoyLimitRedSetting*)[[[CowBoyLimitRedSetting builder] mergeFromCodedInputStream:input] build];
+}
++ (CowBoyLimitRedSetting*) parseFromCodedInputStream:(PBCodedInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry {
+  return (CowBoyLimitRedSetting*)[[[CowBoyLimitRedSetting builder] mergeFromCodedInputStream:input extensionRegistry:extensionRegistry] build];
+}
++ (CowBoyLimitRedSettingBuilder*) builder {
+  return [[CowBoyLimitRedSettingBuilder alloc] init];
+}
++ (CowBoyLimitRedSettingBuilder*) builderWithPrototype:(CowBoyLimitRedSetting*) prototype {
+  return [[CowBoyLimitRedSetting builder] mergeFrom:prototype];
+}
+- (CowBoyLimitRedSettingBuilder*) builder {
+  return [CowBoyLimitRedSetting builder];
+}
+- (CowBoyLimitRedSettingBuilder*) toBuilder {
+  return [CowBoyLimitRedSetting builderWithPrototype:self];
+}
+- (void) writeDescriptionTo:(NSMutableString*) output withIndent:(NSString*) indent {
+  if (self.hasLLimitRed) {
+    [output appendFormat:@"%@%@: %@\n", indent, @"lLimitRed", [NSNumber numberWithLongLong:self.lLimitRed]];
+  }
+  if (self.hasLLeagueFee) {
+    [output appendFormat:@"%@%@: %@\n", indent, @"lLeagueFee", [NSNumber numberWithLongLong:self.lLeagueFee]];
+  }
+  if (self.hasLPlayerMinBuyin) {
+    [output appendFormat:@"%@%@: %@\n", indent, @"lPlayerMinBuyin", [NSNumber numberWithLongLong:self.lPlayerMinBuyin]];
+  }
+  if (self.hasLBankerMinBuyin) {
+    [output appendFormat:@"%@%@: %@\n", indent, @"lBankerMinBuyin", [NSNumber numberWithLongLong:self.lBankerMinBuyin]];
+  }
+  [self.unknownFields writeDescriptionTo:output withIndent:indent];
+}
+- (BOOL) isEqual:(id)other {
+  if (other == self) {
+    return YES;
+  }
+  if (![other isKindOfClass:[CowBoyLimitRedSetting class]]) {
+    return NO;
+  }
+  CowBoyLimitRedSetting *otherMessage = other;
+  return
+      self.hasLLimitRed == otherMessage.hasLLimitRed &&
+      (!self.hasLLimitRed || self.lLimitRed == otherMessage.lLimitRed) &&
+      self.hasLLeagueFee == otherMessage.hasLLeagueFee &&
+      (!self.hasLLeagueFee || self.lLeagueFee == otherMessage.lLeagueFee) &&
+      self.hasLPlayerMinBuyin == otherMessage.hasLPlayerMinBuyin &&
+      (!self.hasLPlayerMinBuyin || self.lPlayerMinBuyin == otherMessage.lPlayerMinBuyin) &&
+      self.hasLBankerMinBuyin == otherMessage.hasLBankerMinBuyin &&
+      (!self.hasLBankerMinBuyin || self.lBankerMinBuyin == otherMessage.lBankerMinBuyin) &&
+      (self.unknownFields == otherMessage.unknownFields || (self.unknownFields != nil && [self.unknownFields isEqual:otherMessage.unknownFields]));
+}
+- (NSUInteger) hash {
+  __block NSUInteger hashCode = 7;
+  if (self.hasLLimitRed) {
+    hashCode = hashCode * 31 + [[NSNumber numberWithLongLong:self.lLimitRed] hash];
+  }
+  if (self.hasLLeagueFee) {
+    hashCode = hashCode * 31 + [[NSNumber numberWithLongLong:self.lLeagueFee] hash];
+  }
+  if (self.hasLPlayerMinBuyin) {
+    hashCode = hashCode * 31 + [[NSNumber numberWithLongLong:self.lPlayerMinBuyin] hash];
+  }
+  if (self.hasLBankerMinBuyin) {
+    hashCode = hashCode * 31 + [[NSNumber numberWithLongLong:self.lBankerMinBuyin] hash];
+  }
+  hashCode = hashCode * 31 + [self.unknownFields hash];
+  return hashCode;
+}
+@end
+
+@interface CowBoyLimitRedSettingBuilder()
+@property (strong) CowBoyLimitRedSetting* result;
+@end
+
+@implementation CowBoyLimitRedSettingBuilder
+@synthesize result;
+- (id) init {
+  if ((self = [super init])) {
+    self.result = [[CowBoyLimitRedSetting alloc] init];
+  }
+  return self;
+}
+- (PBGeneratedMessage*) internalGetResult {
+  return result;
+}
+- (CowBoyLimitRedSettingBuilder*) clear {
+  self.result = [[CowBoyLimitRedSetting alloc] init];
+  return self;
+}
+- (CowBoyLimitRedSettingBuilder*) clone {
+  return [CowBoyLimitRedSetting builderWithPrototype:result];
+}
+- (CowBoyLimitRedSetting*) defaultInstance {
+  return [CowBoyLimitRedSetting defaultInstance];
+}
+- (CowBoyLimitRedSetting*) build {
+  [self checkInitialized];
+  return [self buildPartial];
+}
+- (CowBoyLimitRedSetting*) buildPartial {
+  CowBoyLimitRedSetting* returnMe = result;
+  self.result = nil;
+  return returnMe;
+}
+- (CowBoyLimitRedSettingBuilder*) mergeFrom:(CowBoyLimitRedSetting*) other {
+  if (other == [CowBoyLimitRedSetting defaultInstance]) {
+    return self;
+  }
+  if (other.hasLLimitRed) {
+    [self setLLimitRed:other.lLimitRed];
+  }
+  if (other.hasLLeagueFee) {
+    [self setLLeagueFee:other.lLeagueFee];
+  }
+  if (other.hasLPlayerMinBuyin) {
+    [self setLPlayerMinBuyin:other.lPlayerMinBuyin];
+  }
+  if (other.hasLBankerMinBuyin) {
+    [self setLBankerMinBuyin:other.lBankerMinBuyin];
+  }
+  [self mergeUnknownFields:other.unknownFields];
+  return self;
+}
+- (CowBoyLimitRedSettingBuilder*) mergeFromCodedInputStream:(PBCodedInputStream*) input {
+  return [self mergeFromCodedInputStream:input extensionRegistry:[PBExtensionRegistry emptyRegistry]];
+}
+- (CowBoyLimitRedSettingBuilder*) mergeFromCodedInputStream:(PBCodedInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry {
+  PBUnknownFieldSetBuilder* unknownFields = [PBUnknownFieldSet builderWithUnknownFields:self.unknownFields];
+  while (YES) {
+    SInt32 tag = [input readTag];
+    switch (tag) {
+      case 0:
+        [self setUnknownFields:[unknownFields build]];
+        return self;
+      default: {
+        if (![self parseUnknownField:input unknownFields:unknownFields extensionRegistry:extensionRegistry tag:tag]) {
+          [self setUnknownFields:[unknownFields build]];
+          return self;
+        }
+        break;
+      }
+      case 8: {
+        [self setLLimitRed:[input readInt64]];
+        break;
+      }
+      case 16: {
+        [self setLLeagueFee:[input readInt64]];
+        break;
+      }
+      case 24: {
+        [self setLPlayerMinBuyin:[input readInt64]];
+        break;
+      }
+      case 32: {
+        [self setLBankerMinBuyin:[input readInt64]];
+        break;
+      }
+    }
+  }
+}
+- (BOOL) hasLLimitRed {
+  return result.hasLLimitRed;
+}
+- (SInt64) lLimitRed {
+  return result.lLimitRed;
+}
+- (CowBoyLimitRedSettingBuilder*) setLLimitRed:(SInt64) value {
+  result.hasLLimitRed = YES;
+  result.lLimitRed = value;
+  return self;
+}
+- (CowBoyLimitRedSettingBuilder*) clearLLimitRed {
+  result.hasLLimitRed = NO;
+  result.lLimitRed = 0L;
+  return self;
+}
+- (BOOL) hasLLeagueFee {
+  return result.hasLLeagueFee;
+}
+- (SInt64) lLeagueFee {
+  return result.lLeagueFee;
+}
+- (CowBoyLimitRedSettingBuilder*) setLLeagueFee:(SInt64) value {
+  result.hasLLeagueFee = YES;
+  result.lLeagueFee = value;
+  return self;
+}
+- (CowBoyLimitRedSettingBuilder*) clearLLeagueFee {
+  result.hasLLeagueFee = NO;
+  result.lLeagueFee = 0L;
+  return self;
+}
+- (BOOL) hasLPlayerMinBuyin {
+  return result.hasLPlayerMinBuyin;
+}
+- (SInt64) lPlayerMinBuyin {
+  return result.lPlayerMinBuyin;
+}
+- (CowBoyLimitRedSettingBuilder*) setLPlayerMinBuyin:(SInt64) value {
+  result.hasLPlayerMinBuyin = YES;
+  result.lPlayerMinBuyin = value;
+  return self;
+}
+- (CowBoyLimitRedSettingBuilder*) clearLPlayerMinBuyin {
+  result.hasLPlayerMinBuyin = NO;
+  result.lPlayerMinBuyin = 0L;
+  return self;
+}
+- (BOOL) hasLBankerMinBuyin {
+  return result.hasLBankerMinBuyin;
+}
+- (SInt64) lBankerMinBuyin {
+  return result.lBankerMinBuyin;
+}
+- (CowBoyLimitRedSettingBuilder*) setLBankerMinBuyin:(SInt64) value {
+  result.hasLBankerMinBuyin = YES;
+  result.lBankerMinBuyin = value;
+  return self;
+}
+- (CowBoyLimitRedSettingBuilder*) clearLBankerMinBuyin {
+  result.hasLBankerMinBuyin = NO;
+  result.lBankerMinBuyin = 0L;
+  return self;
+}
+@end
+
+@interface CowBoyGameRoomSetting ()
+@property (strong) PBAppendableArray * vDurationsArray;
+@property (strong) PBAppendableArray * vLimitRedsArray;
+@property (strong) NSMutableArray * vCowBoyLimitRedSettingsArray;
+@end
+
+@implementation CowBoyGameRoomSetting
+
+@synthesize vDurationsArray;
+@dynamic vDurations;
+@synthesize vLimitRedsArray;
+@dynamic vLimitReds;
+@synthesize vCowBoyLimitRedSettingsArray;
+@dynamic vCowBoyLimitRedSettings;
+- (id) init {
+  if ((self = [super init])) {
+  }
+  return self;
+}
+static CowBoyGameRoomSetting* defaultCowBoyGameRoomSettingInstance = nil;
++ (void) initialize {
+  if (self == [CowBoyGameRoomSetting class]) {
+    defaultCowBoyGameRoomSettingInstance = [[CowBoyGameRoomSetting alloc] init];
+  }
+}
++ (CowBoyGameRoomSetting*) defaultInstance {
+  return defaultCowBoyGameRoomSettingInstance;
+}
+- (CowBoyGameRoomSetting*) defaultInstance {
+  return defaultCowBoyGameRoomSettingInstance;
+}
+- (PBArray *)vDurations {
+  return vDurationsArray;
+}
+- (SInt64)vDurationsAtIndex:(NSUInteger)index {
+  return [vDurationsArray int64AtIndex:index];
+}
+- (PBArray *)vLimitReds {
+  return vLimitRedsArray;
+}
+- (SInt64)vLimitRedsAtIndex:(NSUInteger)index {
+  return [vLimitRedsArray int64AtIndex:index];
+}
+- (NSArray *)vCowBoyLimitRedSettings {
+  return vCowBoyLimitRedSettingsArray;
+}
+- (CowBoyLimitRedSetting*)vCowBoyLimitRedSettingsAtIndex:(NSUInteger)index {
+  return [vCowBoyLimitRedSettingsArray objectAtIndex:index];
+}
+- (BOOL) isInitialized {
+  __block BOOL isInitvCowBoyLimitRedSettings = YES;
+   [self.vCowBoyLimitRedSettings enumerateObjectsUsingBlock:^(CowBoyLimitRedSetting *element, NSUInteger idx, BOOL *stop) {
+    if (!element.isInitialized) {
+      isInitvCowBoyLimitRedSettings = NO;
+      *stop = YES;
+    }
+  }];
+  if (!isInitvCowBoyLimitRedSettings) return isInitvCowBoyLimitRedSettings;
+  return YES;
+}
+- (void) writeToCodedOutputStream:(PBCodedOutputStream*) output {
+  const NSUInteger vDurationsArrayCount = self.vDurationsArray.count;
+  if (vDurationsArrayCount > 0) {
+    const SInt64 *values = (const SInt64 *)self.vDurationsArray.data;
+    for (NSUInteger i = 0; i < vDurationsArrayCount; ++i) {
+      [output writeInt64:1 value:values[i]];
+    }
+  }
+  const NSUInteger vLimitRedsArrayCount = self.vLimitRedsArray.count;
+  if (vLimitRedsArrayCount > 0) {
+    const SInt64 *values = (const SInt64 *)self.vLimitRedsArray.data;
+    for (NSUInteger i = 0; i < vLimitRedsArrayCount; ++i) {
+      [output writeInt64:2 value:values[i]];
+    }
+  }
+  [self.vCowBoyLimitRedSettingsArray enumerateObjectsUsingBlock:^(CowBoyLimitRedSetting *element, NSUInteger idx, BOOL *stop) {
+    [output writeMessage:3 value:element];
+  }];
+  [self.unknownFields writeToCodedOutputStream:output];
+}
+- (SInt32) serializedSize {
+  __block SInt32 size_ = memoizedSerializedSize;
+  if (size_ != -1) {
+    return size_;
+  }
+
+  size_ = 0;
+  {
+    __block SInt32 dataSize = 0;
+    const NSUInteger count = self.vDurationsArray.count;
+    const SInt64 *values = (const SInt64 *)self.vDurationsArray.data;
+    for (NSUInteger i = 0; i < count; ++i) {
+      dataSize += computeInt64SizeNoTag(values[i]);
+    }
+    size_ += dataSize;
+    size_ += (SInt32)(1 * count);
+  }
+  {
+    __block SInt32 dataSize = 0;
+    const NSUInteger count = self.vLimitRedsArray.count;
+    const SInt64 *values = (const SInt64 *)self.vLimitRedsArray.data;
+    for (NSUInteger i = 0; i < count; ++i) {
+      dataSize += computeInt64SizeNoTag(values[i]);
+    }
+    size_ += dataSize;
+    size_ += (SInt32)(1 * count);
+  }
+  [self.vCowBoyLimitRedSettingsArray enumerateObjectsUsingBlock:^(CowBoyLimitRedSetting *element, NSUInteger idx, BOOL *stop) {
+    size_ += computeMessageSize(3, element);
+  }];
+  size_ += self.unknownFields.serializedSize;
+  memoizedSerializedSize = size_;
+  return size_;
+}
++ (CowBoyGameRoomSetting*) parseFromData:(NSData*) data {
+  return (CowBoyGameRoomSetting*)[[[CowBoyGameRoomSetting builder] mergeFromData:data] build];
+}
++ (CowBoyGameRoomSetting*) parseFromData:(NSData*) data extensionRegistry:(PBExtensionRegistry*) extensionRegistry {
+  return (CowBoyGameRoomSetting*)[[[CowBoyGameRoomSetting builder] mergeFromData:data extensionRegistry:extensionRegistry] build];
+}
++ (CowBoyGameRoomSetting*) parseFromInputStream:(NSInputStream*) input {
+  return (CowBoyGameRoomSetting*)[[[CowBoyGameRoomSetting builder] mergeFromInputStream:input] build];
+}
++ (CowBoyGameRoomSetting*) parseFromInputStream:(NSInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry {
+  return (CowBoyGameRoomSetting*)[[[CowBoyGameRoomSetting builder] mergeFromInputStream:input extensionRegistry:extensionRegistry] build];
+}
++ (CowBoyGameRoomSetting*) parseFromCodedInputStream:(PBCodedInputStream*) input {
+  return (CowBoyGameRoomSetting*)[[[CowBoyGameRoomSetting builder] mergeFromCodedInputStream:input] build];
+}
++ (CowBoyGameRoomSetting*) parseFromCodedInputStream:(PBCodedInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry {
+  return (CowBoyGameRoomSetting*)[[[CowBoyGameRoomSetting builder] mergeFromCodedInputStream:input extensionRegistry:extensionRegistry] build];
+}
++ (CowBoyGameRoomSettingBuilder*) builder {
+  return [[CowBoyGameRoomSettingBuilder alloc] init];
+}
++ (CowBoyGameRoomSettingBuilder*) builderWithPrototype:(CowBoyGameRoomSetting*) prototype {
+  return [[CowBoyGameRoomSetting builder] mergeFrom:prototype];
+}
+- (CowBoyGameRoomSettingBuilder*) builder {
+  return [CowBoyGameRoomSetting builder];
+}
+- (CowBoyGameRoomSettingBuilder*) toBuilder {
+  return [CowBoyGameRoomSetting builderWithPrototype:self];
+}
+- (void) writeDescriptionTo:(NSMutableString*) output withIndent:(NSString*) indent {
+  [self.vDurationsArray enumerateObjectsUsingBlock:^(id obj, NSUInteger idx, BOOL *stop) {
+    [output appendFormat:@"%@%@: %@\n", indent, @"vDurations", obj];
+  }];
+  [self.vLimitRedsArray enumerateObjectsUsingBlock:^(id obj, NSUInteger idx, BOOL *stop) {
+    [output appendFormat:@"%@%@: %@\n", indent, @"vLimitReds", obj];
+  }];
+  [self.vCowBoyLimitRedSettingsArray enumerateObjectsUsingBlock:^(CowBoyLimitRedSetting *element, NSUInteger idx, BOOL *stop) {
+    [output appendFormat:@"%@%@ {\n", indent, @"vCowBoyLimitRedSettings"];
+    [element writeDescriptionTo:output
+                     withIndent:[NSString stringWithFormat:@"%@  ", indent]];
+    [output appendFormat:@"%@}\n", indent];
+  }];
+  [self.unknownFields writeDescriptionTo:output withIndent:indent];
+}
+- (BOOL) isEqual:(id)other {
+  if (other == self) {
+    return YES;
+  }
+  if (![other isKindOfClass:[CowBoyGameRoomSetting class]]) {
+    return NO;
+  }
+  CowBoyGameRoomSetting *otherMessage = other;
+  return
+      [self.vDurationsArray isEqualToArray:otherMessage.vDurationsArray] &&
+      [self.vLimitRedsArray isEqualToArray:otherMessage.vLimitRedsArray] &&
+      [self.vCowBoyLimitRedSettingsArray isEqualToArray:otherMessage.vCowBoyLimitRedSettingsArray] &&
+      (self.unknownFields == otherMessage.unknownFields || (self.unknownFields != nil && [self.unknownFields isEqual:otherMessage.unknownFields]));
+}
+- (NSUInteger) hash {
+  __block NSUInteger hashCode = 7;
+  [self.vDurationsArray enumerateObjectsUsingBlock:^(id obj, NSUInteger idx, BOOL *stop) {
+    hashCode = hashCode * 31 + [obj longValue];
+  }];
+  [self.vLimitRedsArray enumerateObjectsUsingBlock:^(id obj, NSUInteger idx, BOOL *stop) {
+    hashCode = hashCode * 31 + [obj longValue];
+  }];
+  [self.vCowBoyLimitRedSettingsArray enumerateObjectsUsingBlock:^(CowBoyLimitRedSetting *element, NSUInteger idx, BOOL *stop) {
+    hashCode = hashCode * 31 + [element hash];
+  }];
+  hashCode = hashCode * 31 + [self.unknownFields hash];
+  return hashCode;
+}
+@end
+
+@interface CowBoyGameRoomSettingBuilder()
+@property (strong) CowBoyGameRoomSetting* result;
+@end
+
+@implementation CowBoyGameRoomSettingBuilder
+@synthesize result;
+- (id) init {
+  if ((self = [super init])) {
+    self.result = [[CowBoyGameRoomSetting alloc] init];
+  }
+  return self;
+}
+- (PBGeneratedMessage*) internalGetResult {
+  return result;
+}
+- (CowBoyGameRoomSettingBuilder*) clear {
+  self.result = [[CowBoyGameRoomSetting alloc] init];
+  return self;
+}
+- (CowBoyGameRoomSettingBuilder*) clone {
+  return [CowBoyGameRoomSetting builderWithPrototype:result];
+}
+- (CowBoyGameRoomSetting*) defaultInstance {
+  return [CowBoyGameRoomSetting defaultInstance];
+}
+- (CowBoyGameRoomSetting*) build {
+  [self checkInitialized];
+  return [self buildPartial];
+}
+- (CowBoyGameRoomSetting*) buildPartial {
+  CowBoyGameRoomSetting* returnMe = result;
+  self.result = nil;
+  return returnMe;
+}
+- (CowBoyGameRoomSettingBuilder*) mergeFrom:(CowBoyGameRoomSetting*) other {
+  if (other == [CowBoyGameRoomSetting defaultInstance]) {
+    return self;
+  }
+  if (other.vDurationsArray.count > 0) {
+    if (result.vDurationsArray == nil) {
+      result.vDurationsArray = [other.vDurationsArray copy];
+    } else {
+      [result.vDurationsArray appendArray:other.vDurationsArray];
+    }
+  }
+  if (other.vLimitRedsArray.count > 0) {
+    if (result.vLimitRedsArray == nil) {
+      result.vLimitRedsArray = [other.vLimitRedsArray copy];
+    } else {
+      [result.vLimitRedsArray appendArray:other.vLimitRedsArray];
+    }
+  }
+  if (other.vCowBoyLimitRedSettingsArray.count > 0) {
+    if (result.vCowBoyLimitRedSettingsArray == nil) {
+      result.vCowBoyLimitRedSettingsArray = [[NSMutableArray alloc] initWithArray:other.vCowBoyLimitRedSettingsArray];
+    } else {
+      [result.vCowBoyLimitRedSettingsArray addObjectsFromArray:other.vCowBoyLimitRedSettingsArray];
+    }
+  }
+  [self mergeUnknownFields:other.unknownFields];
+  return self;
+}
+- (CowBoyGameRoomSettingBuilder*) mergeFromCodedInputStream:(PBCodedInputStream*) input {
+  return [self mergeFromCodedInputStream:input extensionRegistry:[PBExtensionRegistry emptyRegistry]];
+}
+- (CowBoyGameRoomSettingBuilder*) mergeFromCodedInputStream:(PBCodedInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry {
+  PBUnknownFieldSetBuilder* unknownFields = [PBUnknownFieldSet builderWithUnknownFields:self.unknownFields];
+  while (YES) {
+    SInt32 tag = [input readTag];
+    switch (tag) {
+      case 0:
+        [self setUnknownFields:[unknownFields build]];
+        return self;
+      default: {
+        if (![self parseUnknownField:input unknownFields:unknownFields extensionRegistry:extensionRegistry tag:tag]) {
+          [self setUnknownFields:[unknownFields build]];
+          return self;
+        }
+        break;
+      }
+      case 8: {
+        [self addVDurations:[input readInt64]];
+        break;
+      }
+      case 16: {
+        [self addVLimitReds:[input readInt64]];
+        break;
+      }
+      case 26: {
+        CowBoyLimitRedSettingBuilder* subBuilder = [CowBoyLimitRedSetting builder];
+        [input readMessage:subBuilder extensionRegistry:extensionRegistry];
+        [self addVCowBoyLimitRedSettings:[subBuilder buildPartial]];
+        break;
+      }
+    }
+  }
+}
+- (PBAppendableArray *)vDurations {
+  return result.vDurationsArray;
+}
+- (SInt64)vDurationsAtIndex:(NSUInteger)index {
+  return [result vDurationsAtIndex:index];
+}
+- (CowBoyGameRoomSettingBuilder *)addVDurations:(SInt64)value {
+  if (result.vDurationsArray == nil) {
+    result.vDurationsArray = [PBAppendableArray arrayWithValueType:PBArrayValueTypeInt64];
+  }
+  [result.vDurationsArray addInt64:value];
+  return self;
+}
+- (CowBoyGameRoomSettingBuilder *)setVDurationsArray:(NSArray *)array {
+  result.vDurationsArray = [PBAppendableArray arrayWithArray:array valueType:PBArrayValueTypeInt64];
+  return self;
+}
+- (CowBoyGameRoomSettingBuilder *)setVDurationsValues:(const SInt64 *)values count:(NSUInteger)count {
+  result.vDurationsArray = [PBAppendableArray arrayWithValues:values count:count valueType:PBArrayValueTypeInt64];
+  return self;
+}
+- (CowBoyGameRoomSettingBuilder *)clearVDurations {
+  result.vDurationsArray = nil;
+  return self;
+}
+- (PBAppendableArray *)vLimitReds {
+  return result.vLimitRedsArray;
+}
+- (SInt64)vLimitRedsAtIndex:(NSUInteger)index {
+  return [result vLimitRedsAtIndex:index];
+}
+- (CowBoyGameRoomSettingBuilder *)addVLimitReds:(SInt64)value {
+  if (result.vLimitRedsArray == nil) {
+    result.vLimitRedsArray = [PBAppendableArray arrayWithValueType:PBArrayValueTypeInt64];
+  }
+  [result.vLimitRedsArray addInt64:value];
+  return self;
+}
+- (CowBoyGameRoomSettingBuilder *)setVLimitRedsArray:(NSArray *)array {
+  result.vLimitRedsArray = [PBAppendableArray arrayWithArray:array valueType:PBArrayValueTypeInt64];
+  return self;
+}
+- (CowBoyGameRoomSettingBuilder *)setVLimitRedsValues:(const SInt64 *)values count:(NSUInteger)count {
+  result.vLimitRedsArray = [PBAppendableArray arrayWithValues:values count:count valueType:PBArrayValueTypeInt64];
+  return self;
+}
+- (CowBoyGameRoomSettingBuilder *)clearVLimitReds {
+  result.vLimitRedsArray = nil;
+  return self;
+}
+- (NSMutableArray *)vCowBoyLimitRedSettings {
+  return result.vCowBoyLimitRedSettingsArray;
+}
+- (CowBoyLimitRedSetting*)vCowBoyLimitRedSettingsAtIndex:(NSUInteger)index {
+  return [result vCowBoyLimitRedSettingsAtIndex:index];
+}
+- (CowBoyGameRoomSettingBuilder *)addVCowBoyLimitRedSettings:(CowBoyLimitRedSetting*)value {
+  if (result.vCowBoyLimitRedSettingsArray == nil) {
+    result.vCowBoyLimitRedSettingsArray = [[NSMutableArray alloc]init];
+  }
+  [result.vCowBoyLimitRedSettingsArray addObject:value];
+  return self;
+}
+- (CowBoyGameRoomSettingBuilder *)setVCowBoyLimitRedSettingsArray:(NSArray *)array {
+  result.vCowBoyLimitRedSettingsArray = [[NSMutableArray alloc]initWithArray:array];
+  return self;
+}
+- (CowBoyGameRoomSettingBuilder *)clearVCowBoyLimitRedSettings {
+  result.vCowBoyLimitRedSettingsArray = nil;
+  return self;
+}
+@end
+
 @interface PoolInfo ()
 @property SInt64 uuid;
 @property SInt32 iPotType;

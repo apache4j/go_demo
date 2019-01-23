@@ -374,8 +374,12 @@
 @class CowBoyGameRoomInfoBuilder;
 @class CowBoyGameRoomPushMsg;
 @class CowBoyGameRoomPushMsgBuilder;
+@class CowBoyGameRoomSetting;
+@class CowBoyGameRoomSettingBuilder;
 @class CowBoyHandResultInfo;
 @class CowBoyHandResultInfoBuilder;
+@class CowBoyLimitRedSetting;
+@class CowBoyLimitRedSettingBuilder;
 @class CowBoyOddsAndLimitInfo;
 @class CowBoyOddsAndLimitInfoBuilder;
 @class CowBoyOddsAndLimitInfos;

@@ -31,6 +31,10 @@
 @class CmdResultBuilder;
 @class CowBoyGameRoomBaseInfo;
 @class CowBoyGameRoomBaseInfoBuilder;
+@class CowBoyGameRoomSetting;
+@class CowBoyGameRoomSettingBuilder;
+@class CowBoyLimitRedSetting;
+@class CowBoyLimitRedSettingBuilder;
 @class CowBoyOddsAndLimitInfo;
 @class CowBoyOddsAndLimitInfoBuilder;
 @class CowBoyOddsAndLimitInfos;

@@ -338,6 +338,10 @@
 @class CmdResultBuilder;
 @class CowBoyGameRoomBaseInfo;
 @class CowBoyGameRoomBaseInfoBuilder;
+@class CowBoyGameRoomSetting;
+@class CowBoyGameRoomSettingBuilder;
+@class CowBoyLimitRedSetting;
+@class CowBoyLimitRedSettingBuilder;
 @class CowBoyOddsAndLimitInfo;
 @class CowBoyOddsAndLimitInfoBuilder;
 @class CowBoyOddsAndLimitInfos;
@@ -1937,6 +1941,7 @@ BOOL INSURANCE_STATUSIsValidValue(INSURANCE_STATUS value);
   BOOL hasITableThemeOrdinal_:1;
   BOOL hasIOffstagingLevel_:1;
   BOOL hasStCrbGameRoomSetting_:1;
+  BOOL hasStCowBoyGameRoomSetting_:1;
   SInt32 iMaxInGameUserInfo;
   SInt32 iSimultaneousPlays;
   SInt32 iKickOff;
@@ -1952,6 +1957,7 @@ BOOL INSURANCE_STATUSIsValidValue(INSURANCE_STATUS value);
   SInt32 iTableThemeOrdinal;
   SInt32 iOffstagingLevel;
   CrbGameRoomSetting* stCrbGameRoomSetting;
+  CowBoyGameRoomSetting* stCowBoyGameRoomSetting;
   PBAppendableArray * vPlayDurationArray;
   PBAppendableArray * vSbsArray;
   PBAppendableArray * vOmahaSbsArray;
@@ -1981,6 +1987,7 @@ BOOL INSURANCE_STATUSIsValidValue(INSURANCE_STATUS value);
 - (BOOL) hasITableThemeOrdinal;
 - (BOOL) hasIOffstagingLevel;
 - (BOOL) hasStCrbGameRoomSetting;
+- (BOOL) hasStCowBoyGameRoomSetting;
 @property (readonly) SInt32 iMaxInGameUserInfo;
 @property (readonly) SInt32 iSimultaneousPlays;
 @property (readonly) SInt32 iKickOff;
@@ -2009,6 +2016,7 @@ BOOL INSURANCE_STATUSIsValidValue(INSURANCE_STATUS value);
 @property (readonly, strong) PBArray * vOmahaSbs;
 @property (readonly, strong) PBArray * vShortAntes;
 @property (readonly, strong) CrbGameRoomSetting* stCrbGameRoomSetting;
+@property (readonly, strong) CowBoyGameRoomSetting* stCowBoyGameRoomSetting;
 - (SInt32)vSbsAtIndex:(NSUInteger)index;
 - (SInt64)vPlayDurationAtIndex:(NSUInteger)index;
 - (SNGBlindsStructure*)vSngblindsStructuresAtIndex:(NSUInteger)index;
@@ -2216,6 +2224,13 @@ BOOL INSURANCE_STATUSIsValidValue(INSURANCE_STATUS value);
 - (DefaultSettingInfoNetBuilder*) setStCrbGameRoomSettingBuilder:(CrbGameRoomSettingBuilder*) builderForValue;
 - (DefaultSettingInfoNetBuilder*) mergeStCrbGameRoomSetting:(CrbGameRoomSetting*) value;
 - (DefaultSettingInfoNetBuilder*) clearStCrbGameRoomSetting;
+
+- (BOOL) hasStCowBoyGameRoomSetting;
+- (CowBoyGameRoomSetting*) stCowBoyGameRoomSetting;
+- (DefaultSettingInfoNetBuilder*) setStCowBoyGameRoomSetting:(CowBoyGameRoomSetting*) value;
+- (DefaultSettingInfoNetBuilder*) setStCowBoyGameRoomSettingBuilder:(CowBoyGameRoomSettingBuilder*) builderForValue;
+- (DefaultSettingInfoNetBuilder*) mergeStCowBoyGameRoomSetting:(CowBoyGameRoomSetting*) value;
+- (DefaultSettingInfoNetBuilder*) clearStCowBoyGameRoomSetting;
 @end
 
 @interface GlobalDefaultSettingInfoNet : PBGeneratedMessage {

@@ -849,6 +849,21 @@ enum BET_POSITION{
     BET_POSITION_WIN_CARD_FOUR_OF_A_KIND_OR_STRAIGHT_FLUSH_OR_ROYAL_FLUSH = 25;  // 金刚or四条、同花顺、皇家同花顺
 };
 
+//德州牛仔最小限红阶梯
+message CowBoyLimitRedSetting{
+    required int64 lLimitRed= 1;                                         //最小限红
+    optional int64 lLeagueFee = 2;                                       //联盟局收取钻石数
+    optional int64 lPlayerMinBuyin = 3;                                  //玩家最低带入
+    optional int64 lBankerMinBuyin = 4;                                  //庄家家最低带入
+};
+
+//德州牛仔创建房间设置
+message CowBoyGameRoomSetting {
+    repeated int64 vDurations = 1;                                       // 牌局持续时间列表，按秒计
+    repeated int64 vLimitReds = 2;                                       // 最小限红列表
+    repeated CowBoyLimitRedSetting vCowBoyLimitRedSettings = 3;          // 收费标准，及玩家庄家最低带入                
+}
+
 // 每道牌的牌型
 enum POKER_PATTERN_TYPE {
     POKER_PATTERN_TYPE_HIGH_CARD=1;
