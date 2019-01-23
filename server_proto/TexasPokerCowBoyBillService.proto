@@ -152,3 +152,4 @@ service CowBoyBillService {
 };
 
 option java_generic_services = true;
+
