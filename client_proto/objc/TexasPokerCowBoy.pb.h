@@ -1369,6 +1369,7 @@ BOOL WIN_STATEIsValidValue(WIN_STATE value);
   BOOL hasBBuyin_:1;
   BOOL hasBWaitingBuyinConfirmation_:1;
   BOOL hasIHandsSinceLastBet_:1;
+  BOOL hasIIsOnTable_:1;
   BOOL hasStUserBaseInfoNet_:1;
   BOOL hasStCowBoyBetInfos_:1;
   SInt64 lRoomId;
@@ -1380,6 +1381,7 @@ BOOL WIN_STATEIsValidValue(WIN_STATE value);
   SInt32 bBuyin;
   SInt32 bWaitingBuyinConfirmation;
   SInt32 iHandsSinceLastBet;
+  SInt32 iIsOnTable;
   UserBaseInfoNet* stUserBaseInfoNet;
   CowBoyBetInfos* stCowBoyBetInfos;
 }
@@ -1394,6 +1396,7 @@ BOOL WIN_STATEIsValidValue(WIN_STATE value);
 - (BOOL) hasLCurrentHandWinChip;
 - (BOOL) hasStCowBoyBetInfos;
 - (BOOL) hasIHandsSinceLastBet;
+- (BOOL) hasIIsOnTable;
 @property (readonly, strong) UserBaseInfoNet* stUserBaseInfoNet;
 @property (readonly) SInt64 lRoomId;
 @property (readonly) SInt64 lRemainChip;
@@ -1405,6 +1408,7 @@ BOOL WIN_STATEIsValidValue(WIN_STATE value);
 @property (readonly) SInt64 lCurrentHandWinChip;
 @property (readonly, strong) CowBoyBetInfos* stCowBoyBetInfos;
 @property (readonly) SInt32 iHandsSinceLastBet;
+@property (readonly) SInt32 iIsOnTable;
 
 + (CowBoyUserGameInfoNet*) defaultInstance;
 - (CowBoyUserGameInfoNet*) defaultInstance;
@@ -1499,6 +1503,11 @@ BOOL WIN_STATEIsValidValue(WIN_STATE value);
 - (SInt32) iHandsSinceLastBet;
 - (CowBoyUserGameInfoNetBuilder*) setIHandsSinceLastBet:(SInt32) value;
 - (CowBoyUserGameInfoNetBuilder*) clearIHandsSinceLastBet;
+
+- (BOOL) hasIIsOnTable;
+- (SInt32) iIsOnTable;
+- (CowBoyUserGameInfoNetBuilder*) setIIsOnTable:(SInt32) value;
+- (CowBoyUserGameInfoNetBuilder*) clearIIsOnTable;
 @end
 
 @interface CowBoyBetInfos : PBGeneratedMessage {
