@@ -206,6 +206,8 @@ message SCJoinCowBoyGameRoomRsp{
     optional int64 uuid = 2;                                            // 操作人uuid
     optional int64 lGameRoomId = 3;                                     // 房间ID
     optional CowBoyGameRoomInfo stCowBoyGameRoomInfo = 4;               // 最新的房间信息  
+    optional int64 lCreditCoin = 5;                                     // 玩家联盟币余额
+    optional int64 lClubID = 6;                                         // 买入俱乐部ID
 }
 
 // 房间内押注
