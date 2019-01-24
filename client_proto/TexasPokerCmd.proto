@@ -376,7 +376,8 @@ enum TEXAS_CMD{
     Cmd_CSGetCowBoyStandByList = 376;                   //获取牛仔旁观列表
     Cmd_CSGetCowBoyGameRoomLeagueClubs = 377;           //获取牛仔玩家在指定联盟的club列表
     Cmd_CSCancelCowBoyGame = 378;                       //解散牛仔房间
-   
+    Cmd_CSGetCowBoyBillInfoByRoomID = 379;              //拉取牛仔实时战绩
+    Cmd_CSGetCowBoyBillInfos = 380;                     //拉取牛仔战绩列表
  
 
     Cmd_SCRegisterRsp = 1001;			                //用户注册返回包
@@ -743,6 +744,8 @@ enum TEXAS_CMD{
     Cmd_SCGetCowBoyStandByListRsp = 10376;                   //获取旁观列表
     Cmd_SCGetCowBoyGameRoomLeagueClubsRsp = 10377;           //获取玩家在指定联盟的club列表
     Cmd_SCCancelCowBoyGameRsp = 10378;                       //解散牛仔房间
+    Cmd_SCGetCowBoyBillInfoByRoomIDRsp = 10379;              //拉取牛仔实时战绩
+    Cmd_SCGetCowBoyBillInfosRsp = 10380;                     //拉取牛仔战绩列表
 
 
     //小游戏

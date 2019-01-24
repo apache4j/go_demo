@@ -136,7 +136,7 @@
   BOOL hasLMaxbuyinchips_:1;
   BOOL hasLDuration_:1;
   BOOL hasLTotalBuyin_:1;
-  BOOL hasLTotalGameNum_:1;
+  BOOL hasLHandId_:1;
   BOOL hasLFromRoomId_:1;
   BOOL hasLSyncedLeagueId_:1;
   BOOL hasLProfitStacks_:1;
@@ -145,8 +145,7 @@
   BOOL hasLMinbankchips_:1;
   BOOL hasBOwnerDeleted_:1;
   BOOL hasIMaxplayer_:1;
-  BOOL hasBGameOver_:1;
-  BOOL hasIGameRoomUserMaxNums_:1;
+  BOOL hasBOverTag_:1;
   BOOL hasSRoomName_:1;
   BOOL hasSFromText_:1;
   BOOL hasSSyncedLeagueName_:1;
@@ -160,7 +159,7 @@
   SInt64 lMaxbuyinchips;
   SInt64 lDuration;
   SInt64 lTotalBuyin;
-  SInt64 lTotalGameNum;
+  SInt64 lHandId;
   SInt64 lFromRoomId;
   SInt64 lSyncedLeagueId;
   SInt64 lProfitStacks;
@@ -169,8 +168,7 @@
   SInt64 lMinbankchips;
   SInt32 bOwnerDeleted;
   SInt32 iMaxplayer;
-  SInt32 bGameOver;
-  SInt32 iGameRoomUserMaxNums;
+  SInt32 bOverTag;
   NSString* sRoomName;
   NSString* sFromText;
   NSString* sSyncedLeagueName;
@@ -190,7 +188,7 @@
 - (BOOL) hasLDuration;
 - (BOOL) hasIMaxplayer;
 - (BOOL) hasLTotalBuyin;
-- (BOOL) hasLTotalGameNum;
+- (BOOL) hasLHandId;
 - (BOOL) hasECreateRoomType;
 - (BOOL) hasSFromText;
 - (BOOL) hasLFromRoomId;
@@ -199,8 +197,7 @@
 - (BOOL) hasLProfitStacks;
 - (BOOL) hasLMaxPoint;
 - (BOOL) hasLPotResult;
-- (BOOL) hasBGameOver;
-- (BOOL) hasIGameRoomUserMaxNums;
+- (BOOL) hasBOverTag;
 - (BOOL) hasLMinbankchips;
 @property (readonly) SInt64 lBillId;
 @property (readonly) SInt32 bOwnerDeleted;
@@ -214,7 +211,7 @@
 @property (readonly) SInt64 lDuration;
 @property (readonly) SInt32 iMaxplayer;
 @property (readonly) SInt64 lTotalBuyin;
-@property (readonly) SInt64 lTotalGameNum;
+@property (readonly) SInt64 lHandId;
 @property (readonly, strong) NSArray * vUserCowBoyBillInfoNet;
 @property (readonly) CREATE_ROOM_TYPE eCreateRoomType;
 @property (readonly, strong) NSString* sFromText;
@@ -224,8 +221,7 @@
 @property (readonly) SInt64 lProfitStacks;
 @property (readonly) SInt64 lMaxPoint;
 @property (readonly) SInt64 lPotResult;
-@property (readonly) SInt32 bGameOver;
-@property (readonly) SInt32 iGameRoomUserMaxNums;
+@property (readonly) SInt32 bOverTag;
 @property (readonly) SInt64 lMinbankchips;
 - (UserCowBoyBillInfoNet*)vUserCowBoyBillInfoNetAtIndex:(NSUInteger)index;
 
@@ -326,10 +322,10 @@
 - (CowBoyBillInfoNetBuilder*) setLTotalBuyin:(SInt64) value;
 - (CowBoyBillInfoNetBuilder*) clearLTotalBuyin;
 
-- (BOOL) hasLTotalGameNum;
-- (SInt64) lTotalGameNum;
-- (CowBoyBillInfoNetBuilder*) setLTotalGameNum:(SInt64) value;
-- (CowBoyBillInfoNetBuilder*) clearLTotalGameNum;
+- (BOOL) hasLHandId;
+- (SInt64) lHandId;
+- (CowBoyBillInfoNetBuilder*) setLHandId:(SInt64) value;
+- (CowBoyBillInfoNetBuilder*) clearLHandId;
 
 - (NSMutableArray *)vUserCowBoyBillInfoNet;
 - (UserCowBoyBillInfoNet*)vUserCowBoyBillInfoNetAtIndex:(NSUInteger)index;
@@ -377,15 +373,10 @@
 - (CowBoyBillInfoNetBuilder*) setLPotResult:(SInt64) value;
 - (CowBoyBillInfoNetBuilder*) clearLPotResult;
 
-- (BOOL) hasBGameOver;
-- (SInt32) bGameOver;
-- (CowBoyBillInfoNetBuilder*) setBGameOver:(SInt32) value;
-- (CowBoyBillInfoNetBuilder*) clearBGameOver;
-
-- (BOOL) hasIGameRoomUserMaxNums;
-- (SInt32) iGameRoomUserMaxNums;
-- (CowBoyBillInfoNetBuilder*) setIGameRoomUserMaxNums:(SInt32) value;
-- (CowBoyBillInfoNetBuilder*) clearIGameRoomUserMaxNums;
+- (BOOL) hasBOverTag;
+- (SInt32) bOverTag;
+- (CowBoyBillInfoNetBuilder*) setBOverTag:(SInt32) value;
+- (CowBoyBillInfoNetBuilder*) clearBOverTag;
 
 - (BOOL) hasLMinbankchips;
 - (SInt64) lMinbankchips;
@@ -514,8 +505,6 @@
   BOOL hasLRemainBuyStacks_:1;
   BOOL hasLClubId_:1;
   BOOL hasLDealerProfitStacks_:1;
-  BOOL hasLPotAnte_:1;
-  BOOL hasLWinPoolNum_:1;
   BOOL hasBDealer_:1;
   BOOL hasSClubName_:1;
   SInt64 uuid;
@@ -523,8 +512,6 @@
   SInt64 lRemainBuyStacks;
   SInt64 lClubId;
   SInt64 lDealerProfitStacks;
-  SInt64 lPotAnte;
-  SInt64 lWinPoolNum;
   SInt32 bDealer;
   NSString* sClubName;
 }
@@ -535,8 +522,6 @@
 - (BOOL) hasSClubName;
 - (BOOL) hasBDealer;
 - (BOOL) hasLDealerProfitStacks;
-- (BOOL) hasLPotAnte;
-- (BOOL) hasLWinPoolNum;
 @property (readonly) SInt64 uuid;
 @property (readonly) SInt64 lTotalBuyStacks;
 @property (readonly) SInt64 lRemainBuyStacks;
@@ -544,8 +529,6 @@
 @property (readonly, strong) NSString* sClubName;
 @property (readonly) SInt32 bDealer;
 @property (readonly) SInt64 lDealerProfitStacks;
-@property (readonly) SInt64 lPotAnte;
-@property (readonly) SInt64 lWinPoolNum;
 
 + (UserCowBoyBillInfoNet*) defaultInstance;
 - (UserCowBoyBillInfoNet*) defaultInstance;
@@ -616,16 +599,6 @@
 - (SInt64) lDealerProfitStacks;
 - (UserCowBoyBillInfoNetBuilder*) setLDealerProfitStacks:(SInt64) value;
 - (UserCowBoyBillInfoNetBuilder*) clearLDealerProfitStacks;
-
-- (BOOL) hasLPotAnte;
-- (SInt64) lPotAnte;
-- (UserCowBoyBillInfoNetBuilder*) setLPotAnte:(SInt64) value;
-- (UserCowBoyBillInfoNetBuilder*) clearLPotAnte;
-
-- (BOOL) hasLWinPoolNum;
-- (SInt64) lWinPoolNum;
-- (UserCowBoyBillInfoNetBuilder*) setLWinPoolNum:(SInt64) value;
-- (UserCowBoyBillInfoNetBuilder*) clearLWinPoolNum;
 @end
 
 @interface ShareCowBoyBillInfoNet : PBGeneratedMessage {

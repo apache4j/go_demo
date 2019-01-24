@@ -34,7 +34,7 @@ static PBExtensionRegistry* extensionRegistry = nil;
 @property SInt64 lDuration;
 @property SInt32 iMaxplayer;
 @property SInt64 lTotalBuyin;
-@property SInt64 lTotalGameNum;
+@property SInt64 lHandId;
 @property (strong) NSMutableArray * vUserCowBoyBillInfoNetArray;
 @property CREATE_ROOM_TYPE eCreateRoomType;
 @property (strong) NSString* sFromText;
@@ -44,8 +44,7 @@ static PBExtensionRegistry* extensionRegistry = nil;
 @property SInt64 lProfitStacks;
 @property SInt64 lMaxPoint;
 @property SInt64 lPotResult;
-@property SInt32 bGameOver;
-@property SInt32 iGameRoomUserMaxNums;
+@property SInt32 bOverTag;
 @property SInt64 lMinbankchips;
 @end
 
@@ -135,13 +134,13 @@ static PBExtensionRegistry* extensionRegistry = nil;
   hasLTotalBuyin_ = !!value_;
 }
 @synthesize lTotalBuyin;
-- (BOOL) hasLTotalGameNum {
-  return !!hasLTotalGameNum_;
+- (BOOL) hasLHandId {
+  return !!hasLHandId_;
 }
-- (void) setHasLTotalGameNum:(BOOL) value_ {
-  hasLTotalGameNum_ = !!value_;
+- (void) setHasLHandId:(BOOL) value_ {
+  hasLHandId_ = !!value_;
 }
-@synthesize lTotalGameNum;
+@synthesize lHandId;
 @synthesize vUserCowBoyBillInfoNetArray;
 @dynamic vUserCowBoyBillInfoNet;
 - (BOOL) hasECreateRoomType {
@@ -200,20 +199,13 @@ static PBExtensionRegistry* extensionRegistry = nil;
   hasLPotResult_ = !!value_;
 }
 @synthesize lPotResult;
-- (BOOL) hasBGameOver {
-  return !!hasBGameOver_;
+- (BOOL) hasBOverTag {
+  return !!hasBOverTag_;
 }
-- (void) setHasBGameOver:(BOOL) value_ {
-  hasBGameOver_ = !!value_;
+- (void) setHasBOverTag:(BOOL) value_ {
+  hasBOverTag_ = !!value_;
 }
-@synthesize bGameOver;
-- (BOOL) hasIGameRoomUserMaxNums {
-  return !!hasIGameRoomUserMaxNums_;
-}
-- (void) setHasIGameRoomUserMaxNums:(BOOL) value_ {
-  hasIGameRoomUserMaxNums_ = !!value_;
-}
-@synthesize iGameRoomUserMaxNums;
+@synthesize bOverTag;
 - (BOOL) hasLMinbankchips {
   return !!hasLMinbankchips_;
 }
@@ -235,7 +227,7 @@ static PBExtensionRegistry* extensionRegistry = nil;
     self.lDuration = 0L;
     self.iMaxplayer = 0;
     self.lTotalBuyin = 0L;
-    self.lTotalGameNum = 0L;
+    self.lHandId = 0L;
     self.eCreateRoomType = CREATE_ROOM_TYPECahtRoom;
     self.sFromText = @"";
     self.lFromRoomId = 0L;
@@ -244,8 +236,7 @@ static PBExtensionRegistry* extensionRegistry = nil;
     self.lProfitStacks = 0L;
     self.lMaxPoint = 0L;
     self.lPotResult = 0L;
-    self.bGameOver = 0;
-    self.iGameRoomUserMaxNums = 0;
+    self.bOverTag = 0;
     self.lMinbankchips = 0L;
   }
   return self;
@@ -324,8 +315,8 @@ static CowBoyBillInfoNet* defaultCowBoyBillInfoNetInstance = nil;
   if (self.hasLTotalBuyin) {
     [output writeInt64:12 value:self.lTotalBuyin];
   }
-  if (self.hasLTotalGameNum) {
-    [output writeInt64:13 value:self.lTotalGameNum];
+  if (self.hasLHandId) {
+    [output writeInt64:13 value:self.lHandId];
   }
   [self.vUserCowBoyBillInfoNetArray enumerateObjectsUsingBlock:^(UserCowBoyBillInfoNet *element, NSUInteger idx, BOOL *stop) {
     [output writeMessage:14 value:element];
@@ -354,14 +345,11 @@ static CowBoyBillInfoNet* defaultCowBoyBillInfoNetInstance = nil;
   if (self.hasLPotResult) {
     [output writeInt64:22 value:self.lPotResult];
   }
-  if (self.hasBGameOver) {
-    [output writeInt32:23 value:self.bGameOver];
-  }
-  if (self.hasIGameRoomUserMaxNums) {
-    [output writeInt32:24 value:self.iGameRoomUserMaxNums];
+  if (self.hasBOverTag) {
+    [output writeInt32:23 value:self.bOverTag];
   }
   if (self.hasLMinbankchips) {
-    [output writeInt64:25 value:self.lMinbankchips];
+    [output writeInt64:24 value:self.lMinbankchips];
   }
   [self.unknownFields writeToCodedOutputStream:output];
 }
@@ -408,8 +396,8 @@ static CowBoyBillInfoNet* defaultCowBoyBillInfoNetInstance = nil;
   if (self.hasLTotalBuyin) {
     size_ += computeInt64Size(12, self.lTotalBuyin);
   }
-  if (self.hasLTotalGameNum) {
-    size_ += computeInt64Size(13, self.lTotalGameNum);
+  if (self.hasLHandId) {
+    size_ += computeInt64Size(13, self.lHandId);
   }
   [self.vUserCowBoyBillInfoNetArray enumerateObjectsUsingBlock:^(UserCowBoyBillInfoNet *element, NSUInteger idx, BOOL *stop) {
     size_ += computeMessageSize(14, element);
@@ -438,14 +426,11 @@ static CowBoyBillInfoNet* defaultCowBoyBillInfoNetInstance = nil;
   if (self.hasLPotResult) {
     size_ += computeInt64Size(22, self.lPotResult);
   }
-  if (self.hasBGameOver) {
-    size_ += computeInt32Size(23, self.bGameOver);
-  }
-  if (self.hasIGameRoomUserMaxNums) {
-    size_ += computeInt32Size(24, self.iGameRoomUserMaxNums);
+  if (self.hasBOverTag) {
+    size_ += computeInt32Size(23, self.bOverTag);
   }
   if (self.hasLMinbankchips) {
-    size_ += computeInt64Size(25, self.lMinbankchips);
+    size_ += computeInt64Size(24, self.lMinbankchips);
   }
   size_ += self.unknownFields.serializedSize;
   memoizedSerializedSize = size_;
@@ -521,8 +506,8 @@ static CowBoyBillInfoNet* defaultCowBoyBillInfoNetInstance = nil;
   if (self.hasLTotalBuyin) {
     [output appendFormat:@"%@%@: %@\n", indent, @"lTotalBuyin", [NSNumber numberWithLongLong:self.lTotalBuyin]];
   }
-  if (self.hasLTotalGameNum) {
-    [output appendFormat:@"%@%@: %@\n", indent, @"lTotalGameNum", [NSNumber numberWithLongLong:self.lTotalGameNum]];
+  if (self.hasLHandId) {
+    [output appendFormat:@"%@%@: %@\n", indent, @"lHandId", [NSNumber numberWithLongLong:self.lHandId]];
   }
   [self.vUserCowBoyBillInfoNetArray enumerateObjectsUsingBlock:^(UserCowBoyBillInfoNet *element, NSUInteger idx, BOOL *stop) {
     [output appendFormat:@"%@%@ {\n", indent, @"vUserCowBoyBillInfoNet"];
@@ -554,11 +539,8 @@ static CowBoyBillInfoNet* defaultCowBoyBillInfoNetInstance = nil;
   if (self.hasLPotResult) {
     [output appendFormat:@"%@%@: %@\n", indent, @"lPotResult", [NSNumber numberWithLongLong:self.lPotResult]];
   }
-  if (self.hasBGameOver) {
-    [output appendFormat:@"%@%@: %@\n", indent, @"bGameOver", [NSNumber numberWithInteger:self.bGameOver]];
-  }
-  if (self.hasIGameRoomUserMaxNums) {
-    [output appendFormat:@"%@%@: %@\n", indent, @"iGameRoomUserMaxNums", [NSNumber numberWithInteger:self.iGameRoomUserMaxNums]];
+  if (self.hasBOverTag) {
+    [output appendFormat:@"%@%@: %@\n", indent, @"bOverTag", [NSNumber numberWithInteger:self.bOverTag]];
   }
   if (self.hasLMinbankchips) {
     [output appendFormat:@"%@%@: %@\n", indent, @"lMinbankchips", [NSNumber numberWithLongLong:self.lMinbankchips]];
@@ -598,8 +580,8 @@ static CowBoyBillInfoNet* defaultCowBoyBillInfoNetInstance = nil;
       (!self.hasIMaxplayer || self.iMaxplayer == otherMessage.iMaxplayer) &&
       self.hasLTotalBuyin == otherMessage.hasLTotalBuyin &&
       (!self.hasLTotalBuyin || self.lTotalBuyin == otherMessage.lTotalBuyin) &&
-      self.hasLTotalGameNum == otherMessage.hasLTotalGameNum &&
-      (!self.hasLTotalGameNum || self.lTotalGameNum == otherMessage.lTotalGameNum) &&
+      self.hasLHandId == otherMessage.hasLHandId &&
+      (!self.hasLHandId || self.lHandId == otherMessage.lHandId) &&
       [self.vUserCowBoyBillInfoNetArray isEqualToArray:otherMessage.vUserCowBoyBillInfoNetArray] &&
       self.hasECreateRoomType == otherMessage.hasECreateRoomType &&
       (!self.hasECreateRoomType || self.eCreateRoomType == otherMessage.eCreateRoomType) &&
@@ -617,10 +599,8 @@ static CowBoyBillInfoNet* defaultCowBoyBillInfoNetInstance = nil;
       (!self.hasLMaxPoint || self.lMaxPoint == otherMessage.lMaxPoint) &&
       self.hasLPotResult == otherMessage.hasLPotResult &&
       (!self.hasLPotResult || self.lPotResult == otherMessage.lPotResult) &&
-      self.hasBGameOver == otherMessage.hasBGameOver &&
-      (!self.hasBGameOver || self.bGameOver == otherMessage.bGameOver) &&
-      self.hasIGameRoomUserMaxNums == otherMessage.hasIGameRoomUserMaxNums &&
-      (!self.hasIGameRoomUserMaxNums || self.iGameRoomUserMaxNums == otherMessage.iGameRoomUserMaxNums) &&
+      self.hasBOverTag == otherMessage.hasBOverTag &&
+      (!self.hasBOverTag || self.bOverTag == otherMessage.bOverTag) &&
       self.hasLMinbankchips == otherMessage.hasLMinbankchips &&
       (!self.hasLMinbankchips || self.lMinbankchips == otherMessage.lMinbankchips) &&
       (self.unknownFields == otherMessage.unknownFields || (self.unknownFields != nil && [self.unknownFields isEqual:otherMessage.unknownFields]));
@@ -663,8 +643,8 @@ static CowBoyBillInfoNet* defaultCowBoyBillInfoNetInstance = nil;
   if (self.hasLTotalBuyin) {
     hashCode = hashCode * 31 + [[NSNumber numberWithLongLong:self.lTotalBuyin] hash];
   }
-  if (self.hasLTotalGameNum) {
-    hashCode = hashCode * 31 + [[NSNumber numberWithLongLong:self.lTotalGameNum] hash];
+  if (self.hasLHandId) {
+    hashCode = hashCode * 31 + [[NSNumber numberWithLongLong:self.lHandId] hash];
   }
   [self.vUserCowBoyBillInfoNetArray enumerateObjectsUsingBlock:^(UserCowBoyBillInfoNet *element, NSUInteger idx, BOOL *stop) {
     hashCode = hashCode * 31 + [element hash];
@@ -693,11 +673,8 @@ static CowBoyBillInfoNet* defaultCowBoyBillInfoNetInstance = nil;
   if (self.hasLPotResult) {
     hashCode = hashCode * 31 + [[NSNumber numberWithLongLong:self.lPotResult] hash];
   }
-  if (self.hasBGameOver) {
-    hashCode = hashCode * 31 + [[NSNumber numberWithInteger:self.bGameOver] hash];
-  }
-  if (self.hasIGameRoomUserMaxNums) {
-    hashCode = hashCode * 31 + [[NSNumber numberWithInteger:self.iGameRoomUserMaxNums] hash];
+  if (self.hasBOverTag) {
+    hashCode = hashCode * 31 + [[NSNumber numberWithInteger:self.bOverTag] hash];
   }
   if (self.hasLMinbankchips) {
     hashCode = hashCode * 31 + [[NSNumber numberWithLongLong:self.lMinbankchips] hash];
@@ -781,8 +758,8 @@ static CowBoyBillInfoNet* defaultCowBoyBillInfoNetInstance = nil;
   if (other.hasLTotalBuyin) {
     [self setLTotalBuyin:other.lTotalBuyin];
   }
-  if (other.hasLTotalGameNum) {
-    [self setLTotalGameNum:other.lTotalGameNum];
+  if (other.hasLHandId) {
+    [self setLHandId:other.lHandId];
   }
   if (other.vUserCowBoyBillInfoNetArray.count > 0) {
     if (result.vUserCowBoyBillInfoNetArray == nil) {
@@ -815,11 +792,8 @@ static CowBoyBillInfoNet* defaultCowBoyBillInfoNetInstance = nil;
   if (other.hasLPotResult) {
     [self setLPotResult:other.lPotResult];
   }
-  if (other.hasBGameOver) {
-    [self setBGameOver:other.bGameOver];
-  }
-  if (other.hasIGameRoomUserMaxNums) {
-    [self setIGameRoomUserMaxNums:other.iGameRoomUserMaxNums];
+  if (other.hasBOverTag) {
+    [self setBOverTag:other.bOverTag];
   }
   if (other.hasLMinbankchips) {
     [self setLMinbankchips:other.lMinbankchips];
@@ -899,7 +873,7 @@ static CowBoyBillInfoNet* defaultCowBoyBillInfoNetInstance = nil;
         break;
       }
       case 104: {
-        [self setLTotalGameNum:[input readInt64]];
+        [self setLHandId:[input readInt64]];
         break;
       }
       case 114: {
@@ -946,14 +920,10 @@ static CowBoyBillInfoNet* defaultCowBoyBillInfoNetInstance = nil;
         break;
       }
       case 184: {
-        [self setBGameOver:[input readInt32]];
+        [self setBOverTag:[input readInt32]];
         break;
       }
       case 192: {
-        [self setIGameRoomUserMaxNums:[input readInt32]];
-        break;
-      }
-      case 200: {
         [self setLMinbankchips:[input readInt64]];
         break;
       }
@@ -1166,20 +1136,20 @@ static CowBoyBillInfoNet* defaultCowBoyBillInfoNetInstance = nil;
   result.lTotalBuyin = 0L;
   return self;
 }
-- (BOOL) hasLTotalGameNum {
-  return result.hasLTotalGameNum;
+- (BOOL) hasLHandId {
+  return result.hasLHandId;
 }
-- (SInt64) lTotalGameNum {
-  return result.lTotalGameNum;
+- (SInt64) lHandId {
+  return result.lHandId;
 }
-- (CowBoyBillInfoNetBuilder*) setLTotalGameNum:(SInt64) value {
-  result.hasLTotalGameNum = YES;
-  result.lTotalGameNum = value;
+- (CowBoyBillInfoNetBuilder*) setLHandId:(SInt64) value {
+  result.hasLHandId = YES;
+  result.lHandId = value;
   return self;
 }
-- (CowBoyBillInfoNetBuilder*) clearLTotalGameNum {
-  result.hasLTotalGameNum = NO;
-  result.lTotalGameNum = 0L;
+- (CowBoyBillInfoNetBuilder*) clearLHandId {
+  result.hasLHandId = NO;
+  result.lHandId = 0L;
   return self;
 }
 - (NSMutableArray *)vUserCowBoyBillInfoNet {
@@ -1331,36 +1301,20 @@ static CowBoyBillInfoNet* defaultCowBoyBillInfoNetInstance = nil;
   result.lPotResult = 0L;
   return self;
 }
-- (BOOL) hasBGameOver {
-  return result.hasBGameOver;
+- (BOOL) hasBOverTag {
+  return result.hasBOverTag;
 }
-- (SInt32) bGameOver {
-  return result.bGameOver;
+- (SInt32) bOverTag {
+  return result.bOverTag;
 }
-- (CowBoyBillInfoNetBuilder*) setBGameOver:(SInt32) value {
-  result.hasBGameOver = YES;
-  result.bGameOver = value;
+- (CowBoyBillInfoNetBuilder*) setBOverTag:(SInt32) value {
+  result.hasBOverTag = YES;
+  result.bOverTag = value;
   return self;
 }
-- (CowBoyBillInfoNetBuilder*) clearBGameOver {
-  result.hasBGameOver = NO;
-  result.bGameOver = 0;
-  return self;
-}
-- (BOOL) hasIGameRoomUserMaxNums {
-  return result.hasIGameRoomUserMaxNums;
-}
-- (SInt32) iGameRoomUserMaxNums {
-  return result.iGameRoomUserMaxNums;
-}
-- (CowBoyBillInfoNetBuilder*) setIGameRoomUserMaxNums:(SInt32) value {
-  result.hasIGameRoomUserMaxNums = YES;
-  result.iGameRoomUserMaxNums = value;
-  return self;
-}
-- (CowBoyBillInfoNetBuilder*) clearIGameRoomUserMaxNums {
-  result.hasIGameRoomUserMaxNums = NO;
-  result.iGameRoomUserMaxNums = 0;
+- (CowBoyBillInfoNetBuilder*) clearBOverTag {
+  result.hasBOverTag = NO;
+  result.bOverTag = 0;
   return self;
 }
 - (BOOL) hasLMinbankchips {
@@ -1938,8 +1892,6 @@ static CowBoyBillBaseInfoNet* defaultCowBoyBillBaseInfoNetInstance = nil;
 @property (strong) NSString* sClubName;
 @property SInt32 bDealer;
 @property SInt64 lDealerProfitStacks;
-@property SInt64 lPotAnte;
-@property SInt64 lWinPoolNum;
 @end
 
 @implementation UserCowBoyBillInfoNet
@@ -1993,20 +1945,6 @@ static CowBoyBillBaseInfoNet* defaultCowBoyBillBaseInfoNetInstance = nil;
   hasLDealerProfitStacks_ = !!value_;
 }
 @synthesize lDealerProfitStacks;
-- (BOOL) hasLPotAnte {
-  return !!hasLPotAnte_;
-}
-- (void) setHasLPotAnte:(BOOL) value_ {
-  hasLPotAnte_ = !!value_;
-}
-@synthesize lPotAnte;
-- (BOOL) hasLWinPoolNum {
-  return !!hasLWinPoolNum_;
-}
-- (void) setHasLWinPoolNum:(BOOL) value_ {
-  hasLWinPoolNum_ = !!value_;
-}
-@synthesize lWinPoolNum;
 - (id) init {
   if ((self = [super init])) {
     self.uuid = 0L;
@@ -2016,8 +1954,6 @@ static CowBoyBillBaseInfoNet* defaultCowBoyBillBaseInfoNetInstance = nil;
     self.sClubName = @"";
     self.bDealer = 0;
     self.lDealerProfitStacks = 0L;
-    self.lPotAnte = 0L;
-    self.lWinPoolNum = 0L;
   }
   return self;
 }
@@ -2061,12 +1997,6 @@ static UserCowBoyBillInfoNet* defaultUserCowBoyBillInfoNetInstance = nil;
   if (self.hasLDealerProfitStacks) {
     [output writeInt64:7 value:self.lDealerProfitStacks];
   }
-  if (self.hasLPotAnte) {
-    [output writeInt64:8 value:self.lPotAnte];
-  }
-  if (self.hasLWinPoolNum) {
-    [output writeInt64:9 value:self.lWinPoolNum];
-  }
   [self.unknownFields writeToCodedOutputStream:output];
 }
 - (SInt32) serializedSize {
@@ -2096,12 +2026,6 @@ static UserCowBoyBillInfoNet* defaultUserCowBoyBillInfoNetInstance = nil;
   }
   if (self.hasLDealerProfitStacks) {
     size_ += computeInt64Size(7, self.lDealerProfitStacks);
-  }
-  if (self.hasLPotAnte) {
-    size_ += computeInt64Size(8, self.lPotAnte);
-  }
-  if (self.hasLWinPoolNum) {
-    size_ += computeInt64Size(9, self.lWinPoolNum);
   }
   size_ += self.unknownFields.serializedSize;
   memoizedSerializedSize = size_;
@@ -2159,12 +2083,6 @@ static UserCowBoyBillInfoNet* defaultUserCowBoyBillInfoNetInstance = nil;
   if (self.hasLDealerProfitStacks) {
     [output appendFormat:@"%@%@: %@\n", indent, @"lDealerProfitStacks", [NSNumber numberWithLongLong:self.lDealerProfitStacks]];
   }
-  if (self.hasLPotAnte) {
-    [output appendFormat:@"%@%@: %@\n", indent, @"lPotAnte", [NSNumber numberWithLongLong:self.lPotAnte]];
-  }
-  if (self.hasLWinPoolNum) {
-    [output appendFormat:@"%@%@: %@\n", indent, @"lWinPoolNum", [NSNumber numberWithLongLong:self.lWinPoolNum]];
-  }
   [self.unknownFields writeDescriptionTo:output withIndent:indent];
 }
 - (BOOL) isEqual:(id)other {
@@ -2190,10 +2108,6 @@ static UserCowBoyBillInfoNet* defaultUserCowBoyBillInfoNetInstance = nil;
       (!self.hasBDealer || self.bDealer == otherMessage.bDealer) &&
       self.hasLDealerProfitStacks == otherMessage.hasLDealerProfitStacks &&
       (!self.hasLDealerProfitStacks || self.lDealerProfitStacks == otherMessage.lDealerProfitStacks) &&
-      self.hasLPotAnte == otherMessage.hasLPotAnte &&
-      (!self.hasLPotAnte || self.lPotAnte == otherMessage.lPotAnte) &&
-      self.hasLWinPoolNum == otherMessage.hasLWinPoolNum &&
-      (!self.hasLWinPoolNum || self.lWinPoolNum == otherMessage.lWinPoolNum) &&
       (self.unknownFields == otherMessage.unknownFields || (self.unknownFields != nil && [self.unknownFields isEqual:otherMessage.unknownFields]));
 }
 - (NSUInteger) hash {
@@ -2218,12 +2132,6 @@ static UserCowBoyBillInfoNet* defaultUserCowBoyBillInfoNetInstance = nil;
   }
   if (self.hasLDealerProfitStacks) {
     hashCode = hashCode * 31 + [[NSNumber numberWithLongLong:self.lDealerProfitStacks] hash];
-  }
-  if (self.hasLPotAnte) {
-    hashCode = hashCode * 31 + [[NSNumber numberWithLongLong:self.lPotAnte] hash];
-  }
-  if (self.hasLWinPoolNum) {
-    hashCode = hashCode * 31 + [[NSNumber numberWithLongLong:self.lWinPoolNum] hash];
   }
   hashCode = hashCode * 31 + [self.unknownFields hash];
   return hashCode;
@@ -2289,12 +2197,6 @@ static UserCowBoyBillInfoNet* defaultUserCowBoyBillInfoNetInstance = nil;
   if (other.hasLDealerProfitStacks) {
     [self setLDealerProfitStacks:other.lDealerProfitStacks];
   }
-  if (other.hasLPotAnte) {
-    [self setLPotAnte:other.lPotAnte];
-  }
-  if (other.hasLWinPoolNum) {
-    [self setLWinPoolNum:other.lWinPoolNum];
-  }
   [self mergeUnknownFields:other.unknownFields];
   return self;
 }
@@ -2342,14 +2244,6 @@ static UserCowBoyBillInfoNet* defaultUserCowBoyBillInfoNetInstance = nil;
       }
       case 56: {
         [self setLDealerProfitStacks:[input readInt64]];
-        break;
-      }
-      case 64: {
-        [self setLPotAnte:[input readInt64]];
-        break;
-      }
-      case 72: {
-        [self setLWinPoolNum:[input readInt64]];
         break;
       }
     }
@@ -2465,38 +2359,6 @@ static UserCowBoyBillInfoNet* defaultUserCowBoyBillInfoNetInstance = nil;
 - (UserCowBoyBillInfoNetBuilder*) clearLDealerProfitStacks {
   result.hasLDealerProfitStacks = NO;
   result.lDealerProfitStacks = 0L;
-  return self;
-}
-- (BOOL) hasLPotAnte {
-  return result.hasLPotAnte;
-}
-- (SInt64) lPotAnte {
-  return result.lPotAnte;
-}
-- (UserCowBoyBillInfoNetBuilder*) setLPotAnte:(SInt64) value {
-  result.hasLPotAnte = YES;
-  result.lPotAnte = value;
-  return self;
-}
-- (UserCowBoyBillInfoNetBuilder*) clearLPotAnte {
-  result.hasLPotAnte = NO;
-  result.lPotAnte = 0L;
-  return self;
-}
-- (BOOL) hasLWinPoolNum {
-  return result.hasLWinPoolNum;
-}
-- (SInt64) lWinPoolNum {
-  return result.lWinPoolNum;
-}
-- (UserCowBoyBillInfoNetBuilder*) setLWinPoolNum:(SInt64) value {
-  result.hasLWinPoolNum = YES;
-  result.lWinPoolNum = value;
-  return self;
-}
-- (UserCowBoyBillInfoNetBuilder*) clearLWinPoolNum {
-  result.hasLWinPoolNum = NO;
-  result.lWinPoolNum = 0L;
   return self;
 }
 @end
