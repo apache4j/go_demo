@@ -14,10 +14,10 @@ message CowBoyBillInfoNet {
     optional int64 lCreateTime = 5;                                                         // 创建房间时间时间戳，毫秒
     optional int64 lStartTime = 6;                                                          // 开始游戏时间时间戳，毫秒
     optional int64 lEndTime = 7;                                                            // 结束游戏时间时间戳，毫秒
-    optional int64 lMinBet = 8;                                                             // 最小下注值
-    optional int64 lMaxBet = 9;                                                             // 最大下注值
+    optional int64 lMinbuyinchips = 8;                                                      // 最小下注值
+    optional int64 lMaxbuyinchips = 9;                                                      // 最大下注值
     optional int64 lDuration = 10;                                                           // 牌局持续时间
-    optional int32 iRoomSeats = 11;                                                         // 座位数
+    optional int32 iMaxplayer = 11;                                                         // 最大玩家数
     optional int64 lTotalBuyin = 12;                                                        // 牌局总带入
     optional int64 lTotalGameNum = 13;                                                      // 牌局总手数
     repeated UserCowBoyBillInfoNet vUserCowBoyBillInfoNet = 14;                                   // 每位参与玩家游戏得分数据
@@ -31,6 +31,7 @@ message CowBoyBillInfoNet {
     optional int64 lPotResult =22;                                                          // 彩池输赢结果,1:用户赢,2:用户输
     optional int32 bGameOver = 23;                                                          // 游戏结束标志
     optional int32 iGameRoomUserMaxNums = 24;                                                // 玩家总数
+    optional int64 lMinbankchips = 25;                                                      // 最大下注值
 };                      
 
 //德州牛仔账单外层结构体 主要是联盟相关内容                       

@@ -16,7 +16,7 @@ message GetCowBoyRoomInfoRequest {
 
 message GetCowBoyRoomInfoResponse {
     required int32 iErrorCode = 1;                                  // 内部唯一标识，未注册填0
-    optional CowBoyGameRoomInfo stCowBoyGameRoomInfo = 2;           // 返回值
+    optional CowBoyBillBaseInfoNet stCowBoyBillBaseInfoNet = 2;           // 返回值
 };
 
 message GetCowBoyBillInfoRequest {
@@ -112,6 +112,15 @@ message GetCowBoyRoomBillBaseInfoResponse{
     optional CowBoyBillBaseInfoNet stCowBoyBillBaseInfoNet = 2;           //返回值
 };
 
+message GetCowBoyGameRoomDetailInfoRequest{
+    required int64 lBillID = 1;                                     // 要获取的账单ID
+    optional int64 uuid = 2;                                        // 要获取的玩家UUID
+};
+message GetCowBoyGameRoomDetailInfoResponse{
+    required int32 iErrorCode = 1;                                  // 内部唯一标识，未注册填0
+    optional CowBoyGameRoomInfo stCowBoyGameRoomInfo = 2;           // 返回值
+}
+
 message StandUpToBillRequest {
     required int64 uuid = 1;
     required int64 lBillID = 2;
@@ -145,7 +154,11 @@ service CowBoyBillService {
     rpc getAllPlayerUuidsByRoomId(GetAllPlayerUuidsByRoomIdRequest) returns (GetAllPlayerUuidsByRoomIdResponse);
     rpc finishCowBoyGameRoomAndReturn(FinishCowBoyGameRoomAndReturnRequest) returns (FinishCowBoyGameRoomAndReturnResponse);
 
+    //游戏服重启获取房间数据
     rpc getCowBoyRoomBillBaseInfo(GetCowBoyRoomBillBaseInfoRequest) returns (GetCowBoyRoomBillBaseInfoResponse);
+
+    rpc getCowBoyGameRoomDetailInfo(GetCowBoyGameRoomDetailInfoRequest) returns
+        (GetCowBoyGameRoomDetailInfoResponse);
 
     rpc standUpToBill(StandUpToBillRequest) returns (StandUpToBillResponse);
     rpc sitDownToBill(SitDownToBillRequest) returns (SitDownToBillResponse);
