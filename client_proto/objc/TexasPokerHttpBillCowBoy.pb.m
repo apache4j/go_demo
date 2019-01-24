@@ -29,10 +29,10 @@ static PBExtensionRegistry* extensionRegistry = nil;
 @property SInt64 lCreateTime;
 @property SInt64 lStartTime;
 @property SInt64 lEndTime;
-@property SInt64 lMinBet;
-@property SInt64 lMaxBet;
+@property SInt64 lMinbuyinchips;
+@property SInt64 lMaxbuyinchips;
 @property SInt64 lDuration;
-@property SInt32 iRoomSeats;
+@property SInt32 iMaxplayer;
 @property SInt64 lTotalBuyin;
 @property SInt64 lTotalGameNum;
 @property (strong) NSMutableArray * vUserCowBoyBillInfoNetArray;
@@ -46,6 +46,7 @@ static PBExtensionRegistry* extensionRegistry = nil;
 @property SInt64 lPotResult;
 @property SInt32 bGameOver;
 @property SInt32 iGameRoomUserMaxNums;
+@property SInt64 lMinbankchips;
 @end
 
 @implementation CowBoyBillInfoNet
@@ -99,20 +100,20 @@ static PBExtensionRegistry* extensionRegistry = nil;
   hasLEndTime_ = !!value_;
 }
 @synthesize lEndTime;
-- (BOOL) hasLMinBet {
-  return !!hasLMinBet_;
+- (BOOL) hasLMinbuyinchips {
+  return !!hasLMinbuyinchips_;
 }
-- (void) setHasLMinBet:(BOOL) value_ {
-  hasLMinBet_ = !!value_;
+- (void) setHasLMinbuyinchips:(BOOL) value_ {
+  hasLMinbuyinchips_ = !!value_;
 }
-@synthesize lMinBet;
-- (BOOL) hasLMaxBet {
-  return !!hasLMaxBet_;
+@synthesize lMinbuyinchips;
+- (BOOL) hasLMaxbuyinchips {
+  return !!hasLMaxbuyinchips_;
 }
-- (void) setHasLMaxBet:(BOOL) value_ {
-  hasLMaxBet_ = !!value_;
+- (void) setHasLMaxbuyinchips:(BOOL) value_ {
+  hasLMaxbuyinchips_ = !!value_;
 }
-@synthesize lMaxBet;
+@synthesize lMaxbuyinchips;
 - (BOOL) hasLDuration {
   return !!hasLDuration_;
 }
@@ -120,13 +121,13 @@ static PBExtensionRegistry* extensionRegistry = nil;
   hasLDuration_ = !!value_;
 }
 @synthesize lDuration;
-- (BOOL) hasIRoomSeats {
-  return !!hasIRoomSeats_;
+- (BOOL) hasIMaxplayer {
+  return !!hasIMaxplayer_;
 }
-- (void) setHasIRoomSeats:(BOOL) value_ {
-  hasIRoomSeats_ = !!value_;
+- (void) setHasIMaxplayer:(BOOL) value_ {
+  hasIMaxplayer_ = !!value_;
 }
-@synthesize iRoomSeats;
+@synthesize iMaxplayer;
 - (BOOL) hasLTotalBuyin {
   return !!hasLTotalBuyin_;
 }
@@ -213,6 +214,13 @@ static PBExtensionRegistry* extensionRegistry = nil;
   hasIGameRoomUserMaxNums_ = !!value_;
 }
 @synthesize iGameRoomUserMaxNums;
+- (BOOL) hasLMinbankchips {
+  return !!hasLMinbankchips_;
+}
+- (void) setHasLMinbankchips:(BOOL) value_ {
+  hasLMinbankchips_ = !!value_;
+}
+@synthesize lMinbankchips;
 - (id) init {
   if ((self = [super init])) {
     self.lBillId = 0L;
@@ -222,10 +230,10 @@ static PBExtensionRegistry* extensionRegistry = nil;
     self.lCreateTime = 0L;
     self.lStartTime = 0L;
     self.lEndTime = 0L;
-    self.lMinBet = 0L;
-    self.lMaxBet = 0L;
+    self.lMinbuyinchips = 0L;
+    self.lMaxbuyinchips = 0L;
     self.lDuration = 0L;
-    self.iRoomSeats = 0;
+    self.iMaxplayer = 0;
     self.lTotalBuyin = 0L;
     self.lTotalGameNum = 0L;
     self.eCreateRoomType = CREATE_ROOM_TYPECahtRoom;
@@ -238,6 +246,7 @@ static PBExtensionRegistry* extensionRegistry = nil;
     self.lPotResult = 0L;
     self.bGameOver = 0;
     self.iGameRoomUserMaxNums = 0;
+    self.lMinbankchips = 0L;
   }
   return self;
 }
@@ -300,17 +309,17 @@ static CowBoyBillInfoNet* defaultCowBoyBillInfoNetInstance = nil;
   if (self.hasLEndTime) {
     [output writeInt64:7 value:self.lEndTime];
   }
-  if (self.hasLMinBet) {
-    [output writeInt64:8 value:self.lMinBet];
+  if (self.hasLMinbuyinchips) {
+    [output writeInt64:8 value:self.lMinbuyinchips];
   }
-  if (self.hasLMaxBet) {
-    [output writeInt64:9 value:self.lMaxBet];
+  if (self.hasLMaxbuyinchips) {
+    [output writeInt64:9 value:self.lMaxbuyinchips];
   }
   if (self.hasLDuration) {
     [output writeInt64:10 value:self.lDuration];
   }
-  if (self.hasIRoomSeats) {
-    [output writeInt32:11 value:self.iRoomSeats];
+  if (self.hasIMaxplayer) {
+    [output writeInt32:11 value:self.iMaxplayer];
   }
   if (self.hasLTotalBuyin) {
     [output writeInt64:12 value:self.lTotalBuyin];
@@ -351,6 +360,9 @@ static CowBoyBillInfoNet* defaultCowBoyBillInfoNetInstance = nil;
   if (self.hasIGameRoomUserMaxNums) {
     [output writeInt32:24 value:self.iGameRoomUserMaxNums];
   }
+  if (self.hasLMinbankchips) {
+    [output writeInt64:25 value:self.lMinbankchips];
+  }
   [self.unknownFields writeToCodedOutputStream:output];
 }
 - (SInt32) serializedSize {
@@ -381,17 +393,17 @@ static CowBoyBillInfoNet* defaultCowBoyBillInfoNetInstance = nil;
   if (self.hasLEndTime) {
     size_ += computeInt64Size(7, self.lEndTime);
   }
-  if (self.hasLMinBet) {
-    size_ += computeInt64Size(8, self.lMinBet);
+  if (self.hasLMinbuyinchips) {
+    size_ += computeInt64Size(8, self.lMinbuyinchips);
   }
-  if (self.hasLMaxBet) {
-    size_ += computeInt64Size(9, self.lMaxBet);
+  if (self.hasLMaxbuyinchips) {
+    size_ += computeInt64Size(9, self.lMaxbuyinchips);
   }
   if (self.hasLDuration) {
     size_ += computeInt64Size(10, self.lDuration);
   }
-  if (self.hasIRoomSeats) {
-    size_ += computeInt32Size(11, self.iRoomSeats);
+  if (self.hasIMaxplayer) {
+    size_ += computeInt32Size(11, self.iMaxplayer);
   }
   if (self.hasLTotalBuyin) {
     size_ += computeInt64Size(12, self.lTotalBuyin);
@@ -431,6 +443,9 @@ static CowBoyBillInfoNet* defaultCowBoyBillInfoNetInstance = nil;
   }
   if (self.hasIGameRoomUserMaxNums) {
     size_ += computeInt32Size(24, self.iGameRoomUserMaxNums);
+  }
+  if (self.hasLMinbankchips) {
+    size_ += computeInt64Size(25, self.lMinbankchips);
   }
   size_ += self.unknownFields.serializedSize;
   memoizedSerializedSize = size_;
@@ -491,17 +506,17 @@ static CowBoyBillInfoNet* defaultCowBoyBillInfoNetInstance = nil;
   if (self.hasLEndTime) {
     [output appendFormat:@"%@%@: %@\n", indent, @"lEndTime", [NSNumber numberWithLongLong:self.lEndTime]];
   }
-  if (self.hasLMinBet) {
-    [output appendFormat:@"%@%@: %@\n", indent, @"lMinBet", [NSNumber numberWithLongLong:self.lMinBet]];
+  if (self.hasLMinbuyinchips) {
+    [output appendFormat:@"%@%@: %@\n", indent, @"lMinbuyinchips", [NSNumber numberWithLongLong:self.lMinbuyinchips]];
   }
-  if (self.hasLMaxBet) {
-    [output appendFormat:@"%@%@: %@\n", indent, @"lMaxBet", [NSNumber numberWithLongLong:self.lMaxBet]];
+  if (self.hasLMaxbuyinchips) {
+    [output appendFormat:@"%@%@: %@\n", indent, @"lMaxbuyinchips", [NSNumber numberWithLongLong:self.lMaxbuyinchips]];
   }
   if (self.hasLDuration) {
     [output appendFormat:@"%@%@: %@\n", indent, @"lDuration", [NSNumber numberWithLongLong:self.lDuration]];
   }
-  if (self.hasIRoomSeats) {
-    [output appendFormat:@"%@%@: %@\n", indent, @"iRoomSeats", [NSNumber numberWithInteger:self.iRoomSeats]];
+  if (self.hasIMaxplayer) {
+    [output appendFormat:@"%@%@: %@\n", indent, @"iMaxplayer", [NSNumber numberWithInteger:self.iMaxplayer]];
   }
   if (self.hasLTotalBuyin) {
     [output appendFormat:@"%@%@: %@\n", indent, @"lTotalBuyin", [NSNumber numberWithLongLong:self.lTotalBuyin]];
@@ -545,6 +560,9 @@ static CowBoyBillInfoNet* defaultCowBoyBillInfoNetInstance = nil;
   if (self.hasIGameRoomUserMaxNums) {
     [output appendFormat:@"%@%@: %@\n", indent, @"iGameRoomUserMaxNums", [NSNumber numberWithInteger:self.iGameRoomUserMaxNums]];
   }
+  if (self.hasLMinbankchips) {
+    [output appendFormat:@"%@%@: %@\n", indent, @"lMinbankchips", [NSNumber numberWithLongLong:self.lMinbankchips]];
+  }
   [self.unknownFields writeDescriptionTo:output withIndent:indent];
 }
 - (BOOL) isEqual:(id)other {
@@ -570,14 +588,14 @@ static CowBoyBillInfoNet* defaultCowBoyBillInfoNetInstance = nil;
       (!self.hasLStartTime || self.lStartTime == otherMessage.lStartTime) &&
       self.hasLEndTime == otherMessage.hasLEndTime &&
       (!self.hasLEndTime || self.lEndTime == otherMessage.lEndTime) &&
-      self.hasLMinBet == otherMessage.hasLMinBet &&
-      (!self.hasLMinBet || self.lMinBet == otherMessage.lMinBet) &&
-      self.hasLMaxBet == otherMessage.hasLMaxBet &&
-      (!self.hasLMaxBet || self.lMaxBet == otherMessage.lMaxBet) &&
+      self.hasLMinbuyinchips == otherMessage.hasLMinbuyinchips &&
+      (!self.hasLMinbuyinchips || self.lMinbuyinchips == otherMessage.lMinbuyinchips) &&
+      self.hasLMaxbuyinchips == otherMessage.hasLMaxbuyinchips &&
+      (!self.hasLMaxbuyinchips || self.lMaxbuyinchips == otherMessage.lMaxbuyinchips) &&
       self.hasLDuration == otherMessage.hasLDuration &&
       (!self.hasLDuration || self.lDuration == otherMessage.lDuration) &&
-      self.hasIRoomSeats == otherMessage.hasIRoomSeats &&
-      (!self.hasIRoomSeats || self.iRoomSeats == otherMessage.iRoomSeats) &&
+      self.hasIMaxplayer == otherMessage.hasIMaxplayer &&
+      (!self.hasIMaxplayer || self.iMaxplayer == otherMessage.iMaxplayer) &&
       self.hasLTotalBuyin == otherMessage.hasLTotalBuyin &&
       (!self.hasLTotalBuyin || self.lTotalBuyin == otherMessage.lTotalBuyin) &&
       self.hasLTotalGameNum == otherMessage.hasLTotalGameNum &&
@@ -603,6 +621,8 @@ static CowBoyBillInfoNet* defaultCowBoyBillInfoNetInstance = nil;
       (!self.hasBGameOver || self.bGameOver == otherMessage.bGameOver) &&
       self.hasIGameRoomUserMaxNums == otherMessage.hasIGameRoomUserMaxNums &&
       (!self.hasIGameRoomUserMaxNums || self.iGameRoomUserMaxNums == otherMessage.iGameRoomUserMaxNums) &&
+      self.hasLMinbankchips == otherMessage.hasLMinbankchips &&
+      (!self.hasLMinbankchips || self.lMinbankchips == otherMessage.lMinbankchips) &&
       (self.unknownFields == otherMessage.unknownFields || (self.unknownFields != nil && [self.unknownFields isEqual:otherMessage.unknownFields]));
 }
 - (NSUInteger) hash {
@@ -628,17 +648,17 @@ static CowBoyBillInfoNet* defaultCowBoyBillInfoNetInstance = nil;
   if (self.hasLEndTime) {
     hashCode = hashCode * 31 + [[NSNumber numberWithLongLong:self.lEndTime] hash];
   }
-  if (self.hasLMinBet) {
-    hashCode = hashCode * 31 + [[NSNumber numberWithLongLong:self.lMinBet] hash];
+  if (self.hasLMinbuyinchips) {
+    hashCode = hashCode * 31 + [[NSNumber numberWithLongLong:self.lMinbuyinchips] hash];
   }
-  if (self.hasLMaxBet) {
-    hashCode = hashCode * 31 + [[NSNumber numberWithLongLong:self.lMaxBet] hash];
+  if (self.hasLMaxbuyinchips) {
+    hashCode = hashCode * 31 + [[NSNumber numberWithLongLong:self.lMaxbuyinchips] hash];
   }
   if (self.hasLDuration) {
     hashCode = hashCode * 31 + [[NSNumber numberWithLongLong:self.lDuration] hash];
   }
-  if (self.hasIRoomSeats) {
-    hashCode = hashCode * 31 + [[NSNumber numberWithInteger:self.iRoomSeats] hash];
+  if (self.hasIMaxplayer) {
+    hashCode = hashCode * 31 + [[NSNumber numberWithInteger:self.iMaxplayer] hash];
   }
   if (self.hasLTotalBuyin) {
     hashCode = hashCode * 31 + [[NSNumber numberWithLongLong:self.lTotalBuyin] hash];
@@ -678,6 +698,9 @@ static CowBoyBillInfoNet* defaultCowBoyBillInfoNetInstance = nil;
   }
   if (self.hasIGameRoomUserMaxNums) {
     hashCode = hashCode * 31 + [[NSNumber numberWithInteger:self.iGameRoomUserMaxNums] hash];
+  }
+  if (self.hasLMinbankchips) {
+    hashCode = hashCode * 31 + [[NSNumber numberWithLongLong:self.lMinbankchips] hash];
   }
   hashCode = hashCode * 31 + [self.unknownFields hash];
   return hashCode;
@@ -743,17 +766,17 @@ static CowBoyBillInfoNet* defaultCowBoyBillInfoNetInstance = nil;
   if (other.hasLEndTime) {
     [self setLEndTime:other.lEndTime];
   }
-  if (other.hasLMinBet) {
-    [self setLMinBet:other.lMinBet];
+  if (other.hasLMinbuyinchips) {
+    [self setLMinbuyinchips:other.lMinbuyinchips];
   }
-  if (other.hasLMaxBet) {
-    [self setLMaxBet:other.lMaxBet];
+  if (other.hasLMaxbuyinchips) {
+    [self setLMaxbuyinchips:other.lMaxbuyinchips];
   }
   if (other.hasLDuration) {
     [self setLDuration:other.lDuration];
   }
-  if (other.hasIRoomSeats) {
-    [self setIRoomSeats:other.iRoomSeats];
+  if (other.hasIMaxplayer) {
+    [self setIMaxplayer:other.iMaxplayer];
   }
   if (other.hasLTotalBuyin) {
     [self setLTotalBuyin:other.lTotalBuyin];
@@ -797,6 +820,9 @@ static CowBoyBillInfoNet* defaultCowBoyBillInfoNetInstance = nil;
   }
   if (other.hasIGameRoomUserMaxNums) {
     [self setIGameRoomUserMaxNums:other.iGameRoomUserMaxNums];
+  }
+  if (other.hasLMinbankchips) {
+    [self setLMinbankchips:other.lMinbankchips];
   }
   [self mergeUnknownFields:other.unknownFields];
   return self;
@@ -853,11 +879,11 @@ static CowBoyBillInfoNet* defaultCowBoyBillInfoNetInstance = nil;
         break;
       }
       case 64: {
-        [self setLMinBet:[input readInt64]];
+        [self setLMinbuyinchips:[input readInt64]];
         break;
       }
       case 72: {
-        [self setLMaxBet:[input readInt64]];
+        [self setLMaxbuyinchips:[input readInt64]];
         break;
       }
       case 80: {
@@ -865,7 +891,7 @@ static CowBoyBillInfoNet* defaultCowBoyBillInfoNetInstance = nil;
         break;
       }
       case 88: {
-        [self setIRoomSeats:[input readInt32]];
+        [self setIMaxplayer:[input readInt32]];
         break;
       }
       case 96: {
@@ -925,6 +951,10 @@ static CowBoyBillInfoNet* defaultCowBoyBillInfoNetInstance = nil;
       }
       case 192: {
         [self setIGameRoomUserMaxNums:[input readInt32]];
+        break;
+      }
+      case 200: {
+        [self setLMinbankchips:[input readInt64]];
         break;
       }
     }
@@ -1056,36 +1086,36 @@ static CowBoyBillInfoNet* defaultCowBoyBillInfoNetInstance = nil;
   result.lEndTime = 0L;
   return self;
 }
-- (BOOL) hasLMinBet {
-  return result.hasLMinBet;
+- (BOOL) hasLMinbuyinchips {
+  return result.hasLMinbuyinchips;
 }
-- (SInt64) lMinBet {
-  return result.lMinBet;
+- (SInt64) lMinbuyinchips {
+  return result.lMinbuyinchips;
 }
-- (CowBoyBillInfoNetBuilder*) setLMinBet:(SInt64) value {
-  result.hasLMinBet = YES;
-  result.lMinBet = value;
+- (CowBoyBillInfoNetBuilder*) setLMinbuyinchips:(SInt64) value {
+  result.hasLMinbuyinchips = YES;
+  result.lMinbuyinchips = value;
   return self;
 }
-- (CowBoyBillInfoNetBuilder*) clearLMinBet {
-  result.hasLMinBet = NO;
-  result.lMinBet = 0L;
+- (CowBoyBillInfoNetBuilder*) clearLMinbuyinchips {
+  result.hasLMinbuyinchips = NO;
+  result.lMinbuyinchips = 0L;
   return self;
 }
-- (BOOL) hasLMaxBet {
-  return result.hasLMaxBet;
+- (BOOL) hasLMaxbuyinchips {
+  return result.hasLMaxbuyinchips;
 }
-- (SInt64) lMaxBet {
-  return result.lMaxBet;
+- (SInt64) lMaxbuyinchips {
+  return result.lMaxbuyinchips;
 }
-- (CowBoyBillInfoNetBuilder*) setLMaxBet:(SInt64) value {
-  result.hasLMaxBet = YES;
-  result.lMaxBet = value;
+- (CowBoyBillInfoNetBuilder*) setLMaxbuyinchips:(SInt64) value {
+  result.hasLMaxbuyinchips = YES;
+  result.lMaxbuyinchips = value;
   return self;
 }
-- (CowBoyBillInfoNetBuilder*) clearLMaxBet {
-  result.hasLMaxBet = NO;
-  result.lMaxBet = 0L;
+- (CowBoyBillInfoNetBuilder*) clearLMaxbuyinchips {
+  result.hasLMaxbuyinchips = NO;
+  result.lMaxbuyinchips = 0L;
   return self;
 }
 - (BOOL) hasLDuration {
@@ -1104,20 +1134,20 @@ static CowBoyBillInfoNet* defaultCowBoyBillInfoNetInstance = nil;
   result.lDuration = 0L;
   return self;
 }
-- (BOOL) hasIRoomSeats {
-  return result.hasIRoomSeats;
+- (BOOL) hasIMaxplayer {
+  return result.hasIMaxplayer;
 }
-- (SInt32) iRoomSeats {
-  return result.iRoomSeats;
+- (SInt32) iMaxplayer {
+  return result.iMaxplayer;
 }
-- (CowBoyBillInfoNetBuilder*) setIRoomSeats:(SInt32) value {
-  result.hasIRoomSeats = YES;
-  result.iRoomSeats = value;
+- (CowBoyBillInfoNetBuilder*) setIMaxplayer:(SInt32) value {
+  result.hasIMaxplayer = YES;
+  result.iMaxplayer = value;
   return self;
 }
-- (CowBoyBillInfoNetBuilder*) clearIRoomSeats {
-  result.hasIRoomSeats = NO;
-  result.iRoomSeats = 0;
+- (CowBoyBillInfoNetBuilder*) clearIMaxplayer {
+  result.hasIMaxplayer = NO;
+  result.iMaxplayer = 0;
   return self;
 }
 - (BOOL) hasLTotalBuyin {
@@ -1331,6 +1361,22 @@ static CowBoyBillInfoNet* defaultCowBoyBillInfoNetInstance = nil;
 - (CowBoyBillInfoNetBuilder*) clearIGameRoomUserMaxNums {
   result.hasIGameRoomUserMaxNums = NO;
   result.iGameRoomUserMaxNums = 0;
+  return self;
+}
+- (BOOL) hasLMinbankchips {
+  return result.hasLMinbankchips;
+}
+- (SInt64) lMinbankchips {
+  return result.lMinbankchips;
+}
+- (CowBoyBillInfoNetBuilder*) setLMinbankchips:(SInt64) value {
+  result.hasLMinbankchips = YES;
+  result.lMinbankchips = value;
+  return self;
+}
+- (CowBoyBillInfoNetBuilder*) clearLMinbankchips {
+  result.hasLMinbankchips = NO;
+  result.lMinbankchips = 0L;
   return self;
 }
 @end

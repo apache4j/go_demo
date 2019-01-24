@@ -132,8 +132,8 @@
   BOOL hasLCreateTime_:1;
   BOOL hasLStartTime_:1;
   BOOL hasLEndTime_:1;
-  BOOL hasLMinBet_:1;
-  BOOL hasLMaxBet_:1;
+  BOOL hasLMinbuyinchips_:1;
+  BOOL hasLMaxbuyinchips_:1;
   BOOL hasLDuration_:1;
   BOOL hasLTotalBuyin_:1;
   BOOL hasLTotalGameNum_:1;
@@ -142,8 +142,9 @@
   BOOL hasLProfitStacks_:1;
   BOOL hasLMaxPoint_:1;
   BOOL hasLPotResult_:1;
+  BOOL hasLMinbankchips_:1;
   BOOL hasBOwnerDeleted_:1;
-  BOOL hasIRoomSeats_:1;
+  BOOL hasIMaxplayer_:1;
   BOOL hasBGameOver_:1;
   BOOL hasIGameRoomUserMaxNums_:1;
   BOOL hasSRoomName_:1;
@@ -155,8 +156,8 @@
   SInt64 lCreateTime;
   SInt64 lStartTime;
   SInt64 lEndTime;
-  SInt64 lMinBet;
-  SInt64 lMaxBet;
+  SInt64 lMinbuyinchips;
+  SInt64 lMaxbuyinchips;
   SInt64 lDuration;
   SInt64 lTotalBuyin;
   SInt64 lTotalGameNum;
@@ -165,8 +166,9 @@
   SInt64 lProfitStacks;
   SInt64 lMaxPoint;
   SInt64 lPotResult;
+  SInt64 lMinbankchips;
   SInt32 bOwnerDeleted;
-  SInt32 iRoomSeats;
+  SInt32 iMaxplayer;
   SInt32 bGameOver;
   SInt32 iGameRoomUserMaxNums;
   NSString* sRoomName;
@@ -183,10 +185,10 @@
 - (BOOL) hasLCreateTime;
 - (BOOL) hasLStartTime;
 - (BOOL) hasLEndTime;
-- (BOOL) hasLMinBet;
-- (BOOL) hasLMaxBet;
+- (BOOL) hasLMinbuyinchips;
+- (BOOL) hasLMaxbuyinchips;
 - (BOOL) hasLDuration;
-- (BOOL) hasIRoomSeats;
+- (BOOL) hasIMaxplayer;
 - (BOOL) hasLTotalBuyin;
 - (BOOL) hasLTotalGameNum;
 - (BOOL) hasECreateRoomType;
@@ -199,6 +201,7 @@
 - (BOOL) hasLPotResult;
 - (BOOL) hasBGameOver;
 - (BOOL) hasIGameRoomUserMaxNums;
+- (BOOL) hasLMinbankchips;
 @property (readonly) SInt64 lBillId;
 @property (readonly) SInt32 bOwnerDeleted;
 @property (readonly, strong) NSString* sRoomName;
@@ -206,10 +209,10 @@
 @property (readonly) SInt64 lCreateTime;
 @property (readonly) SInt64 lStartTime;
 @property (readonly) SInt64 lEndTime;
-@property (readonly) SInt64 lMinBet;
-@property (readonly) SInt64 lMaxBet;
+@property (readonly) SInt64 lMinbuyinchips;
+@property (readonly) SInt64 lMaxbuyinchips;
 @property (readonly) SInt64 lDuration;
-@property (readonly) SInt32 iRoomSeats;
+@property (readonly) SInt32 iMaxplayer;
 @property (readonly) SInt64 lTotalBuyin;
 @property (readonly) SInt64 lTotalGameNum;
 @property (readonly, strong) NSArray * vUserCowBoyBillInfoNet;
@@ -223,6 +226,7 @@
 @property (readonly) SInt64 lPotResult;
 @property (readonly) SInt32 bGameOver;
 @property (readonly) SInt32 iGameRoomUserMaxNums;
+@property (readonly) SInt64 lMinbankchips;
 - (UserCowBoyBillInfoNet*)vUserCowBoyBillInfoNetAtIndex:(NSUInteger)index;
 
 + (CowBoyBillInfoNet*) defaultInstance;
@@ -297,25 +301,25 @@
 - (CowBoyBillInfoNetBuilder*) setLEndTime:(SInt64) value;
 - (CowBoyBillInfoNetBuilder*) clearLEndTime;
 
-- (BOOL) hasLMinBet;
-- (SInt64) lMinBet;
-- (CowBoyBillInfoNetBuilder*) setLMinBet:(SInt64) value;
-- (CowBoyBillInfoNetBuilder*) clearLMinBet;
+- (BOOL) hasLMinbuyinchips;
+- (SInt64) lMinbuyinchips;
+- (CowBoyBillInfoNetBuilder*) setLMinbuyinchips:(SInt64) value;
+- (CowBoyBillInfoNetBuilder*) clearLMinbuyinchips;
 
-- (BOOL) hasLMaxBet;
-- (SInt64) lMaxBet;
-- (CowBoyBillInfoNetBuilder*) setLMaxBet:(SInt64) value;
-- (CowBoyBillInfoNetBuilder*) clearLMaxBet;
+- (BOOL) hasLMaxbuyinchips;
+- (SInt64) lMaxbuyinchips;
+- (CowBoyBillInfoNetBuilder*) setLMaxbuyinchips:(SInt64) value;
+- (CowBoyBillInfoNetBuilder*) clearLMaxbuyinchips;
 
 - (BOOL) hasLDuration;
 - (SInt64) lDuration;
 - (CowBoyBillInfoNetBuilder*) setLDuration:(SInt64) value;
 - (CowBoyBillInfoNetBuilder*) clearLDuration;
 
-- (BOOL) hasIRoomSeats;
-- (SInt32) iRoomSeats;
-- (CowBoyBillInfoNetBuilder*) setIRoomSeats:(SInt32) value;
-- (CowBoyBillInfoNetBuilder*) clearIRoomSeats;
+- (BOOL) hasIMaxplayer;
+- (SInt32) iMaxplayer;
+- (CowBoyBillInfoNetBuilder*) setIMaxplayer:(SInt32) value;
+- (CowBoyBillInfoNetBuilder*) clearIMaxplayer;
 
 - (BOOL) hasLTotalBuyin;
 - (SInt64) lTotalBuyin;
@@ -382,6 +386,11 @@
 - (SInt32) iGameRoomUserMaxNums;
 - (CowBoyBillInfoNetBuilder*) setIGameRoomUserMaxNums:(SInt32) value;
 - (CowBoyBillInfoNetBuilder*) clearIGameRoomUserMaxNums;
+
+- (BOOL) hasLMinbankchips;
+- (SInt64) lMinbankchips;
+- (CowBoyBillInfoNetBuilder*) setLMinbankchips:(SInt64) value;
+- (CowBoyBillInfoNetBuilder*) clearLMinbankchips;
 @end
 
 @interface CowBoyBillBaseInfoNet : PBGeneratedMessage {
