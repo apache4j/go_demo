@@ -19,7 +19,7 @@ message CowBoyBillInfoNet {
     optional int64 lDuration = 10;                                                           // 牌局持续时间
     optional int32 iMaxplayer = 11;                                                         // 最大玩家数
     optional int64 lTotalBuyin = 12;                                                        // 牌局总带入
-    optional int64 lTotalGameNum = 13;                                                      // 牌局总手数
+    optional int64 lHandId = 13;                                                            // 牌局总手数
     repeated UserCowBoyBillInfoNet vUserCowBoyBillInfoNet = 14;                                   // 每位参与玩家游戏得分数据
     optional CREATE_ROOM_TYPE eCreateRoomType = 15;                                         // 牌局创建类型
     optional string sFromText = 16;                                                         // 牌局来源信息
@@ -29,9 +29,8 @@ message CowBoyBillInfoNet {
     optional int64 lProfitStacks = 20;                                                      // 用户盈利筹码
     optional int64 lMaxPoint = 21;                                                          // 单局最大分值
     optional int64 lPotResult =22;                                                          // 彩池输赢结果,1:用户赢,2:用户输
-    optional int32 bGameOver = 23;                                                          // 游戏结束标志
-    optional int32 iGameRoomUserMaxNums = 24;                                                // 玩家总数
-    optional int64 lMinbankchips = 25;                                                      // 最大下注值
+    optional int32 bOverTag = 23;                                                          // 游戏结束标志
+    optional int64 lMinbankchips = 24;                                                      // 最大下注值
 };                      
 
 //德州牛仔账单外层结构体 主要是联盟相关内容                       
@@ -55,8 +54,6 @@ message UserCowBoyBillInfoNet {
     optional string sClubName = 5;                                                          // 俱乐部名称
     optional int32 bDealer = 6;                                                             // 是否为庄家，庄家为1
     optional int64 lDealerProfitStacks = 7;                                                 // 做庄盈亏
-    optional int64 lPotAnte = 8;                                                            // 玩家彩池下注总金额
-    optional int64 lWinPoolNum = 9;                                                         // 玩家彩池赔付总金额
 };
 
 // 分享CowBoy账单信息
