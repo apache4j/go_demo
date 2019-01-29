@@ -31,6 +31,7 @@ message CowBoyBillInfoNet {
     optional int64 lPotResult =22;                                                          // 彩池输赢结果,1:用户赢,2:用户输
     optional int32 bOverTag = 23;                                                          // 游戏结束标志
     optional int64 lMinbankchips = 24;                                                      // 最大下注值
+    optional int64 lLimitRed = 25;                                                          // 最小限红
 };                      
 
 //德州牛仔账单外层结构体 主要是联盟相关内容                       
