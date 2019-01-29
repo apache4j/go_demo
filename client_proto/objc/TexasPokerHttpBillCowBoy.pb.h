@@ -143,6 +143,7 @@
   BOOL hasLMaxPoint_:1;
   BOOL hasLPotResult_:1;
   BOOL hasLMinbankchips_:1;
+  BOOL hasLLimitRed_:1;
   BOOL hasBOwnerDeleted_:1;
   BOOL hasIMaxplayer_:1;
   BOOL hasBOverTag_:1;
@@ -166,6 +167,7 @@
   SInt64 lMaxPoint;
   SInt64 lPotResult;
   SInt64 lMinbankchips;
+  SInt64 lLimitRed;
   SInt32 bOwnerDeleted;
   SInt32 iMaxplayer;
   SInt32 bOverTag;
@@ -199,6 +201,7 @@
 - (BOOL) hasLPotResult;
 - (BOOL) hasBOverTag;
 - (BOOL) hasLMinbankchips;
+- (BOOL) hasLLimitRed;
 @property (readonly) SInt64 lBillId;
 @property (readonly) SInt32 bOwnerDeleted;
 @property (readonly, strong) NSString* sRoomName;
@@ -223,6 +226,7 @@
 @property (readonly) SInt64 lPotResult;
 @property (readonly) SInt32 bOverTag;
 @property (readonly) SInt64 lMinbankchips;
+@property (readonly) SInt64 lLimitRed;
 - (UserCowBoyBillInfoNet*)vUserCowBoyBillInfoNetAtIndex:(NSUInteger)index;
 
 + (CowBoyBillInfoNet*) defaultInstance;
@@ -382,6 +386,11 @@
 - (SInt64) lMinbankchips;
 - (CowBoyBillInfoNetBuilder*) setLMinbankchips:(SInt64) value;
 - (CowBoyBillInfoNetBuilder*) clearLMinbankchips;
+
+- (BOOL) hasLLimitRed;
+- (SInt64) lLimitRed;
+- (CowBoyBillInfoNetBuilder*) setLLimitRed:(SInt64) value;
+- (CowBoyBillInfoNetBuilder*) clearLLimitRed;
 @end
 
 @interface CowBoyBillBaseInfoNet : PBGeneratedMessage {

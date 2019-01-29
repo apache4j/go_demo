@@ -46,6 +46,7 @@ static PBExtensionRegistry* extensionRegistry = nil;
 @property SInt64 lPotResult;
 @property SInt32 bOverTag;
 @property SInt64 lMinbankchips;
+@property SInt64 lLimitRed;
 @end
 
 @implementation CowBoyBillInfoNet
@@ -213,6 +214,13 @@ static PBExtensionRegistry* extensionRegistry = nil;
   hasLMinbankchips_ = !!value_;
 }
 @synthesize lMinbankchips;
+- (BOOL) hasLLimitRed {
+  return !!hasLLimitRed_;
+}
+- (void) setHasLLimitRed:(BOOL) value_ {
+  hasLLimitRed_ = !!value_;
+}
+@synthesize lLimitRed;
 - (id) init {
   if ((self = [super init])) {
     self.lBillId = 0L;
@@ -238,6 +246,7 @@ static PBExtensionRegistry* extensionRegistry = nil;
     self.lPotResult = 0L;
     self.bOverTag = 0;
     self.lMinbankchips = 0L;
+    self.lLimitRed = 0L;
   }
   return self;
 }
@@ -351,6 +360,9 @@ static CowBoyBillInfoNet* defaultCowBoyBillInfoNetInstance = nil;
   if (self.hasLMinbankchips) {
     [output writeInt64:24 value:self.lMinbankchips];
   }
+  if (self.hasLLimitRed) {
+    [output writeInt64:25 value:self.lLimitRed];
+  }
   [self.unknownFields writeToCodedOutputStream:output];
 }
 - (SInt32) serializedSize {
@@ -431,6 +443,9 @@ static CowBoyBillInfoNet* defaultCowBoyBillInfoNetInstance = nil;
   }
   if (self.hasLMinbankchips) {
     size_ += computeInt64Size(24, self.lMinbankchips);
+  }
+  if (self.hasLLimitRed) {
+    size_ += computeInt64Size(25, self.lLimitRed);
   }
   size_ += self.unknownFields.serializedSize;
   memoizedSerializedSize = size_;
@@ -545,6 +560,9 @@ static CowBoyBillInfoNet* defaultCowBoyBillInfoNetInstance = nil;
   if (self.hasLMinbankchips) {
     [output appendFormat:@"%@%@: %@\n", indent, @"lMinbankchips", [NSNumber numberWithLongLong:self.lMinbankchips]];
   }
+  if (self.hasLLimitRed) {
+    [output appendFormat:@"%@%@: %@\n", indent, @"lLimitRed", [NSNumber numberWithLongLong:self.lLimitRed]];
+  }
   [self.unknownFields writeDescriptionTo:output withIndent:indent];
 }
 - (BOOL) isEqual:(id)other {
@@ -603,6 +621,8 @@ static CowBoyBillInfoNet* defaultCowBoyBillInfoNetInstance = nil;
       (!self.hasBOverTag || self.bOverTag == otherMessage.bOverTag) &&
       self.hasLMinbankchips == otherMessage.hasLMinbankchips &&
       (!self.hasLMinbankchips || self.lMinbankchips == otherMessage.lMinbankchips) &&
+      self.hasLLimitRed == otherMessage.hasLLimitRed &&
+      (!self.hasLLimitRed || self.lLimitRed == otherMessage.lLimitRed) &&
       (self.unknownFields == otherMessage.unknownFields || (self.unknownFields != nil && [self.unknownFields isEqual:otherMessage.unknownFields]));
 }
 - (NSUInteger) hash {
@@ -678,6 +698,9 @@ static CowBoyBillInfoNet* defaultCowBoyBillInfoNetInstance = nil;
   }
   if (self.hasLMinbankchips) {
     hashCode = hashCode * 31 + [[NSNumber numberWithLongLong:self.lMinbankchips] hash];
+  }
+  if (self.hasLLimitRed) {
+    hashCode = hashCode * 31 + [[NSNumber numberWithLongLong:self.lLimitRed] hash];
   }
   hashCode = hashCode * 31 + [self.unknownFields hash];
   return hashCode;
@@ -797,6 +820,9 @@ static CowBoyBillInfoNet* defaultCowBoyBillInfoNetInstance = nil;
   }
   if (other.hasLMinbankchips) {
     [self setLMinbankchips:other.lMinbankchips];
+  }
+  if (other.hasLLimitRed) {
+    [self setLLimitRed:other.lLimitRed];
   }
   [self mergeUnknownFields:other.unknownFields];
   return self;
@@ -925,6 +951,10 @@ static CowBoyBillInfoNet* defaultCowBoyBillInfoNetInstance = nil;
       }
       case 192: {
         [self setLMinbankchips:[input readInt64]];
+        break;
+      }
+      case 200: {
+        [self setLLimitRed:[input readInt64]];
         break;
       }
     }
@@ -1331,6 +1361,22 @@ static CowBoyBillInfoNet* defaultCowBoyBillInfoNetInstance = nil;
 - (CowBoyBillInfoNetBuilder*) clearLMinbankchips {
   result.hasLMinbankchips = NO;
   result.lMinbankchips = 0L;
+  return self;
+}
+- (BOOL) hasLLimitRed {
+  return result.hasLLimitRed;
+}
+- (SInt64) lLimitRed {
+  return result.lLimitRed;
+}
+- (CowBoyBillInfoNetBuilder*) setLLimitRed:(SInt64) value {
+  result.hasLLimitRed = YES;
+  result.lLimitRed = value;
+  return self;
+}
+- (CowBoyBillInfoNetBuilder*) clearLLimitRed {
+  result.hasLLimitRed = NO;
+  result.lLimitRed = 0L;
   return self;
 }
 @end
