@@ -22390,6 +22390,11 @@ static CrbGameRoomBaseInfo* defaultCrbGameRoomBaseInfoInstance = nil;
 @property SInt64 lMaxBuyinChips;
 @property SInt64 lMinBankChips;
 @property SInt64 lLimitRed;
+@property (strong) NSString* sFromClubName;
+@property (strong) NSString* sFromClubUrl;
+@property (strong) NSString* sFromClubCreatorName;
+@property SInt64 sFromClubCreatorId;
+@property (strong) NSString* sFromMsg;
 @end
 
 @implementation CowBoyGameRoomBaseInfo
@@ -22555,6 +22560,41 @@ static CrbGameRoomBaseInfo* defaultCrbGameRoomBaseInfoInstance = nil;
   hasLLimitRed_ = !!value_;
 }
 @synthesize lLimitRed;
+- (BOOL) hasSFromClubName {
+  return !!hasSFromClubName_;
+}
+- (void) setHasSFromClubName:(BOOL) value_ {
+  hasSFromClubName_ = !!value_;
+}
+@synthesize sFromClubName;
+- (BOOL) hasSFromClubUrl {
+  return !!hasSFromClubUrl_;
+}
+- (void) setHasSFromClubUrl:(BOOL) value_ {
+  hasSFromClubUrl_ = !!value_;
+}
+@synthesize sFromClubUrl;
+- (BOOL) hasSFromClubCreatorName {
+  return !!hasSFromClubCreatorName_;
+}
+- (void) setHasSFromClubCreatorName:(BOOL) value_ {
+  hasSFromClubCreatorName_ = !!value_;
+}
+@synthesize sFromClubCreatorName;
+- (BOOL) hasSFromClubCreatorId {
+  return !!hasSFromClubCreatorId_;
+}
+- (void) setHasSFromClubCreatorId:(BOOL) value_ {
+  hasSFromClubCreatorId_ = !!value_;
+}
+@synthesize sFromClubCreatorId;
+- (BOOL) hasSFromMsg {
+  return !!hasSFromMsg_;
+}
+- (void) setHasSFromMsg:(BOOL) value_ {
+  hasSFromMsg_ = !!value_;
+}
+@synthesize sFromMsg;
 - (id) init {
   if ((self = [super init])) {
     self.lGameRoomId = 0L;
@@ -22580,6 +22620,11 @@ static CrbGameRoomBaseInfo* defaultCrbGameRoomBaseInfoInstance = nil;
     self.lMaxBuyinChips = 0L;
     self.lMinBankChips = 0L;
     self.lLimitRed = 0L;
+    self.sFromClubName = @"";
+    self.sFromClubUrl = @"";
+    self.sFromClubCreatorName = @"";
+    self.sFromClubCreatorId = 0L;
+    self.sFromMsg = @"";
   }
   return self;
 }
@@ -22681,6 +22726,21 @@ static CowBoyGameRoomBaseInfo* defaultCowBoyGameRoomBaseInfoInstance = nil;
   if (self.hasLLimitRed) {
     [output writeInt64:23 value:self.lLimitRed];
   }
+  if (self.hasSFromClubName) {
+    [output writeString:24 value:self.sFromClubName];
+  }
+  if (self.hasSFromClubUrl) {
+    [output writeString:25 value:self.sFromClubUrl];
+  }
+  if (self.hasSFromClubCreatorName) {
+    [output writeString:26 value:self.sFromClubCreatorName];
+  }
+  if (self.hasSFromClubCreatorId) {
+    [output writeInt64:27 value:self.sFromClubCreatorId];
+  }
+  if (self.hasSFromMsg) {
+    [output writeString:28 value:self.sFromMsg];
+  }
   [self.unknownFields writeToCodedOutputStream:output];
 }
 - (SInt32) serializedSize {
@@ -22758,6 +22818,21 @@ static CowBoyGameRoomBaseInfo* defaultCowBoyGameRoomBaseInfoInstance = nil;
   }
   if (self.hasLLimitRed) {
     size_ += computeInt64Size(23, self.lLimitRed);
+  }
+  if (self.hasSFromClubName) {
+    size_ += computeStringSize(24, self.sFromClubName);
+  }
+  if (self.hasSFromClubUrl) {
+    size_ += computeStringSize(25, self.sFromClubUrl);
+  }
+  if (self.hasSFromClubCreatorName) {
+    size_ += computeStringSize(26, self.sFromClubCreatorName);
+  }
+  if (self.hasSFromClubCreatorId) {
+    size_ += computeInt64Size(27, self.sFromClubCreatorId);
+  }
+  if (self.hasSFromMsg) {
+    size_ += computeStringSize(28, self.sFromMsg);
   }
   size_ += self.unknownFields.serializedSize;
   memoizedSerializedSize = size_;
@@ -22869,6 +22944,21 @@ static CowBoyGameRoomBaseInfo* defaultCowBoyGameRoomBaseInfoInstance = nil;
   if (self.hasLLimitRed) {
     [output appendFormat:@"%@%@: %@\n", indent, @"lLimitRed", [NSNumber numberWithLongLong:self.lLimitRed]];
   }
+  if (self.hasSFromClubName) {
+    [output appendFormat:@"%@%@: %@\n", indent, @"sFromClubName", self.sFromClubName];
+  }
+  if (self.hasSFromClubUrl) {
+    [output appendFormat:@"%@%@: %@\n", indent, @"sFromClubUrl", self.sFromClubUrl];
+  }
+  if (self.hasSFromClubCreatorName) {
+    [output appendFormat:@"%@%@: %@\n", indent, @"sFromClubCreatorName", self.sFromClubCreatorName];
+  }
+  if (self.hasSFromClubCreatorId) {
+    [output appendFormat:@"%@%@: %@\n", indent, @"sFromClubCreatorId", [NSNumber numberWithLongLong:self.sFromClubCreatorId]];
+  }
+  if (self.hasSFromMsg) {
+    [output appendFormat:@"%@%@: %@\n", indent, @"sFromMsg", self.sFromMsg];
+  }
   [self.unknownFields writeDescriptionTo:output withIndent:indent];
 }
 - (BOOL) isEqual:(id)other {
@@ -22926,6 +23016,16 @@ static CowBoyGameRoomBaseInfo* defaultCowBoyGameRoomBaseInfoInstance = nil;
       (!self.hasLMinBankChips || self.lMinBankChips == otherMessage.lMinBankChips) &&
       self.hasLLimitRed == otherMessage.hasLLimitRed &&
       (!self.hasLLimitRed || self.lLimitRed == otherMessage.lLimitRed) &&
+      self.hasSFromClubName == otherMessage.hasSFromClubName &&
+      (!self.hasSFromClubName || [self.sFromClubName isEqual:otherMessage.sFromClubName]) &&
+      self.hasSFromClubUrl == otherMessage.hasSFromClubUrl &&
+      (!self.hasSFromClubUrl || [self.sFromClubUrl isEqual:otherMessage.sFromClubUrl]) &&
+      self.hasSFromClubCreatorName == otherMessage.hasSFromClubCreatorName &&
+      (!self.hasSFromClubCreatorName || [self.sFromClubCreatorName isEqual:otherMessage.sFromClubCreatorName]) &&
+      self.hasSFromClubCreatorId == otherMessage.hasSFromClubCreatorId &&
+      (!self.hasSFromClubCreatorId || self.sFromClubCreatorId == otherMessage.sFromClubCreatorId) &&
+      self.hasSFromMsg == otherMessage.hasSFromMsg &&
+      (!self.hasSFromMsg || [self.sFromMsg isEqual:otherMessage.sFromMsg]) &&
       (self.unknownFields == otherMessage.unknownFields || (self.unknownFields != nil && [self.unknownFields isEqual:otherMessage.unknownFields]));
 }
 - (NSUInteger) hash {
@@ -22998,6 +23098,21 @@ static CowBoyGameRoomBaseInfo* defaultCowBoyGameRoomBaseInfoInstance = nil;
   }
   if (self.hasLLimitRed) {
     hashCode = hashCode * 31 + [[NSNumber numberWithLongLong:self.lLimitRed] hash];
+  }
+  if (self.hasSFromClubName) {
+    hashCode = hashCode * 31 + [self.sFromClubName hash];
+  }
+  if (self.hasSFromClubUrl) {
+    hashCode = hashCode * 31 + [self.sFromClubUrl hash];
+  }
+  if (self.hasSFromClubCreatorName) {
+    hashCode = hashCode * 31 + [self.sFromClubCreatorName hash];
+  }
+  if (self.hasSFromClubCreatorId) {
+    hashCode = hashCode * 31 + [[NSNumber numberWithLongLong:self.sFromClubCreatorId] hash];
+  }
+  if (self.hasSFromMsg) {
+    hashCode = hashCode * 31 + [self.sFromMsg hash];
   }
   hashCode = hashCode * 31 + [self.unknownFields hash];
   return hashCode;
@@ -23110,6 +23225,21 @@ static CowBoyGameRoomBaseInfo* defaultCowBoyGameRoomBaseInfoInstance = nil;
   }
   if (other.hasLLimitRed) {
     [self setLLimitRed:other.lLimitRed];
+  }
+  if (other.hasSFromClubName) {
+    [self setSFromClubName:other.sFromClubName];
+  }
+  if (other.hasSFromClubUrl) {
+    [self setSFromClubUrl:other.sFromClubUrl];
+  }
+  if (other.hasSFromClubCreatorName) {
+    [self setSFromClubCreatorName:other.sFromClubCreatorName];
+  }
+  if (other.hasSFromClubCreatorId) {
+    [self setSFromClubCreatorId:other.sFromClubCreatorId];
+  }
+  if (other.hasSFromMsg) {
+    [self setSFromMsg:other.sFromMsg];
   }
   [self mergeUnknownFields:other.unknownFields];
   return self;
@@ -23247,6 +23377,26 @@ static CowBoyGameRoomBaseInfo* defaultCowBoyGameRoomBaseInfoInstance = nil;
       }
       case 184: {
         [self setLLimitRed:[input readInt64]];
+        break;
+      }
+      case 194: {
+        [self setSFromClubName:[input readString]];
+        break;
+      }
+      case 202: {
+        [self setSFromClubUrl:[input readString]];
+        break;
+      }
+      case 210: {
+        [self setSFromClubCreatorName:[input readString]];
+        break;
+      }
+      case 216: {
+        [self setSFromClubCreatorId:[input readInt64]];
+        break;
+      }
+      case 226: {
+        [self setSFromMsg:[input readString]];
         break;
       }
     }
@@ -23646,6 +23796,86 @@ static CowBoyGameRoomBaseInfo* defaultCowBoyGameRoomBaseInfoInstance = nil;
 - (CowBoyGameRoomBaseInfoBuilder*) clearLLimitRed {
   result.hasLLimitRed = NO;
   result.lLimitRed = 0L;
+  return self;
+}
+- (BOOL) hasSFromClubName {
+  return result.hasSFromClubName;
+}
+- (NSString*) sFromClubName {
+  return result.sFromClubName;
+}
+- (CowBoyGameRoomBaseInfoBuilder*) setSFromClubName:(NSString*) value {
+  result.hasSFromClubName = YES;
+  result.sFromClubName = value;
+  return self;
+}
+- (CowBoyGameRoomBaseInfoBuilder*) clearSFromClubName {
+  result.hasSFromClubName = NO;
+  result.sFromClubName = @"";
+  return self;
+}
+- (BOOL) hasSFromClubUrl {
+  return result.hasSFromClubUrl;
+}
+- (NSString*) sFromClubUrl {
+  return result.sFromClubUrl;
+}
+- (CowBoyGameRoomBaseInfoBuilder*) setSFromClubUrl:(NSString*) value {
+  result.hasSFromClubUrl = YES;
+  result.sFromClubUrl = value;
+  return self;
+}
+- (CowBoyGameRoomBaseInfoBuilder*) clearSFromClubUrl {
+  result.hasSFromClubUrl = NO;
+  result.sFromClubUrl = @"";
+  return self;
+}
+- (BOOL) hasSFromClubCreatorName {
+  return result.hasSFromClubCreatorName;
+}
+- (NSString*) sFromClubCreatorName {
+  return result.sFromClubCreatorName;
+}
+- (CowBoyGameRoomBaseInfoBuilder*) setSFromClubCreatorName:(NSString*) value {
+  result.hasSFromClubCreatorName = YES;
+  result.sFromClubCreatorName = value;
+  return self;
+}
+- (CowBoyGameRoomBaseInfoBuilder*) clearSFromClubCreatorName {
+  result.hasSFromClubCreatorName = NO;
+  result.sFromClubCreatorName = @"";
+  return self;
+}
+- (BOOL) hasSFromClubCreatorId {
+  return result.hasSFromClubCreatorId;
+}
+- (SInt64) sFromClubCreatorId {
+  return result.sFromClubCreatorId;
+}
+- (CowBoyGameRoomBaseInfoBuilder*) setSFromClubCreatorId:(SInt64) value {
+  result.hasSFromClubCreatorId = YES;
+  result.sFromClubCreatorId = value;
+  return self;
+}
+- (CowBoyGameRoomBaseInfoBuilder*) clearSFromClubCreatorId {
+  result.hasSFromClubCreatorId = NO;
+  result.sFromClubCreatorId = 0L;
+  return self;
+}
+- (BOOL) hasSFromMsg {
+  return result.hasSFromMsg;
+}
+- (NSString*) sFromMsg {
+  return result.sFromMsg;
+}
+- (CowBoyGameRoomBaseInfoBuilder*) setSFromMsg:(NSString*) value {
+  result.hasSFromMsg = YES;
+  result.sFromMsg = value;
+  return self;
+}
+- (CowBoyGameRoomBaseInfoBuilder*) clearSFromMsg {
+  result.hasSFromMsg = NO;
+  result.sFromMsg = @"";
   return self;
 }
 @end

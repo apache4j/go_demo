@@ -4865,11 +4865,16 @@ BOOL POKER_PATTERN_TYPEIsValidValue(POKER_PATTERN_TYPE value);
   BOOL hasLMaxBuyinChips_:1;
   BOOL hasLMinBankChips_:1;
   BOOL hasLLimitRed_:1;
+  BOOL hasSFromClubCreatorId_:1;
   BOOL hasBBuyinControl_:1;
   BOOL hasIMinBetRate_:1;
   BOOL hasIMaxPlayerNumber_:1;
   BOOL hasIAutoStartPlayerNumber_:1;
   BOOL hasSGameRoomName_:1;
+  BOOL hasSFromClubName_:1;
+  BOOL hasSFromClubUrl_:1;
+  BOOL hasSFromClubCreatorName_:1;
+  BOOL hasSFromMsg_:1;
   BOOL hasStCreaterBaseInfoNet_:1;
   BOOL hasStCowBoyOddsAndLimitInfos_:1;
   BOOL hasERoomState_:1;
@@ -4888,11 +4893,16 @@ BOOL POKER_PATTERN_TYPEIsValidValue(POKER_PATTERN_TYPE value);
   SInt64 lMaxBuyinChips;
   SInt64 lMinBankChips;
   SInt64 lLimitRed;
+  SInt64 sFromClubCreatorId;
   SInt32 bBuyinControl;
   SInt32 iMinBetRate;
   SInt32 iMaxPlayerNumber;
   SInt32 iAutoStartPlayerNumber;
   NSString* sGameRoomName;
+  NSString* sFromClubName;
+  NSString* sFromClubUrl;
+  NSString* sFromClubCreatorName;
+  NSString* sFromMsg;
   UserBaseInfoNet* stCreaterBaseInfoNet;
   CowBoyOddsAndLimitInfos* stCowBoyOddsAndLimitInfos;
   ROOM_STATE eRoomState;
@@ -4922,6 +4932,11 @@ BOOL POKER_PATTERN_TYPEIsValidValue(POKER_PATTERN_TYPE value);
 - (BOOL) hasLMaxBuyinChips;
 - (BOOL) hasLMinBankChips;
 - (BOOL) hasLLimitRed;
+- (BOOL) hasSFromClubName;
+- (BOOL) hasSFromClubUrl;
+- (BOOL) hasSFromClubCreatorName;
+- (BOOL) hasSFromClubCreatorId;
+- (BOOL) hasSFromMsg;
 @property (readonly) SInt64 lGameRoomId;
 @property (readonly, strong) NSString* sGameRoomName;
 @property (readonly, strong) UserBaseInfoNet* stCreaterBaseInfoNet;
@@ -4945,6 +4960,11 @@ BOOL POKER_PATTERN_TYPEIsValidValue(POKER_PATTERN_TYPE value);
 @property (readonly) SInt64 lMaxBuyinChips;
 @property (readonly) SInt64 lMinBankChips;
 @property (readonly) SInt64 lLimitRed;
+@property (readonly, strong) NSString* sFromClubName;
+@property (readonly, strong) NSString* sFromClubUrl;
+@property (readonly, strong) NSString* sFromClubCreatorName;
+@property (readonly) SInt64 sFromClubCreatorId;
+@property (readonly, strong) NSString* sFromMsg;
 
 + (CowBoyGameRoomBaseInfo*) defaultInstance;
 - (CowBoyGameRoomBaseInfo*) defaultInstance;
@@ -5099,6 +5119,31 @@ BOOL POKER_PATTERN_TYPEIsValidValue(POKER_PATTERN_TYPE value);
 - (SInt64) lLimitRed;
 - (CowBoyGameRoomBaseInfoBuilder*) setLLimitRed:(SInt64) value;
 - (CowBoyGameRoomBaseInfoBuilder*) clearLLimitRed;
+
+- (BOOL) hasSFromClubName;
+- (NSString*) sFromClubName;
+- (CowBoyGameRoomBaseInfoBuilder*) setSFromClubName:(NSString*) value;
+- (CowBoyGameRoomBaseInfoBuilder*) clearSFromClubName;
+
+- (BOOL) hasSFromClubUrl;
+- (NSString*) sFromClubUrl;
+- (CowBoyGameRoomBaseInfoBuilder*) setSFromClubUrl:(NSString*) value;
+- (CowBoyGameRoomBaseInfoBuilder*) clearSFromClubUrl;
+
+- (BOOL) hasSFromClubCreatorName;
+- (NSString*) sFromClubCreatorName;
+- (CowBoyGameRoomBaseInfoBuilder*) setSFromClubCreatorName:(NSString*) value;
+- (CowBoyGameRoomBaseInfoBuilder*) clearSFromClubCreatorName;
+
+- (BOOL) hasSFromClubCreatorId;
+- (SInt64) sFromClubCreatorId;
+- (CowBoyGameRoomBaseInfoBuilder*) setSFromClubCreatorId:(SInt64) value;
+- (CowBoyGameRoomBaseInfoBuilder*) clearSFromClubCreatorId;
+
+- (BOOL) hasSFromMsg;
+- (NSString*) sFromMsg;
+- (CowBoyGameRoomBaseInfoBuilder*) setSFromMsg:(NSString*) value;
+- (CowBoyGameRoomBaseInfoBuilder*) clearSFromMsg;
 @end
 
 @interface CowBoyOddsAndLimitInfos : PBGeneratedMessage {
