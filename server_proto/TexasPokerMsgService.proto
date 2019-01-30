@@ -333,6 +333,16 @@ message RefreshLocalThinkTimingResponse {
     required int32 iErrorCode = 1;
 };
 
+//踢玩家下线
+message KickUserOfflineRequest{
+    required int64 uuid=1;
+    repeated int64 vKickUuids = 2;
+}
+
+message KickUserOfflineResponse{
+    required int32 iErrorCode = 1;
+}
+
 service MsgService {
     rpc pushFriendMsg(FriendMsgRequest) returns (FriendMsgResponse);
     rpc pushClubMsg(ClubMsgRequest) returns (ClubMsgResponse);
@@ -377,6 +387,8 @@ service MsgService {
     rpc setBootServer(SetBootServerRequest) returns (SetBootServerResponse);
     // 该接口仅用于时间银行激活时，游戏服通过延时道具的方式通知客户端刷新自身计时
     rpc refreshLocalThinkTiming(RefreshLocalThinkTimingRequest) returns (RefreshLocalThinkTimingResponse);
+    // 系统封号时，踢玩家下线
+    rpc kickUserOffline(KickUserOfflineRequest) returns (KickUserOfflineResponse);
 };
 
 option java_generic_services = true;
