@@ -4123,6 +4123,7 @@ static PokerProcessInfo* defaultPokerProcessInfoInstance = nil;
 @property (strong) NSString* sPokerAnonymousShareUrl;
 @property (strong) NSString* sPokerHistoryAnonymousName;
 @property SInt32 iCreditType;
+@property SInt32 bForceShowCards;
 @end
 
 @implementation PokerHistoryInfo
@@ -4283,6 +4284,13 @@ static PokerProcessInfo* defaultPokerProcessInfoInstance = nil;
   hasICreditType_ = !!value_;
 }
 @synthesize iCreditType;
+- (BOOL) hasBForceShowCards {
+  return !!hasBForceShowCards_;
+}
+- (void) setHasBForceShowCards:(BOOL) value_ {
+  hasBForceShowCards_ = !!value_;
+}
+@synthesize bForceShowCards;
 - (id) init {
   if ((self = [super init])) {
     self.lSaveUuid = 0L;
@@ -4307,6 +4315,7 @@ static PokerProcessInfo* defaultPokerProcessInfoInstance = nil;
     self.sPokerAnonymousShareUrl = @"";
     self.sPokerHistoryAnonymousName = @"";
     self.iCreditType = 0;
+    self.bForceShowCards = 0;
   }
   return self;
 }
@@ -4429,6 +4438,9 @@ static PokerHistoryInfo* defaultPokerHistoryInfoInstance = nil;
   if (self.hasICreditType) {
     [output writeInt32:23 value:self.iCreditType];
   }
+  if (self.hasBForceShowCards) {
+    [output writeInt32:24 value:self.bForceShowCards];
+  }
   [self.unknownFields writeToCodedOutputStream:output];
 }
 - (SInt32) serializedSize {
@@ -4513,6 +4525,9 @@ static PokerHistoryInfo* defaultPokerHistoryInfoInstance = nil;
   }
   if (self.hasICreditType) {
     size_ += computeInt32Size(23, self.iCreditType);
+  }
+  if (self.hasBForceShowCards) {
+    size_ += computeInt32Size(24, self.bForceShowCards);
   }
   size_ += self.unknownFields.serializedSize;
   memoizedSerializedSize = size_;
@@ -4618,6 +4633,9 @@ static PokerHistoryInfo* defaultPokerHistoryInfoInstance = nil;
   if (self.hasICreditType) {
     [output appendFormat:@"%@%@: %@\n", indent, @"iCreditType", [NSNumber numberWithInteger:self.iCreditType]];
   }
+  if (self.hasBForceShowCards) {
+    [output appendFormat:@"%@%@: %@\n", indent, @"bForceShowCards", [NSNumber numberWithInteger:self.bForceShowCards]];
+  }
   [self.unknownFields writeDescriptionTo:output withIndent:indent];
 }
 - (BOOL) isEqual:(id)other {
@@ -4674,6 +4692,8 @@ static PokerHistoryInfo* defaultPokerHistoryInfoInstance = nil;
       (!self.hasSPokerHistoryAnonymousName || [self.sPokerHistoryAnonymousName isEqual:otherMessage.sPokerHistoryAnonymousName]) &&
       self.hasICreditType == otherMessage.hasICreditType &&
       (!self.hasICreditType || self.iCreditType == otherMessage.iCreditType) &&
+      self.hasBForceShowCards == otherMessage.hasBForceShowCards &&
+      (!self.hasBForceShowCards || self.bForceShowCards == otherMessage.bForceShowCards) &&
       (self.unknownFields == otherMessage.unknownFields || (self.unknownFields != nil && [self.unknownFields isEqual:otherMessage.unknownFields]));
 }
 - (NSUInteger) hash {
@@ -4746,6 +4766,9 @@ static PokerHistoryInfo* defaultPokerHistoryInfoInstance = nil;
   }
   if (self.hasICreditType) {
     hashCode = hashCode * 31 + [[NSNumber numberWithInteger:self.iCreditType] hash];
+  }
+  if (self.hasBForceShowCards) {
+    hashCode = hashCode * 31 + [[NSNumber numberWithInteger:self.bForceShowCards] hash];
   }
   hashCode = hashCode * 31 + [self.unknownFields hash];
   return hashCode;
@@ -4863,6 +4886,9 @@ static PokerHistoryInfo* defaultPokerHistoryInfoInstance = nil;
   if (other.hasICreditType) {
     [self setICreditType:other.iCreditType];
   }
+  if (other.hasBForceShowCards) {
+    [self setBForceShowCards:other.bForceShowCards];
+  }
   [self mergeUnknownFields:other.unknownFields];
   return self;
 }
@@ -4974,6 +5000,10 @@ static PokerHistoryInfo* defaultPokerHistoryInfoInstance = nil;
       }
       case 184: {
         [self setICreditType:[input readInt32]];
+        break;
+      }
+      case 192: {
+        [self setBForceShowCards:[input readInt32]];
         break;
       }
     }
@@ -5354,6 +5384,22 @@ static PokerHistoryInfo* defaultPokerHistoryInfoInstance = nil;
 - (PokerHistoryInfoBuilder*) clearICreditType {
   result.hasICreditType = NO;
   result.iCreditType = 0;
+  return self;
+}
+- (BOOL) hasBForceShowCards {
+  return result.hasBForceShowCards;
+}
+- (SInt32) bForceShowCards {
+  return result.bForceShowCards;
+}
+- (PokerHistoryInfoBuilder*) setBForceShowCards:(SInt32) value {
+  result.hasBForceShowCards = YES;
+  result.bForceShowCards = value;
+  return self;
+}
+- (PokerHistoryInfoBuilder*) clearBForceShowCards {
+  result.hasBForceShowCards = NO;
+  result.bForceShowCards = 0;
   return self;
 }
 @end

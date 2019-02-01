@@ -1202,6 +1202,7 @@ BOOL POKER_PATTERN_TYPEIsValidValue(POKER_PATTERN_TYPE value);
   BOOL hasIAnte_:1;
   BOOL hasIType_:1;
   BOOL hasICreditType_:1;
+  BOOL hasBForceShowCards_:1;
   BOOL hasSPokerHistoryName_:1;
   BOOL hasSPokerHistoryUrl_:1;
   BOOL hasSPokerHistoryRoomName_:1;
@@ -1224,6 +1225,7 @@ BOOL POKER_PATTERN_TYPEIsValidValue(POKER_PATTERN_TYPE value);
   SInt32 iAnte;
   SInt32 iType;
   SInt32 iCreditType;
+  SInt32 bForceShowCards;
   NSString* sPokerHistoryName;
   NSString* sPokerHistoryUrl;
   NSString* sPokerHistoryRoomName;
@@ -1255,6 +1257,7 @@ BOOL POKER_PATTERN_TYPEIsValidValue(POKER_PATTERN_TYPE value);
 - (BOOL) hasSPokerAnonymousShareUrl;
 - (BOOL) hasSPokerHistoryAnonymousName;
 - (BOOL) hasICreditType;
+- (BOOL) hasBForceShowCards;
 @property (readonly) SInt64 lSaveUuid;
 @property (readonly) SInt64 lRoomId;
 @property (readonly) SInt64 lHandId;
@@ -1278,6 +1281,7 @@ BOOL POKER_PATTERN_TYPEIsValidValue(POKER_PATTERN_TYPE value);
 @property (readonly, strong) NSString* sPokerAnonymousShareUrl;
 @property (readonly, strong) NSString* sPokerHistoryAnonymousName;
 @property (readonly) SInt32 iCreditType;
+@property (readonly) SInt32 bForceShowCards;
 - (SInt32)vHandCardsAtIndex:(NSUInteger)index;
 
 + (PokerHistoryInfo*) defaultInstance;
@@ -1431,6 +1435,11 @@ BOOL POKER_PATTERN_TYPEIsValidValue(POKER_PATTERN_TYPE value);
 - (SInt32) iCreditType;
 - (PokerHistoryInfoBuilder*) setICreditType:(SInt32) value;
 - (PokerHistoryInfoBuilder*) clearICreditType;
+
+- (BOOL) hasBForceShowCards;
+- (SInt32) bForceShowCards;
+- (PokerHistoryInfoBuilder*) setBForceShowCards:(SInt32) value;
+- (PokerHistoryInfoBuilder*) clearBForceShowCards;
 @end
 
 @interface FavoritePokerHistoryInfo : PBGeneratedMessage {
