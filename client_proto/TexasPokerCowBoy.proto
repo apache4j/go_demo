@@ -280,6 +280,7 @@ message CowBoyGameRoomPushMsg{
     optional string sMsg = 4;                                           // 系统消息内容
     required int64 lCreateTime = 5;                                     // 创建时间的时间戳
     optional CowBoyGameRoomInfo stCowBoyGameRoomInfo = 6;               // 加勒比牌局信息
+    optional int32 bIsCreditFrozen = 7;                                 // 授信冻结 0否 1是
     repeated CowBoyUserGameInfoNet vUsers=8;                            // push涉及的用户
 }
 
