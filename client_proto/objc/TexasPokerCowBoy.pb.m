@@ -10253,6 +10253,7 @@ static CSSystemCowBoyGameRoomMsgRsp* defaultCSSystemCowBoyGameRoomMsgRspInstance
 @property (strong) NSString* sMsg;
 @property SInt64 lCreateTime;
 @property (strong) CowBoyGameRoomInfo* stCowBoyGameRoomInfo;
+@property SInt32 bIsCreditFrozen;
 @property (strong) NSMutableArray * vUsersArray;
 @end
 
@@ -10300,6 +10301,13 @@ static CSSystemCowBoyGameRoomMsgRsp* defaultCSSystemCowBoyGameRoomMsgRspInstance
   hasStCowBoyGameRoomInfo_ = !!value_;
 }
 @synthesize stCowBoyGameRoomInfo;
+- (BOOL) hasBIsCreditFrozen {
+  return !!hasBIsCreditFrozen_;
+}
+- (void) setHasBIsCreditFrozen:(BOOL) value_ {
+  hasBIsCreditFrozen_ = !!value_;
+}
+@synthesize bIsCreditFrozen;
 @synthesize vUsersArray;
 @dynamic vUsers;
 - (id) init {
@@ -10310,6 +10318,7 @@ static CSSystemCowBoyGameRoomMsgRsp* defaultCSSystemCowBoyGameRoomMsgRspInstance
     self.sMsg = @"";
     self.lCreateTime = 0L;
     self.stCowBoyGameRoomInfo = [CowBoyGameRoomInfo defaultInstance];
+    self.bIsCreditFrozen = 0;
   }
   return self;
 }
@@ -10380,6 +10389,9 @@ static CowBoyGameRoomPushMsg* defaultCowBoyGameRoomPushMsgInstance = nil;
   if (self.hasStCowBoyGameRoomInfo) {
     [output writeMessage:6 value:self.stCowBoyGameRoomInfo];
   }
+  if (self.hasBIsCreditFrozen) {
+    [output writeInt32:7 value:self.bIsCreditFrozen];
+  }
   [self.vUsersArray enumerateObjectsUsingBlock:^(CowBoyUserGameInfoNet *element, NSUInteger idx, BOOL *stop) {
     [output writeMessage:8 value:element];
   }];
@@ -10409,6 +10421,9 @@ static CowBoyGameRoomPushMsg* defaultCowBoyGameRoomPushMsgInstance = nil;
   }
   if (self.hasStCowBoyGameRoomInfo) {
     size_ += computeMessageSize(6, self.stCowBoyGameRoomInfo);
+  }
+  if (self.hasBIsCreditFrozen) {
+    size_ += computeInt32Size(7, self.bIsCreditFrozen);
   }
   [self.vUsersArray enumerateObjectsUsingBlock:^(CowBoyUserGameInfoNet *element, NSUInteger idx, BOOL *stop) {
     size_ += computeMessageSize(8, element);
@@ -10472,6 +10487,9 @@ static CowBoyGameRoomPushMsg* defaultCowBoyGameRoomPushMsgInstance = nil;
                          withIndent:[NSString stringWithFormat:@"%@  ", indent]];
     [output appendFormat:@"%@}\n", indent];
   }
+  if (self.hasBIsCreditFrozen) {
+    [output appendFormat:@"%@%@: %@\n", indent, @"bIsCreditFrozen", [NSNumber numberWithInteger:self.bIsCreditFrozen]];
+  }
   [self.vUsersArray enumerateObjectsUsingBlock:^(CowBoyUserGameInfoNet *element, NSUInteger idx, BOOL *stop) {
     [output appendFormat:@"%@%@ {\n", indent, @"vUsers"];
     [element writeDescriptionTo:output
@@ -10501,6 +10519,8 @@ static CowBoyGameRoomPushMsg* defaultCowBoyGameRoomPushMsgInstance = nil;
       (!self.hasLCreateTime || self.lCreateTime == otherMessage.lCreateTime) &&
       self.hasStCowBoyGameRoomInfo == otherMessage.hasStCowBoyGameRoomInfo &&
       (!self.hasStCowBoyGameRoomInfo || [self.stCowBoyGameRoomInfo isEqual:otherMessage.stCowBoyGameRoomInfo]) &&
+      self.hasBIsCreditFrozen == otherMessage.hasBIsCreditFrozen &&
+      (!self.hasBIsCreditFrozen || self.bIsCreditFrozen == otherMessage.bIsCreditFrozen) &&
       [self.vUsersArray isEqualToArray:otherMessage.vUsersArray] &&
       (self.unknownFields == otherMessage.unknownFields || (self.unknownFields != nil && [self.unknownFields isEqual:otherMessage.unknownFields]));
 }
@@ -10523,6 +10543,9 @@ static CowBoyGameRoomPushMsg* defaultCowBoyGameRoomPushMsgInstance = nil;
   }
   if (self.hasStCowBoyGameRoomInfo) {
     hashCode = hashCode * 31 + [self.stCowBoyGameRoomInfo hash];
+  }
+  if (self.hasBIsCreditFrozen) {
+    hashCode = hashCode * 31 + [[NSNumber numberWithInteger:self.bIsCreditFrozen] hash];
   }
   [self.vUsersArray enumerateObjectsUsingBlock:^(CowBoyUserGameInfoNet *element, NSUInteger idx, BOOL *stop) {
     hashCode = hashCode * 31 + [element hash];
@@ -10587,6 +10610,9 @@ static CowBoyGameRoomPushMsg* defaultCowBoyGameRoomPushMsgInstance = nil;
   }
   if (other.hasStCowBoyGameRoomInfo) {
     [self mergeStCowBoyGameRoomInfo:other.stCowBoyGameRoomInfo];
+  }
+  if (other.hasBIsCreditFrozen) {
+    [self setBIsCreditFrozen:other.bIsCreditFrozen];
   }
   if (other.vUsersArray.count > 0) {
     if (result.vUsersArray == nil) {
@@ -10653,6 +10679,10 @@ static CowBoyGameRoomPushMsg* defaultCowBoyGameRoomPushMsgInstance = nil;
         }
         [input readMessage:subBuilder extensionRegistry:extensionRegistry];
         [self setStCowBoyGameRoomInfo:[subBuilder buildPartial]];
+        break;
+      }
+      case 56: {
+        [self setBIsCreditFrozen:[input readInt32]];
         break;
       }
       case 66: {
@@ -10786,6 +10816,22 @@ static CowBoyGameRoomPushMsg* defaultCowBoyGameRoomPushMsgInstance = nil;
 - (CowBoyGameRoomPushMsgBuilder*) clearStCowBoyGameRoomInfo {
   result.hasStCowBoyGameRoomInfo = NO;
   result.stCowBoyGameRoomInfo = [CowBoyGameRoomInfo defaultInstance];
+  return self;
+}
+- (BOOL) hasBIsCreditFrozen {
+  return result.hasBIsCreditFrozen;
+}
+- (SInt32) bIsCreditFrozen {
+  return result.bIsCreditFrozen;
+}
+- (CowBoyGameRoomPushMsgBuilder*) setBIsCreditFrozen:(SInt32) value {
+  result.hasBIsCreditFrozen = YES;
+  result.bIsCreditFrozen = value;
+  return self;
+}
+- (CowBoyGameRoomPushMsgBuilder*) clearBIsCreditFrozen {
+  result.hasBIsCreditFrozen = NO;
+  result.bIsCreditFrozen = 0;
   return self;
 }
 - (NSMutableArray *)vUsers {

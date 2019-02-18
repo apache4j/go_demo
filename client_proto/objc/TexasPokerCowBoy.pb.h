@@ -3087,12 +3087,14 @@ BOOL WIN_STATEIsValidValue(WIN_STATE value);
 @private
   BOOL hasLMsgId_:1;
   BOOL hasLCreateTime_:1;
+  BOOL hasBIsCreditFrozen_:1;
   BOOL hasSMsg_:1;
   BOOL hasStFromUser_:1;
   BOOL hasStCowBoyGameRoomInfo_:1;
   BOOL hasEGameMessageType_:1;
   SInt64 lMsgId;
   SInt64 lCreateTime;
+  SInt32 bIsCreditFrozen;
   NSString* sMsg;
   CowBoyUserGameInfoNet* stFromUser;
   CowBoyGameRoomInfo* stCowBoyGameRoomInfo;
@@ -3105,12 +3107,14 @@ BOOL WIN_STATEIsValidValue(WIN_STATE value);
 - (BOOL) hasSMsg;
 - (BOOL) hasLCreateTime;
 - (BOOL) hasStCowBoyGameRoomInfo;
+- (BOOL) hasBIsCreditFrozen;
 @property (readonly) SInt64 lMsgId;
 @property (readonly) GAME_ROOM_MESSAGE_TYPE eGameMessageType;
 @property (readonly, strong) CowBoyUserGameInfoNet* stFromUser;
 @property (readonly, strong) NSString* sMsg;
 @property (readonly) SInt64 lCreateTime;
 @property (readonly, strong) CowBoyGameRoomInfo* stCowBoyGameRoomInfo;
+@property (readonly) SInt32 bIsCreditFrozen;
 @property (readonly, strong) NSArray * vUsers;
 - (CowBoyUserGameInfoNet*)vUsersAtIndex:(NSUInteger)index;
 
@@ -3182,6 +3186,11 @@ BOOL WIN_STATEIsValidValue(WIN_STATE value);
 - (CowBoyGameRoomPushMsgBuilder*) setStCowBoyGameRoomInfoBuilder:(CowBoyGameRoomInfoBuilder*) builderForValue;
 - (CowBoyGameRoomPushMsgBuilder*) mergeStCowBoyGameRoomInfo:(CowBoyGameRoomInfo*) value;
 - (CowBoyGameRoomPushMsgBuilder*) clearStCowBoyGameRoomInfo;
+
+- (BOOL) hasBIsCreditFrozen;
+- (SInt32) bIsCreditFrozen;
+- (CowBoyGameRoomPushMsgBuilder*) setBIsCreditFrozen:(SInt32) value;
+- (CowBoyGameRoomPushMsgBuilder*) clearBIsCreditFrozen;
 
 - (NSMutableArray *)vUsers;
 - (CowBoyUserGameInfoNet*)vUsersAtIndex:(NSUInteger)index;
