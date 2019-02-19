@@ -1315,8 +1315,8 @@ service ClubService {
     rpc setClubInfoDebug(SetClubInfoDebugRequest) returns (SetClubInfoDebugResponse);
     rpc removeClubInfoMemoryDebug(RemoveClubInfoMemoryDebugRequest) returns (RemoveClubInfoMemoryDebugResponse);
     rpc removeLeagueInfoMemoryDebug(RemoveLeagueInfoMemoryDebugRequest) returns (RemoveLeagueInfoMemoryDebugResponse);
-    rpc removeCreditClubInfoMemoryDebug(RemoveCreditClubInfoMemoryDebugRequest) return(RemoveCreditClubInfoMemoryDebugResponse);
-    rpc removeCreditLeagueInfoMemoryDebug(RemoveCreditLeagueInfoMemoryDebugRequest) return(RemoveCreditLeagueInfoMemoryDebugResponse);
+    rpc removeCreditClubInfoMemoryDebug(RemoveCreditClubInfoMemoryDebugRequest) returns(RemoveCreditClubInfoMemoryDebugResponse);
+    rpc removeCreditLeagueInfoMemoryDebug(RemoveCreditLeagueInfoMemoryDebugRequest) returns(RemoveCreditLeagueInfoMemoryDebugResponse);
 };
 
 option java_generic_services = true;
