@@ -4879,6 +4879,8 @@ BOOL POKER_PATTERN_TYPEIsValidValue(POKER_PATTERN_TYPE value);
   BOOL hasIMinBetRate_:1;
   BOOL hasIMaxPlayerNumber_:1;
   BOOL hasIAutoStartPlayerNumber_:1;
+  BOOL hasIJoinedPlayerNumber_:1;
+  BOOL hasBJoiningGame_:1;
   BOOL hasSGameRoomName_:1;
   BOOL hasSFromClubName_:1;
   BOOL hasSFromClubUrl_:1;
@@ -4907,6 +4909,8 @@ BOOL POKER_PATTERN_TYPEIsValidValue(POKER_PATTERN_TYPE value);
   SInt32 iMinBetRate;
   SInt32 iMaxPlayerNumber;
   SInt32 iAutoStartPlayerNumber;
+  SInt32 iJoinedPlayerNumber;
+  SInt32 bJoiningGame;
   NSString* sGameRoomName;
   NSString* sFromClubName;
   NSString* sFromClubUrl;
@@ -4946,6 +4950,8 @@ BOOL POKER_PATTERN_TYPEIsValidValue(POKER_PATTERN_TYPE value);
 - (BOOL) hasSFromClubCreatorName;
 - (BOOL) hasSFromClubCreatorId;
 - (BOOL) hasSFromMsg;
+- (BOOL) hasIJoinedPlayerNumber;
+- (BOOL) hasBJoiningGame;
 @property (readonly) SInt64 lGameRoomId;
 @property (readonly, strong) NSString* sGameRoomName;
 @property (readonly, strong) UserBaseInfoNet* stCreaterBaseInfoNet;
@@ -4974,6 +4980,8 @@ BOOL POKER_PATTERN_TYPEIsValidValue(POKER_PATTERN_TYPE value);
 @property (readonly, strong) NSString* sFromClubCreatorName;
 @property (readonly) SInt64 sFromClubCreatorId;
 @property (readonly, strong) NSString* sFromMsg;
+@property (readonly) SInt32 iJoinedPlayerNumber;
+@property (readonly) SInt32 bJoiningGame;
 
 + (CowBoyGameRoomBaseInfo*) defaultInstance;
 - (CowBoyGameRoomBaseInfo*) defaultInstance;
@@ -5153,6 +5161,16 @@ BOOL POKER_PATTERN_TYPEIsValidValue(POKER_PATTERN_TYPE value);
 - (NSString*) sFromMsg;
 - (CowBoyGameRoomBaseInfoBuilder*) setSFromMsg:(NSString*) value;
 - (CowBoyGameRoomBaseInfoBuilder*) clearSFromMsg;
+
+- (BOOL) hasIJoinedPlayerNumber;
+- (SInt32) iJoinedPlayerNumber;
+- (CowBoyGameRoomBaseInfoBuilder*) setIJoinedPlayerNumber:(SInt32) value;
+- (CowBoyGameRoomBaseInfoBuilder*) clearIJoinedPlayerNumber;
+
+- (BOOL) hasBJoiningGame;
+- (SInt32) bJoiningGame;
+- (CowBoyGameRoomBaseInfoBuilder*) setBJoiningGame:(SInt32) value;
+- (CowBoyGameRoomBaseInfoBuilder*) clearBJoiningGame;
 @end
 
 @interface CowBoyOddsAndLimitInfos : PBGeneratedMessage {

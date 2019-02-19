@@ -22441,6 +22441,8 @@ static CrbGameRoomBaseInfo* defaultCrbGameRoomBaseInfoInstance = nil;
 @property (strong) NSString* sFromClubCreatorName;
 @property SInt64 sFromClubCreatorId;
 @property (strong) NSString* sFromMsg;
+@property SInt32 iJoinedPlayerNumber;
+@property SInt32 bJoiningGame;
 @end
 
 @implementation CowBoyGameRoomBaseInfo
@@ -22641,6 +22643,20 @@ static CrbGameRoomBaseInfo* defaultCrbGameRoomBaseInfoInstance = nil;
   hasSFromMsg_ = !!value_;
 }
 @synthesize sFromMsg;
+- (BOOL) hasIJoinedPlayerNumber {
+  return !!hasIJoinedPlayerNumber_;
+}
+- (void) setHasIJoinedPlayerNumber:(BOOL) value_ {
+  hasIJoinedPlayerNumber_ = !!value_;
+}
+@synthesize iJoinedPlayerNumber;
+- (BOOL) hasBJoiningGame {
+  return !!hasBJoiningGame_;
+}
+- (void) setHasBJoiningGame:(BOOL) value_ {
+  hasBJoiningGame_ = !!value_;
+}
+@synthesize bJoiningGame;
 - (id) init {
   if ((self = [super init])) {
     self.lGameRoomId = 0L;
@@ -22671,6 +22687,8 @@ static CrbGameRoomBaseInfo* defaultCrbGameRoomBaseInfoInstance = nil;
     self.sFromClubCreatorName = @"";
     self.sFromClubCreatorId = 0L;
     self.sFromMsg = @"";
+    self.iJoinedPlayerNumber = 0;
+    self.bJoiningGame = 0;
   }
   return self;
 }
@@ -22787,6 +22805,12 @@ static CowBoyGameRoomBaseInfo* defaultCowBoyGameRoomBaseInfoInstance = nil;
   if (self.hasSFromMsg) {
     [output writeString:28 value:self.sFromMsg];
   }
+  if (self.hasIJoinedPlayerNumber) {
+    [output writeInt32:29 value:self.iJoinedPlayerNumber];
+  }
+  if (self.hasBJoiningGame) {
+    [output writeInt32:30 value:self.bJoiningGame];
+  }
   [self.unknownFields writeToCodedOutputStream:output];
 }
 - (SInt32) serializedSize {
@@ -22879,6 +22903,12 @@ static CowBoyGameRoomBaseInfo* defaultCowBoyGameRoomBaseInfoInstance = nil;
   }
   if (self.hasSFromMsg) {
     size_ += computeStringSize(28, self.sFromMsg);
+  }
+  if (self.hasIJoinedPlayerNumber) {
+    size_ += computeInt32Size(29, self.iJoinedPlayerNumber);
+  }
+  if (self.hasBJoiningGame) {
+    size_ += computeInt32Size(30, self.bJoiningGame);
   }
   size_ += self.unknownFields.serializedSize;
   memoizedSerializedSize = size_;
@@ -23005,6 +23035,12 @@ static CowBoyGameRoomBaseInfo* defaultCowBoyGameRoomBaseInfoInstance = nil;
   if (self.hasSFromMsg) {
     [output appendFormat:@"%@%@: %@\n", indent, @"sFromMsg", self.sFromMsg];
   }
+  if (self.hasIJoinedPlayerNumber) {
+    [output appendFormat:@"%@%@: %@\n", indent, @"iJoinedPlayerNumber", [NSNumber numberWithInteger:self.iJoinedPlayerNumber]];
+  }
+  if (self.hasBJoiningGame) {
+    [output appendFormat:@"%@%@: %@\n", indent, @"bJoiningGame", [NSNumber numberWithInteger:self.bJoiningGame]];
+  }
   [self.unknownFields writeDescriptionTo:output withIndent:indent];
 }
 - (BOOL) isEqual:(id)other {
@@ -23072,6 +23108,10 @@ static CowBoyGameRoomBaseInfo* defaultCowBoyGameRoomBaseInfoInstance = nil;
       (!self.hasSFromClubCreatorId || self.sFromClubCreatorId == otherMessage.sFromClubCreatorId) &&
       self.hasSFromMsg == otherMessage.hasSFromMsg &&
       (!self.hasSFromMsg || [self.sFromMsg isEqual:otherMessage.sFromMsg]) &&
+      self.hasIJoinedPlayerNumber == otherMessage.hasIJoinedPlayerNumber &&
+      (!self.hasIJoinedPlayerNumber || self.iJoinedPlayerNumber == otherMessage.iJoinedPlayerNumber) &&
+      self.hasBJoiningGame == otherMessage.hasBJoiningGame &&
+      (!self.hasBJoiningGame || self.bJoiningGame == otherMessage.bJoiningGame) &&
       (self.unknownFields == otherMessage.unknownFields || (self.unknownFields != nil && [self.unknownFields isEqual:otherMessage.unknownFields]));
 }
 - (NSUInteger) hash {
@@ -23159,6 +23199,12 @@ static CowBoyGameRoomBaseInfo* defaultCowBoyGameRoomBaseInfoInstance = nil;
   }
   if (self.hasSFromMsg) {
     hashCode = hashCode * 31 + [self.sFromMsg hash];
+  }
+  if (self.hasIJoinedPlayerNumber) {
+    hashCode = hashCode * 31 + [[NSNumber numberWithInteger:self.iJoinedPlayerNumber] hash];
+  }
+  if (self.hasBJoiningGame) {
+    hashCode = hashCode * 31 + [[NSNumber numberWithInteger:self.bJoiningGame] hash];
   }
   hashCode = hashCode * 31 + [self.unknownFields hash];
   return hashCode;
@@ -23286,6 +23332,12 @@ static CowBoyGameRoomBaseInfo* defaultCowBoyGameRoomBaseInfoInstance = nil;
   }
   if (other.hasSFromMsg) {
     [self setSFromMsg:other.sFromMsg];
+  }
+  if (other.hasIJoinedPlayerNumber) {
+    [self setIJoinedPlayerNumber:other.iJoinedPlayerNumber];
+  }
+  if (other.hasBJoiningGame) {
+    [self setBJoiningGame:other.bJoiningGame];
   }
   [self mergeUnknownFields:other.unknownFields];
   return self;
@@ -23443,6 +23495,14 @@ static CowBoyGameRoomBaseInfo* defaultCowBoyGameRoomBaseInfoInstance = nil;
       }
       case 226: {
         [self setSFromMsg:[input readString]];
+        break;
+      }
+      case 232: {
+        [self setIJoinedPlayerNumber:[input readInt32]];
+        break;
+      }
+      case 240: {
+        [self setBJoiningGame:[input readInt32]];
         break;
       }
     }
@@ -23922,6 +23982,38 @@ static CowBoyGameRoomBaseInfo* defaultCowBoyGameRoomBaseInfoInstance = nil;
 - (CowBoyGameRoomBaseInfoBuilder*) clearSFromMsg {
   result.hasSFromMsg = NO;
   result.sFromMsg = @"";
+  return self;
+}
+- (BOOL) hasIJoinedPlayerNumber {
+  return result.hasIJoinedPlayerNumber;
+}
+- (SInt32) iJoinedPlayerNumber {
+  return result.iJoinedPlayerNumber;
+}
+- (CowBoyGameRoomBaseInfoBuilder*) setIJoinedPlayerNumber:(SInt32) value {
+  result.hasIJoinedPlayerNumber = YES;
+  result.iJoinedPlayerNumber = value;
+  return self;
+}
+- (CowBoyGameRoomBaseInfoBuilder*) clearIJoinedPlayerNumber {
+  result.hasIJoinedPlayerNumber = NO;
+  result.iJoinedPlayerNumber = 0;
+  return self;
+}
+- (BOOL) hasBJoiningGame {
+  return result.hasBJoiningGame;
+}
+- (SInt32) bJoiningGame {
+  return result.bJoiningGame;
+}
+- (CowBoyGameRoomBaseInfoBuilder*) setBJoiningGame:(SInt32) value {
+  result.hasBJoiningGame = YES;
+  result.bJoiningGame = value;
+  return self;
+}
+- (CowBoyGameRoomBaseInfoBuilder*) clearBJoiningGame {
+  result.hasBJoiningGame = NO;
+  result.bJoiningGame = 0;
   return self;
 }
 @end
