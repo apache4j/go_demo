@@ -110,6 +110,7 @@ BOOL CREDIT_MSG_TYPEIsValidValue(CREDIT_MSG_TYPE value) {
     case CREDIT_MSG_TYPECreditMsgTypeLeagueRechargPotpool:
     case CREDIT_MSG_TYPECreditMsgTypeSystemManagerModify:
     case CREDIT_MSG_TYPECreditMsgTypeSystemProfitModify:
+    case CREDIT_MSG_TYPECreditMsgTypeSystemCowBoyDispatch:
       return YES;
     default:
       return NO;

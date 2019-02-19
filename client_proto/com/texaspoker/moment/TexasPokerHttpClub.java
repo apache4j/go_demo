@@ -944,6 +944,14 @@ public final class TexasPokerHttpClub {
      * </pre>
      */
     CREDIT_MSG_TYPE_SYSTEM_PROFIT_MODIFY(15, 16),
+    /**
+     * <code>CREDIT_MSG_TYPE_SYSTEM_CowBoy_DISPATCH = 17;</code>
+     *
+     * <pre>
+     *牛仔再分配消息
+     * </pre>
+     */
+    CREDIT_MSG_TYPE_SYSTEM_CowBoy_DISPATCH(16, 17),
     ;
 
     /**
@@ -1074,6 +1082,14 @@ public final class TexasPokerHttpClub {
      * </pre>
      */
     public static final int CREDIT_MSG_TYPE_SYSTEM_PROFIT_MODIFY_VALUE = 16;
+    /**
+     * <code>CREDIT_MSG_TYPE_SYSTEM_CowBoy_DISPATCH = 17;</code>
+     *
+     * <pre>
+     *牛仔再分配消息
+     * </pre>
+     */
+    public static final int CREDIT_MSG_TYPE_SYSTEM_CowBoy_DISPATCH_VALUE = 17;
 
 
     public final int getNumber() { return value; }
@@ -1096,6 +1112,7 @@ public final class TexasPokerHttpClub {
         case 14: return CREDIT_MSG_TYPE_LEAGUE_RECHARG_POTPOOL;
         case 15: return CREDIT_MSG_TYPE_SYSTEM_MANAGER_MODIFY;
         case 16: return CREDIT_MSG_TYPE_SYSTEM_PROFIT_MODIFY;
+        case 17: return CREDIT_MSG_TYPE_SYSTEM_CowBoy_DISPATCH;
         default: return null;
       }
     }
@@ -86810,7 +86827,7 @@ public final class TexasPokerHttpClub {
       "PULARITY\020\002*o\n\023APPLY_CREDIT_STATUS\022\036\n\032APP",
       "LY_CREDIT_STATUS_BUYING\020\001\022\032\n\026APPLY_CREDI" +
       "T_STATUS_OK\020\002\022\034\n\030APPLY_CREDIT_STATUS_DEN" +
-      "Y\020\003*\321\004\n\017CREDIT_MSG_TYPE\022\031\n\025CREDIT_MSG_TY" +
+      "Y\020\003*\375\004\n\017CREDIT_MSG_TYPE\022\031\n\025CREDIT_MSG_TY" +
       "PE_COUNT\020\001\022\030\n\024CREDIT_MSG_TYPE_DRAW\020\002\022#\n\037" +
       "CREDIT_MSG_TYPE_LEAGUE_DISPATCH\020\003\022\031\n\025CRE" +
       "DIT_MSG_TYPE_PROXY\020\004\022\035\n\031CREDIT_MSG_TYPE_" +
@@ -86824,9 +86841,10 @@ public final class TexasPokerHttpClub {
       "IT_MSG_TYPE_CLUB_QUIT_LEAGUE\020\r\022*\n&CREDIT" +
       "_MSG_TYPE_LEAGUE_RECHARG_POTPOOL\020\016\022)\n%CR" +
       "EDIT_MSG_TYPE_SYSTEM_MANAGER_MODIFY\020\017\022(\n" +
-      "$CREDIT_MSG_TYPE_SYSTEM_PROFIT_MODIFY\020\020B" +
-      "+\n\025com.texaspoker.momentB\022TexasPokerHttp" +
-      "Club"
+      "$CREDIT_MSG_TYPE_SYSTEM_PROFIT_MODIFY\020\020\022" +
+      "*\n&CREDIT_MSG_TYPE_SYSTEM_CowBoy_DISPATC" +
+      "H\020\021B+\n\025com.texaspoker.momentB\022TexasPoker" +
+      "HttpClub"
     };
     com.google.protobuf.Descriptors.FileDescriptor.InternalDescriptorAssigner assigner =
         new com.google.protobuf.Descriptors.FileDescriptor.    InternalDescriptorAssigner() {
