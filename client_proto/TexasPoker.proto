@@ -175,7 +175,8 @@ enum GAME_ROOM_MESSAGE_TYPE{
     GAME_ROOM_MESSAGE_UNLOAD_FAILD=35;                      //带出失败
     GAME_ROOM_MESSAGE_UNLOAD_STACK_NOT_ENOUGH=36;           //记分牌不足
     GAME_ROOM_MESSAGE_WIN_POT=37;                           //彩池中奖信息
-    GAME_ROOM_MESSAGE_BANK_BOOMED = 38;                     // 牛仔游戏爆庄了
+    GAME_ROOM_MESSAGE_BANK_BOOMED = 38;                     //牛仔游戏爆庄了
+    GAME_ROOM_MESSAGE_CLUB_CREDIT_FROZEN = 39;              //俱乐部的授信被冻结
 };
 
 //[玩家状态] 主要用于在好友列表中的我的好友TAB中显示各种状态
