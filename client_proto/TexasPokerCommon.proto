@@ -812,6 +812,8 @@ message CowBoyGameRoomBaseInfo{
     optional string sFromClubCreatorName = 26;                          // 房间所属俱乐部创建者名称
     optional int64 sFromClubCreatorId = 27;                             // 房间所属俱乐部创建者 ID
     optional string sFromMsg = 28;                                      // 房间来源信息
+    optional int32 iJoinedPlayerNumber = 29;                            // 在坐玩家数
+    optional int32 bJoiningGame = 30;                                   // 是否处于加入中状态
 }
 
 // 德州牛仔房间状态
