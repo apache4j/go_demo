@@ -216,6 +216,7 @@ BOOL GAME_ROOM_MESSAGE_TYPEIsValidValue(GAME_ROOM_MESSAGE_TYPE value) {
     case GAME_ROOM_MESSAGE_TYPEGameRoomMessageUnloadStackNotEnough:
     case GAME_ROOM_MESSAGE_TYPEGameRoomMessageWinPot:
     case GAME_ROOM_MESSAGE_TYPEGameRoomMessageBankBoomed:
+    case GAME_ROOM_MESSAGE_TYPEGameRoomMessageClubCreditFrozen:
       return YES;
     default:
       return NO;
