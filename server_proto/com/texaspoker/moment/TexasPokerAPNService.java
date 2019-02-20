@@ -20991,6 +20991,1276 @@ public final class TexasPokerAPNService {
     // @@protoc_insertion_point(class_scope:texaspoker.CreateCrbGameRoomPushResponse)
   }
 
+  public interface CreateCowboyGameRoomPushRequestOrBuilder extends
+      // @@protoc_insertion_point(interface_extends:texaspoker.CreateCowboyGameRoomPushRequest)
+      com.google.protobuf.MessageOrBuilder {
+
+    /**
+     * <code>optional int64 lClubId = 1;</code>
+     */
+    boolean hasLClubId();
+    /**
+     * <code>optional int64 lClubId = 1;</code>
+     */
+    long getLClubId();
+
+    /**
+     * <code>optional string sGameRoomName = 2;</code>
+     */
+    boolean hasSGameRoomName();
+    /**
+     * <code>optional string sGameRoomName = 2;</code>
+     */
+    java.lang.String getSGameRoomName();
+    /**
+     * <code>optional string sGameRoomName = 2;</code>
+     */
+    com.google.protobuf.ByteString
+        getSGameRoomNameBytes();
+
+    /**
+     * <code>optional string sDuration = 3;</code>
+     */
+    boolean hasSDuration();
+    /**
+     * <code>optional string sDuration = 3;</code>
+     */
+    java.lang.String getSDuration();
+    /**
+     * <code>optional string sDuration = 3;</code>
+     */
+    com.google.protobuf.ByteString
+        getSDurationBytes();
+
+    /**
+     * <code>optional int64 lLimitRed = 4;</code>
+     *
+     * <pre>
+     *最小限红
+     * </pre>
+     */
+    boolean hasLLimitRed();
+    /**
+     * <code>optional int64 lLimitRed = 4;</code>
+     *
+     * <pre>
+     *最小限红
+     * </pre>
+     */
+    long getLLimitRed();
+  }
+  /**
+   * Protobuf type {@code texaspoker.CreateCowboyGameRoomPushRequest}
+   *
+   * <pre>
+   *&#47;/////////////////////////////////////////////////////////////////////////
+   *俱乐部创建牛仔牌局push
+   * //////////////////////////////////////////////////////////////////////////
+   * </pre>
+   */
+  public static final class CreateCowboyGameRoomPushRequest extends
+      com.google.protobuf.GeneratedMessage implements
+      // @@protoc_insertion_point(message_implements:texaspoker.CreateCowboyGameRoomPushRequest)
+      CreateCowboyGameRoomPushRequestOrBuilder {
+    // Use CreateCowboyGameRoomPushRequest.newBuilder() to construct.
+    private CreateCowboyGameRoomPushRequest(com.google.protobuf.GeneratedMessage.Builder<?> builder) {
+      super(builder);
+      this.unknownFields = builder.getUnknownFields();
+    }
+    private CreateCowboyGameRoomPushRequest(boolean noInit) { this.unknownFields = com.google.protobuf.UnknownFieldSet.getDefaultInstance(); }
+
+    private static final CreateCowboyGameRoomPushRequest defaultInstance;
+    public static CreateCowboyGameRoomPushRequest getDefaultInstance() {
+      return defaultInstance;
+    }
+
+    public CreateCowboyGameRoomPushRequest getDefaultInstanceForType() {
+      return defaultInstance;
+    }
+
+    private final com.google.protobuf.UnknownFieldSet unknownFields;
+    @java.lang.Override
+    public final com.google.protobuf.UnknownFieldSet
+        getUnknownFields() {
+      return this.unknownFields;
+    }
+    private CreateCowboyGameRoomPushRequest(
+        com.google.protobuf.CodedInputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      initFields();
+      int mutable_bitField0_ = 0;
+      com.google.protobuf.UnknownFieldSet.Builder unknownFields =
+          com.google.protobuf.UnknownFieldSet.newBuilder();
+      try {
+        boolean done = false;
+        while (!done) {
+          int tag = input.readTag();
+          switch (tag) {
+            case 0:
+              done = true;
+              break;
+            default: {
+              if (!parseUnknownField(input, unknownFields,
+                                     extensionRegistry, tag)) {
+                done = true;
+              }
+              break;
+            }
+            case 8: {
+              bitField0_ |= 0x00000001;
+              lClubId_ = input.readInt64();
+              break;
+            }
+            case 18: {
+              com.google.protobuf.ByteString bs = input.readBytes();
+              bitField0_ |= 0x00000002;
+              sGameRoomName_ = bs;
+              break;
+            }
+            case 26: {
+              com.google.protobuf.ByteString bs = input.readBytes();
+              bitField0_ |= 0x00000004;
+              sDuration_ = bs;
+              break;
+            }
+            case 32: {
+              bitField0_ |= 0x00000008;
+              lLimitRed_ = input.readInt64();
+              break;
+            }
+          }
+        }
+      } catch (com.google.protobuf.InvalidProtocolBufferException e) {
+        throw e.setUnfinishedMessage(this);
+      } catch (java.io.IOException e) {
+        throw new com.google.protobuf.InvalidProtocolBufferException(
+            e.getMessage()).setUnfinishedMessage(this);
+      } finally {
+        this.unknownFields = unknownFields.build();
+        makeExtensionsImmutable();
+      }
+    }
+    public static final com.google.protobuf.Descriptors.Descriptor
+        getDescriptor() {
+      return com.texaspoker.moment.TexasPokerAPNService.internal_static_texaspoker_CreateCowboyGameRoomPushRequest_descriptor;
+    }
+
+    protected com.google.protobuf.GeneratedMessage.FieldAccessorTable
+        internalGetFieldAccessorTable() {
+      return com.texaspoker.moment.TexasPokerAPNService.internal_static_texaspoker_CreateCowboyGameRoomPushRequest_fieldAccessorTable
+          .ensureFieldAccessorsInitialized(
+              com.texaspoker.moment.TexasPokerAPNService.CreateCowboyGameRoomPushRequest.class, com.texaspoker.moment.TexasPokerAPNService.CreateCowboyGameRoomPushRequest.Builder.class);
+    }
+
+    public static com.google.protobuf.Parser<CreateCowboyGameRoomPushRequest> PARSER =
+        new com.google.protobuf.AbstractParser<CreateCowboyGameRoomPushRequest>() {
+      public CreateCowboyGameRoomPushRequest parsePartialFrom(
+          com.google.protobuf.CodedInputStream input,
+          com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+          throws com.google.protobuf.InvalidProtocolBufferException {
+        return new CreateCowboyGameRoomPushRequest(input, extensionRegistry);
+      }
+    };
+
+    @java.lang.Override
+    public com.google.protobuf.Parser<CreateCowboyGameRoomPushRequest> getParserForType() {
+      return PARSER;
+    }
+
+    private int bitField0_;
+    public static final int LCLUBID_FIELD_NUMBER = 1;
+    private long lClubId_;
+    /**
+     * <code>optional int64 lClubId = 1;</code>
+     */
+    public boolean hasLClubId() {
+      return ((bitField0_ & 0x00000001) == 0x00000001);
+    }
+    /**
+     * <code>optional int64 lClubId = 1;</code>
+     */
+    public long getLClubId() {
+      return lClubId_;
+    }
+
+    public static final int SGAMEROOMNAME_FIELD_NUMBER = 2;
+    private java.lang.Object sGameRoomName_;
+    /**
+     * <code>optional string sGameRoomName = 2;</code>
+     */
+    public boolean hasSGameRoomName() {
+      return ((bitField0_ & 0x00000002) == 0x00000002);
+    }
+    /**
+     * <code>optional string sGameRoomName = 2;</code>
+     */
+    public java.lang.String getSGameRoomName() {
+      java.lang.Object ref = sGameRoomName_;
+      if (ref instanceof java.lang.String) {
+        return (java.lang.String) ref;
+      } else {
+        com.google.protobuf.ByteString bs = 
+            (com.google.protobuf.ByteString) ref;
+        java.lang.String s = bs.toStringUtf8();
+        if (bs.isValidUtf8()) {
+          sGameRoomName_ = s;
+        }
+        return s;
+      }
+    }
+    /**
+     * <code>optional string sGameRoomName = 2;</code>
+     */
+    public com.google.protobuf.ByteString
+        getSGameRoomNameBytes() {
+      java.lang.Object ref = sGameRoomName_;
+      if (ref instanceof java.lang.String) {
+        com.google.protobuf.ByteString b = 
+            com.google.protobuf.ByteString.copyFromUtf8(
+                (java.lang.String) ref);
+        sGameRoomName_ = b;
+        return b;
+      } else {
+        return (com.google.protobuf.ByteString) ref;
+      }
+    }
+
+    public static final int SDURATION_FIELD_NUMBER = 3;
+    private java.lang.Object sDuration_;
+    /**
+     * <code>optional string sDuration = 3;</code>
+     */
+    public boolean hasSDuration() {
+      return ((bitField0_ & 0x00000004) == 0x00000004);
+    }
+    /**
+     * <code>optional string sDuration = 3;</code>
+     */
+    public java.lang.String getSDuration() {
+      java.lang.Object ref = sDuration_;
+      if (ref instanceof java.lang.String) {
+        return (java.lang.String) ref;
+      } else {
+        com.google.protobuf.ByteString bs = 
+            (com.google.protobuf.ByteString) ref;
+        java.lang.String s = bs.toStringUtf8();
+        if (bs.isValidUtf8()) {
+          sDuration_ = s;
+        }
+        return s;
+      }
+    }
+    /**
+     * <code>optional string sDuration = 3;</code>
+     */
+    public com.google.protobuf.ByteString
+        getSDurationBytes() {
+      java.lang.Object ref = sDuration_;
+      if (ref instanceof java.lang.String) {
+        com.google.protobuf.ByteString b = 
+            com.google.protobuf.ByteString.copyFromUtf8(
+                (java.lang.String) ref);
+        sDuration_ = b;
+        return b;
+      } else {
+        return (com.google.protobuf.ByteString) ref;
+      }
+    }
+
+    public static final int LLIMITRED_FIELD_NUMBER = 4;
+    private long lLimitRed_;
+    /**
+     * <code>optional int64 lLimitRed = 4;</code>
+     *
+     * <pre>
+     *最小限红
+     * </pre>
+     */
+    public boolean hasLLimitRed() {
+      return ((bitField0_ & 0x00000008) == 0x00000008);
+    }
+    /**
+     * <code>optional int64 lLimitRed = 4;</code>
+     *
+     * <pre>
+     *最小限红
+     * </pre>
+     */
+    public long getLLimitRed() {
+      return lLimitRed_;
+    }
+
+    private void initFields() {
+      lClubId_ = 0L;
+      sGameRoomName_ = "";
+      sDuration_ = "";
+      lLimitRed_ = 0L;
+    }
+    private byte memoizedIsInitialized = -1;
+    public final boolean isInitialized() {
+      byte isInitialized = memoizedIsInitialized;
+      if (isInitialized == 1) return true;
+      if (isInitialized == 0) return false;
+
+      memoizedIsInitialized = 1;
+      return true;
+    }
+
+    public void writeTo(com.google.protobuf.CodedOutputStream output)
+                        throws java.io.IOException {
+      getSerializedSize();
+      if (((bitField0_ & 0x00000001) == 0x00000001)) {
+        output.writeInt64(1, lClubId_);
+      }
+      if (((bitField0_ & 0x00000002) == 0x00000002)) {
+        output.writeBytes(2, getSGameRoomNameBytes());
+      }
+      if (((bitField0_ & 0x00000004) == 0x00000004)) {
+        output.writeBytes(3, getSDurationBytes());
+      }
+      if (((bitField0_ & 0x00000008) == 0x00000008)) {
+        output.writeInt64(4, lLimitRed_);
+      }
+      getUnknownFields().writeTo(output);
+    }
+
+    private int memoizedSerializedSize = -1;
+    public int getSerializedSize() {
+      int size = memoizedSerializedSize;
+      if (size != -1) return size;
+
+      size = 0;
+      if (((bitField0_ & 0x00000001) == 0x00000001)) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeInt64Size(1, lClubId_);
+      }
+      if (((bitField0_ & 0x00000002) == 0x00000002)) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeBytesSize(2, getSGameRoomNameBytes());
+      }
+      if (((bitField0_ & 0x00000004) == 0x00000004)) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeBytesSize(3, getSDurationBytes());
+      }
+      if (((bitField0_ & 0x00000008) == 0x00000008)) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeInt64Size(4, lLimitRed_);
+      }
+      size += getUnknownFields().getSerializedSize();
+      memoizedSerializedSize = size;
+      return size;
+    }
+
+    private static final long serialVersionUID = 0L;
+    @java.lang.Override
+    protected java.lang.Object writeReplace()
+        throws java.io.ObjectStreamException {
+      return super.writeReplace();
+    }
+
+    public static com.texaspoker.moment.TexasPokerAPNService.CreateCowboyGameRoomPushRequest parseFrom(
+        com.google.protobuf.ByteString data)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data);
+    }
+    public static com.texaspoker.moment.TexasPokerAPNService.CreateCowboyGameRoomPushRequest parseFrom(
+        com.google.protobuf.ByteString data,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data, extensionRegistry);
+    }
+    public static com.texaspoker.moment.TexasPokerAPNService.CreateCowboyGameRoomPushRequest parseFrom(byte[] data)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data);
+    }
+    public static com.texaspoker.moment.TexasPokerAPNService.CreateCowboyGameRoomPushRequest parseFrom(
+        byte[] data,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data, extensionRegistry);
+    }
+    public static com.texaspoker.moment.TexasPokerAPNService.CreateCowboyGameRoomPushRequest parseFrom(java.io.InputStream input)
+        throws java.io.IOException {
+      return PARSER.parseFrom(input);
+    }
+    public static com.texaspoker.moment.TexasPokerAPNService.CreateCowboyGameRoomPushRequest parseFrom(
+        java.io.InputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws java.io.IOException {
+      return PARSER.parseFrom(input, extensionRegistry);
+    }
+    public static com.texaspoker.moment.TexasPokerAPNService.CreateCowboyGameRoomPushRequest parseDelimitedFrom(java.io.InputStream input)
+        throws java.io.IOException {
+      return PARSER.parseDelimitedFrom(input);
+    }
+    public static com.texaspoker.moment.TexasPokerAPNService.CreateCowboyGameRoomPushRequest parseDelimitedFrom(
+        java.io.InputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws java.io.IOException {
+      return PARSER.parseDelimitedFrom(input, extensionRegistry);
+    }
+    public static com.texaspoker.moment.TexasPokerAPNService.CreateCowboyGameRoomPushRequest parseFrom(
+        com.google.protobuf.CodedInputStream input)
+        throws java.io.IOException {
+      return PARSER.parseFrom(input);
+    }
+    public static com.texaspoker.moment.TexasPokerAPNService.CreateCowboyGameRoomPushRequest parseFrom(
+        com.google.protobuf.CodedInputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws java.io.IOException {
+      return PARSER.parseFrom(input, extensionRegistry);
+    }
+
+    public static Builder newBuilder() { return Builder.create(); }
+    public Builder newBuilderForType() { return newBuilder(); }
+    public static Builder newBuilder(com.texaspoker.moment.TexasPokerAPNService.CreateCowboyGameRoomPushRequest prototype) {
+      return newBuilder().mergeFrom(prototype);
+    }
+    public Builder toBuilder() { return newBuilder(this); }
+
+    @java.lang.Override
+    protected Builder newBuilderForType(
+        com.google.protobuf.GeneratedMessage.BuilderParent parent) {
+      Builder builder = new Builder(parent);
+      return builder;
+    }
+    /**
+     * Protobuf type {@code texaspoker.CreateCowboyGameRoomPushRequest}
+     *
+     * <pre>
+     *&#47;/////////////////////////////////////////////////////////////////////////
+     *俱乐部创建牛仔牌局push
+     * //////////////////////////////////////////////////////////////////////////
+     * </pre>
+     */
+    public static final class Builder extends
+        com.google.protobuf.GeneratedMessage.Builder<Builder> implements
+        // @@protoc_insertion_point(builder_implements:texaspoker.CreateCowboyGameRoomPushRequest)
+        com.texaspoker.moment.TexasPokerAPNService.CreateCowboyGameRoomPushRequestOrBuilder {
+      public static final com.google.protobuf.Descriptors.Descriptor
+          getDescriptor() {
+        return com.texaspoker.moment.TexasPokerAPNService.internal_static_texaspoker_CreateCowboyGameRoomPushRequest_descriptor;
+      }
+
+      protected com.google.protobuf.GeneratedMessage.FieldAccessorTable
+          internalGetFieldAccessorTable() {
+        return com.texaspoker.moment.TexasPokerAPNService.internal_static_texaspoker_CreateCowboyGameRoomPushRequest_fieldAccessorTable
+            .ensureFieldAccessorsInitialized(
+                com.texaspoker.moment.TexasPokerAPNService.CreateCowboyGameRoomPushRequest.class, com.texaspoker.moment.TexasPokerAPNService.CreateCowboyGameRoomPushRequest.Builder.class);
+      }
+
+      // Construct using com.texaspoker.moment.TexasPokerAPNService.CreateCowboyGameRoomPushRequest.newBuilder()
+      private Builder() {
+        maybeForceBuilderInitialization();
+      }
+
+      private Builder(
+          com.google.protobuf.GeneratedMessage.BuilderParent parent) {
+        super(parent);
+        maybeForceBuilderInitialization();
+      }
+      private void maybeForceBuilderInitialization() {
+        if (com.google.protobuf.GeneratedMessage.alwaysUseFieldBuilders) {
+        }
+      }
+      private static Builder create() {
+        return new Builder();
+      }
+
+      public Builder clear() {
+        super.clear();
+        lClubId_ = 0L;
+        bitField0_ = (bitField0_ & ~0x00000001);
+        sGameRoomName_ = "";
+        bitField0_ = (bitField0_ & ~0x00000002);
+        sDuration_ = "";
+        bitField0_ = (bitField0_ & ~0x00000004);
+        lLimitRed_ = 0L;
+        bitField0_ = (bitField0_ & ~0x00000008);
+        return this;
+      }
+
+      public Builder clone() {
+        return create().mergeFrom(buildPartial());
+      }
+
+      public com.google.protobuf.Descriptors.Descriptor
+          getDescriptorForType() {
+        return com.texaspoker.moment.TexasPokerAPNService.internal_static_texaspoker_CreateCowboyGameRoomPushRequest_descriptor;
+      }
+
+      public com.texaspoker.moment.TexasPokerAPNService.CreateCowboyGameRoomPushRequest getDefaultInstanceForType() {
+        return com.texaspoker.moment.TexasPokerAPNService.CreateCowboyGameRoomPushRequest.getDefaultInstance();
+      }
+
+      public com.texaspoker.moment.TexasPokerAPNService.CreateCowboyGameRoomPushRequest build() {
+        com.texaspoker.moment.TexasPokerAPNService.CreateCowboyGameRoomPushRequest result = buildPartial();
+        if (!result.isInitialized()) {
+          throw newUninitializedMessageException(result);
+        }
+        return result;
+      }
+
+      public com.texaspoker.moment.TexasPokerAPNService.CreateCowboyGameRoomPushRequest buildPartial() {
+        com.texaspoker.moment.TexasPokerAPNService.CreateCowboyGameRoomPushRequest result = new com.texaspoker.moment.TexasPokerAPNService.CreateCowboyGameRoomPushRequest(this);
+        int from_bitField0_ = bitField0_;
+        int to_bitField0_ = 0;
+        if (((from_bitField0_ & 0x00000001) == 0x00000001)) {
+          to_bitField0_ |= 0x00000001;
+        }
+        result.lClubId_ = lClubId_;
+        if (((from_bitField0_ & 0x00000002) == 0x00000002)) {
+          to_bitField0_ |= 0x00000002;
+        }
+        result.sGameRoomName_ = sGameRoomName_;
+        if (((from_bitField0_ & 0x00000004) == 0x00000004)) {
+          to_bitField0_ |= 0x00000004;
+        }
+        result.sDuration_ = sDuration_;
+        if (((from_bitField0_ & 0x00000008) == 0x00000008)) {
+          to_bitField0_ |= 0x00000008;
+        }
+        result.lLimitRed_ = lLimitRed_;
+        result.bitField0_ = to_bitField0_;
+        onBuilt();
+        return result;
+      }
+
+      public Builder mergeFrom(com.google.protobuf.Message other) {
+        if (other instanceof com.texaspoker.moment.TexasPokerAPNService.CreateCowboyGameRoomPushRequest) {
+          return mergeFrom((com.texaspoker.moment.TexasPokerAPNService.CreateCowboyGameRoomPushRequest)other);
+        } else {
+          super.mergeFrom(other);
+          return this;
+        }
+      }
+
+      public Builder mergeFrom(com.texaspoker.moment.TexasPokerAPNService.CreateCowboyGameRoomPushRequest other) {
+        if (other == com.texaspoker.moment.TexasPokerAPNService.CreateCowboyGameRoomPushRequest.getDefaultInstance()) return this;
+        if (other.hasLClubId()) {
+          setLClubId(other.getLClubId());
+        }
+        if (other.hasSGameRoomName()) {
+          bitField0_ |= 0x00000002;
+          sGameRoomName_ = other.sGameRoomName_;
+          onChanged();
+        }
+        if (other.hasSDuration()) {
+          bitField0_ |= 0x00000004;
+          sDuration_ = other.sDuration_;
+          onChanged();
+        }
+        if (other.hasLLimitRed()) {
+          setLLimitRed(other.getLLimitRed());
+        }
+        this.mergeUnknownFields(other.getUnknownFields());
+        return this;
+      }
+
+      public final boolean isInitialized() {
+        return true;
+      }
+
+      public Builder mergeFrom(
+          com.google.protobuf.CodedInputStream input,
+          com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+          throws java.io.IOException {
+        com.texaspoker.moment.TexasPokerAPNService.CreateCowboyGameRoomPushRequest parsedMessage = null;
+        try {
+          parsedMessage = PARSER.parsePartialFrom(input, extensionRegistry);
+        } catch (com.google.protobuf.InvalidProtocolBufferException e) {
+          parsedMessage = (com.texaspoker.moment.TexasPokerAPNService.CreateCowboyGameRoomPushRequest) e.getUnfinishedMessage();
+          throw e;
+        } finally {
+          if (parsedMessage != null) {
+            mergeFrom(parsedMessage);
+          }
+        }
+        return this;
+      }
+      private int bitField0_;
+
+      private long lClubId_ ;
+      /**
+       * <code>optional int64 lClubId = 1;</code>
+       */
+      public boolean hasLClubId() {
+        return ((bitField0_ & 0x00000001) == 0x00000001);
+      }
+      /**
+       * <code>optional int64 lClubId = 1;</code>
+       */
+      public long getLClubId() {
+        return lClubId_;
+      }
+      /**
+       * <code>optional int64 lClubId = 1;</code>
+       */
+      public Builder setLClubId(long value) {
+        bitField0_ |= 0x00000001;
+        lClubId_ = value;
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>optional int64 lClubId = 1;</code>
+       */
+      public Builder clearLClubId() {
+        bitField0_ = (bitField0_ & ~0x00000001);
+        lClubId_ = 0L;
+        onChanged();
+        return this;
+      }
+
+      private java.lang.Object sGameRoomName_ = "";
+      /**
+       * <code>optional string sGameRoomName = 2;</code>
+       */
+      public boolean hasSGameRoomName() {
+        return ((bitField0_ & 0x00000002) == 0x00000002);
+      }
+      /**
+       * <code>optional string sGameRoomName = 2;</code>
+       */
+      public java.lang.String getSGameRoomName() {
+        java.lang.Object ref = sGameRoomName_;
+        if (!(ref instanceof java.lang.String)) {
+          com.google.protobuf.ByteString bs =
+              (com.google.protobuf.ByteString) ref;
+          java.lang.String s = bs.toStringUtf8();
+          if (bs.isValidUtf8()) {
+            sGameRoomName_ = s;
+          }
+          return s;
+        } else {
+          return (java.lang.String) ref;
+        }
+      }
+      /**
+       * <code>optional string sGameRoomName = 2;</code>
+       */
+      public com.google.protobuf.ByteString
+          getSGameRoomNameBytes() {
+        java.lang.Object ref = sGameRoomName_;
+        if (ref instanceof String) {
+          com.google.protobuf.ByteString b = 
+              com.google.protobuf.ByteString.copyFromUtf8(
+                  (java.lang.String) ref);
+          sGameRoomName_ = b;
+          return b;
+        } else {
+          return (com.google.protobuf.ByteString) ref;
+        }
+      }
+      /**
+       * <code>optional string sGameRoomName = 2;</code>
+       */
+      public Builder setSGameRoomName(
+          java.lang.String value) {
+        if (value == null) {
+    throw new NullPointerException();
+  }
+  bitField0_ |= 0x00000002;
+        sGameRoomName_ = value;
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>optional string sGameRoomName = 2;</code>
+       */
+      public Builder clearSGameRoomName() {
+        bitField0_ = (bitField0_ & ~0x00000002);
+        sGameRoomName_ = getDefaultInstance().getSGameRoomName();
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>optional string sGameRoomName = 2;</code>
+       */
+      public Builder setSGameRoomNameBytes(
+          com.google.protobuf.ByteString value) {
+        if (value == null) {
+    throw new NullPointerException();
+  }
+  bitField0_ |= 0x00000002;
+        sGameRoomName_ = value;
+        onChanged();
+        return this;
+      }
+
+      private java.lang.Object sDuration_ = "";
+      /**
+       * <code>optional string sDuration = 3;</code>
+       */
+      public boolean hasSDuration() {
+        return ((bitField0_ & 0x00000004) == 0x00000004);
+      }
+      /**
+       * <code>optional string sDuration = 3;</code>
+       */
+      public java.lang.String getSDuration() {
+        java.lang.Object ref = sDuration_;
+        if (!(ref instanceof java.lang.String)) {
+          com.google.protobuf.ByteString bs =
+              (com.google.protobuf.ByteString) ref;
+          java.lang.String s = bs.toStringUtf8();
+          if (bs.isValidUtf8()) {
+            sDuration_ = s;
+          }
+          return s;
+        } else {
+          return (java.lang.String) ref;
+        }
+      }
+      /**
+       * <code>optional string sDuration = 3;</code>
+       */
+      public com.google.protobuf.ByteString
+          getSDurationBytes() {
+        java.lang.Object ref = sDuration_;
+        if (ref instanceof String) {
+          com.google.protobuf.ByteString b = 
+              com.google.protobuf.ByteString.copyFromUtf8(
+                  (java.lang.String) ref);
+          sDuration_ = b;
+          return b;
+        } else {
+          return (com.google.protobuf.ByteString) ref;
+        }
+      }
+      /**
+       * <code>optional string sDuration = 3;</code>
+       */
+      public Builder setSDuration(
+          java.lang.String value) {
+        if (value == null) {
+    throw new NullPointerException();
+  }
+  bitField0_ |= 0x00000004;
+        sDuration_ = value;
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>optional string sDuration = 3;</code>
+       */
+      public Builder clearSDuration() {
+        bitField0_ = (bitField0_ & ~0x00000004);
+        sDuration_ = getDefaultInstance().getSDuration();
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>optional string sDuration = 3;</code>
+       */
+      public Builder setSDurationBytes(
+          com.google.protobuf.ByteString value) {
+        if (value == null) {
+    throw new NullPointerException();
+  }
+  bitField0_ |= 0x00000004;
+        sDuration_ = value;
+        onChanged();
+        return this;
+      }
+
+      private long lLimitRed_ ;
+      /**
+       * <code>optional int64 lLimitRed = 4;</code>
+       *
+       * <pre>
+       *最小限红
+       * </pre>
+       */
+      public boolean hasLLimitRed() {
+        return ((bitField0_ & 0x00000008) == 0x00000008);
+      }
+      /**
+       * <code>optional int64 lLimitRed = 4;</code>
+       *
+       * <pre>
+       *最小限红
+       * </pre>
+       */
+      public long getLLimitRed() {
+        return lLimitRed_;
+      }
+      /**
+       * <code>optional int64 lLimitRed = 4;</code>
+       *
+       * <pre>
+       *最小限红
+       * </pre>
+       */
+      public Builder setLLimitRed(long value) {
+        bitField0_ |= 0x00000008;
+        lLimitRed_ = value;
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>optional int64 lLimitRed = 4;</code>
+       *
+       * <pre>
+       *最小限红
+       * </pre>
+       */
+      public Builder clearLLimitRed() {
+        bitField0_ = (bitField0_ & ~0x00000008);
+        lLimitRed_ = 0L;
+        onChanged();
+        return this;
+      }
+
+      // @@protoc_insertion_point(builder_scope:texaspoker.CreateCowboyGameRoomPushRequest)
+    }
+
+    static {
+      defaultInstance = new CreateCowboyGameRoomPushRequest(true);
+      defaultInstance.initFields();
+    }
+
+    // @@protoc_insertion_point(class_scope:texaspoker.CreateCowboyGameRoomPushRequest)
+  }
+
+  public interface CreateCowboyGameRoomPushResponseOrBuilder extends
+      // @@protoc_insertion_point(interface_extends:texaspoker.CreateCowboyGameRoomPushResponse)
+      com.google.protobuf.MessageOrBuilder {
+
+    /**
+     * <code>required int32 iErrCode = 1;</code>
+     *
+     * <pre>
+     * 0 成功 1 不成功
+     * </pre>
+     */
+    boolean hasIErrCode();
+    /**
+     * <code>required int32 iErrCode = 1;</code>
+     *
+     * <pre>
+     * 0 成功 1 不成功
+     * </pre>
+     */
+    int getIErrCode();
+  }
+  /**
+   * Protobuf type {@code texaspoker.CreateCowboyGameRoomPushResponse}
+   */
+  public static final class CreateCowboyGameRoomPushResponse extends
+      com.google.protobuf.GeneratedMessage implements
+      // @@protoc_insertion_point(message_implements:texaspoker.CreateCowboyGameRoomPushResponse)
+      CreateCowboyGameRoomPushResponseOrBuilder {
+    // Use CreateCowboyGameRoomPushResponse.newBuilder() to construct.
+    private CreateCowboyGameRoomPushResponse(com.google.protobuf.GeneratedMessage.Builder<?> builder) {
+      super(builder);
+      this.unknownFields = builder.getUnknownFields();
+    }
+    private CreateCowboyGameRoomPushResponse(boolean noInit) { this.unknownFields = com.google.protobuf.UnknownFieldSet.getDefaultInstance(); }
+
+    private static final CreateCowboyGameRoomPushResponse defaultInstance;
+    public static CreateCowboyGameRoomPushResponse getDefaultInstance() {
+      return defaultInstance;
+    }
+
+    public CreateCowboyGameRoomPushResponse getDefaultInstanceForType() {
+      return defaultInstance;
+    }
+
+    private final com.google.protobuf.UnknownFieldSet unknownFields;
+    @java.lang.Override
+    public final com.google.protobuf.UnknownFieldSet
+        getUnknownFields() {
+      return this.unknownFields;
+    }
+    private CreateCowboyGameRoomPushResponse(
+        com.google.protobuf.CodedInputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      initFields();
+      int mutable_bitField0_ = 0;
+      com.google.protobuf.UnknownFieldSet.Builder unknownFields =
+          com.google.protobuf.UnknownFieldSet.newBuilder();
+      try {
+        boolean done = false;
+        while (!done) {
+          int tag = input.readTag();
+          switch (tag) {
+            case 0:
+              done = true;
+              break;
+            default: {
+              if (!parseUnknownField(input, unknownFields,
+                                     extensionRegistry, tag)) {
+                done = true;
+              }
+              break;
+            }
+            case 8: {
+              bitField0_ |= 0x00000001;
+              iErrCode_ = input.readInt32();
+              break;
+            }
+          }
+        }
+      } catch (com.google.protobuf.InvalidProtocolBufferException e) {
+        throw e.setUnfinishedMessage(this);
+      } catch (java.io.IOException e) {
+        throw new com.google.protobuf.InvalidProtocolBufferException(
+            e.getMessage()).setUnfinishedMessage(this);
+      } finally {
+        this.unknownFields = unknownFields.build();
+        makeExtensionsImmutable();
+      }
+    }
+    public static final com.google.protobuf.Descriptors.Descriptor
+        getDescriptor() {
+      return com.texaspoker.moment.TexasPokerAPNService.internal_static_texaspoker_CreateCowboyGameRoomPushResponse_descriptor;
+    }
+
+    protected com.google.protobuf.GeneratedMessage.FieldAccessorTable
+        internalGetFieldAccessorTable() {
+      return com.texaspoker.moment.TexasPokerAPNService.internal_static_texaspoker_CreateCowboyGameRoomPushResponse_fieldAccessorTable
+          .ensureFieldAccessorsInitialized(
+              com.texaspoker.moment.TexasPokerAPNService.CreateCowboyGameRoomPushResponse.class, com.texaspoker.moment.TexasPokerAPNService.CreateCowboyGameRoomPushResponse.Builder.class);
+    }
+
+    public static com.google.protobuf.Parser<CreateCowboyGameRoomPushResponse> PARSER =
+        new com.google.protobuf.AbstractParser<CreateCowboyGameRoomPushResponse>() {
+      public CreateCowboyGameRoomPushResponse parsePartialFrom(
+          com.google.protobuf.CodedInputStream input,
+          com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+          throws com.google.protobuf.InvalidProtocolBufferException {
+        return new CreateCowboyGameRoomPushResponse(input, extensionRegistry);
+      }
+    };
+
+    @java.lang.Override
+    public com.google.protobuf.Parser<CreateCowboyGameRoomPushResponse> getParserForType() {
+      return PARSER;
+    }
+
+    private int bitField0_;
+    public static final int IERRCODE_FIELD_NUMBER = 1;
+    private int iErrCode_;
+    /**
+     * <code>required int32 iErrCode = 1;</code>
+     *
+     * <pre>
+     * 0 成功 1 不成功
+     * </pre>
+     */
+    public boolean hasIErrCode() {
+      return ((bitField0_ & 0x00000001) == 0x00000001);
+    }
+    /**
+     * <code>required int32 iErrCode = 1;</code>
+     *
+     * <pre>
+     * 0 成功 1 不成功
+     * </pre>
+     */
+    public int getIErrCode() {
+      return iErrCode_;
+    }
+
+    private void initFields() {
+      iErrCode_ = 0;
+    }
+    private byte memoizedIsInitialized = -1;
+    public final boolean isInitialized() {
+      byte isInitialized = memoizedIsInitialized;
+      if (isInitialized == 1) return true;
+      if (isInitialized == 0) return false;
+
+      if (!hasIErrCode()) {
+        memoizedIsInitialized = 0;
+        return false;
+      }
+      memoizedIsInitialized = 1;
+      return true;
+    }
+
+    public void writeTo(com.google.protobuf.CodedOutputStream output)
+                        throws java.io.IOException {
+      getSerializedSize();
+      if (((bitField0_ & 0x00000001) == 0x00000001)) {
+        output.writeInt32(1, iErrCode_);
+      }
+      getUnknownFields().writeTo(output);
+    }
+
+    private int memoizedSerializedSize = -1;
+    public int getSerializedSize() {
+      int size = memoizedSerializedSize;
+      if (size != -1) return size;
+
+      size = 0;
+      if (((bitField0_ & 0x00000001) == 0x00000001)) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeInt32Size(1, iErrCode_);
+      }
+      size += getUnknownFields().getSerializedSize();
+      memoizedSerializedSize = size;
+      return size;
+    }
+
+    private static final long serialVersionUID = 0L;
+    @java.lang.Override
+    protected java.lang.Object writeReplace()
+        throws java.io.ObjectStreamException {
+      return super.writeReplace();
+    }
+
+    public static com.texaspoker.moment.TexasPokerAPNService.CreateCowboyGameRoomPushResponse parseFrom(
+        com.google.protobuf.ByteString data)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data);
+    }
+    public static com.texaspoker.moment.TexasPokerAPNService.CreateCowboyGameRoomPushResponse parseFrom(
+        com.google.protobuf.ByteString data,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data, extensionRegistry);
+    }
+    public static com.texaspoker.moment.TexasPokerAPNService.CreateCowboyGameRoomPushResponse parseFrom(byte[] data)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data);
+    }
+    public static com.texaspoker.moment.TexasPokerAPNService.CreateCowboyGameRoomPushResponse parseFrom(
+        byte[] data,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data, extensionRegistry);
+    }
+    public static com.texaspoker.moment.TexasPokerAPNService.CreateCowboyGameRoomPushResponse parseFrom(java.io.InputStream input)
+        throws java.io.IOException {
+      return PARSER.parseFrom(input);
+    }
+    public static com.texaspoker.moment.TexasPokerAPNService.CreateCowboyGameRoomPushResponse parseFrom(
+        java.io.InputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws java.io.IOException {
+      return PARSER.parseFrom(input, extensionRegistry);
+    }
+    public static com.texaspoker.moment.TexasPokerAPNService.CreateCowboyGameRoomPushResponse parseDelimitedFrom(java.io.InputStream input)
+        throws java.io.IOException {
+      return PARSER.parseDelimitedFrom(input);
+    }
+    public static com.texaspoker.moment.TexasPokerAPNService.CreateCowboyGameRoomPushResponse parseDelimitedFrom(
+        java.io.InputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws java.io.IOException {
+      return PARSER.parseDelimitedFrom(input, extensionRegistry);
+    }
+    public static com.texaspoker.moment.TexasPokerAPNService.CreateCowboyGameRoomPushResponse parseFrom(
+        com.google.protobuf.CodedInputStream input)
+        throws java.io.IOException {
+      return PARSER.parseFrom(input);
+    }
+    public static com.texaspoker.moment.TexasPokerAPNService.CreateCowboyGameRoomPushResponse parseFrom(
+        com.google.protobuf.CodedInputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws java.io.IOException {
+      return PARSER.parseFrom(input, extensionRegistry);
+    }
+
+    public static Builder newBuilder() { return Builder.create(); }
+    public Builder newBuilderForType() { return newBuilder(); }
+    public static Builder newBuilder(com.texaspoker.moment.TexasPokerAPNService.CreateCowboyGameRoomPushResponse prototype) {
+      return newBuilder().mergeFrom(prototype);
+    }
+    public Builder toBuilder() { return newBuilder(this); }
+
+    @java.lang.Override
+    protected Builder newBuilderForType(
+        com.google.protobuf.GeneratedMessage.BuilderParent parent) {
+      Builder builder = new Builder(parent);
+      return builder;
+    }
+    /**
+     * Protobuf type {@code texaspoker.CreateCowboyGameRoomPushResponse}
+     */
+    public static final class Builder extends
+        com.google.protobuf.GeneratedMessage.Builder<Builder> implements
+        // @@protoc_insertion_point(builder_implements:texaspoker.CreateCowboyGameRoomPushResponse)
+        com.texaspoker.moment.TexasPokerAPNService.CreateCowboyGameRoomPushResponseOrBuilder {
+      public static final com.google.protobuf.Descriptors.Descriptor
+          getDescriptor() {
+        return com.texaspoker.moment.TexasPokerAPNService.internal_static_texaspoker_CreateCowboyGameRoomPushResponse_descriptor;
+      }
+
+      protected com.google.protobuf.GeneratedMessage.FieldAccessorTable
+          internalGetFieldAccessorTable() {
+        return com.texaspoker.moment.TexasPokerAPNService.internal_static_texaspoker_CreateCowboyGameRoomPushResponse_fieldAccessorTable
+            .ensureFieldAccessorsInitialized(
+                com.texaspoker.moment.TexasPokerAPNService.CreateCowboyGameRoomPushResponse.class, com.texaspoker.moment.TexasPokerAPNService.CreateCowboyGameRoomPushResponse.Builder.class);
+      }
+
+      // Construct using com.texaspoker.moment.TexasPokerAPNService.CreateCowboyGameRoomPushResponse.newBuilder()
+      private Builder() {
+        maybeForceBuilderInitialization();
+      }
+
+      private Builder(
+          com.google.protobuf.GeneratedMessage.BuilderParent parent) {
+        super(parent);
+        maybeForceBuilderInitialization();
+      }
+      private void maybeForceBuilderInitialization() {
+        if (com.google.protobuf.GeneratedMessage.alwaysUseFieldBuilders) {
+        }
+      }
+      private static Builder create() {
+        return new Builder();
+      }
+
+      public Builder clear() {
+        super.clear();
+        iErrCode_ = 0;
+        bitField0_ = (bitField0_ & ~0x00000001);
+        return this;
+      }
+
+      public Builder clone() {
+        return create().mergeFrom(buildPartial());
+      }
+
+      public com.google.protobuf.Descriptors.Descriptor
+          getDescriptorForType() {
+        return com.texaspoker.moment.TexasPokerAPNService.internal_static_texaspoker_CreateCowboyGameRoomPushResponse_descriptor;
+      }
+
+      public com.texaspoker.moment.TexasPokerAPNService.CreateCowboyGameRoomPushResponse getDefaultInstanceForType() {
+        return com.texaspoker.moment.TexasPokerAPNService.CreateCowboyGameRoomPushResponse.getDefaultInstance();
+      }
+
+      public com.texaspoker.moment.TexasPokerAPNService.CreateCowboyGameRoomPushResponse build() {
+        com.texaspoker.moment.TexasPokerAPNService.CreateCowboyGameRoomPushResponse result = buildPartial();
+        if (!result.isInitialized()) {
+          throw newUninitializedMessageException(result);
+        }
+        return result;
+      }
+
+      public com.texaspoker.moment.TexasPokerAPNService.CreateCowboyGameRoomPushResponse buildPartial() {
+        com.texaspoker.moment.TexasPokerAPNService.CreateCowboyGameRoomPushResponse result = new com.texaspoker.moment.TexasPokerAPNService.CreateCowboyGameRoomPushResponse(this);
+        int from_bitField0_ = bitField0_;
+        int to_bitField0_ = 0;
+        if (((from_bitField0_ & 0x00000001) == 0x00000001)) {
+          to_bitField0_ |= 0x00000001;
+        }
+        result.iErrCode_ = iErrCode_;
+        result.bitField0_ = to_bitField0_;
+        onBuilt();
+        return result;
+      }
+
+      public Builder mergeFrom(com.google.protobuf.Message other) {
+        if (other instanceof com.texaspoker.moment.TexasPokerAPNService.CreateCowboyGameRoomPushResponse) {
+          return mergeFrom((com.texaspoker.moment.TexasPokerAPNService.CreateCowboyGameRoomPushResponse)other);
+        } else {
+          super.mergeFrom(other);
+          return this;
+        }
+      }
+
+      public Builder mergeFrom(com.texaspoker.moment.TexasPokerAPNService.CreateCowboyGameRoomPushResponse other) {
+        if (other == com.texaspoker.moment.TexasPokerAPNService.CreateCowboyGameRoomPushResponse.getDefaultInstance()) return this;
+        if (other.hasIErrCode()) {
+          setIErrCode(other.getIErrCode());
+        }
+        this.mergeUnknownFields(other.getUnknownFields());
+        return this;
+      }
+
+      public final boolean isInitialized() {
+        if (!hasIErrCode()) {
+          
+          return false;
+        }
+        return true;
+      }
+
+      public Builder mergeFrom(
+          com.google.protobuf.CodedInputStream input,
+          com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+          throws java.io.IOException {
+        com.texaspoker.moment.TexasPokerAPNService.CreateCowboyGameRoomPushResponse parsedMessage = null;
+        try {
+          parsedMessage = PARSER.parsePartialFrom(input, extensionRegistry);
+        } catch (com.google.protobuf.InvalidProtocolBufferException e) {
+          parsedMessage = (com.texaspoker.moment.TexasPokerAPNService.CreateCowboyGameRoomPushResponse) e.getUnfinishedMessage();
+          throw e;
+        } finally {
+          if (parsedMessage != null) {
+            mergeFrom(parsedMessage);
+          }
+        }
+        return this;
+      }
+      private int bitField0_;
+
+      private int iErrCode_ ;
+      /**
+       * <code>required int32 iErrCode = 1;</code>
+       *
+       * <pre>
+       * 0 成功 1 不成功
+       * </pre>
+       */
+      public boolean hasIErrCode() {
+        return ((bitField0_ & 0x00000001) == 0x00000001);
+      }
+      /**
+       * <code>required int32 iErrCode = 1;</code>
+       *
+       * <pre>
+       * 0 成功 1 不成功
+       * </pre>
+       */
+      public int getIErrCode() {
+        return iErrCode_;
+      }
+      /**
+       * <code>required int32 iErrCode = 1;</code>
+       *
+       * <pre>
+       * 0 成功 1 不成功
+       * </pre>
+       */
+      public Builder setIErrCode(int value) {
+        bitField0_ |= 0x00000001;
+        iErrCode_ = value;
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>required int32 iErrCode = 1;</code>
+       *
+       * <pre>
+       * 0 成功 1 不成功
+       * </pre>
+       */
+      public Builder clearIErrCode() {
+        bitField0_ = (bitField0_ & ~0x00000001);
+        iErrCode_ = 0;
+        onChanged();
+        return this;
+      }
+
+      // @@protoc_insertion_point(builder_scope:texaspoker.CreateCowboyGameRoomPushResponse)
+    }
+
+    static {
+      defaultInstance = new CreateCowboyGameRoomPushResponse(true);
+      defaultInstance.initFields();
+    }
+
+    // @@protoc_insertion_point(class_scope:texaspoker.CreateCowboyGameRoomPushResponse)
+  }
+
   /**
    * Protobuf service {@code texaspoker.APNService}
    */
@@ -21119,6 +22389,14 @@ public final class TexasPokerAPNService {
           com.texaspoker.moment.TexasPokerAPNService.CreateCrbGameRoomPushRequest request,
           com.google.protobuf.RpcCallback<com.texaspoker.moment.TexasPokerAPNService.CreateCrbGameRoomPushResponse> done);
 
+      /**
+       * <code>rpc createCowboyGameRoomPush(.texaspoker.CreateCowboyGameRoomPushRequest) returns (.texaspoker.CreateCowboyGameRoomPushResponse);</code>
+       */
+      public abstract void createCowboyGameRoomPush(
+          com.google.protobuf.RpcController controller,
+          com.texaspoker.moment.TexasPokerAPNService.CreateCowboyGameRoomPushRequest request,
+          com.google.protobuf.RpcCallback<com.texaspoker.moment.TexasPokerAPNService.CreateCowboyGameRoomPushResponse> done);
+
     }
 
     public static com.google.protobuf.Service newReflectiveService(
@@ -21244,6 +22522,14 @@ public final class TexasPokerAPNService {
           impl.createCrbGameRoomPush(controller, request, done);
         }
 
+        @java.lang.Override
+        public  void createCowboyGameRoomPush(
+            com.google.protobuf.RpcController controller,
+            com.texaspoker.moment.TexasPokerAPNService.CreateCowboyGameRoomPushRequest request,
+            com.google.protobuf.RpcCallback<com.texaspoker.moment.TexasPokerAPNService.CreateCowboyGameRoomPushResponse> done) {
+          impl.createCowboyGameRoomPush(controller, request, done);
+        }
+
       };
     }
 
@@ -21296,6 +22582,8 @@ public final class TexasPokerAPNService {
               return impl.fullGameRoomPush(controller, (com.texaspoker.moment.TexasPokerAPNService.FullGameRoomPushRequest)request);
             case 14:
               return impl.createCrbGameRoomPush(controller, (com.texaspoker.moment.TexasPokerAPNService.CreateCrbGameRoomPushRequest)request);
+            case 15:
+              return impl.createCowboyGameRoomPush(controller, (com.texaspoker.moment.TexasPokerAPNService.CreateCowboyGameRoomPushRequest)request);
             default:
               throw new java.lang.AssertionError("Can't get here.");
           }
@@ -21340,6 +22628,8 @@ public final class TexasPokerAPNService {
               return com.texaspoker.moment.TexasPokerAPNService.FullGameRoomPushRequest.getDefaultInstance();
             case 14:
               return com.texaspoker.moment.TexasPokerAPNService.CreateCrbGameRoomPushRequest.getDefaultInstance();
+            case 15:
+              return com.texaspoker.moment.TexasPokerAPNService.CreateCowboyGameRoomPushRequest.getDefaultInstance();
             default:
               throw new java.lang.AssertionError("Can't get here.");
           }
@@ -21384,6 +22674,8 @@ public final class TexasPokerAPNService {
               return com.texaspoker.moment.TexasPokerAPNService.FullGameRoomPushResponse.getDefaultInstance();
             case 14:
               return com.texaspoker.moment.TexasPokerAPNService.CreateCrbGameRoomPushResponse.getDefaultInstance();
+            case 15:
+              return com.texaspoker.moment.TexasPokerAPNService.CreateCowboyGameRoomPushResponse.getDefaultInstance();
             default:
               throw new java.lang.AssertionError("Can't get here.");
           }
@@ -21512,6 +22804,14 @@ public final class TexasPokerAPNService {
         com.texaspoker.moment.TexasPokerAPNService.CreateCrbGameRoomPushRequest request,
         com.google.protobuf.RpcCallback<com.texaspoker.moment.TexasPokerAPNService.CreateCrbGameRoomPushResponse> done);
 
+    /**
+     * <code>rpc createCowboyGameRoomPush(.texaspoker.CreateCowboyGameRoomPushRequest) returns (.texaspoker.CreateCowboyGameRoomPushResponse);</code>
+     */
+    public abstract void createCowboyGameRoomPush(
+        com.google.protobuf.RpcController controller,
+        com.texaspoker.moment.TexasPokerAPNService.CreateCowboyGameRoomPushRequest request,
+        com.google.protobuf.RpcCallback<com.texaspoker.moment.TexasPokerAPNService.CreateCowboyGameRoomPushResponse> done);
+
     public static final
         com.google.protobuf.Descriptors.ServiceDescriptor
         getDescriptor() {
@@ -21609,6 +22909,11 @@ public final class TexasPokerAPNService {
             com.google.protobuf.RpcUtil.<com.texaspoker.moment.TexasPokerAPNService.CreateCrbGameRoomPushResponse>specializeCallback(
               done));
           return;
+        case 15:
+          this.createCowboyGameRoomPush(controller, (com.texaspoker.moment.TexasPokerAPNService.CreateCowboyGameRoomPushRequest)request,
+            com.google.protobuf.RpcUtil.<com.texaspoker.moment.TexasPokerAPNService.CreateCowboyGameRoomPushResponse>specializeCallback(
+              done));
+          return;
         default:
           throw new java.lang.AssertionError("Can't get here.");
       }
@@ -21653,6 +22958,8 @@ public final class TexasPokerAPNService {
           return com.texaspoker.moment.TexasPokerAPNService.FullGameRoomPushRequest.getDefaultInstance();
         case 14:
           return com.texaspoker.moment.TexasPokerAPNService.CreateCrbGameRoomPushRequest.getDefaultInstance();
+        case 15:
+          return com.texaspoker.moment.TexasPokerAPNService.CreateCowboyGameRoomPushRequest.getDefaultInstance();
         default:
           throw new java.lang.AssertionError("Can't get here.");
       }
@@ -21697,6 +23004,8 @@ public final class TexasPokerAPNService {
           return com.texaspoker.moment.TexasPokerAPNService.FullGameRoomPushResponse.getDefaultInstance();
         case 14:
           return com.texaspoker.moment.TexasPokerAPNService.CreateCrbGameRoomPushResponse.getDefaultInstance();
+        case 15:
+          return com.texaspoker.moment.TexasPokerAPNService.CreateCowboyGameRoomPushResponse.getDefaultInstance();
         default:
           throw new java.lang.AssertionError("Can't get here.");
       }
@@ -21942,6 +23251,21 @@ public final class TexasPokerAPNService {
             com.texaspoker.moment.TexasPokerAPNService.CreateCrbGameRoomPushResponse.class,
             com.texaspoker.moment.TexasPokerAPNService.CreateCrbGameRoomPushResponse.getDefaultInstance()));
       }
+
+      public  void createCowboyGameRoomPush(
+          com.google.protobuf.RpcController controller,
+          com.texaspoker.moment.TexasPokerAPNService.CreateCowboyGameRoomPushRequest request,
+          com.google.protobuf.RpcCallback<com.texaspoker.moment.TexasPokerAPNService.CreateCowboyGameRoomPushResponse> done) {
+        channel.callMethod(
+          getDescriptor().getMethods().get(15),
+          controller,
+          request,
+          com.texaspoker.moment.TexasPokerAPNService.CreateCowboyGameRoomPushResponse.getDefaultInstance(),
+          com.google.protobuf.RpcUtil.generalizeCallback(
+            done,
+            com.texaspoker.moment.TexasPokerAPNService.CreateCowboyGameRoomPushResponse.class,
+            com.texaspoker.moment.TexasPokerAPNService.CreateCowboyGameRoomPushResponse.getDefaultInstance()));
+      }
     }
 
     public static BlockingInterface newBlockingStub(
@@ -22023,6 +23347,11 @@ public final class TexasPokerAPNService {
       public com.texaspoker.moment.TexasPokerAPNService.CreateCrbGameRoomPushResponse createCrbGameRoomPush(
           com.google.protobuf.RpcController controller,
           com.texaspoker.moment.TexasPokerAPNService.CreateCrbGameRoomPushRequest request)
+          throws com.google.protobuf.ServiceException;
+
+      public com.texaspoker.moment.TexasPokerAPNService.CreateCowboyGameRoomPushResponse createCowboyGameRoomPush(
+          com.google.protobuf.RpcController controller,
+          com.texaspoker.moment.TexasPokerAPNService.CreateCowboyGameRoomPushRequest request)
           throws com.google.protobuf.ServiceException;
     }
 
@@ -22212,6 +23541,18 @@ public final class TexasPokerAPNService {
           com.texaspoker.moment.TexasPokerAPNService.CreateCrbGameRoomPushResponse.getDefaultInstance());
       }
 
+
+      public com.texaspoker.moment.TexasPokerAPNService.CreateCowboyGameRoomPushResponse createCowboyGameRoomPush(
+          com.google.protobuf.RpcController controller,
+          com.texaspoker.moment.TexasPokerAPNService.CreateCowboyGameRoomPushRequest request)
+          throws com.google.protobuf.ServiceException {
+        return (com.texaspoker.moment.TexasPokerAPNService.CreateCowboyGameRoomPushResponse) channel.callBlockingMethod(
+          getDescriptor().getMethods().get(15),
+          controller,
+          request,
+          com.texaspoker.moment.TexasPokerAPNService.CreateCowboyGameRoomPushResponse.getDefaultInstance());
+      }
+
     }
 
     // @@protoc_insertion_point(class_scope:texaspoker.APNService)
@@ -22367,6 +23708,16 @@ public final class TexasPokerAPNService {
   private static
     com.google.protobuf.GeneratedMessage.FieldAccessorTable
       internal_static_texaspoker_CreateCrbGameRoomPushResponse_fieldAccessorTable;
+  private static final com.google.protobuf.Descriptors.Descriptor
+    internal_static_texaspoker_CreateCowboyGameRoomPushRequest_descriptor;
+  private static
+    com.google.protobuf.GeneratedMessage.FieldAccessorTable
+      internal_static_texaspoker_CreateCowboyGameRoomPushRequest_fieldAccessorTable;
+  private static final com.google.protobuf.Descriptors.Descriptor
+    internal_static_texaspoker_CreateCowboyGameRoomPushResponse_descriptor;
+  private static
+    com.google.protobuf.GeneratedMessage.FieldAccessorTable
+      internal_static_texaspoker_CreateCowboyGameRoomPushResponse_fieldAccessorTable;
 
   public static com.google.protobuf.Descriptors.FileDescriptor
       getDescriptor() {
@@ -22434,45 +23785,52 @@ public final class TexasPokerAPNService {
       "uest\022\017\n\007lClubId\030\001 \001(\003\022\025\n\rsGameRoomName\030\002" +
       " \001(\t\022\021\n\tsDuration\030\003 \001(\t\022\017\n\007lMinBet\030\004 \001(\003" +
       "\"1\n\035CreateCrbGameRoomPushResponse\022\020\n\010iEr" +
-      "rCode\030\001 \002(\0052\302\013\n\nAPNService\022F\n\rpushFriend" +
-      "Msg\022\031.texaspoker.APNMsgRequest\032\032.texaspo",
-      "ker.APNMsgResponse\022Q\n\014gameOverPush\022\037.tex" +
-      "aspoker.GameOverPushRequest\032 .texaspoker" +
-      ".GameOverPushResponse\022`\n\021enterGameRoomPu" +
-      "sh\022$.texaspoker.EnterGameRoomPushRequest" +
-      "\032%.texaspoker.EnterGameRoomPushResponse\022" +
-      "f\n\023signSNGGameRoomPush\022&.texaspoker.Sign" +
-      "SNGGameRoomPushRequest\032\'.texaspoker.Sign" +
-      "SNGGameRoomPushResponse\022H\n\tbuyinPush\022\034.t" +
-      "exaspoker.BuyinPushRequest\032\035.texaspoker." +
-      "BuyinPushResponse\022c\n\022createGameRoomPush\022",
-      "%.texaspoker.CreateGameRoomPushRequest\032&" +
-      ".texaspoker.CreateGameRoomPushResponse\022l" +
-      "\n\025createOfcGameRoomPush\022(.texaspoker.Cre" +
-      "ateOfcGameRoomPushRequest\032).texaspoker.C" +
-      "reateOfcGameRoomPushResponse\022`\n\021startGam" +
-      "eRoomPush\022$.texaspoker.StartGameRoomPush" +
-      "Request\032%.texaspoker.StartGameRoomPushRe" +
-      "sponse\022`\n\021emptyGameRoomPush\022$.texaspoker" +
-      ".EmptyGameRoomPushRequest\032%.texaspoker.E" +
-      "mptyGameRoomPushResponse\022l\n\025createSNGGam",
-      "eRoomPush\022(.texaspoker.CreateSNGGameRoom" +
-      "PushRequest\032).texaspoker.CreateSNGGameRo" +
-      "omPushResponse\022l\n\025cancelMTTGameRoomPush\022" +
-      "(.texaspoker.CancelMTTGameRoomPushReques" +
-      "t\032).texaspoker.CancelMTTGameRoomPushResp" +
-      "onse\022i\n\024startMTTGameRoomPush\022\'.texaspoke" +
-      "r.StartMTTGameRoomPushRequest\032(.texaspok" +
-      "er.StartMTTGameRoomPushResponse\022Z\n\017clubM" +
-      "essagePush\022\".texaspoker.ClubMessagePushR" +
-      "equest\032#.texaspoker.ClubMessagePushRespo",
-      "nse\022]\n\020fullGameRoomPush\022#.texaspoker.Ful" +
-      "lGameRoomPushRequest\032$.texaspoker.FullGa" +
-      "meRoomPushResponse\022l\n\025createCrbGameRoomP" +
-      "ush\022(.texaspoker.CreateCrbGameRoomPushRe" +
-      "quest\032).texaspoker.CreateCrbGameRoomPush" +
-      "ResponseB0\n\025com.texaspoker.momentB\024Texas" +
-      "PokerAPNService\210\001\001"
+      "rCode\030\001 \002(\005\"o\n\037CreateCowboyGameRoomPushR" +
+      "equest\022\017\n\007lClubId\030\001 \001(\003\022\025\n\rsGameRoomName",
+      "\030\002 \001(\t\022\021\n\tsDuration\030\003 \001(\t\022\021\n\tlLimitRed\030\004" +
+      " \001(\003\"4\n CreateCowboyGameRoomPushResponse" +
+      "\022\020\n\010iErrCode\030\001 \002(\0052\271\014\n\nAPNService\022F\n\rpus" +
+      "hFriendMsg\022\031.texaspoker.APNMsgRequest\032\032." +
+      "texaspoker.APNMsgResponse\022Q\n\014gameOverPus" +
+      "h\022\037.texaspoker.GameOverPushRequest\032 .tex" +
+      "aspoker.GameOverPushResponse\022`\n\021enterGam" +
+      "eRoomPush\022$.texaspoker.EnterGameRoomPush" +
+      "Request\032%.texaspoker.EnterGameRoomPushRe" +
+      "sponse\022f\n\023signSNGGameRoomPush\022&.texaspok",
+      "er.SignSNGGameRoomPushRequest\032\'.texaspok" +
+      "er.SignSNGGameRoomPushResponse\022H\n\tbuyinP" +
+      "ush\022\034.texaspoker.BuyinPushRequest\032\035.texa" +
+      "spoker.BuyinPushResponse\022c\n\022createGameRo" +
+      "omPush\022%.texaspoker.CreateGameRoomPushRe" +
+      "quest\032&.texaspoker.CreateGameRoomPushRes" +
+      "ponse\022l\n\025createOfcGameRoomPush\022(.texaspo" +
+      "ker.CreateOfcGameRoomPushRequest\032).texas" +
+      "poker.CreateOfcGameRoomPushResponse\022`\n\021s" +
+      "tartGameRoomPush\022$.texaspoker.StartGameR",
+      "oomPushRequest\032%.texaspoker.StartGameRoo" +
+      "mPushResponse\022`\n\021emptyGameRoomPush\022$.tex" +
+      "aspoker.EmptyGameRoomPushRequest\032%.texas" +
+      "poker.EmptyGameRoomPushResponse\022l\n\025creat" +
+      "eSNGGameRoomPush\022(.texaspoker.CreateSNGG" +
+      "ameRoomPushRequest\032).texaspoker.CreateSN" +
+      "GGameRoomPushResponse\022l\n\025cancelMTTGameRo" +
+      "omPush\022(.texaspoker.CancelMTTGameRoomPus" +
+      "hRequest\032).texaspoker.CancelMTTGameRoomP" +
+      "ushResponse\022i\n\024startMTTGameRoomPush\022\'.te",
+      "xaspoker.StartMTTGameRoomPushRequest\032(.t" +
+      "exaspoker.StartMTTGameRoomPushResponse\022Z" +
+      "\n\017clubMessagePush\022\".texaspoker.ClubMessa" +
+      "gePushRequest\032#.texaspoker.ClubMessagePu" +
+      "shResponse\022]\n\020fullGameRoomPush\022#.texaspo" +
+      "ker.FullGameRoomPushRequest\032$.texaspoker" +
+      ".FullGameRoomPushResponse\022l\n\025createCrbGa" +
+      "meRoomPush\022(.texaspoker.CreateCrbGameRoo" +
+      "mPushRequest\032).texaspoker.CreateCrbGameR" +
+      "oomPushResponse\022u\n\030createCowboyGameRoomP",
+      "ush\022+.texaspoker.CreateCowboyGameRoomPus" +
+      "hRequest\032,.texaspoker.CreateCowboyGameRo" +
+      "omPushResponseB0\n\025com.texaspoker.momentB" +
+      "\024TexasPokerAPNService\210\001\001"
     };
     com.google.protobuf.Descriptors.FileDescriptor.InternalDescriptorAssigner assigner =
         new com.google.protobuf.Descriptors.FileDescriptor.    InternalDescriptorAssigner() {
@@ -22665,6 +24023,18 @@ public final class TexasPokerAPNService {
     internal_static_texaspoker_CreateCrbGameRoomPushResponse_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_texaspoker_CreateCrbGameRoomPushResponse_descriptor,
+        new java.lang.String[] { "IErrCode", });
+    internal_static_texaspoker_CreateCowboyGameRoomPushRequest_descriptor =
+      getDescriptor().getMessageTypes().get(30);
+    internal_static_texaspoker_CreateCowboyGameRoomPushRequest_fieldAccessorTable = new
+      com.google.protobuf.GeneratedMessage.FieldAccessorTable(
+        internal_static_texaspoker_CreateCowboyGameRoomPushRequest_descriptor,
+        new java.lang.String[] { "LClubId", "SGameRoomName", "SDuration", "LLimitRed", });
+    internal_static_texaspoker_CreateCowboyGameRoomPushResponse_descriptor =
+      getDescriptor().getMessageTypes().get(31);
+    internal_static_texaspoker_CreateCowboyGameRoomPushResponse_fieldAccessorTable = new
+      com.google.protobuf.GeneratedMessage.FieldAccessorTable(
+        internal_static_texaspoker_CreateCowboyGameRoomPushResponse_descriptor,
         new java.lang.String[] { "IErrCode", });
   }
 
