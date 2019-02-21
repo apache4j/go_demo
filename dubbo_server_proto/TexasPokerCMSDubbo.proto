@@ -182,9 +182,9 @@ message CMSCRBGameRoomBaseInfo{
 /////////////////////////////////////////////////
 
 message CMSCowBoyGameRoomBaseInfo{
-    required int64 lCowBoyGameRoomId = 1;                       // 房间ID
-    required String sRoomName = 2;                              //房间名称
-    optional UserBaseInfoNet stCreaterBaseInfoNet = 3;                  // 创建人信息
+    required int64 lCowBoyGameRoomId = 1;                               // 房间ID
+    required string sRoomName = 2;                                      //房间名称
+    required int64 lCreateUuid=3;                                       // 创建房间的用户，也即房主信息
     optional int64 lCreateTime = 4;                                     // 牌局创建时间
     optional int64 lStartTime = 5;                                      // 牌局开始时间
     optional int64 lEndTime = 6;                                        // 牌局结束时间
@@ -192,26 +192,22 @@ message CMSCowBoyGameRoomBaseInfo{
     optional int32 bBuyinControl = 8;                                   // 房主是否需要买入控制
     optional int32 iMinBetRate = 9;                                     // 最小下注倍率
     optional int32 iMaxPlayerNumber = 10;                               // 最大（买入）玩家数
-    optional ROOM_STATE eRoomState = 11;                                // 房间状态
-    optional CowBoyOddsAndLimitInfos stCowBoyOddsAndLimitInfos = 12;    // 下注区域信息
-    optional int64 lBetDuration = 13;                                   // 下注时间（每手开始 留给玩家下注的时间）
-    optional int64 lRoomDuration = 14;                                  // 下注时间（每手开始 留给玩家下注的时间）
-    optional CREATE_ROOM_TYPE eCreateRoomType = 15;                     // 开局类型
-    optional int64 lLeagueID = 16;                                      // 联盟ID 非联盟局为0
-    optional int64 lClubID = 17;                                        // 俱乐部ID 牌局归属俱乐部
-    optional GAME_ROOM_TYPE eGameRoomType = 18;                         // 游戏类型
-    optional int32 iAutoStartPlayerNumber = 19;                         // 自动开始人数，当房间内已经买入的玩家说不低于此值时房间自动进入开始状态
-    optional int64 lMinBuyinChips = 20;                                 // 带入筹码下限
-    optional int64 lMaxBuyinChips = 21;                                 // 带入筹码上限
-    optional int64 lMinBankChips = 22;                                  // 坐庄所需筹码下限
-    optional int64 lLimitRed = 23;                                      // 最小限红
-    optional string sFromClubName = 24;                                 // 房间所属俱乐部名称
-    optional string sFromClubUrl = 25;                                  // 房间所属俱乐部头像
-    optional string sFromClubCreatorName = 26;                          // 房间所属俱乐部创建者名称
-    optional int64 sFromClubCreatorId = 27;                             // 房间所属俱乐部创建者 ID
-    optional string sFromMsg = 28;                                      // 房间来源信息
-    optional int32 iJoinedPlayerNumber = 29;                            // 在坐玩家数
-    optional int32 bJoiningGame = 30;                                   // 是否处于加入中状态
+    optional int64 lBetDuration = 11;                                   // 下注时间（每手开始 留给玩家下注的时间）
+    optional int64 lRoomDuration = 12;                                  // 下注时间（每手开始 留给玩家下注的时间）
+    optional int64 lLeagueID = 13;                                      // 联盟ID 非联盟局为0
+    optional int64 lClubID = 14;                                        // 俱乐部ID 牌局归属俱乐部
+    optional int32 iAutoStartPlayerNumber = 15;                         // 自动开始人数，当房间内已经买入的玩家说不低于此值时房间自动进入开始状态
+    optional int64 lMinBuyinChips = 16;                                 // 带入筹码下限
+    optional int64 lMaxBuyinChips = 17;                                 // 带入筹码上限
+    optional int64 lMinBankChips = 18;                                  // 坐庄所需筹码下限
+    optional int64 lLimitRed = 19;                                      // 最小限红
+    optional string sFromClubName = 20;                                 // 房间所属俱乐部名称
+    optional string sFromClubUrl = 21;                                  // 房间所属俱乐部头像
+    optional string sFromClubCreatorName = 22;                          // 房间所属俱乐部创建者名称
+    optional int64 sFromClubCreatorId = 23;                             // 房间所属俱乐部创建者 ID
+    optional string sFromMsg = 24;                                      // 房间来源信息
+    optional int32 iJoinedPlayerNumber = 25;                            // 在坐玩家数
+    optional int32 bJoiningGame = 26;                                   // 是否处于加入中状态
 }
 
 
