@@ -178,7 +178,7 @@ message CMSCRBGameRoomBaseInfo{
 
 
 //////////////////
-COWBOY局CMS房间基本信息
+//COWBOY局CMS房间基本信息
 /////////////////////////////////////////////////
 
 message CMSCowBoyGameRoomBaseInfo{
