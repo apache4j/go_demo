@@ -26,6 +26,7 @@ enum CMS_GAME_ROOM_TYPE
     CMS_GAME_ROOM_SHORT_DECK = 10;                   //短牌
     CMS_GAME_ROOM_SHORT_DECK_INSURANCE = 11;         //短牌保险
     CMS_GAME_ROOM_CRB = 12;                          //加勒比局
+    CMS_GAME_ROOM_COW_BOY = 13;                      //德州牛仔
    
 };
 
@@ -838,7 +839,7 @@ message SetCreditClubPercentRequest {
     required int64 lUuid=1;                         //用户UUID
     required int64 lLeagueID=2;                     //授信联盟ID
     required int64 lClubID=3;                       //俱乐部ID
-    optional int32 iPercentType=4;                  //分成类型   1.俱乐部保险分成  2加勒比分成
+    optional int32 iPercentType=4;                  //分成类型   1.俱乐部保险分成  2加勒比分成   3.德州牛仔分成
     optional double dInsuranceNum=5;                //保险分成比例
     optional double dLeagueCrbNum=6;                //加勒比联盟分成
     optional double dClubCrbNum=7;                  //加勒比俱乐部分成    
