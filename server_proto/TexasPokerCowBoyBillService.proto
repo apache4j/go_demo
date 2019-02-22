@@ -143,8 +143,9 @@ message SitDownToBillResponse{
 message ChangeBankPlayerRequest{
     required int64 oldBank = 1;                       //旧庄家
     required int64 newBank = 2;                       //新庄家，如果没有可以置零
-    optional int64 oldBankRemainStacks = 3;           //旧庄家下庄时携带筹码
-    optional int64 newBankRemainStacks = 4;           //新庄家上庄时携带筹码
+    required int64 lBillID = 3;                       //房间号
+    optional int64 oldBankRemainStacks = 4;           //旧庄家下庄时携带筹码
+    optional int64 newBankRemainStacks = 5;           //新庄家上庄时携带筹码
 }
 
 message ChangeBankPlayerResponse{
