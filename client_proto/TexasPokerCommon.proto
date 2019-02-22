@@ -844,9 +844,9 @@ enum BET_POSITION{
     BET_POSITION_WIN_STAT_DEUCE = 2;                                     // 平局
     BET_POSITION_WIN_STAT_COW_WIN = 3;                                   // 牛胜利
     // 手牌（两张）
-    BET_POSITION_HAND_CARD_ONE_PAIR = 11;                                // 一对
+    BET_POSITION_HAND_CARD_FLUSH = 11;                                   // 同花
     BET_POSITION_HAND_CARD_STRAIGHT = 12;                                // 连牌
-    BET_POSITION_HAND_CARD_FLUSH = 13;                                   // 同花
+    BET_POSITION_HAND_CARD_ONE_PAIR = 13;                                // 一对
     BET_POSITION_HAND_CARD_FLUSH_STRAIGHT = 14;                          // 连牌同花
     BET_POSITION_HAND_CARD_DOUBLE_ACE = 15;                              // 对A
     // 获胜者牌型
