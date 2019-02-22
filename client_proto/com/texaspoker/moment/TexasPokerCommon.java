@@ -4893,13 +4893,13 @@ public final class TexasPokerCommon {
      */
     BET_POSITION_WIN_STAT_COW_WIN(2, 3),
     /**
-     * <code>BET_POSITION_HAND_CARD_ONE_PAIR = 11;</code>
+     * <code>BET_POSITION_HAND_CARD_FLUSH = 11;</code>
      *
      * <pre>
      * 手牌（两张）
      * </pre>
      */
-    BET_POSITION_HAND_CARD_ONE_PAIR(3, 11),
+    BET_POSITION_HAND_CARD_FLUSH(3, 11),
     /**
      * <code>BET_POSITION_HAND_CARD_STRAIGHT = 12;</code>
      *
@@ -4909,13 +4909,13 @@ public final class TexasPokerCommon {
      */
     BET_POSITION_HAND_CARD_STRAIGHT(4, 12),
     /**
-     * <code>BET_POSITION_HAND_CARD_FLUSH = 13;</code>
+     * <code>BET_POSITION_HAND_CARD_ONE_PAIR = 13;</code>
      *
      * <pre>
-     * 同花
+     * 一对
      * </pre>
      */
-    BET_POSITION_HAND_CARD_FLUSH(5, 13),
+    BET_POSITION_HAND_CARD_ONE_PAIR(5, 13),
     /**
      * <code>BET_POSITION_HAND_CARD_FLUSH_STRAIGHT = 14;</code>
      *
@@ -4999,13 +4999,13 @@ public final class TexasPokerCommon {
      */
     public static final int BET_POSITION_WIN_STAT_COW_WIN_VALUE = 3;
     /**
-     * <code>BET_POSITION_HAND_CARD_ONE_PAIR = 11;</code>
+     * <code>BET_POSITION_HAND_CARD_FLUSH = 11;</code>
      *
      * <pre>
      * 手牌（两张）
      * </pre>
      */
-    public static final int BET_POSITION_HAND_CARD_ONE_PAIR_VALUE = 11;
+    public static final int BET_POSITION_HAND_CARD_FLUSH_VALUE = 11;
     /**
      * <code>BET_POSITION_HAND_CARD_STRAIGHT = 12;</code>
      *
@@ -5015,13 +5015,13 @@ public final class TexasPokerCommon {
      */
     public static final int BET_POSITION_HAND_CARD_STRAIGHT_VALUE = 12;
     /**
-     * <code>BET_POSITION_HAND_CARD_FLUSH = 13;</code>
+     * <code>BET_POSITION_HAND_CARD_ONE_PAIR = 13;</code>
      *
      * <pre>
-     * 同花
+     * 一对
      * </pre>
      */
-    public static final int BET_POSITION_HAND_CARD_FLUSH_VALUE = 13;
+    public static final int BET_POSITION_HAND_CARD_ONE_PAIR_VALUE = 13;
     /**
      * <code>BET_POSITION_HAND_CARD_FLUSH_STRAIGHT = 14;</code>
      *
@@ -5087,9 +5087,9 @@ public final class TexasPokerCommon {
         case 1: return BET_POSITION_WIN_STAT_BOY_WIN;
         case 2: return BET_POSITION_WIN_STAT_DEUCE;
         case 3: return BET_POSITION_WIN_STAT_COW_WIN;
-        case 11: return BET_POSITION_HAND_CARD_ONE_PAIR;
+        case 11: return BET_POSITION_HAND_CARD_FLUSH;
         case 12: return BET_POSITION_HAND_CARD_STRAIGHT;
-        case 13: return BET_POSITION_HAND_CARD_FLUSH;
+        case 13: return BET_POSITION_HAND_CARD_ONE_PAIR;
         case 14: return BET_POSITION_HAND_CARD_FLUSH_STRAIGHT;
         case 15: return BET_POSITION_HAND_CARD_DOUBLE_ACE;
         case 21: return BET_POSITION_WIN_CARD_HIGH_CARD_OR_ONE_PAIR;
@@ -83264,10 +83264,10 @@ public final class TexasPokerCommon {
       "TART\020\002\022\023\n\017ROOM_STATE_OVER\020\003*\271\004\n\014BET_POSI" +
       "TION\022!\n\035BET_POSITION_WIN_STAT_BOY_WIN\020\001\022" +
       "\037\n\033BET_POSITION_WIN_STAT_DEUCE\020\002\022!\n\035BET_" +
-      "POSITION_WIN_STAT_COW_WIN\020\003\022#\n\037BET_POSIT",
-      "ION_HAND_CARD_ONE_PAIR\020\013\022#\n\037BET_POSITION" +
-      "_HAND_CARD_STRAIGHT\020\014\022 \n\034BET_POSITION_HA" +
-      "ND_CARD_FLUSH\020\r\022)\n%BET_POSITION_HAND_CAR" +
+      "POSITION_WIN_STAT_COW_WIN\020\003\022 \n\034BET_POSIT",
+      "ION_HAND_CARD_FLUSH\020\013\022#\n\037BET_POSITION_HA" +
+      "ND_CARD_STRAIGHT\020\014\022#\n\037BET_POSITION_HAND_" +
+      "CARD_ONE_PAIR\020\r\022)\n%BET_POSITION_HAND_CAR" +
       "D_FLUSH_STRAIGHT\020\016\022%\n!BET_POSITION_HAND_" +
       "CARD_DOUBLE_ACE\020\017\022/\n+BET_POSITION_WIN_CA" +
       "RD_HIGH_CARD_OR_ONE_PAIR\020\025\022\"\n\036BET_POSITI" +
