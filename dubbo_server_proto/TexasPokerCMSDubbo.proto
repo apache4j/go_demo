@@ -208,6 +208,9 @@ message CMSCowBoyGameRoomBaseInfo{
     optional string sFromMsg = 24;                                      // 房间来源信息
     optional int32 iJoinedPlayerNumber = 25;                            // 在坐玩家数
     optional int32 bJoiningGame = 26;                                   // 是否处于加入中状态
+    optional int32 iStandbyPlayerCount = 27;                            // 等待玩家数量
+    optional int32 iHandid = 28;                                        //手牌ID
+
 }
 
 
