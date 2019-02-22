@@ -15203,7 +15203,24 @@ public final class TexasPokerCowBoyBillService {
     long getNewBank();
 
     /**
-     * <code>optional int64 oldBankRemainStacks = 3;</code>
+     * <code>required int64 lBillID = 3;</code>
+     *
+     * <pre>
+     *房间号
+     * </pre>
+     */
+    boolean hasLBillID();
+    /**
+     * <code>required int64 lBillID = 3;</code>
+     *
+     * <pre>
+     *房间号
+     * </pre>
+     */
+    long getLBillID();
+
+    /**
+     * <code>optional int64 oldBankRemainStacks = 4;</code>
      *
      * <pre>
      *旧庄家下庄时携带筹码
@@ -15211,7 +15228,7 @@ public final class TexasPokerCowBoyBillService {
      */
     boolean hasOldBankRemainStacks();
     /**
-     * <code>optional int64 oldBankRemainStacks = 3;</code>
+     * <code>optional int64 oldBankRemainStacks = 4;</code>
      *
      * <pre>
      *旧庄家下庄时携带筹码
@@ -15220,7 +15237,7 @@ public final class TexasPokerCowBoyBillService {
     long getOldBankRemainStacks();
 
     /**
-     * <code>optional int64 newBankRemainStacks = 4;</code>
+     * <code>optional int64 newBankRemainStacks = 5;</code>
      *
      * <pre>
      *新庄家上庄时携带筹码
@@ -15228,7 +15245,7 @@ public final class TexasPokerCowBoyBillService {
      */
     boolean hasNewBankRemainStacks();
     /**
-     * <code>optional int64 newBankRemainStacks = 4;</code>
+     * <code>optional int64 newBankRemainStacks = 5;</code>
      *
      * <pre>
      *新庄家上庄时携带筹码
@@ -15300,11 +15317,16 @@ public final class TexasPokerCowBoyBillService {
             }
             case 24: {
               bitField0_ |= 0x00000004;
-              oldBankRemainStacks_ = input.readInt64();
+              lBillID_ = input.readInt64();
               break;
             }
             case 32: {
               bitField0_ |= 0x00000008;
+              oldBankRemainStacks_ = input.readInt64();
+              break;
+            }
+            case 40: {
+              bitField0_ |= 0x00000010;
               newBankRemainStacks_ = input.readInt64();
               break;
             }
@@ -15394,20 +15416,43 @@ public final class TexasPokerCowBoyBillService {
       return newBank_;
     }
 
-    public static final int OLDBANKREMAINSTACKS_FIELD_NUMBER = 3;
+    public static final int LBILLID_FIELD_NUMBER = 3;
+    private long lBillID_;
+    /**
+     * <code>required int64 lBillID = 3;</code>
+     *
+     * <pre>
+     *房间号
+     * </pre>
+     */
+    public boolean hasLBillID() {
+      return ((bitField0_ & 0x00000004) == 0x00000004);
+    }
+    /**
+     * <code>required int64 lBillID = 3;</code>
+     *
+     * <pre>
+     *房间号
+     * </pre>
+     */
+    public long getLBillID() {
+      return lBillID_;
+    }
+
+    public static final int OLDBANKREMAINSTACKS_FIELD_NUMBER = 4;
     private long oldBankRemainStacks_;
     /**
-     * <code>optional int64 oldBankRemainStacks = 3;</code>
+     * <code>optional int64 oldBankRemainStacks = 4;</code>
      *
      * <pre>
      *旧庄家下庄时携带筹码
      * </pre>
      */
     public boolean hasOldBankRemainStacks() {
-      return ((bitField0_ & 0x00000004) == 0x00000004);
+      return ((bitField0_ & 0x00000008) == 0x00000008);
     }
     /**
-     * <code>optional int64 oldBankRemainStacks = 3;</code>
+     * <code>optional int64 oldBankRemainStacks = 4;</code>
      *
      * <pre>
      *旧庄家下庄时携带筹码
@@ -15417,20 +15462,20 @@ public final class TexasPokerCowBoyBillService {
       return oldBankRemainStacks_;
     }
 
-    public static final int NEWBANKREMAINSTACKS_FIELD_NUMBER = 4;
+    public static final int NEWBANKREMAINSTACKS_FIELD_NUMBER = 5;
     private long newBankRemainStacks_;
     /**
-     * <code>optional int64 newBankRemainStacks = 4;</code>
+     * <code>optional int64 newBankRemainStacks = 5;</code>
      *
      * <pre>
      *新庄家上庄时携带筹码
      * </pre>
      */
     public boolean hasNewBankRemainStacks() {
-      return ((bitField0_ & 0x00000008) == 0x00000008);
+      return ((bitField0_ & 0x00000010) == 0x00000010);
     }
     /**
-     * <code>optional int64 newBankRemainStacks = 4;</code>
+     * <code>optional int64 newBankRemainStacks = 5;</code>
      *
      * <pre>
      *新庄家上庄时携带筹码
@@ -15443,6 +15488,7 @@ public final class TexasPokerCowBoyBillService {
     private void initFields() {
       oldBank_ = 0L;
       newBank_ = 0L;
+      lBillID_ = 0L;
       oldBankRemainStacks_ = 0L;
       newBankRemainStacks_ = 0L;
     }
@@ -15460,6 +15506,10 @@ public final class TexasPokerCowBoyBillService {
         memoizedIsInitialized = 0;
         return false;
       }
+      if (!hasLBillID()) {
+        memoizedIsInitialized = 0;
+        return false;
+      }
       memoizedIsInitialized = 1;
       return true;
     }
@@ -15474,10 +15524,13 @@ public final class TexasPokerCowBoyBillService {
         output.writeInt64(2, newBank_);
       }
       if (((bitField0_ & 0x00000004) == 0x00000004)) {
-        output.writeInt64(3, oldBankRemainStacks_);
+        output.writeInt64(3, lBillID_);
       }
       if (((bitField0_ & 0x00000008) == 0x00000008)) {
-        output.writeInt64(4, newBankRemainStacks_);
+        output.writeInt64(4, oldBankRemainStacks_);
+      }
+      if (((bitField0_ & 0x00000010) == 0x00000010)) {
+        output.writeInt64(5, newBankRemainStacks_);
       }
       getUnknownFields().writeTo(output);
     }
@@ -15498,11 +15551,15 @@ public final class TexasPokerCowBoyBillService {
       }
       if (((bitField0_ & 0x00000004) == 0x00000004)) {
         size += com.google.protobuf.CodedOutputStream
-          .computeInt64Size(3, oldBankRemainStacks_);
+          .computeInt64Size(3, lBillID_);
       }
       if (((bitField0_ & 0x00000008) == 0x00000008)) {
         size += com.google.protobuf.CodedOutputStream
-          .computeInt64Size(4, newBankRemainStacks_);
+          .computeInt64Size(4, oldBankRemainStacks_);
+      }
+      if (((bitField0_ & 0x00000010) == 0x00000010)) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeInt64Size(5, newBankRemainStacks_);
       }
       size += getUnknownFields().getSerializedSize();
       memoizedSerializedSize = size;
@@ -15625,10 +15682,12 @@ public final class TexasPokerCowBoyBillService {
         bitField0_ = (bitField0_ & ~0x00000001);
         newBank_ = 0L;
         bitField0_ = (bitField0_ & ~0x00000002);
-        oldBankRemainStacks_ = 0L;
+        lBillID_ = 0L;
         bitField0_ = (bitField0_ & ~0x00000004);
-        newBankRemainStacks_ = 0L;
+        oldBankRemainStacks_ = 0L;
         bitField0_ = (bitField0_ & ~0x00000008);
+        newBankRemainStacks_ = 0L;
+        bitField0_ = (bitField0_ & ~0x00000010);
         return this;
       }
 
@@ -15668,9 +15727,13 @@ public final class TexasPokerCowBoyBillService {
         if (((from_bitField0_ & 0x00000004) == 0x00000004)) {
           to_bitField0_ |= 0x00000004;
         }
-        result.oldBankRemainStacks_ = oldBankRemainStacks_;
+        result.lBillID_ = lBillID_;
         if (((from_bitField0_ & 0x00000008) == 0x00000008)) {
           to_bitField0_ |= 0x00000008;
+        }
+        result.oldBankRemainStacks_ = oldBankRemainStacks_;
+        if (((from_bitField0_ & 0x00000010) == 0x00000010)) {
+          to_bitField0_ |= 0x00000010;
         }
         result.newBankRemainStacks_ = newBankRemainStacks_;
         result.bitField0_ = to_bitField0_;
@@ -15695,6 +15758,9 @@ public final class TexasPokerCowBoyBillService {
         if (other.hasNewBank()) {
           setNewBank(other.getNewBank());
         }
+        if (other.hasLBillID()) {
+          setLBillID(other.getLBillID());
+        }
         if (other.hasOldBankRemainStacks()) {
           setOldBankRemainStacks(other.getOldBankRemainStacks());
         }
@@ -15711,6 +15777,10 @@ public final class TexasPokerCowBoyBillService {
           return false;
         }
         if (!hasNewBank()) {
+          
+          return false;
+        }
+        if (!hasLBillID()) {
           
           return false;
         }
@@ -15832,19 +15902,67 @@ public final class TexasPokerCowBoyBillService {
         return this;
       }
 
+      private long lBillID_ ;
+      /**
+       * <code>required int64 lBillID = 3;</code>
+       *
+       * <pre>
+       *房间号
+       * </pre>
+       */
+      public boolean hasLBillID() {
+        return ((bitField0_ & 0x00000004) == 0x00000004);
+      }
+      /**
+       * <code>required int64 lBillID = 3;</code>
+       *
+       * <pre>
+       *房间号
+       * </pre>
+       */
+      public long getLBillID() {
+        return lBillID_;
+      }
+      /**
+       * <code>required int64 lBillID = 3;</code>
+       *
+       * <pre>
+       *房间号
+       * </pre>
+       */
+      public Builder setLBillID(long value) {
+        bitField0_ |= 0x00000004;
+        lBillID_ = value;
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>required int64 lBillID = 3;</code>
+       *
+       * <pre>
+       *房间号
+       * </pre>
+       */
+      public Builder clearLBillID() {
+        bitField0_ = (bitField0_ & ~0x00000004);
+        lBillID_ = 0L;
+        onChanged();
+        return this;
+      }
+
       private long oldBankRemainStacks_ ;
       /**
-       * <code>optional int64 oldBankRemainStacks = 3;</code>
+       * <code>optional int64 oldBankRemainStacks = 4;</code>
        *
        * <pre>
        *旧庄家下庄时携带筹码
        * </pre>
        */
       public boolean hasOldBankRemainStacks() {
-        return ((bitField0_ & 0x00000004) == 0x00000004);
+        return ((bitField0_ & 0x00000008) == 0x00000008);
       }
       /**
-       * <code>optional int64 oldBankRemainStacks = 3;</code>
+       * <code>optional int64 oldBankRemainStacks = 4;</code>
        *
        * <pre>
        *旧庄家下庄时携带筹码
@@ -15854,27 +15972,27 @@ public final class TexasPokerCowBoyBillService {
         return oldBankRemainStacks_;
       }
       /**
-       * <code>optional int64 oldBankRemainStacks = 3;</code>
+       * <code>optional int64 oldBankRemainStacks = 4;</code>
        *
        * <pre>
        *旧庄家下庄时携带筹码
        * </pre>
        */
       public Builder setOldBankRemainStacks(long value) {
-        bitField0_ |= 0x00000004;
+        bitField0_ |= 0x00000008;
         oldBankRemainStacks_ = value;
         onChanged();
         return this;
       }
       /**
-       * <code>optional int64 oldBankRemainStacks = 3;</code>
+       * <code>optional int64 oldBankRemainStacks = 4;</code>
        *
        * <pre>
        *旧庄家下庄时携带筹码
        * </pre>
        */
       public Builder clearOldBankRemainStacks() {
-        bitField0_ = (bitField0_ & ~0x00000004);
+        bitField0_ = (bitField0_ & ~0x00000008);
         oldBankRemainStacks_ = 0L;
         onChanged();
         return this;
@@ -15882,17 +16000,17 @@ public final class TexasPokerCowBoyBillService {
 
       private long newBankRemainStacks_ ;
       /**
-       * <code>optional int64 newBankRemainStacks = 4;</code>
+       * <code>optional int64 newBankRemainStacks = 5;</code>
        *
        * <pre>
        *新庄家上庄时携带筹码
        * </pre>
        */
       public boolean hasNewBankRemainStacks() {
-        return ((bitField0_ & 0x00000008) == 0x00000008);
+        return ((bitField0_ & 0x00000010) == 0x00000010);
       }
       /**
-       * <code>optional int64 newBankRemainStacks = 4;</code>
+       * <code>optional int64 newBankRemainStacks = 5;</code>
        *
        * <pre>
        *新庄家上庄时携带筹码
@@ -15902,27 +16020,27 @@ public final class TexasPokerCowBoyBillService {
         return newBankRemainStacks_;
       }
       /**
-       * <code>optional int64 newBankRemainStacks = 4;</code>
+       * <code>optional int64 newBankRemainStacks = 5;</code>
        *
        * <pre>
        *新庄家上庄时携带筹码
        * </pre>
        */
       public Builder setNewBankRemainStacks(long value) {
-        bitField0_ |= 0x00000008;
+        bitField0_ |= 0x00000010;
         newBankRemainStacks_ = value;
         onChanged();
         return this;
       }
       /**
-       * <code>optional int64 newBankRemainStacks = 4;</code>
+       * <code>optional int64 newBankRemainStacks = 5;</code>
        *
        * <pre>
        *新庄家上庄时携带筹码
        * </pre>
        */
       public Builder clearNewBankRemainStacks() {
-        bitField0_ = (bitField0_ & ~0x00000008);
+        bitField0_ = (bitField0_ & ~0x00000010);
         newBankRemainStacks_ = 0L;
         onChanged();
         return this;
@@ -17784,51 +17902,52 @@ public final class TexasPokerCowBoyBillService {
       "e\022\022\n\niErrorCode\030\001 \002(\005\"5\n\024SitDownToBillRe" +
       "quest\022\014\n\004uuid\030\001 \002(\003\022\017\n\007lBillID\030\002 \002(\003\"+\n\025" +
       "SitDownToBillResponse\022\022\n\niErrorCode\030\001 \002(" +
-      "\005\"u\n\027ChangeBankPlayerRequest\022\017\n\007oldBank\030" +
-      "\001 \002(\003\022\017\n\007newBank\030\002 \002(\003\022\033\n\023oldBankRemainS" +
-      "tacks\030\003 \001(\003\022\033\n\023newBankRemainStacks\030\004 \001(\003" +
-      "\".\n\030ChangeBankPlayerResponse\022\022\n\niErrorCo",
-      "de\030\001 \002(\0052\237\014\n\021CowBoyBillService\022`\n\021getCow" +
-      "BoyRoomInfo\022$.texaspoker.GetCowBoyRoomIn" +
-      "foRequest\032%.texaspoker.GetCowBoyRoomInfo" +
-      "Response\022`\n\021getCowBoyBillInfo\022$.texaspok" +
-      "er.GetCowBoyBillInfoRequest\032%.texaspoker" +
-      ".GetCowBoyBillInfoResponse\022i\n\024createCowB" +
-      "oyBillInfo\022\'.texaspoker.CreateCowBoyBill" +
-      "InfoRequest\032(.texaspoker.CreateCowBoyBil" +
-      "lInfoResponse\022i\n\024removeCowBoyBillInfo\022\'." +
-      "texaspoker.RemoveCowBoyBillInfoRequest\032(",
-      ".texaspoker.RemoveCowBoyBillInfoResponse" +
-      "\022i\n\024buyStackInCowBoyRoom\022\'.texaspoker.Bu" +
-      "yStackInCowBoyRoomRequest\032(.texaspoker.B" +
-      "uyStackInCowBoyRoomResponse\022\234\001\n%setCurre" +
-      "ntStacksAndHandIdInCowBoyRoom\0228.texaspok" +
-      "er.SetCurrentStacksAndHandIdInCowBoyRoom" +
-      "Request\0329.texaspoker.SetCurrentStacksAnd" +
-      "HandIdInCowBoyRoomResponse\022`\n\021loadBillID" +
-      "sByUuid\022$.texaspoker.LoadBillIDsByUuidRe" +
-      "quest\032%.texaspoker.LoadBillIDsByUuidResp",
-      "onse\022x\n\031getAllPlayerUuidsByRoomId\022,.texa" +
-      "spoker.GetAllPlayerUuidsByRoomIdRequest\032" +
-      "-.texaspoker.GetAllPlayerUuidsByRoomIdRe" +
-      "sponse\022\204\001\n\035finishCowBoyGameRoomAndReturn" +
-      "\0220.texaspoker.FinishCowBoyGameRoomAndRet" +
-      "urnRequest\0321.texaspoker.FinishCowBoyGame" +
-      "RoomAndReturnResponse\022x\n\031getCowBoyRoomBi" +
-      "llBaseInfo\022,.texaspoker.GetCowBoyRoomBil" +
-      "lBaseInfoRequest\032-.texaspoker.GetCowBoyR" +
-      "oomBillBaseInfoResponse\022~\n\033getCowBoyGame",
-      "RoomDetailInfo\022..texaspoker.GetCowBoyGam" +
-      "eRoomDetailInfoRequest\032/.texaspoker.GetC" +
-      "owBoyGameRoomDetailInfoResponse\022T\n\rstand" +
-      "UpToBill\022 .texaspoker.StandUpToBillReque" +
-      "st\032!.texaspoker.StandUpToBillResponse\022T\n" +
-      "\rsitDownToBill\022 .texaspoker.SitDownToBil" +
-      "lRequest\032!.texaspoker.SitDownToBillRespo" +
-      "nse\022]\n\020changeBankPlayer\022#.texaspoker.Cha" +
-      "ngeBankPlayerRequest\032$.texaspoker.Change" +
-      "BankPlayerResponseB7\n\025com.texaspoker.mom",
-      "entB\033TexasPokerCowBoyBillService\210\001\001"
+      "\005\"\206\001\n\027ChangeBankPlayerRequest\022\017\n\007oldBank" +
+      "\030\001 \002(\003\022\017\n\007newBank\030\002 \002(\003\022\017\n\007lBillID\030\003 \002(\003" +
+      "\022\033\n\023oldBankRemainStacks\030\004 \001(\003\022\033\n\023newBank" +
+      "RemainStacks\030\005 \001(\003\".\n\030ChangeBankPlayerRe",
+      "sponse\022\022\n\niErrorCode\030\001 \002(\0052\237\014\n\021CowBoyBil" +
+      "lService\022`\n\021getCowBoyRoomInfo\022$.texaspok" +
+      "er.GetCowBoyRoomInfoRequest\032%.texaspoker" +
+      ".GetCowBoyRoomInfoResponse\022`\n\021getCowBoyB" +
+      "illInfo\022$.texaspoker.GetCowBoyBillInfoRe" +
+      "quest\032%.texaspoker.GetCowBoyBillInfoResp" +
+      "onse\022i\n\024createCowBoyBillInfo\022\'.texaspoke" +
+      "r.CreateCowBoyBillInfoRequest\032(.texaspok" +
+      "er.CreateCowBoyBillInfoResponse\022i\n\024remov" +
+      "eCowBoyBillInfo\022\'.texaspoker.RemoveCowBo",
+      "yBillInfoRequest\032(.texaspoker.RemoveCowB" +
+      "oyBillInfoResponse\022i\n\024buyStackInCowBoyRo" +
+      "om\022\'.texaspoker.BuyStackInCowBoyRoomRequ" +
+      "est\032(.texaspoker.BuyStackInCowBoyRoomRes" +
+      "ponse\022\234\001\n%setCurrentStacksAndHandIdInCow" +
+      "BoyRoom\0228.texaspoker.SetCurrentStacksAnd" +
+      "HandIdInCowBoyRoomRequest\0329.texaspoker.S" +
+      "etCurrentStacksAndHandIdInCowBoyRoomResp" +
+      "onse\022`\n\021loadBillIDsByUuid\022$.texaspoker.L" +
+      "oadBillIDsByUuidRequest\032%.texaspoker.Loa",
+      "dBillIDsByUuidResponse\022x\n\031getAllPlayerUu" +
+      "idsByRoomId\022,.texaspoker.GetAllPlayerUui" +
+      "dsByRoomIdRequest\032-.texaspoker.GetAllPla" +
+      "yerUuidsByRoomIdResponse\022\204\001\n\035finishCowBo" +
+      "yGameRoomAndReturn\0220.texaspoker.FinishCo" +
+      "wBoyGameRoomAndReturnRequest\0321.texaspoke" +
+      "r.FinishCowBoyGameRoomAndReturnResponse\022" +
+      "x\n\031getCowBoyRoomBillBaseInfo\022,.texaspoke" +
+      "r.GetCowBoyRoomBillBaseInfoRequest\032-.tex" +
+      "aspoker.GetCowBoyRoomBillBaseInfoRespons",
+      "e\022~\n\033getCowBoyGameRoomDetailInfo\022..texas" +
+      "poker.GetCowBoyGameRoomDetailInfoRequest" +
+      "\032/.texaspoker.GetCowBoyGameRoomDetailInf" +
+      "oResponse\022T\n\rstandUpToBill\022 .texaspoker." +
+      "StandUpToBillRequest\032!.texaspoker.StandU" +
+      "pToBillResponse\022T\n\rsitDownToBill\022 .texas" +
+      "poker.SitDownToBillRequest\032!.texaspoker." +
+      "SitDownToBillResponse\022]\n\020changeBankPlaye" +
+      "r\022#.texaspoker.ChangeBankPlayerRequest\032$" +
+      ".texaspoker.ChangeBankPlayerResponseB7\n\025",
+      "com.texaspoker.momentB\033TexasPokerCowBoyB" +
+      "illService\210\001\001"
     };
     com.google.protobuf.Descriptors.FileDescriptor.InternalDescriptorAssigner assigner =
         new com.google.protobuf.Descriptors.FileDescriptor.    InternalDescriptorAssigner() {
@@ -18006,7 +18125,7 @@ public final class TexasPokerCowBoyBillService {
     internal_static_texaspoker_ChangeBankPlayerRequest_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_texaspoker_ChangeBankPlayerRequest_descriptor,
-        new java.lang.String[] { "OldBank", "NewBank", "OldBankRemainStacks", "NewBankRemainStacks", });
+        new java.lang.String[] { "OldBank", "NewBank", "LBillID", "OldBankRemainStacks", "NewBankRemainStacks", });
     internal_static_texaspoker_ChangeBankPlayerResponse_descriptor =
       getDescriptor().getMessageTypes().get(27);
     internal_static_texaspoker_ChangeBankPlayerResponse_fieldAccessorTable = new
