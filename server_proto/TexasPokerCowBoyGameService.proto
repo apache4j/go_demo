@@ -220,6 +220,15 @@ message DisbandGameRoomResponse{
     required int64 uuid = 3;                                        // 操作人
 }
 
+// 结束全部房间
+message CancelAllGameRoomRequest{
+    optional int64 now = 1;                                         //
+}
+
+message CancelAllGameRoomResponse{
+
+}
+
 service CowBoyGameService {
     // 创建房间
     rpc createCowBoyGameRoom(CreateCowBoyGameRoomRequest) returns (CreateCowBoyGameRoomResponse);
@@ -253,7 +262,8 @@ service CowBoyGameService {
     rpc getStandByInfos(GetStandByInfosRequest) returns (GetStandByInfosResponse);
     // 解散房间
     rpc disbandGameRoom(DisbandGameRoomRequest) returns (DisbandGameRoomResponse);
-
+    // 结束全部房间
+    rpc cancelAllGameRoom(CancelAllGameRoomRequest) returns (CancelAllGameRoomResponse);
 };
 
 option java_generic_services = true;
