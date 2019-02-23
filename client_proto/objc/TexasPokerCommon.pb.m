@@ -365,9 +365,9 @@ BOOL BET_POSITIONIsValidValue(BET_POSITION value) {
     case BET_POSITIONBetPositionWinStatBoyWin:
     case BET_POSITIONBetPositionWinStatDeuce:
     case BET_POSITIONBetPositionWinStatCowWin:
-    case BET_POSITIONBetPositionHandCardOnePair:
-    case BET_POSITIONBetPositionHandCardStraight:
     case BET_POSITIONBetPositionHandCardFlush:
+    case BET_POSITIONBetPositionHandCardStraight:
+    case BET_POSITIONBetPositionHandCardOnePair:
     case BET_POSITIONBetPositionHandCardFlushStraight:
     case BET_POSITIONBetPositionHandCardDoubleAce:
     case BET_POSITIONBetPositionWinCardHighCardOrOnePair:
