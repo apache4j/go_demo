@@ -814,6 +814,7 @@ message CowBoyGameRoomBaseInfo{
     optional string sFromMsg = 28;                                      // 房间来源信息
     optional int32 iJoinedPlayerNumber = 29;                            // 在坐玩家数
     optional int32 bJoiningGame = 30;                                   // 是否处于加入中状态
+    optional int32 iCreatorBankPercent = 31;                            // 房主拥有股份
 }
 
 // 德州牛仔房间状态
