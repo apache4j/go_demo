@@ -92,6 +92,22 @@ message CowBoyGameRoomInfo{
 message CowBoyBankInfo{
     required int64 bankUuid = 1;                                        // 庄家uuid
     optional int64 lCurrentBankChips = 2;                               // 当前庄的存款
+    optional int32 iBankPercent = 3;                                    // 庄家股份占比
+    optional int64 lTotalBankChips = 4;                                 // 上庄时的值
+}
+
+// 排队的庄家信息
+message CowBoyQueuedBankInfo{
+    required int64 bankUuid = 1;                                        // 庄家uuid
+    required int32 iBankPercent = 2;                                    // 庄家股份占比
+    required int64 lBankChips = 3;                                      // 抵押的筹码
+}
+
+// 当前房间内所有庄家信息
+message CowBoyGameRoomBankInfos{
+    optional CowBoyBankInfo stHostBankInfo = 1;                         // 房主庄家信息
+    repeated CowBoyBankInfo vPlayerBankInfo = 2;                        // 玩家庄家信息
+    repeated CowBoyQueuedBankInfo vCowBoyQueuedBankInfo = 3;            // 正在排队上庄的玩家信息
 }
 
 // 每手的结果
