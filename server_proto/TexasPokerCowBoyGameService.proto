@@ -114,17 +114,38 @@ message BuyBankChipResponse{
     optional CowBoyGameRoomInfo stCowBoyGameRoomInfo = 4;           // 最新的牛仔房间信息
 }
 
-// 抢庄
-message CallHostRequest{
-    required int64 uuid = 1;                                        // 下注的玩家的uuid
+// 申请上庄,进入上庄队列
+message CallBankRequest{
+    required int64 uuid = 1;                                        // 申请排队的玩家的uuid
     required int64 lGameRoomId = 2;                                 // 所在的房间Id
+    required CowBoyQueuedBankInfo stCowBoyQueuedBankInfo = 3;       // 申请的具体结构体
 }
 
-message CallHostResponse{
+message CallBankResponse{
     required ERROR_CODE_TYPE eErrCode = 1;                          // 错误码
     optional int64 uuid = 2;                                        // 申请加入的玩家的uuid
     optional int64 lGameRoomId = 3;                                 // 申请加入的房间Id
-    optional CowBoyGameRoomInfo stCowBoyGameRoomInfo = 4;           // 最新的牛仔房间信息
+}
+
+// 取消上庄排队
+message CancelCallBankRequest{
+    required int64 uuid = 1;                                        // 申请取消排队上庄的玩家uuid
+    required int64 lGameRoomId = 2;                                 // 所在房间ID
+}
+
+message CancelCallBankResponse{
+    required ERROR_CODE_TYPE eErrCode = 1;                          // 错误码
+}
+
+// 查询房间中庄家的信息
+message GetBankInfosByRoomIdRequest{
+    required int64 uuid = 1;                                        // 执行操作的玩家uuid
+    required int64 lGameRoomId = 2;                                 // 所在房间ID
+}
+
+message GetBankInfosByRoomIdResponse{
+    required ERROR_CODE_TYPE eErrCode = 1;                          // 错误码
+    optional CowBoyGameRoomBankInfos stCowBoyGameRoomBankInfos = 2; // 庄家信息
 }
 
 // 用户主动站起
@@ -244,8 +265,12 @@ service CowBoyGameService {
     rpc bet(PlayerBetRequest) returns (PlayerBetResponse); 
     // 购买庄家储备金
     rpc buyBankChip(BuyBankChipRequest) returns (BuyBankChipResponse);
-    // 抢庄
-    rpc callHost(CallHostRequest) returns (CallHostResponse);
+    // 排队抢庄
+    rpc callBank(CallBankRequest) returns (CallBankResponse);
+    // 取消排队抢庄
+    rpc cancelCallBank(CancelCallBankRequest) returns (CancelCallBankResponse);
+    // 查询房间内庄家信息
+    rpc getBankInfosByRoomId(GetBankInfosByRoomIdRequest) returns (GetBankInfosByRoomIdResponse);
     // 主动站起
     rpc initiativeStandUp(InitiativeStandUpReuqest) returns (InitiativeStandUpResponse);
     // 退出房间
@@ -264,6 +289,7 @@ service CowBoyGameService {
     rpc disbandGameRoom(DisbandGameRoomRequest) returns (DisbandGameRoomResponse);
     // 结束全部房间
     rpc cancelAllGameRoom(CancelAllGameRoomRequest) returns (CancelAllGameRoomResponse);
+    // 
 };
 
 option java_generic_services = true;
