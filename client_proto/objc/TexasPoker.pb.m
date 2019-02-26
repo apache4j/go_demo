@@ -35894,6 +35894,8 @@ static GameRoomInfo* defaultGameRoomInfoInstance = nil;
 @property SInt32 iAutoStartNum;
 @property SInt32 bNoLimitBet;
 @property SInt32 bPaidStart;
+@property SInt32 bForceShowCard;
+@property SInt32 bFullAllIn;
 @end
 
 @implementation CSCreateGameRoom
@@ -36110,6 +36112,20 @@ static GameRoomInfo* defaultGameRoomInfoInstance = nil;
   hasBPaidStart_ = !!value_;
 }
 @synthesize bPaidStart;
+- (BOOL) hasBForceShowCard {
+  return !!hasBForceShowCard_;
+}
+- (void) setHasBForceShowCard:(BOOL) value_ {
+  hasBForceShowCard_ = !!value_;
+}
+@synthesize bForceShowCard;
+- (BOOL) hasBFullAllIn {
+  return !!hasBFullAllIn_;
+}
+- (void) setHasBFullAllIn:(BOOL) value_ {
+  hasBFullAllIn_ = !!value_;
+}
+@synthesize bFullAllIn;
 - (id) init {
   if ((self = [super init])) {
     self.uuid = 0L;
@@ -36142,6 +36158,8 @@ static GameRoomInfo* defaultGameRoomInfoInstance = nil;
     self.iAutoStartNum = 0;
     self.bNoLimitBet = 0;
     self.bPaidStart = 0;
+    self.bForceShowCard = 0;
+    self.bFullAllIn = 0;
   }
   return self;
 }
@@ -36295,6 +36313,12 @@ static CSCreateGameRoom* defaultCSCreateGameRoomInstance = nil;
   if (self.hasBPaidStart) {
     [output writeInt32:31 value:self.bPaidStart];
   }
+  if (self.hasBForceShowCard) {
+    [output writeInt32:32 value:self.bForceShowCard];
+  }
+  if (self.hasBFullAllIn) {
+    [output writeInt32:33 value:self.bFullAllIn];
+  }
   [self.unknownFields writeToCodedOutputStream:output];
 }
 - (SInt32) serializedSize {
@@ -36396,6 +36420,12 @@ static CSCreateGameRoom* defaultCSCreateGameRoomInstance = nil;
   }
   if (self.hasBPaidStart) {
     size_ += computeInt32Size(31, self.bPaidStart);
+  }
+  if (self.hasBForceShowCard) {
+    size_ += computeInt32Size(32, self.bForceShowCard);
+  }
+  if (self.hasBFullAllIn) {
+    size_ += computeInt32Size(33, self.bFullAllIn);
   }
   size_ += self.unknownFields.serializedSize;
   memoizedSerializedSize = size_;
@@ -36528,6 +36558,12 @@ static CSCreateGameRoom* defaultCSCreateGameRoomInstance = nil;
   if (self.hasBPaidStart) {
     [output appendFormat:@"%@%@: %@\n", indent, @"bPaidStart", [NSNumber numberWithInteger:self.bPaidStart]];
   }
+  if (self.hasBForceShowCard) {
+    [output appendFormat:@"%@%@: %@\n", indent, @"bForceShowCard", [NSNumber numberWithInteger:self.bForceShowCard]];
+  }
+  if (self.hasBFullAllIn) {
+    [output appendFormat:@"%@%@: %@\n", indent, @"bFullAllIn", [NSNumber numberWithInteger:self.bFullAllIn]];
+  }
   [self.unknownFields writeDescriptionTo:output withIndent:indent];
 }
 - (BOOL) isEqual:(id)other {
@@ -36600,6 +36636,10 @@ static CSCreateGameRoom* defaultCSCreateGameRoomInstance = nil;
       (!self.hasBNoLimitBet || self.bNoLimitBet == otherMessage.bNoLimitBet) &&
       self.hasBPaidStart == otherMessage.hasBPaidStart &&
       (!self.hasBPaidStart || self.bPaidStart == otherMessage.bPaidStart) &&
+      self.hasBForceShowCard == otherMessage.hasBForceShowCard &&
+      (!self.hasBForceShowCard || self.bForceShowCard == otherMessage.bForceShowCard) &&
+      self.hasBFullAllIn == otherMessage.hasBFullAllIn &&
+      (!self.hasBFullAllIn || self.bFullAllIn == otherMessage.bFullAllIn) &&
       (self.unknownFields == otherMessage.unknownFields || (self.unknownFields != nil && [self.unknownFields isEqual:otherMessage.unknownFields]));
 }
 - (NSUInteger) hash {
@@ -36696,6 +36736,12 @@ static CSCreateGameRoom* defaultCSCreateGameRoomInstance = nil;
   }
   if (self.hasBPaidStart) {
     hashCode = hashCode * 31 + [[NSNumber numberWithInteger:self.bPaidStart] hash];
+  }
+  if (self.hasBForceShowCard) {
+    hashCode = hashCode * 31 + [[NSNumber numberWithInteger:self.bForceShowCard] hash];
+  }
+  if (self.hasBFullAllIn) {
+    hashCode = hashCode * 31 + [[NSNumber numberWithInteger:self.bFullAllIn] hash];
   }
   hashCode = hashCode * 31 + [self.unknownFields hash];
   return hashCode;
@@ -36836,6 +36882,12 @@ static CSCreateGameRoom* defaultCSCreateGameRoomInstance = nil;
   }
   if (other.hasBPaidStart) {
     [self setBPaidStart:other.bPaidStart];
+  }
+  if (other.hasBForceShowCard) {
+    [self setBForceShowCard:other.bForceShowCard];
+  }
+  if (other.hasBFullAllIn) {
+    [self setBFullAllIn:other.bFullAllIn];
   }
   [self mergeUnknownFields:other.unknownFields];
   return self;
@@ -36997,6 +37049,14 @@ static CSCreateGameRoom* defaultCSCreateGameRoomInstance = nil;
       }
       case 248: {
         [self setBPaidStart:[input readInt32]];
+        break;
+      }
+      case 256: {
+        [self setBForceShowCard:[input readInt32]];
+        break;
+      }
+      case 264: {
+        [self setBFullAllIn:[input readInt32]];
         break;
       }
     }
@@ -37501,6 +37561,38 @@ static CSCreateGameRoom* defaultCSCreateGameRoomInstance = nil;
 - (CSCreateGameRoomBuilder*) clearBPaidStart {
   result.hasBPaidStart = NO;
   result.bPaidStart = 0;
+  return self;
+}
+- (BOOL) hasBForceShowCard {
+  return result.hasBForceShowCard;
+}
+- (SInt32) bForceShowCard {
+  return result.bForceShowCard;
+}
+- (CSCreateGameRoomBuilder*) setBForceShowCard:(SInt32) value {
+  result.hasBForceShowCard = YES;
+  result.bForceShowCard = value;
+  return self;
+}
+- (CSCreateGameRoomBuilder*) clearBForceShowCard {
+  result.hasBForceShowCard = NO;
+  result.bForceShowCard = 0;
+  return self;
+}
+- (BOOL) hasBFullAllIn {
+  return result.hasBFullAllIn;
+}
+- (SInt32) bFullAllIn {
+  return result.bFullAllIn;
+}
+- (CSCreateGameRoomBuilder*) setBFullAllIn:(SInt32) value {
+  result.hasBFullAllIn = YES;
+  result.bFullAllIn = value;
+  return self;
+}
+- (CSCreateGameRoomBuilder*) clearBFullAllIn {
+  result.hasBFullAllIn = NO;
+  result.bFullAllIn = 0;
   return self;
 }
 @end
@@ -57634,6 +57726,8 @@ static QuickGameRoomInfo* defaultQuickGameRoomInfoInstance = nil;
 @property SInt32 iAutoStartNum;
 @property SInt32 bNoLimitBet;
 @property SInt32 bPaidStart;
+@property SInt32 bForceShowCard;
+@property SInt32 bFullAllIn;
 @end
 
 @implementation CSCreateQuickGameRoom
@@ -57820,6 +57914,20 @@ static QuickGameRoomInfo* defaultQuickGameRoomInfoInstance = nil;
   hasBPaidStart_ = !!value_;
 }
 @synthesize bPaidStart;
+- (BOOL) hasBForceShowCard {
+  return !!hasBForceShowCard_;
+}
+- (void) setHasBForceShowCard:(BOOL) value_ {
+  hasBForceShowCard_ = !!value_;
+}
+@synthesize bForceShowCard;
+- (BOOL) hasBFullAllIn {
+  return !!hasBFullAllIn_;
+}
+- (void) setHasBFullAllIn:(BOOL) value_ {
+  hasBFullAllIn_ = !!value_;
+}
+@synthesize bFullAllIn;
 - (id) init {
   if ((self = [super init])) {
     self.uuid = 0L;
@@ -57848,6 +57956,8 @@ static QuickGameRoomInfo* defaultQuickGameRoomInfoInstance = nil;
     self.iAutoStartNum = 0;
     self.bNoLimitBet = 0;
     self.bPaidStart = 0;
+    self.bForceShowCard = 0;
+    self.bFullAllIn = 0;
   }
   return self;
 }
@@ -57966,6 +58076,12 @@ static CSCreateQuickGameRoom* defaultCSCreateQuickGameRoomInstance = nil;
   if (self.hasBPaidStart) {
     [output writeInt32:26 value:self.bPaidStart];
   }
+  if (self.hasBForceShowCard) {
+    [output writeInt32:27 value:self.bForceShowCard];
+  }
+  if (self.hasBFullAllIn) {
+    [output writeInt32:28 value:self.bFullAllIn];
+  }
   [self.unknownFields writeToCodedOutputStream:output];
 }
 - (SInt32) serializedSize {
@@ -58052,6 +58168,12 @@ static CSCreateQuickGameRoom* defaultCSCreateQuickGameRoomInstance = nil;
   }
   if (self.hasBPaidStart) {
     size_ += computeInt32Size(26, self.bPaidStart);
+  }
+  if (self.hasBForceShowCard) {
+    size_ += computeInt32Size(27, self.bForceShowCard);
+  }
+  if (self.hasBFullAllIn) {
+    size_ += computeInt32Size(28, self.bFullAllIn);
   }
   size_ += self.unknownFields.serializedSize;
   memoizedSerializedSize = size_;
@@ -58166,6 +58288,12 @@ static CSCreateQuickGameRoom* defaultCSCreateQuickGameRoomInstance = nil;
   if (self.hasBPaidStart) {
     [output appendFormat:@"%@%@: %@\n", indent, @"bPaidStart", [NSNumber numberWithInteger:self.bPaidStart]];
   }
+  if (self.hasBForceShowCard) {
+    [output appendFormat:@"%@%@: %@\n", indent, @"bForceShowCard", [NSNumber numberWithInteger:self.bForceShowCard]];
+  }
+  if (self.hasBFullAllIn) {
+    [output appendFormat:@"%@%@: %@\n", indent, @"bFullAllIn", [NSNumber numberWithInteger:self.bFullAllIn]];
+  }
   [self.unknownFields writeDescriptionTo:output withIndent:indent];
 }
 - (BOOL) isEqual:(id)other {
@@ -58229,6 +58357,10 @@ static CSCreateQuickGameRoom* defaultCSCreateQuickGameRoomInstance = nil;
       (!self.hasBNoLimitBet || self.bNoLimitBet == otherMessage.bNoLimitBet) &&
       self.hasBPaidStart == otherMessage.hasBPaidStart &&
       (!self.hasBPaidStart || self.bPaidStart == otherMessage.bPaidStart) &&
+      self.hasBForceShowCard == otherMessage.hasBForceShowCard &&
+      (!self.hasBForceShowCard || self.bForceShowCard == otherMessage.bForceShowCard) &&
+      self.hasBFullAllIn == otherMessage.hasBFullAllIn &&
+      (!self.hasBFullAllIn || self.bFullAllIn == otherMessage.bFullAllIn) &&
       (self.unknownFields == otherMessage.unknownFields || (self.unknownFields != nil && [self.unknownFields isEqual:otherMessage.unknownFields]));
 }
 - (NSUInteger) hash {
@@ -58310,6 +58442,12 @@ static CSCreateQuickGameRoom* defaultCSCreateQuickGameRoomInstance = nil;
   }
   if (self.hasBPaidStart) {
     hashCode = hashCode * 31 + [[NSNumber numberWithInteger:self.bPaidStart] hash];
+  }
+  if (self.hasBForceShowCard) {
+    hashCode = hashCode * 31 + [[NSNumber numberWithInteger:self.bForceShowCard] hash];
+  }
+  if (self.hasBFullAllIn) {
+    hashCode = hashCode * 31 + [[NSNumber numberWithInteger:self.bFullAllIn] hash];
   }
   hashCode = hashCode * 31 + [self.unknownFields hash];
   return hashCode;
@@ -58431,6 +58569,12 @@ static CSCreateQuickGameRoom* defaultCSCreateQuickGameRoomInstance = nil;
   }
   if (other.hasBPaidStart) {
     [self setBPaidStart:other.bPaidStart];
+  }
+  if (other.hasBForceShowCard) {
+    [self setBForceShowCard:other.bForceShowCard];
+  }
+  if (other.hasBFullAllIn) {
+    [self setBFullAllIn:other.bFullAllIn];
   }
   [self mergeUnknownFields:other.unknownFields];
   return self;
@@ -58565,6 +58709,14 @@ static CSCreateQuickGameRoom* defaultCSCreateQuickGameRoomInstance = nil;
       }
       case 208: {
         [self setBPaidStart:[input readInt32]];
+        break;
+      }
+      case 216: {
+        [self setBForceShowCard:[input readInt32]];
+        break;
+      }
+      case 224: {
+        [self setBFullAllIn:[input readInt32]];
         break;
       }
     }
@@ -58984,6 +59136,38 @@ static CSCreateQuickGameRoom* defaultCSCreateQuickGameRoomInstance = nil;
 - (CSCreateQuickGameRoomBuilder*) clearBPaidStart {
   result.hasBPaidStart = NO;
   result.bPaidStart = 0;
+  return self;
+}
+- (BOOL) hasBForceShowCard {
+  return result.hasBForceShowCard;
+}
+- (SInt32) bForceShowCard {
+  return result.bForceShowCard;
+}
+- (CSCreateQuickGameRoomBuilder*) setBForceShowCard:(SInt32) value {
+  result.hasBForceShowCard = YES;
+  result.bForceShowCard = value;
+  return self;
+}
+- (CSCreateQuickGameRoomBuilder*) clearBForceShowCard {
+  result.hasBForceShowCard = NO;
+  result.bForceShowCard = 0;
+  return self;
+}
+- (BOOL) hasBFullAllIn {
+  return result.hasBFullAllIn;
+}
+- (SInt32) bFullAllIn {
+  return result.bFullAllIn;
+}
+- (CSCreateQuickGameRoomBuilder*) setBFullAllIn:(SInt32) value {
+  result.hasBFullAllIn = YES;
+  result.bFullAllIn = value;
+  return self;
+}
+- (CSCreateQuickGameRoomBuilder*) clearBFullAllIn {
+  result.hasBFullAllIn = NO;
+  result.bFullAllIn = 0;
   return self;
 }
 @end

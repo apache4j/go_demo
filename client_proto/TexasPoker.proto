@@ -1021,6 +1021,8 @@ message CSCreateGameRoom{
     optional int32 iAutoStartNum = 29;                                      //自动开始字段，0不自动开始，其他为自动开始人数
     optional int32 bNoLimitBet = 30;                                        //是否是无限注，默认0是非无限注
     optional int32 bPaidStart = 31;                                         //是否付费开局，默认0是不付费，1付费
+    optional int32 bForceShowCard=32;                                       //默认为0,不开启  1开启强制亮牌模式   (短牌局用)
+    optional int32 bFullAllIn=33;                                           //默认为0,不开启  1开启全下或弃牌模式   (短牌局用)
 };
 
 message SCCreateGameRoomRsp{
@@ -1528,6 +1530,8 @@ message CSCreateQuickGameRoom{
     optional int32 iAutoStartNum = 24;                          //自动开始字段，0不自动开始，其他为自动开始人数
     optional int32 bNoLimitBet = 25;                            //是否是无限注，默认0是非无限注
     optional int32 bPaidStart = 26;                             //是否付费开局，默认0是不付费，1付费
+    optional int32 bForceShowCard=27;                           //默认为0,不开启  1开启强制亮牌模式   (短牌局用)
+    optional int32 bFullAllIn=28;                               //默认为0,不开启  1开启全下或弃牌模式   (短牌局用)
 };
 
 message SCCreateQuickGameRoomRsp{
