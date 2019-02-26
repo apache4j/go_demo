@@ -8536,6 +8536,8 @@ BOOL INSURANCE_STATUSIsValidValue(INSURANCE_STATUS value);
   BOOL hasIAutoStartNum_:1;
   BOOL hasBNoLimitBet_:1;
   BOOL hasBPaidStart_:1;
+  BOOL hasBForceShowCard_:1;
+  BOOL hasBFullAllIn_:1;
   BOOL hasSRoomName_:1;
   BOOL hasEGameRoomType_:1;
   BOOL hasECreateRoomType_:1;
@@ -8566,6 +8568,8 @@ BOOL INSURANCE_STATUSIsValidValue(INSURANCE_STATUS value);
   SInt32 iAutoStartNum;
   SInt32 bNoLimitBet;
   SInt32 bPaidStart;
+  SInt32 bForceShowCard;
+  SInt32 bFullAllIn;
   NSString* sRoomName;
   GAME_ROOM_TYPE eGameRoomType;
   CREATE_ROOM_TYPE eCreateRoomType;
@@ -8602,6 +8606,8 @@ BOOL INSURANCE_STATUSIsValidValue(INSURANCE_STATUS value);
 - (BOOL) hasIAutoStartNum;
 - (BOOL) hasBNoLimitBet;
 - (BOOL) hasBPaidStart;
+- (BOOL) hasBForceShowCard;
+- (BOOL) hasBFullAllIn;
 @property (readonly) SInt64 uuid;
 @property (readonly, strong) NSString* sRoomName;
 @property (readonly) SInt64 lSmallBlinds;
@@ -8633,6 +8639,8 @@ BOOL INSURANCE_STATUSIsValidValue(INSURANCE_STATUS value);
 @property (readonly) SInt32 iAutoStartNum;
 @property (readonly) SInt32 bNoLimitBet;
 @property (readonly) SInt32 bPaidStart;
+@property (readonly) SInt32 bForceShowCard;
+@property (readonly) SInt32 bFullAllIn;
 - (UserBaseInfoNet*)vUserBaseInfosAtIndex:(NSUInteger)index;
 
 + (CSCreateGameRoom*) defaultInstance;
@@ -8825,6 +8833,16 @@ BOOL INSURANCE_STATUSIsValidValue(INSURANCE_STATUS value);
 - (SInt32) bPaidStart;
 - (CSCreateGameRoomBuilder*) setBPaidStart:(SInt32) value;
 - (CSCreateGameRoomBuilder*) clearBPaidStart;
+
+- (BOOL) hasBForceShowCard;
+- (SInt32) bForceShowCard;
+- (CSCreateGameRoomBuilder*) setBForceShowCard:(SInt32) value;
+- (CSCreateGameRoomBuilder*) clearBForceShowCard;
+
+- (BOOL) hasBFullAllIn;
+- (SInt32) bFullAllIn;
+- (CSCreateGameRoomBuilder*) setBFullAllIn:(SInt32) value;
+- (CSCreateGameRoomBuilder*) clearBFullAllIn;
 @end
 
 @interface SCCreateGameRoomRsp : PBGeneratedMessage {
@@ -13098,6 +13116,8 @@ BOOL INSURANCE_STATUSIsValidValue(INSURANCE_STATUS value);
   BOOL hasIAutoStartNum_:1;
   BOOL hasBNoLimitBet_:1;
   BOOL hasBPaidStart_:1;
+  BOOL hasBForceShowCard_:1;
+  BOOL hasBFullAllIn_:1;
   BOOL hasSRoomName_:1;
   BOOL hasEGameRoomSeniorType_:1;
   BOOL hasEGameRoomType_:1;
@@ -13124,6 +13144,8 @@ BOOL INSURANCE_STATUSIsValidValue(INSURANCE_STATUS value);
   SInt32 iAutoStartNum;
   SInt32 bNoLimitBet;
   SInt32 bPaidStart;
+  SInt32 bForceShowCard;
+  SInt32 bFullAllIn;
   NSString* sRoomName;
   GAME_ROOM_SENIOR_TYPE eGameRoomSeniorType;
   GAME_ROOM_TYPE eGameRoomType;
@@ -13154,6 +13176,8 @@ BOOL INSURANCE_STATUSIsValidValue(INSURANCE_STATUS value);
 - (BOOL) hasIAutoStartNum;
 - (BOOL) hasBNoLimitBet;
 - (BOOL) hasBPaidStart;
+- (BOOL) hasBForceShowCard;
+- (BOOL) hasBFullAllIn;
 @property (readonly) SInt64 uuid;
 @property (readonly, strong) NSString* sRoomName;
 @property (readonly) SInt64 lSmallBlinds;
@@ -13180,6 +13204,8 @@ BOOL INSURANCE_STATUSIsValidValue(INSURANCE_STATUS value);
 @property (readonly) SInt32 iAutoStartNum;
 @property (readonly) SInt32 bNoLimitBet;
 @property (readonly) SInt32 bPaidStart;
+@property (readonly) SInt32 bForceShowCard;
+@property (readonly) SInt32 bFullAllIn;
 
 + (CSCreateQuickGameRoom*) defaultInstance;
 - (CSCreateQuickGameRoom*) defaultInstance;
@@ -13345,6 +13371,16 @@ BOOL INSURANCE_STATUSIsValidValue(INSURANCE_STATUS value);
 - (SInt32) bPaidStart;
 - (CSCreateQuickGameRoomBuilder*) setBPaidStart:(SInt32) value;
 - (CSCreateQuickGameRoomBuilder*) clearBPaidStart;
+
+- (BOOL) hasBForceShowCard;
+- (SInt32) bForceShowCard;
+- (CSCreateQuickGameRoomBuilder*) setBForceShowCard:(SInt32) value;
+- (CSCreateQuickGameRoomBuilder*) clearBForceShowCard;
+
+- (BOOL) hasBFullAllIn;
+- (SInt32) bFullAllIn;
+- (CSCreateQuickGameRoomBuilder*) setBFullAllIn:(SInt32) value;
+- (CSCreateQuickGameRoomBuilder*) clearBFullAllIn;
 @end
 
 @interface SCCreateQuickGameRoomRsp : PBGeneratedMessage {
