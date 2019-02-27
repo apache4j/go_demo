@@ -146,6 +146,7 @@ message GetBankInfosByRoomIdRequest{
 message GetBankInfosByRoomIdResponse{
     required ERROR_CODE_TYPE eErrCode = 1;                          // 错误码
     optional CowBoyGameRoomBankInfos stCowBoyGameRoomBankInfos = 2; // 庄家信息
+    optional CowBoyUserGameInfoNet stSelfCowBoyUserGameInfoNet = 3; // 玩家本人的信息
 }
 
 // 用户主动站起
