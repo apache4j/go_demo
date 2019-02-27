@@ -94,6 +94,7 @@ message CowBoyBankInfo{
     optional int64 lCurrentBankChips = 2;                               // 当前庄的存款
     optional int32 iBankPercent = 3;                                    // 庄家股份占比
     optional int64 lTotalBankChips = 4;                                 // 上庄时的值
+    optional int32 iHandsSinceBeBank = 5;                               // 已上庄手数
 }
 
 // 排队的庄家信息
