@@ -352,6 +352,41 @@ message SCGetCowBoyGameRoomLeagueClubsRsp{
     repeated UserClubCreditCoin vUserClubCreditCoins = 4;                                       //玩家所在俱乐部的联盟币数量
 };
 
+// 查询房间中庄家的信息
+message CSGetBankInfosByRoomId{
+    required int64 uuid = 1;                                        // 执行操作的玩家uuid
+    required int64 lGameRoomId = 2;                                 // 所在房间ID
+}
+
+message SCGetBankInfosByRoomIdRsp{
+    required ERROR_CODE_TYPE eErrCode = 1;                          // 错误码
+    optional CowBoyGameRoomBankInfos stCowBoyGameRoomBankInfos = 2; // 庄家信息
+    optional CowBoyUserGameInfoNet stSelfCowBoyUserGameInfoNet = 3; // 玩家本人的信息
+}
+
+// 申请上庄,进入上庄队列
+message CSCallBank{
+    required int64 uuid = 1;                                        // 申请排队的玩家的uuid
+    required int64 lGameRoomId = 2;                                 // 所在的房间Id
+    required CowBoyQueuedBankInfo stCowBoyQueuedBankInfo = 3;       // 申请的具体结构体
+}
+
+message SCCallBankRsp{
+    required ERROR_CODE_TYPE eErrCode = 1;                          // 错误码
+    optional int64 uuid = 2;                                        // 申请加入的玩家的uuid
+    optional int64 lGameRoomId = 3;                                 // 申请加入的房间Id
+}
+
+// 取消上庄排队
+message CSCancelCallBank{
+    required int64 uuid = 1;                                        // 申请取消排队上庄的玩家uuid
+    required int64 lGameRoomId = 2;                                 // 所在房间ID
+}
+
+message SCCancelCallBankRsp{
+    required ERROR_CODE_TYPE eErrCode = 1;                          // 错误码
+}
+
 //解散牌局
 message CSCancelCowBoyGame{
     required int64 uuid = 1;                                                                    //用户的uuid
