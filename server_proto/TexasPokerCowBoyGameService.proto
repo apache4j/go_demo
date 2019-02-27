@@ -125,6 +125,8 @@ message CallBankResponse{
     required ERROR_CODE_TYPE eErrCode = 1;                          // 错误码
     optional int64 uuid = 2;                                        // 申请加入的玩家的uuid
     optional int64 lGameRoomId = 3;                                 // 申请加入的房间Id
+    optional CowBoyGameRoomBankInfos stCowBoyGameRoomBankInfos = 4; // 庄家信息
+    optional CowBoyUserGameInfoNet stSelfCowBoyUserGameInfoNet = 5; // 玩家本人的信息
 }
 
 // 取消上庄排队
@@ -135,6 +137,8 @@ message CancelCallBankRequest{
 
 message CancelCallBankResponse{
     required ERROR_CODE_TYPE eErrCode = 1;                          // 错误码
+    optional CowBoyGameRoomBankInfos stCowBoyGameRoomBankInfos = 2; // 庄家信息
+    optional CowBoyUserGameInfoNet stSelfCowBoyUserGameInfoNet = 3; // 玩家本人的信息
 }
 
 // 查询房间中庄家的信息
