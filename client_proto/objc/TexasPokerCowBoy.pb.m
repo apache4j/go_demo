@@ -1577,6 +1577,10 @@ static CowBoyGameRoomInfo* defaultCowBoyGameRoomInfoInstance = nil;
 @interface CowBoyBankInfo ()
 @property SInt64 bankUuid;
 @property SInt64 lCurrentBankChips;
+@property SInt32 iBankPercent;
+@property SInt64 lTotalBankChips;
+@property SInt32 iHandsSinceBeBank;
+@property (strong) UserBaseInfoNet* stUserBaseInfoNet;
 @end
 
 @implementation CowBoyBankInfo
@@ -1595,10 +1599,42 @@ static CowBoyGameRoomInfo* defaultCowBoyGameRoomInfoInstance = nil;
   hasLCurrentBankChips_ = !!value_;
 }
 @synthesize lCurrentBankChips;
+- (BOOL) hasIBankPercent {
+  return !!hasIBankPercent_;
+}
+- (void) setHasIBankPercent:(BOOL) value_ {
+  hasIBankPercent_ = !!value_;
+}
+@synthesize iBankPercent;
+- (BOOL) hasLTotalBankChips {
+  return !!hasLTotalBankChips_;
+}
+- (void) setHasLTotalBankChips:(BOOL) value_ {
+  hasLTotalBankChips_ = !!value_;
+}
+@synthesize lTotalBankChips;
+- (BOOL) hasIHandsSinceBeBank {
+  return !!hasIHandsSinceBeBank_;
+}
+- (void) setHasIHandsSinceBeBank:(BOOL) value_ {
+  hasIHandsSinceBeBank_ = !!value_;
+}
+@synthesize iHandsSinceBeBank;
+- (BOOL) hasStUserBaseInfoNet {
+  return !!hasStUserBaseInfoNet_;
+}
+- (void) setHasStUserBaseInfoNet:(BOOL) value_ {
+  hasStUserBaseInfoNet_ = !!value_;
+}
+@synthesize stUserBaseInfoNet;
 - (id) init {
   if ((self = [super init])) {
     self.bankUuid = 0L;
     self.lCurrentBankChips = 0L;
+    self.iBankPercent = 0;
+    self.lTotalBankChips = 0L;
+    self.iHandsSinceBeBank = 0;
+    self.stUserBaseInfoNet = [UserBaseInfoNet defaultInstance];
   }
   return self;
 }
@@ -1618,6 +1654,11 @@ static CowBoyBankInfo* defaultCowBoyBankInfoInstance = nil;
   if (!self.hasBankUuid) {
     return NO;
   }
+  if (self.hasStUserBaseInfoNet) {
+    if (!self.stUserBaseInfoNet.isInitialized) {
+      return NO;
+    }
+  }
   return YES;
 }
 - (void) writeToCodedOutputStream:(PBCodedOutputStream*) output {
@@ -1626,6 +1667,18 @@ static CowBoyBankInfo* defaultCowBoyBankInfoInstance = nil;
   }
   if (self.hasLCurrentBankChips) {
     [output writeInt64:2 value:self.lCurrentBankChips];
+  }
+  if (self.hasIBankPercent) {
+    [output writeInt32:3 value:self.iBankPercent];
+  }
+  if (self.hasLTotalBankChips) {
+    [output writeInt64:4 value:self.lTotalBankChips];
+  }
+  if (self.hasIHandsSinceBeBank) {
+    [output writeInt32:5 value:self.iHandsSinceBeBank];
+  }
+  if (self.hasStUserBaseInfoNet) {
+    [output writeMessage:6 value:self.stUserBaseInfoNet];
   }
   [self.unknownFields writeToCodedOutputStream:output];
 }
@@ -1641,6 +1694,18 @@ static CowBoyBankInfo* defaultCowBoyBankInfoInstance = nil;
   }
   if (self.hasLCurrentBankChips) {
     size_ += computeInt64Size(2, self.lCurrentBankChips);
+  }
+  if (self.hasIBankPercent) {
+    size_ += computeInt32Size(3, self.iBankPercent);
+  }
+  if (self.hasLTotalBankChips) {
+    size_ += computeInt64Size(4, self.lTotalBankChips);
+  }
+  if (self.hasIHandsSinceBeBank) {
+    size_ += computeInt32Size(5, self.iHandsSinceBeBank);
+  }
+  if (self.hasStUserBaseInfoNet) {
+    size_ += computeMessageSize(6, self.stUserBaseInfoNet);
   }
   size_ += self.unknownFields.serializedSize;
   memoizedSerializedSize = size_;
@@ -1683,6 +1748,21 @@ static CowBoyBankInfo* defaultCowBoyBankInfoInstance = nil;
   if (self.hasLCurrentBankChips) {
     [output appendFormat:@"%@%@: %@\n", indent, @"lCurrentBankChips", [NSNumber numberWithLongLong:self.lCurrentBankChips]];
   }
+  if (self.hasIBankPercent) {
+    [output appendFormat:@"%@%@: %@\n", indent, @"iBankPercent", [NSNumber numberWithInteger:self.iBankPercent]];
+  }
+  if (self.hasLTotalBankChips) {
+    [output appendFormat:@"%@%@: %@\n", indent, @"lTotalBankChips", [NSNumber numberWithLongLong:self.lTotalBankChips]];
+  }
+  if (self.hasIHandsSinceBeBank) {
+    [output appendFormat:@"%@%@: %@\n", indent, @"iHandsSinceBeBank", [NSNumber numberWithInteger:self.iHandsSinceBeBank]];
+  }
+  if (self.hasStUserBaseInfoNet) {
+    [output appendFormat:@"%@%@ {\n", indent, @"stUserBaseInfoNet"];
+    [self.stUserBaseInfoNet writeDescriptionTo:output
+                         withIndent:[NSString stringWithFormat:@"%@  ", indent]];
+    [output appendFormat:@"%@}\n", indent];
+  }
   [self.unknownFields writeDescriptionTo:output withIndent:indent];
 }
 - (BOOL) isEqual:(id)other {
@@ -1698,6 +1778,14 @@ static CowBoyBankInfo* defaultCowBoyBankInfoInstance = nil;
       (!self.hasBankUuid || self.bankUuid == otherMessage.bankUuid) &&
       self.hasLCurrentBankChips == otherMessage.hasLCurrentBankChips &&
       (!self.hasLCurrentBankChips || self.lCurrentBankChips == otherMessage.lCurrentBankChips) &&
+      self.hasIBankPercent == otherMessage.hasIBankPercent &&
+      (!self.hasIBankPercent || self.iBankPercent == otherMessage.iBankPercent) &&
+      self.hasLTotalBankChips == otherMessage.hasLTotalBankChips &&
+      (!self.hasLTotalBankChips || self.lTotalBankChips == otherMessage.lTotalBankChips) &&
+      self.hasIHandsSinceBeBank == otherMessage.hasIHandsSinceBeBank &&
+      (!self.hasIHandsSinceBeBank || self.iHandsSinceBeBank == otherMessage.iHandsSinceBeBank) &&
+      self.hasStUserBaseInfoNet == otherMessage.hasStUserBaseInfoNet &&
+      (!self.hasStUserBaseInfoNet || [self.stUserBaseInfoNet isEqual:otherMessage.stUserBaseInfoNet]) &&
       (self.unknownFields == otherMessage.unknownFields || (self.unknownFields != nil && [self.unknownFields isEqual:otherMessage.unknownFields]));
 }
 - (NSUInteger) hash {
@@ -1707,6 +1795,18 @@ static CowBoyBankInfo* defaultCowBoyBankInfoInstance = nil;
   }
   if (self.hasLCurrentBankChips) {
     hashCode = hashCode * 31 + [[NSNumber numberWithLongLong:self.lCurrentBankChips] hash];
+  }
+  if (self.hasIBankPercent) {
+    hashCode = hashCode * 31 + [[NSNumber numberWithInteger:self.iBankPercent] hash];
+  }
+  if (self.hasLTotalBankChips) {
+    hashCode = hashCode * 31 + [[NSNumber numberWithLongLong:self.lTotalBankChips] hash];
+  }
+  if (self.hasIHandsSinceBeBank) {
+    hashCode = hashCode * 31 + [[NSNumber numberWithInteger:self.iHandsSinceBeBank] hash];
+  }
+  if (self.hasStUserBaseInfoNet) {
+    hashCode = hashCode * 31 + [self.stUserBaseInfoNet hash];
   }
   hashCode = hashCode * 31 + [self.unknownFields hash];
   return hashCode;
@@ -1757,6 +1857,18 @@ static CowBoyBankInfo* defaultCowBoyBankInfoInstance = nil;
   if (other.hasLCurrentBankChips) {
     [self setLCurrentBankChips:other.lCurrentBankChips];
   }
+  if (other.hasIBankPercent) {
+    [self setIBankPercent:other.iBankPercent];
+  }
+  if (other.hasLTotalBankChips) {
+    [self setLTotalBankChips:other.lTotalBankChips];
+  }
+  if (other.hasIHandsSinceBeBank) {
+    [self setIHandsSinceBeBank:other.iHandsSinceBeBank];
+  }
+  if (other.hasStUserBaseInfoNet) {
+    [self mergeStUserBaseInfoNet:other.stUserBaseInfoNet];
+  }
   [self mergeUnknownFields:other.unknownFields];
   return self;
 }
@@ -1784,6 +1896,27 @@ static CowBoyBankInfo* defaultCowBoyBankInfoInstance = nil;
       }
       case 16: {
         [self setLCurrentBankChips:[input readInt64]];
+        break;
+      }
+      case 24: {
+        [self setIBankPercent:[input readInt32]];
+        break;
+      }
+      case 32: {
+        [self setLTotalBankChips:[input readInt64]];
+        break;
+      }
+      case 40: {
+        [self setIHandsSinceBeBank:[input readInt32]];
+        break;
+      }
+      case 50: {
+        UserBaseInfoNetBuilder* subBuilder = [UserBaseInfoNet builder];
+        if (self.hasStUserBaseInfoNet) {
+          [subBuilder mergeFrom:self.stUserBaseInfoNet];
+        }
+        [input readMessage:subBuilder extensionRegistry:extensionRegistry];
+        [self setStUserBaseInfoNet:[subBuilder buildPartial]];
         break;
       }
     }
@@ -1819,6 +1952,771 @@ static CowBoyBankInfo* defaultCowBoyBankInfoInstance = nil;
 - (CowBoyBankInfoBuilder*) clearLCurrentBankChips {
   result.hasLCurrentBankChips = NO;
   result.lCurrentBankChips = 0L;
+  return self;
+}
+- (BOOL) hasIBankPercent {
+  return result.hasIBankPercent;
+}
+- (SInt32) iBankPercent {
+  return result.iBankPercent;
+}
+- (CowBoyBankInfoBuilder*) setIBankPercent:(SInt32) value {
+  result.hasIBankPercent = YES;
+  result.iBankPercent = value;
+  return self;
+}
+- (CowBoyBankInfoBuilder*) clearIBankPercent {
+  result.hasIBankPercent = NO;
+  result.iBankPercent = 0;
+  return self;
+}
+- (BOOL) hasLTotalBankChips {
+  return result.hasLTotalBankChips;
+}
+- (SInt64) lTotalBankChips {
+  return result.lTotalBankChips;
+}
+- (CowBoyBankInfoBuilder*) setLTotalBankChips:(SInt64) value {
+  result.hasLTotalBankChips = YES;
+  result.lTotalBankChips = value;
+  return self;
+}
+- (CowBoyBankInfoBuilder*) clearLTotalBankChips {
+  result.hasLTotalBankChips = NO;
+  result.lTotalBankChips = 0L;
+  return self;
+}
+- (BOOL) hasIHandsSinceBeBank {
+  return result.hasIHandsSinceBeBank;
+}
+- (SInt32) iHandsSinceBeBank {
+  return result.iHandsSinceBeBank;
+}
+- (CowBoyBankInfoBuilder*) setIHandsSinceBeBank:(SInt32) value {
+  result.hasIHandsSinceBeBank = YES;
+  result.iHandsSinceBeBank = value;
+  return self;
+}
+- (CowBoyBankInfoBuilder*) clearIHandsSinceBeBank {
+  result.hasIHandsSinceBeBank = NO;
+  result.iHandsSinceBeBank = 0;
+  return self;
+}
+- (BOOL) hasStUserBaseInfoNet {
+  return result.hasStUserBaseInfoNet;
+}
+- (UserBaseInfoNet*) stUserBaseInfoNet {
+  return result.stUserBaseInfoNet;
+}
+- (CowBoyBankInfoBuilder*) setStUserBaseInfoNet:(UserBaseInfoNet*) value {
+  result.hasStUserBaseInfoNet = YES;
+  result.stUserBaseInfoNet = value;
+  return self;
+}
+- (CowBoyBankInfoBuilder*) setStUserBaseInfoNetBuilder:(UserBaseInfoNetBuilder*) builderForValue {
+  return [self setStUserBaseInfoNet:[builderForValue build]];
+}
+- (CowBoyBankInfoBuilder*) mergeStUserBaseInfoNet:(UserBaseInfoNet*) value {
+  if (result.hasStUserBaseInfoNet &&
+      result.stUserBaseInfoNet != [UserBaseInfoNet defaultInstance]) {
+    result.stUserBaseInfoNet =
+      [[[UserBaseInfoNet builderWithPrototype:result.stUserBaseInfoNet] mergeFrom:value] buildPartial];
+  } else {
+    result.stUserBaseInfoNet = value;
+  }
+  result.hasStUserBaseInfoNet = YES;
+  return self;
+}
+- (CowBoyBankInfoBuilder*) clearStUserBaseInfoNet {
+  result.hasStUserBaseInfoNet = NO;
+  result.stUserBaseInfoNet = [UserBaseInfoNet defaultInstance];
+  return self;
+}
+@end
+
+@interface CowBoyQueuedBankInfo ()
+@property (strong) UserBaseInfoNet* stUserBaseInfoNet;
+@property SInt32 iBankPercent;
+@property SInt64 lBankChips;
+@end
+
+@implementation CowBoyQueuedBankInfo
+
+- (BOOL) hasStUserBaseInfoNet {
+  return !!hasStUserBaseInfoNet_;
+}
+- (void) setHasStUserBaseInfoNet:(BOOL) value_ {
+  hasStUserBaseInfoNet_ = !!value_;
+}
+@synthesize stUserBaseInfoNet;
+- (BOOL) hasIBankPercent {
+  return !!hasIBankPercent_;
+}
+- (void) setHasIBankPercent:(BOOL) value_ {
+  hasIBankPercent_ = !!value_;
+}
+@synthesize iBankPercent;
+- (BOOL) hasLBankChips {
+  return !!hasLBankChips_;
+}
+- (void) setHasLBankChips:(BOOL) value_ {
+  hasLBankChips_ = !!value_;
+}
+@synthesize lBankChips;
+- (id) init {
+  if ((self = [super init])) {
+    self.stUserBaseInfoNet = [UserBaseInfoNet defaultInstance];
+    self.iBankPercent = 0;
+    self.lBankChips = 0L;
+  }
+  return self;
+}
+static CowBoyQueuedBankInfo* defaultCowBoyQueuedBankInfoInstance = nil;
++ (void) initialize {
+  if (self == [CowBoyQueuedBankInfo class]) {
+    defaultCowBoyQueuedBankInfoInstance = [[CowBoyQueuedBankInfo alloc] init];
+  }
+}
++ (CowBoyQueuedBankInfo*) defaultInstance {
+  return defaultCowBoyQueuedBankInfoInstance;
+}
+- (CowBoyQueuedBankInfo*) defaultInstance {
+  return defaultCowBoyQueuedBankInfoInstance;
+}
+- (BOOL) isInitialized {
+  if (!self.hasStUserBaseInfoNet) {
+    return NO;
+  }
+  if (!self.hasIBankPercent) {
+    return NO;
+  }
+  if (!self.hasLBankChips) {
+    return NO;
+  }
+  if (!self.stUserBaseInfoNet.isInitialized) {
+    return NO;
+  }
+  return YES;
+}
+- (void) writeToCodedOutputStream:(PBCodedOutputStream*) output {
+  if (self.hasStUserBaseInfoNet) {
+    [output writeMessage:1 value:self.stUserBaseInfoNet];
+  }
+  if (self.hasIBankPercent) {
+    [output writeInt32:2 value:self.iBankPercent];
+  }
+  if (self.hasLBankChips) {
+    [output writeInt64:3 value:self.lBankChips];
+  }
+  [self.unknownFields writeToCodedOutputStream:output];
+}
+- (SInt32) serializedSize {
+  __block SInt32 size_ = memoizedSerializedSize;
+  if (size_ != -1) {
+    return size_;
+  }
+
+  size_ = 0;
+  if (self.hasStUserBaseInfoNet) {
+    size_ += computeMessageSize(1, self.stUserBaseInfoNet);
+  }
+  if (self.hasIBankPercent) {
+    size_ += computeInt32Size(2, self.iBankPercent);
+  }
+  if (self.hasLBankChips) {
+    size_ += computeInt64Size(3, self.lBankChips);
+  }
+  size_ += self.unknownFields.serializedSize;
+  memoizedSerializedSize = size_;
+  return size_;
+}
++ (CowBoyQueuedBankInfo*) parseFromData:(NSData*) data {
+  return (CowBoyQueuedBankInfo*)[[[CowBoyQueuedBankInfo builder] mergeFromData:data] build];
+}
++ (CowBoyQueuedBankInfo*) parseFromData:(NSData*) data extensionRegistry:(PBExtensionRegistry*) extensionRegistry {
+  return (CowBoyQueuedBankInfo*)[[[CowBoyQueuedBankInfo builder] mergeFromData:data extensionRegistry:extensionRegistry] build];
+}
++ (CowBoyQueuedBankInfo*) parseFromInputStream:(NSInputStream*) input {
+  return (CowBoyQueuedBankInfo*)[[[CowBoyQueuedBankInfo builder] mergeFromInputStream:input] build];
+}
++ (CowBoyQueuedBankInfo*) parseFromInputStream:(NSInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry {
+  return (CowBoyQueuedBankInfo*)[[[CowBoyQueuedBankInfo builder] mergeFromInputStream:input extensionRegistry:extensionRegistry] build];
+}
++ (CowBoyQueuedBankInfo*) parseFromCodedInputStream:(PBCodedInputStream*) input {
+  return (CowBoyQueuedBankInfo*)[[[CowBoyQueuedBankInfo builder] mergeFromCodedInputStream:input] build];
+}
++ (CowBoyQueuedBankInfo*) parseFromCodedInputStream:(PBCodedInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry {
+  return (CowBoyQueuedBankInfo*)[[[CowBoyQueuedBankInfo builder] mergeFromCodedInputStream:input extensionRegistry:extensionRegistry] build];
+}
++ (CowBoyQueuedBankInfoBuilder*) builder {
+  return [[CowBoyQueuedBankInfoBuilder alloc] init];
+}
++ (CowBoyQueuedBankInfoBuilder*) builderWithPrototype:(CowBoyQueuedBankInfo*) prototype {
+  return [[CowBoyQueuedBankInfo builder] mergeFrom:prototype];
+}
+- (CowBoyQueuedBankInfoBuilder*) builder {
+  return [CowBoyQueuedBankInfo builder];
+}
+- (CowBoyQueuedBankInfoBuilder*) toBuilder {
+  return [CowBoyQueuedBankInfo builderWithPrototype:self];
+}
+- (void) writeDescriptionTo:(NSMutableString*) output withIndent:(NSString*) indent {
+  if (self.hasStUserBaseInfoNet) {
+    [output appendFormat:@"%@%@ {\n", indent, @"stUserBaseInfoNet"];
+    [self.stUserBaseInfoNet writeDescriptionTo:output
+                         withIndent:[NSString stringWithFormat:@"%@  ", indent]];
+    [output appendFormat:@"%@}\n", indent];
+  }
+  if (self.hasIBankPercent) {
+    [output appendFormat:@"%@%@: %@\n", indent, @"iBankPercent", [NSNumber numberWithInteger:self.iBankPercent]];
+  }
+  if (self.hasLBankChips) {
+    [output appendFormat:@"%@%@: %@\n", indent, @"lBankChips", [NSNumber numberWithLongLong:self.lBankChips]];
+  }
+  [self.unknownFields writeDescriptionTo:output withIndent:indent];
+}
+- (BOOL) isEqual:(id)other {
+  if (other == self) {
+    return YES;
+  }
+  if (![other isKindOfClass:[CowBoyQueuedBankInfo class]]) {
+    return NO;
+  }
+  CowBoyQueuedBankInfo *otherMessage = other;
+  return
+      self.hasStUserBaseInfoNet == otherMessage.hasStUserBaseInfoNet &&
+      (!self.hasStUserBaseInfoNet || [self.stUserBaseInfoNet isEqual:otherMessage.stUserBaseInfoNet]) &&
+      self.hasIBankPercent == otherMessage.hasIBankPercent &&
+      (!self.hasIBankPercent || self.iBankPercent == otherMessage.iBankPercent) &&
+      self.hasLBankChips == otherMessage.hasLBankChips &&
+      (!self.hasLBankChips || self.lBankChips == otherMessage.lBankChips) &&
+      (self.unknownFields == otherMessage.unknownFields || (self.unknownFields != nil && [self.unknownFields isEqual:otherMessage.unknownFields]));
+}
+- (NSUInteger) hash {
+  __block NSUInteger hashCode = 7;
+  if (self.hasStUserBaseInfoNet) {
+    hashCode = hashCode * 31 + [self.stUserBaseInfoNet hash];
+  }
+  if (self.hasIBankPercent) {
+    hashCode = hashCode * 31 + [[NSNumber numberWithInteger:self.iBankPercent] hash];
+  }
+  if (self.hasLBankChips) {
+    hashCode = hashCode * 31 + [[NSNumber numberWithLongLong:self.lBankChips] hash];
+  }
+  hashCode = hashCode * 31 + [self.unknownFields hash];
+  return hashCode;
+}
+@end
+
+@interface CowBoyQueuedBankInfoBuilder()
+@property (strong) CowBoyQueuedBankInfo* result;
+@end
+
+@implementation CowBoyQueuedBankInfoBuilder
+@synthesize result;
+- (id) init {
+  if ((self = [super init])) {
+    self.result = [[CowBoyQueuedBankInfo alloc] init];
+  }
+  return self;
+}
+- (PBGeneratedMessage*) internalGetResult {
+  return result;
+}
+- (CowBoyQueuedBankInfoBuilder*) clear {
+  self.result = [[CowBoyQueuedBankInfo alloc] init];
+  return self;
+}
+- (CowBoyQueuedBankInfoBuilder*) clone {
+  return [CowBoyQueuedBankInfo builderWithPrototype:result];
+}
+- (CowBoyQueuedBankInfo*) defaultInstance {
+  return [CowBoyQueuedBankInfo defaultInstance];
+}
+- (CowBoyQueuedBankInfo*) build {
+  [self checkInitialized];
+  return [self buildPartial];
+}
+- (CowBoyQueuedBankInfo*) buildPartial {
+  CowBoyQueuedBankInfo* returnMe = result;
+  self.result = nil;
+  return returnMe;
+}
+- (CowBoyQueuedBankInfoBuilder*) mergeFrom:(CowBoyQueuedBankInfo*) other {
+  if (other == [CowBoyQueuedBankInfo defaultInstance]) {
+    return self;
+  }
+  if (other.hasStUserBaseInfoNet) {
+    [self mergeStUserBaseInfoNet:other.stUserBaseInfoNet];
+  }
+  if (other.hasIBankPercent) {
+    [self setIBankPercent:other.iBankPercent];
+  }
+  if (other.hasLBankChips) {
+    [self setLBankChips:other.lBankChips];
+  }
+  [self mergeUnknownFields:other.unknownFields];
+  return self;
+}
+- (CowBoyQueuedBankInfoBuilder*) mergeFromCodedInputStream:(PBCodedInputStream*) input {
+  return [self mergeFromCodedInputStream:input extensionRegistry:[PBExtensionRegistry emptyRegistry]];
+}
+- (CowBoyQueuedBankInfoBuilder*) mergeFromCodedInputStream:(PBCodedInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry {
+  PBUnknownFieldSetBuilder* unknownFields = [PBUnknownFieldSet builderWithUnknownFields:self.unknownFields];
+  while (YES) {
+    SInt32 tag = [input readTag];
+    switch (tag) {
+      case 0:
+        [self setUnknownFields:[unknownFields build]];
+        return self;
+      default: {
+        if (![self parseUnknownField:input unknownFields:unknownFields extensionRegistry:extensionRegistry tag:tag]) {
+          [self setUnknownFields:[unknownFields build]];
+          return self;
+        }
+        break;
+      }
+      case 10: {
+        UserBaseInfoNetBuilder* subBuilder = [UserBaseInfoNet builder];
+        if (self.hasStUserBaseInfoNet) {
+          [subBuilder mergeFrom:self.stUserBaseInfoNet];
+        }
+        [input readMessage:subBuilder extensionRegistry:extensionRegistry];
+        [self setStUserBaseInfoNet:[subBuilder buildPartial]];
+        break;
+      }
+      case 16: {
+        [self setIBankPercent:[input readInt32]];
+        break;
+      }
+      case 24: {
+        [self setLBankChips:[input readInt64]];
+        break;
+      }
+    }
+  }
+}
+- (BOOL) hasStUserBaseInfoNet {
+  return result.hasStUserBaseInfoNet;
+}
+- (UserBaseInfoNet*) stUserBaseInfoNet {
+  return result.stUserBaseInfoNet;
+}
+- (CowBoyQueuedBankInfoBuilder*) setStUserBaseInfoNet:(UserBaseInfoNet*) value {
+  result.hasStUserBaseInfoNet = YES;
+  result.stUserBaseInfoNet = value;
+  return self;
+}
+- (CowBoyQueuedBankInfoBuilder*) setStUserBaseInfoNetBuilder:(UserBaseInfoNetBuilder*) builderForValue {
+  return [self setStUserBaseInfoNet:[builderForValue build]];
+}
+- (CowBoyQueuedBankInfoBuilder*) mergeStUserBaseInfoNet:(UserBaseInfoNet*) value {
+  if (result.hasStUserBaseInfoNet &&
+      result.stUserBaseInfoNet != [UserBaseInfoNet defaultInstance]) {
+    result.stUserBaseInfoNet =
+      [[[UserBaseInfoNet builderWithPrototype:result.stUserBaseInfoNet] mergeFrom:value] buildPartial];
+  } else {
+    result.stUserBaseInfoNet = value;
+  }
+  result.hasStUserBaseInfoNet = YES;
+  return self;
+}
+- (CowBoyQueuedBankInfoBuilder*) clearStUserBaseInfoNet {
+  result.hasStUserBaseInfoNet = NO;
+  result.stUserBaseInfoNet = [UserBaseInfoNet defaultInstance];
+  return self;
+}
+- (BOOL) hasIBankPercent {
+  return result.hasIBankPercent;
+}
+- (SInt32) iBankPercent {
+  return result.iBankPercent;
+}
+- (CowBoyQueuedBankInfoBuilder*) setIBankPercent:(SInt32) value {
+  result.hasIBankPercent = YES;
+  result.iBankPercent = value;
+  return self;
+}
+- (CowBoyQueuedBankInfoBuilder*) clearIBankPercent {
+  result.hasIBankPercent = NO;
+  result.iBankPercent = 0;
+  return self;
+}
+- (BOOL) hasLBankChips {
+  return result.hasLBankChips;
+}
+- (SInt64) lBankChips {
+  return result.lBankChips;
+}
+- (CowBoyQueuedBankInfoBuilder*) setLBankChips:(SInt64) value {
+  result.hasLBankChips = YES;
+  result.lBankChips = value;
+  return self;
+}
+- (CowBoyQueuedBankInfoBuilder*) clearLBankChips {
+  result.hasLBankChips = NO;
+  result.lBankChips = 0L;
+  return self;
+}
+@end
+
+@interface CowBoyGameRoomBankInfos ()
+@property (strong) CowBoyBankInfo* stHostBankInfo;
+@property (strong) NSMutableArray * vPlayerBankInfoArray;
+@property (strong) NSMutableArray * vCowBoyQueuedBankInfoArray;
+@end
+
+@implementation CowBoyGameRoomBankInfos
+
+- (BOOL) hasStHostBankInfo {
+  return !!hasStHostBankInfo_;
+}
+- (void) setHasStHostBankInfo:(BOOL) value_ {
+  hasStHostBankInfo_ = !!value_;
+}
+@synthesize stHostBankInfo;
+@synthesize vPlayerBankInfoArray;
+@dynamic vPlayerBankInfo;
+@synthesize vCowBoyQueuedBankInfoArray;
+@dynamic vCowBoyQueuedBankInfo;
+- (id) init {
+  if ((self = [super init])) {
+    self.stHostBankInfo = [CowBoyBankInfo defaultInstance];
+  }
+  return self;
+}
+static CowBoyGameRoomBankInfos* defaultCowBoyGameRoomBankInfosInstance = nil;
++ (void) initialize {
+  if (self == [CowBoyGameRoomBankInfos class]) {
+    defaultCowBoyGameRoomBankInfosInstance = [[CowBoyGameRoomBankInfos alloc] init];
+  }
+}
++ (CowBoyGameRoomBankInfos*) defaultInstance {
+  return defaultCowBoyGameRoomBankInfosInstance;
+}
+- (CowBoyGameRoomBankInfos*) defaultInstance {
+  return defaultCowBoyGameRoomBankInfosInstance;
+}
+- (NSArray *)vPlayerBankInfo {
+  return vPlayerBankInfoArray;
+}
+- (CowBoyBankInfo*)vPlayerBankInfoAtIndex:(NSUInteger)index {
+  return [vPlayerBankInfoArray objectAtIndex:index];
+}
+- (NSArray *)vCowBoyQueuedBankInfo {
+  return vCowBoyQueuedBankInfoArray;
+}
+- (CowBoyQueuedBankInfo*)vCowBoyQueuedBankInfoAtIndex:(NSUInteger)index {
+  return [vCowBoyQueuedBankInfoArray objectAtIndex:index];
+}
+- (BOOL) isInitialized {
+  if (self.hasStHostBankInfo) {
+    if (!self.stHostBankInfo.isInitialized) {
+      return NO;
+    }
+  }
+  __block BOOL isInitvPlayerBankInfo = YES;
+   [self.vPlayerBankInfo enumerateObjectsUsingBlock:^(CowBoyBankInfo *element, NSUInteger idx, BOOL *stop) {
+    if (!element.isInitialized) {
+      isInitvPlayerBankInfo = NO;
+      *stop = YES;
+    }
+  }];
+  if (!isInitvPlayerBankInfo) return isInitvPlayerBankInfo;
+  __block BOOL isInitvCowBoyQueuedBankInfo = YES;
+   [self.vCowBoyQueuedBankInfo enumerateObjectsUsingBlock:^(CowBoyQueuedBankInfo *element, NSUInteger idx, BOOL *stop) {
+    if (!element.isInitialized) {
+      isInitvCowBoyQueuedBankInfo = NO;
+      *stop = YES;
+    }
+  }];
+  if (!isInitvCowBoyQueuedBankInfo) return isInitvCowBoyQueuedBankInfo;
+  return YES;
+}
+- (void) writeToCodedOutputStream:(PBCodedOutputStream*) output {
+  if (self.hasStHostBankInfo) {
+    [output writeMessage:1 value:self.stHostBankInfo];
+  }
+  [self.vPlayerBankInfoArray enumerateObjectsUsingBlock:^(CowBoyBankInfo *element, NSUInteger idx, BOOL *stop) {
+    [output writeMessage:2 value:element];
+  }];
+  [self.vCowBoyQueuedBankInfoArray enumerateObjectsUsingBlock:^(CowBoyQueuedBankInfo *element, NSUInteger idx, BOOL *stop) {
+    [output writeMessage:3 value:element];
+  }];
+  [self.unknownFields writeToCodedOutputStream:output];
+}
+- (SInt32) serializedSize {
+  __block SInt32 size_ = memoizedSerializedSize;
+  if (size_ != -1) {
+    return size_;
+  }
+
+  size_ = 0;
+  if (self.hasStHostBankInfo) {
+    size_ += computeMessageSize(1, self.stHostBankInfo);
+  }
+  [self.vPlayerBankInfoArray enumerateObjectsUsingBlock:^(CowBoyBankInfo *element, NSUInteger idx, BOOL *stop) {
+    size_ += computeMessageSize(2, element);
+  }];
+  [self.vCowBoyQueuedBankInfoArray enumerateObjectsUsingBlock:^(CowBoyQueuedBankInfo *element, NSUInteger idx, BOOL *stop) {
+    size_ += computeMessageSize(3, element);
+  }];
+  size_ += self.unknownFields.serializedSize;
+  memoizedSerializedSize = size_;
+  return size_;
+}
++ (CowBoyGameRoomBankInfos*) parseFromData:(NSData*) data {
+  return (CowBoyGameRoomBankInfos*)[[[CowBoyGameRoomBankInfos builder] mergeFromData:data] build];
+}
++ (CowBoyGameRoomBankInfos*) parseFromData:(NSData*) data extensionRegistry:(PBExtensionRegistry*) extensionRegistry {
+  return (CowBoyGameRoomBankInfos*)[[[CowBoyGameRoomBankInfos builder] mergeFromData:data extensionRegistry:extensionRegistry] build];
+}
++ (CowBoyGameRoomBankInfos*) parseFromInputStream:(NSInputStream*) input {
+  return (CowBoyGameRoomBankInfos*)[[[CowBoyGameRoomBankInfos builder] mergeFromInputStream:input] build];
+}
++ (CowBoyGameRoomBankInfos*) parseFromInputStream:(NSInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry {
+  return (CowBoyGameRoomBankInfos*)[[[CowBoyGameRoomBankInfos builder] mergeFromInputStream:input extensionRegistry:extensionRegistry] build];
+}
++ (CowBoyGameRoomBankInfos*) parseFromCodedInputStream:(PBCodedInputStream*) input {
+  return (CowBoyGameRoomBankInfos*)[[[CowBoyGameRoomBankInfos builder] mergeFromCodedInputStream:input] build];
+}
++ (CowBoyGameRoomBankInfos*) parseFromCodedInputStream:(PBCodedInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry {
+  return (CowBoyGameRoomBankInfos*)[[[CowBoyGameRoomBankInfos builder] mergeFromCodedInputStream:input extensionRegistry:extensionRegistry] build];
+}
++ (CowBoyGameRoomBankInfosBuilder*) builder {
+  return [[CowBoyGameRoomBankInfosBuilder alloc] init];
+}
++ (CowBoyGameRoomBankInfosBuilder*) builderWithPrototype:(CowBoyGameRoomBankInfos*) prototype {
+  return [[CowBoyGameRoomBankInfos builder] mergeFrom:prototype];
+}
+- (CowBoyGameRoomBankInfosBuilder*) builder {
+  return [CowBoyGameRoomBankInfos builder];
+}
+- (CowBoyGameRoomBankInfosBuilder*) toBuilder {
+  return [CowBoyGameRoomBankInfos builderWithPrototype:self];
+}
+- (void) writeDescriptionTo:(NSMutableString*) output withIndent:(NSString*) indent {
+  if (self.hasStHostBankInfo) {
+    [output appendFormat:@"%@%@ {\n", indent, @"stHostBankInfo"];
+    [self.stHostBankInfo writeDescriptionTo:output
+                         withIndent:[NSString stringWithFormat:@"%@  ", indent]];
+    [output appendFormat:@"%@}\n", indent];
+  }
+  [self.vPlayerBankInfoArray enumerateObjectsUsingBlock:^(CowBoyBankInfo *element, NSUInteger idx, BOOL *stop) {
+    [output appendFormat:@"%@%@ {\n", indent, @"vPlayerBankInfo"];
+    [element writeDescriptionTo:output
+                     withIndent:[NSString stringWithFormat:@"%@  ", indent]];
+    [output appendFormat:@"%@}\n", indent];
+  }];
+  [self.vCowBoyQueuedBankInfoArray enumerateObjectsUsingBlock:^(CowBoyQueuedBankInfo *element, NSUInteger idx, BOOL *stop) {
+    [output appendFormat:@"%@%@ {\n", indent, @"vCowBoyQueuedBankInfo"];
+    [element writeDescriptionTo:output
+                     withIndent:[NSString stringWithFormat:@"%@  ", indent]];
+    [output appendFormat:@"%@}\n", indent];
+  }];
+  [self.unknownFields writeDescriptionTo:output withIndent:indent];
+}
+- (BOOL) isEqual:(id)other {
+  if (other == self) {
+    return YES;
+  }
+  if (![other isKindOfClass:[CowBoyGameRoomBankInfos class]]) {
+    return NO;
+  }
+  CowBoyGameRoomBankInfos *otherMessage = other;
+  return
+      self.hasStHostBankInfo == otherMessage.hasStHostBankInfo &&
+      (!self.hasStHostBankInfo || [self.stHostBankInfo isEqual:otherMessage.stHostBankInfo]) &&
+      [self.vPlayerBankInfoArray isEqualToArray:otherMessage.vPlayerBankInfoArray] &&
+      [self.vCowBoyQueuedBankInfoArray isEqualToArray:otherMessage.vCowBoyQueuedBankInfoArray] &&
+      (self.unknownFields == otherMessage.unknownFields || (self.unknownFields != nil && [self.unknownFields isEqual:otherMessage.unknownFields]));
+}
+- (NSUInteger) hash {
+  __block NSUInteger hashCode = 7;
+  if (self.hasStHostBankInfo) {
+    hashCode = hashCode * 31 + [self.stHostBankInfo hash];
+  }
+  [self.vPlayerBankInfoArray enumerateObjectsUsingBlock:^(CowBoyBankInfo *element, NSUInteger idx, BOOL *stop) {
+    hashCode = hashCode * 31 + [element hash];
+  }];
+  [self.vCowBoyQueuedBankInfoArray enumerateObjectsUsingBlock:^(CowBoyQueuedBankInfo *element, NSUInteger idx, BOOL *stop) {
+    hashCode = hashCode * 31 + [element hash];
+  }];
+  hashCode = hashCode * 31 + [self.unknownFields hash];
+  return hashCode;
+}
+@end
+
+@interface CowBoyGameRoomBankInfosBuilder()
+@property (strong) CowBoyGameRoomBankInfos* result;
+@end
+
+@implementation CowBoyGameRoomBankInfosBuilder
+@synthesize result;
+- (id) init {
+  if ((self = [super init])) {
+    self.result = [[CowBoyGameRoomBankInfos alloc] init];
+  }
+  return self;
+}
+- (PBGeneratedMessage*) internalGetResult {
+  return result;
+}
+- (CowBoyGameRoomBankInfosBuilder*) clear {
+  self.result = [[CowBoyGameRoomBankInfos alloc] init];
+  return self;
+}
+- (CowBoyGameRoomBankInfosBuilder*) clone {
+  return [CowBoyGameRoomBankInfos builderWithPrototype:result];
+}
+- (CowBoyGameRoomBankInfos*) defaultInstance {
+  return [CowBoyGameRoomBankInfos defaultInstance];
+}
+- (CowBoyGameRoomBankInfos*) build {
+  [self checkInitialized];
+  return [self buildPartial];
+}
+- (CowBoyGameRoomBankInfos*) buildPartial {
+  CowBoyGameRoomBankInfos* returnMe = result;
+  self.result = nil;
+  return returnMe;
+}
+- (CowBoyGameRoomBankInfosBuilder*) mergeFrom:(CowBoyGameRoomBankInfos*) other {
+  if (other == [CowBoyGameRoomBankInfos defaultInstance]) {
+    return self;
+  }
+  if (other.hasStHostBankInfo) {
+    [self mergeStHostBankInfo:other.stHostBankInfo];
+  }
+  if (other.vPlayerBankInfoArray.count > 0) {
+    if (result.vPlayerBankInfoArray == nil) {
+      result.vPlayerBankInfoArray = [[NSMutableArray alloc] initWithArray:other.vPlayerBankInfoArray];
+    } else {
+      [result.vPlayerBankInfoArray addObjectsFromArray:other.vPlayerBankInfoArray];
+    }
+  }
+  if (other.vCowBoyQueuedBankInfoArray.count > 0) {
+    if (result.vCowBoyQueuedBankInfoArray == nil) {
+      result.vCowBoyQueuedBankInfoArray = [[NSMutableArray alloc] initWithArray:other.vCowBoyQueuedBankInfoArray];
+    } else {
+      [result.vCowBoyQueuedBankInfoArray addObjectsFromArray:other.vCowBoyQueuedBankInfoArray];
+    }
+  }
+  [self mergeUnknownFields:other.unknownFields];
+  return self;
+}
+- (CowBoyGameRoomBankInfosBuilder*) mergeFromCodedInputStream:(PBCodedInputStream*) input {
+  return [self mergeFromCodedInputStream:input extensionRegistry:[PBExtensionRegistry emptyRegistry]];
+}
+- (CowBoyGameRoomBankInfosBuilder*) mergeFromCodedInputStream:(PBCodedInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry {
+  PBUnknownFieldSetBuilder* unknownFields = [PBUnknownFieldSet builderWithUnknownFields:self.unknownFields];
+  while (YES) {
+    SInt32 tag = [input readTag];
+    switch (tag) {
+      case 0:
+        [self setUnknownFields:[unknownFields build]];
+        return self;
+      default: {
+        if (![self parseUnknownField:input unknownFields:unknownFields extensionRegistry:extensionRegistry tag:tag]) {
+          [self setUnknownFields:[unknownFields build]];
+          return self;
+        }
+        break;
+      }
+      case 10: {
+        CowBoyBankInfoBuilder* subBuilder = [CowBoyBankInfo builder];
+        if (self.hasStHostBankInfo) {
+          [subBuilder mergeFrom:self.stHostBankInfo];
+        }
+        [input readMessage:subBuilder extensionRegistry:extensionRegistry];
+        [self setStHostBankInfo:[subBuilder buildPartial]];
+        break;
+      }
+      case 18: {
+        CowBoyBankInfoBuilder* subBuilder = [CowBoyBankInfo builder];
+        [input readMessage:subBuilder extensionRegistry:extensionRegistry];
+        [self addVPlayerBankInfo:[subBuilder buildPartial]];
+        break;
+      }
+      case 26: {
+        CowBoyQueuedBankInfoBuilder* subBuilder = [CowBoyQueuedBankInfo builder];
+        [input readMessage:subBuilder extensionRegistry:extensionRegistry];
+        [self addVCowBoyQueuedBankInfo:[subBuilder buildPartial]];
+        break;
+      }
+    }
+  }
+}
+- (BOOL) hasStHostBankInfo {
+  return result.hasStHostBankInfo;
+}
+- (CowBoyBankInfo*) stHostBankInfo {
+  return result.stHostBankInfo;
+}
+- (CowBoyGameRoomBankInfosBuilder*) setStHostBankInfo:(CowBoyBankInfo*) value {
+  result.hasStHostBankInfo = YES;
+  result.stHostBankInfo = value;
+  return self;
+}
+- (CowBoyGameRoomBankInfosBuilder*) setStHostBankInfoBuilder:(CowBoyBankInfoBuilder*) builderForValue {
+  return [self setStHostBankInfo:[builderForValue build]];
+}
+- (CowBoyGameRoomBankInfosBuilder*) mergeStHostBankInfo:(CowBoyBankInfo*) value {
+  if (result.hasStHostBankInfo &&
+      result.stHostBankInfo != [CowBoyBankInfo defaultInstance]) {
+    result.stHostBankInfo =
+      [[[CowBoyBankInfo builderWithPrototype:result.stHostBankInfo] mergeFrom:value] buildPartial];
+  } else {
+    result.stHostBankInfo = value;
+  }
+  result.hasStHostBankInfo = YES;
+  return self;
+}
+- (CowBoyGameRoomBankInfosBuilder*) clearStHostBankInfo {
+  result.hasStHostBankInfo = NO;
+  result.stHostBankInfo = [CowBoyBankInfo defaultInstance];
+  return self;
+}
+- (NSMutableArray *)vPlayerBankInfo {
+  return result.vPlayerBankInfoArray;
+}
+- (CowBoyBankInfo*)vPlayerBankInfoAtIndex:(NSUInteger)index {
+  return [result vPlayerBankInfoAtIndex:index];
+}
+- (CowBoyGameRoomBankInfosBuilder *)addVPlayerBankInfo:(CowBoyBankInfo*)value {
+  if (result.vPlayerBankInfoArray == nil) {
+    result.vPlayerBankInfoArray = [[NSMutableArray alloc]init];
+  }
+  [result.vPlayerBankInfoArray addObject:value];
+  return self;
+}
+- (CowBoyGameRoomBankInfosBuilder *)setVPlayerBankInfoArray:(NSArray *)array {
+  result.vPlayerBankInfoArray = [[NSMutableArray alloc]initWithArray:array];
+  return self;
+}
+- (CowBoyGameRoomBankInfosBuilder *)clearVPlayerBankInfo {
+  result.vPlayerBankInfoArray = nil;
+  return self;
+}
+- (NSMutableArray *)vCowBoyQueuedBankInfo {
+  return result.vCowBoyQueuedBankInfoArray;
+}
+- (CowBoyQueuedBankInfo*)vCowBoyQueuedBankInfoAtIndex:(NSUInteger)index {
+  return [result vCowBoyQueuedBankInfoAtIndex:index];
+}
+- (CowBoyGameRoomBankInfosBuilder *)addVCowBoyQueuedBankInfo:(CowBoyQueuedBankInfo*)value {
+  if (result.vCowBoyQueuedBankInfoArray == nil) {
+    result.vCowBoyQueuedBankInfoArray = [[NSMutableArray alloc]init];
+  }
+  [result.vCowBoyQueuedBankInfoArray addObject:value];
+  return self;
+}
+- (CowBoyGameRoomBankInfosBuilder *)setVCowBoyQueuedBankInfoArray:(NSArray *)array {
+  result.vCowBoyQueuedBankInfoArray = [[NSMutableArray alloc]initWithArray:array];
+  return self;
+}
+- (CowBoyGameRoomBankInfosBuilder *)clearVCowBoyQueuedBankInfo {
+  result.vCowBoyQueuedBankInfoArray = nil;
   return self;
 }
 @end
@@ -2144,6 +3042,7 @@ static CowBoyHandResultInfo* defaultCowBoyHandResultInfoInstance = nil;
 @property (strong) CowBoyBetInfos* stCowBoyBetInfos;
 @property SInt32 iHandsSinceLastBet;
 @property SInt32 iIsOnTable;
+@property SInt32 iBetTimes;
 @end
 
 @implementation CowBoyUserGameInfoNet
@@ -2232,6 +3131,13 @@ static CowBoyHandResultInfo* defaultCowBoyHandResultInfoInstance = nil;
   hasIIsOnTable_ = !!value_;
 }
 @synthesize iIsOnTable;
+- (BOOL) hasIBetTimes {
+  return !!hasIBetTimes_;
+}
+- (void) setHasIBetTimes:(BOOL) value_ {
+  hasIBetTimes_ = !!value_;
+}
+@synthesize iBetTimes;
 - (id) init {
   if ((self = [super init])) {
     self.stUserBaseInfoNet = [UserBaseInfoNet defaultInstance];
@@ -2246,6 +3152,7 @@ static CowBoyHandResultInfo* defaultCowBoyHandResultInfoInstance = nil;
     self.stCowBoyBetInfos = [CowBoyBetInfos defaultInstance];
     self.iHandsSinceLastBet = 0;
     self.iIsOnTable = 0;
+    self.iBetTimes = 0;
   }
   return self;
 }
@@ -2315,6 +3222,9 @@ static CowBoyUserGameInfoNet* defaultCowBoyUserGameInfoNetInstance = nil;
   if (self.hasIIsOnTable) {
     [output writeInt32:13 value:self.iIsOnTable];
   }
+  if (self.hasIBetTimes) {
+    [output writeInt32:14 value:self.iBetTimes];
+  }
   [self.unknownFields writeToCodedOutputStream:output];
 }
 - (SInt32) serializedSize {
@@ -2359,6 +3269,9 @@ static CowBoyUserGameInfoNet* defaultCowBoyUserGameInfoNetInstance = nil;
   }
   if (self.hasIIsOnTable) {
     size_ += computeInt32Size(13, self.iIsOnTable);
+  }
+  if (self.hasIBetTimes) {
+    size_ += computeInt32Size(14, self.iBetTimes);
   }
   size_ += self.unknownFields.serializedSize;
   memoizedSerializedSize = size_;
@@ -2437,6 +3350,9 @@ static CowBoyUserGameInfoNet* defaultCowBoyUserGameInfoNetInstance = nil;
   if (self.hasIIsOnTable) {
     [output appendFormat:@"%@%@: %@\n", indent, @"iIsOnTable", [NSNumber numberWithInteger:self.iIsOnTable]];
   }
+  if (self.hasIBetTimes) {
+    [output appendFormat:@"%@%@: %@\n", indent, @"iBetTimes", [NSNumber numberWithInteger:self.iBetTimes]];
+  }
   [self.unknownFields writeDescriptionTo:output withIndent:indent];
 }
 - (BOOL) isEqual:(id)other {
@@ -2472,6 +3388,8 @@ static CowBoyUserGameInfoNet* defaultCowBoyUserGameInfoNetInstance = nil;
       (!self.hasIHandsSinceLastBet || self.iHandsSinceLastBet == otherMessage.iHandsSinceLastBet) &&
       self.hasIIsOnTable == otherMessage.hasIIsOnTable &&
       (!self.hasIIsOnTable || self.iIsOnTable == otherMessage.iIsOnTable) &&
+      self.hasIBetTimes == otherMessage.hasIBetTimes &&
+      (!self.hasIBetTimes || self.iBetTimes == otherMessage.iBetTimes) &&
       (self.unknownFields == otherMessage.unknownFields || (self.unknownFields != nil && [self.unknownFields isEqual:otherMessage.unknownFields]));
 }
 - (NSUInteger) hash {
@@ -2511,6 +3429,9 @@ static CowBoyUserGameInfoNet* defaultCowBoyUserGameInfoNetInstance = nil;
   }
   if (self.hasIIsOnTable) {
     hashCode = hashCode * 31 + [[NSNumber numberWithInteger:self.iIsOnTable] hash];
+  }
+  if (self.hasIBetTimes) {
+    hashCode = hashCode * 31 + [[NSNumber numberWithInteger:self.iBetTimes] hash];
   }
   hashCode = hashCode * 31 + [self.unknownFields hash];
   return hashCode;
@@ -2591,6 +3512,9 @@ static CowBoyUserGameInfoNet* defaultCowBoyUserGameInfoNetInstance = nil;
   if (other.hasIIsOnTable) {
     [self setIIsOnTable:other.iIsOnTable];
   }
+  if (other.hasIBetTimes) {
+    [self setIBetTimes:other.iBetTimes];
+  }
   [self mergeUnknownFields:other.unknownFields];
   return self;
 }
@@ -2668,6 +3592,10 @@ static CowBoyUserGameInfoNet* defaultCowBoyUserGameInfoNetInstance = nil;
       }
       case 104: {
         [self setIIsOnTable:[input readInt32]];
+        break;
+      }
+      case 112: {
+        [self setIBetTimes:[input readInt32]];
         break;
       }
     }
@@ -2891,6 +3819,22 @@ static CowBoyUserGameInfoNet* defaultCowBoyUserGameInfoNetInstance = nil;
 - (CowBoyUserGameInfoNetBuilder*) clearIIsOnTable {
   result.hasIIsOnTable = NO;
   result.iIsOnTable = 0;
+  return self;
+}
+- (BOOL) hasIBetTimes {
+  return result.hasIBetTimes;
+}
+- (SInt32) iBetTimes {
+  return result.iBetTimes;
+}
+- (CowBoyUserGameInfoNetBuilder*) setIBetTimes:(SInt32) value {
+  result.hasIBetTimes = YES;
+  result.iBetTimes = value;
+  return self;
+}
+- (CowBoyUserGameInfoNetBuilder*) clearIBetTimes {
+  result.hasIBetTimes = NO;
+  result.iBetTimes = 0;
   return self;
 }
 @end
@@ -3450,6 +4394,7 @@ static CowBoyBetInfo* defaultCowBoyBetInfoInstance = nil;
 @property SInt64 lLimitRed;
 @property SInt32 iMaxPlayerNumber;
 @property SInt64 lClubId;
+@property SInt32 bCanCallBank;
 @end
 
 @implementation CSCreateCowBoyGameRoom
@@ -3503,6 +4448,13 @@ static CowBoyBetInfo* defaultCowBoyBetInfoInstance = nil;
   hasLClubId_ = !!value_;
 }
 @synthesize lClubId;
+- (BOOL) hasBCanCallBank {
+  return !!hasBCanCallBank_;
+}
+- (void) setHasBCanCallBank:(BOOL) value_ {
+  hasBCanCallBank_ = !!value_;
+}
+@synthesize bCanCallBank;
 - (id) init {
   if ((self = [super init])) {
     self.uuid = 0L;
@@ -3512,6 +4464,7 @@ static CowBoyBetInfo* defaultCowBoyBetInfoInstance = nil;
     self.lLimitRed = 0L;
     self.iMaxPlayerNumber = 0;
     self.lClubId = 0L;
+    self.bCanCallBank = 0;
   }
   return self;
 }
@@ -3558,6 +4511,9 @@ static CSCreateCowBoyGameRoom* defaultCSCreateCowBoyGameRoomInstance = nil;
   if (self.hasLClubId) {
     [output writeInt64:7 value:self.lClubId];
   }
+  if (self.hasBCanCallBank) {
+    [output writeInt32:8 value:self.bCanCallBank];
+  }
   [self.unknownFields writeToCodedOutputStream:output];
 }
 - (SInt32) serializedSize {
@@ -3587,6 +4543,9 @@ static CSCreateCowBoyGameRoom* defaultCSCreateCowBoyGameRoomInstance = nil;
   }
   if (self.hasLClubId) {
     size_ += computeInt64Size(7, self.lClubId);
+  }
+  if (self.hasBCanCallBank) {
+    size_ += computeInt32Size(8, self.bCanCallBank);
   }
   size_ += self.unknownFields.serializedSize;
   memoizedSerializedSize = size_;
@@ -3644,6 +4603,9 @@ static CSCreateCowBoyGameRoom* defaultCSCreateCowBoyGameRoomInstance = nil;
   if (self.hasLClubId) {
     [output appendFormat:@"%@%@: %@\n", indent, @"lClubId", [NSNumber numberWithLongLong:self.lClubId]];
   }
+  if (self.hasBCanCallBank) {
+    [output appendFormat:@"%@%@: %@\n", indent, @"bCanCallBank", [NSNumber numberWithInteger:self.bCanCallBank]];
+  }
   [self.unknownFields writeDescriptionTo:output withIndent:indent];
 }
 - (BOOL) isEqual:(id)other {
@@ -3669,6 +4631,8 @@ static CSCreateCowBoyGameRoom* defaultCSCreateCowBoyGameRoomInstance = nil;
       (!self.hasIMaxPlayerNumber || self.iMaxPlayerNumber == otherMessage.iMaxPlayerNumber) &&
       self.hasLClubId == otherMessage.hasLClubId &&
       (!self.hasLClubId || self.lClubId == otherMessage.lClubId) &&
+      self.hasBCanCallBank == otherMessage.hasBCanCallBank &&
+      (!self.hasBCanCallBank || self.bCanCallBank == otherMessage.bCanCallBank) &&
       (self.unknownFields == otherMessage.unknownFields || (self.unknownFields != nil && [self.unknownFields isEqual:otherMessage.unknownFields]));
 }
 - (NSUInteger) hash {
@@ -3693,6 +4657,9 @@ static CSCreateCowBoyGameRoom* defaultCSCreateCowBoyGameRoomInstance = nil;
   }
   if (self.hasLClubId) {
     hashCode = hashCode * 31 + [[NSNumber numberWithLongLong:self.lClubId] hash];
+  }
+  if (self.hasBCanCallBank) {
+    hashCode = hashCode * 31 + [[NSNumber numberWithInteger:self.bCanCallBank] hash];
   }
   hashCode = hashCode * 31 + [self.unknownFields hash];
   return hashCode;
@@ -3758,6 +4725,9 @@ static CSCreateCowBoyGameRoom* defaultCSCreateCowBoyGameRoomInstance = nil;
   if (other.hasLClubId) {
     [self setLClubId:other.lClubId];
   }
+  if (other.hasBCanCallBank) {
+    [self setBCanCallBank:other.bCanCallBank];
+  }
   [self mergeUnknownFields:other.unknownFields];
   return self;
 }
@@ -3805,6 +4775,10 @@ static CSCreateCowBoyGameRoom* defaultCSCreateCowBoyGameRoomInstance = nil;
       }
       case 56: {
         [self setLClubId:[input readInt64]];
+        break;
+      }
+      case 64: {
+        [self setBCanCallBank:[input readInt32]];
         break;
       }
     }
@@ -3920,6 +4894,22 @@ static CSCreateCowBoyGameRoom* defaultCSCreateCowBoyGameRoomInstance = nil;
 - (CSCreateCowBoyGameRoomBuilder*) clearLClubId {
   result.hasLClubId = NO;
   result.lClubId = 0L;
+  return self;
+}
+- (BOOL) hasBCanCallBank {
+  return result.hasBCanCallBank;
+}
+- (SInt32) bCanCallBank {
+  return result.bCanCallBank;
+}
+- (CSCreateCowBoyGameRoomBuilder*) setBCanCallBank:(SInt32) value {
+  result.hasBCanCallBank = YES;
+  result.bCanCallBank = value;
+  return self;
+}
+- (CSCreateCowBoyGameRoomBuilder*) clearBCanCallBank {
+  result.hasBCanCallBank = NO;
+  result.bCanCallBank = 0;
   return self;
 }
 @end
@@ -13137,6 +14127,1990 @@ static SCGetCowBoyGameRoomLeagueClubsRsp* defaultSCGetCowBoyGameRoomLeagueClubsR
 }
 - (SCGetCowBoyGameRoomLeagueClubsRspBuilder *)clearVUserClubCreditCoins {
   result.vUserClubCreditCoinsArray = nil;
+  return self;
+}
+@end
+
+@interface CSGetBankInfosByRoomId ()
+@property SInt64 uuid;
+@property SInt64 lGameRoomId;
+@end
+
+@implementation CSGetBankInfosByRoomId
+
+- (BOOL) hasUuid {
+  return !!hasUuid_;
+}
+- (void) setHasUuid:(BOOL) value_ {
+  hasUuid_ = !!value_;
+}
+@synthesize uuid;
+- (BOOL) hasLGameRoomId {
+  return !!hasLGameRoomId_;
+}
+- (void) setHasLGameRoomId:(BOOL) value_ {
+  hasLGameRoomId_ = !!value_;
+}
+@synthesize lGameRoomId;
+- (id) init {
+  if ((self = [super init])) {
+    self.uuid = 0L;
+    self.lGameRoomId = 0L;
+  }
+  return self;
+}
+static CSGetBankInfosByRoomId* defaultCSGetBankInfosByRoomIdInstance = nil;
++ (void) initialize {
+  if (self == [CSGetBankInfosByRoomId class]) {
+    defaultCSGetBankInfosByRoomIdInstance = [[CSGetBankInfosByRoomId alloc] init];
+  }
+}
++ (CSGetBankInfosByRoomId*) defaultInstance {
+  return defaultCSGetBankInfosByRoomIdInstance;
+}
+- (CSGetBankInfosByRoomId*) defaultInstance {
+  return defaultCSGetBankInfosByRoomIdInstance;
+}
+- (BOOL) isInitialized {
+  if (!self.hasUuid) {
+    return NO;
+  }
+  if (!self.hasLGameRoomId) {
+    return NO;
+  }
+  return YES;
+}
+- (void) writeToCodedOutputStream:(PBCodedOutputStream*) output {
+  if (self.hasUuid) {
+    [output writeInt64:1 value:self.uuid];
+  }
+  if (self.hasLGameRoomId) {
+    [output writeInt64:2 value:self.lGameRoomId];
+  }
+  [self.unknownFields writeToCodedOutputStream:output];
+}
+- (SInt32) serializedSize {
+  __block SInt32 size_ = memoizedSerializedSize;
+  if (size_ != -1) {
+    return size_;
+  }
+
+  size_ = 0;
+  if (self.hasUuid) {
+    size_ += computeInt64Size(1, self.uuid);
+  }
+  if (self.hasLGameRoomId) {
+    size_ += computeInt64Size(2, self.lGameRoomId);
+  }
+  size_ += self.unknownFields.serializedSize;
+  memoizedSerializedSize = size_;
+  return size_;
+}
++ (CSGetBankInfosByRoomId*) parseFromData:(NSData*) data {
+  return (CSGetBankInfosByRoomId*)[[[CSGetBankInfosByRoomId builder] mergeFromData:data] build];
+}
++ (CSGetBankInfosByRoomId*) parseFromData:(NSData*) data extensionRegistry:(PBExtensionRegistry*) extensionRegistry {
+  return (CSGetBankInfosByRoomId*)[[[CSGetBankInfosByRoomId builder] mergeFromData:data extensionRegistry:extensionRegistry] build];
+}
++ (CSGetBankInfosByRoomId*) parseFromInputStream:(NSInputStream*) input {
+  return (CSGetBankInfosByRoomId*)[[[CSGetBankInfosByRoomId builder] mergeFromInputStream:input] build];
+}
++ (CSGetBankInfosByRoomId*) parseFromInputStream:(NSInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry {
+  return (CSGetBankInfosByRoomId*)[[[CSGetBankInfosByRoomId builder] mergeFromInputStream:input extensionRegistry:extensionRegistry] build];
+}
++ (CSGetBankInfosByRoomId*) parseFromCodedInputStream:(PBCodedInputStream*) input {
+  return (CSGetBankInfosByRoomId*)[[[CSGetBankInfosByRoomId builder] mergeFromCodedInputStream:input] build];
+}
++ (CSGetBankInfosByRoomId*) parseFromCodedInputStream:(PBCodedInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry {
+  return (CSGetBankInfosByRoomId*)[[[CSGetBankInfosByRoomId builder] mergeFromCodedInputStream:input extensionRegistry:extensionRegistry] build];
+}
++ (CSGetBankInfosByRoomIdBuilder*) builder {
+  return [[CSGetBankInfosByRoomIdBuilder alloc] init];
+}
++ (CSGetBankInfosByRoomIdBuilder*) builderWithPrototype:(CSGetBankInfosByRoomId*) prototype {
+  return [[CSGetBankInfosByRoomId builder] mergeFrom:prototype];
+}
+- (CSGetBankInfosByRoomIdBuilder*) builder {
+  return [CSGetBankInfosByRoomId builder];
+}
+- (CSGetBankInfosByRoomIdBuilder*) toBuilder {
+  return [CSGetBankInfosByRoomId builderWithPrototype:self];
+}
+- (void) writeDescriptionTo:(NSMutableString*) output withIndent:(NSString*) indent {
+  if (self.hasUuid) {
+    [output appendFormat:@"%@%@: %@\n", indent, @"uuid", [NSNumber numberWithLongLong:self.uuid]];
+  }
+  if (self.hasLGameRoomId) {
+    [output appendFormat:@"%@%@: %@\n", indent, @"lGameRoomId", [NSNumber numberWithLongLong:self.lGameRoomId]];
+  }
+  [self.unknownFields writeDescriptionTo:output withIndent:indent];
+}
+- (BOOL) isEqual:(id)other {
+  if (other == self) {
+    return YES;
+  }
+  if (![other isKindOfClass:[CSGetBankInfosByRoomId class]]) {
+    return NO;
+  }
+  CSGetBankInfosByRoomId *otherMessage = other;
+  return
+      self.hasUuid == otherMessage.hasUuid &&
+      (!self.hasUuid || self.uuid == otherMessage.uuid) &&
+      self.hasLGameRoomId == otherMessage.hasLGameRoomId &&
+      (!self.hasLGameRoomId || self.lGameRoomId == otherMessage.lGameRoomId) &&
+      (self.unknownFields == otherMessage.unknownFields || (self.unknownFields != nil && [self.unknownFields isEqual:otherMessage.unknownFields]));
+}
+- (NSUInteger) hash {
+  __block NSUInteger hashCode = 7;
+  if (self.hasUuid) {
+    hashCode = hashCode * 31 + [[NSNumber numberWithLongLong:self.uuid] hash];
+  }
+  if (self.hasLGameRoomId) {
+    hashCode = hashCode * 31 + [[NSNumber numberWithLongLong:self.lGameRoomId] hash];
+  }
+  hashCode = hashCode * 31 + [self.unknownFields hash];
+  return hashCode;
+}
+@end
+
+@interface CSGetBankInfosByRoomIdBuilder()
+@property (strong) CSGetBankInfosByRoomId* result;
+@end
+
+@implementation CSGetBankInfosByRoomIdBuilder
+@synthesize result;
+- (id) init {
+  if ((self = [super init])) {
+    self.result = [[CSGetBankInfosByRoomId alloc] init];
+  }
+  return self;
+}
+- (PBGeneratedMessage*) internalGetResult {
+  return result;
+}
+- (CSGetBankInfosByRoomIdBuilder*) clear {
+  self.result = [[CSGetBankInfosByRoomId alloc] init];
+  return self;
+}
+- (CSGetBankInfosByRoomIdBuilder*) clone {
+  return [CSGetBankInfosByRoomId builderWithPrototype:result];
+}
+- (CSGetBankInfosByRoomId*) defaultInstance {
+  return [CSGetBankInfosByRoomId defaultInstance];
+}
+- (CSGetBankInfosByRoomId*) build {
+  [self checkInitialized];
+  return [self buildPartial];
+}
+- (CSGetBankInfosByRoomId*) buildPartial {
+  CSGetBankInfosByRoomId* returnMe = result;
+  self.result = nil;
+  return returnMe;
+}
+- (CSGetBankInfosByRoomIdBuilder*) mergeFrom:(CSGetBankInfosByRoomId*) other {
+  if (other == [CSGetBankInfosByRoomId defaultInstance]) {
+    return self;
+  }
+  if (other.hasUuid) {
+    [self setUuid:other.uuid];
+  }
+  if (other.hasLGameRoomId) {
+    [self setLGameRoomId:other.lGameRoomId];
+  }
+  [self mergeUnknownFields:other.unknownFields];
+  return self;
+}
+- (CSGetBankInfosByRoomIdBuilder*) mergeFromCodedInputStream:(PBCodedInputStream*) input {
+  return [self mergeFromCodedInputStream:input extensionRegistry:[PBExtensionRegistry emptyRegistry]];
+}
+- (CSGetBankInfosByRoomIdBuilder*) mergeFromCodedInputStream:(PBCodedInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry {
+  PBUnknownFieldSetBuilder* unknownFields = [PBUnknownFieldSet builderWithUnknownFields:self.unknownFields];
+  while (YES) {
+    SInt32 tag = [input readTag];
+    switch (tag) {
+      case 0:
+        [self setUnknownFields:[unknownFields build]];
+        return self;
+      default: {
+        if (![self parseUnknownField:input unknownFields:unknownFields extensionRegistry:extensionRegistry tag:tag]) {
+          [self setUnknownFields:[unknownFields build]];
+          return self;
+        }
+        break;
+      }
+      case 8: {
+        [self setUuid:[input readInt64]];
+        break;
+      }
+      case 16: {
+        [self setLGameRoomId:[input readInt64]];
+        break;
+      }
+    }
+  }
+}
+- (BOOL) hasUuid {
+  return result.hasUuid;
+}
+- (SInt64) uuid {
+  return result.uuid;
+}
+- (CSGetBankInfosByRoomIdBuilder*) setUuid:(SInt64) value {
+  result.hasUuid = YES;
+  result.uuid = value;
+  return self;
+}
+- (CSGetBankInfosByRoomIdBuilder*) clearUuid {
+  result.hasUuid = NO;
+  result.uuid = 0L;
+  return self;
+}
+- (BOOL) hasLGameRoomId {
+  return result.hasLGameRoomId;
+}
+- (SInt64) lGameRoomId {
+  return result.lGameRoomId;
+}
+- (CSGetBankInfosByRoomIdBuilder*) setLGameRoomId:(SInt64) value {
+  result.hasLGameRoomId = YES;
+  result.lGameRoomId = value;
+  return self;
+}
+- (CSGetBankInfosByRoomIdBuilder*) clearLGameRoomId {
+  result.hasLGameRoomId = NO;
+  result.lGameRoomId = 0L;
+  return self;
+}
+@end
+
+@interface SCGetBankInfosByRoomIdRsp ()
+@property ERROR_CODE_TYPE eErrCode;
+@property (strong) CowBoyGameRoomBankInfos* stCowBoyGameRoomBankInfos;
+@property (strong) CowBoyUserGameInfoNet* stSelfCowBoyUserGameInfoNet;
+@end
+
+@implementation SCGetBankInfosByRoomIdRsp
+
+- (BOOL) hasEErrCode {
+  return !!hasEErrCode_;
+}
+- (void) setHasEErrCode:(BOOL) value_ {
+  hasEErrCode_ = !!value_;
+}
+@synthesize eErrCode;
+- (BOOL) hasStCowBoyGameRoomBankInfos {
+  return !!hasStCowBoyGameRoomBankInfos_;
+}
+- (void) setHasStCowBoyGameRoomBankInfos:(BOOL) value_ {
+  hasStCowBoyGameRoomBankInfos_ = !!value_;
+}
+@synthesize stCowBoyGameRoomBankInfos;
+- (BOOL) hasStSelfCowBoyUserGameInfoNet {
+  return !!hasStSelfCowBoyUserGameInfoNet_;
+}
+- (void) setHasStSelfCowBoyUserGameInfoNet:(BOOL) value_ {
+  hasStSelfCowBoyUserGameInfoNet_ = !!value_;
+}
+@synthesize stSelfCowBoyUserGameInfoNet;
+- (id) init {
+  if ((self = [super init])) {
+    self.eErrCode = ERROR_CODE_TYPEErrorCodeTypeSuccess;
+    self.stCowBoyGameRoomBankInfos = [CowBoyGameRoomBankInfos defaultInstance];
+    self.stSelfCowBoyUserGameInfoNet = [CowBoyUserGameInfoNet defaultInstance];
+  }
+  return self;
+}
+static SCGetBankInfosByRoomIdRsp* defaultSCGetBankInfosByRoomIdRspInstance = nil;
++ (void) initialize {
+  if (self == [SCGetBankInfosByRoomIdRsp class]) {
+    defaultSCGetBankInfosByRoomIdRspInstance = [[SCGetBankInfosByRoomIdRsp alloc] init];
+  }
+}
++ (SCGetBankInfosByRoomIdRsp*) defaultInstance {
+  return defaultSCGetBankInfosByRoomIdRspInstance;
+}
+- (SCGetBankInfosByRoomIdRsp*) defaultInstance {
+  return defaultSCGetBankInfosByRoomIdRspInstance;
+}
+- (BOOL) isInitialized {
+  if (!self.hasEErrCode) {
+    return NO;
+  }
+  if (self.hasStCowBoyGameRoomBankInfos) {
+    if (!self.stCowBoyGameRoomBankInfos.isInitialized) {
+      return NO;
+    }
+  }
+  if (self.hasStSelfCowBoyUserGameInfoNet) {
+    if (!self.stSelfCowBoyUserGameInfoNet.isInitialized) {
+      return NO;
+    }
+  }
+  return YES;
+}
+- (void) writeToCodedOutputStream:(PBCodedOutputStream*) output {
+  if (self.hasEErrCode) {
+    [output writeEnum:1 value:self.eErrCode];
+  }
+  if (self.hasStCowBoyGameRoomBankInfos) {
+    [output writeMessage:2 value:self.stCowBoyGameRoomBankInfos];
+  }
+  if (self.hasStSelfCowBoyUserGameInfoNet) {
+    [output writeMessage:3 value:self.stSelfCowBoyUserGameInfoNet];
+  }
+  [self.unknownFields writeToCodedOutputStream:output];
+}
+- (SInt32) serializedSize {
+  __block SInt32 size_ = memoizedSerializedSize;
+  if (size_ != -1) {
+    return size_;
+  }
+
+  size_ = 0;
+  if (self.hasEErrCode) {
+    size_ += computeEnumSize(1, self.eErrCode);
+  }
+  if (self.hasStCowBoyGameRoomBankInfos) {
+    size_ += computeMessageSize(2, self.stCowBoyGameRoomBankInfos);
+  }
+  if (self.hasStSelfCowBoyUserGameInfoNet) {
+    size_ += computeMessageSize(3, self.stSelfCowBoyUserGameInfoNet);
+  }
+  size_ += self.unknownFields.serializedSize;
+  memoizedSerializedSize = size_;
+  return size_;
+}
++ (SCGetBankInfosByRoomIdRsp*) parseFromData:(NSData*) data {
+  return (SCGetBankInfosByRoomIdRsp*)[[[SCGetBankInfosByRoomIdRsp builder] mergeFromData:data] build];
+}
++ (SCGetBankInfosByRoomIdRsp*) parseFromData:(NSData*) data extensionRegistry:(PBExtensionRegistry*) extensionRegistry {
+  return (SCGetBankInfosByRoomIdRsp*)[[[SCGetBankInfosByRoomIdRsp builder] mergeFromData:data extensionRegistry:extensionRegistry] build];
+}
++ (SCGetBankInfosByRoomIdRsp*) parseFromInputStream:(NSInputStream*) input {
+  return (SCGetBankInfosByRoomIdRsp*)[[[SCGetBankInfosByRoomIdRsp builder] mergeFromInputStream:input] build];
+}
++ (SCGetBankInfosByRoomIdRsp*) parseFromInputStream:(NSInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry {
+  return (SCGetBankInfosByRoomIdRsp*)[[[SCGetBankInfosByRoomIdRsp builder] mergeFromInputStream:input extensionRegistry:extensionRegistry] build];
+}
++ (SCGetBankInfosByRoomIdRsp*) parseFromCodedInputStream:(PBCodedInputStream*) input {
+  return (SCGetBankInfosByRoomIdRsp*)[[[SCGetBankInfosByRoomIdRsp builder] mergeFromCodedInputStream:input] build];
+}
++ (SCGetBankInfosByRoomIdRsp*) parseFromCodedInputStream:(PBCodedInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry {
+  return (SCGetBankInfosByRoomIdRsp*)[[[SCGetBankInfosByRoomIdRsp builder] mergeFromCodedInputStream:input extensionRegistry:extensionRegistry] build];
+}
++ (SCGetBankInfosByRoomIdRspBuilder*) builder {
+  return [[SCGetBankInfosByRoomIdRspBuilder alloc] init];
+}
++ (SCGetBankInfosByRoomIdRspBuilder*) builderWithPrototype:(SCGetBankInfosByRoomIdRsp*) prototype {
+  return [[SCGetBankInfosByRoomIdRsp builder] mergeFrom:prototype];
+}
+- (SCGetBankInfosByRoomIdRspBuilder*) builder {
+  return [SCGetBankInfosByRoomIdRsp builder];
+}
+- (SCGetBankInfosByRoomIdRspBuilder*) toBuilder {
+  return [SCGetBankInfosByRoomIdRsp builderWithPrototype:self];
+}
+- (void) writeDescriptionTo:(NSMutableString*) output withIndent:(NSString*) indent {
+  if (self.hasEErrCode) {
+    [output appendFormat:@"%@%@: %d\n", indent, @"eErrCode", self.eErrCode];
+  }
+  if (self.hasStCowBoyGameRoomBankInfos) {
+    [output appendFormat:@"%@%@ {\n", indent, @"stCowBoyGameRoomBankInfos"];
+    [self.stCowBoyGameRoomBankInfos writeDescriptionTo:output
+                         withIndent:[NSString stringWithFormat:@"%@  ", indent]];
+    [output appendFormat:@"%@}\n", indent];
+  }
+  if (self.hasStSelfCowBoyUserGameInfoNet) {
+    [output appendFormat:@"%@%@ {\n", indent, @"stSelfCowBoyUserGameInfoNet"];
+    [self.stSelfCowBoyUserGameInfoNet writeDescriptionTo:output
+                         withIndent:[NSString stringWithFormat:@"%@  ", indent]];
+    [output appendFormat:@"%@}\n", indent];
+  }
+  [self.unknownFields writeDescriptionTo:output withIndent:indent];
+}
+- (BOOL) isEqual:(id)other {
+  if (other == self) {
+    return YES;
+  }
+  if (![other isKindOfClass:[SCGetBankInfosByRoomIdRsp class]]) {
+    return NO;
+  }
+  SCGetBankInfosByRoomIdRsp *otherMessage = other;
+  return
+      self.hasEErrCode == otherMessage.hasEErrCode &&
+      (!self.hasEErrCode || self.eErrCode == otherMessage.eErrCode) &&
+      self.hasStCowBoyGameRoomBankInfos == otherMessage.hasStCowBoyGameRoomBankInfos &&
+      (!self.hasStCowBoyGameRoomBankInfos || [self.stCowBoyGameRoomBankInfos isEqual:otherMessage.stCowBoyGameRoomBankInfos]) &&
+      self.hasStSelfCowBoyUserGameInfoNet == otherMessage.hasStSelfCowBoyUserGameInfoNet &&
+      (!self.hasStSelfCowBoyUserGameInfoNet || [self.stSelfCowBoyUserGameInfoNet isEqual:otherMessage.stSelfCowBoyUserGameInfoNet]) &&
+      (self.unknownFields == otherMessage.unknownFields || (self.unknownFields != nil && [self.unknownFields isEqual:otherMessage.unknownFields]));
+}
+- (NSUInteger) hash {
+  __block NSUInteger hashCode = 7;
+  if (self.hasEErrCode) {
+    hashCode = hashCode * 31 + self.eErrCode;
+  }
+  if (self.hasStCowBoyGameRoomBankInfos) {
+    hashCode = hashCode * 31 + [self.stCowBoyGameRoomBankInfos hash];
+  }
+  if (self.hasStSelfCowBoyUserGameInfoNet) {
+    hashCode = hashCode * 31 + [self.stSelfCowBoyUserGameInfoNet hash];
+  }
+  hashCode = hashCode * 31 + [self.unknownFields hash];
+  return hashCode;
+}
+@end
+
+@interface SCGetBankInfosByRoomIdRspBuilder()
+@property (strong) SCGetBankInfosByRoomIdRsp* result;
+@end
+
+@implementation SCGetBankInfosByRoomIdRspBuilder
+@synthesize result;
+- (id) init {
+  if ((self = [super init])) {
+    self.result = [[SCGetBankInfosByRoomIdRsp alloc] init];
+  }
+  return self;
+}
+- (PBGeneratedMessage*) internalGetResult {
+  return result;
+}
+- (SCGetBankInfosByRoomIdRspBuilder*) clear {
+  self.result = [[SCGetBankInfosByRoomIdRsp alloc] init];
+  return self;
+}
+- (SCGetBankInfosByRoomIdRspBuilder*) clone {
+  return [SCGetBankInfosByRoomIdRsp builderWithPrototype:result];
+}
+- (SCGetBankInfosByRoomIdRsp*) defaultInstance {
+  return [SCGetBankInfosByRoomIdRsp defaultInstance];
+}
+- (SCGetBankInfosByRoomIdRsp*) build {
+  [self checkInitialized];
+  return [self buildPartial];
+}
+- (SCGetBankInfosByRoomIdRsp*) buildPartial {
+  SCGetBankInfosByRoomIdRsp* returnMe = result;
+  self.result = nil;
+  return returnMe;
+}
+- (SCGetBankInfosByRoomIdRspBuilder*) mergeFrom:(SCGetBankInfosByRoomIdRsp*) other {
+  if (other == [SCGetBankInfosByRoomIdRsp defaultInstance]) {
+    return self;
+  }
+  if (other.hasEErrCode) {
+    [self setEErrCode:other.eErrCode];
+  }
+  if (other.hasStCowBoyGameRoomBankInfos) {
+    [self mergeStCowBoyGameRoomBankInfos:other.stCowBoyGameRoomBankInfos];
+  }
+  if (other.hasStSelfCowBoyUserGameInfoNet) {
+    [self mergeStSelfCowBoyUserGameInfoNet:other.stSelfCowBoyUserGameInfoNet];
+  }
+  [self mergeUnknownFields:other.unknownFields];
+  return self;
+}
+- (SCGetBankInfosByRoomIdRspBuilder*) mergeFromCodedInputStream:(PBCodedInputStream*) input {
+  return [self mergeFromCodedInputStream:input extensionRegistry:[PBExtensionRegistry emptyRegistry]];
+}
+- (SCGetBankInfosByRoomIdRspBuilder*) mergeFromCodedInputStream:(PBCodedInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry {
+  PBUnknownFieldSetBuilder* unknownFields = [PBUnknownFieldSet builderWithUnknownFields:self.unknownFields];
+  while (YES) {
+    SInt32 tag = [input readTag];
+    switch (tag) {
+      case 0:
+        [self setUnknownFields:[unknownFields build]];
+        return self;
+      default: {
+        if (![self parseUnknownField:input unknownFields:unknownFields extensionRegistry:extensionRegistry tag:tag]) {
+          [self setUnknownFields:[unknownFields build]];
+          return self;
+        }
+        break;
+      }
+      case 8: {
+        ERROR_CODE_TYPE value = (ERROR_CODE_TYPE)[input readEnum];
+        if (ERROR_CODE_TYPEIsValidValue(value)) {
+          [self setEErrCode:value];
+        } else {
+          [unknownFields mergeVarintField:1 value:value];
+        }
+        break;
+      }
+      case 18: {
+        CowBoyGameRoomBankInfosBuilder* subBuilder = [CowBoyGameRoomBankInfos builder];
+        if (self.hasStCowBoyGameRoomBankInfos) {
+          [subBuilder mergeFrom:self.stCowBoyGameRoomBankInfos];
+        }
+        [input readMessage:subBuilder extensionRegistry:extensionRegistry];
+        [self setStCowBoyGameRoomBankInfos:[subBuilder buildPartial]];
+        break;
+      }
+      case 26: {
+        CowBoyUserGameInfoNetBuilder* subBuilder = [CowBoyUserGameInfoNet builder];
+        if (self.hasStSelfCowBoyUserGameInfoNet) {
+          [subBuilder mergeFrom:self.stSelfCowBoyUserGameInfoNet];
+        }
+        [input readMessage:subBuilder extensionRegistry:extensionRegistry];
+        [self setStSelfCowBoyUserGameInfoNet:[subBuilder buildPartial]];
+        break;
+      }
+    }
+  }
+}
+- (BOOL) hasEErrCode {
+  return result.hasEErrCode;
+}
+- (ERROR_CODE_TYPE) eErrCode {
+  return result.eErrCode;
+}
+- (SCGetBankInfosByRoomIdRspBuilder*) setEErrCode:(ERROR_CODE_TYPE) value {
+  result.hasEErrCode = YES;
+  result.eErrCode = value;
+  return self;
+}
+- (SCGetBankInfosByRoomIdRspBuilder*) clearEErrCode {
+  result.hasEErrCode = NO;
+  result.eErrCode = ERROR_CODE_TYPEErrorCodeTypeSuccess;
+  return self;
+}
+- (BOOL) hasStCowBoyGameRoomBankInfos {
+  return result.hasStCowBoyGameRoomBankInfos;
+}
+- (CowBoyGameRoomBankInfos*) stCowBoyGameRoomBankInfos {
+  return result.stCowBoyGameRoomBankInfos;
+}
+- (SCGetBankInfosByRoomIdRspBuilder*) setStCowBoyGameRoomBankInfos:(CowBoyGameRoomBankInfos*) value {
+  result.hasStCowBoyGameRoomBankInfos = YES;
+  result.stCowBoyGameRoomBankInfos = value;
+  return self;
+}
+- (SCGetBankInfosByRoomIdRspBuilder*) setStCowBoyGameRoomBankInfosBuilder:(CowBoyGameRoomBankInfosBuilder*) builderForValue {
+  return [self setStCowBoyGameRoomBankInfos:[builderForValue build]];
+}
+- (SCGetBankInfosByRoomIdRspBuilder*) mergeStCowBoyGameRoomBankInfos:(CowBoyGameRoomBankInfos*) value {
+  if (result.hasStCowBoyGameRoomBankInfos &&
+      result.stCowBoyGameRoomBankInfos != [CowBoyGameRoomBankInfos defaultInstance]) {
+    result.stCowBoyGameRoomBankInfos =
+      [[[CowBoyGameRoomBankInfos builderWithPrototype:result.stCowBoyGameRoomBankInfos] mergeFrom:value] buildPartial];
+  } else {
+    result.stCowBoyGameRoomBankInfos = value;
+  }
+  result.hasStCowBoyGameRoomBankInfos = YES;
+  return self;
+}
+- (SCGetBankInfosByRoomIdRspBuilder*) clearStCowBoyGameRoomBankInfos {
+  result.hasStCowBoyGameRoomBankInfos = NO;
+  result.stCowBoyGameRoomBankInfos = [CowBoyGameRoomBankInfos defaultInstance];
+  return self;
+}
+- (BOOL) hasStSelfCowBoyUserGameInfoNet {
+  return result.hasStSelfCowBoyUserGameInfoNet;
+}
+- (CowBoyUserGameInfoNet*) stSelfCowBoyUserGameInfoNet {
+  return result.stSelfCowBoyUserGameInfoNet;
+}
+- (SCGetBankInfosByRoomIdRspBuilder*) setStSelfCowBoyUserGameInfoNet:(CowBoyUserGameInfoNet*) value {
+  result.hasStSelfCowBoyUserGameInfoNet = YES;
+  result.stSelfCowBoyUserGameInfoNet = value;
+  return self;
+}
+- (SCGetBankInfosByRoomIdRspBuilder*) setStSelfCowBoyUserGameInfoNetBuilder:(CowBoyUserGameInfoNetBuilder*) builderForValue {
+  return [self setStSelfCowBoyUserGameInfoNet:[builderForValue build]];
+}
+- (SCGetBankInfosByRoomIdRspBuilder*) mergeStSelfCowBoyUserGameInfoNet:(CowBoyUserGameInfoNet*) value {
+  if (result.hasStSelfCowBoyUserGameInfoNet &&
+      result.stSelfCowBoyUserGameInfoNet != [CowBoyUserGameInfoNet defaultInstance]) {
+    result.stSelfCowBoyUserGameInfoNet =
+      [[[CowBoyUserGameInfoNet builderWithPrototype:result.stSelfCowBoyUserGameInfoNet] mergeFrom:value] buildPartial];
+  } else {
+    result.stSelfCowBoyUserGameInfoNet = value;
+  }
+  result.hasStSelfCowBoyUserGameInfoNet = YES;
+  return self;
+}
+- (SCGetBankInfosByRoomIdRspBuilder*) clearStSelfCowBoyUserGameInfoNet {
+  result.hasStSelfCowBoyUserGameInfoNet = NO;
+  result.stSelfCowBoyUserGameInfoNet = [CowBoyUserGameInfoNet defaultInstance];
+  return self;
+}
+@end
+
+@interface CSCallBank ()
+@property SInt64 uuid;
+@property SInt64 lGameRoomId;
+@property (strong) CowBoyQueuedBankInfo* stCowBoyQueuedBankInfo;
+@end
+
+@implementation CSCallBank
+
+- (BOOL) hasUuid {
+  return !!hasUuid_;
+}
+- (void) setHasUuid:(BOOL) value_ {
+  hasUuid_ = !!value_;
+}
+@synthesize uuid;
+- (BOOL) hasLGameRoomId {
+  return !!hasLGameRoomId_;
+}
+- (void) setHasLGameRoomId:(BOOL) value_ {
+  hasLGameRoomId_ = !!value_;
+}
+@synthesize lGameRoomId;
+- (BOOL) hasStCowBoyQueuedBankInfo {
+  return !!hasStCowBoyQueuedBankInfo_;
+}
+- (void) setHasStCowBoyQueuedBankInfo:(BOOL) value_ {
+  hasStCowBoyQueuedBankInfo_ = !!value_;
+}
+@synthesize stCowBoyQueuedBankInfo;
+- (id) init {
+  if ((self = [super init])) {
+    self.uuid = 0L;
+    self.lGameRoomId = 0L;
+    self.stCowBoyQueuedBankInfo = [CowBoyQueuedBankInfo defaultInstance];
+  }
+  return self;
+}
+static CSCallBank* defaultCSCallBankInstance = nil;
++ (void) initialize {
+  if (self == [CSCallBank class]) {
+    defaultCSCallBankInstance = [[CSCallBank alloc] init];
+  }
+}
++ (CSCallBank*) defaultInstance {
+  return defaultCSCallBankInstance;
+}
+- (CSCallBank*) defaultInstance {
+  return defaultCSCallBankInstance;
+}
+- (BOOL) isInitialized {
+  if (!self.hasUuid) {
+    return NO;
+  }
+  if (!self.hasLGameRoomId) {
+    return NO;
+  }
+  if (!self.hasStCowBoyQueuedBankInfo) {
+    return NO;
+  }
+  if (!self.stCowBoyQueuedBankInfo.isInitialized) {
+    return NO;
+  }
+  return YES;
+}
+- (void) writeToCodedOutputStream:(PBCodedOutputStream*) output {
+  if (self.hasUuid) {
+    [output writeInt64:1 value:self.uuid];
+  }
+  if (self.hasLGameRoomId) {
+    [output writeInt64:2 value:self.lGameRoomId];
+  }
+  if (self.hasStCowBoyQueuedBankInfo) {
+    [output writeMessage:3 value:self.stCowBoyQueuedBankInfo];
+  }
+  [self.unknownFields writeToCodedOutputStream:output];
+}
+- (SInt32) serializedSize {
+  __block SInt32 size_ = memoizedSerializedSize;
+  if (size_ != -1) {
+    return size_;
+  }
+
+  size_ = 0;
+  if (self.hasUuid) {
+    size_ += computeInt64Size(1, self.uuid);
+  }
+  if (self.hasLGameRoomId) {
+    size_ += computeInt64Size(2, self.lGameRoomId);
+  }
+  if (self.hasStCowBoyQueuedBankInfo) {
+    size_ += computeMessageSize(3, self.stCowBoyQueuedBankInfo);
+  }
+  size_ += self.unknownFields.serializedSize;
+  memoizedSerializedSize = size_;
+  return size_;
+}
++ (CSCallBank*) parseFromData:(NSData*) data {
+  return (CSCallBank*)[[[CSCallBank builder] mergeFromData:data] build];
+}
++ (CSCallBank*) parseFromData:(NSData*) data extensionRegistry:(PBExtensionRegistry*) extensionRegistry {
+  return (CSCallBank*)[[[CSCallBank builder] mergeFromData:data extensionRegistry:extensionRegistry] build];
+}
++ (CSCallBank*) parseFromInputStream:(NSInputStream*) input {
+  return (CSCallBank*)[[[CSCallBank builder] mergeFromInputStream:input] build];
+}
++ (CSCallBank*) parseFromInputStream:(NSInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry {
+  return (CSCallBank*)[[[CSCallBank builder] mergeFromInputStream:input extensionRegistry:extensionRegistry] build];
+}
++ (CSCallBank*) parseFromCodedInputStream:(PBCodedInputStream*) input {
+  return (CSCallBank*)[[[CSCallBank builder] mergeFromCodedInputStream:input] build];
+}
++ (CSCallBank*) parseFromCodedInputStream:(PBCodedInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry {
+  return (CSCallBank*)[[[CSCallBank builder] mergeFromCodedInputStream:input extensionRegistry:extensionRegistry] build];
+}
++ (CSCallBankBuilder*) builder {
+  return [[CSCallBankBuilder alloc] init];
+}
++ (CSCallBankBuilder*) builderWithPrototype:(CSCallBank*) prototype {
+  return [[CSCallBank builder] mergeFrom:prototype];
+}
+- (CSCallBankBuilder*) builder {
+  return [CSCallBank builder];
+}
+- (CSCallBankBuilder*) toBuilder {
+  return [CSCallBank builderWithPrototype:self];
+}
+- (void) writeDescriptionTo:(NSMutableString*) output withIndent:(NSString*) indent {
+  if (self.hasUuid) {
+    [output appendFormat:@"%@%@: %@\n", indent, @"uuid", [NSNumber numberWithLongLong:self.uuid]];
+  }
+  if (self.hasLGameRoomId) {
+    [output appendFormat:@"%@%@: %@\n", indent, @"lGameRoomId", [NSNumber numberWithLongLong:self.lGameRoomId]];
+  }
+  if (self.hasStCowBoyQueuedBankInfo) {
+    [output appendFormat:@"%@%@ {\n", indent, @"stCowBoyQueuedBankInfo"];
+    [self.stCowBoyQueuedBankInfo writeDescriptionTo:output
+                         withIndent:[NSString stringWithFormat:@"%@  ", indent]];
+    [output appendFormat:@"%@}\n", indent];
+  }
+  [self.unknownFields writeDescriptionTo:output withIndent:indent];
+}
+- (BOOL) isEqual:(id)other {
+  if (other == self) {
+    return YES;
+  }
+  if (![other isKindOfClass:[CSCallBank class]]) {
+    return NO;
+  }
+  CSCallBank *otherMessage = other;
+  return
+      self.hasUuid == otherMessage.hasUuid &&
+      (!self.hasUuid || self.uuid == otherMessage.uuid) &&
+      self.hasLGameRoomId == otherMessage.hasLGameRoomId &&
+      (!self.hasLGameRoomId || self.lGameRoomId == otherMessage.lGameRoomId) &&
+      self.hasStCowBoyQueuedBankInfo == otherMessage.hasStCowBoyQueuedBankInfo &&
+      (!self.hasStCowBoyQueuedBankInfo || [self.stCowBoyQueuedBankInfo isEqual:otherMessage.stCowBoyQueuedBankInfo]) &&
+      (self.unknownFields == otherMessage.unknownFields || (self.unknownFields != nil && [self.unknownFields isEqual:otherMessage.unknownFields]));
+}
+- (NSUInteger) hash {
+  __block NSUInteger hashCode = 7;
+  if (self.hasUuid) {
+    hashCode = hashCode * 31 + [[NSNumber numberWithLongLong:self.uuid] hash];
+  }
+  if (self.hasLGameRoomId) {
+    hashCode = hashCode * 31 + [[NSNumber numberWithLongLong:self.lGameRoomId] hash];
+  }
+  if (self.hasStCowBoyQueuedBankInfo) {
+    hashCode = hashCode * 31 + [self.stCowBoyQueuedBankInfo hash];
+  }
+  hashCode = hashCode * 31 + [self.unknownFields hash];
+  return hashCode;
+}
+@end
+
+@interface CSCallBankBuilder()
+@property (strong) CSCallBank* result;
+@end
+
+@implementation CSCallBankBuilder
+@synthesize result;
+- (id) init {
+  if ((self = [super init])) {
+    self.result = [[CSCallBank alloc] init];
+  }
+  return self;
+}
+- (PBGeneratedMessage*) internalGetResult {
+  return result;
+}
+- (CSCallBankBuilder*) clear {
+  self.result = [[CSCallBank alloc] init];
+  return self;
+}
+- (CSCallBankBuilder*) clone {
+  return [CSCallBank builderWithPrototype:result];
+}
+- (CSCallBank*) defaultInstance {
+  return [CSCallBank defaultInstance];
+}
+- (CSCallBank*) build {
+  [self checkInitialized];
+  return [self buildPartial];
+}
+- (CSCallBank*) buildPartial {
+  CSCallBank* returnMe = result;
+  self.result = nil;
+  return returnMe;
+}
+- (CSCallBankBuilder*) mergeFrom:(CSCallBank*) other {
+  if (other == [CSCallBank defaultInstance]) {
+    return self;
+  }
+  if (other.hasUuid) {
+    [self setUuid:other.uuid];
+  }
+  if (other.hasLGameRoomId) {
+    [self setLGameRoomId:other.lGameRoomId];
+  }
+  if (other.hasStCowBoyQueuedBankInfo) {
+    [self mergeStCowBoyQueuedBankInfo:other.stCowBoyQueuedBankInfo];
+  }
+  [self mergeUnknownFields:other.unknownFields];
+  return self;
+}
+- (CSCallBankBuilder*) mergeFromCodedInputStream:(PBCodedInputStream*) input {
+  return [self mergeFromCodedInputStream:input extensionRegistry:[PBExtensionRegistry emptyRegistry]];
+}
+- (CSCallBankBuilder*) mergeFromCodedInputStream:(PBCodedInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry {
+  PBUnknownFieldSetBuilder* unknownFields = [PBUnknownFieldSet builderWithUnknownFields:self.unknownFields];
+  while (YES) {
+    SInt32 tag = [input readTag];
+    switch (tag) {
+      case 0:
+        [self setUnknownFields:[unknownFields build]];
+        return self;
+      default: {
+        if (![self parseUnknownField:input unknownFields:unknownFields extensionRegistry:extensionRegistry tag:tag]) {
+          [self setUnknownFields:[unknownFields build]];
+          return self;
+        }
+        break;
+      }
+      case 8: {
+        [self setUuid:[input readInt64]];
+        break;
+      }
+      case 16: {
+        [self setLGameRoomId:[input readInt64]];
+        break;
+      }
+      case 26: {
+        CowBoyQueuedBankInfoBuilder* subBuilder = [CowBoyQueuedBankInfo builder];
+        if (self.hasStCowBoyQueuedBankInfo) {
+          [subBuilder mergeFrom:self.stCowBoyQueuedBankInfo];
+        }
+        [input readMessage:subBuilder extensionRegistry:extensionRegistry];
+        [self setStCowBoyQueuedBankInfo:[subBuilder buildPartial]];
+        break;
+      }
+    }
+  }
+}
+- (BOOL) hasUuid {
+  return result.hasUuid;
+}
+- (SInt64) uuid {
+  return result.uuid;
+}
+- (CSCallBankBuilder*) setUuid:(SInt64) value {
+  result.hasUuid = YES;
+  result.uuid = value;
+  return self;
+}
+- (CSCallBankBuilder*) clearUuid {
+  result.hasUuid = NO;
+  result.uuid = 0L;
+  return self;
+}
+- (BOOL) hasLGameRoomId {
+  return result.hasLGameRoomId;
+}
+- (SInt64) lGameRoomId {
+  return result.lGameRoomId;
+}
+- (CSCallBankBuilder*) setLGameRoomId:(SInt64) value {
+  result.hasLGameRoomId = YES;
+  result.lGameRoomId = value;
+  return self;
+}
+- (CSCallBankBuilder*) clearLGameRoomId {
+  result.hasLGameRoomId = NO;
+  result.lGameRoomId = 0L;
+  return self;
+}
+- (BOOL) hasStCowBoyQueuedBankInfo {
+  return result.hasStCowBoyQueuedBankInfo;
+}
+- (CowBoyQueuedBankInfo*) stCowBoyQueuedBankInfo {
+  return result.stCowBoyQueuedBankInfo;
+}
+- (CSCallBankBuilder*) setStCowBoyQueuedBankInfo:(CowBoyQueuedBankInfo*) value {
+  result.hasStCowBoyQueuedBankInfo = YES;
+  result.stCowBoyQueuedBankInfo = value;
+  return self;
+}
+- (CSCallBankBuilder*) setStCowBoyQueuedBankInfoBuilder:(CowBoyQueuedBankInfoBuilder*) builderForValue {
+  return [self setStCowBoyQueuedBankInfo:[builderForValue build]];
+}
+- (CSCallBankBuilder*) mergeStCowBoyQueuedBankInfo:(CowBoyQueuedBankInfo*) value {
+  if (result.hasStCowBoyQueuedBankInfo &&
+      result.stCowBoyQueuedBankInfo != [CowBoyQueuedBankInfo defaultInstance]) {
+    result.stCowBoyQueuedBankInfo =
+      [[[CowBoyQueuedBankInfo builderWithPrototype:result.stCowBoyQueuedBankInfo] mergeFrom:value] buildPartial];
+  } else {
+    result.stCowBoyQueuedBankInfo = value;
+  }
+  result.hasStCowBoyQueuedBankInfo = YES;
+  return self;
+}
+- (CSCallBankBuilder*) clearStCowBoyQueuedBankInfo {
+  result.hasStCowBoyQueuedBankInfo = NO;
+  result.stCowBoyQueuedBankInfo = [CowBoyQueuedBankInfo defaultInstance];
+  return self;
+}
+@end
+
+@interface SCCallBankRsp ()
+@property ERROR_CODE_TYPE eErrCode;
+@property SInt64 uuid;
+@property SInt64 lGameRoomId;
+@property (strong) CowBoyGameRoomBankInfos* stCowBoyGameRoomBankInfos;
+@property (strong) CowBoyUserGameInfoNet* stSelfCowBoyUserGameInfoNet;
+@end
+
+@implementation SCCallBankRsp
+
+- (BOOL) hasEErrCode {
+  return !!hasEErrCode_;
+}
+- (void) setHasEErrCode:(BOOL) value_ {
+  hasEErrCode_ = !!value_;
+}
+@synthesize eErrCode;
+- (BOOL) hasUuid {
+  return !!hasUuid_;
+}
+- (void) setHasUuid:(BOOL) value_ {
+  hasUuid_ = !!value_;
+}
+@synthesize uuid;
+- (BOOL) hasLGameRoomId {
+  return !!hasLGameRoomId_;
+}
+- (void) setHasLGameRoomId:(BOOL) value_ {
+  hasLGameRoomId_ = !!value_;
+}
+@synthesize lGameRoomId;
+- (BOOL) hasStCowBoyGameRoomBankInfos {
+  return !!hasStCowBoyGameRoomBankInfos_;
+}
+- (void) setHasStCowBoyGameRoomBankInfos:(BOOL) value_ {
+  hasStCowBoyGameRoomBankInfos_ = !!value_;
+}
+@synthesize stCowBoyGameRoomBankInfos;
+- (BOOL) hasStSelfCowBoyUserGameInfoNet {
+  return !!hasStSelfCowBoyUserGameInfoNet_;
+}
+- (void) setHasStSelfCowBoyUserGameInfoNet:(BOOL) value_ {
+  hasStSelfCowBoyUserGameInfoNet_ = !!value_;
+}
+@synthesize stSelfCowBoyUserGameInfoNet;
+- (id) init {
+  if ((self = [super init])) {
+    self.eErrCode = ERROR_CODE_TYPEErrorCodeTypeSuccess;
+    self.uuid = 0L;
+    self.lGameRoomId = 0L;
+    self.stCowBoyGameRoomBankInfos = [CowBoyGameRoomBankInfos defaultInstance];
+    self.stSelfCowBoyUserGameInfoNet = [CowBoyUserGameInfoNet defaultInstance];
+  }
+  return self;
+}
+static SCCallBankRsp* defaultSCCallBankRspInstance = nil;
++ (void) initialize {
+  if (self == [SCCallBankRsp class]) {
+    defaultSCCallBankRspInstance = [[SCCallBankRsp alloc] init];
+  }
+}
++ (SCCallBankRsp*) defaultInstance {
+  return defaultSCCallBankRspInstance;
+}
+- (SCCallBankRsp*) defaultInstance {
+  return defaultSCCallBankRspInstance;
+}
+- (BOOL) isInitialized {
+  if (!self.hasEErrCode) {
+    return NO;
+  }
+  if (self.hasStCowBoyGameRoomBankInfos) {
+    if (!self.stCowBoyGameRoomBankInfos.isInitialized) {
+      return NO;
+    }
+  }
+  if (self.hasStSelfCowBoyUserGameInfoNet) {
+    if (!self.stSelfCowBoyUserGameInfoNet.isInitialized) {
+      return NO;
+    }
+  }
+  return YES;
+}
+- (void) writeToCodedOutputStream:(PBCodedOutputStream*) output {
+  if (self.hasEErrCode) {
+    [output writeEnum:1 value:self.eErrCode];
+  }
+  if (self.hasUuid) {
+    [output writeInt64:2 value:self.uuid];
+  }
+  if (self.hasLGameRoomId) {
+    [output writeInt64:3 value:self.lGameRoomId];
+  }
+  if (self.hasStCowBoyGameRoomBankInfos) {
+    [output writeMessage:4 value:self.stCowBoyGameRoomBankInfos];
+  }
+  if (self.hasStSelfCowBoyUserGameInfoNet) {
+    [output writeMessage:5 value:self.stSelfCowBoyUserGameInfoNet];
+  }
+  [self.unknownFields writeToCodedOutputStream:output];
+}
+- (SInt32) serializedSize {
+  __block SInt32 size_ = memoizedSerializedSize;
+  if (size_ != -1) {
+    return size_;
+  }
+
+  size_ = 0;
+  if (self.hasEErrCode) {
+    size_ += computeEnumSize(1, self.eErrCode);
+  }
+  if (self.hasUuid) {
+    size_ += computeInt64Size(2, self.uuid);
+  }
+  if (self.hasLGameRoomId) {
+    size_ += computeInt64Size(3, self.lGameRoomId);
+  }
+  if (self.hasStCowBoyGameRoomBankInfos) {
+    size_ += computeMessageSize(4, self.stCowBoyGameRoomBankInfos);
+  }
+  if (self.hasStSelfCowBoyUserGameInfoNet) {
+    size_ += computeMessageSize(5, self.stSelfCowBoyUserGameInfoNet);
+  }
+  size_ += self.unknownFields.serializedSize;
+  memoizedSerializedSize = size_;
+  return size_;
+}
++ (SCCallBankRsp*) parseFromData:(NSData*) data {
+  return (SCCallBankRsp*)[[[SCCallBankRsp builder] mergeFromData:data] build];
+}
++ (SCCallBankRsp*) parseFromData:(NSData*) data extensionRegistry:(PBExtensionRegistry*) extensionRegistry {
+  return (SCCallBankRsp*)[[[SCCallBankRsp builder] mergeFromData:data extensionRegistry:extensionRegistry] build];
+}
++ (SCCallBankRsp*) parseFromInputStream:(NSInputStream*) input {
+  return (SCCallBankRsp*)[[[SCCallBankRsp builder] mergeFromInputStream:input] build];
+}
++ (SCCallBankRsp*) parseFromInputStream:(NSInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry {
+  return (SCCallBankRsp*)[[[SCCallBankRsp builder] mergeFromInputStream:input extensionRegistry:extensionRegistry] build];
+}
++ (SCCallBankRsp*) parseFromCodedInputStream:(PBCodedInputStream*) input {
+  return (SCCallBankRsp*)[[[SCCallBankRsp builder] mergeFromCodedInputStream:input] build];
+}
++ (SCCallBankRsp*) parseFromCodedInputStream:(PBCodedInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry {
+  return (SCCallBankRsp*)[[[SCCallBankRsp builder] mergeFromCodedInputStream:input extensionRegistry:extensionRegistry] build];
+}
++ (SCCallBankRspBuilder*) builder {
+  return [[SCCallBankRspBuilder alloc] init];
+}
++ (SCCallBankRspBuilder*) builderWithPrototype:(SCCallBankRsp*) prototype {
+  return [[SCCallBankRsp builder] mergeFrom:prototype];
+}
+- (SCCallBankRspBuilder*) builder {
+  return [SCCallBankRsp builder];
+}
+- (SCCallBankRspBuilder*) toBuilder {
+  return [SCCallBankRsp builderWithPrototype:self];
+}
+- (void) writeDescriptionTo:(NSMutableString*) output withIndent:(NSString*) indent {
+  if (self.hasEErrCode) {
+    [output appendFormat:@"%@%@: %d\n", indent, @"eErrCode", self.eErrCode];
+  }
+  if (self.hasUuid) {
+    [output appendFormat:@"%@%@: %@\n", indent, @"uuid", [NSNumber numberWithLongLong:self.uuid]];
+  }
+  if (self.hasLGameRoomId) {
+    [output appendFormat:@"%@%@: %@\n", indent, @"lGameRoomId", [NSNumber numberWithLongLong:self.lGameRoomId]];
+  }
+  if (self.hasStCowBoyGameRoomBankInfos) {
+    [output appendFormat:@"%@%@ {\n", indent, @"stCowBoyGameRoomBankInfos"];
+    [self.stCowBoyGameRoomBankInfos writeDescriptionTo:output
+                         withIndent:[NSString stringWithFormat:@"%@  ", indent]];
+    [output appendFormat:@"%@}\n", indent];
+  }
+  if (self.hasStSelfCowBoyUserGameInfoNet) {
+    [output appendFormat:@"%@%@ {\n", indent, @"stSelfCowBoyUserGameInfoNet"];
+    [self.stSelfCowBoyUserGameInfoNet writeDescriptionTo:output
+                         withIndent:[NSString stringWithFormat:@"%@  ", indent]];
+    [output appendFormat:@"%@}\n", indent];
+  }
+  [self.unknownFields writeDescriptionTo:output withIndent:indent];
+}
+- (BOOL) isEqual:(id)other {
+  if (other == self) {
+    return YES;
+  }
+  if (![other isKindOfClass:[SCCallBankRsp class]]) {
+    return NO;
+  }
+  SCCallBankRsp *otherMessage = other;
+  return
+      self.hasEErrCode == otherMessage.hasEErrCode &&
+      (!self.hasEErrCode || self.eErrCode == otherMessage.eErrCode) &&
+      self.hasUuid == otherMessage.hasUuid &&
+      (!self.hasUuid || self.uuid == otherMessage.uuid) &&
+      self.hasLGameRoomId == otherMessage.hasLGameRoomId &&
+      (!self.hasLGameRoomId || self.lGameRoomId == otherMessage.lGameRoomId) &&
+      self.hasStCowBoyGameRoomBankInfos == otherMessage.hasStCowBoyGameRoomBankInfos &&
+      (!self.hasStCowBoyGameRoomBankInfos || [self.stCowBoyGameRoomBankInfos isEqual:otherMessage.stCowBoyGameRoomBankInfos]) &&
+      self.hasStSelfCowBoyUserGameInfoNet == otherMessage.hasStSelfCowBoyUserGameInfoNet &&
+      (!self.hasStSelfCowBoyUserGameInfoNet || [self.stSelfCowBoyUserGameInfoNet isEqual:otherMessage.stSelfCowBoyUserGameInfoNet]) &&
+      (self.unknownFields == otherMessage.unknownFields || (self.unknownFields != nil && [self.unknownFields isEqual:otherMessage.unknownFields]));
+}
+- (NSUInteger) hash {
+  __block NSUInteger hashCode = 7;
+  if (self.hasEErrCode) {
+    hashCode = hashCode * 31 + self.eErrCode;
+  }
+  if (self.hasUuid) {
+    hashCode = hashCode * 31 + [[NSNumber numberWithLongLong:self.uuid] hash];
+  }
+  if (self.hasLGameRoomId) {
+    hashCode = hashCode * 31 + [[NSNumber numberWithLongLong:self.lGameRoomId] hash];
+  }
+  if (self.hasStCowBoyGameRoomBankInfos) {
+    hashCode = hashCode * 31 + [self.stCowBoyGameRoomBankInfos hash];
+  }
+  if (self.hasStSelfCowBoyUserGameInfoNet) {
+    hashCode = hashCode * 31 + [self.stSelfCowBoyUserGameInfoNet hash];
+  }
+  hashCode = hashCode * 31 + [self.unknownFields hash];
+  return hashCode;
+}
+@end
+
+@interface SCCallBankRspBuilder()
+@property (strong) SCCallBankRsp* result;
+@end
+
+@implementation SCCallBankRspBuilder
+@synthesize result;
+- (id) init {
+  if ((self = [super init])) {
+    self.result = [[SCCallBankRsp alloc] init];
+  }
+  return self;
+}
+- (PBGeneratedMessage*) internalGetResult {
+  return result;
+}
+- (SCCallBankRspBuilder*) clear {
+  self.result = [[SCCallBankRsp alloc] init];
+  return self;
+}
+- (SCCallBankRspBuilder*) clone {
+  return [SCCallBankRsp builderWithPrototype:result];
+}
+- (SCCallBankRsp*) defaultInstance {
+  return [SCCallBankRsp defaultInstance];
+}
+- (SCCallBankRsp*) build {
+  [self checkInitialized];
+  return [self buildPartial];
+}
+- (SCCallBankRsp*) buildPartial {
+  SCCallBankRsp* returnMe = result;
+  self.result = nil;
+  return returnMe;
+}
+- (SCCallBankRspBuilder*) mergeFrom:(SCCallBankRsp*) other {
+  if (other == [SCCallBankRsp defaultInstance]) {
+    return self;
+  }
+  if (other.hasEErrCode) {
+    [self setEErrCode:other.eErrCode];
+  }
+  if (other.hasUuid) {
+    [self setUuid:other.uuid];
+  }
+  if (other.hasLGameRoomId) {
+    [self setLGameRoomId:other.lGameRoomId];
+  }
+  if (other.hasStCowBoyGameRoomBankInfos) {
+    [self mergeStCowBoyGameRoomBankInfos:other.stCowBoyGameRoomBankInfos];
+  }
+  if (other.hasStSelfCowBoyUserGameInfoNet) {
+    [self mergeStSelfCowBoyUserGameInfoNet:other.stSelfCowBoyUserGameInfoNet];
+  }
+  [self mergeUnknownFields:other.unknownFields];
+  return self;
+}
+- (SCCallBankRspBuilder*) mergeFromCodedInputStream:(PBCodedInputStream*) input {
+  return [self mergeFromCodedInputStream:input extensionRegistry:[PBExtensionRegistry emptyRegistry]];
+}
+- (SCCallBankRspBuilder*) mergeFromCodedInputStream:(PBCodedInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry {
+  PBUnknownFieldSetBuilder* unknownFields = [PBUnknownFieldSet builderWithUnknownFields:self.unknownFields];
+  while (YES) {
+    SInt32 tag = [input readTag];
+    switch (tag) {
+      case 0:
+        [self setUnknownFields:[unknownFields build]];
+        return self;
+      default: {
+        if (![self parseUnknownField:input unknownFields:unknownFields extensionRegistry:extensionRegistry tag:tag]) {
+          [self setUnknownFields:[unknownFields build]];
+          return self;
+        }
+        break;
+      }
+      case 8: {
+        ERROR_CODE_TYPE value = (ERROR_CODE_TYPE)[input readEnum];
+        if (ERROR_CODE_TYPEIsValidValue(value)) {
+          [self setEErrCode:value];
+        } else {
+          [unknownFields mergeVarintField:1 value:value];
+        }
+        break;
+      }
+      case 16: {
+        [self setUuid:[input readInt64]];
+        break;
+      }
+      case 24: {
+        [self setLGameRoomId:[input readInt64]];
+        break;
+      }
+      case 34: {
+        CowBoyGameRoomBankInfosBuilder* subBuilder = [CowBoyGameRoomBankInfos builder];
+        if (self.hasStCowBoyGameRoomBankInfos) {
+          [subBuilder mergeFrom:self.stCowBoyGameRoomBankInfos];
+        }
+        [input readMessage:subBuilder extensionRegistry:extensionRegistry];
+        [self setStCowBoyGameRoomBankInfos:[subBuilder buildPartial]];
+        break;
+      }
+      case 42: {
+        CowBoyUserGameInfoNetBuilder* subBuilder = [CowBoyUserGameInfoNet builder];
+        if (self.hasStSelfCowBoyUserGameInfoNet) {
+          [subBuilder mergeFrom:self.stSelfCowBoyUserGameInfoNet];
+        }
+        [input readMessage:subBuilder extensionRegistry:extensionRegistry];
+        [self setStSelfCowBoyUserGameInfoNet:[subBuilder buildPartial]];
+        break;
+      }
+    }
+  }
+}
+- (BOOL) hasEErrCode {
+  return result.hasEErrCode;
+}
+- (ERROR_CODE_TYPE) eErrCode {
+  return result.eErrCode;
+}
+- (SCCallBankRspBuilder*) setEErrCode:(ERROR_CODE_TYPE) value {
+  result.hasEErrCode = YES;
+  result.eErrCode = value;
+  return self;
+}
+- (SCCallBankRspBuilder*) clearEErrCode {
+  result.hasEErrCode = NO;
+  result.eErrCode = ERROR_CODE_TYPEErrorCodeTypeSuccess;
+  return self;
+}
+- (BOOL) hasUuid {
+  return result.hasUuid;
+}
+- (SInt64) uuid {
+  return result.uuid;
+}
+- (SCCallBankRspBuilder*) setUuid:(SInt64) value {
+  result.hasUuid = YES;
+  result.uuid = value;
+  return self;
+}
+- (SCCallBankRspBuilder*) clearUuid {
+  result.hasUuid = NO;
+  result.uuid = 0L;
+  return self;
+}
+- (BOOL) hasLGameRoomId {
+  return result.hasLGameRoomId;
+}
+- (SInt64) lGameRoomId {
+  return result.lGameRoomId;
+}
+- (SCCallBankRspBuilder*) setLGameRoomId:(SInt64) value {
+  result.hasLGameRoomId = YES;
+  result.lGameRoomId = value;
+  return self;
+}
+- (SCCallBankRspBuilder*) clearLGameRoomId {
+  result.hasLGameRoomId = NO;
+  result.lGameRoomId = 0L;
+  return self;
+}
+- (BOOL) hasStCowBoyGameRoomBankInfos {
+  return result.hasStCowBoyGameRoomBankInfos;
+}
+- (CowBoyGameRoomBankInfos*) stCowBoyGameRoomBankInfos {
+  return result.stCowBoyGameRoomBankInfos;
+}
+- (SCCallBankRspBuilder*) setStCowBoyGameRoomBankInfos:(CowBoyGameRoomBankInfos*) value {
+  result.hasStCowBoyGameRoomBankInfos = YES;
+  result.stCowBoyGameRoomBankInfos = value;
+  return self;
+}
+- (SCCallBankRspBuilder*) setStCowBoyGameRoomBankInfosBuilder:(CowBoyGameRoomBankInfosBuilder*) builderForValue {
+  return [self setStCowBoyGameRoomBankInfos:[builderForValue build]];
+}
+- (SCCallBankRspBuilder*) mergeStCowBoyGameRoomBankInfos:(CowBoyGameRoomBankInfos*) value {
+  if (result.hasStCowBoyGameRoomBankInfos &&
+      result.stCowBoyGameRoomBankInfos != [CowBoyGameRoomBankInfos defaultInstance]) {
+    result.stCowBoyGameRoomBankInfos =
+      [[[CowBoyGameRoomBankInfos builderWithPrototype:result.stCowBoyGameRoomBankInfos] mergeFrom:value] buildPartial];
+  } else {
+    result.stCowBoyGameRoomBankInfos = value;
+  }
+  result.hasStCowBoyGameRoomBankInfos = YES;
+  return self;
+}
+- (SCCallBankRspBuilder*) clearStCowBoyGameRoomBankInfos {
+  result.hasStCowBoyGameRoomBankInfos = NO;
+  result.stCowBoyGameRoomBankInfos = [CowBoyGameRoomBankInfos defaultInstance];
+  return self;
+}
+- (BOOL) hasStSelfCowBoyUserGameInfoNet {
+  return result.hasStSelfCowBoyUserGameInfoNet;
+}
+- (CowBoyUserGameInfoNet*) stSelfCowBoyUserGameInfoNet {
+  return result.stSelfCowBoyUserGameInfoNet;
+}
+- (SCCallBankRspBuilder*) setStSelfCowBoyUserGameInfoNet:(CowBoyUserGameInfoNet*) value {
+  result.hasStSelfCowBoyUserGameInfoNet = YES;
+  result.stSelfCowBoyUserGameInfoNet = value;
+  return self;
+}
+- (SCCallBankRspBuilder*) setStSelfCowBoyUserGameInfoNetBuilder:(CowBoyUserGameInfoNetBuilder*) builderForValue {
+  return [self setStSelfCowBoyUserGameInfoNet:[builderForValue build]];
+}
+- (SCCallBankRspBuilder*) mergeStSelfCowBoyUserGameInfoNet:(CowBoyUserGameInfoNet*) value {
+  if (result.hasStSelfCowBoyUserGameInfoNet &&
+      result.stSelfCowBoyUserGameInfoNet != [CowBoyUserGameInfoNet defaultInstance]) {
+    result.stSelfCowBoyUserGameInfoNet =
+      [[[CowBoyUserGameInfoNet builderWithPrototype:result.stSelfCowBoyUserGameInfoNet] mergeFrom:value] buildPartial];
+  } else {
+    result.stSelfCowBoyUserGameInfoNet = value;
+  }
+  result.hasStSelfCowBoyUserGameInfoNet = YES;
+  return self;
+}
+- (SCCallBankRspBuilder*) clearStSelfCowBoyUserGameInfoNet {
+  result.hasStSelfCowBoyUserGameInfoNet = NO;
+  result.stSelfCowBoyUserGameInfoNet = [CowBoyUserGameInfoNet defaultInstance];
+  return self;
+}
+@end
+
+@interface CSCancelCallBank ()
+@property SInt64 uuid;
+@property SInt64 lGameRoomId;
+@end
+
+@implementation CSCancelCallBank
+
+- (BOOL) hasUuid {
+  return !!hasUuid_;
+}
+- (void) setHasUuid:(BOOL) value_ {
+  hasUuid_ = !!value_;
+}
+@synthesize uuid;
+- (BOOL) hasLGameRoomId {
+  return !!hasLGameRoomId_;
+}
+- (void) setHasLGameRoomId:(BOOL) value_ {
+  hasLGameRoomId_ = !!value_;
+}
+@synthesize lGameRoomId;
+- (id) init {
+  if ((self = [super init])) {
+    self.uuid = 0L;
+    self.lGameRoomId = 0L;
+  }
+  return self;
+}
+static CSCancelCallBank* defaultCSCancelCallBankInstance = nil;
++ (void) initialize {
+  if (self == [CSCancelCallBank class]) {
+    defaultCSCancelCallBankInstance = [[CSCancelCallBank alloc] init];
+  }
+}
++ (CSCancelCallBank*) defaultInstance {
+  return defaultCSCancelCallBankInstance;
+}
+- (CSCancelCallBank*) defaultInstance {
+  return defaultCSCancelCallBankInstance;
+}
+- (BOOL) isInitialized {
+  if (!self.hasUuid) {
+    return NO;
+  }
+  if (!self.hasLGameRoomId) {
+    return NO;
+  }
+  return YES;
+}
+- (void) writeToCodedOutputStream:(PBCodedOutputStream*) output {
+  if (self.hasUuid) {
+    [output writeInt64:1 value:self.uuid];
+  }
+  if (self.hasLGameRoomId) {
+    [output writeInt64:2 value:self.lGameRoomId];
+  }
+  [self.unknownFields writeToCodedOutputStream:output];
+}
+- (SInt32) serializedSize {
+  __block SInt32 size_ = memoizedSerializedSize;
+  if (size_ != -1) {
+    return size_;
+  }
+
+  size_ = 0;
+  if (self.hasUuid) {
+    size_ += computeInt64Size(1, self.uuid);
+  }
+  if (self.hasLGameRoomId) {
+    size_ += computeInt64Size(2, self.lGameRoomId);
+  }
+  size_ += self.unknownFields.serializedSize;
+  memoizedSerializedSize = size_;
+  return size_;
+}
++ (CSCancelCallBank*) parseFromData:(NSData*) data {
+  return (CSCancelCallBank*)[[[CSCancelCallBank builder] mergeFromData:data] build];
+}
++ (CSCancelCallBank*) parseFromData:(NSData*) data extensionRegistry:(PBExtensionRegistry*) extensionRegistry {
+  return (CSCancelCallBank*)[[[CSCancelCallBank builder] mergeFromData:data extensionRegistry:extensionRegistry] build];
+}
++ (CSCancelCallBank*) parseFromInputStream:(NSInputStream*) input {
+  return (CSCancelCallBank*)[[[CSCancelCallBank builder] mergeFromInputStream:input] build];
+}
++ (CSCancelCallBank*) parseFromInputStream:(NSInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry {
+  return (CSCancelCallBank*)[[[CSCancelCallBank builder] mergeFromInputStream:input extensionRegistry:extensionRegistry] build];
+}
++ (CSCancelCallBank*) parseFromCodedInputStream:(PBCodedInputStream*) input {
+  return (CSCancelCallBank*)[[[CSCancelCallBank builder] mergeFromCodedInputStream:input] build];
+}
++ (CSCancelCallBank*) parseFromCodedInputStream:(PBCodedInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry {
+  return (CSCancelCallBank*)[[[CSCancelCallBank builder] mergeFromCodedInputStream:input extensionRegistry:extensionRegistry] build];
+}
++ (CSCancelCallBankBuilder*) builder {
+  return [[CSCancelCallBankBuilder alloc] init];
+}
++ (CSCancelCallBankBuilder*) builderWithPrototype:(CSCancelCallBank*) prototype {
+  return [[CSCancelCallBank builder] mergeFrom:prototype];
+}
+- (CSCancelCallBankBuilder*) builder {
+  return [CSCancelCallBank builder];
+}
+- (CSCancelCallBankBuilder*) toBuilder {
+  return [CSCancelCallBank builderWithPrototype:self];
+}
+- (void) writeDescriptionTo:(NSMutableString*) output withIndent:(NSString*) indent {
+  if (self.hasUuid) {
+    [output appendFormat:@"%@%@: %@\n", indent, @"uuid", [NSNumber numberWithLongLong:self.uuid]];
+  }
+  if (self.hasLGameRoomId) {
+    [output appendFormat:@"%@%@: %@\n", indent, @"lGameRoomId", [NSNumber numberWithLongLong:self.lGameRoomId]];
+  }
+  [self.unknownFields writeDescriptionTo:output withIndent:indent];
+}
+- (BOOL) isEqual:(id)other {
+  if (other == self) {
+    return YES;
+  }
+  if (![other isKindOfClass:[CSCancelCallBank class]]) {
+    return NO;
+  }
+  CSCancelCallBank *otherMessage = other;
+  return
+      self.hasUuid == otherMessage.hasUuid &&
+      (!self.hasUuid || self.uuid == otherMessage.uuid) &&
+      self.hasLGameRoomId == otherMessage.hasLGameRoomId &&
+      (!self.hasLGameRoomId || self.lGameRoomId == otherMessage.lGameRoomId) &&
+      (self.unknownFields == otherMessage.unknownFields || (self.unknownFields != nil && [self.unknownFields isEqual:otherMessage.unknownFields]));
+}
+- (NSUInteger) hash {
+  __block NSUInteger hashCode = 7;
+  if (self.hasUuid) {
+    hashCode = hashCode * 31 + [[NSNumber numberWithLongLong:self.uuid] hash];
+  }
+  if (self.hasLGameRoomId) {
+    hashCode = hashCode * 31 + [[NSNumber numberWithLongLong:self.lGameRoomId] hash];
+  }
+  hashCode = hashCode * 31 + [self.unknownFields hash];
+  return hashCode;
+}
+@end
+
+@interface CSCancelCallBankBuilder()
+@property (strong) CSCancelCallBank* result;
+@end
+
+@implementation CSCancelCallBankBuilder
+@synthesize result;
+- (id) init {
+  if ((self = [super init])) {
+    self.result = [[CSCancelCallBank alloc] init];
+  }
+  return self;
+}
+- (PBGeneratedMessage*) internalGetResult {
+  return result;
+}
+- (CSCancelCallBankBuilder*) clear {
+  self.result = [[CSCancelCallBank alloc] init];
+  return self;
+}
+- (CSCancelCallBankBuilder*) clone {
+  return [CSCancelCallBank builderWithPrototype:result];
+}
+- (CSCancelCallBank*) defaultInstance {
+  return [CSCancelCallBank defaultInstance];
+}
+- (CSCancelCallBank*) build {
+  [self checkInitialized];
+  return [self buildPartial];
+}
+- (CSCancelCallBank*) buildPartial {
+  CSCancelCallBank* returnMe = result;
+  self.result = nil;
+  return returnMe;
+}
+- (CSCancelCallBankBuilder*) mergeFrom:(CSCancelCallBank*) other {
+  if (other == [CSCancelCallBank defaultInstance]) {
+    return self;
+  }
+  if (other.hasUuid) {
+    [self setUuid:other.uuid];
+  }
+  if (other.hasLGameRoomId) {
+    [self setLGameRoomId:other.lGameRoomId];
+  }
+  [self mergeUnknownFields:other.unknownFields];
+  return self;
+}
+- (CSCancelCallBankBuilder*) mergeFromCodedInputStream:(PBCodedInputStream*) input {
+  return [self mergeFromCodedInputStream:input extensionRegistry:[PBExtensionRegistry emptyRegistry]];
+}
+- (CSCancelCallBankBuilder*) mergeFromCodedInputStream:(PBCodedInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry {
+  PBUnknownFieldSetBuilder* unknownFields = [PBUnknownFieldSet builderWithUnknownFields:self.unknownFields];
+  while (YES) {
+    SInt32 tag = [input readTag];
+    switch (tag) {
+      case 0:
+        [self setUnknownFields:[unknownFields build]];
+        return self;
+      default: {
+        if (![self parseUnknownField:input unknownFields:unknownFields extensionRegistry:extensionRegistry tag:tag]) {
+          [self setUnknownFields:[unknownFields build]];
+          return self;
+        }
+        break;
+      }
+      case 8: {
+        [self setUuid:[input readInt64]];
+        break;
+      }
+      case 16: {
+        [self setLGameRoomId:[input readInt64]];
+        break;
+      }
+    }
+  }
+}
+- (BOOL) hasUuid {
+  return result.hasUuid;
+}
+- (SInt64) uuid {
+  return result.uuid;
+}
+- (CSCancelCallBankBuilder*) setUuid:(SInt64) value {
+  result.hasUuid = YES;
+  result.uuid = value;
+  return self;
+}
+- (CSCancelCallBankBuilder*) clearUuid {
+  result.hasUuid = NO;
+  result.uuid = 0L;
+  return self;
+}
+- (BOOL) hasLGameRoomId {
+  return result.hasLGameRoomId;
+}
+- (SInt64) lGameRoomId {
+  return result.lGameRoomId;
+}
+- (CSCancelCallBankBuilder*) setLGameRoomId:(SInt64) value {
+  result.hasLGameRoomId = YES;
+  result.lGameRoomId = value;
+  return self;
+}
+- (CSCancelCallBankBuilder*) clearLGameRoomId {
+  result.hasLGameRoomId = NO;
+  result.lGameRoomId = 0L;
+  return self;
+}
+@end
+
+@interface SCCancelCallBankRsp ()
+@property ERROR_CODE_TYPE eErrCode;
+@property (strong) CowBoyGameRoomBankInfos* stCowBoyGameRoomBankInfos;
+@property (strong) CowBoyUserGameInfoNet* stSelfCowBoyUserGameInfoNet;
+@end
+
+@implementation SCCancelCallBankRsp
+
+- (BOOL) hasEErrCode {
+  return !!hasEErrCode_;
+}
+- (void) setHasEErrCode:(BOOL) value_ {
+  hasEErrCode_ = !!value_;
+}
+@synthesize eErrCode;
+- (BOOL) hasStCowBoyGameRoomBankInfos {
+  return !!hasStCowBoyGameRoomBankInfos_;
+}
+- (void) setHasStCowBoyGameRoomBankInfos:(BOOL) value_ {
+  hasStCowBoyGameRoomBankInfos_ = !!value_;
+}
+@synthesize stCowBoyGameRoomBankInfos;
+- (BOOL) hasStSelfCowBoyUserGameInfoNet {
+  return !!hasStSelfCowBoyUserGameInfoNet_;
+}
+- (void) setHasStSelfCowBoyUserGameInfoNet:(BOOL) value_ {
+  hasStSelfCowBoyUserGameInfoNet_ = !!value_;
+}
+@synthesize stSelfCowBoyUserGameInfoNet;
+- (id) init {
+  if ((self = [super init])) {
+    self.eErrCode = ERROR_CODE_TYPEErrorCodeTypeSuccess;
+    self.stCowBoyGameRoomBankInfos = [CowBoyGameRoomBankInfos defaultInstance];
+    self.stSelfCowBoyUserGameInfoNet = [CowBoyUserGameInfoNet defaultInstance];
+  }
+  return self;
+}
+static SCCancelCallBankRsp* defaultSCCancelCallBankRspInstance = nil;
++ (void) initialize {
+  if (self == [SCCancelCallBankRsp class]) {
+    defaultSCCancelCallBankRspInstance = [[SCCancelCallBankRsp alloc] init];
+  }
+}
++ (SCCancelCallBankRsp*) defaultInstance {
+  return defaultSCCancelCallBankRspInstance;
+}
+- (SCCancelCallBankRsp*) defaultInstance {
+  return defaultSCCancelCallBankRspInstance;
+}
+- (BOOL) isInitialized {
+  if (!self.hasEErrCode) {
+    return NO;
+  }
+  if (self.hasStCowBoyGameRoomBankInfos) {
+    if (!self.stCowBoyGameRoomBankInfos.isInitialized) {
+      return NO;
+    }
+  }
+  if (self.hasStSelfCowBoyUserGameInfoNet) {
+    if (!self.stSelfCowBoyUserGameInfoNet.isInitialized) {
+      return NO;
+    }
+  }
+  return YES;
+}
+- (void) writeToCodedOutputStream:(PBCodedOutputStream*) output {
+  if (self.hasEErrCode) {
+    [output writeEnum:1 value:self.eErrCode];
+  }
+  if (self.hasStCowBoyGameRoomBankInfos) {
+    [output writeMessage:2 value:self.stCowBoyGameRoomBankInfos];
+  }
+  if (self.hasStSelfCowBoyUserGameInfoNet) {
+    [output writeMessage:3 value:self.stSelfCowBoyUserGameInfoNet];
+  }
+  [self.unknownFields writeToCodedOutputStream:output];
+}
+- (SInt32) serializedSize {
+  __block SInt32 size_ = memoizedSerializedSize;
+  if (size_ != -1) {
+    return size_;
+  }
+
+  size_ = 0;
+  if (self.hasEErrCode) {
+    size_ += computeEnumSize(1, self.eErrCode);
+  }
+  if (self.hasStCowBoyGameRoomBankInfos) {
+    size_ += computeMessageSize(2, self.stCowBoyGameRoomBankInfos);
+  }
+  if (self.hasStSelfCowBoyUserGameInfoNet) {
+    size_ += computeMessageSize(3, self.stSelfCowBoyUserGameInfoNet);
+  }
+  size_ += self.unknownFields.serializedSize;
+  memoizedSerializedSize = size_;
+  return size_;
+}
++ (SCCancelCallBankRsp*) parseFromData:(NSData*) data {
+  return (SCCancelCallBankRsp*)[[[SCCancelCallBankRsp builder] mergeFromData:data] build];
+}
++ (SCCancelCallBankRsp*) parseFromData:(NSData*) data extensionRegistry:(PBExtensionRegistry*) extensionRegistry {
+  return (SCCancelCallBankRsp*)[[[SCCancelCallBankRsp builder] mergeFromData:data extensionRegistry:extensionRegistry] build];
+}
++ (SCCancelCallBankRsp*) parseFromInputStream:(NSInputStream*) input {
+  return (SCCancelCallBankRsp*)[[[SCCancelCallBankRsp builder] mergeFromInputStream:input] build];
+}
++ (SCCancelCallBankRsp*) parseFromInputStream:(NSInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry {
+  return (SCCancelCallBankRsp*)[[[SCCancelCallBankRsp builder] mergeFromInputStream:input extensionRegistry:extensionRegistry] build];
+}
++ (SCCancelCallBankRsp*) parseFromCodedInputStream:(PBCodedInputStream*) input {
+  return (SCCancelCallBankRsp*)[[[SCCancelCallBankRsp builder] mergeFromCodedInputStream:input] build];
+}
++ (SCCancelCallBankRsp*) parseFromCodedInputStream:(PBCodedInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry {
+  return (SCCancelCallBankRsp*)[[[SCCancelCallBankRsp builder] mergeFromCodedInputStream:input extensionRegistry:extensionRegistry] build];
+}
++ (SCCancelCallBankRspBuilder*) builder {
+  return [[SCCancelCallBankRspBuilder alloc] init];
+}
++ (SCCancelCallBankRspBuilder*) builderWithPrototype:(SCCancelCallBankRsp*) prototype {
+  return [[SCCancelCallBankRsp builder] mergeFrom:prototype];
+}
+- (SCCancelCallBankRspBuilder*) builder {
+  return [SCCancelCallBankRsp builder];
+}
+- (SCCancelCallBankRspBuilder*) toBuilder {
+  return [SCCancelCallBankRsp builderWithPrototype:self];
+}
+- (void) writeDescriptionTo:(NSMutableString*) output withIndent:(NSString*) indent {
+  if (self.hasEErrCode) {
+    [output appendFormat:@"%@%@: %d\n", indent, @"eErrCode", self.eErrCode];
+  }
+  if (self.hasStCowBoyGameRoomBankInfos) {
+    [output appendFormat:@"%@%@ {\n", indent, @"stCowBoyGameRoomBankInfos"];
+    [self.stCowBoyGameRoomBankInfos writeDescriptionTo:output
+                         withIndent:[NSString stringWithFormat:@"%@  ", indent]];
+    [output appendFormat:@"%@}\n", indent];
+  }
+  if (self.hasStSelfCowBoyUserGameInfoNet) {
+    [output appendFormat:@"%@%@ {\n", indent, @"stSelfCowBoyUserGameInfoNet"];
+    [self.stSelfCowBoyUserGameInfoNet writeDescriptionTo:output
+                         withIndent:[NSString stringWithFormat:@"%@  ", indent]];
+    [output appendFormat:@"%@}\n", indent];
+  }
+  [self.unknownFields writeDescriptionTo:output withIndent:indent];
+}
+- (BOOL) isEqual:(id)other {
+  if (other == self) {
+    return YES;
+  }
+  if (![other isKindOfClass:[SCCancelCallBankRsp class]]) {
+    return NO;
+  }
+  SCCancelCallBankRsp *otherMessage = other;
+  return
+      self.hasEErrCode == otherMessage.hasEErrCode &&
+      (!self.hasEErrCode || self.eErrCode == otherMessage.eErrCode) &&
+      self.hasStCowBoyGameRoomBankInfos == otherMessage.hasStCowBoyGameRoomBankInfos &&
+      (!self.hasStCowBoyGameRoomBankInfos || [self.stCowBoyGameRoomBankInfos isEqual:otherMessage.stCowBoyGameRoomBankInfos]) &&
+      self.hasStSelfCowBoyUserGameInfoNet == otherMessage.hasStSelfCowBoyUserGameInfoNet &&
+      (!self.hasStSelfCowBoyUserGameInfoNet || [self.stSelfCowBoyUserGameInfoNet isEqual:otherMessage.stSelfCowBoyUserGameInfoNet]) &&
+      (self.unknownFields == otherMessage.unknownFields || (self.unknownFields != nil && [self.unknownFields isEqual:otherMessage.unknownFields]));
+}
+- (NSUInteger) hash {
+  __block NSUInteger hashCode = 7;
+  if (self.hasEErrCode) {
+    hashCode = hashCode * 31 + self.eErrCode;
+  }
+  if (self.hasStCowBoyGameRoomBankInfos) {
+    hashCode = hashCode * 31 + [self.stCowBoyGameRoomBankInfos hash];
+  }
+  if (self.hasStSelfCowBoyUserGameInfoNet) {
+    hashCode = hashCode * 31 + [self.stSelfCowBoyUserGameInfoNet hash];
+  }
+  hashCode = hashCode * 31 + [self.unknownFields hash];
+  return hashCode;
+}
+@end
+
+@interface SCCancelCallBankRspBuilder()
+@property (strong) SCCancelCallBankRsp* result;
+@end
+
+@implementation SCCancelCallBankRspBuilder
+@synthesize result;
+- (id) init {
+  if ((self = [super init])) {
+    self.result = [[SCCancelCallBankRsp alloc] init];
+  }
+  return self;
+}
+- (PBGeneratedMessage*) internalGetResult {
+  return result;
+}
+- (SCCancelCallBankRspBuilder*) clear {
+  self.result = [[SCCancelCallBankRsp alloc] init];
+  return self;
+}
+- (SCCancelCallBankRspBuilder*) clone {
+  return [SCCancelCallBankRsp builderWithPrototype:result];
+}
+- (SCCancelCallBankRsp*) defaultInstance {
+  return [SCCancelCallBankRsp defaultInstance];
+}
+- (SCCancelCallBankRsp*) build {
+  [self checkInitialized];
+  return [self buildPartial];
+}
+- (SCCancelCallBankRsp*) buildPartial {
+  SCCancelCallBankRsp* returnMe = result;
+  self.result = nil;
+  return returnMe;
+}
+- (SCCancelCallBankRspBuilder*) mergeFrom:(SCCancelCallBankRsp*) other {
+  if (other == [SCCancelCallBankRsp defaultInstance]) {
+    return self;
+  }
+  if (other.hasEErrCode) {
+    [self setEErrCode:other.eErrCode];
+  }
+  if (other.hasStCowBoyGameRoomBankInfos) {
+    [self mergeStCowBoyGameRoomBankInfos:other.stCowBoyGameRoomBankInfos];
+  }
+  if (other.hasStSelfCowBoyUserGameInfoNet) {
+    [self mergeStSelfCowBoyUserGameInfoNet:other.stSelfCowBoyUserGameInfoNet];
+  }
+  [self mergeUnknownFields:other.unknownFields];
+  return self;
+}
+- (SCCancelCallBankRspBuilder*) mergeFromCodedInputStream:(PBCodedInputStream*) input {
+  return [self mergeFromCodedInputStream:input extensionRegistry:[PBExtensionRegistry emptyRegistry]];
+}
+- (SCCancelCallBankRspBuilder*) mergeFromCodedInputStream:(PBCodedInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry {
+  PBUnknownFieldSetBuilder* unknownFields = [PBUnknownFieldSet builderWithUnknownFields:self.unknownFields];
+  while (YES) {
+    SInt32 tag = [input readTag];
+    switch (tag) {
+      case 0:
+        [self setUnknownFields:[unknownFields build]];
+        return self;
+      default: {
+        if (![self parseUnknownField:input unknownFields:unknownFields extensionRegistry:extensionRegistry tag:tag]) {
+          [self setUnknownFields:[unknownFields build]];
+          return self;
+        }
+        break;
+      }
+      case 8: {
+        ERROR_CODE_TYPE value = (ERROR_CODE_TYPE)[input readEnum];
+        if (ERROR_CODE_TYPEIsValidValue(value)) {
+          [self setEErrCode:value];
+        } else {
+          [unknownFields mergeVarintField:1 value:value];
+        }
+        break;
+      }
+      case 18: {
+        CowBoyGameRoomBankInfosBuilder* subBuilder = [CowBoyGameRoomBankInfos builder];
+        if (self.hasStCowBoyGameRoomBankInfos) {
+          [subBuilder mergeFrom:self.stCowBoyGameRoomBankInfos];
+        }
+        [input readMessage:subBuilder extensionRegistry:extensionRegistry];
+        [self setStCowBoyGameRoomBankInfos:[subBuilder buildPartial]];
+        break;
+      }
+      case 26: {
+        CowBoyUserGameInfoNetBuilder* subBuilder = [CowBoyUserGameInfoNet builder];
+        if (self.hasStSelfCowBoyUserGameInfoNet) {
+          [subBuilder mergeFrom:self.stSelfCowBoyUserGameInfoNet];
+        }
+        [input readMessage:subBuilder extensionRegistry:extensionRegistry];
+        [self setStSelfCowBoyUserGameInfoNet:[subBuilder buildPartial]];
+        break;
+      }
+    }
+  }
+}
+- (BOOL) hasEErrCode {
+  return result.hasEErrCode;
+}
+- (ERROR_CODE_TYPE) eErrCode {
+  return result.eErrCode;
+}
+- (SCCancelCallBankRspBuilder*) setEErrCode:(ERROR_CODE_TYPE) value {
+  result.hasEErrCode = YES;
+  result.eErrCode = value;
+  return self;
+}
+- (SCCancelCallBankRspBuilder*) clearEErrCode {
+  result.hasEErrCode = NO;
+  result.eErrCode = ERROR_CODE_TYPEErrorCodeTypeSuccess;
+  return self;
+}
+- (BOOL) hasStCowBoyGameRoomBankInfos {
+  return result.hasStCowBoyGameRoomBankInfos;
+}
+- (CowBoyGameRoomBankInfos*) stCowBoyGameRoomBankInfos {
+  return result.stCowBoyGameRoomBankInfos;
+}
+- (SCCancelCallBankRspBuilder*) setStCowBoyGameRoomBankInfos:(CowBoyGameRoomBankInfos*) value {
+  result.hasStCowBoyGameRoomBankInfos = YES;
+  result.stCowBoyGameRoomBankInfos = value;
+  return self;
+}
+- (SCCancelCallBankRspBuilder*) setStCowBoyGameRoomBankInfosBuilder:(CowBoyGameRoomBankInfosBuilder*) builderForValue {
+  return [self setStCowBoyGameRoomBankInfos:[builderForValue build]];
+}
+- (SCCancelCallBankRspBuilder*) mergeStCowBoyGameRoomBankInfos:(CowBoyGameRoomBankInfos*) value {
+  if (result.hasStCowBoyGameRoomBankInfos &&
+      result.stCowBoyGameRoomBankInfos != [CowBoyGameRoomBankInfos defaultInstance]) {
+    result.stCowBoyGameRoomBankInfos =
+      [[[CowBoyGameRoomBankInfos builderWithPrototype:result.stCowBoyGameRoomBankInfos] mergeFrom:value] buildPartial];
+  } else {
+    result.stCowBoyGameRoomBankInfos = value;
+  }
+  result.hasStCowBoyGameRoomBankInfos = YES;
+  return self;
+}
+- (SCCancelCallBankRspBuilder*) clearStCowBoyGameRoomBankInfos {
+  result.hasStCowBoyGameRoomBankInfos = NO;
+  result.stCowBoyGameRoomBankInfos = [CowBoyGameRoomBankInfos defaultInstance];
+  return self;
+}
+- (BOOL) hasStSelfCowBoyUserGameInfoNet {
+  return result.hasStSelfCowBoyUserGameInfoNet;
+}
+- (CowBoyUserGameInfoNet*) stSelfCowBoyUserGameInfoNet {
+  return result.stSelfCowBoyUserGameInfoNet;
+}
+- (SCCancelCallBankRspBuilder*) setStSelfCowBoyUserGameInfoNet:(CowBoyUserGameInfoNet*) value {
+  result.hasStSelfCowBoyUserGameInfoNet = YES;
+  result.stSelfCowBoyUserGameInfoNet = value;
+  return self;
+}
+- (SCCancelCallBankRspBuilder*) setStSelfCowBoyUserGameInfoNetBuilder:(CowBoyUserGameInfoNetBuilder*) builderForValue {
+  return [self setStSelfCowBoyUserGameInfoNet:[builderForValue build]];
+}
+- (SCCancelCallBankRspBuilder*) mergeStSelfCowBoyUserGameInfoNet:(CowBoyUserGameInfoNet*) value {
+  if (result.hasStSelfCowBoyUserGameInfoNet &&
+      result.stSelfCowBoyUserGameInfoNet != [CowBoyUserGameInfoNet defaultInstance]) {
+    result.stSelfCowBoyUserGameInfoNet =
+      [[[CowBoyUserGameInfoNet builderWithPrototype:result.stSelfCowBoyUserGameInfoNet] mergeFrom:value] buildPartial];
+  } else {
+    result.stSelfCowBoyUserGameInfoNet = value;
+  }
+  result.hasStSelfCowBoyUserGameInfoNet = YES;
+  return self;
+}
+- (SCCancelCallBankRspBuilder*) clearStSelfCowBoyUserGameInfoNet {
+  result.hasStSelfCowBoyUserGameInfoNet = NO;
+  result.stSelfCowBoyUserGameInfoNet = [CowBoyUserGameInfoNet defaultInstance];
   return self;
 }
 @end

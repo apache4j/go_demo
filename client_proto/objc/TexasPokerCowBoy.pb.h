@@ -40,6 +40,10 @@
 @class CSBuyinActionBuilder;
 @class CSBuyinControlMsgRsp;
 @class CSBuyinControlMsgRspBuilder;
+@class CSCallBank;
+@class CSCallBankBuilder;
+@class CSCancelCallBank;
+@class CSCancelCallBankBuilder;
 @class CSCancelCowBoyGame;
 @class CSCancelCowBoyGameBuilder;
 @class CSCancelGame;
@@ -82,6 +86,8 @@
 @class CSGetAllCowBoyGameRoomHandHistoryBuilder;
 @class CSGetAllMyAliasData;
 @class CSGetAllMyAliasDataBuilder;
+@class CSGetBankInfosByRoomId;
+@class CSGetBankInfosByRoomIdBuilder;
 @class CSGetBillInfoByBillIDV3;
 @class CSGetBillInfoByBillIDV3Builder;
 @class CSGetBillInfoByRoomID;
@@ -368,6 +374,8 @@
 @class CowBoyBetInfoBuilder;
 @class CowBoyBetInfos;
 @class CowBoyBetInfosBuilder;
+@class CowBoyGameRoomBankInfos;
+@class CowBoyGameRoomBankInfosBuilder;
 @class CowBoyGameRoomBaseInfo;
 @class CowBoyGameRoomBaseInfoBuilder;
 @class CowBoyGameRoomInfo;
@@ -384,6 +392,8 @@
 @class CowBoyOddsAndLimitInfoBuilder;
 @class CowBoyOddsAndLimitInfos;
 @class CowBoyOddsAndLimitInfosBuilder;
+@class CowBoyQueuedBankInfo;
+@class CowBoyQueuedBankInfoBuilder;
 @class CowBoyQuickGameRoomInfo;
 @class CowBoyQuickGameRoomInfoBuilder;
 @class CowBoyUserGameInfoNet;
@@ -526,6 +536,10 @@
 @class SCBuyinActionRspBuilder;
 @class SCBuyinControlMsg;
 @class SCBuyinControlMsgBuilder;
+@class SCCallBankRsp;
+@class SCCallBankRspBuilder;
+@class SCCancelCallBankRsp;
+@class SCCancelCallBankRspBuilder;
 @class SCCancelCowBoyGameRsp;
 @class SCCancelCowBoyGameRspBuilder;
 @class SCCancelGameRsp;
@@ -570,6 +584,8 @@
 @class SCGetAllCowBoyGameRoomHandHistoryRspBuilder;
 @class SCGetAllMyAliasDataRsp;
 @class SCGetAllMyAliasDataRspBuilder;
+@class SCGetBankInfosByRoomIdRsp;
+@class SCGetBankInfosByRoomIdRspBuilder;
 @class SCGetBillInfoByBillIDV3Rsp;
 @class SCGetBillInfoByBillIDV3RspBuilder;
 @class SCGetBillInfoByRoomIDRsp;
@@ -1237,13 +1253,29 @@ BOOL WIN_STATEIsValidValue(WIN_STATE value);
 @private
   BOOL hasBankUuid_:1;
   BOOL hasLCurrentBankChips_:1;
+  BOOL hasLTotalBankChips_:1;
+  BOOL hasIBankPercent_:1;
+  BOOL hasIHandsSinceBeBank_:1;
+  BOOL hasStUserBaseInfoNet_:1;
   SInt64 bankUuid;
   SInt64 lCurrentBankChips;
+  SInt64 lTotalBankChips;
+  SInt32 iBankPercent;
+  SInt32 iHandsSinceBeBank;
+  UserBaseInfoNet* stUserBaseInfoNet;
 }
 - (BOOL) hasBankUuid;
 - (BOOL) hasLCurrentBankChips;
+- (BOOL) hasIBankPercent;
+- (BOOL) hasLTotalBankChips;
+- (BOOL) hasIHandsSinceBeBank;
+- (BOOL) hasStUserBaseInfoNet;
 @property (readonly) SInt64 bankUuid;
 @property (readonly) SInt64 lCurrentBankChips;
+@property (readonly) SInt32 iBankPercent;
+@property (readonly) SInt64 lTotalBankChips;
+@property (readonly) SInt32 iHandsSinceBeBank;
+@property (readonly, strong) UserBaseInfoNet* stUserBaseInfoNet;
 
 + (CowBoyBankInfo*) defaultInstance;
 - (CowBoyBankInfo*) defaultInstance;
@@ -1289,6 +1321,166 @@ BOOL WIN_STATEIsValidValue(WIN_STATE value);
 - (SInt64) lCurrentBankChips;
 - (CowBoyBankInfoBuilder*) setLCurrentBankChips:(SInt64) value;
 - (CowBoyBankInfoBuilder*) clearLCurrentBankChips;
+
+- (BOOL) hasIBankPercent;
+- (SInt32) iBankPercent;
+- (CowBoyBankInfoBuilder*) setIBankPercent:(SInt32) value;
+- (CowBoyBankInfoBuilder*) clearIBankPercent;
+
+- (BOOL) hasLTotalBankChips;
+- (SInt64) lTotalBankChips;
+- (CowBoyBankInfoBuilder*) setLTotalBankChips:(SInt64) value;
+- (CowBoyBankInfoBuilder*) clearLTotalBankChips;
+
+- (BOOL) hasIHandsSinceBeBank;
+- (SInt32) iHandsSinceBeBank;
+- (CowBoyBankInfoBuilder*) setIHandsSinceBeBank:(SInt32) value;
+- (CowBoyBankInfoBuilder*) clearIHandsSinceBeBank;
+
+- (BOOL) hasStUserBaseInfoNet;
+- (UserBaseInfoNet*) stUserBaseInfoNet;
+- (CowBoyBankInfoBuilder*) setStUserBaseInfoNet:(UserBaseInfoNet*) value;
+- (CowBoyBankInfoBuilder*) setStUserBaseInfoNetBuilder:(UserBaseInfoNetBuilder*) builderForValue;
+- (CowBoyBankInfoBuilder*) mergeStUserBaseInfoNet:(UserBaseInfoNet*) value;
+- (CowBoyBankInfoBuilder*) clearStUserBaseInfoNet;
+@end
+
+@interface CowBoyQueuedBankInfo : PBGeneratedMessage {
+@private
+  BOOL hasLBankChips_:1;
+  BOOL hasIBankPercent_:1;
+  BOOL hasStUserBaseInfoNet_:1;
+  SInt64 lBankChips;
+  SInt32 iBankPercent;
+  UserBaseInfoNet* stUserBaseInfoNet;
+}
+- (BOOL) hasStUserBaseInfoNet;
+- (BOOL) hasIBankPercent;
+- (BOOL) hasLBankChips;
+@property (readonly, strong) UserBaseInfoNet* stUserBaseInfoNet;
+@property (readonly) SInt32 iBankPercent;
+@property (readonly) SInt64 lBankChips;
+
++ (CowBoyQueuedBankInfo*) defaultInstance;
+- (CowBoyQueuedBankInfo*) defaultInstance;
+
+- (BOOL) isInitialized;
+- (void) writeToCodedOutputStream:(PBCodedOutputStream*) output;
+- (CowBoyQueuedBankInfoBuilder*) builder;
++ (CowBoyQueuedBankInfoBuilder*) builder;
++ (CowBoyQueuedBankInfoBuilder*) builderWithPrototype:(CowBoyQueuedBankInfo*) prototype;
+- (CowBoyQueuedBankInfoBuilder*) toBuilder;
+
++ (CowBoyQueuedBankInfo*) parseFromData:(NSData*) data;
++ (CowBoyQueuedBankInfo*) parseFromData:(NSData*) data extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
++ (CowBoyQueuedBankInfo*) parseFromInputStream:(NSInputStream*) input;
++ (CowBoyQueuedBankInfo*) parseFromInputStream:(NSInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
++ (CowBoyQueuedBankInfo*) parseFromCodedInputStream:(PBCodedInputStream*) input;
++ (CowBoyQueuedBankInfo*) parseFromCodedInputStream:(PBCodedInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
+@end
+
+@interface CowBoyQueuedBankInfoBuilder : PBGeneratedMessageBuilder {
+@private
+  CowBoyQueuedBankInfo* result;
+}
+
+- (CowBoyQueuedBankInfo*) defaultInstance;
+
+- (CowBoyQueuedBankInfoBuilder*) clear;
+- (CowBoyQueuedBankInfoBuilder*) clone;
+
+- (CowBoyQueuedBankInfo*) build;
+- (CowBoyQueuedBankInfo*) buildPartial;
+
+- (CowBoyQueuedBankInfoBuilder*) mergeFrom:(CowBoyQueuedBankInfo*) other;
+- (CowBoyQueuedBankInfoBuilder*) mergeFromCodedInputStream:(PBCodedInputStream*) input;
+- (CowBoyQueuedBankInfoBuilder*) mergeFromCodedInputStream:(PBCodedInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
+
+- (BOOL) hasStUserBaseInfoNet;
+- (UserBaseInfoNet*) stUserBaseInfoNet;
+- (CowBoyQueuedBankInfoBuilder*) setStUserBaseInfoNet:(UserBaseInfoNet*) value;
+- (CowBoyQueuedBankInfoBuilder*) setStUserBaseInfoNetBuilder:(UserBaseInfoNetBuilder*) builderForValue;
+- (CowBoyQueuedBankInfoBuilder*) mergeStUserBaseInfoNet:(UserBaseInfoNet*) value;
+- (CowBoyQueuedBankInfoBuilder*) clearStUserBaseInfoNet;
+
+- (BOOL) hasIBankPercent;
+- (SInt32) iBankPercent;
+- (CowBoyQueuedBankInfoBuilder*) setIBankPercent:(SInt32) value;
+- (CowBoyQueuedBankInfoBuilder*) clearIBankPercent;
+
+- (BOOL) hasLBankChips;
+- (SInt64) lBankChips;
+- (CowBoyQueuedBankInfoBuilder*) setLBankChips:(SInt64) value;
+- (CowBoyQueuedBankInfoBuilder*) clearLBankChips;
+@end
+
+@interface CowBoyGameRoomBankInfos : PBGeneratedMessage {
+@private
+  BOOL hasStHostBankInfo_:1;
+  CowBoyBankInfo* stHostBankInfo;
+  NSMutableArray * vPlayerBankInfoArray;
+  NSMutableArray * vCowBoyQueuedBankInfoArray;
+}
+- (BOOL) hasStHostBankInfo;
+@property (readonly, strong) CowBoyBankInfo* stHostBankInfo;
+@property (readonly, strong) NSArray * vPlayerBankInfo;
+@property (readonly, strong) NSArray * vCowBoyQueuedBankInfo;
+- (CowBoyBankInfo*)vPlayerBankInfoAtIndex:(NSUInteger)index;
+- (CowBoyQueuedBankInfo*)vCowBoyQueuedBankInfoAtIndex:(NSUInteger)index;
+
++ (CowBoyGameRoomBankInfos*) defaultInstance;
+- (CowBoyGameRoomBankInfos*) defaultInstance;
+
+- (BOOL) isInitialized;
+- (void) writeToCodedOutputStream:(PBCodedOutputStream*) output;
+- (CowBoyGameRoomBankInfosBuilder*) builder;
++ (CowBoyGameRoomBankInfosBuilder*) builder;
++ (CowBoyGameRoomBankInfosBuilder*) builderWithPrototype:(CowBoyGameRoomBankInfos*) prototype;
+- (CowBoyGameRoomBankInfosBuilder*) toBuilder;
+
++ (CowBoyGameRoomBankInfos*) parseFromData:(NSData*) data;
++ (CowBoyGameRoomBankInfos*) parseFromData:(NSData*) data extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
++ (CowBoyGameRoomBankInfos*) parseFromInputStream:(NSInputStream*) input;
++ (CowBoyGameRoomBankInfos*) parseFromInputStream:(NSInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
++ (CowBoyGameRoomBankInfos*) parseFromCodedInputStream:(PBCodedInputStream*) input;
++ (CowBoyGameRoomBankInfos*) parseFromCodedInputStream:(PBCodedInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
+@end
+
+@interface CowBoyGameRoomBankInfosBuilder : PBGeneratedMessageBuilder {
+@private
+  CowBoyGameRoomBankInfos* result;
+}
+
+- (CowBoyGameRoomBankInfos*) defaultInstance;
+
+- (CowBoyGameRoomBankInfosBuilder*) clear;
+- (CowBoyGameRoomBankInfosBuilder*) clone;
+
+- (CowBoyGameRoomBankInfos*) build;
+- (CowBoyGameRoomBankInfos*) buildPartial;
+
+- (CowBoyGameRoomBankInfosBuilder*) mergeFrom:(CowBoyGameRoomBankInfos*) other;
+- (CowBoyGameRoomBankInfosBuilder*) mergeFromCodedInputStream:(PBCodedInputStream*) input;
+- (CowBoyGameRoomBankInfosBuilder*) mergeFromCodedInputStream:(PBCodedInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
+
+- (BOOL) hasStHostBankInfo;
+- (CowBoyBankInfo*) stHostBankInfo;
+- (CowBoyGameRoomBankInfosBuilder*) setStHostBankInfo:(CowBoyBankInfo*) value;
+- (CowBoyGameRoomBankInfosBuilder*) setStHostBankInfoBuilder:(CowBoyBankInfoBuilder*) builderForValue;
+- (CowBoyGameRoomBankInfosBuilder*) mergeStHostBankInfo:(CowBoyBankInfo*) value;
+- (CowBoyGameRoomBankInfosBuilder*) clearStHostBankInfo;
+
+- (NSMutableArray *)vPlayerBankInfo;
+- (CowBoyBankInfo*)vPlayerBankInfoAtIndex:(NSUInteger)index;
+- (CowBoyGameRoomBankInfosBuilder *)addVPlayerBankInfo:(CowBoyBankInfo*)value;
+- (CowBoyGameRoomBankInfosBuilder *)setVPlayerBankInfoArray:(NSArray *)array;
+- (CowBoyGameRoomBankInfosBuilder *)clearVPlayerBankInfo;
+
+- (NSMutableArray *)vCowBoyQueuedBankInfo;
+- (CowBoyQueuedBankInfo*)vCowBoyQueuedBankInfoAtIndex:(NSUInteger)index;
+- (CowBoyGameRoomBankInfosBuilder *)addVCowBoyQueuedBankInfo:(CowBoyQueuedBankInfo*)value;
+- (CowBoyGameRoomBankInfosBuilder *)setVCowBoyQueuedBankInfoArray:(NSArray *)array;
+- (CowBoyGameRoomBankInfosBuilder *)clearVCowBoyQueuedBankInfo;
 @end
 
 @interface CowBoyHandResultInfo : PBGeneratedMessage {
@@ -1370,6 +1562,7 @@ BOOL WIN_STATEIsValidValue(WIN_STATE value);
   BOOL hasBWaitingBuyinConfirmation_:1;
   BOOL hasIHandsSinceLastBet_:1;
   BOOL hasIIsOnTable_:1;
+  BOOL hasIBetTimes_:1;
   BOOL hasStUserBaseInfoNet_:1;
   BOOL hasStCowBoyBetInfos_:1;
   SInt64 lRoomId;
@@ -1382,6 +1575,7 @@ BOOL WIN_STATEIsValidValue(WIN_STATE value);
   SInt32 bWaitingBuyinConfirmation;
   SInt32 iHandsSinceLastBet;
   SInt32 iIsOnTable;
+  SInt32 iBetTimes;
   UserBaseInfoNet* stUserBaseInfoNet;
   CowBoyBetInfos* stCowBoyBetInfos;
 }
@@ -1397,6 +1591,7 @@ BOOL WIN_STATEIsValidValue(WIN_STATE value);
 - (BOOL) hasStCowBoyBetInfos;
 - (BOOL) hasIHandsSinceLastBet;
 - (BOOL) hasIIsOnTable;
+- (BOOL) hasIBetTimes;
 @property (readonly, strong) UserBaseInfoNet* stUserBaseInfoNet;
 @property (readonly) SInt64 lRoomId;
 @property (readonly) SInt64 lRemainChip;
@@ -1409,6 +1604,7 @@ BOOL WIN_STATEIsValidValue(WIN_STATE value);
 @property (readonly, strong) CowBoyBetInfos* stCowBoyBetInfos;
 @property (readonly) SInt32 iHandsSinceLastBet;
 @property (readonly) SInt32 iIsOnTable;
+@property (readonly) SInt32 iBetTimes;
 
 + (CowBoyUserGameInfoNet*) defaultInstance;
 - (CowBoyUserGameInfoNet*) defaultInstance;
@@ -1508,6 +1704,11 @@ BOOL WIN_STATEIsValidValue(WIN_STATE value);
 - (SInt32) iIsOnTable;
 - (CowBoyUserGameInfoNetBuilder*) setIIsOnTable:(SInt32) value;
 - (CowBoyUserGameInfoNetBuilder*) clearIIsOnTable;
+
+- (BOOL) hasIBetTimes;
+- (SInt32) iBetTimes;
+- (CowBoyUserGameInfoNetBuilder*) setIBetTimes:(SInt32) value;
+- (CowBoyUserGameInfoNetBuilder*) clearIBetTimes;
 @end
 
 @interface CowBoyBetInfos : PBGeneratedMessage {
@@ -1635,6 +1836,7 @@ BOOL WIN_STATEIsValidValue(WIN_STATE value);
   BOOL hasLLimitRed_:1;
   BOOL hasLClubId_:1;
   BOOL hasIMaxPlayerNumber_:1;
+  BOOL hasBCanCallBank_:1;
   BOOL hasSRoomName_:1;
   SInt64 uuid;
   SInt64 lDuration;
@@ -1642,6 +1844,7 @@ BOOL WIN_STATEIsValidValue(WIN_STATE value);
   SInt64 lLimitRed;
   SInt64 lClubId;
   SInt32 iMaxPlayerNumber;
+  SInt32 bCanCallBank;
   NSString* sRoomName;
 }
 - (BOOL) hasUuid;
@@ -1651,6 +1854,7 @@ BOOL WIN_STATEIsValidValue(WIN_STATE value);
 - (BOOL) hasLLimitRed;
 - (BOOL) hasIMaxPlayerNumber;
 - (BOOL) hasLClubId;
+- (BOOL) hasBCanCallBank;
 @property (readonly) SInt64 uuid;
 @property (readonly, strong) NSString* sRoomName;
 @property (readonly) SInt64 lDuration;
@@ -1658,6 +1862,7 @@ BOOL WIN_STATEIsValidValue(WIN_STATE value);
 @property (readonly) SInt64 lLimitRed;
 @property (readonly) SInt32 iMaxPlayerNumber;
 @property (readonly) SInt64 lClubId;
+@property (readonly) SInt32 bCanCallBank;
 
 + (CSCreateCowBoyGameRoom*) defaultInstance;
 - (CSCreateCowBoyGameRoom*) defaultInstance;
@@ -1728,6 +1933,11 @@ BOOL WIN_STATEIsValidValue(WIN_STATE value);
 - (SInt64) lClubId;
 - (CSCreateCowBoyGameRoomBuilder*) setLClubId:(SInt64) value;
 - (CSCreateCowBoyGameRoomBuilder*) clearLClubId;
+
+- (BOOL) hasBCanCallBank;
+- (SInt32) bCanCallBank;
+- (CSCreateCowBoyGameRoomBuilder*) setBCanCallBank:(SInt32) value;
+- (CSCreateCowBoyGameRoomBuilder*) clearBCanCallBank;
 @end
 
 @interface SCCreateCowBoyGameRoomRsp : PBGeneratedMessage {
@@ -3697,6 +3907,422 @@ BOOL WIN_STATEIsValidValue(WIN_STATE value);
 - (SCGetCowBoyGameRoomLeagueClubsRspBuilder *)addVUserClubCreditCoins:(UserClubCreditCoin*)value;
 - (SCGetCowBoyGameRoomLeagueClubsRspBuilder *)setVUserClubCreditCoinsArray:(NSArray *)array;
 - (SCGetCowBoyGameRoomLeagueClubsRspBuilder *)clearVUserClubCreditCoins;
+@end
+
+@interface CSGetBankInfosByRoomId : PBGeneratedMessage {
+@private
+  BOOL hasUuid_:1;
+  BOOL hasLGameRoomId_:1;
+  SInt64 uuid;
+  SInt64 lGameRoomId;
+}
+- (BOOL) hasUuid;
+- (BOOL) hasLGameRoomId;
+@property (readonly) SInt64 uuid;
+@property (readonly) SInt64 lGameRoomId;
+
++ (CSGetBankInfosByRoomId*) defaultInstance;
+- (CSGetBankInfosByRoomId*) defaultInstance;
+
+- (BOOL) isInitialized;
+- (void) writeToCodedOutputStream:(PBCodedOutputStream*) output;
+- (CSGetBankInfosByRoomIdBuilder*) builder;
++ (CSGetBankInfosByRoomIdBuilder*) builder;
++ (CSGetBankInfosByRoomIdBuilder*) builderWithPrototype:(CSGetBankInfosByRoomId*) prototype;
+- (CSGetBankInfosByRoomIdBuilder*) toBuilder;
+
++ (CSGetBankInfosByRoomId*) parseFromData:(NSData*) data;
++ (CSGetBankInfosByRoomId*) parseFromData:(NSData*) data extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
++ (CSGetBankInfosByRoomId*) parseFromInputStream:(NSInputStream*) input;
++ (CSGetBankInfosByRoomId*) parseFromInputStream:(NSInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
++ (CSGetBankInfosByRoomId*) parseFromCodedInputStream:(PBCodedInputStream*) input;
++ (CSGetBankInfosByRoomId*) parseFromCodedInputStream:(PBCodedInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
+@end
+
+@interface CSGetBankInfosByRoomIdBuilder : PBGeneratedMessageBuilder {
+@private
+  CSGetBankInfosByRoomId* result;
+}
+
+- (CSGetBankInfosByRoomId*) defaultInstance;
+
+- (CSGetBankInfosByRoomIdBuilder*) clear;
+- (CSGetBankInfosByRoomIdBuilder*) clone;
+
+- (CSGetBankInfosByRoomId*) build;
+- (CSGetBankInfosByRoomId*) buildPartial;
+
+- (CSGetBankInfosByRoomIdBuilder*) mergeFrom:(CSGetBankInfosByRoomId*) other;
+- (CSGetBankInfosByRoomIdBuilder*) mergeFromCodedInputStream:(PBCodedInputStream*) input;
+- (CSGetBankInfosByRoomIdBuilder*) mergeFromCodedInputStream:(PBCodedInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
+
+- (BOOL) hasUuid;
+- (SInt64) uuid;
+- (CSGetBankInfosByRoomIdBuilder*) setUuid:(SInt64) value;
+- (CSGetBankInfosByRoomIdBuilder*) clearUuid;
+
+- (BOOL) hasLGameRoomId;
+- (SInt64) lGameRoomId;
+- (CSGetBankInfosByRoomIdBuilder*) setLGameRoomId:(SInt64) value;
+- (CSGetBankInfosByRoomIdBuilder*) clearLGameRoomId;
+@end
+
+@interface SCGetBankInfosByRoomIdRsp : PBGeneratedMessage {
+@private
+  BOOL hasStCowBoyGameRoomBankInfos_:1;
+  BOOL hasStSelfCowBoyUserGameInfoNet_:1;
+  BOOL hasEErrCode_:1;
+  CowBoyGameRoomBankInfos* stCowBoyGameRoomBankInfos;
+  CowBoyUserGameInfoNet* stSelfCowBoyUserGameInfoNet;
+  ERROR_CODE_TYPE eErrCode;
+}
+- (BOOL) hasEErrCode;
+- (BOOL) hasStCowBoyGameRoomBankInfos;
+- (BOOL) hasStSelfCowBoyUserGameInfoNet;
+@property (readonly) ERROR_CODE_TYPE eErrCode;
+@property (readonly, strong) CowBoyGameRoomBankInfos* stCowBoyGameRoomBankInfos;
+@property (readonly, strong) CowBoyUserGameInfoNet* stSelfCowBoyUserGameInfoNet;
+
++ (SCGetBankInfosByRoomIdRsp*) defaultInstance;
+- (SCGetBankInfosByRoomIdRsp*) defaultInstance;
+
+- (BOOL) isInitialized;
+- (void) writeToCodedOutputStream:(PBCodedOutputStream*) output;
+- (SCGetBankInfosByRoomIdRspBuilder*) builder;
++ (SCGetBankInfosByRoomIdRspBuilder*) builder;
++ (SCGetBankInfosByRoomIdRspBuilder*) builderWithPrototype:(SCGetBankInfosByRoomIdRsp*) prototype;
+- (SCGetBankInfosByRoomIdRspBuilder*) toBuilder;
+
++ (SCGetBankInfosByRoomIdRsp*) parseFromData:(NSData*) data;
++ (SCGetBankInfosByRoomIdRsp*) parseFromData:(NSData*) data extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
++ (SCGetBankInfosByRoomIdRsp*) parseFromInputStream:(NSInputStream*) input;
++ (SCGetBankInfosByRoomIdRsp*) parseFromInputStream:(NSInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
++ (SCGetBankInfosByRoomIdRsp*) parseFromCodedInputStream:(PBCodedInputStream*) input;
++ (SCGetBankInfosByRoomIdRsp*) parseFromCodedInputStream:(PBCodedInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
+@end
+
+@interface SCGetBankInfosByRoomIdRspBuilder : PBGeneratedMessageBuilder {
+@private
+  SCGetBankInfosByRoomIdRsp* result;
+}
+
+- (SCGetBankInfosByRoomIdRsp*) defaultInstance;
+
+- (SCGetBankInfosByRoomIdRspBuilder*) clear;
+- (SCGetBankInfosByRoomIdRspBuilder*) clone;
+
+- (SCGetBankInfosByRoomIdRsp*) build;
+- (SCGetBankInfosByRoomIdRsp*) buildPartial;
+
+- (SCGetBankInfosByRoomIdRspBuilder*) mergeFrom:(SCGetBankInfosByRoomIdRsp*) other;
+- (SCGetBankInfosByRoomIdRspBuilder*) mergeFromCodedInputStream:(PBCodedInputStream*) input;
+- (SCGetBankInfosByRoomIdRspBuilder*) mergeFromCodedInputStream:(PBCodedInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
+
+- (BOOL) hasEErrCode;
+- (ERROR_CODE_TYPE) eErrCode;
+- (SCGetBankInfosByRoomIdRspBuilder*) setEErrCode:(ERROR_CODE_TYPE) value;
+- (SCGetBankInfosByRoomIdRspBuilder*) clearEErrCode;
+
+- (BOOL) hasStCowBoyGameRoomBankInfos;
+- (CowBoyGameRoomBankInfos*) stCowBoyGameRoomBankInfos;
+- (SCGetBankInfosByRoomIdRspBuilder*) setStCowBoyGameRoomBankInfos:(CowBoyGameRoomBankInfos*) value;
+- (SCGetBankInfosByRoomIdRspBuilder*) setStCowBoyGameRoomBankInfosBuilder:(CowBoyGameRoomBankInfosBuilder*) builderForValue;
+- (SCGetBankInfosByRoomIdRspBuilder*) mergeStCowBoyGameRoomBankInfos:(CowBoyGameRoomBankInfos*) value;
+- (SCGetBankInfosByRoomIdRspBuilder*) clearStCowBoyGameRoomBankInfos;
+
+- (BOOL) hasStSelfCowBoyUserGameInfoNet;
+- (CowBoyUserGameInfoNet*) stSelfCowBoyUserGameInfoNet;
+- (SCGetBankInfosByRoomIdRspBuilder*) setStSelfCowBoyUserGameInfoNet:(CowBoyUserGameInfoNet*) value;
+- (SCGetBankInfosByRoomIdRspBuilder*) setStSelfCowBoyUserGameInfoNetBuilder:(CowBoyUserGameInfoNetBuilder*) builderForValue;
+- (SCGetBankInfosByRoomIdRspBuilder*) mergeStSelfCowBoyUserGameInfoNet:(CowBoyUserGameInfoNet*) value;
+- (SCGetBankInfosByRoomIdRspBuilder*) clearStSelfCowBoyUserGameInfoNet;
+@end
+
+@interface CSCallBank : PBGeneratedMessage {
+@private
+  BOOL hasUuid_:1;
+  BOOL hasLGameRoomId_:1;
+  BOOL hasStCowBoyQueuedBankInfo_:1;
+  SInt64 uuid;
+  SInt64 lGameRoomId;
+  CowBoyQueuedBankInfo* stCowBoyQueuedBankInfo;
+}
+- (BOOL) hasUuid;
+- (BOOL) hasLGameRoomId;
+- (BOOL) hasStCowBoyQueuedBankInfo;
+@property (readonly) SInt64 uuid;
+@property (readonly) SInt64 lGameRoomId;
+@property (readonly, strong) CowBoyQueuedBankInfo* stCowBoyQueuedBankInfo;
+
++ (CSCallBank*) defaultInstance;
+- (CSCallBank*) defaultInstance;
+
+- (BOOL) isInitialized;
+- (void) writeToCodedOutputStream:(PBCodedOutputStream*) output;
+- (CSCallBankBuilder*) builder;
++ (CSCallBankBuilder*) builder;
++ (CSCallBankBuilder*) builderWithPrototype:(CSCallBank*) prototype;
+- (CSCallBankBuilder*) toBuilder;
+
++ (CSCallBank*) parseFromData:(NSData*) data;
++ (CSCallBank*) parseFromData:(NSData*) data extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
++ (CSCallBank*) parseFromInputStream:(NSInputStream*) input;
++ (CSCallBank*) parseFromInputStream:(NSInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
++ (CSCallBank*) parseFromCodedInputStream:(PBCodedInputStream*) input;
++ (CSCallBank*) parseFromCodedInputStream:(PBCodedInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
+@end
+
+@interface CSCallBankBuilder : PBGeneratedMessageBuilder {
+@private
+  CSCallBank* result;
+}
+
+- (CSCallBank*) defaultInstance;
+
+- (CSCallBankBuilder*) clear;
+- (CSCallBankBuilder*) clone;
+
+- (CSCallBank*) build;
+- (CSCallBank*) buildPartial;
+
+- (CSCallBankBuilder*) mergeFrom:(CSCallBank*) other;
+- (CSCallBankBuilder*) mergeFromCodedInputStream:(PBCodedInputStream*) input;
+- (CSCallBankBuilder*) mergeFromCodedInputStream:(PBCodedInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
+
+- (BOOL) hasUuid;
+- (SInt64) uuid;
+- (CSCallBankBuilder*) setUuid:(SInt64) value;
+- (CSCallBankBuilder*) clearUuid;
+
+- (BOOL) hasLGameRoomId;
+- (SInt64) lGameRoomId;
+- (CSCallBankBuilder*) setLGameRoomId:(SInt64) value;
+- (CSCallBankBuilder*) clearLGameRoomId;
+
+- (BOOL) hasStCowBoyQueuedBankInfo;
+- (CowBoyQueuedBankInfo*) stCowBoyQueuedBankInfo;
+- (CSCallBankBuilder*) setStCowBoyQueuedBankInfo:(CowBoyQueuedBankInfo*) value;
+- (CSCallBankBuilder*) setStCowBoyQueuedBankInfoBuilder:(CowBoyQueuedBankInfoBuilder*) builderForValue;
+- (CSCallBankBuilder*) mergeStCowBoyQueuedBankInfo:(CowBoyQueuedBankInfo*) value;
+- (CSCallBankBuilder*) clearStCowBoyQueuedBankInfo;
+@end
+
+@interface SCCallBankRsp : PBGeneratedMessage {
+@private
+  BOOL hasUuid_:1;
+  BOOL hasLGameRoomId_:1;
+  BOOL hasStCowBoyGameRoomBankInfos_:1;
+  BOOL hasStSelfCowBoyUserGameInfoNet_:1;
+  BOOL hasEErrCode_:1;
+  SInt64 uuid;
+  SInt64 lGameRoomId;
+  CowBoyGameRoomBankInfos* stCowBoyGameRoomBankInfos;
+  CowBoyUserGameInfoNet* stSelfCowBoyUserGameInfoNet;
+  ERROR_CODE_TYPE eErrCode;
+}
+- (BOOL) hasEErrCode;
+- (BOOL) hasUuid;
+- (BOOL) hasLGameRoomId;
+- (BOOL) hasStCowBoyGameRoomBankInfos;
+- (BOOL) hasStSelfCowBoyUserGameInfoNet;
+@property (readonly) ERROR_CODE_TYPE eErrCode;
+@property (readonly) SInt64 uuid;
+@property (readonly) SInt64 lGameRoomId;
+@property (readonly, strong) CowBoyGameRoomBankInfos* stCowBoyGameRoomBankInfos;
+@property (readonly, strong) CowBoyUserGameInfoNet* stSelfCowBoyUserGameInfoNet;
+
++ (SCCallBankRsp*) defaultInstance;
+- (SCCallBankRsp*) defaultInstance;
+
+- (BOOL) isInitialized;
+- (void) writeToCodedOutputStream:(PBCodedOutputStream*) output;
+- (SCCallBankRspBuilder*) builder;
++ (SCCallBankRspBuilder*) builder;
++ (SCCallBankRspBuilder*) builderWithPrototype:(SCCallBankRsp*) prototype;
+- (SCCallBankRspBuilder*) toBuilder;
+
++ (SCCallBankRsp*) parseFromData:(NSData*) data;
++ (SCCallBankRsp*) parseFromData:(NSData*) data extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
++ (SCCallBankRsp*) parseFromInputStream:(NSInputStream*) input;
++ (SCCallBankRsp*) parseFromInputStream:(NSInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
++ (SCCallBankRsp*) parseFromCodedInputStream:(PBCodedInputStream*) input;
++ (SCCallBankRsp*) parseFromCodedInputStream:(PBCodedInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
+@end
+
+@interface SCCallBankRspBuilder : PBGeneratedMessageBuilder {
+@private
+  SCCallBankRsp* result;
+}
+
+- (SCCallBankRsp*) defaultInstance;
+
+- (SCCallBankRspBuilder*) clear;
+- (SCCallBankRspBuilder*) clone;
+
+- (SCCallBankRsp*) build;
+- (SCCallBankRsp*) buildPartial;
+
+- (SCCallBankRspBuilder*) mergeFrom:(SCCallBankRsp*) other;
+- (SCCallBankRspBuilder*) mergeFromCodedInputStream:(PBCodedInputStream*) input;
+- (SCCallBankRspBuilder*) mergeFromCodedInputStream:(PBCodedInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
+
+- (BOOL) hasEErrCode;
+- (ERROR_CODE_TYPE) eErrCode;
+- (SCCallBankRspBuilder*) setEErrCode:(ERROR_CODE_TYPE) value;
+- (SCCallBankRspBuilder*) clearEErrCode;
+
+- (BOOL) hasUuid;
+- (SInt64) uuid;
+- (SCCallBankRspBuilder*) setUuid:(SInt64) value;
+- (SCCallBankRspBuilder*) clearUuid;
+
+- (BOOL) hasLGameRoomId;
+- (SInt64) lGameRoomId;
+- (SCCallBankRspBuilder*) setLGameRoomId:(SInt64) value;
+- (SCCallBankRspBuilder*) clearLGameRoomId;
+
+- (BOOL) hasStCowBoyGameRoomBankInfos;
+- (CowBoyGameRoomBankInfos*) stCowBoyGameRoomBankInfos;
+- (SCCallBankRspBuilder*) setStCowBoyGameRoomBankInfos:(CowBoyGameRoomBankInfos*) value;
+- (SCCallBankRspBuilder*) setStCowBoyGameRoomBankInfosBuilder:(CowBoyGameRoomBankInfosBuilder*) builderForValue;
+- (SCCallBankRspBuilder*) mergeStCowBoyGameRoomBankInfos:(CowBoyGameRoomBankInfos*) value;
+- (SCCallBankRspBuilder*) clearStCowBoyGameRoomBankInfos;
+
+- (BOOL) hasStSelfCowBoyUserGameInfoNet;
+- (CowBoyUserGameInfoNet*) stSelfCowBoyUserGameInfoNet;
+- (SCCallBankRspBuilder*) setStSelfCowBoyUserGameInfoNet:(CowBoyUserGameInfoNet*) value;
+- (SCCallBankRspBuilder*) setStSelfCowBoyUserGameInfoNetBuilder:(CowBoyUserGameInfoNetBuilder*) builderForValue;
+- (SCCallBankRspBuilder*) mergeStSelfCowBoyUserGameInfoNet:(CowBoyUserGameInfoNet*) value;
+- (SCCallBankRspBuilder*) clearStSelfCowBoyUserGameInfoNet;
+@end
+
+@interface CSCancelCallBank : PBGeneratedMessage {
+@private
+  BOOL hasUuid_:1;
+  BOOL hasLGameRoomId_:1;
+  SInt64 uuid;
+  SInt64 lGameRoomId;
+}
+- (BOOL) hasUuid;
+- (BOOL) hasLGameRoomId;
+@property (readonly) SInt64 uuid;
+@property (readonly) SInt64 lGameRoomId;
+
++ (CSCancelCallBank*) defaultInstance;
+- (CSCancelCallBank*) defaultInstance;
+
+- (BOOL) isInitialized;
+- (void) writeToCodedOutputStream:(PBCodedOutputStream*) output;
+- (CSCancelCallBankBuilder*) builder;
++ (CSCancelCallBankBuilder*) builder;
++ (CSCancelCallBankBuilder*) builderWithPrototype:(CSCancelCallBank*) prototype;
+- (CSCancelCallBankBuilder*) toBuilder;
+
++ (CSCancelCallBank*) parseFromData:(NSData*) data;
++ (CSCancelCallBank*) parseFromData:(NSData*) data extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
++ (CSCancelCallBank*) parseFromInputStream:(NSInputStream*) input;
++ (CSCancelCallBank*) parseFromInputStream:(NSInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
++ (CSCancelCallBank*) parseFromCodedInputStream:(PBCodedInputStream*) input;
++ (CSCancelCallBank*) parseFromCodedInputStream:(PBCodedInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
+@end
+
+@interface CSCancelCallBankBuilder : PBGeneratedMessageBuilder {
+@private
+  CSCancelCallBank* result;
+}
+
+- (CSCancelCallBank*) defaultInstance;
+
+- (CSCancelCallBankBuilder*) clear;
+- (CSCancelCallBankBuilder*) clone;
+
+- (CSCancelCallBank*) build;
+- (CSCancelCallBank*) buildPartial;
+
+- (CSCancelCallBankBuilder*) mergeFrom:(CSCancelCallBank*) other;
+- (CSCancelCallBankBuilder*) mergeFromCodedInputStream:(PBCodedInputStream*) input;
+- (CSCancelCallBankBuilder*) mergeFromCodedInputStream:(PBCodedInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
+
+- (BOOL) hasUuid;
+- (SInt64) uuid;
+- (CSCancelCallBankBuilder*) setUuid:(SInt64) value;
+- (CSCancelCallBankBuilder*) clearUuid;
+
+- (BOOL) hasLGameRoomId;
+- (SInt64) lGameRoomId;
+- (CSCancelCallBankBuilder*) setLGameRoomId:(SInt64) value;
+- (CSCancelCallBankBuilder*) clearLGameRoomId;
+@end
+
+@interface SCCancelCallBankRsp : PBGeneratedMessage {
+@private
+  BOOL hasStCowBoyGameRoomBankInfos_:1;
+  BOOL hasStSelfCowBoyUserGameInfoNet_:1;
+  BOOL hasEErrCode_:1;
+  CowBoyGameRoomBankInfos* stCowBoyGameRoomBankInfos;
+  CowBoyUserGameInfoNet* stSelfCowBoyUserGameInfoNet;
+  ERROR_CODE_TYPE eErrCode;
+}
+- (BOOL) hasEErrCode;
+- (BOOL) hasStCowBoyGameRoomBankInfos;
+- (BOOL) hasStSelfCowBoyUserGameInfoNet;
+@property (readonly) ERROR_CODE_TYPE eErrCode;
+@property (readonly, strong) CowBoyGameRoomBankInfos* stCowBoyGameRoomBankInfos;
+@property (readonly, strong) CowBoyUserGameInfoNet* stSelfCowBoyUserGameInfoNet;
+
++ (SCCancelCallBankRsp*) defaultInstance;
+- (SCCancelCallBankRsp*) defaultInstance;
+
+- (BOOL) isInitialized;
+- (void) writeToCodedOutputStream:(PBCodedOutputStream*) output;
+- (SCCancelCallBankRspBuilder*) builder;
++ (SCCancelCallBankRspBuilder*) builder;
++ (SCCancelCallBankRspBuilder*) builderWithPrototype:(SCCancelCallBankRsp*) prototype;
+- (SCCancelCallBankRspBuilder*) toBuilder;
+
++ (SCCancelCallBankRsp*) parseFromData:(NSData*) data;
++ (SCCancelCallBankRsp*) parseFromData:(NSData*) data extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
++ (SCCancelCallBankRsp*) parseFromInputStream:(NSInputStream*) input;
++ (SCCancelCallBankRsp*) parseFromInputStream:(NSInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
++ (SCCancelCallBankRsp*) parseFromCodedInputStream:(PBCodedInputStream*) input;
++ (SCCancelCallBankRsp*) parseFromCodedInputStream:(PBCodedInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
+@end
+
+@interface SCCancelCallBankRspBuilder : PBGeneratedMessageBuilder {
+@private
+  SCCancelCallBankRsp* result;
+}
+
+- (SCCancelCallBankRsp*) defaultInstance;
+
+- (SCCancelCallBankRspBuilder*) clear;
+- (SCCancelCallBankRspBuilder*) clone;
+
+- (SCCancelCallBankRsp*) build;
+- (SCCancelCallBankRsp*) buildPartial;
+
+- (SCCancelCallBankRspBuilder*) mergeFrom:(SCCancelCallBankRsp*) other;
+- (SCCancelCallBankRspBuilder*) mergeFromCodedInputStream:(PBCodedInputStream*) input;
+- (SCCancelCallBankRspBuilder*) mergeFromCodedInputStream:(PBCodedInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
+
+- (BOOL) hasEErrCode;
+- (ERROR_CODE_TYPE) eErrCode;
+- (SCCancelCallBankRspBuilder*) setEErrCode:(ERROR_CODE_TYPE) value;
+- (SCCancelCallBankRspBuilder*) clearEErrCode;
+
+- (BOOL) hasStCowBoyGameRoomBankInfos;
+- (CowBoyGameRoomBankInfos*) stCowBoyGameRoomBankInfos;
+- (SCCancelCallBankRspBuilder*) setStCowBoyGameRoomBankInfos:(CowBoyGameRoomBankInfos*) value;
+- (SCCancelCallBankRspBuilder*) setStCowBoyGameRoomBankInfosBuilder:(CowBoyGameRoomBankInfosBuilder*) builderForValue;
+- (SCCancelCallBankRspBuilder*) mergeStCowBoyGameRoomBankInfos:(CowBoyGameRoomBankInfos*) value;
+- (SCCancelCallBankRspBuilder*) clearStCowBoyGameRoomBankInfos;
+
+- (BOOL) hasStSelfCowBoyUserGameInfoNet;
+- (CowBoyUserGameInfoNet*) stSelfCowBoyUserGameInfoNet;
+- (SCCancelCallBankRspBuilder*) setStSelfCowBoyUserGameInfoNet:(CowBoyUserGameInfoNet*) value;
+- (SCCancelCallBankRspBuilder*) setStSelfCowBoyUserGameInfoNetBuilder:(CowBoyUserGameInfoNetBuilder*) builderForValue;
+- (SCCancelCallBankRspBuilder*) mergeStSelfCowBoyUserGameInfoNet:(CowBoyUserGameInfoNet*) value;
+- (SCCancelCallBankRspBuilder*) clearStSelfCowBoyUserGameInfoNet;
 @end
 
 @interface CSCancelCowBoyGame : PBGeneratedMessage {

@@ -378,7 +378,9 @@ enum TEXAS_CMD{
     Cmd_CSCancelCowBoyGame = 378;                       //解散牛仔房间
     Cmd_CSGetCowBoyBillInfoByRoomID = 379;              //拉取牛仔实时战绩
     Cmd_CSGetCowBoyBillInfos = 380;                     //拉取牛仔战绩列表
- 
+    Cmd_CSGetBankInfosByRoomId = 381;                   //查询房间中庄家的信息
+    Cmd_CSCallBank = 382;                               //申请上庄,进入上庄队列
+    Cmd_CSCancelCallBank = 383;                         //取消上庄排队
 
     Cmd_SCRegisterRsp = 1001;			                //用户注册返回包
     Cmd_SCUploadPhoneNumberRsp = 1002;         			//用户登录返回包
@@ -746,6 +748,9 @@ enum TEXAS_CMD{
     Cmd_SCCancelCowBoyGameRsp = 10378;                       //解散牛仔房间
     Cmd_SCGetCowBoyBillInfoByRoomIDRsp = 10379;              //拉取牛仔实时战绩
     Cmd_SCGetCowBoyBillInfosRsp = 10380;                     //拉取牛仔战绩列表
+    Cmd_SCGetBankInfosByRoomIdRsp = 10381;                   //查询房间中庄家的信息
+    Cmd_SCCallBankRsp = 10382;                               //申请上庄,进入上庄队列
+    Cmd_SCCancelCallBankRsp = 10383;                         //取消上庄排队
 
 
     //小游戏

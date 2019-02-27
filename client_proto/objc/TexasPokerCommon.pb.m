@@ -22443,6 +22443,7 @@ static CrbGameRoomBaseInfo* defaultCrbGameRoomBaseInfoInstance = nil;
 @property (strong) NSString* sFromMsg;
 @property SInt32 iJoinedPlayerNumber;
 @property SInt32 bJoiningGame;
+@property SInt32 iCreatorBankPercent;
 @end
 
 @implementation CowBoyGameRoomBaseInfo
@@ -22657,6 +22658,13 @@ static CrbGameRoomBaseInfo* defaultCrbGameRoomBaseInfoInstance = nil;
   hasBJoiningGame_ = !!value_;
 }
 @synthesize bJoiningGame;
+- (BOOL) hasICreatorBankPercent {
+  return !!hasICreatorBankPercent_;
+}
+- (void) setHasICreatorBankPercent:(BOOL) value_ {
+  hasICreatorBankPercent_ = !!value_;
+}
+@synthesize iCreatorBankPercent;
 - (id) init {
   if ((self = [super init])) {
     self.lGameRoomId = 0L;
@@ -22689,6 +22697,7 @@ static CrbGameRoomBaseInfo* defaultCrbGameRoomBaseInfoInstance = nil;
     self.sFromMsg = @"";
     self.iJoinedPlayerNumber = 0;
     self.bJoiningGame = 0;
+    self.iCreatorBankPercent = 0;
   }
   return self;
 }
@@ -22811,6 +22820,9 @@ static CowBoyGameRoomBaseInfo* defaultCowBoyGameRoomBaseInfoInstance = nil;
   if (self.hasBJoiningGame) {
     [output writeInt32:30 value:self.bJoiningGame];
   }
+  if (self.hasICreatorBankPercent) {
+    [output writeInt32:31 value:self.iCreatorBankPercent];
+  }
   [self.unknownFields writeToCodedOutputStream:output];
 }
 - (SInt32) serializedSize {
@@ -22909,6 +22921,9 @@ static CowBoyGameRoomBaseInfo* defaultCowBoyGameRoomBaseInfoInstance = nil;
   }
   if (self.hasBJoiningGame) {
     size_ += computeInt32Size(30, self.bJoiningGame);
+  }
+  if (self.hasICreatorBankPercent) {
+    size_ += computeInt32Size(31, self.iCreatorBankPercent);
   }
   size_ += self.unknownFields.serializedSize;
   memoizedSerializedSize = size_;
@@ -23041,6 +23056,9 @@ static CowBoyGameRoomBaseInfo* defaultCowBoyGameRoomBaseInfoInstance = nil;
   if (self.hasBJoiningGame) {
     [output appendFormat:@"%@%@: %@\n", indent, @"bJoiningGame", [NSNumber numberWithInteger:self.bJoiningGame]];
   }
+  if (self.hasICreatorBankPercent) {
+    [output appendFormat:@"%@%@: %@\n", indent, @"iCreatorBankPercent", [NSNumber numberWithInteger:self.iCreatorBankPercent]];
+  }
   [self.unknownFields writeDescriptionTo:output withIndent:indent];
 }
 - (BOOL) isEqual:(id)other {
@@ -23112,6 +23130,8 @@ static CowBoyGameRoomBaseInfo* defaultCowBoyGameRoomBaseInfoInstance = nil;
       (!self.hasIJoinedPlayerNumber || self.iJoinedPlayerNumber == otherMessage.iJoinedPlayerNumber) &&
       self.hasBJoiningGame == otherMessage.hasBJoiningGame &&
       (!self.hasBJoiningGame || self.bJoiningGame == otherMessage.bJoiningGame) &&
+      self.hasICreatorBankPercent == otherMessage.hasICreatorBankPercent &&
+      (!self.hasICreatorBankPercent || self.iCreatorBankPercent == otherMessage.iCreatorBankPercent) &&
       (self.unknownFields == otherMessage.unknownFields || (self.unknownFields != nil && [self.unknownFields isEqual:otherMessage.unknownFields]));
 }
 - (NSUInteger) hash {
@@ -23205,6 +23225,9 @@ static CowBoyGameRoomBaseInfo* defaultCowBoyGameRoomBaseInfoInstance = nil;
   }
   if (self.hasBJoiningGame) {
     hashCode = hashCode * 31 + [[NSNumber numberWithInteger:self.bJoiningGame] hash];
+  }
+  if (self.hasICreatorBankPercent) {
+    hashCode = hashCode * 31 + [[NSNumber numberWithInteger:self.iCreatorBankPercent] hash];
   }
   hashCode = hashCode * 31 + [self.unknownFields hash];
   return hashCode;
@@ -23338,6 +23361,9 @@ static CowBoyGameRoomBaseInfo* defaultCowBoyGameRoomBaseInfoInstance = nil;
   }
   if (other.hasBJoiningGame) {
     [self setBJoiningGame:other.bJoiningGame];
+  }
+  if (other.hasICreatorBankPercent) {
+    [self setICreatorBankPercent:other.iCreatorBankPercent];
   }
   [self mergeUnknownFields:other.unknownFields];
   return self;
@@ -23503,6 +23529,10 @@ static CowBoyGameRoomBaseInfo* defaultCowBoyGameRoomBaseInfoInstance = nil;
       }
       case 240: {
         [self setBJoiningGame:[input readInt32]];
+        break;
+      }
+      case 248: {
+        [self setICreatorBankPercent:[input readInt32]];
         break;
       }
     }
@@ -24014,6 +24044,22 @@ static CowBoyGameRoomBaseInfo* defaultCowBoyGameRoomBaseInfoInstance = nil;
 - (CowBoyGameRoomBaseInfoBuilder*) clearBJoiningGame {
   result.hasBJoiningGame = NO;
   result.bJoiningGame = 0;
+  return self;
+}
+- (BOOL) hasICreatorBankPercent {
+  return result.hasICreatorBankPercent;
+}
+- (SInt32) iCreatorBankPercent {
+  return result.iCreatorBankPercent;
+}
+- (CowBoyGameRoomBaseInfoBuilder*) setICreatorBankPercent:(SInt32) value {
+  result.hasICreatorBankPercent = YES;
+  result.iCreatorBankPercent = value;
+  return self;
+}
+- (CowBoyGameRoomBaseInfoBuilder*) clearICreatorBankPercent {
+  result.hasICreatorBankPercent = NO;
+  result.iCreatorBankPercent = 0;
   return self;
 }
 @end
