@@ -132,6 +132,7 @@ message CowBoyUserGameInfoNet {
     optional CowBoyBetInfos stCowBoyBetInfos = 11;                      // 当手玩家下注信息
     optional int32 iHandsSinceLastBet = 12;                             // 玩家最后一次下注距今手数
     optional int32 iIsOnTable = 13;                                     // 玩家在桌状态 0：战起 1：坐下 
+    optional int32 iBetTimes = 14;                                      // 下注次数
 }
 
 // 牛仔游戏房间中押注结构体 
