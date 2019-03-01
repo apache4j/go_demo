@@ -6909,7 +6909,7 @@ public final class TexasPokerCowBoy {
       com.google.protobuf.MessageOrBuilder {
 
     /**
-     * <code>required .texaspoker.UserBaseInfoNet stUserBaseInfoNet = 1;</code>
+     * <code>optional .texaspoker.UserBaseInfoNet stUserBaseInfoNet = 1;</code>
      *
      * <pre>
      * 排队上庄的玩家的用户信息
@@ -6917,7 +6917,7 @@ public final class TexasPokerCowBoy {
      */
     boolean hasStUserBaseInfoNet();
     /**
-     * <code>required .texaspoker.UserBaseInfoNet stUserBaseInfoNet = 1;</code>
+     * <code>optional .texaspoker.UserBaseInfoNet stUserBaseInfoNet = 1;</code>
      *
      * <pre>
      * 排队上庄的玩家的用户信息
@@ -6925,7 +6925,7 @@ public final class TexasPokerCowBoy {
      */
     com.texaspoker.moment.TexasPokerCommon.UserBaseInfoNet getStUserBaseInfoNet();
     /**
-     * <code>required .texaspoker.UserBaseInfoNet stUserBaseInfoNet = 1;</code>
+     * <code>optional .texaspoker.UserBaseInfoNet stUserBaseInfoNet = 1;</code>
      *
      * <pre>
      * 排队上庄的玩家的用户信息
@@ -6934,7 +6934,7 @@ public final class TexasPokerCowBoy {
     com.texaspoker.moment.TexasPokerCommon.UserBaseInfoNetOrBuilder getStUserBaseInfoNetOrBuilder();
 
     /**
-     * <code>required int32 iBankPercent = 2;</code>
+     * <code>optional int32 iBankPercent = 2;</code>
      *
      * <pre>
      * 庄家股份占比
@@ -6942,7 +6942,7 @@ public final class TexasPokerCowBoy {
      */
     boolean hasIBankPercent();
     /**
-     * <code>required int32 iBankPercent = 2;</code>
+     * <code>optional int32 iBankPercent = 2;</code>
      *
      * <pre>
      * 庄家股份占比
@@ -6951,7 +6951,7 @@ public final class TexasPokerCowBoy {
     int getIBankPercent();
 
     /**
-     * <code>required int64 lBankChips = 3;</code>
+     * <code>optional int64 lBankChips = 3;</code>
      *
      * <pre>
      * 抵押的筹码
@@ -6959,7 +6959,7 @@ public final class TexasPokerCowBoy {
      */
     boolean hasLBankChips();
     /**
-     * <code>required int64 lBankChips = 3;</code>
+     * <code>optional int64 lBankChips = 3;</code>
      *
      * <pre>
      * 抵押的筹码
@@ -6968,7 +6968,7 @@ public final class TexasPokerCowBoy {
     long getLBankChips();
 
     /**
-     * <code>required int64 lClubId = 4;</code>
+     * <code>optional int64 lClubId = 4;</code>
      *
      * <pre>
      * 归属俱乐部
@@ -6976,7 +6976,7 @@ public final class TexasPokerCowBoy {
      */
     boolean hasLClubId();
     /**
-     * <code>required int64 lClubId = 4;</code>
+     * <code>optional int64 lClubId = 4;</code>
      *
      * <pre>
      * 归属俱乐部
@@ -7111,7 +7111,7 @@ public final class TexasPokerCowBoy {
     public static final int STUSERBASEINFONET_FIELD_NUMBER = 1;
     private com.texaspoker.moment.TexasPokerCommon.UserBaseInfoNet stUserBaseInfoNet_;
     /**
-     * <code>required .texaspoker.UserBaseInfoNet stUserBaseInfoNet = 1;</code>
+     * <code>optional .texaspoker.UserBaseInfoNet stUserBaseInfoNet = 1;</code>
      *
      * <pre>
      * 排队上庄的玩家的用户信息
@@ -7121,7 +7121,7 @@ public final class TexasPokerCowBoy {
       return ((bitField0_ & 0x00000001) == 0x00000001);
     }
     /**
-     * <code>required .texaspoker.UserBaseInfoNet stUserBaseInfoNet = 1;</code>
+     * <code>optional .texaspoker.UserBaseInfoNet stUserBaseInfoNet = 1;</code>
      *
      * <pre>
      * 排队上庄的玩家的用户信息
@@ -7131,7 +7131,7 @@ public final class TexasPokerCowBoy {
       return stUserBaseInfoNet_;
     }
     /**
-     * <code>required .texaspoker.UserBaseInfoNet stUserBaseInfoNet = 1;</code>
+     * <code>optional .texaspoker.UserBaseInfoNet stUserBaseInfoNet = 1;</code>
      *
      * <pre>
      * 排队上庄的玩家的用户信息
@@ -7144,7 +7144,7 @@ public final class TexasPokerCowBoy {
     public static final int IBANKPERCENT_FIELD_NUMBER = 2;
     private int iBankPercent_;
     /**
-     * <code>required int32 iBankPercent = 2;</code>
+     * <code>optional int32 iBankPercent = 2;</code>
      *
      * <pre>
      * 庄家股份占比
@@ -7154,7 +7154,7 @@ public final class TexasPokerCowBoy {
       return ((bitField0_ & 0x00000002) == 0x00000002);
     }
     /**
-     * <code>required int32 iBankPercent = 2;</code>
+     * <code>optional int32 iBankPercent = 2;</code>
      *
      * <pre>
      * 庄家股份占比
@@ -7167,7 +7167,7 @@ public final class TexasPokerCowBoy {
     public static final int LBANKCHIPS_FIELD_NUMBER = 3;
     private long lBankChips_;
     /**
-     * <code>required int64 lBankChips = 3;</code>
+     * <code>optional int64 lBankChips = 3;</code>
      *
      * <pre>
      * 抵押的筹码
@@ -7177,7 +7177,7 @@ public final class TexasPokerCowBoy {
       return ((bitField0_ & 0x00000004) == 0x00000004);
     }
     /**
-     * <code>required int64 lBankChips = 3;</code>
+     * <code>optional int64 lBankChips = 3;</code>
      *
      * <pre>
      * 抵押的筹码
@@ -7190,7 +7190,7 @@ public final class TexasPokerCowBoy {
     public static final int LCLUBID_FIELD_NUMBER = 4;
     private long lClubId_;
     /**
-     * <code>required int64 lClubId = 4;</code>
+     * <code>optional int64 lClubId = 4;</code>
      *
      * <pre>
      * 归属俱乐部
@@ -7200,7 +7200,7 @@ public final class TexasPokerCowBoy {
       return ((bitField0_ & 0x00000008) == 0x00000008);
     }
     /**
-     * <code>required int64 lClubId = 4;</code>
+     * <code>optional int64 lClubId = 4;</code>
      *
      * <pre>
      * 归属俱乐部
@@ -7222,25 +7222,11 @@ public final class TexasPokerCowBoy {
       if (isInitialized == 1) return true;
       if (isInitialized == 0) return false;
 
-      if (!hasStUserBaseInfoNet()) {
-        memoizedIsInitialized = 0;
-        return false;
-      }
-      if (!hasIBankPercent()) {
-        memoizedIsInitialized = 0;
-        return false;
-      }
-      if (!hasLBankChips()) {
-        memoizedIsInitialized = 0;
-        return false;
-      }
-      if (!hasLClubId()) {
-        memoizedIsInitialized = 0;
-        return false;
-      }
-      if (!getStUserBaseInfoNet().isInitialized()) {
-        memoizedIsInitialized = 0;
-        return false;
+      if (hasStUserBaseInfoNet()) {
+        if (!getStUserBaseInfoNet().isInitialized()) {
+          memoizedIsInitialized = 0;
+          return false;
+        }
       }
       memoizedIsInitialized = 1;
       return true;
@@ -7501,25 +7487,11 @@ public final class TexasPokerCowBoy {
       }
 
       public final boolean isInitialized() {
-        if (!hasStUserBaseInfoNet()) {
-          
-          return false;
-        }
-        if (!hasIBankPercent()) {
-          
-          return false;
-        }
-        if (!hasLBankChips()) {
-          
-          return false;
-        }
-        if (!hasLClubId()) {
-          
-          return false;
-        }
-        if (!getStUserBaseInfoNet().isInitialized()) {
-          
-          return false;
+        if (hasStUserBaseInfoNet()) {
+          if (!getStUserBaseInfoNet().isInitialized()) {
+            
+            return false;
+          }
         }
         return true;
       }
@@ -7547,7 +7519,7 @@ public final class TexasPokerCowBoy {
       private com.google.protobuf.SingleFieldBuilder<
           com.texaspoker.moment.TexasPokerCommon.UserBaseInfoNet, com.texaspoker.moment.TexasPokerCommon.UserBaseInfoNet.Builder, com.texaspoker.moment.TexasPokerCommon.UserBaseInfoNetOrBuilder> stUserBaseInfoNetBuilder_;
       /**
-       * <code>required .texaspoker.UserBaseInfoNet stUserBaseInfoNet = 1;</code>
+       * <code>optional .texaspoker.UserBaseInfoNet stUserBaseInfoNet = 1;</code>
        *
        * <pre>
        * 排队上庄的玩家的用户信息
@@ -7557,7 +7529,7 @@ public final class TexasPokerCowBoy {
         return ((bitField0_ & 0x00000001) == 0x00000001);
       }
       /**
-       * <code>required .texaspoker.UserBaseInfoNet stUserBaseInfoNet = 1;</code>
+       * <code>optional .texaspoker.UserBaseInfoNet stUserBaseInfoNet = 1;</code>
        *
        * <pre>
        * 排队上庄的玩家的用户信息
@@ -7571,7 +7543,7 @@ public final class TexasPokerCowBoy {
         }
       }
       /**
-       * <code>required .texaspoker.UserBaseInfoNet stUserBaseInfoNet = 1;</code>
+       * <code>optional .texaspoker.UserBaseInfoNet stUserBaseInfoNet = 1;</code>
        *
        * <pre>
        * 排队上庄的玩家的用户信息
@@ -7591,7 +7563,7 @@ public final class TexasPokerCowBoy {
         return this;
       }
       /**
-       * <code>required .texaspoker.UserBaseInfoNet stUserBaseInfoNet = 1;</code>
+       * <code>optional .texaspoker.UserBaseInfoNet stUserBaseInfoNet = 1;</code>
        *
        * <pre>
        * 排队上庄的玩家的用户信息
@@ -7609,7 +7581,7 @@ public final class TexasPokerCowBoy {
         return this;
       }
       /**
-       * <code>required .texaspoker.UserBaseInfoNet stUserBaseInfoNet = 1;</code>
+       * <code>optional .texaspoker.UserBaseInfoNet stUserBaseInfoNet = 1;</code>
        *
        * <pre>
        * 排队上庄的玩家的用户信息
@@ -7632,7 +7604,7 @@ public final class TexasPokerCowBoy {
         return this;
       }
       /**
-       * <code>required .texaspoker.UserBaseInfoNet stUserBaseInfoNet = 1;</code>
+       * <code>optional .texaspoker.UserBaseInfoNet stUserBaseInfoNet = 1;</code>
        *
        * <pre>
        * 排队上庄的玩家的用户信息
@@ -7649,7 +7621,7 @@ public final class TexasPokerCowBoy {
         return this;
       }
       /**
-       * <code>required .texaspoker.UserBaseInfoNet stUserBaseInfoNet = 1;</code>
+       * <code>optional .texaspoker.UserBaseInfoNet stUserBaseInfoNet = 1;</code>
        *
        * <pre>
        * 排队上庄的玩家的用户信息
@@ -7661,7 +7633,7 @@ public final class TexasPokerCowBoy {
         return getStUserBaseInfoNetFieldBuilder().getBuilder();
       }
       /**
-       * <code>required .texaspoker.UserBaseInfoNet stUserBaseInfoNet = 1;</code>
+       * <code>optional .texaspoker.UserBaseInfoNet stUserBaseInfoNet = 1;</code>
        *
        * <pre>
        * 排队上庄的玩家的用户信息
@@ -7675,7 +7647,7 @@ public final class TexasPokerCowBoy {
         }
       }
       /**
-       * <code>required .texaspoker.UserBaseInfoNet stUserBaseInfoNet = 1;</code>
+       * <code>optional .texaspoker.UserBaseInfoNet stUserBaseInfoNet = 1;</code>
        *
        * <pre>
        * 排队上庄的玩家的用户信息
@@ -7697,7 +7669,7 @@ public final class TexasPokerCowBoy {
 
       private int iBankPercent_ ;
       /**
-       * <code>required int32 iBankPercent = 2;</code>
+       * <code>optional int32 iBankPercent = 2;</code>
        *
        * <pre>
        * 庄家股份占比
@@ -7707,7 +7679,7 @@ public final class TexasPokerCowBoy {
         return ((bitField0_ & 0x00000002) == 0x00000002);
       }
       /**
-       * <code>required int32 iBankPercent = 2;</code>
+       * <code>optional int32 iBankPercent = 2;</code>
        *
        * <pre>
        * 庄家股份占比
@@ -7717,7 +7689,7 @@ public final class TexasPokerCowBoy {
         return iBankPercent_;
       }
       /**
-       * <code>required int32 iBankPercent = 2;</code>
+       * <code>optional int32 iBankPercent = 2;</code>
        *
        * <pre>
        * 庄家股份占比
@@ -7730,7 +7702,7 @@ public final class TexasPokerCowBoy {
         return this;
       }
       /**
-       * <code>required int32 iBankPercent = 2;</code>
+       * <code>optional int32 iBankPercent = 2;</code>
        *
        * <pre>
        * 庄家股份占比
@@ -7745,7 +7717,7 @@ public final class TexasPokerCowBoy {
 
       private long lBankChips_ ;
       /**
-       * <code>required int64 lBankChips = 3;</code>
+       * <code>optional int64 lBankChips = 3;</code>
        *
        * <pre>
        * 抵押的筹码
@@ -7755,7 +7727,7 @@ public final class TexasPokerCowBoy {
         return ((bitField0_ & 0x00000004) == 0x00000004);
       }
       /**
-       * <code>required int64 lBankChips = 3;</code>
+       * <code>optional int64 lBankChips = 3;</code>
        *
        * <pre>
        * 抵押的筹码
@@ -7765,7 +7737,7 @@ public final class TexasPokerCowBoy {
         return lBankChips_;
       }
       /**
-       * <code>required int64 lBankChips = 3;</code>
+       * <code>optional int64 lBankChips = 3;</code>
        *
        * <pre>
        * 抵押的筹码
@@ -7778,7 +7750,7 @@ public final class TexasPokerCowBoy {
         return this;
       }
       /**
-       * <code>required int64 lBankChips = 3;</code>
+       * <code>optional int64 lBankChips = 3;</code>
        *
        * <pre>
        * 抵押的筹码
@@ -7793,7 +7765,7 @@ public final class TexasPokerCowBoy {
 
       private long lClubId_ ;
       /**
-       * <code>required int64 lClubId = 4;</code>
+       * <code>optional int64 lClubId = 4;</code>
        *
        * <pre>
        * 归属俱乐部
@@ -7803,7 +7775,7 @@ public final class TexasPokerCowBoy {
         return ((bitField0_ & 0x00000008) == 0x00000008);
       }
       /**
-       * <code>required int64 lClubId = 4;</code>
+       * <code>optional int64 lClubId = 4;</code>
        *
        * <pre>
        * 归属俱乐部
@@ -7813,7 +7785,7 @@ public final class TexasPokerCowBoy {
         return lClubId_;
       }
       /**
-       * <code>required int64 lClubId = 4;</code>
+       * <code>optional int64 lClubId = 4;</code>
        *
        * <pre>
        * 归属俱乐部
@@ -7826,7 +7798,7 @@ public final class TexasPokerCowBoy {
         return this;
       }
       /**
-       * <code>required int64 lClubId = 4;</code>
+       * <code>optional int64 lClubId = 4;</code>
        *
        * <pre>
        * 归属俱乐部
@@ -45468,9 +45440,9 @@ public final class TexasPokerCowBoy {
       "\030\004 \001(\003\022\031\n\021iHandsSinceBeBank\030\005 \001(\005\0226\n\021stU" +
       "serBaseInfoNet\030\006 \001(\0132\033.texaspoker.UserBa" +
       "seInfoNet\"\211\001\n\024CowBoyQueuedBankInfo\0226\n\021st",
-      "UserBaseInfoNet\030\001 \002(\0132\033.texaspoker.UserB" +
-      "aseInfoNet\022\024\n\014iBankPercent\030\002 \002(\005\022\022\n\nlBan" +
-      "kChips\030\003 \002(\003\022\017\n\007lClubId\030\004 \002(\003\"\303\001\n\027CowBoy" +
+      "UserBaseInfoNet\030\001 \001(\0132\033.texaspoker.UserB" +
+      "aseInfoNet\022\024\n\014iBankPercent\030\002 \001(\005\022\022\n\nlBan" +
+      "kChips\030\003 \001(\003\022\017\n\007lClubId\030\004 \001(\003\"\303\001\n\027CowBoy" +
       "GameRoomBankInfos\0222\n\016stHostBankInfo\030\001 \001(" +
       "\0132\032.texaspoker.CowBoyBankInfo\0223\n\017vPlayer" +
       "BankInfo\030\002 \003(\0132\032.texaspoker.CowBoyBankIn" +

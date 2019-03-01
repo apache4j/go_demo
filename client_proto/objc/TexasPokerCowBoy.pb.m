@@ -2093,20 +2093,10 @@ static CowBoyQueuedBankInfo* defaultCowBoyQueuedBankInfoInstance = nil;
   return defaultCowBoyQueuedBankInfoInstance;
 }
 - (BOOL) isInitialized {
-  if (!self.hasStUserBaseInfoNet) {
-    return NO;
-  }
-  if (!self.hasIBankPercent) {
-    return NO;
-  }
-  if (!self.hasLBankChips) {
-    return NO;
-  }
-  if (!self.hasLClubId) {
-    return NO;
-  }
-  if (!self.stUserBaseInfoNet.isInitialized) {
-    return NO;
+  if (self.hasStUserBaseInfoNet) {
+    if (!self.stUserBaseInfoNet.isInitialized) {
+      return NO;
+    }
   }
   return YES;
 }
