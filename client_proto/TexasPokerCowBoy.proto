@@ -364,6 +364,7 @@ message SCGetBankInfosByRoomIdRsp{
     required ERROR_CODE_TYPE eErrCode = 1;                          // 错误码
     optional CowBoyGameRoomBankInfos stCowBoyGameRoomBankInfos = 2; // 庄家信息
     optional CowBoyUserGameInfoNet stSelfCowBoyUserGameInfoNet = 3; // 玩家本人的信息
+    optional int64 lGameRoomId = 4;                                 // 房间ID
 }
 
 // 申请上庄,进入上庄队列
@@ -391,6 +392,7 @@ message SCCancelCallBankRsp{
     required ERROR_CODE_TYPE eErrCode = 1;                          // 错误码
     optional CowBoyGameRoomBankInfos stCowBoyGameRoomBankInfos = 2; // 庄家信息
     optional CowBoyUserGameInfoNet stSelfCowBoyUserGameInfoNet = 3; // 玩家本人的信息
+    optional int64 lGameRoomId = 4;                                 // 房间ID
 }
 
 //解散牌局
