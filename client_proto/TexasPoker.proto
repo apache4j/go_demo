@@ -178,6 +178,7 @@ enum GAME_ROOM_MESSAGE_TYPE{
     GAME_ROOM_MESSAGE_BANK_BOOMED = 38;                     //牛仔游戏爆庄了
     GAME_ROOM_MESSAGE_CLUB_CREDIT_FROZEN = 39;              //俱乐部的授信被冻结
     GAME_ROOM_MESSAGE_BANK_LEAVED = 40;                     //牛仔游戏玩家庄家下庄了
+    GAME_ROOM_MESSAGE_BANK_ENTRANT = 41;                    //牛仔游戏玩家庄家上庄了
 };
 
 //[玩家状态] 主要用于在好友列表中的我的好友TAB中显示各种状态
