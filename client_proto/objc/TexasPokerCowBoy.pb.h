@@ -1348,18 +1348,22 @@ BOOL WIN_STATEIsValidValue(WIN_STATE value);
 @interface CowBoyQueuedBankInfo : PBGeneratedMessage {
 @private
   BOOL hasLBankChips_:1;
+  BOOL hasLClubId_:1;
   BOOL hasIBankPercent_:1;
   BOOL hasStUserBaseInfoNet_:1;
   SInt64 lBankChips;
+  SInt64 lClubId;
   SInt32 iBankPercent;
   UserBaseInfoNet* stUserBaseInfoNet;
 }
 - (BOOL) hasStUserBaseInfoNet;
 - (BOOL) hasIBankPercent;
 - (BOOL) hasLBankChips;
+- (BOOL) hasLClubId;
 @property (readonly, strong) UserBaseInfoNet* stUserBaseInfoNet;
 @property (readonly) SInt32 iBankPercent;
 @property (readonly) SInt64 lBankChips;
+@property (readonly) SInt64 lClubId;
 
 + (CowBoyQueuedBankInfo*) defaultInstance;
 - (CowBoyQueuedBankInfo*) defaultInstance;
@@ -1412,6 +1416,11 @@ BOOL WIN_STATEIsValidValue(WIN_STATE value);
 - (SInt64) lBankChips;
 - (CowBoyQueuedBankInfoBuilder*) setLBankChips:(SInt64) value;
 - (CowBoyQueuedBankInfoBuilder*) clearLBankChips;
+
+- (BOOL) hasLClubId;
+- (SInt64) lClubId;
+- (CowBoyQueuedBankInfoBuilder*) setLClubId:(SInt64) value;
+- (CowBoyQueuedBankInfoBuilder*) clearLClubId;
 @end
 
 @interface CowBoyGameRoomBankInfos : PBGeneratedMessage {
@@ -1836,7 +1845,7 @@ BOOL WIN_STATEIsValidValue(WIN_STATE value);
   BOOL hasLLimitRed_:1;
   BOOL hasLClubId_:1;
   BOOL hasIMaxPlayerNumber_:1;
-  BOOL hasBCanCallBank_:1;
+  BOOL hasICreatorBankPercent_:1;
   BOOL hasSRoomName_:1;
   SInt64 uuid;
   SInt64 lDuration;
@@ -1844,7 +1853,7 @@ BOOL WIN_STATEIsValidValue(WIN_STATE value);
   SInt64 lLimitRed;
   SInt64 lClubId;
   SInt32 iMaxPlayerNumber;
-  SInt32 bCanCallBank;
+  SInt32 iCreatorBankPercent;
   NSString* sRoomName;
 }
 - (BOOL) hasUuid;
@@ -1854,7 +1863,7 @@ BOOL WIN_STATEIsValidValue(WIN_STATE value);
 - (BOOL) hasLLimitRed;
 - (BOOL) hasIMaxPlayerNumber;
 - (BOOL) hasLClubId;
-- (BOOL) hasBCanCallBank;
+- (BOOL) hasICreatorBankPercent;
 @property (readonly) SInt64 uuid;
 @property (readonly, strong) NSString* sRoomName;
 @property (readonly) SInt64 lDuration;
@@ -1862,7 +1871,7 @@ BOOL WIN_STATEIsValidValue(WIN_STATE value);
 @property (readonly) SInt64 lLimitRed;
 @property (readonly) SInt32 iMaxPlayerNumber;
 @property (readonly) SInt64 lClubId;
-@property (readonly) SInt32 bCanCallBank;
+@property (readonly) SInt32 iCreatorBankPercent;
 
 + (CSCreateCowBoyGameRoom*) defaultInstance;
 - (CSCreateCowBoyGameRoom*) defaultInstance;
@@ -1934,10 +1943,10 @@ BOOL WIN_STATEIsValidValue(WIN_STATE value);
 - (CSCreateCowBoyGameRoomBuilder*) setLClubId:(SInt64) value;
 - (CSCreateCowBoyGameRoomBuilder*) clearLClubId;
 
-- (BOOL) hasBCanCallBank;
-- (SInt32) bCanCallBank;
-- (CSCreateCowBoyGameRoomBuilder*) setBCanCallBank:(SInt32) value;
-- (CSCreateCowBoyGameRoomBuilder*) clearBCanCallBank;
+- (BOOL) hasICreatorBankPercent;
+- (SInt32) iCreatorBankPercent;
+- (CSCreateCowBoyGameRoomBuilder*) setICreatorBankPercent:(SInt32) value;
+- (CSCreateCowBoyGameRoomBuilder*) clearICreatorBankPercent;
 @end
 
 @interface SCCreateCowBoyGameRoomRsp : PBGeneratedMessage {
