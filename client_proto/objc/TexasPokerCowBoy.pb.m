@@ -1581,7 +1581,6 @@ static CowBoyGameRoomInfo* defaultCowBoyGameRoomInfoInstance = nil;
 @property SInt64 lTotalBankChips;
 @property SInt32 iHandsSinceBeBank;
 @property (strong) UserBaseInfoNet* stUserBaseInfoNet;
-@property SInt64 lClubId;
 @end
 
 @implementation CowBoyBankInfo
@@ -1628,13 +1627,6 @@ static CowBoyGameRoomInfo* defaultCowBoyGameRoomInfoInstance = nil;
   hasStUserBaseInfoNet_ = !!value_;
 }
 @synthesize stUserBaseInfoNet;
-- (BOOL) hasLClubId {
-  return !!hasLClubId_;
-}
-- (void) setHasLClubId:(BOOL) value_ {
-  hasLClubId_ = !!value_;
-}
-@synthesize lClubId;
 - (id) init {
   if ((self = [super init])) {
     self.bankUuid = 0L;
@@ -1643,7 +1635,6 @@ static CowBoyGameRoomInfo* defaultCowBoyGameRoomInfoInstance = nil;
     self.lTotalBankChips = 0L;
     self.iHandsSinceBeBank = 0;
     self.stUserBaseInfoNet = [UserBaseInfoNet defaultInstance];
-    self.lClubId = 0L;
   }
   return self;
 }
@@ -1661,9 +1652,6 @@ static CowBoyBankInfo* defaultCowBoyBankInfoInstance = nil;
 }
 - (BOOL) isInitialized {
   if (!self.hasBankUuid) {
-    return NO;
-  }
-  if (!self.hasLClubId) {
     return NO;
   }
   if (self.hasStUserBaseInfoNet) {
@@ -1692,9 +1680,6 @@ static CowBoyBankInfo* defaultCowBoyBankInfoInstance = nil;
   if (self.hasStUserBaseInfoNet) {
     [output writeMessage:6 value:self.stUserBaseInfoNet];
   }
-  if (self.hasLClubId) {
-    [output writeInt64:7 value:self.lClubId];
-  }
   [self.unknownFields writeToCodedOutputStream:output];
 }
 - (SInt32) serializedSize {
@@ -1721,9 +1706,6 @@ static CowBoyBankInfo* defaultCowBoyBankInfoInstance = nil;
   }
   if (self.hasStUserBaseInfoNet) {
     size_ += computeMessageSize(6, self.stUserBaseInfoNet);
-  }
-  if (self.hasLClubId) {
-    size_ += computeInt64Size(7, self.lClubId);
   }
   size_ += self.unknownFields.serializedSize;
   memoizedSerializedSize = size_;
@@ -1781,9 +1763,6 @@ static CowBoyBankInfo* defaultCowBoyBankInfoInstance = nil;
                          withIndent:[NSString stringWithFormat:@"%@  ", indent]];
     [output appendFormat:@"%@}\n", indent];
   }
-  if (self.hasLClubId) {
-    [output appendFormat:@"%@%@: %@\n", indent, @"lClubId", [NSNumber numberWithLongLong:self.lClubId]];
-  }
   [self.unknownFields writeDescriptionTo:output withIndent:indent];
 }
 - (BOOL) isEqual:(id)other {
@@ -1807,8 +1786,6 @@ static CowBoyBankInfo* defaultCowBoyBankInfoInstance = nil;
       (!self.hasIHandsSinceBeBank || self.iHandsSinceBeBank == otherMessage.iHandsSinceBeBank) &&
       self.hasStUserBaseInfoNet == otherMessage.hasStUserBaseInfoNet &&
       (!self.hasStUserBaseInfoNet || [self.stUserBaseInfoNet isEqual:otherMessage.stUserBaseInfoNet]) &&
-      self.hasLClubId == otherMessage.hasLClubId &&
-      (!self.hasLClubId || self.lClubId == otherMessage.lClubId) &&
       (self.unknownFields == otherMessage.unknownFields || (self.unknownFields != nil && [self.unknownFields isEqual:otherMessage.unknownFields]));
 }
 - (NSUInteger) hash {
@@ -1830,9 +1807,6 @@ static CowBoyBankInfo* defaultCowBoyBankInfoInstance = nil;
   }
   if (self.hasStUserBaseInfoNet) {
     hashCode = hashCode * 31 + [self.stUserBaseInfoNet hash];
-  }
-  if (self.hasLClubId) {
-    hashCode = hashCode * 31 + [[NSNumber numberWithLongLong:self.lClubId] hash];
   }
   hashCode = hashCode * 31 + [self.unknownFields hash];
   return hashCode;
@@ -1895,9 +1869,6 @@ static CowBoyBankInfo* defaultCowBoyBankInfoInstance = nil;
   if (other.hasStUserBaseInfoNet) {
     [self mergeStUserBaseInfoNet:other.stUserBaseInfoNet];
   }
-  if (other.hasLClubId) {
-    [self setLClubId:other.lClubId];
-  }
   [self mergeUnknownFields:other.unknownFields];
   return self;
 }
@@ -1946,10 +1917,6 @@ static CowBoyBankInfo* defaultCowBoyBankInfoInstance = nil;
         }
         [input readMessage:subBuilder extensionRegistry:extensionRegistry];
         [self setStUserBaseInfoNet:[subBuilder buildPartial]];
-        break;
-      }
-      case 56: {
-        [self setLClubId:[input readInt64]];
         break;
       }
     }
@@ -2063,22 +2030,6 @@ static CowBoyBankInfo* defaultCowBoyBankInfoInstance = nil;
 - (CowBoyBankInfoBuilder*) clearStUserBaseInfoNet {
   result.hasStUserBaseInfoNet = NO;
   result.stUserBaseInfoNet = [UserBaseInfoNet defaultInstance];
-  return self;
-}
-- (BOOL) hasLClubId {
-  return result.hasLClubId;
-}
-- (SInt64) lClubId {
-  return result.lClubId;
-}
-- (CowBoyBankInfoBuilder*) setLClubId:(SInt64) value {
-  result.hasLClubId = YES;
-  result.lClubId = value;
-  return self;
-}
-- (CowBoyBankInfoBuilder*) clearLClubId {
-  result.hasLClubId = NO;
-  result.lClubId = 0L;
   return self;
 }
 @end
