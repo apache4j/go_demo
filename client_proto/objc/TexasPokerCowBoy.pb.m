@@ -14426,6 +14426,7 @@ static CSGetBankInfosByRoomId* defaultCSGetBankInfosByRoomIdInstance = nil;
 @property ERROR_CODE_TYPE eErrCode;
 @property (strong) CowBoyGameRoomBankInfos* stCowBoyGameRoomBankInfos;
 @property (strong) CowBoyUserGameInfoNet* stSelfCowBoyUserGameInfoNet;
+@property SInt64 lGameRoomId;
 @end
 
 @implementation SCGetBankInfosByRoomIdRsp
@@ -14451,11 +14452,19 @@ static CSGetBankInfosByRoomId* defaultCSGetBankInfosByRoomIdInstance = nil;
   hasStSelfCowBoyUserGameInfoNet_ = !!value_;
 }
 @synthesize stSelfCowBoyUserGameInfoNet;
+- (BOOL) hasLGameRoomId {
+  return !!hasLGameRoomId_;
+}
+- (void) setHasLGameRoomId:(BOOL) value_ {
+  hasLGameRoomId_ = !!value_;
+}
+@synthesize lGameRoomId;
 - (id) init {
   if ((self = [super init])) {
     self.eErrCode = ERROR_CODE_TYPEErrorCodeTypeSuccess;
     self.stCowBoyGameRoomBankInfos = [CowBoyGameRoomBankInfos defaultInstance];
     self.stSelfCowBoyUserGameInfoNet = [CowBoyUserGameInfoNet defaultInstance];
+    self.lGameRoomId = 0L;
   }
   return self;
 }
@@ -14497,6 +14506,9 @@ static SCGetBankInfosByRoomIdRsp* defaultSCGetBankInfosByRoomIdRspInstance = nil
   if (self.hasStSelfCowBoyUserGameInfoNet) {
     [output writeMessage:3 value:self.stSelfCowBoyUserGameInfoNet];
   }
+  if (self.hasLGameRoomId) {
+    [output writeInt64:4 value:self.lGameRoomId];
+  }
   [self.unknownFields writeToCodedOutputStream:output];
 }
 - (SInt32) serializedSize {
@@ -14514,6 +14526,9 @@ static SCGetBankInfosByRoomIdRsp* defaultSCGetBankInfosByRoomIdRspInstance = nil
   }
   if (self.hasStSelfCowBoyUserGameInfoNet) {
     size_ += computeMessageSize(3, self.stSelfCowBoyUserGameInfoNet);
+  }
+  if (self.hasLGameRoomId) {
+    size_ += computeInt64Size(4, self.lGameRoomId);
   }
   size_ += self.unknownFields.serializedSize;
   memoizedSerializedSize = size_;
@@ -14565,6 +14580,9 @@ static SCGetBankInfosByRoomIdRsp* defaultSCGetBankInfosByRoomIdRspInstance = nil
                          withIndent:[NSString stringWithFormat:@"%@  ", indent]];
     [output appendFormat:@"%@}\n", indent];
   }
+  if (self.hasLGameRoomId) {
+    [output appendFormat:@"%@%@: %@\n", indent, @"lGameRoomId", [NSNumber numberWithLongLong:self.lGameRoomId]];
+  }
   [self.unknownFields writeDescriptionTo:output withIndent:indent];
 }
 - (BOOL) isEqual:(id)other {
@@ -14582,6 +14600,8 @@ static SCGetBankInfosByRoomIdRsp* defaultSCGetBankInfosByRoomIdRspInstance = nil
       (!self.hasStCowBoyGameRoomBankInfos || [self.stCowBoyGameRoomBankInfos isEqual:otherMessage.stCowBoyGameRoomBankInfos]) &&
       self.hasStSelfCowBoyUserGameInfoNet == otherMessage.hasStSelfCowBoyUserGameInfoNet &&
       (!self.hasStSelfCowBoyUserGameInfoNet || [self.stSelfCowBoyUserGameInfoNet isEqual:otherMessage.stSelfCowBoyUserGameInfoNet]) &&
+      self.hasLGameRoomId == otherMessage.hasLGameRoomId &&
+      (!self.hasLGameRoomId || self.lGameRoomId == otherMessage.lGameRoomId) &&
       (self.unknownFields == otherMessage.unknownFields || (self.unknownFields != nil && [self.unknownFields isEqual:otherMessage.unknownFields]));
 }
 - (NSUInteger) hash {
@@ -14594,6 +14614,9 @@ static SCGetBankInfosByRoomIdRsp* defaultSCGetBankInfosByRoomIdRspInstance = nil
   }
   if (self.hasStSelfCowBoyUserGameInfoNet) {
     hashCode = hashCode * 31 + [self.stSelfCowBoyUserGameInfoNet hash];
+  }
+  if (self.hasLGameRoomId) {
+    hashCode = hashCode * 31 + [[NSNumber numberWithLongLong:self.lGameRoomId] hash];
   }
   hashCode = hashCode * 31 + [self.unknownFields hash];
   return hashCode;
@@ -14647,6 +14670,9 @@ static SCGetBankInfosByRoomIdRsp* defaultSCGetBankInfosByRoomIdRspInstance = nil
   if (other.hasStSelfCowBoyUserGameInfoNet) {
     [self mergeStSelfCowBoyUserGameInfoNet:other.stSelfCowBoyUserGameInfoNet];
   }
+  if (other.hasLGameRoomId) {
+    [self setLGameRoomId:other.lGameRoomId];
+  }
   [self mergeUnknownFields:other.unknownFields];
   return self;
 }
@@ -14693,6 +14719,10 @@ static SCGetBankInfosByRoomIdRsp* defaultSCGetBankInfosByRoomIdRspInstance = nil
         }
         [input readMessage:subBuilder extensionRegistry:extensionRegistry];
         [self setStSelfCowBoyUserGameInfoNet:[subBuilder buildPartial]];
+        break;
+      }
+      case 32: {
+        [self setLGameRoomId:[input readInt64]];
         break;
       }
     }
@@ -14772,6 +14802,22 @@ static SCGetBankInfosByRoomIdRsp* defaultSCGetBankInfosByRoomIdRspInstance = nil
 - (SCGetBankInfosByRoomIdRspBuilder*) clearStSelfCowBoyUserGameInfoNet {
   result.hasStSelfCowBoyUserGameInfoNet = NO;
   result.stSelfCowBoyUserGameInfoNet = [CowBoyUserGameInfoNet defaultInstance];
+  return self;
+}
+- (BOOL) hasLGameRoomId {
+  return result.hasLGameRoomId;
+}
+- (SInt64) lGameRoomId {
+  return result.lGameRoomId;
+}
+- (SCGetBankInfosByRoomIdRspBuilder*) setLGameRoomId:(SInt64) value {
+  result.hasLGameRoomId = YES;
+  result.lGameRoomId = value;
+  return self;
+}
+- (SCGetBankInfosByRoomIdRspBuilder*) clearLGameRoomId {
+  result.hasLGameRoomId = NO;
+  result.lGameRoomId = 0L;
   return self;
 }
 @end
@@ -15804,6 +15850,7 @@ static CSCancelCallBank* defaultCSCancelCallBankInstance = nil;
 @property ERROR_CODE_TYPE eErrCode;
 @property (strong) CowBoyGameRoomBankInfos* stCowBoyGameRoomBankInfos;
 @property (strong) CowBoyUserGameInfoNet* stSelfCowBoyUserGameInfoNet;
+@property SInt64 lGameRoomId;
 @end
 
 @implementation SCCancelCallBankRsp
@@ -15829,11 +15876,19 @@ static CSCancelCallBank* defaultCSCancelCallBankInstance = nil;
   hasStSelfCowBoyUserGameInfoNet_ = !!value_;
 }
 @synthesize stSelfCowBoyUserGameInfoNet;
+- (BOOL) hasLGameRoomId {
+  return !!hasLGameRoomId_;
+}
+- (void) setHasLGameRoomId:(BOOL) value_ {
+  hasLGameRoomId_ = !!value_;
+}
+@synthesize lGameRoomId;
 - (id) init {
   if ((self = [super init])) {
     self.eErrCode = ERROR_CODE_TYPEErrorCodeTypeSuccess;
     self.stCowBoyGameRoomBankInfos = [CowBoyGameRoomBankInfos defaultInstance];
     self.stSelfCowBoyUserGameInfoNet = [CowBoyUserGameInfoNet defaultInstance];
+    self.lGameRoomId = 0L;
   }
   return self;
 }
@@ -15875,6 +15930,9 @@ static SCCancelCallBankRsp* defaultSCCancelCallBankRspInstance = nil;
   if (self.hasStSelfCowBoyUserGameInfoNet) {
     [output writeMessage:3 value:self.stSelfCowBoyUserGameInfoNet];
   }
+  if (self.hasLGameRoomId) {
+    [output writeInt64:4 value:self.lGameRoomId];
+  }
   [self.unknownFields writeToCodedOutputStream:output];
 }
 - (SInt32) serializedSize {
@@ -15892,6 +15950,9 @@ static SCCancelCallBankRsp* defaultSCCancelCallBankRspInstance = nil;
   }
   if (self.hasStSelfCowBoyUserGameInfoNet) {
     size_ += computeMessageSize(3, self.stSelfCowBoyUserGameInfoNet);
+  }
+  if (self.hasLGameRoomId) {
+    size_ += computeInt64Size(4, self.lGameRoomId);
   }
   size_ += self.unknownFields.serializedSize;
   memoizedSerializedSize = size_;
@@ -15943,6 +16004,9 @@ static SCCancelCallBankRsp* defaultSCCancelCallBankRspInstance = nil;
                          withIndent:[NSString stringWithFormat:@"%@  ", indent]];
     [output appendFormat:@"%@}\n", indent];
   }
+  if (self.hasLGameRoomId) {
+    [output appendFormat:@"%@%@: %@\n", indent, @"lGameRoomId", [NSNumber numberWithLongLong:self.lGameRoomId]];
+  }
   [self.unknownFields writeDescriptionTo:output withIndent:indent];
 }
 - (BOOL) isEqual:(id)other {
@@ -15960,6 +16024,8 @@ static SCCancelCallBankRsp* defaultSCCancelCallBankRspInstance = nil;
       (!self.hasStCowBoyGameRoomBankInfos || [self.stCowBoyGameRoomBankInfos isEqual:otherMessage.stCowBoyGameRoomBankInfos]) &&
       self.hasStSelfCowBoyUserGameInfoNet == otherMessage.hasStSelfCowBoyUserGameInfoNet &&
       (!self.hasStSelfCowBoyUserGameInfoNet || [self.stSelfCowBoyUserGameInfoNet isEqual:otherMessage.stSelfCowBoyUserGameInfoNet]) &&
+      self.hasLGameRoomId == otherMessage.hasLGameRoomId &&
+      (!self.hasLGameRoomId || self.lGameRoomId == otherMessage.lGameRoomId) &&
       (self.unknownFields == otherMessage.unknownFields || (self.unknownFields != nil && [self.unknownFields isEqual:otherMessage.unknownFields]));
 }
 - (NSUInteger) hash {
@@ -15972,6 +16038,9 @@ static SCCancelCallBankRsp* defaultSCCancelCallBankRspInstance = nil;
   }
   if (self.hasStSelfCowBoyUserGameInfoNet) {
     hashCode = hashCode * 31 + [self.stSelfCowBoyUserGameInfoNet hash];
+  }
+  if (self.hasLGameRoomId) {
+    hashCode = hashCode * 31 + [[NSNumber numberWithLongLong:self.lGameRoomId] hash];
   }
   hashCode = hashCode * 31 + [self.unknownFields hash];
   return hashCode;
@@ -16025,6 +16094,9 @@ static SCCancelCallBankRsp* defaultSCCancelCallBankRspInstance = nil;
   if (other.hasStSelfCowBoyUserGameInfoNet) {
     [self mergeStSelfCowBoyUserGameInfoNet:other.stSelfCowBoyUserGameInfoNet];
   }
+  if (other.hasLGameRoomId) {
+    [self setLGameRoomId:other.lGameRoomId];
+  }
   [self mergeUnknownFields:other.unknownFields];
   return self;
 }
@@ -16071,6 +16143,10 @@ static SCCancelCallBankRsp* defaultSCCancelCallBankRspInstance = nil;
         }
         [input readMessage:subBuilder extensionRegistry:extensionRegistry];
         [self setStSelfCowBoyUserGameInfoNet:[subBuilder buildPartial]];
+        break;
+      }
+      case 32: {
+        [self setLGameRoomId:[input readInt64]];
         break;
       }
     }
@@ -16150,6 +16226,22 @@ static SCCancelCallBankRsp* defaultSCCancelCallBankRspInstance = nil;
 - (SCCancelCallBankRspBuilder*) clearStSelfCowBoyUserGameInfoNet {
   result.hasStSelfCowBoyUserGameInfoNet = NO;
   result.stSelfCowBoyUserGameInfoNet = [CowBoyUserGameInfoNet defaultInstance];
+  return self;
+}
+- (BOOL) hasLGameRoomId {
+  return result.hasLGameRoomId;
+}
+- (SInt64) lGameRoomId {
+  return result.lGameRoomId;
+}
+- (SCCancelCallBankRspBuilder*) setLGameRoomId:(SInt64) value {
+  result.hasLGameRoomId = YES;
+  result.lGameRoomId = value;
+  return self;
+}
+- (SCCancelCallBankRspBuilder*) clearLGameRoomId {
+  result.hasLGameRoomId = NO;
+  result.lGameRoomId = 0L;
   return self;
 }
 @end

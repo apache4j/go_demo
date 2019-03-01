@@ -3978,9 +3978,11 @@ BOOL WIN_STATEIsValidValue(WIN_STATE value);
 
 @interface SCGetBankInfosByRoomIdRsp : PBGeneratedMessage {
 @private
+  BOOL hasLGameRoomId_:1;
   BOOL hasStCowBoyGameRoomBankInfos_:1;
   BOOL hasStSelfCowBoyUserGameInfoNet_:1;
   BOOL hasEErrCode_:1;
+  SInt64 lGameRoomId;
   CowBoyGameRoomBankInfos* stCowBoyGameRoomBankInfos;
   CowBoyUserGameInfoNet* stSelfCowBoyUserGameInfoNet;
   ERROR_CODE_TYPE eErrCode;
@@ -3988,9 +3990,11 @@ BOOL WIN_STATEIsValidValue(WIN_STATE value);
 - (BOOL) hasEErrCode;
 - (BOOL) hasStCowBoyGameRoomBankInfos;
 - (BOOL) hasStSelfCowBoyUserGameInfoNet;
+- (BOOL) hasLGameRoomId;
 @property (readonly) ERROR_CODE_TYPE eErrCode;
 @property (readonly, strong) CowBoyGameRoomBankInfos* stCowBoyGameRoomBankInfos;
 @property (readonly, strong) CowBoyUserGameInfoNet* stSelfCowBoyUserGameInfoNet;
+@property (readonly) SInt64 lGameRoomId;
 
 + (SCGetBankInfosByRoomIdRsp*) defaultInstance;
 - (SCGetBankInfosByRoomIdRsp*) defaultInstance;
@@ -4045,6 +4049,11 @@ BOOL WIN_STATEIsValidValue(WIN_STATE value);
 - (SCGetBankInfosByRoomIdRspBuilder*) setStSelfCowBoyUserGameInfoNetBuilder:(CowBoyUserGameInfoNetBuilder*) builderForValue;
 - (SCGetBankInfosByRoomIdRspBuilder*) mergeStSelfCowBoyUserGameInfoNet:(CowBoyUserGameInfoNet*) value;
 - (SCGetBankInfosByRoomIdRspBuilder*) clearStSelfCowBoyUserGameInfoNet;
+
+- (BOOL) hasLGameRoomId;
+- (SInt64) lGameRoomId;
+- (SCGetBankInfosByRoomIdRspBuilder*) setLGameRoomId:(SInt64) value;
+- (SCGetBankInfosByRoomIdRspBuilder*) clearLGameRoomId;
 @end
 
 @interface CSCallBank : PBGeneratedMessage {
@@ -4265,9 +4274,11 @@ BOOL WIN_STATEIsValidValue(WIN_STATE value);
 
 @interface SCCancelCallBankRsp : PBGeneratedMessage {
 @private
+  BOOL hasLGameRoomId_:1;
   BOOL hasStCowBoyGameRoomBankInfos_:1;
   BOOL hasStSelfCowBoyUserGameInfoNet_:1;
   BOOL hasEErrCode_:1;
+  SInt64 lGameRoomId;
   CowBoyGameRoomBankInfos* stCowBoyGameRoomBankInfos;
   CowBoyUserGameInfoNet* stSelfCowBoyUserGameInfoNet;
   ERROR_CODE_TYPE eErrCode;
@@ -4275,9 +4286,11 @@ BOOL WIN_STATEIsValidValue(WIN_STATE value);
 - (BOOL) hasEErrCode;
 - (BOOL) hasStCowBoyGameRoomBankInfos;
 - (BOOL) hasStSelfCowBoyUserGameInfoNet;
+- (BOOL) hasLGameRoomId;
 @property (readonly) ERROR_CODE_TYPE eErrCode;
 @property (readonly, strong) CowBoyGameRoomBankInfos* stCowBoyGameRoomBankInfos;
 @property (readonly, strong) CowBoyUserGameInfoNet* stSelfCowBoyUserGameInfoNet;
+@property (readonly) SInt64 lGameRoomId;
 
 + (SCCancelCallBankRsp*) defaultInstance;
 - (SCCancelCallBankRsp*) defaultInstance;
@@ -4332,6 +4345,11 @@ BOOL WIN_STATEIsValidValue(WIN_STATE value);
 - (SCCancelCallBankRspBuilder*) setStSelfCowBoyUserGameInfoNetBuilder:(CowBoyUserGameInfoNetBuilder*) builderForValue;
 - (SCCancelCallBankRspBuilder*) mergeStSelfCowBoyUserGameInfoNet:(CowBoyUserGameInfoNet*) value;
 - (SCCancelCallBankRspBuilder*) clearStSelfCowBoyUserGameInfoNet;
+
+- (BOOL) hasLGameRoomId;
+- (SInt64) lGameRoomId;
+- (SCCancelCallBankRspBuilder*) setLGameRoomId:(SInt64) value;
+- (SCCancelCallBankRspBuilder*) clearLGameRoomId;
 @end
 
 @interface CSCancelCowBoyGame : PBGeneratedMessage {

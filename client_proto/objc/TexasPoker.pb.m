@@ -218,6 +218,7 @@ BOOL GAME_ROOM_MESSAGE_TYPEIsValidValue(GAME_ROOM_MESSAGE_TYPE value) {
     case GAME_ROOM_MESSAGE_TYPEGameRoomMessageBankBoomed:
     case GAME_ROOM_MESSAGE_TYPEGameRoomMessageClubCreditFrozen:
     case GAME_ROOM_MESSAGE_TYPEGameRoomMessageBankLeaved:
+    case GAME_ROOM_MESSAGE_TYPEGameRoomMessageBankEntrant:
       return YES;
     default:
       return NO;
