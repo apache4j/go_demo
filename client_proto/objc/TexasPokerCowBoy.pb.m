@@ -4492,7 +4492,7 @@ static CowBoyBetInfo* defaultCowBoyBetInfoInstance = nil;
 @property SInt64 lLimitRed;
 @property SInt32 iMaxPlayerNumber;
 @property SInt64 lClubId;
-@property SInt32 bCanCallBank;
+@property SInt32 iCreatorBankPercent;
 @end
 
 @implementation CSCreateCowBoyGameRoom
@@ -4546,13 +4546,13 @@ static CowBoyBetInfo* defaultCowBoyBetInfoInstance = nil;
   hasLClubId_ = !!value_;
 }
 @synthesize lClubId;
-- (BOOL) hasBCanCallBank {
-  return !!hasBCanCallBank_;
+- (BOOL) hasICreatorBankPercent {
+  return !!hasICreatorBankPercent_;
 }
-- (void) setHasBCanCallBank:(BOOL) value_ {
-  hasBCanCallBank_ = !!value_;
+- (void) setHasICreatorBankPercent:(BOOL) value_ {
+  hasICreatorBankPercent_ = !!value_;
 }
-@synthesize bCanCallBank;
+@synthesize iCreatorBankPercent;
 - (id) init {
   if ((self = [super init])) {
     self.uuid = 0L;
@@ -4562,7 +4562,7 @@ static CowBoyBetInfo* defaultCowBoyBetInfoInstance = nil;
     self.lLimitRed = 0L;
     self.iMaxPlayerNumber = 0;
     self.lClubId = 0L;
-    self.bCanCallBank = 0;
+    self.iCreatorBankPercent = 0;
   }
   return self;
 }
@@ -4609,8 +4609,8 @@ static CSCreateCowBoyGameRoom* defaultCSCreateCowBoyGameRoomInstance = nil;
   if (self.hasLClubId) {
     [output writeInt64:7 value:self.lClubId];
   }
-  if (self.hasBCanCallBank) {
-    [output writeInt32:8 value:self.bCanCallBank];
+  if (self.hasICreatorBankPercent) {
+    [output writeInt32:8 value:self.iCreatorBankPercent];
   }
   [self.unknownFields writeToCodedOutputStream:output];
 }
@@ -4642,8 +4642,8 @@ static CSCreateCowBoyGameRoom* defaultCSCreateCowBoyGameRoomInstance = nil;
   if (self.hasLClubId) {
     size_ += computeInt64Size(7, self.lClubId);
   }
-  if (self.hasBCanCallBank) {
-    size_ += computeInt32Size(8, self.bCanCallBank);
+  if (self.hasICreatorBankPercent) {
+    size_ += computeInt32Size(8, self.iCreatorBankPercent);
   }
   size_ += self.unknownFields.serializedSize;
   memoizedSerializedSize = size_;
@@ -4701,8 +4701,8 @@ static CSCreateCowBoyGameRoom* defaultCSCreateCowBoyGameRoomInstance = nil;
   if (self.hasLClubId) {
     [output appendFormat:@"%@%@: %@\n", indent, @"lClubId", [NSNumber numberWithLongLong:self.lClubId]];
   }
-  if (self.hasBCanCallBank) {
-    [output appendFormat:@"%@%@: %@\n", indent, @"bCanCallBank", [NSNumber numberWithInteger:self.bCanCallBank]];
+  if (self.hasICreatorBankPercent) {
+    [output appendFormat:@"%@%@: %@\n", indent, @"iCreatorBankPercent", [NSNumber numberWithInteger:self.iCreatorBankPercent]];
   }
   [self.unknownFields writeDescriptionTo:output withIndent:indent];
 }
@@ -4729,8 +4729,8 @@ static CSCreateCowBoyGameRoom* defaultCSCreateCowBoyGameRoomInstance = nil;
       (!self.hasIMaxPlayerNumber || self.iMaxPlayerNumber == otherMessage.iMaxPlayerNumber) &&
       self.hasLClubId == otherMessage.hasLClubId &&
       (!self.hasLClubId || self.lClubId == otherMessage.lClubId) &&
-      self.hasBCanCallBank == otherMessage.hasBCanCallBank &&
-      (!self.hasBCanCallBank || self.bCanCallBank == otherMessage.bCanCallBank) &&
+      self.hasICreatorBankPercent == otherMessage.hasICreatorBankPercent &&
+      (!self.hasICreatorBankPercent || self.iCreatorBankPercent == otherMessage.iCreatorBankPercent) &&
       (self.unknownFields == otherMessage.unknownFields || (self.unknownFields != nil && [self.unknownFields isEqual:otherMessage.unknownFields]));
 }
 - (NSUInteger) hash {
@@ -4756,8 +4756,8 @@ static CSCreateCowBoyGameRoom* defaultCSCreateCowBoyGameRoomInstance = nil;
   if (self.hasLClubId) {
     hashCode = hashCode * 31 + [[NSNumber numberWithLongLong:self.lClubId] hash];
   }
-  if (self.hasBCanCallBank) {
-    hashCode = hashCode * 31 + [[NSNumber numberWithInteger:self.bCanCallBank] hash];
+  if (self.hasICreatorBankPercent) {
+    hashCode = hashCode * 31 + [[NSNumber numberWithInteger:self.iCreatorBankPercent] hash];
   }
   hashCode = hashCode * 31 + [self.unknownFields hash];
   return hashCode;
@@ -4823,8 +4823,8 @@ static CSCreateCowBoyGameRoom* defaultCSCreateCowBoyGameRoomInstance = nil;
   if (other.hasLClubId) {
     [self setLClubId:other.lClubId];
   }
-  if (other.hasBCanCallBank) {
-    [self setBCanCallBank:other.bCanCallBank];
+  if (other.hasICreatorBankPercent) {
+    [self setICreatorBankPercent:other.iCreatorBankPercent];
   }
   [self mergeUnknownFields:other.unknownFields];
   return self;
@@ -4876,7 +4876,7 @@ static CSCreateCowBoyGameRoom* defaultCSCreateCowBoyGameRoomInstance = nil;
         break;
       }
       case 64: {
-        [self setBCanCallBank:[input readInt32]];
+        [self setICreatorBankPercent:[input readInt32]];
         break;
       }
     }
@@ -4994,20 +4994,20 @@ static CSCreateCowBoyGameRoom* defaultCSCreateCowBoyGameRoomInstance = nil;
   result.lClubId = 0L;
   return self;
 }
-- (BOOL) hasBCanCallBank {
-  return result.hasBCanCallBank;
+- (BOOL) hasICreatorBankPercent {
+  return result.hasICreatorBankPercent;
 }
-- (SInt32) bCanCallBank {
-  return result.bCanCallBank;
+- (SInt32) iCreatorBankPercent {
+  return result.iCreatorBankPercent;
 }
-- (CSCreateCowBoyGameRoomBuilder*) setBCanCallBank:(SInt32) value {
-  result.hasBCanCallBank = YES;
-  result.bCanCallBank = value;
+- (CSCreateCowBoyGameRoomBuilder*) setICreatorBankPercent:(SInt32) value {
+  result.hasICreatorBankPercent = YES;
+  result.iCreatorBankPercent = value;
   return self;
 }
-- (CSCreateCowBoyGameRoomBuilder*) clearBCanCallBank {
-  result.hasBCanCallBank = NO;
-  result.bCanCallBank = 0;
+- (CSCreateCowBoyGameRoomBuilder*) clearICreatorBankPercent {
+  result.hasICreatorBankPercent = NO;
+  result.iCreatorBankPercent = 0;
   return self;
 }
 @end
