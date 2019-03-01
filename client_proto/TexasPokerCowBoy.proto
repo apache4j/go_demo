@@ -96,7 +96,6 @@ message CowBoyBankInfo{
     optional int64 lTotalBankChips = 4;                                 // 上庄时的值
     optional int32 iHandsSinceBeBank = 5;                               // 已上庄手数
     optional UserBaseInfoNet stUserBaseInfoNet = 6;                     // 庄家的用户信息
-    required int64 lClubId = 7;                                         // 归属俱乐部
 }
 
 // 排队的庄家信息
