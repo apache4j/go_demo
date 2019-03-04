@@ -987,7 +987,8 @@ message GameRoomInfo{
     repeated PotInfo vPotInfos = 15;                                            //所有分池的情况
     repeated int64 vKickUserIDs = 16;                                           //被提交的用户列表
     optional int32 iDealTableIndex = 17;                                        //庄家位的牌桌位置，开局前赋值-1，不显示庄家位
-    repeated int64 vBeginStacks = 18;                    			     //一手牌开始时，玩家的筹码情况，用于计算玩家可以带出多少计分牌
+    repeated int64 vBeginStacks = 18;                    			            //一手牌开始时，玩家的筹码情况，用于计算玩家可以带出多少计分牌
+    repeated int32 vFoldCards=19;                                               // 短牌模式下 all时记录当前的弃牌
 };
 
 //创建游戏室
