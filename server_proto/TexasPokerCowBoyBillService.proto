@@ -158,6 +158,10 @@ message SetBankDetailInfoRequest{
     optional CowBoyGameRoomBankInfos stCowBoyGameRoomBankInfos = 2;     //庄家信息列表
 }
 
+message SetBankDetailInfoResponse{
+    required int32 iErrorCode = 1;                    //内部唯一标识，未注册填0
+}
+
 service CowBoyBillService {
 	rpc getCowBoyRoomInfo(GetCowBoyRoomInfoRequest) returns (GetCowBoyRoomInfoResponse);                	 // 拉取进行中的牌局信息 不包含来源俱乐部相关信息
     rpc getCowBoyBillInfo(GetCowBoyBillInfoRequest) returns (GetCowBoyBillInfoResponse);                                          // 拉取已结束的牌局信息 不包含来源俱乐部相关信息
