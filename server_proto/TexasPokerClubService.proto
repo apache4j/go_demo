@@ -749,6 +749,7 @@ message SetLeagueGameLimitResponse{
 }
 
 
+
 //2.6.10 授信*************************************************************************************************************************************************************************************
 
 
@@ -1129,6 +1130,18 @@ message GetCreditLeagueChargeResponse{
      repeated CreditLeagueChargeDetail vDetail=3;         
 }
 
+//拉取代理信息
+message GetClubAgentInfoRequest{
+    required int64 lAgentId= 1;
+    optional int64 lLeagueID= 2;
+    optional int64 lClubID= 3;
+}
+
+message GetClubAgentInfoResponse{
+    required ERROR_CODE_TYPE eErrorCode = 1;                           //错误码
+    optional ClubUserCrditInfo stClubUserCrditInfo= 2;
+}
+
 
 //---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
 //调试接口
@@ -1351,6 +1364,7 @@ service ClubService {
     rpc setAgentRatio(SetAgentRatioRequest) returns(SetAgentRatioResponse);
     rpc setCreditLeagueCharge(SetCreditLeagueChargeRequest) returns(SetCreditLeagueChargeResponse);
     rpc getCreditLeagueCharge(GetCreditLeagueChargeRequest) returns(GetCreditLeagueChargeResponse);
+    rpc getClubAgentInfoRequest(GetClubAgentInfoRequest) returns(GetClubAgentInfoResponse);
 
     //牛仔
     rpc setCowBoyProportion(SetCowBoyProportionRequest) returns(SetCowBoyProportionResponse);
