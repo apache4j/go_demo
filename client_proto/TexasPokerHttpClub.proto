@@ -43,21 +43,11 @@ message ClubUserInfo{
     optional int64 lAgentUuid = 12;                                     //上级代理UUID
 }
 
-
-
-//超级联盟设置
-message AgentRationDetail{
-    optional GAME_ROOM_TYPE eGameType= 4;                            //游戏类型 
-    optional double  dBackRatio=5;                                   //返水比例 100倍值 例 15.21% 传 15.21
-    optional double  dInsuranceRatio=6;                              //保险比例 100倍 
-}
-
-
 //代理比例
 message AgentRationDetail{
-    optional GAME_ROOM_TYPE eGameType= 4;                            //游戏类型 
-    optional double  dBackRatio=5;                                   //返水比例 100倍值 例 15.21% 传 15.21
-    optional double  dInsuranceRatio=6;                              //保险比例 100倍 
+    optional GAME_ROOM_TYPE eGameType= 1;                            //游戏类型 
+    optional double  dBackRatio=2;                                   //返水比例 100倍值 例 15.21% 传 15.21
+    optional double  dInsuranceRatio=3;                              //保险比例 100倍 
 }
 
 
