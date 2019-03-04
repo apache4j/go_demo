@@ -900,6 +900,7 @@ message CrbDispathInfo{
     optional int64 lClubBonus = 6;                                    //俱乐部分配  回包携带
     optional int64 lLeagueBonus = 7;                                  //联盟分配    回包携带
     optional int64 lAgentUuid = 8;                                    //代理id     回包携带
+    optional int64 lAgentBonus = 9;                                   //代理返水值
 }
 
 //加勒比再分配
@@ -1089,6 +1090,47 @@ message CheckClubUserCreditResponse{
 }
 
 
+//代理设置分成比例
+message SetAgentRatioRequest{
+    required int64 lAgentID= 1;
+    required int64 lClubID= 2;
+    optional int64 lLeagueID= 3;
+    repeated AgentRationDetail vDetail= 4;                      // httpClub 里              
+}
+
+message SetAgentRatioResponse{
+    required int32 iErrorCode = 1;                           //错误码                    
+}
+
+
+message CreditLeagueChargeDetail{
+    optional GAME_ROOM_TYPE eGameType= 1;                            //游戏类型 
+    optional double  dRecord=2;                                      //战绩消耗 100倍
+    optional double  dInsurance=3;                                   //保险消耗 100倍 
+    optional double  dSeating=4;                                     //座位消耗 100倍
+}
+
+//超级联盟设置比例
+message SetCreditLeagueChargeRequest{
+     required int64 lLeagueID= 1;
+     repeated CreditLeagueChargeDetail vDetail=2;                                
+}
+message SetCreditLeagueChargeResponse{
+     required int32 iErrorCode = 1;                                 //错误码                                
+}
+
+//获取超级联盟设置比例
+message GetCreditLeagueChargeRequest{
+     required int64 lLeagueID= 1;
+}
+message GetCreditLeagueChargeResponse{
+     required int32 iErrorCode = 1;                                 //错误码  
+     optional int64 lLeagueID = 2;
+     repeated CreditLeagueChargeDetail vDetail=3;         
+}
+
+
+//---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
 //调试接口
 message GetClubInfoDebugRequest
 {
@@ -1305,6 +1347,10 @@ service ClubService {
     rpc setUpAgentUser(setUpAgentUserRequest) returns(setUpAgentUserResponse);
     rpc deleteAgentUser(deleteAgentUserRequest) returns(deleteAgentUserResponse);
     rpc getCreditLeagueInfo(getCreditLeagueInfoRequest) returns(getCreditLeagueInfoResponse);
+
+    rpc setAgentRatio(SetAgentRatioRequest) returns(SetAgentRatioResponse);
+    rpc setCreditLeagueCharge(SetCreditLeagueChargeRequest) returns(SetCreditLeagueChargeResponse);
+    rpc getCreditLeagueCharge(GetCreditLeagueChargeRequest) returns(GetCreditLeagueChargeResponse);
 
     //牛仔
     rpc setCowBoyProportion(SetCowBoyProportionRequest) returns(SetCowBoyProportionResponse);
