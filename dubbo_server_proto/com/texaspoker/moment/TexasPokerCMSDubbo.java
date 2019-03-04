@@ -66901,6 +66901,2241 @@ public final class TexasPokerCMSDubbo {
     // @@protoc_insertion_point(class_scope:texaspoker.ClubGameInfo)
   }
 
+  public interface CMSAgentRationDetailOrBuilder extends
+      // @@protoc_insertion_point(interface_extends:texaspoker.CMSAgentRationDetail)
+      com.google.protobuf.MessageOrBuilder {
+
+    /**
+     * <code>optional .texaspoker.CMS_GAME_ROOM_TYPE eGameType = 1;</code>
+     *
+     * <pre>
+     *游戏类型 
+     * </pre>
+     */
+    boolean hasEGameType();
+    /**
+     * <code>optional .texaspoker.CMS_GAME_ROOM_TYPE eGameType = 1;</code>
+     *
+     * <pre>
+     *游戏类型 
+     * </pre>
+     */
+    com.texaspoker.moment.TexasPokerCMSDubbo.CMS_GAME_ROOM_TYPE getEGameType();
+
+    /**
+     * <code>optional double dBackRatio = 2;</code>
+     *
+     * <pre>
+     *返水比例 100倍值 例 15.21% 传 15.21
+     * </pre>
+     */
+    boolean hasDBackRatio();
+    /**
+     * <code>optional double dBackRatio = 2;</code>
+     *
+     * <pre>
+     *返水比例 100倍值 例 15.21% 传 15.21
+     * </pre>
+     */
+    double getDBackRatio();
+
+    /**
+     * <code>optional double dInsuranceRatio = 3;</code>
+     *
+     * <pre>
+     *保险比例 100倍 
+     * </pre>
+     */
+    boolean hasDInsuranceRatio();
+    /**
+     * <code>optional double dInsuranceRatio = 3;</code>
+     *
+     * <pre>
+     *保险比例 100倍 
+     * </pre>
+     */
+    double getDInsuranceRatio();
+  }
+  /**
+   * Protobuf type {@code texaspoker.CMSAgentRationDetail}
+   *
+   * <pre>
+   *代理比例
+   * </pre>
+   */
+  public static final class CMSAgentRationDetail extends
+      com.google.protobuf.GeneratedMessage implements
+      // @@protoc_insertion_point(message_implements:texaspoker.CMSAgentRationDetail)
+      CMSAgentRationDetailOrBuilder {
+    // Use CMSAgentRationDetail.newBuilder() to construct.
+    private CMSAgentRationDetail(com.google.protobuf.GeneratedMessage.Builder<?> builder) {
+      super(builder);
+      this.unknownFields = builder.getUnknownFields();
+    }
+    private CMSAgentRationDetail(boolean noInit) { this.unknownFields = com.google.protobuf.UnknownFieldSet.getDefaultInstance(); }
+
+    private static final CMSAgentRationDetail defaultInstance;
+    public static CMSAgentRationDetail getDefaultInstance() {
+      return defaultInstance;
+    }
+
+    public CMSAgentRationDetail getDefaultInstanceForType() {
+      return defaultInstance;
+    }
+
+    private final com.google.protobuf.UnknownFieldSet unknownFields;
+    @java.lang.Override
+    public final com.google.protobuf.UnknownFieldSet
+        getUnknownFields() {
+      return this.unknownFields;
+    }
+    private CMSAgentRationDetail(
+        com.google.protobuf.CodedInputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      initFields();
+      int mutable_bitField0_ = 0;
+      com.google.protobuf.UnknownFieldSet.Builder unknownFields =
+          com.google.protobuf.UnknownFieldSet.newBuilder();
+      try {
+        boolean done = false;
+        while (!done) {
+          int tag = input.readTag();
+          switch (tag) {
+            case 0:
+              done = true;
+              break;
+            default: {
+              if (!parseUnknownField(input, unknownFields,
+                                     extensionRegistry, tag)) {
+                done = true;
+              }
+              break;
+            }
+            case 8: {
+              int rawValue = input.readEnum();
+              com.texaspoker.moment.TexasPokerCMSDubbo.CMS_GAME_ROOM_TYPE value = com.texaspoker.moment.TexasPokerCMSDubbo.CMS_GAME_ROOM_TYPE.valueOf(rawValue);
+              if (value == null) {
+                unknownFields.mergeVarintField(1, rawValue);
+              } else {
+                bitField0_ |= 0x00000001;
+                eGameType_ = value;
+              }
+              break;
+            }
+            case 17: {
+              bitField0_ |= 0x00000002;
+              dBackRatio_ = input.readDouble();
+              break;
+            }
+            case 25: {
+              bitField0_ |= 0x00000004;
+              dInsuranceRatio_ = input.readDouble();
+              break;
+            }
+          }
+        }
+      } catch (com.google.protobuf.InvalidProtocolBufferException e) {
+        throw e.setUnfinishedMessage(this);
+      } catch (java.io.IOException e) {
+        throw new com.google.protobuf.InvalidProtocolBufferException(
+            e.getMessage()).setUnfinishedMessage(this);
+      } finally {
+        this.unknownFields = unknownFields.build();
+        makeExtensionsImmutable();
+      }
+    }
+    public static final com.google.protobuf.Descriptors.Descriptor
+        getDescriptor() {
+      return com.texaspoker.moment.TexasPokerCMSDubbo.internal_static_texaspoker_CMSAgentRationDetail_descriptor;
+    }
+
+    protected com.google.protobuf.GeneratedMessage.FieldAccessorTable
+        internalGetFieldAccessorTable() {
+      return com.texaspoker.moment.TexasPokerCMSDubbo.internal_static_texaspoker_CMSAgentRationDetail_fieldAccessorTable
+          .ensureFieldAccessorsInitialized(
+              com.texaspoker.moment.TexasPokerCMSDubbo.CMSAgentRationDetail.class, com.texaspoker.moment.TexasPokerCMSDubbo.CMSAgentRationDetail.Builder.class);
+    }
+
+    public static com.google.protobuf.Parser<CMSAgentRationDetail> PARSER =
+        new com.google.protobuf.AbstractParser<CMSAgentRationDetail>() {
+      public CMSAgentRationDetail parsePartialFrom(
+          com.google.protobuf.CodedInputStream input,
+          com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+          throws com.google.protobuf.InvalidProtocolBufferException {
+        return new CMSAgentRationDetail(input, extensionRegistry);
+      }
+    };
+
+    @java.lang.Override
+    public com.google.protobuf.Parser<CMSAgentRationDetail> getParserForType() {
+      return PARSER;
+    }
+
+    private int bitField0_;
+    public static final int EGAMETYPE_FIELD_NUMBER = 1;
+    private com.texaspoker.moment.TexasPokerCMSDubbo.CMS_GAME_ROOM_TYPE eGameType_;
+    /**
+     * <code>optional .texaspoker.CMS_GAME_ROOM_TYPE eGameType = 1;</code>
+     *
+     * <pre>
+     *游戏类型 
+     * </pre>
+     */
+    public boolean hasEGameType() {
+      return ((bitField0_ & 0x00000001) == 0x00000001);
+    }
+    /**
+     * <code>optional .texaspoker.CMS_GAME_ROOM_TYPE eGameType = 1;</code>
+     *
+     * <pre>
+     *游戏类型 
+     * </pre>
+     */
+    public com.texaspoker.moment.TexasPokerCMSDubbo.CMS_GAME_ROOM_TYPE getEGameType() {
+      return eGameType_;
+    }
+
+    public static final int DBACKRATIO_FIELD_NUMBER = 2;
+    private double dBackRatio_;
+    /**
+     * <code>optional double dBackRatio = 2;</code>
+     *
+     * <pre>
+     *返水比例 100倍值 例 15.21% 传 15.21
+     * </pre>
+     */
+    public boolean hasDBackRatio() {
+      return ((bitField0_ & 0x00000002) == 0x00000002);
+    }
+    /**
+     * <code>optional double dBackRatio = 2;</code>
+     *
+     * <pre>
+     *返水比例 100倍值 例 15.21% 传 15.21
+     * </pre>
+     */
+    public double getDBackRatio() {
+      return dBackRatio_;
+    }
+
+    public static final int DINSURANCERATIO_FIELD_NUMBER = 3;
+    private double dInsuranceRatio_;
+    /**
+     * <code>optional double dInsuranceRatio = 3;</code>
+     *
+     * <pre>
+     *保险比例 100倍 
+     * </pre>
+     */
+    public boolean hasDInsuranceRatio() {
+      return ((bitField0_ & 0x00000004) == 0x00000004);
+    }
+    /**
+     * <code>optional double dInsuranceRatio = 3;</code>
+     *
+     * <pre>
+     *保险比例 100倍 
+     * </pre>
+     */
+    public double getDInsuranceRatio() {
+      return dInsuranceRatio_;
+    }
+
+    private void initFields() {
+      eGameType_ = com.texaspoker.moment.TexasPokerCMSDubbo.CMS_GAME_ROOM_TYPE.CMS_GAME_ROOM_NORMAL;
+      dBackRatio_ = 0D;
+      dInsuranceRatio_ = 0D;
+    }
+    private byte memoizedIsInitialized = -1;
+    public final boolean isInitialized() {
+      byte isInitialized = memoizedIsInitialized;
+      if (isInitialized == 1) return true;
+      if (isInitialized == 0) return false;
+
+      memoizedIsInitialized = 1;
+      return true;
+    }
+
+    public void writeTo(com.google.protobuf.CodedOutputStream output)
+                        throws java.io.IOException {
+      getSerializedSize();
+      if (((bitField0_ & 0x00000001) == 0x00000001)) {
+        output.writeEnum(1, eGameType_.getNumber());
+      }
+      if (((bitField0_ & 0x00000002) == 0x00000002)) {
+        output.writeDouble(2, dBackRatio_);
+      }
+      if (((bitField0_ & 0x00000004) == 0x00000004)) {
+        output.writeDouble(3, dInsuranceRatio_);
+      }
+      getUnknownFields().writeTo(output);
+    }
+
+    private int memoizedSerializedSize = -1;
+    public int getSerializedSize() {
+      int size = memoizedSerializedSize;
+      if (size != -1) return size;
+
+      size = 0;
+      if (((bitField0_ & 0x00000001) == 0x00000001)) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeEnumSize(1, eGameType_.getNumber());
+      }
+      if (((bitField0_ & 0x00000002) == 0x00000002)) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeDoubleSize(2, dBackRatio_);
+      }
+      if (((bitField0_ & 0x00000004) == 0x00000004)) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeDoubleSize(3, dInsuranceRatio_);
+      }
+      size += getUnknownFields().getSerializedSize();
+      memoizedSerializedSize = size;
+      return size;
+    }
+
+    private static final long serialVersionUID = 0L;
+    @java.lang.Override
+    protected java.lang.Object writeReplace()
+        throws java.io.ObjectStreamException {
+      return super.writeReplace();
+    }
+
+    public static com.texaspoker.moment.TexasPokerCMSDubbo.CMSAgentRationDetail parseFrom(
+        com.google.protobuf.ByteString data)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data);
+    }
+    public static com.texaspoker.moment.TexasPokerCMSDubbo.CMSAgentRationDetail parseFrom(
+        com.google.protobuf.ByteString data,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data, extensionRegistry);
+    }
+    public static com.texaspoker.moment.TexasPokerCMSDubbo.CMSAgentRationDetail parseFrom(byte[] data)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data);
+    }
+    public static com.texaspoker.moment.TexasPokerCMSDubbo.CMSAgentRationDetail parseFrom(
+        byte[] data,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data, extensionRegistry);
+    }
+    public static com.texaspoker.moment.TexasPokerCMSDubbo.CMSAgentRationDetail parseFrom(java.io.InputStream input)
+        throws java.io.IOException {
+      return PARSER.parseFrom(input);
+    }
+    public static com.texaspoker.moment.TexasPokerCMSDubbo.CMSAgentRationDetail parseFrom(
+        java.io.InputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws java.io.IOException {
+      return PARSER.parseFrom(input, extensionRegistry);
+    }
+    public static com.texaspoker.moment.TexasPokerCMSDubbo.CMSAgentRationDetail parseDelimitedFrom(java.io.InputStream input)
+        throws java.io.IOException {
+      return PARSER.parseDelimitedFrom(input);
+    }
+    public static com.texaspoker.moment.TexasPokerCMSDubbo.CMSAgentRationDetail parseDelimitedFrom(
+        java.io.InputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws java.io.IOException {
+      return PARSER.parseDelimitedFrom(input, extensionRegistry);
+    }
+    public static com.texaspoker.moment.TexasPokerCMSDubbo.CMSAgentRationDetail parseFrom(
+        com.google.protobuf.CodedInputStream input)
+        throws java.io.IOException {
+      return PARSER.parseFrom(input);
+    }
+    public static com.texaspoker.moment.TexasPokerCMSDubbo.CMSAgentRationDetail parseFrom(
+        com.google.protobuf.CodedInputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws java.io.IOException {
+      return PARSER.parseFrom(input, extensionRegistry);
+    }
+
+    public static Builder newBuilder() { return Builder.create(); }
+    public Builder newBuilderForType() { return newBuilder(); }
+    public static Builder newBuilder(com.texaspoker.moment.TexasPokerCMSDubbo.CMSAgentRationDetail prototype) {
+      return newBuilder().mergeFrom(prototype);
+    }
+    public Builder toBuilder() { return newBuilder(this); }
+
+    @java.lang.Override
+    protected Builder newBuilderForType(
+        com.google.protobuf.GeneratedMessage.BuilderParent parent) {
+      Builder builder = new Builder(parent);
+      return builder;
+    }
+    /**
+     * Protobuf type {@code texaspoker.CMSAgentRationDetail}
+     *
+     * <pre>
+     *代理比例
+     * </pre>
+     */
+    public static final class Builder extends
+        com.google.protobuf.GeneratedMessage.Builder<Builder> implements
+        // @@protoc_insertion_point(builder_implements:texaspoker.CMSAgentRationDetail)
+        com.texaspoker.moment.TexasPokerCMSDubbo.CMSAgentRationDetailOrBuilder {
+      public static final com.google.protobuf.Descriptors.Descriptor
+          getDescriptor() {
+        return com.texaspoker.moment.TexasPokerCMSDubbo.internal_static_texaspoker_CMSAgentRationDetail_descriptor;
+      }
+
+      protected com.google.protobuf.GeneratedMessage.FieldAccessorTable
+          internalGetFieldAccessorTable() {
+        return com.texaspoker.moment.TexasPokerCMSDubbo.internal_static_texaspoker_CMSAgentRationDetail_fieldAccessorTable
+            .ensureFieldAccessorsInitialized(
+                com.texaspoker.moment.TexasPokerCMSDubbo.CMSAgentRationDetail.class, com.texaspoker.moment.TexasPokerCMSDubbo.CMSAgentRationDetail.Builder.class);
+      }
+
+      // Construct using com.texaspoker.moment.TexasPokerCMSDubbo.CMSAgentRationDetail.newBuilder()
+      private Builder() {
+        maybeForceBuilderInitialization();
+      }
+
+      private Builder(
+          com.google.protobuf.GeneratedMessage.BuilderParent parent) {
+        super(parent);
+        maybeForceBuilderInitialization();
+      }
+      private void maybeForceBuilderInitialization() {
+        if (com.google.protobuf.GeneratedMessage.alwaysUseFieldBuilders) {
+        }
+      }
+      private static Builder create() {
+        return new Builder();
+      }
+
+      public Builder clear() {
+        super.clear();
+        eGameType_ = com.texaspoker.moment.TexasPokerCMSDubbo.CMS_GAME_ROOM_TYPE.CMS_GAME_ROOM_NORMAL;
+        bitField0_ = (bitField0_ & ~0x00000001);
+        dBackRatio_ = 0D;
+        bitField0_ = (bitField0_ & ~0x00000002);
+        dInsuranceRatio_ = 0D;
+        bitField0_ = (bitField0_ & ~0x00000004);
+        return this;
+      }
+
+      public Builder clone() {
+        return create().mergeFrom(buildPartial());
+      }
+
+      public com.google.protobuf.Descriptors.Descriptor
+          getDescriptorForType() {
+        return com.texaspoker.moment.TexasPokerCMSDubbo.internal_static_texaspoker_CMSAgentRationDetail_descriptor;
+      }
+
+      public com.texaspoker.moment.TexasPokerCMSDubbo.CMSAgentRationDetail getDefaultInstanceForType() {
+        return com.texaspoker.moment.TexasPokerCMSDubbo.CMSAgentRationDetail.getDefaultInstance();
+      }
+
+      public com.texaspoker.moment.TexasPokerCMSDubbo.CMSAgentRationDetail build() {
+        com.texaspoker.moment.TexasPokerCMSDubbo.CMSAgentRationDetail result = buildPartial();
+        if (!result.isInitialized()) {
+          throw newUninitializedMessageException(result);
+        }
+        return result;
+      }
+
+      public com.texaspoker.moment.TexasPokerCMSDubbo.CMSAgentRationDetail buildPartial() {
+        com.texaspoker.moment.TexasPokerCMSDubbo.CMSAgentRationDetail result = new com.texaspoker.moment.TexasPokerCMSDubbo.CMSAgentRationDetail(this);
+        int from_bitField0_ = bitField0_;
+        int to_bitField0_ = 0;
+        if (((from_bitField0_ & 0x00000001) == 0x00000001)) {
+          to_bitField0_ |= 0x00000001;
+        }
+        result.eGameType_ = eGameType_;
+        if (((from_bitField0_ & 0x00000002) == 0x00000002)) {
+          to_bitField0_ |= 0x00000002;
+        }
+        result.dBackRatio_ = dBackRatio_;
+        if (((from_bitField0_ & 0x00000004) == 0x00000004)) {
+          to_bitField0_ |= 0x00000004;
+        }
+        result.dInsuranceRatio_ = dInsuranceRatio_;
+        result.bitField0_ = to_bitField0_;
+        onBuilt();
+        return result;
+      }
+
+      public Builder mergeFrom(com.google.protobuf.Message other) {
+        if (other instanceof com.texaspoker.moment.TexasPokerCMSDubbo.CMSAgentRationDetail) {
+          return mergeFrom((com.texaspoker.moment.TexasPokerCMSDubbo.CMSAgentRationDetail)other);
+        } else {
+          super.mergeFrom(other);
+          return this;
+        }
+      }
+
+      public Builder mergeFrom(com.texaspoker.moment.TexasPokerCMSDubbo.CMSAgentRationDetail other) {
+        if (other == com.texaspoker.moment.TexasPokerCMSDubbo.CMSAgentRationDetail.getDefaultInstance()) return this;
+        if (other.hasEGameType()) {
+          setEGameType(other.getEGameType());
+        }
+        if (other.hasDBackRatio()) {
+          setDBackRatio(other.getDBackRatio());
+        }
+        if (other.hasDInsuranceRatio()) {
+          setDInsuranceRatio(other.getDInsuranceRatio());
+        }
+        this.mergeUnknownFields(other.getUnknownFields());
+        return this;
+      }
+
+      public final boolean isInitialized() {
+        return true;
+      }
+
+      public Builder mergeFrom(
+          com.google.protobuf.CodedInputStream input,
+          com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+          throws java.io.IOException {
+        com.texaspoker.moment.TexasPokerCMSDubbo.CMSAgentRationDetail parsedMessage = null;
+        try {
+          parsedMessage = PARSER.parsePartialFrom(input, extensionRegistry);
+        } catch (com.google.protobuf.InvalidProtocolBufferException e) {
+          parsedMessage = (com.texaspoker.moment.TexasPokerCMSDubbo.CMSAgentRationDetail) e.getUnfinishedMessage();
+          throw e;
+        } finally {
+          if (parsedMessage != null) {
+            mergeFrom(parsedMessage);
+          }
+        }
+        return this;
+      }
+      private int bitField0_;
+
+      private com.texaspoker.moment.TexasPokerCMSDubbo.CMS_GAME_ROOM_TYPE eGameType_ = com.texaspoker.moment.TexasPokerCMSDubbo.CMS_GAME_ROOM_TYPE.CMS_GAME_ROOM_NORMAL;
+      /**
+       * <code>optional .texaspoker.CMS_GAME_ROOM_TYPE eGameType = 1;</code>
+       *
+       * <pre>
+       *游戏类型 
+       * </pre>
+       */
+      public boolean hasEGameType() {
+        return ((bitField0_ & 0x00000001) == 0x00000001);
+      }
+      /**
+       * <code>optional .texaspoker.CMS_GAME_ROOM_TYPE eGameType = 1;</code>
+       *
+       * <pre>
+       *游戏类型 
+       * </pre>
+       */
+      public com.texaspoker.moment.TexasPokerCMSDubbo.CMS_GAME_ROOM_TYPE getEGameType() {
+        return eGameType_;
+      }
+      /**
+       * <code>optional .texaspoker.CMS_GAME_ROOM_TYPE eGameType = 1;</code>
+       *
+       * <pre>
+       *游戏类型 
+       * </pre>
+       */
+      public Builder setEGameType(com.texaspoker.moment.TexasPokerCMSDubbo.CMS_GAME_ROOM_TYPE value) {
+        if (value == null) {
+          throw new NullPointerException();
+        }
+        bitField0_ |= 0x00000001;
+        eGameType_ = value;
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>optional .texaspoker.CMS_GAME_ROOM_TYPE eGameType = 1;</code>
+       *
+       * <pre>
+       *游戏类型 
+       * </pre>
+       */
+      public Builder clearEGameType() {
+        bitField0_ = (bitField0_ & ~0x00000001);
+        eGameType_ = com.texaspoker.moment.TexasPokerCMSDubbo.CMS_GAME_ROOM_TYPE.CMS_GAME_ROOM_NORMAL;
+        onChanged();
+        return this;
+      }
+
+      private double dBackRatio_ ;
+      /**
+       * <code>optional double dBackRatio = 2;</code>
+       *
+       * <pre>
+       *返水比例 100倍值 例 15.21% 传 15.21
+       * </pre>
+       */
+      public boolean hasDBackRatio() {
+        return ((bitField0_ & 0x00000002) == 0x00000002);
+      }
+      /**
+       * <code>optional double dBackRatio = 2;</code>
+       *
+       * <pre>
+       *返水比例 100倍值 例 15.21% 传 15.21
+       * </pre>
+       */
+      public double getDBackRatio() {
+        return dBackRatio_;
+      }
+      /**
+       * <code>optional double dBackRatio = 2;</code>
+       *
+       * <pre>
+       *返水比例 100倍值 例 15.21% 传 15.21
+       * </pre>
+       */
+      public Builder setDBackRatio(double value) {
+        bitField0_ |= 0x00000002;
+        dBackRatio_ = value;
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>optional double dBackRatio = 2;</code>
+       *
+       * <pre>
+       *返水比例 100倍值 例 15.21% 传 15.21
+       * </pre>
+       */
+      public Builder clearDBackRatio() {
+        bitField0_ = (bitField0_ & ~0x00000002);
+        dBackRatio_ = 0D;
+        onChanged();
+        return this;
+      }
+
+      private double dInsuranceRatio_ ;
+      /**
+       * <code>optional double dInsuranceRatio = 3;</code>
+       *
+       * <pre>
+       *保险比例 100倍 
+       * </pre>
+       */
+      public boolean hasDInsuranceRatio() {
+        return ((bitField0_ & 0x00000004) == 0x00000004);
+      }
+      /**
+       * <code>optional double dInsuranceRatio = 3;</code>
+       *
+       * <pre>
+       *保险比例 100倍 
+       * </pre>
+       */
+      public double getDInsuranceRatio() {
+        return dInsuranceRatio_;
+      }
+      /**
+       * <code>optional double dInsuranceRatio = 3;</code>
+       *
+       * <pre>
+       *保险比例 100倍 
+       * </pre>
+       */
+      public Builder setDInsuranceRatio(double value) {
+        bitField0_ |= 0x00000004;
+        dInsuranceRatio_ = value;
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>optional double dInsuranceRatio = 3;</code>
+       *
+       * <pre>
+       *保险比例 100倍 
+       * </pre>
+       */
+      public Builder clearDInsuranceRatio() {
+        bitField0_ = (bitField0_ & ~0x00000004);
+        dInsuranceRatio_ = 0D;
+        onChanged();
+        return this;
+      }
+
+      // @@protoc_insertion_point(builder_scope:texaspoker.CMSAgentRationDetail)
+    }
+
+    static {
+      defaultInstance = new CMSAgentRationDetail(true);
+      defaultInstance.initFields();
+    }
+
+    // @@protoc_insertion_point(class_scope:texaspoker.CMSAgentRationDetail)
+  }
+
+  public interface ClubCMSUserCreditInfoOrBuilder extends
+      // @@protoc_insertion_point(interface_extends:texaspoker.ClubCMSUserCreditInfo)
+      com.google.protobuf.MessageOrBuilder {
+
+    /**
+     * <code>optional int64 lUuid = 1;</code>
+     *
+     * <pre>
+     *UUID
+     * </pre>
+     */
+    boolean hasLUuid();
+    /**
+     * <code>optional int64 lUuid = 1;</code>
+     *
+     * <pre>
+     *UUID
+     * </pre>
+     */
+    long getLUuid();
+
+    /**
+     * <code>optional int64 lClubID = 2;</code>
+     *
+     * <pre>
+     *俱乐部ID
+     * </pre>
+     */
+    boolean hasLClubID();
+    /**
+     * <code>optional int64 lClubID = 2;</code>
+     *
+     * <pre>
+     *俱乐部ID
+     * </pre>
+     */
+    long getLClubID();
+
+    /**
+     * <code>optional int64 lCreditBalance = 3;</code>
+     *
+     * <pre>
+     *联盟币余额，带小数
+     * </pre>
+     */
+    boolean hasLCreditBalance();
+    /**
+     * <code>optional int64 lCreditBalance = 3;</code>
+     *
+     * <pre>
+     *联盟币余额，带小数
+     * </pre>
+     */
+    long getLCreditBalance();
+
+    /**
+     * <code>optional int64 lCreditInGame = 4;</code>
+     *
+     * <pre>
+     *游戏中联盟币数量，带小数
+     * </pre>
+     */
+    boolean hasLCreditInGame();
+    /**
+     * <code>optional int64 lCreditInGame = 4;</code>
+     *
+     * <pre>
+     *游戏中联盟币数量，带小数
+     * </pre>
+     */
+    long getLCreditInGame();
+
+    /**
+     * <code>optional int64 lCreditFrozen = 5;</code>
+     *
+     * <pre>
+     *冻结联盟币数量，带小数
+     * </pre>
+     */
+    boolean hasLCreditFrozen();
+    /**
+     * <code>optional int64 lCreditFrozen = 5;</code>
+     *
+     * <pre>
+     *冻结联盟币数量，带小数
+     * </pre>
+     */
+    long getLCreditFrozen();
+
+    /**
+     * <code>optional int32 bAgent = 6;</code>
+     *
+     * <pre>
+     *是否是代理,默认是0 非代理
+     * </pre>
+     */
+    boolean hasBAgent();
+    /**
+     * <code>optional int32 bAgent = 6;</code>
+     *
+     * <pre>
+     *是否是代理,默认是0 非代理
+     * </pre>
+     */
+    int getBAgent();
+
+    /**
+     * <code>optional int64 lAgentUuid = 7;</code>
+     *
+     * <pre>
+     *上级代理UUID
+     * </pre>
+     */
+    boolean hasLAgentUuid();
+    /**
+     * <code>optional int64 lAgentUuid = 7;</code>
+     *
+     * <pre>
+     *上级代理UUID
+     * </pre>
+     */
+    long getLAgentUuid();
+
+    /**
+     * <code>repeated .texaspoker.CMSAgentRationDetail eAgentRationDetail = 8;</code>
+     *
+     * <pre>
+     *代理比例设置
+     * </pre>
+     */
+    java.util.List<com.texaspoker.moment.TexasPokerCMSDubbo.CMSAgentRationDetail> 
+        getEAgentRationDetailList();
+    /**
+     * <code>repeated .texaspoker.CMSAgentRationDetail eAgentRationDetail = 8;</code>
+     *
+     * <pre>
+     *代理比例设置
+     * </pre>
+     */
+    com.texaspoker.moment.TexasPokerCMSDubbo.CMSAgentRationDetail getEAgentRationDetail(int index);
+    /**
+     * <code>repeated .texaspoker.CMSAgentRationDetail eAgentRationDetail = 8;</code>
+     *
+     * <pre>
+     *代理比例设置
+     * </pre>
+     */
+    int getEAgentRationDetailCount();
+    /**
+     * <code>repeated .texaspoker.CMSAgentRationDetail eAgentRationDetail = 8;</code>
+     *
+     * <pre>
+     *代理比例设置
+     * </pre>
+     */
+    java.util.List<? extends com.texaspoker.moment.TexasPokerCMSDubbo.CMSAgentRationDetailOrBuilder> 
+        getEAgentRationDetailOrBuilderList();
+    /**
+     * <code>repeated .texaspoker.CMSAgentRationDetail eAgentRationDetail = 8;</code>
+     *
+     * <pre>
+     *代理比例设置
+     * </pre>
+     */
+    com.texaspoker.moment.TexasPokerCMSDubbo.CMSAgentRationDetailOrBuilder getEAgentRationDetailOrBuilder(
+        int index);
+  }
+  /**
+   * Protobuf type {@code texaspoker.ClubCMSUserCreditInfo}
+   *
+   * <pre>
+   *俱乐部用户授信信息
+   * </pre>
+   */
+  public static final class ClubCMSUserCreditInfo extends
+      com.google.protobuf.GeneratedMessage implements
+      // @@protoc_insertion_point(message_implements:texaspoker.ClubCMSUserCreditInfo)
+      ClubCMSUserCreditInfoOrBuilder {
+    // Use ClubCMSUserCreditInfo.newBuilder() to construct.
+    private ClubCMSUserCreditInfo(com.google.protobuf.GeneratedMessage.Builder<?> builder) {
+      super(builder);
+      this.unknownFields = builder.getUnknownFields();
+    }
+    private ClubCMSUserCreditInfo(boolean noInit) { this.unknownFields = com.google.protobuf.UnknownFieldSet.getDefaultInstance(); }
+
+    private static final ClubCMSUserCreditInfo defaultInstance;
+    public static ClubCMSUserCreditInfo getDefaultInstance() {
+      return defaultInstance;
+    }
+
+    public ClubCMSUserCreditInfo getDefaultInstanceForType() {
+      return defaultInstance;
+    }
+
+    private final com.google.protobuf.UnknownFieldSet unknownFields;
+    @java.lang.Override
+    public final com.google.protobuf.UnknownFieldSet
+        getUnknownFields() {
+      return this.unknownFields;
+    }
+    private ClubCMSUserCreditInfo(
+        com.google.protobuf.CodedInputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      initFields();
+      int mutable_bitField0_ = 0;
+      com.google.protobuf.UnknownFieldSet.Builder unknownFields =
+          com.google.protobuf.UnknownFieldSet.newBuilder();
+      try {
+        boolean done = false;
+        while (!done) {
+          int tag = input.readTag();
+          switch (tag) {
+            case 0:
+              done = true;
+              break;
+            default: {
+              if (!parseUnknownField(input, unknownFields,
+                                     extensionRegistry, tag)) {
+                done = true;
+              }
+              break;
+            }
+            case 8: {
+              bitField0_ |= 0x00000001;
+              lUuid_ = input.readInt64();
+              break;
+            }
+            case 16: {
+              bitField0_ |= 0x00000002;
+              lClubID_ = input.readInt64();
+              break;
+            }
+            case 24: {
+              bitField0_ |= 0x00000004;
+              lCreditBalance_ = input.readInt64();
+              break;
+            }
+            case 32: {
+              bitField0_ |= 0x00000008;
+              lCreditInGame_ = input.readInt64();
+              break;
+            }
+            case 40: {
+              bitField0_ |= 0x00000010;
+              lCreditFrozen_ = input.readInt64();
+              break;
+            }
+            case 48: {
+              bitField0_ |= 0x00000020;
+              bAgent_ = input.readInt32();
+              break;
+            }
+            case 56: {
+              bitField0_ |= 0x00000040;
+              lAgentUuid_ = input.readInt64();
+              break;
+            }
+            case 66: {
+              if (!((mutable_bitField0_ & 0x00000080) == 0x00000080)) {
+                eAgentRationDetail_ = new java.util.ArrayList<com.texaspoker.moment.TexasPokerCMSDubbo.CMSAgentRationDetail>();
+                mutable_bitField0_ |= 0x00000080;
+              }
+              eAgentRationDetail_.add(input.readMessage(com.texaspoker.moment.TexasPokerCMSDubbo.CMSAgentRationDetail.PARSER, extensionRegistry));
+              break;
+            }
+          }
+        }
+      } catch (com.google.protobuf.InvalidProtocolBufferException e) {
+        throw e.setUnfinishedMessage(this);
+      } catch (java.io.IOException e) {
+        throw new com.google.protobuf.InvalidProtocolBufferException(
+            e.getMessage()).setUnfinishedMessage(this);
+      } finally {
+        if (((mutable_bitField0_ & 0x00000080) == 0x00000080)) {
+          eAgentRationDetail_ = java.util.Collections.unmodifiableList(eAgentRationDetail_);
+        }
+        this.unknownFields = unknownFields.build();
+        makeExtensionsImmutable();
+      }
+    }
+    public static final com.google.protobuf.Descriptors.Descriptor
+        getDescriptor() {
+      return com.texaspoker.moment.TexasPokerCMSDubbo.internal_static_texaspoker_ClubCMSUserCreditInfo_descriptor;
+    }
+
+    protected com.google.protobuf.GeneratedMessage.FieldAccessorTable
+        internalGetFieldAccessorTable() {
+      return com.texaspoker.moment.TexasPokerCMSDubbo.internal_static_texaspoker_ClubCMSUserCreditInfo_fieldAccessorTable
+          .ensureFieldAccessorsInitialized(
+              com.texaspoker.moment.TexasPokerCMSDubbo.ClubCMSUserCreditInfo.class, com.texaspoker.moment.TexasPokerCMSDubbo.ClubCMSUserCreditInfo.Builder.class);
+    }
+
+    public static com.google.protobuf.Parser<ClubCMSUserCreditInfo> PARSER =
+        new com.google.protobuf.AbstractParser<ClubCMSUserCreditInfo>() {
+      public ClubCMSUserCreditInfo parsePartialFrom(
+          com.google.protobuf.CodedInputStream input,
+          com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+          throws com.google.protobuf.InvalidProtocolBufferException {
+        return new ClubCMSUserCreditInfo(input, extensionRegistry);
+      }
+    };
+
+    @java.lang.Override
+    public com.google.protobuf.Parser<ClubCMSUserCreditInfo> getParserForType() {
+      return PARSER;
+    }
+
+    private int bitField0_;
+    public static final int LUUID_FIELD_NUMBER = 1;
+    private long lUuid_;
+    /**
+     * <code>optional int64 lUuid = 1;</code>
+     *
+     * <pre>
+     *UUID
+     * </pre>
+     */
+    public boolean hasLUuid() {
+      return ((bitField0_ & 0x00000001) == 0x00000001);
+    }
+    /**
+     * <code>optional int64 lUuid = 1;</code>
+     *
+     * <pre>
+     *UUID
+     * </pre>
+     */
+    public long getLUuid() {
+      return lUuid_;
+    }
+
+    public static final int LCLUBID_FIELD_NUMBER = 2;
+    private long lClubID_;
+    /**
+     * <code>optional int64 lClubID = 2;</code>
+     *
+     * <pre>
+     *俱乐部ID
+     * </pre>
+     */
+    public boolean hasLClubID() {
+      return ((bitField0_ & 0x00000002) == 0x00000002);
+    }
+    /**
+     * <code>optional int64 lClubID = 2;</code>
+     *
+     * <pre>
+     *俱乐部ID
+     * </pre>
+     */
+    public long getLClubID() {
+      return lClubID_;
+    }
+
+    public static final int LCREDITBALANCE_FIELD_NUMBER = 3;
+    private long lCreditBalance_;
+    /**
+     * <code>optional int64 lCreditBalance = 3;</code>
+     *
+     * <pre>
+     *联盟币余额，带小数
+     * </pre>
+     */
+    public boolean hasLCreditBalance() {
+      return ((bitField0_ & 0x00000004) == 0x00000004);
+    }
+    /**
+     * <code>optional int64 lCreditBalance = 3;</code>
+     *
+     * <pre>
+     *联盟币余额，带小数
+     * </pre>
+     */
+    public long getLCreditBalance() {
+      return lCreditBalance_;
+    }
+
+    public static final int LCREDITINGAME_FIELD_NUMBER = 4;
+    private long lCreditInGame_;
+    /**
+     * <code>optional int64 lCreditInGame = 4;</code>
+     *
+     * <pre>
+     *游戏中联盟币数量，带小数
+     * </pre>
+     */
+    public boolean hasLCreditInGame() {
+      return ((bitField0_ & 0x00000008) == 0x00000008);
+    }
+    /**
+     * <code>optional int64 lCreditInGame = 4;</code>
+     *
+     * <pre>
+     *游戏中联盟币数量，带小数
+     * </pre>
+     */
+    public long getLCreditInGame() {
+      return lCreditInGame_;
+    }
+
+    public static final int LCREDITFROZEN_FIELD_NUMBER = 5;
+    private long lCreditFrozen_;
+    /**
+     * <code>optional int64 lCreditFrozen = 5;</code>
+     *
+     * <pre>
+     *冻结联盟币数量，带小数
+     * </pre>
+     */
+    public boolean hasLCreditFrozen() {
+      return ((bitField0_ & 0x00000010) == 0x00000010);
+    }
+    /**
+     * <code>optional int64 lCreditFrozen = 5;</code>
+     *
+     * <pre>
+     *冻结联盟币数量，带小数
+     * </pre>
+     */
+    public long getLCreditFrozen() {
+      return lCreditFrozen_;
+    }
+
+    public static final int BAGENT_FIELD_NUMBER = 6;
+    private int bAgent_;
+    /**
+     * <code>optional int32 bAgent = 6;</code>
+     *
+     * <pre>
+     *是否是代理,默认是0 非代理
+     * </pre>
+     */
+    public boolean hasBAgent() {
+      return ((bitField0_ & 0x00000020) == 0x00000020);
+    }
+    /**
+     * <code>optional int32 bAgent = 6;</code>
+     *
+     * <pre>
+     *是否是代理,默认是0 非代理
+     * </pre>
+     */
+    public int getBAgent() {
+      return bAgent_;
+    }
+
+    public static final int LAGENTUUID_FIELD_NUMBER = 7;
+    private long lAgentUuid_;
+    /**
+     * <code>optional int64 lAgentUuid = 7;</code>
+     *
+     * <pre>
+     *上级代理UUID
+     * </pre>
+     */
+    public boolean hasLAgentUuid() {
+      return ((bitField0_ & 0x00000040) == 0x00000040);
+    }
+    /**
+     * <code>optional int64 lAgentUuid = 7;</code>
+     *
+     * <pre>
+     *上级代理UUID
+     * </pre>
+     */
+    public long getLAgentUuid() {
+      return lAgentUuid_;
+    }
+
+    public static final int EAGENTRATIONDETAIL_FIELD_NUMBER = 8;
+    private java.util.List<com.texaspoker.moment.TexasPokerCMSDubbo.CMSAgentRationDetail> eAgentRationDetail_;
+    /**
+     * <code>repeated .texaspoker.CMSAgentRationDetail eAgentRationDetail = 8;</code>
+     *
+     * <pre>
+     *代理比例设置
+     * </pre>
+     */
+    public java.util.List<com.texaspoker.moment.TexasPokerCMSDubbo.CMSAgentRationDetail> getEAgentRationDetailList() {
+      return eAgentRationDetail_;
+    }
+    /**
+     * <code>repeated .texaspoker.CMSAgentRationDetail eAgentRationDetail = 8;</code>
+     *
+     * <pre>
+     *代理比例设置
+     * </pre>
+     */
+    public java.util.List<? extends com.texaspoker.moment.TexasPokerCMSDubbo.CMSAgentRationDetailOrBuilder> 
+        getEAgentRationDetailOrBuilderList() {
+      return eAgentRationDetail_;
+    }
+    /**
+     * <code>repeated .texaspoker.CMSAgentRationDetail eAgentRationDetail = 8;</code>
+     *
+     * <pre>
+     *代理比例设置
+     * </pre>
+     */
+    public int getEAgentRationDetailCount() {
+      return eAgentRationDetail_.size();
+    }
+    /**
+     * <code>repeated .texaspoker.CMSAgentRationDetail eAgentRationDetail = 8;</code>
+     *
+     * <pre>
+     *代理比例设置
+     * </pre>
+     */
+    public com.texaspoker.moment.TexasPokerCMSDubbo.CMSAgentRationDetail getEAgentRationDetail(int index) {
+      return eAgentRationDetail_.get(index);
+    }
+    /**
+     * <code>repeated .texaspoker.CMSAgentRationDetail eAgentRationDetail = 8;</code>
+     *
+     * <pre>
+     *代理比例设置
+     * </pre>
+     */
+    public com.texaspoker.moment.TexasPokerCMSDubbo.CMSAgentRationDetailOrBuilder getEAgentRationDetailOrBuilder(
+        int index) {
+      return eAgentRationDetail_.get(index);
+    }
+
+    private void initFields() {
+      lUuid_ = 0L;
+      lClubID_ = 0L;
+      lCreditBalance_ = 0L;
+      lCreditInGame_ = 0L;
+      lCreditFrozen_ = 0L;
+      bAgent_ = 0;
+      lAgentUuid_ = 0L;
+      eAgentRationDetail_ = java.util.Collections.emptyList();
+    }
+    private byte memoizedIsInitialized = -1;
+    public final boolean isInitialized() {
+      byte isInitialized = memoizedIsInitialized;
+      if (isInitialized == 1) return true;
+      if (isInitialized == 0) return false;
+
+      memoizedIsInitialized = 1;
+      return true;
+    }
+
+    public void writeTo(com.google.protobuf.CodedOutputStream output)
+                        throws java.io.IOException {
+      getSerializedSize();
+      if (((bitField0_ & 0x00000001) == 0x00000001)) {
+        output.writeInt64(1, lUuid_);
+      }
+      if (((bitField0_ & 0x00000002) == 0x00000002)) {
+        output.writeInt64(2, lClubID_);
+      }
+      if (((bitField0_ & 0x00000004) == 0x00000004)) {
+        output.writeInt64(3, lCreditBalance_);
+      }
+      if (((bitField0_ & 0x00000008) == 0x00000008)) {
+        output.writeInt64(4, lCreditInGame_);
+      }
+      if (((bitField0_ & 0x00000010) == 0x00000010)) {
+        output.writeInt64(5, lCreditFrozen_);
+      }
+      if (((bitField0_ & 0x00000020) == 0x00000020)) {
+        output.writeInt32(6, bAgent_);
+      }
+      if (((bitField0_ & 0x00000040) == 0x00000040)) {
+        output.writeInt64(7, lAgentUuid_);
+      }
+      for (int i = 0; i < eAgentRationDetail_.size(); i++) {
+        output.writeMessage(8, eAgentRationDetail_.get(i));
+      }
+      getUnknownFields().writeTo(output);
+    }
+
+    private int memoizedSerializedSize = -1;
+    public int getSerializedSize() {
+      int size = memoizedSerializedSize;
+      if (size != -1) return size;
+
+      size = 0;
+      if (((bitField0_ & 0x00000001) == 0x00000001)) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeInt64Size(1, lUuid_);
+      }
+      if (((bitField0_ & 0x00000002) == 0x00000002)) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeInt64Size(2, lClubID_);
+      }
+      if (((bitField0_ & 0x00000004) == 0x00000004)) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeInt64Size(3, lCreditBalance_);
+      }
+      if (((bitField0_ & 0x00000008) == 0x00000008)) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeInt64Size(4, lCreditInGame_);
+      }
+      if (((bitField0_ & 0x00000010) == 0x00000010)) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeInt64Size(5, lCreditFrozen_);
+      }
+      if (((bitField0_ & 0x00000020) == 0x00000020)) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeInt32Size(6, bAgent_);
+      }
+      if (((bitField0_ & 0x00000040) == 0x00000040)) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeInt64Size(7, lAgentUuid_);
+      }
+      for (int i = 0; i < eAgentRationDetail_.size(); i++) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeMessageSize(8, eAgentRationDetail_.get(i));
+      }
+      size += getUnknownFields().getSerializedSize();
+      memoizedSerializedSize = size;
+      return size;
+    }
+
+    private static final long serialVersionUID = 0L;
+    @java.lang.Override
+    protected java.lang.Object writeReplace()
+        throws java.io.ObjectStreamException {
+      return super.writeReplace();
+    }
+
+    public static com.texaspoker.moment.TexasPokerCMSDubbo.ClubCMSUserCreditInfo parseFrom(
+        com.google.protobuf.ByteString data)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data);
+    }
+    public static com.texaspoker.moment.TexasPokerCMSDubbo.ClubCMSUserCreditInfo parseFrom(
+        com.google.protobuf.ByteString data,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data, extensionRegistry);
+    }
+    public static com.texaspoker.moment.TexasPokerCMSDubbo.ClubCMSUserCreditInfo parseFrom(byte[] data)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data);
+    }
+    public static com.texaspoker.moment.TexasPokerCMSDubbo.ClubCMSUserCreditInfo parseFrom(
+        byte[] data,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data, extensionRegistry);
+    }
+    public static com.texaspoker.moment.TexasPokerCMSDubbo.ClubCMSUserCreditInfo parseFrom(java.io.InputStream input)
+        throws java.io.IOException {
+      return PARSER.parseFrom(input);
+    }
+    public static com.texaspoker.moment.TexasPokerCMSDubbo.ClubCMSUserCreditInfo parseFrom(
+        java.io.InputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws java.io.IOException {
+      return PARSER.parseFrom(input, extensionRegistry);
+    }
+    public static com.texaspoker.moment.TexasPokerCMSDubbo.ClubCMSUserCreditInfo parseDelimitedFrom(java.io.InputStream input)
+        throws java.io.IOException {
+      return PARSER.parseDelimitedFrom(input);
+    }
+    public static com.texaspoker.moment.TexasPokerCMSDubbo.ClubCMSUserCreditInfo parseDelimitedFrom(
+        java.io.InputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws java.io.IOException {
+      return PARSER.parseDelimitedFrom(input, extensionRegistry);
+    }
+    public static com.texaspoker.moment.TexasPokerCMSDubbo.ClubCMSUserCreditInfo parseFrom(
+        com.google.protobuf.CodedInputStream input)
+        throws java.io.IOException {
+      return PARSER.parseFrom(input);
+    }
+    public static com.texaspoker.moment.TexasPokerCMSDubbo.ClubCMSUserCreditInfo parseFrom(
+        com.google.protobuf.CodedInputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws java.io.IOException {
+      return PARSER.parseFrom(input, extensionRegistry);
+    }
+
+    public static Builder newBuilder() { return Builder.create(); }
+    public Builder newBuilderForType() { return newBuilder(); }
+    public static Builder newBuilder(com.texaspoker.moment.TexasPokerCMSDubbo.ClubCMSUserCreditInfo prototype) {
+      return newBuilder().mergeFrom(prototype);
+    }
+    public Builder toBuilder() { return newBuilder(this); }
+
+    @java.lang.Override
+    protected Builder newBuilderForType(
+        com.google.protobuf.GeneratedMessage.BuilderParent parent) {
+      Builder builder = new Builder(parent);
+      return builder;
+    }
+    /**
+     * Protobuf type {@code texaspoker.ClubCMSUserCreditInfo}
+     *
+     * <pre>
+     *俱乐部用户授信信息
+     * </pre>
+     */
+    public static final class Builder extends
+        com.google.protobuf.GeneratedMessage.Builder<Builder> implements
+        // @@protoc_insertion_point(builder_implements:texaspoker.ClubCMSUserCreditInfo)
+        com.texaspoker.moment.TexasPokerCMSDubbo.ClubCMSUserCreditInfoOrBuilder {
+      public static final com.google.protobuf.Descriptors.Descriptor
+          getDescriptor() {
+        return com.texaspoker.moment.TexasPokerCMSDubbo.internal_static_texaspoker_ClubCMSUserCreditInfo_descriptor;
+      }
+
+      protected com.google.protobuf.GeneratedMessage.FieldAccessorTable
+          internalGetFieldAccessorTable() {
+        return com.texaspoker.moment.TexasPokerCMSDubbo.internal_static_texaspoker_ClubCMSUserCreditInfo_fieldAccessorTable
+            .ensureFieldAccessorsInitialized(
+                com.texaspoker.moment.TexasPokerCMSDubbo.ClubCMSUserCreditInfo.class, com.texaspoker.moment.TexasPokerCMSDubbo.ClubCMSUserCreditInfo.Builder.class);
+      }
+
+      // Construct using com.texaspoker.moment.TexasPokerCMSDubbo.ClubCMSUserCreditInfo.newBuilder()
+      private Builder() {
+        maybeForceBuilderInitialization();
+      }
+
+      private Builder(
+          com.google.protobuf.GeneratedMessage.BuilderParent parent) {
+        super(parent);
+        maybeForceBuilderInitialization();
+      }
+      private void maybeForceBuilderInitialization() {
+        if (com.google.protobuf.GeneratedMessage.alwaysUseFieldBuilders) {
+          getEAgentRationDetailFieldBuilder();
+        }
+      }
+      private static Builder create() {
+        return new Builder();
+      }
+
+      public Builder clear() {
+        super.clear();
+        lUuid_ = 0L;
+        bitField0_ = (bitField0_ & ~0x00000001);
+        lClubID_ = 0L;
+        bitField0_ = (bitField0_ & ~0x00000002);
+        lCreditBalance_ = 0L;
+        bitField0_ = (bitField0_ & ~0x00000004);
+        lCreditInGame_ = 0L;
+        bitField0_ = (bitField0_ & ~0x00000008);
+        lCreditFrozen_ = 0L;
+        bitField0_ = (bitField0_ & ~0x00000010);
+        bAgent_ = 0;
+        bitField0_ = (bitField0_ & ~0x00000020);
+        lAgentUuid_ = 0L;
+        bitField0_ = (bitField0_ & ~0x00000040);
+        if (eAgentRationDetailBuilder_ == null) {
+          eAgentRationDetail_ = java.util.Collections.emptyList();
+          bitField0_ = (bitField0_ & ~0x00000080);
+        } else {
+          eAgentRationDetailBuilder_.clear();
+        }
+        return this;
+      }
+
+      public Builder clone() {
+        return create().mergeFrom(buildPartial());
+      }
+
+      public com.google.protobuf.Descriptors.Descriptor
+          getDescriptorForType() {
+        return com.texaspoker.moment.TexasPokerCMSDubbo.internal_static_texaspoker_ClubCMSUserCreditInfo_descriptor;
+      }
+
+      public com.texaspoker.moment.TexasPokerCMSDubbo.ClubCMSUserCreditInfo getDefaultInstanceForType() {
+        return com.texaspoker.moment.TexasPokerCMSDubbo.ClubCMSUserCreditInfo.getDefaultInstance();
+      }
+
+      public com.texaspoker.moment.TexasPokerCMSDubbo.ClubCMSUserCreditInfo build() {
+        com.texaspoker.moment.TexasPokerCMSDubbo.ClubCMSUserCreditInfo result = buildPartial();
+        if (!result.isInitialized()) {
+          throw newUninitializedMessageException(result);
+        }
+        return result;
+      }
+
+      public com.texaspoker.moment.TexasPokerCMSDubbo.ClubCMSUserCreditInfo buildPartial() {
+        com.texaspoker.moment.TexasPokerCMSDubbo.ClubCMSUserCreditInfo result = new com.texaspoker.moment.TexasPokerCMSDubbo.ClubCMSUserCreditInfo(this);
+        int from_bitField0_ = bitField0_;
+        int to_bitField0_ = 0;
+        if (((from_bitField0_ & 0x00000001) == 0x00000001)) {
+          to_bitField0_ |= 0x00000001;
+        }
+        result.lUuid_ = lUuid_;
+        if (((from_bitField0_ & 0x00000002) == 0x00000002)) {
+          to_bitField0_ |= 0x00000002;
+        }
+        result.lClubID_ = lClubID_;
+        if (((from_bitField0_ & 0x00000004) == 0x00000004)) {
+          to_bitField0_ |= 0x00000004;
+        }
+        result.lCreditBalance_ = lCreditBalance_;
+        if (((from_bitField0_ & 0x00000008) == 0x00000008)) {
+          to_bitField0_ |= 0x00000008;
+        }
+        result.lCreditInGame_ = lCreditInGame_;
+        if (((from_bitField0_ & 0x00000010) == 0x00000010)) {
+          to_bitField0_ |= 0x00000010;
+        }
+        result.lCreditFrozen_ = lCreditFrozen_;
+        if (((from_bitField0_ & 0x00000020) == 0x00000020)) {
+          to_bitField0_ |= 0x00000020;
+        }
+        result.bAgent_ = bAgent_;
+        if (((from_bitField0_ & 0x00000040) == 0x00000040)) {
+          to_bitField0_ |= 0x00000040;
+        }
+        result.lAgentUuid_ = lAgentUuid_;
+        if (eAgentRationDetailBuilder_ == null) {
+          if (((bitField0_ & 0x00000080) == 0x00000080)) {
+            eAgentRationDetail_ = java.util.Collections.unmodifiableList(eAgentRationDetail_);
+            bitField0_ = (bitField0_ & ~0x00000080);
+          }
+          result.eAgentRationDetail_ = eAgentRationDetail_;
+        } else {
+          result.eAgentRationDetail_ = eAgentRationDetailBuilder_.build();
+        }
+        result.bitField0_ = to_bitField0_;
+        onBuilt();
+        return result;
+      }
+
+      public Builder mergeFrom(com.google.protobuf.Message other) {
+        if (other instanceof com.texaspoker.moment.TexasPokerCMSDubbo.ClubCMSUserCreditInfo) {
+          return mergeFrom((com.texaspoker.moment.TexasPokerCMSDubbo.ClubCMSUserCreditInfo)other);
+        } else {
+          super.mergeFrom(other);
+          return this;
+        }
+      }
+
+      public Builder mergeFrom(com.texaspoker.moment.TexasPokerCMSDubbo.ClubCMSUserCreditInfo other) {
+        if (other == com.texaspoker.moment.TexasPokerCMSDubbo.ClubCMSUserCreditInfo.getDefaultInstance()) return this;
+        if (other.hasLUuid()) {
+          setLUuid(other.getLUuid());
+        }
+        if (other.hasLClubID()) {
+          setLClubID(other.getLClubID());
+        }
+        if (other.hasLCreditBalance()) {
+          setLCreditBalance(other.getLCreditBalance());
+        }
+        if (other.hasLCreditInGame()) {
+          setLCreditInGame(other.getLCreditInGame());
+        }
+        if (other.hasLCreditFrozen()) {
+          setLCreditFrozen(other.getLCreditFrozen());
+        }
+        if (other.hasBAgent()) {
+          setBAgent(other.getBAgent());
+        }
+        if (other.hasLAgentUuid()) {
+          setLAgentUuid(other.getLAgentUuid());
+        }
+        if (eAgentRationDetailBuilder_ == null) {
+          if (!other.eAgentRationDetail_.isEmpty()) {
+            if (eAgentRationDetail_.isEmpty()) {
+              eAgentRationDetail_ = other.eAgentRationDetail_;
+              bitField0_ = (bitField0_ & ~0x00000080);
+            } else {
+              ensureEAgentRationDetailIsMutable();
+              eAgentRationDetail_.addAll(other.eAgentRationDetail_);
+            }
+            onChanged();
+          }
+        } else {
+          if (!other.eAgentRationDetail_.isEmpty()) {
+            if (eAgentRationDetailBuilder_.isEmpty()) {
+              eAgentRationDetailBuilder_.dispose();
+              eAgentRationDetailBuilder_ = null;
+              eAgentRationDetail_ = other.eAgentRationDetail_;
+              bitField0_ = (bitField0_ & ~0x00000080);
+              eAgentRationDetailBuilder_ = 
+                com.google.protobuf.GeneratedMessage.alwaysUseFieldBuilders ?
+                   getEAgentRationDetailFieldBuilder() : null;
+            } else {
+              eAgentRationDetailBuilder_.addAllMessages(other.eAgentRationDetail_);
+            }
+          }
+        }
+        this.mergeUnknownFields(other.getUnknownFields());
+        return this;
+      }
+
+      public final boolean isInitialized() {
+        return true;
+      }
+
+      public Builder mergeFrom(
+          com.google.protobuf.CodedInputStream input,
+          com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+          throws java.io.IOException {
+        com.texaspoker.moment.TexasPokerCMSDubbo.ClubCMSUserCreditInfo parsedMessage = null;
+        try {
+          parsedMessage = PARSER.parsePartialFrom(input, extensionRegistry);
+        } catch (com.google.protobuf.InvalidProtocolBufferException e) {
+          parsedMessage = (com.texaspoker.moment.TexasPokerCMSDubbo.ClubCMSUserCreditInfo) e.getUnfinishedMessage();
+          throw e;
+        } finally {
+          if (parsedMessage != null) {
+            mergeFrom(parsedMessage);
+          }
+        }
+        return this;
+      }
+      private int bitField0_;
+
+      private long lUuid_ ;
+      /**
+       * <code>optional int64 lUuid = 1;</code>
+       *
+       * <pre>
+       *UUID
+       * </pre>
+       */
+      public boolean hasLUuid() {
+        return ((bitField0_ & 0x00000001) == 0x00000001);
+      }
+      /**
+       * <code>optional int64 lUuid = 1;</code>
+       *
+       * <pre>
+       *UUID
+       * </pre>
+       */
+      public long getLUuid() {
+        return lUuid_;
+      }
+      /**
+       * <code>optional int64 lUuid = 1;</code>
+       *
+       * <pre>
+       *UUID
+       * </pre>
+       */
+      public Builder setLUuid(long value) {
+        bitField0_ |= 0x00000001;
+        lUuid_ = value;
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>optional int64 lUuid = 1;</code>
+       *
+       * <pre>
+       *UUID
+       * </pre>
+       */
+      public Builder clearLUuid() {
+        bitField0_ = (bitField0_ & ~0x00000001);
+        lUuid_ = 0L;
+        onChanged();
+        return this;
+      }
+
+      private long lClubID_ ;
+      /**
+       * <code>optional int64 lClubID = 2;</code>
+       *
+       * <pre>
+       *俱乐部ID
+       * </pre>
+       */
+      public boolean hasLClubID() {
+        return ((bitField0_ & 0x00000002) == 0x00000002);
+      }
+      /**
+       * <code>optional int64 lClubID = 2;</code>
+       *
+       * <pre>
+       *俱乐部ID
+       * </pre>
+       */
+      public long getLClubID() {
+        return lClubID_;
+      }
+      /**
+       * <code>optional int64 lClubID = 2;</code>
+       *
+       * <pre>
+       *俱乐部ID
+       * </pre>
+       */
+      public Builder setLClubID(long value) {
+        bitField0_ |= 0x00000002;
+        lClubID_ = value;
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>optional int64 lClubID = 2;</code>
+       *
+       * <pre>
+       *俱乐部ID
+       * </pre>
+       */
+      public Builder clearLClubID() {
+        bitField0_ = (bitField0_ & ~0x00000002);
+        lClubID_ = 0L;
+        onChanged();
+        return this;
+      }
+
+      private long lCreditBalance_ ;
+      /**
+       * <code>optional int64 lCreditBalance = 3;</code>
+       *
+       * <pre>
+       *联盟币余额，带小数
+       * </pre>
+       */
+      public boolean hasLCreditBalance() {
+        return ((bitField0_ & 0x00000004) == 0x00000004);
+      }
+      /**
+       * <code>optional int64 lCreditBalance = 3;</code>
+       *
+       * <pre>
+       *联盟币余额，带小数
+       * </pre>
+       */
+      public long getLCreditBalance() {
+        return lCreditBalance_;
+      }
+      /**
+       * <code>optional int64 lCreditBalance = 3;</code>
+       *
+       * <pre>
+       *联盟币余额，带小数
+       * </pre>
+       */
+      public Builder setLCreditBalance(long value) {
+        bitField0_ |= 0x00000004;
+        lCreditBalance_ = value;
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>optional int64 lCreditBalance = 3;</code>
+       *
+       * <pre>
+       *联盟币余额，带小数
+       * </pre>
+       */
+      public Builder clearLCreditBalance() {
+        bitField0_ = (bitField0_ & ~0x00000004);
+        lCreditBalance_ = 0L;
+        onChanged();
+        return this;
+      }
+
+      private long lCreditInGame_ ;
+      /**
+       * <code>optional int64 lCreditInGame = 4;</code>
+       *
+       * <pre>
+       *游戏中联盟币数量，带小数
+       * </pre>
+       */
+      public boolean hasLCreditInGame() {
+        return ((bitField0_ & 0x00000008) == 0x00000008);
+      }
+      /**
+       * <code>optional int64 lCreditInGame = 4;</code>
+       *
+       * <pre>
+       *游戏中联盟币数量，带小数
+       * </pre>
+       */
+      public long getLCreditInGame() {
+        return lCreditInGame_;
+      }
+      /**
+       * <code>optional int64 lCreditInGame = 4;</code>
+       *
+       * <pre>
+       *游戏中联盟币数量，带小数
+       * </pre>
+       */
+      public Builder setLCreditInGame(long value) {
+        bitField0_ |= 0x00000008;
+        lCreditInGame_ = value;
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>optional int64 lCreditInGame = 4;</code>
+       *
+       * <pre>
+       *游戏中联盟币数量，带小数
+       * </pre>
+       */
+      public Builder clearLCreditInGame() {
+        bitField0_ = (bitField0_ & ~0x00000008);
+        lCreditInGame_ = 0L;
+        onChanged();
+        return this;
+      }
+
+      private long lCreditFrozen_ ;
+      /**
+       * <code>optional int64 lCreditFrozen = 5;</code>
+       *
+       * <pre>
+       *冻结联盟币数量，带小数
+       * </pre>
+       */
+      public boolean hasLCreditFrozen() {
+        return ((bitField0_ & 0x00000010) == 0x00000010);
+      }
+      /**
+       * <code>optional int64 lCreditFrozen = 5;</code>
+       *
+       * <pre>
+       *冻结联盟币数量，带小数
+       * </pre>
+       */
+      public long getLCreditFrozen() {
+        return lCreditFrozen_;
+      }
+      /**
+       * <code>optional int64 lCreditFrozen = 5;</code>
+       *
+       * <pre>
+       *冻结联盟币数量，带小数
+       * </pre>
+       */
+      public Builder setLCreditFrozen(long value) {
+        bitField0_ |= 0x00000010;
+        lCreditFrozen_ = value;
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>optional int64 lCreditFrozen = 5;</code>
+       *
+       * <pre>
+       *冻结联盟币数量，带小数
+       * </pre>
+       */
+      public Builder clearLCreditFrozen() {
+        bitField0_ = (bitField0_ & ~0x00000010);
+        lCreditFrozen_ = 0L;
+        onChanged();
+        return this;
+      }
+
+      private int bAgent_ ;
+      /**
+       * <code>optional int32 bAgent = 6;</code>
+       *
+       * <pre>
+       *是否是代理,默认是0 非代理
+       * </pre>
+       */
+      public boolean hasBAgent() {
+        return ((bitField0_ & 0x00000020) == 0x00000020);
+      }
+      /**
+       * <code>optional int32 bAgent = 6;</code>
+       *
+       * <pre>
+       *是否是代理,默认是0 非代理
+       * </pre>
+       */
+      public int getBAgent() {
+        return bAgent_;
+      }
+      /**
+       * <code>optional int32 bAgent = 6;</code>
+       *
+       * <pre>
+       *是否是代理,默认是0 非代理
+       * </pre>
+       */
+      public Builder setBAgent(int value) {
+        bitField0_ |= 0x00000020;
+        bAgent_ = value;
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>optional int32 bAgent = 6;</code>
+       *
+       * <pre>
+       *是否是代理,默认是0 非代理
+       * </pre>
+       */
+      public Builder clearBAgent() {
+        bitField0_ = (bitField0_ & ~0x00000020);
+        bAgent_ = 0;
+        onChanged();
+        return this;
+      }
+
+      private long lAgentUuid_ ;
+      /**
+       * <code>optional int64 lAgentUuid = 7;</code>
+       *
+       * <pre>
+       *上级代理UUID
+       * </pre>
+       */
+      public boolean hasLAgentUuid() {
+        return ((bitField0_ & 0x00000040) == 0x00000040);
+      }
+      /**
+       * <code>optional int64 lAgentUuid = 7;</code>
+       *
+       * <pre>
+       *上级代理UUID
+       * </pre>
+       */
+      public long getLAgentUuid() {
+        return lAgentUuid_;
+      }
+      /**
+       * <code>optional int64 lAgentUuid = 7;</code>
+       *
+       * <pre>
+       *上级代理UUID
+       * </pre>
+       */
+      public Builder setLAgentUuid(long value) {
+        bitField0_ |= 0x00000040;
+        lAgentUuid_ = value;
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>optional int64 lAgentUuid = 7;</code>
+       *
+       * <pre>
+       *上级代理UUID
+       * </pre>
+       */
+      public Builder clearLAgentUuid() {
+        bitField0_ = (bitField0_ & ~0x00000040);
+        lAgentUuid_ = 0L;
+        onChanged();
+        return this;
+      }
+
+      private java.util.List<com.texaspoker.moment.TexasPokerCMSDubbo.CMSAgentRationDetail> eAgentRationDetail_ =
+        java.util.Collections.emptyList();
+      private void ensureEAgentRationDetailIsMutable() {
+        if (!((bitField0_ & 0x00000080) == 0x00000080)) {
+          eAgentRationDetail_ = new java.util.ArrayList<com.texaspoker.moment.TexasPokerCMSDubbo.CMSAgentRationDetail>(eAgentRationDetail_);
+          bitField0_ |= 0x00000080;
+         }
+      }
+
+      private com.google.protobuf.RepeatedFieldBuilder<
+          com.texaspoker.moment.TexasPokerCMSDubbo.CMSAgentRationDetail, com.texaspoker.moment.TexasPokerCMSDubbo.CMSAgentRationDetail.Builder, com.texaspoker.moment.TexasPokerCMSDubbo.CMSAgentRationDetailOrBuilder> eAgentRationDetailBuilder_;
+
+      /**
+       * <code>repeated .texaspoker.CMSAgentRationDetail eAgentRationDetail = 8;</code>
+       *
+       * <pre>
+       *代理比例设置
+       * </pre>
+       */
+      public java.util.List<com.texaspoker.moment.TexasPokerCMSDubbo.CMSAgentRationDetail> getEAgentRationDetailList() {
+        if (eAgentRationDetailBuilder_ == null) {
+          return java.util.Collections.unmodifiableList(eAgentRationDetail_);
+        } else {
+          return eAgentRationDetailBuilder_.getMessageList();
+        }
+      }
+      /**
+       * <code>repeated .texaspoker.CMSAgentRationDetail eAgentRationDetail = 8;</code>
+       *
+       * <pre>
+       *代理比例设置
+       * </pre>
+       */
+      public int getEAgentRationDetailCount() {
+        if (eAgentRationDetailBuilder_ == null) {
+          return eAgentRationDetail_.size();
+        } else {
+          return eAgentRationDetailBuilder_.getCount();
+        }
+      }
+      /**
+       * <code>repeated .texaspoker.CMSAgentRationDetail eAgentRationDetail = 8;</code>
+       *
+       * <pre>
+       *代理比例设置
+       * </pre>
+       */
+      public com.texaspoker.moment.TexasPokerCMSDubbo.CMSAgentRationDetail getEAgentRationDetail(int index) {
+        if (eAgentRationDetailBuilder_ == null) {
+          return eAgentRationDetail_.get(index);
+        } else {
+          return eAgentRationDetailBuilder_.getMessage(index);
+        }
+      }
+      /**
+       * <code>repeated .texaspoker.CMSAgentRationDetail eAgentRationDetail = 8;</code>
+       *
+       * <pre>
+       *代理比例设置
+       * </pre>
+       */
+      public Builder setEAgentRationDetail(
+          int index, com.texaspoker.moment.TexasPokerCMSDubbo.CMSAgentRationDetail value) {
+        if (eAgentRationDetailBuilder_ == null) {
+          if (value == null) {
+            throw new NullPointerException();
+          }
+          ensureEAgentRationDetailIsMutable();
+          eAgentRationDetail_.set(index, value);
+          onChanged();
+        } else {
+          eAgentRationDetailBuilder_.setMessage(index, value);
+        }
+        return this;
+      }
+      /**
+       * <code>repeated .texaspoker.CMSAgentRationDetail eAgentRationDetail = 8;</code>
+       *
+       * <pre>
+       *代理比例设置
+       * </pre>
+       */
+      public Builder setEAgentRationDetail(
+          int index, com.texaspoker.moment.TexasPokerCMSDubbo.CMSAgentRationDetail.Builder builderForValue) {
+        if (eAgentRationDetailBuilder_ == null) {
+          ensureEAgentRationDetailIsMutable();
+          eAgentRationDetail_.set(index, builderForValue.build());
+          onChanged();
+        } else {
+          eAgentRationDetailBuilder_.setMessage(index, builderForValue.build());
+        }
+        return this;
+      }
+      /**
+       * <code>repeated .texaspoker.CMSAgentRationDetail eAgentRationDetail = 8;</code>
+       *
+       * <pre>
+       *代理比例设置
+       * </pre>
+       */
+      public Builder addEAgentRationDetail(com.texaspoker.moment.TexasPokerCMSDubbo.CMSAgentRationDetail value) {
+        if (eAgentRationDetailBuilder_ == null) {
+          if (value == null) {
+            throw new NullPointerException();
+          }
+          ensureEAgentRationDetailIsMutable();
+          eAgentRationDetail_.add(value);
+          onChanged();
+        } else {
+          eAgentRationDetailBuilder_.addMessage(value);
+        }
+        return this;
+      }
+      /**
+       * <code>repeated .texaspoker.CMSAgentRationDetail eAgentRationDetail = 8;</code>
+       *
+       * <pre>
+       *代理比例设置
+       * </pre>
+       */
+      public Builder addEAgentRationDetail(
+          int index, com.texaspoker.moment.TexasPokerCMSDubbo.CMSAgentRationDetail value) {
+        if (eAgentRationDetailBuilder_ == null) {
+          if (value == null) {
+            throw new NullPointerException();
+          }
+          ensureEAgentRationDetailIsMutable();
+          eAgentRationDetail_.add(index, value);
+          onChanged();
+        } else {
+          eAgentRationDetailBuilder_.addMessage(index, value);
+        }
+        return this;
+      }
+      /**
+       * <code>repeated .texaspoker.CMSAgentRationDetail eAgentRationDetail = 8;</code>
+       *
+       * <pre>
+       *代理比例设置
+       * </pre>
+       */
+      public Builder addEAgentRationDetail(
+          com.texaspoker.moment.TexasPokerCMSDubbo.CMSAgentRationDetail.Builder builderForValue) {
+        if (eAgentRationDetailBuilder_ == null) {
+          ensureEAgentRationDetailIsMutable();
+          eAgentRationDetail_.add(builderForValue.build());
+          onChanged();
+        } else {
+          eAgentRationDetailBuilder_.addMessage(builderForValue.build());
+        }
+        return this;
+      }
+      /**
+       * <code>repeated .texaspoker.CMSAgentRationDetail eAgentRationDetail = 8;</code>
+       *
+       * <pre>
+       *代理比例设置
+       * </pre>
+       */
+      public Builder addEAgentRationDetail(
+          int index, com.texaspoker.moment.TexasPokerCMSDubbo.CMSAgentRationDetail.Builder builderForValue) {
+        if (eAgentRationDetailBuilder_ == null) {
+          ensureEAgentRationDetailIsMutable();
+          eAgentRationDetail_.add(index, builderForValue.build());
+          onChanged();
+        } else {
+          eAgentRationDetailBuilder_.addMessage(index, builderForValue.build());
+        }
+        return this;
+      }
+      /**
+       * <code>repeated .texaspoker.CMSAgentRationDetail eAgentRationDetail = 8;</code>
+       *
+       * <pre>
+       *代理比例设置
+       * </pre>
+       */
+      public Builder addAllEAgentRationDetail(
+          java.lang.Iterable<? extends com.texaspoker.moment.TexasPokerCMSDubbo.CMSAgentRationDetail> values) {
+        if (eAgentRationDetailBuilder_ == null) {
+          ensureEAgentRationDetailIsMutable();
+          com.google.protobuf.AbstractMessageLite.Builder.addAll(
+              values, eAgentRationDetail_);
+          onChanged();
+        } else {
+          eAgentRationDetailBuilder_.addAllMessages(values);
+        }
+        return this;
+      }
+      /**
+       * <code>repeated .texaspoker.CMSAgentRationDetail eAgentRationDetail = 8;</code>
+       *
+       * <pre>
+       *代理比例设置
+       * </pre>
+       */
+      public Builder clearEAgentRationDetail() {
+        if (eAgentRationDetailBuilder_ == null) {
+          eAgentRationDetail_ = java.util.Collections.emptyList();
+          bitField0_ = (bitField0_ & ~0x00000080);
+          onChanged();
+        } else {
+          eAgentRationDetailBuilder_.clear();
+        }
+        return this;
+      }
+      /**
+       * <code>repeated .texaspoker.CMSAgentRationDetail eAgentRationDetail = 8;</code>
+       *
+       * <pre>
+       *代理比例设置
+       * </pre>
+       */
+      public Builder removeEAgentRationDetail(int index) {
+        if (eAgentRationDetailBuilder_ == null) {
+          ensureEAgentRationDetailIsMutable();
+          eAgentRationDetail_.remove(index);
+          onChanged();
+        } else {
+          eAgentRationDetailBuilder_.remove(index);
+        }
+        return this;
+      }
+      /**
+       * <code>repeated .texaspoker.CMSAgentRationDetail eAgentRationDetail = 8;</code>
+       *
+       * <pre>
+       *代理比例设置
+       * </pre>
+       */
+      public com.texaspoker.moment.TexasPokerCMSDubbo.CMSAgentRationDetail.Builder getEAgentRationDetailBuilder(
+          int index) {
+        return getEAgentRationDetailFieldBuilder().getBuilder(index);
+      }
+      /**
+       * <code>repeated .texaspoker.CMSAgentRationDetail eAgentRationDetail = 8;</code>
+       *
+       * <pre>
+       *代理比例设置
+       * </pre>
+       */
+      public com.texaspoker.moment.TexasPokerCMSDubbo.CMSAgentRationDetailOrBuilder getEAgentRationDetailOrBuilder(
+          int index) {
+        if (eAgentRationDetailBuilder_ == null) {
+          return eAgentRationDetail_.get(index);  } else {
+          return eAgentRationDetailBuilder_.getMessageOrBuilder(index);
+        }
+      }
+      /**
+       * <code>repeated .texaspoker.CMSAgentRationDetail eAgentRationDetail = 8;</code>
+       *
+       * <pre>
+       *代理比例设置
+       * </pre>
+       */
+      public java.util.List<? extends com.texaspoker.moment.TexasPokerCMSDubbo.CMSAgentRationDetailOrBuilder> 
+           getEAgentRationDetailOrBuilderList() {
+        if (eAgentRationDetailBuilder_ != null) {
+          return eAgentRationDetailBuilder_.getMessageOrBuilderList();
+        } else {
+          return java.util.Collections.unmodifiableList(eAgentRationDetail_);
+        }
+      }
+      /**
+       * <code>repeated .texaspoker.CMSAgentRationDetail eAgentRationDetail = 8;</code>
+       *
+       * <pre>
+       *代理比例设置
+       * </pre>
+       */
+      public com.texaspoker.moment.TexasPokerCMSDubbo.CMSAgentRationDetail.Builder addEAgentRationDetailBuilder() {
+        return getEAgentRationDetailFieldBuilder().addBuilder(
+            com.texaspoker.moment.TexasPokerCMSDubbo.CMSAgentRationDetail.getDefaultInstance());
+      }
+      /**
+       * <code>repeated .texaspoker.CMSAgentRationDetail eAgentRationDetail = 8;</code>
+       *
+       * <pre>
+       *代理比例设置
+       * </pre>
+       */
+      public com.texaspoker.moment.TexasPokerCMSDubbo.CMSAgentRationDetail.Builder addEAgentRationDetailBuilder(
+          int index) {
+        return getEAgentRationDetailFieldBuilder().addBuilder(
+            index, com.texaspoker.moment.TexasPokerCMSDubbo.CMSAgentRationDetail.getDefaultInstance());
+      }
+      /**
+       * <code>repeated .texaspoker.CMSAgentRationDetail eAgentRationDetail = 8;</code>
+       *
+       * <pre>
+       *代理比例设置
+       * </pre>
+       */
+      public java.util.List<com.texaspoker.moment.TexasPokerCMSDubbo.CMSAgentRationDetail.Builder> 
+           getEAgentRationDetailBuilderList() {
+        return getEAgentRationDetailFieldBuilder().getBuilderList();
+      }
+      private com.google.protobuf.RepeatedFieldBuilder<
+          com.texaspoker.moment.TexasPokerCMSDubbo.CMSAgentRationDetail, com.texaspoker.moment.TexasPokerCMSDubbo.CMSAgentRationDetail.Builder, com.texaspoker.moment.TexasPokerCMSDubbo.CMSAgentRationDetailOrBuilder> 
+          getEAgentRationDetailFieldBuilder() {
+        if (eAgentRationDetailBuilder_ == null) {
+          eAgentRationDetailBuilder_ = new com.google.protobuf.RepeatedFieldBuilder<
+              com.texaspoker.moment.TexasPokerCMSDubbo.CMSAgentRationDetail, com.texaspoker.moment.TexasPokerCMSDubbo.CMSAgentRationDetail.Builder, com.texaspoker.moment.TexasPokerCMSDubbo.CMSAgentRationDetailOrBuilder>(
+                  eAgentRationDetail_,
+                  ((bitField0_ & 0x00000080) == 0x00000080),
+                  getParentForChildren(),
+                  isClean());
+          eAgentRationDetail_ = null;
+        }
+        return eAgentRationDetailBuilder_;
+      }
+
+      // @@protoc_insertion_point(builder_scope:texaspoker.ClubCMSUserCreditInfo)
+    }
+
+    static {
+      defaultInstance = new ClubCMSUserCreditInfo(true);
+      defaultInstance.initFields();
+    }
+
+    // @@protoc_insertion_point(class_scope:texaspoker.ClubCMSUserCreditInfo)
+  }
+
   public interface GetClubGameInfoRequestOrBuilder extends
       // @@protoc_insertion_point(interface_extends:texaspoker.GetClubGameInfoRequest)
       com.google.protobuf.MessageOrBuilder {
@@ -90720,11 +92955,11 @@ public final class TexasPokerCMSDubbo {
     /**
      * <code>optional .texaspoker.ClubCMSUserCreditInfo stClubUserCreditInfo = 2;</code>
      */
-    com.texaspoker.moment.TexasPokerCMSCommonDubbo.ClubCMSUserCreditInfo getStClubUserCreditInfo();
+    com.texaspoker.moment.TexasPokerCMSDubbo.ClubCMSUserCreditInfo getStClubUserCreditInfo();
     /**
      * <code>optional .texaspoker.ClubCMSUserCreditInfo stClubUserCreditInfo = 2;</code>
      */
-    com.texaspoker.moment.TexasPokerCMSCommonDubbo.ClubCMSUserCreditInfoOrBuilder getStClubUserCreditInfoOrBuilder();
+    com.texaspoker.moment.TexasPokerCMSDubbo.ClubCMSUserCreditInfoOrBuilder getStClubUserCreditInfoOrBuilder();
   }
   /**
    * Protobuf type {@code texaspoker.GetCMSClubUserCreditInfoResponse}
@@ -90784,11 +93019,11 @@ public final class TexasPokerCMSDubbo {
               break;
             }
             case 18: {
-              com.texaspoker.moment.TexasPokerCMSCommonDubbo.ClubCMSUserCreditInfo.Builder subBuilder = null;
+              com.texaspoker.moment.TexasPokerCMSDubbo.ClubCMSUserCreditInfo.Builder subBuilder = null;
               if (((bitField0_ & 0x00000002) == 0x00000002)) {
                 subBuilder = stClubUserCreditInfo_.toBuilder();
               }
-              stClubUserCreditInfo_ = input.readMessage(com.texaspoker.moment.TexasPokerCMSCommonDubbo.ClubCMSUserCreditInfo.PARSER, extensionRegistry);
+              stClubUserCreditInfo_ = input.readMessage(com.texaspoker.moment.TexasPokerCMSDubbo.ClubCMSUserCreditInfo.PARSER, extensionRegistry);
               if (subBuilder != null) {
                 subBuilder.mergeFrom(stClubUserCreditInfo_);
                 stClubUserCreditInfo_ = subBuilder.buildPartial();
@@ -90860,7 +93095,7 @@ public final class TexasPokerCMSDubbo {
     }
 
     public static final int STCLUBUSERCREDITINFO_FIELD_NUMBER = 2;
-    private com.texaspoker.moment.TexasPokerCMSCommonDubbo.ClubCMSUserCreditInfo stClubUserCreditInfo_;
+    private com.texaspoker.moment.TexasPokerCMSDubbo.ClubCMSUserCreditInfo stClubUserCreditInfo_;
     /**
      * <code>optional .texaspoker.ClubCMSUserCreditInfo stClubUserCreditInfo = 2;</code>
      */
@@ -90870,19 +93105,19 @@ public final class TexasPokerCMSDubbo {
     /**
      * <code>optional .texaspoker.ClubCMSUserCreditInfo stClubUserCreditInfo = 2;</code>
      */
-    public com.texaspoker.moment.TexasPokerCMSCommonDubbo.ClubCMSUserCreditInfo getStClubUserCreditInfo() {
+    public com.texaspoker.moment.TexasPokerCMSDubbo.ClubCMSUserCreditInfo getStClubUserCreditInfo() {
       return stClubUserCreditInfo_;
     }
     /**
      * <code>optional .texaspoker.ClubCMSUserCreditInfo stClubUserCreditInfo = 2;</code>
      */
-    public com.texaspoker.moment.TexasPokerCMSCommonDubbo.ClubCMSUserCreditInfoOrBuilder getStClubUserCreditInfoOrBuilder() {
+    public com.texaspoker.moment.TexasPokerCMSDubbo.ClubCMSUserCreditInfoOrBuilder getStClubUserCreditInfoOrBuilder() {
       return stClubUserCreditInfo_;
     }
 
     private void initFields() {
       iErrCode_ = 0;
-      stClubUserCreditInfo_ = com.texaspoker.moment.TexasPokerCMSCommonDubbo.ClubCMSUserCreditInfo.getDefaultInstance();
+      stClubUserCreditInfo_ = com.texaspoker.moment.TexasPokerCMSDubbo.ClubCMSUserCreditInfo.getDefaultInstance();
     }
     private byte memoizedIsInitialized = -1;
     public final boolean isInitialized() {
@@ -91045,7 +93280,7 @@ public final class TexasPokerCMSDubbo {
         iErrCode_ = 0;
         bitField0_ = (bitField0_ & ~0x00000001);
         if (stClubUserCreditInfoBuilder_ == null) {
-          stClubUserCreditInfo_ = com.texaspoker.moment.TexasPokerCMSCommonDubbo.ClubCMSUserCreditInfo.getDefaultInstance();
+          stClubUserCreditInfo_ = com.texaspoker.moment.TexasPokerCMSDubbo.ClubCMSUserCreditInfo.getDefaultInstance();
         } else {
           stClubUserCreditInfoBuilder_.clear();
         }
@@ -91191,9 +93426,9 @@ public final class TexasPokerCMSDubbo {
         return this;
       }
 
-      private com.texaspoker.moment.TexasPokerCMSCommonDubbo.ClubCMSUserCreditInfo stClubUserCreditInfo_ = com.texaspoker.moment.TexasPokerCMSCommonDubbo.ClubCMSUserCreditInfo.getDefaultInstance();
+      private com.texaspoker.moment.TexasPokerCMSDubbo.ClubCMSUserCreditInfo stClubUserCreditInfo_ = com.texaspoker.moment.TexasPokerCMSDubbo.ClubCMSUserCreditInfo.getDefaultInstance();
       private com.google.protobuf.SingleFieldBuilder<
-          com.texaspoker.moment.TexasPokerCMSCommonDubbo.ClubCMSUserCreditInfo, com.texaspoker.moment.TexasPokerCMSCommonDubbo.ClubCMSUserCreditInfo.Builder, com.texaspoker.moment.TexasPokerCMSCommonDubbo.ClubCMSUserCreditInfoOrBuilder> stClubUserCreditInfoBuilder_;
+          com.texaspoker.moment.TexasPokerCMSDubbo.ClubCMSUserCreditInfo, com.texaspoker.moment.TexasPokerCMSDubbo.ClubCMSUserCreditInfo.Builder, com.texaspoker.moment.TexasPokerCMSDubbo.ClubCMSUserCreditInfoOrBuilder> stClubUserCreditInfoBuilder_;
       /**
        * <code>optional .texaspoker.ClubCMSUserCreditInfo stClubUserCreditInfo = 2;</code>
        */
@@ -91203,7 +93438,7 @@ public final class TexasPokerCMSDubbo {
       /**
        * <code>optional .texaspoker.ClubCMSUserCreditInfo stClubUserCreditInfo = 2;</code>
        */
-      public com.texaspoker.moment.TexasPokerCMSCommonDubbo.ClubCMSUserCreditInfo getStClubUserCreditInfo() {
+      public com.texaspoker.moment.TexasPokerCMSDubbo.ClubCMSUserCreditInfo getStClubUserCreditInfo() {
         if (stClubUserCreditInfoBuilder_ == null) {
           return stClubUserCreditInfo_;
         } else {
@@ -91213,7 +93448,7 @@ public final class TexasPokerCMSDubbo {
       /**
        * <code>optional .texaspoker.ClubCMSUserCreditInfo stClubUserCreditInfo = 2;</code>
        */
-      public Builder setStClubUserCreditInfo(com.texaspoker.moment.TexasPokerCMSCommonDubbo.ClubCMSUserCreditInfo value) {
+      public Builder setStClubUserCreditInfo(com.texaspoker.moment.TexasPokerCMSDubbo.ClubCMSUserCreditInfo value) {
         if (stClubUserCreditInfoBuilder_ == null) {
           if (value == null) {
             throw new NullPointerException();
@@ -91230,7 +93465,7 @@ public final class TexasPokerCMSDubbo {
        * <code>optional .texaspoker.ClubCMSUserCreditInfo stClubUserCreditInfo = 2;</code>
        */
       public Builder setStClubUserCreditInfo(
-          com.texaspoker.moment.TexasPokerCMSCommonDubbo.ClubCMSUserCreditInfo.Builder builderForValue) {
+          com.texaspoker.moment.TexasPokerCMSDubbo.ClubCMSUserCreditInfo.Builder builderForValue) {
         if (stClubUserCreditInfoBuilder_ == null) {
           stClubUserCreditInfo_ = builderForValue.build();
           onChanged();
@@ -91243,12 +93478,12 @@ public final class TexasPokerCMSDubbo {
       /**
        * <code>optional .texaspoker.ClubCMSUserCreditInfo stClubUserCreditInfo = 2;</code>
        */
-      public Builder mergeStClubUserCreditInfo(com.texaspoker.moment.TexasPokerCMSCommonDubbo.ClubCMSUserCreditInfo value) {
+      public Builder mergeStClubUserCreditInfo(com.texaspoker.moment.TexasPokerCMSDubbo.ClubCMSUserCreditInfo value) {
         if (stClubUserCreditInfoBuilder_ == null) {
           if (((bitField0_ & 0x00000002) == 0x00000002) &&
-              stClubUserCreditInfo_ != com.texaspoker.moment.TexasPokerCMSCommonDubbo.ClubCMSUserCreditInfo.getDefaultInstance()) {
+              stClubUserCreditInfo_ != com.texaspoker.moment.TexasPokerCMSDubbo.ClubCMSUserCreditInfo.getDefaultInstance()) {
             stClubUserCreditInfo_ =
-              com.texaspoker.moment.TexasPokerCMSCommonDubbo.ClubCMSUserCreditInfo.newBuilder(stClubUserCreditInfo_).mergeFrom(value).buildPartial();
+              com.texaspoker.moment.TexasPokerCMSDubbo.ClubCMSUserCreditInfo.newBuilder(stClubUserCreditInfo_).mergeFrom(value).buildPartial();
           } else {
             stClubUserCreditInfo_ = value;
           }
@@ -91264,7 +93499,7 @@ public final class TexasPokerCMSDubbo {
        */
       public Builder clearStClubUserCreditInfo() {
         if (stClubUserCreditInfoBuilder_ == null) {
-          stClubUserCreditInfo_ = com.texaspoker.moment.TexasPokerCMSCommonDubbo.ClubCMSUserCreditInfo.getDefaultInstance();
+          stClubUserCreditInfo_ = com.texaspoker.moment.TexasPokerCMSDubbo.ClubCMSUserCreditInfo.getDefaultInstance();
           onChanged();
         } else {
           stClubUserCreditInfoBuilder_.clear();
@@ -91275,7 +93510,7 @@ public final class TexasPokerCMSDubbo {
       /**
        * <code>optional .texaspoker.ClubCMSUserCreditInfo stClubUserCreditInfo = 2;</code>
        */
-      public com.texaspoker.moment.TexasPokerCMSCommonDubbo.ClubCMSUserCreditInfo.Builder getStClubUserCreditInfoBuilder() {
+      public com.texaspoker.moment.TexasPokerCMSDubbo.ClubCMSUserCreditInfo.Builder getStClubUserCreditInfoBuilder() {
         bitField0_ |= 0x00000002;
         onChanged();
         return getStClubUserCreditInfoFieldBuilder().getBuilder();
@@ -91283,7 +93518,7 @@ public final class TexasPokerCMSDubbo {
       /**
        * <code>optional .texaspoker.ClubCMSUserCreditInfo stClubUserCreditInfo = 2;</code>
        */
-      public com.texaspoker.moment.TexasPokerCMSCommonDubbo.ClubCMSUserCreditInfoOrBuilder getStClubUserCreditInfoOrBuilder() {
+      public com.texaspoker.moment.TexasPokerCMSDubbo.ClubCMSUserCreditInfoOrBuilder getStClubUserCreditInfoOrBuilder() {
         if (stClubUserCreditInfoBuilder_ != null) {
           return stClubUserCreditInfoBuilder_.getMessageOrBuilder();
         } else {
@@ -91294,11 +93529,11 @@ public final class TexasPokerCMSDubbo {
        * <code>optional .texaspoker.ClubCMSUserCreditInfo stClubUserCreditInfo = 2;</code>
        */
       private com.google.protobuf.SingleFieldBuilder<
-          com.texaspoker.moment.TexasPokerCMSCommonDubbo.ClubCMSUserCreditInfo, com.texaspoker.moment.TexasPokerCMSCommonDubbo.ClubCMSUserCreditInfo.Builder, com.texaspoker.moment.TexasPokerCMSCommonDubbo.ClubCMSUserCreditInfoOrBuilder> 
+          com.texaspoker.moment.TexasPokerCMSDubbo.ClubCMSUserCreditInfo, com.texaspoker.moment.TexasPokerCMSDubbo.ClubCMSUserCreditInfo.Builder, com.texaspoker.moment.TexasPokerCMSDubbo.ClubCMSUserCreditInfoOrBuilder> 
           getStClubUserCreditInfoFieldBuilder() {
         if (stClubUserCreditInfoBuilder_ == null) {
           stClubUserCreditInfoBuilder_ = new com.google.protobuf.SingleFieldBuilder<
-              com.texaspoker.moment.TexasPokerCMSCommonDubbo.ClubCMSUserCreditInfo, com.texaspoker.moment.TexasPokerCMSCommonDubbo.ClubCMSUserCreditInfo.Builder, com.texaspoker.moment.TexasPokerCMSCommonDubbo.ClubCMSUserCreditInfoOrBuilder>(
+              com.texaspoker.moment.TexasPokerCMSDubbo.ClubCMSUserCreditInfo, com.texaspoker.moment.TexasPokerCMSDubbo.ClubCMSUserCreditInfo.Builder, com.texaspoker.moment.TexasPokerCMSDubbo.ClubCMSUserCreditInfoOrBuilder>(
                   getStClubUserCreditInfo(),
                   getParentForChildren(),
                   isClean());
@@ -96263,6 +98498,2687 @@ public final class TexasPokerCMSDubbo {
     // @@protoc_insertion_point(class_scope:texaspoker.DeleteCMSAgentUserResponse)
   }
 
+  public interface SetCMSAgentRatioRequestOrBuilder extends
+      // @@protoc_insertion_point(interface_extends:texaspoker.SetCMSAgentRatioRequest)
+      com.google.protobuf.MessageOrBuilder {
+
+    /**
+     * <code>required int64 lAgentID = 1;</code>
+     */
+    boolean hasLAgentID();
+    /**
+     * <code>required int64 lAgentID = 1;</code>
+     */
+    long getLAgentID();
+
+    /**
+     * <code>required int64 lClubID = 2;</code>
+     */
+    boolean hasLClubID();
+    /**
+     * <code>required int64 lClubID = 2;</code>
+     */
+    long getLClubID();
+
+    /**
+     * <code>optional int64 lLeagueID = 3;</code>
+     */
+    boolean hasLLeagueID();
+    /**
+     * <code>optional int64 lLeagueID = 3;</code>
+     */
+    long getLLeagueID();
+
+    /**
+     * <code>repeated .texaspoker.CMSAgentRationDetail vDetail = 4;</code>
+     *
+     * <pre>
+     * httpClub 里              
+     * </pre>
+     */
+    java.util.List<com.texaspoker.moment.TexasPokerCMSDubbo.CMSAgentRationDetail> 
+        getVDetailList();
+    /**
+     * <code>repeated .texaspoker.CMSAgentRationDetail vDetail = 4;</code>
+     *
+     * <pre>
+     * httpClub 里              
+     * </pre>
+     */
+    com.texaspoker.moment.TexasPokerCMSDubbo.CMSAgentRationDetail getVDetail(int index);
+    /**
+     * <code>repeated .texaspoker.CMSAgentRationDetail vDetail = 4;</code>
+     *
+     * <pre>
+     * httpClub 里              
+     * </pre>
+     */
+    int getVDetailCount();
+    /**
+     * <code>repeated .texaspoker.CMSAgentRationDetail vDetail = 4;</code>
+     *
+     * <pre>
+     * httpClub 里              
+     * </pre>
+     */
+    java.util.List<? extends com.texaspoker.moment.TexasPokerCMSDubbo.CMSAgentRationDetailOrBuilder> 
+        getVDetailOrBuilderList();
+    /**
+     * <code>repeated .texaspoker.CMSAgentRationDetail vDetail = 4;</code>
+     *
+     * <pre>
+     * httpClub 里              
+     * </pre>
+     */
+    com.texaspoker.moment.TexasPokerCMSDubbo.CMSAgentRationDetailOrBuilder getVDetailOrBuilder(
+        int index);
+  }
+  /**
+   * Protobuf type {@code texaspoker.SetCMSAgentRatioRequest}
+   *
+   * <pre>
+   *设置代理玩家的收益比例
+   * </pre>
+   */
+  public static final class SetCMSAgentRatioRequest extends
+      com.google.protobuf.GeneratedMessage implements
+      // @@protoc_insertion_point(message_implements:texaspoker.SetCMSAgentRatioRequest)
+      SetCMSAgentRatioRequestOrBuilder {
+    // Use SetCMSAgentRatioRequest.newBuilder() to construct.
+    private SetCMSAgentRatioRequest(com.google.protobuf.GeneratedMessage.Builder<?> builder) {
+      super(builder);
+      this.unknownFields = builder.getUnknownFields();
+    }
+    private SetCMSAgentRatioRequest(boolean noInit) { this.unknownFields = com.google.protobuf.UnknownFieldSet.getDefaultInstance(); }
+
+    private static final SetCMSAgentRatioRequest defaultInstance;
+    public static SetCMSAgentRatioRequest getDefaultInstance() {
+      return defaultInstance;
+    }
+
+    public SetCMSAgentRatioRequest getDefaultInstanceForType() {
+      return defaultInstance;
+    }
+
+    private final com.google.protobuf.UnknownFieldSet unknownFields;
+    @java.lang.Override
+    public final com.google.protobuf.UnknownFieldSet
+        getUnknownFields() {
+      return this.unknownFields;
+    }
+    private SetCMSAgentRatioRequest(
+        com.google.protobuf.CodedInputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      initFields();
+      int mutable_bitField0_ = 0;
+      com.google.protobuf.UnknownFieldSet.Builder unknownFields =
+          com.google.protobuf.UnknownFieldSet.newBuilder();
+      try {
+        boolean done = false;
+        while (!done) {
+          int tag = input.readTag();
+          switch (tag) {
+            case 0:
+              done = true;
+              break;
+            default: {
+              if (!parseUnknownField(input, unknownFields,
+                                     extensionRegistry, tag)) {
+                done = true;
+              }
+              break;
+            }
+            case 8: {
+              bitField0_ |= 0x00000001;
+              lAgentID_ = input.readInt64();
+              break;
+            }
+            case 16: {
+              bitField0_ |= 0x00000002;
+              lClubID_ = input.readInt64();
+              break;
+            }
+            case 24: {
+              bitField0_ |= 0x00000004;
+              lLeagueID_ = input.readInt64();
+              break;
+            }
+            case 34: {
+              if (!((mutable_bitField0_ & 0x00000008) == 0x00000008)) {
+                vDetail_ = new java.util.ArrayList<com.texaspoker.moment.TexasPokerCMSDubbo.CMSAgentRationDetail>();
+                mutable_bitField0_ |= 0x00000008;
+              }
+              vDetail_.add(input.readMessage(com.texaspoker.moment.TexasPokerCMSDubbo.CMSAgentRationDetail.PARSER, extensionRegistry));
+              break;
+            }
+          }
+        }
+      } catch (com.google.protobuf.InvalidProtocolBufferException e) {
+        throw e.setUnfinishedMessage(this);
+      } catch (java.io.IOException e) {
+        throw new com.google.protobuf.InvalidProtocolBufferException(
+            e.getMessage()).setUnfinishedMessage(this);
+      } finally {
+        if (((mutable_bitField0_ & 0x00000008) == 0x00000008)) {
+          vDetail_ = java.util.Collections.unmodifiableList(vDetail_);
+        }
+        this.unknownFields = unknownFields.build();
+        makeExtensionsImmutable();
+      }
+    }
+    public static final com.google.protobuf.Descriptors.Descriptor
+        getDescriptor() {
+      return com.texaspoker.moment.TexasPokerCMSDubbo.internal_static_texaspoker_SetCMSAgentRatioRequest_descriptor;
+    }
+
+    protected com.google.protobuf.GeneratedMessage.FieldAccessorTable
+        internalGetFieldAccessorTable() {
+      return com.texaspoker.moment.TexasPokerCMSDubbo.internal_static_texaspoker_SetCMSAgentRatioRequest_fieldAccessorTable
+          .ensureFieldAccessorsInitialized(
+              com.texaspoker.moment.TexasPokerCMSDubbo.SetCMSAgentRatioRequest.class, com.texaspoker.moment.TexasPokerCMSDubbo.SetCMSAgentRatioRequest.Builder.class);
+    }
+
+    public static com.google.protobuf.Parser<SetCMSAgentRatioRequest> PARSER =
+        new com.google.protobuf.AbstractParser<SetCMSAgentRatioRequest>() {
+      public SetCMSAgentRatioRequest parsePartialFrom(
+          com.google.protobuf.CodedInputStream input,
+          com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+          throws com.google.protobuf.InvalidProtocolBufferException {
+        return new SetCMSAgentRatioRequest(input, extensionRegistry);
+      }
+    };
+
+    @java.lang.Override
+    public com.google.protobuf.Parser<SetCMSAgentRatioRequest> getParserForType() {
+      return PARSER;
+    }
+
+    private int bitField0_;
+    public static final int LAGENTID_FIELD_NUMBER = 1;
+    private long lAgentID_;
+    /**
+     * <code>required int64 lAgentID = 1;</code>
+     */
+    public boolean hasLAgentID() {
+      return ((bitField0_ & 0x00000001) == 0x00000001);
+    }
+    /**
+     * <code>required int64 lAgentID = 1;</code>
+     */
+    public long getLAgentID() {
+      return lAgentID_;
+    }
+
+    public static final int LCLUBID_FIELD_NUMBER = 2;
+    private long lClubID_;
+    /**
+     * <code>required int64 lClubID = 2;</code>
+     */
+    public boolean hasLClubID() {
+      return ((bitField0_ & 0x00000002) == 0x00000002);
+    }
+    /**
+     * <code>required int64 lClubID = 2;</code>
+     */
+    public long getLClubID() {
+      return lClubID_;
+    }
+
+    public static final int LLEAGUEID_FIELD_NUMBER = 3;
+    private long lLeagueID_;
+    /**
+     * <code>optional int64 lLeagueID = 3;</code>
+     */
+    public boolean hasLLeagueID() {
+      return ((bitField0_ & 0x00000004) == 0x00000004);
+    }
+    /**
+     * <code>optional int64 lLeagueID = 3;</code>
+     */
+    public long getLLeagueID() {
+      return lLeagueID_;
+    }
+
+    public static final int VDETAIL_FIELD_NUMBER = 4;
+    private java.util.List<com.texaspoker.moment.TexasPokerCMSDubbo.CMSAgentRationDetail> vDetail_;
+    /**
+     * <code>repeated .texaspoker.CMSAgentRationDetail vDetail = 4;</code>
+     *
+     * <pre>
+     * httpClub 里              
+     * </pre>
+     */
+    public java.util.List<com.texaspoker.moment.TexasPokerCMSDubbo.CMSAgentRationDetail> getVDetailList() {
+      return vDetail_;
+    }
+    /**
+     * <code>repeated .texaspoker.CMSAgentRationDetail vDetail = 4;</code>
+     *
+     * <pre>
+     * httpClub 里              
+     * </pre>
+     */
+    public java.util.List<? extends com.texaspoker.moment.TexasPokerCMSDubbo.CMSAgentRationDetailOrBuilder> 
+        getVDetailOrBuilderList() {
+      return vDetail_;
+    }
+    /**
+     * <code>repeated .texaspoker.CMSAgentRationDetail vDetail = 4;</code>
+     *
+     * <pre>
+     * httpClub 里              
+     * </pre>
+     */
+    public int getVDetailCount() {
+      return vDetail_.size();
+    }
+    /**
+     * <code>repeated .texaspoker.CMSAgentRationDetail vDetail = 4;</code>
+     *
+     * <pre>
+     * httpClub 里              
+     * </pre>
+     */
+    public com.texaspoker.moment.TexasPokerCMSDubbo.CMSAgentRationDetail getVDetail(int index) {
+      return vDetail_.get(index);
+    }
+    /**
+     * <code>repeated .texaspoker.CMSAgentRationDetail vDetail = 4;</code>
+     *
+     * <pre>
+     * httpClub 里              
+     * </pre>
+     */
+    public com.texaspoker.moment.TexasPokerCMSDubbo.CMSAgentRationDetailOrBuilder getVDetailOrBuilder(
+        int index) {
+      return vDetail_.get(index);
+    }
+
+    private void initFields() {
+      lAgentID_ = 0L;
+      lClubID_ = 0L;
+      lLeagueID_ = 0L;
+      vDetail_ = java.util.Collections.emptyList();
+    }
+    private byte memoizedIsInitialized = -1;
+    public final boolean isInitialized() {
+      byte isInitialized = memoizedIsInitialized;
+      if (isInitialized == 1) return true;
+      if (isInitialized == 0) return false;
+
+      if (!hasLAgentID()) {
+        memoizedIsInitialized = 0;
+        return false;
+      }
+      if (!hasLClubID()) {
+        memoizedIsInitialized = 0;
+        return false;
+      }
+      memoizedIsInitialized = 1;
+      return true;
+    }
+
+    public void writeTo(com.google.protobuf.CodedOutputStream output)
+                        throws java.io.IOException {
+      getSerializedSize();
+      if (((bitField0_ & 0x00000001) == 0x00000001)) {
+        output.writeInt64(1, lAgentID_);
+      }
+      if (((bitField0_ & 0x00000002) == 0x00000002)) {
+        output.writeInt64(2, lClubID_);
+      }
+      if (((bitField0_ & 0x00000004) == 0x00000004)) {
+        output.writeInt64(3, lLeagueID_);
+      }
+      for (int i = 0; i < vDetail_.size(); i++) {
+        output.writeMessage(4, vDetail_.get(i));
+      }
+      getUnknownFields().writeTo(output);
+    }
+
+    private int memoizedSerializedSize = -1;
+    public int getSerializedSize() {
+      int size = memoizedSerializedSize;
+      if (size != -1) return size;
+
+      size = 0;
+      if (((bitField0_ & 0x00000001) == 0x00000001)) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeInt64Size(1, lAgentID_);
+      }
+      if (((bitField0_ & 0x00000002) == 0x00000002)) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeInt64Size(2, lClubID_);
+      }
+      if (((bitField0_ & 0x00000004) == 0x00000004)) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeInt64Size(3, lLeagueID_);
+      }
+      for (int i = 0; i < vDetail_.size(); i++) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeMessageSize(4, vDetail_.get(i));
+      }
+      size += getUnknownFields().getSerializedSize();
+      memoizedSerializedSize = size;
+      return size;
+    }
+
+    private static final long serialVersionUID = 0L;
+    @java.lang.Override
+    protected java.lang.Object writeReplace()
+        throws java.io.ObjectStreamException {
+      return super.writeReplace();
+    }
+
+    public static com.texaspoker.moment.TexasPokerCMSDubbo.SetCMSAgentRatioRequest parseFrom(
+        com.google.protobuf.ByteString data)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data);
+    }
+    public static com.texaspoker.moment.TexasPokerCMSDubbo.SetCMSAgentRatioRequest parseFrom(
+        com.google.protobuf.ByteString data,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data, extensionRegistry);
+    }
+    public static com.texaspoker.moment.TexasPokerCMSDubbo.SetCMSAgentRatioRequest parseFrom(byte[] data)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data);
+    }
+    public static com.texaspoker.moment.TexasPokerCMSDubbo.SetCMSAgentRatioRequest parseFrom(
+        byte[] data,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data, extensionRegistry);
+    }
+    public static com.texaspoker.moment.TexasPokerCMSDubbo.SetCMSAgentRatioRequest parseFrom(java.io.InputStream input)
+        throws java.io.IOException {
+      return PARSER.parseFrom(input);
+    }
+    public static com.texaspoker.moment.TexasPokerCMSDubbo.SetCMSAgentRatioRequest parseFrom(
+        java.io.InputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws java.io.IOException {
+      return PARSER.parseFrom(input, extensionRegistry);
+    }
+    public static com.texaspoker.moment.TexasPokerCMSDubbo.SetCMSAgentRatioRequest parseDelimitedFrom(java.io.InputStream input)
+        throws java.io.IOException {
+      return PARSER.parseDelimitedFrom(input);
+    }
+    public static com.texaspoker.moment.TexasPokerCMSDubbo.SetCMSAgentRatioRequest parseDelimitedFrom(
+        java.io.InputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws java.io.IOException {
+      return PARSER.parseDelimitedFrom(input, extensionRegistry);
+    }
+    public static com.texaspoker.moment.TexasPokerCMSDubbo.SetCMSAgentRatioRequest parseFrom(
+        com.google.protobuf.CodedInputStream input)
+        throws java.io.IOException {
+      return PARSER.parseFrom(input);
+    }
+    public static com.texaspoker.moment.TexasPokerCMSDubbo.SetCMSAgentRatioRequest parseFrom(
+        com.google.protobuf.CodedInputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws java.io.IOException {
+      return PARSER.parseFrom(input, extensionRegistry);
+    }
+
+    public static Builder newBuilder() { return Builder.create(); }
+    public Builder newBuilderForType() { return newBuilder(); }
+    public static Builder newBuilder(com.texaspoker.moment.TexasPokerCMSDubbo.SetCMSAgentRatioRequest prototype) {
+      return newBuilder().mergeFrom(prototype);
+    }
+    public Builder toBuilder() { return newBuilder(this); }
+
+    @java.lang.Override
+    protected Builder newBuilderForType(
+        com.google.protobuf.GeneratedMessage.BuilderParent parent) {
+      Builder builder = new Builder(parent);
+      return builder;
+    }
+    /**
+     * Protobuf type {@code texaspoker.SetCMSAgentRatioRequest}
+     *
+     * <pre>
+     *设置代理玩家的收益比例
+     * </pre>
+     */
+    public static final class Builder extends
+        com.google.protobuf.GeneratedMessage.Builder<Builder> implements
+        // @@protoc_insertion_point(builder_implements:texaspoker.SetCMSAgentRatioRequest)
+        com.texaspoker.moment.TexasPokerCMSDubbo.SetCMSAgentRatioRequestOrBuilder {
+      public static final com.google.protobuf.Descriptors.Descriptor
+          getDescriptor() {
+        return com.texaspoker.moment.TexasPokerCMSDubbo.internal_static_texaspoker_SetCMSAgentRatioRequest_descriptor;
+      }
+
+      protected com.google.protobuf.GeneratedMessage.FieldAccessorTable
+          internalGetFieldAccessorTable() {
+        return com.texaspoker.moment.TexasPokerCMSDubbo.internal_static_texaspoker_SetCMSAgentRatioRequest_fieldAccessorTable
+            .ensureFieldAccessorsInitialized(
+                com.texaspoker.moment.TexasPokerCMSDubbo.SetCMSAgentRatioRequest.class, com.texaspoker.moment.TexasPokerCMSDubbo.SetCMSAgentRatioRequest.Builder.class);
+      }
+
+      // Construct using com.texaspoker.moment.TexasPokerCMSDubbo.SetCMSAgentRatioRequest.newBuilder()
+      private Builder() {
+        maybeForceBuilderInitialization();
+      }
+
+      private Builder(
+          com.google.protobuf.GeneratedMessage.BuilderParent parent) {
+        super(parent);
+        maybeForceBuilderInitialization();
+      }
+      private void maybeForceBuilderInitialization() {
+        if (com.google.protobuf.GeneratedMessage.alwaysUseFieldBuilders) {
+          getVDetailFieldBuilder();
+        }
+      }
+      private static Builder create() {
+        return new Builder();
+      }
+
+      public Builder clear() {
+        super.clear();
+        lAgentID_ = 0L;
+        bitField0_ = (bitField0_ & ~0x00000001);
+        lClubID_ = 0L;
+        bitField0_ = (bitField0_ & ~0x00000002);
+        lLeagueID_ = 0L;
+        bitField0_ = (bitField0_ & ~0x00000004);
+        if (vDetailBuilder_ == null) {
+          vDetail_ = java.util.Collections.emptyList();
+          bitField0_ = (bitField0_ & ~0x00000008);
+        } else {
+          vDetailBuilder_.clear();
+        }
+        return this;
+      }
+
+      public Builder clone() {
+        return create().mergeFrom(buildPartial());
+      }
+
+      public com.google.protobuf.Descriptors.Descriptor
+          getDescriptorForType() {
+        return com.texaspoker.moment.TexasPokerCMSDubbo.internal_static_texaspoker_SetCMSAgentRatioRequest_descriptor;
+      }
+
+      public com.texaspoker.moment.TexasPokerCMSDubbo.SetCMSAgentRatioRequest getDefaultInstanceForType() {
+        return com.texaspoker.moment.TexasPokerCMSDubbo.SetCMSAgentRatioRequest.getDefaultInstance();
+      }
+
+      public com.texaspoker.moment.TexasPokerCMSDubbo.SetCMSAgentRatioRequest build() {
+        com.texaspoker.moment.TexasPokerCMSDubbo.SetCMSAgentRatioRequest result = buildPartial();
+        if (!result.isInitialized()) {
+          throw newUninitializedMessageException(result);
+        }
+        return result;
+      }
+
+      public com.texaspoker.moment.TexasPokerCMSDubbo.SetCMSAgentRatioRequest buildPartial() {
+        com.texaspoker.moment.TexasPokerCMSDubbo.SetCMSAgentRatioRequest result = new com.texaspoker.moment.TexasPokerCMSDubbo.SetCMSAgentRatioRequest(this);
+        int from_bitField0_ = bitField0_;
+        int to_bitField0_ = 0;
+        if (((from_bitField0_ & 0x00000001) == 0x00000001)) {
+          to_bitField0_ |= 0x00000001;
+        }
+        result.lAgentID_ = lAgentID_;
+        if (((from_bitField0_ & 0x00000002) == 0x00000002)) {
+          to_bitField0_ |= 0x00000002;
+        }
+        result.lClubID_ = lClubID_;
+        if (((from_bitField0_ & 0x00000004) == 0x00000004)) {
+          to_bitField0_ |= 0x00000004;
+        }
+        result.lLeagueID_ = lLeagueID_;
+        if (vDetailBuilder_ == null) {
+          if (((bitField0_ & 0x00000008) == 0x00000008)) {
+            vDetail_ = java.util.Collections.unmodifiableList(vDetail_);
+            bitField0_ = (bitField0_ & ~0x00000008);
+          }
+          result.vDetail_ = vDetail_;
+        } else {
+          result.vDetail_ = vDetailBuilder_.build();
+        }
+        result.bitField0_ = to_bitField0_;
+        onBuilt();
+        return result;
+      }
+
+      public Builder mergeFrom(com.google.protobuf.Message other) {
+        if (other instanceof com.texaspoker.moment.TexasPokerCMSDubbo.SetCMSAgentRatioRequest) {
+          return mergeFrom((com.texaspoker.moment.TexasPokerCMSDubbo.SetCMSAgentRatioRequest)other);
+        } else {
+          super.mergeFrom(other);
+          return this;
+        }
+      }
+
+      public Builder mergeFrom(com.texaspoker.moment.TexasPokerCMSDubbo.SetCMSAgentRatioRequest other) {
+        if (other == com.texaspoker.moment.TexasPokerCMSDubbo.SetCMSAgentRatioRequest.getDefaultInstance()) return this;
+        if (other.hasLAgentID()) {
+          setLAgentID(other.getLAgentID());
+        }
+        if (other.hasLClubID()) {
+          setLClubID(other.getLClubID());
+        }
+        if (other.hasLLeagueID()) {
+          setLLeagueID(other.getLLeagueID());
+        }
+        if (vDetailBuilder_ == null) {
+          if (!other.vDetail_.isEmpty()) {
+            if (vDetail_.isEmpty()) {
+              vDetail_ = other.vDetail_;
+              bitField0_ = (bitField0_ & ~0x00000008);
+            } else {
+              ensureVDetailIsMutable();
+              vDetail_.addAll(other.vDetail_);
+            }
+            onChanged();
+          }
+        } else {
+          if (!other.vDetail_.isEmpty()) {
+            if (vDetailBuilder_.isEmpty()) {
+              vDetailBuilder_.dispose();
+              vDetailBuilder_ = null;
+              vDetail_ = other.vDetail_;
+              bitField0_ = (bitField0_ & ~0x00000008);
+              vDetailBuilder_ = 
+                com.google.protobuf.GeneratedMessage.alwaysUseFieldBuilders ?
+                   getVDetailFieldBuilder() : null;
+            } else {
+              vDetailBuilder_.addAllMessages(other.vDetail_);
+            }
+          }
+        }
+        this.mergeUnknownFields(other.getUnknownFields());
+        return this;
+      }
+
+      public final boolean isInitialized() {
+        if (!hasLAgentID()) {
+          
+          return false;
+        }
+        if (!hasLClubID()) {
+          
+          return false;
+        }
+        return true;
+      }
+
+      public Builder mergeFrom(
+          com.google.protobuf.CodedInputStream input,
+          com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+          throws java.io.IOException {
+        com.texaspoker.moment.TexasPokerCMSDubbo.SetCMSAgentRatioRequest parsedMessage = null;
+        try {
+          parsedMessage = PARSER.parsePartialFrom(input, extensionRegistry);
+        } catch (com.google.protobuf.InvalidProtocolBufferException e) {
+          parsedMessage = (com.texaspoker.moment.TexasPokerCMSDubbo.SetCMSAgentRatioRequest) e.getUnfinishedMessage();
+          throw e;
+        } finally {
+          if (parsedMessage != null) {
+            mergeFrom(parsedMessage);
+          }
+        }
+        return this;
+      }
+      private int bitField0_;
+
+      private long lAgentID_ ;
+      /**
+       * <code>required int64 lAgentID = 1;</code>
+       */
+      public boolean hasLAgentID() {
+        return ((bitField0_ & 0x00000001) == 0x00000001);
+      }
+      /**
+       * <code>required int64 lAgentID = 1;</code>
+       */
+      public long getLAgentID() {
+        return lAgentID_;
+      }
+      /**
+       * <code>required int64 lAgentID = 1;</code>
+       */
+      public Builder setLAgentID(long value) {
+        bitField0_ |= 0x00000001;
+        lAgentID_ = value;
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>required int64 lAgentID = 1;</code>
+       */
+      public Builder clearLAgentID() {
+        bitField0_ = (bitField0_ & ~0x00000001);
+        lAgentID_ = 0L;
+        onChanged();
+        return this;
+      }
+
+      private long lClubID_ ;
+      /**
+       * <code>required int64 lClubID = 2;</code>
+       */
+      public boolean hasLClubID() {
+        return ((bitField0_ & 0x00000002) == 0x00000002);
+      }
+      /**
+       * <code>required int64 lClubID = 2;</code>
+       */
+      public long getLClubID() {
+        return lClubID_;
+      }
+      /**
+       * <code>required int64 lClubID = 2;</code>
+       */
+      public Builder setLClubID(long value) {
+        bitField0_ |= 0x00000002;
+        lClubID_ = value;
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>required int64 lClubID = 2;</code>
+       */
+      public Builder clearLClubID() {
+        bitField0_ = (bitField0_ & ~0x00000002);
+        lClubID_ = 0L;
+        onChanged();
+        return this;
+      }
+
+      private long lLeagueID_ ;
+      /**
+       * <code>optional int64 lLeagueID = 3;</code>
+       */
+      public boolean hasLLeagueID() {
+        return ((bitField0_ & 0x00000004) == 0x00000004);
+      }
+      /**
+       * <code>optional int64 lLeagueID = 3;</code>
+       */
+      public long getLLeagueID() {
+        return lLeagueID_;
+      }
+      /**
+       * <code>optional int64 lLeagueID = 3;</code>
+       */
+      public Builder setLLeagueID(long value) {
+        bitField0_ |= 0x00000004;
+        lLeagueID_ = value;
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>optional int64 lLeagueID = 3;</code>
+       */
+      public Builder clearLLeagueID() {
+        bitField0_ = (bitField0_ & ~0x00000004);
+        lLeagueID_ = 0L;
+        onChanged();
+        return this;
+      }
+
+      private java.util.List<com.texaspoker.moment.TexasPokerCMSDubbo.CMSAgentRationDetail> vDetail_ =
+        java.util.Collections.emptyList();
+      private void ensureVDetailIsMutable() {
+        if (!((bitField0_ & 0x00000008) == 0x00000008)) {
+          vDetail_ = new java.util.ArrayList<com.texaspoker.moment.TexasPokerCMSDubbo.CMSAgentRationDetail>(vDetail_);
+          bitField0_ |= 0x00000008;
+         }
+      }
+
+      private com.google.protobuf.RepeatedFieldBuilder<
+          com.texaspoker.moment.TexasPokerCMSDubbo.CMSAgentRationDetail, com.texaspoker.moment.TexasPokerCMSDubbo.CMSAgentRationDetail.Builder, com.texaspoker.moment.TexasPokerCMSDubbo.CMSAgentRationDetailOrBuilder> vDetailBuilder_;
+
+      /**
+       * <code>repeated .texaspoker.CMSAgentRationDetail vDetail = 4;</code>
+       *
+       * <pre>
+       * httpClub 里              
+       * </pre>
+       */
+      public java.util.List<com.texaspoker.moment.TexasPokerCMSDubbo.CMSAgentRationDetail> getVDetailList() {
+        if (vDetailBuilder_ == null) {
+          return java.util.Collections.unmodifiableList(vDetail_);
+        } else {
+          return vDetailBuilder_.getMessageList();
+        }
+      }
+      /**
+       * <code>repeated .texaspoker.CMSAgentRationDetail vDetail = 4;</code>
+       *
+       * <pre>
+       * httpClub 里              
+       * </pre>
+       */
+      public int getVDetailCount() {
+        if (vDetailBuilder_ == null) {
+          return vDetail_.size();
+        } else {
+          return vDetailBuilder_.getCount();
+        }
+      }
+      /**
+       * <code>repeated .texaspoker.CMSAgentRationDetail vDetail = 4;</code>
+       *
+       * <pre>
+       * httpClub 里              
+       * </pre>
+       */
+      public com.texaspoker.moment.TexasPokerCMSDubbo.CMSAgentRationDetail getVDetail(int index) {
+        if (vDetailBuilder_ == null) {
+          return vDetail_.get(index);
+        } else {
+          return vDetailBuilder_.getMessage(index);
+        }
+      }
+      /**
+       * <code>repeated .texaspoker.CMSAgentRationDetail vDetail = 4;</code>
+       *
+       * <pre>
+       * httpClub 里              
+       * </pre>
+       */
+      public Builder setVDetail(
+          int index, com.texaspoker.moment.TexasPokerCMSDubbo.CMSAgentRationDetail value) {
+        if (vDetailBuilder_ == null) {
+          if (value == null) {
+            throw new NullPointerException();
+          }
+          ensureVDetailIsMutable();
+          vDetail_.set(index, value);
+          onChanged();
+        } else {
+          vDetailBuilder_.setMessage(index, value);
+        }
+        return this;
+      }
+      /**
+       * <code>repeated .texaspoker.CMSAgentRationDetail vDetail = 4;</code>
+       *
+       * <pre>
+       * httpClub 里              
+       * </pre>
+       */
+      public Builder setVDetail(
+          int index, com.texaspoker.moment.TexasPokerCMSDubbo.CMSAgentRationDetail.Builder builderForValue) {
+        if (vDetailBuilder_ == null) {
+          ensureVDetailIsMutable();
+          vDetail_.set(index, builderForValue.build());
+          onChanged();
+        } else {
+          vDetailBuilder_.setMessage(index, builderForValue.build());
+        }
+        return this;
+      }
+      /**
+       * <code>repeated .texaspoker.CMSAgentRationDetail vDetail = 4;</code>
+       *
+       * <pre>
+       * httpClub 里              
+       * </pre>
+       */
+      public Builder addVDetail(com.texaspoker.moment.TexasPokerCMSDubbo.CMSAgentRationDetail value) {
+        if (vDetailBuilder_ == null) {
+          if (value == null) {
+            throw new NullPointerException();
+          }
+          ensureVDetailIsMutable();
+          vDetail_.add(value);
+          onChanged();
+        } else {
+          vDetailBuilder_.addMessage(value);
+        }
+        return this;
+      }
+      /**
+       * <code>repeated .texaspoker.CMSAgentRationDetail vDetail = 4;</code>
+       *
+       * <pre>
+       * httpClub 里              
+       * </pre>
+       */
+      public Builder addVDetail(
+          int index, com.texaspoker.moment.TexasPokerCMSDubbo.CMSAgentRationDetail value) {
+        if (vDetailBuilder_ == null) {
+          if (value == null) {
+            throw new NullPointerException();
+          }
+          ensureVDetailIsMutable();
+          vDetail_.add(index, value);
+          onChanged();
+        } else {
+          vDetailBuilder_.addMessage(index, value);
+        }
+        return this;
+      }
+      /**
+       * <code>repeated .texaspoker.CMSAgentRationDetail vDetail = 4;</code>
+       *
+       * <pre>
+       * httpClub 里              
+       * </pre>
+       */
+      public Builder addVDetail(
+          com.texaspoker.moment.TexasPokerCMSDubbo.CMSAgentRationDetail.Builder builderForValue) {
+        if (vDetailBuilder_ == null) {
+          ensureVDetailIsMutable();
+          vDetail_.add(builderForValue.build());
+          onChanged();
+        } else {
+          vDetailBuilder_.addMessage(builderForValue.build());
+        }
+        return this;
+      }
+      /**
+       * <code>repeated .texaspoker.CMSAgentRationDetail vDetail = 4;</code>
+       *
+       * <pre>
+       * httpClub 里              
+       * </pre>
+       */
+      public Builder addVDetail(
+          int index, com.texaspoker.moment.TexasPokerCMSDubbo.CMSAgentRationDetail.Builder builderForValue) {
+        if (vDetailBuilder_ == null) {
+          ensureVDetailIsMutable();
+          vDetail_.add(index, builderForValue.build());
+          onChanged();
+        } else {
+          vDetailBuilder_.addMessage(index, builderForValue.build());
+        }
+        return this;
+      }
+      /**
+       * <code>repeated .texaspoker.CMSAgentRationDetail vDetail = 4;</code>
+       *
+       * <pre>
+       * httpClub 里              
+       * </pre>
+       */
+      public Builder addAllVDetail(
+          java.lang.Iterable<? extends com.texaspoker.moment.TexasPokerCMSDubbo.CMSAgentRationDetail> values) {
+        if (vDetailBuilder_ == null) {
+          ensureVDetailIsMutable();
+          com.google.protobuf.AbstractMessageLite.Builder.addAll(
+              values, vDetail_);
+          onChanged();
+        } else {
+          vDetailBuilder_.addAllMessages(values);
+        }
+        return this;
+      }
+      /**
+       * <code>repeated .texaspoker.CMSAgentRationDetail vDetail = 4;</code>
+       *
+       * <pre>
+       * httpClub 里              
+       * </pre>
+       */
+      public Builder clearVDetail() {
+        if (vDetailBuilder_ == null) {
+          vDetail_ = java.util.Collections.emptyList();
+          bitField0_ = (bitField0_ & ~0x00000008);
+          onChanged();
+        } else {
+          vDetailBuilder_.clear();
+        }
+        return this;
+      }
+      /**
+       * <code>repeated .texaspoker.CMSAgentRationDetail vDetail = 4;</code>
+       *
+       * <pre>
+       * httpClub 里              
+       * </pre>
+       */
+      public Builder removeVDetail(int index) {
+        if (vDetailBuilder_ == null) {
+          ensureVDetailIsMutable();
+          vDetail_.remove(index);
+          onChanged();
+        } else {
+          vDetailBuilder_.remove(index);
+        }
+        return this;
+      }
+      /**
+       * <code>repeated .texaspoker.CMSAgentRationDetail vDetail = 4;</code>
+       *
+       * <pre>
+       * httpClub 里              
+       * </pre>
+       */
+      public com.texaspoker.moment.TexasPokerCMSDubbo.CMSAgentRationDetail.Builder getVDetailBuilder(
+          int index) {
+        return getVDetailFieldBuilder().getBuilder(index);
+      }
+      /**
+       * <code>repeated .texaspoker.CMSAgentRationDetail vDetail = 4;</code>
+       *
+       * <pre>
+       * httpClub 里              
+       * </pre>
+       */
+      public com.texaspoker.moment.TexasPokerCMSDubbo.CMSAgentRationDetailOrBuilder getVDetailOrBuilder(
+          int index) {
+        if (vDetailBuilder_ == null) {
+          return vDetail_.get(index);  } else {
+          return vDetailBuilder_.getMessageOrBuilder(index);
+        }
+      }
+      /**
+       * <code>repeated .texaspoker.CMSAgentRationDetail vDetail = 4;</code>
+       *
+       * <pre>
+       * httpClub 里              
+       * </pre>
+       */
+      public java.util.List<? extends com.texaspoker.moment.TexasPokerCMSDubbo.CMSAgentRationDetailOrBuilder> 
+           getVDetailOrBuilderList() {
+        if (vDetailBuilder_ != null) {
+          return vDetailBuilder_.getMessageOrBuilderList();
+        } else {
+          return java.util.Collections.unmodifiableList(vDetail_);
+        }
+      }
+      /**
+       * <code>repeated .texaspoker.CMSAgentRationDetail vDetail = 4;</code>
+       *
+       * <pre>
+       * httpClub 里              
+       * </pre>
+       */
+      public com.texaspoker.moment.TexasPokerCMSDubbo.CMSAgentRationDetail.Builder addVDetailBuilder() {
+        return getVDetailFieldBuilder().addBuilder(
+            com.texaspoker.moment.TexasPokerCMSDubbo.CMSAgentRationDetail.getDefaultInstance());
+      }
+      /**
+       * <code>repeated .texaspoker.CMSAgentRationDetail vDetail = 4;</code>
+       *
+       * <pre>
+       * httpClub 里              
+       * </pre>
+       */
+      public com.texaspoker.moment.TexasPokerCMSDubbo.CMSAgentRationDetail.Builder addVDetailBuilder(
+          int index) {
+        return getVDetailFieldBuilder().addBuilder(
+            index, com.texaspoker.moment.TexasPokerCMSDubbo.CMSAgentRationDetail.getDefaultInstance());
+      }
+      /**
+       * <code>repeated .texaspoker.CMSAgentRationDetail vDetail = 4;</code>
+       *
+       * <pre>
+       * httpClub 里              
+       * </pre>
+       */
+      public java.util.List<com.texaspoker.moment.TexasPokerCMSDubbo.CMSAgentRationDetail.Builder> 
+           getVDetailBuilderList() {
+        return getVDetailFieldBuilder().getBuilderList();
+      }
+      private com.google.protobuf.RepeatedFieldBuilder<
+          com.texaspoker.moment.TexasPokerCMSDubbo.CMSAgentRationDetail, com.texaspoker.moment.TexasPokerCMSDubbo.CMSAgentRationDetail.Builder, com.texaspoker.moment.TexasPokerCMSDubbo.CMSAgentRationDetailOrBuilder> 
+          getVDetailFieldBuilder() {
+        if (vDetailBuilder_ == null) {
+          vDetailBuilder_ = new com.google.protobuf.RepeatedFieldBuilder<
+              com.texaspoker.moment.TexasPokerCMSDubbo.CMSAgentRationDetail, com.texaspoker.moment.TexasPokerCMSDubbo.CMSAgentRationDetail.Builder, com.texaspoker.moment.TexasPokerCMSDubbo.CMSAgentRationDetailOrBuilder>(
+                  vDetail_,
+                  ((bitField0_ & 0x00000008) == 0x00000008),
+                  getParentForChildren(),
+                  isClean());
+          vDetail_ = null;
+        }
+        return vDetailBuilder_;
+      }
+
+      // @@protoc_insertion_point(builder_scope:texaspoker.SetCMSAgentRatioRequest)
+    }
+
+    static {
+      defaultInstance = new SetCMSAgentRatioRequest(true);
+      defaultInstance.initFields();
+    }
+
+    // @@protoc_insertion_point(class_scope:texaspoker.SetCMSAgentRatioRequest)
+  }
+
+  public interface SetCMSAgentRatioResponseOrBuilder extends
+      // @@protoc_insertion_point(interface_extends:texaspoker.SetCMSAgentRatioResponse)
+      com.google.protobuf.MessageOrBuilder {
+
+    /**
+     * <code>required int32 iErrorCode = 1;</code>
+     *
+     * <pre>
+     *错误码                    
+     * </pre>
+     */
+    boolean hasIErrorCode();
+    /**
+     * <code>required int32 iErrorCode = 1;</code>
+     *
+     * <pre>
+     *错误码                    
+     * </pre>
+     */
+    int getIErrorCode();
+  }
+  /**
+   * Protobuf type {@code texaspoker.SetCMSAgentRatioResponse}
+   */
+  public static final class SetCMSAgentRatioResponse extends
+      com.google.protobuf.GeneratedMessage implements
+      // @@protoc_insertion_point(message_implements:texaspoker.SetCMSAgentRatioResponse)
+      SetCMSAgentRatioResponseOrBuilder {
+    // Use SetCMSAgentRatioResponse.newBuilder() to construct.
+    private SetCMSAgentRatioResponse(com.google.protobuf.GeneratedMessage.Builder<?> builder) {
+      super(builder);
+      this.unknownFields = builder.getUnknownFields();
+    }
+    private SetCMSAgentRatioResponse(boolean noInit) { this.unknownFields = com.google.protobuf.UnknownFieldSet.getDefaultInstance(); }
+
+    private static final SetCMSAgentRatioResponse defaultInstance;
+    public static SetCMSAgentRatioResponse getDefaultInstance() {
+      return defaultInstance;
+    }
+
+    public SetCMSAgentRatioResponse getDefaultInstanceForType() {
+      return defaultInstance;
+    }
+
+    private final com.google.protobuf.UnknownFieldSet unknownFields;
+    @java.lang.Override
+    public final com.google.protobuf.UnknownFieldSet
+        getUnknownFields() {
+      return this.unknownFields;
+    }
+    private SetCMSAgentRatioResponse(
+        com.google.protobuf.CodedInputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      initFields();
+      int mutable_bitField0_ = 0;
+      com.google.protobuf.UnknownFieldSet.Builder unknownFields =
+          com.google.protobuf.UnknownFieldSet.newBuilder();
+      try {
+        boolean done = false;
+        while (!done) {
+          int tag = input.readTag();
+          switch (tag) {
+            case 0:
+              done = true;
+              break;
+            default: {
+              if (!parseUnknownField(input, unknownFields,
+                                     extensionRegistry, tag)) {
+                done = true;
+              }
+              break;
+            }
+            case 8: {
+              bitField0_ |= 0x00000001;
+              iErrorCode_ = input.readInt32();
+              break;
+            }
+          }
+        }
+      } catch (com.google.protobuf.InvalidProtocolBufferException e) {
+        throw e.setUnfinishedMessage(this);
+      } catch (java.io.IOException e) {
+        throw new com.google.protobuf.InvalidProtocolBufferException(
+            e.getMessage()).setUnfinishedMessage(this);
+      } finally {
+        this.unknownFields = unknownFields.build();
+        makeExtensionsImmutable();
+      }
+    }
+    public static final com.google.protobuf.Descriptors.Descriptor
+        getDescriptor() {
+      return com.texaspoker.moment.TexasPokerCMSDubbo.internal_static_texaspoker_SetCMSAgentRatioResponse_descriptor;
+    }
+
+    protected com.google.protobuf.GeneratedMessage.FieldAccessorTable
+        internalGetFieldAccessorTable() {
+      return com.texaspoker.moment.TexasPokerCMSDubbo.internal_static_texaspoker_SetCMSAgentRatioResponse_fieldAccessorTable
+          .ensureFieldAccessorsInitialized(
+              com.texaspoker.moment.TexasPokerCMSDubbo.SetCMSAgentRatioResponse.class, com.texaspoker.moment.TexasPokerCMSDubbo.SetCMSAgentRatioResponse.Builder.class);
+    }
+
+    public static com.google.protobuf.Parser<SetCMSAgentRatioResponse> PARSER =
+        new com.google.protobuf.AbstractParser<SetCMSAgentRatioResponse>() {
+      public SetCMSAgentRatioResponse parsePartialFrom(
+          com.google.protobuf.CodedInputStream input,
+          com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+          throws com.google.protobuf.InvalidProtocolBufferException {
+        return new SetCMSAgentRatioResponse(input, extensionRegistry);
+      }
+    };
+
+    @java.lang.Override
+    public com.google.protobuf.Parser<SetCMSAgentRatioResponse> getParserForType() {
+      return PARSER;
+    }
+
+    private int bitField0_;
+    public static final int IERRORCODE_FIELD_NUMBER = 1;
+    private int iErrorCode_;
+    /**
+     * <code>required int32 iErrorCode = 1;</code>
+     *
+     * <pre>
+     *错误码                    
+     * </pre>
+     */
+    public boolean hasIErrorCode() {
+      return ((bitField0_ & 0x00000001) == 0x00000001);
+    }
+    /**
+     * <code>required int32 iErrorCode = 1;</code>
+     *
+     * <pre>
+     *错误码                    
+     * </pre>
+     */
+    public int getIErrorCode() {
+      return iErrorCode_;
+    }
+
+    private void initFields() {
+      iErrorCode_ = 0;
+    }
+    private byte memoizedIsInitialized = -1;
+    public final boolean isInitialized() {
+      byte isInitialized = memoizedIsInitialized;
+      if (isInitialized == 1) return true;
+      if (isInitialized == 0) return false;
+
+      if (!hasIErrorCode()) {
+        memoizedIsInitialized = 0;
+        return false;
+      }
+      memoizedIsInitialized = 1;
+      return true;
+    }
+
+    public void writeTo(com.google.protobuf.CodedOutputStream output)
+                        throws java.io.IOException {
+      getSerializedSize();
+      if (((bitField0_ & 0x00000001) == 0x00000001)) {
+        output.writeInt32(1, iErrorCode_);
+      }
+      getUnknownFields().writeTo(output);
+    }
+
+    private int memoizedSerializedSize = -1;
+    public int getSerializedSize() {
+      int size = memoizedSerializedSize;
+      if (size != -1) return size;
+
+      size = 0;
+      if (((bitField0_ & 0x00000001) == 0x00000001)) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeInt32Size(1, iErrorCode_);
+      }
+      size += getUnknownFields().getSerializedSize();
+      memoizedSerializedSize = size;
+      return size;
+    }
+
+    private static final long serialVersionUID = 0L;
+    @java.lang.Override
+    protected java.lang.Object writeReplace()
+        throws java.io.ObjectStreamException {
+      return super.writeReplace();
+    }
+
+    public static com.texaspoker.moment.TexasPokerCMSDubbo.SetCMSAgentRatioResponse parseFrom(
+        com.google.protobuf.ByteString data)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data);
+    }
+    public static com.texaspoker.moment.TexasPokerCMSDubbo.SetCMSAgentRatioResponse parseFrom(
+        com.google.protobuf.ByteString data,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data, extensionRegistry);
+    }
+    public static com.texaspoker.moment.TexasPokerCMSDubbo.SetCMSAgentRatioResponse parseFrom(byte[] data)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data);
+    }
+    public static com.texaspoker.moment.TexasPokerCMSDubbo.SetCMSAgentRatioResponse parseFrom(
+        byte[] data,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data, extensionRegistry);
+    }
+    public static com.texaspoker.moment.TexasPokerCMSDubbo.SetCMSAgentRatioResponse parseFrom(java.io.InputStream input)
+        throws java.io.IOException {
+      return PARSER.parseFrom(input);
+    }
+    public static com.texaspoker.moment.TexasPokerCMSDubbo.SetCMSAgentRatioResponse parseFrom(
+        java.io.InputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws java.io.IOException {
+      return PARSER.parseFrom(input, extensionRegistry);
+    }
+    public static com.texaspoker.moment.TexasPokerCMSDubbo.SetCMSAgentRatioResponse parseDelimitedFrom(java.io.InputStream input)
+        throws java.io.IOException {
+      return PARSER.parseDelimitedFrom(input);
+    }
+    public static com.texaspoker.moment.TexasPokerCMSDubbo.SetCMSAgentRatioResponse parseDelimitedFrom(
+        java.io.InputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws java.io.IOException {
+      return PARSER.parseDelimitedFrom(input, extensionRegistry);
+    }
+    public static com.texaspoker.moment.TexasPokerCMSDubbo.SetCMSAgentRatioResponse parseFrom(
+        com.google.protobuf.CodedInputStream input)
+        throws java.io.IOException {
+      return PARSER.parseFrom(input);
+    }
+    public static com.texaspoker.moment.TexasPokerCMSDubbo.SetCMSAgentRatioResponse parseFrom(
+        com.google.protobuf.CodedInputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws java.io.IOException {
+      return PARSER.parseFrom(input, extensionRegistry);
+    }
+
+    public static Builder newBuilder() { return Builder.create(); }
+    public Builder newBuilderForType() { return newBuilder(); }
+    public static Builder newBuilder(com.texaspoker.moment.TexasPokerCMSDubbo.SetCMSAgentRatioResponse prototype) {
+      return newBuilder().mergeFrom(prototype);
+    }
+    public Builder toBuilder() { return newBuilder(this); }
+
+    @java.lang.Override
+    protected Builder newBuilderForType(
+        com.google.protobuf.GeneratedMessage.BuilderParent parent) {
+      Builder builder = new Builder(parent);
+      return builder;
+    }
+    /**
+     * Protobuf type {@code texaspoker.SetCMSAgentRatioResponse}
+     */
+    public static final class Builder extends
+        com.google.protobuf.GeneratedMessage.Builder<Builder> implements
+        // @@protoc_insertion_point(builder_implements:texaspoker.SetCMSAgentRatioResponse)
+        com.texaspoker.moment.TexasPokerCMSDubbo.SetCMSAgentRatioResponseOrBuilder {
+      public static final com.google.protobuf.Descriptors.Descriptor
+          getDescriptor() {
+        return com.texaspoker.moment.TexasPokerCMSDubbo.internal_static_texaspoker_SetCMSAgentRatioResponse_descriptor;
+      }
+
+      protected com.google.protobuf.GeneratedMessage.FieldAccessorTable
+          internalGetFieldAccessorTable() {
+        return com.texaspoker.moment.TexasPokerCMSDubbo.internal_static_texaspoker_SetCMSAgentRatioResponse_fieldAccessorTable
+            .ensureFieldAccessorsInitialized(
+                com.texaspoker.moment.TexasPokerCMSDubbo.SetCMSAgentRatioResponse.class, com.texaspoker.moment.TexasPokerCMSDubbo.SetCMSAgentRatioResponse.Builder.class);
+      }
+
+      // Construct using com.texaspoker.moment.TexasPokerCMSDubbo.SetCMSAgentRatioResponse.newBuilder()
+      private Builder() {
+        maybeForceBuilderInitialization();
+      }
+
+      private Builder(
+          com.google.protobuf.GeneratedMessage.BuilderParent parent) {
+        super(parent);
+        maybeForceBuilderInitialization();
+      }
+      private void maybeForceBuilderInitialization() {
+        if (com.google.protobuf.GeneratedMessage.alwaysUseFieldBuilders) {
+        }
+      }
+      private static Builder create() {
+        return new Builder();
+      }
+
+      public Builder clear() {
+        super.clear();
+        iErrorCode_ = 0;
+        bitField0_ = (bitField0_ & ~0x00000001);
+        return this;
+      }
+
+      public Builder clone() {
+        return create().mergeFrom(buildPartial());
+      }
+
+      public com.google.protobuf.Descriptors.Descriptor
+          getDescriptorForType() {
+        return com.texaspoker.moment.TexasPokerCMSDubbo.internal_static_texaspoker_SetCMSAgentRatioResponse_descriptor;
+      }
+
+      public com.texaspoker.moment.TexasPokerCMSDubbo.SetCMSAgentRatioResponse getDefaultInstanceForType() {
+        return com.texaspoker.moment.TexasPokerCMSDubbo.SetCMSAgentRatioResponse.getDefaultInstance();
+      }
+
+      public com.texaspoker.moment.TexasPokerCMSDubbo.SetCMSAgentRatioResponse build() {
+        com.texaspoker.moment.TexasPokerCMSDubbo.SetCMSAgentRatioResponse result = buildPartial();
+        if (!result.isInitialized()) {
+          throw newUninitializedMessageException(result);
+        }
+        return result;
+      }
+
+      public com.texaspoker.moment.TexasPokerCMSDubbo.SetCMSAgentRatioResponse buildPartial() {
+        com.texaspoker.moment.TexasPokerCMSDubbo.SetCMSAgentRatioResponse result = new com.texaspoker.moment.TexasPokerCMSDubbo.SetCMSAgentRatioResponse(this);
+        int from_bitField0_ = bitField0_;
+        int to_bitField0_ = 0;
+        if (((from_bitField0_ & 0x00000001) == 0x00000001)) {
+          to_bitField0_ |= 0x00000001;
+        }
+        result.iErrorCode_ = iErrorCode_;
+        result.bitField0_ = to_bitField0_;
+        onBuilt();
+        return result;
+      }
+
+      public Builder mergeFrom(com.google.protobuf.Message other) {
+        if (other instanceof com.texaspoker.moment.TexasPokerCMSDubbo.SetCMSAgentRatioResponse) {
+          return mergeFrom((com.texaspoker.moment.TexasPokerCMSDubbo.SetCMSAgentRatioResponse)other);
+        } else {
+          super.mergeFrom(other);
+          return this;
+        }
+      }
+
+      public Builder mergeFrom(com.texaspoker.moment.TexasPokerCMSDubbo.SetCMSAgentRatioResponse other) {
+        if (other == com.texaspoker.moment.TexasPokerCMSDubbo.SetCMSAgentRatioResponse.getDefaultInstance()) return this;
+        if (other.hasIErrorCode()) {
+          setIErrorCode(other.getIErrorCode());
+        }
+        this.mergeUnknownFields(other.getUnknownFields());
+        return this;
+      }
+
+      public final boolean isInitialized() {
+        if (!hasIErrorCode()) {
+          
+          return false;
+        }
+        return true;
+      }
+
+      public Builder mergeFrom(
+          com.google.protobuf.CodedInputStream input,
+          com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+          throws java.io.IOException {
+        com.texaspoker.moment.TexasPokerCMSDubbo.SetCMSAgentRatioResponse parsedMessage = null;
+        try {
+          parsedMessage = PARSER.parsePartialFrom(input, extensionRegistry);
+        } catch (com.google.protobuf.InvalidProtocolBufferException e) {
+          parsedMessage = (com.texaspoker.moment.TexasPokerCMSDubbo.SetCMSAgentRatioResponse) e.getUnfinishedMessage();
+          throw e;
+        } finally {
+          if (parsedMessage != null) {
+            mergeFrom(parsedMessage);
+          }
+        }
+        return this;
+      }
+      private int bitField0_;
+
+      private int iErrorCode_ ;
+      /**
+       * <code>required int32 iErrorCode = 1;</code>
+       *
+       * <pre>
+       *错误码                    
+       * </pre>
+       */
+      public boolean hasIErrorCode() {
+        return ((bitField0_ & 0x00000001) == 0x00000001);
+      }
+      /**
+       * <code>required int32 iErrorCode = 1;</code>
+       *
+       * <pre>
+       *错误码                    
+       * </pre>
+       */
+      public int getIErrorCode() {
+        return iErrorCode_;
+      }
+      /**
+       * <code>required int32 iErrorCode = 1;</code>
+       *
+       * <pre>
+       *错误码                    
+       * </pre>
+       */
+      public Builder setIErrorCode(int value) {
+        bitField0_ |= 0x00000001;
+        iErrorCode_ = value;
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>required int32 iErrorCode = 1;</code>
+       *
+       * <pre>
+       *错误码                    
+       * </pre>
+       */
+      public Builder clearIErrorCode() {
+        bitField0_ = (bitField0_ & ~0x00000001);
+        iErrorCode_ = 0;
+        onChanged();
+        return this;
+      }
+
+      // @@protoc_insertion_point(builder_scope:texaspoker.SetCMSAgentRatioResponse)
+    }
+
+    static {
+      defaultInstance = new SetCMSAgentRatioResponse(true);
+      defaultInstance.initFields();
+    }
+
+    // @@protoc_insertion_point(class_scope:texaspoker.SetCMSAgentRatioResponse)
+  }
+
+  public interface GetCMSClubAgentInfoRequestOrBuilder extends
+      // @@protoc_insertion_point(interface_extends:texaspoker.GetCMSClubAgentInfoRequest)
+      com.google.protobuf.MessageOrBuilder {
+
+    /**
+     * <code>required int64 lAgentId = 1;</code>
+     */
+    boolean hasLAgentId();
+    /**
+     * <code>required int64 lAgentId = 1;</code>
+     */
+    long getLAgentId();
+
+    /**
+     * <code>optional int64 lLeagueID = 2;</code>
+     */
+    boolean hasLLeagueID();
+    /**
+     * <code>optional int64 lLeagueID = 2;</code>
+     */
+    long getLLeagueID();
+
+    /**
+     * <code>optional int64 lClubID = 3;</code>
+     */
+    boolean hasLClubID();
+    /**
+     * <code>optional int64 lClubID = 3;</code>
+     */
+    long getLClubID();
+  }
+  /**
+   * Protobuf type {@code texaspoker.GetCMSClubAgentInfoRequest}
+   *
+   * <pre>
+   *拉取代理信息
+   * </pre>
+   */
+  public static final class GetCMSClubAgentInfoRequest extends
+      com.google.protobuf.GeneratedMessage implements
+      // @@protoc_insertion_point(message_implements:texaspoker.GetCMSClubAgentInfoRequest)
+      GetCMSClubAgentInfoRequestOrBuilder {
+    // Use GetCMSClubAgentInfoRequest.newBuilder() to construct.
+    private GetCMSClubAgentInfoRequest(com.google.protobuf.GeneratedMessage.Builder<?> builder) {
+      super(builder);
+      this.unknownFields = builder.getUnknownFields();
+    }
+    private GetCMSClubAgentInfoRequest(boolean noInit) { this.unknownFields = com.google.protobuf.UnknownFieldSet.getDefaultInstance(); }
+
+    private static final GetCMSClubAgentInfoRequest defaultInstance;
+    public static GetCMSClubAgentInfoRequest getDefaultInstance() {
+      return defaultInstance;
+    }
+
+    public GetCMSClubAgentInfoRequest getDefaultInstanceForType() {
+      return defaultInstance;
+    }
+
+    private final com.google.protobuf.UnknownFieldSet unknownFields;
+    @java.lang.Override
+    public final com.google.protobuf.UnknownFieldSet
+        getUnknownFields() {
+      return this.unknownFields;
+    }
+    private GetCMSClubAgentInfoRequest(
+        com.google.protobuf.CodedInputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      initFields();
+      int mutable_bitField0_ = 0;
+      com.google.protobuf.UnknownFieldSet.Builder unknownFields =
+          com.google.protobuf.UnknownFieldSet.newBuilder();
+      try {
+        boolean done = false;
+        while (!done) {
+          int tag = input.readTag();
+          switch (tag) {
+            case 0:
+              done = true;
+              break;
+            default: {
+              if (!parseUnknownField(input, unknownFields,
+                                     extensionRegistry, tag)) {
+                done = true;
+              }
+              break;
+            }
+            case 8: {
+              bitField0_ |= 0x00000001;
+              lAgentId_ = input.readInt64();
+              break;
+            }
+            case 16: {
+              bitField0_ |= 0x00000002;
+              lLeagueID_ = input.readInt64();
+              break;
+            }
+            case 24: {
+              bitField0_ |= 0x00000004;
+              lClubID_ = input.readInt64();
+              break;
+            }
+          }
+        }
+      } catch (com.google.protobuf.InvalidProtocolBufferException e) {
+        throw e.setUnfinishedMessage(this);
+      } catch (java.io.IOException e) {
+        throw new com.google.protobuf.InvalidProtocolBufferException(
+            e.getMessage()).setUnfinishedMessage(this);
+      } finally {
+        this.unknownFields = unknownFields.build();
+        makeExtensionsImmutable();
+      }
+    }
+    public static final com.google.protobuf.Descriptors.Descriptor
+        getDescriptor() {
+      return com.texaspoker.moment.TexasPokerCMSDubbo.internal_static_texaspoker_GetCMSClubAgentInfoRequest_descriptor;
+    }
+
+    protected com.google.protobuf.GeneratedMessage.FieldAccessorTable
+        internalGetFieldAccessorTable() {
+      return com.texaspoker.moment.TexasPokerCMSDubbo.internal_static_texaspoker_GetCMSClubAgentInfoRequest_fieldAccessorTable
+          .ensureFieldAccessorsInitialized(
+              com.texaspoker.moment.TexasPokerCMSDubbo.GetCMSClubAgentInfoRequest.class, com.texaspoker.moment.TexasPokerCMSDubbo.GetCMSClubAgentInfoRequest.Builder.class);
+    }
+
+    public static com.google.protobuf.Parser<GetCMSClubAgentInfoRequest> PARSER =
+        new com.google.protobuf.AbstractParser<GetCMSClubAgentInfoRequest>() {
+      public GetCMSClubAgentInfoRequest parsePartialFrom(
+          com.google.protobuf.CodedInputStream input,
+          com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+          throws com.google.protobuf.InvalidProtocolBufferException {
+        return new GetCMSClubAgentInfoRequest(input, extensionRegistry);
+      }
+    };
+
+    @java.lang.Override
+    public com.google.protobuf.Parser<GetCMSClubAgentInfoRequest> getParserForType() {
+      return PARSER;
+    }
+
+    private int bitField0_;
+    public static final int LAGENTID_FIELD_NUMBER = 1;
+    private long lAgentId_;
+    /**
+     * <code>required int64 lAgentId = 1;</code>
+     */
+    public boolean hasLAgentId() {
+      return ((bitField0_ & 0x00000001) == 0x00000001);
+    }
+    /**
+     * <code>required int64 lAgentId = 1;</code>
+     */
+    public long getLAgentId() {
+      return lAgentId_;
+    }
+
+    public static final int LLEAGUEID_FIELD_NUMBER = 2;
+    private long lLeagueID_;
+    /**
+     * <code>optional int64 lLeagueID = 2;</code>
+     */
+    public boolean hasLLeagueID() {
+      return ((bitField0_ & 0x00000002) == 0x00000002);
+    }
+    /**
+     * <code>optional int64 lLeagueID = 2;</code>
+     */
+    public long getLLeagueID() {
+      return lLeagueID_;
+    }
+
+    public static final int LCLUBID_FIELD_NUMBER = 3;
+    private long lClubID_;
+    /**
+     * <code>optional int64 lClubID = 3;</code>
+     */
+    public boolean hasLClubID() {
+      return ((bitField0_ & 0x00000004) == 0x00000004);
+    }
+    /**
+     * <code>optional int64 lClubID = 3;</code>
+     */
+    public long getLClubID() {
+      return lClubID_;
+    }
+
+    private void initFields() {
+      lAgentId_ = 0L;
+      lLeagueID_ = 0L;
+      lClubID_ = 0L;
+    }
+    private byte memoizedIsInitialized = -1;
+    public final boolean isInitialized() {
+      byte isInitialized = memoizedIsInitialized;
+      if (isInitialized == 1) return true;
+      if (isInitialized == 0) return false;
+
+      if (!hasLAgentId()) {
+        memoizedIsInitialized = 0;
+        return false;
+      }
+      memoizedIsInitialized = 1;
+      return true;
+    }
+
+    public void writeTo(com.google.protobuf.CodedOutputStream output)
+                        throws java.io.IOException {
+      getSerializedSize();
+      if (((bitField0_ & 0x00000001) == 0x00000001)) {
+        output.writeInt64(1, lAgentId_);
+      }
+      if (((bitField0_ & 0x00000002) == 0x00000002)) {
+        output.writeInt64(2, lLeagueID_);
+      }
+      if (((bitField0_ & 0x00000004) == 0x00000004)) {
+        output.writeInt64(3, lClubID_);
+      }
+      getUnknownFields().writeTo(output);
+    }
+
+    private int memoizedSerializedSize = -1;
+    public int getSerializedSize() {
+      int size = memoizedSerializedSize;
+      if (size != -1) return size;
+
+      size = 0;
+      if (((bitField0_ & 0x00000001) == 0x00000001)) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeInt64Size(1, lAgentId_);
+      }
+      if (((bitField0_ & 0x00000002) == 0x00000002)) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeInt64Size(2, lLeagueID_);
+      }
+      if (((bitField0_ & 0x00000004) == 0x00000004)) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeInt64Size(3, lClubID_);
+      }
+      size += getUnknownFields().getSerializedSize();
+      memoizedSerializedSize = size;
+      return size;
+    }
+
+    private static final long serialVersionUID = 0L;
+    @java.lang.Override
+    protected java.lang.Object writeReplace()
+        throws java.io.ObjectStreamException {
+      return super.writeReplace();
+    }
+
+    public static com.texaspoker.moment.TexasPokerCMSDubbo.GetCMSClubAgentInfoRequest parseFrom(
+        com.google.protobuf.ByteString data)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data);
+    }
+    public static com.texaspoker.moment.TexasPokerCMSDubbo.GetCMSClubAgentInfoRequest parseFrom(
+        com.google.protobuf.ByteString data,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data, extensionRegistry);
+    }
+    public static com.texaspoker.moment.TexasPokerCMSDubbo.GetCMSClubAgentInfoRequest parseFrom(byte[] data)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data);
+    }
+    public static com.texaspoker.moment.TexasPokerCMSDubbo.GetCMSClubAgentInfoRequest parseFrom(
+        byte[] data,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data, extensionRegistry);
+    }
+    public static com.texaspoker.moment.TexasPokerCMSDubbo.GetCMSClubAgentInfoRequest parseFrom(java.io.InputStream input)
+        throws java.io.IOException {
+      return PARSER.parseFrom(input);
+    }
+    public static com.texaspoker.moment.TexasPokerCMSDubbo.GetCMSClubAgentInfoRequest parseFrom(
+        java.io.InputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws java.io.IOException {
+      return PARSER.parseFrom(input, extensionRegistry);
+    }
+    public static com.texaspoker.moment.TexasPokerCMSDubbo.GetCMSClubAgentInfoRequest parseDelimitedFrom(java.io.InputStream input)
+        throws java.io.IOException {
+      return PARSER.parseDelimitedFrom(input);
+    }
+    public static com.texaspoker.moment.TexasPokerCMSDubbo.GetCMSClubAgentInfoRequest parseDelimitedFrom(
+        java.io.InputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws java.io.IOException {
+      return PARSER.parseDelimitedFrom(input, extensionRegistry);
+    }
+    public static com.texaspoker.moment.TexasPokerCMSDubbo.GetCMSClubAgentInfoRequest parseFrom(
+        com.google.protobuf.CodedInputStream input)
+        throws java.io.IOException {
+      return PARSER.parseFrom(input);
+    }
+    public static com.texaspoker.moment.TexasPokerCMSDubbo.GetCMSClubAgentInfoRequest parseFrom(
+        com.google.protobuf.CodedInputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws java.io.IOException {
+      return PARSER.parseFrom(input, extensionRegistry);
+    }
+
+    public static Builder newBuilder() { return Builder.create(); }
+    public Builder newBuilderForType() { return newBuilder(); }
+    public static Builder newBuilder(com.texaspoker.moment.TexasPokerCMSDubbo.GetCMSClubAgentInfoRequest prototype) {
+      return newBuilder().mergeFrom(prototype);
+    }
+    public Builder toBuilder() { return newBuilder(this); }
+
+    @java.lang.Override
+    protected Builder newBuilderForType(
+        com.google.protobuf.GeneratedMessage.BuilderParent parent) {
+      Builder builder = new Builder(parent);
+      return builder;
+    }
+    /**
+     * Protobuf type {@code texaspoker.GetCMSClubAgentInfoRequest}
+     *
+     * <pre>
+     *拉取代理信息
+     * </pre>
+     */
+    public static final class Builder extends
+        com.google.protobuf.GeneratedMessage.Builder<Builder> implements
+        // @@protoc_insertion_point(builder_implements:texaspoker.GetCMSClubAgentInfoRequest)
+        com.texaspoker.moment.TexasPokerCMSDubbo.GetCMSClubAgentInfoRequestOrBuilder {
+      public static final com.google.protobuf.Descriptors.Descriptor
+          getDescriptor() {
+        return com.texaspoker.moment.TexasPokerCMSDubbo.internal_static_texaspoker_GetCMSClubAgentInfoRequest_descriptor;
+      }
+
+      protected com.google.protobuf.GeneratedMessage.FieldAccessorTable
+          internalGetFieldAccessorTable() {
+        return com.texaspoker.moment.TexasPokerCMSDubbo.internal_static_texaspoker_GetCMSClubAgentInfoRequest_fieldAccessorTable
+            .ensureFieldAccessorsInitialized(
+                com.texaspoker.moment.TexasPokerCMSDubbo.GetCMSClubAgentInfoRequest.class, com.texaspoker.moment.TexasPokerCMSDubbo.GetCMSClubAgentInfoRequest.Builder.class);
+      }
+
+      // Construct using com.texaspoker.moment.TexasPokerCMSDubbo.GetCMSClubAgentInfoRequest.newBuilder()
+      private Builder() {
+        maybeForceBuilderInitialization();
+      }
+
+      private Builder(
+          com.google.protobuf.GeneratedMessage.BuilderParent parent) {
+        super(parent);
+        maybeForceBuilderInitialization();
+      }
+      private void maybeForceBuilderInitialization() {
+        if (com.google.protobuf.GeneratedMessage.alwaysUseFieldBuilders) {
+        }
+      }
+      private static Builder create() {
+        return new Builder();
+      }
+
+      public Builder clear() {
+        super.clear();
+        lAgentId_ = 0L;
+        bitField0_ = (bitField0_ & ~0x00000001);
+        lLeagueID_ = 0L;
+        bitField0_ = (bitField0_ & ~0x00000002);
+        lClubID_ = 0L;
+        bitField0_ = (bitField0_ & ~0x00000004);
+        return this;
+      }
+
+      public Builder clone() {
+        return create().mergeFrom(buildPartial());
+      }
+
+      public com.google.protobuf.Descriptors.Descriptor
+          getDescriptorForType() {
+        return com.texaspoker.moment.TexasPokerCMSDubbo.internal_static_texaspoker_GetCMSClubAgentInfoRequest_descriptor;
+      }
+
+      public com.texaspoker.moment.TexasPokerCMSDubbo.GetCMSClubAgentInfoRequest getDefaultInstanceForType() {
+        return com.texaspoker.moment.TexasPokerCMSDubbo.GetCMSClubAgentInfoRequest.getDefaultInstance();
+      }
+
+      public com.texaspoker.moment.TexasPokerCMSDubbo.GetCMSClubAgentInfoRequest build() {
+        com.texaspoker.moment.TexasPokerCMSDubbo.GetCMSClubAgentInfoRequest result = buildPartial();
+        if (!result.isInitialized()) {
+          throw newUninitializedMessageException(result);
+        }
+        return result;
+      }
+
+      public com.texaspoker.moment.TexasPokerCMSDubbo.GetCMSClubAgentInfoRequest buildPartial() {
+        com.texaspoker.moment.TexasPokerCMSDubbo.GetCMSClubAgentInfoRequest result = new com.texaspoker.moment.TexasPokerCMSDubbo.GetCMSClubAgentInfoRequest(this);
+        int from_bitField0_ = bitField0_;
+        int to_bitField0_ = 0;
+        if (((from_bitField0_ & 0x00000001) == 0x00000001)) {
+          to_bitField0_ |= 0x00000001;
+        }
+        result.lAgentId_ = lAgentId_;
+        if (((from_bitField0_ & 0x00000002) == 0x00000002)) {
+          to_bitField0_ |= 0x00000002;
+        }
+        result.lLeagueID_ = lLeagueID_;
+        if (((from_bitField0_ & 0x00000004) == 0x00000004)) {
+          to_bitField0_ |= 0x00000004;
+        }
+        result.lClubID_ = lClubID_;
+        result.bitField0_ = to_bitField0_;
+        onBuilt();
+        return result;
+      }
+
+      public Builder mergeFrom(com.google.protobuf.Message other) {
+        if (other instanceof com.texaspoker.moment.TexasPokerCMSDubbo.GetCMSClubAgentInfoRequest) {
+          return mergeFrom((com.texaspoker.moment.TexasPokerCMSDubbo.GetCMSClubAgentInfoRequest)other);
+        } else {
+          super.mergeFrom(other);
+          return this;
+        }
+      }
+
+      public Builder mergeFrom(com.texaspoker.moment.TexasPokerCMSDubbo.GetCMSClubAgentInfoRequest other) {
+        if (other == com.texaspoker.moment.TexasPokerCMSDubbo.GetCMSClubAgentInfoRequest.getDefaultInstance()) return this;
+        if (other.hasLAgentId()) {
+          setLAgentId(other.getLAgentId());
+        }
+        if (other.hasLLeagueID()) {
+          setLLeagueID(other.getLLeagueID());
+        }
+        if (other.hasLClubID()) {
+          setLClubID(other.getLClubID());
+        }
+        this.mergeUnknownFields(other.getUnknownFields());
+        return this;
+      }
+
+      public final boolean isInitialized() {
+        if (!hasLAgentId()) {
+          
+          return false;
+        }
+        return true;
+      }
+
+      public Builder mergeFrom(
+          com.google.protobuf.CodedInputStream input,
+          com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+          throws java.io.IOException {
+        com.texaspoker.moment.TexasPokerCMSDubbo.GetCMSClubAgentInfoRequest parsedMessage = null;
+        try {
+          parsedMessage = PARSER.parsePartialFrom(input, extensionRegistry);
+        } catch (com.google.protobuf.InvalidProtocolBufferException e) {
+          parsedMessage = (com.texaspoker.moment.TexasPokerCMSDubbo.GetCMSClubAgentInfoRequest) e.getUnfinishedMessage();
+          throw e;
+        } finally {
+          if (parsedMessage != null) {
+            mergeFrom(parsedMessage);
+          }
+        }
+        return this;
+      }
+      private int bitField0_;
+
+      private long lAgentId_ ;
+      /**
+       * <code>required int64 lAgentId = 1;</code>
+       */
+      public boolean hasLAgentId() {
+        return ((bitField0_ & 0x00000001) == 0x00000001);
+      }
+      /**
+       * <code>required int64 lAgentId = 1;</code>
+       */
+      public long getLAgentId() {
+        return lAgentId_;
+      }
+      /**
+       * <code>required int64 lAgentId = 1;</code>
+       */
+      public Builder setLAgentId(long value) {
+        bitField0_ |= 0x00000001;
+        lAgentId_ = value;
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>required int64 lAgentId = 1;</code>
+       */
+      public Builder clearLAgentId() {
+        bitField0_ = (bitField0_ & ~0x00000001);
+        lAgentId_ = 0L;
+        onChanged();
+        return this;
+      }
+
+      private long lLeagueID_ ;
+      /**
+       * <code>optional int64 lLeagueID = 2;</code>
+       */
+      public boolean hasLLeagueID() {
+        return ((bitField0_ & 0x00000002) == 0x00000002);
+      }
+      /**
+       * <code>optional int64 lLeagueID = 2;</code>
+       */
+      public long getLLeagueID() {
+        return lLeagueID_;
+      }
+      /**
+       * <code>optional int64 lLeagueID = 2;</code>
+       */
+      public Builder setLLeagueID(long value) {
+        bitField0_ |= 0x00000002;
+        lLeagueID_ = value;
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>optional int64 lLeagueID = 2;</code>
+       */
+      public Builder clearLLeagueID() {
+        bitField0_ = (bitField0_ & ~0x00000002);
+        lLeagueID_ = 0L;
+        onChanged();
+        return this;
+      }
+
+      private long lClubID_ ;
+      /**
+       * <code>optional int64 lClubID = 3;</code>
+       */
+      public boolean hasLClubID() {
+        return ((bitField0_ & 0x00000004) == 0x00000004);
+      }
+      /**
+       * <code>optional int64 lClubID = 3;</code>
+       */
+      public long getLClubID() {
+        return lClubID_;
+      }
+      /**
+       * <code>optional int64 lClubID = 3;</code>
+       */
+      public Builder setLClubID(long value) {
+        bitField0_ |= 0x00000004;
+        lClubID_ = value;
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>optional int64 lClubID = 3;</code>
+       */
+      public Builder clearLClubID() {
+        bitField0_ = (bitField0_ & ~0x00000004);
+        lClubID_ = 0L;
+        onChanged();
+        return this;
+      }
+
+      // @@protoc_insertion_point(builder_scope:texaspoker.GetCMSClubAgentInfoRequest)
+    }
+
+    static {
+      defaultInstance = new GetCMSClubAgentInfoRequest(true);
+      defaultInstance.initFields();
+    }
+
+    // @@protoc_insertion_point(class_scope:texaspoker.GetCMSClubAgentInfoRequest)
+  }
+
+  public interface GetCMSClubAgentInfoResponseOrBuilder extends
+      // @@protoc_insertion_point(interface_extends:texaspoker.GetCMSClubAgentInfoResponse)
+      com.google.protobuf.MessageOrBuilder {
+
+    /**
+     * <code>required int32 iErrorCode = 1;</code>
+     *
+     * <pre>
+     *错误码
+     * </pre>
+     */
+    boolean hasIErrorCode();
+    /**
+     * <code>required int32 iErrorCode = 1;</code>
+     *
+     * <pre>
+     *错误码
+     * </pre>
+     */
+    int getIErrorCode();
+
+    /**
+     * <code>optional .texaspoker.ClubCMSUserCreditInfo stClubUserCrditInfo = 2;</code>
+     */
+    boolean hasStClubUserCrditInfo();
+    /**
+     * <code>optional .texaspoker.ClubCMSUserCreditInfo stClubUserCrditInfo = 2;</code>
+     */
+    com.texaspoker.moment.TexasPokerCMSDubbo.ClubCMSUserCreditInfo getStClubUserCrditInfo();
+    /**
+     * <code>optional .texaspoker.ClubCMSUserCreditInfo stClubUserCrditInfo = 2;</code>
+     */
+    com.texaspoker.moment.TexasPokerCMSDubbo.ClubCMSUserCreditInfoOrBuilder getStClubUserCrditInfoOrBuilder();
+  }
+  /**
+   * Protobuf type {@code texaspoker.GetCMSClubAgentInfoResponse}
+   */
+  public static final class GetCMSClubAgentInfoResponse extends
+      com.google.protobuf.GeneratedMessage implements
+      // @@protoc_insertion_point(message_implements:texaspoker.GetCMSClubAgentInfoResponse)
+      GetCMSClubAgentInfoResponseOrBuilder {
+    // Use GetCMSClubAgentInfoResponse.newBuilder() to construct.
+    private GetCMSClubAgentInfoResponse(com.google.protobuf.GeneratedMessage.Builder<?> builder) {
+      super(builder);
+      this.unknownFields = builder.getUnknownFields();
+    }
+    private GetCMSClubAgentInfoResponse(boolean noInit) { this.unknownFields = com.google.protobuf.UnknownFieldSet.getDefaultInstance(); }
+
+    private static final GetCMSClubAgentInfoResponse defaultInstance;
+    public static GetCMSClubAgentInfoResponse getDefaultInstance() {
+      return defaultInstance;
+    }
+
+    public GetCMSClubAgentInfoResponse getDefaultInstanceForType() {
+      return defaultInstance;
+    }
+
+    private final com.google.protobuf.UnknownFieldSet unknownFields;
+    @java.lang.Override
+    public final com.google.protobuf.UnknownFieldSet
+        getUnknownFields() {
+      return this.unknownFields;
+    }
+    private GetCMSClubAgentInfoResponse(
+        com.google.protobuf.CodedInputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      initFields();
+      int mutable_bitField0_ = 0;
+      com.google.protobuf.UnknownFieldSet.Builder unknownFields =
+          com.google.protobuf.UnknownFieldSet.newBuilder();
+      try {
+        boolean done = false;
+        while (!done) {
+          int tag = input.readTag();
+          switch (tag) {
+            case 0:
+              done = true;
+              break;
+            default: {
+              if (!parseUnknownField(input, unknownFields,
+                                     extensionRegistry, tag)) {
+                done = true;
+              }
+              break;
+            }
+            case 8: {
+              bitField0_ |= 0x00000001;
+              iErrorCode_ = input.readInt32();
+              break;
+            }
+            case 18: {
+              com.texaspoker.moment.TexasPokerCMSDubbo.ClubCMSUserCreditInfo.Builder subBuilder = null;
+              if (((bitField0_ & 0x00000002) == 0x00000002)) {
+                subBuilder = stClubUserCrditInfo_.toBuilder();
+              }
+              stClubUserCrditInfo_ = input.readMessage(com.texaspoker.moment.TexasPokerCMSDubbo.ClubCMSUserCreditInfo.PARSER, extensionRegistry);
+              if (subBuilder != null) {
+                subBuilder.mergeFrom(stClubUserCrditInfo_);
+                stClubUserCrditInfo_ = subBuilder.buildPartial();
+              }
+              bitField0_ |= 0x00000002;
+              break;
+            }
+          }
+        }
+      } catch (com.google.protobuf.InvalidProtocolBufferException e) {
+        throw e.setUnfinishedMessage(this);
+      } catch (java.io.IOException e) {
+        throw new com.google.protobuf.InvalidProtocolBufferException(
+            e.getMessage()).setUnfinishedMessage(this);
+      } finally {
+        this.unknownFields = unknownFields.build();
+        makeExtensionsImmutable();
+      }
+    }
+    public static final com.google.protobuf.Descriptors.Descriptor
+        getDescriptor() {
+      return com.texaspoker.moment.TexasPokerCMSDubbo.internal_static_texaspoker_GetCMSClubAgentInfoResponse_descriptor;
+    }
+
+    protected com.google.protobuf.GeneratedMessage.FieldAccessorTable
+        internalGetFieldAccessorTable() {
+      return com.texaspoker.moment.TexasPokerCMSDubbo.internal_static_texaspoker_GetCMSClubAgentInfoResponse_fieldAccessorTable
+          .ensureFieldAccessorsInitialized(
+              com.texaspoker.moment.TexasPokerCMSDubbo.GetCMSClubAgentInfoResponse.class, com.texaspoker.moment.TexasPokerCMSDubbo.GetCMSClubAgentInfoResponse.Builder.class);
+    }
+
+    public static com.google.protobuf.Parser<GetCMSClubAgentInfoResponse> PARSER =
+        new com.google.protobuf.AbstractParser<GetCMSClubAgentInfoResponse>() {
+      public GetCMSClubAgentInfoResponse parsePartialFrom(
+          com.google.protobuf.CodedInputStream input,
+          com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+          throws com.google.protobuf.InvalidProtocolBufferException {
+        return new GetCMSClubAgentInfoResponse(input, extensionRegistry);
+      }
+    };
+
+    @java.lang.Override
+    public com.google.protobuf.Parser<GetCMSClubAgentInfoResponse> getParserForType() {
+      return PARSER;
+    }
+
+    private int bitField0_;
+    public static final int IERRORCODE_FIELD_NUMBER = 1;
+    private int iErrorCode_;
+    /**
+     * <code>required int32 iErrorCode = 1;</code>
+     *
+     * <pre>
+     *错误码
+     * </pre>
+     */
+    public boolean hasIErrorCode() {
+      return ((bitField0_ & 0x00000001) == 0x00000001);
+    }
+    /**
+     * <code>required int32 iErrorCode = 1;</code>
+     *
+     * <pre>
+     *错误码
+     * </pre>
+     */
+    public int getIErrorCode() {
+      return iErrorCode_;
+    }
+
+    public static final int STCLUBUSERCRDITINFO_FIELD_NUMBER = 2;
+    private com.texaspoker.moment.TexasPokerCMSDubbo.ClubCMSUserCreditInfo stClubUserCrditInfo_;
+    /**
+     * <code>optional .texaspoker.ClubCMSUserCreditInfo stClubUserCrditInfo = 2;</code>
+     */
+    public boolean hasStClubUserCrditInfo() {
+      return ((bitField0_ & 0x00000002) == 0x00000002);
+    }
+    /**
+     * <code>optional .texaspoker.ClubCMSUserCreditInfo stClubUserCrditInfo = 2;</code>
+     */
+    public com.texaspoker.moment.TexasPokerCMSDubbo.ClubCMSUserCreditInfo getStClubUserCrditInfo() {
+      return stClubUserCrditInfo_;
+    }
+    /**
+     * <code>optional .texaspoker.ClubCMSUserCreditInfo stClubUserCrditInfo = 2;</code>
+     */
+    public com.texaspoker.moment.TexasPokerCMSDubbo.ClubCMSUserCreditInfoOrBuilder getStClubUserCrditInfoOrBuilder() {
+      return stClubUserCrditInfo_;
+    }
+
+    private void initFields() {
+      iErrorCode_ = 0;
+      stClubUserCrditInfo_ = com.texaspoker.moment.TexasPokerCMSDubbo.ClubCMSUserCreditInfo.getDefaultInstance();
+    }
+    private byte memoizedIsInitialized = -1;
+    public final boolean isInitialized() {
+      byte isInitialized = memoizedIsInitialized;
+      if (isInitialized == 1) return true;
+      if (isInitialized == 0) return false;
+
+      if (!hasIErrorCode()) {
+        memoizedIsInitialized = 0;
+        return false;
+      }
+      memoizedIsInitialized = 1;
+      return true;
+    }
+
+    public void writeTo(com.google.protobuf.CodedOutputStream output)
+                        throws java.io.IOException {
+      getSerializedSize();
+      if (((bitField0_ & 0x00000001) == 0x00000001)) {
+        output.writeInt32(1, iErrorCode_);
+      }
+      if (((bitField0_ & 0x00000002) == 0x00000002)) {
+        output.writeMessage(2, stClubUserCrditInfo_);
+      }
+      getUnknownFields().writeTo(output);
+    }
+
+    private int memoizedSerializedSize = -1;
+    public int getSerializedSize() {
+      int size = memoizedSerializedSize;
+      if (size != -1) return size;
+
+      size = 0;
+      if (((bitField0_ & 0x00000001) == 0x00000001)) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeInt32Size(1, iErrorCode_);
+      }
+      if (((bitField0_ & 0x00000002) == 0x00000002)) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeMessageSize(2, stClubUserCrditInfo_);
+      }
+      size += getUnknownFields().getSerializedSize();
+      memoizedSerializedSize = size;
+      return size;
+    }
+
+    private static final long serialVersionUID = 0L;
+    @java.lang.Override
+    protected java.lang.Object writeReplace()
+        throws java.io.ObjectStreamException {
+      return super.writeReplace();
+    }
+
+    public static com.texaspoker.moment.TexasPokerCMSDubbo.GetCMSClubAgentInfoResponse parseFrom(
+        com.google.protobuf.ByteString data)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data);
+    }
+    public static com.texaspoker.moment.TexasPokerCMSDubbo.GetCMSClubAgentInfoResponse parseFrom(
+        com.google.protobuf.ByteString data,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data, extensionRegistry);
+    }
+    public static com.texaspoker.moment.TexasPokerCMSDubbo.GetCMSClubAgentInfoResponse parseFrom(byte[] data)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data);
+    }
+    public static com.texaspoker.moment.TexasPokerCMSDubbo.GetCMSClubAgentInfoResponse parseFrom(
+        byte[] data,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data, extensionRegistry);
+    }
+    public static com.texaspoker.moment.TexasPokerCMSDubbo.GetCMSClubAgentInfoResponse parseFrom(java.io.InputStream input)
+        throws java.io.IOException {
+      return PARSER.parseFrom(input);
+    }
+    public static com.texaspoker.moment.TexasPokerCMSDubbo.GetCMSClubAgentInfoResponse parseFrom(
+        java.io.InputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws java.io.IOException {
+      return PARSER.parseFrom(input, extensionRegistry);
+    }
+    public static com.texaspoker.moment.TexasPokerCMSDubbo.GetCMSClubAgentInfoResponse parseDelimitedFrom(java.io.InputStream input)
+        throws java.io.IOException {
+      return PARSER.parseDelimitedFrom(input);
+    }
+    public static com.texaspoker.moment.TexasPokerCMSDubbo.GetCMSClubAgentInfoResponse parseDelimitedFrom(
+        java.io.InputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws java.io.IOException {
+      return PARSER.parseDelimitedFrom(input, extensionRegistry);
+    }
+    public static com.texaspoker.moment.TexasPokerCMSDubbo.GetCMSClubAgentInfoResponse parseFrom(
+        com.google.protobuf.CodedInputStream input)
+        throws java.io.IOException {
+      return PARSER.parseFrom(input);
+    }
+    public static com.texaspoker.moment.TexasPokerCMSDubbo.GetCMSClubAgentInfoResponse parseFrom(
+        com.google.protobuf.CodedInputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws java.io.IOException {
+      return PARSER.parseFrom(input, extensionRegistry);
+    }
+
+    public static Builder newBuilder() { return Builder.create(); }
+    public Builder newBuilderForType() { return newBuilder(); }
+    public static Builder newBuilder(com.texaspoker.moment.TexasPokerCMSDubbo.GetCMSClubAgentInfoResponse prototype) {
+      return newBuilder().mergeFrom(prototype);
+    }
+    public Builder toBuilder() { return newBuilder(this); }
+
+    @java.lang.Override
+    protected Builder newBuilderForType(
+        com.google.protobuf.GeneratedMessage.BuilderParent parent) {
+      Builder builder = new Builder(parent);
+      return builder;
+    }
+    /**
+     * Protobuf type {@code texaspoker.GetCMSClubAgentInfoResponse}
+     */
+    public static final class Builder extends
+        com.google.protobuf.GeneratedMessage.Builder<Builder> implements
+        // @@protoc_insertion_point(builder_implements:texaspoker.GetCMSClubAgentInfoResponse)
+        com.texaspoker.moment.TexasPokerCMSDubbo.GetCMSClubAgentInfoResponseOrBuilder {
+      public static final com.google.protobuf.Descriptors.Descriptor
+          getDescriptor() {
+        return com.texaspoker.moment.TexasPokerCMSDubbo.internal_static_texaspoker_GetCMSClubAgentInfoResponse_descriptor;
+      }
+
+      protected com.google.protobuf.GeneratedMessage.FieldAccessorTable
+          internalGetFieldAccessorTable() {
+        return com.texaspoker.moment.TexasPokerCMSDubbo.internal_static_texaspoker_GetCMSClubAgentInfoResponse_fieldAccessorTable
+            .ensureFieldAccessorsInitialized(
+                com.texaspoker.moment.TexasPokerCMSDubbo.GetCMSClubAgentInfoResponse.class, com.texaspoker.moment.TexasPokerCMSDubbo.GetCMSClubAgentInfoResponse.Builder.class);
+      }
+
+      // Construct using com.texaspoker.moment.TexasPokerCMSDubbo.GetCMSClubAgentInfoResponse.newBuilder()
+      private Builder() {
+        maybeForceBuilderInitialization();
+      }
+
+      private Builder(
+          com.google.protobuf.GeneratedMessage.BuilderParent parent) {
+        super(parent);
+        maybeForceBuilderInitialization();
+      }
+      private void maybeForceBuilderInitialization() {
+        if (com.google.protobuf.GeneratedMessage.alwaysUseFieldBuilders) {
+          getStClubUserCrditInfoFieldBuilder();
+        }
+      }
+      private static Builder create() {
+        return new Builder();
+      }
+
+      public Builder clear() {
+        super.clear();
+        iErrorCode_ = 0;
+        bitField0_ = (bitField0_ & ~0x00000001);
+        if (stClubUserCrditInfoBuilder_ == null) {
+          stClubUserCrditInfo_ = com.texaspoker.moment.TexasPokerCMSDubbo.ClubCMSUserCreditInfo.getDefaultInstance();
+        } else {
+          stClubUserCrditInfoBuilder_.clear();
+        }
+        bitField0_ = (bitField0_ & ~0x00000002);
+        return this;
+      }
+
+      public Builder clone() {
+        return create().mergeFrom(buildPartial());
+      }
+
+      public com.google.protobuf.Descriptors.Descriptor
+          getDescriptorForType() {
+        return com.texaspoker.moment.TexasPokerCMSDubbo.internal_static_texaspoker_GetCMSClubAgentInfoResponse_descriptor;
+      }
+
+      public com.texaspoker.moment.TexasPokerCMSDubbo.GetCMSClubAgentInfoResponse getDefaultInstanceForType() {
+        return com.texaspoker.moment.TexasPokerCMSDubbo.GetCMSClubAgentInfoResponse.getDefaultInstance();
+      }
+
+      public com.texaspoker.moment.TexasPokerCMSDubbo.GetCMSClubAgentInfoResponse build() {
+        com.texaspoker.moment.TexasPokerCMSDubbo.GetCMSClubAgentInfoResponse result = buildPartial();
+        if (!result.isInitialized()) {
+          throw newUninitializedMessageException(result);
+        }
+        return result;
+      }
+
+      public com.texaspoker.moment.TexasPokerCMSDubbo.GetCMSClubAgentInfoResponse buildPartial() {
+        com.texaspoker.moment.TexasPokerCMSDubbo.GetCMSClubAgentInfoResponse result = new com.texaspoker.moment.TexasPokerCMSDubbo.GetCMSClubAgentInfoResponse(this);
+        int from_bitField0_ = bitField0_;
+        int to_bitField0_ = 0;
+        if (((from_bitField0_ & 0x00000001) == 0x00000001)) {
+          to_bitField0_ |= 0x00000001;
+        }
+        result.iErrorCode_ = iErrorCode_;
+        if (((from_bitField0_ & 0x00000002) == 0x00000002)) {
+          to_bitField0_ |= 0x00000002;
+        }
+        if (stClubUserCrditInfoBuilder_ == null) {
+          result.stClubUserCrditInfo_ = stClubUserCrditInfo_;
+        } else {
+          result.stClubUserCrditInfo_ = stClubUserCrditInfoBuilder_.build();
+        }
+        result.bitField0_ = to_bitField0_;
+        onBuilt();
+        return result;
+      }
+
+      public Builder mergeFrom(com.google.protobuf.Message other) {
+        if (other instanceof com.texaspoker.moment.TexasPokerCMSDubbo.GetCMSClubAgentInfoResponse) {
+          return mergeFrom((com.texaspoker.moment.TexasPokerCMSDubbo.GetCMSClubAgentInfoResponse)other);
+        } else {
+          super.mergeFrom(other);
+          return this;
+        }
+      }
+
+      public Builder mergeFrom(com.texaspoker.moment.TexasPokerCMSDubbo.GetCMSClubAgentInfoResponse other) {
+        if (other == com.texaspoker.moment.TexasPokerCMSDubbo.GetCMSClubAgentInfoResponse.getDefaultInstance()) return this;
+        if (other.hasIErrorCode()) {
+          setIErrorCode(other.getIErrorCode());
+        }
+        if (other.hasStClubUserCrditInfo()) {
+          mergeStClubUserCrditInfo(other.getStClubUserCrditInfo());
+        }
+        this.mergeUnknownFields(other.getUnknownFields());
+        return this;
+      }
+
+      public final boolean isInitialized() {
+        if (!hasIErrorCode()) {
+          
+          return false;
+        }
+        return true;
+      }
+
+      public Builder mergeFrom(
+          com.google.protobuf.CodedInputStream input,
+          com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+          throws java.io.IOException {
+        com.texaspoker.moment.TexasPokerCMSDubbo.GetCMSClubAgentInfoResponse parsedMessage = null;
+        try {
+          parsedMessage = PARSER.parsePartialFrom(input, extensionRegistry);
+        } catch (com.google.protobuf.InvalidProtocolBufferException e) {
+          parsedMessage = (com.texaspoker.moment.TexasPokerCMSDubbo.GetCMSClubAgentInfoResponse) e.getUnfinishedMessage();
+          throw e;
+        } finally {
+          if (parsedMessage != null) {
+            mergeFrom(parsedMessage);
+          }
+        }
+        return this;
+      }
+      private int bitField0_;
+
+      private int iErrorCode_ ;
+      /**
+       * <code>required int32 iErrorCode = 1;</code>
+       *
+       * <pre>
+       *错误码
+       * </pre>
+       */
+      public boolean hasIErrorCode() {
+        return ((bitField0_ & 0x00000001) == 0x00000001);
+      }
+      /**
+       * <code>required int32 iErrorCode = 1;</code>
+       *
+       * <pre>
+       *错误码
+       * </pre>
+       */
+      public int getIErrorCode() {
+        return iErrorCode_;
+      }
+      /**
+       * <code>required int32 iErrorCode = 1;</code>
+       *
+       * <pre>
+       *错误码
+       * </pre>
+       */
+      public Builder setIErrorCode(int value) {
+        bitField0_ |= 0x00000001;
+        iErrorCode_ = value;
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>required int32 iErrorCode = 1;</code>
+       *
+       * <pre>
+       *错误码
+       * </pre>
+       */
+      public Builder clearIErrorCode() {
+        bitField0_ = (bitField0_ & ~0x00000001);
+        iErrorCode_ = 0;
+        onChanged();
+        return this;
+      }
+
+      private com.texaspoker.moment.TexasPokerCMSDubbo.ClubCMSUserCreditInfo stClubUserCrditInfo_ = com.texaspoker.moment.TexasPokerCMSDubbo.ClubCMSUserCreditInfo.getDefaultInstance();
+      private com.google.protobuf.SingleFieldBuilder<
+          com.texaspoker.moment.TexasPokerCMSDubbo.ClubCMSUserCreditInfo, com.texaspoker.moment.TexasPokerCMSDubbo.ClubCMSUserCreditInfo.Builder, com.texaspoker.moment.TexasPokerCMSDubbo.ClubCMSUserCreditInfoOrBuilder> stClubUserCrditInfoBuilder_;
+      /**
+       * <code>optional .texaspoker.ClubCMSUserCreditInfo stClubUserCrditInfo = 2;</code>
+       */
+      public boolean hasStClubUserCrditInfo() {
+        return ((bitField0_ & 0x00000002) == 0x00000002);
+      }
+      /**
+       * <code>optional .texaspoker.ClubCMSUserCreditInfo stClubUserCrditInfo = 2;</code>
+       */
+      public com.texaspoker.moment.TexasPokerCMSDubbo.ClubCMSUserCreditInfo getStClubUserCrditInfo() {
+        if (stClubUserCrditInfoBuilder_ == null) {
+          return stClubUserCrditInfo_;
+        } else {
+          return stClubUserCrditInfoBuilder_.getMessage();
+        }
+      }
+      /**
+       * <code>optional .texaspoker.ClubCMSUserCreditInfo stClubUserCrditInfo = 2;</code>
+       */
+      public Builder setStClubUserCrditInfo(com.texaspoker.moment.TexasPokerCMSDubbo.ClubCMSUserCreditInfo value) {
+        if (stClubUserCrditInfoBuilder_ == null) {
+          if (value == null) {
+            throw new NullPointerException();
+          }
+          stClubUserCrditInfo_ = value;
+          onChanged();
+        } else {
+          stClubUserCrditInfoBuilder_.setMessage(value);
+        }
+        bitField0_ |= 0x00000002;
+        return this;
+      }
+      /**
+       * <code>optional .texaspoker.ClubCMSUserCreditInfo stClubUserCrditInfo = 2;</code>
+       */
+      public Builder setStClubUserCrditInfo(
+          com.texaspoker.moment.TexasPokerCMSDubbo.ClubCMSUserCreditInfo.Builder builderForValue) {
+        if (stClubUserCrditInfoBuilder_ == null) {
+          stClubUserCrditInfo_ = builderForValue.build();
+          onChanged();
+        } else {
+          stClubUserCrditInfoBuilder_.setMessage(builderForValue.build());
+        }
+        bitField0_ |= 0x00000002;
+        return this;
+      }
+      /**
+       * <code>optional .texaspoker.ClubCMSUserCreditInfo stClubUserCrditInfo = 2;</code>
+       */
+      public Builder mergeStClubUserCrditInfo(com.texaspoker.moment.TexasPokerCMSDubbo.ClubCMSUserCreditInfo value) {
+        if (stClubUserCrditInfoBuilder_ == null) {
+          if (((bitField0_ & 0x00000002) == 0x00000002) &&
+              stClubUserCrditInfo_ != com.texaspoker.moment.TexasPokerCMSDubbo.ClubCMSUserCreditInfo.getDefaultInstance()) {
+            stClubUserCrditInfo_ =
+              com.texaspoker.moment.TexasPokerCMSDubbo.ClubCMSUserCreditInfo.newBuilder(stClubUserCrditInfo_).mergeFrom(value).buildPartial();
+          } else {
+            stClubUserCrditInfo_ = value;
+          }
+          onChanged();
+        } else {
+          stClubUserCrditInfoBuilder_.mergeFrom(value);
+        }
+        bitField0_ |= 0x00000002;
+        return this;
+      }
+      /**
+       * <code>optional .texaspoker.ClubCMSUserCreditInfo stClubUserCrditInfo = 2;</code>
+       */
+      public Builder clearStClubUserCrditInfo() {
+        if (stClubUserCrditInfoBuilder_ == null) {
+          stClubUserCrditInfo_ = com.texaspoker.moment.TexasPokerCMSDubbo.ClubCMSUserCreditInfo.getDefaultInstance();
+          onChanged();
+        } else {
+          stClubUserCrditInfoBuilder_.clear();
+        }
+        bitField0_ = (bitField0_ & ~0x00000002);
+        return this;
+      }
+      /**
+       * <code>optional .texaspoker.ClubCMSUserCreditInfo stClubUserCrditInfo = 2;</code>
+       */
+      public com.texaspoker.moment.TexasPokerCMSDubbo.ClubCMSUserCreditInfo.Builder getStClubUserCrditInfoBuilder() {
+        bitField0_ |= 0x00000002;
+        onChanged();
+        return getStClubUserCrditInfoFieldBuilder().getBuilder();
+      }
+      /**
+       * <code>optional .texaspoker.ClubCMSUserCreditInfo stClubUserCrditInfo = 2;</code>
+       */
+      public com.texaspoker.moment.TexasPokerCMSDubbo.ClubCMSUserCreditInfoOrBuilder getStClubUserCrditInfoOrBuilder() {
+        if (stClubUserCrditInfoBuilder_ != null) {
+          return stClubUserCrditInfoBuilder_.getMessageOrBuilder();
+        } else {
+          return stClubUserCrditInfo_;
+        }
+      }
+      /**
+       * <code>optional .texaspoker.ClubCMSUserCreditInfo stClubUserCrditInfo = 2;</code>
+       */
+      private com.google.protobuf.SingleFieldBuilder<
+          com.texaspoker.moment.TexasPokerCMSDubbo.ClubCMSUserCreditInfo, com.texaspoker.moment.TexasPokerCMSDubbo.ClubCMSUserCreditInfo.Builder, com.texaspoker.moment.TexasPokerCMSDubbo.ClubCMSUserCreditInfoOrBuilder> 
+          getStClubUserCrditInfoFieldBuilder() {
+        if (stClubUserCrditInfoBuilder_ == null) {
+          stClubUserCrditInfoBuilder_ = new com.google.protobuf.SingleFieldBuilder<
+              com.texaspoker.moment.TexasPokerCMSDubbo.ClubCMSUserCreditInfo, com.texaspoker.moment.TexasPokerCMSDubbo.ClubCMSUserCreditInfo.Builder, com.texaspoker.moment.TexasPokerCMSDubbo.ClubCMSUserCreditInfoOrBuilder>(
+                  getStClubUserCrditInfo(),
+                  getParentForChildren(),
+                  isClean());
+          stClubUserCrditInfo_ = null;
+        }
+        return stClubUserCrditInfoBuilder_;
+      }
+
+      // @@protoc_insertion_point(builder_scope:texaspoker.GetCMSClubAgentInfoResponse)
+    }
+
+    static {
+      defaultInstance = new GetCMSClubAgentInfoResponse(true);
+      defaultInstance.initFields();
+    }
+
+    // @@protoc_insertion_point(class_scope:texaspoker.GetCMSClubAgentInfoResponse)
+  }
+
   /**
    * Protobuf service {@code texaspoker.CMSService}
    */
@@ -96683,6 +101599,22 @@ public final class TexasPokerCMSDubbo {
           com.texaspoker.moment.TexasPokerCMSDubbo.AddCreditLeagueCoinRequest request,
           com.google.protobuf.RpcCallback<com.texaspoker.moment.TexasPokerCMSDubbo.AddCreditLeagueCoinResponse> done);
 
+      /**
+       * <code>rpc getCMSAgentRatio(.texaspoker.SetCMSAgentRatioRequest) returns (.texaspoker.SetCMSAgentRatioResponse);</code>
+       */
+      public abstract void getCMSAgentRatio(
+          com.google.protobuf.RpcController controller,
+          com.texaspoker.moment.TexasPokerCMSDubbo.SetCMSAgentRatioRequest request,
+          com.google.protobuf.RpcCallback<com.texaspoker.moment.TexasPokerCMSDubbo.SetCMSAgentRatioResponse> done);
+
+      /**
+       * <code>rpc getCMSClubAgentInfo(.texaspoker.GetCMSClubAgentInfoRequest) returns (.texaspoker.GetCMSClubAgentInfoResponse);</code>
+       */
+      public abstract void getCMSClubAgentInfo(
+          com.google.protobuf.RpcController controller,
+          com.texaspoker.moment.TexasPokerCMSDubbo.GetCMSClubAgentInfoRequest request,
+          com.google.protobuf.RpcCallback<com.texaspoker.moment.TexasPokerCMSDubbo.GetCMSClubAgentInfoResponse> done);
+
     }
 
     public static com.google.protobuf.Service newReflectiveService(
@@ -97072,6 +102004,22 @@ public final class TexasPokerCMSDubbo {
           impl.addCreditLeagueCoin(controller, request, done);
         }
 
+        @java.lang.Override
+        public  void getCMSAgentRatio(
+            com.google.protobuf.RpcController controller,
+            com.texaspoker.moment.TexasPokerCMSDubbo.SetCMSAgentRatioRequest request,
+            com.google.protobuf.RpcCallback<com.texaspoker.moment.TexasPokerCMSDubbo.SetCMSAgentRatioResponse> done) {
+          impl.getCMSAgentRatio(controller, request, done);
+        }
+
+        @java.lang.Override
+        public  void getCMSClubAgentInfo(
+            com.google.protobuf.RpcController controller,
+            com.texaspoker.moment.TexasPokerCMSDubbo.GetCMSClubAgentInfoRequest request,
+            com.google.protobuf.RpcCallback<com.texaspoker.moment.TexasPokerCMSDubbo.GetCMSClubAgentInfoResponse> done) {
+          impl.getCMSClubAgentInfo(controller, request, done);
+        }
+
       };
     }
 
@@ -97190,6 +102138,10 @@ public final class TexasPokerCMSDubbo {
               return impl.getCMSClubUserCreditInfo(controller, (com.texaspoker.moment.TexasPokerCMSDubbo.GetCMSClubUserCreditInfoRequest)request);
             case 47:
               return impl.addCreditLeagueCoin(controller, (com.texaspoker.moment.TexasPokerCMSDubbo.AddCreditLeagueCoinRequest)request);
+            case 48:
+              return impl.getCMSAgentRatio(controller, (com.texaspoker.moment.TexasPokerCMSDubbo.SetCMSAgentRatioRequest)request);
+            case 49:
+              return impl.getCMSClubAgentInfo(controller, (com.texaspoker.moment.TexasPokerCMSDubbo.GetCMSClubAgentInfoRequest)request);
             default:
               throw new java.lang.AssertionError("Can't get here.");
           }
@@ -97300,6 +102252,10 @@ public final class TexasPokerCMSDubbo {
               return com.texaspoker.moment.TexasPokerCMSDubbo.GetCMSClubUserCreditInfoRequest.getDefaultInstance();
             case 47:
               return com.texaspoker.moment.TexasPokerCMSDubbo.AddCreditLeagueCoinRequest.getDefaultInstance();
+            case 48:
+              return com.texaspoker.moment.TexasPokerCMSDubbo.SetCMSAgentRatioRequest.getDefaultInstance();
+            case 49:
+              return com.texaspoker.moment.TexasPokerCMSDubbo.GetCMSClubAgentInfoRequest.getDefaultInstance();
             default:
               throw new java.lang.AssertionError("Can't get here.");
           }
@@ -97410,6 +102366,10 @@ public final class TexasPokerCMSDubbo {
               return com.texaspoker.moment.TexasPokerCMSDubbo.GetCMSClubUserCreditInfoResponse.getDefaultInstance();
             case 47:
               return com.texaspoker.moment.TexasPokerCMSDubbo.AddCreditLeagueCoinResponse.getDefaultInstance();
+            case 48:
+              return com.texaspoker.moment.TexasPokerCMSDubbo.SetCMSAgentRatioResponse.getDefaultInstance();
+            case 49:
+              return com.texaspoker.moment.TexasPokerCMSDubbo.GetCMSClubAgentInfoResponse.getDefaultInstance();
             default:
               throw new java.lang.AssertionError("Can't get here.");
           }
@@ -97830,6 +102790,22 @@ public final class TexasPokerCMSDubbo {
         com.texaspoker.moment.TexasPokerCMSDubbo.AddCreditLeagueCoinRequest request,
         com.google.protobuf.RpcCallback<com.texaspoker.moment.TexasPokerCMSDubbo.AddCreditLeagueCoinResponse> done);
 
+    /**
+     * <code>rpc getCMSAgentRatio(.texaspoker.SetCMSAgentRatioRequest) returns (.texaspoker.SetCMSAgentRatioResponse);</code>
+     */
+    public abstract void getCMSAgentRatio(
+        com.google.protobuf.RpcController controller,
+        com.texaspoker.moment.TexasPokerCMSDubbo.SetCMSAgentRatioRequest request,
+        com.google.protobuf.RpcCallback<com.texaspoker.moment.TexasPokerCMSDubbo.SetCMSAgentRatioResponse> done);
+
+    /**
+     * <code>rpc getCMSClubAgentInfo(.texaspoker.GetCMSClubAgentInfoRequest) returns (.texaspoker.GetCMSClubAgentInfoResponse);</code>
+     */
+    public abstract void getCMSClubAgentInfo(
+        com.google.protobuf.RpcController controller,
+        com.texaspoker.moment.TexasPokerCMSDubbo.GetCMSClubAgentInfoRequest request,
+        com.google.protobuf.RpcCallback<com.texaspoker.moment.TexasPokerCMSDubbo.GetCMSClubAgentInfoResponse> done);
+
     public static final
         com.google.protobuf.Descriptors.ServiceDescriptor
         getDescriptor() {
@@ -98092,6 +103068,16 @@ public final class TexasPokerCMSDubbo {
             com.google.protobuf.RpcUtil.<com.texaspoker.moment.TexasPokerCMSDubbo.AddCreditLeagueCoinResponse>specializeCallback(
               done));
           return;
+        case 48:
+          this.getCMSAgentRatio(controller, (com.texaspoker.moment.TexasPokerCMSDubbo.SetCMSAgentRatioRequest)request,
+            com.google.protobuf.RpcUtil.<com.texaspoker.moment.TexasPokerCMSDubbo.SetCMSAgentRatioResponse>specializeCallback(
+              done));
+          return;
+        case 49:
+          this.getCMSClubAgentInfo(controller, (com.texaspoker.moment.TexasPokerCMSDubbo.GetCMSClubAgentInfoRequest)request,
+            com.google.protobuf.RpcUtil.<com.texaspoker.moment.TexasPokerCMSDubbo.GetCMSClubAgentInfoResponse>specializeCallback(
+              done));
+          return;
         default:
           throw new java.lang.AssertionError("Can't get here.");
       }
@@ -98202,6 +103188,10 @@ public final class TexasPokerCMSDubbo {
           return com.texaspoker.moment.TexasPokerCMSDubbo.GetCMSClubUserCreditInfoRequest.getDefaultInstance();
         case 47:
           return com.texaspoker.moment.TexasPokerCMSDubbo.AddCreditLeagueCoinRequest.getDefaultInstance();
+        case 48:
+          return com.texaspoker.moment.TexasPokerCMSDubbo.SetCMSAgentRatioRequest.getDefaultInstance();
+        case 49:
+          return com.texaspoker.moment.TexasPokerCMSDubbo.GetCMSClubAgentInfoRequest.getDefaultInstance();
         default:
           throw new java.lang.AssertionError("Can't get here.");
       }
@@ -98312,6 +103302,10 @@ public final class TexasPokerCMSDubbo {
           return com.texaspoker.moment.TexasPokerCMSDubbo.GetCMSClubUserCreditInfoResponse.getDefaultInstance();
         case 47:
           return com.texaspoker.moment.TexasPokerCMSDubbo.AddCreditLeagueCoinResponse.getDefaultInstance();
+        case 48:
+          return com.texaspoker.moment.TexasPokerCMSDubbo.SetCMSAgentRatioResponse.getDefaultInstance();
+        case 49:
+          return com.texaspoker.moment.TexasPokerCMSDubbo.GetCMSClubAgentInfoResponse.getDefaultInstance();
         default:
           throw new java.lang.AssertionError("Can't get here.");
       }
@@ -99052,6 +104046,36 @@ public final class TexasPokerCMSDubbo {
             com.texaspoker.moment.TexasPokerCMSDubbo.AddCreditLeagueCoinResponse.class,
             com.texaspoker.moment.TexasPokerCMSDubbo.AddCreditLeagueCoinResponse.getDefaultInstance()));
       }
+
+      public  void getCMSAgentRatio(
+          com.google.protobuf.RpcController controller,
+          com.texaspoker.moment.TexasPokerCMSDubbo.SetCMSAgentRatioRequest request,
+          com.google.protobuf.RpcCallback<com.texaspoker.moment.TexasPokerCMSDubbo.SetCMSAgentRatioResponse> done) {
+        channel.callMethod(
+          getDescriptor().getMethods().get(48),
+          controller,
+          request,
+          com.texaspoker.moment.TexasPokerCMSDubbo.SetCMSAgentRatioResponse.getDefaultInstance(),
+          com.google.protobuf.RpcUtil.generalizeCallback(
+            done,
+            com.texaspoker.moment.TexasPokerCMSDubbo.SetCMSAgentRatioResponse.class,
+            com.texaspoker.moment.TexasPokerCMSDubbo.SetCMSAgentRatioResponse.getDefaultInstance()));
+      }
+
+      public  void getCMSClubAgentInfo(
+          com.google.protobuf.RpcController controller,
+          com.texaspoker.moment.TexasPokerCMSDubbo.GetCMSClubAgentInfoRequest request,
+          com.google.protobuf.RpcCallback<com.texaspoker.moment.TexasPokerCMSDubbo.GetCMSClubAgentInfoResponse> done) {
+        channel.callMethod(
+          getDescriptor().getMethods().get(49),
+          controller,
+          request,
+          com.texaspoker.moment.TexasPokerCMSDubbo.GetCMSClubAgentInfoResponse.getDefaultInstance(),
+          com.google.protobuf.RpcUtil.generalizeCallback(
+            done,
+            com.texaspoker.moment.TexasPokerCMSDubbo.GetCMSClubAgentInfoResponse.class,
+            com.texaspoker.moment.TexasPokerCMSDubbo.GetCMSClubAgentInfoResponse.getDefaultInstance()));
+      }
     }
 
     public static BlockingInterface newBlockingStub(
@@ -99298,6 +104322,16 @@ public final class TexasPokerCMSDubbo {
       public com.texaspoker.moment.TexasPokerCMSDubbo.AddCreditLeagueCoinResponse addCreditLeagueCoin(
           com.google.protobuf.RpcController controller,
           com.texaspoker.moment.TexasPokerCMSDubbo.AddCreditLeagueCoinRequest request)
+          throws com.google.protobuf.ServiceException;
+
+      public com.texaspoker.moment.TexasPokerCMSDubbo.SetCMSAgentRatioResponse getCMSAgentRatio(
+          com.google.protobuf.RpcController controller,
+          com.texaspoker.moment.TexasPokerCMSDubbo.SetCMSAgentRatioRequest request)
+          throws com.google.protobuf.ServiceException;
+
+      public com.texaspoker.moment.TexasPokerCMSDubbo.GetCMSClubAgentInfoResponse getCMSClubAgentInfo(
+          com.google.protobuf.RpcController controller,
+          com.texaspoker.moment.TexasPokerCMSDubbo.GetCMSClubAgentInfoRequest request)
           throws com.google.protobuf.ServiceException;
     }
 
@@ -99883,6 +104917,30 @@ public final class TexasPokerCMSDubbo {
           com.texaspoker.moment.TexasPokerCMSDubbo.AddCreditLeagueCoinResponse.getDefaultInstance());
       }
 
+
+      public com.texaspoker.moment.TexasPokerCMSDubbo.SetCMSAgentRatioResponse getCMSAgentRatio(
+          com.google.protobuf.RpcController controller,
+          com.texaspoker.moment.TexasPokerCMSDubbo.SetCMSAgentRatioRequest request)
+          throws com.google.protobuf.ServiceException {
+        return (com.texaspoker.moment.TexasPokerCMSDubbo.SetCMSAgentRatioResponse) channel.callBlockingMethod(
+          getDescriptor().getMethods().get(48),
+          controller,
+          request,
+          com.texaspoker.moment.TexasPokerCMSDubbo.SetCMSAgentRatioResponse.getDefaultInstance());
+      }
+
+
+      public com.texaspoker.moment.TexasPokerCMSDubbo.GetCMSClubAgentInfoResponse getCMSClubAgentInfo(
+          com.google.protobuf.RpcController controller,
+          com.texaspoker.moment.TexasPokerCMSDubbo.GetCMSClubAgentInfoRequest request)
+          throws com.google.protobuf.ServiceException {
+        return (com.texaspoker.moment.TexasPokerCMSDubbo.GetCMSClubAgentInfoResponse) channel.callBlockingMethod(
+          getDescriptor().getMethods().get(49),
+          controller,
+          request,
+          com.texaspoker.moment.TexasPokerCMSDubbo.GetCMSClubAgentInfoResponse.getDefaultInstance());
+      }
+
     }
 
     // @@protoc_insertion_point(class_scope:texaspoker.CMSService)
@@ -100224,6 +105282,16 @@ public final class TexasPokerCMSDubbo {
     com.google.protobuf.GeneratedMessage.FieldAccessorTable
       internal_static_texaspoker_ClubGameInfo_fieldAccessorTable;
   private static final com.google.protobuf.Descriptors.Descriptor
+    internal_static_texaspoker_CMSAgentRationDetail_descriptor;
+  private static
+    com.google.protobuf.GeneratedMessage.FieldAccessorTable
+      internal_static_texaspoker_CMSAgentRationDetail_fieldAccessorTable;
+  private static final com.google.protobuf.Descriptors.Descriptor
+    internal_static_texaspoker_ClubCMSUserCreditInfo_descriptor;
+  private static
+    com.google.protobuf.GeneratedMessage.FieldAccessorTable
+      internal_static_texaspoker_ClubCMSUserCreditInfo_fieldAccessorTable;
+  private static final com.google.protobuf.Descriptors.Descriptor
     internal_static_texaspoker_GetClubGameInfoRequest_descriptor;
   private static
     com.google.protobuf.GeneratedMessage.FieldAccessorTable
@@ -100423,6 +105491,26 @@ public final class TexasPokerCMSDubbo {
   private static
     com.google.protobuf.GeneratedMessage.FieldAccessorTable
       internal_static_texaspoker_DeleteCMSAgentUserResponse_fieldAccessorTable;
+  private static final com.google.protobuf.Descriptors.Descriptor
+    internal_static_texaspoker_SetCMSAgentRatioRequest_descriptor;
+  private static
+    com.google.protobuf.GeneratedMessage.FieldAccessorTable
+      internal_static_texaspoker_SetCMSAgentRatioRequest_fieldAccessorTable;
+  private static final com.google.protobuf.Descriptors.Descriptor
+    internal_static_texaspoker_SetCMSAgentRatioResponse_descriptor;
+  private static
+    com.google.protobuf.GeneratedMessage.FieldAccessorTable
+      internal_static_texaspoker_SetCMSAgentRatioResponse_fieldAccessorTable;
+  private static final com.google.protobuf.Descriptors.Descriptor
+    internal_static_texaspoker_GetCMSClubAgentInfoRequest_descriptor;
+  private static
+    com.google.protobuf.GeneratedMessage.FieldAccessorTable
+      internal_static_texaspoker_GetCMSClubAgentInfoRequest_fieldAccessorTable;
+  private static final com.google.protobuf.Descriptors.Descriptor
+    internal_static_texaspoker_GetCMSClubAgentInfoResponse_descriptor;
+  private static
+    com.google.protobuf.GeneratedMessage.FieldAccessorTable
+      internal_static_texaspoker_GetCMSClubAgentInfoResponse_fieldAccessorTable;
 
   public static com.google.protobuf.Descriptors.FileDescriptor
       getDescriptor() {
@@ -100669,235 +105757,258 @@ public final class TexasPokerCMSDubbo {
       "\034.texaspoker.LeagueInfoResult\"s\n\014ClubGam" +
       "eInfo\022.\n\rstCMSClubInfo\030\001 \001(\0132\027.texaspoke" +
       "r.CMSClubInfo\022\016\n\006lBuyin\030\002 \001(\003\022\017\n\007lProfit" +
-      "\030\003 \001(\003\022\022\n\nsClearTime\030\004 \001(\t\"K\n\026GetClubGam" +
-      "eInfoRequest\022\r\n\005iuuid\030\001 \002(\003\022\017\n\007lClubid\030\002" +
-      " \002(\003\022\021\n\tlLeagueid\030\003 \002(\003\"]\n\027GetClubGameIn",
-      "foResponse\022\020\n\010iErrCode\030\001 \002(\005\0220\n\016vClubGam" +
-      "eInfos\030\002 \003(\0132\030.texaspoker.ClubGameInfo\"s" +
-      "\n\027SetClubClearTimeRequest\022\014\n\004uuid\030\001 \002(\003\022" +
-      "\017\n\007lClubid\030\002 \002(\003\022\021\n\tlLeagueId\030\003 \001(\003\022\022\n\ns" +
-      "ClearTime\030\004 \001(\t\022\022\n\nlSetClubid\030\005 \001(\003\",\n\030S" +
-      "etClubClearTimeResponse\022\020\n\010iErrCode\030\001 \002(" +
-      "\005\"d\n\036SetDiamondToClubGemFundRequest\022\014\n\004u" +
-      "uid\030\001 \002(\003\022\021\n\tlLeagueId\030\002 \002(\003\022\017\n\007lClubId\030" +
-      "\003 \002(\003\022\020\n\010lDiamond\030\004 \002(\003\"3\n\037SetDiamondToC" +
-      "lubGemFundResponse\022\020\n\010iErrCode\030\001 \002(\005\"Y\n\024",
-      "GetCmsPotInfoRequest\022\r\n\005luuid\030\001 \001(\003\022\017\n\007l" +
-      "RoomID\030\002 \001(\003\022\017\n\007lClubID\030\003 \001(\003\022\020\n\010iPotTyp" +
-      "e\030\004 \001(\005\"i\n\025GetCmsPotInfoResponse\022\022\n\niErr" +
-      "orCode\030\001 \002(\005\022\020\n\010iPotType\030\002 \002(\005\022*\n\tstPotI" +
-      "nfo\030\003 \001(\0132\027.texaspoker.CMSPoolInfo\"\204\001\n\027U" +
-      "pdateCmsPotInfoRequest\022\014\n\004uuid\030\001 \001(\003\022\017\n\007" +
-      "lClubID\030\002 \001(\003\022\020\n\010iPotType\030\003 \001(\005\022\022\n\nlChan" +
-      "geNum\030\004 \001(\003\022\020\n\010lPotAnte\030\005 \001(\003\022\022\n\nlUpateT" +
-      "ime\030\006 \001(\003\"Z\n\030UpdateCmsPotInfoResponse\022\022\n" +
-      "\niErrorCode\030\001 \002(\005\022*\n\tstPotInfo\030\002 \001(\0132\027.t",
-      "exaspoker.CMSPoolInfo\"h\n\036SetCreditLeague" +
-      "ReDistriRequest\022\r\n\005lUuid\030\001 \002(\003\022\021\n\tlLeagu" +
-      "eID\030\002 \002(\003\022\020\n\010dUpRatio\030\003 \002(\001\022\022\n\ndDownRati" +
-      "o\030\004 \002(\001\"5\n\037SetCreditLeagueReDistriRespon" +
-      "se\022\022\n\niErrorCode\030\001 \002(\005\"U\n\035SetCreditClubD" +
-      "rawRatioRequest\022\r\n\005lUuid\030\001 \002(\003\022\021\n\tlLeagu" +
-      "eID\030\002 \002(\003\022\022\n\ndDrawRatio\030\003 \002(\001\"4\n\036SetCred" +
-      "itClubDrawRatioResponse\022\022\n\niErrorCode\030\001 " +
-      "\002(\005\"\200\001\n\030AddCreditClubCoinRequest\022\r\n\005lUui" +
-      "d\030\001 \002(\003\022\020\n\010lLeaguID\030\002 \002(\003\022\017\n\007lClubID\030\003 \002",
-      "(\003\022\014\n\004dNum\030\004 \002(\001\022\021\n\tsClubName\030\005 \001(\t\022\021\n\ts" +
-      "UserName\030\006 \001(\t\"_\n\031AddCreditClubCoinRespo" +
-      "nse\022\022\n\niErrorCode\030\001 \002(\005\022.\n\rstCMSClubInfo" +
-      "\030\002 \001(\0132\027.texaspoker.CMSClubInfo\"\224\001\n\030AddC" +
-      "reditUserCoinRequest\022\r\n\005lUuid\030\001 \002(\003\022\017\n\007l" +
-      "ClubID\030\002 \002(\003\022\014\n\004dNum\030\003 \002(\001\022\017\n\007lUserID\030\004 " +
-      "\002(\003\022\021\n\tsUserName\030\005 \001(\t\022\021\n\tsClubName\030\006 \001(" +
-      "\t\022\023\n\013sTargetName\030\007 \001(\t\"_\n\031AddCreditUserC" +
-      "oinResponse\022\022\n\niErrorCode\030\001 \002(\005\022.\n\rstCMS" +
-      "UserInfo\030\002 \001(\0132\027.texaspoker.CMSUserInfo\"",
-      "o\n\032AddCreditLeagueCoinRequest\022\r\n\005lUuid\030\001" +
-      " \002(\003\022\020\n\010lLeaguID\030\002 \002(\003\022\017\n\007lClubID\030\003 \002(\003\022" +
-      "\014\n\004dNum\030\004 \002(\001\022\021\n\tsClubName\030\005 \001(\t\"e\n\033AddC" +
-      "reditLeagueCoinResponse\022\022\n\niErrorCode\030\001 " +
-      "\002(\005\022\021\n\tlLeagueID\030\002 \001(\003\022\014\n\004dNum\030\003 \001(\001\022\021\n\t" +
-      "lDiamonds\030\004 \001(\003\"\251\001\n\033SetCreditClubPercent" +
-      "Request\022\r\n\005lUuid\030\001 \002(\003\022\021\n\tlLeagueID\030\002 \002(" +
-      "\003\022\017\n\007lClubID\030\003 \002(\003\022\024\n\014iPercentType\030\004 \001(\005" +
-      "\022\025\n\rdInsuranceNum\030\005 \001(\001\022\025\n\rdLeagueCrbNum" +
-      "\030\006 \001(\001\022\023\n\013dClubCrbNum\030\007 \001(\001\"b\n\034SetCredit",
-      "ClubPercentResponse\022\022\n\niErrorCode\030\001 \002(\005\022" +
-      ".\n\rstCMSClubInfo\030\002 \001(\0132\027.texaspoker.CMSC" +
-      "lubInfo\"t\n\034SetCreditClubMaxValueRequest\022" +
-      "\r\n\005lUuid\030\001 \002(\003\022\021\n\tlLeagueID\030\002 \002(\003\022\017\n\007lCl" +
-      "ubID\030\003 \002(\003\022\020\n\010iMaxType\030\004 \001(\005\022\017\n\007lMaxNum\030" +
-      "\005 \001(\003\"c\n\035SetCreditClubMaxValueResponse\022\022" +
-      "\n\niErrorCode\030\001 \002(\005\022.\n\rstCMSClubInfo\030\002 \001(" +
-      "\0132\027.texaspoker.CMSClubInfo\"b\n\026KnickCredi" +
-      "tClubRequest\022\r\n\005lUuid\030\001 \002(\003\022\021\n\tlLeagueID" +
-      "\030\002 \002(\003\022\017\n\007lClubID\030\003 \002(\003\022\025\n\rlTargetClubID",
-      "\030\004 \002(\003\"-\n\027KnickCreditClubResponse\022\022\n\niEr" +
-      "rorCode\030\001 \002(\005\"w\n\035SetCreditClubFrozenTagR" +
-      "equest\022\r\n\005lUuid\030\001 \002(\003\022\021\n\tlLeagueID\030\002 \002(\003" +
-      "\022\017\n\007lClubID\030\003 \002(\003\022\014\n\004iNum\030\004 \002(\005\022\025\n\rlTarg" +
-      "etClubID\030\005 \002(\003\"d\n\036SetCreditClubFrozenTag" +
-      "Response\022\022\n\niErrorCode\030\001 \002(\005\022.\n\rstCMSClu" +
-      "bInfo\030\002 \001(\0132\027.texaspoker.CMSClubInfo\"4\n!" +
-      "GetCreditClubClearTimeDataRequest\022\017\n\007lCl" +
-      "ubId\030\001 \002(\003\"~\n\"GetCreditClubClearTimeData" +
-      "Response\022\020\n\010iErrCode\030\001 \002(\005\022\031\n\021dIsusedCre",
-      "ditCoin\030\002 \002(\001\022\024\n\014dcurrentLose\030\003 \001(\001\022\025\n\rd" +
-      "currentBuyIn\030\004 \001(\001\"i\n\037GetCMSClubUserCred" +
-      "itInfoRequest\022\r\n\005lUuid\030\001 \002(\003\022\023\n\013lTargetU" +
-      "uid\030\002 \002(\003\022\021\n\tlLeagueID\030\003 \001(\003\022\017\n\007lClubID\030" +
-      "\004 \001(\003\"u\n GetCMSClubUserCreditInfoRespons" +
-      "e\022\020\n\010iErrCode\030\001 \002(\005\022?\n\024stClubUserCreditI" +
-      "nfo\030\002 \001(\0132!.texaspoker.ClubCMSUserCredit" +
-      "Info\">\n\032UpdateCMSClubStatusRequest\022\017\n\007lC" +
-      "lubID\030\001 \002(\003\022\017\n\007iStatus\030\002 \002(\005\"1\n\033UpdateCM" +
-      "SClubStatusResponse\022\022\n\niErrorCode\030\001 \002(\005\"",
-      "K\n\026SetCMSAgentUserRequest\022\014\n\004uuid\030\001 \002(\003\022" +
-      "\017\n\007lClubID\030\002 \002(\003\022\022\n\nlAgentUuid\030\003 \002(\003\"-\n\027" +
-      "SetCMSAgentUserResponse\022\022\n\niErrorCode\030\001 " +
-      "\002(\005\"g\n\030SetCMSUpAgentUserRequest\022\014\n\004uuid\030" +
-      "\001 \002(\003\022\017\n\007lClubID\030\002 \002(\003\022\022\n\nlAgentUuid\030\003 \002" +
-      "(\003\022\030\n\020vCMSDownlineUuid\030\004 \003(\003\"b\n\031SetCMSUp" +
-      "AgentUserResponse\022\022\n\niErrorCode\030\001 \002(\005\022\025\n" +
-      "\rvCMSFailUuids\030\002 \003(\003\022\032\n\022vCMSHaveAgentUui" +
-      "ds\030\003 \003(\003\"N\n\031DeleteCMSAgentUserRequest\022\014\n" +
-      "\004uuid\030\001 \002(\003\022\017\n\007lClubID\030\002 \002(\003\022\022\n\nlAgentUu",
-      "id\030\003 \002(\003\"0\n\032DeleteCMSAgentUserResponse\022\022" +
-      "\n\niErrorCode\030\001 \002(\005*c\n\031CMS_GAME_ROOM_SENI" +
-      "OR_TYPE\022 \n\034CMS_GAME_ROOM_SENIOR_TYPE_NO\020" +
-      "\000\022$\n CMS_GAME_ROOM_SENIOR_TYPE_NORMAL\020\001*" +
-      "\313\002\n\022CMS_GAME_ROOM_TYPE\022\030\n\024CMS_GAME_ROOM_" +
-      "NORMAL\020\001\022\025\n\021CMS_GAME_ROOM_SNG\020\002\022\"\n\036CMS_G" +
-      "AME_ROOM_NORMAL_INSURANCE\020\003\022\025\n\021CMS_GAME_" +
-      "ROOM_SIX\020\004\022\027\n\023CMS_GAME_ROOM_OMAHA\020\005\022!\n\035C" +
-      "MS_GAME_ROOM_OMAHA_INSURANCE\020\006\022\025\n\021CMS_GA" +
-      "ME_ROOM_OFC\020\t\022\034\n\030CMS_GAME_ROOM_SHORT_DEC",
-      "K\020\n\022&\n\"CMS_GAME_ROOM_SHORT_DECK_INSURANC" +
-      "E\020\013\022\025\n\021CMS_GAME_ROOM_CRB\020\014\022\031\n\025CMS_GAME_R" +
-      "OOM_COW_BOY\020\r*^\n\021CMS_SNG_ROOM_TYPE\022\021\n\rCM" +
-      "S_QUICK_SNG\020\001\022\022\n\016CMS_NORMAL_SNG\020\002\022\020\n\014CMS" +
-      "_LONG_SNG\020\003\022\020\n\014CMS_DEEP_SNG\020\004*\202\001\n\021CMS_OF" +
-      "C_ROOM_TYPE\022!\n\035CMS_OFC_PROGRESSIVE_MODE_" +
-      "NONE\020\001\022#\n\037CMS_OFC_PROGRESSIVE_MODE_SINGL" +
-      "E\020\002\022%\n!CMS_OFC_PROGRESSIVE_MODE_MULTIPLE" +
-      "\020\0032\236$\n\nCMSService\022W\n\016removeClubUser\022!.te" +
-      "xaspoker.RemoveClubUserRequest\032\".texaspo",
-      "ker.RemoveClubUserResponse\022N\n\013setClubFun" +
-      "d\022\036.texaspoker.SetClubFundRequest\032\037.texa" +
-      "spoker.SetClubFundResponse\022`\n\021getClubInv" +
-      "itation\022$.texaspoker.GetClubInvitationRe" +
-      "quest\032%.texaspoker.GetClubInvitationResp" +
-      "onse\022]\n\020acceptClubInvite\022#.texaspoker.Ac" +
-      "ceptClubInviteRequest\032$.texaspoker.Accep" +
-      "tClubInviteResponse\022W\n\016denyClubInvite\022!." +
-      "texaspoker.DenyClubInviteRequest\032\".texas" +
-      "poker.DenyClubInviteResponse\022Q\n\014getClubG",
-      "ames\022\037.texaspoker.GetClubGamesRequest\032 ." +
-      "texaspoker.GetClubGamesResponse\022i\n\024getGa" +
-      "meRoomBuyinInfo\022\'.texaspoker.GetGameRoom" +
-      "BuyinInfoRequest\032(.texaspoker.GetGameRoo" +
-      "mBuyinInfoResponse\022r\n\027getAllGameRoomBuyi" +
-      "nInfo\022*.texaspoker.GetAllGameRoomBuyinIn" +
-      "foRequest\032+.texaspoker.GetAllGameRoomBuy" +
-      "inInfoResponse\022N\n\013acceptBuyin\022\036.texaspok" +
-      "er.AcceptBuyinRequest\032\037.texaspoker.Accep" +
-      "tBuyinResponse\022H\n\tdenyBuyin\022\034.texaspoker",
-      ".DenyBuyinRequest\032\035.texaspoker.DenyBuyin" +
-      "Response\022Z\n\017getGameRoomInfo\022\".texaspoker" +
-      ".GetGameRoomInfoRequest\032#.texaspoker.Get" +
-      "GameRoomInfoResponse\022H\n\tuserLogin\022\034.texa" +
-      "spoker.UserLoginRequest\032\035.texaspoker.Use" +
-      "rLoginResponse\022c\n\022getUserCMSClubList\022%.t" +
-      "exaspoker.GetUserCMSClubListRequest\032&.te" +
-      "xaspoker.GetUserCMSClubListResponse\022f\n\023g" +
-      "etUserCMSClubLevel\022&.texaspoker.GetUserC" +
-      "MSClubLevelRequest\032\'.texaspoker.GetUserC",
-      "MSClubLevelResponse\022W\n\016createCuteClub\022!." +
-      "texaspoker.CreateCuteClubRequest\032\".texas" +
-      "poker.CreateCuteClubResponse\022K\n\ndeleteCl" +
-      "ub\022\035.texaspoker.DeleteClubRequest\032\036.texa" +
-      "spoker.DeleteClubResponse\022W\n\016getCMSUserI" +
-      "nfo\022!.texaspoker.GetCMSUserInfoRequest\032\"" +
-      ".texaspoker.GetCMSUserInfoResponse\022W\n\016ge" +
-      "tCMSClubInfo\022!.texaspoker.GetCMSClubInfo" +
-      "Request\032\".texaspoker.GetCMSClubInfoRespo" +
-      "nse\022c\n\022getCMSClubManagers\022%.texaspoker.G",
-      "etCMSClubManagersRequest\032&.texaspoker.Ge" +
-      "tCMSClubManagersResponse\022f\n\023setCMSClubUs" +
-      "erLevel\022&.texaspoker.SetCMSClubUserLevel" +
-      "Request\032\'.texaspoker.SetCMSClubUserLevel" +
-      "Response\022Z\n\017pushClubMessage\022\".texaspoker" +
-      ".PushClubMessageRequest\032#.texaspoker.Pus" +
-      "hClubMessageResponse\022f\n\023updateCMSClubSta" +
-      "tus\022&.texaspoker.UpdateCMSClubStatusRequ" +
-      "est\032\'.texaspoker.UpdateCMSClubStatusResp" +
-      "onse\022f\n\023confirmClubBuyLevel\022&.texaspoker",
-      ".ConfirmClubBuyLevelRequest\032\'.texaspoker" +
-      ".ConfirmClubBuyLevelResponse\022N\n\013addClubF" +
-      "und\022\036.texaspoker.AddClubFundRequest\032\037.te" +
-      "xaspoker.AddClubFundResponse\022o\n\026getCMSUs" +
-      "erInfoByShowid\022).texaspoker.GetCMSUserIn" +
-      "foByShowidRequest\032*.texaspoker.GetCMSUse" +
-      "rInfoByShowidResponse\022W\n\016setClubDiamond\022" +
-      "!.texaspoker.SetClubDiamondRequest\032\".tex" +
-      "aspoker.SetClubDiamondResponse\022K\n\nremark" +
-      "User\022\035.texaspoker.RemarkUserRequest\032\036.te",
-      "xaspoker.RemarkUserResponse\022N\n\013setUserIn" +
-      "fo\022\036.texaspoker.SetUserInfoRequest\032\037.tex" +
-      "aspoker.SetUserInfoResponse\022Z\n\017getClubGa" +
-      "meInfo\022\".texaspoker.GetClubGameInfoReque" +
-      "st\032#.texaspoker.GetClubGameInfoResponse\022" +
-      "]\n\020setClubClearTime\022#.texaspoker.SetClub" +
-      "ClearTimeRequest\032$.texaspoker.SetClubCle" +
-      "arTimeResponse\022T\n\rgetLeagueInfo\022 .texasp" +
-      "oker.GetLeagueInfoRequest\032!.texaspoker.G" +
-      "etLeagueInfoResponse\022r\n\027setDiamondToClub",
-      "GemFund\022*.texaspoker.SetDiamondToClubGem" +
-      "FundRequest\032+.texaspoker.SetDiamondToClu" +
-      "bGemFundResponse\022T\n\rgetCMSPotInfo\022 .texa" +
-      "spoker.GetCmsPotInfoRequest\032!.texaspoker" +
-      ".GetCmsPotInfoResponse\022]\n\020updateCMSPotIn" +
-      "fo\022#.texaspoker.UpdateCmsPotInfoRequest\032" +
-      "$.texaspoker.UpdateCmsPotInfoResponse\022r\n" +
-      "\027setCreditLeagueReDistri\022*.texaspoker.Se" +
-      "tCreditLeagueReDistriRequest\032+.texaspoke" +
-      "r.SetCreditLeagueReDistriResponse\022o\n\026set",
-      "CreditClubDrawRatio\022).texaspoker.SetCred" +
-      "itClubDrawRatioRequest\032*.texaspoker.SetC" +
-      "reditClubDrawRatioResponse\022`\n\021addCreditC" +
-      "lubCoin\022$.texaspoker.AddCreditClubCoinRe" +
-      "quest\032%.texaspoker.AddCreditClubCoinResp" +
-      "onse\022`\n\021addCreditUserCoin\022$.texaspoker.A" +
-      "ddCreditUserCoinRequest\032%.texaspoker.Add" +
-      "CreditUserCoinResponse\022i\n\024setCreditClubP" +
-      "ercent\022\'.texaspoker.SetCreditClubPercent" +
-      "Request\032(.texaspoker.SetCreditClubPercen",
-      "tResponse\022l\n\025setCreditClubMaxValue\022(.tex" +
-      "aspoker.SetCreditClubMaxValueRequest\032).t" +
-      "exaspoker.SetCreditClubMaxValueResponse\022" +
-      "Z\n\017knickCreditClub\022\".texaspoker.KnickCre" +
-      "ditClubRequest\032#.texaspoker.KnickCreditC" +
-      "lubResponse\022o\n\026setCreditClubFrozenTag\022)." +
-      "texaspoker.SetCreditClubFrozenTagRequest" +
-      "\032*.texaspoker.SetCreditClubFrozenTagResp" +
-      "onse\022{\n\032getCreditClubClearTimeData\022-.tex" +
-      "aspoker.GetCreditClubClearTimeDataReques",
-      "t\032..texaspoker.GetCreditClubClearTimeDat" +
-      "aResponse\022Z\n\017setCMSAgentUser\022\".texaspoke" +
-      "r.SetCMSAgentUserRequest\032#.texaspoker.Se" +
-      "tCMSAgentUserResponse\022`\n\021setCMSUpAgentUs" +
-      "er\022$.texaspoker.SetCMSUpAgentUserRequest" +
-      "\032%.texaspoker.SetCMSUpAgentUserResponse\022" +
-      "c\n\022deleteCMSAgentUser\022%.texaspoker.Delet" +
-      "eCMSAgentUserRequest\032&.texaspoker.Delete" +
-      "CMSAgentUserResponse\022u\n\030getCMSClubUserCr" +
-      "editInfo\022+.texaspoker.GetCMSClubUserCred",
-      "itInfoRequest\032,.texaspoker.GetCMSClubUse" +
-      "rCreditInfoResponse\022f\n\023addCreditLeagueCo" +
-      "in\022&.texaspoker.AddCreditLeagueCoinReque" +
-      "st\032\'.texaspoker.AddCreditLeagueCoinRespo" +
-      "nseB.\n\025com.texaspoker.momentB\022TexasPoker" +
-      "CMSDubbo\210\001\001"
+      "\030\003 \001(\003\022\022\n\nsClearTime\030\004 \001(\t\"v\n\024CMSAgentRa" +
+      "tionDetail\0221\n\teGameType\030\001 \001(\0162\036.texaspok" +
+      "er.CMS_GAME_ROOM_TYPE\022\022\n\ndBackRatio\030\002 \001(",
+      "\001\022\027\n\017dInsuranceRatio\030\003 \001(\001\"\337\001\n\025ClubCMSUs" +
+      "erCreditInfo\022\r\n\005lUuid\030\001 \001(\003\022\017\n\007lClubID\030\002" +
+      " \001(\003\022\026\n\016lCreditBalance\030\003 \001(\003\022\025\n\rlCreditI" +
+      "nGame\030\004 \001(\003\022\025\n\rlCreditFrozen\030\005 \001(\003\022\016\n\006bA" +
+      "gent\030\006 \001(\005\022\022\n\nlAgentUuid\030\007 \001(\003\022<\n\022eAgent" +
+      "RationDetail\030\010 \003(\0132 .texaspoker.CMSAgent" +
+      "RationDetail\"K\n\026GetClubGameInfoRequest\022\r" +
+      "\n\005iuuid\030\001 \002(\003\022\017\n\007lClubid\030\002 \002(\003\022\021\n\tlLeagu" +
+      "eid\030\003 \002(\003\"]\n\027GetClubGameInfoResponse\022\020\n\010" +
+      "iErrCode\030\001 \002(\005\0220\n\016vClubGameInfos\030\002 \003(\0132\030",
+      ".texaspoker.ClubGameInfo\"s\n\027SetClubClear" +
+      "TimeRequest\022\014\n\004uuid\030\001 \002(\003\022\017\n\007lClubid\030\002 \002" +
+      "(\003\022\021\n\tlLeagueId\030\003 \001(\003\022\022\n\nsClearTime\030\004 \001(" +
+      "\t\022\022\n\nlSetClubid\030\005 \001(\003\",\n\030SetClubClearTim" +
+      "eResponse\022\020\n\010iErrCode\030\001 \002(\005\"d\n\036SetDiamon" +
+      "dToClubGemFundRequest\022\014\n\004uuid\030\001 \002(\003\022\021\n\tl" +
+      "LeagueId\030\002 \002(\003\022\017\n\007lClubId\030\003 \002(\003\022\020\n\010lDiam" +
+      "ond\030\004 \002(\003\"3\n\037SetDiamondToClubGemFundResp" +
+      "onse\022\020\n\010iErrCode\030\001 \002(\005\"Y\n\024GetCmsPotInfoR" +
+      "equest\022\r\n\005luuid\030\001 \001(\003\022\017\n\007lRoomID\030\002 \001(\003\022\017",
+      "\n\007lClubID\030\003 \001(\003\022\020\n\010iPotType\030\004 \001(\005\"i\n\025Get" +
+      "CmsPotInfoResponse\022\022\n\niErrorCode\030\001 \002(\005\022\020" +
+      "\n\010iPotType\030\002 \002(\005\022*\n\tstPotInfo\030\003 \001(\0132\027.te" +
+      "xaspoker.CMSPoolInfo\"\204\001\n\027UpdateCmsPotInf" +
+      "oRequest\022\014\n\004uuid\030\001 \001(\003\022\017\n\007lClubID\030\002 \001(\003\022" +
+      "\020\n\010iPotType\030\003 \001(\005\022\022\n\nlChangeNum\030\004 \001(\003\022\020\n" +
+      "\010lPotAnte\030\005 \001(\003\022\022\n\nlUpateTime\030\006 \001(\003\"Z\n\030U" +
+      "pdateCmsPotInfoResponse\022\022\n\niErrorCode\030\001 " +
+      "\002(\005\022*\n\tstPotInfo\030\002 \001(\0132\027.texaspoker.CMSP" +
+      "oolInfo\"h\n\036SetCreditLeagueReDistriReques",
+      "t\022\r\n\005lUuid\030\001 \002(\003\022\021\n\tlLeagueID\030\002 \002(\003\022\020\n\010d" +
+      "UpRatio\030\003 \002(\001\022\022\n\ndDownRatio\030\004 \002(\001\"5\n\037Set" +
+      "CreditLeagueReDistriResponse\022\022\n\niErrorCo" +
+      "de\030\001 \002(\005\"U\n\035SetCreditClubDrawRatioReques" +
+      "t\022\r\n\005lUuid\030\001 \002(\003\022\021\n\tlLeagueID\030\002 \002(\003\022\022\n\nd" +
+      "DrawRatio\030\003 \002(\001\"4\n\036SetCreditClubDrawRati" +
+      "oResponse\022\022\n\niErrorCode\030\001 \002(\005\"\200\001\n\030AddCre" +
+      "ditClubCoinRequest\022\r\n\005lUuid\030\001 \002(\003\022\020\n\010lLe" +
+      "aguID\030\002 \002(\003\022\017\n\007lClubID\030\003 \002(\003\022\014\n\004dNum\030\004 \002" +
+      "(\001\022\021\n\tsClubName\030\005 \001(\t\022\021\n\tsUserName\030\006 \001(\t",
+      "\"_\n\031AddCreditClubCoinResponse\022\022\n\niErrorC" +
+      "ode\030\001 \002(\005\022.\n\rstCMSClubInfo\030\002 \001(\0132\027.texas" +
+      "poker.CMSClubInfo\"\224\001\n\030AddCreditUserCoinR" +
+      "equest\022\r\n\005lUuid\030\001 \002(\003\022\017\n\007lClubID\030\002 \002(\003\022\014" +
+      "\n\004dNum\030\003 \002(\001\022\017\n\007lUserID\030\004 \002(\003\022\021\n\tsUserNa" +
+      "me\030\005 \001(\t\022\021\n\tsClubName\030\006 \001(\t\022\023\n\013sTargetNa" +
+      "me\030\007 \001(\t\"_\n\031AddCreditUserCoinResponse\022\022\n" +
+      "\niErrorCode\030\001 \002(\005\022.\n\rstCMSUserInfo\030\002 \001(\013" +
+      "2\027.texaspoker.CMSUserInfo\"o\n\032AddCreditLe" +
+      "agueCoinRequest\022\r\n\005lUuid\030\001 \002(\003\022\020\n\010lLeagu",
+      "ID\030\002 \002(\003\022\017\n\007lClubID\030\003 \002(\003\022\014\n\004dNum\030\004 \002(\001\022" +
+      "\021\n\tsClubName\030\005 \001(\t\"e\n\033AddCreditLeagueCoi" +
+      "nResponse\022\022\n\niErrorCode\030\001 \002(\005\022\021\n\tlLeague" +
+      "ID\030\002 \001(\003\022\014\n\004dNum\030\003 \001(\001\022\021\n\tlDiamonds\030\004 \001(" +
+      "\003\"\251\001\n\033SetCreditClubPercentRequest\022\r\n\005lUu" +
+      "id\030\001 \002(\003\022\021\n\tlLeagueID\030\002 \002(\003\022\017\n\007lClubID\030\003" +
+      " \002(\003\022\024\n\014iPercentType\030\004 \001(\005\022\025\n\rdInsurance" +
+      "Num\030\005 \001(\001\022\025\n\rdLeagueCrbNum\030\006 \001(\001\022\023\n\013dClu" +
+      "bCrbNum\030\007 \001(\001\"b\n\034SetCreditClubPercentRes" +
+      "ponse\022\022\n\niErrorCode\030\001 \002(\005\022.\n\rstCMSClubIn",
+      "fo\030\002 \001(\0132\027.texaspoker.CMSClubInfo\"t\n\034Set" +
+      "CreditClubMaxValueRequest\022\r\n\005lUuid\030\001 \002(\003" +
+      "\022\021\n\tlLeagueID\030\002 \002(\003\022\017\n\007lClubID\030\003 \002(\003\022\020\n\010" +
+      "iMaxType\030\004 \001(\005\022\017\n\007lMaxNum\030\005 \001(\003\"c\n\035SetCr" +
+      "editClubMaxValueResponse\022\022\n\niErrorCode\030\001" +
+      " \002(\005\022.\n\rstCMSClubInfo\030\002 \001(\0132\027.texaspoker" +
+      ".CMSClubInfo\"b\n\026KnickCreditClubRequest\022\r" +
+      "\n\005lUuid\030\001 \002(\003\022\021\n\tlLeagueID\030\002 \002(\003\022\017\n\007lClu" +
+      "bID\030\003 \002(\003\022\025\n\rlTargetClubID\030\004 \002(\003\"-\n\027Knic" +
+      "kCreditClubResponse\022\022\n\niErrorCode\030\001 \002(\005\"",
+      "w\n\035SetCreditClubFrozenTagRequest\022\r\n\005lUui" +
+      "d\030\001 \002(\003\022\021\n\tlLeagueID\030\002 \002(\003\022\017\n\007lClubID\030\003 " +
+      "\002(\003\022\014\n\004iNum\030\004 \002(\005\022\025\n\rlTargetClubID\030\005 \002(\003" +
+      "\"d\n\036SetCreditClubFrozenTagResponse\022\022\n\niE" +
+      "rrorCode\030\001 \002(\005\022.\n\rstCMSClubInfo\030\002 \001(\0132\027." +
+      "texaspoker.CMSClubInfo\"4\n!GetCreditClubC" +
+      "learTimeDataRequest\022\017\n\007lClubId\030\001 \002(\003\"~\n\"" +
+      "GetCreditClubClearTimeDataResponse\022\020\n\010iE" +
+      "rrCode\030\001 \002(\005\022\031\n\021dIsusedCreditCoin\030\002 \002(\001\022" +
+      "\024\n\014dcurrentLose\030\003 \001(\001\022\025\n\rdcurrentBuyIn\030\004",
+      " \001(\001\"i\n\037GetCMSClubUserCreditInfoRequest\022" +
+      "\r\n\005lUuid\030\001 \002(\003\022\023\n\013lTargetUuid\030\002 \002(\003\022\021\n\tl" +
+      "LeagueID\030\003 \001(\003\022\017\n\007lClubID\030\004 \001(\003\"u\n GetCM" +
+      "SClubUserCreditInfoResponse\022\020\n\010iErrCode\030" +
+      "\001 \002(\005\022?\n\024stClubUserCreditInfo\030\002 \001(\0132!.te" +
+      "xaspoker.ClubCMSUserCreditInfo\">\n\032Update" +
+      "CMSClubStatusRequest\022\017\n\007lClubID\030\001 \002(\003\022\017\n" +
+      "\007iStatus\030\002 \002(\005\"1\n\033UpdateCMSClubStatusRes" +
+      "ponse\022\022\n\niErrorCode\030\001 \002(\005\"K\n\026SetCMSAgent" +
+      "UserRequest\022\014\n\004uuid\030\001 \002(\003\022\017\n\007lClubID\030\002 \002",
+      "(\003\022\022\n\nlAgentUuid\030\003 \002(\003\"-\n\027SetCMSAgentUse" +
+      "rResponse\022\022\n\niErrorCode\030\001 \002(\005\"g\n\030SetCMSU" +
+      "pAgentUserRequest\022\014\n\004uuid\030\001 \002(\003\022\017\n\007lClub" +
+      "ID\030\002 \002(\003\022\022\n\nlAgentUuid\030\003 \002(\003\022\030\n\020vCMSDown" +
+      "lineUuid\030\004 \003(\003\"b\n\031SetCMSUpAgentUserRespo" +
+      "nse\022\022\n\niErrorCode\030\001 \002(\005\022\025\n\rvCMSFailUuids" +
+      "\030\002 \003(\003\022\032\n\022vCMSHaveAgentUuids\030\003 \003(\003\"N\n\031De" +
+      "leteCMSAgentUserRequest\022\014\n\004uuid\030\001 \002(\003\022\017\n" +
+      "\007lClubID\030\002 \002(\003\022\022\n\nlAgentUuid\030\003 \002(\003\"0\n\032De" +
+      "leteCMSAgentUserResponse\022\022\n\niErrorCode\030\001",
+      " \002(\005\"\202\001\n\027SetCMSAgentRatioRequest\022\020\n\010lAge" +
+      "ntID\030\001 \002(\003\022\017\n\007lClubID\030\002 \002(\003\022\021\n\tlLeagueID" +
+      "\030\003 \001(\003\0221\n\007vDetail\030\004 \003(\0132 .texaspoker.CMS" +
+      "AgentRationDetail\".\n\030SetCMSAgentRatioRes" +
+      "ponse\022\022\n\niErrorCode\030\001 \002(\005\"R\n\032GetCMSClubA" +
+      "gentInfoRequest\022\020\n\010lAgentId\030\001 \002(\003\022\021\n\tlLe" +
+      "agueID\030\002 \001(\003\022\017\n\007lClubID\030\003 \001(\003\"q\n\033GetCMSC" +
+      "lubAgentInfoResponse\022\022\n\niErrorCode\030\001 \002(\005" +
+      "\022>\n\023stClubUserCrditInfo\030\002 \001(\0132!.texaspok" +
+      "er.ClubCMSUserCreditInfo*c\n\031CMS_GAME_ROO",
+      "M_SENIOR_TYPE\022 \n\034CMS_GAME_ROOM_SENIOR_TY" +
+      "PE_NO\020\000\022$\n CMS_GAME_ROOM_SENIOR_TYPE_NOR" +
+      "MAL\020\001*\313\002\n\022CMS_GAME_ROOM_TYPE\022\030\n\024CMS_GAME" +
+      "_ROOM_NORMAL\020\001\022\025\n\021CMS_GAME_ROOM_SNG\020\002\022\"\n" +
+      "\036CMS_GAME_ROOM_NORMAL_INSURANCE\020\003\022\025\n\021CMS" +
+      "_GAME_ROOM_SIX\020\004\022\027\n\023CMS_GAME_ROOM_OMAHA\020" +
+      "\005\022!\n\035CMS_GAME_ROOM_OMAHA_INSURANCE\020\006\022\025\n\021" +
+      "CMS_GAME_ROOM_OFC\020\t\022\034\n\030CMS_GAME_ROOM_SHO" +
+      "RT_DECK\020\n\022&\n\"CMS_GAME_ROOM_SHORT_DECK_IN" +
+      "SURANCE\020\013\022\025\n\021CMS_GAME_ROOM_CRB\020\014\022\031\n\025CMS_",
+      "GAME_ROOM_COW_BOY\020\r*^\n\021CMS_SNG_ROOM_TYPE" +
+      "\022\021\n\rCMS_QUICK_SNG\020\001\022\022\n\016CMS_NORMAL_SNG\020\002\022" +
+      "\020\n\014CMS_LONG_SNG\020\003\022\020\n\014CMS_DEEP_SNG\020\004*\202\001\n\021" +
+      "CMS_OFC_ROOM_TYPE\022!\n\035CMS_OFC_PROGRESSIVE" +
+      "_MODE_NONE\020\001\022#\n\037CMS_OFC_PROGRESSIVE_MODE" +
+      "_SINGLE\020\002\022%\n!CMS_OFC_PROGRESSIVE_MODE_MU" +
+      "LTIPLE\020\0032\345%\n\nCMSService\022W\n\016removeClubUse" +
+      "r\022!.texaspoker.RemoveClubUserRequest\032\".t" +
+      "exaspoker.RemoveClubUserResponse\022N\n\013setC" +
+      "lubFund\022\036.texaspoker.SetClubFundRequest\032",
+      "\037.texaspoker.SetClubFundResponse\022`\n\021getC" +
+      "lubInvitation\022$.texaspoker.GetClubInvita" +
+      "tionRequest\032%.texaspoker.GetClubInvitati" +
+      "onResponse\022]\n\020acceptClubInvite\022#.texaspo" +
+      "ker.AcceptClubInviteRequest\032$.texaspoker" +
+      ".AcceptClubInviteResponse\022W\n\016denyClubInv" +
+      "ite\022!.texaspoker.DenyClubInviteRequest\032\"" +
+      ".texaspoker.DenyClubInviteResponse\022Q\n\014ge" +
+      "tClubGames\022\037.texaspoker.GetClubGamesRequ" +
+      "est\032 .texaspoker.GetClubGamesResponse\022i\n",
+      "\024getGameRoomBuyinInfo\022\'.texaspoker.GetGa" +
+      "meRoomBuyinInfoRequest\032(.texaspoker.GetG" +
+      "ameRoomBuyinInfoResponse\022r\n\027getAllGameRo" +
+      "omBuyinInfo\022*.texaspoker.GetAllGameRoomB" +
+      "uyinInfoRequest\032+.texaspoker.GetAllGameR" +
+      "oomBuyinInfoResponse\022N\n\013acceptBuyin\022\036.te" +
+      "xaspoker.AcceptBuyinRequest\032\037.texaspoker" +
+      ".AcceptBuyinResponse\022H\n\tdenyBuyin\022\034.texa" +
+      "spoker.DenyBuyinRequest\032\035.texaspoker.Den" +
+      "yBuyinResponse\022Z\n\017getGameRoomInfo\022\".texa",
+      "spoker.GetGameRoomInfoRequest\032#.texaspok" +
+      "er.GetGameRoomInfoResponse\022H\n\tuserLogin\022" +
+      "\034.texaspoker.UserLoginRequest\032\035.texaspok" +
+      "er.UserLoginResponse\022c\n\022getUserCMSClubLi" +
+      "st\022%.texaspoker.GetUserCMSClubListReques" +
+      "t\032&.texaspoker.GetUserCMSClubListRespons" +
+      "e\022f\n\023getUserCMSClubLevel\022&.texaspoker.Ge" +
+      "tUserCMSClubLevelRequest\032\'.texaspoker.Ge" +
+      "tUserCMSClubLevelResponse\022W\n\016createCuteC" +
+      "lub\022!.texaspoker.CreateCuteClubRequest\032\"",
+      ".texaspoker.CreateCuteClubResponse\022K\n\nde" +
+      "leteClub\022\035.texaspoker.DeleteClubRequest\032" +
+      "\036.texaspoker.DeleteClubResponse\022W\n\016getCM" +
+      "SUserInfo\022!.texaspoker.GetCMSUserInfoReq" +
+      "uest\032\".texaspoker.GetCMSUserInfoResponse" +
+      "\022W\n\016getCMSClubInfo\022!.texaspoker.GetCMSCl" +
+      "ubInfoRequest\032\".texaspoker.GetCMSClubInf" +
+      "oResponse\022c\n\022getCMSClubManagers\022%.texasp" +
+      "oker.GetCMSClubManagersRequest\032&.texaspo" +
+      "ker.GetCMSClubManagersResponse\022f\n\023setCMS",
+      "ClubUserLevel\022&.texaspoker.SetCMSClubUse" +
+      "rLevelRequest\032\'.texaspoker.SetCMSClubUse" +
+      "rLevelResponse\022Z\n\017pushClubMessage\022\".texa" +
+      "spoker.PushClubMessageRequest\032#.texaspok" +
+      "er.PushClubMessageResponse\022f\n\023updateCMSC" +
+      "lubStatus\022&.texaspoker.UpdateCMSClubStat" +
+      "usRequest\032\'.texaspoker.UpdateCMSClubStat" +
+      "usResponse\022f\n\023confirmClubBuyLevel\022&.texa" +
+      "spoker.ConfirmClubBuyLevelRequest\032\'.texa" +
+      "spoker.ConfirmClubBuyLevelResponse\022N\n\013ad",
+      "dClubFund\022\036.texaspoker.AddClubFundReques" +
+      "t\032\037.texaspoker.AddClubFundResponse\022o\n\026ge" +
+      "tCMSUserInfoByShowid\022).texaspoker.GetCMS" +
+      "UserInfoByShowidRequest\032*.texaspoker.Get" +
+      "CMSUserInfoByShowidResponse\022W\n\016setClubDi" +
+      "amond\022!.texaspoker.SetClubDiamondRequest" +
+      "\032\".texaspoker.SetClubDiamondResponse\022K\n\n" +
+      "remarkUser\022\035.texaspoker.RemarkUserReques" +
+      "t\032\036.texaspoker.RemarkUserResponse\022N\n\013set" +
+      "UserInfo\022\036.texaspoker.SetUserInfoRequest",
+      "\032\037.texaspoker.SetUserInfoResponse\022Z\n\017get" +
+      "ClubGameInfo\022\".texaspoker.GetClubGameInf" +
+      "oRequest\032#.texaspoker.GetClubGameInfoRes" +
+      "ponse\022]\n\020setClubClearTime\022#.texaspoker.S" +
+      "etClubClearTimeRequest\032$.texaspoker.SetC" +
+      "lubClearTimeResponse\022T\n\rgetLeagueInfo\022 ." +
+      "texaspoker.GetLeagueInfoRequest\032!.texasp" +
+      "oker.GetLeagueInfoResponse\022r\n\027setDiamond" +
+      "ToClubGemFund\022*.texaspoker.SetDiamondToC" +
+      "lubGemFundRequest\032+.texaspoker.SetDiamon",
+      "dToClubGemFundResponse\022T\n\rgetCMSPotInfo\022" +
+      " .texaspoker.GetCmsPotInfoRequest\032!.texa" +
+      "spoker.GetCmsPotInfoResponse\022]\n\020updateCM" +
+      "SPotInfo\022#.texaspoker.UpdateCmsPotInfoRe" +
+      "quest\032$.texaspoker.UpdateCmsPotInfoRespo" +
+      "nse\022r\n\027setCreditLeagueReDistri\022*.texaspo" +
+      "ker.SetCreditLeagueReDistriRequest\032+.tex" +
+      "aspoker.SetCreditLeagueReDistriResponse\022" +
+      "o\n\026setCreditClubDrawRatio\022).texaspoker.S" +
+      "etCreditClubDrawRatioRequest\032*.texaspoke",
+      "r.SetCreditClubDrawRatioResponse\022`\n\021addC" +
+      "reditClubCoin\022$.texaspoker.AddCreditClub" +
+      "CoinRequest\032%.texaspoker.AddCreditClubCo" +
+      "inResponse\022`\n\021addCreditUserCoin\022$.texasp" +
+      "oker.AddCreditUserCoinRequest\032%.texaspok" +
+      "er.AddCreditUserCoinResponse\022i\n\024setCredi" +
+      "tClubPercent\022\'.texaspoker.SetCreditClubP" +
+      "ercentRequest\032(.texaspoker.SetCreditClub" +
+      "PercentResponse\022l\n\025setCreditClubMaxValue" +
+      "\022(.texaspoker.SetCreditClubMaxValueReque",
+      "st\032).texaspoker.SetCreditClubMaxValueRes" +
+      "ponse\022Z\n\017knickCreditClub\022\".texaspoker.Kn" +
+      "ickCreditClubRequest\032#.texaspoker.KnickC" +
+      "reditClubResponse\022o\n\026setCreditClubFrozen" +
+      "Tag\022).texaspoker.SetCreditClubFrozenTagR" +
+      "equest\032*.texaspoker.SetCreditClubFrozenT" +
+      "agResponse\022{\n\032getCreditClubClearTimeData" +
+      "\022-.texaspoker.GetCreditClubClearTimeData" +
+      "Request\032..texaspoker.GetCreditClubClearT" +
+      "imeDataResponse\022Z\n\017setCMSAgentUser\022\".tex",
+      "aspoker.SetCMSAgentUserRequest\032#.texaspo" +
+      "ker.SetCMSAgentUserResponse\022`\n\021setCMSUpA" +
+      "gentUser\022$.texaspoker.SetCMSUpAgentUserR" +
+      "equest\032%.texaspoker.SetCMSUpAgentUserRes" +
+      "ponse\022c\n\022deleteCMSAgentUser\022%.texaspoker" +
+      ".DeleteCMSAgentUserRequest\032&.texaspoker." +
+      "DeleteCMSAgentUserResponse\022u\n\030getCMSClub" +
+      "UserCreditInfo\022+.texaspoker.GetCMSClubUs" +
+      "erCreditInfoRequest\032,.texaspoker.GetCMSC" +
+      "lubUserCreditInfoResponse\022f\n\023addCreditLe",
+      "agueCoin\022&.texaspoker.AddCreditLeagueCoi" +
+      "nRequest\032\'.texaspoker.AddCreditLeagueCoi" +
+      "nResponse\022]\n\020getCMSAgentRatio\022#.texaspok" +
+      "er.SetCMSAgentRatioRequest\032$.texaspoker." +
+      "SetCMSAgentRatioResponse\022f\n\023getCMSClubAg" +
+      "entInfo\022&.texaspoker.GetCMSClubAgentInfo" +
+      "Request\032\'.texaspoker.GetCMSClubAgentInfo" +
+      "ResponseB.\n\025com.texaspoker.momentB\022Texas" +
+      "PokerCMSDubbo\210\001\001"
     };
     com.google.protobuf.Descriptors.FileDescriptor.InternalDescriptorAssigner assigner =
         new com.google.protobuf.Descriptors.FileDescriptor.    InternalDescriptorAssigner() {
@@ -101314,246 +106425,282 @@ public final class TexasPokerCMSDubbo {
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_texaspoker_ClubGameInfo_descriptor,
         new java.lang.String[] { "StCMSClubInfo", "LBuyin", "LProfit", "SClearTime", });
-    internal_static_texaspoker_GetClubGameInfoRequest_descriptor =
+    internal_static_texaspoker_CMSAgentRationDetail_descriptor =
       getDescriptor().getMessageTypes().get(67);
+    internal_static_texaspoker_CMSAgentRationDetail_fieldAccessorTable = new
+      com.google.protobuf.GeneratedMessage.FieldAccessorTable(
+        internal_static_texaspoker_CMSAgentRationDetail_descriptor,
+        new java.lang.String[] { "EGameType", "DBackRatio", "DInsuranceRatio", });
+    internal_static_texaspoker_ClubCMSUserCreditInfo_descriptor =
+      getDescriptor().getMessageTypes().get(68);
+    internal_static_texaspoker_ClubCMSUserCreditInfo_fieldAccessorTable = new
+      com.google.protobuf.GeneratedMessage.FieldAccessorTable(
+        internal_static_texaspoker_ClubCMSUserCreditInfo_descriptor,
+        new java.lang.String[] { "LUuid", "LClubID", "LCreditBalance", "LCreditInGame", "LCreditFrozen", "BAgent", "LAgentUuid", "EAgentRationDetail", });
+    internal_static_texaspoker_GetClubGameInfoRequest_descriptor =
+      getDescriptor().getMessageTypes().get(69);
     internal_static_texaspoker_GetClubGameInfoRequest_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_texaspoker_GetClubGameInfoRequest_descriptor,
         new java.lang.String[] { "Iuuid", "LClubid", "LLeagueid", });
     internal_static_texaspoker_GetClubGameInfoResponse_descriptor =
-      getDescriptor().getMessageTypes().get(68);
+      getDescriptor().getMessageTypes().get(70);
     internal_static_texaspoker_GetClubGameInfoResponse_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_texaspoker_GetClubGameInfoResponse_descriptor,
         new java.lang.String[] { "IErrCode", "VClubGameInfos", });
     internal_static_texaspoker_SetClubClearTimeRequest_descriptor =
-      getDescriptor().getMessageTypes().get(69);
+      getDescriptor().getMessageTypes().get(71);
     internal_static_texaspoker_SetClubClearTimeRequest_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_texaspoker_SetClubClearTimeRequest_descriptor,
         new java.lang.String[] { "Uuid", "LClubid", "LLeagueId", "SClearTime", "LSetClubid", });
     internal_static_texaspoker_SetClubClearTimeResponse_descriptor =
-      getDescriptor().getMessageTypes().get(70);
+      getDescriptor().getMessageTypes().get(72);
     internal_static_texaspoker_SetClubClearTimeResponse_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_texaspoker_SetClubClearTimeResponse_descriptor,
         new java.lang.String[] { "IErrCode", });
     internal_static_texaspoker_SetDiamondToClubGemFundRequest_descriptor =
-      getDescriptor().getMessageTypes().get(71);
+      getDescriptor().getMessageTypes().get(73);
     internal_static_texaspoker_SetDiamondToClubGemFundRequest_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_texaspoker_SetDiamondToClubGemFundRequest_descriptor,
         new java.lang.String[] { "Uuid", "LLeagueId", "LClubId", "LDiamond", });
     internal_static_texaspoker_SetDiamondToClubGemFundResponse_descriptor =
-      getDescriptor().getMessageTypes().get(72);
+      getDescriptor().getMessageTypes().get(74);
     internal_static_texaspoker_SetDiamondToClubGemFundResponse_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_texaspoker_SetDiamondToClubGemFundResponse_descriptor,
         new java.lang.String[] { "IErrCode", });
     internal_static_texaspoker_GetCmsPotInfoRequest_descriptor =
-      getDescriptor().getMessageTypes().get(73);
+      getDescriptor().getMessageTypes().get(75);
     internal_static_texaspoker_GetCmsPotInfoRequest_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_texaspoker_GetCmsPotInfoRequest_descriptor,
         new java.lang.String[] { "Luuid", "LRoomID", "LClubID", "IPotType", });
     internal_static_texaspoker_GetCmsPotInfoResponse_descriptor =
-      getDescriptor().getMessageTypes().get(74);
+      getDescriptor().getMessageTypes().get(76);
     internal_static_texaspoker_GetCmsPotInfoResponse_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_texaspoker_GetCmsPotInfoResponse_descriptor,
         new java.lang.String[] { "IErrorCode", "IPotType", "StPotInfo", });
     internal_static_texaspoker_UpdateCmsPotInfoRequest_descriptor =
-      getDescriptor().getMessageTypes().get(75);
+      getDescriptor().getMessageTypes().get(77);
     internal_static_texaspoker_UpdateCmsPotInfoRequest_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_texaspoker_UpdateCmsPotInfoRequest_descriptor,
         new java.lang.String[] { "Uuid", "LClubID", "IPotType", "LChangeNum", "LPotAnte", "LUpateTime", });
     internal_static_texaspoker_UpdateCmsPotInfoResponse_descriptor =
-      getDescriptor().getMessageTypes().get(76);
+      getDescriptor().getMessageTypes().get(78);
     internal_static_texaspoker_UpdateCmsPotInfoResponse_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_texaspoker_UpdateCmsPotInfoResponse_descriptor,
         new java.lang.String[] { "IErrorCode", "StPotInfo", });
     internal_static_texaspoker_SetCreditLeagueReDistriRequest_descriptor =
-      getDescriptor().getMessageTypes().get(77);
+      getDescriptor().getMessageTypes().get(79);
     internal_static_texaspoker_SetCreditLeagueReDistriRequest_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_texaspoker_SetCreditLeagueReDistriRequest_descriptor,
         new java.lang.String[] { "LUuid", "LLeagueID", "DUpRatio", "DDownRatio", });
     internal_static_texaspoker_SetCreditLeagueReDistriResponse_descriptor =
-      getDescriptor().getMessageTypes().get(78);
+      getDescriptor().getMessageTypes().get(80);
     internal_static_texaspoker_SetCreditLeagueReDistriResponse_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_texaspoker_SetCreditLeagueReDistriResponse_descriptor,
         new java.lang.String[] { "IErrorCode", });
     internal_static_texaspoker_SetCreditClubDrawRatioRequest_descriptor =
-      getDescriptor().getMessageTypes().get(79);
+      getDescriptor().getMessageTypes().get(81);
     internal_static_texaspoker_SetCreditClubDrawRatioRequest_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_texaspoker_SetCreditClubDrawRatioRequest_descriptor,
         new java.lang.String[] { "LUuid", "LLeagueID", "DDrawRatio", });
     internal_static_texaspoker_SetCreditClubDrawRatioResponse_descriptor =
-      getDescriptor().getMessageTypes().get(80);
+      getDescriptor().getMessageTypes().get(82);
     internal_static_texaspoker_SetCreditClubDrawRatioResponse_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_texaspoker_SetCreditClubDrawRatioResponse_descriptor,
         new java.lang.String[] { "IErrorCode", });
     internal_static_texaspoker_AddCreditClubCoinRequest_descriptor =
-      getDescriptor().getMessageTypes().get(81);
+      getDescriptor().getMessageTypes().get(83);
     internal_static_texaspoker_AddCreditClubCoinRequest_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_texaspoker_AddCreditClubCoinRequest_descriptor,
         new java.lang.String[] { "LUuid", "LLeaguID", "LClubID", "DNum", "SClubName", "SUserName", });
     internal_static_texaspoker_AddCreditClubCoinResponse_descriptor =
-      getDescriptor().getMessageTypes().get(82);
+      getDescriptor().getMessageTypes().get(84);
     internal_static_texaspoker_AddCreditClubCoinResponse_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_texaspoker_AddCreditClubCoinResponse_descriptor,
         new java.lang.String[] { "IErrorCode", "StCMSClubInfo", });
     internal_static_texaspoker_AddCreditUserCoinRequest_descriptor =
-      getDescriptor().getMessageTypes().get(83);
+      getDescriptor().getMessageTypes().get(85);
     internal_static_texaspoker_AddCreditUserCoinRequest_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_texaspoker_AddCreditUserCoinRequest_descriptor,
         new java.lang.String[] { "LUuid", "LClubID", "DNum", "LUserID", "SUserName", "SClubName", "STargetName", });
     internal_static_texaspoker_AddCreditUserCoinResponse_descriptor =
-      getDescriptor().getMessageTypes().get(84);
+      getDescriptor().getMessageTypes().get(86);
     internal_static_texaspoker_AddCreditUserCoinResponse_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_texaspoker_AddCreditUserCoinResponse_descriptor,
         new java.lang.String[] { "IErrorCode", "StCMSUserInfo", });
     internal_static_texaspoker_AddCreditLeagueCoinRequest_descriptor =
-      getDescriptor().getMessageTypes().get(85);
+      getDescriptor().getMessageTypes().get(87);
     internal_static_texaspoker_AddCreditLeagueCoinRequest_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_texaspoker_AddCreditLeagueCoinRequest_descriptor,
         new java.lang.String[] { "LUuid", "LLeaguID", "LClubID", "DNum", "SClubName", });
     internal_static_texaspoker_AddCreditLeagueCoinResponse_descriptor =
-      getDescriptor().getMessageTypes().get(86);
+      getDescriptor().getMessageTypes().get(88);
     internal_static_texaspoker_AddCreditLeagueCoinResponse_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_texaspoker_AddCreditLeagueCoinResponse_descriptor,
         new java.lang.String[] { "IErrorCode", "LLeagueID", "DNum", "LDiamonds", });
     internal_static_texaspoker_SetCreditClubPercentRequest_descriptor =
-      getDescriptor().getMessageTypes().get(87);
+      getDescriptor().getMessageTypes().get(89);
     internal_static_texaspoker_SetCreditClubPercentRequest_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_texaspoker_SetCreditClubPercentRequest_descriptor,
         new java.lang.String[] { "LUuid", "LLeagueID", "LClubID", "IPercentType", "DInsuranceNum", "DLeagueCrbNum", "DClubCrbNum", });
     internal_static_texaspoker_SetCreditClubPercentResponse_descriptor =
-      getDescriptor().getMessageTypes().get(88);
+      getDescriptor().getMessageTypes().get(90);
     internal_static_texaspoker_SetCreditClubPercentResponse_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_texaspoker_SetCreditClubPercentResponse_descriptor,
         new java.lang.String[] { "IErrorCode", "StCMSClubInfo", });
     internal_static_texaspoker_SetCreditClubMaxValueRequest_descriptor =
-      getDescriptor().getMessageTypes().get(89);
+      getDescriptor().getMessageTypes().get(91);
     internal_static_texaspoker_SetCreditClubMaxValueRequest_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_texaspoker_SetCreditClubMaxValueRequest_descriptor,
         new java.lang.String[] { "LUuid", "LLeagueID", "LClubID", "IMaxType", "LMaxNum", });
     internal_static_texaspoker_SetCreditClubMaxValueResponse_descriptor =
-      getDescriptor().getMessageTypes().get(90);
+      getDescriptor().getMessageTypes().get(92);
     internal_static_texaspoker_SetCreditClubMaxValueResponse_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_texaspoker_SetCreditClubMaxValueResponse_descriptor,
         new java.lang.String[] { "IErrorCode", "StCMSClubInfo", });
     internal_static_texaspoker_KnickCreditClubRequest_descriptor =
-      getDescriptor().getMessageTypes().get(91);
+      getDescriptor().getMessageTypes().get(93);
     internal_static_texaspoker_KnickCreditClubRequest_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_texaspoker_KnickCreditClubRequest_descriptor,
         new java.lang.String[] { "LUuid", "LLeagueID", "LClubID", "LTargetClubID", });
     internal_static_texaspoker_KnickCreditClubResponse_descriptor =
-      getDescriptor().getMessageTypes().get(92);
+      getDescriptor().getMessageTypes().get(94);
     internal_static_texaspoker_KnickCreditClubResponse_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_texaspoker_KnickCreditClubResponse_descriptor,
         new java.lang.String[] { "IErrorCode", });
     internal_static_texaspoker_SetCreditClubFrozenTagRequest_descriptor =
-      getDescriptor().getMessageTypes().get(93);
+      getDescriptor().getMessageTypes().get(95);
     internal_static_texaspoker_SetCreditClubFrozenTagRequest_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_texaspoker_SetCreditClubFrozenTagRequest_descriptor,
         new java.lang.String[] { "LUuid", "LLeagueID", "LClubID", "INum", "LTargetClubID", });
     internal_static_texaspoker_SetCreditClubFrozenTagResponse_descriptor =
-      getDescriptor().getMessageTypes().get(94);
+      getDescriptor().getMessageTypes().get(96);
     internal_static_texaspoker_SetCreditClubFrozenTagResponse_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_texaspoker_SetCreditClubFrozenTagResponse_descriptor,
         new java.lang.String[] { "IErrorCode", "StCMSClubInfo", });
     internal_static_texaspoker_GetCreditClubClearTimeDataRequest_descriptor =
-      getDescriptor().getMessageTypes().get(95);
+      getDescriptor().getMessageTypes().get(97);
     internal_static_texaspoker_GetCreditClubClearTimeDataRequest_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_texaspoker_GetCreditClubClearTimeDataRequest_descriptor,
         new java.lang.String[] { "LClubId", });
     internal_static_texaspoker_GetCreditClubClearTimeDataResponse_descriptor =
-      getDescriptor().getMessageTypes().get(96);
+      getDescriptor().getMessageTypes().get(98);
     internal_static_texaspoker_GetCreditClubClearTimeDataResponse_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_texaspoker_GetCreditClubClearTimeDataResponse_descriptor,
         new java.lang.String[] { "IErrCode", "DIsusedCreditCoin", "DcurrentLose", "DcurrentBuyIn", });
     internal_static_texaspoker_GetCMSClubUserCreditInfoRequest_descriptor =
-      getDescriptor().getMessageTypes().get(97);
+      getDescriptor().getMessageTypes().get(99);
     internal_static_texaspoker_GetCMSClubUserCreditInfoRequest_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_texaspoker_GetCMSClubUserCreditInfoRequest_descriptor,
         new java.lang.String[] { "LUuid", "LTargetUuid", "LLeagueID", "LClubID", });
     internal_static_texaspoker_GetCMSClubUserCreditInfoResponse_descriptor =
-      getDescriptor().getMessageTypes().get(98);
+      getDescriptor().getMessageTypes().get(100);
     internal_static_texaspoker_GetCMSClubUserCreditInfoResponse_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_texaspoker_GetCMSClubUserCreditInfoResponse_descriptor,
         new java.lang.String[] { "IErrCode", "StClubUserCreditInfo", });
     internal_static_texaspoker_UpdateCMSClubStatusRequest_descriptor =
-      getDescriptor().getMessageTypes().get(99);
+      getDescriptor().getMessageTypes().get(101);
     internal_static_texaspoker_UpdateCMSClubStatusRequest_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_texaspoker_UpdateCMSClubStatusRequest_descriptor,
         new java.lang.String[] { "LClubID", "IStatus", });
     internal_static_texaspoker_UpdateCMSClubStatusResponse_descriptor =
-      getDescriptor().getMessageTypes().get(100);
+      getDescriptor().getMessageTypes().get(102);
     internal_static_texaspoker_UpdateCMSClubStatusResponse_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_texaspoker_UpdateCMSClubStatusResponse_descriptor,
         new java.lang.String[] { "IErrorCode", });
     internal_static_texaspoker_SetCMSAgentUserRequest_descriptor =
-      getDescriptor().getMessageTypes().get(101);
+      getDescriptor().getMessageTypes().get(103);
     internal_static_texaspoker_SetCMSAgentUserRequest_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_texaspoker_SetCMSAgentUserRequest_descriptor,
         new java.lang.String[] { "Uuid", "LClubID", "LAgentUuid", });
     internal_static_texaspoker_SetCMSAgentUserResponse_descriptor =
-      getDescriptor().getMessageTypes().get(102);
+      getDescriptor().getMessageTypes().get(104);
     internal_static_texaspoker_SetCMSAgentUserResponse_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_texaspoker_SetCMSAgentUserResponse_descriptor,
         new java.lang.String[] { "IErrorCode", });
     internal_static_texaspoker_SetCMSUpAgentUserRequest_descriptor =
-      getDescriptor().getMessageTypes().get(103);
+      getDescriptor().getMessageTypes().get(105);
     internal_static_texaspoker_SetCMSUpAgentUserRequest_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_texaspoker_SetCMSUpAgentUserRequest_descriptor,
         new java.lang.String[] { "Uuid", "LClubID", "LAgentUuid", "VCMSDownlineUuid", });
     internal_static_texaspoker_SetCMSUpAgentUserResponse_descriptor =
-      getDescriptor().getMessageTypes().get(104);
+      getDescriptor().getMessageTypes().get(106);
     internal_static_texaspoker_SetCMSUpAgentUserResponse_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_texaspoker_SetCMSUpAgentUserResponse_descriptor,
         new java.lang.String[] { "IErrorCode", "VCMSFailUuids", "VCMSHaveAgentUuids", });
     internal_static_texaspoker_DeleteCMSAgentUserRequest_descriptor =
-      getDescriptor().getMessageTypes().get(105);
+      getDescriptor().getMessageTypes().get(107);
     internal_static_texaspoker_DeleteCMSAgentUserRequest_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_texaspoker_DeleteCMSAgentUserRequest_descriptor,
         new java.lang.String[] { "Uuid", "LClubID", "LAgentUuid", });
     internal_static_texaspoker_DeleteCMSAgentUserResponse_descriptor =
-      getDescriptor().getMessageTypes().get(106);
+      getDescriptor().getMessageTypes().get(108);
     internal_static_texaspoker_DeleteCMSAgentUserResponse_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_texaspoker_DeleteCMSAgentUserResponse_descriptor,
         new java.lang.String[] { "IErrorCode", });
+    internal_static_texaspoker_SetCMSAgentRatioRequest_descriptor =
+      getDescriptor().getMessageTypes().get(109);
+    internal_static_texaspoker_SetCMSAgentRatioRequest_fieldAccessorTable = new
+      com.google.protobuf.GeneratedMessage.FieldAccessorTable(
+        internal_static_texaspoker_SetCMSAgentRatioRequest_descriptor,
+        new java.lang.String[] { "LAgentID", "LClubID", "LLeagueID", "VDetail", });
+    internal_static_texaspoker_SetCMSAgentRatioResponse_descriptor =
+      getDescriptor().getMessageTypes().get(110);
+    internal_static_texaspoker_SetCMSAgentRatioResponse_fieldAccessorTable = new
+      com.google.protobuf.GeneratedMessage.FieldAccessorTable(
+        internal_static_texaspoker_SetCMSAgentRatioResponse_descriptor,
+        new java.lang.String[] { "IErrorCode", });
+    internal_static_texaspoker_GetCMSClubAgentInfoRequest_descriptor =
+      getDescriptor().getMessageTypes().get(111);
+    internal_static_texaspoker_GetCMSClubAgentInfoRequest_fieldAccessorTable = new
+      com.google.protobuf.GeneratedMessage.FieldAccessorTable(
+        internal_static_texaspoker_GetCMSClubAgentInfoRequest_descriptor,
+        new java.lang.String[] { "LAgentId", "LLeagueID", "LClubID", });
+    internal_static_texaspoker_GetCMSClubAgentInfoResponse_descriptor =
+      getDescriptor().getMessageTypes().get(112);
+    internal_static_texaspoker_GetCMSClubAgentInfoResponse_fieldAccessorTable = new
+      com.google.protobuf.GeneratedMessage.FieldAccessorTable(
+        internal_static_texaspoker_GetCMSClubAgentInfoResponse_descriptor,
+        new java.lang.String[] { "IErrorCode", "StClubUserCrditInfo", });
     com.texaspoker.moment.TexasPokerCMSCommonDubbo.getDescriptor();
   }
 
