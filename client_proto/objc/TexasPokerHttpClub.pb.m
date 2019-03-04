@@ -111,6 +111,7 @@ BOOL CREDIT_MSG_TYPEIsValidValue(CREDIT_MSG_TYPE value) {
     case CREDIT_MSG_TYPECreditMsgTypeSystemManagerModify:
     case CREDIT_MSG_TYPECreditMsgTypeSystemProfitModify:
     case CREDIT_MSG_TYPECreditMsgTypeSystemCowBoyDispatch:
+    case CREDIT_MSG_TYPECreditMsgTypeSystemProxyInsurance:
       return YES;
     default:
       return NO;
@@ -845,6 +846,303 @@ static ClubUserInfo* defaultClubUserInfoInstance = nil;
 }
 @end
 
+@interface AgentRationDetail ()
+@property GAME_ROOM_TYPE eGameType;
+@property Float64 dBackRatio;
+@property Float64 dInsuranceRatio;
+@end
+
+@implementation AgentRationDetail
+
+- (BOOL) hasEGameType {
+  return !!hasEGameType_;
+}
+- (void) setHasEGameType:(BOOL) value_ {
+  hasEGameType_ = !!value_;
+}
+@synthesize eGameType;
+- (BOOL) hasDBackRatio {
+  return !!hasDBackRatio_;
+}
+- (void) setHasDBackRatio:(BOOL) value_ {
+  hasDBackRatio_ = !!value_;
+}
+@synthesize dBackRatio;
+- (BOOL) hasDInsuranceRatio {
+  return !!hasDInsuranceRatio_;
+}
+- (void) setHasDInsuranceRatio:(BOOL) value_ {
+  hasDInsuranceRatio_ = !!value_;
+}
+@synthesize dInsuranceRatio;
+- (id) init {
+  if ((self = [super init])) {
+    self.eGameType = GAME_ROOM_TYPEGameRoomNormal;
+    self.dBackRatio = 0;
+    self.dInsuranceRatio = 0;
+  }
+  return self;
+}
+static AgentRationDetail* defaultAgentRationDetailInstance = nil;
++ (void) initialize {
+  if (self == [AgentRationDetail class]) {
+    defaultAgentRationDetailInstance = [[AgentRationDetail alloc] init];
+  }
+}
++ (AgentRationDetail*) defaultInstance {
+  return defaultAgentRationDetailInstance;
+}
+- (AgentRationDetail*) defaultInstance {
+  return defaultAgentRationDetailInstance;
+}
+- (BOOL) isInitialized {
+  return YES;
+}
+- (void) writeToCodedOutputStream:(PBCodedOutputStream*) output {
+  if (self.hasEGameType) {
+    [output writeEnum:1 value:self.eGameType];
+  }
+  if (self.hasDBackRatio) {
+    [output writeDouble:2 value:self.dBackRatio];
+  }
+  if (self.hasDInsuranceRatio) {
+    [output writeDouble:3 value:self.dInsuranceRatio];
+  }
+  [self.unknownFields writeToCodedOutputStream:output];
+}
+- (SInt32) serializedSize {
+  __block SInt32 size_ = memoizedSerializedSize;
+  if (size_ != -1) {
+    return size_;
+  }
+
+  size_ = 0;
+  if (self.hasEGameType) {
+    size_ += computeEnumSize(1, self.eGameType);
+  }
+  if (self.hasDBackRatio) {
+    size_ += computeDoubleSize(2, self.dBackRatio);
+  }
+  if (self.hasDInsuranceRatio) {
+    size_ += computeDoubleSize(3, self.dInsuranceRatio);
+  }
+  size_ += self.unknownFields.serializedSize;
+  memoizedSerializedSize = size_;
+  return size_;
+}
++ (AgentRationDetail*) parseFromData:(NSData*) data {
+  return (AgentRationDetail*)[[[AgentRationDetail builder] mergeFromData:data] build];
+}
++ (AgentRationDetail*) parseFromData:(NSData*) data extensionRegistry:(PBExtensionRegistry*) extensionRegistry {
+  return (AgentRationDetail*)[[[AgentRationDetail builder] mergeFromData:data extensionRegistry:extensionRegistry] build];
+}
++ (AgentRationDetail*) parseFromInputStream:(NSInputStream*) input {
+  return (AgentRationDetail*)[[[AgentRationDetail builder] mergeFromInputStream:input] build];
+}
++ (AgentRationDetail*) parseFromInputStream:(NSInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry {
+  return (AgentRationDetail*)[[[AgentRationDetail builder] mergeFromInputStream:input extensionRegistry:extensionRegistry] build];
+}
++ (AgentRationDetail*) parseFromCodedInputStream:(PBCodedInputStream*) input {
+  return (AgentRationDetail*)[[[AgentRationDetail builder] mergeFromCodedInputStream:input] build];
+}
++ (AgentRationDetail*) parseFromCodedInputStream:(PBCodedInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry {
+  return (AgentRationDetail*)[[[AgentRationDetail builder] mergeFromCodedInputStream:input extensionRegistry:extensionRegistry] build];
+}
++ (AgentRationDetailBuilder*) builder {
+  return [[AgentRationDetailBuilder alloc] init];
+}
++ (AgentRationDetailBuilder*) builderWithPrototype:(AgentRationDetail*) prototype {
+  return [[AgentRationDetail builder] mergeFrom:prototype];
+}
+- (AgentRationDetailBuilder*) builder {
+  return [AgentRationDetail builder];
+}
+- (AgentRationDetailBuilder*) toBuilder {
+  return [AgentRationDetail builderWithPrototype:self];
+}
+- (void) writeDescriptionTo:(NSMutableString*) output withIndent:(NSString*) indent {
+  if (self.hasEGameType) {
+    [output appendFormat:@"%@%@: %d\n", indent, @"eGameType", self.eGameType];
+  }
+  if (self.hasDBackRatio) {
+    [output appendFormat:@"%@%@: %@\n", indent, @"dBackRatio", [NSNumber numberWithDouble:self.dBackRatio]];
+  }
+  if (self.hasDInsuranceRatio) {
+    [output appendFormat:@"%@%@: %@\n", indent, @"dInsuranceRatio", [NSNumber numberWithDouble:self.dInsuranceRatio]];
+  }
+  [self.unknownFields writeDescriptionTo:output withIndent:indent];
+}
+- (BOOL) isEqual:(id)other {
+  if (other == self) {
+    return YES;
+  }
+  if (![other isKindOfClass:[AgentRationDetail class]]) {
+    return NO;
+  }
+  AgentRationDetail *otherMessage = other;
+  return
+      self.hasEGameType == otherMessage.hasEGameType &&
+      (!self.hasEGameType || self.eGameType == otherMessage.eGameType) &&
+      self.hasDBackRatio == otherMessage.hasDBackRatio &&
+      (!self.hasDBackRatio || self.dBackRatio == otherMessage.dBackRatio) &&
+      self.hasDInsuranceRatio == otherMessage.hasDInsuranceRatio &&
+      (!self.hasDInsuranceRatio || self.dInsuranceRatio == otherMessage.dInsuranceRatio) &&
+      (self.unknownFields == otherMessage.unknownFields || (self.unknownFields != nil && [self.unknownFields isEqual:otherMessage.unknownFields]));
+}
+- (NSUInteger) hash {
+  __block NSUInteger hashCode = 7;
+  if (self.hasEGameType) {
+    hashCode = hashCode * 31 + self.eGameType;
+  }
+  if (self.hasDBackRatio) {
+    hashCode = hashCode * 31 + [[NSNumber numberWithDouble:self.dBackRatio] hash];
+  }
+  if (self.hasDInsuranceRatio) {
+    hashCode = hashCode * 31 + [[NSNumber numberWithDouble:self.dInsuranceRatio] hash];
+  }
+  hashCode = hashCode * 31 + [self.unknownFields hash];
+  return hashCode;
+}
+@end
+
+@interface AgentRationDetailBuilder()
+@property (strong) AgentRationDetail* result;
+@end
+
+@implementation AgentRationDetailBuilder
+@synthesize result;
+- (id) init {
+  if ((self = [super init])) {
+    self.result = [[AgentRationDetail alloc] init];
+  }
+  return self;
+}
+- (PBGeneratedMessage*) internalGetResult {
+  return result;
+}
+- (AgentRationDetailBuilder*) clear {
+  self.result = [[AgentRationDetail alloc] init];
+  return self;
+}
+- (AgentRationDetailBuilder*) clone {
+  return [AgentRationDetail builderWithPrototype:result];
+}
+- (AgentRationDetail*) defaultInstance {
+  return [AgentRationDetail defaultInstance];
+}
+- (AgentRationDetail*) build {
+  [self checkInitialized];
+  return [self buildPartial];
+}
+- (AgentRationDetail*) buildPartial {
+  AgentRationDetail* returnMe = result;
+  self.result = nil;
+  return returnMe;
+}
+- (AgentRationDetailBuilder*) mergeFrom:(AgentRationDetail*) other {
+  if (other == [AgentRationDetail defaultInstance]) {
+    return self;
+  }
+  if (other.hasEGameType) {
+    [self setEGameType:other.eGameType];
+  }
+  if (other.hasDBackRatio) {
+    [self setDBackRatio:other.dBackRatio];
+  }
+  if (other.hasDInsuranceRatio) {
+    [self setDInsuranceRatio:other.dInsuranceRatio];
+  }
+  [self mergeUnknownFields:other.unknownFields];
+  return self;
+}
+- (AgentRationDetailBuilder*) mergeFromCodedInputStream:(PBCodedInputStream*) input {
+  return [self mergeFromCodedInputStream:input extensionRegistry:[PBExtensionRegistry emptyRegistry]];
+}
+- (AgentRationDetailBuilder*) mergeFromCodedInputStream:(PBCodedInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry {
+  PBUnknownFieldSetBuilder* unknownFields = [PBUnknownFieldSet builderWithUnknownFields:self.unknownFields];
+  while (YES) {
+    SInt32 tag = [input readTag];
+    switch (tag) {
+      case 0:
+        [self setUnknownFields:[unknownFields build]];
+        return self;
+      default: {
+        if (![self parseUnknownField:input unknownFields:unknownFields extensionRegistry:extensionRegistry tag:tag]) {
+          [self setUnknownFields:[unknownFields build]];
+          return self;
+        }
+        break;
+      }
+      case 8: {
+        GAME_ROOM_TYPE value = (GAME_ROOM_TYPE)[input readEnum];
+        if (GAME_ROOM_TYPEIsValidValue(value)) {
+          [self setEGameType:value];
+        } else {
+          [unknownFields mergeVarintField:1 value:value];
+        }
+        break;
+      }
+      case 17: {
+        [self setDBackRatio:[input readDouble]];
+        break;
+      }
+      case 25: {
+        [self setDInsuranceRatio:[input readDouble]];
+        break;
+      }
+    }
+  }
+}
+- (BOOL) hasEGameType {
+  return result.hasEGameType;
+}
+- (GAME_ROOM_TYPE) eGameType {
+  return result.eGameType;
+}
+- (AgentRationDetailBuilder*) setEGameType:(GAME_ROOM_TYPE) value {
+  result.hasEGameType = YES;
+  result.eGameType = value;
+  return self;
+}
+- (AgentRationDetailBuilder*) clearEGameType {
+  result.hasEGameType = NO;
+  result.eGameType = GAME_ROOM_TYPEGameRoomNormal;
+  return self;
+}
+- (BOOL) hasDBackRatio {
+  return result.hasDBackRatio;
+}
+- (Float64) dBackRatio {
+  return result.dBackRatio;
+}
+- (AgentRationDetailBuilder*) setDBackRatio:(Float64) value {
+  result.hasDBackRatio = YES;
+  result.dBackRatio = value;
+  return self;
+}
+- (AgentRationDetailBuilder*) clearDBackRatio {
+  result.hasDBackRatio = NO;
+  result.dBackRatio = 0;
+  return self;
+}
+- (BOOL) hasDInsuranceRatio {
+  return result.hasDInsuranceRatio;
+}
+- (Float64) dInsuranceRatio {
+  return result.dInsuranceRatio;
+}
+- (AgentRationDetailBuilder*) setDInsuranceRatio:(Float64) value {
+  result.hasDInsuranceRatio = YES;
+  result.dInsuranceRatio = value;
+  return self;
+}
+- (AgentRationDetailBuilder*) clearDInsuranceRatio {
+  result.hasDInsuranceRatio = NO;
+  result.dInsuranceRatio = 0;
+  return self;
+}
+@end
+
 @interface ClubUserCrditInfo ()
 @property SInt64 uuid;
 @property SInt64 lClubId;
@@ -853,6 +1151,7 @@ static ClubUserInfo* defaultClubUserInfoInstance = nil;
 @property SInt64 lCreditFrozen;
 @property SInt32 bAgent;
 @property SInt64 lAgentUuid;
+@property (strong) NSMutableArray * eAgentRationDetailArray;
 @end
 
 @implementation ClubUserCrditInfo
@@ -906,6 +1205,8 @@ static ClubUserInfo* defaultClubUserInfoInstance = nil;
   hasLAgentUuid_ = !!value_;
 }
 @synthesize lAgentUuid;
+@synthesize eAgentRationDetailArray;
+@dynamic eAgentRationDetail;
 - (id) init {
   if ((self = [super init])) {
     self.uuid = 0L;
@@ -929,6 +1230,12 @@ static ClubUserCrditInfo* defaultClubUserCrditInfoInstance = nil;
 }
 - (ClubUserCrditInfo*) defaultInstance {
   return defaultClubUserCrditInfoInstance;
+}
+- (NSArray *)eAgentRationDetail {
+  return eAgentRationDetailArray;
+}
+- (AgentRationDetail*)eAgentRationDetailAtIndex:(NSUInteger)index {
+  return [eAgentRationDetailArray objectAtIndex:index];
 }
 - (BOOL) isInitialized {
   return YES;
@@ -955,6 +1262,9 @@ static ClubUserCrditInfo* defaultClubUserCrditInfoInstance = nil;
   if (self.hasLAgentUuid) {
     [output writeInt64:7 value:self.lAgentUuid];
   }
+  [self.eAgentRationDetailArray enumerateObjectsUsingBlock:^(AgentRationDetail *element, NSUInteger idx, BOOL *stop) {
+    [output writeMessage:8 value:element];
+  }];
   [self.unknownFields writeToCodedOutputStream:output];
 }
 - (SInt32) serializedSize {
@@ -985,6 +1295,9 @@ static ClubUserCrditInfo* defaultClubUserCrditInfoInstance = nil;
   if (self.hasLAgentUuid) {
     size_ += computeInt64Size(7, self.lAgentUuid);
   }
+  [self.eAgentRationDetailArray enumerateObjectsUsingBlock:^(AgentRationDetail *element, NSUInteger idx, BOOL *stop) {
+    size_ += computeMessageSize(8, element);
+  }];
   size_ += self.unknownFields.serializedSize;
   memoizedSerializedSize = size_;
   return size_;
@@ -1041,6 +1354,12 @@ static ClubUserCrditInfo* defaultClubUserCrditInfoInstance = nil;
   if (self.hasLAgentUuid) {
     [output appendFormat:@"%@%@: %@\n", indent, @"lAgentUuid", [NSNumber numberWithLongLong:self.lAgentUuid]];
   }
+  [self.eAgentRationDetailArray enumerateObjectsUsingBlock:^(AgentRationDetail *element, NSUInteger idx, BOOL *stop) {
+    [output appendFormat:@"%@%@ {\n", indent, @"eAgentRationDetail"];
+    [element writeDescriptionTo:output
+                     withIndent:[NSString stringWithFormat:@"%@  ", indent]];
+    [output appendFormat:@"%@}\n", indent];
+  }];
   [self.unknownFields writeDescriptionTo:output withIndent:indent];
 }
 - (BOOL) isEqual:(id)other {
@@ -1066,6 +1385,7 @@ static ClubUserCrditInfo* defaultClubUserCrditInfoInstance = nil;
       (!self.hasBAgent || self.bAgent == otherMessage.bAgent) &&
       self.hasLAgentUuid == otherMessage.hasLAgentUuid &&
       (!self.hasLAgentUuid || self.lAgentUuid == otherMessage.lAgentUuid) &&
+      [self.eAgentRationDetailArray isEqualToArray:otherMessage.eAgentRationDetailArray] &&
       (self.unknownFields == otherMessage.unknownFields || (self.unknownFields != nil && [self.unknownFields isEqual:otherMessage.unknownFields]));
 }
 - (NSUInteger) hash {
@@ -1091,6 +1411,9 @@ static ClubUserCrditInfo* defaultClubUserCrditInfoInstance = nil;
   if (self.hasLAgentUuid) {
     hashCode = hashCode * 31 + [[NSNumber numberWithLongLong:self.lAgentUuid] hash];
   }
+  [self.eAgentRationDetailArray enumerateObjectsUsingBlock:^(AgentRationDetail *element, NSUInteger idx, BOOL *stop) {
+    hashCode = hashCode * 31 + [element hash];
+  }];
   hashCode = hashCode * 31 + [self.unknownFields hash];
   return hashCode;
 }
@@ -1155,6 +1478,13 @@ static ClubUserCrditInfo* defaultClubUserCrditInfoInstance = nil;
   if (other.hasLAgentUuid) {
     [self setLAgentUuid:other.lAgentUuid];
   }
+  if (other.eAgentRationDetailArray.count > 0) {
+    if (result.eAgentRationDetailArray == nil) {
+      result.eAgentRationDetailArray = [[NSMutableArray alloc] initWithArray:other.eAgentRationDetailArray];
+    } else {
+      [result.eAgentRationDetailArray addObjectsFromArray:other.eAgentRationDetailArray];
+    }
+  }
   [self mergeUnknownFields:other.unknownFields];
   return self;
 }
@@ -1202,6 +1532,12 @@ static ClubUserCrditInfo* defaultClubUserCrditInfoInstance = nil;
       }
       case 56: {
         [self setLAgentUuid:[input readInt64]];
+        break;
+      }
+      case 66: {
+        AgentRationDetailBuilder* subBuilder = [AgentRationDetail builder];
+        [input readMessage:subBuilder extensionRegistry:extensionRegistry];
+        [self addEAgentRationDetail:[subBuilder buildPartial]];
         break;
       }
     }
@@ -1317,6 +1653,27 @@ static ClubUserCrditInfo* defaultClubUserCrditInfoInstance = nil;
 - (ClubUserCrditInfoBuilder*) clearLAgentUuid {
   result.hasLAgentUuid = NO;
   result.lAgentUuid = 0L;
+  return self;
+}
+- (NSMutableArray *)eAgentRationDetail {
+  return result.eAgentRationDetailArray;
+}
+- (AgentRationDetail*)eAgentRationDetailAtIndex:(NSUInteger)index {
+  return [result eAgentRationDetailAtIndex:index];
+}
+- (ClubUserCrditInfoBuilder *)addEAgentRationDetail:(AgentRationDetail*)value {
+  if (result.eAgentRationDetailArray == nil) {
+    result.eAgentRationDetailArray = [[NSMutableArray alloc]init];
+  }
+  [result.eAgentRationDetailArray addObject:value];
+  return self;
+}
+- (ClubUserCrditInfoBuilder *)setEAgentRationDetailArray:(NSArray *)array {
+  result.eAgentRationDetailArray = [[NSMutableArray alloc]initWithArray:array];
+  return self;
+}
+- (ClubUserCrditInfoBuilder *)clearEAgentRationDetail {
+  result.eAgentRationDetailArray = nil;
   return self;
 }
 @end

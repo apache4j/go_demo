@@ -14,6 +14,8 @@
 @class ActionInfoBuilder;
 @class AddClubFundSellingItem;
 @class AddClubFundSellingItemBuilder;
+@class AgentRationDetail;
+@class AgentRationDetailBuilder;
 @class ApplayCreditMsg;
 @class ApplayCreditMsgBuilder;
 @class BannerInfo;
@@ -1144,6 +1146,7 @@ typedef enum {
   CREDIT_MSG_TYPECreditMsgTypeSystemManagerModify = 15,
   CREDIT_MSG_TYPECreditMsgTypeSystemProfitModify = 16,
   CREDIT_MSG_TYPECreditMsgTypeSystemCowBoyDispatch = 17,
+  CREDIT_MSG_TYPECreditMsgTypeSystemProxyInsurance = 18,
 } CREDIT_MSG_TYPE;
 
 BOOL CREDIT_MSG_TYPEIsValidValue(CREDIT_MSG_TYPE value);
@@ -1303,6 +1306,73 @@ BOOL CREDIT_MSG_TYPEIsValidValue(CREDIT_MSG_TYPE value);
 - (ClubUserInfoBuilder*) clearLAgentUuid;
 @end
 
+@interface AgentRationDetail : PBGeneratedMessage {
+@private
+  BOOL hasDBackRatio_:1;
+  BOOL hasDInsuranceRatio_:1;
+  BOOL hasEGameType_:1;
+  Float64 dBackRatio;
+  Float64 dInsuranceRatio;
+  GAME_ROOM_TYPE eGameType;
+}
+- (BOOL) hasEGameType;
+- (BOOL) hasDBackRatio;
+- (BOOL) hasDInsuranceRatio;
+@property (readonly) GAME_ROOM_TYPE eGameType;
+@property (readonly) Float64 dBackRatio;
+@property (readonly) Float64 dInsuranceRatio;
+
++ (AgentRationDetail*) defaultInstance;
+- (AgentRationDetail*) defaultInstance;
+
+- (BOOL) isInitialized;
+- (void) writeToCodedOutputStream:(PBCodedOutputStream*) output;
+- (AgentRationDetailBuilder*) builder;
++ (AgentRationDetailBuilder*) builder;
++ (AgentRationDetailBuilder*) builderWithPrototype:(AgentRationDetail*) prototype;
+- (AgentRationDetailBuilder*) toBuilder;
+
++ (AgentRationDetail*) parseFromData:(NSData*) data;
++ (AgentRationDetail*) parseFromData:(NSData*) data extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
++ (AgentRationDetail*) parseFromInputStream:(NSInputStream*) input;
++ (AgentRationDetail*) parseFromInputStream:(NSInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
++ (AgentRationDetail*) parseFromCodedInputStream:(PBCodedInputStream*) input;
++ (AgentRationDetail*) parseFromCodedInputStream:(PBCodedInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
+@end
+
+@interface AgentRationDetailBuilder : PBGeneratedMessageBuilder {
+@private
+  AgentRationDetail* result;
+}
+
+- (AgentRationDetail*) defaultInstance;
+
+- (AgentRationDetailBuilder*) clear;
+- (AgentRationDetailBuilder*) clone;
+
+- (AgentRationDetail*) build;
+- (AgentRationDetail*) buildPartial;
+
+- (AgentRationDetailBuilder*) mergeFrom:(AgentRationDetail*) other;
+- (AgentRationDetailBuilder*) mergeFromCodedInputStream:(PBCodedInputStream*) input;
+- (AgentRationDetailBuilder*) mergeFromCodedInputStream:(PBCodedInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
+
+- (BOOL) hasEGameType;
+- (GAME_ROOM_TYPE) eGameType;
+- (AgentRationDetailBuilder*) setEGameType:(GAME_ROOM_TYPE) value;
+- (AgentRationDetailBuilder*) clearEGameType;
+
+- (BOOL) hasDBackRatio;
+- (Float64) dBackRatio;
+- (AgentRationDetailBuilder*) setDBackRatio:(Float64) value;
+- (AgentRationDetailBuilder*) clearDBackRatio;
+
+- (BOOL) hasDInsuranceRatio;
+- (Float64) dInsuranceRatio;
+- (AgentRationDetailBuilder*) setDInsuranceRatio:(Float64) value;
+- (AgentRationDetailBuilder*) clearDInsuranceRatio;
+@end
+
 @interface ClubUserCrditInfo : PBGeneratedMessage {
 @private
   BOOL hasUuid_:1;
@@ -1319,6 +1389,7 @@ BOOL CREDIT_MSG_TYPEIsValidValue(CREDIT_MSG_TYPE value);
   SInt64 lCreditFrozen;
   SInt64 lAgentUuid;
   SInt32 bAgent;
+  NSMutableArray * eAgentRationDetailArray;
 }
 - (BOOL) hasUuid;
 - (BOOL) hasLClubId;
@@ -1334,6 +1405,8 @@ BOOL CREDIT_MSG_TYPEIsValidValue(CREDIT_MSG_TYPE value);
 @property (readonly) SInt64 lCreditFrozen;
 @property (readonly) SInt32 bAgent;
 @property (readonly) SInt64 lAgentUuid;
+@property (readonly, strong) NSArray * eAgentRationDetail;
+- (AgentRationDetail*)eAgentRationDetailAtIndex:(NSUInteger)index;
 
 + (ClubUserCrditInfo*) defaultInstance;
 - (ClubUserCrditInfo*) defaultInstance;
@@ -1404,6 +1477,12 @@ BOOL CREDIT_MSG_TYPEIsValidValue(CREDIT_MSG_TYPE value);
 - (SInt64) lAgentUuid;
 - (ClubUserCrditInfoBuilder*) setLAgentUuid:(SInt64) value;
 - (ClubUserCrditInfoBuilder*) clearLAgentUuid;
+
+- (NSMutableArray *)eAgentRationDetail;
+- (AgentRationDetail*)eAgentRationDetailAtIndex:(NSUInteger)index;
+- (ClubUserCrditInfoBuilder *)addEAgentRationDetail:(AgentRationDetail*)value;
+- (ClubUserCrditInfoBuilder *)setEAgentRationDetailArray:(NSArray *)array;
+- (ClubUserCrditInfoBuilder *)clearEAgentRationDetail;
 @end
 
 @interface ClubInfo : PBGeneratedMessage {
