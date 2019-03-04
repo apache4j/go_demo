@@ -63,6 +63,7 @@ message CMSUserGameInfo{
     optional int32 bGameDealer = 9;                                                        //是否是dealer判断
 };
 
+
 ////////////////////////////////////////////////////////////////////////////
 //普通局CMS房间基本信息
 ////////////////////////////////////////////////////////////////////////////
@@ -696,6 +697,30 @@ message ClubGameInfo{
     optional string sClearTime=4;                                                        //清零时间
 }
 
+
+
+//代理比例
+message CMSAgentRationDetail{
+    optional CMS_GAME_ROOM_TYPE eGameType= 1;                        //游戏类型 
+    optional double  dBackRatio=2;                                   //返水比例 100倍值 例 15.21% 传 15.21
+    optional double  dInsuranceRatio=3;                              //保险比例 100倍 
+}
+
+
+
+
+//俱乐部用户授信信息
+message ClubCMSUserCreditInfo{
+    optional int64 lUuid = 1;                                            //UUID
+    optional int64 lClubID = 2;                                         //俱乐部ID
+    optional int64 lCreditBalance = 3;                                  //联盟币余额，带小数
+    optional int64 lCreditInGame = 4;                                   //游戏中联盟币数量，带小数
+    optional int64 lCreditFrozen = 5;                                   //冻结联盟币数量，带小数
+    optional int32 bAgent = 6;                                          //是否是代理,默认是0 非代理
+    optional int64 lAgentUuid = 7;                                      //上级代理UUID
+    repeated CMSAgentRationDetail eAgentRationDetail=8;                 //代理比例设置
+
+}
 ////////////////////////////////////////////////////////////////////////////
 //获取俱乐部参未结束牌以及已结束牌局局带入信息或者盈亏信息或者
 ////////////////////////////////////////////////////////////////////////////
@@ -750,6 +775,7 @@ message GetCmsPotInfoRequest{
     optional int64 lClubID=3;                                   //俱乐部ID
     optional int32 iPotType=4;                                  //彩池类型   1加勒比俱乐部  2加勒比联盟
 };
+
 
 
 
@@ -982,6 +1008,8 @@ message UpdateCMSClubStatusRequest{
     required int64 lClubID=1;  
     required int32 iStatus=2;                                         //俱乐部状态，0正常1被封
 }
+
+
 message UpdateCMSClubStatusResponse{ 
      required int32 iErrorCode = 1;                                   //成功码 0成功 1不成功
 }

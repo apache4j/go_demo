@@ -1,6 +1,5 @@
 package texaspoker;
 
-import "dubbo_server_proto/TexasPokerCMSDubbo.proto";
 
 option java_package = "com.texaspoker.moment";
 option java_outer_classname = "TexasPokerCMSCommonDubbo";
@@ -127,18 +126,7 @@ message CMSClubUserInfo{
 }
 
 
-//俱乐部用户授信信息
-message ClubCMSUserCreditInfo{
-    optional int64 lUuid = 1;                                            //UUID
-    optional int64 lClubID = 2;                                         //俱乐部ID
-    optional int64 lCreditBalance = 3;                                  //联盟币余额，带小数
-    optional int64 lCreditInGame = 4;                                   //游戏中联盟币数量，带小数
-    optional int64 lCreditFrozen = 5;                                   //冻结联盟币数量，带小数
-    optional int32 bAgent = 6;                                          //是否是代理,默认是0 非代理
-    optional int64 lAgentUuid = 7;                                      //上级代理UUID
-    repeated CMSAgentRationDetail eAgentRationDetail=8;                 //代理比例设置
 
-}
 
 
 
@@ -364,11 +352,5 @@ message  CMSPoolInfo{
 }
 
 
-//代理比例
-message CMSAgentRationDetail{
-    optional CMS_GAME_ROOM_TYPE eGameType= 1;                        //游戏类型 
-    optional double  dBackRatio=2;                                   //返水比例 100倍值 例 15.21% 传 15.21
-    optional double  dInsuranceRatio=3;                              //保险比例 100倍 
-}
 
 option java_generic_services = true;
