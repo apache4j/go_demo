@@ -34638,6 +34638,7 @@ static PotInfo* defaultPotInfoInstance = nil;
 @property (strong) PBAppendableArray * vKickUserIdsArray;
 @property SInt32 iDealTableIndex;
 @property (strong) PBAppendableArray * vBeginStacksArray;
+@property (strong) PBAppendableArray * vFoldCardsArray;
 @end
 
 @implementation GameRoomInfo
@@ -34738,6 +34739,8 @@ static PotInfo* defaultPotInfoInstance = nil;
 @synthesize iDealTableIndex;
 @synthesize vBeginStacksArray;
 @dynamic vBeginStacks;
+@synthesize vFoldCardsArray;
+@dynamic vFoldCards;
 - (id) init {
   if ((self = [super init])) {
     self.eGameRoomType = GAME_ROOM_TYPEGameRoomNormal;
@@ -34802,6 +34805,12 @@ static GameRoomInfo* defaultGameRoomInfoInstance = nil;
 }
 - (SInt64)vBeginStacksAtIndex:(NSUInteger)index {
   return [vBeginStacksArray int64AtIndex:index];
+}
+- (PBArray *)vFoldCards {
+  return vFoldCardsArray;
+}
+- (SInt32)vFoldCardsAtIndex:(NSUInteger)index {
+  return [vFoldCardsArray int32AtIndex:index];
 }
 - (BOOL) isInitialized {
   if (!self.hasEGameRoomType) {
@@ -34919,6 +34928,13 @@ static GameRoomInfo* defaultGameRoomInfoInstance = nil;
       [output writeInt64:18 value:values[i]];
     }
   }
+  const NSUInteger vFoldCardsArrayCount = self.vFoldCardsArray.count;
+  if (vFoldCardsArrayCount > 0) {
+    const SInt32 *values = (const SInt32 *)self.vFoldCardsArray.data;
+    for (NSUInteger i = 0; i < vFoldCardsArrayCount; ++i) {
+      [output writeInt32:19 value:values[i]];
+    }
+  }
   [self.unknownFields writeToCodedOutputStream:output];
 }
 - (SInt32) serializedSize {
@@ -35006,6 +35022,16 @@ static GameRoomInfo* defaultGameRoomInfoInstance = nil;
     const SInt64 *values = (const SInt64 *)self.vBeginStacksArray.data;
     for (NSUInteger i = 0; i < count; ++i) {
       dataSize += computeInt64SizeNoTag(values[i]);
+    }
+    size_ += dataSize;
+    size_ += (SInt32)(2 * count);
+  }
+  {
+    __block SInt32 dataSize = 0;
+    const NSUInteger count = self.vFoldCardsArray.count;
+    const SInt32 *values = (const SInt32 *)self.vFoldCardsArray.data;
+    for (NSUInteger i = 0; i < count; ++i) {
+      dataSize += computeInt32SizeNoTag(values[i]);
     }
     size_ += dataSize;
     size_ += (SInt32)(2 * count);
@@ -35117,6 +35143,9 @@ static GameRoomInfo* defaultGameRoomInfoInstance = nil;
   [self.vBeginStacksArray enumerateObjectsUsingBlock:^(id obj, NSUInteger idx, BOOL *stop) {
     [output appendFormat:@"%@%@: %@\n", indent, @"vBeginStacks", obj];
   }];
+  [self.vFoldCardsArray enumerateObjectsUsingBlock:^(id obj, NSUInteger idx, BOOL *stop) {
+    [output appendFormat:@"%@%@: %@\n", indent, @"vFoldCards", obj];
+  }];
   [self.unknownFields writeDescriptionTo:output withIndent:indent];
 }
 - (BOOL) isEqual:(id)other {
@@ -35158,6 +35187,7 @@ static GameRoomInfo* defaultGameRoomInfoInstance = nil;
       self.hasIDealTableIndex == otherMessage.hasIDealTableIndex &&
       (!self.hasIDealTableIndex || self.iDealTableIndex == otherMessage.iDealTableIndex) &&
       [self.vBeginStacksArray isEqualToArray:otherMessage.vBeginStacksArray] &&
+      [self.vFoldCardsArray isEqualToArray:otherMessage.vFoldCardsArray] &&
       (self.unknownFields == otherMessage.unknownFields || (self.unknownFields != nil && [self.unknownFields isEqual:otherMessage.unknownFields]));
 }
 - (NSUInteger) hash {
@@ -35214,6 +35244,9 @@ static GameRoomInfo* defaultGameRoomInfoInstance = nil;
     hashCode = hashCode * 31 + [[NSNumber numberWithInteger:self.iDealTableIndex] hash];
   }
   [self.vBeginStacksArray enumerateObjectsUsingBlock:^(id obj, NSUInteger idx, BOOL *stop) {
+    hashCode = hashCode * 31 + [obj longValue];
+  }];
+  [self.vFoldCardsArray enumerateObjectsUsingBlock:^(id obj, NSUInteger idx, BOOL *stop) {
     hashCode = hashCode * 31 + [obj longValue];
   }];
   hashCode = hashCode * 31 + [self.unknownFields hash];
@@ -35335,6 +35368,13 @@ static GameRoomInfo* defaultGameRoomInfoInstance = nil;
       result.vBeginStacksArray = [other.vBeginStacksArray copy];
     } else {
       [result.vBeginStacksArray appendArray:other.vBeginStacksArray];
+    }
+  }
+  if (other.vFoldCardsArray.count > 0) {
+    if (result.vFoldCardsArray == nil) {
+      result.vFoldCardsArray = [other.vFoldCardsArray copy];
+    } else {
+      [result.vFoldCardsArray appendArray:other.vFoldCardsArray];
     }
   }
   [self mergeUnknownFields:other.unknownFields];
@@ -35467,6 +35507,10 @@ static GameRoomInfo* defaultGameRoomInfoInstance = nil;
       }
       case 144: {
         [self addVBeginStacks:[input readInt64]];
+        break;
+      }
+      case 152: {
+        [self addVFoldCards:[input readInt32]];
         break;
       }
     }
@@ -35860,6 +35904,31 @@ static GameRoomInfo* defaultGameRoomInfoInstance = nil;
 }
 - (GameRoomInfoBuilder *)clearVBeginStacks {
   result.vBeginStacksArray = nil;
+  return self;
+}
+- (PBAppendableArray *)vFoldCards {
+  return result.vFoldCardsArray;
+}
+- (SInt32)vFoldCardsAtIndex:(NSUInteger)index {
+  return [result vFoldCardsAtIndex:index];
+}
+- (GameRoomInfoBuilder *)addVFoldCards:(SInt32)value {
+  if (result.vFoldCardsArray == nil) {
+    result.vFoldCardsArray = [PBAppendableArray arrayWithValueType:PBArrayValueTypeInt32];
+  }
+  [result.vFoldCardsArray addInt32:value];
+  return self;
+}
+- (GameRoomInfoBuilder *)setVFoldCardsArray:(NSArray *)array {
+  result.vFoldCardsArray = [PBAppendableArray arrayWithArray:array valueType:PBArrayValueTypeInt32];
+  return self;
+}
+- (GameRoomInfoBuilder *)setVFoldCardsValues:(const SInt32 *)values count:(NSUInteger)count {
+  result.vFoldCardsArray = [PBAppendableArray arrayWithValues:values count:count valueType:PBArrayValueTypeInt32];
+  return self;
+}
+- (GameRoomInfoBuilder *)clearVFoldCards {
+  result.vFoldCardsArray = nil;
   return self;
 }
 @end

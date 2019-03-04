@@ -8326,6 +8326,7 @@ BOOL INSURANCE_STATUSIsValidValue(INSURANCE_STATUS value);
   PBAppendableArray * vKickUserIdsArray;
   PBAppendableArray * vBeginStacksArray;
   PBAppendableArray * vCurrentCardsArray;
+  PBAppendableArray * vFoldCardsArray;
   NSMutableArray * vUserGameInfosArray;
   NSMutableArray * vPotInfosArray;
 }
@@ -8359,12 +8360,14 @@ BOOL INSURANCE_STATUSIsValidValue(INSURANCE_STATUS value);
 @property (readonly, strong) PBArray * vKickUserIds;
 @property (readonly) SInt32 iDealTableIndex;
 @property (readonly, strong) PBArray * vBeginStacks;
+@property (readonly, strong) PBArray * vFoldCards;
 - (SInt32)vCurrentCardsAtIndex:(NSUInteger)index;
 - (SInt64)vCurrentPotsAtIndex:(NSUInteger)index;
 - (UserGameInfoNet*)vUserGameInfosAtIndex:(NSUInteger)index;
 - (PotInfo*)vPotInfosAtIndex:(NSUInteger)index;
 - (SInt64)vKickUserIdsAtIndex:(NSUInteger)index;
 - (SInt64)vBeginStacksAtIndex:(NSUInteger)index;
+- (SInt32)vFoldCardsAtIndex:(NSUInteger)index;
 
 + (GameRoomInfo*) defaultInstance;
 - (GameRoomInfo*) defaultInstance;
@@ -8508,6 +8511,13 @@ BOOL INSURANCE_STATUSIsValidValue(INSURANCE_STATUS value);
 - (GameRoomInfoBuilder *)setVBeginStacksArray:(NSArray *)array;
 - (GameRoomInfoBuilder *)setVBeginStacksValues:(const SInt64 *)values count:(NSUInteger)count;
 - (GameRoomInfoBuilder *)clearVBeginStacks;
+
+- (PBAppendableArray *)vFoldCards;
+- (SInt32)vFoldCardsAtIndex:(NSUInteger)index;
+- (GameRoomInfoBuilder *)addVFoldCards:(SInt32)value;
+- (GameRoomInfoBuilder *)setVFoldCardsArray:(NSArray *)array;
+- (GameRoomInfoBuilder *)setVFoldCardsValues:(const SInt32 *)values count:(NSUInteger)count;
+- (GameRoomInfoBuilder *)clearVFoldCards;
 @end
 
 @interface CSCreateGameRoom : PBGeneratedMessage {
