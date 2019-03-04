@@ -1120,7 +1120,8 @@ service CMSService {
     rpc deleteCMSAgentUser(DeleteCMSAgentUserRequest) returns(DeleteCMSAgentUserResponse);
     rpc getCMSClubUserCreditInfo(GetCMSClubUserCreditInfoRequest) returns(GetCMSClubUserCreditInfoResponse);
     rpc addCreditLeagueCoin(AddCreditLeagueCoinRequest) returns(AddCreditLeagueCoinResponse);
-    rpc SetCMSAgentRatio(SetCMSAgentRatioRequest) returns(SetCMSAgentRatioRequest);
+    rpc SetCMSAgentRatio(SetCMSAgentRatioRequest) returns(SetCMSAgentRatioResponse);
+    rpc getCMSClubAgentInfo(GetCMSClubAgentInfoRequest) returns(GetCMSClubAgentInfoResponse);
 
 }
 
