@@ -920,7 +920,8 @@ message GameRoomBaseInfo{
     optional int32 bPaidStart = 46;                                 //是否付费开局，默认0是不付费，1付费
     optional int32 bCredit=47;                                      //默认为0,非授信牌局 1授信牌局
     optional int32 bForceShowCard=48;                               //默认为0,不开启  1开启强制亮牌模式   (短牌局用)
-    optional int32 bFullAllIn=49;                                   //默认为0,不开启  1开启全下或弃牌模式   (短牌局用)
+    optional int32 bFullAllIn=49;                                   //默认为0,不开启  1开启全下或弃牌模式  (短牌局用)
+    optional int32 iSeatFeeRate=50;                                 //座位消耗 10000倍,收10%手续费，则传值1000
 };
 
 

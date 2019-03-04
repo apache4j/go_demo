@@ -20445,6 +20445,7 @@ static MiniGameInfo* defaultMiniGameInfoInstance = nil;
 @property SInt32 iBuyInInterval;
 @property SInt32 bPaidStart;
 @property SInt32 bCredit;
+@property SInt32 iSeatFeeRate;
 @end
 
 @implementation CrbGameRoomBaseInfo
@@ -20722,6 +20723,13 @@ static MiniGameInfo* defaultMiniGameInfoInstance = nil;
   hasBCredit_ = !!value_;
 }
 @synthesize bCredit;
+- (BOOL) hasISeatFeeRate {
+  return !!hasISeatFeeRate_;
+}
+- (void) setHasISeatFeeRate:(BOOL) value_ {
+  hasISeatFeeRate_ = !!value_;
+}
+@synthesize iSeatFeeRate;
 - (id) init {
   if ((self = [super init])) {
     self.lCrbGameRoomId = 0L;
@@ -20763,6 +20771,7 @@ static MiniGameInfo* defaultMiniGameInfoInstance = nil;
     self.iBuyInInterval = 0;
     self.bPaidStart = 0;
     self.bCredit = 0;
+    self.iSeatFeeRate = 0;
   }
   return self;
 }
@@ -20931,6 +20940,9 @@ static CrbGameRoomBaseInfo* defaultCrbGameRoomBaseInfoInstance = nil;
   if (self.hasBCredit) {
     [output writeInt32:39 value:self.bCredit];
   }
+  if (self.hasISeatFeeRate) {
+    [output writeInt32:40 value:self.iSeatFeeRate];
+  }
   [self.unknownFields writeToCodedOutputStream:output];
 }
 - (SInt32) serializedSize {
@@ -21056,6 +21068,9 @@ static CrbGameRoomBaseInfo* defaultCrbGameRoomBaseInfoInstance = nil;
   }
   if (self.hasBCredit) {
     size_ += computeInt32Size(39, self.bCredit);
+  }
+  if (self.hasISeatFeeRate) {
+    size_ += computeInt32Size(40, self.iSeatFeeRate);
   }
   size_ += self.unknownFields.serializedSize;
   memoizedSerializedSize = size_;
@@ -21212,6 +21227,9 @@ static CrbGameRoomBaseInfo* defaultCrbGameRoomBaseInfoInstance = nil;
   if (self.hasBCredit) {
     [output appendFormat:@"%@%@: %@\n", indent, @"bCredit", [NSNumber numberWithInteger:self.bCredit]];
   }
+  if (self.hasISeatFeeRate) {
+    [output appendFormat:@"%@%@: %@\n", indent, @"iSeatFeeRate", [NSNumber numberWithInteger:self.iSeatFeeRate]];
+  }
   [self.unknownFields writeDescriptionTo:output withIndent:indent];
 }
 - (BOOL) isEqual:(id)other {
@@ -21301,6 +21319,8 @@ static CrbGameRoomBaseInfo* defaultCrbGameRoomBaseInfoInstance = nil;
       (!self.hasBPaidStart || self.bPaidStart == otherMessage.bPaidStart) &&
       self.hasBCredit == otherMessage.hasBCredit &&
       (!self.hasBCredit || self.bCredit == otherMessage.bCredit) &&
+      self.hasISeatFeeRate == otherMessage.hasISeatFeeRate &&
+      (!self.hasISeatFeeRate || self.iSeatFeeRate == otherMessage.iSeatFeeRate) &&
       (self.unknownFields == otherMessage.unknownFields || (self.unknownFields != nil && [self.unknownFields isEqual:otherMessage.unknownFields]));
 }
 - (NSUInteger) hash {
@@ -21421,6 +21441,9 @@ static CrbGameRoomBaseInfo* defaultCrbGameRoomBaseInfoInstance = nil;
   }
   if (self.hasBCredit) {
     hashCode = hashCode * 31 + [[NSNumber numberWithInteger:self.bCredit] hash];
+  }
+  if (self.hasISeatFeeRate) {
+    hashCode = hashCode * 31 + [[NSNumber numberWithInteger:self.iSeatFeeRate] hash];
   }
   hashCode = hashCode * 31 + [self.unknownFields hash];
   return hashCode;
@@ -21581,6 +21604,9 @@ static CrbGameRoomBaseInfo* defaultCrbGameRoomBaseInfoInstance = nil;
   }
   if (other.hasBCredit) {
     [self setBCredit:other.bCredit];
+  }
+  if (other.hasISeatFeeRate) {
+    [self setISeatFeeRate:other.iSeatFeeRate];
   }
   [self mergeUnknownFields:other.unknownFields];
   return self;
@@ -21767,6 +21793,10 @@ static CrbGameRoomBaseInfo* defaultCrbGameRoomBaseInfoInstance = nil;
       }
       case 312: {
         [self setBCredit:[input readInt32]];
+        break;
+      }
+      case 320: {
+        [self setISeatFeeRate:[input readInt32]];
         break;
       }
     }
@@ -22410,6 +22440,22 @@ static CrbGameRoomBaseInfo* defaultCrbGameRoomBaseInfoInstance = nil;
   result.bCredit = 0;
   return self;
 }
+- (BOOL) hasISeatFeeRate {
+  return result.hasISeatFeeRate;
+}
+- (SInt32) iSeatFeeRate {
+  return result.iSeatFeeRate;
+}
+- (CrbGameRoomBaseInfoBuilder*) setISeatFeeRate:(SInt32) value {
+  result.hasISeatFeeRate = YES;
+  result.iSeatFeeRate = value;
+  return self;
+}
+- (CrbGameRoomBaseInfoBuilder*) clearISeatFeeRate {
+  result.hasISeatFeeRate = NO;
+  result.iSeatFeeRate = 0;
+  return self;
+}
 @end
 
 @interface CowBoyGameRoomBaseInfo ()
@@ -22444,6 +22490,7 @@ static CrbGameRoomBaseInfo* defaultCrbGameRoomBaseInfoInstance = nil;
 @property SInt32 iJoinedPlayerNumber;
 @property SInt32 bJoiningGame;
 @property SInt32 iCreatorBankPercent;
+@property SInt32 iSeatFeeRate;
 @end
 
 @implementation CowBoyGameRoomBaseInfo
@@ -22665,6 +22712,13 @@ static CrbGameRoomBaseInfo* defaultCrbGameRoomBaseInfoInstance = nil;
   hasICreatorBankPercent_ = !!value_;
 }
 @synthesize iCreatorBankPercent;
+- (BOOL) hasISeatFeeRate {
+  return !!hasISeatFeeRate_;
+}
+- (void) setHasISeatFeeRate:(BOOL) value_ {
+  hasISeatFeeRate_ = !!value_;
+}
+@synthesize iSeatFeeRate;
 - (id) init {
   if ((self = [super init])) {
     self.lGameRoomId = 0L;
@@ -22698,6 +22752,7 @@ static CrbGameRoomBaseInfo* defaultCrbGameRoomBaseInfoInstance = nil;
     self.iJoinedPlayerNumber = 0;
     self.bJoiningGame = 0;
     self.iCreatorBankPercent = 0;
+    self.iSeatFeeRate = 0;
   }
   return self;
 }
@@ -22823,6 +22878,9 @@ static CowBoyGameRoomBaseInfo* defaultCowBoyGameRoomBaseInfoInstance = nil;
   if (self.hasICreatorBankPercent) {
     [output writeInt32:31 value:self.iCreatorBankPercent];
   }
+  if (self.hasISeatFeeRate) {
+    [output writeInt32:32 value:self.iSeatFeeRate];
+  }
   [self.unknownFields writeToCodedOutputStream:output];
 }
 - (SInt32) serializedSize {
@@ -22924,6 +22982,9 @@ static CowBoyGameRoomBaseInfo* defaultCowBoyGameRoomBaseInfoInstance = nil;
   }
   if (self.hasICreatorBankPercent) {
     size_ += computeInt32Size(31, self.iCreatorBankPercent);
+  }
+  if (self.hasISeatFeeRate) {
+    size_ += computeInt32Size(32, self.iSeatFeeRate);
   }
   size_ += self.unknownFields.serializedSize;
   memoizedSerializedSize = size_;
@@ -23059,6 +23120,9 @@ static CowBoyGameRoomBaseInfo* defaultCowBoyGameRoomBaseInfoInstance = nil;
   if (self.hasICreatorBankPercent) {
     [output appendFormat:@"%@%@: %@\n", indent, @"iCreatorBankPercent", [NSNumber numberWithInteger:self.iCreatorBankPercent]];
   }
+  if (self.hasISeatFeeRate) {
+    [output appendFormat:@"%@%@: %@\n", indent, @"iSeatFeeRate", [NSNumber numberWithInteger:self.iSeatFeeRate]];
+  }
   [self.unknownFields writeDescriptionTo:output withIndent:indent];
 }
 - (BOOL) isEqual:(id)other {
@@ -23132,6 +23196,8 @@ static CowBoyGameRoomBaseInfo* defaultCowBoyGameRoomBaseInfoInstance = nil;
       (!self.hasBJoiningGame || self.bJoiningGame == otherMessage.bJoiningGame) &&
       self.hasICreatorBankPercent == otherMessage.hasICreatorBankPercent &&
       (!self.hasICreatorBankPercent || self.iCreatorBankPercent == otherMessage.iCreatorBankPercent) &&
+      self.hasISeatFeeRate == otherMessage.hasISeatFeeRate &&
+      (!self.hasISeatFeeRate || self.iSeatFeeRate == otherMessage.iSeatFeeRate) &&
       (self.unknownFields == otherMessage.unknownFields || (self.unknownFields != nil && [self.unknownFields isEqual:otherMessage.unknownFields]));
 }
 - (NSUInteger) hash {
@@ -23228,6 +23294,9 @@ static CowBoyGameRoomBaseInfo* defaultCowBoyGameRoomBaseInfoInstance = nil;
   }
   if (self.hasICreatorBankPercent) {
     hashCode = hashCode * 31 + [[NSNumber numberWithInteger:self.iCreatorBankPercent] hash];
+  }
+  if (self.hasISeatFeeRate) {
+    hashCode = hashCode * 31 + [[NSNumber numberWithInteger:self.iSeatFeeRate] hash];
   }
   hashCode = hashCode * 31 + [self.unknownFields hash];
   return hashCode;
@@ -23364,6 +23433,9 @@ static CowBoyGameRoomBaseInfo* defaultCowBoyGameRoomBaseInfoInstance = nil;
   }
   if (other.hasICreatorBankPercent) {
     [self setICreatorBankPercent:other.iCreatorBankPercent];
+  }
+  if (other.hasISeatFeeRate) {
+    [self setISeatFeeRate:other.iSeatFeeRate];
   }
   [self mergeUnknownFields:other.unknownFields];
   return self;
@@ -23533,6 +23605,10 @@ static CowBoyGameRoomBaseInfo* defaultCowBoyGameRoomBaseInfoInstance = nil;
       }
       case 248: {
         [self setICreatorBankPercent:[input readInt32]];
+        break;
+      }
+      case 256: {
+        [self setISeatFeeRate:[input readInt32]];
         break;
       }
     }
@@ -24060,6 +24136,22 @@ static CowBoyGameRoomBaseInfo* defaultCowBoyGameRoomBaseInfoInstance = nil;
 - (CowBoyGameRoomBaseInfoBuilder*) clearICreatorBankPercent {
   result.hasICreatorBankPercent = NO;
   result.iCreatorBankPercent = 0;
+  return self;
+}
+- (BOOL) hasISeatFeeRate {
+  return result.hasISeatFeeRate;
+}
+- (SInt32) iSeatFeeRate {
+  return result.iSeatFeeRate;
+}
+- (CowBoyGameRoomBaseInfoBuilder*) setISeatFeeRate:(SInt32) value {
+  result.hasISeatFeeRate = YES;
+  result.iSeatFeeRate = value;
+  return self;
+}
+- (CowBoyGameRoomBaseInfoBuilder*) clearISeatFeeRate {
+  result.hasISeatFeeRate = NO;
+  result.iSeatFeeRate = 0;
   return self;
 }
 @end
