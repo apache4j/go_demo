@@ -1125,7 +1125,7 @@ message DeleteCMSAgentUserResponse
 
 //设置代理玩家的收益比例
 message SetCMSAgentRatioRequest{
-    required int64 uuid = 1                                        //当前操作人uuid
+    required int64 uuid = 1;                                       //当前操作人uuid
     required int64 lAgentID= 2;
     required int64 lClubID= 3;
     optional int64 lLeagueID= 4;
