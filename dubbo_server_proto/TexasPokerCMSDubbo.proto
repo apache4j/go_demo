@@ -277,7 +277,7 @@ message CMSApplyCreditCoinInfo {
     optional string  strRemark = 7;                                                             //备注
     optional int32   iMsgType = 8;                                                              //1 发放  2 回收
     optional string  strCover = 9;                                                              //头像
-
+    optional int64   lUniqueId = 10;                                                            //唯一ID，代表一条数据
 }
 
 ////////////////////////////////////////////////////////////////////////////
@@ -465,8 +465,9 @@ message GetAllApplyCreditCoinInfoResponse {
 message AcceptApplyCreditCoinRequest {
     required int64 uuid = 1;                                                             //操作人UUID
     required int64 lTargetUuid = 2;                                                      //申请人uuid
-    required int64 lClubId = 3;                                                          //申请人所在俱乐部  
-}
+    required int64 lClubId = 3;                                                          //申请人所在俱乐部
+    required int64 lUniqueId = 4;                                                        //唯一的ID,每条数据对应一个
+}   
 
 
 message  AcceptApplyCreditCoinResponse {
@@ -478,7 +479,9 @@ message  AcceptApplyCreditCoinResponse {
 message DenyApplyCreditCoinRequest {
     required int64 uuid = 1;                                                             //操作人UUID
     required int64 lTargetUuid = 2;                                                      //申请人uuid
-    required int64 lClubId = 3;                                                          //申请人所在俱乐部  
+    required int64 lClubId = 3;                                                          //申请人所在俱乐部
+    required int64 lUniqueId = 4;                                                        //唯一的ID,每条数据对应一个
+  
 }
 
 
