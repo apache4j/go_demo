@@ -262,6 +262,24 @@ message CMSBuyinInfo{
     optional int64 lGameTotal = 14;                                                         //玩家总局数
 };
 
+
+//////////////////////////////
+//CMS联盟币请求发放回收信息
+//////////////////////////////
+
+message CMSApplyCreditCoinInfo {
+    required int64  lApplyUuid = 1;                                                             //申请用户UUID
+    optional double dApplyStacks = 2;                                                           //申请的数额
+    optional string strShowId = 3;                                                              //申请人ShowId
+    optional string strNickName= 4;                                                             //申请人昵称
+    optional int64  lClubId = 5;                                                                //申请所在俱乐部
+    optional int64   lLeagueId = 6;                                                             //申请所在联盟ID
+    optional string  strRemark = 7;                                                             //备注
+    optional int32   iMsgType = 8;                                                              //1 发放  2 回收
+    optional string  strCover = 9;                                                              //头像
+
+}
+
 ////////////////////////////////////////////////////////////////////////////
 //删除俱乐部用户的接口
 ////////////////////////////////////////////////////////////////////////////
@@ -422,6 +440,53 @@ message DenyBuyinRequest{
 message DenyBuyinResponse{
     required int32 iErrCode = 1;                                                            //命令是否成功 0 成功 1 不成功
 };
+
+
+/////////////////////
+//获取俱乐部所有联盟币申请信息
+////////////////////
+
+message GetAllApplyCreditCoinInfoRequest {
+    required int64 uuid = 1;                                                            //俱乐部管理员uuid
+    required int64 lClubId = 2;                                                         //俱乐部ID，获取所有俱乐部的申请联盟币请求，
+
+}
+
+
+message GetAllApplyCreditCoinInfoResponse {
+    
+    required int32 iErrCode = 1;                                                           //错误码。 0 成功  1失败
+    repeated CMSApplyCreditCoinInfo vApplyCreditCoinInfos = 2;                             //联盟币申请信息
+
+}
+
+
+//同意联盟币申请
+message AcceptApplyCreditCoinRequest {
+    required int64 uuid = 1;                                                             //操作人UUID
+    required int64 lTargetUuid = 2;                                                      //申请人uuid
+    required int64 lClubId = 3;                                                          //申请人所在俱乐部  
+}
+
+
+message  AcceptApplyCreditCoinResponse {
+    required int32 iErrCode = 1;                                                            //命令是否成功 0 成功 1 不成功
+}
+
+
+///拒绝联盟币申请
+message DenyApplyCreditCoinRequest {
+    required int64 uuid = 1;                                                             //操作人UUID
+    required int64 lTargetUuid = 2;                                                      //申请人uuid
+    required int64 lClubId = 3;                                                          //申请人所在俱乐部  
+}
+
+
+message  DenyApplyCreditCoinResponse {
+    required int32 iErrCode = 1;                                                            //命令是否成功 0 成功 1 不成功
+}
+
+
 
 ////////////////////////////////////////////////////////////////////////////
 //用户登录命令
@@ -1060,10 +1125,11 @@ message DeleteCMSAgentUserResponse
 
 //设置代理玩家的收益比例
 message SetCMSAgentRatioRequest{
-    required int64 lAgentID= 1;
-    required int64 lClubID= 2;
-    optional int64 lLeagueID= 3;
-    repeated CMSAgentRationDetail vDetail= 4;                      // httpClub 里              
+    required int64 uuid = 1                                        //当前操作人uuid
+    required int64 lAgentID= 2;
+    required int64 lClubID= 3;
+    optional int64 lLeagueID= 4;
+    repeated CMSAgentRationDetail vDetail= 5;                      // httpClub 里              
 }
 
 
@@ -1074,9 +1140,10 @@ message SetCMSAgentRatioResponse{
 
 //拉取代理信息
 message GetCMSClubAgentInfoRequest{
-    required int64 lAgentId= 1;                             
-    optional int64 lLeagueID= 2;
-    optional int64 lClubID= 3;
+    required int64 uuid = 1;
+    required int64 lAgentId= 2;                             
+    optional int64 lLeagueID= 3;
+    optional int64 lClubID= 4;
 }
 
 message GetCMSClubAgentInfoResponse{
@@ -1150,7 +1217,9 @@ service CMSService {
     rpc addCreditLeagueCoin(AddCreditLeagueCoinRequest) returns(AddCreditLeagueCoinResponse);
     rpc getCMSAgentRatio(SetCMSAgentRatioRequest) returns(SetCMSAgentRatioResponse);
     rpc getCMSClubAgentInfo(GetCMSClubAgentInfoRequest) returns(GetCMSClubAgentInfoResponse);
-
+    rpc getAllApplyCreditCoinInfo(GetAllApplyCreditCoinInfoRequest) returns(GetAllApplyCreditCoinInfoResponse);
+    rpc acceptApplyCreditCoin(AcceptApplyCreditCoinRequest) returns(AcceptApplyCreditCoinResponse);
+    rpc denyApplyCreditCoin(DenyApplyCreditCoinRequest) returns(DenyApplyCreditCoinResponse);
 }
 
 option java_generic_services = true;
