@@ -162,6 +162,15 @@ message SetBankDetailInfoResponse{
     required int32 iErrorCode = 1;                    //内部唯一标识，未注册填0
 }
 
+message DropBankPlayerRequest{
+    required int64 lBillID = 1;
+    optional int64 bankUuid = 2;                    //下庄玩家UUID
+}
+
+message DropBankPlayerResponse{
+    required int32 iErrorCode = 1;                    //内部唯一标识，未注册填0
+}
+
 service CowBoyBillService {
 	rpc getCowBoyRoomInfo(GetCowBoyRoomInfoRequest) returns (GetCowBoyRoomInfoResponse);                	 // 拉取进行中的牌局信息 不包含来源俱乐部相关信息
     rpc getCowBoyBillInfo(GetCowBoyBillInfoRequest) returns (GetCowBoyBillInfoResponse);                                          // 拉取已结束的牌局信息 不包含来源俱乐部相关信息
@@ -189,6 +198,8 @@ service CowBoyBillService {
     rpc changeBankPlayer(ChangeBankPlayerRequest) returns (ChangeBankPlayerResponse);       //更换庄家，特指房主庄家
 
     rpc setBankDetailInfo(SetBankDetailInfoRequest) returns (SetBankDetailInfoResponse);    //抢庄庄家列表更换
+
+    rpc dropBankPlayer(DropBankPlayerRequest) returns (DropBankPlayerResponse);             //玩家下庄
 };
 
 option java_generic_services = true;
