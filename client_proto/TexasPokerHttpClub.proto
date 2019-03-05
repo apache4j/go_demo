@@ -727,7 +727,7 @@ enum CREDIT_MSG_TYPE
     CREDIT_MSG_TYPE_SYSTEM_MANAGER_MODIFY= 15;      //系统管理员操作，OMS加减联盟的联盟币
     CREDIT_MSG_TYPE_SYSTEM_PROFIT_MODIFY= 16;       //系统操作，系统盈利结算，执行的加减联盟的联盟币
     CREDIT_MSG_TYPE_SYSTEM_CowBoy_DISPATCH= 17;     //牛仔再分配消息
-    CREDIT_MSG_TYPE_SYSTEM_PROXY_INSURANCE= 18;     //代理保险分配消息
+    CREDIT_MSG_TYPE_PROXY_INSURANCE= 18;     //代理保险分配消息
 };
 //联盟币变化记录
 message CreditMsgData 
