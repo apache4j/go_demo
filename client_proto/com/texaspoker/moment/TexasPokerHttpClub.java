@@ -953,13 +953,13 @@ public final class TexasPokerHttpClub {
      */
     CREDIT_MSG_TYPE_SYSTEM_CowBoy_DISPATCH(16, 17),
     /**
-     * <code>CREDIT_MSG_TYPE_SYSTEM_PROXY_INSURANCE = 18;</code>
+     * <code>CREDIT_MSG_TYPE_PROXY_INSURANCE = 18;</code>
      *
      * <pre>
      *代理保险分配消息
      * </pre>
      */
-    CREDIT_MSG_TYPE_SYSTEM_PROXY_INSURANCE(17, 18),
+    CREDIT_MSG_TYPE_PROXY_INSURANCE(17, 18),
     ;
 
     /**
@@ -1099,13 +1099,13 @@ public final class TexasPokerHttpClub {
      */
     public static final int CREDIT_MSG_TYPE_SYSTEM_CowBoy_DISPATCH_VALUE = 17;
     /**
-     * <code>CREDIT_MSG_TYPE_SYSTEM_PROXY_INSURANCE = 18;</code>
+     * <code>CREDIT_MSG_TYPE_PROXY_INSURANCE = 18;</code>
      *
      * <pre>
      *代理保险分配消息
      * </pre>
      */
-    public static final int CREDIT_MSG_TYPE_SYSTEM_PROXY_INSURANCE_VALUE = 18;
+    public static final int CREDIT_MSG_TYPE_PROXY_INSURANCE_VALUE = 18;
 
 
     public final int getNumber() { return value; }
@@ -1129,7 +1129,7 @@ public final class TexasPokerHttpClub {
         case 15: return CREDIT_MSG_TYPE_SYSTEM_MANAGER_MODIFY;
         case 16: return CREDIT_MSG_TYPE_SYSTEM_PROFIT_MODIFY;
         case 17: return CREDIT_MSG_TYPE_SYSTEM_CowBoy_DISPATCH;
-        case 18: return CREDIT_MSG_TYPE_SYSTEM_PROXY_INSURANCE;
+        case 18: return CREDIT_MSG_TYPE_PROXY_INSURANCE;
         default: return null;
       }
     }
@@ -87991,7 +87991,7 @@ public final class TexasPokerHttpClub {
       "LING_ITEM_POPULARITY\020\002*o\n\023APPLY_CREDIT_S" +
       "TATUS\022\036\n\032APPLY_CREDIT_STATUS_BUYING\020\001\022\032\n" +
       "\026APPLY_CREDIT_STATUS_OK\020\002\022\034\n\030APPLY_CREDI" +
-      "T_STATUS_DENY\020\003*\251\005\n\017CREDIT_MSG_TYPE\022\031\n\025C" +
+      "T_STATUS_DENY\020\003*\242\005\n\017CREDIT_MSG_TYPE\022\031\n\025C" +
       "REDIT_MSG_TYPE_COUNT\020\001\022\030\n\024CREDIT_MSG_TYP" +
       "E_DRAW\020\002\022#\n\037CREDIT_MSG_TYPE_LEAGUE_DISPA" +
       "TCH\020\003\022\031\n\025CREDIT_MSG_TYPE_PROXY\020\004\022\035\n\031CRED",
@@ -88007,9 +88007,9 @@ public final class TexasPokerHttpClub {
       "POOL\020\016\022)\n%CREDIT_MSG_TYPE_SYSTEM_MANAGER",
       "_MODIFY\020\017\022(\n$CREDIT_MSG_TYPE_SYSTEM_PROF" +
       "IT_MODIFY\020\020\022*\n&CREDIT_MSG_TYPE_SYSTEM_Co" +
-      "wBoy_DISPATCH\020\021\022*\n&CREDIT_MSG_TYPE_SYSTE" +
-      "M_PROXY_INSURANCE\020\022B+\n\025com.texaspoker.mo" +
-      "mentB\022TexasPokerHttpClub"
+      "wBoy_DISPATCH\020\021\022#\n\037CREDIT_MSG_TYPE_PROXY" +
+      "_INSURANCE\020\022B+\n\025com.texaspoker.momentB\022T" +
+      "exasPokerHttpClub"
     };
     com.google.protobuf.Descriptors.FileDescriptor.InternalDescriptorAssigner assigner =
         new com.google.protobuf.Descriptors.FileDescriptor.    InternalDescriptorAssigner() {
