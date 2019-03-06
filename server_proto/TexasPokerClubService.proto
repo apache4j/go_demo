@@ -759,7 +759,8 @@ message SetLeagueGameLimitResponse{
 message OverCreditRoomRequest{
      required int64 lClubID =1;   
      optional int64 lRoomID =2; 
-     optional int64 lBonusCredit = 3;                                     //牌局盈亏值   100倍
+     optional int64 lBonusCredit = 3;                                         //牌局盈亏值   100倍
+     optional int64 lInsuranceBonus  = 4;                                     //联盟保险池盈亏 
 }
 
 message OverCreditRoomResponse{
