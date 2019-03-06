@@ -1004,6 +1004,7 @@ typedef enum {
   GAME_ROOM_MESSAGE_TYPEGameRoomMessageClubCreditFrozen = 39,
   GAME_ROOM_MESSAGE_TYPEGameRoomMessageBankLeaved = 40,
   GAME_ROOM_MESSAGE_TYPEGameRoomMessageBankEntrant = 41,
+  GAME_ROOM_MESSAGE_TYPEGameRoomMessagePlayerBankBoomed = 42,
 } GAME_ROOM_MESSAGE_TYPE;
 
 BOOL GAME_ROOM_MESSAGE_TYPEIsValidValue(GAME_ROOM_MESSAGE_TYPE value);
