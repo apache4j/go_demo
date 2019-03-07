@@ -960,6 +960,7 @@ message InsuranceDispatchRequest{
 message InsuranceDispatchResponse{
      required int32 iErrorCode = 1;                                    //成功码 0成功
      optional double dClubInsurceBonus= 2;                             //俱乐部保险再分配（回包时携带）
+     optional double dAgentBonus= 3;                                   //代理反水（回包时携带）     
 }
 
 message UpdateCreditClubFrozenRequest{
