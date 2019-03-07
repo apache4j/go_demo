@@ -71731,7 +71731,21 @@ public final class TexasPokerClubService {
     long getLRoomID();
 
     /**
-     * <code>optional int64 lInsuranceBonus = 3;</code>
+     * <code>optional string sRoomName = 3;</code>
+     */
+    boolean hasSRoomName();
+    /**
+     * <code>optional string sRoomName = 3;</code>
+     */
+    java.lang.String getSRoomName();
+    /**
+     * <code>optional string sRoomName = 3;</code>
+     */
+    com.google.protobuf.ByteString
+        getSRoomNameBytes();
+
+    /**
+     * <code>optional int64 lInsuranceBonus = 4;</code>
      *
      * <pre>
      *保险盈亏   100倍
@@ -71739,13 +71753,30 @@ public final class TexasPokerClubService {
      */
     boolean hasLInsuranceBonus();
     /**
-     * <code>optional int64 lInsuranceBonus = 3;</code>
+     * <code>optional int64 lInsuranceBonus = 4;</code>
      *
      * <pre>
      *保险盈亏   100倍
      * </pre>
      */
     long getLInsuranceBonus();
+
+    /**
+     * <code>optional int32 iGameType = 5;</code>
+     *
+     * <pre>
+     *以非保险局GAME_ROOM_TYPE.getNumber()为主
+     * </pre>
+     */
+    boolean hasIGameType();
+    /**
+     * <code>optional int32 iGameType = 5;</code>
+     *
+     * <pre>
+     *以非保险局GAME_ROOM_TYPE.getNumber()为主
+     * </pre>
+     */
+    int getIGameType();
   }
   /**
    * Protobuf type {@code texaspoker.SystemInsuranceChargeRequest}
@@ -71813,9 +71844,20 @@ public final class TexasPokerClubService {
               lRoomID_ = input.readInt64();
               break;
             }
-            case 24: {
+            case 26: {
+              com.google.protobuf.ByteString bs = input.readBytes();
               bitField0_ |= 0x00000004;
+              sRoomName_ = bs;
+              break;
+            }
+            case 32: {
+              bitField0_ |= 0x00000008;
               lInsuranceBonus_ = input.readInt64();
+              break;
+            }
+            case 40: {
+              bitField0_ |= 0x00000010;
+              iGameType_ = input.readInt32();
               break;
             }
           }
@@ -71888,20 +71930,62 @@ public final class TexasPokerClubService {
       return lRoomID_;
     }
 
-    public static final int LINSURANCEBONUS_FIELD_NUMBER = 3;
+    public static final int SROOMNAME_FIELD_NUMBER = 3;
+    private java.lang.Object sRoomName_;
+    /**
+     * <code>optional string sRoomName = 3;</code>
+     */
+    public boolean hasSRoomName() {
+      return ((bitField0_ & 0x00000004) == 0x00000004);
+    }
+    /**
+     * <code>optional string sRoomName = 3;</code>
+     */
+    public java.lang.String getSRoomName() {
+      java.lang.Object ref = sRoomName_;
+      if (ref instanceof java.lang.String) {
+        return (java.lang.String) ref;
+      } else {
+        com.google.protobuf.ByteString bs = 
+            (com.google.protobuf.ByteString) ref;
+        java.lang.String s = bs.toStringUtf8();
+        if (bs.isValidUtf8()) {
+          sRoomName_ = s;
+        }
+        return s;
+      }
+    }
+    /**
+     * <code>optional string sRoomName = 3;</code>
+     */
+    public com.google.protobuf.ByteString
+        getSRoomNameBytes() {
+      java.lang.Object ref = sRoomName_;
+      if (ref instanceof java.lang.String) {
+        com.google.protobuf.ByteString b = 
+            com.google.protobuf.ByteString.copyFromUtf8(
+                (java.lang.String) ref);
+        sRoomName_ = b;
+        return b;
+      } else {
+        return (com.google.protobuf.ByteString) ref;
+      }
+    }
+
+    public static final int LINSURANCEBONUS_FIELD_NUMBER = 4;
     private long lInsuranceBonus_;
     /**
-     * <code>optional int64 lInsuranceBonus = 3;</code>
+     * <code>optional int64 lInsuranceBonus = 4;</code>
      *
      * <pre>
      *保险盈亏   100倍
      * </pre>
      */
     public boolean hasLInsuranceBonus() {
-      return ((bitField0_ & 0x00000004) == 0x00000004);
+      return ((bitField0_ & 0x00000008) == 0x00000008);
     }
     /**
-     * <code>optional int64 lInsuranceBonus = 3;</code>
+     * <code>optional int64 lInsuranceBonus = 4;</code>
      *
      * <pre>
      *保险盈亏   100倍
@@ -71911,10 +71995,35 @@ public final class TexasPokerClubService {
       return lInsuranceBonus_;
     }
 
+    public static final int IGAMETYPE_FIELD_NUMBER = 5;
+    private int iGameType_;
+    /**
+     * <code>optional int32 iGameType = 5;</code>
+     *
+     * <pre>
+     *以非保险局GAME_ROOM_TYPE.getNumber()为主
+     * </pre>
+     */
+    public boolean hasIGameType() {
+      return ((bitField0_ & 0x00000010) == 0x00000010);
+    }
+    /**
+     * <code>optional int32 iGameType = 5;</code>
+     *
+     * <pre>
+     *以非保险局GAME_ROOM_TYPE.getNumber()为主
+     * </pre>
+     */
+    public int getIGameType() {
+      return iGameType_;
+    }
+
     private void initFields() {
       lLeagueID_ = 0L;
       lRoomID_ = 0L;
+      sRoomName_ = "";
       lInsuranceBonus_ = 0L;
+      iGameType_ = 0;
     }
     private byte memoizedIsInitialized = -1;
     public final boolean isInitialized() {
@@ -71940,7 +72049,13 @@ public final class TexasPokerClubService {
         output.writeInt64(2, lRoomID_);
       }
       if (((bitField0_ & 0x00000004) == 0x00000004)) {
-        output.writeInt64(3, lInsuranceBonus_);
+        output.writeBytes(3, getSRoomNameBytes());
+      }
+      if (((bitField0_ & 0x00000008) == 0x00000008)) {
+        output.writeInt64(4, lInsuranceBonus_);
+      }
+      if (((bitField0_ & 0x00000010) == 0x00000010)) {
+        output.writeInt32(5, iGameType_);
       }
       getUnknownFields().writeTo(output);
     }
@@ -71961,7 +72076,15 @@ public final class TexasPokerClubService {
       }
       if (((bitField0_ & 0x00000004) == 0x00000004)) {
         size += com.google.protobuf.CodedOutputStream
-          .computeInt64Size(3, lInsuranceBonus_);
+          .computeBytesSize(3, getSRoomNameBytes());
+      }
+      if (((bitField0_ & 0x00000008) == 0x00000008)) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeInt64Size(4, lInsuranceBonus_);
+      }
+      if (((bitField0_ & 0x00000010) == 0x00000010)) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeInt32Size(5, iGameType_);
       }
       size += getUnknownFields().getSerializedSize();
       memoizedSerializedSize = size;
@@ -72088,8 +72211,12 @@ public final class TexasPokerClubService {
         bitField0_ = (bitField0_ & ~0x00000001);
         lRoomID_ = 0L;
         bitField0_ = (bitField0_ & ~0x00000002);
-        lInsuranceBonus_ = 0L;
+        sRoomName_ = "";
         bitField0_ = (bitField0_ & ~0x00000004);
+        lInsuranceBonus_ = 0L;
+        bitField0_ = (bitField0_ & ~0x00000008);
+        iGameType_ = 0;
+        bitField0_ = (bitField0_ & ~0x00000010);
         return this;
       }
 
@@ -72129,7 +72256,15 @@ public final class TexasPokerClubService {
         if (((from_bitField0_ & 0x00000004) == 0x00000004)) {
           to_bitField0_ |= 0x00000004;
         }
+        result.sRoomName_ = sRoomName_;
+        if (((from_bitField0_ & 0x00000008) == 0x00000008)) {
+          to_bitField0_ |= 0x00000008;
+        }
         result.lInsuranceBonus_ = lInsuranceBonus_;
+        if (((from_bitField0_ & 0x00000010) == 0x00000010)) {
+          to_bitField0_ |= 0x00000010;
+        }
+        result.iGameType_ = iGameType_;
         result.bitField0_ = to_bitField0_;
         onBuilt();
         return result;
@@ -72152,8 +72287,16 @@ public final class TexasPokerClubService {
         if (other.hasLRoomID()) {
           setLRoomID(other.getLRoomID());
         }
+        if (other.hasSRoomName()) {
+          bitField0_ |= 0x00000004;
+          sRoomName_ = other.sRoomName_;
+          onChanged();
+        }
         if (other.hasLInsuranceBonus()) {
           setLInsuranceBonus(other.getLInsuranceBonus());
+        }
+        if (other.hasIGameType()) {
+          setIGameType(other.getIGameType());
         }
         this.mergeUnknownFields(other.getUnknownFields());
         return this;
@@ -72250,19 +72393,95 @@ public final class TexasPokerClubService {
         return this;
       }
 
+      private java.lang.Object sRoomName_ = "";
+      /**
+       * <code>optional string sRoomName = 3;</code>
+       */
+      public boolean hasSRoomName() {
+        return ((bitField0_ & 0x00000004) == 0x00000004);
+      }
+      /**
+       * <code>optional string sRoomName = 3;</code>
+       */
+      public java.lang.String getSRoomName() {
+        java.lang.Object ref = sRoomName_;
+        if (!(ref instanceof java.lang.String)) {
+          com.google.protobuf.ByteString bs =
+              (com.google.protobuf.ByteString) ref;
+          java.lang.String s = bs.toStringUtf8();
+          if (bs.isValidUtf8()) {
+            sRoomName_ = s;
+          }
+          return s;
+        } else {
+          return (java.lang.String) ref;
+        }
+      }
+      /**
+       * <code>optional string sRoomName = 3;</code>
+       */
+      public com.google.protobuf.ByteString
+          getSRoomNameBytes() {
+        java.lang.Object ref = sRoomName_;
+        if (ref instanceof String) {
+          com.google.protobuf.ByteString b = 
+              com.google.protobuf.ByteString.copyFromUtf8(
+                  (java.lang.String) ref);
+          sRoomName_ = b;
+          return b;
+        } else {
+          return (com.google.protobuf.ByteString) ref;
+        }
+      }
+      /**
+       * <code>optional string sRoomName = 3;</code>
+       */
+      public Builder setSRoomName(
+          java.lang.String value) {
+        if (value == null) {
+    throw new NullPointerException();
+  }
+  bitField0_ |= 0x00000004;
+        sRoomName_ = value;
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>optional string sRoomName = 3;</code>
+       */
+      public Builder clearSRoomName() {
+        bitField0_ = (bitField0_ & ~0x00000004);
+        sRoomName_ = getDefaultInstance().getSRoomName();
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>optional string sRoomName = 3;</code>
+       */
+      public Builder setSRoomNameBytes(
+          com.google.protobuf.ByteString value) {
+        if (value == null) {
+    throw new NullPointerException();
+  }
+  bitField0_ |= 0x00000004;
+        sRoomName_ = value;
+        onChanged();
+        return this;
+      }
+
       private long lInsuranceBonus_ ;
       /**
-       * <code>optional int64 lInsuranceBonus = 3;</code>
+       * <code>optional int64 lInsuranceBonus = 4;</code>
        *
        * <pre>
        *保险盈亏   100倍
        * </pre>
        */
       public boolean hasLInsuranceBonus() {
-        return ((bitField0_ & 0x00000004) == 0x00000004);
+        return ((bitField0_ & 0x00000008) == 0x00000008);
       }
       /**
-       * <code>optional int64 lInsuranceBonus = 3;</code>
+       * <code>optional int64 lInsuranceBonus = 4;</code>
        *
        * <pre>
        *保险盈亏   100倍
@@ -72272,28 +72491,76 @@ public final class TexasPokerClubService {
         return lInsuranceBonus_;
       }
       /**
-       * <code>optional int64 lInsuranceBonus = 3;</code>
+       * <code>optional int64 lInsuranceBonus = 4;</code>
        *
        * <pre>
        *保险盈亏   100倍
        * </pre>
        */
       public Builder setLInsuranceBonus(long value) {
-        bitField0_ |= 0x00000004;
+        bitField0_ |= 0x00000008;
         lInsuranceBonus_ = value;
         onChanged();
         return this;
       }
       /**
-       * <code>optional int64 lInsuranceBonus = 3;</code>
+       * <code>optional int64 lInsuranceBonus = 4;</code>
        *
        * <pre>
        *保险盈亏   100倍
        * </pre>
        */
       public Builder clearLInsuranceBonus() {
-        bitField0_ = (bitField0_ & ~0x00000004);
+        bitField0_ = (bitField0_ & ~0x00000008);
         lInsuranceBonus_ = 0L;
+        onChanged();
+        return this;
+      }
+
+      private int iGameType_ ;
+      /**
+       * <code>optional int32 iGameType = 5;</code>
+       *
+       * <pre>
+       *以非保险局GAME_ROOM_TYPE.getNumber()为主
+       * </pre>
+       */
+      public boolean hasIGameType() {
+        return ((bitField0_ & 0x00000010) == 0x00000010);
+      }
+      /**
+       * <code>optional int32 iGameType = 5;</code>
+       *
+       * <pre>
+       *以非保险局GAME_ROOM_TYPE.getNumber()为主
+       * </pre>
+       */
+      public int getIGameType() {
+        return iGameType_;
+      }
+      /**
+       * <code>optional int32 iGameType = 5;</code>
+       *
+       * <pre>
+       *以非保险局GAME_ROOM_TYPE.getNumber()为主
+       * </pre>
+       */
+      public Builder setIGameType(int value) {
+        bitField0_ |= 0x00000010;
+        iGameType_ = value;
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>optional int32 iGameType = 5;</code>
+       *
+       * <pre>
+       *以非保险局GAME_ROOM_TYPE.getNumber()为主
+       * </pre>
+       */
+      public Builder clearIGameType() {
+        bitField0_ = (bitField0_ & ~0x00000010);
+        iGameType_ = 0;
         onChanged();
         return this;
       }
@@ -133305,438 +133572,439 @@ public final class TexasPokerClubService {
       "\n\017eGAME_ROOM_TYPE\030\002 \001(\0162\032.texaspoker.GAM" +
       "E_ROOM_TYPE\022\021\n\tiLimitNum\030\003 \001(\005\"0\n\032SetLea" +
       "gueGameLimitResponse\022\022\n\niErrorCode\030\001 \002(\005" +
-      "\"[\n\034SystemInsuranceChargeRequest\022\021\n\tlLea" +
-      "gueID\030\001 \002(\003\022\017\n\007lRoomID\030\002 \001(\003\022\027\n\017lInsuran" +
-      "ceBonus\030\003 \001(\003\"M\n\035SystemInsuranceChargeRe" +
-      "sponse\022\022\n\niErrorCode\030\001 \002(\005\022\030\n\020lInsurance" +
-      "Charge\030\002 \001(\003\"O\n\025OverCreditRoomRequest\022\017\n",
-      "\007lClubID\030\001 \002(\003\022\017\n\007lRoomID\030\002 \001(\003\022\024\n\014lBonu" +
-      "sCredit\030\003 \001(\003\",\n\026OverCreditRoomResponse\022" +
-      "\022\n\niErrorCode\030\001 \002(\005\"a\n\035SetInsurancePropo" +
-      "rtionRequest\022\017\n\007lClubID\030\001 \002(\003\022\021\n\tlLeague" +
-      "ID\030\002 \001(\003\022\034\n\024dInsuranceProportion\030\003 \001(\001\"f" +
-      "\n\036SetInsuranceProportionResponse\022\022\n\niErr" +
-      "orCode\030\001 \002(\005\0220\n\016stClubBaseInfo\030\002 \001(\0132\030.t" +
-      "exaspoker.ClubBaseInfo\"@\n\030SetLeagueIsCre" +
-      "ditRequest\022\021\n\tlLeagueID\030\001 \002(\003\022\021\n\tbIsCred" +
-      "it\030\002 \001(\005\"e\n\031SetLeagueIsCreditResponse\022\022\n",
-      "\niErrorCode\030\001 \002(\005\0224\n\020stLeagueBaseInfo\030\002 " +
-      "\001(\0132\032.texaspoker.LeagueBaseInfo\"+\n\030GetCr" +
-      "editClubDataRequest\022\017\n\007lClubID\030\001 \002(\003\"x\n\031" +
-      "GetCreditClubDataResponse\022\022\n\niErrorCode\030" +
-      "\001 \002(\005\0220\n\016stClubBaseInfo\030\002 \001(\0132\030.texaspok" +
-      "er.ClubBaseInfo\022\025\n\rlcurrentBuyIn\030\003 \001(\003\"V" +
-      "\n\036UpddateCreditClubFrozenRequest\022\017\n\007lClu" +
-      "bID\030\001 \002(\003\022\021\n\tlLeagueID\030\002 \001(\003\022\020\n\010bIsFroze" +
-      "\030\003 \001(\005\"g\n\037UpddateCreditClubFrozenRespons" +
-      "e\022\022\n\niErrorCode\030\001 \002(\005\0220\n\016stClubBaseInfo\030",
-      "\002 \001(\0132\030.texaspoker.ClubBaseInfo\"T\n\027SetLo" +
-      "seThresholdRequest\022\017\n\007lClubID\030\001 \002(\003\022\021\n\tl" +
-      "LeagueID\030\002 \002(\003\022\025\n\rlAllowloseNum\030\003 \001(\003\"`\n" +
-      "\030SetLoseThresholdResponse\022\022\n\niErrorCode\030" +
-      "\001 \002(\005\0220\n\016stClubBaseInfo\030\002 \001(\0132\030.texaspok" +
-      "er.ClubBaseInfo\"U\n\030SetBuyInThresholdRequ" +
-      "est\022\017\n\007lClubID\030\001 \002(\003\022\021\n\tlLeagueID\030\002 \002(\003\022" +
-      "\025\n\rlMostbuyinNum\030\003 \001(\003\"a\n\031SetBuyInThresh" +
-      "oldResponse\022\022\n\niErrorCode\030\001 \002(\005\0220\n\016stClu" +
-      "bBaseInfo\030\002 \001(\0132\030.texaspoker.ClubBaseInf",
-      "o\"e\n\027SetCrbProportionRequest\022\017\n\007lClubID\030" +
-      "\001 \002(\003\022\021\n\tlLeagueID\030\002 \001(\003\022\023\n\013dLeagueRate\030" +
-      "\003 \001(\001\022\021\n\tdClubRate\030\004 \001(\001\"`\n\030SetCrbPropor" +
-      "tionResponse\022\022\n\niErrorCode\030\001 \002(\005\0220\n\016stCl" +
-      "ubBaseInfo\030\002 \001(\0132\030.texaspoker.ClubBaseIn" +
-      "fo\"h\n\032SetCowBoyProportionRequest\022\017\n\007lClu" +
-      "bID\030\001 \002(\003\022\021\n\tlLeagueID\030\002 \001(\003\022\023\n\013dLeagueR" +
-      "ate\030\003 \001(\001\022\021\n\tdClubRate\030\004 \001(\001\"c\n\033SetCowBo" +
-      "yProportionResponse\022\022\n\niErrorCode\030\001 \002(\005\022" +
-      "0\n\016stClubBaseInfo\030\002 \001(\0132\030.texaspoker.Clu",
-      "bBaseInfo\"=\n\026SetClubDrawRateRequest\022\021\n\tl" +
-      "LeagueID\030\001 \001(\003\022\020\n\010dDrawNum\030\002 \001(\001\"a\n\027SetC" +
-      "lubDrawRateResponse\022\022\n\niErrorCode\030\001 \002(\005\022" +
-      "2\n\016stClubBaseInfo\030\002 \001(\0132\032.texaspoker.Lea" +
-      "gueBaseInfo\"X\n\030SetLeagueDispatchRequest\022" +
-      "\021\n\tlLeagueID\030\001 \002(\003\022\023\n\013dWinBackNum\030\002 \001(\001\022" +
-      "\024\n\014dLoseBackNum\030\003 \001(\001\"e\n\031SetLeagueDispat" +
-      "chResponse\022\022\n\niErrorCode\030\001 \002(\005\0224\n\020stLeag" +
-      "ueBaseInfo\030\002 \001(\0132\032.texaspoker.LeagueBase" +
-      "Info\"\300\001\n\016CrbDispathInfo\022\014\n\004uuid\030\001 \002(\003\022\017\n",
-      "\007lClubID\030\002 \002(\003\022\017\n\007bDealer\030\003 \001(\005\022\024\n\014dBonu" +
-      "sCredit\030\004 \001(\001\022\025\n\rdRemainStacks\030\005 \001(\001\022\022\n\n" +
-      "lClubBonus\030\006 \001(\003\022\024\n\014lLeagueBonus\030\007 \001(\003\022\022" +
-      "\n\nlAgentUuid\030\010 \001(\003\022\023\n\013lAgentBonus\030\t \001(\003\"" +
-      "{\n\022CrbDispatchRequest\022\021\n\tlLeagueID\030\001 \001(\003" +
-      "\022\017\n\007lRoomID\030\002 \001(\003\022\021\n\tsRoomName\030\003 \001(\t\022.\n\n" +
-      "stCrbInfos\030\004 \003(\0132\032.texaspoker.CrbDispath" +
-      "Info\"Y\n\023CrbDispatchResponse\022\022\n\niErrorCod" +
-      "e\030\001 \002(\005\022.\n\nstCrbInfos\030\002 \003(\0132\032.texaspoker" +
-      ".CrbDispathInfo\"~\n\025CowBoyDispatchRequest",
-      "\022\021\n\tlLeagueID\030\001 \001(\003\022\017\n\007lRoomID\030\002 \001(\003\022\021\n\t" +
-      "sRoomName\030\003 \001(\t\022.\n\nstCrbInfos\030\004 \003(\0132\032.te" +
-      "xaspoker.CrbDispathInfo\"\\\n\026CowBoyDispatc" +
-      "hResponse\022\022\n\niErrorCode\030\001 \002(\005\022.\n\nstCrbIn" +
-      "fos\030\002 \003(\0132\032.texaspoker.CrbDispathInfo\"\260\001" +
-      "\n\030InsuranceDispatchRequest\022\014\n\004uuid\030\001 \001(\003" +
-      "\022\021\n\tlLeagueID\030\002 \001(\003\022\017\n\007lClubID\030\003 \001(\003\022\017\n\007" +
-      "lRoomID\030\004 \001(\003\022\021\n\tsRoomName\030\005 \001(\t\022\021\n\tsUse" +
-      "rName\030\006 \001(\t\022\024\n\014dBonusCredit\030\007 \001(\001\022\025\n\riGa" +
-      "meRoomType\030\010 \001(\005\"J\n\031InsuranceDispatchRes",
-      "ponse\022\022\n\niErrorCode\030\001 \002(\005\022\031\n\021dClubInsurc" +
-      "eBonus\030\002 \001(\001\"B\n\035UpdateCreditClubFrozenRe" +
-      "quest\022\017\n\007lClubID\030\001 \002(\003\022\020\n\010isFrozen\030\002 \001(\005" +
-      "\"f\n\036UpdateCreditClubFrozenResponse\022\022\n\niE" +
-      "rrorCode\030\001 \002(\005\0220\n\016stClubBaseInfo\030\002 \001(\0132\030" +
-      ".texaspoker.ClubBaseInfo\",\n\031IsCreditClub" +
-      "FrozenRequest\022\017\n\007lClubID\030\001 \002(\003\"0\n\032IsCred" +
-      "itClubFrozenResponse\022\022\n\niErrorCode\030\001 \002(\005" +
-      "\"0\n\035IsLimitCreditClubBuyInRequest\022\017\n\007lCl" +
-      "ubID\030\001 \002(\003\"Q\n\036IsLimitCreditClubBuyInResp",
-      "onse\022/\n\neErrorCode\030\001 \002(\0162\033.texaspoker.ER" +
-      "ROR_CODE_TYPE\"y\n\035UpdateUserCreditInGameR" +
-      "equest\022\014\n\004uuid\030\001 \002(\003\022\021\n\tlLeagueID\030\002 \001(\003\022" +
-      "\017\n\007lClubID\030\003 \001(\003\022\020\n\010lDcredit\030\004 \001(\003\022\024\n\014lB" +
-      "uyInStacks\030\005 \001(\003\"Q\n\036UpdateUserCreditInGa" +
-      "meResponse\022/\n\neErrorCode\030\001 \002(\0162\033.texaspo" +
-      "ker.ERROR_CODE_TYPE\"\267\001\n\023UpdateCreditRequ" +
-      "est\022\014\n\004uuid\030\001 \002(\003\022\021\n\tsUserName\030\002 \001(\t\022\021\n\t" +
-      "lLeagueID\030\003 \001(\003\022\017\n\007lClubID\030\004 \001(\003\022\r\n\005iTyp" +
-      "e\030\005 \001(\005\022\022\n\nlOperateID\030\006 \001(\003\022\024\n\014sOperateN",
-      "ame\030\007 \001(\t\022\020\n\010dDcredit\030\010 \001(\001\022\020\n\010iChannel\030" +
-      "\t \001(\005\"G\n\024UpdateCreditResponse\022/\n\neErrorC" +
-      "ode\030\001 \002(\0162\033.texaspoker.ERROR_CODE_TYPE\"\240" +
-      "\001\n\025LockUserCreditRequest\022\014\n\004uuid\030\001 \002(\003\022\021" +
-      "\n\tlLeagueID\030\002 \001(\003\022\017\n\007lClubID\030\003 \001(\003\022\017\n\007lR" +
-      "oomID\030\004 \001(\003\022\026\n\016dCurrentCredit\030\005 \001(\001\022\024\n\014d" +
-      "LastDcredit\030\006 \001(\001\022\026\n\016dIntableStacks\030\007 \001(" +
-      "\001\"^\n\026LockUserCreditResponse\022/\n\neErrorCod" +
-      "e\030\001 \002(\0162\033.texaspoker.ERROR_CODE_TYPE\022\023\n\013" +
-      "dLockCredit\030\002 \001(\001\"\260\001\n\027UnLockUserCreditRe",
+      "\"\201\001\n\034SystemInsuranceChargeRequest\022\021\n\tlLe" +
+      "agueID\030\001 \002(\003\022\017\n\007lRoomID\030\002 \001(\003\022\021\n\tsRoomNa" +
+      "me\030\003 \001(\t\022\027\n\017lInsuranceBonus\030\004 \001(\003\022\021\n\tiGa" +
+      "meType\030\005 \001(\005\"M\n\035SystemInsuranceChargeRes" +
+      "ponse\022\022\n\niErrorCode\030\001 \002(\005\022\030\n\020lInsuranceC",
+      "harge\030\002 \001(\003\"O\n\025OverCreditRoomRequest\022\017\n\007" +
+      "lClubID\030\001 \002(\003\022\017\n\007lRoomID\030\002 \001(\003\022\024\n\014lBonus" +
+      "Credit\030\003 \001(\003\",\n\026OverCreditRoomResponse\022\022" +
+      "\n\niErrorCode\030\001 \002(\005\"a\n\035SetInsurancePropor" +
+      "tionRequest\022\017\n\007lClubID\030\001 \002(\003\022\021\n\tlLeagueI" +
+      "D\030\002 \001(\003\022\034\n\024dInsuranceProportion\030\003 \001(\001\"f\n" +
+      "\036SetInsuranceProportionResponse\022\022\n\niErro" +
+      "rCode\030\001 \002(\005\0220\n\016stClubBaseInfo\030\002 \001(\0132\030.te" +
+      "xaspoker.ClubBaseInfo\"@\n\030SetLeagueIsCred" +
+      "itRequest\022\021\n\tlLeagueID\030\001 \002(\003\022\021\n\tbIsCredi",
+      "t\030\002 \001(\005\"e\n\031SetLeagueIsCreditResponse\022\022\n\n" +
+      "iErrorCode\030\001 \002(\005\0224\n\020stLeagueBaseInfo\030\002 \001" +
+      "(\0132\032.texaspoker.LeagueBaseInfo\"+\n\030GetCre" +
+      "ditClubDataRequest\022\017\n\007lClubID\030\001 \002(\003\"x\n\031G" +
+      "etCreditClubDataResponse\022\022\n\niErrorCode\030\001" +
+      " \002(\005\0220\n\016stClubBaseInfo\030\002 \001(\0132\030.texaspoke" +
+      "r.ClubBaseInfo\022\025\n\rlcurrentBuyIn\030\003 \001(\003\"V\n" +
+      "\036UpddateCreditClubFrozenRequest\022\017\n\007lClub" +
+      "ID\030\001 \002(\003\022\021\n\tlLeagueID\030\002 \001(\003\022\020\n\010bIsFroze\030" +
+      "\003 \001(\005\"g\n\037UpddateCreditClubFrozenResponse",
+      "\022\022\n\niErrorCode\030\001 \002(\005\0220\n\016stClubBaseInfo\030\002" +
+      " \001(\0132\030.texaspoker.ClubBaseInfo\"T\n\027SetLos" +
+      "eThresholdRequest\022\017\n\007lClubID\030\001 \002(\003\022\021\n\tlL" +
+      "eagueID\030\002 \002(\003\022\025\n\rlAllowloseNum\030\003 \001(\003\"`\n\030" +
+      "SetLoseThresholdResponse\022\022\n\niErrorCode\030\001" +
+      " \002(\005\0220\n\016stClubBaseInfo\030\002 \001(\0132\030.texaspoke" +
+      "r.ClubBaseInfo\"U\n\030SetBuyInThresholdReque" +
+      "st\022\017\n\007lClubID\030\001 \002(\003\022\021\n\tlLeagueID\030\002 \002(\003\022\025" +
+      "\n\rlMostbuyinNum\030\003 \001(\003\"a\n\031SetBuyInThresho" +
+      "ldResponse\022\022\n\niErrorCode\030\001 \002(\005\0220\n\016stClub",
+      "BaseInfo\030\002 \001(\0132\030.texaspoker.ClubBaseInfo" +
+      "\"e\n\027SetCrbProportionRequest\022\017\n\007lClubID\030\001" +
+      " \002(\003\022\021\n\tlLeagueID\030\002 \001(\003\022\023\n\013dLeagueRate\030\003" +
+      " \001(\001\022\021\n\tdClubRate\030\004 \001(\001\"`\n\030SetCrbProport" +
+      "ionResponse\022\022\n\niErrorCode\030\001 \002(\005\0220\n\016stClu" +
+      "bBaseInfo\030\002 \001(\0132\030.texaspoker.ClubBaseInf" +
+      "o\"h\n\032SetCowBoyProportionRequest\022\017\n\007lClub" +
+      "ID\030\001 \002(\003\022\021\n\tlLeagueID\030\002 \001(\003\022\023\n\013dLeagueRa" +
+      "te\030\003 \001(\001\022\021\n\tdClubRate\030\004 \001(\001\"c\n\033SetCowBoy" +
+      "ProportionResponse\022\022\n\niErrorCode\030\001 \002(\005\0220",
+      "\n\016stClubBaseInfo\030\002 \001(\0132\030.texaspoker.Club" +
+      "BaseInfo\"=\n\026SetClubDrawRateRequest\022\021\n\tlL" +
+      "eagueID\030\001 \001(\003\022\020\n\010dDrawNum\030\002 \001(\001\"a\n\027SetCl" +
+      "ubDrawRateResponse\022\022\n\niErrorCode\030\001 \002(\005\0222" +
+      "\n\016stClubBaseInfo\030\002 \001(\0132\032.texaspoker.Leag" +
+      "ueBaseInfo\"X\n\030SetLeagueDispatchRequest\022\021" +
+      "\n\tlLeagueID\030\001 \002(\003\022\023\n\013dWinBackNum\030\002 \001(\001\022\024" +
+      "\n\014dLoseBackNum\030\003 \001(\001\"e\n\031SetLeagueDispatc" +
+      "hResponse\022\022\n\niErrorCode\030\001 \002(\005\0224\n\020stLeagu" +
+      "eBaseInfo\030\002 \001(\0132\032.texaspoker.LeagueBaseI",
+      "nfo\"\300\001\n\016CrbDispathInfo\022\014\n\004uuid\030\001 \002(\003\022\017\n\007" +
+      "lClubID\030\002 \002(\003\022\017\n\007bDealer\030\003 \001(\005\022\024\n\014dBonus" +
+      "Credit\030\004 \001(\001\022\025\n\rdRemainStacks\030\005 \001(\001\022\022\n\nl" +
+      "ClubBonus\030\006 \001(\003\022\024\n\014lLeagueBonus\030\007 \001(\003\022\022\n" +
+      "\nlAgentUuid\030\010 \001(\003\022\023\n\013lAgentBonus\030\t \001(\003\"{" +
+      "\n\022CrbDispatchRequest\022\021\n\tlLeagueID\030\001 \001(\003\022" +
+      "\017\n\007lRoomID\030\002 \001(\003\022\021\n\tsRoomName\030\003 \001(\t\022.\n\ns" +
+      "tCrbInfos\030\004 \003(\0132\032.texaspoker.CrbDispathI" +
+      "nfo\"Y\n\023CrbDispatchResponse\022\022\n\niErrorCode" +
+      "\030\001 \002(\005\022.\n\nstCrbInfos\030\002 \003(\0132\032.texaspoker.",
+      "CrbDispathInfo\"~\n\025CowBoyDispatchRequest\022" +
+      "\021\n\tlLeagueID\030\001 \001(\003\022\017\n\007lRoomID\030\002 \001(\003\022\021\n\ts" +
+      "RoomName\030\003 \001(\t\022.\n\nstCrbInfos\030\004 \003(\0132\032.tex" +
+      "aspoker.CrbDispathInfo\"\\\n\026CowBoyDispatch" +
+      "Response\022\022\n\niErrorCode\030\001 \002(\005\022.\n\nstCrbInf" +
+      "os\030\002 \003(\0132\032.texaspoker.CrbDispathInfo\"\260\001\n" +
+      "\030InsuranceDispatchRequest\022\014\n\004uuid\030\001 \001(\003\022" +
+      "\021\n\tlLeagueID\030\002 \001(\003\022\017\n\007lClubID\030\003 \001(\003\022\017\n\007l" +
+      "RoomID\030\004 \001(\003\022\021\n\tsRoomName\030\005 \001(\t\022\021\n\tsUser" +
+      "Name\030\006 \001(\t\022\024\n\014dBonusCredit\030\007 \001(\001\022\025\n\riGam",
+      "eRoomType\030\010 \001(\005\"J\n\031InsuranceDispatchResp" +
+      "onse\022\022\n\niErrorCode\030\001 \002(\005\022\031\n\021dClubInsurce" +
+      "Bonus\030\002 \001(\001\"B\n\035UpdateCreditClubFrozenReq" +
+      "uest\022\017\n\007lClubID\030\001 \002(\003\022\020\n\010isFrozen\030\002 \001(\005\"" +
+      "f\n\036UpdateCreditClubFrozenResponse\022\022\n\niEr" +
+      "rorCode\030\001 \002(\005\0220\n\016stClubBaseInfo\030\002 \001(\0132\030." +
+      "texaspoker.ClubBaseInfo\",\n\031IsCreditClubF" +
+      "rozenRequest\022\017\n\007lClubID\030\001 \002(\003\"0\n\032IsCredi" +
+      "tClubFrozenResponse\022\022\n\niErrorCode\030\001 \002(\005\"" +
+      "0\n\035IsLimitCreditClubBuyInRequest\022\017\n\007lClu",
+      "bID\030\001 \002(\003\"Q\n\036IsLimitCreditClubBuyInRespo" +
+      "nse\022/\n\neErrorCode\030\001 \002(\0162\033.texaspoker.ERR" +
+      "OR_CODE_TYPE\"y\n\035UpdateUserCreditInGameRe" +
       "quest\022\014\n\004uuid\030\001 \002(\003\022\021\n\tlLeagueID\030\002 \001(\003\022\017" +
-      "\n\007lClubID\030\003 \001(\003\022\017\n\007lRoomID\030\004 \001(\003\022\024\n\014dLoc" +
-      "kDcredit\030\005 \001(\001\022\017\n\007dCredit\030\006 \001(\001\022\024\n\014lBuyi" +
-      "nStacks\030\007 \001(\003\022\025\n\rlUnloadStacks\030\010 \001(\003\"K\n\030" +
-      "UnLockUserCreditResponse\022/\n\neErrorCode\030\001" +
-      " \002(\0162\033.texaspoker.ERROR_CODE_TYPE\"\340\001\n\022Dr" +
-      "awUserCreditInfo\022\014\n\004uuid\030\001 \002(\003\022\021\n\tsUserN" +
-      "ame\030\002 \001(\t\022\024\n\014dBonusCredit\030\003 \001(\001\022\023\n\013dLock" +
-      "Credit\030\004 \001(\001\022\023\n\013dDrawCredit\030\005 \001(\001\022\017\n\007lCl" +
-      "ubID\030\006 \001(\003\022\022\n\ndClubBonus\030\007 \001(\001\022\033\n\023dInsur",
-      "ceBonusCredit\030\010 \001(\001\022\022\n\nlAgentUuid\030\t \001(\003\022" +
-      "\023\n\013lAgentBonus\030\n \001(\003\"\237\001\n\021DrawCreditReque" +
-      "st\022\021\n\tlLeagueID\030\001 \001(\003\022\017\n\007lRoomID\030\002 \001(\003\022\021" +
-      "\n\tsRoomName\030\003 \001(\t\022<\n\024vDrawUserCreditInfo" +
-      "s\030\004 \003(\0132\036.texaspoker.DrawUserCreditInfo\022" +
-      "\025\n\riGameRoomType\030\005 \001(\005\"\203\001\n\022DrawCreditRes" +
-      "ponse\022/\n\neErrorCode\030\001 \002(\0162\033.texaspoker.E" +
-      "RROR_CODE_TYPE\022<\n\024vDrawUserCreditInfos\030\002" +
-      " \003(\0132\036.texaspoker.DrawUserCreditInfo\"P\n\034" +
-      "GetClubUserCreditInfoRequest\022\014\n\004uuid\030\001 \002",
-      "(\003\022\021\n\tlLeagueID\030\002 \001(\003\022\017\n\007lClubID\030\003 \001(\003\"\214" +
-      "\001\n\035GetClubUserCreditInfoResponse\022/\n\neErr" +
-      "orCode\030\001 \002(\0162\033.texaspoker.ERROR_CODE_TYP" +
-      "E\022:\n\023stClubUserCrditInfo\030\002 \001(\0132\035.texaspo" +
-      "ker.ClubUserCrditInfo\"L\n\032CheckClubUserCr" +
-      "editRequest\022\014\n\004uuid\030\001 \002(\003\022\017\n\007lClubID\030\002 \002" +
-      "(\003\022\017\n\007lCredit\030\003 \002(\003\"1\n\033CheckClubUserCred" +
-      "itResponse\022\022\n\niErrorCode\030\001 \002(\005\"|\n\024SetAge" +
-      "ntRatioRequest\022\020\n\010lAgentID\030\001 \002(\003\022\017\n\007lClu" +
-      "bID\030\002 \002(\003\022\021\n\tlLeagueID\030\003 \001(\003\022.\n\007vDetail\030",
-      "\004 \003(\0132\035.texaspoker.AgentRationDetail\"+\n\025" +
-      "SetAgentRatioResponse\022\022\n\niErrorCode\030\001 \002(" +
-      "\005\"\200\001\n\030CreditLeagueChargeDetail\022-\n\teGameT" +
-      "ype\030\001 \001(\0162\032.texaspoker.GAME_ROOM_TYPE\022\017\n" +
-      "\007dRecord\030\002 \001(\001\022\022\n\ndInsurance\030\003 \001(\001\022\020\n\010dS" +
-      "eating\030\004 \001(\001\"h\n\034SetCreditLeagueChargeReq" +
-      "uest\022\021\n\tlLeagueID\030\001 \002(\003\0225\n\007vDetail\030\002 \003(\013" +
-      "2$.texaspoker.CreditLeagueChargeDetail\"3" +
-      "\n\035SetCreditLeagueChargeResponse\022\022\n\niErro" +
-      "rCode\030\001 \002(\005\"1\n\034GetCreditLeagueChargeRequ",
-      "est\022\021\n\tlLeagueID\030\001 \002(\003\"}\n\035GetCreditLeagu" +
-      "eChargeResponse\022\022\n\niErrorCode\030\001 \002(\005\022\021\n\tl" +
-      "LeagueID\030\002 \001(\003\0225\n\007vDetail\030\003 \003(\0132$.texasp" +
-      "oker.CreditLeagueChargeDetail\"O\n\027GetClub" +
-      "AgentInfoRequest\022\020\n\010lAgentId\030\001 \002(\003\022\021\n\tlL" +
-      "eagueID\030\002 \001(\003\022\017\n\007lClubID\030\003 \001(\003\"\207\001\n\030GetCl" +
-      "ubAgentInfoResponse\022/\n\neErrorCode\030\001 \002(\0162" +
-      "\033.texaspoker.ERROR_CODE_TYPE\022:\n\023stClubUs" +
-      "erCrditInfo\030\002 \001(\0132\035.texaspoker.ClubUserC" +
-      "rditInfo\"*\n\027GetClubInfoDebugRequest\022\017\n\007l",
-      "ClubID\030\001 \002(\003\"X\n\030GetClubInfoDebugResponse" +
-      "\022\022\n\niErrorCode\030\001 \002(\005\022(\n\nstClubInfo\030\002 \001(\013" +
-      "2\024.texaspoker.ClubInfo\"Q\n\027SetClubInfoDeb" +
-      "ugRequest\022\014\n\004uuid\030\001 \002(\003\022(\n\nstClubInfo\030\002 " +
-      "\001(\0132\024.texaspoker.ClubInfo\"?\n\030SetClubInfo" +
-      "DebugResponse\022\022\n\niErrorCode\030\001 \002(\005\022\017\n\007lCl" +
-      "ubID\030\002 \001(\003\"A\n RemoveClubInfoMemoryDebugR" +
-      "equest\022\014\n\004uuid\030\001 \002(\003\022\017\n\007lClubID\030\002 \001(\003\"H\n" +
-      "!RemoveClubInfoMemoryDebugResponse\022\022\n\niE" +
-      "rrorCode\030\001 \002(\005\022\017\n\007lClubID\030\002 \001(\003\"E\n\"Remov",
-      "eLeagueInfoMemoryDebugRequest\022\014\n\004uuid\030\001 " +
-      "\002(\003\022\021\n\tlLeagueID\030\002 \001(\003\"L\n#RemoveLeagueIn" +
-      "foMemoryDebugResponse\022\022\n\niErrorCode\030\001 \002(" +
-      "\005\022\021\n\tlLeagueID\030\002 \001(\003\"G\n&RemoveCreditClub" +
-      "InfoMemoryDebugRequest\022\014\n\004uuid\030\001 \002(\003\022\017\n\007" +
-      "lClubID\030\002 \001(\003\"N\n\'RemoveCreditClubInfoMem" +
-      "oryDebugResponse\022\022\n\niErrorCode\030\001 \002(\005\022\017\n\007" +
-      "lClubID\030\002 \001(\003\"K\n(RemoveCreditLeagueInfoM" +
-      "emoryDebugRequest\022\014\n\004uuid\030\001 \002(\003\022\021\n\tlLeag" +
-      "ueID\030\002 \001(\003\"R\n)RemoveCreditLeagueInfoMemo",
-      "ryDebugResponse\022\022\n\niErrorCode\030\001 \002(\005\022\021\n\tl" +
-      "LeagueID\030\002 \001(\003\"4\n\023setAgentUserRequest\022\014\n" +
-      "\004uuid\030\001 \002(\003\022\017\n\007lClubID\030\002 \002(\003\"*\n\024setAgent" +
-      "UserResponse\022\022\n\niErrorCode\030\001 \002(\005\"I\n\025setU" +
-      "pAgentUserRequest\022\014\n\004uuid\030\001 \002(\003\022\017\n\007lClub" +
-      "ID\030\002 \002(\003\022\021\n\tagentUuid\030\003 \002(\003\",\n\026setUpAgen" +
-      "tUserResponse\022\022\n\niErrorCode\030\001 \002(\005\"7\n\026del" +
-      "eteAgentUserRequest\022\014\n\004uuid\030\001 \002(\003\022\017\n\007lCl" +
-      "ubID\030\002 \002(\003\"-\n\027deleteAgentUserResponse\022\022\n" +
-      "\niErrorCode\030\001 \002(\005\"/\n\032getCreditLeagueInfo",
-      "Request\022\021\n\tlLeagueID\030\001 \002(\003\"_\n\033getCreditL" +
-      "eagueInfoResponse\022\022\n\niErrorCode\030\001 \002(\005\022,\n" +
-      "\014stLeagueInfo\030\002 \001(\0132\026.texaspoker.LeagueI" +
-      "nfo2\325K\n\013ClubService\022N\n\013getClubInfo\022\036.tex" +
-      "aspoker.GetClubInfoRequest\032\037.texaspoker." +
-      "GetClubInfoResponse\022Z\n\017getClubBaseInfo\022\"" +
-      ".texaspoker.GetClubBaseInfoRequest\032#.tex" +
-      "aspoker.GetClubBaseInfoResponse\022H\n\016remov" +
-      "eClubInfo\022\032.texaspoker.ClubInfoClubID\032\032." +
-      "texaspoker.ClubInfoClubID\022N\n\013addClubFund",
-      "\022\036.texaspoker.AddClubFundRequest\032\037.texas" +
-      "poker.AddClubFundResponse\022Q\n\014addClubScor" +
-      "e\022\037.texaspoker.AddClubScoreRequest\032 .tex" +
-      "aspoker.AddClubScoreResponse\022T\n\raddClubM" +
-      "ember\022 .texaspoker.AddClubMemberRequest\032" +
-      "!.texaspoker.AddClubMemberResponse\022]\n\020de" +
-      "leteClubMember\022#.texaspoker.DeleteClubMe" +
-      "mberRequest\032$.texaspoker.DeleteClubMembe" +
-      "rResponse\022Z\n\017setClubBaseInfo\022\".texaspoke" +
-      "r.SetClubBaseInfoRequest\032#.texaspoker.Se",
-      "tClubBaseInfoResponse\022]\n\020SetClubUserLeve" +
-      "l\022#.texaspoker.SetClubUserLevelRequest\032$" +
-      ".texaspoker.SetClubUserLevelResponse\022W\n\016" +
-      "uploadClubIcon\022!.texaspoker.UploadClubIc" +
-      "onRequest\032\".texaspoker.UploadClubIconRes" +
-      "ponse\022Z\n\017uploadClubCover\022\".texaspoker.Up" +
-      "loadClubCoverRequest\032#.texaspoker.Upload" +
-      "ClubCoverResponse\022Z\n\017deleteClubCover\022\".t" +
-      "exaspoker.DeleteClubCoverRequest\032#.texas" +
-      "poker.DeleteClubCoverResponse\022K\n\naddClub",
-      "Max\022\035.texaspoker.AddClubMaxRequest\032\036.tex" +
-      "aspoker.AddClubMaxResponse\022W\n\016setClubSet" +
-      "ting\022!.texaspoker.SetClubSettingRequest\032" +
-      "\".texaspoker.SetClubSettingResponse\022W\n\016g" +
-      "etClubSetting\022!.texaspoker.GetClubSettin" +
-      "gRequest\032\".texaspoker.GetClubSettingResp" +
-      "onse\022K\n\020addClubGameRooms\022\033.texaspoker.Cl" +
-      "ubGameRequest\032\032.texaspoker.ClubInfoClubI" +
-      "D\022]\n\020getClubGameRooms\022#.texaspoker.GetCl" +
-      "ubGameRoomsRequest\032$.texaspoker.GetClubG",
-      "ameRoomsResponse\022N\n\023removeClubGameRooms\022" +
-      "\033.texaspoker.ClubGameRequest\032\032.texaspoke" +
-      "r.ClubInfoClubID\022`\n\021addClubInvitation\022$." +
-      "texaspoker.AddClubInvitationRequest\032%.te" +
-      "xaspoker.AddClubInvitationResponse\022i\n\024re" +
-      "moveClubInvitation\022\'.texaspoker.RemoveCl" +
-      "ubInvitationRequest\032(.texaspoker.RemoveC" +
-      "lubInvitationResponse\022`\n\021getClubInvitati" +
-      "on\022$.texaspoker.GetClubInvitationRequest" +
-      "\032%.texaspoker.GetClubInvitationResponse\022",
-      "]\n\020clubInviteAction\022#.texaspoker.ClubInv" +
-      "iteActionRequest\032$.texaspoker.ClubInvite" +
-      "ActionResponse\022o\n\026setClubMemberLoginTime" +
-      "\022).texaspoker.SetClubMemberLoginTimeRequ" +
-      "est\032*.texaspoker.SetClubMemberLoginTimeR" +
-      "esponse\022f\n\023getClubManagerUuids\022&.texaspo" +
-      "ker.GetClubManagerUuidsRequest\032\'.texaspo" +
-      "ker.GetClubManagerUuidsResponse\022c\n\022getCl" +
-      "ubCreatorUuid\022%.texaspoker.GetClubCreato" +
-      "rUuidRequest\032&.texaspoker.GetClubCreator",
-      "UuidResponse\022N\n\013checkInClub\022\036.texaspoker" +
-      ".CheckInClubRequest\032\037.texaspoker.CheckIn" +
-      "ClubResponse\022\\\n\017getClubidByUuid\022#.texasp" +
-      "oker.GetClubIdsByUuidRequest\032$.texaspoke" +
-      "r.GetClubIdsByUuidResponse\022c\n\022getClubUse" +
-      "rByLevel\022%.texaspoker.GetClubUserByLevel" +
-      "Request\032&.texaspoker.GetClubUserByLevelR" +
-      "esponse\022W\n\016updateClubUser\022!.texaspoker.U" +
-      "pdateClubUserRequest\032\".texaspoker.Update" +
-      "ClubUserResponse\022K\n\naddNewClub\022\035.texaspo",
-      "ker.AddNewClubRequest\032\036.texaspoker.AddNe" +
-      "wClubResponse\022c\n\022checkClubUserLevel\022%.te" +
-      "xaspoker.CheckClubUserLevelRequest\032&.tex" +
-      "aspoker.CheckClubUserLevelResponse\022x\n\031ch" +
-      "eckFullByClubidAndLevel\022,.texaspoker.Che" +
-      "ckFullByClubidAndLevelRequest\032-.texaspok" +
-      "er.CheckFullByClubidAndLevelResponse\022N\n\013" +
-      "setClubName\022\036.texaspoker.SetClubNameRequ" +
-      "est\032\037.texaspoker.SetClubNameResponse\022N\n\013" +
-      "setClubDesc\022\036.texaspoker.SetClubDescRequ",
-      "est\032\037.texaspoker.SetClubDescResponse\022Z\n\017" +
-      "setClubLocation\022\".texaspoker.SetClubLoca" +
-      "tionRequest\032#.texaspoker.SetClubLocation" +
-      "Response\022T\n\rsetClubIsOpen\022 .texaspoker.S" +
-      "etClubIsOpenRequest\032!.texaspoker.SetClub" +
-      "IsOpenResponse\022i\n\024updateClubExperience\022\'" +
-      ".texaspoker.UpdateClubExperienceRequest\032" +
-      "(.texaspoker.UpdateClubExperienceRespons" +
-      "e\022Z\n\017updateClubLevel\022\".texaspoker.Update" +
-      "ClubLevelRequest\032#.texaspoker.UpdateClub",
-      "LevelResponse\022l\n\025updateClubMemberLimit\022(" +
-      ".texaspoker.UpdateClubMemberLimitRequest" +
-      "\032).texaspoker.UpdateClubMemberLimitRespo" +
-      "nse\022c\n\022updateClubBuyLevel\022%.texaspoker.U" +
-      "pdateClubBuyLevelRequest\032&.texaspoker.Up" +
-      "dateClubBuyLevelResponse\022~\n\033UpdateClubLe" +
-      "velOnlyInMemory\022..texaspoker.UpdateClubL" +
-      "evelOnlyInMemoryRequest\032/.texaspoker.Upd" +
-      "ateClubLevelOnlyInMemoryResponse\022]\n\020upda" +
-      "teClubStatus\022#.texaspoker.UpdateClubStat",
-      "usRequest\032$.texaspoker.UpdateClubStatusR" +
-      "esponse\022W\n\016addClubDiamond\022!.texaspoker.A" +
-      "ddClubDiamondRequest\032\".texaspoker.AddClu" +
-      "bDiamondResponse\022T\n\rsetLeagueInfo\022 .texa" +
-      "spoker.SetLeagueInfoRequest\032!.texaspoker" +
-      ".SetLeagueInfoResponse\022T\n\rgetLeagueInfo\022" +
-      " .texaspoker.GetLeagueInfoRequest\032!.texa" +
-      "spoker.GetLeagueInfoResponse\022Z\n\017addLeagu" +
-      "eMember\022\".texaspoker.AddLeagueMemberRequ" +
-      "est\032#.texaspoker.AddLeagueMemberResponse",
-      "\022c\n\022deleteLeagueMember\022%.texaspoker.Dele" +
-      "teLeagueMemberRequest\032&.texaspoker.Delet" +
-      "eLeagueMemberResponse\022`\n\021setLeagueBaseIn" +
-      "fo\022$.texaspoker.SetLeagueBaseInfoRequest" +
-      "\032%.texaspoker.SetLeagueBaseInfoResponse\022" +
-      "`\n\021getLeagueBaseInfo\022$.texaspoker.GetLea" +
-      "gueBaseInfoRequest\032%.texaspoker.GetLeagu" +
-      "eBaseInfoResponse\022Q\n\014addLeagueMax\022\037.texa" +
-      "spoker.AddLeagueMaxRequest\032 .texaspoker." +
-      "AddLeagueMaxResponse\022]\n\020setLeagueSetting",
-      "\022#.texaspoker.SetLeagueSettingRequest\032$." +
-      "texaspoker.SetLeagueSettingResponse\022c\n\022l" +
-      "eagueInviteAction\022%.texaspoker.LeagueInv" +
-      "iteActionRequest\032&.texaspoker.LeagueInvi" +
-      "teActionResponse\022]\n\020removeLeagueInfo\022#.t" +
-      "exaspoker.RemoveLeagueInfoRequest\032$.texa" +
-      "spoker.RemoveLeagueInfoResponse\022o\n\026check" +
-      "LeagueClubManager\022).texaspoker.CheckLeag" +
-      "ueClubManagerRequest\032*.texaspoker.CheckL" +
-      "eagueClubManagerResponse\022i\n\024syncClubInfo",
-      "ToLeague\022\'.texaspoker.SyncClubInfoToLeag" +
-      "ueRequest\032(.texaspoker.SyncClubInfoToLea" +
-      "gueResponse\022l\n\025checkLeagueUserMember\022(.t" +
-      "exaspoker.CheckLeagueUserMemberRequest\032)" +
-      ".texaspoker.CheckLeagueUserMemberRespons" +
-      "e\022u\n\030getManageClubIdsInleague\022+.texaspok" +
-      "er.GetManageClubIdsInleagueRequest\032,.tex" +
-      "aspoker.GetManageClubIdsInleagueResponse" +
-      "\022c\n\022updateLeagueStatus\022%.texaspoker.Upda" +
-      "teLeagueStatusRequest\032&.texaspoker.Updat",
-      "eLeagueStatusResponse\022i\n\024checkLeagueGame" +
-      "Limit\022\'.texaspoker.CheckLeagueGameLimitR" +
-      "equest\032(.texaspoker.CheckLeagueGameLimit" +
-      "Response\022c\n\022setLeagueGameLimit\022%.texaspo" +
-      "ker.SetLeagueGameLimitRequest\032&.texaspok" +
-      "er.SetLeagueGameLimitResponse\022o\n\026updateU" +
-      "serCreditInGame\022).texaspoker.UpdateUserC" +
-      "reditInGameRequest\032*.texaspoker.UpdateUs" +
-      "erCreditInGameResponse\022Q\n\014updateCredit\022\037" +
-      ".texaspoker.UpdateCreditRequest\032 .texasp",
-      "oker.UpdateCreditResponse\022W\n\016lockUserCre" +
-      "dit\022!.texaspoker.LockUserCreditRequest\032\"" +
-      ".texaspoker.LockUserCreditResponse\022]\n\020un" +
-      "LockUserCredit\022#.texaspoker.UnLockUserCr" +
-      "editRequest\032$.texaspoker.UnLockUserCredi" +
-      "tResponse\022K\n\ndrawCredit\022\035.texaspoker.Dra" +
-      "wCreditRequest\032\036.texaspoker.DrawCreditRe" +
-      "sponse\022l\n\025getClubUserCreditInfo\022(.texasp" +
-      "oker.GetClubUserCreditInfoRequest\032).texa" +
-      "spoker.GetClubUserCreditInfoResponse\022f\n\023",
-      "checkClubUserCredit\022&.texaspoker.CheckCl" +
-      "ubUserCreditRequest\032\'.texaspoker.CheckCl" +
-      "ubUserCreditResponse\022c\n\022isCreditClubFroz" +
-      "en\022%.texaspoker.IsCreditClubFrozenReques" +
-      "t\032&.texaspoker.IsCreditClubFrozenRespons" +
-      "e\022o\n\026isLimitCreditClubBuyIn\022).texaspoker" +
-      ".IsLimitCreditClubBuyInRequest\032*.texaspo" +
-      "ker.IsLimitCreditClubBuyInResponse\022o\n\026up" +
-      "dateCreditClubFrozen\022).texaspoker.Update" +
-      "CreditClubFrozenRequest\032*.texaspoker.Upd",
-      "ateCreditClubFrozenResponse\022N\n\013crbDispat" +
-      "ch\022\036.texaspoker.CrbDispatchRequest\032\037.tex" +
-      "aspoker.CrbDispatchResponse\022`\n\021insurance" +
-      "Dispatch\022$.texaspoker.InsuranceDispatchR" +
-      "equest\032%.texaspoker.InsuranceDispatchRes" +
-      "ponse\022`\n\021setLeagueDispatch\022$.texaspoker." +
-      "SetLeagueDispatchRequest\032%.texaspoker.Se" +
-      "tLeagueDispatchResponse\022Z\n\017setClubDrawRa" +
-      "te\022\".texaspoker.SetClubDrawRateRequest\032#" +
-      ".texaspoker.SetClubDrawRateResponse\022]\n\020s",
-      "etCrbProportion\022#.texaspoker.SetCrbPropo" +
-      "rtionRequest\032$.texaspoker.SetCrbProporti" +
-      "onResponse\022`\n\021setBuyInThreshold\022$.texasp" +
-      "oker.SetBuyInThresholdRequest\032%.texaspok" +
-      "er.SetBuyInThresholdResponse\022]\n\020setLoseT" +
-      "hreshold\022#.texaspoker.SetLoseThresholdRe" +
-      "quest\032$.texaspoker.SetLoseThresholdRespo" +
-      "nse\022y\n\036upddateCreditClubFrozenRequest\022*." +
-      "texaspoker.UpddateCreditClubFrozenReques" +
-      "t\032+.texaspoker.UpddateCreditClubFrozenRe",
-      "sponse\022`\n\021getCreditClubData\022$.texaspoker" +
-      ".GetCreditClubDataRequest\032%.texaspoker.G" +
-      "etCreditClubDataResponse\022`\n\021setLeagueIsC" +
-      "redit\022$.texaspoker.SetLeagueIsCreditRequ" +
-      "est\032%.texaspoker.SetLeagueIsCreditRespon" +
-      "se\022o\n\026setInsuranceProportion\022).texaspoke" +
-      "r.SetInsuranceProportionRequest\032*.texasp" +
-      "oker.SetInsuranceProportionResponse\022W\n\016o" +
-      "verCreditRoom\022!.texaspoker.OverCreditRoo" +
-      "mRequest\032\".texaspoker.OverCreditRoomResp",
-      "onse\022Q\n\014setAgentUser\022\037.texaspoker.setAge" +
-      "ntUserRequest\032 .texaspoker.setAgentUserR" +
-      "esponse\022W\n\016setUpAgentUser\022!.texaspoker.s" +
-      "etUpAgentUserRequest\032\".texaspoker.setUpA" +
-      "gentUserResponse\022Z\n\017deleteAgentUser\022\".te" +
-      "xaspoker.deleteAgentUserRequest\032#.texasp" +
-      "oker.deleteAgentUserResponse\022f\n\023getCredi" +
-      "tLeagueInfo\022&.texaspoker.getCreditLeague" +
-      "InfoRequest\032\'.texaspoker.getCreditLeague" +
-      "InfoResponse\022T\n\rsetAgentRatio\022 .texaspok",
-      "er.SetAgentRatioRequest\032!.texaspoker.Set" +
-      "AgentRatioResponse\022l\n\025setCreditLeagueCha" +
-      "rge\022(.texaspoker.SetCreditLeagueChargeRe" +
-      "quest\032).texaspoker.SetCreditLeagueCharge" +
-      "Response\022l\n\025getCreditLeagueCharge\022(.texa" +
-      "spoker.GetCreditLeagueChargeRequest\032).te" +
-      "xaspoker.GetCreditLeagueChargeResponse\022d" +
-      "\n\027getClubAgentInfoRequest\022#.texaspoker.G" +
-      "etClubAgentInfoRequest\032$.texaspoker.GetC" +
-      "lubAgentInfoResponse\022l\n\025systemInsuranceC",
-      "harge\022(.texaspoker.SystemInsuranceCharge" +
-      "Request\032).texaspoker.SystemInsuranceChar" +
-      "geResponse\022f\n\023setCowBoyProportion\022&.texa" +
-      "spoker.SetCowBoyProportionRequest\032\'.texa" +
-      "spoker.SetCowBoyProportionResponse\022W\n\016co" +
-      "wBoyDispatch\022!.texaspoker.CowBoyDispatch" +
-      "Request\032\".texaspoker.CowBoyDispatchRespo" +
-      "nse\022]\n\020getClubInfoDebug\022#.texaspoker.Get" +
-      "ClubInfoDebugRequest\032$.texaspoker.GetClu" +
-      "bInfoDebugResponse\022]\n\020setClubInfoDebug\022#",
-      ".texaspoker.SetClubInfoDebugRequest\032$.te" +
-      "xaspoker.SetClubInfoDebugResponse\022x\n\031rem" +
-      "oveClubInfoMemoryDebug\022,.texaspoker.Remo" +
-      "veClubInfoMemoryDebugRequest\032-.texaspoke" +
-      "r.RemoveClubInfoMemoryDebugResponse\022~\n\033r" +
-      "emoveLeagueInfoMemoryDebug\022..texaspoker." +
-      "RemoveLeagueInfoMemoryDebugRequest\032/.tex" +
-      "aspoker.RemoveLeagueInfoMemoryDebugRespo" +
-      "nse\022\212\001\n\037removeCreditClubInfoMemoryDebug\022" +
-      "2.texaspoker.RemoveCreditClubInfoMemoryD",
-      "ebugRequest\0323.texaspoker.RemoveCreditClu" +
-      "bInfoMemoryDebugResponse\022\220\001\n!removeCredi" +
-      "tLeagueInfoMemoryDebug\0224.texaspoker.Remo" +
-      "veCreditLeagueInfoMemoryDebugRequest\0325.t" +
-      "exaspoker.RemoveCreditLeagueInfoMemoryDe" +
-      "bugResponseB1\n\025com.texaspoker.momentB\025Te" +
-      "xasPokerClubService\210\001\001"
+      "\n\007lClubID\030\003 \001(\003\022\020\n\010lDcredit\030\004 \001(\003\022\024\n\014lBu" +
+      "yInStacks\030\005 \001(\003\"Q\n\036UpdateUserCreditInGam" +
+      "eResponse\022/\n\neErrorCode\030\001 \002(\0162\033.texaspok" +
+      "er.ERROR_CODE_TYPE\"\267\001\n\023UpdateCreditReque" +
+      "st\022\014\n\004uuid\030\001 \002(\003\022\021\n\tsUserName\030\002 \001(\t\022\021\n\tl" +
+      "LeagueID\030\003 \001(\003\022\017\n\007lClubID\030\004 \001(\003\022\r\n\005iType",
+      "\030\005 \001(\005\022\022\n\nlOperateID\030\006 \001(\003\022\024\n\014sOperateNa" +
+      "me\030\007 \001(\t\022\020\n\010dDcredit\030\010 \001(\001\022\020\n\010iChannel\030\t" +
+      " \001(\005\"G\n\024UpdateCreditResponse\022/\n\neErrorCo" +
+      "de\030\001 \002(\0162\033.texaspoker.ERROR_CODE_TYPE\"\240\001" +
+      "\n\025LockUserCreditRequest\022\014\n\004uuid\030\001 \002(\003\022\021\n" +
+      "\tlLeagueID\030\002 \001(\003\022\017\n\007lClubID\030\003 \001(\003\022\017\n\007lRo" +
+      "omID\030\004 \001(\003\022\026\n\016dCurrentCredit\030\005 \001(\001\022\024\n\014dL" +
+      "astDcredit\030\006 \001(\001\022\026\n\016dIntableStacks\030\007 \001(\001" +
+      "\"^\n\026LockUserCreditResponse\022/\n\neErrorCode" +
+      "\030\001 \002(\0162\033.texaspoker.ERROR_CODE_TYPE\022\023\n\013d",
+      "LockCredit\030\002 \001(\001\"\260\001\n\027UnLockUserCreditReq" +
+      "uest\022\014\n\004uuid\030\001 \002(\003\022\021\n\tlLeagueID\030\002 \001(\003\022\017\n" +
+      "\007lClubID\030\003 \001(\003\022\017\n\007lRoomID\030\004 \001(\003\022\024\n\014dLock" +
+      "Dcredit\030\005 \001(\001\022\017\n\007dCredit\030\006 \001(\001\022\024\n\014lBuyin" +
+      "Stacks\030\007 \001(\003\022\025\n\rlUnloadStacks\030\010 \001(\003\"K\n\030U" +
+      "nLockUserCreditResponse\022/\n\neErrorCode\030\001 " +
+      "\002(\0162\033.texaspoker.ERROR_CODE_TYPE\"\340\001\n\022Dra" +
+      "wUserCreditInfo\022\014\n\004uuid\030\001 \002(\003\022\021\n\tsUserNa" +
+      "me\030\002 \001(\t\022\024\n\014dBonusCredit\030\003 \001(\001\022\023\n\013dLockC" +
+      "redit\030\004 \001(\001\022\023\n\013dDrawCredit\030\005 \001(\001\022\017\n\007lClu",
+      "bID\030\006 \001(\003\022\022\n\ndClubBonus\030\007 \001(\001\022\033\n\023dInsurc" +
+      "eBonusCredit\030\010 \001(\001\022\022\n\nlAgentUuid\030\t \001(\003\022\023" +
+      "\n\013lAgentBonus\030\n \001(\003\"\237\001\n\021DrawCreditReques" +
+      "t\022\021\n\tlLeagueID\030\001 \001(\003\022\017\n\007lRoomID\030\002 \001(\003\022\021\n" +
+      "\tsRoomName\030\003 \001(\t\022<\n\024vDrawUserCreditInfos" +
+      "\030\004 \003(\0132\036.texaspoker.DrawUserCreditInfo\022\025" +
+      "\n\riGameRoomType\030\005 \001(\005\"\203\001\n\022DrawCreditResp" +
+      "onse\022/\n\neErrorCode\030\001 \002(\0162\033.texaspoker.ER" +
+      "ROR_CODE_TYPE\022<\n\024vDrawUserCreditInfos\030\002 " +
+      "\003(\0132\036.texaspoker.DrawUserCreditInfo\"P\n\034G",
+      "etClubUserCreditInfoRequest\022\014\n\004uuid\030\001 \002(" +
+      "\003\022\021\n\tlLeagueID\030\002 \001(\003\022\017\n\007lClubID\030\003 \001(\003\"\214\001" +
+      "\n\035GetClubUserCreditInfoResponse\022/\n\neErro" +
+      "rCode\030\001 \002(\0162\033.texaspoker.ERROR_CODE_TYPE" +
+      "\022:\n\023stClubUserCrditInfo\030\002 \001(\0132\035.texaspok" +
+      "er.ClubUserCrditInfo\"L\n\032CheckClubUserCre" +
+      "ditRequest\022\014\n\004uuid\030\001 \002(\003\022\017\n\007lClubID\030\002 \002(" +
+      "\003\022\017\n\007lCredit\030\003 \002(\003\"1\n\033CheckClubUserCredi" +
+      "tResponse\022\022\n\niErrorCode\030\001 \002(\005\"|\n\024SetAgen" +
+      "tRatioRequest\022\020\n\010lAgentID\030\001 \002(\003\022\017\n\007lClub",
+      "ID\030\002 \002(\003\022\021\n\tlLeagueID\030\003 \001(\003\022.\n\007vDetail\030\004" +
+      " \003(\0132\035.texaspoker.AgentRationDetail\"+\n\025S" +
+      "etAgentRatioResponse\022\022\n\niErrorCode\030\001 \002(\005" +
+      "\"\200\001\n\030CreditLeagueChargeDetail\022-\n\teGameTy" +
+      "pe\030\001 \001(\0162\032.texaspoker.GAME_ROOM_TYPE\022\017\n\007" +
+      "dRecord\030\002 \001(\001\022\022\n\ndInsurance\030\003 \001(\001\022\020\n\010dSe" +
+      "ating\030\004 \001(\001\"h\n\034SetCreditLeagueChargeRequ" +
+      "est\022\021\n\tlLeagueID\030\001 \002(\003\0225\n\007vDetail\030\002 \003(\0132" +
+      "$.texaspoker.CreditLeagueChargeDetail\"3\n" +
+      "\035SetCreditLeagueChargeResponse\022\022\n\niError",
+      "Code\030\001 \002(\005\"1\n\034GetCreditLeagueChargeReque" +
+      "st\022\021\n\tlLeagueID\030\001 \002(\003\"}\n\035GetCreditLeague" +
+      "ChargeResponse\022\022\n\niErrorCode\030\001 \002(\005\022\021\n\tlL" +
+      "eagueID\030\002 \001(\003\0225\n\007vDetail\030\003 \003(\0132$.texaspo" +
+      "ker.CreditLeagueChargeDetail\"O\n\027GetClubA" +
+      "gentInfoRequest\022\020\n\010lAgentId\030\001 \002(\003\022\021\n\tlLe" +
+      "agueID\030\002 \001(\003\022\017\n\007lClubID\030\003 \001(\003\"\207\001\n\030GetClu" +
+      "bAgentInfoResponse\022/\n\neErrorCode\030\001 \002(\0162\033" +
+      ".texaspoker.ERROR_CODE_TYPE\022:\n\023stClubUse" +
+      "rCrditInfo\030\002 \001(\0132\035.texaspoker.ClubUserCr",
+      "ditInfo\"*\n\027GetClubInfoDebugRequest\022\017\n\007lC" +
+      "lubID\030\001 \002(\003\"X\n\030GetClubInfoDebugResponse\022" +
+      "\022\n\niErrorCode\030\001 \002(\005\022(\n\nstClubInfo\030\002 \001(\0132" +
+      "\024.texaspoker.ClubInfo\"Q\n\027SetClubInfoDebu" +
+      "gRequest\022\014\n\004uuid\030\001 \002(\003\022(\n\nstClubInfo\030\002 \001" +
+      "(\0132\024.texaspoker.ClubInfo\"?\n\030SetClubInfoD" +
+      "ebugResponse\022\022\n\niErrorCode\030\001 \002(\005\022\017\n\007lClu" +
+      "bID\030\002 \001(\003\"A\n RemoveClubInfoMemoryDebugRe" +
+      "quest\022\014\n\004uuid\030\001 \002(\003\022\017\n\007lClubID\030\002 \001(\003\"H\n!" +
+      "RemoveClubInfoMemoryDebugResponse\022\022\n\niEr",
+      "rorCode\030\001 \002(\005\022\017\n\007lClubID\030\002 \001(\003\"E\n\"Remove" +
+      "LeagueInfoMemoryDebugRequest\022\014\n\004uuid\030\001 \002" +
+      "(\003\022\021\n\tlLeagueID\030\002 \001(\003\"L\n#RemoveLeagueInf" +
+      "oMemoryDebugResponse\022\022\n\niErrorCode\030\001 \002(\005" +
+      "\022\021\n\tlLeagueID\030\002 \001(\003\"G\n&RemoveCreditClubI" +
+      "nfoMemoryDebugRequest\022\014\n\004uuid\030\001 \002(\003\022\017\n\007l" +
+      "ClubID\030\002 \001(\003\"N\n\'RemoveCreditClubInfoMemo" +
+      "ryDebugResponse\022\022\n\niErrorCode\030\001 \002(\005\022\017\n\007l" +
+      "ClubID\030\002 \001(\003\"K\n(RemoveCreditLeagueInfoMe" +
+      "moryDebugRequest\022\014\n\004uuid\030\001 \002(\003\022\021\n\tlLeagu",
+      "eID\030\002 \001(\003\"R\n)RemoveCreditLeagueInfoMemor" +
+      "yDebugResponse\022\022\n\niErrorCode\030\001 \002(\005\022\021\n\tlL" +
+      "eagueID\030\002 \001(\003\"4\n\023setAgentUserRequest\022\014\n\004" +
+      "uuid\030\001 \002(\003\022\017\n\007lClubID\030\002 \002(\003\"*\n\024setAgentU" +
+      "serResponse\022\022\n\niErrorCode\030\001 \002(\005\"I\n\025setUp" +
+      "AgentUserRequest\022\014\n\004uuid\030\001 \002(\003\022\017\n\007lClubI" +
+      "D\030\002 \002(\003\022\021\n\tagentUuid\030\003 \002(\003\",\n\026setUpAgent" +
+      "UserResponse\022\022\n\niErrorCode\030\001 \002(\005\"7\n\026dele" +
+      "teAgentUserRequest\022\014\n\004uuid\030\001 \002(\003\022\017\n\007lClu" +
+      "bID\030\002 \002(\003\"-\n\027deleteAgentUserResponse\022\022\n\n",
+      "iErrorCode\030\001 \002(\005\"/\n\032getCreditLeagueInfoR" +
+      "equest\022\021\n\tlLeagueID\030\001 \002(\003\"_\n\033getCreditLe" +
+      "agueInfoResponse\022\022\n\niErrorCode\030\001 \002(\005\022,\n\014" +
+      "stLeagueInfo\030\002 \001(\0132\026.texaspoker.LeagueIn" +
+      "fo2\325K\n\013ClubService\022N\n\013getClubInfo\022\036.texa" +
+      "spoker.GetClubInfoRequest\032\037.texaspoker.G" +
+      "etClubInfoResponse\022Z\n\017getClubBaseInfo\022\"." +
+      "texaspoker.GetClubBaseInfoRequest\032#.texa" +
+      "spoker.GetClubBaseInfoResponse\022H\n\016remove" +
+      "ClubInfo\022\032.texaspoker.ClubInfoClubID\032\032.t",
+      "exaspoker.ClubInfoClubID\022N\n\013addClubFund\022" +
+      "\036.texaspoker.AddClubFundRequest\032\037.texasp" +
+      "oker.AddClubFundResponse\022Q\n\014addClubScore" +
+      "\022\037.texaspoker.AddClubScoreRequest\032 .texa" +
+      "spoker.AddClubScoreResponse\022T\n\raddClubMe" +
+      "mber\022 .texaspoker.AddClubMemberRequest\032!" +
+      ".texaspoker.AddClubMemberResponse\022]\n\020del" +
+      "eteClubMember\022#.texaspoker.DeleteClubMem" +
+      "berRequest\032$.texaspoker.DeleteClubMember" +
+      "Response\022Z\n\017setClubBaseInfo\022\".texaspoker",
+      ".SetClubBaseInfoRequest\032#.texaspoker.Set" +
+      "ClubBaseInfoResponse\022]\n\020SetClubUserLevel" +
+      "\022#.texaspoker.SetClubUserLevelRequest\032$." +
+      "texaspoker.SetClubUserLevelResponse\022W\n\016u" +
+      "ploadClubIcon\022!.texaspoker.UploadClubIco" +
+      "nRequest\032\".texaspoker.UploadClubIconResp" +
+      "onse\022Z\n\017uploadClubCover\022\".texaspoker.Upl" +
+      "oadClubCoverRequest\032#.texaspoker.UploadC" +
+      "lubCoverResponse\022Z\n\017deleteClubCover\022\".te" +
+      "xaspoker.DeleteClubCoverRequest\032#.texasp",
+      "oker.DeleteClubCoverResponse\022K\n\naddClubM" +
+      "ax\022\035.texaspoker.AddClubMaxRequest\032\036.texa" +
+      "spoker.AddClubMaxResponse\022W\n\016setClubSett" +
+      "ing\022!.texaspoker.SetClubSettingRequest\032\"" +
+      ".texaspoker.SetClubSettingResponse\022W\n\016ge" +
+      "tClubSetting\022!.texaspoker.GetClubSetting" +
+      "Request\032\".texaspoker.GetClubSettingRespo" +
+      "nse\022K\n\020addClubGameRooms\022\033.texaspoker.Clu" +
+      "bGameRequest\032\032.texaspoker.ClubInfoClubID" +
+      "\022]\n\020getClubGameRooms\022#.texaspoker.GetClu",
+      "bGameRoomsRequest\032$.texaspoker.GetClubGa" +
+      "meRoomsResponse\022N\n\023removeClubGameRooms\022\033" +
+      ".texaspoker.ClubGameRequest\032\032.texaspoker" +
+      ".ClubInfoClubID\022`\n\021addClubInvitation\022$.t" +
+      "exaspoker.AddClubInvitationRequest\032%.tex" +
+      "aspoker.AddClubInvitationResponse\022i\n\024rem" +
+      "oveClubInvitation\022\'.texaspoker.RemoveClu" +
+      "bInvitationRequest\032(.texaspoker.RemoveCl" +
+      "ubInvitationResponse\022`\n\021getClubInvitatio" +
+      "n\022$.texaspoker.GetClubInvitationRequest\032",
+      "%.texaspoker.GetClubInvitationResponse\022]" +
+      "\n\020clubInviteAction\022#.texaspoker.ClubInvi" +
+      "teActionRequest\032$.texaspoker.ClubInviteA" +
+      "ctionResponse\022o\n\026setClubMemberLoginTime\022" +
+      ").texaspoker.SetClubMemberLoginTimeReque" +
+      "st\032*.texaspoker.SetClubMemberLoginTimeRe" +
+      "sponse\022f\n\023getClubManagerUuids\022&.texaspok" +
+      "er.GetClubManagerUuidsRequest\032\'.texaspok" +
+      "er.GetClubManagerUuidsResponse\022c\n\022getClu" +
+      "bCreatorUuid\022%.texaspoker.GetClubCreator",
+      "UuidRequest\032&.texaspoker.GetClubCreatorU" +
+      "uidResponse\022N\n\013checkInClub\022\036.texaspoker." +
+      "CheckInClubRequest\032\037.texaspoker.CheckInC" +
+      "lubResponse\022\\\n\017getClubidByUuid\022#.texaspo" +
+      "ker.GetClubIdsByUuidRequest\032$.texaspoker" +
+      ".GetClubIdsByUuidResponse\022c\n\022getClubUser" +
+      "ByLevel\022%.texaspoker.GetClubUserByLevelR" +
+      "equest\032&.texaspoker.GetClubUserByLevelRe" +
+      "sponse\022W\n\016updateClubUser\022!.texaspoker.Up" +
+      "dateClubUserRequest\032\".texaspoker.UpdateC",
+      "lubUserResponse\022K\n\naddNewClub\022\035.texaspok" +
+      "er.AddNewClubRequest\032\036.texaspoker.AddNew" +
+      "ClubResponse\022c\n\022checkClubUserLevel\022%.tex" +
+      "aspoker.CheckClubUserLevelRequest\032&.texa" +
+      "spoker.CheckClubUserLevelResponse\022x\n\031che" +
+      "ckFullByClubidAndLevel\022,.texaspoker.Chec" +
+      "kFullByClubidAndLevelRequest\032-.texaspoke" +
+      "r.CheckFullByClubidAndLevelResponse\022N\n\013s" +
+      "etClubName\022\036.texaspoker.SetClubNameReque" +
+      "st\032\037.texaspoker.SetClubNameResponse\022N\n\013s",
+      "etClubDesc\022\036.texaspoker.SetClubDescReque" +
+      "st\032\037.texaspoker.SetClubDescResponse\022Z\n\017s" +
+      "etClubLocation\022\".texaspoker.SetClubLocat" +
+      "ionRequest\032#.texaspoker.SetClubLocationR" +
+      "esponse\022T\n\rsetClubIsOpen\022 .texaspoker.Se" +
+      "tClubIsOpenRequest\032!.texaspoker.SetClubI" +
+      "sOpenResponse\022i\n\024updateClubExperience\022\'." +
+      "texaspoker.UpdateClubExperienceRequest\032(" +
+      ".texaspoker.UpdateClubExperienceResponse" +
+      "\022Z\n\017updateClubLevel\022\".texaspoker.UpdateC",
+      "lubLevelRequest\032#.texaspoker.UpdateClubL" +
+      "evelResponse\022l\n\025updateClubMemberLimit\022(." +
+      "texaspoker.UpdateClubMemberLimitRequest\032" +
+      ").texaspoker.UpdateClubMemberLimitRespon" +
+      "se\022c\n\022updateClubBuyLevel\022%.texaspoker.Up" +
+      "dateClubBuyLevelRequest\032&.texaspoker.Upd" +
+      "ateClubBuyLevelResponse\022~\n\033UpdateClubLev" +
+      "elOnlyInMemory\022..texaspoker.UpdateClubLe" +
+      "velOnlyInMemoryRequest\032/.texaspoker.Upda" +
+      "teClubLevelOnlyInMemoryResponse\022]\n\020updat",
+      "eClubStatus\022#.texaspoker.UpdateClubStatu" +
+      "sRequest\032$.texaspoker.UpdateClubStatusRe" +
+      "sponse\022W\n\016addClubDiamond\022!.texaspoker.Ad" +
+      "dClubDiamondRequest\032\".texaspoker.AddClub" +
+      "DiamondResponse\022T\n\rsetLeagueInfo\022 .texas" +
+      "poker.SetLeagueInfoRequest\032!.texaspoker." +
+      "SetLeagueInfoResponse\022T\n\rgetLeagueInfo\022 " +
+      ".texaspoker.GetLeagueInfoRequest\032!.texas" +
+      "poker.GetLeagueInfoResponse\022Z\n\017addLeague" +
+      "Member\022\".texaspoker.AddLeagueMemberReque",
+      "st\032#.texaspoker.AddLeagueMemberResponse\022" +
+      "c\n\022deleteLeagueMember\022%.texaspoker.Delet" +
+      "eLeagueMemberRequest\032&.texaspoker.Delete" +
+      "LeagueMemberResponse\022`\n\021setLeagueBaseInf" +
+      "o\022$.texaspoker.SetLeagueBaseInfoRequest\032" +
+      "%.texaspoker.SetLeagueBaseInfoResponse\022`" +
+      "\n\021getLeagueBaseInfo\022$.texaspoker.GetLeag" +
+      "ueBaseInfoRequest\032%.texaspoker.GetLeague" +
+      "BaseInfoResponse\022Q\n\014addLeagueMax\022\037.texas" +
+      "poker.AddLeagueMaxRequest\032 .texaspoker.A",
+      "ddLeagueMaxResponse\022]\n\020setLeagueSetting\022" +
+      "#.texaspoker.SetLeagueSettingRequest\032$.t" +
+      "exaspoker.SetLeagueSettingResponse\022c\n\022le" +
+      "agueInviteAction\022%.texaspoker.LeagueInvi" +
+      "teActionRequest\032&.texaspoker.LeagueInvit" +
+      "eActionResponse\022]\n\020removeLeagueInfo\022#.te" +
+      "xaspoker.RemoveLeagueInfoRequest\032$.texas" +
+      "poker.RemoveLeagueInfoResponse\022o\n\026checkL" +
+      "eagueClubManager\022).texaspoker.CheckLeagu" +
+      "eClubManagerRequest\032*.texaspoker.CheckLe",
+      "agueClubManagerResponse\022i\n\024syncClubInfoT" +
+      "oLeague\022\'.texaspoker.SyncClubInfoToLeagu" +
+      "eRequest\032(.texaspoker.SyncClubInfoToLeag" +
+      "ueResponse\022l\n\025checkLeagueUserMember\022(.te" +
+      "xaspoker.CheckLeagueUserMemberRequest\032)." +
+      "texaspoker.CheckLeagueUserMemberResponse" +
+      "\022u\n\030getManageClubIdsInleague\022+.texaspoke" +
+      "r.GetManageClubIdsInleagueRequest\032,.texa" +
+      "spoker.GetManageClubIdsInleagueResponse\022" +
+      "c\n\022updateLeagueStatus\022%.texaspoker.Updat",
+      "eLeagueStatusRequest\032&.texaspoker.Update" +
+      "LeagueStatusResponse\022i\n\024checkLeagueGameL" +
+      "imit\022\'.texaspoker.CheckLeagueGameLimitRe" +
+      "quest\032(.texaspoker.CheckLeagueGameLimitR" +
+      "esponse\022c\n\022setLeagueGameLimit\022%.texaspok" +
+      "er.SetLeagueGameLimitRequest\032&.texaspoke" +
+      "r.SetLeagueGameLimitResponse\022o\n\026updateUs" +
+      "erCreditInGame\022).texaspoker.UpdateUserCr" +
+      "editInGameRequest\032*.texaspoker.UpdateUse" +
+      "rCreditInGameResponse\022Q\n\014updateCredit\022\037.",
+      "texaspoker.UpdateCreditRequest\032 .texaspo" +
+      "ker.UpdateCreditResponse\022W\n\016lockUserCred" +
+      "it\022!.texaspoker.LockUserCreditRequest\032\"." +
+      "texaspoker.LockUserCreditResponse\022]\n\020unL" +
+      "ockUserCredit\022#.texaspoker.UnLockUserCre" +
+      "ditRequest\032$.texaspoker.UnLockUserCredit" +
+      "Response\022K\n\ndrawCredit\022\035.texaspoker.Draw" +
+      "CreditRequest\032\036.texaspoker.DrawCreditRes" +
+      "ponse\022l\n\025getClubUserCreditInfo\022(.texaspo" +
+      "ker.GetClubUserCreditInfoRequest\032).texas",
+      "poker.GetClubUserCreditInfoResponse\022f\n\023c" +
+      "heckClubUserCredit\022&.texaspoker.CheckClu" +
+      "bUserCreditRequest\032\'.texaspoker.CheckClu" +
+      "bUserCreditResponse\022c\n\022isCreditClubFroze" +
+      "n\022%.texaspoker.IsCreditClubFrozenRequest" +
+      "\032&.texaspoker.IsCreditClubFrozenResponse" +
+      "\022o\n\026isLimitCreditClubBuyIn\022).texaspoker." +
+      "IsLimitCreditClubBuyInRequest\032*.texaspok" +
+      "er.IsLimitCreditClubBuyInResponse\022o\n\026upd" +
+      "ateCreditClubFrozen\022).texaspoker.UpdateC",
+      "reditClubFrozenRequest\032*.texaspoker.Upda" +
+      "teCreditClubFrozenResponse\022N\n\013crbDispatc" +
+      "h\022\036.texaspoker.CrbDispatchRequest\032\037.texa" +
+      "spoker.CrbDispatchResponse\022`\n\021insuranceD" +
+      "ispatch\022$.texaspoker.InsuranceDispatchRe" +
+      "quest\032%.texaspoker.InsuranceDispatchResp" +
+      "onse\022`\n\021setLeagueDispatch\022$.texaspoker.S" +
+      "etLeagueDispatchRequest\032%.texaspoker.Set" +
+      "LeagueDispatchResponse\022Z\n\017setClubDrawRat" +
+      "e\022\".texaspoker.SetClubDrawRateRequest\032#.",
+      "texaspoker.SetClubDrawRateResponse\022]\n\020se" +
+      "tCrbProportion\022#.texaspoker.SetCrbPropor" +
+      "tionRequest\032$.texaspoker.SetCrbProportio" +
+      "nResponse\022`\n\021setBuyInThreshold\022$.texaspo" +
+      "ker.SetBuyInThresholdRequest\032%.texaspoke" +
+      "r.SetBuyInThresholdResponse\022]\n\020setLoseTh" +
+      "reshold\022#.texaspoker.SetLoseThresholdReq" +
+      "uest\032$.texaspoker.SetLoseThresholdRespon" +
+      "se\022y\n\036upddateCreditClubFrozenRequest\022*.t" +
+      "exaspoker.UpddateCreditClubFrozenRequest",
+      "\032+.texaspoker.UpddateCreditClubFrozenRes" +
+      "ponse\022`\n\021getCreditClubData\022$.texaspoker." +
+      "GetCreditClubDataRequest\032%.texaspoker.Ge" +
+      "tCreditClubDataResponse\022`\n\021setLeagueIsCr" +
+      "edit\022$.texaspoker.SetLeagueIsCreditReque" +
+      "st\032%.texaspoker.SetLeagueIsCreditRespons" +
+      "e\022o\n\026setInsuranceProportion\022).texaspoker" +
+      ".SetInsuranceProportionRequest\032*.texaspo" +
+      "ker.SetInsuranceProportionResponse\022W\n\016ov" +
+      "erCreditRoom\022!.texaspoker.OverCreditRoom",
+      "Request\032\".texaspoker.OverCreditRoomRespo" +
+      "nse\022Q\n\014setAgentUser\022\037.texaspoker.setAgen" +
+      "tUserRequest\032 .texaspoker.setAgentUserRe" +
+      "sponse\022W\n\016setUpAgentUser\022!.texaspoker.se" +
+      "tUpAgentUserRequest\032\".texaspoker.setUpAg" +
+      "entUserResponse\022Z\n\017deleteAgentUser\022\".tex" +
+      "aspoker.deleteAgentUserRequest\032#.texaspo" +
+      "ker.deleteAgentUserResponse\022f\n\023getCredit" +
+      "LeagueInfo\022&.texaspoker.getCreditLeagueI" +
+      "nfoRequest\032\'.texaspoker.getCreditLeagueI",
+      "nfoResponse\022T\n\rsetAgentRatio\022 .texaspoke" +
+      "r.SetAgentRatioRequest\032!.texaspoker.SetA" +
+      "gentRatioResponse\022l\n\025setCreditLeagueChar" +
+      "ge\022(.texaspoker.SetCreditLeagueChargeReq" +
+      "uest\032).texaspoker.SetCreditLeagueChargeR" +
+      "esponse\022l\n\025getCreditLeagueCharge\022(.texas" +
+      "poker.GetCreditLeagueChargeRequest\032).tex" +
+      "aspoker.GetCreditLeagueChargeResponse\022d\n" +
+      "\027getClubAgentInfoRequest\022#.texaspoker.Ge" +
+      "tClubAgentInfoRequest\032$.texaspoker.GetCl",
+      "ubAgentInfoResponse\022l\n\025systemInsuranceCh" +
+      "arge\022(.texaspoker.SystemInsuranceChargeR" +
+      "equest\032).texaspoker.SystemInsuranceCharg" +
+      "eResponse\022f\n\023setCowBoyProportion\022&.texas" +
+      "poker.SetCowBoyProportionRequest\032\'.texas" +
+      "poker.SetCowBoyProportionResponse\022W\n\016cow" +
+      "BoyDispatch\022!.texaspoker.CowBoyDispatchR" +
+      "equest\032\".texaspoker.CowBoyDispatchRespon" +
+      "se\022]\n\020getClubInfoDebug\022#.texaspoker.GetC" +
+      "lubInfoDebugRequest\032$.texaspoker.GetClub",
+      "InfoDebugResponse\022]\n\020setClubInfoDebug\022#." +
+      "texaspoker.SetClubInfoDebugRequest\032$.tex" +
+      "aspoker.SetClubInfoDebugResponse\022x\n\031remo" +
+      "veClubInfoMemoryDebug\022,.texaspoker.Remov" +
+      "eClubInfoMemoryDebugRequest\032-.texaspoker" +
+      ".RemoveClubInfoMemoryDebugResponse\022~\n\033re" +
+      "moveLeagueInfoMemoryDebug\022..texaspoker.R" +
+      "emoveLeagueInfoMemoryDebugRequest\032/.texa" +
+      "spoker.RemoveLeagueInfoMemoryDebugRespon" +
+      "se\022\212\001\n\037removeCreditClubInfoMemoryDebug\0222",
+      ".texaspoker.RemoveCreditClubInfoMemoryDe" +
+      "bugRequest\0323.texaspoker.RemoveCreditClub" +
+      "InfoMemoryDebugResponse\022\220\001\n!removeCredit" +
+      "LeagueInfoMemoryDebug\0224.texaspoker.Remov" +
+      "eCreditLeagueInfoMemoryDebugRequest\0325.te" +
+      "xaspoker.RemoveCreditLeagueInfoMemoryDeb" +
+      "ugResponseB1\n\025com.texaspoker.momentB\025Tex" +
+      "asPokerClubService\210\001\001"
     };
     com.google.protobuf.Descriptors.FileDescriptor.InternalDescriptorAssigner assigner =
         new com.google.protobuf.Descriptors.FileDescriptor.    InternalDescriptorAssigner() {
@@ -134454,7 +134722,7 @@ public final class TexasPokerClubService {
     internal_static_texaspoker_SystemInsuranceChargeRequest_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_texaspoker_SystemInsuranceChargeRequest_descriptor,
-        new java.lang.String[] { "LLeagueID", "LRoomID", "LInsuranceBonus", });
+        new java.lang.String[] { "LLeagueID", "LRoomID", "SRoomName", "LInsuranceBonus", "IGameType", });
     internal_static_texaspoker_SystemInsuranceChargeResponse_descriptor =
       getDescriptor().getMessageTypes().get(117);
     internal_static_texaspoker_SystemInsuranceChargeResponse_fieldAccessorTable = new
