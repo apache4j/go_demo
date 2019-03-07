@@ -103,6 +103,7 @@ message CowBoyQueuedBankInfo{
     optional UserBaseInfoNet stUserBaseInfoNet = 1;                     // 排队上庄的玩家的用户信息
     optional int32 iBankPercent = 2;                                    // 庄家股份占比
     optional int64 lBankChips = 3;                                      // 抵押的筹码
+    optional int64 lClubId = 4;                                         // 归属俱乐部
 }
 
 // 当前房间内所有庄家信息
