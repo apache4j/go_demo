@@ -758,8 +758,9 @@ message SetLeagueGameLimitResponse{
 message SystemInsuranceChargeRequest{
      required int64 lLeagueID =1;   
      optional int64 lRoomID =2; 
-     optional int64 lInsuranceBonus = 3;                                         //保险盈亏   100倍
-     optional int32 iGameType = 4;                                               //以非保险局GAME_ROOM_TYPE.getNumber()为主
+     optional string sRoomName = 3;                                               
+     optional int64 lInsuranceBonus = 4;                                         //保险盈亏   100倍
+     optional int32 iGameType = 5;                                               //以非保险局GAME_ROOM_TYPE.getNumber()为主
 }
 
 message SystemInsuranceChargeResponse{
