@@ -1179,6 +1179,7 @@ enum BUYIN_CONTROL_MESSAGE_TYPE{
     BUYIN_CONTROL_MESSAGE_TYPE_DISABLE = 5;             //房主关闭买入控制模式
     BUYIN_CONTROL_MESSAGE_TYPE_SNG_START = 6;           //房主开启买入控制模式
     BUYIN_CONTROL_MESSAGE_TYPE_SNG_CANCEL = 7;          //解散sng
+    BUYIN_CONTROL_MESSAGE_TYPE_LEAGUECOIN_APPLY = 8;    //联盟币申请
 };
 
 message BuyinControlMsg{

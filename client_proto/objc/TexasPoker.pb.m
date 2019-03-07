@@ -298,6 +298,7 @@ BOOL BUYIN_CONTROL_MESSAGE_TYPEIsValidValue(BUYIN_CONTROL_MESSAGE_TYPE value) {
     case BUYIN_CONTROL_MESSAGE_TYPEBuyinControlMessageTypeDisable:
     case BUYIN_CONTROL_MESSAGE_TYPEBuyinControlMessageTypeSngStart:
     case BUYIN_CONTROL_MESSAGE_TYPEBuyinControlMessageTypeSngCancel:
+    case BUYIN_CONTROL_MESSAGE_TYPEBuyinControlMessageTypeLeaguecoinApply:
       return YES;
     default:
       return NO;

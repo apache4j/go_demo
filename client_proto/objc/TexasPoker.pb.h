@@ -1069,6 +1069,7 @@ typedef enum {
   BUYIN_CONTROL_MESSAGE_TYPEBuyinControlMessageTypeDisable = 5,
   BUYIN_CONTROL_MESSAGE_TYPEBuyinControlMessageTypeSngStart = 6,
   BUYIN_CONTROL_MESSAGE_TYPEBuyinControlMessageTypeSngCancel = 7,
+  BUYIN_CONTROL_MESSAGE_TYPEBuyinControlMessageTypeLeaguecoinApply = 8,
 } BUYIN_CONTROL_MESSAGE_TYPE;
 
 BOOL BUYIN_CONTROL_MESSAGE_TYPEIsValidValue(BUYIN_CONTROL_MESSAGE_TYPE value);
