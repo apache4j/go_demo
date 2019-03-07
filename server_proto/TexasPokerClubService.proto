@@ -754,13 +754,25 @@ message SetLeagueGameLimitResponse{
 
 
 
+//授信保险消耗
+message SystemInsuranceChargeRequest{
+     required int64 lLeagueID =1;   
+     optional int64 lRoomID =2; 
+     optional int64 lInsuranceBonus = 3;                                         //保险盈亏   100倍
+}
+
+message SystemInsuranceChargeResponse{
+    required int32 iErrorCode = 1;                                          //成功码 0成功
+    optional int64 lInsuranceCharge=2;                                      //保险收费
+}
+
+
 
 //授信房间结桌
 message OverCreditRoomRequest{
      required int64 lClubID =1;   
      optional int64 lRoomID =2; 
      optional int64 lBonusCredit = 3;                                         //牌局盈亏值   100倍
-     optional int64 lInsuranceBonus  = 4;                                     //联盟保险池盈亏 
 }
 
 message OverCreditRoomResponse{
@@ -892,7 +904,7 @@ message SetLeagueDispatchResponse{
 
 
 
-
+//庄闲游戏共用此结构体
 message CrbDispathInfo{
     required int64 uuid = 1;
     required int64 lClubID= 2;
@@ -1050,7 +1062,8 @@ message DrawUserCreditInfo{
     optional int64 lClubID= 6;          
     optional double dClubBonus=7;                                   //俱乐部再分配（回包时携带）
     optional double dInsurceBonusCredit= 8;                         //保险盈亏
-    optional int64 lAgentUuid= 9;                                   //代理ID
+    optional int64 lAgentUuid= 9;                                   //代理ID    （回包时携带）
+    optional int64 lAgentBonus= 9;                                  //代理抽水  （回包时携带）
 }
 
 //抽水接口
@@ -1366,6 +1379,7 @@ service ClubService {
     rpc setCreditLeagueCharge(SetCreditLeagueChargeRequest) returns(SetCreditLeagueChargeResponse);
     rpc getCreditLeagueCharge(GetCreditLeagueChargeRequest) returns(GetCreditLeagueChargeResponse);
     rpc getClubAgentInfoRequest(GetClubAgentInfoRequest) returns(GetClubAgentInfoResponse);
+    rpc systemInsuranceCharge(SystemInsuranceChargeRequest) returns(SystemInsuranceChargeResponse)
 
     //牛仔
     rpc setCowBoyProportion(SetCowBoyProportionRequest) returns(SetCowBoyProportionResponse);
