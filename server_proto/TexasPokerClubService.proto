@@ -1063,7 +1063,7 @@ message DrawUserCreditInfo{
     optional double dClubBonus=7;                                   //俱乐部再分配（回包时携带）
     optional double dInsurceBonusCredit= 8;                         //保险盈亏
     optional int64 lAgentUuid= 9;                                   //代理ID    （回包时携带）
-    optional int64 lAgentBonus= 9;                                  //代理抽水  （回包时携带）
+    optional int64 lAgentBonus= 10;                                 //代理抽水   （回包时携带）
 }
 
 //抽水接口
@@ -1379,7 +1379,7 @@ service ClubService {
     rpc setCreditLeagueCharge(SetCreditLeagueChargeRequest) returns(SetCreditLeagueChargeResponse);
     rpc getCreditLeagueCharge(GetCreditLeagueChargeRequest) returns(GetCreditLeagueChargeResponse);
     rpc getClubAgentInfoRequest(GetClubAgentInfoRequest) returns(GetClubAgentInfoResponse);
-    rpc systemInsuranceCharge(SystemInsuranceChargeRequest) returns(SystemInsuranceChargeResponse)
+    rpc systemInsuranceCharge(SystemInsuranceChargeRequest) returns(SystemInsuranceChargeResponse);
 
     //牛仔
     rpc setCowBoyProportion(SetCowBoyProportionRequest) returns(SetCowBoyProportionResponse);

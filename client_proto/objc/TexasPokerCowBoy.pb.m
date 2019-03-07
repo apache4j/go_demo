@@ -2038,7 +2038,6 @@ static CowBoyBankInfo* defaultCowBoyBankInfoInstance = nil;
 @property (strong) UserBaseInfoNet* stUserBaseInfoNet;
 @property SInt32 iBankPercent;
 @property SInt64 lBankChips;
-@property SInt64 lClubId;
 @end
 
 @implementation CowBoyQueuedBankInfo
@@ -2064,19 +2063,11 @@ static CowBoyBankInfo* defaultCowBoyBankInfoInstance = nil;
   hasLBankChips_ = !!value_;
 }
 @synthesize lBankChips;
-- (BOOL) hasLClubId {
-  return !!hasLClubId_;
-}
-- (void) setHasLClubId:(BOOL) value_ {
-  hasLClubId_ = !!value_;
-}
-@synthesize lClubId;
 - (id) init {
   if ((self = [super init])) {
     self.stUserBaseInfoNet = [UserBaseInfoNet defaultInstance];
     self.iBankPercent = 0;
     self.lBankChips = 0L;
-    self.lClubId = 0L;
   }
   return self;
 }
@@ -2110,9 +2101,6 @@ static CowBoyQueuedBankInfo* defaultCowBoyQueuedBankInfoInstance = nil;
   if (self.hasLBankChips) {
     [output writeInt64:3 value:self.lBankChips];
   }
-  if (self.hasLClubId) {
-    [output writeInt64:4 value:self.lClubId];
-  }
   [self.unknownFields writeToCodedOutputStream:output];
 }
 - (SInt32) serializedSize {
@@ -2130,9 +2118,6 @@ static CowBoyQueuedBankInfo* defaultCowBoyQueuedBankInfoInstance = nil;
   }
   if (self.hasLBankChips) {
     size_ += computeInt64Size(3, self.lBankChips);
-  }
-  if (self.hasLClubId) {
-    size_ += computeInt64Size(4, self.lClubId);
   }
   size_ += self.unknownFields.serializedSize;
   memoizedSerializedSize = size_;
@@ -2181,9 +2166,6 @@ static CowBoyQueuedBankInfo* defaultCowBoyQueuedBankInfoInstance = nil;
   if (self.hasLBankChips) {
     [output appendFormat:@"%@%@: %@\n", indent, @"lBankChips", [NSNumber numberWithLongLong:self.lBankChips]];
   }
-  if (self.hasLClubId) {
-    [output appendFormat:@"%@%@: %@\n", indent, @"lClubId", [NSNumber numberWithLongLong:self.lClubId]];
-  }
   [self.unknownFields writeDescriptionTo:output withIndent:indent];
 }
 - (BOOL) isEqual:(id)other {
@@ -2201,8 +2183,6 @@ static CowBoyQueuedBankInfo* defaultCowBoyQueuedBankInfoInstance = nil;
       (!self.hasIBankPercent || self.iBankPercent == otherMessage.iBankPercent) &&
       self.hasLBankChips == otherMessage.hasLBankChips &&
       (!self.hasLBankChips || self.lBankChips == otherMessage.lBankChips) &&
-      self.hasLClubId == otherMessage.hasLClubId &&
-      (!self.hasLClubId || self.lClubId == otherMessage.lClubId) &&
       (self.unknownFields == otherMessage.unknownFields || (self.unknownFields != nil && [self.unknownFields isEqual:otherMessage.unknownFields]));
 }
 - (NSUInteger) hash {
@@ -2215,9 +2195,6 @@ static CowBoyQueuedBankInfo* defaultCowBoyQueuedBankInfoInstance = nil;
   }
   if (self.hasLBankChips) {
     hashCode = hashCode * 31 + [[NSNumber numberWithLongLong:self.lBankChips] hash];
-  }
-  if (self.hasLClubId) {
-    hashCode = hashCode * 31 + [[NSNumber numberWithLongLong:self.lClubId] hash];
   }
   hashCode = hashCode * 31 + [self.unknownFields hash];
   return hashCode;
@@ -2271,9 +2248,6 @@ static CowBoyQueuedBankInfo* defaultCowBoyQueuedBankInfoInstance = nil;
   if (other.hasLBankChips) {
     [self setLBankChips:other.lBankChips];
   }
-  if (other.hasLClubId) {
-    [self setLClubId:other.lClubId];
-  }
   [self mergeUnknownFields:other.unknownFields];
   return self;
 }
@@ -2310,10 +2284,6 @@ static CowBoyQueuedBankInfo* defaultCowBoyQueuedBankInfoInstance = nil;
       }
       case 24: {
         [self setLBankChips:[input readInt64]];
-        break;
-      }
-      case 32: {
-        [self setLClubId:[input readInt64]];
         break;
       }
     }
@@ -2379,22 +2349,6 @@ static CowBoyQueuedBankInfo* defaultCowBoyQueuedBankInfoInstance = nil;
 - (CowBoyQueuedBankInfoBuilder*) clearLBankChips {
   result.hasLBankChips = NO;
   result.lBankChips = 0L;
-  return self;
-}
-- (BOOL) hasLClubId {
-  return result.hasLClubId;
-}
-- (SInt64) lClubId {
-  return result.lClubId;
-}
-- (CowBoyQueuedBankInfoBuilder*) setLClubId:(SInt64) value {
-  result.hasLClubId = YES;
-  result.lClubId = value;
-  return self;
-}
-- (CowBoyQueuedBankInfoBuilder*) clearLClubId {
-  result.hasLClubId = NO;
-  result.lClubId = 0L;
   return self;
 }
 @end
