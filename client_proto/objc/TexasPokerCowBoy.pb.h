@@ -1348,18 +1348,22 @@ BOOL WIN_STATEIsValidValue(WIN_STATE value);
 @interface CowBoyQueuedBankInfo : PBGeneratedMessage {
 @private
   BOOL hasLBankChips_:1;
+  BOOL hasLClubId_:1;
   BOOL hasIBankPercent_:1;
   BOOL hasStUserBaseInfoNet_:1;
   SInt64 lBankChips;
+  SInt64 lClubId;
   SInt32 iBankPercent;
   UserBaseInfoNet* stUserBaseInfoNet;
 }
 - (BOOL) hasStUserBaseInfoNet;
 - (BOOL) hasIBankPercent;
 - (BOOL) hasLBankChips;
+- (BOOL) hasLClubId;
 @property (readonly, strong) UserBaseInfoNet* stUserBaseInfoNet;
 @property (readonly) SInt32 iBankPercent;
 @property (readonly) SInt64 lBankChips;
+@property (readonly) SInt64 lClubId;
 
 + (CowBoyQueuedBankInfo*) defaultInstance;
 - (CowBoyQueuedBankInfo*) defaultInstance;
@@ -1412,6 +1416,11 @@ BOOL WIN_STATEIsValidValue(WIN_STATE value);
 - (SInt64) lBankChips;
 - (CowBoyQueuedBankInfoBuilder*) setLBankChips:(SInt64) value;
 - (CowBoyQueuedBankInfoBuilder*) clearLBankChips;
+
+- (BOOL) hasLClubId;
+- (SInt64) lClubId;
+- (CowBoyQueuedBankInfoBuilder*) setLClubId:(SInt64) value;
+- (CowBoyQueuedBankInfoBuilder*) clearLClubId;
 @end
 
 @interface CowBoyGameRoomBankInfos : PBGeneratedMessage {
