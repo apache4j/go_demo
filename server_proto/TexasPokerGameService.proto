@@ -597,12 +597,12 @@ message GetGameRoomBaseInfoResponse {
 //批量获取房间基本属性
 message GetGameRoomBaseInfoListRequest {
     required int64 uuid = 1;                                                                  //用户的uuid
-    repeated int64 lGameRoomId = 2;                                                           //房间id
+    repeated int64 vGameRoomIds = 2;                                                           //房间id
 };
 
 message GetGameRoomBaseInfoListResponse {
     required ERROR_CODE_TYPE eErrCode = 1;                                                    //用户的uuid
-    repeated GameRoomBaseInfo stGameRoomBaseInfo = 2;                                         //房间id
+    repeated GameRoomBaseInfo vGameRoomBaseInfos = 2;                                         //房间基本信息列表
 };
 
 
@@ -672,7 +672,7 @@ service GameService {
     rpc clearAllGame(ClearAllGameRequest) returns (ClearAllGameResponse);
 
     rpc getGameRoomBaseInfo(GetGameRoomBaseInfoRequest) returns (GetGameRoomBaseInfoResponse);
-    rpc getGameRoomBaseInfoList(GetGameRoomBaseInfoListRequest) returns (GetGameRoomBaseInfoListResponse)
+    rpc getGameRoomBaseInfoList(GetGameRoomBaseInfoListRequest) returns (GetGameRoomBaseInfoListResponse);
 };
 
 option java_generic_services = true;
