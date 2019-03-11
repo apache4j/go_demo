@@ -1,0 +1,21 @@
+package texaspoker;
+
+import "client_proto/TexasPoker.proto";
+
+option java_package = "com.texaspoker.moment";
+option java_outer_classname = "TexasPokerBusTranService";
+
+message	TransGetFrontPageRequest{
+	required  CSGetFrontPageInfoV4 stCSGetFrontPageInfoV4=1;            //拉取首页牌局命令
+}
+
+message	TransGetFrontPageResponse{
+	required int32 iErrorCode = 1;                                      //成功码 0成功 1失败
+	optional SCGetFrontPageInfoV4Rsp stSCGetFrontPageInfoV4Rsp =2;      //回包
+}
+
+service BusTransService {
+	rpc transGetFrontPage(TransGetFrontPageRequest) returns(TransGetFrontPageResponse);
+}
+
+option java_generic_services = true;
