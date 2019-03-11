@@ -267,6 +267,7 @@ message SCGetMyClubsRsp{
 message ClubManagerBaseInfo{
     required ClubBaseInfo stClubBaseInfo=1;
     optional CLUB_USER_LEVEL eClubUserLevel=2;                      //用户的俱乐部会员等级
+    optional int64 lCreditBalance = 3;                              //玩家在本俱乐部联盟币余额，带小数
 }
 
 //获取我的俱乐部

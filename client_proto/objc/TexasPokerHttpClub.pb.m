@@ -10995,6 +10995,7 @@ static SCGetMyClubsRsp* defaultSCGetMyClubsRspInstance = nil;
 @interface ClubManagerBaseInfo ()
 @property (strong) ClubBaseInfo* stClubBaseInfo;
 @property CLUB_USER_LEVEL eClubUserLevel;
+@property SInt64 lCreditBalance;
 @end
 
 @implementation ClubManagerBaseInfo
@@ -11013,10 +11014,18 @@ static SCGetMyClubsRsp* defaultSCGetMyClubsRspInstance = nil;
   hasEClubUserLevel_ = !!value_;
 }
 @synthesize eClubUserLevel;
+- (BOOL) hasLCreditBalance {
+  return !!hasLCreditBalance_;
+}
+- (void) setHasLCreditBalance:(BOOL) value_ {
+  hasLCreditBalance_ = !!value_;
+}
+@synthesize lCreditBalance;
 - (id) init {
   if ((self = [super init])) {
     self.stClubBaseInfo = [ClubBaseInfo defaultInstance];
     self.eClubUserLevel = CLUB_USER_LEVELClubUserCreator;
+    self.lCreditBalance = 0L;
   }
   return self;
 }
@@ -11048,6 +11057,9 @@ static ClubManagerBaseInfo* defaultClubManagerBaseInfoInstance = nil;
   if (self.hasEClubUserLevel) {
     [output writeEnum:2 value:self.eClubUserLevel];
   }
+  if (self.hasLCreditBalance) {
+    [output writeInt64:3 value:self.lCreditBalance];
+  }
   [self.unknownFields writeToCodedOutputStream:output];
 }
 - (SInt32) serializedSize {
@@ -11062,6 +11074,9 @@ static ClubManagerBaseInfo* defaultClubManagerBaseInfoInstance = nil;
   }
   if (self.hasEClubUserLevel) {
     size_ += computeEnumSize(2, self.eClubUserLevel);
+  }
+  if (self.hasLCreditBalance) {
+    size_ += computeInt64Size(3, self.lCreditBalance);
   }
   size_ += self.unknownFields.serializedSize;
   memoizedSerializedSize = size_;
@@ -11107,6 +11122,9 @@ static ClubManagerBaseInfo* defaultClubManagerBaseInfoInstance = nil;
   if (self.hasEClubUserLevel) {
     [output appendFormat:@"%@%@: %d\n", indent, @"eClubUserLevel", self.eClubUserLevel];
   }
+  if (self.hasLCreditBalance) {
+    [output appendFormat:@"%@%@: %@\n", indent, @"lCreditBalance", [NSNumber numberWithLongLong:self.lCreditBalance]];
+  }
   [self.unknownFields writeDescriptionTo:output withIndent:indent];
 }
 - (BOOL) isEqual:(id)other {
@@ -11122,6 +11140,8 @@ static ClubManagerBaseInfo* defaultClubManagerBaseInfoInstance = nil;
       (!self.hasStClubBaseInfo || [self.stClubBaseInfo isEqual:otherMessage.stClubBaseInfo]) &&
       self.hasEClubUserLevel == otherMessage.hasEClubUserLevel &&
       (!self.hasEClubUserLevel || self.eClubUserLevel == otherMessage.eClubUserLevel) &&
+      self.hasLCreditBalance == otherMessage.hasLCreditBalance &&
+      (!self.hasLCreditBalance || self.lCreditBalance == otherMessage.lCreditBalance) &&
       (self.unknownFields == otherMessage.unknownFields || (self.unknownFields != nil && [self.unknownFields isEqual:otherMessage.unknownFields]));
 }
 - (NSUInteger) hash {
@@ -11131,6 +11151,9 @@ static ClubManagerBaseInfo* defaultClubManagerBaseInfoInstance = nil;
   }
   if (self.hasEClubUserLevel) {
     hashCode = hashCode * 31 + self.eClubUserLevel;
+  }
+  if (self.hasLCreditBalance) {
+    hashCode = hashCode * 31 + [[NSNumber numberWithLongLong:self.lCreditBalance] hash];
   }
   hashCode = hashCode * 31 + [self.unknownFields hash];
   return hashCode;
@@ -11181,6 +11204,9 @@ static ClubManagerBaseInfo* defaultClubManagerBaseInfoInstance = nil;
   if (other.hasEClubUserLevel) {
     [self setEClubUserLevel:other.eClubUserLevel];
   }
+  if (other.hasLCreditBalance) {
+    [self setLCreditBalance:other.lCreditBalance];
+  }
   [self mergeUnknownFields:other.unknownFields];
   return self;
 }
@@ -11218,6 +11244,10 @@ static ClubManagerBaseInfo* defaultClubManagerBaseInfoInstance = nil;
         } else {
           [unknownFields mergeVarintField:2 value:value];
         }
+        break;
+      }
+      case 24: {
+        [self setLCreditBalance:[input readInt64]];
         break;
       }
     }
@@ -11267,6 +11297,22 @@ static ClubManagerBaseInfo* defaultClubManagerBaseInfoInstance = nil;
 - (ClubManagerBaseInfoBuilder*) clearEClubUserLevel {
   result.hasEClubUserLevel = NO;
   result.eClubUserLevel = CLUB_USER_LEVELClubUserCreator;
+  return self;
+}
+- (BOOL) hasLCreditBalance {
+  return result.hasLCreditBalance;
+}
+- (SInt64) lCreditBalance {
+  return result.lCreditBalance;
+}
+- (ClubManagerBaseInfoBuilder*) setLCreditBalance:(SInt64) value {
+  result.hasLCreditBalance = YES;
+  result.lCreditBalance = value;
+  return self;
+}
+- (ClubManagerBaseInfoBuilder*) clearLCreditBalance {
+  result.hasLCreditBalance = NO;
+  result.lCreditBalance = 0L;
   return self;
 }
 @end

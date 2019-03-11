@@ -3487,15 +3487,19 @@ BOOL CREDIT_MSG_TYPEIsValidValue(CREDIT_MSG_TYPE value);
 
 @interface ClubManagerBaseInfo : PBGeneratedMessage {
 @private
+  BOOL hasLCreditBalance_:1;
   BOOL hasStClubBaseInfo_:1;
   BOOL hasEClubUserLevel_:1;
+  SInt64 lCreditBalance;
   ClubBaseInfo* stClubBaseInfo;
   CLUB_USER_LEVEL eClubUserLevel;
 }
 - (BOOL) hasStClubBaseInfo;
 - (BOOL) hasEClubUserLevel;
+- (BOOL) hasLCreditBalance;
 @property (readonly, strong) ClubBaseInfo* stClubBaseInfo;
 @property (readonly) CLUB_USER_LEVEL eClubUserLevel;
+@property (readonly) SInt64 lCreditBalance;
 
 + (ClubManagerBaseInfo*) defaultInstance;
 - (ClubManagerBaseInfo*) defaultInstance;
@@ -3543,6 +3547,11 @@ BOOL CREDIT_MSG_TYPEIsValidValue(CREDIT_MSG_TYPE value);
 - (CLUB_USER_LEVEL) eClubUserLevel;
 - (ClubManagerBaseInfoBuilder*) setEClubUserLevel:(CLUB_USER_LEVEL) value;
 - (ClubManagerBaseInfoBuilder*) clearEClubUserLevel;
+
+- (BOOL) hasLCreditBalance;
+- (SInt64) lCreditBalance;
+- (ClubManagerBaseInfoBuilder*) setLCreditBalance:(SInt64) value;
+- (ClubManagerBaseInfoBuilder*) clearLCreditBalance;
 @end
 
 @interface CSGetMyClubsV2 : PBGeneratedMessage {
