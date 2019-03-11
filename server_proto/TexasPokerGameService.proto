@@ -583,6 +583,28 @@ message ClearAllGameResponse{
     required ERROR_CODE_TYPE eErrCode=1;                                                          
 };
 
+//获取房间基本属性
+message GetGameRoomBaseInfoRequest{
+    required int64 lGameRoomId = 1;                                                           //房间id
+    optional int64 uuid = 2;                                                                  //用户的uuid
+};
+
+message GetGameRoomBaseInfoResponse {
+    required ERROR_CODE_TYPE eErrCode = 1;
+    optional GameRoomBaseInfo stGameRoomBaseInfo = 2;                                         //牌局基本信息
+};
+
+//批量获取房间基本属性
+message GetGameRoomBaseInfoListRequest {
+    required int64 uuid = 1;                                                                  //用户的uuid
+    repeated int64 lGameRoomId = 2;                                                           //房间id
+};
+
+message GetGameRoomBaseInfoListResponse {
+    required ERROR_CODE_TYPE eErrCode = 1;                                                    //用户的uuid
+    repeated GameRoomBaseInfo stGameRoomBaseInfo = 2;                                         //房间id
+};
+
 
 service GameService {
     rpc createGameRoom(CreateGameRoomRequest) returns (CreateGameRoomResponse);
@@ -648,6 +670,9 @@ service GameService {
     
     //重启结算所有游戏
     rpc clearAllGame(ClearAllGameRequest) returns (ClearAllGameResponse);
+
+    rpc getGameRoomBaseInfo(GetGameRoomBaseInfoRequest) returns (GetGameRoomBaseInfoResponse);
+    rpc getGameRoomBaseInfoList(GetGameRoomBaseInfoListRequest) returns (GetGameRoomBaseInfoListResponse)
 };
 
 option java_generic_services = true;
