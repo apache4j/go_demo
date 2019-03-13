@@ -1,6 +1,7 @@
 package texaspoker;
 
 import "client_proto/TexasPoker.proto";
+import "client_proto/TexasPokerCommon.proto";
 
 option java_package = "com.texaspoker.moment";
 option java_outer_classname = "TexasPokerBusTranService";
@@ -14,8 +15,20 @@ message	TransGetFrontPageResponse{
 	optional SCGetFrontPageInfoV4Rsp stSCGetFrontPageInfoV4Rsp =2;      //回包
 }
 
+//设置牌局的类型
+message UpdateGameRoomTypeRequest{
+    required int64 lGameRoomID=1;                                   //房间ID
+    optional GAME_ROOM_TYPE eGameRoomType=2;                        //牌局类型
+    optional int32 iType=3;                                         //操作类型，0添加1清理
+};
+
+message UpdateGameRoomTypeResponse{
+    required int32 iErrCode=1;
+};
+
 service BusTransService {
 	rpc transGetFrontPage(TransGetFrontPageRequest) returns(TransGetFrontPageResponse);
+	rpc updateGameRoomType(UpdateGameRoomTypeRequest) returns (UpdateGameRoomTypeResponse);
 }
 
 option java_generic_services = true;
