@@ -300,6 +300,17 @@ message CloseGameResponse{
     required ERROR_CODE_TYPE eErrCode=1;                                                          
 };
 
+//批量获取房间基本属性
+message GetCrbGameRoomBaseInfoListRequest {
+    required int64 uuid = 1;                                                                  //用户的uuid
+    repeated int64 vGameRoomIds = 2;                                                           //房间id
+};
+
+message GetCrbGameRoomBaseInfoListResponse {
+    required ERROR_CODE_TYPE eErrCode = 1;                                                       
+    repeated CrbGameRoomBaseInfo vGameRoomBaseInfos = 2;                                         //房间基本信息列表
+};
+
 
 service CrbGameService {
 
@@ -343,6 +354,8 @@ service CrbGameService {
     rpc kickCrbUserGameRoom(KickCrbUserGameRoomRequest) returns (KickCrbUserGameRoomResponse);
 
     rpc setCrbBuyinControlState(SetCrbBuyinControlStateRequest) returns (SetCrbBuyinControlStateResponse);
+
+    rpc getCrbGameRoomBaseInfoList(GetCrbGameRoomBaseInfoListRequest) returns(GetCrbGameRoomBaseInfoListResponse);
     
     //维护操作
     rpc clearAllGame(ClearAllGameRequest) returns (ClearAllGameResponse);
