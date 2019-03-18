@@ -61,6 +61,7 @@ message ClubUserCrditInfo{
     optional int32 bAgent = 6;                                          //是否是代理,默认是0 非代理
     optional int64 lAgentUuid = 7;                                      //上级代理UUID
     repeated AgentRationDetail eAgentRationDetail=8;                    //代理比例设置
+    optional int32 bFrozen = 9;                                         //是否冻结  0未冻结   1冻结
 }
 
 //俱乐部信息新版
