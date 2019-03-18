@@ -1152,6 +1152,7 @@ static AgentRationDetail* defaultAgentRationDetailInstance = nil;
 @property SInt32 bAgent;
 @property SInt64 lAgentUuid;
 @property (strong) NSMutableArray * eAgentRationDetailArray;
+@property SInt32 bFrozen;
 @end
 
 @implementation ClubUserCrditInfo
@@ -1207,6 +1208,13 @@ static AgentRationDetail* defaultAgentRationDetailInstance = nil;
 @synthesize lAgentUuid;
 @synthesize eAgentRationDetailArray;
 @dynamic eAgentRationDetail;
+- (BOOL) hasBFrozen {
+  return !!hasBFrozen_;
+}
+- (void) setHasBFrozen:(BOOL) value_ {
+  hasBFrozen_ = !!value_;
+}
+@synthesize bFrozen;
 - (id) init {
   if ((self = [super init])) {
     self.uuid = 0L;
@@ -1216,6 +1224,7 @@ static AgentRationDetail* defaultAgentRationDetailInstance = nil;
     self.lCreditFrozen = 0L;
     self.bAgent = 0;
     self.lAgentUuid = 0L;
+    self.bFrozen = 0;
   }
   return self;
 }
@@ -1265,6 +1274,9 @@ static ClubUserCrditInfo* defaultClubUserCrditInfoInstance = nil;
   [self.eAgentRationDetailArray enumerateObjectsUsingBlock:^(AgentRationDetail *element, NSUInteger idx, BOOL *stop) {
     [output writeMessage:8 value:element];
   }];
+  if (self.hasBFrozen) {
+    [output writeInt32:9 value:self.bFrozen];
+  }
   [self.unknownFields writeToCodedOutputStream:output];
 }
 - (SInt32) serializedSize {
@@ -1298,6 +1310,9 @@ static ClubUserCrditInfo* defaultClubUserCrditInfoInstance = nil;
   [self.eAgentRationDetailArray enumerateObjectsUsingBlock:^(AgentRationDetail *element, NSUInteger idx, BOOL *stop) {
     size_ += computeMessageSize(8, element);
   }];
+  if (self.hasBFrozen) {
+    size_ += computeInt32Size(9, self.bFrozen);
+  }
   size_ += self.unknownFields.serializedSize;
   memoizedSerializedSize = size_;
   return size_;
@@ -1360,6 +1375,9 @@ static ClubUserCrditInfo* defaultClubUserCrditInfoInstance = nil;
                      withIndent:[NSString stringWithFormat:@"%@  ", indent]];
     [output appendFormat:@"%@}\n", indent];
   }];
+  if (self.hasBFrozen) {
+    [output appendFormat:@"%@%@: %@\n", indent, @"bFrozen", [NSNumber numberWithInteger:self.bFrozen]];
+  }
   [self.unknownFields writeDescriptionTo:output withIndent:indent];
 }
 - (BOOL) isEqual:(id)other {
@@ -1386,6 +1404,8 @@ static ClubUserCrditInfo* defaultClubUserCrditInfoInstance = nil;
       self.hasLAgentUuid == otherMessage.hasLAgentUuid &&
       (!self.hasLAgentUuid || self.lAgentUuid == otherMessage.lAgentUuid) &&
       [self.eAgentRationDetailArray isEqualToArray:otherMessage.eAgentRationDetailArray] &&
+      self.hasBFrozen == otherMessage.hasBFrozen &&
+      (!self.hasBFrozen || self.bFrozen == otherMessage.bFrozen) &&
       (self.unknownFields == otherMessage.unknownFields || (self.unknownFields != nil && [self.unknownFields isEqual:otherMessage.unknownFields]));
 }
 - (NSUInteger) hash {
@@ -1414,6 +1434,9 @@ static ClubUserCrditInfo* defaultClubUserCrditInfoInstance = nil;
   [self.eAgentRationDetailArray enumerateObjectsUsingBlock:^(AgentRationDetail *element, NSUInteger idx, BOOL *stop) {
     hashCode = hashCode * 31 + [element hash];
   }];
+  if (self.hasBFrozen) {
+    hashCode = hashCode * 31 + [[NSNumber numberWithInteger:self.bFrozen] hash];
+  }
   hashCode = hashCode * 31 + [self.unknownFields hash];
   return hashCode;
 }
@@ -1485,6 +1508,9 @@ static ClubUserCrditInfo* defaultClubUserCrditInfoInstance = nil;
       [result.eAgentRationDetailArray addObjectsFromArray:other.eAgentRationDetailArray];
     }
   }
+  if (other.hasBFrozen) {
+    [self setBFrozen:other.bFrozen];
+  }
   [self mergeUnknownFields:other.unknownFields];
   return self;
 }
@@ -1538,6 +1564,10 @@ static ClubUserCrditInfo* defaultClubUserCrditInfoInstance = nil;
         AgentRationDetailBuilder* subBuilder = [AgentRationDetail builder];
         [input readMessage:subBuilder extensionRegistry:extensionRegistry];
         [self addEAgentRationDetail:[subBuilder buildPartial]];
+        break;
+      }
+      case 72: {
+        [self setBFrozen:[input readInt32]];
         break;
       }
     }
@@ -1674,6 +1704,22 @@ static ClubUserCrditInfo* defaultClubUserCrditInfoInstance = nil;
 }
 - (ClubUserCrditInfoBuilder *)clearEAgentRationDetail {
   result.eAgentRationDetailArray = nil;
+  return self;
+}
+- (BOOL) hasBFrozen {
+  return result.hasBFrozen;
+}
+- (SInt32) bFrozen {
+  return result.bFrozen;
+}
+- (ClubUserCrditInfoBuilder*) setBFrozen:(SInt32) value {
+  result.hasBFrozen = YES;
+  result.bFrozen = value;
+  return self;
+}
+- (ClubUserCrditInfoBuilder*) clearBFrozen {
+  result.hasBFrozen = NO;
+  result.bFrozen = 0;
   return self;
 }
 @end
