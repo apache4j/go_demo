@@ -754,14 +754,14 @@ message SetLeagueGameLimitResponse{
 
 
 //设置授信用户冻结
-message UpddateCreditUserFrozenRequest{
+message UpdateCreditUserFrozenRequest{
     required int64 uuid =1; 
     required int64 lClubID =2;
     optional int64 lLeagueID =3; 
     optional int32 bFroze =4;                                         //0 解冻 1 冻结
         
 }
-message UpddateCreditUserFrozenResponse{
+message UpdateCreditUserFrozenResponse{
     required int32 iErrorCode = 1;                                      //成功码 0成功
     optional ClubUserCrditInfo stUserCreditInfo = 2;                    //用户信息  
 }
@@ -1414,9 +1414,12 @@ service ClubService {
     rpc getClubAgentInfoRequest(GetClubAgentInfoRequest) returns(GetClubAgentInfoResponse);
     rpc systemInsuranceCharge(SystemInsuranceChargeRequest) returns(SystemInsuranceChargeResponse);
 
+    rpc updateCreditUserFrozen(UpdateCreditUserFrozenRequest)returns(UpdateCreditUserFrozenResponse);
+
     //牛仔
     rpc setCowBoyProportion(SetCowBoyProportionRequest) returns(SetCowBoyProportionResponse);
     rpc cowBoyDispatch(CowBoyDispatchRequest) returns(CowBoyDispatchResponse);
+    rpc isCreditUserFrozen(IsCreditUserFrozenRequest)returns(IsCreditUserFrozenResponse);
 
     //调试接口
     rpc getClubInfoDebug(GetClubInfoDebugRequest) returns (GetClubInfoDebugResponse);
