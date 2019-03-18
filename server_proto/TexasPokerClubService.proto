@@ -756,7 +756,9 @@ message SetLeagueGameLimitResponse{
 //设置授信用户冻结
 message UpdateCreditUserFrozenRequest{
     required int64 uuid =1; 
-    required int64 lClubID =2;
+    required int64 lClubID =2;       
+    required int64 lOperatUuid =3;                                    //操作uuid
+    required int64 lOperatClubID =4;                                  //操作人俱乐部id
     optional int64 lLeagueID =3; 
     optional int32 bFroze =4;                                         //0 解冻 1 冻结
         
