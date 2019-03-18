@@ -753,6 +753,35 @@ message SetLeagueGameLimitResponse{
 //2.6.10 授信*************************************************************************************************************************************************************************************
 
 
+//设置授信用户冻结
+message UpddateCreditUserFrozenRequest{
+    required int64 uuid =1; 
+    required int64 lClubID =2;
+    optional int64 lLeagueID =3; 
+    optional int32 bFroze =4;                                         //0 解冻 1 冻结
+        
+}
+message UpddateCreditUserFrozenResponse{
+    required int32 iErrorCode = 1;                                      //成功码 0成功
+    optional ClubUserCrditInfo stUserCreditInfo = 2;                    //用户信息  
+}
+
+
+//授信用户是否冻结
+message IsCreditUserFrozenRequest{
+    optional lLeagueID = 1;
+    repeated ClubUserCrditInfo  stUserCreditInfos=2;                     //只写入 uuid 和clubid 
+}
+
+
+message IsCreditUserFrozenResponse{
+     required int32 iErrorCode = 1;                                    //成功码 0
+     repeated int64 lFrozenUuid = 2;
+}
+
+
+
+
 
 //授信保险消耗
 message SystemInsuranceChargeRequest{
@@ -827,6 +856,7 @@ message UpddateCreditClubFrozenResponse{
     required int32 iErrorCode = 1;                                      //成功码 0成功
     optional ClubBaseInfo stClubBaseInfo = 2;                           //俱乐部信息  
 }
+
 
 
 //设置最大买入和允许亏损
