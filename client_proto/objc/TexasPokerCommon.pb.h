@@ -275,6 +275,7 @@ typedef enum {
   ERROR_CODE_TYPEErrorCodeTypeCanOnlyJoinOneCreditLeague = 140,
   ERROR_CODE_TYPEErrorCodeTypeCanNotJoinCommonLeague = 141,
   ERROR_CODE_TYPEErrorCodeTypeQuitCommonLeagueFirstToCredit = 142,
+  ERROR_CODE_TYPEErrorCodeTypeUserHasBeanFrozen = 143,
   ERROR_CODE_TYPEErrorCodeTypeMiniGameInvalidUser = 9001,
   ERROR_CODE_TYPEErrorCodeTypeMiniGameNoMoney = 9002,
   ERROR_CODE_TYPEErrorCodeTypeMiniGameInvalidCmd = 9003,

@@ -195652,7 +195652,7 @@ public final class TexasPoker {
      * <code>optional int32 bCheat = 12;</code>
      *
      * <pre>
-     *传1表示是伙牌行为的站起,传2表示是俱乐部冻结被站起
+     *传1表示是伙牌行为的站起,传2表示是俱乐部冻结被站起,传3表示是玩家被冻结后站起
      * </pre>
      */
     boolean hasBCheat();
@@ -195660,7 +195660,7 @@ public final class TexasPoker {
      * <code>optional int32 bCheat = 12;</code>
      *
      * <pre>
-     *传1表示是伙牌行为的站起,传2表示是俱乐部冻结被站起
+     *传1表示是伙牌行为的站起,传2表示是俱乐部冻结被站起,传3表示是玩家被冻结后站起
      * </pre>
      */
     int getBCheat();
@@ -196178,7 +196178,7 @@ public final class TexasPoker {
      * <code>optional int32 bCheat = 12;</code>
      *
      * <pre>
-     *传1表示是伙牌行为的站起,传2表示是俱乐部冻结被站起
+     *传1表示是伙牌行为的站起,传2表示是俱乐部冻结被站起,传3表示是玩家被冻结后站起
      * </pre>
      */
     public boolean hasBCheat() {
@@ -196188,7 +196188,7 @@ public final class TexasPoker {
      * <code>optional int32 bCheat = 12;</code>
      *
      * <pre>
-     *传1表示是伙牌行为的站起,传2表示是俱乐部冻结被站起
+     *传1表示是伙牌行为的站起,传2表示是俱乐部冻结被站起,传3表示是玩家被冻结后站起
      * </pre>
      */
     public int getBCheat() {
@@ -197525,7 +197525,7 @@ public final class TexasPoker {
        * <code>optional int32 bCheat = 12;</code>
        *
        * <pre>
-       *传1表示是伙牌行为的站起,传2表示是俱乐部冻结被站起
+       *传1表示是伙牌行为的站起,传2表示是俱乐部冻结被站起,传3表示是玩家被冻结后站起
        * </pre>
        */
       public boolean hasBCheat() {
@@ -197535,7 +197535,7 @@ public final class TexasPoker {
        * <code>optional int32 bCheat = 12;</code>
        *
        * <pre>
-       *传1表示是伙牌行为的站起,传2表示是俱乐部冻结被站起
+       *传1表示是伙牌行为的站起,传2表示是俱乐部冻结被站起,传3表示是玩家被冻结后站起
        * </pre>
        */
       public int getBCheat() {
@@ -197545,7 +197545,7 @@ public final class TexasPoker {
        * <code>optional int32 bCheat = 12;</code>
        *
        * <pre>
-       *传1表示是伙牌行为的站起,传2表示是俱乐部冻结被站起
+       *传1表示是伙牌行为的站起,传2表示是俱乐部冻结被站起,传3表示是玩家被冻结后站起
        * </pre>
        */
       public Builder setBCheat(int value) {
@@ -197558,7 +197558,7 @@ public final class TexasPoker {
        * <code>optional int32 bCheat = 12;</code>
        *
        * <pre>
-       *传1表示是伙牌行为的站起,传2表示是俱乐部冻结被站起
+       *传1表示是伙牌行为的站起,传2表示是俱乐部冻结被站起,传3表示是玩家被冻结后站起
        * </pre>
        */
       public Builder clearBCheat() {

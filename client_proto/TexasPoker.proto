@@ -1848,7 +1848,7 @@ message GameRoomPushMsg{
     optional int64 lClubID=9;                                   //俱乐部id
     optional string sClubName=10;                               //俱乐部名称
     optional int64 lUnloadStacks = 11;                          //带出筹码量
-    optional int32 bCheat=12;                                   //传1表示是伙牌行为的站起,传2表示是俱乐部冻结被站起
+    optional int32 bCheat=12;                                   //传1表示是伙牌行为的站起,传2表示是俱乐部冻结被站起,传3表示是玩家被冻结后站起
 };
 
 //下发牌局房间相关消息

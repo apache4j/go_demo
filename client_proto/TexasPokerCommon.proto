@@ -438,6 +438,7 @@ enum ERROR_CODE_TYPE{
     ERROR_CODE_TYPE_CAN_ONLY_JOIN_ONE_CREDIT_LEAGUE=140;    //加入失败,俱乐部只能加入一个超级联盟
     ERROR_CODE_TYPE_CAN_NOT_JOIN_COMMON_LEAGUE=141;         //加入失败,当前俱乐部已参加超级联盟，不能加入普通联盟
     ERROR_CODE_TYPE_QUIT_COMMON_LEAGUE_FIRST_TO_CREDIT=142; //加入失败,请先退出普通联盟才可以加入超级联盟
+    ERROR_CODE_TYPE_USER_HAS_BEAN_FROZEN =143;              //您已被冻结，请联系管理员
 
 
     ERROR_CODE_TYPE_MINI_GAME_INVALID_USER = 9001;          //非法用户

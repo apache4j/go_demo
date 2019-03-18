@@ -210,6 +210,7 @@ BOOL ERROR_CODE_TYPEIsValidValue(ERROR_CODE_TYPE value) {
     case ERROR_CODE_TYPEErrorCodeTypeCanOnlyJoinOneCreditLeague:
     case ERROR_CODE_TYPEErrorCodeTypeCanNotJoinCommonLeague:
     case ERROR_CODE_TYPEErrorCodeTypeQuitCommonLeagueFirstToCredit:
+    case ERROR_CODE_TYPEErrorCodeTypeUserHasBeanFrozen:
     case ERROR_CODE_TYPEErrorCodeTypeMiniGameInvalidUser:
     case ERROR_CODE_TYPEErrorCodeTypeMiniGameNoMoney:
     case ERROR_CODE_TYPEErrorCodeTypeMiniGameInvalidCmd:
