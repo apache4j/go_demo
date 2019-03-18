@@ -769,7 +769,7 @@ message UpddateCreditUserFrozenResponse{
 
 //授信用户是否冻结
 message IsCreditUserFrozenRequest{
-    optional lLeagueID = 1;
+    optional int64 lLeagueID = 1;
     repeated ClubUserCrditInfo  stUserCreditInfos=2;                     //只写入 uuid 和clubid 
 }
 
