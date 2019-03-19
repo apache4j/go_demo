@@ -1239,6 +1239,7 @@ service CMSService {
     rpc getAllApplyCreditCoinInfo(GetAllApplyCreditCoinInfoRequest) returns(GetAllApplyCreditCoinInfoResponse);
     rpc acceptApplyCreditCoin(AcceptApplyCreditCoinRequest) returns(AcceptApplyCreditCoinResponse);
     rpc denyApplyCreditCoin(DenyApplyCreditCoinRequest) returns(DenyApplyCreditCoinResponse);
+    rpc updateCMSCreditUserFrozen(UpdateCMSCreditUserFrozenRequest) returns(UpdateCMSCreditUserFrozenResponse);
 }
 
 option java_generic_services = true;
