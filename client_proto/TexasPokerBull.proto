@@ -126,7 +126,7 @@ message BullUserGameInfoNet {
     optional int32 lBuyinStacks = 10;                       // 玩家带入数量，用于断线重连
     optional int64 lBuyinClubId = 11;                       // 带入所在的俱乐部
     optional int32 iUserHandId = 12;                        // 该用户的手数 ID
-    optional int64 lPlacingEnterTime = 13;                  // 玩家进入摆牌状态时的时间戳
+    optional int64 lStateEnterTime = 13;                    // 玩家进入动作状态的开始时间戳，用于前端展示倒计时
     repeated int32 vInPlacingCards = 14;                    // 玩家当前轮待摆牌数据
     optional int32 bWaitingBuyinConfirmation = 15;          // 是否处于等待房主确认带入请求状态
     optional int64 lBuyinTime = 16;                         // 发起请求带入的时间
@@ -139,6 +139,7 @@ message BullUserGameInfoNet {
     optional int32 iDelayTotalTimes = 23;                   // 玩家已使用延时道具总次数
     optional int32 bInForcedBuyIn = 24;                     // 玩家是否处于不足最低入局分而补分的状态
     optional int64 lForcedBuyInEnterTime = 25;              // 玩家进入不足最低入局分而补分的时间
+    optional int64 lActionMultiple = 26;                    // 玩家抢庄或下注倍数，可结合游戏及玩家状态于前端展示
 };
 
 // BULL玩家游戏状态

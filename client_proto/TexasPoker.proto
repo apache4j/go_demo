@@ -180,6 +180,9 @@ enum GAME_ROOM_MESSAGE_TYPE{
     GAME_ROOM_MESSAGE_BANK_LEAVED = 40;                     //牛仔游戏玩家庄家下庄了
     GAME_ROOM_MESSAGE_BANK_ENTRANT = 41;                    //牛仔游戏玩家庄家上庄了
     GAME_ROOM_MESSAGE_PLAYER_BANK_BOOMED = 42;              //牛仔游戏玩家庄家爆庄了
+    GAME_ROOM_MESSAGE_BULL_CALL_DEALER = 43;                //牛牛抢庄动作
+    GAME_ROOM_MESSAGE_BULL_BET = 44;                        //牛牛下注动作
+    GAME_ROOM_MESSAGE_BULL_PLACE_CARD = 45;                 //牛牛提交摆牌动作
 };
 
 //[玩家状态] 主要用于在好友列表中的我的好友TAB中显示各种状态
