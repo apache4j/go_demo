@@ -99,6 +99,17 @@ message CreateOfcGameRoomPushResponse {
     required int32 iErrCode = 1;                // 0 成功 1 不成功
 }
 
+message CreateBullGameRoomPushRequest {
+    optional int64 lClubId = 1;
+    optional string sGameRoomName = 2;
+    optional string sDuration = 3;
+    optional int64 lPoint = 4;
+}
+
+message CreateBullGameRoomPushResponse {
+    required int32 iErrCode = 1;                // 0 成功 1 不成功
+}
+
 ////////////////////////////////////////////////////////////////////////////
 //俱乐部创建牌局push
 ////////////////////////////////////////////////////////////////////////////
@@ -239,6 +250,7 @@ service APNService {
     rpc startGameRoomPush(StartGameRoomPushRequest) returns (StartGameRoomPushResponse);
     rpc emptyGameRoomPush(EmptyGameRoomPushRequest) returns (EmptyGameRoomPushResponse);
     rpc createSNGGameRoomPush(CreateSNGGameRoomPushRequest) returns (CreateSNGGameRoomPushResponse);
+    rpc createBullGameRoomPush(CreateBullGameRoomPushRequest) returns (CreateBullGameRoomPushResponse);
 
     rpc cancelMTTGameRoomPush(CancelMTTGameRoomPushRequest) returns (CancelMTTGameRoomPushResponse);
     rpc startMTTGameRoomPush(StartMTTGameRoomPushRequest) returns (StartMTTGameRoomPushResponse);
