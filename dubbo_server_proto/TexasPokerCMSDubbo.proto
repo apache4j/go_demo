@@ -1155,6 +1155,22 @@ message GetCMSClubAgentInfoResponse{
 }
 
 
+//设置授信用户冻结
+message UpdateCMSCreditUserFrozenRequest{
+    required int64 uuid =1; 
+    required int64 lClubID =2;       
+    required int64 lOperatUuid =3;                                    //操作uuid
+    required int64 lOperatClubID =4;                                  //操作人俱乐部id
+    optional int64 lLeagueID =5; 
+    optional int32 bFroze =6;                                         //0 解冻 1 冻结     
+}
+message UpdateCMSCreditUserFrozenResponse{
+    required int32 iErrorCode = 1;                                      //成功码 0成功
+    optional ClubCMSUserCreditInfo stUserCreditInfo = 2;                    //用户信息  
+}
+
+
+
 
 service CMSService {
     rpc removeClubUser(RemoveClubUserRequest) returns (RemoveClubUserResponse);
