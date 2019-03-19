@@ -3577,7 +3577,7 @@ static PokerBullHandSaveInfo* defaultPokerBullHandSaveInfoInstance = nil;
 @property SInt32 lBuyinStacks;
 @property SInt64 lBuyinClubId;
 @property SInt32 iUserHandId;
-@property SInt64 lPlacingEnterTime;
+@property SInt64 lStateEnterTime;
 @property (strong) PBAppendableArray * vInPlacingCardsArray;
 @property SInt32 bWaitingBuyinConfirmation;
 @property SInt64 lBuyinTime;
@@ -3590,6 +3590,7 @@ static PokerBullHandSaveInfo* defaultPokerBullHandSaveInfoInstance = nil;
 @property SInt32 iDelayTotalTimes;
 @property SInt32 bInForcedBuyIn;
 @property SInt64 lForcedBuyInEnterTime;
+@property SInt64 lActionMultiple;
 @end
 
 @implementation BullUserGameInfoNet
@@ -3673,13 +3674,13 @@ static PokerBullHandSaveInfo* defaultPokerBullHandSaveInfoInstance = nil;
   hasIUserHandId_ = !!value_;
 }
 @synthesize iUserHandId;
-- (BOOL) hasLPlacingEnterTime {
-  return !!hasLPlacingEnterTime_;
+- (BOOL) hasLStateEnterTime {
+  return !!hasLStateEnterTime_;
 }
-- (void) setHasLPlacingEnterTime:(BOOL) value_ {
-  hasLPlacingEnterTime_ = !!value_;
+- (void) setHasLStateEnterTime:(BOOL) value_ {
+  hasLStateEnterTime_ = !!value_;
 }
-@synthesize lPlacingEnterTime;
+@synthesize lStateEnterTime;
 @synthesize vInPlacingCardsArray;
 @dynamic vInPlacingCards;
 - (BOOL) hasBWaitingBuyinConfirmation {
@@ -3759,6 +3760,13 @@ static PokerBullHandSaveInfo* defaultPokerBullHandSaveInfoInstance = nil;
   hasLForcedBuyInEnterTime_ = !!value_;
 }
 @synthesize lForcedBuyInEnterTime;
+- (BOOL) hasLActionMultiple {
+  return !!hasLActionMultiple_;
+}
+- (void) setHasLActionMultiple:(BOOL) value_ {
+  hasLActionMultiple_ = !!value_;
+}
+@synthesize lActionMultiple;
 - (id) init {
   if ((self = [super init])) {
     self.stUserInfo = [UserBaseInfoNet defaultInstance];
@@ -3772,7 +3780,7 @@ static PokerBullHandSaveInfo* defaultPokerBullHandSaveInfoInstance = nil;
     self.lBuyinStacks = 0;
     self.lBuyinClubId = 0L;
     self.iUserHandId = 0;
-    self.lPlacingEnterTime = 0L;
+    self.lStateEnterTime = 0L;
     self.bWaitingBuyinConfirmation = 0;
     self.lBuyinTime = 0L;
     self.bLeaveTable = 0;
@@ -3784,6 +3792,7 @@ static PokerBullHandSaveInfo* defaultPokerBullHandSaveInfoInstance = nil;
     self.iDelayTotalTimes = 0;
     self.bInForcedBuyIn = 0;
     self.lForcedBuyInEnterTime = 0L;
+    self.lActionMultiple = 0L;
   }
   return self;
 }
@@ -3870,8 +3879,8 @@ static BullUserGameInfoNet* defaultBullUserGameInfoNetInstance = nil;
   if (self.hasIUserHandId) {
     [output writeInt32:12 value:self.iUserHandId];
   }
-  if (self.hasLPlacingEnterTime) {
-    [output writeInt64:13 value:self.lPlacingEnterTime];
+  if (self.hasLStateEnterTime) {
+    [output writeInt64:13 value:self.lStateEnterTime];
   }
   const NSUInteger vInPlacingCardsArrayCount = self.vInPlacingCardsArray.count;
   if (vInPlacingCardsArrayCount > 0) {
@@ -3912,6 +3921,9 @@ static BullUserGameInfoNet* defaultBullUserGameInfoNetInstance = nil;
   }
   if (self.hasLForcedBuyInEnterTime) {
     [output writeInt64:25 value:self.lForcedBuyInEnterTime];
+  }
+  if (self.hasLActionMultiple) {
+    [output writeInt64:26 value:self.lActionMultiple];
   }
   [self.unknownFields writeToCodedOutputStream:output];
 }
@@ -3965,8 +3977,8 @@ static BullUserGameInfoNet* defaultBullUserGameInfoNetInstance = nil;
   if (self.hasIUserHandId) {
     size_ += computeInt32Size(12, self.iUserHandId);
   }
-  if (self.hasLPlacingEnterTime) {
-    size_ += computeInt64Size(13, self.lPlacingEnterTime);
+  if (self.hasLStateEnterTime) {
+    size_ += computeInt64Size(13, self.lStateEnterTime);
   }
   {
     __block SInt32 dataSize = 0;
@@ -4010,6 +4022,9 @@ static BullUserGameInfoNet* defaultBullUserGameInfoNetInstance = nil;
   }
   if (self.hasLForcedBuyInEnterTime) {
     size_ += computeInt64Size(25, self.lForcedBuyInEnterTime);
+  }
+  if (self.hasLActionMultiple) {
+    size_ += computeInt64Size(26, self.lActionMultiple);
   }
   size_ += self.unknownFields.serializedSize;
   memoizedSerializedSize = size_;
@@ -4088,8 +4103,8 @@ static BullUserGameInfoNet* defaultBullUserGameInfoNetInstance = nil;
   if (self.hasIUserHandId) {
     [output appendFormat:@"%@%@: %@\n", indent, @"iUserHandId", [NSNumber numberWithInteger:self.iUserHandId]];
   }
-  if (self.hasLPlacingEnterTime) {
-    [output appendFormat:@"%@%@: %@\n", indent, @"lPlacingEnterTime", [NSNumber numberWithLongLong:self.lPlacingEnterTime]];
+  if (self.hasLStateEnterTime) {
+    [output appendFormat:@"%@%@: %@\n", indent, @"lStateEnterTime", [NSNumber numberWithLongLong:self.lStateEnterTime]];
   }
   [self.vInPlacingCardsArray enumerateObjectsUsingBlock:^(id obj, NSUInteger idx, BOOL *stop) {
     [output appendFormat:@"%@%@: %@\n", indent, @"vInPlacingCards", obj];
@@ -4127,6 +4142,9 @@ static BullUserGameInfoNet* defaultBullUserGameInfoNetInstance = nil;
   if (self.hasLForcedBuyInEnterTime) {
     [output appendFormat:@"%@%@: %@\n", indent, @"lForcedBuyInEnterTime", [NSNumber numberWithLongLong:self.lForcedBuyInEnterTime]];
   }
+  if (self.hasLActionMultiple) {
+    [output appendFormat:@"%@%@: %@\n", indent, @"lActionMultiple", [NSNumber numberWithLongLong:self.lActionMultiple]];
+  }
   [self.unknownFields writeDescriptionTo:output withIndent:indent];
 }
 - (BOOL) isEqual:(id)other {
@@ -4161,8 +4179,8 @@ static BullUserGameInfoNet* defaultBullUserGameInfoNetInstance = nil;
       (!self.hasLBuyinClubId || self.lBuyinClubId == otherMessage.lBuyinClubId) &&
       self.hasIUserHandId == otherMessage.hasIUserHandId &&
       (!self.hasIUserHandId || self.iUserHandId == otherMessage.iUserHandId) &&
-      self.hasLPlacingEnterTime == otherMessage.hasLPlacingEnterTime &&
-      (!self.hasLPlacingEnterTime || self.lPlacingEnterTime == otherMessage.lPlacingEnterTime) &&
+      self.hasLStateEnterTime == otherMessage.hasLStateEnterTime &&
+      (!self.hasLStateEnterTime || self.lStateEnterTime == otherMessage.lStateEnterTime) &&
       [self.vInPlacingCardsArray isEqualToArray:otherMessage.vInPlacingCardsArray] &&
       self.hasBWaitingBuyinConfirmation == otherMessage.hasBWaitingBuyinConfirmation &&
       (!self.hasBWaitingBuyinConfirmation || self.bWaitingBuyinConfirmation == otherMessage.bWaitingBuyinConfirmation) &&
@@ -4186,6 +4204,8 @@ static BullUserGameInfoNet* defaultBullUserGameInfoNetInstance = nil;
       (!self.hasBInForcedBuyIn || self.bInForcedBuyIn == otherMessage.bInForcedBuyIn) &&
       self.hasLForcedBuyInEnterTime == otherMessage.hasLForcedBuyInEnterTime &&
       (!self.hasLForcedBuyInEnterTime || self.lForcedBuyInEnterTime == otherMessage.lForcedBuyInEnterTime) &&
+      self.hasLActionMultiple == otherMessage.hasLActionMultiple &&
+      (!self.hasLActionMultiple || self.lActionMultiple == otherMessage.lActionMultiple) &&
       (self.unknownFields == otherMessage.unknownFields || (self.unknownFields != nil && [self.unknownFields isEqual:otherMessage.unknownFields]));
 }
 - (NSUInteger) hash {
@@ -4226,8 +4246,8 @@ static BullUserGameInfoNet* defaultBullUserGameInfoNetInstance = nil;
   if (self.hasIUserHandId) {
     hashCode = hashCode * 31 + [[NSNumber numberWithInteger:self.iUserHandId] hash];
   }
-  if (self.hasLPlacingEnterTime) {
-    hashCode = hashCode * 31 + [[NSNumber numberWithLongLong:self.lPlacingEnterTime] hash];
+  if (self.hasLStateEnterTime) {
+    hashCode = hashCode * 31 + [[NSNumber numberWithLongLong:self.lStateEnterTime] hash];
   }
   [self.vInPlacingCardsArray enumerateObjectsUsingBlock:^(id obj, NSUInteger idx, BOOL *stop) {
     hashCode = hashCode * 31 + [obj longValue];
@@ -4264,6 +4284,9 @@ static BullUserGameInfoNet* defaultBullUserGameInfoNetInstance = nil;
   }
   if (self.hasLForcedBuyInEnterTime) {
     hashCode = hashCode * 31 + [[NSNumber numberWithLongLong:self.lForcedBuyInEnterTime] hash];
+  }
+  if (self.hasLActionMultiple) {
+    hashCode = hashCode * 31 + [[NSNumber numberWithLongLong:self.lActionMultiple] hash];
   }
   hashCode = hashCode * 31 + [self.unknownFields hash];
   return hashCode;
@@ -4348,8 +4371,8 @@ static BullUserGameInfoNet* defaultBullUserGameInfoNetInstance = nil;
   if (other.hasIUserHandId) {
     [self setIUserHandId:other.iUserHandId];
   }
-  if (other.hasLPlacingEnterTime) {
-    [self setLPlacingEnterTime:other.lPlacingEnterTime];
+  if (other.hasLStateEnterTime) {
+    [self setLStateEnterTime:other.lStateEnterTime];
   }
   if (other.vInPlacingCardsArray.count > 0) {
     if (result.vInPlacingCardsArray == nil) {
@@ -4390,6 +4413,9 @@ static BullUserGameInfoNet* defaultBullUserGameInfoNetInstance = nil;
   }
   if (other.hasLForcedBuyInEnterTime) {
     [self setLForcedBuyInEnterTime:other.lForcedBuyInEnterTime];
+  }
+  if (other.hasLActionMultiple) {
+    [self setLActionMultiple:other.lActionMultiple];
   }
   [self mergeUnknownFields:other.unknownFields];
   return self;
@@ -4476,7 +4502,7 @@ static BullUserGameInfoNet* defaultBullUserGameInfoNetInstance = nil;
         break;
       }
       case 104: {
-        [self setLPlacingEnterTime:[input readInt64]];
+        [self setLStateEnterTime:[input readInt64]];
         break;
       }
       case 112: {
@@ -4525,6 +4551,10 @@ static BullUserGameInfoNet* defaultBullUserGameInfoNetInstance = nil;
       }
       case 200: {
         [self setLForcedBuyInEnterTime:[input readInt64]];
+        break;
+      }
+      case 208: {
+        [self setLActionMultiple:[input readInt64]];
         break;
       }
     }
@@ -4759,20 +4789,20 @@ static BullUserGameInfoNet* defaultBullUserGameInfoNetInstance = nil;
   result.iUserHandId = 0;
   return self;
 }
-- (BOOL) hasLPlacingEnterTime {
-  return result.hasLPlacingEnterTime;
+- (BOOL) hasLStateEnterTime {
+  return result.hasLStateEnterTime;
 }
-- (SInt64) lPlacingEnterTime {
-  return result.lPlacingEnterTime;
+- (SInt64) lStateEnterTime {
+  return result.lStateEnterTime;
 }
-- (BullUserGameInfoNetBuilder*) setLPlacingEnterTime:(SInt64) value {
-  result.hasLPlacingEnterTime = YES;
-  result.lPlacingEnterTime = value;
+- (BullUserGameInfoNetBuilder*) setLStateEnterTime:(SInt64) value {
+  result.hasLStateEnterTime = YES;
+  result.lStateEnterTime = value;
   return self;
 }
-- (BullUserGameInfoNetBuilder*) clearLPlacingEnterTime {
-  result.hasLPlacingEnterTime = NO;
-  result.lPlacingEnterTime = 0L;
+- (BullUserGameInfoNetBuilder*) clearLStateEnterTime {
+  result.hasLStateEnterTime = NO;
+  result.lStateEnterTime = 0L;
   return self;
 }
 - (PBAppendableArray *)vInPlacingCards {
@@ -4974,6 +5004,22 @@ static BullUserGameInfoNet* defaultBullUserGameInfoNetInstance = nil;
 - (BullUserGameInfoNetBuilder*) clearLForcedBuyInEnterTime {
   result.hasLForcedBuyInEnterTime = NO;
   result.lForcedBuyInEnterTime = 0L;
+  return self;
+}
+- (BOOL) hasLActionMultiple {
+  return result.hasLActionMultiple;
+}
+- (SInt64) lActionMultiple {
+  return result.lActionMultiple;
+}
+- (BullUserGameInfoNetBuilder*) setLActionMultiple:(SInt64) value {
+  result.hasLActionMultiple = YES;
+  result.lActionMultiple = value;
+  return self;
+}
+- (BullUserGameInfoNetBuilder*) clearLActionMultiple {
+  result.hasLActionMultiple = NO;
+  result.lActionMultiple = 0L;
   return self;
 }
 @end

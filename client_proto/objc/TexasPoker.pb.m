@@ -220,6 +220,9 @@ BOOL GAME_ROOM_MESSAGE_TYPEIsValidValue(GAME_ROOM_MESSAGE_TYPE value) {
     case GAME_ROOM_MESSAGE_TYPEGameRoomMessageBankLeaved:
     case GAME_ROOM_MESSAGE_TYPEGameRoomMessageBankEntrant:
     case GAME_ROOM_MESSAGE_TYPEGameRoomMessagePlayerBankBoomed:
+    case GAME_ROOM_MESSAGE_TYPEGameRoomMessageBullCallDealer:
+    case GAME_ROOM_MESSAGE_TYPEGameRoomMessageBullBet:
+    case GAME_ROOM_MESSAGE_TYPEGameRoomMessageBullPlaceCard:
       return YES;
     default:
       return NO;

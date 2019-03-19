@@ -18902,6 +18902,8 @@ static OfcGameRoomBaseInfo* defaultOfcGameRoomBaseInfoInstance = nil;
 @property SInt64 lRoomTimeLimit;
 @property SInt32 iRoomSeats;
 @property SInt32 iPlacingTimeUpperLimit;
+@property SInt32 iCallDealerTimeUpperLimit;
+@property SInt32 iBettingTimeUpperLimit;
 @property SInt32 bEnableJoker;
 @property SInt32 bBuyinControl;
 @property SInt32 bIpLimit;
@@ -19006,6 +19008,20 @@ static OfcGameRoomBaseInfo* defaultOfcGameRoomBaseInfoInstance = nil;
   hasIPlacingTimeUpperLimit_ = !!value_;
 }
 @synthesize iPlacingTimeUpperLimit;
+- (BOOL) hasICallDealerTimeUpperLimit {
+  return !!hasICallDealerTimeUpperLimit_;
+}
+- (void) setHasICallDealerTimeUpperLimit:(BOOL) value_ {
+  hasICallDealerTimeUpperLimit_ = !!value_;
+}
+@synthesize iCallDealerTimeUpperLimit;
+- (BOOL) hasIBettingTimeUpperLimit {
+  return !!hasIBettingTimeUpperLimit_;
+}
+- (void) setHasIBettingTimeUpperLimit:(BOOL) value_ {
+  hasIBettingTimeUpperLimit_ = !!value_;
+}
+@synthesize iBettingTimeUpperLimit;
 - (BOOL) hasBEnableJoker {
   return !!hasBEnableJoker_;
 }
@@ -19180,6 +19196,8 @@ static OfcGameRoomBaseInfo* defaultOfcGameRoomBaseInfoInstance = nil;
     self.lRoomTimeLimit = 0L;
     self.iRoomSeats = 0;
     self.iPlacingTimeUpperLimit = 0;
+    self.iCallDealerTimeUpperLimit = 0;
+    self.iBettingTimeUpperLimit = 0;
     self.bEnableJoker = 0;
     self.bBuyinControl = 0;
     self.bIpLimit = 0;
@@ -19272,74 +19290,80 @@ static BullGameRoomBaseInfo* defaultBullGameRoomBaseInfoInstance = nil;
   if (self.hasIPlacingTimeUpperLimit) {
     [output writeInt32:11 value:self.iPlacingTimeUpperLimit];
   }
+  if (self.hasICallDealerTimeUpperLimit) {
+    [output writeInt32:12 value:self.iCallDealerTimeUpperLimit];
+  }
+  if (self.hasIBettingTimeUpperLimit) {
+    [output writeInt32:13 value:self.iBettingTimeUpperLimit];
+  }
   if (self.hasBEnableJoker) {
-    [output writeInt32:12 value:self.bEnableJoker];
+    [output writeInt32:14 value:self.bEnableJoker];
   }
   if (self.hasBBuyinControl) {
-    [output writeInt32:13 value:self.bBuyinControl];
+    [output writeInt32:15 value:self.bBuyinControl];
   }
   if (self.hasBIpLimit) {
-    [output writeInt32:14 value:self.bIpLimit];
+    [output writeInt32:16 value:self.bIpLimit];
   }
   if (self.hasBGpsLimit) {
-    [output writeInt32:15 value:self.bGpsLimit];
+    [output writeInt32:17 value:self.bGpsLimit];
   }
   if (self.hasBLeagueSynced) {
-    [output writeInt32:16 value:self.bLeagueSynced];
+    [output writeInt32:18 value:self.bLeagueSynced];
   }
   if (self.hasLSyncedLeagueId) {
-    [output writeInt64:17 value:self.lSyncedLeagueId];
+    [output writeInt64:19 value:self.lSyncedLeagueId];
   }
   if (self.hasECreateRoomType) {
-    [output writeEnum:18 value:self.eCreateRoomType];
+    [output writeEnum:20 value:self.eCreateRoomType];
   }
   if (self.hasSSyncedLeagueName) {
-    [output writeString:19 value:self.sSyncedLeagueName];
+    [output writeString:21 value:self.sSyncedLeagueName];
   }
   if (self.hasSFromClubName) {
-    [output writeString:20 value:self.sFromClubName];
+    [output writeString:22 value:self.sFromClubName];
   }
   if (self.hasSFromClubUrl) {
-    [output writeString:21 value:self.sFromClubUrl];
+    [output writeString:23 value:self.sFromClubUrl];
   }
   if (self.hasSFromClubCreatorName) {
-    [output writeString:22 value:self.sFromClubCreatorName];
+    [output writeString:24 value:self.sFromClubCreatorName];
   }
   if (self.hasSFromClubCreatorId) {
-    [output writeInt64:23 value:self.sFromClubCreatorId];
+    [output writeInt64:25 value:self.sFromClubCreatorId];
   }
   if (self.hasBJoinedGame) {
-    [output writeInt32:24 value:self.bJoinedGame];
+    [output writeInt32:26 value:self.bJoinedGame];
   }
   if (self.hasBStartedGame) {
-    [output writeInt32:25 value:self.bStartedGame];
+    [output writeInt32:27 value:self.bStartedGame];
   }
   if (self.hasBPausedGame) {
-    [output writeInt32:26 value:self.bPausedGame];
+    [output writeInt32:28 value:self.bPausedGame];
   }
   if (self.hasLPauseBeginTimeStamp) {
-    [output writeInt64:27 value:self.lPauseBeginTimeStamp];
+    [output writeInt64:29 value:self.lPauseBeginTimeStamp];
   }
   if (self.hasStCreateUserBaseInfo) {
-    [output writeMessage:28 value:self.stCreateUserBaseInfo];
+    [output writeMessage:30 value:self.stCreateUserBaseInfo];
   }
   if (self.hasSFromMsg) {
-    [output writeString:29 value:self.sFromMsg];
+    [output writeString:31 value:self.sFromMsg];
   }
   if (self.hasIPlayerTakeSeat) {
-    [output writeInt32:30 value:self.iPlayerTakeSeat];
+    [output writeInt32:32 value:self.iPlayerTakeSeat];
   }
   if (self.hasBClosedGame) {
-    [output writeInt32:31 value:self.bClosedGame];
+    [output writeInt32:33 value:self.bClosedGame];
   }
   if (self.hasLMaxPoint) {
-    [output writeInt64:32 value:self.lMaxPoint];
+    [output writeInt64:34 value:self.lMaxPoint];
   }
   if (self.hasBEnableExitAnytime) {
-    [output writeInt32:33 value:self.bEnableExitAnytime];
+    [output writeInt32:35 value:self.bEnableExitAnytime];
   }
   if (self.hasLBottomNote) {
-    [output writeInt32:34 value:self.lBottomNote];
+    [output writeInt32:36 value:self.lBottomNote];
   }
   [self.unknownFields writeToCodedOutputStream:output];
 }
@@ -19383,74 +19407,80 @@ static BullGameRoomBaseInfo* defaultBullGameRoomBaseInfoInstance = nil;
   if (self.hasIPlacingTimeUpperLimit) {
     size_ += computeInt32Size(11, self.iPlacingTimeUpperLimit);
   }
+  if (self.hasICallDealerTimeUpperLimit) {
+    size_ += computeInt32Size(12, self.iCallDealerTimeUpperLimit);
+  }
+  if (self.hasIBettingTimeUpperLimit) {
+    size_ += computeInt32Size(13, self.iBettingTimeUpperLimit);
+  }
   if (self.hasBEnableJoker) {
-    size_ += computeInt32Size(12, self.bEnableJoker);
+    size_ += computeInt32Size(14, self.bEnableJoker);
   }
   if (self.hasBBuyinControl) {
-    size_ += computeInt32Size(13, self.bBuyinControl);
+    size_ += computeInt32Size(15, self.bBuyinControl);
   }
   if (self.hasBIpLimit) {
-    size_ += computeInt32Size(14, self.bIpLimit);
+    size_ += computeInt32Size(16, self.bIpLimit);
   }
   if (self.hasBGpsLimit) {
-    size_ += computeInt32Size(15, self.bGpsLimit);
+    size_ += computeInt32Size(17, self.bGpsLimit);
   }
   if (self.hasBLeagueSynced) {
-    size_ += computeInt32Size(16, self.bLeagueSynced);
+    size_ += computeInt32Size(18, self.bLeagueSynced);
   }
   if (self.hasLSyncedLeagueId) {
-    size_ += computeInt64Size(17, self.lSyncedLeagueId);
+    size_ += computeInt64Size(19, self.lSyncedLeagueId);
   }
   if (self.hasECreateRoomType) {
-    size_ += computeEnumSize(18, self.eCreateRoomType);
+    size_ += computeEnumSize(20, self.eCreateRoomType);
   }
   if (self.hasSSyncedLeagueName) {
-    size_ += computeStringSize(19, self.sSyncedLeagueName);
+    size_ += computeStringSize(21, self.sSyncedLeagueName);
   }
   if (self.hasSFromClubName) {
-    size_ += computeStringSize(20, self.sFromClubName);
+    size_ += computeStringSize(22, self.sFromClubName);
   }
   if (self.hasSFromClubUrl) {
-    size_ += computeStringSize(21, self.sFromClubUrl);
+    size_ += computeStringSize(23, self.sFromClubUrl);
   }
   if (self.hasSFromClubCreatorName) {
-    size_ += computeStringSize(22, self.sFromClubCreatorName);
+    size_ += computeStringSize(24, self.sFromClubCreatorName);
   }
   if (self.hasSFromClubCreatorId) {
-    size_ += computeInt64Size(23, self.sFromClubCreatorId);
+    size_ += computeInt64Size(25, self.sFromClubCreatorId);
   }
   if (self.hasBJoinedGame) {
-    size_ += computeInt32Size(24, self.bJoinedGame);
+    size_ += computeInt32Size(26, self.bJoinedGame);
   }
   if (self.hasBStartedGame) {
-    size_ += computeInt32Size(25, self.bStartedGame);
+    size_ += computeInt32Size(27, self.bStartedGame);
   }
   if (self.hasBPausedGame) {
-    size_ += computeInt32Size(26, self.bPausedGame);
+    size_ += computeInt32Size(28, self.bPausedGame);
   }
   if (self.hasLPauseBeginTimeStamp) {
-    size_ += computeInt64Size(27, self.lPauseBeginTimeStamp);
+    size_ += computeInt64Size(29, self.lPauseBeginTimeStamp);
   }
   if (self.hasStCreateUserBaseInfo) {
-    size_ += computeMessageSize(28, self.stCreateUserBaseInfo);
+    size_ += computeMessageSize(30, self.stCreateUserBaseInfo);
   }
   if (self.hasSFromMsg) {
-    size_ += computeStringSize(29, self.sFromMsg);
+    size_ += computeStringSize(31, self.sFromMsg);
   }
   if (self.hasIPlayerTakeSeat) {
-    size_ += computeInt32Size(30, self.iPlayerTakeSeat);
+    size_ += computeInt32Size(32, self.iPlayerTakeSeat);
   }
   if (self.hasBClosedGame) {
-    size_ += computeInt32Size(31, self.bClosedGame);
+    size_ += computeInt32Size(33, self.bClosedGame);
   }
   if (self.hasLMaxPoint) {
-    size_ += computeInt64Size(32, self.lMaxPoint);
+    size_ += computeInt64Size(34, self.lMaxPoint);
   }
   if (self.hasBEnableExitAnytime) {
-    size_ += computeInt32Size(33, self.bEnableExitAnytime);
+    size_ += computeInt32Size(35, self.bEnableExitAnytime);
   }
   if (self.hasLBottomNote) {
-    size_ += computeInt32Size(34, self.lBottomNote);
+    size_ += computeInt32Size(36, self.lBottomNote);
   }
   size_ += self.unknownFields.serializedSize;
   memoizedSerializedSize = size_;
@@ -19519,6 +19549,12 @@ static BullGameRoomBaseInfo* defaultBullGameRoomBaseInfoInstance = nil;
   }
   if (self.hasIPlacingTimeUpperLimit) {
     [output appendFormat:@"%@%@: %@\n", indent, @"iPlacingTimeUpperLimit", [NSNumber numberWithInteger:self.iPlacingTimeUpperLimit]];
+  }
+  if (self.hasICallDealerTimeUpperLimit) {
+    [output appendFormat:@"%@%@: %@\n", indent, @"iCallDealerTimeUpperLimit", [NSNumber numberWithInteger:self.iCallDealerTimeUpperLimit]];
+  }
+  if (self.hasIBettingTimeUpperLimit) {
+    [output appendFormat:@"%@%@: %@\n", indent, @"iBettingTimeUpperLimit", [NSNumber numberWithInteger:self.iBettingTimeUpperLimit]];
   }
   if (self.hasBEnableJoker) {
     [output appendFormat:@"%@%@: %@\n", indent, @"bEnableJoker", [NSNumber numberWithInteger:self.bEnableJoker]];
@@ -19625,6 +19661,10 @@ static BullGameRoomBaseInfo* defaultBullGameRoomBaseInfoInstance = nil;
       (!self.hasIRoomSeats || self.iRoomSeats == otherMessage.iRoomSeats) &&
       self.hasIPlacingTimeUpperLimit == otherMessage.hasIPlacingTimeUpperLimit &&
       (!self.hasIPlacingTimeUpperLimit || self.iPlacingTimeUpperLimit == otherMessage.iPlacingTimeUpperLimit) &&
+      self.hasICallDealerTimeUpperLimit == otherMessage.hasICallDealerTimeUpperLimit &&
+      (!self.hasICallDealerTimeUpperLimit || self.iCallDealerTimeUpperLimit == otherMessage.iCallDealerTimeUpperLimit) &&
+      self.hasIBettingTimeUpperLimit == otherMessage.hasIBettingTimeUpperLimit &&
+      (!self.hasIBettingTimeUpperLimit || self.iBettingTimeUpperLimit == otherMessage.iBettingTimeUpperLimit) &&
       self.hasBEnableJoker == otherMessage.hasBEnableJoker &&
       (!self.hasBEnableJoker || self.bEnableJoker == otherMessage.bEnableJoker) &&
       self.hasBBuyinControl == otherMessage.hasBBuyinControl &&
@@ -19707,6 +19747,12 @@ static BullGameRoomBaseInfo* defaultBullGameRoomBaseInfoInstance = nil;
   }
   if (self.hasIPlacingTimeUpperLimit) {
     hashCode = hashCode * 31 + [[NSNumber numberWithInteger:self.iPlacingTimeUpperLimit] hash];
+  }
+  if (self.hasICallDealerTimeUpperLimit) {
+    hashCode = hashCode * 31 + [[NSNumber numberWithInteger:self.iCallDealerTimeUpperLimit] hash];
+  }
+  if (self.hasIBettingTimeUpperLimit) {
+    hashCode = hashCode * 31 + [[NSNumber numberWithInteger:self.iBettingTimeUpperLimit] hash];
   }
   if (self.hasBEnableJoker) {
     hashCode = hashCode * 31 + [[NSNumber numberWithInteger:self.bEnableJoker] hash];
@@ -19853,6 +19899,12 @@ static BullGameRoomBaseInfo* defaultBullGameRoomBaseInfoInstance = nil;
   if (other.hasIPlacingTimeUpperLimit) {
     [self setIPlacingTimeUpperLimit:other.iPlacingTimeUpperLimit];
   }
+  if (other.hasICallDealerTimeUpperLimit) {
+    [self setICallDealerTimeUpperLimit:other.iCallDealerTimeUpperLimit];
+  }
+  if (other.hasIBettingTimeUpperLimit) {
+    [self setIBettingTimeUpperLimit:other.iBettingTimeUpperLimit];
+  }
   if (other.hasBEnableJoker) {
     [self setBEnableJoker:other.bEnableJoker];
   }
@@ -19988,75 +20040,83 @@ static BullGameRoomBaseInfo* defaultBullGameRoomBaseInfoInstance = nil;
         break;
       }
       case 96: {
-        [self setBEnableJoker:[input readInt32]];
+        [self setICallDealerTimeUpperLimit:[input readInt32]];
         break;
       }
       case 104: {
-        [self setBBuyinControl:[input readInt32]];
+        [self setIBettingTimeUpperLimit:[input readInt32]];
         break;
       }
       case 112: {
-        [self setBIpLimit:[input readInt32]];
+        [self setBEnableJoker:[input readInt32]];
         break;
       }
       case 120: {
-        [self setBGpsLimit:[input readInt32]];
+        [self setBBuyinControl:[input readInt32]];
         break;
       }
       case 128: {
-        [self setBLeagueSynced:[input readInt32]];
+        [self setBIpLimit:[input readInt32]];
         break;
       }
       case 136: {
-        [self setLSyncedLeagueId:[input readInt64]];
+        [self setBGpsLimit:[input readInt32]];
         break;
       }
       case 144: {
+        [self setBLeagueSynced:[input readInt32]];
+        break;
+      }
+      case 152: {
+        [self setLSyncedLeagueId:[input readInt64]];
+        break;
+      }
+      case 160: {
         CREATE_ROOM_TYPE value = (CREATE_ROOM_TYPE)[input readEnum];
         if (CREATE_ROOM_TYPEIsValidValue(value)) {
           [self setECreateRoomType:value];
         } else {
-          [unknownFields mergeVarintField:18 value:value];
+          [unknownFields mergeVarintField:20 value:value];
         }
         break;
       }
-      case 154: {
+      case 170: {
         [self setSSyncedLeagueName:[input readString]];
         break;
       }
-      case 162: {
+      case 178: {
         [self setSFromClubName:[input readString]];
         break;
       }
-      case 170: {
+      case 186: {
         [self setSFromClubUrl:[input readString]];
         break;
       }
-      case 178: {
+      case 194: {
         [self setSFromClubCreatorName:[input readString]];
         break;
       }
-      case 184: {
+      case 200: {
         [self setSFromClubCreatorId:[input readInt64]];
         break;
       }
-      case 192: {
+      case 208: {
         [self setBJoinedGame:[input readInt32]];
         break;
       }
-      case 200: {
+      case 216: {
         [self setBStartedGame:[input readInt32]];
         break;
       }
-      case 208: {
+      case 224: {
         [self setBPausedGame:[input readInt32]];
         break;
       }
-      case 216: {
+      case 232: {
         [self setLPauseBeginTimeStamp:[input readInt64]];
         break;
       }
-      case 226: {
+      case 242: {
         UserBaseInfoNetBuilder* subBuilder = [UserBaseInfoNet builder];
         if (self.hasStCreateUserBaseInfo) {
           [subBuilder mergeFrom:self.stCreateUserBaseInfo];
@@ -20065,27 +20125,27 @@ static BullGameRoomBaseInfo* defaultBullGameRoomBaseInfoInstance = nil;
         [self setStCreateUserBaseInfo:[subBuilder buildPartial]];
         break;
       }
-      case 234: {
+      case 250: {
         [self setSFromMsg:[input readString]];
         break;
       }
-      case 240: {
+      case 256: {
         [self setIPlayerTakeSeat:[input readInt32]];
         break;
       }
-      case 248: {
+      case 264: {
         [self setBClosedGame:[input readInt32]];
         break;
       }
-      case 256: {
+      case 272: {
         [self setLMaxPoint:[input readInt64]];
         break;
       }
-      case 264: {
+      case 280: {
         [self setBEnableExitAnytime:[input readInt32]];
         break;
       }
-      case 272: {
+      case 288: {
         [self setLBottomNote:[input readInt32]];
         break;
       }
@@ -20266,6 +20326,38 @@ static BullGameRoomBaseInfo* defaultBullGameRoomBaseInfoInstance = nil;
 - (BullGameRoomBaseInfoBuilder*) clearIPlacingTimeUpperLimit {
   result.hasIPlacingTimeUpperLimit = NO;
   result.iPlacingTimeUpperLimit = 0;
+  return self;
+}
+- (BOOL) hasICallDealerTimeUpperLimit {
+  return result.hasICallDealerTimeUpperLimit;
+}
+- (SInt32) iCallDealerTimeUpperLimit {
+  return result.iCallDealerTimeUpperLimit;
+}
+- (BullGameRoomBaseInfoBuilder*) setICallDealerTimeUpperLimit:(SInt32) value {
+  result.hasICallDealerTimeUpperLimit = YES;
+  result.iCallDealerTimeUpperLimit = value;
+  return self;
+}
+- (BullGameRoomBaseInfoBuilder*) clearICallDealerTimeUpperLimit {
+  result.hasICallDealerTimeUpperLimit = NO;
+  result.iCallDealerTimeUpperLimit = 0;
+  return self;
+}
+- (BOOL) hasIBettingTimeUpperLimit {
+  return result.hasIBettingTimeUpperLimit;
+}
+- (SInt32) iBettingTimeUpperLimit {
+  return result.iBettingTimeUpperLimit;
+}
+- (BullGameRoomBaseInfoBuilder*) setIBettingTimeUpperLimit:(SInt32) value {
+  result.hasIBettingTimeUpperLimit = YES;
+  result.iBettingTimeUpperLimit = value;
+  return self;
+}
+- (BullGameRoomBaseInfoBuilder*) clearIBettingTimeUpperLimit {
+  result.hasIBettingTimeUpperLimit = NO;
+  result.iBettingTimeUpperLimit = 0;
   return self;
 }
 - (BOOL) hasBEnableJoker {
