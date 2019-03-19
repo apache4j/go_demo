@@ -107,6 +107,16 @@ message OfcGameRoomPushMsgResponse {
     required int32 iErrorCode = 1;
 };
 
+// Bull房间状态改变消息推送
+message BullGameRoomStateChangePushRequest {
+    required int64 uuid = 1;
+    optional SCBullGameRoomStateChange stSCBullGameRoomStateChange = 2;
+};
+
+message BullGameRoomStateChangePushResponse {
+    required int32 iErrorCode = 1;
+};
+
 // 推送加勒比房间系统消息
 message CrbGameRoomPushMsgRequest {
     required int64 uuid = 1;
@@ -153,6 +163,16 @@ message OfcGameRoomStateChangePushRequest {
 };
 
 message OfcGameRoomStateChangePushResponse {
+    required int32 iErrorCode = 1;
+};
+
+// 推送Bull房间系统消息
+message BullGameRoomPushMsgRequest {
+    required int64 uuid = 1;
+    repeated BullGameRoomPushMsg vPushMsgs = 2;
+};
+
+message BullGameRoomPushMsgResponse {
     required int32 iErrorCode = 1;
 };
 
@@ -355,6 +375,7 @@ service MsgService {
     rpc pushOfcGameRoomStateChange(OfcGameRoomStateChangePushRequest) returns (OfcGameRoomStateChangePushResponse);
     rpc pushCrbGameRoomStateChange(CrbGameRoomStateChangePushRequest) returns (CrbGameRoomStateChangePushResponse);
     rpc pushCowBoyGameRoomStateChange(CowBoyGameRoomStateChangePushRequest) returns (CowBoyGameRoomStateChangePushResponse);
+    rpc pushBullGameRoomStateChange(BullGameRoomStateChangePushRequest) returns (BullGameRoomStateChangePushResponse);
 
     rpc pushUseItemPushMsg(UseItemPushMsgRequest) returns (UseItemPushMsgResponse);
     rpc pushBuyinControlMsg(BuyinControlMsgRequest) returns (BuyinControlMsgResponse);
@@ -363,6 +384,7 @@ service MsgService {
     rpc pushOfcGameRoomPushMsg(OfcGameRoomPushMsgRequest) returns (OfcGameRoomPushMsgResponse);
     rpc pushCrbGameRoomPushMsg(CrbGameRoomPushMsgRequest) returns (CrbGameRoomPushMsgResponse);
     rpc pushCowBoyGameRoomPushMsg(CowBoyGameRoomPushMsgRequest) returns (CowBoyGameRoomPushMsgResponse);
+    rpc pushBullGameRoomPushMsg(BullGameRoomPushMsgRequest) returns (BullGameRoomPushMsgResponse);
 
     rpc getLastGameHandID(GetLastGameHandIDRequest) returns (GetLastGameHandIDResponse);
 
