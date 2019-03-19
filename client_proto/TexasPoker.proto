@@ -1541,6 +1541,7 @@ message CSCreateQuickGameRoom{
     optional int32 bPaidStart = 26;                             //是否付费开局，默认0是不付费，1付费
     optional int32 bForceShowCard=27;                           //默认为0,不开启  1开启强制亮牌模式   (短牌局用)
     optional int32 bFullAllIn=28;                               //默认为0,不开启  1开启全下或弃牌模式   (短牌局用)
+    optional int32 iVPIPlimit=29;                               //入池率限制。0是不限制，30表示30%入池率限制
 };
 
 message SCCreateQuickGameRoomRsp{
