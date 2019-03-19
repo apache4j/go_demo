@@ -562,6 +562,7 @@ enum GAME_ROOM_TYPE{
     GAME_ROOM_SHORT_DECK_INSURANCE = 11;          //短牌保险
     GAME_ROOM_CRB = 12;                           //加勒比海
     GAME_ROOM_COW_BOY = 13;                       //德州牛仔
+    GAME_ROOM_BULL = 14;                          //牛牛(BULL)牌局
 };
 
 // [牌局类型]
@@ -682,6 +683,46 @@ message OfcGameRoomBaseInfo {
     optional int64 lMaxPoint = 35;                              // 房间最大分值
     optional int32 bEnableExitAnytime = 36;                     // 是否开启提前退出功能
     optional int32 bPaidStart = 37;                             // 是否付费开局，默认0是不付费，1付费
+};
+
+// BULL房间基本属性
+message BullGameRoomBaseInfo {
+    required int64 lBullGameRoomId = 1;                         // 房间 ID
+    required int64 lCreateTime = 2;                             // 创建房间时间时间戳，毫秒
+    required int64 lStartTime = 3;                              // 开始游戏时间时间戳，毫秒
+    //  以下字段为创建时需赋值>
+    required string sRoomName = 4;                              // 房间名称
+    optional int64 lChatRoomId = 5;                             // 房间来源的群组 ID
+    optional int64 lPoint = 6;                                  // 分值，分值x倍数x100=固定带入量
+    optional int64 lBuyInMultiple = 7;                          // 带入倍数，分值x带入倍数x100=固定带入量
+    optional int64 lMinimumToContinue = 8;                      // 最低入局分
+    optional int64 lRoomTimeLimit = 9;                          // 牌局时间上限，秒
+    optional int32 iRoomSeats = 10;                             // 座位数
+    optional int32 iPlacingTimeUpperLimit = 11;                 // 摆牌时间上限
+    optional int32 bEnableJoker = 12;                           // 是否开启癞子模式
+    optional int32 bBuyinControl = 13;                          // 是否开启控制玩家带入
+    optional int32 bIpLimit = 14;                               // 是否开启 IP 限制
+    optional int32 bGpsLimit = 15;                              // 是否开启 GPS 限制
+    optional int32 bLeagueSynced = 16;                          // 是否同步到联盟
+    optional int64 lSyncedLeagueId = 17;                        // 已同步的联盟 ID
+    optional CREATE_ROOM_TYPE eCreateRoomType = 18;             // 房间创建来源类型
+    //  <以上字段为创建时需赋值
+    optional string sSyncedLeagueName = 19;                     // 已同步的联盟名称
+    optional string sFromClubName = 20;                         // 房间所属俱乐部名称
+    optional string sFromClubUrl = 21;                          // 房间所属俱乐部头像
+    optional string sFromClubCreatorName = 22;                  // 房间所属俱乐部创建者名称
+    optional int64 sFromClubCreatorId = 23;                     // 房间所属俱乐部创建者 ID
+    optional int32 bJoinedGame = 24;                            // 房间是否与玩家本人相关
+    optional int32 bStartedGame = 25;                           // 房间是否已开始
+    optional int32 bPausedGame = 26;                            // 房间是否已暂停
+    optional int64 lPauseBeginTimeStamp = 27;                   // 房间进入暂停状态的时间戳，毫秒
+    optional UserBaseInfoNet stCreateUserBaseInfo = 28;         // 创建玩家信息
+    optional string sFromMsg = 29;                              // 房间来源信息
+    optional int32 iPlayerTakeSeat = 30;                        // 已入座玩家数
+    optional int32 bClosedGame = 31;                            // 房间是否已结束
+    optional int64 lMaxPoint = 32;                              // 房间最大分值
+    optional int32 bEnableExitAnytime = 33;                     // 是否开启提前退出功能
+    optional int32 lBottomNote = 34;                            // 底注
 };
 
 // 大菠萝房间游戏模式

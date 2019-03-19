@@ -1,0 +1,153 @@
+// See README.txt for information and build instructions.
+
+import "client_proto/TexasPokerHttpBillBull.proto";
+import "client_proto/TexasPokerCommon.proto";
+
+package texaspoker;
+
+option java_package = "com.texaspoker.moment";
+option java_outer_classname = "TexasPokerBullBillService";
+
+
+// 拉取进行中的牌局信息
+message GetBullRoomInfoRequest{
+    required int64 lBillID = 1;                                     // 要获取的账单ID
+    optional int64 uuid = 2;                                        // 要获取的玩家UUID
+};
+
+message GetBullRoomInfoResponse{
+    required int32 iErrorCode = 1;                                  // 内部唯一标识，未注册填0
+    optional BullBillBaseInfoNet stBullBillBaseInfoNet = 2;         // 返回值
+};
+
+// 拉取进行中的牌局信息
+message GetBullRoomBaseInfoRequest{
+    required int64 uuid = 1;                                        // 玩家UUID
+    required int64 lBillID = 2;                                     // 要获取的账单ID
+};
+
+message GetBullRoomBaseInfoResponse{
+    required int32 iErrorCode = 1;                                  // 内部唯一标识，未注册填0
+    optional BullBillBaseInfoNet stBullBillBaseInfoNet = 2;         // 返回值
+};
+
+// 拉取已结束的牌局信息
+message GetBullBillInfoRequest{
+    required int64 lBillID = 1;                                     // 要获取的账单ID
+    optional int64 uuid = 2;                                        // 要获取的玩家UUID
+};
+
+message GetBullBillInfoResponse{
+    required int32 iErrorCode = 1;                                  // 内部唯一标识，未注册填0
+    optional BullBillBaseInfoNet stBullBillBaseInfoNet = 2;         // 返回值
+};
+
+// 拉取已结束的牌局信息
+message GetBullBillBaseInfoRequest{
+    required int64 uuid = 1;                                        // 玩家UUID
+    required int64 lBillID = 2;                                     // 要获取的账单ID
+};
+
+message GetBullBillBaseInfoResponse{
+    required int32 iErrorCode = 1;                                  // 内部唯一标识，未注册填0
+    optional BullBillBaseInfoNet stBullBillBaseInfoNet = 2;         // 返回值
+};
+
+//创建账单
+message CreateBullBillInfoRequest{
+    required int64 uuid = 1;                                        // 创建人UUID
+    required int64 lBillID = 2;                                     // 创建的账单Id
+    optional BullGameRoomBaseInfo stBullGameRoomBaseInfo = 3;       // Bull账单详情
+};
+
+message CreateBullBillInfoResponse{
+    required int32 iErrorCode = 1;                                  // 内部唯一标识，未注册填0
+};
+
+
+//改变某个房间的某个用户的购买筹码的值
+message BuyStackInBullRoomRequest{
+    required int64 uuid = 1;                                        // 玩家UUID
+    required int64 lBillID = 2;                                     // 账单ID
+    required int64 lChangeStacks = 3;                               // 变更后的买入
+    required int64 lClubID = 4;                                     // 买入归属俱乐部
+    required string sClubName = 5;                                  // 买入归属俱乐部名称
+};
+
+message BuyStackInBullRoomResponse{
+    required int32 iErrorCode = 1;                                  //内部唯一标识，未注册填0
+};
+
+//改变某个房间的某个用户的总筹码至
+message SetFinalStacksInBullRoomRequest{
+    required int64 uuid = 1;
+    required int64 lBillID = 2;
+    required int64 lStacks = 3;
+};
+
+message SetFinalStacksInBullRoomResponse{
+    required int32 iErrorCode = 1;                                  //内部唯一标识，未注册填0
+};
+
+//结束牌局 设置标志
+message SetBullGameOverTagRequest{
+    required int64 lBillID =  1;                                    // 账单Id
+    required int64 lMaxPoint = 2;                                   // 本局中单手的最大分值
+    required int64 lTotalgamenum = 3;                               // 总手数
+};
+
+message SetBullGameOverTagResponse{
+    required int32 iErrorCode = 1;                                  // 内部唯一标识，未注册填0
+};
+
+//获取某人的账单ID，分页拉取
+message LoadBullBillIDsByUuidRequest{
+    required int64 uuid = 1;
+    required int64 lNewestTime = 2;
+    required int32 iNums = 3;
+    required int64 lClubID = 4;
+};
+
+message LoadBullBillIDsByUuidResponse{
+    required int32 iErrorCode = 1;                                  // 内部唯一标识，未注册填0
+    repeated int64 vBillIDs = 2;                                    // 账单ID
+};
+
+//牌局结束，返回账单接口,账单服负责返回玩家金币
+message FinishBullGameRoomAndReturnRequest{
+    required int64 lBillID = 1;                                     // 要返B的牌局
+};
+
+message FinishBullGameRoomAndReturnResponse{
+    required int32 iErrorCode = 1;                                  // 内部唯一标识，未注册填0
+};
+
+message GetAllPlayerUuidsByRoomIdRequest{
+    required int64 lBullRoomId = 1;                                 // 房间号
+}
+
+message GetAllPlayerUuidsByRoomIdResponse{
+    required int32 iErrorCode = 1;                                  // 内部唯一标识，未注册填0
+    repeated int64 vUuids = 2;                                      // 玩家UUID
+}
+
+service BullBillService {
+    rpc getBullRoomInfo(GetBullRoomInfoRequest) returns (GetBullRoomInfoResponse);                                          // 拉取进行中的牌局信息 不包含来源俱乐部相关信息
+    rpc getBullRoomBaseInfo(GetBullRoomBaseInfoRequest) returns (GetBullRoomBaseInfoResponse);                              // 拉取进行中的牌局信息 完整信息
+
+    rpc getBullBillInfo(GetBullBillInfoRequest) returns (GetBullBillInfoResponse);                                          // 拉取已结束的牌局信息 不包含来源俱乐部相关信息
+    rpc getBullBillBaseInfo(GetBullBillBaseInfoRequest) returns (GetBullBillBaseInfoResponse);                              // 拉取已结束的牌局信息 完整信息
+
+    rpc createBullBillInfo(CreateBullBillInfoRequest) returns (CreateBullBillInfoResponse);                                 // 初始化创建一个Bull账单
+    rpc buyStackInBullRoom(BuyStackInBullRoomRequest) returns (BuyStackInBullRoomResponse);                                 // 在房间中买入
+
+    rpc setFinalStacksInBullRoom(SetFinalStacksInBullRoomRequest) returns (SetFinalStacksInBullRoomResponse);               // 每手结束后设置房间内玩家筹码
+
+    rpc finishBullGameRoomAndReturn(FinishBullGameRoomAndReturnRequest) returns (FinishBullGameRoomAndReturnResponse);      // 结束前调用 返还筹码 转化为德扑币
+    rpc setBullGameOverTag(SetBullGameOverTagRequest) returns (SetBullGameOverTagResponse);                                 // 设置已经结束标示, 并入库最大分值、总手数
+
+    rpc loadBillIDsByUuid(LoadBullBillIDsByUuidRequest) returns (LoadBullBillIDsByUuidResponse);
+    rpc getAllPlayerUuidsByRoomId (GetAllPlayerUuidsByRoomIdRequest) returns (GetAllPlayerUuidsByRoomIdResponse);        // 获取房间内 所有参与过牌局的玩家的uuid
+};
+
+option java_generic_services = true;

@@ -1198,6 +1198,7 @@ message BuyinControlMsg{
     optional int64 lBuyinTime = 13;                                     //发起买入请求的时间
     optional OfcGameRoomBaseInfo stOfcGameRoomBaseInfo = 14;            // 大菠萝房间基本属性
     optional CrbGameRoomBaseInfo stCrbGameRoomBaseInfo = 15;            //加勒比房间基本属性
+    optional BullGameRoomBaseInfo stBullGameRoomBaseInfo = 16;          //牛牛房间基本属性
 };
 
 //下发牌局房间相关消息
@@ -1997,6 +1998,8 @@ message SCGetFrontPageInfoV4Rsp{
     repeated OfcQuickGameRoomInfo vOfcQuickGameRoomInfo = 9;                //大菠萝快速房间基本属性
     repeated CrbGameRoomBaseInfo vCrbGameRoomBaseInfo = 10;                 //加勒比房间基本属性
     repeated CowBoyGameRoomBaseInfo vCowBoyGameRoomBaseInfo = 11;           //德州牛仔房间基本属性
+    repeated BullGameRoomBaseInfo vBullGameRoomBaseInfo = 12;               //牛牛房间基本属性
+    repeated BullQuickGameRoomInfo vBullQuickGameRoomInfo = 13;             //牛牛快速房间基本属性
 };
 
 message OfcQuickGameRoomInfo {
@@ -2004,6 +2007,13 @@ message OfcQuickGameRoomInfo {
     required OfcGameRoomBaseInfo stOfcGameRoomBaseInfo = 2;             // 大菠萝房间基本属性
     optional string sCryptCode = 3;                                     // 快速码
     optional QUICK_GAME_ROOM_STATUS eQuickGameRoomStatus = 4;           // 大菠萝房间是否已开始
+};
+
+message BullQuickGameRoomInfo {
+    required ChatRoomInfo stChatRoomInfo = 1;                           // 来源聊天室的基本信息
+    required BullGameRoomBaseInfo stBullGameRoomBaseInfo = 2;           // 房间基本属性
+    optional string sCryptCode = 3;                                     // 快速码
+    optional QUICK_GAME_ROOM_STATUS eQuickGameRoomStatus = 4;           // 房间是否已开始
 };
 
 //通过牌局ID获取牌局信息

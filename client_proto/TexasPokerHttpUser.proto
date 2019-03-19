@@ -140,6 +140,14 @@ message UserStatisticsInfoNetOfc {
     required int64 lHandsCount = 4;                     // 总手数，对应界面中“手数”
 };
 
+// 个人Bull牌局的战绩统计相关信息
+message UserStatisticsInfoNetBull {
+    required UNIT_OF_DAYS_TYPE eUnitOfDaysType = 1;     // 本组数据对应的时间范围单位，当前仅分为1/7/30三档
+    required int64 lGamesCount = 2;                     // 总局数，对应界面中“局数”
+    required int64 lProfitTotally = 3;                  // 盈利，对应界面中“盈亏”
+    required int64 lHandsCount = 4;                     // 总手数，对应界面中“手数”
+};
+
 //[玩家成就结构体]
 message AchievementInfoNet{
     required int32 iAchievementID=1;                        //成就ID
@@ -154,6 +162,7 @@ message UserInfoNetV4 {
     repeated UserStatisticsInfoNetNormals stUserStatisticsInfoNetNormals = 2;           // 个人普通牌局相应类型生涯数据数组，一次性包含1/7/30日的部分，请以UNIT_OF_DAYS_TYPE区分
     repeated UserStatisticsInfoNetTournaments stUserStatisticsInfoNetTournaments = 3;   // 个人锦标赛相应类型生涯数据，会根据所需牌局类型，包含一种或全部类型的锦标赛生涯总战绩数据
     repeated UserStatisticsInfoNetOfc stUserStatisticsInfoNetOfc = 4;                   // 个人大菠萝牌局相应类型生涯数据数组，一次性包含1/7/30日的部分，请以UNIT_OF_DAYS_TYPE区分
+    repeated UserStatisticsInfoNetBull stUserStatisticsInfoNetBull = 5;                 // 个人Bull牌局相应类型生涯数据数组，一次性包含1/7/30日的部分，请以UNIT_OF_DAYS_TYPE区分
 };
 
 //获取用户基本信息

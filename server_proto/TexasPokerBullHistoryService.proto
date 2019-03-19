@@ -1,0 +1,117 @@
+// See README.txt for information and build instructions.
+
+import "client_proto/TexasPokerBull.proto";
+import "server_proto/TexasPokerServiceData.proto";
+
+package texaspoker;
+
+option java_package = "com.texaspoker.moment";
+option java_outer_classname = "TexasPokerBullHistoryService";
+
+
+//获取bull上级回顾
+message ResultInfoByIDRequest{
+    optional int64 uuid=1;                                      //获取战绩的用户
+    optional int64 lRoomID=2;                                   //牌局ID
+    optional int64 lHandID=3;                                   //手数ID
+};
+
+message ResultInfoByIDResponse{
+    optional int32 iErrorCode = 1;                              //0，成功，1失败
+    optional PokerBullHandResult stPokerBullHandResult = 2;     //牌局战报
+};
+
+
+//获取bull一局所有手
+message AllResultInfosByGameIDRequest{
+    optional int64 uuid=1;                                      //获取战绩的用户
+    optional int64 lGameID=2;                                   //牌局ID
+};
+
+message AllResultInfosByGameIDResponse{
+    optional int32 iErrorCode = 1;                              //0，成功，1失败
+    optional int64 uuid=2;                                      //获取战绩的用户
+    optional int64 lGameID=3;                                   //牌局ID
+    repeated int64 vHandIDs=4;                                  //手术ID
+};
+
+//保存牌谱,或重命名
+message SavePokerBullHistoryRequest{
+    optional int64 lSaveUuid=1;                                 //牌局主人ID
+    optional int64 lRoomID=2;                                   //牌局ID
+    optional int64 lHandID=3;                                   //手ID
+    optional string sPokerHistoryName=4;                        //要修改的牌谱名称
+    optional SERVICE_LANGUAGE_TYPE eLanguageType=5;             //中英文结构体
+};
+
+message SavePokerBullHistoryResponse{
+    optional int32 iErrorCode = 1;                              //0，成功，1失败
+    optional PokerBullHistoryInfo stPokerBullHistoryInfo = 2;   //返回牌谱
+};
+
+//获取牌谱
+message PokerBullHistoryRequest{
+    optional int64 lSaveUuid=1;                                 //牌局主人ID
+    optional int64 lRoomID=2;                                   //牌局ID
+    optional int64 lHandID=3;                                   //手ID
+    optional int32 bSaved=4;                                    //是否收藏过0:否;1:是
+    optional SERVICE_LANGUAGE_TYPE eLanguageType=5;             //中英文结构体
+};
+
+message PokerBullHistoryResponse{
+    optional int32 iErrorCode = 1;                              //0，成功，1失败
+    optional PokerBullHistoryInfo stPokerBullHistoryInfo = 2;   //返回牌谱
+};
+
+//给牌谱重新命名
+message ResetPokerBullHistoryNameRequest{
+    optional int64 lSaveUuid=1;                                 //牌局主人ID
+    optional int64 lRoomID=2;                                   //牌局ID
+    optional int64 lHandID=3;                                   //手ID
+    optional string sPokerHistoryName=4;                        //要修改的牌谱名称
+    optional int32 bSaved=5;                                    //是否收藏过0:否,1:是
+    optional SERVICE_LANGUAGE_TYPE eLanguageType=6;             //中英文结构体
+};
+
+message ResetPokerBullHistoryNameResponse{
+    optional int32 iErrorCode = 1;                              //0，成功，1失败
+    optional PokerBullHistoryInfo stPokerBullHistoryInfo = 2;   //返回牌谱
+};
+
+//解析牌谱的url来获得roomid,handid,saveUuid
+message ParsePokerBullHistoryUrlRequest{
+    optional string sUrl=1;                                     //需要解析的url
+}
+
+message ParsePokerBullHistoryUrlResponse{
+    required int32 iErrorCode=1;
+    optional int64 lSaveUuid=2;                                 //牌局主人id
+    optional int64 lRoomID=3;                                   //牌局ID
+    optional int64 lHandID=4;                                   //手id
+}
+
+service PokerBullHistoryService {
+
+
+    //bull上局回顾
+    rpc getBullResultInfoByID(ResultInfoByIDRequest) returns (ResultInfoByIDResponse);
+
+    //bull本局所有手
+    rpc getAllResultInfosByGameID(AllResultInfosByGameIDRequest) returns (AllResultInfosByGameIDResponse);
+
+    //bull获取牌谱单手信息
+    rpc getPokerBullHistory(PokerBullHistoryRequest) returns (PokerBullHistoryResponse);
+
+    //bull保存牌谱
+    rpc SavePokerBullHistory(SavePokerBullHistoryRequest) returns (SavePokerBullHistoryResponse);
+
+    //bull解析牌谱播放URL
+    rpc ParsePokerHistoryUrl(ParsePokerBullHistoryUrlRequest) returns (ParsePokerBullHistoryUrlResponse);
+
+    //bull重命名牌谱名称
+    rpc ResetPokerBullHistoryName(ResetPokerBullHistoryNameRequest) returns (ResetPokerBullHistoryNameResponse);
+
+
+};
+
+option java_generic_services = true;

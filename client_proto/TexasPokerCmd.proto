@@ -381,6 +381,40 @@ enum TEXAS_CMD{
     Cmd_CSGetBankInfosByRoomId = 381;                   //查询房间中庄家的信息
     Cmd_CSCallBank = 382;                               //申请上庄,进入上庄队列
     Cmd_CSCancelCallBank = 383;                         //取消上庄排队
+    // 牛牛相关协议
+    Cmd_CSBullBuyBuyIn = 384;
+    Cmd_CSBullBuyinAction = 385;
+    Cmd_CSBullForceStandup = 386;
+    Cmd_CSBullPlaceCards = 387;
+    Cmd_CSBullUseDelayItem = 388;
+    Cmd_CSCancelBullGame = 389;
+    Cmd_CSCancelDelegateBullGameRoom = 390;
+    Cmd_CSCreateBullGameRoom = 391;
+    Cmd_CSCreateQuickBullGameRoom = 392;
+    Cmd_CSEndUpBullGame = 393;
+    Cmd_CSEnterBullGameRoom = 394;
+    Cmd_CSGetBullBillInfoByBillID = 395;
+    Cmd_CSGetBullBillInfoByRoomID = 396;
+    Cmd_CSGetBullBillInfos = 397;
+    Cmd_CSGetBullGameRoomBaseInfo = 398;
+    Cmd_CSGetBullGameRoomInfoByRoomId = 399;
+    Cmd_CSGetBullGameRoomLeagueClubs = 400;
+    Cmd_CSGetBullStandByList = 401;
+    Cmd_CSGetBullStandByUuids = 402;
+    Cmd_CSGetMyQuickBullGameRoom = 403;
+    Cmd_CSLeaveBullGameRoom = 404;
+    Cmd_CSPauseBullGame = 405;
+    Cmd_CSRemoveBullBill = 406;
+    Cmd_CSSetBullBuyinControlState = 407;
+    Cmd_CSSitDownBullGameRoom = 408;
+    Cmd_CSStartQuickBullGameRoom = 409;
+    Cmd_SCBullGameRoomStateChange = 410;
+    Cmd_SCSystemBullGameRoomMsg = 411;
+    Cmd_CSSaveBullFavorite = 412;                          // 收藏Bull牌谱
+    Cmd_CSShareBullFavorite = 413;                         // 分享Bull牌谱
+    Cmd_CSRenameBullFavorite = 414;                        // 牌谱重命名
+    Cmd_CSGetPokerBullHandResultByHandID = 415;            // 根据牌谱Id获取牌局回顾信息
+    Cmd_CSRemoveBullFavorite = 416;                        // 移除Bull收藏
 
     Cmd_SCRegisterRsp = 1001;			                //用户注册返回包
     Cmd_SCUploadPhoneNumberRsp = 1002;         			//用户登录返回包
@@ -751,7 +785,40 @@ enum TEXAS_CMD{
     Cmd_SCGetBankInfosByRoomIdRsp = 10381;                   //查询房间中庄家的信息
     Cmd_SCCallBankRsp = 10382;                               //申请上庄,进入上庄队列
     Cmd_SCCancelCallBankRsp = 10383;                         //取消上庄排队
-
+    // 牛牛相关协议
+    Cmd_SCBullBuyBuyInRsp = 10384;
+    Cmd_SCBullBuyinActionRsp = 10385;
+    Cmd_SCBullForceStandupRsp = 10386;
+    Cmd_SCBullPlaceCardsRsp = 10387;
+    Cmd_SCBullUseDelayItemRsp = 10388;
+    Cmd_SCCancelBullGameRsp = 10389;
+    Cmd_SCCancelDelegateBullGameRoomRsp = 10390;
+    Cmd_SCCreateBullGameRoomRsp = 10391;
+    Cmd_SCCreateQuickBullGameRoomRsp = 10392;
+    Cmd_SCEndUpBullGameRsp = 10393;
+    Cmd_SCEnterBullGameRoomRsp = 10394;
+    Cmd_SCGetBullBillInfoByBillIDRsp = 10395;
+    Cmd_SCGetBullBillInfoByRoomIDRsp = 10396;
+    Cmd_SCGetBullBillInfosRsp = 10397;
+    Cmd_SCGetBullGameRoomBaseInfoRsp = 10398;
+    Cmd_SCGetBullGameRoomInfoByRoomIdRsp = 10399;
+    Cmd_SCGetBullGameRoomLeagueClubsRsp = 10400;
+    Cmd_SCGetBullStandByListRsp = 10401;
+    Cmd_SCGetBullStandByUuidsRsp = 10402;
+    Cmd_SCGetMyQuickBullGameRoomRsp = 10403;
+    Cmd_SCLeaveBullGameRoomRsp = 10404;
+    Cmd_SCPauseBullGameRsp = 10405;
+    Cmd_SCRemoveBullBillRsp = 10406;
+    Cmd_SCSetBullBuyinControlStateRsp = 10407;
+    Cmd_SCSitDownBullGameRoomRsp = 10408;
+    Cmd_SCStartQuickBullGameRoomRsp = 10409;
+    Cmd_CSBullGameRoomStateChangeRsp = 10410;
+    Cmd_CSSystemBullGameRoomMsgRsp = 10411;
+    Cmd_SCSaveBullFavoriteRsp = 10412;                         // 收藏Bull牌谱
+    Cmd_SCShareBullFavoriteRsp = 10413;                        // 分享Bull牌谱
+    Cmd_SCRenameBullFavoriteRsp = 10414;                       // 牌谱重命名
+    Cmd_SCGetPokerBullHandResultByHandIDRsp = 10415;           // 根据牌谱Id获取牌局回顾信息
+    Cmd_SCRemoveBullFavoriteRsp = 10416;                       // 移除Bull收藏
 
     //小游戏
     Cmd_CSMiniGameStart = 9000;           //游戏开始命令，请求5张牌
