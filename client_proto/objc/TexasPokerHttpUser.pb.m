@@ -3699,6 +3699,361 @@ static UserStatisticsInfoNetOfc* defaultUserStatisticsInfoNetOfcInstance = nil;
 }
 @end
 
+@interface UserStatisticsInfoNetBull ()
+@property UNIT_OF_DAYS_TYPE eUnitOfDaysType;
+@property SInt64 lGamesCount;
+@property SInt64 lProfitTotally;
+@property SInt64 lHandsCount;
+@end
+
+@implementation UserStatisticsInfoNetBull
+
+- (BOOL) hasEUnitOfDaysType {
+  return !!hasEUnitOfDaysType_;
+}
+- (void) setHasEUnitOfDaysType:(BOOL) value_ {
+  hasEUnitOfDaysType_ = !!value_;
+}
+@synthesize eUnitOfDaysType;
+- (BOOL) hasLGamesCount {
+  return !!hasLGamesCount_;
+}
+- (void) setHasLGamesCount:(BOOL) value_ {
+  hasLGamesCount_ = !!value_;
+}
+@synthesize lGamesCount;
+- (BOOL) hasLProfitTotally {
+  return !!hasLProfitTotally_;
+}
+- (void) setHasLProfitTotally:(BOOL) value_ {
+  hasLProfitTotally_ = !!value_;
+}
+@synthesize lProfitTotally;
+- (BOOL) hasLHandsCount {
+  return !!hasLHandsCount_;
+}
+- (void) setHasLHandsCount:(BOOL) value_ {
+  hasLHandsCount_ = !!value_;
+}
+@synthesize lHandsCount;
+- (id) init {
+  if ((self = [super init])) {
+    self.eUnitOfDaysType = UNIT_OF_DAYS_TYPEUnitOfDaysTypeDaily;
+    self.lGamesCount = 0L;
+    self.lProfitTotally = 0L;
+    self.lHandsCount = 0L;
+  }
+  return self;
+}
+static UserStatisticsInfoNetBull* defaultUserStatisticsInfoNetBullInstance = nil;
++ (void) initialize {
+  if (self == [UserStatisticsInfoNetBull class]) {
+    defaultUserStatisticsInfoNetBullInstance = [[UserStatisticsInfoNetBull alloc] init];
+  }
+}
++ (UserStatisticsInfoNetBull*) defaultInstance {
+  return defaultUserStatisticsInfoNetBullInstance;
+}
+- (UserStatisticsInfoNetBull*) defaultInstance {
+  return defaultUserStatisticsInfoNetBullInstance;
+}
+- (BOOL) isInitialized {
+  if (!self.hasEUnitOfDaysType) {
+    return NO;
+  }
+  if (!self.hasLGamesCount) {
+    return NO;
+  }
+  if (!self.hasLProfitTotally) {
+    return NO;
+  }
+  if (!self.hasLHandsCount) {
+    return NO;
+  }
+  return YES;
+}
+- (void) writeToCodedOutputStream:(PBCodedOutputStream*) output {
+  if (self.hasEUnitOfDaysType) {
+    [output writeEnum:1 value:self.eUnitOfDaysType];
+  }
+  if (self.hasLGamesCount) {
+    [output writeInt64:2 value:self.lGamesCount];
+  }
+  if (self.hasLProfitTotally) {
+    [output writeInt64:3 value:self.lProfitTotally];
+  }
+  if (self.hasLHandsCount) {
+    [output writeInt64:4 value:self.lHandsCount];
+  }
+  [self.unknownFields writeToCodedOutputStream:output];
+}
+- (SInt32) serializedSize {
+  __block SInt32 size_ = memoizedSerializedSize;
+  if (size_ != -1) {
+    return size_;
+  }
+
+  size_ = 0;
+  if (self.hasEUnitOfDaysType) {
+    size_ += computeEnumSize(1, self.eUnitOfDaysType);
+  }
+  if (self.hasLGamesCount) {
+    size_ += computeInt64Size(2, self.lGamesCount);
+  }
+  if (self.hasLProfitTotally) {
+    size_ += computeInt64Size(3, self.lProfitTotally);
+  }
+  if (self.hasLHandsCount) {
+    size_ += computeInt64Size(4, self.lHandsCount);
+  }
+  size_ += self.unknownFields.serializedSize;
+  memoizedSerializedSize = size_;
+  return size_;
+}
++ (UserStatisticsInfoNetBull*) parseFromData:(NSData*) data {
+  return (UserStatisticsInfoNetBull*)[[[UserStatisticsInfoNetBull builder] mergeFromData:data] build];
+}
++ (UserStatisticsInfoNetBull*) parseFromData:(NSData*) data extensionRegistry:(PBExtensionRegistry*) extensionRegistry {
+  return (UserStatisticsInfoNetBull*)[[[UserStatisticsInfoNetBull builder] mergeFromData:data extensionRegistry:extensionRegistry] build];
+}
++ (UserStatisticsInfoNetBull*) parseFromInputStream:(NSInputStream*) input {
+  return (UserStatisticsInfoNetBull*)[[[UserStatisticsInfoNetBull builder] mergeFromInputStream:input] build];
+}
++ (UserStatisticsInfoNetBull*) parseFromInputStream:(NSInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry {
+  return (UserStatisticsInfoNetBull*)[[[UserStatisticsInfoNetBull builder] mergeFromInputStream:input extensionRegistry:extensionRegistry] build];
+}
++ (UserStatisticsInfoNetBull*) parseFromCodedInputStream:(PBCodedInputStream*) input {
+  return (UserStatisticsInfoNetBull*)[[[UserStatisticsInfoNetBull builder] mergeFromCodedInputStream:input] build];
+}
++ (UserStatisticsInfoNetBull*) parseFromCodedInputStream:(PBCodedInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry {
+  return (UserStatisticsInfoNetBull*)[[[UserStatisticsInfoNetBull builder] mergeFromCodedInputStream:input extensionRegistry:extensionRegistry] build];
+}
++ (UserStatisticsInfoNetBullBuilder*) builder {
+  return [[UserStatisticsInfoNetBullBuilder alloc] init];
+}
++ (UserStatisticsInfoNetBullBuilder*) builderWithPrototype:(UserStatisticsInfoNetBull*) prototype {
+  return [[UserStatisticsInfoNetBull builder] mergeFrom:prototype];
+}
+- (UserStatisticsInfoNetBullBuilder*) builder {
+  return [UserStatisticsInfoNetBull builder];
+}
+- (UserStatisticsInfoNetBullBuilder*) toBuilder {
+  return [UserStatisticsInfoNetBull builderWithPrototype:self];
+}
+- (void) writeDescriptionTo:(NSMutableString*) output withIndent:(NSString*) indent {
+  if (self.hasEUnitOfDaysType) {
+    [output appendFormat:@"%@%@: %d\n", indent, @"eUnitOfDaysType", self.eUnitOfDaysType];
+  }
+  if (self.hasLGamesCount) {
+    [output appendFormat:@"%@%@: %@\n", indent, @"lGamesCount", [NSNumber numberWithLongLong:self.lGamesCount]];
+  }
+  if (self.hasLProfitTotally) {
+    [output appendFormat:@"%@%@: %@\n", indent, @"lProfitTotally", [NSNumber numberWithLongLong:self.lProfitTotally]];
+  }
+  if (self.hasLHandsCount) {
+    [output appendFormat:@"%@%@: %@\n", indent, @"lHandsCount", [NSNumber numberWithLongLong:self.lHandsCount]];
+  }
+  [self.unknownFields writeDescriptionTo:output withIndent:indent];
+}
+- (BOOL) isEqual:(id)other {
+  if (other == self) {
+    return YES;
+  }
+  if (![other isKindOfClass:[UserStatisticsInfoNetBull class]]) {
+    return NO;
+  }
+  UserStatisticsInfoNetBull *otherMessage = other;
+  return
+      self.hasEUnitOfDaysType == otherMessage.hasEUnitOfDaysType &&
+      (!self.hasEUnitOfDaysType || self.eUnitOfDaysType == otherMessage.eUnitOfDaysType) &&
+      self.hasLGamesCount == otherMessage.hasLGamesCount &&
+      (!self.hasLGamesCount || self.lGamesCount == otherMessage.lGamesCount) &&
+      self.hasLProfitTotally == otherMessage.hasLProfitTotally &&
+      (!self.hasLProfitTotally || self.lProfitTotally == otherMessage.lProfitTotally) &&
+      self.hasLHandsCount == otherMessage.hasLHandsCount &&
+      (!self.hasLHandsCount || self.lHandsCount == otherMessage.lHandsCount) &&
+      (self.unknownFields == otherMessage.unknownFields || (self.unknownFields != nil && [self.unknownFields isEqual:otherMessage.unknownFields]));
+}
+- (NSUInteger) hash {
+  __block NSUInteger hashCode = 7;
+  if (self.hasEUnitOfDaysType) {
+    hashCode = hashCode * 31 + self.eUnitOfDaysType;
+  }
+  if (self.hasLGamesCount) {
+    hashCode = hashCode * 31 + [[NSNumber numberWithLongLong:self.lGamesCount] hash];
+  }
+  if (self.hasLProfitTotally) {
+    hashCode = hashCode * 31 + [[NSNumber numberWithLongLong:self.lProfitTotally] hash];
+  }
+  if (self.hasLHandsCount) {
+    hashCode = hashCode * 31 + [[NSNumber numberWithLongLong:self.lHandsCount] hash];
+  }
+  hashCode = hashCode * 31 + [self.unknownFields hash];
+  return hashCode;
+}
+@end
+
+@interface UserStatisticsInfoNetBullBuilder()
+@property (strong) UserStatisticsInfoNetBull* result;
+@end
+
+@implementation UserStatisticsInfoNetBullBuilder
+@synthesize result;
+- (id) init {
+  if ((self = [super init])) {
+    self.result = [[UserStatisticsInfoNetBull alloc] init];
+  }
+  return self;
+}
+- (PBGeneratedMessage*) internalGetResult {
+  return result;
+}
+- (UserStatisticsInfoNetBullBuilder*) clear {
+  self.result = [[UserStatisticsInfoNetBull alloc] init];
+  return self;
+}
+- (UserStatisticsInfoNetBullBuilder*) clone {
+  return [UserStatisticsInfoNetBull builderWithPrototype:result];
+}
+- (UserStatisticsInfoNetBull*) defaultInstance {
+  return [UserStatisticsInfoNetBull defaultInstance];
+}
+- (UserStatisticsInfoNetBull*) build {
+  [self checkInitialized];
+  return [self buildPartial];
+}
+- (UserStatisticsInfoNetBull*) buildPartial {
+  UserStatisticsInfoNetBull* returnMe = result;
+  self.result = nil;
+  return returnMe;
+}
+- (UserStatisticsInfoNetBullBuilder*) mergeFrom:(UserStatisticsInfoNetBull*) other {
+  if (other == [UserStatisticsInfoNetBull defaultInstance]) {
+    return self;
+  }
+  if (other.hasEUnitOfDaysType) {
+    [self setEUnitOfDaysType:other.eUnitOfDaysType];
+  }
+  if (other.hasLGamesCount) {
+    [self setLGamesCount:other.lGamesCount];
+  }
+  if (other.hasLProfitTotally) {
+    [self setLProfitTotally:other.lProfitTotally];
+  }
+  if (other.hasLHandsCount) {
+    [self setLHandsCount:other.lHandsCount];
+  }
+  [self mergeUnknownFields:other.unknownFields];
+  return self;
+}
+- (UserStatisticsInfoNetBullBuilder*) mergeFromCodedInputStream:(PBCodedInputStream*) input {
+  return [self mergeFromCodedInputStream:input extensionRegistry:[PBExtensionRegistry emptyRegistry]];
+}
+- (UserStatisticsInfoNetBullBuilder*) mergeFromCodedInputStream:(PBCodedInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry {
+  PBUnknownFieldSetBuilder* unknownFields = [PBUnknownFieldSet builderWithUnknownFields:self.unknownFields];
+  while (YES) {
+    SInt32 tag = [input readTag];
+    switch (tag) {
+      case 0:
+        [self setUnknownFields:[unknownFields build]];
+        return self;
+      default: {
+        if (![self parseUnknownField:input unknownFields:unknownFields extensionRegistry:extensionRegistry tag:tag]) {
+          [self setUnknownFields:[unknownFields build]];
+          return self;
+        }
+        break;
+      }
+      case 8: {
+        UNIT_OF_DAYS_TYPE value = (UNIT_OF_DAYS_TYPE)[input readEnum];
+        if (UNIT_OF_DAYS_TYPEIsValidValue(value)) {
+          [self setEUnitOfDaysType:value];
+        } else {
+          [unknownFields mergeVarintField:1 value:value];
+        }
+        break;
+      }
+      case 16: {
+        [self setLGamesCount:[input readInt64]];
+        break;
+      }
+      case 24: {
+        [self setLProfitTotally:[input readInt64]];
+        break;
+      }
+      case 32: {
+        [self setLHandsCount:[input readInt64]];
+        break;
+      }
+    }
+  }
+}
+- (BOOL) hasEUnitOfDaysType {
+  return result.hasEUnitOfDaysType;
+}
+- (UNIT_OF_DAYS_TYPE) eUnitOfDaysType {
+  return result.eUnitOfDaysType;
+}
+- (UserStatisticsInfoNetBullBuilder*) setEUnitOfDaysType:(UNIT_OF_DAYS_TYPE) value {
+  result.hasEUnitOfDaysType = YES;
+  result.eUnitOfDaysType = value;
+  return self;
+}
+- (UserStatisticsInfoNetBullBuilder*) clearEUnitOfDaysType {
+  result.hasEUnitOfDaysType = NO;
+  result.eUnitOfDaysType = UNIT_OF_DAYS_TYPEUnitOfDaysTypeDaily;
+  return self;
+}
+- (BOOL) hasLGamesCount {
+  return result.hasLGamesCount;
+}
+- (SInt64) lGamesCount {
+  return result.lGamesCount;
+}
+- (UserStatisticsInfoNetBullBuilder*) setLGamesCount:(SInt64) value {
+  result.hasLGamesCount = YES;
+  result.lGamesCount = value;
+  return self;
+}
+- (UserStatisticsInfoNetBullBuilder*) clearLGamesCount {
+  result.hasLGamesCount = NO;
+  result.lGamesCount = 0L;
+  return self;
+}
+- (BOOL) hasLProfitTotally {
+  return result.hasLProfitTotally;
+}
+- (SInt64) lProfitTotally {
+  return result.lProfitTotally;
+}
+- (UserStatisticsInfoNetBullBuilder*) setLProfitTotally:(SInt64) value {
+  result.hasLProfitTotally = YES;
+  result.lProfitTotally = value;
+  return self;
+}
+- (UserStatisticsInfoNetBullBuilder*) clearLProfitTotally {
+  result.hasLProfitTotally = NO;
+  result.lProfitTotally = 0L;
+  return self;
+}
+- (BOOL) hasLHandsCount {
+  return result.hasLHandsCount;
+}
+- (SInt64) lHandsCount {
+  return result.lHandsCount;
+}
+- (UserStatisticsInfoNetBullBuilder*) setLHandsCount:(SInt64) value {
+  result.hasLHandsCount = YES;
+  result.lHandsCount = value;
+  return self;
+}
+- (UserStatisticsInfoNetBullBuilder*) clearLHandsCount {
+  result.hasLHandsCount = NO;
+  result.lHandsCount = 0L;
+  return self;
+}
+@end
+
 @interface AchievementInfoNet ()
 @property SInt32 iAchievementId;
 @property (strong) NSString* sAchievementName;
@@ -4048,6 +4403,7 @@ static AchievementInfoNet* defaultAchievementInfoNetInstance = nil;
 @property (strong) NSMutableArray * stUserStatisticsInfoNetNormalsArray;
 @property (strong) NSMutableArray * stUserStatisticsInfoNetTournamentsArray;
 @property (strong) NSMutableArray * stUserStatisticsInfoNetOfcArray;
+@property (strong) NSMutableArray * stUserStatisticsInfoNetBullArray;
 @end
 
 @implementation UserInfoNetV4
@@ -4065,6 +4421,8 @@ static AchievementInfoNet* defaultAchievementInfoNetInstance = nil;
 @dynamic stUserStatisticsInfoNetTournaments;
 @synthesize stUserStatisticsInfoNetOfcArray;
 @dynamic stUserStatisticsInfoNetOfc;
+@synthesize stUserStatisticsInfoNetBullArray;
+@dynamic stUserStatisticsInfoNetBull;
 - (id) init {
   if ((self = [super init])) {
     self.stBaseInfo = [UserBaseInfoNet defaultInstance];
@@ -4101,6 +4459,12 @@ static UserInfoNetV4* defaultUserInfoNetV4Instance = nil;
 - (UserStatisticsInfoNetOfc*)stUserStatisticsInfoNetOfcAtIndex:(NSUInteger)index {
   return [stUserStatisticsInfoNetOfcArray objectAtIndex:index];
 }
+- (NSArray *)stUserStatisticsInfoNetBull {
+  return stUserStatisticsInfoNetBullArray;
+}
+- (UserStatisticsInfoNetBull*)stUserStatisticsInfoNetBullAtIndex:(NSUInteger)index {
+  return [stUserStatisticsInfoNetBullArray objectAtIndex:index];
+}
 - (BOOL) isInitialized {
   if (!self.hasStBaseInfo) {
     return NO;
@@ -4132,6 +4496,14 @@ static UserInfoNetV4* defaultUserInfoNetV4Instance = nil;
     }
   }];
   if (!isInitstUserStatisticsInfoNetOfc) return isInitstUserStatisticsInfoNetOfc;
+  __block BOOL isInitstUserStatisticsInfoNetBull = YES;
+   [self.stUserStatisticsInfoNetBull enumerateObjectsUsingBlock:^(UserStatisticsInfoNetBull *element, NSUInteger idx, BOOL *stop) {
+    if (!element.isInitialized) {
+      isInitstUserStatisticsInfoNetBull = NO;
+      *stop = YES;
+    }
+  }];
+  if (!isInitstUserStatisticsInfoNetBull) return isInitstUserStatisticsInfoNetBull;
   return YES;
 }
 - (void) writeToCodedOutputStream:(PBCodedOutputStream*) output {
@@ -4146,6 +4518,9 @@ static UserInfoNetV4* defaultUserInfoNetV4Instance = nil;
   }];
   [self.stUserStatisticsInfoNetOfcArray enumerateObjectsUsingBlock:^(UserStatisticsInfoNetOfc *element, NSUInteger idx, BOOL *stop) {
     [output writeMessage:4 value:element];
+  }];
+  [self.stUserStatisticsInfoNetBullArray enumerateObjectsUsingBlock:^(UserStatisticsInfoNetBull *element, NSUInteger idx, BOOL *stop) {
+    [output writeMessage:5 value:element];
   }];
   [self.unknownFields writeToCodedOutputStream:output];
 }
@@ -4167,6 +4542,9 @@ static UserInfoNetV4* defaultUserInfoNetV4Instance = nil;
   }];
   [self.stUserStatisticsInfoNetOfcArray enumerateObjectsUsingBlock:^(UserStatisticsInfoNetOfc *element, NSUInteger idx, BOOL *stop) {
     size_ += computeMessageSize(4, element);
+  }];
+  [self.stUserStatisticsInfoNetBullArray enumerateObjectsUsingBlock:^(UserStatisticsInfoNetBull *element, NSUInteger idx, BOOL *stop) {
+    size_ += computeMessageSize(5, element);
   }];
   size_ += self.unknownFields.serializedSize;
   memoizedSerializedSize = size_;
@@ -4227,6 +4605,12 @@ static UserInfoNetV4* defaultUserInfoNetV4Instance = nil;
                      withIndent:[NSString stringWithFormat:@"%@  ", indent]];
     [output appendFormat:@"%@}\n", indent];
   }];
+  [self.stUserStatisticsInfoNetBullArray enumerateObjectsUsingBlock:^(UserStatisticsInfoNetBull *element, NSUInteger idx, BOOL *stop) {
+    [output appendFormat:@"%@%@ {\n", indent, @"stUserStatisticsInfoNetBull"];
+    [element writeDescriptionTo:output
+                     withIndent:[NSString stringWithFormat:@"%@  ", indent]];
+    [output appendFormat:@"%@}\n", indent];
+  }];
   [self.unknownFields writeDescriptionTo:output withIndent:indent];
 }
 - (BOOL) isEqual:(id)other {
@@ -4243,6 +4627,7 @@ static UserInfoNetV4* defaultUserInfoNetV4Instance = nil;
       [self.stUserStatisticsInfoNetNormalsArray isEqualToArray:otherMessage.stUserStatisticsInfoNetNormalsArray] &&
       [self.stUserStatisticsInfoNetTournamentsArray isEqualToArray:otherMessage.stUserStatisticsInfoNetTournamentsArray] &&
       [self.stUserStatisticsInfoNetOfcArray isEqualToArray:otherMessage.stUserStatisticsInfoNetOfcArray] &&
+      [self.stUserStatisticsInfoNetBullArray isEqualToArray:otherMessage.stUserStatisticsInfoNetBullArray] &&
       (self.unknownFields == otherMessage.unknownFields || (self.unknownFields != nil && [self.unknownFields isEqual:otherMessage.unknownFields]));
 }
 - (NSUInteger) hash {
@@ -4257,6 +4642,9 @@ static UserInfoNetV4* defaultUserInfoNetV4Instance = nil;
     hashCode = hashCode * 31 + [element hash];
   }];
   [self.stUserStatisticsInfoNetOfcArray enumerateObjectsUsingBlock:^(UserStatisticsInfoNetOfc *element, NSUInteger idx, BOOL *stop) {
+    hashCode = hashCode * 31 + [element hash];
+  }];
+  [self.stUserStatisticsInfoNetBullArray enumerateObjectsUsingBlock:^(UserStatisticsInfoNetBull *element, NSUInteger idx, BOOL *stop) {
     hashCode = hashCode * 31 + [element hash];
   }];
   hashCode = hashCode * 31 + [self.unknownFields hash];
@@ -4326,6 +4714,13 @@ static UserInfoNetV4* defaultUserInfoNetV4Instance = nil;
       [result.stUserStatisticsInfoNetOfcArray addObjectsFromArray:other.stUserStatisticsInfoNetOfcArray];
     }
   }
+  if (other.stUserStatisticsInfoNetBullArray.count > 0) {
+    if (result.stUserStatisticsInfoNetBullArray == nil) {
+      result.stUserStatisticsInfoNetBullArray = [[NSMutableArray alloc] initWithArray:other.stUserStatisticsInfoNetBullArray];
+    } else {
+      [result.stUserStatisticsInfoNetBullArray addObjectsFromArray:other.stUserStatisticsInfoNetBullArray];
+    }
+  }
   [self mergeUnknownFields:other.unknownFields];
   return self;
 }
@@ -4372,6 +4767,12 @@ static UserInfoNetV4* defaultUserInfoNetV4Instance = nil;
         UserStatisticsInfoNetOfcBuilder* subBuilder = [UserStatisticsInfoNetOfc builder];
         [input readMessage:subBuilder extensionRegistry:extensionRegistry];
         [self addStUserStatisticsInfoNetOfc:[subBuilder buildPartial]];
+        break;
+      }
+      case 42: {
+        UserStatisticsInfoNetBullBuilder* subBuilder = [UserStatisticsInfoNetBull builder];
+        [input readMessage:subBuilder extensionRegistry:extensionRegistry];
+        [self addStUserStatisticsInfoNetBull:[subBuilder buildPartial]];
         break;
       }
     }
@@ -4468,6 +4869,27 @@ static UserInfoNetV4* defaultUserInfoNetV4Instance = nil;
 }
 - (UserInfoNetV4Builder *)clearStUserStatisticsInfoNetOfc {
   result.stUserStatisticsInfoNetOfcArray = nil;
+  return self;
+}
+- (NSMutableArray *)stUserStatisticsInfoNetBull {
+  return result.stUserStatisticsInfoNetBullArray;
+}
+- (UserStatisticsInfoNetBull*)stUserStatisticsInfoNetBullAtIndex:(NSUInteger)index {
+  return [result stUserStatisticsInfoNetBullAtIndex:index];
+}
+- (UserInfoNetV4Builder *)addStUserStatisticsInfoNetBull:(UserStatisticsInfoNetBull*)value {
+  if (result.stUserStatisticsInfoNetBullArray == nil) {
+    result.stUserStatisticsInfoNetBullArray = [[NSMutableArray alloc]init];
+  }
+  [result.stUserStatisticsInfoNetBullArray addObject:value];
+  return self;
+}
+- (UserInfoNetV4Builder *)setStUserStatisticsInfoNetBullArray:(NSArray *)array {
+  result.stUserStatisticsInfoNetBullArray = [[NSMutableArray alloc]initWithArray:array];
+  return self;
+}
+- (UserInfoNetV4Builder *)clearStUserStatisticsInfoNetBull {
+  result.stUserStatisticsInfoNetBullArray = nil;
   return self;
 }
 @end

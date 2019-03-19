@@ -18,6 +18,10 @@
 @class BlindRaiseInfoBuilder;
 @class BravoPokerHistoryInfo;
 @class BravoPokerHistoryInfoBuilder;
+@class BullGameRoomBaseInfo;
+@class BullGameRoomBaseInfoBuilder;
+@class BullQuickGameRoomInfo;
+@class BullQuickGameRoomInfoBuilder;
 @class BuyInsuranceInfo;
 @class BuyInsuranceInfoBuilder;
 @class BuyinControl;
@@ -914,6 +918,8 @@
 @class UserInfoNetV4Builder;
 @class UserOfcBillInfoNet;
 @class UserOfcBillInfoNetBuilder;
+@class UserStatisticsInfoNetBull;
+@class UserStatisticsInfoNetBullBuilder;
 @class UserStatisticsInfoNetNormals;
 @class UserStatisticsInfoNetNormalsBuilder;
 @class UserStatisticsInfoNetOfc;

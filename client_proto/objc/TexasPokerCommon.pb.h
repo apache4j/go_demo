@@ -11,6 +11,8 @@
 @class BannerInfoBuilder;
 @class BravoPokerHistoryInfo;
 @class BravoPokerHistoryInfoBuilder;
+@class BullGameRoomBaseInfo;
+@class BullGameRoomBaseInfoBuilder;
 @class ClubBaseInfo;
 @class ClubBaseInfoBuilder;
 @class ClubMessagePushInfo;
@@ -276,6 +278,8 @@ typedef enum {
   ERROR_CODE_TYPEErrorCodeTypeCanNotJoinCommonLeague = 141,
   ERROR_CODE_TYPEErrorCodeTypeQuitCommonLeagueFirstToCredit = 142,
   ERROR_CODE_TYPEErrorCodeTypeUserHasBeanFrozen = 143,
+  ERROR_CODE_TYPEErrorCodeTypeOnlyLeagueManagerUnfrozen = 144,
+  ERROR_CODE_TYPEErrorCodeTypeVpipLimitCanNotBuyin = 145,
   ERROR_CODE_TYPEErrorCodeTypeMiniGameInvalidUser = 9001,
   ERROR_CODE_TYPEErrorCodeTypeMiniGameNoMoney = 9002,
   ERROR_CODE_TYPEErrorCodeTypeMiniGameInvalidCmd = 9003,
@@ -319,6 +323,7 @@ typedef enum {
   GAME_ROOM_TYPEGameRoomShortDeckInsurance = 11,
   GAME_ROOM_TYPEGameRoomCrb = 12,
   GAME_ROOM_TYPEGameRoomCowBoy = 13,
+  GAME_ROOM_TYPEGameRoomBull = 14,
 } GAME_ROOM_TYPE;
 
 BOOL GAME_ROOM_TYPEIsValidValue(GAME_ROOM_TYPE value);
@@ -4147,6 +4152,354 @@ BOOL POKER_PATTERN_TYPEIsValidValue(POKER_PATTERN_TYPE value);
 - (SInt32) bPaidStart;
 - (OfcGameRoomBaseInfoBuilder*) setBPaidStart:(SInt32) value;
 - (OfcGameRoomBaseInfoBuilder*) clearBPaidStart;
+@end
+
+@interface BullGameRoomBaseInfo : PBGeneratedMessage {
+@private
+  BOOL hasLBullGameRoomId_:1;
+  BOOL hasLCreateTime_:1;
+  BOOL hasLStartTime_:1;
+  BOOL hasLMaxPoint_:1;
+  BOOL hasLChatRoomId_:1;
+  BOOL hasLPoint_:1;
+  BOOL hasLBuyInMultiple_:1;
+  BOOL hasLMinimumToContinue_:1;
+  BOOL hasLRoomTimeLimit_:1;
+  BOOL hasLPauseBeginTimeStamp_:1;
+  BOOL hasSFromClubCreatorId_:1;
+  BOOL hasLSyncedLeagueId_:1;
+  BOOL hasBBuyinControl_:1;
+  BOOL hasBIpLimit_:1;
+  BOOL hasBGpsLimit_:1;
+  BOOL hasBLeagueSynced_:1;
+  BOOL hasBEnableJoker_:1;
+  BOOL hasLBottomNote_:1;
+  BOOL hasIPlacingTimeUpperLimit_:1;
+  BOOL hasBJoinedGame_:1;
+  BOOL hasBStartedGame_:1;
+  BOOL hasBPausedGame_:1;
+  BOOL hasIRoomSeats_:1;
+  BOOL hasIPlayerTakeSeat_:1;
+  BOOL hasBClosedGame_:1;
+  BOOL hasBEnableExitAnytime_:1;
+  BOOL hasSSyncedLeagueName_:1;
+  BOOL hasSFromClubName_:1;
+  BOOL hasSFromClubUrl_:1;
+  BOOL hasSFromClubCreatorName_:1;
+  BOOL hasSFromMsg_:1;
+  BOOL hasSRoomName_:1;
+  BOOL hasStCreateUserBaseInfo_:1;
+  BOOL hasECreateRoomType_:1;
+  SInt64 lBullGameRoomId;
+  SInt64 lCreateTime;
+  SInt64 lStartTime;
+  SInt64 lMaxPoint;
+  SInt64 lChatRoomId;
+  SInt64 lPoint;
+  SInt64 lBuyInMultiple;
+  SInt64 lMinimumToContinue;
+  SInt64 lRoomTimeLimit;
+  SInt64 lPauseBeginTimeStamp;
+  SInt64 sFromClubCreatorId;
+  SInt64 lSyncedLeagueId;
+  SInt32 bBuyinControl;
+  SInt32 bIpLimit;
+  SInt32 bGpsLimit;
+  SInt32 bLeagueSynced;
+  SInt32 bEnableJoker;
+  SInt32 lBottomNote;
+  SInt32 iPlacingTimeUpperLimit;
+  SInt32 bJoinedGame;
+  SInt32 bStartedGame;
+  SInt32 bPausedGame;
+  SInt32 iRoomSeats;
+  SInt32 iPlayerTakeSeat;
+  SInt32 bClosedGame;
+  SInt32 bEnableExitAnytime;
+  NSString* sSyncedLeagueName;
+  NSString* sFromClubName;
+  NSString* sFromClubUrl;
+  NSString* sFromClubCreatorName;
+  NSString* sFromMsg;
+  NSString* sRoomName;
+  UserBaseInfoNet* stCreateUserBaseInfo;
+  CREATE_ROOM_TYPE eCreateRoomType;
+}
+- (BOOL) hasLBullGameRoomId;
+- (BOOL) hasLCreateTime;
+- (BOOL) hasLStartTime;
+- (BOOL) hasSRoomName;
+- (BOOL) hasLChatRoomId;
+- (BOOL) hasLPoint;
+- (BOOL) hasLBuyInMultiple;
+- (BOOL) hasLMinimumToContinue;
+- (BOOL) hasLRoomTimeLimit;
+- (BOOL) hasIRoomSeats;
+- (BOOL) hasIPlacingTimeUpperLimit;
+- (BOOL) hasBEnableJoker;
+- (BOOL) hasBBuyinControl;
+- (BOOL) hasBIpLimit;
+- (BOOL) hasBGpsLimit;
+- (BOOL) hasBLeagueSynced;
+- (BOOL) hasLSyncedLeagueId;
+- (BOOL) hasECreateRoomType;
+- (BOOL) hasSSyncedLeagueName;
+- (BOOL) hasSFromClubName;
+- (BOOL) hasSFromClubUrl;
+- (BOOL) hasSFromClubCreatorName;
+- (BOOL) hasSFromClubCreatorId;
+- (BOOL) hasBJoinedGame;
+- (BOOL) hasBStartedGame;
+- (BOOL) hasBPausedGame;
+- (BOOL) hasLPauseBeginTimeStamp;
+- (BOOL) hasStCreateUserBaseInfo;
+- (BOOL) hasSFromMsg;
+- (BOOL) hasIPlayerTakeSeat;
+- (BOOL) hasBClosedGame;
+- (BOOL) hasLMaxPoint;
+- (BOOL) hasBEnableExitAnytime;
+- (BOOL) hasLBottomNote;
+@property (readonly) SInt64 lBullGameRoomId;
+@property (readonly) SInt64 lCreateTime;
+@property (readonly) SInt64 lStartTime;
+@property (readonly, strong) NSString* sRoomName;
+@property (readonly) SInt64 lChatRoomId;
+@property (readonly) SInt64 lPoint;
+@property (readonly) SInt64 lBuyInMultiple;
+@property (readonly) SInt64 lMinimumToContinue;
+@property (readonly) SInt64 lRoomTimeLimit;
+@property (readonly) SInt32 iRoomSeats;
+@property (readonly) SInt32 iPlacingTimeUpperLimit;
+@property (readonly) SInt32 bEnableJoker;
+@property (readonly) SInt32 bBuyinControl;
+@property (readonly) SInt32 bIpLimit;
+@property (readonly) SInt32 bGpsLimit;
+@property (readonly) SInt32 bLeagueSynced;
+@property (readonly) SInt64 lSyncedLeagueId;
+@property (readonly) CREATE_ROOM_TYPE eCreateRoomType;
+@property (readonly, strong) NSString* sSyncedLeagueName;
+@property (readonly, strong) NSString* sFromClubName;
+@property (readonly, strong) NSString* sFromClubUrl;
+@property (readonly, strong) NSString* sFromClubCreatorName;
+@property (readonly) SInt64 sFromClubCreatorId;
+@property (readonly) SInt32 bJoinedGame;
+@property (readonly) SInt32 bStartedGame;
+@property (readonly) SInt32 bPausedGame;
+@property (readonly) SInt64 lPauseBeginTimeStamp;
+@property (readonly, strong) UserBaseInfoNet* stCreateUserBaseInfo;
+@property (readonly, strong) NSString* sFromMsg;
+@property (readonly) SInt32 iPlayerTakeSeat;
+@property (readonly) SInt32 bClosedGame;
+@property (readonly) SInt64 lMaxPoint;
+@property (readonly) SInt32 bEnableExitAnytime;
+@property (readonly) SInt32 lBottomNote;
+
++ (BullGameRoomBaseInfo*) defaultInstance;
+- (BullGameRoomBaseInfo*) defaultInstance;
+
+- (BOOL) isInitialized;
+- (void) writeToCodedOutputStream:(PBCodedOutputStream*) output;
+- (BullGameRoomBaseInfoBuilder*) builder;
++ (BullGameRoomBaseInfoBuilder*) builder;
++ (BullGameRoomBaseInfoBuilder*) builderWithPrototype:(BullGameRoomBaseInfo*) prototype;
+- (BullGameRoomBaseInfoBuilder*) toBuilder;
+
++ (BullGameRoomBaseInfo*) parseFromData:(NSData*) data;
++ (BullGameRoomBaseInfo*) parseFromData:(NSData*) data extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
++ (BullGameRoomBaseInfo*) parseFromInputStream:(NSInputStream*) input;
++ (BullGameRoomBaseInfo*) parseFromInputStream:(NSInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
++ (BullGameRoomBaseInfo*) parseFromCodedInputStream:(PBCodedInputStream*) input;
++ (BullGameRoomBaseInfo*) parseFromCodedInputStream:(PBCodedInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
+@end
+
+@interface BullGameRoomBaseInfoBuilder : PBGeneratedMessageBuilder {
+@private
+  BullGameRoomBaseInfo* result;
+}
+
+- (BullGameRoomBaseInfo*) defaultInstance;
+
+- (BullGameRoomBaseInfoBuilder*) clear;
+- (BullGameRoomBaseInfoBuilder*) clone;
+
+- (BullGameRoomBaseInfo*) build;
+- (BullGameRoomBaseInfo*) buildPartial;
+
+- (BullGameRoomBaseInfoBuilder*) mergeFrom:(BullGameRoomBaseInfo*) other;
+- (BullGameRoomBaseInfoBuilder*) mergeFromCodedInputStream:(PBCodedInputStream*) input;
+- (BullGameRoomBaseInfoBuilder*) mergeFromCodedInputStream:(PBCodedInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
+
+- (BOOL) hasLBullGameRoomId;
+- (SInt64) lBullGameRoomId;
+- (BullGameRoomBaseInfoBuilder*) setLBullGameRoomId:(SInt64) value;
+- (BullGameRoomBaseInfoBuilder*) clearLBullGameRoomId;
+
+- (BOOL) hasLCreateTime;
+- (SInt64) lCreateTime;
+- (BullGameRoomBaseInfoBuilder*) setLCreateTime:(SInt64) value;
+- (BullGameRoomBaseInfoBuilder*) clearLCreateTime;
+
+- (BOOL) hasLStartTime;
+- (SInt64) lStartTime;
+- (BullGameRoomBaseInfoBuilder*) setLStartTime:(SInt64) value;
+- (BullGameRoomBaseInfoBuilder*) clearLStartTime;
+
+- (BOOL) hasSRoomName;
+- (NSString*) sRoomName;
+- (BullGameRoomBaseInfoBuilder*) setSRoomName:(NSString*) value;
+- (BullGameRoomBaseInfoBuilder*) clearSRoomName;
+
+- (BOOL) hasLChatRoomId;
+- (SInt64) lChatRoomId;
+- (BullGameRoomBaseInfoBuilder*) setLChatRoomId:(SInt64) value;
+- (BullGameRoomBaseInfoBuilder*) clearLChatRoomId;
+
+- (BOOL) hasLPoint;
+- (SInt64) lPoint;
+- (BullGameRoomBaseInfoBuilder*) setLPoint:(SInt64) value;
+- (BullGameRoomBaseInfoBuilder*) clearLPoint;
+
+- (BOOL) hasLBuyInMultiple;
+- (SInt64) lBuyInMultiple;
+- (BullGameRoomBaseInfoBuilder*) setLBuyInMultiple:(SInt64) value;
+- (BullGameRoomBaseInfoBuilder*) clearLBuyInMultiple;
+
+- (BOOL) hasLMinimumToContinue;
+- (SInt64) lMinimumToContinue;
+- (BullGameRoomBaseInfoBuilder*) setLMinimumToContinue:(SInt64) value;
+- (BullGameRoomBaseInfoBuilder*) clearLMinimumToContinue;
+
+- (BOOL) hasLRoomTimeLimit;
+- (SInt64) lRoomTimeLimit;
+- (BullGameRoomBaseInfoBuilder*) setLRoomTimeLimit:(SInt64) value;
+- (BullGameRoomBaseInfoBuilder*) clearLRoomTimeLimit;
+
+- (BOOL) hasIRoomSeats;
+- (SInt32) iRoomSeats;
+- (BullGameRoomBaseInfoBuilder*) setIRoomSeats:(SInt32) value;
+- (BullGameRoomBaseInfoBuilder*) clearIRoomSeats;
+
+- (BOOL) hasIPlacingTimeUpperLimit;
+- (SInt32) iPlacingTimeUpperLimit;
+- (BullGameRoomBaseInfoBuilder*) setIPlacingTimeUpperLimit:(SInt32) value;
+- (BullGameRoomBaseInfoBuilder*) clearIPlacingTimeUpperLimit;
+
+- (BOOL) hasBEnableJoker;
+- (SInt32) bEnableJoker;
+- (BullGameRoomBaseInfoBuilder*) setBEnableJoker:(SInt32) value;
+- (BullGameRoomBaseInfoBuilder*) clearBEnableJoker;
+
+- (BOOL) hasBBuyinControl;
+- (SInt32) bBuyinControl;
+- (BullGameRoomBaseInfoBuilder*) setBBuyinControl:(SInt32) value;
+- (BullGameRoomBaseInfoBuilder*) clearBBuyinControl;
+
+- (BOOL) hasBIpLimit;
+- (SInt32) bIpLimit;
+- (BullGameRoomBaseInfoBuilder*) setBIpLimit:(SInt32) value;
+- (BullGameRoomBaseInfoBuilder*) clearBIpLimit;
+
+- (BOOL) hasBGpsLimit;
+- (SInt32) bGpsLimit;
+- (BullGameRoomBaseInfoBuilder*) setBGpsLimit:(SInt32) value;
+- (BullGameRoomBaseInfoBuilder*) clearBGpsLimit;
+
+- (BOOL) hasBLeagueSynced;
+- (SInt32) bLeagueSynced;
+- (BullGameRoomBaseInfoBuilder*) setBLeagueSynced:(SInt32) value;
+- (BullGameRoomBaseInfoBuilder*) clearBLeagueSynced;
+
+- (BOOL) hasLSyncedLeagueId;
+- (SInt64) lSyncedLeagueId;
+- (BullGameRoomBaseInfoBuilder*) setLSyncedLeagueId:(SInt64) value;
+- (BullGameRoomBaseInfoBuilder*) clearLSyncedLeagueId;
+
+- (BOOL) hasECreateRoomType;
+- (CREATE_ROOM_TYPE) eCreateRoomType;
+- (BullGameRoomBaseInfoBuilder*) setECreateRoomType:(CREATE_ROOM_TYPE) value;
+- (BullGameRoomBaseInfoBuilder*) clearECreateRoomType;
+
+- (BOOL) hasSSyncedLeagueName;
+- (NSString*) sSyncedLeagueName;
+- (BullGameRoomBaseInfoBuilder*) setSSyncedLeagueName:(NSString*) value;
+- (BullGameRoomBaseInfoBuilder*) clearSSyncedLeagueName;
+
+- (BOOL) hasSFromClubName;
+- (NSString*) sFromClubName;
+- (BullGameRoomBaseInfoBuilder*) setSFromClubName:(NSString*) value;
+- (BullGameRoomBaseInfoBuilder*) clearSFromClubName;
+
+- (BOOL) hasSFromClubUrl;
+- (NSString*) sFromClubUrl;
+- (BullGameRoomBaseInfoBuilder*) setSFromClubUrl:(NSString*) value;
+- (BullGameRoomBaseInfoBuilder*) clearSFromClubUrl;
+
+- (BOOL) hasSFromClubCreatorName;
+- (NSString*) sFromClubCreatorName;
+- (BullGameRoomBaseInfoBuilder*) setSFromClubCreatorName:(NSString*) value;
+- (BullGameRoomBaseInfoBuilder*) clearSFromClubCreatorName;
+
+- (BOOL) hasSFromClubCreatorId;
+- (SInt64) sFromClubCreatorId;
+- (BullGameRoomBaseInfoBuilder*) setSFromClubCreatorId:(SInt64) value;
+- (BullGameRoomBaseInfoBuilder*) clearSFromClubCreatorId;
+
+- (BOOL) hasBJoinedGame;
+- (SInt32) bJoinedGame;
+- (BullGameRoomBaseInfoBuilder*) setBJoinedGame:(SInt32) value;
+- (BullGameRoomBaseInfoBuilder*) clearBJoinedGame;
+
+- (BOOL) hasBStartedGame;
+- (SInt32) bStartedGame;
+- (BullGameRoomBaseInfoBuilder*) setBStartedGame:(SInt32) value;
+- (BullGameRoomBaseInfoBuilder*) clearBStartedGame;
+
+- (BOOL) hasBPausedGame;
+- (SInt32) bPausedGame;
+- (BullGameRoomBaseInfoBuilder*) setBPausedGame:(SInt32) value;
+- (BullGameRoomBaseInfoBuilder*) clearBPausedGame;
+
+- (BOOL) hasLPauseBeginTimeStamp;
+- (SInt64) lPauseBeginTimeStamp;
+- (BullGameRoomBaseInfoBuilder*) setLPauseBeginTimeStamp:(SInt64) value;
+- (BullGameRoomBaseInfoBuilder*) clearLPauseBeginTimeStamp;
+
+- (BOOL) hasStCreateUserBaseInfo;
+- (UserBaseInfoNet*) stCreateUserBaseInfo;
+- (BullGameRoomBaseInfoBuilder*) setStCreateUserBaseInfo:(UserBaseInfoNet*) value;
+- (BullGameRoomBaseInfoBuilder*) setStCreateUserBaseInfoBuilder:(UserBaseInfoNetBuilder*) builderForValue;
+- (BullGameRoomBaseInfoBuilder*) mergeStCreateUserBaseInfo:(UserBaseInfoNet*) value;
+- (BullGameRoomBaseInfoBuilder*) clearStCreateUserBaseInfo;
+
+- (BOOL) hasSFromMsg;
+- (NSString*) sFromMsg;
+- (BullGameRoomBaseInfoBuilder*) setSFromMsg:(NSString*) value;
+- (BullGameRoomBaseInfoBuilder*) clearSFromMsg;
+
+- (BOOL) hasIPlayerTakeSeat;
+- (SInt32) iPlayerTakeSeat;
+- (BullGameRoomBaseInfoBuilder*) setIPlayerTakeSeat:(SInt32) value;
+- (BullGameRoomBaseInfoBuilder*) clearIPlayerTakeSeat;
+
+- (BOOL) hasBClosedGame;
+- (SInt32) bClosedGame;
+- (BullGameRoomBaseInfoBuilder*) setBClosedGame:(SInt32) value;
+- (BullGameRoomBaseInfoBuilder*) clearBClosedGame;
+
+- (BOOL) hasLMaxPoint;
+- (SInt64) lMaxPoint;
+- (BullGameRoomBaseInfoBuilder*) setLMaxPoint:(SInt64) value;
+- (BullGameRoomBaseInfoBuilder*) clearLMaxPoint;
+
+- (BOOL) hasBEnableExitAnytime;
+- (SInt32) bEnableExitAnytime;
+- (BullGameRoomBaseInfoBuilder*) setBEnableExitAnytime:(SInt32) value;
+- (BullGameRoomBaseInfoBuilder*) clearBEnableExitAnytime;
+
+- (BOOL) hasLBottomNote;
+- (SInt32) lBottomNote;
+- (BullGameRoomBaseInfoBuilder*) setLBottomNote:(SInt32) value;
+- (BullGameRoomBaseInfoBuilder*) clearLBottomNote;
 @end
 
 @interface TicketInfo : PBGeneratedMessage {

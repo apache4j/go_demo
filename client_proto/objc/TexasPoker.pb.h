@@ -20,6 +20,10 @@
 @class BillInfoNetBuilder;
 @class BravoPokerHistoryInfo;
 @class BravoPokerHistoryInfoBuilder;
+@class BullGameRoomBaseInfo;
+@class BullGameRoomBaseInfoBuilder;
+@class BullQuickGameRoomInfo;
+@class BullQuickGameRoomInfoBuilder;
 @class BuyInsuranceInfo;
 @class BuyInsuranceInfoBuilder;
 @class BuyinControl;
@@ -812,6 +816,8 @@
 @class UserInfoNetV4Builder;
 @class UserOfcBillInfoNet;
 @class UserOfcBillInfoNetBuilder;
+@class UserStatisticsInfoNetBull;
+@class UserStatisticsInfoNetBullBuilder;
 @class UserStatisticsInfoNetNormals;
 @class UserStatisticsInfoNetNormalsBuilder;
 @class UserStatisticsInfoNetOfc;
@@ -7422,9 +7428,9 @@ BOOL INSURANCE_STATUSIsValidValue(INSURANCE_STATUS value);
   BOOL hasLChatRoomId_:1;
   BOOL hasBStarted_:1;
   BOOL hasIGameRoomUserNums_:1;
+  BOOL hasISeatFeeRate_:1;
   BOOL hasBFullAllIn_:1;
   BOOL hasBForceShowCard_:1;
-  BOOL hasBCredit_:1;
   BOOL hasIMaxBuyinRatio_:1;
   BOOL hasIMinBuyinRatio_:1;
   BOOL hasBBuyinControl_:1;
@@ -7434,21 +7440,22 @@ BOOL INSURANCE_STATUSIsValidValue(INSURANCE_STATUS value);
   BOOL hasIAnte_:1;
   BOOL hasBInsurance_:1;
   BOOL hasBInGame_:1;
-  BOOL hasISeatFeeRate_:1;
+  BOOL hasIVpiplimit_:1;
   BOOL hasBPrivateRoom_:1;
   BOOL hasBIplimit_:1;
   BOOL hasBGpslimit_:1;
+  BOOL hasBCredit_:1;
   BOOL hasBPaidStart_:1;
   BOOL hasBNoLimitBet_:1;
   BOOL hasIAutoStartNum_:1;
-  BOOL hasBStraightBig_:1;
   BOOL hasIThinkingInterval_:1;
   BOOL hasBStraddle_:1;
-  BOOL hasBTwiceAnte_:1;
+  BOOL hasBStraightBig_:1;
   BOOL hasITableIndex_:1;
-  BOOL hasBUnloadable_:1;
+  BOOL hasBTwiceAnte_:1;
   BOOL hasIMinRemainRatio_:1;
   BOOL hasIUnloadRatio_:1;
+  BOOL hasBUnloadable_:1;
   BOOL hasStrRoomName_:1;
   BOOL hasSFromClubCreatorName_:1;
   BOOL hasSFromClubUrl_:1;
@@ -7472,9 +7479,9 @@ BOOL INSURANCE_STATUSIsValidValue(INSURANCE_STATUS value);
   SInt64 lChatRoomId;
   SInt32 bStarted;
   SInt32 iGameRoomUserNums;
+  SInt32 iSeatFeeRate;
   SInt32 bFullAllIn;
   SInt32 bForceShowCard;
-  SInt32 bCredit;
   SInt32 iMaxBuyinRatio;
   SInt32 iMinBuyinRatio;
   SInt32 bBuyinControl;
@@ -7484,21 +7491,22 @@ BOOL INSURANCE_STATUSIsValidValue(INSURANCE_STATUS value);
   SInt32 iAnte;
   SInt32 bInsurance;
   SInt32 bInGame;
-  SInt32 iSeatFeeRate;
+  SInt32 iVpiplimit;
   SInt32 bPrivateRoom;
   SInt32 bIplimit;
   SInt32 bGpslimit;
+  SInt32 bCredit;
   SInt32 bPaidStart;
   SInt32 bNoLimitBet;
   SInt32 iAutoStartNum;
-  SInt32 bStraightBig;
   SInt32 iThinkingInterval;
   SInt32 bStraddle;
-  SInt32 bTwiceAnte;
+  SInt32 bStraightBig;
   SInt32 iTableIndex;
-  SInt32 bUnloadable;
+  SInt32 bTwiceAnte;
   SInt32 iMinRemainRatio;
   SInt32 iUnloadRatio;
+  SInt32 bUnloadable;
   NSString* strRoomName;
   NSString* sFromClubCreatorName;
   NSString* sFromClubUrl;
@@ -7560,6 +7568,7 @@ BOOL INSURANCE_STATUSIsValidValue(INSURANCE_STATUS value);
 - (BOOL) hasBForceShowCard;
 - (BOOL) hasBFullAllIn;
 - (BOOL) hasISeatFeeRate;
+- (BOOL) hasIVpiplimit;
 @property (readonly) SInt64 lGameRoomId;
 @property (readonly, strong) NSString* strRoomName;
 @property (readonly, strong) UserBaseInfoNet* stCreateUserBaseInfo;
@@ -7610,6 +7619,7 @@ BOOL INSURANCE_STATUSIsValidValue(INSURANCE_STATUS value);
 @property (readonly) SInt32 bForceShowCard;
 @property (readonly) SInt32 bFullAllIn;
 @property (readonly) SInt32 iSeatFeeRate;
+@property (readonly) SInt32 iVpiplimit;
 
 + (GameRoomBaseInfo*) defaultInstance;
 - (GameRoomBaseInfo*) defaultInstance;
@@ -7897,6 +7907,11 @@ BOOL INSURANCE_STATUSIsValidValue(INSURANCE_STATUS value);
 - (SInt32) iSeatFeeRate;
 - (GameRoomBaseInfoBuilder*) setISeatFeeRate:(SInt32) value;
 - (GameRoomBaseInfoBuilder*) clearISeatFeeRate;
+
+- (BOOL) hasIVpiplimit;
+- (SInt32) iVpiplimit;
+- (GameRoomBaseInfoBuilder*) setIVpiplimit:(SInt32) value;
+- (GameRoomBaseInfoBuilder*) clearIVpiplimit;
 @end
 
 @interface SNGGameRoomBaseInfo : PBGeneratedMessage {
@@ -8561,6 +8576,7 @@ BOOL INSURANCE_STATUSIsValidValue(INSURANCE_STATUS value);
   BOOL hasBPaidStart_:1;
   BOOL hasBForceShowCard_:1;
   BOOL hasBFullAllIn_:1;
+  BOOL hasIVpiplimit_:1;
   BOOL hasSRoomName_:1;
   BOOL hasEGameRoomType_:1;
   BOOL hasECreateRoomType_:1;
@@ -8593,6 +8609,7 @@ BOOL INSURANCE_STATUSIsValidValue(INSURANCE_STATUS value);
   SInt32 bPaidStart;
   SInt32 bForceShowCard;
   SInt32 bFullAllIn;
+  SInt32 iVpiplimit;
   NSString* sRoomName;
   GAME_ROOM_TYPE eGameRoomType;
   CREATE_ROOM_TYPE eCreateRoomType;
@@ -8631,6 +8648,7 @@ BOOL INSURANCE_STATUSIsValidValue(INSURANCE_STATUS value);
 - (BOOL) hasBPaidStart;
 - (BOOL) hasBForceShowCard;
 - (BOOL) hasBFullAllIn;
+- (BOOL) hasIVpiplimit;
 @property (readonly) SInt64 uuid;
 @property (readonly, strong) NSString* sRoomName;
 @property (readonly) SInt64 lSmallBlinds;
@@ -8664,6 +8682,7 @@ BOOL INSURANCE_STATUSIsValidValue(INSURANCE_STATUS value);
 @property (readonly) SInt32 bPaidStart;
 @property (readonly) SInt32 bForceShowCard;
 @property (readonly) SInt32 bFullAllIn;
+@property (readonly) SInt32 iVpiplimit;
 - (UserBaseInfoNet*)vUserBaseInfosAtIndex:(NSUInteger)index;
 
 + (CSCreateGameRoom*) defaultInstance;
@@ -8866,6 +8885,11 @@ BOOL INSURANCE_STATUSIsValidValue(INSURANCE_STATUS value);
 - (SInt32) bFullAllIn;
 - (CSCreateGameRoomBuilder*) setBFullAllIn:(SInt32) value;
 - (CSCreateGameRoomBuilder*) clearBFullAllIn;
+
+- (BOOL) hasIVpiplimit;
+- (SInt32) iVpiplimit;
+- (CSCreateGameRoomBuilder*) setIVpiplimit:(SInt32) value;
+- (CSCreateGameRoomBuilder*) clearIVpiplimit;
 @end
 
 @interface SCCreateGameRoomRsp : PBGeneratedMessage {
@@ -10279,6 +10303,7 @@ BOOL INSURANCE_STATUSIsValidValue(INSURANCE_STATUS value);
   BOOL hasStSnggameRoomBaseInfo_:1;
   BOOL hasStOfcGameRoomBaseInfo_:1;
   BOOL hasStCrbGameRoomBaseInfo_:1;
+  BOOL hasStBullGameRoomBaseInfo_:1;
   BOOL hasEGameRoomType_:1;
   BOOL hasEBuyinControlMessageTypeDeny_:1;
   SInt64 lBuyinActionId;
@@ -10294,6 +10319,7 @@ BOOL INSURANCE_STATUSIsValidValue(INSURANCE_STATUS value);
   SNGGameRoomBaseInfo* stSnggameRoomBaseInfo;
   OfcGameRoomBaseInfo* stOfcGameRoomBaseInfo;
   CrbGameRoomBaseInfo* stCrbGameRoomBaseInfo;
+  BullGameRoomBaseInfo* stBullGameRoomBaseInfo;
   GAME_ROOM_TYPE eGameRoomType;
   BUYIN_CONTROL_MESSAGE_TYPE eBuyinControlMessageTypeDeny;
 }
@@ -10312,6 +10338,7 @@ BOOL INSURANCE_STATUSIsValidValue(INSURANCE_STATUS value);
 - (BOOL) hasLBuyinTime;
 - (BOOL) hasStOfcGameRoomBaseInfo;
 - (BOOL) hasStCrbGameRoomBaseInfo;
+- (BOOL) hasStBullGameRoomBaseInfo;
 @property (readonly) SInt64 lBuyinActionId;
 @property (readonly, strong) UserBaseInfoNet* stFromUser;
 @property (readonly) SInt64 lBuyStacks;
@@ -10327,6 +10354,7 @@ BOOL INSURANCE_STATUSIsValidValue(INSURANCE_STATUS value);
 @property (readonly) SInt64 lBuyinTime;
 @property (readonly, strong) OfcGameRoomBaseInfo* stOfcGameRoomBaseInfo;
 @property (readonly, strong) CrbGameRoomBaseInfo* stCrbGameRoomBaseInfo;
+@property (readonly, strong) BullGameRoomBaseInfo* stBullGameRoomBaseInfo;
 
 + (BuyinControlMsg*) defaultInstance;
 - (BuyinControlMsg*) defaultInstance;
@@ -10447,6 +10475,13 @@ BOOL INSURANCE_STATUSIsValidValue(INSURANCE_STATUS value);
 - (BuyinControlMsgBuilder*) setStCrbGameRoomBaseInfoBuilder:(CrbGameRoomBaseInfoBuilder*) builderForValue;
 - (BuyinControlMsgBuilder*) mergeStCrbGameRoomBaseInfo:(CrbGameRoomBaseInfo*) value;
 - (BuyinControlMsgBuilder*) clearStCrbGameRoomBaseInfo;
+
+- (BOOL) hasStBullGameRoomBaseInfo;
+- (BullGameRoomBaseInfo*) stBullGameRoomBaseInfo;
+- (BuyinControlMsgBuilder*) setStBullGameRoomBaseInfo:(BullGameRoomBaseInfo*) value;
+- (BuyinControlMsgBuilder*) setStBullGameRoomBaseInfoBuilder:(BullGameRoomBaseInfoBuilder*) builderForValue;
+- (BuyinControlMsgBuilder*) mergeStBullGameRoomBaseInfo:(BullGameRoomBaseInfo*) value;
+- (BuyinControlMsgBuilder*) clearStBullGameRoomBaseInfo;
 @end
 
 @interface SCBuyinControlMsg : PBGeneratedMessage {
@@ -17648,6 +17683,8 @@ BOOL INSURANCE_STATUSIsValidValue(INSURANCE_STATUS value);
   NSMutableArray * vOfcQuickGameRoomInfoArray;
   NSMutableArray * vCrbGameRoomBaseInfoArray;
   NSMutableArray * vCowBoyGameRoomBaseInfoArray;
+  NSMutableArray * vBullGameRoomBaseInfoArray;
+  NSMutableArray * vBullQuickGameRoomInfoArray;
 }
 - (BOOL) hasEErrCode;
 - (BOOL) hasIOffset;
@@ -17662,6 +17699,8 @@ BOOL INSURANCE_STATUSIsValidValue(INSURANCE_STATUS value);
 @property (readonly, strong) NSArray * vOfcQuickGameRoomInfo;
 @property (readonly, strong) NSArray * vCrbGameRoomBaseInfo;
 @property (readonly, strong) NSArray * vCowBoyGameRoomBaseInfo;
+@property (readonly, strong) NSArray * vBullGameRoomBaseInfo;
+@property (readonly, strong) NSArray * vBullQuickGameRoomInfo;
 - (GameRoomBaseInfo*)vGameRoomBaseInfosAtIndex:(NSUInteger)index;
 - (SNGGameRoomBaseInfo*)vSnggameRoomBaseInfosAtIndex:(NSUInteger)index;
 - (QuickGameRoomInfo*)vQuickGameRoomInfosAtIndex:(NSUInteger)index;
@@ -17671,6 +17710,8 @@ BOOL INSURANCE_STATUSIsValidValue(INSURANCE_STATUS value);
 - (OfcQuickGameRoomInfo*)vOfcQuickGameRoomInfoAtIndex:(NSUInteger)index;
 - (CrbGameRoomBaseInfo*)vCrbGameRoomBaseInfoAtIndex:(NSUInteger)index;
 - (CowBoyGameRoomBaseInfo*)vCowBoyGameRoomBaseInfoAtIndex:(NSUInteger)index;
+- (BullGameRoomBaseInfo*)vBullGameRoomBaseInfoAtIndex:(NSUInteger)index;
+- (BullQuickGameRoomInfo*)vBullQuickGameRoomInfoAtIndex:(NSUInteger)index;
 
 + (SCGetFrontPageInfoV4Rsp*) defaultInstance;
 - (SCGetFrontPageInfoV4Rsp*) defaultInstance;
@@ -17770,6 +17811,18 @@ BOOL INSURANCE_STATUSIsValidValue(INSURANCE_STATUS value);
 - (SCGetFrontPageInfoV4RspBuilder *)addVCowBoyGameRoomBaseInfo:(CowBoyGameRoomBaseInfo*)value;
 - (SCGetFrontPageInfoV4RspBuilder *)setVCowBoyGameRoomBaseInfoArray:(NSArray *)array;
 - (SCGetFrontPageInfoV4RspBuilder *)clearVCowBoyGameRoomBaseInfo;
+
+- (NSMutableArray *)vBullGameRoomBaseInfo;
+- (BullGameRoomBaseInfo*)vBullGameRoomBaseInfoAtIndex:(NSUInteger)index;
+- (SCGetFrontPageInfoV4RspBuilder *)addVBullGameRoomBaseInfo:(BullGameRoomBaseInfo*)value;
+- (SCGetFrontPageInfoV4RspBuilder *)setVBullGameRoomBaseInfoArray:(NSArray *)array;
+- (SCGetFrontPageInfoV4RspBuilder *)clearVBullGameRoomBaseInfo;
+
+- (NSMutableArray *)vBullQuickGameRoomInfo;
+- (BullQuickGameRoomInfo*)vBullQuickGameRoomInfoAtIndex:(NSUInteger)index;
+- (SCGetFrontPageInfoV4RspBuilder *)addVBullQuickGameRoomInfo:(BullQuickGameRoomInfo*)value;
+- (SCGetFrontPageInfoV4RspBuilder *)setVBullQuickGameRoomInfoArray:(NSArray *)array;
+- (SCGetFrontPageInfoV4RspBuilder *)clearVBullQuickGameRoomInfo;
 @end
 
 @interface OfcQuickGameRoomInfo : PBGeneratedMessage {
@@ -17850,6 +17903,86 @@ BOOL INSURANCE_STATUSIsValidValue(INSURANCE_STATUS value);
 - (QUICK_GAME_ROOM_STATUS) eQuickGameRoomStatus;
 - (OfcQuickGameRoomInfoBuilder*) setEQuickGameRoomStatus:(QUICK_GAME_ROOM_STATUS) value;
 - (OfcQuickGameRoomInfoBuilder*) clearEQuickGameRoomStatus;
+@end
+
+@interface BullQuickGameRoomInfo : PBGeneratedMessage {
+@private
+  BOOL hasSCryptCode_:1;
+  BOOL hasStChatRoomInfo_:1;
+  BOOL hasStBullGameRoomBaseInfo_:1;
+  BOOL hasEQuickGameRoomStatus_:1;
+  NSString* sCryptCode;
+  ChatRoomInfo* stChatRoomInfo;
+  BullGameRoomBaseInfo* stBullGameRoomBaseInfo;
+  QUICK_GAME_ROOM_STATUS eQuickGameRoomStatus;
+}
+- (BOOL) hasStChatRoomInfo;
+- (BOOL) hasStBullGameRoomBaseInfo;
+- (BOOL) hasSCryptCode;
+- (BOOL) hasEQuickGameRoomStatus;
+@property (readonly, strong) ChatRoomInfo* stChatRoomInfo;
+@property (readonly, strong) BullGameRoomBaseInfo* stBullGameRoomBaseInfo;
+@property (readonly, strong) NSString* sCryptCode;
+@property (readonly) QUICK_GAME_ROOM_STATUS eQuickGameRoomStatus;
+
++ (BullQuickGameRoomInfo*) defaultInstance;
+- (BullQuickGameRoomInfo*) defaultInstance;
+
+- (BOOL) isInitialized;
+- (void) writeToCodedOutputStream:(PBCodedOutputStream*) output;
+- (BullQuickGameRoomInfoBuilder*) builder;
++ (BullQuickGameRoomInfoBuilder*) builder;
++ (BullQuickGameRoomInfoBuilder*) builderWithPrototype:(BullQuickGameRoomInfo*) prototype;
+- (BullQuickGameRoomInfoBuilder*) toBuilder;
+
++ (BullQuickGameRoomInfo*) parseFromData:(NSData*) data;
++ (BullQuickGameRoomInfo*) parseFromData:(NSData*) data extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
++ (BullQuickGameRoomInfo*) parseFromInputStream:(NSInputStream*) input;
++ (BullQuickGameRoomInfo*) parseFromInputStream:(NSInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
++ (BullQuickGameRoomInfo*) parseFromCodedInputStream:(PBCodedInputStream*) input;
++ (BullQuickGameRoomInfo*) parseFromCodedInputStream:(PBCodedInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
+@end
+
+@interface BullQuickGameRoomInfoBuilder : PBGeneratedMessageBuilder {
+@private
+  BullQuickGameRoomInfo* result;
+}
+
+- (BullQuickGameRoomInfo*) defaultInstance;
+
+- (BullQuickGameRoomInfoBuilder*) clear;
+- (BullQuickGameRoomInfoBuilder*) clone;
+
+- (BullQuickGameRoomInfo*) build;
+- (BullQuickGameRoomInfo*) buildPartial;
+
+- (BullQuickGameRoomInfoBuilder*) mergeFrom:(BullQuickGameRoomInfo*) other;
+- (BullQuickGameRoomInfoBuilder*) mergeFromCodedInputStream:(PBCodedInputStream*) input;
+- (BullQuickGameRoomInfoBuilder*) mergeFromCodedInputStream:(PBCodedInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
+
+- (BOOL) hasStChatRoomInfo;
+- (ChatRoomInfo*) stChatRoomInfo;
+- (BullQuickGameRoomInfoBuilder*) setStChatRoomInfo:(ChatRoomInfo*) value;
+- (BullQuickGameRoomInfoBuilder*) setStChatRoomInfoBuilder:(ChatRoomInfoBuilder*) builderForValue;
+- (BullQuickGameRoomInfoBuilder*) mergeStChatRoomInfo:(ChatRoomInfo*) value;
+- (BullQuickGameRoomInfoBuilder*) clearStChatRoomInfo;
+
+- (BOOL) hasStBullGameRoomBaseInfo;
+- (BullGameRoomBaseInfo*) stBullGameRoomBaseInfo;
+- (BullQuickGameRoomInfoBuilder*) setStBullGameRoomBaseInfo:(BullGameRoomBaseInfo*) value;
+- (BullQuickGameRoomInfoBuilder*) setStBullGameRoomBaseInfoBuilder:(BullGameRoomBaseInfoBuilder*) builderForValue;
+- (BullQuickGameRoomInfoBuilder*) mergeStBullGameRoomBaseInfo:(BullGameRoomBaseInfo*) value;
+- (BullQuickGameRoomInfoBuilder*) clearStBullGameRoomBaseInfo;
+
+- (BOOL) hasSCryptCode;
+- (NSString*) sCryptCode;
+- (BullQuickGameRoomInfoBuilder*) setSCryptCode:(NSString*) value;
+- (BullQuickGameRoomInfoBuilder*) clearSCryptCode;
+
+- (BOOL) hasEQuickGameRoomStatus;
+- (QUICK_GAME_ROOM_STATUS) eQuickGameRoomStatus;
+- (BullQuickGameRoomInfoBuilder*) setEQuickGameRoomStatus:(QUICK_GAME_ROOM_STATUS) value;
+- (BullQuickGameRoomInfoBuilder*) clearEQuickGameRoomStatus;
 @end
 
 @interface CSGetGameRoomInfoByRoomID : PBGeneratedMessage {

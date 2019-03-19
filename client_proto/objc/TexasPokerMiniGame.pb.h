@@ -12,6 +12,8 @@
 @class BannerInfoBuilder;
 @class BravoPokerHistoryInfo;
 @class BravoPokerHistoryInfoBuilder;
+@class BullGameRoomBaseInfo;
+@class BullGameRoomBaseInfoBuilder;
 @class CSMiniGameChange;
 @class CSMiniGameChangeBuilder;
 @class CSMiniGameCheck;

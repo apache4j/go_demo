@@ -392,6 +392,40 @@ BOOL TEXAS_CMDIsValidValue(TEXAS_CMD value) {
     case TEXAS_CMDCmdCsgetBankInfosByRoomId:
     case TEXAS_CMDCmdCscallBank:
     case TEXAS_CMDCmdCscancelCallBank:
+    case TEXAS_CMDCmdCsbullBuyBuyIn:
+    case TEXAS_CMDCmdCsbullBuyinAction:
+    case TEXAS_CMDCmdCsbullForceStandup:
+    case TEXAS_CMDCmdCsbullPlaceCards:
+    case TEXAS_CMDCmdCsbullUseDelayItem:
+    case TEXAS_CMDCmdCscancelBullGame:
+    case TEXAS_CMDCmdCscancelDelegateBullGameRoom:
+    case TEXAS_CMDCmdCscreateBullGameRoom:
+    case TEXAS_CMDCmdCscreateQuickBullGameRoom:
+    case TEXAS_CMDCmdCsendUpBullGame:
+    case TEXAS_CMDCmdCsenterBullGameRoom:
+    case TEXAS_CMDCmdCsgetBullBillInfoByBillId:
+    case TEXAS_CMDCmdCsgetBullBillInfoByRoomId:
+    case TEXAS_CMDCmdCsgetBullBillInfos:
+    case TEXAS_CMDCmdCsgetBullGameRoomBaseInfo:
+    case TEXAS_CMDCmdCsgetBullGameRoomInfoByRoomId:
+    case TEXAS_CMDCmdCsgetBullGameRoomLeagueClubs:
+    case TEXAS_CMDCmdCsgetBullStandByList:
+    case TEXAS_CMDCmdCsgetBullStandByUuids:
+    case TEXAS_CMDCmdCsgetMyQuickBullGameRoom:
+    case TEXAS_CMDCmdCsleaveBullGameRoom:
+    case TEXAS_CMDCmdCspauseBullGame:
+    case TEXAS_CMDCmdCsremoveBullBill:
+    case TEXAS_CMDCmdCssetBullBuyinControlState:
+    case TEXAS_CMDCmdCssitDownBullGameRoom:
+    case TEXAS_CMDCmdCsstartQuickBullGameRoom:
+    case TEXAS_CMDCmdScbullGameRoomStateChange:
+    case TEXAS_CMDCmdScsystemBullGameRoomMsg:
+    case TEXAS_CMDCmdCssaveBullFavorite:
+    case TEXAS_CMDCmdCsshareBullFavorite:
+    case TEXAS_CMDCmdCsrenameBullFavorite:
+    case TEXAS_CMDCmdCsgetPokerBullHandResultByHandId:
+    case TEXAS_CMDCmdCsremoveBullFavorite:
+    case TEXAS_CMDCmdCsupdateClubUserStatus:
     case TEXAS_CMDCmdScregisterRsp:
     case TEXAS_CMDCmdScuploadPhoneNumberRsp:
     case TEXAS_CMDCmdScuploadVerifyCodeRsp:
@@ -761,6 +795,40 @@ BOOL TEXAS_CMDIsValidValue(TEXAS_CMD value) {
     case TEXAS_CMDCmdScgetBankInfosByRoomIdRsp:
     case TEXAS_CMDCmdSccallBankRsp:
     case TEXAS_CMDCmdSccancelCallBankRsp:
+    case TEXAS_CMDCmdScbullBuyBuyInRsp:
+    case TEXAS_CMDCmdScbullBuyinActionRsp:
+    case TEXAS_CMDCmdScbullForceStandupRsp:
+    case TEXAS_CMDCmdScbullPlaceCardsRsp:
+    case TEXAS_CMDCmdScbullUseDelayItemRsp:
+    case TEXAS_CMDCmdSccancelBullGameRsp:
+    case TEXAS_CMDCmdSccancelDelegateBullGameRoomRsp:
+    case TEXAS_CMDCmdSccreateBullGameRoomRsp:
+    case TEXAS_CMDCmdSccreateQuickBullGameRoomRsp:
+    case TEXAS_CMDCmdScendUpBullGameRsp:
+    case TEXAS_CMDCmdScenterBullGameRoomRsp:
+    case TEXAS_CMDCmdScgetBullBillInfoByBillIdrsp:
+    case TEXAS_CMDCmdScgetBullBillInfoByRoomIdrsp:
+    case TEXAS_CMDCmdScgetBullBillInfosRsp:
+    case TEXAS_CMDCmdScgetBullGameRoomBaseInfoRsp:
+    case TEXAS_CMDCmdScgetBullGameRoomInfoByRoomIdRsp:
+    case TEXAS_CMDCmdScgetBullGameRoomLeagueClubsRsp:
+    case TEXAS_CMDCmdScgetBullStandByListRsp:
+    case TEXAS_CMDCmdScgetBullStandByUuidsRsp:
+    case TEXAS_CMDCmdScgetMyQuickBullGameRoomRsp:
+    case TEXAS_CMDCmdScleaveBullGameRoomRsp:
+    case TEXAS_CMDCmdScpauseBullGameRsp:
+    case TEXAS_CMDCmdScremoveBullBillRsp:
+    case TEXAS_CMDCmdScsetBullBuyinControlStateRsp:
+    case TEXAS_CMDCmdScsitDownBullGameRoomRsp:
+    case TEXAS_CMDCmdScstartQuickBullGameRoomRsp:
+    case TEXAS_CMDCmdCsbullGameRoomStateChangeRsp:
+    case TEXAS_CMDCmdCssystemBullGameRoomMsgRsp:
+    case TEXAS_CMDCmdScsaveBullFavoriteRsp:
+    case TEXAS_CMDCmdScshareBullFavoriteRsp:
+    case TEXAS_CMDCmdScrenameBullFavoriteRsp:
+    case TEXAS_CMDCmdScgetPokerBullHandResultByHandIdrsp:
+    case TEXAS_CMDCmdScremoveBullFavoriteRsp:
+    case TEXAS_CMDCmdScupdateClubUserStatusRsp:
     case TEXAS_CMDCmdCsminiGameStart:
     case TEXAS_CMDCmdCsminiGameChange:
     case TEXAS_CMDCmdCsminiGameDouble:

@@ -13,6 +13,8 @@
 @class BannerInfoBuilder;
 @class BravoPokerHistoryInfo;
 @class BravoPokerHistoryInfoBuilder;
+@class BullGameRoomBaseInfo;
+@class BullGameRoomBaseInfoBuilder;
 @class CSBuyNickname;
 @class CSBuyNicknameBuilder;
 @class CSCheckNicknameStatus;
@@ -227,6 +229,8 @@
 @class UserFriendInfoNetBuilder;
 @class UserInfoNetV4;
 @class UserInfoNetV4Builder;
+@class UserStatisticsInfoNetBull;
+@class UserStatisticsInfoNetBullBuilder;
 @class UserStatisticsInfoNetNormals;
 @class UserStatisticsInfoNetNormalsBuilder;
 @class UserStatisticsInfoNetOfc;
@@ -1090,6 +1094,82 @@ BOOL FRIEND_MESSAGE_TYPEIsValidValue(FRIEND_MESSAGE_TYPE value);
 - (UserStatisticsInfoNetOfcBuilder*) clearLHandsCount;
 @end
 
+@interface UserStatisticsInfoNetBull : PBGeneratedMessage {
+@private
+  BOOL hasLGamesCount_:1;
+  BOOL hasLProfitTotally_:1;
+  BOOL hasLHandsCount_:1;
+  BOOL hasEUnitOfDaysType_:1;
+  SInt64 lGamesCount;
+  SInt64 lProfitTotally;
+  SInt64 lHandsCount;
+  UNIT_OF_DAYS_TYPE eUnitOfDaysType;
+}
+- (BOOL) hasEUnitOfDaysType;
+- (BOOL) hasLGamesCount;
+- (BOOL) hasLProfitTotally;
+- (BOOL) hasLHandsCount;
+@property (readonly) UNIT_OF_DAYS_TYPE eUnitOfDaysType;
+@property (readonly) SInt64 lGamesCount;
+@property (readonly) SInt64 lProfitTotally;
+@property (readonly) SInt64 lHandsCount;
+
++ (UserStatisticsInfoNetBull*) defaultInstance;
+- (UserStatisticsInfoNetBull*) defaultInstance;
+
+- (BOOL) isInitialized;
+- (void) writeToCodedOutputStream:(PBCodedOutputStream*) output;
+- (UserStatisticsInfoNetBullBuilder*) builder;
++ (UserStatisticsInfoNetBullBuilder*) builder;
++ (UserStatisticsInfoNetBullBuilder*) builderWithPrototype:(UserStatisticsInfoNetBull*) prototype;
+- (UserStatisticsInfoNetBullBuilder*) toBuilder;
+
++ (UserStatisticsInfoNetBull*) parseFromData:(NSData*) data;
++ (UserStatisticsInfoNetBull*) parseFromData:(NSData*) data extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
++ (UserStatisticsInfoNetBull*) parseFromInputStream:(NSInputStream*) input;
++ (UserStatisticsInfoNetBull*) parseFromInputStream:(NSInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
++ (UserStatisticsInfoNetBull*) parseFromCodedInputStream:(PBCodedInputStream*) input;
++ (UserStatisticsInfoNetBull*) parseFromCodedInputStream:(PBCodedInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
+@end
+
+@interface UserStatisticsInfoNetBullBuilder : PBGeneratedMessageBuilder {
+@private
+  UserStatisticsInfoNetBull* result;
+}
+
+- (UserStatisticsInfoNetBull*) defaultInstance;
+
+- (UserStatisticsInfoNetBullBuilder*) clear;
+- (UserStatisticsInfoNetBullBuilder*) clone;
+
+- (UserStatisticsInfoNetBull*) build;
+- (UserStatisticsInfoNetBull*) buildPartial;
+
+- (UserStatisticsInfoNetBullBuilder*) mergeFrom:(UserStatisticsInfoNetBull*) other;
+- (UserStatisticsInfoNetBullBuilder*) mergeFromCodedInputStream:(PBCodedInputStream*) input;
+- (UserStatisticsInfoNetBullBuilder*) mergeFromCodedInputStream:(PBCodedInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
+
+- (BOOL) hasEUnitOfDaysType;
+- (UNIT_OF_DAYS_TYPE) eUnitOfDaysType;
+- (UserStatisticsInfoNetBullBuilder*) setEUnitOfDaysType:(UNIT_OF_DAYS_TYPE) value;
+- (UserStatisticsInfoNetBullBuilder*) clearEUnitOfDaysType;
+
+- (BOOL) hasLGamesCount;
+- (SInt64) lGamesCount;
+- (UserStatisticsInfoNetBullBuilder*) setLGamesCount:(SInt64) value;
+- (UserStatisticsInfoNetBullBuilder*) clearLGamesCount;
+
+- (BOOL) hasLProfitTotally;
+- (SInt64) lProfitTotally;
+- (UserStatisticsInfoNetBullBuilder*) setLProfitTotally:(SInt64) value;
+- (UserStatisticsInfoNetBullBuilder*) clearLProfitTotally;
+
+- (BOOL) hasLHandsCount;
+- (SInt64) lHandsCount;
+- (UserStatisticsInfoNetBullBuilder*) setLHandsCount:(SInt64) value;
+- (UserStatisticsInfoNetBullBuilder*) clearLHandsCount;
+@end
+
 @interface AchievementInfoNet : PBGeneratedMessage {
 @private
   BOOL hasIAchievementId_:1;
@@ -1173,15 +1253,18 @@ BOOL FRIEND_MESSAGE_TYPEIsValidValue(FRIEND_MESSAGE_TYPE value);
   NSMutableArray * stUserStatisticsInfoNetNormalsArray;
   NSMutableArray * stUserStatisticsInfoNetTournamentsArray;
   NSMutableArray * stUserStatisticsInfoNetOfcArray;
+  NSMutableArray * stUserStatisticsInfoNetBullArray;
 }
 - (BOOL) hasStBaseInfo;
 @property (readonly, strong) UserBaseInfoNet* stBaseInfo;
 @property (readonly, strong) NSArray * stUserStatisticsInfoNetNormals;
 @property (readonly, strong) NSArray * stUserStatisticsInfoNetTournaments;
 @property (readonly, strong) NSArray * stUserStatisticsInfoNetOfc;
+@property (readonly, strong) NSArray * stUserStatisticsInfoNetBull;
 - (UserStatisticsInfoNetNormals*)stUserStatisticsInfoNetNormalsAtIndex:(NSUInteger)index;
 - (UserStatisticsInfoNetTournaments*)stUserStatisticsInfoNetTournamentsAtIndex:(NSUInteger)index;
 - (UserStatisticsInfoNetOfc*)stUserStatisticsInfoNetOfcAtIndex:(NSUInteger)index;
+- (UserStatisticsInfoNetBull*)stUserStatisticsInfoNetBullAtIndex:(NSUInteger)index;
 
 + (UserInfoNetV4*) defaultInstance;
 - (UserInfoNetV4*) defaultInstance;
@@ -1242,6 +1325,12 @@ BOOL FRIEND_MESSAGE_TYPEIsValidValue(FRIEND_MESSAGE_TYPE value);
 - (UserInfoNetV4Builder *)addStUserStatisticsInfoNetOfc:(UserStatisticsInfoNetOfc*)value;
 - (UserInfoNetV4Builder *)setStUserStatisticsInfoNetOfcArray:(NSArray *)array;
 - (UserInfoNetV4Builder *)clearStUserStatisticsInfoNetOfc;
+
+- (NSMutableArray *)stUserStatisticsInfoNetBull;
+- (UserStatisticsInfoNetBull*)stUserStatisticsInfoNetBullAtIndex:(NSUInteger)index;
+- (UserInfoNetV4Builder *)addStUserStatisticsInfoNetBull:(UserStatisticsInfoNetBull*)value;
+- (UserInfoNetV4Builder *)setStUserStatisticsInfoNetBullArray:(NSArray *)array;
+- (UserInfoNetV4Builder *)clearStUserStatisticsInfoNetBull;
 @end
 
 @interface CSGetUserBaseInfo : PBGeneratedMessage {

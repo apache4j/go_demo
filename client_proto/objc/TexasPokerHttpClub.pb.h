@@ -24,6 +24,10 @@
 @class BillInfoNetBuilder;
 @class BravoPokerHistoryInfo;
 @class BravoPokerHistoryInfoBuilder;
+@class BullGameRoomBaseInfo;
+@class BullGameRoomBaseInfoBuilder;
+@class BullQuickGameRoomInfo;
+@class BullQuickGameRoomInfoBuilder;
 @class BuyInsuranceInfo;
 @class BuyInsuranceInfoBuilder;
 @class BuyinControl;
@@ -398,6 +402,8 @@
 @class CSSystemQuickGameRoomMsRspgBuilder;
 @class CSTemporarilyLeave;
 @class CSTemporarilyLeaveBuilder;
+@class CSUpdateClubUserStatus;
+@class CSUpdateClubUserStatusBuilder;
 @class CSUploadAPNToken;
 @class CSUploadAPNTokenBuilder;
 @class CSUploadChatRoomIcon;
@@ -972,6 +978,8 @@
 @class SCSystemQuickGameRoomMsgBuilder;
 @class SCTemporarilyLeaveRsp;
 @class SCTemporarilyLeaveRspBuilder;
+@class SCUpdateClubUserStatusRsp;
+@class SCUpdateClubUserStatusRspBuilder;
 @class SCUploadAPNTokenRsp;
 @class SCUploadAPNTokenRspBuilder;
 @class SCUploadChatRoomIconRsp;
@@ -1054,6 +1062,8 @@
 @class UserInfoNetV4Builder;
 @class UserOfcBillInfoNet;
 @class UserOfcBillInfoNetBuilder;
+@class UserStatisticsInfoNetBull;
+@class UserStatisticsInfoNetBullBuilder;
 @class UserStatisticsInfoNetNormals;
 @class UserStatisticsInfoNetNormalsBuilder;
 @class UserStatisticsInfoNetOfc;
@@ -1168,6 +1178,7 @@ BOOL CREDIT_MSG_TYPEIsValidValue(CREDIT_MSG_TYPE value);
   BOOL hasLAgentUuid_:1;
   BOOL hasIGender_:1;
   BOOL hasBAgent_:1;
+  BOOL hasBFrozen_:1;
   BOOL hasStrNick_:1;
   BOOL hasSShowId_:1;
   BOOL hasStrSmallCover_:1;
@@ -1180,6 +1191,7 @@ BOOL CREDIT_MSG_TYPEIsValidValue(CREDIT_MSG_TYPE value);
   SInt64 lAgentUuid;
   SInt32 iGender;
   SInt32 bAgent;
+  SInt32 bFrozen;
   NSString* strNick;
   NSString* sShowId;
   NSString* strSmallCover;
@@ -1197,6 +1209,7 @@ BOOL CREDIT_MSG_TYPEIsValidValue(CREDIT_MSG_TYPE value);
 - (BOOL) hasLCreditFrozen;
 - (BOOL) hasBAgent;
 - (BOOL) hasLAgentUuid;
+- (BOOL) hasBFrozen;
 @property (readonly) SInt64 uuid;
 @property (readonly, strong) NSString* strNick;
 @property (readonly, strong) NSString* sShowId;
@@ -1209,6 +1222,7 @@ BOOL CREDIT_MSG_TYPEIsValidValue(CREDIT_MSG_TYPE value);
 @property (readonly) SInt64 lCreditFrozen;
 @property (readonly) SInt32 bAgent;
 @property (readonly) SInt64 lAgentUuid;
+@property (readonly) SInt32 bFrozen;
 
 + (ClubUserInfo*) defaultInstance;
 - (ClubUserInfo*) defaultInstance;
@@ -1304,6 +1318,11 @@ BOOL CREDIT_MSG_TYPEIsValidValue(CREDIT_MSG_TYPE value);
 - (SInt64) lAgentUuid;
 - (ClubUserInfoBuilder*) setLAgentUuid:(SInt64) value;
 - (ClubUserInfoBuilder*) clearLAgentUuid;
+
+- (BOOL) hasBFrozen;
+- (SInt32) bFrozen;
+- (ClubUserInfoBuilder*) setBFrozen:(SInt32) value;
+- (ClubUserInfoBuilder*) clearBFrozen;
 @end
 
 @interface AgentRationDetail : PBGeneratedMessage {
@@ -8229,6 +8248,142 @@ BOOL CREDIT_MSG_TYPEIsValidValue(CREDIT_MSG_TYPE value);
 - (SCGetClubCreditCoinDetailRspBuilder*) setStClubBaseInfoBuilder:(ClubBaseInfoBuilder*) builderForValue;
 - (SCGetClubCreditCoinDetailRspBuilder*) mergeStClubBaseInfo:(ClubBaseInfo*) value;
 - (SCGetClubCreditCoinDetailRspBuilder*) clearStClubBaseInfo;
+@end
+
+@interface CSUpdateClubUserStatus : PBGeneratedMessage {
+@private
+  BOOL hasUuid_:1;
+  BOOL hasLClubId_:1;
+  BOOL hasLClubUserUuid_:1;
+  BOOL hasBFroze_:1;
+  SInt64 uuid;
+  SInt64 lClubId;
+  SInt64 lClubUserUuid;
+  SInt32 bFroze;
+}
+- (BOOL) hasUuid;
+- (BOOL) hasLClubId;
+- (BOOL) hasLClubUserUuid;
+- (BOOL) hasBFroze;
+@property (readonly) SInt64 uuid;
+@property (readonly) SInt64 lClubId;
+@property (readonly) SInt64 lClubUserUuid;
+@property (readonly) SInt32 bFroze;
+
++ (CSUpdateClubUserStatus*) defaultInstance;
+- (CSUpdateClubUserStatus*) defaultInstance;
+
+- (BOOL) isInitialized;
+- (void) writeToCodedOutputStream:(PBCodedOutputStream*) output;
+- (CSUpdateClubUserStatusBuilder*) builder;
++ (CSUpdateClubUserStatusBuilder*) builder;
++ (CSUpdateClubUserStatusBuilder*) builderWithPrototype:(CSUpdateClubUserStatus*) prototype;
+- (CSUpdateClubUserStatusBuilder*) toBuilder;
+
++ (CSUpdateClubUserStatus*) parseFromData:(NSData*) data;
++ (CSUpdateClubUserStatus*) parseFromData:(NSData*) data extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
++ (CSUpdateClubUserStatus*) parseFromInputStream:(NSInputStream*) input;
++ (CSUpdateClubUserStatus*) parseFromInputStream:(NSInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
++ (CSUpdateClubUserStatus*) parseFromCodedInputStream:(PBCodedInputStream*) input;
++ (CSUpdateClubUserStatus*) parseFromCodedInputStream:(PBCodedInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
+@end
+
+@interface CSUpdateClubUserStatusBuilder : PBGeneratedMessageBuilder {
+@private
+  CSUpdateClubUserStatus* result;
+}
+
+- (CSUpdateClubUserStatus*) defaultInstance;
+
+- (CSUpdateClubUserStatusBuilder*) clear;
+- (CSUpdateClubUserStatusBuilder*) clone;
+
+- (CSUpdateClubUserStatus*) build;
+- (CSUpdateClubUserStatus*) buildPartial;
+
+- (CSUpdateClubUserStatusBuilder*) mergeFrom:(CSUpdateClubUserStatus*) other;
+- (CSUpdateClubUserStatusBuilder*) mergeFromCodedInputStream:(PBCodedInputStream*) input;
+- (CSUpdateClubUserStatusBuilder*) mergeFromCodedInputStream:(PBCodedInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
+
+- (BOOL) hasUuid;
+- (SInt64) uuid;
+- (CSUpdateClubUserStatusBuilder*) setUuid:(SInt64) value;
+- (CSUpdateClubUserStatusBuilder*) clearUuid;
+
+- (BOOL) hasLClubId;
+- (SInt64) lClubId;
+- (CSUpdateClubUserStatusBuilder*) setLClubId:(SInt64) value;
+- (CSUpdateClubUserStatusBuilder*) clearLClubId;
+
+- (BOOL) hasLClubUserUuid;
+- (SInt64) lClubUserUuid;
+- (CSUpdateClubUserStatusBuilder*) setLClubUserUuid:(SInt64) value;
+- (CSUpdateClubUserStatusBuilder*) clearLClubUserUuid;
+
+- (BOOL) hasBFroze;
+- (SInt32) bFroze;
+- (CSUpdateClubUserStatusBuilder*) setBFroze:(SInt32) value;
+- (CSUpdateClubUserStatusBuilder*) clearBFroze;
+@end
+
+@interface SCUpdateClubUserStatusRsp : PBGeneratedMessage {
+@private
+  BOOL hasStClubUserCrditInfo_:1;
+  BOOL hasEErrCode_:1;
+  ClubUserCrditInfo* stClubUserCrditInfo;
+  ERROR_CODE_TYPE eErrCode;
+}
+- (BOOL) hasEErrCode;
+- (BOOL) hasStClubUserCrditInfo;
+@property (readonly) ERROR_CODE_TYPE eErrCode;
+@property (readonly, strong) ClubUserCrditInfo* stClubUserCrditInfo;
+
++ (SCUpdateClubUserStatusRsp*) defaultInstance;
+- (SCUpdateClubUserStatusRsp*) defaultInstance;
+
+- (BOOL) isInitialized;
+- (void) writeToCodedOutputStream:(PBCodedOutputStream*) output;
+- (SCUpdateClubUserStatusRspBuilder*) builder;
++ (SCUpdateClubUserStatusRspBuilder*) builder;
++ (SCUpdateClubUserStatusRspBuilder*) builderWithPrototype:(SCUpdateClubUserStatusRsp*) prototype;
+- (SCUpdateClubUserStatusRspBuilder*) toBuilder;
+
++ (SCUpdateClubUserStatusRsp*) parseFromData:(NSData*) data;
++ (SCUpdateClubUserStatusRsp*) parseFromData:(NSData*) data extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
++ (SCUpdateClubUserStatusRsp*) parseFromInputStream:(NSInputStream*) input;
++ (SCUpdateClubUserStatusRsp*) parseFromInputStream:(NSInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
++ (SCUpdateClubUserStatusRsp*) parseFromCodedInputStream:(PBCodedInputStream*) input;
++ (SCUpdateClubUserStatusRsp*) parseFromCodedInputStream:(PBCodedInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
+@end
+
+@interface SCUpdateClubUserStatusRspBuilder : PBGeneratedMessageBuilder {
+@private
+  SCUpdateClubUserStatusRsp* result;
+}
+
+- (SCUpdateClubUserStatusRsp*) defaultInstance;
+
+- (SCUpdateClubUserStatusRspBuilder*) clear;
+- (SCUpdateClubUserStatusRspBuilder*) clone;
+
+- (SCUpdateClubUserStatusRsp*) build;
+- (SCUpdateClubUserStatusRsp*) buildPartial;
+
+- (SCUpdateClubUserStatusRspBuilder*) mergeFrom:(SCUpdateClubUserStatusRsp*) other;
+- (SCUpdateClubUserStatusRspBuilder*) mergeFromCodedInputStream:(PBCodedInputStream*) input;
+- (SCUpdateClubUserStatusRspBuilder*) mergeFromCodedInputStream:(PBCodedInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
+
+- (BOOL) hasEErrCode;
+- (ERROR_CODE_TYPE) eErrCode;
+- (SCUpdateClubUserStatusRspBuilder*) setEErrCode:(ERROR_CODE_TYPE) value;
+- (SCUpdateClubUserStatusRspBuilder*) clearEErrCode;
+
+- (BOOL) hasStClubUserCrditInfo;
+- (ClubUserCrditInfo*) stClubUserCrditInfo;
+- (SCUpdateClubUserStatusRspBuilder*) setStClubUserCrditInfo:(ClubUserCrditInfo*) value;
+- (SCUpdateClubUserStatusRspBuilder*) setStClubUserCrditInfoBuilder:(ClubUserCrditInfoBuilder*) builderForValue;
+- (SCUpdateClubUserStatusRspBuilder*) mergeStClubUserCrditInfo:(ClubUserCrditInfo*) value;
+- (SCUpdateClubUserStatusRspBuilder*) clearStClubUserCrditInfo;
 @end
 
 

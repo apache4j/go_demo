@@ -211,6 +211,8 @@ BOOL ERROR_CODE_TYPEIsValidValue(ERROR_CODE_TYPE value) {
     case ERROR_CODE_TYPEErrorCodeTypeCanNotJoinCommonLeague:
     case ERROR_CODE_TYPEErrorCodeTypeQuitCommonLeagueFirstToCredit:
     case ERROR_CODE_TYPEErrorCodeTypeUserHasBeanFrozen:
+    case ERROR_CODE_TYPEErrorCodeTypeOnlyLeagueManagerUnfrozen:
+    case ERROR_CODE_TYPEErrorCodeTypeVpipLimitCanNotBuyin:
     case ERROR_CODE_TYPEErrorCodeTypeMiniGameInvalidUser:
     case ERROR_CODE_TYPEErrorCodeTypeMiniGameNoMoney:
     case ERROR_CODE_TYPEErrorCodeTypeMiniGameInvalidCmd:
@@ -258,6 +260,7 @@ BOOL GAME_ROOM_TYPEIsValidValue(GAME_ROOM_TYPE value) {
     case GAME_ROOM_TYPEGameRoomShortDeckInsurance:
     case GAME_ROOM_TYPEGameRoomCrb:
     case GAME_ROOM_TYPEGameRoomCowBoy:
+    case GAME_ROOM_TYPEGameRoomBull:
       return YES;
     default:
       return NO;
@@ -18883,6 +18886,1768 @@ static OfcGameRoomBaseInfo* defaultOfcGameRoomBaseInfoInstance = nil;
 - (OfcGameRoomBaseInfoBuilder*) clearBPaidStart {
   result.hasBPaidStart = NO;
   result.bPaidStart = 0;
+  return self;
+}
+@end
+
+@interface BullGameRoomBaseInfo ()
+@property SInt64 lBullGameRoomId;
+@property SInt64 lCreateTime;
+@property SInt64 lStartTime;
+@property (strong) NSString* sRoomName;
+@property SInt64 lChatRoomId;
+@property SInt64 lPoint;
+@property SInt64 lBuyInMultiple;
+@property SInt64 lMinimumToContinue;
+@property SInt64 lRoomTimeLimit;
+@property SInt32 iRoomSeats;
+@property SInt32 iPlacingTimeUpperLimit;
+@property SInt32 bEnableJoker;
+@property SInt32 bBuyinControl;
+@property SInt32 bIpLimit;
+@property SInt32 bGpsLimit;
+@property SInt32 bLeagueSynced;
+@property SInt64 lSyncedLeagueId;
+@property CREATE_ROOM_TYPE eCreateRoomType;
+@property (strong) NSString* sSyncedLeagueName;
+@property (strong) NSString* sFromClubName;
+@property (strong) NSString* sFromClubUrl;
+@property (strong) NSString* sFromClubCreatorName;
+@property SInt64 sFromClubCreatorId;
+@property SInt32 bJoinedGame;
+@property SInt32 bStartedGame;
+@property SInt32 bPausedGame;
+@property SInt64 lPauseBeginTimeStamp;
+@property (strong) UserBaseInfoNet* stCreateUserBaseInfo;
+@property (strong) NSString* sFromMsg;
+@property SInt32 iPlayerTakeSeat;
+@property SInt32 bClosedGame;
+@property SInt64 lMaxPoint;
+@property SInt32 bEnableExitAnytime;
+@property SInt32 lBottomNote;
+@end
+
+@implementation BullGameRoomBaseInfo
+
+- (BOOL) hasLBullGameRoomId {
+  return !!hasLBullGameRoomId_;
+}
+- (void) setHasLBullGameRoomId:(BOOL) value_ {
+  hasLBullGameRoomId_ = !!value_;
+}
+@synthesize lBullGameRoomId;
+- (BOOL) hasLCreateTime {
+  return !!hasLCreateTime_;
+}
+- (void) setHasLCreateTime:(BOOL) value_ {
+  hasLCreateTime_ = !!value_;
+}
+@synthesize lCreateTime;
+- (BOOL) hasLStartTime {
+  return !!hasLStartTime_;
+}
+- (void) setHasLStartTime:(BOOL) value_ {
+  hasLStartTime_ = !!value_;
+}
+@synthesize lStartTime;
+- (BOOL) hasSRoomName {
+  return !!hasSRoomName_;
+}
+- (void) setHasSRoomName:(BOOL) value_ {
+  hasSRoomName_ = !!value_;
+}
+@synthesize sRoomName;
+- (BOOL) hasLChatRoomId {
+  return !!hasLChatRoomId_;
+}
+- (void) setHasLChatRoomId:(BOOL) value_ {
+  hasLChatRoomId_ = !!value_;
+}
+@synthesize lChatRoomId;
+- (BOOL) hasLPoint {
+  return !!hasLPoint_;
+}
+- (void) setHasLPoint:(BOOL) value_ {
+  hasLPoint_ = !!value_;
+}
+@synthesize lPoint;
+- (BOOL) hasLBuyInMultiple {
+  return !!hasLBuyInMultiple_;
+}
+- (void) setHasLBuyInMultiple:(BOOL) value_ {
+  hasLBuyInMultiple_ = !!value_;
+}
+@synthesize lBuyInMultiple;
+- (BOOL) hasLMinimumToContinue {
+  return !!hasLMinimumToContinue_;
+}
+- (void) setHasLMinimumToContinue:(BOOL) value_ {
+  hasLMinimumToContinue_ = !!value_;
+}
+@synthesize lMinimumToContinue;
+- (BOOL) hasLRoomTimeLimit {
+  return !!hasLRoomTimeLimit_;
+}
+- (void) setHasLRoomTimeLimit:(BOOL) value_ {
+  hasLRoomTimeLimit_ = !!value_;
+}
+@synthesize lRoomTimeLimit;
+- (BOOL) hasIRoomSeats {
+  return !!hasIRoomSeats_;
+}
+- (void) setHasIRoomSeats:(BOOL) value_ {
+  hasIRoomSeats_ = !!value_;
+}
+@synthesize iRoomSeats;
+- (BOOL) hasIPlacingTimeUpperLimit {
+  return !!hasIPlacingTimeUpperLimit_;
+}
+- (void) setHasIPlacingTimeUpperLimit:(BOOL) value_ {
+  hasIPlacingTimeUpperLimit_ = !!value_;
+}
+@synthesize iPlacingTimeUpperLimit;
+- (BOOL) hasBEnableJoker {
+  return !!hasBEnableJoker_;
+}
+- (void) setHasBEnableJoker:(BOOL) value_ {
+  hasBEnableJoker_ = !!value_;
+}
+@synthesize bEnableJoker;
+- (BOOL) hasBBuyinControl {
+  return !!hasBBuyinControl_;
+}
+- (void) setHasBBuyinControl:(BOOL) value_ {
+  hasBBuyinControl_ = !!value_;
+}
+@synthesize bBuyinControl;
+- (BOOL) hasBIpLimit {
+  return !!hasBIpLimit_;
+}
+- (void) setHasBIpLimit:(BOOL) value_ {
+  hasBIpLimit_ = !!value_;
+}
+@synthesize bIpLimit;
+- (BOOL) hasBGpsLimit {
+  return !!hasBGpsLimit_;
+}
+- (void) setHasBGpsLimit:(BOOL) value_ {
+  hasBGpsLimit_ = !!value_;
+}
+@synthesize bGpsLimit;
+- (BOOL) hasBLeagueSynced {
+  return !!hasBLeagueSynced_;
+}
+- (void) setHasBLeagueSynced:(BOOL) value_ {
+  hasBLeagueSynced_ = !!value_;
+}
+@synthesize bLeagueSynced;
+- (BOOL) hasLSyncedLeagueId {
+  return !!hasLSyncedLeagueId_;
+}
+- (void) setHasLSyncedLeagueId:(BOOL) value_ {
+  hasLSyncedLeagueId_ = !!value_;
+}
+@synthesize lSyncedLeagueId;
+- (BOOL) hasECreateRoomType {
+  return !!hasECreateRoomType_;
+}
+- (void) setHasECreateRoomType:(BOOL) value_ {
+  hasECreateRoomType_ = !!value_;
+}
+@synthesize eCreateRoomType;
+- (BOOL) hasSSyncedLeagueName {
+  return !!hasSSyncedLeagueName_;
+}
+- (void) setHasSSyncedLeagueName:(BOOL) value_ {
+  hasSSyncedLeagueName_ = !!value_;
+}
+@synthesize sSyncedLeagueName;
+- (BOOL) hasSFromClubName {
+  return !!hasSFromClubName_;
+}
+- (void) setHasSFromClubName:(BOOL) value_ {
+  hasSFromClubName_ = !!value_;
+}
+@synthesize sFromClubName;
+- (BOOL) hasSFromClubUrl {
+  return !!hasSFromClubUrl_;
+}
+- (void) setHasSFromClubUrl:(BOOL) value_ {
+  hasSFromClubUrl_ = !!value_;
+}
+@synthesize sFromClubUrl;
+- (BOOL) hasSFromClubCreatorName {
+  return !!hasSFromClubCreatorName_;
+}
+- (void) setHasSFromClubCreatorName:(BOOL) value_ {
+  hasSFromClubCreatorName_ = !!value_;
+}
+@synthesize sFromClubCreatorName;
+- (BOOL) hasSFromClubCreatorId {
+  return !!hasSFromClubCreatorId_;
+}
+- (void) setHasSFromClubCreatorId:(BOOL) value_ {
+  hasSFromClubCreatorId_ = !!value_;
+}
+@synthesize sFromClubCreatorId;
+- (BOOL) hasBJoinedGame {
+  return !!hasBJoinedGame_;
+}
+- (void) setHasBJoinedGame:(BOOL) value_ {
+  hasBJoinedGame_ = !!value_;
+}
+@synthesize bJoinedGame;
+- (BOOL) hasBStartedGame {
+  return !!hasBStartedGame_;
+}
+- (void) setHasBStartedGame:(BOOL) value_ {
+  hasBStartedGame_ = !!value_;
+}
+@synthesize bStartedGame;
+- (BOOL) hasBPausedGame {
+  return !!hasBPausedGame_;
+}
+- (void) setHasBPausedGame:(BOOL) value_ {
+  hasBPausedGame_ = !!value_;
+}
+@synthesize bPausedGame;
+- (BOOL) hasLPauseBeginTimeStamp {
+  return !!hasLPauseBeginTimeStamp_;
+}
+- (void) setHasLPauseBeginTimeStamp:(BOOL) value_ {
+  hasLPauseBeginTimeStamp_ = !!value_;
+}
+@synthesize lPauseBeginTimeStamp;
+- (BOOL) hasStCreateUserBaseInfo {
+  return !!hasStCreateUserBaseInfo_;
+}
+- (void) setHasStCreateUserBaseInfo:(BOOL) value_ {
+  hasStCreateUserBaseInfo_ = !!value_;
+}
+@synthesize stCreateUserBaseInfo;
+- (BOOL) hasSFromMsg {
+  return !!hasSFromMsg_;
+}
+- (void) setHasSFromMsg:(BOOL) value_ {
+  hasSFromMsg_ = !!value_;
+}
+@synthesize sFromMsg;
+- (BOOL) hasIPlayerTakeSeat {
+  return !!hasIPlayerTakeSeat_;
+}
+- (void) setHasIPlayerTakeSeat:(BOOL) value_ {
+  hasIPlayerTakeSeat_ = !!value_;
+}
+@synthesize iPlayerTakeSeat;
+- (BOOL) hasBClosedGame {
+  return !!hasBClosedGame_;
+}
+- (void) setHasBClosedGame:(BOOL) value_ {
+  hasBClosedGame_ = !!value_;
+}
+@synthesize bClosedGame;
+- (BOOL) hasLMaxPoint {
+  return !!hasLMaxPoint_;
+}
+- (void) setHasLMaxPoint:(BOOL) value_ {
+  hasLMaxPoint_ = !!value_;
+}
+@synthesize lMaxPoint;
+- (BOOL) hasBEnableExitAnytime {
+  return !!hasBEnableExitAnytime_;
+}
+- (void) setHasBEnableExitAnytime:(BOOL) value_ {
+  hasBEnableExitAnytime_ = !!value_;
+}
+@synthesize bEnableExitAnytime;
+- (BOOL) hasLBottomNote {
+  return !!hasLBottomNote_;
+}
+- (void) setHasLBottomNote:(BOOL) value_ {
+  hasLBottomNote_ = !!value_;
+}
+@synthesize lBottomNote;
+- (id) init {
+  if ((self = [super init])) {
+    self.lBullGameRoomId = 0L;
+    self.lCreateTime = 0L;
+    self.lStartTime = 0L;
+    self.sRoomName = @"";
+    self.lChatRoomId = 0L;
+    self.lPoint = 0L;
+    self.lBuyInMultiple = 0L;
+    self.lMinimumToContinue = 0L;
+    self.lRoomTimeLimit = 0L;
+    self.iRoomSeats = 0;
+    self.iPlacingTimeUpperLimit = 0;
+    self.bEnableJoker = 0;
+    self.bBuyinControl = 0;
+    self.bIpLimit = 0;
+    self.bGpsLimit = 0;
+    self.bLeagueSynced = 0;
+    self.lSyncedLeagueId = 0L;
+    self.eCreateRoomType = CREATE_ROOM_TYPECahtRoom;
+    self.sSyncedLeagueName = @"";
+    self.sFromClubName = @"";
+    self.sFromClubUrl = @"";
+    self.sFromClubCreatorName = @"";
+    self.sFromClubCreatorId = 0L;
+    self.bJoinedGame = 0;
+    self.bStartedGame = 0;
+    self.bPausedGame = 0;
+    self.lPauseBeginTimeStamp = 0L;
+    self.stCreateUserBaseInfo = [UserBaseInfoNet defaultInstance];
+    self.sFromMsg = @"";
+    self.iPlayerTakeSeat = 0;
+    self.bClosedGame = 0;
+    self.lMaxPoint = 0L;
+    self.bEnableExitAnytime = 0;
+    self.lBottomNote = 0;
+  }
+  return self;
+}
+static BullGameRoomBaseInfo* defaultBullGameRoomBaseInfoInstance = nil;
++ (void) initialize {
+  if (self == [BullGameRoomBaseInfo class]) {
+    defaultBullGameRoomBaseInfoInstance = [[BullGameRoomBaseInfo alloc] init];
+  }
+}
++ (BullGameRoomBaseInfo*) defaultInstance {
+  return defaultBullGameRoomBaseInfoInstance;
+}
+- (BullGameRoomBaseInfo*) defaultInstance {
+  return defaultBullGameRoomBaseInfoInstance;
+}
+- (BOOL) isInitialized {
+  if (!self.hasLBullGameRoomId) {
+    return NO;
+  }
+  if (!self.hasLCreateTime) {
+    return NO;
+  }
+  if (!self.hasLStartTime) {
+    return NO;
+  }
+  if (!self.hasSRoomName) {
+    return NO;
+  }
+  if (self.hasStCreateUserBaseInfo) {
+    if (!self.stCreateUserBaseInfo.isInitialized) {
+      return NO;
+    }
+  }
+  return YES;
+}
+- (void) writeToCodedOutputStream:(PBCodedOutputStream*) output {
+  if (self.hasLBullGameRoomId) {
+    [output writeInt64:1 value:self.lBullGameRoomId];
+  }
+  if (self.hasLCreateTime) {
+    [output writeInt64:2 value:self.lCreateTime];
+  }
+  if (self.hasLStartTime) {
+    [output writeInt64:3 value:self.lStartTime];
+  }
+  if (self.hasSRoomName) {
+    [output writeString:4 value:self.sRoomName];
+  }
+  if (self.hasLChatRoomId) {
+    [output writeInt64:5 value:self.lChatRoomId];
+  }
+  if (self.hasLPoint) {
+    [output writeInt64:6 value:self.lPoint];
+  }
+  if (self.hasLBuyInMultiple) {
+    [output writeInt64:7 value:self.lBuyInMultiple];
+  }
+  if (self.hasLMinimumToContinue) {
+    [output writeInt64:8 value:self.lMinimumToContinue];
+  }
+  if (self.hasLRoomTimeLimit) {
+    [output writeInt64:9 value:self.lRoomTimeLimit];
+  }
+  if (self.hasIRoomSeats) {
+    [output writeInt32:10 value:self.iRoomSeats];
+  }
+  if (self.hasIPlacingTimeUpperLimit) {
+    [output writeInt32:11 value:self.iPlacingTimeUpperLimit];
+  }
+  if (self.hasBEnableJoker) {
+    [output writeInt32:12 value:self.bEnableJoker];
+  }
+  if (self.hasBBuyinControl) {
+    [output writeInt32:13 value:self.bBuyinControl];
+  }
+  if (self.hasBIpLimit) {
+    [output writeInt32:14 value:self.bIpLimit];
+  }
+  if (self.hasBGpsLimit) {
+    [output writeInt32:15 value:self.bGpsLimit];
+  }
+  if (self.hasBLeagueSynced) {
+    [output writeInt32:16 value:self.bLeagueSynced];
+  }
+  if (self.hasLSyncedLeagueId) {
+    [output writeInt64:17 value:self.lSyncedLeagueId];
+  }
+  if (self.hasECreateRoomType) {
+    [output writeEnum:18 value:self.eCreateRoomType];
+  }
+  if (self.hasSSyncedLeagueName) {
+    [output writeString:19 value:self.sSyncedLeagueName];
+  }
+  if (self.hasSFromClubName) {
+    [output writeString:20 value:self.sFromClubName];
+  }
+  if (self.hasSFromClubUrl) {
+    [output writeString:21 value:self.sFromClubUrl];
+  }
+  if (self.hasSFromClubCreatorName) {
+    [output writeString:22 value:self.sFromClubCreatorName];
+  }
+  if (self.hasSFromClubCreatorId) {
+    [output writeInt64:23 value:self.sFromClubCreatorId];
+  }
+  if (self.hasBJoinedGame) {
+    [output writeInt32:24 value:self.bJoinedGame];
+  }
+  if (self.hasBStartedGame) {
+    [output writeInt32:25 value:self.bStartedGame];
+  }
+  if (self.hasBPausedGame) {
+    [output writeInt32:26 value:self.bPausedGame];
+  }
+  if (self.hasLPauseBeginTimeStamp) {
+    [output writeInt64:27 value:self.lPauseBeginTimeStamp];
+  }
+  if (self.hasStCreateUserBaseInfo) {
+    [output writeMessage:28 value:self.stCreateUserBaseInfo];
+  }
+  if (self.hasSFromMsg) {
+    [output writeString:29 value:self.sFromMsg];
+  }
+  if (self.hasIPlayerTakeSeat) {
+    [output writeInt32:30 value:self.iPlayerTakeSeat];
+  }
+  if (self.hasBClosedGame) {
+    [output writeInt32:31 value:self.bClosedGame];
+  }
+  if (self.hasLMaxPoint) {
+    [output writeInt64:32 value:self.lMaxPoint];
+  }
+  if (self.hasBEnableExitAnytime) {
+    [output writeInt32:33 value:self.bEnableExitAnytime];
+  }
+  if (self.hasLBottomNote) {
+    [output writeInt32:34 value:self.lBottomNote];
+  }
+  [self.unknownFields writeToCodedOutputStream:output];
+}
+- (SInt32) serializedSize {
+  __block SInt32 size_ = memoizedSerializedSize;
+  if (size_ != -1) {
+    return size_;
+  }
+
+  size_ = 0;
+  if (self.hasLBullGameRoomId) {
+    size_ += computeInt64Size(1, self.lBullGameRoomId);
+  }
+  if (self.hasLCreateTime) {
+    size_ += computeInt64Size(2, self.lCreateTime);
+  }
+  if (self.hasLStartTime) {
+    size_ += computeInt64Size(3, self.lStartTime);
+  }
+  if (self.hasSRoomName) {
+    size_ += computeStringSize(4, self.sRoomName);
+  }
+  if (self.hasLChatRoomId) {
+    size_ += computeInt64Size(5, self.lChatRoomId);
+  }
+  if (self.hasLPoint) {
+    size_ += computeInt64Size(6, self.lPoint);
+  }
+  if (self.hasLBuyInMultiple) {
+    size_ += computeInt64Size(7, self.lBuyInMultiple);
+  }
+  if (self.hasLMinimumToContinue) {
+    size_ += computeInt64Size(8, self.lMinimumToContinue);
+  }
+  if (self.hasLRoomTimeLimit) {
+    size_ += computeInt64Size(9, self.lRoomTimeLimit);
+  }
+  if (self.hasIRoomSeats) {
+    size_ += computeInt32Size(10, self.iRoomSeats);
+  }
+  if (self.hasIPlacingTimeUpperLimit) {
+    size_ += computeInt32Size(11, self.iPlacingTimeUpperLimit);
+  }
+  if (self.hasBEnableJoker) {
+    size_ += computeInt32Size(12, self.bEnableJoker);
+  }
+  if (self.hasBBuyinControl) {
+    size_ += computeInt32Size(13, self.bBuyinControl);
+  }
+  if (self.hasBIpLimit) {
+    size_ += computeInt32Size(14, self.bIpLimit);
+  }
+  if (self.hasBGpsLimit) {
+    size_ += computeInt32Size(15, self.bGpsLimit);
+  }
+  if (self.hasBLeagueSynced) {
+    size_ += computeInt32Size(16, self.bLeagueSynced);
+  }
+  if (self.hasLSyncedLeagueId) {
+    size_ += computeInt64Size(17, self.lSyncedLeagueId);
+  }
+  if (self.hasECreateRoomType) {
+    size_ += computeEnumSize(18, self.eCreateRoomType);
+  }
+  if (self.hasSSyncedLeagueName) {
+    size_ += computeStringSize(19, self.sSyncedLeagueName);
+  }
+  if (self.hasSFromClubName) {
+    size_ += computeStringSize(20, self.sFromClubName);
+  }
+  if (self.hasSFromClubUrl) {
+    size_ += computeStringSize(21, self.sFromClubUrl);
+  }
+  if (self.hasSFromClubCreatorName) {
+    size_ += computeStringSize(22, self.sFromClubCreatorName);
+  }
+  if (self.hasSFromClubCreatorId) {
+    size_ += computeInt64Size(23, self.sFromClubCreatorId);
+  }
+  if (self.hasBJoinedGame) {
+    size_ += computeInt32Size(24, self.bJoinedGame);
+  }
+  if (self.hasBStartedGame) {
+    size_ += computeInt32Size(25, self.bStartedGame);
+  }
+  if (self.hasBPausedGame) {
+    size_ += computeInt32Size(26, self.bPausedGame);
+  }
+  if (self.hasLPauseBeginTimeStamp) {
+    size_ += computeInt64Size(27, self.lPauseBeginTimeStamp);
+  }
+  if (self.hasStCreateUserBaseInfo) {
+    size_ += computeMessageSize(28, self.stCreateUserBaseInfo);
+  }
+  if (self.hasSFromMsg) {
+    size_ += computeStringSize(29, self.sFromMsg);
+  }
+  if (self.hasIPlayerTakeSeat) {
+    size_ += computeInt32Size(30, self.iPlayerTakeSeat);
+  }
+  if (self.hasBClosedGame) {
+    size_ += computeInt32Size(31, self.bClosedGame);
+  }
+  if (self.hasLMaxPoint) {
+    size_ += computeInt64Size(32, self.lMaxPoint);
+  }
+  if (self.hasBEnableExitAnytime) {
+    size_ += computeInt32Size(33, self.bEnableExitAnytime);
+  }
+  if (self.hasLBottomNote) {
+    size_ += computeInt32Size(34, self.lBottomNote);
+  }
+  size_ += self.unknownFields.serializedSize;
+  memoizedSerializedSize = size_;
+  return size_;
+}
++ (BullGameRoomBaseInfo*) parseFromData:(NSData*) data {
+  return (BullGameRoomBaseInfo*)[[[BullGameRoomBaseInfo builder] mergeFromData:data] build];
+}
++ (BullGameRoomBaseInfo*) parseFromData:(NSData*) data extensionRegistry:(PBExtensionRegistry*) extensionRegistry {
+  return (BullGameRoomBaseInfo*)[[[BullGameRoomBaseInfo builder] mergeFromData:data extensionRegistry:extensionRegistry] build];
+}
++ (BullGameRoomBaseInfo*) parseFromInputStream:(NSInputStream*) input {
+  return (BullGameRoomBaseInfo*)[[[BullGameRoomBaseInfo builder] mergeFromInputStream:input] build];
+}
++ (BullGameRoomBaseInfo*) parseFromInputStream:(NSInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry {
+  return (BullGameRoomBaseInfo*)[[[BullGameRoomBaseInfo builder] mergeFromInputStream:input extensionRegistry:extensionRegistry] build];
+}
++ (BullGameRoomBaseInfo*) parseFromCodedInputStream:(PBCodedInputStream*) input {
+  return (BullGameRoomBaseInfo*)[[[BullGameRoomBaseInfo builder] mergeFromCodedInputStream:input] build];
+}
++ (BullGameRoomBaseInfo*) parseFromCodedInputStream:(PBCodedInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry {
+  return (BullGameRoomBaseInfo*)[[[BullGameRoomBaseInfo builder] mergeFromCodedInputStream:input extensionRegistry:extensionRegistry] build];
+}
++ (BullGameRoomBaseInfoBuilder*) builder {
+  return [[BullGameRoomBaseInfoBuilder alloc] init];
+}
++ (BullGameRoomBaseInfoBuilder*) builderWithPrototype:(BullGameRoomBaseInfo*) prototype {
+  return [[BullGameRoomBaseInfo builder] mergeFrom:prototype];
+}
+- (BullGameRoomBaseInfoBuilder*) builder {
+  return [BullGameRoomBaseInfo builder];
+}
+- (BullGameRoomBaseInfoBuilder*) toBuilder {
+  return [BullGameRoomBaseInfo builderWithPrototype:self];
+}
+- (void) writeDescriptionTo:(NSMutableString*) output withIndent:(NSString*) indent {
+  if (self.hasLBullGameRoomId) {
+    [output appendFormat:@"%@%@: %@\n", indent, @"lBullGameRoomId", [NSNumber numberWithLongLong:self.lBullGameRoomId]];
+  }
+  if (self.hasLCreateTime) {
+    [output appendFormat:@"%@%@: %@\n", indent, @"lCreateTime", [NSNumber numberWithLongLong:self.lCreateTime]];
+  }
+  if (self.hasLStartTime) {
+    [output appendFormat:@"%@%@: %@\n", indent, @"lStartTime", [NSNumber numberWithLongLong:self.lStartTime]];
+  }
+  if (self.hasSRoomName) {
+    [output appendFormat:@"%@%@: %@\n", indent, @"sRoomName", self.sRoomName];
+  }
+  if (self.hasLChatRoomId) {
+    [output appendFormat:@"%@%@: %@\n", indent, @"lChatRoomId", [NSNumber numberWithLongLong:self.lChatRoomId]];
+  }
+  if (self.hasLPoint) {
+    [output appendFormat:@"%@%@: %@\n", indent, @"lPoint", [NSNumber numberWithLongLong:self.lPoint]];
+  }
+  if (self.hasLBuyInMultiple) {
+    [output appendFormat:@"%@%@: %@\n", indent, @"lBuyInMultiple", [NSNumber numberWithLongLong:self.lBuyInMultiple]];
+  }
+  if (self.hasLMinimumToContinue) {
+    [output appendFormat:@"%@%@: %@\n", indent, @"lMinimumToContinue", [NSNumber numberWithLongLong:self.lMinimumToContinue]];
+  }
+  if (self.hasLRoomTimeLimit) {
+    [output appendFormat:@"%@%@: %@\n", indent, @"lRoomTimeLimit", [NSNumber numberWithLongLong:self.lRoomTimeLimit]];
+  }
+  if (self.hasIRoomSeats) {
+    [output appendFormat:@"%@%@: %@\n", indent, @"iRoomSeats", [NSNumber numberWithInteger:self.iRoomSeats]];
+  }
+  if (self.hasIPlacingTimeUpperLimit) {
+    [output appendFormat:@"%@%@: %@\n", indent, @"iPlacingTimeUpperLimit", [NSNumber numberWithInteger:self.iPlacingTimeUpperLimit]];
+  }
+  if (self.hasBEnableJoker) {
+    [output appendFormat:@"%@%@: %@\n", indent, @"bEnableJoker", [NSNumber numberWithInteger:self.bEnableJoker]];
+  }
+  if (self.hasBBuyinControl) {
+    [output appendFormat:@"%@%@: %@\n", indent, @"bBuyinControl", [NSNumber numberWithInteger:self.bBuyinControl]];
+  }
+  if (self.hasBIpLimit) {
+    [output appendFormat:@"%@%@: %@\n", indent, @"bIpLimit", [NSNumber numberWithInteger:self.bIpLimit]];
+  }
+  if (self.hasBGpsLimit) {
+    [output appendFormat:@"%@%@: %@\n", indent, @"bGpsLimit", [NSNumber numberWithInteger:self.bGpsLimit]];
+  }
+  if (self.hasBLeagueSynced) {
+    [output appendFormat:@"%@%@: %@\n", indent, @"bLeagueSynced", [NSNumber numberWithInteger:self.bLeagueSynced]];
+  }
+  if (self.hasLSyncedLeagueId) {
+    [output appendFormat:@"%@%@: %@\n", indent, @"lSyncedLeagueId", [NSNumber numberWithLongLong:self.lSyncedLeagueId]];
+  }
+  if (self.hasECreateRoomType) {
+    [output appendFormat:@"%@%@: %d\n", indent, @"eCreateRoomType", self.eCreateRoomType];
+  }
+  if (self.hasSSyncedLeagueName) {
+    [output appendFormat:@"%@%@: %@\n", indent, @"sSyncedLeagueName", self.sSyncedLeagueName];
+  }
+  if (self.hasSFromClubName) {
+    [output appendFormat:@"%@%@: %@\n", indent, @"sFromClubName", self.sFromClubName];
+  }
+  if (self.hasSFromClubUrl) {
+    [output appendFormat:@"%@%@: %@\n", indent, @"sFromClubUrl", self.sFromClubUrl];
+  }
+  if (self.hasSFromClubCreatorName) {
+    [output appendFormat:@"%@%@: %@\n", indent, @"sFromClubCreatorName", self.sFromClubCreatorName];
+  }
+  if (self.hasSFromClubCreatorId) {
+    [output appendFormat:@"%@%@: %@\n", indent, @"sFromClubCreatorId", [NSNumber numberWithLongLong:self.sFromClubCreatorId]];
+  }
+  if (self.hasBJoinedGame) {
+    [output appendFormat:@"%@%@: %@\n", indent, @"bJoinedGame", [NSNumber numberWithInteger:self.bJoinedGame]];
+  }
+  if (self.hasBStartedGame) {
+    [output appendFormat:@"%@%@: %@\n", indent, @"bStartedGame", [NSNumber numberWithInteger:self.bStartedGame]];
+  }
+  if (self.hasBPausedGame) {
+    [output appendFormat:@"%@%@: %@\n", indent, @"bPausedGame", [NSNumber numberWithInteger:self.bPausedGame]];
+  }
+  if (self.hasLPauseBeginTimeStamp) {
+    [output appendFormat:@"%@%@: %@\n", indent, @"lPauseBeginTimeStamp", [NSNumber numberWithLongLong:self.lPauseBeginTimeStamp]];
+  }
+  if (self.hasStCreateUserBaseInfo) {
+    [output appendFormat:@"%@%@ {\n", indent, @"stCreateUserBaseInfo"];
+    [self.stCreateUserBaseInfo writeDescriptionTo:output
+                         withIndent:[NSString stringWithFormat:@"%@  ", indent]];
+    [output appendFormat:@"%@}\n", indent];
+  }
+  if (self.hasSFromMsg) {
+    [output appendFormat:@"%@%@: %@\n", indent, @"sFromMsg", self.sFromMsg];
+  }
+  if (self.hasIPlayerTakeSeat) {
+    [output appendFormat:@"%@%@: %@\n", indent, @"iPlayerTakeSeat", [NSNumber numberWithInteger:self.iPlayerTakeSeat]];
+  }
+  if (self.hasBClosedGame) {
+    [output appendFormat:@"%@%@: %@\n", indent, @"bClosedGame", [NSNumber numberWithInteger:self.bClosedGame]];
+  }
+  if (self.hasLMaxPoint) {
+    [output appendFormat:@"%@%@: %@\n", indent, @"lMaxPoint", [NSNumber numberWithLongLong:self.lMaxPoint]];
+  }
+  if (self.hasBEnableExitAnytime) {
+    [output appendFormat:@"%@%@: %@\n", indent, @"bEnableExitAnytime", [NSNumber numberWithInteger:self.bEnableExitAnytime]];
+  }
+  if (self.hasLBottomNote) {
+    [output appendFormat:@"%@%@: %@\n", indent, @"lBottomNote", [NSNumber numberWithInteger:self.lBottomNote]];
+  }
+  [self.unknownFields writeDescriptionTo:output withIndent:indent];
+}
+- (BOOL) isEqual:(id)other {
+  if (other == self) {
+    return YES;
+  }
+  if (![other isKindOfClass:[BullGameRoomBaseInfo class]]) {
+    return NO;
+  }
+  BullGameRoomBaseInfo *otherMessage = other;
+  return
+      self.hasLBullGameRoomId == otherMessage.hasLBullGameRoomId &&
+      (!self.hasLBullGameRoomId || self.lBullGameRoomId == otherMessage.lBullGameRoomId) &&
+      self.hasLCreateTime == otherMessage.hasLCreateTime &&
+      (!self.hasLCreateTime || self.lCreateTime == otherMessage.lCreateTime) &&
+      self.hasLStartTime == otherMessage.hasLStartTime &&
+      (!self.hasLStartTime || self.lStartTime == otherMessage.lStartTime) &&
+      self.hasSRoomName == otherMessage.hasSRoomName &&
+      (!self.hasSRoomName || [self.sRoomName isEqual:otherMessage.sRoomName]) &&
+      self.hasLChatRoomId == otherMessage.hasLChatRoomId &&
+      (!self.hasLChatRoomId || self.lChatRoomId == otherMessage.lChatRoomId) &&
+      self.hasLPoint == otherMessage.hasLPoint &&
+      (!self.hasLPoint || self.lPoint == otherMessage.lPoint) &&
+      self.hasLBuyInMultiple == otherMessage.hasLBuyInMultiple &&
+      (!self.hasLBuyInMultiple || self.lBuyInMultiple == otherMessage.lBuyInMultiple) &&
+      self.hasLMinimumToContinue == otherMessage.hasLMinimumToContinue &&
+      (!self.hasLMinimumToContinue || self.lMinimumToContinue == otherMessage.lMinimumToContinue) &&
+      self.hasLRoomTimeLimit == otherMessage.hasLRoomTimeLimit &&
+      (!self.hasLRoomTimeLimit || self.lRoomTimeLimit == otherMessage.lRoomTimeLimit) &&
+      self.hasIRoomSeats == otherMessage.hasIRoomSeats &&
+      (!self.hasIRoomSeats || self.iRoomSeats == otherMessage.iRoomSeats) &&
+      self.hasIPlacingTimeUpperLimit == otherMessage.hasIPlacingTimeUpperLimit &&
+      (!self.hasIPlacingTimeUpperLimit || self.iPlacingTimeUpperLimit == otherMessage.iPlacingTimeUpperLimit) &&
+      self.hasBEnableJoker == otherMessage.hasBEnableJoker &&
+      (!self.hasBEnableJoker || self.bEnableJoker == otherMessage.bEnableJoker) &&
+      self.hasBBuyinControl == otherMessage.hasBBuyinControl &&
+      (!self.hasBBuyinControl || self.bBuyinControl == otherMessage.bBuyinControl) &&
+      self.hasBIpLimit == otherMessage.hasBIpLimit &&
+      (!self.hasBIpLimit || self.bIpLimit == otherMessage.bIpLimit) &&
+      self.hasBGpsLimit == otherMessage.hasBGpsLimit &&
+      (!self.hasBGpsLimit || self.bGpsLimit == otherMessage.bGpsLimit) &&
+      self.hasBLeagueSynced == otherMessage.hasBLeagueSynced &&
+      (!self.hasBLeagueSynced || self.bLeagueSynced == otherMessage.bLeagueSynced) &&
+      self.hasLSyncedLeagueId == otherMessage.hasLSyncedLeagueId &&
+      (!self.hasLSyncedLeagueId || self.lSyncedLeagueId == otherMessage.lSyncedLeagueId) &&
+      self.hasECreateRoomType == otherMessage.hasECreateRoomType &&
+      (!self.hasECreateRoomType || self.eCreateRoomType == otherMessage.eCreateRoomType) &&
+      self.hasSSyncedLeagueName == otherMessage.hasSSyncedLeagueName &&
+      (!self.hasSSyncedLeagueName || [self.sSyncedLeagueName isEqual:otherMessage.sSyncedLeagueName]) &&
+      self.hasSFromClubName == otherMessage.hasSFromClubName &&
+      (!self.hasSFromClubName || [self.sFromClubName isEqual:otherMessage.sFromClubName]) &&
+      self.hasSFromClubUrl == otherMessage.hasSFromClubUrl &&
+      (!self.hasSFromClubUrl || [self.sFromClubUrl isEqual:otherMessage.sFromClubUrl]) &&
+      self.hasSFromClubCreatorName == otherMessage.hasSFromClubCreatorName &&
+      (!self.hasSFromClubCreatorName || [self.sFromClubCreatorName isEqual:otherMessage.sFromClubCreatorName]) &&
+      self.hasSFromClubCreatorId == otherMessage.hasSFromClubCreatorId &&
+      (!self.hasSFromClubCreatorId || self.sFromClubCreatorId == otherMessage.sFromClubCreatorId) &&
+      self.hasBJoinedGame == otherMessage.hasBJoinedGame &&
+      (!self.hasBJoinedGame || self.bJoinedGame == otherMessage.bJoinedGame) &&
+      self.hasBStartedGame == otherMessage.hasBStartedGame &&
+      (!self.hasBStartedGame || self.bStartedGame == otherMessage.bStartedGame) &&
+      self.hasBPausedGame == otherMessage.hasBPausedGame &&
+      (!self.hasBPausedGame || self.bPausedGame == otherMessage.bPausedGame) &&
+      self.hasLPauseBeginTimeStamp == otherMessage.hasLPauseBeginTimeStamp &&
+      (!self.hasLPauseBeginTimeStamp || self.lPauseBeginTimeStamp == otherMessage.lPauseBeginTimeStamp) &&
+      self.hasStCreateUserBaseInfo == otherMessage.hasStCreateUserBaseInfo &&
+      (!self.hasStCreateUserBaseInfo || [self.stCreateUserBaseInfo isEqual:otherMessage.stCreateUserBaseInfo]) &&
+      self.hasSFromMsg == otherMessage.hasSFromMsg &&
+      (!self.hasSFromMsg || [self.sFromMsg isEqual:otherMessage.sFromMsg]) &&
+      self.hasIPlayerTakeSeat == otherMessage.hasIPlayerTakeSeat &&
+      (!self.hasIPlayerTakeSeat || self.iPlayerTakeSeat == otherMessage.iPlayerTakeSeat) &&
+      self.hasBClosedGame == otherMessage.hasBClosedGame &&
+      (!self.hasBClosedGame || self.bClosedGame == otherMessage.bClosedGame) &&
+      self.hasLMaxPoint == otherMessage.hasLMaxPoint &&
+      (!self.hasLMaxPoint || self.lMaxPoint == otherMessage.lMaxPoint) &&
+      self.hasBEnableExitAnytime == otherMessage.hasBEnableExitAnytime &&
+      (!self.hasBEnableExitAnytime || self.bEnableExitAnytime == otherMessage.bEnableExitAnytime) &&
+      self.hasLBottomNote == otherMessage.hasLBottomNote &&
+      (!self.hasLBottomNote || self.lBottomNote == otherMessage.lBottomNote) &&
+      (self.unknownFields == otherMessage.unknownFields || (self.unknownFields != nil && [self.unknownFields isEqual:otherMessage.unknownFields]));
+}
+- (NSUInteger) hash {
+  __block NSUInteger hashCode = 7;
+  if (self.hasLBullGameRoomId) {
+    hashCode = hashCode * 31 + [[NSNumber numberWithLongLong:self.lBullGameRoomId] hash];
+  }
+  if (self.hasLCreateTime) {
+    hashCode = hashCode * 31 + [[NSNumber numberWithLongLong:self.lCreateTime] hash];
+  }
+  if (self.hasLStartTime) {
+    hashCode = hashCode * 31 + [[NSNumber numberWithLongLong:self.lStartTime] hash];
+  }
+  if (self.hasSRoomName) {
+    hashCode = hashCode * 31 + [self.sRoomName hash];
+  }
+  if (self.hasLChatRoomId) {
+    hashCode = hashCode * 31 + [[NSNumber numberWithLongLong:self.lChatRoomId] hash];
+  }
+  if (self.hasLPoint) {
+    hashCode = hashCode * 31 + [[NSNumber numberWithLongLong:self.lPoint] hash];
+  }
+  if (self.hasLBuyInMultiple) {
+    hashCode = hashCode * 31 + [[NSNumber numberWithLongLong:self.lBuyInMultiple] hash];
+  }
+  if (self.hasLMinimumToContinue) {
+    hashCode = hashCode * 31 + [[NSNumber numberWithLongLong:self.lMinimumToContinue] hash];
+  }
+  if (self.hasLRoomTimeLimit) {
+    hashCode = hashCode * 31 + [[NSNumber numberWithLongLong:self.lRoomTimeLimit] hash];
+  }
+  if (self.hasIRoomSeats) {
+    hashCode = hashCode * 31 + [[NSNumber numberWithInteger:self.iRoomSeats] hash];
+  }
+  if (self.hasIPlacingTimeUpperLimit) {
+    hashCode = hashCode * 31 + [[NSNumber numberWithInteger:self.iPlacingTimeUpperLimit] hash];
+  }
+  if (self.hasBEnableJoker) {
+    hashCode = hashCode * 31 + [[NSNumber numberWithInteger:self.bEnableJoker] hash];
+  }
+  if (self.hasBBuyinControl) {
+    hashCode = hashCode * 31 + [[NSNumber numberWithInteger:self.bBuyinControl] hash];
+  }
+  if (self.hasBIpLimit) {
+    hashCode = hashCode * 31 + [[NSNumber numberWithInteger:self.bIpLimit] hash];
+  }
+  if (self.hasBGpsLimit) {
+    hashCode = hashCode * 31 + [[NSNumber numberWithInteger:self.bGpsLimit] hash];
+  }
+  if (self.hasBLeagueSynced) {
+    hashCode = hashCode * 31 + [[NSNumber numberWithInteger:self.bLeagueSynced] hash];
+  }
+  if (self.hasLSyncedLeagueId) {
+    hashCode = hashCode * 31 + [[NSNumber numberWithLongLong:self.lSyncedLeagueId] hash];
+  }
+  if (self.hasECreateRoomType) {
+    hashCode = hashCode * 31 + self.eCreateRoomType;
+  }
+  if (self.hasSSyncedLeagueName) {
+    hashCode = hashCode * 31 + [self.sSyncedLeagueName hash];
+  }
+  if (self.hasSFromClubName) {
+    hashCode = hashCode * 31 + [self.sFromClubName hash];
+  }
+  if (self.hasSFromClubUrl) {
+    hashCode = hashCode * 31 + [self.sFromClubUrl hash];
+  }
+  if (self.hasSFromClubCreatorName) {
+    hashCode = hashCode * 31 + [self.sFromClubCreatorName hash];
+  }
+  if (self.hasSFromClubCreatorId) {
+    hashCode = hashCode * 31 + [[NSNumber numberWithLongLong:self.sFromClubCreatorId] hash];
+  }
+  if (self.hasBJoinedGame) {
+    hashCode = hashCode * 31 + [[NSNumber numberWithInteger:self.bJoinedGame] hash];
+  }
+  if (self.hasBStartedGame) {
+    hashCode = hashCode * 31 + [[NSNumber numberWithInteger:self.bStartedGame] hash];
+  }
+  if (self.hasBPausedGame) {
+    hashCode = hashCode * 31 + [[NSNumber numberWithInteger:self.bPausedGame] hash];
+  }
+  if (self.hasLPauseBeginTimeStamp) {
+    hashCode = hashCode * 31 + [[NSNumber numberWithLongLong:self.lPauseBeginTimeStamp] hash];
+  }
+  if (self.hasStCreateUserBaseInfo) {
+    hashCode = hashCode * 31 + [self.stCreateUserBaseInfo hash];
+  }
+  if (self.hasSFromMsg) {
+    hashCode = hashCode * 31 + [self.sFromMsg hash];
+  }
+  if (self.hasIPlayerTakeSeat) {
+    hashCode = hashCode * 31 + [[NSNumber numberWithInteger:self.iPlayerTakeSeat] hash];
+  }
+  if (self.hasBClosedGame) {
+    hashCode = hashCode * 31 + [[NSNumber numberWithInteger:self.bClosedGame] hash];
+  }
+  if (self.hasLMaxPoint) {
+    hashCode = hashCode * 31 + [[NSNumber numberWithLongLong:self.lMaxPoint] hash];
+  }
+  if (self.hasBEnableExitAnytime) {
+    hashCode = hashCode * 31 + [[NSNumber numberWithInteger:self.bEnableExitAnytime] hash];
+  }
+  if (self.hasLBottomNote) {
+    hashCode = hashCode * 31 + [[NSNumber numberWithInteger:self.lBottomNote] hash];
+  }
+  hashCode = hashCode * 31 + [self.unknownFields hash];
+  return hashCode;
+}
+@end
+
+@interface BullGameRoomBaseInfoBuilder()
+@property (strong) BullGameRoomBaseInfo* result;
+@end
+
+@implementation BullGameRoomBaseInfoBuilder
+@synthesize result;
+- (id) init {
+  if ((self = [super init])) {
+    self.result = [[BullGameRoomBaseInfo alloc] init];
+  }
+  return self;
+}
+- (PBGeneratedMessage*) internalGetResult {
+  return result;
+}
+- (BullGameRoomBaseInfoBuilder*) clear {
+  self.result = [[BullGameRoomBaseInfo alloc] init];
+  return self;
+}
+- (BullGameRoomBaseInfoBuilder*) clone {
+  return [BullGameRoomBaseInfo builderWithPrototype:result];
+}
+- (BullGameRoomBaseInfo*) defaultInstance {
+  return [BullGameRoomBaseInfo defaultInstance];
+}
+- (BullGameRoomBaseInfo*) build {
+  [self checkInitialized];
+  return [self buildPartial];
+}
+- (BullGameRoomBaseInfo*) buildPartial {
+  BullGameRoomBaseInfo* returnMe = result;
+  self.result = nil;
+  return returnMe;
+}
+- (BullGameRoomBaseInfoBuilder*) mergeFrom:(BullGameRoomBaseInfo*) other {
+  if (other == [BullGameRoomBaseInfo defaultInstance]) {
+    return self;
+  }
+  if (other.hasLBullGameRoomId) {
+    [self setLBullGameRoomId:other.lBullGameRoomId];
+  }
+  if (other.hasLCreateTime) {
+    [self setLCreateTime:other.lCreateTime];
+  }
+  if (other.hasLStartTime) {
+    [self setLStartTime:other.lStartTime];
+  }
+  if (other.hasSRoomName) {
+    [self setSRoomName:other.sRoomName];
+  }
+  if (other.hasLChatRoomId) {
+    [self setLChatRoomId:other.lChatRoomId];
+  }
+  if (other.hasLPoint) {
+    [self setLPoint:other.lPoint];
+  }
+  if (other.hasLBuyInMultiple) {
+    [self setLBuyInMultiple:other.lBuyInMultiple];
+  }
+  if (other.hasLMinimumToContinue) {
+    [self setLMinimumToContinue:other.lMinimumToContinue];
+  }
+  if (other.hasLRoomTimeLimit) {
+    [self setLRoomTimeLimit:other.lRoomTimeLimit];
+  }
+  if (other.hasIRoomSeats) {
+    [self setIRoomSeats:other.iRoomSeats];
+  }
+  if (other.hasIPlacingTimeUpperLimit) {
+    [self setIPlacingTimeUpperLimit:other.iPlacingTimeUpperLimit];
+  }
+  if (other.hasBEnableJoker) {
+    [self setBEnableJoker:other.bEnableJoker];
+  }
+  if (other.hasBBuyinControl) {
+    [self setBBuyinControl:other.bBuyinControl];
+  }
+  if (other.hasBIpLimit) {
+    [self setBIpLimit:other.bIpLimit];
+  }
+  if (other.hasBGpsLimit) {
+    [self setBGpsLimit:other.bGpsLimit];
+  }
+  if (other.hasBLeagueSynced) {
+    [self setBLeagueSynced:other.bLeagueSynced];
+  }
+  if (other.hasLSyncedLeagueId) {
+    [self setLSyncedLeagueId:other.lSyncedLeagueId];
+  }
+  if (other.hasECreateRoomType) {
+    [self setECreateRoomType:other.eCreateRoomType];
+  }
+  if (other.hasSSyncedLeagueName) {
+    [self setSSyncedLeagueName:other.sSyncedLeagueName];
+  }
+  if (other.hasSFromClubName) {
+    [self setSFromClubName:other.sFromClubName];
+  }
+  if (other.hasSFromClubUrl) {
+    [self setSFromClubUrl:other.sFromClubUrl];
+  }
+  if (other.hasSFromClubCreatorName) {
+    [self setSFromClubCreatorName:other.sFromClubCreatorName];
+  }
+  if (other.hasSFromClubCreatorId) {
+    [self setSFromClubCreatorId:other.sFromClubCreatorId];
+  }
+  if (other.hasBJoinedGame) {
+    [self setBJoinedGame:other.bJoinedGame];
+  }
+  if (other.hasBStartedGame) {
+    [self setBStartedGame:other.bStartedGame];
+  }
+  if (other.hasBPausedGame) {
+    [self setBPausedGame:other.bPausedGame];
+  }
+  if (other.hasLPauseBeginTimeStamp) {
+    [self setLPauseBeginTimeStamp:other.lPauseBeginTimeStamp];
+  }
+  if (other.hasStCreateUserBaseInfo) {
+    [self mergeStCreateUserBaseInfo:other.stCreateUserBaseInfo];
+  }
+  if (other.hasSFromMsg) {
+    [self setSFromMsg:other.sFromMsg];
+  }
+  if (other.hasIPlayerTakeSeat) {
+    [self setIPlayerTakeSeat:other.iPlayerTakeSeat];
+  }
+  if (other.hasBClosedGame) {
+    [self setBClosedGame:other.bClosedGame];
+  }
+  if (other.hasLMaxPoint) {
+    [self setLMaxPoint:other.lMaxPoint];
+  }
+  if (other.hasBEnableExitAnytime) {
+    [self setBEnableExitAnytime:other.bEnableExitAnytime];
+  }
+  if (other.hasLBottomNote) {
+    [self setLBottomNote:other.lBottomNote];
+  }
+  [self mergeUnknownFields:other.unknownFields];
+  return self;
+}
+- (BullGameRoomBaseInfoBuilder*) mergeFromCodedInputStream:(PBCodedInputStream*) input {
+  return [self mergeFromCodedInputStream:input extensionRegistry:[PBExtensionRegistry emptyRegistry]];
+}
+- (BullGameRoomBaseInfoBuilder*) mergeFromCodedInputStream:(PBCodedInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry {
+  PBUnknownFieldSetBuilder* unknownFields = [PBUnknownFieldSet builderWithUnknownFields:self.unknownFields];
+  while (YES) {
+    SInt32 tag = [input readTag];
+    switch (tag) {
+      case 0:
+        [self setUnknownFields:[unknownFields build]];
+        return self;
+      default: {
+        if (![self parseUnknownField:input unknownFields:unknownFields extensionRegistry:extensionRegistry tag:tag]) {
+          [self setUnknownFields:[unknownFields build]];
+          return self;
+        }
+        break;
+      }
+      case 8: {
+        [self setLBullGameRoomId:[input readInt64]];
+        break;
+      }
+      case 16: {
+        [self setLCreateTime:[input readInt64]];
+        break;
+      }
+      case 24: {
+        [self setLStartTime:[input readInt64]];
+        break;
+      }
+      case 34: {
+        [self setSRoomName:[input readString]];
+        break;
+      }
+      case 40: {
+        [self setLChatRoomId:[input readInt64]];
+        break;
+      }
+      case 48: {
+        [self setLPoint:[input readInt64]];
+        break;
+      }
+      case 56: {
+        [self setLBuyInMultiple:[input readInt64]];
+        break;
+      }
+      case 64: {
+        [self setLMinimumToContinue:[input readInt64]];
+        break;
+      }
+      case 72: {
+        [self setLRoomTimeLimit:[input readInt64]];
+        break;
+      }
+      case 80: {
+        [self setIRoomSeats:[input readInt32]];
+        break;
+      }
+      case 88: {
+        [self setIPlacingTimeUpperLimit:[input readInt32]];
+        break;
+      }
+      case 96: {
+        [self setBEnableJoker:[input readInt32]];
+        break;
+      }
+      case 104: {
+        [self setBBuyinControl:[input readInt32]];
+        break;
+      }
+      case 112: {
+        [self setBIpLimit:[input readInt32]];
+        break;
+      }
+      case 120: {
+        [self setBGpsLimit:[input readInt32]];
+        break;
+      }
+      case 128: {
+        [self setBLeagueSynced:[input readInt32]];
+        break;
+      }
+      case 136: {
+        [self setLSyncedLeagueId:[input readInt64]];
+        break;
+      }
+      case 144: {
+        CREATE_ROOM_TYPE value = (CREATE_ROOM_TYPE)[input readEnum];
+        if (CREATE_ROOM_TYPEIsValidValue(value)) {
+          [self setECreateRoomType:value];
+        } else {
+          [unknownFields mergeVarintField:18 value:value];
+        }
+        break;
+      }
+      case 154: {
+        [self setSSyncedLeagueName:[input readString]];
+        break;
+      }
+      case 162: {
+        [self setSFromClubName:[input readString]];
+        break;
+      }
+      case 170: {
+        [self setSFromClubUrl:[input readString]];
+        break;
+      }
+      case 178: {
+        [self setSFromClubCreatorName:[input readString]];
+        break;
+      }
+      case 184: {
+        [self setSFromClubCreatorId:[input readInt64]];
+        break;
+      }
+      case 192: {
+        [self setBJoinedGame:[input readInt32]];
+        break;
+      }
+      case 200: {
+        [self setBStartedGame:[input readInt32]];
+        break;
+      }
+      case 208: {
+        [self setBPausedGame:[input readInt32]];
+        break;
+      }
+      case 216: {
+        [self setLPauseBeginTimeStamp:[input readInt64]];
+        break;
+      }
+      case 226: {
+        UserBaseInfoNetBuilder* subBuilder = [UserBaseInfoNet builder];
+        if (self.hasStCreateUserBaseInfo) {
+          [subBuilder mergeFrom:self.stCreateUserBaseInfo];
+        }
+        [input readMessage:subBuilder extensionRegistry:extensionRegistry];
+        [self setStCreateUserBaseInfo:[subBuilder buildPartial]];
+        break;
+      }
+      case 234: {
+        [self setSFromMsg:[input readString]];
+        break;
+      }
+      case 240: {
+        [self setIPlayerTakeSeat:[input readInt32]];
+        break;
+      }
+      case 248: {
+        [self setBClosedGame:[input readInt32]];
+        break;
+      }
+      case 256: {
+        [self setLMaxPoint:[input readInt64]];
+        break;
+      }
+      case 264: {
+        [self setBEnableExitAnytime:[input readInt32]];
+        break;
+      }
+      case 272: {
+        [self setLBottomNote:[input readInt32]];
+        break;
+      }
+    }
+  }
+}
+- (BOOL) hasLBullGameRoomId {
+  return result.hasLBullGameRoomId;
+}
+- (SInt64) lBullGameRoomId {
+  return result.lBullGameRoomId;
+}
+- (BullGameRoomBaseInfoBuilder*) setLBullGameRoomId:(SInt64) value {
+  result.hasLBullGameRoomId = YES;
+  result.lBullGameRoomId = value;
+  return self;
+}
+- (BullGameRoomBaseInfoBuilder*) clearLBullGameRoomId {
+  result.hasLBullGameRoomId = NO;
+  result.lBullGameRoomId = 0L;
+  return self;
+}
+- (BOOL) hasLCreateTime {
+  return result.hasLCreateTime;
+}
+- (SInt64) lCreateTime {
+  return result.lCreateTime;
+}
+- (BullGameRoomBaseInfoBuilder*) setLCreateTime:(SInt64) value {
+  result.hasLCreateTime = YES;
+  result.lCreateTime = value;
+  return self;
+}
+- (BullGameRoomBaseInfoBuilder*) clearLCreateTime {
+  result.hasLCreateTime = NO;
+  result.lCreateTime = 0L;
+  return self;
+}
+- (BOOL) hasLStartTime {
+  return result.hasLStartTime;
+}
+- (SInt64) lStartTime {
+  return result.lStartTime;
+}
+- (BullGameRoomBaseInfoBuilder*) setLStartTime:(SInt64) value {
+  result.hasLStartTime = YES;
+  result.lStartTime = value;
+  return self;
+}
+- (BullGameRoomBaseInfoBuilder*) clearLStartTime {
+  result.hasLStartTime = NO;
+  result.lStartTime = 0L;
+  return self;
+}
+- (BOOL) hasSRoomName {
+  return result.hasSRoomName;
+}
+- (NSString*) sRoomName {
+  return result.sRoomName;
+}
+- (BullGameRoomBaseInfoBuilder*) setSRoomName:(NSString*) value {
+  result.hasSRoomName = YES;
+  result.sRoomName = value;
+  return self;
+}
+- (BullGameRoomBaseInfoBuilder*) clearSRoomName {
+  result.hasSRoomName = NO;
+  result.sRoomName = @"";
+  return self;
+}
+- (BOOL) hasLChatRoomId {
+  return result.hasLChatRoomId;
+}
+- (SInt64) lChatRoomId {
+  return result.lChatRoomId;
+}
+- (BullGameRoomBaseInfoBuilder*) setLChatRoomId:(SInt64) value {
+  result.hasLChatRoomId = YES;
+  result.lChatRoomId = value;
+  return self;
+}
+- (BullGameRoomBaseInfoBuilder*) clearLChatRoomId {
+  result.hasLChatRoomId = NO;
+  result.lChatRoomId = 0L;
+  return self;
+}
+- (BOOL) hasLPoint {
+  return result.hasLPoint;
+}
+- (SInt64) lPoint {
+  return result.lPoint;
+}
+- (BullGameRoomBaseInfoBuilder*) setLPoint:(SInt64) value {
+  result.hasLPoint = YES;
+  result.lPoint = value;
+  return self;
+}
+- (BullGameRoomBaseInfoBuilder*) clearLPoint {
+  result.hasLPoint = NO;
+  result.lPoint = 0L;
+  return self;
+}
+- (BOOL) hasLBuyInMultiple {
+  return result.hasLBuyInMultiple;
+}
+- (SInt64) lBuyInMultiple {
+  return result.lBuyInMultiple;
+}
+- (BullGameRoomBaseInfoBuilder*) setLBuyInMultiple:(SInt64) value {
+  result.hasLBuyInMultiple = YES;
+  result.lBuyInMultiple = value;
+  return self;
+}
+- (BullGameRoomBaseInfoBuilder*) clearLBuyInMultiple {
+  result.hasLBuyInMultiple = NO;
+  result.lBuyInMultiple = 0L;
+  return self;
+}
+- (BOOL) hasLMinimumToContinue {
+  return result.hasLMinimumToContinue;
+}
+- (SInt64) lMinimumToContinue {
+  return result.lMinimumToContinue;
+}
+- (BullGameRoomBaseInfoBuilder*) setLMinimumToContinue:(SInt64) value {
+  result.hasLMinimumToContinue = YES;
+  result.lMinimumToContinue = value;
+  return self;
+}
+- (BullGameRoomBaseInfoBuilder*) clearLMinimumToContinue {
+  result.hasLMinimumToContinue = NO;
+  result.lMinimumToContinue = 0L;
+  return self;
+}
+- (BOOL) hasLRoomTimeLimit {
+  return result.hasLRoomTimeLimit;
+}
+- (SInt64) lRoomTimeLimit {
+  return result.lRoomTimeLimit;
+}
+- (BullGameRoomBaseInfoBuilder*) setLRoomTimeLimit:(SInt64) value {
+  result.hasLRoomTimeLimit = YES;
+  result.lRoomTimeLimit = value;
+  return self;
+}
+- (BullGameRoomBaseInfoBuilder*) clearLRoomTimeLimit {
+  result.hasLRoomTimeLimit = NO;
+  result.lRoomTimeLimit = 0L;
+  return self;
+}
+- (BOOL) hasIRoomSeats {
+  return result.hasIRoomSeats;
+}
+- (SInt32) iRoomSeats {
+  return result.iRoomSeats;
+}
+- (BullGameRoomBaseInfoBuilder*) setIRoomSeats:(SInt32) value {
+  result.hasIRoomSeats = YES;
+  result.iRoomSeats = value;
+  return self;
+}
+- (BullGameRoomBaseInfoBuilder*) clearIRoomSeats {
+  result.hasIRoomSeats = NO;
+  result.iRoomSeats = 0;
+  return self;
+}
+- (BOOL) hasIPlacingTimeUpperLimit {
+  return result.hasIPlacingTimeUpperLimit;
+}
+- (SInt32) iPlacingTimeUpperLimit {
+  return result.iPlacingTimeUpperLimit;
+}
+- (BullGameRoomBaseInfoBuilder*) setIPlacingTimeUpperLimit:(SInt32) value {
+  result.hasIPlacingTimeUpperLimit = YES;
+  result.iPlacingTimeUpperLimit = value;
+  return self;
+}
+- (BullGameRoomBaseInfoBuilder*) clearIPlacingTimeUpperLimit {
+  result.hasIPlacingTimeUpperLimit = NO;
+  result.iPlacingTimeUpperLimit = 0;
+  return self;
+}
+- (BOOL) hasBEnableJoker {
+  return result.hasBEnableJoker;
+}
+- (SInt32) bEnableJoker {
+  return result.bEnableJoker;
+}
+- (BullGameRoomBaseInfoBuilder*) setBEnableJoker:(SInt32) value {
+  result.hasBEnableJoker = YES;
+  result.bEnableJoker = value;
+  return self;
+}
+- (BullGameRoomBaseInfoBuilder*) clearBEnableJoker {
+  result.hasBEnableJoker = NO;
+  result.bEnableJoker = 0;
+  return self;
+}
+- (BOOL) hasBBuyinControl {
+  return result.hasBBuyinControl;
+}
+- (SInt32) bBuyinControl {
+  return result.bBuyinControl;
+}
+- (BullGameRoomBaseInfoBuilder*) setBBuyinControl:(SInt32) value {
+  result.hasBBuyinControl = YES;
+  result.bBuyinControl = value;
+  return self;
+}
+- (BullGameRoomBaseInfoBuilder*) clearBBuyinControl {
+  result.hasBBuyinControl = NO;
+  result.bBuyinControl = 0;
+  return self;
+}
+- (BOOL) hasBIpLimit {
+  return result.hasBIpLimit;
+}
+- (SInt32) bIpLimit {
+  return result.bIpLimit;
+}
+- (BullGameRoomBaseInfoBuilder*) setBIpLimit:(SInt32) value {
+  result.hasBIpLimit = YES;
+  result.bIpLimit = value;
+  return self;
+}
+- (BullGameRoomBaseInfoBuilder*) clearBIpLimit {
+  result.hasBIpLimit = NO;
+  result.bIpLimit = 0;
+  return self;
+}
+- (BOOL) hasBGpsLimit {
+  return result.hasBGpsLimit;
+}
+- (SInt32) bGpsLimit {
+  return result.bGpsLimit;
+}
+- (BullGameRoomBaseInfoBuilder*) setBGpsLimit:(SInt32) value {
+  result.hasBGpsLimit = YES;
+  result.bGpsLimit = value;
+  return self;
+}
+- (BullGameRoomBaseInfoBuilder*) clearBGpsLimit {
+  result.hasBGpsLimit = NO;
+  result.bGpsLimit = 0;
+  return self;
+}
+- (BOOL) hasBLeagueSynced {
+  return result.hasBLeagueSynced;
+}
+- (SInt32) bLeagueSynced {
+  return result.bLeagueSynced;
+}
+- (BullGameRoomBaseInfoBuilder*) setBLeagueSynced:(SInt32) value {
+  result.hasBLeagueSynced = YES;
+  result.bLeagueSynced = value;
+  return self;
+}
+- (BullGameRoomBaseInfoBuilder*) clearBLeagueSynced {
+  result.hasBLeagueSynced = NO;
+  result.bLeagueSynced = 0;
+  return self;
+}
+- (BOOL) hasLSyncedLeagueId {
+  return result.hasLSyncedLeagueId;
+}
+- (SInt64) lSyncedLeagueId {
+  return result.lSyncedLeagueId;
+}
+- (BullGameRoomBaseInfoBuilder*) setLSyncedLeagueId:(SInt64) value {
+  result.hasLSyncedLeagueId = YES;
+  result.lSyncedLeagueId = value;
+  return self;
+}
+- (BullGameRoomBaseInfoBuilder*) clearLSyncedLeagueId {
+  result.hasLSyncedLeagueId = NO;
+  result.lSyncedLeagueId = 0L;
+  return self;
+}
+- (BOOL) hasECreateRoomType {
+  return result.hasECreateRoomType;
+}
+- (CREATE_ROOM_TYPE) eCreateRoomType {
+  return result.eCreateRoomType;
+}
+- (BullGameRoomBaseInfoBuilder*) setECreateRoomType:(CREATE_ROOM_TYPE) value {
+  result.hasECreateRoomType = YES;
+  result.eCreateRoomType = value;
+  return self;
+}
+- (BullGameRoomBaseInfoBuilder*) clearECreateRoomType {
+  result.hasECreateRoomType = NO;
+  result.eCreateRoomType = CREATE_ROOM_TYPECahtRoom;
+  return self;
+}
+- (BOOL) hasSSyncedLeagueName {
+  return result.hasSSyncedLeagueName;
+}
+- (NSString*) sSyncedLeagueName {
+  return result.sSyncedLeagueName;
+}
+- (BullGameRoomBaseInfoBuilder*) setSSyncedLeagueName:(NSString*) value {
+  result.hasSSyncedLeagueName = YES;
+  result.sSyncedLeagueName = value;
+  return self;
+}
+- (BullGameRoomBaseInfoBuilder*) clearSSyncedLeagueName {
+  result.hasSSyncedLeagueName = NO;
+  result.sSyncedLeagueName = @"";
+  return self;
+}
+- (BOOL) hasSFromClubName {
+  return result.hasSFromClubName;
+}
+- (NSString*) sFromClubName {
+  return result.sFromClubName;
+}
+- (BullGameRoomBaseInfoBuilder*) setSFromClubName:(NSString*) value {
+  result.hasSFromClubName = YES;
+  result.sFromClubName = value;
+  return self;
+}
+- (BullGameRoomBaseInfoBuilder*) clearSFromClubName {
+  result.hasSFromClubName = NO;
+  result.sFromClubName = @"";
+  return self;
+}
+- (BOOL) hasSFromClubUrl {
+  return result.hasSFromClubUrl;
+}
+- (NSString*) sFromClubUrl {
+  return result.sFromClubUrl;
+}
+- (BullGameRoomBaseInfoBuilder*) setSFromClubUrl:(NSString*) value {
+  result.hasSFromClubUrl = YES;
+  result.sFromClubUrl = value;
+  return self;
+}
+- (BullGameRoomBaseInfoBuilder*) clearSFromClubUrl {
+  result.hasSFromClubUrl = NO;
+  result.sFromClubUrl = @"";
+  return self;
+}
+- (BOOL) hasSFromClubCreatorName {
+  return result.hasSFromClubCreatorName;
+}
+- (NSString*) sFromClubCreatorName {
+  return result.sFromClubCreatorName;
+}
+- (BullGameRoomBaseInfoBuilder*) setSFromClubCreatorName:(NSString*) value {
+  result.hasSFromClubCreatorName = YES;
+  result.sFromClubCreatorName = value;
+  return self;
+}
+- (BullGameRoomBaseInfoBuilder*) clearSFromClubCreatorName {
+  result.hasSFromClubCreatorName = NO;
+  result.sFromClubCreatorName = @"";
+  return self;
+}
+- (BOOL) hasSFromClubCreatorId {
+  return result.hasSFromClubCreatorId;
+}
+- (SInt64) sFromClubCreatorId {
+  return result.sFromClubCreatorId;
+}
+- (BullGameRoomBaseInfoBuilder*) setSFromClubCreatorId:(SInt64) value {
+  result.hasSFromClubCreatorId = YES;
+  result.sFromClubCreatorId = value;
+  return self;
+}
+- (BullGameRoomBaseInfoBuilder*) clearSFromClubCreatorId {
+  result.hasSFromClubCreatorId = NO;
+  result.sFromClubCreatorId = 0L;
+  return self;
+}
+- (BOOL) hasBJoinedGame {
+  return result.hasBJoinedGame;
+}
+- (SInt32) bJoinedGame {
+  return result.bJoinedGame;
+}
+- (BullGameRoomBaseInfoBuilder*) setBJoinedGame:(SInt32) value {
+  result.hasBJoinedGame = YES;
+  result.bJoinedGame = value;
+  return self;
+}
+- (BullGameRoomBaseInfoBuilder*) clearBJoinedGame {
+  result.hasBJoinedGame = NO;
+  result.bJoinedGame = 0;
+  return self;
+}
+- (BOOL) hasBStartedGame {
+  return result.hasBStartedGame;
+}
+- (SInt32) bStartedGame {
+  return result.bStartedGame;
+}
+- (BullGameRoomBaseInfoBuilder*) setBStartedGame:(SInt32) value {
+  result.hasBStartedGame = YES;
+  result.bStartedGame = value;
+  return self;
+}
+- (BullGameRoomBaseInfoBuilder*) clearBStartedGame {
+  result.hasBStartedGame = NO;
+  result.bStartedGame = 0;
+  return self;
+}
+- (BOOL) hasBPausedGame {
+  return result.hasBPausedGame;
+}
+- (SInt32) bPausedGame {
+  return result.bPausedGame;
+}
+- (BullGameRoomBaseInfoBuilder*) setBPausedGame:(SInt32) value {
+  result.hasBPausedGame = YES;
+  result.bPausedGame = value;
+  return self;
+}
+- (BullGameRoomBaseInfoBuilder*) clearBPausedGame {
+  result.hasBPausedGame = NO;
+  result.bPausedGame = 0;
+  return self;
+}
+- (BOOL) hasLPauseBeginTimeStamp {
+  return result.hasLPauseBeginTimeStamp;
+}
+- (SInt64) lPauseBeginTimeStamp {
+  return result.lPauseBeginTimeStamp;
+}
+- (BullGameRoomBaseInfoBuilder*) setLPauseBeginTimeStamp:(SInt64) value {
+  result.hasLPauseBeginTimeStamp = YES;
+  result.lPauseBeginTimeStamp = value;
+  return self;
+}
+- (BullGameRoomBaseInfoBuilder*) clearLPauseBeginTimeStamp {
+  result.hasLPauseBeginTimeStamp = NO;
+  result.lPauseBeginTimeStamp = 0L;
+  return self;
+}
+- (BOOL) hasStCreateUserBaseInfo {
+  return result.hasStCreateUserBaseInfo;
+}
+- (UserBaseInfoNet*) stCreateUserBaseInfo {
+  return result.stCreateUserBaseInfo;
+}
+- (BullGameRoomBaseInfoBuilder*) setStCreateUserBaseInfo:(UserBaseInfoNet*) value {
+  result.hasStCreateUserBaseInfo = YES;
+  result.stCreateUserBaseInfo = value;
+  return self;
+}
+- (BullGameRoomBaseInfoBuilder*) setStCreateUserBaseInfoBuilder:(UserBaseInfoNetBuilder*) builderForValue {
+  return [self setStCreateUserBaseInfo:[builderForValue build]];
+}
+- (BullGameRoomBaseInfoBuilder*) mergeStCreateUserBaseInfo:(UserBaseInfoNet*) value {
+  if (result.hasStCreateUserBaseInfo &&
+      result.stCreateUserBaseInfo != [UserBaseInfoNet defaultInstance]) {
+    result.stCreateUserBaseInfo =
+      [[[UserBaseInfoNet builderWithPrototype:result.stCreateUserBaseInfo] mergeFrom:value] buildPartial];
+  } else {
+    result.stCreateUserBaseInfo = value;
+  }
+  result.hasStCreateUserBaseInfo = YES;
+  return self;
+}
+- (BullGameRoomBaseInfoBuilder*) clearStCreateUserBaseInfo {
+  result.hasStCreateUserBaseInfo = NO;
+  result.stCreateUserBaseInfo = [UserBaseInfoNet defaultInstance];
+  return self;
+}
+- (BOOL) hasSFromMsg {
+  return result.hasSFromMsg;
+}
+- (NSString*) sFromMsg {
+  return result.sFromMsg;
+}
+- (BullGameRoomBaseInfoBuilder*) setSFromMsg:(NSString*) value {
+  result.hasSFromMsg = YES;
+  result.sFromMsg = value;
+  return self;
+}
+- (BullGameRoomBaseInfoBuilder*) clearSFromMsg {
+  result.hasSFromMsg = NO;
+  result.sFromMsg = @"";
+  return self;
+}
+- (BOOL) hasIPlayerTakeSeat {
+  return result.hasIPlayerTakeSeat;
+}
+- (SInt32) iPlayerTakeSeat {
+  return result.iPlayerTakeSeat;
+}
+- (BullGameRoomBaseInfoBuilder*) setIPlayerTakeSeat:(SInt32) value {
+  result.hasIPlayerTakeSeat = YES;
+  result.iPlayerTakeSeat = value;
+  return self;
+}
+- (BullGameRoomBaseInfoBuilder*) clearIPlayerTakeSeat {
+  result.hasIPlayerTakeSeat = NO;
+  result.iPlayerTakeSeat = 0;
+  return self;
+}
+- (BOOL) hasBClosedGame {
+  return result.hasBClosedGame;
+}
+- (SInt32) bClosedGame {
+  return result.bClosedGame;
+}
+- (BullGameRoomBaseInfoBuilder*) setBClosedGame:(SInt32) value {
+  result.hasBClosedGame = YES;
+  result.bClosedGame = value;
+  return self;
+}
+- (BullGameRoomBaseInfoBuilder*) clearBClosedGame {
+  result.hasBClosedGame = NO;
+  result.bClosedGame = 0;
+  return self;
+}
+- (BOOL) hasLMaxPoint {
+  return result.hasLMaxPoint;
+}
+- (SInt64) lMaxPoint {
+  return result.lMaxPoint;
+}
+- (BullGameRoomBaseInfoBuilder*) setLMaxPoint:(SInt64) value {
+  result.hasLMaxPoint = YES;
+  result.lMaxPoint = value;
+  return self;
+}
+- (BullGameRoomBaseInfoBuilder*) clearLMaxPoint {
+  result.hasLMaxPoint = NO;
+  result.lMaxPoint = 0L;
+  return self;
+}
+- (BOOL) hasBEnableExitAnytime {
+  return result.hasBEnableExitAnytime;
+}
+- (SInt32) bEnableExitAnytime {
+  return result.bEnableExitAnytime;
+}
+- (BullGameRoomBaseInfoBuilder*) setBEnableExitAnytime:(SInt32) value {
+  result.hasBEnableExitAnytime = YES;
+  result.bEnableExitAnytime = value;
+  return self;
+}
+- (BullGameRoomBaseInfoBuilder*) clearBEnableExitAnytime {
+  result.hasBEnableExitAnytime = NO;
+  result.bEnableExitAnytime = 0;
+  return self;
+}
+- (BOOL) hasLBottomNote {
+  return result.hasLBottomNote;
+}
+- (SInt32) lBottomNote {
+  return result.lBottomNote;
+}
+- (BullGameRoomBaseInfoBuilder*) setLBottomNote:(SInt32) value {
+  result.hasLBottomNote = YES;
+  result.lBottomNote = value;
+  return self;
+}
+- (BullGameRoomBaseInfoBuilder*) clearLBottomNote {
+  result.hasLBottomNote = NO;
+  result.lBottomNote = 0;
   return self;
 }
 @end

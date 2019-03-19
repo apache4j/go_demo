@@ -11,6 +11,8 @@
 @class BannerInfoBuilder;
 @class BravoPokerHistoryInfo;
 @class BravoPokerHistoryInfoBuilder;
+@class BullGameRoomBaseInfo;
+@class BullGameRoomBaseInfoBuilder;
 @class CSGetCowBoyBillInfoByBillID;
 @class CSGetCowBoyBillInfoByBillIDBuilder;
 @class CSGetCowBoyBillInfoByRoomID;

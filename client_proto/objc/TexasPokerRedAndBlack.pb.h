@@ -13,6 +13,8 @@
 @class BetZoneBuilder;
 @class BravoPokerHistoryInfo;
 @class BravoPokerHistoryInfoBuilder;
+@class BullGameRoomBaseInfo;
+@class BullGameRoomBaseInfoBuilder;
 @class CSRedAndBlackBet;
 @class CSRedAndBlackBetBuilder;
 @class CSRedAndBlackChangeTable;

@@ -13,6 +13,8 @@
 @class BannerInfoBuilder;
 @class BravoPokerHistoryInfo;
 @class BravoPokerHistoryInfoBuilder;
+@class BullGameRoomBaseInfo;
+@class BullGameRoomBaseInfoBuilder;
 @class CSAdminAddClubFund;
 @class CSAdminAddClubFundBuilder;
 @class CSAdminAddCoin;

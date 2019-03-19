@@ -130,6 +130,7 @@ BOOL CREDIT_MSG_TYPEIsValidValue(CREDIT_MSG_TYPE value) {
 @property SInt64 lCreditFrozen;
 @property SInt32 bAgent;
 @property SInt64 lAgentUuid;
+@property SInt32 bFrozen;
 @end
 
 @implementation ClubUserInfo
@@ -218,6 +219,13 @@ BOOL CREDIT_MSG_TYPEIsValidValue(CREDIT_MSG_TYPE value) {
   hasLAgentUuid_ = !!value_;
 }
 @synthesize lAgentUuid;
+- (BOOL) hasBFrozen {
+  return !!hasBFrozen_;
+}
+- (void) setHasBFrozen:(BOOL) value_ {
+  hasBFrozen_ = !!value_;
+}
+@synthesize bFrozen;
 - (id) init {
   if ((self = [super init])) {
     self.uuid = 0L;
@@ -232,6 +240,7 @@ BOOL CREDIT_MSG_TYPEIsValidValue(CREDIT_MSG_TYPE value) {
     self.lCreditFrozen = 0L;
     self.bAgent = 0;
     self.lAgentUuid = 0L;
+    self.bFrozen = 0;
   }
   return self;
 }
@@ -305,6 +314,9 @@ static ClubUserInfo* defaultClubUserInfoInstance = nil;
   if (self.hasLAgentUuid) {
     [output writeInt64:12 value:self.lAgentUuid];
   }
+  if (self.hasBFrozen) {
+    [output writeInt32:13 value:self.bFrozen];
+  }
   [self.unknownFields writeToCodedOutputStream:output];
 }
 - (SInt32) serializedSize {
@@ -349,6 +361,9 @@ static ClubUserInfo* defaultClubUserInfoInstance = nil;
   }
   if (self.hasLAgentUuid) {
     size_ += computeInt64Size(12, self.lAgentUuid);
+  }
+  if (self.hasBFrozen) {
+    size_ += computeInt32Size(13, self.bFrozen);
   }
   size_ += self.unknownFields.serializedSize;
   memoizedSerializedSize = size_;
@@ -421,6 +436,9 @@ static ClubUserInfo* defaultClubUserInfoInstance = nil;
   if (self.hasLAgentUuid) {
     [output appendFormat:@"%@%@: %@\n", indent, @"lAgentUuid", [NSNumber numberWithLongLong:self.lAgentUuid]];
   }
+  if (self.hasBFrozen) {
+    [output appendFormat:@"%@%@: %@\n", indent, @"bFrozen", [NSNumber numberWithInteger:self.bFrozen]];
+  }
   [self.unknownFields writeDescriptionTo:output withIndent:indent];
 }
 - (BOOL) isEqual:(id)other {
@@ -456,6 +474,8 @@ static ClubUserInfo* defaultClubUserInfoInstance = nil;
       (!self.hasBAgent || self.bAgent == otherMessage.bAgent) &&
       self.hasLAgentUuid == otherMessage.hasLAgentUuid &&
       (!self.hasLAgentUuid || self.lAgentUuid == otherMessage.lAgentUuid) &&
+      self.hasBFrozen == otherMessage.hasBFrozen &&
+      (!self.hasBFrozen || self.bFrozen == otherMessage.bFrozen) &&
       (self.unknownFields == otherMessage.unknownFields || (self.unknownFields != nil && [self.unknownFields isEqual:otherMessage.unknownFields]));
 }
 - (NSUInteger) hash {
@@ -495,6 +515,9 @@ static ClubUserInfo* defaultClubUserInfoInstance = nil;
   }
   if (self.hasLAgentUuid) {
     hashCode = hashCode * 31 + [[NSNumber numberWithLongLong:self.lAgentUuid] hash];
+  }
+  if (self.hasBFrozen) {
+    hashCode = hashCode * 31 + [[NSNumber numberWithInteger:self.bFrozen] hash];
   }
   hashCode = hashCode * 31 + [self.unknownFields hash];
   return hashCode;
@@ -575,6 +598,9 @@ static ClubUserInfo* defaultClubUserInfoInstance = nil;
   if (other.hasLAgentUuid) {
     [self setLAgentUuid:other.lAgentUuid];
   }
+  if (other.hasBFrozen) {
+    [self setBFrozen:other.bFrozen];
+  }
   [self mergeUnknownFields:other.unknownFields];
   return self;
 }
@@ -647,6 +673,10 @@ static ClubUserInfo* defaultClubUserInfoInstance = nil;
       }
       case 96: {
         [self setLAgentUuid:[input readInt64]];
+        break;
+      }
+      case 104: {
+        [self setBFrozen:[input readInt32]];
         break;
       }
     }
@@ -842,6 +872,22 @@ static ClubUserInfo* defaultClubUserInfoInstance = nil;
 - (ClubUserInfoBuilder*) clearLAgentUuid {
   result.hasLAgentUuid = NO;
   result.lAgentUuid = 0L;
+  return self;
+}
+- (BOOL) hasBFrozen {
+  return result.hasBFrozen;
+}
+- (SInt32) bFrozen {
+  return result.bFrozen;
+}
+- (ClubUserInfoBuilder*) setBFrozen:(SInt32) value {
+  result.hasBFrozen = YES;
+  result.bFrozen = value;
+  return self;
+}
+- (ClubUserInfoBuilder*) clearBFrozen {
+  result.hasBFrozen = NO;
+  result.bFrozen = 0;
   return self;
 }
 @end
@@ -33142,6 +33188,629 @@ static SCGetClubCreditCoinDetailRsp* defaultSCGetClubCreditCoinDetailRspInstance
 - (SCGetClubCreditCoinDetailRspBuilder*) clearStClubBaseInfo {
   result.hasStClubBaseInfo = NO;
   result.stClubBaseInfo = [ClubBaseInfo defaultInstance];
+  return self;
+}
+@end
+
+@interface CSUpdateClubUserStatus ()
+@property SInt64 uuid;
+@property SInt64 lClubId;
+@property SInt64 lClubUserUuid;
+@property SInt32 bFroze;
+@end
+
+@implementation CSUpdateClubUserStatus
+
+- (BOOL) hasUuid {
+  return !!hasUuid_;
+}
+- (void) setHasUuid:(BOOL) value_ {
+  hasUuid_ = !!value_;
+}
+@synthesize uuid;
+- (BOOL) hasLClubId {
+  return !!hasLClubId_;
+}
+- (void) setHasLClubId:(BOOL) value_ {
+  hasLClubId_ = !!value_;
+}
+@synthesize lClubId;
+- (BOOL) hasLClubUserUuid {
+  return !!hasLClubUserUuid_;
+}
+- (void) setHasLClubUserUuid:(BOOL) value_ {
+  hasLClubUserUuid_ = !!value_;
+}
+@synthesize lClubUserUuid;
+- (BOOL) hasBFroze {
+  return !!hasBFroze_;
+}
+- (void) setHasBFroze:(BOOL) value_ {
+  hasBFroze_ = !!value_;
+}
+@synthesize bFroze;
+- (id) init {
+  if ((self = [super init])) {
+    self.uuid = 0L;
+    self.lClubId = 0L;
+    self.lClubUserUuid = 0L;
+    self.bFroze = 0;
+  }
+  return self;
+}
+static CSUpdateClubUserStatus* defaultCSUpdateClubUserStatusInstance = nil;
++ (void) initialize {
+  if (self == [CSUpdateClubUserStatus class]) {
+    defaultCSUpdateClubUserStatusInstance = [[CSUpdateClubUserStatus alloc] init];
+  }
+}
++ (CSUpdateClubUserStatus*) defaultInstance {
+  return defaultCSUpdateClubUserStatusInstance;
+}
+- (CSUpdateClubUserStatus*) defaultInstance {
+  return defaultCSUpdateClubUserStatusInstance;
+}
+- (BOOL) isInitialized {
+  if (!self.hasUuid) {
+    return NO;
+  }
+  if (!self.hasLClubId) {
+    return NO;
+  }
+  if (!self.hasLClubUserUuid) {
+    return NO;
+  }
+  return YES;
+}
+- (void) writeToCodedOutputStream:(PBCodedOutputStream*) output {
+  if (self.hasUuid) {
+    [output writeInt64:1 value:self.uuid];
+  }
+  if (self.hasLClubId) {
+    [output writeInt64:2 value:self.lClubId];
+  }
+  if (self.hasLClubUserUuid) {
+    [output writeInt64:3 value:self.lClubUserUuid];
+  }
+  if (self.hasBFroze) {
+    [output writeInt32:6 value:self.bFroze];
+  }
+  [self.unknownFields writeToCodedOutputStream:output];
+}
+- (SInt32) serializedSize {
+  __block SInt32 size_ = memoizedSerializedSize;
+  if (size_ != -1) {
+    return size_;
+  }
+
+  size_ = 0;
+  if (self.hasUuid) {
+    size_ += computeInt64Size(1, self.uuid);
+  }
+  if (self.hasLClubId) {
+    size_ += computeInt64Size(2, self.lClubId);
+  }
+  if (self.hasLClubUserUuid) {
+    size_ += computeInt64Size(3, self.lClubUserUuid);
+  }
+  if (self.hasBFroze) {
+    size_ += computeInt32Size(6, self.bFroze);
+  }
+  size_ += self.unknownFields.serializedSize;
+  memoizedSerializedSize = size_;
+  return size_;
+}
++ (CSUpdateClubUserStatus*) parseFromData:(NSData*) data {
+  return (CSUpdateClubUserStatus*)[[[CSUpdateClubUserStatus builder] mergeFromData:data] build];
+}
++ (CSUpdateClubUserStatus*) parseFromData:(NSData*) data extensionRegistry:(PBExtensionRegistry*) extensionRegistry {
+  return (CSUpdateClubUserStatus*)[[[CSUpdateClubUserStatus builder] mergeFromData:data extensionRegistry:extensionRegistry] build];
+}
++ (CSUpdateClubUserStatus*) parseFromInputStream:(NSInputStream*) input {
+  return (CSUpdateClubUserStatus*)[[[CSUpdateClubUserStatus builder] mergeFromInputStream:input] build];
+}
++ (CSUpdateClubUserStatus*) parseFromInputStream:(NSInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry {
+  return (CSUpdateClubUserStatus*)[[[CSUpdateClubUserStatus builder] mergeFromInputStream:input extensionRegistry:extensionRegistry] build];
+}
++ (CSUpdateClubUserStatus*) parseFromCodedInputStream:(PBCodedInputStream*) input {
+  return (CSUpdateClubUserStatus*)[[[CSUpdateClubUserStatus builder] mergeFromCodedInputStream:input] build];
+}
++ (CSUpdateClubUserStatus*) parseFromCodedInputStream:(PBCodedInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry {
+  return (CSUpdateClubUserStatus*)[[[CSUpdateClubUserStatus builder] mergeFromCodedInputStream:input extensionRegistry:extensionRegistry] build];
+}
++ (CSUpdateClubUserStatusBuilder*) builder {
+  return [[CSUpdateClubUserStatusBuilder alloc] init];
+}
++ (CSUpdateClubUserStatusBuilder*) builderWithPrototype:(CSUpdateClubUserStatus*) prototype {
+  return [[CSUpdateClubUserStatus builder] mergeFrom:prototype];
+}
+- (CSUpdateClubUserStatusBuilder*) builder {
+  return [CSUpdateClubUserStatus builder];
+}
+- (CSUpdateClubUserStatusBuilder*) toBuilder {
+  return [CSUpdateClubUserStatus builderWithPrototype:self];
+}
+- (void) writeDescriptionTo:(NSMutableString*) output withIndent:(NSString*) indent {
+  if (self.hasUuid) {
+    [output appendFormat:@"%@%@: %@\n", indent, @"uuid", [NSNumber numberWithLongLong:self.uuid]];
+  }
+  if (self.hasLClubId) {
+    [output appendFormat:@"%@%@: %@\n", indent, @"lClubId", [NSNumber numberWithLongLong:self.lClubId]];
+  }
+  if (self.hasLClubUserUuid) {
+    [output appendFormat:@"%@%@: %@\n", indent, @"lClubUserUuid", [NSNumber numberWithLongLong:self.lClubUserUuid]];
+  }
+  if (self.hasBFroze) {
+    [output appendFormat:@"%@%@: %@\n", indent, @"bFroze", [NSNumber numberWithInteger:self.bFroze]];
+  }
+  [self.unknownFields writeDescriptionTo:output withIndent:indent];
+}
+- (BOOL) isEqual:(id)other {
+  if (other == self) {
+    return YES;
+  }
+  if (![other isKindOfClass:[CSUpdateClubUserStatus class]]) {
+    return NO;
+  }
+  CSUpdateClubUserStatus *otherMessage = other;
+  return
+      self.hasUuid == otherMessage.hasUuid &&
+      (!self.hasUuid || self.uuid == otherMessage.uuid) &&
+      self.hasLClubId == otherMessage.hasLClubId &&
+      (!self.hasLClubId || self.lClubId == otherMessage.lClubId) &&
+      self.hasLClubUserUuid == otherMessage.hasLClubUserUuid &&
+      (!self.hasLClubUserUuid || self.lClubUserUuid == otherMessage.lClubUserUuid) &&
+      self.hasBFroze == otherMessage.hasBFroze &&
+      (!self.hasBFroze || self.bFroze == otherMessage.bFroze) &&
+      (self.unknownFields == otherMessage.unknownFields || (self.unknownFields != nil && [self.unknownFields isEqual:otherMessage.unknownFields]));
+}
+- (NSUInteger) hash {
+  __block NSUInteger hashCode = 7;
+  if (self.hasUuid) {
+    hashCode = hashCode * 31 + [[NSNumber numberWithLongLong:self.uuid] hash];
+  }
+  if (self.hasLClubId) {
+    hashCode = hashCode * 31 + [[NSNumber numberWithLongLong:self.lClubId] hash];
+  }
+  if (self.hasLClubUserUuid) {
+    hashCode = hashCode * 31 + [[NSNumber numberWithLongLong:self.lClubUserUuid] hash];
+  }
+  if (self.hasBFroze) {
+    hashCode = hashCode * 31 + [[NSNumber numberWithInteger:self.bFroze] hash];
+  }
+  hashCode = hashCode * 31 + [self.unknownFields hash];
+  return hashCode;
+}
+@end
+
+@interface CSUpdateClubUserStatusBuilder()
+@property (strong) CSUpdateClubUserStatus* result;
+@end
+
+@implementation CSUpdateClubUserStatusBuilder
+@synthesize result;
+- (id) init {
+  if ((self = [super init])) {
+    self.result = [[CSUpdateClubUserStatus alloc] init];
+  }
+  return self;
+}
+- (PBGeneratedMessage*) internalGetResult {
+  return result;
+}
+- (CSUpdateClubUserStatusBuilder*) clear {
+  self.result = [[CSUpdateClubUserStatus alloc] init];
+  return self;
+}
+- (CSUpdateClubUserStatusBuilder*) clone {
+  return [CSUpdateClubUserStatus builderWithPrototype:result];
+}
+- (CSUpdateClubUserStatus*) defaultInstance {
+  return [CSUpdateClubUserStatus defaultInstance];
+}
+- (CSUpdateClubUserStatus*) build {
+  [self checkInitialized];
+  return [self buildPartial];
+}
+- (CSUpdateClubUserStatus*) buildPartial {
+  CSUpdateClubUserStatus* returnMe = result;
+  self.result = nil;
+  return returnMe;
+}
+- (CSUpdateClubUserStatusBuilder*) mergeFrom:(CSUpdateClubUserStatus*) other {
+  if (other == [CSUpdateClubUserStatus defaultInstance]) {
+    return self;
+  }
+  if (other.hasUuid) {
+    [self setUuid:other.uuid];
+  }
+  if (other.hasLClubId) {
+    [self setLClubId:other.lClubId];
+  }
+  if (other.hasLClubUserUuid) {
+    [self setLClubUserUuid:other.lClubUserUuid];
+  }
+  if (other.hasBFroze) {
+    [self setBFroze:other.bFroze];
+  }
+  [self mergeUnknownFields:other.unknownFields];
+  return self;
+}
+- (CSUpdateClubUserStatusBuilder*) mergeFromCodedInputStream:(PBCodedInputStream*) input {
+  return [self mergeFromCodedInputStream:input extensionRegistry:[PBExtensionRegistry emptyRegistry]];
+}
+- (CSUpdateClubUserStatusBuilder*) mergeFromCodedInputStream:(PBCodedInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry {
+  PBUnknownFieldSetBuilder* unknownFields = [PBUnknownFieldSet builderWithUnknownFields:self.unknownFields];
+  while (YES) {
+    SInt32 tag = [input readTag];
+    switch (tag) {
+      case 0:
+        [self setUnknownFields:[unknownFields build]];
+        return self;
+      default: {
+        if (![self parseUnknownField:input unknownFields:unknownFields extensionRegistry:extensionRegistry tag:tag]) {
+          [self setUnknownFields:[unknownFields build]];
+          return self;
+        }
+        break;
+      }
+      case 8: {
+        [self setUuid:[input readInt64]];
+        break;
+      }
+      case 16: {
+        [self setLClubId:[input readInt64]];
+        break;
+      }
+      case 24: {
+        [self setLClubUserUuid:[input readInt64]];
+        break;
+      }
+      case 48: {
+        [self setBFroze:[input readInt32]];
+        break;
+      }
+    }
+  }
+}
+- (BOOL) hasUuid {
+  return result.hasUuid;
+}
+- (SInt64) uuid {
+  return result.uuid;
+}
+- (CSUpdateClubUserStatusBuilder*) setUuid:(SInt64) value {
+  result.hasUuid = YES;
+  result.uuid = value;
+  return self;
+}
+- (CSUpdateClubUserStatusBuilder*) clearUuid {
+  result.hasUuid = NO;
+  result.uuid = 0L;
+  return self;
+}
+- (BOOL) hasLClubId {
+  return result.hasLClubId;
+}
+- (SInt64) lClubId {
+  return result.lClubId;
+}
+- (CSUpdateClubUserStatusBuilder*) setLClubId:(SInt64) value {
+  result.hasLClubId = YES;
+  result.lClubId = value;
+  return self;
+}
+- (CSUpdateClubUserStatusBuilder*) clearLClubId {
+  result.hasLClubId = NO;
+  result.lClubId = 0L;
+  return self;
+}
+- (BOOL) hasLClubUserUuid {
+  return result.hasLClubUserUuid;
+}
+- (SInt64) lClubUserUuid {
+  return result.lClubUserUuid;
+}
+- (CSUpdateClubUserStatusBuilder*) setLClubUserUuid:(SInt64) value {
+  result.hasLClubUserUuid = YES;
+  result.lClubUserUuid = value;
+  return self;
+}
+- (CSUpdateClubUserStatusBuilder*) clearLClubUserUuid {
+  result.hasLClubUserUuid = NO;
+  result.lClubUserUuid = 0L;
+  return self;
+}
+- (BOOL) hasBFroze {
+  return result.hasBFroze;
+}
+- (SInt32) bFroze {
+  return result.bFroze;
+}
+- (CSUpdateClubUserStatusBuilder*) setBFroze:(SInt32) value {
+  result.hasBFroze = YES;
+  result.bFroze = value;
+  return self;
+}
+- (CSUpdateClubUserStatusBuilder*) clearBFroze {
+  result.hasBFroze = NO;
+  result.bFroze = 0;
+  return self;
+}
+@end
+
+@interface SCUpdateClubUserStatusRsp ()
+@property ERROR_CODE_TYPE eErrCode;
+@property (strong) ClubUserCrditInfo* stClubUserCrditInfo;
+@end
+
+@implementation SCUpdateClubUserStatusRsp
+
+- (BOOL) hasEErrCode {
+  return !!hasEErrCode_;
+}
+- (void) setHasEErrCode:(BOOL) value_ {
+  hasEErrCode_ = !!value_;
+}
+@synthesize eErrCode;
+- (BOOL) hasStClubUserCrditInfo {
+  return !!hasStClubUserCrditInfo_;
+}
+- (void) setHasStClubUserCrditInfo:(BOOL) value_ {
+  hasStClubUserCrditInfo_ = !!value_;
+}
+@synthesize stClubUserCrditInfo;
+- (id) init {
+  if ((self = [super init])) {
+    self.eErrCode = ERROR_CODE_TYPEErrorCodeTypeSuccess;
+    self.stClubUserCrditInfo = [ClubUserCrditInfo defaultInstance];
+  }
+  return self;
+}
+static SCUpdateClubUserStatusRsp* defaultSCUpdateClubUserStatusRspInstance = nil;
++ (void) initialize {
+  if (self == [SCUpdateClubUserStatusRsp class]) {
+    defaultSCUpdateClubUserStatusRspInstance = [[SCUpdateClubUserStatusRsp alloc] init];
+  }
+}
++ (SCUpdateClubUserStatusRsp*) defaultInstance {
+  return defaultSCUpdateClubUserStatusRspInstance;
+}
+- (SCUpdateClubUserStatusRsp*) defaultInstance {
+  return defaultSCUpdateClubUserStatusRspInstance;
+}
+- (BOOL) isInitialized {
+  if (!self.hasEErrCode) {
+    return NO;
+  }
+  return YES;
+}
+- (void) writeToCodedOutputStream:(PBCodedOutputStream*) output {
+  if (self.hasEErrCode) {
+    [output writeEnum:1 value:self.eErrCode];
+  }
+  if (self.hasStClubUserCrditInfo) {
+    [output writeMessage:2 value:self.stClubUserCrditInfo];
+  }
+  [self.unknownFields writeToCodedOutputStream:output];
+}
+- (SInt32) serializedSize {
+  __block SInt32 size_ = memoizedSerializedSize;
+  if (size_ != -1) {
+    return size_;
+  }
+
+  size_ = 0;
+  if (self.hasEErrCode) {
+    size_ += computeEnumSize(1, self.eErrCode);
+  }
+  if (self.hasStClubUserCrditInfo) {
+    size_ += computeMessageSize(2, self.stClubUserCrditInfo);
+  }
+  size_ += self.unknownFields.serializedSize;
+  memoizedSerializedSize = size_;
+  return size_;
+}
++ (SCUpdateClubUserStatusRsp*) parseFromData:(NSData*) data {
+  return (SCUpdateClubUserStatusRsp*)[[[SCUpdateClubUserStatusRsp builder] mergeFromData:data] build];
+}
++ (SCUpdateClubUserStatusRsp*) parseFromData:(NSData*) data extensionRegistry:(PBExtensionRegistry*) extensionRegistry {
+  return (SCUpdateClubUserStatusRsp*)[[[SCUpdateClubUserStatusRsp builder] mergeFromData:data extensionRegistry:extensionRegistry] build];
+}
++ (SCUpdateClubUserStatusRsp*) parseFromInputStream:(NSInputStream*) input {
+  return (SCUpdateClubUserStatusRsp*)[[[SCUpdateClubUserStatusRsp builder] mergeFromInputStream:input] build];
+}
++ (SCUpdateClubUserStatusRsp*) parseFromInputStream:(NSInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry {
+  return (SCUpdateClubUserStatusRsp*)[[[SCUpdateClubUserStatusRsp builder] mergeFromInputStream:input extensionRegistry:extensionRegistry] build];
+}
++ (SCUpdateClubUserStatusRsp*) parseFromCodedInputStream:(PBCodedInputStream*) input {
+  return (SCUpdateClubUserStatusRsp*)[[[SCUpdateClubUserStatusRsp builder] mergeFromCodedInputStream:input] build];
+}
++ (SCUpdateClubUserStatusRsp*) parseFromCodedInputStream:(PBCodedInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry {
+  return (SCUpdateClubUserStatusRsp*)[[[SCUpdateClubUserStatusRsp builder] mergeFromCodedInputStream:input extensionRegistry:extensionRegistry] build];
+}
++ (SCUpdateClubUserStatusRspBuilder*) builder {
+  return [[SCUpdateClubUserStatusRspBuilder alloc] init];
+}
++ (SCUpdateClubUserStatusRspBuilder*) builderWithPrototype:(SCUpdateClubUserStatusRsp*) prototype {
+  return [[SCUpdateClubUserStatusRsp builder] mergeFrom:prototype];
+}
+- (SCUpdateClubUserStatusRspBuilder*) builder {
+  return [SCUpdateClubUserStatusRsp builder];
+}
+- (SCUpdateClubUserStatusRspBuilder*) toBuilder {
+  return [SCUpdateClubUserStatusRsp builderWithPrototype:self];
+}
+- (void) writeDescriptionTo:(NSMutableString*) output withIndent:(NSString*) indent {
+  if (self.hasEErrCode) {
+    [output appendFormat:@"%@%@: %d\n", indent, @"eErrCode", self.eErrCode];
+  }
+  if (self.hasStClubUserCrditInfo) {
+    [output appendFormat:@"%@%@ {\n", indent, @"stClubUserCrditInfo"];
+    [self.stClubUserCrditInfo writeDescriptionTo:output
+                         withIndent:[NSString stringWithFormat:@"%@  ", indent]];
+    [output appendFormat:@"%@}\n", indent];
+  }
+  [self.unknownFields writeDescriptionTo:output withIndent:indent];
+}
+- (BOOL) isEqual:(id)other {
+  if (other == self) {
+    return YES;
+  }
+  if (![other isKindOfClass:[SCUpdateClubUserStatusRsp class]]) {
+    return NO;
+  }
+  SCUpdateClubUserStatusRsp *otherMessage = other;
+  return
+      self.hasEErrCode == otherMessage.hasEErrCode &&
+      (!self.hasEErrCode || self.eErrCode == otherMessage.eErrCode) &&
+      self.hasStClubUserCrditInfo == otherMessage.hasStClubUserCrditInfo &&
+      (!self.hasStClubUserCrditInfo || [self.stClubUserCrditInfo isEqual:otherMessage.stClubUserCrditInfo]) &&
+      (self.unknownFields == otherMessage.unknownFields || (self.unknownFields != nil && [self.unknownFields isEqual:otherMessage.unknownFields]));
+}
+- (NSUInteger) hash {
+  __block NSUInteger hashCode = 7;
+  if (self.hasEErrCode) {
+    hashCode = hashCode * 31 + self.eErrCode;
+  }
+  if (self.hasStClubUserCrditInfo) {
+    hashCode = hashCode * 31 + [self.stClubUserCrditInfo hash];
+  }
+  hashCode = hashCode * 31 + [self.unknownFields hash];
+  return hashCode;
+}
+@end
+
+@interface SCUpdateClubUserStatusRspBuilder()
+@property (strong) SCUpdateClubUserStatusRsp* result;
+@end
+
+@implementation SCUpdateClubUserStatusRspBuilder
+@synthesize result;
+- (id) init {
+  if ((self = [super init])) {
+    self.result = [[SCUpdateClubUserStatusRsp alloc] init];
+  }
+  return self;
+}
+- (PBGeneratedMessage*) internalGetResult {
+  return result;
+}
+- (SCUpdateClubUserStatusRspBuilder*) clear {
+  self.result = [[SCUpdateClubUserStatusRsp alloc] init];
+  return self;
+}
+- (SCUpdateClubUserStatusRspBuilder*) clone {
+  return [SCUpdateClubUserStatusRsp builderWithPrototype:result];
+}
+- (SCUpdateClubUserStatusRsp*) defaultInstance {
+  return [SCUpdateClubUserStatusRsp defaultInstance];
+}
+- (SCUpdateClubUserStatusRsp*) build {
+  [self checkInitialized];
+  return [self buildPartial];
+}
+- (SCUpdateClubUserStatusRsp*) buildPartial {
+  SCUpdateClubUserStatusRsp* returnMe = result;
+  self.result = nil;
+  return returnMe;
+}
+- (SCUpdateClubUserStatusRspBuilder*) mergeFrom:(SCUpdateClubUserStatusRsp*) other {
+  if (other == [SCUpdateClubUserStatusRsp defaultInstance]) {
+    return self;
+  }
+  if (other.hasEErrCode) {
+    [self setEErrCode:other.eErrCode];
+  }
+  if (other.hasStClubUserCrditInfo) {
+    [self mergeStClubUserCrditInfo:other.stClubUserCrditInfo];
+  }
+  [self mergeUnknownFields:other.unknownFields];
+  return self;
+}
+- (SCUpdateClubUserStatusRspBuilder*) mergeFromCodedInputStream:(PBCodedInputStream*) input {
+  return [self mergeFromCodedInputStream:input extensionRegistry:[PBExtensionRegistry emptyRegistry]];
+}
+- (SCUpdateClubUserStatusRspBuilder*) mergeFromCodedInputStream:(PBCodedInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry {
+  PBUnknownFieldSetBuilder* unknownFields = [PBUnknownFieldSet builderWithUnknownFields:self.unknownFields];
+  while (YES) {
+    SInt32 tag = [input readTag];
+    switch (tag) {
+      case 0:
+        [self setUnknownFields:[unknownFields build]];
+        return self;
+      default: {
+        if (![self parseUnknownField:input unknownFields:unknownFields extensionRegistry:extensionRegistry tag:tag]) {
+          [self setUnknownFields:[unknownFields build]];
+          return self;
+        }
+        break;
+      }
+      case 8: {
+        ERROR_CODE_TYPE value = (ERROR_CODE_TYPE)[input readEnum];
+        if (ERROR_CODE_TYPEIsValidValue(value)) {
+          [self setEErrCode:value];
+        } else {
+          [unknownFields mergeVarintField:1 value:value];
+        }
+        break;
+      }
+      case 18: {
+        ClubUserCrditInfoBuilder* subBuilder = [ClubUserCrditInfo builder];
+        if (self.hasStClubUserCrditInfo) {
+          [subBuilder mergeFrom:self.stClubUserCrditInfo];
+        }
+        [input readMessage:subBuilder extensionRegistry:extensionRegistry];
+        [self setStClubUserCrditInfo:[subBuilder buildPartial]];
+        break;
+      }
+    }
+  }
+}
+- (BOOL) hasEErrCode {
+  return result.hasEErrCode;
+}
+- (ERROR_CODE_TYPE) eErrCode {
+  return result.eErrCode;
+}
+- (SCUpdateClubUserStatusRspBuilder*) setEErrCode:(ERROR_CODE_TYPE) value {
+  result.hasEErrCode = YES;
+  result.eErrCode = value;
+  return self;
+}
+- (SCUpdateClubUserStatusRspBuilder*) clearEErrCode {
+  result.hasEErrCode = NO;
+  result.eErrCode = ERROR_CODE_TYPEErrorCodeTypeSuccess;
+  return self;
+}
+- (BOOL) hasStClubUserCrditInfo {
+  return result.hasStClubUserCrditInfo;
+}
+- (ClubUserCrditInfo*) stClubUserCrditInfo {
+  return result.stClubUserCrditInfo;
+}
+- (SCUpdateClubUserStatusRspBuilder*) setStClubUserCrditInfo:(ClubUserCrditInfo*) value {
+  result.hasStClubUserCrditInfo = YES;
+  result.stClubUserCrditInfo = value;
+  return self;
+}
+- (SCUpdateClubUserStatusRspBuilder*) setStClubUserCrditInfoBuilder:(ClubUserCrditInfoBuilder*) builderForValue {
+  return [self setStClubUserCrditInfo:[builderForValue build]];
+}
+- (SCUpdateClubUserStatusRspBuilder*) mergeStClubUserCrditInfo:(ClubUserCrditInfo*) value {
+  if (result.hasStClubUserCrditInfo &&
+      result.stClubUserCrditInfo != [ClubUserCrditInfo defaultInstance]) {
+    result.stClubUserCrditInfo =
+      [[[ClubUserCrditInfo builderWithPrototype:result.stClubUserCrditInfo] mergeFrom:value] buildPartial];
+  } else {
+    result.stClubUserCrditInfo = value;
+  }
+  result.hasStClubUserCrditInfo = YES;
+  return self;
+}
+- (SCUpdateClubUserStatusRspBuilder*) clearStClubUserCrditInfo {
+  result.hasStClubUserCrditInfo = NO;
+  result.stClubUserCrditInfo = [ClubUserCrditInfo defaultInstance];
   return self;
 }
 @end

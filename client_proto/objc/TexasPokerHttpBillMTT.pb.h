@@ -17,6 +17,8 @@
 @class BillInfoNetBuilder;
 @class BravoPokerHistoryInfo;
 @class BravoPokerHistoryInfoBuilder;
+@class BullGameRoomBaseInfo;
+@class BullGameRoomBaseInfoBuilder;
 @class CSBuyNickname;
 @class CSBuyNicknameBuilder;
 @class CSCheckNicknameStatus;
@@ -277,6 +279,8 @@
 @class UserFriendInfoNetBuilder;
 @class UserInfoNetV4;
 @class UserInfoNetV4Builder;
+@class UserStatisticsInfoNetBull;
+@class UserStatisticsInfoNetBullBuilder;
 @class UserStatisticsInfoNetNormals;
 @class UserStatisticsInfoNetNormalsBuilder;
 @class UserStatisticsInfoNetOfc;
