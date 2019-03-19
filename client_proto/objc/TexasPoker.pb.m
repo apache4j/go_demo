@@ -58012,6 +58012,7 @@ static QuickGameRoomInfo* defaultQuickGameRoomInfoInstance = nil;
 @property SInt32 bPaidStart;
 @property SInt32 bForceShowCard;
 @property SInt32 bFullAllIn;
+@property SInt32 iVpiplimit;
 @end
 
 @implementation CSCreateQuickGameRoom
@@ -58212,6 +58213,13 @@ static QuickGameRoomInfo* defaultQuickGameRoomInfoInstance = nil;
   hasBFullAllIn_ = !!value_;
 }
 @synthesize bFullAllIn;
+- (BOOL) hasIVpiplimit {
+  return !!hasIVpiplimit_;
+}
+- (void) setHasIVpiplimit:(BOOL) value_ {
+  hasIVpiplimit_ = !!value_;
+}
+@synthesize iVpiplimit;
 - (id) init {
   if ((self = [super init])) {
     self.uuid = 0L;
@@ -58242,6 +58250,7 @@ static QuickGameRoomInfo* defaultQuickGameRoomInfoInstance = nil;
     self.bPaidStart = 0;
     self.bForceShowCard = 0;
     self.bFullAllIn = 0;
+    self.iVpiplimit = 0;
   }
   return self;
 }
@@ -58366,6 +58375,9 @@ static CSCreateQuickGameRoom* defaultCSCreateQuickGameRoomInstance = nil;
   if (self.hasBFullAllIn) {
     [output writeInt32:28 value:self.bFullAllIn];
   }
+  if (self.hasIVpiplimit) {
+    [output writeInt32:29 value:self.iVpiplimit];
+  }
   [self.unknownFields writeToCodedOutputStream:output];
 }
 - (SInt32) serializedSize {
@@ -58458,6 +58470,9 @@ static CSCreateQuickGameRoom* defaultCSCreateQuickGameRoomInstance = nil;
   }
   if (self.hasBFullAllIn) {
     size_ += computeInt32Size(28, self.bFullAllIn);
+  }
+  if (self.hasIVpiplimit) {
+    size_ += computeInt32Size(29, self.iVpiplimit);
   }
   size_ += self.unknownFields.serializedSize;
   memoizedSerializedSize = size_;
@@ -58578,6 +58593,9 @@ static CSCreateQuickGameRoom* defaultCSCreateQuickGameRoomInstance = nil;
   if (self.hasBFullAllIn) {
     [output appendFormat:@"%@%@: %@\n", indent, @"bFullAllIn", [NSNumber numberWithInteger:self.bFullAllIn]];
   }
+  if (self.hasIVpiplimit) {
+    [output appendFormat:@"%@%@: %@\n", indent, @"iVpiplimit", [NSNumber numberWithInteger:self.iVpiplimit]];
+  }
   [self.unknownFields writeDescriptionTo:output withIndent:indent];
 }
 - (BOOL) isEqual:(id)other {
@@ -58645,6 +58663,8 @@ static CSCreateQuickGameRoom* defaultCSCreateQuickGameRoomInstance = nil;
       (!self.hasBForceShowCard || self.bForceShowCard == otherMessage.bForceShowCard) &&
       self.hasBFullAllIn == otherMessage.hasBFullAllIn &&
       (!self.hasBFullAllIn || self.bFullAllIn == otherMessage.bFullAllIn) &&
+      self.hasIVpiplimit == otherMessage.hasIVpiplimit &&
+      (!self.hasIVpiplimit || self.iVpiplimit == otherMessage.iVpiplimit) &&
       (self.unknownFields == otherMessage.unknownFields || (self.unknownFields != nil && [self.unknownFields isEqual:otherMessage.unknownFields]));
 }
 - (NSUInteger) hash {
@@ -58732,6 +58752,9 @@ static CSCreateQuickGameRoom* defaultCSCreateQuickGameRoomInstance = nil;
   }
   if (self.hasBFullAllIn) {
     hashCode = hashCode * 31 + [[NSNumber numberWithInteger:self.bFullAllIn] hash];
+  }
+  if (self.hasIVpiplimit) {
+    hashCode = hashCode * 31 + [[NSNumber numberWithInteger:self.iVpiplimit] hash];
   }
   hashCode = hashCode * 31 + [self.unknownFields hash];
   return hashCode;
@@ -58859,6 +58882,9 @@ static CSCreateQuickGameRoom* defaultCSCreateQuickGameRoomInstance = nil;
   }
   if (other.hasBFullAllIn) {
     [self setBFullAllIn:other.bFullAllIn];
+  }
+  if (other.hasIVpiplimit) {
+    [self setIVpiplimit:other.iVpiplimit];
   }
   [self mergeUnknownFields:other.unknownFields];
   return self;
@@ -59001,6 +59027,10 @@ static CSCreateQuickGameRoom* defaultCSCreateQuickGameRoomInstance = nil;
       }
       case 224: {
         [self setBFullAllIn:[input readInt32]];
+        break;
+      }
+      case 232: {
+        [self setIVpiplimit:[input readInt32]];
         break;
       }
     }
@@ -59452,6 +59482,22 @@ static CSCreateQuickGameRoom* defaultCSCreateQuickGameRoomInstance = nil;
 - (CSCreateQuickGameRoomBuilder*) clearBFullAllIn {
   result.hasBFullAllIn = NO;
   result.bFullAllIn = 0;
+  return self;
+}
+- (BOOL) hasIVpiplimit {
+  return result.hasIVpiplimit;
+}
+- (SInt32) iVpiplimit {
+  return result.iVpiplimit;
+}
+- (CSCreateQuickGameRoomBuilder*) setIVpiplimit:(SInt32) value {
+  result.hasIVpiplimit = YES;
+  result.iVpiplimit = value;
+  return self;
+}
+- (CSCreateQuickGameRoomBuilder*) clearIVpiplimit {
+  result.hasIVpiplimit = NO;
+  result.iVpiplimit = 0;
   return self;
 }
 @end
