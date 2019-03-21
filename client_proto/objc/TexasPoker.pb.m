@@ -223,6 +223,7 @@ BOOL GAME_ROOM_MESSAGE_TYPEIsValidValue(GAME_ROOM_MESSAGE_TYPE value) {
     case GAME_ROOM_MESSAGE_TYPEGameRoomMessageBullCallDealer:
     case GAME_ROOM_MESSAGE_TYPEGameRoomMessageBullBet:
     case GAME_ROOM_MESSAGE_TYPEGameRoomMessageBullPlaceCard:
+    case GAME_ROOM_MESSAGE_TYPEGameRoomMessageCowboyBankCanceled:
       return YES;
     default:
       return NO;
