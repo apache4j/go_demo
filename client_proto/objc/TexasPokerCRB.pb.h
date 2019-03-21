@@ -2242,6 +2242,7 @@ BOOL CRB_GAME_ACT_TYPEIsValidValue(CRB_GAME_ACT_TYPE value);
   BOOL hasEErrCode_:1;
   SInt64 lGameRoomId;
   ERROR_CODE_TYPE eErrCode;
+  PBAppendableArray * lClubIdArray;
   NSMutableArray * vClubBaseInfosArray;
   NSMutableArray * vUserClubCreditCoinsArray;
 }
@@ -2251,8 +2252,10 @@ BOOL CRB_GAME_ACT_TYPEIsValidValue(CRB_GAME_ACT_TYPE value);
 @property (readonly) SInt64 lGameRoomId;
 @property (readonly, strong) NSArray * vClubBaseInfos;
 @property (readonly, strong) NSArray * vUserClubCreditCoins;
+@property (readonly, strong) PBArray * lClubId;
 - (ClubBaseInfo*)vClubBaseInfosAtIndex:(NSUInteger)index;
 - (UserClubCreditCoin*)vUserClubCreditCoinsAtIndex:(NSUInteger)index;
+- (SInt64)lClubIdAtIndex:(NSUInteger)index;
 
 + (SCGetCrbGameRoomLeagueClubsRsp*) defaultInstance;
 - (SCGetCrbGameRoomLeagueClubsRsp*) defaultInstance;
@@ -2310,6 +2313,13 @@ BOOL CRB_GAME_ACT_TYPEIsValidValue(CRB_GAME_ACT_TYPE value);
 - (SCGetCrbGameRoomLeagueClubsRspBuilder *)addVUserClubCreditCoins:(UserClubCreditCoin*)value;
 - (SCGetCrbGameRoomLeagueClubsRspBuilder *)setVUserClubCreditCoinsArray:(NSArray *)array;
 - (SCGetCrbGameRoomLeagueClubsRspBuilder *)clearVUserClubCreditCoins;
+
+- (PBAppendableArray *)lClubId;
+- (SInt64)lClubIdAtIndex:(NSUInteger)index;
+- (SCGetCrbGameRoomLeagueClubsRspBuilder *)addLClubId:(SInt64)value;
+- (SCGetCrbGameRoomLeagueClubsRspBuilder *)setLClubIdArray:(NSArray *)array;
+- (SCGetCrbGameRoomLeagueClubsRspBuilder *)setLClubIdValues:(const SInt64 *)values count:(NSUInteger)count;
+- (SCGetCrbGameRoomLeagueClubsRspBuilder *)clearLClubId;
 @end
 
 @interface CSCrbBuyBuyIn : PBGeneratedMessage {
