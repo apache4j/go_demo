@@ -385,7 +385,7 @@ enum TEXAS_CMD{
     Cmd_CSBullBuyBuyIn = 384;
     Cmd_CSBullBuyinAction = 385;
     Cmd_CSBullForceStandup = 386;
-    Cmd_CSBullPlaceCards = 387;
+    Cmd_CSBullGameAction = 387;
     Cmd_CSBullUseDelayItem = 388;
     Cmd_CSCancelBullGame = 389;
     Cmd_CSCancelDelegateBullGameRoom = 390;
@@ -790,7 +790,7 @@ enum TEXAS_CMD{
     Cmd_SCBullBuyBuyInRsp = 10384;
     Cmd_SCBullBuyinActionRsp = 10385;
     Cmd_SCBullForceStandupRsp = 10386;
-    Cmd_SCBullPlaceCardsRsp = 10387;
+    Cmd_SCBullGameActionRsp = 10387;
     Cmd_SCBullUseDelayItemRsp = 10388;
     Cmd_SCCancelBullGameRsp = 10389;
     Cmd_SCCancelDelegateBullGameRoomRsp = 10390;
