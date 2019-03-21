@@ -94227,6 +94227,7 @@ static CSGetGameRoomLeagueClubs* defaultCSGetGameRoomLeagueClubsInstance = nil;
 @property SInt64 lGameRoomId;
 @property (strong) NSMutableArray * vClubBaseInfosArray;
 @property (strong) NSMutableArray * vUserClubCreditCoinsArray;
+@property (strong) PBAppendableArray * lClubIdArray;
 @end
 
 @implementation SCGetGameRoomLeagueClubsRsp
@@ -94249,6 +94250,8 @@ static CSGetGameRoomLeagueClubs* defaultCSGetGameRoomLeagueClubsInstance = nil;
 @dynamic vClubBaseInfos;
 @synthesize vUserClubCreditCoinsArray;
 @dynamic vUserClubCreditCoins;
+@synthesize lClubIdArray;
+@dynamic lClubId;
 - (id) init {
   if ((self = [super init])) {
     self.eErrCode = ERROR_CODE_TYPEErrorCodeTypeSuccess;
@@ -94280,6 +94283,12 @@ static SCGetGameRoomLeagueClubsRsp* defaultSCGetGameRoomLeagueClubsRspInstance =
 - (UserClubCreditCoin*)vUserClubCreditCoinsAtIndex:(NSUInteger)index {
   return [vUserClubCreditCoinsArray objectAtIndex:index];
 }
+- (PBArray *)lClubId {
+  return lClubIdArray;
+}
+- (SInt64)lClubIdAtIndex:(NSUInteger)index {
+  return [lClubIdArray int64AtIndex:index];
+}
 - (BOOL) isInitialized {
   if (!self.hasEErrCode) {
     return NO;
@@ -94307,6 +94316,13 @@ static SCGetGameRoomLeagueClubsRsp* defaultSCGetGameRoomLeagueClubsRspInstance =
   [self.vUserClubCreditCoinsArray enumerateObjectsUsingBlock:^(UserClubCreditCoin *element, NSUInteger idx, BOOL *stop) {
     [output writeMessage:4 value:element];
   }];
+  const NSUInteger lClubIdArrayCount = self.lClubIdArray.count;
+  if (lClubIdArrayCount > 0) {
+    const SInt64 *values = (const SInt64 *)self.lClubIdArray.data;
+    for (NSUInteger i = 0; i < lClubIdArrayCount; ++i) {
+      [output writeInt64:5 value:values[i]];
+    }
+  }
   [self.unknownFields writeToCodedOutputStream:output];
 }
 - (SInt32) serializedSize {
@@ -94328,6 +94344,16 @@ static SCGetGameRoomLeagueClubsRsp* defaultSCGetGameRoomLeagueClubsRspInstance =
   [self.vUserClubCreditCoinsArray enumerateObjectsUsingBlock:^(UserClubCreditCoin *element, NSUInteger idx, BOOL *stop) {
     size_ += computeMessageSize(4, element);
   }];
+  {
+    __block SInt32 dataSize = 0;
+    const NSUInteger count = self.lClubIdArray.count;
+    const SInt64 *values = (const SInt64 *)self.lClubIdArray.data;
+    for (NSUInteger i = 0; i < count; ++i) {
+      dataSize += computeInt64SizeNoTag(values[i]);
+    }
+    size_ += dataSize;
+    size_ += (SInt32)(1 * count);
+  }
   size_ += self.unknownFields.serializedSize;
   memoizedSerializedSize = size_;
   return size_;
@@ -94381,6 +94407,9 @@ static SCGetGameRoomLeagueClubsRsp* defaultSCGetGameRoomLeagueClubsRspInstance =
                      withIndent:[NSString stringWithFormat:@"%@  ", indent]];
     [output appendFormat:@"%@}\n", indent];
   }];
+  [self.lClubIdArray enumerateObjectsUsingBlock:^(id obj, NSUInteger idx, BOOL *stop) {
+    [output appendFormat:@"%@%@: %@\n", indent, @"lClubId", obj];
+  }];
   [self.unknownFields writeDescriptionTo:output withIndent:indent];
 }
 - (BOOL) isEqual:(id)other {
@@ -94398,6 +94427,7 @@ static SCGetGameRoomLeagueClubsRsp* defaultSCGetGameRoomLeagueClubsRspInstance =
       (!self.hasLGameRoomId || self.lGameRoomId == otherMessage.lGameRoomId) &&
       [self.vClubBaseInfosArray isEqualToArray:otherMessage.vClubBaseInfosArray] &&
       [self.vUserClubCreditCoinsArray isEqualToArray:otherMessage.vUserClubCreditCoinsArray] &&
+      [self.lClubIdArray isEqualToArray:otherMessage.lClubIdArray] &&
       (self.unknownFields == otherMessage.unknownFields || (self.unknownFields != nil && [self.unknownFields isEqual:otherMessage.unknownFields]));
 }
 - (NSUInteger) hash {
@@ -94413,6 +94443,9 @@ static SCGetGameRoomLeagueClubsRsp* defaultSCGetGameRoomLeagueClubsRspInstance =
   }];
   [self.vUserClubCreditCoinsArray enumerateObjectsUsingBlock:^(UserClubCreditCoin *element, NSUInteger idx, BOOL *stop) {
     hashCode = hashCode * 31 + [element hash];
+  }];
+  [self.lClubIdArray enumerateObjectsUsingBlock:^(id obj, NSUInteger idx, BOOL *stop) {
+    hashCode = hashCode * 31 + [obj longValue];
   }];
   hashCode = hashCode * 31 + [self.unknownFields hash];
   return hashCode;
@@ -94477,6 +94510,13 @@ static SCGetGameRoomLeagueClubsRsp* defaultSCGetGameRoomLeagueClubsRspInstance =
       [result.vUserClubCreditCoinsArray addObjectsFromArray:other.vUserClubCreditCoinsArray];
     }
   }
+  if (other.lClubIdArray.count > 0) {
+    if (result.lClubIdArray == nil) {
+      result.lClubIdArray = [other.lClubIdArray copy];
+    } else {
+      [result.lClubIdArray appendArray:other.lClubIdArray];
+    }
+  }
   [self mergeUnknownFields:other.unknownFields];
   return self;
 }
@@ -94521,6 +94561,10 @@ static SCGetGameRoomLeagueClubsRsp* defaultSCGetGameRoomLeagueClubsRspInstance =
         UserClubCreditCoinBuilder* subBuilder = [UserClubCreditCoin builder];
         [input readMessage:subBuilder extensionRegistry:extensionRegistry];
         [self addVUserClubCreditCoins:[subBuilder buildPartial]];
+        break;
+      }
+      case 40: {
+        [self addLClubId:[input readInt64]];
         break;
       }
     }
@@ -94598,6 +94642,31 @@ static SCGetGameRoomLeagueClubsRsp* defaultSCGetGameRoomLeagueClubsRspInstance =
 }
 - (SCGetGameRoomLeagueClubsRspBuilder *)clearVUserClubCreditCoins {
   result.vUserClubCreditCoinsArray = nil;
+  return self;
+}
+- (PBAppendableArray *)lClubId {
+  return result.lClubIdArray;
+}
+- (SInt64)lClubIdAtIndex:(NSUInteger)index {
+  return [result lClubIdAtIndex:index];
+}
+- (SCGetGameRoomLeagueClubsRspBuilder *)addLClubId:(SInt64)value {
+  if (result.lClubIdArray == nil) {
+    result.lClubIdArray = [PBAppendableArray arrayWithValueType:PBArrayValueTypeInt64];
+  }
+  [result.lClubIdArray addInt64:value];
+  return self;
+}
+- (SCGetGameRoomLeagueClubsRspBuilder *)setLClubIdArray:(NSArray *)array {
+  result.lClubIdArray = [PBAppendableArray arrayWithArray:array valueType:PBArrayValueTypeInt64];
+  return self;
+}
+- (SCGetGameRoomLeagueClubsRspBuilder *)setLClubIdValues:(const SInt64 *)values count:(NSUInteger)count {
+  result.lClubIdArray = [PBAppendableArray arrayWithValues:values count:count valueType:PBArrayValueTypeInt64];
+  return self;
+}
+- (SCGetGameRoomLeagueClubsRspBuilder *)clearLClubId {
+  result.lClubIdArray = nil;
   return self;
 }
 @end

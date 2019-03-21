@@ -32980,8 +32980,8 @@ public final class TexasPokerBull {
     // @@protoc_insertion_point(class_scope:texaspoker.SCEndUpBullGameRsp)
   }
 
-  public interface CSBullPlaceCardsOrBuilder extends
-      // @@protoc_insertion_point(interface_extends:texaspoker.CSBullPlaceCards)
+  public interface CSBullGameActionOrBuilder extends
+      // @@protoc_insertion_point(interface_extends:texaspoker.CSBullGameAction)
       com.google.protobuf.MessageOrBuilder {
 
     /**
@@ -33071,29 +33071,29 @@ public final class TexasPokerBull {
     int getLMultiple();
   }
   /**
-   * Protobuf type {@code texaspoker.CSBullPlaceCards}
+   * Protobuf type {@code texaspoker.CSBullGameAction}
    *
    * <pre>
    * BULL游戏动作
    * </pre>
    */
-  public static final class CSBullPlaceCards extends
+  public static final class CSBullGameAction extends
       com.google.protobuf.GeneratedMessage implements
-      // @@protoc_insertion_point(message_implements:texaspoker.CSBullPlaceCards)
-      CSBullPlaceCardsOrBuilder {
-    // Use CSBullPlaceCards.newBuilder() to construct.
-    private CSBullPlaceCards(com.google.protobuf.GeneratedMessage.Builder<?> builder) {
+      // @@protoc_insertion_point(message_implements:texaspoker.CSBullGameAction)
+      CSBullGameActionOrBuilder {
+    // Use CSBullGameAction.newBuilder() to construct.
+    private CSBullGameAction(com.google.protobuf.GeneratedMessage.Builder<?> builder) {
       super(builder);
       this.unknownFields = builder.getUnknownFields();
     }
-    private CSBullPlaceCards(boolean noInit) { this.unknownFields = com.google.protobuf.UnknownFieldSet.getDefaultInstance(); }
+    private CSBullGameAction(boolean noInit) { this.unknownFields = com.google.protobuf.UnknownFieldSet.getDefaultInstance(); }
 
-    private static final CSBullPlaceCards defaultInstance;
-    public static CSBullPlaceCards getDefaultInstance() {
+    private static final CSBullGameAction defaultInstance;
+    public static CSBullGameAction getDefaultInstance() {
       return defaultInstance;
     }
 
-    public CSBullPlaceCards getDefaultInstanceForType() {
+    public CSBullGameAction getDefaultInstanceForType() {
       return defaultInstance;
     }
 
@@ -33103,7 +33103,7 @@ public final class TexasPokerBull {
         getUnknownFields() {
       return this.unknownFields;
     }
-    private CSBullPlaceCards(
+    private CSBullGameAction(
         com.google.protobuf.CodedInputStream input,
         com.google.protobuf.ExtensionRegistryLite extensionRegistry)
         throws com.google.protobuf.InvalidProtocolBufferException {
@@ -33195,28 +33195,28 @@ public final class TexasPokerBull {
     }
     public static final com.google.protobuf.Descriptors.Descriptor
         getDescriptor() {
-      return com.texaspoker.moment.TexasPokerBull.internal_static_texaspoker_CSBullPlaceCards_descriptor;
+      return com.texaspoker.moment.TexasPokerBull.internal_static_texaspoker_CSBullGameAction_descriptor;
     }
 
     protected com.google.protobuf.GeneratedMessage.FieldAccessorTable
         internalGetFieldAccessorTable() {
-      return com.texaspoker.moment.TexasPokerBull.internal_static_texaspoker_CSBullPlaceCards_fieldAccessorTable
+      return com.texaspoker.moment.TexasPokerBull.internal_static_texaspoker_CSBullGameAction_fieldAccessorTable
           .ensureFieldAccessorsInitialized(
-              com.texaspoker.moment.TexasPokerBull.CSBullPlaceCards.class, com.texaspoker.moment.TexasPokerBull.CSBullPlaceCards.Builder.class);
+              com.texaspoker.moment.TexasPokerBull.CSBullGameAction.class, com.texaspoker.moment.TexasPokerBull.CSBullGameAction.Builder.class);
     }
 
-    public static com.google.protobuf.Parser<CSBullPlaceCards> PARSER =
-        new com.google.protobuf.AbstractParser<CSBullPlaceCards>() {
-      public CSBullPlaceCards parsePartialFrom(
+    public static com.google.protobuf.Parser<CSBullGameAction> PARSER =
+        new com.google.protobuf.AbstractParser<CSBullGameAction>() {
+      public CSBullGameAction parsePartialFrom(
           com.google.protobuf.CodedInputStream input,
           com.google.protobuf.ExtensionRegistryLite extensionRegistry)
           throws com.google.protobuf.InvalidProtocolBufferException {
-        return new CSBullPlaceCards(input, extensionRegistry);
+        return new CSBullGameAction(input, extensionRegistry);
       }
     };
 
     @java.lang.Override
-    public com.google.protobuf.Parser<CSBullPlaceCards> getParserForType() {
+    public com.google.protobuf.Parser<CSBullGameAction> getParserForType() {
       return PARSER;
     }
 
@@ -33447,53 +33447,53 @@ public final class TexasPokerBull {
       return super.writeReplace();
     }
 
-    public static com.texaspoker.moment.TexasPokerBull.CSBullPlaceCards parseFrom(
+    public static com.texaspoker.moment.TexasPokerBull.CSBullGameAction parseFrom(
         com.google.protobuf.ByteString data)
         throws com.google.protobuf.InvalidProtocolBufferException {
       return PARSER.parseFrom(data);
     }
-    public static com.texaspoker.moment.TexasPokerBull.CSBullPlaceCards parseFrom(
+    public static com.texaspoker.moment.TexasPokerBull.CSBullGameAction parseFrom(
         com.google.protobuf.ByteString data,
         com.google.protobuf.ExtensionRegistryLite extensionRegistry)
         throws com.google.protobuf.InvalidProtocolBufferException {
       return PARSER.parseFrom(data, extensionRegistry);
     }
-    public static com.texaspoker.moment.TexasPokerBull.CSBullPlaceCards parseFrom(byte[] data)
+    public static com.texaspoker.moment.TexasPokerBull.CSBullGameAction parseFrom(byte[] data)
         throws com.google.protobuf.InvalidProtocolBufferException {
       return PARSER.parseFrom(data);
     }
-    public static com.texaspoker.moment.TexasPokerBull.CSBullPlaceCards parseFrom(
+    public static com.texaspoker.moment.TexasPokerBull.CSBullGameAction parseFrom(
         byte[] data,
         com.google.protobuf.ExtensionRegistryLite extensionRegistry)
         throws com.google.protobuf.InvalidProtocolBufferException {
       return PARSER.parseFrom(data, extensionRegistry);
     }
-    public static com.texaspoker.moment.TexasPokerBull.CSBullPlaceCards parseFrom(java.io.InputStream input)
+    public static com.texaspoker.moment.TexasPokerBull.CSBullGameAction parseFrom(java.io.InputStream input)
         throws java.io.IOException {
       return PARSER.parseFrom(input);
     }
-    public static com.texaspoker.moment.TexasPokerBull.CSBullPlaceCards parseFrom(
+    public static com.texaspoker.moment.TexasPokerBull.CSBullGameAction parseFrom(
         java.io.InputStream input,
         com.google.protobuf.ExtensionRegistryLite extensionRegistry)
         throws java.io.IOException {
       return PARSER.parseFrom(input, extensionRegistry);
     }
-    public static com.texaspoker.moment.TexasPokerBull.CSBullPlaceCards parseDelimitedFrom(java.io.InputStream input)
+    public static com.texaspoker.moment.TexasPokerBull.CSBullGameAction parseDelimitedFrom(java.io.InputStream input)
         throws java.io.IOException {
       return PARSER.parseDelimitedFrom(input);
     }
-    public static com.texaspoker.moment.TexasPokerBull.CSBullPlaceCards parseDelimitedFrom(
+    public static com.texaspoker.moment.TexasPokerBull.CSBullGameAction parseDelimitedFrom(
         java.io.InputStream input,
         com.google.protobuf.ExtensionRegistryLite extensionRegistry)
         throws java.io.IOException {
       return PARSER.parseDelimitedFrom(input, extensionRegistry);
     }
-    public static com.texaspoker.moment.TexasPokerBull.CSBullPlaceCards parseFrom(
+    public static com.texaspoker.moment.TexasPokerBull.CSBullGameAction parseFrom(
         com.google.protobuf.CodedInputStream input)
         throws java.io.IOException {
       return PARSER.parseFrom(input);
     }
-    public static com.texaspoker.moment.TexasPokerBull.CSBullPlaceCards parseFrom(
+    public static com.texaspoker.moment.TexasPokerBull.CSBullGameAction parseFrom(
         com.google.protobuf.CodedInputStream input,
         com.google.protobuf.ExtensionRegistryLite extensionRegistry)
         throws java.io.IOException {
@@ -33502,7 +33502,7 @@ public final class TexasPokerBull {
 
     public static Builder newBuilder() { return Builder.create(); }
     public Builder newBuilderForType() { return newBuilder(); }
-    public static Builder newBuilder(com.texaspoker.moment.TexasPokerBull.CSBullPlaceCards prototype) {
+    public static Builder newBuilder(com.texaspoker.moment.TexasPokerBull.CSBullGameAction prototype) {
       return newBuilder().mergeFrom(prototype);
     }
     public Builder toBuilder() { return newBuilder(this); }
@@ -33514,7 +33514,7 @@ public final class TexasPokerBull {
       return builder;
     }
     /**
-     * Protobuf type {@code texaspoker.CSBullPlaceCards}
+     * Protobuf type {@code texaspoker.CSBullGameAction}
      *
      * <pre>
      * BULL游戏动作
@@ -33522,21 +33522,21 @@ public final class TexasPokerBull {
      */
     public static final class Builder extends
         com.google.protobuf.GeneratedMessage.Builder<Builder> implements
-        // @@protoc_insertion_point(builder_implements:texaspoker.CSBullPlaceCards)
-        com.texaspoker.moment.TexasPokerBull.CSBullPlaceCardsOrBuilder {
+        // @@protoc_insertion_point(builder_implements:texaspoker.CSBullGameAction)
+        com.texaspoker.moment.TexasPokerBull.CSBullGameActionOrBuilder {
       public static final com.google.protobuf.Descriptors.Descriptor
           getDescriptor() {
-        return com.texaspoker.moment.TexasPokerBull.internal_static_texaspoker_CSBullPlaceCards_descriptor;
+        return com.texaspoker.moment.TexasPokerBull.internal_static_texaspoker_CSBullGameAction_descriptor;
       }
 
       protected com.google.protobuf.GeneratedMessage.FieldAccessorTable
           internalGetFieldAccessorTable() {
-        return com.texaspoker.moment.TexasPokerBull.internal_static_texaspoker_CSBullPlaceCards_fieldAccessorTable
+        return com.texaspoker.moment.TexasPokerBull.internal_static_texaspoker_CSBullGameAction_fieldAccessorTable
             .ensureFieldAccessorsInitialized(
-                com.texaspoker.moment.TexasPokerBull.CSBullPlaceCards.class, com.texaspoker.moment.TexasPokerBull.CSBullPlaceCards.Builder.class);
+                com.texaspoker.moment.TexasPokerBull.CSBullGameAction.class, com.texaspoker.moment.TexasPokerBull.CSBullGameAction.Builder.class);
       }
 
-      // Construct using com.texaspoker.moment.TexasPokerBull.CSBullPlaceCards.newBuilder()
+      // Construct using com.texaspoker.moment.TexasPokerBull.CSBullGameAction.newBuilder()
       private Builder() {
         maybeForceBuilderInitialization();
       }
@@ -33577,23 +33577,23 @@ public final class TexasPokerBull {
 
       public com.google.protobuf.Descriptors.Descriptor
           getDescriptorForType() {
-        return com.texaspoker.moment.TexasPokerBull.internal_static_texaspoker_CSBullPlaceCards_descriptor;
+        return com.texaspoker.moment.TexasPokerBull.internal_static_texaspoker_CSBullGameAction_descriptor;
       }
 
-      public com.texaspoker.moment.TexasPokerBull.CSBullPlaceCards getDefaultInstanceForType() {
-        return com.texaspoker.moment.TexasPokerBull.CSBullPlaceCards.getDefaultInstance();
+      public com.texaspoker.moment.TexasPokerBull.CSBullGameAction getDefaultInstanceForType() {
+        return com.texaspoker.moment.TexasPokerBull.CSBullGameAction.getDefaultInstance();
       }
 
-      public com.texaspoker.moment.TexasPokerBull.CSBullPlaceCards build() {
-        com.texaspoker.moment.TexasPokerBull.CSBullPlaceCards result = buildPartial();
+      public com.texaspoker.moment.TexasPokerBull.CSBullGameAction build() {
+        com.texaspoker.moment.TexasPokerBull.CSBullGameAction result = buildPartial();
         if (!result.isInitialized()) {
           throw newUninitializedMessageException(result);
         }
         return result;
       }
 
-      public com.texaspoker.moment.TexasPokerBull.CSBullPlaceCards buildPartial() {
-        com.texaspoker.moment.TexasPokerBull.CSBullPlaceCards result = new com.texaspoker.moment.TexasPokerBull.CSBullPlaceCards(this);
+      public com.texaspoker.moment.TexasPokerBull.CSBullGameAction buildPartial() {
+        com.texaspoker.moment.TexasPokerBull.CSBullGameAction result = new com.texaspoker.moment.TexasPokerBull.CSBullGameAction(this);
         int from_bitField0_ = bitField0_;
         int to_bitField0_ = 0;
         if (((from_bitField0_ & 0x00000001) == 0x00000001)) {
@@ -33627,16 +33627,16 @@ public final class TexasPokerBull {
       }
 
       public Builder mergeFrom(com.google.protobuf.Message other) {
-        if (other instanceof com.texaspoker.moment.TexasPokerBull.CSBullPlaceCards) {
-          return mergeFrom((com.texaspoker.moment.TexasPokerBull.CSBullPlaceCards)other);
+        if (other instanceof com.texaspoker.moment.TexasPokerBull.CSBullGameAction) {
+          return mergeFrom((com.texaspoker.moment.TexasPokerBull.CSBullGameAction)other);
         } else {
           super.mergeFrom(other);
           return this;
         }
       }
 
-      public Builder mergeFrom(com.texaspoker.moment.TexasPokerBull.CSBullPlaceCards other) {
-        if (other == com.texaspoker.moment.TexasPokerBull.CSBullPlaceCards.getDefaultInstance()) return this;
+      public Builder mergeFrom(com.texaspoker.moment.TexasPokerBull.CSBullGameAction other) {
+        if (other == com.texaspoker.moment.TexasPokerBull.CSBullGameAction.getDefaultInstance()) return this;
         if (other.hasUuid()) {
           setUuid(other.getUuid());
         }
@@ -33686,11 +33686,11 @@ public final class TexasPokerBull {
           com.google.protobuf.CodedInputStream input,
           com.google.protobuf.ExtensionRegistryLite extensionRegistry)
           throws java.io.IOException {
-        com.texaspoker.moment.TexasPokerBull.CSBullPlaceCards parsedMessage = null;
+        com.texaspoker.moment.TexasPokerBull.CSBullGameAction parsedMessage = null;
         try {
           parsedMessage = PARSER.parsePartialFrom(input, extensionRegistry);
         } catch (com.google.protobuf.InvalidProtocolBufferException e) {
-          parsedMessage = (com.texaspoker.moment.TexasPokerBull.CSBullPlaceCards) e.getUnfinishedMessage();
+          parsedMessage = (com.texaspoker.moment.TexasPokerBull.CSBullGameAction) e.getUnfinishedMessage();
           throw e;
         } finally {
           if (parsedMessage != null) {
@@ -33990,19 +33990,19 @@ public final class TexasPokerBull {
         return this;
       }
 
-      // @@protoc_insertion_point(builder_scope:texaspoker.CSBullPlaceCards)
+      // @@protoc_insertion_point(builder_scope:texaspoker.CSBullGameAction)
     }
 
     static {
-      defaultInstance = new CSBullPlaceCards(true);
+      defaultInstance = new CSBullGameAction(true);
       defaultInstance.initFields();
     }
 
-    // @@protoc_insertion_point(class_scope:texaspoker.CSBullPlaceCards)
+    // @@protoc_insertion_point(class_scope:texaspoker.CSBullGameAction)
   }
 
-  public interface SCBullPlaceCardsRspOrBuilder extends
-      // @@protoc_insertion_point(interface_extends:texaspoker.SCBullPlaceCardsRsp)
+  public interface SCBullGameActionRspOrBuilder extends
+      // @@protoc_insertion_point(interface_extends:texaspoker.SCBullGameActionRsp)
       com.google.protobuf.MessageOrBuilder {
 
     /**
@@ -34033,25 +34033,25 @@ public final class TexasPokerBull {
     long getLBettingId();
   }
   /**
-   * Protobuf type {@code texaspoker.SCBullPlaceCardsRsp}
+   * Protobuf type {@code texaspoker.SCBullGameActionRsp}
    */
-  public static final class SCBullPlaceCardsRsp extends
+  public static final class SCBullGameActionRsp extends
       com.google.protobuf.GeneratedMessage implements
-      // @@protoc_insertion_point(message_implements:texaspoker.SCBullPlaceCardsRsp)
-      SCBullPlaceCardsRspOrBuilder {
-    // Use SCBullPlaceCardsRsp.newBuilder() to construct.
-    private SCBullPlaceCardsRsp(com.google.protobuf.GeneratedMessage.Builder<?> builder) {
+      // @@protoc_insertion_point(message_implements:texaspoker.SCBullGameActionRsp)
+      SCBullGameActionRspOrBuilder {
+    // Use SCBullGameActionRsp.newBuilder() to construct.
+    private SCBullGameActionRsp(com.google.protobuf.GeneratedMessage.Builder<?> builder) {
       super(builder);
       this.unknownFields = builder.getUnknownFields();
     }
-    private SCBullPlaceCardsRsp(boolean noInit) { this.unknownFields = com.google.protobuf.UnknownFieldSet.getDefaultInstance(); }
+    private SCBullGameActionRsp(boolean noInit) { this.unknownFields = com.google.protobuf.UnknownFieldSet.getDefaultInstance(); }
 
-    private static final SCBullPlaceCardsRsp defaultInstance;
-    public static SCBullPlaceCardsRsp getDefaultInstance() {
+    private static final SCBullGameActionRsp defaultInstance;
+    public static SCBullGameActionRsp getDefaultInstance() {
       return defaultInstance;
     }
 
-    public SCBullPlaceCardsRsp getDefaultInstanceForType() {
+    public SCBullGameActionRsp getDefaultInstanceForType() {
       return defaultInstance;
     }
 
@@ -34061,7 +34061,7 @@ public final class TexasPokerBull {
         getUnknownFields() {
       return this.unknownFields;
     }
-    private SCBullPlaceCardsRsp(
+    private SCBullGameActionRsp(
         com.google.protobuf.CodedInputStream input,
         com.google.protobuf.ExtensionRegistryLite extensionRegistry)
         throws com.google.protobuf.InvalidProtocolBufferException {
@@ -34119,28 +34119,28 @@ public final class TexasPokerBull {
     }
     public static final com.google.protobuf.Descriptors.Descriptor
         getDescriptor() {
-      return com.texaspoker.moment.TexasPokerBull.internal_static_texaspoker_SCBullPlaceCardsRsp_descriptor;
+      return com.texaspoker.moment.TexasPokerBull.internal_static_texaspoker_SCBullGameActionRsp_descriptor;
     }
 
     protected com.google.protobuf.GeneratedMessage.FieldAccessorTable
         internalGetFieldAccessorTable() {
-      return com.texaspoker.moment.TexasPokerBull.internal_static_texaspoker_SCBullPlaceCardsRsp_fieldAccessorTable
+      return com.texaspoker.moment.TexasPokerBull.internal_static_texaspoker_SCBullGameActionRsp_fieldAccessorTable
           .ensureFieldAccessorsInitialized(
-              com.texaspoker.moment.TexasPokerBull.SCBullPlaceCardsRsp.class, com.texaspoker.moment.TexasPokerBull.SCBullPlaceCardsRsp.Builder.class);
+              com.texaspoker.moment.TexasPokerBull.SCBullGameActionRsp.class, com.texaspoker.moment.TexasPokerBull.SCBullGameActionRsp.Builder.class);
     }
 
-    public static com.google.protobuf.Parser<SCBullPlaceCardsRsp> PARSER =
-        new com.google.protobuf.AbstractParser<SCBullPlaceCardsRsp>() {
-      public SCBullPlaceCardsRsp parsePartialFrom(
+    public static com.google.protobuf.Parser<SCBullGameActionRsp> PARSER =
+        new com.google.protobuf.AbstractParser<SCBullGameActionRsp>() {
+      public SCBullGameActionRsp parsePartialFrom(
           com.google.protobuf.CodedInputStream input,
           com.google.protobuf.ExtensionRegistryLite extensionRegistry)
           throws com.google.protobuf.InvalidProtocolBufferException {
-        return new SCBullPlaceCardsRsp(input, extensionRegistry);
+        return new SCBullGameActionRsp(input, extensionRegistry);
       }
     };
 
     @java.lang.Override
-    public com.google.protobuf.Parser<SCBullPlaceCardsRsp> getParserForType() {
+    public com.google.protobuf.Parser<SCBullGameActionRsp> getParserForType() {
       return PARSER;
     }
 
@@ -34254,53 +34254,53 @@ public final class TexasPokerBull {
       return super.writeReplace();
     }
 
-    public static com.texaspoker.moment.TexasPokerBull.SCBullPlaceCardsRsp parseFrom(
+    public static com.texaspoker.moment.TexasPokerBull.SCBullGameActionRsp parseFrom(
         com.google.protobuf.ByteString data)
         throws com.google.protobuf.InvalidProtocolBufferException {
       return PARSER.parseFrom(data);
     }
-    public static com.texaspoker.moment.TexasPokerBull.SCBullPlaceCardsRsp parseFrom(
+    public static com.texaspoker.moment.TexasPokerBull.SCBullGameActionRsp parseFrom(
         com.google.protobuf.ByteString data,
         com.google.protobuf.ExtensionRegistryLite extensionRegistry)
         throws com.google.protobuf.InvalidProtocolBufferException {
       return PARSER.parseFrom(data, extensionRegistry);
     }
-    public static com.texaspoker.moment.TexasPokerBull.SCBullPlaceCardsRsp parseFrom(byte[] data)
+    public static com.texaspoker.moment.TexasPokerBull.SCBullGameActionRsp parseFrom(byte[] data)
         throws com.google.protobuf.InvalidProtocolBufferException {
       return PARSER.parseFrom(data);
     }
-    public static com.texaspoker.moment.TexasPokerBull.SCBullPlaceCardsRsp parseFrom(
+    public static com.texaspoker.moment.TexasPokerBull.SCBullGameActionRsp parseFrom(
         byte[] data,
         com.google.protobuf.ExtensionRegistryLite extensionRegistry)
         throws com.google.protobuf.InvalidProtocolBufferException {
       return PARSER.parseFrom(data, extensionRegistry);
     }
-    public static com.texaspoker.moment.TexasPokerBull.SCBullPlaceCardsRsp parseFrom(java.io.InputStream input)
+    public static com.texaspoker.moment.TexasPokerBull.SCBullGameActionRsp parseFrom(java.io.InputStream input)
         throws java.io.IOException {
       return PARSER.parseFrom(input);
     }
-    public static com.texaspoker.moment.TexasPokerBull.SCBullPlaceCardsRsp parseFrom(
+    public static com.texaspoker.moment.TexasPokerBull.SCBullGameActionRsp parseFrom(
         java.io.InputStream input,
         com.google.protobuf.ExtensionRegistryLite extensionRegistry)
         throws java.io.IOException {
       return PARSER.parseFrom(input, extensionRegistry);
     }
-    public static com.texaspoker.moment.TexasPokerBull.SCBullPlaceCardsRsp parseDelimitedFrom(java.io.InputStream input)
+    public static com.texaspoker.moment.TexasPokerBull.SCBullGameActionRsp parseDelimitedFrom(java.io.InputStream input)
         throws java.io.IOException {
       return PARSER.parseDelimitedFrom(input);
     }
-    public static com.texaspoker.moment.TexasPokerBull.SCBullPlaceCardsRsp parseDelimitedFrom(
+    public static com.texaspoker.moment.TexasPokerBull.SCBullGameActionRsp parseDelimitedFrom(
         java.io.InputStream input,
         com.google.protobuf.ExtensionRegistryLite extensionRegistry)
         throws java.io.IOException {
       return PARSER.parseDelimitedFrom(input, extensionRegistry);
     }
-    public static com.texaspoker.moment.TexasPokerBull.SCBullPlaceCardsRsp parseFrom(
+    public static com.texaspoker.moment.TexasPokerBull.SCBullGameActionRsp parseFrom(
         com.google.protobuf.CodedInputStream input)
         throws java.io.IOException {
       return PARSER.parseFrom(input);
     }
-    public static com.texaspoker.moment.TexasPokerBull.SCBullPlaceCardsRsp parseFrom(
+    public static com.texaspoker.moment.TexasPokerBull.SCBullGameActionRsp parseFrom(
         com.google.protobuf.CodedInputStream input,
         com.google.protobuf.ExtensionRegistryLite extensionRegistry)
         throws java.io.IOException {
@@ -34309,7 +34309,7 @@ public final class TexasPokerBull {
 
     public static Builder newBuilder() { return Builder.create(); }
     public Builder newBuilderForType() { return newBuilder(); }
-    public static Builder newBuilder(com.texaspoker.moment.TexasPokerBull.SCBullPlaceCardsRsp prototype) {
+    public static Builder newBuilder(com.texaspoker.moment.TexasPokerBull.SCBullGameActionRsp prototype) {
       return newBuilder().mergeFrom(prototype);
     }
     public Builder toBuilder() { return newBuilder(this); }
@@ -34321,25 +34321,25 @@ public final class TexasPokerBull {
       return builder;
     }
     /**
-     * Protobuf type {@code texaspoker.SCBullPlaceCardsRsp}
+     * Protobuf type {@code texaspoker.SCBullGameActionRsp}
      */
     public static final class Builder extends
         com.google.protobuf.GeneratedMessage.Builder<Builder> implements
-        // @@protoc_insertion_point(builder_implements:texaspoker.SCBullPlaceCardsRsp)
-        com.texaspoker.moment.TexasPokerBull.SCBullPlaceCardsRspOrBuilder {
+        // @@protoc_insertion_point(builder_implements:texaspoker.SCBullGameActionRsp)
+        com.texaspoker.moment.TexasPokerBull.SCBullGameActionRspOrBuilder {
       public static final com.google.protobuf.Descriptors.Descriptor
           getDescriptor() {
-        return com.texaspoker.moment.TexasPokerBull.internal_static_texaspoker_SCBullPlaceCardsRsp_descriptor;
+        return com.texaspoker.moment.TexasPokerBull.internal_static_texaspoker_SCBullGameActionRsp_descriptor;
       }
 
       protected com.google.protobuf.GeneratedMessage.FieldAccessorTable
           internalGetFieldAccessorTable() {
-        return com.texaspoker.moment.TexasPokerBull.internal_static_texaspoker_SCBullPlaceCardsRsp_fieldAccessorTable
+        return com.texaspoker.moment.TexasPokerBull.internal_static_texaspoker_SCBullGameActionRsp_fieldAccessorTable
             .ensureFieldAccessorsInitialized(
-                com.texaspoker.moment.TexasPokerBull.SCBullPlaceCardsRsp.class, com.texaspoker.moment.TexasPokerBull.SCBullPlaceCardsRsp.Builder.class);
+                com.texaspoker.moment.TexasPokerBull.SCBullGameActionRsp.class, com.texaspoker.moment.TexasPokerBull.SCBullGameActionRsp.Builder.class);
       }
 
-      // Construct using com.texaspoker.moment.TexasPokerBull.SCBullPlaceCardsRsp.newBuilder()
+      // Construct using com.texaspoker.moment.TexasPokerBull.SCBullGameActionRsp.newBuilder()
       private Builder() {
         maybeForceBuilderInitialization();
       }
@@ -34374,23 +34374,23 @@ public final class TexasPokerBull {
 
       public com.google.protobuf.Descriptors.Descriptor
           getDescriptorForType() {
-        return com.texaspoker.moment.TexasPokerBull.internal_static_texaspoker_SCBullPlaceCardsRsp_descriptor;
+        return com.texaspoker.moment.TexasPokerBull.internal_static_texaspoker_SCBullGameActionRsp_descriptor;
       }
 
-      public com.texaspoker.moment.TexasPokerBull.SCBullPlaceCardsRsp getDefaultInstanceForType() {
-        return com.texaspoker.moment.TexasPokerBull.SCBullPlaceCardsRsp.getDefaultInstance();
+      public com.texaspoker.moment.TexasPokerBull.SCBullGameActionRsp getDefaultInstanceForType() {
+        return com.texaspoker.moment.TexasPokerBull.SCBullGameActionRsp.getDefaultInstance();
       }
 
-      public com.texaspoker.moment.TexasPokerBull.SCBullPlaceCardsRsp build() {
-        com.texaspoker.moment.TexasPokerBull.SCBullPlaceCardsRsp result = buildPartial();
+      public com.texaspoker.moment.TexasPokerBull.SCBullGameActionRsp build() {
+        com.texaspoker.moment.TexasPokerBull.SCBullGameActionRsp result = buildPartial();
         if (!result.isInitialized()) {
           throw newUninitializedMessageException(result);
         }
         return result;
       }
 
-      public com.texaspoker.moment.TexasPokerBull.SCBullPlaceCardsRsp buildPartial() {
-        com.texaspoker.moment.TexasPokerBull.SCBullPlaceCardsRsp result = new com.texaspoker.moment.TexasPokerBull.SCBullPlaceCardsRsp(this);
+      public com.texaspoker.moment.TexasPokerBull.SCBullGameActionRsp buildPartial() {
+        com.texaspoker.moment.TexasPokerBull.SCBullGameActionRsp result = new com.texaspoker.moment.TexasPokerBull.SCBullGameActionRsp(this);
         int from_bitField0_ = bitField0_;
         int to_bitField0_ = 0;
         if (((from_bitField0_ & 0x00000001) == 0x00000001)) {
@@ -34411,16 +34411,16 @@ public final class TexasPokerBull {
       }
 
       public Builder mergeFrom(com.google.protobuf.Message other) {
-        if (other instanceof com.texaspoker.moment.TexasPokerBull.SCBullPlaceCardsRsp) {
-          return mergeFrom((com.texaspoker.moment.TexasPokerBull.SCBullPlaceCardsRsp)other);
+        if (other instanceof com.texaspoker.moment.TexasPokerBull.SCBullGameActionRsp) {
+          return mergeFrom((com.texaspoker.moment.TexasPokerBull.SCBullGameActionRsp)other);
         } else {
           super.mergeFrom(other);
           return this;
         }
       }
 
-      public Builder mergeFrom(com.texaspoker.moment.TexasPokerBull.SCBullPlaceCardsRsp other) {
-        if (other == com.texaspoker.moment.TexasPokerBull.SCBullPlaceCardsRsp.getDefaultInstance()) return this;
+      public Builder mergeFrom(com.texaspoker.moment.TexasPokerBull.SCBullGameActionRsp other) {
+        if (other == com.texaspoker.moment.TexasPokerBull.SCBullGameActionRsp.getDefaultInstance()) return this;
         if (other.hasEErrCode()) {
           setEErrCode(other.getEErrCode());
         }
@@ -34446,11 +34446,11 @@ public final class TexasPokerBull {
           com.google.protobuf.CodedInputStream input,
           com.google.protobuf.ExtensionRegistryLite extensionRegistry)
           throws java.io.IOException {
-        com.texaspoker.moment.TexasPokerBull.SCBullPlaceCardsRsp parsedMessage = null;
+        com.texaspoker.moment.TexasPokerBull.SCBullGameActionRsp parsedMessage = null;
         try {
           parsedMessage = PARSER.parsePartialFrom(input, extensionRegistry);
         } catch (com.google.protobuf.InvalidProtocolBufferException e) {
-          parsedMessage = (com.texaspoker.moment.TexasPokerBull.SCBullPlaceCardsRsp) e.getUnfinishedMessage();
+          parsedMessage = (com.texaspoker.moment.TexasPokerBull.SCBullGameActionRsp) e.getUnfinishedMessage();
           throw e;
         } finally {
           if (parsedMessage != null) {
@@ -34560,15 +34560,15 @@ public final class TexasPokerBull {
         return this;
       }
 
-      // @@protoc_insertion_point(builder_scope:texaspoker.SCBullPlaceCardsRsp)
+      // @@protoc_insertion_point(builder_scope:texaspoker.SCBullGameActionRsp)
     }
 
     static {
-      defaultInstance = new SCBullPlaceCardsRsp(true);
+      defaultInstance = new SCBullGameActionRsp(true);
       defaultInstance.initFields();
     }
 
-    // @@protoc_insertion_point(class_scope:texaspoker.SCBullPlaceCardsRsp)
+    // @@protoc_insertion_point(class_scope:texaspoker.SCBullGameActionRsp)
   }
 
   public interface CSGetBullGameRoomInfoByRoomIdOrBuilder extends
@@ -52881,15 +52881,15 @@ public final class TexasPokerBull {
     com.google.protobuf.GeneratedMessage.FieldAccessorTable
       internal_static_texaspoker_SCEndUpBullGameRsp_fieldAccessorTable;
   private static final com.google.protobuf.Descriptors.Descriptor
-    internal_static_texaspoker_CSBullPlaceCards_descriptor;
+    internal_static_texaspoker_CSBullGameAction_descriptor;
   private static
     com.google.protobuf.GeneratedMessage.FieldAccessorTable
-      internal_static_texaspoker_CSBullPlaceCards_fieldAccessorTable;
+      internal_static_texaspoker_CSBullGameAction_fieldAccessorTable;
   private static final com.google.protobuf.Descriptors.Descriptor
-    internal_static_texaspoker_SCBullPlaceCardsRsp_descriptor;
+    internal_static_texaspoker_SCBullGameActionRsp_descriptor;
   private static
     com.google.protobuf.GeneratedMessage.FieldAccessorTable
-      internal_static_texaspoker_SCBullPlaceCardsRsp_fieldAccessorTable;
+      internal_static_texaspoker_SCBullGameActionRsp_fieldAccessorTable;
   private static final com.google.protobuf.Descriptors.Descriptor
     internal_static_texaspoker_CSGetBullGameRoomInfoByRoomId_descriptor;
   private static
@@ -53150,11 +53150,11 @@ public final class TexasPokerBull {
       "uid\030\001 \002(\003\022\023\n\013lGameRoomId\030\002 \002(\003\"X\n\022SCEndU" +
       "pBullGameRsp\022-\n\010eErrCode\030\001 \002(\0162\033.texaspo" +
       "ker.ERROR_CODE_TYPE\022\023\n\013lGameRoomId\030\002 \001(\003" +
-      "\"\236\001\n\020CSBullPlaceCards\022\014\n\004uuid\030\001 \002(\003\0224\n\014e" +
+      "\"\236\001\n\020CSBullGameAction\022\014\n\004uuid\030\001 \002(\003\0224\n\014e" +
       "GameActType\030\002 \002(\0162\036.texaspoker.BULL_GAME" +
       "_ACT_TYPE\022\016\n\006vCards\030\003 \003(\005\022\017\n\007lRoomId\030\004 \002" +
       "(\003\022\022\n\nlBettingId\030\005 \001(\003\022\021\n\tlMultiple\030\006 \001(",
-      "\005\"i\n\023SCBullPlaceCardsRsp\022-\n\010eErrCode\030\001 \002" +
+      "\005\"i\n\023SCBullGameActionRsp\022-\n\010eErrCode\030\001 \002" +
       "(\0162\033.texaspoker.ERROR_CODE_TYPE\022\017\n\007lRoom" +
       "Id\030\002 \001(\003\022\022\n\nlBettingId\030\003 \001(\003\"B\n\035CSGetBul" +
       "lGameRoomInfoByRoomId\022\014\n\004uuid\030\001 \002(\003\022\023\n\013l" +
@@ -53460,17 +53460,17 @@ public final class TexasPokerBull {
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_texaspoker_SCEndUpBullGameRsp_descriptor,
         new java.lang.String[] { "EErrCode", "LGameRoomId", });
-    internal_static_texaspoker_CSBullPlaceCards_descriptor =
+    internal_static_texaspoker_CSBullGameAction_descriptor =
       getDescriptor().getMessageTypes().get(32);
-    internal_static_texaspoker_CSBullPlaceCards_fieldAccessorTable = new
+    internal_static_texaspoker_CSBullGameAction_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
-        internal_static_texaspoker_CSBullPlaceCards_descriptor,
+        internal_static_texaspoker_CSBullGameAction_descriptor,
         new java.lang.String[] { "Uuid", "EGameActType", "VCards", "LRoomId", "LBettingId", "LMultiple", });
-    internal_static_texaspoker_SCBullPlaceCardsRsp_descriptor =
+    internal_static_texaspoker_SCBullGameActionRsp_descriptor =
       getDescriptor().getMessageTypes().get(33);
-    internal_static_texaspoker_SCBullPlaceCardsRsp_fieldAccessorTable = new
+    internal_static_texaspoker_SCBullGameActionRsp_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
-        internal_static_texaspoker_SCBullPlaceCardsRsp_descriptor,
+        internal_static_texaspoker_SCBullGameActionRsp_descriptor,
         new java.lang.String[] { "EErrCode", "LRoomId", "LBettingId", });
     internal_static_texaspoker_CSGetBullGameRoomInfoByRoomId_descriptor =
       getDescriptor().getMessageTypes().get(34);

@@ -42,10 +42,10 @@
 @class CSBullBuyinActionBuilder;
 @class CSBullForceStandup;
 @class CSBullForceStandupBuilder;
+@class CSBullGameAction;
+@class CSBullGameActionBuilder;
 @class CSBullGameRoomStateChangeRsp;
 @class CSBullGameRoomStateChangeRspBuilder;
-@class CSBullPlaceCards;
-@class CSBullPlaceCardsBuilder;
 @class CSBullUseDelayItem;
 @class CSBullUseDelayItemBuilder;
 @class CSBuyBuyInV2;
@@ -540,10 +540,10 @@
 @class SCBullBuyinActionRspBuilder;
 @class SCBullForceStandupRsp;
 @class SCBullForceStandupRspBuilder;
+@class SCBullGameActionRsp;
+@class SCBullGameActionRspBuilder;
 @class SCBullGameRoomStateChange;
 @class SCBullGameRoomStateChangeBuilder;
-@class SCBullPlaceCardsRsp;
-@class SCBullPlaceCardsRspBuilder;
 @class SCBullUseDelayItemRsp;
 @class SCBullUseDelayItemRspBuilder;
 @class SCBuyBuyInV2Rsp;
@@ -3698,7 +3698,7 @@ BOOL BULL_GAME_ACT_TYPEIsValidValue(BULL_GAME_ACT_TYPE value);
 - (SCEndUpBullGameRspBuilder*) clearLGameRoomId;
 @end
 
-@interface CSBullPlaceCards : PBGeneratedMessage {
+@interface CSBullGameAction : PBGeneratedMessage {
 @private
   BOOL hasUuid_:1;
   BOOL hasLRoomId_:1;
@@ -3725,75 +3725,75 @@ BOOL BULL_GAME_ACT_TYPEIsValidValue(BULL_GAME_ACT_TYPE value);
 @property (readonly) SInt32 lMultiple;
 - (SInt32)vCardsAtIndex:(NSUInteger)index;
 
-+ (CSBullPlaceCards*) defaultInstance;
-- (CSBullPlaceCards*) defaultInstance;
++ (CSBullGameAction*) defaultInstance;
+- (CSBullGameAction*) defaultInstance;
 
 - (BOOL) isInitialized;
 - (void) writeToCodedOutputStream:(PBCodedOutputStream*) output;
-- (CSBullPlaceCardsBuilder*) builder;
-+ (CSBullPlaceCardsBuilder*) builder;
-+ (CSBullPlaceCardsBuilder*) builderWithPrototype:(CSBullPlaceCards*) prototype;
-- (CSBullPlaceCardsBuilder*) toBuilder;
+- (CSBullGameActionBuilder*) builder;
++ (CSBullGameActionBuilder*) builder;
++ (CSBullGameActionBuilder*) builderWithPrototype:(CSBullGameAction*) prototype;
+- (CSBullGameActionBuilder*) toBuilder;
 
-+ (CSBullPlaceCards*) parseFromData:(NSData*) data;
-+ (CSBullPlaceCards*) parseFromData:(NSData*) data extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
-+ (CSBullPlaceCards*) parseFromInputStream:(NSInputStream*) input;
-+ (CSBullPlaceCards*) parseFromInputStream:(NSInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
-+ (CSBullPlaceCards*) parseFromCodedInputStream:(PBCodedInputStream*) input;
-+ (CSBullPlaceCards*) parseFromCodedInputStream:(PBCodedInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
++ (CSBullGameAction*) parseFromData:(NSData*) data;
++ (CSBullGameAction*) parseFromData:(NSData*) data extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
++ (CSBullGameAction*) parseFromInputStream:(NSInputStream*) input;
++ (CSBullGameAction*) parseFromInputStream:(NSInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
++ (CSBullGameAction*) parseFromCodedInputStream:(PBCodedInputStream*) input;
++ (CSBullGameAction*) parseFromCodedInputStream:(PBCodedInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
 @end
 
-@interface CSBullPlaceCardsBuilder : PBGeneratedMessageBuilder {
+@interface CSBullGameActionBuilder : PBGeneratedMessageBuilder {
 @private
-  CSBullPlaceCards* result;
+  CSBullGameAction* result;
 }
 
-- (CSBullPlaceCards*) defaultInstance;
+- (CSBullGameAction*) defaultInstance;
 
-- (CSBullPlaceCardsBuilder*) clear;
-- (CSBullPlaceCardsBuilder*) clone;
+- (CSBullGameActionBuilder*) clear;
+- (CSBullGameActionBuilder*) clone;
 
-- (CSBullPlaceCards*) build;
-- (CSBullPlaceCards*) buildPartial;
+- (CSBullGameAction*) build;
+- (CSBullGameAction*) buildPartial;
 
-- (CSBullPlaceCardsBuilder*) mergeFrom:(CSBullPlaceCards*) other;
-- (CSBullPlaceCardsBuilder*) mergeFromCodedInputStream:(PBCodedInputStream*) input;
-- (CSBullPlaceCardsBuilder*) mergeFromCodedInputStream:(PBCodedInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
+- (CSBullGameActionBuilder*) mergeFrom:(CSBullGameAction*) other;
+- (CSBullGameActionBuilder*) mergeFromCodedInputStream:(PBCodedInputStream*) input;
+- (CSBullGameActionBuilder*) mergeFromCodedInputStream:(PBCodedInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
 
 - (BOOL) hasUuid;
 - (SInt64) uuid;
-- (CSBullPlaceCardsBuilder*) setUuid:(SInt64) value;
-- (CSBullPlaceCardsBuilder*) clearUuid;
+- (CSBullGameActionBuilder*) setUuid:(SInt64) value;
+- (CSBullGameActionBuilder*) clearUuid;
 
 - (BOOL) hasEGameActType;
 - (BULL_GAME_ACT_TYPE) eGameActType;
-- (CSBullPlaceCardsBuilder*) setEGameActType:(BULL_GAME_ACT_TYPE) value;
-- (CSBullPlaceCardsBuilder*) clearEGameActType;
+- (CSBullGameActionBuilder*) setEGameActType:(BULL_GAME_ACT_TYPE) value;
+- (CSBullGameActionBuilder*) clearEGameActType;
 
 - (PBAppendableArray *)vCards;
 - (SInt32)vCardsAtIndex:(NSUInteger)index;
-- (CSBullPlaceCardsBuilder *)addVCards:(SInt32)value;
-- (CSBullPlaceCardsBuilder *)setVCardsArray:(NSArray *)array;
-- (CSBullPlaceCardsBuilder *)setVCardsValues:(const SInt32 *)values count:(NSUInteger)count;
-- (CSBullPlaceCardsBuilder *)clearVCards;
+- (CSBullGameActionBuilder *)addVCards:(SInt32)value;
+- (CSBullGameActionBuilder *)setVCardsArray:(NSArray *)array;
+- (CSBullGameActionBuilder *)setVCardsValues:(const SInt32 *)values count:(NSUInteger)count;
+- (CSBullGameActionBuilder *)clearVCards;
 
 - (BOOL) hasLRoomId;
 - (SInt64) lRoomId;
-- (CSBullPlaceCardsBuilder*) setLRoomId:(SInt64) value;
-- (CSBullPlaceCardsBuilder*) clearLRoomId;
+- (CSBullGameActionBuilder*) setLRoomId:(SInt64) value;
+- (CSBullGameActionBuilder*) clearLRoomId;
 
 - (BOOL) hasLBettingId;
 - (SInt64) lBettingId;
-- (CSBullPlaceCardsBuilder*) setLBettingId:(SInt64) value;
-- (CSBullPlaceCardsBuilder*) clearLBettingId;
+- (CSBullGameActionBuilder*) setLBettingId:(SInt64) value;
+- (CSBullGameActionBuilder*) clearLBettingId;
 
 - (BOOL) hasLMultiple;
 - (SInt32) lMultiple;
-- (CSBullPlaceCardsBuilder*) setLMultiple:(SInt32) value;
-- (CSBullPlaceCardsBuilder*) clearLMultiple;
+- (CSBullGameActionBuilder*) setLMultiple:(SInt32) value;
+- (CSBullGameActionBuilder*) clearLMultiple;
 @end
 
-@interface SCBullPlaceCardsRsp : PBGeneratedMessage {
+@interface SCBullGameActionRsp : PBGeneratedMessage {
 @private
   BOOL hasLRoomId_:1;
   BOOL hasLBettingId_:1;
@@ -3809,55 +3809,55 @@ BOOL BULL_GAME_ACT_TYPEIsValidValue(BULL_GAME_ACT_TYPE value);
 @property (readonly) SInt64 lRoomId;
 @property (readonly) SInt64 lBettingId;
 
-+ (SCBullPlaceCardsRsp*) defaultInstance;
-- (SCBullPlaceCardsRsp*) defaultInstance;
++ (SCBullGameActionRsp*) defaultInstance;
+- (SCBullGameActionRsp*) defaultInstance;
 
 - (BOOL) isInitialized;
 - (void) writeToCodedOutputStream:(PBCodedOutputStream*) output;
-- (SCBullPlaceCardsRspBuilder*) builder;
-+ (SCBullPlaceCardsRspBuilder*) builder;
-+ (SCBullPlaceCardsRspBuilder*) builderWithPrototype:(SCBullPlaceCardsRsp*) prototype;
-- (SCBullPlaceCardsRspBuilder*) toBuilder;
+- (SCBullGameActionRspBuilder*) builder;
++ (SCBullGameActionRspBuilder*) builder;
++ (SCBullGameActionRspBuilder*) builderWithPrototype:(SCBullGameActionRsp*) prototype;
+- (SCBullGameActionRspBuilder*) toBuilder;
 
-+ (SCBullPlaceCardsRsp*) parseFromData:(NSData*) data;
-+ (SCBullPlaceCardsRsp*) parseFromData:(NSData*) data extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
-+ (SCBullPlaceCardsRsp*) parseFromInputStream:(NSInputStream*) input;
-+ (SCBullPlaceCardsRsp*) parseFromInputStream:(NSInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
-+ (SCBullPlaceCardsRsp*) parseFromCodedInputStream:(PBCodedInputStream*) input;
-+ (SCBullPlaceCardsRsp*) parseFromCodedInputStream:(PBCodedInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
++ (SCBullGameActionRsp*) parseFromData:(NSData*) data;
++ (SCBullGameActionRsp*) parseFromData:(NSData*) data extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
++ (SCBullGameActionRsp*) parseFromInputStream:(NSInputStream*) input;
++ (SCBullGameActionRsp*) parseFromInputStream:(NSInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
++ (SCBullGameActionRsp*) parseFromCodedInputStream:(PBCodedInputStream*) input;
++ (SCBullGameActionRsp*) parseFromCodedInputStream:(PBCodedInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
 @end
 
-@interface SCBullPlaceCardsRspBuilder : PBGeneratedMessageBuilder {
+@interface SCBullGameActionRspBuilder : PBGeneratedMessageBuilder {
 @private
-  SCBullPlaceCardsRsp* result;
+  SCBullGameActionRsp* result;
 }
 
-- (SCBullPlaceCardsRsp*) defaultInstance;
+- (SCBullGameActionRsp*) defaultInstance;
 
-- (SCBullPlaceCardsRspBuilder*) clear;
-- (SCBullPlaceCardsRspBuilder*) clone;
+- (SCBullGameActionRspBuilder*) clear;
+- (SCBullGameActionRspBuilder*) clone;
 
-- (SCBullPlaceCardsRsp*) build;
-- (SCBullPlaceCardsRsp*) buildPartial;
+- (SCBullGameActionRsp*) build;
+- (SCBullGameActionRsp*) buildPartial;
 
-- (SCBullPlaceCardsRspBuilder*) mergeFrom:(SCBullPlaceCardsRsp*) other;
-- (SCBullPlaceCardsRspBuilder*) mergeFromCodedInputStream:(PBCodedInputStream*) input;
-- (SCBullPlaceCardsRspBuilder*) mergeFromCodedInputStream:(PBCodedInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
+- (SCBullGameActionRspBuilder*) mergeFrom:(SCBullGameActionRsp*) other;
+- (SCBullGameActionRspBuilder*) mergeFromCodedInputStream:(PBCodedInputStream*) input;
+- (SCBullGameActionRspBuilder*) mergeFromCodedInputStream:(PBCodedInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
 
 - (BOOL) hasEErrCode;
 - (ERROR_CODE_TYPE) eErrCode;
-- (SCBullPlaceCardsRspBuilder*) setEErrCode:(ERROR_CODE_TYPE) value;
-- (SCBullPlaceCardsRspBuilder*) clearEErrCode;
+- (SCBullGameActionRspBuilder*) setEErrCode:(ERROR_CODE_TYPE) value;
+- (SCBullGameActionRspBuilder*) clearEErrCode;
 
 - (BOOL) hasLRoomId;
 - (SInt64) lRoomId;
-- (SCBullPlaceCardsRspBuilder*) setLRoomId:(SInt64) value;
-- (SCBullPlaceCardsRspBuilder*) clearLRoomId;
+- (SCBullGameActionRspBuilder*) setLRoomId:(SInt64) value;
+- (SCBullGameActionRspBuilder*) clearLRoomId;
 
 - (BOOL) hasLBettingId;
 - (SInt64) lBettingId;
-- (SCBullPlaceCardsRspBuilder*) setLBettingId:(SInt64) value;
-- (SCBullPlaceCardsRspBuilder*) clearLBettingId;
+- (SCBullGameActionRspBuilder*) setLBettingId:(SInt64) value;
+- (SCBullGameActionRspBuilder*) clearLBettingId;
 @end
 
 @interface CSGetBullGameRoomInfoByRoomId : PBGeneratedMessage {

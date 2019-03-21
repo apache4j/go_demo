@@ -395,7 +395,7 @@ BOOL TEXAS_CMDIsValidValue(TEXAS_CMD value) {
     case TEXAS_CMDCmdCsbullBuyBuyIn:
     case TEXAS_CMDCmdCsbullBuyinAction:
     case TEXAS_CMDCmdCsbullForceStandup:
-    case TEXAS_CMDCmdCsbullPlaceCards:
+    case TEXAS_CMDCmdCsbullGameAction:
     case TEXAS_CMDCmdCsbullUseDelayItem:
     case TEXAS_CMDCmdCscancelBullGame:
     case TEXAS_CMDCmdCscancelDelegateBullGameRoom:
@@ -798,7 +798,7 @@ BOOL TEXAS_CMDIsValidValue(TEXAS_CMD value) {
     case TEXAS_CMDCmdScbullBuyBuyInRsp:
     case TEXAS_CMDCmdScbullBuyinActionRsp:
     case TEXAS_CMDCmdScbullForceStandupRsp:
-    case TEXAS_CMDCmdScbullPlaceCardsRsp:
+    case TEXAS_CMDCmdScbullGameActionRsp:
     case TEXAS_CMDCmdScbullUseDelayItemRsp:
     case TEXAS_CMDCmdSccancelBullGameRsp:
     case TEXAS_CMDCmdSccancelDelegateBullGameRoomRsp:

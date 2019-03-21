@@ -12867,7 +12867,7 @@ static SCEndUpBullGameRsp* defaultSCEndUpBullGameRspInstance = nil;
 }
 @end
 
-@interface CSBullPlaceCards ()
+@interface CSBullGameAction ()
 @property SInt64 uuid;
 @property BULL_GAME_ACT_TYPE eGameActType;
 @property (strong) PBAppendableArray * vCardsArray;
@@ -12876,7 +12876,7 @@ static SCEndUpBullGameRsp* defaultSCEndUpBullGameRspInstance = nil;
 @property SInt32 lMultiple;
 @end
 
-@implementation CSBullPlaceCards
+@implementation CSBullGameAction
 
 - (BOOL) hasUuid {
   return !!hasUuid_;
@@ -12925,17 +12925,17 @@ static SCEndUpBullGameRsp* defaultSCEndUpBullGameRspInstance = nil;
   }
   return self;
 }
-static CSBullPlaceCards* defaultCSBullPlaceCardsInstance = nil;
+static CSBullGameAction* defaultCSBullGameActionInstance = nil;
 + (void) initialize {
-  if (self == [CSBullPlaceCards class]) {
-    defaultCSBullPlaceCardsInstance = [[CSBullPlaceCards alloc] init];
+  if (self == [CSBullGameAction class]) {
+    defaultCSBullGameActionInstance = [[CSBullGameAction alloc] init];
   }
 }
-+ (CSBullPlaceCards*) defaultInstance {
-  return defaultCSBullPlaceCardsInstance;
++ (CSBullGameAction*) defaultInstance {
+  return defaultCSBullGameActionInstance;
 }
-- (CSBullPlaceCards*) defaultInstance {
-  return defaultCSBullPlaceCardsInstance;
+- (CSBullGameAction*) defaultInstance {
+  return defaultCSBullGameActionInstance;
 }
 - (PBArray *)vCards {
   return vCardsArray;
@@ -13016,35 +13016,35 @@ static CSBullPlaceCards* defaultCSBullPlaceCardsInstance = nil;
   memoizedSerializedSize = size_;
   return size_;
 }
-+ (CSBullPlaceCards*) parseFromData:(NSData*) data {
-  return (CSBullPlaceCards*)[[[CSBullPlaceCards builder] mergeFromData:data] build];
++ (CSBullGameAction*) parseFromData:(NSData*) data {
+  return (CSBullGameAction*)[[[CSBullGameAction builder] mergeFromData:data] build];
 }
-+ (CSBullPlaceCards*) parseFromData:(NSData*) data extensionRegistry:(PBExtensionRegistry*) extensionRegistry {
-  return (CSBullPlaceCards*)[[[CSBullPlaceCards builder] mergeFromData:data extensionRegistry:extensionRegistry] build];
++ (CSBullGameAction*) parseFromData:(NSData*) data extensionRegistry:(PBExtensionRegistry*) extensionRegistry {
+  return (CSBullGameAction*)[[[CSBullGameAction builder] mergeFromData:data extensionRegistry:extensionRegistry] build];
 }
-+ (CSBullPlaceCards*) parseFromInputStream:(NSInputStream*) input {
-  return (CSBullPlaceCards*)[[[CSBullPlaceCards builder] mergeFromInputStream:input] build];
++ (CSBullGameAction*) parseFromInputStream:(NSInputStream*) input {
+  return (CSBullGameAction*)[[[CSBullGameAction builder] mergeFromInputStream:input] build];
 }
-+ (CSBullPlaceCards*) parseFromInputStream:(NSInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry {
-  return (CSBullPlaceCards*)[[[CSBullPlaceCards builder] mergeFromInputStream:input extensionRegistry:extensionRegistry] build];
++ (CSBullGameAction*) parseFromInputStream:(NSInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry {
+  return (CSBullGameAction*)[[[CSBullGameAction builder] mergeFromInputStream:input extensionRegistry:extensionRegistry] build];
 }
-+ (CSBullPlaceCards*) parseFromCodedInputStream:(PBCodedInputStream*) input {
-  return (CSBullPlaceCards*)[[[CSBullPlaceCards builder] mergeFromCodedInputStream:input] build];
++ (CSBullGameAction*) parseFromCodedInputStream:(PBCodedInputStream*) input {
+  return (CSBullGameAction*)[[[CSBullGameAction builder] mergeFromCodedInputStream:input] build];
 }
-+ (CSBullPlaceCards*) parseFromCodedInputStream:(PBCodedInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry {
-  return (CSBullPlaceCards*)[[[CSBullPlaceCards builder] mergeFromCodedInputStream:input extensionRegistry:extensionRegistry] build];
++ (CSBullGameAction*) parseFromCodedInputStream:(PBCodedInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry {
+  return (CSBullGameAction*)[[[CSBullGameAction builder] mergeFromCodedInputStream:input extensionRegistry:extensionRegistry] build];
 }
-+ (CSBullPlaceCardsBuilder*) builder {
-  return [[CSBullPlaceCardsBuilder alloc] init];
++ (CSBullGameActionBuilder*) builder {
+  return [[CSBullGameActionBuilder alloc] init];
 }
-+ (CSBullPlaceCardsBuilder*) builderWithPrototype:(CSBullPlaceCards*) prototype {
-  return [[CSBullPlaceCards builder] mergeFrom:prototype];
++ (CSBullGameActionBuilder*) builderWithPrototype:(CSBullGameAction*) prototype {
+  return [[CSBullGameAction builder] mergeFrom:prototype];
 }
-- (CSBullPlaceCardsBuilder*) builder {
-  return [CSBullPlaceCards builder];
+- (CSBullGameActionBuilder*) builder {
+  return [CSBullGameAction builder];
 }
-- (CSBullPlaceCardsBuilder*) toBuilder {
-  return [CSBullPlaceCards builderWithPrototype:self];
+- (CSBullGameActionBuilder*) toBuilder {
+  return [CSBullGameAction builderWithPrototype:self];
 }
 - (void) writeDescriptionTo:(NSMutableString*) output withIndent:(NSString*) indent {
   if (self.hasUuid) {
@@ -13071,10 +13071,10 @@ static CSBullPlaceCards* defaultCSBullPlaceCardsInstance = nil;
   if (other == self) {
     return YES;
   }
-  if (![other isKindOfClass:[CSBullPlaceCards class]]) {
+  if (![other isKindOfClass:[CSBullGameAction class]]) {
     return NO;
   }
-  CSBullPlaceCards *otherMessage = other;
+  CSBullGameAction *otherMessage = other;
   return
       self.hasUuid == otherMessage.hasUuid &&
       (!self.hasUuid || self.uuid == otherMessage.uuid) &&
@@ -13114,42 +13114,42 @@ static CSBullPlaceCards* defaultCSBullPlaceCardsInstance = nil;
 }
 @end
 
-@interface CSBullPlaceCardsBuilder()
-@property (strong) CSBullPlaceCards* result;
+@interface CSBullGameActionBuilder()
+@property (strong) CSBullGameAction* result;
 @end
 
-@implementation CSBullPlaceCardsBuilder
+@implementation CSBullGameActionBuilder
 @synthesize result;
 - (id) init {
   if ((self = [super init])) {
-    self.result = [[CSBullPlaceCards alloc] init];
+    self.result = [[CSBullGameAction alloc] init];
   }
   return self;
 }
 - (PBGeneratedMessage*) internalGetResult {
   return result;
 }
-- (CSBullPlaceCardsBuilder*) clear {
-  self.result = [[CSBullPlaceCards alloc] init];
+- (CSBullGameActionBuilder*) clear {
+  self.result = [[CSBullGameAction alloc] init];
   return self;
 }
-- (CSBullPlaceCardsBuilder*) clone {
-  return [CSBullPlaceCards builderWithPrototype:result];
+- (CSBullGameActionBuilder*) clone {
+  return [CSBullGameAction builderWithPrototype:result];
 }
-- (CSBullPlaceCards*) defaultInstance {
-  return [CSBullPlaceCards defaultInstance];
+- (CSBullGameAction*) defaultInstance {
+  return [CSBullGameAction defaultInstance];
 }
-- (CSBullPlaceCards*) build {
+- (CSBullGameAction*) build {
   [self checkInitialized];
   return [self buildPartial];
 }
-- (CSBullPlaceCards*) buildPartial {
-  CSBullPlaceCards* returnMe = result;
+- (CSBullGameAction*) buildPartial {
+  CSBullGameAction* returnMe = result;
   self.result = nil;
   return returnMe;
 }
-- (CSBullPlaceCardsBuilder*) mergeFrom:(CSBullPlaceCards*) other {
-  if (other == [CSBullPlaceCards defaultInstance]) {
+- (CSBullGameActionBuilder*) mergeFrom:(CSBullGameAction*) other {
+  if (other == [CSBullGameAction defaultInstance]) {
     return self;
   }
   if (other.hasUuid) {
@@ -13177,10 +13177,10 @@ static CSBullPlaceCards* defaultCSBullPlaceCardsInstance = nil;
   [self mergeUnknownFields:other.unknownFields];
   return self;
 }
-- (CSBullPlaceCardsBuilder*) mergeFromCodedInputStream:(PBCodedInputStream*) input {
+- (CSBullGameActionBuilder*) mergeFromCodedInputStream:(PBCodedInputStream*) input {
   return [self mergeFromCodedInputStream:input extensionRegistry:[PBExtensionRegistry emptyRegistry]];
 }
-- (CSBullPlaceCardsBuilder*) mergeFromCodedInputStream:(PBCodedInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry {
+- (CSBullGameActionBuilder*) mergeFromCodedInputStream:(PBCodedInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry {
   PBUnknownFieldSetBuilder* unknownFields = [PBUnknownFieldSet builderWithUnknownFields:self.unknownFields];
   while (YES) {
     SInt32 tag = [input readTag];
@@ -13233,12 +13233,12 @@ static CSBullPlaceCards* defaultCSBullPlaceCardsInstance = nil;
 - (SInt64) uuid {
   return result.uuid;
 }
-- (CSBullPlaceCardsBuilder*) setUuid:(SInt64) value {
+- (CSBullGameActionBuilder*) setUuid:(SInt64) value {
   result.hasUuid = YES;
   result.uuid = value;
   return self;
 }
-- (CSBullPlaceCardsBuilder*) clearUuid {
+- (CSBullGameActionBuilder*) clearUuid {
   result.hasUuid = NO;
   result.uuid = 0L;
   return self;
@@ -13249,12 +13249,12 @@ static CSBullPlaceCards* defaultCSBullPlaceCardsInstance = nil;
 - (BULL_GAME_ACT_TYPE) eGameActType {
   return result.eGameActType;
 }
-- (CSBullPlaceCardsBuilder*) setEGameActType:(BULL_GAME_ACT_TYPE) value {
+- (CSBullGameActionBuilder*) setEGameActType:(BULL_GAME_ACT_TYPE) value {
   result.hasEGameActType = YES;
   result.eGameActType = value;
   return self;
 }
-- (CSBullPlaceCardsBuilder*) clearEGameActType {
+- (CSBullGameActionBuilder*) clearEGameActType {
   result.hasEGameActType = NO;
   result.eGameActType = BULL_GAME_ACT_TYPEBullGameActTypeDealer;
   return self;
@@ -13265,22 +13265,22 @@ static CSBullPlaceCards* defaultCSBullPlaceCardsInstance = nil;
 - (SInt32)vCardsAtIndex:(NSUInteger)index {
   return [result vCardsAtIndex:index];
 }
-- (CSBullPlaceCardsBuilder *)addVCards:(SInt32)value {
+- (CSBullGameActionBuilder *)addVCards:(SInt32)value {
   if (result.vCardsArray == nil) {
     result.vCardsArray = [PBAppendableArray arrayWithValueType:PBArrayValueTypeInt32];
   }
   [result.vCardsArray addInt32:value];
   return self;
 }
-- (CSBullPlaceCardsBuilder *)setVCardsArray:(NSArray *)array {
+- (CSBullGameActionBuilder *)setVCardsArray:(NSArray *)array {
   result.vCardsArray = [PBAppendableArray arrayWithArray:array valueType:PBArrayValueTypeInt32];
   return self;
 }
-- (CSBullPlaceCardsBuilder *)setVCardsValues:(const SInt32 *)values count:(NSUInteger)count {
+- (CSBullGameActionBuilder *)setVCardsValues:(const SInt32 *)values count:(NSUInteger)count {
   result.vCardsArray = [PBAppendableArray arrayWithValues:values count:count valueType:PBArrayValueTypeInt32];
   return self;
 }
-- (CSBullPlaceCardsBuilder *)clearVCards {
+- (CSBullGameActionBuilder *)clearVCards {
   result.vCardsArray = nil;
   return self;
 }
@@ -13290,12 +13290,12 @@ static CSBullPlaceCards* defaultCSBullPlaceCardsInstance = nil;
 - (SInt64) lRoomId {
   return result.lRoomId;
 }
-- (CSBullPlaceCardsBuilder*) setLRoomId:(SInt64) value {
+- (CSBullGameActionBuilder*) setLRoomId:(SInt64) value {
   result.hasLRoomId = YES;
   result.lRoomId = value;
   return self;
 }
-- (CSBullPlaceCardsBuilder*) clearLRoomId {
+- (CSBullGameActionBuilder*) clearLRoomId {
   result.hasLRoomId = NO;
   result.lRoomId = 0L;
   return self;
@@ -13306,12 +13306,12 @@ static CSBullPlaceCards* defaultCSBullPlaceCardsInstance = nil;
 - (SInt64) lBettingId {
   return result.lBettingId;
 }
-- (CSBullPlaceCardsBuilder*) setLBettingId:(SInt64) value {
+- (CSBullGameActionBuilder*) setLBettingId:(SInt64) value {
   result.hasLBettingId = YES;
   result.lBettingId = value;
   return self;
 }
-- (CSBullPlaceCardsBuilder*) clearLBettingId {
+- (CSBullGameActionBuilder*) clearLBettingId {
   result.hasLBettingId = NO;
   result.lBettingId = 0L;
   return self;
@@ -13322,25 +13322,25 @@ static CSBullPlaceCards* defaultCSBullPlaceCardsInstance = nil;
 - (SInt32) lMultiple {
   return result.lMultiple;
 }
-- (CSBullPlaceCardsBuilder*) setLMultiple:(SInt32) value {
+- (CSBullGameActionBuilder*) setLMultiple:(SInt32) value {
   result.hasLMultiple = YES;
   result.lMultiple = value;
   return self;
 }
-- (CSBullPlaceCardsBuilder*) clearLMultiple {
+- (CSBullGameActionBuilder*) clearLMultiple {
   result.hasLMultiple = NO;
   result.lMultiple = 0;
   return self;
 }
 @end
 
-@interface SCBullPlaceCardsRsp ()
+@interface SCBullGameActionRsp ()
 @property ERROR_CODE_TYPE eErrCode;
 @property SInt64 lRoomId;
 @property SInt64 lBettingId;
 @end
 
-@implementation SCBullPlaceCardsRsp
+@implementation SCBullGameActionRsp
 
 - (BOOL) hasEErrCode {
   return !!hasEErrCode_;
@@ -13371,17 +13371,17 @@ static CSBullPlaceCards* defaultCSBullPlaceCardsInstance = nil;
   }
   return self;
 }
-static SCBullPlaceCardsRsp* defaultSCBullPlaceCardsRspInstance = nil;
+static SCBullGameActionRsp* defaultSCBullGameActionRspInstance = nil;
 + (void) initialize {
-  if (self == [SCBullPlaceCardsRsp class]) {
-    defaultSCBullPlaceCardsRspInstance = [[SCBullPlaceCardsRsp alloc] init];
+  if (self == [SCBullGameActionRsp class]) {
+    defaultSCBullGameActionRspInstance = [[SCBullGameActionRsp alloc] init];
   }
 }
-+ (SCBullPlaceCardsRsp*) defaultInstance {
-  return defaultSCBullPlaceCardsRspInstance;
++ (SCBullGameActionRsp*) defaultInstance {
+  return defaultSCBullGameActionRspInstance;
 }
-- (SCBullPlaceCardsRsp*) defaultInstance {
-  return defaultSCBullPlaceCardsRspInstance;
+- (SCBullGameActionRsp*) defaultInstance {
+  return defaultSCBullGameActionRspInstance;
 }
 - (BOOL) isInitialized {
   if (!self.hasEErrCode) {
@@ -13421,35 +13421,35 @@ static SCBullPlaceCardsRsp* defaultSCBullPlaceCardsRspInstance = nil;
   memoizedSerializedSize = size_;
   return size_;
 }
-+ (SCBullPlaceCardsRsp*) parseFromData:(NSData*) data {
-  return (SCBullPlaceCardsRsp*)[[[SCBullPlaceCardsRsp builder] mergeFromData:data] build];
++ (SCBullGameActionRsp*) parseFromData:(NSData*) data {
+  return (SCBullGameActionRsp*)[[[SCBullGameActionRsp builder] mergeFromData:data] build];
 }
-+ (SCBullPlaceCardsRsp*) parseFromData:(NSData*) data extensionRegistry:(PBExtensionRegistry*) extensionRegistry {
-  return (SCBullPlaceCardsRsp*)[[[SCBullPlaceCardsRsp builder] mergeFromData:data extensionRegistry:extensionRegistry] build];
++ (SCBullGameActionRsp*) parseFromData:(NSData*) data extensionRegistry:(PBExtensionRegistry*) extensionRegistry {
+  return (SCBullGameActionRsp*)[[[SCBullGameActionRsp builder] mergeFromData:data extensionRegistry:extensionRegistry] build];
 }
-+ (SCBullPlaceCardsRsp*) parseFromInputStream:(NSInputStream*) input {
-  return (SCBullPlaceCardsRsp*)[[[SCBullPlaceCardsRsp builder] mergeFromInputStream:input] build];
++ (SCBullGameActionRsp*) parseFromInputStream:(NSInputStream*) input {
+  return (SCBullGameActionRsp*)[[[SCBullGameActionRsp builder] mergeFromInputStream:input] build];
 }
-+ (SCBullPlaceCardsRsp*) parseFromInputStream:(NSInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry {
-  return (SCBullPlaceCardsRsp*)[[[SCBullPlaceCardsRsp builder] mergeFromInputStream:input extensionRegistry:extensionRegistry] build];
++ (SCBullGameActionRsp*) parseFromInputStream:(NSInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry {
+  return (SCBullGameActionRsp*)[[[SCBullGameActionRsp builder] mergeFromInputStream:input extensionRegistry:extensionRegistry] build];
 }
-+ (SCBullPlaceCardsRsp*) parseFromCodedInputStream:(PBCodedInputStream*) input {
-  return (SCBullPlaceCardsRsp*)[[[SCBullPlaceCardsRsp builder] mergeFromCodedInputStream:input] build];
++ (SCBullGameActionRsp*) parseFromCodedInputStream:(PBCodedInputStream*) input {
+  return (SCBullGameActionRsp*)[[[SCBullGameActionRsp builder] mergeFromCodedInputStream:input] build];
 }
-+ (SCBullPlaceCardsRsp*) parseFromCodedInputStream:(PBCodedInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry {
-  return (SCBullPlaceCardsRsp*)[[[SCBullPlaceCardsRsp builder] mergeFromCodedInputStream:input extensionRegistry:extensionRegistry] build];
++ (SCBullGameActionRsp*) parseFromCodedInputStream:(PBCodedInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry {
+  return (SCBullGameActionRsp*)[[[SCBullGameActionRsp builder] mergeFromCodedInputStream:input extensionRegistry:extensionRegistry] build];
 }
-+ (SCBullPlaceCardsRspBuilder*) builder {
-  return [[SCBullPlaceCardsRspBuilder alloc] init];
++ (SCBullGameActionRspBuilder*) builder {
+  return [[SCBullGameActionRspBuilder alloc] init];
 }
-+ (SCBullPlaceCardsRspBuilder*) builderWithPrototype:(SCBullPlaceCardsRsp*) prototype {
-  return [[SCBullPlaceCardsRsp builder] mergeFrom:prototype];
++ (SCBullGameActionRspBuilder*) builderWithPrototype:(SCBullGameActionRsp*) prototype {
+  return [[SCBullGameActionRsp builder] mergeFrom:prototype];
 }
-- (SCBullPlaceCardsRspBuilder*) builder {
-  return [SCBullPlaceCardsRsp builder];
+- (SCBullGameActionRspBuilder*) builder {
+  return [SCBullGameActionRsp builder];
 }
-- (SCBullPlaceCardsRspBuilder*) toBuilder {
-  return [SCBullPlaceCardsRsp builderWithPrototype:self];
+- (SCBullGameActionRspBuilder*) toBuilder {
+  return [SCBullGameActionRsp builderWithPrototype:self];
 }
 - (void) writeDescriptionTo:(NSMutableString*) output withIndent:(NSString*) indent {
   if (self.hasEErrCode) {
@@ -13467,10 +13467,10 @@ static SCBullPlaceCardsRsp* defaultSCBullPlaceCardsRspInstance = nil;
   if (other == self) {
     return YES;
   }
-  if (![other isKindOfClass:[SCBullPlaceCardsRsp class]]) {
+  if (![other isKindOfClass:[SCBullGameActionRsp class]]) {
     return NO;
   }
-  SCBullPlaceCardsRsp *otherMessage = other;
+  SCBullGameActionRsp *otherMessage = other;
   return
       self.hasEErrCode == otherMessage.hasEErrCode &&
       (!self.hasEErrCode || self.eErrCode == otherMessage.eErrCode) &&
@@ -13496,42 +13496,42 @@ static SCBullPlaceCardsRsp* defaultSCBullPlaceCardsRspInstance = nil;
 }
 @end
 
-@interface SCBullPlaceCardsRspBuilder()
-@property (strong) SCBullPlaceCardsRsp* result;
+@interface SCBullGameActionRspBuilder()
+@property (strong) SCBullGameActionRsp* result;
 @end
 
-@implementation SCBullPlaceCardsRspBuilder
+@implementation SCBullGameActionRspBuilder
 @synthesize result;
 - (id) init {
   if ((self = [super init])) {
-    self.result = [[SCBullPlaceCardsRsp alloc] init];
+    self.result = [[SCBullGameActionRsp alloc] init];
   }
   return self;
 }
 - (PBGeneratedMessage*) internalGetResult {
   return result;
 }
-- (SCBullPlaceCardsRspBuilder*) clear {
-  self.result = [[SCBullPlaceCardsRsp alloc] init];
+- (SCBullGameActionRspBuilder*) clear {
+  self.result = [[SCBullGameActionRsp alloc] init];
   return self;
 }
-- (SCBullPlaceCardsRspBuilder*) clone {
-  return [SCBullPlaceCardsRsp builderWithPrototype:result];
+- (SCBullGameActionRspBuilder*) clone {
+  return [SCBullGameActionRsp builderWithPrototype:result];
 }
-- (SCBullPlaceCardsRsp*) defaultInstance {
-  return [SCBullPlaceCardsRsp defaultInstance];
+- (SCBullGameActionRsp*) defaultInstance {
+  return [SCBullGameActionRsp defaultInstance];
 }
-- (SCBullPlaceCardsRsp*) build {
+- (SCBullGameActionRsp*) build {
   [self checkInitialized];
   return [self buildPartial];
 }
-- (SCBullPlaceCardsRsp*) buildPartial {
-  SCBullPlaceCardsRsp* returnMe = result;
+- (SCBullGameActionRsp*) buildPartial {
+  SCBullGameActionRsp* returnMe = result;
   self.result = nil;
   return returnMe;
 }
-- (SCBullPlaceCardsRspBuilder*) mergeFrom:(SCBullPlaceCardsRsp*) other {
-  if (other == [SCBullPlaceCardsRsp defaultInstance]) {
+- (SCBullGameActionRspBuilder*) mergeFrom:(SCBullGameActionRsp*) other {
+  if (other == [SCBullGameActionRsp defaultInstance]) {
     return self;
   }
   if (other.hasEErrCode) {
@@ -13546,10 +13546,10 @@ static SCBullPlaceCardsRsp* defaultSCBullPlaceCardsRspInstance = nil;
   [self mergeUnknownFields:other.unknownFields];
   return self;
 }
-- (SCBullPlaceCardsRspBuilder*) mergeFromCodedInputStream:(PBCodedInputStream*) input {
+- (SCBullGameActionRspBuilder*) mergeFromCodedInputStream:(PBCodedInputStream*) input {
   return [self mergeFromCodedInputStream:input extensionRegistry:[PBExtensionRegistry emptyRegistry]];
 }
-- (SCBullPlaceCardsRspBuilder*) mergeFromCodedInputStream:(PBCodedInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry {
+- (SCBullGameActionRspBuilder*) mergeFromCodedInputStream:(PBCodedInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry {
   PBUnknownFieldSetBuilder* unknownFields = [PBUnknownFieldSet builderWithUnknownFields:self.unknownFields];
   while (YES) {
     SInt32 tag = [input readTag];
@@ -13590,12 +13590,12 @@ static SCBullPlaceCardsRsp* defaultSCBullPlaceCardsRspInstance = nil;
 - (ERROR_CODE_TYPE) eErrCode {
   return result.eErrCode;
 }
-- (SCBullPlaceCardsRspBuilder*) setEErrCode:(ERROR_CODE_TYPE) value {
+- (SCBullGameActionRspBuilder*) setEErrCode:(ERROR_CODE_TYPE) value {
   result.hasEErrCode = YES;
   result.eErrCode = value;
   return self;
 }
-- (SCBullPlaceCardsRspBuilder*) clearEErrCode {
+- (SCBullGameActionRspBuilder*) clearEErrCode {
   result.hasEErrCode = NO;
   result.eErrCode = ERROR_CODE_TYPEErrorCodeTypeSuccess;
   return self;
@@ -13606,12 +13606,12 @@ static SCBullPlaceCardsRsp* defaultSCBullPlaceCardsRspInstance = nil;
 - (SInt64) lRoomId {
   return result.lRoomId;
 }
-- (SCBullPlaceCardsRspBuilder*) setLRoomId:(SInt64) value {
+- (SCBullGameActionRspBuilder*) setLRoomId:(SInt64) value {
   result.hasLRoomId = YES;
   result.lRoomId = value;
   return self;
 }
-- (SCBullPlaceCardsRspBuilder*) clearLRoomId {
+- (SCBullGameActionRspBuilder*) clearLRoomId {
   result.hasLRoomId = NO;
   result.lRoomId = 0L;
   return self;
@@ -13622,12 +13622,12 @@ static SCBullPlaceCardsRsp* defaultSCBullPlaceCardsRspInstance = nil;
 - (SInt64) lBettingId {
   return result.lBettingId;
 }
-- (SCBullPlaceCardsRspBuilder*) setLBettingId:(SInt64) value {
+- (SCBullGameActionRspBuilder*) setLBettingId:(SInt64) value {
   result.hasLBettingId = YES;
   result.lBettingId = value;
   return self;
 }
-- (SCBullPlaceCardsRspBuilder*) clearLBettingId {
+- (SCBullGameActionRspBuilder*) clearLBettingId {
   result.hasLBettingId = NO;
   result.lBettingId = 0L;
   return self;

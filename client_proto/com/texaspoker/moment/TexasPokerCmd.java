@@ -1826,9 +1826,9 @@ public final class TexasPokerCmd {
      */
     Cmd_CSBullForceStandup(372, 386),
     /**
-     * <code>Cmd_CSBullPlaceCards = 387;</code>
+     * <code>Cmd_CSBullGameAction = 387;</code>
      */
-    Cmd_CSBullPlaceCards(373, 387),
+    Cmd_CSBullGameAction(373, 387),
     /**
      * <code>Cmd_CSBullUseDelayItem = 388;</code>
      */
@@ -3786,9 +3786,9 @@ public final class TexasPokerCmd {
      */
     Cmd_SCBullForceStandupRsp(775, 10386),
     /**
-     * <code>Cmd_SCBullPlaceCardsRsp = 10387;</code>
+     * <code>Cmd_SCBullGameActionRsp = 10387;</code>
      */
-    Cmd_SCBullPlaceCardsRsp(776, 10387),
+    Cmd_SCBullGameActionRsp(776, 10387),
     /**
      * <code>Cmd_SCBullUseDelayItemRsp = 10388;</code>
      */
@@ -6036,9 +6036,9 @@ public final class TexasPokerCmd {
      */
     public static final int Cmd_CSBullForceStandup_VALUE = 386;
     /**
-     * <code>Cmd_CSBullPlaceCards = 387;</code>
+     * <code>Cmd_CSBullGameAction = 387;</code>
      */
-    public static final int Cmd_CSBullPlaceCards_VALUE = 387;
+    public static final int Cmd_CSBullGameAction_VALUE = 387;
     /**
      * <code>Cmd_CSBullUseDelayItem = 388;</code>
      */
@@ -7996,9 +7996,9 @@ public final class TexasPokerCmd {
      */
     public static final int Cmd_SCBullForceStandupRsp_VALUE = 10386;
     /**
-     * <code>Cmd_SCBullPlaceCardsRsp = 10387;</code>
+     * <code>Cmd_SCBullGameActionRsp = 10387;</code>
      */
-    public static final int Cmd_SCBullPlaceCardsRsp_VALUE = 10387;
+    public static final int Cmd_SCBullGameActionRsp_VALUE = 10387;
     /**
      * <code>Cmd_SCBullUseDelayItemRsp = 10388;</code>
      */
@@ -8810,7 +8810,7 @@ public final class TexasPokerCmd {
         case 384: return Cmd_CSBullBuyBuyIn;
         case 385: return Cmd_CSBullBuyinAction;
         case 386: return Cmd_CSBullForceStandup;
-        case 387: return Cmd_CSBullPlaceCards;
+        case 387: return Cmd_CSBullGameAction;
         case 388: return Cmd_CSBullUseDelayItem;
         case 389: return Cmd_CSCancelBullGame;
         case 390: return Cmd_CSCancelDelegateBullGameRoom;
@@ -9213,7 +9213,7 @@ public final class TexasPokerCmd {
         case 10384: return Cmd_SCBullBuyBuyInRsp;
         case 10385: return Cmd_SCBullBuyinActionRsp;
         case 10386: return Cmd_SCBullForceStandupRsp;
-        case 10387: return Cmd_SCBullPlaceCardsRsp;
+        case 10387: return Cmd_SCBullGameActionRsp;
         case 10388: return Cmd_SCBullUseDelayItemRsp;
         case 10389: return Cmd_SCCancelBullGameRsp;
         case 10390: return Cmd_SCCancelDelegateBullGameRoomRsp;
@@ -9612,7 +9612,7 @@ public final class TexasPokerCmd {
       "d_CSCallBank\020\376\002\022\031\n\024Cmd_CSCancelCallBank\020",
       "\377\002\022\027\n\022Cmd_CSBullBuyBuyIn\020\200\003\022\032\n\025Cmd_CSBul" +
       "lBuyinAction\020\201\003\022\033\n\026Cmd_CSBullForceStandu" +
-      "p\020\202\003\022\031\n\024Cmd_CSBullPlaceCards\020\203\003\022\033\n\026Cmd_C" +
+      "p\020\202\003\022\031\n\024Cmd_CSBullGameAction\020\203\003\022\033\n\026Cmd_C" +
       "SBullUseDelayItem\020\204\003\022\031\n\024Cmd_CSCancelBull" +
       "Game\020\205\003\022%\n Cmd_CSCancelDelegateBullGameR" +
       "oom\020\206\003\022\035\n\030Cmd_CSCreateBullGameRoom\020\207\003\022\"\n" +
@@ -9938,7 +9938,7 @@ public final class TexasPokerCmd {
       "llBankRsp\020\216Q\022\034\n\027Cmd_SCCancelCallBankRsp\020" +
       "\217Q\022\032\n\025Cmd_SCBullBuyBuyInRsp\020\220Q\022\035\n\030Cmd_SC" +
       "BullBuyinActionRsp\020\221Q\022\036\n\031Cmd_SCBullForce" +
-      "StandupRsp\020\222Q\022\034\n\027Cmd_SCBullPlaceCardsRsp" +
+      "StandupRsp\020\222Q\022\034\n\027Cmd_SCBullGameActionRsp" +
       "\020\223Q\022\036\n\031Cmd_SCBullUseDelayItemRsp\020\224Q\022\034\n\027C",
       "md_SCCancelBullGameRsp\020\225Q\022(\n#Cmd_SCCance" +
       "lDelegateBullGameRoomRsp\020\226Q\022 \n\033Cmd_SCCre" +

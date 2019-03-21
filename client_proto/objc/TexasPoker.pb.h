@@ -20638,6 +20638,7 @@ BOOL INSURANCE_STATUSIsValidValue(INSURANCE_STATUS value);
   BOOL hasEErrCode_:1;
   SInt64 lGameRoomId;
   ERROR_CODE_TYPE eErrCode;
+  PBAppendableArray * lClubIdArray;
   NSMutableArray * vClubBaseInfosArray;
   NSMutableArray * vUserClubCreditCoinsArray;
 }
@@ -20647,8 +20648,10 @@ BOOL INSURANCE_STATUSIsValidValue(INSURANCE_STATUS value);
 @property (readonly) SInt64 lGameRoomId;
 @property (readonly, strong) NSArray * vClubBaseInfos;
 @property (readonly, strong) NSArray * vUserClubCreditCoins;
+@property (readonly, strong) PBArray * lClubId;
 - (ClubBaseInfo*)vClubBaseInfosAtIndex:(NSUInteger)index;
 - (UserClubCreditCoin*)vUserClubCreditCoinsAtIndex:(NSUInteger)index;
+- (SInt64)lClubIdAtIndex:(NSUInteger)index;
 
 + (SCGetGameRoomLeagueClubsRsp*) defaultInstance;
 - (SCGetGameRoomLeagueClubsRsp*) defaultInstance;
@@ -20706,6 +20709,13 @@ BOOL INSURANCE_STATUSIsValidValue(INSURANCE_STATUS value);
 - (SCGetGameRoomLeagueClubsRspBuilder *)addVUserClubCreditCoins:(UserClubCreditCoin*)value;
 - (SCGetGameRoomLeagueClubsRspBuilder *)setVUserClubCreditCoinsArray:(NSArray *)array;
 - (SCGetGameRoomLeagueClubsRspBuilder *)clearVUserClubCreditCoins;
+
+- (PBAppendableArray *)lClubId;
+- (SInt64)lClubIdAtIndex:(NSUInteger)index;
+- (SCGetGameRoomLeagueClubsRspBuilder *)addLClubId:(SInt64)value;
+- (SCGetGameRoomLeagueClubsRspBuilder *)setLClubIdArray:(NSArray *)array;
+- (SCGetGameRoomLeagueClubsRspBuilder *)setLClubIdValues:(const SInt64 *)values count:(NSUInteger)count;
+- (SCGetGameRoomLeagueClubsRspBuilder *)clearLClubId;
 @end
 
 @interface CSSetGameThinkingInterval : PBGeneratedMessage {
