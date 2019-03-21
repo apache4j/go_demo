@@ -199,6 +199,7 @@ message SCGetUserInfoV4Rsp
     optional int32 bRemark = 3;                     // 是需要备注
     optional int64 lGameRoomID = 4;                 // 牌局的id
     optional int32 lDistance = 5;                   // 玩家的距离
+    optional int32 bEnableManagerOptions = 6;       // 请求者是否对目标用户具有管理员权限
 };
 
 //背包道具的基本信息

@@ -316,7 +316,7 @@ message SCEndUpBullGameRsp {
 };
 
 // BULL游戏动作
-message CSBullPlaceCards {
+message CSBullGameAction {
     required int64 uuid = 1;
     required BULL_GAME_ACT_TYPE eGameActType = 2;                   // 玩家动作类型（抢庄,下注,摆牌）
     repeated int32 vCards = 3;                                      // 玩家个人牌面信息
@@ -325,7 +325,7 @@ message CSBullPlaceCards {
     optional int32 lMultiple = 6;                                   // 抢庄或下注的倍数
 };
 
-message SCBullPlaceCardsRsp {
+message SCBullGameActionRsp {
     required ERROR_CODE_TYPE eErrCode = 1;
     optional int64 lRoomId = 2;
     optional int64 lBettingId = 3;
