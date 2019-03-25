@@ -16,6 +16,7 @@ message BullGameRoomInfo {
     optional int32 bStateChange = 4;                                      // 判断这个push是否改变了房间的游戏状态
     optional int64 lGameHandId = 5;                                       // 每手游戏的 ID
     repeated int64 vKickedUserIds = 6;                                    // 被禁止的玩家 ID 列表
+    optional int64 iChangeCardOrder = 7;                                  // 每手所有玩家换牌产生的费用总和
 };
 
 // BULL游戏基本状态
@@ -137,9 +138,13 @@ message BullUserGameInfoNet {
     optional int32 iDelayCost = 21;                         // 玩家使用延时道具单次消耗的德扑币数量
     optional int32 iDelayTimeUnit = 22;                     // 玩家使用延时道具单次延长的摆牌时间
     optional int32 iDelayTotalTimes = 23;                   // 玩家已使用延时道具总次数
-    optional int32 bInForcedBuyIn = 24;                     // 玩家是否处于不足最低入局分而补分的状态
-    optional int64 lForcedBuyInEnterTime = 25;              // 玩家进入不足最低入局分而补分的时间
-    optional int64 lActionMultiple = 26;                    // 玩家抢庄或下注倍数，可结合游戏及玩家状态于前端展示
+    optional int64 lActionMultiple = 24;                    // 玩家抢庄倍数或下注筹码，可结合游戏及玩家状态于前端展示
+    optional int32 bLastPlayer = 25;                        // 上一局是否为闲家,默认0不是
+    optional int32 bLastVictory = 26;                       // 上一局是否胜利,默认0不是
+    optional int32 bLastPushBet = 27;                       // 上一局是否操作推注,默认0不是
+    optional int64 bLastVictoryMultiple = 28;               // 上一局赢的筹码数
+    optional int32 bCurrentHighestDealerFail = 29;          // 是否当前手以最高倍数抢庄失败,默认0不是
+
 };
 
 // BULL玩家游戏状态
@@ -154,18 +159,19 @@ enum BULL_USER_GAME_STATE {
 message CSCreateQuickBullGameRoom {
     required int64 uuid = 1;
     required string sRoomName = 2;                              // 房间名称
-    optional int64 lPoint = 3;                                  // 分值，分值x倍数x100=固定带入量
-    optional int64 lBuyInMultiple = 4;                          // 带入倍数，分值x带入倍数x100=固定带入量
-    optional int64 lMinimumToContinue = 5;                      // 最低入局分
-    optional int64 lRoomTimeLimit = 6;                          // 牌局时间上限，秒
-    optional int32 iRoomSeats = 7;                              // 座位数
-    optional int32 iPlacingTimeUpperLimit = 8;                  // 摆牌时间上限
-    optional int32 bEnableJoker = 9;                            // 是否开启癞子模式
-    optional int32 bBuyinControl = 10;                          // 是否开启控制玩家带入
-    optional int32 bIpLimit = 11;                               // 是否开启 IP 限制
-    optional int32 bGpsLimit = 12;                              // 是否开启 GPS 限制
-    optional int32 bEnableExitAnytime = 13;                     // 是否开启提前退出功能
-    optional int32 lBottomNote = 14;                            // 底注
+    optional int64 lPoint = 3;                                  // 底分,最小下注额
+    optional int64 lBuyInMultiple = 4;                          // 最小携带,n倍的底分
+    optional BULL_PROGRESSIVE_MODE eBullProgressiveMode = 5;    // 游戏类型
+    optional int32 bAllowChangeCard = 6;                        // 是否允许换牌 默认0不允许
+    optional int64 lRoomTimeLimit = 7;                          // 牌局时间上限，秒
+    optional int32 iRoomSeats = 8;                              // 座位数
+    optional int32 iPlacingTimeUpperLimit = 9;                  // 摆牌轮时间上限
+    optional int32 iCallDealerTimeUpperLimit = 10;              // 抢庄轮时间上限
+    optional int32 iBettingTimeUpperLimit = 11;                 // 下注轮时间上限
+    optional int32 bBuyinControl = 12;                          // 是否开启控制玩家带入
+    optional int32 bIpLimit = 13;                               // 是否开启 IP 限制
+    optional int32 bGpsLimit = 14;                              // 是否开启 GPS 限制
+    optional int32 iPushBetMultiple = 15;                       // 可推注倍数
 };
 
 message SCCreateQuickBullGameRoomRsp {
@@ -199,20 +205,21 @@ message CSCreateBullGameRoom {
     required int64 uuid = 1;
     required string sRoomName = 2;                              // 房间名称
     optional int64 lChatRoomId = 3;                             // 房间来源的群组 ID
-    optional int64 lPoint = 4;                                  // 分值
-    optional int64 lBuyInMultiple = 5;                          // 带入倍数
-    optional int64 lMinimumToContinue = 6;                      // 最低入局分
-    optional int64 lRoomTimeLimit = 7;                          // 牌局时间上限，秒
-    optional int32 iRoomSeats = 8;                              // 座位数
-    optional int32 iPlacingTimeUpperLimit = 9;                  // 摆牌时间上限
-    optional int32 bEnableJoker = 10;                           // 是否开启癞子模式
-    optional int32 bBuyinControl = 11;                          // 是否开启控制玩家带入
-    optional int32 bIpLimit = 12;                               // 是否开启 IP 限制
-    optional int32 bGpsLimit = 13;                              // 是否开启 GPS 限制
-    optional int64 lSyncedLeagueId = 14;                        // 本字段请赋值 0 代表不同步到联盟，或赋值待同步的联盟 ID 代表同步到联盟
-    optional CREATE_ROOM_TYPE eCreateRoomType = 15;             // 是由那种类型的聊天室创建的牌局
-    optional int32 bEnableExitAnytime = 16;                     // 是否开启提前退出功能
-    optional int32 lBottomNote = 17;                            // 底注
+    optional int64 lPoint = 4;                                  // 底分,最小下注额
+    optional int64 lBuyInMultiple = 5;                          // 最小携带,n倍的底分
+    optional BULL_PROGRESSIVE_MODE eBullProgressiveMode = 6;    // 游戏类型
+    optional int32 bAllowChangeCard = 7;                        // 是否允许换牌 默认0不允许
+    optional int64 lRoomTimeLimit = 8;                          // 牌局时间上限，秒
+    optional int32 iRoomSeats = 9;                              // 座位数
+    optional int32 iPlacingTimeUpperLimit = 10;                 // 摆牌轮时间上限
+    optional int32 iCallDealerTimeUpperLimit = 11;              // 抢庄轮时间上限
+    optional int32 iBettingTimeUpperLimit = 12;                 // 下注轮时间上限
+    optional int32 bBuyinControl = 13;                          // 是否开启控制玩家带入
+    optional int32 bIpLimit = 14;                               // 是否开启 IP 限制
+    optional int32 bGpsLimit = 15;                              // 是否开启 GPS 限制
+    optional int64 lSyncedLeagueId = 16;                        // 本字段请赋值 0 代表不同步到联盟，或赋值待同步的联盟 ID 代表同步到联盟
+    optional CREATE_ROOM_TYPE eCreateRoomType = 17;             // 是由那种类型的聊天室创建的牌局
+    optional int32 iPushBetMultiple = 18;                       // 可推注倍数
 };
 
 // 创建BULL房间回包
@@ -322,13 +329,29 @@ message CSBullGameAction {
     repeated int32 vCards = 3;                                      // 玩家个人牌面信息
     required int64 lRoomId = 4;
     optional int64 lBettingId = 5;
-    optional int32 lMultiple = 6;                                   // 抢庄或下注的倍数
+    optional int32 lMultiple = 6;                                   // 抢庄倍数或下注筹码量
+    optional int32 bPushBet = 7;                                    // 是否为推注,默认0不是
+    optional int32 bDoubleBet = 8;                                  // 是否下注加倍,默认0不是
 };
 
 message SCBullGameActionRsp {
     required ERROR_CODE_TYPE eErrCode = 1;
     optional int64 lRoomId = 2;
     optional int64 lBettingId = 3;
+};
+
+// 玩家换牌
+message CSBullChangeCard {
+    required int64 uuid = 1;
+    required int64 lRoomId = 2;
+    optional int64 lBettingId = 3;
+};
+
+message SCBullChangeCardRsp {
+    required ERROR_CODE_TYPE eErrCode = 1;
+    optional int64 lRoomId = 2;
+    optional int64 lBettingId = 3;
+    optional int32 iCard = 4;                    // 系统下发的牌
 };
 
 // 玩家游戏动作

@@ -211,13 +211,29 @@ message BullPlaceCardsRequest {
     required int64 lBullGameRoomId = 3;
     optional int64 lBettingId = 4;
     required BULL_GAME_ACT_TYPE eGameActType = 5;                   // 玩家动作类型（抢庄,下注,摆牌）
-    optional int32 lMultiple = 6;                                   // 抢庄或下注的倍数
+    optional int32 lMultiple = 6;                                   // 抢庄倍数或下注筹码量
+    optional int32 bPushBet = 7;                                    // 是否为推注,默认0不是
+    optional int32 bDoubleBet = 8;                                  // 是否下注加倍,默认0不是
 };
 
 message BullPlaceCardsResponse {
     required ERROR_CODE_TYPE eErrCode = 1;
     optional int64 lBullGameRoomId = 2;
     optional int64 lBettingId = 3;
+};
+
+// 玩家换牌
+message BullChangeCardRequest {
+    required int64 uuid = 1;
+    required int64 lRoomId = 2;
+    optional int64 lBettingId = 3;
+};
+
+message BullChangeCardResponse {
+    required ERROR_CODE_TYPE eErrCode = 1;
+    optional int64 lRoomId = 2;
+    optional int64 lBettingId = 3;
+    optional int32 iCard = 4;                    // 系统下发的牌
 };
 
 // 获取快速房间信息
@@ -371,6 +387,7 @@ service BullGameService {
     rpc endUpBullGame(EndUpBullGameRequest) returns (EndUpBullGameResponse);
 
     rpc bullPlaceCards(BullPlaceCardsRequest) returns (BullPlaceCardsResponse);
+    rpc bullChangeCard(BullChangeCardRequest) returns (BullChangeCardResponse);
 
     rpc getBullQuickGameRoomInfo(GetBullQuickGameRoomInfoRequest) returns (GetBullQuickGameRoomInfoResponse);
     rpc getBullGameRoomInfo(GetBullGameRoomInfoRequest) returns (GetBullGameRoomInfoResponse);
