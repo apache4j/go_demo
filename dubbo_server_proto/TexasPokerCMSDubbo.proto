@@ -909,6 +909,21 @@ message SetCreditClubDrawRatioResponse {
     required int32 iErrorCode=1;                  //命令是否成功 0 成功 1 不成功
 }
 
+
+//联盟保险交接设置
+message SetCMSLeagueInsHandsRequest{
+    required int64 lUuid=1;                                         //用户UUID
+    required int64 lLeagueID =2;    
+    optional double dInsHandsNum =3;                                 //-1 为不修改
+
+}
+message SetCMSLeagueInsHandsResponse{
+    required int32 iErrorCode = 1;                                   //成功码 0成功                                       
+}
+
+
+
+
 //////////////////////////////////
 //增俱乐部联盟币
 //////////////////////////////////
@@ -1240,6 +1255,7 @@ service CMSService {
     rpc acceptApplyCreditCoin(AcceptApplyCreditCoinRequest) returns(AcceptApplyCreditCoinResponse);
     rpc denyApplyCreditCoin(DenyApplyCreditCoinRequest) returns(DenyApplyCreditCoinResponse);
     rpc updateCMSCreditUserFrozen(UpdateCMSCreditUserFrozenRequest) returns(UpdateCMSCreditUserFrozenResponse);
+    rpc setCMSLeagueInsHands(SetCMSLeagueInsHandsRequest) returns(SetCMSLeagueInsHandsResponse);
 }
 
 option java_generic_services = true;
