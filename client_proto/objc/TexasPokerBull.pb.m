@@ -86,6 +86,7 @@ BOOL BULL_GAME_ACT_TYPEIsValidValue(BULL_GAME_ACT_TYPE value) {
 @property SInt32 bStateChange;
 @property SInt64 lGameHandId;
 @property (strong) PBAppendableArray * vKickedUserIdsArray;
+@property SInt64 iChangeCardOrder;
 @end
 
 @implementation BullGameRoomInfo
@@ -122,12 +123,20 @@ BOOL BULL_GAME_ACT_TYPEIsValidValue(BULL_GAME_ACT_TYPE value) {
 @synthesize lGameHandId;
 @synthesize vKickedUserIdsArray;
 @dynamic vKickedUserIds;
+- (BOOL) hasIChangeCardOrder {
+  return !!hasIChangeCardOrder_;
+}
+- (void) setHasIChangeCardOrder:(BOOL) value_ {
+  hasIChangeCardOrder_ = !!value_;
+}
+@synthesize iChangeCardOrder;
 - (id) init {
   if ((self = [super init])) {
     self.stBullGameRoomBaseInfo = [BullGameRoomBaseInfo defaultInstance];
     self.eBullRoomGameState = BULL_ROOM_GAME_STATEBullRoomGameStateGameWait;
     self.bStateChange = 0;
     self.lGameHandId = 0L;
+    self.iChangeCardOrder = 0L;
   }
   return self;
 }
@@ -198,6 +207,9 @@ static BullGameRoomInfo* defaultBullGameRoomInfoInstance = nil;
       [output writeInt64:6 value:values[i]];
     }
   }
+  if (self.hasIChangeCardOrder) {
+    [output writeInt64:7 value:self.iChangeCardOrder];
+  }
   [self.unknownFields writeToCodedOutputStream:output];
 }
 - (SInt32) serializedSize {
@@ -231,6 +243,9 @@ static BullGameRoomInfo* defaultBullGameRoomInfoInstance = nil;
     }
     size_ += dataSize;
     size_ += (SInt32)(1 * count);
+  }
+  if (self.hasIChangeCardOrder) {
+    size_ += computeInt64Size(7, self.iChangeCardOrder);
   }
   size_ += self.unknownFields.serializedSize;
   memoizedSerializedSize = size_;
@@ -291,6 +306,9 @@ static BullGameRoomInfo* defaultBullGameRoomInfoInstance = nil;
   [self.vKickedUserIdsArray enumerateObjectsUsingBlock:^(id obj, NSUInteger idx, BOOL *stop) {
     [output appendFormat:@"%@%@: %@\n", indent, @"vKickedUserIds", obj];
   }];
+  if (self.hasIChangeCardOrder) {
+    [output appendFormat:@"%@%@: %@\n", indent, @"iChangeCardOrder", [NSNumber numberWithLongLong:self.iChangeCardOrder]];
+  }
   [self.unknownFields writeDescriptionTo:output withIndent:indent];
 }
 - (BOOL) isEqual:(id)other {
@@ -312,6 +330,8 @@ static BullGameRoomInfo* defaultBullGameRoomInfoInstance = nil;
       self.hasLGameHandId == otherMessage.hasLGameHandId &&
       (!self.hasLGameHandId || self.lGameHandId == otherMessage.lGameHandId) &&
       [self.vKickedUserIdsArray isEqualToArray:otherMessage.vKickedUserIdsArray] &&
+      self.hasIChangeCardOrder == otherMessage.hasIChangeCardOrder &&
+      (!self.hasIChangeCardOrder || self.iChangeCardOrder == otherMessage.iChangeCardOrder) &&
       (self.unknownFields == otherMessage.unknownFields || (self.unknownFields != nil && [self.unknownFields isEqual:otherMessage.unknownFields]));
 }
 - (NSUInteger) hash {
@@ -334,6 +354,9 @@ static BullGameRoomInfo* defaultBullGameRoomInfoInstance = nil;
   [self.vKickedUserIdsArray enumerateObjectsUsingBlock:^(id obj, NSUInteger idx, BOOL *stop) {
     hashCode = hashCode * 31 + [obj longValue];
   }];
+  if (self.hasIChangeCardOrder) {
+    hashCode = hashCode * 31 + [[NSNumber numberWithLongLong:self.iChangeCardOrder] hash];
+  }
   hashCode = hashCode * 31 + [self.unknownFields hash];
   return hashCode;
 }
@@ -403,6 +426,9 @@ static BullGameRoomInfo* defaultBullGameRoomInfoInstance = nil;
       [result.vKickedUserIdsArray appendArray:other.vKickedUserIdsArray];
     }
   }
+  if (other.hasIChangeCardOrder) {
+    [self setIChangeCardOrder:other.iChangeCardOrder];
+  }
   [self mergeUnknownFields:other.unknownFields];
   return self;
 }
@@ -458,6 +484,10 @@ static BullGameRoomInfo* defaultBullGameRoomInfoInstance = nil;
       }
       case 48: {
         [self addVKickedUserIds:[input readInt64]];
+        break;
+      }
+      case 56: {
+        [self setIChangeCardOrder:[input readInt64]];
         break;
       }
     }
@@ -585,6 +615,22 @@ static BullGameRoomInfo* defaultBullGameRoomInfoInstance = nil;
 }
 - (BullGameRoomInfoBuilder *)clearVKickedUserIds {
   result.vKickedUserIdsArray = nil;
+  return self;
+}
+- (BOOL) hasIChangeCardOrder {
+  return result.hasIChangeCardOrder;
+}
+- (SInt64) iChangeCardOrder {
+  return result.iChangeCardOrder;
+}
+- (BullGameRoomInfoBuilder*) setIChangeCardOrder:(SInt64) value {
+  result.hasIChangeCardOrder = YES;
+  result.iChangeCardOrder = value;
+  return self;
+}
+- (BullGameRoomInfoBuilder*) clearIChangeCardOrder {
+  result.hasIChangeCardOrder = NO;
+  result.iChangeCardOrder = 0L;
   return self;
 }
 @end
@@ -3588,9 +3634,12 @@ static PokerBullHandSaveInfo* defaultPokerBullHandSaveInfoInstance = nil;
 @property SInt32 iDelayCost;
 @property SInt32 iDelayTimeUnit;
 @property SInt32 iDelayTotalTimes;
-@property SInt32 bInForcedBuyIn;
-@property SInt64 lForcedBuyInEnterTime;
 @property SInt64 lActionMultiple;
+@property SInt32 bLastPlayer;
+@property SInt32 bLastVictory;
+@property SInt32 bLastPushBet;
+@property SInt64 bLastVictoryMultiple;
+@property SInt32 bCurrentHighestDealerFail;
 @end
 
 @implementation BullUserGameInfoNet
@@ -3746,20 +3795,6 @@ static PokerBullHandSaveInfo* defaultPokerBullHandSaveInfoInstance = nil;
   hasIDelayTotalTimes_ = !!value_;
 }
 @synthesize iDelayTotalTimes;
-- (BOOL) hasBInForcedBuyIn {
-  return !!hasBInForcedBuyIn_;
-}
-- (void) setHasBInForcedBuyIn:(BOOL) value_ {
-  hasBInForcedBuyIn_ = !!value_;
-}
-@synthesize bInForcedBuyIn;
-- (BOOL) hasLForcedBuyInEnterTime {
-  return !!hasLForcedBuyInEnterTime_;
-}
-- (void) setHasLForcedBuyInEnterTime:(BOOL) value_ {
-  hasLForcedBuyInEnterTime_ = !!value_;
-}
-@synthesize lForcedBuyInEnterTime;
 - (BOOL) hasLActionMultiple {
   return !!hasLActionMultiple_;
 }
@@ -3767,6 +3802,41 @@ static PokerBullHandSaveInfo* defaultPokerBullHandSaveInfoInstance = nil;
   hasLActionMultiple_ = !!value_;
 }
 @synthesize lActionMultiple;
+- (BOOL) hasBLastPlayer {
+  return !!hasBLastPlayer_;
+}
+- (void) setHasBLastPlayer:(BOOL) value_ {
+  hasBLastPlayer_ = !!value_;
+}
+@synthesize bLastPlayer;
+- (BOOL) hasBLastVictory {
+  return !!hasBLastVictory_;
+}
+- (void) setHasBLastVictory:(BOOL) value_ {
+  hasBLastVictory_ = !!value_;
+}
+@synthesize bLastVictory;
+- (BOOL) hasBLastPushBet {
+  return !!hasBLastPushBet_;
+}
+- (void) setHasBLastPushBet:(BOOL) value_ {
+  hasBLastPushBet_ = !!value_;
+}
+@synthesize bLastPushBet;
+- (BOOL) hasBLastVictoryMultiple {
+  return !!hasBLastVictoryMultiple_;
+}
+- (void) setHasBLastVictoryMultiple:(BOOL) value_ {
+  hasBLastVictoryMultiple_ = !!value_;
+}
+@synthesize bLastVictoryMultiple;
+- (BOOL) hasBCurrentHighestDealerFail {
+  return !!hasBCurrentHighestDealerFail_;
+}
+- (void) setHasBCurrentHighestDealerFail:(BOOL) value_ {
+  hasBCurrentHighestDealerFail_ = !!value_;
+}
+@synthesize bCurrentHighestDealerFail;
 - (id) init {
   if ((self = [super init])) {
     self.stUserInfo = [UserBaseInfoNet defaultInstance];
@@ -3790,9 +3860,12 @@ static PokerBullHandSaveInfo* defaultPokerBullHandSaveInfoInstance = nil;
     self.iDelayCost = 0;
     self.iDelayTimeUnit = 0;
     self.iDelayTotalTimes = 0;
-    self.bInForcedBuyIn = 0;
-    self.lForcedBuyInEnterTime = 0L;
     self.lActionMultiple = 0L;
+    self.bLastPlayer = 0;
+    self.bLastVictory = 0;
+    self.bLastPushBet = 0;
+    self.bLastVictoryMultiple = 0L;
+    self.bCurrentHighestDealerFail = 0;
   }
   return self;
 }
@@ -3916,14 +3989,23 @@ static BullUserGameInfoNet* defaultBullUserGameInfoNetInstance = nil;
   if (self.hasIDelayTotalTimes) {
     [output writeInt32:23 value:self.iDelayTotalTimes];
   }
-  if (self.hasBInForcedBuyIn) {
-    [output writeInt32:24 value:self.bInForcedBuyIn];
-  }
-  if (self.hasLForcedBuyInEnterTime) {
-    [output writeInt64:25 value:self.lForcedBuyInEnterTime];
-  }
   if (self.hasLActionMultiple) {
-    [output writeInt64:26 value:self.lActionMultiple];
+    [output writeInt64:24 value:self.lActionMultiple];
+  }
+  if (self.hasBLastPlayer) {
+    [output writeInt32:25 value:self.bLastPlayer];
+  }
+  if (self.hasBLastVictory) {
+    [output writeInt32:26 value:self.bLastVictory];
+  }
+  if (self.hasBLastPushBet) {
+    [output writeInt32:27 value:self.bLastPushBet];
+  }
+  if (self.hasBLastVictoryMultiple) {
+    [output writeInt64:28 value:self.bLastVictoryMultiple];
+  }
+  if (self.hasBCurrentHighestDealerFail) {
+    [output writeInt32:29 value:self.bCurrentHighestDealerFail];
   }
   [self.unknownFields writeToCodedOutputStream:output];
 }
@@ -4017,14 +4099,23 @@ static BullUserGameInfoNet* defaultBullUserGameInfoNetInstance = nil;
   if (self.hasIDelayTotalTimes) {
     size_ += computeInt32Size(23, self.iDelayTotalTimes);
   }
-  if (self.hasBInForcedBuyIn) {
-    size_ += computeInt32Size(24, self.bInForcedBuyIn);
-  }
-  if (self.hasLForcedBuyInEnterTime) {
-    size_ += computeInt64Size(25, self.lForcedBuyInEnterTime);
-  }
   if (self.hasLActionMultiple) {
-    size_ += computeInt64Size(26, self.lActionMultiple);
+    size_ += computeInt64Size(24, self.lActionMultiple);
+  }
+  if (self.hasBLastPlayer) {
+    size_ += computeInt32Size(25, self.bLastPlayer);
+  }
+  if (self.hasBLastVictory) {
+    size_ += computeInt32Size(26, self.bLastVictory);
+  }
+  if (self.hasBLastPushBet) {
+    size_ += computeInt32Size(27, self.bLastPushBet);
+  }
+  if (self.hasBLastVictoryMultiple) {
+    size_ += computeInt64Size(28, self.bLastVictoryMultiple);
+  }
+  if (self.hasBCurrentHighestDealerFail) {
+    size_ += computeInt32Size(29, self.bCurrentHighestDealerFail);
   }
   size_ += self.unknownFields.serializedSize;
   memoizedSerializedSize = size_;
@@ -4136,14 +4227,23 @@ static BullUserGameInfoNet* defaultBullUserGameInfoNetInstance = nil;
   if (self.hasIDelayTotalTimes) {
     [output appendFormat:@"%@%@: %@\n", indent, @"iDelayTotalTimes", [NSNumber numberWithInteger:self.iDelayTotalTimes]];
   }
-  if (self.hasBInForcedBuyIn) {
-    [output appendFormat:@"%@%@: %@\n", indent, @"bInForcedBuyIn", [NSNumber numberWithInteger:self.bInForcedBuyIn]];
-  }
-  if (self.hasLForcedBuyInEnterTime) {
-    [output appendFormat:@"%@%@: %@\n", indent, @"lForcedBuyInEnterTime", [NSNumber numberWithLongLong:self.lForcedBuyInEnterTime]];
-  }
   if (self.hasLActionMultiple) {
     [output appendFormat:@"%@%@: %@\n", indent, @"lActionMultiple", [NSNumber numberWithLongLong:self.lActionMultiple]];
+  }
+  if (self.hasBLastPlayer) {
+    [output appendFormat:@"%@%@: %@\n", indent, @"bLastPlayer", [NSNumber numberWithInteger:self.bLastPlayer]];
+  }
+  if (self.hasBLastVictory) {
+    [output appendFormat:@"%@%@: %@\n", indent, @"bLastVictory", [NSNumber numberWithInteger:self.bLastVictory]];
+  }
+  if (self.hasBLastPushBet) {
+    [output appendFormat:@"%@%@: %@\n", indent, @"bLastPushBet", [NSNumber numberWithInteger:self.bLastPushBet]];
+  }
+  if (self.hasBLastVictoryMultiple) {
+    [output appendFormat:@"%@%@: %@\n", indent, @"bLastVictoryMultiple", [NSNumber numberWithLongLong:self.bLastVictoryMultiple]];
+  }
+  if (self.hasBCurrentHighestDealerFail) {
+    [output appendFormat:@"%@%@: %@\n", indent, @"bCurrentHighestDealerFail", [NSNumber numberWithInteger:self.bCurrentHighestDealerFail]];
   }
   [self.unknownFields writeDescriptionTo:output withIndent:indent];
 }
@@ -4200,12 +4300,18 @@ static BullUserGameInfoNet* defaultBullUserGameInfoNetInstance = nil;
       (!self.hasIDelayTimeUnit || self.iDelayTimeUnit == otherMessage.iDelayTimeUnit) &&
       self.hasIDelayTotalTimes == otherMessage.hasIDelayTotalTimes &&
       (!self.hasIDelayTotalTimes || self.iDelayTotalTimes == otherMessage.iDelayTotalTimes) &&
-      self.hasBInForcedBuyIn == otherMessage.hasBInForcedBuyIn &&
-      (!self.hasBInForcedBuyIn || self.bInForcedBuyIn == otherMessage.bInForcedBuyIn) &&
-      self.hasLForcedBuyInEnterTime == otherMessage.hasLForcedBuyInEnterTime &&
-      (!self.hasLForcedBuyInEnterTime || self.lForcedBuyInEnterTime == otherMessage.lForcedBuyInEnterTime) &&
       self.hasLActionMultiple == otherMessage.hasLActionMultiple &&
       (!self.hasLActionMultiple || self.lActionMultiple == otherMessage.lActionMultiple) &&
+      self.hasBLastPlayer == otherMessage.hasBLastPlayer &&
+      (!self.hasBLastPlayer || self.bLastPlayer == otherMessage.bLastPlayer) &&
+      self.hasBLastVictory == otherMessage.hasBLastVictory &&
+      (!self.hasBLastVictory || self.bLastVictory == otherMessage.bLastVictory) &&
+      self.hasBLastPushBet == otherMessage.hasBLastPushBet &&
+      (!self.hasBLastPushBet || self.bLastPushBet == otherMessage.bLastPushBet) &&
+      self.hasBLastVictoryMultiple == otherMessage.hasBLastVictoryMultiple &&
+      (!self.hasBLastVictoryMultiple || self.bLastVictoryMultiple == otherMessage.bLastVictoryMultiple) &&
+      self.hasBCurrentHighestDealerFail == otherMessage.hasBCurrentHighestDealerFail &&
+      (!self.hasBCurrentHighestDealerFail || self.bCurrentHighestDealerFail == otherMessage.bCurrentHighestDealerFail) &&
       (self.unknownFields == otherMessage.unknownFields || (self.unknownFields != nil && [self.unknownFields isEqual:otherMessage.unknownFields]));
 }
 - (NSUInteger) hash {
@@ -4279,14 +4385,23 @@ static BullUserGameInfoNet* defaultBullUserGameInfoNetInstance = nil;
   if (self.hasIDelayTotalTimes) {
     hashCode = hashCode * 31 + [[NSNumber numberWithInteger:self.iDelayTotalTimes] hash];
   }
-  if (self.hasBInForcedBuyIn) {
-    hashCode = hashCode * 31 + [[NSNumber numberWithInteger:self.bInForcedBuyIn] hash];
-  }
-  if (self.hasLForcedBuyInEnterTime) {
-    hashCode = hashCode * 31 + [[NSNumber numberWithLongLong:self.lForcedBuyInEnterTime] hash];
-  }
   if (self.hasLActionMultiple) {
     hashCode = hashCode * 31 + [[NSNumber numberWithLongLong:self.lActionMultiple] hash];
+  }
+  if (self.hasBLastPlayer) {
+    hashCode = hashCode * 31 + [[NSNumber numberWithInteger:self.bLastPlayer] hash];
+  }
+  if (self.hasBLastVictory) {
+    hashCode = hashCode * 31 + [[NSNumber numberWithInteger:self.bLastVictory] hash];
+  }
+  if (self.hasBLastPushBet) {
+    hashCode = hashCode * 31 + [[NSNumber numberWithInteger:self.bLastPushBet] hash];
+  }
+  if (self.hasBLastVictoryMultiple) {
+    hashCode = hashCode * 31 + [[NSNumber numberWithLongLong:self.bLastVictoryMultiple] hash];
+  }
+  if (self.hasBCurrentHighestDealerFail) {
+    hashCode = hashCode * 31 + [[NSNumber numberWithInteger:self.bCurrentHighestDealerFail] hash];
   }
   hashCode = hashCode * 31 + [self.unknownFields hash];
   return hashCode;
@@ -4408,14 +4523,23 @@ static BullUserGameInfoNet* defaultBullUserGameInfoNetInstance = nil;
   if (other.hasIDelayTotalTimes) {
     [self setIDelayTotalTimes:other.iDelayTotalTimes];
   }
-  if (other.hasBInForcedBuyIn) {
-    [self setBInForcedBuyIn:other.bInForcedBuyIn];
-  }
-  if (other.hasLForcedBuyInEnterTime) {
-    [self setLForcedBuyInEnterTime:other.lForcedBuyInEnterTime];
-  }
   if (other.hasLActionMultiple) {
     [self setLActionMultiple:other.lActionMultiple];
+  }
+  if (other.hasBLastPlayer) {
+    [self setBLastPlayer:other.bLastPlayer];
+  }
+  if (other.hasBLastVictory) {
+    [self setBLastVictory:other.bLastVictory];
+  }
+  if (other.hasBLastPushBet) {
+    [self setBLastPushBet:other.bLastPushBet];
+  }
+  if (other.hasBLastVictoryMultiple) {
+    [self setBLastVictoryMultiple:other.bLastVictoryMultiple];
+  }
+  if (other.hasBCurrentHighestDealerFail) {
+    [self setBCurrentHighestDealerFail:other.bCurrentHighestDealerFail];
   }
   [self mergeUnknownFields:other.unknownFields];
   return self;
@@ -4546,15 +4670,27 @@ static BullUserGameInfoNet* defaultBullUserGameInfoNetInstance = nil;
         break;
       }
       case 192: {
-        [self setBInForcedBuyIn:[input readInt32]];
+        [self setLActionMultiple:[input readInt64]];
         break;
       }
       case 200: {
-        [self setLForcedBuyInEnterTime:[input readInt64]];
+        [self setBLastPlayer:[input readInt32]];
         break;
       }
       case 208: {
-        [self setLActionMultiple:[input readInt64]];
+        [self setBLastVictory:[input readInt32]];
+        break;
+      }
+      case 216: {
+        [self setBLastPushBet:[input readInt32]];
+        break;
+      }
+      case 224: {
+        [self setBLastVictoryMultiple:[input readInt64]];
+        break;
+      }
+      case 232: {
+        [self setBCurrentHighestDealerFail:[input readInt32]];
         break;
       }
     }
@@ -4974,38 +5110,6 @@ static BullUserGameInfoNet* defaultBullUserGameInfoNetInstance = nil;
   result.iDelayTotalTimes = 0;
   return self;
 }
-- (BOOL) hasBInForcedBuyIn {
-  return result.hasBInForcedBuyIn;
-}
-- (SInt32) bInForcedBuyIn {
-  return result.bInForcedBuyIn;
-}
-- (BullUserGameInfoNetBuilder*) setBInForcedBuyIn:(SInt32) value {
-  result.hasBInForcedBuyIn = YES;
-  result.bInForcedBuyIn = value;
-  return self;
-}
-- (BullUserGameInfoNetBuilder*) clearBInForcedBuyIn {
-  result.hasBInForcedBuyIn = NO;
-  result.bInForcedBuyIn = 0;
-  return self;
-}
-- (BOOL) hasLForcedBuyInEnterTime {
-  return result.hasLForcedBuyInEnterTime;
-}
-- (SInt64) lForcedBuyInEnterTime {
-  return result.lForcedBuyInEnterTime;
-}
-- (BullUserGameInfoNetBuilder*) setLForcedBuyInEnterTime:(SInt64) value {
-  result.hasLForcedBuyInEnterTime = YES;
-  result.lForcedBuyInEnterTime = value;
-  return self;
-}
-- (BullUserGameInfoNetBuilder*) clearLForcedBuyInEnterTime {
-  result.hasLForcedBuyInEnterTime = NO;
-  result.lForcedBuyInEnterTime = 0L;
-  return self;
-}
 - (BOOL) hasLActionMultiple {
   return result.hasLActionMultiple;
 }
@@ -5022,6 +5126,86 @@ static BullUserGameInfoNet* defaultBullUserGameInfoNetInstance = nil;
   result.lActionMultiple = 0L;
   return self;
 }
+- (BOOL) hasBLastPlayer {
+  return result.hasBLastPlayer;
+}
+- (SInt32) bLastPlayer {
+  return result.bLastPlayer;
+}
+- (BullUserGameInfoNetBuilder*) setBLastPlayer:(SInt32) value {
+  result.hasBLastPlayer = YES;
+  result.bLastPlayer = value;
+  return self;
+}
+- (BullUserGameInfoNetBuilder*) clearBLastPlayer {
+  result.hasBLastPlayer = NO;
+  result.bLastPlayer = 0;
+  return self;
+}
+- (BOOL) hasBLastVictory {
+  return result.hasBLastVictory;
+}
+- (SInt32) bLastVictory {
+  return result.bLastVictory;
+}
+- (BullUserGameInfoNetBuilder*) setBLastVictory:(SInt32) value {
+  result.hasBLastVictory = YES;
+  result.bLastVictory = value;
+  return self;
+}
+- (BullUserGameInfoNetBuilder*) clearBLastVictory {
+  result.hasBLastVictory = NO;
+  result.bLastVictory = 0;
+  return self;
+}
+- (BOOL) hasBLastPushBet {
+  return result.hasBLastPushBet;
+}
+- (SInt32) bLastPushBet {
+  return result.bLastPushBet;
+}
+- (BullUserGameInfoNetBuilder*) setBLastPushBet:(SInt32) value {
+  result.hasBLastPushBet = YES;
+  result.bLastPushBet = value;
+  return self;
+}
+- (BullUserGameInfoNetBuilder*) clearBLastPushBet {
+  result.hasBLastPushBet = NO;
+  result.bLastPushBet = 0;
+  return self;
+}
+- (BOOL) hasBLastVictoryMultiple {
+  return result.hasBLastVictoryMultiple;
+}
+- (SInt64) bLastVictoryMultiple {
+  return result.bLastVictoryMultiple;
+}
+- (BullUserGameInfoNetBuilder*) setBLastVictoryMultiple:(SInt64) value {
+  result.hasBLastVictoryMultiple = YES;
+  result.bLastVictoryMultiple = value;
+  return self;
+}
+- (BullUserGameInfoNetBuilder*) clearBLastVictoryMultiple {
+  result.hasBLastVictoryMultiple = NO;
+  result.bLastVictoryMultiple = 0L;
+  return self;
+}
+- (BOOL) hasBCurrentHighestDealerFail {
+  return result.hasBCurrentHighestDealerFail;
+}
+- (SInt32) bCurrentHighestDealerFail {
+  return result.bCurrentHighestDealerFail;
+}
+- (BullUserGameInfoNetBuilder*) setBCurrentHighestDealerFail:(SInt32) value {
+  result.hasBCurrentHighestDealerFail = YES;
+  result.bCurrentHighestDealerFail = value;
+  return self;
+}
+- (BullUserGameInfoNetBuilder*) clearBCurrentHighestDealerFail {
+  result.hasBCurrentHighestDealerFail = NO;
+  result.bCurrentHighestDealerFail = 0;
+  return self;
+}
 @end
 
 @interface CSCreateQuickBullGameRoom ()
@@ -5029,16 +5213,17 @@ static BullUserGameInfoNet* defaultBullUserGameInfoNetInstance = nil;
 @property (strong) NSString* sRoomName;
 @property SInt64 lPoint;
 @property SInt64 lBuyInMultiple;
-@property SInt64 lMinimumToContinue;
+@property BULL_PROGRESSIVE_MODE eBullProgressiveMode;
+@property SInt32 bAllowChangeCard;
 @property SInt64 lRoomTimeLimit;
 @property SInt32 iRoomSeats;
 @property SInt32 iPlacingTimeUpperLimit;
-@property SInt32 bEnableJoker;
+@property SInt32 iCallDealerTimeUpperLimit;
+@property SInt32 iBettingTimeUpperLimit;
 @property SInt32 bBuyinControl;
 @property SInt32 bIpLimit;
 @property SInt32 bGpsLimit;
-@property SInt32 bEnableExitAnytime;
-@property SInt32 lBottomNote;
+@property SInt32 iPushBetMultiple;
 @end
 
 @implementation CSCreateQuickBullGameRoom
@@ -5071,13 +5256,20 @@ static BullUserGameInfoNet* defaultBullUserGameInfoNetInstance = nil;
   hasLBuyInMultiple_ = !!value_;
 }
 @synthesize lBuyInMultiple;
-- (BOOL) hasLMinimumToContinue {
-  return !!hasLMinimumToContinue_;
+- (BOOL) hasEBullProgressiveMode {
+  return !!hasEBullProgressiveMode_;
 }
-- (void) setHasLMinimumToContinue:(BOOL) value_ {
-  hasLMinimumToContinue_ = !!value_;
+- (void) setHasEBullProgressiveMode:(BOOL) value_ {
+  hasEBullProgressiveMode_ = !!value_;
 }
-@synthesize lMinimumToContinue;
+@synthesize eBullProgressiveMode;
+- (BOOL) hasBAllowChangeCard {
+  return !!hasBAllowChangeCard_;
+}
+- (void) setHasBAllowChangeCard:(BOOL) value_ {
+  hasBAllowChangeCard_ = !!value_;
+}
+@synthesize bAllowChangeCard;
 - (BOOL) hasLRoomTimeLimit {
   return !!hasLRoomTimeLimit_;
 }
@@ -5099,13 +5291,20 @@ static BullUserGameInfoNet* defaultBullUserGameInfoNetInstance = nil;
   hasIPlacingTimeUpperLimit_ = !!value_;
 }
 @synthesize iPlacingTimeUpperLimit;
-- (BOOL) hasBEnableJoker {
-  return !!hasBEnableJoker_;
+- (BOOL) hasICallDealerTimeUpperLimit {
+  return !!hasICallDealerTimeUpperLimit_;
 }
-- (void) setHasBEnableJoker:(BOOL) value_ {
-  hasBEnableJoker_ = !!value_;
+- (void) setHasICallDealerTimeUpperLimit:(BOOL) value_ {
+  hasICallDealerTimeUpperLimit_ = !!value_;
 }
-@synthesize bEnableJoker;
+@synthesize iCallDealerTimeUpperLimit;
+- (BOOL) hasIBettingTimeUpperLimit {
+  return !!hasIBettingTimeUpperLimit_;
+}
+- (void) setHasIBettingTimeUpperLimit:(BOOL) value_ {
+  hasIBettingTimeUpperLimit_ = !!value_;
+}
+@synthesize iBettingTimeUpperLimit;
 - (BOOL) hasBBuyinControl {
   return !!hasBBuyinControl_;
 }
@@ -5127,36 +5326,30 @@ static BullUserGameInfoNet* defaultBullUserGameInfoNetInstance = nil;
   hasBGpsLimit_ = !!value_;
 }
 @synthesize bGpsLimit;
-- (BOOL) hasBEnableExitAnytime {
-  return !!hasBEnableExitAnytime_;
+- (BOOL) hasIPushBetMultiple {
+  return !!hasIPushBetMultiple_;
 }
-- (void) setHasBEnableExitAnytime:(BOOL) value_ {
-  hasBEnableExitAnytime_ = !!value_;
+- (void) setHasIPushBetMultiple:(BOOL) value_ {
+  hasIPushBetMultiple_ = !!value_;
 }
-@synthesize bEnableExitAnytime;
-- (BOOL) hasLBottomNote {
-  return !!hasLBottomNote_;
-}
-- (void) setHasLBottomNote:(BOOL) value_ {
-  hasLBottomNote_ = !!value_;
-}
-@synthesize lBottomNote;
+@synthesize iPushBetMultiple;
 - (id) init {
   if ((self = [super init])) {
     self.uuid = 0L;
     self.sRoomName = @"";
     self.lPoint = 0L;
     self.lBuyInMultiple = 0L;
-    self.lMinimumToContinue = 0L;
+    self.eBullProgressiveMode = BULL_PROGRESSIVE_MODEBullProgressiveModeOpendealer;
+    self.bAllowChangeCard = 0;
     self.lRoomTimeLimit = 0L;
     self.iRoomSeats = 0;
     self.iPlacingTimeUpperLimit = 0;
-    self.bEnableJoker = 0;
+    self.iCallDealerTimeUpperLimit = 0;
+    self.iBettingTimeUpperLimit = 0;
     self.bBuyinControl = 0;
     self.bIpLimit = 0;
     self.bGpsLimit = 0;
-    self.bEnableExitAnytime = 0;
-    self.lBottomNote = 0;
+    self.iPushBetMultiple = 0;
   }
   return self;
 }
@@ -5194,35 +5387,38 @@ static CSCreateQuickBullGameRoom* defaultCSCreateQuickBullGameRoomInstance = nil
   if (self.hasLBuyInMultiple) {
     [output writeInt64:4 value:self.lBuyInMultiple];
   }
-  if (self.hasLMinimumToContinue) {
-    [output writeInt64:5 value:self.lMinimumToContinue];
+  if (self.hasEBullProgressiveMode) {
+    [output writeEnum:5 value:self.eBullProgressiveMode];
+  }
+  if (self.hasBAllowChangeCard) {
+    [output writeInt32:6 value:self.bAllowChangeCard];
   }
   if (self.hasLRoomTimeLimit) {
-    [output writeInt64:6 value:self.lRoomTimeLimit];
+    [output writeInt64:7 value:self.lRoomTimeLimit];
   }
   if (self.hasIRoomSeats) {
-    [output writeInt32:7 value:self.iRoomSeats];
+    [output writeInt32:8 value:self.iRoomSeats];
   }
   if (self.hasIPlacingTimeUpperLimit) {
-    [output writeInt32:8 value:self.iPlacingTimeUpperLimit];
+    [output writeInt32:9 value:self.iPlacingTimeUpperLimit];
   }
-  if (self.hasBEnableJoker) {
-    [output writeInt32:9 value:self.bEnableJoker];
+  if (self.hasICallDealerTimeUpperLimit) {
+    [output writeInt32:10 value:self.iCallDealerTimeUpperLimit];
+  }
+  if (self.hasIBettingTimeUpperLimit) {
+    [output writeInt32:11 value:self.iBettingTimeUpperLimit];
   }
   if (self.hasBBuyinControl) {
-    [output writeInt32:10 value:self.bBuyinControl];
+    [output writeInt32:12 value:self.bBuyinControl];
   }
   if (self.hasBIpLimit) {
-    [output writeInt32:11 value:self.bIpLimit];
+    [output writeInt32:13 value:self.bIpLimit];
   }
   if (self.hasBGpsLimit) {
-    [output writeInt32:12 value:self.bGpsLimit];
+    [output writeInt32:14 value:self.bGpsLimit];
   }
-  if (self.hasBEnableExitAnytime) {
-    [output writeInt32:13 value:self.bEnableExitAnytime];
-  }
-  if (self.hasLBottomNote) {
-    [output writeInt32:14 value:self.lBottomNote];
+  if (self.hasIPushBetMultiple) {
+    [output writeInt32:15 value:self.iPushBetMultiple];
   }
   [self.unknownFields writeToCodedOutputStream:output];
 }
@@ -5245,35 +5441,38 @@ static CSCreateQuickBullGameRoom* defaultCSCreateQuickBullGameRoomInstance = nil
   if (self.hasLBuyInMultiple) {
     size_ += computeInt64Size(4, self.lBuyInMultiple);
   }
-  if (self.hasLMinimumToContinue) {
-    size_ += computeInt64Size(5, self.lMinimumToContinue);
+  if (self.hasEBullProgressiveMode) {
+    size_ += computeEnumSize(5, self.eBullProgressiveMode);
+  }
+  if (self.hasBAllowChangeCard) {
+    size_ += computeInt32Size(6, self.bAllowChangeCard);
   }
   if (self.hasLRoomTimeLimit) {
-    size_ += computeInt64Size(6, self.lRoomTimeLimit);
+    size_ += computeInt64Size(7, self.lRoomTimeLimit);
   }
   if (self.hasIRoomSeats) {
-    size_ += computeInt32Size(7, self.iRoomSeats);
+    size_ += computeInt32Size(8, self.iRoomSeats);
   }
   if (self.hasIPlacingTimeUpperLimit) {
-    size_ += computeInt32Size(8, self.iPlacingTimeUpperLimit);
+    size_ += computeInt32Size(9, self.iPlacingTimeUpperLimit);
   }
-  if (self.hasBEnableJoker) {
-    size_ += computeInt32Size(9, self.bEnableJoker);
+  if (self.hasICallDealerTimeUpperLimit) {
+    size_ += computeInt32Size(10, self.iCallDealerTimeUpperLimit);
+  }
+  if (self.hasIBettingTimeUpperLimit) {
+    size_ += computeInt32Size(11, self.iBettingTimeUpperLimit);
   }
   if (self.hasBBuyinControl) {
-    size_ += computeInt32Size(10, self.bBuyinControl);
+    size_ += computeInt32Size(12, self.bBuyinControl);
   }
   if (self.hasBIpLimit) {
-    size_ += computeInt32Size(11, self.bIpLimit);
+    size_ += computeInt32Size(13, self.bIpLimit);
   }
   if (self.hasBGpsLimit) {
-    size_ += computeInt32Size(12, self.bGpsLimit);
+    size_ += computeInt32Size(14, self.bGpsLimit);
   }
-  if (self.hasBEnableExitAnytime) {
-    size_ += computeInt32Size(13, self.bEnableExitAnytime);
-  }
-  if (self.hasLBottomNote) {
-    size_ += computeInt32Size(14, self.lBottomNote);
+  if (self.hasIPushBetMultiple) {
+    size_ += computeInt32Size(15, self.iPushBetMultiple);
   }
   size_ += self.unknownFields.serializedSize;
   memoizedSerializedSize = size_;
@@ -5322,8 +5521,11 @@ static CSCreateQuickBullGameRoom* defaultCSCreateQuickBullGameRoomInstance = nil
   if (self.hasLBuyInMultiple) {
     [output appendFormat:@"%@%@: %@\n", indent, @"lBuyInMultiple", [NSNumber numberWithLongLong:self.lBuyInMultiple]];
   }
-  if (self.hasLMinimumToContinue) {
-    [output appendFormat:@"%@%@: %@\n", indent, @"lMinimumToContinue", [NSNumber numberWithLongLong:self.lMinimumToContinue]];
+  if (self.hasEBullProgressiveMode) {
+    [output appendFormat:@"%@%@: %d\n", indent, @"eBullProgressiveMode", self.eBullProgressiveMode];
+  }
+  if (self.hasBAllowChangeCard) {
+    [output appendFormat:@"%@%@: %@\n", indent, @"bAllowChangeCard", [NSNumber numberWithInteger:self.bAllowChangeCard]];
   }
   if (self.hasLRoomTimeLimit) {
     [output appendFormat:@"%@%@: %@\n", indent, @"lRoomTimeLimit", [NSNumber numberWithLongLong:self.lRoomTimeLimit]];
@@ -5334,8 +5536,11 @@ static CSCreateQuickBullGameRoom* defaultCSCreateQuickBullGameRoomInstance = nil
   if (self.hasIPlacingTimeUpperLimit) {
     [output appendFormat:@"%@%@: %@\n", indent, @"iPlacingTimeUpperLimit", [NSNumber numberWithInteger:self.iPlacingTimeUpperLimit]];
   }
-  if (self.hasBEnableJoker) {
-    [output appendFormat:@"%@%@: %@\n", indent, @"bEnableJoker", [NSNumber numberWithInteger:self.bEnableJoker]];
+  if (self.hasICallDealerTimeUpperLimit) {
+    [output appendFormat:@"%@%@: %@\n", indent, @"iCallDealerTimeUpperLimit", [NSNumber numberWithInteger:self.iCallDealerTimeUpperLimit]];
+  }
+  if (self.hasIBettingTimeUpperLimit) {
+    [output appendFormat:@"%@%@: %@\n", indent, @"iBettingTimeUpperLimit", [NSNumber numberWithInteger:self.iBettingTimeUpperLimit]];
   }
   if (self.hasBBuyinControl) {
     [output appendFormat:@"%@%@: %@\n", indent, @"bBuyinControl", [NSNumber numberWithInteger:self.bBuyinControl]];
@@ -5346,11 +5551,8 @@ static CSCreateQuickBullGameRoom* defaultCSCreateQuickBullGameRoomInstance = nil
   if (self.hasBGpsLimit) {
     [output appendFormat:@"%@%@: %@\n", indent, @"bGpsLimit", [NSNumber numberWithInteger:self.bGpsLimit]];
   }
-  if (self.hasBEnableExitAnytime) {
-    [output appendFormat:@"%@%@: %@\n", indent, @"bEnableExitAnytime", [NSNumber numberWithInteger:self.bEnableExitAnytime]];
-  }
-  if (self.hasLBottomNote) {
-    [output appendFormat:@"%@%@: %@\n", indent, @"lBottomNote", [NSNumber numberWithInteger:self.lBottomNote]];
+  if (self.hasIPushBetMultiple) {
+    [output appendFormat:@"%@%@: %@\n", indent, @"iPushBetMultiple", [NSNumber numberWithInteger:self.iPushBetMultiple]];
   }
   [self.unknownFields writeDescriptionTo:output withIndent:indent];
 }
@@ -5371,26 +5573,28 @@ static CSCreateQuickBullGameRoom* defaultCSCreateQuickBullGameRoomInstance = nil
       (!self.hasLPoint || self.lPoint == otherMessage.lPoint) &&
       self.hasLBuyInMultiple == otherMessage.hasLBuyInMultiple &&
       (!self.hasLBuyInMultiple || self.lBuyInMultiple == otherMessage.lBuyInMultiple) &&
-      self.hasLMinimumToContinue == otherMessage.hasLMinimumToContinue &&
-      (!self.hasLMinimumToContinue || self.lMinimumToContinue == otherMessage.lMinimumToContinue) &&
+      self.hasEBullProgressiveMode == otherMessage.hasEBullProgressiveMode &&
+      (!self.hasEBullProgressiveMode || self.eBullProgressiveMode == otherMessage.eBullProgressiveMode) &&
+      self.hasBAllowChangeCard == otherMessage.hasBAllowChangeCard &&
+      (!self.hasBAllowChangeCard || self.bAllowChangeCard == otherMessage.bAllowChangeCard) &&
       self.hasLRoomTimeLimit == otherMessage.hasLRoomTimeLimit &&
       (!self.hasLRoomTimeLimit || self.lRoomTimeLimit == otherMessage.lRoomTimeLimit) &&
       self.hasIRoomSeats == otherMessage.hasIRoomSeats &&
       (!self.hasIRoomSeats || self.iRoomSeats == otherMessage.iRoomSeats) &&
       self.hasIPlacingTimeUpperLimit == otherMessage.hasIPlacingTimeUpperLimit &&
       (!self.hasIPlacingTimeUpperLimit || self.iPlacingTimeUpperLimit == otherMessage.iPlacingTimeUpperLimit) &&
-      self.hasBEnableJoker == otherMessage.hasBEnableJoker &&
-      (!self.hasBEnableJoker || self.bEnableJoker == otherMessage.bEnableJoker) &&
+      self.hasICallDealerTimeUpperLimit == otherMessage.hasICallDealerTimeUpperLimit &&
+      (!self.hasICallDealerTimeUpperLimit || self.iCallDealerTimeUpperLimit == otherMessage.iCallDealerTimeUpperLimit) &&
+      self.hasIBettingTimeUpperLimit == otherMessage.hasIBettingTimeUpperLimit &&
+      (!self.hasIBettingTimeUpperLimit || self.iBettingTimeUpperLimit == otherMessage.iBettingTimeUpperLimit) &&
       self.hasBBuyinControl == otherMessage.hasBBuyinControl &&
       (!self.hasBBuyinControl || self.bBuyinControl == otherMessage.bBuyinControl) &&
       self.hasBIpLimit == otherMessage.hasBIpLimit &&
       (!self.hasBIpLimit || self.bIpLimit == otherMessage.bIpLimit) &&
       self.hasBGpsLimit == otherMessage.hasBGpsLimit &&
       (!self.hasBGpsLimit || self.bGpsLimit == otherMessage.bGpsLimit) &&
-      self.hasBEnableExitAnytime == otherMessage.hasBEnableExitAnytime &&
-      (!self.hasBEnableExitAnytime || self.bEnableExitAnytime == otherMessage.bEnableExitAnytime) &&
-      self.hasLBottomNote == otherMessage.hasLBottomNote &&
-      (!self.hasLBottomNote || self.lBottomNote == otherMessage.lBottomNote) &&
+      self.hasIPushBetMultiple == otherMessage.hasIPushBetMultiple &&
+      (!self.hasIPushBetMultiple || self.iPushBetMultiple == otherMessage.iPushBetMultiple) &&
       (self.unknownFields == otherMessage.unknownFields || (self.unknownFields != nil && [self.unknownFields isEqual:otherMessage.unknownFields]));
 }
 - (NSUInteger) hash {
@@ -5407,8 +5611,11 @@ static CSCreateQuickBullGameRoom* defaultCSCreateQuickBullGameRoomInstance = nil
   if (self.hasLBuyInMultiple) {
     hashCode = hashCode * 31 + [[NSNumber numberWithLongLong:self.lBuyInMultiple] hash];
   }
-  if (self.hasLMinimumToContinue) {
-    hashCode = hashCode * 31 + [[NSNumber numberWithLongLong:self.lMinimumToContinue] hash];
+  if (self.hasEBullProgressiveMode) {
+    hashCode = hashCode * 31 + self.eBullProgressiveMode;
+  }
+  if (self.hasBAllowChangeCard) {
+    hashCode = hashCode * 31 + [[NSNumber numberWithInteger:self.bAllowChangeCard] hash];
   }
   if (self.hasLRoomTimeLimit) {
     hashCode = hashCode * 31 + [[NSNumber numberWithLongLong:self.lRoomTimeLimit] hash];
@@ -5419,8 +5626,11 @@ static CSCreateQuickBullGameRoom* defaultCSCreateQuickBullGameRoomInstance = nil
   if (self.hasIPlacingTimeUpperLimit) {
     hashCode = hashCode * 31 + [[NSNumber numberWithInteger:self.iPlacingTimeUpperLimit] hash];
   }
-  if (self.hasBEnableJoker) {
-    hashCode = hashCode * 31 + [[NSNumber numberWithInteger:self.bEnableJoker] hash];
+  if (self.hasICallDealerTimeUpperLimit) {
+    hashCode = hashCode * 31 + [[NSNumber numberWithInteger:self.iCallDealerTimeUpperLimit] hash];
+  }
+  if (self.hasIBettingTimeUpperLimit) {
+    hashCode = hashCode * 31 + [[NSNumber numberWithInteger:self.iBettingTimeUpperLimit] hash];
   }
   if (self.hasBBuyinControl) {
     hashCode = hashCode * 31 + [[NSNumber numberWithInteger:self.bBuyinControl] hash];
@@ -5431,11 +5641,8 @@ static CSCreateQuickBullGameRoom* defaultCSCreateQuickBullGameRoomInstance = nil
   if (self.hasBGpsLimit) {
     hashCode = hashCode * 31 + [[NSNumber numberWithInteger:self.bGpsLimit] hash];
   }
-  if (self.hasBEnableExitAnytime) {
-    hashCode = hashCode * 31 + [[NSNumber numberWithInteger:self.bEnableExitAnytime] hash];
-  }
-  if (self.hasLBottomNote) {
-    hashCode = hashCode * 31 + [[NSNumber numberWithInteger:self.lBottomNote] hash];
+  if (self.hasIPushBetMultiple) {
+    hashCode = hashCode * 31 + [[NSNumber numberWithInteger:self.iPushBetMultiple] hash];
   }
   hashCode = hashCode * 31 + [self.unknownFields hash];
   return hashCode;
@@ -5492,8 +5699,11 @@ static CSCreateQuickBullGameRoom* defaultCSCreateQuickBullGameRoomInstance = nil
   if (other.hasLBuyInMultiple) {
     [self setLBuyInMultiple:other.lBuyInMultiple];
   }
-  if (other.hasLMinimumToContinue) {
-    [self setLMinimumToContinue:other.lMinimumToContinue];
+  if (other.hasEBullProgressiveMode) {
+    [self setEBullProgressiveMode:other.eBullProgressiveMode];
+  }
+  if (other.hasBAllowChangeCard) {
+    [self setBAllowChangeCard:other.bAllowChangeCard];
   }
   if (other.hasLRoomTimeLimit) {
     [self setLRoomTimeLimit:other.lRoomTimeLimit];
@@ -5504,8 +5714,11 @@ static CSCreateQuickBullGameRoom* defaultCSCreateQuickBullGameRoomInstance = nil
   if (other.hasIPlacingTimeUpperLimit) {
     [self setIPlacingTimeUpperLimit:other.iPlacingTimeUpperLimit];
   }
-  if (other.hasBEnableJoker) {
-    [self setBEnableJoker:other.bEnableJoker];
+  if (other.hasICallDealerTimeUpperLimit) {
+    [self setICallDealerTimeUpperLimit:other.iCallDealerTimeUpperLimit];
+  }
+  if (other.hasIBettingTimeUpperLimit) {
+    [self setIBettingTimeUpperLimit:other.iBettingTimeUpperLimit];
   }
   if (other.hasBBuyinControl) {
     [self setBBuyinControl:other.bBuyinControl];
@@ -5516,11 +5729,8 @@ static CSCreateQuickBullGameRoom* defaultCSCreateQuickBullGameRoomInstance = nil
   if (other.hasBGpsLimit) {
     [self setBGpsLimit:other.bGpsLimit];
   }
-  if (other.hasBEnableExitAnytime) {
-    [self setBEnableExitAnytime:other.bEnableExitAnytime];
-  }
-  if (other.hasLBottomNote) {
-    [self setLBottomNote:other.lBottomNote];
+  if (other.hasIPushBetMultiple) {
+    [self setIPushBetMultiple:other.iPushBetMultiple];
   }
   [self mergeUnknownFields:other.unknownFields];
   return self;
@@ -5560,43 +5770,52 @@ static CSCreateQuickBullGameRoom* defaultCSCreateQuickBullGameRoomInstance = nil
         break;
       }
       case 40: {
-        [self setLMinimumToContinue:[input readInt64]];
+        BULL_PROGRESSIVE_MODE value = (BULL_PROGRESSIVE_MODE)[input readEnum];
+        if (BULL_PROGRESSIVE_MODEIsValidValue(value)) {
+          [self setEBullProgressiveMode:value];
+        } else {
+          [unknownFields mergeVarintField:5 value:value];
+        }
         break;
       }
       case 48: {
-        [self setLRoomTimeLimit:[input readInt64]];
+        [self setBAllowChangeCard:[input readInt32]];
         break;
       }
       case 56: {
-        [self setIRoomSeats:[input readInt32]];
+        [self setLRoomTimeLimit:[input readInt64]];
         break;
       }
       case 64: {
-        [self setIPlacingTimeUpperLimit:[input readInt32]];
+        [self setIRoomSeats:[input readInt32]];
         break;
       }
       case 72: {
-        [self setBEnableJoker:[input readInt32]];
+        [self setIPlacingTimeUpperLimit:[input readInt32]];
         break;
       }
       case 80: {
-        [self setBBuyinControl:[input readInt32]];
+        [self setICallDealerTimeUpperLimit:[input readInt32]];
         break;
       }
       case 88: {
-        [self setBIpLimit:[input readInt32]];
+        [self setIBettingTimeUpperLimit:[input readInt32]];
         break;
       }
       case 96: {
-        [self setBGpsLimit:[input readInt32]];
+        [self setBBuyinControl:[input readInt32]];
         break;
       }
       case 104: {
-        [self setBEnableExitAnytime:[input readInt32]];
+        [self setBIpLimit:[input readInt32]];
         break;
       }
       case 112: {
-        [self setLBottomNote:[input readInt32]];
+        [self setBGpsLimit:[input readInt32]];
+        break;
+      }
+      case 120: {
+        [self setIPushBetMultiple:[input readInt32]];
         break;
       }
     }
@@ -5666,20 +5885,36 @@ static CSCreateQuickBullGameRoom* defaultCSCreateQuickBullGameRoomInstance = nil
   result.lBuyInMultiple = 0L;
   return self;
 }
-- (BOOL) hasLMinimumToContinue {
-  return result.hasLMinimumToContinue;
+- (BOOL) hasEBullProgressiveMode {
+  return result.hasEBullProgressiveMode;
 }
-- (SInt64) lMinimumToContinue {
-  return result.lMinimumToContinue;
+- (BULL_PROGRESSIVE_MODE) eBullProgressiveMode {
+  return result.eBullProgressiveMode;
 }
-- (CSCreateQuickBullGameRoomBuilder*) setLMinimumToContinue:(SInt64) value {
-  result.hasLMinimumToContinue = YES;
-  result.lMinimumToContinue = value;
+- (CSCreateQuickBullGameRoomBuilder*) setEBullProgressiveMode:(BULL_PROGRESSIVE_MODE) value {
+  result.hasEBullProgressiveMode = YES;
+  result.eBullProgressiveMode = value;
   return self;
 }
-- (CSCreateQuickBullGameRoomBuilder*) clearLMinimumToContinue {
-  result.hasLMinimumToContinue = NO;
-  result.lMinimumToContinue = 0L;
+- (CSCreateQuickBullGameRoomBuilder*) clearEBullProgressiveMode {
+  result.hasEBullProgressiveMode = NO;
+  result.eBullProgressiveMode = BULL_PROGRESSIVE_MODEBullProgressiveModeOpendealer;
+  return self;
+}
+- (BOOL) hasBAllowChangeCard {
+  return result.hasBAllowChangeCard;
+}
+- (SInt32) bAllowChangeCard {
+  return result.bAllowChangeCard;
+}
+- (CSCreateQuickBullGameRoomBuilder*) setBAllowChangeCard:(SInt32) value {
+  result.hasBAllowChangeCard = YES;
+  result.bAllowChangeCard = value;
+  return self;
+}
+- (CSCreateQuickBullGameRoomBuilder*) clearBAllowChangeCard {
+  result.hasBAllowChangeCard = NO;
+  result.bAllowChangeCard = 0;
   return self;
 }
 - (BOOL) hasLRoomTimeLimit {
@@ -5730,20 +5965,36 @@ static CSCreateQuickBullGameRoom* defaultCSCreateQuickBullGameRoomInstance = nil
   result.iPlacingTimeUpperLimit = 0;
   return self;
 }
-- (BOOL) hasBEnableJoker {
-  return result.hasBEnableJoker;
+- (BOOL) hasICallDealerTimeUpperLimit {
+  return result.hasICallDealerTimeUpperLimit;
 }
-- (SInt32) bEnableJoker {
-  return result.bEnableJoker;
+- (SInt32) iCallDealerTimeUpperLimit {
+  return result.iCallDealerTimeUpperLimit;
 }
-- (CSCreateQuickBullGameRoomBuilder*) setBEnableJoker:(SInt32) value {
-  result.hasBEnableJoker = YES;
-  result.bEnableJoker = value;
+- (CSCreateQuickBullGameRoomBuilder*) setICallDealerTimeUpperLimit:(SInt32) value {
+  result.hasICallDealerTimeUpperLimit = YES;
+  result.iCallDealerTimeUpperLimit = value;
   return self;
 }
-- (CSCreateQuickBullGameRoomBuilder*) clearBEnableJoker {
-  result.hasBEnableJoker = NO;
-  result.bEnableJoker = 0;
+- (CSCreateQuickBullGameRoomBuilder*) clearICallDealerTimeUpperLimit {
+  result.hasICallDealerTimeUpperLimit = NO;
+  result.iCallDealerTimeUpperLimit = 0;
+  return self;
+}
+- (BOOL) hasIBettingTimeUpperLimit {
+  return result.hasIBettingTimeUpperLimit;
+}
+- (SInt32) iBettingTimeUpperLimit {
+  return result.iBettingTimeUpperLimit;
+}
+- (CSCreateQuickBullGameRoomBuilder*) setIBettingTimeUpperLimit:(SInt32) value {
+  result.hasIBettingTimeUpperLimit = YES;
+  result.iBettingTimeUpperLimit = value;
+  return self;
+}
+- (CSCreateQuickBullGameRoomBuilder*) clearIBettingTimeUpperLimit {
+  result.hasIBettingTimeUpperLimit = NO;
+  result.iBettingTimeUpperLimit = 0;
   return self;
 }
 - (BOOL) hasBBuyinControl {
@@ -5794,36 +6045,20 @@ static CSCreateQuickBullGameRoom* defaultCSCreateQuickBullGameRoomInstance = nil
   result.bGpsLimit = 0;
   return self;
 }
-- (BOOL) hasBEnableExitAnytime {
-  return result.hasBEnableExitAnytime;
+- (BOOL) hasIPushBetMultiple {
+  return result.hasIPushBetMultiple;
 }
-- (SInt32) bEnableExitAnytime {
-  return result.bEnableExitAnytime;
+- (SInt32) iPushBetMultiple {
+  return result.iPushBetMultiple;
 }
-- (CSCreateQuickBullGameRoomBuilder*) setBEnableExitAnytime:(SInt32) value {
-  result.hasBEnableExitAnytime = YES;
-  result.bEnableExitAnytime = value;
+- (CSCreateQuickBullGameRoomBuilder*) setIPushBetMultiple:(SInt32) value {
+  result.hasIPushBetMultiple = YES;
+  result.iPushBetMultiple = value;
   return self;
 }
-- (CSCreateQuickBullGameRoomBuilder*) clearBEnableExitAnytime {
-  result.hasBEnableExitAnytime = NO;
-  result.bEnableExitAnytime = 0;
-  return self;
-}
-- (BOOL) hasLBottomNote {
-  return result.hasLBottomNote;
-}
-- (SInt32) lBottomNote {
-  return result.lBottomNote;
-}
-- (CSCreateQuickBullGameRoomBuilder*) setLBottomNote:(SInt32) value {
-  result.hasLBottomNote = YES;
-  result.lBottomNote = value;
-  return self;
-}
-- (CSCreateQuickBullGameRoomBuilder*) clearLBottomNote {
-  result.hasLBottomNote = NO;
-  result.lBottomNote = 0;
+- (CSCreateQuickBullGameRoomBuilder*) clearIPushBetMultiple {
+  result.hasIPushBetMultiple = NO;
+  result.iPushBetMultiple = 0;
   return self;
 }
 @end
@@ -7126,18 +7361,19 @@ static SCGetMyQuickBullGameRoomRsp* defaultSCGetMyQuickBullGameRoomRspInstance =
 @property SInt64 lChatRoomId;
 @property SInt64 lPoint;
 @property SInt64 lBuyInMultiple;
-@property SInt64 lMinimumToContinue;
+@property BULL_PROGRESSIVE_MODE eBullProgressiveMode;
+@property SInt32 bAllowChangeCard;
 @property SInt64 lRoomTimeLimit;
 @property SInt32 iRoomSeats;
 @property SInt32 iPlacingTimeUpperLimit;
-@property SInt32 bEnableJoker;
+@property SInt32 iCallDealerTimeUpperLimit;
+@property SInt32 iBettingTimeUpperLimit;
 @property SInt32 bBuyinControl;
 @property SInt32 bIpLimit;
 @property SInt32 bGpsLimit;
 @property SInt64 lSyncedLeagueId;
 @property CREATE_ROOM_TYPE eCreateRoomType;
-@property SInt32 bEnableExitAnytime;
-@property SInt32 lBottomNote;
+@property SInt32 iPushBetMultiple;
 @end
 
 @implementation CSCreateBullGameRoom
@@ -7177,13 +7413,20 @@ static SCGetMyQuickBullGameRoomRsp* defaultSCGetMyQuickBullGameRoomRspInstance =
   hasLBuyInMultiple_ = !!value_;
 }
 @synthesize lBuyInMultiple;
-- (BOOL) hasLMinimumToContinue {
-  return !!hasLMinimumToContinue_;
+- (BOOL) hasEBullProgressiveMode {
+  return !!hasEBullProgressiveMode_;
 }
-- (void) setHasLMinimumToContinue:(BOOL) value_ {
-  hasLMinimumToContinue_ = !!value_;
+- (void) setHasEBullProgressiveMode:(BOOL) value_ {
+  hasEBullProgressiveMode_ = !!value_;
 }
-@synthesize lMinimumToContinue;
+@synthesize eBullProgressiveMode;
+- (BOOL) hasBAllowChangeCard {
+  return !!hasBAllowChangeCard_;
+}
+- (void) setHasBAllowChangeCard:(BOOL) value_ {
+  hasBAllowChangeCard_ = !!value_;
+}
+@synthesize bAllowChangeCard;
 - (BOOL) hasLRoomTimeLimit {
   return !!hasLRoomTimeLimit_;
 }
@@ -7205,13 +7448,20 @@ static SCGetMyQuickBullGameRoomRsp* defaultSCGetMyQuickBullGameRoomRspInstance =
   hasIPlacingTimeUpperLimit_ = !!value_;
 }
 @synthesize iPlacingTimeUpperLimit;
-- (BOOL) hasBEnableJoker {
-  return !!hasBEnableJoker_;
+- (BOOL) hasICallDealerTimeUpperLimit {
+  return !!hasICallDealerTimeUpperLimit_;
 }
-- (void) setHasBEnableJoker:(BOOL) value_ {
-  hasBEnableJoker_ = !!value_;
+- (void) setHasICallDealerTimeUpperLimit:(BOOL) value_ {
+  hasICallDealerTimeUpperLimit_ = !!value_;
 }
-@synthesize bEnableJoker;
+@synthesize iCallDealerTimeUpperLimit;
+- (BOOL) hasIBettingTimeUpperLimit {
+  return !!hasIBettingTimeUpperLimit_;
+}
+- (void) setHasIBettingTimeUpperLimit:(BOOL) value_ {
+  hasIBettingTimeUpperLimit_ = !!value_;
+}
+@synthesize iBettingTimeUpperLimit;
 - (BOOL) hasBBuyinControl {
   return !!hasBBuyinControl_;
 }
@@ -7247,20 +7497,13 @@ static SCGetMyQuickBullGameRoomRsp* defaultSCGetMyQuickBullGameRoomRspInstance =
   hasECreateRoomType_ = !!value_;
 }
 @synthesize eCreateRoomType;
-- (BOOL) hasBEnableExitAnytime {
-  return !!hasBEnableExitAnytime_;
+- (BOOL) hasIPushBetMultiple {
+  return !!hasIPushBetMultiple_;
 }
-- (void) setHasBEnableExitAnytime:(BOOL) value_ {
-  hasBEnableExitAnytime_ = !!value_;
+- (void) setHasIPushBetMultiple:(BOOL) value_ {
+  hasIPushBetMultiple_ = !!value_;
 }
-@synthesize bEnableExitAnytime;
-- (BOOL) hasLBottomNote {
-  return !!hasLBottomNote_;
-}
-- (void) setHasLBottomNote:(BOOL) value_ {
-  hasLBottomNote_ = !!value_;
-}
-@synthesize lBottomNote;
+@synthesize iPushBetMultiple;
 - (id) init {
   if ((self = [super init])) {
     self.uuid = 0L;
@@ -7268,18 +7511,19 @@ static SCGetMyQuickBullGameRoomRsp* defaultSCGetMyQuickBullGameRoomRspInstance =
     self.lChatRoomId = 0L;
     self.lPoint = 0L;
     self.lBuyInMultiple = 0L;
-    self.lMinimumToContinue = 0L;
+    self.eBullProgressiveMode = BULL_PROGRESSIVE_MODEBullProgressiveModeOpendealer;
+    self.bAllowChangeCard = 0;
     self.lRoomTimeLimit = 0L;
     self.iRoomSeats = 0;
     self.iPlacingTimeUpperLimit = 0;
-    self.bEnableJoker = 0;
+    self.iCallDealerTimeUpperLimit = 0;
+    self.iBettingTimeUpperLimit = 0;
     self.bBuyinControl = 0;
     self.bIpLimit = 0;
     self.bGpsLimit = 0;
     self.lSyncedLeagueId = 0L;
     self.eCreateRoomType = CREATE_ROOM_TYPECahtRoom;
-    self.bEnableExitAnytime = 0;
-    self.lBottomNote = 0;
+    self.iPushBetMultiple = 0;
   }
   return self;
 }
@@ -7320,41 +7564,44 @@ static CSCreateBullGameRoom* defaultCSCreateBullGameRoomInstance = nil;
   if (self.hasLBuyInMultiple) {
     [output writeInt64:5 value:self.lBuyInMultiple];
   }
-  if (self.hasLMinimumToContinue) {
-    [output writeInt64:6 value:self.lMinimumToContinue];
+  if (self.hasEBullProgressiveMode) {
+    [output writeEnum:6 value:self.eBullProgressiveMode];
+  }
+  if (self.hasBAllowChangeCard) {
+    [output writeInt32:7 value:self.bAllowChangeCard];
   }
   if (self.hasLRoomTimeLimit) {
-    [output writeInt64:7 value:self.lRoomTimeLimit];
+    [output writeInt64:8 value:self.lRoomTimeLimit];
   }
   if (self.hasIRoomSeats) {
-    [output writeInt32:8 value:self.iRoomSeats];
+    [output writeInt32:9 value:self.iRoomSeats];
   }
   if (self.hasIPlacingTimeUpperLimit) {
-    [output writeInt32:9 value:self.iPlacingTimeUpperLimit];
+    [output writeInt32:10 value:self.iPlacingTimeUpperLimit];
   }
-  if (self.hasBEnableJoker) {
-    [output writeInt32:10 value:self.bEnableJoker];
+  if (self.hasICallDealerTimeUpperLimit) {
+    [output writeInt32:11 value:self.iCallDealerTimeUpperLimit];
+  }
+  if (self.hasIBettingTimeUpperLimit) {
+    [output writeInt32:12 value:self.iBettingTimeUpperLimit];
   }
   if (self.hasBBuyinControl) {
-    [output writeInt32:11 value:self.bBuyinControl];
+    [output writeInt32:13 value:self.bBuyinControl];
   }
   if (self.hasBIpLimit) {
-    [output writeInt32:12 value:self.bIpLimit];
+    [output writeInt32:14 value:self.bIpLimit];
   }
   if (self.hasBGpsLimit) {
-    [output writeInt32:13 value:self.bGpsLimit];
+    [output writeInt32:15 value:self.bGpsLimit];
   }
   if (self.hasLSyncedLeagueId) {
-    [output writeInt64:14 value:self.lSyncedLeagueId];
+    [output writeInt64:16 value:self.lSyncedLeagueId];
   }
   if (self.hasECreateRoomType) {
-    [output writeEnum:15 value:self.eCreateRoomType];
+    [output writeEnum:17 value:self.eCreateRoomType];
   }
-  if (self.hasBEnableExitAnytime) {
-    [output writeInt32:16 value:self.bEnableExitAnytime];
-  }
-  if (self.hasLBottomNote) {
-    [output writeInt32:17 value:self.lBottomNote];
+  if (self.hasIPushBetMultiple) {
+    [output writeInt32:18 value:self.iPushBetMultiple];
   }
   [self.unknownFields writeToCodedOutputStream:output];
 }
@@ -7380,41 +7627,44 @@ static CSCreateBullGameRoom* defaultCSCreateBullGameRoomInstance = nil;
   if (self.hasLBuyInMultiple) {
     size_ += computeInt64Size(5, self.lBuyInMultiple);
   }
-  if (self.hasLMinimumToContinue) {
-    size_ += computeInt64Size(6, self.lMinimumToContinue);
+  if (self.hasEBullProgressiveMode) {
+    size_ += computeEnumSize(6, self.eBullProgressiveMode);
+  }
+  if (self.hasBAllowChangeCard) {
+    size_ += computeInt32Size(7, self.bAllowChangeCard);
   }
   if (self.hasLRoomTimeLimit) {
-    size_ += computeInt64Size(7, self.lRoomTimeLimit);
+    size_ += computeInt64Size(8, self.lRoomTimeLimit);
   }
   if (self.hasIRoomSeats) {
-    size_ += computeInt32Size(8, self.iRoomSeats);
+    size_ += computeInt32Size(9, self.iRoomSeats);
   }
   if (self.hasIPlacingTimeUpperLimit) {
-    size_ += computeInt32Size(9, self.iPlacingTimeUpperLimit);
+    size_ += computeInt32Size(10, self.iPlacingTimeUpperLimit);
   }
-  if (self.hasBEnableJoker) {
-    size_ += computeInt32Size(10, self.bEnableJoker);
+  if (self.hasICallDealerTimeUpperLimit) {
+    size_ += computeInt32Size(11, self.iCallDealerTimeUpperLimit);
+  }
+  if (self.hasIBettingTimeUpperLimit) {
+    size_ += computeInt32Size(12, self.iBettingTimeUpperLimit);
   }
   if (self.hasBBuyinControl) {
-    size_ += computeInt32Size(11, self.bBuyinControl);
+    size_ += computeInt32Size(13, self.bBuyinControl);
   }
   if (self.hasBIpLimit) {
-    size_ += computeInt32Size(12, self.bIpLimit);
+    size_ += computeInt32Size(14, self.bIpLimit);
   }
   if (self.hasBGpsLimit) {
-    size_ += computeInt32Size(13, self.bGpsLimit);
+    size_ += computeInt32Size(15, self.bGpsLimit);
   }
   if (self.hasLSyncedLeagueId) {
-    size_ += computeInt64Size(14, self.lSyncedLeagueId);
+    size_ += computeInt64Size(16, self.lSyncedLeagueId);
   }
   if (self.hasECreateRoomType) {
-    size_ += computeEnumSize(15, self.eCreateRoomType);
+    size_ += computeEnumSize(17, self.eCreateRoomType);
   }
-  if (self.hasBEnableExitAnytime) {
-    size_ += computeInt32Size(16, self.bEnableExitAnytime);
-  }
-  if (self.hasLBottomNote) {
-    size_ += computeInt32Size(17, self.lBottomNote);
+  if (self.hasIPushBetMultiple) {
+    size_ += computeInt32Size(18, self.iPushBetMultiple);
   }
   size_ += self.unknownFields.serializedSize;
   memoizedSerializedSize = size_;
@@ -7466,8 +7716,11 @@ static CSCreateBullGameRoom* defaultCSCreateBullGameRoomInstance = nil;
   if (self.hasLBuyInMultiple) {
     [output appendFormat:@"%@%@: %@\n", indent, @"lBuyInMultiple", [NSNumber numberWithLongLong:self.lBuyInMultiple]];
   }
-  if (self.hasLMinimumToContinue) {
-    [output appendFormat:@"%@%@: %@\n", indent, @"lMinimumToContinue", [NSNumber numberWithLongLong:self.lMinimumToContinue]];
+  if (self.hasEBullProgressiveMode) {
+    [output appendFormat:@"%@%@: %d\n", indent, @"eBullProgressiveMode", self.eBullProgressiveMode];
+  }
+  if (self.hasBAllowChangeCard) {
+    [output appendFormat:@"%@%@: %@\n", indent, @"bAllowChangeCard", [NSNumber numberWithInteger:self.bAllowChangeCard]];
   }
   if (self.hasLRoomTimeLimit) {
     [output appendFormat:@"%@%@: %@\n", indent, @"lRoomTimeLimit", [NSNumber numberWithLongLong:self.lRoomTimeLimit]];
@@ -7478,8 +7731,11 @@ static CSCreateBullGameRoom* defaultCSCreateBullGameRoomInstance = nil;
   if (self.hasIPlacingTimeUpperLimit) {
     [output appendFormat:@"%@%@: %@\n", indent, @"iPlacingTimeUpperLimit", [NSNumber numberWithInteger:self.iPlacingTimeUpperLimit]];
   }
-  if (self.hasBEnableJoker) {
-    [output appendFormat:@"%@%@: %@\n", indent, @"bEnableJoker", [NSNumber numberWithInteger:self.bEnableJoker]];
+  if (self.hasICallDealerTimeUpperLimit) {
+    [output appendFormat:@"%@%@: %@\n", indent, @"iCallDealerTimeUpperLimit", [NSNumber numberWithInteger:self.iCallDealerTimeUpperLimit]];
+  }
+  if (self.hasIBettingTimeUpperLimit) {
+    [output appendFormat:@"%@%@: %@\n", indent, @"iBettingTimeUpperLimit", [NSNumber numberWithInteger:self.iBettingTimeUpperLimit]];
   }
   if (self.hasBBuyinControl) {
     [output appendFormat:@"%@%@: %@\n", indent, @"bBuyinControl", [NSNumber numberWithInteger:self.bBuyinControl]];
@@ -7496,11 +7752,8 @@ static CSCreateBullGameRoom* defaultCSCreateBullGameRoomInstance = nil;
   if (self.hasECreateRoomType) {
     [output appendFormat:@"%@%@: %d\n", indent, @"eCreateRoomType", self.eCreateRoomType];
   }
-  if (self.hasBEnableExitAnytime) {
-    [output appendFormat:@"%@%@: %@\n", indent, @"bEnableExitAnytime", [NSNumber numberWithInteger:self.bEnableExitAnytime]];
-  }
-  if (self.hasLBottomNote) {
-    [output appendFormat:@"%@%@: %@\n", indent, @"lBottomNote", [NSNumber numberWithInteger:self.lBottomNote]];
+  if (self.hasIPushBetMultiple) {
+    [output appendFormat:@"%@%@: %@\n", indent, @"iPushBetMultiple", [NSNumber numberWithInteger:self.iPushBetMultiple]];
   }
   [self.unknownFields writeDescriptionTo:output withIndent:indent];
 }
@@ -7523,16 +7776,20 @@ static CSCreateBullGameRoom* defaultCSCreateBullGameRoomInstance = nil;
       (!self.hasLPoint || self.lPoint == otherMessage.lPoint) &&
       self.hasLBuyInMultiple == otherMessage.hasLBuyInMultiple &&
       (!self.hasLBuyInMultiple || self.lBuyInMultiple == otherMessage.lBuyInMultiple) &&
-      self.hasLMinimumToContinue == otherMessage.hasLMinimumToContinue &&
-      (!self.hasLMinimumToContinue || self.lMinimumToContinue == otherMessage.lMinimumToContinue) &&
+      self.hasEBullProgressiveMode == otherMessage.hasEBullProgressiveMode &&
+      (!self.hasEBullProgressiveMode || self.eBullProgressiveMode == otherMessage.eBullProgressiveMode) &&
+      self.hasBAllowChangeCard == otherMessage.hasBAllowChangeCard &&
+      (!self.hasBAllowChangeCard || self.bAllowChangeCard == otherMessage.bAllowChangeCard) &&
       self.hasLRoomTimeLimit == otherMessage.hasLRoomTimeLimit &&
       (!self.hasLRoomTimeLimit || self.lRoomTimeLimit == otherMessage.lRoomTimeLimit) &&
       self.hasIRoomSeats == otherMessage.hasIRoomSeats &&
       (!self.hasIRoomSeats || self.iRoomSeats == otherMessage.iRoomSeats) &&
       self.hasIPlacingTimeUpperLimit == otherMessage.hasIPlacingTimeUpperLimit &&
       (!self.hasIPlacingTimeUpperLimit || self.iPlacingTimeUpperLimit == otherMessage.iPlacingTimeUpperLimit) &&
-      self.hasBEnableJoker == otherMessage.hasBEnableJoker &&
-      (!self.hasBEnableJoker || self.bEnableJoker == otherMessage.bEnableJoker) &&
+      self.hasICallDealerTimeUpperLimit == otherMessage.hasICallDealerTimeUpperLimit &&
+      (!self.hasICallDealerTimeUpperLimit || self.iCallDealerTimeUpperLimit == otherMessage.iCallDealerTimeUpperLimit) &&
+      self.hasIBettingTimeUpperLimit == otherMessage.hasIBettingTimeUpperLimit &&
+      (!self.hasIBettingTimeUpperLimit || self.iBettingTimeUpperLimit == otherMessage.iBettingTimeUpperLimit) &&
       self.hasBBuyinControl == otherMessage.hasBBuyinControl &&
       (!self.hasBBuyinControl || self.bBuyinControl == otherMessage.bBuyinControl) &&
       self.hasBIpLimit == otherMessage.hasBIpLimit &&
@@ -7543,10 +7800,8 @@ static CSCreateBullGameRoom* defaultCSCreateBullGameRoomInstance = nil;
       (!self.hasLSyncedLeagueId || self.lSyncedLeagueId == otherMessage.lSyncedLeagueId) &&
       self.hasECreateRoomType == otherMessage.hasECreateRoomType &&
       (!self.hasECreateRoomType || self.eCreateRoomType == otherMessage.eCreateRoomType) &&
-      self.hasBEnableExitAnytime == otherMessage.hasBEnableExitAnytime &&
-      (!self.hasBEnableExitAnytime || self.bEnableExitAnytime == otherMessage.bEnableExitAnytime) &&
-      self.hasLBottomNote == otherMessage.hasLBottomNote &&
-      (!self.hasLBottomNote || self.lBottomNote == otherMessage.lBottomNote) &&
+      self.hasIPushBetMultiple == otherMessage.hasIPushBetMultiple &&
+      (!self.hasIPushBetMultiple || self.iPushBetMultiple == otherMessage.iPushBetMultiple) &&
       (self.unknownFields == otherMessage.unknownFields || (self.unknownFields != nil && [self.unknownFields isEqual:otherMessage.unknownFields]));
 }
 - (NSUInteger) hash {
@@ -7566,8 +7821,11 @@ static CSCreateBullGameRoom* defaultCSCreateBullGameRoomInstance = nil;
   if (self.hasLBuyInMultiple) {
     hashCode = hashCode * 31 + [[NSNumber numberWithLongLong:self.lBuyInMultiple] hash];
   }
-  if (self.hasLMinimumToContinue) {
-    hashCode = hashCode * 31 + [[NSNumber numberWithLongLong:self.lMinimumToContinue] hash];
+  if (self.hasEBullProgressiveMode) {
+    hashCode = hashCode * 31 + self.eBullProgressiveMode;
+  }
+  if (self.hasBAllowChangeCard) {
+    hashCode = hashCode * 31 + [[NSNumber numberWithInteger:self.bAllowChangeCard] hash];
   }
   if (self.hasLRoomTimeLimit) {
     hashCode = hashCode * 31 + [[NSNumber numberWithLongLong:self.lRoomTimeLimit] hash];
@@ -7578,8 +7836,11 @@ static CSCreateBullGameRoom* defaultCSCreateBullGameRoomInstance = nil;
   if (self.hasIPlacingTimeUpperLimit) {
     hashCode = hashCode * 31 + [[NSNumber numberWithInteger:self.iPlacingTimeUpperLimit] hash];
   }
-  if (self.hasBEnableJoker) {
-    hashCode = hashCode * 31 + [[NSNumber numberWithInteger:self.bEnableJoker] hash];
+  if (self.hasICallDealerTimeUpperLimit) {
+    hashCode = hashCode * 31 + [[NSNumber numberWithInteger:self.iCallDealerTimeUpperLimit] hash];
+  }
+  if (self.hasIBettingTimeUpperLimit) {
+    hashCode = hashCode * 31 + [[NSNumber numberWithInteger:self.iBettingTimeUpperLimit] hash];
   }
   if (self.hasBBuyinControl) {
     hashCode = hashCode * 31 + [[NSNumber numberWithInteger:self.bBuyinControl] hash];
@@ -7596,11 +7857,8 @@ static CSCreateBullGameRoom* defaultCSCreateBullGameRoomInstance = nil;
   if (self.hasECreateRoomType) {
     hashCode = hashCode * 31 + self.eCreateRoomType;
   }
-  if (self.hasBEnableExitAnytime) {
-    hashCode = hashCode * 31 + [[NSNumber numberWithInteger:self.bEnableExitAnytime] hash];
-  }
-  if (self.hasLBottomNote) {
-    hashCode = hashCode * 31 + [[NSNumber numberWithInteger:self.lBottomNote] hash];
+  if (self.hasIPushBetMultiple) {
+    hashCode = hashCode * 31 + [[NSNumber numberWithInteger:self.iPushBetMultiple] hash];
   }
   hashCode = hashCode * 31 + [self.unknownFields hash];
   return hashCode;
@@ -7660,8 +7918,11 @@ static CSCreateBullGameRoom* defaultCSCreateBullGameRoomInstance = nil;
   if (other.hasLBuyInMultiple) {
     [self setLBuyInMultiple:other.lBuyInMultiple];
   }
-  if (other.hasLMinimumToContinue) {
-    [self setLMinimumToContinue:other.lMinimumToContinue];
+  if (other.hasEBullProgressiveMode) {
+    [self setEBullProgressiveMode:other.eBullProgressiveMode];
+  }
+  if (other.hasBAllowChangeCard) {
+    [self setBAllowChangeCard:other.bAllowChangeCard];
   }
   if (other.hasLRoomTimeLimit) {
     [self setLRoomTimeLimit:other.lRoomTimeLimit];
@@ -7672,8 +7933,11 @@ static CSCreateBullGameRoom* defaultCSCreateBullGameRoomInstance = nil;
   if (other.hasIPlacingTimeUpperLimit) {
     [self setIPlacingTimeUpperLimit:other.iPlacingTimeUpperLimit];
   }
-  if (other.hasBEnableJoker) {
-    [self setBEnableJoker:other.bEnableJoker];
+  if (other.hasICallDealerTimeUpperLimit) {
+    [self setICallDealerTimeUpperLimit:other.iCallDealerTimeUpperLimit];
+  }
+  if (other.hasIBettingTimeUpperLimit) {
+    [self setIBettingTimeUpperLimit:other.iBettingTimeUpperLimit];
   }
   if (other.hasBBuyinControl) {
     [self setBBuyinControl:other.bBuyinControl];
@@ -7690,11 +7954,8 @@ static CSCreateBullGameRoom* defaultCSCreateBullGameRoomInstance = nil;
   if (other.hasECreateRoomType) {
     [self setECreateRoomType:other.eCreateRoomType];
   }
-  if (other.hasBEnableExitAnytime) {
-    [self setBEnableExitAnytime:other.bEnableExitAnytime];
-  }
-  if (other.hasLBottomNote) {
-    [self setLBottomNote:other.lBottomNote];
+  if (other.hasIPushBetMultiple) {
+    [self setIPushBetMultiple:other.iPushBetMultiple];
   }
   [self mergeUnknownFields:other.unknownFields];
   return self;
@@ -7738,56 +7999,65 @@ static CSCreateBullGameRoom* defaultCSCreateBullGameRoomInstance = nil;
         break;
       }
       case 48: {
-        [self setLMinimumToContinue:[input readInt64]];
+        BULL_PROGRESSIVE_MODE value = (BULL_PROGRESSIVE_MODE)[input readEnum];
+        if (BULL_PROGRESSIVE_MODEIsValidValue(value)) {
+          [self setEBullProgressiveMode:value];
+        } else {
+          [unknownFields mergeVarintField:6 value:value];
+        }
         break;
       }
       case 56: {
-        [self setLRoomTimeLimit:[input readInt64]];
+        [self setBAllowChangeCard:[input readInt32]];
         break;
       }
       case 64: {
-        [self setIRoomSeats:[input readInt32]];
+        [self setLRoomTimeLimit:[input readInt64]];
         break;
       }
       case 72: {
-        [self setIPlacingTimeUpperLimit:[input readInt32]];
+        [self setIRoomSeats:[input readInt32]];
         break;
       }
       case 80: {
-        [self setBEnableJoker:[input readInt32]];
+        [self setIPlacingTimeUpperLimit:[input readInt32]];
         break;
       }
       case 88: {
-        [self setBBuyinControl:[input readInt32]];
+        [self setICallDealerTimeUpperLimit:[input readInt32]];
         break;
       }
       case 96: {
-        [self setBIpLimit:[input readInt32]];
+        [self setIBettingTimeUpperLimit:[input readInt32]];
         break;
       }
       case 104: {
-        [self setBGpsLimit:[input readInt32]];
+        [self setBBuyinControl:[input readInt32]];
         break;
       }
       case 112: {
-        [self setLSyncedLeagueId:[input readInt64]];
+        [self setBIpLimit:[input readInt32]];
         break;
       }
       case 120: {
+        [self setBGpsLimit:[input readInt32]];
+        break;
+      }
+      case 128: {
+        [self setLSyncedLeagueId:[input readInt64]];
+        break;
+      }
+      case 136: {
         CREATE_ROOM_TYPE value = (CREATE_ROOM_TYPE)[input readEnum];
         if (CREATE_ROOM_TYPEIsValidValue(value)) {
           [self setECreateRoomType:value];
         } else {
-          [unknownFields mergeVarintField:15 value:value];
+          [unknownFields mergeVarintField:17 value:value];
         }
         break;
       }
-      case 128: {
-        [self setBEnableExitAnytime:[input readInt32]];
-        break;
-      }
-      case 136: {
-        [self setLBottomNote:[input readInt32]];
+      case 144: {
+        [self setIPushBetMultiple:[input readInt32]];
         break;
       }
     }
@@ -7873,20 +8143,36 @@ static CSCreateBullGameRoom* defaultCSCreateBullGameRoomInstance = nil;
   result.lBuyInMultiple = 0L;
   return self;
 }
-- (BOOL) hasLMinimumToContinue {
-  return result.hasLMinimumToContinue;
+- (BOOL) hasEBullProgressiveMode {
+  return result.hasEBullProgressiveMode;
 }
-- (SInt64) lMinimumToContinue {
-  return result.lMinimumToContinue;
+- (BULL_PROGRESSIVE_MODE) eBullProgressiveMode {
+  return result.eBullProgressiveMode;
 }
-- (CSCreateBullGameRoomBuilder*) setLMinimumToContinue:(SInt64) value {
-  result.hasLMinimumToContinue = YES;
-  result.lMinimumToContinue = value;
+- (CSCreateBullGameRoomBuilder*) setEBullProgressiveMode:(BULL_PROGRESSIVE_MODE) value {
+  result.hasEBullProgressiveMode = YES;
+  result.eBullProgressiveMode = value;
   return self;
 }
-- (CSCreateBullGameRoomBuilder*) clearLMinimumToContinue {
-  result.hasLMinimumToContinue = NO;
-  result.lMinimumToContinue = 0L;
+- (CSCreateBullGameRoomBuilder*) clearEBullProgressiveMode {
+  result.hasEBullProgressiveMode = NO;
+  result.eBullProgressiveMode = BULL_PROGRESSIVE_MODEBullProgressiveModeOpendealer;
+  return self;
+}
+- (BOOL) hasBAllowChangeCard {
+  return result.hasBAllowChangeCard;
+}
+- (SInt32) bAllowChangeCard {
+  return result.bAllowChangeCard;
+}
+- (CSCreateBullGameRoomBuilder*) setBAllowChangeCard:(SInt32) value {
+  result.hasBAllowChangeCard = YES;
+  result.bAllowChangeCard = value;
+  return self;
+}
+- (CSCreateBullGameRoomBuilder*) clearBAllowChangeCard {
+  result.hasBAllowChangeCard = NO;
+  result.bAllowChangeCard = 0;
   return self;
 }
 - (BOOL) hasLRoomTimeLimit {
@@ -7937,20 +8223,36 @@ static CSCreateBullGameRoom* defaultCSCreateBullGameRoomInstance = nil;
   result.iPlacingTimeUpperLimit = 0;
   return self;
 }
-- (BOOL) hasBEnableJoker {
-  return result.hasBEnableJoker;
+- (BOOL) hasICallDealerTimeUpperLimit {
+  return result.hasICallDealerTimeUpperLimit;
 }
-- (SInt32) bEnableJoker {
-  return result.bEnableJoker;
+- (SInt32) iCallDealerTimeUpperLimit {
+  return result.iCallDealerTimeUpperLimit;
 }
-- (CSCreateBullGameRoomBuilder*) setBEnableJoker:(SInt32) value {
-  result.hasBEnableJoker = YES;
-  result.bEnableJoker = value;
+- (CSCreateBullGameRoomBuilder*) setICallDealerTimeUpperLimit:(SInt32) value {
+  result.hasICallDealerTimeUpperLimit = YES;
+  result.iCallDealerTimeUpperLimit = value;
   return self;
 }
-- (CSCreateBullGameRoomBuilder*) clearBEnableJoker {
-  result.hasBEnableJoker = NO;
-  result.bEnableJoker = 0;
+- (CSCreateBullGameRoomBuilder*) clearICallDealerTimeUpperLimit {
+  result.hasICallDealerTimeUpperLimit = NO;
+  result.iCallDealerTimeUpperLimit = 0;
+  return self;
+}
+- (BOOL) hasIBettingTimeUpperLimit {
+  return result.hasIBettingTimeUpperLimit;
+}
+- (SInt32) iBettingTimeUpperLimit {
+  return result.iBettingTimeUpperLimit;
+}
+- (CSCreateBullGameRoomBuilder*) setIBettingTimeUpperLimit:(SInt32) value {
+  result.hasIBettingTimeUpperLimit = YES;
+  result.iBettingTimeUpperLimit = value;
+  return self;
+}
+- (CSCreateBullGameRoomBuilder*) clearIBettingTimeUpperLimit {
+  result.hasIBettingTimeUpperLimit = NO;
+  result.iBettingTimeUpperLimit = 0;
   return self;
 }
 - (BOOL) hasBBuyinControl {
@@ -8033,36 +8335,20 @@ static CSCreateBullGameRoom* defaultCSCreateBullGameRoomInstance = nil;
   result.eCreateRoomType = CREATE_ROOM_TYPECahtRoom;
   return self;
 }
-- (BOOL) hasBEnableExitAnytime {
-  return result.hasBEnableExitAnytime;
+- (BOOL) hasIPushBetMultiple {
+  return result.hasIPushBetMultiple;
 }
-- (SInt32) bEnableExitAnytime {
-  return result.bEnableExitAnytime;
+- (SInt32) iPushBetMultiple {
+  return result.iPushBetMultiple;
 }
-- (CSCreateBullGameRoomBuilder*) setBEnableExitAnytime:(SInt32) value {
-  result.hasBEnableExitAnytime = YES;
-  result.bEnableExitAnytime = value;
+- (CSCreateBullGameRoomBuilder*) setIPushBetMultiple:(SInt32) value {
+  result.hasIPushBetMultiple = YES;
+  result.iPushBetMultiple = value;
   return self;
 }
-- (CSCreateBullGameRoomBuilder*) clearBEnableExitAnytime {
-  result.hasBEnableExitAnytime = NO;
-  result.bEnableExitAnytime = 0;
-  return self;
-}
-- (BOOL) hasLBottomNote {
-  return result.hasLBottomNote;
-}
-- (SInt32) lBottomNote {
-  return result.lBottomNote;
-}
-- (CSCreateBullGameRoomBuilder*) setLBottomNote:(SInt32) value {
-  result.hasLBottomNote = YES;
-  result.lBottomNote = value;
-  return self;
-}
-- (CSCreateBullGameRoomBuilder*) clearLBottomNote {
-  result.hasLBottomNote = NO;
-  result.lBottomNote = 0;
+- (CSCreateBullGameRoomBuilder*) clearIPushBetMultiple {
+  result.hasIPushBetMultiple = NO;
+  result.iPushBetMultiple = 0;
   return self;
 }
 @end
@@ -12874,6 +13160,8 @@ static SCEndUpBullGameRsp* defaultSCEndUpBullGameRspInstance = nil;
 @property SInt64 lRoomId;
 @property SInt64 lBettingId;
 @property SInt32 lMultiple;
+@property SInt32 bPushBet;
+@property SInt32 bDoubleBet;
 @end
 
 @implementation CSBullGameAction
@@ -12915,6 +13203,20 @@ static SCEndUpBullGameRsp* defaultSCEndUpBullGameRspInstance = nil;
   hasLMultiple_ = !!value_;
 }
 @synthesize lMultiple;
+- (BOOL) hasBPushBet {
+  return !!hasBPushBet_;
+}
+- (void) setHasBPushBet:(BOOL) value_ {
+  hasBPushBet_ = !!value_;
+}
+@synthesize bPushBet;
+- (BOOL) hasBDoubleBet {
+  return !!hasBDoubleBet_;
+}
+- (void) setHasBDoubleBet:(BOOL) value_ {
+  hasBDoubleBet_ = !!value_;
+}
+@synthesize bDoubleBet;
 - (id) init {
   if ((self = [super init])) {
     self.uuid = 0L;
@@ -12922,6 +13224,8 @@ static SCEndUpBullGameRsp* defaultSCEndUpBullGameRspInstance = nil;
     self.lRoomId = 0L;
     self.lBettingId = 0L;
     self.lMultiple = 0;
+    self.bPushBet = 0;
+    self.bDoubleBet = 0;
   }
   return self;
 }
@@ -12978,6 +13282,12 @@ static CSBullGameAction* defaultCSBullGameActionInstance = nil;
   if (self.hasLMultiple) {
     [output writeInt32:6 value:self.lMultiple];
   }
+  if (self.hasBPushBet) {
+    [output writeInt32:7 value:self.bPushBet];
+  }
+  if (self.hasBDoubleBet) {
+    [output writeInt32:8 value:self.bDoubleBet];
+  }
   [self.unknownFields writeToCodedOutputStream:output];
 }
 - (SInt32) serializedSize {
@@ -13011,6 +13321,12 @@ static CSBullGameAction* defaultCSBullGameActionInstance = nil;
   }
   if (self.hasLMultiple) {
     size_ += computeInt32Size(6, self.lMultiple);
+  }
+  if (self.hasBPushBet) {
+    size_ += computeInt32Size(7, self.bPushBet);
+  }
+  if (self.hasBDoubleBet) {
+    size_ += computeInt32Size(8, self.bDoubleBet);
   }
   size_ += self.unknownFields.serializedSize;
   memoizedSerializedSize = size_;
@@ -13065,6 +13381,12 @@ static CSBullGameAction* defaultCSBullGameActionInstance = nil;
   if (self.hasLMultiple) {
     [output appendFormat:@"%@%@: %@\n", indent, @"lMultiple", [NSNumber numberWithInteger:self.lMultiple]];
   }
+  if (self.hasBPushBet) {
+    [output appendFormat:@"%@%@: %@\n", indent, @"bPushBet", [NSNumber numberWithInteger:self.bPushBet]];
+  }
+  if (self.hasBDoubleBet) {
+    [output appendFormat:@"%@%@: %@\n", indent, @"bDoubleBet", [NSNumber numberWithInteger:self.bDoubleBet]];
+  }
   [self.unknownFields writeDescriptionTo:output withIndent:indent];
 }
 - (BOOL) isEqual:(id)other {
@@ -13087,6 +13409,10 @@ static CSBullGameAction* defaultCSBullGameActionInstance = nil;
       (!self.hasLBettingId || self.lBettingId == otherMessage.lBettingId) &&
       self.hasLMultiple == otherMessage.hasLMultiple &&
       (!self.hasLMultiple || self.lMultiple == otherMessage.lMultiple) &&
+      self.hasBPushBet == otherMessage.hasBPushBet &&
+      (!self.hasBPushBet || self.bPushBet == otherMessage.bPushBet) &&
+      self.hasBDoubleBet == otherMessage.hasBDoubleBet &&
+      (!self.hasBDoubleBet || self.bDoubleBet == otherMessage.bDoubleBet) &&
       (self.unknownFields == otherMessage.unknownFields || (self.unknownFields != nil && [self.unknownFields isEqual:otherMessage.unknownFields]));
 }
 - (NSUInteger) hash {
@@ -13108,6 +13434,12 @@ static CSBullGameAction* defaultCSBullGameActionInstance = nil;
   }
   if (self.hasLMultiple) {
     hashCode = hashCode * 31 + [[NSNumber numberWithInteger:self.lMultiple] hash];
+  }
+  if (self.hasBPushBet) {
+    hashCode = hashCode * 31 + [[NSNumber numberWithInteger:self.bPushBet] hash];
+  }
+  if (self.hasBDoubleBet) {
+    hashCode = hashCode * 31 + [[NSNumber numberWithInteger:self.bDoubleBet] hash];
   }
   hashCode = hashCode * 31 + [self.unknownFields hash];
   return hashCode;
@@ -13174,6 +13506,12 @@ static CSBullGameAction* defaultCSBullGameActionInstance = nil;
   if (other.hasLMultiple) {
     [self setLMultiple:other.lMultiple];
   }
+  if (other.hasBPushBet) {
+    [self setBPushBet:other.bPushBet];
+  }
+  if (other.hasBDoubleBet) {
+    [self setBDoubleBet:other.bDoubleBet];
+  }
   [self mergeUnknownFields:other.unknownFields];
   return self;
 }
@@ -13222,6 +13560,14 @@ static CSBullGameAction* defaultCSBullGameActionInstance = nil;
       }
       case 48: {
         [self setLMultiple:[input readInt32]];
+        break;
+      }
+      case 56: {
+        [self setBPushBet:[input readInt32]];
+        break;
+      }
+      case 64: {
+        [self setBDoubleBet:[input readInt32]];
         break;
       }
     }
@@ -13330,6 +13676,38 @@ static CSBullGameAction* defaultCSBullGameActionInstance = nil;
 - (CSBullGameActionBuilder*) clearLMultiple {
   result.hasLMultiple = NO;
   result.lMultiple = 0;
+  return self;
+}
+- (BOOL) hasBPushBet {
+  return result.hasBPushBet;
+}
+- (SInt32) bPushBet {
+  return result.bPushBet;
+}
+- (CSBullGameActionBuilder*) setBPushBet:(SInt32) value {
+  result.hasBPushBet = YES;
+  result.bPushBet = value;
+  return self;
+}
+- (CSBullGameActionBuilder*) clearBPushBet {
+  result.hasBPushBet = NO;
+  result.bPushBet = 0;
+  return self;
+}
+- (BOOL) hasBDoubleBet {
+  return result.hasBDoubleBet;
+}
+- (SInt32) bDoubleBet {
+  return result.bDoubleBet;
+}
+- (CSBullGameActionBuilder*) setBDoubleBet:(SInt32) value {
+  result.hasBDoubleBet = YES;
+  result.bDoubleBet = value;
+  return self;
+}
+- (CSBullGameActionBuilder*) clearBDoubleBet {
+  result.hasBDoubleBet = NO;
+  result.bDoubleBet = 0;
   return self;
 }
 @end
@@ -13630,6 +14008,650 @@ static SCBullGameActionRsp* defaultSCBullGameActionRspInstance = nil;
 - (SCBullGameActionRspBuilder*) clearLBettingId {
   result.hasLBettingId = NO;
   result.lBettingId = 0L;
+  return self;
+}
+@end
+
+@interface CSBullChangeCard ()
+@property SInt64 uuid;
+@property SInt64 lRoomId;
+@property SInt64 lBettingId;
+@end
+
+@implementation CSBullChangeCard
+
+- (BOOL) hasUuid {
+  return !!hasUuid_;
+}
+- (void) setHasUuid:(BOOL) value_ {
+  hasUuid_ = !!value_;
+}
+@synthesize uuid;
+- (BOOL) hasLRoomId {
+  return !!hasLRoomId_;
+}
+- (void) setHasLRoomId:(BOOL) value_ {
+  hasLRoomId_ = !!value_;
+}
+@synthesize lRoomId;
+- (BOOL) hasLBettingId {
+  return !!hasLBettingId_;
+}
+- (void) setHasLBettingId:(BOOL) value_ {
+  hasLBettingId_ = !!value_;
+}
+@synthesize lBettingId;
+- (id) init {
+  if ((self = [super init])) {
+    self.uuid = 0L;
+    self.lRoomId = 0L;
+    self.lBettingId = 0L;
+  }
+  return self;
+}
+static CSBullChangeCard* defaultCSBullChangeCardInstance = nil;
++ (void) initialize {
+  if (self == [CSBullChangeCard class]) {
+    defaultCSBullChangeCardInstance = [[CSBullChangeCard alloc] init];
+  }
+}
++ (CSBullChangeCard*) defaultInstance {
+  return defaultCSBullChangeCardInstance;
+}
+- (CSBullChangeCard*) defaultInstance {
+  return defaultCSBullChangeCardInstance;
+}
+- (BOOL) isInitialized {
+  if (!self.hasUuid) {
+    return NO;
+  }
+  if (!self.hasLRoomId) {
+    return NO;
+  }
+  return YES;
+}
+- (void) writeToCodedOutputStream:(PBCodedOutputStream*) output {
+  if (self.hasUuid) {
+    [output writeInt64:1 value:self.uuid];
+  }
+  if (self.hasLRoomId) {
+    [output writeInt64:2 value:self.lRoomId];
+  }
+  if (self.hasLBettingId) {
+    [output writeInt64:3 value:self.lBettingId];
+  }
+  [self.unknownFields writeToCodedOutputStream:output];
+}
+- (SInt32) serializedSize {
+  __block SInt32 size_ = memoizedSerializedSize;
+  if (size_ != -1) {
+    return size_;
+  }
+
+  size_ = 0;
+  if (self.hasUuid) {
+    size_ += computeInt64Size(1, self.uuid);
+  }
+  if (self.hasLRoomId) {
+    size_ += computeInt64Size(2, self.lRoomId);
+  }
+  if (self.hasLBettingId) {
+    size_ += computeInt64Size(3, self.lBettingId);
+  }
+  size_ += self.unknownFields.serializedSize;
+  memoizedSerializedSize = size_;
+  return size_;
+}
++ (CSBullChangeCard*) parseFromData:(NSData*) data {
+  return (CSBullChangeCard*)[[[CSBullChangeCard builder] mergeFromData:data] build];
+}
++ (CSBullChangeCard*) parseFromData:(NSData*) data extensionRegistry:(PBExtensionRegistry*) extensionRegistry {
+  return (CSBullChangeCard*)[[[CSBullChangeCard builder] mergeFromData:data extensionRegistry:extensionRegistry] build];
+}
++ (CSBullChangeCard*) parseFromInputStream:(NSInputStream*) input {
+  return (CSBullChangeCard*)[[[CSBullChangeCard builder] mergeFromInputStream:input] build];
+}
++ (CSBullChangeCard*) parseFromInputStream:(NSInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry {
+  return (CSBullChangeCard*)[[[CSBullChangeCard builder] mergeFromInputStream:input extensionRegistry:extensionRegistry] build];
+}
++ (CSBullChangeCard*) parseFromCodedInputStream:(PBCodedInputStream*) input {
+  return (CSBullChangeCard*)[[[CSBullChangeCard builder] mergeFromCodedInputStream:input] build];
+}
++ (CSBullChangeCard*) parseFromCodedInputStream:(PBCodedInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry {
+  return (CSBullChangeCard*)[[[CSBullChangeCard builder] mergeFromCodedInputStream:input extensionRegistry:extensionRegistry] build];
+}
++ (CSBullChangeCardBuilder*) builder {
+  return [[CSBullChangeCardBuilder alloc] init];
+}
++ (CSBullChangeCardBuilder*) builderWithPrototype:(CSBullChangeCard*) prototype {
+  return [[CSBullChangeCard builder] mergeFrom:prototype];
+}
+- (CSBullChangeCardBuilder*) builder {
+  return [CSBullChangeCard builder];
+}
+- (CSBullChangeCardBuilder*) toBuilder {
+  return [CSBullChangeCard builderWithPrototype:self];
+}
+- (void) writeDescriptionTo:(NSMutableString*) output withIndent:(NSString*) indent {
+  if (self.hasUuid) {
+    [output appendFormat:@"%@%@: %@\n", indent, @"uuid", [NSNumber numberWithLongLong:self.uuid]];
+  }
+  if (self.hasLRoomId) {
+    [output appendFormat:@"%@%@: %@\n", indent, @"lRoomId", [NSNumber numberWithLongLong:self.lRoomId]];
+  }
+  if (self.hasLBettingId) {
+    [output appendFormat:@"%@%@: %@\n", indent, @"lBettingId", [NSNumber numberWithLongLong:self.lBettingId]];
+  }
+  [self.unknownFields writeDescriptionTo:output withIndent:indent];
+}
+- (BOOL) isEqual:(id)other {
+  if (other == self) {
+    return YES;
+  }
+  if (![other isKindOfClass:[CSBullChangeCard class]]) {
+    return NO;
+  }
+  CSBullChangeCard *otherMessage = other;
+  return
+      self.hasUuid == otherMessage.hasUuid &&
+      (!self.hasUuid || self.uuid == otherMessage.uuid) &&
+      self.hasLRoomId == otherMessage.hasLRoomId &&
+      (!self.hasLRoomId || self.lRoomId == otherMessage.lRoomId) &&
+      self.hasLBettingId == otherMessage.hasLBettingId &&
+      (!self.hasLBettingId || self.lBettingId == otherMessage.lBettingId) &&
+      (self.unknownFields == otherMessage.unknownFields || (self.unknownFields != nil && [self.unknownFields isEqual:otherMessage.unknownFields]));
+}
+- (NSUInteger) hash {
+  __block NSUInteger hashCode = 7;
+  if (self.hasUuid) {
+    hashCode = hashCode * 31 + [[NSNumber numberWithLongLong:self.uuid] hash];
+  }
+  if (self.hasLRoomId) {
+    hashCode = hashCode * 31 + [[NSNumber numberWithLongLong:self.lRoomId] hash];
+  }
+  if (self.hasLBettingId) {
+    hashCode = hashCode * 31 + [[NSNumber numberWithLongLong:self.lBettingId] hash];
+  }
+  hashCode = hashCode * 31 + [self.unknownFields hash];
+  return hashCode;
+}
+@end
+
+@interface CSBullChangeCardBuilder()
+@property (strong) CSBullChangeCard* result;
+@end
+
+@implementation CSBullChangeCardBuilder
+@synthesize result;
+- (id) init {
+  if ((self = [super init])) {
+    self.result = [[CSBullChangeCard alloc] init];
+  }
+  return self;
+}
+- (PBGeneratedMessage*) internalGetResult {
+  return result;
+}
+- (CSBullChangeCardBuilder*) clear {
+  self.result = [[CSBullChangeCard alloc] init];
+  return self;
+}
+- (CSBullChangeCardBuilder*) clone {
+  return [CSBullChangeCard builderWithPrototype:result];
+}
+- (CSBullChangeCard*) defaultInstance {
+  return [CSBullChangeCard defaultInstance];
+}
+- (CSBullChangeCard*) build {
+  [self checkInitialized];
+  return [self buildPartial];
+}
+- (CSBullChangeCard*) buildPartial {
+  CSBullChangeCard* returnMe = result;
+  self.result = nil;
+  return returnMe;
+}
+- (CSBullChangeCardBuilder*) mergeFrom:(CSBullChangeCard*) other {
+  if (other == [CSBullChangeCard defaultInstance]) {
+    return self;
+  }
+  if (other.hasUuid) {
+    [self setUuid:other.uuid];
+  }
+  if (other.hasLRoomId) {
+    [self setLRoomId:other.lRoomId];
+  }
+  if (other.hasLBettingId) {
+    [self setLBettingId:other.lBettingId];
+  }
+  [self mergeUnknownFields:other.unknownFields];
+  return self;
+}
+- (CSBullChangeCardBuilder*) mergeFromCodedInputStream:(PBCodedInputStream*) input {
+  return [self mergeFromCodedInputStream:input extensionRegistry:[PBExtensionRegistry emptyRegistry]];
+}
+- (CSBullChangeCardBuilder*) mergeFromCodedInputStream:(PBCodedInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry {
+  PBUnknownFieldSetBuilder* unknownFields = [PBUnknownFieldSet builderWithUnknownFields:self.unknownFields];
+  while (YES) {
+    SInt32 tag = [input readTag];
+    switch (tag) {
+      case 0:
+        [self setUnknownFields:[unknownFields build]];
+        return self;
+      default: {
+        if (![self parseUnknownField:input unknownFields:unknownFields extensionRegistry:extensionRegistry tag:tag]) {
+          [self setUnknownFields:[unknownFields build]];
+          return self;
+        }
+        break;
+      }
+      case 8: {
+        [self setUuid:[input readInt64]];
+        break;
+      }
+      case 16: {
+        [self setLRoomId:[input readInt64]];
+        break;
+      }
+      case 24: {
+        [self setLBettingId:[input readInt64]];
+        break;
+      }
+    }
+  }
+}
+- (BOOL) hasUuid {
+  return result.hasUuid;
+}
+- (SInt64) uuid {
+  return result.uuid;
+}
+- (CSBullChangeCardBuilder*) setUuid:(SInt64) value {
+  result.hasUuid = YES;
+  result.uuid = value;
+  return self;
+}
+- (CSBullChangeCardBuilder*) clearUuid {
+  result.hasUuid = NO;
+  result.uuid = 0L;
+  return self;
+}
+- (BOOL) hasLRoomId {
+  return result.hasLRoomId;
+}
+- (SInt64) lRoomId {
+  return result.lRoomId;
+}
+- (CSBullChangeCardBuilder*) setLRoomId:(SInt64) value {
+  result.hasLRoomId = YES;
+  result.lRoomId = value;
+  return self;
+}
+- (CSBullChangeCardBuilder*) clearLRoomId {
+  result.hasLRoomId = NO;
+  result.lRoomId = 0L;
+  return self;
+}
+- (BOOL) hasLBettingId {
+  return result.hasLBettingId;
+}
+- (SInt64) lBettingId {
+  return result.lBettingId;
+}
+- (CSBullChangeCardBuilder*) setLBettingId:(SInt64) value {
+  result.hasLBettingId = YES;
+  result.lBettingId = value;
+  return self;
+}
+- (CSBullChangeCardBuilder*) clearLBettingId {
+  result.hasLBettingId = NO;
+  result.lBettingId = 0L;
+  return self;
+}
+@end
+
+@interface SCBullChangeCardRsp ()
+@property ERROR_CODE_TYPE eErrCode;
+@property SInt64 lRoomId;
+@property SInt64 lBettingId;
+@property SInt32 iCard;
+@end
+
+@implementation SCBullChangeCardRsp
+
+- (BOOL) hasEErrCode {
+  return !!hasEErrCode_;
+}
+- (void) setHasEErrCode:(BOOL) value_ {
+  hasEErrCode_ = !!value_;
+}
+@synthesize eErrCode;
+- (BOOL) hasLRoomId {
+  return !!hasLRoomId_;
+}
+- (void) setHasLRoomId:(BOOL) value_ {
+  hasLRoomId_ = !!value_;
+}
+@synthesize lRoomId;
+- (BOOL) hasLBettingId {
+  return !!hasLBettingId_;
+}
+- (void) setHasLBettingId:(BOOL) value_ {
+  hasLBettingId_ = !!value_;
+}
+@synthesize lBettingId;
+- (BOOL) hasICard {
+  return !!hasICard_;
+}
+- (void) setHasICard:(BOOL) value_ {
+  hasICard_ = !!value_;
+}
+@synthesize iCard;
+- (id) init {
+  if ((self = [super init])) {
+    self.eErrCode = ERROR_CODE_TYPEErrorCodeTypeSuccess;
+    self.lRoomId = 0L;
+    self.lBettingId = 0L;
+    self.iCard = 0;
+  }
+  return self;
+}
+static SCBullChangeCardRsp* defaultSCBullChangeCardRspInstance = nil;
++ (void) initialize {
+  if (self == [SCBullChangeCardRsp class]) {
+    defaultSCBullChangeCardRspInstance = [[SCBullChangeCardRsp alloc] init];
+  }
+}
++ (SCBullChangeCardRsp*) defaultInstance {
+  return defaultSCBullChangeCardRspInstance;
+}
+- (SCBullChangeCardRsp*) defaultInstance {
+  return defaultSCBullChangeCardRspInstance;
+}
+- (BOOL) isInitialized {
+  if (!self.hasEErrCode) {
+    return NO;
+  }
+  return YES;
+}
+- (void) writeToCodedOutputStream:(PBCodedOutputStream*) output {
+  if (self.hasEErrCode) {
+    [output writeEnum:1 value:self.eErrCode];
+  }
+  if (self.hasLRoomId) {
+    [output writeInt64:2 value:self.lRoomId];
+  }
+  if (self.hasLBettingId) {
+    [output writeInt64:3 value:self.lBettingId];
+  }
+  if (self.hasICard) {
+    [output writeInt32:4 value:self.iCard];
+  }
+  [self.unknownFields writeToCodedOutputStream:output];
+}
+- (SInt32) serializedSize {
+  __block SInt32 size_ = memoizedSerializedSize;
+  if (size_ != -1) {
+    return size_;
+  }
+
+  size_ = 0;
+  if (self.hasEErrCode) {
+    size_ += computeEnumSize(1, self.eErrCode);
+  }
+  if (self.hasLRoomId) {
+    size_ += computeInt64Size(2, self.lRoomId);
+  }
+  if (self.hasLBettingId) {
+    size_ += computeInt64Size(3, self.lBettingId);
+  }
+  if (self.hasICard) {
+    size_ += computeInt32Size(4, self.iCard);
+  }
+  size_ += self.unknownFields.serializedSize;
+  memoizedSerializedSize = size_;
+  return size_;
+}
++ (SCBullChangeCardRsp*) parseFromData:(NSData*) data {
+  return (SCBullChangeCardRsp*)[[[SCBullChangeCardRsp builder] mergeFromData:data] build];
+}
++ (SCBullChangeCardRsp*) parseFromData:(NSData*) data extensionRegistry:(PBExtensionRegistry*) extensionRegistry {
+  return (SCBullChangeCardRsp*)[[[SCBullChangeCardRsp builder] mergeFromData:data extensionRegistry:extensionRegistry] build];
+}
++ (SCBullChangeCardRsp*) parseFromInputStream:(NSInputStream*) input {
+  return (SCBullChangeCardRsp*)[[[SCBullChangeCardRsp builder] mergeFromInputStream:input] build];
+}
++ (SCBullChangeCardRsp*) parseFromInputStream:(NSInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry {
+  return (SCBullChangeCardRsp*)[[[SCBullChangeCardRsp builder] mergeFromInputStream:input extensionRegistry:extensionRegistry] build];
+}
++ (SCBullChangeCardRsp*) parseFromCodedInputStream:(PBCodedInputStream*) input {
+  return (SCBullChangeCardRsp*)[[[SCBullChangeCardRsp builder] mergeFromCodedInputStream:input] build];
+}
++ (SCBullChangeCardRsp*) parseFromCodedInputStream:(PBCodedInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry {
+  return (SCBullChangeCardRsp*)[[[SCBullChangeCardRsp builder] mergeFromCodedInputStream:input extensionRegistry:extensionRegistry] build];
+}
++ (SCBullChangeCardRspBuilder*) builder {
+  return [[SCBullChangeCardRspBuilder alloc] init];
+}
++ (SCBullChangeCardRspBuilder*) builderWithPrototype:(SCBullChangeCardRsp*) prototype {
+  return [[SCBullChangeCardRsp builder] mergeFrom:prototype];
+}
+- (SCBullChangeCardRspBuilder*) builder {
+  return [SCBullChangeCardRsp builder];
+}
+- (SCBullChangeCardRspBuilder*) toBuilder {
+  return [SCBullChangeCardRsp builderWithPrototype:self];
+}
+- (void) writeDescriptionTo:(NSMutableString*) output withIndent:(NSString*) indent {
+  if (self.hasEErrCode) {
+    [output appendFormat:@"%@%@: %d\n", indent, @"eErrCode", self.eErrCode];
+  }
+  if (self.hasLRoomId) {
+    [output appendFormat:@"%@%@: %@\n", indent, @"lRoomId", [NSNumber numberWithLongLong:self.lRoomId]];
+  }
+  if (self.hasLBettingId) {
+    [output appendFormat:@"%@%@: %@\n", indent, @"lBettingId", [NSNumber numberWithLongLong:self.lBettingId]];
+  }
+  if (self.hasICard) {
+    [output appendFormat:@"%@%@: %@\n", indent, @"iCard", [NSNumber numberWithInteger:self.iCard]];
+  }
+  [self.unknownFields writeDescriptionTo:output withIndent:indent];
+}
+- (BOOL) isEqual:(id)other {
+  if (other == self) {
+    return YES;
+  }
+  if (![other isKindOfClass:[SCBullChangeCardRsp class]]) {
+    return NO;
+  }
+  SCBullChangeCardRsp *otherMessage = other;
+  return
+      self.hasEErrCode == otherMessage.hasEErrCode &&
+      (!self.hasEErrCode || self.eErrCode == otherMessage.eErrCode) &&
+      self.hasLRoomId == otherMessage.hasLRoomId &&
+      (!self.hasLRoomId || self.lRoomId == otherMessage.lRoomId) &&
+      self.hasLBettingId == otherMessage.hasLBettingId &&
+      (!self.hasLBettingId || self.lBettingId == otherMessage.lBettingId) &&
+      self.hasICard == otherMessage.hasICard &&
+      (!self.hasICard || self.iCard == otherMessage.iCard) &&
+      (self.unknownFields == otherMessage.unknownFields || (self.unknownFields != nil && [self.unknownFields isEqual:otherMessage.unknownFields]));
+}
+- (NSUInteger) hash {
+  __block NSUInteger hashCode = 7;
+  if (self.hasEErrCode) {
+    hashCode = hashCode * 31 + self.eErrCode;
+  }
+  if (self.hasLRoomId) {
+    hashCode = hashCode * 31 + [[NSNumber numberWithLongLong:self.lRoomId] hash];
+  }
+  if (self.hasLBettingId) {
+    hashCode = hashCode * 31 + [[NSNumber numberWithLongLong:self.lBettingId] hash];
+  }
+  if (self.hasICard) {
+    hashCode = hashCode * 31 + [[NSNumber numberWithInteger:self.iCard] hash];
+  }
+  hashCode = hashCode * 31 + [self.unknownFields hash];
+  return hashCode;
+}
+@end
+
+@interface SCBullChangeCardRspBuilder()
+@property (strong) SCBullChangeCardRsp* result;
+@end
+
+@implementation SCBullChangeCardRspBuilder
+@synthesize result;
+- (id) init {
+  if ((self = [super init])) {
+    self.result = [[SCBullChangeCardRsp alloc] init];
+  }
+  return self;
+}
+- (PBGeneratedMessage*) internalGetResult {
+  return result;
+}
+- (SCBullChangeCardRspBuilder*) clear {
+  self.result = [[SCBullChangeCardRsp alloc] init];
+  return self;
+}
+- (SCBullChangeCardRspBuilder*) clone {
+  return [SCBullChangeCardRsp builderWithPrototype:result];
+}
+- (SCBullChangeCardRsp*) defaultInstance {
+  return [SCBullChangeCardRsp defaultInstance];
+}
+- (SCBullChangeCardRsp*) build {
+  [self checkInitialized];
+  return [self buildPartial];
+}
+- (SCBullChangeCardRsp*) buildPartial {
+  SCBullChangeCardRsp* returnMe = result;
+  self.result = nil;
+  return returnMe;
+}
+- (SCBullChangeCardRspBuilder*) mergeFrom:(SCBullChangeCardRsp*) other {
+  if (other == [SCBullChangeCardRsp defaultInstance]) {
+    return self;
+  }
+  if (other.hasEErrCode) {
+    [self setEErrCode:other.eErrCode];
+  }
+  if (other.hasLRoomId) {
+    [self setLRoomId:other.lRoomId];
+  }
+  if (other.hasLBettingId) {
+    [self setLBettingId:other.lBettingId];
+  }
+  if (other.hasICard) {
+    [self setICard:other.iCard];
+  }
+  [self mergeUnknownFields:other.unknownFields];
+  return self;
+}
+- (SCBullChangeCardRspBuilder*) mergeFromCodedInputStream:(PBCodedInputStream*) input {
+  return [self mergeFromCodedInputStream:input extensionRegistry:[PBExtensionRegistry emptyRegistry]];
+}
+- (SCBullChangeCardRspBuilder*) mergeFromCodedInputStream:(PBCodedInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry {
+  PBUnknownFieldSetBuilder* unknownFields = [PBUnknownFieldSet builderWithUnknownFields:self.unknownFields];
+  while (YES) {
+    SInt32 tag = [input readTag];
+    switch (tag) {
+      case 0:
+        [self setUnknownFields:[unknownFields build]];
+        return self;
+      default: {
+        if (![self parseUnknownField:input unknownFields:unknownFields extensionRegistry:extensionRegistry tag:tag]) {
+          [self setUnknownFields:[unknownFields build]];
+          return self;
+        }
+        break;
+      }
+      case 8: {
+        ERROR_CODE_TYPE value = (ERROR_CODE_TYPE)[input readEnum];
+        if (ERROR_CODE_TYPEIsValidValue(value)) {
+          [self setEErrCode:value];
+        } else {
+          [unknownFields mergeVarintField:1 value:value];
+        }
+        break;
+      }
+      case 16: {
+        [self setLRoomId:[input readInt64]];
+        break;
+      }
+      case 24: {
+        [self setLBettingId:[input readInt64]];
+        break;
+      }
+      case 32: {
+        [self setICard:[input readInt32]];
+        break;
+      }
+    }
+  }
+}
+- (BOOL) hasEErrCode {
+  return result.hasEErrCode;
+}
+- (ERROR_CODE_TYPE) eErrCode {
+  return result.eErrCode;
+}
+- (SCBullChangeCardRspBuilder*) setEErrCode:(ERROR_CODE_TYPE) value {
+  result.hasEErrCode = YES;
+  result.eErrCode = value;
+  return self;
+}
+- (SCBullChangeCardRspBuilder*) clearEErrCode {
+  result.hasEErrCode = NO;
+  result.eErrCode = ERROR_CODE_TYPEErrorCodeTypeSuccess;
+  return self;
+}
+- (BOOL) hasLRoomId {
+  return result.hasLRoomId;
+}
+- (SInt64) lRoomId {
+  return result.lRoomId;
+}
+- (SCBullChangeCardRspBuilder*) setLRoomId:(SInt64) value {
+  result.hasLRoomId = YES;
+  result.lRoomId = value;
+  return self;
+}
+- (SCBullChangeCardRspBuilder*) clearLRoomId {
+  result.hasLRoomId = NO;
+  result.lRoomId = 0L;
+  return self;
+}
+- (BOOL) hasLBettingId {
+  return result.hasLBettingId;
+}
+- (SInt64) lBettingId {
+  return result.lBettingId;
+}
+- (SCBullChangeCardRspBuilder*) setLBettingId:(SInt64) value {
+  result.hasLBettingId = YES;
+  result.lBettingId = value;
+  return self;
+}
+- (SCBullChangeCardRspBuilder*) clearLBettingId {
+  result.hasLBettingId = NO;
+  result.lBettingId = 0L;
+  return self;
+}
+- (BOOL) hasICard {
+  return result.hasICard;
+}
+- (SInt32) iCard {
+  return result.iCard;
+}
+- (SCBullChangeCardRspBuilder*) setICard:(SInt32) value {
+  result.hasICard = YES;
+  result.iCard = value;
+  return self;
+}
+- (SCBullChangeCardRspBuilder*) clearICard {
+  result.hasICard = NO;
+  result.iCard = 0;
   return self;
 }
 @end

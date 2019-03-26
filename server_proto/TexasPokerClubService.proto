@@ -934,7 +934,15 @@ message SetLeagueDispatchResponse{
     optional LeagueBaseInfo stLeagueBaseInfo=2;                                     
 }
 
-
+//联盟保险交接设置
+message SetLeagueInsHandsRequest{
+    required int64 lLeagueID =1; 
+    optional double dInsHandsNum =2;                                    //-1 为不修改
+}
+message SetLeagueInsHandsResponse{
+    required int32 iErrorCode = 1;                                    //成功码 0成功          
+    optional LeagueBaseInfo stLeagueBaseInfo=2;                                     
+}
 
 
 //庄闲游戏共用此结构体
@@ -1396,6 +1404,7 @@ service ClubService {
     rpc insuranceDispatch(InsuranceDispatchRequest) returns(InsuranceDispatchResponse);
     rpc setLeagueDispatch(SetLeagueDispatchRequest) returns(SetLeagueDispatchResponse);
     rpc setClubDrawRate(SetClubDrawRateRequest) returns(SetClubDrawRateResponse);
+    rpc setLeagueInsHands(SetLeagueInsHandsRequest) returns(SetLeagueInsHandsResponse);
     rpc setCrbProportion(SetCrbProportionRequest) returns(SetCrbProportionResponse);
     rpc setBuyInThreshold(SetBuyInThresholdRequest) returns(SetBuyInThresholdResponse);
     rpc setLoseThreshold(SetLoseThresholdRequest) returns(SetLoseThresholdResponse);

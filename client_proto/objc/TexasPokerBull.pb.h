@@ -40,6 +40,8 @@
 @class CSBullBuyBuyInBuilder;
 @class CSBullBuyinAction;
 @class CSBullBuyinActionBuilder;
+@class CSBullChangeCard;
+@class CSBullChangeCardBuilder;
 @class CSBullForceStandup;
 @class CSBullForceStandupBuilder;
 @class CSBullGameAction;
@@ -538,6 +540,8 @@
 @class SCBullBuyBuyInRspBuilder;
 @class SCBullBuyinActionRsp;
 @class SCBullBuyinActionRspBuilder;
+@class SCBullChangeCardRsp;
+@class SCBullChangeCardRspBuilder;
 @class SCBullForceStandupRsp;
 @class SCBullForceStandupRspBuilder;
 @class SCBullGameActionRsp;
@@ -1007,10 +1011,12 @@ BOOL BULL_GAME_ACT_TYPEIsValidValue(BULL_GAME_ACT_TYPE value);
 @interface BullGameRoomInfo : PBGeneratedMessage {
 @private
   BOOL hasLGameHandId_:1;
+  BOOL hasIChangeCardOrder_:1;
   BOOL hasBStateChange_:1;
   BOOL hasStBullGameRoomBaseInfo_:1;
   BOOL hasEBullRoomGameState_:1;
   SInt64 lGameHandId;
+  SInt64 iChangeCardOrder;
   SInt32 bStateChange;
   BullGameRoomBaseInfo* stBullGameRoomBaseInfo;
   BULL_ROOM_GAME_STATE eBullRoomGameState;
@@ -1021,12 +1027,14 @@ BOOL BULL_GAME_ACT_TYPEIsValidValue(BULL_GAME_ACT_TYPE value);
 - (BOOL) hasEBullRoomGameState;
 - (BOOL) hasBStateChange;
 - (BOOL) hasLGameHandId;
+- (BOOL) hasIChangeCardOrder;
 @property (readonly, strong) BullGameRoomBaseInfo* stBullGameRoomBaseInfo;
 @property (readonly) BULL_ROOM_GAME_STATE eBullRoomGameState;
 @property (readonly, strong) NSArray * vBullUserGameInfoNet;
 @property (readonly) SInt32 bStateChange;
 @property (readonly) SInt64 lGameHandId;
 @property (readonly, strong) PBArray * vKickedUserIds;
+@property (readonly) SInt64 iChangeCardOrder;
 - (BullUserGameInfoNet*)vBullUserGameInfoNetAtIndex:(NSUInteger)index;
 - (SInt64)vKickedUserIdsAtIndex:(NSUInteger)index;
 
@@ -1099,6 +1107,11 @@ BOOL BULL_GAME_ACT_TYPEIsValidValue(BULL_GAME_ACT_TYPE value);
 - (BullGameRoomInfoBuilder *)setVKickedUserIdsArray:(NSArray *)array;
 - (BullGameRoomInfoBuilder *)setVKickedUserIdsValues:(const SInt64 *)values count:(NSUInteger)count;
 - (BullGameRoomInfoBuilder *)clearVKickedUserIds;
+
+- (BOOL) hasIChangeCardOrder;
+- (SInt64) iChangeCardOrder;
+- (BullGameRoomInfoBuilder*) setIChangeCardOrder:(SInt64) value;
+- (BullGameRoomInfoBuilder*) clearIChangeCardOrder;
 @end
 
 @interface SCBullGameRoomStateChange : PBGeneratedMessage {
@@ -1745,8 +1758,8 @@ BOOL BULL_GAME_ACT_TYPEIsValidValue(BULL_GAME_ACT_TYPE value);
   BOOL hasLBuyinTime_:1;
   BOOL hasLLeaveTableEnterTime_:1;
   BOOL hasIDelayDuration_:1;
-  BOOL hasLForcedBuyInEnterTime_:1;
   BOOL hasLActionMultiple_:1;
+  BOOL hasBLastVictoryMultiple_:1;
   BOOL hasBGameRoleDealer_:1;
   BOOL hasBBuyin_:1;
   BOOL hasLBuyinStacks_:1;
@@ -1757,7 +1770,10 @@ BOOL BULL_GAME_ACT_TYPEIsValidValue(BULL_GAME_ACT_TYPE value);
   BOOL hasIDelayCost_:1;
   BOOL hasIDelayTimeUnit_:1;
   BOOL hasIDelayTotalTimes_:1;
-  BOOL hasBInForcedBuyIn_:1;
+  BOOL hasBLastPlayer_:1;
+  BOOL hasBLastVictory_:1;
+  BOOL hasBLastPushBet_:1;
+  BOOL hasBCurrentHighestDealerFail_:1;
   BOOL hasStUserInfo_:1;
   BOOL hasStBullScoreInfo_:1;
   BOOL hasEBullUserGameState_:1;
@@ -1769,8 +1785,8 @@ BOOL BULL_GAME_ACT_TYPEIsValidValue(BULL_GAME_ACT_TYPE value);
   SInt64 lBuyinTime;
   SInt64 lLeaveTableEnterTime;
   SInt64 iDelayDuration;
-  SInt64 lForcedBuyInEnterTime;
   SInt64 lActionMultiple;
+  SInt64 bLastVictoryMultiple;
   SInt32 bGameRoleDealer;
   SInt32 bBuyin;
   SInt32 lBuyinStacks;
@@ -1781,7 +1797,10 @@ BOOL BULL_GAME_ACT_TYPEIsValidValue(BULL_GAME_ACT_TYPE value);
   SInt32 iDelayCost;
   SInt32 iDelayTimeUnit;
   SInt32 iDelayTotalTimes;
-  SInt32 bInForcedBuyIn;
+  SInt32 bLastPlayer;
+  SInt32 bLastVictory;
+  SInt32 bLastPushBet;
+  SInt32 bCurrentHighestDealerFail;
   UserBaseInfoNet* stUserInfo;
   BullScoreInfo* stBullScoreInfo;
   BULL_USER_GAME_STATE eBullUserGameState;
@@ -1809,9 +1828,12 @@ BOOL BULL_GAME_ACT_TYPEIsValidValue(BULL_GAME_ACT_TYPE value);
 - (BOOL) hasIDelayCost;
 - (BOOL) hasIDelayTimeUnit;
 - (BOOL) hasIDelayTotalTimes;
-- (BOOL) hasBInForcedBuyIn;
-- (BOOL) hasLForcedBuyInEnterTime;
 - (BOOL) hasLActionMultiple;
+- (BOOL) hasBLastPlayer;
+- (BOOL) hasBLastVictory;
+- (BOOL) hasBLastPushBet;
+- (BOOL) hasBLastVictoryMultiple;
+- (BOOL) hasBCurrentHighestDealerFail;
 @property (readonly, strong) UserBaseInfoNet* stUserInfo;
 @property (readonly, strong) PBArray * vCards;
 @property (readonly, strong) BullScoreInfo* stBullScoreInfo;
@@ -1835,9 +1857,12 @@ BOOL BULL_GAME_ACT_TYPEIsValidValue(BULL_GAME_ACT_TYPE value);
 @property (readonly) SInt32 iDelayCost;
 @property (readonly) SInt32 iDelayTimeUnit;
 @property (readonly) SInt32 iDelayTotalTimes;
-@property (readonly) SInt32 bInForcedBuyIn;
-@property (readonly) SInt64 lForcedBuyInEnterTime;
 @property (readonly) SInt64 lActionMultiple;
+@property (readonly) SInt32 bLastPlayer;
+@property (readonly) SInt32 bLastVictory;
+@property (readonly) SInt32 bLastPushBet;
+@property (readonly) SInt64 bLastVictoryMultiple;
+@property (readonly) SInt32 bCurrentHighestDealerFail;
 - (SInt32)vCardsAtIndex:(NSUInteger)index;
 - (SInt32)vInPlacingCardsAtIndex:(NSUInteger)index;
 
@@ -1999,20 +2024,35 @@ BOOL BULL_GAME_ACT_TYPEIsValidValue(BULL_GAME_ACT_TYPE value);
 - (BullUserGameInfoNetBuilder*) setIDelayTotalTimes:(SInt32) value;
 - (BullUserGameInfoNetBuilder*) clearIDelayTotalTimes;
 
-- (BOOL) hasBInForcedBuyIn;
-- (SInt32) bInForcedBuyIn;
-- (BullUserGameInfoNetBuilder*) setBInForcedBuyIn:(SInt32) value;
-- (BullUserGameInfoNetBuilder*) clearBInForcedBuyIn;
-
-- (BOOL) hasLForcedBuyInEnterTime;
-- (SInt64) lForcedBuyInEnterTime;
-- (BullUserGameInfoNetBuilder*) setLForcedBuyInEnterTime:(SInt64) value;
-- (BullUserGameInfoNetBuilder*) clearLForcedBuyInEnterTime;
-
 - (BOOL) hasLActionMultiple;
 - (SInt64) lActionMultiple;
 - (BullUserGameInfoNetBuilder*) setLActionMultiple:(SInt64) value;
 - (BullUserGameInfoNetBuilder*) clearLActionMultiple;
+
+- (BOOL) hasBLastPlayer;
+- (SInt32) bLastPlayer;
+- (BullUserGameInfoNetBuilder*) setBLastPlayer:(SInt32) value;
+- (BullUserGameInfoNetBuilder*) clearBLastPlayer;
+
+- (BOOL) hasBLastVictory;
+- (SInt32) bLastVictory;
+- (BullUserGameInfoNetBuilder*) setBLastVictory:(SInt32) value;
+- (BullUserGameInfoNetBuilder*) clearBLastVictory;
+
+- (BOOL) hasBLastPushBet;
+- (SInt32) bLastPushBet;
+- (BullUserGameInfoNetBuilder*) setBLastPushBet:(SInt32) value;
+- (BullUserGameInfoNetBuilder*) clearBLastPushBet;
+
+- (BOOL) hasBLastVictoryMultiple;
+- (SInt64) bLastVictoryMultiple;
+- (BullUserGameInfoNetBuilder*) setBLastVictoryMultiple:(SInt64) value;
+- (BullUserGameInfoNetBuilder*) clearBLastVictoryMultiple;
+
+- (BOOL) hasBCurrentHighestDealerFail;
+- (SInt32) bCurrentHighestDealerFail;
+- (BullUserGameInfoNetBuilder*) setBCurrentHighestDealerFail:(SInt32) value;
+- (BullUserGameInfoNetBuilder*) clearBCurrentHighestDealerFail;
 @end
 
 @interface CSCreateQuickBullGameRoom : PBGeneratedMessage {
@@ -2020,60 +2060,64 @@ BOOL BULL_GAME_ACT_TYPEIsValidValue(BULL_GAME_ACT_TYPE value);
   BOOL hasUuid_:1;
   BOOL hasLPoint_:1;
   BOOL hasLBuyInMultiple_:1;
-  BOOL hasLMinimumToContinue_:1;
   BOOL hasLRoomTimeLimit_:1;
+  BOOL hasBAllowChangeCard_:1;
   BOOL hasIRoomSeats_:1;
   BOOL hasIPlacingTimeUpperLimit_:1;
-  BOOL hasBEnableJoker_:1;
+  BOOL hasICallDealerTimeUpperLimit_:1;
+  BOOL hasIBettingTimeUpperLimit_:1;
   BOOL hasBBuyinControl_:1;
   BOOL hasBIpLimit_:1;
   BOOL hasBGpsLimit_:1;
-  BOOL hasBEnableExitAnytime_:1;
-  BOOL hasLBottomNote_:1;
+  BOOL hasIPushBetMultiple_:1;
   BOOL hasSRoomName_:1;
+  BOOL hasEBullProgressiveMode_:1;
   SInt64 uuid;
   SInt64 lPoint;
   SInt64 lBuyInMultiple;
-  SInt64 lMinimumToContinue;
   SInt64 lRoomTimeLimit;
+  SInt32 bAllowChangeCard;
   SInt32 iRoomSeats;
   SInt32 iPlacingTimeUpperLimit;
-  SInt32 bEnableJoker;
+  SInt32 iCallDealerTimeUpperLimit;
+  SInt32 iBettingTimeUpperLimit;
   SInt32 bBuyinControl;
   SInt32 bIpLimit;
   SInt32 bGpsLimit;
-  SInt32 bEnableExitAnytime;
-  SInt32 lBottomNote;
+  SInt32 iPushBetMultiple;
   NSString* sRoomName;
+  BULL_PROGRESSIVE_MODE eBullProgressiveMode;
 }
 - (BOOL) hasUuid;
 - (BOOL) hasSRoomName;
 - (BOOL) hasLPoint;
 - (BOOL) hasLBuyInMultiple;
-- (BOOL) hasLMinimumToContinue;
+- (BOOL) hasEBullProgressiveMode;
+- (BOOL) hasBAllowChangeCard;
 - (BOOL) hasLRoomTimeLimit;
 - (BOOL) hasIRoomSeats;
 - (BOOL) hasIPlacingTimeUpperLimit;
-- (BOOL) hasBEnableJoker;
+- (BOOL) hasICallDealerTimeUpperLimit;
+- (BOOL) hasIBettingTimeUpperLimit;
 - (BOOL) hasBBuyinControl;
 - (BOOL) hasBIpLimit;
 - (BOOL) hasBGpsLimit;
-- (BOOL) hasBEnableExitAnytime;
-- (BOOL) hasLBottomNote;
+- (BOOL) hasIPushBetMultiple;
 @property (readonly) SInt64 uuid;
 @property (readonly, strong) NSString* sRoomName;
 @property (readonly) SInt64 lPoint;
 @property (readonly) SInt64 lBuyInMultiple;
-@property (readonly) SInt64 lMinimumToContinue;
+@property (readonly) BULL_PROGRESSIVE_MODE eBullProgressiveMode;
+@property (readonly) SInt32 bAllowChangeCard;
 @property (readonly) SInt64 lRoomTimeLimit;
 @property (readonly) SInt32 iRoomSeats;
 @property (readonly) SInt32 iPlacingTimeUpperLimit;
-@property (readonly) SInt32 bEnableJoker;
+@property (readonly) SInt32 iCallDealerTimeUpperLimit;
+@property (readonly) SInt32 iBettingTimeUpperLimit;
 @property (readonly) SInt32 bBuyinControl;
 @property (readonly) SInt32 bIpLimit;
 @property (readonly) SInt32 bGpsLimit;
-@property (readonly) SInt32 bEnableExitAnytime;
-@property (readonly) SInt32 lBottomNote;
+@property (readonly) SInt32 iPushBetMultiple;
 
 + (CSCreateQuickBullGameRoom*) defaultInstance;
 - (CSCreateQuickBullGameRoom*) defaultInstance;
@@ -2130,10 +2174,15 @@ BOOL BULL_GAME_ACT_TYPEIsValidValue(BULL_GAME_ACT_TYPE value);
 - (CSCreateQuickBullGameRoomBuilder*) setLBuyInMultiple:(SInt64) value;
 - (CSCreateQuickBullGameRoomBuilder*) clearLBuyInMultiple;
 
-- (BOOL) hasLMinimumToContinue;
-- (SInt64) lMinimumToContinue;
-- (CSCreateQuickBullGameRoomBuilder*) setLMinimumToContinue:(SInt64) value;
-- (CSCreateQuickBullGameRoomBuilder*) clearLMinimumToContinue;
+- (BOOL) hasEBullProgressiveMode;
+- (BULL_PROGRESSIVE_MODE) eBullProgressiveMode;
+- (CSCreateQuickBullGameRoomBuilder*) setEBullProgressiveMode:(BULL_PROGRESSIVE_MODE) value;
+- (CSCreateQuickBullGameRoomBuilder*) clearEBullProgressiveMode;
+
+- (BOOL) hasBAllowChangeCard;
+- (SInt32) bAllowChangeCard;
+- (CSCreateQuickBullGameRoomBuilder*) setBAllowChangeCard:(SInt32) value;
+- (CSCreateQuickBullGameRoomBuilder*) clearBAllowChangeCard;
 
 - (BOOL) hasLRoomTimeLimit;
 - (SInt64) lRoomTimeLimit;
@@ -2150,10 +2199,15 @@ BOOL BULL_GAME_ACT_TYPEIsValidValue(BULL_GAME_ACT_TYPE value);
 - (CSCreateQuickBullGameRoomBuilder*) setIPlacingTimeUpperLimit:(SInt32) value;
 - (CSCreateQuickBullGameRoomBuilder*) clearIPlacingTimeUpperLimit;
 
-- (BOOL) hasBEnableJoker;
-- (SInt32) bEnableJoker;
-- (CSCreateQuickBullGameRoomBuilder*) setBEnableJoker:(SInt32) value;
-- (CSCreateQuickBullGameRoomBuilder*) clearBEnableJoker;
+- (BOOL) hasICallDealerTimeUpperLimit;
+- (SInt32) iCallDealerTimeUpperLimit;
+- (CSCreateQuickBullGameRoomBuilder*) setICallDealerTimeUpperLimit:(SInt32) value;
+- (CSCreateQuickBullGameRoomBuilder*) clearICallDealerTimeUpperLimit;
+
+- (BOOL) hasIBettingTimeUpperLimit;
+- (SInt32) iBettingTimeUpperLimit;
+- (CSCreateQuickBullGameRoomBuilder*) setIBettingTimeUpperLimit:(SInt32) value;
+- (CSCreateQuickBullGameRoomBuilder*) clearIBettingTimeUpperLimit;
 
 - (BOOL) hasBBuyinControl;
 - (SInt32) bBuyinControl;
@@ -2170,15 +2224,10 @@ BOOL BULL_GAME_ACT_TYPEIsValidValue(BULL_GAME_ACT_TYPE value);
 - (CSCreateQuickBullGameRoomBuilder*) setBGpsLimit:(SInt32) value;
 - (CSCreateQuickBullGameRoomBuilder*) clearBGpsLimit;
 
-- (BOOL) hasBEnableExitAnytime;
-- (SInt32) bEnableExitAnytime;
-- (CSCreateQuickBullGameRoomBuilder*) setBEnableExitAnytime:(SInt32) value;
-- (CSCreateQuickBullGameRoomBuilder*) clearBEnableExitAnytime;
-
-- (BOOL) hasLBottomNote;
-- (SInt32) lBottomNote;
-- (CSCreateQuickBullGameRoomBuilder*) setLBottomNote:(SInt32) value;
-- (CSCreateQuickBullGameRoomBuilder*) clearLBottomNote;
+- (BOOL) hasIPushBetMultiple;
+- (SInt32) iPushBetMultiple;
+- (CSCreateQuickBullGameRoomBuilder*) setIPushBetMultiple:(SInt32) value;
+- (CSCreateQuickBullGameRoomBuilder*) clearIPushBetMultiple;
 @end
 
 @interface SCCreateQuickBullGameRoomRsp : PBGeneratedMessage {
@@ -2472,35 +2521,37 @@ BOOL BULL_GAME_ACT_TYPEIsValidValue(BULL_GAME_ACT_TYPE value);
   BOOL hasLChatRoomId_:1;
   BOOL hasLPoint_:1;
   BOOL hasLBuyInMultiple_:1;
-  BOOL hasLMinimumToContinue_:1;
   BOOL hasLRoomTimeLimit_:1;
   BOOL hasLSyncedLeagueId_:1;
+  BOOL hasBAllowChangeCard_:1;
   BOOL hasIRoomSeats_:1;
   BOOL hasIPlacingTimeUpperLimit_:1;
-  BOOL hasBEnableJoker_:1;
+  BOOL hasICallDealerTimeUpperLimit_:1;
+  BOOL hasIBettingTimeUpperLimit_:1;
   BOOL hasBBuyinControl_:1;
   BOOL hasBIpLimit_:1;
   BOOL hasBGpsLimit_:1;
-  BOOL hasBEnableExitAnytime_:1;
-  BOOL hasLBottomNote_:1;
+  BOOL hasIPushBetMultiple_:1;
   BOOL hasSRoomName_:1;
+  BOOL hasEBullProgressiveMode_:1;
   BOOL hasECreateRoomType_:1;
   SInt64 uuid;
   SInt64 lChatRoomId;
   SInt64 lPoint;
   SInt64 lBuyInMultiple;
-  SInt64 lMinimumToContinue;
   SInt64 lRoomTimeLimit;
   SInt64 lSyncedLeagueId;
+  SInt32 bAllowChangeCard;
   SInt32 iRoomSeats;
   SInt32 iPlacingTimeUpperLimit;
-  SInt32 bEnableJoker;
+  SInt32 iCallDealerTimeUpperLimit;
+  SInt32 iBettingTimeUpperLimit;
   SInt32 bBuyinControl;
   SInt32 bIpLimit;
   SInt32 bGpsLimit;
-  SInt32 bEnableExitAnytime;
-  SInt32 lBottomNote;
+  SInt32 iPushBetMultiple;
   NSString* sRoomName;
+  BULL_PROGRESSIVE_MODE eBullProgressiveMode;
   CREATE_ROOM_TYPE eCreateRoomType;
 }
 - (BOOL) hasUuid;
@@ -2508,35 +2559,37 @@ BOOL BULL_GAME_ACT_TYPEIsValidValue(BULL_GAME_ACT_TYPE value);
 - (BOOL) hasLChatRoomId;
 - (BOOL) hasLPoint;
 - (BOOL) hasLBuyInMultiple;
-- (BOOL) hasLMinimumToContinue;
+- (BOOL) hasEBullProgressiveMode;
+- (BOOL) hasBAllowChangeCard;
 - (BOOL) hasLRoomTimeLimit;
 - (BOOL) hasIRoomSeats;
 - (BOOL) hasIPlacingTimeUpperLimit;
-- (BOOL) hasBEnableJoker;
+- (BOOL) hasICallDealerTimeUpperLimit;
+- (BOOL) hasIBettingTimeUpperLimit;
 - (BOOL) hasBBuyinControl;
 - (BOOL) hasBIpLimit;
 - (BOOL) hasBGpsLimit;
 - (BOOL) hasLSyncedLeagueId;
 - (BOOL) hasECreateRoomType;
-- (BOOL) hasBEnableExitAnytime;
-- (BOOL) hasLBottomNote;
+- (BOOL) hasIPushBetMultiple;
 @property (readonly) SInt64 uuid;
 @property (readonly, strong) NSString* sRoomName;
 @property (readonly) SInt64 lChatRoomId;
 @property (readonly) SInt64 lPoint;
 @property (readonly) SInt64 lBuyInMultiple;
-@property (readonly) SInt64 lMinimumToContinue;
+@property (readonly) BULL_PROGRESSIVE_MODE eBullProgressiveMode;
+@property (readonly) SInt32 bAllowChangeCard;
 @property (readonly) SInt64 lRoomTimeLimit;
 @property (readonly) SInt32 iRoomSeats;
 @property (readonly) SInt32 iPlacingTimeUpperLimit;
-@property (readonly) SInt32 bEnableJoker;
+@property (readonly) SInt32 iCallDealerTimeUpperLimit;
+@property (readonly) SInt32 iBettingTimeUpperLimit;
 @property (readonly) SInt32 bBuyinControl;
 @property (readonly) SInt32 bIpLimit;
 @property (readonly) SInt32 bGpsLimit;
 @property (readonly) SInt64 lSyncedLeagueId;
 @property (readonly) CREATE_ROOM_TYPE eCreateRoomType;
-@property (readonly) SInt32 bEnableExitAnytime;
-@property (readonly) SInt32 lBottomNote;
+@property (readonly) SInt32 iPushBetMultiple;
 
 + (CSCreateBullGameRoom*) defaultInstance;
 - (CSCreateBullGameRoom*) defaultInstance;
@@ -2598,10 +2651,15 @@ BOOL BULL_GAME_ACT_TYPEIsValidValue(BULL_GAME_ACT_TYPE value);
 - (CSCreateBullGameRoomBuilder*) setLBuyInMultiple:(SInt64) value;
 - (CSCreateBullGameRoomBuilder*) clearLBuyInMultiple;
 
-- (BOOL) hasLMinimumToContinue;
-- (SInt64) lMinimumToContinue;
-- (CSCreateBullGameRoomBuilder*) setLMinimumToContinue:(SInt64) value;
-- (CSCreateBullGameRoomBuilder*) clearLMinimumToContinue;
+- (BOOL) hasEBullProgressiveMode;
+- (BULL_PROGRESSIVE_MODE) eBullProgressiveMode;
+- (CSCreateBullGameRoomBuilder*) setEBullProgressiveMode:(BULL_PROGRESSIVE_MODE) value;
+- (CSCreateBullGameRoomBuilder*) clearEBullProgressiveMode;
+
+- (BOOL) hasBAllowChangeCard;
+- (SInt32) bAllowChangeCard;
+- (CSCreateBullGameRoomBuilder*) setBAllowChangeCard:(SInt32) value;
+- (CSCreateBullGameRoomBuilder*) clearBAllowChangeCard;
 
 - (BOOL) hasLRoomTimeLimit;
 - (SInt64) lRoomTimeLimit;
@@ -2618,10 +2676,15 @@ BOOL BULL_GAME_ACT_TYPEIsValidValue(BULL_GAME_ACT_TYPE value);
 - (CSCreateBullGameRoomBuilder*) setIPlacingTimeUpperLimit:(SInt32) value;
 - (CSCreateBullGameRoomBuilder*) clearIPlacingTimeUpperLimit;
 
-- (BOOL) hasBEnableJoker;
-- (SInt32) bEnableJoker;
-- (CSCreateBullGameRoomBuilder*) setBEnableJoker:(SInt32) value;
-- (CSCreateBullGameRoomBuilder*) clearBEnableJoker;
+- (BOOL) hasICallDealerTimeUpperLimit;
+- (SInt32) iCallDealerTimeUpperLimit;
+- (CSCreateBullGameRoomBuilder*) setICallDealerTimeUpperLimit:(SInt32) value;
+- (CSCreateBullGameRoomBuilder*) clearICallDealerTimeUpperLimit;
+
+- (BOOL) hasIBettingTimeUpperLimit;
+- (SInt32) iBettingTimeUpperLimit;
+- (CSCreateBullGameRoomBuilder*) setIBettingTimeUpperLimit:(SInt32) value;
+- (CSCreateBullGameRoomBuilder*) clearIBettingTimeUpperLimit;
 
 - (BOOL) hasBBuyinControl;
 - (SInt32) bBuyinControl;
@@ -2648,15 +2711,10 @@ BOOL BULL_GAME_ACT_TYPEIsValidValue(BULL_GAME_ACT_TYPE value);
 - (CSCreateBullGameRoomBuilder*) setECreateRoomType:(CREATE_ROOM_TYPE) value;
 - (CSCreateBullGameRoomBuilder*) clearECreateRoomType;
 
-- (BOOL) hasBEnableExitAnytime;
-- (SInt32) bEnableExitAnytime;
-- (CSCreateBullGameRoomBuilder*) setBEnableExitAnytime:(SInt32) value;
-- (CSCreateBullGameRoomBuilder*) clearBEnableExitAnytime;
-
-- (BOOL) hasLBottomNote;
-- (SInt32) lBottomNote;
-- (CSCreateBullGameRoomBuilder*) setLBottomNote:(SInt32) value;
-- (CSCreateBullGameRoomBuilder*) clearLBottomNote;
+- (BOOL) hasIPushBetMultiple;
+- (SInt32) iPushBetMultiple;
+- (CSCreateBullGameRoomBuilder*) setIPushBetMultiple:(SInt32) value;
+- (CSCreateBullGameRoomBuilder*) clearIPushBetMultiple;
 @end
 
 @interface SCCreateBullGameRoomRsp : PBGeneratedMessage {
@@ -3704,11 +3762,15 @@ BOOL BULL_GAME_ACT_TYPEIsValidValue(BULL_GAME_ACT_TYPE value);
   BOOL hasLRoomId_:1;
   BOOL hasLBettingId_:1;
   BOOL hasLMultiple_:1;
+  BOOL hasBPushBet_:1;
+  BOOL hasBDoubleBet_:1;
   BOOL hasEGameActType_:1;
   SInt64 uuid;
   SInt64 lRoomId;
   SInt64 lBettingId;
   SInt32 lMultiple;
+  SInt32 bPushBet;
+  SInt32 bDoubleBet;
   BULL_GAME_ACT_TYPE eGameActType;
   PBAppendableArray * vCardsArray;
 }
@@ -3717,12 +3779,16 @@ BOOL BULL_GAME_ACT_TYPEIsValidValue(BULL_GAME_ACT_TYPE value);
 - (BOOL) hasLRoomId;
 - (BOOL) hasLBettingId;
 - (BOOL) hasLMultiple;
+- (BOOL) hasBPushBet;
+- (BOOL) hasBDoubleBet;
 @property (readonly) SInt64 uuid;
 @property (readonly) BULL_GAME_ACT_TYPE eGameActType;
 @property (readonly, strong) PBArray * vCards;
 @property (readonly) SInt64 lRoomId;
 @property (readonly) SInt64 lBettingId;
 @property (readonly) SInt32 lMultiple;
+@property (readonly) SInt32 bPushBet;
+@property (readonly) SInt32 bDoubleBet;
 - (SInt32)vCardsAtIndex:(NSUInteger)index;
 
 + (CSBullGameAction*) defaultInstance;
@@ -3791,6 +3857,16 @@ BOOL BULL_GAME_ACT_TYPEIsValidValue(BULL_GAME_ACT_TYPE value);
 - (SInt32) lMultiple;
 - (CSBullGameActionBuilder*) setLMultiple:(SInt32) value;
 - (CSBullGameActionBuilder*) clearLMultiple;
+
+- (BOOL) hasBPushBet;
+- (SInt32) bPushBet;
+- (CSBullGameActionBuilder*) setBPushBet:(SInt32) value;
+- (CSBullGameActionBuilder*) clearBPushBet;
+
+- (BOOL) hasBDoubleBet;
+- (SInt32) bDoubleBet;
+- (CSBullGameActionBuilder*) setBDoubleBet:(SInt32) value;
+- (CSBullGameActionBuilder*) clearBDoubleBet;
 @end
 
 @interface SCBullGameActionRsp : PBGeneratedMessage {
@@ -3858,6 +3934,149 @@ BOOL BULL_GAME_ACT_TYPEIsValidValue(BULL_GAME_ACT_TYPE value);
 - (SInt64) lBettingId;
 - (SCBullGameActionRspBuilder*) setLBettingId:(SInt64) value;
 - (SCBullGameActionRspBuilder*) clearLBettingId;
+@end
+
+@interface CSBullChangeCard : PBGeneratedMessage {
+@private
+  BOOL hasUuid_:1;
+  BOOL hasLRoomId_:1;
+  BOOL hasLBettingId_:1;
+  SInt64 uuid;
+  SInt64 lRoomId;
+  SInt64 lBettingId;
+}
+- (BOOL) hasUuid;
+- (BOOL) hasLRoomId;
+- (BOOL) hasLBettingId;
+@property (readonly) SInt64 uuid;
+@property (readonly) SInt64 lRoomId;
+@property (readonly) SInt64 lBettingId;
+
++ (CSBullChangeCard*) defaultInstance;
+- (CSBullChangeCard*) defaultInstance;
+
+- (BOOL) isInitialized;
+- (void) writeToCodedOutputStream:(PBCodedOutputStream*) output;
+- (CSBullChangeCardBuilder*) builder;
++ (CSBullChangeCardBuilder*) builder;
++ (CSBullChangeCardBuilder*) builderWithPrototype:(CSBullChangeCard*) prototype;
+- (CSBullChangeCardBuilder*) toBuilder;
+
++ (CSBullChangeCard*) parseFromData:(NSData*) data;
++ (CSBullChangeCard*) parseFromData:(NSData*) data extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
++ (CSBullChangeCard*) parseFromInputStream:(NSInputStream*) input;
++ (CSBullChangeCard*) parseFromInputStream:(NSInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
++ (CSBullChangeCard*) parseFromCodedInputStream:(PBCodedInputStream*) input;
++ (CSBullChangeCard*) parseFromCodedInputStream:(PBCodedInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
+@end
+
+@interface CSBullChangeCardBuilder : PBGeneratedMessageBuilder {
+@private
+  CSBullChangeCard* result;
+}
+
+- (CSBullChangeCard*) defaultInstance;
+
+- (CSBullChangeCardBuilder*) clear;
+- (CSBullChangeCardBuilder*) clone;
+
+- (CSBullChangeCard*) build;
+- (CSBullChangeCard*) buildPartial;
+
+- (CSBullChangeCardBuilder*) mergeFrom:(CSBullChangeCard*) other;
+- (CSBullChangeCardBuilder*) mergeFromCodedInputStream:(PBCodedInputStream*) input;
+- (CSBullChangeCardBuilder*) mergeFromCodedInputStream:(PBCodedInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
+
+- (BOOL) hasUuid;
+- (SInt64) uuid;
+- (CSBullChangeCardBuilder*) setUuid:(SInt64) value;
+- (CSBullChangeCardBuilder*) clearUuid;
+
+- (BOOL) hasLRoomId;
+- (SInt64) lRoomId;
+- (CSBullChangeCardBuilder*) setLRoomId:(SInt64) value;
+- (CSBullChangeCardBuilder*) clearLRoomId;
+
+- (BOOL) hasLBettingId;
+- (SInt64) lBettingId;
+- (CSBullChangeCardBuilder*) setLBettingId:(SInt64) value;
+- (CSBullChangeCardBuilder*) clearLBettingId;
+@end
+
+@interface SCBullChangeCardRsp : PBGeneratedMessage {
+@private
+  BOOL hasLRoomId_:1;
+  BOOL hasLBettingId_:1;
+  BOOL hasICard_:1;
+  BOOL hasEErrCode_:1;
+  SInt64 lRoomId;
+  SInt64 lBettingId;
+  SInt32 iCard;
+  ERROR_CODE_TYPE eErrCode;
+}
+- (BOOL) hasEErrCode;
+- (BOOL) hasLRoomId;
+- (BOOL) hasLBettingId;
+- (BOOL) hasICard;
+@property (readonly) ERROR_CODE_TYPE eErrCode;
+@property (readonly) SInt64 lRoomId;
+@property (readonly) SInt64 lBettingId;
+@property (readonly) SInt32 iCard;
+
++ (SCBullChangeCardRsp*) defaultInstance;
+- (SCBullChangeCardRsp*) defaultInstance;
+
+- (BOOL) isInitialized;
+- (void) writeToCodedOutputStream:(PBCodedOutputStream*) output;
+- (SCBullChangeCardRspBuilder*) builder;
++ (SCBullChangeCardRspBuilder*) builder;
++ (SCBullChangeCardRspBuilder*) builderWithPrototype:(SCBullChangeCardRsp*) prototype;
+- (SCBullChangeCardRspBuilder*) toBuilder;
+
++ (SCBullChangeCardRsp*) parseFromData:(NSData*) data;
++ (SCBullChangeCardRsp*) parseFromData:(NSData*) data extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
++ (SCBullChangeCardRsp*) parseFromInputStream:(NSInputStream*) input;
++ (SCBullChangeCardRsp*) parseFromInputStream:(NSInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
++ (SCBullChangeCardRsp*) parseFromCodedInputStream:(PBCodedInputStream*) input;
++ (SCBullChangeCardRsp*) parseFromCodedInputStream:(PBCodedInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
+@end
+
+@interface SCBullChangeCardRspBuilder : PBGeneratedMessageBuilder {
+@private
+  SCBullChangeCardRsp* result;
+}
+
+- (SCBullChangeCardRsp*) defaultInstance;
+
+- (SCBullChangeCardRspBuilder*) clear;
+- (SCBullChangeCardRspBuilder*) clone;
+
+- (SCBullChangeCardRsp*) build;
+- (SCBullChangeCardRsp*) buildPartial;
+
+- (SCBullChangeCardRspBuilder*) mergeFrom:(SCBullChangeCardRsp*) other;
+- (SCBullChangeCardRspBuilder*) mergeFromCodedInputStream:(PBCodedInputStream*) input;
+- (SCBullChangeCardRspBuilder*) mergeFromCodedInputStream:(PBCodedInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
+
+- (BOOL) hasEErrCode;
+- (ERROR_CODE_TYPE) eErrCode;
+- (SCBullChangeCardRspBuilder*) setEErrCode:(ERROR_CODE_TYPE) value;
+- (SCBullChangeCardRspBuilder*) clearEErrCode;
+
+- (BOOL) hasLRoomId;
+- (SInt64) lRoomId;
+- (SCBullChangeCardRspBuilder*) setLRoomId:(SInt64) value;
+- (SCBullChangeCardRspBuilder*) clearLRoomId;
+
+- (BOOL) hasLBettingId;
+- (SInt64) lBettingId;
+- (SCBullChangeCardRspBuilder*) setLBettingId:(SInt64) value;
+- (SCBullChangeCardRspBuilder*) clearLBettingId;
+
+- (BOOL) hasICard;
+- (SInt32) iCard;
+- (SCBullChangeCardRspBuilder*) setICard:(SInt32) value;
+- (SCBullChangeCardRspBuilder*) clearICard;
 @end
 
 @interface CSGetBullGameRoomInfoByRoomId : PBGeneratedMessage {

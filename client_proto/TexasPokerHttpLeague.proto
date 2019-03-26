@@ -32,6 +32,7 @@ message LeagueBaseInfo{
     optional int64 lDrawNum=12;                                             //抽水比例，带小数
     optional int64 lWinBackNum=13;                                          //水上反水，带小数
     optional int64 lLoseBackNum=14;                                         //水下反水，带小数
+    optional int64 lInsHandsNum=15;                                         //保险交接，带小数
 };
 
 //联盟信息

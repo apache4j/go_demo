@@ -376,6 +376,13 @@ typedef enum {
 BOOL MTT_GAME_STATUSIsValidValue(MTT_GAME_STATUS value);
 
 typedef enum {
+  BULL_PROGRESSIVE_MODEBullProgressiveModeOpendealer = 1,
+  BULL_PROGRESSIVE_MODEBullProgressiveModeGengralcompare = 2,
+} BULL_PROGRESSIVE_MODE;
+
+BOOL BULL_PROGRESSIVE_MODEIsValidValue(BULL_PROGRESSIVE_MODE value);
+
+typedef enum {
   OFC_PROGRESSIVE_MODEOfcProgressiveModeNone = 1,
   OFC_PROGRESSIVE_MODEOfcProgressiveModeSingle = 2,
   OFC_PROGRESSIVE_MODEOfcProgressiveModeMultiple = 3,
@@ -4159,75 +4166,71 @@ BOOL POKER_PATTERN_TYPEIsValidValue(POKER_PATTERN_TYPE value);
   BOOL hasLBullGameRoomId_:1;
   BOOL hasLCreateTime_:1;
   BOOL hasLStartTime_:1;
-  BOOL hasLMaxPoint_:1;
+  BOOL hasLPauseBeginTimeStamp_:1;
   BOOL hasLChatRoomId_:1;
   BOOL hasLPoint_:1;
   BOOL hasLBuyInMultiple_:1;
-  BOOL hasLMinimumToContinue_:1;
-  BOOL hasLRoomTimeLimit_:1;
-  BOOL hasLPauseBeginTimeStamp_:1;
   BOOL hasSFromClubCreatorId_:1;
   BOOL hasLSyncedLeagueId_:1;
+  BOOL hasLRoomTimeLimit_:1;
+  BOOL hasIPushBetMultiple_:1;
+  BOOL hasIRoomSeats_:1;
+  BOOL hasIPlacingTimeUpperLimit_:1;
+  BOOL hasICallDealerTimeUpperLimit_:1;
   BOOL hasIBettingTimeUpperLimit_:1;
-  BOOL hasBEnableJoker_:1;
   BOOL hasBBuyinControl_:1;
   BOOL hasBIpLimit_:1;
   BOOL hasBGpsLimit_:1;
   BOOL hasBLeagueSynced_:1;
-  BOOL hasICallDealerTimeUpperLimit_:1;
-  BOOL hasIPlacingTimeUpperLimit_:1;
+  BOOL hasBAllowChangeCard_:1;
   BOOL hasBJoinedGame_:1;
   BOOL hasBStartedGame_:1;
   BOOL hasBPausedGame_:1;
-  BOOL hasIRoomSeats_:1;
   BOOL hasIPlayerTakeSeat_:1;
   BOOL hasBClosedGame_:1;
-  BOOL hasBEnableExitAnytime_:1;
-  BOOL hasLBottomNote_:1;
   BOOL hasSSyncedLeagueName_:1;
   BOOL hasSFromClubName_:1;
   BOOL hasSFromClubUrl_:1;
   BOOL hasSFromClubCreatorName_:1;
-  BOOL hasSFromMsg_:1;
   BOOL hasSRoomName_:1;
+  BOOL hasSFromMsg_:1;
   BOOL hasStCreateUserBaseInfo_:1;
   BOOL hasECreateRoomType_:1;
+  BOOL hasEBullProgressiveMode_:1;
   SInt64 lBullGameRoomId;
   SInt64 lCreateTime;
   SInt64 lStartTime;
-  SInt64 lMaxPoint;
+  SInt64 lPauseBeginTimeStamp;
   SInt64 lChatRoomId;
   SInt64 lPoint;
   SInt64 lBuyInMultiple;
-  SInt64 lMinimumToContinue;
-  SInt64 lRoomTimeLimit;
-  SInt64 lPauseBeginTimeStamp;
   SInt64 sFromClubCreatorId;
   SInt64 lSyncedLeagueId;
+  SInt64 lRoomTimeLimit;
+  SInt32 iPushBetMultiple;
+  SInt32 iRoomSeats;
+  SInt32 iPlacingTimeUpperLimit;
+  SInt32 iCallDealerTimeUpperLimit;
   SInt32 iBettingTimeUpperLimit;
-  SInt32 bEnableJoker;
   SInt32 bBuyinControl;
   SInt32 bIpLimit;
   SInt32 bGpsLimit;
   SInt32 bLeagueSynced;
-  SInt32 iCallDealerTimeUpperLimit;
-  SInt32 iPlacingTimeUpperLimit;
+  SInt32 bAllowChangeCard;
   SInt32 bJoinedGame;
   SInt32 bStartedGame;
   SInt32 bPausedGame;
-  SInt32 iRoomSeats;
   SInt32 iPlayerTakeSeat;
   SInt32 bClosedGame;
-  SInt32 bEnableExitAnytime;
-  SInt32 lBottomNote;
   NSString* sSyncedLeagueName;
   NSString* sFromClubName;
   NSString* sFromClubUrl;
   NSString* sFromClubCreatorName;
-  NSString* sFromMsg;
   NSString* sRoomName;
+  NSString* sFromMsg;
   UserBaseInfoNet* stCreateUserBaseInfo;
   CREATE_ROOM_TYPE eCreateRoomType;
+  BULL_PROGRESSIVE_MODE eBullProgressiveMode;
 }
 - (BOOL) hasLBullGameRoomId;
 - (BOOL) hasLCreateTime;
@@ -4236,13 +4239,14 @@ BOOL POKER_PATTERN_TYPEIsValidValue(POKER_PATTERN_TYPE value);
 - (BOOL) hasLChatRoomId;
 - (BOOL) hasLPoint;
 - (BOOL) hasLBuyInMultiple;
-- (BOOL) hasLMinimumToContinue;
+- (BOOL) hasEBullProgressiveMode;
+- (BOOL) hasBAllowChangeCard;
+- (BOOL) hasIPushBetMultiple;
 - (BOOL) hasLRoomTimeLimit;
 - (BOOL) hasIRoomSeats;
 - (BOOL) hasIPlacingTimeUpperLimit;
 - (BOOL) hasICallDealerTimeUpperLimit;
 - (BOOL) hasIBettingTimeUpperLimit;
-- (BOOL) hasBEnableJoker;
 - (BOOL) hasBBuyinControl;
 - (BOOL) hasBIpLimit;
 - (BOOL) hasBGpsLimit;
@@ -4262,9 +4266,6 @@ BOOL POKER_PATTERN_TYPEIsValidValue(POKER_PATTERN_TYPE value);
 - (BOOL) hasSFromMsg;
 - (BOOL) hasIPlayerTakeSeat;
 - (BOOL) hasBClosedGame;
-- (BOOL) hasLMaxPoint;
-- (BOOL) hasBEnableExitAnytime;
-- (BOOL) hasLBottomNote;
 @property (readonly) SInt64 lBullGameRoomId;
 @property (readonly) SInt64 lCreateTime;
 @property (readonly) SInt64 lStartTime;
@@ -4272,13 +4273,14 @@ BOOL POKER_PATTERN_TYPEIsValidValue(POKER_PATTERN_TYPE value);
 @property (readonly) SInt64 lChatRoomId;
 @property (readonly) SInt64 lPoint;
 @property (readonly) SInt64 lBuyInMultiple;
-@property (readonly) SInt64 lMinimumToContinue;
+@property (readonly) BULL_PROGRESSIVE_MODE eBullProgressiveMode;
+@property (readonly) SInt32 bAllowChangeCard;
+@property (readonly) SInt32 iPushBetMultiple;
 @property (readonly) SInt64 lRoomTimeLimit;
 @property (readonly) SInt32 iRoomSeats;
 @property (readonly) SInt32 iPlacingTimeUpperLimit;
 @property (readonly) SInt32 iCallDealerTimeUpperLimit;
 @property (readonly) SInt32 iBettingTimeUpperLimit;
-@property (readonly) SInt32 bEnableJoker;
 @property (readonly) SInt32 bBuyinControl;
 @property (readonly) SInt32 bIpLimit;
 @property (readonly) SInt32 bGpsLimit;
@@ -4298,9 +4300,6 @@ BOOL POKER_PATTERN_TYPEIsValidValue(POKER_PATTERN_TYPE value);
 @property (readonly, strong) NSString* sFromMsg;
 @property (readonly) SInt32 iPlayerTakeSeat;
 @property (readonly) SInt32 bClosedGame;
-@property (readonly) SInt64 lMaxPoint;
-@property (readonly) SInt32 bEnableExitAnytime;
-@property (readonly) SInt32 lBottomNote;
 
 + (BullGameRoomBaseInfo*) defaultInstance;
 - (BullGameRoomBaseInfo*) defaultInstance;
@@ -4372,10 +4371,20 @@ BOOL POKER_PATTERN_TYPEIsValidValue(POKER_PATTERN_TYPE value);
 - (BullGameRoomBaseInfoBuilder*) setLBuyInMultiple:(SInt64) value;
 - (BullGameRoomBaseInfoBuilder*) clearLBuyInMultiple;
 
-- (BOOL) hasLMinimumToContinue;
-- (SInt64) lMinimumToContinue;
-- (BullGameRoomBaseInfoBuilder*) setLMinimumToContinue:(SInt64) value;
-- (BullGameRoomBaseInfoBuilder*) clearLMinimumToContinue;
+- (BOOL) hasEBullProgressiveMode;
+- (BULL_PROGRESSIVE_MODE) eBullProgressiveMode;
+- (BullGameRoomBaseInfoBuilder*) setEBullProgressiveMode:(BULL_PROGRESSIVE_MODE) value;
+- (BullGameRoomBaseInfoBuilder*) clearEBullProgressiveMode;
+
+- (BOOL) hasBAllowChangeCard;
+- (SInt32) bAllowChangeCard;
+- (BullGameRoomBaseInfoBuilder*) setBAllowChangeCard:(SInt32) value;
+- (BullGameRoomBaseInfoBuilder*) clearBAllowChangeCard;
+
+- (BOOL) hasIPushBetMultiple;
+- (SInt32) iPushBetMultiple;
+- (BullGameRoomBaseInfoBuilder*) setIPushBetMultiple:(SInt32) value;
+- (BullGameRoomBaseInfoBuilder*) clearIPushBetMultiple;
 
 - (BOOL) hasLRoomTimeLimit;
 - (SInt64) lRoomTimeLimit;
@@ -4401,11 +4410,6 @@ BOOL POKER_PATTERN_TYPEIsValidValue(POKER_PATTERN_TYPE value);
 - (SInt32) iBettingTimeUpperLimit;
 - (BullGameRoomBaseInfoBuilder*) setIBettingTimeUpperLimit:(SInt32) value;
 - (BullGameRoomBaseInfoBuilder*) clearIBettingTimeUpperLimit;
-
-- (BOOL) hasBEnableJoker;
-- (SInt32) bEnableJoker;
-- (BullGameRoomBaseInfoBuilder*) setBEnableJoker:(SInt32) value;
-- (BullGameRoomBaseInfoBuilder*) clearBEnableJoker;
 
 - (BOOL) hasBBuyinControl;
 - (SInt32) bBuyinControl;
@@ -4503,21 +4507,6 @@ BOOL POKER_PATTERN_TYPEIsValidValue(POKER_PATTERN_TYPE value);
 - (SInt32) bClosedGame;
 - (BullGameRoomBaseInfoBuilder*) setBClosedGame:(SInt32) value;
 - (BullGameRoomBaseInfoBuilder*) clearBClosedGame;
-
-- (BOOL) hasLMaxPoint;
-- (SInt64) lMaxPoint;
-- (BullGameRoomBaseInfoBuilder*) setLMaxPoint:(SInt64) value;
-- (BullGameRoomBaseInfoBuilder*) clearLMaxPoint;
-
-- (BOOL) hasBEnableExitAnytime;
-- (SInt32) bEnableExitAnytime;
-- (BullGameRoomBaseInfoBuilder*) setBEnableExitAnytime:(SInt32) value;
-- (BullGameRoomBaseInfoBuilder*) clearBEnableExitAnytime;
-
-- (BOOL) hasLBottomNote;
-- (SInt32) lBottomNote;
-- (BullGameRoomBaseInfoBuilder*) setLBottomNote:(SInt32) value;
-- (BullGameRoomBaseInfoBuilder*) clearLBottomNote;
 @end
 
 @interface TicketInfo : PBGeneratedMessage {

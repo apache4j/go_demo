@@ -67,6 +67,7 @@ BOOL LEAGUE_MESSAGE_TYPEIsValidValue(LEAGUE_MESSAGE_TYPE value) {
 @property SInt64 lDrawNum;
 @property SInt64 lWinBackNum;
 @property SInt64 lLoseBackNum;
+@property SInt64 lInsHandsNum;
 @end
 
 @implementation LeagueBaseInfo
@@ -169,6 +170,13 @@ BOOL LEAGUE_MESSAGE_TYPEIsValidValue(LEAGUE_MESSAGE_TYPE value) {
   hasLLoseBackNum_ = !!value_;
 }
 @synthesize lLoseBackNum;
+- (BOOL) hasLInsHandsNum {
+  return !!hasLInsHandsNum_;
+}
+- (void) setHasLInsHandsNum:(BOOL) value_ {
+  hasLInsHandsNum_ = !!value_;
+}
+@synthesize lInsHandsNum;
 - (id) init {
   if ((self = [super init])) {
     self.lLeagueId = 0L;
@@ -185,6 +193,7 @@ BOOL LEAGUE_MESSAGE_TYPEIsValidValue(LEAGUE_MESSAGE_TYPE value) {
     self.lDrawNum = 0L;
     self.lWinBackNum = 0L;
     self.lLoseBackNum = 0L;
+    self.lInsHandsNum = 0L;
   }
   return self;
 }
@@ -255,6 +264,9 @@ static LeagueBaseInfo* defaultLeagueBaseInfoInstance = nil;
   if (self.hasLLoseBackNum) {
     [output writeInt64:14 value:self.lLoseBackNum];
   }
+  if (self.hasLInsHandsNum) {
+    [output writeInt64:15 value:self.lInsHandsNum];
+  }
   [self.unknownFields writeToCodedOutputStream:output];
 }
 - (SInt32) serializedSize {
@@ -305,6 +317,9 @@ static LeagueBaseInfo* defaultLeagueBaseInfoInstance = nil;
   }
   if (self.hasLLoseBackNum) {
     size_ += computeInt64Size(14, self.lLoseBackNum);
+  }
+  if (self.hasLInsHandsNum) {
+    size_ += computeInt64Size(15, self.lInsHandsNum);
   }
   size_ += self.unknownFields.serializedSize;
   memoizedSerializedSize = size_;
@@ -383,6 +398,9 @@ static LeagueBaseInfo* defaultLeagueBaseInfoInstance = nil;
   if (self.hasLLoseBackNum) {
     [output appendFormat:@"%@%@: %@\n", indent, @"lLoseBackNum", [NSNumber numberWithLongLong:self.lLoseBackNum]];
   }
+  if (self.hasLInsHandsNum) {
+    [output appendFormat:@"%@%@: %@\n", indent, @"lInsHandsNum", [NSNumber numberWithLongLong:self.lInsHandsNum]];
+  }
   [self.unknownFields writeDescriptionTo:output withIndent:indent];
 }
 - (BOOL) isEqual:(id)other {
@@ -422,6 +440,8 @@ static LeagueBaseInfo* defaultLeagueBaseInfoInstance = nil;
       (!self.hasLWinBackNum || self.lWinBackNum == otherMessage.lWinBackNum) &&
       self.hasLLoseBackNum == otherMessage.hasLLoseBackNum &&
       (!self.hasLLoseBackNum || self.lLoseBackNum == otherMessage.lLoseBackNum) &&
+      self.hasLInsHandsNum == otherMessage.hasLInsHandsNum &&
+      (!self.hasLInsHandsNum || self.lInsHandsNum == otherMessage.lInsHandsNum) &&
       (self.unknownFields == otherMessage.unknownFields || (self.unknownFields != nil && [self.unknownFields isEqual:otherMessage.unknownFields]));
 }
 - (NSUInteger) hash {
@@ -467,6 +487,9 @@ static LeagueBaseInfo* defaultLeagueBaseInfoInstance = nil;
   }
   if (self.hasLLoseBackNum) {
     hashCode = hashCode * 31 + [[NSNumber numberWithLongLong:self.lLoseBackNum] hash];
+  }
+  if (self.hasLInsHandsNum) {
+    hashCode = hashCode * 31 + [[NSNumber numberWithLongLong:self.lInsHandsNum] hash];
   }
   hashCode = hashCode * 31 + [self.unknownFields hash];
   return hashCode;
@@ -553,6 +576,9 @@ static LeagueBaseInfo* defaultLeagueBaseInfoInstance = nil;
   if (other.hasLLoseBackNum) {
     [self setLLoseBackNum:other.lLoseBackNum];
   }
+  if (other.hasLInsHandsNum) {
+    [self setLInsHandsNum:other.lInsHandsNum];
+  }
   [self mergeUnknownFields:other.unknownFields];
   return self;
 }
@@ -628,6 +654,10 @@ static LeagueBaseInfo* defaultLeagueBaseInfoInstance = nil;
       }
       case 112: {
         [self setLLoseBackNum:[input readInt64]];
+        break;
+      }
+      case 120: {
+        [self setLInsHandsNum:[input readInt64]];
         break;
       }
     }
@@ -855,6 +885,22 @@ static LeagueBaseInfo* defaultLeagueBaseInfoInstance = nil;
 - (LeagueBaseInfoBuilder*) clearLLoseBackNum {
   result.hasLLoseBackNum = NO;
   result.lLoseBackNum = 0L;
+  return self;
+}
+- (BOOL) hasLInsHandsNum {
+  return result.hasLInsHandsNum;
+}
+- (SInt64) lInsHandsNum {
+  return result.lInsHandsNum;
+}
+- (LeagueBaseInfoBuilder*) setLInsHandsNum:(SInt64) value {
+  result.hasLInsHandsNum = YES;
+  result.lInsHandsNum = value;
+  return self;
+}
+- (LeagueBaseInfoBuilder*) clearLInsHandsNum {
+  result.hasLInsHandsNum = NO;
+  result.lInsHandsNum = 0L;
   return self;
 }
 @end
