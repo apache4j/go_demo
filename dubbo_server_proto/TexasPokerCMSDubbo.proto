@@ -746,6 +746,7 @@ message LeagueInfoResult{
     optional double dDrawNum=14;                                                          //抽水比例，带小数
     optional double dWinBackNum=15;                                                       //水上反水，带小数
     optional double dLoseBackNum=16;                                                      //水下反水，带小数
+    optional double dInsHandskNum=17;                                                     //保险交接，带小数
 };
 
 message GetLeagueInfoResponse{
