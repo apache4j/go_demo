@@ -976,10 +976,13 @@ typedef enum {
   BULL_PATTERN_TYPEPatternTypeBullEight = 9,
   BULL_PATTERN_TYPEPatternTypeBullNine = 10,
   BULL_PATTERN_TYPEPatternTypeBullBull = 11,
-  BULL_PATTERN_TYPEPatternTypeBullSilver = 12,
-  BULL_PATTERN_TYPEPatternTypeBullGold = 13,
-  BULL_PATTERN_TYPEPatternTypeBullTnt = 14,
-  BULL_PATTERN_TYPEPatternTypeBullChild = 15,
+  BULL_PATTERN_TYPEPatternTypeBullStraight = 12,
+  BULL_PATTERN_TYPEPatternTypeBullFiveBigPoker = 13,
+  BULL_PATTERN_TYPEPatternTypeBullFlush = 14,
+  BULL_PATTERN_TYPEPatternTypeBullHouse = 15,
+  BULL_PATTERN_TYPEPatternTypeBullFourOfAKind = 16,
+  BULL_PATTERN_TYPEPatternTypeBullFiveSmallPoker = 17,
+  BULL_PATTERN_TYPEPatternTypeBullRoyalFlush = 18,
 } BULL_PATTERN_TYPE;
 
 BOOL BULL_PATTERN_TYPEIsValidValue(BULL_PATTERN_TYPE value);

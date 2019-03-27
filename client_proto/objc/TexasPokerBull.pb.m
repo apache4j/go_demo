@@ -49,10 +49,13 @@ BOOL BULL_PATTERN_TYPEIsValidValue(BULL_PATTERN_TYPE value) {
     case BULL_PATTERN_TYPEPatternTypeBullEight:
     case BULL_PATTERN_TYPEPatternTypeBullNine:
     case BULL_PATTERN_TYPEPatternTypeBullBull:
-    case BULL_PATTERN_TYPEPatternTypeBullSilver:
-    case BULL_PATTERN_TYPEPatternTypeBullGold:
-    case BULL_PATTERN_TYPEPatternTypeBullTnt:
-    case BULL_PATTERN_TYPEPatternTypeBullChild:
+    case BULL_PATTERN_TYPEPatternTypeBullStraight:
+    case BULL_PATTERN_TYPEPatternTypeBullFiveBigPoker:
+    case BULL_PATTERN_TYPEPatternTypeBullFlush:
+    case BULL_PATTERN_TYPEPatternTypeBullHouse:
+    case BULL_PATTERN_TYPEPatternTypeBullFourOfAKind:
+    case BULL_PATTERN_TYPEPatternTypeBullFiveSmallPoker:
+    case BULL_PATTERN_TYPEPatternTypeBullRoyalFlush:
       return YES;
     default:
       return NO;

@@ -214,80 +214,140 @@ public final class TexasPokerBull {
     PATTERN_TYPE_NO_BULL(0, 1),
     /**
      * <code>PATTERN_TYPE_BULL_ONE = 2;</code>
+     *
+     * <pre>
+     * 牛一
+     * </pre>
      */
     PATTERN_TYPE_BULL_ONE(1, 2),
     /**
      * <code>PATTERN_TYPE_BULL_TWO = 3;</code>
+     *
+     * <pre>
+     * 牛二
+     * </pre>
      */
     PATTERN_TYPE_BULL_TWO(2, 3),
     /**
      * <code>PATTERN_TYPE_BULL_THREE = 4;</code>
+     *
+     * <pre>
+     * 牛三
+     * </pre>
      */
     PATTERN_TYPE_BULL_THREE(3, 4),
     /**
      * <code>PATTERN_TYPE_BULL_FOUR = 5;</code>
+     *
+     * <pre>
+     * 牛四
+     * </pre>
      */
     PATTERN_TYPE_BULL_FOUR(4, 5),
     /**
      * <code>PATTERN_TYPE_BULL_FIVE = 6;</code>
+     *
+     * <pre>
+     * 牛五
+     * </pre>
      */
     PATTERN_TYPE_BULL_FIVE(5, 6),
     /**
      * <code>PATTERN_TYPE_BULL_SIX = 7;</code>
+     *
+     * <pre>
+     * 牛六
+     * </pre>
      */
     PATTERN_TYPE_BULL_SIX(6, 7),
     /**
      * <code>PATTERN_TYPE_BULL_SEVEN = 8;</code>
+     *
+     * <pre>
+     * 牛七
+     * </pre>
      */
     PATTERN_TYPE_BULL_SEVEN(7, 8),
     /**
      * <code>PATTERN_TYPE_BULL_EIGHT = 9;</code>
+     *
+     * <pre>
+     * 牛八
+     * </pre>
      */
     PATTERN_TYPE_BULL_EIGHT(8, 9),
     /**
      * <code>PATTERN_TYPE_BULL_NINE = 10;</code>
+     *
+     * <pre>
+     * 牛九
+     * </pre>
      */
     PATTERN_TYPE_BULL_NINE(9, 10),
     /**
      * <code>PATTERN_TYPE_BULL_BULL = 11;</code>
      *
      * <pre>
-     *牛牛
+     * 牛牛
      * </pre>
      */
     PATTERN_TYPE_BULL_BULL(10, 11),
     /**
-     * <code>PATTERN_TYPE_BULL_SILVER = 12;</code>
+     * <code>PATTERN_TYPE_BULL_STRAIGHT = 12;</code>
      *
      * <pre>
-     *银牛
+     * 顺子牛
      * </pre>
      */
-    PATTERN_TYPE_BULL_SILVER(11, 12),
+    PATTERN_TYPE_BULL_STRAIGHT(11, 12),
     /**
-     * <code>PATTERN_TYPE_BULL_GOLD = 13;</code>
+     * <code>PATTERN_TYPE_BULL_FIVE_BIG_POKER = 13;</code>
      *
      * <pre>
-     *金牛
+     * 五花牛
      * </pre>
      */
-    PATTERN_TYPE_BULL_GOLD(12, 13),
+    PATTERN_TYPE_BULL_FIVE_BIG_POKER(12, 13),
     /**
-     * <code>PATTERN_TYPE_BULL_TNT = 14;</code>
+     * <code>PATTERN_TYPE_BULL_FLUSH = 14;</code>
      *
      * <pre>
-     *炸弹
+     * 同花牛
      * </pre>
      */
-    PATTERN_TYPE_BULL_TNT(13, 14),
+    PATTERN_TYPE_BULL_FLUSH(13, 14),
     /**
-     * <code>PATTERN_TYPE_BULL_CHILD = 15;</code>
+     * <code>PATTERN_TYPE_BULL_HOUSE = 15;</code>
      *
      * <pre>
-     *五小牛
+     * 葫芦牛
      * </pre>
      */
-    PATTERN_TYPE_BULL_CHILD(14, 15),
+    PATTERN_TYPE_BULL_HOUSE(14, 15),
+    /**
+     * <code>PATTERN_TYPE_BULL_FOUR_OF_A_KIND = 16;</code>
+     *
+     * <pre>
+     * 金刚牛
+     * </pre>
+     */
+    PATTERN_TYPE_BULL_FOUR_OF_A_KIND(15, 16),
+    /**
+     * <code>PATTERN_TYPE_BULL_FIVE_SMALL_POKER = 17;</code>
+     *
+     * <pre>
+     * 五小牛
+     * </pre>
+     */
+    PATTERN_TYPE_BULL_FIVE_SMALL_POKER(16, 17),
+    /**
+     * <code>PATTERN_TYPE_BULL_ROYAL_FLUSH = 18;</code>
+     *
+     * <pre>
+     * 牛魔王（同花顺）
+     * </pre>
+     */
+    PATTERN_TYPE_BULL_ROYAL_FLUSH(17, 18),
     ;
 
     /**
@@ -300,80 +360,140 @@ public final class TexasPokerBull {
     public static final int PATTERN_TYPE_NO_BULL_VALUE = 1;
     /**
      * <code>PATTERN_TYPE_BULL_ONE = 2;</code>
+     *
+     * <pre>
+     * 牛一
+     * </pre>
      */
     public static final int PATTERN_TYPE_BULL_ONE_VALUE = 2;
     /**
      * <code>PATTERN_TYPE_BULL_TWO = 3;</code>
+     *
+     * <pre>
+     * 牛二
+     * </pre>
      */
     public static final int PATTERN_TYPE_BULL_TWO_VALUE = 3;
     /**
      * <code>PATTERN_TYPE_BULL_THREE = 4;</code>
+     *
+     * <pre>
+     * 牛三
+     * </pre>
      */
     public static final int PATTERN_TYPE_BULL_THREE_VALUE = 4;
     /**
      * <code>PATTERN_TYPE_BULL_FOUR = 5;</code>
+     *
+     * <pre>
+     * 牛四
+     * </pre>
      */
     public static final int PATTERN_TYPE_BULL_FOUR_VALUE = 5;
     /**
      * <code>PATTERN_TYPE_BULL_FIVE = 6;</code>
+     *
+     * <pre>
+     * 牛五
+     * </pre>
      */
     public static final int PATTERN_TYPE_BULL_FIVE_VALUE = 6;
     /**
      * <code>PATTERN_TYPE_BULL_SIX = 7;</code>
+     *
+     * <pre>
+     * 牛六
+     * </pre>
      */
     public static final int PATTERN_TYPE_BULL_SIX_VALUE = 7;
     /**
      * <code>PATTERN_TYPE_BULL_SEVEN = 8;</code>
+     *
+     * <pre>
+     * 牛七
+     * </pre>
      */
     public static final int PATTERN_TYPE_BULL_SEVEN_VALUE = 8;
     /**
      * <code>PATTERN_TYPE_BULL_EIGHT = 9;</code>
+     *
+     * <pre>
+     * 牛八
+     * </pre>
      */
     public static final int PATTERN_TYPE_BULL_EIGHT_VALUE = 9;
     /**
      * <code>PATTERN_TYPE_BULL_NINE = 10;</code>
+     *
+     * <pre>
+     * 牛九
+     * </pre>
      */
     public static final int PATTERN_TYPE_BULL_NINE_VALUE = 10;
     /**
      * <code>PATTERN_TYPE_BULL_BULL = 11;</code>
      *
      * <pre>
-     *牛牛
+     * 牛牛
      * </pre>
      */
     public static final int PATTERN_TYPE_BULL_BULL_VALUE = 11;
     /**
-     * <code>PATTERN_TYPE_BULL_SILVER = 12;</code>
+     * <code>PATTERN_TYPE_BULL_STRAIGHT = 12;</code>
      *
      * <pre>
-     *银牛
+     * 顺子牛
      * </pre>
      */
-    public static final int PATTERN_TYPE_BULL_SILVER_VALUE = 12;
+    public static final int PATTERN_TYPE_BULL_STRAIGHT_VALUE = 12;
     /**
-     * <code>PATTERN_TYPE_BULL_GOLD = 13;</code>
+     * <code>PATTERN_TYPE_BULL_FIVE_BIG_POKER = 13;</code>
      *
      * <pre>
-     *金牛
+     * 五花牛
      * </pre>
      */
-    public static final int PATTERN_TYPE_BULL_GOLD_VALUE = 13;
+    public static final int PATTERN_TYPE_BULL_FIVE_BIG_POKER_VALUE = 13;
     /**
-     * <code>PATTERN_TYPE_BULL_TNT = 14;</code>
+     * <code>PATTERN_TYPE_BULL_FLUSH = 14;</code>
      *
      * <pre>
-     *炸弹
+     * 同花牛
      * </pre>
      */
-    public static final int PATTERN_TYPE_BULL_TNT_VALUE = 14;
+    public static final int PATTERN_TYPE_BULL_FLUSH_VALUE = 14;
     /**
-     * <code>PATTERN_TYPE_BULL_CHILD = 15;</code>
+     * <code>PATTERN_TYPE_BULL_HOUSE = 15;</code>
      *
      * <pre>
-     *五小牛
+     * 葫芦牛
      * </pre>
      */
-    public static final int PATTERN_TYPE_BULL_CHILD_VALUE = 15;
+    public static final int PATTERN_TYPE_BULL_HOUSE_VALUE = 15;
+    /**
+     * <code>PATTERN_TYPE_BULL_FOUR_OF_A_KIND = 16;</code>
+     *
+     * <pre>
+     * 金刚牛
+     * </pre>
+     */
+    public static final int PATTERN_TYPE_BULL_FOUR_OF_A_KIND_VALUE = 16;
+    /**
+     * <code>PATTERN_TYPE_BULL_FIVE_SMALL_POKER = 17;</code>
+     *
+     * <pre>
+     * 五小牛
+     * </pre>
+     */
+    public static final int PATTERN_TYPE_BULL_FIVE_SMALL_POKER_VALUE = 17;
+    /**
+     * <code>PATTERN_TYPE_BULL_ROYAL_FLUSH = 18;</code>
+     *
+     * <pre>
+     * 牛魔王（同花顺）
+     * </pre>
+     */
+    public static final int PATTERN_TYPE_BULL_ROYAL_FLUSH_VALUE = 18;
 
 
     public final int getNumber() { return value; }
@@ -391,10 +511,13 @@ public final class TexasPokerBull {
         case 9: return PATTERN_TYPE_BULL_EIGHT;
         case 10: return PATTERN_TYPE_BULL_NINE;
         case 11: return PATTERN_TYPE_BULL_BULL;
-        case 12: return PATTERN_TYPE_BULL_SILVER;
-        case 13: return PATTERN_TYPE_BULL_GOLD;
-        case 14: return PATTERN_TYPE_BULL_TNT;
-        case 15: return PATTERN_TYPE_BULL_CHILD;
+        case 12: return PATTERN_TYPE_BULL_STRAIGHT;
+        case 13: return PATTERN_TYPE_BULL_FIVE_BIG_POKER;
+        case 14: return PATTERN_TYPE_BULL_FLUSH;
+        case 15: return PATTERN_TYPE_BULL_HOUSE;
+        case 16: return PATTERN_TYPE_BULL_FOUR_OF_A_KIND;
+        case 17: return PATTERN_TYPE_BULL_FIVE_SMALL_POKER;
+        case 18: return PATTERN_TYPE_BULL_ROYAL_FLUSH;
         default: return null;
       }
     }
@@ -55411,7 +55534,7 @@ public final class TexasPokerBull {
       "M_GAME_STATE_ROUND_BET\020\004\022#\n\037BULL_ROOM_GA",
       "ME_STATE_ROUND_CARD\020\005\022$\n BULL_ROOM_GAME_" +
       "STATE_GAME_RESULT\020\006\022\"\n\036BULL_ROOM_GAME_ST" +
-      "ATE_GAME_OVER\020\007*\267\003\n\021BULL_PATTERN_TYPE\022\030\n" +
+      "ATE_GAME_OVER\020\007*\266\004\n\021BULL_PATTERN_TYPE\022\030\n" +
       "\024PATTERN_TYPE_NO_BULL\020\001\022\031\n\025PATTERN_TYPE_" +
       "BULL_ONE\020\002\022\031\n\025PATTERN_TYPE_BULL_TWO\020\003\022\033\n" +
       "\027PATTERN_TYPE_BULL_THREE\020\004\022\032\n\026PATTERN_TY" +
@@ -55419,18 +55542,21 @@ public final class TexasPokerBull {
       "\020\006\022\031\n\025PATTERN_TYPE_BULL_SIX\020\007\022\033\n\027PATTERN" +
       "_TYPE_BULL_SEVEN\020\010\022\033\n\027PATTERN_TYPE_BULL_" +
       "EIGHT\020\t\022\032\n\026PATTERN_TYPE_BULL_NINE\020\n\022\032\n\026P",
-      "ATTERN_TYPE_BULL_BULL\020\013\022\034\n\030PATTERN_TYPE_" +
-      "BULL_SILVER\020\014\022\032\n\026PATTERN_TYPE_BULL_GOLD\020" +
-      "\r\022\031\n\025PATTERN_TYPE_BULL_TNT\020\016\022\033\n\027PATTERN_" +
-      "TYPE_BULL_CHILD\020\017*\240\001\n\024BULL_USER_GAME_STA" +
-      "TE\022 \n\034BULL_USER_GAME_STATE_STANDBY\020\001\022\035\n\031" +
-      "BULL_USER_GAME_STATE_WAIT\020\002\022#\n\037BULL_USER" +
-      "_GAME_STATE_REFLECTING\020\003\022\"\n\036BULL_USER_GA" +
-      "ME_STATE_REFLECTED\020\004*o\n\022BULL_GAME_ACT_TY" +
-      "PE\022\035\n\031BULL_GAME_ACT_TYPE_DEALER\020\001\022\032\n\026BUL" +
-      "L_GAME_ACT_TYPE_BET\020\002\022\036\n\032BULL_GAME_ACT_T",
-      "YPE_PLACING\020\003B\'\n\025com.texaspoker.momentB\016" +
-      "TexasPokerBull"
+      "ATTERN_TYPE_BULL_BULL\020\013\022\036\n\032PATTERN_TYPE_" +
+      "BULL_STRAIGHT\020\014\022$\n PATTERN_TYPE_BULL_FIV" +
+      "E_BIG_POKER\020\r\022\033\n\027PATTERN_TYPE_BULL_FLUSH" +
+      "\020\016\022\033\n\027PATTERN_TYPE_BULL_HOUSE\020\017\022$\n PATTE" +
+      "RN_TYPE_BULL_FOUR_OF_A_KIND\020\020\022&\n\"PATTERN" +
+      "_TYPE_BULL_FIVE_SMALL_POKER\020\021\022!\n\035PATTERN" +
+      "_TYPE_BULL_ROYAL_FLUSH\020\022*\240\001\n\024BULL_USER_G" +
+      "AME_STATE\022 \n\034BULL_USER_GAME_STATE_STANDB" +
+      "Y\020\001\022\035\n\031BULL_USER_GAME_STATE_WAIT\020\002\022#\n\037BU" +
+      "LL_USER_GAME_STATE_REFLECTING\020\003\022\"\n\036BULL_",
+      "USER_GAME_STATE_REFLECTED\020\004*o\n\022BULL_GAME" +
+      "_ACT_TYPE\022\035\n\031BULL_GAME_ACT_TYPE_DEALER\020\001" +
+      "\022\032\n\026BULL_GAME_ACT_TYPE_BET\020\002\022\036\n\032BULL_GAM" +
+      "E_ACT_TYPE_PLACING\020\003B\'\n\025com.texaspoker.m" +
+      "omentB\016TexasPokerBull"
     };
     com.google.protobuf.Descriptors.FileDescriptor.InternalDescriptorAssigner assigner =
         new com.google.protobuf.Descriptors.FileDescriptor.    InternalDescriptorAssigner() {
