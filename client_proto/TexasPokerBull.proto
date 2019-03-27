@@ -48,21 +48,24 @@ message BullScoreInfo {
 
 // BULL每手牌牌型
 enum BULL_PATTERN_TYPE {
-    PATTERN_TYPE_NO_BULL=1;       // 无牛
-    PATTERN_TYPE_BULL_ONE=2;
-    PATTERN_TYPE_BULL_TWO=3;
-    PATTERN_TYPE_BULL_THREE=4;
-    PATTERN_TYPE_BULL_FOUR=5;
-    PATTERN_TYPE_BULL_FIVE=6;
-    PATTERN_TYPE_BULL_SIX=7;
-    PATTERN_TYPE_BULL_SEVEN=8;
-    PATTERN_TYPE_BULL_EIGHT=9;
-    PATTERN_TYPE_BULL_NINE=10;
-    PATTERN_TYPE_BULL_BULL=11;    //牛牛
-    PATTERN_TYPE_BULL_SILVER=12;  //银牛
-    PATTERN_TYPE_BULL_GOLD=13;    //金牛
-    PATTERN_TYPE_BULL_TNT=14;     //炸弹
-    PATTERN_TYPE_BULL_CHILD=15;   //五小牛
+    PATTERN_TYPE_NO_BULL=1;                 // 无牛
+    PATTERN_TYPE_BULL_ONE=2;                // 牛一
+    PATTERN_TYPE_BULL_TWO=3;                // 牛二
+    PATTERN_TYPE_BULL_THREE=4;              // 牛三
+    PATTERN_TYPE_BULL_FOUR=5;               // 牛四
+    PATTERN_TYPE_BULL_FIVE=6;               // 牛五
+    PATTERN_TYPE_BULL_SIX=7;                // 牛六
+    PATTERN_TYPE_BULL_SEVEN=8;              // 牛七
+    PATTERN_TYPE_BULL_EIGHT=9;              // 牛八
+    PATTERN_TYPE_BULL_NINE=10;              // 牛九
+    PATTERN_TYPE_BULL_BULL=11;              // 牛牛
+    PATTERN_TYPE_BULL_STRAIGHT=12;          // 顺子牛
+    PATTERN_TYPE_BULL_FIVE_BIG_POKER=13;    // 五花牛
+    PATTERN_TYPE_BULL_FLUSH=14;             // 同花牛
+    PATTERN_TYPE_BULL_HOUSE=15;             // 葫芦牛
+    PATTERN_TYPE_BULL_FOUR_OF_A_KIND=16;    // 金刚牛
+    PATTERN_TYPE_BULL_FIVE_SMALL_POKER=17;  // 五小牛
+    PATTERN_TYPE_BULL_ROYAL_FLUSH=18;       // 牛魔王（同花顺）
 };
 
 //牌谱基本信息
