@@ -406,6 +406,7 @@ message SCGetClubGamesByClubIDRsp{
     repeated OfcGameRoomBaseInfo vOfcGameRoomBaseInfo = 5;                  //大菠萝房间基本属性
     repeated CrbGameRoomBaseInfo vCrbGameRoomBaseInfo = 6;                  //加勒比房间基本属性
     repeated CowBoyGameRoomBaseInfo vCowBoyGameRoomBaseInfo = 7;            //德州牛仔房间基本属性
+    repeated BullGameRoomBaseInfo vBullGameRoomBaseInfo = 8;                //牛牛房间基本属性
 }
 
 //拉取推荐俱乐部
