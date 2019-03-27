@@ -16836,6 +16836,7 @@ static CSGetClubGamesByClubID* defaultCSGetClubGamesByClubIDInstance = nil;
 @property (strong) NSMutableArray * vOfcGameRoomBaseInfoArray;
 @property (strong) NSMutableArray * vCrbGameRoomBaseInfoArray;
 @property (strong) NSMutableArray * vCowBoyGameRoomBaseInfoArray;
+@property (strong) NSMutableArray * vBullGameRoomBaseInfoArray;
 @end
 
 @implementation SCGetClubGamesByClubIDRsp
@@ -16864,6 +16865,8 @@ static CSGetClubGamesByClubID* defaultCSGetClubGamesByClubIDInstance = nil;
 @dynamic vCrbGameRoomBaseInfo;
 @synthesize vCowBoyGameRoomBaseInfoArray;
 @dynamic vCowBoyGameRoomBaseInfo;
+@synthesize vBullGameRoomBaseInfoArray;
+@dynamic vBullGameRoomBaseInfo;
 - (id) init {
   if ((self = [super init])) {
     self.eErrCode = ERROR_CODE_TYPEErrorCodeTypeSuccess;
@@ -16912,6 +16915,12 @@ static SCGetClubGamesByClubIDRsp* defaultSCGetClubGamesByClubIDRspInstance = nil
 }
 - (CowBoyGameRoomBaseInfo*)vCowBoyGameRoomBaseInfoAtIndex:(NSUInteger)index {
   return [vCowBoyGameRoomBaseInfoArray objectAtIndex:index];
+}
+- (NSArray *)vBullGameRoomBaseInfo {
+  return vBullGameRoomBaseInfoArray;
+}
+- (BullGameRoomBaseInfo*)vBullGameRoomBaseInfoAtIndex:(NSUInteger)index {
+  return [vBullGameRoomBaseInfoArray objectAtIndex:index];
 }
 - (BOOL) isInitialized {
   if (!self.hasEErrCode) {
@@ -16962,6 +16971,14 @@ static SCGetClubGamesByClubIDRsp* defaultSCGetClubGamesByClubIDRspInstance = nil
     }
   }];
   if (!isInitvCowBoyGameRoomBaseInfo) return isInitvCowBoyGameRoomBaseInfo;
+  __block BOOL isInitvBullGameRoomBaseInfo = YES;
+   [self.vBullGameRoomBaseInfo enumerateObjectsUsingBlock:^(BullGameRoomBaseInfo *element, NSUInteger idx, BOOL *stop) {
+    if (!element.isInitialized) {
+      isInitvBullGameRoomBaseInfo = NO;
+      *stop = YES;
+    }
+  }];
+  if (!isInitvBullGameRoomBaseInfo) return isInitvBullGameRoomBaseInfo;
   return YES;
 }
 - (void) writeToCodedOutputStream:(PBCodedOutputStream*) output {
@@ -16985,6 +17002,9 @@ static SCGetClubGamesByClubIDRsp* defaultSCGetClubGamesByClubIDRspInstance = nil
   }];
   [self.vCowBoyGameRoomBaseInfoArray enumerateObjectsUsingBlock:^(CowBoyGameRoomBaseInfo *element, NSUInteger idx, BOOL *stop) {
     [output writeMessage:7 value:element];
+  }];
+  [self.vBullGameRoomBaseInfoArray enumerateObjectsUsingBlock:^(BullGameRoomBaseInfo *element, NSUInteger idx, BOOL *stop) {
+    [output writeMessage:8 value:element];
   }];
   [self.unknownFields writeToCodedOutputStream:output];
 }
@@ -17015,6 +17035,9 @@ static SCGetClubGamesByClubIDRsp* defaultSCGetClubGamesByClubIDRspInstance = nil
   }];
   [self.vCowBoyGameRoomBaseInfoArray enumerateObjectsUsingBlock:^(CowBoyGameRoomBaseInfo *element, NSUInteger idx, BOOL *stop) {
     size_ += computeMessageSize(7, element);
+  }];
+  [self.vBullGameRoomBaseInfoArray enumerateObjectsUsingBlock:^(BullGameRoomBaseInfo *element, NSUInteger idx, BOOL *stop) {
+    size_ += computeMessageSize(8, element);
   }];
   size_ += self.unknownFields.serializedSize;
   memoizedSerializedSize = size_;
@@ -17090,6 +17113,12 @@ static SCGetClubGamesByClubIDRsp* defaultSCGetClubGamesByClubIDRspInstance = nil
                      withIndent:[NSString stringWithFormat:@"%@  ", indent]];
     [output appendFormat:@"%@}\n", indent];
   }];
+  [self.vBullGameRoomBaseInfoArray enumerateObjectsUsingBlock:^(BullGameRoomBaseInfo *element, NSUInteger idx, BOOL *stop) {
+    [output appendFormat:@"%@%@ {\n", indent, @"vBullGameRoomBaseInfo"];
+    [element writeDescriptionTo:output
+                     withIndent:[NSString stringWithFormat:@"%@  ", indent]];
+    [output appendFormat:@"%@}\n", indent];
+  }];
   [self.unknownFields writeDescriptionTo:output withIndent:indent];
 }
 - (BOOL) isEqual:(id)other {
@@ -17110,6 +17139,7 @@ static SCGetClubGamesByClubIDRsp* defaultSCGetClubGamesByClubIDRspInstance = nil
       [self.vOfcGameRoomBaseInfoArray isEqualToArray:otherMessage.vOfcGameRoomBaseInfoArray] &&
       [self.vCrbGameRoomBaseInfoArray isEqualToArray:otherMessage.vCrbGameRoomBaseInfoArray] &&
       [self.vCowBoyGameRoomBaseInfoArray isEqualToArray:otherMessage.vCowBoyGameRoomBaseInfoArray] &&
+      [self.vBullGameRoomBaseInfoArray isEqualToArray:otherMessage.vBullGameRoomBaseInfoArray] &&
       (self.unknownFields == otherMessage.unknownFields || (self.unknownFields != nil && [self.unknownFields isEqual:otherMessage.unknownFields]));
 }
 - (NSUInteger) hash {
@@ -17133,6 +17163,9 @@ static SCGetClubGamesByClubIDRsp* defaultSCGetClubGamesByClubIDRspInstance = nil
     hashCode = hashCode * 31 + [element hash];
   }];
   [self.vCowBoyGameRoomBaseInfoArray enumerateObjectsUsingBlock:^(CowBoyGameRoomBaseInfo *element, NSUInteger idx, BOOL *stop) {
+    hashCode = hashCode * 31 + [element hash];
+  }];
+  [self.vBullGameRoomBaseInfoArray enumerateObjectsUsingBlock:^(BullGameRoomBaseInfo *element, NSUInteger idx, BOOL *stop) {
     hashCode = hashCode * 31 + [element hash];
   }];
   hashCode = hashCode * 31 + [self.unknownFields hash];
@@ -17219,6 +17252,13 @@ static SCGetClubGamesByClubIDRsp* defaultSCGetClubGamesByClubIDRspInstance = nil
       [result.vCowBoyGameRoomBaseInfoArray addObjectsFromArray:other.vCowBoyGameRoomBaseInfoArray];
     }
   }
+  if (other.vBullGameRoomBaseInfoArray.count > 0) {
+    if (result.vBullGameRoomBaseInfoArray == nil) {
+      result.vBullGameRoomBaseInfoArray = [[NSMutableArray alloc] initWithArray:other.vBullGameRoomBaseInfoArray];
+    } else {
+      [result.vBullGameRoomBaseInfoArray addObjectsFromArray:other.vBullGameRoomBaseInfoArray];
+    }
+  }
   [self mergeUnknownFields:other.unknownFields];
   return self;
 }
@@ -17286,6 +17326,12 @@ static SCGetClubGamesByClubIDRsp* defaultSCGetClubGamesByClubIDRspInstance = nil
         CowBoyGameRoomBaseInfoBuilder* subBuilder = [CowBoyGameRoomBaseInfo builder];
         [input readMessage:subBuilder extensionRegistry:extensionRegistry];
         [self addVCowBoyGameRoomBaseInfo:[subBuilder buildPartial]];
+        break;
+      }
+      case 66: {
+        BullGameRoomBaseInfoBuilder* subBuilder = [BullGameRoomBaseInfo builder];
+        [input readMessage:subBuilder extensionRegistry:extensionRegistry];
+        [self addVBullGameRoomBaseInfo:[subBuilder buildPartial]];
         break;
       }
     }
@@ -17440,6 +17486,27 @@ static SCGetClubGamesByClubIDRsp* defaultSCGetClubGamesByClubIDRspInstance = nil
 }
 - (SCGetClubGamesByClubIDRspBuilder *)clearVCowBoyGameRoomBaseInfo {
   result.vCowBoyGameRoomBaseInfoArray = nil;
+  return self;
+}
+- (NSMutableArray *)vBullGameRoomBaseInfo {
+  return result.vBullGameRoomBaseInfoArray;
+}
+- (BullGameRoomBaseInfo*)vBullGameRoomBaseInfoAtIndex:(NSUInteger)index {
+  return [result vBullGameRoomBaseInfoAtIndex:index];
+}
+- (SCGetClubGamesByClubIDRspBuilder *)addVBullGameRoomBaseInfo:(BullGameRoomBaseInfo*)value {
+  if (result.vBullGameRoomBaseInfoArray == nil) {
+    result.vBullGameRoomBaseInfoArray = [[NSMutableArray alloc]init];
+  }
+  [result.vBullGameRoomBaseInfoArray addObject:value];
+  return self;
+}
+- (SCGetClubGamesByClubIDRspBuilder *)setVBullGameRoomBaseInfoArray:(NSArray *)array {
+  result.vBullGameRoomBaseInfoArray = [[NSMutableArray alloc]initWithArray:array];
+  return self;
+}
+- (SCGetClubGamesByClubIDRspBuilder *)clearVBullGameRoomBaseInfo {
+  result.vBullGameRoomBaseInfoArray = nil;
   return self;
 }
 @end
