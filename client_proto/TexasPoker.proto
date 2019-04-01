@@ -923,11 +923,14 @@ message GameRoomBaseInfo{
     optional int32 iAutoStartNum = 44;                              //自动开始字段，0不自动开始，其他为自动开始人数
     optional int32 bNoLimitBet = 45;                                //是否是无限注，默认0是非无限注
     optional int32 bPaidStart = 46;                                 //是否付费开局，默认0是不付费，1付费
-    optional int32 bCredit=47;                                      //默认为0,非授信牌局 1授信牌局
+    optional int32 bCredit=47;                                      //默认为0,非授信牌局 1授信牌局，2授信底池抽水模式
     optional int32 bForceShowCard=48;                               //默认为0,不开启  1开启强制亮牌模式   (短牌局用)
     optional int32 bFullAllIn=49;                                   //默认为0,不开启  1开启全下或弃牌模式  (短牌局用)
     optional int32 iSeatFeeRate=50;                                 //座位消耗 10000倍,收10%手续费，则传值1000
     optional int32 iVPIPlimit=51;                                   //入池率限制。0是不限制，30表示30%入池率限制
+    optional int32 iPotDrawFee=52;                                  //底池抽水费率，服务费列表，10000倍
+    optional int32 iLimitBB=53;                                     //底池抽水封顶，BB数。100倍
+    optional int32 bChangeByNum=54;                                 //底池抽水是否随人数变化。默认0，不随人数变化
 };
 
 
@@ -1034,6 +1037,9 @@ message CSCreateGameRoom{
     optional int32 bForceShowCard=32;                                       //默认为0,不开启  1开启强制亮牌模式   (短牌局用)
     optional int32 bFullAllIn=33;                                           //默认为0,不开启  1开启全下或弃牌模式  (短牌局用)
     optional int32 iVPIPlimit=34;                                           //入池率限制。0是不限制，30表示30%入池率限制
+    optional int32 iPotDrawFee=35;                                          //底池抽水费率，服务费列表，10000倍
+    optional int32 iLimitBB=36;                                             //底池抽水封顶，BB数。100倍
+    optional int32 bChangeByNum=37;                                         //底池抽水是否随人数变化。默认0，不随人数变化
 };
 
 message SCCreateGameRoomRsp{

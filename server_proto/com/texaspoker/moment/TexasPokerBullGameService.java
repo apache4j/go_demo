@@ -21535,8 +21535,8 @@ public final class TexasPokerBullGameService {
     // @@protoc_insertion_point(class_scope:texaspoker.EndUpBullGameResponse)
   }
 
-  public interface BullPlaceCardsRequestOrBuilder extends
-      // @@protoc_insertion_point(interface_extends:texaspoker.BullPlaceCardsRequest)
+  public interface BullGameActionRequestOrBuilder extends
+      // @@protoc_insertion_point(interface_extends:texaspoker.BullGameActionRequest)
       com.google.protobuf.MessageOrBuilder {
 
     /**
@@ -21660,29 +21660,29 @@ public final class TexasPokerBullGameService {
     int getBDoubleBet();
   }
   /**
-   * Protobuf type {@code texaspoker.BullPlaceCardsRequest}
+   * Protobuf type {@code texaspoker.BullGameActionRequest}
    *
    * <pre>
    * 游戏动作
    * </pre>
    */
-  public static final class BullPlaceCardsRequest extends
+  public static final class BullGameActionRequest extends
       com.google.protobuf.GeneratedMessage implements
-      // @@protoc_insertion_point(message_implements:texaspoker.BullPlaceCardsRequest)
-      BullPlaceCardsRequestOrBuilder {
-    // Use BullPlaceCardsRequest.newBuilder() to construct.
-    private BullPlaceCardsRequest(com.google.protobuf.GeneratedMessage.Builder<?> builder) {
+      // @@protoc_insertion_point(message_implements:texaspoker.BullGameActionRequest)
+      BullGameActionRequestOrBuilder {
+    // Use BullGameActionRequest.newBuilder() to construct.
+    private BullGameActionRequest(com.google.protobuf.GeneratedMessage.Builder<?> builder) {
       super(builder);
       this.unknownFields = builder.getUnknownFields();
     }
-    private BullPlaceCardsRequest(boolean noInit) { this.unknownFields = com.google.protobuf.UnknownFieldSet.getDefaultInstance(); }
+    private BullGameActionRequest(boolean noInit) { this.unknownFields = com.google.protobuf.UnknownFieldSet.getDefaultInstance(); }
 
-    private static final BullPlaceCardsRequest defaultInstance;
-    public static BullPlaceCardsRequest getDefaultInstance() {
+    private static final BullGameActionRequest defaultInstance;
+    public static BullGameActionRequest getDefaultInstance() {
       return defaultInstance;
     }
 
-    public BullPlaceCardsRequest getDefaultInstanceForType() {
+    public BullGameActionRequest getDefaultInstanceForType() {
       return defaultInstance;
     }
 
@@ -21692,7 +21692,7 @@ public final class TexasPokerBullGameService {
         getUnknownFields() {
       return this.unknownFields;
     }
-    private BullPlaceCardsRequest(
+    private BullGameActionRequest(
         com.google.protobuf.CodedInputStream input,
         com.google.protobuf.ExtensionRegistryLite extensionRegistry)
         throws com.google.protobuf.InvalidProtocolBufferException {
@@ -21794,28 +21794,28 @@ public final class TexasPokerBullGameService {
     }
     public static final com.google.protobuf.Descriptors.Descriptor
         getDescriptor() {
-      return com.texaspoker.moment.TexasPokerBullGameService.internal_static_texaspoker_BullPlaceCardsRequest_descriptor;
+      return com.texaspoker.moment.TexasPokerBullGameService.internal_static_texaspoker_BullGameActionRequest_descriptor;
     }
 
     protected com.google.protobuf.GeneratedMessage.FieldAccessorTable
         internalGetFieldAccessorTable() {
-      return com.texaspoker.moment.TexasPokerBullGameService.internal_static_texaspoker_BullPlaceCardsRequest_fieldAccessorTable
+      return com.texaspoker.moment.TexasPokerBullGameService.internal_static_texaspoker_BullGameActionRequest_fieldAccessorTable
           .ensureFieldAccessorsInitialized(
-              com.texaspoker.moment.TexasPokerBullGameService.BullPlaceCardsRequest.class, com.texaspoker.moment.TexasPokerBullGameService.BullPlaceCardsRequest.Builder.class);
+              com.texaspoker.moment.TexasPokerBullGameService.BullGameActionRequest.class, com.texaspoker.moment.TexasPokerBullGameService.BullGameActionRequest.Builder.class);
     }
 
-    public static com.google.protobuf.Parser<BullPlaceCardsRequest> PARSER =
-        new com.google.protobuf.AbstractParser<BullPlaceCardsRequest>() {
-      public BullPlaceCardsRequest parsePartialFrom(
+    public static com.google.protobuf.Parser<BullGameActionRequest> PARSER =
+        new com.google.protobuf.AbstractParser<BullGameActionRequest>() {
+      public BullGameActionRequest parsePartialFrom(
           com.google.protobuf.CodedInputStream input,
           com.google.protobuf.ExtensionRegistryLite extensionRegistry)
           throws com.google.protobuf.InvalidProtocolBufferException {
-        return new BullPlaceCardsRequest(input, extensionRegistry);
+        return new BullGameActionRequest(input, extensionRegistry);
       }
     };
 
     @java.lang.Override
-    public com.google.protobuf.Parser<BullPlaceCardsRequest> getParserForType() {
+    public com.google.protobuf.Parser<BullGameActionRequest> getParserForType() {
       return PARSER;
     }
 
@@ -22108,53 +22108,53 @@ public final class TexasPokerBullGameService {
       return super.writeReplace();
     }
 
-    public static com.texaspoker.moment.TexasPokerBullGameService.BullPlaceCardsRequest parseFrom(
+    public static com.texaspoker.moment.TexasPokerBullGameService.BullGameActionRequest parseFrom(
         com.google.protobuf.ByteString data)
         throws com.google.protobuf.InvalidProtocolBufferException {
       return PARSER.parseFrom(data);
     }
-    public static com.texaspoker.moment.TexasPokerBullGameService.BullPlaceCardsRequest parseFrom(
+    public static com.texaspoker.moment.TexasPokerBullGameService.BullGameActionRequest parseFrom(
         com.google.protobuf.ByteString data,
         com.google.protobuf.ExtensionRegistryLite extensionRegistry)
         throws com.google.protobuf.InvalidProtocolBufferException {
       return PARSER.parseFrom(data, extensionRegistry);
     }
-    public static com.texaspoker.moment.TexasPokerBullGameService.BullPlaceCardsRequest parseFrom(byte[] data)
+    public static com.texaspoker.moment.TexasPokerBullGameService.BullGameActionRequest parseFrom(byte[] data)
         throws com.google.protobuf.InvalidProtocolBufferException {
       return PARSER.parseFrom(data);
     }
-    public static com.texaspoker.moment.TexasPokerBullGameService.BullPlaceCardsRequest parseFrom(
+    public static com.texaspoker.moment.TexasPokerBullGameService.BullGameActionRequest parseFrom(
         byte[] data,
         com.google.protobuf.ExtensionRegistryLite extensionRegistry)
         throws com.google.protobuf.InvalidProtocolBufferException {
       return PARSER.parseFrom(data, extensionRegistry);
     }
-    public static com.texaspoker.moment.TexasPokerBullGameService.BullPlaceCardsRequest parseFrom(java.io.InputStream input)
+    public static com.texaspoker.moment.TexasPokerBullGameService.BullGameActionRequest parseFrom(java.io.InputStream input)
         throws java.io.IOException {
       return PARSER.parseFrom(input);
     }
-    public static com.texaspoker.moment.TexasPokerBullGameService.BullPlaceCardsRequest parseFrom(
+    public static com.texaspoker.moment.TexasPokerBullGameService.BullGameActionRequest parseFrom(
         java.io.InputStream input,
         com.google.protobuf.ExtensionRegistryLite extensionRegistry)
         throws java.io.IOException {
       return PARSER.parseFrom(input, extensionRegistry);
     }
-    public static com.texaspoker.moment.TexasPokerBullGameService.BullPlaceCardsRequest parseDelimitedFrom(java.io.InputStream input)
+    public static com.texaspoker.moment.TexasPokerBullGameService.BullGameActionRequest parseDelimitedFrom(java.io.InputStream input)
         throws java.io.IOException {
       return PARSER.parseDelimitedFrom(input);
     }
-    public static com.texaspoker.moment.TexasPokerBullGameService.BullPlaceCardsRequest parseDelimitedFrom(
+    public static com.texaspoker.moment.TexasPokerBullGameService.BullGameActionRequest parseDelimitedFrom(
         java.io.InputStream input,
         com.google.protobuf.ExtensionRegistryLite extensionRegistry)
         throws java.io.IOException {
       return PARSER.parseDelimitedFrom(input, extensionRegistry);
     }
-    public static com.texaspoker.moment.TexasPokerBullGameService.BullPlaceCardsRequest parseFrom(
+    public static com.texaspoker.moment.TexasPokerBullGameService.BullGameActionRequest parseFrom(
         com.google.protobuf.CodedInputStream input)
         throws java.io.IOException {
       return PARSER.parseFrom(input);
     }
-    public static com.texaspoker.moment.TexasPokerBullGameService.BullPlaceCardsRequest parseFrom(
+    public static com.texaspoker.moment.TexasPokerBullGameService.BullGameActionRequest parseFrom(
         com.google.protobuf.CodedInputStream input,
         com.google.protobuf.ExtensionRegistryLite extensionRegistry)
         throws java.io.IOException {
@@ -22163,7 +22163,7 @@ public final class TexasPokerBullGameService {
 
     public static Builder newBuilder() { return Builder.create(); }
     public Builder newBuilderForType() { return newBuilder(); }
-    public static Builder newBuilder(com.texaspoker.moment.TexasPokerBullGameService.BullPlaceCardsRequest prototype) {
+    public static Builder newBuilder(com.texaspoker.moment.TexasPokerBullGameService.BullGameActionRequest prototype) {
       return newBuilder().mergeFrom(prototype);
     }
     public Builder toBuilder() { return newBuilder(this); }
@@ -22175,7 +22175,7 @@ public final class TexasPokerBullGameService {
       return builder;
     }
     /**
-     * Protobuf type {@code texaspoker.BullPlaceCardsRequest}
+     * Protobuf type {@code texaspoker.BullGameActionRequest}
      *
      * <pre>
      * 游戏动作
@@ -22183,21 +22183,21 @@ public final class TexasPokerBullGameService {
      */
     public static final class Builder extends
         com.google.protobuf.GeneratedMessage.Builder<Builder> implements
-        // @@protoc_insertion_point(builder_implements:texaspoker.BullPlaceCardsRequest)
-        com.texaspoker.moment.TexasPokerBullGameService.BullPlaceCardsRequestOrBuilder {
+        // @@protoc_insertion_point(builder_implements:texaspoker.BullGameActionRequest)
+        com.texaspoker.moment.TexasPokerBullGameService.BullGameActionRequestOrBuilder {
       public static final com.google.protobuf.Descriptors.Descriptor
           getDescriptor() {
-        return com.texaspoker.moment.TexasPokerBullGameService.internal_static_texaspoker_BullPlaceCardsRequest_descriptor;
+        return com.texaspoker.moment.TexasPokerBullGameService.internal_static_texaspoker_BullGameActionRequest_descriptor;
       }
 
       protected com.google.protobuf.GeneratedMessage.FieldAccessorTable
           internalGetFieldAccessorTable() {
-        return com.texaspoker.moment.TexasPokerBullGameService.internal_static_texaspoker_BullPlaceCardsRequest_fieldAccessorTable
+        return com.texaspoker.moment.TexasPokerBullGameService.internal_static_texaspoker_BullGameActionRequest_fieldAccessorTable
             .ensureFieldAccessorsInitialized(
-                com.texaspoker.moment.TexasPokerBullGameService.BullPlaceCardsRequest.class, com.texaspoker.moment.TexasPokerBullGameService.BullPlaceCardsRequest.Builder.class);
+                com.texaspoker.moment.TexasPokerBullGameService.BullGameActionRequest.class, com.texaspoker.moment.TexasPokerBullGameService.BullGameActionRequest.Builder.class);
       }
 
-      // Construct using com.texaspoker.moment.TexasPokerBullGameService.BullPlaceCardsRequest.newBuilder()
+      // Construct using com.texaspoker.moment.TexasPokerBullGameService.BullGameActionRequest.newBuilder()
       private Builder() {
         maybeForceBuilderInitialization();
       }
@@ -22242,23 +22242,23 @@ public final class TexasPokerBullGameService {
 
       public com.google.protobuf.Descriptors.Descriptor
           getDescriptorForType() {
-        return com.texaspoker.moment.TexasPokerBullGameService.internal_static_texaspoker_BullPlaceCardsRequest_descriptor;
+        return com.texaspoker.moment.TexasPokerBullGameService.internal_static_texaspoker_BullGameActionRequest_descriptor;
       }
 
-      public com.texaspoker.moment.TexasPokerBullGameService.BullPlaceCardsRequest getDefaultInstanceForType() {
-        return com.texaspoker.moment.TexasPokerBullGameService.BullPlaceCardsRequest.getDefaultInstance();
+      public com.texaspoker.moment.TexasPokerBullGameService.BullGameActionRequest getDefaultInstanceForType() {
+        return com.texaspoker.moment.TexasPokerBullGameService.BullGameActionRequest.getDefaultInstance();
       }
 
-      public com.texaspoker.moment.TexasPokerBullGameService.BullPlaceCardsRequest build() {
-        com.texaspoker.moment.TexasPokerBullGameService.BullPlaceCardsRequest result = buildPartial();
+      public com.texaspoker.moment.TexasPokerBullGameService.BullGameActionRequest build() {
+        com.texaspoker.moment.TexasPokerBullGameService.BullGameActionRequest result = buildPartial();
         if (!result.isInitialized()) {
           throw newUninitializedMessageException(result);
         }
         return result;
       }
 
-      public com.texaspoker.moment.TexasPokerBullGameService.BullPlaceCardsRequest buildPartial() {
-        com.texaspoker.moment.TexasPokerBullGameService.BullPlaceCardsRequest result = new com.texaspoker.moment.TexasPokerBullGameService.BullPlaceCardsRequest(this);
+      public com.texaspoker.moment.TexasPokerBullGameService.BullGameActionRequest buildPartial() {
+        com.texaspoker.moment.TexasPokerBullGameService.BullGameActionRequest result = new com.texaspoker.moment.TexasPokerBullGameService.BullGameActionRequest(this);
         int from_bitField0_ = bitField0_;
         int to_bitField0_ = 0;
         if (((from_bitField0_ & 0x00000001) == 0x00000001)) {
@@ -22300,16 +22300,16 @@ public final class TexasPokerBullGameService {
       }
 
       public Builder mergeFrom(com.google.protobuf.Message other) {
-        if (other instanceof com.texaspoker.moment.TexasPokerBullGameService.BullPlaceCardsRequest) {
-          return mergeFrom((com.texaspoker.moment.TexasPokerBullGameService.BullPlaceCardsRequest)other);
+        if (other instanceof com.texaspoker.moment.TexasPokerBullGameService.BullGameActionRequest) {
+          return mergeFrom((com.texaspoker.moment.TexasPokerBullGameService.BullGameActionRequest)other);
         } else {
           super.mergeFrom(other);
           return this;
         }
       }
 
-      public Builder mergeFrom(com.texaspoker.moment.TexasPokerBullGameService.BullPlaceCardsRequest other) {
-        if (other == com.texaspoker.moment.TexasPokerBullGameService.BullPlaceCardsRequest.getDefaultInstance()) return this;
+      public Builder mergeFrom(com.texaspoker.moment.TexasPokerBullGameService.BullGameActionRequest other) {
+        if (other == com.texaspoker.moment.TexasPokerBullGameService.BullGameActionRequest.getDefaultInstance()) return this;
         if (other.hasUuid()) {
           setUuid(other.getUuid());
         }
@@ -22365,11 +22365,11 @@ public final class TexasPokerBullGameService {
           com.google.protobuf.CodedInputStream input,
           com.google.protobuf.ExtensionRegistryLite extensionRegistry)
           throws java.io.IOException {
-        com.texaspoker.moment.TexasPokerBullGameService.BullPlaceCardsRequest parsedMessage = null;
+        com.texaspoker.moment.TexasPokerBullGameService.BullGameActionRequest parsedMessage = null;
         try {
           parsedMessage = PARSER.parsePartialFrom(input, extensionRegistry);
         } catch (com.google.protobuf.InvalidProtocolBufferException e) {
-          parsedMessage = (com.texaspoker.moment.TexasPokerBullGameService.BullPlaceCardsRequest) e.getUnfinishedMessage();
+          parsedMessage = (com.texaspoker.moment.TexasPokerBullGameService.BullGameActionRequest) e.getUnfinishedMessage();
           throw e;
         } finally {
           if (parsedMessage != null) {
@@ -22765,19 +22765,19 @@ public final class TexasPokerBullGameService {
         return this;
       }
 
-      // @@protoc_insertion_point(builder_scope:texaspoker.BullPlaceCardsRequest)
+      // @@protoc_insertion_point(builder_scope:texaspoker.BullGameActionRequest)
     }
 
     static {
-      defaultInstance = new BullPlaceCardsRequest(true);
+      defaultInstance = new BullGameActionRequest(true);
       defaultInstance.initFields();
     }
 
-    // @@protoc_insertion_point(class_scope:texaspoker.BullPlaceCardsRequest)
+    // @@protoc_insertion_point(class_scope:texaspoker.BullGameActionRequest)
   }
 
-  public interface BullPlaceCardsResponseOrBuilder extends
-      // @@protoc_insertion_point(interface_extends:texaspoker.BullPlaceCardsResponse)
+  public interface BullGameActionResponseOrBuilder extends
+      // @@protoc_insertion_point(interface_extends:texaspoker.BullGameActionResponse)
       com.google.protobuf.MessageOrBuilder {
 
     /**
@@ -22808,25 +22808,25 @@ public final class TexasPokerBullGameService {
     long getLBettingId();
   }
   /**
-   * Protobuf type {@code texaspoker.BullPlaceCardsResponse}
+   * Protobuf type {@code texaspoker.BullGameActionResponse}
    */
-  public static final class BullPlaceCardsResponse extends
+  public static final class BullGameActionResponse extends
       com.google.protobuf.GeneratedMessage implements
-      // @@protoc_insertion_point(message_implements:texaspoker.BullPlaceCardsResponse)
-      BullPlaceCardsResponseOrBuilder {
-    // Use BullPlaceCardsResponse.newBuilder() to construct.
-    private BullPlaceCardsResponse(com.google.protobuf.GeneratedMessage.Builder<?> builder) {
+      // @@protoc_insertion_point(message_implements:texaspoker.BullGameActionResponse)
+      BullGameActionResponseOrBuilder {
+    // Use BullGameActionResponse.newBuilder() to construct.
+    private BullGameActionResponse(com.google.protobuf.GeneratedMessage.Builder<?> builder) {
       super(builder);
       this.unknownFields = builder.getUnknownFields();
     }
-    private BullPlaceCardsResponse(boolean noInit) { this.unknownFields = com.google.protobuf.UnknownFieldSet.getDefaultInstance(); }
+    private BullGameActionResponse(boolean noInit) { this.unknownFields = com.google.protobuf.UnknownFieldSet.getDefaultInstance(); }
 
-    private static final BullPlaceCardsResponse defaultInstance;
-    public static BullPlaceCardsResponse getDefaultInstance() {
+    private static final BullGameActionResponse defaultInstance;
+    public static BullGameActionResponse getDefaultInstance() {
       return defaultInstance;
     }
 
-    public BullPlaceCardsResponse getDefaultInstanceForType() {
+    public BullGameActionResponse getDefaultInstanceForType() {
       return defaultInstance;
     }
 
@@ -22836,7 +22836,7 @@ public final class TexasPokerBullGameService {
         getUnknownFields() {
       return this.unknownFields;
     }
-    private BullPlaceCardsResponse(
+    private BullGameActionResponse(
         com.google.protobuf.CodedInputStream input,
         com.google.protobuf.ExtensionRegistryLite extensionRegistry)
         throws com.google.protobuf.InvalidProtocolBufferException {
@@ -22894,28 +22894,28 @@ public final class TexasPokerBullGameService {
     }
     public static final com.google.protobuf.Descriptors.Descriptor
         getDescriptor() {
-      return com.texaspoker.moment.TexasPokerBullGameService.internal_static_texaspoker_BullPlaceCardsResponse_descriptor;
+      return com.texaspoker.moment.TexasPokerBullGameService.internal_static_texaspoker_BullGameActionResponse_descriptor;
     }
 
     protected com.google.protobuf.GeneratedMessage.FieldAccessorTable
         internalGetFieldAccessorTable() {
-      return com.texaspoker.moment.TexasPokerBullGameService.internal_static_texaspoker_BullPlaceCardsResponse_fieldAccessorTable
+      return com.texaspoker.moment.TexasPokerBullGameService.internal_static_texaspoker_BullGameActionResponse_fieldAccessorTable
           .ensureFieldAccessorsInitialized(
-              com.texaspoker.moment.TexasPokerBullGameService.BullPlaceCardsResponse.class, com.texaspoker.moment.TexasPokerBullGameService.BullPlaceCardsResponse.Builder.class);
+              com.texaspoker.moment.TexasPokerBullGameService.BullGameActionResponse.class, com.texaspoker.moment.TexasPokerBullGameService.BullGameActionResponse.Builder.class);
     }
 
-    public static com.google.protobuf.Parser<BullPlaceCardsResponse> PARSER =
-        new com.google.protobuf.AbstractParser<BullPlaceCardsResponse>() {
-      public BullPlaceCardsResponse parsePartialFrom(
+    public static com.google.protobuf.Parser<BullGameActionResponse> PARSER =
+        new com.google.protobuf.AbstractParser<BullGameActionResponse>() {
+      public BullGameActionResponse parsePartialFrom(
           com.google.protobuf.CodedInputStream input,
           com.google.protobuf.ExtensionRegistryLite extensionRegistry)
           throws com.google.protobuf.InvalidProtocolBufferException {
-        return new BullPlaceCardsResponse(input, extensionRegistry);
+        return new BullGameActionResponse(input, extensionRegistry);
       }
     };
 
     @java.lang.Override
-    public com.google.protobuf.Parser<BullPlaceCardsResponse> getParserForType() {
+    public com.google.protobuf.Parser<BullGameActionResponse> getParserForType() {
       return PARSER;
     }
 
@@ -23029,53 +23029,53 @@ public final class TexasPokerBullGameService {
       return super.writeReplace();
     }
 
-    public static com.texaspoker.moment.TexasPokerBullGameService.BullPlaceCardsResponse parseFrom(
+    public static com.texaspoker.moment.TexasPokerBullGameService.BullGameActionResponse parseFrom(
         com.google.protobuf.ByteString data)
         throws com.google.protobuf.InvalidProtocolBufferException {
       return PARSER.parseFrom(data);
     }
-    public static com.texaspoker.moment.TexasPokerBullGameService.BullPlaceCardsResponse parseFrom(
+    public static com.texaspoker.moment.TexasPokerBullGameService.BullGameActionResponse parseFrom(
         com.google.protobuf.ByteString data,
         com.google.protobuf.ExtensionRegistryLite extensionRegistry)
         throws com.google.protobuf.InvalidProtocolBufferException {
       return PARSER.parseFrom(data, extensionRegistry);
     }
-    public static com.texaspoker.moment.TexasPokerBullGameService.BullPlaceCardsResponse parseFrom(byte[] data)
+    public static com.texaspoker.moment.TexasPokerBullGameService.BullGameActionResponse parseFrom(byte[] data)
         throws com.google.protobuf.InvalidProtocolBufferException {
       return PARSER.parseFrom(data);
     }
-    public static com.texaspoker.moment.TexasPokerBullGameService.BullPlaceCardsResponse parseFrom(
+    public static com.texaspoker.moment.TexasPokerBullGameService.BullGameActionResponse parseFrom(
         byte[] data,
         com.google.protobuf.ExtensionRegistryLite extensionRegistry)
         throws com.google.protobuf.InvalidProtocolBufferException {
       return PARSER.parseFrom(data, extensionRegistry);
     }
-    public static com.texaspoker.moment.TexasPokerBullGameService.BullPlaceCardsResponse parseFrom(java.io.InputStream input)
+    public static com.texaspoker.moment.TexasPokerBullGameService.BullGameActionResponse parseFrom(java.io.InputStream input)
         throws java.io.IOException {
       return PARSER.parseFrom(input);
     }
-    public static com.texaspoker.moment.TexasPokerBullGameService.BullPlaceCardsResponse parseFrom(
+    public static com.texaspoker.moment.TexasPokerBullGameService.BullGameActionResponse parseFrom(
         java.io.InputStream input,
         com.google.protobuf.ExtensionRegistryLite extensionRegistry)
         throws java.io.IOException {
       return PARSER.parseFrom(input, extensionRegistry);
     }
-    public static com.texaspoker.moment.TexasPokerBullGameService.BullPlaceCardsResponse parseDelimitedFrom(java.io.InputStream input)
+    public static com.texaspoker.moment.TexasPokerBullGameService.BullGameActionResponse parseDelimitedFrom(java.io.InputStream input)
         throws java.io.IOException {
       return PARSER.parseDelimitedFrom(input);
     }
-    public static com.texaspoker.moment.TexasPokerBullGameService.BullPlaceCardsResponse parseDelimitedFrom(
+    public static com.texaspoker.moment.TexasPokerBullGameService.BullGameActionResponse parseDelimitedFrom(
         java.io.InputStream input,
         com.google.protobuf.ExtensionRegistryLite extensionRegistry)
         throws java.io.IOException {
       return PARSER.parseDelimitedFrom(input, extensionRegistry);
     }
-    public static com.texaspoker.moment.TexasPokerBullGameService.BullPlaceCardsResponse parseFrom(
+    public static com.texaspoker.moment.TexasPokerBullGameService.BullGameActionResponse parseFrom(
         com.google.protobuf.CodedInputStream input)
         throws java.io.IOException {
       return PARSER.parseFrom(input);
     }
-    public static com.texaspoker.moment.TexasPokerBullGameService.BullPlaceCardsResponse parseFrom(
+    public static com.texaspoker.moment.TexasPokerBullGameService.BullGameActionResponse parseFrom(
         com.google.protobuf.CodedInputStream input,
         com.google.protobuf.ExtensionRegistryLite extensionRegistry)
         throws java.io.IOException {
@@ -23084,7 +23084,7 @@ public final class TexasPokerBullGameService {
 
     public static Builder newBuilder() { return Builder.create(); }
     public Builder newBuilderForType() { return newBuilder(); }
-    public static Builder newBuilder(com.texaspoker.moment.TexasPokerBullGameService.BullPlaceCardsResponse prototype) {
+    public static Builder newBuilder(com.texaspoker.moment.TexasPokerBullGameService.BullGameActionResponse prototype) {
       return newBuilder().mergeFrom(prototype);
     }
     public Builder toBuilder() { return newBuilder(this); }
@@ -23096,25 +23096,25 @@ public final class TexasPokerBullGameService {
       return builder;
     }
     /**
-     * Protobuf type {@code texaspoker.BullPlaceCardsResponse}
+     * Protobuf type {@code texaspoker.BullGameActionResponse}
      */
     public static final class Builder extends
         com.google.protobuf.GeneratedMessage.Builder<Builder> implements
-        // @@protoc_insertion_point(builder_implements:texaspoker.BullPlaceCardsResponse)
-        com.texaspoker.moment.TexasPokerBullGameService.BullPlaceCardsResponseOrBuilder {
+        // @@protoc_insertion_point(builder_implements:texaspoker.BullGameActionResponse)
+        com.texaspoker.moment.TexasPokerBullGameService.BullGameActionResponseOrBuilder {
       public static final com.google.protobuf.Descriptors.Descriptor
           getDescriptor() {
-        return com.texaspoker.moment.TexasPokerBullGameService.internal_static_texaspoker_BullPlaceCardsResponse_descriptor;
+        return com.texaspoker.moment.TexasPokerBullGameService.internal_static_texaspoker_BullGameActionResponse_descriptor;
       }
 
       protected com.google.protobuf.GeneratedMessage.FieldAccessorTable
           internalGetFieldAccessorTable() {
-        return com.texaspoker.moment.TexasPokerBullGameService.internal_static_texaspoker_BullPlaceCardsResponse_fieldAccessorTable
+        return com.texaspoker.moment.TexasPokerBullGameService.internal_static_texaspoker_BullGameActionResponse_fieldAccessorTable
             .ensureFieldAccessorsInitialized(
-                com.texaspoker.moment.TexasPokerBullGameService.BullPlaceCardsResponse.class, com.texaspoker.moment.TexasPokerBullGameService.BullPlaceCardsResponse.Builder.class);
+                com.texaspoker.moment.TexasPokerBullGameService.BullGameActionResponse.class, com.texaspoker.moment.TexasPokerBullGameService.BullGameActionResponse.Builder.class);
       }
 
-      // Construct using com.texaspoker.moment.TexasPokerBullGameService.BullPlaceCardsResponse.newBuilder()
+      // Construct using com.texaspoker.moment.TexasPokerBullGameService.BullGameActionResponse.newBuilder()
       private Builder() {
         maybeForceBuilderInitialization();
       }
@@ -23149,23 +23149,23 @@ public final class TexasPokerBullGameService {
 
       public com.google.protobuf.Descriptors.Descriptor
           getDescriptorForType() {
-        return com.texaspoker.moment.TexasPokerBullGameService.internal_static_texaspoker_BullPlaceCardsResponse_descriptor;
+        return com.texaspoker.moment.TexasPokerBullGameService.internal_static_texaspoker_BullGameActionResponse_descriptor;
       }
 
-      public com.texaspoker.moment.TexasPokerBullGameService.BullPlaceCardsResponse getDefaultInstanceForType() {
-        return com.texaspoker.moment.TexasPokerBullGameService.BullPlaceCardsResponse.getDefaultInstance();
+      public com.texaspoker.moment.TexasPokerBullGameService.BullGameActionResponse getDefaultInstanceForType() {
+        return com.texaspoker.moment.TexasPokerBullGameService.BullGameActionResponse.getDefaultInstance();
       }
 
-      public com.texaspoker.moment.TexasPokerBullGameService.BullPlaceCardsResponse build() {
-        com.texaspoker.moment.TexasPokerBullGameService.BullPlaceCardsResponse result = buildPartial();
+      public com.texaspoker.moment.TexasPokerBullGameService.BullGameActionResponse build() {
+        com.texaspoker.moment.TexasPokerBullGameService.BullGameActionResponse result = buildPartial();
         if (!result.isInitialized()) {
           throw newUninitializedMessageException(result);
         }
         return result;
       }
 
-      public com.texaspoker.moment.TexasPokerBullGameService.BullPlaceCardsResponse buildPartial() {
-        com.texaspoker.moment.TexasPokerBullGameService.BullPlaceCardsResponse result = new com.texaspoker.moment.TexasPokerBullGameService.BullPlaceCardsResponse(this);
+      public com.texaspoker.moment.TexasPokerBullGameService.BullGameActionResponse buildPartial() {
+        com.texaspoker.moment.TexasPokerBullGameService.BullGameActionResponse result = new com.texaspoker.moment.TexasPokerBullGameService.BullGameActionResponse(this);
         int from_bitField0_ = bitField0_;
         int to_bitField0_ = 0;
         if (((from_bitField0_ & 0x00000001) == 0x00000001)) {
@@ -23186,16 +23186,16 @@ public final class TexasPokerBullGameService {
       }
 
       public Builder mergeFrom(com.google.protobuf.Message other) {
-        if (other instanceof com.texaspoker.moment.TexasPokerBullGameService.BullPlaceCardsResponse) {
-          return mergeFrom((com.texaspoker.moment.TexasPokerBullGameService.BullPlaceCardsResponse)other);
+        if (other instanceof com.texaspoker.moment.TexasPokerBullGameService.BullGameActionResponse) {
+          return mergeFrom((com.texaspoker.moment.TexasPokerBullGameService.BullGameActionResponse)other);
         } else {
           super.mergeFrom(other);
           return this;
         }
       }
 
-      public Builder mergeFrom(com.texaspoker.moment.TexasPokerBullGameService.BullPlaceCardsResponse other) {
-        if (other == com.texaspoker.moment.TexasPokerBullGameService.BullPlaceCardsResponse.getDefaultInstance()) return this;
+      public Builder mergeFrom(com.texaspoker.moment.TexasPokerBullGameService.BullGameActionResponse other) {
+        if (other == com.texaspoker.moment.TexasPokerBullGameService.BullGameActionResponse.getDefaultInstance()) return this;
         if (other.hasEErrCode()) {
           setEErrCode(other.getEErrCode());
         }
@@ -23221,11 +23221,11 @@ public final class TexasPokerBullGameService {
           com.google.protobuf.CodedInputStream input,
           com.google.protobuf.ExtensionRegistryLite extensionRegistry)
           throws java.io.IOException {
-        com.texaspoker.moment.TexasPokerBullGameService.BullPlaceCardsResponse parsedMessage = null;
+        com.texaspoker.moment.TexasPokerBullGameService.BullGameActionResponse parsedMessage = null;
         try {
           parsedMessage = PARSER.parsePartialFrom(input, extensionRegistry);
         } catch (com.google.protobuf.InvalidProtocolBufferException e) {
-          parsedMessage = (com.texaspoker.moment.TexasPokerBullGameService.BullPlaceCardsResponse) e.getUnfinishedMessage();
+          parsedMessage = (com.texaspoker.moment.TexasPokerBullGameService.BullGameActionResponse) e.getUnfinishedMessage();
           throw e;
         } finally {
           if (parsedMessage != null) {
@@ -23335,15 +23335,15 @@ public final class TexasPokerBullGameService {
         return this;
       }
 
-      // @@protoc_insertion_point(builder_scope:texaspoker.BullPlaceCardsResponse)
+      // @@protoc_insertion_point(builder_scope:texaspoker.BullGameActionResponse)
     }
 
     static {
-      defaultInstance = new BullPlaceCardsResponse(true);
+      defaultInstance = new BullGameActionResponse(true);
       defaultInstance.initFields();
     }
 
-    // @@protoc_insertion_point(class_scope:texaspoker.BullPlaceCardsResponse)
+    // @@protoc_insertion_point(class_scope:texaspoker.BullGameActionResponse)
   }
 
   public interface BullChangeCardRequestOrBuilder extends
@@ -37883,12 +37883,12 @@ public final class TexasPokerBullGameService {
           com.google.protobuf.RpcCallback<com.texaspoker.moment.TexasPokerBullGameService.EndUpBullGameResponse> done);
 
       /**
-       * <code>rpc bullPlaceCards(.texaspoker.BullPlaceCardsRequest) returns (.texaspoker.BullPlaceCardsResponse);</code>
+       * <code>rpc bullGameAction(.texaspoker.BullGameActionRequest) returns (.texaspoker.BullGameActionResponse);</code>
        */
-      public abstract void bullPlaceCards(
+      public abstract void bullGameAction(
           com.google.protobuf.RpcController controller,
-          com.texaspoker.moment.TexasPokerBullGameService.BullPlaceCardsRequest request,
-          com.google.protobuf.RpcCallback<com.texaspoker.moment.TexasPokerBullGameService.BullPlaceCardsResponse> done);
+          com.texaspoker.moment.TexasPokerBullGameService.BullGameActionRequest request,
+          com.google.protobuf.RpcCallback<com.texaspoker.moment.TexasPokerBullGameService.BullGameActionResponse> done);
 
       /**
        * <code>rpc bullChangeCard(.texaspoker.BullChangeCardRequest) returns (.texaspoker.BullChangeCardResponse);</code>
@@ -38120,11 +38120,11 @@ public final class TexasPokerBullGameService {
         }
 
         @java.lang.Override
-        public  void bullPlaceCards(
+        public  void bullGameAction(
             com.google.protobuf.RpcController controller,
-            com.texaspoker.moment.TexasPokerBullGameService.BullPlaceCardsRequest request,
-            com.google.protobuf.RpcCallback<com.texaspoker.moment.TexasPokerBullGameService.BullPlaceCardsResponse> done) {
-          impl.bullPlaceCards(controller, request, done);
+            com.texaspoker.moment.TexasPokerBullGameService.BullGameActionRequest request,
+            com.google.protobuf.RpcCallback<com.texaspoker.moment.TexasPokerBullGameService.BullGameActionResponse> done) {
+          impl.bullGameAction(controller, request, done);
         }
 
         @java.lang.Override
@@ -38278,7 +38278,7 @@ public final class TexasPokerBullGameService {
             case 15:
               return impl.endUpBullGame(controller, (com.texaspoker.moment.TexasPokerBullGameService.EndUpBullGameRequest)request);
             case 16:
-              return impl.bullPlaceCards(controller, (com.texaspoker.moment.TexasPokerBullGameService.BullPlaceCardsRequest)request);
+              return impl.bullGameAction(controller, (com.texaspoker.moment.TexasPokerBullGameService.BullGameActionRequest)request);
             case 17:
               return impl.bullChangeCard(controller, (com.texaspoker.moment.TexasPokerBullGameService.BullChangeCardRequest)request);
             case 18:
@@ -38350,7 +38350,7 @@ public final class TexasPokerBullGameService {
             case 15:
               return com.texaspoker.moment.TexasPokerBullGameService.EndUpBullGameRequest.getDefaultInstance();
             case 16:
-              return com.texaspoker.moment.TexasPokerBullGameService.BullPlaceCardsRequest.getDefaultInstance();
+              return com.texaspoker.moment.TexasPokerBullGameService.BullGameActionRequest.getDefaultInstance();
             case 17:
               return com.texaspoker.moment.TexasPokerBullGameService.BullChangeCardRequest.getDefaultInstance();
             case 18:
@@ -38422,7 +38422,7 @@ public final class TexasPokerBullGameService {
             case 15:
               return com.texaspoker.moment.TexasPokerBullGameService.EndUpBullGameResponse.getDefaultInstance();
             case 16:
-              return com.texaspoker.moment.TexasPokerBullGameService.BullPlaceCardsResponse.getDefaultInstance();
+              return com.texaspoker.moment.TexasPokerBullGameService.BullGameActionResponse.getDefaultInstance();
             case 17:
               return com.texaspoker.moment.TexasPokerBullGameService.BullChangeCardResponse.getDefaultInstance();
             case 18:
@@ -38584,12 +38584,12 @@ public final class TexasPokerBullGameService {
         com.google.protobuf.RpcCallback<com.texaspoker.moment.TexasPokerBullGameService.EndUpBullGameResponse> done);
 
     /**
-     * <code>rpc bullPlaceCards(.texaspoker.BullPlaceCardsRequest) returns (.texaspoker.BullPlaceCardsResponse);</code>
+     * <code>rpc bullGameAction(.texaspoker.BullGameActionRequest) returns (.texaspoker.BullGameActionResponse);</code>
      */
-    public abstract void bullPlaceCards(
+    public abstract void bullGameAction(
         com.google.protobuf.RpcController controller,
-        com.texaspoker.moment.TexasPokerBullGameService.BullPlaceCardsRequest request,
-        com.google.protobuf.RpcCallback<com.texaspoker.moment.TexasPokerBullGameService.BullPlaceCardsResponse> done);
+        com.texaspoker.moment.TexasPokerBullGameService.BullGameActionRequest request,
+        com.google.protobuf.RpcCallback<com.texaspoker.moment.TexasPokerBullGameService.BullGameActionResponse> done);
 
     /**
      * <code>rpc bullChangeCard(.texaspoker.BullChangeCardRequest) returns (.texaspoker.BullChangeCardResponse);</code>
@@ -38790,8 +38790,8 @@ public final class TexasPokerBullGameService {
               done));
           return;
         case 16:
-          this.bullPlaceCards(controller, (com.texaspoker.moment.TexasPokerBullGameService.BullPlaceCardsRequest)request,
-            com.google.protobuf.RpcUtil.<com.texaspoker.moment.TexasPokerBullGameService.BullPlaceCardsResponse>specializeCallback(
+          this.bullGameAction(controller, (com.texaspoker.moment.TexasPokerBullGameService.BullGameActionRequest)request,
+            com.google.protobuf.RpcUtil.<com.texaspoker.moment.TexasPokerBullGameService.BullGameActionResponse>specializeCallback(
               done));
           return;
         case 17:
@@ -38901,7 +38901,7 @@ public final class TexasPokerBullGameService {
         case 15:
           return com.texaspoker.moment.TexasPokerBullGameService.EndUpBullGameRequest.getDefaultInstance();
         case 16:
-          return com.texaspoker.moment.TexasPokerBullGameService.BullPlaceCardsRequest.getDefaultInstance();
+          return com.texaspoker.moment.TexasPokerBullGameService.BullGameActionRequest.getDefaultInstance();
         case 17:
           return com.texaspoker.moment.TexasPokerBullGameService.BullChangeCardRequest.getDefaultInstance();
         case 18:
@@ -38973,7 +38973,7 @@ public final class TexasPokerBullGameService {
         case 15:
           return com.texaspoker.moment.TexasPokerBullGameService.EndUpBullGameResponse.getDefaultInstance();
         case 16:
-          return com.texaspoker.moment.TexasPokerBullGameService.BullPlaceCardsResponse.getDefaultInstance();
+          return com.texaspoker.moment.TexasPokerBullGameService.BullGameActionResponse.getDefaultInstance();
         case 17:
           return com.texaspoker.moment.TexasPokerBullGameService.BullChangeCardResponse.getDefaultInstance();
         case 18:
@@ -39259,19 +39259,19 @@ public final class TexasPokerBullGameService {
             com.texaspoker.moment.TexasPokerBullGameService.EndUpBullGameResponse.getDefaultInstance()));
       }
 
-      public  void bullPlaceCards(
+      public  void bullGameAction(
           com.google.protobuf.RpcController controller,
-          com.texaspoker.moment.TexasPokerBullGameService.BullPlaceCardsRequest request,
-          com.google.protobuf.RpcCallback<com.texaspoker.moment.TexasPokerBullGameService.BullPlaceCardsResponse> done) {
+          com.texaspoker.moment.TexasPokerBullGameService.BullGameActionRequest request,
+          com.google.protobuf.RpcCallback<com.texaspoker.moment.TexasPokerBullGameService.BullGameActionResponse> done) {
         channel.callMethod(
           getDescriptor().getMethods().get(16),
           controller,
           request,
-          com.texaspoker.moment.TexasPokerBullGameService.BullPlaceCardsResponse.getDefaultInstance(),
+          com.texaspoker.moment.TexasPokerBullGameService.BullGameActionResponse.getDefaultInstance(),
           com.google.protobuf.RpcUtil.generalizeCallback(
             done,
-            com.texaspoker.moment.TexasPokerBullGameService.BullPlaceCardsResponse.class,
-            com.texaspoker.moment.TexasPokerBullGameService.BullPlaceCardsResponse.getDefaultInstance()));
+            com.texaspoker.moment.TexasPokerBullGameService.BullGameActionResponse.class,
+            com.texaspoker.moment.TexasPokerBullGameService.BullGameActionResponse.getDefaultInstance()));
       }
 
       public  void bullChangeCard(
@@ -39541,9 +39541,9 @@ public final class TexasPokerBullGameService {
           com.texaspoker.moment.TexasPokerBullGameService.EndUpBullGameRequest request)
           throws com.google.protobuf.ServiceException;
 
-      public com.texaspoker.moment.TexasPokerBullGameService.BullPlaceCardsResponse bullPlaceCards(
+      public com.texaspoker.moment.TexasPokerBullGameService.BullGameActionResponse bullGameAction(
           com.google.protobuf.RpcController controller,
-          com.texaspoker.moment.TexasPokerBullGameService.BullPlaceCardsRequest request)
+          com.texaspoker.moment.TexasPokerBullGameService.BullGameActionRequest request)
           throws com.google.protobuf.ServiceException;
 
       public com.texaspoker.moment.TexasPokerBullGameService.BullChangeCardResponse bullChangeCard(
@@ -39806,15 +39806,15 @@ public final class TexasPokerBullGameService {
       }
 
 
-      public com.texaspoker.moment.TexasPokerBullGameService.BullPlaceCardsResponse bullPlaceCards(
+      public com.texaspoker.moment.TexasPokerBullGameService.BullGameActionResponse bullGameAction(
           com.google.protobuf.RpcController controller,
-          com.texaspoker.moment.TexasPokerBullGameService.BullPlaceCardsRequest request)
+          com.texaspoker.moment.TexasPokerBullGameService.BullGameActionRequest request)
           throws com.google.protobuf.ServiceException {
-        return (com.texaspoker.moment.TexasPokerBullGameService.BullPlaceCardsResponse) channel.callBlockingMethod(
+        return (com.texaspoker.moment.TexasPokerBullGameService.BullGameActionResponse) channel.callBlockingMethod(
           getDescriptor().getMethods().get(16),
           controller,
           request,
-          com.texaspoker.moment.TexasPokerBullGameService.BullPlaceCardsResponse.getDefaultInstance());
+          com.texaspoker.moment.TexasPokerBullGameService.BullGameActionResponse.getDefaultInstance());
       }
 
 
@@ -40132,15 +40132,15 @@ public final class TexasPokerBullGameService {
     com.google.protobuf.GeneratedMessage.FieldAccessorTable
       internal_static_texaspoker_EndUpBullGameResponse_fieldAccessorTable;
   private static final com.google.protobuf.Descriptors.Descriptor
-    internal_static_texaspoker_BullPlaceCardsRequest_descriptor;
+    internal_static_texaspoker_BullGameActionRequest_descriptor;
   private static
     com.google.protobuf.GeneratedMessage.FieldAccessorTable
-      internal_static_texaspoker_BullPlaceCardsRequest_fieldAccessorTable;
+      internal_static_texaspoker_BullGameActionRequest_fieldAccessorTable;
   private static final com.google.protobuf.Descriptors.Descriptor
-    internal_static_texaspoker_BullPlaceCardsResponse_descriptor;
+    internal_static_texaspoker_BullGameActionResponse_descriptor;
   private static
     com.google.protobuf.GeneratedMessage.FieldAccessorTable
-      internal_static_texaspoker_BullPlaceCardsResponse_fieldAccessorTable;
+      internal_static_texaspoker_BullGameActionResponse_fieldAccessorTable;
   private static final com.google.protobuf.Descriptors.Descriptor
     internal_static_texaspoker_BullChangeCardRequest_descriptor;
   private static
@@ -40365,12 +40365,12 @@ public final class TexasPokerBullGameService {
       "Request\022\014\n\004uuid\030\001 \002(\003\022\027\n\017lBullGameRoomId" +
       "\030\002 \002(\003\"F\n\025EndUpBullGameResponse\022-\n\010eErrC" +
       "ode\030\001 \002(\0162\033.texaspoker.ERROR_CODE_TYPE\"\321" +
-      "\001\n\025BullPlaceCardsRequest\022\014\n\004uuid\030\001 \002(\003\022\016" +
+      "\001\n\025BullGameActionRequest\022\014\n\004uuid\030\001 \002(\003\022\016" +
       "\n\006vCards\030\002 \003(\005\022\027\n\017lBullGameRoomId\030\003 \002(\003\022" +
       "\022\n\nlBettingId\030\004 \001(\003\0224\n\014eGameActType\030\005 \002(" +
       "\0162\036.texaspoker.BULL_GAME_ACT_TYPE\022\021\n\tlMu" +
       "ltiple\030\006 \001(\005\022\020\n\010bPushBet\030\007 \001(\005\022\022\n\nbDoubl",
-      "eBet\030\010 \001(\005\"t\n\026BullPlaceCardsResponse\022-\n\010" +
+      "eBet\030\010 \001(\005\"t\n\026BullGameActionResponse\022-\n\010" +
       "eErrCode\030\001 \002(\0162\033.texaspoker.ERROR_CODE_T" +
       "YPE\022\027\n\017lBullGameRoomId\030\002 \001(\003\022\022\n\nlBetting" +
       "Id\030\003 \001(\003\"J\n\025BullChangeCardRequest\022\014\n\004uui" +
@@ -40474,8 +40474,8 @@ public final class TexasPokerBullGameService {
       "texaspoker.PauseBullGameResponse\022T\n\rendU" +
       "pBullGame\022 .texaspoker.EndUpBullGameRequ" +
       "est\032!.texaspoker.EndUpBullGameResponse\022W" +
-      "\n\016bullPlaceCards\022!.texaspoker.BullPlaceC" +
-      "ardsRequest\032\".texaspoker.BullPlaceCardsR" +
+      "\n\016bullGameAction\022!.texaspoker.BullGameAc" +
+      "tionRequest\032\".texaspoker.BullGameActionR" +
       "esponse\022W\n\016bullChangeCard\022!.texaspoker.B" +
       "ullChangeCardRequest\032\".texaspoker.BullCh" +
       "angeCardResponse\022u\n\030getBullQuickGameRoom" +
@@ -40721,17 +40721,17 @@ public final class TexasPokerBullGameService {
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_texaspoker_EndUpBullGameResponse_descriptor,
         new java.lang.String[] { "EErrCode", });
-    internal_static_texaspoker_BullPlaceCardsRequest_descriptor =
+    internal_static_texaspoker_BullGameActionRequest_descriptor =
       getDescriptor().getMessageTypes().get(33);
-    internal_static_texaspoker_BullPlaceCardsRequest_fieldAccessorTable = new
+    internal_static_texaspoker_BullGameActionRequest_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
-        internal_static_texaspoker_BullPlaceCardsRequest_descriptor,
+        internal_static_texaspoker_BullGameActionRequest_descriptor,
         new java.lang.String[] { "Uuid", "VCards", "LBullGameRoomId", "LBettingId", "EGameActType", "LMultiple", "BPushBet", "BDoubleBet", });
-    internal_static_texaspoker_BullPlaceCardsResponse_descriptor =
+    internal_static_texaspoker_BullGameActionResponse_descriptor =
       getDescriptor().getMessageTypes().get(34);
-    internal_static_texaspoker_BullPlaceCardsResponse_fieldAccessorTable = new
+    internal_static_texaspoker_BullGameActionResponse_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
-        internal_static_texaspoker_BullPlaceCardsResponse_descriptor,
+        internal_static_texaspoker_BullGameActionResponse_descriptor,
         new java.lang.String[] { "EErrCode", "LBullGameRoomId", "LBettingId", });
     internal_static_texaspoker_BullChangeCardRequest_descriptor =
       getDescriptor().getMessageTypes().get(35);

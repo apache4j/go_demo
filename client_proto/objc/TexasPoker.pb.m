@@ -30142,6 +30142,9 @@ static SCSetChatInfoSettingRsp* defaultSCSetChatInfoSettingRspInstance = nil;
 @property SInt32 bFullAllIn;
 @property SInt32 iSeatFeeRate;
 @property SInt32 iVpiplimit;
+@property SInt32 iPotDrawFee;
+@property SInt32 iLimitBb;
+@property SInt32 bChangeByNum;
 @end
 
 @implementation GameRoomBaseInfo
@@ -30503,6 +30506,27 @@ static SCSetChatInfoSettingRsp* defaultSCSetChatInfoSettingRspInstance = nil;
   hasIVpiplimit_ = !!value_;
 }
 @synthesize iVpiplimit;
+- (BOOL) hasIPotDrawFee {
+  return !!hasIPotDrawFee_;
+}
+- (void) setHasIPotDrawFee:(BOOL) value_ {
+  hasIPotDrawFee_ = !!value_;
+}
+@synthesize iPotDrawFee;
+- (BOOL) hasILimitBb {
+  return !!hasILimitBb_;
+}
+- (void) setHasILimitBb:(BOOL) value_ {
+  hasILimitBb_ = !!value_;
+}
+@synthesize iLimitBb;
+- (BOOL) hasBChangeByNum {
+  return !!hasBChangeByNum_;
+}
+- (void) setHasBChangeByNum:(BOOL) value_ {
+  hasBChangeByNum_ = !!value_;
+}
+@synthesize bChangeByNum;
 - (id) init {
   if ((self = [super init])) {
     self.lGameRoomId = 0L;
@@ -30556,6 +30580,9 @@ static SCSetChatInfoSettingRsp* defaultSCSetChatInfoSettingRspInstance = nil;
     self.bFullAllIn = 0;
     self.iSeatFeeRate = 0;
     self.iVpiplimit = 0;
+    self.iPotDrawFee = 0;
+    self.iLimitBb = 0;
+    self.bChangeByNum = 0;
   }
   return self;
 }
@@ -30761,6 +30788,15 @@ static GameRoomBaseInfo* defaultGameRoomBaseInfoInstance = nil;
   if (self.hasIVpiplimit) {
     [output writeInt32:51 value:self.iVpiplimit];
   }
+  if (self.hasIPotDrawFee) {
+    [output writeInt32:52 value:self.iPotDrawFee];
+  }
+  if (self.hasILimitBb) {
+    [output writeInt32:53 value:self.iLimitBb];
+  }
+  if (self.hasBChangeByNum) {
+    [output writeInt32:54 value:self.bChangeByNum];
+  }
   [self.unknownFields writeToCodedOutputStream:output];
 }
 - (SInt32) serializedSize {
@@ -30922,6 +30958,15 @@ static GameRoomBaseInfo* defaultGameRoomBaseInfoInstance = nil;
   }
   if (self.hasIVpiplimit) {
     size_ += computeInt32Size(51, self.iVpiplimit);
+  }
+  if (self.hasIPotDrawFee) {
+    size_ += computeInt32Size(52, self.iPotDrawFee);
+  }
+  if (self.hasILimitBb) {
+    size_ += computeInt32Size(53, self.iLimitBb);
+  }
+  if (self.hasBChangeByNum) {
+    size_ += computeInt32Size(54, self.bChangeByNum);
   }
   size_ += self.unknownFields.serializedSize;
   memoizedSerializedSize = size_;
@@ -31114,6 +31159,15 @@ static GameRoomBaseInfo* defaultGameRoomBaseInfoInstance = nil;
   if (self.hasIVpiplimit) {
     [output appendFormat:@"%@%@: %@\n", indent, @"iVpiplimit", [NSNumber numberWithInteger:self.iVpiplimit]];
   }
+  if (self.hasIPotDrawFee) {
+    [output appendFormat:@"%@%@: %@\n", indent, @"iPotDrawFee", [NSNumber numberWithInteger:self.iPotDrawFee]];
+  }
+  if (self.hasILimitBb) {
+    [output appendFormat:@"%@%@: %@\n", indent, @"iLimitBb", [NSNumber numberWithInteger:self.iLimitBb]];
+  }
+  if (self.hasBChangeByNum) {
+    [output appendFormat:@"%@%@: %@\n", indent, @"bChangeByNum", [NSNumber numberWithInteger:self.bChangeByNum]];
+  }
   [self.unknownFields writeDescriptionTo:output withIndent:indent];
 }
 - (BOOL) isEqual:(id)other {
@@ -31227,6 +31281,12 @@ static GameRoomBaseInfo* defaultGameRoomBaseInfoInstance = nil;
       (!self.hasISeatFeeRate || self.iSeatFeeRate == otherMessage.iSeatFeeRate) &&
       self.hasIVpiplimit == otherMessage.hasIVpiplimit &&
       (!self.hasIVpiplimit || self.iVpiplimit == otherMessage.iVpiplimit) &&
+      self.hasIPotDrawFee == otherMessage.hasIPotDrawFee &&
+      (!self.hasIPotDrawFee || self.iPotDrawFee == otherMessage.iPotDrawFee) &&
+      self.hasILimitBb == otherMessage.hasILimitBb &&
+      (!self.hasILimitBb || self.iLimitBb == otherMessage.iLimitBb) &&
+      self.hasBChangeByNum == otherMessage.hasBChangeByNum &&
+      (!self.hasBChangeByNum || self.bChangeByNum == otherMessage.bChangeByNum) &&
       (self.unknownFields == otherMessage.unknownFields || (self.unknownFields != nil && [self.unknownFields isEqual:otherMessage.unknownFields]));
 }
 - (NSUInteger) hash {
@@ -31383,6 +31443,15 @@ static GameRoomBaseInfo* defaultGameRoomBaseInfoInstance = nil;
   }
   if (self.hasIVpiplimit) {
     hashCode = hashCode * 31 + [[NSNumber numberWithInteger:self.iVpiplimit] hash];
+  }
+  if (self.hasIPotDrawFee) {
+    hashCode = hashCode * 31 + [[NSNumber numberWithInteger:self.iPotDrawFee] hash];
+  }
+  if (self.hasILimitBb) {
+    hashCode = hashCode * 31 + [[NSNumber numberWithInteger:self.iLimitBb] hash];
+  }
+  if (self.hasBChangeByNum) {
+    hashCode = hashCode * 31 + [[NSNumber numberWithInteger:self.bChangeByNum] hash];
   }
   hashCode = hashCode * 31 + [self.unknownFields hash];
   return hashCode;
@@ -31579,6 +31648,15 @@ static GameRoomBaseInfo* defaultGameRoomBaseInfoInstance = nil;
   }
   if (other.hasIVpiplimit) {
     [self setIVpiplimit:other.iVpiplimit];
+  }
+  if (other.hasIPotDrawFee) {
+    [self setIPotDrawFee:other.iPotDrawFee];
+  }
+  if (other.hasILimitBb) {
+    [self setILimitBb:other.iLimitBb];
+  }
+  if (other.hasBChangeByNum) {
+    [self setBChangeByNum:other.bChangeByNum];
   }
   [self mergeUnknownFields:other.unknownFields];
   return self;
@@ -31823,6 +31901,18 @@ static GameRoomBaseInfo* defaultGameRoomBaseInfoInstance = nil;
       }
       case 408: {
         [self setIVpiplimit:[input readInt32]];
+        break;
+      }
+      case 416: {
+        [self setIPotDrawFee:[input readInt32]];
+        break;
+      }
+      case 424: {
+        [self setILimitBb:[input readInt32]];
+        break;
+      }
+      case 432: {
+        [self setBChangeByNum:[input readInt32]];
         break;
       }
     }
@@ -32656,6 +32746,54 @@ static GameRoomBaseInfo* defaultGameRoomBaseInfoInstance = nil;
 - (GameRoomBaseInfoBuilder*) clearIVpiplimit {
   result.hasIVpiplimit = NO;
   result.iVpiplimit = 0;
+  return self;
+}
+- (BOOL) hasIPotDrawFee {
+  return result.hasIPotDrawFee;
+}
+- (SInt32) iPotDrawFee {
+  return result.iPotDrawFee;
+}
+- (GameRoomBaseInfoBuilder*) setIPotDrawFee:(SInt32) value {
+  result.hasIPotDrawFee = YES;
+  result.iPotDrawFee = value;
+  return self;
+}
+- (GameRoomBaseInfoBuilder*) clearIPotDrawFee {
+  result.hasIPotDrawFee = NO;
+  result.iPotDrawFee = 0;
+  return self;
+}
+- (BOOL) hasILimitBb {
+  return result.hasILimitBb;
+}
+- (SInt32) iLimitBb {
+  return result.iLimitBb;
+}
+- (GameRoomBaseInfoBuilder*) setILimitBb:(SInt32) value {
+  result.hasILimitBb = YES;
+  result.iLimitBb = value;
+  return self;
+}
+- (GameRoomBaseInfoBuilder*) clearILimitBb {
+  result.hasILimitBb = NO;
+  result.iLimitBb = 0;
+  return self;
+}
+- (BOOL) hasBChangeByNum {
+  return result.hasBChangeByNum;
+}
+- (SInt32) bChangeByNum {
+  return result.bChangeByNum;
+}
+- (GameRoomBaseInfoBuilder*) setBChangeByNum:(SInt32) value {
+  result.hasBChangeByNum = YES;
+  result.bChangeByNum = value;
+  return self;
+}
+- (GameRoomBaseInfoBuilder*) clearBChangeByNum {
+  result.hasBChangeByNum = NO;
+  result.bChangeByNum = 0;
   return self;
 }
 @end
@@ -36066,6 +36204,9 @@ static GameRoomInfo* defaultGameRoomInfoInstance = nil;
 @property SInt32 bForceShowCard;
 @property SInt32 bFullAllIn;
 @property SInt32 iVpiplimit;
+@property SInt32 iPotDrawFee;
+@property SInt32 iLimitBb;
+@property SInt32 bChangeByNum;
 @end
 
 @implementation CSCreateGameRoom
@@ -36303,6 +36444,27 @@ static GameRoomInfo* defaultGameRoomInfoInstance = nil;
   hasIVpiplimit_ = !!value_;
 }
 @synthesize iVpiplimit;
+- (BOOL) hasIPotDrawFee {
+  return !!hasIPotDrawFee_;
+}
+- (void) setHasIPotDrawFee:(BOOL) value_ {
+  hasIPotDrawFee_ = !!value_;
+}
+@synthesize iPotDrawFee;
+- (BOOL) hasILimitBb {
+  return !!hasILimitBb_;
+}
+- (void) setHasILimitBb:(BOOL) value_ {
+  hasILimitBb_ = !!value_;
+}
+@synthesize iLimitBb;
+- (BOOL) hasBChangeByNum {
+  return !!hasBChangeByNum_;
+}
+- (void) setHasBChangeByNum:(BOOL) value_ {
+  hasBChangeByNum_ = !!value_;
+}
+@synthesize bChangeByNum;
 - (id) init {
   if ((self = [super init])) {
     self.uuid = 0L;
@@ -36338,6 +36500,9 @@ static GameRoomInfo* defaultGameRoomInfoInstance = nil;
     self.bForceShowCard = 0;
     self.bFullAllIn = 0;
     self.iVpiplimit = 0;
+    self.iPotDrawFee = 0;
+    self.iLimitBb = 0;
+    self.bChangeByNum = 0;
   }
   return self;
 }
@@ -36500,6 +36665,15 @@ static CSCreateGameRoom* defaultCSCreateGameRoomInstance = nil;
   if (self.hasIVpiplimit) {
     [output writeInt32:34 value:self.iVpiplimit];
   }
+  if (self.hasIPotDrawFee) {
+    [output writeInt32:35 value:self.iPotDrawFee];
+  }
+  if (self.hasILimitBb) {
+    [output writeInt32:36 value:self.iLimitBb];
+  }
+  if (self.hasBChangeByNum) {
+    [output writeInt32:37 value:self.bChangeByNum];
+  }
   [self.unknownFields writeToCodedOutputStream:output];
 }
 - (SInt32) serializedSize {
@@ -36610,6 +36784,15 @@ static CSCreateGameRoom* defaultCSCreateGameRoomInstance = nil;
   }
   if (self.hasIVpiplimit) {
     size_ += computeInt32Size(34, self.iVpiplimit);
+  }
+  if (self.hasIPotDrawFee) {
+    size_ += computeInt32Size(35, self.iPotDrawFee);
+  }
+  if (self.hasILimitBb) {
+    size_ += computeInt32Size(36, self.iLimitBb);
+  }
+  if (self.hasBChangeByNum) {
+    size_ += computeInt32Size(37, self.bChangeByNum);
   }
   size_ += self.unknownFields.serializedSize;
   memoizedSerializedSize = size_;
@@ -36751,6 +36934,15 @@ static CSCreateGameRoom* defaultCSCreateGameRoomInstance = nil;
   if (self.hasIVpiplimit) {
     [output appendFormat:@"%@%@: %@\n", indent, @"iVpiplimit", [NSNumber numberWithInteger:self.iVpiplimit]];
   }
+  if (self.hasIPotDrawFee) {
+    [output appendFormat:@"%@%@: %@\n", indent, @"iPotDrawFee", [NSNumber numberWithInteger:self.iPotDrawFee]];
+  }
+  if (self.hasILimitBb) {
+    [output appendFormat:@"%@%@: %@\n", indent, @"iLimitBb", [NSNumber numberWithInteger:self.iLimitBb]];
+  }
+  if (self.hasBChangeByNum) {
+    [output appendFormat:@"%@%@: %@\n", indent, @"bChangeByNum", [NSNumber numberWithInteger:self.bChangeByNum]];
+  }
   [self.unknownFields writeDescriptionTo:output withIndent:indent];
 }
 - (BOOL) isEqual:(id)other {
@@ -36829,6 +37021,12 @@ static CSCreateGameRoom* defaultCSCreateGameRoomInstance = nil;
       (!self.hasBFullAllIn || self.bFullAllIn == otherMessage.bFullAllIn) &&
       self.hasIVpiplimit == otherMessage.hasIVpiplimit &&
       (!self.hasIVpiplimit || self.iVpiplimit == otherMessage.iVpiplimit) &&
+      self.hasIPotDrawFee == otherMessage.hasIPotDrawFee &&
+      (!self.hasIPotDrawFee || self.iPotDrawFee == otherMessage.iPotDrawFee) &&
+      self.hasILimitBb == otherMessage.hasILimitBb &&
+      (!self.hasILimitBb || self.iLimitBb == otherMessage.iLimitBb) &&
+      self.hasBChangeByNum == otherMessage.hasBChangeByNum &&
+      (!self.hasBChangeByNum || self.bChangeByNum == otherMessage.bChangeByNum) &&
       (self.unknownFields == otherMessage.unknownFields || (self.unknownFields != nil && [self.unknownFields isEqual:otherMessage.unknownFields]));
 }
 - (NSUInteger) hash {
@@ -36934,6 +37132,15 @@ static CSCreateGameRoom* defaultCSCreateGameRoomInstance = nil;
   }
   if (self.hasIVpiplimit) {
     hashCode = hashCode * 31 + [[NSNumber numberWithInteger:self.iVpiplimit] hash];
+  }
+  if (self.hasIPotDrawFee) {
+    hashCode = hashCode * 31 + [[NSNumber numberWithInteger:self.iPotDrawFee] hash];
+  }
+  if (self.hasILimitBb) {
+    hashCode = hashCode * 31 + [[NSNumber numberWithInteger:self.iLimitBb] hash];
+  }
+  if (self.hasBChangeByNum) {
+    hashCode = hashCode * 31 + [[NSNumber numberWithInteger:self.bChangeByNum] hash];
   }
   hashCode = hashCode * 31 + [self.unknownFields hash];
   return hashCode;
@@ -37083,6 +37290,15 @@ static CSCreateGameRoom* defaultCSCreateGameRoomInstance = nil;
   }
   if (other.hasIVpiplimit) {
     [self setIVpiplimit:other.iVpiplimit];
+  }
+  if (other.hasIPotDrawFee) {
+    [self setIPotDrawFee:other.iPotDrawFee];
+  }
+  if (other.hasILimitBb) {
+    [self setILimitBb:other.iLimitBb];
+  }
+  if (other.hasBChangeByNum) {
+    [self setBChangeByNum:other.bChangeByNum];
   }
   [self mergeUnknownFields:other.unknownFields];
   return self;
@@ -37256,6 +37472,18 @@ static CSCreateGameRoom* defaultCSCreateGameRoomInstance = nil;
       }
       case 272: {
         [self setIVpiplimit:[input readInt32]];
+        break;
+      }
+      case 280: {
+        [self setIPotDrawFee:[input readInt32]];
+        break;
+      }
+      case 288: {
+        [self setILimitBb:[input readInt32]];
+        break;
+      }
+      case 296: {
+        [self setBChangeByNum:[input readInt32]];
         break;
       }
     }
@@ -37808,6 +38036,54 @@ static CSCreateGameRoom* defaultCSCreateGameRoomInstance = nil;
 - (CSCreateGameRoomBuilder*) clearIVpiplimit {
   result.hasIVpiplimit = NO;
   result.iVpiplimit = 0;
+  return self;
+}
+- (BOOL) hasIPotDrawFee {
+  return result.hasIPotDrawFee;
+}
+- (SInt32) iPotDrawFee {
+  return result.iPotDrawFee;
+}
+- (CSCreateGameRoomBuilder*) setIPotDrawFee:(SInt32) value {
+  result.hasIPotDrawFee = YES;
+  result.iPotDrawFee = value;
+  return self;
+}
+- (CSCreateGameRoomBuilder*) clearIPotDrawFee {
+  result.hasIPotDrawFee = NO;
+  result.iPotDrawFee = 0;
+  return self;
+}
+- (BOOL) hasILimitBb {
+  return result.hasILimitBb;
+}
+- (SInt32) iLimitBb {
+  return result.iLimitBb;
+}
+- (CSCreateGameRoomBuilder*) setILimitBb:(SInt32) value {
+  result.hasILimitBb = YES;
+  result.iLimitBb = value;
+  return self;
+}
+- (CSCreateGameRoomBuilder*) clearILimitBb {
+  result.hasILimitBb = NO;
+  result.iLimitBb = 0;
+  return self;
+}
+- (BOOL) hasBChangeByNum {
+  return result.hasBChangeByNum;
+}
+- (SInt32) bChangeByNum {
+  return result.bChangeByNum;
+}
+- (CSCreateGameRoomBuilder*) setBChangeByNum:(SInt32) value {
+  result.hasBChangeByNum = YES;
+  result.bChangeByNum = value;
+  return self;
+}
+- (CSCreateGameRoomBuilder*) clearBChangeByNum {
+  result.hasBChangeByNum = NO;
+  result.bChangeByNum = 0;
   return self;
 }
 @end
