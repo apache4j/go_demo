@@ -205,7 +205,7 @@ message EndUpBullGameResponse {
 };
 
 // 游戏动作
-message BullPlaceCardsRequest {
+message BullGameActionRequest {
     required int64 uuid = 1;
     repeated int32 vCards = 2;                                      // 牌面数组
     required int64 lBullGameRoomId = 3;
@@ -216,7 +216,7 @@ message BullPlaceCardsRequest {
     optional int32 bDoubleBet = 8;                                  // 是否下注加倍,默认0不是
 };
 
-message BullPlaceCardsResponse {
+message BullGameActionResponse {
     required ERROR_CODE_TYPE eErrCode = 1;
     optional int64 lBullGameRoomId = 2;
     optional int64 lBettingId = 3;
@@ -386,7 +386,7 @@ service BullGameService {
     rpc pauseBullGame(PauseBullGameRequest) returns (PauseBullGameResponse);
     rpc endUpBullGame(EndUpBullGameRequest) returns (EndUpBullGameResponse);
 
-    rpc bullPlaceCards(BullPlaceCardsRequest) returns (BullPlaceCardsResponse);
+    rpc bullGameAction(BullGameActionRequest) returns (BullGameActionResponse);
     rpc bullChangeCard(BullChangeCardRequest) returns (BullChangeCardResponse);
 
     rpc getBullQuickGameRoomInfo(GetBullQuickGameRoomInfoRequest) returns (GetBullQuickGameRoomInfoResponse);
