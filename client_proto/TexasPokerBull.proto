@@ -519,3 +519,17 @@ message SCGetBullGameRoomLeagueClubsRsp{
     optional int64 lGameRoomID = 2;                                                             //需要看牌的牌局
     repeated ClubBaseInfo vClubBaseInfos = 3;                                                   //和联盟牌局相关的俱乐部基本信息
 };
+
+message CSBullChangeCard{
+    required int64 uuid = 1;
+    required int64 lRoomId = 2;
+    optional int64 lBettingId = 3;
+}
+
+message SCBullChangeCardRsp{
+    required ERROR_CODE_TYPE eErrCode = 1;
+    optional int64 lRoomId = 2;
+    optional int64 lBettingId = 3;
+    optional int32 iCard = 4;                    // 系统下发的牌
+}
+
