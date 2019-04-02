@@ -568,21 +568,21 @@ public final class TexasPokerBullBillService {
       com.google.protobuf.MessageOrBuilder {
 
     /**
-     * <code>required int32 iErrorCode = 1;</code>
+     * <code>required .texaspoker.ERROR_CODE_TYPE eErrCode = 1;</code>
      *
      * <pre>
-     * 内部唯一标识，未注册填0
+     * 错误码
      * </pre>
      */
-    boolean hasIErrorCode();
+    boolean hasEErrCode();
     /**
-     * <code>required int32 iErrorCode = 1;</code>
+     * <code>required .texaspoker.ERROR_CODE_TYPE eErrCode = 1;</code>
      *
      * <pre>
-     * 内部唯一标识，未注册填0
+     * 错误码
      * </pre>
      */
-    int getIErrorCode();
+    com.texaspoker.moment.TexasPokerCommon.ERROR_CODE_TYPE getEErrCode();
 
     /**
      * <code>optional .texaspoker.BullBillBaseInfoNet stBullBillBaseInfoNet = 2;</code>
@@ -662,8 +662,14 @@ public final class TexasPokerBullBillService {
               break;
             }
             case 8: {
-              bitField0_ |= 0x00000001;
-              iErrorCode_ = input.readInt32();
+              int rawValue = input.readEnum();
+              com.texaspoker.moment.TexasPokerCommon.ERROR_CODE_TYPE value = com.texaspoker.moment.TexasPokerCommon.ERROR_CODE_TYPE.valueOf(rawValue);
+              if (value == null) {
+                unknownFields.mergeVarintField(1, rawValue);
+              } else {
+                bitField0_ |= 0x00000001;
+                eErrCode_ = value;
+              }
               break;
             }
             case 18: {
@@ -719,27 +725,27 @@ public final class TexasPokerBullBillService {
     }
 
     private int bitField0_;
-    public static final int IERRORCODE_FIELD_NUMBER = 1;
-    private int iErrorCode_;
+    public static final int EERRCODE_FIELD_NUMBER = 1;
+    private com.texaspoker.moment.TexasPokerCommon.ERROR_CODE_TYPE eErrCode_;
     /**
-     * <code>required int32 iErrorCode = 1;</code>
+     * <code>required .texaspoker.ERROR_CODE_TYPE eErrCode = 1;</code>
      *
      * <pre>
-     * 内部唯一标识，未注册填0
+     * 错误码
      * </pre>
      */
-    public boolean hasIErrorCode() {
+    public boolean hasEErrCode() {
       return ((bitField0_ & 0x00000001) == 0x00000001);
     }
     /**
-     * <code>required int32 iErrorCode = 1;</code>
+     * <code>required .texaspoker.ERROR_CODE_TYPE eErrCode = 1;</code>
      *
      * <pre>
-     * 内部唯一标识，未注册填0
+     * 错误码
      * </pre>
      */
-    public int getIErrorCode() {
-      return iErrorCode_;
+    public com.texaspoker.moment.TexasPokerCommon.ERROR_CODE_TYPE getEErrCode() {
+      return eErrCode_;
     }
 
     public static final int STBULLBILLBASEINFONET_FIELD_NUMBER = 2;
@@ -776,7 +782,7 @@ public final class TexasPokerBullBillService {
     }
 
     private void initFields() {
-      iErrorCode_ = 0;
+      eErrCode_ = com.texaspoker.moment.TexasPokerCommon.ERROR_CODE_TYPE.ERROR_CODE_TYPE_SUCCESS;
       stBullBillBaseInfoNet_ = com.texaspoker.moment.TexasPokerHttpBillBull.BullBillBaseInfoNet.getDefaultInstance();
     }
     private byte memoizedIsInitialized = -1;
@@ -785,7 +791,7 @@ public final class TexasPokerBullBillService {
       if (isInitialized == 1) return true;
       if (isInitialized == 0) return false;
 
-      if (!hasIErrorCode()) {
+      if (!hasEErrCode()) {
         memoizedIsInitialized = 0;
         return false;
       }
@@ -803,7 +809,7 @@ public final class TexasPokerBullBillService {
                         throws java.io.IOException {
       getSerializedSize();
       if (((bitField0_ & 0x00000001) == 0x00000001)) {
-        output.writeInt32(1, iErrorCode_);
+        output.writeEnum(1, eErrCode_.getNumber());
       }
       if (((bitField0_ & 0x00000002) == 0x00000002)) {
         output.writeMessage(2, stBullBillBaseInfoNet_);
@@ -819,7 +825,7 @@ public final class TexasPokerBullBillService {
       size = 0;
       if (((bitField0_ & 0x00000001) == 0x00000001)) {
         size += com.google.protobuf.CodedOutputStream
-          .computeInt32Size(1, iErrorCode_);
+          .computeEnumSize(1, eErrCode_.getNumber());
       }
       if (((bitField0_ & 0x00000002) == 0x00000002)) {
         size += com.google.protobuf.CodedOutputStream
@@ -943,7 +949,7 @@ public final class TexasPokerBullBillService {
 
       public Builder clear() {
         super.clear();
-        iErrorCode_ = 0;
+        eErrCode_ = com.texaspoker.moment.TexasPokerCommon.ERROR_CODE_TYPE.ERROR_CODE_TYPE_SUCCESS;
         bitField0_ = (bitField0_ & ~0x00000001);
         if (stBullBillBaseInfoNetBuilder_ == null) {
           stBullBillBaseInfoNet_ = com.texaspoker.moment.TexasPokerHttpBillBull.BullBillBaseInfoNet.getDefaultInstance();
@@ -982,7 +988,7 @@ public final class TexasPokerBullBillService {
         if (((from_bitField0_ & 0x00000001) == 0x00000001)) {
           to_bitField0_ |= 0x00000001;
         }
-        result.iErrorCode_ = iErrorCode_;
+        result.eErrCode_ = eErrCode_;
         if (((from_bitField0_ & 0x00000002) == 0x00000002)) {
           to_bitField0_ |= 0x00000002;
         }
@@ -1007,8 +1013,8 @@ public final class TexasPokerBullBillService {
 
       public Builder mergeFrom(com.texaspoker.moment.TexasPokerBullBillService.GetBullRoomInfoResponse other) {
         if (other == com.texaspoker.moment.TexasPokerBullBillService.GetBullRoomInfoResponse.getDefaultInstance()) return this;
-        if (other.hasIErrorCode()) {
-          setIErrorCode(other.getIErrorCode());
+        if (other.hasEErrCode()) {
+          setEErrCode(other.getEErrCode());
         }
         if (other.hasStBullBillBaseInfoNet()) {
           mergeStBullBillBaseInfoNet(other.getStBullBillBaseInfoNet());
@@ -1018,7 +1024,7 @@ public final class TexasPokerBullBillService {
       }
 
       public final boolean isInitialized() {
-        if (!hasIErrorCode()) {
+        if (!hasEErrCode()) {
           
           return false;
         }
@@ -1050,50 +1056,53 @@ public final class TexasPokerBullBillService {
       }
       private int bitField0_;
 
-      private int iErrorCode_ ;
+      private com.texaspoker.moment.TexasPokerCommon.ERROR_CODE_TYPE eErrCode_ = com.texaspoker.moment.TexasPokerCommon.ERROR_CODE_TYPE.ERROR_CODE_TYPE_SUCCESS;
       /**
-       * <code>required int32 iErrorCode = 1;</code>
+       * <code>required .texaspoker.ERROR_CODE_TYPE eErrCode = 1;</code>
        *
        * <pre>
-       * 内部唯一标识，未注册填0
+       * 错误码
        * </pre>
        */
-      public boolean hasIErrorCode() {
+      public boolean hasEErrCode() {
         return ((bitField0_ & 0x00000001) == 0x00000001);
       }
       /**
-       * <code>required int32 iErrorCode = 1;</code>
+       * <code>required .texaspoker.ERROR_CODE_TYPE eErrCode = 1;</code>
        *
        * <pre>
-       * 内部唯一标识，未注册填0
+       * 错误码
        * </pre>
        */
-      public int getIErrorCode() {
-        return iErrorCode_;
+      public com.texaspoker.moment.TexasPokerCommon.ERROR_CODE_TYPE getEErrCode() {
+        return eErrCode_;
       }
       /**
-       * <code>required int32 iErrorCode = 1;</code>
+       * <code>required .texaspoker.ERROR_CODE_TYPE eErrCode = 1;</code>
        *
        * <pre>
-       * 内部唯一标识，未注册填0
+       * 错误码
        * </pre>
        */
-      public Builder setIErrorCode(int value) {
+      public Builder setEErrCode(com.texaspoker.moment.TexasPokerCommon.ERROR_CODE_TYPE value) {
+        if (value == null) {
+          throw new NullPointerException();
+        }
         bitField0_ |= 0x00000001;
-        iErrorCode_ = value;
+        eErrCode_ = value;
         onChanged();
         return this;
       }
       /**
-       * <code>required int32 iErrorCode = 1;</code>
+       * <code>required .texaspoker.ERROR_CODE_TYPE eErrCode = 1;</code>
        *
        * <pre>
-       * 内部唯一标识，未注册填0
+       * 错误码
        * </pre>
        */
-      public Builder clearIErrorCode() {
+      public Builder clearEErrCode() {
         bitField0_ = (bitField0_ & ~0x00000001);
-        iErrorCode_ = 0;
+        eErrCode_ = com.texaspoker.moment.TexasPokerCommon.ERROR_CODE_TYPE.ERROR_CODE_TYPE_SUCCESS;
         onChanged();
         return this;
       }
@@ -1829,21 +1838,21 @@ public final class TexasPokerBullBillService {
       com.google.protobuf.MessageOrBuilder {
 
     /**
-     * <code>required int32 iErrorCode = 1;</code>
+     * <code>required .texaspoker.ERROR_CODE_TYPE eErrCode = 1;</code>
      *
      * <pre>
-     * 内部唯一标识，未注册填0
+     * 错误码
      * </pre>
      */
-    boolean hasIErrorCode();
+    boolean hasEErrCode();
     /**
-     * <code>required int32 iErrorCode = 1;</code>
+     * <code>required .texaspoker.ERROR_CODE_TYPE eErrCode = 1;</code>
      *
      * <pre>
-     * 内部唯一标识，未注册填0
+     * 错误码
      * </pre>
      */
-    int getIErrorCode();
+    com.texaspoker.moment.TexasPokerCommon.ERROR_CODE_TYPE getEErrCode();
 
     /**
      * <code>optional .texaspoker.BullBillBaseInfoNet stBullBillBaseInfoNet = 2;</code>
@@ -1923,8 +1932,14 @@ public final class TexasPokerBullBillService {
               break;
             }
             case 8: {
-              bitField0_ |= 0x00000001;
-              iErrorCode_ = input.readInt32();
+              int rawValue = input.readEnum();
+              com.texaspoker.moment.TexasPokerCommon.ERROR_CODE_TYPE value = com.texaspoker.moment.TexasPokerCommon.ERROR_CODE_TYPE.valueOf(rawValue);
+              if (value == null) {
+                unknownFields.mergeVarintField(1, rawValue);
+              } else {
+                bitField0_ |= 0x00000001;
+                eErrCode_ = value;
+              }
               break;
             }
             case 18: {
@@ -1980,27 +1995,27 @@ public final class TexasPokerBullBillService {
     }
 
     private int bitField0_;
-    public static final int IERRORCODE_FIELD_NUMBER = 1;
-    private int iErrorCode_;
+    public static final int EERRCODE_FIELD_NUMBER = 1;
+    private com.texaspoker.moment.TexasPokerCommon.ERROR_CODE_TYPE eErrCode_;
     /**
-     * <code>required int32 iErrorCode = 1;</code>
+     * <code>required .texaspoker.ERROR_CODE_TYPE eErrCode = 1;</code>
      *
      * <pre>
-     * 内部唯一标识，未注册填0
+     * 错误码
      * </pre>
      */
-    public boolean hasIErrorCode() {
+    public boolean hasEErrCode() {
       return ((bitField0_ & 0x00000001) == 0x00000001);
     }
     /**
-     * <code>required int32 iErrorCode = 1;</code>
+     * <code>required .texaspoker.ERROR_CODE_TYPE eErrCode = 1;</code>
      *
      * <pre>
-     * 内部唯一标识，未注册填0
+     * 错误码
      * </pre>
      */
-    public int getIErrorCode() {
-      return iErrorCode_;
+    public com.texaspoker.moment.TexasPokerCommon.ERROR_CODE_TYPE getEErrCode() {
+      return eErrCode_;
     }
 
     public static final int STBULLBILLBASEINFONET_FIELD_NUMBER = 2;
@@ -2037,7 +2052,7 @@ public final class TexasPokerBullBillService {
     }
 
     private void initFields() {
-      iErrorCode_ = 0;
+      eErrCode_ = com.texaspoker.moment.TexasPokerCommon.ERROR_CODE_TYPE.ERROR_CODE_TYPE_SUCCESS;
       stBullBillBaseInfoNet_ = com.texaspoker.moment.TexasPokerHttpBillBull.BullBillBaseInfoNet.getDefaultInstance();
     }
     private byte memoizedIsInitialized = -1;
@@ -2046,7 +2061,7 @@ public final class TexasPokerBullBillService {
       if (isInitialized == 1) return true;
       if (isInitialized == 0) return false;
 
-      if (!hasIErrorCode()) {
+      if (!hasEErrCode()) {
         memoizedIsInitialized = 0;
         return false;
       }
@@ -2064,7 +2079,7 @@ public final class TexasPokerBullBillService {
                         throws java.io.IOException {
       getSerializedSize();
       if (((bitField0_ & 0x00000001) == 0x00000001)) {
-        output.writeInt32(1, iErrorCode_);
+        output.writeEnum(1, eErrCode_.getNumber());
       }
       if (((bitField0_ & 0x00000002) == 0x00000002)) {
         output.writeMessage(2, stBullBillBaseInfoNet_);
@@ -2080,7 +2095,7 @@ public final class TexasPokerBullBillService {
       size = 0;
       if (((bitField0_ & 0x00000001) == 0x00000001)) {
         size += com.google.protobuf.CodedOutputStream
-          .computeInt32Size(1, iErrorCode_);
+          .computeEnumSize(1, eErrCode_.getNumber());
       }
       if (((bitField0_ & 0x00000002) == 0x00000002)) {
         size += com.google.protobuf.CodedOutputStream
@@ -2204,7 +2219,7 @@ public final class TexasPokerBullBillService {
 
       public Builder clear() {
         super.clear();
-        iErrorCode_ = 0;
+        eErrCode_ = com.texaspoker.moment.TexasPokerCommon.ERROR_CODE_TYPE.ERROR_CODE_TYPE_SUCCESS;
         bitField0_ = (bitField0_ & ~0x00000001);
         if (stBullBillBaseInfoNetBuilder_ == null) {
           stBullBillBaseInfoNet_ = com.texaspoker.moment.TexasPokerHttpBillBull.BullBillBaseInfoNet.getDefaultInstance();
@@ -2243,7 +2258,7 @@ public final class TexasPokerBullBillService {
         if (((from_bitField0_ & 0x00000001) == 0x00000001)) {
           to_bitField0_ |= 0x00000001;
         }
-        result.iErrorCode_ = iErrorCode_;
+        result.eErrCode_ = eErrCode_;
         if (((from_bitField0_ & 0x00000002) == 0x00000002)) {
           to_bitField0_ |= 0x00000002;
         }
@@ -2268,8 +2283,8 @@ public final class TexasPokerBullBillService {
 
       public Builder mergeFrom(com.texaspoker.moment.TexasPokerBullBillService.GetBullRoomBaseInfoResponse other) {
         if (other == com.texaspoker.moment.TexasPokerBullBillService.GetBullRoomBaseInfoResponse.getDefaultInstance()) return this;
-        if (other.hasIErrorCode()) {
-          setIErrorCode(other.getIErrorCode());
+        if (other.hasEErrCode()) {
+          setEErrCode(other.getEErrCode());
         }
         if (other.hasStBullBillBaseInfoNet()) {
           mergeStBullBillBaseInfoNet(other.getStBullBillBaseInfoNet());
@@ -2279,7 +2294,7 @@ public final class TexasPokerBullBillService {
       }
 
       public final boolean isInitialized() {
-        if (!hasIErrorCode()) {
+        if (!hasEErrCode()) {
           
           return false;
         }
@@ -2311,50 +2326,53 @@ public final class TexasPokerBullBillService {
       }
       private int bitField0_;
 
-      private int iErrorCode_ ;
+      private com.texaspoker.moment.TexasPokerCommon.ERROR_CODE_TYPE eErrCode_ = com.texaspoker.moment.TexasPokerCommon.ERROR_CODE_TYPE.ERROR_CODE_TYPE_SUCCESS;
       /**
-       * <code>required int32 iErrorCode = 1;</code>
+       * <code>required .texaspoker.ERROR_CODE_TYPE eErrCode = 1;</code>
        *
        * <pre>
-       * 内部唯一标识，未注册填0
+       * 错误码
        * </pre>
        */
-      public boolean hasIErrorCode() {
+      public boolean hasEErrCode() {
         return ((bitField0_ & 0x00000001) == 0x00000001);
       }
       /**
-       * <code>required int32 iErrorCode = 1;</code>
+       * <code>required .texaspoker.ERROR_CODE_TYPE eErrCode = 1;</code>
        *
        * <pre>
-       * 内部唯一标识，未注册填0
+       * 错误码
        * </pre>
        */
-      public int getIErrorCode() {
-        return iErrorCode_;
+      public com.texaspoker.moment.TexasPokerCommon.ERROR_CODE_TYPE getEErrCode() {
+        return eErrCode_;
       }
       /**
-       * <code>required int32 iErrorCode = 1;</code>
+       * <code>required .texaspoker.ERROR_CODE_TYPE eErrCode = 1;</code>
        *
        * <pre>
-       * 内部唯一标识，未注册填0
+       * 错误码
        * </pre>
        */
-      public Builder setIErrorCode(int value) {
+      public Builder setEErrCode(com.texaspoker.moment.TexasPokerCommon.ERROR_CODE_TYPE value) {
+        if (value == null) {
+          throw new NullPointerException();
+        }
         bitField0_ |= 0x00000001;
-        iErrorCode_ = value;
+        eErrCode_ = value;
         onChanged();
         return this;
       }
       /**
-       * <code>required int32 iErrorCode = 1;</code>
+       * <code>required .texaspoker.ERROR_CODE_TYPE eErrCode = 1;</code>
        *
        * <pre>
-       * 内部唯一标识，未注册填0
+       * 错误码
        * </pre>
        */
-      public Builder clearIErrorCode() {
+      public Builder clearEErrCode() {
         bitField0_ = (bitField0_ & ~0x00000001);
-        iErrorCode_ = 0;
+        eErrCode_ = com.texaspoker.moment.TexasPokerCommon.ERROR_CODE_TYPE.ERROR_CODE_TYPE_SUCCESS;
         onChanged();
         return this;
       }
@@ -3082,21 +3100,21 @@ public final class TexasPokerBullBillService {
       com.google.protobuf.MessageOrBuilder {
 
     /**
-     * <code>required int32 iErrorCode = 1;</code>
+     * <code>required .texaspoker.ERROR_CODE_TYPE eErrCode = 1;</code>
      *
      * <pre>
-     * 内部唯一标识，未注册填0
+     * 错误码
      * </pre>
      */
-    boolean hasIErrorCode();
+    boolean hasEErrCode();
     /**
-     * <code>required int32 iErrorCode = 1;</code>
+     * <code>required .texaspoker.ERROR_CODE_TYPE eErrCode = 1;</code>
      *
      * <pre>
-     * 内部唯一标识，未注册填0
+     * 错误码
      * </pre>
      */
-    int getIErrorCode();
+    com.texaspoker.moment.TexasPokerCommon.ERROR_CODE_TYPE getEErrCode();
 
     /**
      * <code>optional .texaspoker.BullBillBaseInfoNet stBullBillBaseInfoNet = 2;</code>
@@ -3176,8 +3194,14 @@ public final class TexasPokerBullBillService {
               break;
             }
             case 8: {
-              bitField0_ |= 0x00000001;
-              iErrorCode_ = input.readInt32();
+              int rawValue = input.readEnum();
+              com.texaspoker.moment.TexasPokerCommon.ERROR_CODE_TYPE value = com.texaspoker.moment.TexasPokerCommon.ERROR_CODE_TYPE.valueOf(rawValue);
+              if (value == null) {
+                unknownFields.mergeVarintField(1, rawValue);
+              } else {
+                bitField0_ |= 0x00000001;
+                eErrCode_ = value;
+              }
               break;
             }
             case 18: {
@@ -3233,27 +3257,27 @@ public final class TexasPokerBullBillService {
     }
 
     private int bitField0_;
-    public static final int IERRORCODE_FIELD_NUMBER = 1;
-    private int iErrorCode_;
+    public static final int EERRCODE_FIELD_NUMBER = 1;
+    private com.texaspoker.moment.TexasPokerCommon.ERROR_CODE_TYPE eErrCode_;
     /**
-     * <code>required int32 iErrorCode = 1;</code>
+     * <code>required .texaspoker.ERROR_CODE_TYPE eErrCode = 1;</code>
      *
      * <pre>
-     * 内部唯一标识，未注册填0
+     * 错误码
      * </pre>
      */
-    public boolean hasIErrorCode() {
+    public boolean hasEErrCode() {
       return ((bitField0_ & 0x00000001) == 0x00000001);
     }
     /**
-     * <code>required int32 iErrorCode = 1;</code>
+     * <code>required .texaspoker.ERROR_CODE_TYPE eErrCode = 1;</code>
      *
      * <pre>
-     * 内部唯一标识，未注册填0
+     * 错误码
      * </pre>
      */
-    public int getIErrorCode() {
-      return iErrorCode_;
+    public com.texaspoker.moment.TexasPokerCommon.ERROR_CODE_TYPE getEErrCode() {
+      return eErrCode_;
     }
 
     public static final int STBULLBILLBASEINFONET_FIELD_NUMBER = 2;
@@ -3290,7 +3314,7 @@ public final class TexasPokerBullBillService {
     }
 
     private void initFields() {
-      iErrorCode_ = 0;
+      eErrCode_ = com.texaspoker.moment.TexasPokerCommon.ERROR_CODE_TYPE.ERROR_CODE_TYPE_SUCCESS;
       stBullBillBaseInfoNet_ = com.texaspoker.moment.TexasPokerHttpBillBull.BullBillBaseInfoNet.getDefaultInstance();
     }
     private byte memoizedIsInitialized = -1;
@@ -3299,7 +3323,7 @@ public final class TexasPokerBullBillService {
       if (isInitialized == 1) return true;
       if (isInitialized == 0) return false;
 
-      if (!hasIErrorCode()) {
+      if (!hasEErrCode()) {
         memoizedIsInitialized = 0;
         return false;
       }
@@ -3317,7 +3341,7 @@ public final class TexasPokerBullBillService {
                         throws java.io.IOException {
       getSerializedSize();
       if (((bitField0_ & 0x00000001) == 0x00000001)) {
-        output.writeInt32(1, iErrorCode_);
+        output.writeEnum(1, eErrCode_.getNumber());
       }
       if (((bitField0_ & 0x00000002) == 0x00000002)) {
         output.writeMessage(2, stBullBillBaseInfoNet_);
@@ -3333,7 +3357,7 @@ public final class TexasPokerBullBillService {
       size = 0;
       if (((bitField0_ & 0x00000001) == 0x00000001)) {
         size += com.google.protobuf.CodedOutputStream
-          .computeInt32Size(1, iErrorCode_);
+          .computeEnumSize(1, eErrCode_.getNumber());
       }
       if (((bitField0_ & 0x00000002) == 0x00000002)) {
         size += com.google.protobuf.CodedOutputStream
@@ -3457,7 +3481,7 @@ public final class TexasPokerBullBillService {
 
       public Builder clear() {
         super.clear();
-        iErrorCode_ = 0;
+        eErrCode_ = com.texaspoker.moment.TexasPokerCommon.ERROR_CODE_TYPE.ERROR_CODE_TYPE_SUCCESS;
         bitField0_ = (bitField0_ & ~0x00000001);
         if (stBullBillBaseInfoNetBuilder_ == null) {
           stBullBillBaseInfoNet_ = com.texaspoker.moment.TexasPokerHttpBillBull.BullBillBaseInfoNet.getDefaultInstance();
@@ -3496,7 +3520,7 @@ public final class TexasPokerBullBillService {
         if (((from_bitField0_ & 0x00000001) == 0x00000001)) {
           to_bitField0_ |= 0x00000001;
         }
-        result.iErrorCode_ = iErrorCode_;
+        result.eErrCode_ = eErrCode_;
         if (((from_bitField0_ & 0x00000002) == 0x00000002)) {
           to_bitField0_ |= 0x00000002;
         }
@@ -3521,8 +3545,8 @@ public final class TexasPokerBullBillService {
 
       public Builder mergeFrom(com.texaspoker.moment.TexasPokerBullBillService.GetBullBillInfoResponse other) {
         if (other == com.texaspoker.moment.TexasPokerBullBillService.GetBullBillInfoResponse.getDefaultInstance()) return this;
-        if (other.hasIErrorCode()) {
-          setIErrorCode(other.getIErrorCode());
+        if (other.hasEErrCode()) {
+          setEErrCode(other.getEErrCode());
         }
         if (other.hasStBullBillBaseInfoNet()) {
           mergeStBullBillBaseInfoNet(other.getStBullBillBaseInfoNet());
@@ -3532,7 +3556,7 @@ public final class TexasPokerBullBillService {
       }
 
       public final boolean isInitialized() {
-        if (!hasIErrorCode()) {
+        if (!hasEErrCode()) {
           
           return false;
         }
@@ -3564,50 +3588,53 @@ public final class TexasPokerBullBillService {
       }
       private int bitField0_;
 
-      private int iErrorCode_ ;
+      private com.texaspoker.moment.TexasPokerCommon.ERROR_CODE_TYPE eErrCode_ = com.texaspoker.moment.TexasPokerCommon.ERROR_CODE_TYPE.ERROR_CODE_TYPE_SUCCESS;
       /**
-       * <code>required int32 iErrorCode = 1;</code>
+       * <code>required .texaspoker.ERROR_CODE_TYPE eErrCode = 1;</code>
        *
        * <pre>
-       * 内部唯一标识，未注册填0
+       * 错误码
        * </pre>
        */
-      public boolean hasIErrorCode() {
+      public boolean hasEErrCode() {
         return ((bitField0_ & 0x00000001) == 0x00000001);
       }
       /**
-       * <code>required int32 iErrorCode = 1;</code>
+       * <code>required .texaspoker.ERROR_CODE_TYPE eErrCode = 1;</code>
        *
        * <pre>
-       * 内部唯一标识，未注册填0
+       * 错误码
        * </pre>
        */
-      public int getIErrorCode() {
-        return iErrorCode_;
+      public com.texaspoker.moment.TexasPokerCommon.ERROR_CODE_TYPE getEErrCode() {
+        return eErrCode_;
       }
       /**
-       * <code>required int32 iErrorCode = 1;</code>
+       * <code>required .texaspoker.ERROR_CODE_TYPE eErrCode = 1;</code>
        *
        * <pre>
-       * 内部唯一标识，未注册填0
+       * 错误码
        * </pre>
        */
-      public Builder setIErrorCode(int value) {
+      public Builder setEErrCode(com.texaspoker.moment.TexasPokerCommon.ERROR_CODE_TYPE value) {
+        if (value == null) {
+          throw new NullPointerException();
+        }
         bitField0_ |= 0x00000001;
-        iErrorCode_ = value;
+        eErrCode_ = value;
         onChanged();
         return this;
       }
       /**
-       * <code>required int32 iErrorCode = 1;</code>
+       * <code>required .texaspoker.ERROR_CODE_TYPE eErrCode = 1;</code>
        *
        * <pre>
-       * 内部唯一标识，未注册填0
+       * 错误码
        * </pre>
        */
-      public Builder clearIErrorCode() {
+      public Builder clearEErrCode() {
         bitField0_ = (bitField0_ & ~0x00000001);
-        iErrorCode_ = 0;
+        eErrCode_ = com.texaspoker.moment.TexasPokerCommon.ERROR_CODE_TYPE.ERROR_CODE_TYPE_SUCCESS;
         onChanged();
         return this;
       }
@@ -4343,21 +4370,21 @@ public final class TexasPokerBullBillService {
       com.google.protobuf.MessageOrBuilder {
 
     /**
-     * <code>required int32 iErrorCode = 1;</code>
+     * <code>required .texaspoker.ERROR_CODE_TYPE eErrCode = 1;</code>
      *
      * <pre>
-     * 内部唯一标识，未注册填0
+     * 错误码
      * </pre>
      */
-    boolean hasIErrorCode();
+    boolean hasEErrCode();
     /**
-     * <code>required int32 iErrorCode = 1;</code>
+     * <code>required .texaspoker.ERROR_CODE_TYPE eErrCode = 1;</code>
      *
      * <pre>
-     * 内部唯一标识，未注册填0
+     * 错误码
      * </pre>
      */
-    int getIErrorCode();
+    com.texaspoker.moment.TexasPokerCommon.ERROR_CODE_TYPE getEErrCode();
 
     /**
      * <code>optional .texaspoker.BullBillBaseInfoNet stBullBillBaseInfoNet = 2;</code>
@@ -4437,8 +4464,14 @@ public final class TexasPokerBullBillService {
               break;
             }
             case 8: {
-              bitField0_ |= 0x00000001;
-              iErrorCode_ = input.readInt32();
+              int rawValue = input.readEnum();
+              com.texaspoker.moment.TexasPokerCommon.ERROR_CODE_TYPE value = com.texaspoker.moment.TexasPokerCommon.ERROR_CODE_TYPE.valueOf(rawValue);
+              if (value == null) {
+                unknownFields.mergeVarintField(1, rawValue);
+              } else {
+                bitField0_ |= 0x00000001;
+                eErrCode_ = value;
+              }
               break;
             }
             case 18: {
@@ -4494,27 +4527,27 @@ public final class TexasPokerBullBillService {
     }
 
     private int bitField0_;
-    public static final int IERRORCODE_FIELD_NUMBER = 1;
-    private int iErrorCode_;
+    public static final int EERRCODE_FIELD_NUMBER = 1;
+    private com.texaspoker.moment.TexasPokerCommon.ERROR_CODE_TYPE eErrCode_;
     /**
-     * <code>required int32 iErrorCode = 1;</code>
+     * <code>required .texaspoker.ERROR_CODE_TYPE eErrCode = 1;</code>
      *
      * <pre>
-     * 内部唯一标识，未注册填0
+     * 错误码
      * </pre>
      */
-    public boolean hasIErrorCode() {
+    public boolean hasEErrCode() {
       return ((bitField0_ & 0x00000001) == 0x00000001);
     }
     /**
-     * <code>required int32 iErrorCode = 1;</code>
+     * <code>required .texaspoker.ERROR_CODE_TYPE eErrCode = 1;</code>
      *
      * <pre>
-     * 内部唯一标识，未注册填0
+     * 错误码
      * </pre>
      */
-    public int getIErrorCode() {
-      return iErrorCode_;
+    public com.texaspoker.moment.TexasPokerCommon.ERROR_CODE_TYPE getEErrCode() {
+      return eErrCode_;
     }
 
     public static final int STBULLBILLBASEINFONET_FIELD_NUMBER = 2;
@@ -4551,7 +4584,7 @@ public final class TexasPokerBullBillService {
     }
 
     private void initFields() {
-      iErrorCode_ = 0;
+      eErrCode_ = com.texaspoker.moment.TexasPokerCommon.ERROR_CODE_TYPE.ERROR_CODE_TYPE_SUCCESS;
       stBullBillBaseInfoNet_ = com.texaspoker.moment.TexasPokerHttpBillBull.BullBillBaseInfoNet.getDefaultInstance();
     }
     private byte memoizedIsInitialized = -1;
@@ -4560,7 +4593,7 @@ public final class TexasPokerBullBillService {
       if (isInitialized == 1) return true;
       if (isInitialized == 0) return false;
 
-      if (!hasIErrorCode()) {
+      if (!hasEErrCode()) {
         memoizedIsInitialized = 0;
         return false;
       }
@@ -4578,7 +4611,7 @@ public final class TexasPokerBullBillService {
                         throws java.io.IOException {
       getSerializedSize();
       if (((bitField0_ & 0x00000001) == 0x00000001)) {
-        output.writeInt32(1, iErrorCode_);
+        output.writeEnum(1, eErrCode_.getNumber());
       }
       if (((bitField0_ & 0x00000002) == 0x00000002)) {
         output.writeMessage(2, stBullBillBaseInfoNet_);
@@ -4594,7 +4627,7 @@ public final class TexasPokerBullBillService {
       size = 0;
       if (((bitField0_ & 0x00000001) == 0x00000001)) {
         size += com.google.protobuf.CodedOutputStream
-          .computeInt32Size(1, iErrorCode_);
+          .computeEnumSize(1, eErrCode_.getNumber());
       }
       if (((bitField0_ & 0x00000002) == 0x00000002)) {
         size += com.google.protobuf.CodedOutputStream
@@ -4718,7 +4751,7 @@ public final class TexasPokerBullBillService {
 
       public Builder clear() {
         super.clear();
-        iErrorCode_ = 0;
+        eErrCode_ = com.texaspoker.moment.TexasPokerCommon.ERROR_CODE_TYPE.ERROR_CODE_TYPE_SUCCESS;
         bitField0_ = (bitField0_ & ~0x00000001);
         if (stBullBillBaseInfoNetBuilder_ == null) {
           stBullBillBaseInfoNet_ = com.texaspoker.moment.TexasPokerHttpBillBull.BullBillBaseInfoNet.getDefaultInstance();
@@ -4757,7 +4790,7 @@ public final class TexasPokerBullBillService {
         if (((from_bitField0_ & 0x00000001) == 0x00000001)) {
           to_bitField0_ |= 0x00000001;
         }
-        result.iErrorCode_ = iErrorCode_;
+        result.eErrCode_ = eErrCode_;
         if (((from_bitField0_ & 0x00000002) == 0x00000002)) {
           to_bitField0_ |= 0x00000002;
         }
@@ -4782,8 +4815,8 @@ public final class TexasPokerBullBillService {
 
       public Builder mergeFrom(com.texaspoker.moment.TexasPokerBullBillService.GetBullBillBaseInfoResponse other) {
         if (other == com.texaspoker.moment.TexasPokerBullBillService.GetBullBillBaseInfoResponse.getDefaultInstance()) return this;
-        if (other.hasIErrorCode()) {
-          setIErrorCode(other.getIErrorCode());
+        if (other.hasEErrCode()) {
+          setEErrCode(other.getEErrCode());
         }
         if (other.hasStBullBillBaseInfoNet()) {
           mergeStBullBillBaseInfoNet(other.getStBullBillBaseInfoNet());
@@ -4793,7 +4826,7 @@ public final class TexasPokerBullBillService {
       }
 
       public final boolean isInitialized() {
-        if (!hasIErrorCode()) {
+        if (!hasEErrCode()) {
           
           return false;
         }
@@ -4825,50 +4858,53 @@ public final class TexasPokerBullBillService {
       }
       private int bitField0_;
 
-      private int iErrorCode_ ;
+      private com.texaspoker.moment.TexasPokerCommon.ERROR_CODE_TYPE eErrCode_ = com.texaspoker.moment.TexasPokerCommon.ERROR_CODE_TYPE.ERROR_CODE_TYPE_SUCCESS;
       /**
-       * <code>required int32 iErrorCode = 1;</code>
+       * <code>required .texaspoker.ERROR_CODE_TYPE eErrCode = 1;</code>
        *
        * <pre>
-       * 内部唯一标识，未注册填0
+       * 错误码
        * </pre>
        */
-      public boolean hasIErrorCode() {
+      public boolean hasEErrCode() {
         return ((bitField0_ & 0x00000001) == 0x00000001);
       }
       /**
-       * <code>required int32 iErrorCode = 1;</code>
+       * <code>required .texaspoker.ERROR_CODE_TYPE eErrCode = 1;</code>
        *
        * <pre>
-       * 内部唯一标识，未注册填0
+       * 错误码
        * </pre>
        */
-      public int getIErrorCode() {
-        return iErrorCode_;
+      public com.texaspoker.moment.TexasPokerCommon.ERROR_CODE_TYPE getEErrCode() {
+        return eErrCode_;
       }
       /**
-       * <code>required int32 iErrorCode = 1;</code>
+       * <code>required .texaspoker.ERROR_CODE_TYPE eErrCode = 1;</code>
        *
        * <pre>
-       * 内部唯一标识，未注册填0
+       * 错误码
        * </pre>
        */
-      public Builder setIErrorCode(int value) {
+      public Builder setEErrCode(com.texaspoker.moment.TexasPokerCommon.ERROR_CODE_TYPE value) {
+        if (value == null) {
+          throw new NullPointerException();
+        }
         bitField0_ |= 0x00000001;
-        iErrorCode_ = value;
+        eErrCode_ = value;
         onChanged();
         return this;
       }
       /**
-       * <code>required int32 iErrorCode = 1;</code>
+       * <code>required .texaspoker.ERROR_CODE_TYPE eErrCode = 1;</code>
        *
        * <pre>
-       * 内部唯一标识，未注册填0
+       * 错误码
        * </pre>
        */
-      public Builder clearIErrorCode() {
+      public Builder clearEErrCode() {
         bitField0_ = (bitField0_ & ~0x00000001);
-        iErrorCode_ = 0;
+        eErrCode_ = com.texaspoker.moment.TexasPokerCommon.ERROR_CODE_TYPE.ERROR_CODE_TYPE_SUCCESS;
         onChanged();
         return this;
       }
@@ -5865,21 +5901,21 @@ public final class TexasPokerBullBillService {
       com.google.protobuf.MessageOrBuilder {
 
     /**
-     * <code>required int32 iErrorCode = 1;</code>
+     * <code>required .texaspoker.ERROR_CODE_TYPE eErrCode = 1;</code>
      *
      * <pre>
-     * 内部唯一标识，未注册填0
+     * 错误码
      * </pre>
      */
-    boolean hasIErrorCode();
+    boolean hasEErrCode();
     /**
-     * <code>required int32 iErrorCode = 1;</code>
+     * <code>required .texaspoker.ERROR_CODE_TYPE eErrCode = 1;</code>
      *
      * <pre>
-     * 内部唯一标识，未注册填0
+     * 错误码
      * </pre>
      */
-    int getIErrorCode();
+    com.texaspoker.moment.TexasPokerCommon.ERROR_CODE_TYPE getEErrCode();
   }
   /**
    * Protobuf type {@code texaspoker.CreateBullBillInfoResponse}
@@ -5934,8 +5970,14 @@ public final class TexasPokerBullBillService {
               break;
             }
             case 8: {
-              bitField0_ |= 0x00000001;
-              iErrorCode_ = input.readInt32();
+              int rawValue = input.readEnum();
+              com.texaspoker.moment.TexasPokerCommon.ERROR_CODE_TYPE value = com.texaspoker.moment.TexasPokerCommon.ERROR_CODE_TYPE.valueOf(rawValue);
+              if (value == null) {
+                unknownFields.mergeVarintField(1, rawValue);
+              } else {
+                bitField0_ |= 0x00000001;
+                eErrCode_ = value;
+              }
               break;
             }
           }
@@ -5978,31 +6020,31 @@ public final class TexasPokerBullBillService {
     }
 
     private int bitField0_;
-    public static final int IERRORCODE_FIELD_NUMBER = 1;
-    private int iErrorCode_;
+    public static final int EERRCODE_FIELD_NUMBER = 1;
+    private com.texaspoker.moment.TexasPokerCommon.ERROR_CODE_TYPE eErrCode_;
     /**
-     * <code>required int32 iErrorCode = 1;</code>
+     * <code>required .texaspoker.ERROR_CODE_TYPE eErrCode = 1;</code>
      *
      * <pre>
-     * 内部唯一标识，未注册填0
+     * 错误码
      * </pre>
      */
-    public boolean hasIErrorCode() {
+    public boolean hasEErrCode() {
       return ((bitField0_ & 0x00000001) == 0x00000001);
     }
     /**
-     * <code>required int32 iErrorCode = 1;</code>
+     * <code>required .texaspoker.ERROR_CODE_TYPE eErrCode = 1;</code>
      *
      * <pre>
-     * 内部唯一标识，未注册填0
+     * 错误码
      * </pre>
      */
-    public int getIErrorCode() {
-      return iErrorCode_;
+    public com.texaspoker.moment.TexasPokerCommon.ERROR_CODE_TYPE getEErrCode() {
+      return eErrCode_;
     }
 
     private void initFields() {
-      iErrorCode_ = 0;
+      eErrCode_ = com.texaspoker.moment.TexasPokerCommon.ERROR_CODE_TYPE.ERROR_CODE_TYPE_SUCCESS;
     }
     private byte memoizedIsInitialized = -1;
     public final boolean isInitialized() {
@@ -6010,7 +6052,7 @@ public final class TexasPokerBullBillService {
       if (isInitialized == 1) return true;
       if (isInitialized == 0) return false;
 
-      if (!hasIErrorCode()) {
+      if (!hasEErrCode()) {
         memoizedIsInitialized = 0;
         return false;
       }
@@ -6022,7 +6064,7 @@ public final class TexasPokerBullBillService {
                         throws java.io.IOException {
       getSerializedSize();
       if (((bitField0_ & 0x00000001) == 0x00000001)) {
-        output.writeInt32(1, iErrorCode_);
+        output.writeEnum(1, eErrCode_.getNumber());
       }
       getUnknownFields().writeTo(output);
     }
@@ -6035,7 +6077,7 @@ public final class TexasPokerBullBillService {
       size = 0;
       if (((bitField0_ & 0x00000001) == 0x00000001)) {
         size += com.google.protobuf.CodedOutputStream
-          .computeInt32Size(1, iErrorCode_);
+          .computeEnumSize(1, eErrCode_.getNumber());
       }
       size += getUnknownFields().getSerializedSize();
       memoizedSerializedSize = size;
@@ -6154,7 +6196,7 @@ public final class TexasPokerBullBillService {
 
       public Builder clear() {
         super.clear();
-        iErrorCode_ = 0;
+        eErrCode_ = com.texaspoker.moment.TexasPokerCommon.ERROR_CODE_TYPE.ERROR_CODE_TYPE_SUCCESS;
         bitField0_ = (bitField0_ & ~0x00000001);
         return this;
       }
@@ -6187,7 +6229,7 @@ public final class TexasPokerBullBillService {
         if (((from_bitField0_ & 0x00000001) == 0x00000001)) {
           to_bitField0_ |= 0x00000001;
         }
-        result.iErrorCode_ = iErrorCode_;
+        result.eErrCode_ = eErrCode_;
         result.bitField0_ = to_bitField0_;
         onBuilt();
         return result;
@@ -6204,15 +6246,15 @@ public final class TexasPokerBullBillService {
 
       public Builder mergeFrom(com.texaspoker.moment.TexasPokerBullBillService.CreateBullBillInfoResponse other) {
         if (other == com.texaspoker.moment.TexasPokerBullBillService.CreateBullBillInfoResponse.getDefaultInstance()) return this;
-        if (other.hasIErrorCode()) {
-          setIErrorCode(other.getIErrorCode());
+        if (other.hasEErrCode()) {
+          setEErrCode(other.getEErrCode());
         }
         this.mergeUnknownFields(other.getUnknownFields());
         return this;
       }
 
       public final boolean isInitialized() {
-        if (!hasIErrorCode()) {
+        if (!hasEErrCode()) {
           
           return false;
         }
@@ -6238,50 +6280,53 @@ public final class TexasPokerBullBillService {
       }
       private int bitField0_;
 
-      private int iErrorCode_ ;
+      private com.texaspoker.moment.TexasPokerCommon.ERROR_CODE_TYPE eErrCode_ = com.texaspoker.moment.TexasPokerCommon.ERROR_CODE_TYPE.ERROR_CODE_TYPE_SUCCESS;
       /**
-       * <code>required int32 iErrorCode = 1;</code>
+       * <code>required .texaspoker.ERROR_CODE_TYPE eErrCode = 1;</code>
        *
        * <pre>
-       * 内部唯一标识，未注册填0
+       * 错误码
        * </pre>
        */
-      public boolean hasIErrorCode() {
+      public boolean hasEErrCode() {
         return ((bitField0_ & 0x00000001) == 0x00000001);
       }
       /**
-       * <code>required int32 iErrorCode = 1;</code>
+       * <code>required .texaspoker.ERROR_CODE_TYPE eErrCode = 1;</code>
        *
        * <pre>
-       * 内部唯一标识，未注册填0
+       * 错误码
        * </pre>
        */
-      public int getIErrorCode() {
-        return iErrorCode_;
+      public com.texaspoker.moment.TexasPokerCommon.ERROR_CODE_TYPE getEErrCode() {
+        return eErrCode_;
       }
       /**
-       * <code>required int32 iErrorCode = 1;</code>
+       * <code>required .texaspoker.ERROR_CODE_TYPE eErrCode = 1;</code>
        *
        * <pre>
-       * 内部唯一标识，未注册填0
+       * 错误码
        * </pre>
        */
-      public Builder setIErrorCode(int value) {
+      public Builder setEErrCode(com.texaspoker.moment.TexasPokerCommon.ERROR_CODE_TYPE value) {
+        if (value == null) {
+          throw new NullPointerException();
+        }
         bitField0_ |= 0x00000001;
-        iErrorCode_ = value;
+        eErrCode_ = value;
         onChanged();
         return this;
       }
       /**
-       * <code>required int32 iErrorCode = 1;</code>
+       * <code>required .texaspoker.ERROR_CODE_TYPE eErrCode = 1;</code>
        *
        * <pre>
-       * 内部唯一标识，未注册填0
+       * 错误码
        * </pre>
        */
-      public Builder clearIErrorCode() {
+      public Builder clearEErrCode() {
         bitField0_ = (bitField0_ & ~0x00000001);
-        iErrorCode_ = 0;
+        eErrCode_ = com.texaspoker.moment.TexasPokerCommon.ERROR_CODE_TYPE.ERROR_CODE_TYPE_SUCCESS;
         onChanged();
         return this;
       }
@@ -7314,21 +7359,21 @@ public final class TexasPokerBullBillService {
       com.google.protobuf.MessageOrBuilder {
 
     /**
-     * <code>required int32 iErrorCode = 1;</code>
+     * <code>required .texaspoker.ERROR_CODE_TYPE eErrCode = 1;</code>
      *
      * <pre>
-     *内部唯一标识，未注册填0
+     * 错误码
      * </pre>
      */
-    boolean hasIErrorCode();
+    boolean hasEErrCode();
     /**
-     * <code>required int32 iErrorCode = 1;</code>
+     * <code>required .texaspoker.ERROR_CODE_TYPE eErrCode = 1;</code>
      *
      * <pre>
-     *内部唯一标识，未注册填0
+     * 错误码
      * </pre>
      */
-    int getIErrorCode();
+    com.texaspoker.moment.TexasPokerCommon.ERROR_CODE_TYPE getEErrCode();
   }
   /**
    * Protobuf type {@code texaspoker.BuyStackInBullRoomResponse}
@@ -7383,8 +7428,14 @@ public final class TexasPokerBullBillService {
               break;
             }
             case 8: {
-              bitField0_ |= 0x00000001;
-              iErrorCode_ = input.readInt32();
+              int rawValue = input.readEnum();
+              com.texaspoker.moment.TexasPokerCommon.ERROR_CODE_TYPE value = com.texaspoker.moment.TexasPokerCommon.ERROR_CODE_TYPE.valueOf(rawValue);
+              if (value == null) {
+                unknownFields.mergeVarintField(1, rawValue);
+              } else {
+                bitField0_ |= 0x00000001;
+                eErrCode_ = value;
+              }
               break;
             }
           }
@@ -7427,31 +7478,31 @@ public final class TexasPokerBullBillService {
     }
 
     private int bitField0_;
-    public static final int IERRORCODE_FIELD_NUMBER = 1;
-    private int iErrorCode_;
+    public static final int EERRCODE_FIELD_NUMBER = 1;
+    private com.texaspoker.moment.TexasPokerCommon.ERROR_CODE_TYPE eErrCode_;
     /**
-     * <code>required int32 iErrorCode = 1;</code>
+     * <code>required .texaspoker.ERROR_CODE_TYPE eErrCode = 1;</code>
      *
      * <pre>
-     *内部唯一标识，未注册填0
+     * 错误码
      * </pre>
      */
-    public boolean hasIErrorCode() {
+    public boolean hasEErrCode() {
       return ((bitField0_ & 0x00000001) == 0x00000001);
     }
     /**
-     * <code>required int32 iErrorCode = 1;</code>
+     * <code>required .texaspoker.ERROR_CODE_TYPE eErrCode = 1;</code>
      *
      * <pre>
-     *内部唯一标识，未注册填0
+     * 错误码
      * </pre>
      */
-    public int getIErrorCode() {
-      return iErrorCode_;
+    public com.texaspoker.moment.TexasPokerCommon.ERROR_CODE_TYPE getEErrCode() {
+      return eErrCode_;
     }
 
     private void initFields() {
-      iErrorCode_ = 0;
+      eErrCode_ = com.texaspoker.moment.TexasPokerCommon.ERROR_CODE_TYPE.ERROR_CODE_TYPE_SUCCESS;
     }
     private byte memoizedIsInitialized = -1;
     public final boolean isInitialized() {
@@ -7459,7 +7510,7 @@ public final class TexasPokerBullBillService {
       if (isInitialized == 1) return true;
       if (isInitialized == 0) return false;
 
-      if (!hasIErrorCode()) {
+      if (!hasEErrCode()) {
         memoizedIsInitialized = 0;
         return false;
       }
@@ -7471,7 +7522,7 @@ public final class TexasPokerBullBillService {
                         throws java.io.IOException {
       getSerializedSize();
       if (((bitField0_ & 0x00000001) == 0x00000001)) {
-        output.writeInt32(1, iErrorCode_);
+        output.writeEnum(1, eErrCode_.getNumber());
       }
       getUnknownFields().writeTo(output);
     }
@@ -7484,7 +7535,7 @@ public final class TexasPokerBullBillService {
       size = 0;
       if (((bitField0_ & 0x00000001) == 0x00000001)) {
         size += com.google.protobuf.CodedOutputStream
-          .computeInt32Size(1, iErrorCode_);
+          .computeEnumSize(1, eErrCode_.getNumber());
       }
       size += getUnknownFields().getSerializedSize();
       memoizedSerializedSize = size;
@@ -7603,7 +7654,7 @@ public final class TexasPokerBullBillService {
 
       public Builder clear() {
         super.clear();
-        iErrorCode_ = 0;
+        eErrCode_ = com.texaspoker.moment.TexasPokerCommon.ERROR_CODE_TYPE.ERROR_CODE_TYPE_SUCCESS;
         bitField0_ = (bitField0_ & ~0x00000001);
         return this;
       }
@@ -7636,7 +7687,7 @@ public final class TexasPokerBullBillService {
         if (((from_bitField0_ & 0x00000001) == 0x00000001)) {
           to_bitField0_ |= 0x00000001;
         }
-        result.iErrorCode_ = iErrorCode_;
+        result.eErrCode_ = eErrCode_;
         result.bitField0_ = to_bitField0_;
         onBuilt();
         return result;
@@ -7653,15 +7704,15 @@ public final class TexasPokerBullBillService {
 
       public Builder mergeFrom(com.texaspoker.moment.TexasPokerBullBillService.BuyStackInBullRoomResponse other) {
         if (other == com.texaspoker.moment.TexasPokerBullBillService.BuyStackInBullRoomResponse.getDefaultInstance()) return this;
-        if (other.hasIErrorCode()) {
-          setIErrorCode(other.getIErrorCode());
+        if (other.hasEErrCode()) {
+          setEErrCode(other.getEErrCode());
         }
         this.mergeUnknownFields(other.getUnknownFields());
         return this;
       }
 
       public final boolean isInitialized() {
-        if (!hasIErrorCode()) {
+        if (!hasEErrCode()) {
           
           return false;
         }
@@ -7687,50 +7738,53 @@ public final class TexasPokerBullBillService {
       }
       private int bitField0_;
 
-      private int iErrorCode_ ;
+      private com.texaspoker.moment.TexasPokerCommon.ERROR_CODE_TYPE eErrCode_ = com.texaspoker.moment.TexasPokerCommon.ERROR_CODE_TYPE.ERROR_CODE_TYPE_SUCCESS;
       /**
-       * <code>required int32 iErrorCode = 1;</code>
+       * <code>required .texaspoker.ERROR_CODE_TYPE eErrCode = 1;</code>
        *
        * <pre>
-       *内部唯一标识，未注册填0
+       * 错误码
        * </pre>
        */
-      public boolean hasIErrorCode() {
+      public boolean hasEErrCode() {
         return ((bitField0_ & 0x00000001) == 0x00000001);
       }
       /**
-       * <code>required int32 iErrorCode = 1;</code>
+       * <code>required .texaspoker.ERROR_CODE_TYPE eErrCode = 1;</code>
        *
        * <pre>
-       *内部唯一标识，未注册填0
+       * 错误码
        * </pre>
        */
-      public int getIErrorCode() {
-        return iErrorCode_;
+      public com.texaspoker.moment.TexasPokerCommon.ERROR_CODE_TYPE getEErrCode() {
+        return eErrCode_;
       }
       /**
-       * <code>required int32 iErrorCode = 1;</code>
+       * <code>required .texaspoker.ERROR_CODE_TYPE eErrCode = 1;</code>
        *
        * <pre>
-       *内部唯一标识，未注册填0
+       * 错误码
        * </pre>
        */
-      public Builder setIErrorCode(int value) {
+      public Builder setEErrCode(com.texaspoker.moment.TexasPokerCommon.ERROR_CODE_TYPE value) {
+        if (value == null) {
+          throw new NullPointerException();
+        }
         bitField0_ |= 0x00000001;
-        iErrorCode_ = value;
+        eErrCode_ = value;
         onChanged();
         return this;
       }
       /**
-       * <code>required int32 iErrorCode = 1;</code>
+       * <code>required .texaspoker.ERROR_CODE_TYPE eErrCode = 1;</code>
        *
        * <pre>
-       *内部唯一标识，未注册填0
+       * 错误码
        * </pre>
        */
-      public Builder clearIErrorCode() {
+      public Builder clearEErrCode() {
         bitField0_ = (bitField0_ & ~0x00000001);
-        iErrorCode_ = 0;
+        eErrCode_ = com.texaspoker.moment.TexasPokerCommon.ERROR_CODE_TYPE.ERROR_CODE_TYPE_SUCCESS;
         onChanged();
         return this;
       }
@@ -8336,21 +8390,21 @@ public final class TexasPokerBullBillService {
       com.google.protobuf.MessageOrBuilder {
 
     /**
-     * <code>required int32 iErrorCode = 1;</code>
+     * <code>required .texaspoker.ERROR_CODE_TYPE eErrCode = 1;</code>
      *
      * <pre>
-     *内部唯一标识，未注册填0
+     * 错误码
      * </pre>
      */
-    boolean hasIErrorCode();
+    boolean hasEErrCode();
     /**
-     * <code>required int32 iErrorCode = 1;</code>
+     * <code>required .texaspoker.ERROR_CODE_TYPE eErrCode = 1;</code>
      *
      * <pre>
-     *内部唯一标识，未注册填0
+     * 错误码
      * </pre>
      */
-    int getIErrorCode();
+    com.texaspoker.moment.TexasPokerCommon.ERROR_CODE_TYPE getEErrCode();
   }
   /**
    * Protobuf type {@code texaspoker.SetFinalStacksInBullRoomResponse}
@@ -8405,8 +8459,14 @@ public final class TexasPokerBullBillService {
               break;
             }
             case 8: {
-              bitField0_ |= 0x00000001;
-              iErrorCode_ = input.readInt32();
+              int rawValue = input.readEnum();
+              com.texaspoker.moment.TexasPokerCommon.ERROR_CODE_TYPE value = com.texaspoker.moment.TexasPokerCommon.ERROR_CODE_TYPE.valueOf(rawValue);
+              if (value == null) {
+                unknownFields.mergeVarintField(1, rawValue);
+              } else {
+                bitField0_ |= 0x00000001;
+                eErrCode_ = value;
+              }
               break;
             }
           }
@@ -8449,31 +8509,31 @@ public final class TexasPokerBullBillService {
     }
 
     private int bitField0_;
-    public static final int IERRORCODE_FIELD_NUMBER = 1;
-    private int iErrorCode_;
+    public static final int EERRCODE_FIELD_NUMBER = 1;
+    private com.texaspoker.moment.TexasPokerCommon.ERROR_CODE_TYPE eErrCode_;
     /**
-     * <code>required int32 iErrorCode = 1;</code>
+     * <code>required .texaspoker.ERROR_CODE_TYPE eErrCode = 1;</code>
      *
      * <pre>
-     *内部唯一标识，未注册填0
+     * 错误码
      * </pre>
      */
-    public boolean hasIErrorCode() {
+    public boolean hasEErrCode() {
       return ((bitField0_ & 0x00000001) == 0x00000001);
     }
     /**
-     * <code>required int32 iErrorCode = 1;</code>
+     * <code>required .texaspoker.ERROR_CODE_TYPE eErrCode = 1;</code>
      *
      * <pre>
-     *内部唯一标识，未注册填0
+     * 错误码
      * </pre>
      */
-    public int getIErrorCode() {
-      return iErrorCode_;
+    public com.texaspoker.moment.TexasPokerCommon.ERROR_CODE_TYPE getEErrCode() {
+      return eErrCode_;
     }
 
     private void initFields() {
-      iErrorCode_ = 0;
+      eErrCode_ = com.texaspoker.moment.TexasPokerCommon.ERROR_CODE_TYPE.ERROR_CODE_TYPE_SUCCESS;
     }
     private byte memoizedIsInitialized = -1;
     public final boolean isInitialized() {
@@ -8481,7 +8541,7 @@ public final class TexasPokerBullBillService {
       if (isInitialized == 1) return true;
       if (isInitialized == 0) return false;
 
-      if (!hasIErrorCode()) {
+      if (!hasEErrCode()) {
         memoizedIsInitialized = 0;
         return false;
       }
@@ -8493,7 +8553,7 @@ public final class TexasPokerBullBillService {
                         throws java.io.IOException {
       getSerializedSize();
       if (((bitField0_ & 0x00000001) == 0x00000001)) {
-        output.writeInt32(1, iErrorCode_);
+        output.writeEnum(1, eErrCode_.getNumber());
       }
       getUnknownFields().writeTo(output);
     }
@@ -8506,7 +8566,7 @@ public final class TexasPokerBullBillService {
       size = 0;
       if (((bitField0_ & 0x00000001) == 0x00000001)) {
         size += com.google.protobuf.CodedOutputStream
-          .computeInt32Size(1, iErrorCode_);
+          .computeEnumSize(1, eErrCode_.getNumber());
       }
       size += getUnknownFields().getSerializedSize();
       memoizedSerializedSize = size;
@@ -8625,7 +8685,7 @@ public final class TexasPokerBullBillService {
 
       public Builder clear() {
         super.clear();
-        iErrorCode_ = 0;
+        eErrCode_ = com.texaspoker.moment.TexasPokerCommon.ERROR_CODE_TYPE.ERROR_CODE_TYPE_SUCCESS;
         bitField0_ = (bitField0_ & ~0x00000001);
         return this;
       }
@@ -8658,7 +8718,7 @@ public final class TexasPokerBullBillService {
         if (((from_bitField0_ & 0x00000001) == 0x00000001)) {
           to_bitField0_ |= 0x00000001;
         }
-        result.iErrorCode_ = iErrorCode_;
+        result.eErrCode_ = eErrCode_;
         result.bitField0_ = to_bitField0_;
         onBuilt();
         return result;
@@ -8675,15 +8735,15 @@ public final class TexasPokerBullBillService {
 
       public Builder mergeFrom(com.texaspoker.moment.TexasPokerBullBillService.SetFinalStacksInBullRoomResponse other) {
         if (other == com.texaspoker.moment.TexasPokerBullBillService.SetFinalStacksInBullRoomResponse.getDefaultInstance()) return this;
-        if (other.hasIErrorCode()) {
-          setIErrorCode(other.getIErrorCode());
+        if (other.hasEErrCode()) {
+          setEErrCode(other.getEErrCode());
         }
         this.mergeUnknownFields(other.getUnknownFields());
         return this;
       }
 
       public final boolean isInitialized() {
-        if (!hasIErrorCode()) {
+        if (!hasEErrCode()) {
           
           return false;
         }
@@ -8709,50 +8769,53 @@ public final class TexasPokerBullBillService {
       }
       private int bitField0_;
 
-      private int iErrorCode_ ;
+      private com.texaspoker.moment.TexasPokerCommon.ERROR_CODE_TYPE eErrCode_ = com.texaspoker.moment.TexasPokerCommon.ERROR_CODE_TYPE.ERROR_CODE_TYPE_SUCCESS;
       /**
-       * <code>required int32 iErrorCode = 1;</code>
+       * <code>required .texaspoker.ERROR_CODE_TYPE eErrCode = 1;</code>
        *
        * <pre>
-       *内部唯一标识，未注册填0
+       * 错误码
        * </pre>
        */
-      public boolean hasIErrorCode() {
+      public boolean hasEErrCode() {
         return ((bitField0_ & 0x00000001) == 0x00000001);
       }
       /**
-       * <code>required int32 iErrorCode = 1;</code>
+       * <code>required .texaspoker.ERROR_CODE_TYPE eErrCode = 1;</code>
        *
        * <pre>
-       *内部唯一标识，未注册填0
+       * 错误码
        * </pre>
        */
-      public int getIErrorCode() {
-        return iErrorCode_;
+      public com.texaspoker.moment.TexasPokerCommon.ERROR_CODE_TYPE getEErrCode() {
+        return eErrCode_;
       }
       /**
-       * <code>required int32 iErrorCode = 1;</code>
+       * <code>required .texaspoker.ERROR_CODE_TYPE eErrCode = 1;</code>
        *
        * <pre>
-       *内部唯一标识，未注册填0
+       * 错误码
        * </pre>
        */
-      public Builder setIErrorCode(int value) {
+      public Builder setEErrCode(com.texaspoker.moment.TexasPokerCommon.ERROR_CODE_TYPE value) {
+        if (value == null) {
+          throw new NullPointerException();
+        }
         bitField0_ |= 0x00000001;
-        iErrorCode_ = value;
+        eErrCode_ = value;
         onChanged();
         return this;
       }
       /**
-       * <code>required int32 iErrorCode = 1;</code>
+       * <code>required .texaspoker.ERROR_CODE_TYPE eErrCode = 1;</code>
        *
        * <pre>
-       *内部唯一标识，未注册填0
+       * 错误码
        * </pre>
        */
-      public Builder clearIErrorCode() {
+      public Builder clearEErrCode() {
         bitField0_ = (bitField0_ & ~0x00000001);
-        iErrorCode_ = 0;
+        eErrCode_ = com.texaspoker.moment.TexasPokerCommon.ERROR_CODE_TYPE.ERROR_CODE_TYPE_SUCCESS;
         onChanged();
         return this;
       }
@@ -9454,21 +9517,21 @@ public final class TexasPokerBullBillService {
       com.google.protobuf.MessageOrBuilder {
 
     /**
-     * <code>required int32 iErrorCode = 1;</code>
+     * <code>required .texaspoker.ERROR_CODE_TYPE eErrCode = 1;</code>
      *
      * <pre>
-     * 内部唯一标识，未注册填0
+     * 错误码
      * </pre>
      */
-    boolean hasIErrorCode();
+    boolean hasEErrCode();
     /**
-     * <code>required int32 iErrorCode = 1;</code>
+     * <code>required .texaspoker.ERROR_CODE_TYPE eErrCode = 1;</code>
      *
      * <pre>
-     * 内部唯一标识，未注册填0
+     * 错误码
      * </pre>
      */
-    int getIErrorCode();
+    com.texaspoker.moment.TexasPokerCommon.ERROR_CODE_TYPE getEErrCode();
   }
   /**
    * Protobuf type {@code texaspoker.SetBullGameOverTagResponse}
@@ -9523,8 +9586,14 @@ public final class TexasPokerBullBillService {
               break;
             }
             case 8: {
-              bitField0_ |= 0x00000001;
-              iErrorCode_ = input.readInt32();
+              int rawValue = input.readEnum();
+              com.texaspoker.moment.TexasPokerCommon.ERROR_CODE_TYPE value = com.texaspoker.moment.TexasPokerCommon.ERROR_CODE_TYPE.valueOf(rawValue);
+              if (value == null) {
+                unknownFields.mergeVarintField(1, rawValue);
+              } else {
+                bitField0_ |= 0x00000001;
+                eErrCode_ = value;
+              }
               break;
             }
           }
@@ -9567,31 +9636,31 @@ public final class TexasPokerBullBillService {
     }
 
     private int bitField0_;
-    public static final int IERRORCODE_FIELD_NUMBER = 1;
-    private int iErrorCode_;
+    public static final int EERRCODE_FIELD_NUMBER = 1;
+    private com.texaspoker.moment.TexasPokerCommon.ERROR_CODE_TYPE eErrCode_;
     /**
-     * <code>required int32 iErrorCode = 1;</code>
+     * <code>required .texaspoker.ERROR_CODE_TYPE eErrCode = 1;</code>
      *
      * <pre>
-     * 内部唯一标识，未注册填0
+     * 错误码
      * </pre>
      */
-    public boolean hasIErrorCode() {
+    public boolean hasEErrCode() {
       return ((bitField0_ & 0x00000001) == 0x00000001);
     }
     /**
-     * <code>required int32 iErrorCode = 1;</code>
+     * <code>required .texaspoker.ERROR_CODE_TYPE eErrCode = 1;</code>
      *
      * <pre>
-     * 内部唯一标识，未注册填0
+     * 错误码
      * </pre>
      */
-    public int getIErrorCode() {
-      return iErrorCode_;
+    public com.texaspoker.moment.TexasPokerCommon.ERROR_CODE_TYPE getEErrCode() {
+      return eErrCode_;
     }
 
     private void initFields() {
-      iErrorCode_ = 0;
+      eErrCode_ = com.texaspoker.moment.TexasPokerCommon.ERROR_CODE_TYPE.ERROR_CODE_TYPE_SUCCESS;
     }
     private byte memoizedIsInitialized = -1;
     public final boolean isInitialized() {
@@ -9599,7 +9668,7 @@ public final class TexasPokerBullBillService {
       if (isInitialized == 1) return true;
       if (isInitialized == 0) return false;
 
-      if (!hasIErrorCode()) {
+      if (!hasEErrCode()) {
         memoizedIsInitialized = 0;
         return false;
       }
@@ -9611,7 +9680,7 @@ public final class TexasPokerBullBillService {
                         throws java.io.IOException {
       getSerializedSize();
       if (((bitField0_ & 0x00000001) == 0x00000001)) {
-        output.writeInt32(1, iErrorCode_);
+        output.writeEnum(1, eErrCode_.getNumber());
       }
       getUnknownFields().writeTo(output);
     }
@@ -9624,7 +9693,7 @@ public final class TexasPokerBullBillService {
       size = 0;
       if (((bitField0_ & 0x00000001) == 0x00000001)) {
         size += com.google.protobuf.CodedOutputStream
-          .computeInt32Size(1, iErrorCode_);
+          .computeEnumSize(1, eErrCode_.getNumber());
       }
       size += getUnknownFields().getSerializedSize();
       memoizedSerializedSize = size;
@@ -9743,7 +9812,7 @@ public final class TexasPokerBullBillService {
 
       public Builder clear() {
         super.clear();
-        iErrorCode_ = 0;
+        eErrCode_ = com.texaspoker.moment.TexasPokerCommon.ERROR_CODE_TYPE.ERROR_CODE_TYPE_SUCCESS;
         bitField0_ = (bitField0_ & ~0x00000001);
         return this;
       }
@@ -9776,7 +9845,7 @@ public final class TexasPokerBullBillService {
         if (((from_bitField0_ & 0x00000001) == 0x00000001)) {
           to_bitField0_ |= 0x00000001;
         }
-        result.iErrorCode_ = iErrorCode_;
+        result.eErrCode_ = eErrCode_;
         result.bitField0_ = to_bitField0_;
         onBuilt();
         return result;
@@ -9793,15 +9862,15 @@ public final class TexasPokerBullBillService {
 
       public Builder mergeFrom(com.texaspoker.moment.TexasPokerBullBillService.SetBullGameOverTagResponse other) {
         if (other == com.texaspoker.moment.TexasPokerBullBillService.SetBullGameOverTagResponse.getDefaultInstance()) return this;
-        if (other.hasIErrorCode()) {
-          setIErrorCode(other.getIErrorCode());
+        if (other.hasEErrCode()) {
+          setEErrCode(other.getEErrCode());
         }
         this.mergeUnknownFields(other.getUnknownFields());
         return this;
       }
 
       public final boolean isInitialized() {
-        if (!hasIErrorCode()) {
+        if (!hasEErrCode()) {
           
           return false;
         }
@@ -9827,50 +9896,53 @@ public final class TexasPokerBullBillService {
       }
       private int bitField0_;
 
-      private int iErrorCode_ ;
+      private com.texaspoker.moment.TexasPokerCommon.ERROR_CODE_TYPE eErrCode_ = com.texaspoker.moment.TexasPokerCommon.ERROR_CODE_TYPE.ERROR_CODE_TYPE_SUCCESS;
       /**
-       * <code>required int32 iErrorCode = 1;</code>
+       * <code>required .texaspoker.ERROR_CODE_TYPE eErrCode = 1;</code>
        *
        * <pre>
-       * 内部唯一标识，未注册填0
+       * 错误码
        * </pre>
        */
-      public boolean hasIErrorCode() {
+      public boolean hasEErrCode() {
         return ((bitField0_ & 0x00000001) == 0x00000001);
       }
       /**
-       * <code>required int32 iErrorCode = 1;</code>
+       * <code>required .texaspoker.ERROR_CODE_TYPE eErrCode = 1;</code>
        *
        * <pre>
-       * 内部唯一标识，未注册填0
+       * 错误码
        * </pre>
        */
-      public int getIErrorCode() {
-        return iErrorCode_;
+      public com.texaspoker.moment.TexasPokerCommon.ERROR_CODE_TYPE getEErrCode() {
+        return eErrCode_;
       }
       /**
-       * <code>required int32 iErrorCode = 1;</code>
+       * <code>required .texaspoker.ERROR_CODE_TYPE eErrCode = 1;</code>
        *
        * <pre>
-       * 内部唯一标识，未注册填0
+       * 错误码
        * </pre>
        */
-      public Builder setIErrorCode(int value) {
+      public Builder setEErrCode(com.texaspoker.moment.TexasPokerCommon.ERROR_CODE_TYPE value) {
+        if (value == null) {
+          throw new NullPointerException();
+        }
         bitField0_ |= 0x00000001;
-        iErrorCode_ = value;
+        eErrCode_ = value;
         onChanged();
         return this;
       }
       /**
-       * <code>required int32 iErrorCode = 1;</code>
+       * <code>required .texaspoker.ERROR_CODE_TYPE eErrCode = 1;</code>
        *
        * <pre>
-       * 内部唯一标识，未注册填0
+       * 错误码
        * </pre>
        */
-      public Builder clearIErrorCode() {
+      public Builder clearEErrCode() {
         bitField0_ = (bitField0_ & ~0x00000001);
-        iErrorCode_ = 0;
+        eErrCode_ = com.texaspoker.moment.TexasPokerCommon.ERROR_CODE_TYPE.ERROR_CODE_TYPE_SUCCESS;
         onChanged();
         return this;
       }
@@ -10562,21 +10634,21 @@ public final class TexasPokerBullBillService {
       com.google.protobuf.MessageOrBuilder {
 
     /**
-     * <code>required int32 iErrorCode = 1;</code>
+     * <code>required .texaspoker.ERROR_CODE_TYPE eErrCode = 1;</code>
      *
      * <pre>
-     * 内部唯一标识，未注册填0
+     * 错误码
      * </pre>
      */
-    boolean hasIErrorCode();
+    boolean hasEErrCode();
     /**
-     * <code>required int32 iErrorCode = 1;</code>
+     * <code>required .texaspoker.ERROR_CODE_TYPE eErrCode = 1;</code>
      *
      * <pre>
-     * 内部唯一标识，未注册填0
+     * 错误码
      * </pre>
      */
-    int getIErrorCode();
+    com.texaspoker.moment.TexasPokerCommon.ERROR_CODE_TYPE getEErrCode();
 
     /**
      * <code>repeated int64 vBillIDs = 2;</code>
@@ -10656,8 +10728,14 @@ public final class TexasPokerBullBillService {
               break;
             }
             case 8: {
-              bitField0_ |= 0x00000001;
-              iErrorCode_ = input.readInt32();
+              int rawValue = input.readEnum();
+              com.texaspoker.moment.TexasPokerCommon.ERROR_CODE_TYPE value = com.texaspoker.moment.TexasPokerCommon.ERROR_CODE_TYPE.valueOf(rawValue);
+              if (value == null) {
+                unknownFields.mergeVarintField(1, rawValue);
+              } else {
+                bitField0_ |= 0x00000001;
+                eErrCode_ = value;
+              }
               break;
             }
             case 16: {
@@ -10724,27 +10802,27 @@ public final class TexasPokerBullBillService {
     }
 
     private int bitField0_;
-    public static final int IERRORCODE_FIELD_NUMBER = 1;
-    private int iErrorCode_;
+    public static final int EERRCODE_FIELD_NUMBER = 1;
+    private com.texaspoker.moment.TexasPokerCommon.ERROR_CODE_TYPE eErrCode_;
     /**
-     * <code>required int32 iErrorCode = 1;</code>
+     * <code>required .texaspoker.ERROR_CODE_TYPE eErrCode = 1;</code>
      *
      * <pre>
-     * 内部唯一标识，未注册填0
+     * 错误码
      * </pre>
      */
-    public boolean hasIErrorCode() {
+    public boolean hasEErrCode() {
       return ((bitField0_ & 0x00000001) == 0x00000001);
     }
     /**
-     * <code>required int32 iErrorCode = 1;</code>
+     * <code>required .texaspoker.ERROR_CODE_TYPE eErrCode = 1;</code>
      *
      * <pre>
-     * 内部唯一标识，未注册填0
+     * 错误码
      * </pre>
      */
-    public int getIErrorCode() {
-      return iErrorCode_;
+    public com.texaspoker.moment.TexasPokerCommon.ERROR_CODE_TYPE getEErrCode() {
+      return eErrCode_;
     }
 
     public static final int VBILLIDS_FIELD_NUMBER = 2;
@@ -10782,7 +10860,7 @@ public final class TexasPokerBullBillService {
     }
 
     private void initFields() {
-      iErrorCode_ = 0;
+      eErrCode_ = com.texaspoker.moment.TexasPokerCommon.ERROR_CODE_TYPE.ERROR_CODE_TYPE_SUCCESS;
       vBillIDs_ = java.util.Collections.emptyList();
     }
     private byte memoizedIsInitialized = -1;
@@ -10791,7 +10869,7 @@ public final class TexasPokerBullBillService {
       if (isInitialized == 1) return true;
       if (isInitialized == 0) return false;
 
-      if (!hasIErrorCode()) {
+      if (!hasEErrCode()) {
         memoizedIsInitialized = 0;
         return false;
       }
@@ -10803,7 +10881,7 @@ public final class TexasPokerBullBillService {
                         throws java.io.IOException {
       getSerializedSize();
       if (((bitField0_ & 0x00000001) == 0x00000001)) {
-        output.writeInt32(1, iErrorCode_);
+        output.writeEnum(1, eErrCode_.getNumber());
       }
       for (int i = 0; i < vBillIDs_.size(); i++) {
         output.writeInt64(2, vBillIDs_.get(i));
@@ -10819,7 +10897,7 @@ public final class TexasPokerBullBillService {
       size = 0;
       if (((bitField0_ & 0x00000001) == 0x00000001)) {
         size += com.google.protobuf.CodedOutputStream
-          .computeInt32Size(1, iErrorCode_);
+          .computeEnumSize(1, eErrCode_.getNumber());
       }
       {
         int dataSize = 0;
@@ -10947,7 +11025,7 @@ public final class TexasPokerBullBillService {
 
       public Builder clear() {
         super.clear();
-        iErrorCode_ = 0;
+        eErrCode_ = com.texaspoker.moment.TexasPokerCommon.ERROR_CODE_TYPE.ERROR_CODE_TYPE_SUCCESS;
         bitField0_ = (bitField0_ & ~0x00000001);
         vBillIDs_ = java.util.Collections.emptyList();
         bitField0_ = (bitField0_ & ~0x00000002);
@@ -10982,7 +11060,7 @@ public final class TexasPokerBullBillService {
         if (((from_bitField0_ & 0x00000001) == 0x00000001)) {
           to_bitField0_ |= 0x00000001;
         }
-        result.iErrorCode_ = iErrorCode_;
+        result.eErrCode_ = eErrCode_;
         if (((bitField0_ & 0x00000002) == 0x00000002)) {
           vBillIDs_ = java.util.Collections.unmodifiableList(vBillIDs_);
           bitField0_ = (bitField0_ & ~0x00000002);
@@ -11004,8 +11082,8 @@ public final class TexasPokerBullBillService {
 
       public Builder mergeFrom(com.texaspoker.moment.TexasPokerBullBillService.LoadBullBillIDsByUuidResponse other) {
         if (other == com.texaspoker.moment.TexasPokerBullBillService.LoadBullBillIDsByUuidResponse.getDefaultInstance()) return this;
-        if (other.hasIErrorCode()) {
-          setIErrorCode(other.getIErrorCode());
+        if (other.hasEErrCode()) {
+          setEErrCode(other.getEErrCode());
         }
         if (!other.vBillIDs_.isEmpty()) {
           if (vBillIDs_.isEmpty()) {
@@ -11022,7 +11100,7 @@ public final class TexasPokerBullBillService {
       }
 
       public final boolean isInitialized() {
-        if (!hasIErrorCode()) {
+        if (!hasEErrCode()) {
           
           return false;
         }
@@ -11048,50 +11126,53 @@ public final class TexasPokerBullBillService {
       }
       private int bitField0_;
 
-      private int iErrorCode_ ;
+      private com.texaspoker.moment.TexasPokerCommon.ERROR_CODE_TYPE eErrCode_ = com.texaspoker.moment.TexasPokerCommon.ERROR_CODE_TYPE.ERROR_CODE_TYPE_SUCCESS;
       /**
-       * <code>required int32 iErrorCode = 1;</code>
+       * <code>required .texaspoker.ERROR_CODE_TYPE eErrCode = 1;</code>
        *
        * <pre>
-       * 内部唯一标识，未注册填0
+       * 错误码
        * </pre>
        */
-      public boolean hasIErrorCode() {
+      public boolean hasEErrCode() {
         return ((bitField0_ & 0x00000001) == 0x00000001);
       }
       /**
-       * <code>required int32 iErrorCode = 1;</code>
+       * <code>required .texaspoker.ERROR_CODE_TYPE eErrCode = 1;</code>
        *
        * <pre>
-       * 内部唯一标识，未注册填0
+       * 错误码
        * </pre>
        */
-      public int getIErrorCode() {
-        return iErrorCode_;
+      public com.texaspoker.moment.TexasPokerCommon.ERROR_CODE_TYPE getEErrCode() {
+        return eErrCode_;
       }
       /**
-       * <code>required int32 iErrorCode = 1;</code>
+       * <code>required .texaspoker.ERROR_CODE_TYPE eErrCode = 1;</code>
        *
        * <pre>
-       * 内部唯一标识，未注册填0
+       * 错误码
        * </pre>
        */
-      public Builder setIErrorCode(int value) {
+      public Builder setEErrCode(com.texaspoker.moment.TexasPokerCommon.ERROR_CODE_TYPE value) {
+        if (value == null) {
+          throw new NullPointerException();
+        }
         bitField0_ |= 0x00000001;
-        iErrorCode_ = value;
+        eErrCode_ = value;
         onChanged();
         return this;
       }
       /**
-       * <code>required int32 iErrorCode = 1;</code>
+       * <code>required .texaspoker.ERROR_CODE_TYPE eErrCode = 1;</code>
        *
        * <pre>
-       * 内部唯一标识，未注册填0
+       * 错误码
        * </pre>
        */
-      public Builder clearIErrorCode() {
+      public Builder clearEErrCode() {
         bitField0_ = (bitField0_ & ~0x00000001);
-        iErrorCode_ = 0;
+        eErrCode_ = com.texaspoker.moment.TexasPokerCommon.ERROR_CODE_TYPE.ERROR_CODE_TYPE_SUCCESS;
         onChanged();
         return this;
       }
@@ -11651,21 +11732,21 @@ public final class TexasPokerBullBillService {
       com.google.protobuf.MessageOrBuilder {
 
     /**
-     * <code>required int32 iErrorCode = 1;</code>
+     * <code>required .texaspoker.ERROR_CODE_TYPE eErrCode = 1;</code>
      *
      * <pre>
-     * 内部唯一标识，未注册填0
+     * 错误码
      * </pre>
      */
-    boolean hasIErrorCode();
+    boolean hasEErrCode();
     /**
-     * <code>required int32 iErrorCode = 1;</code>
+     * <code>required .texaspoker.ERROR_CODE_TYPE eErrCode = 1;</code>
      *
      * <pre>
-     * 内部唯一标识，未注册填0
+     * 错误码
      * </pre>
      */
-    int getIErrorCode();
+    com.texaspoker.moment.TexasPokerCommon.ERROR_CODE_TYPE getEErrCode();
   }
   /**
    * Protobuf type {@code texaspoker.FinishBullGameRoomAndReturnResponse}
@@ -11720,8 +11801,14 @@ public final class TexasPokerBullBillService {
               break;
             }
             case 8: {
-              bitField0_ |= 0x00000001;
-              iErrorCode_ = input.readInt32();
+              int rawValue = input.readEnum();
+              com.texaspoker.moment.TexasPokerCommon.ERROR_CODE_TYPE value = com.texaspoker.moment.TexasPokerCommon.ERROR_CODE_TYPE.valueOf(rawValue);
+              if (value == null) {
+                unknownFields.mergeVarintField(1, rawValue);
+              } else {
+                bitField0_ |= 0x00000001;
+                eErrCode_ = value;
+              }
               break;
             }
           }
@@ -11764,31 +11851,31 @@ public final class TexasPokerBullBillService {
     }
 
     private int bitField0_;
-    public static final int IERRORCODE_FIELD_NUMBER = 1;
-    private int iErrorCode_;
+    public static final int EERRCODE_FIELD_NUMBER = 1;
+    private com.texaspoker.moment.TexasPokerCommon.ERROR_CODE_TYPE eErrCode_;
     /**
-     * <code>required int32 iErrorCode = 1;</code>
+     * <code>required .texaspoker.ERROR_CODE_TYPE eErrCode = 1;</code>
      *
      * <pre>
-     * 内部唯一标识，未注册填0
+     * 错误码
      * </pre>
      */
-    public boolean hasIErrorCode() {
+    public boolean hasEErrCode() {
       return ((bitField0_ & 0x00000001) == 0x00000001);
     }
     /**
-     * <code>required int32 iErrorCode = 1;</code>
+     * <code>required .texaspoker.ERROR_CODE_TYPE eErrCode = 1;</code>
      *
      * <pre>
-     * 内部唯一标识，未注册填0
+     * 错误码
      * </pre>
      */
-    public int getIErrorCode() {
-      return iErrorCode_;
+    public com.texaspoker.moment.TexasPokerCommon.ERROR_CODE_TYPE getEErrCode() {
+      return eErrCode_;
     }
 
     private void initFields() {
-      iErrorCode_ = 0;
+      eErrCode_ = com.texaspoker.moment.TexasPokerCommon.ERROR_CODE_TYPE.ERROR_CODE_TYPE_SUCCESS;
     }
     private byte memoizedIsInitialized = -1;
     public final boolean isInitialized() {
@@ -11796,7 +11883,7 @@ public final class TexasPokerBullBillService {
       if (isInitialized == 1) return true;
       if (isInitialized == 0) return false;
 
-      if (!hasIErrorCode()) {
+      if (!hasEErrCode()) {
         memoizedIsInitialized = 0;
         return false;
       }
@@ -11808,7 +11895,7 @@ public final class TexasPokerBullBillService {
                         throws java.io.IOException {
       getSerializedSize();
       if (((bitField0_ & 0x00000001) == 0x00000001)) {
-        output.writeInt32(1, iErrorCode_);
+        output.writeEnum(1, eErrCode_.getNumber());
       }
       getUnknownFields().writeTo(output);
     }
@@ -11821,7 +11908,7 @@ public final class TexasPokerBullBillService {
       size = 0;
       if (((bitField0_ & 0x00000001) == 0x00000001)) {
         size += com.google.protobuf.CodedOutputStream
-          .computeInt32Size(1, iErrorCode_);
+          .computeEnumSize(1, eErrCode_.getNumber());
       }
       size += getUnknownFields().getSerializedSize();
       memoizedSerializedSize = size;
@@ -11940,7 +12027,7 @@ public final class TexasPokerBullBillService {
 
       public Builder clear() {
         super.clear();
-        iErrorCode_ = 0;
+        eErrCode_ = com.texaspoker.moment.TexasPokerCommon.ERROR_CODE_TYPE.ERROR_CODE_TYPE_SUCCESS;
         bitField0_ = (bitField0_ & ~0x00000001);
         return this;
       }
@@ -11973,7 +12060,7 @@ public final class TexasPokerBullBillService {
         if (((from_bitField0_ & 0x00000001) == 0x00000001)) {
           to_bitField0_ |= 0x00000001;
         }
-        result.iErrorCode_ = iErrorCode_;
+        result.eErrCode_ = eErrCode_;
         result.bitField0_ = to_bitField0_;
         onBuilt();
         return result;
@@ -11990,15 +12077,15 @@ public final class TexasPokerBullBillService {
 
       public Builder mergeFrom(com.texaspoker.moment.TexasPokerBullBillService.FinishBullGameRoomAndReturnResponse other) {
         if (other == com.texaspoker.moment.TexasPokerBullBillService.FinishBullGameRoomAndReturnResponse.getDefaultInstance()) return this;
-        if (other.hasIErrorCode()) {
-          setIErrorCode(other.getIErrorCode());
+        if (other.hasEErrCode()) {
+          setEErrCode(other.getEErrCode());
         }
         this.mergeUnknownFields(other.getUnknownFields());
         return this;
       }
 
       public final boolean isInitialized() {
-        if (!hasIErrorCode()) {
+        if (!hasEErrCode()) {
           
           return false;
         }
@@ -12024,50 +12111,53 @@ public final class TexasPokerBullBillService {
       }
       private int bitField0_;
 
-      private int iErrorCode_ ;
+      private com.texaspoker.moment.TexasPokerCommon.ERROR_CODE_TYPE eErrCode_ = com.texaspoker.moment.TexasPokerCommon.ERROR_CODE_TYPE.ERROR_CODE_TYPE_SUCCESS;
       /**
-       * <code>required int32 iErrorCode = 1;</code>
+       * <code>required .texaspoker.ERROR_CODE_TYPE eErrCode = 1;</code>
        *
        * <pre>
-       * 内部唯一标识，未注册填0
+       * 错误码
        * </pre>
        */
-      public boolean hasIErrorCode() {
+      public boolean hasEErrCode() {
         return ((bitField0_ & 0x00000001) == 0x00000001);
       }
       /**
-       * <code>required int32 iErrorCode = 1;</code>
+       * <code>required .texaspoker.ERROR_CODE_TYPE eErrCode = 1;</code>
        *
        * <pre>
-       * 内部唯一标识，未注册填0
+       * 错误码
        * </pre>
        */
-      public int getIErrorCode() {
-        return iErrorCode_;
+      public com.texaspoker.moment.TexasPokerCommon.ERROR_CODE_TYPE getEErrCode() {
+        return eErrCode_;
       }
       /**
-       * <code>required int32 iErrorCode = 1;</code>
+       * <code>required .texaspoker.ERROR_CODE_TYPE eErrCode = 1;</code>
        *
        * <pre>
-       * 内部唯一标识，未注册填0
+       * 错误码
        * </pre>
        */
-      public Builder setIErrorCode(int value) {
+      public Builder setEErrCode(com.texaspoker.moment.TexasPokerCommon.ERROR_CODE_TYPE value) {
+        if (value == null) {
+          throw new NullPointerException();
+        }
         bitField0_ |= 0x00000001;
-        iErrorCode_ = value;
+        eErrCode_ = value;
         onChanged();
         return this;
       }
       /**
-       * <code>required int32 iErrorCode = 1;</code>
+       * <code>required .texaspoker.ERROR_CODE_TYPE eErrCode = 1;</code>
        *
        * <pre>
-       * 内部唯一标识，未注册填0
+       * 错误码
        * </pre>
        */
-      public Builder clearIErrorCode() {
+      public Builder clearEErrCode() {
         bitField0_ = (bitField0_ & ~0x00000001);
-        iErrorCode_ = 0;
+        eErrCode_ = com.texaspoker.moment.TexasPokerCommon.ERROR_CODE_TYPE.ERROR_CODE_TYPE_SUCCESS;
         onChanged();
         return this;
       }
@@ -12525,21 +12615,21 @@ public final class TexasPokerBullBillService {
       com.google.protobuf.MessageOrBuilder {
 
     /**
-     * <code>required int32 iErrorCode = 1;</code>
+     * <code>required .texaspoker.ERROR_CODE_TYPE eErrCode = 1;</code>
      *
      * <pre>
-     * 内部唯一标识，未注册填0
+     * 错误码
      * </pre>
      */
-    boolean hasIErrorCode();
+    boolean hasEErrCode();
     /**
-     * <code>required int32 iErrorCode = 1;</code>
+     * <code>required .texaspoker.ERROR_CODE_TYPE eErrCode = 1;</code>
      *
      * <pre>
-     * 内部唯一标识，未注册填0
+     * 错误码
      * </pre>
      */
-    int getIErrorCode();
+    com.texaspoker.moment.TexasPokerCommon.ERROR_CODE_TYPE getEErrCode();
 
     /**
      * <code>repeated int64 vUuids = 2;</code>
@@ -12619,8 +12709,14 @@ public final class TexasPokerBullBillService {
               break;
             }
             case 8: {
-              bitField0_ |= 0x00000001;
-              iErrorCode_ = input.readInt32();
+              int rawValue = input.readEnum();
+              com.texaspoker.moment.TexasPokerCommon.ERROR_CODE_TYPE value = com.texaspoker.moment.TexasPokerCommon.ERROR_CODE_TYPE.valueOf(rawValue);
+              if (value == null) {
+                unknownFields.mergeVarintField(1, rawValue);
+              } else {
+                bitField0_ |= 0x00000001;
+                eErrCode_ = value;
+              }
               break;
             }
             case 16: {
@@ -12687,27 +12783,27 @@ public final class TexasPokerBullBillService {
     }
 
     private int bitField0_;
-    public static final int IERRORCODE_FIELD_NUMBER = 1;
-    private int iErrorCode_;
+    public static final int EERRCODE_FIELD_NUMBER = 1;
+    private com.texaspoker.moment.TexasPokerCommon.ERROR_CODE_TYPE eErrCode_;
     /**
-     * <code>required int32 iErrorCode = 1;</code>
+     * <code>required .texaspoker.ERROR_CODE_TYPE eErrCode = 1;</code>
      *
      * <pre>
-     * 内部唯一标识，未注册填0
+     * 错误码
      * </pre>
      */
-    public boolean hasIErrorCode() {
+    public boolean hasEErrCode() {
       return ((bitField0_ & 0x00000001) == 0x00000001);
     }
     /**
-     * <code>required int32 iErrorCode = 1;</code>
+     * <code>required .texaspoker.ERROR_CODE_TYPE eErrCode = 1;</code>
      *
      * <pre>
-     * 内部唯一标识，未注册填0
+     * 错误码
      * </pre>
      */
-    public int getIErrorCode() {
-      return iErrorCode_;
+    public com.texaspoker.moment.TexasPokerCommon.ERROR_CODE_TYPE getEErrCode() {
+      return eErrCode_;
     }
 
     public static final int VUUIDS_FIELD_NUMBER = 2;
@@ -12745,7 +12841,7 @@ public final class TexasPokerBullBillService {
     }
 
     private void initFields() {
-      iErrorCode_ = 0;
+      eErrCode_ = com.texaspoker.moment.TexasPokerCommon.ERROR_CODE_TYPE.ERROR_CODE_TYPE_SUCCESS;
       vUuids_ = java.util.Collections.emptyList();
     }
     private byte memoizedIsInitialized = -1;
@@ -12754,7 +12850,7 @@ public final class TexasPokerBullBillService {
       if (isInitialized == 1) return true;
       if (isInitialized == 0) return false;
 
-      if (!hasIErrorCode()) {
+      if (!hasEErrCode()) {
         memoizedIsInitialized = 0;
         return false;
       }
@@ -12766,7 +12862,7 @@ public final class TexasPokerBullBillService {
                         throws java.io.IOException {
       getSerializedSize();
       if (((bitField0_ & 0x00000001) == 0x00000001)) {
-        output.writeInt32(1, iErrorCode_);
+        output.writeEnum(1, eErrCode_.getNumber());
       }
       for (int i = 0; i < vUuids_.size(); i++) {
         output.writeInt64(2, vUuids_.get(i));
@@ -12782,7 +12878,7 @@ public final class TexasPokerBullBillService {
       size = 0;
       if (((bitField0_ & 0x00000001) == 0x00000001)) {
         size += com.google.protobuf.CodedOutputStream
-          .computeInt32Size(1, iErrorCode_);
+          .computeEnumSize(1, eErrCode_.getNumber());
       }
       {
         int dataSize = 0;
@@ -12910,7 +13006,7 @@ public final class TexasPokerBullBillService {
 
       public Builder clear() {
         super.clear();
-        iErrorCode_ = 0;
+        eErrCode_ = com.texaspoker.moment.TexasPokerCommon.ERROR_CODE_TYPE.ERROR_CODE_TYPE_SUCCESS;
         bitField0_ = (bitField0_ & ~0x00000001);
         vUuids_ = java.util.Collections.emptyList();
         bitField0_ = (bitField0_ & ~0x00000002);
@@ -12945,7 +13041,7 @@ public final class TexasPokerBullBillService {
         if (((from_bitField0_ & 0x00000001) == 0x00000001)) {
           to_bitField0_ |= 0x00000001;
         }
-        result.iErrorCode_ = iErrorCode_;
+        result.eErrCode_ = eErrCode_;
         if (((bitField0_ & 0x00000002) == 0x00000002)) {
           vUuids_ = java.util.Collections.unmodifiableList(vUuids_);
           bitField0_ = (bitField0_ & ~0x00000002);
@@ -12967,8 +13063,8 @@ public final class TexasPokerBullBillService {
 
       public Builder mergeFrom(com.texaspoker.moment.TexasPokerBullBillService.GetAllPlayerUuidsByRoomIdResponse other) {
         if (other == com.texaspoker.moment.TexasPokerBullBillService.GetAllPlayerUuidsByRoomIdResponse.getDefaultInstance()) return this;
-        if (other.hasIErrorCode()) {
-          setIErrorCode(other.getIErrorCode());
+        if (other.hasEErrCode()) {
+          setEErrCode(other.getEErrCode());
         }
         if (!other.vUuids_.isEmpty()) {
           if (vUuids_.isEmpty()) {
@@ -12985,7 +13081,7 @@ public final class TexasPokerBullBillService {
       }
 
       public final boolean isInitialized() {
-        if (!hasIErrorCode()) {
+        if (!hasEErrCode()) {
           
           return false;
         }
@@ -13011,50 +13107,53 @@ public final class TexasPokerBullBillService {
       }
       private int bitField0_;
 
-      private int iErrorCode_ ;
+      private com.texaspoker.moment.TexasPokerCommon.ERROR_CODE_TYPE eErrCode_ = com.texaspoker.moment.TexasPokerCommon.ERROR_CODE_TYPE.ERROR_CODE_TYPE_SUCCESS;
       /**
-       * <code>required int32 iErrorCode = 1;</code>
+       * <code>required .texaspoker.ERROR_CODE_TYPE eErrCode = 1;</code>
        *
        * <pre>
-       * 内部唯一标识，未注册填0
+       * 错误码
        * </pre>
        */
-      public boolean hasIErrorCode() {
+      public boolean hasEErrCode() {
         return ((bitField0_ & 0x00000001) == 0x00000001);
       }
       /**
-       * <code>required int32 iErrorCode = 1;</code>
+       * <code>required .texaspoker.ERROR_CODE_TYPE eErrCode = 1;</code>
        *
        * <pre>
-       * 内部唯一标识，未注册填0
+       * 错误码
        * </pre>
        */
-      public int getIErrorCode() {
-        return iErrorCode_;
+      public com.texaspoker.moment.TexasPokerCommon.ERROR_CODE_TYPE getEErrCode() {
+        return eErrCode_;
       }
       /**
-       * <code>required int32 iErrorCode = 1;</code>
+       * <code>required .texaspoker.ERROR_CODE_TYPE eErrCode = 1;</code>
        *
        * <pre>
-       * 内部唯一标识，未注册填0
+       * 错误码
        * </pre>
        */
-      public Builder setIErrorCode(int value) {
+      public Builder setEErrCode(com.texaspoker.moment.TexasPokerCommon.ERROR_CODE_TYPE value) {
+        if (value == null) {
+          throw new NullPointerException();
+        }
         bitField0_ |= 0x00000001;
-        iErrorCode_ = value;
+        eErrCode_ = value;
         onChanged();
         return this;
       }
       /**
-       * <code>required int32 iErrorCode = 1;</code>
+       * <code>required .texaspoker.ERROR_CODE_TYPE eErrCode = 1;</code>
        *
        * <pre>
-       * 内部唯一标识，未注册填0
+       * 错误码
        * </pre>
        */
-      public Builder clearIErrorCode() {
+      public Builder clearEErrCode() {
         bitField0_ = (bitField0_ & ~0x00000001);
-        iErrorCode_ = 0;
+        eErrCode_ = com.texaspoker.moment.TexasPokerCommon.ERROR_CODE_TYPE.ERROR_CODE_TYPE_SUCCESS;
         onChanged();
         return this;
       }
@@ -14309,80 +14408,88 @@ public final class TexasPokerBullBillService {
       ".proto\022\ntexaspoker\032)client_proto/TexasPo" +
       "kerHttpBillBull.proto\032#client_proto/Texa" +
       "sPokerCommon.proto\"7\n\026GetBullRoomInfoReq" +
-      "uest\022\017\n\007lBillID\030\001 \002(\003\022\014\n\004uuid\030\002 \001(\003\"m\n\027G" +
-      "etBullRoomInfoResponse\022\022\n\niErrorCode\030\001 \002" +
-      "(\005\022>\n\025stBullBillBaseInfoNet\030\002 \001(\0132\037.texa" +
-      "spoker.BullBillBaseInfoNet\";\n\032GetBullRoo" +
-      "mBaseInfoRequest\022\014\n\004uuid\030\001 \002(\003\022\017\n\007lBillI" +
-      "D\030\002 \002(\003\"q\n\033GetBullRoomBaseInfoResponse\022\022",
-      "\n\niErrorCode\030\001 \002(\005\022>\n\025stBullBillBaseInfo" +
-      "Net\030\002 \001(\0132\037.texaspoker.BullBillBaseInfoN" +
-      "et\"7\n\026GetBullBillInfoRequest\022\017\n\007lBillID\030" +
-      "\001 \002(\003\022\014\n\004uuid\030\002 \001(\003\"m\n\027GetBullBillInfoRe" +
-      "sponse\022\022\n\niErrorCode\030\001 \002(\005\022>\n\025stBullBill" +
-      "BaseInfoNet\030\002 \001(\0132\037.texaspoker.BullBillB" +
-      "aseInfoNet\";\n\032GetBullBillBaseInfoRequest" +
-      "\022\014\n\004uuid\030\001 \002(\003\022\017\n\007lBillID\030\002 \002(\003\"q\n\033GetBu" +
-      "llBillBaseInfoResponse\022\022\n\niErrorCode\030\001 \002" +
-      "(\005\022>\n\025stBullBillBaseInfoNet\030\002 \001(\0132\037.texa",
-      "spoker.BullBillBaseInfoNet\"|\n\031CreateBull" +
-      "BillInfoRequest\022\014\n\004uuid\030\001 \002(\003\022\017\n\007lBillID" +
-      "\030\002 \002(\003\022@\n\026stBullGameRoomBaseInfo\030\003 \001(\0132 " +
-      ".texaspoker.BullGameRoomBaseInfo\"0\n\032Crea" +
-      "teBullBillInfoResponse\022\022\n\niErrorCode\030\001 \002" +
-      "(\005\"u\n\031BuyStackInBullRoomRequest\022\014\n\004uuid\030" +
-      "\001 \002(\003\022\017\n\007lBillID\030\002 \002(\003\022\025\n\rlChangeStacks\030" +
-      "\003 \002(\003\022\017\n\007lClubID\030\004 \002(\003\022\021\n\tsClubName\030\005 \002(" +
-      "\t\"0\n\032BuyStackInBullRoomResponse\022\022\n\niErro" +
-      "rCode\030\001 \002(\005\"Q\n\037SetFinalStacksInBullRoomR",
-      "equest\022\014\n\004uuid\030\001 \002(\003\022\017\n\007lBillID\030\002 \002(\003\022\017\n" +
-      "\007lStacks\030\003 \002(\003\"6\n SetFinalStacksInBullRo" +
-      "omResponse\022\022\n\niErrorCode\030\001 \002(\005\"V\n\031SetBul" +
-      "lGameOverTagRequest\022\017\n\007lBillID\030\001 \002(\003\022\021\n\t" +
-      "lMaxPoint\030\002 \002(\003\022\025\n\rlTotalgamenum\030\003 \002(\003\"0" +
-      "\n\032SetBullGameOverTagResponse\022\022\n\niErrorCo" +
-      "de\030\001 \002(\005\"a\n\034LoadBullBillIDsByUuidRequest" +
-      "\022\014\n\004uuid\030\001 \002(\003\022\023\n\013lNewestTime\030\002 \002(\003\022\r\n\005i" +
-      "Nums\030\003 \002(\005\022\017\n\007lClubID\030\004 \002(\003\"E\n\035LoadBullB" +
-      "illIDsByUuidResponse\022\022\n\niErrorCode\030\001 \002(\005",
-      "\022\020\n\010vBillIDs\030\002 \003(\003\"5\n\"FinishBullGameRoom" +
-      "AndReturnRequest\022\017\n\007lBillID\030\001 \002(\003\"9\n#Fin" +
-      "ishBullGameRoomAndReturnResponse\022\022\n\niErr" +
-      "orCode\030\001 \002(\005\"7\n GetAllPlayerUuidsByRoomI" +
-      "dRequest\022\023\n\013lBullRoomId\030\001 \002(\003\"G\n!GetAllP" +
-      "layerUuidsByRoomIdResponse\022\022\n\niErrorCode" +
-      "\030\001 \002(\005\022\016\n\006vUuids\030\002 \003(\0032\243\t\n\017BullBillServi" +
-      "ce\022Z\n\017getBullRoomInfo\022\".texaspoker.GetBu" +
-      "llRoomInfoRequest\032#.texaspoker.GetBullRo" +
-      "omInfoResponse\022f\n\023getBullRoomBaseInfo\022&.",
-      "texaspoker.GetBullRoomBaseInfoRequest\032\'." +
-      "texaspoker.GetBullRoomBaseInfoResponse\022Z" +
-      "\n\017getBullBillInfo\022\".texaspoker.GetBullBi" +
-      "llInfoRequest\032#.texaspoker.GetBullBillIn" +
-      "foResponse\022f\n\023getBullBillBaseInfo\022&.texa" +
-      "spoker.GetBullBillBaseInfoRequest\032\'.texa" +
-      "spoker.GetBullBillBaseInfoResponse\022c\n\022cr" +
-      "eateBullBillInfo\022%.texaspoker.CreateBull" +
-      "BillInfoRequest\032&.texaspoker.CreateBullB" +
-      "illInfoResponse\022c\n\022buyStackInBullRoom\022%.",
-      "texaspoker.BuyStackInBullRoomRequest\032&.t" +
-      "exaspoker.BuyStackInBullRoomResponse\022u\n\030" +
-      "setFinalStacksInBullRoom\022+.texaspoker.Se" +
-      "tFinalStacksInBullRoomRequest\032,.texaspok" +
-      "er.SetFinalStacksInBullRoomResponse\022~\n\033f" +
-      "inishBullGameRoomAndReturn\022..texaspoker." +
-      "FinishBullGameRoomAndReturnRequest\032/.tex" +
-      "aspoker.FinishBullGameRoomAndReturnRespo" +
-      "nse\022c\n\022setBullGameOverTag\022%.texaspoker.S" +
-      "etBullGameOverTagRequest\032&.texaspoker.Se",
-      "tBullGameOverTagResponse\022h\n\021loadBillIDsB" +
-      "yUuid\022(.texaspoker.LoadBullBillIDsByUuid" +
-      "Request\032).texaspoker.LoadBullBillIDsByUu" +
-      "idResponse\022x\n\031getAllPlayerUuidsByRoomId\022" +
-      ",.texaspoker.GetAllPlayerUuidsByRoomIdRe" +
-      "quest\032-.texaspoker.GetAllPlayerUuidsByRo" +
-      "omIdResponseB5\n\025com.texaspoker.momentB\031T" +
-      "exasPokerBullBillService\210\001\001"
+      "uest\022\017\n\007lBillID\030\001 \002(\003\022\014\n\004uuid\030\002 \001(\003\"\210\001\n\027" +
+      "GetBullRoomInfoResponse\022-\n\010eErrCode\030\001 \002(" +
+      "\0162\033.texaspoker.ERROR_CODE_TYPE\022>\n\025stBull" +
+      "BillBaseInfoNet\030\002 \001(\0132\037.texaspoker.BullB" +
+      "illBaseInfoNet\";\n\032GetBullRoomBaseInfoReq" +
+      "uest\022\014\n\004uuid\030\001 \002(\003\022\017\n\007lBillID\030\002 \002(\003\"\214\001\n\033",
+      "GetBullRoomBaseInfoResponse\022-\n\010eErrCode\030" +
+      "\001 \002(\0162\033.texaspoker.ERROR_CODE_TYPE\022>\n\025st" +
+      "BullBillBaseInfoNet\030\002 \001(\0132\037.texaspoker.B" +
+      "ullBillBaseInfoNet\"7\n\026GetBullBillInfoReq" +
+      "uest\022\017\n\007lBillID\030\001 \002(\003\022\014\n\004uuid\030\002 \001(\003\"\210\001\n\027" +
+      "GetBullBillInfoResponse\022-\n\010eErrCode\030\001 \002(" +
+      "\0162\033.texaspoker.ERROR_CODE_TYPE\022>\n\025stBull" +
+      "BillBaseInfoNet\030\002 \001(\0132\037.texaspoker.BullB" +
+      "illBaseInfoNet\";\n\032GetBullBillBaseInfoReq" +
+      "uest\022\014\n\004uuid\030\001 \002(\003\022\017\n\007lBillID\030\002 \002(\003\"\214\001\n\033",
+      "GetBullBillBaseInfoResponse\022-\n\010eErrCode\030" +
+      "\001 \002(\0162\033.texaspoker.ERROR_CODE_TYPE\022>\n\025st" +
+      "BullBillBaseInfoNet\030\002 \001(\0132\037.texaspoker.B" +
+      "ullBillBaseInfoNet\"|\n\031CreateBullBillInfo" +
+      "Request\022\014\n\004uuid\030\001 \002(\003\022\017\n\007lBillID\030\002 \002(\003\022@" +
+      "\n\026stBullGameRoomBaseInfo\030\003 \001(\0132 .texaspo" +
+      "ker.BullGameRoomBaseInfo\"K\n\032CreateBullBi" +
+      "llInfoResponse\022-\n\010eErrCode\030\001 \002(\0162\033.texas" +
+      "poker.ERROR_CODE_TYPE\"u\n\031BuyStackInBullR" +
+      "oomRequest\022\014\n\004uuid\030\001 \002(\003\022\017\n\007lBillID\030\002 \002(",
+      "\003\022\025\n\rlChangeStacks\030\003 \002(\003\022\017\n\007lClubID\030\004 \002(" +
+      "\003\022\021\n\tsClubName\030\005 \002(\t\"K\n\032BuyStackInBullRo" +
+      "omResponse\022-\n\010eErrCode\030\001 \002(\0162\033.texaspoke" +
+      "r.ERROR_CODE_TYPE\"Q\n\037SetFinalStacksInBul" +
+      "lRoomRequest\022\014\n\004uuid\030\001 \002(\003\022\017\n\007lBillID\030\002 " +
+      "\002(\003\022\017\n\007lStacks\030\003 \002(\003\"Q\n SetFinalStacksIn" +
+      "BullRoomResponse\022-\n\010eErrCode\030\001 \002(\0162\033.tex" +
+      "aspoker.ERROR_CODE_TYPE\"V\n\031SetBullGameOv" +
+      "erTagRequest\022\017\n\007lBillID\030\001 \002(\003\022\021\n\tlMaxPoi" +
+      "nt\030\002 \002(\003\022\025\n\rlTotalgamenum\030\003 \002(\003\"K\n\032SetBu",
+      "llGameOverTagResponse\022-\n\010eErrCode\030\001 \002(\0162" +
+      "\033.texaspoker.ERROR_CODE_TYPE\"a\n\034LoadBull" +
+      "BillIDsByUuidRequest\022\014\n\004uuid\030\001 \002(\003\022\023\n\013lN" +
+      "ewestTime\030\002 \002(\003\022\r\n\005iNums\030\003 \002(\005\022\017\n\007lClubI" +
+      "D\030\004 \002(\003\"`\n\035LoadBullBillIDsByUuidResponse" +
+      "\022-\n\010eErrCode\030\001 \002(\0162\033.texaspoker.ERROR_CO" +
+      "DE_TYPE\022\020\n\010vBillIDs\030\002 \003(\003\"5\n\"FinishBullG" +
+      "ameRoomAndReturnRequest\022\017\n\007lBillID\030\001 \002(\003" +
+      "\"T\n#FinishBullGameRoomAndReturnResponse\022" +
+      "-\n\010eErrCode\030\001 \002(\0162\033.texaspoker.ERROR_COD",
+      "E_TYPE\"7\n GetAllPlayerUuidsByRoomIdReque" +
+      "st\022\023\n\013lBullRoomId\030\001 \002(\003\"b\n!GetAllPlayerU" +
+      "uidsByRoomIdResponse\022-\n\010eErrCode\030\001 \002(\0162\033" +
+      ".texaspoker.ERROR_CODE_TYPE\022\016\n\006vUuids\030\002 " +
+      "\003(\0032\243\t\n\017BullBillService\022Z\n\017getBullRoomIn" +
+      "fo\022\".texaspoker.GetBullRoomInfoRequest\032#" +
+      ".texaspoker.GetBullRoomInfoResponse\022f\n\023g" +
+      "etBullRoomBaseInfo\022&.texaspoker.GetBullR" +
+      "oomBaseInfoRequest\032\'.texaspoker.GetBullR" +
+      "oomBaseInfoResponse\022Z\n\017getBullBillInfo\022\"",
+      ".texaspoker.GetBullBillInfoRequest\032#.tex" +
+      "aspoker.GetBullBillInfoResponse\022f\n\023getBu" +
+      "llBillBaseInfo\022&.texaspoker.GetBullBillB" +
+      "aseInfoRequest\032\'.texaspoker.GetBullBillB" +
+      "aseInfoResponse\022c\n\022createBullBillInfo\022%." +
+      "texaspoker.CreateBullBillInfoRequest\032&.t" +
+      "exaspoker.CreateBullBillInfoResponse\022c\n\022" +
+      "buyStackInBullRoom\022%.texaspoker.BuyStack" +
+      "InBullRoomRequest\032&.texaspoker.BuyStackI" +
+      "nBullRoomResponse\022u\n\030setFinalStacksInBul",
+      "lRoom\022+.texaspoker.SetFinalStacksInBullR" +
+      "oomRequest\032,.texaspoker.SetFinalStacksIn" +
+      "BullRoomResponse\022~\n\033finishBullGameRoomAn" +
+      "dReturn\022..texaspoker.FinishBullGameRoomA" +
+      "ndReturnRequest\032/.texaspoker.FinishBullG" +
+      "ameRoomAndReturnResponse\022c\n\022setBullGameO" +
+      "verTag\022%.texaspoker.SetBullGameOverTagRe" +
+      "quest\032&.texaspoker.SetBullGameOverTagRes" +
+      "ponse\022h\n\021loadBillIDsByUuid\022(.texaspoker." +
+      "LoadBullBillIDsByUuidRequest\032).texaspoke",
+      "r.LoadBullBillIDsByUuidResponse\022x\n\031getAl" +
+      "lPlayerUuidsByRoomId\022,.texaspoker.GetAll" +
+      "PlayerUuidsByRoomIdRequest\032-.texaspoker." +
+      "GetAllPlayerUuidsByRoomIdResponseB5\n\025com" +
+      ".texaspoker.momentB\031TexasPokerBullBillSe" +
+      "rvice\210\001\001"
     };
     com.google.protobuf.Descriptors.FileDescriptor.InternalDescriptorAssigner assigner =
         new com.google.protobuf.Descriptors.FileDescriptor.    InternalDescriptorAssigner() {
@@ -14409,7 +14516,7 @@ public final class TexasPokerBullBillService {
     internal_static_texaspoker_GetBullRoomInfoResponse_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_texaspoker_GetBullRoomInfoResponse_descriptor,
-        new java.lang.String[] { "IErrorCode", "StBullBillBaseInfoNet", });
+        new java.lang.String[] { "EErrCode", "StBullBillBaseInfoNet", });
     internal_static_texaspoker_GetBullRoomBaseInfoRequest_descriptor =
       getDescriptor().getMessageTypes().get(2);
     internal_static_texaspoker_GetBullRoomBaseInfoRequest_fieldAccessorTable = new
@@ -14421,7 +14528,7 @@ public final class TexasPokerBullBillService {
     internal_static_texaspoker_GetBullRoomBaseInfoResponse_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_texaspoker_GetBullRoomBaseInfoResponse_descriptor,
-        new java.lang.String[] { "IErrorCode", "StBullBillBaseInfoNet", });
+        new java.lang.String[] { "EErrCode", "StBullBillBaseInfoNet", });
     internal_static_texaspoker_GetBullBillInfoRequest_descriptor =
       getDescriptor().getMessageTypes().get(4);
     internal_static_texaspoker_GetBullBillInfoRequest_fieldAccessorTable = new
@@ -14433,7 +14540,7 @@ public final class TexasPokerBullBillService {
     internal_static_texaspoker_GetBullBillInfoResponse_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_texaspoker_GetBullBillInfoResponse_descriptor,
-        new java.lang.String[] { "IErrorCode", "StBullBillBaseInfoNet", });
+        new java.lang.String[] { "EErrCode", "StBullBillBaseInfoNet", });
     internal_static_texaspoker_GetBullBillBaseInfoRequest_descriptor =
       getDescriptor().getMessageTypes().get(6);
     internal_static_texaspoker_GetBullBillBaseInfoRequest_fieldAccessorTable = new
@@ -14445,7 +14552,7 @@ public final class TexasPokerBullBillService {
     internal_static_texaspoker_GetBullBillBaseInfoResponse_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_texaspoker_GetBullBillBaseInfoResponse_descriptor,
-        new java.lang.String[] { "IErrorCode", "StBullBillBaseInfoNet", });
+        new java.lang.String[] { "EErrCode", "StBullBillBaseInfoNet", });
     internal_static_texaspoker_CreateBullBillInfoRequest_descriptor =
       getDescriptor().getMessageTypes().get(8);
     internal_static_texaspoker_CreateBullBillInfoRequest_fieldAccessorTable = new
@@ -14457,7 +14564,7 @@ public final class TexasPokerBullBillService {
     internal_static_texaspoker_CreateBullBillInfoResponse_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_texaspoker_CreateBullBillInfoResponse_descriptor,
-        new java.lang.String[] { "IErrorCode", });
+        new java.lang.String[] { "EErrCode", });
     internal_static_texaspoker_BuyStackInBullRoomRequest_descriptor =
       getDescriptor().getMessageTypes().get(10);
     internal_static_texaspoker_BuyStackInBullRoomRequest_fieldAccessorTable = new
@@ -14469,7 +14576,7 @@ public final class TexasPokerBullBillService {
     internal_static_texaspoker_BuyStackInBullRoomResponse_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_texaspoker_BuyStackInBullRoomResponse_descriptor,
-        new java.lang.String[] { "IErrorCode", });
+        new java.lang.String[] { "EErrCode", });
     internal_static_texaspoker_SetFinalStacksInBullRoomRequest_descriptor =
       getDescriptor().getMessageTypes().get(12);
     internal_static_texaspoker_SetFinalStacksInBullRoomRequest_fieldAccessorTable = new
@@ -14481,7 +14588,7 @@ public final class TexasPokerBullBillService {
     internal_static_texaspoker_SetFinalStacksInBullRoomResponse_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_texaspoker_SetFinalStacksInBullRoomResponse_descriptor,
-        new java.lang.String[] { "IErrorCode", });
+        new java.lang.String[] { "EErrCode", });
     internal_static_texaspoker_SetBullGameOverTagRequest_descriptor =
       getDescriptor().getMessageTypes().get(14);
     internal_static_texaspoker_SetBullGameOverTagRequest_fieldAccessorTable = new
@@ -14493,7 +14600,7 @@ public final class TexasPokerBullBillService {
     internal_static_texaspoker_SetBullGameOverTagResponse_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_texaspoker_SetBullGameOverTagResponse_descriptor,
-        new java.lang.String[] { "IErrorCode", });
+        new java.lang.String[] { "EErrCode", });
     internal_static_texaspoker_LoadBullBillIDsByUuidRequest_descriptor =
       getDescriptor().getMessageTypes().get(16);
     internal_static_texaspoker_LoadBullBillIDsByUuidRequest_fieldAccessorTable = new
@@ -14505,7 +14612,7 @@ public final class TexasPokerBullBillService {
     internal_static_texaspoker_LoadBullBillIDsByUuidResponse_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_texaspoker_LoadBullBillIDsByUuidResponse_descriptor,
-        new java.lang.String[] { "IErrorCode", "VBillIDs", });
+        new java.lang.String[] { "EErrCode", "VBillIDs", });
     internal_static_texaspoker_FinishBullGameRoomAndReturnRequest_descriptor =
       getDescriptor().getMessageTypes().get(18);
     internal_static_texaspoker_FinishBullGameRoomAndReturnRequest_fieldAccessorTable = new
@@ -14517,7 +14624,7 @@ public final class TexasPokerBullBillService {
     internal_static_texaspoker_FinishBullGameRoomAndReturnResponse_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_texaspoker_FinishBullGameRoomAndReturnResponse_descriptor,
-        new java.lang.String[] { "IErrorCode", });
+        new java.lang.String[] { "EErrCode", });
     internal_static_texaspoker_GetAllPlayerUuidsByRoomIdRequest_descriptor =
       getDescriptor().getMessageTypes().get(20);
     internal_static_texaspoker_GetAllPlayerUuidsByRoomIdRequest_fieldAccessorTable = new
@@ -14529,7 +14636,7 @@ public final class TexasPokerBullBillService {
     internal_static_texaspoker_GetAllPlayerUuidsByRoomIdResponse_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_texaspoker_GetAllPlayerUuidsByRoomIdResponse_descriptor,
-        new java.lang.String[] { "IErrorCode", "VUuids", });
+        new java.lang.String[] { "EErrCode", "VUuids", });
     com.texaspoker.moment.TexasPokerHttpBillBull.getDescriptor();
     com.texaspoker.moment.TexasPokerCommon.getDescriptor();
   }
