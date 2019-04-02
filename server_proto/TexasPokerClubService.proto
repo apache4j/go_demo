@@ -1160,17 +1160,21 @@ message SetAgentRatioResponse{
 }
 
 
+
 message CreditLeagueChargeDetail{
     optional GAME_ROOM_TYPE eGameType= 1;                            //游戏类型 
     optional double  dRecord=2;                                      //战绩消耗 100倍
     optional double  dInsurance=3;                                   //保险消耗 100倍 
     optional double  dSeating=4;                                     //座位消耗 100倍
+    optional int32   iType = 5;                                      //0战绩抽水  1 底池抽水    
 }
+
 
 //超级联盟设置比例
 message SetCreditLeagueChargeRequest{
      required int64 lLeagueID= 1;
-     repeated CreditLeagueChargeDetail vDetail=2;                                
+     repeated CreditLeagueChargeDetail vDetail=2;   
+     optional int32   iType = 3;                                    //0战绩抽水  1 底池抽水                                
 }
 message SetCreditLeagueChargeResponse{
      required int32 iErrorCode = 1;                                 //错误码                                
@@ -1179,6 +1183,7 @@ message SetCreditLeagueChargeResponse{
 //获取超级联盟设置比例
 message GetCreditLeagueChargeRequest{
      required int64 lLeagueID= 1;
+     optional int32   iType = 2;                                     //0战绩抽水  1 底池抽水 
 }
 message GetCreditLeagueChargeResponse{
      required int32 iErrorCode = 1;                                 //错误码  
