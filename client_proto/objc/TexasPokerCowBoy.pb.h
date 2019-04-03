@@ -2156,20 +2156,24 @@ BOOL WIN_STATEIsValidValue(WIN_STATE value);
   BOOL hasUuid_:1;
   BOOL hasLGameRoomId_:1;
   BOOL hasLClubId_:1;
+  BOOL hasIChannel_:1;
   BOOL hasSClubName_:1;
   SInt64 uuid;
   SInt64 lGameRoomId;
   SInt64 lClubId;
+  SInt32 iChannel;
   NSString* sClubName;
 }
 - (BOOL) hasUuid;
 - (BOOL) hasLGameRoomId;
 - (BOOL) hasLClubId;
 - (BOOL) hasSClubName;
+- (BOOL) hasIChannel;
 @property (readonly) SInt64 uuid;
 @property (readonly) SInt64 lGameRoomId;
 @property (readonly) SInt64 lClubId;
 @property (readonly, strong) NSString* sClubName;
+@property (readonly) SInt32 iChannel;
 
 + (CSEnterCowBoyGameRoom*) defaultInstance;
 - (CSEnterCowBoyGameRoom*) defaultInstance;
@@ -2225,6 +2229,11 @@ BOOL WIN_STATEIsValidValue(WIN_STATE value);
 - (NSString*) sClubName;
 - (CSEnterCowBoyGameRoomBuilder*) setSClubName:(NSString*) value;
 - (CSEnterCowBoyGameRoomBuilder*) clearSClubName;
+
+- (BOOL) hasIChannel;
+- (SInt32) iChannel;
+- (CSEnterCowBoyGameRoomBuilder*) setIChannel:(SInt32) value;
+- (CSEnterCowBoyGameRoomBuilder*) clearIChannel;
 @end
 
 @interface SCEnterCowBoyGameRoomRsp : PBGeneratedMessage {

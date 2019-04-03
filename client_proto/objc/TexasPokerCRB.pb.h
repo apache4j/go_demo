@@ -1873,20 +1873,24 @@ BOOL CRB_GAME_ACT_TYPEIsValidValue(CRB_GAME_ACT_TYPE value);
   BOOL hasUuid_:1;
   BOOL hasLCrbGameRoomId_:1;
   BOOL hasLClubId_:1;
+  BOOL hasIChannel_:1;
   BOOL hasSClubName_:1;
   SInt64 uuid;
   SInt64 lCrbGameRoomId;
   SInt64 lClubId;
+  SInt32 iChannel;
   NSString* sClubName;
 }
 - (BOOL) hasUuid;
 - (BOOL) hasLCrbGameRoomId;
 - (BOOL) hasLClubId;
 - (BOOL) hasSClubName;
+- (BOOL) hasIChannel;
 @property (readonly) SInt64 uuid;
 @property (readonly) SInt64 lCrbGameRoomId;
 @property (readonly) SInt64 lClubId;
 @property (readonly, strong) NSString* sClubName;
+@property (readonly) SInt32 iChannel;
 
 + (CSEnterCrbGameRoom*) defaultInstance;
 - (CSEnterCrbGameRoom*) defaultInstance;
@@ -1942,6 +1946,11 @@ BOOL CRB_GAME_ACT_TYPEIsValidValue(CRB_GAME_ACT_TYPE value);
 - (NSString*) sClubName;
 - (CSEnterCrbGameRoomBuilder*) setSClubName:(NSString*) value;
 - (CSEnterCrbGameRoomBuilder*) clearSClubName;
+
+- (BOOL) hasIChannel;
+- (SInt32) iChannel;
+- (CSEnterCrbGameRoomBuilder*) setIChannel:(SInt32) value;
+- (CSEnterCrbGameRoomBuilder*) clearIChannel;
 @end
 
 @interface SCEnterCrbGameRoomRsp : PBGeneratedMessage {

@@ -261,6 +261,7 @@ message CSEnterOfcGameRoom {
     optional int64 lOfcGameRoomId = 2;                              // 房间 ID
     optional int64 lClubId = 3;                                     // 前端上传俱乐部 ID，用于下行携带
     optional string sClubName = 4;                                  // 前端上传俱乐部名称，用于下行携带
+    optional int32  iChannel=5;                                     // 默认0，1首页，2俱乐部内牌局列表，3俱乐部聊天页4快速局
 };
 
 message SCEnterOfcGameRoomRsp {

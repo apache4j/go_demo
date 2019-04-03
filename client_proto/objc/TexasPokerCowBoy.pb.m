@@ -5864,6 +5864,7 @@ static SCStartCowBoyGameRoomRsp* defaultSCStartCowBoyGameRoomRspInstance = nil;
 @property SInt64 lGameRoomId;
 @property SInt64 lClubId;
 @property (strong) NSString* sClubName;
+@property SInt32 iChannel;
 @end
 
 @implementation CSEnterCowBoyGameRoom
@@ -5896,12 +5897,20 @@ static SCStartCowBoyGameRoomRsp* defaultSCStartCowBoyGameRoomRspInstance = nil;
   hasSClubName_ = !!value_;
 }
 @synthesize sClubName;
+- (BOOL) hasIChannel {
+  return !!hasIChannel_;
+}
+- (void) setHasIChannel:(BOOL) value_ {
+  hasIChannel_ = !!value_;
+}
+@synthesize iChannel;
 - (id) init {
   if ((self = [super init])) {
     self.uuid = 0L;
     self.lGameRoomId = 0L;
     self.lClubId = 0L;
     self.sClubName = @"";
+    self.iChannel = 0;
   }
   return self;
 }
@@ -5939,6 +5948,9 @@ static CSEnterCowBoyGameRoom* defaultCSEnterCowBoyGameRoomInstance = nil;
   if (self.hasSClubName) {
     [output writeString:4 value:self.sClubName];
   }
+  if (self.hasIChannel) {
+    [output writeInt32:5 value:self.iChannel];
+  }
   [self.unknownFields writeToCodedOutputStream:output];
 }
 - (SInt32) serializedSize {
@@ -5959,6 +5971,9 @@ static CSEnterCowBoyGameRoom* defaultCSEnterCowBoyGameRoomInstance = nil;
   }
   if (self.hasSClubName) {
     size_ += computeStringSize(4, self.sClubName);
+  }
+  if (self.hasIChannel) {
+    size_ += computeInt32Size(5, self.iChannel);
   }
   size_ += self.unknownFields.serializedSize;
   memoizedSerializedSize = size_;
@@ -6007,6 +6022,9 @@ static CSEnterCowBoyGameRoom* defaultCSEnterCowBoyGameRoomInstance = nil;
   if (self.hasSClubName) {
     [output appendFormat:@"%@%@: %@\n", indent, @"sClubName", self.sClubName];
   }
+  if (self.hasIChannel) {
+    [output appendFormat:@"%@%@: %@\n", indent, @"iChannel", [NSNumber numberWithInteger:self.iChannel]];
+  }
   [self.unknownFields writeDescriptionTo:output withIndent:indent];
 }
 - (BOOL) isEqual:(id)other {
@@ -6026,6 +6044,8 @@ static CSEnterCowBoyGameRoom* defaultCSEnterCowBoyGameRoomInstance = nil;
       (!self.hasLClubId || self.lClubId == otherMessage.lClubId) &&
       self.hasSClubName == otherMessage.hasSClubName &&
       (!self.hasSClubName || [self.sClubName isEqual:otherMessage.sClubName]) &&
+      self.hasIChannel == otherMessage.hasIChannel &&
+      (!self.hasIChannel || self.iChannel == otherMessage.iChannel) &&
       (self.unknownFields == otherMessage.unknownFields || (self.unknownFields != nil && [self.unknownFields isEqual:otherMessage.unknownFields]));
 }
 - (NSUInteger) hash {
@@ -6041,6 +6061,9 @@ static CSEnterCowBoyGameRoom* defaultCSEnterCowBoyGameRoomInstance = nil;
   }
   if (self.hasSClubName) {
     hashCode = hashCode * 31 + [self.sClubName hash];
+  }
+  if (self.hasIChannel) {
+    hashCode = hashCode * 31 + [[NSNumber numberWithInteger:self.iChannel] hash];
   }
   hashCode = hashCode * 31 + [self.unknownFields hash];
   return hashCode;
@@ -6097,6 +6120,9 @@ static CSEnterCowBoyGameRoom* defaultCSEnterCowBoyGameRoomInstance = nil;
   if (other.hasSClubName) {
     [self setSClubName:other.sClubName];
   }
+  if (other.hasIChannel) {
+    [self setIChannel:other.iChannel];
+  }
   [self mergeUnknownFields:other.unknownFields];
   return self;
 }
@@ -6132,6 +6158,10 @@ static CSEnterCowBoyGameRoom* defaultCSEnterCowBoyGameRoomInstance = nil;
       }
       case 34: {
         [self setSClubName:[input readString]];
+        break;
+      }
+      case 40: {
+        [self setIChannel:[input readInt32]];
         break;
       }
     }
@@ -6199,6 +6229,22 @@ static CSEnterCowBoyGameRoom* defaultCSEnterCowBoyGameRoomInstance = nil;
 - (CSEnterCowBoyGameRoomBuilder*) clearSClubName {
   result.hasSClubName = NO;
   result.sClubName = @"";
+  return self;
+}
+- (BOOL) hasIChannel {
+  return result.hasIChannel;
+}
+- (SInt32) iChannel {
+  return result.iChannel;
+}
+- (CSEnterCowBoyGameRoomBuilder*) setIChannel:(SInt32) value {
+  result.hasIChannel = YES;
+  result.iChannel = value;
+  return self;
+}
+- (CSEnterCowBoyGameRoomBuilder*) clearIChannel {
+  result.hasIChannel = NO;
+  result.iChannel = 0;
   return self;
 }
 @end

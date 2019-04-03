@@ -107772,7 +107772,7 @@ public final class TexasPoker {
      * <code>optional int32 iChannel = 5;</code>
      *
      * <pre>
-     *默认0，1首页，2俱乐部内牌局列表，3俱乐部聊天页
+     *默认0，1首页，2俱乐部内牌局列表，3俱乐部聊天页4快速局
      * </pre>
      */
     boolean hasIChannel();
@@ -107780,7 +107780,7 @@ public final class TexasPoker {
      * <code>optional int32 iChannel = 5;</code>
      *
      * <pre>
-     *默认0，1首页，2俱乐部内牌局列表，3俱乐部聊天页
+     *默认0，1首页，2俱乐部内牌局列表，3俱乐部聊天页4快速局
      * </pre>
      */
     int getIChannel();
@@ -108036,7 +108036,7 @@ public final class TexasPoker {
      * <code>optional int32 iChannel = 5;</code>
      *
      * <pre>
-     *默认0，1首页，2俱乐部内牌局列表，3俱乐部聊天页
+     *默认0，1首页，2俱乐部内牌局列表，3俱乐部聊天页4快速局
      * </pre>
      */
     public boolean hasIChannel() {
@@ -108046,7 +108046,7 @@ public final class TexasPoker {
      * <code>optional int32 iChannel = 5;</code>
      *
      * <pre>
-     *默认0，1首页，2俱乐部内牌局列表，3俱乐部聊天页
+     *默认0，1首页，2俱乐部内牌局列表，3俱乐部聊天页4快速局
      * </pre>
      */
     public int getIChannel() {
@@ -108621,7 +108621,7 @@ public final class TexasPoker {
        * <code>optional int32 iChannel = 5;</code>
        *
        * <pre>
-       *默认0，1首页，2俱乐部内牌局列表，3俱乐部聊天页
+       *默认0，1首页，2俱乐部内牌局列表，3俱乐部聊天页4快速局
        * </pre>
        */
       public boolean hasIChannel() {
@@ -108631,7 +108631,7 @@ public final class TexasPoker {
        * <code>optional int32 iChannel = 5;</code>
        *
        * <pre>
-       *默认0，1首页，2俱乐部内牌局列表，3俱乐部聊天页
+       *默认0，1首页，2俱乐部内牌局列表，3俱乐部聊天页4快速局
        * </pre>
        */
       public int getIChannel() {
@@ -108641,7 +108641,7 @@ public final class TexasPoker {
        * <code>optional int32 iChannel = 5;</code>
        *
        * <pre>
-       *默认0，1首页，2俱乐部内牌局列表，3俱乐部聊天页
+       *默认0，1首页，2俱乐部内牌局列表，3俱乐部聊天页4快速局
        * </pre>
        */
       public Builder setIChannel(int value) {
@@ -108654,7 +108654,7 @@ public final class TexasPoker {
        * <code>optional int32 iChannel = 5;</code>
        *
        * <pre>
-       *默认0，1首页，2俱乐部内牌局列表，3俱乐部聊天页
+       *默认0，1首页，2俱乐部内牌局列表，3俱乐部聊天页4快速局
        * </pre>
        */
       public Builder clearIChannel() {

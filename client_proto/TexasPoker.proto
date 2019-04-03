@@ -1056,7 +1056,7 @@ message CSEnterGameRoom{
     required int64 lGameRoomID=2;                                   //牌局的id
     optional int64 lClubID=3;                                       //俱乐部id
     optional string sClubName=4;                                    //俱乐部名称
-    optional int32  iChannel=5;                                     //默认0，1首页，2俱乐部内牌局列表，3俱乐部聊天页
+    optional int32  iChannel=5;                                     //默认0，1首页，2俱乐部内牌局列表，3俱乐部聊天页4快速局
 };
 
 message SCEnterGameRoomRsp{

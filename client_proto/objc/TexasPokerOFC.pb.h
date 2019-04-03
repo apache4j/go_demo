@@ -2988,20 +2988,24 @@ BOOL OFC_USER_GAME_STATEIsValidValue(OFC_USER_GAME_STATE value);
   BOOL hasUuid_:1;
   BOOL hasLOfcGameRoomId_:1;
   BOOL hasLClubId_:1;
+  BOOL hasIChannel_:1;
   BOOL hasSClubName_:1;
   SInt64 uuid;
   SInt64 lOfcGameRoomId;
   SInt64 lClubId;
+  SInt32 iChannel;
   NSString* sClubName;
 }
 - (BOOL) hasUuid;
 - (BOOL) hasLOfcGameRoomId;
 - (BOOL) hasLClubId;
 - (BOOL) hasSClubName;
+- (BOOL) hasIChannel;
 @property (readonly) SInt64 uuid;
 @property (readonly) SInt64 lOfcGameRoomId;
 @property (readonly) SInt64 lClubId;
 @property (readonly, strong) NSString* sClubName;
+@property (readonly) SInt32 iChannel;
 
 + (CSEnterOfcGameRoom*) defaultInstance;
 - (CSEnterOfcGameRoom*) defaultInstance;
@@ -3057,6 +3061,11 @@ BOOL OFC_USER_GAME_STATEIsValidValue(OFC_USER_GAME_STATE value);
 - (NSString*) sClubName;
 - (CSEnterOfcGameRoomBuilder*) setSClubName:(NSString*) value;
 - (CSEnterOfcGameRoomBuilder*) clearSClubName;
+
+- (BOOL) hasIChannel;
+- (SInt32) iChannel;
+- (CSEnterOfcGameRoomBuilder*) setIChannel:(SInt32) value;
+- (CSEnterOfcGameRoomBuilder*) clearIChannel;
 @end
 
 @interface SCEnterOfcGameRoomRsp : PBGeneratedMessage {
