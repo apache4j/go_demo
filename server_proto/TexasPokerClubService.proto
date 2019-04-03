@@ -1174,7 +1174,7 @@ message CreditLeagueChargeDetail{
 message SetCreditLeagueChargeRequest{
      required int64 lLeagueID= 1;
      repeated CreditLeagueChargeDetail vDetail=2;   
-     optional int32   iType = 3;                                    //0战绩抽水  1 底池抽水                                
+     optional int32 iType = 3;                                      //0战绩抽水  1 底池抽水                                
 }
 message SetCreditLeagueChargeResponse{
      required int32 iErrorCode = 1;                                 //错误码                                
@@ -1183,7 +1183,7 @@ message SetCreditLeagueChargeResponse{
 //获取超级联盟设置比例
 message GetCreditLeagueChargeRequest{
      required int64 lLeagueID= 1;
-     optional int32   iType = 2;                                     //0战绩抽水  1 底池抽水 
+     optional int32 iType = 2;                                      //0战绩抽水  1 底池抽水 
 }
 message GetCreditLeagueChargeResponse{
      required int32 iErrorCode = 1;                                 //错误码  
@@ -1202,6 +1202,54 @@ message GetClubAgentInfoResponse{
     required ERROR_CODE_TYPE eErrorCode = 1;                           //错误码
     optional ClubUserCrditInfo stClubUserCrditInfo= 2;
 }
+
+
+//****************************************************************2.6.15***********************************************************************************************
+//底池抽水
+message PotDrawCreditInfo{
+    required int64 uuid= 1;
+    optional int64 lClubID= 2;
+    optional double dDrawNum=3;                                 //抽水值
+    optional double dClubBonus=4;                               //俱乐部再分配（回包时携带）
+    optional int64 lAgentUuid= 5;                               //代理ID    （回包时携带）
+    optional int64 lAgentBonus= 6;                             //代理抽水   （回包时携带）
+}
+
+//底池抽水接口
+message PotDrawCreditRequest{
+    optional int64 lLeagueID= 1;
+    optional int64 lRoomID= 2;
+    optional string sRoomName = 3;
+    repeated PotDrawCreditInfo vPotDrawCreditInfos= 4;
+    optional int32 iGameRoomType = 5;                               //游戏类型，和common协议中GAME_ROOM_TYPE枚举对应
+}
+
+message PotDrawCreditResponse{
+    required int32 iErrorCode = 1;                                    //成功码 0成功          
+    repeated PotDrawCreditInfo vPotDrawCreditInfos= 2;
+}
+
+//设置底池抽水比例
+message SetLeaguePotDispatchRequest{
+    required int64 lLeagueID =1; 
+    optional double dClubBackNum =2;                                    //
+}
+message SetLeaguePotDispatchResponse{
+    required int32 iErrorCode = 1;                                    //成功码 0成功          
+    optional LeagueBaseInfo stLeagueBaseInfo=2;                                     
+}
+
+//设置联盟抽水类型
+message SetLeagueDrawTypeRequestRequest{
+     required int64 lLeagueID =1;          
+     optional int32 IDrawType =2;                                   //1普通抽水   2 底池抽  不能设为0(设置非授信) 
+}
+
+message SetLeagueDrawTypeRequestResponse{
+    required int32 iErrorCode = 1;                                    //成功码 0成功                  
+    optional LeagueBaseInfo stLeagueBaseInfo=2;                                                                     
+}
+
 
 
 //---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
@@ -1430,6 +1478,10 @@ service ClubService {
     rpc systemInsuranceCharge(SystemInsuranceChargeRequest) returns(SystemInsuranceChargeResponse);
 
     rpc updateCreditUserFrozen(UpdateCreditUserFrozenRequest)returns(UpdateCreditUserFrozenResponse);
+
+    rpc setLeaguePotDispatch(SetLeaguePotDispatchRequest) returns(SetLeaguePotDispatchResponse);
+    rpc setLeagueDrawTypeRequest(SetLeagueDrawTypeRequestRequest) returns(SetLeagueDrawTypeRequestResponse);
+    rpc potDrawCredit(PotDrawCreditRequest) returns(PotDrawCreditResponse);
 
     //牛仔
     rpc setCowBoyProportion(SetCowBoyProportionRequest) returns(SetCowBoyProportionResponse);
