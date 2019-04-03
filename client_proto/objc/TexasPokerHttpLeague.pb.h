@@ -190,10 +190,12 @@ BOOL LEAGUE_MESSAGE_TYPEIsValidValue(LEAGUE_MESSAGE_TYPE value);
   BOOL hasLWinBackNum_:1;
   BOOL hasLLoseBackNum_:1;
   BOOL hasLInsHandsNum_:1;
+  BOOL hasLClubBackNum_:1;
   BOOL hasBLeagueMute_:1;
   BOOL hasIMaxMembers_:1;
   BOOL hasIStatus_:1;
   BOOL hasBCredit_:1;
+  BOOL hasBPotDrawCredit_:1;
   BOOL hasSLeagueName_:1;
   BOOL hasSLeagueCreditName_:1;
   SInt64 lLeagueId;
@@ -205,10 +207,12 @@ BOOL LEAGUE_MESSAGE_TYPEIsValidValue(LEAGUE_MESSAGE_TYPE value);
   SInt64 lWinBackNum;
   SInt64 lLoseBackNum;
   SInt64 lInsHandsNum;
+  SInt64 lClubBackNum;
   SInt32 bLeagueMute;
   SInt32 iMaxMembers;
   SInt32 iStatus;
   SInt32 bCredit;
+  SInt32 bPotDrawCredit;
   NSString* sLeagueName;
   NSString* sLeagueCreditName;
 }
@@ -227,6 +231,8 @@ BOOL LEAGUE_MESSAGE_TYPEIsValidValue(LEAGUE_MESSAGE_TYPE value);
 - (BOOL) hasLWinBackNum;
 - (BOOL) hasLLoseBackNum;
 - (BOOL) hasLInsHandsNum;
+- (BOOL) hasBPotDrawCredit;
+- (BOOL) hasLClubBackNum;
 @property (readonly) SInt64 lLeagueId;
 @property (readonly) SInt64 stLeagueCreator;
 @property (readonly, strong) NSString* sLeagueName;
@@ -242,6 +248,8 @@ BOOL LEAGUE_MESSAGE_TYPEIsValidValue(LEAGUE_MESSAGE_TYPE value);
 @property (readonly) SInt64 lWinBackNum;
 @property (readonly) SInt64 lLoseBackNum;
 @property (readonly) SInt64 lInsHandsNum;
+@property (readonly) SInt32 bPotDrawCredit;
+@property (readonly) SInt64 lClubBackNum;
 
 + (LeagueBaseInfo*) defaultInstance;
 - (LeagueBaseInfo*) defaultInstance;
@@ -352,6 +360,16 @@ BOOL LEAGUE_MESSAGE_TYPEIsValidValue(LEAGUE_MESSAGE_TYPE value);
 - (SInt64) lInsHandsNum;
 - (LeagueBaseInfoBuilder*) setLInsHandsNum:(SInt64) value;
 - (LeagueBaseInfoBuilder*) clearLInsHandsNum;
+
+- (BOOL) hasBPotDrawCredit;
+- (SInt32) bPotDrawCredit;
+- (LeagueBaseInfoBuilder*) setBPotDrawCredit:(SInt32) value;
+- (LeagueBaseInfoBuilder*) clearBPotDrawCredit;
+
+- (BOOL) hasLClubBackNum;
+- (SInt64) lClubBackNum;
+- (LeagueBaseInfoBuilder*) setLClubBackNum:(SInt64) value;
+- (LeagueBaseInfoBuilder*) clearLClubBackNum;
 @end
 
 @interface LeagueInfo : PBGeneratedMessage {

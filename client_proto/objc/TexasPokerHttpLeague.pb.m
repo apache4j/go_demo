@@ -68,6 +68,8 @@ BOOL LEAGUE_MESSAGE_TYPEIsValidValue(LEAGUE_MESSAGE_TYPE value) {
 @property SInt64 lWinBackNum;
 @property SInt64 lLoseBackNum;
 @property SInt64 lInsHandsNum;
+@property SInt32 bPotDrawCredit;
+@property SInt64 lClubBackNum;
 @end
 
 @implementation LeagueBaseInfo
@@ -177,6 +179,20 @@ BOOL LEAGUE_MESSAGE_TYPEIsValidValue(LEAGUE_MESSAGE_TYPE value) {
   hasLInsHandsNum_ = !!value_;
 }
 @synthesize lInsHandsNum;
+- (BOOL) hasBPotDrawCredit {
+  return !!hasBPotDrawCredit_;
+}
+- (void) setHasBPotDrawCredit:(BOOL) value_ {
+  hasBPotDrawCredit_ = !!value_;
+}
+@synthesize bPotDrawCredit;
+- (BOOL) hasLClubBackNum {
+  return !!hasLClubBackNum_;
+}
+- (void) setHasLClubBackNum:(BOOL) value_ {
+  hasLClubBackNum_ = !!value_;
+}
+@synthesize lClubBackNum;
 - (id) init {
   if ((self = [super init])) {
     self.lLeagueId = 0L;
@@ -194,6 +210,8 @@ BOOL LEAGUE_MESSAGE_TYPEIsValidValue(LEAGUE_MESSAGE_TYPE value) {
     self.lWinBackNum = 0L;
     self.lLoseBackNum = 0L;
     self.lInsHandsNum = 0L;
+    self.bPotDrawCredit = 0;
+    self.lClubBackNum = 0L;
   }
   return self;
 }
@@ -267,6 +285,12 @@ static LeagueBaseInfo* defaultLeagueBaseInfoInstance = nil;
   if (self.hasLInsHandsNum) {
     [output writeInt64:15 value:self.lInsHandsNum];
   }
+  if (self.hasBPotDrawCredit) {
+    [output writeInt32:16 value:self.bPotDrawCredit];
+  }
+  if (self.hasLClubBackNum) {
+    [output writeInt64:17 value:self.lClubBackNum];
+  }
   [self.unknownFields writeToCodedOutputStream:output];
 }
 - (SInt32) serializedSize {
@@ -320,6 +344,12 @@ static LeagueBaseInfo* defaultLeagueBaseInfoInstance = nil;
   }
   if (self.hasLInsHandsNum) {
     size_ += computeInt64Size(15, self.lInsHandsNum);
+  }
+  if (self.hasBPotDrawCredit) {
+    size_ += computeInt32Size(16, self.bPotDrawCredit);
+  }
+  if (self.hasLClubBackNum) {
+    size_ += computeInt64Size(17, self.lClubBackNum);
   }
   size_ += self.unknownFields.serializedSize;
   memoizedSerializedSize = size_;
@@ -401,6 +431,12 @@ static LeagueBaseInfo* defaultLeagueBaseInfoInstance = nil;
   if (self.hasLInsHandsNum) {
     [output appendFormat:@"%@%@: %@\n", indent, @"lInsHandsNum", [NSNumber numberWithLongLong:self.lInsHandsNum]];
   }
+  if (self.hasBPotDrawCredit) {
+    [output appendFormat:@"%@%@: %@\n", indent, @"bPotDrawCredit", [NSNumber numberWithInteger:self.bPotDrawCredit]];
+  }
+  if (self.hasLClubBackNum) {
+    [output appendFormat:@"%@%@: %@\n", indent, @"lClubBackNum", [NSNumber numberWithLongLong:self.lClubBackNum]];
+  }
   [self.unknownFields writeDescriptionTo:output withIndent:indent];
 }
 - (BOOL) isEqual:(id)other {
@@ -442,6 +478,10 @@ static LeagueBaseInfo* defaultLeagueBaseInfoInstance = nil;
       (!self.hasLLoseBackNum || self.lLoseBackNum == otherMessage.lLoseBackNum) &&
       self.hasLInsHandsNum == otherMessage.hasLInsHandsNum &&
       (!self.hasLInsHandsNum || self.lInsHandsNum == otherMessage.lInsHandsNum) &&
+      self.hasBPotDrawCredit == otherMessage.hasBPotDrawCredit &&
+      (!self.hasBPotDrawCredit || self.bPotDrawCredit == otherMessage.bPotDrawCredit) &&
+      self.hasLClubBackNum == otherMessage.hasLClubBackNum &&
+      (!self.hasLClubBackNum || self.lClubBackNum == otherMessage.lClubBackNum) &&
       (self.unknownFields == otherMessage.unknownFields || (self.unknownFields != nil && [self.unknownFields isEqual:otherMessage.unknownFields]));
 }
 - (NSUInteger) hash {
@@ -490,6 +530,12 @@ static LeagueBaseInfo* defaultLeagueBaseInfoInstance = nil;
   }
   if (self.hasLInsHandsNum) {
     hashCode = hashCode * 31 + [[NSNumber numberWithLongLong:self.lInsHandsNum] hash];
+  }
+  if (self.hasBPotDrawCredit) {
+    hashCode = hashCode * 31 + [[NSNumber numberWithInteger:self.bPotDrawCredit] hash];
+  }
+  if (self.hasLClubBackNum) {
+    hashCode = hashCode * 31 + [[NSNumber numberWithLongLong:self.lClubBackNum] hash];
   }
   hashCode = hashCode * 31 + [self.unknownFields hash];
   return hashCode;
@@ -579,6 +625,12 @@ static LeagueBaseInfo* defaultLeagueBaseInfoInstance = nil;
   if (other.hasLInsHandsNum) {
     [self setLInsHandsNum:other.lInsHandsNum];
   }
+  if (other.hasBPotDrawCredit) {
+    [self setBPotDrawCredit:other.bPotDrawCredit];
+  }
+  if (other.hasLClubBackNum) {
+    [self setLClubBackNum:other.lClubBackNum];
+  }
   [self mergeUnknownFields:other.unknownFields];
   return self;
 }
@@ -658,6 +710,14 @@ static LeagueBaseInfo* defaultLeagueBaseInfoInstance = nil;
       }
       case 120: {
         [self setLInsHandsNum:[input readInt64]];
+        break;
+      }
+      case 128: {
+        [self setBPotDrawCredit:[input readInt32]];
+        break;
+      }
+      case 136: {
+        [self setLClubBackNum:[input readInt64]];
         break;
       }
     }
@@ -901,6 +961,38 @@ static LeagueBaseInfo* defaultLeagueBaseInfoInstance = nil;
 - (LeagueBaseInfoBuilder*) clearLInsHandsNum {
   result.hasLInsHandsNum = NO;
   result.lInsHandsNum = 0L;
+  return self;
+}
+- (BOOL) hasBPotDrawCredit {
+  return result.hasBPotDrawCredit;
+}
+- (SInt32) bPotDrawCredit {
+  return result.bPotDrawCredit;
+}
+- (LeagueBaseInfoBuilder*) setBPotDrawCredit:(SInt32) value {
+  result.hasBPotDrawCredit = YES;
+  result.bPotDrawCredit = value;
+  return self;
+}
+- (LeagueBaseInfoBuilder*) clearBPotDrawCredit {
+  result.hasBPotDrawCredit = NO;
+  result.bPotDrawCredit = 0;
+  return self;
+}
+- (BOOL) hasLClubBackNum {
+  return result.hasLClubBackNum;
+}
+- (SInt64) lClubBackNum {
+  return result.lClubBackNum;
+}
+- (LeagueBaseInfoBuilder*) setLClubBackNum:(SInt64) value {
+  result.hasLClubBackNum = YES;
+  result.lClubBackNum = value;
+  return self;
+}
+- (LeagueBaseInfoBuilder*) clearLClubBackNum {
+  result.hasLClubBackNum = NO;
+  result.lClubBackNum = 0L;
   return self;
 }
 @end
