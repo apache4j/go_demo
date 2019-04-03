@@ -367,6 +367,18 @@ message DismissAddonBuyinResponse {
     optional int64 lGameRoomId = 2;
 };
 
+// 拉取房间基本信息（BaseInfo）
+message GetBullGameRoomBaseInfosRequest{
+    repeated int64 vGameRoomIds = 1;                                // 要查询的房间ID 集合
+    optional int64 uuid = 2;                                        // 玩家的uuid
+}
+
+message GetBullGameRoomBaseInfosResponse{
+    required ERROR_CODE_TYPE eErrCode = 1;                          // 错误码
+    repeated int64 vGameRoomIds = 2;                                // 查询的房间ID
+    repeated BullGameRoomBaseInfo vBullGameRoomBaseInfos = 3;   // 对应的房间基本信息
+} 
+
 service BullGameService {
     rpc createQuickBullGameRoom(CreateQuickBullGameRoomRequest) returns (CreateQuickBullGameRoomResponse);
     rpc enterQuickBullGameRoom(EnterQuickBullGameRoomRequest) returns (EnterQuickBullGameRoomResponse);
@@ -403,6 +415,8 @@ service BullGameService {
 
     rpc useItem(UseItemRequest) returns (UseItemResponse);
     rpc useDelayItem(UseDelayItemRequest) returns (UseDelayItemResponse);
+
+    rpc getBullGameRoomBaseInfos(GetBullGameRoomBaseInfosRequest) returns (GetBullGameRoomBaseInfosResponse);
 };
 
 option java_generic_services = true;
