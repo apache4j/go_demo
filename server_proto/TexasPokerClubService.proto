@@ -1240,12 +1240,12 @@ message SetLeaguePotDispatchResponse{
 }
 
 //设置联盟抽水类型
-message SetLeagueDrawTypeRequestRequest{
+message SetLeagueDrawTypeRequest{
      required int64 lLeagueID =1;          
      optional int32 IDrawType =2;                                   //1普通抽水   2 底池抽  不能设为0(设置非授信) 
 }
 
-message SetLeagueDrawTypeRequestResponse{
+message SetLeagueDrawTypeResponse{
     required int32 iErrorCode = 1;                                    //成功码 0成功                  
     optional LeagueBaseInfo stLeagueBaseInfo=2;                                                                     
 }
@@ -1480,7 +1480,7 @@ service ClubService {
     rpc updateCreditUserFrozen(UpdateCreditUserFrozenRequest)returns(UpdateCreditUserFrozenResponse);
 
     rpc setLeaguePotDispatch(SetLeaguePotDispatchRequest) returns(SetLeaguePotDispatchResponse);
-    rpc setLeagueDrawTypeRequest(SetLeagueDrawTypeRequestRequest) returns(SetLeagueDrawTypeRequestResponse);
+    rpc setLeagueDrawTypeRequest(SetLeagueDrawTypeRequest) returns(SetLeagueDrawTypeResponse);
     rpc potDrawCredit(PotDrawCreditRequest) returns(PotDrawCreditResponse);
 
     //牛仔
