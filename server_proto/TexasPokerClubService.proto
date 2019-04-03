@@ -1100,12 +1100,12 @@ message DrawUserCreditInfo{
     optional string sUserName=2;
     optional double dBonusCredit= 3;                                //授信盈亏
     optional double dLockCredit=4;                                  //之前锁水值
-    optional double dDrawCredit=5;                                  //回包时携带 抽水部分
+    optional double dDrawCredit=5;                                  //回包时携带 抽水部分               底池抽水传入
     optional int64 lClubID= 6;          
-    optional double dClubBonus=7;                                   //俱乐部再分配（回包时携带）
+    optional double dClubBonus=7;                                   //俱乐部再分配（回包时携带）         底池抽水回包携带
     optional double dInsurceBonusCredit= 8;                         //保险盈亏
-    optional int64 lAgentUuid= 9;                                   //代理ID    （回包时携带）
-    optional int64 lAgentBonus= 10;                                 //代理抽水   （回包时携带）
+    optional int64 lAgentUuid= 9;                                   //代理ID    （回包时携带）          底池抽水回包携带
+    optional int64 lAgentBonus= 10;                                 //代理抽水   （回包时携带）          底池抽水回包携带
 }
 
 //抽水接口
@@ -1205,28 +1205,20 @@ message GetClubAgentInfoResponse{
 
 
 //****************************************************************2.6.15***********************************************************************************************
-//底池抽水
-message PotDrawCreditInfo{
-    required int64 uuid= 1;
-    optional int64 lClubID= 2;
-    optional double dDrawNum=3;                                 //抽水值
-    optional double dClubBonus=4;                               //俱乐部再分配（回包时携带）
-    optional int64 lAgentUuid= 5;                               //代理ID    （回包时携带）
-    optional int64 lAgentBonus= 6;                             //代理抽水   （回包时携带）
-}
+
 
 //底池抽水接口
 message PotDrawCreditRequest{
     optional int64 lLeagueID= 1;
     optional int64 lRoomID= 2;
     optional string sRoomName = 3;
-    repeated PotDrawCreditInfo vPotDrawCreditInfos= 4;
+    repeated DrawUserCreditInfo vDrawUserCreditInfos= 4;
     optional int32 iGameRoomType = 5;                               //游戏类型，和common协议中GAME_ROOM_TYPE枚举对应
 }
 
 message PotDrawCreditResponse{
     required int32 iErrorCode = 1;                                    //成功码 0成功          
-    repeated PotDrawCreditInfo vPotDrawCreditInfos= 2;
+    repeated DrawUserCreditInfo vDrawUserCreditInfos= 2;
 }
 
 //设置底池抽水比例
