@@ -747,6 +747,8 @@ message LeagueInfoResult{
     optional double dWinBackNum=15;                                                       //水上反水，带小数
     optional double dLoseBackNum=16;                                                      //水下反水，带小数
     optional double dInsHandskNum=17;                                                     //保险交接，带小数
+    optional int32 bPotDrawCredit=18;                                                     //默认为0战绩抽水 1底池抽水
+    optional int64 lClubBackNum=19;                                                       //底池抽水再分配比例，带小数
 };
 
 message GetLeagueInfoResponse{
@@ -1183,6 +1185,19 @@ message UpdateCMSCreditUserFrozenRequest{
 message UpdateCMSCreditUserFrozenResponse{
     required int32 iErrorCode = 1;                                      //成功码 0成功
     optional ClubCMSUserCreditInfo stUserCreditInfo = 2;                    //用户信息  
+}
+
+
+//设置底池抽水比例
+message SetCMSLeaguePotDispatchRequest{
+    required int64 lUuid = 1;                                   
+    required int64 lClubId =2
+    required int64 lLeagueID =3; 
+    optional double dClubBackNum =4;                                    //
+}
+message SetCMSLeaguePotDispatchResponse{
+    required int32 iErrorCode = 1;                                    //成功码 0成功          
+    optional LeagueBaseInfo stLeagueBaseInfo=2;                                     
 }
 
 
