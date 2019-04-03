@@ -1191,13 +1191,13 @@ message UpdateCMSCreditUserFrozenResponse{
 //设置底池抽水比例
 message SetCMSLeaguePotDispatchRequest{
     required int64 lUuid = 1;                                   
-    required int64 lClubId =2
+    required int64 lClubId =2;
     required int64 lLeagueID =3; 
     optional double dClubBackNum =4;                                    //
 }
 message SetCMSLeaguePotDispatchResponse{
     required int32 iErrorCode = 1;                                    //成功码 0成功          
-    optional LeagueBaseInfo stLeagueBaseInfo=2;                                     
+    optional LeagueInfoResult stLeagueBaseInfo=2;                                     
 }
 
 
