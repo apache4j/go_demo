@@ -9044,20 +9044,24 @@ BOOL INSURANCE_STATUSIsValidValue(INSURANCE_STATUS value);
   BOOL hasUuid_:1;
   BOOL hasLGameRoomId_:1;
   BOOL hasLClubId_:1;
+  BOOL hasIChannel_:1;
   BOOL hasSClubName_:1;
   SInt64 uuid;
   SInt64 lGameRoomId;
   SInt64 lClubId;
+  SInt32 iChannel;
   NSString* sClubName;
 }
 - (BOOL) hasUuid;
 - (BOOL) hasLGameRoomId;
 - (BOOL) hasLClubId;
 - (BOOL) hasSClubName;
+- (BOOL) hasIChannel;
 @property (readonly) SInt64 uuid;
 @property (readonly) SInt64 lGameRoomId;
 @property (readonly) SInt64 lClubId;
 @property (readonly, strong) NSString* sClubName;
+@property (readonly) SInt32 iChannel;
 
 + (CSEnterGameRoom*) defaultInstance;
 - (CSEnterGameRoom*) defaultInstance;
@@ -9113,6 +9117,11 @@ BOOL INSURANCE_STATUSIsValidValue(INSURANCE_STATUS value);
 - (NSString*) sClubName;
 - (CSEnterGameRoomBuilder*) setSClubName:(NSString*) value;
 - (CSEnterGameRoomBuilder*) clearSClubName;
+
+- (BOOL) hasIChannel;
+- (SInt32) iChannel;
+- (CSEnterGameRoomBuilder*) setIChannel:(SInt32) value;
+- (CSEnterGameRoomBuilder*) clearIChannel;
 @end
 
 @interface SCEnterGameRoomRsp : PBGeneratedMessage {

@@ -287,6 +287,21 @@ message SitDownToBillResponse{
     required ERROR_CODE_TYPE eErrorCode = 1;             //错误码
 };
 
+//底池抽水授信接口，牌局结局记录玩家抽
+//玩家底池抽水结构体
+message UserPotDrawInfo{
+    required int64 uuid= 1;
+    required int64 lGameRoomID= 2;
+    optional int64 lDrawNum=3;                                 //抽水值
+}
+message SetPotDrawCreditRequest{
+    optional int64 lGameRoomID= 1;
+    repeated UserPotDrawInfo vUserPotDrawInfos= 2;
+}
+
+message SetPotDrawCreditResponse{
+    required int32 iErrorCode = 1;                                    //成功码 0成功          
+}
 
 service BillService {
     rpc getUserBillInfo(GetUserBillInfoRequest) returns (GetUserBillInfoResponse);
@@ -323,6 +338,7 @@ service BillService {
     rpc drawBill(DrawBillRequest) returns (DrawBillResponse);
     rpc standUpToBill(StandUpToBillRequest) returns (StandUpToBillResponse);
     rpc sitDownToBill(SitDownToBillRequest) returns (SitDownToBillResponse);
+    rpc setPotDrawCredit(SetPotDrawCreditRequest) returns (SetPotDrawCreditResponse);
 };
 
 option java_generic_services = true;
