@@ -1272,6 +1272,7 @@ service CMSService {
     rpc denyApplyCreditCoin(DenyApplyCreditCoinRequest) returns(DenyApplyCreditCoinResponse);
     rpc updateCMSCreditUserFrozen(UpdateCMSCreditUserFrozenRequest) returns(UpdateCMSCreditUserFrozenResponse);
     rpc setCMSLeagueInsHands(SetCMSLeagueInsHandsRequest) returns(SetCMSLeagueInsHandsResponse);
+    rpc setCMSLeaguePotDispatch(SetCMSLeaguePotDispatchRequest) returns(SetCMSLeaguePotDispatchResponse);
 }
 
 option java_generic_services = true;
