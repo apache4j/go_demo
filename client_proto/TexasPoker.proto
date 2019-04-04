@@ -1929,7 +1929,7 @@ message ClubPushMsg
     required CLUB_MESSAGE_TYPE eClubMessageType = 2;        //俱乐部相关系统消息类型
     optional UserBaseInfoNet stFromUser=3;                  //from 用户
     optional UserBaseInfoNet stToUser=4;                    //to 用户
-    optional ClubBaseInfo stClubBaseInfo=5;                         //相关俱乐部信息
+    optional ClubBaseInfo stClubBaseInfo=5;                 //相关俱乐部信息
     required string sMsg=6;                                 //这里面放置好友备注
     optional int64 lCreateTime=7;                           //创建的时间，从1970年开始的毫秒
     optional int64 lFund=8;                                 //被分配的基金数量
@@ -1946,6 +1946,31 @@ message CSSystemClubMsgRsp{
     repeated int64 vMsgIds=2;
 };
 
+
+//玩家相关push
+message UserPushMsg
+{
+    required int64 lMsgID=1;                                //消息ID
+    optional int64 lCreateTime=2;                           //创建的时间，从1970年开始的毫秒
+    optional int64 uuid=3;                                  //玩家uuid
+    optional int64 lClubid=4;                               //玩家所在俱乐部ID
+    optional int64 lCreditBalance=5;                        //联盟币余额，带小数
+    optional int64 lCreditInGame=6;                         //游戏中联盟币数量，带小数
+    optional int64 lCreditFrozen=7;                         //冻结联盟币数量，带小数
+    optional UserBaseInfoNet stToUser=8;                    //当前用户信息，可刷新钻石和德扑币余额
+
+};
+
+//下发玩家相关消息
+message SCSystemUserbMsg{
+    optional UserPushMsg stUserPushMsg=1;
+};
+
+//下发玩家消息的回包，用于判断客户端是否已经收到消息
+message CSSystemUserMsgRsp{
+    required int64 uuid=1;
+    optional int64 lMsgID=2;
+};
 
 ///////////////////////////////////////////////////////////////////////////
 //获取主页信息

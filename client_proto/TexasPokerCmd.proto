@@ -417,6 +417,7 @@ enum TEXAS_CMD{
     Cmd_CSRemoveBullFavorite = 416;                        // 移除Bull收藏
     Cmd_CSUpdateClubUserStatus = 417;                      // 冻结和解冻超级联盟下俱乐部成员
     Cmd_CSBullChangeCard = 418;                            // 牛牛换牌
+    Cmd_SCSystemUserbMsg = 419;                            // 下发玩家信息，刷新联盟币和钻石
 
     Cmd_SCRegisterRsp = 1001;			                //用户注册返回包
     Cmd_SCUploadPhoneNumberRsp = 1002;         			//用户登录返回包
@@ -822,9 +823,9 @@ enum TEXAS_CMD{
     Cmd_SCGetPokerBullHandResultByHandIDRsp = 10415;           // 根据牌谱Id获取牌局回顾信息
     Cmd_SCRemoveBullFavoriteRsp = 10416;                       // 移除Bull收藏
 
-    Cmd_SCUpdateClubUserStatusRsp = 10417;                     //冻结和解冻超级联盟下俱乐部成员
+    Cmd_SCUpdateClubUserStatusRsp = 10417;                     // 冻结和解冻超级联盟下俱乐部成员
     Cmd_SCBullChangeCardRsp = 10418;
-    //2.6.14
+    Cmd_CSSystemUserMsgRsp = 10419;                            // 下发玩家信息，刷新联盟币和钻石
     
 
     //小游戏
