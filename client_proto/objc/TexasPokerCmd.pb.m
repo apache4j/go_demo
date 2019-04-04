@@ -401,7 +401,6 @@ BOOL TEXAS_CMDIsValidValue(TEXAS_CMD value) {
     case TEXAS_CMDCmdCscancelDelegateBullGameRoom:
     case TEXAS_CMDCmdCscreateBullGameRoom:
     case TEXAS_CMDCmdCscreateQuickBullGameRoom:
-    case TEXAS_CMDCmdCsendUpBullGame:
     case TEXAS_CMDCmdCsenterBullGameRoom:
     case TEXAS_CMDCmdCsgetBullBillInfoByBillId:
     case TEXAS_CMDCmdCsgetBullBillInfoByRoomId:
@@ -806,7 +805,6 @@ BOOL TEXAS_CMDIsValidValue(TEXAS_CMD value) {
     case TEXAS_CMDCmdSccancelDelegateBullGameRoomRsp:
     case TEXAS_CMDCmdSccreateBullGameRoomRsp:
     case TEXAS_CMDCmdSccreateQuickBullGameRoomRsp:
-    case TEXAS_CMDCmdScendUpBullGameRsp:
     case TEXAS_CMDCmdScenterBullGameRoomRsp:
     case TEXAS_CMDCmdScgetBullBillInfoByBillIdrsp:
     case TEXAS_CMDCmdScgetBullBillInfoByRoomIdrsp:
