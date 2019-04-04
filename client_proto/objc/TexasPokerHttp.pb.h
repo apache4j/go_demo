@@ -471,6 +471,8 @@
 @class CSSystemOfcGameRoomMsgRspBuilder;
 @class CSSystemQuickGameRoomMsRspg;
 @class CSSystemQuickGameRoomMsRspgBuilder;
+@class CSSystemUserMsgRsp;
+@class CSSystemUserMsgRspBuilder;
 @class CSTemporarilyLeave;
 @class CSTemporarilyLeaveBuilder;
 @class CSUpdate;
@@ -1143,6 +1145,8 @@
 @class SCSystemOfcGameRoomMsgBuilder;
 @class SCSystemQuickGameRoomMsg;
 @class SCSystemQuickGameRoomMsgBuilder;
+@class SCSystemUserbMsg;
+@class SCSystemUserbMsgBuilder;
 @class SCTemporarilyLeaveRsp;
 @class SCTemporarilyLeaveRspBuilder;
 @class SCUpdatePoolInfo;
@@ -1235,6 +1239,8 @@
 @class UserInfoNetV4Builder;
 @class UserOfcBillInfoNet;
 @class UserOfcBillInfoNetBuilder;
+@class UserPushMsg;
+@class UserPushMsgBuilder;
 @class UserStatisticsInfoNetBull;
 @class UserStatisticsInfoNetBullBuilder;
 @class UserStatisticsInfoNetNormals;

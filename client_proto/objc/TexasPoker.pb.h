@@ -294,6 +294,8 @@
 @class CSSystemMsgRspBuilder;
 @class CSSystemQuickGameRoomMsRspg;
 @class CSSystemQuickGameRoomMsRspgBuilder;
+@class CSSystemUserMsgRsp;
+@class CSSystemUserMsgRspBuilder;
 @class CSTemporarilyLeave;
 @class CSTemporarilyLeaveBuilder;
 @class CSUploadAPNToken;
@@ -738,6 +740,8 @@
 @class SCSystemMsgBuilder;
 @class SCSystemQuickGameRoomMsg;
 @class SCSystemQuickGameRoomMsgBuilder;
+@class SCSystemUserbMsg;
+@class SCSystemUserbMsgBuilder;
 @class SCTemporarilyLeaveRsp;
 @class SCTemporarilyLeaveRspBuilder;
 @class SCUploadAPNTokenRsp;
@@ -816,6 +820,8 @@
 @class UserInfoNetV4Builder;
 @class UserOfcBillInfoNet;
 @class UserOfcBillInfoNetBuilder;
+@class UserPushMsg;
+@class UserPushMsgBuilder;
 @class UserStatisticsInfoNetBull;
 @class UserStatisticsInfoNetBullBuilder;
 @class UserStatisticsInfoNetNormals;
@@ -17255,6 +17261,229 @@ BOOL INSURANCE_STATUSIsValidValue(INSURANCE_STATUS value);
 - (CSSystemClubMsgRspBuilder *)setVMsgIdsArray:(NSArray *)array;
 - (CSSystemClubMsgRspBuilder *)setVMsgIdsValues:(const SInt64 *)values count:(NSUInteger)count;
 - (CSSystemClubMsgRspBuilder *)clearVMsgIds;
+@end
+
+@interface UserPushMsg : PBGeneratedMessage {
+@private
+  BOOL hasLMsgId_:1;
+  BOOL hasLCreateTime_:1;
+  BOOL hasUuid_:1;
+  BOOL hasLClubid_:1;
+  BOOL hasLCreditBalance_:1;
+  BOOL hasLCreditInGame_:1;
+  BOOL hasLCreditFrozen_:1;
+  BOOL hasStToUser_:1;
+  SInt64 lMsgId;
+  SInt64 lCreateTime;
+  SInt64 uuid;
+  SInt64 lClubid;
+  SInt64 lCreditBalance;
+  SInt64 lCreditInGame;
+  SInt64 lCreditFrozen;
+  UserBaseInfoNet* stToUser;
+}
+- (BOOL) hasLMsgId;
+- (BOOL) hasLCreateTime;
+- (BOOL) hasUuid;
+- (BOOL) hasLClubid;
+- (BOOL) hasLCreditBalance;
+- (BOOL) hasLCreditInGame;
+- (BOOL) hasLCreditFrozen;
+- (BOOL) hasStToUser;
+@property (readonly) SInt64 lMsgId;
+@property (readonly) SInt64 lCreateTime;
+@property (readonly) SInt64 uuid;
+@property (readonly) SInt64 lClubid;
+@property (readonly) SInt64 lCreditBalance;
+@property (readonly) SInt64 lCreditInGame;
+@property (readonly) SInt64 lCreditFrozen;
+@property (readonly, strong) UserBaseInfoNet* stToUser;
+
++ (UserPushMsg*) defaultInstance;
+- (UserPushMsg*) defaultInstance;
+
+- (BOOL) isInitialized;
+- (void) writeToCodedOutputStream:(PBCodedOutputStream*) output;
+- (UserPushMsgBuilder*) builder;
++ (UserPushMsgBuilder*) builder;
++ (UserPushMsgBuilder*) builderWithPrototype:(UserPushMsg*) prototype;
+- (UserPushMsgBuilder*) toBuilder;
+
++ (UserPushMsg*) parseFromData:(NSData*) data;
++ (UserPushMsg*) parseFromData:(NSData*) data extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
++ (UserPushMsg*) parseFromInputStream:(NSInputStream*) input;
++ (UserPushMsg*) parseFromInputStream:(NSInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
++ (UserPushMsg*) parseFromCodedInputStream:(PBCodedInputStream*) input;
++ (UserPushMsg*) parseFromCodedInputStream:(PBCodedInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
+@end
+
+@interface UserPushMsgBuilder : PBGeneratedMessageBuilder {
+@private
+  UserPushMsg* result;
+}
+
+- (UserPushMsg*) defaultInstance;
+
+- (UserPushMsgBuilder*) clear;
+- (UserPushMsgBuilder*) clone;
+
+- (UserPushMsg*) build;
+- (UserPushMsg*) buildPartial;
+
+- (UserPushMsgBuilder*) mergeFrom:(UserPushMsg*) other;
+- (UserPushMsgBuilder*) mergeFromCodedInputStream:(PBCodedInputStream*) input;
+- (UserPushMsgBuilder*) mergeFromCodedInputStream:(PBCodedInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
+
+- (BOOL) hasLMsgId;
+- (SInt64) lMsgId;
+- (UserPushMsgBuilder*) setLMsgId:(SInt64) value;
+- (UserPushMsgBuilder*) clearLMsgId;
+
+- (BOOL) hasLCreateTime;
+- (SInt64) lCreateTime;
+- (UserPushMsgBuilder*) setLCreateTime:(SInt64) value;
+- (UserPushMsgBuilder*) clearLCreateTime;
+
+- (BOOL) hasUuid;
+- (SInt64) uuid;
+- (UserPushMsgBuilder*) setUuid:(SInt64) value;
+- (UserPushMsgBuilder*) clearUuid;
+
+- (BOOL) hasLClubid;
+- (SInt64) lClubid;
+- (UserPushMsgBuilder*) setLClubid:(SInt64) value;
+- (UserPushMsgBuilder*) clearLClubid;
+
+- (BOOL) hasLCreditBalance;
+- (SInt64) lCreditBalance;
+- (UserPushMsgBuilder*) setLCreditBalance:(SInt64) value;
+- (UserPushMsgBuilder*) clearLCreditBalance;
+
+- (BOOL) hasLCreditInGame;
+- (SInt64) lCreditInGame;
+- (UserPushMsgBuilder*) setLCreditInGame:(SInt64) value;
+- (UserPushMsgBuilder*) clearLCreditInGame;
+
+- (BOOL) hasLCreditFrozen;
+- (SInt64) lCreditFrozen;
+- (UserPushMsgBuilder*) setLCreditFrozen:(SInt64) value;
+- (UserPushMsgBuilder*) clearLCreditFrozen;
+
+- (BOOL) hasStToUser;
+- (UserBaseInfoNet*) stToUser;
+- (UserPushMsgBuilder*) setStToUser:(UserBaseInfoNet*) value;
+- (UserPushMsgBuilder*) setStToUserBuilder:(UserBaseInfoNetBuilder*) builderForValue;
+- (UserPushMsgBuilder*) mergeStToUser:(UserBaseInfoNet*) value;
+- (UserPushMsgBuilder*) clearStToUser;
+@end
+
+@interface SCSystemUserbMsg : PBGeneratedMessage {
+@private
+  BOOL hasStUserPushMsg_:1;
+  UserPushMsg* stUserPushMsg;
+}
+- (BOOL) hasStUserPushMsg;
+@property (readonly, strong) UserPushMsg* stUserPushMsg;
+
++ (SCSystemUserbMsg*) defaultInstance;
+- (SCSystemUserbMsg*) defaultInstance;
+
+- (BOOL) isInitialized;
+- (void) writeToCodedOutputStream:(PBCodedOutputStream*) output;
+- (SCSystemUserbMsgBuilder*) builder;
++ (SCSystemUserbMsgBuilder*) builder;
++ (SCSystemUserbMsgBuilder*) builderWithPrototype:(SCSystemUserbMsg*) prototype;
+- (SCSystemUserbMsgBuilder*) toBuilder;
+
++ (SCSystemUserbMsg*) parseFromData:(NSData*) data;
++ (SCSystemUserbMsg*) parseFromData:(NSData*) data extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
++ (SCSystemUserbMsg*) parseFromInputStream:(NSInputStream*) input;
++ (SCSystemUserbMsg*) parseFromInputStream:(NSInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
++ (SCSystemUserbMsg*) parseFromCodedInputStream:(PBCodedInputStream*) input;
++ (SCSystemUserbMsg*) parseFromCodedInputStream:(PBCodedInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
+@end
+
+@interface SCSystemUserbMsgBuilder : PBGeneratedMessageBuilder {
+@private
+  SCSystemUserbMsg* result;
+}
+
+- (SCSystemUserbMsg*) defaultInstance;
+
+- (SCSystemUserbMsgBuilder*) clear;
+- (SCSystemUserbMsgBuilder*) clone;
+
+- (SCSystemUserbMsg*) build;
+- (SCSystemUserbMsg*) buildPartial;
+
+- (SCSystemUserbMsgBuilder*) mergeFrom:(SCSystemUserbMsg*) other;
+- (SCSystemUserbMsgBuilder*) mergeFromCodedInputStream:(PBCodedInputStream*) input;
+- (SCSystemUserbMsgBuilder*) mergeFromCodedInputStream:(PBCodedInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
+
+- (BOOL) hasStUserPushMsg;
+- (UserPushMsg*) stUserPushMsg;
+- (SCSystemUserbMsgBuilder*) setStUserPushMsg:(UserPushMsg*) value;
+- (SCSystemUserbMsgBuilder*) setStUserPushMsgBuilder:(UserPushMsgBuilder*) builderForValue;
+- (SCSystemUserbMsgBuilder*) mergeStUserPushMsg:(UserPushMsg*) value;
+- (SCSystemUserbMsgBuilder*) clearStUserPushMsg;
+@end
+
+@interface CSSystemUserMsgRsp : PBGeneratedMessage {
+@private
+  BOOL hasUuid_:1;
+  BOOL hasLMsgId_:1;
+  SInt64 uuid;
+  SInt64 lMsgId;
+}
+- (BOOL) hasUuid;
+- (BOOL) hasLMsgId;
+@property (readonly) SInt64 uuid;
+@property (readonly) SInt64 lMsgId;
+
++ (CSSystemUserMsgRsp*) defaultInstance;
+- (CSSystemUserMsgRsp*) defaultInstance;
+
+- (BOOL) isInitialized;
+- (void) writeToCodedOutputStream:(PBCodedOutputStream*) output;
+- (CSSystemUserMsgRspBuilder*) builder;
++ (CSSystemUserMsgRspBuilder*) builder;
++ (CSSystemUserMsgRspBuilder*) builderWithPrototype:(CSSystemUserMsgRsp*) prototype;
+- (CSSystemUserMsgRspBuilder*) toBuilder;
+
++ (CSSystemUserMsgRsp*) parseFromData:(NSData*) data;
++ (CSSystemUserMsgRsp*) parseFromData:(NSData*) data extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
++ (CSSystemUserMsgRsp*) parseFromInputStream:(NSInputStream*) input;
++ (CSSystemUserMsgRsp*) parseFromInputStream:(NSInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
++ (CSSystemUserMsgRsp*) parseFromCodedInputStream:(PBCodedInputStream*) input;
++ (CSSystemUserMsgRsp*) parseFromCodedInputStream:(PBCodedInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
+@end
+
+@interface CSSystemUserMsgRspBuilder : PBGeneratedMessageBuilder {
+@private
+  CSSystemUserMsgRsp* result;
+}
+
+- (CSSystemUserMsgRsp*) defaultInstance;
+
+- (CSSystemUserMsgRspBuilder*) clear;
+- (CSSystemUserMsgRspBuilder*) clone;
+
+- (CSSystemUserMsgRsp*) build;
+- (CSSystemUserMsgRsp*) buildPartial;
+
+- (CSSystemUserMsgRspBuilder*) mergeFrom:(CSSystemUserMsgRsp*) other;
+- (CSSystemUserMsgRspBuilder*) mergeFromCodedInputStream:(PBCodedInputStream*) input;
+- (CSSystemUserMsgRspBuilder*) mergeFromCodedInputStream:(PBCodedInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
+
+- (BOOL) hasUuid;
+- (SInt64) uuid;
+- (CSSystemUserMsgRspBuilder*) setUuid:(SInt64) value;
+- (CSSystemUserMsgRspBuilder*) clearUuid;
+
+- (BOOL) hasLMsgId;
+- (SInt64) lMsgId;
+- (CSSystemUserMsgRspBuilder*) setLMsgId:(SInt64) value;
+- (CSSystemUserMsgRspBuilder*) clearLMsgId;
 @end
 
 @interface CSGetFrontPageInfo : PBGeneratedMessage {

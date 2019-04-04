@@ -78076,6 +78076,1034 @@ static CSSystemClubMsgRsp* defaultCSSystemClubMsgRspInstance = nil;
 }
 @end
 
+@interface UserPushMsg ()
+@property SInt64 lMsgId;
+@property SInt64 lCreateTime;
+@property SInt64 uuid;
+@property SInt64 lClubid;
+@property SInt64 lCreditBalance;
+@property SInt64 lCreditInGame;
+@property SInt64 lCreditFrozen;
+@property (strong) UserBaseInfoNet* stToUser;
+@end
+
+@implementation UserPushMsg
+
+- (BOOL) hasLMsgId {
+  return !!hasLMsgId_;
+}
+- (void) setHasLMsgId:(BOOL) value_ {
+  hasLMsgId_ = !!value_;
+}
+@synthesize lMsgId;
+- (BOOL) hasLCreateTime {
+  return !!hasLCreateTime_;
+}
+- (void) setHasLCreateTime:(BOOL) value_ {
+  hasLCreateTime_ = !!value_;
+}
+@synthesize lCreateTime;
+- (BOOL) hasUuid {
+  return !!hasUuid_;
+}
+- (void) setHasUuid:(BOOL) value_ {
+  hasUuid_ = !!value_;
+}
+@synthesize uuid;
+- (BOOL) hasLClubid {
+  return !!hasLClubid_;
+}
+- (void) setHasLClubid:(BOOL) value_ {
+  hasLClubid_ = !!value_;
+}
+@synthesize lClubid;
+- (BOOL) hasLCreditBalance {
+  return !!hasLCreditBalance_;
+}
+- (void) setHasLCreditBalance:(BOOL) value_ {
+  hasLCreditBalance_ = !!value_;
+}
+@synthesize lCreditBalance;
+- (BOOL) hasLCreditInGame {
+  return !!hasLCreditInGame_;
+}
+- (void) setHasLCreditInGame:(BOOL) value_ {
+  hasLCreditInGame_ = !!value_;
+}
+@synthesize lCreditInGame;
+- (BOOL) hasLCreditFrozen {
+  return !!hasLCreditFrozen_;
+}
+- (void) setHasLCreditFrozen:(BOOL) value_ {
+  hasLCreditFrozen_ = !!value_;
+}
+@synthesize lCreditFrozen;
+- (BOOL) hasStToUser {
+  return !!hasStToUser_;
+}
+- (void) setHasStToUser:(BOOL) value_ {
+  hasStToUser_ = !!value_;
+}
+@synthesize stToUser;
+- (id) init {
+  if ((self = [super init])) {
+    self.lMsgId = 0L;
+    self.lCreateTime = 0L;
+    self.uuid = 0L;
+    self.lClubid = 0L;
+    self.lCreditBalance = 0L;
+    self.lCreditInGame = 0L;
+    self.lCreditFrozen = 0L;
+    self.stToUser = [UserBaseInfoNet defaultInstance];
+  }
+  return self;
+}
+static UserPushMsg* defaultUserPushMsgInstance = nil;
++ (void) initialize {
+  if (self == [UserPushMsg class]) {
+    defaultUserPushMsgInstance = [[UserPushMsg alloc] init];
+  }
+}
++ (UserPushMsg*) defaultInstance {
+  return defaultUserPushMsgInstance;
+}
+- (UserPushMsg*) defaultInstance {
+  return defaultUserPushMsgInstance;
+}
+- (BOOL) isInitialized {
+  if (!self.hasLMsgId) {
+    return NO;
+  }
+  if (self.hasStToUser) {
+    if (!self.stToUser.isInitialized) {
+      return NO;
+    }
+  }
+  return YES;
+}
+- (void) writeToCodedOutputStream:(PBCodedOutputStream*) output {
+  if (self.hasLMsgId) {
+    [output writeInt64:1 value:self.lMsgId];
+  }
+  if (self.hasLCreateTime) {
+    [output writeInt64:2 value:self.lCreateTime];
+  }
+  if (self.hasUuid) {
+    [output writeInt64:3 value:self.uuid];
+  }
+  if (self.hasLClubid) {
+    [output writeInt64:4 value:self.lClubid];
+  }
+  if (self.hasLCreditBalance) {
+    [output writeInt64:5 value:self.lCreditBalance];
+  }
+  if (self.hasLCreditInGame) {
+    [output writeInt64:6 value:self.lCreditInGame];
+  }
+  if (self.hasLCreditFrozen) {
+    [output writeInt64:7 value:self.lCreditFrozen];
+  }
+  if (self.hasStToUser) {
+    [output writeMessage:8 value:self.stToUser];
+  }
+  [self.unknownFields writeToCodedOutputStream:output];
+}
+- (SInt32) serializedSize {
+  __block SInt32 size_ = memoizedSerializedSize;
+  if (size_ != -1) {
+    return size_;
+  }
+
+  size_ = 0;
+  if (self.hasLMsgId) {
+    size_ += computeInt64Size(1, self.lMsgId);
+  }
+  if (self.hasLCreateTime) {
+    size_ += computeInt64Size(2, self.lCreateTime);
+  }
+  if (self.hasUuid) {
+    size_ += computeInt64Size(3, self.uuid);
+  }
+  if (self.hasLClubid) {
+    size_ += computeInt64Size(4, self.lClubid);
+  }
+  if (self.hasLCreditBalance) {
+    size_ += computeInt64Size(5, self.lCreditBalance);
+  }
+  if (self.hasLCreditInGame) {
+    size_ += computeInt64Size(6, self.lCreditInGame);
+  }
+  if (self.hasLCreditFrozen) {
+    size_ += computeInt64Size(7, self.lCreditFrozen);
+  }
+  if (self.hasStToUser) {
+    size_ += computeMessageSize(8, self.stToUser);
+  }
+  size_ += self.unknownFields.serializedSize;
+  memoizedSerializedSize = size_;
+  return size_;
+}
++ (UserPushMsg*) parseFromData:(NSData*) data {
+  return (UserPushMsg*)[[[UserPushMsg builder] mergeFromData:data] build];
+}
++ (UserPushMsg*) parseFromData:(NSData*) data extensionRegistry:(PBExtensionRegistry*) extensionRegistry {
+  return (UserPushMsg*)[[[UserPushMsg builder] mergeFromData:data extensionRegistry:extensionRegistry] build];
+}
++ (UserPushMsg*) parseFromInputStream:(NSInputStream*) input {
+  return (UserPushMsg*)[[[UserPushMsg builder] mergeFromInputStream:input] build];
+}
++ (UserPushMsg*) parseFromInputStream:(NSInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry {
+  return (UserPushMsg*)[[[UserPushMsg builder] mergeFromInputStream:input extensionRegistry:extensionRegistry] build];
+}
++ (UserPushMsg*) parseFromCodedInputStream:(PBCodedInputStream*) input {
+  return (UserPushMsg*)[[[UserPushMsg builder] mergeFromCodedInputStream:input] build];
+}
++ (UserPushMsg*) parseFromCodedInputStream:(PBCodedInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry {
+  return (UserPushMsg*)[[[UserPushMsg builder] mergeFromCodedInputStream:input extensionRegistry:extensionRegistry] build];
+}
++ (UserPushMsgBuilder*) builder {
+  return [[UserPushMsgBuilder alloc] init];
+}
++ (UserPushMsgBuilder*) builderWithPrototype:(UserPushMsg*) prototype {
+  return [[UserPushMsg builder] mergeFrom:prototype];
+}
+- (UserPushMsgBuilder*) builder {
+  return [UserPushMsg builder];
+}
+- (UserPushMsgBuilder*) toBuilder {
+  return [UserPushMsg builderWithPrototype:self];
+}
+- (void) writeDescriptionTo:(NSMutableString*) output withIndent:(NSString*) indent {
+  if (self.hasLMsgId) {
+    [output appendFormat:@"%@%@: %@\n", indent, @"lMsgId", [NSNumber numberWithLongLong:self.lMsgId]];
+  }
+  if (self.hasLCreateTime) {
+    [output appendFormat:@"%@%@: %@\n", indent, @"lCreateTime", [NSNumber numberWithLongLong:self.lCreateTime]];
+  }
+  if (self.hasUuid) {
+    [output appendFormat:@"%@%@: %@\n", indent, @"uuid", [NSNumber numberWithLongLong:self.uuid]];
+  }
+  if (self.hasLClubid) {
+    [output appendFormat:@"%@%@: %@\n", indent, @"lClubid", [NSNumber numberWithLongLong:self.lClubid]];
+  }
+  if (self.hasLCreditBalance) {
+    [output appendFormat:@"%@%@: %@\n", indent, @"lCreditBalance", [NSNumber numberWithLongLong:self.lCreditBalance]];
+  }
+  if (self.hasLCreditInGame) {
+    [output appendFormat:@"%@%@: %@\n", indent, @"lCreditInGame", [NSNumber numberWithLongLong:self.lCreditInGame]];
+  }
+  if (self.hasLCreditFrozen) {
+    [output appendFormat:@"%@%@: %@\n", indent, @"lCreditFrozen", [NSNumber numberWithLongLong:self.lCreditFrozen]];
+  }
+  if (self.hasStToUser) {
+    [output appendFormat:@"%@%@ {\n", indent, @"stToUser"];
+    [self.stToUser writeDescriptionTo:output
+                         withIndent:[NSString stringWithFormat:@"%@  ", indent]];
+    [output appendFormat:@"%@}\n", indent];
+  }
+  [self.unknownFields writeDescriptionTo:output withIndent:indent];
+}
+- (BOOL) isEqual:(id)other {
+  if (other == self) {
+    return YES;
+  }
+  if (![other isKindOfClass:[UserPushMsg class]]) {
+    return NO;
+  }
+  UserPushMsg *otherMessage = other;
+  return
+      self.hasLMsgId == otherMessage.hasLMsgId &&
+      (!self.hasLMsgId || self.lMsgId == otherMessage.lMsgId) &&
+      self.hasLCreateTime == otherMessage.hasLCreateTime &&
+      (!self.hasLCreateTime || self.lCreateTime == otherMessage.lCreateTime) &&
+      self.hasUuid == otherMessage.hasUuid &&
+      (!self.hasUuid || self.uuid == otherMessage.uuid) &&
+      self.hasLClubid == otherMessage.hasLClubid &&
+      (!self.hasLClubid || self.lClubid == otherMessage.lClubid) &&
+      self.hasLCreditBalance == otherMessage.hasLCreditBalance &&
+      (!self.hasLCreditBalance || self.lCreditBalance == otherMessage.lCreditBalance) &&
+      self.hasLCreditInGame == otherMessage.hasLCreditInGame &&
+      (!self.hasLCreditInGame || self.lCreditInGame == otherMessage.lCreditInGame) &&
+      self.hasLCreditFrozen == otherMessage.hasLCreditFrozen &&
+      (!self.hasLCreditFrozen || self.lCreditFrozen == otherMessage.lCreditFrozen) &&
+      self.hasStToUser == otherMessage.hasStToUser &&
+      (!self.hasStToUser || [self.stToUser isEqual:otherMessage.stToUser]) &&
+      (self.unknownFields == otherMessage.unknownFields || (self.unknownFields != nil && [self.unknownFields isEqual:otherMessage.unknownFields]));
+}
+- (NSUInteger) hash {
+  __block NSUInteger hashCode = 7;
+  if (self.hasLMsgId) {
+    hashCode = hashCode * 31 + [[NSNumber numberWithLongLong:self.lMsgId] hash];
+  }
+  if (self.hasLCreateTime) {
+    hashCode = hashCode * 31 + [[NSNumber numberWithLongLong:self.lCreateTime] hash];
+  }
+  if (self.hasUuid) {
+    hashCode = hashCode * 31 + [[NSNumber numberWithLongLong:self.uuid] hash];
+  }
+  if (self.hasLClubid) {
+    hashCode = hashCode * 31 + [[NSNumber numberWithLongLong:self.lClubid] hash];
+  }
+  if (self.hasLCreditBalance) {
+    hashCode = hashCode * 31 + [[NSNumber numberWithLongLong:self.lCreditBalance] hash];
+  }
+  if (self.hasLCreditInGame) {
+    hashCode = hashCode * 31 + [[NSNumber numberWithLongLong:self.lCreditInGame] hash];
+  }
+  if (self.hasLCreditFrozen) {
+    hashCode = hashCode * 31 + [[NSNumber numberWithLongLong:self.lCreditFrozen] hash];
+  }
+  if (self.hasStToUser) {
+    hashCode = hashCode * 31 + [self.stToUser hash];
+  }
+  hashCode = hashCode * 31 + [self.unknownFields hash];
+  return hashCode;
+}
+@end
+
+@interface UserPushMsgBuilder()
+@property (strong) UserPushMsg* result;
+@end
+
+@implementation UserPushMsgBuilder
+@synthesize result;
+- (id) init {
+  if ((self = [super init])) {
+    self.result = [[UserPushMsg alloc] init];
+  }
+  return self;
+}
+- (PBGeneratedMessage*) internalGetResult {
+  return result;
+}
+- (UserPushMsgBuilder*) clear {
+  self.result = [[UserPushMsg alloc] init];
+  return self;
+}
+- (UserPushMsgBuilder*) clone {
+  return [UserPushMsg builderWithPrototype:result];
+}
+- (UserPushMsg*) defaultInstance {
+  return [UserPushMsg defaultInstance];
+}
+- (UserPushMsg*) build {
+  [self checkInitialized];
+  return [self buildPartial];
+}
+- (UserPushMsg*) buildPartial {
+  UserPushMsg* returnMe = result;
+  self.result = nil;
+  return returnMe;
+}
+- (UserPushMsgBuilder*) mergeFrom:(UserPushMsg*) other {
+  if (other == [UserPushMsg defaultInstance]) {
+    return self;
+  }
+  if (other.hasLMsgId) {
+    [self setLMsgId:other.lMsgId];
+  }
+  if (other.hasLCreateTime) {
+    [self setLCreateTime:other.lCreateTime];
+  }
+  if (other.hasUuid) {
+    [self setUuid:other.uuid];
+  }
+  if (other.hasLClubid) {
+    [self setLClubid:other.lClubid];
+  }
+  if (other.hasLCreditBalance) {
+    [self setLCreditBalance:other.lCreditBalance];
+  }
+  if (other.hasLCreditInGame) {
+    [self setLCreditInGame:other.lCreditInGame];
+  }
+  if (other.hasLCreditFrozen) {
+    [self setLCreditFrozen:other.lCreditFrozen];
+  }
+  if (other.hasStToUser) {
+    [self mergeStToUser:other.stToUser];
+  }
+  [self mergeUnknownFields:other.unknownFields];
+  return self;
+}
+- (UserPushMsgBuilder*) mergeFromCodedInputStream:(PBCodedInputStream*) input {
+  return [self mergeFromCodedInputStream:input extensionRegistry:[PBExtensionRegistry emptyRegistry]];
+}
+- (UserPushMsgBuilder*) mergeFromCodedInputStream:(PBCodedInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry {
+  PBUnknownFieldSetBuilder* unknownFields = [PBUnknownFieldSet builderWithUnknownFields:self.unknownFields];
+  while (YES) {
+    SInt32 tag = [input readTag];
+    switch (tag) {
+      case 0:
+        [self setUnknownFields:[unknownFields build]];
+        return self;
+      default: {
+        if (![self parseUnknownField:input unknownFields:unknownFields extensionRegistry:extensionRegistry tag:tag]) {
+          [self setUnknownFields:[unknownFields build]];
+          return self;
+        }
+        break;
+      }
+      case 8: {
+        [self setLMsgId:[input readInt64]];
+        break;
+      }
+      case 16: {
+        [self setLCreateTime:[input readInt64]];
+        break;
+      }
+      case 24: {
+        [self setUuid:[input readInt64]];
+        break;
+      }
+      case 32: {
+        [self setLClubid:[input readInt64]];
+        break;
+      }
+      case 40: {
+        [self setLCreditBalance:[input readInt64]];
+        break;
+      }
+      case 48: {
+        [self setLCreditInGame:[input readInt64]];
+        break;
+      }
+      case 56: {
+        [self setLCreditFrozen:[input readInt64]];
+        break;
+      }
+      case 66: {
+        UserBaseInfoNetBuilder* subBuilder = [UserBaseInfoNet builder];
+        if (self.hasStToUser) {
+          [subBuilder mergeFrom:self.stToUser];
+        }
+        [input readMessage:subBuilder extensionRegistry:extensionRegistry];
+        [self setStToUser:[subBuilder buildPartial]];
+        break;
+      }
+    }
+  }
+}
+- (BOOL) hasLMsgId {
+  return result.hasLMsgId;
+}
+- (SInt64) lMsgId {
+  return result.lMsgId;
+}
+- (UserPushMsgBuilder*) setLMsgId:(SInt64) value {
+  result.hasLMsgId = YES;
+  result.lMsgId = value;
+  return self;
+}
+- (UserPushMsgBuilder*) clearLMsgId {
+  result.hasLMsgId = NO;
+  result.lMsgId = 0L;
+  return self;
+}
+- (BOOL) hasLCreateTime {
+  return result.hasLCreateTime;
+}
+- (SInt64) lCreateTime {
+  return result.lCreateTime;
+}
+- (UserPushMsgBuilder*) setLCreateTime:(SInt64) value {
+  result.hasLCreateTime = YES;
+  result.lCreateTime = value;
+  return self;
+}
+- (UserPushMsgBuilder*) clearLCreateTime {
+  result.hasLCreateTime = NO;
+  result.lCreateTime = 0L;
+  return self;
+}
+- (BOOL) hasUuid {
+  return result.hasUuid;
+}
+- (SInt64) uuid {
+  return result.uuid;
+}
+- (UserPushMsgBuilder*) setUuid:(SInt64) value {
+  result.hasUuid = YES;
+  result.uuid = value;
+  return self;
+}
+- (UserPushMsgBuilder*) clearUuid {
+  result.hasUuid = NO;
+  result.uuid = 0L;
+  return self;
+}
+- (BOOL) hasLClubid {
+  return result.hasLClubid;
+}
+- (SInt64) lClubid {
+  return result.lClubid;
+}
+- (UserPushMsgBuilder*) setLClubid:(SInt64) value {
+  result.hasLClubid = YES;
+  result.lClubid = value;
+  return self;
+}
+- (UserPushMsgBuilder*) clearLClubid {
+  result.hasLClubid = NO;
+  result.lClubid = 0L;
+  return self;
+}
+- (BOOL) hasLCreditBalance {
+  return result.hasLCreditBalance;
+}
+- (SInt64) lCreditBalance {
+  return result.lCreditBalance;
+}
+- (UserPushMsgBuilder*) setLCreditBalance:(SInt64) value {
+  result.hasLCreditBalance = YES;
+  result.lCreditBalance = value;
+  return self;
+}
+- (UserPushMsgBuilder*) clearLCreditBalance {
+  result.hasLCreditBalance = NO;
+  result.lCreditBalance = 0L;
+  return self;
+}
+- (BOOL) hasLCreditInGame {
+  return result.hasLCreditInGame;
+}
+- (SInt64) lCreditInGame {
+  return result.lCreditInGame;
+}
+- (UserPushMsgBuilder*) setLCreditInGame:(SInt64) value {
+  result.hasLCreditInGame = YES;
+  result.lCreditInGame = value;
+  return self;
+}
+- (UserPushMsgBuilder*) clearLCreditInGame {
+  result.hasLCreditInGame = NO;
+  result.lCreditInGame = 0L;
+  return self;
+}
+- (BOOL) hasLCreditFrozen {
+  return result.hasLCreditFrozen;
+}
+- (SInt64) lCreditFrozen {
+  return result.lCreditFrozen;
+}
+- (UserPushMsgBuilder*) setLCreditFrozen:(SInt64) value {
+  result.hasLCreditFrozen = YES;
+  result.lCreditFrozen = value;
+  return self;
+}
+- (UserPushMsgBuilder*) clearLCreditFrozen {
+  result.hasLCreditFrozen = NO;
+  result.lCreditFrozen = 0L;
+  return self;
+}
+- (BOOL) hasStToUser {
+  return result.hasStToUser;
+}
+- (UserBaseInfoNet*) stToUser {
+  return result.stToUser;
+}
+- (UserPushMsgBuilder*) setStToUser:(UserBaseInfoNet*) value {
+  result.hasStToUser = YES;
+  result.stToUser = value;
+  return self;
+}
+- (UserPushMsgBuilder*) setStToUserBuilder:(UserBaseInfoNetBuilder*) builderForValue {
+  return [self setStToUser:[builderForValue build]];
+}
+- (UserPushMsgBuilder*) mergeStToUser:(UserBaseInfoNet*) value {
+  if (result.hasStToUser &&
+      result.stToUser != [UserBaseInfoNet defaultInstance]) {
+    result.stToUser =
+      [[[UserBaseInfoNet builderWithPrototype:result.stToUser] mergeFrom:value] buildPartial];
+  } else {
+    result.stToUser = value;
+  }
+  result.hasStToUser = YES;
+  return self;
+}
+- (UserPushMsgBuilder*) clearStToUser {
+  result.hasStToUser = NO;
+  result.stToUser = [UserBaseInfoNet defaultInstance];
+  return self;
+}
+@end
+
+@interface SCSystemUserbMsg ()
+@property (strong) UserPushMsg* stUserPushMsg;
+@end
+
+@implementation SCSystemUserbMsg
+
+- (BOOL) hasStUserPushMsg {
+  return !!hasStUserPushMsg_;
+}
+- (void) setHasStUserPushMsg:(BOOL) value_ {
+  hasStUserPushMsg_ = !!value_;
+}
+@synthesize stUserPushMsg;
+- (id) init {
+  if ((self = [super init])) {
+    self.stUserPushMsg = [UserPushMsg defaultInstance];
+  }
+  return self;
+}
+static SCSystemUserbMsg* defaultSCSystemUserbMsgInstance = nil;
++ (void) initialize {
+  if (self == [SCSystemUserbMsg class]) {
+    defaultSCSystemUserbMsgInstance = [[SCSystemUserbMsg alloc] init];
+  }
+}
++ (SCSystemUserbMsg*) defaultInstance {
+  return defaultSCSystemUserbMsgInstance;
+}
+- (SCSystemUserbMsg*) defaultInstance {
+  return defaultSCSystemUserbMsgInstance;
+}
+- (BOOL) isInitialized {
+  if (self.hasStUserPushMsg) {
+    if (!self.stUserPushMsg.isInitialized) {
+      return NO;
+    }
+  }
+  return YES;
+}
+- (void) writeToCodedOutputStream:(PBCodedOutputStream*) output {
+  if (self.hasStUserPushMsg) {
+    [output writeMessage:1 value:self.stUserPushMsg];
+  }
+  [self.unknownFields writeToCodedOutputStream:output];
+}
+- (SInt32) serializedSize {
+  __block SInt32 size_ = memoizedSerializedSize;
+  if (size_ != -1) {
+    return size_;
+  }
+
+  size_ = 0;
+  if (self.hasStUserPushMsg) {
+    size_ += computeMessageSize(1, self.stUserPushMsg);
+  }
+  size_ += self.unknownFields.serializedSize;
+  memoizedSerializedSize = size_;
+  return size_;
+}
++ (SCSystemUserbMsg*) parseFromData:(NSData*) data {
+  return (SCSystemUserbMsg*)[[[SCSystemUserbMsg builder] mergeFromData:data] build];
+}
++ (SCSystemUserbMsg*) parseFromData:(NSData*) data extensionRegistry:(PBExtensionRegistry*) extensionRegistry {
+  return (SCSystemUserbMsg*)[[[SCSystemUserbMsg builder] mergeFromData:data extensionRegistry:extensionRegistry] build];
+}
++ (SCSystemUserbMsg*) parseFromInputStream:(NSInputStream*) input {
+  return (SCSystemUserbMsg*)[[[SCSystemUserbMsg builder] mergeFromInputStream:input] build];
+}
++ (SCSystemUserbMsg*) parseFromInputStream:(NSInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry {
+  return (SCSystemUserbMsg*)[[[SCSystemUserbMsg builder] mergeFromInputStream:input extensionRegistry:extensionRegistry] build];
+}
++ (SCSystemUserbMsg*) parseFromCodedInputStream:(PBCodedInputStream*) input {
+  return (SCSystemUserbMsg*)[[[SCSystemUserbMsg builder] mergeFromCodedInputStream:input] build];
+}
++ (SCSystemUserbMsg*) parseFromCodedInputStream:(PBCodedInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry {
+  return (SCSystemUserbMsg*)[[[SCSystemUserbMsg builder] mergeFromCodedInputStream:input extensionRegistry:extensionRegistry] build];
+}
++ (SCSystemUserbMsgBuilder*) builder {
+  return [[SCSystemUserbMsgBuilder alloc] init];
+}
++ (SCSystemUserbMsgBuilder*) builderWithPrototype:(SCSystemUserbMsg*) prototype {
+  return [[SCSystemUserbMsg builder] mergeFrom:prototype];
+}
+- (SCSystemUserbMsgBuilder*) builder {
+  return [SCSystemUserbMsg builder];
+}
+- (SCSystemUserbMsgBuilder*) toBuilder {
+  return [SCSystemUserbMsg builderWithPrototype:self];
+}
+- (void) writeDescriptionTo:(NSMutableString*) output withIndent:(NSString*) indent {
+  if (self.hasStUserPushMsg) {
+    [output appendFormat:@"%@%@ {\n", indent, @"stUserPushMsg"];
+    [self.stUserPushMsg writeDescriptionTo:output
+                         withIndent:[NSString stringWithFormat:@"%@  ", indent]];
+    [output appendFormat:@"%@}\n", indent];
+  }
+  [self.unknownFields writeDescriptionTo:output withIndent:indent];
+}
+- (BOOL) isEqual:(id)other {
+  if (other == self) {
+    return YES;
+  }
+  if (![other isKindOfClass:[SCSystemUserbMsg class]]) {
+    return NO;
+  }
+  SCSystemUserbMsg *otherMessage = other;
+  return
+      self.hasStUserPushMsg == otherMessage.hasStUserPushMsg &&
+      (!self.hasStUserPushMsg || [self.stUserPushMsg isEqual:otherMessage.stUserPushMsg]) &&
+      (self.unknownFields == otherMessage.unknownFields || (self.unknownFields != nil && [self.unknownFields isEqual:otherMessage.unknownFields]));
+}
+- (NSUInteger) hash {
+  __block NSUInteger hashCode = 7;
+  if (self.hasStUserPushMsg) {
+    hashCode = hashCode * 31 + [self.stUserPushMsg hash];
+  }
+  hashCode = hashCode * 31 + [self.unknownFields hash];
+  return hashCode;
+}
+@end
+
+@interface SCSystemUserbMsgBuilder()
+@property (strong) SCSystemUserbMsg* result;
+@end
+
+@implementation SCSystemUserbMsgBuilder
+@synthesize result;
+- (id) init {
+  if ((self = [super init])) {
+    self.result = [[SCSystemUserbMsg alloc] init];
+  }
+  return self;
+}
+- (PBGeneratedMessage*) internalGetResult {
+  return result;
+}
+- (SCSystemUserbMsgBuilder*) clear {
+  self.result = [[SCSystemUserbMsg alloc] init];
+  return self;
+}
+- (SCSystemUserbMsgBuilder*) clone {
+  return [SCSystemUserbMsg builderWithPrototype:result];
+}
+- (SCSystemUserbMsg*) defaultInstance {
+  return [SCSystemUserbMsg defaultInstance];
+}
+- (SCSystemUserbMsg*) build {
+  [self checkInitialized];
+  return [self buildPartial];
+}
+- (SCSystemUserbMsg*) buildPartial {
+  SCSystemUserbMsg* returnMe = result;
+  self.result = nil;
+  return returnMe;
+}
+- (SCSystemUserbMsgBuilder*) mergeFrom:(SCSystemUserbMsg*) other {
+  if (other == [SCSystemUserbMsg defaultInstance]) {
+    return self;
+  }
+  if (other.hasStUserPushMsg) {
+    [self mergeStUserPushMsg:other.stUserPushMsg];
+  }
+  [self mergeUnknownFields:other.unknownFields];
+  return self;
+}
+- (SCSystemUserbMsgBuilder*) mergeFromCodedInputStream:(PBCodedInputStream*) input {
+  return [self mergeFromCodedInputStream:input extensionRegistry:[PBExtensionRegistry emptyRegistry]];
+}
+- (SCSystemUserbMsgBuilder*) mergeFromCodedInputStream:(PBCodedInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry {
+  PBUnknownFieldSetBuilder* unknownFields = [PBUnknownFieldSet builderWithUnknownFields:self.unknownFields];
+  while (YES) {
+    SInt32 tag = [input readTag];
+    switch (tag) {
+      case 0:
+        [self setUnknownFields:[unknownFields build]];
+        return self;
+      default: {
+        if (![self parseUnknownField:input unknownFields:unknownFields extensionRegistry:extensionRegistry tag:tag]) {
+          [self setUnknownFields:[unknownFields build]];
+          return self;
+        }
+        break;
+      }
+      case 10: {
+        UserPushMsgBuilder* subBuilder = [UserPushMsg builder];
+        if (self.hasStUserPushMsg) {
+          [subBuilder mergeFrom:self.stUserPushMsg];
+        }
+        [input readMessage:subBuilder extensionRegistry:extensionRegistry];
+        [self setStUserPushMsg:[subBuilder buildPartial]];
+        break;
+      }
+    }
+  }
+}
+- (BOOL) hasStUserPushMsg {
+  return result.hasStUserPushMsg;
+}
+- (UserPushMsg*) stUserPushMsg {
+  return result.stUserPushMsg;
+}
+- (SCSystemUserbMsgBuilder*) setStUserPushMsg:(UserPushMsg*) value {
+  result.hasStUserPushMsg = YES;
+  result.stUserPushMsg = value;
+  return self;
+}
+- (SCSystemUserbMsgBuilder*) setStUserPushMsgBuilder:(UserPushMsgBuilder*) builderForValue {
+  return [self setStUserPushMsg:[builderForValue build]];
+}
+- (SCSystemUserbMsgBuilder*) mergeStUserPushMsg:(UserPushMsg*) value {
+  if (result.hasStUserPushMsg &&
+      result.stUserPushMsg != [UserPushMsg defaultInstance]) {
+    result.stUserPushMsg =
+      [[[UserPushMsg builderWithPrototype:result.stUserPushMsg] mergeFrom:value] buildPartial];
+  } else {
+    result.stUserPushMsg = value;
+  }
+  result.hasStUserPushMsg = YES;
+  return self;
+}
+- (SCSystemUserbMsgBuilder*) clearStUserPushMsg {
+  result.hasStUserPushMsg = NO;
+  result.stUserPushMsg = [UserPushMsg defaultInstance];
+  return self;
+}
+@end
+
+@interface CSSystemUserMsgRsp ()
+@property SInt64 uuid;
+@property SInt64 lMsgId;
+@end
+
+@implementation CSSystemUserMsgRsp
+
+- (BOOL) hasUuid {
+  return !!hasUuid_;
+}
+- (void) setHasUuid:(BOOL) value_ {
+  hasUuid_ = !!value_;
+}
+@synthesize uuid;
+- (BOOL) hasLMsgId {
+  return !!hasLMsgId_;
+}
+- (void) setHasLMsgId:(BOOL) value_ {
+  hasLMsgId_ = !!value_;
+}
+@synthesize lMsgId;
+- (id) init {
+  if ((self = [super init])) {
+    self.uuid = 0L;
+    self.lMsgId = 0L;
+  }
+  return self;
+}
+static CSSystemUserMsgRsp* defaultCSSystemUserMsgRspInstance = nil;
++ (void) initialize {
+  if (self == [CSSystemUserMsgRsp class]) {
+    defaultCSSystemUserMsgRspInstance = [[CSSystemUserMsgRsp alloc] init];
+  }
+}
++ (CSSystemUserMsgRsp*) defaultInstance {
+  return defaultCSSystemUserMsgRspInstance;
+}
+- (CSSystemUserMsgRsp*) defaultInstance {
+  return defaultCSSystemUserMsgRspInstance;
+}
+- (BOOL) isInitialized {
+  if (!self.hasUuid) {
+    return NO;
+  }
+  return YES;
+}
+- (void) writeToCodedOutputStream:(PBCodedOutputStream*) output {
+  if (self.hasUuid) {
+    [output writeInt64:1 value:self.uuid];
+  }
+  if (self.hasLMsgId) {
+    [output writeInt64:2 value:self.lMsgId];
+  }
+  [self.unknownFields writeToCodedOutputStream:output];
+}
+- (SInt32) serializedSize {
+  __block SInt32 size_ = memoizedSerializedSize;
+  if (size_ != -1) {
+    return size_;
+  }
+
+  size_ = 0;
+  if (self.hasUuid) {
+    size_ += computeInt64Size(1, self.uuid);
+  }
+  if (self.hasLMsgId) {
+    size_ += computeInt64Size(2, self.lMsgId);
+  }
+  size_ += self.unknownFields.serializedSize;
+  memoizedSerializedSize = size_;
+  return size_;
+}
++ (CSSystemUserMsgRsp*) parseFromData:(NSData*) data {
+  return (CSSystemUserMsgRsp*)[[[CSSystemUserMsgRsp builder] mergeFromData:data] build];
+}
++ (CSSystemUserMsgRsp*) parseFromData:(NSData*) data extensionRegistry:(PBExtensionRegistry*) extensionRegistry {
+  return (CSSystemUserMsgRsp*)[[[CSSystemUserMsgRsp builder] mergeFromData:data extensionRegistry:extensionRegistry] build];
+}
++ (CSSystemUserMsgRsp*) parseFromInputStream:(NSInputStream*) input {
+  return (CSSystemUserMsgRsp*)[[[CSSystemUserMsgRsp builder] mergeFromInputStream:input] build];
+}
++ (CSSystemUserMsgRsp*) parseFromInputStream:(NSInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry {
+  return (CSSystemUserMsgRsp*)[[[CSSystemUserMsgRsp builder] mergeFromInputStream:input extensionRegistry:extensionRegistry] build];
+}
++ (CSSystemUserMsgRsp*) parseFromCodedInputStream:(PBCodedInputStream*) input {
+  return (CSSystemUserMsgRsp*)[[[CSSystemUserMsgRsp builder] mergeFromCodedInputStream:input] build];
+}
++ (CSSystemUserMsgRsp*) parseFromCodedInputStream:(PBCodedInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry {
+  return (CSSystemUserMsgRsp*)[[[CSSystemUserMsgRsp builder] mergeFromCodedInputStream:input extensionRegistry:extensionRegistry] build];
+}
++ (CSSystemUserMsgRspBuilder*) builder {
+  return [[CSSystemUserMsgRspBuilder alloc] init];
+}
++ (CSSystemUserMsgRspBuilder*) builderWithPrototype:(CSSystemUserMsgRsp*) prototype {
+  return [[CSSystemUserMsgRsp builder] mergeFrom:prototype];
+}
+- (CSSystemUserMsgRspBuilder*) builder {
+  return [CSSystemUserMsgRsp builder];
+}
+- (CSSystemUserMsgRspBuilder*) toBuilder {
+  return [CSSystemUserMsgRsp builderWithPrototype:self];
+}
+- (void) writeDescriptionTo:(NSMutableString*) output withIndent:(NSString*) indent {
+  if (self.hasUuid) {
+    [output appendFormat:@"%@%@: %@\n", indent, @"uuid", [NSNumber numberWithLongLong:self.uuid]];
+  }
+  if (self.hasLMsgId) {
+    [output appendFormat:@"%@%@: %@\n", indent, @"lMsgId", [NSNumber numberWithLongLong:self.lMsgId]];
+  }
+  [self.unknownFields writeDescriptionTo:output withIndent:indent];
+}
+- (BOOL) isEqual:(id)other {
+  if (other == self) {
+    return YES;
+  }
+  if (![other isKindOfClass:[CSSystemUserMsgRsp class]]) {
+    return NO;
+  }
+  CSSystemUserMsgRsp *otherMessage = other;
+  return
+      self.hasUuid == otherMessage.hasUuid &&
+      (!self.hasUuid || self.uuid == otherMessage.uuid) &&
+      self.hasLMsgId == otherMessage.hasLMsgId &&
+      (!self.hasLMsgId || self.lMsgId == otherMessage.lMsgId) &&
+      (self.unknownFields == otherMessage.unknownFields || (self.unknownFields != nil && [self.unknownFields isEqual:otherMessage.unknownFields]));
+}
+- (NSUInteger) hash {
+  __block NSUInteger hashCode = 7;
+  if (self.hasUuid) {
+    hashCode = hashCode * 31 + [[NSNumber numberWithLongLong:self.uuid] hash];
+  }
+  if (self.hasLMsgId) {
+    hashCode = hashCode * 31 + [[NSNumber numberWithLongLong:self.lMsgId] hash];
+  }
+  hashCode = hashCode * 31 + [self.unknownFields hash];
+  return hashCode;
+}
+@end
+
+@interface CSSystemUserMsgRspBuilder()
+@property (strong) CSSystemUserMsgRsp* result;
+@end
+
+@implementation CSSystemUserMsgRspBuilder
+@synthesize result;
+- (id) init {
+  if ((self = [super init])) {
+    self.result = [[CSSystemUserMsgRsp alloc] init];
+  }
+  return self;
+}
+- (PBGeneratedMessage*) internalGetResult {
+  return result;
+}
+- (CSSystemUserMsgRspBuilder*) clear {
+  self.result = [[CSSystemUserMsgRsp alloc] init];
+  return self;
+}
+- (CSSystemUserMsgRspBuilder*) clone {
+  return [CSSystemUserMsgRsp builderWithPrototype:result];
+}
+- (CSSystemUserMsgRsp*) defaultInstance {
+  return [CSSystemUserMsgRsp defaultInstance];
+}
+- (CSSystemUserMsgRsp*) build {
+  [self checkInitialized];
+  return [self buildPartial];
+}
+- (CSSystemUserMsgRsp*) buildPartial {
+  CSSystemUserMsgRsp* returnMe = result;
+  self.result = nil;
+  return returnMe;
+}
+- (CSSystemUserMsgRspBuilder*) mergeFrom:(CSSystemUserMsgRsp*) other {
+  if (other == [CSSystemUserMsgRsp defaultInstance]) {
+    return self;
+  }
+  if (other.hasUuid) {
+    [self setUuid:other.uuid];
+  }
+  if (other.hasLMsgId) {
+    [self setLMsgId:other.lMsgId];
+  }
+  [self mergeUnknownFields:other.unknownFields];
+  return self;
+}
+- (CSSystemUserMsgRspBuilder*) mergeFromCodedInputStream:(PBCodedInputStream*) input {
+  return [self mergeFromCodedInputStream:input extensionRegistry:[PBExtensionRegistry emptyRegistry]];
+}
+- (CSSystemUserMsgRspBuilder*) mergeFromCodedInputStream:(PBCodedInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry {
+  PBUnknownFieldSetBuilder* unknownFields = [PBUnknownFieldSet builderWithUnknownFields:self.unknownFields];
+  while (YES) {
+    SInt32 tag = [input readTag];
+    switch (tag) {
+      case 0:
+        [self setUnknownFields:[unknownFields build]];
+        return self;
+      default: {
+        if (![self parseUnknownField:input unknownFields:unknownFields extensionRegistry:extensionRegistry tag:tag]) {
+          [self setUnknownFields:[unknownFields build]];
+          return self;
+        }
+        break;
+      }
+      case 8: {
+        [self setUuid:[input readInt64]];
+        break;
+      }
+      case 16: {
+        [self setLMsgId:[input readInt64]];
+        break;
+      }
+    }
+  }
+}
+- (BOOL) hasUuid {
+  return result.hasUuid;
+}
+- (SInt64) uuid {
+  return result.uuid;
+}
+- (CSSystemUserMsgRspBuilder*) setUuid:(SInt64) value {
+  result.hasUuid = YES;
+  result.uuid = value;
+  return self;
+}
+- (CSSystemUserMsgRspBuilder*) clearUuid {
+  result.hasUuid = NO;
+  result.uuid = 0L;
+  return self;
+}
+- (BOOL) hasLMsgId {
+  return result.hasLMsgId;
+}
+- (SInt64) lMsgId {
+  return result.lMsgId;
+}
+- (CSSystemUserMsgRspBuilder*) setLMsgId:(SInt64) value {
+  result.hasLMsgId = YES;
+  result.lMsgId = value;
+  return self;
+}
+- (CSSystemUserMsgRspBuilder*) clearLMsgId {
+  result.hasLMsgId = NO;
+  result.lMsgId = 0L;
+  return self;
+}
+@end
+
 @interface CSGetFrontPageInfo ()
 @property SInt64 uuid;
 @end

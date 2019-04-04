@@ -364,6 +364,27 @@ message KickUserOfflineResponse{
     required int32 iErrorCode = 1;
 }
 
+//玩家相关push
+message PushUserMsgRequest{
+    required int64 uuid = 1;
+    optional UserPushMsg stUserPushMsg = 2;
+};
+message PushUserMsgResponse{
+    required int32 iErrorCode = 1;                    //内部唯一标识，未注册填0
+};
+
+//让玩家自动买入的命令，授信申请联盟币，同意后主动下发
+message BuyInCreditRoomRequest{
+    required int64 uuid = 1;
+    required int64 lGameRoomId = 2;
+    required int64 lStacks=3;
+    optional int64 lClubID=4;                         //买入的人所在的俱乐部
+};
+message BuyInCreditRoomResponse{
+    required int32 iErrorCode = 1;                    //内部唯一标识，未注册填0
+};
+
+
 service MsgService {
     rpc pushFriendMsg(FriendMsgRequest) returns (FriendMsgResponse);
     rpc pushClubMsg(ClubMsgRequest) returns (ClubMsgResponse);
@@ -412,6 +433,10 @@ service MsgService {
     rpc refreshLocalThinkTiming(RefreshLocalThinkTimingRequest) returns (RefreshLocalThinkTimingResponse);
     // 系统封号时，踢玩家下线
     rpc kickUserOffline(KickUserOfflineRequest) returns (KickUserOfflineResponse);
+    // 玩家push相关，刷新联盟币余额
+    rpc pushUserMsg(PushUserMsgRequest) returns (PushUserMsgResponse);
+    // 让玩家自动买入的命令，授信申请联盟币，同意后主动下发
+    rpc buyInCreditRoom(BuyInCreditRoomRequest) returns (BuyInCreditRoomResponse);
 };
 
 option java_generic_services = true;
