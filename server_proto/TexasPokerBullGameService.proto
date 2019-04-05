@@ -194,16 +194,6 @@ message PauseBullGameResponse {
     optional int64 lBullGameRoomId = 3;                             // 房间 ID
 };
 
-// 强制结束房间
-message EndUpBullGameRequest {
-    required int64 uuid = 1;                                        // 房主玩家 ID
-    required int64 lBullGameRoomId = 2;                             // 房间 ID
-};
-
-message EndUpBullGameResponse {
-    required ERROR_CODE_TYPE eErrCode = 1;
-};
-
 // 游戏动作
 message BullGameActionRequest {
     required int64 uuid = 1;
@@ -396,7 +386,6 @@ service BullGameService {
     rpc setBullBuyinControlState(SetBullBuyinControlStateRequest) returns (SetBullBuyinControlStateResponse);
     rpc startBullGame(StartBullGameRequest) returns (StartBullGameResponse);
     rpc pauseBullGame(PauseBullGameRequest) returns (PauseBullGameResponse);
-    rpc endUpBullGame(EndUpBullGameRequest) returns (EndUpBullGameResponse);
 
     rpc bullGameAction(BullGameActionRequest) returns (BullGameActionResponse);
     rpc bullChangeCard(BullChangeCardRequest) returns (BullChangeCardResponse);

@@ -391,7 +391,7 @@ enum TEXAS_CMD{
     Cmd_CSCancelDelegateBullGameRoom = 390;
     Cmd_CSCreateBullGameRoom = 391;
     Cmd_CSCreateQuickBullGameRoom = 392;
-    Cmd_CSEndUpBullGame = 393;
+
     Cmd_CSEnterBullGameRoom = 394;
     Cmd_CSGetBullBillInfoByBillID = 395;
     Cmd_CSGetBullBillInfoByRoomID = 396;
@@ -410,6 +410,7 @@ enum TEXAS_CMD{
     Cmd_CSStartQuickBullGameRoom = 409;
     Cmd_SCBullGameRoomStateChange = 410;
     Cmd_SCSystemBullGameRoomMsg = 411;
+
     Cmd_CSSaveBullFavorite = 412;                          // 收藏Bull牌谱
     Cmd_CSShareBullFavorite = 413;                         // 分享Bull牌谱
     Cmd_CSRenameBullFavorite = 414;                        // 牌谱重命名
@@ -798,7 +799,7 @@ enum TEXAS_CMD{
     Cmd_SCCancelDelegateBullGameRoomRsp = 10390;
     Cmd_SCCreateBullGameRoomRsp = 10391;
     Cmd_SCCreateQuickBullGameRoomRsp = 10392;
-    Cmd_SCEndUpBullGameRsp = 10393;
+
     Cmd_SCEnterBullGameRoomRsp = 10394;
     Cmd_SCGetBullBillInfoByBillIDRsp = 10395;
     Cmd_SCGetBullBillInfoByRoomIDRsp = 10396;
