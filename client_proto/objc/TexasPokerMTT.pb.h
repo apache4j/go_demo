@@ -838,8 +838,8 @@
 @class SCSystemMsgBuilder;
 @class SCSystemQuickGameRoomMsg;
 @class SCSystemQuickGameRoomMsgBuilder;
-@class SCSystemUserbMsg;
-@class SCSystemUserbMsgBuilder;
+@class SCSystemUserMsg;
+@class SCSystemUserMsgBuilder;
 @class SCTemporarilyLeaveRsp;
 @class SCTemporarilyLeaveRspBuilder;
 @class SCUploadAPNTokenRsp;

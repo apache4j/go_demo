@@ -78628,11 +78628,11 @@ static UserPushMsg* defaultUserPushMsgInstance = nil;
 }
 @end
 
-@interface SCSystemUserbMsg ()
+@interface SCSystemUserMsg ()
 @property (strong) UserPushMsg* stUserPushMsg;
 @end
 
-@implementation SCSystemUserbMsg
+@implementation SCSystemUserMsg
 
 - (BOOL) hasStUserPushMsg {
   return !!hasStUserPushMsg_;
@@ -78647,17 +78647,17 @@ static UserPushMsg* defaultUserPushMsgInstance = nil;
   }
   return self;
 }
-static SCSystemUserbMsg* defaultSCSystemUserbMsgInstance = nil;
+static SCSystemUserMsg* defaultSCSystemUserMsgInstance = nil;
 + (void) initialize {
-  if (self == [SCSystemUserbMsg class]) {
-    defaultSCSystemUserbMsgInstance = [[SCSystemUserbMsg alloc] init];
+  if (self == [SCSystemUserMsg class]) {
+    defaultSCSystemUserMsgInstance = [[SCSystemUserMsg alloc] init];
   }
 }
-+ (SCSystemUserbMsg*) defaultInstance {
-  return defaultSCSystemUserbMsgInstance;
++ (SCSystemUserMsg*) defaultInstance {
+  return defaultSCSystemUserMsgInstance;
 }
-- (SCSystemUserbMsg*) defaultInstance {
-  return defaultSCSystemUserbMsgInstance;
+- (SCSystemUserMsg*) defaultInstance {
+  return defaultSCSystemUserMsgInstance;
 }
 - (BOOL) isInitialized {
   if (self.hasStUserPushMsg) {
@@ -78687,35 +78687,35 @@ static SCSystemUserbMsg* defaultSCSystemUserbMsgInstance = nil;
   memoizedSerializedSize = size_;
   return size_;
 }
-+ (SCSystemUserbMsg*) parseFromData:(NSData*) data {
-  return (SCSystemUserbMsg*)[[[SCSystemUserbMsg builder] mergeFromData:data] build];
++ (SCSystemUserMsg*) parseFromData:(NSData*) data {
+  return (SCSystemUserMsg*)[[[SCSystemUserMsg builder] mergeFromData:data] build];
 }
-+ (SCSystemUserbMsg*) parseFromData:(NSData*) data extensionRegistry:(PBExtensionRegistry*) extensionRegistry {
-  return (SCSystemUserbMsg*)[[[SCSystemUserbMsg builder] mergeFromData:data extensionRegistry:extensionRegistry] build];
++ (SCSystemUserMsg*) parseFromData:(NSData*) data extensionRegistry:(PBExtensionRegistry*) extensionRegistry {
+  return (SCSystemUserMsg*)[[[SCSystemUserMsg builder] mergeFromData:data extensionRegistry:extensionRegistry] build];
 }
-+ (SCSystemUserbMsg*) parseFromInputStream:(NSInputStream*) input {
-  return (SCSystemUserbMsg*)[[[SCSystemUserbMsg builder] mergeFromInputStream:input] build];
++ (SCSystemUserMsg*) parseFromInputStream:(NSInputStream*) input {
+  return (SCSystemUserMsg*)[[[SCSystemUserMsg builder] mergeFromInputStream:input] build];
 }
-+ (SCSystemUserbMsg*) parseFromInputStream:(NSInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry {
-  return (SCSystemUserbMsg*)[[[SCSystemUserbMsg builder] mergeFromInputStream:input extensionRegistry:extensionRegistry] build];
++ (SCSystemUserMsg*) parseFromInputStream:(NSInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry {
+  return (SCSystemUserMsg*)[[[SCSystemUserMsg builder] mergeFromInputStream:input extensionRegistry:extensionRegistry] build];
 }
-+ (SCSystemUserbMsg*) parseFromCodedInputStream:(PBCodedInputStream*) input {
-  return (SCSystemUserbMsg*)[[[SCSystemUserbMsg builder] mergeFromCodedInputStream:input] build];
++ (SCSystemUserMsg*) parseFromCodedInputStream:(PBCodedInputStream*) input {
+  return (SCSystemUserMsg*)[[[SCSystemUserMsg builder] mergeFromCodedInputStream:input] build];
 }
-+ (SCSystemUserbMsg*) parseFromCodedInputStream:(PBCodedInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry {
-  return (SCSystemUserbMsg*)[[[SCSystemUserbMsg builder] mergeFromCodedInputStream:input extensionRegistry:extensionRegistry] build];
++ (SCSystemUserMsg*) parseFromCodedInputStream:(PBCodedInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry {
+  return (SCSystemUserMsg*)[[[SCSystemUserMsg builder] mergeFromCodedInputStream:input extensionRegistry:extensionRegistry] build];
 }
-+ (SCSystemUserbMsgBuilder*) builder {
-  return [[SCSystemUserbMsgBuilder alloc] init];
++ (SCSystemUserMsgBuilder*) builder {
+  return [[SCSystemUserMsgBuilder alloc] init];
 }
-+ (SCSystemUserbMsgBuilder*) builderWithPrototype:(SCSystemUserbMsg*) prototype {
-  return [[SCSystemUserbMsg builder] mergeFrom:prototype];
++ (SCSystemUserMsgBuilder*) builderWithPrototype:(SCSystemUserMsg*) prototype {
+  return [[SCSystemUserMsg builder] mergeFrom:prototype];
 }
-- (SCSystemUserbMsgBuilder*) builder {
-  return [SCSystemUserbMsg builder];
+- (SCSystemUserMsgBuilder*) builder {
+  return [SCSystemUserMsg builder];
 }
-- (SCSystemUserbMsgBuilder*) toBuilder {
-  return [SCSystemUserbMsg builderWithPrototype:self];
+- (SCSystemUserMsgBuilder*) toBuilder {
+  return [SCSystemUserMsg builderWithPrototype:self];
 }
 - (void) writeDescriptionTo:(NSMutableString*) output withIndent:(NSString*) indent {
   if (self.hasStUserPushMsg) {
@@ -78730,10 +78730,10 @@ static SCSystemUserbMsg* defaultSCSystemUserbMsgInstance = nil;
   if (other == self) {
     return YES;
   }
-  if (![other isKindOfClass:[SCSystemUserbMsg class]]) {
+  if (![other isKindOfClass:[SCSystemUserMsg class]]) {
     return NO;
   }
-  SCSystemUserbMsg *otherMessage = other;
+  SCSystemUserMsg *otherMessage = other;
   return
       self.hasStUserPushMsg == otherMessage.hasStUserPushMsg &&
       (!self.hasStUserPushMsg || [self.stUserPushMsg isEqual:otherMessage.stUserPushMsg]) &&
@@ -78749,42 +78749,42 @@ static SCSystemUserbMsg* defaultSCSystemUserbMsgInstance = nil;
 }
 @end
 
-@interface SCSystemUserbMsgBuilder()
-@property (strong) SCSystemUserbMsg* result;
+@interface SCSystemUserMsgBuilder()
+@property (strong) SCSystemUserMsg* result;
 @end
 
-@implementation SCSystemUserbMsgBuilder
+@implementation SCSystemUserMsgBuilder
 @synthesize result;
 - (id) init {
   if ((self = [super init])) {
-    self.result = [[SCSystemUserbMsg alloc] init];
+    self.result = [[SCSystemUserMsg alloc] init];
   }
   return self;
 }
 - (PBGeneratedMessage*) internalGetResult {
   return result;
 }
-- (SCSystemUserbMsgBuilder*) clear {
-  self.result = [[SCSystemUserbMsg alloc] init];
+- (SCSystemUserMsgBuilder*) clear {
+  self.result = [[SCSystemUserMsg alloc] init];
   return self;
 }
-- (SCSystemUserbMsgBuilder*) clone {
-  return [SCSystemUserbMsg builderWithPrototype:result];
+- (SCSystemUserMsgBuilder*) clone {
+  return [SCSystemUserMsg builderWithPrototype:result];
 }
-- (SCSystemUserbMsg*) defaultInstance {
-  return [SCSystemUserbMsg defaultInstance];
+- (SCSystemUserMsg*) defaultInstance {
+  return [SCSystemUserMsg defaultInstance];
 }
-- (SCSystemUserbMsg*) build {
+- (SCSystemUserMsg*) build {
   [self checkInitialized];
   return [self buildPartial];
 }
-- (SCSystemUserbMsg*) buildPartial {
-  SCSystemUserbMsg* returnMe = result;
+- (SCSystemUserMsg*) buildPartial {
+  SCSystemUserMsg* returnMe = result;
   self.result = nil;
   return returnMe;
 }
-- (SCSystemUserbMsgBuilder*) mergeFrom:(SCSystemUserbMsg*) other {
-  if (other == [SCSystemUserbMsg defaultInstance]) {
+- (SCSystemUserMsgBuilder*) mergeFrom:(SCSystemUserMsg*) other {
+  if (other == [SCSystemUserMsg defaultInstance]) {
     return self;
   }
   if (other.hasStUserPushMsg) {
@@ -78793,10 +78793,10 @@ static SCSystemUserbMsg* defaultSCSystemUserbMsgInstance = nil;
   [self mergeUnknownFields:other.unknownFields];
   return self;
 }
-- (SCSystemUserbMsgBuilder*) mergeFromCodedInputStream:(PBCodedInputStream*) input {
+- (SCSystemUserMsgBuilder*) mergeFromCodedInputStream:(PBCodedInputStream*) input {
   return [self mergeFromCodedInputStream:input extensionRegistry:[PBExtensionRegistry emptyRegistry]];
 }
-- (SCSystemUserbMsgBuilder*) mergeFromCodedInputStream:(PBCodedInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry {
+- (SCSystemUserMsgBuilder*) mergeFromCodedInputStream:(PBCodedInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry {
   PBUnknownFieldSetBuilder* unknownFields = [PBUnknownFieldSet builderWithUnknownFields:self.unknownFields];
   while (YES) {
     SInt32 tag = [input readTag];
@@ -78829,15 +78829,15 @@ static SCSystemUserbMsg* defaultSCSystemUserbMsgInstance = nil;
 - (UserPushMsg*) stUserPushMsg {
   return result.stUserPushMsg;
 }
-- (SCSystemUserbMsgBuilder*) setStUserPushMsg:(UserPushMsg*) value {
+- (SCSystemUserMsgBuilder*) setStUserPushMsg:(UserPushMsg*) value {
   result.hasStUserPushMsg = YES;
   result.stUserPushMsg = value;
   return self;
 }
-- (SCSystemUserbMsgBuilder*) setStUserPushMsgBuilder:(UserPushMsgBuilder*) builderForValue {
+- (SCSystemUserMsgBuilder*) setStUserPushMsgBuilder:(UserPushMsgBuilder*) builderForValue {
   return [self setStUserPushMsg:[builderForValue build]];
 }
-- (SCSystemUserbMsgBuilder*) mergeStUserPushMsg:(UserPushMsg*) value {
+- (SCSystemUserMsgBuilder*) mergeStUserPushMsg:(UserPushMsg*) value {
   if (result.hasStUserPushMsg &&
       result.stUserPushMsg != [UserPushMsg defaultInstance]) {
     result.stUserPushMsg =
@@ -78848,7 +78848,7 @@ static SCSystemUserbMsg* defaultSCSystemUserbMsgInstance = nil;
   result.hasStUserPushMsg = YES;
   return self;
 }
-- (SCSystemUserbMsgBuilder*) clearStUserPushMsg {
+- (SCSystemUserMsgBuilder*) clearStUserPushMsg {
   result.hasStUserPushMsg = NO;
   result.stUserPushMsg = [UserPushMsg defaultInstance];
   return self;

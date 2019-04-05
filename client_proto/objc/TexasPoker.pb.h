@@ -740,8 +740,8 @@
 @class SCSystemMsgBuilder;
 @class SCSystemQuickGameRoomMsg;
 @class SCSystemQuickGameRoomMsgBuilder;
-@class SCSystemUserbMsg;
-@class SCSystemUserbMsgBuilder;
+@class SCSystemUserMsg;
+@class SCSystemUserMsgBuilder;
 @class SCTemporarilyLeaveRsp;
 @class SCTemporarilyLeaveRspBuilder;
 @class SCUploadAPNTokenRsp;
@@ -17377,7 +17377,7 @@ BOOL INSURANCE_STATUSIsValidValue(INSURANCE_STATUS value);
 - (UserPushMsgBuilder*) clearStToUser;
 @end
 
-@interface SCSystemUserbMsg : PBGeneratedMessage {
+@interface SCSystemUserMsg : PBGeneratedMessage {
 @private
   BOOL hasStUserPushMsg_:1;
   UserPushMsg* stUserPushMsg;
@@ -17385,47 +17385,47 @@ BOOL INSURANCE_STATUSIsValidValue(INSURANCE_STATUS value);
 - (BOOL) hasStUserPushMsg;
 @property (readonly, strong) UserPushMsg* stUserPushMsg;
 
-+ (SCSystemUserbMsg*) defaultInstance;
-- (SCSystemUserbMsg*) defaultInstance;
++ (SCSystemUserMsg*) defaultInstance;
+- (SCSystemUserMsg*) defaultInstance;
 
 - (BOOL) isInitialized;
 - (void) writeToCodedOutputStream:(PBCodedOutputStream*) output;
-- (SCSystemUserbMsgBuilder*) builder;
-+ (SCSystemUserbMsgBuilder*) builder;
-+ (SCSystemUserbMsgBuilder*) builderWithPrototype:(SCSystemUserbMsg*) prototype;
-- (SCSystemUserbMsgBuilder*) toBuilder;
+- (SCSystemUserMsgBuilder*) builder;
++ (SCSystemUserMsgBuilder*) builder;
++ (SCSystemUserMsgBuilder*) builderWithPrototype:(SCSystemUserMsg*) prototype;
+- (SCSystemUserMsgBuilder*) toBuilder;
 
-+ (SCSystemUserbMsg*) parseFromData:(NSData*) data;
-+ (SCSystemUserbMsg*) parseFromData:(NSData*) data extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
-+ (SCSystemUserbMsg*) parseFromInputStream:(NSInputStream*) input;
-+ (SCSystemUserbMsg*) parseFromInputStream:(NSInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
-+ (SCSystemUserbMsg*) parseFromCodedInputStream:(PBCodedInputStream*) input;
-+ (SCSystemUserbMsg*) parseFromCodedInputStream:(PBCodedInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
++ (SCSystemUserMsg*) parseFromData:(NSData*) data;
++ (SCSystemUserMsg*) parseFromData:(NSData*) data extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
++ (SCSystemUserMsg*) parseFromInputStream:(NSInputStream*) input;
++ (SCSystemUserMsg*) parseFromInputStream:(NSInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
++ (SCSystemUserMsg*) parseFromCodedInputStream:(PBCodedInputStream*) input;
++ (SCSystemUserMsg*) parseFromCodedInputStream:(PBCodedInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
 @end
 
-@interface SCSystemUserbMsgBuilder : PBGeneratedMessageBuilder {
+@interface SCSystemUserMsgBuilder : PBGeneratedMessageBuilder {
 @private
-  SCSystemUserbMsg* result;
+  SCSystemUserMsg* result;
 }
 
-- (SCSystemUserbMsg*) defaultInstance;
+- (SCSystemUserMsg*) defaultInstance;
 
-- (SCSystemUserbMsgBuilder*) clear;
-- (SCSystemUserbMsgBuilder*) clone;
+- (SCSystemUserMsgBuilder*) clear;
+- (SCSystemUserMsgBuilder*) clone;
 
-- (SCSystemUserbMsg*) build;
-- (SCSystemUserbMsg*) buildPartial;
+- (SCSystemUserMsg*) build;
+- (SCSystemUserMsg*) buildPartial;
 
-- (SCSystemUserbMsgBuilder*) mergeFrom:(SCSystemUserbMsg*) other;
-- (SCSystemUserbMsgBuilder*) mergeFromCodedInputStream:(PBCodedInputStream*) input;
-- (SCSystemUserbMsgBuilder*) mergeFromCodedInputStream:(PBCodedInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
+- (SCSystemUserMsgBuilder*) mergeFrom:(SCSystemUserMsg*) other;
+- (SCSystemUserMsgBuilder*) mergeFromCodedInputStream:(PBCodedInputStream*) input;
+- (SCSystemUserMsgBuilder*) mergeFromCodedInputStream:(PBCodedInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
 
 - (BOOL) hasStUserPushMsg;
 - (UserPushMsg*) stUserPushMsg;
-- (SCSystemUserbMsgBuilder*) setStUserPushMsg:(UserPushMsg*) value;
-- (SCSystemUserbMsgBuilder*) setStUserPushMsgBuilder:(UserPushMsgBuilder*) builderForValue;
-- (SCSystemUserbMsgBuilder*) mergeStUserPushMsg:(UserPushMsg*) value;
-- (SCSystemUserbMsgBuilder*) clearStUserPushMsg;
+- (SCSystemUserMsgBuilder*) setStUserPushMsg:(UserPushMsg*) value;
+- (SCSystemUserMsgBuilder*) setStUserPushMsgBuilder:(UserPushMsgBuilder*) builderForValue;
+- (SCSystemUserMsgBuilder*) mergeStUserPushMsg:(UserPushMsg*) value;
+- (SCSystemUserMsgBuilder*) clearStUserPushMsg;
 @end
 
 @interface CSSystemUserMsgRsp : PBGeneratedMessage {

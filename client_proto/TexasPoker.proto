@@ -1962,7 +1962,7 @@ message UserPushMsg
 };
 
 //下发玩家相关消息
-message SCSystemUserbMsg{
+message SCSystemUserMsg{
     optional UserPushMsg stUserPushMsg=1;
 };
 
