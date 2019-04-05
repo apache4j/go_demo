@@ -421,7 +421,7 @@ typedef enum {
   TEXAS_CMDCmdCsremoveBullFavorite = 416,
   TEXAS_CMDCmdCsupdateClubUserStatus = 417,
   TEXAS_CMDCmdCsbullChangeCard = 418,
-  TEXAS_CMDCmdScsystemUserbMsg = 419,
+  TEXAS_CMDCmdScsystemUserMsg = 419,
   TEXAS_CMDCmdScregisterRsp = 1001,
   TEXAS_CMDCmdScuploadPhoneNumberRsp = 1002,
   TEXAS_CMDCmdScuploadVerifyCodeRsp = 1003,
