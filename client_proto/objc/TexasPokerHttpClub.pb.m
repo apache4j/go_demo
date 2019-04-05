@@ -26610,6 +26610,7 @@ static SCGetUserLeagueCreditInfoRsp* defaultSCGetUserLeagueCreditInfoRspInstance
 @property SInt64 uuid;
 @property SInt64 lClubId;
 @property SInt64 lCreditCoid;
+@property SInt64 lGameRoomId;
 @end
 
 @implementation CSUserApplyLeagueCreditCoin
@@ -26635,11 +26636,19 @@ static SCGetUserLeagueCreditInfoRsp* defaultSCGetUserLeagueCreditInfoRspInstance
   hasLCreditCoid_ = !!value_;
 }
 @synthesize lCreditCoid;
+- (BOOL) hasLGameRoomId {
+  return !!hasLGameRoomId_;
+}
+- (void) setHasLGameRoomId:(BOOL) value_ {
+  hasLGameRoomId_ = !!value_;
+}
+@synthesize lGameRoomId;
 - (id) init {
   if ((self = [super init])) {
     self.uuid = 0L;
     self.lClubId = 0L;
     self.lCreditCoid = 0L;
+    self.lGameRoomId = 0L;
   }
   return self;
 }
@@ -26677,6 +26686,9 @@ static CSUserApplyLeagueCreditCoin* defaultCSUserApplyLeagueCreditCoinInstance =
   if (self.hasLCreditCoid) {
     [output writeInt64:3 value:self.lCreditCoid];
   }
+  if (self.hasLGameRoomId) {
+    [output writeInt64:4 value:self.lGameRoomId];
+  }
   [self.unknownFields writeToCodedOutputStream:output];
 }
 - (SInt32) serializedSize {
@@ -26694,6 +26706,9 @@ static CSUserApplyLeagueCreditCoin* defaultCSUserApplyLeagueCreditCoinInstance =
   }
   if (self.hasLCreditCoid) {
     size_ += computeInt64Size(3, self.lCreditCoid);
+  }
+  if (self.hasLGameRoomId) {
+    size_ += computeInt64Size(4, self.lGameRoomId);
   }
   size_ += self.unknownFields.serializedSize;
   memoizedSerializedSize = size_;
@@ -26739,6 +26754,9 @@ static CSUserApplyLeagueCreditCoin* defaultCSUserApplyLeagueCreditCoinInstance =
   if (self.hasLCreditCoid) {
     [output appendFormat:@"%@%@: %@\n", indent, @"lCreditCoid", [NSNumber numberWithLongLong:self.lCreditCoid]];
   }
+  if (self.hasLGameRoomId) {
+    [output appendFormat:@"%@%@: %@\n", indent, @"lGameRoomId", [NSNumber numberWithLongLong:self.lGameRoomId]];
+  }
   [self.unknownFields writeDescriptionTo:output withIndent:indent];
 }
 - (BOOL) isEqual:(id)other {
@@ -26756,6 +26774,8 @@ static CSUserApplyLeagueCreditCoin* defaultCSUserApplyLeagueCreditCoinInstance =
       (!self.hasLClubId || self.lClubId == otherMessage.lClubId) &&
       self.hasLCreditCoid == otherMessage.hasLCreditCoid &&
       (!self.hasLCreditCoid || self.lCreditCoid == otherMessage.lCreditCoid) &&
+      self.hasLGameRoomId == otherMessage.hasLGameRoomId &&
+      (!self.hasLGameRoomId || self.lGameRoomId == otherMessage.lGameRoomId) &&
       (self.unknownFields == otherMessage.unknownFields || (self.unknownFields != nil && [self.unknownFields isEqual:otherMessage.unknownFields]));
 }
 - (NSUInteger) hash {
@@ -26768,6 +26788,9 @@ static CSUserApplyLeagueCreditCoin* defaultCSUserApplyLeagueCreditCoinInstance =
   }
   if (self.hasLCreditCoid) {
     hashCode = hashCode * 31 + [[NSNumber numberWithLongLong:self.lCreditCoid] hash];
+  }
+  if (self.hasLGameRoomId) {
+    hashCode = hashCode * 31 + [[NSNumber numberWithLongLong:self.lGameRoomId] hash];
   }
   hashCode = hashCode * 31 + [self.unknownFields hash];
   return hashCode;
@@ -26821,6 +26844,9 @@ static CSUserApplyLeagueCreditCoin* defaultCSUserApplyLeagueCreditCoinInstance =
   if (other.hasLCreditCoid) {
     [self setLCreditCoid:other.lCreditCoid];
   }
+  if (other.hasLGameRoomId) {
+    [self setLGameRoomId:other.lGameRoomId];
+  }
   [self mergeUnknownFields:other.unknownFields];
   return self;
 }
@@ -26852,6 +26878,10 @@ static CSUserApplyLeagueCreditCoin* defaultCSUserApplyLeagueCreditCoinInstance =
       }
       case 24: {
         [self setLCreditCoid:[input readInt64]];
+        break;
+      }
+      case 32: {
+        [self setLGameRoomId:[input readInt64]];
         break;
       }
     }
@@ -26903,6 +26933,22 @@ static CSUserApplyLeagueCreditCoin* defaultCSUserApplyLeagueCreditCoinInstance =
 - (CSUserApplyLeagueCreditCoinBuilder*) clearLCreditCoid {
   result.hasLCreditCoid = NO;
   result.lCreditCoid = 0L;
+  return self;
+}
+- (BOOL) hasLGameRoomId {
+  return result.hasLGameRoomId;
+}
+- (SInt64) lGameRoomId {
+  return result.lGameRoomId;
+}
+- (CSUserApplyLeagueCreditCoinBuilder*) setLGameRoomId:(SInt64) value {
+  result.hasLGameRoomId = YES;
+  result.lGameRoomId = value;
+  return self;
+}
+- (CSUserApplyLeagueCreditCoinBuilder*) clearLGameRoomId {
+  result.hasLGameRoomId = NO;
+  result.lGameRoomId = 0L;
   return self;
 }
 @end
@@ -27201,6 +27247,7 @@ static SCUserApplyLeagueCreditCoinRsp* defaultSCUserApplyLeagueCreditCoinRspInst
 @property SInt64 lCreateTime;
 @property (strong) NSString* sApplicantIcon;
 @property SInt64 lMsgId;
+@property SInt64 lGameRoomId;
 @end
 
 @implementation ApplayCreditMsg
@@ -27324,6 +27371,13 @@ static SCUserApplyLeagueCreditCoinRsp* defaultSCUserApplyLeagueCreditCoinRspInst
   hasLMsgId_ = !!value_;
 }
 @synthesize lMsgId;
+- (BOOL) hasLGameRoomId {
+  return !!hasLGameRoomId_;
+}
+- (void) setHasLGameRoomId:(BOOL) value_ {
+  hasLGameRoomId_ = !!value_;
+}
+@synthesize lGameRoomId;
 - (id) init {
   if ((self = [super init])) {
     self.lApplicantUuid = 0L;
@@ -27343,6 +27397,7 @@ static SCUserApplyLeagueCreditCoinRsp* defaultSCUserApplyLeagueCreditCoinRspInst
     self.lCreateTime = 0L;
     self.sApplicantIcon = @"";
     self.lMsgId = 0L;
+    self.lGameRoomId = 0L;
   }
   return self;
 }
@@ -27419,6 +27474,9 @@ static ApplayCreditMsg* defaultApplayCreditMsgInstance = nil;
   if (self.hasLMsgId) {
     [output writeInt64:17 value:self.lMsgId];
   }
+  if (self.hasLGameRoomId) {
+    [output writeInt64:18 value:self.lGameRoomId];
+  }
   [self.unknownFields writeToCodedOutputStream:output];
 }
 - (SInt32) serializedSize {
@@ -27478,6 +27536,9 @@ static ApplayCreditMsg* defaultApplayCreditMsgInstance = nil;
   }
   if (self.hasLMsgId) {
     size_ += computeInt64Size(17, self.lMsgId);
+  }
+  if (self.hasLGameRoomId) {
+    size_ += computeInt64Size(18, self.lGameRoomId);
   }
   size_ += self.unknownFields.serializedSize;
   memoizedSerializedSize = size_;
@@ -27565,6 +27626,9 @@ static ApplayCreditMsg* defaultApplayCreditMsgInstance = nil;
   if (self.hasLMsgId) {
     [output appendFormat:@"%@%@: %@\n", indent, @"lMsgId", [NSNumber numberWithLongLong:self.lMsgId]];
   }
+  if (self.hasLGameRoomId) {
+    [output appendFormat:@"%@%@: %@\n", indent, @"lGameRoomId", [NSNumber numberWithLongLong:self.lGameRoomId]];
+  }
   [self.unknownFields writeDescriptionTo:output withIndent:indent];
 }
 - (BOOL) isEqual:(id)other {
@@ -27610,6 +27674,8 @@ static ApplayCreditMsg* defaultApplayCreditMsgInstance = nil;
       (!self.hasSApplicantIcon || [self.sApplicantIcon isEqual:otherMessage.sApplicantIcon]) &&
       self.hasLMsgId == otherMessage.hasLMsgId &&
       (!self.hasLMsgId || self.lMsgId == otherMessage.lMsgId) &&
+      self.hasLGameRoomId == otherMessage.hasLGameRoomId &&
+      (!self.hasLGameRoomId || self.lGameRoomId == otherMessage.lGameRoomId) &&
       (self.unknownFields == otherMessage.unknownFields || (self.unknownFields != nil && [self.unknownFields isEqual:otherMessage.unknownFields]));
 }
 - (NSUInteger) hash {
@@ -27664,6 +27730,9 @@ static ApplayCreditMsg* defaultApplayCreditMsgInstance = nil;
   }
   if (self.hasLMsgId) {
     hashCode = hashCode * 31 + [[NSNumber numberWithLongLong:self.lMsgId] hash];
+  }
+  if (self.hasLGameRoomId) {
+    hashCode = hashCode * 31 + [[NSNumber numberWithLongLong:self.lGameRoomId] hash];
   }
   hashCode = hashCode * 31 + [self.unknownFields hash];
   return hashCode;
@@ -27759,6 +27828,9 @@ static ApplayCreditMsg* defaultApplayCreditMsgInstance = nil;
   if (other.hasLMsgId) {
     [self setLMsgId:other.lMsgId];
   }
+  if (other.hasLGameRoomId) {
+    [self setLGameRoomId:other.lGameRoomId];
+  }
   [self mergeUnknownFields:other.unknownFields];
   return self;
 }
@@ -27851,6 +27923,10 @@ static ApplayCreditMsg* defaultApplayCreditMsgInstance = nil;
       }
       case 136: {
         [self setLMsgId:[input readInt64]];
+        break;
+      }
+      case 144: {
+        [self setLGameRoomId:[input readInt64]];
         break;
       }
     }
@@ -28126,6 +28202,22 @@ static ApplayCreditMsg* defaultApplayCreditMsgInstance = nil;
 - (ApplayCreditMsgBuilder*) clearLMsgId {
   result.hasLMsgId = NO;
   result.lMsgId = 0L;
+  return self;
+}
+- (BOOL) hasLGameRoomId {
+  return result.hasLGameRoomId;
+}
+- (SInt64) lGameRoomId {
+  return result.lGameRoomId;
+}
+- (ApplayCreditMsgBuilder*) setLGameRoomId:(SInt64) value {
+  result.hasLGameRoomId = YES;
+  result.lGameRoomId = value;
+  return self;
+}
+- (ApplayCreditMsgBuilder*) clearLGameRoomId {
+  result.hasLGameRoomId = NO;
+  result.lGameRoomId = 0L;
   return self;
 }
 @end

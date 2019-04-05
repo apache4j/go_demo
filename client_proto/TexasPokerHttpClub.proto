@@ -620,7 +620,8 @@ message SCGetUserLeagueCreditInfoRsp {
 message CSUserApplyLeagueCreditCoin{
     required int64 uuid = 1;                                 // 玩家ID
     required int64 lClubID = 2;                              // 当前俱乐部ID
-    required int64 lCreditCoid = 3;                          // 申请数量   
+    required int64 lCreditCoid = 3;                          // 申请数量
+    optional int64 lGameRoomID = 4;                          // 当是游戏内申请时，附带房间ID
 }
 
 message SCUserApplyLeagueCreditCoinRsp {
@@ -654,6 +655,7 @@ message ApplayCreditMsg{
     optional int64 lCreateTime = 15;                             //本条申请的创建时间
     optional string sApplicantIcon=16;                           //申请人头像
     required int64 lMsgID=17;                                    //消息ID，唯一主键
+    optional int64 lGameRoomID = 18;                             //当是游戏内申请时，附带房间ID
 };
 
 // 拉取联盟币请求记录

@@ -6874,16 +6874,20 @@ BOOL CREDIT_MSG_TYPEIsValidValue(CREDIT_MSG_TYPE value);
   BOOL hasUuid_:1;
   BOOL hasLClubId_:1;
   BOOL hasLCreditCoid_:1;
+  BOOL hasLGameRoomId_:1;
   SInt64 uuid;
   SInt64 lClubId;
   SInt64 lCreditCoid;
+  SInt64 lGameRoomId;
 }
 - (BOOL) hasUuid;
 - (BOOL) hasLClubId;
 - (BOOL) hasLCreditCoid;
+- (BOOL) hasLGameRoomId;
 @property (readonly) SInt64 uuid;
 @property (readonly) SInt64 lClubId;
 @property (readonly) SInt64 lCreditCoid;
+@property (readonly) SInt64 lGameRoomId;
 
 + (CSUserApplyLeagueCreditCoin*) defaultInstance;
 - (CSUserApplyLeagueCreditCoin*) defaultInstance;
@@ -6934,6 +6938,11 @@ BOOL CREDIT_MSG_TYPEIsValidValue(CREDIT_MSG_TYPE value);
 - (SInt64) lCreditCoid;
 - (CSUserApplyLeagueCreditCoinBuilder*) setLCreditCoid:(SInt64) value;
 - (CSUserApplyLeagueCreditCoinBuilder*) clearLCreditCoid;
+
+- (BOOL) hasLGameRoomId;
+- (SInt64) lGameRoomId;
+- (CSUserApplyLeagueCreditCoinBuilder*) setLGameRoomId:(SInt64) value;
+- (CSUserApplyLeagueCreditCoinBuilder*) clearLGameRoomId;
 @end
 
 @interface SCUserApplyLeagueCreditCoinRsp : PBGeneratedMessage {
@@ -7006,6 +7015,7 @@ BOOL CREDIT_MSG_TYPEIsValidValue(CREDIT_MSG_TYPE value);
   BOOL hasLActionTime_:1;
   BOOL hasLCreateTime_:1;
   BOOL hasLMsgId_:1;
+  BOOL hasLGameRoomId_:1;
   BOOL hasIApplicantGender_:1;
   BOOL hasSApplicantNickname_:1;
   BOOL hasSApplicantShowid_:1;
@@ -7023,6 +7033,7 @@ BOOL CREDIT_MSG_TYPEIsValidValue(CREDIT_MSG_TYPE value);
   SInt64 lActionTime;
   SInt64 lCreateTime;
   SInt64 lMsgId;
+  SInt64 lGameRoomId;
   SInt32 iApplicantGender;
   NSString* sApplicantNickname;
   NSString* sApplicantShowid;
@@ -7050,6 +7061,7 @@ BOOL CREDIT_MSG_TYPEIsValidValue(CREDIT_MSG_TYPE value);
 - (BOOL) hasLCreateTime;
 - (BOOL) hasSApplicantIcon;
 - (BOOL) hasLMsgId;
+- (BOOL) hasLGameRoomId;
 @property (readonly) SInt64 lApplicantUuid;
 @property (readonly, strong) NSString* sApplicantNickname;
 @property (readonly, strong) NSString* sApplicantShowid;
@@ -7067,6 +7079,7 @@ BOOL CREDIT_MSG_TYPEIsValidValue(CREDIT_MSG_TYPE value);
 @property (readonly) SInt64 lCreateTime;
 @property (readonly, strong) NSString* sApplicantIcon;
 @property (readonly) SInt64 lMsgId;
+@property (readonly) SInt64 lGameRoomId;
 
 + (ApplayCreditMsg*) defaultInstance;
 - (ApplayCreditMsg*) defaultInstance;
@@ -7187,6 +7200,11 @@ BOOL CREDIT_MSG_TYPEIsValidValue(CREDIT_MSG_TYPE value);
 - (SInt64) lMsgId;
 - (ApplayCreditMsgBuilder*) setLMsgId:(SInt64) value;
 - (ApplayCreditMsgBuilder*) clearLMsgId;
+
+- (BOOL) hasLGameRoomId;
+- (SInt64) lGameRoomId;
+- (ApplayCreditMsgBuilder*) setLGameRoomId:(SInt64) value;
+- (ApplayCreditMsgBuilder*) clearLGameRoomId;
 @end
 
 @interface CSGetAllApplyCreditMsg : PBGeneratedMessage {
