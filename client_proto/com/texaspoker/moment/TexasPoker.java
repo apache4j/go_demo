@@ -102306,6 +102306,23 @@ public final class TexasPoker {
      * </pre>
      */
     int getBChangeByNum();
+
+    /**
+     * <code>optional int32 bPotDrawCredit = 38;</code>
+     *
+     * <pre>
+     *默认为0战绩抽水 1底池抽水
+     * </pre>
+     */
+    boolean hasBPotDrawCredit();
+    /**
+     * <code>optional int32 bPotDrawCredit = 38;</code>
+     *
+     * <pre>
+     *默认为0战绩抽水 1底池抽水
+     * </pre>
+     */
+    int getBPotDrawCredit();
   }
   /**
    * Protobuf type {@code texaspoker.CSCreateGameRoom}
@@ -102569,6 +102586,11 @@ public final class TexasPoker {
             case 296: {
               bitField1_ |= 0x00000008;
               bChangeByNum_ = input.readInt32();
+              break;
+            }
+            case 304: {
+              bitField1_ |= 0x00000010;
+              bPotDrawCredit_ = input.readInt32();
               break;
             }
           }
@@ -103529,6 +103551,29 @@ public final class TexasPoker {
       return bChangeByNum_;
     }
 
+    public static final int BPOTDRAWCREDIT_FIELD_NUMBER = 38;
+    private int bPotDrawCredit_;
+    /**
+     * <code>optional int32 bPotDrawCredit = 38;</code>
+     *
+     * <pre>
+     *默认为0战绩抽水 1底池抽水
+     * </pre>
+     */
+    public boolean hasBPotDrawCredit() {
+      return ((bitField1_ & 0x00000010) == 0x00000010);
+    }
+    /**
+     * <code>optional int32 bPotDrawCredit = 38;</code>
+     *
+     * <pre>
+     *默认为0战绩抽水 1底池抽水
+     * </pre>
+     */
+    public int getBPotDrawCredit() {
+      return bPotDrawCredit_;
+    }
+
     private void initFields() {
       uuid_ = 0L;
       sRoomName_ = "";
@@ -103567,6 +103612,7 @@ public final class TexasPoker {
       iPotDrawFee_ = 0;
       iLimitBB_ = 0;
       bChangeByNum_ = 0;
+      bPotDrawCredit_ = 0;
     }
     private byte memoizedIsInitialized = -1;
     public final boolean isInitialized() {
@@ -103734,6 +103780,9 @@ public final class TexasPoker {
       if (((bitField1_ & 0x00000008) == 0x00000008)) {
         output.writeInt32(37, bChangeByNum_);
       }
+      if (((bitField1_ & 0x00000010) == 0x00000010)) {
+        output.writeInt32(38, bPotDrawCredit_);
+      }
       getUnknownFields().writeTo(output);
     }
 
@@ -103890,6 +103939,10 @@ public final class TexasPoker {
       if (((bitField1_ & 0x00000008) == 0x00000008)) {
         size += com.google.protobuf.CodedOutputStream
           .computeInt32Size(37, bChangeByNum_);
+      }
+      if (((bitField1_ & 0x00000010) == 0x00000010)) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeInt32Size(38, bPotDrawCredit_);
       }
       size += getUnknownFields().getSerializedSize();
       memoizedSerializedSize = size;
@@ -104091,6 +104144,8 @@ public final class TexasPoker {
         bitField1_ = (bitField1_ & ~0x00000008);
         bChangeByNum_ = 0;
         bitField1_ = (bitField1_ & ~0x00000010);
+        bPotDrawCredit_ = 0;
+        bitField1_ = (bitField1_ & ~0x00000020);
         return this;
       }
 
@@ -104274,6 +104329,10 @@ public final class TexasPoker {
           to_bitField1_ |= 0x00000008;
         }
         result.bChangeByNum_ = bChangeByNum_;
+        if (((from_bitField1_ & 0x00000020) == 0x00000020)) {
+          to_bitField1_ |= 0x00000010;
+        }
+        result.bPotDrawCredit_ = bPotDrawCredit_;
         result.bitField0_ = to_bitField0_;
         result.bitField1_ = to_bitField1_;
         onBuilt();
@@ -104426,6 +104485,9 @@ public final class TexasPoker {
         }
         if (other.hasBChangeByNum()) {
           setBChangeByNum(other.getBChangeByNum());
+        }
+        if (other.hasBPotDrawCredit()) {
+          setBPotDrawCredit(other.getBPotDrawCredit());
         }
         this.mergeUnknownFields(other.getUnknownFields());
         return this;
@@ -106594,6 +106656,54 @@ public final class TexasPoker {
       public Builder clearBChangeByNum() {
         bitField1_ = (bitField1_ & ~0x00000010);
         bChangeByNum_ = 0;
+        onChanged();
+        return this;
+      }
+
+      private int bPotDrawCredit_ ;
+      /**
+       * <code>optional int32 bPotDrawCredit = 38;</code>
+       *
+       * <pre>
+       *默认为0战绩抽水 1底池抽水
+       * </pre>
+       */
+      public boolean hasBPotDrawCredit() {
+        return ((bitField1_ & 0x00000020) == 0x00000020);
+      }
+      /**
+       * <code>optional int32 bPotDrawCredit = 38;</code>
+       *
+       * <pre>
+       *默认为0战绩抽水 1底池抽水
+       * </pre>
+       */
+      public int getBPotDrawCredit() {
+        return bPotDrawCredit_;
+      }
+      /**
+       * <code>optional int32 bPotDrawCredit = 38;</code>
+       *
+       * <pre>
+       *默认为0战绩抽水 1底池抽水
+       * </pre>
+       */
+      public Builder setBPotDrawCredit(int value) {
+        bitField1_ |= 0x00000020;
+        bPotDrawCredit_ = value;
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>optional int32 bPotDrawCredit = 38;</code>
+       *
+       * <pre>
+       *默认为0战绩抽水 1底池抽水
+       * </pre>
+       */
+      public Builder clearBPotDrawCredit() {
+        bitField1_ = (bitField1_ & ~0x00000020);
+        bPotDrawCredit_ = 0;
         onChanged();
         return this;
       }
@@ -271926,7 +272036,7 @@ public final class TexasPoker {
       "(\0132\031.texaspoker.InsuranceInfo\022&\n\tvPotInf" +
       "os\030\017 \003(\0132\023.texaspoker.PotInfo\022\024\n\014vKickUs" +
       "erIDs\030\020 \003(\003\022\027\n\017iDealTableIndex\030\021 \001(\005\022\024\n\014" +
-      "vBeginStacks\030\022 \003(\003\022\022\n\nvFoldCards\030\023 \003(\005\"\230" +
+      "vBeginStacks\030\022 \003(\003\022\022\n\nvFoldCards\030\023 \003(\005\"\260" +
       "\007\n\020CSCreateGameRoom\022\014\n\004uuid\030\001 \002(\003\022\021\n\tsRo" +
       "omName\030\002 \002(\t\022\024\n\014lSmallBlinds\030\003 \002(\003\022\022\n\nlB" +
       "igBlinds\030\004 \002(\003\022\016\n\006lBuyIn\030\005 \002(\003\022\016\n\006bBuyIn",
@@ -271950,783 +272060,784 @@ public final class TexasPoker {
       "bForceShowCard\030  \001(\005\022\022\n\nbFullAllIn\030! \001(\005" +
       "\022\022\n\niVPIPlimit\030\" \001(\005\022\023\n\013iPotDrawFee\030# \001(" +
       "\005\022\020\n\010iLimitBB\030$ \001(\005\022\024\n\014bChangeByNum\030% \001(",
-      "\005\"\313\001\n\023SCCreateGameRoomRsp\022-\n\010eErrCode\030\001 " +
-      "\002(\0162\033.texaspoker.ERROR_CODE_TYPE\022\023\n\013lGam" +
-      "eRoomId\030\002 \001(\003\0228\n\022stGameRoomBaseInfo\030\003 \001(" +
-      "\0132\034.texaspoker.GameRoomBaseInfo\0226\n\021stUse" +
-      "rBaseInfoNet\030\004 \001(\0132\033.texaspoker.UserBase" +
-      "InfoNet\"j\n\017CSEnterGameRoom\022\014\n\004uuid\030\001 \002(\003" +
-      "\022\023\n\013lGameRoomID\030\002 \002(\003\022\017\n\007lClubID\030\003 \001(\003\022\021" +
-      "\n\tsClubName\030\004 \001(\t\022\020\n\010iChannel\030\005 \001(\005\"\302\001\n\022" +
-      "SCEnterGameRoomRsp\022-\n\010eErrCode\030\001 \002(\0162\033.t" +
-      "exaspoker.ERROR_CODE_TYPE\0220\n\016stGameRoomI",
-      "nfo\030\002 \001(\0132\030.texaspoker.GameRoomInfo\022\023\n\013l" +
-      "GameRoomID\030\003 \001(\003\022\017\n\007lClubID\030\004 \001(\003\022\021\n\tsCl" +
-      "ubName\030\005 \001(\t\022\022\n\nsCryptCode\030\006 \001(\t\"\314\002\n\023CSC" +
-      "reateSNGGameRoom\022\014\n\004uuid\030\001 \002(\003\022\023\n\013strRoo" +
-      "mName\030\002 \002(\t\022\024\n\014bPrivateRoom\030\003 \001(\005\022/\n\014eSN" +
-      "GRoomType\030\004 \001(\0162\031.texaspoker.SNG_ROOM_TY" +
-      "PE\0225\n\017eCreateRoomType\030\005 \001(\0162\034.texaspoker" +
-      ".CREATE_ROOM_TYPE\022\023\n\013lFromRoomID\030\006 \001(\003\022\034" +
-      "\n\024iGameRoomUserMaxNums\030\007 \001(\005\022\025\n\rbBuyinCo" +
-      "ntrol\030\010 \001(\005\022\020\n\010bIPLimit\030\t \001(\005\022\021\n\tbGPSLim",
-      "it\030\n \001(\005\022\021\n\tlLeagueID\030\013 \001(\003\022\022\n\nbPaidStar" +
-      "t\030\014 \001(\005\"\324\001\n\026SCCreateSNGGameRoomRsp\022-\n\010eE" +
-      "rrCode\030\001 \002(\0162\033.texaspoker.ERROR_CODE_TYP" +
-      "E\022\023\n\013lGameRoomId\030\002 \001(\003\022>\n\025stSNGGameRoomB" +
-      "aseInfo\030\003 \001(\0132\037.texaspoker.SNGGameRoomBa" +
-      "seInfo\0226\n\021stUserBaseInfoNet\030\004 \001(\0132\033.texa" +
-      "spoker.UserBaseInfoNet\"\\\n\023CSSignUpSNGGam" +
-      "eRoom\022\014\n\004uuid\030\001 \002(\003\022\023\n\013lGameRoomID\030\002 \002(\003" +
-      "\022\017\n\007lClubID\030\003 \001(\003\022\021\n\tsClubName\030\004 \001(\t\"\376\001\n" +
-      "\026SCSignUpSNGGameRoomRsp\022-\n\010eErrCode\030\001 \002(",
-      "\0162\033.texaspoker.ERROR_CODE_TYPE\0220\n\016stGame" +
-      "RoomInfo\030\002 \001(\0132\030.texaspoker.GameRoomInfo" +
-      "\0226\n\021stUserBaseInfoNet\030\003 \001(\0132\033.texaspoker" +
-      ".UserBaseInfoNet\022\023\n\013lGameRoomID\030\004 \001(\003\022\017\n" +
-      "\007lClubID\030\005 \001(\003\022\021\n\tsClubName\030\006 \001(\t\022\022\n\nsCr" +
-      "yptCode\030\007 \001(\t\"[\n\022CSWatchSNGGameRoom\022\014\n\004u" +
-      "uid\030\001 \002(\003\022\023\n\013lGameRoomID\030\002 \002(\003\022\017\n\007lClubI" +
-      "D\030\003 \001(\003\022\021\n\tsClubName\030\004 \001(\t\"\305\001\n\025SCWatchSN" +
+      "\005\022\026\n\016bPotDrawCredit\030& \001(\005\"\313\001\n\023SCCreateGa" +
+      "meRoomRsp\022-\n\010eErrCode\030\001 \002(\0162\033.texaspoker" +
+      ".ERROR_CODE_TYPE\022\023\n\013lGameRoomId\030\002 \001(\003\0228\n" +
+      "\022stGameRoomBaseInfo\030\003 \001(\0132\034.texaspoker.G" +
+      "ameRoomBaseInfo\0226\n\021stUserBaseInfoNet\030\004 \001" +
+      "(\0132\033.texaspoker.UserBaseInfoNet\"j\n\017CSEnt" +
+      "erGameRoom\022\014\n\004uuid\030\001 \002(\003\022\023\n\013lGameRoomID\030" +
+      "\002 \002(\003\022\017\n\007lClubID\030\003 \001(\003\022\021\n\tsClubName\030\004 \001(" +
+      "\t\022\020\n\010iChannel\030\005 \001(\005\"\302\001\n\022SCEnterGameRoomR" +
+      "sp\022-\n\010eErrCode\030\001 \002(\0162\033.texaspoker.ERROR_",
+      "CODE_TYPE\0220\n\016stGameRoomInfo\030\002 \001(\0132\030.texa" +
+      "spoker.GameRoomInfo\022\023\n\013lGameRoomID\030\003 \001(\003" +
+      "\022\017\n\007lClubID\030\004 \001(\003\022\021\n\tsClubName\030\005 \001(\t\022\022\n\n" +
+      "sCryptCode\030\006 \001(\t\"\314\002\n\023CSCreateSNGGameRoom" +
+      "\022\014\n\004uuid\030\001 \002(\003\022\023\n\013strRoomName\030\002 \002(\t\022\024\n\014b" +
+      "PrivateRoom\030\003 \001(\005\022/\n\014eSNGRoomType\030\004 \001(\0162" +
+      "\031.texaspoker.SNG_ROOM_TYPE\0225\n\017eCreateRoo" +
+      "mType\030\005 \001(\0162\034.texaspoker.CREATE_ROOM_TYP" +
+      "E\022\023\n\013lFromRoomID\030\006 \001(\003\022\034\n\024iGameRoomUserM" +
+      "axNums\030\007 \001(\005\022\025\n\rbBuyinControl\030\010 \001(\005\022\020\n\010b",
+      "IPLimit\030\t \001(\005\022\021\n\tbGPSLimit\030\n \001(\005\022\021\n\tlLea" +
+      "gueID\030\013 \001(\003\022\022\n\nbPaidStart\030\014 \001(\005\"\324\001\n\026SCCr" +
+      "eateSNGGameRoomRsp\022-\n\010eErrCode\030\001 \002(\0162\033.t" +
+      "exaspoker.ERROR_CODE_TYPE\022\023\n\013lGameRoomId" +
+      "\030\002 \001(\003\022>\n\025stSNGGameRoomBaseInfo\030\003 \001(\0132\037." +
+      "texaspoker.SNGGameRoomBaseInfo\0226\n\021stUser" +
+      "BaseInfoNet\030\004 \001(\0132\033.texaspoker.UserBaseI" +
+      "nfoNet\"\\\n\023CSSignUpSNGGameRoom\022\014\n\004uuid\030\001 " +
+      "\002(\003\022\023\n\013lGameRoomID\030\002 \002(\003\022\017\n\007lClubID\030\003 \001(" +
+      "\003\022\021\n\tsClubName\030\004 \001(\t\"\376\001\n\026SCSignUpSNGGame",
+      "RoomRsp\022-\n\010eErrCode\030\001 \002(\0162\033.texaspoker.E" +
+      "RROR_CODE_TYPE\0220\n\016stGameRoomInfo\030\002 \001(\0132\030" +
+      ".texaspoker.GameRoomInfo\0226\n\021stUserBaseIn" +
+      "foNet\030\003 \001(\0132\033.texaspoker.UserBaseInfoNet" +
+      "\022\023\n\013lGameRoomID\030\004 \001(\003\022\017\n\007lClubID\030\005 \001(\003\022\021" +
+      "\n\tsClubName\030\006 \001(\t\022\022\n\nsCryptCode\030\007 \001(\t\"[\n" +
+      "\022CSWatchSNGGameRoom\022\014\n\004uuid\030\001 \002(\003\022\023\n\013lGa" +
+      "meRoomID\030\002 \002(\003\022\017\n\007lClubID\030\003 \001(\003\022\021\n\tsClub" +
+      "Name\030\004 \001(\t\"\305\001\n\025SCWatchSNGGameRoomRsp\022-\n\010" +
+      "eErrCode\030\001 \002(\0162\033.texaspoker.ERROR_CODE_T",
+      "YPE\0220\n\016stGameRoomInfo\030\002 \001(\0132\030.texaspoker" +
+      ".GameRoomInfo\022\023\n\013lGameRoomID\030\003 \001(\003\022\017\n\007lC" +
+      "lubID\030\004 \001(\003\022\021\n\tsClubName\030\005 \001(\t\022\022\n\nsCrypt" +
+      "Code\030\006 \001(\t\"7\n\022CSLeaveSNGGameRoom\022\014\n\004uuid" +
+      "\030\001 \002(\003\022\023\n\013lGameRoomID\030\002 \002(\003\"[\n\025SCLeaveSN" +
       "GGameRoomRsp\022-\n\010eErrCode\030\001 \002(\0162\033.texaspo" +
-      "ker.ERROR_CODE_TYPE\0220\n\016stGameRoomInfo\030\002 ",
-      "\001(\0132\030.texaspoker.GameRoomInfo\022\023\n\013lGameRo" +
-      "omID\030\003 \001(\003\022\017\n\007lClubID\030\004 \001(\003\022\021\n\tsClubName" +
-      "\030\005 \001(\t\022\022\n\nsCryptCode\030\006 \001(\t\"7\n\022CSLeaveSNG" +
-      "GameRoom\022\014\n\004uuid\030\001 \002(\003\022\023\n\013lGameRoomID\030\002 " +
-      "\002(\003\"[\n\025SCLeaveSNGGameRoomRsp\022-\n\010eErrCode" +
-      "\030\001 \002(\0162\033.texaspoker.ERROR_CODE_TYPE\022\023\n\013l" +
-      "GameRoomID\030\002 \001(\003\"X\n\021GamePotResultInfo\0220\n" +
-      "\013stUserWiner\030\001 \003(\0132\033.texaspoker.UserBase" +
-      "InfoNet\022\021\n\tlUserPots\030\002 \003(\003\"j\n\016GameResult" +
-      "Info\022:\n\023stGamePotResultInfo\030\001 \003(\0132\035.texa",
-      "spoker.GamePotResultInfo\022\034\n\024vlOriginalUs" +
-      "erStacks\030\002 \003(\003\"A\n\013CSGiveMoney\022\014\n\004uuid\030\001 " +
-      "\002(\003\022\017\n\007lRoomID\030\002 \002(\003\022\023\n\013lPopularity\030\003 \002(" +
-      "\003\"T\n\016SCGiveMoneyRsp\022-\n\010eErrCode\030\001 \002(\0162\033." +
-      "texaspoker.ERROR_CODE_TYPE\022\023\n\013lPopularit" +
-      "y\030\002 \001(\003\"|\n\020GiveMoneyPushMsg\022\016\n\006lMsgID\030\001 " +
-      "\002(\003\022\021\n\tlFromUuid\030\002 \002(\003\022\017\n\007lToUuid\030\003 \002(\003\022" +
-      "\017\n\007lRoomID\030\004 \002(\003\022\023\n\013lPopularity\030\005 \002(\005\022\016\n" +
-      "\006sExtra\030\006 \001(\t\"A\n\022SCGiveMoneyPushMsg\022+\n\005v" +
-      "Msgs\030\001 \003(\0132\034.texaspoker.GiveMoneyPushMsg",
-      "\"6\n\025CSGiveMoneyPushMsgRsp\022\014\n\004uuid\030\001 \002(\003\022" +
-      "\017\n\007vMsgIds\030\002 \003(\003\"\241\005\n\017BuyinControlMsg\022\026\n\016" +
-      "lBuyinActionID\030\001 \002(\003\022/\n\nstFromUser\030\002 \001(\013" +
-      "2\033.texaspoker.UserBaseInfoNet\022\022\n\nlBuySta" +
-      "cks\030\003 \001(\003\0221\n\reGameRoomType\030\004 \001(\0162\032.texas" +
-      "poker.GAME_ROOM_TYPE\0228\n\022stGameRoomBaseIn" +
-      "fo\030\005 \001(\0132\034.texaspoker.GameRoomBaseInfo\022>" +
-      "\n\025stSNGGameRoomBaseInfo\030\006 \001(\0132\037.texaspok" +
-      "er.SNGGameRoomBaseInfo\022L\n\034eBuyinControlM" +
-      "essageTypeDeny\030\007 \001(\0162&.texaspoker.BUYIN_",
-      "CONTROL_MESSAGE_TYPE\022\023\n\013lActionUuid\030\010 \001(" +
-      "\003\022\027\n\017sActionNickname\030\t \001(\t\022\016\n\006lMsgID\030\n \001" +
-      "(\003\022\017\n\007lClubID\030\013 \001(\003\022\021\n\tsClubName\030\014 \001(\t\022\022" +
-      "\n\nlBuyinTime\030\r \001(\003\022>\n\025stOfcGameRoomBaseI" +
-      "nfo\030\016 \001(\0132\037.texaspoker.OfcGameRoomBaseIn" +
-      "fo\022>\n\025stCrbGameRoomBaseInfo\030\017 \001(\0132\037.texa" +
-      "spoker.CrbGameRoomBaseInfo\022@\n\026stBullGame" +
-      "RoomBaseInfo\030\020 \001(\0132 .texaspoker.BullGame" +
-      "RoomBaseInfo\"K\n\021SCBuyinControlMsg\0226\n\021stB" +
-      "uyinControlMsg\030\001 \002(\0132\033.texaspoker.BuyinC",
-      "ontrolMsg\"4\n\024CSBuyinControlMsgRsp\022\014\n\004uui" +
-      "d\030\001 \002(\003\022\016\n\006lMsgId\030\002 \001(\003\"\231\001\n\rCSBuyinActio" +
-      "n\022\014\n\004uuid\030\001 \002(\003\022\016\n\006lMsgID\030\002 \002(\003\022\023\n\013lGame" +
-      "RoomID\030\003 \002(\003\022\023\n\013lActionUuid\030\004 \002(\003\022@\n\030eBu" +
-      "yinControlMessageType\030\005 \002(\0162\036.texaspoker" +
-      ".BUYIN_CONTROL_TYPE\"\275\001\n\020SCBuyinActionRsp" +
-      "\022-\n\010eErrCode\030\001 \002(\0162\033.texaspoker.ERROR_CO" +
-      "DE_TYPE\022\023\n\013lActionUuid\030\002 \001(\003\022\023\n\013lGameRoo" +
-      "mID\030\003 \001(\003\022\016\n\006lMsgID\030\004 \001(\003\022@\n\030eBuyinContr" +
-      "olMessageType\030\005 \001(\0162\036.texaspoker.BUYIN_C",
-      "ONTROL_TYPE\"R\n\026CSSetBuyinControlState\022\014\n" +
-      "\004uuid\030\001 \002(\003\022\023\n\013lGameRoomID\030\002 \002(\003\022\025\n\rbBuy" +
-      "inControl\030\003 \001(\005\"\231\001\n\031SCSetBuyinControlSta" +
-      "teRsp\022-\n\010eErrCode\030\001 \002(\0162\033.texaspoker.ERR" +
-      "OR_CODE_TYPE\0228\n\022stGameRoomBaseInfo\030\002 \001(\013" +
-      "2\034.texaspoker.GameRoomBaseInfo\022\023\n\013lGameR" +
-      "oomID\030\003 \001(\003\"D\n\013CSPauseGame\022\014\n\004uuid\030\001 \002(\003" +
-      "\022\023\n\013lGameRoomID\030\002 \002(\003\022\022\n\nbPauseGame\030\003 \002(" +
-      "\005\"\216\001\n\016SCPauseGameRsp\022-\n\010eErrCode\030\001 \002(\0162\033" +
-      ".texaspoker.ERROR_CODE_TYPE\0228\n\022stGameRoo",
-      "mBaseInfo\030\002 \001(\0132\034.texaspoker.GameRoomBas" +
-      "eInfo\022\023\n\013lGameRoomID\030\003 \001(\003\"\222\004\n\014BuyinCont" +
-      "rol\022\023\n\013lGameRoomID\030\001 \002(\003\022\025\n\rsGameRoomNam" +
-      "e\030\002 \001(\t\0221\n\reGameRoomType\030\003 \001(\0162\032.texaspo" +
-      "ker.GAME_ROOM_TYPE\022\026\n\016lApplicantUuid\030\004 \002" +
-      "(\003\022\032\n\022sApplicantNickname\030\005 \001(\t\022\030\n\020sAppli" +
-      "cantShowid\030\006 \001(\t\022\030\n\020iApplicantGender\030\007 \001" +
-      "(\005\022\030\n\020lApplicantClubID\030\010 \001(\003\022\032\n\022sApplica" +
-      "ntClubName\030\t \001(\t\022\024\n\014lManagerUuid\030\n \002(\003\022\030" +
-      "\n\020sManagerNickname\030\013 \001(\t\022=\n\023eBuyinContro",
-      "lStatus\030\014 \001(\0162 .texaspoker.BUYIN_CONTROL" +
-      "_STATUS\022\024\n\014lBuyinStacks\030\r \001(\003\022\023\n\013lAction" +
-      "Time\030\016 \001(\003\022\024\n\014sApplyRemark\030\017 \001(\t\022\023\n\013lCre" +
-      "ateTime\030\020 \001(\003\022\026\n\016sApplicantIcon\030\021 \001(\t\022\023\n" +
-      "\013lHandsCount\030\022 \001(\003\022\023\n\013lDealtHands\030\023 \001(\003\"" +
-      ":\n\025CSGetAllBuyinControls\022\014\n\004uuid\030\001 \002(\003\022\023" +
-      "\n\013lGameRoomID\030\002 \002(\003\"{\n\030SCGetAllBuyinCont" +
-      "rolsRsp\022-\n\010eErrCode\030\001 \002(\0162\033.texaspoker.E" +
-      "RROR_CODE_TYPE\0220\n\016vBuyinControls\030\002 \003(\0132\030" +
-      ".texaspoker.BuyinControl\"Q\n\031CSGetHistory",
-      "BuyinControls\022\014\n\004uuid\030\001 \002(\003\022\023\n\013lGameRoom" +
-      "ID\030\002 \002(\003\022\021\n\tlLeagueID\030\003 \001(\003\"\177\n\034SCGetHist" +
-      "oryBuyinControlsRsp\022-\n\010eErrCode\030\001 \002(\0162\033." +
-      "texaspoker.ERROR_CODE_TYPE\0220\n\016vBuyinCont" +
-      "rols\030\002 \003(\0132\030.texaspoker.BuyinControl\"k\n\t" +
-      "CSUseItem\022\014\n\004uuid\030\001 \002(\003\022\017\n\007lItemID\030\002 \002(\005" +
-      "\022\016\n\006touuid\030\003 \002(\003\022\017\n\007lRoomID\030\004 \002(\003\022\016\n\006lMs" +
-      "gID\030\005 \001(\003\022\016\n\006sExtra\030\006 \001(\t\"\263\001\n\014SCUseItemR" +
-      "sp\022-\n\010eErrCode\030\001 \002(\0162\033.texaspoker.ERROR_" +
-      "CODE_TYPE\022\017\n\007lItemID\030\002 \001(\005\022\016\n\006touuid\030\003 \001",
-      "(\003\022\017\n\007lRoomID\030\004 \001(\003\022\023\n\013lPopularity\030\005 \001(\003" +
-      "\022\r\n\005lCoin\030\006 \001(\003\022\016\n\006lMsgID\030\007 \001(\003\022\016\n\006sExtr" +
-      "a\030\010 \001(\t\"v\n\016UseItemPushMsg\022\016\n\006lMsgID\030\001 \002(" +
-      "\003\022\021\n\tlFromUuid\030\002 \002(\003\022\017\n\007lToUuid\030\003 \002(\003\022\017\n" +
-      "\007lRoomID\030\004 \002(\003\022\017\n\007lItemID\030\005 \002(\005\022\016\n\006sExtr" +
-      "a\030\006 \001(\t\"=\n\020SCUseItemPushMsg\022)\n\005vMsgs\030\001 \003" +
-      "(\0132\032.texaspoker.UseItemPushMsg\"4\n\023CSUseI" +
-      "temPushMsgRsp\022\014\n\004uuid\030\001 \002(\003\022\017\n\007vMsgIds\030\002" +
-      " \003(\003\"\201\001\n\025SCGameRoomStateChange\0220\n\016stGame" +
-      "RoomInfo\030\001 \002(\0132\030.texaspoker.GameRoomInfo",
-      "\022\023\n\013vGivenCards\030\003 \003(\005\022\023\n\013vGivenHands\030\004 \003" +
-      "(\005\022\014\n\004uuid\030\005 \001(\003\"\203\001\n\014CSGameAction\022\014\n\004uui" +
-      "d\030\001 \002(\003\022\017\n\007lRoomID\030\002 \002(\003\022/\n\014eGameActType" +
-      "\030\003 \002(\0162\031.texaspoker.GAME_ACT_TYPE\022\017\n\007lSt" +
-      "acks\030\004 \002(\003\022\022\n\nlBettingID\030\005 \001(\003\"\276\001\n\017SCGam" +
-      "eActionRsp\022-\n\010eErrCode\030\001 \002(\0162\033.texaspoke" +
-      "r.ERROR_CODE_TYPE\022\017\n\007lRoomID\030\002 \001(\003\022/\n\014eG" +
-      "ameActType\030\003 \001(\0162\031.texaspoker.GAME_ACT_T" +
-      "YPE\022\017\n\007lStacks\030\004 \001(\003\022\025\n\rlRemainStacks\030\005 " +
-      "\001(\003\022\022\n\nlBettingID\030\006 \001(\003\"*\n\tCSStandUp\022\014\n\004",
-      "uuid\030\001 \002(\003\022\017\n\007lRoomID\030\002 \002(\003\"R\n\014SCStandUp" +
+      "ker.ERROR_CODE_TYPE\022\023\n\013lGameRoomID\030\002 \001(\003" +
+      "\"X\n\021GamePotResultInfo\0220\n\013stUserWiner\030\001 \003" +
+      "(\0132\033.texaspoker.UserBaseInfoNet\022\021\n\tlUser" +
+      "Pots\030\002 \003(\003\"j\n\016GameResultInfo\022:\n\023stGamePo",
+      "tResultInfo\030\001 \003(\0132\035.texaspoker.GamePotRe" +
+      "sultInfo\022\034\n\024vlOriginalUserStacks\030\002 \003(\003\"A" +
+      "\n\013CSGiveMoney\022\014\n\004uuid\030\001 \002(\003\022\017\n\007lRoomID\030\002" +
+      " \002(\003\022\023\n\013lPopularity\030\003 \002(\003\"T\n\016SCGiveMoney" +
       "Rsp\022-\n\010eErrCode\030\001 \002(\0162\033.texaspoker.ERROR" +
-      "_CODE_TYPE\022\023\n\013lGameRoomID\030\002 \001(\003\"8\n\tCSSit" +
-      "Down\022\014\n\004uuid\030\001 \002(\003\022\017\n\007lRoomID\030\002 \002(\003\022\014\n\004i" +
-      "Pos\030\003 \002(\005\"\342\001\n\014SCSitDownRsp\022-\n\010eErrCode\030\001" +
-      " \002(\0162\033.texaspoker.ERROR_CODE_TYPE\0220\n\016stG" +
-      "ameRoomInfo\030\002 \001(\0132\030.texaspoker.GameRoomI" +
-      "nfo\022\023\n\013lGameRoomID\030\003 \001(\003\0226\n\021stUserBaseIn" +
-      "foNet\030\004 \001(\0132\033.texaspoker.UserBaseInfoNet" +
-      "\022\023\n\013lCreditCoin\030\005 \001(\003\022\017\n\007lClubID\030\006 \001(\003\"O",
-      "\n\014CSBuyBuyInV2\022\014\n\004uuid\030\001 \002(\003\022\017\n\007lRoomID\030" +
-      "\002 \002(\003\022\017\n\007lStacks\030\003 \001(\003\022\017\n\007lClubID\030\004 \001(\003\"" +
-      "\234\002\n\017SCBuyBuyInV2Rsp\022-\n\010eErrCode\030\001 \002(\0162\033." +
-      "texaspoker.ERROR_CODE_TYPE\0220\n\016stGameRoom" +
-      "Info\030\002 \001(\0132\030.texaspoker.GameRoomInfo\0226\n\021" +
-      "stUserBaseInfoNet\030\003 \001(\0132\033.texaspoker.Use" +
-      "rBaseInfoNet\022!\n\031bWaitingBuyinConfirmatio" +
-      "n\030\004 \001(\005\022\022\n\nlBuyinTime\030\005 \001(\003\022\023\n\013lGameRoom" +
-      "ID\030\006 \001(\003\022\023\n\013lCreditCoin\030\007 \001(\003\022\017\n\007lClubID" +
-      "\030\010 \001(\003\"I\n\022CSKickUserGameRoom\022\014\n\004uuid\030\001 \002",
-      "(\003\022\017\n\007lRoomID\030\002 \002(\003\022\024\n\014lKickOffUuid\030\003 \002(" +
-      "\003\"m\n\025SCKickUserGameRoomRsp\022-\n\010eErrCode\030\001" +
-      " \002(\0162\033.texaspoker.ERROR_CODE_TYPE\022\017\n\007lRo" +
-      "omID\030\002 \001(\003\022\024\n\014lKickOffUuid\030\003 \001(\003\"0\n\017CSLe" +
-      "aveGameRoom\022\014\n\004uuid\030\001 \002(\003\022\017\n\007lRoomID\030\002 \002" +
-      "(\003\"T\n\022SCLeaveGameRoomRsp\022-\n\010eErrCode\030\001 \002" +
-      "(\0162\033.texaspoker.ERROR_CODE_TYPE\022\017\n\007lRoom" +
-      "ID\030\002 \001(\003\"\233\001\n\nCSShowCard\022\014\n\004uuid\030\001 \002(\003\022\023\n" +
-      "\013lGameRoomID\030\002 \002(\003\022\017\n\007lGameID\030\003 \001(\003\022\024\n\014b" +
-      "ShowCardOne\030\004 \001(\005\022\024\n\014bShowCardTwo\030\005 \001(\005\022",
-      "\026\n\016bShowCardThree\030\006 \001(\005\022\025\n\rbShowCardFour" +
-      "\030\007 \001(\005\"\205\001\n\rSCShowCardRsp\022-\n\010eErrCode\030\001 \002" +
-      "(\0162\033.texaspoker.ERROR_CODE_TYPE\0220\n\016stGam" +
-      "eRoomInfo\030\002 \001(\0132\030.texaspoker.GameRoomInf" +
-      "o\022\023\n\013lGameRoomID\030\003 \001(\003\"\310\002\n\021QuickGameRoom" +
-      "Info\0220\n\016stChatRoomInfo\030\001 \002(\0132\030.texaspoke" +
-      "r.ChatRoomInfo\022\022\n\nsCryptCode\030\002 \001(\t\022@\n\024eQ" +
-      "uickGameRoomStatus\030\003 \001(\0162\".texaspoker.QU" +
-      "ICK_GAME_ROOM_STATUS\0221\n\reGameRoomType\030\004 " +
-      "\001(\0162\032.texaspoker.GAME_ROOM_TYPE\0228\n\022stGam",
-      "eRoomBaseInfo\030\005 \001(\0132\034.texaspoker.GameRoo" +
-      "mBaseInfo\022>\n\025stSNGGameRoomBaseInfo\030\006 \001(\013" +
-      "2\037.texaspoker.SNGGameRoomBaseInfo\"\266\005\n\025CS" +
-      "CreateQuickGameRoom\022\014\n\004uuid\030\001 \002(\003\022\021\n\tsRo" +
-      "omName\030\002 \002(\t\022\024\n\014lSmallBlinds\030\003 \002(\003\022\022\n\nlB" +
-      "igBlinds\030\004 \002(\003\022\016\n\006lBuyIn\030\005 \002(\003\022\016\n\006bBuyIn" +
-      "\030\006 \002(\005\022\021\n\tlDuration\030\007 \002(\003\022>\n\023eGameRoomSe" +
-      "niorType\030\010 \001(\0162!.texaspoker.GAME_ROOM_SE" +
-      "NIOR_TYPE\022\026\n\016iMaxBuyinRatio\030\t \001(\005\022\026\n\016iMi" +
-      "nBuyinRatio\030\n \001(\005\022\025\n\rbBuyinControl\030\013 \001(\005",
-      "\022\034\n\024iGameRoomUserMaxNums\030\014 \001(\005\022\r\n\005iAnte\030" +
-      "\r \001(\005\022\022\n\nbInsurance\030\016 \001(\005\0221\n\reGameRoomTy" +
-      "pe\030\017 \001(\0162\032.texaspoker.GAME_ROOM_TYPE\022\020\n\010" +
-      "bIPLimit\030\020 \001(\005\022\021\n\tbGPSLimit\030\021 \001(\005\022\021\n\tbSt" +
-      "raddle\030\022 \001(\005\022\027\n\017iMinRemainRatio\030\023 \001(\005\022\024\n" +
-      "\014iUnloadRatio\030\024 \001(\005\022\023\n\013bUnloadable\030\025 \001(\005" +
-      "\022\022\n\nbTwiceAnte\030\026 \001(\005\022\024\n\014bStraightBig\030\027 \001" +
-      "(\005\022\025\n\riAutoStartNum\030\030 \001(\005\022\023\n\013bNoLimitBet" +
-      "\030\031 \001(\005\022\022\n\nbPaidStart\030\032 \001(\005\022\026\n\016bForceShow" +
-      "Card\030\033 \001(\005\022\022\n\nbFullAllIn\030\034 \001(\005\022\022\n\niVPIPl",
-      "imit\030\035 \001(\005\"\205\001\n\030SCCreateQuickGameRoomRsp\022" +
-      "-\n\010eErrCode\030\001 \002(\0162\033.texaspoker.ERROR_COD" +
-      "E_TYPE\022:\n\023stQuickGameRoomInfo\030\002 \001(\0132\035.te" +
-      "xaspoker.QuickGameRoomInfo\"\276\002\n\030CSCreateQ" +
-      "uickSNGGameRoom\022\014\n\004uuid\030\001 \002(\003\022\023\n\013strRoom" +
-      "Name\030\002 \002(\t\022\024\n\014bPrivateRoom\030\003 \001(\005\022/\n\014eSNG" +
-      "RoomType\030\004 \001(\0162\031.texaspoker.SNG_ROOM_TYP" +
-      "E\0225\n\017eCreateRoomType\030\005 \001(\0162\034.texaspoker." +
-      "CREATE_ROOM_TYPE\022\023\n\013lFromRoomID\030\006 \001(\003\022\034\n" +
-      "\024iGameRoomUserMaxNums\030\007 \001(\005\022\025\n\rbBuyinCon",
-      "trol\030\010 \001(\005\022\020\n\010bIPLimit\030\t \001(\005\022\021\n\tbGPSLimi" +
-      "t\030\n \001(\005\022\022\n\nbPaidStart\030\013 \001(\005\"\210\001\n\033SCCreate" +
-      "QuickSNGGameRoomRsp\022-\n\010eErrCode\030\001 \002(\0162\033." +
-      "texaspoker.ERROR_CODE_TYPE\022:\n\023stQuickGam" +
-      "eRoomInfo\030\002 \001(\0132\035.texaspoker.QuickGameRo" +
-      "omInfo\"8\n\024CSEnterQuickGameRoom\022\014\n\004uuid\030\001" +
-      " \002(\003\022\022\n\nsCryptCode\030\002 \002(\t\"\306\001\n\027SCEnterQuic" +
-      "kGameRoomRsp\022-\n\010eErrCode\030\001 \002(\0162\033.texaspo" +
-      "ker.ERROR_CODE_TYPE\022:\n\023stQuickGameRoomIn" +
-      "fo\030\002 \001(\0132\035.texaspoker.QuickGameRoomInfo\022",
-      "@\n\026stOfcQuickGameRoomInfo\030\003 \001(\0132 .texasp" +
-      "oker.OfcQuickGameRoomInfo\"5\n\024CSStartQuic" +
-      "kRoomGame\022\014\n\004uuid\030\001 \002(\003\022\017\n\007lRoomID\030\002 \002(\003" +
-      "\"\223\001\n\027SCStartQuickRoomGameRsp\022-\n\010eErrCode" +
-      "\030\001 \002(\0162\033.texaspoker.ERROR_CODE_TYPE\0228\n\022s" +
-      "tGameRoomBaseInfo\030\002 \001(\0132\034.texaspoker.Gam" +
-      "eRoomBaseInfo\022\017\n\007lRoomID\030\003 \001(\003\"\"\n\022CSGetQ" +
-      "uickGameRoom\022\014\n\004uuid\030\001 \002(\003\"\202\001\n\025SCGetQuic" +
-      "kGameRoomRsp\022-\n\010eErrCode\030\001 \002(\0162\033.texaspo" +
-      "ker.ERROR_CODE_TYPE\022:\n\023vQuickGameRoomInf",
-      "os\030\002 \003(\0132\035.texaspoker.QuickGameRoomInfo\"" +
-      "4\n\023CSQuitQuickGameRoom\022\014\n\004uuid\030\001 \002(\003\022\017\n\007" +
-      "lRoomID\030\002 \002(\003\"X\n\026SCQuitQuickGameRoomRsp\022" +
-      "-\n\010eErrCode\030\001 \002(\0162\033.texaspoker.ERROR_COD" +
-      "E_TYPE\022\017\n\007lRoomID\030\002 \001(\003\"\221\002\n\024QuickGameRoo" +
-      "mPushMsg\022\016\n\006lMsgID\030\001 \002(\003\022>\n\014eMessageType" +
-      "\030\002 \002(\0162(.texaspoker.QUICK_GAME_ROOM_MESS" +
-      "AGE_TYPE\022\014\n\004sMsg\030\003 \002(\t\022\023\n\013lCreateTime\030\004 " +
-      "\002(\003\022\023\n\013lChatRoomID\030\005 \001(\003\022\023\n\013lGameRoomID\030" +
-      "\006 \001(\003\022/\n\nstFromUser\030\007 \001(\0132\033.texaspoker.U",
-      "serBaseInfoNet\022+\n\006vUsers\030\010 \003(\0132\033.texaspo" +
-      "ker.UserBaseInfoNet\"K\n\030SCSystemQuickGame" +
-      "RoomMsg\022/\n\005vMsgs\030\001 \003(\0132 .texaspoker.Quic" +
-      "kGameRoomPushMsg\"<\n\033CSSystemQuickGameRoo" +
-      "mMsRspg\022\014\n\004uuid\030\001 \002(\003\022\017\n\007vMsgIds\030\002 \003(\003\"," +
-      "\n\013CSStartGame\022\014\n\004uuid\030\001 \002(\003\022\017\n\007lRoomID\030\002" +
-      " \002(\003\"d\n\016SCStartGameRsp\022-\n\010eErrCode\030\001 \002(\016" +
-      "2\033.texaspoker.ERROR_CODE_TYPE\022\017\n\007lRoomID" +
-      "\030\002 \001(\003\022\022\n\nlStartTime\030\003 \001(\003\"b\n\021CSResetBuy" +
-      "inRatio\022\014\n\004uuid\030\001 \002(\003\022\017\n\007lRoomID\030\002 \002(\003\022\026",
-      "\n\016iMaxBuyinRatio\030\003 \001(\005\022\026\n\016iMinBuyinRatio" +
-      "\030\004 \001(\005\"\177\n\024SCResetBuyinRatioRsp\022-\n\010eErrCo" +
-      "de\030\001 \002(\0162\033.texaspoker.ERROR_CODE_TYPE\0228\n" +
-      "\022stGameRoomBaseInfo\030\002 \001(\0132\034.texaspoker.G" +
-      "ameRoomBaseInfo\"G\n\016CSUseDelayItem\022\014\n\004uui" +
-      "d\030\001 \002(\003\022\023\n\013lGameRoomID\030\002 \002(\003\022\022\n\nlBetting" +
-      "ID\030\003 \001(\003\"\221\002\n\021SCUseDelayItemRsp\022-\n\010eErrCo" +
-      "de\030\001 \002(\0162\033.texaspoker.ERROR_CODE_TYPE\0226\n" +
-      "\021stUserBaseInfoNet\030\002 \001(\0132\033.texaspoker.Us" +
-      "erBaseInfoNet\022\022\n\nlBettingID\030\003 \001(\003\022\023\n\013lGa",
-      "meRoomID\030\004 \001(\003\022\030\n\020iDelayTotalTimes\030\005 \001(\005" +
-      "\022\020\n\010lActTime\030\006 \001(\003\022\022\n\niDelayLong\030\007 \001(\003\022\022" +
-      "\n\niDelayCost\030\010 \001(\005\022\030\n\020iDelaySingleTime\030\t" +
-      " \001(\005\"1\n\014CSReturnGame\022\014\n\004uuid\030\001 \002(\003\022\023\n\013lG" +
-      "ameRoomID\030\002 \002(\003\"U\n\017SCReturnGameRsp\022-\n\010eE" +
-      "rrCode\030\001 \002(\0162\033.texaspoker.ERROR_CODE_TYP" +
-      "E\022\023\n\013lGameRoomID\030\002 \001(\003\"\252\010\n\007PushMsg\022\016\n\006lM" +
-      "sgID\030\001 \002(\003\022(\n\teTalkType\030\002 \002(\0162\025.texaspok" +
-      "er.CHAT_TYPE\0227\n\020eChatMessageType\030\003 \002(\0162\035" +
-      ".texaspoker.CHAT_MESSAGE_TYPE\022\021\n\tbChatRo",
-      "om\030\004 \001(\005\022/\n\nstFromUser\030\005 \001(\0132\033.texaspoke" +
-      "r.UserBaseInfoNet\022-\n\010stToUser\030\006 \001(\0132\033.te" +
-      "xaspoker.UserBaseInfoNet\0228\n\022stChatRoomBa" +
-      "seInfo\030\007 \001(\0132\034.texaspoker.ChatRoomBaseIn" +
-      "fo\022\023\n\013lGameRoomID\030\010 \001(\003\0220\n\016stCluBasebInf" +
-      "o\030\t \001(\0132\030.texaspoker.ClubBaseInfo\022\014\n\004sMs" +
-      "g\030\n \001(\t\022\023\n\013vVoiceDatas\030\013 \001(\014\0225\n\017stShareB" +
-      "illInfo\030\014 \001(\0132\034.texaspoker.ShareBillInfo" +
-      "Net\022<\n\026stPokerProcessBaseInfo\030\r \001(\0132\034.te" +
-      "xaspoker.PokerProcessInfo\022\021\n\tstrPicUrl\030\016",
-      " \001(\t\022\023\n\013lCreateTime\030\017 \001(\003\022\021\n\tlDuration\030\020" +
-      " \001(\003\022\r\n\005iMute\030\021 \001(\005\022\020\n\010iVibrate\030\022 \001(\005\022>\n" +
-      "\025stNetPageShareInfoNet\030\023 \001(\0132\037.texaspoke" +
-      "r.NetPageShareInfoNet\022B\n\027stSharePokerHis" +
-      "toryInfo\030\024 \001(\0132!.texaspoker.SharePokerHi" +
-      "storyInfo\022\017\n\007vExtras\030\025 \003(\t\022>\n\025stShareMTT" +
-      "BillInfoNet\030\026 \001(\0132\037.texaspoker.ShareMTTB" +
-      "illInfoNet\022?\n\024stShareRewardingInfo\030\027 \001(\013" +
-      "2!.texaspoker.SharePokerHistoryInfo\022.\n\014e" +
-      "BarrageType\030\030 \001(\0162\030.texaspoker.BARRAGE_T",
-      "YPE\022>\n\025stShareOfcBillInfoNet\030\031 \001(\0132\037.tex" +
-      "aspoker.ShareOfcBillInfoNet\022>\n\025stShareCr" +
-      "bBillInfoNet\030\032 \001(\0132\037.texaspoker.ShareCrb" +
-      "BillInfoNet\"N\n\021PicPackageInfoNet\022\023\n\013lCur" +
-      "rentSeq\030\001 \002(\005\022\017\n\007lMaxSeq\030\002 \002(\005\022\023\n\013vVoice" +
-      "Datas\030\006 \001(\014\"q\n\023NetPageShareInfoNet\022\017\n\007lP" +
-      "ageID\030\001 \002(\003\022\022\n\nsPageTitle\030\002 \001(\t\022\024\n\014sCove" +
-      "rPicUrl\030\003 \001(\t\022\021\n\tsPageDesc\030\004 \001(\t\022\014\n\004sUrl" +
-      "\030\005 \001(\t\"\211\006\n\tCSSendMsg\022\014\n\004uuid\030\001 \002(\003\022\021\n\tlT" +
-      "alkwith\030\002 \002(\003\022(\n\teTalkType\030\003 \002(\0162\025.texas",
-      "poker.CHAT_TYPE\0227\n\020eChatMessageType\030\004 \002(" +
-      "\0162\035.texaspoker.CHAT_MESSAGE_TYPE\022\014\n\004sMsg" +
-      "\030\005 \001(\t\022\023\n\013vVoiceDatas\030\006 \001(\014\0225\n\017stShareBi" +
-      "llInfo\030\007 \001(\0132\034.texaspoker.ShareBillInfoN" +
-      "et\022<\n\026stPokerProcessBaseInfo\030\010 \001(\0132\034.tex" +
-      "aspoker.PokerProcessInfo\0227\n\020stPicPackage" +
-      "Info\030\t \001(\0132\035.texaspoker.PicPackageInfoNe" +
-      "t\022\016\n\006lMsgId\030\n \002(\003\022\021\n\tlDuration\030\013 \001(\003\022>\n\025" +
-      "stNetPageShareInfoNet\030\014 \001(\0132\037.texaspoker" +
-      ".NetPageShareInfoNet\022B\n\027stSharePokerHist",
-      "oryInfo\030\r \001(\0132!.texaspoker.SharePokerHis" +
-      "toryInfo\022\017\n\007vExtras\030\016 \003(\t\022>\n\025stShareMTTB" +
-      "illInfoNet\030\017 \001(\0132\037.texaspoker.ShareMTTBi" +
-      "llInfoNet\022?\n\024stShareRewardingInfo\030\020 \001(\0132" +
-      "!.texaspoker.SharePokerHistoryInfo\022.\n\014eB" +
-      "arrageType\030\021 \001(\0162\030.texaspoker.BARRAGE_TY" +
-      "PE\022>\n\025stShareOfcBillInfoNet\030\022 \001(\0132\037.texa" +
-      "spoker.ShareOfcBillInfoNet\"\353\001\n\014SCSendMsg" +
-      "Rsp\022-\n\010eErrCode\030\001 \002(\0162\033.texaspoker.ERROR" +
-      "_CODE_TYPE\022\021\n\tlTalkwith\030\002 \001(\003\022(\n\teTalkTy",
-      "pe\030\003 \001(\0162\025.texaspoker.CHAT_TYPE\022\016\n\006lMsgI" +
-      "d\030\004 \001(\003\022\021\n\tlPicMsgId\030\005 \001(\003\022\023\n\013lCurrentSe" +
-      "q\030\006 \001(\005\0227\n\020eChatMessageType\030\007 \001(\0162\035.texa" +
-      "spoker.CHAT_MESSAGE_TYPE\"\316\001\n\016CSOfferRewa" +
-      "rds\022\014\n\004uuid\030\001 \002(\003\022\021\n\tlTalkwith\030\002 \002(\003\022(\n\t" +
-      "eTalkType\030\003 \002(\0162\025.texaspoker.CHAT_TYPE\022\016" +
-      "\n\006lMsgId\030\004 \002(\003\022\023\n\013lRewardUnit\030\005 \002(\003\022\025\n\rs" +
-      "FavoriteName\030\006 \002(\t\022\017\n\007lRoomID\030\007 \002(\003\022\017\n\007l" +
-      "HandID\030\010 \002(\003\022\023\n\013lSharerUuid\030\t \002(\003\"\254\001\n\021SC" +
-      "OfferRewardsRsp\022-\n\010eErrCode\030\001 \002(\0162\033.texa",
-      "spoker.ERROR_CODE_TYPE\022\021\n\tlTalkwith\030\002 \002(" +
-      "\003\022(\n\teTalkType\030\003 \002(\0162\025.texaspoker.CHAT_T" +
-      "YPE\022\016\n\006lMsgId\030\004 \002(\003\022\033\n\023lBalanceAfterRewa" +
-      "rd\030\005 \002(\003\"/\n\tSCPushMsg\022\"\n\005vMsgs\030\001 \003(\0132\023.t" +
-      "exaspoker.PushMsg\"-\n\014CSPushMsgRsp\022\014\n\004uui" +
-      "d\030\001 \002(\003\022\017\n\007vMsgIds\030\002 \003(\003\"\253\002\n\017ChatRoomPus" +
-      "hMsg\022\016\n\006lMsgID\030\001 \002(\003\022<\n\020eGameMessageType" +
-      "\030\002 \002(\0162\".texaspoker.CHAT_ROOM_MESSAGE_TY" +
-      "PE\022\014\n\004sMsg\030\003 \002(\t\022\023\n\013lCreateTime\030\004 \002(\003\022\017\n" +
-      "\007lRoomID\030\005 \001(\003\022/\n\nstFromUser\030\006 \001(\0132\033.tex",
-      "aspoker.UserBaseInfoNet\022+\n\006vUsers\030\007 \003(\0132" +
-      "\033.texaspoker.UserBaseInfoNet\0228\n\022stChatRo" +
-      "omBaseInfo\030\010 \001(\0132\034.texaspoker.ChatRoomBa" +
-      "seInfo\"A\n\023SCSystemChatRoomMsg\022*\n\005vMsgs\030\001" +
-      " \003(\0132\033.texaspoker.ChatRoomPushMsg\"7\n\026CSS" +
-      "ystemChatRoomMsgRsp\022\014\n\004uuid\030\001 \002(\003\022\017\n\007vMs" +
-      "gIds\030\002 \003(\003\"\331\002\n\017GameRoomPushMsg\022\016\n\006lMsgID" +
-      "\030\001 \002(\003\022<\n\020eGameMessageType\030\002 \002(\0162\".texas" +
-      "poker.GAME_ROOM_MESSAGE_TYPE\022/\n\nstFromUs" +
-      "er\030\003 \001(\0132\033.texaspoker.UserGameInfoNet\022\014\n",
-      "\004sMsg\030\004 \002(\t\022\023\n\013lCreateTime\030\005 \002(\003\0220\n\016stGa" +
-      "meRoomInfo\030\006 \001(\0132\030.texaspoker.GameRoomIn" +
-      "fo\022\014\n\004iPos\030\007 \001(\005\022\031\n\021iThinkingInterval\030\010 " +
-      "\001(\005\022\017\n\007lClubID\030\t \001(\003\022\021\n\tsClubName\030\n \001(\t\022" +
-      "\025\n\rlUnloadStacks\030\013 \001(\003\022\016\n\006bCheat\030\014 \001(\005\"A" +
-      "\n\023SCSystemGameRoomMsg\022*\n\005vMsgs\030\001 \003(\0132\033.t" +
-      "exaspoker.GameRoomPushMsg\"7\n\026CSSystemGam" +
-      "eRoomMsgRsp\022\014\n\004uuid\030\001 \002(\003\022\017\n\007vMsgIds\030\002 \003" +
-      "(\003\"\242\001\n\rSystemPushMsg\022\016\n\006lMsgID\030\001 \002(\003\022;\n\022" +
-      "eSystemMessageType\030\002 \002(\0162\037.texaspoker.SY",
-      "STEM_MESSAGE_TYPE\022\016\n\006sTitle\030\003 \002(\t\022\014\n\004sUr" +
-      "l\030\004 \002(\t\022\020\n\010sContent\030\005 \002(\t\022\024\n\014lTimeoutTim" +
-      "e\030\006 \002(\003\"7\n\013SCSystemMsg\022(\n\005vMsgs\030\001 \003(\0132\031." +
-      "texaspoker.SystemPushMsg\"/\n\016CSSystemMsgR" +
-      "sp\022\014\n\004uuid\030\001 \002(\003\022\017\n\007vMsgIds\030\002 \003(\003\"\322\003\n\016CS" +
-      "SendMsgToAll\022\014\n\004uuid\030\001 \002(\003\0227\n\020eChatMessa" +
-      "geType\030\002 \002(\0162\035.texaspoker.CHAT_MESSAGE_T" +
-      "YPE\022\014\n\004sMsg\030\003 \001(\t\022\023\n\013vVoiceDatas\030\004 \001(\014\0225" +
-      "\n\017stShareBillInfo\030\005 \001(\0132\034.texaspoker.Sha" +
-      "reBillInfoNet\022<\n\026stPokerProcessBaseInfo\030",
-      "\006 \001(\0132\034.texaspoker.PokerProcessInfo\022\016\n\006l" +
-      "MsgId\030\007 \002(\003\022\021\n\tlDuration\030\010 \001(\003\022>\n\025stNetP" +
-      "ageShareInfoNet\030\t \001(\0132\037.texaspoker.NetPa" +
-      "geShareInfoNet\022>\n\025stShareMTTBillInfoNet\030" +
-      "\n \001(\0132\037.texaspoker.ShareMTTBillInfoNet\022>" +
-      "\n\025stShareOfcBillInfoNet\030\013 \001(\0132\037.texaspok" +
-      "er.ShareOfcBillInfoNet\"R\n\021SCSendMsgToAll" +
-      "Rsp\022-\n\010eErrCode\030\001 \002(\0162\033.texaspoker.ERROR" +
-      "_CODE_TYPE\022\016\n\006lMsgId\030\002 \001(\003\"\232\002\n\013ClubPushM" +
-      "sg\022\016\n\006lMsgID\030\001 \002(\003\0227\n\020eClubMessageType\030\002",
-      " \002(\0162\035.texaspoker.CLUB_MESSAGE_TYPE\022/\n\ns" +
-      "tFromUser\030\003 \001(\0132\033.texaspoker.UserBaseInf" +
-      "oNet\022-\n\010stToUser\030\004 \001(\0132\033.texaspoker.User" +
-      "BaseInfoNet\0220\n\016stClubBaseInfo\030\005 \001(\0132\030.te" +
-      "xaspoker.ClubBaseInfo\022\014\n\004sMsg\030\006 \002(\t\022\023\n\013l" +
-      "CreateTime\030\007 \001(\003\022\r\n\005lFund\030\010 \001(\003\"9\n\017SCSys" +
-      "temClubMsg\022&\n\005vMsgs\030\001 \003(\0132\027.texaspoker.C" +
-      "lubPushMsg\"3\n\022CSSystemClubMsgRsp\022\014\n\004uuid" +
-      "\030\001 \002(\003\022\017\n\007vMsgIds\030\002 \003(\003\"\306\001\n\013UserPushMsg\022" +
-      "\016\n\006lMsgID\030\001 \002(\003\022\023\n\013lCreateTime\030\002 \001(\003\022\014\n\004",
-      "uuid\030\003 \001(\003\022\017\n\007lClubid\030\004 \001(\003\022\026\n\016lCreditBa" +
-      "lance\030\005 \001(\003\022\025\n\rlCreditInGame\030\006 \001(\003\022\025\n\rlC" +
-      "reditFrozen\030\007 \001(\003\022-\n\010stToUser\030\010 \001(\0132\033.te" +
-      "xaspoker.UserBaseInfoNet\"A\n\017SCSystemUser" +
-      "Msg\022.\n\rstUserPushMsg\030\001 \001(\0132\027.texaspoker." +
-      "UserPushMsg\"2\n\022CSSystemUserMsgRsp\022\014\n\004uui" +
-      "d\030\001 \002(\003\022\016\n\006lMsgID\030\002 \001(\003\"\"\n\022CSGetFrontPag" +
-      "eInfo\022\014\n\004uuid\030\001 \002(\003\"\262\001\n\025SCGetFrontPageIn" +
-      "foRsp\022-\n\010eErrCode\030\001 \002(\0162\033.texaspoker.ERR" +
-      "OR_CODE_TYPE\0228\n\022stChatRoomBaseInfo\030\002 \003(\013",
-      "2\034.texaspoker.ChatRoomBaseInfo\0220\n\016vClubB" +
-      "aseInfos\030\003 \003(\0132\030.texaspoker.ClubBaseInfo" +
-      "\"C\n\024CSGetFrontPageInfoV2\022\014\n\004uuid\030\001 \002(\003\022\017" +
-      "\n\007iOffset\030\002 \002(\005\022\014\n\004iNum\030\003 \002(\005\"\263\002\n\027SCGetF" +
-      "rontPageInfoV2Rsp\022-\n\010eErrCode\030\001 \002(\0162\033.te" +
-      "xaspoker.ERROR_CODE_TYPE\022,\n\014vBannerInfos" +
-      "\030\002 \003(\0132\026.texaspoker.BannerInfo\022:\n\023vRecom" +
-      "mendUserInfos\030\003 \003(\0132\035.texaspoker.Recomme" +
-      "ndUserInfo\0229\n\027vRecommendClubBaseInfos\030\004 " +
-      "\003(\0132\030.texaspoker.ClubBaseInfo\0223\n\016vUserBa",
-      "seInfos\030\005 \003(\0132\033.texaspoker.UserBaseInfoN" +
-      "et\022\017\n\007iOffset\030\006 \001(\005\"C\n\024CSGetFrontPageInf" +
-      "oV3\022\014\n\004uuid\030\001 \002(\003\022\017\n\007iOffset\030\002 \002(\005\022\014\n\004iN" +
-      "um\030\003 \002(\005\"\217\002\n\027SCGetFrontPageInfoV3Rsp\022-\n\010" +
-      "eErrCode\030\001 \002(\0162\033.texaspoker.ERROR_CODE_T" +
-      "YPE\0228\n\022vGameRoomBaseInfos\030\002 \003(\0132\034.texasp" +
-      "oker.GameRoomBaseInfo\022>\n\025vSNGGameRoomBas" +
-      "eInfos\030\003 \003(\0132\037.texaspoker.SNGGameRoomBas" +
-      "eInfo\022:\n\023vQuickGameRoomInfos\030\004 \003(\0132\035.tex" +
-      "aspoker.QuickGameRoomInfo\022\017\n\007iOffset\030\005 \001",
-      "(\005\"C\n\024CSGetFrontPageInfoV4\022\014\n\004uuid\030\001 \002(\003" +
-      "\022\017\n\007iOffset\030\002 \002(\005\022\014\n\004iNum\030\003 \002(\005\"\237\006\n\027SCGe" +
-      "tFrontPageInfoV4Rsp\022-\n\010eErrCode\030\001 \002(\0162\033." +
-      "texaspoker.ERROR_CODE_TYPE\0228\n\022vGameRoomB" +
-      "aseInfos\030\002 \003(\0132\034.texaspoker.GameRoomBase" +
-      "Info\022>\n\025vSNGGameRoomBaseInfos\030\003 \003(\0132\037.te" +
-      "xaspoker.SNGGameRoomBaseInfo\022:\n\023vQuickGa" +
-      "meRoomInfos\030\004 \003(\0132\035.texaspoker.QuickGame" +
-      "RoomInfo\022\017\n\007iOffset\030\005 \001(\005\022>\n\025vMTTGameRoo" +
-      "mBaseInfos\030\006 \003(\0132\037.texaspoker.MTTGameRoo",
-      "mBaseInfo\022F\n\035vAttendedMTTGameRoomBaseInf" +
-      "os\030\007 \003(\0132\037.texaspoker.MTTGameRoomBaseInf" +
-      "o\022=\n\024vOfcGameRoomBaseInfo\030\010 \003(\0132\037.texasp" +
-      "oker.OfcGameRoomBaseInfo\022?\n\025vOfcQuickGam" +
-      "eRoomInfo\030\t \003(\0132 .texaspoker.OfcQuickGam" +
-      "eRoomInfo\022=\n\024vCrbGameRoomBaseInfo\030\n \003(\0132" +
-      "\037.texaspoker.CrbGameRoomBaseInfo\022C\n\027vCow" +
-      "BoyGameRoomBaseInfo\030\013 \003(\0132\".texaspoker.C" +
-      "owBoyGameRoomBaseInfo\022?\n\025vBullGameRoomBa" +
-      "seInfo\030\014 \003(\0132 .texaspoker.BullGameRoomBa",
-      "seInfo\022A\n\026vBullQuickGameRoomInfo\030\r \003(\0132!" +
-      ".texaspoker.BullQuickGameRoomInfo\"\336\001\n\024Of" +
-      "cQuickGameRoomInfo\0220\n\016stChatRoomInfo\030\001 \002" +
-      "(\0132\030.texaspoker.ChatRoomInfo\022>\n\025stOfcGam" +
-      "eRoomBaseInfo\030\002 \002(\0132\037.texaspoker.OfcGame" +
-      "RoomBaseInfo\022\022\n\nsCryptCode\030\003 \001(\t\022@\n\024eQui" +
-      "ckGameRoomStatus\030\004 \001(\0162\".texaspoker.QUIC" +
-      "K_GAME_ROOM_STATUS\"\341\001\n\025BullQuickGameRoom" +
-      "Info\0220\n\016stChatRoomInfo\030\001 \002(\0132\030.texaspoke" +
-      "r.ChatRoomInfo\022@\n\026stBullGameRoomBaseInfo",
-      "\030\002 \002(\0132 .texaspoker.BullGameRoomBaseInfo" +
-      "\022\022\n\nsCryptCode\030\003 \001(\t\022@\n\024eQuickGameRoomSt" +
-      "atus\030\004 \001(\0162\".texaspoker.QUICK_GAME_ROOM_" +
-      "STATUS\":\n\031CSGetGameRoomInfoByRoomID\022\017\n\007l" +
-      "RoomID\030\001 \002(\003\022\014\n\004uuid\030\002 \001(\003\"\224\001\n\034SCGetGame" +
-      "RoomInfoByRoomIDRsp\022-\n\010eErrCode\030\001 \002(\0162\033." +
-      "texaspoker.ERROR_CODE_TYPE\0220\n\016stGameRoom" +
-      "Info\030\002 \001(\0132\030.texaspoker.GameRoomInfo\022\023\n\013" +
-      "lGameRoomID\030\003 \001(\003\"\210\001\n\021RecommendUserInfo\022" +
-      "6\n\021stUserBaseInfoNet\030\001 \002(\0132\033.texaspoker.",
-      "UserBaseInfoNet\022;\n\022eRecommendUserType\030\002 " +
-      "\002(\0162\037.texaspoker.RECOMMEND_USER_TYPE\",\n\r" +
-      "CSStopSNGGame\022\014\n\004uuid\030\001 \002(\003\022\r\n\005bStop\030\002 \002" +
-      "(\003\"P\n\020SCStopSNGGameRsp\022-\n\010eErrCode\030\001 \002(\016" +
-      "2\033.texaspoker.ERROR_CODE_TYPE\022\r\n\005bStop\030\002" +
-      " \001(\003\"\220\001\n\rInsuranceInfo\022:\n\023vInsuranceUser" +
-      "Infos\030\001 \003(\0132\035.texaspoker.InsuranceUserIn" +
-      "fo\022\027\n\017iFirstInsurance\030\002 \001(\005\022\024\n\014vNoOutsUu" +
-      "ids\030\003 \003(\003\022\024\n\014vNoPotsUuids\030\004 \003(\003\"\364\002\n\021Insu" +
-      "ranceUserInfo\022\014\n\004uuid\030\001 \002(\003\022=\n\023eInsuranc",
-      "eBetStatus\030\002 \001(\0162 .texaspoker.INSURANCE_" +
-      "BET_STATUS\0228\n\022vInsurancePotInfos\030\003 \003(\0132\034" +
-      ".texaspoker.InsurancePotInfo\022\027\n\017lTotalGe" +
-      "tStacks\030\004 \001(\003\022\025\n\rbCanInsurance\030\005 \001(\005\022\031\n\021" +
-      "bDefaultInsurance\030\006 \001(\005\022\033\n\023lInsuranceSta" +
-      "rtTime\030\007 \001(\003\022\035\n\025lInsuranceActDuration\030\010 " +
-      "\001(\003\022\033\n\023iInsuranceDelayCost\030\t \001(\005\022\033\n\023iIns" +
-      "uranceDelayLong\030\n \001(\005\022\027\n\017bFirstInsurance" +
-      "\030\013 \001(\005\"\313\003\n\020InsurancePotInfo\022\016\n\006lPotID\030\001 " +
-      "\002(\003\022\022\n\nlPotStacks\030\002 \002(\003\022\r\n\005vOuts\030\003 \003(\005\022\r",
-      "\n\005iOdds\030\004 \001(\005\022\027\n\017lTotalPotStacks\030\005 \001(\003\022\021" +
-      "\n\tlNoLosses\030\006 \001(\003\022\022\n\nlMinStacks\030\007 \001(\003\022\022\n" +
-      "\nlMaxStacks\030\010 \001(\003\022\022\n\nlBetStacks\030\t \001(\003\022\022\n" +
-      "\nlGetStacks\030\n \001(\003\022\021\n\tiPotIndex\030\013 \001(\005\022\022\n\n" +
-      "lSysStacks\030\014 \001(\003\022\021\n\tvFailOuts\030\r \003(\005\022\024\n\014v" +
-      "FailBetOuts\030\016 \003(\005\022\021\n\tvEvenOuts\030\017 \003(\005\022\024\n\014" +
-      "vEvenBetOuts\030\020 \003(\005\022\027\n\017lSelectBetStack\030\021 " +
-      "\001(\003\022\026\n\016lForceBetStack\030\022 \001(\003\022\020\n\010lPotBets\030" +
-      "\023 \001(\003\022\025\n\rlPreBetStacks\030\024 \001(\003\022\021\n\tvPotUuid" +
-      "s\030\025 \003(\003\022\023\n\013vPotWinners\030\026 \003(\003\"\305\001\n\020BuyInsu",
-      "ranceInfo\022\016\n\006lPotID\030\001 \002(\003\0220\n\reInsuranceA" +
-      "ct\030\002 \001(\0162\031.texaspoker.INSURANCE_ACT\022\022\n\nl" +
-      "BetStacks\030\003 \001(\003\022\027\n\017lSelectBetStack\030\004 \001(\003" +
-      "\022\026\n\016lForceBetStack\030\005 \001(\003\022\024\n\014vFailBetOuts" +
-      "\030\006 \003(\005\022\024\n\014vEvenBetOuts\030\007 \003(\005\"\275\001\n\016CSBuyIn" +
-      "surance\022\014\n\004uuid\030\001 \002(\003\022\023\n\013lGameRoomID\030\002 \002" +
-      "(\003\022\023\n\013lGameHandID\030\003 \002(\003\0229\n\017eGameRoomStat" +
-      "us\030\004 \001(\0162 .texaspoker.GAME_ROOM_GAME_STA" +
-      "TE\0228\n\022stBuyInsuranceInfo\030\005 \003(\0132\034.texaspo" +
-      "ker.BuyInsuranceInfo\"W\n\021SCBuyInsuranceRs",
-      "p\022-\n\010eErrCode\030\001 \002(\0162\033.texaspoker.ERROR_C" +
-      "ODE_TYPE\022\023\n\013lGameRoomID\030\002 \001(\003\"j\n\031CSCreat" +
-      "orInsuranceSetting\022\014\n\004uuid\030\001 \002(\003\022\023\n\013lGam" +
-      "eRoomID\030\002 \002(\003\022\023\n\013lSettedUuid\030\003 \001(\003\022\025\n\rbC" +
-      "anInsurance\030\004 \001(\005\"\216\001\n\034SCCreatorInsurance" +
-      "SettingRsp\022-\n\010eErrCode\030\001 \002(\0162\033.texaspoke" +
-      "r.ERROR_CODE_TYPE\022\023\n\013lGameRoomID\030\002 \001(\003\022\023" +
-      "\n\013lSettedUuid\030\003 \001(\003\022\025\n\rbCanInsurance\030\004 \001" +
-      "(\005\"V\n\026CSUserInsuranceSetting\022\014\n\004uuid\030\001 \002" +
-      "(\003\022\023\n\013lGameRoomID\030\002 \002(\003\022\031\n\021bDefaultInsur",
-      "ance\030\003 \001(\005\"z\n\031SCUserInsuranceSettingRsp\022" +
-      "-\n\010eErrCode\030\001 \002(\0162\033.texaspoker.ERROR_COD" +
-      "E_TYPE\022\023\n\013lGameRoomID\030\002 \001(\003\022\031\n\021bDefaultI" +
-      "nsurance\030\003 \001(\005\"\210\001\n\023CSBuyInsuranceDelay\022\014" +
-      "\n\004uuid\030\001 \002(\003\022\023\n\013lGameRoomID\030\002 \002(\003\022\023\n\013lGa" +
-      "meHandID\030\003 \002(\003\0229\n\017eGameRoomStatus\030\004 \001(\0162" +
-      " .texaspoker.GAME_ROOM_GAME_STATE\"\247\001\n\026SC" +
-      "BuyInsuranceDelayRsp\022-\n\010eErrCode\030\001 \002(\0162\033" +
-      ".texaspoker.ERROR_CODE_TYPE\022\023\n\013lGameRoom" +
-      "ID\030\002 \001(\003\022:\n\023stInsuranceUserInfo\030\003 \001(\0132\035.",
-      "texaspoker.InsuranceUserInfo\022\r\n\005lCoin\030\004 " +
-      "\001(\003\".\n\tCSForceBB\022\014\n\004uuid\030\001 \002(\003\022\023\n\013lGameR" +
-      "oomID\030\002 \002(\003\"o\n\014SCForceBBRsp\022-\n\010eErrCode\030" +
-      "\001 \002(\0162\033.texaspoker.ERROR_CODE_TYPE\0220\n\016st" +
-      "GameRoomInfo\030\002 \001(\0132\030.texaspoker.GameRoom" +
-      "Info\"5\n\020CSGetGameSetting\022\014\n\004uuid\030\001 \002(\003\022\023" +
-      "\n\013lGameRoomID\030\002 \002(\003\"s\n\023SCGetGameSettingR" +
-      "sp\022-\n\010eErrCode\030\001 \002(\0162\033.texaspoker.ERROR_" +
-      "CODE_TYPE\022\023\n\013lGameRoomID\030\002 \001(\003\022\030\n\020bNotBu" +
-      "yInsurance\030\003 \001(\005\"F\n\016CSUserDelegate\022\014\n\004uu",
-      "id\030\001 \002(\003\022\023\n\013lGameRoomID\030\002 \002(\003\022\021\n\tbDelega" +
-      "te\030\003 \001(\005\"j\n\021SCUserDelegateRsp\022-\n\010eErrCod" +
-      "e\030\001 \002(\0162\033.texaspoker.ERROR_CODE_TYPE\022\023\n\013" +
-      "lGameRoomID\030\002 \001(\003\022\021\n\tbDelegate\030\003 \001(\005\"R\n\022" +
-      "CSTemporarilyLeave\022\014\n\004uuid\030\001 \002(\003\022\023\n\013lGam" +
-      "eRoomID\030\002 \002(\003\022\031\n\021bTemporarilyLeave\030\003 \001(\005" +
-      "\"\225\001\n\025SCTemporarilyLeaveRsp\022-\n\010eErrCode\030\001" +
-      " \002(\0162\033.texaspoker.ERROR_CODE_TYPE\022\023\n\013lGa" +
-      "meRoomID\030\002 \001(\003\022\031\n\021bTemporarilyLeave\030\003 \001(" +
-      "\005\022\035\n\025lTemporarilyLeaveTime\030\004 \001(\003\"L\n\020CSKi",
-      "ckUserInGame\022\014\n\004uuid\030\001 \002(\003\022\023\n\013lGameRoomI" +
-      "D\030\002 \002(\003\022\025\n\rlKickUserUuid\030\003 \001(\005\"p\n\023SCKick" +
-      "UserInGameRsp\022-\n\010eErrCode\030\001 \002(\0162\033.texasp" +
-      "oker.ERROR_CODE_TYPE\022\023\n\013lGameRoomID\030\002 \001(" +
-      "\003\022\025\n\rlKickUserUuid\030\003 \001(\005\"\246\001\n\020CSUploadAPN" +
-      "Token\022\014\n\004uuid\030\001 \002(\003\022,\n\013eDeviceType\030\002 \002(\016" +
-      "2\027.texaspoker.DEVICE_TYPE\022\026\n\016strIosAPNTo" +
-      "ken\030\003 \001(\t\022\037\n\027strAndroidXingeAPNToken\030\004 \001" +
-      "(\t\022\035\n\025strAndroidFCMAPNToken\030\005 \001(\t\"D\n\023SCU" +
-      "ploadAPNTokenRsp\022-\n\010eErrCode\030\001 \002(\0162\033.tex",
-      "aspoker.ERROR_CODE_TYPE\"1\n\014CSCancelGame\022" +
-      "\014\n\004uuid\030\001 \002(\003\022\023\n\013lGameRoomID\030\002 \002(\003\"U\n\017SC" +
-      "CancelGameRsp\022-\n\010eErrCode\030\001 \002(\0162\033.texasp" +
-      "oker.ERROR_CODE_TYPE\022\023\n\013lGameRoomID\030\002 \001(" +
-      "\003\"J\n\020CSShowTableCards\022\014\n\004uuid\030\001 \002(\003\022\023\n\013l" +
-      "GameRoomID\030\002 \002(\003\022\023\n\013lGameHandID\030\003 \002(\003\"\230\001" +
-      "\n\023SCShowTableCardsRsp\022-\n\010eErrCode\030\001 \002(\0162" +
-      "\033.texaspoker.ERROR_CODE_TYPE\022\023\n\013lGameRoo" +
-      "mID\030\002 \001(\003\022\023\n\013lGameHandID\030\003 \001(\003\022\023\n\013vTable" +
-      "Cards\030\004 \003(\005\022\023\n\013lPopularity\030\005 \001(\003\"H\n\022User",
-      "ClubCreditCoin\022\014\n\004uuid\030\001 \001(\003\022\017\n\007lClubID\030" +
-      "\002 \001(\003\022\023\n\013lCreditCoin\030\003 \001(\003\"=\n\030CSGetGameR" +
-      "oomLeagueClubs\022\014\n\004uuid\030\001 \002(\003\022\023\n\013lGameRoo" +
-      "mID\030\002 \002(\003\"\342\001\n\033SCGetGameRoomLeagueClubsRs" +
-      "p\022-\n\010eErrCode\030\001 \002(\0162\033.texaspoker.ERROR_C" +
-      "ODE_TYPE\022\023\n\013lGameRoomID\030\002 \001(\003\0220\n\016vClubBa" +
-      "seInfos\030\003 \003(\0132\030.texaspoker.ClubBaseInfo\022" +
-      "<\n\024vUserClubCreditCoins\030\004 \003(\0132\036.texaspok" +
-      "er.UserClubCreditCoin\022\017\n\007lClubId\030\005 \003(\003\"Y" +
-      "\n\031CSSetGameThinkingInterval\022\014\n\004uuid\030\001 \002(",
-      "\003\022\023\n\013lGameRoomID\030\002 \002(\003\022\031\n\021iThinkingInter" +
-      "val\030\003 \002(\005\"\234\001\n\034SCSetGameThinkingIntervalR" +
-      "sp\022-\n\010eErrCode\030\001 \002(\0162\033.texaspoker.ERROR_" +
-      "CODE_TYPE\0228\n\022stGameRoomBaseInfo\030\002 \001(\0132\034." +
-      "texaspoker.GameRoomBaseInfo\022\023\n\013lGameRoom" +
-      "ID\030\003 \001(\003\"N\n\016CSForceStandup\022\014\n\004uuid\030\001 \002(\003" +
-      "\022\023\n\013lGameRoomID\030\002 \002(\003\022\031\n\021lForceStandUpUu" +
-      "id\030\003 \002(\005\"r\n\021SCForceStandupRsp\022-\n\010eErrCod" +
-      "e\030\001 \002(\0162\033.texaspoker.ERROR_CODE_TYPE\022\023\n\013" +
-      "lGameRoomID\030\002 \001(\003\022\031\n\021lForceStandUpUuid\030\003",
-      " \001(\003\"E\n\rCSSetStraddle\022\014\n\004uuid\030\001 \002(\003\022\023\n\013l" +
-      "GameRoomID\030\002 \002(\003\022\021\n\tbStraddle\030\003 \002(\005\"\220\001\n\020" +
-      "SCSetStraddleRsp\022-\n\010eErrCode\030\001 \002(\0162\033.tex" +
-      "aspoker.ERROR_CODE_TYPE\0228\n\022stGameRoomBas" +
-      "eInfo\030\002 \001(\0132\034.texaspoker.GameRoomBaseInf" +
-      "o\022\023\n\013lGameRoomID\030\003 \001(\003\"\177\n\016CSSetPreAction" +
-      "\022\014\n\004uuid\030\001 \002(\003\022\023\n\013lGameRoomID\030\002 \002(\003\022\022\n\nl" +
-      "BettingID\030\003 \001(\003\0226\n\021ePreUserGameState\030\004 \001" +
-      "(\0162\033.texaspoker.USER_GAME_STATE\"\244\001\n\021SCSe" +
-      "tPreActionRsp\022-\n\010eErrCode\030\001 \002(\0162\033.texasp",
-      "oker.ERROR_CODE_TYPE\022\023\n\013lGameRoomID\030\002 \001(" +
-      "\003\022\023\n\013lGameHandID\030\003 \001(\003\0226\n\021ePreUserGameSt" +
-      "ate\030\004 \001(\0162\033.texaspoker.USER_GAME_STATE\"H" +
-      "\n\022CSUserUnloadStacks\022\014\n\004uuid\030\001 \002(\003\022\023\n\013lG" +
-      "ameRoomID\030\002 \002(\003\022\017\n\007lStacks\030\003 \001(\003\"r\n\025SCUs" +
-      "erUnloadStacksRsp\022-\n\010eErrCode\030\001 \002(\0162\033.te" +
-      "xaspoker.ERROR_CODE_TYPE\022\023\n\013lGameRoomID\030" +
-      "\002 \001(\003\022\025\n\rlRemainStacks\030\003 \001(\003\"2\n\021CSGetSta" +
-      "ndbyInfos\022\014\n\004uuid\030\001 \002(\003\022\017\n\007lRoomID\030\002 \001(\003" +
-      "\"\360\001\n\024SCGetStandbyInfosRsp\022-\n\010eErrCode\030\001 ",
-      "\002(\0162\033.texaspoker.ERROR_CODE_TYPE\022\017\n\007lRoo" +
-      "mID\030\002 \001(\003\022+\n\006vPlays\030\003 \003(\0132\033.texaspoker.U" +
-      "serBaseInfoNet\0224\n\017vStandBysOnline\030\004 \003(\0132" +
-      "\033.texaspoker.UserBaseInfoNet\0225\n\020vStandBy" +
-      "sOffline\030\005 \003(\0132\033.texaspoker.UserBaseInfo" +
-      "Net\"\206\001\n\021CSPushClubMessage\022\014\n\004uuid\030\001 \002(\003\022" +
-      ">\n\025stClubMessagePushInfo\030\002 \002(\0132\037.texaspo" +
-      "ker.ClubMessagePushInfo\022\016\n\006lMsgId\030\003 \002(\003\022" +
-      "\023\n\013lGameRoomID\030\004 \001(\003\"u\n\024SCPushClubMessag" +
+      "_CODE_TYPE\022\023\n\013lPopularity\030\002 \001(\003\"|\n\020GiveM" +
+      "oneyPushMsg\022\016\n\006lMsgID\030\001 \002(\003\022\021\n\tlFromUuid" +
+      "\030\002 \002(\003\022\017\n\007lToUuid\030\003 \002(\003\022\017\n\007lRoomID\030\004 \002(\003" +
+      "\022\023\n\013lPopularity\030\005 \002(\005\022\016\n\006sExtra\030\006 \001(\t\"A\n" +
+      "\022SCGiveMoneyPushMsg\022+\n\005vMsgs\030\001 \003(\0132\034.tex",
+      "aspoker.GiveMoneyPushMsg\"6\n\025CSGiveMoneyP" +
+      "ushMsgRsp\022\014\n\004uuid\030\001 \002(\003\022\017\n\007vMsgIds\030\002 \003(\003" +
+      "\"\241\005\n\017BuyinControlMsg\022\026\n\016lBuyinActionID\030\001" +
+      " \002(\003\022/\n\nstFromUser\030\002 \001(\0132\033.texaspoker.Us" +
+      "erBaseInfoNet\022\022\n\nlBuyStacks\030\003 \001(\003\0221\n\reGa" +
+      "meRoomType\030\004 \001(\0162\032.texaspoker.GAME_ROOM_" +
+      "TYPE\0228\n\022stGameRoomBaseInfo\030\005 \001(\0132\034.texas" +
+      "poker.GameRoomBaseInfo\022>\n\025stSNGGameRoomB" +
+      "aseInfo\030\006 \001(\0132\037.texaspoker.SNGGameRoomBa" +
+      "seInfo\022L\n\034eBuyinControlMessageTypeDeny\030\007",
+      " \001(\0162&.texaspoker.BUYIN_CONTROL_MESSAGE_" +
+      "TYPE\022\023\n\013lActionUuid\030\010 \001(\003\022\027\n\017sActionNick" +
+      "name\030\t \001(\t\022\016\n\006lMsgID\030\n \001(\003\022\017\n\007lClubID\030\013 " +
+      "\001(\003\022\021\n\tsClubName\030\014 \001(\t\022\022\n\nlBuyinTime\030\r \001" +
+      "(\003\022>\n\025stOfcGameRoomBaseInfo\030\016 \001(\0132\037.texa" +
+      "spoker.OfcGameRoomBaseInfo\022>\n\025stCrbGameR" +
+      "oomBaseInfo\030\017 \001(\0132\037.texaspoker.CrbGameRo" +
+      "omBaseInfo\022@\n\026stBullGameRoomBaseInfo\030\020 \001" +
+      "(\0132 .texaspoker.BullGameRoomBaseInfo\"K\n\021" +
+      "SCBuyinControlMsg\0226\n\021stBuyinControlMsg\030\001",
+      " \002(\0132\033.texaspoker.BuyinControlMsg\"4\n\024CSB" +
+      "uyinControlMsgRsp\022\014\n\004uuid\030\001 \002(\003\022\016\n\006lMsgI" +
+      "d\030\002 \001(\003\"\231\001\n\rCSBuyinAction\022\014\n\004uuid\030\001 \002(\003\022" +
+      "\016\n\006lMsgID\030\002 \002(\003\022\023\n\013lGameRoomID\030\003 \002(\003\022\023\n\013" +
+      "lActionUuid\030\004 \002(\003\022@\n\030eBuyinControlMessag" +
+      "eType\030\005 \002(\0162\036.texaspoker.BUYIN_CONTROL_T" +
+      "YPE\"\275\001\n\020SCBuyinActionRsp\022-\n\010eErrCode\030\001 \002" +
+      "(\0162\033.texaspoker.ERROR_CODE_TYPE\022\023\n\013lActi" +
+      "onUuid\030\002 \001(\003\022\023\n\013lGameRoomID\030\003 \001(\003\022\016\n\006lMs" +
+      "gID\030\004 \001(\003\022@\n\030eBuyinControlMessageType\030\005 ",
+      "\001(\0162\036.texaspoker.BUYIN_CONTROL_TYPE\"R\n\026C" +
+      "SSetBuyinControlState\022\014\n\004uuid\030\001 \002(\003\022\023\n\013l" +
+      "GameRoomID\030\002 \002(\003\022\025\n\rbBuyinControl\030\003 \001(\005\"" +
+      "\231\001\n\031SCSetBuyinControlStateRsp\022-\n\010eErrCod" +
+      "e\030\001 \002(\0162\033.texaspoker.ERROR_CODE_TYPE\0228\n\022" +
+      "stGameRoomBaseInfo\030\002 \001(\0132\034.texaspoker.Ga" +
+      "meRoomBaseInfo\022\023\n\013lGameRoomID\030\003 \001(\003\"D\n\013C" +
+      "SPauseGame\022\014\n\004uuid\030\001 \002(\003\022\023\n\013lGameRoomID\030" +
+      "\002 \002(\003\022\022\n\nbPauseGame\030\003 \002(\005\"\216\001\n\016SCPauseGam" +
       "eRsp\022-\n\010eErrCode\030\001 \002(\0162\033.texaspoker.ERRO",
-      "R_CODE_TYPE\022\017\n\007lClubID\030\002 \001(\003\022\016\n\006lMsgId\030\003" +
-      " \001(\003\022\r\n\005lCoin\030\004 \001(\003*\324\002\n\017USER_GAME_STATE\022" +
-      "\033\n\027USER_GAME_STATE_STANDBY\020\001\022\030\n\024USER_GAM" +
-      "E_STATE_WAIT\020\002\022\031\n\025USER_GAME_STATE_READY\020" +
-      "\003\022\033\n\027USER_GAME_STATE_BETTING\020\004\022\030\n\024USER_G" +
-      "AME_STATE_FOLD\020\005\022\031\n\025USER_GAME_STATE_CHEC" +
-      "K\020\007\022\030\n\024USER_GAME_STATE_CALL\020\010\022\031\n\025USER_GA" +
-      "ME_STATE_RAISE\020\t\022\031\n\025USER_GAME_STATE_ALLI" +
-      "N\020\n\022\031\n\025USER_GAME_STATE_BLIND\020\013\022\030\n\024USER_G" +
-      "AME_STATE_DEAD\020\014\022\030\n\024USER_GAME_STATE_DEAL",
-      "\020\r*\237\001\n\016USER_GAME_ROLE\022\027\n\023USER_GAME_ROLE_" +
-      "DEAL\020\001\022\036\n\032USER_GAME_ROLE_SMALL_BLIND\020\002\022\034" +
-      "\n\030USER_GAME_ROLE_BIG_BLIND\020\003\022\031\n\025USER_GAM" +
-      "E_ROLE_NORMAL\020\004\022\033\n\027USER_GAME_ROLE_STRADD" +
-      "LE\020\005*\330\001\n\rHAND_PATTERNS\022\022\n\016HAND_PATTERN_1" +
-      "\020\001\022\022\n\016HAND_PATTERN_2\020\002\022\022\n\016HAND_PATTERN_3" +
-      "\020\003\022\022\n\016HAND_PATTERN_4\020\004\022\022\n\016HAND_PATTERN_5" +
-      "\020\005\022\022\n\016HAND_PATTERN_6\020\006\022\022\n\016HAND_PATTERN_7" +
-      "\020\007\022\022\n\016HAND_PATTERN_8\020\010\022\022\n\016HAND_PATTERN_9" +
-      "\020\t\022\023\n\017HAND_PATTERN_10\020\n*\213\001\n\023RECOMMEND_US",
-      "ER_TYPE\022\031\n\025RECOMMEND_BEAUTY_USER\020\001\022\031\n\025RE" +
-      "COMMEND_HUNTER_USER\020\002\022\032\n\026RECOMMEND_DIAMO" +
-      "ND_USER\020\003\022\"\n\036RECOMMEND_FLOWER_GUARDIAN_U" +
-      "SER\020\004*\205\001\n\021CHAT_MESSAGE_FROM\022\030\n\024CHAT_MESS" +
-      "AGE_FROM_ME\020\001\022\034\n\030CHAT_MESSAGE_FROM_FRIEN" +
-      "D\020\002\022\032\n\026CHAT_MESSAGE_FROM_TIME\020\003\022\034\n\030CHAT_" +
-      "MESSAGE_FROM_SYSTEM\020\004*\375\004\n\021CHAT_MESSAGE_T" +
-      "YPE\022\032\n\026CHAT_MESSAGE_TYPE_TEXT\020\001\022\033\n\027CHAT_" +
-      "MESSAGE_TYPE_VOICE\020\002\022\032\n\026CHAT_MESSAGE_TYP" +
-      "E_BILL\020\003\022#\n\037CHAT_MESSAGE_TYPE_POKER_PROC",
-      "ESS\020\004\022!\n\035CHAT_MESSAGE_TYPE_GAME_CREATE\020\005" +
-      "\022\031\n\025CHAT_MESSAGE_TYPE_PIC\020\006\022 \n\034CHAT_MESS" +
-      "AGE_TYPE_ENTER_GAME\020\007\022\033\n\027CHAT_MESSAGE_TY" +
-      "PE_OTHER\020\010\022\035\n\031CHAT_MESSAGE_TYPE_WEBPAGE\020" +
-      "\t\022\034\n\030CHAT_MESSAGE_TYPE_SYSTEM\020\n\022!\n\035CHAT_" +
-      "MESSAGE_TYPE_GAME_SYSTEM\020\013\022#\n\037CHAT_MESSA" +
-      "GE_TYPE_POKER_HISTORY\020\014\022\036\n\032CHAT_MESSAGE_" +
-      "TYPE_MTT_BILL\020\r\022%\n!CHAT_MESSAGE_TYPE_SHA" +
-      "RE_REWARDING\020\016\022%\n!CHAT_MESSAGE_TYPE_OFFE" +
-      "R_REWARDING\020\017\022\035\n\031CHAT_MESSAGE_TYPE_BARRA",
-      "GE\020\020\022\037\n\033CHAT_MESSAGE_TYPE_CLUB_PUSH\020\021\022\036\n" +
-      "\032CHAT_MESSAGE_TYPE_OFC_BILL\020\022\022\036\n\032CHAT_ME" +
-      "SSAGE_TYPE_CRB_BILL\020\023*\256\002\n\021CLUB_MESSAGE_T" +
-      "YPE\022\026\n\022CLUB_MESSAGE_APPLY\020\001\022\027\n\023CLUB_MESS" +
-      "AGE_ACCEPT\020\002\022\025\n\021CLUB_MESSAGE_DENY\020\003\022\027\n\023C" +
-      "LUB_MESSAGE_REMOVE\020\004\022\025\n\021CLUB_MESSAGE_QUI" +
-      "T\020\005\022\026\n\022CLUB_MESSAGE_ENTER\020\006\022\027\n\023CLUB_MESS" +
-      "AGE_DELETE\020\007\022\035\n\031CLUB_MESSAGE_GAME_MANAGE" +
-      "R\020\010\022\030\n\024CLUB_MESSAGE_JIUNIOR\020\t\022\025\n\021CLUB_ME" +
-      "SSAGE_FUND\020\n\022 \n\034CLUB_MESSAGE_AFFAIRS_MAN",
-      "AGER\020\013*\217\001\n\023SYSTEM_MESSAGE_TYPE\022\031\n\025SYSTEM" +
-      "_MESSAGE_NOTICE\020\001\022\034\n\030SYSTEM_MESSAGE_PROM" +
-      "OTION\020\002\022\037\n\033SYSTEM_MESSAGE_CARD_TIMEOFF\020\003" +
-      "\022\036\n\032SYSTEM_MESSAGE_FRIEND_GIFT\020\004*\315\001\n\026CHA" +
-      "T_ROOM_MESSAGE_TYPE\022\034\n\030CHAT_ROOM_MESSAGE" +
-      "_INVITE\020\001\022\033\n\027CHAT_ROOM_MESSAGE_ENTER\020\002\022\033" +
-      "\n\027CHAT_ROOM_MESSAGE_LEAVE\020\003\022\032\n\026CHAT_ROOM" +
-      "_MESSAGE_KICK\020\004\022\031\n\025CHAT_ROOM_MESSAGE_SET" +
-      "\020\005\022$\n CHAT_ROOM_MESSAGE_REMOVECHATROOM\020\006" +
-      "*\326\001\n\034QUICK_GAME_ROOM_MESSAGE_TYPE\022!\n\035QUI",
-      "CK_GAME_ROOM_MESSAGE_ENTER\020\001\022 \n\034QUICK_GA" +
-      "ME_ROOM_MESSAGE_QUIT\020\002\022&\n\"QUICK_GAME_ROO" +
-      "M_MESSAGE_REMOVEROOM\020\003\022\"\n\036QUICK_GAME_ROO" +
-      "M_MESSAGE_FINISH\020\004\022%\n!QUICK_GAME_ROOM_ME" +
-      "SSAGE_STARTGAME\020\005*\214\r\n\026GAME_ROOM_MESSAGE_" +
-      "TYPE\022\034\n\030GAME_ROOM_MESSAGE_INVITE\020\001\022\033\n\027GA" +
-      "ME_ROOM_MESSAGE_ENTER\020\002\022\033\n\027GAME_ROOM_MES" +
-      "SAGE_LEAVE\020\003\022\032\n\026GAME_ROOM_MESSAGE_OVER\020\004" +
-      "\022\035\n\031GAME_ROOM_MESSAGE_SITDOWN\020\005\022\035\n\031GAME_" +
-      "ROOM_MESSAGE_STANDUP\020\006\022\033\n\027GAME_ROOM_MESS",
-      "AGE_BUYIN\020\007\022\033\n\027GAME_ROOM_MESSAGE_DELAY\020\010" +
-      "\022\'\n#GAME_ROOM_MESSAGE_RESET_BUYIN_RATIO\020" +
-      "\t\022\033\n\027GAME_ROOM_MESSAGE_PAUSE\020\n\022\034\n\030GAME_R" +
-      "OOM_MESSAGE_RESUME\020\013\022 \n\034GAME_ROOM_MESSAG" +
-      "E_RETURNGAME\020\014\022 \n\034GAME_ROOM_MESSAGE_BLIN" +
-      "DRAISE\020\r\022\036\n\032GAME_ROOM_MESSAGE_DELEGATE\020\016" +
-      "\022\034\n\030GAME_ROOM_MESSAGE_CANCEL\020\017\022*\n&GAME_R" +
-      "OOM_MESSAGE_INSURANCEABLE_CHANGE\020\020\022%\n!GA" +
-      "ME_ROOM_MESSAGE_INSURANCE_DELAY\020\021\022#\n\037GAM" +
-      "E_ROOM_MESSAGE_BUY_INSURANCE\020\022\022\'\n#GAME_R",
-      "OOM_MESSAGE_INSURANCE_TIMEOUT\020\023\022\033\n\027GAME_" +
-      "ROOM_MESSAGE_START\020\024\022\032\n\026GAME_ROOM_MESSAG" +
-      "E_KICK\020\025\022\"\n\036GAME_ROOM_MESSAGE_FORCE_CANC" +
-      "EL\020\026\022#\n\037GAME_ROOM_MESSAGE_FORCE_STANDUP\020" +
-      "\027\022\"\n\036GAME_ROOM_MESSAGE_SET_STRADDLE\020\030\022-\n" +
-      ")GAME_ROOM_MESSAGE_RESET_THINKING_INTERV" +
-      "AL\020\031\022\037\n\033GAME_ROOM_MESSAGE_MTT_BREAK\020\032\022\"\n" +
-      "\036GAME_ROOM_MESSAGE_MTT_SAMETIME\020\033\022#\n\037GAM" +
-      "E_ROOM_MESSAGE_MTT_MOVETABLE\020\034\022%\n!GAME_R" +
-      "OOM_MESSAGE_MTT_READYTOPLAY\020\035\022\'\n#GAME_RO",
-      "OM_MESSAGE_TEMPORARILY_LEAVE\020\036\022.\n*GAME_R" +
-      "OOM_MESSAGE_TEMPORARILY_LEAVE_RETURN\020\037\022-" +
-      "\n)GAME_ROOM_MESSAGE_LEAVE_TEMPORARILY_LE" +
-      "AVE\020 \022 \n\034GAME_ROOM_MESSAGE_FULL_TABLE\020!\022" +
-      "$\n GAME_ROOM_MESSAGE_UNLOAD_SUCCESS\020\"\022\"\n" +
-      "\036GAME_ROOM_MESSAGE_UNLOAD_FAILD\020#\022-\n)GAM" +
-      "E_ROOM_MESSAGE_UNLOAD_STACK_NOT_ENOUGH\020$" +
-      "\022\035\n\031GAME_ROOM_MESSAGE_WIN_POT\020%\022!\n\035GAME_" +
-      "ROOM_MESSAGE_BANK_BOOMED\020&\022(\n$GAME_ROOM_" +
-      "MESSAGE_CLUB_CREDIT_FROZEN\020\'\022!\n\035GAME_ROO",
-      "M_MESSAGE_BANK_LEAVED\020(\022\"\n\036GAME_ROOM_MES" +
-      "SAGE_BANK_ENTRANT\020)\022(\n$GAME_ROOM_MESSAGE" +
-      "_PLAYER_BANK_BOOMED\020*\022&\n\"GAME_ROOM_MESSA" +
-      "GE_BULL_CALL_DEALER\020+\022\036\n\032GAME_ROOM_MESSA" +
-      "GE_BULL_BET\020,\022%\n!GAME_ROOM_MESSAGE_BULL_" +
-      "PLACE_CARD\020-\022*\n&GAME_ROOM_MESSAGE_COWBOY" +
-      "_BANK_CANCELED\020.*\241\001\n\rGAME_ACT_TYPE\022\026\n\022GA" +
-      "ME_ACT_TYPE_FOLD\020\001\022\026\n\022GAME_ACT_TYPE_CALL" +
-      "\020\002\022\025\n\021GAME_ACT_TYPE_BET\020\003\022\027\n\023GAME_ACT_TY" +
-      "PE_CHECK\020\004\022\027\n\023GAME_ACT_TYPE_RAISE\020\005\022\027\n\023G",
-      "AME_ACT_TYPE_ALLIN\020\006*C\n\016GAME_INFO_TYPE\022\007" +
-      "\n\003ALL\020\001\022\013\n\007MY_GAME\020\002\022\020\n\014FRIENDS_GAME\020\003\022\t" +
-      "\n\005BILLS\020\004*J\n\tCHAT_TYPE\022\024\n\020CHAT_TYPE_SING" +
-      "LE\020\001\022\023\n\017CHAT_TYPE_GROUP\020\002\022\022\n\016CHAT_TYPE_C" +
-      "LUB\020\003*W\n\025GAME_ROOM_SENIOR_TYPE\022\034\n\030GAME_R" +
-      "OOM_SENIOR_TYPE_NO\020\000\022 \n\034GAME_ROOM_SENIOR" +
-      "_TYPE_NORMAL\020\002*m\n\026QUICK_GAME_ROOM_STATUS" +
-      "\022\034\n\030QUICK_GAME_ROOM_NOTSTART\020\001\022\031\n\025QUICK_" +
-      "GAME_ROOM_START\020\002\022\032\n\026QUICK_GAME_ROOM_FIN" +
-      "ISH\020\003*k\n\017TABLE_USE_STATE\022\024\n\020TABLE_STATE_",
-      "Play\020\001\022\025\n\021TABLE_STATE_Ready\020\002\022\024\n\020TABLE_S" +
-      "TATE_OVer\020\003\022\025\n\021TABLE_STATE_Empty\020\004*\344\002\n\032B" +
-      "UYIN_CONTROL_MESSAGE_TYPE\022%\n!BUYIN_CONTR" +
-      "OL_MESSAGE_TYPE_INVITE\020\001\022%\n!BUYIN_CONTRO" +
-      "L_MESSAGE_TYPE_ACCEPT\020\002\022#\n\037BUYIN_CONTROL" +
-      "_MESSAGE_TYPE_DENY\020\003\022%\n!BUYIN_CONTROL_ME" +
-      "SSAGE_TYPE_ENABLE\020\004\022&\n\"BUYIN_CONTROL_MES" +
-      "SAGE_TYPE_DISABLE\020\005\022(\n$BUYIN_CONTROL_MES" +
-      "SAGE_TYPE_SNG_START\020\006\022)\n%BUYIN_CONTROL_M" +
-      "ESSAGE_TYPE_SNG_CANCEL\020\007\022/\n+BUYIN_CONTRO",
-      "L_MESSAGE_TYPE_LEAGUECOIN_APPLY\020\010*P\n\022BUY" +
-      "IN_CONTROL_TYPE\022\035\n\031BUYIN_CONTROL_TYPE_AC" +
-      "CEPT\020\001\022\033\n\027BUYIN_CONTROL_TYPE_DENY\020\002*\177\n\024B" +
-      "UYIN_CONTROL_STATUS\022\037\n\033BUYIN_CONTROL_STA" +
-      "TUS_BUYING\020\001\022!\n\035BUYIN_CONTROL_STATUS_BUY" +
-      "IN_OK\020\002\022#\n\037BUYIN_CONTROL_STATUS_BUYIN_DE" +
-      "NY\020\003*\252\003\n\024GAME_ROOM_GAME_STATE\022\034\n\030ROOM_GA" +
-      "ME_STATE_GameWait\020\001\022\035\n\031ROOM_GAME_STATE_G" +
-      "ameStart\020\002\022\033\n\027ROOM_GAME_STATE_PreFlop\020\003\022" +
-      "\030\n\024ROOM_GAME_STATE_Flop\020\004\022\030\n\024ROOM_GAME_S",
-      "TATE_Turn\020\005\022\031\n\025ROOM_GAME_STATE_River\020\006\022\032" +
-      "\n\026ROOM_GAME_STATE_Result\020\007\022\034\n\030ROOM_GAME_" +
-      "STATE_SHOWCARD\020\010\022\030\n\024ROOM_GAME_STATE_Over" +
-      "\020\t\022\037\n\033ROOM_GAME_STATE_GamePrepare\020\n\022\030\n\024R" +
-      "OOM_GAME_STATE_Ante\020\013\022\034\n\030ROOM_GAME_STATE" +
-      "_Flop_One\020\014\022\034\n\030ROOM_GAME_STATE_Flop_Two\020" +
-      "\r\022\036\n\032ROOM_GAME_STATE_Flop_Three\020\016*Q\n\014BAR" +
-      "RAGE_TYPE\022\024\n\020BARRAGE_TYPE_LOW\020\001\022\024\n\020BARRA" +
-      "GE_TYPE_MID\020\002\022\025\n\021BARRAGE_TYPE_HIGH\020\003*b\n\024" +
-      "INSURANCE_BET_STATUS\022\031\n\025INSURANCE_BET_BE",
-      "TTING\020\001\022\026\n\022INSURANCE_BET_FOLD\020\002\022\027\n\023INSUR" +
-      "ANCE_BET_BETED\020\003*>\n\rINSURANCE_ACT\022\025\n\021INS" +
-      "URANCE_ACT_BET\020\001\022\026\n\022INSURANCE_ACT_FOLD\020\002" +
-      "*f\n\020INSURANCE_STATUS\022\027\n\023INSURANCE_STATUS" +
-      "_NO\020\001\022\034\n\030INSURANCE_STATUS_BETTING\020\002\022\033\n\027I" +
-      "NSURANCE_STATUS_RESULT\020\003B#\n\025com.texaspok" +
-      "er.momentB\nTexasPoker"
+      "R_CODE_TYPE\0228\n\022stGameRoomBaseInfo\030\002 \001(\0132" +
+      "\034.texaspoker.GameRoomBaseInfo\022\023\n\013lGameRo" +
+      "omID\030\003 \001(\003\"\222\004\n\014BuyinControl\022\023\n\013lGameRoom" +
+      "ID\030\001 \002(\003\022\025\n\rsGameRoomName\030\002 \001(\t\0221\n\reGame" +
+      "RoomType\030\003 \001(\0162\032.texaspoker.GAME_ROOM_TY" +
+      "PE\022\026\n\016lApplicantUuid\030\004 \002(\003\022\032\n\022sApplicant" +
+      "Nickname\030\005 \001(\t\022\030\n\020sApplicantShowid\030\006 \001(\t" +
+      "\022\030\n\020iApplicantGender\030\007 \001(\005\022\030\n\020lApplicant" +
+      "ClubID\030\010 \001(\003\022\032\n\022sApplicantClubName\030\t \001(\t" +
+      "\022\024\n\014lManagerUuid\030\n \002(\003\022\030\n\020sManagerNickna",
+      "me\030\013 \001(\t\022=\n\023eBuyinControlStatus\030\014 \001(\0162 ." +
+      "texaspoker.BUYIN_CONTROL_STATUS\022\024\n\014lBuyi" +
+      "nStacks\030\r \001(\003\022\023\n\013lActionTime\030\016 \001(\003\022\024\n\014sA" +
+      "pplyRemark\030\017 \001(\t\022\023\n\013lCreateTime\030\020 \001(\003\022\026\n" +
+      "\016sApplicantIcon\030\021 \001(\t\022\023\n\013lHandsCount\030\022 \001" +
+      "(\003\022\023\n\013lDealtHands\030\023 \001(\003\":\n\025CSGetAllBuyin" +
+      "Controls\022\014\n\004uuid\030\001 \002(\003\022\023\n\013lGameRoomID\030\002 " +
+      "\002(\003\"{\n\030SCGetAllBuyinControlsRsp\022-\n\010eErrC" +
+      "ode\030\001 \002(\0162\033.texaspoker.ERROR_CODE_TYPE\0220" +
+      "\n\016vBuyinControls\030\002 \003(\0132\030.texaspoker.Buyi",
+      "nControl\"Q\n\031CSGetHistoryBuyinControls\022\014\n" +
+      "\004uuid\030\001 \002(\003\022\023\n\013lGameRoomID\030\002 \002(\003\022\021\n\tlLea" +
+      "gueID\030\003 \001(\003\"\177\n\034SCGetHistoryBuyinControls" +
+      "Rsp\022-\n\010eErrCode\030\001 \002(\0162\033.texaspoker.ERROR" +
+      "_CODE_TYPE\0220\n\016vBuyinControls\030\002 \003(\0132\030.tex" +
+      "aspoker.BuyinControl\"k\n\tCSUseItem\022\014\n\004uui" +
+      "d\030\001 \002(\003\022\017\n\007lItemID\030\002 \002(\005\022\016\n\006touuid\030\003 \002(\003" +
+      "\022\017\n\007lRoomID\030\004 \002(\003\022\016\n\006lMsgID\030\005 \001(\003\022\016\n\006sEx" +
+      "tra\030\006 \001(\t\"\263\001\n\014SCUseItemRsp\022-\n\010eErrCode\030\001" +
+      " \002(\0162\033.texaspoker.ERROR_CODE_TYPE\022\017\n\007lIt",
+      "emID\030\002 \001(\005\022\016\n\006touuid\030\003 \001(\003\022\017\n\007lRoomID\030\004 " +
+      "\001(\003\022\023\n\013lPopularity\030\005 \001(\003\022\r\n\005lCoin\030\006 \001(\003\022" +
+      "\016\n\006lMsgID\030\007 \001(\003\022\016\n\006sExtra\030\010 \001(\t\"v\n\016UseIt" +
+      "emPushMsg\022\016\n\006lMsgID\030\001 \002(\003\022\021\n\tlFromUuid\030\002" +
+      " \002(\003\022\017\n\007lToUuid\030\003 \002(\003\022\017\n\007lRoomID\030\004 \002(\003\022\017" +
+      "\n\007lItemID\030\005 \002(\005\022\016\n\006sExtra\030\006 \001(\t\"=\n\020SCUse" +
+      "ItemPushMsg\022)\n\005vMsgs\030\001 \003(\0132\032.texaspoker." +
+      "UseItemPushMsg\"4\n\023CSUseItemPushMsgRsp\022\014\n" +
+      "\004uuid\030\001 \002(\003\022\017\n\007vMsgIds\030\002 \003(\003\"\201\001\n\025SCGameR" +
+      "oomStateChange\0220\n\016stGameRoomInfo\030\001 \002(\0132\030",
+      ".texaspoker.GameRoomInfo\022\023\n\013vGivenCards\030" +
+      "\003 \003(\005\022\023\n\013vGivenHands\030\004 \003(\005\022\014\n\004uuid\030\005 \001(\003" +
+      "\"\203\001\n\014CSGameAction\022\014\n\004uuid\030\001 \002(\003\022\017\n\007lRoom" +
+      "ID\030\002 \002(\003\022/\n\014eGameActType\030\003 \002(\0162\031.texaspo" +
+      "ker.GAME_ACT_TYPE\022\017\n\007lStacks\030\004 \002(\003\022\022\n\nlB" +
+      "ettingID\030\005 \001(\003\"\276\001\n\017SCGameActionRsp\022-\n\010eE" +
+      "rrCode\030\001 \002(\0162\033.texaspoker.ERROR_CODE_TYP" +
+      "E\022\017\n\007lRoomID\030\002 \001(\003\022/\n\014eGameActType\030\003 \001(\016" +
+      "2\031.texaspoker.GAME_ACT_TYPE\022\017\n\007lStacks\030\004" +
+      " \001(\003\022\025\n\rlRemainStacks\030\005 \001(\003\022\022\n\nlBettingI",
+      "D\030\006 \001(\003\"*\n\tCSStandUp\022\014\n\004uuid\030\001 \002(\003\022\017\n\007lR" +
+      "oomID\030\002 \002(\003\"R\n\014SCStandUpRsp\022-\n\010eErrCode\030" +
+      "\001 \002(\0162\033.texaspoker.ERROR_CODE_TYPE\022\023\n\013lG" +
+      "ameRoomID\030\002 \001(\003\"8\n\tCSSitDown\022\014\n\004uuid\030\001 \002" +
+      "(\003\022\017\n\007lRoomID\030\002 \002(\003\022\014\n\004iPos\030\003 \002(\005\"\342\001\n\014SC" +
+      "SitDownRsp\022-\n\010eErrCode\030\001 \002(\0162\033.texaspoke" +
+      "r.ERROR_CODE_TYPE\0220\n\016stGameRoomInfo\030\002 \001(" +
+      "\0132\030.texaspoker.GameRoomInfo\022\023\n\013lGameRoom" +
+      "ID\030\003 \001(\003\0226\n\021stUserBaseInfoNet\030\004 \001(\0132\033.te" +
+      "xaspoker.UserBaseInfoNet\022\023\n\013lCreditCoin\030",
+      "\005 \001(\003\022\017\n\007lClubID\030\006 \001(\003\"O\n\014CSBuyBuyInV2\022\014" +
+      "\n\004uuid\030\001 \002(\003\022\017\n\007lRoomID\030\002 \002(\003\022\017\n\007lStacks" +
+      "\030\003 \001(\003\022\017\n\007lClubID\030\004 \001(\003\"\234\002\n\017SCBuyBuyInV2" +
+      "Rsp\022-\n\010eErrCode\030\001 \002(\0162\033.texaspoker.ERROR" +
+      "_CODE_TYPE\0220\n\016stGameRoomInfo\030\002 \001(\0132\030.tex" +
+      "aspoker.GameRoomInfo\0226\n\021stUserBaseInfoNe" +
+      "t\030\003 \001(\0132\033.texaspoker.UserBaseInfoNet\022!\n\031" +
+      "bWaitingBuyinConfirmation\030\004 \001(\005\022\022\n\nlBuyi" +
+      "nTime\030\005 \001(\003\022\023\n\013lGameRoomID\030\006 \001(\003\022\023\n\013lCre" +
+      "ditCoin\030\007 \001(\003\022\017\n\007lClubID\030\010 \001(\003\"I\n\022CSKick",
+      "UserGameRoom\022\014\n\004uuid\030\001 \002(\003\022\017\n\007lRoomID\030\002 " +
+      "\002(\003\022\024\n\014lKickOffUuid\030\003 \002(\003\"m\n\025SCKickUserG" +
+      "ameRoomRsp\022-\n\010eErrCode\030\001 \002(\0162\033.texaspoke" +
+      "r.ERROR_CODE_TYPE\022\017\n\007lRoomID\030\002 \001(\003\022\024\n\014lK" +
+      "ickOffUuid\030\003 \001(\003\"0\n\017CSLeaveGameRoom\022\014\n\004u" +
+      "uid\030\001 \002(\003\022\017\n\007lRoomID\030\002 \002(\003\"T\n\022SCLeaveGam" +
+      "eRoomRsp\022-\n\010eErrCode\030\001 \002(\0162\033.texaspoker." +
+      "ERROR_CODE_TYPE\022\017\n\007lRoomID\030\002 \001(\003\"\233\001\n\nCSS" +
+      "howCard\022\014\n\004uuid\030\001 \002(\003\022\023\n\013lGameRoomID\030\002 \002" +
+      "(\003\022\017\n\007lGameID\030\003 \001(\003\022\024\n\014bShowCardOne\030\004 \001(",
+      "\005\022\024\n\014bShowCardTwo\030\005 \001(\005\022\026\n\016bShowCardThre" +
+      "e\030\006 \001(\005\022\025\n\rbShowCardFour\030\007 \001(\005\"\205\001\n\rSCSho" +
+      "wCardRsp\022-\n\010eErrCode\030\001 \002(\0162\033.texaspoker." +
+      "ERROR_CODE_TYPE\0220\n\016stGameRoomInfo\030\002 \001(\0132" +
+      "\030.texaspoker.GameRoomInfo\022\023\n\013lGameRoomID" +
+      "\030\003 \001(\003\"\310\002\n\021QuickGameRoomInfo\0220\n\016stChatRo" +
+      "omInfo\030\001 \002(\0132\030.texaspoker.ChatRoomInfo\022\022" +
+      "\n\nsCryptCode\030\002 \001(\t\022@\n\024eQuickGameRoomStat" +
+      "us\030\003 \001(\0162\".texaspoker.QUICK_GAME_ROOM_ST" +
+      "ATUS\0221\n\reGameRoomType\030\004 \001(\0162\032.texaspoker",
+      ".GAME_ROOM_TYPE\0228\n\022stGameRoomBaseInfo\030\005 " +
+      "\001(\0132\034.texaspoker.GameRoomBaseInfo\022>\n\025stS" +
+      "NGGameRoomBaseInfo\030\006 \001(\0132\037.texaspoker.SN" +
+      "GGameRoomBaseInfo\"\266\005\n\025CSCreateQuickGameR" +
+      "oom\022\014\n\004uuid\030\001 \002(\003\022\021\n\tsRoomName\030\002 \002(\t\022\024\n\014" +
+      "lSmallBlinds\030\003 \002(\003\022\022\n\nlBigBlinds\030\004 \002(\003\022\016" +
+      "\n\006lBuyIn\030\005 \002(\003\022\016\n\006bBuyIn\030\006 \002(\005\022\021\n\tlDurat" +
+      "ion\030\007 \002(\003\022>\n\023eGameRoomSeniorType\030\010 \001(\0162!" +
+      ".texaspoker.GAME_ROOM_SENIOR_TYPE\022\026\n\016iMa" +
+      "xBuyinRatio\030\t \001(\005\022\026\n\016iMinBuyinRatio\030\n \001(",
+      "\005\022\025\n\rbBuyinControl\030\013 \001(\005\022\034\n\024iGameRoomUse" +
+      "rMaxNums\030\014 \001(\005\022\r\n\005iAnte\030\r \001(\005\022\022\n\nbInsura" +
+      "nce\030\016 \001(\005\0221\n\reGameRoomType\030\017 \001(\0162\032.texas" +
+      "poker.GAME_ROOM_TYPE\022\020\n\010bIPLimit\030\020 \001(\005\022\021" +
+      "\n\tbGPSLimit\030\021 \001(\005\022\021\n\tbStraddle\030\022 \001(\005\022\027\n\017" +
+      "iMinRemainRatio\030\023 \001(\005\022\024\n\014iUnloadRatio\030\024 " +
+      "\001(\005\022\023\n\013bUnloadable\030\025 \001(\005\022\022\n\nbTwiceAnte\030\026" +
+      " \001(\005\022\024\n\014bStraightBig\030\027 \001(\005\022\025\n\riAutoStart" +
+      "Num\030\030 \001(\005\022\023\n\013bNoLimitBet\030\031 \001(\005\022\022\n\nbPaidS" +
+      "tart\030\032 \001(\005\022\026\n\016bForceShowCard\030\033 \001(\005\022\022\n\nbF",
+      "ullAllIn\030\034 \001(\005\022\022\n\niVPIPlimit\030\035 \001(\005\"\205\001\n\030S" +
+      "CCreateQuickGameRoomRsp\022-\n\010eErrCode\030\001 \002(" +
+      "\0162\033.texaspoker.ERROR_CODE_TYPE\022:\n\023stQuic" +
+      "kGameRoomInfo\030\002 \001(\0132\035.texaspoker.QuickGa" +
+      "meRoomInfo\"\276\002\n\030CSCreateQuickSNGGameRoom\022" +
+      "\014\n\004uuid\030\001 \002(\003\022\023\n\013strRoomName\030\002 \002(\t\022\024\n\014bP" +
+      "rivateRoom\030\003 \001(\005\022/\n\014eSNGRoomType\030\004 \001(\0162\031" +
+      ".texaspoker.SNG_ROOM_TYPE\0225\n\017eCreateRoom" +
+      "Type\030\005 \001(\0162\034.texaspoker.CREATE_ROOM_TYPE" +
+      "\022\023\n\013lFromRoomID\030\006 \001(\003\022\034\n\024iGameRoomUserMa",
+      "xNums\030\007 \001(\005\022\025\n\rbBuyinControl\030\010 \001(\005\022\020\n\010bI" +
+      "PLimit\030\t \001(\005\022\021\n\tbGPSLimit\030\n \001(\005\022\022\n\nbPaid" +
+      "Start\030\013 \001(\005\"\210\001\n\033SCCreateQuickSNGGameRoom" +
+      "Rsp\022-\n\010eErrCode\030\001 \002(\0162\033.texaspoker.ERROR" +
+      "_CODE_TYPE\022:\n\023stQuickGameRoomInfo\030\002 \001(\0132" +
+      "\035.texaspoker.QuickGameRoomInfo\"8\n\024CSEnte" +
+      "rQuickGameRoom\022\014\n\004uuid\030\001 \002(\003\022\022\n\nsCryptCo" +
+      "de\030\002 \002(\t\"\306\001\n\027SCEnterQuickGameRoomRsp\022-\n\010" +
+      "eErrCode\030\001 \002(\0162\033.texaspoker.ERROR_CODE_T" +
+      "YPE\022:\n\023stQuickGameRoomInfo\030\002 \001(\0132\035.texas",
+      "poker.QuickGameRoomInfo\022@\n\026stOfcQuickGam" +
+      "eRoomInfo\030\003 \001(\0132 .texaspoker.OfcQuickGam" +
+      "eRoomInfo\"5\n\024CSStartQuickRoomGame\022\014\n\004uui" +
+      "d\030\001 \002(\003\022\017\n\007lRoomID\030\002 \002(\003\"\223\001\n\027SCStartQuic" +
+      "kRoomGameRsp\022-\n\010eErrCode\030\001 \002(\0162\033.texaspo" +
+      "ker.ERROR_CODE_TYPE\0228\n\022stGameRoomBaseInf" +
+      "o\030\002 \001(\0132\034.texaspoker.GameRoomBaseInfo\022\017\n" +
+      "\007lRoomID\030\003 \001(\003\"\"\n\022CSGetQuickGameRoom\022\014\n\004" +
+      "uuid\030\001 \002(\003\"\202\001\n\025SCGetQuickGameRoomRsp\022-\n\010" +
+      "eErrCode\030\001 \002(\0162\033.texaspoker.ERROR_CODE_T",
+      "YPE\022:\n\023vQuickGameRoomInfos\030\002 \003(\0132\035.texas" +
+      "poker.QuickGameRoomInfo\"4\n\023CSQuitQuickGa" +
+      "meRoom\022\014\n\004uuid\030\001 \002(\003\022\017\n\007lRoomID\030\002 \002(\003\"X\n" +
+      "\026SCQuitQuickGameRoomRsp\022-\n\010eErrCode\030\001 \002(" +
+      "\0162\033.texaspoker.ERROR_CODE_TYPE\022\017\n\007lRoomI" +
+      "D\030\002 \001(\003\"\221\002\n\024QuickGameRoomPushMsg\022\016\n\006lMsg" +
+      "ID\030\001 \002(\003\022>\n\014eMessageType\030\002 \002(\0162(.texaspo" +
+      "ker.QUICK_GAME_ROOM_MESSAGE_TYPE\022\014\n\004sMsg" +
+      "\030\003 \002(\t\022\023\n\013lCreateTime\030\004 \002(\003\022\023\n\013lChatRoom" +
+      "ID\030\005 \001(\003\022\023\n\013lGameRoomID\030\006 \001(\003\022/\n\nstFromU",
+      "ser\030\007 \001(\0132\033.texaspoker.UserBaseInfoNet\022+" +
+      "\n\006vUsers\030\010 \003(\0132\033.texaspoker.UserBaseInfo" +
+      "Net\"K\n\030SCSystemQuickGameRoomMsg\022/\n\005vMsgs" +
+      "\030\001 \003(\0132 .texaspoker.QuickGameRoomPushMsg" +
+      "\"<\n\033CSSystemQuickGameRoomMsRspg\022\014\n\004uuid\030" +
+      "\001 \002(\003\022\017\n\007vMsgIds\030\002 \003(\003\",\n\013CSStartGame\022\014\n" +
+      "\004uuid\030\001 \002(\003\022\017\n\007lRoomID\030\002 \002(\003\"d\n\016SCStartG" +
+      "ameRsp\022-\n\010eErrCode\030\001 \002(\0162\033.texaspoker.ER" +
+      "ROR_CODE_TYPE\022\017\n\007lRoomID\030\002 \001(\003\022\022\n\nlStart" +
+      "Time\030\003 \001(\003\"b\n\021CSResetBuyinRatio\022\014\n\004uuid\030",
+      "\001 \002(\003\022\017\n\007lRoomID\030\002 \002(\003\022\026\n\016iMaxBuyinRatio" +
+      "\030\003 \001(\005\022\026\n\016iMinBuyinRatio\030\004 \001(\005\"\177\n\024SCRese" +
+      "tBuyinRatioRsp\022-\n\010eErrCode\030\001 \002(\0162\033.texas" +
+      "poker.ERROR_CODE_TYPE\0228\n\022stGameRoomBaseI" +
+      "nfo\030\002 \001(\0132\034.texaspoker.GameRoomBaseInfo\"" +
+      "G\n\016CSUseDelayItem\022\014\n\004uuid\030\001 \002(\003\022\023\n\013lGame" +
+      "RoomID\030\002 \002(\003\022\022\n\nlBettingID\030\003 \001(\003\"\221\002\n\021SCU" +
+      "seDelayItemRsp\022-\n\010eErrCode\030\001 \002(\0162\033.texas" +
+      "poker.ERROR_CODE_TYPE\0226\n\021stUserBaseInfoN" +
+      "et\030\002 \001(\0132\033.texaspoker.UserBaseInfoNet\022\022\n",
+      "\nlBettingID\030\003 \001(\003\022\023\n\013lGameRoomID\030\004 \001(\003\022\030" +
+      "\n\020iDelayTotalTimes\030\005 \001(\005\022\020\n\010lActTime\030\006 \001" +
+      "(\003\022\022\n\niDelayLong\030\007 \001(\003\022\022\n\niDelayCost\030\010 \001" +
+      "(\005\022\030\n\020iDelaySingleTime\030\t \001(\005\"1\n\014CSReturn" +
+      "Game\022\014\n\004uuid\030\001 \002(\003\022\023\n\013lGameRoomID\030\002 \002(\003\"" +
+      "U\n\017SCReturnGameRsp\022-\n\010eErrCode\030\001 \002(\0162\033.t" +
+      "exaspoker.ERROR_CODE_TYPE\022\023\n\013lGameRoomID" +
+      "\030\002 \001(\003\"\252\010\n\007PushMsg\022\016\n\006lMsgID\030\001 \002(\003\022(\n\teT" +
+      "alkType\030\002 \002(\0162\025.texaspoker.CHAT_TYPE\0227\n\020" +
+      "eChatMessageType\030\003 \002(\0162\035.texaspoker.CHAT",
+      "_MESSAGE_TYPE\022\021\n\tbChatRoom\030\004 \001(\005\022/\n\nstFr" +
+      "omUser\030\005 \001(\0132\033.texaspoker.UserBaseInfoNe" +
+      "t\022-\n\010stToUser\030\006 \001(\0132\033.texaspoker.UserBas" +
+      "eInfoNet\0228\n\022stChatRoomBaseInfo\030\007 \001(\0132\034.t" +
+      "exaspoker.ChatRoomBaseInfo\022\023\n\013lGameRoomI" +
+      "D\030\010 \001(\003\0220\n\016stCluBasebInfo\030\t \001(\0132\030.texasp" +
+      "oker.ClubBaseInfo\022\014\n\004sMsg\030\n \001(\t\022\023\n\013vVoic" +
+      "eDatas\030\013 \001(\014\0225\n\017stShareBillInfo\030\014 \001(\0132\034." +
+      "texaspoker.ShareBillInfoNet\022<\n\026stPokerPr" +
+      "ocessBaseInfo\030\r \001(\0132\034.texaspoker.PokerPr",
+      "ocessInfo\022\021\n\tstrPicUrl\030\016 \001(\t\022\023\n\013lCreateT" +
+      "ime\030\017 \001(\003\022\021\n\tlDuration\030\020 \001(\003\022\r\n\005iMute\030\021 " +
+      "\001(\005\022\020\n\010iVibrate\030\022 \001(\005\022>\n\025stNetPageShareI" +
+      "nfoNet\030\023 \001(\0132\037.texaspoker.NetPageShareIn" +
+      "foNet\022B\n\027stSharePokerHistoryInfo\030\024 \001(\0132!" +
+      ".texaspoker.SharePokerHistoryInfo\022\017\n\007vEx" +
+      "tras\030\025 \003(\t\022>\n\025stShareMTTBillInfoNet\030\026 \001(" +
+      "\0132\037.texaspoker.ShareMTTBillInfoNet\022?\n\024st" +
+      "ShareRewardingInfo\030\027 \001(\0132!.texaspoker.Sh" +
+      "arePokerHistoryInfo\022.\n\014eBarrageType\030\030 \001(",
+      "\0162\030.texaspoker.BARRAGE_TYPE\022>\n\025stShareOf" +
+      "cBillInfoNet\030\031 \001(\0132\037.texaspoker.ShareOfc" +
+      "BillInfoNet\022>\n\025stShareCrbBillInfoNet\030\032 \001" +
+      "(\0132\037.texaspoker.ShareCrbBillInfoNet\"N\n\021P" +
+      "icPackageInfoNet\022\023\n\013lCurrentSeq\030\001 \002(\005\022\017\n" +
+      "\007lMaxSeq\030\002 \002(\005\022\023\n\013vVoiceDatas\030\006 \001(\014\"q\n\023N" +
+      "etPageShareInfoNet\022\017\n\007lPageID\030\001 \002(\003\022\022\n\ns" +
+      "PageTitle\030\002 \001(\t\022\024\n\014sCoverPicUrl\030\003 \001(\t\022\021\n" +
+      "\tsPageDesc\030\004 \001(\t\022\014\n\004sUrl\030\005 \001(\t\"\211\006\n\tCSSen" +
+      "dMsg\022\014\n\004uuid\030\001 \002(\003\022\021\n\tlTalkwith\030\002 \002(\003\022(\n",
+      "\teTalkType\030\003 \002(\0162\025.texaspoker.CHAT_TYPE\022" +
+      "7\n\020eChatMessageType\030\004 \002(\0162\035.texaspoker.C" +
+      "HAT_MESSAGE_TYPE\022\014\n\004sMsg\030\005 \001(\t\022\023\n\013vVoice" +
+      "Datas\030\006 \001(\014\0225\n\017stShareBillInfo\030\007 \001(\0132\034.t" +
+      "exaspoker.ShareBillInfoNet\022<\n\026stPokerPro" +
+      "cessBaseInfo\030\010 \001(\0132\034.texaspoker.PokerPro" +
+      "cessInfo\0227\n\020stPicPackageInfo\030\t \001(\0132\035.tex" +
+      "aspoker.PicPackageInfoNet\022\016\n\006lMsgId\030\n \002(" +
+      "\003\022\021\n\tlDuration\030\013 \001(\003\022>\n\025stNetPageShareIn" +
+      "foNet\030\014 \001(\0132\037.texaspoker.NetPageShareInf",
+      "oNet\022B\n\027stSharePokerHistoryInfo\030\r \001(\0132!." +
+      "texaspoker.SharePokerHistoryInfo\022\017\n\007vExt" +
+      "ras\030\016 \003(\t\022>\n\025stShareMTTBillInfoNet\030\017 \001(\013" +
+      "2\037.texaspoker.ShareMTTBillInfoNet\022?\n\024stS" +
+      "hareRewardingInfo\030\020 \001(\0132!.texaspoker.Sha" +
+      "rePokerHistoryInfo\022.\n\014eBarrageType\030\021 \001(\016" +
+      "2\030.texaspoker.BARRAGE_TYPE\022>\n\025stShareOfc" +
+      "BillInfoNet\030\022 \001(\0132\037.texaspoker.ShareOfcB" +
+      "illInfoNet\"\353\001\n\014SCSendMsgRsp\022-\n\010eErrCode\030" +
+      "\001 \002(\0162\033.texaspoker.ERROR_CODE_TYPE\022\021\n\tlT",
+      "alkwith\030\002 \001(\003\022(\n\teTalkType\030\003 \001(\0162\025.texas" +
+      "poker.CHAT_TYPE\022\016\n\006lMsgId\030\004 \001(\003\022\021\n\tlPicM" +
+      "sgId\030\005 \001(\003\022\023\n\013lCurrentSeq\030\006 \001(\005\0227\n\020eChat" +
+      "MessageType\030\007 \001(\0162\035.texaspoker.CHAT_MESS" +
+      "AGE_TYPE\"\316\001\n\016CSOfferRewards\022\014\n\004uuid\030\001 \002(" +
+      "\003\022\021\n\tlTalkwith\030\002 \002(\003\022(\n\teTalkType\030\003 \002(\0162" +
+      "\025.texaspoker.CHAT_TYPE\022\016\n\006lMsgId\030\004 \002(\003\022\023" +
+      "\n\013lRewardUnit\030\005 \002(\003\022\025\n\rsFavoriteName\030\006 \002" +
+      "(\t\022\017\n\007lRoomID\030\007 \002(\003\022\017\n\007lHandID\030\010 \002(\003\022\023\n\013" +
+      "lSharerUuid\030\t \002(\003\"\254\001\n\021SCOfferRewardsRsp\022",
+      "-\n\010eErrCode\030\001 \002(\0162\033.texaspoker.ERROR_COD" +
+      "E_TYPE\022\021\n\tlTalkwith\030\002 \002(\003\022(\n\teTalkType\030\003" +
+      " \002(\0162\025.texaspoker.CHAT_TYPE\022\016\n\006lMsgId\030\004 " +
+      "\002(\003\022\033\n\023lBalanceAfterReward\030\005 \002(\003\"/\n\tSCPu" +
+      "shMsg\022\"\n\005vMsgs\030\001 \003(\0132\023.texaspoker.PushMs" +
+      "g\"-\n\014CSPushMsgRsp\022\014\n\004uuid\030\001 \002(\003\022\017\n\007vMsgI" +
+      "ds\030\002 \003(\003\"\253\002\n\017ChatRoomPushMsg\022\016\n\006lMsgID\030\001" +
+      " \002(\003\022<\n\020eGameMessageType\030\002 \002(\0162\".texaspo" +
+      "ker.CHAT_ROOM_MESSAGE_TYPE\022\014\n\004sMsg\030\003 \002(\t" +
+      "\022\023\n\013lCreateTime\030\004 \002(\003\022\017\n\007lRoomID\030\005 \001(\003\022/",
+      "\n\nstFromUser\030\006 \001(\0132\033.texaspoker.UserBase" +
+      "InfoNet\022+\n\006vUsers\030\007 \003(\0132\033.texaspoker.Use" +
+      "rBaseInfoNet\0228\n\022stChatRoomBaseInfo\030\010 \001(\013" +
+      "2\034.texaspoker.ChatRoomBaseInfo\"A\n\023SCSyst" +
+      "emChatRoomMsg\022*\n\005vMsgs\030\001 \003(\0132\033.texaspoke" +
+      "r.ChatRoomPushMsg\"7\n\026CSSystemChatRoomMsg" +
+      "Rsp\022\014\n\004uuid\030\001 \002(\003\022\017\n\007vMsgIds\030\002 \003(\003\"\331\002\n\017G" +
+      "ameRoomPushMsg\022\016\n\006lMsgID\030\001 \002(\003\022<\n\020eGameM" +
+      "essageType\030\002 \002(\0162\".texaspoker.GAME_ROOM_" +
+      "MESSAGE_TYPE\022/\n\nstFromUser\030\003 \001(\0132\033.texas",
+      "poker.UserGameInfoNet\022\014\n\004sMsg\030\004 \002(\t\022\023\n\013l" +
+      "CreateTime\030\005 \002(\003\0220\n\016stGameRoomInfo\030\006 \001(\013" +
+      "2\030.texaspoker.GameRoomInfo\022\014\n\004iPos\030\007 \001(\005" +
+      "\022\031\n\021iThinkingInterval\030\010 \001(\005\022\017\n\007lClubID\030\t" +
+      " \001(\003\022\021\n\tsClubName\030\n \001(\t\022\025\n\rlUnloadStacks" +
+      "\030\013 \001(\003\022\016\n\006bCheat\030\014 \001(\005\"A\n\023SCSystemGameRo" +
+      "omMsg\022*\n\005vMsgs\030\001 \003(\0132\033.texaspoker.GameRo" +
+      "omPushMsg\"7\n\026CSSystemGameRoomMsgRsp\022\014\n\004u" +
+      "uid\030\001 \002(\003\022\017\n\007vMsgIds\030\002 \003(\003\"\242\001\n\rSystemPus" +
+      "hMsg\022\016\n\006lMsgID\030\001 \002(\003\022;\n\022eSystemMessageTy",
+      "pe\030\002 \002(\0162\037.texaspoker.SYSTEM_MESSAGE_TYP" +
+      "E\022\016\n\006sTitle\030\003 \002(\t\022\014\n\004sUrl\030\004 \002(\t\022\020\n\010sCont" +
+      "ent\030\005 \002(\t\022\024\n\014lTimeoutTime\030\006 \002(\003\"7\n\013SCSys" +
+      "temMsg\022(\n\005vMsgs\030\001 \003(\0132\031.texaspoker.Syste" +
+      "mPushMsg\"/\n\016CSSystemMsgRsp\022\014\n\004uuid\030\001 \002(\003" +
+      "\022\017\n\007vMsgIds\030\002 \003(\003\"\322\003\n\016CSSendMsgToAll\022\014\n\004" +
+      "uuid\030\001 \002(\003\0227\n\020eChatMessageType\030\002 \002(\0162\035.t" +
+      "exaspoker.CHAT_MESSAGE_TYPE\022\014\n\004sMsg\030\003 \001(" +
+      "\t\022\023\n\013vVoiceDatas\030\004 \001(\014\0225\n\017stShareBillInf" +
+      "o\030\005 \001(\0132\034.texaspoker.ShareBillInfoNet\022<\n",
+      "\026stPokerProcessBaseInfo\030\006 \001(\0132\034.texaspok" +
+      "er.PokerProcessInfo\022\016\n\006lMsgId\030\007 \002(\003\022\021\n\tl" +
+      "Duration\030\010 \001(\003\022>\n\025stNetPageShareInfoNet\030" +
+      "\t \001(\0132\037.texaspoker.NetPageShareInfoNet\022>" +
+      "\n\025stShareMTTBillInfoNet\030\n \001(\0132\037.texaspok" +
+      "er.ShareMTTBillInfoNet\022>\n\025stShareOfcBill" +
+      "InfoNet\030\013 \001(\0132\037.texaspoker.ShareOfcBillI" +
+      "nfoNet\"R\n\021SCSendMsgToAllRsp\022-\n\010eErrCode\030" +
+      "\001 \002(\0162\033.texaspoker.ERROR_CODE_TYPE\022\016\n\006lM" +
+      "sgId\030\002 \001(\003\"\232\002\n\013ClubPushMsg\022\016\n\006lMsgID\030\001 \002",
+      "(\003\0227\n\020eClubMessageType\030\002 \002(\0162\035.texaspoke" +
+      "r.CLUB_MESSAGE_TYPE\022/\n\nstFromUser\030\003 \001(\0132" +
+      "\033.texaspoker.UserBaseInfoNet\022-\n\010stToUser" +
+      "\030\004 \001(\0132\033.texaspoker.UserBaseInfoNet\0220\n\016s" +
+      "tClubBaseInfo\030\005 \001(\0132\030.texaspoker.ClubBas" +
+      "eInfo\022\014\n\004sMsg\030\006 \002(\t\022\023\n\013lCreateTime\030\007 \001(\003" +
+      "\022\r\n\005lFund\030\010 \001(\003\"9\n\017SCSystemClubMsg\022&\n\005vM" +
+      "sgs\030\001 \003(\0132\027.texaspoker.ClubPushMsg\"3\n\022CS" +
+      "SystemClubMsgRsp\022\014\n\004uuid\030\001 \002(\003\022\017\n\007vMsgId" +
+      "s\030\002 \003(\003\"\306\001\n\013UserPushMsg\022\016\n\006lMsgID\030\001 \002(\003\022",
+      "\023\n\013lCreateTime\030\002 \001(\003\022\014\n\004uuid\030\003 \001(\003\022\017\n\007lC" +
+      "lubid\030\004 \001(\003\022\026\n\016lCreditBalance\030\005 \001(\003\022\025\n\rl" +
+      "CreditInGame\030\006 \001(\003\022\025\n\rlCreditFrozen\030\007 \001(" +
+      "\003\022-\n\010stToUser\030\010 \001(\0132\033.texaspoker.UserBas" +
+      "eInfoNet\"A\n\017SCSystemUserMsg\022.\n\rstUserPus" +
+      "hMsg\030\001 \001(\0132\027.texaspoker.UserPushMsg\"2\n\022C" +
+      "SSystemUserMsgRsp\022\014\n\004uuid\030\001 \002(\003\022\016\n\006lMsgI" +
+      "D\030\002 \001(\003\"\"\n\022CSGetFrontPageInfo\022\014\n\004uuid\030\001 " +
+      "\002(\003\"\262\001\n\025SCGetFrontPageInfoRsp\022-\n\010eErrCod" +
+      "e\030\001 \002(\0162\033.texaspoker.ERROR_CODE_TYPE\0228\n\022",
+      "stChatRoomBaseInfo\030\002 \003(\0132\034.texaspoker.Ch" +
+      "atRoomBaseInfo\0220\n\016vClubBaseInfos\030\003 \003(\0132\030" +
+      ".texaspoker.ClubBaseInfo\"C\n\024CSGetFrontPa" +
+      "geInfoV2\022\014\n\004uuid\030\001 \002(\003\022\017\n\007iOffset\030\002 \002(\005\022" +
+      "\014\n\004iNum\030\003 \002(\005\"\263\002\n\027SCGetFrontPageInfoV2Rs" +
+      "p\022-\n\010eErrCode\030\001 \002(\0162\033.texaspoker.ERROR_C" +
+      "ODE_TYPE\022,\n\014vBannerInfos\030\002 \003(\0132\026.texaspo" +
+      "ker.BannerInfo\022:\n\023vRecommendUserInfos\030\003 " +
+      "\003(\0132\035.texaspoker.RecommendUserInfo\0229\n\027vR" +
+      "ecommendClubBaseInfos\030\004 \003(\0132\030.texaspoker",
+      ".ClubBaseInfo\0223\n\016vUserBaseInfos\030\005 \003(\0132\033." +
+      "texaspoker.UserBaseInfoNet\022\017\n\007iOffset\030\006 " +
+      "\001(\005\"C\n\024CSGetFrontPageInfoV3\022\014\n\004uuid\030\001 \002(" +
+      "\003\022\017\n\007iOffset\030\002 \002(\005\022\014\n\004iNum\030\003 \002(\005\"\217\002\n\027SCG" +
+      "etFrontPageInfoV3Rsp\022-\n\010eErrCode\030\001 \002(\0162\033" +
+      ".texaspoker.ERROR_CODE_TYPE\0228\n\022vGameRoom" +
+      "BaseInfos\030\002 \003(\0132\034.texaspoker.GameRoomBas" +
+      "eInfo\022>\n\025vSNGGameRoomBaseInfos\030\003 \003(\0132\037.t" +
+      "exaspoker.SNGGameRoomBaseInfo\022:\n\023vQuickG" +
+      "ameRoomInfos\030\004 \003(\0132\035.texaspoker.QuickGam",
+      "eRoomInfo\022\017\n\007iOffset\030\005 \001(\005\"C\n\024CSGetFront" +
+      "PageInfoV4\022\014\n\004uuid\030\001 \002(\003\022\017\n\007iOffset\030\002 \002(" +
+      "\005\022\014\n\004iNum\030\003 \002(\005\"\237\006\n\027SCGetFrontPageInfoV4" +
+      "Rsp\022-\n\010eErrCode\030\001 \002(\0162\033.texaspoker.ERROR" +
+      "_CODE_TYPE\0228\n\022vGameRoomBaseInfos\030\002 \003(\0132\034" +
+      ".texaspoker.GameRoomBaseInfo\022>\n\025vSNGGame" +
+      "RoomBaseInfos\030\003 \003(\0132\037.texaspoker.SNGGame" +
+      "RoomBaseInfo\022:\n\023vQuickGameRoomInfos\030\004 \003(" +
+      "\0132\035.texaspoker.QuickGameRoomInfo\022\017\n\007iOff" +
+      "set\030\005 \001(\005\022>\n\025vMTTGameRoomBaseInfos\030\006 \003(\013",
+      "2\037.texaspoker.MTTGameRoomBaseInfo\022F\n\035vAt" +
+      "tendedMTTGameRoomBaseInfos\030\007 \003(\0132\037.texas" +
+      "poker.MTTGameRoomBaseInfo\022=\n\024vOfcGameRoo" +
+      "mBaseInfo\030\010 \003(\0132\037.texaspoker.OfcGameRoom" +
+      "BaseInfo\022?\n\025vOfcQuickGameRoomInfo\030\t \003(\0132" +
+      " .texaspoker.OfcQuickGameRoomInfo\022=\n\024vCr" +
+      "bGameRoomBaseInfo\030\n \003(\0132\037.texaspoker.Crb" +
+      "GameRoomBaseInfo\022C\n\027vCowBoyGameRoomBaseI" +
+      "nfo\030\013 \003(\0132\".texaspoker.CowBoyGameRoomBas" +
+      "eInfo\022?\n\025vBullGameRoomBaseInfo\030\014 \003(\0132 .t",
+      "exaspoker.BullGameRoomBaseInfo\022A\n\026vBullQ" +
+      "uickGameRoomInfo\030\r \003(\0132!.texaspoker.Bull" +
+      "QuickGameRoomInfo\"\336\001\n\024OfcQuickGameRoomIn" +
+      "fo\0220\n\016stChatRoomInfo\030\001 \002(\0132\030.texaspoker." +
+      "ChatRoomInfo\022>\n\025stOfcGameRoomBaseInfo\030\002 " +
+      "\002(\0132\037.texaspoker.OfcGameRoomBaseInfo\022\022\n\n" +
+      "sCryptCode\030\003 \001(\t\022@\n\024eQuickGameRoomStatus" +
+      "\030\004 \001(\0162\".texaspoker.QUICK_GAME_ROOM_STAT" +
+      "US\"\341\001\n\025BullQuickGameRoomInfo\0220\n\016stChatRo" +
+      "omInfo\030\001 \002(\0132\030.texaspoker.ChatRoomInfo\022@",
+      "\n\026stBullGameRoomBaseInfo\030\002 \002(\0132 .texaspo" +
+      "ker.BullGameRoomBaseInfo\022\022\n\nsCryptCode\030\003" +
+      " \001(\t\022@\n\024eQuickGameRoomStatus\030\004 \001(\0162\".tex" +
+      "aspoker.QUICK_GAME_ROOM_STATUS\":\n\031CSGetG" +
+      "ameRoomInfoByRoomID\022\017\n\007lRoomID\030\001 \002(\003\022\014\n\004" +
+      "uuid\030\002 \001(\003\"\224\001\n\034SCGetGameRoomInfoByRoomID" +
+      "Rsp\022-\n\010eErrCode\030\001 \002(\0162\033.texaspoker.ERROR" +
+      "_CODE_TYPE\0220\n\016stGameRoomInfo\030\002 \001(\0132\030.tex" +
+      "aspoker.GameRoomInfo\022\023\n\013lGameRoomID\030\003 \001(" +
+      "\003\"\210\001\n\021RecommendUserInfo\0226\n\021stUserBaseInf",
+      "oNet\030\001 \002(\0132\033.texaspoker.UserBaseInfoNet\022" +
+      ";\n\022eRecommendUserType\030\002 \002(\0162\037.texaspoker" +
+      ".RECOMMEND_USER_TYPE\",\n\rCSStopSNGGame\022\014\n" +
+      "\004uuid\030\001 \002(\003\022\r\n\005bStop\030\002 \002(\003\"P\n\020SCStopSNGG" +
+      "ameRsp\022-\n\010eErrCode\030\001 \002(\0162\033.texaspoker.ER" +
+      "ROR_CODE_TYPE\022\r\n\005bStop\030\002 \001(\003\"\220\001\n\rInsuran" +
+      "ceInfo\022:\n\023vInsuranceUserInfos\030\001 \003(\0132\035.te" +
+      "xaspoker.InsuranceUserInfo\022\027\n\017iFirstInsu" +
+      "rance\030\002 \001(\005\022\024\n\014vNoOutsUuids\030\003 \003(\003\022\024\n\014vNo" +
+      "PotsUuids\030\004 \003(\003\"\364\002\n\021InsuranceUserInfo\022\014\n",
+      "\004uuid\030\001 \002(\003\022=\n\023eInsuranceBetStatus\030\002 \001(\016" +
+      "2 .texaspoker.INSURANCE_BET_STATUS\0228\n\022vI" +
+      "nsurancePotInfos\030\003 \003(\0132\034.texaspoker.Insu" +
+      "rancePotInfo\022\027\n\017lTotalGetStacks\030\004 \001(\003\022\025\n" +
+      "\rbCanInsurance\030\005 \001(\005\022\031\n\021bDefaultInsuranc" +
+      "e\030\006 \001(\005\022\033\n\023lInsuranceStartTime\030\007 \001(\003\022\035\n\025" +
+      "lInsuranceActDuration\030\010 \001(\003\022\033\n\023iInsuranc" +
+      "eDelayCost\030\t \001(\005\022\033\n\023iInsuranceDelayLong\030" +
+      "\n \001(\005\022\027\n\017bFirstInsurance\030\013 \001(\005\"\313\003\n\020Insur" +
+      "ancePotInfo\022\016\n\006lPotID\030\001 \002(\003\022\022\n\nlPotStack",
+      "s\030\002 \002(\003\022\r\n\005vOuts\030\003 \003(\005\022\r\n\005iOdds\030\004 \001(\005\022\027\n" +
+      "\017lTotalPotStacks\030\005 \001(\003\022\021\n\tlNoLosses\030\006 \001(" +
+      "\003\022\022\n\nlMinStacks\030\007 \001(\003\022\022\n\nlMaxStacks\030\010 \001(" +
+      "\003\022\022\n\nlBetStacks\030\t \001(\003\022\022\n\nlGetStacks\030\n \001(" +
+      "\003\022\021\n\tiPotIndex\030\013 \001(\005\022\022\n\nlSysStacks\030\014 \001(\003" +
+      "\022\021\n\tvFailOuts\030\r \003(\005\022\024\n\014vFailBetOuts\030\016 \003(" +
+      "\005\022\021\n\tvEvenOuts\030\017 \003(\005\022\024\n\014vEvenBetOuts\030\020 \003" +
+      "(\005\022\027\n\017lSelectBetStack\030\021 \001(\003\022\026\n\016lForceBet" +
+      "Stack\030\022 \001(\003\022\020\n\010lPotBets\030\023 \001(\003\022\025\n\rlPreBet" +
+      "Stacks\030\024 \001(\003\022\021\n\tvPotUuids\030\025 \003(\003\022\023\n\013vPotW",
+      "inners\030\026 \003(\003\"\305\001\n\020BuyInsuranceInfo\022\016\n\006lPo" +
+      "tID\030\001 \002(\003\0220\n\reInsuranceAct\030\002 \001(\0162\031.texas" +
+      "poker.INSURANCE_ACT\022\022\n\nlBetStacks\030\003 \001(\003\022" +
+      "\027\n\017lSelectBetStack\030\004 \001(\003\022\026\n\016lForceBetSta" +
+      "ck\030\005 \001(\003\022\024\n\014vFailBetOuts\030\006 \003(\005\022\024\n\014vEvenB" +
+      "etOuts\030\007 \003(\005\"\275\001\n\016CSBuyInsurance\022\014\n\004uuid\030" +
+      "\001 \002(\003\022\023\n\013lGameRoomID\030\002 \002(\003\022\023\n\013lGameHandI" +
+      "D\030\003 \002(\003\0229\n\017eGameRoomStatus\030\004 \001(\0162 .texas" +
+      "poker.GAME_ROOM_GAME_STATE\0228\n\022stBuyInsur" +
+      "anceInfo\030\005 \003(\0132\034.texaspoker.BuyInsurance",
+      "Info\"W\n\021SCBuyInsuranceRsp\022-\n\010eErrCode\030\001 " +
+      "\002(\0162\033.texaspoker.ERROR_CODE_TYPE\022\023\n\013lGam" +
+      "eRoomID\030\002 \001(\003\"j\n\031CSCreatorInsuranceSetti" +
+      "ng\022\014\n\004uuid\030\001 \002(\003\022\023\n\013lGameRoomID\030\002 \002(\003\022\023\n" +
+      "\013lSettedUuid\030\003 \001(\003\022\025\n\rbCanInsurance\030\004 \001(" +
+      "\005\"\216\001\n\034SCCreatorInsuranceSettingRsp\022-\n\010eE" +
+      "rrCode\030\001 \002(\0162\033.texaspoker.ERROR_CODE_TYP" +
+      "E\022\023\n\013lGameRoomID\030\002 \001(\003\022\023\n\013lSettedUuid\030\003 " +
+      "\001(\003\022\025\n\rbCanInsurance\030\004 \001(\005\"V\n\026CSUserInsu" +
+      "ranceSetting\022\014\n\004uuid\030\001 \002(\003\022\023\n\013lGameRoomI",
+      "D\030\002 \002(\003\022\031\n\021bDefaultInsurance\030\003 \001(\005\"z\n\031SC" +
+      "UserInsuranceSettingRsp\022-\n\010eErrCode\030\001 \002(" +
+      "\0162\033.texaspoker.ERROR_CODE_TYPE\022\023\n\013lGameR" +
+      "oomID\030\002 \001(\003\022\031\n\021bDefaultInsurance\030\003 \001(\005\"\210" +
+      "\001\n\023CSBuyInsuranceDelay\022\014\n\004uuid\030\001 \002(\003\022\023\n\013" +
+      "lGameRoomID\030\002 \002(\003\022\023\n\013lGameHandID\030\003 \002(\003\0229" +
+      "\n\017eGameRoomStatus\030\004 \001(\0162 .texaspoker.GAM" +
+      "E_ROOM_GAME_STATE\"\247\001\n\026SCBuyInsuranceDela" +
+      "yRsp\022-\n\010eErrCode\030\001 \002(\0162\033.texaspoker.ERRO" +
+      "R_CODE_TYPE\022\023\n\013lGameRoomID\030\002 \001(\003\022:\n\023stIn",
+      "suranceUserInfo\030\003 \001(\0132\035.texaspoker.Insur" +
+      "anceUserInfo\022\r\n\005lCoin\030\004 \001(\003\".\n\tCSForceBB" +
+      "\022\014\n\004uuid\030\001 \002(\003\022\023\n\013lGameRoomID\030\002 \002(\003\"o\n\014S" +
+      "CForceBBRsp\022-\n\010eErrCode\030\001 \002(\0162\033.texaspok" +
+      "er.ERROR_CODE_TYPE\0220\n\016stGameRoomInfo\030\002 \001" +
+      "(\0132\030.texaspoker.GameRoomInfo\"5\n\020CSGetGam" +
+      "eSetting\022\014\n\004uuid\030\001 \002(\003\022\023\n\013lGameRoomID\030\002 " +
+      "\002(\003\"s\n\023SCGetGameSettingRsp\022-\n\010eErrCode\030\001" +
+      " \002(\0162\033.texaspoker.ERROR_CODE_TYPE\022\023\n\013lGa" +
+      "meRoomID\030\002 \001(\003\022\030\n\020bNotBuyInsurance\030\003 \001(\005",
+      "\"F\n\016CSUserDelegate\022\014\n\004uuid\030\001 \002(\003\022\023\n\013lGam" +
+      "eRoomID\030\002 \002(\003\022\021\n\tbDelegate\030\003 \001(\005\"j\n\021SCUs" +
+      "erDelegateRsp\022-\n\010eErrCode\030\001 \002(\0162\033.texasp" +
+      "oker.ERROR_CODE_TYPE\022\023\n\013lGameRoomID\030\002 \001(" +
+      "\003\022\021\n\tbDelegate\030\003 \001(\005\"R\n\022CSTemporarilyLea" +
+      "ve\022\014\n\004uuid\030\001 \002(\003\022\023\n\013lGameRoomID\030\002 \002(\003\022\031\n" +
+      "\021bTemporarilyLeave\030\003 \001(\005\"\225\001\n\025SCTemporari" +
+      "lyLeaveRsp\022-\n\010eErrCode\030\001 \002(\0162\033.texaspoke" +
+      "r.ERROR_CODE_TYPE\022\023\n\013lGameRoomID\030\002 \001(\003\022\031" +
+      "\n\021bTemporarilyLeave\030\003 \001(\005\022\035\n\025lTemporaril",
+      "yLeaveTime\030\004 \001(\003\"L\n\020CSKickUserInGame\022\014\n\004" +
+      "uuid\030\001 \002(\003\022\023\n\013lGameRoomID\030\002 \002(\003\022\025\n\rlKick" +
+      "UserUuid\030\003 \001(\005\"p\n\023SCKickUserInGameRsp\022-\n" +
+      "\010eErrCode\030\001 \002(\0162\033.texaspoker.ERROR_CODE_" +
+      "TYPE\022\023\n\013lGameRoomID\030\002 \001(\003\022\025\n\rlKickUserUu" +
+      "id\030\003 \001(\005\"\246\001\n\020CSUploadAPNToken\022\014\n\004uuid\030\001 " +
+      "\002(\003\022,\n\013eDeviceType\030\002 \002(\0162\027.texaspoker.DE" +
+      "VICE_TYPE\022\026\n\016strIosAPNToken\030\003 \001(\t\022\037\n\027str" +
+      "AndroidXingeAPNToken\030\004 \001(\t\022\035\n\025strAndroid" +
+      "FCMAPNToken\030\005 \001(\t\"D\n\023SCUploadAPNTokenRsp",
+      "\022-\n\010eErrCode\030\001 \002(\0162\033.texaspoker.ERROR_CO" +
+      "DE_TYPE\"1\n\014CSCancelGame\022\014\n\004uuid\030\001 \002(\003\022\023\n" +
+      "\013lGameRoomID\030\002 \002(\003\"U\n\017SCCancelGameRsp\022-\n" +
+      "\010eErrCode\030\001 \002(\0162\033.texaspoker.ERROR_CODE_" +
+      "TYPE\022\023\n\013lGameRoomID\030\002 \001(\003\"J\n\020CSShowTable" +
+      "Cards\022\014\n\004uuid\030\001 \002(\003\022\023\n\013lGameRoomID\030\002 \002(\003" +
+      "\022\023\n\013lGameHandID\030\003 \002(\003\"\230\001\n\023SCShowTableCar" +
+      "dsRsp\022-\n\010eErrCode\030\001 \002(\0162\033.texaspoker.ERR" +
+      "OR_CODE_TYPE\022\023\n\013lGameRoomID\030\002 \001(\003\022\023\n\013lGa" +
+      "meHandID\030\003 \001(\003\022\023\n\013vTableCards\030\004 \003(\005\022\023\n\013l",
+      "Popularity\030\005 \001(\003\"H\n\022UserClubCreditCoin\022\014" +
+      "\n\004uuid\030\001 \001(\003\022\017\n\007lClubID\030\002 \001(\003\022\023\n\013lCredit" +
+      "Coin\030\003 \001(\003\"=\n\030CSGetGameRoomLeagueClubs\022\014" +
+      "\n\004uuid\030\001 \002(\003\022\023\n\013lGameRoomID\030\002 \002(\003\"\342\001\n\033SC" +
+      "GetGameRoomLeagueClubsRsp\022-\n\010eErrCode\030\001 " +
+      "\002(\0162\033.texaspoker.ERROR_CODE_TYPE\022\023\n\013lGam" +
+      "eRoomID\030\002 \001(\003\0220\n\016vClubBaseInfos\030\003 \003(\0132\030." +
+      "texaspoker.ClubBaseInfo\022<\n\024vUserClubCred" +
+      "itCoins\030\004 \003(\0132\036.texaspoker.UserClubCredi" +
+      "tCoin\022\017\n\007lClubId\030\005 \003(\003\"Y\n\031CSSetGameThink",
+      "ingInterval\022\014\n\004uuid\030\001 \002(\003\022\023\n\013lGameRoomID" +
+      "\030\002 \002(\003\022\031\n\021iThinkingInterval\030\003 \002(\005\"\234\001\n\034SC" +
+      "SetGameThinkingIntervalRsp\022-\n\010eErrCode\030\001" +
+      " \002(\0162\033.texaspoker.ERROR_CODE_TYPE\0228\n\022stG" +
+      "ameRoomBaseInfo\030\002 \001(\0132\034.texaspoker.GameR" +
+      "oomBaseInfo\022\023\n\013lGameRoomID\030\003 \001(\003\"N\n\016CSFo" +
+      "rceStandup\022\014\n\004uuid\030\001 \002(\003\022\023\n\013lGameRoomID\030" +
+      "\002 \002(\003\022\031\n\021lForceStandUpUuid\030\003 \002(\005\"r\n\021SCFo" +
+      "rceStandupRsp\022-\n\010eErrCode\030\001 \002(\0162\033.texasp" +
+      "oker.ERROR_CODE_TYPE\022\023\n\013lGameRoomID\030\002 \001(",
+      "\003\022\031\n\021lForceStandUpUuid\030\003 \001(\003\"E\n\rCSSetStr" +
+      "addle\022\014\n\004uuid\030\001 \002(\003\022\023\n\013lGameRoomID\030\002 \002(\003" +
+      "\022\021\n\tbStraddle\030\003 \002(\005\"\220\001\n\020SCSetStraddleRsp" +
+      "\022-\n\010eErrCode\030\001 \002(\0162\033.texaspoker.ERROR_CO" +
+      "DE_TYPE\0228\n\022stGameRoomBaseInfo\030\002 \001(\0132\034.te" +
+      "xaspoker.GameRoomBaseInfo\022\023\n\013lGameRoomID" +
+      "\030\003 \001(\003\"\177\n\016CSSetPreAction\022\014\n\004uuid\030\001 \002(\003\022\023" +
+      "\n\013lGameRoomID\030\002 \002(\003\022\022\n\nlBettingID\030\003 \001(\003\022" +
+      "6\n\021ePreUserGameState\030\004 \001(\0162\033.texaspoker." +
+      "USER_GAME_STATE\"\244\001\n\021SCSetPreActionRsp\022-\n",
+      "\010eErrCode\030\001 \002(\0162\033.texaspoker.ERROR_CODE_" +
+      "TYPE\022\023\n\013lGameRoomID\030\002 \001(\003\022\023\n\013lGameHandID" +
+      "\030\003 \001(\003\0226\n\021ePreUserGameState\030\004 \001(\0162\033.texa" +
+      "spoker.USER_GAME_STATE\"H\n\022CSUserUnloadSt" +
+      "acks\022\014\n\004uuid\030\001 \002(\003\022\023\n\013lGameRoomID\030\002 \002(\003\022" +
+      "\017\n\007lStacks\030\003 \001(\003\"r\n\025SCUserUnloadStacksRs" +
+      "p\022-\n\010eErrCode\030\001 \002(\0162\033.texaspoker.ERROR_C" +
+      "ODE_TYPE\022\023\n\013lGameRoomID\030\002 \001(\003\022\025\n\rlRemain" +
+      "Stacks\030\003 \001(\003\"2\n\021CSGetStandbyInfos\022\014\n\004uui" +
+      "d\030\001 \002(\003\022\017\n\007lRoomID\030\002 \001(\003\"\360\001\n\024SCGetStandb",
+      "yInfosRsp\022-\n\010eErrCode\030\001 \002(\0162\033.texaspoker" +
+      ".ERROR_CODE_TYPE\022\017\n\007lRoomID\030\002 \001(\003\022+\n\006vPl" +
+      "ays\030\003 \003(\0132\033.texaspoker.UserBaseInfoNet\0224" +
+      "\n\017vStandBysOnline\030\004 \003(\0132\033.texaspoker.Use" +
+      "rBaseInfoNet\0225\n\020vStandBysOffline\030\005 \003(\0132\033" +
+      ".texaspoker.UserBaseInfoNet\"\206\001\n\021CSPushCl" +
+      "ubMessage\022\014\n\004uuid\030\001 \002(\003\022>\n\025stClubMessage" +
+      "PushInfo\030\002 \002(\0132\037.texaspoker.ClubMessageP" +
+      "ushInfo\022\016\n\006lMsgId\030\003 \002(\003\022\023\n\013lGameRoomID\030\004" +
+      " \001(\003\"u\n\024SCPushClubMessageRsp\022-\n\010eErrCode",
+      "\030\001 \002(\0162\033.texaspoker.ERROR_CODE_TYPE\022\017\n\007l" +
+      "ClubID\030\002 \001(\003\022\016\n\006lMsgId\030\003 \001(\003\022\r\n\005lCoin\030\004 " +
+      "\001(\003*\324\002\n\017USER_GAME_STATE\022\033\n\027USER_GAME_STA" +
+      "TE_STANDBY\020\001\022\030\n\024USER_GAME_STATE_WAIT\020\002\022\031" +
+      "\n\025USER_GAME_STATE_READY\020\003\022\033\n\027USER_GAME_S" +
+      "TATE_BETTING\020\004\022\030\n\024USER_GAME_STATE_FOLD\020\005" +
+      "\022\031\n\025USER_GAME_STATE_CHECK\020\007\022\030\n\024USER_GAME" +
+      "_STATE_CALL\020\010\022\031\n\025USER_GAME_STATE_RAISE\020\t" +
+      "\022\031\n\025USER_GAME_STATE_ALLIN\020\n\022\031\n\025USER_GAME" +
+      "_STATE_BLIND\020\013\022\030\n\024USER_GAME_STATE_DEAD\020\014",
+      "\022\030\n\024USER_GAME_STATE_DEAL\020\r*\237\001\n\016USER_GAME" +
+      "_ROLE\022\027\n\023USER_GAME_ROLE_DEAL\020\001\022\036\n\032USER_G" +
+      "AME_ROLE_SMALL_BLIND\020\002\022\034\n\030USER_GAME_ROLE" +
+      "_BIG_BLIND\020\003\022\031\n\025USER_GAME_ROLE_NORMAL\020\004\022" +
+      "\033\n\027USER_GAME_ROLE_STRADDLE\020\005*\330\001\n\rHAND_PA" +
+      "TTERNS\022\022\n\016HAND_PATTERN_1\020\001\022\022\n\016HAND_PATTE" +
+      "RN_2\020\002\022\022\n\016HAND_PATTERN_3\020\003\022\022\n\016HAND_PATTE" +
+      "RN_4\020\004\022\022\n\016HAND_PATTERN_5\020\005\022\022\n\016HAND_PATTE" +
+      "RN_6\020\006\022\022\n\016HAND_PATTERN_7\020\007\022\022\n\016HAND_PATTE" +
+      "RN_8\020\010\022\022\n\016HAND_PATTERN_9\020\t\022\023\n\017HAND_PATTE",
+      "RN_10\020\n*\213\001\n\023RECOMMEND_USER_TYPE\022\031\n\025RECOM" +
+      "MEND_BEAUTY_USER\020\001\022\031\n\025RECOMMEND_HUNTER_U" +
+      "SER\020\002\022\032\n\026RECOMMEND_DIAMOND_USER\020\003\022\"\n\036REC" +
+      "OMMEND_FLOWER_GUARDIAN_USER\020\004*\205\001\n\021CHAT_M" +
+      "ESSAGE_FROM\022\030\n\024CHAT_MESSAGE_FROM_ME\020\001\022\034\n" +
+      "\030CHAT_MESSAGE_FROM_FRIEND\020\002\022\032\n\026CHAT_MESS" +
+      "AGE_FROM_TIME\020\003\022\034\n\030CHAT_MESSAGE_FROM_SYS" +
+      "TEM\020\004*\375\004\n\021CHAT_MESSAGE_TYPE\022\032\n\026CHAT_MESS" +
+      "AGE_TYPE_TEXT\020\001\022\033\n\027CHAT_MESSAGE_TYPE_VOI" +
+      "CE\020\002\022\032\n\026CHAT_MESSAGE_TYPE_BILL\020\003\022#\n\037CHAT",
+      "_MESSAGE_TYPE_POKER_PROCESS\020\004\022!\n\035CHAT_ME" +
+      "SSAGE_TYPE_GAME_CREATE\020\005\022\031\n\025CHAT_MESSAGE" +
+      "_TYPE_PIC\020\006\022 \n\034CHAT_MESSAGE_TYPE_ENTER_G" +
+      "AME\020\007\022\033\n\027CHAT_MESSAGE_TYPE_OTHER\020\010\022\035\n\031CH" +
+      "AT_MESSAGE_TYPE_WEBPAGE\020\t\022\034\n\030CHAT_MESSAG" +
+      "E_TYPE_SYSTEM\020\n\022!\n\035CHAT_MESSAGE_TYPE_GAM" +
+      "E_SYSTEM\020\013\022#\n\037CHAT_MESSAGE_TYPE_POKER_HI" +
+      "STORY\020\014\022\036\n\032CHAT_MESSAGE_TYPE_MTT_BILL\020\r\022" +
+      "%\n!CHAT_MESSAGE_TYPE_SHARE_REWARDING\020\016\022%" +
+      "\n!CHAT_MESSAGE_TYPE_OFFER_REWARDING\020\017\022\035\n",
+      "\031CHAT_MESSAGE_TYPE_BARRAGE\020\020\022\037\n\033CHAT_MES" +
+      "SAGE_TYPE_CLUB_PUSH\020\021\022\036\n\032CHAT_MESSAGE_TY" +
+      "PE_OFC_BILL\020\022\022\036\n\032CHAT_MESSAGE_TYPE_CRB_B" +
+      "ILL\020\023*\256\002\n\021CLUB_MESSAGE_TYPE\022\026\n\022CLUB_MESS" +
+      "AGE_APPLY\020\001\022\027\n\023CLUB_MESSAGE_ACCEPT\020\002\022\025\n\021" +
+      "CLUB_MESSAGE_DENY\020\003\022\027\n\023CLUB_MESSAGE_REMO" +
+      "VE\020\004\022\025\n\021CLUB_MESSAGE_QUIT\020\005\022\026\n\022CLUB_MESS" +
+      "AGE_ENTER\020\006\022\027\n\023CLUB_MESSAGE_DELETE\020\007\022\035\n\031" +
+      "CLUB_MESSAGE_GAME_MANAGER\020\010\022\030\n\024CLUB_MESS" +
+      "AGE_JIUNIOR\020\t\022\025\n\021CLUB_MESSAGE_FUND\020\n\022 \n\034",
+      "CLUB_MESSAGE_AFFAIRS_MANAGER\020\013*\217\001\n\023SYSTE" +
+      "M_MESSAGE_TYPE\022\031\n\025SYSTEM_MESSAGE_NOTICE\020" +
+      "\001\022\034\n\030SYSTEM_MESSAGE_PROMOTION\020\002\022\037\n\033SYSTE" +
+      "M_MESSAGE_CARD_TIMEOFF\020\003\022\036\n\032SYSTEM_MESSA" +
+      "GE_FRIEND_GIFT\020\004*\315\001\n\026CHAT_ROOM_MESSAGE_T" +
+      "YPE\022\034\n\030CHAT_ROOM_MESSAGE_INVITE\020\001\022\033\n\027CHA" +
+      "T_ROOM_MESSAGE_ENTER\020\002\022\033\n\027CHAT_ROOM_MESS" +
+      "AGE_LEAVE\020\003\022\032\n\026CHAT_ROOM_MESSAGE_KICK\020\004\022" +
+      "\031\n\025CHAT_ROOM_MESSAGE_SET\020\005\022$\n CHAT_ROOM_" +
+      "MESSAGE_REMOVECHATROOM\020\006*\326\001\n\034QUICK_GAME_",
+      "ROOM_MESSAGE_TYPE\022!\n\035QUICK_GAME_ROOM_MES" +
+      "SAGE_ENTER\020\001\022 \n\034QUICK_GAME_ROOM_MESSAGE_" +
+      "QUIT\020\002\022&\n\"QUICK_GAME_ROOM_MESSAGE_REMOVE" +
+      "ROOM\020\003\022\"\n\036QUICK_GAME_ROOM_MESSAGE_FINISH" +
+      "\020\004\022%\n!QUICK_GAME_ROOM_MESSAGE_STARTGAME\020" +
+      "\005*\214\r\n\026GAME_ROOM_MESSAGE_TYPE\022\034\n\030GAME_ROO" +
+      "M_MESSAGE_INVITE\020\001\022\033\n\027GAME_ROOM_MESSAGE_" +
+      "ENTER\020\002\022\033\n\027GAME_ROOM_MESSAGE_LEAVE\020\003\022\032\n\026" +
+      "GAME_ROOM_MESSAGE_OVER\020\004\022\035\n\031GAME_ROOM_ME" +
+      "SSAGE_SITDOWN\020\005\022\035\n\031GAME_ROOM_MESSAGE_STA",
+      "NDUP\020\006\022\033\n\027GAME_ROOM_MESSAGE_BUYIN\020\007\022\033\n\027G" +
+      "AME_ROOM_MESSAGE_DELAY\020\010\022\'\n#GAME_ROOM_ME" +
+      "SSAGE_RESET_BUYIN_RATIO\020\t\022\033\n\027GAME_ROOM_M" +
+      "ESSAGE_PAUSE\020\n\022\034\n\030GAME_ROOM_MESSAGE_RESU" +
+      "ME\020\013\022 \n\034GAME_ROOM_MESSAGE_RETURNGAME\020\014\022 " +
+      "\n\034GAME_ROOM_MESSAGE_BLINDRAISE\020\r\022\036\n\032GAME" +
+      "_ROOM_MESSAGE_DELEGATE\020\016\022\034\n\030GAME_ROOM_ME" +
+      "SSAGE_CANCEL\020\017\022*\n&GAME_ROOM_MESSAGE_INSU" +
+      "RANCEABLE_CHANGE\020\020\022%\n!GAME_ROOM_MESSAGE_" +
+      "INSURANCE_DELAY\020\021\022#\n\037GAME_ROOM_MESSAGE_B",
+      "UY_INSURANCE\020\022\022\'\n#GAME_ROOM_MESSAGE_INSU" +
+      "RANCE_TIMEOUT\020\023\022\033\n\027GAME_ROOM_MESSAGE_STA" +
+      "RT\020\024\022\032\n\026GAME_ROOM_MESSAGE_KICK\020\025\022\"\n\036GAME" +
+      "_ROOM_MESSAGE_FORCE_CANCEL\020\026\022#\n\037GAME_ROO" +
+      "M_MESSAGE_FORCE_STANDUP\020\027\022\"\n\036GAME_ROOM_M" +
+      "ESSAGE_SET_STRADDLE\020\030\022-\n)GAME_ROOM_MESSA" +
+      "GE_RESET_THINKING_INTERVAL\020\031\022\037\n\033GAME_ROO" +
+      "M_MESSAGE_MTT_BREAK\020\032\022\"\n\036GAME_ROOM_MESSA" +
+      "GE_MTT_SAMETIME\020\033\022#\n\037GAME_ROOM_MESSAGE_M" +
+      "TT_MOVETABLE\020\034\022%\n!GAME_ROOM_MESSAGE_MTT_",
+      "READYTOPLAY\020\035\022\'\n#GAME_ROOM_MESSAGE_TEMPO" +
+      "RARILY_LEAVE\020\036\022.\n*GAME_ROOM_MESSAGE_TEMP" +
+      "ORARILY_LEAVE_RETURN\020\037\022-\n)GAME_ROOM_MESS" +
+      "AGE_LEAVE_TEMPORARILY_LEAVE\020 \022 \n\034GAME_RO" +
+      "OM_MESSAGE_FULL_TABLE\020!\022$\n GAME_ROOM_MES" +
+      "SAGE_UNLOAD_SUCCESS\020\"\022\"\n\036GAME_ROOM_MESSA" +
+      "GE_UNLOAD_FAILD\020#\022-\n)GAME_ROOM_MESSAGE_U" +
+      "NLOAD_STACK_NOT_ENOUGH\020$\022\035\n\031GAME_ROOM_ME" +
+      "SSAGE_WIN_POT\020%\022!\n\035GAME_ROOM_MESSAGE_BAN" +
+      "K_BOOMED\020&\022(\n$GAME_ROOM_MESSAGE_CLUB_CRE",
+      "DIT_FROZEN\020\'\022!\n\035GAME_ROOM_MESSAGE_BANK_L" +
+      "EAVED\020(\022\"\n\036GAME_ROOM_MESSAGE_BANK_ENTRAN" +
+      "T\020)\022(\n$GAME_ROOM_MESSAGE_PLAYER_BANK_BOO" +
+      "MED\020*\022&\n\"GAME_ROOM_MESSAGE_BULL_CALL_DEA" +
+      "LER\020+\022\036\n\032GAME_ROOM_MESSAGE_BULL_BET\020,\022%\n" +
+      "!GAME_ROOM_MESSAGE_BULL_PLACE_CARD\020-\022*\n&" +
+      "GAME_ROOM_MESSAGE_COWBOY_BANK_CANCELED\020." +
+      "*\241\001\n\rGAME_ACT_TYPE\022\026\n\022GAME_ACT_TYPE_FOLD" +
+      "\020\001\022\026\n\022GAME_ACT_TYPE_CALL\020\002\022\025\n\021GAME_ACT_T" +
+      "YPE_BET\020\003\022\027\n\023GAME_ACT_TYPE_CHECK\020\004\022\027\n\023GA",
+      "ME_ACT_TYPE_RAISE\020\005\022\027\n\023GAME_ACT_TYPE_ALL" +
+      "IN\020\006*C\n\016GAME_INFO_TYPE\022\007\n\003ALL\020\001\022\013\n\007MY_GA" +
+      "ME\020\002\022\020\n\014FRIENDS_GAME\020\003\022\t\n\005BILLS\020\004*J\n\tCHA" +
+      "T_TYPE\022\024\n\020CHAT_TYPE_SINGLE\020\001\022\023\n\017CHAT_TYP" +
+      "E_GROUP\020\002\022\022\n\016CHAT_TYPE_CLUB\020\003*W\n\025GAME_RO" +
+      "OM_SENIOR_TYPE\022\034\n\030GAME_ROOM_SENIOR_TYPE_" +
+      "NO\020\000\022 \n\034GAME_ROOM_SENIOR_TYPE_NORMAL\020\002*m" +
+      "\n\026QUICK_GAME_ROOM_STATUS\022\034\n\030QUICK_GAME_R" +
+      "OOM_NOTSTART\020\001\022\031\n\025QUICK_GAME_ROOM_START\020" +
+      "\002\022\032\n\026QUICK_GAME_ROOM_FINISH\020\003*k\n\017TABLE_U",
+      "SE_STATE\022\024\n\020TABLE_STATE_Play\020\001\022\025\n\021TABLE_" +
+      "STATE_Ready\020\002\022\024\n\020TABLE_STATE_OVer\020\003\022\025\n\021T" +
+      "ABLE_STATE_Empty\020\004*\344\002\n\032BUYIN_CONTROL_MES" +
+      "SAGE_TYPE\022%\n!BUYIN_CONTROL_MESSAGE_TYPE_" +
+      "INVITE\020\001\022%\n!BUYIN_CONTROL_MESSAGE_TYPE_A" +
+      "CCEPT\020\002\022#\n\037BUYIN_CONTROL_MESSAGE_TYPE_DE" +
+      "NY\020\003\022%\n!BUYIN_CONTROL_MESSAGE_TYPE_ENABL" +
+      "E\020\004\022&\n\"BUYIN_CONTROL_MESSAGE_TYPE_DISABL" +
+      "E\020\005\022(\n$BUYIN_CONTROL_MESSAGE_TYPE_SNG_ST" +
+      "ART\020\006\022)\n%BUYIN_CONTROL_MESSAGE_TYPE_SNG_",
+      "CANCEL\020\007\022/\n+BUYIN_CONTROL_MESSAGE_TYPE_L" +
+      "EAGUECOIN_APPLY\020\010*P\n\022BUYIN_CONTROL_TYPE\022" +
+      "\035\n\031BUYIN_CONTROL_TYPE_ACCEPT\020\001\022\033\n\027BUYIN_" +
+      "CONTROL_TYPE_DENY\020\002*\177\n\024BUYIN_CONTROL_STA" +
+      "TUS\022\037\n\033BUYIN_CONTROL_STATUS_BUYING\020\001\022!\n\035" +
+      "BUYIN_CONTROL_STATUS_BUYIN_OK\020\002\022#\n\037BUYIN" +
+      "_CONTROL_STATUS_BUYIN_DENY\020\003*\252\003\n\024GAME_RO" +
+      "OM_GAME_STATE\022\034\n\030ROOM_GAME_STATE_GameWai" +
+      "t\020\001\022\035\n\031ROOM_GAME_STATE_GameStart\020\002\022\033\n\027RO" +
+      "OM_GAME_STATE_PreFlop\020\003\022\030\n\024ROOM_GAME_STA",
+      "TE_Flop\020\004\022\030\n\024ROOM_GAME_STATE_Turn\020\005\022\031\n\025R" +
+      "OOM_GAME_STATE_River\020\006\022\032\n\026ROOM_GAME_STAT" +
+      "E_Result\020\007\022\034\n\030ROOM_GAME_STATE_SHOWCARD\020\010" +
+      "\022\030\n\024ROOM_GAME_STATE_Over\020\t\022\037\n\033ROOM_GAME_" +
+      "STATE_GamePrepare\020\n\022\030\n\024ROOM_GAME_STATE_A" +
+      "nte\020\013\022\034\n\030ROOM_GAME_STATE_Flop_One\020\014\022\034\n\030R" +
+      "OOM_GAME_STATE_Flop_Two\020\r\022\036\n\032ROOM_GAME_S" +
+      "TATE_Flop_Three\020\016*Q\n\014BARRAGE_TYPE\022\024\n\020BAR" +
+      "RAGE_TYPE_LOW\020\001\022\024\n\020BARRAGE_TYPE_MID\020\002\022\025\n" +
+      "\021BARRAGE_TYPE_HIGH\020\003*b\n\024INSURANCE_BET_ST",
+      "ATUS\022\031\n\025INSURANCE_BET_BETTING\020\001\022\026\n\022INSUR" +
+      "ANCE_BET_FOLD\020\002\022\027\n\023INSURANCE_BET_BETED\020\003" +
+      "*>\n\rINSURANCE_ACT\022\025\n\021INSURANCE_ACT_BET\020\001" +
+      "\022\026\n\022INSURANCE_ACT_FOLD\020\002*f\n\020INSURANCE_ST" +
+      "ATUS\022\027\n\023INSURANCE_STATUS_NO\020\001\022\034\n\030INSURAN" +
+      "CE_STATUS_BETTING\020\002\022\033\n\027INSURANCE_STATUS_" +
+      "RESULT\020\003B#\n\025com.texaspoker.momentB\nTexas" +
+      "Poker"
     };
     com.google.protobuf.Descriptors.FileDescriptor.InternalDescriptorAssigner assigner =
         new com.google.protobuf.Descriptors.FileDescriptor.    InternalDescriptorAssigner() {
@@ -273249,7 +273360,7 @@ public final class TexasPoker {
     internal_static_texaspoker_CSCreateGameRoom_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_texaspoker_CSCreateGameRoom_descriptor,
-        new java.lang.String[] { "Uuid", "SRoomName", "LSmallBlinds", "LBigBlinds", "LBuyIn", "BBuyIn", "LDuration", "LFromRoomID", "BPrivateRoom", "VUserBaseInfos", "EGameRoomType", "ECreateRoomType", "EGameRoomSeniorType", "IMaxBuyinRatio", "IMinBuyinRatio", "BBuyinControl", "IGameRoomUserMaxNums", "IAnte", "BInsurance", "BIPLimit", "BGPSLimit", "LLeagueID", "BStraddle", "IMinRemainRatio", "IUnloadRatio", "BUnloadable", "BTwiceAnte", "BStraightBig", "IAutoStartNum", "BNoLimitBet", "BPaidStart", "BForceShowCard", "BFullAllIn", "IVPIPlimit", "IPotDrawFee", "ILimitBB", "BChangeByNum", });
+        new java.lang.String[] { "Uuid", "SRoomName", "LSmallBlinds", "LBigBlinds", "LBuyIn", "BBuyIn", "LDuration", "LFromRoomID", "BPrivateRoom", "VUserBaseInfos", "EGameRoomType", "ECreateRoomType", "EGameRoomSeniorType", "IMaxBuyinRatio", "IMinBuyinRatio", "BBuyinControl", "IGameRoomUserMaxNums", "IAnte", "BInsurance", "BIPLimit", "BGPSLimit", "LLeagueID", "BStraddle", "IMinRemainRatio", "IUnloadRatio", "BUnloadable", "BTwiceAnte", "BStraightBig", "IAutoStartNum", "BNoLimitBet", "BPaidStart", "BForceShowCard", "BFullAllIn", "IVPIPlimit", "IPotDrawFee", "ILimitBB", "BChangeByNum", "BPotDrawCredit", });
     internal_static_texaspoker_SCCreateGameRoomRsp_descriptor =
       getDescriptor().getMessageTypes().get(84);
     internal_static_texaspoker_SCCreateGameRoomRsp_fieldAccessorTable = new

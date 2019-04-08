@@ -36253,6 +36253,7 @@ static GameRoomInfo* defaultGameRoomInfoInstance = nil;
 @property SInt32 iPotDrawFee;
 @property SInt32 iLimitBb;
 @property SInt32 bChangeByNum;
+@property SInt32 bPotDrawCredit;
 @end
 
 @implementation CSCreateGameRoom
@@ -36511,6 +36512,13 @@ static GameRoomInfo* defaultGameRoomInfoInstance = nil;
   hasBChangeByNum_ = !!value_;
 }
 @synthesize bChangeByNum;
+- (BOOL) hasBPotDrawCredit {
+  return !!hasBPotDrawCredit_;
+}
+- (void) setHasBPotDrawCredit:(BOOL) value_ {
+  hasBPotDrawCredit_ = !!value_;
+}
+@synthesize bPotDrawCredit;
 - (id) init {
   if ((self = [super init])) {
     self.uuid = 0L;
@@ -36549,6 +36557,7 @@ static GameRoomInfo* defaultGameRoomInfoInstance = nil;
     self.iPotDrawFee = 0;
     self.iLimitBb = 0;
     self.bChangeByNum = 0;
+    self.bPotDrawCredit = 0;
   }
   return self;
 }
@@ -36720,6 +36729,9 @@ static CSCreateGameRoom* defaultCSCreateGameRoomInstance = nil;
   if (self.hasBChangeByNum) {
     [output writeInt32:37 value:self.bChangeByNum];
   }
+  if (self.hasBPotDrawCredit) {
+    [output writeInt32:38 value:self.bPotDrawCredit];
+  }
   [self.unknownFields writeToCodedOutputStream:output];
 }
 - (SInt32) serializedSize {
@@ -36839,6 +36851,9 @@ static CSCreateGameRoom* defaultCSCreateGameRoomInstance = nil;
   }
   if (self.hasBChangeByNum) {
     size_ += computeInt32Size(37, self.bChangeByNum);
+  }
+  if (self.hasBPotDrawCredit) {
+    size_ += computeInt32Size(38, self.bPotDrawCredit);
   }
   size_ += self.unknownFields.serializedSize;
   memoizedSerializedSize = size_;
@@ -36989,6 +37004,9 @@ static CSCreateGameRoom* defaultCSCreateGameRoomInstance = nil;
   if (self.hasBChangeByNum) {
     [output appendFormat:@"%@%@: %@\n", indent, @"bChangeByNum", [NSNumber numberWithInteger:self.bChangeByNum]];
   }
+  if (self.hasBPotDrawCredit) {
+    [output appendFormat:@"%@%@: %@\n", indent, @"bPotDrawCredit", [NSNumber numberWithInteger:self.bPotDrawCredit]];
+  }
   [self.unknownFields writeDescriptionTo:output withIndent:indent];
 }
 - (BOOL) isEqual:(id)other {
@@ -37073,6 +37091,8 @@ static CSCreateGameRoom* defaultCSCreateGameRoomInstance = nil;
       (!self.hasILimitBb || self.iLimitBb == otherMessage.iLimitBb) &&
       self.hasBChangeByNum == otherMessage.hasBChangeByNum &&
       (!self.hasBChangeByNum || self.bChangeByNum == otherMessage.bChangeByNum) &&
+      self.hasBPotDrawCredit == otherMessage.hasBPotDrawCredit &&
+      (!self.hasBPotDrawCredit || self.bPotDrawCredit == otherMessage.bPotDrawCredit) &&
       (self.unknownFields == otherMessage.unknownFields || (self.unknownFields != nil && [self.unknownFields isEqual:otherMessage.unknownFields]));
 }
 - (NSUInteger) hash {
@@ -37187,6 +37207,9 @@ static CSCreateGameRoom* defaultCSCreateGameRoomInstance = nil;
   }
   if (self.hasBChangeByNum) {
     hashCode = hashCode * 31 + [[NSNumber numberWithInteger:self.bChangeByNum] hash];
+  }
+  if (self.hasBPotDrawCredit) {
+    hashCode = hashCode * 31 + [[NSNumber numberWithInteger:self.bPotDrawCredit] hash];
   }
   hashCode = hashCode * 31 + [self.unknownFields hash];
   return hashCode;
@@ -37345,6 +37368,9 @@ static CSCreateGameRoom* defaultCSCreateGameRoomInstance = nil;
   }
   if (other.hasBChangeByNum) {
     [self setBChangeByNum:other.bChangeByNum];
+  }
+  if (other.hasBPotDrawCredit) {
+    [self setBPotDrawCredit:other.bPotDrawCredit];
   }
   [self mergeUnknownFields:other.unknownFields];
   return self;
@@ -37530,6 +37556,10 @@ static CSCreateGameRoom* defaultCSCreateGameRoomInstance = nil;
       }
       case 296: {
         [self setBChangeByNum:[input readInt32]];
+        break;
+      }
+      case 304: {
+        [self setBPotDrawCredit:[input readInt32]];
         break;
       }
     }
@@ -38130,6 +38160,22 @@ static CSCreateGameRoom* defaultCSCreateGameRoomInstance = nil;
 - (CSCreateGameRoomBuilder*) clearBChangeByNum {
   result.hasBChangeByNum = NO;
   result.bChangeByNum = 0;
+  return self;
+}
+- (BOOL) hasBPotDrawCredit {
+  return result.hasBPotDrawCredit;
+}
+- (SInt32) bPotDrawCredit {
+  return result.bPotDrawCredit;
+}
+- (CSCreateGameRoomBuilder*) setBPotDrawCredit:(SInt32) value {
+  result.hasBPotDrawCredit = YES;
+  result.bPotDrawCredit = value;
+  return self;
+}
+- (CSCreateGameRoomBuilder*) clearBPotDrawCredit {
+  result.hasBPotDrawCredit = NO;
+  result.bPotDrawCredit = 0;
   return self;
 }
 @end

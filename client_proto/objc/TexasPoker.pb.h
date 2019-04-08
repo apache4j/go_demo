@@ -8626,6 +8626,7 @@ BOOL INSURANCE_STATUSIsValidValue(INSURANCE_STATUS value);
   BOOL hasIPotDrawFee_:1;
   BOOL hasILimitBb_:1;
   BOOL hasBChangeByNum_:1;
+  BOOL hasBPotDrawCredit_:1;
   BOOL hasSRoomName_:1;
   BOOL hasEGameRoomType_:1;
   BOOL hasECreateRoomType_:1;
@@ -8662,6 +8663,7 @@ BOOL INSURANCE_STATUSIsValidValue(INSURANCE_STATUS value);
   SInt32 iPotDrawFee;
   SInt32 iLimitBb;
   SInt32 bChangeByNum;
+  SInt32 bPotDrawCredit;
   NSString* sRoomName;
   GAME_ROOM_TYPE eGameRoomType;
   CREATE_ROOM_TYPE eCreateRoomType;
@@ -8704,6 +8706,7 @@ BOOL INSURANCE_STATUSIsValidValue(INSURANCE_STATUS value);
 - (BOOL) hasIPotDrawFee;
 - (BOOL) hasILimitBb;
 - (BOOL) hasBChangeByNum;
+- (BOOL) hasBPotDrawCredit;
 @property (readonly) SInt64 uuid;
 @property (readonly, strong) NSString* sRoomName;
 @property (readonly) SInt64 lSmallBlinds;
@@ -8741,6 +8744,7 @@ BOOL INSURANCE_STATUSIsValidValue(INSURANCE_STATUS value);
 @property (readonly) SInt32 iPotDrawFee;
 @property (readonly) SInt32 iLimitBb;
 @property (readonly) SInt32 bChangeByNum;
+@property (readonly) SInt32 bPotDrawCredit;
 - (UserBaseInfoNet*)vUserBaseInfosAtIndex:(NSUInteger)index;
 
 + (CSCreateGameRoom*) defaultInstance;
@@ -8963,6 +8967,11 @@ BOOL INSURANCE_STATUSIsValidValue(INSURANCE_STATUS value);
 - (SInt32) bChangeByNum;
 - (CSCreateGameRoomBuilder*) setBChangeByNum:(SInt32) value;
 - (CSCreateGameRoomBuilder*) clearBChangeByNum;
+
+- (BOOL) hasBPotDrawCredit;
+- (SInt32) bPotDrawCredit;
+- (CSCreateGameRoomBuilder*) setBPotDrawCredit:(SInt32) value;
+- (CSCreateGameRoomBuilder*) clearBPotDrawCredit;
 @end
 
 @interface SCCreateGameRoomRsp : PBGeneratedMessage {
