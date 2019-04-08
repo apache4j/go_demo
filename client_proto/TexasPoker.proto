@@ -1041,6 +1041,7 @@ message CSCreateGameRoom{
     optional int32 iPotDrawFee=35;                                          //底池抽水费率，服务费列表，10000倍
     optional int32 iLimitBB=36;                                             //底池抽水封顶，BB数。100倍
     optional int32 bChangeByNum=37;                                         //底池抽水是否随人数变化。默认0，不随人数变化
+    optional int32 bPotDrawCredit=38;                                       //默认为0战绩抽水 1底池抽水
 };
 
 message SCCreateGameRoomRsp{
