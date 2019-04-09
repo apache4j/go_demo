@@ -4,6 +4,7 @@ import "client_proto/TexasPokerCommon.proto";
 import "client_proto/TexasPoker.proto";
 import "client_proto/TexasPokerHttpBill.proto";
 import "client_proto/TexasPokerHttpLeague.proto";
+import "client_proto/TexasPokerCRB.proto";
 
 package texaspoker;
 
