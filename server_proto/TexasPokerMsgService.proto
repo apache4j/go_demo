@@ -379,6 +379,9 @@ message BuyInCreditRoomRequest{
     required int64 lGameRoomId = 2;
     required int64 lStacks=3;
     optional int64 lClubID=4;                         //买入的人所在的俱乐部
+    optional int64 lOperateUuid=5;                    //操作人id
+    optional int32 iType = 6;                         //类型                      
+
 };
 message BuyInCreditRoomResponse{
     required int32 iErrorCode = 1;                    //内部唯一标识，未注册填0
