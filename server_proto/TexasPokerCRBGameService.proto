@@ -311,6 +311,22 @@ message GetCrbGameRoomBaseInfoListResponse {
     repeated CrbGameRoomBaseInfo vGameRoomBaseInfos = 2;                                         //房间基本信息列表
 };
 
+message CreditApplyActionRequest{
+    optional int64 uuid = 1;
+    optional int64 lOperateUuid = 2;
+    optional int64 lClubID = 3;
+    optional int64 lLeagueID = 4;
+    optional int64 lRoomID = 5;
+    optional int64 lApplyStacts  = 6;
+    optional int64 lDelayTime = 7;                                      //等待时间
+    optional int32 iActionType = 8;                                           //1 申请 2 同意 3拒绝
+}
+message CreditApplyActionResponse{
+    required int32 iErrCode=1;  
+}
+
+
+
 
 service CrbGameService {
 
@@ -356,6 +372,8 @@ service CrbGameService {
     rpc setCrbBuyinControlState(SetCrbBuyinControlStateRequest) returns (SetCrbBuyinControlStateResponse);
 
     rpc getCrbGameRoomBaseInfoList(GetCrbGameRoomBaseInfoListRequest) returns(GetCrbGameRoomBaseInfoListResponse);
+
+    rpc creditApplyAction(CreditApplyActionRequest) returns (CreditApplyActionResponse);
     
     //维护操作
     rpc clearAllGame(ClearAllGameRequest) returns (ClearAllGameResponse);
