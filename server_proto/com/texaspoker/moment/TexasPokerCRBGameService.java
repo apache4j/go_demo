@@ -30734,6 +30734,121 @@ public final class TexasPokerCRBGameService {
      * <code>required int32 iErrCode = 1;</code>
      */
     int getIErrCode();
+
+    /**
+     * <code>optional .texaspoker.CrbGameRoomInfo stCrbGameRoomInfo = 2;</code>
+     */
+    boolean hasStCrbGameRoomInfo();
+    /**
+     * <code>optional .texaspoker.CrbGameRoomInfo stCrbGameRoomInfo = 2;</code>
+     */
+    com.texaspoker.moment.TexasPokerCRB.CrbGameRoomInfo getStCrbGameRoomInfo();
+    /**
+     * <code>optional .texaspoker.CrbGameRoomInfo stCrbGameRoomInfo = 2;</code>
+     */
+    com.texaspoker.moment.TexasPokerCRB.CrbGameRoomInfoOrBuilder getStCrbGameRoomInfoOrBuilder();
+
+    /**
+     * <code>optional .texaspoker.UserBaseInfoNet stUserBaseInfoNet = 3;</code>
+     *
+     * <pre>
+     *返回最新数据信息
+     * </pre>
+     */
+    boolean hasStUserBaseInfoNet();
+    /**
+     * <code>optional .texaspoker.UserBaseInfoNet stUserBaseInfoNet = 3;</code>
+     *
+     * <pre>
+     *返回最新数据信息
+     * </pre>
+     */
+    com.texaspoker.moment.TexasPokerCommon.UserBaseInfoNet getStUserBaseInfoNet();
+    /**
+     * <code>optional .texaspoker.UserBaseInfoNet stUserBaseInfoNet = 3;</code>
+     *
+     * <pre>
+     *返回最新数据信息
+     * </pre>
+     */
+    com.texaspoker.moment.TexasPokerCommon.UserBaseInfoNetOrBuilder getStUserBaseInfoNetOrBuilder();
+
+    /**
+     * <code>optional int32 bWaitingBuyinConfirmation = 4;</code>
+     */
+    boolean hasBWaitingBuyinConfirmation();
+    /**
+     * <code>optional int32 bWaitingBuyinConfirmation = 4;</code>
+     */
+    int getBWaitingBuyinConfirmation();
+
+    /**
+     * <code>optional int64 lBuyinTime = 5;</code>
+     *
+     * <pre>
+     *发起buyin的时间
+     * </pre>
+     */
+    boolean hasLBuyinTime();
+    /**
+     * <code>optional int64 lBuyinTime = 5;</code>
+     *
+     * <pre>
+     *发起buyin的时间
+     * </pre>
+     */
+    long getLBuyinTime();
+
+    /**
+     * <code>optional int64 lGameRoomID = 6;</code>
+     *
+     * <pre>
+     *牌局的id
+     * </pre>
+     */
+    boolean hasLGameRoomID();
+    /**
+     * <code>optional int64 lGameRoomID = 6;</code>
+     *
+     * <pre>
+     *牌局的id
+     * </pre>
+     */
+    long getLGameRoomID();
+
+    /**
+     * <code>optional int64 lCreditCoin = 7;</code>
+     *
+     * <pre>
+     *玩家联盟币余额
+     * </pre>
+     */
+    boolean hasLCreditCoin();
+    /**
+     * <code>optional int64 lCreditCoin = 7;</code>
+     *
+     * <pre>
+     *玩家联盟币余额
+     * </pre>
+     */
+    long getLCreditCoin();
+
+    /**
+     * <code>optional int64 lClubID = 8;</code>
+     *
+     * <pre>
+     *买入俱乐部ID 
+     * </pre>
+     */
+    boolean hasLClubID();
+    /**
+     * <code>optional int64 lClubID = 8;</code>
+     *
+     * <pre>
+     *买入俱乐部ID 
+     * </pre>
+     */
+    long getLClubID();
   }
   /**
    * Protobuf type {@code texaspoker.CreditApplyActionResponse}
@@ -30792,6 +30907,57 @@ public final class TexasPokerCRBGameService {
               iErrCode_ = input.readInt32();
               break;
             }
+            case 18: {
+              com.texaspoker.moment.TexasPokerCRB.CrbGameRoomInfo.Builder subBuilder = null;
+              if (((bitField0_ & 0x00000002) == 0x00000002)) {
+                subBuilder = stCrbGameRoomInfo_.toBuilder();
+              }
+              stCrbGameRoomInfo_ = input.readMessage(com.texaspoker.moment.TexasPokerCRB.CrbGameRoomInfo.PARSER, extensionRegistry);
+              if (subBuilder != null) {
+                subBuilder.mergeFrom(stCrbGameRoomInfo_);
+                stCrbGameRoomInfo_ = subBuilder.buildPartial();
+              }
+              bitField0_ |= 0x00000002;
+              break;
+            }
+            case 26: {
+              com.texaspoker.moment.TexasPokerCommon.UserBaseInfoNet.Builder subBuilder = null;
+              if (((bitField0_ & 0x00000004) == 0x00000004)) {
+                subBuilder = stUserBaseInfoNet_.toBuilder();
+              }
+              stUserBaseInfoNet_ = input.readMessage(com.texaspoker.moment.TexasPokerCommon.UserBaseInfoNet.PARSER, extensionRegistry);
+              if (subBuilder != null) {
+                subBuilder.mergeFrom(stUserBaseInfoNet_);
+                stUserBaseInfoNet_ = subBuilder.buildPartial();
+              }
+              bitField0_ |= 0x00000004;
+              break;
+            }
+            case 32: {
+              bitField0_ |= 0x00000008;
+              bWaitingBuyinConfirmation_ = input.readInt32();
+              break;
+            }
+            case 40: {
+              bitField0_ |= 0x00000010;
+              lBuyinTime_ = input.readInt64();
+              break;
+            }
+            case 48: {
+              bitField0_ |= 0x00000020;
+              lGameRoomID_ = input.readInt64();
+              break;
+            }
+            case 56: {
+              bitField0_ |= 0x00000040;
+              lCreditCoin_ = input.readInt64();
+              break;
+            }
+            case 64: {
+              bitField0_ |= 0x00000080;
+              lClubID_ = input.readInt64();
+              break;
+            }
           }
         }
       } catch (com.google.protobuf.InvalidProtocolBufferException e) {
@@ -30847,8 +31013,176 @@ public final class TexasPokerCRBGameService {
       return iErrCode_;
     }
 
+    public static final int STCRBGAMEROOMINFO_FIELD_NUMBER = 2;
+    private com.texaspoker.moment.TexasPokerCRB.CrbGameRoomInfo stCrbGameRoomInfo_;
+    /**
+     * <code>optional .texaspoker.CrbGameRoomInfo stCrbGameRoomInfo = 2;</code>
+     */
+    public boolean hasStCrbGameRoomInfo() {
+      return ((bitField0_ & 0x00000002) == 0x00000002);
+    }
+    /**
+     * <code>optional .texaspoker.CrbGameRoomInfo stCrbGameRoomInfo = 2;</code>
+     */
+    public com.texaspoker.moment.TexasPokerCRB.CrbGameRoomInfo getStCrbGameRoomInfo() {
+      return stCrbGameRoomInfo_;
+    }
+    /**
+     * <code>optional .texaspoker.CrbGameRoomInfo stCrbGameRoomInfo = 2;</code>
+     */
+    public com.texaspoker.moment.TexasPokerCRB.CrbGameRoomInfoOrBuilder getStCrbGameRoomInfoOrBuilder() {
+      return stCrbGameRoomInfo_;
+    }
+
+    public static final int STUSERBASEINFONET_FIELD_NUMBER = 3;
+    private com.texaspoker.moment.TexasPokerCommon.UserBaseInfoNet stUserBaseInfoNet_;
+    /**
+     * <code>optional .texaspoker.UserBaseInfoNet stUserBaseInfoNet = 3;</code>
+     *
+     * <pre>
+     *返回最新数据信息
+     * </pre>
+     */
+    public boolean hasStUserBaseInfoNet() {
+      return ((bitField0_ & 0x00000004) == 0x00000004);
+    }
+    /**
+     * <code>optional .texaspoker.UserBaseInfoNet stUserBaseInfoNet = 3;</code>
+     *
+     * <pre>
+     *返回最新数据信息
+     * </pre>
+     */
+    public com.texaspoker.moment.TexasPokerCommon.UserBaseInfoNet getStUserBaseInfoNet() {
+      return stUserBaseInfoNet_;
+    }
+    /**
+     * <code>optional .texaspoker.UserBaseInfoNet stUserBaseInfoNet = 3;</code>
+     *
+     * <pre>
+     *返回最新数据信息
+     * </pre>
+     */
+    public com.texaspoker.moment.TexasPokerCommon.UserBaseInfoNetOrBuilder getStUserBaseInfoNetOrBuilder() {
+      return stUserBaseInfoNet_;
+    }
+
+    public static final int BWAITINGBUYINCONFIRMATION_FIELD_NUMBER = 4;
+    private int bWaitingBuyinConfirmation_;
+    /**
+     * <code>optional int32 bWaitingBuyinConfirmation = 4;</code>
+     */
+    public boolean hasBWaitingBuyinConfirmation() {
+      return ((bitField0_ & 0x00000008) == 0x00000008);
+    }
+    /**
+     * <code>optional int32 bWaitingBuyinConfirmation = 4;</code>
+     */
+    public int getBWaitingBuyinConfirmation() {
+      return bWaitingBuyinConfirmation_;
+    }
+
+    public static final int LBUYINTIME_FIELD_NUMBER = 5;
+    private long lBuyinTime_;
+    /**
+     * <code>optional int64 lBuyinTime = 5;</code>
+     *
+     * <pre>
+     *发起buyin的时间
+     * </pre>
+     */
+    public boolean hasLBuyinTime() {
+      return ((bitField0_ & 0x00000010) == 0x00000010);
+    }
+    /**
+     * <code>optional int64 lBuyinTime = 5;</code>
+     *
+     * <pre>
+     *发起buyin的时间
+     * </pre>
+     */
+    public long getLBuyinTime() {
+      return lBuyinTime_;
+    }
+
+    public static final int LGAMEROOMID_FIELD_NUMBER = 6;
+    private long lGameRoomID_;
+    /**
+     * <code>optional int64 lGameRoomID = 6;</code>
+     *
+     * <pre>
+     *牌局的id
+     * </pre>
+     */
+    public boolean hasLGameRoomID() {
+      return ((bitField0_ & 0x00000020) == 0x00000020);
+    }
+    /**
+     * <code>optional int64 lGameRoomID = 6;</code>
+     *
+     * <pre>
+     *牌局的id
+     * </pre>
+     */
+    public long getLGameRoomID() {
+      return lGameRoomID_;
+    }
+
+    public static final int LCREDITCOIN_FIELD_NUMBER = 7;
+    private long lCreditCoin_;
+    /**
+     * <code>optional int64 lCreditCoin = 7;</code>
+     *
+     * <pre>
+     *玩家联盟币余额
+     * </pre>
+     */
+    public boolean hasLCreditCoin() {
+      return ((bitField0_ & 0x00000040) == 0x00000040);
+    }
+    /**
+     * <code>optional int64 lCreditCoin = 7;</code>
+     *
+     * <pre>
+     *玩家联盟币余额
+     * </pre>
+     */
+    public long getLCreditCoin() {
+      return lCreditCoin_;
+    }
+
+    public static final int LCLUBID_FIELD_NUMBER = 8;
+    private long lClubID_;
+    /**
+     * <code>optional int64 lClubID = 8;</code>
+     *
+     * <pre>
+     *买入俱乐部ID 
+     * </pre>
+     */
+    public boolean hasLClubID() {
+      return ((bitField0_ & 0x00000080) == 0x00000080);
+    }
+    /**
+     * <code>optional int64 lClubID = 8;</code>
+     *
+     * <pre>
+     *买入俱乐部ID 
+     * </pre>
+     */
+    public long getLClubID() {
+      return lClubID_;
+    }
+
     private void initFields() {
       iErrCode_ = 0;
+      stCrbGameRoomInfo_ = com.texaspoker.moment.TexasPokerCRB.CrbGameRoomInfo.getDefaultInstance();
+      stUserBaseInfoNet_ = com.texaspoker.moment.TexasPokerCommon.UserBaseInfoNet.getDefaultInstance();
+      bWaitingBuyinConfirmation_ = 0;
+      lBuyinTime_ = 0L;
+      lGameRoomID_ = 0L;
+      lCreditCoin_ = 0L;
+      lClubID_ = 0L;
     }
     private byte memoizedIsInitialized = -1;
     public final boolean isInitialized() {
@@ -30860,6 +31194,18 @@ public final class TexasPokerCRBGameService {
         memoizedIsInitialized = 0;
         return false;
       }
+      if (hasStCrbGameRoomInfo()) {
+        if (!getStCrbGameRoomInfo().isInitialized()) {
+          memoizedIsInitialized = 0;
+          return false;
+        }
+      }
+      if (hasStUserBaseInfoNet()) {
+        if (!getStUserBaseInfoNet().isInitialized()) {
+          memoizedIsInitialized = 0;
+          return false;
+        }
+      }
       memoizedIsInitialized = 1;
       return true;
     }
@@ -30869,6 +31215,27 @@ public final class TexasPokerCRBGameService {
       getSerializedSize();
       if (((bitField0_ & 0x00000001) == 0x00000001)) {
         output.writeInt32(1, iErrCode_);
+      }
+      if (((bitField0_ & 0x00000002) == 0x00000002)) {
+        output.writeMessage(2, stCrbGameRoomInfo_);
+      }
+      if (((bitField0_ & 0x00000004) == 0x00000004)) {
+        output.writeMessage(3, stUserBaseInfoNet_);
+      }
+      if (((bitField0_ & 0x00000008) == 0x00000008)) {
+        output.writeInt32(4, bWaitingBuyinConfirmation_);
+      }
+      if (((bitField0_ & 0x00000010) == 0x00000010)) {
+        output.writeInt64(5, lBuyinTime_);
+      }
+      if (((bitField0_ & 0x00000020) == 0x00000020)) {
+        output.writeInt64(6, lGameRoomID_);
+      }
+      if (((bitField0_ & 0x00000040) == 0x00000040)) {
+        output.writeInt64(7, lCreditCoin_);
+      }
+      if (((bitField0_ & 0x00000080) == 0x00000080)) {
+        output.writeInt64(8, lClubID_);
       }
       getUnknownFields().writeTo(output);
     }
@@ -30882,6 +31249,34 @@ public final class TexasPokerCRBGameService {
       if (((bitField0_ & 0x00000001) == 0x00000001)) {
         size += com.google.protobuf.CodedOutputStream
           .computeInt32Size(1, iErrCode_);
+      }
+      if (((bitField0_ & 0x00000002) == 0x00000002)) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeMessageSize(2, stCrbGameRoomInfo_);
+      }
+      if (((bitField0_ & 0x00000004) == 0x00000004)) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeMessageSize(3, stUserBaseInfoNet_);
+      }
+      if (((bitField0_ & 0x00000008) == 0x00000008)) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeInt32Size(4, bWaitingBuyinConfirmation_);
+      }
+      if (((bitField0_ & 0x00000010) == 0x00000010)) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeInt64Size(5, lBuyinTime_);
+      }
+      if (((bitField0_ & 0x00000020) == 0x00000020)) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeInt64Size(6, lGameRoomID_);
+      }
+      if (((bitField0_ & 0x00000040) == 0x00000040)) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeInt64Size(7, lCreditCoin_);
+      }
+      if (((bitField0_ & 0x00000080) == 0x00000080)) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeInt64Size(8, lClubID_);
       }
       size += getUnknownFields().getSerializedSize();
       memoizedSerializedSize = size;
@@ -30992,6 +31387,8 @@ public final class TexasPokerCRBGameService {
       }
       private void maybeForceBuilderInitialization() {
         if (com.google.protobuf.GeneratedMessage.alwaysUseFieldBuilders) {
+          getStCrbGameRoomInfoFieldBuilder();
+          getStUserBaseInfoNetFieldBuilder();
         }
       }
       private static Builder create() {
@@ -31002,6 +31399,28 @@ public final class TexasPokerCRBGameService {
         super.clear();
         iErrCode_ = 0;
         bitField0_ = (bitField0_ & ~0x00000001);
+        if (stCrbGameRoomInfoBuilder_ == null) {
+          stCrbGameRoomInfo_ = com.texaspoker.moment.TexasPokerCRB.CrbGameRoomInfo.getDefaultInstance();
+        } else {
+          stCrbGameRoomInfoBuilder_.clear();
+        }
+        bitField0_ = (bitField0_ & ~0x00000002);
+        if (stUserBaseInfoNetBuilder_ == null) {
+          stUserBaseInfoNet_ = com.texaspoker.moment.TexasPokerCommon.UserBaseInfoNet.getDefaultInstance();
+        } else {
+          stUserBaseInfoNetBuilder_.clear();
+        }
+        bitField0_ = (bitField0_ & ~0x00000004);
+        bWaitingBuyinConfirmation_ = 0;
+        bitField0_ = (bitField0_ & ~0x00000008);
+        lBuyinTime_ = 0L;
+        bitField0_ = (bitField0_ & ~0x00000010);
+        lGameRoomID_ = 0L;
+        bitField0_ = (bitField0_ & ~0x00000020);
+        lCreditCoin_ = 0L;
+        bitField0_ = (bitField0_ & ~0x00000040);
+        lClubID_ = 0L;
+        bitField0_ = (bitField0_ & ~0x00000080);
         return this;
       }
 
@@ -31034,6 +31453,42 @@ public final class TexasPokerCRBGameService {
           to_bitField0_ |= 0x00000001;
         }
         result.iErrCode_ = iErrCode_;
+        if (((from_bitField0_ & 0x00000002) == 0x00000002)) {
+          to_bitField0_ |= 0x00000002;
+        }
+        if (stCrbGameRoomInfoBuilder_ == null) {
+          result.stCrbGameRoomInfo_ = stCrbGameRoomInfo_;
+        } else {
+          result.stCrbGameRoomInfo_ = stCrbGameRoomInfoBuilder_.build();
+        }
+        if (((from_bitField0_ & 0x00000004) == 0x00000004)) {
+          to_bitField0_ |= 0x00000004;
+        }
+        if (stUserBaseInfoNetBuilder_ == null) {
+          result.stUserBaseInfoNet_ = stUserBaseInfoNet_;
+        } else {
+          result.stUserBaseInfoNet_ = stUserBaseInfoNetBuilder_.build();
+        }
+        if (((from_bitField0_ & 0x00000008) == 0x00000008)) {
+          to_bitField0_ |= 0x00000008;
+        }
+        result.bWaitingBuyinConfirmation_ = bWaitingBuyinConfirmation_;
+        if (((from_bitField0_ & 0x00000010) == 0x00000010)) {
+          to_bitField0_ |= 0x00000010;
+        }
+        result.lBuyinTime_ = lBuyinTime_;
+        if (((from_bitField0_ & 0x00000020) == 0x00000020)) {
+          to_bitField0_ |= 0x00000020;
+        }
+        result.lGameRoomID_ = lGameRoomID_;
+        if (((from_bitField0_ & 0x00000040) == 0x00000040)) {
+          to_bitField0_ |= 0x00000040;
+        }
+        result.lCreditCoin_ = lCreditCoin_;
+        if (((from_bitField0_ & 0x00000080) == 0x00000080)) {
+          to_bitField0_ |= 0x00000080;
+        }
+        result.lClubID_ = lClubID_;
         result.bitField0_ = to_bitField0_;
         onBuilt();
         return result;
@@ -31053,6 +31508,27 @@ public final class TexasPokerCRBGameService {
         if (other.hasIErrCode()) {
           setIErrCode(other.getIErrCode());
         }
+        if (other.hasStCrbGameRoomInfo()) {
+          mergeStCrbGameRoomInfo(other.getStCrbGameRoomInfo());
+        }
+        if (other.hasStUserBaseInfoNet()) {
+          mergeStUserBaseInfoNet(other.getStUserBaseInfoNet());
+        }
+        if (other.hasBWaitingBuyinConfirmation()) {
+          setBWaitingBuyinConfirmation(other.getBWaitingBuyinConfirmation());
+        }
+        if (other.hasLBuyinTime()) {
+          setLBuyinTime(other.getLBuyinTime());
+        }
+        if (other.hasLGameRoomID()) {
+          setLGameRoomID(other.getLGameRoomID());
+        }
+        if (other.hasLCreditCoin()) {
+          setLCreditCoin(other.getLCreditCoin());
+        }
+        if (other.hasLClubID()) {
+          setLClubID(other.getLClubID());
+        }
         this.mergeUnknownFields(other.getUnknownFields());
         return this;
       }
@@ -31061,6 +31537,18 @@ public final class TexasPokerCRBGameService {
         if (!hasIErrCode()) {
           
           return false;
+        }
+        if (hasStCrbGameRoomInfo()) {
+          if (!getStCrbGameRoomInfo().isInitialized()) {
+            
+            return false;
+          }
+        }
+        if (hasStUserBaseInfoNet()) {
+          if (!getStUserBaseInfoNet().isInitialized()) {
+            
+            return false;
+          }
         }
         return true;
       }
@@ -31112,6 +31600,498 @@ public final class TexasPokerCRBGameService {
       public Builder clearIErrCode() {
         bitField0_ = (bitField0_ & ~0x00000001);
         iErrCode_ = 0;
+        onChanged();
+        return this;
+      }
+
+      private com.texaspoker.moment.TexasPokerCRB.CrbGameRoomInfo stCrbGameRoomInfo_ = com.texaspoker.moment.TexasPokerCRB.CrbGameRoomInfo.getDefaultInstance();
+      private com.google.protobuf.SingleFieldBuilder<
+          com.texaspoker.moment.TexasPokerCRB.CrbGameRoomInfo, com.texaspoker.moment.TexasPokerCRB.CrbGameRoomInfo.Builder, com.texaspoker.moment.TexasPokerCRB.CrbGameRoomInfoOrBuilder> stCrbGameRoomInfoBuilder_;
+      /**
+       * <code>optional .texaspoker.CrbGameRoomInfo stCrbGameRoomInfo = 2;</code>
+       */
+      public boolean hasStCrbGameRoomInfo() {
+        return ((bitField0_ & 0x00000002) == 0x00000002);
+      }
+      /**
+       * <code>optional .texaspoker.CrbGameRoomInfo stCrbGameRoomInfo = 2;</code>
+       */
+      public com.texaspoker.moment.TexasPokerCRB.CrbGameRoomInfo getStCrbGameRoomInfo() {
+        if (stCrbGameRoomInfoBuilder_ == null) {
+          return stCrbGameRoomInfo_;
+        } else {
+          return stCrbGameRoomInfoBuilder_.getMessage();
+        }
+      }
+      /**
+       * <code>optional .texaspoker.CrbGameRoomInfo stCrbGameRoomInfo = 2;</code>
+       */
+      public Builder setStCrbGameRoomInfo(com.texaspoker.moment.TexasPokerCRB.CrbGameRoomInfo value) {
+        if (stCrbGameRoomInfoBuilder_ == null) {
+          if (value == null) {
+            throw new NullPointerException();
+          }
+          stCrbGameRoomInfo_ = value;
+          onChanged();
+        } else {
+          stCrbGameRoomInfoBuilder_.setMessage(value);
+        }
+        bitField0_ |= 0x00000002;
+        return this;
+      }
+      /**
+       * <code>optional .texaspoker.CrbGameRoomInfo stCrbGameRoomInfo = 2;</code>
+       */
+      public Builder setStCrbGameRoomInfo(
+          com.texaspoker.moment.TexasPokerCRB.CrbGameRoomInfo.Builder builderForValue) {
+        if (stCrbGameRoomInfoBuilder_ == null) {
+          stCrbGameRoomInfo_ = builderForValue.build();
+          onChanged();
+        } else {
+          stCrbGameRoomInfoBuilder_.setMessage(builderForValue.build());
+        }
+        bitField0_ |= 0x00000002;
+        return this;
+      }
+      /**
+       * <code>optional .texaspoker.CrbGameRoomInfo stCrbGameRoomInfo = 2;</code>
+       */
+      public Builder mergeStCrbGameRoomInfo(com.texaspoker.moment.TexasPokerCRB.CrbGameRoomInfo value) {
+        if (stCrbGameRoomInfoBuilder_ == null) {
+          if (((bitField0_ & 0x00000002) == 0x00000002) &&
+              stCrbGameRoomInfo_ != com.texaspoker.moment.TexasPokerCRB.CrbGameRoomInfo.getDefaultInstance()) {
+            stCrbGameRoomInfo_ =
+              com.texaspoker.moment.TexasPokerCRB.CrbGameRoomInfo.newBuilder(stCrbGameRoomInfo_).mergeFrom(value).buildPartial();
+          } else {
+            stCrbGameRoomInfo_ = value;
+          }
+          onChanged();
+        } else {
+          stCrbGameRoomInfoBuilder_.mergeFrom(value);
+        }
+        bitField0_ |= 0x00000002;
+        return this;
+      }
+      /**
+       * <code>optional .texaspoker.CrbGameRoomInfo stCrbGameRoomInfo = 2;</code>
+       */
+      public Builder clearStCrbGameRoomInfo() {
+        if (stCrbGameRoomInfoBuilder_ == null) {
+          stCrbGameRoomInfo_ = com.texaspoker.moment.TexasPokerCRB.CrbGameRoomInfo.getDefaultInstance();
+          onChanged();
+        } else {
+          stCrbGameRoomInfoBuilder_.clear();
+        }
+        bitField0_ = (bitField0_ & ~0x00000002);
+        return this;
+      }
+      /**
+       * <code>optional .texaspoker.CrbGameRoomInfo stCrbGameRoomInfo = 2;</code>
+       */
+      public com.texaspoker.moment.TexasPokerCRB.CrbGameRoomInfo.Builder getStCrbGameRoomInfoBuilder() {
+        bitField0_ |= 0x00000002;
+        onChanged();
+        return getStCrbGameRoomInfoFieldBuilder().getBuilder();
+      }
+      /**
+       * <code>optional .texaspoker.CrbGameRoomInfo stCrbGameRoomInfo = 2;</code>
+       */
+      public com.texaspoker.moment.TexasPokerCRB.CrbGameRoomInfoOrBuilder getStCrbGameRoomInfoOrBuilder() {
+        if (stCrbGameRoomInfoBuilder_ != null) {
+          return stCrbGameRoomInfoBuilder_.getMessageOrBuilder();
+        } else {
+          return stCrbGameRoomInfo_;
+        }
+      }
+      /**
+       * <code>optional .texaspoker.CrbGameRoomInfo stCrbGameRoomInfo = 2;</code>
+       */
+      private com.google.protobuf.SingleFieldBuilder<
+          com.texaspoker.moment.TexasPokerCRB.CrbGameRoomInfo, com.texaspoker.moment.TexasPokerCRB.CrbGameRoomInfo.Builder, com.texaspoker.moment.TexasPokerCRB.CrbGameRoomInfoOrBuilder> 
+          getStCrbGameRoomInfoFieldBuilder() {
+        if (stCrbGameRoomInfoBuilder_ == null) {
+          stCrbGameRoomInfoBuilder_ = new com.google.protobuf.SingleFieldBuilder<
+              com.texaspoker.moment.TexasPokerCRB.CrbGameRoomInfo, com.texaspoker.moment.TexasPokerCRB.CrbGameRoomInfo.Builder, com.texaspoker.moment.TexasPokerCRB.CrbGameRoomInfoOrBuilder>(
+                  getStCrbGameRoomInfo(),
+                  getParentForChildren(),
+                  isClean());
+          stCrbGameRoomInfo_ = null;
+        }
+        return stCrbGameRoomInfoBuilder_;
+      }
+
+      private com.texaspoker.moment.TexasPokerCommon.UserBaseInfoNet stUserBaseInfoNet_ = com.texaspoker.moment.TexasPokerCommon.UserBaseInfoNet.getDefaultInstance();
+      private com.google.protobuf.SingleFieldBuilder<
+          com.texaspoker.moment.TexasPokerCommon.UserBaseInfoNet, com.texaspoker.moment.TexasPokerCommon.UserBaseInfoNet.Builder, com.texaspoker.moment.TexasPokerCommon.UserBaseInfoNetOrBuilder> stUserBaseInfoNetBuilder_;
+      /**
+       * <code>optional .texaspoker.UserBaseInfoNet stUserBaseInfoNet = 3;</code>
+       *
+       * <pre>
+       *返回最新数据信息
+       * </pre>
+       */
+      public boolean hasStUserBaseInfoNet() {
+        return ((bitField0_ & 0x00000004) == 0x00000004);
+      }
+      /**
+       * <code>optional .texaspoker.UserBaseInfoNet stUserBaseInfoNet = 3;</code>
+       *
+       * <pre>
+       *返回最新数据信息
+       * </pre>
+       */
+      public com.texaspoker.moment.TexasPokerCommon.UserBaseInfoNet getStUserBaseInfoNet() {
+        if (stUserBaseInfoNetBuilder_ == null) {
+          return stUserBaseInfoNet_;
+        } else {
+          return stUserBaseInfoNetBuilder_.getMessage();
+        }
+      }
+      /**
+       * <code>optional .texaspoker.UserBaseInfoNet stUserBaseInfoNet = 3;</code>
+       *
+       * <pre>
+       *返回最新数据信息
+       * </pre>
+       */
+      public Builder setStUserBaseInfoNet(com.texaspoker.moment.TexasPokerCommon.UserBaseInfoNet value) {
+        if (stUserBaseInfoNetBuilder_ == null) {
+          if (value == null) {
+            throw new NullPointerException();
+          }
+          stUserBaseInfoNet_ = value;
+          onChanged();
+        } else {
+          stUserBaseInfoNetBuilder_.setMessage(value);
+        }
+        bitField0_ |= 0x00000004;
+        return this;
+      }
+      /**
+       * <code>optional .texaspoker.UserBaseInfoNet stUserBaseInfoNet = 3;</code>
+       *
+       * <pre>
+       *返回最新数据信息
+       * </pre>
+       */
+      public Builder setStUserBaseInfoNet(
+          com.texaspoker.moment.TexasPokerCommon.UserBaseInfoNet.Builder builderForValue) {
+        if (stUserBaseInfoNetBuilder_ == null) {
+          stUserBaseInfoNet_ = builderForValue.build();
+          onChanged();
+        } else {
+          stUserBaseInfoNetBuilder_.setMessage(builderForValue.build());
+        }
+        bitField0_ |= 0x00000004;
+        return this;
+      }
+      /**
+       * <code>optional .texaspoker.UserBaseInfoNet stUserBaseInfoNet = 3;</code>
+       *
+       * <pre>
+       *返回最新数据信息
+       * </pre>
+       */
+      public Builder mergeStUserBaseInfoNet(com.texaspoker.moment.TexasPokerCommon.UserBaseInfoNet value) {
+        if (stUserBaseInfoNetBuilder_ == null) {
+          if (((bitField0_ & 0x00000004) == 0x00000004) &&
+              stUserBaseInfoNet_ != com.texaspoker.moment.TexasPokerCommon.UserBaseInfoNet.getDefaultInstance()) {
+            stUserBaseInfoNet_ =
+              com.texaspoker.moment.TexasPokerCommon.UserBaseInfoNet.newBuilder(stUserBaseInfoNet_).mergeFrom(value).buildPartial();
+          } else {
+            stUserBaseInfoNet_ = value;
+          }
+          onChanged();
+        } else {
+          stUserBaseInfoNetBuilder_.mergeFrom(value);
+        }
+        bitField0_ |= 0x00000004;
+        return this;
+      }
+      /**
+       * <code>optional .texaspoker.UserBaseInfoNet stUserBaseInfoNet = 3;</code>
+       *
+       * <pre>
+       *返回最新数据信息
+       * </pre>
+       */
+      public Builder clearStUserBaseInfoNet() {
+        if (stUserBaseInfoNetBuilder_ == null) {
+          stUserBaseInfoNet_ = com.texaspoker.moment.TexasPokerCommon.UserBaseInfoNet.getDefaultInstance();
+          onChanged();
+        } else {
+          stUserBaseInfoNetBuilder_.clear();
+        }
+        bitField0_ = (bitField0_ & ~0x00000004);
+        return this;
+      }
+      /**
+       * <code>optional .texaspoker.UserBaseInfoNet stUserBaseInfoNet = 3;</code>
+       *
+       * <pre>
+       *返回最新数据信息
+       * </pre>
+       */
+      public com.texaspoker.moment.TexasPokerCommon.UserBaseInfoNet.Builder getStUserBaseInfoNetBuilder() {
+        bitField0_ |= 0x00000004;
+        onChanged();
+        return getStUserBaseInfoNetFieldBuilder().getBuilder();
+      }
+      /**
+       * <code>optional .texaspoker.UserBaseInfoNet stUserBaseInfoNet = 3;</code>
+       *
+       * <pre>
+       *返回最新数据信息
+       * </pre>
+       */
+      public com.texaspoker.moment.TexasPokerCommon.UserBaseInfoNetOrBuilder getStUserBaseInfoNetOrBuilder() {
+        if (stUserBaseInfoNetBuilder_ != null) {
+          return stUserBaseInfoNetBuilder_.getMessageOrBuilder();
+        } else {
+          return stUserBaseInfoNet_;
+        }
+      }
+      /**
+       * <code>optional .texaspoker.UserBaseInfoNet stUserBaseInfoNet = 3;</code>
+       *
+       * <pre>
+       *返回最新数据信息
+       * </pre>
+       */
+      private com.google.protobuf.SingleFieldBuilder<
+          com.texaspoker.moment.TexasPokerCommon.UserBaseInfoNet, com.texaspoker.moment.TexasPokerCommon.UserBaseInfoNet.Builder, com.texaspoker.moment.TexasPokerCommon.UserBaseInfoNetOrBuilder> 
+          getStUserBaseInfoNetFieldBuilder() {
+        if (stUserBaseInfoNetBuilder_ == null) {
+          stUserBaseInfoNetBuilder_ = new com.google.protobuf.SingleFieldBuilder<
+              com.texaspoker.moment.TexasPokerCommon.UserBaseInfoNet, com.texaspoker.moment.TexasPokerCommon.UserBaseInfoNet.Builder, com.texaspoker.moment.TexasPokerCommon.UserBaseInfoNetOrBuilder>(
+                  getStUserBaseInfoNet(),
+                  getParentForChildren(),
+                  isClean());
+          stUserBaseInfoNet_ = null;
+        }
+        return stUserBaseInfoNetBuilder_;
+      }
+
+      private int bWaitingBuyinConfirmation_ ;
+      /**
+       * <code>optional int32 bWaitingBuyinConfirmation = 4;</code>
+       */
+      public boolean hasBWaitingBuyinConfirmation() {
+        return ((bitField0_ & 0x00000008) == 0x00000008);
+      }
+      /**
+       * <code>optional int32 bWaitingBuyinConfirmation = 4;</code>
+       */
+      public int getBWaitingBuyinConfirmation() {
+        return bWaitingBuyinConfirmation_;
+      }
+      /**
+       * <code>optional int32 bWaitingBuyinConfirmation = 4;</code>
+       */
+      public Builder setBWaitingBuyinConfirmation(int value) {
+        bitField0_ |= 0x00000008;
+        bWaitingBuyinConfirmation_ = value;
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>optional int32 bWaitingBuyinConfirmation = 4;</code>
+       */
+      public Builder clearBWaitingBuyinConfirmation() {
+        bitField0_ = (bitField0_ & ~0x00000008);
+        bWaitingBuyinConfirmation_ = 0;
+        onChanged();
+        return this;
+      }
+
+      private long lBuyinTime_ ;
+      /**
+       * <code>optional int64 lBuyinTime = 5;</code>
+       *
+       * <pre>
+       *发起buyin的时间
+       * </pre>
+       */
+      public boolean hasLBuyinTime() {
+        return ((bitField0_ & 0x00000010) == 0x00000010);
+      }
+      /**
+       * <code>optional int64 lBuyinTime = 5;</code>
+       *
+       * <pre>
+       *发起buyin的时间
+       * </pre>
+       */
+      public long getLBuyinTime() {
+        return lBuyinTime_;
+      }
+      /**
+       * <code>optional int64 lBuyinTime = 5;</code>
+       *
+       * <pre>
+       *发起buyin的时间
+       * </pre>
+       */
+      public Builder setLBuyinTime(long value) {
+        bitField0_ |= 0x00000010;
+        lBuyinTime_ = value;
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>optional int64 lBuyinTime = 5;</code>
+       *
+       * <pre>
+       *发起buyin的时间
+       * </pre>
+       */
+      public Builder clearLBuyinTime() {
+        bitField0_ = (bitField0_ & ~0x00000010);
+        lBuyinTime_ = 0L;
+        onChanged();
+        return this;
+      }
+
+      private long lGameRoomID_ ;
+      /**
+       * <code>optional int64 lGameRoomID = 6;</code>
+       *
+       * <pre>
+       *牌局的id
+       * </pre>
+       */
+      public boolean hasLGameRoomID() {
+        return ((bitField0_ & 0x00000020) == 0x00000020);
+      }
+      /**
+       * <code>optional int64 lGameRoomID = 6;</code>
+       *
+       * <pre>
+       *牌局的id
+       * </pre>
+       */
+      public long getLGameRoomID() {
+        return lGameRoomID_;
+      }
+      /**
+       * <code>optional int64 lGameRoomID = 6;</code>
+       *
+       * <pre>
+       *牌局的id
+       * </pre>
+       */
+      public Builder setLGameRoomID(long value) {
+        bitField0_ |= 0x00000020;
+        lGameRoomID_ = value;
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>optional int64 lGameRoomID = 6;</code>
+       *
+       * <pre>
+       *牌局的id
+       * </pre>
+       */
+      public Builder clearLGameRoomID() {
+        bitField0_ = (bitField0_ & ~0x00000020);
+        lGameRoomID_ = 0L;
+        onChanged();
+        return this;
+      }
+
+      private long lCreditCoin_ ;
+      /**
+       * <code>optional int64 lCreditCoin = 7;</code>
+       *
+       * <pre>
+       *玩家联盟币余额
+       * </pre>
+       */
+      public boolean hasLCreditCoin() {
+        return ((bitField0_ & 0x00000040) == 0x00000040);
+      }
+      /**
+       * <code>optional int64 lCreditCoin = 7;</code>
+       *
+       * <pre>
+       *玩家联盟币余额
+       * </pre>
+       */
+      public long getLCreditCoin() {
+        return lCreditCoin_;
+      }
+      /**
+       * <code>optional int64 lCreditCoin = 7;</code>
+       *
+       * <pre>
+       *玩家联盟币余额
+       * </pre>
+       */
+      public Builder setLCreditCoin(long value) {
+        bitField0_ |= 0x00000040;
+        lCreditCoin_ = value;
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>optional int64 lCreditCoin = 7;</code>
+       *
+       * <pre>
+       *玩家联盟币余额
+       * </pre>
+       */
+      public Builder clearLCreditCoin() {
+        bitField0_ = (bitField0_ & ~0x00000040);
+        lCreditCoin_ = 0L;
+        onChanged();
+        return this;
+      }
+
+      private long lClubID_ ;
+      /**
+       * <code>optional int64 lClubID = 8;</code>
+       *
+       * <pre>
+       *买入俱乐部ID 
+       * </pre>
+       */
+      public boolean hasLClubID() {
+        return ((bitField0_ & 0x00000080) == 0x00000080);
+      }
+      /**
+       * <code>optional int64 lClubID = 8;</code>
+       *
+       * <pre>
+       *买入俱乐部ID 
+       * </pre>
+       */
+      public long getLClubID() {
+        return lClubID_;
+      }
+      /**
+       * <code>optional int64 lClubID = 8;</code>
+       *
+       * <pre>
+       *买入俱乐部ID 
+       * </pre>
+       */
+      public Builder setLClubID(long value) {
+        bitField0_ |= 0x00000080;
+        lClubID_ = value;
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>optional int64 lClubID = 8;</code>
+       *
+       * <pre>
+       *买入俱乐部ID 
+       * </pre>
+       */
+      public Builder clearLClubID() {
+        bitField0_ = (bitField0_ & ~0x00000080);
+        lClubID_ = 0L;
         onChanged();
         return this;
       }
@@ -33386,66 +34366,72 @@ public final class TexasPokerCRBGameService {
       "id\030\001 \001(\003\022\024\n\014lOperateUuid\030\002 \001(\003\022\017\n\007lClubI" +
       "D\030\003 \001(\003\022\021\n\tlLeagueID\030\004 \001(\003\022\017\n\007lRoomID\030\005 " +
       "\001(\003\022\024\n\014lApplyStacts\030\006 \001(\003\022\022\n\nlDelayTime\030" +
-      "\007 \001(\003\022\023\n\013iActionType\030\010 \001(\005\"-\n\031CreditAppl",
-      "yActionResponse\022\020\n\010iErrCode\030\001 \002(\0052\321\021\n\016Cr" +
-      "bGameService\022`\n\021createCrbGameRoom\022$.texa" +
-      "spoker.CreateCrbGameRoomRequest\032%.texasp" +
-      "oker.CreateCrbGameRoomResponse\022]\n\020enterC" +
-      "rbGameRoom\022#.texaspoker.EnterCrbGameRoom" +
-      "Request\032$.texaspoker.EnterCrbGameRoomRes" +
-      "ponse\022c\n\022sitDownCrbGameRoom\022%.texaspoker" +
-      ".SitDownCrbGameRoomRequest\032&.texaspoker." +
-      "SitDownCrbGameRoomResponse\022K\n\010buyBuyIn\022\036" +
-      ".texaspoker.CrbBuyBuyInRequest\032\037.texaspo",
-      "ker.CrbBuyBuyInResponse\022T\n\013buyinAction\022!" +
-      ".texaspoker.CrbBuyinActionRequest\032\".texa" +
-      "spoker.CrbBuyinActionResponse\022c\n\022standUp" +
-      "CrbGameRoom\022%.texaspoker.StandUpCrbGameR" +
-      "oomRequest\032&.texaspoker.StandUpCrbGameRo" +
-      "omResponse\022T\n\rcrbGameAction\022 .texaspoker" +
-      ".CrbGameActionRequest\032!.texaspoker.CrbGa" +
-      "meActionResponse\022]\n\020leaveCrbGameRoom\022#.t" +
-      "exaspoker.LeaveCrbGameRoomRequest\032$.texa" +
-      "spoker.LeaveCrbGameRoomResponse\022Q\n\014start",
-      "CrbGame\022\037.texaspoker.StartCrbGameRequest" +
-      "\032 .texaspoker.StartCrbGameResponse\022Q\n\014pa" +
-      "useCrbGame\022\037.texaspoker.PauseCrbGameRequ" +
-      "est\032 .texaspoker.PauseCrbGameResponse\022T\n" +
-      "\rcancelCrbGame\022 .texaspoker.CancelCrbGam" +
-      "eRequest\032!.texaspoker.CancelCrbGameRespo" +
-      "nse\022o\n\026getCrbGameRoomBaseInfo\022).texaspok" +
-      "er.GetCrbGameRoomBaseInfoRequest\032*.texas" +
-      "poker.GetCrbGameRoomBaseInfoResponse\022H\n\t" +
-      "helloGame\022\034.texaspoker.HelloGameRequest\032",
-      "\035.texaspoker.HelloGameResponse\022c\n\022getCrb" +
-      "GameRoomInfo\022%.texaspoker.GetCrbGameRoom" +
-      "InfoRequest\032&.texaspoker.GetCrbGameRoomI" +
-      "nfoResponse\022c\n\022getCrbStandByUuids\022%.texa" +
-      "spoker.GetCrbStandByUuidsRequest\032&.texas" +
-      "poker.GetCrbStandByUuidsResponse\022Z\n\017useC" +
-      "rbDelayItem\022\".texaspoker.CrbUseDelayItem" +
-      "Request\032#.texaspoker.CrbUseDelayItemResp" +
-      "onse\022K\n\nuseCrbItem\022\035.texaspoker.CrbUseIt" +
-      "emRequest\032\036.texaspoker.CrbUseItemRespons",
-      "e\022Z\n\017forceCrbStandup\022\".texaspoker.ForceC" +
-      "rbStandupRequest\032#.texaspoker.ForceCrbSt" +
-      "andupResponse\022f\n\023kickCrbUserGameRoom\022&.t" +
-      "exaspoker.KickCrbUserGameRoomRequest\032\'.t" +
-      "exaspoker.KickCrbUserGameRoomResponse\022r\n" +
-      "\027setCrbBuyinControlState\022*.texaspoker.Se" +
-      "tCrbBuyinControlStateRequest\032+.texaspoke" +
-      "r.SetCrbBuyinControlStateResponse\022{\n\032get" +
-      "CrbGameRoomBaseInfoList\022-.texaspoker.Get" +
-      "CrbGameRoomBaseInfoListRequest\032..texaspo",
-      "ker.GetCrbGameRoomBaseInfoListResponse\022`" +
-      "\n\021creditApplyAction\022$.texaspoker.CreditA" +
-      "pplyActionRequest\032%.texaspoker.CreditApp" +
-      "lyActionResponse\022Q\n\014clearAllGame\022\037.texas" +
-      "poker.ClearAllGameRequest\032 .texaspoker.C" +
-      "learAllGameResponse\022H\n\tcloseGame\022\034.texas" +
-      "poker.CloseGameRequest\032\035.texaspoker.Clos" +
-      "eGameResponseB4\n\025com.texaspoker.momentB\030" +
-      "TexasPokerCRBGameService\210\001\001"
+      "\007 \001(\003\022\023\n\013iActionType\030\010 \001(\005\"\217\002\n\031CreditApp",
+      "lyActionResponse\022\020\n\010iErrCode\030\001 \002(\005\0226\n\021st" +
+      "CrbGameRoomInfo\030\002 \001(\0132\033.texaspoker.CrbGa" +
+      "meRoomInfo\0226\n\021stUserBaseInfoNet\030\003 \001(\0132\033." +
+      "texaspoker.UserBaseInfoNet\022!\n\031bWaitingBu" +
+      "yinConfirmation\030\004 \001(\005\022\022\n\nlBuyinTime\030\005 \001(" +
+      "\003\022\023\n\013lGameRoomID\030\006 \001(\003\022\023\n\013lCreditCoin\030\007 " +
+      "\001(\003\022\017\n\007lClubID\030\010 \001(\0032\321\021\n\016CrbGameService\022" +
+      "`\n\021createCrbGameRoom\022$.texaspoker.Create" +
+      "CrbGameRoomRequest\032%.texaspoker.CreateCr" +
+      "bGameRoomResponse\022]\n\020enterCrbGameRoom\022#.",
+      "texaspoker.EnterCrbGameRoomRequest\032$.tex" +
+      "aspoker.EnterCrbGameRoomResponse\022c\n\022sitD" +
+      "ownCrbGameRoom\022%.texaspoker.SitDownCrbGa" +
+      "meRoomRequest\032&.texaspoker.SitDownCrbGam" +
+      "eRoomResponse\022K\n\010buyBuyIn\022\036.texaspoker.C" +
+      "rbBuyBuyInRequest\032\037.texaspoker.CrbBuyBuy" +
+      "InResponse\022T\n\013buyinAction\022!.texaspoker.C" +
+      "rbBuyinActionRequest\032\".texaspoker.CrbBuy" +
+      "inActionResponse\022c\n\022standUpCrbGameRoom\022%" +
+      ".texaspoker.StandUpCrbGameRoomRequest\032&.",
+      "texaspoker.StandUpCrbGameRoomResponse\022T\n" +
+      "\rcrbGameAction\022 .texaspoker.CrbGameActio" +
+      "nRequest\032!.texaspoker.CrbGameActionRespo" +
+      "nse\022]\n\020leaveCrbGameRoom\022#.texaspoker.Lea" +
+      "veCrbGameRoomRequest\032$.texaspoker.LeaveC" +
+      "rbGameRoomResponse\022Q\n\014startCrbGame\022\037.tex" +
+      "aspoker.StartCrbGameRequest\032 .texaspoker" +
+      ".StartCrbGameResponse\022Q\n\014pauseCrbGame\022\037." +
+      "texaspoker.PauseCrbGameRequest\032 .texaspo" +
+      "ker.PauseCrbGameResponse\022T\n\rcancelCrbGam",
+      "e\022 .texaspoker.CancelCrbGameRequest\032!.te" +
+      "xaspoker.CancelCrbGameResponse\022o\n\026getCrb" +
+      "GameRoomBaseInfo\022).texaspoker.GetCrbGame" +
+      "RoomBaseInfoRequest\032*.texaspoker.GetCrbG" +
+      "ameRoomBaseInfoResponse\022H\n\thelloGame\022\034.t" +
+      "exaspoker.HelloGameRequest\032\035.texaspoker." +
+      "HelloGameResponse\022c\n\022getCrbGameRoomInfo\022" +
+      "%.texaspoker.GetCrbGameRoomInfoRequest\032&" +
+      ".texaspoker.GetCrbGameRoomInfoResponse\022c" +
+      "\n\022getCrbStandByUuids\022%.texaspoker.GetCrb",
+      "StandByUuidsRequest\032&.texaspoker.GetCrbS" +
+      "tandByUuidsResponse\022Z\n\017useCrbDelayItem\022\"" +
+      ".texaspoker.CrbUseDelayItemRequest\032#.tex" +
+      "aspoker.CrbUseDelayItemResponse\022K\n\nuseCr" +
+      "bItem\022\035.texaspoker.CrbUseItemRequest\032\036.t" +
+      "exaspoker.CrbUseItemResponse\022Z\n\017forceCrb" +
+      "Standup\022\".texaspoker.ForceCrbStandupRequ" +
+      "est\032#.texaspoker.ForceCrbStandupResponse" +
+      "\022f\n\023kickCrbUserGameRoom\022&.texaspoker.Kic" +
+      "kCrbUserGameRoomRequest\032\'.texaspoker.Kic",
+      "kCrbUserGameRoomResponse\022r\n\027setCrbBuyinC" +
+      "ontrolState\022*.texaspoker.SetCrbBuyinCont" +
+      "rolStateRequest\032+.texaspoker.SetCrbBuyin" +
+      "ControlStateResponse\022{\n\032getCrbGameRoomBa" +
+      "seInfoList\022-.texaspoker.GetCrbGameRoomBa" +
+      "seInfoListRequest\032..texaspoker.GetCrbGam" +
+      "eRoomBaseInfoListResponse\022`\n\021creditApply" +
+      "Action\022$.texaspoker.CreditApplyActionReq" +
+      "uest\032%.texaspoker.CreditApplyActionRespo" +
+      "nse\022Q\n\014clearAllGame\022\037.texaspoker.ClearAl",
+      "lGameRequest\032 .texaspoker.ClearAllGameRe" +
+      "sponse\022H\n\tcloseGame\022\034.texaspoker.CloseGa" +
+      "meRequest\032\035.texaspoker.CloseGameResponse" +
+      "B4\n\025com.texaspoker.momentB\030TexasPokerCRB" +
+      "GameService\210\001\001"
     };
     com.google.protobuf.Descriptors.FileDescriptor.InternalDescriptorAssigner assigner =
         new com.google.protobuf.Descriptors.FileDescriptor.    InternalDescriptorAssigner() {
@@ -33749,7 +34735,7 @@ public final class TexasPokerCRBGameService {
     internal_static_texaspoker_CreditApplyActionResponse_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_texaspoker_CreditApplyActionResponse_descriptor,
-        new java.lang.String[] { "IErrCode", });
+        new java.lang.String[] { "IErrCode", "StCrbGameRoomInfo", "StUserBaseInfoNet", "BWaitingBuyinConfirmation", "LBuyinTime", "LGameRoomID", "LCreditCoin", "LClubID", });
     com.texaspoker.moment.TexasPokerCommon.getDescriptor();
     com.texaspoker.moment.TexasPokerCRB.getDescriptor();
     com.texaspoker.moment.TexasPoker.getDescriptor();
