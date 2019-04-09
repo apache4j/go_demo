@@ -666,6 +666,7 @@ message ApplayCreditMsg{
     optional string sApplicantIcon=16;                           //申请人头像
     required int64 lMsgID=17;                                    //消息ID，唯一主键
     optional int64 lGameRoomID = 18;                             //当是游戏内申请时，附带房间ID
+    optional int32 iGameType = 19 ;                              //对应GAME_ROOM_TYPE 
 };
 
 // 拉取联盟币请求记录
