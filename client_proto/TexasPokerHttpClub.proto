@@ -627,6 +627,15 @@ message CSUserApplyLeagueCreditCoin{
 message SCUserApplyLeagueCreditCoinRsp {
     required ERROR_CODE_TYPE eErrCode = 1;                   // 错误码
     optional ClubUserCrditInfo stClubUserCrditInfo= 2;       // 玩家联盟币信息
+
+    optional GameRoomInfo stGameRoomInfo=3;                         //房间的信息
+    optional CrbGameRoomInfo stCrbGameRoomInfo =4;
+    optional UserBaseInfoNet stUserBaseInfoNet = 5;                 //返回最新数据信息
+    optional int32 bWaitingBuyinConfirmation = 6;
+    optional int64 lBuyinTime = 7;                                  //发起buyin的时间
+    optional int64 lGameRoomID=8;                                   //牌局的id
+    optional int64 lCreditCoin=9;                                   //玩家联盟币余额
+    optional int64 lClubID=10;                                       //买入俱乐部ID
 }
 
 //申请联盟币类型

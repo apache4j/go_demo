@@ -322,7 +322,15 @@ message CreditApplyActionRequest{
     optional int32 iActionType = 8;                                           //1 申请 2 同意 3拒绝
 }
 message CreditApplyActionResponse{
-    required int32 iErrCode=1;  
+    required int32 iErrCode=1; 
+
+    optional CrbGameRoomInfo stCrbGameRoomInfo =2;
+    optional UserBaseInfoNet stUserBaseInfoNet = 3;                 //返回最新数据信息
+    optional int32 bWaitingBuyinConfirmation = 4;
+    optional int64 lBuyinTime = 5;                                  //发起buyin的时间
+    optional int64 lGameRoomID=6;                                   //牌局的id
+    optional int64 lCreditCoin=7;                                   //玩家联盟币余额
+    optional int64 lClubID=8;                                       //买入俱乐部ID 
 }
 
 

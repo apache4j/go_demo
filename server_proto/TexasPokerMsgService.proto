@@ -387,6 +387,15 @@ message BuyInCreditRoomRequest{
 };
 message BuyInCreditRoomResponse{
     required int32 iErrorCode = 1;                    //内部唯一标识，未注册填0
+
+    optional GameRoomInfo stGameRoomInfo=2;                         //房间的信息
+    optional CrbGameRoomInfo stCrbGameRoomInfo =3;
+    optional UserBaseInfoNet stUserBaseInfoNet = 4;                 //返回最新数据信息
+    optional int32 bWaitingBuyinConfirmation = 5;
+    optional int64 lBuyinTime = 6;                                  //发起buyin的时间
+    optional int64 lGameRoomID=7;                                   //牌局的id
+    optional int64 lCreditCoin=8;                                   //玩家联盟币余额
+    optional int64 lClubID=9;                                       //买入俱乐部ID
 };
 
 
