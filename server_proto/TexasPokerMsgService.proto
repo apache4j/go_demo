@@ -380,7 +380,9 @@ message BuyInCreditRoomRequest{
     required int64 lStacks=3;
     optional int64 lClubID=4;                         //买入的人所在的俱乐部
     optional int64 lOperateUuid=5;                    //操作人id
-    optional int32 iType = 6;                         //类型                      
+    optional int32 iType = 6;                         //类型      
+    optional int64 lDelayTime = 7;                    //等待时间
+    optional int32 iActionType = 8;                   //1 申请 2 同意 3拒绝                
 
 };
 message BuyInCreditRoomResponse{
