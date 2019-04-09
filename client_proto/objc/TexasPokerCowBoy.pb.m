@@ -39,6 +39,33 @@ BOOL CARD_TYPEIsValidValue(CARD_TYPE value) {
       return NO;
   }
 }
+NSString *NSStringFromCARD_TYPE(CARD_TYPE value) {
+  switch (value) {
+    case CARD_TYPECardTypeHighCard:
+      return @"CARD_TYPECardTypeHighCard";
+    case CARD_TYPECardTypeOnePair:
+      return @"CARD_TYPECardTypeOnePair";
+    case CARD_TYPECardTypeTwoPair:
+      return @"CARD_TYPECardTypeTwoPair";
+    case CARD_TYPECardTypeThreeOfAKind:
+      return @"CARD_TYPECardTypeThreeOfAKind";
+    case CARD_TYPECardTypeStraight:
+      return @"CARD_TYPECardTypeStraight";
+    case CARD_TYPECardTypeFlush:
+      return @"CARD_TYPECardTypeFlush";
+    case CARD_TYPECardTypeFullHouse:
+      return @"CARD_TYPECardTypeFullHouse";
+    case CARD_TYPECardTypeFourOfAKind:
+      return @"CARD_TYPECardTypeFourOfAKind";
+    case CARD_TYPECardTypeStraightFlush:
+      return @"CARD_TYPECardTypeStraightFlush";
+    case CARD_TYPECardTypeRoyalFlush:
+      return @"CARD_TYPECardTypeRoyalFlush";
+    default:
+      return nil;
+  }
+}
+
 BOOL HAND_CARD_TYPEIsValidValue(HAND_CARD_TYPE value) {
   switch (value) {
     case HAND_CARD_TYPEHandCardTypeFlush:
@@ -51,6 +78,23 @@ BOOL HAND_CARD_TYPEIsValidValue(HAND_CARD_TYPE value) {
       return NO;
   }
 }
+NSString *NSStringFromHAND_CARD_TYPE(HAND_CARD_TYPE value) {
+  switch (value) {
+    case HAND_CARD_TYPEHandCardTypeFlush:
+      return @"HAND_CARD_TYPEHandCardTypeFlush";
+    case HAND_CARD_TYPEHandCardTypeStraight:
+      return @"HAND_CARD_TYPEHandCardTypeStraight";
+    case HAND_CARD_TYPEHandCardTypePair:
+      return @"HAND_CARD_TYPEHandCardTypePair";
+    case HAND_CARD_TYPEHandCardTypeFlushStraight:
+      return @"HAND_CARD_TYPEHandCardTypeFlushStraight";
+    case HAND_CARD_TYPEHandCardTypePairAce:
+      return @"HAND_CARD_TYPEHandCardTypePairAce";
+    default:
+      return nil;
+  }
+}
+
 BOOL GAME_STATEIsValidValue(GAME_STATE value) {
   switch (value) {
     case GAME_STATEGameStateWait:
@@ -76,6 +120,49 @@ BOOL GAME_STATEIsValidValue(GAME_STATE value) {
       return NO;
   }
 }
+NSString *NSStringFromGAME_STATE(GAME_STATE value) {
+  switch (value) {
+    case GAME_STATEGameStateWait:
+      return @"GAME_STATEGameStateWait";
+    case GAME_STATEGameStateGamestart:
+      return @"GAME_STATEGameStateGamestart";
+    case GAME_STATEGameStatePreflop:
+      return @"GAME_STATEGameStatePreflop";
+    case GAME_STATEGameStateFlop:
+      return @"GAME_STATEGameStateFlop";
+    case GAME_STATEGameStateTurn:
+      return @"GAME_STATEGameStateTurn";
+    case GAME_STATEGameStateRiver:
+      return @"GAME_STATEGameStateRiver";
+    case GAME_STATEGameStateResult:
+      return @"GAME_STATEGameStateResult";
+    case GAME_STATEGameStateShowcard:
+      return @"GAME_STATEGameStateShowcard";
+    case GAME_STATEGameStateOver:
+      return @"GAME_STATEGameStateOver";
+    case GAME_STATEGameStateGameprepare:
+      return @"GAME_STATEGameStateGameprepare";
+    case GAME_STATEGameStateAnte:
+      return @"GAME_STATEGameStateAnte";
+    case GAME_STATEGameStateFlopOne:
+      return @"GAME_STATEGameStateFlopOne";
+    case GAME_STATEGameStateFlopTwo:
+      return @"GAME_STATEGameStateFlopTwo";
+    case GAME_STATEGameStateFlopThree:
+      return @"GAME_STATEGameStateFlopThree";
+    case GAME_STATEGameStateCallBank:
+      return @"GAME_STATEGameStateCallBank";
+    case GAME_STATEGameStateBankWait:
+      return @"GAME_STATEGameStateBankWait";
+    case GAME_STATEGameStateBetting:
+      return @"GAME_STATEGameStateBetting";
+    case GAME_STATEGameStateBankRefillChips:
+      return @"GAME_STATEGameStateBankRefillChips";
+    default:
+      return nil;
+  }
+}
+
 BOOL WIN_STATEIsValidValue(WIN_STATE value) {
   switch (value) {
     case WIN_STATEDeuce:
@@ -86,6 +173,19 @@ BOOL WIN_STATEIsValidValue(WIN_STATE value) {
       return NO;
   }
 }
+NSString *NSStringFromWIN_STATE(WIN_STATE value) {
+  switch (value) {
+    case WIN_STATEDeuce:
+      return @"WIN_STATEDeuce";
+    case WIN_STATECowBoyWin:
+      return @"WIN_STATECowBoyWin";
+    case WIN_STATECowWin:
+      return @"WIN_STATECowWin";
+    default:
+      return nil;
+  }
+}
+
 @interface CowBoyQuickGameRoomInfo ()
 @property (strong) CowBoyGameRoomBaseInfo* stCowBoyGameRoomBaseInfo;
 @property (strong) NSString* sCryptCode;
@@ -97,25 +197,25 @@ BOOL WIN_STATEIsValidValue(WIN_STATE value) {
 - (BOOL) hasStCowBoyGameRoomBaseInfo {
   return !!hasStCowBoyGameRoomBaseInfo_;
 }
-- (void) setHasStCowBoyGameRoomBaseInfo:(BOOL) value_ {
-  hasStCowBoyGameRoomBaseInfo_ = !!value_;
+- (void) setHasStCowBoyGameRoomBaseInfo:(BOOL) _value_ {
+  hasStCowBoyGameRoomBaseInfo_ = !!_value_;
 }
 @synthesize stCowBoyGameRoomBaseInfo;
 - (BOOL) hasSCryptCode {
   return !!hasSCryptCode_;
 }
-- (void) setHasSCryptCode:(BOOL) value_ {
-  hasSCryptCode_ = !!value_;
+- (void) setHasSCryptCode:(BOOL) _value_ {
+  hasSCryptCode_ = !!_value_;
 }
 @synthesize sCryptCode;
 - (BOOL) hasEQuickGameRoomStatus {
   return !!hasEQuickGameRoomStatus_;
 }
-- (void) setHasEQuickGameRoomStatus:(BOOL) value_ {
-  hasEQuickGameRoomStatus_ = !!value_;
+- (void) setHasEQuickGameRoomStatus:(BOOL) _value_ {
+  hasEQuickGameRoomStatus_ = !!_value_;
 }
 @synthesize eQuickGameRoomStatus;
-- (id) init {
+- (instancetype) init {
   if ((self = [super init])) {
     self.stCowBoyGameRoomBaseInfo = [CowBoyGameRoomBaseInfo defaultInstance];
     self.sCryptCode = @"";
@@ -129,10 +229,10 @@ static CowBoyQuickGameRoomInfo* defaultCowBoyQuickGameRoomInfoInstance = nil;
     defaultCowBoyQuickGameRoomInfoInstance = [[CowBoyQuickGameRoomInfo alloc] init];
   }
 }
-+ (CowBoyQuickGameRoomInfo*) defaultInstance {
++ (instancetype) defaultInstance {
   return defaultCowBoyQuickGameRoomInfoInstance;
 }
-- (CowBoyQuickGameRoomInfo*) defaultInstance {
+- (instancetype) defaultInstance {
   return defaultCowBoyQuickGameRoomInfoInstance;
 }
 - (BOOL) isInitialized {
@@ -217,9 +317,23 @@ static CowBoyQuickGameRoomInfo* defaultCowBoyQuickGameRoomInfoInstance = nil;
     [output appendFormat:@"%@%@: %@\n", indent, @"sCryptCode", self.sCryptCode];
   }
   if (self.hasEQuickGameRoomStatus) {
-    [output appendFormat:@"%@%@: %d\n", indent, @"eQuickGameRoomStatus", self.eQuickGameRoomStatus];
+    [output appendFormat:@"%@%@: %@\n", indent, @"eQuickGameRoomStatus", NSStringFromQUICK_GAME_ROOM_STATUS(self.eQuickGameRoomStatus)];
   }
   [self.unknownFields writeDescriptionTo:output withIndent:indent];
+}
+- (void) storeInDictionary:(NSMutableDictionary *)dictionary {
+  if (self.hasStCowBoyGameRoomBaseInfo) {
+   NSMutableDictionary *messageDictionary = [NSMutableDictionary dictionary]; 
+   [self.stCowBoyGameRoomBaseInfo storeInDictionary:messageDictionary];
+   [dictionary setObject:[NSDictionary dictionaryWithDictionary:messageDictionary] forKey:@"stCowBoyGameRoomBaseInfo"];
+  }
+  if (self.hasSCryptCode) {
+    [dictionary setObject: self.sCryptCode forKey: @"sCryptCode"];
+  }
+  if (self.hasEQuickGameRoomStatus) {
+    [dictionary setObject: @(self.eQuickGameRoomStatus) forKey: @"eQuickGameRoomStatus"];
+  }
+  [self.unknownFields storeInDictionary:dictionary];
 }
 - (BOOL) isEqual:(id)other {
   if (other == self) {
@@ -255,26 +369,26 @@ static CowBoyQuickGameRoomInfo* defaultCowBoyQuickGameRoomInfoInstance = nil;
 @end
 
 @interface CowBoyQuickGameRoomInfoBuilder()
-@property (strong) CowBoyQuickGameRoomInfo* result;
+@property (strong) CowBoyQuickGameRoomInfo* resultCowBoyQuickGameRoomInfo;
 @end
 
 @implementation CowBoyQuickGameRoomInfoBuilder
-@synthesize result;
-- (id) init {
+@synthesize resultCowBoyQuickGameRoomInfo;
+- (instancetype) init {
   if ((self = [super init])) {
-    self.result = [[CowBoyQuickGameRoomInfo alloc] init];
+    self.resultCowBoyQuickGameRoomInfo = [[CowBoyQuickGameRoomInfo alloc] init];
   }
   return self;
 }
 - (PBGeneratedMessage*) internalGetResult {
-  return result;
+  return resultCowBoyQuickGameRoomInfo;
 }
 - (CowBoyQuickGameRoomInfoBuilder*) clear {
-  self.result = [[CowBoyQuickGameRoomInfo alloc] init];
+  self.resultCowBoyQuickGameRoomInfo = [[CowBoyQuickGameRoomInfo alloc] init];
   return self;
 }
 - (CowBoyQuickGameRoomInfoBuilder*) clone {
-  return [CowBoyQuickGameRoomInfo builderWithPrototype:result];
+  return [CowBoyQuickGameRoomInfo builderWithPrototype:resultCowBoyQuickGameRoomInfo];
 }
 - (CowBoyQuickGameRoomInfo*) defaultInstance {
   return [CowBoyQuickGameRoomInfo defaultInstance];
@@ -284,8 +398,8 @@ static CowBoyQuickGameRoomInfo* defaultCowBoyQuickGameRoomInfoInstance = nil;
   return [self buildPartial];
 }
 - (CowBoyQuickGameRoomInfo*) buildPartial {
-  CowBoyQuickGameRoomInfo* returnMe = result;
-  self.result = nil;
+  CowBoyQuickGameRoomInfo* returnMe = resultCowBoyQuickGameRoomInfo;
+  self.resultCowBoyQuickGameRoomInfo = nil;
   return returnMe;
 }
 - (CowBoyQuickGameRoomInfoBuilder*) mergeFrom:(CowBoyQuickGameRoomInfo*) other {
@@ -348,72 +462,72 @@ static CowBoyQuickGameRoomInfo* defaultCowBoyQuickGameRoomInfoInstance = nil;
   }
 }
 - (BOOL) hasStCowBoyGameRoomBaseInfo {
-  return result.hasStCowBoyGameRoomBaseInfo;
+  return resultCowBoyQuickGameRoomInfo.hasStCowBoyGameRoomBaseInfo;
 }
 - (CowBoyGameRoomBaseInfo*) stCowBoyGameRoomBaseInfo {
-  return result.stCowBoyGameRoomBaseInfo;
+  return resultCowBoyQuickGameRoomInfo.stCowBoyGameRoomBaseInfo;
 }
 - (CowBoyQuickGameRoomInfoBuilder*) setStCowBoyGameRoomBaseInfo:(CowBoyGameRoomBaseInfo*) value {
-  result.hasStCowBoyGameRoomBaseInfo = YES;
-  result.stCowBoyGameRoomBaseInfo = value;
+  resultCowBoyQuickGameRoomInfo.hasStCowBoyGameRoomBaseInfo = YES;
+  resultCowBoyQuickGameRoomInfo.stCowBoyGameRoomBaseInfo = value;
   return self;
 }
 - (CowBoyQuickGameRoomInfoBuilder*) setStCowBoyGameRoomBaseInfoBuilder:(CowBoyGameRoomBaseInfoBuilder*) builderForValue {
   return [self setStCowBoyGameRoomBaseInfo:[builderForValue build]];
 }
 - (CowBoyQuickGameRoomInfoBuilder*) mergeStCowBoyGameRoomBaseInfo:(CowBoyGameRoomBaseInfo*) value {
-  if (result.hasStCowBoyGameRoomBaseInfo &&
-      result.stCowBoyGameRoomBaseInfo != [CowBoyGameRoomBaseInfo defaultInstance]) {
-    result.stCowBoyGameRoomBaseInfo =
-      [[[CowBoyGameRoomBaseInfo builderWithPrototype:result.stCowBoyGameRoomBaseInfo] mergeFrom:value] buildPartial];
+  if (resultCowBoyQuickGameRoomInfo.hasStCowBoyGameRoomBaseInfo &&
+      resultCowBoyQuickGameRoomInfo.stCowBoyGameRoomBaseInfo != [CowBoyGameRoomBaseInfo defaultInstance]) {
+    resultCowBoyQuickGameRoomInfo.stCowBoyGameRoomBaseInfo =
+      [[[CowBoyGameRoomBaseInfo builderWithPrototype:resultCowBoyQuickGameRoomInfo.stCowBoyGameRoomBaseInfo] mergeFrom:value] buildPartial];
   } else {
-    result.stCowBoyGameRoomBaseInfo = value;
+    resultCowBoyQuickGameRoomInfo.stCowBoyGameRoomBaseInfo = value;
   }
-  result.hasStCowBoyGameRoomBaseInfo = YES;
+  resultCowBoyQuickGameRoomInfo.hasStCowBoyGameRoomBaseInfo = YES;
   return self;
 }
 - (CowBoyQuickGameRoomInfoBuilder*) clearStCowBoyGameRoomBaseInfo {
-  result.hasStCowBoyGameRoomBaseInfo = NO;
-  result.stCowBoyGameRoomBaseInfo = [CowBoyGameRoomBaseInfo defaultInstance];
+  resultCowBoyQuickGameRoomInfo.hasStCowBoyGameRoomBaseInfo = NO;
+  resultCowBoyQuickGameRoomInfo.stCowBoyGameRoomBaseInfo = [CowBoyGameRoomBaseInfo defaultInstance];
   return self;
 }
 - (BOOL) hasSCryptCode {
-  return result.hasSCryptCode;
+  return resultCowBoyQuickGameRoomInfo.hasSCryptCode;
 }
 - (NSString*) sCryptCode {
-  return result.sCryptCode;
+  return resultCowBoyQuickGameRoomInfo.sCryptCode;
 }
 - (CowBoyQuickGameRoomInfoBuilder*) setSCryptCode:(NSString*) value {
-  result.hasSCryptCode = YES;
-  result.sCryptCode = value;
+  resultCowBoyQuickGameRoomInfo.hasSCryptCode = YES;
+  resultCowBoyQuickGameRoomInfo.sCryptCode = value;
   return self;
 }
 - (CowBoyQuickGameRoomInfoBuilder*) clearSCryptCode {
-  result.hasSCryptCode = NO;
-  result.sCryptCode = @"";
+  resultCowBoyQuickGameRoomInfo.hasSCryptCode = NO;
+  resultCowBoyQuickGameRoomInfo.sCryptCode = @"";
   return self;
 }
 - (BOOL) hasEQuickGameRoomStatus {
-  return result.hasEQuickGameRoomStatus;
+  return resultCowBoyQuickGameRoomInfo.hasEQuickGameRoomStatus;
 }
 - (QUICK_GAME_ROOM_STATUS) eQuickGameRoomStatus {
-  return result.eQuickGameRoomStatus;
+  return resultCowBoyQuickGameRoomInfo.eQuickGameRoomStatus;
 }
 - (CowBoyQuickGameRoomInfoBuilder*) setEQuickGameRoomStatus:(QUICK_GAME_ROOM_STATUS) value {
-  result.hasEQuickGameRoomStatus = YES;
-  result.eQuickGameRoomStatus = value;
+  resultCowBoyQuickGameRoomInfo.hasEQuickGameRoomStatus = YES;
+  resultCowBoyQuickGameRoomInfo.eQuickGameRoomStatus = value;
   return self;
 }
 - (CowBoyQuickGameRoomInfoBuilder*) clearEQuickGameRoomStatus {
-  result.hasEQuickGameRoomStatus = NO;
-  result.eQuickGameRoomStatus = QUICK_GAME_ROOM_STATUSQuickGameRoomNotstart;
+  resultCowBoyQuickGameRoomInfo.hasEQuickGameRoomStatus = NO;
+  resultCowBoyQuickGameRoomInfo.eQuickGameRoomStatus = QUICK_GAME_ROOM_STATUSQuickGameRoomNotstart;
   return self;
 }
 @end
 
 @interface CowBoyGameRoomInfo ()
 @property (strong) CowBoyGameRoomBaseInfo* stCowBoyGameRoomBaseInfo;
-@property (strong) NSMutableArray * vCowBoyUserGameInfoNetArray;
+@property (strong) NSMutableArray<CowBoyUserGameInfoNet*> * vCowBoyUserGameInfoNetArray;
 @property (strong) PBAppendableArray * vStandByUuidArray;
 @property GAME_STATE eGameState;
 @property (strong) PBAppendableArray * vTableCardsArray;
@@ -427,7 +541,7 @@ static CowBoyQuickGameRoomInfo* defaultCowBoyQuickGameRoomInfoInstance = nil;
 @property SInt32 isRoomStateChange;
 @property SInt32 isBoom;
 @property (strong) CowBoyUserGameInfoNet* stSelfCowBoyUserGameInfoNet;
-@property (strong) NSMutableArray * vLastTenCowBoyHandResultInfoArray;
+@property (strong) NSMutableArray<CowBoyHandResultInfo*> * vLastTenCowBoyHandResultInfoArray;
 @end
 
 @implementation CowBoyGameRoomInfo
@@ -435,8 +549,8 @@ static CowBoyQuickGameRoomInfo* defaultCowBoyQuickGameRoomInfoInstance = nil;
 - (BOOL) hasStCowBoyGameRoomBaseInfo {
   return !!hasStCowBoyGameRoomBaseInfo_;
 }
-- (void) setHasStCowBoyGameRoomBaseInfo:(BOOL) value_ {
-  hasStCowBoyGameRoomBaseInfo_ = !!value_;
+- (void) setHasStCowBoyGameRoomBaseInfo:(BOOL) _value_ {
+  hasStCowBoyGameRoomBaseInfo_ = !!_value_;
 }
 @synthesize stCowBoyGameRoomBaseInfo;
 @synthesize vCowBoyUserGameInfoNetArray;
@@ -446,8 +560,8 @@ static CowBoyQuickGameRoomInfo* defaultCowBoyQuickGameRoomInfoInstance = nil;
 - (BOOL) hasEGameState {
   return !!hasEGameState_;
 }
-- (void) setHasEGameState:(BOOL) value_ {
-  hasEGameState_ = !!value_;
+- (void) setHasEGameState:(BOOL) _value_ {
+  hasEGameState_ = !!_value_;
 }
 @synthesize eGameState;
 @synthesize vTableCardsArray;
@@ -459,22 +573,22 @@ static CowBoyQuickGameRoomInfo* defaultCowBoyQuickGameRoomInfoInstance = nil;
 - (BOOL) hasIHandId {
   return !!hasIHandId_;
 }
-- (void) setHasIHandId:(BOOL) value_ {
-  hasIHandId_ = !!value_;
+- (void) setHasIHandId:(BOOL) _value_ {
+  hasIHandId_ = !!_value_;
 }
 @synthesize iHandId;
 - (BOOL) hasStCowBoyBankInfo {
   return !!hasStCowBoyBankInfo_;
 }
-- (void) setHasStCowBoyBankInfo:(BOOL) value_ {
-  hasStCowBoyBankInfo_ = !!value_;
+- (void) setHasStCowBoyBankInfo:(BOOL) _value_ {
+  hasStCowBoyBankInfo_ = !!_value_;
 }
 @synthesize stCowBoyBankInfo;
 - (BOOL) hasLBetStartTime {
   return !!hasLBetStartTime_;
 }
-- (void) setHasLBetStartTime:(BOOL) value_ {
-  hasLBetStartTime_ = !!value_;
+- (void) setHasLBetStartTime:(BOOL) _value_ {
+  hasLBetStartTime_ = !!_value_;
 }
 @synthesize lBetStartTime;
 @synthesize vWinBetPositionArray;
@@ -482,34 +596,34 @@ static CowBoyQuickGameRoomInfo* defaultCowBoyQuickGameRoomInfoInstance = nil;
 - (BOOL) hasStCowBoyBetInfos {
   return !!hasStCowBoyBetInfos_;
 }
-- (void) setHasStCowBoyBetInfos:(BOOL) value_ {
-  hasStCowBoyBetInfos_ = !!value_;
+- (void) setHasStCowBoyBetInfos:(BOOL) _value_ {
+  hasStCowBoyBetInfos_ = !!_value_;
 }
 @synthesize stCowBoyBetInfos;
 - (BOOL) hasIsRoomStateChange {
   return !!hasIsRoomStateChange_;
 }
-- (void) setHasIsRoomStateChange:(BOOL) value_ {
-  hasIsRoomStateChange_ = !!value_;
+- (void) setHasIsRoomStateChange:(BOOL) _value_ {
+  hasIsRoomStateChange_ = !!_value_;
 }
 @synthesize isRoomStateChange;
 - (BOOL) hasIsBoom {
   return !!hasIsBoom_;
 }
-- (void) setHasIsBoom:(BOOL) value_ {
-  hasIsBoom_ = !!value_;
+- (void) setHasIsBoom:(BOOL) _value_ {
+  hasIsBoom_ = !!_value_;
 }
 @synthesize isBoom;
 - (BOOL) hasStSelfCowBoyUserGameInfoNet {
   return !!hasStSelfCowBoyUserGameInfoNet_;
 }
-- (void) setHasStSelfCowBoyUserGameInfoNet:(BOOL) value_ {
-  hasStSelfCowBoyUserGameInfoNet_ = !!value_;
+- (void) setHasStSelfCowBoyUserGameInfoNet:(BOOL) _value_ {
+  hasStSelfCowBoyUserGameInfoNet_ = !!_value_;
 }
 @synthesize stSelfCowBoyUserGameInfoNet;
 @synthesize vLastTenCowBoyHandResultInfoArray;
 @dynamic vLastTenCowBoyHandResultInfo;
-- (id) init {
+- (instancetype) init {
   if ((self = [super init])) {
     self.stCowBoyGameRoomBaseInfo = [CowBoyGameRoomBaseInfo defaultInstance];
     self.eGameState = GAME_STATEGameStateWait;
@@ -529,13 +643,13 @@ static CowBoyGameRoomInfo* defaultCowBoyGameRoomInfoInstance = nil;
     defaultCowBoyGameRoomInfoInstance = [[CowBoyGameRoomInfo alloc] init];
   }
 }
-+ (CowBoyGameRoomInfo*) defaultInstance {
++ (instancetype) defaultInstance {
   return defaultCowBoyGameRoomInfoInstance;
 }
-- (CowBoyGameRoomInfo*) defaultInstance {
+- (instancetype) defaultInstance {
   return defaultCowBoyGameRoomInfoInstance;
 }
-- (NSArray *)vCowBoyUserGameInfoNet {
+- (NSArray<CowBoyUserGameInfoNet*> *)vCowBoyUserGameInfoNet {
   return vCowBoyUserGameInfoNetArray;
 }
 - (CowBoyUserGameInfoNet*)vCowBoyUserGameInfoNetAtIndex:(NSUInteger)index {
@@ -571,7 +685,7 @@ static CowBoyGameRoomInfo* defaultCowBoyGameRoomInfoInstance = nil;
 - (BET_POSITION)vWinBetPositionAtIndex:(NSUInteger)index {
   return (BET_POSITION)[vWinBetPositionArray enumAtIndex:index];
 }
-- (NSArray *)vLastTenCowBoyHandResultInfo {
+- (NSArray<CowBoyHandResultInfo*> *)vLastTenCowBoyHandResultInfo {
   return vLastTenCowBoyHandResultInfoArray;
 }
 - (CowBoyHandResultInfo*)vLastTenCowBoyHandResultInfoAtIndex:(NSUInteger)index {
@@ -826,7 +940,7 @@ static CowBoyGameRoomInfo* defaultCowBoyGameRoomInfoInstance = nil;
     [output appendFormat:@"%@%@: %@\n", indent, @"vStandByUuid", obj];
   }];
   if (self.hasEGameState) {
-    [output appendFormat:@"%@%@: %d\n", indent, @"eGameState", self.eGameState];
+    [output appendFormat:@"%@%@: %@\n", indent, @"eGameState", NSStringFromGAME_STATE(self.eGameState)];
   }
   [self.vTableCardsArray enumerateObjectsUsingBlock:^(id obj, NSUInteger idx, BOOL *stop) {
     [output appendFormat:@"%@%@: %@\n", indent, @"vTableCards", obj];
@@ -850,7 +964,7 @@ static CowBoyGameRoomInfo* defaultCowBoyGameRoomInfoInstance = nil;
     [output appendFormat:@"%@%@: %@\n", indent, @"lBetStartTime", [NSNumber numberWithLongLong:self.lBetStartTime]];
   }
   [self.vWinBetPositionArray enumerateObjectsUsingBlock:^(id element, NSUInteger idx, BOOL *stop) {
-    [output appendFormat:@"%@%@: %@\n", indent, @"vWinBetPosition", element];
+    [output appendFormat:@"%@%@: %@\n", indent, @"vWinBetPosition", NSStringFromBET_POSITION([(NSNumber *)element intValue])];
   }];
   if (self.hasStCowBoyBetInfos) {
     [output appendFormat:@"%@%@ {\n", indent, @"stCowBoyBetInfos"];
@@ -877,6 +991,87 @@ static CowBoyGameRoomInfo* defaultCowBoyGameRoomInfoInstance = nil;
     [output appendFormat:@"%@}\n", indent];
   }];
   [self.unknownFields writeDescriptionTo:output withIndent:indent];
+}
+- (void) storeInDictionary:(NSMutableDictionary *)dictionary {
+  if (self.hasStCowBoyGameRoomBaseInfo) {
+   NSMutableDictionary *messageDictionary = [NSMutableDictionary dictionary]; 
+   [self.stCowBoyGameRoomBaseInfo storeInDictionary:messageDictionary];
+   [dictionary setObject:[NSDictionary dictionaryWithDictionary:messageDictionary] forKey:@"stCowBoyGameRoomBaseInfo"];
+  }
+  for (CowBoyUserGameInfoNet* element in self.vCowBoyUserGameInfoNetArray) {
+    NSMutableDictionary *elementDictionary = [NSMutableDictionary dictionary];
+    [element storeInDictionary:elementDictionary];
+    [dictionary setObject:[NSDictionary dictionaryWithDictionary:elementDictionary] forKey:@"vCowBoyUserGameInfoNet"];
+  }
+  NSMutableArray * vStandByUuidArrayArray = [NSMutableArray new];
+  NSUInteger vStandByUuidArrayCount=self.vStandByUuidArray.count;
+  for(int i=0;i<vStandByUuidArrayCount;i++){
+    [vStandByUuidArrayArray addObject: @([self.vStandByUuidArray int64AtIndex:i])];
+  }
+  [dictionary setObject: vStandByUuidArrayArray forKey: @"vStandByUuid"];
+  if (self.hasEGameState) {
+    [dictionary setObject: @(self.eGameState) forKey: @"eGameState"];
+  }
+  NSMutableArray * vTableCardsArrayArray = [NSMutableArray new];
+  NSUInteger vTableCardsArrayCount=self.vTableCardsArray.count;
+  for(int i=0;i<vTableCardsArrayCount;i++){
+    [vTableCardsArrayArray addObject: @([self.vTableCardsArray int32AtIndex:i])];
+  }
+  [dictionary setObject: vTableCardsArrayArray forKey: @"vTableCards"];
+  NSMutableArray * vCowBoyCardsArrayArray = [NSMutableArray new];
+  NSUInteger vCowBoyCardsArrayCount=self.vCowBoyCardsArray.count;
+  for(int i=0;i<vCowBoyCardsArrayCount;i++){
+    [vCowBoyCardsArrayArray addObject: @([self.vCowBoyCardsArray int32AtIndex:i])];
+  }
+  [dictionary setObject: vCowBoyCardsArrayArray forKey: @"vCowBoyCards"];
+  NSMutableArray * vCowCardsArrayArray = [NSMutableArray new];
+  NSUInteger vCowCardsArrayCount=self.vCowCardsArray.count;
+  for(int i=0;i<vCowCardsArrayCount;i++){
+    [vCowCardsArrayArray addObject: @([self.vCowCardsArray int32AtIndex:i])];
+  }
+  [dictionary setObject: vCowCardsArrayArray forKey: @"vCowCards"];
+  if (self.hasIHandId) {
+    [dictionary setObject: [NSNumber numberWithInteger:self.iHandId] forKey: @"iHandId"];
+  }
+  if (self.hasStCowBoyBankInfo) {
+   NSMutableDictionary *messageDictionary = [NSMutableDictionary dictionary]; 
+   [self.stCowBoyBankInfo storeInDictionary:messageDictionary];
+   [dictionary setObject:[NSDictionary dictionaryWithDictionary:messageDictionary] forKey:@"stCowBoyBankInfo"];
+  }
+  if (self.hasLBetStartTime) {
+    [dictionary setObject: [NSNumber numberWithLongLong:self.lBetStartTime] forKey: @"lBetStartTime"];
+  }
+  const NSUInteger vWinBetPositionArrayCount = self.vWinBetPositionArray.count;
+  if (vWinBetPositionArrayCount > 0) {
+    const BET_POSITION *vWinBetPositionArrayValues = (const BET_POSITION *)self.vWinBetPositionArray.data;
+    NSMutableArray * vWinBetPositionArrayArray = [NSMutableArray new];
+    for (NSUInteger i = 0; i < vWinBetPositionArrayCount; ++i) {
+      [vWinBetPositionArrayArray addObject: @(vWinBetPositionArrayValues[i])];
+    }
+    [dictionary setObject: vWinBetPositionArrayArray forKey: @"vWinBetPosition"];
+  }
+  if (self.hasStCowBoyBetInfos) {
+   NSMutableDictionary *messageDictionary = [NSMutableDictionary dictionary]; 
+   [self.stCowBoyBetInfos storeInDictionary:messageDictionary];
+   [dictionary setObject:[NSDictionary dictionaryWithDictionary:messageDictionary] forKey:@"stCowBoyBetInfos"];
+  }
+  if (self.hasIsRoomStateChange) {
+    [dictionary setObject: [NSNumber numberWithInteger:self.isRoomStateChange] forKey: @"isRoomStateChange"];
+  }
+  if (self.hasIsBoom) {
+    [dictionary setObject: [NSNumber numberWithInteger:self.isBoom] forKey: @"isBoom"];
+  }
+  if (self.hasStSelfCowBoyUserGameInfoNet) {
+   NSMutableDictionary *messageDictionary = [NSMutableDictionary dictionary]; 
+   [self.stSelfCowBoyUserGameInfoNet storeInDictionary:messageDictionary];
+   [dictionary setObject:[NSDictionary dictionaryWithDictionary:messageDictionary] forKey:@"stSelfCowBoyUserGameInfoNet"];
+  }
+  for (CowBoyHandResultInfo* element in self.vLastTenCowBoyHandResultInfoArray) {
+    NSMutableDictionary *elementDictionary = [NSMutableDictionary dictionary];
+    [element storeInDictionary:elementDictionary];
+    [dictionary setObject:[NSDictionary dictionaryWithDictionary:elementDictionary] forKey:@"vLastTenCowBoyHandResultInfo"];
+  }
+  [self.unknownFields storeInDictionary:dictionary];
 }
 - (BOOL) isEqual:(id)other {
   if (other == self) {
@@ -922,19 +1117,19 @@ static CowBoyGameRoomInfo* defaultCowBoyGameRoomInfoInstance = nil;
   [self.vCowBoyUserGameInfoNetArray enumerateObjectsUsingBlock:^(CowBoyUserGameInfoNet *element, NSUInteger idx, BOOL *stop) {
     hashCode = hashCode * 31 + [element hash];
   }];
-  [self.vStandByUuidArray enumerateObjectsUsingBlock:^(id obj, NSUInteger idx, BOOL *stop) {
+  [self.vStandByUuidArray enumerateObjectsUsingBlock:^(NSNumber *obj, NSUInteger idx, BOOL *stop) {
     hashCode = hashCode * 31 + [obj longValue];
   }];
   if (self.hasEGameState) {
     hashCode = hashCode * 31 + self.eGameState;
   }
-  [self.vTableCardsArray enumerateObjectsUsingBlock:^(id obj, NSUInteger idx, BOOL *stop) {
+  [self.vTableCardsArray enumerateObjectsUsingBlock:^(NSNumber *obj, NSUInteger idx, BOOL *stop) {
     hashCode = hashCode * 31 + [obj longValue];
   }];
-  [self.vCowBoyCardsArray enumerateObjectsUsingBlock:^(id obj, NSUInteger idx, BOOL *stop) {
+  [self.vCowBoyCardsArray enumerateObjectsUsingBlock:^(NSNumber *obj, NSUInteger idx, BOOL *stop) {
     hashCode = hashCode * 31 + [obj longValue];
   }];
-  [self.vCowCardsArray enumerateObjectsUsingBlock:^(id obj, NSUInteger idx, BOOL *stop) {
+  [self.vCowCardsArray enumerateObjectsUsingBlock:^(NSNumber *obj, NSUInteger idx, BOOL *stop) {
     hashCode = hashCode * 31 + [obj longValue];
   }];
   if (self.hasIHandId) {
@@ -970,26 +1165,26 @@ static CowBoyGameRoomInfo* defaultCowBoyGameRoomInfoInstance = nil;
 @end
 
 @interface CowBoyGameRoomInfoBuilder()
-@property (strong) CowBoyGameRoomInfo* result;
+@property (strong) CowBoyGameRoomInfo* resultCowBoyGameRoomInfo;
 @end
 
 @implementation CowBoyGameRoomInfoBuilder
-@synthesize result;
-- (id) init {
+@synthesize resultCowBoyGameRoomInfo;
+- (instancetype) init {
   if ((self = [super init])) {
-    self.result = [[CowBoyGameRoomInfo alloc] init];
+    self.resultCowBoyGameRoomInfo = [[CowBoyGameRoomInfo alloc] init];
   }
   return self;
 }
 - (PBGeneratedMessage*) internalGetResult {
-  return result;
+  return resultCowBoyGameRoomInfo;
 }
 - (CowBoyGameRoomInfoBuilder*) clear {
-  self.result = [[CowBoyGameRoomInfo alloc] init];
+  self.resultCowBoyGameRoomInfo = [[CowBoyGameRoomInfo alloc] init];
   return self;
 }
 - (CowBoyGameRoomInfoBuilder*) clone {
-  return [CowBoyGameRoomInfo builderWithPrototype:result];
+  return [CowBoyGameRoomInfo builderWithPrototype:resultCowBoyGameRoomInfo];
 }
 - (CowBoyGameRoomInfo*) defaultInstance {
   return [CowBoyGameRoomInfo defaultInstance];
@@ -999,8 +1194,8 @@ static CowBoyGameRoomInfo* defaultCowBoyGameRoomInfoInstance = nil;
   return [self buildPartial];
 }
 - (CowBoyGameRoomInfo*) buildPartial {
-  CowBoyGameRoomInfo* returnMe = result;
-  self.result = nil;
+  CowBoyGameRoomInfo* returnMe = resultCowBoyGameRoomInfo;
+  self.resultCowBoyGameRoomInfo = nil;
   return returnMe;
 }
 - (CowBoyGameRoomInfoBuilder*) mergeFrom:(CowBoyGameRoomInfo*) other {
@@ -1011,41 +1206,41 @@ static CowBoyGameRoomInfo* defaultCowBoyGameRoomInfoInstance = nil;
     [self mergeStCowBoyGameRoomBaseInfo:other.stCowBoyGameRoomBaseInfo];
   }
   if (other.vCowBoyUserGameInfoNetArray.count > 0) {
-    if (result.vCowBoyUserGameInfoNetArray == nil) {
-      result.vCowBoyUserGameInfoNetArray = [[NSMutableArray alloc] initWithArray:other.vCowBoyUserGameInfoNetArray];
+    if (resultCowBoyGameRoomInfo.vCowBoyUserGameInfoNetArray == nil) {
+      resultCowBoyGameRoomInfo.vCowBoyUserGameInfoNetArray = [[NSMutableArray alloc] initWithArray:other.vCowBoyUserGameInfoNetArray];
     } else {
-      [result.vCowBoyUserGameInfoNetArray addObjectsFromArray:other.vCowBoyUserGameInfoNetArray];
+      [resultCowBoyGameRoomInfo.vCowBoyUserGameInfoNetArray addObjectsFromArray:other.vCowBoyUserGameInfoNetArray];
     }
   }
   if (other.vStandByUuidArray.count > 0) {
-    if (result.vStandByUuidArray == nil) {
-      result.vStandByUuidArray = [other.vStandByUuidArray copy];
+    if (resultCowBoyGameRoomInfo.vStandByUuidArray == nil) {
+      resultCowBoyGameRoomInfo.vStandByUuidArray = [other.vStandByUuidArray copy];
     } else {
-      [result.vStandByUuidArray appendArray:other.vStandByUuidArray];
+      [resultCowBoyGameRoomInfo.vStandByUuidArray appendArray:other.vStandByUuidArray];
     }
   }
   if (other.hasEGameState) {
     [self setEGameState:other.eGameState];
   }
   if (other.vTableCardsArray.count > 0) {
-    if (result.vTableCardsArray == nil) {
-      result.vTableCardsArray = [other.vTableCardsArray copy];
+    if (resultCowBoyGameRoomInfo.vTableCardsArray == nil) {
+      resultCowBoyGameRoomInfo.vTableCardsArray = [other.vTableCardsArray copy];
     } else {
-      [result.vTableCardsArray appendArray:other.vTableCardsArray];
+      [resultCowBoyGameRoomInfo.vTableCardsArray appendArray:other.vTableCardsArray];
     }
   }
   if (other.vCowBoyCardsArray.count > 0) {
-    if (result.vCowBoyCardsArray == nil) {
-      result.vCowBoyCardsArray = [other.vCowBoyCardsArray copy];
+    if (resultCowBoyGameRoomInfo.vCowBoyCardsArray == nil) {
+      resultCowBoyGameRoomInfo.vCowBoyCardsArray = [other.vCowBoyCardsArray copy];
     } else {
-      [result.vCowBoyCardsArray appendArray:other.vCowBoyCardsArray];
+      [resultCowBoyGameRoomInfo.vCowBoyCardsArray appendArray:other.vCowBoyCardsArray];
     }
   }
   if (other.vCowCardsArray.count > 0) {
-    if (result.vCowCardsArray == nil) {
-      result.vCowCardsArray = [other.vCowCardsArray copy];
+    if (resultCowBoyGameRoomInfo.vCowCardsArray == nil) {
+      resultCowBoyGameRoomInfo.vCowCardsArray = [other.vCowCardsArray copy];
     } else {
-      [result.vCowCardsArray appendArray:other.vCowCardsArray];
+      [resultCowBoyGameRoomInfo.vCowCardsArray appendArray:other.vCowCardsArray];
     }
   }
   if (other.hasIHandId) {
@@ -1058,10 +1253,10 @@ static CowBoyGameRoomInfo* defaultCowBoyGameRoomInfoInstance = nil;
     [self setLBetStartTime:other.lBetStartTime];
   }
   if (other.vWinBetPositionArray.count > 0) {
-    if (result.vWinBetPositionArray == nil) {
-      result.vWinBetPositionArray = [other.vWinBetPositionArray copy];
+    if (resultCowBoyGameRoomInfo.vWinBetPositionArray == nil) {
+      resultCowBoyGameRoomInfo.vWinBetPositionArray = [other.vWinBetPositionArray copy];
     } else {
-      [result.vWinBetPositionArray appendArray:other.vWinBetPositionArray];
+      [resultCowBoyGameRoomInfo.vWinBetPositionArray appendArray:other.vWinBetPositionArray];
     }
   }
   if (other.hasStCowBoyBetInfos) {
@@ -1077,10 +1272,10 @@ static CowBoyGameRoomInfo* defaultCowBoyGameRoomInfoInstance = nil;
     [self mergeStSelfCowBoyUserGameInfoNet:other.stSelfCowBoyUserGameInfoNet];
   }
   if (other.vLastTenCowBoyHandResultInfoArray.count > 0) {
-    if (result.vLastTenCowBoyHandResultInfoArray == nil) {
-      result.vLastTenCowBoyHandResultInfoArray = [[NSMutableArray alloc] initWithArray:other.vLastTenCowBoyHandResultInfoArray];
+    if (resultCowBoyGameRoomInfo.vLastTenCowBoyHandResultInfoArray == nil) {
+      resultCowBoyGameRoomInfo.vLastTenCowBoyHandResultInfoArray = [[NSMutableArray alloc] initWithArray:other.vLastTenCowBoyHandResultInfoArray];
     } else {
-      [result.vLastTenCowBoyHandResultInfoArray addObjectsFromArray:other.vLastTenCowBoyHandResultInfoArray];
+      [resultCowBoyGameRoomInfo.vLastTenCowBoyHandResultInfoArray addObjectsFromArray:other.vLastTenCowBoyHandResultInfoArray];
     }
   }
   [self mergeUnknownFields:other.unknownFields];
@@ -1206,370 +1401,370 @@ static CowBoyGameRoomInfo* defaultCowBoyGameRoomInfoInstance = nil;
   }
 }
 - (BOOL) hasStCowBoyGameRoomBaseInfo {
-  return result.hasStCowBoyGameRoomBaseInfo;
+  return resultCowBoyGameRoomInfo.hasStCowBoyGameRoomBaseInfo;
 }
 - (CowBoyGameRoomBaseInfo*) stCowBoyGameRoomBaseInfo {
-  return result.stCowBoyGameRoomBaseInfo;
+  return resultCowBoyGameRoomInfo.stCowBoyGameRoomBaseInfo;
 }
 - (CowBoyGameRoomInfoBuilder*) setStCowBoyGameRoomBaseInfo:(CowBoyGameRoomBaseInfo*) value {
-  result.hasStCowBoyGameRoomBaseInfo = YES;
-  result.stCowBoyGameRoomBaseInfo = value;
+  resultCowBoyGameRoomInfo.hasStCowBoyGameRoomBaseInfo = YES;
+  resultCowBoyGameRoomInfo.stCowBoyGameRoomBaseInfo = value;
   return self;
 }
 - (CowBoyGameRoomInfoBuilder*) setStCowBoyGameRoomBaseInfoBuilder:(CowBoyGameRoomBaseInfoBuilder*) builderForValue {
   return [self setStCowBoyGameRoomBaseInfo:[builderForValue build]];
 }
 - (CowBoyGameRoomInfoBuilder*) mergeStCowBoyGameRoomBaseInfo:(CowBoyGameRoomBaseInfo*) value {
-  if (result.hasStCowBoyGameRoomBaseInfo &&
-      result.stCowBoyGameRoomBaseInfo != [CowBoyGameRoomBaseInfo defaultInstance]) {
-    result.stCowBoyGameRoomBaseInfo =
-      [[[CowBoyGameRoomBaseInfo builderWithPrototype:result.stCowBoyGameRoomBaseInfo] mergeFrom:value] buildPartial];
+  if (resultCowBoyGameRoomInfo.hasStCowBoyGameRoomBaseInfo &&
+      resultCowBoyGameRoomInfo.stCowBoyGameRoomBaseInfo != [CowBoyGameRoomBaseInfo defaultInstance]) {
+    resultCowBoyGameRoomInfo.stCowBoyGameRoomBaseInfo =
+      [[[CowBoyGameRoomBaseInfo builderWithPrototype:resultCowBoyGameRoomInfo.stCowBoyGameRoomBaseInfo] mergeFrom:value] buildPartial];
   } else {
-    result.stCowBoyGameRoomBaseInfo = value;
+    resultCowBoyGameRoomInfo.stCowBoyGameRoomBaseInfo = value;
   }
-  result.hasStCowBoyGameRoomBaseInfo = YES;
+  resultCowBoyGameRoomInfo.hasStCowBoyGameRoomBaseInfo = YES;
   return self;
 }
 - (CowBoyGameRoomInfoBuilder*) clearStCowBoyGameRoomBaseInfo {
-  result.hasStCowBoyGameRoomBaseInfo = NO;
-  result.stCowBoyGameRoomBaseInfo = [CowBoyGameRoomBaseInfo defaultInstance];
+  resultCowBoyGameRoomInfo.hasStCowBoyGameRoomBaseInfo = NO;
+  resultCowBoyGameRoomInfo.stCowBoyGameRoomBaseInfo = [CowBoyGameRoomBaseInfo defaultInstance];
   return self;
 }
-- (NSMutableArray *)vCowBoyUserGameInfoNet {
-  return result.vCowBoyUserGameInfoNetArray;
+- (NSMutableArray<CowBoyUserGameInfoNet*> *)vCowBoyUserGameInfoNet {
+  return resultCowBoyGameRoomInfo.vCowBoyUserGameInfoNetArray;
 }
 - (CowBoyUserGameInfoNet*)vCowBoyUserGameInfoNetAtIndex:(NSUInteger)index {
-  return [result vCowBoyUserGameInfoNetAtIndex:index];
+  return [resultCowBoyGameRoomInfo vCowBoyUserGameInfoNetAtIndex:index];
 }
 - (CowBoyGameRoomInfoBuilder *)addVCowBoyUserGameInfoNet:(CowBoyUserGameInfoNet*)value {
-  if (result.vCowBoyUserGameInfoNetArray == nil) {
-    result.vCowBoyUserGameInfoNetArray = [[NSMutableArray alloc]init];
+  if (resultCowBoyGameRoomInfo.vCowBoyUserGameInfoNetArray == nil) {
+    resultCowBoyGameRoomInfo.vCowBoyUserGameInfoNetArray = [[NSMutableArray alloc]init];
   }
-  [result.vCowBoyUserGameInfoNetArray addObject:value];
+  [resultCowBoyGameRoomInfo.vCowBoyUserGameInfoNetArray addObject:value];
   return self;
 }
-- (CowBoyGameRoomInfoBuilder *)setVCowBoyUserGameInfoNetArray:(NSArray *)array {
-  result.vCowBoyUserGameInfoNetArray = [[NSMutableArray alloc]initWithArray:array];
+- (CowBoyGameRoomInfoBuilder *)setVCowBoyUserGameInfoNetArray:(NSArray<CowBoyUserGameInfoNet*> *)array {
+  resultCowBoyGameRoomInfo.vCowBoyUserGameInfoNetArray = [[NSMutableArray alloc]initWithArray:array];
   return self;
 }
 - (CowBoyGameRoomInfoBuilder *)clearVCowBoyUserGameInfoNet {
-  result.vCowBoyUserGameInfoNetArray = nil;
+  resultCowBoyGameRoomInfo.vCowBoyUserGameInfoNetArray = nil;
   return self;
 }
 - (PBAppendableArray *)vStandByUuid {
-  return result.vStandByUuidArray;
+  return resultCowBoyGameRoomInfo.vStandByUuidArray;
 }
 - (SInt64)vStandByUuidAtIndex:(NSUInteger)index {
-  return [result vStandByUuidAtIndex:index];
+  return [resultCowBoyGameRoomInfo vStandByUuidAtIndex:index];
 }
 - (CowBoyGameRoomInfoBuilder *)addVStandByUuid:(SInt64)value {
-  if (result.vStandByUuidArray == nil) {
-    result.vStandByUuidArray = [PBAppendableArray arrayWithValueType:PBArrayValueTypeInt64];
+  if (resultCowBoyGameRoomInfo.vStandByUuidArray == nil) {
+    resultCowBoyGameRoomInfo.vStandByUuidArray = [PBAppendableArray arrayWithValueType:PBArrayValueTypeInt64];
   }
-  [result.vStandByUuidArray addInt64:value];
+  [resultCowBoyGameRoomInfo.vStandByUuidArray addInt64:value];
   return self;
 }
 - (CowBoyGameRoomInfoBuilder *)setVStandByUuidArray:(NSArray *)array {
-  result.vStandByUuidArray = [PBAppendableArray arrayWithArray:array valueType:PBArrayValueTypeInt64];
+  resultCowBoyGameRoomInfo.vStandByUuidArray = [PBAppendableArray arrayWithArray:array valueType:PBArrayValueTypeInt64];
   return self;
 }
 - (CowBoyGameRoomInfoBuilder *)setVStandByUuidValues:(const SInt64 *)values count:(NSUInteger)count {
-  result.vStandByUuidArray = [PBAppendableArray arrayWithValues:values count:count valueType:PBArrayValueTypeInt64];
+  resultCowBoyGameRoomInfo.vStandByUuidArray = [PBAppendableArray arrayWithValues:values count:count valueType:PBArrayValueTypeInt64];
   return self;
 }
 - (CowBoyGameRoomInfoBuilder *)clearVStandByUuid {
-  result.vStandByUuidArray = nil;
+  resultCowBoyGameRoomInfo.vStandByUuidArray = nil;
   return self;
 }
 - (BOOL) hasEGameState {
-  return result.hasEGameState;
+  return resultCowBoyGameRoomInfo.hasEGameState;
 }
 - (GAME_STATE) eGameState {
-  return result.eGameState;
+  return resultCowBoyGameRoomInfo.eGameState;
 }
 - (CowBoyGameRoomInfoBuilder*) setEGameState:(GAME_STATE) value {
-  result.hasEGameState = YES;
-  result.eGameState = value;
+  resultCowBoyGameRoomInfo.hasEGameState = YES;
+  resultCowBoyGameRoomInfo.eGameState = value;
   return self;
 }
 - (CowBoyGameRoomInfoBuilder*) clearEGameState {
-  result.hasEGameState = NO;
-  result.eGameState = GAME_STATEGameStateWait;
+  resultCowBoyGameRoomInfo.hasEGameState = NO;
+  resultCowBoyGameRoomInfo.eGameState = GAME_STATEGameStateWait;
   return self;
 }
 - (PBAppendableArray *)vTableCards {
-  return result.vTableCardsArray;
+  return resultCowBoyGameRoomInfo.vTableCardsArray;
 }
 - (SInt32)vTableCardsAtIndex:(NSUInteger)index {
-  return [result vTableCardsAtIndex:index];
+  return [resultCowBoyGameRoomInfo vTableCardsAtIndex:index];
 }
 - (CowBoyGameRoomInfoBuilder *)addVTableCards:(SInt32)value {
-  if (result.vTableCardsArray == nil) {
-    result.vTableCardsArray = [PBAppendableArray arrayWithValueType:PBArrayValueTypeInt32];
+  if (resultCowBoyGameRoomInfo.vTableCardsArray == nil) {
+    resultCowBoyGameRoomInfo.vTableCardsArray = [PBAppendableArray arrayWithValueType:PBArrayValueTypeInt32];
   }
-  [result.vTableCardsArray addInt32:value];
+  [resultCowBoyGameRoomInfo.vTableCardsArray addInt32:value];
   return self;
 }
 - (CowBoyGameRoomInfoBuilder *)setVTableCardsArray:(NSArray *)array {
-  result.vTableCardsArray = [PBAppendableArray arrayWithArray:array valueType:PBArrayValueTypeInt32];
+  resultCowBoyGameRoomInfo.vTableCardsArray = [PBAppendableArray arrayWithArray:array valueType:PBArrayValueTypeInt32];
   return self;
 }
 - (CowBoyGameRoomInfoBuilder *)setVTableCardsValues:(const SInt32 *)values count:(NSUInteger)count {
-  result.vTableCardsArray = [PBAppendableArray arrayWithValues:values count:count valueType:PBArrayValueTypeInt32];
+  resultCowBoyGameRoomInfo.vTableCardsArray = [PBAppendableArray arrayWithValues:values count:count valueType:PBArrayValueTypeInt32];
   return self;
 }
 - (CowBoyGameRoomInfoBuilder *)clearVTableCards {
-  result.vTableCardsArray = nil;
+  resultCowBoyGameRoomInfo.vTableCardsArray = nil;
   return self;
 }
 - (PBAppendableArray *)vCowBoyCards {
-  return result.vCowBoyCardsArray;
+  return resultCowBoyGameRoomInfo.vCowBoyCardsArray;
 }
 - (SInt32)vCowBoyCardsAtIndex:(NSUInteger)index {
-  return [result vCowBoyCardsAtIndex:index];
+  return [resultCowBoyGameRoomInfo vCowBoyCardsAtIndex:index];
 }
 - (CowBoyGameRoomInfoBuilder *)addVCowBoyCards:(SInt32)value {
-  if (result.vCowBoyCardsArray == nil) {
-    result.vCowBoyCardsArray = [PBAppendableArray arrayWithValueType:PBArrayValueTypeInt32];
+  if (resultCowBoyGameRoomInfo.vCowBoyCardsArray == nil) {
+    resultCowBoyGameRoomInfo.vCowBoyCardsArray = [PBAppendableArray arrayWithValueType:PBArrayValueTypeInt32];
   }
-  [result.vCowBoyCardsArray addInt32:value];
+  [resultCowBoyGameRoomInfo.vCowBoyCardsArray addInt32:value];
   return self;
 }
 - (CowBoyGameRoomInfoBuilder *)setVCowBoyCardsArray:(NSArray *)array {
-  result.vCowBoyCardsArray = [PBAppendableArray arrayWithArray:array valueType:PBArrayValueTypeInt32];
+  resultCowBoyGameRoomInfo.vCowBoyCardsArray = [PBAppendableArray arrayWithArray:array valueType:PBArrayValueTypeInt32];
   return self;
 }
 - (CowBoyGameRoomInfoBuilder *)setVCowBoyCardsValues:(const SInt32 *)values count:(NSUInteger)count {
-  result.vCowBoyCardsArray = [PBAppendableArray arrayWithValues:values count:count valueType:PBArrayValueTypeInt32];
+  resultCowBoyGameRoomInfo.vCowBoyCardsArray = [PBAppendableArray arrayWithValues:values count:count valueType:PBArrayValueTypeInt32];
   return self;
 }
 - (CowBoyGameRoomInfoBuilder *)clearVCowBoyCards {
-  result.vCowBoyCardsArray = nil;
+  resultCowBoyGameRoomInfo.vCowBoyCardsArray = nil;
   return self;
 }
 - (PBAppendableArray *)vCowCards {
-  return result.vCowCardsArray;
+  return resultCowBoyGameRoomInfo.vCowCardsArray;
 }
 - (SInt32)vCowCardsAtIndex:(NSUInteger)index {
-  return [result vCowCardsAtIndex:index];
+  return [resultCowBoyGameRoomInfo vCowCardsAtIndex:index];
 }
 - (CowBoyGameRoomInfoBuilder *)addVCowCards:(SInt32)value {
-  if (result.vCowCardsArray == nil) {
-    result.vCowCardsArray = [PBAppendableArray arrayWithValueType:PBArrayValueTypeInt32];
+  if (resultCowBoyGameRoomInfo.vCowCardsArray == nil) {
+    resultCowBoyGameRoomInfo.vCowCardsArray = [PBAppendableArray arrayWithValueType:PBArrayValueTypeInt32];
   }
-  [result.vCowCardsArray addInt32:value];
+  [resultCowBoyGameRoomInfo.vCowCardsArray addInt32:value];
   return self;
 }
 - (CowBoyGameRoomInfoBuilder *)setVCowCardsArray:(NSArray *)array {
-  result.vCowCardsArray = [PBAppendableArray arrayWithArray:array valueType:PBArrayValueTypeInt32];
+  resultCowBoyGameRoomInfo.vCowCardsArray = [PBAppendableArray arrayWithArray:array valueType:PBArrayValueTypeInt32];
   return self;
 }
 - (CowBoyGameRoomInfoBuilder *)setVCowCardsValues:(const SInt32 *)values count:(NSUInteger)count {
-  result.vCowCardsArray = [PBAppendableArray arrayWithValues:values count:count valueType:PBArrayValueTypeInt32];
+  resultCowBoyGameRoomInfo.vCowCardsArray = [PBAppendableArray arrayWithValues:values count:count valueType:PBArrayValueTypeInt32];
   return self;
 }
 - (CowBoyGameRoomInfoBuilder *)clearVCowCards {
-  result.vCowCardsArray = nil;
+  resultCowBoyGameRoomInfo.vCowCardsArray = nil;
   return self;
 }
 - (BOOL) hasIHandId {
-  return result.hasIHandId;
+  return resultCowBoyGameRoomInfo.hasIHandId;
 }
 - (SInt32) iHandId {
-  return result.iHandId;
+  return resultCowBoyGameRoomInfo.iHandId;
 }
 - (CowBoyGameRoomInfoBuilder*) setIHandId:(SInt32) value {
-  result.hasIHandId = YES;
-  result.iHandId = value;
+  resultCowBoyGameRoomInfo.hasIHandId = YES;
+  resultCowBoyGameRoomInfo.iHandId = value;
   return self;
 }
 - (CowBoyGameRoomInfoBuilder*) clearIHandId {
-  result.hasIHandId = NO;
-  result.iHandId = 0;
+  resultCowBoyGameRoomInfo.hasIHandId = NO;
+  resultCowBoyGameRoomInfo.iHandId = 0;
   return self;
 }
 - (BOOL) hasStCowBoyBankInfo {
-  return result.hasStCowBoyBankInfo;
+  return resultCowBoyGameRoomInfo.hasStCowBoyBankInfo;
 }
 - (CowBoyBankInfo*) stCowBoyBankInfo {
-  return result.stCowBoyBankInfo;
+  return resultCowBoyGameRoomInfo.stCowBoyBankInfo;
 }
 - (CowBoyGameRoomInfoBuilder*) setStCowBoyBankInfo:(CowBoyBankInfo*) value {
-  result.hasStCowBoyBankInfo = YES;
-  result.stCowBoyBankInfo = value;
+  resultCowBoyGameRoomInfo.hasStCowBoyBankInfo = YES;
+  resultCowBoyGameRoomInfo.stCowBoyBankInfo = value;
   return self;
 }
 - (CowBoyGameRoomInfoBuilder*) setStCowBoyBankInfoBuilder:(CowBoyBankInfoBuilder*) builderForValue {
   return [self setStCowBoyBankInfo:[builderForValue build]];
 }
 - (CowBoyGameRoomInfoBuilder*) mergeStCowBoyBankInfo:(CowBoyBankInfo*) value {
-  if (result.hasStCowBoyBankInfo &&
-      result.stCowBoyBankInfo != [CowBoyBankInfo defaultInstance]) {
-    result.stCowBoyBankInfo =
-      [[[CowBoyBankInfo builderWithPrototype:result.stCowBoyBankInfo] mergeFrom:value] buildPartial];
+  if (resultCowBoyGameRoomInfo.hasStCowBoyBankInfo &&
+      resultCowBoyGameRoomInfo.stCowBoyBankInfo != [CowBoyBankInfo defaultInstance]) {
+    resultCowBoyGameRoomInfo.stCowBoyBankInfo =
+      [[[CowBoyBankInfo builderWithPrototype:resultCowBoyGameRoomInfo.stCowBoyBankInfo] mergeFrom:value] buildPartial];
   } else {
-    result.stCowBoyBankInfo = value;
+    resultCowBoyGameRoomInfo.stCowBoyBankInfo = value;
   }
-  result.hasStCowBoyBankInfo = YES;
+  resultCowBoyGameRoomInfo.hasStCowBoyBankInfo = YES;
   return self;
 }
 - (CowBoyGameRoomInfoBuilder*) clearStCowBoyBankInfo {
-  result.hasStCowBoyBankInfo = NO;
-  result.stCowBoyBankInfo = [CowBoyBankInfo defaultInstance];
+  resultCowBoyGameRoomInfo.hasStCowBoyBankInfo = NO;
+  resultCowBoyGameRoomInfo.stCowBoyBankInfo = [CowBoyBankInfo defaultInstance];
   return self;
 }
 - (BOOL) hasLBetStartTime {
-  return result.hasLBetStartTime;
+  return resultCowBoyGameRoomInfo.hasLBetStartTime;
 }
 - (SInt64) lBetStartTime {
-  return result.lBetStartTime;
+  return resultCowBoyGameRoomInfo.lBetStartTime;
 }
 - (CowBoyGameRoomInfoBuilder*) setLBetStartTime:(SInt64) value {
-  result.hasLBetStartTime = YES;
-  result.lBetStartTime = value;
+  resultCowBoyGameRoomInfo.hasLBetStartTime = YES;
+  resultCowBoyGameRoomInfo.lBetStartTime = value;
   return self;
 }
 - (CowBoyGameRoomInfoBuilder*) clearLBetStartTime {
-  result.hasLBetStartTime = NO;
-  result.lBetStartTime = 0L;
+  resultCowBoyGameRoomInfo.hasLBetStartTime = NO;
+  resultCowBoyGameRoomInfo.lBetStartTime = 0L;
   return self;
 }
 - (PBAppendableArray *)vWinBetPosition {
-  return result.vWinBetPositionArray;
+  return resultCowBoyGameRoomInfo.vWinBetPositionArray;
 }
 - (BET_POSITION)vWinBetPositionAtIndex:(NSUInteger)index {
-  return [result vWinBetPositionAtIndex:index];
+  return [resultCowBoyGameRoomInfo vWinBetPositionAtIndex:index];
 }
 - (CowBoyGameRoomInfoBuilder *)addVWinBetPosition:(BET_POSITION)value {
-  if (result.vWinBetPositionArray == nil) {
-    result.vWinBetPositionArray = [PBAppendableArray arrayWithValueType:PBArrayValueTypeInt32];
+  if (resultCowBoyGameRoomInfo.vWinBetPositionArray == nil) {
+    resultCowBoyGameRoomInfo.vWinBetPositionArray = [PBAppendableArray arrayWithValueType:PBArrayValueTypeInt32];
   }
-  [result.vWinBetPositionArray addEnum:value];
+  [resultCowBoyGameRoomInfo.vWinBetPositionArray addEnum:value];
   return self;
 }
 - (CowBoyGameRoomInfoBuilder *)setVWinBetPositionArray:(NSArray *)array {
-  result.vWinBetPositionArray = [PBAppendableArray arrayWithArray:array valueType:PBArrayValueTypeInt32];
+  resultCowBoyGameRoomInfo.vWinBetPositionArray = [PBAppendableArray arrayWithArray:array valueType:PBArrayValueTypeInt32];
   return self;
 }
 - (CowBoyGameRoomInfoBuilder *)setVWinBetPositionValues:(const BET_POSITION *)values count:(NSUInteger)count {
-  result.vWinBetPositionArray = [PBAppendableArray arrayWithValues:values count:count valueType:PBArrayValueTypeInt32];
+  resultCowBoyGameRoomInfo.vWinBetPositionArray = [PBAppendableArray arrayWithValues:values count:count valueType:PBArrayValueTypeInt32];
   return self;
 }
 - (CowBoyGameRoomInfoBuilder *)clearVWinBetPosition {
-  result.vWinBetPositionArray = nil;
+  resultCowBoyGameRoomInfo.vWinBetPositionArray = nil;
   return self;
 }
 - (BOOL) hasStCowBoyBetInfos {
-  return result.hasStCowBoyBetInfos;
+  return resultCowBoyGameRoomInfo.hasStCowBoyBetInfos;
 }
 - (CowBoyBetInfos*) stCowBoyBetInfos {
-  return result.stCowBoyBetInfos;
+  return resultCowBoyGameRoomInfo.stCowBoyBetInfos;
 }
 - (CowBoyGameRoomInfoBuilder*) setStCowBoyBetInfos:(CowBoyBetInfos*) value {
-  result.hasStCowBoyBetInfos = YES;
-  result.stCowBoyBetInfos = value;
+  resultCowBoyGameRoomInfo.hasStCowBoyBetInfos = YES;
+  resultCowBoyGameRoomInfo.stCowBoyBetInfos = value;
   return self;
 }
 - (CowBoyGameRoomInfoBuilder*) setStCowBoyBetInfosBuilder:(CowBoyBetInfosBuilder*) builderForValue {
   return [self setStCowBoyBetInfos:[builderForValue build]];
 }
 - (CowBoyGameRoomInfoBuilder*) mergeStCowBoyBetInfos:(CowBoyBetInfos*) value {
-  if (result.hasStCowBoyBetInfos &&
-      result.stCowBoyBetInfos != [CowBoyBetInfos defaultInstance]) {
-    result.stCowBoyBetInfos =
-      [[[CowBoyBetInfos builderWithPrototype:result.stCowBoyBetInfos] mergeFrom:value] buildPartial];
+  if (resultCowBoyGameRoomInfo.hasStCowBoyBetInfos &&
+      resultCowBoyGameRoomInfo.stCowBoyBetInfos != [CowBoyBetInfos defaultInstance]) {
+    resultCowBoyGameRoomInfo.stCowBoyBetInfos =
+      [[[CowBoyBetInfos builderWithPrototype:resultCowBoyGameRoomInfo.stCowBoyBetInfos] mergeFrom:value] buildPartial];
   } else {
-    result.stCowBoyBetInfos = value;
+    resultCowBoyGameRoomInfo.stCowBoyBetInfos = value;
   }
-  result.hasStCowBoyBetInfos = YES;
+  resultCowBoyGameRoomInfo.hasStCowBoyBetInfos = YES;
   return self;
 }
 - (CowBoyGameRoomInfoBuilder*) clearStCowBoyBetInfos {
-  result.hasStCowBoyBetInfos = NO;
-  result.stCowBoyBetInfos = [CowBoyBetInfos defaultInstance];
+  resultCowBoyGameRoomInfo.hasStCowBoyBetInfos = NO;
+  resultCowBoyGameRoomInfo.stCowBoyBetInfos = [CowBoyBetInfos defaultInstance];
   return self;
 }
 - (BOOL) hasIsRoomStateChange {
-  return result.hasIsRoomStateChange;
+  return resultCowBoyGameRoomInfo.hasIsRoomStateChange;
 }
 - (SInt32) isRoomStateChange {
-  return result.isRoomStateChange;
+  return resultCowBoyGameRoomInfo.isRoomStateChange;
 }
 - (CowBoyGameRoomInfoBuilder*) setIsRoomStateChange:(SInt32) value {
-  result.hasIsRoomStateChange = YES;
-  result.isRoomStateChange = value;
+  resultCowBoyGameRoomInfo.hasIsRoomStateChange = YES;
+  resultCowBoyGameRoomInfo.isRoomStateChange = value;
   return self;
 }
 - (CowBoyGameRoomInfoBuilder*) clearIsRoomStateChange {
-  result.hasIsRoomStateChange = NO;
-  result.isRoomStateChange = 0;
+  resultCowBoyGameRoomInfo.hasIsRoomStateChange = NO;
+  resultCowBoyGameRoomInfo.isRoomStateChange = 0;
   return self;
 }
 - (BOOL) hasIsBoom {
-  return result.hasIsBoom;
+  return resultCowBoyGameRoomInfo.hasIsBoom;
 }
 - (SInt32) isBoom {
-  return result.isBoom;
+  return resultCowBoyGameRoomInfo.isBoom;
 }
 - (CowBoyGameRoomInfoBuilder*) setIsBoom:(SInt32) value {
-  result.hasIsBoom = YES;
-  result.isBoom = value;
+  resultCowBoyGameRoomInfo.hasIsBoom = YES;
+  resultCowBoyGameRoomInfo.isBoom = value;
   return self;
 }
 - (CowBoyGameRoomInfoBuilder*) clearIsBoom {
-  result.hasIsBoom = NO;
-  result.isBoom = 0;
+  resultCowBoyGameRoomInfo.hasIsBoom = NO;
+  resultCowBoyGameRoomInfo.isBoom = 0;
   return self;
 }
 - (BOOL) hasStSelfCowBoyUserGameInfoNet {
-  return result.hasStSelfCowBoyUserGameInfoNet;
+  return resultCowBoyGameRoomInfo.hasStSelfCowBoyUserGameInfoNet;
 }
 - (CowBoyUserGameInfoNet*) stSelfCowBoyUserGameInfoNet {
-  return result.stSelfCowBoyUserGameInfoNet;
+  return resultCowBoyGameRoomInfo.stSelfCowBoyUserGameInfoNet;
 }
 - (CowBoyGameRoomInfoBuilder*) setStSelfCowBoyUserGameInfoNet:(CowBoyUserGameInfoNet*) value {
-  result.hasStSelfCowBoyUserGameInfoNet = YES;
-  result.stSelfCowBoyUserGameInfoNet = value;
+  resultCowBoyGameRoomInfo.hasStSelfCowBoyUserGameInfoNet = YES;
+  resultCowBoyGameRoomInfo.stSelfCowBoyUserGameInfoNet = value;
   return self;
 }
 - (CowBoyGameRoomInfoBuilder*) setStSelfCowBoyUserGameInfoNetBuilder:(CowBoyUserGameInfoNetBuilder*) builderForValue {
   return [self setStSelfCowBoyUserGameInfoNet:[builderForValue build]];
 }
 - (CowBoyGameRoomInfoBuilder*) mergeStSelfCowBoyUserGameInfoNet:(CowBoyUserGameInfoNet*) value {
-  if (result.hasStSelfCowBoyUserGameInfoNet &&
-      result.stSelfCowBoyUserGameInfoNet != [CowBoyUserGameInfoNet defaultInstance]) {
-    result.stSelfCowBoyUserGameInfoNet =
-      [[[CowBoyUserGameInfoNet builderWithPrototype:result.stSelfCowBoyUserGameInfoNet] mergeFrom:value] buildPartial];
+  if (resultCowBoyGameRoomInfo.hasStSelfCowBoyUserGameInfoNet &&
+      resultCowBoyGameRoomInfo.stSelfCowBoyUserGameInfoNet != [CowBoyUserGameInfoNet defaultInstance]) {
+    resultCowBoyGameRoomInfo.stSelfCowBoyUserGameInfoNet =
+      [[[CowBoyUserGameInfoNet builderWithPrototype:resultCowBoyGameRoomInfo.stSelfCowBoyUserGameInfoNet] mergeFrom:value] buildPartial];
   } else {
-    result.stSelfCowBoyUserGameInfoNet = value;
+    resultCowBoyGameRoomInfo.stSelfCowBoyUserGameInfoNet = value;
   }
-  result.hasStSelfCowBoyUserGameInfoNet = YES;
+  resultCowBoyGameRoomInfo.hasStSelfCowBoyUserGameInfoNet = YES;
   return self;
 }
 - (CowBoyGameRoomInfoBuilder*) clearStSelfCowBoyUserGameInfoNet {
-  result.hasStSelfCowBoyUserGameInfoNet = NO;
-  result.stSelfCowBoyUserGameInfoNet = [CowBoyUserGameInfoNet defaultInstance];
+  resultCowBoyGameRoomInfo.hasStSelfCowBoyUserGameInfoNet = NO;
+  resultCowBoyGameRoomInfo.stSelfCowBoyUserGameInfoNet = [CowBoyUserGameInfoNet defaultInstance];
   return self;
 }
-- (NSMutableArray *)vLastTenCowBoyHandResultInfo {
-  return result.vLastTenCowBoyHandResultInfoArray;
+- (NSMutableArray<CowBoyHandResultInfo*> *)vLastTenCowBoyHandResultInfo {
+  return resultCowBoyGameRoomInfo.vLastTenCowBoyHandResultInfoArray;
 }
 - (CowBoyHandResultInfo*)vLastTenCowBoyHandResultInfoAtIndex:(NSUInteger)index {
-  return [result vLastTenCowBoyHandResultInfoAtIndex:index];
+  return [resultCowBoyGameRoomInfo vLastTenCowBoyHandResultInfoAtIndex:index];
 }
 - (CowBoyGameRoomInfoBuilder *)addVLastTenCowBoyHandResultInfo:(CowBoyHandResultInfo*)value {
-  if (result.vLastTenCowBoyHandResultInfoArray == nil) {
-    result.vLastTenCowBoyHandResultInfoArray = [[NSMutableArray alloc]init];
+  if (resultCowBoyGameRoomInfo.vLastTenCowBoyHandResultInfoArray == nil) {
+    resultCowBoyGameRoomInfo.vLastTenCowBoyHandResultInfoArray = [[NSMutableArray alloc]init];
   }
-  [result.vLastTenCowBoyHandResultInfoArray addObject:value];
+  [resultCowBoyGameRoomInfo.vLastTenCowBoyHandResultInfoArray addObject:value];
   return self;
 }
-- (CowBoyGameRoomInfoBuilder *)setVLastTenCowBoyHandResultInfoArray:(NSArray *)array {
-  result.vLastTenCowBoyHandResultInfoArray = [[NSMutableArray alloc]initWithArray:array];
+- (CowBoyGameRoomInfoBuilder *)setVLastTenCowBoyHandResultInfoArray:(NSArray<CowBoyHandResultInfo*> *)array {
+  resultCowBoyGameRoomInfo.vLastTenCowBoyHandResultInfoArray = [[NSMutableArray alloc]initWithArray:array];
   return self;
 }
 - (CowBoyGameRoomInfoBuilder *)clearVLastTenCowBoyHandResultInfo {
-  result.vLastTenCowBoyHandResultInfoArray = nil;
+  resultCowBoyGameRoomInfo.vLastTenCowBoyHandResultInfoArray = nil;
   return self;
 }
 @end
@@ -1588,46 +1783,46 @@ static CowBoyGameRoomInfo* defaultCowBoyGameRoomInfoInstance = nil;
 - (BOOL) hasBankUuid {
   return !!hasBankUuid_;
 }
-- (void) setHasBankUuid:(BOOL) value_ {
-  hasBankUuid_ = !!value_;
+- (void) setHasBankUuid:(BOOL) _value_ {
+  hasBankUuid_ = !!_value_;
 }
 @synthesize bankUuid;
 - (BOOL) hasLCurrentBankChips {
   return !!hasLCurrentBankChips_;
 }
-- (void) setHasLCurrentBankChips:(BOOL) value_ {
-  hasLCurrentBankChips_ = !!value_;
+- (void) setHasLCurrentBankChips:(BOOL) _value_ {
+  hasLCurrentBankChips_ = !!_value_;
 }
 @synthesize lCurrentBankChips;
 - (BOOL) hasIBankPercent {
   return !!hasIBankPercent_;
 }
-- (void) setHasIBankPercent:(BOOL) value_ {
-  hasIBankPercent_ = !!value_;
+- (void) setHasIBankPercent:(BOOL) _value_ {
+  hasIBankPercent_ = !!_value_;
 }
 @synthesize iBankPercent;
 - (BOOL) hasLTotalBankChips {
   return !!hasLTotalBankChips_;
 }
-- (void) setHasLTotalBankChips:(BOOL) value_ {
-  hasLTotalBankChips_ = !!value_;
+- (void) setHasLTotalBankChips:(BOOL) _value_ {
+  hasLTotalBankChips_ = !!_value_;
 }
 @synthesize lTotalBankChips;
 - (BOOL) hasIHandsSinceBeBank {
   return !!hasIHandsSinceBeBank_;
 }
-- (void) setHasIHandsSinceBeBank:(BOOL) value_ {
-  hasIHandsSinceBeBank_ = !!value_;
+- (void) setHasIHandsSinceBeBank:(BOOL) _value_ {
+  hasIHandsSinceBeBank_ = !!_value_;
 }
 @synthesize iHandsSinceBeBank;
 - (BOOL) hasStUserBaseInfoNet {
   return !!hasStUserBaseInfoNet_;
 }
-- (void) setHasStUserBaseInfoNet:(BOOL) value_ {
-  hasStUserBaseInfoNet_ = !!value_;
+- (void) setHasStUserBaseInfoNet:(BOOL) _value_ {
+  hasStUserBaseInfoNet_ = !!_value_;
 }
 @synthesize stUserBaseInfoNet;
-- (id) init {
+- (instancetype) init {
   if ((self = [super init])) {
     self.bankUuid = 0L;
     self.lCurrentBankChips = 0L;
@@ -1644,10 +1839,10 @@ static CowBoyBankInfo* defaultCowBoyBankInfoInstance = nil;
     defaultCowBoyBankInfoInstance = [[CowBoyBankInfo alloc] init];
   }
 }
-+ (CowBoyBankInfo*) defaultInstance {
++ (instancetype) defaultInstance {
   return defaultCowBoyBankInfoInstance;
 }
-- (CowBoyBankInfo*) defaultInstance {
+- (instancetype) defaultInstance {
   return defaultCowBoyBankInfoInstance;
 }
 - (BOOL) isInitialized {
@@ -1765,6 +1960,29 @@ static CowBoyBankInfo* defaultCowBoyBankInfoInstance = nil;
   }
   [self.unknownFields writeDescriptionTo:output withIndent:indent];
 }
+- (void) storeInDictionary:(NSMutableDictionary *)dictionary {
+  if (self.hasBankUuid) {
+    [dictionary setObject: [NSNumber numberWithLongLong:self.bankUuid] forKey: @"bankUuid"];
+  }
+  if (self.hasLCurrentBankChips) {
+    [dictionary setObject: [NSNumber numberWithLongLong:self.lCurrentBankChips] forKey: @"lCurrentBankChips"];
+  }
+  if (self.hasIBankPercent) {
+    [dictionary setObject: [NSNumber numberWithInteger:self.iBankPercent] forKey: @"iBankPercent"];
+  }
+  if (self.hasLTotalBankChips) {
+    [dictionary setObject: [NSNumber numberWithLongLong:self.lTotalBankChips] forKey: @"lTotalBankChips"];
+  }
+  if (self.hasIHandsSinceBeBank) {
+    [dictionary setObject: [NSNumber numberWithInteger:self.iHandsSinceBeBank] forKey: @"iHandsSinceBeBank"];
+  }
+  if (self.hasStUserBaseInfoNet) {
+   NSMutableDictionary *messageDictionary = [NSMutableDictionary dictionary]; 
+   [self.stUserBaseInfoNet storeInDictionary:messageDictionary];
+   [dictionary setObject:[NSDictionary dictionaryWithDictionary:messageDictionary] forKey:@"stUserBaseInfoNet"];
+  }
+  [self.unknownFields storeInDictionary:dictionary];
+}
 - (BOOL) isEqual:(id)other {
   if (other == self) {
     return YES;
@@ -1814,26 +2032,26 @@ static CowBoyBankInfo* defaultCowBoyBankInfoInstance = nil;
 @end
 
 @interface CowBoyBankInfoBuilder()
-@property (strong) CowBoyBankInfo* result;
+@property (strong) CowBoyBankInfo* resultCowBoyBankInfo;
 @end
 
 @implementation CowBoyBankInfoBuilder
-@synthesize result;
-- (id) init {
+@synthesize resultCowBoyBankInfo;
+- (instancetype) init {
   if ((self = [super init])) {
-    self.result = [[CowBoyBankInfo alloc] init];
+    self.resultCowBoyBankInfo = [[CowBoyBankInfo alloc] init];
   }
   return self;
 }
 - (PBGeneratedMessage*) internalGetResult {
-  return result;
+  return resultCowBoyBankInfo;
 }
 - (CowBoyBankInfoBuilder*) clear {
-  self.result = [[CowBoyBankInfo alloc] init];
+  self.resultCowBoyBankInfo = [[CowBoyBankInfo alloc] init];
   return self;
 }
 - (CowBoyBankInfoBuilder*) clone {
-  return [CowBoyBankInfo builderWithPrototype:result];
+  return [CowBoyBankInfo builderWithPrototype:resultCowBoyBankInfo];
 }
 - (CowBoyBankInfo*) defaultInstance {
   return [CowBoyBankInfo defaultInstance];
@@ -1843,8 +2061,8 @@ static CowBoyBankInfo* defaultCowBoyBankInfoInstance = nil;
   return [self buildPartial];
 }
 - (CowBoyBankInfo*) buildPartial {
-  CowBoyBankInfo* returnMe = result;
-  self.result = nil;
+  CowBoyBankInfo* returnMe = resultCowBoyBankInfo;
+  self.resultCowBoyBankInfo = nil;
   return returnMe;
 }
 - (CowBoyBankInfoBuilder*) mergeFrom:(CowBoyBankInfo*) other {
@@ -1923,113 +2141,113 @@ static CowBoyBankInfo* defaultCowBoyBankInfoInstance = nil;
   }
 }
 - (BOOL) hasBankUuid {
-  return result.hasBankUuid;
+  return resultCowBoyBankInfo.hasBankUuid;
 }
 - (SInt64) bankUuid {
-  return result.bankUuid;
+  return resultCowBoyBankInfo.bankUuid;
 }
 - (CowBoyBankInfoBuilder*) setBankUuid:(SInt64) value {
-  result.hasBankUuid = YES;
-  result.bankUuid = value;
+  resultCowBoyBankInfo.hasBankUuid = YES;
+  resultCowBoyBankInfo.bankUuid = value;
   return self;
 }
 - (CowBoyBankInfoBuilder*) clearBankUuid {
-  result.hasBankUuid = NO;
-  result.bankUuid = 0L;
+  resultCowBoyBankInfo.hasBankUuid = NO;
+  resultCowBoyBankInfo.bankUuid = 0L;
   return self;
 }
 - (BOOL) hasLCurrentBankChips {
-  return result.hasLCurrentBankChips;
+  return resultCowBoyBankInfo.hasLCurrentBankChips;
 }
 - (SInt64) lCurrentBankChips {
-  return result.lCurrentBankChips;
+  return resultCowBoyBankInfo.lCurrentBankChips;
 }
 - (CowBoyBankInfoBuilder*) setLCurrentBankChips:(SInt64) value {
-  result.hasLCurrentBankChips = YES;
-  result.lCurrentBankChips = value;
+  resultCowBoyBankInfo.hasLCurrentBankChips = YES;
+  resultCowBoyBankInfo.lCurrentBankChips = value;
   return self;
 }
 - (CowBoyBankInfoBuilder*) clearLCurrentBankChips {
-  result.hasLCurrentBankChips = NO;
-  result.lCurrentBankChips = 0L;
+  resultCowBoyBankInfo.hasLCurrentBankChips = NO;
+  resultCowBoyBankInfo.lCurrentBankChips = 0L;
   return self;
 }
 - (BOOL) hasIBankPercent {
-  return result.hasIBankPercent;
+  return resultCowBoyBankInfo.hasIBankPercent;
 }
 - (SInt32) iBankPercent {
-  return result.iBankPercent;
+  return resultCowBoyBankInfo.iBankPercent;
 }
 - (CowBoyBankInfoBuilder*) setIBankPercent:(SInt32) value {
-  result.hasIBankPercent = YES;
-  result.iBankPercent = value;
+  resultCowBoyBankInfo.hasIBankPercent = YES;
+  resultCowBoyBankInfo.iBankPercent = value;
   return self;
 }
 - (CowBoyBankInfoBuilder*) clearIBankPercent {
-  result.hasIBankPercent = NO;
-  result.iBankPercent = 0;
+  resultCowBoyBankInfo.hasIBankPercent = NO;
+  resultCowBoyBankInfo.iBankPercent = 0;
   return self;
 }
 - (BOOL) hasLTotalBankChips {
-  return result.hasLTotalBankChips;
+  return resultCowBoyBankInfo.hasLTotalBankChips;
 }
 - (SInt64) lTotalBankChips {
-  return result.lTotalBankChips;
+  return resultCowBoyBankInfo.lTotalBankChips;
 }
 - (CowBoyBankInfoBuilder*) setLTotalBankChips:(SInt64) value {
-  result.hasLTotalBankChips = YES;
-  result.lTotalBankChips = value;
+  resultCowBoyBankInfo.hasLTotalBankChips = YES;
+  resultCowBoyBankInfo.lTotalBankChips = value;
   return self;
 }
 - (CowBoyBankInfoBuilder*) clearLTotalBankChips {
-  result.hasLTotalBankChips = NO;
-  result.lTotalBankChips = 0L;
+  resultCowBoyBankInfo.hasLTotalBankChips = NO;
+  resultCowBoyBankInfo.lTotalBankChips = 0L;
   return self;
 }
 - (BOOL) hasIHandsSinceBeBank {
-  return result.hasIHandsSinceBeBank;
+  return resultCowBoyBankInfo.hasIHandsSinceBeBank;
 }
 - (SInt32) iHandsSinceBeBank {
-  return result.iHandsSinceBeBank;
+  return resultCowBoyBankInfo.iHandsSinceBeBank;
 }
 - (CowBoyBankInfoBuilder*) setIHandsSinceBeBank:(SInt32) value {
-  result.hasIHandsSinceBeBank = YES;
-  result.iHandsSinceBeBank = value;
+  resultCowBoyBankInfo.hasIHandsSinceBeBank = YES;
+  resultCowBoyBankInfo.iHandsSinceBeBank = value;
   return self;
 }
 - (CowBoyBankInfoBuilder*) clearIHandsSinceBeBank {
-  result.hasIHandsSinceBeBank = NO;
-  result.iHandsSinceBeBank = 0;
+  resultCowBoyBankInfo.hasIHandsSinceBeBank = NO;
+  resultCowBoyBankInfo.iHandsSinceBeBank = 0;
   return self;
 }
 - (BOOL) hasStUserBaseInfoNet {
-  return result.hasStUserBaseInfoNet;
+  return resultCowBoyBankInfo.hasStUserBaseInfoNet;
 }
 - (UserBaseInfoNet*) stUserBaseInfoNet {
-  return result.stUserBaseInfoNet;
+  return resultCowBoyBankInfo.stUserBaseInfoNet;
 }
 - (CowBoyBankInfoBuilder*) setStUserBaseInfoNet:(UserBaseInfoNet*) value {
-  result.hasStUserBaseInfoNet = YES;
-  result.stUserBaseInfoNet = value;
+  resultCowBoyBankInfo.hasStUserBaseInfoNet = YES;
+  resultCowBoyBankInfo.stUserBaseInfoNet = value;
   return self;
 }
 - (CowBoyBankInfoBuilder*) setStUserBaseInfoNetBuilder:(UserBaseInfoNetBuilder*) builderForValue {
   return [self setStUserBaseInfoNet:[builderForValue build]];
 }
 - (CowBoyBankInfoBuilder*) mergeStUserBaseInfoNet:(UserBaseInfoNet*) value {
-  if (result.hasStUserBaseInfoNet &&
-      result.stUserBaseInfoNet != [UserBaseInfoNet defaultInstance]) {
-    result.stUserBaseInfoNet =
-      [[[UserBaseInfoNet builderWithPrototype:result.stUserBaseInfoNet] mergeFrom:value] buildPartial];
+  if (resultCowBoyBankInfo.hasStUserBaseInfoNet &&
+      resultCowBoyBankInfo.stUserBaseInfoNet != [UserBaseInfoNet defaultInstance]) {
+    resultCowBoyBankInfo.stUserBaseInfoNet =
+      [[[UserBaseInfoNet builderWithPrototype:resultCowBoyBankInfo.stUserBaseInfoNet] mergeFrom:value] buildPartial];
   } else {
-    result.stUserBaseInfoNet = value;
+    resultCowBoyBankInfo.stUserBaseInfoNet = value;
   }
-  result.hasStUserBaseInfoNet = YES;
+  resultCowBoyBankInfo.hasStUserBaseInfoNet = YES;
   return self;
 }
 - (CowBoyBankInfoBuilder*) clearStUserBaseInfoNet {
-  result.hasStUserBaseInfoNet = NO;
-  result.stUserBaseInfoNet = [UserBaseInfoNet defaultInstance];
+  resultCowBoyBankInfo.hasStUserBaseInfoNet = NO;
+  resultCowBoyBankInfo.stUserBaseInfoNet = [UserBaseInfoNet defaultInstance];
   return self;
 }
 @end
@@ -2046,32 +2264,32 @@ static CowBoyBankInfo* defaultCowBoyBankInfoInstance = nil;
 - (BOOL) hasStUserBaseInfoNet {
   return !!hasStUserBaseInfoNet_;
 }
-- (void) setHasStUserBaseInfoNet:(BOOL) value_ {
-  hasStUserBaseInfoNet_ = !!value_;
+- (void) setHasStUserBaseInfoNet:(BOOL) _value_ {
+  hasStUserBaseInfoNet_ = !!_value_;
 }
 @synthesize stUserBaseInfoNet;
 - (BOOL) hasIBankPercent {
   return !!hasIBankPercent_;
 }
-- (void) setHasIBankPercent:(BOOL) value_ {
-  hasIBankPercent_ = !!value_;
+- (void) setHasIBankPercent:(BOOL) _value_ {
+  hasIBankPercent_ = !!_value_;
 }
 @synthesize iBankPercent;
 - (BOOL) hasLBankChips {
   return !!hasLBankChips_;
 }
-- (void) setHasLBankChips:(BOOL) value_ {
-  hasLBankChips_ = !!value_;
+- (void) setHasLBankChips:(BOOL) _value_ {
+  hasLBankChips_ = !!_value_;
 }
 @synthesize lBankChips;
 - (BOOL) hasLClubId {
   return !!hasLClubId_;
 }
-- (void) setHasLClubId:(BOOL) value_ {
-  hasLClubId_ = !!value_;
+- (void) setHasLClubId:(BOOL) _value_ {
+  hasLClubId_ = !!_value_;
 }
 @synthesize lClubId;
-- (id) init {
+- (instancetype) init {
   if ((self = [super init])) {
     self.stUserBaseInfoNet = [UserBaseInfoNet defaultInstance];
     self.iBankPercent = 0;
@@ -2086,10 +2304,10 @@ static CowBoyQueuedBankInfo* defaultCowBoyQueuedBankInfoInstance = nil;
     defaultCowBoyQueuedBankInfoInstance = [[CowBoyQueuedBankInfo alloc] init];
   }
 }
-+ (CowBoyQueuedBankInfo*) defaultInstance {
++ (instancetype) defaultInstance {
   return defaultCowBoyQueuedBankInfoInstance;
 }
-- (CowBoyQueuedBankInfo*) defaultInstance {
+- (instancetype) defaultInstance {
   return defaultCowBoyQueuedBankInfoInstance;
 }
 - (BOOL) isInitialized {
@@ -2186,6 +2404,23 @@ static CowBoyQueuedBankInfo* defaultCowBoyQueuedBankInfoInstance = nil;
   }
   [self.unknownFields writeDescriptionTo:output withIndent:indent];
 }
+- (void) storeInDictionary:(NSMutableDictionary *)dictionary {
+  if (self.hasStUserBaseInfoNet) {
+   NSMutableDictionary *messageDictionary = [NSMutableDictionary dictionary]; 
+   [self.stUserBaseInfoNet storeInDictionary:messageDictionary];
+   [dictionary setObject:[NSDictionary dictionaryWithDictionary:messageDictionary] forKey:@"stUserBaseInfoNet"];
+  }
+  if (self.hasIBankPercent) {
+    [dictionary setObject: [NSNumber numberWithInteger:self.iBankPercent] forKey: @"iBankPercent"];
+  }
+  if (self.hasLBankChips) {
+    [dictionary setObject: [NSNumber numberWithLongLong:self.lBankChips] forKey: @"lBankChips"];
+  }
+  if (self.hasLClubId) {
+    [dictionary setObject: [NSNumber numberWithLongLong:self.lClubId] forKey: @"lClubId"];
+  }
+  [self.unknownFields storeInDictionary:dictionary];
+}
 - (BOOL) isEqual:(id)other {
   if (other == self) {
     return YES;
@@ -2225,26 +2460,26 @@ static CowBoyQueuedBankInfo* defaultCowBoyQueuedBankInfoInstance = nil;
 @end
 
 @interface CowBoyQueuedBankInfoBuilder()
-@property (strong) CowBoyQueuedBankInfo* result;
+@property (strong) CowBoyQueuedBankInfo* resultCowBoyQueuedBankInfo;
 @end
 
 @implementation CowBoyQueuedBankInfoBuilder
-@synthesize result;
-- (id) init {
+@synthesize resultCowBoyQueuedBankInfo;
+- (instancetype) init {
   if ((self = [super init])) {
-    self.result = [[CowBoyQueuedBankInfo alloc] init];
+    self.resultCowBoyQueuedBankInfo = [[CowBoyQueuedBankInfo alloc] init];
   }
   return self;
 }
 - (PBGeneratedMessage*) internalGetResult {
-  return result;
+  return resultCowBoyQueuedBankInfo;
 }
 - (CowBoyQueuedBankInfoBuilder*) clear {
-  self.result = [[CowBoyQueuedBankInfo alloc] init];
+  self.resultCowBoyQueuedBankInfo = [[CowBoyQueuedBankInfo alloc] init];
   return self;
 }
 - (CowBoyQueuedBankInfoBuilder*) clone {
-  return [CowBoyQueuedBankInfo builderWithPrototype:result];
+  return [CowBoyQueuedBankInfo builderWithPrototype:resultCowBoyQueuedBankInfo];
 }
 - (CowBoyQueuedBankInfo*) defaultInstance {
   return [CowBoyQueuedBankInfo defaultInstance];
@@ -2254,8 +2489,8 @@ static CowBoyQueuedBankInfo* defaultCowBoyQueuedBankInfoInstance = nil;
   return [self buildPartial];
 }
 - (CowBoyQueuedBankInfo*) buildPartial {
-  CowBoyQueuedBankInfo* returnMe = result;
-  self.result = nil;
+  CowBoyQueuedBankInfo* returnMe = resultCowBoyQueuedBankInfo;
+  self.resultCowBoyQueuedBankInfo = nil;
   return returnMe;
 }
 - (CowBoyQueuedBankInfoBuilder*) mergeFrom:(CowBoyQueuedBankInfo*) other {
@@ -2320,89 +2555,89 @@ static CowBoyQueuedBankInfo* defaultCowBoyQueuedBankInfoInstance = nil;
   }
 }
 - (BOOL) hasStUserBaseInfoNet {
-  return result.hasStUserBaseInfoNet;
+  return resultCowBoyQueuedBankInfo.hasStUserBaseInfoNet;
 }
 - (UserBaseInfoNet*) stUserBaseInfoNet {
-  return result.stUserBaseInfoNet;
+  return resultCowBoyQueuedBankInfo.stUserBaseInfoNet;
 }
 - (CowBoyQueuedBankInfoBuilder*) setStUserBaseInfoNet:(UserBaseInfoNet*) value {
-  result.hasStUserBaseInfoNet = YES;
-  result.stUserBaseInfoNet = value;
+  resultCowBoyQueuedBankInfo.hasStUserBaseInfoNet = YES;
+  resultCowBoyQueuedBankInfo.stUserBaseInfoNet = value;
   return self;
 }
 - (CowBoyQueuedBankInfoBuilder*) setStUserBaseInfoNetBuilder:(UserBaseInfoNetBuilder*) builderForValue {
   return [self setStUserBaseInfoNet:[builderForValue build]];
 }
 - (CowBoyQueuedBankInfoBuilder*) mergeStUserBaseInfoNet:(UserBaseInfoNet*) value {
-  if (result.hasStUserBaseInfoNet &&
-      result.stUserBaseInfoNet != [UserBaseInfoNet defaultInstance]) {
-    result.stUserBaseInfoNet =
-      [[[UserBaseInfoNet builderWithPrototype:result.stUserBaseInfoNet] mergeFrom:value] buildPartial];
+  if (resultCowBoyQueuedBankInfo.hasStUserBaseInfoNet &&
+      resultCowBoyQueuedBankInfo.stUserBaseInfoNet != [UserBaseInfoNet defaultInstance]) {
+    resultCowBoyQueuedBankInfo.stUserBaseInfoNet =
+      [[[UserBaseInfoNet builderWithPrototype:resultCowBoyQueuedBankInfo.stUserBaseInfoNet] mergeFrom:value] buildPartial];
   } else {
-    result.stUserBaseInfoNet = value;
+    resultCowBoyQueuedBankInfo.stUserBaseInfoNet = value;
   }
-  result.hasStUserBaseInfoNet = YES;
+  resultCowBoyQueuedBankInfo.hasStUserBaseInfoNet = YES;
   return self;
 }
 - (CowBoyQueuedBankInfoBuilder*) clearStUserBaseInfoNet {
-  result.hasStUserBaseInfoNet = NO;
-  result.stUserBaseInfoNet = [UserBaseInfoNet defaultInstance];
+  resultCowBoyQueuedBankInfo.hasStUserBaseInfoNet = NO;
+  resultCowBoyQueuedBankInfo.stUserBaseInfoNet = [UserBaseInfoNet defaultInstance];
   return self;
 }
 - (BOOL) hasIBankPercent {
-  return result.hasIBankPercent;
+  return resultCowBoyQueuedBankInfo.hasIBankPercent;
 }
 - (SInt32) iBankPercent {
-  return result.iBankPercent;
+  return resultCowBoyQueuedBankInfo.iBankPercent;
 }
 - (CowBoyQueuedBankInfoBuilder*) setIBankPercent:(SInt32) value {
-  result.hasIBankPercent = YES;
-  result.iBankPercent = value;
+  resultCowBoyQueuedBankInfo.hasIBankPercent = YES;
+  resultCowBoyQueuedBankInfo.iBankPercent = value;
   return self;
 }
 - (CowBoyQueuedBankInfoBuilder*) clearIBankPercent {
-  result.hasIBankPercent = NO;
-  result.iBankPercent = 0;
+  resultCowBoyQueuedBankInfo.hasIBankPercent = NO;
+  resultCowBoyQueuedBankInfo.iBankPercent = 0;
   return self;
 }
 - (BOOL) hasLBankChips {
-  return result.hasLBankChips;
+  return resultCowBoyQueuedBankInfo.hasLBankChips;
 }
 - (SInt64) lBankChips {
-  return result.lBankChips;
+  return resultCowBoyQueuedBankInfo.lBankChips;
 }
 - (CowBoyQueuedBankInfoBuilder*) setLBankChips:(SInt64) value {
-  result.hasLBankChips = YES;
-  result.lBankChips = value;
+  resultCowBoyQueuedBankInfo.hasLBankChips = YES;
+  resultCowBoyQueuedBankInfo.lBankChips = value;
   return self;
 }
 - (CowBoyQueuedBankInfoBuilder*) clearLBankChips {
-  result.hasLBankChips = NO;
-  result.lBankChips = 0L;
+  resultCowBoyQueuedBankInfo.hasLBankChips = NO;
+  resultCowBoyQueuedBankInfo.lBankChips = 0L;
   return self;
 }
 - (BOOL) hasLClubId {
-  return result.hasLClubId;
+  return resultCowBoyQueuedBankInfo.hasLClubId;
 }
 - (SInt64) lClubId {
-  return result.lClubId;
+  return resultCowBoyQueuedBankInfo.lClubId;
 }
 - (CowBoyQueuedBankInfoBuilder*) setLClubId:(SInt64) value {
-  result.hasLClubId = YES;
-  result.lClubId = value;
+  resultCowBoyQueuedBankInfo.hasLClubId = YES;
+  resultCowBoyQueuedBankInfo.lClubId = value;
   return self;
 }
 - (CowBoyQueuedBankInfoBuilder*) clearLClubId {
-  result.hasLClubId = NO;
-  result.lClubId = 0L;
+  resultCowBoyQueuedBankInfo.hasLClubId = NO;
+  resultCowBoyQueuedBankInfo.lClubId = 0L;
   return self;
 }
 @end
 
 @interface CowBoyGameRoomBankInfos ()
 @property (strong) CowBoyBankInfo* stHostBankInfo;
-@property (strong) NSMutableArray * vPlayerBankInfoArray;
-@property (strong) NSMutableArray * vCowBoyQueuedBankInfoArray;
+@property (strong) NSMutableArray<CowBoyBankInfo*> * vPlayerBankInfoArray;
+@property (strong) NSMutableArray<CowBoyQueuedBankInfo*> * vCowBoyQueuedBankInfoArray;
 @end
 
 @implementation CowBoyGameRoomBankInfos
@@ -2410,15 +2645,15 @@ static CowBoyQueuedBankInfo* defaultCowBoyQueuedBankInfoInstance = nil;
 - (BOOL) hasStHostBankInfo {
   return !!hasStHostBankInfo_;
 }
-- (void) setHasStHostBankInfo:(BOOL) value_ {
-  hasStHostBankInfo_ = !!value_;
+- (void) setHasStHostBankInfo:(BOOL) _value_ {
+  hasStHostBankInfo_ = !!_value_;
 }
 @synthesize stHostBankInfo;
 @synthesize vPlayerBankInfoArray;
 @dynamic vPlayerBankInfo;
 @synthesize vCowBoyQueuedBankInfoArray;
 @dynamic vCowBoyQueuedBankInfo;
-- (id) init {
+- (instancetype) init {
   if ((self = [super init])) {
     self.stHostBankInfo = [CowBoyBankInfo defaultInstance];
   }
@@ -2430,19 +2665,19 @@ static CowBoyGameRoomBankInfos* defaultCowBoyGameRoomBankInfosInstance = nil;
     defaultCowBoyGameRoomBankInfosInstance = [[CowBoyGameRoomBankInfos alloc] init];
   }
 }
-+ (CowBoyGameRoomBankInfos*) defaultInstance {
++ (instancetype) defaultInstance {
   return defaultCowBoyGameRoomBankInfosInstance;
 }
-- (CowBoyGameRoomBankInfos*) defaultInstance {
+- (instancetype) defaultInstance {
   return defaultCowBoyGameRoomBankInfosInstance;
 }
-- (NSArray *)vPlayerBankInfo {
+- (NSArray<CowBoyBankInfo*> *)vPlayerBankInfo {
   return vPlayerBankInfoArray;
 }
 - (CowBoyBankInfo*)vPlayerBankInfoAtIndex:(NSUInteger)index {
   return [vPlayerBankInfoArray objectAtIndex:index];
 }
-- (NSArray *)vCowBoyQueuedBankInfo {
+- (NSArray<CowBoyQueuedBankInfo*> *)vCowBoyQueuedBankInfo {
   return vCowBoyQueuedBankInfoArray;
 }
 - (CowBoyQueuedBankInfo*)vCowBoyQueuedBankInfoAtIndex:(NSUInteger)index {
@@ -2555,6 +2790,24 @@ static CowBoyGameRoomBankInfos* defaultCowBoyGameRoomBankInfosInstance = nil;
   }];
   [self.unknownFields writeDescriptionTo:output withIndent:indent];
 }
+- (void) storeInDictionary:(NSMutableDictionary *)dictionary {
+  if (self.hasStHostBankInfo) {
+   NSMutableDictionary *messageDictionary = [NSMutableDictionary dictionary]; 
+   [self.stHostBankInfo storeInDictionary:messageDictionary];
+   [dictionary setObject:[NSDictionary dictionaryWithDictionary:messageDictionary] forKey:@"stHostBankInfo"];
+  }
+  for (CowBoyBankInfo* element in self.vPlayerBankInfoArray) {
+    NSMutableDictionary *elementDictionary = [NSMutableDictionary dictionary];
+    [element storeInDictionary:elementDictionary];
+    [dictionary setObject:[NSDictionary dictionaryWithDictionary:elementDictionary] forKey:@"vPlayerBankInfo"];
+  }
+  for (CowBoyQueuedBankInfo* element in self.vCowBoyQueuedBankInfoArray) {
+    NSMutableDictionary *elementDictionary = [NSMutableDictionary dictionary];
+    [element storeInDictionary:elementDictionary];
+    [dictionary setObject:[NSDictionary dictionaryWithDictionary:elementDictionary] forKey:@"vCowBoyQueuedBankInfo"];
+  }
+  [self.unknownFields storeInDictionary:dictionary];
+}
 - (BOOL) isEqual:(id)other {
   if (other == self) {
     return YES;
@@ -2587,26 +2840,26 @@ static CowBoyGameRoomBankInfos* defaultCowBoyGameRoomBankInfosInstance = nil;
 @end
 
 @interface CowBoyGameRoomBankInfosBuilder()
-@property (strong) CowBoyGameRoomBankInfos* result;
+@property (strong) CowBoyGameRoomBankInfos* resultCowBoyGameRoomBankInfos;
 @end
 
 @implementation CowBoyGameRoomBankInfosBuilder
-@synthesize result;
-- (id) init {
+@synthesize resultCowBoyGameRoomBankInfos;
+- (instancetype) init {
   if ((self = [super init])) {
-    self.result = [[CowBoyGameRoomBankInfos alloc] init];
+    self.resultCowBoyGameRoomBankInfos = [[CowBoyGameRoomBankInfos alloc] init];
   }
   return self;
 }
 - (PBGeneratedMessage*) internalGetResult {
-  return result;
+  return resultCowBoyGameRoomBankInfos;
 }
 - (CowBoyGameRoomBankInfosBuilder*) clear {
-  self.result = [[CowBoyGameRoomBankInfos alloc] init];
+  self.resultCowBoyGameRoomBankInfos = [[CowBoyGameRoomBankInfos alloc] init];
   return self;
 }
 - (CowBoyGameRoomBankInfosBuilder*) clone {
-  return [CowBoyGameRoomBankInfos builderWithPrototype:result];
+  return [CowBoyGameRoomBankInfos builderWithPrototype:resultCowBoyGameRoomBankInfos];
 }
 - (CowBoyGameRoomBankInfos*) defaultInstance {
   return [CowBoyGameRoomBankInfos defaultInstance];
@@ -2616,8 +2869,8 @@ static CowBoyGameRoomBankInfos* defaultCowBoyGameRoomBankInfosInstance = nil;
   return [self buildPartial];
 }
 - (CowBoyGameRoomBankInfos*) buildPartial {
-  CowBoyGameRoomBankInfos* returnMe = result;
-  self.result = nil;
+  CowBoyGameRoomBankInfos* returnMe = resultCowBoyGameRoomBankInfos;
+  self.resultCowBoyGameRoomBankInfos = nil;
   return returnMe;
 }
 - (CowBoyGameRoomBankInfosBuilder*) mergeFrom:(CowBoyGameRoomBankInfos*) other {
@@ -2628,17 +2881,17 @@ static CowBoyGameRoomBankInfos* defaultCowBoyGameRoomBankInfosInstance = nil;
     [self mergeStHostBankInfo:other.stHostBankInfo];
   }
   if (other.vPlayerBankInfoArray.count > 0) {
-    if (result.vPlayerBankInfoArray == nil) {
-      result.vPlayerBankInfoArray = [[NSMutableArray alloc] initWithArray:other.vPlayerBankInfoArray];
+    if (resultCowBoyGameRoomBankInfos.vPlayerBankInfoArray == nil) {
+      resultCowBoyGameRoomBankInfos.vPlayerBankInfoArray = [[NSMutableArray alloc] initWithArray:other.vPlayerBankInfoArray];
     } else {
-      [result.vPlayerBankInfoArray addObjectsFromArray:other.vPlayerBankInfoArray];
+      [resultCowBoyGameRoomBankInfos.vPlayerBankInfoArray addObjectsFromArray:other.vPlayerBankInfoArray];
     }
   }
   if (other.vCowBoyQueuedBankInfoArray.count > 0) {
-    if (result.vCowBoyQueuedBankInfoArray == nil) {
-      result.vCowBoyQueuedBankInfoArray = [[NSMutableArray alloc] initWithArray:other.vCowBoyQueuedBankInfoArray];
+    if (resultCowBoyGameRoomBankInfos.vCowBoyQueuedBankInfoArray == nil) {
+      resultCowBoyGameRoomBankInfos.vCowBoyQueuedBankInfoArray = [[NSMutableArray alloc] initWithArray:other.vCowBoyQueuedBankInfoArray];
     } else {
-      [result.vCowBoyQueuedBankInfoArray addObjectsFromArray:other.vCowBoyQueuedBankInfoArray];
+      [resultCowBoyGameRoomBankInfos.vCowBoyQueuedBankInfoArray addObjectsFromArray:other.vCowBoyQueuedBankInfoArray];
     }
   }
   [self mergeUnknownFields:other.unknownFields];
@@ -2687,75 +2940,75 @@ static CowBoyGameRoomBankInfos* defaultCowBoyGameRoomBankInfosInstance = nil;
   }
 }
 - (BOOL) hasStHostBankInfo {
-  return result.hasStHostBankInfo;
+  return resultCowBoyGameRoomBankInfos.hasStHostBankInfo;
 }
 - (CowBoyBankInfo*) stHostBankInfo {
-  return result.stHostBankInfo;
+  return resultCowBoyGameRoomBankInfos.stHostBankInfo;
 }
 - (CowBoyGameRoomBankInfosBuilder*) setStHostBankInfo:(CowBoyBankInfo*) value {
-  result.hasStHostBankInfo = YES;
-  result.stHostBankInfo = value;
+  resultCowBoyGameRoomBankInfos.hasStHostBankInfo = YES;
+  resultCowBoyGameRoomBankInfos.stHostBankInfo = value;
   return self;
 }
 - (CowBoyGameRoomBankInfosBuilder*) setStHostBankInfoBuilder:(CowBoyBankInfoBuilder*) builderForValue {
   return [self setStHostBankInfo:[builderForValue build]];
 }
 - (CowBoyGameRoomBankInfosBuilder*) mergeStHostBankInfo:(CowBoyBankInfo*) value {
-  if (result.hasStHostBankInfo &&
-      result.stHostBankInfo != [CowBoyBankInfo defaultInstance]) {
-    result.stHostBankInfo =
-      [[[CowBoyBankInfo builderWithPrototype:result.stHostBankInfo] mergeFrom:value] buildPartial];
+  if (resultCowBoyGameRoomBankInfos.hasStHostBankInfo &&
+      resultCowBoyGameRoomBankInfos.stHostBankInfo != [CowBoyBankInfo defaultInstance]) {
+    resultCowBoyGameRoomBankInfos.stHostBankInfo =
+      [[[CowBoyBankInfo builderWithPrototype:resultCowBoyGameRoomBankInfos.stHostBankInfo] mergeFrom:value] buildPartial];
   } else {
-    result.stHostBankInfo = value;
+    resultCowBoyGameRoomBankInfos.stHostBankInfo = value;
   }
-  result.hasStHostBankInfo = YES;
+  resultCowBoyGameRoomBankInfos.hasStHostBankInfo = YES;
   return self;
 }
 - (CowBoyGameRoomBankInfosBuilder*) clearStHostBankInfo {
-  result.hasStHostBankInfo = NO;
-  result.stHostBankInfo = [CowBoyBankInfo defaultInstance];
+  resultCowBoyGameRoomBankInfos.hasStHostBankInfo = NO;
+  resultCowBoyGameRoomBankInfos.stHostBankInfo = [CowBoyBankInfo defaultInstance];
   return self;
 }
-- (NSMutableArray *)vPlayerBankInfo {
-  return result.vPlayerBankInfoArray;
+- (NSMutableArray<CowBoyBankInfo*> *)vPlayerBankInfo {
+  return resultCowBoyGameRoomBankInfos.vPlayerBankInfoArray;
 }
 - (CowBoyBankInfo*)vPlayerBankInfoAtIndex:(NSUInteger)index {
-  return [result vPlayerBankInfoAtIndex:index];
+  return [resultCowBoyGameRoomBankInfos vPlayerBankInfoAtIndex:index];
 }
 - (CowBoyGameRoomBankInfosBuilder *)addVPlayerBankInfo:(CowBoyBankInfo*)value {
-  if (result.vPlayerBankInfoArray == nil) {
-    result.vPlayerBankInfoArray = [[NSMutableArray alloc]init];
+  if (resultCowBoyGameRoomBankInfos.vPlayerBankInfoArray == nil) {
+    resultCowBoyGameRoomBankInfos.vPlayerBankInfoArray = [[NSMutableArray alloc]init];
   }
-  [result.vPlayerBankInfoArray addObject:value];
+  [resultCowBoyGameRoomBankInfos.vPlayerBankInfoArray addObject:value];
   return self;
 }
-- (CowBoyGameRoomBankInfosBuilder *)setVPlayerBankInfoArray:(NSArray *)array {
-  result.vPlayerBankInfoArray = [[NSMutableArray alloc]initWithArray:array];
+- (CowBoyGameRoomBankInfosBuilder *)setVPlayerBankInfoArray:(NSArray<CowBoyBankInfo*> *)array {
+  resultCowBoyGameRoomBankInfos.vPlayerBankInfoArray = [[NSMutableArray alloc]initWithArray:array];
   return self;
 }
 - (CowBoyGameRoomBankInfosBuilder *)clearVPlayerBankInfo {
-  result.vPlayerBankInfoArray = nil;
+  resultCowBoyGameRoomBankInfos.vPlayerBankInfoArray = nil;
   return self;
 }
-- (NSMutableArray *)vCowBoyQueuedBankInfo {
-  return result.vCowBoyQueuedBankInfoArray;
+- (NSMutableArray<CowBoyQueuedBankInfo*> *)vCowBoyQueuedBankInfo {
+  return resultCowBoyGameRoomBankInfos.vCowBoyQueuedBankInfoArray;
 }
 - (CowBoyQueuedBankInfo*)vCowBoyQueuedBankInfoAtIndex:(NSUInteger)index {
-  return [result vCowBoyQueuedBankInfoAtIndex:index];
+  return [resultCowBoyGameRoomBankInfos vCowBoyQueuedBankInfoAtIndex:index];
 }
 - (CowBoyGameRoomBankInfosBuilder *)addVCowBoyQueuedBankInfo:(CowBoyQueuedBankInfo*)value {
-  if (result.vCowBoyQueuedBankInfoArray == nil) {
-    result.vCowBoyQueuedBankInfoArray = [[NSMutableArray alloc]init];
+  if (resultCowBoyGameRoomBankInfos.vCowBoyQueuedBankInfoArray == nil) {
+    resultCowBoyGameRoomBankInfos.vCowBoyQueuedBankInfoArray = [[NSMutableArray alloc]init];
   }
-  [result.vCowBoyQueuedBankInfoArray addObject:value];
+  [resultCowBoyGameRoomBankInfos.vCowBoyQueuedBankInfoArray addObject:value];
   return self;
 }
-- (CowBoyGameRoomBankInfosBuilder *)setVCowBoyQueuedBankInfoArray:(NSArray *)array {
-  result.vCowBoyQueuedBankInfoArray = [[NSMutableArray alloc]initWithArray:array];
+- (CowBoyGameRoomBankInfosBuilder *)setVCowBoyQueuedBankInfoArray:(NSArray<CowBoyQueuedBankInfo*> *)array {
+  resultCowBoyGameRoomBankInfos.vCowBoyQueuedBankInfoArray = [[NSMutableArray alloc]initWithArray:array];
   return self;
 }
 - (CowBoyGameRoomBankInfosBuilder *)clearVCowBoyQueuedBankInfo {
-  result.vCowBoyQueuedBankInfoArray = nil;
+  resultCowBoyGameRoomBankInfos.vCowBoyQueuedBankInfoArray = nil;
   return self;
 }
 @end
@@ -2771,25 +3024,25 @@ static CowBoyGameRoomBankInfos* defaultCowBoyGameRoomBankInfosInstance = nil;
 - (BOOL) hasLhandId {
   return !!hasLhandId_;
 }
-- (void) setHasLhandId:(BOOL) value_ {
-  hasLhandId_ = !!value_;
+- (void) setHasLhandId:(BOOL) _value_ {
+  hasLhandId_ = !!_value_;
 }
 @synthesize lhandId;
 - (BOOL) hasEWinState {
   return !!hasEWinState_;
 }
-- (void) setHasEWinState:(BOOL) value_ {
-  hasEWinState_ = !!value_;
+- (void) setHasEWinState:(BOOL) _value_ {
+  hasEWinState_ = !!_value_;
 }
 @synthesize eWinState;
 - (BOOL) hasEWinCardType {
   return !!hasEWinCardType_;
 }
-- (void) setHasEWinCardType:(BOOL) value_ {
-  hasEWinCardType_ = !!value_;
+- (void) setHasEWinCardType:(BOOL) _value_ {
+  hasEWinCardType_ = !!_value_;
 }
 @synthesize eWinCardType;
-- (id) init {
+- (instancetype) init {
   if ((self = [super init])) {
     self.lhandId = 0L;
     self.eWinState = WIN_STATEDeuce;
@@ -2803,10 +3056,10 @@ static CowBoyHandResultInfo* defaultCowBoyHandResultInfoInstance = nil;
     defaultCowBoyHandResultInfoInstance = [[CowBoyHandResultInfo alloc] init];
   }
 }
-+ (CowBoyHandResultInfo*) defaultInstance {
++ (instancetype) defaultInstance {
   return defaultCowBoyHandResultInfoInstance;
 }
-- (CowBoyHandResultInfo*) defaultInstance {
+- (instancetype) defaultInstance {
   return defaultCowBoyHandResultInfoInstance;
 }
 - (BOOL) isInitialized {
@@ -2885,12 +3138,24 @@ static CowBoyHandResultInfo* defaultCowBoyHandResultInfoInstance = nil;
     [output appendFormat:@"%@%@: %@\n", indent, @"lhandId", [NSNumber numberWithLongLong:self.lhandId]];
   }
   if (self.hasEWinState) {
-    [output appendFormat:@"%@%@: %d\n", indent, @"eWinState", self.eWinState];
+    [output appendFormat:@"%@%@: %@\n", indent, @"eWinState", NSStringFromWIN_STATE(self.eWinState)];
   }
   if (self.hasEWinCardType) {
-    [output appendFormat:@"%@%@: %d\n", indent, @"eWinCardType", self.eWinCardType];
+    [output appendFormat:@"%@%@: %@\n", indent, @"eWinCardType", NSStringFromCARD_TYPE(self.eWinCardType)];
   }
   [self.unknownFields writeDescriptionTo:output withIndent:indent];
+}
+- (void) storeInDictionary:(NSMutableDictionary *)dictionary {
+  if (self.hasLhandId) {
+    [dictionary setObject: [NSNumber numberWithLongLong:self.lhandId] forKey: @"lhandId"];
+  }
+  if (self.hasEWinState) {
+    [dictionary setObject: @(self.eWinState) forKey: @"eWinState"];
+  }
+  if (self.hasEWinCardType) {
+    [dictionary setObject: @(self.eWinCardType) forKey: @"eWinCardType"];
+  }
+  [self.unknownFields storeInDictionary:dictionary];
 }
 - (BOOL) isEqual:(id)other {
   if (other == self) {
@@ -2926,26 +3191,26 @@ static CowBoyHandResultInfo* defaultCowBoyHandResultInfoInstance = nil;
 @end
 
 @interface CowBoyHandResultInfoBuilder()
-@property (strong) CowBoyHandResultInfo* result;
+@property (strong) CowBoyHandResultInfo* resultCowBoyHandResultInfo;
 @end
 
 @implementation CowBoyHandResultInfoBuilder
-@synthesize result;
-- (id) init {
+@synthesize resultCowBoyHandResultInfo;
+- (instancetype) init {
   if ((self = [super init])) {
-    self.result = [[CowBoyHandResultInfo alloc] init];
+    self.resultCowBoyHandResultInfo = [[CowBoyHandResultInfo alloc] init];
   }
   return self;
 }
 - (PBGeneratedMessage*) internalGetResult {
-  return result;
+  return resultCowBoyHandResultInfo;
 }
 - (CowBoyHandResultInfoBuilder*) clear {
-  self.result = [[CowBoyHandResultInfo alloc] init];
+  self.resultCowBoyHandResultInfo = [[CowBoyHandResultInfo alloc] init];
   return self;
 }
 - (CowBoyHandResultInfoBuilder*) clone {
-  return [CowBoyHandResultInfo builderWithPrototype:result];
+  return [CowBoyHandResultInfo builderWithPrototype:resultCowBoyHandResultInfo];
 }
 - (CowBoyHandResultInfo*) defaultInstance {
   return [CowBoyHandResultInfo defaultInstance];
@@ -2955,8 +3220,8 @@ static CowBoyHandResultInfo* defaultCowBoyHandResultInfoInstance = nil;
   return [self buildPartial];
 }
 - (CowBoyHandResultInfo*) buildPartial {
-  CowBoyHandResultInfo* returnMe = result;
-  self.result = nil;
+  CowBoyHandResultInfo* returnMe = resultCowBoyHandResultInfo;
+  self.resultCowBoyHandResultInfo = nil;
   return returnMe;
 }
 - (CowBoyHandResultInfoBuilder*) mergeFrom:(CowBoyHandResultInfo*) other {
@@ -3019,51 +3284,51 @@ static CowBoyHandResultInfo* defaultCowBoyHandResultInfoInstance = nil;
   }
 }
 - (BOOL) hasLhandId {
-  return result.hasLhandId;
+  return resultCowBoyHandResultInfo.hasLhandId;
 }
 - (SInt64) lhandId {
-  return result.lhandId;
+  return resultCowBoyHandResultInfo.lhandId;
 }
 - (CowBoyHandResultInfoBuilder*) setLhandId:(SInt64) value {
-  result.hasLhandId = YES;
-  result.lhandId = value;
+  resultCowBoyHandResultInfo.hasLhandId = YES;
+  resultCowBoyHandResultInfo.lhandId = value;
   return self;
 }
 - (CowBoyHandResultInfoBuilder*) clearLhandId {
-  result.hasLhandId = NO;
-  result.lhandId = 0L;
+  resultCowBoyHandResultInfo.hasLhandId = NO;
+  resultCowBoyHandResultInfo.lhandId = 0L;
   return self;
 }
 - (BOOL) hasEWinState {
-  return result.hasEWinState;
+  return resultCowBoyHandResultInfo.hasEWinState;
 }
 - (WIN_STATE) eWinState {
-  return result.eWinState;
+  return resultCowBoyHandResultInfo.eWinState;
 }
 - (CowBoyHandResultInfoBuilder*) setEWinState:(WIN_STATE) value {
-  result.hasEWinState = YES;
-  result.eWinState = value;
+  resultCowBoyHandResultInfo.hasEWinState = YES;
+  resultCowBoyHandResultInfo.eWinState = value;
   return self;
 }
 - (CowBoyHandResultInfoBuilder*) clearEWinState {
-  result.hasEWinState = NO;
-  result.eWinState = WIN_STATEDeuce;
+  resultCowBoyHandResultInfo.hasEWinState = NO;
+  resultCowBoyHandResultInfo.eWinState = WIN_STATEDeuce;
   return self;
 }
 - (BOOL) hasEWinCardType {
-  return result.hasEWinCardType;
+  return resultCowBoyHandResultInfo.hasEWinCardType;
 }
 - (CARD_TYPE) eWinCardType {
-  return result.eWinCardType;
+  return resultCowBoyHandResultInfo.eWinCardType;
 }
 - (CowBoyHandResultInfoBuilder*) setEWinCardType:(CARD_TYPE) value {
-  result.hasEWinCardType = YES;
-  result.eWinCardType = value;
+  resultCowBoyHandResultInfo.hasEWinCardType = YES;
+  resultCowBoyHandResultInfo.eWinCardType = value;
   return self;
 }
 - (CowBoyHandResultInfoBuilder*) clearEWinCardType {
-  result.hasEWinCardType = NO;
-  result.eWinCardType = CARD_TYPECardTypeHighCard;
+  resultCowBoyHandResultInfo.hasEWinCardType = NO;
+  resultCowBoyHandResultInfo.eWinCardType = CARD_TYPECardTypeHighCard;
   return self;
 }
 @end
@@ -3089,95 +3354,95 @@ static CowBoyHandResultInfo* defaultCowBoyHandResultInfoInstance = nil;
 - (BOOL) hasStUserBaseInfoNet {
   return !!hasStUserBaseInfoNet_;
 }
-- (void) setHasStUserBaseInfoNet:(BOOL) value_ {
-  hasStUserBaseInfoNet_ = !!value_;
+- (void) setHasStUserBaseInfoNet:(BOOL) _value_ {
+  hasStUserBaseInfoNet_ = !!_value_;
 }
 @synthesize stUserBaseInfoNet;
 - (BOOL) hasLRoomId {
   return !!hasLRoomId_;
 }
-- (void) setHasLRoomId:(BOOL) value_ {
-  hasLRoomId_ = !!value_;
+- (void) setHasLRoomId:(BOOL) _value_ {
+  hasLRoomId_ = !!_value_;
 }
 @synthesize lRoomId;
 - (BOOL) hasLRemainChip {
   return !!hasLRemainChip_;
 }
-- (void) setHasLRemainChip:(BOOL) value_ {
-  hasLRemainChip_ = !!value_;
+- (void) setHasLRemainChip:(BOOL) _value_ {
+  hasLRemainChip_ = !!_value_;
 }
 @synthesize lRemainChip;
 - (BOOL) hasBBuyin {
   return !!hasBBuyin_;
 }
-- (void) setHasBBuyin:(BOOL) value_ {
-  hasBBuyin_ = !!value_;
+- (void) setHasBBuyin:(BOOL) _value_ {
+  hasBBuyin_ = !!_value_;
 }
 @synthesize bBuyin;
 - (BOOL) hasLBuyinChip {
   return !!hasLBuyinChip_;
 }
-- (void) setHasLBuyinChip:(BOOL) value_ {
-  hasLBuyinChip_ = !!value_;
+- (void) setHasLBuyinChip:(BOOL) _value_ {
+  hasLBuyinChip_ = !!_value_;
 }
 @synthesize lBuyinChip;
 - (BOOL) hasLBuyinClubId {
   return !!hasLBuyinClubId_;
 }
-- (void) setHasLBuyinClubId:(BOOL) value_ {
-  hasLBuyinClubId_ = !!value_;
+- (void) setHasLBuyinClubId:(BOOL) _value_ {
+  hasLBuyinClubId_ = !!_value_;
 }
 @synthesize lBuyinClubId;
 - (BOOL) hasBWaitingBuyinConfirmation {
   return !!hasBWaitingBuyinConfirmation_;
 }
-- (void) setHasBWaitingBuyinConfirmation:(BOOL) value_ {
-  hasBWaitingBuyinConfirmation_ = !!value_;
+- (void) setHasBWaitingBuyinConfirmation:(BOOL) _value_ {
+  hasBWaitingBuyinConfirmation_ = !!_value_;
 }
 @synthesize bWaitingBuyinConfirmation;
 - (BOOL) hasLBuyinTime {
   return !!hasLBuyinTime_;
 }
-- (void) setHasLBuyinTime:(BOOL) value_ {
-  hasLBuyinTime_ = !!value_;
+- (void) setHasLBuyinTime:(BOOL) _value_ {
+  hasLBuyinTime_ = !!_value_;
 }
 @synthesize lBuyinTime;
 - (BOOL) hasLCurrentHandWinChip {
   return !!hasLCurrentHandWinChip_;
 }
-- (void) setHasLCurrentHandWinChip:(BOOL) value_ {
-  hasLCurrentHandWinChip_ = !!value_;
+- (void) setHasLCurrentHandWinChip:(BOOL) _value_ {
+  hasLCurrentHandWinChip_ = !!_value_;
 }
 @synthesize lCurrentHandWinChip;
 - (BOOL) hasStCowBoyBetInfos {
   return !!hasStCowBoyBetInfos_;
 }
-- (void) setHasStCowBoyBetInfos:(BOOL) value_ {
-  hasStCowBoyBetInfos_ = !!value_;
+- (void) setHasStCowBoyBetInfos:(BOOL) _value_ {
+  hasStCowBoyBetInfos_ = !!_value_;
 }
 @synthesize stCowBoyBetInfos;
 - (BOOL) hasIHandsSinceLastBet {
   return !!hasIHandsSinceLastBet_;
 }
-- (void) setHasIHandsSinceLastBet:(BOOL) value_ {
-  hasIHandsSinceLastBet_ = !!value_;
+- (void) setHasIHandsSinceLastBet:(BOOL) _value_ {
+  hasIHandsSinceLastBet_ = !!_value_;
 }
 @synthesize iHandsSinceLastBet;
 - (BOOL) hasIIsOnTable {
   return !!hasIIsOnTable_;
 }
-- (void) setHasIIsOnTable:(BOOL) value_ {
-  hasIIsOnTable_ = !!value_;
+- (void) setHasIIsOnTable:(BOOL) _value_ {
+  hasIIsOnTable_ = !!_value_;
 }
 @synthesize iIsOnTable;
 - (BOOL) hasIBetTimes {
   return !!hasIBetTimes_;
 }
-- (void) setHasIBetTimes:(BOOL) value_ {
-  hasIBetTimes_ = !!value_;
+- (void) setHasIBetTimes:(BOOL) _value_ {
+  hasIBetTimes_ = !!_value_;
 }
 @synthesize iBetTimes;
-- (id) init {
+- (instancetype) init {
   if ((self = [super init])) {
     self.stUserBaseInfoNet = [UserBaseInfoNet defaultInstance];
     self.lRoomId = 0L;
@@ -3201,10 +3466,10 @@ static CowBoyUserGameInfoNet* defaultCowBoyUserGameInfoNetInstance = nil;
     defaultCowBoyUserGameInfoNetInstance = [[CowBoyUserGameInfoNet alloc] init];
   }
 }
-+ (CowBoyUserGameInfoNet*) defaultInstance {
++ (instancetype) defaultInstance {
   return defaultCowBoyUserGameInfoNetInstance;
 }
-- (CowBoyUserGameInfoNet*) defaultInstance {
+- (instancetype) defaultInstance {
   return defaultCowBoyUserGameInfoNetInstance;
 }
 - (BOOL) isInitialized {
@@ -3394,6 +3659,52 @@ static CowBoyUserGameInfoNet* defaultCowBoyUserGameInfoNetInstance = nil;
   }
   [self.unknownFields writeDescriptionTo:output withIndent:indent];
 }
+- (void) storeInDictionary:(NSMutableDictionary *)dictionary {
+  if (self.hasStUserBaseInfoNet) {
+   NSMutableDictionary *messageDictionary = [NSMutableDictionary dictionary]; 
+   [self.stUserBaseInfoNet storeInDictionary:messageDictionary];
+   [dictionary setObject:[NSDictionary dictionaryWithDictionary:messageDictionary] forKey:@"stUserBaseInfoNet"];
+  }
+  if (self.hasLRoomId) {
+    [dictionary setObject: [NSNumber numberWithLongLong:self.lRoomId] forKey: @"lRoomId"];
+  }
+  if (self.hasLRemainChip) {
+    [dictionary setObject: [NSNumber numberWithLongLong:self.lRemainChip] forKey: @"lRemainChip"];
+  }
+  if (self.hasBBuyin) {
+    [dictionary setObject: [NSNumber numberWithInteger:self.bBuyin] forKey: @"bBuyin"];
+  }
+  if (self.hasLBuyinChip) {
+    [dictionary setObject: [NSNumber numberWithLongLong:self.lBuyinChip] forKey: @"lBuyinChip"];
+  }
+  if (self.hasLBuyinClubId) {
+    [dictionary setObject: [NSNumber numberWithLongLong:self.lBuyinClubId] forKey: @"lBuyinClubId"];
+  }
+  if (self.hasBWaitingBuyinConfirmation) {
+    [dictionary setObject: [NSNumber numberWithInteger:self.bWaitingBuyinConfirmation] forKey: @"bWaitingBuyinConfirmation"];
+  }
+  if (self.hasLBuyinTime) {
+    [dictionary setObject: [NSNumber numberWithLongLong:self.lBuyinTime] forKey: @"lBuyinTime"];
+  }
+  if (self.hasLCurrentHandWinChip) {
+    [dictionary setObject: [NSNumber numberWithLongLong:self.lCurrentHandWinChip] forKey: @"lCurrentHandWinChip"];
+  }
+  if (self.hasStCowBoyBetInfos) {
+   NSMutableDictionary *messageDictionary = [NSMutableDictionary dictionary]; 
+   [self.stCowBoyBetInfos storeInDictionary:messageDictionary];
+   [dictionary setObject:[NSDictionary dictionaryWithDictionary:messageDictionary] forKey:@"stCowBoyBetInfos"];
+  }
+  if (self.hasIHandsSinceLastBet) {
+    [dictionary setObject: [NSNumber numberWithInteger:self.iHandsSinceLastBet] forKey: @"iHandsSinceLastBet"];
+  }
+  if (self.hasIIsOnTable) {
+    [dictionary setObject: [NSNumber numberWithInteger:self.iIsOnTable] forKey: @"iIsOnTable"];
+  }
+  if (self.hasIBetTimes) {
+    [dictionary setObject: [NSNumber numberWithInteger:self.iBetTimes] forKey: @"iBetTimes"];
+  }
+  [self.unknownFields storeInDictionary:dictionary];
+}
 - (BOOL) isEqual:(id)other {
   if (other == self) {
     return YES;
@@ -3478,26 +3789,26 @@ static CowBoyUserGameInfoNet* defaultCowBoyUserGameInfoNetInstance = nil;
 @end
 
 @interface CowBoyUserGameInfoNetBuilder()
-@property (strong) CowBoyUserGameInfoNet* result;
+@property (strong) CowBoyUserGameInfoNet* resultCowBoyUserGameInfoNet;
 @end
 
 @implementation CowBoyUserGameInfoNetBuilder
-@synthesize result;
-- (id) init {
+@synthesize resultCowBoyUserGameInfoNet;
+- (instancetype) init {
   if ((self = [super init])) {
-    self.result = [[CowBoyUserGameInfoNet alloc] init];
+    self.resultCowBoyUserGameInfoNet = [[CowBoyUserGameInfoNet alloc] init];
   }
   return self;
 }
 - (PBGeneratedMessage*) internalGetResult {
-  return result;
+  return resultCowBoyUserGameInfoNet;
 }
 - (CowBoyUserGameInfoNetBuilder*) clear {
-  self.result = [[CowBoyUserGameInfoNet alloc] init];
+  self.resultCowBoyUserGameInfoNet = [[CowBoyUserGameInfoNet alloc] init];
   return self;
 }
 - (CowBoyUserGameInfoNetBuilder*) clone {
-  return [CowBoyUserGameInfoNet builderWithPrototype:result];
+  return [CowBoyUserGameInfoNet builderWithPrototype:resultCowBoyUserGameInfoNet];
 }
 - (CowBoyUserGameInfoNet*) defaultInstance {
   return [CowBoyUserGameInfoNet defaultInstance];
@@ -3507,8 +3818,8 @@ static CowBoyUserGameInfoNet* defaultCowBoyUserGameInfoNetInstance = nil;
   return [self buildPartial];
 }
 - (CowBoyUserGameInfoNet*) buildPartial {
-  CowBoyUserGameInfoNet* returnMe = result;
-  self.result = nil;
+  CowBoyUserGameInfoNet* returnMe = resultCowBoyUserGameInfoNet;
+  self.resultCowBoyUserGameInfoNet = nil;
   return returnMe;
 }
 - (CowBoyUserGameInfoNetBuilder*) mergeFrom:(CowBoyUserGameInfoNet*) other {
@@ -3641,252 +3952,252 @@ static CowBoyUserGameInfoNet* defaultCowBoyUserGameInfoNetInstance = nil;
   }
 }
 - (BOOL) hasStUserBaseInfoNet {
-  return result.hasStUserBaseInfoNet;
+  return resultCowBoyUserGameInfoNet.hasStUserBaseInfoNet;
 }
 - (UserBaseInfoNet*) stUserBaseInfoNet {
-  return result.stUserBaseInfoNet;
+  return resultCowBoyUserGameInfoNet.stUserBaseInfoNet;
 }
 - (CowBoyUserGameInfoNetBuilder*) setStUserBaseInfoNet:(UserBaseInfoNet*) value {
-  result.hasStUserBaseInfoNet = YES;
-  result.stUserBaseInfoNet = value;
+  resultCowBoyUserGameInfoNet.hasStUserBaseInfoNet = YES;
+  resultCowBoyUserGameInfoNet.stUserBaseInfoNet = value;
   return self;
 }
 - (CowBoyUserGameInfoNetBuilder*) setStUserBaseInfoNetBuilder:(UserBaseInfoNetBuilder*) builderForValue {
   return [self setStUserBaseInfoNet:[builderForValue build]];
 }
 - (CowBoyUserGameInfoNetBuilder*) mergeStUserBaseInfoNet:(UserBaseInfoNet*) value {
-  if (result.hasStUserBaseInfoNet &&
-      result.stUserBaseInfoNet != [UserBaseInfoNet defaultInstance]) {
-    result.stUserBaseInfoNet =
-      [[[UserBaseInfoNet builderWithPrototype:result.stUserBaseInfoNet] mergeFrom:value] buildPartial];
+  if (resultCowBoyUserGameInfoNet.hasStUserBaseInfoNet &&
+      resultCowBoyUserGameInfoNet.stUserBaseInfoNet != [UserBaseInfoNet defaultInstance]) {
+    resultCowBoyUserGameInfoNet.stUserBaseInfoNet =
+      [[[UserBaseInfoNet builderWithPrototype:resultCowBoyUserGameInfoNet.stUserBaseInfoNet] mergeFrom:value] buildPartial];
   } else {
-    result.stUserBaseInfoNet = value;
+    resultCowBoyUserGameInfoNet.stUserBaseInfoNet = value;
   }
-  result.hasStUserBaseInfoNet = YES;
+  resultCowBoyUserGameInfoNet.hasStUserBaseInfoNet = YES;
   return self;
 }
 - (CowBoyUserGameInfoNetBuilder*) clearStUserBaseInfoNet {
-  result.hasStUserBaseInfoNet = NO;
-  result.stUserBaseInfoNet = [UserBaseInfoNet defaultInstance];
+  resultCowBoyUserGameInfoNet.hasStUserBaseInfoNet = NO;
+  resultCowBoyUserGameInfoNet.stUserBaseInfoNet = [UserBaseInfoNet defaultInstance];
   return self;
 }
 - (BOOL) hasLRoomId {
-  return result.hasLRoomId;
+  return resultCowBoyUserGameInfoNet.hasLRoomId;
 }
 - (SInt64) lRoomId {
-  return result.lRoomId;
+  return resultCowBoyUserGameInfoNet.lRoomId;
 }
 - (CowBoyUserGameInfoNetBuilder*) setLRoomId:(SInt64) value {
-  result.hasLRoomId = YES;
-  result.lRoomId = value;
+  resultCowBoyUserGameInfoNet.hasLRoomId = YES;
+  resultCowBoyUserGameInfoNet.lRoomId = value;
   return self;
 }
 - (CowBoyUserGameInfoNetBuilder*) clearLRoomId {
-  result.hasLRoomId = NO;
-  result.lRoomId = 0L;
+  resultCowBoyUserGameInfoNet.hasLRoomId = NO;
+  resultCowBoyUserGameInfoNet.lRoomId = 0L;
   return self;
 }
 - (BOOL) hasLRemainChip {
-  return result.hasLRemainChip;
+  return resultCowBoyUserGameInfoNet.hasLRemainChip;
 }
 - (SInt64) lRemainChip {
-  return result.lRemainChip;
+  return resultCowBoyUserGameInfoNet.lRemainChip;
 }
 - (CowBoyUserGameInfoNetBuilder*) setLRemainChip:(SInt64) value {
-  result.hasLRemainChip = YES;
-  result.lRemainChip = value;
+  resultCowBoyUserGameInfoNet.hasLRemainChip = YES;
+  resultCowBoyUserGameInfoNet.lRemainChip = value;
   return self;
 }
 - (CowBoyUserGameInfoNetBuilder*) clearLRemainChip {
-  result.hasLRemainChip = NO;
-  result.lRemainChip = 0L;
+  resultCowBoyUserGameInfoNet.hasLRemainChip = NO;
+  resultCowBoyUserGameInfoNet.lRemainChip = 0L;
   return self;
 }
 - (BOOL) hasBBuyin {
-  return result.hasBBuyin;
+  return resultCowBoyUserGameInfoNet.hasBBuyin;
 }
 - (SInt32) bBuyin {
-  return result.bBuyin;
+  return resultCowBoyUserGameInfoNet.bBuyin;
 }
 - (CowBoyUserGameInfoNetBuilder*) setBBuyin:(SInt32) value {
-  result.hasBBuyin = YES;
-  result.bBuyin = value;
+  resultCowBoyUserGameInfoNet.hasBBuyin = YES;
+  resultCowBoyUserGameInfoNet.bBuyin = value;
   return self;
 }
 - (CowBoyUserGameInfoNetBuilder*) clearBBuyin {
-  result.hasBBuyin = NO;
-  result.bBuyin = 0;
+  resultCowBoyUserGameInfoNet.hasBBuyin = NO;
+  resultCowBoyUserGameInfoNet.bBuyin = 0;
   return self;
 }
 - (BOOL) hasLBuyinChip {
-  return result.hasLBuyinChip;
+  return resultCowBoyUserGameInfoNet.hasLBuyinChip;
 }
 - (SInt64) lBuyinChip {
-  return result.lBuyinChip;
+  return resultCowBoyUserGameInfoNet.lBuyinChip;
 }
 - (CowBoyUserGameInfoNetBuilder*) setLBuyinChip:(SInt64) value {
-  result.hasLBuyinChip = YES;
-  result.lBuyinChip = value;
+  resultCowBoyUserGameInfoNet.hasLBuyinChip = YES;
+  resultCowBoyUserGameInfoNet.lBuyinChip = value;
   return self;
 }
 - (CowBoyUserGameInfoNetBuilder*) clearLBuyinChip {
-  result.hasLBuyinChip = NO;
-  result.lBuyinChip = 0L;
+  resultCowBoyUserGameInfoNet.hasLBuyinChip = NO;
+  resultCowBoyUserGameInfoNet.lBuyinChip = 0L;
   return self;
 }
 - (BOOL) hasLBuyinClubId {
-  return result.hasLBuyinClubId;
+  return resultCowBoyUserGameInfoNet.hasLBuyinClubId;
 }
 - (SInt64) lBuyinClubId {
-  return result.lBuyinClubId;
+  return resultCowBoyUserGameInfoNet.lBuyinClubId;
 }
 - (CowBoyUserGameInfoNetBuilder*) setLBuyinClubId:(SInt64) value {
-  result.hasLBuyinClubId = YES;
-  result.lBuyinClubId = value;
+  resultCowBoyUserGameInfoNet.hasLBuyinClubId = YES;
+  resultCowBoyUserGameInfoNet.lBuyinClubId = value;
   return self;
 }
 - (CowBoyUserGameInfoNetBuilder*) clearLBuyinClubId {
-  result.hasLBuyinClubId = NO;
-  result.lBuyinClubId = 0L;
+  resultCowBoyUserGameInfoNet.hasLBuyinClubId = NO;
+  resultCowBoyUserGameInfoNet.lBuyinClubId = 0L;
   return self;
 }
 - (BOOL) hasBWaitingBuyinConfirmation {
-  return result.hasBWaitingBuyinConfirmation;
+  return resultCowBoyUserGameInfoNet.hasBWaitingBuyinConfirmation;
 }
 - (SInt32) bWaitingBuyinConfirmation {
-  return result.bWaitingBuyinConfirmation;
+  return resultCowBoyUserGameInfoNet.bWaitingBuyinConfirmation;
 }
 - (CowBoyUserGameInfoNetBuilder*) setBWaitingBuyinConfirmation:(SInt32) value {
-  result.hasBWaitingBuyinConfirmation = YES;
-  result.bWaitingBuyinConfirmation = value;
+  resultCowBoyUserGameInfoNet.hasBWaitingBuyinConfirmation = YES;
+  resultCowBoyUserGameInfoNet.bWaitingBuyinConfirmation = value;
   return self;
 }
 - (CowBoyUserGameInfoNetBuilder*) clearBWaitingBuyinConfirmation {
-  result.hasBWaitingBuyinConfirmation = NO;
-  result.bWaitingBuyinConfirmation = 0;
+  resultCowBoyUserGameInfoNet.hasBWaitingBuyinConfirmation = NO;
+  resultCowBoyUserGameInfoNet.bWaitingBuyinConfirmation = 0;
   return self;
 }
 - (BOOL) hasLBuyinTime {
-  return result.hasLBuyinTime;
+  return resultCowBoyUserGameInfoNet.hasLBuyinTime;
 }
 - (SInt64) lBuyinTime {
-  return result.lBuyinTime;
+  return resultCowBoyUserGameInfoNet.lBuyinTime;
 }
 - (CowBoyUserGameInfoNetBuilder*) setLBuyinTime:(SInt64) value {
-  result.hasLBuyinTime = YES;
-  result.lBuyinTime = value;
+  resultCowBoyUserGameInfoNet.hasLBuyinTime = YES;
+  resultCowBoyUserGameInfoNet.lBuyinTime = value;
   return self;
 }
 - (CowBoyUserGameInfoNetBuilder*) clearLBuyinTime {
-  result.hasLBuyinTime = NO;
-  result.lBuyinTime = 0L;
+  resultCowBoyUserGameInfoNet.hasLBuyinTime = NO;
+  resultCowBoyUserGameInfoNet.lBuyinTime = 0L;
   return self;
 }
 - (BOOL) hasLCurrentHandWinChip {
-  return result.hasLCurrentHandWinChip;
+  return resultCowBoyUserGameInfoNet.hasLCurrentHandWinChip;
 }
 - (SInt64) lCurrentHandWinChip {
-  return result.lCurrentHandWinChip;
+  return resultCowBoyUserGameInfoNet.lCurrentHandWinChip;
 }
 - (CowBoyUserGameInfoNetBuilder*) setLCurrentHandWinChip:(SInt64) value {
-  result.hasLCurrentHandWinChip = YES;
-  result.lCurrentHandWinChip = value;
+  resultCowBoyUserGameInfoNet.hasLCurrentHandWinChip = YES;
+  resultCowBoyUserGameInfoNet.lCurrentHandWinChip = value;
   return self;
 }
 - (CowBoyUserGameInfoNetBuilder*) clearLCurrentHandWinChip {
-  result.hasLCurrentHandWinChip = NO;
-  result.lCurrentHandWinChip = 0L;
+  resultCowBoyUserGameInfoNet.hasLCurrentHandWinChip = NO;
+  resultCowBoyUserGameInfoNet.lCurrentHandWinChip = 0L;
   return self;
 }
 - (BOOL) hasStCowBoyBetInfos {
-  return result.hasStCowBoyBetInfos;
+  return resultCowBoyUserGameInfoNet.hasStCowBoyBetInfos;
 }
 - (CowBoyBetInfos*) stCowBoyBetInfos {
-  return result.stCowBoyBetInfos;
+  return resultCowBoyUserGameInfoNet.stCowBoyBetInfos;
 }
 - (CowBoyUserGameInfoNetBuilder*) setStCowBoyBetInfos:(CowBoyBetInfos*) value {
-  result.hasStCowBoyBetInfos = YES;
-  result.stCowBoyBetInfos = value;
+  resultCowBoyUserGameInfoNet.hasStCowBoyBetInfos = YES;
+  resultCowBoyUserGameInfoNet.stCowBoyBetInfos = value;
   return self;
 }
 - (CowBoyUserGameInfoNetBuilder*) setStCowBoyBetInfosBuilder:(CowBoyBetInfosBuilder*) builderForValue {
   return [self setStCowBoyBetInfos:[builderForValue build]];
 }
 - (CowBoyUserGameInfoNetBuilder*) mergeStCowBoyBetInfos:(CowBoyBetInfos*) value {
-  if (result.hasStCowBoyBetInfos &&
-      result.stCowBoyBetInfos != [CowBoyBetInfos defaultInstance]) {
-    result.stCowBoyBetInfos =
-      [[[CowBoyBetInfos builderWithPrototype:result.stCowBoyBetInfos] mergeFrom:value] buildPartial];
+  if (resultCowBoyUserGameInfoNet.hasStCowBoyBetInfos &&
+      resultCowBoyUserGameInfoNet.stCowBoyBetInfos != [CowBoyBetInfos defaultInstance]) {
+    resultCowBoyUserGameInfoNet.stCowBoyBetInfos =
+      [[[CowBoyBetInfos builderWithPrototype:resultCowBoyUserGameInfoNet.stCowBoyBetInfos] mergeFrom:value] buildPartial];
   } else {
-    result.stCowBoyBetInfos = value;
+    resultCowBoyUserGameInfoNet.stCowBoyBetInfos = value;
   }
-  result.hasStCowBoyBetInfos = YES;
+  resultCowBoyUserGameInfoNet.hasStCowBoyBetInfos = YES;
   return self;
 }
 - (CowBoyUserGameInfoNetBuilder*) clearStCowBoyBetInfos {
-  result.hasStCowBoyBetInfos = NO;
-  result.stCowBoyBetInfos = [CowBoyBetInfos defaultInstance];
+  resultCowBoyUserGameInfoNet.hasStCowBoyBetInfos = NO;
+  resultCowBoyUserGameInfoNet.stCowBoyBetInfos = [CowBoyBetInfos defaultInstance];
   return self;
 }
 - (BOOL) hasIHandsSinceLastBet {
-  return result.hasIHandsSinceLastBet;
+  return resultCowBoyUserGameInfoNet.hasIHandsSinceLastBet;
 }
 - (SInt32) iHandsSinceLastBet {
-  return result.iHandsSinceLastBet;
+  return resultCowBoyUserGameInfoNet.iHandsSinceLastBet;
 }
 - (CowBoyUserGameInfoNetBuilder*) setIHandsSinceLastBet:(SInt32) value {
-  result.hasIHandsSinceLastBet = YES;
-  result.iHandsSinceLastBet = value;
+  resultCowBoyUserGameInfoNet.hasIHandsSinceLastBet = YES;
+  resultCowBoyUserGameInfoNet.iHandsSinceLastBet = value;
   return self;
 }
 - (CowBoyUserGameInfoNetBuilder*) clearIHandsSinceLastBet {
-  result.hasIHandsSinceLastBet = NO;
-  result.iHandsSinceLastBet = 0;
+  resultCowBoyUserGameInfoNet.hasIHandsSinceLastBet = NO;
+  resultCowBoyUserGameInfoNet.iHandsSinceLastBet = 0;
   return self;
 }
 - (BOOL) hasIIsOnTable {
-  return result.hasIIsOnTable;
+  return resultCowBoyUserGameInfoNet.hasIIsOnTable;
 }
 - (SInt32) iIsOnTable {
-  return result.iIsOnTable;
+  return resultCowBoyUserGameInfoNet.iIsOnTable;
 }
 - (CowBoyUserGameInfoNetBuilder*) setIIsOnTable:(SInt32) value {
-  result.hasIIsOnTable = YES;
-  result.iIsOnTable = value;
+  resultCowBoyUserGameInfoNet.hasIIsOnTable = YES;
+  resultCowBoyUserGameInfoNet.iIsOnTable = value;
   return self;
 }
 - (CowBoyUserGameInfoNetBuilder*) clearIIsOnTable {
-  result.hasIIsOnTable = NO;
-  result.iIsOnTable = 0;
+  resultCowBoyUserGameInfoNet.hasIIsOnTable = NO;
+  resultCowBoyUserGameInfoNet.iIsOnTable = 0;
   return self;
 }
 - (BOOL) hasIBetTimes {
-  return result.hasIBetTimes;
+  return resultCowBoyUserGameInfoNet.hasIBetTimes;
 }
 - (SInt32) iBetTimes {
-  return result.iBetTimes;
+  return resultCowBoyUserGameInfoNet.iBetTimes;
 }
 - (CowBoyUserGameInfoNetBuilder*) setIBetTimes:(SInt32) value {
-  result.hasIBetTimes = YES;
-  result.iBetTimes = value;
+  resultCowBoyUserGameInfoNet.hasIBetTimes = YES;
+  resultCowBoyUserGameInfoNet.iBetTimes = value;
   return self;
 }
 - (CowBoyUserGameInfoNetBuilder*) clearIBetTimes {
-  result.hasIBetTimes = NO;
-  result.iBetTimes = 0;
+  resultCowBoyUserGameInfoNet.hasIBetTimes = NO;
+  resultCowBoyUserGameInfoNet.iBetTimes = 0;
   return self;
 }
 @end
 
 @interface CowBoyBetInfos ()
-@property (strong) NSMutableArray * vCowBoyBetInfoArray;
+@property (strong) NSMutableArray<CowBoyBetInfo*> * vCowBoyBetInfoArray;
 @end
 
 @implementation CowBoyBetInfos
 
 @synthesize vCowBoyBetInfoArray;
 @dynamic vCowBoyBetInfo;
-- (id) init {
+- (instancetype) init {
   if ((self = [super init])) {
   }
   return self;
@@ -3897,13 +4208,13 @@ static CowBoyBetInfos* defaultCowBoyBetInfosInstance = nil;
     defaultCowBoyBetInfosInstance = [[CowBoyBetInfos alloc] init];
   }
 }
-+ (CowBoyBetInfos*) defaultInstance {
++ (instancetype) defaultInstance {
   return defaultCowBoyBetInfosInstance;
 }
-- (CowBoyBetInfos*) defaultInstance {
+- (instancetype) defaultInstance {
   return defaultCowBoyBetInfosInstance;
 }
-- (NSArray *)vCowBoyBetInfo {
+- (NSArray<CowBoyBetInfo*> *)vCowBoyBetInfo {
   return vCowBoyBetInfoArray;
 }
 - (CowBoyBetInfo*)vCowBoyBetInfoAtIndex:(NSUInteger)index {
@@ -3979,6 +4290,14 @@ static CowBoyBetInfos* defaultCowBoyBetInfosInstance = nil;
   }];
   [self.unknownFields writeDescriptionTo:output withIndent:indent];
 }
+- (void) storeInDictionary:(NSMutableDictionary *)dictionary {
+  for (CowBoyBetInfo* element in self.vCowBoyBetInfoArray) {
+    NSMutableDictionary *elementDictionary = [NSMutableDictionary dictionary];
+    [element storeInDictionary:elementDictionary];
+    [dictionary setObject:[NSDictionary dictionaryWithDictionary:elementDictionary] forKey:@"vCowBoyBetInfo"];
+  }
+  [self.unknownFields storeInDictionary:dictionary];
+}
 - (BOOL) isEqual:(id)other {
   if (other == self) {
     return YES;
@@ -4002,26 +4321,26 @@ static CowBoyBetInfos* defaultCowBoyBetInfosInstance = nil;
 @end
 
 @interface CowBoyBetInfosBuilder()
-@property (strong) CowBoyBetInfos* result;
+@property (strong) CowBoyBetInfos* resultCowBoyBetInfos;
 @end
 
 @implementation CowBoyBetInfosBuilder
-@synthesize result;
-- (id) init {
+@synthesize resultCowBoyBetInfos;
+- (instancetype) init {
   if ((self = [super init])) {
-    self.result = [[CowBoyBetInfos alloc] init];
+    self.resultCowBoyBetInfos = [[CowBoyBetInfos alloc] init];
   }
   return self;
 }
 - (PBGeneratedMessage*) internalGetResult {
-  return result;
+  return resultCowBoyBetInfos;
 }
 - (CowBoyBetInfosBuilder*) clear {
-  self.result = [[CowBoyBetInfos alloc] init];
+  self.resultCowBoyBetInfos = [[CowBoyBetInfos alloc] init];
   return self;
 }
 - (CowBoyBetInfosBuilder*) clone {
-  return [CowBoyBetInfos builderWithPrototype:result];
+  return [CowBoyBetInfos builderWithPrototype:resultCowBoyBetInfos];
 }
 - (CowBoyBetInfos*) defaultInstance {
   return [CowBoyBetInfos defaultInstance];
@@ -4031,8 +4350,8 @@ static CowBoyBetInfos* defaultCowBoyBetInfosInstance = nil;
   return [self buildPartial];
 }
 - (CowBoyBetInfos*) buildPartial {
-  CowBoyBetInfos* returnMe = result;
-  self.result = nil;
+  CowBoyBetInfos* returnMe = resultCowBoyBetInfos;
+  self.resultCowBoyBetInfos = nil;
   return returnMe;
 }
 - (CowBoyBetInfosBuilder*) mergeFrom:(CowBoyBetInfos*) other {
@@ -4040,10 +4359,10 @@ static CowBoyBetInfos* defaultCowBoyBetInfosInstance = nil;
     return self;
   }
   if (other.vCowBoyBetInfoArray.count > 0) {
-    if (result.vCowBoyBetInfoArray == nil) {
-      result.vCowBoyBetInfoArray = [[NSMutableArray alloc] initWithArray:other.vCowBoyBetInfoArray];
+    if (resultCowBoyBetInfos.vCowBoyBetInfoArray == nil) {
+      resultCowBoyBetInfos.vCowBoyBetInfoArray = [[NSMutableArray alloc] initWithArray:other.vCowBoyBetInfoArray];
     } else {
-      [result.vCowBoyBetInfoArray addObjectsFromArray:other.vCowBoyBetInfoArray];
+      [resultCowBoyBetInfos.vCowBoyBetInfoArray addObjectsFromArray:other.vCowBoyBetInfoArray];
     }
   }
   [self mergeUnknownFields:other.unknownFields];
@@ -4076,25 +4395,25 @@ static CowBoyBetInfos* defaultCowBoyBetInfosInstance = nil;
     }
   }
 }
-- (NSMutableArray *)vCowBoyBetInfo {
-  return result.vCowBoyBetInfoArray;
+- (NSMutableArray<CowBoyBetInfo*> *)vCowBoyBetInfo {
+  return resultCowBoyBetInfos.vCowBoyBetInfoArray;
 }
 - (CowBoyBetInfo*)vCowBoyBetInfoAtIndex:(NSUInteger)index {
-  return [result vCowBoyBetInfoAtIndex:index];
+  return [resultCowBoyBetInfos vCowBoyBetInfoAtIndex:index];
 }
 - (CowBoyBetInfosBuilder *)addVCowBoyBetInfo:(CowBoyBetInfo*)value {
-  if (result.vCowBoyBetInfoArray == nil) {
-    result.vCowBoyBetInfoArray = [[NSMutableArray alloc]init];
+  if (resultCowBoyBetInfos.vCowBoyBetInfoArray == nil) {
+    resultCowBoyBetInfos.vCowBoyBetInfoArray = [[NSMutableArray alloc]init];
   }
-  [result.vCowBoyBetInfoArray addObject:value];
+  [resultCowBoyBetInfos.vCowBoyBetInfoArray addObject:value];
   return self;
 }
-- (CowBoyBetInfosBuilder *)setVCowBoyBetInfoArray:(NSArray *)array {
-  result.vCowBoyBetInfoArray = [[NSMutableArray alloc]initWithArray:array];
+- (CowBoyBetInfosBuilder *)setVCowBoyBetInfoArray:(NSArray<CowBoyBetInfo*> *)array {
+  resultCowBoyBetInfos.vCowBoyBetInfoArray = [[NSMutableArray alloc]initWithArray:array];
   return self;
 }
 - (CowBoyBetInfosBuilder *)clearVCowBoyBetInfo {
-  result.vCowBoyBetInfoArray = nil;
+  resultCowBoyBetInfos.vCowBoyBetInfoArray = nil;
   return self;
 }
 @end
@@ -4110,20 +4429,20 @@ static CowBoyBetInfos* defaultCowBoyBetInfosInstance = nil;
 - (BOOL) hasEBetPosition {
   return !!hasEBetPosition_;
 }
-- (void) setHasEBetPosition:(BOOL) value_ {
-  hasEBetPosition_ = !!value_;
+- (void) setHasEBetPosition:(BOOL) _value_ {
+  hasEBetPosition_ = !!_value_;
 }
 @synthesize eBetPosition;
 - (BOOL) hasLBet {
   return !!hasLBet_;
 }
-- (void) setHasLBet:(BOOL) value_ {
-  hasLBet_ = !!value_;
+- (void) setHasLBet:(BOOL) _value_ {
+  hasLBet_ = !!_value_;
 }
 @synthesize lBet;
 @synthesize vBetsArray;
 @dynamic vBets;
-- (id) init {
+- (instancetype) init {
   if ((self = [super init])) {
     self.eBetPosition = BET_POSITIONBetPositionWinStatBoyWin;
     self.lBet = 0L;
@@ -4136,10 +4455,10 @@ static CowBoyBetInfo* defaultCowBoyBetInfoInstance = nil;
     defaultCowBoyBetInfoInstance = [[CowBoyBetInfo alloc] init];
   }
 }
-+ (CowBoyBetInfo*) defaultInstance {
++ (instancetype) defaultInstance {
   return defaultCowBoyBetInfoInstance;
 }
-- (CowBoyBetInfo*) defaultInstance {
+- (instancetype) defaultInstance {
   return defaultCowBoyBetInfoInstance;
 }
 - (PBArray *)vBets {
@@ -4232,7 +4551,7 @@ static CowBoyBetInfo* defaultCowBoyBetInfoInstance = nil;
 }
 - (void) writeDescriptionTo:(NSMutableString*) output withIndent:(NSString*) indent {
   if (self.hasEBetPosition) {
-    [output appendFormat:@"%@%@: %d\n", indent, @"eBetPosition", self.eBetPosition];
+    [output appendFormat:@"%@%@: %@\n", indent, @"eBetPosition", NSStringFromBET_POSITION(self.eBetPosition)];
   }
   if (self.hasLBet) {
     [output appendFormat:@"%@%@: %@\n", indent, @"lBet", [NSNumber numberWithLongLong:self.lBet]];
@@ -4241,6 +4560,21 @@ static CowBoyBetInfo* defaultCowBoyBetInfoInstance = nil;
     [output appendFormat:@"%@%@: %@\n", indent, @"vBets", obj];
   }];
   [self.unknownFields writeDescriptionTo:output withIndent:indent];
+}
+- (void) storeInDictionary:(NSMutableDictionary *)dictionary {
+  if (self.hasEBetPosition) {
+    [dictionary setObject: @(self.eBetPosition) forKey: @"eBetPosition"];
+  }
+  if (self.hasLBet) {
+    [dictionary setObject: [NSNumber numberWithLongLong:self.lBet] forKey: @"lBet"];
+  }
+  NSMutableArray * vBetsArrayArray = [NSMutableArray new];
+  NSUInteger vBetsArrayCount=self.vBetsArray.count;
+  for(int i=0;i<vBetsArrayCount;i++){
+    [vBetsArrayArray addObject: @([self.vBetsArray int64AtIndex:i])];
+  }
+  [dictionary setObject: vBetsArrayArray forKey: @"vBets"];
+  [self.unknownFields storeInDictionary:dictionary];
 }
 - (BOOL) isEqual:(id)other {
   if (other == self) {
@@ -4266,7 +4600,7 @@ static CowBoyBetInfo* defaultCowBoyBetInfoInstance = nil;
   if (self.hasLBet) {
     hashCode = hashCode * 31 + [[NSNumber numberWithLongLong:self.lBet] hash];
   }
-  [self.vBetsArray enumerateObjectsUsingBlock:^(id obj, NSUInteger idx, BOOL *stop) {
+  [self.vBetsArray enumerateObjectsUsingBlock:^(NSNumber *obj, NSUInteger idx, BOOL *stop) {
     hashCode = hashCode * 31 + [obj longValue];
   }];
   hashCode = hashCode * 31 + [self.unknownFields hash];
@@ -4275,26 +4609,26 @@ static CowBoyBetInfo* defaultCowBoyBetInfoInstance = nil;
 @end
 
 @interface CowBoyBetInfoBuilder()
-@property (strong) CowBoyBetInfo* result;
+@property (strong) CowBoyBetInfo* resultCowBoyBetInfo;
 @end
 
 @implementation CowBoyBetInfoBuilder
-@synthesize result;
-- (id) init {
+@synthesize resultCowBoyBetInfo;
+- (instancetype) init {
   if ((self = [super init])) {
-    self.result = [[CowBoyBetInfo alloc] init];
+    self.resultCowBoyBetInfo = [[CowBoyBetInfo alloc] init];
   }
   return self;
 }
 - (PBGeneratedMessage*) internalGetResult {
-  return result;
+  return resultCowBoyBetInfo;
 }
 - (CowBoyBetInfoBuilder*) clear {
-  self.result = [[CowBoyBetInfo alloc] init];
+  self.resultCowBoyBetInfo = [[CowBoyBetInfo alloc] init];
   return self;
 }
 - (CowBoyBetInfoBuilder*) clone {
-  return [CowBoyBetInfo builderWithPrototype:result];
+  return [CowBoyBetInfo builderWithPrototype:resultCowBoyBetInfo];
 }
 - (CowBoyBetInfo*) defaultInstance {
   return [CowBoyBetInfo defaultInstance];
@@ -4304,8 +4638,8 @@ static CowBoyBetInfo* defaultCowBoyBetInfoInstance = nil;
   return [self buildPartial];
 }
 - (CowBoyBetInfo*) buildPartial {
-  CowBoyBetInfo* returnMe = result;
-  self.result = nil;
+  CowBoyBetInfo* returnMe = resultCowBoyBetInfo;
+  self.resultCowBoyBetInfo = nil;
   return returnMe;
 }
 - (CowBoyBetInfoBuilder*) mergeFrom:(CowBoyBetInfo*) other {
@@ -4319,10 +4653,10 @@ static CowBoyBetInfo* defaultCowBoyBetInfoInstance = nil;
     [self setLBet:other.lBet];
   }
   if (other.vBetsArray.count > 0) {
-    if (result.vBetsArray == nil) {
-      result.vBetsArray = [other.vBetsArray copy];
+    if (resultCowBoyBetInfo.vBetsArray == nil) {
+      resultCowBoyBetInfo.vBetsArray = [other.vBetsArray copy];
     } else {
-      [result.vBetsArray appendArray:other.vBetsArray];
+      [resultCowBoyBetInfo.vBetsArray appendArray:other.vBetsArray];
     }
   }
   [self mergeUnknownFields:other.unknownFields];
@@ -4367,60 +4701,60 @@ static CowBoyBetInfo* defaultCowBoyBetInfoInstance = nil;
   }
 }
 - (BOOL) hasEBetPosition {
-  return result.hasEBetPosition;
+  return resultCowBoyBetInfo.hasEBetPosition;
 }
 - (BET_POSITION) eBetPosition {
-  return result.eBetPosition;
+  return resultCowBoyBetInfo.eBetPosition;
 }
 - (CowBoyBetInfoBuilder*) setEBetPosition:(BET_POSITION) value {
-  result.hasEBetPosition = YES;
-  result.eBetPosition = value;
+  resultCowBoyBetInfo.hasEBetPosition = YES;
+  resultCowBoyBetInfo.eBetPosition = value;
   return self;
 }
 - (CowBoyBetInfoBuilder*) clearEBetPosition {
-  result.hasEBetPosition = NO;
-  result.eBetPosition = BET_POSITIONBetPositionWinStatBoyWin;
+  resultCowBoyBetInfo.hasEBetPosition = NO;
+  resultCowBoyBetInfo.eBetPosition = BET_POSITIONBetPositionWinStatBoyWin;
   return self;
 }
 - (BOOL) hasLBet {
-  return result.hasLBet;
+  return resultCowBoyBetInfo.hasLBet;
 }
 - (SInt64) lBet {
-  return result.lBet;
+  return resultCowBoyBetInfo.lBet;
 }
 - (CowBoyBetInfoBuilder*) setLBet:(SInt64) value {
-  result.hasLBet = YES;
-  result.lBet = value;
+  resultCowBoyBetInfo.hasLBet = YES;
+  resultCowBoyBetInfo.lBet = value;
   return self;
 }
 - (CowBoyBetInfoBuilder*) clearLBet {
-  result.hasLBet = NO;
-  result.lBet = 0L;
+  resultCowBoyBetInfo.hasLBet = NO;
+  resultCowBoyBetInfo.lBet = 0L;
   return self;
 }
 - (PBAppendableArray *)vBets {
-  return result.vBetsArray;
+  return resultCowBoyBetInfo.vBetsArray;
 }
 - (SInt64)vBetsAtIndex:(NSUInteger)index {
-  return [result vBetsAtIndex:index];
+  return [resultCowBoyBetInfo vBetsAtIndex:index];
 }
 - (CowBoyBetInfoBuilder *)addVBets:(SInt64)value {
-  if (result.vBetsArray == nil) {
-    result.vBetsArray = [PBAppendableArray arrayWithValueType:PBArrayValueTypeInt64];
+  if (resultCowBoyBetInfo.vBetsArray == nil) {
+    resultCowBoyBetInfo.vBetsArray = [PBAppendableArray arrayWithValueType:PBArrayValueTypeInt64];
   }
-  [result.vBetsArray addInt64:value];
+  [resultCowBoyBetInfo.vBetsArray addInt64:value];
   return self;
 }
 - (CowBoyBetInfoBuilder *)setVBetsArray:(NSArray *)array {
-  result.vBetsArray = [PBAppendableArray arrayWithArray:array valueType:PBArrayValueTypeInt64];
+  resultCowBoyBetInfo.vBetsArray = [PBAppendableArray arrayWithArray:array valueType:PBArrayValueTypeInt64];
   return self;
 }
 - (CowBoyBetInfoBuilder *)setVBetsValues:(const SInt64 *)values count:(NSUInteger)count {
-  result.vBetsArray = [PBAppendableArray arrayWithValues:values count:count valueType:PBArrayValueTypeInt64];
+  resultCowBoyBetInfo.vBetsArray = [PBAppendableArray arrayWithValues:values count:count valueType:PBArrayValueTypeInt64];
   return self;
 }
 - (CowBoyBetInfoBuilder *)clearVBets {
-  result.vBetsArray = nil;
+  resultCowBoyBetInfo.vBetsArray = nil;
   return self;
 }
 @end
@@ -4441,60 +4775,60 @@ static CowBoyBetInfo* defaultCowBoyBetInfoInstance = nil;
 - (BOOL) hasUuid {
   return !!hasUuid_;
 }
-- (void) setHasUuid:(BOOL) value_ {
-  hasUuid_ = !!value_;
+- (void) setHasUuid:(BOOL) _value_ {
+  hasUuid_ = !!_value_;
 }
 @synthesize uuid;
 - (BOOL) hasSRoomName {
   return !!hasSRoomName_;
 }
-- (void) setHasSRoomName:(BOOL) value_ {
-  hasSRoomName_ = !!value_;
+- (void) setHasSRoomName:(BOOL) _value_ {
+  hasSRoomName_ = !!_value_;
 }
 @synthesize sRoomName;
 - (BOOL) hasLDuration {
   return !!hasLDuration_;
 }
-- (void) setHasLDuration:(BOOL) value_ {
-  hasLDuration_ = !!value_;
+- (void) setHasLDuration:(BOOL) _value_ {
+  hasLDuration_ = !!_value_;
 }
 @synthesize lDuration;
 - (BOOL) hasLLeagueId {
   return !!hasLLeagueId_;
 }
-- (void) setHasLLeagueId:(BOOL) value_ {
-  hasLLeagueId_ = !!value_;
+- (void) setHasLLeagueId:(BOOL) _value_ {
+  hasLLeagueId_ = !!_value_;
 }
 @synthesize lLeagueId;
 - (BOOL) hasLLimitRed {
   return !!hasLLimitRed_;
 }
-- (void) setHasLLimitRed:(BOOL) value_ {
-  hasLLimitRed_ = !!value_;
+- (void) setHasLLimitRed:(BOOL) _value_ {
+  hasLLimitRed_ = !!_value_;
 }
 @synthesize lLimitRed;
 - (BOOL) hasIMaxPlayerNumber {
   return !!hasIMaxPlayerNumber_;
 }
-- (void) setHasIMaxPlayerNumber:(BOOL) value_ {
-  hasIMaxPlayerNumber_ = !!value_;
+- (void) setHasIMaxPlayerNumber:(BOOL) _value_ {
+  hasIMaxPlayerNumber_ = !!_value_;
 }
 @synthesize iMaxPlayerNumber;
 - (BOOL) hasLClubId {
   return !!hasLClubId_;
 }
-- (void) setHasLClubId:(BOOL) value_ {
-  hasLClubId_ = !!value_;
+- (void) setHasLClubId:(BOOL) _value_ {
+  hasLClubId_ = !!_value_;
 }
 @synthesize lClubId;
 - (BOOL) hasICreatorBankPercent {
   return !!hasICreatorBankPercent_;
 }
-- (void) setHasICreatorBankPercent:(BOOL) value_ {
-  hasICreatorBankPercent_ = !!value_;
+- (void) setHasICreatorBankPercent:(BOOL) _value_ {
+  hasICreatorBankPercent_ = !!_value_;
 }
 @synthesize iCreatorBankPercent;
-- (id) init {
+- (instancetype) init {
   if ((self = [super init])) {
     self.uuid = 0L;
     self.sRoomName = @"";
@@ -4513,10 +4847,10 @@ static CSCreateCowBoyGameRoom* defaultCSCreateCowBoyGameRoomInstance = nil;
     defaultCSCreateCowBoyGameRoomInstance = [[CSCreateCowBoyGameRoom alloc] init];
   }
 }
-+ (CSCreateCowBoyGameRoom*) defaultInstance {
++ (instancetype) defaultInstance {
   return defaultCSCreateCowBoyGameRoomInstance;
 }
-- (CSCreateCowBoyGameRoom*) defaultInstance {
+- (instancetype) defaultInstance {
   return defaultCSCreateCowBoyGameRoomInstance;
 }
 - (BOOL) isInitialized {
@@ -4647,6 +4981,33 @@ static CSCreateCowBoyGameRoom* defaultCSCreateCowBoyGameRoomInstance = nil;
   }
   [self.unknownFields writeDescriptionTo:output withIndent:indent];
 }
+- (void) storeInDictionary:(NSMutableDictionary *)dictionary {
+  if (self.hasUuid) {
+    [dictionary setObject: [NSNumber numberWithLongLong:self.uuid] forKey: @"uuid"];
+  }
+  if (self.hasSRoomName) {
+    [dictionary setObject: self.sRoomName forKey: @"sRoomName"];
+  }
+  if (self.hasLDuration) {
+    [dictionary setObject: [NSNumber numberWithLongLong:self.lDuration] forKey: @"lDuration"];
+  }
+  if (self.hasLLeagueId) {
+    [dictionary setObject: [NSNumber numberWithLongLong:self.lLeagueId] forKey: @"lLeagueId"];
+  }
+  if (self.hasLLimitRed) {
+    [dictionary setObject: [NSNumber numberWithLongLong:self.lLimitRed] forKey: @"lLimitRed"];
+  }
+  if (self.hasIMaxPlayerNumber) {
+    [dictionary setObject: [NSNumber numberWithInteger:self.iMaxPlayerNumber] forKey: @"iMaxPlayerNumber"];
+  }
+  if (self.hasLClubId) {
+    [dictionary setObject: [NSNumber numberWithLongLong:self.lClubId] forKey: @"lClubId"];
+  }
+  if (self.hasICreatorBankPercent) {
+    [dictionary setObject: [NSNumber numberWithInteger:self.iCreatorBankPercent] forKey: @"iCreatorBankPercent"];
+  }
+  [self.unknownFields storeInDictionary:dictionary];
+}
 - (BOOL) isEqual:(id)other {
   if (other == self) {
     return YES;
@@ -4706,26 +5067,26 @@ static CSCreateCowBoyGameRoom* defaultCSCreateCowBoyGameRoomInstance = nil;
 @end
 
 @interface CSCreateCowBoyGameRoomBuilder()
-@property (strong) CSCreateCowBoyGameRoom* result;
+@property (strong) CSCreateCowBoyGameRoom* resultCscreateCowBoyGameRoom;
 @end
 
 @implementation CSCreateCowBoyGameRoomBuilder
-@synthesize result;
-- (id) init {
+@synthesize resultCscreateCowBoyGameRoom;
+- (instancetype) init {
   if ((self = [super init])) {
-    self.result = [[CSCreateCowBoyGameRoom alloc] init];
+    self.resultCscreateCowBoyGameRoom = [[CSCreateCowBoyGameRoom alloc] init];
   }
   return self;
 }
 - (PBGeneratedMessage*) internalGetResult {
-  return result;
+  return resultCscreateCowBoyGameRoom;
 }
 - (CSCreateCowBoyGameRoomBuilder*) clear {
-  self.result = [[CSCreateCowBoyGameRoom alloc] init];
+  self.resultCscreateCowBoyGameRoom = [[CSCreateCowBoyGameRoom alloc] init];
   return self;
 }
 - (CSCreateCowBoyGameRoomBuilder*) clone {
-  return [CSCreateCowBoyGameRoom builderWithPrototype:result];
+  return [CSCreateCowBoyGameRoom builderWithPrototype:resultCscreateCowBoyGameRoom];
 }
 - (CSCreateCowBoyGameRoom*) defaultInstance {
   return [CSCreateCowBoyGameRoom defaultInstance];
@@ -4735,8 +5096,8 @@ static CSCreateCowBoyGameRoom* defaultCSCreateCowBoyGameRoomInstance = nil;
   return [self buildPartial];
 }
 - (CSCreateCowBoyGameRoom*) buildPartial {
-  CSCreateCowBoyGameRoom* returnMe = result;
-  self.result = nil;
+  CSCreateCowBoyGameRoom* returnMe = resultCscreateCowBoyGameRoom;
+  self.resultCscreateCowBoyGameRoom = nil;
   return returnMe;
 }
 - (CSCreateCowBoyGameRoomBuilder*) mergeFrom:(CSCreateCowBoyGameRoom*) other {
@@ -4824,131 +5185,131 @@ static CSCreateCowBoyGameRoom* defaultCSCreateCowBoyGameRoomInstance = nil;
   }
 }
 - (BOOL) hasUuid {
-  return result.hasUuid;
+  return resultCscreateCowBoyGameRoom.hasUuid;
 }
 - (SInt64) uuid {
-  return result.uuid;
+  return resultCscreateCowBoyGameRoom.uuid;
 }
 - (CSCreateCowBoyGameRoomBuilder*) setUuid:(SInt64) value {
-  result.hasUuid = YES;
-  result.uuid = value;
+  resultCscreateCowBoyGameRoom.hasUuid = YES;
+  resultCscreateCowBoyGameRoom.uuid = value;
   return self;
 }
 - (CSCreateCowBoyGameRoomBuilder*) clearUuid {
-  result.hasUuid = NO;
-  result.uuid = 0L;
+  resultCscreateCowBoyGameRoom.hasUuid = NO;
+  resultCscreateCowBoyGameRoom.uuid = 0L;
   return self;
 }
 - (BOOL) hasSRoomName {
-  return result.hasSRoomName;
+  return resultCscreateCowBoyGameRoom.hasSRoomName;
 }
 - (NSString*) sRoomName {
-  return result.sRoomName;
+  return resultCscreateCowBoyGameRoom.sRoomName;
 }
 - (CSCreateCowBoyGameRoomBuilder*) setSRoomName:(NSString*) value {
-  result.hasSRoomName = YES;
-  result.sRoomName = value;
+  resultCscreateCowBoyGameRoom.hasSRoomName = YES;
+  resultCscreateCowBoyGameRoom.sRoomName = value;
   return self;
 }
 - (CSCreateCowBoyGameRoomBuilder*) clearSRoomName {
-  result.hasSRoomName = NO;
-  result.sRoomName = @"";
+  resultCscreateCowBoyGameRoom.hasSRoomName = NO;
+  resultCscreateCowBoyGameRoom.sRoomName = @"";
   return self;
 }
 - (BOOL) hasLDuration {
-  return result.hasLDuration;
+  return resultCscreateCowBoyGameRoom.hasLDuration;
 }
 - (SInt64) lDuration {
-  return result.lDuration;
+  return resultCscreateCowBoyGameRoom.lDuration;
 }
 - (CSCreateCowBoyGameRoomBuilder*) setLDuration:(SInt64) value {
-  result.hasLDuration = YES;
-  result.lDuration = value;
+  resultCscreateCowBoyGameRoom.hasLDuration = YES;
+  resultCscreateCowBoyGameRoom.lDuration = value;
   return self;
 }
 - (CSCreateCowBoyGameRoomBuilder*) clearLDuration {
-  result.hasLDuration = NO;
-  result.lDuration = 0L;
+  resultCscreateCowBoyGameRoom.hasLDuration = NO;
+  resultCscreateCowBoyGameRoom.lDuration = 0L;
   return self;
 }
 - (BOOL) hasLLeagueId {
-  return result.hasLLeagueId;
+  return resultCscreateCowBoyGameRoom.hasLLeagueId;
 }
 - (SInt64) lLeagueId {
-  return result.lLeagueId;
+  return resultCscreateCowBoyGameRoom.lLeagueId;
 }
 - (CSCreateCowBoyGameRoomBuilder*) setLLeagueId:(SInt64) value {
-  result.hasLLeagueId = YES;
-  result.lLeagueId = value;
+  resultCscreateCowBoyGameRoom.hasLLeagueId = YES;
+  resultCscreateCowBoyGameRoom.lLeagueId = value;
   return self;
 }
 - (CSCreateCowBoyGameRoomBuilder*) clearLLeagueId {
-  result.hasLLeagueId = NO;
-  result.lLeagueId = 0L;
+  resultCscreateCowBoyGameRoom.hasLLeagueId = NO;
+  resultCscreateCowBoyGameRoom.lLeagueId = 0L;
   return self;
 }
 - (BOOL) hasLLimitRed {
-  return result.hasLLimitRed;
+  return resultCscreateCowBoyGameRoom.hasLLimitRed;
 }
 - (SInt64) lLimitRed {
-  return result.lLimitRed;
+  return resultCscreateCowBoyGameRoom.lLimitRed;
 }
 - (CSCreateCowBoyGameRoomBuilder*) setLLimitRed:(SInt64) value {
-  result.hasLLimitRed = YES;
-  result.lLimitRed = value;
+  resultCscreateCowBoyGameRoom.hasLLimitRed = YES;
+  resultCscreateCowBoyGameRoom.lLimitRed = value;
   return self;
 }
 - (CSCreateCowBoyGameRoomBuilder*) clearLLimitRed {
-  result.hasLLimitRed = NO;
-  result.lLimitRed = 0L;
+  resultCscreateCowBoyGameRoom.hasLLimitRed = NO;
+  resultCscreateCowBoyGameRoom.lLimitRed = 0L;
   return self;
 }
 - (BOOL) hasIMaxPlayerNumber {
-  return result.hasIMaxPlayerNumber;
+  return resultCscreateCowBoyGameRoom.hasIMaxPlayerNumber;
 }
 - (SInt32) iMaxPlayerNumber {
-  return result.iMaxPlayerNumber;
+  return resultCscreateCowBoyGameRoom.iMaxPlayerNumber;
 }
 - (CSCreateCowBoyGameRoomBuilder*) setIMaxPlayerNumber:(SInt32) value {
-  result.hasIMaxPlayerNumber = YES;
-  result.iMaxPlayerNumber = value;
+  resultCscreateCowBoyGameRoom.hasIMaxPlayerNumber = YES;
+  resultCscreateCowBoyGameRoom.iMaxPlayerNumber = value;
   return self;
 }
 - (CSCreateCowBoyGameRoomBuilder*) clearIMaxPlayerNumber {
-  result.hasIMaxPlayerNumber = NO;
-  result.iMaxPlayerNumber = 0;
+  resultCscreateCowBoyGameRoom.hasIMaxPlayerNumber = NO;
+  resultCscreateCowBoyGameRoom.iMaxPlayerNumber = 0;
   return self;
 }
 - (BOOL) hasLClubId {
-  return result.hasLClubId;
+  return resultCscreateCowBoyGameRoom.hasLClubId;
 }
 - (SInt64) lClubId {
-  return result.lClubId;
+  return resultCscreateCowBoyGameRoom.lClubId;
 }
 - (CSCreateCowBoyGameRoomBuilder*) setLClubId:(SInt64) value {
-  result.hasLClubId = YES;
-  result.lClubId = value;
+  resultCscreateCowBoyGameRoom.hasLClubId = YES;
+  resultCscreateCowBoyGameRoom.lClubId = value;
   return self;
 }
 - (CSCreateCowBoyGameRoomBuilder*) clearLClubId {
-  result.hasLClubId = NO;
-  result.lClubId = 0L;
+  resultCscreateCowBoyGameRoom.hasLClubId = NO;
+  resultCscreateCowBoyGameRoom.lClubId = 0L;
   return self;
 }
 - (BOOL) hasICreatorBankPercent {
-  return result.hasICreatorBankPercent;
+  return resultCscreateCowBoyGameRoom.hasICreatorBankPercent;
 }
 - (SInt32) iCreatorBankPercent {
-  return result.iCreatorBankPercent;
+  return resultCscreateCowBoyGameRoom.iCreatorBankPercent;
 }
 - (CSCreateCowBoyGameRoomBuilder*) setICreatorBankPercent:(SInt32) value {
-  result.hasICreatorBankPercent = YES;
-  result.iCreatorBankPercent = value;
+  resultCscreateCowBoyGameRoom.hasICreatorBankPercent = YES;
+  resultCscreateCowBoyGameRoom.iCreatorBankPercent = value;
   return self;
 }
 - (CSCreateCowBoyGameRoomBuilder*) clearICreatorBankPercent {
-  result.hasICreatorBankPercent = NO;
-  result.iCreatorBankPercent = 0;
+  resultCscreateCowBoyGameRoom.hasICreatorBankPercent = NO;
+  resultCscreateCowBoyGameRoom.iCreatorBankPercent = 0;
   return self;
 }
 @end
@@ -4964,25 +5325,25 @@ static CSCreateCowBoyGameRoom* defaultCSCreateCowBoyGameRoomInstance = nil;
 - (BOOL) hasEErrCode {
   return !!hasEErrCode_;
 }
-- (void) setHasEErrCode:(BOOL) value_ {
-  hasEErrCode_ = !!value_;
+- (void) setHasEErrCode:(BOOL) _value_ {
+  hasEErrCode_ = !!_value_;
 }
 @synthesize eErrCode;
 - (BOOL) hasStCowBoyGameRoomBaseInfo {
   return !!hasStCowBoyGameRoomBaseInfo_;
 }
-- (void) setHasStCowBoyGameRoomBaseInfo:(BOOL) value_ {
-  hasStCowBoyGameRoomBaseInfo_ = !!value_;
+- (void) setHasStCowBoyGameRoomBaseInfo:(BOOL) _value_ {
+  hasStCowBoyGameRoomBaseInfo_ = !!_value_;
 }
 @synthesize stCowBoyGameRoomBaseInfo;
 - (BOOL) hasStUserBaseInfoNet {
   return !!hasStUserBaseInfoNet_;
 }
-- (void) setHasStUserBaseInfoNet:(BOOL) value_ {
-  hasStUserBaseInfoNet_ = !!value_;
+- (void) setHasStUserBaseInfoNet:(BOOL) _value_ {
+  hasStUserBaseInfoNet_ = !!_value_;
 }
 @synthesize stUserBaseInfoNet;
-- (id) init {
+- (instancetype) init {
   if ((self = [super init])) {
     self.eErrCode = ERROR_CODE_TYPEErrorCodeTypeSuccess;
     self.stCowBoyGameRoomBaseInfo = [CowBoyGameRoomBaseInfo defaultInstance];
@@ -4996,10 +5357,10 @@ static SCCreateCowBoyGameRoomRsp* defaultSCCreateCowBoyGameRoomRspInstance = nil
     defaultSCCreateCowBoyGameRoomRspInstance = [[SCCreateCowBoyGameRoomRsp alloc] init];
   }
 }
-+ (SCCreateCowBoyGameRoomRsp*) defaultInstance {
++ (instancetype) defaultInstance {
   return defaultSCCreateCowBoyGameRoomRspInstance;
 }
-- (SCCreateCowBoyGameRoomRsp*) defaultInstance {
+- (instancetype) defaultInstance {
   return defaultSCCreateCowBoyGameRoomRspInstance;
 }
 - (BOOL) isInitialized {
@@ -5082,7 +5443,7 @@ static SCCreateCowBoyGameRoomRsp* defaultSCCreateCowBoyGameRoomRspInstance = nil
 }
 - (void) writeDescriptionTo:(NSMutableString*) output withIndent:(NSString*) indent {
   if (self.hasEErrCode) {
-    [output appendFormat:@"%@%@: %d\n", indent, @"eErrCode", self.eErrCode];
+    [output appendFormat:@"%@%@: %@\n", indent, @"eErrCode", NSStringFromERROR_CODE_TYPE(self.eErrCode)];
   }
   if (self.hasStCowBoyGameRoomBaseInfo) {
     [output appendFormat:@"%@%@ {\n", indent, @"stCowBoyGameRoomBaseInfo"];
@@ -5097,6 +5458,22 @@ static SCCreateCowBoyGameRoomRsp* defaultSCCreateCowBoyGameRoomRspInstance = nil
     [output appendFormat:@"%@}\n", indent];
   }
   [self.unknownFields writeDescriptionTo:output withIndent:indent];
+}
+- (void) storeInDictionary:(NSMutableDictionary *)dictionary {
+  if (self.hasEErrCode) {
+    [dictionary setObject: @(self.eErrCode) forKey: @"eErrCode"];
+  }
+  if (self.hasStCowBoyGameRoomBaseInfo) {
+   NSMutableDictionary *messageDictionary = [NSMutableDictionary dictionary]; 
+   [self.stCowBoyGameRoomBaseInfo storeInDictionary:messageDictionary];
+   [dictionary setObject:[NSDictionary dictionaryWithDictionary:messageDictionary] forKey:@"stCowBoyGameRoomBaseInfo"];
+  }
+  if (self.hasStUserBaseInfoNet) {
+   NSMutableDictionary *messageDictionary = [NSMutableDictionary dictionary]; 
+   [self.stUserBaseInfoNet storeInDictionary:messageDictionary];
+   [dictionary setObject:[NSDictionary dictionaryWithDictionary:messageDictionary] forKey:@"stUserBaseInfoNet"];
+  }
+  [self.unknownFields storeInDictionary:dictionary];
 }
 - (BOOL) isEqual:(id)other {
   if (other == self) {
@@ -5132,26 +5509,26 @@ static SCCreateCowBoyGameRoomRsp* defaultSCCreateCowBoyGameRoomRspInstance = nil
 @end
 
 @interface SCCreateCowBoyGameRoomRspBuilder()
-@property (strong) SCCreateCowBoyGameRoomRsp* result;
+@property (strong) SCCreateCowBoyGameRoomRsp* resultSccreateCowBoyGameRoomRsp;
 @end
 
 @implementation SCCreateCowBoyGameRoomRspBuilder
-@synthesize result;
-- (id) init {
+@synthesize resultSccreateCowBoyGameRoomRsp;
+- (instancetype) init {
   if ((self = [super init])) {
-    self.result = [[SCCreateCowBoyGameRoomRsp alloc] init];
+    self.resultSccreateCowBoyGameRoomRsp = [[SCCreateCowBoyGameRoomRsp alloc] init];
   }
   return self;
 }
 - (PBGeneratedMessage*) internalGetResult {
-  return result;
+  return resultSccreateCowBoyGameRoomRsp;
 }
 - (SCCreateCowBoyGameRoomRspBuilder*) clear {
-  self.result = [[SCCreateCowBoyGameRoomRsp alloc] init];
+  self.resultSccreateCowBoyGameRoomRsp = [[SCCreateCowBoyGameRoomRsp alloc] init];
   return self;
 }
 - (SCCreateCowBoyGameRoomRspBuilder*) clone {
-  return [SCCreateCowBoyGameRoomRsp builderWithPrototype:result];
+  return [SCCreateCowBoyGameRoomRsp builderWithPrototype:resultSccreateCowBoyGameRoomRsp];
 }
 - (SCCreateCowBoyGameRoomRsp*) defaultInstance {
   return [SCCreateCowBoyGameRoomRsp defaultInstance];
@@ -5161,8 +5538,8 @@ static SCCreateCowBoyGameRoomRsp* defaultSCCreateCowBoyGameRoomRspInstance = nil
   return [self buildPartial];
 }
 - (SCCreateCowBoyGameRoomRsp*) buildPartial {
-  SCCreateCowBoyGameRoomRsp* returnMe = result;
-  self.result = nil;
+  SCCreateCowBoyGameRoomRsp* returnMe = resultSccreateCowBoyGameRoomRsp;
+  self.resultSccreateCowBoyGameRoomRsp = nil;
   return returnMe;
 }
 - (SCCreateCowBoyGameRoomRspBuilder*) mergeFrom:(SCCreateCowBoyGameRoomRsp*) other {
@@ -5230,79 +5607,79 @@ static SCCreateCowBoyGameRoomRsp* defaultSCCreateCowBoyGameRoomRspInstance = nil
   }
 }
 - (BOOL) hasEErrCode {
-  return result.hasEErrCode;
+  return resultSccreateCowBoyGameRoomRsp.hasEErrCode;
 }
 - (ERROR_CODE_TYPE) eErrCode {
-  return result.eErrCode;
+  return resultSccreateCowBoyGameRoomRsp.eErrCode;
 }
 - (SCCreateCowBoyGameRoomRspBuilder*) setEErrCode:(ERROR_CODE_TYPE) value {
-  result.hasEErrCode = YES;
-  result.eErrCode = value;
+  resultSccreateCowBoyGameRoomRsp.hasEErrCode = YES;
+  resultSccreateCowBoyGameRoomRsp.eErrCode = value;
   return self;
 }
 - (SCCreateCowBoyGameRoomRspBuilder*) clearEErrCode {
-  result.hasEErrCode = NO;
-  result.eErrCode = ERROR_CODE_TYPEErrorCodeTypeSuccess;
+  resultSccreateCowBoyGameRoomRsp.hasEErrCode = NO;
+  resultSccreateCowBoyGameRoomRsp.eErrCode = ERROR_CODE_TYPEErrorCodeTypeSuccess;
   return self;
 }
 - (BOOL) hasStCowBoyGameRoomBaseInfo {
-  return result.hasStCowBoyGameRoomBaseInfo;
+  return resultSccreateCowBoyGameRoomRsp.hasStCowBoyGameRoomBaseInfo;
 }
 - (CowBoyGameRoomBaseInfo*) stCowBoyGameRoomBaseInfo {
-  return result.stCowBoyGameRoomBaseInfo;
+  return resultSccreateCowBoyGameRoomRsp.stCowBoyGameRoomBaseInfo;
 }
 - (SCCreateCowBoyGameRoomRspBuilder*) setStCowBoyGameRoomBaseInfo:(CowBoyGameRoomBaseInfo*) value {
-  result.hasStCowBoyGameRoomBaseInfo = YES;
-  result.stCowBoyGameRoomBaseInfo = value;
+  resultSccreateCowBoyGameRoomRsp.hasStCowBoyGameRoomBaseInfo = YES;
+  resultSccreateCowBoyGameRoomRsp.stCowBoyGameRoomBaseInfo = value;
   return self;
 }
 - (SCCreateCowBoyGameRoomRspBuilder*) setStCowBoyGameRoomBaseInfoBuilder:(CowBoyGameRoomBaseInfoBuilder*) builderForValue {
   return [self setStCowBoyGameRoomBaseInfo:[builderForValue build]];
 }
 - (SCCreateCowBoyGameRoomRspBuilder*) mergeStCowBoyGameRoomBaseInfo:(CowBoyGameRoomBaseInfo*) value {
-  if (result.hasStCowBoyGameRoomBaseInfo &&
-      result.stCowBoyGameRoomBaseInfo != [CowBoyGameRoomBaseInfo defaultInstance]) {
-    result.stCowBoyGameRoomBaseInfo =
-      [[[CowBoyGameRoomBaseInfo builderWithPrototype:result.stCowBoyGameRoomBaseInfo] mergeFrom:value] buildPartial];
+  if (resultSccreateCowBoyGameRoomRsp.hasStCowBoyGameRoomBaseInfo &&
+      resultSccreateCowBoyGameRoomRsp.stCowBoyGameRoomBaseInfo != [CowBoyGameRoomBaseInfo defaultInstance]) {
+    resultSccreateCowBoyGameRoomRsp.stCowBoyGameRoomBaseInfo =
+      [[[CowBoyGameRoomBaseInfo builderWithPrototype:resultSccreateCowBoyGameRoomRsp.stCowBoyGameRoomBaseInfo] mergeFrom:value] buildPartial];
   } else {
-    result.stCowBoyGameRoomBaseInfo = value;
+    resultSccreateCowBoyGameRoomRsp.stCowBoyGameRoomBaseInfo = value;
   }
-  result.hasStCowBoyGameRoomBaseInfo = YES;
+  resultSccreateCowBoyGameRoomRsp.hasStCowBoyGameRoomBaseInfo = YES;
   return self;
 }
 - (SCCreateCowBoyGameRoomRspBuilder*) clearStCowBoyGameRoomBaseInfo {
-  result.hasStCowBoyGameRoomBaseInfo = NO;
-  result.stCowBoyGameRoomBaseInfo = [CowBoyGameRoomBaseInfo defaultInstance];
+  resultSccreateCowBoyGameRoomRsp.hasStCowBoyGameRoomBaseInfo = NO;
+  resultSccreateCowBoyGameRoomRsp.stCowBoyGameRoomBaseInfo = [CowBoyGameRoomBaseInfo defaultInstance];
   return self;
 }
 - (BOOL) hasStUserBaseInfoNet {
-  return result.hasStUserBaseInfoNet;
+  return resultSccreateCowBoyGameRoomRsp.hasStUserBaseInfoNet;
 }
 - (UserBaseInfoNet*) stUserBaseInfoNet {
-  return result.stUserBaseInfoNet;
+  return resultSccreateCowBoyGameRoomRsp.stUserBaseInfoNet;
 }
 - (SCCreateCowBoyGameRoomRspBuilder*) setStUserBaseInfoNet:(UserBaseInfoNet*) value {
-  result.hasStUserBaseInfoNet = YES;
-  result.stUserBaseInfoNet = value;
+  resultSccreateCowBoyGameRoomRsp.hasStUserBaseInfoNet = YES;
+  resultSccreateCowBoyGameRoomRsp.stUserBaseInfoNet = value;
   return self;
 }
 - (SCCreateCowBoyGameRoomRspBuilder*) setStUserBaseInfoNetBuilder:(UserBaseInfoNetBuilder*) builderForValue {
   return [self setStUserBaseInfoNet:[builderForValue build]];
 }
 - (SCCreateCowBoyGameRoomRspBuilder*) mergeStUserBaseInfoNet:(UserBaseInfoNet*) value {
-  if (result.hasStUserBaseInfoNet &&
-      result.stUserBaseInfoNet != [UserBaseInfoNet defaultInstance]) {
-    result.stUserBaseInfoNet =
-      [[[UserBaseInfoNet builderWithPrototype:result.stUserBaseInfoNet] mergeFrom:value] buildPartial];
+  if (resultSccreateCowBoyGameRoomRsp.hasStUserBaseInfoNet &&
+      resultSccreateCowBoyGameRoomRsp.stUserBaseInfoNet != [UserBaseInfoNet defaultInstance]) {
+    resultSccreateCowBoyGameRoomRsp.stUserBaseInfoNet =
+      [[[UserBaseInfoNet builderWithPrototype:resultSccreateCowBoyGameRoomRsp.stUserBaseInfoNet] mergeFrom:value] buildPartial];
   } else {
-    result.stUserBaseInfoNet = value;
+    resultSccreateCowBoyGameRoomRsp.stUserBaseInfoNet = value;
   }
-  result.hasStUserBaseInfoNet = YES;
+  resultSccreateCowBoyGameRoomRsp.hasStUserBaseInfoNet = YES;
   return self;
 }
 - (SCCreateCowBoyGameRoomRspBuilder*) clearStUserBaseInfoNet {
-  result.hasStUserBaseInfoNet = NO;
-  result.stUserBaseInfoNet = [UserBaseInfoNet defaultInstance];
+  resultSccreateCowBoyGameRoomRsp.hasStUserBaseInfoNet = NO;
+  resultSccreateCowBoyGameRoomRsp.stUserBaseInfoNet = [UserBaseInfoNet defaultInstance];
   return self;
 }
 @end
@@ -5317,18 +5694,18 @@ static SCCreateCowBoyGameRoomRsp* defaultSCCreateCowBoyGameRoomRspInstance = nil
 - (BOOL) hasUuid {
   return !!hasUuid_;
 }
-- (void) setHasUuid:(BOOL) value_ {
-  hasUuid_ = !!value_;
+- (void) setHasUuid:(BOOL) _value_ {
+  hasUuid_ = !!_value_;
 }
 @synthesize uuid;
 - (BOOL) hasLGameRoomId {
   return !!hasLGameRoomId_;
 }
-- (void) setHasLGameRoomId:(BOOL) value_ {
-  hasLGameRoomId_ = !!value_;
+- (void) setHasLGameRoomId:(BOOL) _value_ {
+  hasLGameRoomId_ = !!_value_;
 }
 @synthesize lGameRoomId;
-- (id) init {
+- (instancetype) init {
   if ((self = [super init])) {
     self.uuid = 0L;
     self.lGameRoomId = 0L;
@@ -5341,10 +5718,10 @@ static CSStartCowBoyGameRoom* defaultCSStartCowBoyGameRoomInstance = nil;
     defaultCSStartCowBoyGameRoomInstance = [[CSStartCowBoyGameRoom alloc] init];
   }
 }
-+ (CSStartCowBoyGameRoom*) defaultInstance {
++ (instancetype) defaultInstance {
   return defaultCSStartCowBoyGameRoomInstance;
 }
-- (CSStartCowBoyGameRoom*) defaultInstance {
+- (instancetype) defaultInstance {
   return defaultCSStartCowBoyGameRoomInstance;
 }
 - (BOOL) isInitialized {
@@ -5421,6 +5798,15 @@ static CSStartCowBoyGameRoom* defaultCSStartCowBoyGameRoomInstance = nil;
   }
   [self.unknownFields writeDescriptionTo:output withIndent:indent];
 }
+- (void) storeInDictionary:(NSMutableDictionary *)dictionary {
+  if (self.hasUuid) {
+    [dictionary setObject: [NSNumber numberWithLongLong:self.uuid] forKey: @"uuid"];
+  }
+  if (self.hasLGameRoomId) {
+    [dictionary setObject: [NSNumber numberWithLongLong:self.lGameRoomId] forKey: @"lGameRoomId"];
+  }
+  [self.unknownFields storeInDictionary:dictionary];
+}
 - (BOOL) isEqual:(id)other {
   if (other == self) {
     return YES;
@@ -5450,26 +5836,26 @@ static CSStartCowBoyGameRoom* defaultCSStartCowBoyGameRoomInstance = nil;
 @end
 
 @interface CSStartCowBoyGameRoomBuilder()
-@property (strong) CSStartCowBoyGameRoom* result;
+@property (strong) CSStartCowBoyGameRoom* resultCsstartCowBoyGameRoom;
 @end
 
 @implementation CSStartCowBoyGameRoomBuilder
-@synthesize result;
-- (id) init {
+@synthesize resultCsstartCowBoyGameRoom;
+- (instancetype) init {
   if ((self = [super init])) {
-    self.result = [[CSStartCowBoyGameRoom alloc] init];
+    self.resultCsstartCowBoyGameRoom = [[CSStartCowBoyGameRoom alloc] init];
   }
   return self;
 }
 - (PBGeneratedMessage*) internalGetResult {
-  return result;
+  return resultCsstartCowBoyGameRoom;
 }
 - (CSStartCowBoyGameRoomBuilder*) clear {
-  self.result = [[CSStartCowBoyGameRoom alloc] init];
+  self.resultCsstartCowBoyGameRoom = [[CSStartCowBoyGameRoom alloc] init];
   return self;
 }
 - (CSStartCowBoyGameRoomBuilder*) clone {
-  return [CSStartCowBoyGameRoom builderWithPrototype:result];
+  return [CSStartCowBoyGameRoom builderWithPrototype:resultCsstartCowBoyGameRoom];
 }
 - (CSStartCowBoyGameRoom*) defaultInstance {
   return [CSStartCowBoyGameRoom defaultInstance];
@@ -5479,8 +5865,8 @@ static CSStartCowBoyGameRoom* defaultCSStartCowBoyGameRoomInstance = nil;
   return [self buildPartial];
 }
 - (CSStartCowBoyGameRoom*) buildPartial {
-  CSStartCowBoyGameRoom* returnMe = result;
-  self.result = nil;
+  CSStartCowBoyGameRoom* returnMe = resultCsstartCowBoyGameRoom;
+  self.resultCsstartCowBoyGameRoom = nil;
   return returnMe;
 }
 - (CSStartCowBoyGameRoomBuilder*) mergeFrom:(CSStartCowBoyGameRoom*) other {
@@ -5526,35 +5912,35 @@ static CSStartCowBoyGameRoom* defaultCSStartCowBoyGameRoomInstance = nil;
   }
 }
 - (BOOL) hasUuid {
-  return result.hasUuid;
+  return resultCsstartCowBoyGameRoom.hasUuid;
 }
 - (SInt64) uuid {
-  return result.uuid;
+  return resultCsstartCowBoyGameRoom.uuid;
 }
 - (CSStartCowBoyGameRoomBuilder*) setUuid:(SInt64) value {
-  result.hasUuid = YES;
-  result.uuid = value;
+  resultCsstartCowBoyGameRoom.hasUuid = YES;
+  resultCsstartCowBoyGameRoom.uuid = value;
   return self;
 }
 - (CSStartCowBoyGameRoomBuilder*) clearUuid {
-  result.hasUuid = NO;
-  result.uuid = 0L;
+  resultCsstartCowBoyGameRoom.hasUuid = NO;
+  resultCsstartCowBoyGameRoom.uuid = 0L;
   return self;
 }
 - (BOOL) hasLGameRoomId {
-  return result.hasLGameRoomId;
+  return resultCsstartCowBoyGameRoom.hasLGameRoomId;
 }
 - (SInt64) lGameRoomId {
-  return result.lGameRoomId;
+  return resultCsstartCowBoyGameRoom.lGameRoomId;
 }
 - (CSStartCowBoyGameRoomBuilder*) setLGameRoomId:(SInt64) value {
-  result.hasLGameRoomId = YES;
-  result.lGameRoomId = value;
+  resultCsstartCowBoyGameRoom.hasLGameRoomId = YES;
+  resultCsstartCowBoyGameRoom.lGameRoomId = value;
   return self;
 }
 - (CSStartCowBoyGameRoomBuilder*) clearLGameRoomId {
-  result.hasLGameRoomId = NO;
-  result.lGameRoomId = 0L;
+  resultCsstartCowBoyGameRoom.hasLGameRoomId = NO;
+  resultCsstartCowBoyGameRoom.lGameRoomId = 0L;
   return self;
 }
 @end
@@ -5570,25 +5956,25 @@ static CSStartCowBoyGameRoom* defaultCSStartCowBoyGameRoomInstance = nil;
 - (BOOL) hasEErrCode {
   return !!hasEErrCode_;
 }
-- (void) setHasEErrCode:(BOOL) value_ {
-  hasEErrCode_ = !!value_;
+- (void) setHasEErrCode:(BOOL) _value_ {
+  hasEErrCode_ = !!_value_;
 }
 @synthesize eErrCode;
 - (BOOL) hasUuid {
   return !!hasUuid_;
 }
-- (void) setHasUuid:(BOOL) value_ {
-  hasUuid_ = !!value_;
+- (void) setHasUuid:(BOOL) _value_ {
+  hasUuid_ = !!_value_;
 }
 @synthesize uuid;
 - (BOOL) hasLGameRoomId {
   return !!hasLGameRoomId_;
 }
-- (void) setHasLGameRoomId:(BOOL) value_ {
-  hasLGameRoomId_ = !!value_;
+- (void) setHasLGameRoomId:(BOOL) _value_ {
+  hasLGameRoomId_ = !!_value_;
 }
 @synthesize lGameRoomId;
-- (id) init {
+- (instancetype) init {
   if ((self = [super init])) {
     self.eErrCode = ERROR_CODE_TYPEErrorCodeTypeSuccess;
     self.uuid = 0L;
@@ -5602,10 +5988,10 @@ static SCStartCowBoyGameRoomRsp* defaultSCStartCowBoyGameRoomRspInstance = nil;
     defaultSCStartCowBoyGameRoomRspInstance = [[SCStartCowBoyGameRoomRsp alloc] init];
   }
 }
-+ (SCStartCowBoyGameRoomRsp*) defaultInstance {
++ (instancetype) defaultInstance {
   return defaultSCStartCowBoyGameRoomRspInstance;
 }
-- (SCStartCowBoyGameRoomRsp*) defaultInstance {
+- (instancetype) defaultInstance {
   return defaultSCStartCowBoyGameRoomRspInstance;
 }
 - (BOOL) isInitialized {
@@ -5678,7 +6064,7 @@ static SCStartCowBoyGameRoomRsp* defaultSCStartCowBoyGameRoomRspInstance = nil;
 }
 - (void) writeDescriptionTo:(NSMutableString*) output withIndent:(NSString*) indent {
   if (self.hasEErrCode) {
-    [output appendFormat:@"%@%@: %d\n", indent, @"eErrCode", self.eErrCode];
+    [output appendFormat:@"%@%@: %@\n", indent, @"eErrCode", NSStringFromERROR_CODE_TYPE(self.eErrCode)];
   }
   if (self.hasUuid) {
     [output appendFormat:@"%@%@: %@\n", indent, @"uuid", [NSNumber numberWithLongLong:self.uuid]];
@@ -5687,6 +6073,18 @@ static SCStartCowBoyGameRoomRsp* defaultSCStartCowBoyGameRoomRspInstance = nil;
     [output appendFormat:@"%@%@: %@\n", indent, @"lGameRoomId", [NSNumber numberWithLongLong:self.lGameRoomId]];
   }
   [self.unknownFields writeDescriptionTo:output withIndent:indent];
+}
+- (void) storeInDictionary:(NSMutableDictionary *)dictionary {
+  if (self.hasEErrCode) {
+    [dictionary setObject: @(self.eErrCode) forKey: @"eErrCode"];
+  }
+  if (self.hasUuid) {
+    [dictionary setObject: [NSNumber numberWithLongLong:self.uuid] forKey: @"uuid"];
+  }
+  if (self.hasLGameRoomId) {
+    [dictionary setObject: [NSNumber numberWithLongLong:self.lGameRoomId] forKey: @"lGameRoomId"];
+  }
+  [self.unknownFields storeInDictionary:dictionary];
 }
 - (BOOL) isEqual:(id)other {
   if (other == self) {
@@ -5722,26 +6120,26 @@ static SCStartCowBoyGameRoomRsp* defaultSCStartCowBoyGameRoomRspInstance = nil;
 @end
 
 @interface SCStartCowBoyGameRoomRspBuilder()
-@property (strong) SCStartCowBoyGameRoomRsp* result;
+@property (strong) SCStartCowBoyGameRoomRsp* resultScstartCowBoyGameRoomRsp;
 @end
 
 @implementation SCStartCowBoyGameRoomRspBuilder
-@synthesize result;
-- (id) init {
+@synthesize resultScstartCowBoyGameRoomRsp;
+- (instancetype) init {
   if ((self = [super init])) {
-    self.result = [[SCStartCowBoyGameRoomRsp alloc] init];
+    self.resultScstartCowBoyGameRoomRsp = [[SCStartCowBoyGameRoomRsp alloc] init];
   }
   return self;
 }
 - (PBGeneratedMessage*) internalGetResult {
-  return result;
+  return resultScstartCowBoyGameRoomRsp;
 }
 - (SCStartCowBoyGameRoomRspBuilder*) clear {
-  self.result = [[SCStartCowBoyGameRoomRsp alloc] init];
+  self.resultScstartCowBoyGameRoomRsp = [[SCStartCowBoyGameRoomRsp alloc] init];
   return self;
 }
 - (SCStartCowBoyGameRoomRspBuilder*) clone {
-  return [SCStartCowBoyGameRoomRsp builderWithPrototype:result];
+  return [SCStartCowBoyGameRoomRsp builderWithPrototype:resultScstartCowBoyGameRoomRsp];
 }
 - (SCStartCowBoyGameRoomRsp*) defaultInstance {
   return [SCStartCowBoyGameRoomRsp defaultInstance];
@@ -5751,8 +6149,8 @@ static SCStartCowBoyGameRoomRsp* defaultSCStartCowBoyGameRoomRspInstance = nil;
   return [self buildPartial];
 }
 - (SCStartCowBoyGameRoomRsp*) buildPartial {
-  SCStartCowBoyGameRoomRsp* returnMe = result;
-  self.result = nil;
+  SCStartCowBoyGameRoomRsp* returnMe = resultScstartCowBoyGameRoomRsp;
+  self.resultScstartCowBoyGameRoomRsp = nil;
   return returnMe;
 }
 - (SCStartCowBoyGameRoomRspBuilder*) mergeFrom:(SCStartCowBoyGameRoomRsp*) other {
@@ -5810,51 +6208,51 @@ static SCStartCowBoyGameRoomRsp* defaultSCStartCowBoyGameRoomRspInstance = nil;
   }
 }
 - (BOOL) hasEErrCode {
-  return result.hasEErrCode;
+  return resultScstartCowBoyGameRoomRsp.hasEErrCode;
 }
 - (ERROR_CODE_TYPE) eErrCode {
-  return result.eErrCode;
+  return resultScstartCowBoyGameRoomRsp.eErrCode;
 }
 - (SCStartCowBoyGameRoomRspBuilder*) setEErrCode:(ERROR_CODE_TYPE) value {
-  result.hasEErrCode = YES;
-  result.eErrCode = value;
+  resultScstartCowBoyGameRoomRsp.hasEErrCode = YES;
+  resultScstartCowBoyGameRoomRsp.eErrCode = value;
   return self;
 }
 - (SCStartCowBoyGameRoomRspBuilder*) clearEErrCode {
-  result.hasEErrCode = NO;
-  result.eErrCode = ERROR_CODE_TYPEErrorCodeTypeSuccess;
+  resultScstartCowBoyGameRoomRsp.hasEErrCode = NO;
+  resultScstartCowBoyGameRoomRsp.eErrCode = ERROR_CODE_TYPEErrorCodeTypeSuccess;
   return self;
 }
 - (BOOL) hasUuid {
-  return result.hasUuid;
+  return resultScstartCowBoyGameRoomRsp.hasUuid;
 }
 - (SInt64) uuid {
-  return result.uuid;
+  return resultScstartCowBoyGameRoomRsp.uuid;
 }
 - (SCStartCowBoyGameRoomRspBuilder*) setUuid:(SInt64) value {
-  result.hasUuid = YES;
-  result.uuid = value;
+  resultScstartCowBoyGameRoomRsp.hasUuid = YES;
+  resultScstartCowBoyGameRoomRsp.uuid = value;
   return self;
 }
 - (SCStartCowBoyGameRoomRspBuilder*) clearUuid {
-  result.hasUuid = NO;
-  result.uuid = 0L;
+  resultScstartCowBoyGameRoomRsp.hasUuid = NO;
+  resultScstartCowBoyGameRoomRsp.uuid = 0L;
   return self;
 }
 - (BOOL) hasLGameRoomId {
-  return result.hasLGameRoomId;
+  return resultScstartCowBoyGameRoomRsp.hasLGameRoomId;
 }
 - (SInt64) lGameRoomId {
-  return result.lGameRoomId;
+  return resultScstartCowBoyGameRoomRsp.lGameRoomId;
 }
 - (SCStartCowBoyGameRoomRspBuilder*) setLGameRoomId:(SInt64) value {
-  result.hasLGameRoomId = YES;
-  result.lGameRoomId = value;
+  resultScstartCowBoyGameRoomRsp.hasLGameRoomId = YES;
+  resultScstartCowBoyGameRoomRsp.lGameRoomId = value;
   return self;
 }
 - (SCStartCowBoyGameRoomRspBuilder*) clearLGameRoomId {
-  result.hasLGameRoomId = NO;
-  result.lGameRoomId = 0L;
+  resultScstartCowBoyGameRoomRsp.hasLGameRoomId = NO;
+  resultScstartCowBoyGameRoomRsp.lGameRoomId = 0L;
   return self;
 }
 @end
@@ -5872,39 +6270,39 @@ static SCStartCowBoyGameRoomRsp* defaultSCStartCowBoyGameRoomRspInstance = nil;
 - (BOOL) hasUuid {
   return !!hasUuid_;
 }
-- (void) setHasUuid:(BOOL) value_ {
-  hasUuid_ = !!value_;
+- (void) setHasUuid:(BOOL) _value_ {
+  hasUuid_ = !!_value_;
 }
 @synthesize uuid;
 - (BOOL) hasLGameRoomId {
   return !!hasLGameRoomId_;
 }
-- (void) setHasLGameRoomId:(BOOL) value_ {
-  hasLGameRoomId_ = !!value_;
+- (void) setHasLGameRoomId:(BOOL) _value_ {
+  hasLGameRoomId_ = !!_value_;
 }
 @synthesize lGameRoomId;
 - (BOOL) hasLClubId {
   return !!hasLClubId_;
 }
-- (void) setHasLClubId:(BOOL) value_ {
-  hasLClubId_ = !!value_;
+- (void) setHasLClubId:(BOOL) _value_ {
+  hasLClubId_ = !!_value_;
 }
 @synthesize lClubId;
 - (BOOL) hasSClubName {
   return !!hasSClubName_;
 }
-- (void) setHasSClubName:(BOOL) value_ {
-  hasSClubName_ = !!value_;
+- (void) setHasSClubName:(BOOL) _value_ {
+  hasSClubName_ = !!_value_;
 }
 @synthesize sClubName;
 - (BOOL) hasIChannel {
   return !!hasIChannel_;
 }
-- (void) setHasIChannel:(BOOL) value_ {
-  hasIChannel_ = !!value_;
+- (void) setHasIChannel:(BOOL) _value_ {
+  hasIChannel_ = !!_value_;
 }
 @synthesize iChannel;
-- (id) init {
+- (instancetype) init {
   if ((self = [super init])) {
     self.uuid = 0L;
     self.lGameRoomId = 0L;
@@ -5920,10 +6318,10 @@ static CSEnterCowBoyGameRoom* defaultCSEnterCowBoyGameRoomInstance = nil;
     defaultCSEnterCowBoyGameRoomInstance = [[CSEnterCowBoyGameRoom alloc] init];
   }
 }
-+ (CSEnterCowBoyGameRoom*) defaultInstance {
++ (instancetype) defaultInstance {
   return defaultCSEnterCowBoyGameRoomInstance;
 }
-- (CSEnterCowBoyGameRoom*) defaultInstance {
+- (instancetype) defaultInstance {
   return defaultCSEnterCowBoyGameRoomInstance;
 }
 - (BOOL) isInitialized {
@@ -6027,6 +6425,24 @@ static CSEnterCowBoyGameRoom* defaultCSEnterCowBoyGameRoomInstance = nil;
   }
   [self.unknownFields writeDescriptionTo:output withIndent:indent];
 }
+- (void) storeInDictionary:(NSMutableDictionary *)dictionary {
+  if (self.hasUuid) {
+    [dictionary setObject: [NSNumber numberWithLongLong:self.uuid] forKey: @"uuid"];
+  }
+  if (self.hasLGameRoomId) {
+    [dictionary setObject: [NSNumber numberWithLongLong:self.lGameRoomId] forKey: @"lGameRoomId"];
+  }
+  if (self.hasLClubId) {
+    [dictionary setObject: [NSNumber numberWithLongLong:self.lClubId] forKey: @"lClubId"];
+  }
+  if (self.hasSClubName) {
+    [dictionary setObject: self.sClubName forKey: @"sClubName"];
+  }
+  if (self.hasIChannel) {
+    [dictionary setObject: [NSNumber numberWithInteger:self.iChannel] forKey: @"iChannel"];
+  }
+  [self.unknownFields storeInDictionary:dictionary];
+}
 - (BOOL) isEqual:(id)other {
   if (other == self) {
     return YES;
@@ -6071,26 +6487,26 @@ static CSEnterCowBoyGameRoom* defaultCSEnterCowBoyGameRoomInstance = nil;
 @end
 
 @interface CSEnterCowBoyGameRoomBuilder()
-@property (strong) CSEnterCowBoyGameRoom* result;
+@property (strong) CSEnterCowBoyGameRoom* resultCsenterCowBoyGameRoom;
 @end
 
 @implementation CSEnterCowBoyGameRoomBuilder
-@synthesize result;
-- (id) init {
+@synthesize resultCsenterCowBoyGameRoom;
+- (instancetype) init {
   if ((self = [super init])) {
-    self.result = [[CSEnterCowBoyGameRoom alloc] init];
+    self.resultCsenterCowBoyGameRoom = [[CSEnterCowBoyGameRoom alloc] init];
   }
   return self;
 }
 - (PBGeneratedMessage*) internalGetResult {
-  return result;
+  return resultCsenterCowBoyGameRoom;
 }
 - (CSEnterCowBoyGameRoomBuilder*) clear {
-  self.result = [[CSEnterCowBoyGameRoom alloc] init];
+  self.resultCsenterCowBoyGameRoom = [[CSEnterCowBoyGameRoom alloc] init];
   return self;
 }
 - (CSEnterCowBoyGameRoomBuilder*) clone {
-  return [CSEnterCowBoyGameRoom builderWithPrototype:result];
+  return [CSEnterCowBoyGameRoom builderWithPrototype:resultCsenterCowBoyGameRoom];
 }
 - (CSEnterCowBoyGameRoom*) defaultInstance {
   return [CSEnterCowBoyGameRoom defaultInstance];
@@ -6100,8 +6516,8 @@ static CSEnterCowBoyGameRoom* defaultCSEnterCowBoyGameRoomInstance = nil;
   return [self buildPartial];
 }
 - (CSEnterCowBoyGameRoom*) buildPartial {
-  CSEnterCowBoyGameRoom* returnMe = result;
-  self.result = nil;
+  CSEnterCowBoyGameRoom* returnMe = resultCsenterCowBoyGameRoom;
+  self.resultCsenterCowBoyGameRoom = nil;
   return returnMe;
 }
 - (CSEnterCowBoyGameRoomBuilder*) mergeFrom:(CSEnterCowBoyGameRoom*) other {
@@ -6168,83 +6584,83 @@ static CSEnterCowBoyGameRoom* defaultCSEnterCowBoyGameRoomInstance = nil;
   }
 }
 - (BOOL) hasUuid {
-  return result.hasUuid;
+  return resultCsenterCowBoyGameRoom.hasUuid;
 }
 - (SInt64) uuid {
-  return result.uuid;
+  return resultCsenterCowBoyGameRoom.uuid;
 }
 - (CSEnterCowBoyGameRoomBuilder*) setUuid:(SInt64) value {
-  result.hasUuid = YES;
-  result.uuid = value;
+  resultCsenterCowBoyGameRoom.hasUuid = YES;
+  resultCsenterCowBoyGameRoom.uuid = value;
   return self;
 }
 - (CSEnterCowBoyGameRoomBuilder*) clearUuid {
-  result.hasUuid = NO;
-  result.uuid = 0L;
+  resultCsenterCowBoyGameRoom.hasUuid = NO;
+  resultCsenterCowBoyGameRoom.uuid = 0L;
   return self;
 }
 - (BOOL) hasLGameRoomId {
-  return result.hasLGameRoomId;
+  return resultCsenterCowBoyGameRoom.hasLGameRoomId;
 }
 - (SInt64) lGameRoomId {
-  return result.lGameRoomId;
+  return resultCsenterCowBoyGameRoom.lGameRoomId;
 }
 - (CSEnterCowBoyGameRoomBuilder*) setLGameRoomId:(SInt64) value {
-  result.hasLGameRoomId = YES;
-  result.lGameRoomId = value;
+  resultCsenterCowBoyGameRoom.hasLGameRoomId = YES;
+  resultCsenterCowBoyGameRoom.lGameRoomId = value;
   return self;
 }
 - (CSEnterCowBoyGameRoomBuilder*) clearLGameRoomId {
-  result.hasLGameRoomId = NO;
-  result.lGameRoomId = 0L;
+  resultCsenterCowBoyGameRoom.hasLGameRoomId = NO;
+  resultCsenterCowBoyGameRoom.lGameRoomId = 0L;
   return self;
 }
 - (BOOL) hasLClubId {
-  return result.hasLClubId;
+  return resultCsenterCowBoyGameRoom.hasLClubId;
 }
 - (SInt64) lClubId {
-  return result.lClubId;
+  return resultCsenterCowBoyGameRoom.lClubId;
 }
 - (CSEnterCowBoyGameRoomBuilder*) setLClubId:(SInt64) value {
-  result.hasLClubId = YES;
-  result.lClubId = value;
+  resultCsenterCowBoyGameRoom.hasLClubId = YES;
+  resultCsenterCowBoyGameRoom.lClubId = value;
   return self;
 }
 - (CSEnterCowBoyGameRoomBuilder*) clearLClubId {
-  result.hasLClubId = NO;
-  result.lClubId = 0L;
+  resultCsenterCowBoyGameRoom.hasLClubId = NO;
+  resultCsenterCowBoyGameRoom.lClubId = 0L;
   return self;
 }
 - (BOOL) hasSClubName {
-  return result.hasSClubName;
+  return resultCsenterCowBoyGameRoom.hasSClubName;
 }
 - (NSString*) sClubName {
-  return result.sClubName;
+  return resultCsenterCowBoyGameRoom.sClubName;
 }
 - (CSEnterCowBoyGameRoomBuilder*) setSClubName:(NSString*) value {
-  result.hasSClubName = YES;
-  result.sClubName = value;
+  resultCsenterCowBoyGameRoom.hasSClubName = YES;
+  resultCsenterCowBoyGameRoom.sClubName = value;
   return self;
 }
 - (CSEnterCowBoyGameRoomBuilder*) clearSClubName {
-  result.hasSClubName = NO;
-  result.sClubName = @"";
+  resultCsenterCowBoyGameRoom.hasSClubName = NO;
+  resultCsenterCowBoyGameRoom.sClubName = @"";
   return self;
 }
 - (BOOL) hasIChannel {
-  return result.hasIChannel;
+  return resultCsenterCowBoyGameRoom.hasIChannel;
 }
 - (SInt32) iChannel {
-  return result.iChannel;
+  return resultCsenterCowBoyGameRoom.iChannel;
 }
 - (CSEnterCowBoyGameRoomBuilder*) setIChannel:(SInt32) value {
-  result.hasIChannel = YES;
-  result.iChannel = value;
+  resultCsenterCowBoyGameRoom.hasIChannel = YES;
+  resultCsenterCowBoyGameRoom.iChannel = value;
   return self;
 }
 - (CSEnterCowBoyGameRoomBuilder*) clearIChannel {
-  result.hasIChannel = NO;
-  result.iChannel = 0;
+  resultCsenterCowBoyGameRoom.hasIChannel = NO;
+  resultCsenterCowBoyGameRoom.iChannel = 0;
   return self;
 }
 @end
@@ -6265,60 +6681,60 @@ static CSEnterCowBoyGameRoom* defaultCSEnterCowBoyGameRoomInstance = nil;
 - (BOOL) hasEErrCode {
   return !!hasEErrCode_;
 }
-- (void) setHasEErrCode:(BOOL) value_ {
-  hasEErrCode_ = !!value_;
+- (void) setHasEErrCode:(BOOL) _value_ {
+  hasEErrCode_ = !!_value_;
 }
 @synthesize eErrCode;
 - (BOOL) hasUuid {
   return !!hasUuid_;
 }
-- (void) setHasUuid:(BOOL) value_ {
-  hasUuid_ = !!value_;
+- (void) setHasUuid:(BOOL) _value_ {
+  hasUuid_ = !!_value_;
 }
 @synthesize uuid;
 - (BOOL) hasLGameRoomId {
   return !!hasLGameRoomId_;
 }
-- (void) setHasLGameRoomId:(BOOL) value_ {
-  hasLGameRoomId_ = !!value_;
+- (void) setHasLGameRoomId:(BOOL) _value_ {
+  hasLGameRoomId_ = !!_value_;
 }
 @synthesize lGameRoomId;
 - (BOOL) hasStCowBoyGameRoomInfo {
   return !!hasStCowBoyGameRoomInfo_;
 }
-- (void) setHasStCowBoyGameRoomInfo:(BOOL) value_ {
-  hasStCowBoyGameRoomInfo_ = !!value_;
+- (void) setHasStCowBoyGameRoomInfo:(BOOL) _value_ {
+  hasStCowBoyGameRoomInfo_ = !!_value_;
 }
 @synthesize stCowBoyGameRoomInfo;
 - (BOOL) hasLRemainChipsInRoom {
   return !!hasLRemainChipsInRoom_;
 }
-- (void) setHasLRemainChipsInRoom:(BOOL) value_ {
-  hasLRemainChipsInRoom_ = !!value_;
+- (void) setHasLRemainChipsInRoom:(BOOL) _value_ {
+  hasLRemainChipsInRoom_ = !!_value_;
 }
 @synthesize lRemainChipsInRoom;
 - (BOOL) hasStCowBoyUserGameInfoNet {
   return !!hasStCowBoyUserGameInfoNet_;
 }
-- (void) setHasStCowBoyUserGameInfoNet:(BOOL) value_ {
-  hasStCowBoyUserGameInfoNet_ = !!value_;
+- (void) setHasStCowBoyUserGameInfoNet:(BOOL) _value_ {
+  hasStCowBoyUserGameInfoNet_ = !!_value_;
 }
 @synthesize stCowBoyUserGameInfoNet;
 - (BOOL) hasLClubId {
   return !!hasLClubId_;
 }
-- (void) setHasLClubId:(BOOL) value_ {
-  hasLClubId_ = !!value_;
+- (void) setHasLClubId:(BOOL) _value_ {
+  hasLClubId_ = !!_value_;
 }
 @synthesize lClubId;
 - (BOOL) hasSClubName {
   return !!hasSClubName_;
 }
-- (void) setHasSClubName:(BOOL) value_ {
-  hasSClubName_ = !!value_;
+- (void) setHasSClubName:(BOOL) _value_ {
+  hasSClubName_ = !!_value_;
 }
 @synthesize sClubName;
-- (id) init {
+- (instancetype) init {
   if ((self = [super init])) {
     self.eErrCode = ERROR_CODE_TYPEErrorCodeTypeSuccess;
     self.uuid = 0L;
@@ -6337,10 +6753,10 @@ static SCEnterCowBoyGameRoomRsp* defaultSCEnterCowBoyGameRoomRspInstance = nil;
     defaultSCEnterCowBoyGameRoomRspInstance = [[SCEnterCowBoyGameRoomRsp alloc] init];
   }
 }
-+ (SCEnterCowBoyGameRoomRsp*) defaultInstance {
++ (instancetype) defaultInstance {
   return defaultSCEnterCowBoyGameRoomRspInstance;
 }
-- (SCEnterCowBoyGameRoomRsp*) defaultInstance {
+- (instancetype) defaultInstance {
   return defaultSCEnterCowBoyGameRoomRspInstance;
 }
 - (BOOL) isInitialized {
@@ -6453,7 +6869,7 @@ static SCEnterCowBoyGameRoomRsp* defaultSCEnterCowBoyGameRoomRspInstance = nil;
 }
 - (void) writeDescriptionTo:(NSMutableString*) output withIndent:(NSString*) indent {
   if (self.hasEErrCode) {
-    [output appendFormat:@"%@%@: %d\n", indent, @"eErrCode", self.eErrCode];
+    [output appendFormat:@"%@%@: %@\n", indent, @"eErrCode", NSStringFromERROR_CODE_TYPE(self.eErrCode)];
   }
   if (self.hasUuid) {
     [output appendFormat:@"%@%@: %@\n", indent, @"uuid", [NSNumber numberWithLongLong:self.uuid]];
@@ -6483,6 +6899,37 @@ static SCEnterCowBoyGameRoomRsp* defaultSCEnterCowBoyGameRoomRspInstance = nil;
     [output appendFormat:@"%@%@: %@\n", indent, @"sClubName", self.sClubName];
   }
   [self.unknownFields writeDescriptionTo:output withIndent:indent];
+}
+- (void) storeInDictionary:(NSMutableDictionary *)dictionary {
+  if (self.hasEErrCode) {
+    [dictionary setObject: @(self.eErrCode) forKey: @"eErrCode"];
+  }
+  if (self.hasUuid) {
+    [dictionary setObject: [NSNumber numberWithLongLong:self.uuid] forKey: @"uuid"];
+  }
+  if (self.hasLGameRoomId) {
+    [dictionary setObject: [NSNumber numberWithLongLong:self.lGameRoomId] forKey: @"lGameRoomId"];
+  }
+  if (self.hasStCowBoyGameRoomInfo) {
+   NSMutableDictionary *messageDictionary = [NSMutableDictionary dictionary]; 
+   [self.stCowBoyGameRoomInfo storeInDictionary:messageDictionary];
+   [dictionary setObject:[NSDictionary dictionaryWithDictionary:messageDictionary] forKey:@"stCowBoyGameRoomInfo"];
+  }
+  if (self.hasLRemainChipsInRoom) {
+    [dictionary setObject: [NSNumber numberWithLongLong:self.lRemainChipsInRoom] forKey: @"lRemainChipsInRoom"];
+  }
+  if (self.hasStCowBoyUserGameInfoNet) {
+   NSMutableDictionary *messageDictionary = [NSMutableDictionary dictionary]; 
+   [self.stCowBoyUserGameInfoNet storeInDictionary:messageDictionary];
+   [dictionary setObject:[NSDictionary dictionaryWithDictionary:messageDictionary] forKey:@"stCowBoyUserGameInfoNet"];
+  }
+  if (self.hasLClubId) {
+    [dictionary setObject: [NSNumber numberWithLongLong:self.lClubId] forKey: @"lClubId"];
+  }
+  if (self.hasSClubName) {
+    [dictionary setObject: self.sClubName forKey: @"sClubName"];
+  }
+  [self.unknownFields storeInDictionary:dictionary];
 }
 - (BOOL) isEqual:(id)other {
   if (other == self) {
@@ -6543,26 +6990,26 @@ static SCEnterCowBoyGameRoomRsp* defaultSCEnterCowBoyGameRoomRspInstance = nil;
 @end
 
 @interface SCEnterCowBoyGameRoomRspBuilder()
-@property (strong) SCEnterCowBoyGameRoomRsp* result;
+@property (strong) SCEnterCowBoyGameRoomRsp* resultScenterCowBoyGameRoomRsp;
 @end
 
 @implementation SCEnterCowBoyGameRoomRspBuilder
-@synthesize result;
-- (id) init {
+@synthesize resultScenterCowBoyGameRoomRsp;
+- (instancetype) init {
   if ((self = [super init])) {
-    self.result = [[SCEnterCowBoyGameRoomRsp alloc] init];
+    self.resultScenterCowBoyGameRoomRsp = [[SCEnterCowBoyGameRoomRsp alloc] init];
   }
   return self;
 }
 - (PBGeneratedMessage*) internalGetResult {
-  return result;
+  return resultScenterCowBoyGameRoomRsp;
 }
 - (SCEnterCowBoyGameRoomRspBuilder*) clear {
-  self.result = [[SCEnterCowBoyGameRoomRsp alloc] init];
+  self.resultScenterCowBoyGameRoomRsp = [[SCEnterCowBoyGameRoomRsp alloc] init];
   return self;
 }
 - (SCEnterCowBoyGameRoomRspBuilder*) clone {
-  return [SCEnterCowBoyGameRoomRsp builderWithPrototype:result];
+  return [SCEnterCowBoyGameRoomRsp builderWithPrototype:resultScenterCowBoyGameRoomRsp];
 }
 - (SCEnterCowBoyGameRoomRsp*) defaultInstance {
   return [SCEnterCowBoyGameRoomRsp defaultInstance];
@@ -6572,8 +7019,8 @@ static SCEnterCowBoyGameRoomRsp* defaultSCEnterCowBoyGameRoomRspInstance = nil;
   return [self buildPartial];
 }
 - (SCEnterCowBoyGameRoomRsp*) buildPartial {
-  SCEnterCowBoyGameRoomRsp* returnMe = result;
-  self.result = nil;
+  SCEnterCowBoyGameRoomRsp* returnMe = resultScenterCowBoyGameRoomRsp;
+  self.resultScenterCowBoyGameRoomRsp = nil;
   return returnMe;
 }
 - (SCEnterCowBoyGameRoomRspBuilder*) mergeFrom:(SCEnterCowBoyGameRoomRsp*) other {
@@ -6676,159 +7123,159 @@ static SCEnterCowBoyGameRoomRsp* defaultSCEnterCowBoyGameRoomRspInstance = nil;
   }
 }
 - (BOOL) hasEErrCode {
-  return result.hasEErrCode;
+  return resultScenterCowBoyGameRoomRsp.hasEErrCode;
 }
 - (ERROR_CODE_TYPE) eErrCode {
-  return result.eErrCode;
+  return resultScenterCowBoyGameRoomRsp.eErrCode;
 }
 - (SCEnterCowBoyGameRoomRspBuilder*) setEErrCode:(ERROR_CODE_TYPE) value {
-  result.hasEErrCode = YES;
-  result.eErrCode = value;
+  resultScenterCowBoyGameRoomRsp.hasEErrCode = YES;
+  resultScenterCowBoyGameRoomRsp.eErrCode = value;
   return self;
 }
 - (SCEnterCowBoyGameRoomRspBuilder*) clearEErrCode {
-  result.hasEErrCode = NO;
-  result.eErrCode = ERROR_CODE_TYPEErrorCodeTypeSuccess;
+  resultScenterCowBoyGameRoomRsp.hasEErrCode = NO;
+  resultScenterCowBoyGameRoomRsp.eErrCode = ERROR_CODE_TYPEErrorCodeTypeSuccess;
   return self;
 }
 - (BOOL) hasUuid {
-  return result.hasUuid;
+  return resultScenterCowBoyGameRoomRsp.hasUuid;
 }
 - (SInt64) uuid {
-  return result.uuid;
+  return resultScenterCowBoyGameRoomRsp.uuid;
 }
 - (SCEnterCowBoyGameRoomRspBuilder*) setUuid:(SInt64) value {
-  result.hasUuid = YES;
-  result.uuid = value;
+  resultScenterCowBoyGameRoomRsp.hasUuid = YES;
+  resultScenterCowBoyGameRoomRsp.uuid = value;
   return self;
 }
 - (SCEnterCowBoyGameRoomRspBuilder*) clearUuid {
-  result.hasUuid = NO;
-  result.uuid = 0L;
+  resultScenterCowBoyGameRoomRsp.hasUuid = NO;
+  resultScenterCowBoyGameRoomRsp.uuid = 0L;
   return self;
 }
 - (BOOL) hasLGameRoomId {
-  return result.hasLGameRoomId;
+  return resultScenterCowBoyGameRoomRsp.hasLGameRoomId;
 }
 - (SInt64) lGameRoomId {
-  return result.lGameRoomId;
+  return resultScenterCowBoyGameRoomRsp.lGameRoomId;
 }
 - (SCEnterCowBoyGameRoomRspBuilder*) setLGameRoomId:(SInt64) value {
-  result.hasLGameRoomId = YES;
-  result.lGameRoomId = value;
+  resultScenterCowBoyGameRoomRsp.hasLGameRoomId = YES;
+  resultScenterCowBoyGameRoomRsp.lGameRoomId = value;
   return self;
 }
 - (SCEnterCowBoyGameRoomRspBuilder*) clearLGameRoomId {
-  result.hasLGameRoomId = NO;
-  result.lGameRoomId = 0L;
+  resultScenterCowBoyGameRoomRsp.hasLGameRoomId = NO;
+  resultScenterCowBoyGameRoomRsp.lGameRoomId = 0L;
   return self;
 }
 - (BOOL) hasStCowBoyGameRoomInfo {
-  return result.hasStCowBoyGameRoomInfo;
+  return resultScenterCowBoyGameRoomRsp.hasStCowBoyGameRoomInfo;
 }
 - (CowBoyGameRoomInfo*) stCowBoyGameRoomInfo {
-  return result.stCowBoyGameRoomInfo;
+  return resultScenterCowBoyGameRoomRsp.stCowBoyGameRoomInfo;
 }
 - (SCEnterCowBoyGameRoomRspBuilder*) setStCowBoyGameRoomInfo:(CowBoyGameRoomInfo*) value {
-  result.hasStCowBoyGameRoomInfo = YES;
-  result.stCowBoyGameRoomInfo = value;
+  resultScenterCowBoyGameRoomRsp.hasStCowBoyGameRoomInfo = YES;
+  resultScenterCowBoyGameRoomRsp.stCowBoyGameRoomInfo = value;
   return self;
 }
 - (SCEnterCowBoyGameRoomRspBuilder*) setStCowBoyGameRoomInfoBuilder:(CowBoyGameRoomInfoBuilder*) builderForValue {
   return [self setStCowBoyGameRoomInfo:[builderForValue build]];
 }
 - (SCEnterCowBoyGameRoomRspBuilder*) mergeStCowBoyGameRoomInfo:(CowBoyGameRoomInfo*) value {
-  if (result.hasStCowBoyGameRoomInfo &&
-      result.stCowBoyGameRoomInfo != [CowBoyGameRoomInfo defaultInstance]) {
-    result.stCowBoyGameRoomInfo =
-      [[[CowBoyGameRoomInfo builderWithPrototype:result.stCowBoyGameRoomInfo] mergeFrom:value] buildPartial];
+  if (resultScenterCowBoyGameRoomRsp.hasStCowBoyGameRoomInfo &&
+      resultScenterCowBoyGameRoomRsp.stCowBoyGameRoomInfo != [CowBoyGameRoomInfo defaultInstance]) {
+    resultScenterCowBoyGameRoomRsp.stCowBoyGameRoomInfo =
+      [[[CowBoyGameRoomInfo builderWithPrototype:resultScenterCowBoyGameRoomRsp.stCowBoyGameRoomInfo] mergeFrom:value] buildPartial];
   } else {
-    result.stCowBoyGameRoomInfo = value;
+    resultScenterCowBoyGameRoomRsp.stCowBoyGameRoomInfo = value;
   }
-  result.hasStCowBoyGameRoomInfo = YES;
+  resultScenterCowBoyGameRoomRsp.hasStCowBoyGameRoomInfo = YES;
   return self;
 }
 - (SCEnterCowBoyGameRoomRspBuilder*) clearStCowBoyGameRoomInfo {
-  result.hasStCowBoyGameRoomInfo = NO;
-  result.stCowBoyGameRoomInfo = [CowBoyGameRoomInfo defaultInstance];
+  resultScenterCowBoyGameRoomRsp.hasStCowBoyGameRoomInfo = NO;
+  resultScenterCowBoyGameRoomRsp.stCowBoyGameRoomInfo = [CowBoyGameRoomInfo defaultInstance];
   return self;
 }
 - (BOOL) hasLRemainChipsInRoom {
-  return result.hasLRemainChipsInRoom;
+  return resultScenterCowBoyGameRoomRsp.hasLRemainChipsInRoom;
 }
 - (SInt64) lRemainChipsInRoom {
-  return result.lRemainChipsInRoom;
+  return resultScenterCowBoyGameRoomRsp.lRemainChipsInRoom;
 }
 - (SCEnterCowBoyGameRoomRspBuilder*) setLRemainChipsInRoom:(SInt64) value {
-  result.hasLRemainChipsInRoom = YES;
-  result.lRemainChipsInRoom = value;
+  resultScenterCowBoyGameRoomRsp.hasLRemainChipsInRoom = YES;
+  resultScenterCowBoyGameRoomRsp.lRemainChipsInRoom = value;
   return self;
 }
 - (SCEnterCowBoyGameRoomRspBuilder*) clearLRemainChipsInRoom {
-  result.hasLRemainChipsInRoom = NO;
-  result.lRemainChipsInRoom = 0L;
+  resultScenterCowBoyGameRoomRsp.hasLRemainChipsInRoom = NO;
+  resultScenterCowBoyGameRoomRsp.lRemainChipsInRoom = 0L;
   return self;
 }
 - (BOOL) hasStCowBoyUserGameInfoNet {
-  return result.hasStCowBoyUserGameInfoNet;
+  return resultScenterCowBoyGameRoomRsp.hasStCowBoyUserGameInfoNet;
 }
 - (CowBoyUserGameInfoNet*) stCowBoyUserGameInfoNet {
-  return result.stCowBoyUserGameInfoNet;
+  return resultScenterCowBoyGameRoomRsp.stCowBoyUserGameInfoNet;
 }
 - (SCEnterCowBoyGameRoomRspBuilder*) setStCowBoyUserGameInfoNet:(CowBoyUserGameInfoNet*) value {
-  result.hasStCowBoyUserGameInfoNet = YES;
-  result.stCowBoyUserGameInfoNet = value;
+  resultScenterCowBoyGameRoomRsp.hasStCowBoyUserGameInfoNet = YES;
+  resultScenterCowBoyGameRoomRsp.stCowBoyUserGameInfoNet = value;
   return self;
 }
 - (SCEnterCowBoyGameRoomRspBuilder*) setStCowBoyUserGameInfoNetBuilder:(CowBoyUserGameInfoNetBuilder*) builderForValue {
   return [self setStCowBoyUserGameInfoNet:[builderForValue build]];
 }
 - (SCEnterCowBoyGameRoomRspBuilder*) mergeStCowBoyUserGameInfoNet:(CowBoyUserGameInfoNet*) value {
-  if (result.hasStCowBoyUserGameInfoNet &&
-      result.stCowBoyUserGameInfoNet != [CowBoyUserGameInfoNet defaultInstance]) {
-    result.stCowBoyUserGameInfoNet =
-      [[[CowBoyUserGameInfoNet builderWithPrototype:result.stCowBoyUserGameInfoNet] mergeFrom:value] buildPartial];
+  if (resultScenterCowBoyGameRoomRsp.hasStCowBoyUserGameInfoNet &&
+      resultScenterCowBoyGameRoomRsp.stCowBoyUserGameInfoNet != [CowBoyUserGameInfoNet defaultInstance]) {
+    resultScenterCowBoyGameRoomRsp.stCowBoyUserGameInfoNet =
+      [[[CowBoyUserGameInfoNet builderWithPrototype:resultScenterCowBoyGameRoomRsp.stCowBoyUserGameInfoNet] mergeFrom:value] buildPartial];
   } else {
-    result.stCowBoyUserGameInfoNet = value;
+    resultScenterCowBoyGameRoomRsp.stCowBoyUserGameInfoNet = value;
   }
-  result.hasStCowBoyUserGameInfoNet = YES;
+  resultScenterCowBoyGameRoomRsp.hasStCowBoyUserGameInfoNet = YES;
   return self;
 }
 - (SCEnterCowBoyGameRoomRspBuilder*) clearStCowBoyUserGameInfoNet {
-  result.hasStCowBoyUserGameInfoNet = NO;
-  result.stCowBoyUserGameInfoNet = [CowBoyUserGameInfoNet defaultInstance];
+  resultScenterCowBoyGameRoomRsp.hasStCowBoyUserGameInfoNet = NO;
+  resultScenterCowBoyGameRoomRsp.stCowBoyUserGameInfoNet = [CowBoyUserGameInfoNet defaultInstance];
   return self;
 }
 - (BOOL) hasLClubId {
-  return result.hasLClubId;
+  return resultScenterCowBoyGameRoomRsp.hasLClubId;
 }
 - (SInt64) lClubId {
-  return result.lClubId;
+  return resultScenterCowBoyGameRoomRsp.lClubId;
 }
 - (SCEnterCowBoyGameRoomRspBuilder*) setLClubId:(SInt64) value {
-  result.hasLClubId = YES;
-  result.lClubId = value;
+  resultScenterCowBoyGameRoomRsp.hasLClubId = YES;
+  resultScenterCowBoyGameRoomRsp.lClubId = value;
   return self;
 }
 - (SCEnterCowBoyGameRoomRspBuilder*) clearLClubId {
-  result.hasLClubId = NO;
-  result.lClubId = 0L;
+  resultScenterCowBoyGameRoomRsp.hasLClubId = NO;
+  resultScenterCowBoyGameRoomRsp.lClubId = 0L;
   return self;
 }
 - (BOOL) hasSClubName {
-  return result.hasSClubName;
+  return resultScenterCowBoyGameRoomRsp.hasSClubName;
 }
 - (NSString*) sClubName {
-  return result.sClubName;
+  return resultScenterCowBoyGameRoomRsp.sClubName;
 }
 - (SCEnterCowBoyGameRoomRspBuilder*) setSClubName:(NSString*) value {
-  result.hasSClubName = YES;
-  result.sClubName = value;
+  resultScenterCowBoyGameRoomRsp.hasSClubName = YES;
+  resultScenterCowBoyGameRoomRsp.sClubName = value;
   return self;
 }
 - (SCEnterCowBoyGameRoomRspBuilder*) clearSClubName {
-  result.hasSClubName = NO;
-  result.sClubName = @"";
+  resultScenterCowBoyGameRoomRsp.hasSClubName = NO;
+  resultScenterCowBoyGameRoomRsp.sClubName = @"";
   return self;
 }
 @end
@@ -6845,32 +7292,32 @@ static SCEnterCowBoyGameRoomRsp* defaultSCEnterCowBoyGameRoomRspInstance = nil;
 - (BOOL) hasUuid {
   return !!hasUuid_;
 }
-- (void) setHasUuid:(BOOL) value_ {
-  hasUuid_ = !!value_;
+- (void) setHasUuid:(BOOL) _value_ {
+  hasUuid_ = !!_value_;
 }
 @synthesize uuid;
 - (BOOL) hasLGameRoomId {
   return !!hasLGameRoomId_;
 }
-- (void) setHasLGameRoomId:(BOOL) value_ {
-  hasLGameRoomId_ = !!value_;
+- (void) setHasLGameRoomId:(BOOL) _value_ {
+  hasLGameRoomId_ = !!_value_;
 }
 @synthesize lGameRoomId;
 - (BOOL) hasLChips {
   return !!hasLChips_;
 }
-- (void) setHasLChips:(BOOL) value_ {
-  hasLChips_ = !!value_;
+- (void) setHasLChips:(BOOL) _value_ {
+  hasLChips_ = !!_value_;
 }
 @synthesize lChips;
 - (BOOL) hasLClubId {
   return !!hasLClubId_;
 }
-- (void) setHasLClubId:(BOOL) value_ {
-  hasLClubId_ = !!value_;
+- (void) setHasLClubId:(BOOL) _value_ {
+  hasLClubId_ = !!_value_;
 }
 @synthesize lClubId;
-- (id) init {
+- (instancetype) init {
   if ((self = [super init])) {
     self.uuid = 0L;
     self.lGameRoomId = 0L;
@@ -6885,10 +7332,10 @@ static CSBuyChipInCowBoyGameRoom* defaultCSBuyChipInCowBoyGameRoomInstance = nil
     defaultCSBuyChipInCowBoyGameRoomInstance = [[CSBuyChipInCowBoyGameRoom alloc] init];
   }
 }
-+ (CSBuyChipInCowBoyGameRoom*) defaultInstance {
++ (instancetype) defaultInstance {
   return defaultCSBuyChipInCowBoyGameRoomInstance;
 }
-- (CSBuyChipInCowBoyGameRoom*) defaultInstance {
+- (instancetype) defaultInstance {
   return defaultCSBuyChipInCowBoyGameRoomInstance;
 }
 - (BOOL) isInitialized {
@@ -6986,6 +7433,21 @@ static CSBuyChipInCowBoyGameRoom* defaultCSBuyChipInCowBoyGameRoomInstance = nil
   }
   [self.unknownFields writeDescriptionTo:output withIndent:indent];
 }
+- (void) storeInDictionary:(NSMutableDictionary *)dictionary {
+  if (self.hasUuid) {
+    [dictionary setObject: [NSNumber numberWithLongLong:self.uuid] forKey: @"uuid"];
+  }
+  if (self.hasLGameRoomId) {
+    [dictionary setObject: [NSNumber numberWithLongLong:self.lGameRoomId] forKey: @"lGameRoomId"];
+  }
+  if (self.hasLChips) {
+    [dictionary setObject: [NSNumber numberWithLongLong:self.lChips] forKey: @"lChips"];
+  }
+  if (self.hasLClubId) {
+    [dictionary setObject: [NSNumber numberWithLongLong:self.lClubId] forKey: @"lClubId"];
+  }
+  [self.unknownFields storeInDictionary:dictionary];
+}
 - (BOOL) isEqual:(id)other {
   if (other == self) {
     return YES;
@@ -7025,26 +7487,26 @@ static CSBuyChipInCowBoyGameRoom* defaultCSBuyChipInCowBoyGameRoomInstance = nil
 @end
 
 @interface CSBuyChipInCowBoyGameRoomBuilder()
-@property (strong) CSBuyChipInCowBoyGameRoom* result;
+@property (strong) CSBuyChipInCowBoyGameRoom* resultCsbuyChipInCowBoyGameRoom;
 @end
 
 @implementation CSBuyChipInCowBoyGameRoomBuilder
-@synthesize result;
-- (id) init {
+@synthesize resultCsbuyChipInCowBoyGameRoom;
+- (instancetype) init {
   if ((self = [super init])) {
-    self.result = [[CSBuyChipInCowBoyGameRoom alloc] init];
+    self.resultCsbuyChipInCowBoyGameRoom = [[CSBuyChipInCowBoyGameRoom alloc] init];
   }
   return self;
 }
 - (PBGeneratedMessage*) internalGetResult {
-  return result;
+  return resultCsbuyChipInCowBoyGameRoom;
 }
 - (CSBuyChipInCowBoyGameRoomBuilder*) clear {
-  self.result = [[CSBuyChipInCowBoyGameRoom alloc] init];
+  self.resultCsbuyChipInCowBoyGameRoom = [[CSBuyChipInCowBoyGameRoom alloc] init];
   return self;
 }
 - (CSBuyChipInCowBoyGameRoomBuilder*) clone {
-  return [CSBuyChipInCowBoyGameRoom builderWithPrototype:result];
+  return [CSBuyChipInCowBoyGameRoom builderWithPrototype:resultCsbuyChipInCowBoyGameRoom];
 }
 - (CSBuyChipInCowBoyGameRoom*) defaultInstance {
   return [CSBuyChipInCowBoyGameRoom defaultInstance];
@@ -7054,8 +7516,8 @@ static CSBuyChipInCowBoyGameRoom* defaultCSBuyChipInCowBoyGameRoomInstance = nil
   return [self buildPartial];
 }
 - (CSBuyChipInCowBoyGameRoom*) buildPartial {
-  CSBuyChipInCowBoyGameRoom* returnMe = result;
-  self.result = nil;
+  CSBuyChipInCowBoyGameRoom* returnMe = resultCsbuyChipInCowBoyGameRoom;
+  self.resultCsbuyChipInCowBoyGameRoom = nil;
   return returnMe;
 }
 - (CSBuyChipInCowBoyGameRoomBuilder*) mergeFrom:(CSBuyChipInCowBoyGameRoom*) other {
@@ -7115,67 +7577,67 @@ static CSBuyChipInCowBoyGameRoom* defaultCSBuyChipInCowBoyGameRoomInstance = nil
   }
 }
 - (BOOL) hasUuid {
-  return result.hasUuid;
+  return resultCsbuyChipInCowBoyGameRoom.hasUuid;
 }
 - (SInt64) uuid {
-  return result.uuid;
+  return resultCsbuyChipInCowBoyGameRoom.uuid;
 }
 - (CSBuyChipInCowBoyGameRoomBuilder*) setUuid:(SInt64) value {
-  result.hasUuid = YES;
-  result.uuid = value;
+  resultCsbuyChipInCowBoyGameRoom.hasUuid = YES;
+  resultCsbuyChipInCowBoyGameRoom.uuid = value;
   return self;
 }
 - (CSBuyChipInCowBoyGameRoomBuilder*) clearUuid {
-  result.hasUuid = NO;
-  result.uuid = 0L;
+  resultCsbuyChipInCowBoyGameRoom.hasUuid = NO;
+  resultCsbuyChipInCowBoyGameRoom.uuid = 0L;
   return self;
 }
 - (BOOL) hasLGameRoomId {
-  return result.hasLGameRoomId;
+  return resultCsbuyChipInCowBoyGameRoom.hasLGameRoomId;
 }
 - (SInt64) lGameRoomId {
-  return result.lGameRoomId;
+  return resultCsbuyChipInCowBoyGameRoom.lGameRoomId;
 }
 - (CSBuyChipInCowBoyGameRoomBuilder*) setLGameRoomId:(SInt64) value {
-  result.hasLGameRoomId = YES;
-  result.lGameRoomId = value;
+  resultCsbuyChipInCowBoyGameRoom.hasLGameRoomId = YES;
+  resultCsbuyChipInCowBoyGameRoom.lGameRoomId = value;
   return self;
 }
 - (CSBuyChipInCowBoyGameRoomBuilder*) clearLGameRoomId {
-  result.hasLGameRoomId = NO;
-  result.lGameRoomId = 0L;
+  resultCsbuyChipInCowBoyGameRoom.hasLGameRoomId = NO;
+  resultCsbuyChipInCowBoyGameRoom.lGameRoomId = 0L;
   return self;
 }
 - (BOOL) hasLChips {
-  return result.hasLChips;
+  return resultCsbuyChipInCowBoyGameRoom.hasLChips;
 }
 - (SInt64) lChips {
-  return result.lChips;
+  return resultCsbuyChipInCowBoyGameRoom.lChips;
 }
 - (CSBuyChipInCowBoyGameRoomBuilder*) setLChips:(SInt64) value {
-  result.hasLChips = YES;
-  result.lChips = value;
+  resultCsbuyChipInCowBoyGameRoom.hasLChips = YES;
+  resultCsbuyChipInCowBoyGameRoom.lChips = value;
   return self;
 }
 - (CSBuyChipInCowBoyGameRoomBuilder*) clearLChips {
-  result.hasLChips = NO;
-  result.lChips = 0L;
+  resultCsbuyChipInCowBoyGameRoom.hasLChips = NO;
+  resultCsbuyChipInCowBoyGameRoom.lChips = 0L;
   return self;
 }
 - (BOOL) hasLClubId {
-  return result.hasLClubId;
+  return resultCsbuyChipInCowBoyGameRoom.hasLClubId;
 }
 - (SInt64) lClubId {
-  return result.lClubId;
+  return resultCsbuyChipInCowBoyGameRoom.lClubId;
 }
 - (CSBuyChipInCowBoyGameRoomBuilder*) setLClubId:(SInt64) value {
-  result.hasLClubId = YES;
-  result.lClubId = value;
+  resultCsbuyChipInCowBoyGameRoom.hasLClubId = YES;
+  resultCsbuyChipInCowBoyGameRoom.lClubId = value;
   return self;
 }
 - (CSBuyChipInCowBoyGameRoomBuilder*) clearLClubId {
-  result.hasLClubId = NO;
-  result.lClubId = 0L;
+  resultCsbuyChipInCowBoyGameRoom.hasLClubId = NO;
+  resultCsbuyChipInCowBoyGameRoom.lClubId = 0L;
   return self;
 }
 @end
@@ -7195,53 +7657,53 @@ static CSBuyChipInCowBoyGameRoom* defaultCSBuyChipInCowBoyGameRoomInstance = nil
 - (BOOL) hasEErrCode {
   return !!hasEErrCode_;
 }
-- (void) setHasEErrCode:(BOOL) value_ {
-  hasEErrCode_ = !!value_;
+- (void) setHasEErrCode:(BOOL) _value_ {
+  hasEErrCode_ = !!_value_;
 }
 @synthesize eErrCode;
 - (BOOL) hasUuid {
   return !!hasUuid_;
 }
-- (void) setHasUuid:(BOOL) value_ {
-  hasUuid_ = !!value_;
+- (void) setHasUuid:(BOOL) _value_ {
+  hasUuid_ = !!_value_;
 }
 @synthesize uuid;
 - (BOOL) hasLGameRoomId {
   return !!hasLGameRoomId_;
 }
-- (void) setHasLGameRoomId:(BOOL) value_ {
-  hasLGameRoomId_ = !!value_;
+- (void) setHasLGameRoomId:(BOOL) _value_ {
+  hasLGameRoomId_ = !!_value_;
 }
 @synthesize lGameRoomId;
 - (BOOL) hasLClubId {
   return !!hasLClubId_;
 }
-- (void) setHasLClubId:(BOOL) value_ {
-  hasLClubId_ = !!value_;
+- (void) setHasLClubId:(BOOL) _value_ {
+  hasLClubId_ = !!_value_;
 }
 @synthesize lClubId;
 - (BOOL) hasStCowBoyGameRoomInfo {
   return !!hasStCowBoyGameRoomInfo_;
 }
-- (void) setHasStCowBoyGameRoomInfo:(BOOL) value_ {
-  hasStCowBoyGameRoomInfo_ = !!value_;
+- (void) setHasStCowBoyGameRoomInfo:(BOOL) _value_ {
+  hasStCowBoyGameRoomInfo_ = !!_value_;
 }
 @synthesize stCowBoyGameRoomInfo;
 - (BOOL) hasLCreditCoin {
   return !!hasLCreditCoin_;
 }
-- (void) setHasLCreditCoin:(BOOL) value_ {
-  hasLCreditCoin_ = !!value_;
+- (void) setHasLCreditCoin:(BOOL) _value_ {
+  hasLCreditCoin_ = !!_value_;
 }
 @synthesize lCreditCoin;
 - (BOOL) hasStUserBaseInfoNet {
   return !!hasStUserBaseInfoNet_;
 }
-- (void) setHasStUserBaseInfoNet:(BOOL) value_ {
-  hasStUserBaseInfoNet_ = !!value_;
+- (void) setHasStUserBaseInfoNet:(BOOL) _value_ {
+  hasStUserBaseInfoNet_ = !!_value_;
 }
 @synthesize stUserBaseInfoNet;
-- (id) init {
+- (instancetype) init {
   if ((self = [super init])) {
     self.eErrCode = ERROR_CODE_TYPEErrorCodeTypeSuccess;
     self.uuid = 0L;
@@ -7259,10 +7721,10 @@ static SCBuyChipInCowBoyGameRoomRsp* defaultSCBuyChipInCowBoyGameRoomRspInstance
     defaultSCBuyChipInCowBoyGameRoomRspInstance = [[SCBuyChipInCowBoyGameRoomRsp alloc] init];
   }
 }
-+ (SCBuyChipInCowBoyGameRoomRsp*) defaultInstance {
++ (instancetype) defaultInstance {
   return defaultSCBuyChipInCowBoyGameRoomRspInstance;
 }
-- (SCBuyChipInCowBoyGameRoomRsp*) defaultInstance {
+- (instancetype) defaultInstance {
   return defaultSCBuyChipInCowBoyGameRoomRspInstance;
 }
 - (BOOL) isInitialized {
@@ -7369,7 +7831,7 @@ static SCBuyChipInCowBoyGameRoomRsp* defaultSCBuyChipInCowBoyGameRoomRspInstance
 }
 - (void) writeDescriptionTo:(NSMutableString*) output withIndent:(NSString*) indent {
   if (self.hasEErrCode) {
-    [output appendFormat:@"%@%@: %d\n", indent, @"eErrCode", self.eErrCode];
+    [output appendFormat:@"%@%@: %@\n", indent, @"eErrCode", NSStringFromERROR_CODE_TYPE(self.eErrCode)];
   }
   if (self.hasUuid) {
     [output appendFormat:@"%@%@: %@\n", indent, @"uuid", [NSNumber numberWithLongLong:self.uuid]];
@@ -7396,6 +7858,34 @@ static SCBuyChipInCowBoyGameRoomRsp* defaultSCBuyChipInCowBoyGameRoomRspInstance
     [output appendFormat:@"%@}\n", indent];
   }
   [self.unknownFields writeDescriptionTo:output withIndent:indent];
+}
+- (void) storeInDictionary:(NSMutableDictionary *)dictionary {
+  if (self.hasEErrCode) {
+    [dictionary setObject: @(self.eErrCode) forKey: @"eErrCode"];
+  }
+  if (self.hasUuid) {
+    [dictionary setObject: [NSNumber numberWithLongLong:self.uuid] forKey: @"uuid"];
+  }
+  if (self.hasLGameRoomId) {
+    [dictionary setObject: [NSNumber numberWithLongLong:self.lGameRoomId] forKey: @"lGameRoomId"];
+  }
+  if (self.hasLClubId) {
+    [dictionary setObject: [NSNumber numberWithLongLong:self.lClubId] forKey: @"lClubId"];
+  }
+  if (self.hasStCowBoyGameRoomInfo) {
+   NSMutableDictionary *messageDictionary = [NSMutableDictionary dictionary]; 
+   [self.stCowBoyGameRoomInfo storeInDictionary:messageDictionary];
+   [dictionary setObject:[NSDictionary dictionaryWithDictionary:messageDictionary] forKey:@"stCowBoyGameRoomInfo"];
+  }
+  if (self.hasLCreditCoin) {
+    [dictionary setObject: [NSNumber numberWithLongLong:self.lCreditCoin] forKey: @"lCreditCoin"];
+  }
+  if (self.hasStUserBaseInfoNet) {
+   NSMutableDictionary *messageDictionary = [NSMutableDictionary dictionary]; 
+   [self.stUserBaseInfoNet storeInDictionary:messageDictionary];
+   [dictionary setObject:[NSDictionary dictionaryWithDictionary:messageDictionary] forKey:@"stUserBaseInfoNet"];
+  }
+  [self.unknownFields storeInDictionary:dictionary];
 }
 - (BOOL) isEqual:(id)other {
   if (other == self) {
@@ -7451,26 +7941,26 @@ static SCBuyChipInCowBoyGameRoomRsp* defaultSCBuyChipInCowBoyGameRoomRspInstance
 @end
 
 @interface SCBuyChipInCowBoyGameRoomRspBuilder()
-@property (strong) SCBuyChipInCowBoyGameRoomRsp* result;
+@property (strong) SCBuyChipInCowBoyGameRoomRsp* resultScbuyChipInCowBoyGameRoomRsp;
 @end
 
 @implementation SCBuyChipInCowBoyGameRoomRspBuilder
-@synthesize result;
-- (id) init {
+@synthesize resultScbuyChipInCowBoyGameRoomRsp;
+- (instancetype) init {
   if ((self = [super init])) {
-    self.result = [[SCBuyChipInCowBoyGameRoomRsp alloc] init];
+    self.resultScbuyChipInCowBoyGameRoomRsp = [[SCBuyChipInCowBoyGameRoomRsp alloc] init];
   }
   return self;
 }
 - (PBGeneratedMessage*) internalGetResult {
-  return result;
+  return resultScbuyChipInCowBoyGameRoomRsp;
 }
 - (SCBuyChipInCowBoyGameRoomRspBuilder*) clear {
-  self.result = [[SCBuyChipInCowBoyGameRoomRsp alloc] init];
+  self.resultScbuyChipInCowBoyGameRoomRsp = [[SCBuyChipInCowBoyGameRoomRsp alloc] init];
   return self;
 }
 - (SCBuyChipInCowBoyGameRoomRspBuilder*) clone {
-  return [SCBuyChipInCowBoyGameRoomRsp builderWithPrototype:result];
+  return [SCBuyChipInCowBoyGameRoomRsp builderWithPrototype:resultScbuyChipInCowBoyGameRoomRsp];
 }
 - (SCBuyChipInCowBoyGameRoomRsp*) defaultInstance {
   return [SCBuyChipInCowBoyGameRoomRsp defaultInstance];
@@ -7480,8 +7970,8 @@ static SCBuyChipInCowBoyGameRoomRsp* defaultSCBuyChipInCowBoyGameRoomRspInstance
   return [self buildPartial];
 }
 - (SCBuyChipInCowBoyGameRoomRsp*) buildPartial {
-  SCBuyChipInCowBoyGameRoomRsp* returnMe = result;
-  self.result = nil;
+  SCBuyChipInCowBoyGameRoomRsp* returnMe = resultScbuyChipInCowBoyGameRoomRsp;
+  self.resultScbuyChipInCowBoyGameRoomRsp = nil;
   return returnMe;
 }
 - (SCBuyChipInCowBoyGameRoomRspBuilder*) mergeFrom:(SCBuyChipInCowBoyGameRoomRsp*) other {
@@ -7577,143 +8067,143 @@ static SCBuyChipInCowBoyGameRoomRsp* defaultSCBuyChipInCowBoyGameRoomRspInstance
   }
 }
 - (BOOL) hasEErrCode {
-  return result.hasEErrCode;
+  return resultScbuyChipInCowBoyGameRoomRsp.hasEErrCode;
 }
 - (ERROR_CODE_TYPE) eErrCode {
-  return result.eErrCode;
+  return resultScbuyChipInCowBoyGameRoomRsp.eErrCode;
 }
 - (SCBuyChipInCowBoyGameRoomRspBuilder*) setEErrCode:(ERROR_CODE_TYPE) value {
-  result.hasEErrCode = YES;
-  result.eErrCode = value;
+  resultScbuyChipInCowBoyGameRoomRsp.hasEErrCode = YES;
+  resultScbuyChipInCowBoyGameRoomRsp.eErrCode = value;
   return self;
 }
 - (SCBuyChipInCowBoyGameRoomRspBuilder*) clearEErrCode {
-  result.hasEErrCode = NO;
-  result.eErrCode = ERROR_CODE_TYPEErrorCodeTypeSuccess;
+  resultScbuyChipInCowBoyGameRoomRsp.hasEErrCode = NO;
+  resultScbuyChipInCowBoyGameRoomRsp.eErrCode = ERROR_CODE_TYPEErrorCodeTypeSuccess;
   return self;
 }
 - (BOOL) hasUuid {
-  return result.hasUuid;
+  return resultScbuyChipInCowBoyGameRoomRsp.hasUuid;
 }
 - (SInt64) uuid {
-  return result.uuid;
+  return resultScbuyChipInCowBoyGameRoomRsp.uuid;
 }
 - (SCBuyChipInCowBoyGameRoomRspBuilder*) setUuid:(SInt64) value {
-  result.hasUuid = YES;
-  result.uuid = value;
+  resultScbuyChipInCowBoyGameRoomRsp.hasUuid = YES;
+  resultScbuyChipInCowBoyGameRoomRsp.uuid = value;
   return self;
 }
 - (SCBuyChipInCowBoyGameRoomRspBuilder*) clearUuid {
-  result.hasUuid = NO;
-  result.uuid = 0L;
+  resultScbuyChipInCowBoyGameRoomRsp.hasUuid = NO;
+  resultScbuyChipInCowBoyGameRoomRsp.uuid = 0L;
   return self;
 }
 - (BOOL) hasLGameRoomId {
-  return result.hasLGameRoomId;
+  return resultScbuyChipInCowBoyGameRoomRsp.hasLGameRoomId;
 }
 - (SInt64) lGameRoomId {
-  return result.lGameRoomId;
+  return resultScbuyChipInCowBoyGameRoomRsp.lGameRoomId;
 }
 - (SCBuyChipInCowBoyGameRoomRspBuilder*) setLGameRoomId:(SInt64) value {
-  result.hasLGameRoomId = YES;
-  result.lGameRoomId = value;
+  resultScbuyChipInCowBoyGameRoomRsp.hasLGameRoomId = YES;
+  resultScbuyChipInCowBoyGameRoomRsp.lGameRoomId = value;
   return self;
 }
 - (SCBuyChipInCowBoyGameRoomRspBuilder*) clearLGameRoomId {
-  result.hasLGameRoomId = NO;
-  result.lGameRoomId = 0L;
+  resultScbuyChipInCowBoyGameRoomRsp.hasLGameRoomId = NO;
+  resultScbuyChipInCowBoyGameRoomRsp.lGameRoomId = 0L;
   return self;
 }
 - (BOOL) hasLClubId {
-  return result.hasLClubId;
+  return resultScbuyChipInCowBoyGameRoomRsp.hasLClubId;
 }
 - (SInt64) lClubId {
-  return result.lClubId;
+  return resultScbuyChipInCowBoyGameRoomRsp.lClubId;
 }
 - (SCBuyChipInCowBoyGameRoomRspBuilder*) setLClubId:(SInt64) value {
-  result.hasLClubId = YES;
-  result.lClubId = value;
+  resultScbuyChipInCowBoyGameRoomRsp.hasLClubId = YES;
+  resultScbuyChipInCowBoyGameRoomRsp.lClubId = value;
   return self;
 }
 - (SCBuyChipInCowBoyGameRoomRspBuilder*) clearLClubId {
-  result.hasLClubId = NO;
-  result.lClubId = 0L;
+  resultScbuyChipInCowBoyGameRoomRsp.hasLClubId = NO;
+  resultScbuyChipInCowBoyGameRoomRsp.lClubId = 0L;
   return self;
 }
 - (BOOL) hasStCowBoyGameRoomInfo {
-  return result.hasStCowBoyGameRoomInfo;
+  return resultScbuyChipInCowBoyGameRoomRsp.hasStCowBoyGameRoomInfo;
 }
 - (CowBoyGameRoomInfo*) stCowBoyGameRoomInfo {
-  return result.stCowBoyGameRoomInfo;
+  return resultScbuyChipInCowBoyGameRoomRsp.stCowBoyGameRoomInfo;
 }
 - (SCBuyChipInCowBoyGameRoomRspBuilder*) setStCowBoyGameRoomInfo:(CowBoyGameRoomInfo*) value {
-  result.hasStCowBoyGameRoomInfo = YES;
-  result.stCowBoyGameRoomInfo = value;
+  resultScbuyChipInCowBoyGameRoomRsp.hasStCowBoyGameRoomInfo = YES;
+  resultScbuyChipInCowBoyGameRoomRsp.stCowBoyGameRoomInfo = value;
   return self;
 }
 - (SCBuyChipInCowBoyGameRoomRspBuilder*) setStCowBoyGameRoomInfoBuilder:(CowBoyGameRoomInfoBuilder*) builderForValue {
   return [self setStCowBoyGameRoomInfo:[builderForValue build]];
 }
 - (SCBuyChipInCowBoyGameRoomRspBuilder*) mergeStCowBoyGameRoomInfo:(CowBoyGameRoomInfo*) value {
-  if (result.hasStCowBoyGameRoomInfo &&
-      result.stCowBoyGameRoomInfo != [CowBoyGameRoomInfo defaultInstance]) {
-    result.stCowBoyGameRoomInfo =
-      [[[CowBoyGameRoomInfo builderWithPrototype:result.stCowBoyGameRoomInfo] mergeFrom:value] buildPartial];
+  if (resultScbuyChipInCowBoyGameRoomRsp.hasStCowBoyGameRoomInfo &&
+      resultScbuyChipInCowBoyGameRoomRsp.stCowBoyGameRoomInfo != [CowBoyGameRoomInfo defaultInstance]) {
+    resultScbuyChipInCowBoyGameRoomRsp.stCowBoyGameRoomInfo =
+      [[[CowBoyGameRoomInfo builderWithPrototype:resultScbuyChipInCowBoyGameRoomRsp.stCowBoyGameRoomInfo] mergeFrom:value] buildPartial];
   } else {
-    result.stCowBoyGameRoomInfo = value;
+    resultScbuyChipInCowBoyGameRoomRsp.stCowBoyGameRoomInfo = value;
   }
-  result.hasStCowBoyGameRoomInfo = YES;
+  resultScbuyChipInCowBoyGameRoomRsp.hasStCowBoyGameRoomInfo = YES;
   return self;
 }
 - (SCBuyChipInCowBoyGameRoomRspBuilder*) clearStCowBoyGameRoomInfo {
-  result.hasStCowBoyGameRoomInfo = NO;
-  result.stCowBoyGameRoomInfo = [CowBoyGameRoomInfo defaultInstance];
+  resultScbuyChipInCowBoyGameRoomRsp.hasStCowBoyGameRoomInfo = NO;
+  resultScbuyChipInCowBoyGameRoomRsp.stCowBoyGameRoomInfo = [CowBoyGameRoomInfo defaultInstance];
   return self;
 }
 - (BOOL) hasLCreditCoin {
-  return result.hasLCreditCoin;
+  return resultScbuyChipInCowBoyGameRoomRsp.hasLCreditCoin;
 }
 - (SInt64) lCreditCoin {
-  return result.lCreditCoin;
+  return resultScbuyChipInCowBoyGameRoomRsp.lCreditCoin;
 }
 - (SCBuyChipInCowBoyGameRoomRspBuilder*) setLCreditCoin:(SInt64) value {
-  result.hasLCreditCoin = YES;
-  result.lCreditCoin = value;
+  resultScbuyChipInCowBoyGameRoomRsp.hasLCreditCoin = YES;
+  resultScbuyChipInCowBoyGameRoomRsp.lCreditCoin = value;
   return self;
 }
 - (SCBuyChipInCowBoyGameRoomRspBuilder*) clearLCreditCoin {
-  result.hasLCreditCoin = NO;
-  result.lCreditCoin = 0L;
+  resultScbuyChipInCowBoyGameRoomRsp.hasLCreditCoin = NO;
+  resultScbuyChipInCowBoyGameRoomRsp.lCreditCoin = 0L;
   return self;
 }
 - (BOOL) hasStUserBaseInfoNet {
-  return result.hasStUserBaseInfoNet;
+  return resultScbuyChipInCowBoyGameRoomRsp.hasStUserBaseInfoNet;
 }
 - (UserBaseInfoNet*) stUserBaseInfoNet {
-  return result.stUserBaseInfoNet;
+  return resultScbuyChipInCowBoyGameRoomRsp.stUserBaseInfoNet;
 }
 - (SCBuyChipInCowBoyGameRoomRspBuilder*) setStUserBaseInfoNet:(UserBaseInfoNet*) value {
-  result.hasStUserBaseInfoNet = YES;
-  result.stUserBaseInfoNet = value;
+  resultScbuyChipInCowBoyGameRoomRsp.hasStUserBaseInfoNet = YES;
+  resultScbuyChipInCowBoyGameRoomRsp.stUserBaseInfoNet = value;
   return self;
 }
 - (SCBuyChipInCowBoyGameRoomRspBuilder*) setStUserBaseInfoNetBuilder:(UserBaseInfoNetBuilder*) builderForValue {
   return [self setStUserBaseInfoNet:[builderForValue build]];
 }
 - (SCBuyChipInCowBoyGameRoomRspBuilder*) mergeStUserBaseInfoNet:(UserBaseInfoNet*) value {
-  if (result.hasStUserBaseInfoNet &&
-      result.stUserBaseInfoNet != [UserBaseInfoNet defaultInstance]) {
-    result.stUserBaseInfoNet =
-      [[[UserBaseInfoNet builderWithPrototype:result.stUserBaseInfoNet] mergeFrom:value] buildPartial];
+  if (resultScbuyChipInCowBoyGameRoomRsp.hasStUserBaseInfoNet &&
+      resultScbuyChipInCowBoyGameRoomRsp.stUserBaseInfoNet != [UserBaseInfoNet defaultInstance]) {
+    resultScbuyChipInCowBoyGameRoomRsp.stUserBaseInfoNet =
+      [[[UserBaseInfoNet builderWithPrototype:resultScbuyChipInCowBoyGameRoomRsp.stUserBaseInfoNet] mergeFrom:value] buildPartial];
   } else {
-    result.stUserBaseInfoNet = value;
+    resultScbuyChipInCowBoyGameRoomRsp.stUserBaseInfoNet = value;
   }
-  result.hasStUserBaseInfoNet = YES;
+  resultScbuyChipInCowBoyGameRoomRsp.hasStUserBaseInfoNet = YES;
   return self;
 }
 - (SCBuyChipInCowBoyGameRoomRspBuilder*) clearStUserBaseInfoNet {
-  result.hasStUserBaseInfoNet = NO;
-  result.stUserBaseInfoNet = [UserBaseInfoNet defaultInstance];
+  resultScbuyChipInCowBoyGameRoomRsp.hasStUserBaseInfoNet = NO;
+  resultScbuyChipInCowBoyGameRoomRsp.stUserBaseInfoNet = [UserBaseInfoNet defaultInstance];
   return self;
 }
 @end
@@ -7728,18 +8218,18 @@ static SCBuyChipInCowBoyGameRoomRsp* defaultSCBuyChipInCowBoyGameRoomRspInstance
 - (BOOL) hasUuid {
   return !!hasUuid_;
 }
-- (void) setHasUuid:(BOOL) value_ {
-  hasUuid_ = !!value_;
+- (void) setHasUuid:(BOOL) _value_ {
+  hasUuid_ = !!_value_;
 }
 @synthesize uuid;
 - (BOOL) hasLGameRoomId {
   return !!hasLGameRoomId_;
 }
-- (void) setHasLGameRoomId:(BOOL) value_ {
-  hasLGameRoomId_ = !!value_;
+- (void) setHasLGameRoomId:(BOOL) _value_ {
+  hasLGameRoomId_ = !!_value_;
 }
 @synthesize lGameRoomId;
-- (id) init {
+- (instancetype) init {
   if ((self = [super init])) {
     self.uuid = 0L;
     self.lGameRoomId = 0L;
@@ -7752,10 +8242,10 @@ static CSJoinCowBoyGameRoom* defaultCSJoinCowBoyGameRoomInstance = nil;
     defaultCSJoinCowBoyGameRoomInstance = [[CSJoinCowBoyGameRoom alloc] init];
   }
 }
-+ (CSJoinCowBoyGameRoom*) defaultInstance {
++ (instancetype) defaultInstance {
   return defaultCSJoinCowBoyGameRoomInstance;
 }
-- (CSJoinCowBoyGameRoom*) defaultInstance {
+- (instancetype) defaultInstance {
   return defaultCSJoinCowBoyGameRoomInstance;
 }
 - (BOOL) isInitialized {
@@ -7832,6 +8322,15 @@ static CSJoinCowBoyGameRoom* defaultCSJoinCowBoyGameRoomInstance = nil;
   }
   [self.unknownFields writeDescriptionTo:output withIndent:indent];
 }
+- (void) storeInDictionary:(NSMutableDictionary *)dictionary {
+  if (self.hasUuid) {
+    [dictionary setObject: [NSNumber numberWithLongLong:self.uuid] forKey: @"uuid"];
+  }
+  if (self.hasLGameRoomId) {
+    [dictionary setObject: [NSNumber numberWithLongLong:self.lGameRoomId] forKey: @"lGameRoomId"];
+  }
+  [self.unknownFields storeInDictionary:dictionary];
+}
 - (BOOL) isEqual:(id)other {
   if (other == self) {
     return YES;
@@ -7861,26 +8360,26 @@ static CSJoinCowBoyGameRoom* defaultCSJoinCowBoyGameRoomInstance = nil;
 @end
 
 @interface CSJoinCowBoyGameRoomBuilder()
-@property (strong) CSJoinCowBoyGameRoom* result;
+@property (strong) CSJoinCowBoyGameRoom* resultCsjoinCowBoyGameRoom;
 @end
 
 @implementation CSJoinCowBoyGameRoomBuilder
-@synthesize result;
-- (id) init {
+@synthesize resultCsjoinCowBoyGameRoom;
+- (instancetype) init {
   if ((self = [super init])) {
-    self.result = [[CSJoinCowBoyGameRoom alloc] init];
+    self.resultCsjoinCowBoyGameRoom = [[CSJoinCowBoyGameRoom alloc] init];
   }
   return self;
 }
 - (PBGeneratedMessage*) internalGetResult {
-  return result;
+  return resultCsjoinCowBoyGameRoom;
 }
 - (CSJoinCowBoyGameRoomBuilder*) clear {
-  self.result = [[CSJoinCowBoyGameRoom alloc] init];
+  self.resultCsjoinCowBoyGameRoom = [[CSJoinCowBoyGameRoom alloc] init];
   return self;
 }
 - (CSJoinCowBoyGameRoomBuilder*) clone {
-  return [CSJoinCowBoyGameRoom builderWithPrototype:result];
+  return [CSJoinCowBoyGameRoom builderWithPrototype:resultCsjoinCowBoyGameRoom];
 }
 - (CSJoinCowBoyGameRoom*) defaultInstance {
   return [CSJoinCowBoyGameRoom defaultInstance];
@@ -7890,8 +8389,8 @@ static CSJoinCowBoyGameRoom* defaultCSJoinCowBoyGameRoomInstance = nil;
   return [self buildPartial];
 }
 - (CSJoinCowBoyGameRoom*) buildPartial {
-  CSJoinCowBoyGameRoom* returnMe = result;
-  self.result = nil;
+  CSJoinCowBoyGameRoom* returnMe = resultCsjoinCowBoyGameRoom;
+  self.resultCsjoinCowBoyGameRoom = nil;
   return returnMe;
 }
 - (CSJoinCowBoyGameRoomBuilder*) mergeFrom:(CSJoinCowBoyGameRoom*) other {
@@ -7937,35 +8436,35 @@ static CSJoinCowBoyGameRoom* defaultCSJoinCowBoyGameRoomInstance = nil;
   }
 }
 - (BOOL) hasUuid {
-  return result.hasUuid;
+  return resultCsjoinCowBoyGameRoom.hasUuid;
 }
 - (SInt64) uuid {
-  return result.uuid;
+  return resultCsjoinCowBoyGameRoom.uuid;
 }
 - (CSJoinCowBoyGameRoomBuilder*) setUuid:(SInt64) value {
-  result.hasUuid = YES;
-  result.uuid = value;
+  resultCsjoinCowBoyGameRoom.hasUuid = YES;
+  resultCsjoinCowBoyGameRoom.uuid = value;
   return self;
 }
 - (CSJoinCowBoyGameRoomBuilder*) clearUuid {
-  result.hasUuid = NO;
-  result.uuid = 0L;
+  resultCsjoinCowBoyGameRoom.hasUuid = NO;
+  resultCsjoinCowBoyGameRoom.uuid = 0L;
   return self;
 }
 - (BOOL) hasLGameRoomId {
-  return result.hasLGameRoomId;
+  return resultCsjoinCowBoyGameRoom.hasLGameRoomId;
 }
 - (SInt64) lGameRoomId {
-  return result.lGameRoomId;
+  return resultCsjoinCowBoyGameRoom.lGameRoomId;
 }
 - (CSJoinCowBoyGameRoomBuilder*) setLGameRoomId:(SInt64) value {
-  result.hasLGameRoomId = YES;
-  result.lGameRoomId = value;
+  resultCsjoinCowBoyGameRoom.hasLGameRoomId = YES;
+  resultCsjoinCowBoyGameRoom.lGameRoomId = value;
   return self;
 }
 - (CSJoinCowBoyGameRoomBuilder*) clearLGameRoomId {
-  result.hasLGameRoomId = NO;
-  result.lGameRoomId = 0L;
+  resultCsjoinCowBoyGameRoom.hasLGameRoomId = NO;
+  resultCsjoinCowBoyGameRoom.lGameRoomId = 0L;
   return self;
 }
 @end
@@ -7984,46 +8483,46 @@ static CSJoinCowBoyGameRoom* defaultCSJoinCowBoyGameRoomInstance = nil;
 - (BOOL) hasEErrCode {
   return !!hasEErrCode_;
 }
-- (void) setHasEErrCode:(BOOL) value_ {
-  hasEErrCode_ = !!value_;
+- (void) setHasEErrCode:(BOOL) _value_ {
+  hasEErrCode_ = !!_value_;
 }
 @synthesize eErrCode;
 - (BOOL) hasUuid {
   return !!hasUuid_;
 }
-- (void) setHasUuid:(BOOL) value_ {
-  hasUuid_ = !!value_;
+- (void) setHasUuid:(BOOL) _value_ {
+  hasUuid_ = !!_value_;
 }
 @synthesize uuid;
 - (BOOL) hasLGameRoomId {
   return !!hasLGameRoomId_;
 }
-- (void) setHasLGameRoomId:(BOOL) value_ {
-  hasLGameRoomId_ = !!value_;
+- (void) setHasLGameRoomId:(BOOL) _value_ {
+  hasLGameRoomId_ = !!_value_;
 }
 @synthesize lGameRoomId;
 - (BOOL) hasStCowBoyGameRoomInfo {
   return !!hasStCowBoyGameRoomInfo_;
 }
-- (void) setHasStCowBoyGameRoomInfo:(BOOL) value_ {
-  hasStCowBoyGameRoomInfo_ = !!value_;
+- (void) setHasStCowBoyGameRoomInfo:(BOOL) _value_ {
+  hasStCowBoyGameRoomInfo_ = !!_value_;
 }
 @synthesize stCowBoyGameRoomInfo;
 - (BOOL) hasLCreditCoin {
   return !!hasLCreditCoin_;
 }
-- (void) setHasLCreditCoin:(BOOL) value_ {
-  hasLCreditCoin_ = !!value_;
+- (void) setHasLCreditCoin:(BOOL) _value_ {
+  hasLCreditCoin_ = !!_value_;
 }
 @synthesize lCreditCoin;
 - (BOOL) hasLClubId {
   return !!hasLClubId_;
 }
-- (void) setHasLClubId:(BOOL) value_ {
-  hasLClubId_ = !!value_;
+- (void) setHasLClubId:(BOOL) _value_ {
+  hasLClubId_ = !!_value_;
 }
 @synthesize lClubId;
-- (id) init {
+- (instancetype) init {
   if ((self = [super init])) {
     self.eErrCode = ERROR_CODE_TYPEErrorCodeTypeSuccess;
     self.uuid = 0L;
@@ -8040,10 +8539,10 @@ static SCJoinCowBoyGameRoomRsp* defaultSCJoinCowBoyGameRoomRspInstance = nil;
     defaultSCJoinCowBoyGameRoomRspInstance = [[SCJoinCowBoyGameRoomRsp alloc] init];
   }
 }
-+ (SCJoinCowBoyGameRoomRsp*) defaultInstance {
++ (instancetype) defaultInstance {
   return defaultSCJoinCowBoyGameRoomRspInstance;
 }
-- (SCJoinCowBoyGameRoomRsp*) defaultInstance {
+- (instancetype) defaultInstance {
   return defaultSCJoinCowBoyGameRoomRspInstance;
 }
 - (BOOL) isInitialized {
@@ -8139,7 +8638,7 @@ static SCJoinCowBoyGameRoomRsp* defaultSCJoinCowBoyGameRoomRspInstance = nil;
 }
 - (void) writeDescriptionTo:(NSMutableString*) output withIndent:(NSString*) indent {
   if (self.hasEErrCode) {
-    [output appendFormat:@"%@%@: %d\n", indent, @"eErrCode", self.eErrCode];
+    [output appendFormat:@"%@%@: %@\n", indent, @"eErrCode", NSStringFromERROR_CODE_TYPE(self.eErrCode)];
   }
   if (self.hasUuid) {
     [output appendFormat:@"%@%@: %@\n", indent, @"uuid", [NSNumber numberWithLongLong:self.uuid]];
@@ -8160,6 +8659,29 @@ static SCJoinCowBoyGameRoomRsp* defaultSCJoinCowBoyGameRoomRspInstance = nil;
     [output appendFormat:@"%@%@: %@\n", indent, @"lClubId", [NSNumber numberWithLongLong:self.lClubId]];
   }
   [self.unknownFields writeDescriptionTo:output withIndent:indent];
+}
+- (void) storeInDictionary:(NSMutableDictionary *)dictionary {
+  if (self.hasEErrCode) {
+    [dictionary setObject: @(self.eErrCode) forKey: @"eErrCode"];
+  }
+  if (self.hasUuid) {
+    [dictionary setObject: [NSNumber numberWithLongLong:self.uuid] forKey: @"uuid"];
+  }
+  if (self.hasLGameRoomId) {
+    [dictionary setObject: [NSNumber numberWithLongLong:self.lGameRoomId] forKey: @"lGameRoomId"];
+  }
+  if (self.hasStCowBoyGameRoomInfo) {
+   NSMutableDictionary *messageDictionary = [NSMutableDictionary dictionary]; 
+   [self.stCowBoyGameRoomInfo storeInDictionary:messageDictionary];
+   [dictionary setObject:[NSDictionary dictionaryWithDictionary:messageDictionary] forKey:@"stCowBoyGameRoomInfo"];
+  }
+  if (self.hasLCreditCoin) {
+    [dictionary setObject: [NSNumber numberWithLongLong:self.lCreditCoin] forKey: @"lCreditCoin"];
+  }
+  if (self.hasLClubId) {
+    [dictionary setObject: [NSNumber numberWithLongLong:self.lClubId] forKey: @"lClubId"];
+  }
+  [self.unknownFields storeInDictionary:dictionary];
 }
 - (BOOL) isEqual:(id)other {
   if (other == self) {
@@ -8210,26 +8732,26 @@ static SCJoinCowBoyGameRoomRsp* defaultSCJoinCowBoyGameRoomRspInstance = nil;
 @end
 
 @interface SCJoinCowBoyGameRoomRspBuilder()
-@property (strong) SCJoinCowBoyGameRoomRsp* result;
+@property (strong) SCJoinCowBoyGameRoomRsp* resultScjoinCowBoyGameRoomRsp;
 @end
 
 @implementation SCJoinCowBoyGameRoomRspBuilder
-@synthesize result;
-- (id) init {
+@synthesize resultScjoinCowBoyGameRoomRsp;
+- (instancetype) init {
   if ((self = [super init])) {
-    self.result = [[SCJoinCowBoyGameRoomRsp alloc] init];
+    self.resultScjoinCowBoyGameRoomRsp = [[SCJoinCowBoyGameRoomRsp alloc] init];
   }
   return self;
 }
 - (PBGeneratedMessage*) internalGetResult {
-  return result;
+  return resultScjoinCowBoyGameRoomRsp;
 }
 - (SCJoinCowBoyGameRoomRspBuilder*) clear {
-  self.result = [[SCJoinCowBoyGameRoomRsp alloc] init];
+  self.resultScjoinCowBoyGameRoomRsp = [[SCJoinCowBoyGameRoomRsp alloc] init];
   return self;
 }
 - (SCJoinCowBoyGameRoomRspBuilder*) clone {
-  return [SCJoinCowBoyGameRoomRsp builderWithPrototype:result];
+  return [SCJoinCowBoyGameRoomRsp builderWithPrototype:resultScjoinCowBoyGameRoomRsp];
 }
 - (SCJoinCowBoyGameRoomRsp*) defaultInstance {
   return [SCJoinCowBoyGameRoomRsp defaultInstance];
@@ -8239,8 +8761,8 @@ static SCJoinCowBoyGameRoomRsp* defaultSCJoinCowBoyGameRoomRspInstance = nil;
   return [self buildPartial];
 }
 - (SCJoinCowBoyGameRoomRsp*) buildPartial {
-  SCJoinCowBoyGameRoomRsp* returnMe = result;
-  self.result = nil;
+  SCJoinCowBoyGameRoomRsp* returnMe = resultScjoinCowBoyGameRoomRsp;
+  self.resultScjoinCowBoyGameRoomRsp = nil;
   return returnMe;
 }
 - (SCJoinCowBoyGameRoomRspBuilder*) mergeFrom:(SCJoinCowBoyGameRoomRsp*) other {
@@ -8324,113 +8846,113 @@ static SCJoinCowBoyGameRoomRsp* defaultSCJoinCowBoyGameRoomRspInstance = nil;
   }
 }
 - (BOOL) hasEErrCode {
-  return result.hasEErrCode;
+  return resultScjoinCowBoyGameRoomRsp.hasEErrCode;
 }
 - (ERROR_CODE_TYPE) eErrCode {
-  return result.eErrCode;
+  return resultScjoinCowBoyGameRoomRsp.eErrCode;
 }
 - (SCJoinCowBoyGameRoomRspBuilder*) setEErrCode:(ERROR_CODE_TYPE) value {
-  result.hasEErrCode = YES;
-  result.eErrCode = value;
+  resultScjoinCowBoyGameRoomRsp.hasEErrCode = YES;
+  resultScjoinCowBoyGameRoomRsp.eErrCode = value;
   return self;
 }
 - (SCJoinCowBoyGameRoomRspBuilder*) clearEErrCode {
-  result.hasEErrCode = NO;
-  result.eErrCode = ERROR_CODE_TYPEErrorCodeTypeSuccess;
+  resultScjoinCowBoyGameRoomRsp.hasEErrCode = NO;
+  resultScjoinCowBoyGameRoomRsp.eErrCode = ERROR_CODE_TYPEErrorCodeTypeSuccess;
   return self;
 }
 - (BOOL) hasUuid {
-  return result.hasUuid;
+  return resultScjoinCowBoyGameRoomRsp.hasUuid;
 }
 - (SInt64) uuid {
-  return result.uuid;
+  return resultScjoinCowBoyGameRoomRsp.uuid;
 }
 - (SCJoinCowBoyGameRoomRspBuilder*) setUuid:(SInt64) value {
-  result.hasUuid = YES;
-  result.uuid = value;
+  resultScjoinCowBoyGameRoomRsp.hasUuid = YES;
+  resultScjoinCowBoyGameRoomRsp.uuid = value;
   return self;
 }
 - (SCJoinCowBoyGameRoomRspBuilder*) clearUuid {
-  result.hasUuid = NO;
-  result.uuid = 0L;
+  resultScjoinCowBoyGameRoomRsp.hasUuid = NO;
+  resultScjoinCowBoyGameRoomRsp.uuid = 0L;
   return self;
 }
 - (BOOL) hasLGameRoomId {
-  return result.hasLGameRoomId;
+  return resultScjoinCowBoyGameRoomRsp.hasLGameRoomId;
 }
 - (SInt64) lGameRoomId {
-  return result.lGameRoomId;
+  return resultScjoinCowBoyGameRoomRsp.lGameRoomId;
 }
 - (SCJoinCowBoyGameRoomRspBuilder*) setLGameRoomId:(SInt64) value {
-  result.hasLGameRoomId = YES;
-  result.lGameRoomId = value;
+  resultScjoinCowBoyGameRoomRsp.hasLGameRoomId = YES;
+  resultScjoinCowBoyGameRoomRsp.lGameRoomId = value;
   return self;
 }
 - (SCJoinCowBoyGameRoomRspBuilder*) clearLGameRoomId {
-  result.hasLGameRoomId = NO;
-  result.lGameRoomId = 0L;
+  resultScjoinCowBoyGameRoomRsp.hasLGameRoomId = NO;
+  resultScjoinCowBoyGameRoomRsp.lGameRoomId = 0L;
   return self;
 }
 - (BOOL) hasStCowBoyGameRoomInfo {
-  return result.hasStCowBoyGameRoomInfo;
+  return resultScjoinCowBoyGameRoomRsp.hasStCowBoyGameRoomInfo;
 }
 - (CowBoyGameRoomInfo*) stCowBoyGameRoomInfo {
-  return result.stCowBoyGameRoomInfo;
+  return resultScjoinCowBoyGameRoomRsp.stCowBoyGameRoomInfo;
 }
 - (SCJoinCowBoyGameRoomRspBuilder*) setStCowBoyGameRoomInfo:(CowBoyGameRoomInfo*) value {
-  result.hasStCowBoyGameRoomInfo = YES;
-  result.stCowBoyGameRoomInfo = value;
+  resultScjoinCowBoyGameRoomRsp.hasStCowBoyGameRoomInfo = YES;
+  resultScjoinCowBoyGameRoomRsp.stCowBoyGameRoomInfo = value;
   return self;
 }
 - (SCJoinCowBoyGameRoomRspBuilder*) setStCowBoyGameRoomInfoBuilder:(CowBoyGameRoomInfoBuilder*) builderForValue {
   return [self setStCowBoyGameRoomInfo:[builderForValue build]];
 }
 - (SCJoinCowBoyGameRoomRspBuilder*) mergeStCowBoyGameRoomInfo:(CowBoyGameRoomInfo*) value {
-  if (result.hasStCowBoyGameRoomInfo &&
-      result.stCowBoyGameRoomInfo != [CowBoyGameRoomInfo defaultInstance]) {
-    result.stCowBoyGameRoomInfo =
-      [[[CowBoyGameRoomInfo builderWithPrototype:result.stCowBoyGameRoomInfo] mergeFrom:value] buildPartial];
+  if (resultScjoinCowBoyGameRoomRsp.hasStCowBoyGameRoomInfo &&
+      resultScjoinCowBoyGameRoomRsp.stCowBoyGameRoomInfo != [CowBoyGameRoomInfo defaultInstance]) {
+    resultScjoinCowBoyGameRoomRsp.stCowBoyGameRoomInfo =
+      [[[CowBoyGameRoomInfo builderWithPrototype:resultScjoinCowBoyGameRoomRsp.stCowBoyGameRoomInfo] mergeFrom:value] buildPartial];
   } else {
-    result.stCowBoyGameRoomInfo = value;
+    resultScjoinCowBoyGameRoomRsp.stCowBoyGameRoomInfo = value;
   }
-  result.hasStCowBoyGameRoomInfo = YES;
+  resultScjoinCowBoyGameRoomRsp.hasStCowBoyGameRoomInfo = YES;
   return self;
 }
 - (SCJoinCowBoyGameRoomRspBuilder*) clearStCowBoyGameRoomInfo {
-  result.hasStCowBoyGameRoomInfo = NO;
-  result.stCowBoyGameRoomInfo = [CowBoyGameRoomInfo defaultInstance];
+  resultScjoinCowBoyGameRoomRsp.hasStCowBoyGameRoomInfo = NO;
+  resultScjoinCowBoyGameRoomRsp.stCowBoyGameRoomInfo = [CowBoyGameRoomInfo defaultInstance];
   return self;
 }
 - (BOOL) hasLCreditCoin {
-  return result.hasLCreditCoin;
+  return resultScjoinCowBoyGameRoomRsp.hasLCreditCoin;
 }
 - (SInt64) lCreditCoin {
-  return result.lCreditCoin;
+  return resultScjoinCowBoyGameRoomRsp.lCreditCoin;
 }
 - (SCJoinCowBoyGameRoomRspBuilder*) setLCreditCoin:(SInt64) value {
-  result.hasLCreditCoin = YES;
-  result.lCreditCoin = value;
+  resultScjoinCowBoyGameRoomRsp.hasLCreditCoin = YES;
+  resultScjoinCowBoyGameRoomRsp.lCreditCoin = value;
   return self;
 }
 - (SCJoinCowBoyGameRoomRspBuilder*) clearLCreditCoin {
-  result.hasLCreditCoin = NO;
-  result.lCreditCoin = 0L;
+  resultScjoinCowBoyGameRoomRsp.hasLCreditCoin = NO;
+  resultScjoinCowBoyGameRoomRsp.lCreditCoin = 0L;
   return self;
 }
 - (BOOL) hasLClubId {
-  return result.hasLClubId;
+  return resultScjoinCowBoyGameRoomRsp.hasLClubId;
 }
 - (SInt64) lClubId {
-  return result.lClubId;
+  return resultScjoinCowBoyGameRoomRsp.lClubId;
 }
 - (SCJoinCowBoyGameRoomRspBuilder*) setLClubId:(SInt64) value {
-  result.hasLClubId = YES;
-  result.lClubId = value;
+  resultScjoinCowBoyGameRoomRsp.hasLClubId = YES;
+  resultScjoinCowBoyGameRoomRsp.lClubId = value;
   return self;
 }
 - (SCJoinCowBoyGameRoomRspBuilder*) clearLClubId {
-  result.hasLClubId = NO;
-  result.lClubId = 0L;
+  resultScjoinCowBoyGameRoomRsp.hasLClubId = NO;
+  resultScjoinCowBoyGameRoomRsp.lClubId = 0L;
   return self;
 }
 @end
@@ -8446,25 +8968,25 @@ static SCJoinCowBoyGameRoomRsp* defaultSCJoinCowBoyGameRoomRspInstance = nil;
 - (BOOL) hasUuid {
   return !!hasUuid_;
 }
-- (void) setHasUuid:(BOOL) value_ {
-  hasUuid_ = !!value_;
+- (void) setHasUuid:(BOOL) _value_ {
+  hasUuid_ = !!_value_;
 }
 @synthesize uuid;
 - (BOOL) hasLGameRoomId {
   return !!hasLGameRoomId_;
 }
-- (void) setHasLGameRoomId:(BOOL) value_ {
-  hasLGameRoomId_ = !!value_;
+- (void) setHasLGameRoomId:(BOOL) _value_ {
+  hasLGameRoomId_ = !!_value_;
 }
 @synthesize lGameRoomId;
 - (BOOL) hasStCowBoyBetInfos {
   return !!hasStCowBoyBetInfos_;
 }
-- (void) setHasStCowBoyBetInfos:(BOOL) value_ {
-  hasStCowBoyBetInfos_ = !!value_;
+- (void) setHasStCowBoyBetInfos:(BOOL) _value_ {
+  hasStCowBoyBetInfos_ = !!_value_;
 }
 @synthesize stCowBoyBetInfos;
-- (id) init {
+- (instancetype) init {
   if ((self = [super init])) {
     self.uuid = 0L;
     self.lGameRoomId = 0L;
@@ -8478,10 +9000,10 @@ static CSBetInCowBoyGameRoom* defaultCSBetInCowBoyGameRoomInstance = nil;
     defaultCSBetInCowBoyGameRoomInstance = [[CSBetInCowBoyGameRoom alloc] init];
   }
 }
-+ (CSBetInCowBoyGameRoom*) defaultInstance {
++ (instancetype) defaultInstance {
   return defaultCSBetInCowBoyGameRoomInstance;
 }
-- (CSBetInCowBoyGameRoom*) defaultInstance {
+- (instancetype) defaultInstance {
   return defaultCSBetInCowBoyGameRoomInstance;
 }
 - (BOOL) isInitialized {
@@ -8572,6 +9094,20 @@ static CSBetInCowBoyGameRoom* defaultCSBetInCowBoyGameRoomInstance = nil;
   }
   [self.unknownFields writeDescriptionTo:output withIndent:indent];
 }
+- (void) storeInDictionary:(NSMutableDictionary *)dictionary {
+  if (self.hasUuid) {
+    [dictionary setObject: [NSNumber numberWithLongLong:self.uuid] forKey: @"uuid"];
+  }
+  if (self.hasLGameRoomId) {
+    [dictionary setObject: [NSNumber numberWithLongLong:self.lGameRoomId] forKey: @"lGameRoomId"];
+  }
+  if (self.hasStCowBoyBetInfos) {
+   NSMutableDictionary *messageDictionary = [NSMutableDictionary dictionary]; 
+   [self.stCowBoyBetInfos storeInDictionary:messageDictionary];
+   [dictionary setObject:[NSDictionary dictionaryWithDictionary:messageDictionary] forKey:@"stCowBoyBetInfos"];
+  }
+  [self.unknownFields storeInDictionary:dictionary];
+}
 - (BOOL) isEqual:(id)other {
   if (other == self) {
     return YES;
@@ -8606,26 +9142,26 @@ static CSBetInCowBoyGameRoom* defaultCSBetInCowBoyGameRoomInstance = nil;
 @end
 
 @interface CSBetInCowBoyGameRoomBuilder()
-@property (strong) CSBetInCowBoyGameRoom* result;
+@property (strong) CSBetInCowBoyGameRoom* resultCsbetInCowBoyGameRoom;
 @end
 
 @implementation CSBetInCowBoyGameRoomBuilder
-@synthesize result;
-- (id) init {
+@synthesize resultCsbetInCowBoyGameRoom;
+- (instancetype) init {
   if ((self = [super init])) {
-    self.result = [[CSBetInCowBoyGameRoom alloc] init];
+    self.resultCsbetInCowBoyGameRoom = [[CSBetInCowBoyGameRoom alloc] init];
   }
   return self;
 }
 - (PBGeneratedMessage*) internalGetResult {
-  return result;
+  return resultCsbetInCowBoyGameRoom;
 }
 - (CSBetInCowBoyGameRoomBuilder*) clear {
-  self.result = [[CSBetInCowBoyGameRoom alloc] init];
+  self.resultCsbetInCowBoyGameRoom = [[CSBetInCowBoyGameRoom alloc] init];
   return self;
 }
 - (CSBetInCowBoyGameRoomBuilder*) clone {
-  return [CSBetInCowBoyGameRoom builderWithPrototype:result];
+  return [CSBetInCowBoyGameRoom builderWithPrototype:resultCsbetInCowBoyGameRoom];
 }
 - (CSBetInCowBoyGameRoom*) defaultInstance {
   return [CSBetInCowBoyGameRoom defaultInstance];
@@ -8635,8 +9171,8 @@ static CSBetInCowBoyGameRoom* defaultCSBetInCowBoyGameRoomInstance = nil;
   return [self buildPartial];
 }
 - (CSBetInCowBoyGameRoom*) buildPartial {
-  CSBetInCowBoyGameRoom* returnMe = result;
-  self.result = nil;
+  CSBetInCowBoyGameRoom* returnMe = resultCsbetInCowBoyGameRoom;
+  self.resultCsbetInCowBoyGameRoom = nil;
   return returnMe;
 }
 - (CSBetInCowBoyGameRoomBuilder*) mergeFrom:(CSBetInCowBoyGameRoom*) other {
@@ -8694,65 +9230,65 @@ static CSBetInCowBoyGameRoom* defaultCSBetInCowBoyGameRoomInstance = nil;
   }
 }
 - (BOOL) hasUuid {
-  return result.hasUuid;
+  return resultCsbetInCowBoyGameRoom.hasUuid;
 }
 - (SInt64) uuid {
-  return result.uuid;
+  return resultCsbetInCowBoyGameRoom.uuid;
 }
 - (CSBetInCowBoyGameRoomBuilder*) setUuid:(SInt64) value {
-  result.hasUuid = YES;
-  result.uuid = value;
+  resultCsbetInCowBoyGameRoom.hasUuid = YES;
+  resultCsbetInCowBoyGameRoom.uuid = value;
   return self;
 }
 - (CSBetInCowBoyGameRoomBuilder*) clearUuid {
-  result.hasUuid = NO;
-  result.uuid = 0L;
+  resultCsbetInCowBoyGameRoom.hasUuid = NO;
+  resultCsbetInCowBoyGameRoom.uuid = 0L;
   return self;
 }
 - (BOOL) hasLGameRoomId {
-  return result.hasLGameRoomId;
+  return resultCsbetInCowBoyGameRoom.hasLGameRoomId;
 }
 - (SInt64) lGameRoomId {
-  return result.lGameRoomId;
+  return resultCsbetInCowBoyGameRoom.lGameRoomId;
 }
 - (CSBetInCowBoyGameRoomBuilder*) setLGameRoomId:(SInt64) value {
-  result.hasLGameRoomId = YES;
-  result.lGameRoomId = value;
+  resultCsbetInCowBoyGameRoom.hasLGameRoomId = YES;
+  resultCsbetInCowBoyGameRoom.lGameRoomId = value;
   return self;
 }
 - (CSBetInCowBoyGameRoomBuilder*) clearLGameRoomId {
-  result.hasLGameRoomId = NO;
-  result.lGameRoomId = 0L;
+  resultCsbetInCowBoyGameRoom.hasLGameRoomId = NO;
+  resultCsbetInCowBoyGameRoom.lGameRoomId = 0L;
   return self;
 }
 - (BOOL) hasStCowBoyBetInfos {
-  return result.hasStCowBoyBetInfos;
+  return resultCsbetInCowBoyGameRoom.hasStCowBoyBetInfos;
 }
 - (CowBoyBetInfos*) stCowBoyBetInfos {
-  return result.stCowBoyBetInfos;
+  return resultCsbetInCowBoyGameRoom.stCowBoyBetInfos;
 }
 - (CSBetInCowBoyGameRoomBuilder*) setStCowBoyBetInfos:(CowBoyBetInfos*) value {
-  result.hasStCowBoyBetInfos = YES;
-  result.stCowBoyBetInfos = value;
+  resultCsbetInCowBoyGameRoom.hasStCowBoyBetInfos = YES;
+  resultCsbetInCowBoyGameRoom.stCowBoyBetInfos = value;
   return self;
 }
 - (CSBetInCowBoyGameRoomBuilder*) setStCowBoyBetInfosBuilder:(CowBoyBetInfosBuilder*) builderForValue {
   return [self setStCowBoyBetInfos:[builderForValue build]];
 }
 - (CSBetInCowBoyGameRoomBuilder*) mergeStCowBoyBetInfos:(CowBoyBetInfos*) value {
-  if (result.hasStCowBoyBetInfos &&
-      result.stCowBoyBetInfos != [CowBoyBetInfos defaultInstance]) {
-    result.stCowBoyBetInfos =
-      [[[CowBoyBetInfos builderWithPrototype:result.stCowBoyBetInfos] mergeFrom:value] buildPartial];
+  if (resultCsbetInCowBoyGameRoom.hasStCowBoyBetInfos &&
+      resultCsbetInCowBoyGameRoom.stCowBoyBetInfos != [CowBoyBetInfos defaultInstance]) {
+    resultCsbetInCowBoyGameRoom.stCowBoyBetInfos =
+      [[[CowBoyBetInfos builderWithPrototype:resultCsbetInCowBoyGameRoom.stCowBoyBetInfos] mergeFrom:value] buildPartial];
   } else {
-    result.stCowBoyBetInfos = value;
+    resultCsbetInCowBoyGameRoom.stCowBoyBetInfos = value;
   }
-  result.hasStCowBoyBetInfos = YES;
+  resultCsbetInCowBoyGameRoom.hasStCowBoyBetInfos = YES;
   return self;
 }
 - (CSBetInCowBoyGameRoomBuilder*) clearStCowBoyBetInfos {
-  result.hasStCowBoyBetInfos = NO;
-  result.stCowBoyBetInfos = [CowBoyBetInfos defaultInstance];
+  resultCsbetInCowBoyGameRoom.hasStCowBoyBetInfos = NO;
+  resultCsbetInCowBoyGameRoom.stCowBoyBetInfos = [CowBoyBetInfos defaultInstance];
   return self;
 }
 @end
@@ -8769,32 +9305,32 @@ static CSBetInCowBoyGameRoom* defaultCSBetInCowBoyGameRoomInstance = nil;
 - (BOOL) hasEErrCode {
   return !!hasEErrCode_;
 }
-- (void) setHasEErrCode:(BOOL) value_ {
-  hasEErrCode_ = !!value_;
+- (void) setHasEErrCode:(BOOL) _value_ {
+  hasEErrCode_ = !!_value_;
 }
 @synthesize eErrCode;
 - (BOOL) hasUuid {
   return !!hasUuid_;
 }
-- (void) setHasUuid:(BOOL) value_ {
-  hasUuid_ = !!value_;
+- (void) setHasUuid:(BOOL) _value_ {
+  hasUuid_ = !!_value_;
 }
 @synthesize uuid;
 - (BOOL) hasLGameRoomId {
   return !!hasLGameRoomId_;
 }
-- (void) setHasLGameRoomId:(BOOL) value_ {
-  hasLGameRoomId_ = !!value_;
+- (void) setHasLGameRoomId:(BOOL) _value_ {
+  hasLGameRoomId_ = !!_value_;
 }
 @synthesize lGameRoomId;
 - (BOOL) hasStCowBoyGameRoomInfo {
   return !!hasStCowBoyGameRoomInfo_;
 }
-- (void) setHasStCowBoyGameRoomInfo:(BOOL) value_ {
-  hasStCowBoyGameRoomInfo_ = !!value_;
+- (void) setHasStCowBoyGameRoomInfo:(BOOL) _value_ {
+  hasStCowBoyGameRoomInfo_ = !!_value_;
 }
 @synthesize stCowBoyGameRoomInfo;
-- (id) init {
+- (instancetype) init {
   if ((self = [super init])) {
     self.eErrCode = ERROR_CODE_TYPEErrorCodeTypeSuccess;
     self.uuid = 0L;
@@ -8809,10 +9345,10 @@ static SCBetInCowBoyGameRoom* defaultSCBetInCowBoyGameRoomInstance = nil;
     defaultSCBetInCowBoyGameRoomInstance = [[SCBetInCowBoyGameRoom alloc] init];
   }
 }
-+ (SCBetInCowBoyGameRoom*) defaultInstance {
++ (instancetype) defaultInstance {
   return defaultSCBetInCowBoyGameRoomInstance;
 }
-- (SCBetInCowBoyGameRoom*) defaultInstance {
+- (instancetype) defaultInstance {
   return defaultSCBetInCowBoyGameRoomInstance;
 }
 - (BOOL) isInitialized {
@@ -8896,7 +9432,7 @@ static SCBetInCowBoyGameRoom* defaultSCBetInCowBoyGameRoomInstance = nil;
 }
 - (void) writeDescriptionTo:(NSMutableString*) output withIndent:(NSString*) indent {
   if (self.hasEErrCode) {
-    [output appendFormat:@"%@%@: %d\n", indent, @"eErrCode", self.eErrCode];
+    [output appendFormat:@"%@%@: %@\n", indent, @"eErrCode", NSStringFromERROR_CODE_TYPE(self.eErrCode)];
   }
   if (self.hasUuid) {
     [output appendFormat:@"%@%@: %@\n", indent, @"uuid", [NSNumber numberWithLongLong:self.uuid]];
@@ -8911,6 +9447,23 @@ static SCBetInCowBoyGameRoom* defaultSCBetInCowBoyGameRoomInstance = nil;
     [output appendFormat:@"%@}\n", indent];
   }
   [self.unknownFields writeDescriptionTo:output withIndent:indent];
+}
+- (void) storeInDictionary:(NSMutableDictionary *)dictionary {
+  if (self.hasEErrCode) {
+    [dictionary setObject: @(self.eErrCode) forKey: @"eErrCode"];
+  }
+  if (self.hasUuid) {
+    [dictionary setObject: [NSNumber numberWithLongLong:self.uuid] forKey: @"uuid"];
+  }
+  if (self.hasLGameRoomId) {
+    [dictionary setObject: [NSNumber numberWithLongLong:self.lGameRoomId] forKey: @"lGameRoomId"];
+  }
+  if (self.hasStCowBoyGameRoomInfo) {
+   NSMutableDictionary *messageDictionary = [NSMutableDictionary dictionary]; 
+   [self.stCowBoyGameRoomInfo storeInDictionary:messageDictionary];
+   [dictionary setObject:[NSDictionary dictionaryWithDictionary:messageDictionary] forKey:@"stCowBoyGameRoomInfo"];
+  }
+  [self.unknownFields storeInDictionary:dictionary];
 }
 - (BOOL) isEqual:(id)other {
   if (other == self) {
@@ -8951,26 +9504,26 @@ static SCBetInCowBoyGameRoom* defaultSCBetInCowBoyGameRoomInstance = nil;
 @end
 
 @interface SCBetInCowBoyGameRoomBuilder()
-@property (strong) SCBetInCowBoyGameRoom* result;
+@property (strong) SCBetInCowBoyGameRoom* resultScbetInCowBoyGameRoom;
 @end
 
 @implementation SCBetInCowBoyGameRoomBuilder
-@synthesize result;
-- (id) init {
+@synthesize resultScbetInCowBoyGameRoom;
+- (instancetype) init {
   if ((self = [super init])) {
-    self.result = [[SCBetInCowBoyGameRoom alloc] init];
+    self.resultScbetInCowBoyGameRoom = [[SCBetInCowBoyGameRoom alloc] init];
   }
   return self;
 }
 - (PBGeneratedMessage*) internalGetResult {
-  return result;
+  return resultScbetInCowBoyGameRoom;
 }
 - (SCBetInCowBoyGameRoomBuilder*) clear {
-  self.result = [[SCBetInCowBoyGameRoom alloc] init];
+  self.resultScbetInCowBoyGameRoom = [[SCBetInCowBoyGameRoom alloc] init];
   return self;
 }
 - (SCBetInCowBoyGameRoomBuilder*) clone {
-  return [SCBetInCowBoyGameRoom builderWithPrototype:result];
+  return [SCBetInCowBoyGameRoom builderWithPrototype:resultScbetInCowBoyGameRoom];
 }
 - (SCBetInCowBoyGameRoom*) defaultInstance {
   return [SCBetInCowBoyGameRoom defaultInstance];
@@ -8980,8 +9533,8 @@ static SCBetInCowBoyGameRoom* defaultSCBetInCowBoyGameRoomInstance = nil;
   return [self buildPartial];
 }
 - (SCBetInCowBoyGameRoom*) buildPartial {
-  SCBetInCowBoyGameRoom* returnMe = result;
-  self.result = nil;
+  SCBetInCowBoyGameRoom* returnMe = resultScbetInCowBoyGameRoom;
+  self.resultScbetInCowBoyGameRoom = nil;
   return returnMe;
 }
 - (SCBetInCowBoyGameRoomBuilder*) mergeFrom:(SCBetInCowBoyGameRoom*) other {
@@ -9051,81 +9604,81 @@ static SCBetInCowBoyGameRoom* defaultSCBetInCowBoyGameRoomInstance = nil;
   }
 }
 - (BOOL) hasEErrCode {
-  return result.hasEErrCode;
+  return resultScbetInCowBoyGameRoom.hasEErrCode;
 }
 - (ERROR_CODE_TYPE) eErrCode {
-  return result.eErrCode;
+  return resultScbetInCowBoyGameRoom.eErrCode;
 }
 - (SCBetInCowBoyGameRoomBuilder*) setEErrCode:(ERROR_CODE_TYPE) value {
-  result.hasEErrCode = YES;
-  result.eErrCode = value;
+  resultScbetInCowBoyGameRoom.hasEErrCode = YES;
+  resultScbetInCowBoyGameRoom.eErrCode = value;
   return self;
 }
 - (SCBetInCowBoyGameRoomBuilder*) clearEErrCode {
-  result.hasEErrCode = NO;
-  result.eErrCode = ERROR_CODE_TYPEErrorCodeTypeSuccess;
+  resultScbetInCowBoyGameRoom.hasEErrCode = NO;
+  resultScbetInCowBoyGameRoom.eErrCode = ERROR_CODE_TYPEErrorCodeTypeSuccess;
   return self;
 }
 - (BOOL) hasUuid {
-  return result.hasUuid;
+  return resultScbetInCowBoyGameRoom.hasUuid;
 }
 - (SInt64) uuid {
-  return result.uuid;
+  return resultScbetInCowBoyGameRoom.uuid;
 }
 - (SCBetInCowBoyGameRoomBuilder*) setUuid:(SInt64) value {
-  result.hasUuid = YES;
-  result.uuid = value;
+  resultScbetInCowBoyGameRoom.hasUuid = YES;
+  resultScbetInCowBoyGameRoom.uuid = value;
   return self;
 }
 - (SCBetInCowBoyGameRoomBuilder*) clearUuid {
-  result.hasUuid = NO;
-  result.uuid = 0L;
+  resultScbetInCowBoyGameRoom.hasUuid = NO;
+  resultScbetInCowBoyGameRoom.uuid = 0L;
   return self;
 }
 - (BOOL) hasLGameRoomId {
-  return result.hasLGameRoomId;
+  return resultScbetInCowBoyGameRoom.hasLGameRoomId;
 }
 - (SInt64) lGameRoomId {
-  return result.lGameRoomId;
+  return resultScbetInCowBoyGameRoom.lGameRoomId;
 }
 - (SCBetInCowBoyGameRoomBuilder*) setLGameRoomId:(SInt64) value {
-  result.hasLGameRoomId = YES;
-  result.lGameRoomId = value;
+  resultScbetInCowBoyGameRoom.hasLGameRoomId = YES;
+  resultScbetInCowBoyGameRoom.lGameRoomId = value;
   return self;
 }
 - (SCBetInCowBoyGameRoomBuilder*) clearLGameRoomId {
-  result.hasLGameRoomId = NO;
-  result.lGameRoomId = 0L;
+  resultScbetInCowBoyGameRoom.hasLGameRoomId = NO;
+  resultScbetInCowBoyGameRoom.lGameRoomId = 0L;
   return self;
 }
 - (BOOL) hasStCowBoyGameRoomInfo {
-  return result.hasStCowBoyGameRoomInfo;
+  return resultScbetInCowBoyGameRoom.hasStCowBoyGameRoomInfo;
 }
 - (CowBoyGameRoomInfo*) stCowBoyGameRoomInfo {
-  return result.stCowBoyGameRoomInfo;
+  return resultScbetInCowBoyGameRoom.stCowBoyGameRoomInfo;
 }
 - (SCBetInCowBoyGameRoomBuilder*) setStCowBoyGameRoomInfo:(CowBoyGameRoomInfo*) value {
-  result.hasStCowBoyGameRoomInfo = YES;
-  result.stCowBoyGameRoomInfo = value;
+  resultScbetInCowBoyGameRoom.hasStCowBoyGameRoomInfo = YES;
+  resultScbetInCowBoyGameRoom.stCowBoyGameRoomInfo = value;
   return self;
 }
 - (SCBetInCowBoyGameRoomBuilder*) setStCowBoyGameRoomInfoBuilder:(CowBoyGameRoomInfoBuilder*) builderForValue {
   return [self setStCowBoyGameRoomInfo:[builderForValue build]];
 }
 - (SCBetInCowBoyGameRoomBuilder*) mergeStCowBoyGameRoomInfo:(CowBoyGameRoomInfo*) value {
-  if (result.hasStCowBoyGameRoomInfo &&
-      result.stCowBoyGameRoomInfo != [CowBoyGameRoomInfo defaultInstance]) {
-    result.stCowBoyGameRoomInfo =
-      [[[CowBoyGameRoomInfo builderWithPrototype:result.stCowBoyGameRoomInfo] mergeFrom:value] buildPartial];
+  if (resultScbetInCowBoyGameRoom.hasStCowBoyGameRoomInfo &&
+      resultScbetInCowBoyGameRoom.stCowBoyGameRoomInfo != [CowBoyGameRoomInfo defaultInstance]) {
+    resultScbetInCowBoyGameRoom.stCowBoyGameRoomInfo =
+      [[[CowBoyGameRoomInfo builderWithPrototype:resultScbetInCowBoyGameRoom.stCowBoyGameRoomInfo] mergeFrom:value] buildPartial];
   } else {
-    result.stCowBoyGameRoomInfo = value;
+    resultScbetInCowBoyGameRoom.stCowBoyGameRoomInfo = value;
   }
-  result.hasStCowBoyGameRoomInfo = YES;
+  resultScbetInCowBoyGameRoom.hasStCowBoyGameRoomInfo = YES;
   return self;
 }
 - (SCBetInCowBoyGameRoomBuilder*) clearStCowBoyGameRoomInfo {
-  result.hasStCowBoyGameRoomInfo = NO;
-  result.stCowBoyGameRoomInfo = [CowBoyGameRoomInfo defaultInstance];
+  resultScbetInCowBoyGameRoom.hasStCowBoyGameRoomInfo = NO;
+  resultScbetInCowBoyGameRoom.stCowBoyGameRoomInfo = [CowBoyGameRoomInfo defaultInstance];
   return self;
 }
 @end
@@ -9140,18 +9693,18 @@ static SCBetInCowBoyGameRoom* defaultSCBetInCowBoyGameRoomInstance = nil;
 - (BOOL) hasUuid {
   return !!hasUuid_;
 }
-- (void) setHasUuid:(BOOL) value_ {
-  hasUuid_ = !!value_;
+- (void) setHasUuid:(BOOL) _value_ {
+  hasUuid_ = !!_value_;
 }
 @synthesize uuid;
 - (BOOL) hasLGameRoomId {
   return !!hasLGameRoomId_;
 }
-- (void) setHasLGameRoomId:(BOOL) value_ {
-  hasLGameRoomId_ = !!value_;
+- (void) setHasLGameRoomId:(BOOL) _value_ {
+  hasLGameRoomId_ = !!_value_;
 }
 @synthesize lGameRoomId;
-- (id) init {
+- (instancetype) init {
   if ((self = [super init])) {
     self.uuid = 0L;
     self.lGameRoomId = 0L;
@@ -9164,10 +9717,10 @@ static CSStandUpCowBoyGameRoom* defaultCSStandUpCowBoyGameRoomInstance = nil;
     defaultCSStandUpCowBoyGameRoomInstance = [[CSStandUpCowBoyGameRoom alloc] init];
   }
 }
-+ (CSStandUpCowBoyGameRoom*) defaultInstance {
++ (instancetype) defaultInstance {
   return defaultCSStandUpCowBoyGameRoomInstance;
 }
-- (CSStandUpCowBoyGameRoom*) defaultInstance {
+- (instancetype) defaultInstance {
   return defaultCSStandUpCowBoyGameRoomInstance;
 }
 - (BOOL) isInitialized {
@@ -9244,6 +9797,15 @@ static CSStandUpCowBoyGameRoom* defaultCSStandUpCowBoyGameRoomInstance = nil;
   }
   [self.unknownFields writeDescriptionTo:output withIndent:indent];
 }
+- (void) storeInDictionary:(NSMutableDictionary *)dictionary {
+  if (self.hasUuid) {
+    [dictionary setObject: [NSNumber numberWithLongLong:self.uuid] forKey: @"uuid"];
+  }
+  if (self.hasLGameRoomId) {
+    [dictionary setObject: [NSNumber numberWithLongLong:self.lGameRoomId] forKey: @"lGameRoomId"];
+  }
+  [self.unknownFields storeInDictionary:dictionary];
+}
 - (BOOL) isEqual:(id)other {
   if (other == self) {
     return YES;
@@ -9273,26 +9835,26 @@ static CSStandUpCowBoyGameRoom* defaultCSStandUpCowBoyGameRoomInstance = nil;
 @end
 
 @interface CSStandUpCowBoyGameRoomBuilder()
-@property (strong) CSStandUpCowBoyGameRoom* result;
+@property (strong) CSStandUpCowBoyGameRoom* resultCsstandUpCowBoyGameRoom;
 @end
 
 @implementation CSStandUpCowBoyGameRoomBuilder
-@synthesize result;
-- (id) init {
+@synthesize resultCsstandUpCowBoyGameRoom;
+- (instancetype) init {
   if ((self = [super init])) {
-    self.result = [[CSStandUpCowBoyGameRoom alloc] init];
+    self.resultCsstandUpCowBoyGameRoom = [[CSStandUpCowBoyGameRoom alloc] init];
   }
   return self;
 }
 - (PBGeneratedMessage*) internalGetResult {
-  return result;
+  return resultCsstandUpCowBoyGameRoom;
 }
 - (CSStandUpCowBoyGameRoomBuilder*) clear {
-  self.result = [[CSStandUpCowBoyGameRoom alloc] init];
+  self.resultCsstandUpCowBoyGameRoom = [[CSStandUpCowBoyGameRoom alloc] init];
   return self;
 }
 - (CSStandUpCowBoyGameRoomBuilder*) clone {
-  return [CSStandUpCowBoyGameRoom builderWithPrototype:result];
+  return [CSStandUpCowBoyGameRoom builderWithPrototype:resultCsstandUpCowBoyGameRoom];
 }
 - (CSStandUpCowBoyGameRoom*) defaultInstance {
   return [CSStandUpCowBoyGameRoom defaultInstance];
@@ -9302,8 +9864,8 @@ static CSStandUpCowBoyGameRoom* defaultCSStandUpCowBoyGameRoomInstance = nil;
   return [self buildPartial];
 }
 - (CSStandUpCowBoyGameRoom*) buildPartial {
-  CSStandUpCowBoyGameRoom* returnMe = result;
-  self.result = nil;
+  CSStandUpCowBoyGameRoom* returnMe = resultCsstandUpCowBoyGameRoom;
+  self.resultCsstandUpCowBoyGameRoom = nil;
   return returnMe;
 }
 - (CSStandUpCowBoyGameRoomBuilder*) mergeFrom:(CSStandUpCowBoyGameRoom*) other {
@@ -9349,35 +9911,35 @@ static CSStandUpCowBoyGameRoom* defaultCSStandUpCowBoyGameRoomInstance = nil;
   }
 }
 - (BOOL) hasUuid {
-  return result.hasUuid;
+  return resultCsstandUpCowBoyGameRoom.hasUuid;
 }
 - (SInt64) uuid {
-  return result.uuid;
+  return resultCsstandUpCowBoyGameRoom.uuid;
 }
 - (CSStandUpCowBoyGameRoomBuilder*) setUuid:(SInt64) value {
-  result.hasUuid = YES;
-  result.uuid = value;
+  resultCsstandUpCowBoyGameRoom.hasUuid = YES;
+  resultCsstandUpCowBoyGameRoom.uuid = value;
   return self;
 }
 - (CSStandUpCowBoyGameRoomBuilder*) clearUuid {
-  result.hasUuid = NO;
-  result.uuid = 0L;
+  resultCsstandUpCowBoyGameRoom.hasUuid = NO;
+  resultCsstandUpCowBoyGameRoom.uuid = 0L;
   return self;
 }
 - (BOOL) hasLGameRoomId {
-  return result.hasLGameRoomId;
+  return resultCsstandUpCowBoyGameRoom.hasLGameRoomId;
 }
 - (SInt64) lGameRoomId {
-  return result.lGameRoomId;
+  return resultCsstandUpCowBoyGameRoom.lGameRoomId;
 }
 - (CSStandUpCowBoyGameRoomBuilder*) setLGameRoomId:(SInt64) value {
-  result.hasLGameRoomId = YES;
-  result.lGameRoomId = value;
+  resultCsstandUpCowBoyGameRoom.hasLGameRoomId = YES;
+  resultCsstandUpCowBoyGameRoom.lGameRoomId = value;
   return self;
 }
 - (CSStandUpCowBoyGameRoomBuilder*) clearLGameRoomId {
-  result.hasLGameRoomId = NO;
-  result.lGameRoomId = 0L;
+  resultCsstandUpCowBoyGameRoom.hasLGameRoomId = NO;
+  resultCsstandUpCowBoyGameRoom.lGameRoomId = 0L;
   return self;
 }
 @end
@@ -9394,32 +9956,32 @@ static CSStandUpCowBoyGameRoom* defaultCSStandUpCowBoyGameRoomInstance = nil;
 - (BOOL) hasEErrCode {
   return !!hasEErrCode_;
 }
-- (void) setHasEErrCode:(BOOL) value_ {
-  hasEErrCode_ = !!value_;
+- (void) setHasEErrCode:(BOOL) _value_ {
+  hasEErrCode_ = !!_value_;
 }
 @synthesize eErrCode;
 - (BOOL) hasUuid {
   return !!hasUuid_;
 }
-- (void) setHasUuid:(BOOL) value_ {
-  hasUuid_ = !!value_;
+- (void) setHasUuid:(BOOL) _value_ {
+  hasUuid_ = !!_value_;
 }
 @synthesize uuid;
 - (BOOL) hasLGameRoomId {
   return !!hasLGameRoomId_;
 }
-- (void) setHasLGameRoomId:(BOOL) value_ {
-  hasLGameRoomId_ = !!value_;
+- (void) setHasLGameRoomId:(BOOL) _value_ {
+  hasLGameRoomId_ = !!_value_;
 }
 @synthesize lGameRoomId;
 - (BOOL) hasStCowBoyGameRoomInfo {
   return !!hasStCowBoyGameRoomInfo_;
 }
-- (void) setHasStCowBoyGameRoomInfo:(BOOL) value_ {
-  hasStCowBoyGameRoomInfo_ = !!value_;
+- (void) setHasStCowBoyGameRoomInfo:(BOOL) _value_ {
+  hasStCowBoyGameRoomInfo_ = !!_value_;
 }
 @synthesize stCowBoyGameRoomInfo;
-- (id) init {
+- (instancetype) init {
   if ((self = [super init])) {
     self.eErrCode = ERROR_CODE_TYPEErrorCodeTypeSuccess;
     self.uuid = 0L;
@@ -9434,10 +9996,10 @@ static SCStandUpCowBoyGameRoomRsp* defaultSCStandUpCowBoyGameRoomRspInstance = n
     defaultSCStandUpCowBoyGameRoomRspInstance = [[SCStandUpCowBoyGameRoomRsp alloc] init];
   }
 }
-+ (SCStandUpCowBoyGameRoomRsp*) defaultInstance {
++ (instancetype) defaultInstance {
   return defaultSCStandUpCowBoyGameRoomRspInstance;
 }
-- (SCStandUpCowBoyGameRoomRsp*) defaultInstance {
+- (instancetype) defaultInstance {
   return defaultSCStandUpCowBoyGameRoomRspInstance;
 }
 - (BOOL) isInitialized {
@@ -9521,7 +10083,7 @@ static SCStandUpCowBoyGameRoomRsp* defaultSCStandUpCowBoyGameRoomRspInstance = n
 }
 - (void) writeDescriptionTo:(NSMutableString*) output withIndent:(NSString*) indent {
   if (self.hasEErrCode) {
-    [output appendFormat:@"%@%@: %d\n", indent, @"eErrCode", self.eErrCode];
+    [output appendFormat:@"%@%@: %@\n", indent, @"eErrCode", NSStringFromERROR_CODE_TYPE(self.eErrCode)];
   }
   if (self.hasUuid) {
     [output appendFormat:@"%@%@: %@\n", indent, @"uuid", [NSNumber numberWithLongLong:self.uuid]];
@@ -9536,6 +10098,23 @@ static SCStandUpCowBoyGameRoomRsp* defaultSCStandUpCowBoyGameRoomRspInstance = n
     [output appendFormat:@"%@}\n", indent];
   }
   [self.unknownFields writeDescriptionTo:output withIndent:indent];
+}
+- (void) storeInDictionary:(NSMutableDictionary *)dictionary {
+  if (self.hasEErrCode) {
+    [dictionary setObject: @(self.eErrCode) forKey: @"eErrCode"];
+  }
+  if (self.hasUuid) {
+    [dictionary setObject: [NSNumber numberWithLongLong:self.uuid] forKey: @"uuid"];
+  }
+  if (self.hasLGameRoomId) {
+    [dictionary setObject: [NSNumber numberWithLongLong:self.lGameRoomId] forKey: @"lGameRoomId"];
+  }
+  if (self.hasStCowBoyGameRoomInfo) {
+   NSMutableDictionary *messageDictionary = [NSMutableDictionary dictionary]; 
+   [self.stCowBoyGameRoomInfo storeInDictionary:messageDictionary];
+   [dictionary setObject:[NSDictionary dictionaryWithDictionary:messageDictionary] forKey:@"stCowBoyGameRoomInfo"];
+  }
+  [self.unknownFields storeInDictionary:dictionary];
 }
 - (BOOL) isEqual:(id)other {
   if (other == self) {
@@ -9576,26 +10155,26 @@ static SCStandUpCowBoyGameRoomRsp* defaultSCStandUpCowBoyGameRoomRspInstance = n
 @end
 
 @interface SCStandUpCowBoyGameRoomRspBuilder()
-@property (strong) SCStandUpCowBoyGameRoomRsp* result;
+@property (strong) SCStandUpCowBoyGameRoomRsp* resultScstandUpCowBoyGameRoomRsp;
 @end
 
 @implementation SCStandUpCowBoyGameRoomRspBuilder
-@synthesize result;
-- (id) init {
+@synthesize resultScstandUpCowBoyGameRoomRsp;
+- (instancetype) init {
   if ((self = [super init])) {
-    self.result = [[SCStandUpCowBoyGameRoomRsp alloc] init];
+    self.resultScstandUpCowBoyGameRoomRsp = [[SCStandUpCowBoyGameRoomRsp alloc] init];
   }
   return self;
 }
 - (PBGeneratedMessage*) internalGetResult {
-  return result;
+  return resultScstandUpCowBoyGameRoomRsp;
 }
 - (SCStandUpCowBoyGameRoomRspBuilder*) clear {
-  self.result = [[SCStandUpCowBoyGameRoomRsp alloc] init];
+  self.resultScstandUpCowBoyGameRoomRsp = [[SCStandUpCowBoyGameRoomRsp alloc] init];
   return self;
 }
 - (SCStandUpCowBoyGameRoomRspBuilder*) clone {
-  return [SCStandUpCowBoyGameRoomRsp builderWithPrototype:result];
+  return [SCStandUpCowBoyGameRoomRsp builderWithPrototype:resultScstandUpCowBoyGameRoomRsp];
 }
 - (SCStandUpCowBoyGameRoomRsp*) defaultInstance {
   return [SCStandUpCowBoyGameRoomRsp defaultInstance];
@@ -9605,8 +10184,8 @@ static SCStandUpCowBoyGameRoomRsp* defaultSCStandUpCowBoyGameRoomRspInstance = n
   return [self buildPartial];
 }
 - (SCStandUpCowBoyGameRoomRsp*) buildPartial {
-  SCStandUpCowBoyGameRoomRsp* returnMe = result;
-  self.result = nil;
+  SCStandUpCowBoyGameRoomRsp* returnMe = resultScstandUpCowBoyGameRoomRsp;
+  self.resultScstandUpCowBoyGameRoomRsp = nil;
   return returnMe;
 }
 - (SCStandUpCowBoyGameRoomRspBuilder*) mergeFrom:(SCStandUpCowBoyGameRoomRsp*) other {
@@ -9676,81 +10255,81 @@ static SCStandUpCowBoyGameRoomRsp* defaultSCStandUpCowBoyGameRoomRspInstance = n
   }
 }
 - (BOOL) hasEErrCode {
-  return result.hasEErrCode;
+  return resultScstandUpCowBoyGameRoomRsp.hasEErrCode;
 }
 - (ERROR_CODE_TYPE) eErrCode {
-  return result.eErrCode;
+  return resultScstandUpCowBoyGameRoomRsp.eErrCode;
 }
 - (SCStandUpCowBoyGameRoomRspBuilder*) setEErrCode:(ERROR_CODE_TYPE) value {
-  result.hasEErrCode = YES;
-  result.eErrCode = value;
+  resultScstandUpCowBoyGameRoomRsp.hasEErrCode = YES;
+  resultScstandUpCowBoyGameRoomRsp.eErrCode = value;
   return self;
 }
 - (SCStandUpCowBoyGameRoomRspBuilder*) clearEErrCode {
-  result.hasEErrCode = NO;
-  result.eErrCode = ERROR_CODE_TYPEErrorCodeTypeSuccess;
+  resultScstandUpCowBoyGameRoomRsp.hasEErrCode = NO;
+  resultScstandUpCowBoyGameRoomRsp.eErrCode = ERROR_CODE_TYPEErrorCodeTypeSuccess;
   return self;
 }
 - (BOOL) hasUuid {
-  return result.hasUuid;
+  return resultScstandUpCowBoyGameRoomRsp.hasUuid;
 }
 - (SInt64) uuid {
-  return result.uuid;
+  return resultScstandUpCowBoyGameRoomRsp.uuid;
 }
 - (SCStandUpCowBoyGameRoomRspBuilder*) setUuid:(SInt64) value {
-  result.hasUuid = YES;
-  result.uuid = value;
+  resultScstandUpCowBoyGameRoomRsp.hasUuid = YES;
+  resultScstandUpCowBoyGameRoomRsp.uuid = value;
   return self;
 }
 - (SCStandUpCowBoyGameRoomRspBuilder*) clearUuid {
-  result.hasUuid = NO;
-  result.uuid = 0L;
+  resultScstandUpCowBoyGameRoomRsp.hasUuid = NO;
+  resultScstandUpCowBoyGameRoomRsp.uuid = 0L;
   return self;
 }
 - (BOOL) hasLGameRoomId {
-  return result.hasLGameRoomId;
+  return resultScstandUpCowBoyGameRoomRsp.hasLGameRoomId;
 }
 - (SInt64) lGameRoomId {
-  return result.lGameRoomId;
+  return resultScstandUpCowBoyGameRoomRsp.lGameRoomId;
 }
 - (SCStandUpCowBoyGameRoomRspBuilder*) setLGameRoomId:(SInt64) value {
-  result.hasLGameRoomId = YES;
-  result.lGameRoomId = value;
+  resultScstandUpCowBoyGameRoomRsp.hasLGameRoomId = YES;
+  resultScstandUpCowBoyGameRoomRsp.lGameRoomId = value;
   return self;
 }
 - (SCStandUpCowBoyGameRoomRspBuilder*) clearLGameRoomId {
-  result.hasLGameRoomId = NO;
-  result.lGameRoomId = 0L;
+  resultScstandUpCowBoyGameRoomRsp.hasLGameRoomId = NO;
+  resultScstandUpCowBoyGameRoomRsp.lGameRoomId = 0L;
   return self;
 }
 - (BOOL) hasStCowBoyGameRoomInfo {
-  return result.hasStCowBoyGameRoomInfo;
+  return resultScstandUpCowBoyGameRoomRsp.hasStCowBoyGameRoomInfo;
 }
 - (CowBoyGameRoomInfo*) stCowBoyGameRoomInfo {
-  return result.stCowBoyGameRoomInfo;
+  return resultScstandUpCowBoyGameRoomRsp.stCowBoyGameRoomInfo;
 }
 - (SCStandUpCowBoyGameRoomRspBuilder*) setStCowBoyGameRoomInfo:(CowBoyGameRoomInfo*) value {
-  result.hasStCowBoyGameRoomInfo = YES;
-  result.stCowBoyGameRoomInfo = value;
+  resultScstandUpCowBoyGameRoomRsp.hasStCowBoyGameRoomInfo = YES;
+  resultScstandUpCowBoyGameRoomRsp.stCowBoyGameRoomInfo = value;
   return self;
 }
 - (SCStandUpCowBoyGameRoomRspBuilder*) setStCowBoyGameRoomInfoBuilder:(CowBoyGameRoomInfoBuilder*) builderForValue {
   return [self setStCowBoyGameRoomInfo:[builderForValue build]];
 }
 - (SCStandUpCowBoyGameRoomRspBuilder*) mergeStCowBoyGameRoomInfo:(CowBoyGameRoomInfo*) value {
-  if (result.hasStCowBoyGameRoomInfo &&
-      result.stCowBoyGameRoomInfo != [CowBoyGameRoomInfo defaultInstance]) {
-    result.stCowBoyGameRoomInfo =
-      [[[CowBoyGameRoomInfo builderWithPrototype:result.stCowBoyGameRoomInfo] mergeFrom:value] buildPartial];
+  if (resultScstandUpCowBoyGameRoomRsp.hasStCowBoyGameRoomInfo &&
+      resultScstandUpCowBoyGameRoomRsp.stCowBoyGameRoomInfo != [CowBoyGameRoomInfo defaultInstance]) {
+    resultScstandUpCowBoyGameRoomRsp.stCowBoyGameRoomInfo =
+      [[[CowBoyGameRoomInfo builderWithPrototype:resultScstandUpCowBoyGameRoomRsp.stCowBoyGameRoomInfo] mergeFrom:value] buildPartial];
   } else {
-    result.stCowBoyGameRoomInfo = value;
+    resultScstandUpCowBoyGameRoomRsp.stCowBoyGameRoomInfo = value;
   }
-  result.hasStCowBoyGameRoomInfo = YES;
+  resultScstandUpCowBoyGameRoomRsp.hasStCowBoyGameRoomInfo = YES;
   return self;
 }
 - (SCStandUpCowBoyGameRoomRspBuilder*) clearStCowBoyGameRoomInfo {
-  result.hasStCowBoyGameRoomInfo = NO;
-  result.stCowBoyGameRoomInfo = [CowBoyGameRoomInfo defaultInstance];
+  resultScstandUpCowBoyGameRoomRsp.hasStCowBoyGameRoomInfo = NO;
+  resultScstandUpCowBoyGameRoomRsp.stCowBoyGameRoomInfo = [CowBoyGameRoomInfo defaultInstance];
   return self;
 }
 @end
@@ -9765,18 +10344,18 @@ static SCStandUpCowBoyGameRoomRsp* defaultSCStandUpCowBoyGameRoomRspInstance = n
 - (BOOL) hasLRoomId {
   return !!hasLRoomId_;
 }
-- (void) setHasLRoomId:(BOOL) value_ {
-  hasLRoomId_ = !!value_;
+- (void) setHasLRoomId:(BOOL) _value_ {
+  hasLRoomId_ = !!_value_;
 }
 @synthesize lRoomId;
 - (BOOL) hasUuid {
   return !!hasUuid_;
 }
-- (void) setHasUuid:(BOOL) value_ {
-  hasUuid_ = !!value_;
+- (void) setHasUuid:(BOOL) _value_ {
+  hasUuid_ = !!_value_;
 }
 @synthesize uuid;
-- (id) init {
+- (instancetype) init {
   if ((self = [super init])) {
     self.lRoomId = 0L;
     self.uuid = 0L;
@@ -9789,10 +10368,10 @@ static CSGetCowBoyGameRoomInfoByRoomID* defaultCSGetCowBoyGameRoomInfoByRoomIDIn
     defaultCSGetCowBoyGameRoomInfoByRoomIDInstance = [[CSGetCowBoyGameRoomInfoByRoomID alloc] init];
   }
 }
-+ (CSGetCowBoyGameRoomInfoByRoomID*) defaultInstance {
++ (instancetype) defaultInstance {
   return defaultCSGetCowBoyGameRoomInfoByRoomIDInstance;
 }
-- (CSGetCowBoyGameRoomInfoByRoomID*) defaultInstance {
+- (instancetype) defaultInstance {
   return defaultCSGetCowBoyGameRoomInfoByRoomIDInstance;
 }
 - (BOOL) isInitialized {
@@ -9866,6 +10445,15 @@ static CSGetCowBoyGameRoomInfoByRoomID* defaultCSGetCowBoyGameRoomInfoByRoomIDIn
   }
   [self.unknownFields writeDescriptionTo:output withIndent:indent];
 }
+- (void) storeInDictionary:(NSMutableDictionary *)dictionary {
+  if (self.hasLRoomId) {
+    [dictionary setObject: [NSNumber numberWithLongLong:self.lRoomId] forKey: @"lRoomId"];
+  }
+  if (self.hasUuid) {
+    [dictionary setObject: [NSNumber numberWithLongLong:self.uuid] forKey: @"uuid"];
+  }
+  [self.unknownFields storeInDictionary:dictionary];
+}
 - (BOOL) isEqual:(id)other {
   if (other == self) {
     return YES;
@@ -9895,26 +10483,26 @@ static CSGetCowBoyGameRoomInfoByRoomID* defaultCSGetCowBoyGameRoomInfoByRoomIDIn
 @end
 
 @interface CSGetCowBoyGameRoomInfoByRoomIDBuilder()
-@property (strong) CSGetCowBoyGameRoomInfoByRoomID* result;
+@property (strong) CSGetCowBoyGameRoomInfoByRoomID* resultCsgetCowBoyGameRoomInfoByRoomId;
 @end
 
 @implementation CSGetCowBoyGameRoomInfoByRoomIDBuilder
-@synthesize result;
-- (id) init {
+@synthesize resultCsgetCowBoyGameRoomInfoByRoomId;
+- (instancetype) init {
   if ((self = [super init])) {
-    self.result = [[CSGetCowBoyGameRoomInfoByRoomID alloc] init];
+    self.resultCsgetCowBoyGameRoomInfoByRoomId = [[CSGetCowBoyGameRoomInfoByRoomID alloc] init];
   }
   return self;
 }
 - (PBGeneratedMessage*) internalGetResult {
-  return result;
+  return resultCsgetCowBoyGameRoomInfoByRoomId;
 }
 - (CSGetCowBoyGameRoomInfoByRoomIDBuilder*) clear {
-  self.result = [[CSGetCowBoyGameRoomInfoByRoomID alloc] init];
+  self.resultCsgetCowBoyGameRoomInfoByRoomId = [[CSGetCowBoyGameRoomInfoByRoomID alloc] init];
   return self;
 }
 - (CSGetCowBoyGameRoomInfoByRoomIDBuilder*) clone {
-  return [CSGetCowBoyGameRoomInfoByRoomID builderWithPrototype:result];
+  return [CSGetCowBoyGameRoomInfoByRoomID builderWithPrototype:resultCsgetCowBoyGameRoomInfoByRoomId];
 }
 - (CSGetCowBoyGameRoomInfoByRoomID*) defaultInstance {
   return [CSGetCowBoyGameRoomInfoByRoomID defaultInstance];
@@ -9924,8 +10512,8 @@ static CSGetCowBoyGameRoomInfoByRoomID* defaultCSGetCowBoyGameRoomInfoByRoomIDIn
   return [self buildPartial];
 }
 - (CSGetCowBoyGameRoomInfoByRoomID*) buildPartial {
-  CSGetCowBoyGameRoomInfoByRoomID* returnMe = result;
-  self.result = nil;
+  CSGetCowBoyGameRoomInfoByRoomID* returnMe = resultCsgetCowBoyGameRoomInfoByRoomId;
+  self.resultCsgetCowBoyGameRoomInfoByRoomId = nil;
   return returnMe;
 }
 - (CSGetCowBoyGameRoomInfoByRoomIDBuilder*) mergeFrom:(CSGetCowBoyGameRoomInfoByRoomID*) other {
@@ -9971,35 +10559,35 @@ static CSGetCowBoyGameRoomInfoByRoomID* defaultCSGetCowBoyGameRoomInfoByRoomIDIn
   }
 }
 - (BOOL) hasLRoomId {
-  return result.hasLRoomId;
+  return resultCsgetCowBoyGameRoomInfoByRoomId.hasLRoomId;
 }
 - (SInt64) lRoomId {
-  return result.lRoomId;
+  return resultCsgetCowBoyGameRoomInfoByRoomId.lRoomId;
 }
 - (CSGetCowBoyGameRoomInfoByRoomIDBuilder*) setLRoomId:(SInt64) value {
-  result.hasLRoomId = YES;
-  result.lRoomId = value;
+  resultCsgetCowBoyGameRoomInfoByRoomId.hasLRoomId = YES;
+  resultCsgetCowBoyGameRoomInfoByRoomId.lRoomId = value;
   return self;
 }
 - (CSGetCowBoyGameRoomInfoByRoomIDBuilder*) clearLRoomId {
-  result.hasLRoomId = NO;
-  result.lRoomId = 0L;
+  resultCsgetCowBoyGameRoomInfoByRoomId.hasLRoomId = NO;
+  resultCsgetCowBoyGameRoomInfoByRoomId.lRoomId = 0L;
   return self;
 }
 - (BOOL) hasUuid {
-  return result.hasUuid;
+  return resultCsgetCowBoyGameRoomInfoByRoomId.hasUuid;
 }
 - (SInt64) uuid {
-  return result.uuid;
+  return resultCsgetCowBoyGameRoomInfoByRoomId.uuid;
 }
 - (CSGetCowBoyGameRoomInfoByRoomIDBuilder*) setUuid:(SInt64) value {
-  result.hasUuid = YES;
-  result.uuid = value;
+  resultCsgetCowBoyGameRoomInfoByRoomId.hasUuid = YES;
+  resultCsgetCowBoyGameRoomInfoByRoomId.uuid = value;
   return self;
 }
 - (CSGetCowBoyGameRoomInfoByRoomIDBuilder*) clearUuid {
-  result.hasUuid = NO;
-  result.uuid = 0L;
+  resultCsgetCowBoyGameRoomInfoByRoomId.hasUuid = NO;
+  resultCsgetCowBoyGameRoomInfoByRoomId.uuid = 0L;
   return self;
 }
 @end
@@ -10015,25 +10603,25 @@ static CSGetCowBoyGameRoomInfoByRoomID* defaultCSGetCowBoyGameRoomInfoByRoomIDIn
 - (BOOL) hasEErrCode {
   return !!hasEErrCode_;
 }
-- (void) setHasEErrCode:(BOOL) value_ {
-  hasEErrCode_ = !!value_;
+- (void) setHasEErrCode:(BOOL) _value_ {
+  hasEErrCode_ = !!_value_;
 }
 @synthesize eErrCode;
 - (BOOL) hasStCowBoyGameRoomInfo {
   return !!hasStCowBoyGameRoomInfo_;
 }
-- (void) setHasStCowBoyGameRoomInfo:(BOOL) value_ {
-  hasStCowBoyGameRoomInfo_ = !!value_;
+- (void) setHasStCowBoyGameRoomInfo:(BOOL) _value_ {
+  hasStCowBoyGameRoomInfo_ = !!_value_;
 }
 @synthesize stCowBoyGameRoomInfo;
 - (BOOL) hasLGameRoomId {
   return !!hasLGameRoomId_;
 }
-- (void) setHasLGameRoomId:(BOOL) value_ {
-  hasLGameRoomId_ = !!value_;
+- (void) setHasLGameRoomId:(BOOL) _value_ {
+  hasLGameRoomId_ = !!_value_;
 }
 @synthesize lGameRoomId;
-- (id) init {
+- (instancetype) init {
   if ((self = [super init])) {
     self.eErrCode = ERROR_CODE_TYPEErrorCodeTypeSuccess;
     self.stCowBoyGameRoomInfo = [CowBoyGameRoomInfo defaultInstance];
@@ -10047,10 +10635,10 @@ static SCGetCowBoyGameRoomInfoByRoomIDRsp* defaultSCGetCowBoyGameRoomInfoByRoomI
     defaultSCGetCowBoyGameRoomInfoByRoomIDRspInstance = [[SCGetCowBoyGameRoomInfoByRoomIDRsp alloc] init];
   }
 }
-+ (SCGetCowBoyGameRoomInfoByRoomIDRsp*) defaultInstance {
++ (instancetype) defaultInstance {
   return defaultSCGetCowBoyGameRoomInfoByRoomIDRspInstance;
 }
-- (SCGetCowBoyGameRoomInfoByRoomIDRsp*) defaultInstance {
+- (instancetype) defaultInstance {
   return defaultSCGetCowBoyGameRoomInfoByRoomIDRspInstance;
 }
 - (BOOL) isInitialized {
@@ -10128,7 +10716,7 @@ static SCGetCowBoyGameRoomInfoByRoomIDRsp* defaultSCGetCowBoyGameRoomInfoByRoomI
 }
 - (void) writeDescriptionTo:(NSMutableString*) output withIndent:(NSString*) indent {
   if (self.hasEErrCode) {
-    [output appendFormat:@"%@%@: %d\n", indent, @"eErrCode", self.eErrCode];
+    [output appendFormat:@"%@%@: %@\n", indent, @"eErrCode", NSStringFromERROR_CODE_TYPE(self.eErrCode)];
   }
   if (self.hasStCowBoyGameRoomInfo) {
     [output appendFormat:@"%@%@ {\n", indent, @"stCowBoyGameRoomInfo"];
@@ -10140,6 +10728,20 @@ static SCGetCowBoyGameRoomInfoByRoomIDRsp* defaultSCGetCowBoyGameRoomInfoByRoomI
     [output appendFormat:@"%@%@: %@\n", indent, @"lGameRoomId", [NSNumber numberWithLongLong:self.lGameRoomId]];
   }
   [self.unknownFields writeDescriptionTo:output withIndent:indent];
+}
+- (void) storeInDictionary:(NSMutableDictionary *)dictionary {
+  if (self.hasEErrCode) {
+    [dictionary setObject: @(self.eErrCode) forKey: @"eErrCode"];
+  }
+  if (self.hasStCowBoyGameRoomInfo) {
+   NSMutableDictionary *messageDictionary = [NSMutableDictionary dictionary]; 
+   [self.stCowBoyGameRoomInfo storeInDictionary:messageDictionary];
+   [dictionary setObject:[NSDictionary dictionaryWithDictionary:messageDictionary] forKey:@"stCowBoyGameRoomInfo"];
+  }
+  if (self.hasLGameRoomId) {
+    [dictionary setObject: [NSNumber numberWithLongLong:self.lGameRoomId] forKey: @"lGameRoomId"];
+  }
+  [self.unknownFields storeInDictionary:dictionary];
 }
 - (BOOL) isEqual:(id)other {
   if (other == self) {
@@ -10175,26 +10777,26 @@ static SCGetCowBoyGameRoomInfoByRoomIDRsp* defaultSCGetCowBoyGameRoomInfoByRoomI
 @end
 
 @interface SCGetCowBoyGameRoomInfoByRoomIDRspBuilder()
-@property (strong) SCGetCowBoyGameRoomInfoByRoomIDRsp* result;
+@property (strong) SCGetCowBoyGameRoomInfoByRoomIDRsp* resultScgetCowBoyGameRoomInfoByRoomIdrsp;
 @end
 
 @implementation SCGetCowBoyGameRoomInfoByRoomIDRspBuilder
-@synthesize result;
-- (id) init {
+@synthesize resultScgetCowBoyGameRoomInfoByRoomIdrsp;
+- (instancetype) init {
   if ((self = [super init])) {
-    self.result = [[SCGetCowBoyGameRoomInfoByRoomIDRsp alloc] init];
+    self.resultScgetCowBoyGameRoomInfoByRoomIdrsp = [[SCGetCowBoyGameRoomInfoByRoomIDRsp alloc] init];
   }
   return self;
 }
 - (PBGeneratedMessage*) internalGetResult {
-  return result;
+  return resultScgetCowBoyGameRoomInfoByRoomIdrsp;
 }
 - (SCGetCowBoyGameRoomInfoByRoomIDRspBuilder*) clear {
-  self.result = [[SCGetCowBoyGameRoomInfoByRoomIDRsp alloc] init];
+  self.resultScgetCowBoyGameRoomInfoByRoomIdrsp = [[SCGetCowBoyGameRoomInfoByRoomIDRsp alloc] init];
   return self;
 }
 - (SCGetCowBoyGameRoomInfoByRoomIDRspBuilder*) clone {
-  return [SCGetCowBoyGameRoomInfoByRoomIDRsp builderWithPrototype:result];
+  return [SCGetCowBoyGameRoomInfoByRoomIDRsp builderWithPrototype:resultScgetCowBoyGameRoomInfoByRoomIdrsp];
 }
 - (SCGetCowBoyGameRoomInfoByRoomIDRsp*) defaultInstance {
   return [SCGetCowBoyGameRoomInfoByRoomIDRsp defaultInstance];
@@ -10204,8 +10806,8 @@ static SCGetCowBoyGameRoomInfoByRoomIDRsp* defaultSCGetCowBoyGameRoomInfoByRoomI
   return [self buildPartial];
 }
 - (SCGetCowBoyGameRoomInfoByRoomIDRsp*) buildPartial {
-  SCGetCowBoyGameRoomInfoByRoomIDRsp* returnMe = result;
-  self.result = nil;
+  SCGetCowBoyGameRoomInfoByRoomIDRsp* returnMe = resultScgetCowBoyGameRoomInfoByRoomIdrsp;
+  self.resultScgetCowBoyGameRoomInfoByRoomIdrsp = nil;
   return returnMe;
 }
 - (SCGetCowBoyGameRoomInfoByRoomIDRspBuilder*) mergeFrom:(SCGetCowBoyGameRoomInfoByRoomIDRsp*) other {
@@ -10268,65 +10870,65 @@ static SCGetCowBoyGameRoomInfoByRoomIDRsp* defaultSCGetCowBoyGameRoomInfoByRoomI
   }
 }
 - (BOOL) hasEErrCode {
-  return result.hasEErrCode;
+  return resultScgetCowBoyGameRoomInfoByRoomIdrsp.hasEErrCode;
 }
 - (ERROR_CODE_TYPE) eErrCode {
-  return result.eErrCode;
+  return resultScgetCowBoyGameRoomInfoByRoomIdrsp.eErrCode;
 }
 - (SCGetCowBoyGameRoomInfoByRoomIDRspBuilder*) setEErrCode:(ERROR_CODE_TYPE) value {
-  result.hasEErrCode = YES;
-  result.eErrCode = value;
+  resultScgetCowBoyGameRoomInfoByRoomIdrsp.hasEErrCode = YES;
+  resultScgetCowBoyGameRoomInfoByRoomIdrsp.eErrCode = value;
   return self;
 }
 - (SCGetCowBoyGameRoomInfoByRoomIDRspBuilder*) clearEErrCode {
-  result.hasEErrCode = NO;
-  result.eErrCode = ERROR_CODE_TYPEErrorCodeTypeSuccess;
+  resultScgetCowBoyGameRoomInfoByRoomIdrsp.hasEErrCode = NO;
+  resultScgetCowBoyGameRoomInfoByRoomIdrsp.eErrCode = ERROR_CODE_TYPEErrorCodeTypeSuccess;
   return self;
 }
 - (BOOL) hasStCowBoyGameRoomInfo {
-  return result.hasStCowBoyGameRoomInfo;
+  return resultScgetCowBoyGameRoomInfoByRoomIdrsp.hasStCowBoyGameRoomInfo;
 }
 - (CowBoyGameRoomInfo*) stCowBoyGameRoomInfo {
-  return result.stCowBoyGameRoomInfo;
+  return resultScgetCowBoyGameRoomInfoByRoomIdrsp.stCowBoyGameRoomInfo;
 }
 - (SCGetCowBoyGameRoomInfoByRoomIDRspBuilder*) setStCowBoyGameRoomInfo:(CowBoyGameRoomInfo*) value {
-  result.hasStCowBoyGameRoomInfo = YES;
-  result.stCowBoyGameRoomInfo = value;
+  resultScgetCowBoyGameRoomInfoByRoomIdrsp.hasStCowBoyGameRoomInfo = YES;
+  resultScgetCowBoyGameRoomInfoByRoomIdrsp.stCowBoyGameRoomInfo = value;
   return self;
 }
 - (SCGetCowBoyGameRoomInfoByRoomIDRspBuilder*) setStCowBoyGameRoomInfoBuilder:(CowBoyGameRoomInfoBuilder*) builderForValue {
   return [self setStCowBoyGameRoomInfo:[builderForValue build]];
 }
 - (SCGetCowBoyGameRoomInfoByRoomIDRspBuilder*) mergeStCowBoyGameRoomInfo:(CowBoyGameRoomInfo*) value {
-  if (result.hasStCowBoyGameRoomInfo &&
-      result.stCowBoyGameRoomInfo != [CowBoyGameRoomInfo defaultInstance]) {
-    result.stCowBoyGameRoomInfo =
-      [[[CowBoyGameRoomInfo builderWithPrototype:result.stCowBoyGameRoomInfo] mergeFrom:value] buildPartial];
+  if (resultScgetCowBoyGameRoomInfoByRoomIdrsp.hasStCowBoyGameRoomInfo &&
+      resultScgetCowBoyGameRoomInfoByRoomIdrsp.stCowBoyGameRoomInfo != [CowBoyGameRoomInfo defaultInstance]) {
+    resultScgetCowBoyGameRoomInfoByRoomIdrsp.stCowBoyGameRoomInfo =
+      [[[CowBoyGameRoomInfo builderWithPrototype:resultScgetCowBoyGameRoomInfoByRoomIdrsp.stCowBoyGameRoomInfo] mergeFrom:value] buildPartial];
   } else {
-    result.stCowBoyGameRoomInfo = value;
+    resultScgetCowBoyGameRoomInfoByRoomIdrsp.stCowBoyGameRoomInfo = value;
   }
-  result.hasStCowBoyGameRoomInfo = YES;
+  resultScgetCowBoyGameRoomInfoByRoomIdrsp.hasStCowBoyGameRoomInfo = YES;
   return self;
 }
 - (SCGetCowBoyGameRoomInfoByRoomIDRspBuilder*) clearStCowBoyGameRoomInfo {
-  result.hasStCowBoyGameRoomInfo = NO;
-  result.stCowBoyGameRoomInfo = [CowBoyGameRoomInfo defaultInstance];
+  resultScgetCowBoyGameRoomInfoByRoomIdrsp.hasStCowBoyGameRoomInfo = NO;
+  resultScgetCowBoyGameRoomInfoByRoomIdrsp.stCowBoyGameRoomInfo = [CowBoyGameRoomInfo defaultInstance];
   return self;
 }
 - (BOOL) hasLGameRoomId {
-  return result.hasLGameRoomId;
+  return resultScgetCowBoyGameRoomInfoByRoomIdrsp.hasLGameRoomId;
 }
 - (SInt64) lGameRoomId {
-  return result.lGameRoomId;
+  return resultScgetCowBoyGameRoomInfoByRoomIdrsp.lGameRoomId;
 }
 - (SCGetCowBoyGameRoomInfoByRoomIDRspBuilder*) setLGameRoomId:(SInt64) value {
-  result.hasLGameRoomId = YES;
-  result.lGameRoomId = value;
+  resultScgetCowBoyGameRoomInfoByRoomIdrsp.hasLGameRoomId = YES;
+  resultScgetCowBoyGameRoomInfoByRoomIdrsp.lGameRoomId = value;
   return self;
 }
 - (SCGetCowBoyGameRoomInfoByRoomIDRspBuilder*) clearLGameRoomId {
-  result.hasLGameRoomId = NO;
-  result.lGameRoomId = 0L;
+  resultScgetCowBoyGameRoomInfoByRoomIdrsp.hasLGameRoomId = NO;
+  resultScgetCowBoyGameRoomInfoByRoomIdrsp.lGameRoomId = 0L;
   return self;
 }
 @end
@@ -10343,11 +10945,11 @@ static SCGetCowBoyGameRoomInfoByRoomIDRsp* defaultSCGetCowBoyGameRoomInfoByRoomI
 - (BOOL) hasStCowBoyGameRoomInfo {
   return !!hasStCowBoyGameRoomInfo_;
 }
-- (void) setHasStCowBoyGameRoomInfo:(BOOL) value_ {
-  hasStCowBoyGameRoomInfo_ = !!value_;
+- (void) setHasStCowBoyGameRoomInfo:(BOOL) _value_ {
+  hasStCowBoyGameRoomInfo_ = !!_value_;
 }
 @synthesize stCowBoyGameRoomInfo;
-- (id) init {
+- (instancetype) init {
   if ((self = [super init])) {
     self.stCowBoyGameRoomInfo = [CowBoyGameRoomInfo defaultInstance];
   }
@@ -10359,10 +10961,10 @@ static SCCowBoyGameRoomStateChange* defaultSCCowBoyGameRoomStateChangeInstance =
     defaultSCCowBoyGameRoomStateChangeInstance = [[SCCowBoyGameRoomStateChange alloc] init];
   }
 }
-+ (SCCowBoyGameRoomStateChange*) defaultInstance {
++ (instancetype) defaultInstance {
   return defaultSCCowBoyGameRoomStateChangeInstance;
 }
-- (SCCowBoyGameRoomStateChange*) defaultInstance {
+- (instancetype) defaultInstance {
   return defaultSCCowBoyGameRoomStateChangeInstance;
 }
 - (PBArray *)vUuid {
@@ -10459,6 +11061,20 @@ static SCCowBoyGameRoomStateChange* defaultSCCowBoyGameRoomStateChangeInstance =
   }
   [self.unknownFields writeDescriptionTo:output withIndent:indent];
 }
+- (void) storeInDictionary:(NSMutableDictionary *)dictionary {
+  NSMutableArray * vUuidArrayArray = [NSMutableArray new];
+  NSUInteger vUuidArrayCount=self.vUuidArray.count;
+  for(int i=0;i<vUuidArrayCount;i++){
+    [vUuidArrayArray addObject: @([self.vUuidArray int64AtIndex:i])];
+  }
+  [dictionary setObject: vUuidArrayArray forKey: @"vUuid"];
+  if (self.hasStCowBoyGameRoomInfo) {
+   NSMutableDictionary *messageDictionary = [NSMutableDictionary dictionary]; 
+   [self.stCowBoyGameRoomInfo storeInDictionary:messageDictionary];
+   [dictionary setObject:[NSDictionary dictionaryWithDictionary:messageDictionary] forKey:@"stCowBoyGameRoomInfo"];
+  }
+  [self.unknownFields storeInDictionary:dictionary];
+}
 - (BOOL) isEqual:(id)other {
   if (other == self) {
     return YES;
@@ -10475,7 +11091,7 @@ static SCCowBoyGameRoomStateChange* defaultSCCowBoyGameRoomStateChangeInstance =
 }
 - (NSUInteger) hash {
   __block NSUInteger hashCode = 7;
-  [self.vUuidArray enumerateObjectsUsingBlock:^(id obj, NSUInteger idx, BOOL *stop) {
+  [self.vUuidArray enumerateObjectsUsingBlock:^(NSNumber *obj, NSUInteger idx, BOOL *stop) {
     hashCode = hashCode * 31 + [obj longValue];
   }];
   if (self.hasStCowBoyGameRoomInfo) {
@@ -10487,26 +11103,26 @@ static SCCowBoyGameRoomStateChange* defaultSCCowBoyGameRoomStateChangeInstance =
 @end
 
 @interface SCCowBoyGameRoomStateChangeBuilder()
-@property (strong) SCCowBoyGameRoomStateChange* result;
+@property (strong) SCCowBoyGameRoomStateChange* resultSccowBoyGameRoomStateChange;
 @end
 
 @implementation SCCowBoyGameRoomStateChangeBuilder
-@synthesize result;
-- (id) init {
+@synthesize resultSccowBoyGameRoomStateChange;
+- (instancetype) init {
   if ((self = [super init])) {
-    self.result = [[SCCowBoyGameRoomStateChange alloc] init];
+    self.resultSccowBoyGameRoomStateChange = [[SCCowBoyGameRoomStateChange alloc] init];
   }
   return self;
 }
 - (PBGeneratedMessage*) internalGetResult {
-  return result;
+  return resultSccowBoyGameRoomStateChange;
 }
 - (SCCowBoyGameRoomStateChangeBuilder*) clear {
-  self.result = [[SCCowBoyGameRoomStateChange alloc] init];
+  self.resultSccowBoyGameRoomStateChange = [[SCCowBoyGameRoomStateChange alloc] init];
   return self;
 }
 - (SCCowBoyGameRoomStateChangeBuilder*) clone {
-  return [SCCowBoyGameRoomStateChange builderWithPrototype:result];
+  return [SCCowBoyGameRoomStateChange builderWithPrototype:resultSccowBoyGameRoomStateChange];
 }
 - (SCCowBoyGameRoomStateChange*) defaultInstance {
   return [SCCowBoyGameRoomStateChange defaultInstance];
@@ -10516,8 +11132,8 @@ static SCCowBoyGameRoomStateChange* defaultSCCowBoyGameRoomStateChangeInstance =
   return [self buildPartial];
 }
 - (SCCowBoyGameRoomStateChange*) buildPartial {
-  SCCowBoyGameRoomStateChange* returnMe = result;
-  self.result = nil;
+  SCCowBoyGameRoomStateChange* returnMe = resultSccowBoyGameRoomStateChange;
+  self.resultSccowBoyGameRoomStateChange = nil;
   return returnMe;
 }
 - (SCCowBoyGameRoomStateChangeBuilder*) mergeFrom:(SCCowBoyGameRoomStateChange*) other {
@@ -10525,10 +11141,10 @@ static SCCowBoyGameRoomStateChange* defaultSCCowBoyGameRoomStateChangeInstance =
     return self;
   }
   if (other.vUuidArray.count > 0) {
-    if (result.vUuidArray == nil) {
-      result.vUuidArray = [other.vUuidArray copy];
+    if (resultSccowBoyGameRoomStateChange.vUuidArray == nil) {
+      resultSccowBoyGameRoomStateChange.vUuidArray = [other.vUuidArray copy];
     } else {
-      [result.vUuidArray appendArray:other.vUuidArray];
+      [resultSccowBoyGameRoomStateChange.vUuidArray appendArray:other.vUuidArray];
     }
   }
   if (other.hasStCowBoyGameRoomInfo) {
@@ -10572,58 +11188,58 @@ static SCCowBoyGameRoomStateChange* defaultSCCowBoyGameRoomStateChangeInstance =
   }
 }
 - (PBAppendableArray *)vUuid {
-  return result.vUuidArray;
+  return resultSccowBoyGameRoomStateChange.vUuidArray;
 }
 - (SInt64)vUuidAtIndex:(NSUInteger)index {
-  return [result vUuidAtIndex:index];
+  return [resultSccowBoyGameRoomStateChange vUuidAtIndex:index];
 }
 - (SCCowBoyGameRoomStateChangeBuilder *)addVUuid:(SInt64)value {
-  if (result.vUuidArray == nil) {
-    result.vUuidArray = [PBAppendableArray arrayWithValueType:PBArrayValueTypeInt64];
+  if (resultSccowBoyGameRoomStateChange.vUuidArray == nil) {
+    resultSccowBoyGameRoomStateChange.vUuidArray = [PBAppendableArray arrayWithValueType:PBArrayValueTypeInt64];
   }
-  [result.vUuidArray addInt64:value];
+  [resultSccowBoyGameRoomStateChange.vUuidArray addInt64:value];
   return self;
 }
 - (SCCowBoyGameRoomStateChangeBuilder *)setVUuidArray:(NSArray *)array {
-  result.vUuidArray = [PBAppendableArray arrayWithArray:array valueType:PBArrayValueTypeInt64];
+  resultSccowBoyGameRoomStateChange.vUuidArray = [PBAppendableArray arrayWithArray:array valueType:PBArrayValueTypeInt64];
   return self;
 }
 - (SCCowBoyGameRoomStateChangeBuilder *)setVUuidValues:(const SInt64 *)values count:(NSUInteger)count {
-  result.vUuidArray = [PBAppendableArray arrayWithValues:values count:count valueType:PBArrayValueTypeInt64];
+  resultSccowBoyGameRoomStateChange.vUuidArray = [PBAppendableArray arrayWithValues:values count:count valueType:PBArrayValueTypeInt64];
   return self;
 }
 - (SCCowBoyGameRoomStateChangeBuilder *)clearVUuid {
-  result.vUuidArray = nil;
+  resultSccowBoyGameRoomStateChange.vUuidArray = nil;
   return self;
 }
 - (BOOL) hasStCowBoyGameRoomInfo {
-  return result.hasStCowBoyGameRoomInfo;
+  return resultSccowBoyGameRoomStateChange.hasStCowBoyGameRoomInfo;
 }
 - (CowBoyGameRoomInfo*) stCowBoyGameRoomInfo {
-  return result.stCowBoyGameRoomInfo;
+  return resultSccowBoyGameRoomStateChange.stCowBoyGameRoomInfo;
 }
 - (SCCowBoyGameRoomStateChangeBuilder*) setStCowBoyGameRoomInfo:(CowBoyGameRoomInfo*) value {
-  result.hasStCowBoyGameRoomInfo = YES;
-  result.stCowBoyGameRoomInfo = value;
+  resultSccowBoyGameRoomStateChange.hasStCowBoyGameRoomInfo = YES;
+  resultSccowBoyGameRoomStateChange.stCowBoyGameRoomInfo = value;
   return self;
 }
 - (SCCowBoyGameRoomStateChangeBuilder*) setStCowBoyGameRoomInfoBuilder:(CowBoyGameRoomInfoBuilder*) builderForValue {
   return [self setStCowBoyGameRoomInfo:[builderForValue build]];
 }
 - (SCCowBoyGameRoomStateChangeBuilder*) mergeStCowBoyGameRoomInfo:(CowBoyGameRoomInfo*) value {
-  if (result.hasStCowBoyGameRoomInfo &&
-      result.stCowBoyGameRoomInfo != [CowBoyGameRoomInfo defaultInstance]) {
-    result.stCowBoyGameRoomInfo =
-      [[[CowBoyGameRoomInfo builderWithPrototype:result.stCowBoyGameRoomInfo] mergeFrom:value] buildPartial];
+  if (resultSccowBoyGameRoomStateChange.hasStCowBoyGameRoomInfo &&
+      resultSccowBoyGameRoomStateChange.stCowBoyGameRoomInfo != [CowBoyGameRoomInfo defaultInstance]) {
+    resultSccowBoyGameRoomStateChange.stCowBoyGameRoomInfo =
+      [[[CowBoyGameRoomInfo builderWithPrototype:resultSccowBoyGameRoomStateChange.stCowBoyGameRoomInfo] mergeFrom:value] buildPartial];
   } else {
-    result.stCowBoyGameRoomInfo = value;
+    resultSccowBoyGameRoomStateChange.stCowBoyGameRoomInfo = value;
   }
-  result.hasStCowBoyGameRoomInfo = YES;
+  resultSccowBoyGameRoomStateChange.hasStCowBoyGameRoomInfo = YES;
   return self;
 }
 - (SCCowBoyGameRoomStateChangeBuilder*) clearStCowBoyGameRoomInfo {
-  result.hasStCowBoyGameRoomInfo = NO;
-  result.stCowBoyGameRoomInfo = [CowBoyGameRoomInfo defaultInstance];
+  resultSccowBoyGameRoomStateChange.hasStCowBoyGameRoomInfo = NO;
+  resultSccowBoyGameRoomStateChange.stCowBoyGameRoomInfo = [CowBoyGameRoomInfo defaultInstance];
   return self;
 }
 @end
@@ -10637,11 +11253,11 @@ static SCCowBoyGameRoomStateChange* defaultSCCowBoyGameRoomStateChangeInstance =
 - (BOOL) hasUuid {
   return !!hasUuid_;
 }
-- (void) setHasUuid:(BOOL) value_ {
-  hasUuid_ = !!value_;
+- (void) setHasUuid:(BOOL) _value_ {
+  hasUuid_ = !!_value_;
 }
 @synthesize uuid;
-- (id) init {
+- (instancetype) init {
   if ((self = [super init])) {
     self.uuid = 0L;
   }
@@ -10653,10 +11269,10 @@ static CSCowGameRoomStateChangeRsp* defaultCSCowGameRoomStateChangeRspInstance =
     defaultCSCowGameRoomStateChangeRspInstance = [[CSCowGameRoomStateChangeRsp alloc] init];
   }
 }
-+ (CSCowGameRoomStateChangeRsp*) defaultInstance {
++ (instancetype) defaultInstance {
   return defaultCSCowGameRoomStateChangeRspInstance;
 }
-- (CSCowGameRoomStateChangeRsp*) defaultInstance {
+- (instancetype) defaultInstance {
   return defaultCSCowGameRoomStateChangeRspInstance;
 }
 - (BOOL) isInitialized {
@@ -10718,6 +11334,12 @@ static CSCowGameRoomStateChangeRsp* defaultCSCowGameRoomStateChangeRspInstance =
   }
   [self.unknownFields writeDescriptionTo:output withIndent:indent];
 }
+- (void) storeInDictionary:(NSMutableDictionary *)dictionary {
+  if (self.hasUuid) {
+    [dictionary setObject: [NSNumber numberWithLongLong:self.uuid] forKey: @"uuid"];
+  }
+  [self.unknownFields storeInDictionary:dictionary];
+}
 - (BOOL) isEqual:(id)other {
   if (other == self) {
     return YES;
@@ -10742,26 +11364,26 @@ static CSCowGameRoomStateChangeRsp* defaultCSCowGameRoomStateChangeRspInstance =
 @end
 
 @interface CSCowGameRoomStateChangeRspBuilder()
-@property (strong) CSCowGameRoomStateChangeRsp* result;
+@property (strong) CSCowGameRoomStateChangeRsp* resultCscowGameRoomStateChangeRsp;
 @end
 
 @implementation CSCowGameRoomStateChangeRspBuilder
-@synthesize result;
-- (id) init {
+@synthesize resultCscowGameRoomStateChangeRsp;
+- (instancetype) init {
   if ((self = [super init])) {
-    self.result = [[CSCowGameRoomStateChangeRsp alloc] init];
+    self.resultCscowGameRoomStateChangeRsp = [[CSCowGameRoomStateChangeRsp alloc] init];
   }
   return self;
 }
 - (PBGeneratedMessage*) internalGetResult {
-  return result;
+  return resultCscowGameRoomStateChangeRsp;
 }
 - (CSCowGameRoomStateChangeRspBuilder*) clear {
-  self.result = [[CSCowGameRoomStateChangeRsp alloc] init];
+  self.resultCscowGameRoomStateChangeRsp = [[CSCowGameRoomStateChangeRsp alloc] init];
   return self;
 }
 - (CSCowGameRoomStateChangeRspBuilder*) clone {
-  return [CSCowGameRoomStateChangeRsp builderWithPrototype:result];
+  return [CSCowGameRoomStateChangeRsp builderWithPrototype:resultCscowGameRoomStateChangeRsp];
 }
 - (CSCowGameRoomStateChangeRsp*) defaultInstance {
   return [CSCowGameRoomStateChangeRsp defaultInstance];
@@ -10771,8 +11393,8 @@ static CSCowGameRoomStateChangeRsp* defaultCSCowGameRoomStateChangeRspInstance =
   return [self buildPartial];
 }
 - (CSCowGameRoomStateChangeRsp*) buildPartial {
-  CSCowGameRoomStateChangeRsp* returnMe = result;
-  self.result = nil;
+  CSCowGameRoomStateChangeRsp* returnMe = resultCscowGameRoomStateChangeRsp;
+  self.resultCscowGameRoomStateChangeRsp = nil;
   return returnMe;
 }
 - (CSCowGameRoomStateChangeRspBuilder*) mergeFrom:(CSCowGameRoomStateChangeRsp*) other {
@@ -10811,32 +11433,32 @@ static CSCowGameRoomStateChangeRsp* defaultCSCowGameRoomStateChangeRspInstance =
   }
 }
 - (BOOL) hasUuid {
-  return result.hasUuid;
+  return resultCscowGameRoomStateChangeRsp.hasUuid;
 }
 - (SInt64) uuid {
-  return result.uuid;
+  return resultCscowGameRoomStateChangeRsp.uuid;
 }
 - (CSCowGameRoomStateChangeRspBuilder*) setUuid:(SInt64) value {
-  result.hasUuid = YES;
-  result.uuid = value;
+  resultCscowGameRoomStateChangeRsp.hasUuid = YES;
+  resultCscowGameRoomStateChangeRsp.uuid = value;
   return self;
 }
 - (CSCowGameRoomStateChangeRspBuilder*) clearUuid {
-  result.hasUuid = NO;
-  result.uuid = 0L;
+  resultCscowGameRoomStateChangeRsp.hasUuid = NO;
+  resultCscowGameRoomStateChangeRsp.uuid = 0L;
   return self;
 }
 @end
 
 @interface SCSystemCowBoyGameRoomMsg ()
-@property (strong) NSMutableArray * vMsgsArray;
+@property (strong) NSMutableArray<CowBoyGameRoomPushMsg*> * vMsgsArray;
 @end
 
 @implementation SCSystemCowBoyGameRoomMsg
 
 @synthesize vMsgsArray;
 @dynamic vMsgs;
-- (id) init {
+- (instancetype) init {
   if ((self = [super init])) {
   }
   return self;
@@ -10847,13 +11469,13 @@ static SCSystemCowBoyGameRoomMsg* defaultSCSystemCowBoyGameRoomMsgInstance = nil
     defaultSCSystemCowBoyGameRoomMsgInstance = [[SCSystemCowBoyGameRoomMsg alloc] init];
   }
 }
-+ (SCSystemCowBoyGameRoomMsg*) defaultInstance {
++ (instancetype) defaultInstance {
   return defaultSCSystemCowBoyGameRoomMsgInstance;
 }
-- (SCSystemCowBoyGameRoomMsg*) defaultInstance {
+- (instancetype) defaultInstance {
   return defaultSCSystemCowBoyGameRoomMsgInstance;
 }
-- (NSArray *)vMsgs {
+- (NSArray<CowBoyGameRoomPushMsg*> *)vMsgs {
   return vMsgsArray;
 }
 - (CowBoyGameRoomPushMsg*)vMsgsAtIndex:(NSUInteger)index {
@@ -10929,6 +11551,14 @@ static SCSystemCowBoyGameRoomMsg* defaultSCSystemCowBoyGameRoomMsgInstance = nil
   }];
   [self.unknownFields writeDescriptionTo:output withIndent:indent];
 }
+- (void) storeInDictionary:(NSMutableDictionary *)dictionary {
+  for (CowBoyGameRoomPushMsg* element in self.vMsgsArray) {
+    NSMutableDictionary *elementDictionary = [NSMutableDictionary dictionary];
+    [element storeInDictionary:elementDictionary];
+    [dictionary setObject:[NSDictionary dictionaryWithDictionary:elementDictionary] forKey:@"vMsgs"];
+  }
+  [self.unknownFields storeInDictionary:dictionary];
+}
 - (BOOL) isEqual:(id)other {
   if (other == self) {
     return YES;
@@ -10952,26 +11582,26 @@ static SCSystemCowBoyGameRoomMsg* defaultSCSystemCowBoyGameRoomMsgInstance = nil
 @end
 
 @interface SCSystemCowBoyGameRoomMsgBuilder()
-@property (strong) SCSystemCowBoyGameRoomMsg* result;
+@property (strong) SCSystemCowBoyGameRoomMsg* resultScsystemCowBoyGameRoomMsg;
 @end
 
 @implementation SCSystemCowBoyGameRoomMsgBuilder
-@synthesize result;
-- (id) init {
+@synthesize resultScsystemCowBoyGameRoomMsg;
+- (instancetype) init {
   if ((self = [super init])) {
-    self.result = [[SCSystemCowBoyGameRoomMsg alloc] init];
+    self.resultScsystemCowBoyGameRoomMsg = [[SCSystemCowBoyGameRoomMsg alloc] init];
   }
   return self;
 }
 - (PBGeneratedMessage*) internalGetResult {
-  return result;
+  return resultScsystemCowBoyGameRoomMsg;
 }
 - (SCSystemCowBoyGameRoomMsgBuilder*) clear {
-  self.result = [[SCSystemCowBoyGameRoomMsg alloc] init];
+  self.resultScsystemCowBoyGameRoomMsg = [[SCSystemCowBoyGameRoomMsg alloc] init];
   return self;
 }
 - (SCSystemCowBoyGameRoomMsgBuilder*) clone {
-  return [SCSystemCowBoyGameRoomMsg builderWithPrototype:result];
+  return [SCSystemCowBoyGameRoomMsg builderWithPrototype:resultScsystemCowBoyGameRoomMsg];
 }
 - (SCSystemCowBoyGameRoomMsg*) defaultInstance {
   return [SCSystemCowBoyGameRoomMsg defaultInstance];
@@ -10981,8 +11611,8 @@ static SCSystemCowBoyGameRoomMsg* defaultSCSystemCowBoyGameRoomMsgInstance = nil
   return [self buildPartial];
 }
 - (SCSystemCowBoyGameRoomMsg*) buildPartial {
-  SCSystemCowBoyGameRoomMsg* returnMe = result;
-  self.result = nil;
+  SCSystemCowBoyGameRoomMsg* returnMe = resultScsystemCowBoyGameRoomMsg;
+  self.resultScsystemCowBoyGameRoomMsg = nil;
   return returnMe;
 }
 - (SCSystemCowBoyGameRoomMsgBuilder*) mergeFrom:(SCSystemCowBoyGameRoomMsg*) other {
@@ -10990,10 +11620,10 @@ static SCSystemCowBoyGameRoomMsg* defaultSCSystemCowBoyGameRoomMsgInstance = nil
     return self;
   }
   if (other.vMsgsArray.count > 0) {
-    if (result.vMsgsArray == nil) {
-      result.vMsgsArray = [[NSMutableArray alloc] initWithArray:other.vMsgsArray];
+    if (resultScsystemCowBoyGameRoomMsg.vMsgsArray == nil) {
+      resultScsystemCowBoyGameRoomMsg.vMsgsArray = [[NSMutableArray alloc] initWithArray:other.vMsgsArray];
     } else {
-      [result.vMsgsArray addObjectsFromArray:other.vMsgsArray];
+      [resultScsystemCowBoyGameRoomMsg.vMsgsArray addObjectsFromArray:other.vMsgsArray];
     }
   }
   [self mergeUnknownFields:other.unknownFields];
@@ -11026,25 +11656,25 @@ static SCSystemCowBoyGameRoomMsg* defaultSCSystemCowBoyGameRoomMsgInstance = nil
     }
   }
 }
-- (NSMutableArray *)vMsgs {
-  return result.vMsgsArray;
+- (NSMutableArray<CowBoyGameRoomPushMsg*> *)vMsgs {
+  return resultScsystemCowBoyGameRoomMsg.vMsgsArray;
 }
 - (CowBoyGameRoomPushMsg*)vMsgsAtIndex:(NSUInteger)index {
-  return [result vMsgsAtIndex:index];
+  return [resultScsystemCowBoyGameRoomMsg vMsgsAtIndex:index];
 }
 - (SCSystemCowBoyGameRoomMsgBuilder *)addVMsgs:(CowBoyGameRoomPushMsg*)value {
-  if (result.vMsgsArray == nil) {
-    result.vMsgsArray = [[NSMutableArray alloc]init];
+  if (resultScsystemCowBoyGameRoomMsg.vMsgsArray == nil) {
+    resultScsystemCowBoyGameRoomMsg.vMsgsArray = [[NSMutableArray alloc]init];
   }
-  [result.vMsgsArray addObject:value];
+  [resultScsystemCowBoyGameRoomMsg.vMsgsArray addObject:value];
   return self;
 }
-- (SCSystemCowBoyGameRoomMsgBuilder *)setVMsgsArray:(NSArray *)array {
-  result.vMsgsArray = [[NSMutableArray alloc]initWithArray:array];
+- (SCSystemCowBoyGameRoomMsgBuilder *)setVMsgsArray:(NSArray<CowBoyGameRoomPushMsg*> *)array {
+  resultScsystemCowBoyGameRoomMsg.vMsgsArray = [[NSMutableArray alloc]initWithArray:array];
   return self;
 }
 - (SCSystemCowBoyGameRoomMsgBuilder *)clearVMsgs {
-  result.vMsgsArray = nil;
+  resultScsystemCowBoyGameRoomMsg.vMsgsArray = nil;
   return self;
 }
 @end
@@ -11059,13 +11689,13 @@ static SCSystemCowBoyGameRoomMsg* defaultSCSystemCowBoyGameRoomMsgInstance = nil
 - (BOOL) hasUuid {
   return !!hasUuid_;
 }
-- (void) setHasUuid:(BOOL) value_ {
-  hasUuid_ = !!value_;
+- (void) setHasUuid:(BOOL) _value_ {
+  hasUuid_ = !!_value_;
 }
 @synthesize uuid;
 @synthesize vMsgIdsArray;
 @dynamic vMsgIds;
-- (id) init {
+- (instancetype) init {
   if ((self = [super init])) {
     self.uuid = 0L;
   }
@@ -11077,10 +11707,10 @@ static CSSystemCowBoyGameRoomMsgRsp* defaultCSSystemCowBoyGameRoomMsgRspInstance
     defaultCSSystemCowBoyGameRoomMsgRspInstance = [[CSSystemCowBoyGameRoomMsgRsp alloc] init];
   }
 }
-+ (CSSystemCowBoyGameRoomMsgRsp*) defaultInstance {
++ (instancetype) defaultInstance {
   return defaultCSSystemCowBoyGameRoomMsgRspInstance;
 }
-- (CSSystemCowBoyGameRoomMsgRsp*) defaultInstance {
+- (instancetype) defaultInstance {
   return defaultCSSystemCowBoyGameRoomMsgRspInstance;
 }
 - (PBArray *)vMsgIds {
@@ -11171,6 +11801,18 @@ static CSSystemCowBoyGameRoomMsgRsp* defaultCSSystemCowBoyGameRoomMsgRspInstance
   }];
   [self.unknownFields writeDescriptionTo:output withIndent:indent];
 }
+- (void) storeInDictionary:(NSMutableDictionary *)dictionary {
+  if (self.hasUuid) {
+    [dictionary setObject: [NSNumber numberWithLongLong:self.uuid] forKey: @"uuid"];
+  }
+  NSMutableArray * vMsgIdsArrayArray = [NSMutableArray new];
+  NSUInteger vMsgIdsArrayCount=self.vMsgIdsArray.count;
+  for(int i=0;i<vMsgIdsArrayCount;i++){
+    [vMsgIdsArrayArray addObject: @([self.vMsgIdsArray int64AtIndex:i])];
+  }
+  [dictionary setObject: vMsgIdsArrayArray forKey: @"vMsgIds"];
+  [self.unknownFields storeInDictionary:dictionary];
+}
 - (BOOL) isEqual:(id)other {
   if (other == self) {
     return YES;
@@ -11190,7 +11832,7 @@ static CSSystemCowBoyGameRoomMsgRsp* defaultCSSystemCowBoyGameRoomMsgRspInstance
   if (self.hasUuid) {
     hashCode = hashCode * 31 + [[NSNumber numberWithLongLong:self.uuid] hash];
   }
-  [self.vMsgIdsArray enumerateObjectsUsingBlock:^(id obj, NSUInteger idx, BOOL *stop) {
+  [self.vMsgIdsArray enumerateObjectsUsingBlock:^(NSNumber *obj, NSUInteger idx, BOOL *stop) {
     hashCode = hashCode * 31 + [obj longValue];
   }];
   hashCode = hashCode * 31 + [self.unknownFields hash];
@@ -11199,26 +11841,26 @@ static CSSystemCowBoyGameRoomMsgRsp* defaultCSSystemCowBoyGameRoomMsgRspInstance
 @end
 
 @interface CSSystemCowBoyGameRoomMsgRspBuilder()
-@property (strong) CSSystemCowBoyGameRoomMsgRsp* result;
+@property (strong) CSSystemCowBoyGameRoomMsgRsp* resultCssystemCowBoyGameRoomMsgRsp;
 @end
 
 @implementation CSSystemCowBoyGameRoomMsgRspBuilder
-@synthesize result;
-- (id) init {
+@synthesize resultCssystemCowBoyGameRoomMsgRsp;
+- (instancetype) init {
   if ((self = [super init])) {
-    self.result = [[CSSystemCowBoyGameRoomMsgRsp alloc] init];
+    self.resultCssystemCowBoyGameRoomMsgRsp = [[CSSystemCowBoyGameRoomMsgRsp alloc] init];
   }
   return self;
 }
 - (PBGeneratedMessage*) internalGetResult {
-  return result;
+  return resultCssystemCowBoyGameRoomMsgRsp;
 }
 - (CSSystemCowBoyGameRoomMsgRspBuilder*) clear {
-  self.result = [[CSSystemCowBoyGameRoomMsgRsp alloc] init];
+  self.resultCssystemCowBoyGameRoomMsgRsp = [[CSSystemCowBoyGameRoomMsgRsp alloc] init];
   return self;
 }
 - (CSSystemCowBoyGameRoomMsgRspBuilder*) clone {
-  return [CSSystemCowBoyGameRoomMsgRsp builderWithPrototype:result];
+  return [CSSystemCowBoyGameRoomMsgRsp builderWithPrototype:resultCssystemCowBoyGameRoomMsgRsp];
 }
 - (CSSystemCowBoyGameRoomMsgRsp*) defaultInstance {
   return [CSSystemCowBoyGameRoomMsgRsp defaultInstance];
@@ -11228,8 +11870,8 @@ static CSSystemCowBoyGameRoomMsgRsp* defaultCSSystemCowBoyGameRoomMsgRspInstance
   return [self buildPartial];
 }
 - (CSSystemCowBoyGameRoomMsgRsp*) buildPartial {
-  CSSystemCowBoyGameRoomMsgRsp* returnMe = result;
-  self.result = nil;
+  CSSystemCowBoyGameRoomMsgRsp* returnMe = resultCssystemCowBoyGameRoomMsgRsp;
+  self.resultCssystemCowBoyGameRoomMsgRsp = nil;
   return returnMe;
 }
 - (CSSystemCowBoyGameRoomMsgRspBuilder*) mergeFrom:(CSSystemCowBoyGameRoomMsgRsp*) other {
@@ -11240,10 +11882,10 @@ static CSSystemCowBoyGameRoomMsgRsp* defaultCSSystemCowBoyGameRoomMsgRspInstance
     [self setUuid:other.uuid];
   }
   if (other.vMsgIdsArray.count > 0) {
-    if (result.vMsgIdsArray == nil) {
-      result.vMsgIdsArray = [other.vMsgIdsArray copy];
+    if (resultCssystemCowBoyGameRoomMsgRsp.vMsgIdsArray == nil) {
+      resultCssystemCowBoyGameRoomMsgRsp.vMsgIdsArray = [other.vMsgIdsArray copy];
     } else {
-      [result.vMsgIdsArray appendArray:other.vMsgIdsArray];
+      [resultCssystemCowBoyGameRoomMsgRsp.vMsgIdsArray appendArray:other.vMsgIdsArray];
     }
   }
   [self mergeUnknownFields:other.unknownFields];
@@ -11279,44 +11921,44 @@ static CSSystemCowBoyGameRoomMsgRsp* defaultCSSystemCowBoyGameRoomMsgRspInstance
   }
 }
 - (BOOL) hasUuid {
-  return result.hasUuid;
+  return resultCssystemCowBoyGameRoomMsgRsp.hasUuid;
 }
 - (SInt64) uuid {
-  return result.uuid;
+  return resultCssystemCowBoyGameRoomMsgRsp.uuid;
 }
 - (CSSystemCowBoyGameRoomMsgRspBuilder*) setUuid:(SInt64) value {
-  result.hasUuid = YES;
-  result.uuid = value;
+  resultCssystemCowBoyGameRoomMsgRsp.hasUuid = YES;
+  resultCssystemCowBoyGameRoomMsgRsp.uuid = value;
   return self;
 }
 - (CSSystemCowBoyGameRoomMsgRspBuilder*) clearUuid {
-  result.hasUuid = NO;
-  result.uuid = 0L;
+  resultCssystemCowBoyGameRoomMsgRsp.hasUuid = NO;
+  resultCssystemCowBoyGameRoomMsgRsp.uuid = 0L;
   return self;
 }
 - (PBAppendableArray *)vMsgIds {
-  return result.vMsgIdsArray;
+  return resultCssystemCowBoyGameRoomMsgRsp.vMsgIdsArray;
 }
 - (SInt64)vMsgIdsAtIndex:(NSUInteger)index {
-  return [result vMsgIdsAtIndex:index];
+  return [resultCssystemCowBoyGameRoomMsgRsp vMsgIdsAtIndex:index];
 }
 - (CSSystemCowBoyGameRoomMsgRspBuilder *)addVMsgIds:(SInt64)value {
-  if (result.vMsgIdsArray == nil) {
-    result.vMsgIdsArray = [PBAppendableArray arrayWithValueType:PBArrayValueTypeInt64];
+  if (resultCssystemCowBoyGameRoomMsgRsp.vMsgIdsArray == nil) {
+    resultCssystemCowBoyGameRoomMsgRsp.vMsgIdsArray = [PBAppendableArray arrayWithValueType:PBArrayValueTypeInt64];
   }
-  [result.vMsgIdsArray addInt64:value];
+  [resultCssystemCowBoyGameRoomMsgRsp.vMsgIdsArray addInt64:value];
   return self;
 }
 - (CSSystemCowBoyGameRoomMsgRspBuilder *)setVMsgIdsArray:(NSArray *)array {
-  result.vMsgIdsArray = [PBAppendableArray arrayWithArray:array valueType:PBArrayValueTypeInt64];
+  resultCssystemCowBoyGameRoomMsgRsp.vMsgIdsArray = [PBAppendableArray arrayWithArray:array valueType:PBArrayValueTypeInt64];
   return self;
 }
 - (CSSystemCowBoyGameRoomMsgRspBuilder *)setVMsgIdsValues:(const SInt64 *)values count:(NSUInteger)count {
-  result.vMsgIdsArray = [PBAppendableArray arrayWithValues:values count:count valueType:PBArrayValueTypeInt64];
+  resultCssystemCowBoyGameRoomMsgRsp.vMsgIdsArray = [PBAppendableArray arrayWithValues:values count:count valueType:PBArrayValueTypeInt64];
   return self;
 }
 - (CSSystemCowBoyGameRoomMsgRspBuilder *)clearVMsgIds {
-  result.vMsgIdsArray = nil;
+  resultCssystemCowBoyGameRoomMsgRsp.vMsgIdsArray = nil;
   return self;
 }
 @end
@@ -11329,7 +11971,7 @@ static CSSystemCowBoyGameRoomMsgRsp* defaultCSSystemCowBoyGameRoomMsgRspInstance
 @property SInt64 lCreateTime;
 @property (strong) CowBoyGameRoomInfo* stCowBoyGameRoomInfo;
 @property SInt32 bIsCreditFrozen;
-@property (strong) NSMutableArray * vUsersArray;
+@property (strong) NSMutableArray<CowBoyUserGameInfoNet*> * vUsersArray;
 @end
 
 @implementation CowBoyGameRoomPushMsg
@@ -11337,55 +11979,55 @@ static CSSystemCowBoyGameRoomMsgRsp* defaultCSSystemCowBoyGameRoomMsgRspInstance
 - (BOOL) hasLMsgId {
   return !!hasLMsgId_;
 }
-- (void) setHasLMsgId:(BOOL) value_ {
-  hasLMsgId_ = !!value_;
+- (void) setHasLMsgId:(BOOL) _value_ {
+  hasLMsgId_ = !!_value_;
 }
 @synthesize lMsgId;
 - (BOOL) hasEGameMessageType {
   return !!hasEGameMessageType_;
 }
-- (void) setHasEGameMessageType:(BOOL) value_ {
-  hasEGameMessageType_ = !!value_;
+- (void) setHasEGameMessageType:(BOOL) _value_ {
+  hasEGameMessageType_ = !!_value_;
 }
 @synthesize eGameMessageType;
 - (BOOL) hasStFromUser {
   return !!hasStFromUser_;
 }
-- (void) setHasStFromUser:(BOOL) value_ {
-  hasStFromUser_ = !!value_;
+- (void) setHasStFromUser:(BOOL) _value_ {
+  hasStFromUser_ = !!_value_;
 }
 @synthesize stFromUser;
 - (BOOL) hasSMsg {
   return !!hasSMsg_;
 }
-- (void) setHasSMsg:(BOOL) value_ {
-  hasSMsg_ = !!value_;
+- (void) setHasSMsg:(BOOL) _value_ {
+  hasSMsg_ = !!_value_;
 }
 @synthesize sMsg;
 - (BOOL) hasLCreateTime {
   return !!hasLCreateTime_;
 }
-- (void) setHasLCreateTime:(BOOL) value_ {
-  hasLCreateTime_ = !!value_;
+- (void) setHasLCreateTime:(BOOL) _value_ {
+  hasLCreateTime_ = !!_value_;
 }
 @synthesize lCreateTime;
 - (BOOL) hasStCowBoyGameRoomInfo {
   return !!hasStCowBoyGameRoomInfo_;
 }
-- (void) setHasStCowBoyGameRoomInfo:(BOOL) value_ {
-  hasStCowBoyGameRoomInfo_ = !!value_;
+- (void) setHasStCowBoyGameRoomInfo:(BOOL) _value_ {
+  hasStCowBoyGameRoomInfo_ = !!_value_;
 }
 @synthesize stCowBoyGameRoomInfo;
 - (BOOL) hasBIsCreditFrozen {
   return !!hasBIsCreditFrozen_;
 }
-- (void) setHasBIsCreditFrozen:(BOOL) value_ {
-  hasBIsCreditFrozen_ = !!value_;
+- (void) setHasBIsCreditFrozen:(BOOL) _value_ {
+  hasBIsCreditFrozen_ = !!_value_;
 }
 @synthesize bIsCreditFrozen;
 @synthesize vUsersArray;
 @dynamic vUsers;
-- (id) init {
+- (instancetype) init {
   if ((self = [super init])) {
     self.lMsgId = 0L;
     self.eGameMessageType = GAME_ROOM_MESSAGE_TYPEGameRoomMessageInvite;
@@ -11403,13 +12045,13 @@ static CowBoyGameRoomPushMsg* defaultCowBoyGameRoomPushMsgInstance = nil;
     defaultCowBoyGameRoomPushMsgInstance = [[CowBoyGameRoomPushMsg alloc] init];
   }
 }
-+ (CowBoyGameRoomPushMsg*) defaultInstance {
++ (instancetype) defaultInstance {
   return defaultCowBoyGameRoomPushMsgInstance;
 }
-- (CowBoyGameRoomPushMsg*) defaultInstance {
+- (instancetype) defaultInstance {
   return defaultCowBoyGameRoomPushMsgInstance;
 }
-- (NSArray *)vUsers {
+- (NSArray<CowBoyUserGameInfoNet*> *)vUsers {
   return vUsersArray;
 }
 - (CowBoyUserGameInfoNet*)vUsersAtIndex:(NSUInteger)index {
@@ -11542,7 +12184,7 @@ static CowBoyGameRoomPushMsg* defaultCowBoyGameRoomPushMsgInstance = nil;
     [output appendFormat:@"%@%@: %@\n", indent, @"lMsgId", [NSNumber numberWithLongLong:self.lMsgId]];
   }
   if (self.hasEGameMessageType) {
-    [output appendFormat:@"%@%@: %d\n", indent, @"eGameMessageType", self.eGameMessageType];
+    [output appendFormat:@"%@%@: %@\n", indent, @"eGameMessageType", NSStringFromGAME_ROOM_MESSAGE_TYPE(self.eGameMessageType)];
   }
   if (self.hasStFromUser) {
     [output appendFormat:@"%@%@ {\n", indent, @"stFromUser"];
@@ -11572,6 +12214,39 @@ static CowBoyGameRoomPushMsg* defaultCowBoyGameRoomPushMsgInstance = nil;
     [output appendFormat:@"%@}\n", indent];
   }];
   [self.unknownFields writeDescriptionTo:output withIndent:indent];
+}
+- (void) storeInDictionary:(NSMutableDictionary *)dictionary {
+  if (self.hasLMsgId) {
+    [dictionary setObject: [NSNumber numberWithLongLong:self.lMsgId] forKey: @"lMsgId"];
+  }
+  if (self.hasEGameMessageType) {
+    [dictionary setObject: @(self.eGameMessageType) forKey: @"eGameMessageType"];
+  }
+  if (self.hasStFromUser) {
+   NSMutableDictionary *messageDictionary = [NSMutableDictionary dictionary]; 
+   [self.stFromUser storeInDictionary:messageDictionary];
+   [dictionary setObject:[NSDictionary dictionaryWithDictionary:messageDictionary] forKey:@"stFromUser"];
+  }
+  if (self.hasSMsg) {
+    [dictionary setObject: self.sMsg forKey: @"sMsg"];
+  }
+  if (self.hasLCreateTime) {
+    [dictionary setObject: [NSNumber numberWithLongLong:self.lCreateTime] forKey: @"lCreateTime"];
+  }
+  if (self.hasStCowBoyGameRoomInfo) {
+   NSMutableDictionary *messageDictionary = [NSMutableDictionary dictionary]; 
+   [self.stCowBoyGameRoomInfo storeInDictionary:messageDictionary];
+   [dictionary setObject:[NSDictionary dictionaryWithDictionary:messageDictionary] forKey:@"stCowBoyGameRoomInfo"];
+  }
+  if (self.hasBIsCreditFrozen) {
+    [dictionary setObject: [NSNumber numberWithInteger:self.bIsCreditFrozen] forKey: @"bIsCreditFrozen"];
+  }
+  for (CowBoyUserGameInfoNet* element in self.vUsersArray) {
+    NSMutableDictionary *elementDictionary = [NSMutableDictionary dictionary];
+    [element storeInDictionary:elementDictionary];
+    [dictionary setObject:[NSDictionary dictionaryWithDictionary:elementDictionary] forKey:@"vUsers"];
+  }
+  [self.unknownFields storeInDictionary:dictionary];
 }
 - (BOOL) isEqual:(id)other {
   if (other == self) {
@@ -11631,26 +12306,26 @@ static CowBoyGameRoomPushMsg* defaultCowBoyGameRoomPushMsgInstance = nil;
 @end
 
 @interface CowBoyGameRoomPushMsgBuilder()
-@property (strong) CowBoyGameRoomPushMsg* result;
+@property (strong) CowBoyGameRoomPushMsg* resultCowBoyGameRoomPushMsg;
 @end
 
 @implementation CowBoyGameRoomPushMsgBuilder
-@synthesize result;
-- (id) init {
+@synthesize resultCowBoyGameRoomPushMsg;
+- (instancetype) init {
   if ((self = [super init])) {
-    self.result = [[CowBoyGameRoomPushMsg alloc] init];
+    self.resultCowBoyGameRoomPushMsg = [[CowBoyGameRoomPushMsg alloc] init];
   }
   return self;
 }
 - (PBGeneratedMessage*) internalGetResult {
-  return result;
+  return resultCowBoyGameRoomPushMsg;
 }
 - (CowBoyGameRoomPushMsgBuilder*) clear {
-  self.result = [[CowBoyGameRoomPushMsg alloc] init];
+  self.resultCowBoyGameRoomPushMsg = [[CowBoyGameRoomPushMsg alloc] init];
   return self;
 }
 - (CowBoyGameRoomPushMsgBuilder*) clone {
-  return [CowBoyGameRoomPushMsg builderWithPrototype:result];
+  return [CowBoyGameRoomPushMsg builderWithPrototype:resultCowBoyGameRoomPushMsg];
 }
 - (CowBoyGameRoomPushMsg*) defaultInstance {
   return [CowBoyGameRoomPushMsg defaultInstance];
@@ -11660,8 +12335,8 @@ static CowBoyGameRoomPushMsg* defaultCowBoyGameRoomPushMsgInstance = nil;
   return [self buildPartial];
 }
 - (CowBoyGameRoomPushMsg*) buildPartial {
-  CowBoyGameRoomPushMsg* returnMe = result;
-  self.result = nil;
+  CowBoyGameRoomPushMsg* returnMe = resultCowBoyGameRoomPushMsg;
+  self.resultCowBoyGameRoomPushMsg = nil;
   return returnMe;
 }
 - (CowBoyGameRoomPushMsgBuilder*) mergeFrom:(CowBoyGameRoomPushMsg*) other {
@@ -11690,10 +12365,10 @@ static CowBoyGameRoomPushMsg* defaultCowBoyGameRoomPushMsgInstance = nil;
     [self setBIsCreditFrozen:other.bIsCreditFrozen];
   }
   if (other.vUsersArray.count > 0) {
-    if (result.vUsersArray == nil) {
-      result.vUsersArray = [[NSMutableArray alloc] initWithArray:other.vUsersArray];
+    if (resultCowBoyGameRoomPushMsg.vUsersArray == nil) {
+      resultCowBoyGameRoomPushMsg.vUsersArray = [[NSMutableArray alloc] initWithArray:other.vUsersArray];
     } else {
-      [result.vUsersArray addObjectsFromArray:other.vUsersArray];
+      [resultCowBoyGameRoomPushMsg.vUsersArray addObjectsFromArray:other.vUsersArray];
     }
   }
   [self mergeUnknownFields:other.unknownFields];
@@ -11770,164 +12445,164 @@ static CowBoyGameRoomPushMsg* defaultCowBoyGameRoomPushMsgInstance = nil;
   }
 }
 - (BOOL) hasLMsgId {
-  return result.hasLMsgId;
+  return resultCowBoyGameRoomPushMsg.hasLMsgId;
 }
 - (SInt64) lMsgId {
-  return result.lMsgId;
+  return resultCowBoyGameRoomPushMsg.lMsgId;
 }
 - (CowBoyGameRoomPushMsgBuilder*) setLMsgId:(SInt64) value {
-  result.hasLMsgId = YES;
-  result.lMsgId = value;
+  resultCowBoyGameRoomPushMsg.hasLMsgId = YES;
+  resultCowBoyGameRoomPushMsg.lMsgId = value;
   return self;
 }
 - (CowBoyGameRoomPushMsgBuilder*) clearLMsgId {
-  result.hasLMsgId = NO;
-  result.lMsgId = 0L;
+  resultCowBoyGameRoomPushMsg.hasLMsgId = NO;
+  resultCowBoyGameRoomPushMsg.lMsgId = 0L;
   return self;
 }
 - (BOOL) hasEGameMessageType {
-  return result.hasEGameMessageType;
+  return resultCowBoyGameRoomPushMsg.hasEGameMessageType;
 }
 - (GAME_ROOM_MESSAGE_TYPE) eGameMessageType {
-  return result.eGameMessageType;
+  return resultCowBoyGameRoomPushMsg.eGameMessageType;
 }
 - (CowBoyGameRoomPushMsgBuilder*) setEGameMessageType:(GAME_ROOM_MESSAGE_TYPE) value {
-  result.hasEGameMessageType = YES;
-  result.eGameMessageType = value;
+  resultCowBoyGameRoomPushMsg.hasEGameMessageType = YES;
+  resultCowBoyGameRoomPushMsg.eGameMessageType = value;
   return self;
 }
 - (CowBoyGameRoomPushMsgBuilder*) clearEGameMessageType {
-  result.hasEGameMessageType = NO;
-  result.eGameMessageType = GAME_ROOM_MESSAGE_TYPEGameRoomMessageInvite;
+  resultCowBoyGameRoomPushMsg.hasEGameMessageType = NO;
+  resultCowBoyGameRoomPushMsg.eGameMessageType = GAME_ROOM_MESSAGE_TYPEGameRoomMessageInvite;
   return self;
 }
 - (BOOL) hasStFromUser {
-  return result.hasStFromUser;
+  return resultCowBoyGameRoomPushMsg.hasStFromUser;
 }
 - (CowBoyUserGameInfoNet*) stFromUser {
-  return result.stFromUser;
+  return resultCowBoyGameRoomPushMsg.stFromUser;
 }
 - (CowBoyGameRoomPushMsgBuilder*) setStFromUser:(CowBoyUserGameInfoNet*) value {
-  result.hasStFromUser = YES;
-  result.stFromUser = value;
+  resultCowBoyGameRoomPushMsg.hasStFromUser = YES;
+  resultCowBoyGameRoomPushMsg.stFromUser = value;
   return self;
 }
 - (CowBoyGameRoomPushMsgBuilder*) setStFromUserBuilder:(CowBoyUserGameInfoNetBuilder*) builderForValue {
   return [self setStFromUser:[builderForValue build]];
 }
 - (CowBoyGameRoomPushMsgBuilder*) mergeStFromUser:(CowBoyUserGameInfoNet*) value {
-  if (result.hasStFromUser &&
-      result.stFromUser != [CowBoyUserGameInfoNet defaultInstance]) {
-    result.stFromUser =
-      [[[CowBoyUserGameInfoNet builderWithPrototype:result.stFromUser] mergeFrom:value] buildPartial];
+  if (resultCowBoyGameRoomPushMsg.hasStFromUser &&
+      resultCowBoyGameRoomPushMsg.stFromUser != [CowBoyUserGameInfoNet defaultInstance]) {
+    resultCowBoyGameRoomPushMsg.stFromUser =
+      [[[CowBoyUserGameInfoNet builderWithPrototype:resultCowBoyGameRoomPushMsg.stFromUser] mergeFrom:value] buildPartial];
   } else {
-    result.stFromUser = value;
+    resultCowBoyGameRoomPushMsg.stFromUser = value;
   }
-  result.hasStFromUser = YES;
+  resultCowBoyGameRoomPushMsg.hasStFromUser = YES;
   return self;
 }
 - (CowBoyGameRoomPushMsgBuilder*) clearStFromUser {
-  result.hasStFromUser = NO;
-  result.stFromUser = [CowBoyUserGameInfoNet defaultInstance];
+  resultCowBoyGameRoomPushMsg.hasStFromUser = NO;
+  resultCowBoyGameRoomPushMsg.stFromUser = [CowBoyUserGameInfoNet defaultInstance];
   return self;
 }
 - (BOOL) hasSMsg {
-  return result.hasSMsg;
+  return resultCowBoyGameRoomPushMsg.hasSMsg;
 }
 - (NSString*) sMsg {
-  return result.sMsg;
+  return resultCowBoyGameRoomPushMsg.sMsg;
 }
 - (CowBoyGameRoomPushMsgBuilder*) setSMsg:(NSString*) value {
-  result.hasSMsg = YES;
-  result.sMsg = value;
+  resultCowBoyGameRoomPushMsg.hasSMsg = YES;
+  resultCowBoyGameRoomPushMsg.sMsg = value;
   return self;
 }
 - (CowBoyGameRoomPushMsgBuilder*) clearSMsg {
-  result.hasSMsg = NO;
-  result.sMsg = @"";
+  resultCowBoyGameRoomPushMsg.hasSMsg = NO;
+  resultCowBoyGameRoomPushMsg.sMsg = @"";
   return self;
 }
 - (BOOL) hasLCreateTime {
-  return result.hasLCreateTime;
+  return resultCowBoyGameRoomPushMsg.hasLCreateTime;
 }
 - (SInt64) lCreateTime {
-  return result.lCreateTime;
+  return resultCowBoyGameRoomPushMsg.lCreateTime;
 }
 - (CowBoyGameRoomPushMsgBuilder*) setLCreateTime:(SInt64) value {
-  result.hasLCreateTime = YES;
-  result.lCreateTime = value;
+  resultCowBoyGameRoomPushMsg.hasLCreateTime = YES;
+  resultCowBoyGameRoomPushMsg.lCreateTime = value;
   return self;
 }
 - (CowBoyGameRoomPushMsgBuilder*) clearLCreateTime {
-  result.hasLCreateTime = NO;
-  result.lCreateTime = 0L;
+  resultCowBoyGameRoomPushMsg.hasLCreateTime = NO;
+  resultCowBoyGameRoomPushMsg.lCreateTime = 0L;
   return self;
 }
 - (BOOL) hasStCowBoyGameRoomInfo {
-  return result.hasStCowBoyGameRoomInfo;
+  return resultCowBoyGameRoomPushMsg.hasStCowBoyGameRoomInfo;
 }
 - (CowBoyGameRoomInfo*) stCowBoyGameRoomInfo {
-  return result.stCowBoyGameRoomInfo;
+  return resultCowBoyGameRoomPushMsg.stCowBoyGameRoomInfo;
 }
 - (CowBoyGameRoomPushMsgBuilder*) setStCowBoyGameRoomInfo:(CowBoyGameRoomInfo*) value {
-  result.hasStCowBoyGameRoomInfo = YES;
-  result.stCowBoyGameRoomInfo = value;
+  resultCowBoyGameRoomPushMsg.hasStCowBoyGameRoomInfo = YES;
+  resultCowBoyGameRoomPushMsg.stCowBoyGameRoomInfo = value;
   return self;
 }
 - (CowBoyGameRoomPushMsgBuilder*) setStCowBoyGameRoomInfoBuilder:(CowBoyGameRoomInfoBuilder*) builderForValue {
   return [self setStCowBoyGameRoomInfo:[builderForValue build]];
 }
 - (CowBoyGameRoomPushMsgBuilder*) mergeStCowBoyGameRoomInfo:(CowBoyGameRoomInfo*) value {
-  if (result.hasStCowBoyGameRoomInfo &&
-      result.stCowBoyGameRoomInfo != [CowBoyGameRoomInfo defaultInstance]) {
-    result.stCowBoyGameRoomInfo =
-      [[[CowBoyGameRoomInfo builderWithPrototype:result.stCowBoyGameRoomInfo] mergeFrom:value] buildPartial];
+  if (resultCowBoyGameRoomPushMsg.hasStCowBoyGameRoomInfo &&
+      resultCowBoyGameRoomPushMsg.stCowBoyGameRoomInfo != [CowBoyGameRoomInfo defaultInstance]) {
+    resultCowBoyGameRoomPushMsg.stCowBoyGameRoomInfo =
+      [[[CowBoyGameRoomInfo builderWithPrototype:resultCowBoyGameRoomPushMsg.stCowBoyGameRoomInfo] mergeFrom:value] buildPartial];
   } else {
-    result.stCowBoyGameRoomInfo = value;
+    resultCowBoyGameRoomPushMsg.stCowBoyGameRoomInfo = value;
   }
-  result.hasStCowBoyGameRoomInfo = YES;
+  resultCowBoyGameRoomPushMsg.hasStCowBoyGameRoomInfo = YES;
   return self;
 }
 - (CowBoyGameRoomPushMsgBuilder*) clearStCowBoyGameRoomInfo {
-  result.hasStCowBoyGameRoomInfo = NO;
-  result.stCowBoyGameRoomInfo = [CowBoyGameRoomInfo defaultInstance];
+  resultCowBoyGameRoomPushMsg.hasStCowBoyGameRoomInfo = NO;
+  resultCowBoyGameRoomPushMsg.stCowBoyGameRoomInfo = [CowBoyGameRoomInfo defaultInstance];
   return self;
 }
 - (BOOL) hasBIsCreditFrozen {
-  return result.hasBIsCreditFrozen;
+  return resultCowBoyGameRoomPushMsg.hasBIsCreditFrozen;
 }
 - (SInt32) bIsCreditFrozen {
-  return result.bIsCreditFrozen;
+  return resultCowBoyGameRoomPushMsg.bIsCreditFrozen;
 }
 - (CowBoyGameRoomPushMsgBuilder*) setBIsCreditFrozen:(SInt32) value {
-  result.hasBIsCreditFrozen = YES;
-  result.bIsCreditFrozen = value;
+  resultCowBoyGameRoomPushMsg.hasBIsCreditFrozen = YES;
+  resultCowBoyGameRoomPushMsg.bIsCreditFrozen = value;
   return self;
 }
 - (CowBoyGameRoomPushMsgBuilder*) clearBIsCreditFrozen {
-  result.hasBIsCreditFrozen = NO;
-  result.bIsCreditFrozen = 0;
+  resultCowBoyGameRoomPushMsg.hasBIsCreditFrozen = NO;
+  resultCowBoyGameRoomPushMsg.bIsCreditFrozen = 0;
   return self;
 }
-- (NSMutableArray *)vUsers {
-  return result.vUsersArray;
+- (NSMutableArray<CowBoyUserGameInfoNet*> *)vUsers {
+  return resultCowBoyGameRoomPushMsg.vUsersArray;
 }
 - (CowBoyUserGameInfoNet*)vUsersAtIndex:(NSUInteger)index {
-  return [result vUsersAtIndex:index];
+  return [resultCowBoyGameRoomPushMsg vUsersAtIndex:index];
 }
 - (CowBoyGameRoomPushMsgBuilder *)addVUsers:(CowBoyUserGameInfoNet*)value {
-  if (result.vUsersArray == nil) {
-    result.vUsersArray = [[NSMutableArray alloc]init];
+  if (resultCowBoyGameRoomPushMsg.vUsersArray == nil) {
+    resultCowBoyGameRoomPushMsg.vUsersArray = [[NSMutableArray alloc]init];
   }
-  [result.vUsersArray addObject:value];
+  [resultCowBoyGameRoomPushMsg.vUsersArray addObject:value];
   return self;
 }
-- (CowBoyGameRoomPushMsgBuilder *)setVUsersArray:(NSArray *)array {
-  result.vUsersArray = [[NSMutableArray alloc]initWithArray:array];
+- (CowBoyGameRoomPushMsgBuilder *)setVUsersArray:(NSArray<CowBoyUserGameInfoNet*> *)array {
+  resultCowBoyGameRoomPushMsg.vUsersArray = [[NSMutableArray alloc]initWithArray:array];
   return self;
 }
 - (CowBoyGameRoomPushMsgBuilder *)clearVUsers {
-  result.vUsersArray = nil;
+  resultCowBoyGameRoomPushMsg.vUsersArray = nil;
   return self;
 }
 @end
@@ -11942,18 +12617,18 @@ static CowBoyGameRoomPushMsg* defaultCowBoyGameRoomPushMsgInstance = nil;
 - (BOOL) hasUuid {
   return !!hasUuid_;
 }
-- (void) setHasUuid:(BOOL) value_ {
-  hasUuid_ = !!value_;
+- (void) setHasUuid:(BOOL) _value_ {
+  hasUuid_ = !!_value_;
 }
 @synthesize uuid;
 - (BOOL) hasLGameRoomId {
   return !!hasLGameRoomId_;
 }
-- (void) setHasLGameRoomId:(BOOL) value_ {
-  hasLGameRoomId_ = !!value_;
+- (void) setHasLGameRoomId:(BOOL) _value_ {
+  hasLGameRoomId_ = !!_value_;
 }
 @synthesize lGameRoomId;
-- (id) init {
+- (instancetype) init {
   if ((self = [super init])) {
     self.uuid = 0L;
     self.lGameRoomId = 0L;
@@ -11966,10 +12641,10 @@ static CSGetAllCowBoyGameRoomHandHistory* defaultCSGetAllCowBoyGameRoomHandHisto
     defaultCSGetAllCowBoyGameRoomHandHistoryInstance = [[CSGetAllCowBoyGameRoomHandHistory alloc] init];
   }
 }
-+ (CSGetAllCowBoyGameRoomHandHistory*) defaultInstance {
++ (instancetype) defaultInstance {
   return defaultCSGetAllCowBoyGameRoomHandHistoryInstance;
 }
-- (CSGetAllCowBoyGameRoomHandHistory*) defaultInstance {
+- (instancetype) defaultInstance {
   return defaultCSGetAllCowBoyGameRoomHandHistoryInstance;
 }
 - (BOOL) isInitialized {
@@ -12046,6 +12721,15 @@ static CSGetAllCowBoyGameRoomHandHistory* defaultCSGetAllCowBoyGameRoomHandHisto
   }
   [self.unknownFields writeDescriptionTo:output withIndent:indent];
 }
+- (void) storeInDictionary:(NSMutableDictionary *)dictionary {
+  if (self.hasUuid) {
+    [dictionary setObject: [NSNumber numberWithLongLong:self.uuid] forKey: @"uuid"];
+  }
+  if (self.hasLGameRoomId) {
+    [dictionary setObject: [NSNumber numberWithLongLong:self.lGameRoomId] forKey: @"lGameRoomId"];
+  }
+  [self.unknownFields storeInDictionary:dictionary];
+}
 - (BOOL) isEqual:(id)other {
   if (other == self) {
     return YES;
@@ -12075,26 +12759,26 @@ static CSGetAllCowBoyGameRoomHandHistory* defaultCSGetAllCowBoyGameRoomHandHisto
 @end
 
 @interface CSGetAllCowBoyGameRoomHandHistoryBuilder()
-@property (strong) CSGetAllCowBoyGameRoomHandHistory* result;
+@property (strong) CSGetAllCowBoyGameRoomHandHistory* resultCsgetAllCowBoyGameRoomHandHistory;
 @end
 
 @implementation CSGetAllCowBoyGameRoomHandHistoryBuilder
-@synthesize result;
-- (id) init {
+@synthesize resultCsgetAllCowBoyGameRoomHandHistory;
+- (instancetype) init {
   if ((self = [super init])) {
-    self.result = [[CSGetAllCowBoyGameRoomHandHistory alloc] init];
+    self.resultCsgetAllCowBoyGameRoomHandHistory = [[CSGetAllCowBoyGameRoomHandHistory alloc] init];
   }
   return self;
 }
 - (PBGeneratedMessage*) internalGetResult {
-  return result;
+  return resultCsgetAllCowBoyGameRoomHandHistory;
 }
 - (CSGetAllCowBoyGameRoomHandHistoryBuilder*) clear {
-  self.result = [[CSGetAllCowBoyGameRoomHandHistory alloc] init];
+  self.resultCsgetAllCowBoyGameRoomHandHistory = [[CSGetAllCowBoyGameRoomHandHistory alloc] init];
   return self;
 }
 - (CSGetAllCowBoyGameRoomHandHistoryBuilder*) clone {
-  return [CSGetAllCowBoyGameRoomHandHistory builderWithPrototype:result];
+  return [CSGetAllCowBoyGameRoomHandHistory builderWithPrototype:resultCsgetAllCowBoyGameRoomHandHistory];
 }
 - (CSGetAllCowBoyGameRoomHandHistory*) defaultInstance {
   return [CSGetAllCowBoyGameRoomHandHistory defaultInstance];
@@ -12104,8 +12788,8 @@ static CSGetAllCowBoyGameRoomHandHistory* defaultCSGetAllCowBoyGameRoomHandHisto
   return [self buildPartial];
 }
 - (CSGetAllCowBoyGameRoomHandHistory*) buildPartial {
-  CSGetAllCowBoyGameRoomHandHistory* returnMe = result;
-  self.result = nil;
+  CSGetAllCowBoyGameRoomHandHistory* returnMe = resultCsgetAllCowBoyGameRoomHandHistory;
+  self.resultCsgetAllCowBoyGameRoomHandHistory = nil;
   return returnMe;
 }
 - (CSGetAllCowBoyGameRoomHandHistoryBuilder*) mergeFrom:(CSGetAllCowBoyGameRoomHandHistory*) other {
@@ -12151,35 +12835,35 @@ static CSGetAllCowBoyGameRoomHandHistory* defaultCSGetAllCowBoyGameRoomHandHisto
   }
 }
 - (BOOL) hasUuid {
-  return result.hasUuid;
+  return resultCsgetAllCowBoyGameRoomHandHistory.hasUuid;
 }
 - (SInt64) uuid {
-  return result.uuid;
+  return resultCsgetAllCowBoyGameRoomHandHistory.uuid;
 }
 - (CSGetAllCowBoyGameRoomHandHistoryBuilder*) setUuid:(SInt64) value {
-  result.hasUuid = YES;
-  result.uuid = value;
+  resultCsgetAllCowBoyGameRoomHandHistory.hasUuid = YES;
+  resultCsgetAllCowBoyGameRoomHandHistory.uuid = value;
   return self;
 }
 - (CSGetAllCowBoyGameRoomHandHistoryBuilder*) clearUuid {
-  result.hasUuid = NO;
-  result.uuid = 0L;
+  resultCsgetAllCowBoyGameRoomHandHistory.hasUuid = NO;
+  resultCsgetAllCowBoyGameRoomHandHistory.uuid = 0L;
   return self;
 }
 - (BOOL) hasLGameRoomId {
-  return result.hasLGameRoomId;
+  return resultCsgetAllCowBoyGameRoomHandHistory.hasLGameRoomId;
 }
 - (SInt64) lGameRoomId {
-  return result.lGameRoomId;
+  return resultCsgetAllCowBoyGameRoomHandHistory.lGameRoomId;
 }
 - (CSGetAllCowBoyGameRoomHandHistoryBuilder*) setLGameRoomId:(SInt64) value {
-  result.hasLGameRoomId = YES;
-  result.lGameRoomId = value;
+  resultCsgetAllCowBoyGameRoomHandHistory.hasLGameRoomId = YES;
+  resultCsgetAllCowBoyGameRoomHandHistory.lGameRoomId = value;
   return self;
 }
 - (CSGetAllCowBoyGameRoomHandHistoryBuilder*) clearLGameRoomId {
-  result.hasLGameRoomId = NO;
-  result.lGameRoomId = 0L;
+  resultCsgetAllCowBoyGameRoomHandHistory.hasLGameRoomId = NO;
+  resultCsgetAllCowBoyGameRoomHandHistory.lGameRoomId = 0L;
   return self;
 }
 @end
@@ -12187,7 +12871,7 @@ static CSGetAllCowBoyGameRoomHandHistory* defaultCSGetAllCowBoyGameRoomHandHisto
 @interface SCGetAllCowBoyGameRoomHandHistoryRsp ()
 @property ERROR_CODE_TYPE eErrCode;
 @property SInt64 lGameRoomId;
-@property (strong) NSMutableArray * vCowBoyHandResultInfoArray;
+@property (strong) NSMutableArray<CowBoyHandResultInfo*> * vCowBoyHandResultInfoArray;
 @end
 
 @implementation SCGetAllCowBoyGameRoomHandHistoryRsp
@@ -12195,20 +12879,20 @@ static CSGetAllCowBoyGameRoomHandHistory* defaultCSGetAllCowBoyGameRoomHandHisto
 - (BOOL) hasEErrCode {
   return !!hasEErrCode_;
 }
-- (void) setHasEErrCode:(BOOL) value_ {
-  hasEErrCode_ = !!value_;
+- (void) setHasEErrCode:(BOOL) _value_ {
+  hasEErrCode_ = !!_value_;
 }
 @synthesize eErrCode;
 - (BOOL) hasLGameRoomId {
   return !!hasLGameRoomId_;
 }
-- (void) setHasLGameRoomId:(BOOL) value_ {
-  hasLGameRoomId_ = !!value_;
+- (void) setHasLGameRoomId:(BOOL) _value_ {
+  hasLGameRoomId_ = !!_value_;
 }
 @synthesize lGameRoomId;
 @synthesize vCowBoyHandResultInfoArray;
 @dynamic vCowBoyHandResultInfo;
-- (id) init {
+- (instancetype) init {
   if ((self = [super init])) {
     self.eErrCode = ERROR_CODE_TYPEErrorCodeTypeSuccess;
     self.lGameRoomId = 0L;
@@ -12221,13 +12905,13 @@ static SCGetAllCowBoyGameRoomHandHistoryRsp* defaultSCGetAllCowBoyGameRoomHandHi
     defaultSCGetAllCowBoyGameRoomHandHistoryRspInstance = [[SCGetAllCowBoyGameRoomHandHistoryRsp alloc] init];
   }
 }
-+ (SCGetAllCowBoyGameRoomHandHistoryRsp*) defaultInstance {
++ (instancetype) defaultInstance {
   return defaultSCGetAllCowBoyGameRoomHandHistoryRspInstance;
 }
-- (SCGetAllCowBoyGameRoomHandHistoryRsp*) defaultInstance {
+- (instancetype) defaultInstance {
   return defaultSCGetAllCowBoyGameRoomHandHistoryRspInstance;
 }
-- (NSArray *)vCowBoyHandResultInfo {
+- (NSArray<CowBoyHandResultInfo*> *)vCowBoyHandResultInfo {
   return vCowBoyHandResultInfoArray;
 }
 - (CowBoyHandResultInfo*)vCowBoyHandResultInfoAtIndex:(NSUInteger)index {
@@ -12314,7 +12998,7 @@ static SCGetAllCowBoyGameRoomHandHistoryRsp* defaultSCGetAllCowBoyGameRoomHandHi
 }
 - (void) writeDescriptionTo:(NSMutableString*) output withIndent:(NSString*) indent {
   if (self.hasEErrCode) {
-    [output appendFormat:@"%@%@: %d\n", indent, @"eErrCode", self.eErrCode];
+    [output appendFormat:@"%@%@: %@\n", indent, @"eErrCode", NSStringFromERROR_CODE_TYPE(self.eErrCode)];
   }
   if (self.hasLGameRoomId) {
     [output appendFormat:@"%@%@: %@\n", indent, @"lGameRoomId", [NSNumber numberWithLongLong:self.lGameRoomId]];
@@ -12326,6 +13010,20 @@ static SCGetAllCowBoyGameRoomHandHistoryRsp* defaultSCGetAllCowBoyGameRoomHandHi
     [output appendFormat:@"%@}\n", indent];
   }];
   [self.unknownFields writeDescriptionTo:output withIndent:indent];
+}
+- (void) storeInDictionary:(NSMutableDictionary *)dictionary {
+  if (self.hasEErrCode) {
+    [dictionary setObject: @(self.eErrCode) forKey: @"eErrCode"];
+  }
+  if (self.hasLGameRoomId) {
+    [dictionary setObject: [NSNumber numberWithLongLong:self.lGameRoomId] forKey: @"lGameRoomId"];
+  }
+  for (CowBoyHandResultInfo* element in self.vCowBoyHandResultInfoArray) {
+    NSMutableDictionary *elementDictionary = [NSMutableDictionary dictionary];
+    [element storeInDictionary:elementDictionary];
+    [dictionary setObject:[NSDictionary dictionaryWithDictionary:elementDictionary] forKey:@"vCowBoyHandResultInfo"];
+  }
+  [self.unknownFields storeInDictionary:dictionary];
 }
 - (BOOL) isEqual:(id)other {
   if (other == self) {
@@ -12360,26 +13058,26 @@ static SCGetAllCowBoyGameRoomHandHistoryRsp* defaultSCGetAllCowBoyGameRoomHandHi
 @end
 
 @interface SCGetAllCowBoyGameRoomHandHistoryRspBuilder()
-@property (strong) SCGetAllCowBoyGameRoomHandHistoryRsp* result;
+@property (strong) SCGetAllCowBoyGameRoomHandHistoryRsp* resultScgetAllCowBoyGameRoomHandHistoryRsp;
 @end
 
 @implementation SCGetAllCowBoyGameRoomHandHistoryRspBuilder
-@synthesize result;
-- (id) init {
+@synthesize resultScgetAllCowBoyGameRoomHandHistoryRsp;
+- (instancetype) init {
   if ((self = [super init])) {
-    self.result = [[SCGetAllCowBoyGameRoomHandHistoryRsp alloc] init];
+    self.resultScgetAllCowBoyGameRoomHandHistoryRsp = [[SCGetAllCowBoyGameRoomHandHistoryRsp alloc] init];
   }
   return self;
 }
 - (PBGeneratedMessage*) internalGetResult {
-  return result;
+  return resultScgetAllCowBoyGameRoomHandHistoryRsp;
 }
 - (SCGetAllCowBoyGameRoomHandHistoryRspBuilder*) clear {
-  self.result = [[SCGetAllCowBoyGameRoomHandHistoryRsp alloc] init];
+  self.resultScgetAllCowBoyGameRoomHandHistoryRsp = [[SCGetAllCowBoyGameRoomHandHistoryRsp alloc] init];
   return self;
 }
 - (SCGetAllCowBoyGameRoomHandHistoryRspBuilder*) clone {
-  return [SCGetAllCowBoyGameRoomHandHistoryRsp builderWithPrototype:result];
+  return [SCGetAllCowBoyGameRoomHandHistoryRsp builderWithPrototype:resultScgetAllCowBoyGameRoomHandHistoryRsp];
 }
 - (SCGetAllCowBoyGameRoomHandHistoryRsp*) defaultInstance {
   return [SCGetAllCowBoyGameRoomHandHistoryRsp defaultInstance];
@@ -12389,8 +13087,8 @@ static SCGetAllCowBoyGameRoomHandHistoryRsp* defaultSCGetAllCowBoyGameRoomHandHi
   return [self buildPartial];
 }
 - (SCGetAllCowBoyGameRoomHandHistoryRsp*) buildPartial {
-  SCGetAllCowBoyGameRoomHandHistoryRsp* returnMe = result;
-  self.result = nil;
+  SCGetAllCowBoyGameRoomHandHistoryRsp* returnMe = resultScgetAllCowBoyGameRoomHandHistoryRsp;
+  self.resultScgetAllCowBoyGameRoomHandHistoryRsp = nil;
   return returnMe;
 }
 - (SCGetAllCowBoyGameRoomHandHistoryRspBuilder*) mergeFrom:(SCGetAllCowBoyGameRoomHandHistoryRsp*) other {
@@ -12404,10 +13102,10 @@ static SCGetAllCowBoyGameRoomHandHistoryRsp* defaultSCGetAllCowBoyGameRoomHandHi
     [self setLGameRoomId:other.lGameRoomId];
   }
   if (other.vCowBoyHandResultInfoArray.count > 0) {
-    if (result.vCowBoyHandResultInfoArray == nil) {
-      result.vCowBoyHandResultInfoArray = [[NSMutableArray alloc] initWithArray:other.vCowBoyHandResultInfoArray];
+    if (resultScgetAllCowBoyGameRoomHandHistoryRsp.vCowBoyHandResultInfoArray == nil) {
+      resultScgetAllCowBoyGameRoomHandHistoryRsp.vCowBoyHandResultInfoArray = [[NSMutableArray alloc] initWithArray:other.vCowBoyHandResultInfoArray];
     } else {
-      [result.vCowBoyHandResultInfoArray addObjectsFromArray:other.vCowBoyHandResultInfoArray];
+      [resultScgetAllCowBoyGameRoomHandHistoryRsp.vCowBoyHandResultInfoArray addObjectsFromArray:other.vCowBoyHandResultInfoArray];
     }
   }
   [self mergeUnknownFields:other.unknownFields];
@@ -12454,56 +13152,56 @@ static SCGetAllCowBoyGameRoomHandHistoryRsp* defaultSCGetAllCowBoyGameRoomHandHi
   }
 }
 - (BOOL) hasEErrCode {
-  return result.hasEErrCode;
+  return resultScgetAllCowBoyGameRoomHandHistoryRsp.hasEErrCode;
 }
 - (ERROR_CODE_TYPE) eErrCode {
-  return result.eErrCode;
+  return resultScgetAllCowBoyGameRoomHandHistoryRsp.eErrCode;
 }
 - (SCGetAllCowBoyGameRoomHandHistoryRspBuilder*) setEErrCode:(ERROR_CODE_TYPE) value {
-  result.hasEErrCode = YES;
-  result.eErrCode = value;
+  resultScgetAllCowBoyGameRoomHandHistoryRsp.hasEErrCode = YES;
+  resultScgetAllCowBoyGameRoomHandHistoryRsp.eErrCode = value;
   return self;
 }
 - (SCGetAllCowBoyGameRoomHandHistoryRspBuilder*) clearEErrCode {
-  result.hasEErrCode = NO;
-  result.eErrCode = ERROR_CODE_TYPEErrorCodeTypeSuccess;
+  resultScgetAllCowBoyGameRoomHandHistoryRsp.hasEErrCode = NO;
+  resultScgetAllCowBoyGameRoomHandHistoryRsp.eErrCode = ERROR_CODE_TYPEErrorCodeTypeSuccess;
   return self;
 }
 - (BOOL) hasLGameRoomId {
-  return result.hasLGameRoomId;
+  return resultScgetAllCowBoyGameRoomHandHistoryRsp.hasLGameRoomId;
 }
 - (SInt64) lGameRoomId {
-  return result.lGameRoomId;
+  return resultScgetAllCowBoyGameRoomHandHistoryRsp.lGameRoomId;
 }
 - (SCGetAllCowBoyGameRoomHandHistoryRspBuilder*) setLGameRoomId:(SInt64) value {
-  result.hasLGameRoomId = YES;
-  result.lGameRoomId = value;
+  resultScgetAllCowBoyGameRoomHandHistoryRsp.hasLGameRoomId = YES;
+  resultScgetAllCowBoyGameRoomHandHistoryRsp.lGameRoomId = value;
   return self;
 }
 - (SCGetAllCowBoyGameRoomHandHistoryRspBuilder*) clearLGameRoomId {
-  result.hasLGameRoomId = NO;
-  result.lGameRoomId = 0L;
+  resultScgetAllCowBoyGameRoomHandHistoryRsp.hasLGameRoomId = NO;
+  resultScgetAllCowBoyGameRoomHandHistoryRsp.lGameRoomId = 0L;
   return self;
 }
-- (NSMutableArray *)vCowBoyHandResultInfo {
-  return result.vCowBoyHandResultInfoArray;
+- (NSMutableArray<CowBoyHandResultInfo*> *)vCowBoyHandResultInfo {
+  return resultScgetAllCowBoyGameRoomHandHistoryRsp.vCowBoyHandResultInfoArray;
 }
 - (CowBoyHandResultInfo*)vCowBoyHandResultInfoAtIndex:(NSUInteger)index {
-  return [result vCowBoyHandResultInfoAtIndex:index];
+  return [resultScgetAllCowBoyGameRoomHandHistoryRsp vCowBoyHandResultInfoAtIndex:index];
 }
 - (SCGetAllCowBoyGameRoomHandHistoryRspBuilder *)addVCowBoyHandResultInfo:(CowBoyHandResultInfo*)value {
-  if (result.vCowBoyHandResultInfoArray == nil) {
-    result.vCowBoyHandResultInfoArray = [[NSMutableArray alloc]init];
+  if (resultScgetAllCowBoyGameRoomHandHistoryRsp.vCowBoyHandResultInfoArray == nil) {
+    resultScgetAllCowBoyGameRoomHandHistoryRsp.vCowBoyHandResultInfoArray = [[NSMutableArray alloc]init];
   }
-  [result.vCowBoyHandResultInfoArray addObject:value];
+  [resultScgetAllCowBoyGameRoomHandHistoryRsp.vCowBoyHandResultInfoArray addObject:value];
   return self;
 }
-- (SCGetAllCowBoyGameRoomHandHistoryRspBuilder *)setVCowBoyHandResultInfoArray:(NSArray *)array {
-  result.vCowBoyHandResultInfoArray = [[NSMutableArray alloc]initWithArray:array];
+- (SCGetAllCowBoyGameRoomHandHistoryRspBuilder *)setVCowBoyHandResultInfoArray:(NSArray<CowBoyHandResultInfo*> *)array {
+  resultScgetAllCowBoyGameRoomHandHistoryRsp.vCowBoyHandResultInfoArray = [[NSMutableArray alloc]initWithArray:array];
   return self;
 }
 - (SCGetAllCowBoyGameRoomHandHistoryRspBuilder *)clearVCowBoyHandResultInfo {
-  result.vCowBoyHandResultInfoArray = nil;
+  resultScgetAllCowBoyGameRoomHandHistoryRsp.vCowBoyHandResultInfoArray = nil;
   return self;
 }
 @end
@@ -12518,18 +13216,18 @@ static SCGetAllCowBoyGameRoomHandHistoryRsp* defaultSCGetAllCowBoyGameRoomHandHi
 - (BOOL) hasUuid {
   return !!hasUuid_;
 }
-- (void) setHasUuid:(BOOL) value_ {
-  hasUuid_ = !!value_;
+- (void) setHasUuid:(BOOL) _value_ {
+  hasUuid_ = !!_value_;
 }
 @synthesize uuid;
 - (BOOL) hasLRoomId {
   return !!hasLRoomId_;
 }
-- (void) setHasLRoomId:(BOOL) value_ {
-  hasLRoomId_ = !!value_;
+- (void) setHasLRoomId:(BOOL) _value_ {
+  hasLRoomId_ = !!_value_;
 }
 @synthesize lRoomId;
-- (id) init {
+- (instancetype) init {
   if ((self = [super init])) {
     self.uuid = 0L;
     self.lRoomId = 0L;
@@ -12542,10 +13240,10 @@ static CSLeaveCowBoyRoom* defaultCSLeaveCowBoyRoomInstance = nil;
     defaultCSLeaveCowBoyRoomInstance = [[CSLeaveCowBoyRoom alloc] init];
   }
 }
-+ (CSLeaveCowBoyRoom*) defaultInstance {
++ (instancetype) defaultInstance {
   return defaultCSLeaveCowBoyRoomInstance;
 }
-- (CSLeaveCowBoyRoom*) defaultInstance {
+- (instancetype) defaultInstance {
   return defaultCSLeaveCowBoyRoomInstance;
 }
 - (BOOL) isInitialized {
@@ -12622,6 +13320,15 @@ static CSLeaveCowBoyRoom* defaultCSLeaveCowBoyRoomInstance = nil;
   }
   [self.unknownFields writeDescriptionTo:output withIndent:indent];
 }
+- (void) storeInDictionary:(NSMutableDictionary *)dictionary {
+  if (self.hasUuid) {
+    [dictionary setObject: [NSNumber numberWithLongLong:self.uuid] forKey: @"uuid"];
+  }
+  if (self.hasLRoomId) {
+    [dictionary setObject: [NSNumber numberWithLongLong:self.lRoomId] forKey: @"lRoomId"];
+  }
+  [self.unknownFields storeInDictionary:dictionary];
+}
 - (BOOL) isEqual:(id)other {
   if (other == self) {
     return YES;
@@ -12651,26 +13358,26 @@ static CSLeaveCowBoyRoom* defaultCSLeaveCowBoyRoomInstance = nil;
 @end
 
 @interface CSLeaveCowBoyRoomBuilder()
-@property (strong) CSLeaveCowBoyRoom* result;
+@property (strong) CSLeaveCowBoyRoom* resultCsleaveCowBoyRoom;
 @end
 
 @implementation CSLeaveCowBoyRoomBuilder
-@synthesize result;
-- (id) init {
+@synthesize resultCsleaveCowBoyRoom;
+- (instancetype) init {
   if ((self = [super init])) {
-    self.result = [[CSLeaveCowBoyRoom alloc] init];
+    self.resultCsleaveCowBoyRoom = [[CSLeaveCowBoyRoom alloc] init];
   }
   return self;
 }
 - (PBGeneratedMessage*) internalGetResult {
-  return result;
+  return resultCsleaveCowBoyRoom;
 }
 - (CSLeaveCowBoyRoomBuilder*) clear {
-  self.result = [[CSLeaveCowBoyRoom alloc] init];
+  self.resultCsleaveCowBoyRoom = [[CSLeaveCowBoyRoom alloc] init];
   return self;
 }
 - (CSLeaveCowBoyRoomBuilder*) clone {
-  return [CSLeaveCowBoyRoom builderWithPrototype:result];
+  return [CSLeaveCowBoyRoom builderWithPrototype:resultCsleaveCowBoyRoom];
 }
 - (CSLeaveCowBoyRoom*) defaultInstance {
   return [CSLeaveCowBoyRoom defaultInstance];
@@ -12680,8 +13387,8 @@ static CSLeaveCowBoyRoom* defaultCSLeaveCowBoyRoomInstance = nil;
   return [self buildPartial];
 }
 - (CSLeaveCowBoyRoom*) buildPartial {
-  CSLeaveCowBoyRoom* returnMe = result;
-  self.result = nil;
+  CSLeaveCowBoyRoom* returnMe = resultCsleaveCowBoyRoom;
+  self.resultCsleaveCowBoyRoom = nil;
   return returnMe;
 }
 - (CSLeaveCowBoyRoomBuilder*) mergeFrom:(CSLeaveCowBoyRoom*) other {
@@ -12727,35 +13434,35 @@ static CSLeaveCowBoyRoom* defaultCSLeaveCowBoyRoomInstance = nil;
   }
 }
 - (BOOL) hasUuid {
-  return result.hasUuid;
+  return resultCsleaveCowBoyRoom.hasUuid;
 }
 - (SInt64) uuid {
-  return result.uuid;
+  return resultCsleaveCowBoyRoom.uuid;
 }
 - (CSLeaveCowBoyRoomBuilder*) setUuid:(SInt64) value {
-  result.hasUuid = YES;
-  result.uuid = value;
+  resultCsleaveCowBoyRoom.hasUuid = YES;
+  resultCsleaveCowBoyRoom.uuid = value;
   return self;
 }
 - (CSLeaveCowBoyRoomBuilder*) clearUuid {
-  result.hasUuid = NO;
-  result.uuid = 0L;
+  resultCsleaveCowBoyRoom.hasUuid = NO;
+  resultCsleaveCowBoyRoom.uuid = 0L;
   return self;
 }
 - (BOOL) hasLRoomId {
-  return result.hasLRoomId;
+  return resultCsleaveCowBoyRoom.hasLRoomId;
 }
 - (SInt64) lRoomId {
-  return result.lRoomId;
+  return resultCsleaveCowBoyRoom.lRoomId;
 }
 - (CSLeaveCowBoyRoomBuilder*) setLRoomId:(SInt64) value {
-  result.hasLRoomId = YES;
-  result.lRoomId = value;
+  resultCsleaveCowBoyRoom.hasLRoomId = YES;
+  resultCsleaveCowBoyRoom.lRoomId = value;
   return self;
 }
 - (CSLeaveCowBoyRoomBuilder*) clearLRoomId {
-  result.hasLRoomId = NO;
-  result.lRoomId = 0L;
+  resultCsleaveCowBoyRoom.hasLRoomId = NO;
+  resultCsleaveCowBoyRoom.lRoomId = 0L;
   return self;
 }
 @end
@@ -12770,18 +13477,18 @@ static CSLeaveCowBoyRoom* defaultCSLeaveCowBoyRoomInstance = nil;
 - (BOOL) hasEErrCode {
   return !!hasEErrCode_;
 }
-- (void) setHasEErrCode:(BOOL) value_ {
-  hasEErrCode_ = !!value_;
+- (void) setHasEErrCode:(BOOL) _value_ {
+  hasEErrCode_ = !!_value_;
 }
 @synthesize eErrCode;
 - (BOOL) hasLRoomId {
   return !!hasLRoomId_;
 }
-- (void) setHasLRoomId:(BOOL) value_ {
-  hasLRoomId_ = !!value_;
+- (void) setHasLRoomId:(BOOL) _value_ {
+  hasLRoomId_ = !!_value_;
 }
 @synthesize lRoomId;
-- (id) init {
+- (instancetype) init {
   if ((self = [super init])) {
     self.eErrCode = ERROR_CODE_TYPEErrorCodeTypeSuccess;
     self.lRoomId = 0L;
@@ -12794,10 +13501,10 @@ static SCLeaveCowBoyRoomRsp* defaultSCLeaveCowBoyRoomRspInstance = nil;
     defaultSCLeaveCowBoyRoomRspInstance = [[SCLeaveCowBoyRoomRsp alloc] init];
   }
 }
-+ (SCLeaveCowBoyRoomRsp*) defaultInstance {
++ (instancetype) defaultInstance {
   return defaultSCLeaveCowBoyRoomRspInstance;
 }
-- (SCLeaveCowBoyRoomRsp*) defaultInstance {
+- (instancetype) defaultInstance {
   return defaultSCLeaveCowBoyRoomRspInstance;
 }
 - (BOOL) isInitialized {
@@ -12864,12 +13571,21 @@ static SCLeaveCowBoyRoomRsp* defaultSCLeaveCowBoyRoomRspInstance = nil;
 }
 - (void) writeDescriptionTo:(NSMutableString*) output withIndent:(NSString*) indent {
   if (self.hasEErrCode) {
-    [output appendFormat:@"%@%@: %d\n", indent, @"eErrCode", self.eErrCode];
+    [output appendFormat:@"%@%@: %@\n", indent, @"eErrCode", NSStringFromERROR_CODE_TYPE(self.eErrCode)];
   }
   if (self.hasLRoomId) {
     [output appendFormat:@"%@%@: %@\n", indent, @"lRoomId", [NSNumber numberWithLongLong:self.lRoomId]];
   }
   [self.unknownFields writeDescriptionTo:output withIndent:indent];
+}
+- (void) storeInDictionary:(NSMutableDictionary *)dictionary {
+  if (self.hasEErrCode) {
+    [dictionary setObject: @(self.eErrCode) forKey: @"eErrCode"];
+  }
+  if (self.hasLRoomId) {
+    [dictionary setObject: [NSNumber numberWithLongLong:self.lRoomId] forKey: @"lRoomId"];
+  }
+  [self.unknownFields storeInDictionary:dictionary];
 }
 - (BOOL) isEqual:(id)other {
   if (other == self) {
@@ -12900,26 +13616,26 @@ static SCLeaveCowBoyRoomRsp* defaultSCLeaveCowBoyRoomRspInstance = nil;
 @end
 
 @interface SCLeaveCowBoyRoomRspBuilder()
-@property (strong) SCLeaveCowBoyRoomRsp* result;
+@property (strong) SCLeaveCowBoyRoomRsp* resultScleaveCowBoyRoomRsp;
 @end
 
 @implementation SCLeaveCowBoyRoomRspBuilder
-@synthesize result;
-- (id) init {
+@synthesize resultScleaveCowBoyRoomRsp;
+- (instancetype) init {
   if ((self = [super init])) {
-    self.result = [[SCLeaveCowBoyRoomRsp alloc] init];
+    self.resultScleaveCowBoyRoomRsp = [[SCLeaveCowBoyRoomRsp alloc] init];
   }
   return self;
 }
 - (PBGeneratedMessage*) internalGetResult {
-  return result;
+  return resultScleaveCowBoyRoomRsp;
 }
 - (SCLeaveCowBoyRoomRspBuilder*) clear {
-  self.result = [[SCLeaveCowBoyRoomRsp alloc] init];
+  self.resultScleaveCowBoyRoomRsp = [[SCLeaveCowBoyRoomRsp alloc] init];
   return self;
 }
 - (SCLeaveCowBoyRoomRspBuilder*) clone {
-  return [SCLeaveCowBoyRoomRsp builderWithPrototype:result];
+  return [SCLeaveCowBoyRoomRsp builderWithPrototype:resultScleaveCowBoyRoomRsp];
 }
 - (SCLeaveCowBoyRoomRsp*) defaultInstance {
   return [SCLeaveCowBoyRoomRsp defaultInstance];
@@ -12929,8 +13645,8 @@ static SCLeaveCowBoyRoomRsp* defaultSCLeaveCowBoyRoomRspInstance = nil;
   return [self buildPartial];
 }
 - (SCLeaveCowBoyRoomRsp*) buildPartial {
-  SCLeaveCowBoyRoomRsp* returnMe = result;
-  self.result = nil;
+  SCLeaveCowBoyRoomRsp* returnMe = resultScleaveCowBoyRoomRsp;
+  self.resultScleaveCowBoyRoomRsp = nil;
   return returnMe;
 }
 - (SCLeaveCowBoyRoomRspBuilder*) mergeFrom:(SCLeaveCowBoyRoomRsp*) other {
@@ -12981,35 +13697,35 @@ static SCLeaveCowBoyRoomRsp* defaultSCLeaveCowBoyRoomRspInstance = nil;
   }
 }
 - (BOOL) hasEErrCode {
-  return result.hasEErrCode;
+  return resultScleaveCowBoyRoomRsp.hasEErrCode;
 }
 - (ERROR_CODE_TYPE) eErrCode {
-  return result.eErrCode;
+  return resultScleaveCowBoyRoomRsp.eErrCode;
 }
 - (SCLeaveCowBoyRoomRspBuilder*) setEErrCode:(ERROR_CODE_TYPE) value {
-  result.hasEErrCode = YES;
-  result.eErrCode = value;
+  resultScleaveCowBoyRoomRsp.hasEErrCode = YES;
+  resultScleaveCowBoyRoomRsp.eErrCode = value;
   return self;
 }
 - (SCLeaveCowBoyRoomRspBuilder*) clearEErrCode {
-  result.hasEErrCode = NO;
-  result.eErrCode = ERROR_CODE_TYPEErrorCodeTypeSuccess;
+  resultScleaveCowBoyRoomRsp.hasEErrCode = NO;
+  resultScleaveCowBoyRoomRsp.eErrCode = ERROR_CODE_TYPEErrorCodeTypeSuccess;
   return self;
 }
 - (BOOL) hasLRoomId {
-  return result.hasLRoomId;
+  return resultScleaveCowBoyRoomRsp.hasLRoomId;
 }
 - (SInt64) lRoomId {
-  return result.lRoomId;
+  return resultScleaveCowBoyRoomRsp.lRoomId;
 }
 - (SCLeaveCowBoyRoomRspBuilder*) setLRoomId:(SInt64) value {
-  result.hasLRoomId = YES;
-  result.lRoomId = value;
+  resultScleaveCowBoyRoomRsp.hasLRoomId = YES;
+  resultScleaveCowBoyRoomRsp.lRoomId = value;
   return self;
 }
 - (SCLeaveCowBoyRoomRspBuilder*) clearLRoomId {
-  result.hasLRoomId = NO;
-  result.lRoomId = 0L;
+  resultScleaveCowBoyRoomRsp.hasLRoomId = NO;
+  resultScleaveCowBoyRoomRsp.lRoomId = 0L;
   return self;
 }
 @end
@@ -13024,18 +13740,18 @@ static SCLeaveCowBoyRoomRsp* defaultSCLeaveCowBoyRoomRspInstance = nil;
 - (BOOL) hasUuid {
   return !!hasUuid_;
 }
-- (void) setHasUuid:(BOOL) value_ {
-  hasUuid_ = !!value_;
+- (void) setHasUuid:(BOOL) _value_ {
+  hasUuid_ = !!_value_;
 }
 @synthesize uuid;
 - (BOOL) hasLRoomId {
   return !!hasLRoomId_;
 }
-- (void) setHasLRoomId:(BOOL) value_ {
-  hasLRoomId_ = !!value_;
+- (void) setHasLRoomId:(BOOL) _value_ {
+  hasLRoomId_ = !!_value_;
 }
 @synthesize lRoomId;
-- (id) init {
+- (instancetype) init {
   if ((self = [super init])) {
     self.uuid = 0L;
     self.lRoomId = 0L;
@@ -13048,10 +13764,10 @@ static CSGetCowBoyStandByList* defaultCSGetCowBoyStandByListInstance = nil;
     defaultCSGetCowBoyStandByListInstance = [[CSGetCowBoyStandByList alloc] init];
   }
 }
-+ (CSGetCowBoyStandByList*) defaultInstance {
++ (instancetype) defaultInstance {
   return defaultCSGetCowBoyStandByListInstance;
 }
-- (CSGetCowBoyStandByList*) defaultInstance {
+- (instancetype) defaultInstance {
   return defaultCSGetCowBoyStandByListInstance;
 }
 - (BOOL) isInitialized {
@@ -13125,6 +13841,15 @@ static CSGetCowBoyStandByList* defaultCSGetCowBoyStandByListInstance = nil;
   }
   [self.unknownFields writeDescriptionTo:output withIndent:indent];
 }
+- (void) storeInDictionary:(NSMutableDictionary *)dictionary {
+  if (self.hasUuid) {
+    [dictionary setObject: [NSNumber numberWithLongLong:self.uuid] forKey: @"uuid"];
+  }
+  if (self.hasLRoomId) {
+    [dictionary setObject: [NSNumber numberWithLongLong:self.lRoomId] forKey: @"lRoomId"];
+  }
+  [self.unknownFields storeInDictionary:dictionary];
+}
 - (BOOL) isEqual:(id)other {
   if (other == self) {
     return YES;
@@ -13154,26 +13879,26 @@ static CSGetCowBoyStandByList* defaultCSGetCowBoyStandByListInstance = nil;
 @end
 
 @interface CSGetCowBoyStandByListBuilder()
-@property (strong) CSGetCowBoyStandByList* result;
+@property (strong) CSGetCowBoyStandByList* resultCsgetCowBoyStandByList;
 @end
 
 @implementation CSGetCowBoyStandByListBuilder
-@synthesize result;
-- (id) init {
+@synthesize resultCsgetCowBoyStandByList;
+- (instancetype) init {
   if ((self = [super init])) {
-    self.result = [[CSGetCowBoyStandByList alloc] init];
+    self.resultCsgetCowBoyStandByList = [[CSGetCowBoyStandByList alloc] init];
   }
   return self;
 }
 - (PBGeneratedMessage*) internalGetResult {
-  return result;
+  return resultCsgetCowBoyStandByList;
 }
 - (CSGetCowBoyStandByListBuilder*) clear {
-  self.result = [[CSGetCowBoyStandByList alloc] init];
+  self.resultCsgetCowBoyStandByList = [[CSGetCowBoyStandByList alloc] init];
   return self;
 }
 - (CSGetCowBoyStandByListBuilder*) clone {
-  return [CSGetCowBoyStandByList builderWithPrototype:result];
+  return [CSGetCowBoyStandByList builderWithPrototype:resultCsgetCowBoyStandByList];
 }
 - (CSGetCowBoyStandByList*) defaultInstance {
   return [CSGetCowBoyStandByList defaultInstance];
@@ -13183,8 +13908,8 @@ static CSGetCowBoyStandByList* defaultCSGetCowBoyStandByListInstance = nil;
   return [self buildPartial];
 }
 - (CSGetCowBoyStandByList*) buildPartial {
-  CSGetCowBoyStandByList* returnMe = result;
-  self.result = nil;
+  CSGetCowBoyStandByList* returnMe = resultCsgetCowBoyStandByList;
+  self.resultCsgetCowBoyStandByList = nil;
   return returnMe;
 }
 - (CSGetCowBoyStandByListBuilder*) mergeFrom:(CSGetCowBoyStandByList*) other {
@@ -13230,35 +13955,35 @@ static CSGetCowBoyStandByList* defaultCSGetCowBoyStandByListInstance = nil;
   }
 }
 - (BOOL) hasUuid {
-  return result.hasUuid;
+  return resultCsgetCowBoyStandByList.hasUuid;
 }
 - (SInt64) uuid {
-  return result.uuid;
+  return resultCsgetCowBoyStandByList.uuid;
 }
 - (CSGetCowBoyStandByListBuilder*) setUuid:(SInt64) value {
-  result.hasUuid = YES;
-  result.uuid = value;
+  resultCsgetCowBoyStandByList.hasUuid = YES;
+  resultCsgetCowBoyStandByList.uuid = value;
   return self;
 }
 - (CSGetCowBoyStandByListBuilder*) clearUuid {
-  result.hasUuid = NO;
-  result.uuid = 0L;
+  resultCsgetCowBoyStandByList.hasUuid = NO;
+  resultCsgetCowBoyStandByList.uuid = 0L;
   return self;
 }
 - (BOOL) hasLRoomId {
-  return result.hasLRoomId;
+  return resultCsgetCowBoyStandByList.hasLRoomId;
 }
 - (SInt64) lRoomId {
-  return result.lRoomId;
+  return resultCsgetCowBoyStandByList.lRoomId;
 }
 - (CSGetCowBoyStandByListBuilder*) setLRoomId:(SInt64) value {
-  result.hasLRoomId = YES;
-  result.lRoomId = value;
+  resultCsgetCowBoyStandByList.hasLRoomId = YES;
+  resultCsgetCowBoyStandByList.lRoomId = value;
   return self;
 }
 - (CSGetCowBoyStandByListBuilder*) clearLRoomId {
-  result.hasLRoomId = NO;
-  result.lRoomId = 0L;
+  resultCsgetCowBoyStandByList.hasLRoomId = NO;
+  resultCsgetCowBoyStandByList.lRoomId = 0L;
   return self;
 }
 @end
@@ -13266,7 +13991,7 @@ static CSGetCowBoyStandByList* defaultCSGetCowBoyStandByListInstance = nil;
 @interface SCGetCowBoyStandByListRsp ()
 @property ERROR_CODE_TYPE eErrCode;
 @property SInt64 lRoomId;
-@property (strong) NSMutableArray * vStandBysArray;
+@property (strong) NSMutableArray<UserBaseInfoNet*> * vStandBysArray;
 @end
 
 @implementation SCGetCowBoyStandByListRsp
@@ -13274,20 +13999,20 @@ static CSGetCowBoyStandByList* defaultCSGetCowBoyStandByListInstance = nil;
 - (BOOL) hasEErrCode {
   return !!hasEErrCode_;
 }
-- (void) setHasEErrCode:(BOOL) value_ {
-  hasEErrCode_ = !!value_;
+- (void) setHasEErrCode:(BOOL) _value_ {
+  hasEErrCode_ = !!_value_;
 }
 @synthesize eErrCode;
 - (BOOL) hasLRoomId {
   return !!hasLRoomId_;
 }
-- (void) setHasLRoomId:(BOOL) value_ {
-  hasLRoomId_ = !!value_;
+- (void) setHasLRoomId:(BOOL) _value_ {
+  hasLRoomId_ = !!_value_;
 }
 @synthesize lRoomId;
 @synthesize vStandBysArray;
 @dynamic vStandBys;
-- (id) init {
+- (instancetype) init {
   if ((self = [super init])) {
     self.eErrCode = ERROR_CODE_TYPEErrorCodeTypeSuccess;
     self.lRoomId = 0L;
@@ -13300,13 +14025,13 @@ static SCGetCowBoyStandByListRsp* defaultSCGetCowBoyStandByListRspInstance = nil
     defaultSCGetCowBoyStandByListRspInstance = [[SCGetCowBoyStandByListRsp alloc] init];
   }
 }
-+ (SCGetCowBoyStandByListRsp*) defaultInstance {
++ (instancetype) defaultInstance {
   return defaultSCGetCowBoyStandByListRspInstance;
 }
-- (SCGetCowBoyStandByListRsp*) defaultInstance {
+- (instancetype) defaultInstance {
   return defaultSCGetCowBoyStandByListRspInstance;
 }
-- (NSArray *)vStandBys {
+- (NSArray<UserBaseInfoNet*> *)vStandBys {
   return vStandBysArray;
 }
 - (UserBaseInfoNet*)vStandBysAtIndex:(NSUInteger)index {
@@ -13390,7 +14115,7 @@ static SCGetCowBoyStandByListRsp* defaultSCGetCowBoyStandByListRspInstance = nil
 }
 - (void) writeDescriptionTo:(NSMutableString*) output withIndent:(NSString*) indent {
   if (self.hasEErrCode) {
-    [output appendFormat:@"%@%@: %d\n", indent, @"eErrCode", self.eErrCode];
+    [output appendFormat:@"%@%@: %@\n", indent, @"eErrCode", NSStringFromERROR_CODE_TYPE(self.eErrCode)];
   }
   if (self.hasLRoomId) {
     [output appendFormat:@"%@%@: %@\n", indent, @"lRoomId", [NSNumber numberWithLongLong:self.lRoomId]];
@@ -13402,6 +14127,20 @@ static SCGetCowBoyStandByListRsp* defaultSCGetCowBoyStandByListRspInstance = nil
     [output appendFormat:@"%@}\n", indent];
   }];
   [self.unknownFields writeDescriptionTo:output withIndent:indent];
+}
+- (void) storeInDictionary:(NSMutableDictionary *)dictionary {
+  if (self.hasEErrCode) {
+    [dictionary setObject: @(self.eErrCode) forKey: @"eErrCode"];
+  }
+  if (self.hasLRoomId) {
+    [dictionary setObject: [NSNumber numberWithLongLong:self.lRoomId] forKey: @"lRoomId"];
+  }
+  for (UserBaseInfoNet* element in self.vStandBysArray) {
+    NSMutableDictionary *elementDictionary = [NSMutableDictionary dictionary];
+    [element storeInDictionary:elementDictionary];
+    [dictionary setObject:[NSDictionary dictionaryWithDictionary:elementDictionary] forKey:@"vStandBys"];
+  }
+  [self.unknownFields storeInDictionary:dictionary];
 }
 - (BOOL) isEqual:(id)other {
   if (other == self) {
@@ -13436,26 +14175,26 @@ static SCGetCowBoyStandByListRsp* defaultSCGetCowBoyStandByListRspInstance = nil
 @end
 
 @interface SCGetCowBoyStandByListRspBuilder()
-@property (strong) SCGetCowBoyStandByListRsp* result;
+@property (strong) SCGetCowBoyStandByListRsp* resultScgetCowBoyStandByListRsp;
 @end
 
 @implementation SCGetCowBoyStandByListRspBuilder
-@synthesize result;
-- (id) init {
+@synthesize resultScgetCowBoyStandByListRsp;
+- (instancetype) init {
   if ((self = [super init])) {
-    self.result = [[SCGetCowBoyStandByListRsp alloc] init];
+    self.resultScgetCowBoyStandByListRsp = [[SCGetCowBoyStandByListRsp alloc] init];
   }
   return self;
 }
 - (PBGeneratedMessage*) internalGetResult {
-  return result;
+  return resultScgetCowBoyStandByListRsp;
 }
 - (SCGetCowBoyStandByListRspBuilder*) clear {
-  self.result = [[SCGetCowBoyStandByListRsp alloc] init];
+  self.resultScgetCowBoyStandByListRsp = [[SCGetCowBoyStandByListRsp alloc] init];
   return self;
 }
 - (SCGetCowBoyStandByListRspBuilder*) clone {
-  return [SCGetCowBoyStandByListRsp builderWithPrototype:result];
+  return [SCGetCowBoyStandByListRsp builderWithPrototype:resultScgetCowBoyStandByListRsp];
 }
 - (SCGetCowBoyStandByListRsp*) defaultInstance {
   return [SCGetCowBoyStandByListRsp defaultInstance];
@@ -13465,8 +14204,8 @@ static SCGetCowBoyStandByListRsp* defaultSCGetCowBoyStandByListRspInstance = nil
   return [self buildPartial];
 }
 - (SCGetCowBoyStandByListRsp*) buildPartial {
-  SCGetCowBoyStandByListRsp* returnMe = result;
-  self.result = nil;
+  SCGetCowBoyStandByListRsp* returnMe = resultScgetCowBoyStandByListRsp;
+  self.resultScgetCowBoyStandByListRsp = nil;
   return returnMe;
 }
 - (SCGetCowBoyStandByListRspBuilder*) mergeFrom:(SCGetCowBoyStandByListRsp*) other {
@@ -13480,10 +14219,10 @@ static SCGetCowBoyStandByListRsp* defaultSCGetCowBoyStandByListRspInstance = nil
     [self setLRoomId:other.lRoomId];
   }
   if (other.vStandBysArray.count > 0) {
-    if (result.vStandBysArray == nil) {
-      result.vStandBysArray = [[NSMutableArray alloc] initWithArray:other.vStandBysArray];
+    if (resultScgetCowBoyStandByListRsp.vStandBysArray == nil) {
+      resultScgetCowBoyStandByListRsp.vStandBysArray = [[NSMutableArray alloc] initWithArray:other.vStandBysArray];
     } else {
-      [result.vStandBysArray addObjectsFromArray:other.vStandBysArray];
+      [resultScgetCowBoyStandByListRsp.vStandBysArray addObjectsFromArray:other.vStandBysArray];
     }
   }
   [self mergeUnknownFields:other.unknownFields];
@@ -13530,56 +14269,56 @@ static SCGetCowBoyStandByListRsp* defaultSCGetCowBoyStandByListRspInstance = nil
   }
 }
 - (BOOL) hasEErrCode {
-  return result.hasEErrCode;
+  return resultScgetCowBoyStandByListRsp.hasEErrCode;
 }
 - (ERROR_CODE_TYPE) eErrCode {
-  return result.eErrCode;
+  return resultScgetCowBoyStandByListRsp.eErrCode;
 }
 - (SCGetCowBoyStandByListRspBuilder*) setEErrCode:(ERROR_CODE_TYPE) value {
-  result.hasEErrCode = YES;
-  result.eErrCode = value;
+  resultScgetCowBoyStandByListRsp.hasEErrCode = YES;
+  resultScgetCowBoyStandByListRsp.eErrCode = value;
   return self;
 }
 - (SCGetCowBoyStandByListRspBuilder*) clearEErrCode {
-  result.hasEErrCode = NO;
-  result.eErrCode = ERROR_CODE_TYPEErrorCodeTypeSuccess;
+  resultScgetCowBoyStandByListRsp.hasEErrCode = NO;
+  resultScgetCowBoyStandByListRsp.eErrCode = ERROR_CODE_TYPEErrorCodeTypeSuccess;
   return self;
 }
 - (BOOL) hasLRoomId {
-  return result.hasLRoomId;
+  return resultScgetCowBoyStandByListRsp.hasLRoomId;
 }
 - (SInt64) lRoomId {
-  return result.lRoomId;
+  return resultScgetCowBoyStandByListRsp.lRoomId;
 }
 - (SCGetCowBoyStandByListRspBuilder*) setLRoomId:(SInt64) value {
-  result.hasLRoomId = YES;
-  result.lRoomId = value;
+  resultScgetCowBoyStandByListRsp.hasLRoomId = YES;
+  resultScgetCowBoyStandByListRsp.lRoomId = value;
   return self;
 }
 - (SCGetCowBoyStandByListRspBuilder*) clearLRoomId {
-  result.hasLRoomId = NO;
-  result.lRoomId = 0L;
+  resultScgetCowBoyStandByListRsp.hasLRoomId = NO;
+  resultScgetCowBoyStandByListRsp.lRoomId = 0L;
   return self;
 }
-- (NSMutableArray *)vStandBys {
-  return result.vStandBysArray;
+- (NSMutableArray<UserBaseInfoNet*> *)vStandBys {
+  return resultScgetCowBoyStandByListRsp.vStandBysArray;
 }
 - (UserBaseInfoNet*)vStandBysAtIndex:(NSUInteger)index {
-  return [result vStandBysAtIndex:index];
+  return [resultScgetCowBoyStandByListRsp vStandBysAtIndex:index];
 }
 - (SCGetCowBoyStandByListRspBuilder *)addVStandBys:(UserBaseInfoNet*)value {
-  if (result.vStandBysArray == nil) {
-    result.vStandBysArray = [[NSMutableArray alloc]init];
+  if (resultScgetCowBoyStandByListRsp.vStandBysArray == nil) {
+    resultScgetCowBoyStandByListRsp.vStandBysArray = [[NSMutableArray alloc]init];
   }
-  [result.vStandBysArray addObject:value];
+  [resultScgetCowBoyStandByListRsp.vStandBysArray addObject:value];
   return self;
 }
-- (SCGetCowBoyStandByListRspBuilder *)setVStandBysArray:(NSArray *)array {
-  result.vStandBysArray = [[NSMutableArray alloc]initWithArray:array];
+- (SCGetCowBoyStandByListRspBuilder *)setVStandBysArray:(NSArray<UserBaseInfoNet*> *)array {
+  resultScgetCowBoyStandByListRsp.vStandBysArray = [[NSMutableArray alloc]initWithArray:array];
   return self;
 }
 - (SCGetCowBoyStandByListRspBuilder *)clearVStandBys {
-  result.vStandBysArray = nil;
+  resultScgetCowBoyStandByListRsp.vStandBysArray = nil;
   return self;
 }
 @end
@@ -13594,18 +14333,18 @@ static SCGetCowBoyStandByListRsp* defaultSCGetCowBoyStandByListRspInstance = nil
 - (BOOL) hasUuid {
   return !!hasUuid_;
 }
-- (void) setHasUuid:(BOOL) value_ {
-  hasUuid_ = !!value_;
+- (void) setHasUuid:(BOOL) _value_ {
+  hasUuid_ = !!_value_;
 }
 @synthesize uuid;
 - (BOOL) hasLGameRoomId {
   return !!hasLGameRoomId_;
 }
-- (void) setHasLGameRoomId:(BOOL) value_ {
-  hasLGameRoomId_ = !!value_;
+- (void) setHasLGameRoomId:(BOOL) _value_ {
+  hasLGameRoomId_ = !!_value_;
 }
 @synthesize lGameRoomId;
-- (id) init {
+- (instancetype) init {
   if ((self = [super init])) {
     self.uuid = 0L;
     self.lGameRoomId = 0L;
@@ -13618,10 +14357,10 @@ static CSGetCowBoyGameRoomLeagueClubs* defaultCSGetCowBoyGameRoomLeagueClubsInst
     defaultCSGetCowBoyGameRoomLeagueClubsInstance = [[CSGetCowBoyGameRoomLeagueClubs alloc] init];
   }
 }
-+ (CSGetCowBoyGameRoomLeagueClubs*) defaultInstance {
++ (instancetype) defaultInstance {
   return defaultCSGetCowBoyGameRoomLeagueClubsInstance;
 }
-- (CSGetCowBoyGameRoomLeagueClubs*) defaultInstance {
+- (instancetype) defaultInstance {
   return defaultCSGetCowBoyGameRoomLeagueClubsInstance;
 }
 - (BOOL) isInitialized {
@@ -13698,6 +14437,15 @@ static CSGetCowBoyGameRoomLeagueClubs* defaultCSGetCowBoyGameRoomLeagueClubsInst
   }
   [self.unknownFields writeDescriptionTo:output withIndent:indent];
 }
+- (void) storeInDictionary:(NSMutableDictionary *)dictionary {
+  if (self.hasUuid) {
+    [dictionary setObject: [NSNumber numberWithLongLong:self.uuid] forKey: @"uuid"];
+  }
+  if (self.hasLGameRoomId) {
+    [dictionary setObject: [NSNumber numberWithLongLong:self.lGameRoomId] forKey: @"lGameRoomId"];
+  }
+  [self.unknownFields storeInDictionary:dictionary];
+}
 - (BOOL) isEqual:(id)other {
   if (other == self) {
     return YES;
@@ -13727,26 +14475,26 @@ static CSGetCowBoyGameRoomLeagueClubs* defaultCSGetCowBoyGameRoomLeagueClubsInst
 @end
 
 @interface CSGetCowBoyGameRoomLeagueClubsBuilder()
-@property (strong) CSGetCowBoyGameRoomLeagueClubs* result;
+@property (strong) CSGetCowBoyGameRoomLeagueClubs* resultCsgetCowBoyGameRoomLeagueClubs;
 @end
 
 @implementation CSGetCowBoyGameRoomLeagueClubsBuilder
-@synthesize result;
-- (id) init {
+@synthesize resultCsgetCowBoyGameRoomLeagueClubs;
+- (instancetype) init {
   if ((self = [super init])) {
-    self.result = [[CSGetCowBoyGameRoomLeagueClubs alloc] init];
+    self.resultCsgetCowBoyGameRoomLeagueClubs = [[CSGetCowBoyGameRoomLeagueClubs alloc] init];
   }
   return self;
 }
 - (PBGeneratedMessage*) internalGetResult {
-  return result;
+  return resultCsgetCowBoyGameRoomLeagueClubs;
 }
 - (CSGetCowBoyGameRoomLeagueClubsBuilder*) clear {
-  self.result = [[CSGetCowBoyGameRoomLeagueClubs alloc] init];
+  self.resultCsgetCowBoyGameRoomLeagueClubs = [[CSGetCowBoyGameRoomLeagueClubs alloc] init];
   return self;
 }
 - (CSGetCowBoyGameRoomLeagueClubsBuilder*) clone {
-  return [CSGetCowBoyGameRoomLeagueClubs builderWithPrototype:result];
+  return [CSGetCowBoyGameRoomLeagueClubs builderWithPrototype:resultCsgetCowBoyGameRoomLeagueClubs];
 }
 - (CSGetCowBoyGameRoomLeagueClubs*) defaultInstance {
   return [CSGetCowBoyGameRoomLeagueClubs defaultInstance];
@@ -13756,8 +14504,8 @@ static CSGetCowBoyGameRoomLeagueClubs* defaultCSGetCowBoyGameRoomLeagueClubsInst
   return [self buildPartial];
 }
 - (CSGetCowBoyGameRoomLeagueClubs*) buildPartial {
-  CSGetCowBoyGameRoomLeagueClubs* returnMe = result;
-  self.result = nil;
+  CSGetCowBoyGameRoomLeagueClubs* returnMe = resultCsgetCowBoyGameRoomLeagueClubs;
+  self.resultCsgetCowBoyGameRoomLeagueClubs = nil;
   return returnMe;
 }
 - (CSGetCowBoyGameRoomLeagueClubsBuilder*) mergeFrom:(CSGetCowBoyGameRoomLeagueClubs*) other {
@@ -13803,35 +14551,35 @@ static CSGetCowBoyGameRoomLeagueClubs* defaultCSGetCowBoyGameRoomLeagueClubsInst
   }
 }
 - (BOOL) hasUuid {
-  return result.hasUuid;
+  return resultCsgetCowBoyGameRoomLeagueClubs.hasUuid;
 }
 - (SInt64) uuid {
-  return result.uuid;
+  return resultCsgetCowBoyGameRoomLeagueClubs.uuid;
 }
 - (CSGetCowBoyGameRoomLeagueClubsBuilder*) setUuid:(SInt64) value {
-  result.hasUuid = YES;
-  result.uuid = value;
+  resultCsgetCowBoyGameRoomLeagueClubs.hasUuid = YES;
+  resultCsgetCowBoyGameRoomLeagueClubs.uuid = value;
   return self;
 }
 - (CSGetCowBoyGameRoomLeagueClubsBuilder*) clearUuid {
-  result.hasUuid = NO;
-  result.uuid = 0L;
+  resultCsgetCowBoyGameRoomLeagueClubs.hasUuid = NO;
+  resultCsgetCowBoyGameRoomLeagueClubs.uuid = 0L;
   return self;
 }
 - (BOOL) hasLGameRoomId {
-  return result.hasLGameRoomId;
+  return resultCsgetCowBoyGameRoomLeagueClubs.hasLGameRoomId;
 }
 - (SInt64) lGameRoomId {
-  return result.lGameRoomId;
+  return resultCsgetCowBoyGameRoomLeagueClubs.lGameRoomId;
 }
 - (CSGetCowBoyGameRoomLeagueClubsBuilder*) setLGameRoomId:(SInt64) value {
-  result.hasLGameRoomId = YES;
-  result.lGameRoomId = value;
+  resultCsgetCowBoyGameRoomLeagueClubs.hasLGameRoomId = YES;
+  resultCsgetCowBoyGameRoomLeagueClubs.lGameRoomId = value;
   return self;
 }
 - (CSGetCowBoyGameRoomLeagueClubsBuilder*) clearLGameRoomId {
-  result.hasLGameRoomId = NO;
-  result.lGameRoomId = 0L;
+  resultCsgetCowBoyGameRoomLeagueClubs.hasLGameRoomId = NO;
+  resultCsgetCowBoyGameRoomLeagueClubs.lGameRoomId = 0L;
   return self;
 }
 @end
@@ -13839,8 +14587,8 @@ static CSGetCowBoyGameRoomLeagueClubs* defaultCSGetCowBoyGameRoomLeagueClubsInst
 @interface SCGetCowBoyGameRoomLeagueClubsRsp ()
 @property ERROR_CODE_TYPE eErrCode;
 @property SInt64 lGameRoomId;
-@property (strong) NSMutableArray * vClubBaseInfosArray;
-@property (strong) NSMutableArray * vUserClubCreditCoinsArray;
+@property (strong) NSMutableArray<ClubBaseInfo*> * vClubBaseInfosArray;
+@property (strong) NSMutableArray<UserClubCreditCoin*> * vUserClubCreditCoinsArray;
 @end
 
 @implementation SCGetCowBoyGameRoomLeagueClubsRsp
@@ -13848,22 +14596,22 @@ static CSGetCowBoyGameRoomLeagueClubs* defaultCSGetCowBoyGameRoomLeagueClubsInst
 - (BOOL) hasEErrCode {
   return !!hasEErrCode_;
 }
-- (void) setHasEErrCode:(BOOL) value_ {
-  hasEErrCode_ = !!value_;
+- (void) setHasEErrCode:(BOOL) _value_ {
+  hasEErrCode_ = !!_value_;
 }
 @synthesize eErrCode;
 - (BOOL) hasLGameRoomId {
   return !!hasLGameRoomId_;
 }
-- (void) setHasLGameRoomId:(BOOL) value_ {
-  hasLGameRoomId_ = !!value_;
+- (void) setHasLGameRoomId:(BOOL) _value_ {
+  hasLGameRoomId_ = !!_value_;
 }
 @synthesize lGameRoomId;
 @synthesize vClubBaseInfosArray;
 @dynamic vClubBaseInfos;
 @synthesize vUserClubCreditCoinsArray;
 @dynamic vUserClubCreditCoins;
-- (id) init {
+- (instancetype) init {
   if ((self = [super init])) {
     self.eErrCode = ERROR_CODE_TYPEErrorCodeTypeSuccess;
     self.lGameRoomId = 0L;
@@ -13876,19 +14624,19 @@ static SCGetCowBoyGameRoomLeagueClubsRsp* defaultSCGetCowBoyGameRoomLeagueClubsR
     defaultSCGetCowBoyGameRoomLeagueClubsRspInstance = [[SCGetCowBoyGameRoomLeagueClubsRsp alloc] init];
   }
 }
-+ (SCGetCowBoyGameRoomLeagueClubsRsp*) defaultInstance {
++ (instancetype) defaultInstance {
   return defaultSCGetCowBoyGameRoomLeagueClubsRspInstance;
 }
-- (SCGetCowBoyGameRoomLeagueClubsRsp*) defaultInstance {
+- (instancetype) defaultInstance {
   return defaultSCGetCowBoyGameRoomLeagueClubsRspInstance;
 }
-- (NSArray *)vClubBaseInfos {
+- (NSArray<ClubBaseInfo*> *)vClubBaseInfos {
   return vClubBaseInfosArray;
 }
 - (ClubBaseInfo*)vClubBaseInfosAtIndex:(NSUInteger)index {
   return [vClubBaseInfosArray objectAtIndex:index];
 }
-- (NSArray *)vUserClubCreditCoins {
+- (NSArray<UserClubCreditCoin*> *)vUserClubCreditCoins {
   return vUserClubCreditCoinsArray;
 }
 - (UserClubCreditCoin*)vUserClubCreditCoinsAtIndex:(NSUInteger)index {
@@ -13978,7 +14726,7 @@ static SCGetCowBoyGameRoomLeagueClubsRsp* defaultSCGetCowBoyGameRoomLeagueClubsR
 }
 - (void) writeDescriptionTo:(NSMutableString*) output withIndent:(NSString*) indent {
   if (self.hasEErrCode) {
-    [output appendFormat:@"%@%@: %d\n", indent, @"eErrCode", self.eErrCode];
+    [output appendFormat:@"%@%@: %@\n", indent, @"eErrCode", NSStringFromERROR_CODE_TYPE(self.eErrCode)];
   }
   if (self.hasLGameRoomId) {
     [output appendFormat:@"%@%@: %@\n", indent, @"lGameRoomId", [NSNumber numberWithLongLong:self.lGameRoomId]];
@@ -13996,6 +14744,25 @@ static SCGetCowBoyGameRoomLeagueClubsRsp* defaultSCGetCowBoyGameRoomLeagueClubsR
     [output appendFormat:@"%@}\n", indent];
   }];
   [self.unknownFields writeDescriptionTo:output withIndent:indent];
+}
+- (void) storeInDictionary:(NSMutableDictionary *)dictionary {
+  if (self.hasEErrCode) {
+    [dictionary setObject: @(self.eErrCode) forKey: @"eErrCode"];
+  }
+  if (self.hasLGameRoomId) {
+    [dictionary setObject: [NSNumber numberWithLongLong:self.lGameRoomId] forKey: @"lGameRoomId"];
+  }
+  for (ClubBaseInfo* element in self.vClubBaseInfosArray) {
+    NSMutableDictionary *elementDictionary = [NSMutableDictionary dictionary];
+    [element storeInDictionary:elementDictionary];
+    [dictionary setObject:[NSDictionary dictionaryWithDictionary:elementDictionary] forKey:@"vClubBaseInfos"];
+  }
+  for (UserClubCreditCoin* element in self.vUserClubCreditCoinsArray) {
+    NSMutableDictionary *elementDictionary = [NSMutableDictionary dictionary];
+    [element storeInDictionary:elementDictionary];
+    [dictionary setObject:[NSDictionary dictionaryWithDictionary:elementDictionary] forKey:@"vUserClubCreditCoins"];
+  }
+  [self.unknownFields storeInDictionary:dictionary];
 }
 - (BOOL) isEqual:(id)other {
   if (other == self) {
@@ -14034,26 +14801,26 @@ static SCGetCowBoyGameRoomLeagueClubsRsp* defaultSCGetCowBoyGameRoomLeagueClubsR
 @end
 
 @interface SCGetCowBoyGameRoomLeagueClubsRspBuilder()
-@property (strong) SCGetCowBoyGameRoomLeagueClubsRsp* result;
+@property (strong) SCGetCowBoyGameRoomLeagueClubsRsp* resultScgetCowBoyGameRoomLeagueClubsRsp;
 @end
 
 @implementation SCGetCowBoyGameRoomLeagueClubsRspBuilder
-@synthesize result;
-- (id) init {
+@synthesize resultScgetCowBoyGameRoomLeagueClubsRsp;
+- (instancetype) init {
   if ((self = [super init])) {
-    self.result = [[SCGetCowBoyGameRoomLeagueClubsRsp alloc] init];
+    self.resultScgetCowBoyGameRoomLeagueClubsRsp = [[SCGetCowBoyGameRoomLeagueClubsRsp alloc] init];
   }
   return self;
 }
 - (PBGeneratedMessage*) internalGetResult {
-  return result;
+  return resultScgetCowBoyGameRoomLeagueClubsRsp;
 }
 - (SCGetCowBoyGameRoomLeagueClubsRspBuilder*) clear {
-  self.result = [[SCGetCowBoyGameRoomLeagueClubsRsp alloc] init];
+  self.resultScgetCowBoyGameRoomLeagueClubsRsp = [[SCGetCowBoyGameRoomLeagueClubsRsp alloc] init];
   return self;
 }
 - (SCGetCowBoyGameRoomLeagueClubsRspBuilder*) clone {
-  return [SCGetCowBoyGameRoomLeagueClubsRsp builderWithPrototype:result];
+  return [SCGetCowBoyGameRoomLeagueClubsRsp builderWithPrototype:resultScgetCowBoyGameRoomLeagueClubsRsp];
 }
 - (SCGetCowBoyGameRoomLeagueClubsRsp*) defaultInstance {
   return [SCGetCowBoyGameRoomLeagueClubsRsp defaultInstance];
@@ -14063,8 +14830,8 @@ static SCGetCowBoyGameRoomLeagueClubsRsp* defaultSCGetCowBoyGameRoomLeagueClubsR
   return [self buildPartial];
 }
 - (SCGetCowBoyGameRoomLeagueClubsRsp*) buildPartial {
-  SCGetCowBoyGameRoomLeagueClubsRsp* returnMe = result;
-  self.result = nil;
+  SCGetCowBoyGameRoomLeagueClubsRsp* returnMe = resultScgetCowBoyGameRoomLeagueClubsRsp;
+  self.resultScgetCowBoyGameRoomLeagueClubsRsp = nil;
   return returnMe;
 }
 - (SCGetCowBoyGameRoomLeagueClubsRspBuilder*) mergeFrom:(SCGetCowBoyGameRoomLeagueClubsRsp*) other {
@@ -14078,17 +14845,17 @@ static SCGetCowBoyGameRoomLeagueClubsRsp* defaultSCGetCowBoyGameRoomLeagueClubsR
     [self setLGameRoomId:other.lGameRoomId];
   }
   if (other.vClubBaseInfosArray.count > 0) {
-    if (result.vClubBaseInfosArray == nil) {
-      result.vClubBaseInfosArray = [[NSMutableArray alloc] initWithArray:other.vClubBaseInfosArray];
+    if (resultScgetCowBoyGameRoomLeagueClubsRsp.vClubBaseInfosArray == nil) {
+      resultScgetCowBoyGameRoomLeagueClubsRsp.vClubBaseInfosArray = [[NSMutableArray alloc] initWithArray:other.vClubBaseInfosArray];
     } else {
-      [result.vClubBaseInfosArray addObjectsFromArray:other.vClubBaseInfosArray];
+      [resultScgetCowBoyGameRoomLeagueClubsRsp.vClubBaseInfosArray addObjectsFromArray:other.vClubBaseInfosArray];
     }
   }
   if (other.vUserClubCreditCoinsArray.count > 0) {
-    if (result.vUserClubCreditCoinsArray == nil) {
-      result.vUserClubCreditCoinsArray = [[NSMutableArray alloc] initWithArray:other.vUserClubCreditCoinsArray];
+    if (resultScgetCowBoyGameRoomLeagueClubsRsp.vUserClubCreditCoinsArray == nil) {
+      resultScgetCowBoyGameRoomLeagueClubsRsp.vUserClubCreditCoinsArray = [[NSMutableArray alloc] initWithArray:other.vUserClubCreditCoinsArray];
     } else {
-      [result.vUserClubCreditCoinsArray addObjectsFromArray:other.vUserClubCreditCoinsArray];
+      [resultScgetCowBoyGameRoomLeagueClubsRsp.vUserClubCreditCoinsArray addObjectsFromArray:other.vUserClubCreditCoinsArray];
     }
   }
   [self mergeUnknownFields:other.unknownFields];
@@ -14141,77 +14908,77 @@ static SCGetCowBoyGameRoomLeagueClubsRsp* defaultSCGetCowBoyGameRoomLeagueClubsR
   }
 }
 - (BOOL) hasEErrCode {
-  return result.hasEErrCode;
+  return resultScgetCowBoyGameRoomLeagueClubsRsp.hasEErrCode;
 }
 - (ERROR_CODE_TYPE) eErrCode {
-  return result.eErrCode;
+  return resultScgetCowBoyGameRoomLeagueClubsRsp.eErrCode;
 }
 - (SCGetCowBoyGameRoomLeagueClubsRspBuilder*) setEErrCode:(ERROR_CODE_TYPE) value {
-  result.hasEErrCode = YES;
-  result.eErrCode = value;
+  resultScgetCowBoyGameRoomLeagueClubsRsp.hasEErrCode = YES;
+  resultScgetCowBoyGameRoomLeagueClubsRsp.eErrCode = value;
   return self;
 }
 - (SCGetCowBoyGameRoomLeagueClubsRspBuilder*) clearEErrCode {
-  result.hasEErrCode = NO;
-  result.eErrCode = ERROR_CODE_TYPEErrorCodeTypeSuccess;
+  resultScgetCowBoyGameRoomLeagueClubsRsp.hasEErrCode = NO;
+  resultScgetCowBoyGameRoomLeagueClubsRsp.eErrCode = ERROR_CODE_TYPEErrorCodeTypeSuccess;
   return self;
 }
 - (BOOL) hasLGameRoomId {
-  return result.hasLGameRoomId;
+  return resultScgetCowBoyGameRoomLeagueClubsRsp.hasLGameRoomId;
 }
 - (SInt64) lGameRoomId {
-  return result.lGameRoomId;
+  return resultScgetCowBoyGameRoomLeagueClubsRsp.lGameRoomId;
 }
 - (SCGetCowBoyGameRoomLeagueClubsRspBuilder*) setLGameRoomId:(SInt64) value {
-  result.hasLGameRoomId = YES;
-  result.lGameRoomId = value;
+  resultScgetCowBoyGameRoomLeagueClubsRsp.hasLGameRoomId = YES;
+  resultScgetCowBoyGameRoomLeagueClubsRsp.lGameRoomId = value;
   return self;
 }
 - (SCGetCowBoyGameRoomLeagueClubsRspBuilder*) clearLGameRoomId {
-  result.hasLGameRoomId = NO;
-  result.lGameRoomId = 0L;
+  resultScgetCowBoyGameRoomLeagueClubsRsp.hasLGameRoomId = NO;
+  resultScgetCowBoyGameRoomLeagueClubsRsp.lGameRoomId = 0L;
   return self;
 }
-- (NSMutableArray *)vClubBaseInfos {
-  return result.vClubBaseInfosArray;
+- (NSMutableArray<ClubBaseInfo*> *)vClubBaseInfos {
+  return resultScgetCowBoyGameRoomLeagueClubsRsp.vClubBaseInfosArray;
 }
 - (ClubBaseInfo*)vClubBaseInfosAtIndex:(NSUInteger)index {
-  return [result vClubBaseInfosAtIndex:index];
+  return [resultScgetCowBoyGameRoomLeagueClubsRsp vClubBaseInfosAtIndex:index];
 }
 - (SCGetCowBoyGameRoomLeagueClubsRspBuilder *)addVClubBaseInfos:(ClubBaseInfo*)value {
-  if (result.vClubBaseInfosArray == nil) {
-    result.vClubBaseInfosArray = [[NSMutableArray alloc]init];
+  if (resultScgetCowBoyGameRoomLeagueClubsRsp.vClubBaseInfosArray == nil) {
+    resultScgetCowBoyGameRoomLeagueClubsRsp.vClubBaseInfosArray = [[NSMutableArray alloc]init];
   }
-  [result.vClubBaseInfosArray addObject:value];
+  [resultScgetCowBoyGameRoomLeagueClubsRsp.vClubBaseInfosArray addObject:value];
   return self;
 }
-- (SCGetCowBoyGameRoomLeagueClubsRspBuilder *)setVClubBaseInfosArray:(NSArray *)array {
-  result.vClubBaseInfosArray = [[NSMutableArray alloc]initWithArray:array];
+- (SCGetCowBoyGameRoomLeagueClubsRspBuilder *)setVClubBaseInfosArray:(NSArray<ClubBaseInfo*> *)array {
+  resultScgetCowBoyGameRoomLeagueClubsRsp.vClubBaseInfosArray = [[NSMutableArray alloc]initWithArray:array];
   return self;
 }
 - (SCGetCowBoyGameRoomLeagueClubsRspBuilder *)clearVClubBaseInfos {
-  result.vClubBaseInfosArray = nil;
+  resultScgetCowBoyGameRoomLeagueClubsRsp.vClubBaseInfosArray = nil;
   return self;
 }
-- (NSMutableArray *)vUserClubCreditCoins {
-  return result.vUserClubCreditCoinsArray;
+- (NSMutableArray<UserClubCreditCoin*> *)vUserClubCreditCoins {
+  return resultScgetCowBoyGameRoomLeagueClubsRsp.vUserClubCreditCoinsArray;
 }
 - (UserClubCreditCoin*)vUserClubCreditCoinsAtIndex:(NSUInteger)index {
-  return [result vUserClubCreditCoinsAtIndex:index];
+  return [resultScgetCowBoyGameRoomLeagueClubsRsp vUserClubCreditCoinsAtIndex:index];
 }
 - (SCGetCowBoyGameRoomLeagueClubsRspBuilder *)addVUserClubCreditCoins:(UserClubCreditCoin*)value {
-  if (result.vUserClubCreditCoinsArray == nil) {
-    result.vUserClubCreditCoinsArray = [[NSMutableArray alloc]init];
+  if (resultScgetCowBoyGameRoomLeagueClubsRsp.vUserClubCreditCoinsArray == nil) {
+    resultScgetCowBoyGameRoomLeagueClubsRsp.vUserClubCreditCoinsArray = [[NSMutableArray alloc]init];
   }
-  [result.vUserClubCreditCoinsArray addObject:value];
+  [resultScgetCowBoyGameRoomLeagueClubsRsp.vUserClubCreditCoinsArray addObject:value];
   return self;
 }
-- (SCGetCowBoyGameRoomLeagueClubsRspBuilder *)setVUserClubCreditCoinsArray:(NSArray *)array {
-  result.vUserClubCreditCoinsArray = [[NSMutableArray alloc]initWithArray:array];
+- (SCGetCowBoyGameRoomLeagueClubsRspBuilder *)setVUserClubCreditCoinsArray:(NSArray<UserClubCreditCoin*> *)array {
+  resultScgetCowBoyGameRoomLeagueClubsRsp.vUserClubCreditCoinsArray = [[NSMutableArray alloc]initWithArray:array];
   return self;
 }
 - (SCGetCowBoyGameRoomLeagueClubsRspBuilder *)clearVUserClubCreditCoins {
-  result.vUserClubCreditCoinsArray = nil;
+  resultScgetCowBoyGameRoomLeagueClubsRsp.vUserClubCreditCoinsArray = nil;
   return self;
 }
 @end
@@ -14226,18 +14993,18 @@ static SCGetCowBoyGameRoomLeagueClubsRsp* defaultSCGetCowBoyGameRoomLeagueClubsR
 - (BOOL) hasUuid {
   return !!hasUuid_;
 }
-- (void) setHasUuid:(BOOL) value_ {
-  hasUuid_ = !!value_;
+- (void) setHasUuid:(BOOL) _value_ {
+  hasUuid_ = !!_value_;
 }
 @synthesize uuid;
 - (BOOL) hasLGameRoomId {
   return !!hasLGameRoomId_;
 }
-- (void) setHasLGameRoomId:(BOOL) value_ {
-  hasLGameRoomId_ = !!value_;
+- (void) setHasLGameRoomId:(BOOL) _value_ {
+  hasLGameRoomId_ = !!_value_;
 }
 @synthesize lGameRoomId;
-- (id) init {
+- (instancetype) init {
   if ((self = [super init])) {
     self.uuid = 0L;
     self.lGameRoomId = 0L;
@@ -14250,10 +15017,10 @@ static CSGetBankInfosByRoomId* defaultCSGetBankInfosByRoomIdInstance = nil;
     defaultCSGetBankInfosByRoomIdInstance = [[CSGetBankInfosByRoomId alloc] init];
   }
 }
-+ (CSGetBankInfosByRoomId*) defaultInstance {
++ (instancetype) defaultInstance {
   return defaultCSGetBankInfosByRoomIdInstance;
 }
-- (CSGetBankInfosByRoomId*) defaultInstance {
+- (instancetype) defaultInstance {
   return defaultCSGetBankInfosByRoomIdInstance;
 }
 - (BOOL) isInitialized {
@@ -14330,6 +15097,15 @@ static CSGetBankInfosByRoomId* defaultCSGetBankInfosByRoomIdInstance = nil;
   }
   [self.unknownFields writeDescriptionTo:output withIndent:indent];
 }
+- (void) storeInDictionary:(NSMutableDictionary *)dictionary {
+  if (self.hasUuid) {
+    [dictionary setObject: [NSNumber numberWithLongLong:self.uuid] forKey: @"uuid"];
+  }
+  if (self.hasLGameRoomId) {
+    [dictionary setObject: [NSNumber numberWithLongLong:self.lGameRoomId] forKey: @"lGameRoomId"];
+  }
+  [self.unknownFields storeInDictionary:dictionary];
+}
 - (BOOL) isEqual:(id)other {
   if (other == self) {
     return YES;
@@ -14359,26 +15135,26 @@ static CSGetBankInfosByRoomId* defaultCSGetBankInfosByRoomIdInstance = nil;
 @end
 
 @interface CSGetBankInfosByRoomIdBuilder()
-@property (strong) CSGetBankInfosByRoomId* result;
+@property (strong) CSGetBankInfosByRoomId* resultCsgetBankInfosByRoomId;
 @end
 
 @implementation CSGetBankInfosByRoomIdBuilder
-@synthesize result;
-- (id) init {
+@synthesize resultCsgetBankInfosByRoomId;
+- (instancetype) init {
   if ((self = [super init])) {
-    self.result = [[CSGetBankInfosByRoomId alloc] init];
+    self.resultCsgetBankInfosByRoomId = [[CSGetBankInfosByRoomId alloc] init];
   }
   return self;
 }
 - (PBGeneratedMessage*) internalGetResult {
-  return result;
+  return resultCsgetBankInfosByRoomId;
 }
 - (CSGetBankInfosByRoomIdBuilder*) clear {
-  self.result = [[CSGetBankInfosByRoomId alloc] init];
+  self.resultCsgetBankInfosByRoomId = [[CSGetBankInfosByRoomId alloc] init];
   return self;
 }
 - (CSGetBankInfosByRoomIdBuilder*) clone {
-  return [CSGetBankInfosByRoomId builderWithPrototype:result];
+  return [CSGetBankInfosByRoomId builderWithPrototype:resultCsgetBankInfosByRoomId];
 }
 - (CSGetBankInfosByRoomId*) defaultInstance {
   return [CSGetBankInfosByRoomId defaultInstance];
@@ -14388,8 +15164,8 @@ static CSGetBankInfosByRoomId* defaultCSGetBankInfosByRoomIdInstance = nil;
   return [self buildPartial];
 }
 - (CSGetBankInfosByRoomId*) buildPartial {
-  CSGetBankInfosByRoomId* returnMe = result;
-  self.result = nil;
+  CSGetBankInfosByRoomId* returnMe = resultCsgetBankInfosByRoomId;
+  self.resultCsgetBankInfosByRoomId = nil;
   return returnMe;
 }
 - (CSGetBankInfosByRoomIdBuilder*) mergeFrom:(CSGetBankInfosByRoomId*) other {
@@ -14435,35 +15211,35 @@ static CSGetBankInfosByRoomId* defaultCSGetBankInfosByRoomIdInstance = nil;
   }
 }
 - (BOOL) hasUuid {
-  return result.hasUuid;
+  return resultCsgetBankInfosByRoomId.hasUuid;
 }
 - (SInt64) uuid {
-  return result.uuid;
+  return resultCsgetBankInfosByRoomId.uuid;
 }
 - (CSGetBankInfosByRoomIdBuilder*) setUuid:(SInt64) value {
-  result.hasUuid = YES;
-  result.uuid = value;
+  resultCsgetBankInfosByRoomId.hasUuid = YES;
+  resultCsgetBankInfosByRoomId.uuid = value;
   return self;
 }
 - (CSGetBankInfosByRoomIdBuilder*) clearUuid {
-  result.hasUuid = NO;
-  result.uuid = 0L;
+  resultCsgetBankInfosByRoomId.hasUuid = NO;
+  resultCsgetBankInfosByRoomId.uuid = 0L;
   return self;
 }
 - (BOOL) hasLGameRoomId {
-  return result.hasLGameRoomId;
+  return resultCsgetBankInfosByRoomId.hasLGameRoomId;
 }
 - (SInt64) lGameRoomId {
-  return result.lGameRoomId;
+  return resultCsgetBankInfosByRoomId.lGameRoomId;
 }
 - (CSGetBankInfosByRoomIdBuilder*) setLGameRoomId:(SInt64) value {
-  result.hasLGameRoomId = YES;
-  result.lGameRoomId = value;
+  resultCsgetBankInfosByRoomId.hasLGameRoomId = YES;
+  resultCsgetBankInfosByRoomId.lGameRoomId = value;
   return self;
 }
 - (CSGetBankInfosByRoomIdBuilder*) clearLGameRoomId {
-  result.hasLGameRoomId = NO;
-  result.lGameRoomId = 0L;
+  resultCsgetBankInfosByRoomId.hasLGameRoomId = NO;
+  resultCsgetBankInfosByRoomId.lGameRoomId = 0L;
   return self;
 }
 @end
@@ -14480,32 +15256,32 @@ static CSGetBankInfosByRoomId* defaultCSGetBankInfosByRoomIdInstance = nil;
 - (BOOL) hasEErrCode {
   return !!hasEErrCode_;
 }
-- (void) setHasEErrCode:(BOOL) value_ {
-  hasEErrCode_ = !!value_;
+- (void) setHasEErrCode:(BOOL) _value_ {
+  hasEErrCode_ = !!_value_;
 }
 @synthesize eErrCode;
 - (BOOL) hasStCowBoyGameRoomBankInfos {
   return !!hasStCowBoyGameRoomBankInfos_;
 }
-- (void) setHasStCowBoyGameRoomBankInfos:(BOOL) value_ {
-  hasStCowBoyGameRoomBankInfos_ = !!value_;
+- (void) setHasStCowBoyGameRoomBankInfos:(BOOL) _value_ {
+  hasStCowBoyGameRoomBankInfos_ = !!_value_;
 }
 @synthesize stCowBoyGameRoomBankInfos;
 - (BOOL) hasStSelfCowBoyUserGameInfoNet {
   return !!hasStSelfCowBoyUserGameInfoNet_;
 }
-- (void) setHasStSelfCowBoyUserGameInfoNet:(BOOL) value_ {
-  hasStSelfCowBoyUserGameInfoNet_ = !!value_;
+- (void) setHasStSelfCowBoyUserGameInfoNet:(BOOL) _value_ {
+  hasStSelfCowBoyUserGameInfoNet_ = !!_value_;
 }
 @synthesize stSelfCowBoyUserGameInfoNet;
 - (BOOL) hasLGameRoomId {
   return !!hasLGameRoomId_;
 }
-- (void) setHasLGameRoomId:(BOOL) value_ {
-  hasLGameRoomId_ = !!value_;
+- (void) setHasLGameRoomId:(BOOL) _value_ {
+  hasLGameRoomId_ = !!_value_;
 }
 @synthesize lGameRoomId;
-- (id) init {
+- (instancetype) init {
   if ((self = [super init])) {
     self.eErrCode = ERROR_CODE_TYPEErrorCodeTypeSuccess;
     self.stCowBoyGameRoomBankInfos = [CowBoyGameRoomBankInfos defaultInstance];
@@ -14520,10 +15296,10 @@ static SCGetBankInfosByRoomIdRsp* defaultSCGetBankInfosByRoomIdRspInstance = nil
     defaultSCGetBankInfosByRoomIdRspInstance = [[SCGetBankInfosByRoomIdRsp alloc] init];
   }
 }
-+ (SCGetBankInfosByRoomIdRsp*) defaultInstance {
++ (instancetype) defaultInstance {
   return defaultSCGetBankInfosByRoomIdRspInstance;
 }
-- (SCGetBankInfosByRoomIdRsp*) defaultInstance {
+- (instancetype) defaultInstance {
   return defaultSCGetBankInfosByRoomIdRspInstance;
 }
 - (BOOL) isInitialized {
@@ -14612,7 +15388,7 @@ static SCGetBankInfosByRoomIdRsp* defaultSCGetBankInfosByRoomIdRspInstance = nil
 }
 - (void) writeDescriptionTo:(NSMutableString*) output withIndent:(NSString*) indent {
   if (self.hasEErrCode) {
-    [output appendFormat:@"%@%@: %d\n", indent, @"eErrCode", self.eErrCode];
+    [output appendFormat:@"%@%@: %@\n", indent, @"eErrCode", NSStringFromERROR_CODE_TYPE(self.eErrCode)];
   }
   if (self.hasStCowBoyGameRoomBankInfos) {
     [output appendFormat:@"%@%@ {\n", indent, @"stCowBoyGameRoomBankInfos"];
@@ -14630,6 +15406,25 @@ static SCGetBankInfosByRoomIdRsp* defaultSCGetBankInfosByRoomIdRspInstance = nil
     [output appendFormat:@"%@%@: %@\n", indent, @"lGameRoomId", [NSNumber numberWithLongLong:self.lGameRoomId]];
   }
   [self.unknownFields writeDescriptionTo:output withIndent:indent];
+}
+- (void) storeInDictionary:(NSMutableDictionary *)dictionary {
+  if (self.hasEErrCode) {
+    [dictionary setObject: @(self.eErrCode) forKey: @"eErrCode"];
+  }
+  if (self.hasStCowBoyGameRoomBankInfos) {
+   NSMutableDictionary *messageDictionary = [NSMutableDictionary dictionary]; 
+   [self.stCowBoyGameRoomBankInfos storeInDictionary:messageDictionary];
+   [dictionary setObject:[NSDictionary dictionaryWithDictionary:messageDictionary] forKey:@"stCowBoyGameRoomBankInfos"];
+  }
+  if (self.hasStSelfCowBoyUserGameInfoNet) {
+   NSMutableDictionary *messageDictionary = [NSMutableDictionary dictionary]; 
+   [self.stSelfCowBoyUserGameInfoNet storeInDictionary:messageDictionary];
+   [dictionary setObject:[NSDictionary dictionaryWithDictionary:messageDictionary] forKey:@"stSelfCowBoyUserGameInfoNet"];
+  }
+  if (self.hasLGameRoomId) {
+    [dictionary setObject: [NSNumber numberWithLongLong:self.lGameRoomId] forKey: @"lGameRoomId"];
+  }
+  [self.unknownFields storeInDictionary:dictionary];
 }
 - (BOOL) isEqual:(id)other {
   if (other == self) {
@@ -14670,26 +15465,26 @@ static SCGetBankInfosByRoomIdRsp* defaultSCGetBankInfosByRoomIdRspInstance = nil
 @end
 
 @interface SCGetBankInfosByRoomIdRspBuilder()
-@property (strong) SCGetBankInfosByRoomIdRsp* result;
+@property (strong) SCGetBankInfosByRoomIdRsp* resultScgetBankInfosByRoomIdRsp;
 @end
 
 @implementation SCGetBankInfosByRoomIdRspBuilder
-@synthesize result;
-- (id) init {
+@synthesize resultScgetBankInfosByRoomIdRsp;
+- (instancetype) init {
   if ((self = [super init])) {
-    self.result = [[SCGetBankInfosByRoomIdRsp alloc] init];
+    self.resultScgetBankInfosByRoomIdRsp = [[SCGetBankInfosByRoomIdRsp alloc] init];
   }
   return self;
 }
 - (PBGeneratedMessage*) internalGetResult {
-  return result;
+  return resultScgetBankInfosByRoomIdRsp;
 }
 - (SCGetBankInfosByRoomIdRspBuilder*) clear {
-  self.result = [[SCGetBankInfosByRoomIdRsp alloc] init];
+  self.resultScgetBankInfosByRoomIdRsp = [[SCGetBankInfosByRoomIdRsp alloc] init];
   return self;
 }
 - (SCGetBankInfosByRoomIdRspBuilder*) clone {
-  return [SCGetBankInfosByRoomIdRsp builderWithPrototype:result];
+  return [SCGetBankInfosByRoomIdRsp builderWithPrototype:resultScgetBankInfosByRoomIdRsp];
 }
 - (SCGetBankInfosByRoomIdRsp*) defaultInstance {
   return [SCGetBankInfosByRoomIdRsp defaultInstance];
@@ -14699,8 +15494,8 @@ static SCGetBankInfosByRoomIdRsp* defaultSCGetBankInfosByRoomIdRspInstance = nil
   return [self buildPartial];
 }
 - (SCGetBankInfosByRoomIdRsp*) buildPartial {
-  SCGetBankInfosByRoomIdRsp* returnMe = result;
-  self.result = nil;
+  SCGetBankInfosByRoomIdRsp* returnMe = resultScgetBankInfosByRoomIdRsp;
+  self.resultScgetBankInfosByRoomIdRsp = nil;
   return returnMe;
 }
 - (SCGetBankInfosByRoomIdRspBuilder*) mergeFrom:(SCGetBankInfosByRoomIdRsp*) other {
@@ -14775,95 +15570,95 @@ static SCGetBankInfosByRoomIdRsp* defaultSCGetBankInfosByRoomIdRspInstance = nil
   }
 }
 - (BOOL) hasEErrCode {
-  return result.hasEErrCode;
+  return resultScgetBankInfosByRoomIdRsp.hasEErrCode;
 }
 - (ERROR_CODE_TYPE) eErrCode {
-  return result.eErrCode;
+  return resultScgetBankInfosByRoomIdRsp.eErrCode;
 }
 - (SCGetBankInfosByRoomIdRspBuilder*) setEErrCode:(ERROR_CODE_TYPE) value {
-  result.hasEErrCode = YES;
-  result.eErrCode = value;
+  resultScgetBankInfosByRoomIdRsp.hasEErrCode = YES;
+  resultScgetBankInfosByRoomIdRsp.eErrCode = value;
   return self;
 }
 - (SCGetBankInfosByRoomIdRspBuilder*) clearEErrCode {
-  result.hasEErrCode = NO;
-  result.eErrCode = ERROR_CODE_TYPEErrorCodeTypeSuccess;
+  resultScgetBankInfosByRoomIdRsp.hasEErrCode = NO;
+  resultScgetBankInfosByRoomIdRsp.eErrCode = ERROR_CODE_TYPEErrorCodeTypeSuccess;
   return self;
 }
 - (BOOL) hasStCowBoyGameRoomBankInfos {
-  return result.hasStCowBoyGameRoomBankInfos;
+  return resultScgetBankInfosByRoomIdRsp.hasStCowBoyGameRoomBankInfos;
 }
 - (CowBoyGameRoomBankInfos*) stCowBoyGameRoomBankInfos {
-  return result.stCowBoyGameRoomBankInfos;
+  return resultScgetBankInfosByRoomIdRsp.stCowBoyGameRoomBankInfos;
 }
 - (SCGetBankInfosByRoomIdRspBuilder*) setStCowBoyGameRoomBankInfos:(CowBoyGameRoomBankInfos*) value {
-  result.hasStCowBoyGameRoomBankInfos = YES;
-  result.stCowBoyGameRoomBankInfos = value;
+  resultScgetBankInfosByRoomIdRsp.hasStCowBoyGameRoomBankInfos = YES;
+  resultScgetBankInfosByRoomIdRsp.stCowBoyGameRoomBankInfos = value;
   return self;
 }
 - (SCGetBankInfosByRoomIdRspBuilder*) setStCowBoyGameRoomBankInfosBuilder:(CowBoyGameRoomBankInfosBuilder*) builderForValue {
   return [self setStCowBoyGameRoomBankInfos:[builderForValue build]];
 }
 - (SCGetBankInfosByRoomIdRspBuilder*) mergeStCowBoyGameRoomBankInfos:(CowBoyGameRoomBankInfos*) value {
-  if (result.hasStCowBoyGameRoomBankInfos &&
-      result.stCowBoyGameRoomBankInfos != [CowBoyGameRoomBankInfos defaultInstance]) {
-    result.stCowBoyGameRoomBankInfos =
-      [[[CowBoyGameRoomBankInfos builderWithPrototype:result.stCowBoyGameRoomBankInfos] mergeFrom:value] buildPartial];
+  if (resultScgetBankInfosByRoomIdRsp.hasStCowBoyGameRoomBankInfos &&
+      resultScgetBankInfosByRoomIdRsp.stCowBoyGameRoomBankInfos != [CowBoyGameRoomBankInfos defaultInstance]) {
+    resultScgetBankInfosByRoomIdRsp.stCowBoyGameRoomBankInfos =
+      [[[CowBoyGameRoomBankInfos builderWithPrototype:resultScgetBankInfosByRoomIdRsp.stCowBoyGameRoomBankInfos] mergeFrom:value] buildPartial];
   } else {
-    result.stCowBoyGameRoomBankInfos = value;
+    resultScgetBankInfosByRoomIdRsp.stCowBoyGameRoomBankInfos = value;
   }
-  result.hasStCowBoyGameRoomBankInfos = YES;
+  resultScgetBankInfosByRoomIdRsp.hasStCowBoyGameRoomBankInfos = YES;
   return self;
 }
 - (SCGetBankInfosByRoomIdRspBuilder*) clearStCowBoyGameRoomBankInfos {
-  result.hasStCowBoyGameRoomBankInfos = NO;
-  result.stCowBoyGameRoomBankInfos = [CowBoyGameRoomBankInfos defaultInstance];
+  resultScgetBankInfosByRoomIdRsp.hasStCowBoyGameRoomBankInfos = NO;
+  resultScgetBankInfosByRoomIdRsp.stCowBoyGameRoomBankInfos = [CowBoyGameRoomBankInfos defaultInstance];
   return self;
 }
 - (BOOL) hasStSelfCowBoyUserGameInfoNet {
-  return result.hasStSelfCowBoyUserGameInfoNet;
+  return resultScgetBankInfosByRoomIdRsp.hasStSelfCowBoyUserGameInfoNet;
 }
 - (CowBoyUserGameInfoNet*) stSelfCowBoyUserGameInfoNet {
-  return result.stSelfCowBoyUserGameInfoNet;
+  return resultScgetBankInfosByRoomIdRsp.stSelfCowBoyUserGameInfoNet;
 }
 - (SCGetBankInfosByRoomIdRspBuilder*) setStSelfCowBoyUserGameInfoNet:(CowBoyUserGameInfoNet*) value {
-  result.hasStSelfCowBoyUserGameInfoNet = YES;
-  result.stSelfCowBoyUserGameInfoNet = value;
+  resultScgetBankInfosByRoomIdRsp.hasStSelfCowBoyUserGameInfoNet = YES;
+  resultScgetBankInfosByRoomIdRsp.stSelfCowBoyUserGameInfoNet = value;
   return self;
 }
 - (SCGetBankInfosByRoomIdRspBuilder*) setStSelfCowBoyUserGameInfoNetBuilder:(CowBoyUserGameInfoNetBuilder*) builderForValue {
   return [self setStSelfCowBoyUserGameInfoNet:[builderForValue build]];
 }
 - (SCGetBankInfosByRoomIdRspBuilder*) mergeStSelfCowBoyUserGameInfoNet:(CowBoyUserGameInfoNet*) value {
-  if (result.hasStSelfCowBoyUserGameInfoNet &&
-      result.stSelfCowBoyUserGameInfoNet != [CowBoyUserGameInfoNet defaultInstance]) {
-    result.stSelfCowBoyUserGameInfoNet =
-      [[[CowBoyUserGameInfoNet builderWithPrototype:result.stSelfCowBoyUserGameInfoNet] mergeFrom:value] buildPartial];
+  if (resultScgetBankInfosByRoomIdRsp.hasStSelfCowBoyUserGameInfoNet &&
+      resultScgetBankInfosByRoomIdRsp.stSelfCowBoyUserGameInfoNet != [CowBoyUserGameInfoNet defaultInstance]) {
+    resultScgetBankInfosByRoomIdRsp.stSelfCowBoyUserGameInfoNet =
+      [[[CowBoyUserGameInfoNet builderWithPrototype:resultScgetBankInfosByRoomIdRsp.stSelfCowBoyUserGameInfoNet] mergeFrom:value] buildPartial];
   } else {
-    result.stSelfCowBoyUserGameInfoNet = value;
+    resultScgetBankInfosByRoomIdRsp.stSelfCowBoyUserGameInfoNet = value;
   }
-  result.hasStSelfCowBoyUserGameInfoNet = YES;
+  resultScgetBankInfosByRoomIdRsp.hasStSelfCowBoyUserGameInfoNet = YES;
   return self;
 }
 - (SCGetBankInfosByRoomIdRspBuilder*) clearStSelfCowBoyUserGameInfoNet {
-  result.hasStSelfCowBoyUserGameInfoNet = NO;
-  result.stSelfCowBoyUserGameInfoNet = [CowBoyUserGameInfoNet defaultInstance];
+  resultScgetBankInfosByRoomIdRsp.hasStSelfCowBoyUserGameInfoNet = NO;
+  resultScgetBankInfosByRoomIdRsp.stSelfCowBoyUserGameInfoNet = [CowBoyUserGameInfoNet defaultInstance];
   return self;
 }
 - (BOOL) hasLGameRoomId {
-  return result.hasLGameRoomId;
+  return resultScgetBankInfosByRoomIdRsp.hasLGameRoomId;
 }
 - (SInt64) lGameRoomId {
-  return result.lGameRoomId;
+  return resultScgetBankInfosByRoomIdRsp.lGameRoomId;
 }
 - (SCGetBankInfosByRoomIdRspBuilder*) setLGameRoomId:(SInt64) value {
-  result.hasLGameRoomId = YES;
-  result.lGameRoomId = value;
+  resultScgetBankInfosByRoomIdRsp.hasLGameRoomId = YES;
+  resultScgetBankInfosByRoomIdRsp.lGameRoomId = value;
   return self;
 }
 - (SCGetBankInfosByRoomIdRspBuilder*) clearLGameRoomId {
-  result.hasLGameRoomId = NO;
-  result.lGameRoomId = 0L;
+  resultScgetBankInfosByRoomIdRsp.hasLGameRoomId = NO;
+  resultScgetBankInfosByRoomIdRsp.lGameRoomId = 0L;
   return self;
 }
 @end
@@ -14879,25 +15674,25 @@ static SCGetBankInfosByRoomIdRsp* defaultSCGetBankInfosByRoomIdRspInstance = nil
 - (BOOL) hasUuid {
   return !!hasUuid_;
 }
-- (void) setHasUuid:(BOOL) value_ {
-  hasUuid_ = !!value_;
+- (void) setHasUuid:(BOOL) _value_ {
+  hasUuid_ = !!_value_;
 }
 @synthesize uuid;
 - (BOOL) hasLGameRoomId {
   return !!hasLGameRoomId_;
 }
-- (void) setHasLGameRoomId:(BOOL) value_ {
-  hasLGameRoomId_ = !!value_;
+- (void) setHasLGameRoomId:(BOOL) _value_ {
+  hasLGameRoomId_ = !!_value_;
 }
 @synthesize lGameRoomId;
 - (BOOL) hasStCowBoyQueuedBankInfo {
   return !!hasStCowBoyQueuedBankInfo_;
 }
-- (void) setHasStCowBoyQueuedBankInfo:(BOOL) value_ {
-  hasStCowBoyQueuedBankInfo_ = !!value_;
+- (void) setHasStCowBoyQueuedBankInfo:(BOOL) _value_ {
+  hasStCowBoyQueuedBankInfo_ = !!_value_;
 }
 @synthesize stCowBoyQueuedBankInfo;
-- (id) init {
+- (instancetype) init {
   if ((self = [super init])) {
     self.uuid = 0L;
     self.lGameRoomId = 0L;
@@ -14911,10 +15706,10 @@ static CSCallBank* defaultCSCallBankInstance = nil;
     defaultCSCallBankInstance = [[CSCallBank alloc] init];
   }
 }
-+ (CSCallBank*) defaultInstance {
++ (instancetype) defaultInstance {
   return defaultCSCallBankInstance;
 }
-- (CSCallBank*) defaultInstance {
+- (instancetype) defaultInstance {
   return defaultCSCallBankInstance;
 }
 - (BOOL) isInitialized {
@@ -15009,6 +15804,20 @@ static CSCallBank* defaultCSCallBankInstance = nil;
   }
   [self.unknownFields writeDescriptionTo:output withIndent:indent];
 }
+- (void) storeInDictionary:(NSMutableDictionary *)dictionary {
+  if (self.hasUuid) {
+    [dictionary setObject: [NSNumber numberWithLongLong:self.uuid] forKey: @"uuid"];
+  }
+  if (self.hasLGameRoomId) {
+    [dictionary setObject: [NSNumber numberWithLongLong:self.lGameRoomId] forKey: @"lGameRoomId"];
+  }
+  if (self.hasStCowBoyQueuedBankInfo) {
+   NSMutableDictionary *messageDictionary = [NSMutableDictionary dictionary]; 
+   [self.stCowBoyQueuedBankInfo storeInDictionary:messageDictionary];
+   [dictionary setObject:[NSDictionary dictionaryWithDictionary:messageDictionary] forKey:@"stCowBoyQueuedBankInfo"];
+  }
+  [self.unknownFields storeInDictionary:dictionary];
+}
 - (BOOL) isEqual:(id)other {
   if (other == self) {
     return YES;
@@ -15043,26 +15852,26 @@ static CSCallBank* defaultCSCallBankInstance = nil;
 @end
 
 @interface CSCallBankBuilder()
-@property (strong) CSCallBank* result;
+@property (strong) CSCallBank* resultCscallBank;
 @end
 
 @implementation CSCallBankBuilder
-@synthesize result;
-- (id) init {
+@synthesize resultCscallBank;
+- (instancetype) init {
   if ((self = [super init])) {
-    self.result = [[CSCallBank alloc] init];
+    self.resultCscallBank = [[CSCallBank alloc] init];
   }
   return self;
 }
 - (PBGeneratedMessage*) internalGetResult {
-  return result;
+  return resultCscallBank;
 }
 - (CSCallBankBuilder*) clear {
-  self.result = [[CSCallBank alloc] init];
+  self.resultCscallBank = [[CSCallBank alloc] init];
   return self;
 }
 - (CSCallBankBuilder*) clone {
-  return [CSCallBank builderWithPrototype:result];
+  return [CSCallBank builderWithPrototype:resultCscallBank];
 }
 - (CSCallBank*) defaultInstance {
   return [CSCallBank defaultInstance];
@@ -15072,8 +15881,8 @@ static CSCallBank* defaultCSCallBankInstance = nil;
   return [self buildPartial];
 }
 - (CSCallBank*) buildPartial {
-  CSCallBank* returnMe = result;
-  self.result = nil;
+  CSCallBank* returnMe = resultCscallBank;
+  self.resultCscallBank = nil;
   return returnMe;
 }
 - (CSCallBankBuilder*) mergeFrom:(CSCallBank*) other {
@@ -15131,65 +15940,65 @@ static CSCallBank* defaultCSCallBankInstance = nil;
   }
 }
 - (BOOL) hasUuid {
-  return result.hasUuid;
+  return resultCscallBank.hasUuid;
 }
 - (SInt64) uuid {
-  return result.uuid;
+  return resultCscallBank.uuid;
 }
 - (CSCallBankBuilder*) setUuid:(SInt64) value {
-  result.hasUuid = YES;
-  result.uuid = value;
+  resultCscallBank.hasUuid = YES;
+  resultCscallBank.uuid = value;
   return self;
 }
 - (CSCallBankBuilder*) clearUuid {
-  result.hasUuid = NO;
-  result.uuid = 0L;
+  resultCscallBank.hasUuid = NO;
+  resultCscallBank.uuid = 0L;
   return self;
 }
 - (BOOL) hasLGameRoomId {
-  return result.hasLGameRoomId;
+  return resultCscallBank.hasLGameRoomId;
 }
 - (SInt64) lGameRoomId {
-  return result.lGameRoomId;
+  return resultCscallBank.lGameRoomId;
 }
 - (CSCallBankBuilder*) setLGameRoomId:(SInt64) value {
-  result.hasLGameRoomId = YES;
-  result.lGameRoomId = value;
+  resultCscallBank.hasLGameRoomId = YES;
+  resultCscallBank.lGameRoomId = value;
   return self;
 }
 - (CSCallBankBuilder*) clearLGameRoomId {
-  result.hasLGameRoomId = NO;
-  result.lGameRoomId = 0L;
+  resultCscallBank.hasLGameRoomId = NO;
+  resultCscallBank.lGameRoomId = 0L;
   return self;
 }
 - (BOOL) hasStCowBoyQueuedBankInfo {
-  return result.hasStCowBoyQueuedBankInfo;
+  return resultCscallBank.hasStCowBoyQueuedBankInfo;
 }
 - (CowBoyQueuedBankInfo*) stCowBoyQueuedBankInfo {
-  return result.stCowBoyQueuedBankInfo;
+  return resultCscallBank.stCowBoyQueuedBankInfo;
 }
 - (CSCallBankBuilder*) setStCowBoyQueuedBankInfo:(CowBoyQueuedBankInfo*) value {
-  result.hasStCowBoyQueuedBankInfo = YES;
-  result.stCowBoyQueuedBankInfo = value;
+  resultCscallBank.hasStCowBoyQueuedBankInfo = YES;
+  resultCscallBank.stCowBoyQueuedBankInfo = value;
   return self;
 }
 - (CSCallBankBuilder*) setStCowBoyQueuedBankInfoBuilder:(CowBoyQueuedBankInfoBuilder*) builderForValue {
   return [self setStCowBoyQueuedBankInfo:[builderForValue build]];
 }
 - (CSCallBankBuilder*) mergeStCowBoyQueuedBankInfo:(CowBoyQueuedBankInfo*) value {
-  if (result.hasStCowBoyQueuedBankInfo &&
-      result.stCowBoyQueuedBankInfo != [CowBoyQueuedBankInfo defaultInstance]) {
-    result.stCowBoyQueuedBankInfo =
-      [[[CowBoyQueuedBankInfo builderWithPrototype:result.stCowBoyQueuedBankInfo] mergeFrom:value] buildPartial];
+  if (resultCscallBank.hasStCowBoyQueuedBankInfo &&
+      resultCscallBank.stCowBoyQueuedBankInfo != [CowBoyQueuedBankInfo defaultInstance]) {
+    resultCscallBank.stCowBoyQueuedBankInfo =
+      [[[CowBoyQueuedBankInfo builderWithPrototype:resultCscallBank.stCowBoyQueuedBankInfo] mergeFrom:value] buildPartial];
   } else {
-    result.stCowBoyQueuedBankInfo = value;
+    resultCscallBank.stCowBoyQueuedBankInfo = value;
   }
-  result.hasStCowBoyQueuedBankInfo = YES;
+  resultCscallBank.hasStCowBoyQueuedBankInfo = YES;
   return self;
 }
 - (CSCallBankBuilder*) clearStCowBoyQueuedBankInfo {
-  result.hasStCowBoyQueuedBankInfo = NO;
-  result.stCowBoyQueuedBankInfo = [CowBoyQueuedBankInfo defaultInstance];
+  resultCscallBank.hasStCowBoyQueuedBankInfo = NO;
+  resultCscallBank.stCowBoyQueuedBankInfo = [CowBoyQueuedBankInfo defaultInstance];
   return self;
 }
 @end
@@ -15207,39 +16016,39 @@ static CSCallBank* defaultCSCallBankInstance = nil;
 - (BOOL) hasEErrCode {
   return !!hasEErrCode_;
 }
-- (void) setHasEErrCode:(BOOL) value_ {
-  hasEErrCode_ = !!value_;
+- (void) setHasEErrCode:(BOOL) _value_ {
+  hasEErrCode_ = !!_value_;
 }
 @synthesize eErrCode;
 - (BOOL) hasUuid {
   return !!hasUuid_;
 }
-- (void) setHasUuid:(BOOL) value_ {
-  hasUuid_ = !!value_;
+- (void) setHasUuid:(BOOL) _value_ {
+  hasUuid_ = !!_value_;
 }
 @synthesize uuid;
 - (BOOL) hasLGameRoomId {
   return !!hasLGameRoomId_;
 }
-- (void) setHasLGameRoomId:(BOOL) value_ {
-  hasLGameRoomId_ = !!value_;
+- (void) setHasLGameRoomId:(BOOL) _value_ {
+  hasLGameRoomId_ = !!_value_;
 }
 @synthesize lGameRoomId;
 - (BOOL) hasStCowBoyGameRoomBankInfos {
   return !!hasStCowBoyGameRoomBankInfos_;
 }
-- (void) setHasStCowBoyGameRoomBankInfos:(BOOL) value_ {
-  hasStCowBoyGameRoomBankInfos_ = !!value_;
+- (void) setHasStCowBoyGameRoomBankInfos:(BOOL) _value_ {
+  hasStCowBoyGameRoomBankInfos_ = !!_value_;
 }
 @synthesize stCowBoyGameRoomBankInfos;
 - (BOOL) hasStSelfCowBoyUserGameInfoNet {
   return !!hasStSelfCowBoyUserGameInfoNet_;
 }
-- (void) setHasStSelfCowBoyUserGameInfoNet:(BOOL) value_ {
-  hasStSelfCowBoyUserGameInfoNet_ = !!value_;
+- (void) setHasStSelfCowBoyUserGameInfoNet:(BOOL) _value_ {
+  hasStSelfCowBoyUserGameInfoNet_ = !!_value_;
 }
 @synthesize stSelfCowBoyUserGameInfoNet;
-- (id) init {
+- (instancetype) init {
   if ((self = [super init])) {
     self.eErrCode = ERROR_CODE_TYPEErrorCodeTypeSuccess;
     self.uuid = 0L;
@@ -15255,10 +16064,10 @@ static SCCallBankRsp* defaultSCCallBankRspInstance = nil;
     defaultSCCallBankRspInstance = [[SCCallBankRsp alloc] init];
   }
 }
-+ (SCCallBankRsp*) defaultInstance {
++ (instancetype) defaultInstance {
   return defaultSCCallBankRspInstance;
 }
-- (SCCallBankRsp*) defaultInstance {
+- (instancetype) defaultInstance {
   return defaultSCCallBankRspInstance;
 }
 - (BOOL) isInitialized {
@@ -15353,7 +16162,7 @@ static SCCallBankRsp* defaultSCCallBankRspInstance = nil;
 }
 - (void) writeDescriptionTo:(NSMutableString*) output withIndent:(NSString*) indent {
   if (self.hasEErrCode) {
-    [output appendFormat:@"%@%@: %d\n", indent, @"eErrCode", self.eErrCode];
+    [output appendFormat:@"%@%@: %@\n", indent, @"eErrCode", NSStringFromERROR_CODE_TYPE(self.eErrCode)];
   }
   if (self.hasUuid) {
     [output appendFormat:@"%@%@: %@\n", indent, @"uuid", [NSNumber numberWithLongLong:self.uuid]];
@@ -15374,6 +16183,28 @@ static SCCallBankRsp* defaultSCCallBankRspInstance = nil;
     [output appendFormat:@"%@}\n", indent];
   }
   [self.unknownFields writeDescriptionTo:output withIndent:indent];
+}
+- (void) storeInDictionary:(NSMutableDictionary *)dictionary {
+  if (self.hasEErrCode) {
+    [dictionary setObject: @(self.eErrCode) forKey: @"eErrCode"];
+  }
+  if (self.hasUuid) {
+    [dictionary setObject: [NSNumber numberWithLongLong:self.uuid] forKey: @"uuid"];
+  }
+  if (self.hasLGameRoomId) {
+    [dictionary setObject: [NSNumber numberWithLongLong:self.lGameRoomId] forKey: @"lGameRoomId"];
+  }
+  if (self.hasStCowBoyGameRoomBankInfos) {
+   NSMutableDictionary *messageDictionary = [NSMutableDictionary dictionary]; 
+   [self.stCowBoyGameRoomBankInfos storeInDictionary:messageDictionary];
+   [dictionary setObject:[NSDictionary dictionaryWithDictionary:messageDictionary] forKey:@"stCowBoyGameRoomBankInfos"];
+  }
+  if (self.hasStSelfCowBoyUserGameInfoNet) {
+   NSMutableDictionary *messageDictionary = [NSMutableDictionary dictionary]; 
+   [self.stSelfCowBoyUserGameInfoNet storeInDictionary:messageDictionary];
+   [dictionary setObject:[NSDictionary dictionaryWithDictionary:messageDictionary] forKey:@"stSelfCowBoyUserGameInfoNet"];
+  }
+  [self.unknownFields storeInDictionary:dictionary];
 }
 - (BOOL) isEqual:(id)other {
   if (other == self) {
@@ -15419,26 +16250,26 @@ static SCCallBankRsp* defaultSCCallBankRspInstance = nil;
 @end
 
 @interface SCCallBankRspBuilder()
-@property (strong) SCCallBankRsp* result;
+@property (strong) SCCallBankRsp* resultSccallBankRsp;
 @end
 
 @implementation SCCallBankRspBuilder
-@synthesize result;
-- (id) init {
+@synthesize resultSccallBankRsp;
+- (instancetype) init {
   if ((self = [super init])) {
-    self.result = [[SCCallBankRsp alloc] init];
+    self.resultSccallBankRsp = [[SCCallBankRsp alloc] init];
   }
   return self;
 }
 - (PBGeneratedMessage*) internalGetResult {
-  return result;
+  return resultSccallBankRsp;
 }
 - (SCCallBankRspBuilder*) clear {
-  self.result = [[SCCallBankRsp alloc] init];
+  self.resultSccallBankRsp = [[SCCallBankRsp alloc] init];
   return self;
 }
 - (SCCallBankRspBuilder*) clone {
-  return [SCCallBankRsp builderWithPrototype:result];
+  return [SCCallBankRsp builderWithPrototype:resultSccallBankRsp];
 }
 - (SCCallBankRsp*) defaultInstance {
   return [SCCallBankRsp defaultInstance];
@@ -15448,8 +16279,8 @@ static SCCallBankRsp* defaultSCCallBankRspInstance = nil;
   return [self buildPartial];
 }
 - (SCCallBankRsp*) buildPartial {
-  SCCallBankRsp* returnMe = result;
-  self.result = nil;
+  SCCallBankRsp* returnMe = resultSccallBankRsp;
+  self.resultSccallBankRsp = nil;
   return returnMe;
 }
 - (SCCallBankRspBuilder*) mergeFrom:(SCCallBankRsp*) other {
@@ -15531,111 +16362,111 @@ static SCCallBankRsp* defaultSCCallBankRspInstance = nil;
   }
 }
 - (BOOL) hasEErrCode {
-  return result.hasEErrCode;
+  return resultSccallBankRsp.hasEErrCode;
 }
 - (ERROR_CODE_TYPE) eErrCode {
-  return result.eErrCode;
+  return resultSccallBankRsp.eErrCode;
 }
 - (SCCallBankRspBuilder*) setEErrCode:(ERROR_CODE_TYPE) value {
-  result.hasEErrCode = YES;
-  result.eErrCode = value;
+  resultSccallBankRsp.hasEErrCode = YES;
+  resultSccallBankRsp.eErrCode = value;
   return self;
 }
 - (SCCallBankRspBuilder*) clearEErrCode {
-  result.hasEErrCode = NO;
-  result.eErrCode = ERROR_CODE_TYPEErrorCodeTypeSuccess;
+  resultSccallBankRsp.hasEErrCode = NO;
+  resultSccallBankRsp.eErrCode = ERROR_CODE_TYPEErrorCodeTypeSuccess;
   return self;
 }
 - (BOOL) hasUuid {
-  return result.hasUuid;
+  return resultSccallBankRsp.hasUuid;
 }
 - (SInt64) uuid {
-  return result.uuid;
+  return resultSccallBankRsp.uuid;
 }
 - (SCCallBankRspBuilder*) setUuid:(SInt64) value {
-  result.hasUuid = YES;
-  result.uuid = value;
+  resultSccallBankRsp.hasUuid = YES;
+  resultSccallBankRsp.uuid = value;
   return self;
 }
 - (SCCallBankRspBuilder*) clearUuid {
-  result.hasUuid = NO;
-  result.uuid = 0L;
+  resultSccallBankRsp.hasUuid = NO;
+  resultSccallBankRsp.uuid = 0L;
   return self;
 }
 - (BOOL) hasLGameRoomId {
-  return result.hasLGameRoomId;
+  return resultSccallBankRsp.hasLGameRoomId;
 }
 - (SInt64) lGameRoomId {
-  return result.lGameRoomId;
+  return resultSccallBankRsp.lGameRoomId;
 }
 - (SCCallBankRspBuilder*) setLGameRoomId:(SInt64) value {
-  result.hasLGameRoomId = YES;
-  result.lGameRoomId = value;
+  resultSccallBankRsp.hasLGameRoomId = YES;
+  resultSccallBankRsp.lGameRoomId = value;
   return self;
 }
 - (SCCallBankRspBuilder*) clearLGameRoomId {
-  result.hasLGameRoomId = NO;
-  result.lGameRoomId = 0L;
+  resultSccallBankRsp.hasLGameRoomId = NO;
+  resultSccallBankRsp.lGameRoomId = 0L;
   return self;
 }
 - (BOOL) hasStCowBoyGameRoomBankInfos {
-  return result.hasStCowBoyGameRoomBankInfos;
+  return resultSccallBankRsp.hasStCowBoyGameRoomBankInfos;
 }
 - (CowBoyGameRoomBankInfos*) stCowBoyGameRoomBankInfos {
-  return result.stCowBoyGameRoomBankInfos;
+  return resultSccallBankRsp.stCowBoyGameRoomBankInfos;
 }
 - (SCCallBankRspBuilder*) setStCowBoyGameRoomBankInfos:(CowBoyGameRoomBankInfos*) value {
-  result.hasStCowBoyGameRoomBankInfos = YES;
-  result.stCowBoyGameRoomBankInfos = value;
+  resultSccallBankRsp.hasStCowBoyGameRoomBankInfos = YES;
+  resultSccallBankRsp.stCowBoyGameRoomBankInfos = value;
   return self;
 }
 - (SCCallBankRspBuilder*) setStCowBoyGameRoomBankInfosBuilder:(CowBoyGameRoomBankInfosBuilder*) builderForValue {
   return [self setStCowBoyGameRoomBankInfos:[builderForValue build]];
 }
 - (SCCallBankRspBuilder*) mergeStCowBoyGameRoomBankInfos:(CowBoyGameRoomBankInfos*) value {
-  if (result.hasStCowBoyGameRoomBankInfos &&
-      result.stCowBoyGameRoomBankInfos != [CowBoyGameRoomBankInfos defaultInstance]) {
-    result.stCowBoyGameRoomBankInfos =
-      [[[CowBoyGameRoomBankInfos builderWithPrototype:result.stCowBoyGameRoomBankInfos] mergeFrom:value] buildPartial];
+  if (resultSccallBankRsp.hasStCowBoyGameRoomBankInfos &&
+      resultSccallBankRsp.stCowBoyGameRoomBankInfos != [CowBoyGameRoomBankInfos defaultInstance]) {
+    resultSccallBankRsp.stCowBoyGameRoomBankInfos =
+      [[[CowBoyGameRoomBankInfos builderWithPrototype:resultSccallBankRsp.stCowBoyGameRoomBankInfos] mergeFrom:value] buildPartial];
   } else {
-    result.stCowBoyGameRoomBankInfos = value;
+    resultSccallBankRsp.stCowBoyGameRoomBankInfos = value;
   }
-  result.hasStCowBoyGameRoomBankInfos = YES;
+  resultSccallBankRsp.hasStCowBoyGameRoomBankInfos = YES;
   return self;
 }
 - (SCCallBankRspBuilder*) clearStCowBoyGameRoomBankInfos {
-  result.hasStCowBoyGameRoomBankInfos = NO;
-  result.stCowBoyGameRoomBankInfos = [CowBoyGameRoomBankInfos defaultInstance];
+  resultSccallBankRsp.hasStCowBoyGameRoomBankInfos = NO;
+  resultSccallBankRsp.stCowBoyGameRoomBankInfos = [CowBoyGameRoomBankInfos defaultInstance];
   return self;
 }
 - (BOOL) hasStSelfCowBoyUserGameInfoNet {
-  return result.hasStSelfCowBoyUserGameInfoNet;
+  return resultSccallBankRsp.hasStSelfCowBoyUserGameInfoNet;
 }
 - (CowBoyUserGameInfoNet*) stSelfCowBoyUserGameInfoNet {
-  return result.stSelfCowBoyUserGameInfoNet;
+  return resultSccallBankRsp.stSelfCowBoyUserGameInfoNet;
 }
 - (SCCallBankRspBuilder*) setStSelfCowBoyUserGameInfoNet:(CowBoyUserGameInfoNet*) value {
-  result.hasStSelfCowBoyUserGameInfoNet = YES;
-  result.stSelfCowBoyUserGameInfoNet = value;
+  resultSccallBankRsp.hasStSelfCowBoyUserGameInfoNet = YES;
+  resultSccallBankRsp.stSelfCowBoyUserGameInfoNet = value;
   return self;
 }
 - (SCCallBankRspBuilder*) setStSelfCowBoyUserGameInfoNetBuilder:(CowBoyUserGameInfoNetBuilder*) builderForValue {
   return [self setStSelfCowBoyUserGameInfoNet:[builderForValue build]];
 }
 - (SCCallBankRspBuilder*) mergeStSelfCowBoyUserGameInfoNet:(CowBoyUserGameInfoNet*) value {
-  if (result.hasStSelfCowBoyUserGameInfoNet &&
-      result.stSelfCowBoyUserGameInfoNet != [CowBoyUserGameInfoNet defaultInstance]) {
-    result.stSelfCowBoyUserGameInfoNet =
-      [[[CowBoyUserGameInfoNet builderWithPrototype:result.stSelfCowBoyUserGameInfoNet] mergeFrom:value] buildPartial];
+  if (resultSccallBankRsp.hasStSelfCowBoyUserGameInfoNet &&
+      resultSccallBankRsp.stSelfCowBoyUserGameInfoNet != [CowBoyUserGameInfoNet defaultInstance]) {
+    resultSccallBankRsp.stSelfCowBoyUserGameInfoNet =
+      [[[CowBoyUserGameInfoNet builderWithPrototype:resultSccallBankRsp.stSelfCowBoyUserGameInfoNet] mergeFrom:value] buildPartial];
   } else {
-    result.stSelfCowBoyUserGameInfoNet = value;
+    resultSccallBankRsp.stSelfCowBoyUserGameInfoNet = value;
   }
-  result.hasStSelfCowBoyUserGameInfoNet = YES;
+  resultSccallBankRsp.hasStSelfCowBoyUserGameInfoNet = YES;
   return self;
 }
 - (SCCallBankRspBuilder*) clearStSelfCowBoyUserGameInfoNet {
-  result.hasStSelfCowBoyUserGameInfoNet = NO;
-  result.stSelfCowBoyUserGameInfoNet = [CowBoyUserGameInfoNet defaultInstance];
+  resultSccallBankRsp.hasStSelfCowBoyUserGameInfoNet = NO;
+  resultSccallBankRsp.stSelfCowBoyUserGameInfoNet = [CowBoyUserGameInfoNet defaultInstance];
   return self;
 }
 @end
@@ -15650,18 +16481,18 @@ static SCCallBankRsp* defaultSCCallBankRspInstance = nil;
 - (BOOL) hasUuid {
   return !!hasUuid_;
 }
-- (void) setHasUuid:(BOOL) value_ {
-  hasUuid_ = !!value_;
+- (void) setHasUuid:(BOOL) _value_ {
+  hasUuid_ = !!_value_;
 }
 @synthesize uuid;
 - (BOOL) hasLGameRoomId {
   return !!hasLGameRoomId_;
 }
-- (void) setHasLGameRoomId:(BOOL) value_ {
-  hasLGameRoomId_ = !!value_;
+- (void) setHasLGameRoomId:(BOOL) _value_ {
+  hasLGameRoomId_ = !!_value_;
 }
 @synthesize lGameRoomId;
-- (id) init {
+- (instancetype) init {
   if ((self = [super init])) {
     self.uuid = 0L;
     self.lGameRoomId = 0L;
@@ -15674,10 +16505,10 @@ static CSCancelCallBank* defaultCSCancelCallBankInstance = nil;
     defaultCSCancelCallBankInstance = [[CSCancelCallBank alloc] init];
   }
 }
-+ (CSCancelCallBank*) defaultInstance {
++ (instancetype) defaultInstance {
   return defaultCSCancelCallBankInstance;
 }
-- (CSCancelCallBank*) defaultInstance {
+- (instancetype) defaultInstance {
   return defaultCSCancelCallBankInstance;
 }
 - (BOOL) isInitialized {
@@ -15754,6 +16585,15 @@ static CSCancelCallBank* defaultCSCancelCallBankInstance = nil;
   }
   [self.unknownFields writeDescriptionTo:output withIndent:indent];
 }
+- (void) storeInDictionary:(NSMutableDictionary *)dictionary {
+  if (self.hasUuid) {
+    [dictionary setObject: [NSNumber numberWithLongLong:self.uuid] forKey: @"uuid"];
+  }
+  if (self.hasLGameRoomId) {
+    [dictionary setObject: [NSNumber numberWithLongLong:self.lGameRoomId] forKey: @"lGameRoomId"];
+  }
+  [self.unknownFields storeInDictionary:dictionary];
+}
 - (BOOL) isEqual:(id)other {
   if (other == self) {
     return YES;
@@ -15783,26 +16623,26 @@ static CSCancelCallBank* defaultCSCancelCallBankInstance = nil;
 @end
 
 @interface CSCancelCallBankBuilder()
-@property (strong) CSCancelCallBank* result;
+@property (strong) CSCancelCallBank* resultCscancelCallBank;
 @end
 
 @implementation CSCancelCallBankBuilder
-@synthesize result;
-- (id) init {
+@synthesize resultCscancelCallBank;
+- (instancetype) init {
   if ((self = [super init])) {
-    self.result = [[CSCancelCallBank alloc] init];
+    self.resultCscancelCallBank = [[CSCancelCallBank alloc] init];
   }
   return self;
 }
 - (PBGeneratedMessage*) internalGetResult {
-  return result;
+  return resultCscancelCallBank;
 }
 - (CSCancelCallBankBuilder*) clear {
-  self.result = [[CSCancelCallBank alloc] init];
+  self.resultCscancelCallBank = [[CSCancelCallBank alloc] init];
   return self;
 }
 - (CSCancelCallBankBuilder*) clone {
-  return [CSCancelCallBank builderWithPrototype:result];
+  return [CSCancelCallBank builderWithPrototype:resultCscancelCallBank];
 }
 - (CSCancelCallBank*) defaultInstance {
   return [CSCancelCallBank defaultInstance];
@@ -15812,8 +16652,8 @@ static CSCancelCallBank* defaultCSCancelCallBankInstance = nil;
   return [self buildPartial];
 }
 - (CSCancelCallBank*) buildPartial {
-  CSCancelCallBank* returnMe = result;
-  self.result = nil;
+  CSCancelCallBank* returnMe = resultCscancelCallBank;
+  self.resultCscancelCallBank = nil;
   return returnMe;
 }
 - (CSCancelCallBankBuilder*) mergeFrom:(CSCancelCallBank*) other {
@@ -15859,35 +16699,35 @@ static CSCancelCallBank* defaultCSCancelCallBankInstance = nil;
   }
 }
 - (BOOL) hasUuid {
-  return result.hasUuid;
+  return resultCscancelCallBank.hasUuid;
 }
 - (SInt64) uuid {
-  return result.uuid;
+  return resultCscancelCallBank.uuid;
 }
 - (CSCancelCallBankBuilder*) setUuid:(SInt64) value {
-  result.hasUuid = YES;
-  result.uuid = value;
+  resultCscancelCallBank.hasUuid = YES;
+  resultCscancelCallBank.uuid = value;
   return self;
 }
 - (CSCancelCallBankBuilder*) clearUuid {
-  result.hasUuid = NO;
-  result.uuid = 0L;
+  resultCscancelCallBank.hasUuid = NO;
+  resultCscancelCallBank.uuid = 0L;
   return self;
 }
 - (BOOL) hasLGameRoomId {
-  return result.hasLGameRoomId;
+  return resultCscancelCallBank.hasLGameRoomId;
 }
 - (SInt64) lGameRoomId {
-  return result.lGameRoomId;
+  return resultCscancelCallBank.lGameRoomId;
 }
 - (CSCancelCallBankBuilder*) setLGameRoomId:(SInt64) value {
-  result.hasLGameRoomId = YES;
-  result.lGameRoomId = value;
+  resultCscancelCallBank.hasLGameRoomId = YES;
+  resultCscancelCallBank.lGameRoomId = value;
   return self;
 }
 - (CSCancelCallBankBuilder*) clearLGameRoomId {
-  result.hasLGameRoomId = NO;
-  result.lGameRoomId = 0L;
+  resultCscancelCallBank.hasLGameRoomId = NO;
+  resultCscancelCallBank.lGameRoomId = 0L;
   return self;
 }
 @end
@@ -15904,32 +16744,32 @@ static CSCancelCallBank* defaultCSCancelCallBankInstance = nil;
 - (BOOL) hasEErrCode {
   return !!hasEErrCode_;
 }
-- (void) setHasEErrCode:(BOOL) value_ {
-  hasEErrCode_ = !!value_;
+- (void) setHasEErrCode:(BOOL) _value_ {
+  hasEErrCode_ = !!_value_;
 }
 @synthesize eErrCode;
 - (BOOL) hasStCowBoyGameRoomBankInfos {
   return !!hasStCowBoyGameRoomBankInfos_;
 }
-- (void) setHasStCowBoyGameRoomBankInfos:(BOOL) value_ {
-  hasStCowBoyGameRoomBankInfos_ = !!value_;
+- (void) setHasStCowBoyGameRoomBankInfos:(BOOL) _value_ {
+  hasStCowBoyGameRoomBankInfos_ = !!_value_;
 }
 @synthesize stCowBoyGameRoomBankInfos;
 - (BOOL) hasStSelfCowBoyUserGameInfoNet {
   return !!hasStSelfCowBoyUserGameInfoNet_;
 }
-- (void) setHasStSelfCowBoyUserGameInfoNet:(BOOL) value_ {
-  hasStSelfCowBoyUserGameInfoNet_ = !!value_;
+- (void) setHasStSelfCowBoyUserGameInfoNet:(BOOL) _value_ {
+  hasStSelfCowBoyUserGameInfoNet_ = !!_value_;
 }
 @synthesize stSelfCowBoyUserGameInfoNet;
 - (BOOL) hasLGameRoomId {
   return !!hasLGameRoomId_;
 }
-- (void) setHasLGameRoomId:(BOOL) value_ {
-  hasLGameRoomId_ = !!value_;
+- (void) setHasLGameRoomId:(BOOL) _value_ {
+  hasLGameRoomId_ = !!_value_;
 }
 @synthesize lGameRoomId;
-- (id) init {
+- (instancetype) init {
   if ((self = [super init])) {
     self.eErrCode = ERROR_CODE_TYPEErrorCodeTypeSuccess;
     self.stCowBoyGameRoomBankInfos = [CowBoyGameRoomBankInfos defaultInstance];
@@ -15944,10 +16784,10 @@ static SCCancelCallBankRsp* defaultSCCancelCallBankRspInstance = nil;
     defaultSCCancelCallBankRspInstance = [[SCCancelCallBankRsp alloc] init];
   }
 }
-+ (SCCancelCallBankRsp*) defaultInstance {
++ (instancetype) defaultInstance {
   return defaultSCCancelCallBankRspInstance;
 }
-- (SCCancelCallBankRsp*) defaultInstance {
+- (instancetype) defaultInstance {
   return defaultSCCancelCallBankRspInstance;
 }
 - (BOOL) isInitialized {
@@ -16036,7 +16876,7 @@ static SCCancelCallBankRsp* defaultSCCancelCallBankRspInstance = nil;
 }
 - (void) writeDescriptionTo:(NSMutableString*) output withIndent:(NSString*) indent {
   if (self.hasEErrCode) {
-    [output appendFormat:@"%@%@: %d\n", indent, @"eErrCode", self.eErrCode];
+    [output appendFormat:@"%@%@: %@\n", indent, @"eErrCode", NSStringFromERROR_CODE_TYPE(self.eErrCode)];
   }
   if (self.hasStCowBoyGameRoomBankInfos) {
     [output appendFormat:@"%@%@ {\n", indent, @"stCowBoyGameRoomBankInfos"];
@@ -16054,6 +16894,25 @@ static SCCancelCallBankRsp* defaultSCCancelCallBankRspInstance = nil;
     [output appendFormat:@"%@%@: %@\n", indent, @"lGameRoomId", [NSNumber numberWithLongLong:self.lGameRoomId]];
   }
   [self.unknownFields writeDescriptionTo:output withIndent:indent];
+}
+- (void) storeInDictionary:(NSMutableDictionary *)dictionary {
+  if (self.hasEErrCode) {
+    [dictionary setObject: @(self.eErrCode) forKey: @"eErrCode"];
+  }
+  if (self.hasStCowBoyGameRoomBankInfos) {
+   NSMutableDictionary *messageDictionary = [NSMutableDictionary dictionary]; 
+   [self.stCowBoyGameRoomBankInfos storeInDictionary:messageDictionary];
+   [dictionary setObject:[NSDictionary dictionaryWithDictionary:messageDictionary] forKey:@"stCowBoyGameRoomBankInfos"];
+  }
+  if (self.hasStSelfCowBoyUserGameInfoNet) {
+   NSMutableDictionary *messageDictionary = [NSMutableDictionary dictionary]; 
+   [self.stSelfCowBoyUserGameInfoNet storeInDictionary:messageDictionary];
+   [dictionary setObject:[NSDictionary dictionaryWithDictionary:messageDictionary] forKey:@"stSelfCowBoyUserGameInfoNet"];
+  }
+  if (self.hasLGameRoomId) {
+    [dictionary setObject: [NSNumber numberWithLongLong:self.lGameRoomId] forKey: @"lGameRoomId"];
+  }
+  [self.unknownFields storeInDictionary:dictionary];
 }
 - (BOOL) isEqual:(id)other {
   if (other == self) {
@@ -16094,26 +16953,26 @@ static SCCancelCallBankRsp* defaultSCCancelCallBankRspInstance = nil;
 @end
 
 @interface SCCancelCallBankRspBuilder()
-@property (strong) SCCancelCallBankRsp* result;
+@property (strong) SCCancelCallBankRsp* resultSccancelCallBankRsp;
 @end
 
 @implementation SCCancelCallBankRspBuilder
-@synthesize result;
-- (id) init {
+@synthesize resultSccancelCallBankRsp;
+- (instancetype) init {
   if ((self = [super init])) {
-    self.result = [[SCCancelCallBankRsp alloc] init];
+    self.resultSccancelCallBankRsp = [[SCCancelCallBankRsp alloc] init];
   }
   return self;
 }
 - (PBGeneratedMessage*) internalGetResult {
-  return result;
+  return resultSccancelCallBankRsp;
 }
 - (SCCancelCallBankRspBuilder*) clear {
-  self.result = [[SCCancelCallBankRsp alloc] init];
+  self.resultSccancelCallBankRsp = [[SCCancelCallBankRsp alloc] init];
   return self;
 }
 - (SCCancelCallBankRspBuilder*) clone {
-  return [SCCancelCallBankRsp builderWithPrototype:result];
+  return [SCCancelCallBankRsp builderWithPrototype:resultSccancelCallBankRsp];
 }
 - (SCCancelCallBankRsp*) defaultInstance {
   return [SCCancelCallBankRsp defaultInstance];
@@ -16123,8 +16982,8 @@ static SCCancelCallBankRsp* defaultSCCancelCallBankRspInstance = nil;
   return [self buildPartial];
 }
 - (SCCancelCallBankRsp*) buildPartial {
-  SCCancelCallBankRsp* returnMe = result;
-  self.result = nil;
+  SCCancelCallBankRsp* returnMe = resultSccancelCallBankRsp;
+  self.resultSccancelCallBankRsp = nil;
   return returnMe;
 }
 - (SCCancelCallBankRspBuilder*) mergeFrom:(SCCancelCallBankRsp*) other {
@@ -16199,95 +17058,95 @@ static SCCancelCallBankRsp* defaultSCCancelCallBankRspInstance = nil;
   }
 }
 - (BOOL) hasEErrCode {
-  return result.hasEErrCode;
+  return resultSccancelCallBankRsp.hasEErrCode;
 }
 - (ERROR_CODE_TYPE) eErrCode {
-  return result.eErrCode;
+  return resultSccancelCallBankRsp.eErrCode;
 }
 - (SCCancelCallBankRspBuilder*) setEErrCode:(ERROR_CODE_TYPE) value {
-  result.hasEErrCode = YES;
-  result.eErrCode = value;
+  resultSccancelCallBankRsp.hasEErrCode = YES;
+  resultSccancelCallBankRsp.eErrCode = value;
   return self;
 }
 - (SCCancelCallBankRspBuilder*) clearEErrCode {
-  result.hasEErrCode = NO;
-  result.eErrCode = ERROR_CODE_TYPEErrorCodeTypeSuccess;
+  resultSccancelCallBankRsp.hasEErrCode = NO;
+  resultSccancelCallBankRsp.eErrCode = ERROR_CODE_TYPEErrorCodeTypeSuccess;
   return self;
 }
 - (BOOL) hasStCowBoyGameRoomBankInfos {
-  return result.hasStCowBoyGameRoomBankInfos;
+  return resultSccancelCallBankRsp.hasStCowBoyGameRoomBankInfos;
 }
 - (CowBoyGameRoomBankInfos*) stCowBoyGameRoomBankInfos {
-  return result.stCowBoyGameRoomBankInfos;
+  return resultSccancelCallBankRsp.stCowBoyGameRoomBankInfos;
 }
 - (SCCancelCallBankRspBuilder*) setStCowBoyGameRoomBankInfos:(CowBoyGameRoomBankInfos*) value {
-  result.hasStCowBoyGameRoomBankInfos = YES;
-  result.stCowBoyGameRoomBankInfos = value;
+  resultSccancelCallBankRsp.hasStCowBoyGameRoomBankInfos = YES;
+  resultSccancelCallBankRsp.stCowBoyGameRoomBankInfos = value;
   return self;
 }
 - (SCCancelCallBankRspBuilder*) setStCowBoyGameRoomBankInfosBuilder:(CowBoyGameRoomBankInfosBuilder*) builderForValue {
   return [self setStCowBoyGameRoomBankInfos:[builderForValue build]];
 }
 - (SCCancelCallBankRspBuilder*) mergeStCowBoyGameRoomBankInfos:(CowBoyGameRoomBankInfos*) value {
-  if (result.hasStCowBoyGameRoomBankInfos &&
-      result.stCowBoyGameRoomBankInfos != [CowBoyGameRoomBankInfos defaultInstance]) {
-    result.stCowBoyGameRoomBankInfos =
-      [[[CowBoyGameRoomBankInfos builderWithPrototype:result.stCowBoyGameRoomBankInfos] mergeFrom:value] buildPartial];
+  if (resultSccancelCallBankRsp.hasStCowBoyGameRoomBankInfos &&
+      resultSccancelCallBankRsp.stCowBoyGameRoomBankInfos != [CowBoyGameRoomBankInfos defaultInstance]) {
+    resultSccancelCallBankRsp.stCowBoyGameRoomBankInfos =
+      [[[CowBoyGameRoomBankInfos builderWithPrototype:resultSccancelCallBankRsp.stCowBoyGameRoomBankInfos] mergeFrom:value] buildPartial];
   } else {
-    result.stCowBoyGameRoomBankInfos = value;
+    resultSccancelCallBankRsp.stCowBoyGameRoomBankInfos = value;
   }
-  result.hasStCowBoyGameRoomBankInfos = YES;
+  resultSccancelCallBankRsp.hasStCowBoyGameRoomBankInfos = YES;
   return self;
 }
 - (SCCancelCallBankRspBuilder*) clearStCowBoyGameRoomBankInfos {
-  result.hasStCowBoyGameRoomBankInfos = NO;
-  result.stCowBoyGameRoomBankInfos = [CowBoyGameRoomBankInfos defaultInstance];
+  resultSccancelCallBankRsp.hasStCowBoyGameRoomBankInfos = NO;
+  resultSccancelCallBankRsp.stCowBoyGameRoomBankInfos = [CowBoyGameRoomBankInfos defaultInstance];
   return self;
 }
 - (BOOL) hasStSelfCowBoyUserGameInfoNet {
-  return result.hasStSelfCowBoyUserGameInfoNet;
+  return resultSccancelCallBankRsp.hasStSelfCowBoyUserGameInfoNet;
 }
 - (CowBoyUserGameInfoNet*) stSelfCowBoyUserGameInfoNet {
-  return result.stSelfCowBoyUserGameInfoNet;
+  return resultSccancelCallBankRsp.stSelfCowBoyUserGameInfoNet;
 }
 - (SCCancelCallBankRspBuilder*) setStSelfCowBoyUserGameInfoNet:(CowBoyUserGameInfoNet*) value {
-  result.hasStSelfCowBoyUserGameInfoNet = YES;
-  result.stSelfCowBoyUserGameInfoNet = value;
+  resultSccancelCallBankRsp.hasStSelfCowBoyUserGameInfoNet = YES;
+  resultSccancelCallBankRsp.stSelfCowBoyUserGameInfoNet = value;
   return self;
 }
 - (SCCancelCallBankRspBuilder*) setStSelfCowBoyUserGameInfoNetBuilder:(CowBoyUserGameInfoNetBuilder*) builderForValue {
   return [self setStSelfCowBoyUserGameInfoNet:[builderForValue build]];
 }
 - (SCCancelCallBankRspBuilder*) mergeStSelfCowBoyUserGameInfoNet:(CowBoyUserGameInfoNet*) value {
-  if (result.hasStSelfCowBoyUserGameInfoNet &&
-      result.stSelfCowBoyUserGameInfoNet != [CowBoyUserGameInfoNet defaultInstance]) {
-    result.stSelfCowBoyUserGameInfoNet =
-      [[[CowBoyUserGameInfoNet builderWithPrototype:result.stSelfCowBoyUserGameInfoNet] mergeFrom:value] buildPartial];
+  if (resultSccancelCallBankRsp.hasStSelfCowBoyUserGameInfoNet &&
+      resultSccancelCallBankRsp.stSelfCowBoyUserGameInfoNet != [CowBoyUserGameInfoNet defaultInstance]) {
+    resultSccancelCallBankRsp.stSelfCowBoyUserGameInfoNet =
+      [[[CowBoyUserGameInfoNet builderWithPrototype:resultSccancelCallBankRsp.stSelfCowBoyUserGameInfoNet] mergeFrom:value] buildPartial];
   } else {
-    result.stSelfCowBoyUserGameInfoNet = value;
+    resultSccancelCallBankRsp.stSelfCowBoyUserGameInfoNet = value;
   }
-  result.hasStSelfCowBoyUserGameInfoNet = YES;
+  resultSccancelCallBankRsp.hasStSelfCowBoyUserGameInfoNet = YES;
   return self;
 }
 - (SCCancelCallBankRspBuilder*) clearStSelfCowBoyUserGameInfoNet {
-  result.hasStSelfCowBoyUserGameInfoNet = NO;
-  result.stSelfCowBoyUserGameInfoNet = [CowBoyUserGameInfoNet defaultInstance];
+  resultSccancelCallBankRsp.hasStSelfCowBoyUserGameInfoNet = NO;
+  resultSccancelCallBankRsp.stSelfCowBoyUserGameInfoNet = [CowBoyUserGameInfoNet defaultInstance];
   return self;
 }
 - (BOOL) hasLGameRoomId {
-  return result.hasLGameRoomId;
+  return resultSccancelCallBankRsp.hasLGameRoomId;
 }
 - (SInt64) lGameRoomId {
-  return result.lGameRoomId;
+  return resultSccancelCallBankRsp.lGameRoomId;
 }
 - (SCCancelCallBankRspBuilder*) setLGameRoomId:(SInt64) value {
-  result.hasLGameRoomId = YES;
-  result.lGameRoomId = value;
+  resultSccancelCallBankRsp.hasLGameRoomId = YES;
+  resultSccancelCallBankRsp.lGameRoomId = value;
   return self;
 }
 - (SCCancelCallBankRspBuilder*) clearLGameRoomId {
-  result.hasLGameRoomId = NO;
-  result.lGameRoomId = 0L;
+  resultSccancelCallBankRsp.hasLGameRoomId = NO;
+  resultSccancelCallBankRsp.lGameRoomId = 0L;
   return self;
 }
 @end
@@ -16302,18 +17161,18 @@ static SCCancelCallBankRsp* defaultSCCancelCallBankRspInstance = nil;
 - (BOOL) hasUuid {
   return !!hasUuid_;
 }
-- (void) setHasUuid:(BOOL) value_ {
-  hasUuid_ = !!value_;
+- (void) setHasUuid:(BOOL) _value_ {
+  hasUuid_ = !!_value_;
 }
 @synthesize uuid;
 - (BOOL) hasLGameRoomId {
   return !!hasLGameRoomId_;
 }
-- (void) setHasLGameRoomId:(BOOL) value_ {
-  hasLGameRoomId_ = !!value_;
+- (void) setHasLGameRoomId:(BOOL) _value_ {
+  hasLGameRoomId_ = !!_value_;
 }
 @synthesize lGameRoomId;
-- (id) init {
+- (instancetype) init {
   if ((self = [super init])) {
     self.uuid = 0L;
     self.lGameRoomId = 0L;
@@ -16326,10 +17185,10 @@ static CSCancelCowBoyGame* defaultCSCancelCowBoyGameInstance = nil;
     defaultCSCancelCowBoyGameInstance = [[CSCancelCowBoyGame alloc] init];
   }
 }
-+ (CSCancelCowBoyGame*) defaultInstance {
++ (instancetype) defaultInstance {
   return defaultCSCancelCowBoyGameInstance;
 }
-- (CSCancelCowBoyGame*) defaultInstance {
+- (instancetype) defaultInstance {
   return defaultCSCancelCowBoyGameInstance;
 }
 - (BOOL) isInitialized {
@@ -16406,6 +17265,15 @@ static CSCancelCowBoyGame* defaultCSCancelCowBoyGameInstance = nil;
   }
   [self.unknownFields writeDescriptionTo:output withIndent:indent];
 }
+- (void) storeInDictionary:(NSMutableDictionary *)dictionary {
+  if (self.hasUuid) {
+    [dictionary setObject: [NSNumber numberWithLongLong:self.uuid] forKey: @"uuid"];
+  }
+  if (self.hasLGameRoomId) {
+    [dictionary setObject: [NSNumber numberWithLongLong:self.lGameRoomId] forKey: @"lGameRoomId"];
+  }
+  [self.unknownFields storeInDictionary:dictionary];
+}
 - (BOOL) isEqual:(id)other {
   if (other == self) {
     return YES;
@@ -16435,26 +17303,26 @@ static CSCancelCowBoyGame* defaultCSCancelCowBoyGameInstance = nil;
 @end
 
 @interface CSCancelCowBoyGameBuilder()
-@property (strong) CSCancelCowBoyGame* result;
+@property (strong) CSCancelCowBoyGame* resultCscancelCowBoyGame;
 @end
 
 @implementation CSCancelCowBoyGameBuilder
-@synthesize result;
-- (id) init {
+@synthesize resultCscancelCowBoyGame;
+- (instancetype) init {
   if ((self = [super init])) {
-    self.result = [[CSCancelCowBoyGame alloc] init];
+    self.resultCscancelCowBoyGame = [[CSCancelCowBoyGame alloc] init];
   }
   return self;
 }
 - (PBGeneratedMessage*) internalGetResult {
-  return result;
+  return resultCscancelCowBoyGame;
 }
 - (CSCancelCowBoyGameBuilder*) clear {
-  self.result = [[CSCancelCowBoyGame alloc] init];
+  self.resultCscancelCowBoyGame = [[CSCancelCowBoyGame alloc] init];
   return self;
 }
 - (CSCancelCowBoyGameBuilder*) clone {
-  return [CSCancelCowBoyGame builderWithPrototype:result];
+  return [CSCancelCowBoyGame builderWithPrototype:resultCscancelCowBoyGame];
 }
 - (CSCancelCowBoyGame*) defaultInstance {
   return [CSCancelCowBoyGame defaultInstance];
@@ -16464,8 +17332,8 @@ static CSCancelCowBoyGame* defaultCSCancelCowBoyGameInstance = nil;
   return [self buildPartial];
 }
 - (CSCancelCowBoyGame*) buildPartial {
-  CSCancelCowBoyGame* returnMe = result;
-  self.result = nil;
+  CSCancelCowBoyGame* returnMe = resultCscancelCowBoyGame;
+  self.resultCscancelCowBoyGame = nil;
   return returnMe;
 }
 - (CSCancelCowBoyGameBuilder*) mergeFrom:(CSCancelCowBoyGame*) other {
@@ -16511,35 +17379,35 @@ static CSCancelCowBoyGame* defaultCSCancelCowBoyGameInstance = nil;
   }
 }
 - (BOOL) hasUuid {
-  return result.hasUuid;
+  return resultCscancelCowBoyGame.hasUuid;
 }
 - (SInt64) uuid {
-  return result.uuid;
+  return resultCscancelCowBoyGame.uuid;
 }
 - (CSCancelCowBoyGameBuilder*) setUuid:(SInt64) value {
-  result.hasUuid = YES;
-  result.uuid = value;
+  resultCscancelCowBoyGame.hasUuid = YES;
+  resultCscancelCowBoyGame.uuid = value;
   return self;
 }
 - (CSCancelCowBoyGameBuilder*) clearUuid {
-  result.hasUuid = NO;
-  result.uuid = 0L;
+  resultCscancelCowBoyGame.hasUuid = NO;
+  resultCscancelCowBoyGame.uuid = 0L;
   return self;
 }
 - (BOOL) hasLGameRoomId {
-  return result.hasLGameRoomId;
+  return resultCscancelCowBoyGame.hasLGameRoomId;
 }
 - (SInt64) lGameRoomId {
-  return result.lGameRoomId;
+  return resultCscancelCowBoyGame.lGameRoomId;
 }
 - (CSCancelCowBoyGameBuilder*) setLGameRoomId:(SInt64) value {
-  result.hasLGameRoomId = YES;
-  result.lGameRoomId = value;
+  resultCscancelCowBoyGame.hasLGameRoomId = YES;
+  resultCscancelCowBoyGame.lGameRoomId = value;
   return self;
 }
 - (CSCancelCowBoyGameBuilder*) clearLGameRoomId {
-  result.hasLGameRoomId = NO;
-  result.lGameRoomId = 0L;
+  resultCscancelCowBoyGame.hasLGameRoomId = NO;
+  resultCscancelCowBoyGame.lGameRoomId = 0L;
   return self;
 }
 @end
@@ -16554,18 +17422,18 @@ static CSCancelCowBoyGame* defaultCSCancelCowBoyGameInstance = nil;
 - (BOOL) hasEErrCode {
   return !!hasEErrCode_;
 }
-- (void) setHasEErrCode:(BOOL) value_ {
-  hasEErrCode_ = !!value_;
+- (void) setHasEErrCode:(BOOL) _value_ {
+  hasEErrCode_ = !!_value_;
 }
 @synthesize eErrCode;
 - (BOOL) hasLGameRoomId {
   return !!hasLGameRoomId_;
 }
-- (void) setHasLGameRoomId:(BOOL) value_ {
-  hasLGameRoomId_ = !!value_;
+- (void) setHasLGameRoomId:(BOOL) _value_ {
+  hasLGameRoomId_ = !!_value_;
 }
 @synthesize lGameRoomId;
-- (id) init {
+- (instancetype) init {
   if ((self = [super init])) {
     self.eErrCode = ERROR_CODE_TYPEErrorCodeTypeSuccess;
     self.lGameRoomId = 0L;
@@ -16578,10 +17446,10 @@ static SCCancelCowBoyGameRsp* defaultSCCancelCowBoyGameRspInstance = nil;
     defaultSCCancelCowBoyGameRspInstance = [[SCCancelCowBoyGameRsp alloc] init];
   }
 }
-+ (SCCancelCowBoyGameRsp*) defaultInstance {
++ (instancetype) defaultInstance {
   return defaultSCCancelCowBoyGameRspInstance;
 }
-- (SCCancelCowBoyGameRsp*) defaultInstance {
+- (instancetype) defaultInstance {
   return defaultSCCancelCowBoyGameRspInstance;
 }
 - (BOOL) isInitialized {
@@ -16648,12 +17516,21 @@ static SCCancelCowBoyGameRsp* defaultSCCancelCowBoyGameRspInstance = nil;
 }
 - (void) writeDescriptionTo:(NSMutableString*) output withIndent:(NSString*) indent {
   if (self.hasEErrCode) {
-    [output appendFormat:@"%@%@: %d\n", indent, @"eErrCode", self.eErrCode];
+    [output appendFormat:@"%@%@: %@\n", indent, @"eErrCode", NSStringFromERROR_CODE_TYPE(self.eErrCode)];
   }
   if (self.hasLGameRoomId) {
     [output appendFormat:@"%@%@: %@\n", indent, @"lGameRoomId", [NSNumber numberWithLongLong:self.lGameRoomId]];
   }
   [self.unknownFields writeDescriptionTo:output withIndent:indent];
+}
+- (void) storeInDictionary:(NSMutableDictionary *)dictionary {
+  if (self.hasEErrCode) {
+    [dictionary setObject: @(self.eErrCode) forKey: @"eErrCode"];
+  }
+  if (self.hasLGameRoomId) {
+    [dictionary setObject: [NSNumber numberWithLongLong:self.lGameRoomId] forKey: @"lGameRoomId"];
+  }
+  [self.unknownFields storeInDictionary:dictionary];
 }
 - (BOOL) isEqual:(id)other {
   if (other == self) {
@@ -16684,26 +17561,26 @@ static SCCancelCowBoyGameRsp* defaultSCCancelCowBoyGameRspInstance = nil;
 @end
 
 @interface SCCancelCowBoyGameRspBuilder()
-@property (strong) SCCancelCowBoyGameRsp* result;
+@property (strong) SCCancelCowBoyGameRsp* resultSccancelCowBoyGameRsp;
 @end
 
 @implementation SCCancelCowBoyGameRspBuilder
-@synthesize result;
-- (id) init {
+@synthesize resultSccancelCowBoyGameRsp;
+- (instancetype) init {
   if ((self = [super init])) {
-    self.result = [[SCCancelCowBoyGameRsp alloc] init];
+    self.resultSccancelCowBoyGameRsp = [[SCCancelCowBoyGameRsp alloc] init];
   }
   return self;
 }
 - (PBGeneratedMessage*) internalGetResult {
-  return result;
+  return resultSccancelCowBoyGameRsp;
 }
 - (SCCancelCowBoyGameRspBuilder*) clear {
-  self.result = [[SCCancelCowBoyGameRsp alloc] init];
+  self.resultSccancelCowBoyGameRsp = [[SCCancelCowBoyGameRsp alloc] init];
   return self;
 }
 - (SCCancelCowBoyGameRspBuilder*) clone {
-  return [SCCancelCowBoyGameRsp builderWithPrototype:result];
+  return [SCCancelCowBoyGameRsp builderWithPrototype:resultSccancelCowBoyGameRsp];
 }
 - (SCCancelCowBoyGameRsp*) defaultInstance {
   return [SCCancelCowBoyGameRsp defaultInstance];
@@ -16713,8 +17590,8 @@ static SCCancelCowBoyGameRsp* defaultSCCancelCowBoyGameRspInstance = nil;
   return [self buildPartial];
 }
 - (SCCancelCowBoyGameRsp*) buildPartial {
-  SCCancelCowBoyGameRsp* returnMe = result;
-  self.result = nil;
+  SCCancelCowBoyGameRsp* returnMe = resultSccancelCowBoyGameRsp;
+  self.resultSccancelCowBoyGameRsp = nil;
   return returnMe;
 }
 - (SCCancelCowBoyGameRspBuilder*) mergeFrom:(SCCancelCowBoyGameRsp*) other {
@@ -16765,35 +17642,35 @@ static SCCancelCowBoyGameRsp* defaultSCCancelCowBoyGameRspInstance = nil;
   }
 }
 - (BOOL) hasEErrCode {
-  return result.hasEErrCode;
+  return resultSccancelCowBoyGameRsp.hasEErrCode;
 }
 - (ERROR_CODE_TYPE) eErrCode {
-  return result.eErrCode;
+  return resultSccancelCowBoyGameRsp.eErrCode;
 }
 - (SCCancelCowBoyGameRspBuilder*) setEErrCode:(ERROR_CODE_TYPE) value {
-  result.hasEErrCode = YES;
-  result.eErrCode = value;
+  resultSccancelCowBoyGameRsp.hasEErrCode = YES;
+  resultSccancelCowBoyGameRsp.eErrCode = value;
   return self;
 }
 - (SCCancelCowBoyGameRspBuilder*) clearEErrCode {
-  result.hasEErrCode = NO;
-  result.eErrCode = ERROR_CODE_TYPEErrorCodeTypeSuccess;
+  resultSccancelCowBoyGameRsp.hasEErrCode = NO;
+  resultSccancelCowBoyGameRsp.eErrCode = ERROR_CODE_TYPEErrorCodeTypeSuccess;
   return self;
 }
 - (BOOL) hasLGameRoomId {
-  return result.hasLGameRoomId;
+  return resultSccancelCowBoyGameRsp.hasLGameRoomId;
 }
 - (SInt64) lGameRoomId {
-  return result.lGameRoomId;
+  return resultSccancelCowBoyGameRsp.lGameRoomId;
 }
 - (SCCancelCowBoyGameRspBuilder*) setLGameRoomId:(SInt64) value {
-  result.hasLGameRoomId = YES;
-  result.lGameRoomId = value;
+  resultSccancelCowBoyGameRsp.hasLGameRoomId = YES;
+  resultSccancelCowBoyGameRsp.lGameRoomId = value;
   return self;
 }
 - (SCCancelCowBoyGameRspBuilder*) clearLGameRoomId {
-  result.hasLGameRoomId = NO;
-  result.lGameRoomId = 0L;
+  resultSccancelCowBoyGameRsp.hasLGameRoomId = NO;
+  resultSccancelCowBoyGameRsp.lGameRoomId = 0L;
   return self;
 }
 @end

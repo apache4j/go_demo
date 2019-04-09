@@ -30,6 +30,17 @@ BOOL UNIT_TYPEIsValidValue(UNIT_TYPE value) {
       return NO;
   }
 }
+NSString *NSStringFromUNIT_TYPE(UNIT_TYPE value) {
+  switch (value) {
+    case UNIT_TYPEUnitTypeCoin:
+      return @"UNIT_TYPEUnitTypeCoin";
+    case UNIT_TYPEUnitTypePopularity:
+      return @"UNIT_TYPEUnitTypePopularity";
+    default:
+      return nil;
+  }
+}
+
 BOOL PAYMENT_TYPEIsValidValue(PAYMENT_TYPE value) {
   switch (value) {
     case PAYMENT_TYPEPaymentTypeWeixin:
@@ -39,6 +50,17 @@ BOOL PAYMENT_TYPEIsValidValue(PAYMENT_TYPE value) {
       return NO;
   }
 }
+NSString *NSStringFromPAYMENT_TYPE(PAYMENT_TYPE value) {
+  switch (value) {
+    case PAYMENT_TYPEPaymentTypeWeixin:
+      return @"PAYMENT_TYPEPaymentTypeWeixin";
+    case PAYMENT_TYPEPaymentTypeZhifubao:
+      return @"PAYMENT_TYPEPaymentTypeZhifubao";
+    default:
+      return nil;
+  }
+}
+
 BOOL ORDER_TYPEIsValidValue(ORDER_TYPE value) {
   switch (value) {
     case ORDER_TYPEOrderTypeOrdered:
@@ -49,6 +71,19 @@ BOOL ORDER_TYPEIsValidValue(ORDER_TYPE value) {
       return NO;
   }
 }
+NSString *NSStringFromORDER_TYPE(ORDER_TYPE value) {
+  switch (value) {
+    case ORDER_TYPEOrderTypeOrdered:
+      return @"ORDER_TYPEOrderTypeOrdered";
+    case ORDER_TYPEOrderTypePaided:
+      return @"ORDER_TYPEOrderTypePaided";
+    case ORDER_TYPEOrderTypeAdded:
+      return @"ORDER_TYPEOrderTypeAdded";
+    default:
+      return nil;
+  }
+}
+
 BOOL ITEM_TYPEIsValidValue(ITEM_TYPE value) {
   switch (value) {
     case ITEM_TYPEItemTypeHot:
@@ -60,6 +95,21 @@ BOOL ITEM_TYPEIsValidValue(ITEM_TYPE value) {
       return NO;
   }
 }
+NSString *NSStringFromITEM_TYPE(ITEM_TYPE value) {
+  switch (value) {
+    case ITEM_TYPEItemTypeHot:
+      return @"ITEM_TYPEItemTypeHot";
+    case ITEM_TYPEItemTypeNew:
+      return @"ITEM_TYPEItemTypeNew";
+    case ITEM_TYPEItemTypeCheap:
+      return @"ITEM_TYPEItemTypeCheap";
+    case ITEM_TYPEItemTypeNormal:
+      return @"ITEM_TYPEItemTypeNormal";
+    default:
+      return nil;
+  }
+}
+
 @interface CSBuyCoin ()
 @property SInt64 uuid;
 @property SInt32 iCoinStoreItemId;
@@ -72,32 +122,32 @@ BOOL ITEM_TYPEIsValidValue(ITEM_TYPE value) {
 - (BOOL) hasUuid {
   return !!hasUuid_;
 }
-- (void) setHasUuid:(BOOL) value_ {
-  hasUuid_ = !!value_;
+- (void) setHasUuid:(BOOL) _value_ {
+  hasUuid_ = !!_value_;
 }
 @synthesize uuid;
 - (BOOL) hasICoinStoreItemId {
   return !!hasICoinStoreItemId_;
 }
-- (void) setHasICoinStoreItemId:(BOOL) value_ {
-  hasICoinStoreItemId_ = !!value_;
+- (void) setHasICoinStoreItemId:(BOOL) _value_ {
+  hasICoinStoreItemId_ = !!_value_;
 }
 @synthesize iCoinStoreItemId;
 - (BOOL) hasIMobleSystem {
   return !!hasIMobleSystem_;
 }
-- (void) setHasIMobleSystem:(BOOL) value_ {
-  hasIMobleSystem_ = !!value_;
+- (void) setHasIMobleSystem:(BOOL) _value_ {
+  hasIMobleSystem_ = !!_value_;
 }
 @synthesize iMobleSystem;
 - (BOOL) hasEncodingStr {
   return !!hasEncodingStr_;
 }
-- (void) setHasEncodingStr:(BOOL) value_ {
-  hasEncodingStr_ = !!value_;
+- (void) setHasEncodingStr:(BOOL) _value_ {
+  hasEncodingStr_ = !!_value_;
 }
 @synthesize encodingStr;
-- (id) init {
+- (instancetype) init {
   if ((self = [super init])) {
     self.uuid = 0L;
     self.iCoinStoreItemId = 0;
@@ -112,10 +162,10 @@ static CSBuyCoin* defaultCSBuyCoinInstance = nil;
     defaultCSBuyCoinInstance = [[CSBuyCoin alloc] init];
   }
 }
-+ (CSBuyCoin*) defaultInstance {
++ (instancetype) defaultInstance {
   return defaultCSBuyCoinInstance;
 }
-- (CSBuyCoin*) defaultInstance {
+- (instancetype) defaultInstance {
   return defaultCSBuyCoinInstance;
 }
 - (BOOL) isInitialized {
@@ -213,6 +263,21 @@ static CSBuyCoin* defaultCSBuyCoinInstance = nil;
   }
   [self.unknownFields writeDescriptionTo:output withIndent:indent];
 }
+- (void) storeInDictionary:(NSMutableDictionary *)dictionary {
+  if (self.hasUuid) {
+    [dictionary setObject: [NSNumber numberWithLongLong:self.uuid] forKey: @"uuid"];
+  }
+  if (self.hasICoinStoreItemId) {
+    [dictionary setObject: [NSNumber numberWithInteger:self.iCoinStoreItemId] forKey: @"iCoinStoreItemId"];
+  }
+  if (self.hasIMobleSystem) {
+    [dictionary setObject: [NSNumber numberWithInteger:self.iMobleSystem] forKey: @"iMobleSystem"];
+  }
+  if (self.hasEncodingStr) {
+    [dictionary setObject: self.encodingStr forKey: @"encodingStr"];
+  }
+  [self.unknownFields storeInDictionary:dictionary];
+}
 - (BOOL) isEqual:(id)other {
   if (other == self) {
     return YES;
@@ -252,26 +317,26 @@ static CSBuyCoin* defaultCSBuyCoinInstance = nil;
 @end
 
 @interface CSBuyCoinBuilder()
-@property (strong) CSBuyCoin* result;
+@property (strong) CSBuyCoin* resultCsbuyCoin;
 @end
 
 @implementation CSBuyCoinBuilder
-@synthesize result;
-- (id) init {
+@synthesize resultCsbuyCoin;
+- (instancetype) init {
   if ((self = [super init])) {
-    self.result = [[CSBuyCoin alloc] init];
+    self.resultCsbuyCoin = [[CSBuyCoin alloc] init];
   }
   return self;
 }
 - (PBGeneratedMessage*) internalGetResult {
-  return result;
+  return resultCsbuyCoin;
 }
 - (CSBuyCoinBuilder*) clear {
-  self.result = [[CSBuyCoin alloc] init];
+  self.resultCsbuyCoin = [[CSBuyCoin alloc] init];
   return self;
 }
 - (CSBuyCoinBuilder*) clone {
-  return [CSBuyCoin builderWithPrototype:result];
+  return [CSBuyCoin builderWithPrototype:resultCsbuyCoin];
 }
 - (CSBuyCoin*) defaultInstance {
   return [CSBuyCoin defaultInstance];
@@ -281,8 +346,8 @@ static CSBuyCoin* defaultCSBuyCoinInstance = nil;
   return [self buildPartial];
 }
 - (CSBuyCoin*) buildPartial {
-  CSBuyCoin* returnMe = result;
-  self.result = nil;
+  CSBuyCoin* returnMe = resultCsbuyCoin;
+  self.resultCsbuyCoin = nil;
   return returnMe;
 }
 - (CSBuyCoinBuilder*) mergeFrom:(CSBuyCoin*) other {
@@ -342,67 +407,67 @@ static CSBuyCoin* defaultCSBuyCoinInstance = nil;
   }
 }
 - (BOOL) hasUuid {
-  return result.hasUuid;
+  return resultCsbuyCoin.hasUuid;
 }
 - (SInt64) uuid {
-  return result.uuid;
+  return resultCsbuyCoin.uuid;
 }
 - (CSBuyCoinBuilder*) setUuid:(SInt64) value {
-  result.hasUuid = YES;
-  result.uuid = value;
+  resultCsbuyCoin.hasUuid = YES;
+  resultCsbuyCoin.uuid = value;
   return self;
 }
 - (CSBuyCoinBuilder*) clearUuid {
-  result.hasUuid = NO;
-  result.uuid = 0L;
+  resultCsbuyCoin.hasUuid = NO;
+  resultCsbuyCoin.uuid = 0L;
   return self;
 }
 - (BOOL) hasICoinStoreItemId {
-  return result.hasICoinStoreItemId;
+  return resultCsbuyCoin.hasICoinStoreItemId;
 }
 - (SInt32) iCoinStoreItemId {
-  return result.iCoinStoreItemId;
+  return resultCsbuyCoin.iCoinStoreItemId;
 }
 - (CSBuyCoinBuilder*) setICoinStoreItemId:(SInt32) value {
-  result.hasICoinStoreItemId = YES;
-  result.iCoinStoreItemId = value;
+  resultCsbuyCoin.hasICoinStoreItemId = YES;
+  resultCsbuyCoin.iCoinStoreItemId = value;
   return self;
 }
 - (CSBuyCoinBuilder*) clearICoinStoreItemId {
-  result.hasICoinStoreItemId = NO;
-  result.iCoinStoreItemId = 0;
+  resultCsbuyCoin.hasICoinStoreItemId = NO;
+  resultCsbuyCoin.iCoinStoreItemId = 0;
   return self;
 }
 - (BOOL) hasIMobleSystem {
-  return result.hasIMobleSystem;
+  return resultCsbuyCoin.hasIMobleSystem;
 }
 - (SInt32) iMobleSystem {
-  return result.iMobleSystem;
+  return resultCsbuyCoin.iMobleSystem;
 }
 - (CSBuyCoinBuilder*) setIMobleSystem:(SInt32) value {
-  result.hasIMobleSystem = YES;
-  result.iMobleSystem = value;
+  resultCsbuyCoin.hasIMobleSystem = YES;
+  resultCsbuyCoin.iMobleSystem = value;
   return self;
 }
 - (CSBuyCoinBuilder*) clearIMobleSystem {
-  result.hasIMobleSystem = NO;
-  result.iMobleSystem = 0;
+  resultCsbuyCoin.hasIMobleSystem = NO;
+  resultCsbuyCoin.iMobleSystem = 0;
   return self;
 }
 - (BOOL) hasEncodingStr {
-  return result.hasEncodingStr;
+  return resultCsbuyCoin.hasEncodingStr;
 }
 - (NSData*) encodingStr {
-  return result.encodingStr;
+  return resultCsbuyCoin.encodingStr;
 }
 - (CSBuyCoinBuilder*) setEncodingStr:(NSData*) value {
-  result.hasEncodingStr = YES;
-  result.encodingStr = value;
+  resultCsbuyCoin.hasEncodingStr = YES;
+  resultCsbuyCoin.encodingStr = value;
   return self;
 }
 - (CSBuyCoinBuilder*) clearEncodingStr {
-  result.hasEncodingStr = NO;
-  result.encodingStr = [NSData data];
+  resultCsbuyCoin.hasEncodingStr = NO;
+  resultCsbuyCoin.encodingStr = [NSData data];
   return self;
 }
 @end
@@ -421,46 +486,46 @@ static CSBuyCoin* defaultCSBuyCoinInstance = nil;
 - (BOOL) hasEErrCode {
   return !!hasEErrCode_;
 }
-- (void) setHasEErrCode:(BOOL) value_ {
-  hasEErrCode_ = !!value_;
+- (void) setHasEErrCode:(BOOL) _value_ {
+  hasEErrCode_ = !!_value_;
 }
 @synthesize eErrCode;
 - (BOOL) hasLCoin {
   return !!hasLCoin_;
 }
-- (void) setHasLCoin:(BOOL) value_ {
-  hasLCoin_ = !!value_;
+- (void) setHasLCoin:(BOOL) _value_ {
+  hasLCoin_ = !!_value_;
 }
 @synthesize lCoin;
 - (BOOL) hasStUserBaseInfo {
   return !!hasStUserBaseInfo_;
 }
-- (void) setHasStUserBaseInfo:(BOOL) value_ {
-  hasStUserBaseInfo_ = !!value_;
+- (void) setHasStUserBaseInfo:(BOOL) _value_ {
+  hasStUserBaseInfo_ = !!_value_;
 }
 @synthesize stUserBaseInfo;
 - (BOOL) hasIMaxLevel {
   return !!hasIMaxLevel_;
 }
-- (void) setHasIMaxLevel:(BOOL) value_ {
-  hasIMaxLevel_ = !!value_;
+- (void) setHasIMaxLevel:(BOOL) _value_ {
+  hasIMaxLevel_ = !!_value_;
 }
 @synthesize iMaxLevel;
 - (BOOL) hasIMaxClubNums {
   return !!hasIMaxClubNums_;
 }
-- (void) setHasIMaxClubNums:(BOOL) value_ {
-  hasIMaxClubNums_ = !!value_;
+- (void) setHasIMaxClubNums:(BOOL) _value_ {
+  hasIMaxClubNums_ = !!_value_;
 }
 @synthesize iMaxClubNums;
 - (BOOL) hasIFavoriteNum {
   return !!hasIFavoriteNum_;
 }
-- (void) setHasIFavoriteNum:(BOOL) value_ {
-  hasIFavoriteNum_ = !!value_;
+- (void) setHasIFavoriteNum:(BOOL) _value_ {
+  hasIFavoriteNum_ = !!_value_;
 }
 @synthesize iFavoriteNum;
-- (id) init {
+- (instancetype) init {
   if ((self = [super init])) {
     self.eErrCode = ERROR_CODE_TYPEErrorCodeTypeSuccess;
     self.lCoin = 0L;
@@ -477,10 +542,10 @@ static SCBuyCoinRsp* defaultSCBuyCoinRspInstance = nil;
     defaultSCBuyCoinRspInstance = [[SCBuyCoinRsp alloc] init];
   }
 }
-+ (SCBuyCoinRsp*) defaultInstance {
++ (instancetype) defaultInstance {
   return defaultSCBuyCoinRspInstance;
 }
-- (SCBuyCoinRsp*) defaultInstance {
+- (instancetype) defaultInstance {
   return defaultSCBuyCoinRspInstance;
 }
 - (BOOL) isInitialized {
@@ -576,7 +641,7 @@ static SCBuyCoinRsp* defaultSCBuyCoinRspInstance = nil;
 }
 - (void) writeDescriptionTo:(NSMutableString*) output withIndent:(NSString*) indent {
   if (self.hasEErrCode) {
-    [output appendFormat:@"%@%@: %d\n", indent, @"eErrCode", self.eErrCode];
+    [output appendFormat:@"%@%@: %@\n", indent, @"eErrCode", NSStringFromERROR_CODE_TYPE(self.eErrCode)];
   }
   if (self.hasLCoin) {
     [output appendFormat:@"%@%@: %@\n", indent, @"lCoin", [NSNumber numberWithLongLong:self.lCoin]];
@@ -597,6 +662,29 @@ static SCBuyCoinRsp* defaultSCBuyCoinRspInstance = nil;
     [output appendFormat:@"%@%@: %@\n", indent, @"iFavoriteNum", [NSNumber numberWithInteger:self.iFavoriteNum]];
   }
   [self.unknownFields writeDescriptionTo:output withIndent:indent];
+}
+- (void) storeInDictionary:(NSMutableDictionary *)dictionary {
+  if (self.hasEErrCode) {
+    [dictionary setObject: @(self.eErrCode) forKey: @"eErrCode"];
+  }
+  if (self.hasLCoin) {
+    [dictionary setObject: [NSNumber numberWithLongLong:self.lCoin] forKey: @"lCoin"];
+  }
+  if (self.hasStUserBaseInfo) {
+   NSMutableDictionary *messageDictionary = [NSMutableDictionary dictionary]; 
+   [self.stUserBaseInfo storeInDictionary:messageDictionary];
+   [dictionary setObject:[NSDictionary dictionaryWithDictionary:messageDictionary] forKey:@"stUserBaseInfo"];
+  }
+  if (self.hasIMaxLevel) {
+    [dictionary setObject: [NSNumber numberWithInteger:self.iMaxLevel] forKey: @"iMaxLevel"];
+  }
+  if (self.hasIMaxClubNums) {
+    [dictionary setObject: [NSNumber numberWithInteger:self.iMaxClubNums] forKey: @"iMaxClubNums"];
+  }
+  if (self.hasIFavoriteNum) {
+    [dictionary setObject: [NSNumber numberWithInteger:self.iFavoriteNum] forKey: @"iFavoriteNum"];
+  }
+  [self.unknownFields storeInDictionary:dictionary];
 }
 - (BOOL) isEqual:(id)other {
   if (other == self) {
@@ -647,26 +735,26 @@ static SCBuyCoinRsp* defaultSCBuyCoinRspInstance = nil;
 @end
 
 @interface SCBuyCoinRspBuilder()
-@property (strong) SCBuyCoinRsp* result;
+@property (strong) SCBuyCoinRsp* resultScbuyCoinRsp;
 @end
 
 @implementation SCBuyCoinRspBuilder
-@synthesize result;
-- (id) init {
+@synthesize resultScbuyCoinRsp;
+- (instancetype) init {
   if ((self = [super init])) {
-    self.result = [[SCBuyCoinRsp alloc] init];
+    self.resultScbuyCoinRsp = [[SCBuyCoinRsp alloc] init];
   }
   return self;
 }
 - (PBGeneratedMessage*) internalGetResult {
-  return result;
+  return resultScbuyCoinRsp;
 }
 - (SCBuyCoinRspBuilder*) clear {
-  self.result = [[SCBuyCoinRsp alloc] init];
+  self.resultScbuyCoinRsp = [[SCBuyCoinRsp alloc] init];
   return self;
 }
 - (SCBuyCoinRspBuilder*) clone {
-  return [SCBuyCoinRsp builderWithPrototype:result];
+  return [SCBuyCoinRsp builderWithPrototype:resultScbuyCoinRsp];
 }
 - (SCBuyCoinRsp*) defaultInstance {
   return [SCBuyCoinRsp defaultInstance];
@@ -676,8 +764,8 @@ static SCBuyCoinRsp* defaultSCBuyCoinRspInstance = nil;
   return [self buildPartial];
 }
 - (SCBuyCoinRsp*) buildPartial {
-  SCBuyCoinRsp* returnMe = result;
-  self.result = nil;
+  SCBuyCoinRsp* returnMe = resultScbuyCoinRsp;
+  self.resultScbuyCoinRsp = nil;
   return returnMe;
 }
 - (SCBuyCoinRspBuilder*) mergeFrom:(SCBuyCoinRsp*) other {
@@ -761,113 +849,113 @@ static SCBuyCoinRsp* defaultSCBuyCoinRspInstance = nil;
   }
 }
 - (BOOL) hasEErrCode {
-  return result.hasEErrCode;
+  return resultScbuyCoinRsp.hasEErrCode;
 }
 - (ERROR_CODE_TYPE) eErrCode {
-  return result.eErrCode;
+  return resultScbuyCoinRsp.eErrCode;
 }
 - (SCBuyCoinRspBuilder*) setEErrCode:(ERROR_CODE_TYPE) value {
-  result.hasEErrCode = YES;
-  result.eErrCode = value;
+  resultScbuyCoinRsp.hasEErrCode = YES;
+  resultScbuyCoinRsp.eErrCode = value;
   return self;
 }
 - (SCBuyCoinRspBuilder*) clearEErrCode {
-  result.hasEErrCode = NO;
-  result.eErrCode = ERROR_CODE_TYPEErrorCodeTypeSuccess;
+  resultScbuyCoinRsp.hasEErrCode = NO;
+  resultScbuyCoinRsp.eErrCode = ERROR_CODE_TYPEErrorCodeTypeSuccess;
   return self;
 }
 - (BOOL) hasLCoin {
-  return result.hasLCoin;
+  return resultScbuyCoinRsp.hasLCoin;
 }
 - (SInt64) lCoin {
-  return result.lCoin;
+  return resultScbuyCoinRsp.lCoin;
 }
 - (SCBuyCoinRspBuilder*) setLCoin:(SInt64) value {
-  result.hasLCoin = YES;
-  result.lCoin = value;
+  resultScbuyCoinRsp.hasLCoin = YES;
+  resultScbuyCoinRsp.lCoin = value;
   return self;
 }
 - (SCBuyCoinRspBuilder*) clearLCoin {
-  result.hasLCoin = NO;
-  result.lCoin = 0L;
+  resultScbuyCoinRsp.hasLCoin = NO;
+  resultScbuyCoinRsp.lCoin = 0L;
   return self;
 }
 - (BOOL) hasStUserBaseInfo {
-  return result.hasStUserBaseInfo;
+  return resultScbuyCoinRsp.hasStUserBaseInfo;
 }
 - (UserBaseInfoNet*) stUserBaseInfo {
-  return result.stUserBaseInfo;
+  return resultScbuyCoinRsp.stUserBaseInfo;
 }
 - (SCBuyCoinRspBuilder*) setStUserBaseInfo:(UserBaseInfoNet*) value {
-  result.hasStUserBaseInfo = YES;
-  result.stUserBaseInfo = value;
+  resultScbuyCoinRsp.hasStUserBaseInfo = YES;
+  resultScbuyCoinRsp.stUserBaseInfo = value;
   return self;
 }
 - (SCBuyCoinRspBuilder*) setStUserBaseInfoBuilder:(UserBaseInfoNetBuilder*) builderForValue {
   return [self setStUserBaseInfo:[builderForValue build]];
 }
 - (SCBuyCoinRspBuilder*) mergeStUserBaseInfo:(UserBaseInfoNet*) value {
-  if (result.hasStUserBaseInfo &&
-      result.stUserBaseInfo != [UserBaseInfoNet defaultInstance]) {
-    result.stUserBaseInfo =
-      [[[UserBaseInfoNet builderWithPrototype:result.stUserBaseInfo] mergeFrom:value] buildPartial];
+  if (resultScbuyCoinRsp.hasStUserBaseInfo &&
+      resultScbuyCoinRsp.stUserBaseInfo != [UserBaseInfoNet defaultInstance]) {
+    resultScbuyCoinRsp.stUserBaseInfo =
+      [[[UserBaseInfoNet builderWithPrototype:resultScbuyCoinRsp.stUserBaseInfo] mergeFrom:value] buildPartial];
   } else {
-    result.stUserBaseInfo = value;
+    resultScbuyCoinRsp.stUserBaseInfo = value;
   }
-  result.hasStUserBaseInfo = YES;
+  resultScbuyCoinRsp.hasStUserBaseInfo = YES;
   return self;
 }
 - (SCBuyCoinRspBuilder*) clearStUserBaseInfo {
-  result.hasStUserBaseInfo = NO;
-  result.stUserBaseInfo = [UserBaseInfoNet defaultInstance];
+  resultScbuyCoinRsp.hasStUserBaseInfo = NO;
+  resultScbuyCoinRsp.stUserBaseInfo = [UserBaseInfoNet defaultInstance];
   return self;
 }
 - (BOOL) hasIMaxLevel {
-  return result.hasIMaxLevel;
+  return resultScbuyCoinRsp.hasIMaxLevel;
 }
 - (SInt32) iMaxLevel {
-  return result.iMaxLevel;
+  return resultScbuyCoinRsp.iMaxLevel;
 }
 - (SCBuyCoinRspBuilder*) setIMaxLevel:(SInt32) value {
-  result.hasIMaxLevel = YES;
-  result.iMaxLevel = value;
+  resultScbuyCoinRsp.hasIMaxLevel = YES;
+  resultScbuyCoinRsp.iMaxLevel = value;
   return self;
 }
 - (SCBuyCoinRspBuilder*) clearIMaxLevel {
-  result.hasIMaxLevel = NO;
-  result.iMaxLevel = 0;
+  resultScbuyCoinRsp.hasIMaxLevel = NO;
+  resultScbuyCoinRsp.iMaxLevel = 0;
   return self;
 }
 - (BOOL) hasIMaxClubNums {
-  return result.hasIMaxClubNums;
+  return resultScbuyCoinRsp.hasIMaxClubNums;
 }
 - (SInt32) iMaxClubNums {
-  return result.iMaxClubNums;
+  return resultScbuyCoinRsp.iMaxClubNums;
 }
 - (SCBuyCoinRspBuilder*) setIMaxClubNums:(SInt32) value {
-  result.hasIMaxClubNums = YES;
-  result.iMaxClubNums = value;
+  resultScbuyCoinRsp.hasIMaxClubNums = YES;
+  resultScbuyCoinRsp.iMaxClubNums = value;
   return self;
 }
 - (SCBuyCoinRspBuilder*) clearIMaxClubNums {
-  result.hasIMaxClubNums = NO;
-  result.iMaxClubNums = 0;
+  resultScbuyCoinRsp.hasIMaxClubNums = NO;
+  resultScbuyCoinRsp.iMaxClubNums = 0;
   return self;
 }
 - (BOOL) hasIFavoriteNum {
-  return result.hasIFavoriteNum;
+  return resultScbuyCoinRsp.hasIFavoriteNum;
 }
 - (SInt32) iFavoriteNum {
-  return result.iFavoriteNum;
+  return resultScbuyCoinRsp.iFavoriteNum;
 }
 - (SCBuyCoinRspBuilder*) setIFavoriteNum:(SInt32) value {
-  result.hasIFavoriteNum = YES;
-  result.iFavoriteNum = value;
+  resultScbuyCoinRsp.hasIFavoriteNum = YES;
+  resultScbuyCoinRsp.iFavoriteNum = value;
   return self;
 }
 - (SCBuyCoinRspBuilder*) clearIFavoriteNum {
-  result.hasIFavoriteNum = NO;
-  result.iFavoriteNum = 0;
+  resultScbuyCoinRsp.hasIFavoriteNum = NO;
+  resultScbuyCoinRsp.iFavoriteNum = 0;
   return self;
 }
 @end
@@ -882,18 +970,18 @@ static SCBuyCoinRsp* defaultSCBuyCoinRspInstance = nil;
 - (BOOL) hasUuid {
   return !!hasUuid_;
 }
-- (void) setHasUuid:(BOOL) value_ {
-  hasUuid_ = !!value_;
+- (void) setHasUuid:(BOOL) _value_ {
+  hasUuid_ = !!_value_;
 }
 @synthesize uuid;
 - (BOOL) hasISellingItemId {
   return !!hasISellingItemId_;
 }
-- (void) setHasISellingItemId:(BOOL) value_ {
-  hasISellingItemId_ = !!value_;
+- (void) setHasISellingItemId:(BOOL) _value_ {
+  hasISellingItemId_ = !!_value_;
 }
 @synthesize iSellingItemId;
-- (id) init {
+- (instancetype) init {
   if ((self = [super init])) {
     self.uuid = 0L;
     self.iSellingItemId = 0;
@@ -906,10 +994,10 @@ static CSBuySellingItem* defaultCSBuySellingItemInstance = nil;
     defaultCSBuySellingItemInstance = [[CSBuySellingItem alloc] init];
   }
 }
-+ (CSBuySellingItem*) defaultInstance {
++ (instancetype) defaultInstance {
   return defaultCSBuySellingItemInstance;
 }
-- (CSBuySellingItem*) defaultInstance {
+- (instancetype) defaultInstance {
   return defaultCSBuySellingItemInstance;
 }
 - (BOOL) isInitialized {
@@ -986,6 +1074,15 @@ static CSBuySellingItem* defaultCSBuySellingItemInstance = nil;
   }
   [self.unknownFields writeDescriptionTo:output withIndent:indent];
 }
+- (void) storeInDictionary:(NSMutableDictionary *)dictionary {
+  if (self.hasISellingItemId) {
+    [dictionary setObject: [NSNumber numberWithInteger:self.iSellingItemId] forKey: @"iSellingItemId"];
+  }
+  if (self.hasUuid) {
+    [dictionary setObject: [NSNumber numberWithLongLong:self.uuid] forKey: @"uuid"];
+  }
+  [self.unknownFields storeInDictionary:dictionary];
+}
 - (BOOL) isEqual:(id)other {
   if (other == self) {
     return YES;
@@ -1015,26 +1112,26 @@ static CSBuySellingItem* defaultCSBuySellingItemInstance = nil;
 @end
 
 @interface CSBuySellingItemBuilder()
-@property (strong) CSBuySellingItem* result;
+@property (strong) CSBuySellingItem* resultCsbuySellingItem;
 @end
 
 @implementation CSBuySellingItemBuilder
-@synthesize result;
-- (id) init {
+@synthesize resultCsbuySellingItem;
+- (instancetype) init {
   if ((self = [super init])) {
-    self.result = [[CSBuySellingItem alloc] init];
+    self.resultCsbuySellingItem = [[CSBuySellingItem alloc] init];
   }
   return self;
 }
 - (PBGeneratedMessage*) internalGetResult {
-  return result;
+  return resultCsbuySellingItem;
 }
 - (CSBuySellingItemBuilder*) clear {
-  self.result = [[CSBuySellingItem alloc] init];
+  self.resultCsbuySellingItem = [[CSBuySellingItem alloc] init];
   return self;
 }
 - (CSBuySellingItemBuilder*) clone {
-  return [CSBuySellingItem builderWithPrototype:result];
+  return [CSBuySellingItem builderWithPrototype:resultCsbuySellingItem];
 }
 - (CSBuySellingItem*) defaultInstance {
   return [CSBuySellingItem defaultInstance];
@@ -1044,8 +1141,8 @@ static CSBuySellingItem* defaultCSBuySellingItemInstance = nil;
   return [self buildPartial];
 }
 - (CSBuySellingItem*) buildPartial {
-  CSBuySellingItem* returnMe = result;
-  self.result = nil;
+  CSBuySellingItem* returnMe = resultCsbuySellingItem;
+  self.resultCsbuySellingItem = nil;
   return returnMe;
 }
 - (CSBuySellingItemBuilder*) mergeFrom:(CSBuySellingItem*) other {
@@ -1091,42 +1188,42 @@ static CSBuySellingItem* defaultCSBuySellingItemInstance = nil;
   }
 }
 - (BOOL) hasUuid {
-  return result.hasUuid;
+  return resultCsbuySellingItem.hasUuid;
 }
 - (SInt64) uuid {
-  return result.uuid;
+  return resultCsbuySellingItem.uuid;
 }
 - (CSBuySellingItemBuilder*) setUuid:(SInt64) value {
-  result.hasUuid = YES;
-  result.uuid = value;
+  resultCsbuySellingItem.hasUuid = YES;
+  resultCsbuySellingItem.uuid = value;
   return self;
 }
 - (CSBuySellingItemBuilder*) clearUuid {
-  result.hasUuid = NO;
-  result.uuid = 0L;
+  resultCsbuySellingItem.hasUuid = NO;
+  resultCsbuySellingItem.uuid = 0L;
   return self;
 }
 - (BOOL) hasISellingItemId {
-  return result.hasISellingItemId;
+  return resultCsbuySellingItem.hasISellingItemId;
 }
 - (SInt32) iSellingItemId {
-  return result.iSellingItemId;
+  return resultCsbuySellingItem.iSellingItemId;
 }
 - (CSBuySellingItemBuilder*) setISellingItemId:(SInt32) value {
-  result.hasISellingItemId = YES;
-  result.iSellingItemId = value;
+  resultCsbuySellingItem.hasISellingItemId = YES;
+  resultCsbuySellingItem.iSellingItemId = value;
   return self;
 }
 - (CSBuySellingItemBuilder*) clearISellingItemId {
-  result.hasISellingItemId = NO;
-  result.iSellingItemId = 0;
+  resultCsbuySellingItem.hasISellingItemId = NO;
+  resultCsbuySellingItem.iSellingItemId = 0;
   return self;
 }
 @end
 
 @interface SCBuySellingItemRsp ()
 @property ERROR_CODE_TYPE eErrCode;
-@property (strong) NSMutableArray * vItemsListArray;
+@property (strong) NSMutableArray<GameItemInfo*> * vItemsListArray;
 @property (strong) UserBaseInfoNet* stUserBaseInfo;
 @property SInt32 iMaxLevel;
 @property SInt32 iMaxClubNums;
@@ -1138,8 +1235,8 @@ static CSBuySellingItem* defaultCSBuySellingItemInstance = nil;
 - (BOOL) hasEErrCode {
   return !!hasEErrCode_;
 }
-- (void) setHasEErrCode:(BOOL) value_ {
-  hasEErrCode_ = !!value_;
+- (void) setHasEErrCode:(BOOL) _value_ {
+  hasEErrCode_ = !!_value_;
 }
 @synthesize eErrCode;
 @synthesize vItemsListArray;
@@ -1147,32 +1244,32 @@ static CSBuySellingItem* defaultCSBuySellingItemInstance = nil;
 - (BOOL) hasStUserBaseInfo {
   return !!hasStUserBaseInfo_;
 }
-- (void) setHasStUserBaseInfo:(BOOL) value_ {
-  hasStUserBaseInfo_ = !!value_;
+- (void) setHasStUserBaseInfo:(BOOL) _value_ {
+  hasStUserBaseInfo_ = !!_value_;
 }
 @synthesize stUserBaseInfo;
 - (BOOL) hasIMaxLevel {
   return !!hasIMaxLevel_;
 }
-- (void) setHasIMaxLevel:(BOOL) value_ {
-  hasIMaxLevel_ = !!value_;
+- (void) setHasIMaxLevel:(BOOL) _value_ {
+  hasIMaxLevel_ = !!_value_;
 }
 @synthesize iMaxLevel;
 - (BOOL) hasIMaxClubNums {
   return !!hasIMaxClubNums_;
 }
-- (void) setHasIMaxClubNums:(BOOL) value_ {
-  hasIMaxClubNums_ = !!value_;
+- (void) setHasIMaxClubNums:(BOOL) _value_ {
+  hasIMaxClubNums_ = !!_value_;
 }
 @synthesize iMaxClubNums;
 - (BOOL) hasIFavoriteNum {
   return !!hasIFavoriteNum_;
 }
-- (void) setHasIFavoriteNum:(BOOL) value_ {
-  hasIFavoriteNum_ = !!value_;
+- (void) setHasIFavoriteNum:(BOOL) _value_ {
+  hasIFavoriteNum_ = !!_value_;
 }
 @synthesize iFavoriteNum;
-- (id) init {
+- (instancetype) init {
   if ((self = [super init])) {
     self.eErrCode = ERROR_CODE_TYPEErrorCodeTypeSuccess;
     self.stUserBaseInfo = [UserBaseInfoNet defaultInstance];
@@ -1188,13 +1285,13 @@ static SCBuySellingItemRsp* defaultSCBuySellingItemRspInstance = nil;
     defaultSCBuySellingItemRspInstance = [[SCBuySellingItemRsp alloc] init];
   }
 }
-+ (SCBuySellingItemRsp*) defaultInstance {
++ (instancetype) defaultInstance {
   return defaultSCBuySellingItemRspInstance;
 }
-- (SCBuySellingItemRsp*) defaultInstance {
+- (instancetype) defaultInstance {
   return defaultSCBuySellingItemRspInstance;
 }
-- (NSArray *)vItemsList {
+- (NSArray<GameItemInfo*> *)vItemsList {
   return vItemsListArray;
 }
 - (GameItemInfo*)vItemsListAtIndex:(NSUInteger)index {
@@ -1301,7 +1398,7 @@ static SCBuySellingItemRsp* defaultSCBuySellingItemRspInstance = nil;
 }
 - (void) writeDescriptionTo:(NSMutableString*) output withIndent:(NSString*) indent {
   if (self.hasEErrCode) {
-    [output appendFormat:@"%@%@: %d\n", indent, @"eErrCode", self.eErrCode];
+    [output appendFormat:@"%@%@: %@\n", indent, @"eErrCode", NSStringFromERROR_CODE_TYPE(self.eErrCode)];
   }
   [self.vItemsListArray enumerateObjectsUsingBlock:^(GameItemInfo *element, NSUInteger idx, BOOL *stop) {
     [output appendFormat:@"%@%@ {\n", indent, @"vItemsList"];
@@ -1325,6 +1422,31 @@ static SCBuySellingItemRsp* defaultSCBuySellingItemRspInstance = nil;
     [output appendFormat:@"%@%@: %@\n", indent, @"iFavoriteNum", [NSNumber numberWithInteger:self.iFavoriteNum]];
   }
   [self.unknownFields writeDescriptionTo:output withIndent:indent];
+}
+- (void) storeInDictionary:(NSMutableDictionary *)dictionary {
+  if (self.hasEErrCode) {
+    [dictionary setObject: @(self.eErrCode) forKey: @"eErrCode"];
+  }
+  for (GameItemInfo* element in self.vItemsListArray) {
+    NSMutableDictionary *elementDictionary = [NSMutableDictionary dictionary];
+    [element storeInDictionary:elementDictionary];
+    [dictionary setObject:[NSDictionary dictionaryWithDictionary:elementDictionary] forKey:@"vItemsList"];
+  }
+  if (self.hasStUserBaseInfo) {
+   NSMutableDictionary *messageDictionary = [NSMutableDictionary dictionary]; 
+   [self.stUserBaseInfo storeInDictionary:messageDictionary];
+   [dictionary setObject:[NSDictionary dictionaryWithDictionary:messageDictionary] forKey:@"stUserBaseInfo"];
+  }
+  if (self.hasIMaxLevel) {
+    [dictionary setObject: [NSNumber numberWithInteger:self.iMaxLevel] forKey: @"iMaxLevel"];
+  }
+  if (self.hasIMaxClubNums) {
+    [dictionary setObject: [NSNumber numberWithInteger:self.iMaxClubNums] forKey: @"iMaxClubNums"];
+  }
+  if (self.hasIFavoriteNum) {
+    [dictionary setObject: [NSNumber numberWithInteger:self.iFavoriteNum] forKey: @"iFavoriteNum"];
+  }
+  [self.unknownFields storeInDictionary:dictionary];
 }
 - (BOOL) isEqual:(id)other {
   if (other == self) {
@@ -1374,26 +1496,26 @@ static SCBuySellingItemRsp* defaultSCBuySellingItemRspInstance = nil;
 @end
 
 @interface SCBuySellingItemRspBuilder()
-@property (strong) SCBuySellingItemRsp* result;
+@property (strong) SCBuySellingItemRsp* resultScbuySellingItemRsp;
 @end
 
 @implementation SCBuySellingItemRspBuilder
-@synthesize result;
-- (id) init {
+@synthesize resultScbuySellingItemRsp;
+- (instancetype) init {
   if ((self = [super init])) {
-    self.result = [[SCBuySellingItemRsp alloc] init];
+    self.resultScbuySellingItemRsp = [[SCBuySellingItemRsp alloc] init];
   }
   return self;
 }
 - (PBGeneratedMessage*) internalGetResult {
-  return result;
+  return resultScbuySellingItemRsp;
 }
 - (SCBuySellingItemRspBuilder*) clear {
-  self.result = [[SCBuySellingItemRsp alloc] init];
+  self.resultScbuySellingItemRsp = [[SCBuySellingItemRsp alloc] init];
   return self;
 }
 - (SCBuySellingItemRspBuilder*) clone {
-  return [SCBuySellingItemRsp builderWithPrototype:result];
+  return [SCBuySellingItemRsp builderWithPrototype:resultScbuySellingItemRsp];
 }
 - (SCBuySellingItemRsp*) defaultInstance {
   return [SCBuySellingItemRsp defaultInstance];
@@ -1403,8 +1525,8 @@ static SCBuySellingItemRsp* defaultSCBuySellingItemRspInstance = nil;
   return [self buildPartial];
 }
 - (SCBuySellingItemRsp*) buildPartial {
-  SCBuySellingItemRsp* returnMe = result;
-  self.result = nil;
+  SCBuySellingItemRsp* returnMe = resultScbuySellingItemRsp;
+  self.resultScbuySellingItemRsp = nil;
   return returnMe;
 }
 - (SCBuySellingItemRspBuilder*) mergeFrom:(SCBuySellingItemRsp*) other {
@@ -1415,10 +1537,10 @@ static SCBuySellingItemRsp* defaultSCBuySellingItemRspInstance = nil;
     [self setEErrCode:other.eErrCode];
   }
   if (other.vItemsListArray.count > 0) {
-    if (result.vItemsListArray == nil) {
-      result.vItemsListArray = [[NSMutableArray alloc] initWithArray:other.vItemsListArray];
+    if (resultScbuySellingItemRsp.vItemsListArray == nil) {
+      resultScbuySellingItemRsp.vItemsListArray = [[NSMutableArray alloc] initWithArray:other.vItemsListArray];
     } else {
-      [result.vItemsListArray addObjectsFromArray:other.vItemsListArray];
+      [resultScbuySellingItemRsp.vItemsListArray addObjectsFromArray:other.vItemsListArray];
     }
   }
   if (other.hasStUserBaseInfo) {
@@ -1494,118 +1616,118 @@ static SCBuySellingItemRsp* defaultSCBuySellingItemRspInstance = nil;
   }
 }
 - (BOOL) hasEErrCode {
-  return result.hasEErrCode;
+  return resultScbuySellingItemRsp.hasEErrCode;
 }
 - (ERROR_CODE_TYPE) eErrCode {
-  return result.eErrCode;
+  return resultScbuySellingItemRsp.eErrCode;
 }
 - (SCBuySellingItemRspBuilder*) setEErrCode:(ERROR_CODE_TYPE) value {
-  result.hasEErrCode = YES;
-  result.eErrCode = value;
+  resultScbuySellingItemRsp.hasEErrCode = YES;
+  resultScbuySellingItemRsp.eErrCode = value;
   return self;
 }
 - (SCBuySellingItemRspBuilder*) clearEErrCode {
-  result.hasEErrCode = NO;
-  result.eErrCode = ERROR_CODE_TYPEErrorCodeTypeSuccess;
+  resultScbuySellingItemRsp.hasEErrCode = NO;
+  resultScbuySellingItemRsp.eErrCode = ERROR_CODE_TYPEErrorCodeTypeSuccess;
   return self;
 }
-- (NSMutableArray *)vItemsList {
-  return result.vItemsListArray;
+- (NSMutableArray<GameItemInfo*> *)vItemsList {
+  return resultScbuySellingItemRsp.vItemsListArray;
 }
 - (GameItemInfo*)vItemsListAtIndex:(NSUInteger)index {
-  return [result vItemsListAtIndex:index];
+  return [resultScbuySellingItemRsp vItemsListAtIndex:index];
 }
 - (SCBuySellingItemRspBuilder *)addVItemsList:(GameItemInfo*)value {
-  if (result.vItemsListArray == nil) {
-    result.vItemsListArray = [[NSMutableArray alloc]init];
+  if (resultScbuySellingItemRsp.vItemsListArray == nil) {
+    resultScbuySellingItemRsp.vItemsListArray = [[NSMutableArray alloc]init];
   }
-  [result.vItemsListArray addObject:value];
+  [resultScbuySellingItemRsp.vItemsListArray addObject:value];
   return self;
 }
-- (SCBuySellingItemRspBuilder *)setVItemsListArray:(NSArray *)array {
-  result.vItemsListArray = [[NSMutableArray alloc]initWithArray:array];
+- (SCBuySellingItemRspBuilder *)setVItemsListArray:(NSArray<GameItemInfo*> *)array {
+  resultScbuySellingItemRsp.vItemsListArray = [[NSMutableArray alloc]initWithArray:array];
   return self;
 }
 - (SCBuySellingItemRspBuilder *)clearVItemsList {
-  result.vItemsListArray = nil;
+  resultScbuySellingItemRsp.vItemsListArray = nil;
   return self;
 }
 - (BOOL) hasStUserBaseInfo {
-  return result.hasStUserBaseInfo;
+  return resultScbuySellingItemRsp.hasStUserBaseInfo;
 }
 - (UserBaseInfoNet*) stUserBaseInfo {
-  return result.stUserBaseInfo;
+  return resultScbuySellingItemRsp.stUserBaseInfo;
 }
 - (SCBuySellingItemRspBuilder*) setStUserBaseInfo:(UserBaseInfoNet*) value {
-  result.hasStUserBaseInfo = YES;
-  result.stUserBaseInfo = value;
+  resultScbuySellingItemRsp.hasStUserBaseInfo = YES;
+  resultScbuySellingItemRsp.stUserBaseInfo = value;
   return self;
 }
 - (SCBuySellingItemRspBuilder*) setStUserBaseInfoBuilder:(UserBaseInfoNetBuilder*) builderForValue {
   return [self setStUserBaseInfo:[builderForValue build]];
 }
 - (SCBuySellingItemRspBuilder*) mergeStUserBaseInfo:(UserBaseInfoNet*) value {
-  if (result.hasStUserBaseInfo &&
-      result.stUserBaseInfo != [UserBaseInfoNet defaultInstance]) {
-    result.stUserBaseInfo =
-      [[[UserBaseInfoNet builderWithPrototype:result.stUserBaseInfo] mergeFrom:value] buildPartial];
+  if (resultScbuySellingItemRsp.hasStUserBaseInfo &&
+      resultScbuySellingItemRsp.stUserBaseInfo != [UserBaseInfoNet defaultInstance]) {
+    resultScbuySellingItemRsp.stUserBaseInfo =
+      [[[UserBaseInfoNet builderWithPrototype:resultScbuySellingItemRsp.stUserBaseInfo] mergeFrom:value] buildPartial];
   } else {
-    result.stUserBaseInfo = value;
+    resultScbuySellingItemRsp.stUserBaseInfo = value;
   }
-  result.hasStUserBaseInfo = YES;
+  resultScbuySellingItemRsp.hasStUserBaseInfo = YES;
   return self;
 }
 - (SCBuySellingItemRspBuilder*) clearStUserBaseInfo {
-  result.hasStUserBaseInfo = NO;
-  result.stUserBaseInfo = [UserBaseInfoNet defaultInstance];
+  resultScbuySellingItemRsp.hasStUserBaseInfo = NO;
+  resultScbuySellingItemRsp.stUserBaseInfo = [UserBaseInfoNet defaultInstance];
   return self;
 }
 - (BOOL) hasIMaxLevel {
-  return result.hasIMaxLevel;
+  return resultScbuySellingItemRsp.hasIMaxLevel;
 }
 - (SInt32) iMaxLevel {
-  return result.iMaxLevel;
+  return resultScbuySellingItemRsp.iMaxLevel;
 }
 - (SCBuySellingItemRspBuilder*) setIMaxLevel:(SInt32) value {
-  result.hasIMaxLevel = YES;
-  result.iMaxLevel = value;
+  resultScbuySellingItemRsp.hasIMaxLevel = YES;
+  resultScbuySellingItemRsp.iMaxLevel = value;
   return self;
 }
 - (SCBuySellingItemRspBuilder*) clearIMaxLevel {
-  result.hasIMaxLevel = NO;
-  result.iMaxLevel = 0;
+  resultScbuySellingItemRsp.hasIMaxLevel = NO;
+  resultScbuySellingItemRsp.iMaxLevel = 0;
   return self;
 }
 - (BOOL) hasIMaxClubNums {
-  return result.hasIMaxClubNums;
+  return resultScbuySellingItemRsp.hasIMaxClubNums;
 }
 - (SInt32) iMaxClubNums {
-  return result.iMaxClubNums;
+  return resultScbuySellingItemRsp.iMaxClubNums;
 }
 - (SCBuySellingItemRspBuilder*) setIMaxClubNums:(SInt32) value {
-  result.hasIMaxClubNums = YES;
-  result.iMaxClubNums = value;
+  resultScbuySellingItemRsp.hasIMaxClubNums = YES;
+  resultScbuySellingItemRsp.iMaxClubNums = value;
   return self;
 }
 - (SCBuySellingItemRspBuilder*) clearIMaxClubNums {
-  result.hasIMaxClubNums = NO;
-  result.iMaxClubNums = 0;
+  resultScbuySellingItemRsp.hasIMaxClubNums = NO;
+  resultScbuySellingItemRsp.iMaxClubNums = 0;
   return self;
 }
 - (BOOL) hasIFavoriteNum {
-  return result.hasIFavoriteNum;
+  return resultScbuySellingItemRsp.hasIFavoriteNum;
 }
 - (SInt32) iFavoriteNum {
-  return result.iFavoriteNum;
+  return resultScbuySellingItemRsp.iFavoriteNum;
 }
 - (SCBuySellingItemRspBuilder*) setIFavoriteNum:(SInt32) value {
-  result.hasIFavoriteNum = YES;
-  result.iFavoriteNum = value;
+  resultScbuySellingItemRsp.hasIFavoriteNum = YES;
+  resultScbuySellingItemRsp.iFavoriteNum = value;
   return self;
 }
 - (SCBuySellingItemRspBuilder*) clearIFavoriteNum {
-  result.hasIFavoriteNum = NO;
-  result.iFavoriteNum = 0;
+  resultScbuySellingItemRsp.hasIFavoriteNum = NO;
+  resultScbuySellingItemRsp.iFavoriteNum = 0;
   return self;
 }
 @end
@@ -1619,11 +1741,11 @@ static SCBuySellingItemRsp* defaultSCBuySellingItemRspInstance = nil;
 - (BOOL) hasUuid {
   return !!hasUuid_;
 }
-- (void) setHasUuid:(BOOL) value_ {
-  hasUuid_ = !!value_;
+- (void) setHasUuid:(BOOL) _value_ {
+  hasUuid_ = !!_value_;
 }
 @synthesize uuid;
-- (id) init {
+- (instancetype) init {
   if ((self = [super init])) {
     self.uuid = 0L;
   }
@@ -1635,10 +1757,10 @@ static CSGetItemList* defaultCSGetItemListInstance = nil;
     defaultCSGetItemListInstance = [[CSGetItemList alloc] init];
   }
 }
-+ (CSGetItemList*) defaultInstance {
++ (instancetype) defaultInstance {
   return defaultCSGetItemListInstance;
 }
-- (CSGetItemList*) defaultInstance {
+- (instancetype) defaultInstance {
   return defaultCSGetItemListInstance;
 }
 - (BOOL) isInitialized {
@@ -1703,6 +1825,12 @@ static CSGetItemList* defaultCSGetItemListInstance = nil;
   }
   [self.unknownFields writeDescriptionTo:output withIndent:indent];
 }
+- (void) storeInDictionary:(NSMutableDictionary *)dictionary {
+  if (self.hasUuid) {
+    [dictionary setObject: [NSNumber numberWithLongLong:self.uuid] forKey: @"uuid"];
+  }
+  [self.unknownFields storeInDictionary:dictionary];
+}
 - (BOOL) isEqual:(id)other {
   if (other == self) {
     return YES;
@@ -1727,26 +1855,26 @@ static CSGetItemList* defaultCSGetItemListInstance = nil;
 @end
 
 @interface CSGetItemListBuilder()
-@property (strong) CSGetItemList* result;
+@property (strong) CSGetItemList* resultCsgetItemList;
 @end
 
 @implementation CSGetItemListBuilder
-@synthesize result;
-- (id) init {
+@synthesize resultCsgetItemList;
+- (instancetype) init {
   if ((self = [super init])) {
-    self.result = [[CSGetItemList alloc] init];
+    self.resultCsgetItemList = [[CSGetItemList alloc] init];
   }
   return self;
 }
 - (PBGeneratedMessage*) internalGetResult {
-  return result;
+  return resultCsgetItemList;
 }
 - (CSGetItemListBuilder*) clear {
-  self.result = [[CSGetItemList alloc] init];
+  self.resultCsgetItemList = [[CSGetItemList alloc] init];
   return self;
 }
 - (CSGetItemListBuilder*) clone {
-  return [CSGetItemList builderWithPrototype:result];
+  return [CSGetItemList builderWithPrototype:resultCsgetItemList];
 }
 - (CSGetItemList*) defaultInstance {
   return [CSGetItemList defaultInstance];
@@ -1756,8 +1884,8 @@ static CSGetItemList* defaultCSGetItemListInstance = nil;
   return [self buildPartial];
 }
 - (CSGetItemList*) buildPartial {
-  CSGetItemList* returnMe = result;
-  self.result = nil;
+  CSGetItemList* returnMe = resultCsgetItemList;
+  self.resultCsgetItemList = nil;
   return returnMe;
 }
 - (CSGetItemListBuilder*) mergeFrom:(CSGetItemList*) other {
@@ -1796,26 +1924,26 @@ static CSGetItemList* defaultCSGetItemListInstance = nil;
   }
 }
 - (BOOL) hasUuid {
-  return result.hasUuid;
+  return resultCsgetItemList.hasUuid;
 }
 - (SInt64) uuid {
-  return result.uuid;
+  return resultCsgetItemList.uuid;
 }
 - (CSGetItemListBuilder*) setUuid:(SInt64) value {
-  result.hasUuid = YES;
-  result.uuid = value;
+  resultCsgetItemList.hasUuid = YES;
+  resultCsgetItemList.uuid = value;
   return self;
 }
 - (CSGetItemListBuilder*) clearUuid {
-  result.hasUuid = NO;
-  result.uuid = 0L;
+  resultCsgetItemList.hasUuid = NO;
+  resultCsgetItemList.uuid = 0L;
   return self;
 }
 @end
 
 @interface SCGetItemListRsp ()
 @property ERROR_CODE_TYPE eErrCode;
-@property (strong) NSMutableArray * vItemsListArray;
+@property (strong) NSMutableArray<GameItemInfo*> * vItemsListArray;
 @end
 
 @implementation SCGetItemListRsp
@@ -1823,13 +1951,13 @@ static CSGetItemList* defaultCSGetItemListInstance = nil;
 - (BOOL) hasEErrCode {
   return !!hasEErrCode_;
 }
-- (void) setHasEErrCode:(BOOL) value_ {
-  hasEErrCode_ = !!value_;
+- (void) setHasEErrCode:(BOOL) _value_ {
+  hasEErrCode_ = !!_value_;
 }
 @synthesize eErrCode;
 @synthesize vItemsListArray;
 @dynamic vItemsList;
-- (id) init {
+- (instancetype) init {
   if ((self = [super init])) {
     self.eErrCode = ERROR_CODE_TYPEErrorCodeTypeSuccess;
   }
@@ -1841,13 +1969,13 @@ static SCGetItemListRsp* defaultSCGetItemListRspInstance = nil;
     defaultSCGetItemListRspInstance = [[SCGetItemListRsp alloc] init];
   }
 }
-+ (SCGetItemListRsp*) defaultInstance {
++ (instancetype) defaultInstance {
   return defaultSCGetItemListRspInstance;
 }
-- (SCGetItemListRsp*) defaultInstance {
+- (instancetype) defaultInstance {
   return defaultSCGetItemListRspInstance;
 }
-- (NSArray *)vItemsList {
+- (NSArray<GameItemInfo*> *)vItemsList {
   return vItemsListArray;
 }
 - (GameItemInfo*)vItemsListAtIndex:(NSUInteger)index {
@@ -1925,7 +2053,7 @@ static SCGetItemListRsp* defaultSCGetItemListRspInstance = nil;
 }
 - (void) writeDescriptionTo:(NSMutableString*) output withIndent:(NSString*) indent {
   if (self.hasEErrCode) {
-    [output appendFormat:@"%@%@: %d\n", indent, @"eErrCode", self.eErrCode];
+    [output appendFormat:@"%@%@: %@\n", indent, @"eErrCode", NSStringFromERROR_CODE_TYPE(self.eErrCode)];
   }
   [self.vItemsListArray enumerateObjectsUsingBlock:^(GameItemInfo *element, NSUInteger idx, BOOL *stop) {
     [output appendFormat:@"%@%@ {\n", indent, @"vItemsList"];
@@ -1934,6 +2062,17 @@ static SCGetItemListRsp* defaultSCGetItemListRspInstance = nil;
     [output appendFormat:@"%@}\n", indent];
   }];
   [self.unknownFields writeDescriptionTo:output withIndent:indent];
+}
+- (void) storeInDictionary:(NSMutableDictionary *)dictionary {
+  if (self.hasEErrCode) {
+    [dictionary setObject: @(self.eErrCode) forKey: @"eErrCode"];
+  }
+  for (GameItemInfo* element in self.vItemsListArray) {
+    NSMutableDictionary *elementDictionary = [NSMutableDictionary dictionary];
+    [element storeInDictionary:elementDictionary];
+    [dictionary setObject:[NSDictionary dictionaryWithDictionary:elementDictionary] forKey:@"vItemsList"];
+  }
+  [self.unknownFields storeInDictionary:dictionary];
 }
 - (BOOL) isEqual:(id)other {
   if (other == self) {
@@ -1963,26 +2102,26 @@ static SCGetItemListRsp* defaultSCGetItemListRspInstance = nil;
 @end
 
 @interface SCGetItemListRspBuilder()
-@property (strong) SCGetItemListRsp* result;
+@property (strong) SCGetItemListRsp* resultScgetItemListRsp;
 @end
 
 @implementation SCGetItemListRspBuilder
-@synthesize result;
-- (id) init {
+@synthesize resultScgetItemListRsp;
+- (instancetype) init {
   if ((self = [super init])) {
-    self.result = [[SCGetItemListRsp alloc] init];
+    self.resultScgetItemListRsp = [[SCGetItemListRsp alloc] init];
   }
   return self;
 }
 - (PBGeneratedMessage*) internalGetResult {
-  return result;
+  return resultScgetItemListRsp;
 }
 - (SCGetItemListRspBuilder*) clear {
-  self.result = [[SCGetItemListRsp alloc] init];
+  self.resultScgetItemListRsp = [[SCGetItemListRsp alloc] init];
   return self;
 }
 - (SCGetItemListRspBuilder*) clone {
-  return [SCGetItemListRsp builderWithPrototype:result];
+  return [SCGetItemListRsp builderWithPrototype:resultScgetItemListRsp];
 }
 - (SCGetItemListRsp*) defaultInstance {
   return [SCGetItemListRsp defaultInstance];
@@ -1992,8 +2131,8 @@ static SCGetItemListRsp* defaultSCGetItemListRspInstance = nil;
   return [self buildPartial];
 }
 - (SCGetItemListRsp*) buildPartial {
-  SCGetItemListRsp* returnMe = result;
-  self.result = nil;
+  SCGetItemListRsp* returnMe = resultScgetItemListRsp;
+  self.resultScgetItemListRsp = nil;
   return returnMe;
 }
 - (SCGetItemListRspBuilder*) mergeFrom:(SCGetItemListRsp*) other {
@@ -2004,10 +2143,10 @@ static SCGetItemListRsp* defaultSCGetItemListRspInstance = nil;
     [self setEErrCode:other.eErrCode];
   }
   if (other.vItemsListArray.count > 0) {
-    if (result.vItemsListArray == nil) {
-      result.vItemsListArray = [[NSMutableArray alloc] initWithArray:other.vItemsListArray];
+    if (resultScgetItemListRsp.vItemsListArray == nil) {
+      resultScgetItemListRsp.vItemsListArray = [[NSMutableArray alloc] initWithArray:other.vItemsListArray];
     } else {
-      [result.vItemsListArray addObjectsFromArray:other.vItemsListArray];
+      [resultScgetItemListRsp.vItemsListArray addObjectsFromArray:other.vItemsListArray];
     }
   }
   [self mergeUnknownFields:other.unknownFields];
@@ -2050,40 +2189,40 @@ static SCGetItemListRsp* defaultSCGetItemListRspInstance = nil;
   }
 }
 - (BOOL) hasEErrCode {
-  return result.hasEErrCode;
+  return resultScgetItemListRsp.hasEErrCode;
 }
 - (ERROR_CODE_TYPE) eErrCode {
-  return result.eErrCode;
+  return resultScgetItemListRsp.eErrCode;
 }
 - (SCGetItemListRspBuilder*) setEErrCode:(ERROR_CODE_TYPE) value {
-  result.hasEErrCode = YES;
-  result.eErrCode = value;
+  resultScgetItemListRsp.hasEErrCode = YES;
+  resultScgetItemListRsp.eErrCode = value;
   return self;
 }
 - (SCGetItemListRspBuilder*) clearEErrCode {
-  result.hasEErrCode = NO;
-  result.eErrCode = ERROR_CODE_TYPEErrorCodeTypeSuccess;
+  resultScgetItemListRsp.hasEErrCode = NO;
+  resultScgetItemListRsp.eErrCode = ERROR_CODE_TYPEErrorCodeTypeSuccess;
   return self;
 }
-- (NSMutableArray *)vItemsList {
-  return result.vItemsListArray;
+- (NSMutableArray<GameItemInfo*> *)vItemsList {
+  return resultScgetItemListRsp.vItemsListArray;
 }
 - (GameItemInfo*)vItemsListAtIndex:(NSUInteger)index {
-  return [result vItemsListAtIndex:index];
+  return [resultScgetItemListRsp vItemsListAtIndex:index];
 }
 - (SCGetItemListRspBuilder *)addVItemsList:(GameItemInfo*)value {
-  if (result.vItemsListArray == nil) {
-    result.vItemsListArray = [[NSMutableArray alloc]init];
+  if (resultScgetItemListRsp.vItemsListArray == nil) {
+    resultScgetItemListRsp.vItemsListArray = [[NSMutableArray alloc]init];
   }
-  [result.vItemsListArray addObject:value];
+  [resultScgetItemListRsp.vItemsListArray addObject:value];
   return self;
 }
-- (SCGetItemListRspBuilder *)setVItemsListArray:(NSArray *)array {
-  result.vItemsListArray = [[NSMutableArray alloc]initWithArray:array];
+- (SCGetItemListRspBuilder *)setVItemsListArray:(NSArray<GameItemInfo*> *)array {
+  resultScgetItemListRsp.vItemsListArray = [[NSMutableArray alloc]initWithArray:array];
   return self;
 }
 - (SCGetItemListRspBuilder *)clearVItemsList {
-  result.vItemsListArray = nil;
+  resultScgetItemListRsp.vItemsListArray = nil;
   return self;
 }
 @end
@@ -2105,67 +2244,67 @@ static SCGetItemListRsp* defaultSCGetItemListRspInstance = nil;
 - (BOOL) hasICoinStoreItemId {
   return !!hasICoinStoreItemId_;
 }
-- (void) setHasICoinStoreItemId:(BOOL) value_ {
-  hasICoinStoreItemId_ = !!value_;
+- (void) setHasICoinStoreItemId:(BOOL) _value_ {
+  hasICoinStoreItemId_ = !!_value_;
 }
 @synthesize iCoinStoreItemId;
 - (BOOL) hasSCoinStoreItemName {
   return !!hasSCoinStoreItemName_;
 }
-- (void) setHasSCoinStoreItemName:(BOOL) value_ {
-  hasSCoinStoreItemName_ = !!value_;
+- (void) setHasSCoinStoreItemName:(BOOL) _value_ {
+  hasSCoinStoreItemName_ = !!_value_;
 }
 @synthesize sCoinStoreItemName;
 - (BOOL) hasSCoinStoreItemIcon {
   return !!hasSCoinStoreItemIcon_;
 }
-- (void) setHasSCoinStoreItemIcon:(BOOL) value_ {
-  hasSCoinStoreItemIcon_ = !!value_;
+- (void) setHasSCoinStoreItemIcon:(BOOL) _value_ {
+  hasSCoinStoreItemIcon_ = !!_value_;
 }
 @synthesize sCoinStoreItemIcon;
 - (BOOL) hasICoinStoreItemCost {
   return !!hasICoinStoreItemCost_;
 }
-- (void) setHasICoinStoreItemCost:(BOOL) value_ {
-  hasICoinStoreItemCost_ = !!value_;
+- (void) setHasICoinStoreItemCost:(BOOL) _value_ {
+  hasICoinStoreItemCost_ = !!_value_;
 }
 @synthesize iCoinStoreItemCost;
 - (BOOL) hasSCoinStoreItemDescription {
   return !!hasSCoinStoreItemDescription_;
 }
-- (void) setHasSCoinStoreItemDescription:(BOOL) value_ {
-  hasSCoinStoreItemDescription_ = !!value_;
+- (void) setHasSCoinStoreItemDescription:(BOOL) _value_ {
+  hasSCoinStoreItemDescription_ = !!_value_;
 }
 @synthesize sCoinStoreItemDescription;
 - (BOOL) hasSAdditionalInfo {
   return !!hasSAdditionalInfo_;
 }
-- (void) setHasSAdditionalInfo:(BOOL) value_ {
-  hasSAdditionalInfo_ = !!value_;
+- (void) setHasSAdditionalInfo:(BOOL) _value_ {
+  hasSAdditionalInfo_ = !!_value_;
 }
 @synthesize sAdditionalInfo;
 - (BOOL) hasECoinStoreItemType {
   return !!hasECoinStoreItemType_;
 }
-- (void) setHasECoinStoreItemType:(BOOL) value_ {
-  hasECoinStoreItemType_ = !!value_;
+- (void) setHasECoinStoreItemType:(BOOL) _value_ {
+  hasECoinStoreItemType_ = !!_value_;
 }
 @synthesize eCoinStoreItemType;
 - (BOOL) hasSProductId {
   return !!hasSProductId_;
 }
-- (void) setHasSProductId:(BOOL) value_ {
-  hasSProductId_ = !!value_;
+- (void) setHasSProductId:(BOOL) _value_ {
+  hasSProductId_ = !!_value_;
 }
 @synthesize sProductId;
 - (BOOL) hasSDisplayPrice {
   return !!hasSDisplayPrice_;
 }
-- (void) setHasSDisplayPrice:(BOOL) value_ {
-  hasSDisplayPrice_ = !!value_;
+- (void) setHasSDisplayPrice:(BOOL) _value_ {
+  hasSDisplayPrice_ = !!_value_;
 }
 @synthesize sDisplayPrice;
-- (id) init {
+- (instancetype) init {
   if ((self = [super init])) {
     self.iCoinStoreItemId = 0;
     self.sCoinStoreItemName = @"";
@@ -2185,10 +2324,10 @@ static CoinStoreItemInfo* defaultCoinStoreItemInfoInstance = nil;
     defaultCoinStoreItemInfoInstance = [[CoinStoreItemInfo alloc] init];
   }
 }
-+ (CoinStoreItemInfo*) defaultInstance {
++ (instancetype) defaultInstance {
   return defaultCoinStoreItemInfoInstance;
 }
-- (CoinStoreItemInfo*) defaultInstance {
+- (instancetype) defaultInstance {
   return defaultCoinStoreItemInfoInstance;
 }
 - (BOOL) isInitialized {
@@ -2318,7 +2457,7 @@ static CoinStoreItemInfo* defaultCoinStoreItemInfoInstance = nil;
     [output appendFormat:@"%@%@: %@\n", indent, @"sAdditionalInfo", self.sAdditionalInfo];
   }
   if (self.hasECoinStoreItemType) {
-    [output appendFormat:@"%@%@: %d\n", indent, @"eCoinStoreItemType", self.eCoinStoreItemType];
+    [output appendFormat:@"%@%@: %@\n", indent, @"eCoinStoreItemType", NSStringFromITEM_TYPE(self.eCoinStoreItemType)];
   }
   if (self.hasSProductId) {
     [output appendFormat:@"%@%@: %@\n", indent, @"sProductId", self.sProductId];
@@ -2327,6 +2466,36 @@ static CoinStoreItemInfo* defaultCoinStoreItemInfoInstance = nil;
     [output appendFormat:@"%@%@: %@\n", indent, @"sDisplayPrice", self.sDisplayPrice];
   }
   [self.unknownFields writeDescriptionTo:output withIndent:indent];
+}
+- (void) storeInDictionary:(NSMutableDictionary *)dictionary {
+  if (self.hasICoinStoreItemId) {
+    [dictionary setObject: [NSNumber numberWithInteger:self.iCoinStoreItemId] forKey: @"iCoinStoreItemId"];
+  }
+  if (self.hasSCoinStoreItemName) {
+    [dictionary setObject: self.sCoinStoreItemName forKey: @"sCoinStoreItemName"];
+  }
+  if (self.hasSCoinStoreItemIcon) {
+    [dictionary setObject: self.sCoinStoreItemIcon forKey: @"sCoinStoreItemIcon"];
+  }
+  if (self.hasICoinStoreItemCost) {
+    [dictionary setObject: [NSNumber numberWithInteger:self.iCoinStoreItemCost] forKey: @"iCoinStoreItemCost"];
+  }
+  if (self.hasSCoinStoreItemDescription) {
+    [dictionary setObject: self.sCoinStoreItemDescription forKey: @"sCoinStoreItemDescription"];
+  }
+  if (self.hasSAdditionalInfo) {
+    [dictionary setObject: self.sAdditionalInfo forKey: @"sAdditionalInfo"];
+  }
+  if (self.hasECoinStoreItemType) {
+    [dictionary setObject: @(self.eCoinStoreItemType) forKey: @"eCoinStoreItemType"];
+  }
+  if (self.hasSProductId) {
+    [dictionary setObject: self.sProductId forKey: @"sProductId"];
+  }
+  if (self.hasSDisplayPrice) {
+    [dictionary setObject: self.sDisplayPrice forKey: @"sDisplayPrice"];
+  }
+  [self.unknownFields storeInDictionary:dictionary];
 }
 - (BOOL) isEqual:(id)other {
   if (other == self) {
@@ -2392,26 +2561,26 @@ static CoinStoreItemInfo* defaultCoinStoreItemInfoInstance = nil;
 @end
 
 @interface CoinStoreItemInfoBuilder()
-@property (strong) CoinStoreItemInfo* result;
+@property (strong) CoinStoreItemInfo* resultCoinStoreItemInfo;
 @end
 
 @implementation CoinStoreItemInfoBuilder
-@synthesize result;
-- (id) init {
+@synthesize resultCoinStoreItemInfo;
+- (instancetype) init {
   if ((self = [super init])) {
-    self.result = [[CoinStoreItemInfo alloc] init];
+    self.resultCoinStoreItemInfo = [[CoinStoreItemInfo alloc] init];
   }
   return self;
 }
 - (PBGeneratedMessage*) internalGetResult {
-  return result;
+  return resultCoinStoreItemInfo;
 }
 - (CoinStoreItemInfoBuilder*) clear {
-  self.result = [[CoinStoreItemInfo alloc] init];
+  self.resultCoinStoreItemInfo = [[CoinStoreItemInfo alloc] init];
   return self;
 }
 - (CoinStoreItemInfoBuilder*) clone {
-  return [CoinStoreItemInfo builderWithPrototype:result];
+  return [CoinStoreItemInfo builderWithPrototype:resultCoinStoreItemInfo];
 }
 - (CoinStoreItemInfo*) defaultInstance {
   return [CoinStoreItemInfo defaultInstance];
@@ -2421,8 +2590,8 @@ static CoinStoreItemInfo* defaultCoinStoreItemInfoInstance = nil;
   return [self buildPartial];
 }
 - (CoinStoreItemInfo*) buildPartial {
-  CoinStoreItemInfo* returnMe = result;
-  self.result = nil;
+  CoinStoreItemInfo* returnMe = resultCoinStoreItemInfo;
+  self.resultCoinStoreItemInfo = nil;
   return returnMe;
 }
 - (CoinStoreItemInfoBuilder*) mergeFrom:(CoinStoreItemInfo*) other {
@@ -2522,147 +2691,147 @@ static CoinStoreItemInfo* defaultCoinStoreItemInfoInstance = nil;
   }
 }
 - (BOOL) hasICoinStoreItemId {
-  return result.hasICoinStoreItemId;
+  return resultCoinStoreItemInfo.hasICoinStoreItemId;
 }
 - (SInt32) iCoinStoreItemId {
-  return result.iCoinStoreItemId;
+  return resultCoinStoreItemInfo.iCoinStoreItemId;
 }
 - (CoinStoreItemInfoBuilder*) setICoinStoreItemId:(SInt32) value {
-  result.hasICoinStoreItemId = YES;
-  result.iCoinStoreItemId = value;
+  resultCoinStoreItemInfo.hasICoinStoreItemId = YES;
+  resultCoinStoreItemInfo.iCoinStoreItemId = value;
   return self;
 }
 - (CoinStoreItemInfoBuilder*) clearICoinStoreItemId {
-  result.hasICoinStoreItemId = NO;
-  result.iCoinStoreItemId = 0;
+  resultCoinStoreItemInfo.hasICoinStoreItemId = NO;
+  resultCoinStoreItemInfo.iCoinStoreItemId = 0;
   return self;
 }
 - (BOOL) hasSCoinStoreItemName {
-  return result.hasSCoinStoreItemName;
+  return resultCoinStoreItemInfo.hasSCoinStoreItemName;
 }
 - (NSString*) sCoinStoreItemName {
-  return result.sCoinStoreItemName;
+  return resultCoinStoreItemInfo.sCoinStoreItemName;
 }
 - (CoinStoreItemInfoBuilder*) setSCoinStoreItemName:(NSString*) value {
-  result.hasSCoinStoreItemName = YES;
-  result.sCoinStoreItemName = value;
+  resultCoinStoreItemInfo.hasSCoinStoreItemName = YES;
+  resultCoinStoreItemInfo.sCoinStoreItemName = value;
   return self;
 }
 - (CoinStoreItemInfoBuilder*) clearSCoinStoreItemName {
-  result.hasSCoinStoreItemName = NO;
-  result.sCoinStoreItemName = @"";
+  resultCoinStoreItemInfo.hasSCoinStoreItemName = NO;
+  resultCoinStoreItemInfo.sCoinStoreItemName = @"";
   return self;
 }
 - (BOOL) hasSCoinStoreItemIcon {
-  return result.hasSCoinStoreItemIcon;
+  return resultCoinStoreItemInfo.hasSCoinStoreItemIcon;
 }
 - (NSString*) sCoinStoreItemIcon {
-  return result.sCoinStoreItemIcon;
+  return resultCoinStoreItemInfo.sCoinStoreItemIcon;
 }
 - (CoinStoreItemInfoBuilder*) setSCoinStoreItemIcon:(NSString*) value {
-  result.hasSCoinStoreItemIcon = YES;
-  result.sCoinStoreItemIcon = value;
+  resultCoinStoreItemInfo.hasSCoinStoreItemIcon = YES;
+  resultCoinStoreItemInfo.sCoinStoreItemIcon = value;
   return self;
 }
 - (CoinStoreItemInfoBuilder*) clearSCoinStoreItemIcon {
-  result.hasSCoinStoreItemIcon = NO;
-  result.sCoinStoreItemIcon = @"";
+  resultCoinStoreItemInfo.hasSCoinStoreItemIcon = NO;
+  resultCoinStoreItemInfo.sCoinStoreItemIcon = @"";
   return self;
 }
 - (BOOL) hasICoinStoreItemCost {
-  return result.hasICoinStoreItemCost;
+  return resultCoinStoreItemInfo.hasICoinStoreItemCost;
 }
 - (SInt32) iCoinStoreItemCost {
-  return result.iCoinStoreItemCost;
+  return resultCoinStoreItemInfo.iCoinStoreItemCost;
 }
 - (CoinStoreItemInfoBuilder*) setICoinStoreItemCost:(SInt32) value {
-  result.hasICoinStoreItemCost = YES;
-  result.iCoinStoreItemCost = value;
+  resultCoinStoreItemInfo.hasICoinStoreItemCost = YES;
+  resultCoinStoreItemInfo.iCoinStoreItemCost = value;
   return self;
 }
 - (CoinStoreItemInfoBuilder*) clearICoinStoreItemCost {
-  result.hasICoinStoreItemCost = NO;
-  result.iCoinStoreItemCost = 0;
+  resultCoinStoreItemInfo.hasICoinStoreItemCost = NO;
+  resultCoinStoreItemInfo.iCoinStoreItemCost = 0;
   return self;
 }
 - (BOOL) hasSCoinStoreItemDescription {
-  return result.hasSCoinStoreItemDescription;
+  return resultCoinStoreItemInfo.hasSCoinStoreItemDescription;
 }
 - (NSString*) sCoinStoreItemDescription {
-  return result.sCoinStoreItemDescription;
+  return resultCoinStoreItemInfo.sCoinStoreItemDescription;
 }
 - (CoinStoreItemInfoBuilder*) setSCoinStoreItemDescription:(NSString*) value {
-  result.hasSCoinStoreItemDescription = YES;
-  result.sCoinStoreItemDescription = value;
+  resultCoinStoreItemInfo.hasSCoinStoreItemDescription = YES;
+  resultCoinStoreItemInfo.sCoinStoreItemDescription = value;
   return self;
 }
 - (CoinStoreItemInfoBuilder*) clearSCoinStoreItemDescription {
-  result.hasSCoinStoreItemDescription = NO;
-  result.sCoinStoreItemDescription = @"";
+  resultCoinStoreItemInfo.hasSCoinStoreItemDescription = NO;
+  resultCoinStoreItemInfo.sCoinStoreItemDescription = @"";
   return self;
 }
 - (BOOL) hasSAdditionalInfo {
-  return result.hasSAdditionalInfo;
+  return resultCoinStoreItemInfo.hasSAdditionalInfo;
 }
 - (NSString*) sAdditionalInfo {
-  return result.sAdditionalInfo;
+  return resultCoinStoreItemInfo.sAdditionalInfo;
 }
 - (CoinStoreItemInfoBuilder*) setSAdditionalInfo:(NSString*) value {
-  result.hasSAdditionalInfo = YES;
-  result.sAdditionalInfo = value;
+  resultCoinStoreItemInfo.hasSAdditionalInfo = YES;
+  resultCoinStoreItemInfo.sAdditionalInfo = value;
   return self;
 }
 - (CoinStoreItemInfoBuilder*) clearSAdditionalInfo {
-  result.hasSAdditionalInfo = NO;
-  result.sAdditionalInfo = @"";
+  resultCoinStoreItemInfo.hasSAdditionalInfo = NO;
+  resultCoinStoreItemInfo.sAdditionalInfo = @"";
   return self;
 }
 - (BOOL) hasECoinStoreItemType {
-  return result.hasECoinStoreItemType;
+  return resultCoinStoreItemInfo.hasECoinStoreItemType;
 }
 - (ITEM_TYPE) eCoinStoreItemType {
-  return result.eCoinStoreItemType;
+  return resultCoinStoreItemInfo.eCoinStoreItemType;
 }
 - (CoinStoreItemInfoBuilder*) setECoinStoreItemType:(ITEM_TYPE) value {
-  result.hasECoinStoreItemType = YES;
-  result.eCoinStoreItemType = value;
+  resultCoinStoreItemInfo.hasECoinStoreItemType = YES;
+  resultCoinStoreItemInfo.eCoinStoreItemType = value;
   return self;
 }
 - (CoinStoreItemInfoBuilder*) clearECoinStoreItemType {
-  result.hasECoinStoreItemType = NO;
-  result.eCoinStoreItemType = ITEM_TYPEItemTypeHot;
+  resultCoinStoreItemInfo.hasECoinStoreItemType = NO;
+  resultCoinStoreItemInfo.eCoinStoreItemType = ITEM_TYPEItemTypeHot;
   return self;
 }
 - (BOOL) hasSProductId {
-  return result.hasSProductId;
+  return resultCoinStoreItemInfo.hasSProductId;
 }
 - (NSString*) sProductId {
-  return result.sProductId;
+  return resultCoinStoreItemInfo.sProductId;
 }
 - (CoinStoreItemInfoBuilder*) setSProductId:(NSString*) value {
-  result.hasSProductId = YES;
-  result.sProductId = value;
+  resultCoinStoreItemInfo.hasSProductId = YES;
+  resultCoinStoreItemInfo.sProductId = value;
   return self;
 }
 - (CoinStoreItemInfoBuilder*) clearSProductId {
-  result.hasSProductId = NO;
-  result.sProductId = @"";
+  resultCoinStoreItemInfo.hasSProductId = NO;
+  resultCoinStoreItemInfo.sProductId = @"";
   return self;
 }
 - (BOOL) hasSDisplayPrice {
-  return result.hasSDisplayPrice;
+  return resultCoinStoreItemInfo.hasSDisplayPrice;
 }
 - (NSString*) sDisplayPrice {
-  return result.sDisplayPrice;
+  return resultCoinStoreItemInfo.sDisplayPrice;
 }
 - (CoinStoreItemInfoBuilder*) setSDisplayPrice:(NSString*) value {
-  result.hasSDisplayPrice = YES;
-  result.sDisplayPrice = value;
+  resultCoinStoreItemInfo.hasSDisplayPrice = YES;
+  resultCoinStoreItemInfo.sDisplayPrice = value;
   return self;
 }
 - (CoinStoreItemInfoBuilder*) clearSDisplayPrice {
-  result.hasSDisplayPrice = NO;
-  result.sDisplayPrice = @"";
+  resultCoinStoreItemInfo.hasSDisplayPrice = NO;
+  resultCoinStoreItemInfo.sDisplayPrice = @"";
   return self;
 }
 @end
@@ -2684,67 +2853,67 @@ static CoinStoreItemInfo* defaultCoinStoreItemInfoInstance = nil;
 - (BOOL) hasISellingItemId {
   return !!hasISellingItemId_;
 }
-- (void) setHasISellingItemId:(BOOL) value_ {
-  hasISellingItemId_ = !!value_;
+- (void) setHasISellingItemId:(BOOL) _value_ {
+  hasISellingItemId_ = !!_value_;
 }
 @synthesize iSellingItemId;
 - (BOOL) hasSSellingItemName {
   return !!hasSSellingItemName_;
 }
-- (void) setHasSSellingItemName:(BOOL) value_ {
-  hasSSellingItemName_ = !!value_;
+- (void) setHasSSellingItemName:(BOOL) _value_ {
+  hasSSellingItemName_ = !!_value_;
 }
 @synthesize sSellingItemName;
 - (BOOL) hasSSellingItemIcon {
   return !!hasSSellingItemIcon_;
 }
-- (void) setHasSSellingItemIcon:(BOOL) value_ {
-  hasSSellingItemIcon_ = !!value_;
+- (void) setHasSSellingItemIcon:(BOOL) _value_ {
+  hasSSellingItemIcon_ = !!_value_;
 }
 @synthesize sSellingItemIcon;
 - (BOOL) hasESellingItemType {
   return !!hasESellingItemType_;
 }
-- (void) setHasESellingItemType:(BOOL) value_ {
-  hasESellingItemType_ = !!value_;
+- (void) setHasESellingItemType:(BOOL) _value_ {
+  hasESellingItemType_ = !!_value_;
 }
 @synthesize eSellingItemType;
 - (BOOL) hasISellingItemCost {
   return !!hasISellingItemCost_;
 }
-- (void) setHasISellingItemCost:(BOOL) value_ {
-  hasISellingItemCost_ = !!value_;
+- (void) setHasISellingItemCost:(BOOL) _value_ {
+  hasISellingItemCost_ = !!_value_;
 }
 @synthesize iSellingItemCost;
 - (BOOL) hasSSellingItemDescription {
   return !!hasSSellingItemDescription_;
 }
-- (void) setHasSSellingItemDescription:(BOOL) value_ {
-  hasSSellingItemDescription_ = !!value_;
+- (void) setHasSSellingItemDescription:(BOOL) _value_ {
+  hasSSellingItemDescription_ = !!_value_;
 }
 @synthesize sSellingItemDescription;
 - (BOOL) hasESellingStoreUnitType {
   return !!hasESellingStoreUnitType_;
 }
-- (void) setHasESellingStoreUnitType:(BOOL) value_ {
-  hasESellingStoreUnitType_ = !!value_;
+- (void) setHasESellingStoreUnitType:(BOOL) _value_ {
+  hasESellingStoreUnitType_ = !!_value_;
 }
 @synthesize eSellingStoreUnitType;
 - (BOOL) hasSSellingItemDetailDescription {
   return !!hasSSellingItemDetailDescription_;
 }
-- (void) setHasSSellingItemDetailDescription:(BOOL) value_ {
-  hasSSellingItemDetailDescription_ = !!value_;
+- (void) setHasSSellingItemDetailDescription:(BOOL) _value_ {
+  hasSSellingItemDetailDescription_ = !!_value_;
 }
 @synthesize sSellingItemDetailDescription;
 - (BOOL) hasSProductId {
   return !!hasSProductId_;
 }
-- (void) setHasSProductId:(BOOL) value_ {
-  hasSProductId_ = !!value_;
+- (void) setHasSProductId:(BOOL) _value_ {
+  hasSProductId_ = !!_value_;
 }
 @synthesize sProductId;
-- (id) init {
+- (instancetype) init {
   if ((self = [super init])) {
     self.iSellingItemId = 0;
     self.sSellingItemName = @"";
@@ -2764,10 +2933,10 @@ static SellingItemInfo* defaultSellingItemInfoInstance = nil;
     defaultSellingItemInfoInstance = [[SellingItemInfo alloc] init];
   }
 }
-+ (SellingItemInfo*) defaultInstance {
++ (instancetype) defaultInstance {
   return defaultSellingItemInfoInstance;
 }
-- (SellingItemInfo*) defaultInstance {
+- (instancetype) defaultInstance {
   return defaultSellingItemInfoInstance;
 }
 - (BOOL) isInitialized {
@@ -2888,7 +3057,7 @@ static SellingItemInfo* defaultSellingItemInfoInstance = nil;
     [output appendFormat:@"%@%@: %@\n", indent, @"sSellingItemIcon", self.sSellingItemIcon];
   }
   if (self.hasESellingItemType) {
-    [output appendFormat:@"%@%@: %d\n", indent, @"eSellingItemType", self.eSellingItemType];
+    [output appendFormat:@"%@%@: %@\n", indent, @"eSellingItemType", NSStringFromITEM_TYPE(self.eSellingItemType)];
   }
   if (self.hasISellingItemCost) {
     [output appendFormat:@"%@%@: %@\n", indent, @"iSellingItemCost", [NSNumber numberWithInteger:self.iSellingItemCost]];
@@ -2897,7 +3066,7 @@ static SellingItemInfo* defaultSellingItemInfoInstance = nil;
     [output appendFormat:@"%@%@: %@\n", indent, @"sSellingItemDescription", self.sSellingItemDescription];
   }
   if (self.hasESellingStoreUnitType) {
-    [output appendFormat:@"%@%@: %d\n", indent, @"eSellingStoreUnitType", self.eSellingStoreUnitType];
+    [output appendFormat:@"%@%@: %@\n", indent, @"eSellingStoreUnitType", NSStringFromUNIT_TYPE(self.eSellingStoreUnitType)];
   }
   if (self.hasSSellingItemDetailDescription) {
     [output appendFormat:@"%@%@: %@\n", indent, @"sSellingItemDetailDescription", self.sSellingItemDetailDescription];
@@ -2906,6 +3075,36 @@ static SellingItemInfo* defaultSellingItemInfoInstance = nil;
     [output appendFormat:@"%@%@: %@\n", indent, @"sProductId", self.sProductId];
   }
   [self.unknownFields writeDescriptionTo:output withIndent:indent];
+}
+- (void) storeInDictionary:(NSMutableDictionary *)dictionary {
+  if (self.hasISellingItemId) {
+    [dictionary setObject: [NSNumber numberWithInteger:self.iSellingItemId] forKey: @"iSellingItemId"];
+  }
+  if (self.hasSSellingItemName) {
+    [dictionary setObject: self.sSellingItemName forKey: @"sSellingItemName"];
+  }
+  if (self.hasSSellingItemIcon) {
+    [dictionary setObject: self.sSellingItemIcon forKey: @"sSellingItemIcon"];
+  }
+  if (self.hasESellingItemType) {
+    [dictionary setObject: @(self.eSellingItemType) forKey: @"eSellingItemType"];
+  }
+  if (self.hasISellingItemCost) {
+    [dictionary setObject: [NSNumber numberWithInteger:self.iSellingItemCost] forKey: @"iSellingItemCost"];
+  }
+  if (self.hasSSellingItemDescription) {
+    [dictionary setObject: self.sSellingItemDescription forKey: @"sSellingItemDescription"];
+  }
+  if (self.hasESellingStoreUnitType) {
+    [dictionary setObject: @(self.eSellingStoreUnitType) forKey: @"eSellingStoreUnitType"];
+  }
+  if (self.hasSSellingItemDetailDescription) {
+    [dictionary setObject: self.sSellingItemDetailDescription forKey: @"sSellingItemDetailDescription"];
+  }
+  if (self.hasSProductId) {
+    [dictionary setObject: self.sProductId forKey: @"sProductId"];
+  }
+  [self.unknownFields storeInDictionary:dictionary];
 }
 - (BOOL) isEqual:(id)other {
   if (other == self) {
@@ -2971,26 +3170,26 @@ static SellingItemInfo* defaultSellingItemInfoInstance = nil;
 @end
 
 @interface SellingItemInfoBuilder()
-@property (strong) SellingItemInfo* result;
+@property (strong) SellingItemInfo* resultSellingItemInfo;
 @end
 
 @implementation SellingItemInfoBuilder
-@synthesize result;
-- (id) init {
+@synthesize resultSellingItemInfo;
+- (instancetype) init {
   if ((self = [super init])) {
-    self.result = [[SellingItemInfo alloc] init];
+    self.resultSellingItemInfo = [[SellingItemInfo alloc] init];
   }
   return self;
 }
 - (PBGeneratedMessage*) internalGetResult {
-  return result;
+  return resultSellingItemInfo;
 }
 - (SellingItemInfoBuilder*) clear {
-  self.result = [[SellingItemInfo alloc] init];
+  self.resultSellingItemInfo = [[SellingItemInfo alloc] init];
   return self;
 }
 - (SellingItemInfoBuilder*) clone {
-  return [SellingItemInfo builderWithPrototype:result];
+  return [SellingItemInfo builderWithPrototype:resultSellingItemInfo];
 }
 - (SellingItemInfo*) defaultInstance {
   return [SellingItemInfo defaultInstance];
@@ -3000,8 +3199,8 @@ static SellingItemInfo* defaultSellingItemInfoInstance = nil;
   return [self buildPartial];
 }
 - (SellingItemInfo*) buildPartial {
-  SellingItemInfo* returnMe = result;
-  self.result = nil;
+  SellingItemInfo* returnMe = resultSellingItemInfo;
+  self.resultSellingItemInfo = nil;
   return returnMe;
 }
 - (SellingItemInfoBuilder*) mergeFrom:(SellingItemInfo*) other {
@@ -3106,147 +3305,147 @@ static SellingItemInfo* defaultSellingItemInfoInstance = nil;
   }
 }
 - (BOOL) hasISellingItemId {
-  return result.hasISellingItemId;
+  return resultSellingItemInfo.hasISellingItemId;
 }
 - (SInt32) iSellingItemId {
-  return result.iSellingItemId;
+  return resultSellingItemInfo.iSellingItemId;
 }
 - (SellingItemInfoBuilder*) setISellingItemId:(SInt32) value {
-  result.hasISellingItemId = YES;
-  result.iSellingItemId = value;
+  resultSellingItemInfo.hasISellingItemId = YES;
+  resultSellingItemInfo.iSellingItemId = value;
   return self;
 }
 - (SellingItemInfoBuilder*) clearISellingItemId {
-  result.hasISellingItemId = NO;
-  result.iSellingItemId = 0;
+  resultSellingItemInfo.hasISellingItemId = NO;
+  resultSellingItemInfo.iSellingItemId = 0;
   return self;
 }
 - (BOOL) hasSSellingItemName {
-  return result.hasSSellingItemName;
+  return resultSellingItemInfo.hasSSellingItemName;
 }
 - (NSString*) sSellingItemName {
-  return result.sSellingItemName;
+  return resultSellingItemInfo.sSellingItemName;
 }
 - (SellingItemInfoBuilder*) setSSellingItemName:(NSString*) value {
-  result.hasSSellingItemName = YES;
-  result.sSellingItemName = value;
+  resultSellingItemInfo.hasSSellingItemName = YES;
+  resultSellingItemInfo.sSellingItemName = value;
   return self;
 }
 - (SellingItemInfoBuilder*) clearSSellingItemName {
-  result.hasSSellingItemName = NO;
-  result.sSellingItemName = @"";
+  resultSellingItemInfo.hasSSellingItemName = NO;
+  resultSellingItemInfo.sSellingItemName = @"";
   return self;
 }
 - (BOOL) hasSSellingItemIcon {
-  return result.hasSSellingItemIcon;
+  return resultSellingItemInfo.hasSSellingItemIcon;
 }
 - (NSString*) sSellingItemIcon {
-  return result.sSellingItemIcon;
+  return resultSellingItemInfo.sSellingItemIcon;
 }
 - (SellingItemInfoBuilder*) setSSellingItemIcon:(NSString*) value {
-  result.hasSSellingItemIcon = YES;
-  result.sSellingItemIcon = value;
+  resultSellingItemInfo.hasSSellingItemIcon = YES;
+  resultSellingItemInfo.sSellingItemIcon = value;
   return self;
 }
 - (SellingItemInfoBuilder*) clearSSellingItemIcon {
-  result.hasSSellingItemIcon = NO;
-  result.sSellingItemIcon = @"";
+  resultSellingItemInfo.hasSSellingItemIcon = NO;
+  resultSellingItemInfo.sSellingItemIcon = @"";
   return self;
 }
 - (BOOL) hasESellingItemType {
-  return result.hasESellingItemType;
+  return resultSellingItemInfo.hasESellingItemType;
 }
 - (ITEM_TYPE) eSellingItemType {
-  return result.eSellingItemType;
+  return resultSellingItemInfo.eSellingItemType;
 }
 - (SellingItemInfoBuilder*) setESellingItemType:(ITEM_TYPE) value {
-  result.hasESellingItemType = YES;
-  result.eSellingItemType = value;
+  resultSellingItemInfo.hasESellingItemType = YES;
+  resultSellingItemInfo.eSellingItemType = value;
   return self;
 }
 - (SellingItemInfoBuilder*) clearESellingItemType {
-  result.hasESellingItemType = NO;
-  result.eSellingItemType = ITEM_TYPEItemTypeHot;
+  resultSellingItemInfo.hasESellingItemType = NO;
+  resultSellingItemInfo.eSellingItemType = ITEM_TYPEItemTypeHot;
   return self;
 }
 - (BOOL) hasISellingItemCost {
-  return result.hasISellingItemCost;
+  return resultSellingItemInfo.hasISellingItemCost;
 }
 - (SInt32) iSellingItemCost {
-  return result.iSellingItemCost;
+  return resultSellingItemInfo.iSellingItemCost;
 }
 - (SellingItemInfoBuilder*) setISellingItemCost:(SInt32) value {
-  result.hasISellingItemCost = YES;
-  result.iSellingItemCost = value;
+  resultSellingItemInfo.hasISellingItemCost = YES;
+  resultSellingItemInfo.iSellingItemCost = value;
   return self;
 }
 - (SellingItemInfoBuilder*) clearISellingItemCost {
-  result.hasISellingItemCost = NO;
-  result.iSellingItemCost = 0;
+  resultSellingItemInfo.hasISellingItemCost = NO;
+  resultSellingItemInfo.iSellingItemCost = 0;
   return self;
 }
 - (BOOL) hasSSellingItemDescription {
-  return result.hasSSellingItemDescription;
+  return resultSellingItemInfo.hasSSellingItemDescription;
 }
 - (NSString*) sSellingItemDescription {
-  return result.sSellingItemDescription;
+  return resultSellingItemInfo.sSellingItemDescription;
 }
 - (SellingItemInfoBuilder*) setSSellingItemDescription:(NSString*) value {
-  result.hasSSellingItemDescription = YES;
-  result.sSellingItemDescription = value;
+  resultSellingItemInfo.hasSSellingItemDescription = YES;
+  resultSellingItemInfo.sSellingItemDescription = value;
   return self;
 }
 - (SellingItemInfoBuilder*) clearSSellingItemDescription {
-  result.hasSSellingItemDescription = NO;
-  result.sSellingItemDescription = @"";
+  resultSellingItemInfo.hasSSellingItemDescription = NO;
+  resultSellingItemInfo.sSellingItemDescription = @"";
   return self;
 }
 - (BOOL) hasESellingStoreUnitType {
-  return result.hasESellingStoreUnitType;
+  return resultSellingItemInfo.hasESellingStoreUnitType;
 }
 - (UNIT_TYPE) eSellingStoreUnitType {
-  return result.eSellingStoreUnitType;
+  return resultSellingItemInfo.eSellingStoreUnitType;
 }
 - (SellingItemInfoBuilder*) setESellingStoreUnitType:(UNIT_TYPE) value {
-  result.hasESellingStoreUnitType = YES;
-  result.eSellingStoreUnitType = value;
+  resultSellingItemInfo.hasESellingStoreUnitType = YES;
+  resultSellingItemInfo.eSellingStoreUnitType = value;
   return self;
 }
 - (SellingItemInfoBuilder*) clearESellingStoreUnitType {
-  result.hasESellingStoreUnitType = NO;
-  result.eSellingStoreUnitType = UNIT_TYPEUnitTypeCoin;
+  resultSellingItemInfo.hasESellingStoreUnitType = NO;
+  resultSellingItemInfo.eSellingStoreUnitType = UNIT_TYPEUnitTypeCoin;
   return self;
 }
 - (BOOL) hasSSellingItemDetailDescription {
-  return result.hasSSellingItemDetailDescription;
+  return resultSellingItemInfo.hasSSellingItemDetailDescription;
 }
 - (NSString*) sSellingItemDetailDescription {
-  return result.sSellingItemDetailDescription;
+  return resultSellingItemInfo.sSellingItemDetailDescription;
 }
 - (SellingItemInfoBuilder*) setSSellingItemDetailDescription:(NSString*) value {
-  result.hasSSellingItemDetailDescription = YES;
-  result.sSellingItemDetailDescription = value;
+  resultSellingItemInfo.hasSSellingItemDetailDescription = YES;
+  resultSellingItemInfo.sSellingItemDetailDescription = value;
   return self;
 }
 - (SellingItemInfoBuilder*) clearSSellingItemDetailDescription {
-  result.hasSSellingItemDetailDescription = NO;
-  result.sSellingItemDetailDescription = @"";
+  resultSellingItemInfo.hasSSellingItemDetailDescription = NO;
+  resultSellingItemInfo.sSellingItemDetailDescription = @"";
   return self;
 }
 - (BOOL) hasSProductId {
-  return result.hasSProductId;
+  return resultSellingItemInfo.hasSProductId;
 }
 - (NSString*) sProductId {
-  return result.sProductId;
+  return resultSellingItemInfo.sProductId;
 }
 - (SellingItemInfoBuilder*) setSProductId:(NSString*) value {
-  result.hasSProductId = YES;
-  result.sProductId = value;
+  resultSellingItemInfo.hasSProductId = YES;
+  resultSellingItemInfo.sProductId = value;
   return self;
 }
 - (SellingItemInfoBuilder*) clearSProductId {
-  result.hasSProductId = NO;
-  result.sProductId = @"";
+  resultSellingItemInfo.hasSProductId = NO;
+  resultSellingItemInfo.sProductId = @"";
   return self;
 }
 @end
@@ -3261,18 +3460,18 @@ static SellingItemInfo* defaultSellingItemInfoInstance = nil;
 - (BOOL) hasUuid {
   return !!hasUuid_;
 }
-- (void) setHasUuid:(BOOL) value_ {
-  hasUuid_ = !!value_;
+- (void) setHasUuid:(BOOL) _value_ {
+  hasUuid_ = !!_value_;
 }
 @synthesize uuid;
 - (BOOL) hasIMobleSystem {
   return !!hasIMobleSystem_;
 }
-- (void) setHasIMobleSystem:(BOOL) value_ {
-  hasIMobleSystem_ = !!value_;
+- (void) setHasIMobleSystem:(BOOL) _value_ {
+  hasIMobleSystem_ = !!_value_;
 }
 @synthesize iMobleSystem;
-- (id) init {
+- (instancetype) init {
   if ((self = [super init])) {
     self.uuid = 0L;
     self.iMobleSystem = 0;
@@ -3285,10 +3484,10 @@ static CSGetCoinStoreList* defaultCSGetCoinStoreListInstance = nil;
     defaultCSGetCoinStoreListInstance = [[CSGetCoinStoreList alloc] init];
   }
 }
-+ (CSGetCoinStoreList*) defaultInstance {
++ (instancetype) defaultInstance {
   return defaultCSGetCoinStoreListInstance;
 }
-- (CSGetCoinStoreList*) defaultInstance {
+- (instancetype) defaultInstance {
   return defaultCSGetCoinStoreListInstance;
 }
 - (BOOL) isInitialized {
@@ -3365,6 +3564,15 @@ static CSGetCoinStoreList* defaultCSGetCoinStoreListInstance = nil;
   }
   [self.unknownFields writeDescriptionTo:output withIndent:indent];
 }
+- (void) storeInDictionary:(NSMutableDictionary *)dictionary {
+  if (self.hasUuid) {
+    [dictionary setObject: [NSNumber numberWithLongLong:self.uuid] forKey: @"uuid"];
+  }
+  if (self.hasIMobleSystem) {
+    [dictionary setObject: [NSNumber numberWithInteger:self.iMobleSystem] forKey: @"iMobleSystem"];
+  }
+  [self.unknownFields storeInDictionary:dictionary];
+}
 - (BOOL) isEqual:(id)other {
   if (other == self) {
     return YES;
@@ -3394,26 +3602,26 @@ static CSGetCoinStoreList* defaultCSGetCoinStoreListInstance = nil;
 @end
 
 @interface CSGetCoinStoreListBuilder()
-@property (strong) CSGetCoinStoreList* result;
+@property (strong) CSGetCoinStoreList* resultCsgetCoinStoreList;
 @end
 
 @implementation CSGetCoinStoreListBuilder
-@synthesize result;
-- (id) init {
+@synthesize resultCsgetCoinStoreList;
+- (instancetype) init {
   if ((self = [super init])) {
-    self.result = [[CSGetCoinStoreList alloc] init];
+    self.resultCsgetCoinStoreList = [[CSGetCoinStoreList alloc] init];
   }
   return self;
 }
 - (PBGeneratedMessage*) internalGetResult {
-  return result;
+  return resultCsgetCoinStoreList;
 }
 - (CSGetCoinStoreListBuilder*) clear {
-  self.result = [[CSGetCoinStoreList alloc] init];
+  self.resultCsgetCoinStoreList = [[CSGetCoinStoreList alloc] init];
   return self;
 }
 - (CSGetCoinStoreListBuilder*) clone {
-  return [CSGetCoinStoreList builderWithPrototype:result];
+  return [CSGetCoinStoreList builderWithPrototype:resultCsgetCoinStoreList];
 }
 - (CSGetCoinStoreList*) defaultInstance {
   return [CSGetCoinStoreList defaultInstance];
@@ -3423,8 +3631,8 @@ static CSGetCoinStoreList* defaultCSGetCoinStoreListInstance = nil;
   return [self buildPartial];
 }
 - (CSGetCoinStoreList*) buildPartial {
-  CSGetCoinStoreList* returnMe = result;
-  self.result = nil;
+  CSGetCoinStoreList* returnMe = resultCsgetCoinStoreList;
+  self.resultCsgetCoinStoreList = nil;
   return returnMe;
 }
 - (CSGetCoinStoreListBuilder*) mergeFrom:(CSGetCoinStoreList*) other {
@@ -3470,42 +3678,42 @@ static CSGetCoinStoreList* defaultCSGetCoinStoreListInstance = nil;
   }
 }
 - (BOOL) hasUuid {
-  return result.hasUuid;
+  return resultCsgetCoinStoreList.hasUuid;
 }
 - (SInt64) uuid {
-  return result.uuid;
+  return resultCsgetCoinStoreList.uuid;
 }
 - (CSGetCoinStoreListBuilder*) setUuid:(SInt64) value {
-  result.hasUuid = YES;
-  result.uuid = value;
+  resultCsgetCoinStoreList.hasUuid = YES;
+  resultCsgetCoinStoreList.uuid = value;
   return self;
 }
 - (CSGetCoinStoreListBuilder*) clearUuid {
-  result.hasUuid = NO;
-  result.uuid = 0L;
+  resultCsgetCoinStoreList.hasUuid = NO;
+  resultCsgetCoinStoreList.uuid = 0L;
   return self;
 }
 - (BOOL) hasIMobleSystem {
-  return result.hasIMobleSystem;
+  return resultCsgetCoinStoreList.hasIMobleSystem;
 }
 - (SInt32) iMobleSystem {
-  return result.iMobleSystem;
+  return resultCsgetCoinStoreList.iMobleSystem;
 }
 - (CSGetCoinStoreListBuilder*) setIMobleSystem:(SInt32) value {
-  result.hasIMobleSystem = YES;
-  result.iMobleSystem = value;
+  resultCsgetCoinStoreList.hasIMobleSystem = YES;
+  resultCsgetCoinStoreList.iMobleSystem = value;
   return self;
 }
 - (CSGetCoinStoreListBuilder*) clearIMobleSystem {
-  result.hasIMobleSystem = NO;
-  result.iMobleSystem = 0;
+  resultCsgetCoinStoreList.hasIMobleSystem = NO;
+  resultCsgetCoinStoreList.iMobleSystem = 0;
   return self;
 }
 @end
 
 @interface SCGetCoinStoreListRsp ()
 @property ERROR_CODE_TYPE eErrCode;
-@property (strong) NSMutableArray * vCoinItemsListArray;
+@property (strong) NSMutableArray<CoinStoreItemInfo*> * vCoinItemsListArray;
 @end
 
 @implementation SCGetCoinStoreListRsp
@@ -3513,13 +3721,13 @@ static CSGetCoinStoreList* defaultCSGetCoinStoreListInstance = nil;
 - (BOOL) hasEErrCode {
   return !!hasEErrCode_;
 }
-- (void) setHasEErrCode:(BOOL) value_ {
-  hasEErrCode_ = !!value_;
+- (void) setHasEErrCode:(BOOL) _value_ {
+  hasEErrCode_ = !!_value_;
 }
 @synthesize eErrCode;
 @synthesize vCoinItemsListArray;
 @dynamic vCoinItemsList;
-- (id) init {
+- (instancetype) init {
   if ((self = [super init])) {
     self.eErrCode = ERROR_CODE_TYPEErrorCodeTypeSuccess;
   }
@@ -3531,13 +3739,13 @@ static SCGetCoinStoreListRsp* defaultSCGetCoinStoreListRspInstance = nil;
     defaultSCGetCoinStoreListRspInstance = [[SCGetCoinStoreListRsp alloc] init];
   }
 }
-+ (SCGetCoinStoreListRsp*) defaultInstance {
++ (instancetype) defaultInstance {
   return defaultSCGetCoinStoreListRspInstance;
 }
-- (SCGetCoinStoreListRsp*) defaultInstance {
+- (instancetype) defaultInstance {
   return defaultSCGetCoinStoreListRspInstance;
 }
-- (NSArray *)vCoinItemsList {
+- (NSArray<CoinStoreItemInfo*> *)vCoinItemsList {
   return vCoinItemsListArray;
 }
 - (CoinStoreItemInfo*)vCoinItemsListAtIndex:(NSUInteger)index {
@@ -3615,7 +3823,7 @@ static SCGetCoinStoreListRsp* defaultSCGetCoinStoreListRspInstance = nil;
 }
 - (void) writeDescriptionTo:(NSMutableString*) output withIndent:(NSString*) indent {
   if (self.hasEErrCode) {
-    [output appendFormat:@"%@%@: %d\n", indent, @"eErrCode", self.eErrCode];
+    [output appendFormat:@"%@%@: %@\n", indent, @"eErrCode", NSStringFromERROR_CODE_TYPE(self.eErrCode)];
   }
   [self.vCoinItemsListArray enumerateObjectsUsingBlock:^(CoinStoreItemInfo *element, NSUInteger idx, BOOL *stop) {
     [output appendFormat:@"%@%@ {\n", indent, @"vCoinItemsList"];
@@ -3624,6 +3832,17 @@ static SCGetCoinStoreListRsp* defaultSCGetCoinStoreListRspInstance = nil;
     [output appendFormat:@"%@}\n", indent];
   }];
   [self.unknownFields writeDescriptionTo:output withIndent:indent];
+}
+- (void) storeInDictionary:(NSMutableDictionary *)dictionary {
+  if (self.hasEErrCode) {
+    [dictionary setObject: @(self.eErrCode) forKey: @"eErrCode"];
+  }
+  for (CoinStoreItemInfo* element in self.vCoinItemsListArray) {
+    NSMutableDictionary *elementDictionary = [NSMutableDictionary dictionary];
+    [element storeInDictionary:elementDictionary];
+    [dictionary setObject:[NSDictionary dictionaryWithDictionary:elementDictionary] forKey:@"vCoinItemsList"];
+  }
+  [self.unknownFields storeInDictionary:dictionary];
 }
 - (BOOL) isEqual:(id)other {
   if (other == self) {
@@ -3653,26 +3872,26 @@ static SCGetCoinStoreListRsp* defaultSCGetCoinStoreListRspInstance = nil;
 @end
 
 @interface SCGetCoinStoreListRspBuilder()
-@property (strong) SCGetCoinStoreListRsp* result;
+@property (strong) SCGetCoinStoreListRsp* resultScgetCoinStoreListRsp;
 @end
 
 @implementation SCGetCoinStoreListRspBuilder
-@synthesize result;
-- (id) init {
+@synthesize resultScgetCoinStoreListRsp;
+- (instancetype) init {
   if ((self = [super init])) {
-    self.result = [[SCGetCoinStoreListRsp alloc] init];
+    self.resultScgetCoinStoreListRsp = [[SCGetCoinStoreListRsp alloc] init];
   }
   return self;
 }
 - (PBGeneratedMessage*) internalGetResult {
-  return result;
+  return resultScgetCoinStoreListRsp;
 }
 - (SCGetCoinStoreListRspBuilder*) clear {
-  self.result = [[SCGetCoinStoreListRsp alloc] init];
+  self.resultScgetCoinStoreListRsp = [[SCGetCoinStoreListRsp alloc] init];
   return self;
 }
 - (SCGetCoinStoreListRspBuilder*) clone {
-  return [SCGetCoinStoreListRsp builderWithPrototype:result];
+  return [SCGetCoinStoreListRsp builderWithPrototype:resultScgetCoinStoreListRsp];
 }
 - (SCGetCoinStoreListRsp*) defaultInstance {
   return [SCGetCoinStoreListRsp defaultInstance];
@@ -3682,8 +3901,8 @@ static SCGetCoinStoreListRsp* defaultSCGetCoinStoreListRspInstance = nil;
   return [self buildPartial];
 }
 - (SCGetCoinStoreListRsp*) buildPartial {
-  SCGetCoinStoreListRsp* returnMe = result;
-  self.result = nil;
+  SCGetCoinStoreListRsp* returnMe = resultScgetCoinStoreListRsp;
+  self.resultScgetCoinStoreListRsp = nil;
   return returnMe;
 }
 - (SCGetCoinStoreListRspBuilder*) mergeFrom:(SCGetCoinStoreListRsp*) other {
@@ -3694,10 +3913,10 @@ static SCGetCoinStoreListRsp* defaultSCGetCoinStoreListRspInstance = nil;
     [self setEErrCode:other.eErrCode];
   }
   if (other.vCoinItemsListArray.count > 0) {
-    if (result.vCoinItemsListArray == nil) {
-      result.vCoinItemsListArray = [[NSMutableArray alloc] initWithArray:other.vCoinItemsListArray];
+    if (resultScgetCoinStoreListRsp.vCoinItemsListArray == nil) {
+      resultScgetCoinStoreListRsp.vCoinItemsListArray = [[NSMutableArray alloc] initWithArray:other.vCoinItemsListArray];
     } else {
-      [result.vCoinItemsListArray addObjectsFromArray:other.vCoinItemsListArray];
+      [resultScgetCoinStoreListRsp.vCoinItemsListArray addObjectsFromArray:other.vCoinItemsListArray];
     }
   }
   [self mergeUnknownFields:other.unknownFields];
@@ -3740,40 +3959,40 @@ static SCGetCoinStoreListRsp* defaultSCGetCoinStoreListRspInstance = nil;
   }
 }
 - (BOOL) hasEErrCode {
-  return result.hasEErrCode;
+  return resultScgetCoinStoreListRsp.hasEErrCode;
 }
 - (ERROR_CODE_TYPE) eErrCode {
-  return result.eErrCode;
+  return resultScgetCoinStoreListRsp.eErrCode;
 }
 - (SCGetCoinStoreListRspBuilder*) setEErrCode:(ERROR_CODE_TYPE) value {
-  result.hasEErrCode = YES;
-  result.eErrCode = value;
+  resultScgetCoinStoreListRsp.hasEErrCode = YES;
+  resultScgetCoinStoreListRsp.eErrCode = value;
   return self;
 }
 - (SCGetCoinStoreListRspBuilder*) clearEErrCode {
-  result.hasEErrCode = NO;
-  result.eErrCode = ERROR_CODE_TYPEErrorCodeTypeSuccess;
+  resultScgetCoinStoreListRsp.hasEErrCode = NO;
+  resultScgetCoinStoreListRsp.eErrCode = ERROR_CODE_TYPEErrorCodeTypeSuccess;
   return self;
 }
-- (NSMutableArray *)vCoinItemsList {
-  return result.vCoinItemsListArray;
+- (NSMutableArray<CoinStoreItemInfo*> *)vCoinItemsList {
+  return resultScgetCoinStoreListRsp.vCoinItemsListArray;
 }
 - (CoinStoreItemInfo*)vCoinItemsListAtIndex:(NSUInteger)index {
-  return [result vCoinItemsListAtIndex:index];
+  return [resultScgetCoinStoreListRsp vCoinItemsListAtIndex:index];
 }
 - (SCGetCoinStoreListRspBuilder *)addVCoinItemsList:(CoinStoreItemInfo*)value {
-  if (result.vCoinItemsListArray == nil) {
-    result.vCoinItemsListArray = [[NSMutableArray alloc]init];
+  if (resultScgetCoinStoreListRsp.vCoinItemsListArray == nil) {
+    resultScgetCoinStoreListRsp.vCoinItemsListArray = [[NSMutableArray alloc]init];
   }
-  [result.vCoinItemsListArray addObject:value];
+  [resultScgetCoinStoreListRsp.vCoinItemsListArray addObject:value];
   return self;
 }
-- (SCGetCoinStoreListRspBuilder *)setVCoinItemsListArray:(NSArray *)array {
-  result.vCoinItemsListArray = [[NSMutableArray alloc]initWithArray:array];
+- (SCGetCoinStoreListRspBuilder *)setVCoinItemsListArray:(NSArray<CoinStoreItemInfo*> *)array {
+  resultScgetCoinStoreListRsp.vCoinItemsListArray = [[NSMutableArray alloc]initWithArray:array];
   return self;
 }
 - (SCGetCoinStoreListRspBuilder *)clearVCoinItemsList {
-  result.vCoinItemsListArray = nil;
+  resultScgetCoinStoreListRsp.vCoinItemsListArray = nil;
   return self;
 }
 @end
@@ -3788,18 +4007,18 @@ static SCGetCoinStoreListRsp* defaultSCGetCoinStoreListRspInstance = nil;
 - (BOOL) hasUuid {
   return !!hasUuid_;
 }
-- (void) setHasUuid:(BOOL) value_ {
-  hasUuid_ = !!value_;
+- (void) setHasUuid:(BOOL) _value_ {
+  hasUuid_ = !!_value_;
 }
 @synthesize uuid;
 - (BOOL) hasIGetType {
   return !!hasIGetType_;
 }
-- (void) setHasIGetType:(BOOL) value_ {
-  hasIGetType_ = !!value_;
+- (void) setHasIGetType:(BOOL) _value_ {
+  hasIGetType_ = !!_value_;
 }
 @synthesize iGetType;
-- (id) init {
+- (instancetype) init {
   if ((self = [super init])) {
     self.uuid = 0L;
     self.iGetType = 0;
@@ -3812,10 +4031,10 @@ static CSGetSellingItemList* defaultCSGetSellingItemListInstance = nil;
     defaultCSGetSellingItemListInstance = [[CSGetSellingItemList alloc] init];
   }
 }
-+ (CSGetSellingItemList*) defaultInstance {
++ (instancetype) defaultInstance {
   return defaultCSGetSellingItemListInstance;
 }
-- (CSGetSellingItemList*) defaultInstance {
+- (instancetype) defaultInstance {
   return defaultCSGetSellingItemListInstance;
 }
 - (BOOL) isInitialized {
@@ -3892,6 +4111,15 @@ static CSGetSellingItemList* defaultCSGetSellingItemListInstance = nil;
   }
   [self.unknownFields writeDescriptionTo:output withIndent:indent];
 }
+- (void) storeInDictionary:(NSMutableDictionary *)dictionary {
+  if (self.hasUuid) {
+    [dictionary setObject: [NSNumber numberWithLongLong:self.uuid] forKey: @"uuid"];
+  }
+  if (self.hasIGetType) {
+    [dictionary setObject: [NSNumber numberWithInteger:self.iGetType] forKey: @"iGetType"];
+  }
+  [self.unknownFields storeInDictionary:dictionary];
+}
 - (BOOL) isEqual:(id)other {
   if (other == self) {
     return YES;
@@ -3921,26 +4149,26 @@ static CSGetSellingItemList* defaultCSGetSellingItemListInstance = nil;
 @end
 
 @interface CSGetSellingItemListBuilder()
-@property (strong) CSGetSellingItemList* result;
+@property (strong) CSGetSellingItemList* resultCsgetSellingItemList;
 @end
 
 @implementation CSGetSellingItemListBuilder
-@synthesize result;
-- (id) init {
+@synthesize resultCsgetSellingItemList;
+- (instancetype) init {
   if ((self = [super init])) {
-    self.result = [[CSGetSellingItemList alloc] init];
+    self.resultCsgetSellingItemList = [[CSGetSellingItemList alloc] init];
   }
   return self;
 }
 - (PBGeneratedMessage*) internalGetResult {
-  return result;
+  return resultCsgetSellingItemList;
 }
 - (CSGetSellingItemListBuilder*) clear {
-  self.result = [[CSGetSellingItemList alloc] init];
+  self.resultCsgetSellingItemList = [[CSGetSellingItemList alloc] init];
   return self;
 }
 - (CSGetSellingItemListBuilder*) clone {
-  return [CSGetSellingItemList builderWithPrototype:result];
+  return [CSGetSellingItemList builderWithPrototype:resultCsgetSellingItemList];
 }
 - (CSGetSellingItemList*) defaultInstance {
   return [CSGetSellingItemList defaultInstance];
@@ -3950,8 +4178,8 @@ static CSGetSellingItemList* defaultCSGetSellingItemListInstance = nil;
   return [self buildPartial];
 }
 - (CSGetSellingItemList*) buildPartial {
-  CSGetSellingItemList* returnMe = result;
-  self.result = nil;
+  CSGetSellingItemList* returnMe = resultCsgetSellingItemList;
+  self.resultCsgetSellingItemList = nil;
   return returnMe;
 }
 - (CSGetSellingItemListBuilder*) mergeFrom:(CSGetSellingItemList*) other {
@@ -3997,35 +4225,35 @@ static CSGetSellingItemList* defaultCSGetSellingItemListInstance = nil;
   }
 }
 - (BOOL) hasUuid {
-  return result.hasUuid;
+  return resultCsgetSellingItemList.hasUuid;
 }
 - (SInt64) uuid {
-  return result.uuid;
+  return resultCsgetSellingItemList.uuid;
 }
 - (CSGetSellingItemListBuilder*) setUuid:(SInt64) value {
-  result.hasUuid = YES;
-  result.uuid = value;
+  resultCsgetSellingItemList.hasUuid = YES;
+  resultCsgetSellingItemList.uuid = value;
   return self;
 }
 - (CSGetSellingItemListBuilder*) clearUuid {
-  result.hasUuid = NO;
-  result.uuid = 0L;
+  resultCsgetSellingItemList.hasUuid = NO;
+  resultCsgetSellingItemList.uuid = 0L;
   return self;
 }
 - (BOOL) hasIGetType {
-  return result.hasIGetType;
+  return resultCsgetSellingItemList.hasIGetType;
 }
 - (SInt32) iGetType {
-  return result.iGetType;
+  return resultCsgetSellingItemList.iGetType;
 }
 - (CSGetSellingItemListBuilder*) setIGetType:(SInt32) value {
-  result.hasIGetType = YES;
-  result.iGetType = value;
+  resultCsgetSellingItemList.hasIGetType = YES;
+  resultCsgetSellingItemList.iGetType = value;
   return self;
 }
 - (CSGetSellingItemListBuilder*) clearIGetType {
-  result.hasIGetType = NO;
-  result.iGetType = 0;
+  resultCsgetSellingItemList.hasIGetType = NO;
+  resultCsgetSellingItemList.iGetType = 0;
   return self;
 }
 @end
@@ -4033,7 +4261,7 @@ static CSGetSellingItemList* defaultCSGetSellingItemListInstance = nil;
 @interface SCGetSellingItemListRsp ()
 @property ERROR_CODE_TYPE eErrCode;
 @property SInt32 iGetType;
-@property (strong) NSMutableArray * vSellingItemListArray;
+@property (strong) NSMutableArray<SellingItemInfo*> * vSellingItemListArray;
 @end
 
 @implementation SCGetSellingItemListRsp
@@ -4041,20 +4269,20 @@ static CSGetSellingItemList* defaultCSGetSellingItemListInstance = nil;
 - (BOOL) hasEErrCode {
   return !!hasEErrCode_;
 }
-- (void) setHasEErrCode:(BOOL) value_ {
-  hasEErrCode_ = !!value_;
+- (void) setHasEErrCode:(BOOL) _value_ {
+  hasEErrCode_ = !!_value_;
 }
 @synthesize eErrCode;
 - (BOOL) hasIGetType {
   return !!hasIGetType_;
 }
-- (void) setHasIGetType:(BOOL) value_ {
-  hasIGetType_ = !!value_;
+- (void) setHasIGetType:(BOOL) _value_ {
+  hasIGetType_ = !!_value_;
 }
 @synthesize iGetType;
 @synthesize vSellingItemListArray;
 @dynamic vSellingItemList;
-- (id) init {
+- (instancetype) init {
   if ((self = [super init])) {
     self.eErrCode = ERROR_CODE_TYPEErrorCodeTypeSuccess;
     self.iGetType = 0;
@@ -4067,13 +4295,13 @@ static SCGetSellingItemListRsp* defaultSCGetSellingItemListRspInstance = nil;
     defaultSCGetSellingItemListRspInstance = [[SCGetSellingItemListRsp alloc] init];
   }
 }
-+ (SCGetSellingItemListRsp*) defaultInstance {
++ (instancetype) defaultInstance {
   return defaultSCGetSellingItemListRspInstance;
 }
-- (SCGetSellingItemListRsp*) defaultInstance {
+- (instancetype) defaultInstance {
   return defaultSCGetSellingItemListRspInstance;
 }
-- (NSArray *)vSellingItemList {
+- (NSArray<SellingItemInfo*> *)vSellingItemList {
   return vSellingItemListArray;
 }
 - (SellingItemInfo*)vSellingItemListAtIndex:(NSUInteger)index {
@@ -4157,7 +4385,7 @@ static SCGetSellingItemListRsp* defaultSCGetSellingItemListRspInstance = nil;
 }
 - (void) writeDescriptionTo:(NSMutableString*) output withIndent:(NSString*) indent {
   if (self.hasEErrCode) {
-    [output appendFormat:@"%@%@: %d\n", indent, @"eErrCode", self.eErrCode];
+    [output appendFormat:@"%@%@: %@\n", indent, @"eErrCode", NSStringFromERROR_CODE_TYPE(self.eErrCode)];
   }
   if (self.hasIGetType) {
     [output appendFormat:@"%@%@: %@\n", indent, @"iGetType", [NSNumber numberWithInteger:self.iGetType]];
@@ -4169,6 +4397,20 @@ static SCGetSellingItemListRsp* defaultSCGetSellingItemListRspInstance = nil;
     [output appendFormat:@"%@}\n", indent];
   }];
   [self.unknownFields writeDescriptionTo:output withIndent:indent];
+}
+- (void) storeInDictionary:(NSMutableDictionary *)dictionary {
+  if (self.hasEErrCode) {
+    [dictionary setObject: @(self.eErrCode) forKey: @"eErrCode"];
+  }
+  if (self.hasIGetType) {
+    [dictionary setObject: [NSNumber numberWithInteger:self.iGetType] forKey: @"iGetType"];
+  }
+  for (SellingItemInfo* element in self.vSellingItemListArray) {
+    NSMutableDictionary *elementDictionary = [NSMutableDictionary dictionary];
+    [element storeInDictionary:elementDictionary];
+    [dictionary setObject:[NSDictionary dictionaryWithDictionary:elementDictionary] forKey:@"vSellingItemList"];
+  }
+  [self.unknownFields storeInDictionary:dictionary];
 }
 - (BOOL) isEqual:(id)other {
   if (other == self) {
@@ -4203,26 +4445,26 @@ static SCGetSellingItemListRsp* defaultSCGetSellingItemListRspInstance = nil;
 @end
 
 @interface SCGetSellingItemListRspBuilder()
-@property (strong) SCGetSellingItemListRsp* result;
+@property (strong) SCGetSellingItemListRsp* resultScgetSellingItemListRsp;
 @end
 
 @implementation SCGetSellingItemListRspBuilder
-@synthesize result;
-- (id) init {
+@synthesize resultScgetSellingItemListRsp;
+- (instancetype) init {
   if ((self = [super init])) {
-    self.result = [[SCGetSellingItemListRsp alloc] init];
+    self.resultScgetSellingItemListRsp = [[SCGetSellingItemListRsp alloc] init];
   }
   return self;
 }
 - (PBGeneratedMessage*) internalGetResult {
-  return result;
+  return resultScgetSellingItemListRsp;
 }
 - (SCGetSellingItemListRspBuilder*) clear {
-  self.result = [[SCGetSellingItemListRsp alloc] init];
+  self.resultScgetSellingItemListRsp = [[SCGetSellingItemListRsp alloc] init];
   return self;
 }
 - (SCGetSellingItemListRspBuilder*) clone {
-  return [SCGetSellingItemListRsp builderWithPrototype:result];
+  return [SCGetSellingItemListRsp builderWithPrototype:resultScgetSellingItemListRsp];
 }
 - (SCGetSellingItemListRsp*) defaultInstance {
   return [SCGetSellingItemListRsp defaultInstance];
@@ -4232,8 +4474,8 @@ static SCGetSellingItemListRsp* defaultSCGetSellingItemListRspInstance = nil;
   return [self buildPartial];
 }
 - (SCGetSellingItemListRsp*) buildPartial {
-  SCGetSellingItemListRsp* returnMe = result;
-  self.result = nil;
+  SCGetSellingItemListRsp* returnMe = resultScgetSellingItemListRsp;
+  self.resultScgetSellingItemListRsp = nil;
   return returnMe;
 }
 - (SCGetSellingItemListRspBuilder*) mergeFrom:(SCGetSellingItemListRsp*) other {
@@ -4247,10 +4489,10 @@ static SCGetSellingItemListRsp* defaultSCGetSellingItemListRspInstance = nil;
     [self setIGetType:other.iGetType];
   }
   if (other.vSellingItemListArray.count > 0) {
-    if (result.vSellingItemListArray == nil) {
-      result.vSellingItemListArray = [[NSMutableArray alloc] initWithArray:other.vSellingItemListArray];
+    if (resultScgetSellingItemListRsp.vSellingItemListArray == nil) {
+      resultScgetSellingItemListRsp.vSellingItemListArray = [[NSMutableArray alloc] initWithArray:other.vSellingItemListArray];
     } else {
-      [result.vSellingItemListArray addObjectsFromArray:other.vSellingItemListArray];
+      [resultScgetSellingItemListRsp.vSellingItemListArray addObjectsFromArray:other.vSellingItemListArray];
     }
   }
   [self mergeUnknownFields:other.unknownFields];
@@ -4297,56 +4539,56 @@ static SCGetSellingItemListRsp* defaultSCGetSellingItemListRspInstance = nil;
   }
 }
 - (BOOL) hasEErrCode {
-  return result.hasEErrCode;
+  return resultScgetSellingItemListRsp.hasEErrCode;
 }
 - (ERROR_CODE_TYPE) eErrCode {
-  return result.eErrCode;
+  return resultScgetSellingItemListRsp.eErrCode;
 }
 - (SCGetSellingItemListRspBuilder*) setEErrCode:(ERROR_CODE_TYPE) value {
-  result.hasEErrCode = YES;
-  result.eErrCode = value;
+  resultScgetSellingItemListRsp.hasEErrCode = YES;
+  resultScgetSellingItemListRsp.eErrCode = value;
   return self;
 }
 - (SCGetSellingItemListRspBuilder*) clearEErrCode {
-  result.hasEErrCode = NO;
-  result.eErrCode = ERROR_CODE_TYPEErrorCodeTypeSuccess;
+  resultScgetSellingItemListRsp.hasEErrCode = NO;
+  resultScgetSellingItemListRsp.eErrCode = ERROR_CODE_TYPEErrorCodeTypeSuccess;
   return self;
 }
 - (BOOL) hasIGetType {
-  return result.hasIGetType;
+  return resultScgetSellingItemListRsp.hasIGetType;
 }
 - (SInt32) iGetType {
-  return result.iGetType;
+  return resultScgetSellingItemListRsp.iGetType;
 }
 - (SCGetSellingItemListRspBuilder*) setIGetType:(SInt32) value {
-  result.hasIGetType = YES;
-  result.iGetType = value;
+  resultScgetSellingItemListRsp.hasIGetType = YES;
+  resultScgetSellingItemListRsp.iGetType = value;
   return self;
 }
 - (SCGetSellingItemListRspBuilder*) clearIGetType {
-  result.hasIGetType = NO;
-  result.iGetType = 0;
+  resultScgetSellingItemListRsp.hasIGetType = NO;
+  resultScgetSellingItemListRsp.iGetType = 0;
   return self;
 }
-- (NSMutableArray *)vSellingItemList {
-  return result.vSellingItemListArray;
+- (NSMutableArray<SellingItemInfo*> *)vSellingItemList {
+  return resultScgetSellingItemListRsp.vSellingItemListArray;
 }
 - (SellingItemInfo*)vSellingItemListAtIndex:(NSUInteger)index {
-  return [result vSellingItemListAtIndex:index];
+  return [resultScgetSellingItemListRsp vSellingItemListAtIndex:index];
 }
 - (SCGetSellingItemListRspBuilder *)addVSellingItemList:(SellingItemInfo*)value {
-  if (result.vSellingItemListArray == nil) {
-    result.vSellingItemListArray = [[NSMutableArray alloc]init];
+  if (resultScgetSellingItemListRsp.vSellingItemListArray == nil) {
+    resultScgetSellingItemListRsp.vSellingItemListArray = [[NSMutableArray alloc]init];
   }
-  [result.vSellingItemListArray addObject:value];
+  [resultScgetSellingItemListRsp.vSellingItemListArray addObject:value];
   return self;
 }
-- (SCGetSellingItemListRspBuilder *)setVSellingItemListArray:(NSArray *)array {
-  result.vSellingItemListArray = [[NSMutableArray alloc]initWithArray:array];
+- (SCGetSellingItemListRspBuilder *)setVSellingItemListArray:(NSArray<SellingItemInfo*> *)array {
+  resultScgetSellingItemListRsp.vSellingItemListArray = [[NSMutableArray alloc]initWithArray:array];
   return self;
 }
 - (SCGetSellingItemListRspBuilder *)clearVSellingItemList {
-  result.vSellingItemListArray = nil;
+  resultScgetSellingItemListRsp.vSellingItemListArray = nil;
   return self;
 }
 @end
@@ -4363,32 +4605,32 @@ static SCGetSellingItemListRsp* defaultSCGetSellingItemListRspInstance = nil;
 - (BOOL) hasUuid {
   return !!hasUuid_;
 }
-- (void) setHasUuid:(BOOL) value_ {
-  hasUuid_ = !!value_;
+- (void) setHasUuid:(BOOL) _value_ {
+  hasUuid_ = !!_value_;
 }
 @synthesize uuid;
 - (BOOL) hasLAddedUuid {
   return !!hasLAddedUuid_;
 }
-- (void) setHasLAddedUuid:(BOOL) value_ {
-  hasLAddedUuid_ = !!value_;
+- (void) setHasLAddedUuid:(BOOL) _value_ {
+  hasLAddedUuid_ = !!_value_;
 }
 @synthesize lAddedUuid;
 - (BOOL) hasLCoin {
   return !!hasLCoin_;
 }
-- (void) setHasLCoin:(BOOL) value_ {
-  hasLCoin_ = !!value_;
+- (void) setHasLCoin:(BOOL) _value_ {
+  hasLCoin_ = !!_value_;
 }
 @synthesize lCoin;
 - (BOOL) hasLPopularity {
   return !!hasLPopularity_;
 }
-- (void) setHasLPopularity:(BOOL) value_ {
-  hasLPopularity_ = !!value_;
+- (void) setHasLPopularity:(BOOL) _value_ {
+  hasLPopularity_ = !!_value_;
 }
 @synthesize lPopularity;
-- (id) init {
+- (instancetype) init {
   if ((self = [super init])) {
     self.uuid = 0L;
     self.lAddedUuid = 0L;
@@ -4403,10 +4645,10 @@ static CSAdminAddCoin* defaultCSAdminAddCoinInstance = nil;
     defaultCSAdminAddCoinInstance = [[CSAdminAddCoin alloc] init];
   }
 }
-+ (CSAdminAddCoin*) defaultInstance {
++ (instancetype) defaultInstance {
   return defaultCSAdminAddCoinInstance;
 }
-- (CSAdminAddCoin*) defaultInstance {
+- (instancetype) defaultInstance {
   return defaultCSAdminAddCoinInstance;
 }
 - (BOOL) isInitialized {
@@ -4507,6 +4749,21 @@ static CSAdminAddCoin* defaultCSAdminAddCoinInstance = nil;
   }
   [self.unknownFields writeDescriptionTo:output withIndent:indent];
 }
+- (void) storeInDictionary:(NSMutableDictionary *)dictionary {
+  if (self.hasUuid) {
+    [dictionary setObject: [NSNumber numberWithLongLong:self.uuid] forKey: @"uuid"];
+  }
+  if (self.hasLAddedUuid) {
+    [dictionary setObject: [NSNumber numberWithLongLong:self.lAddedUuid] forKey: @"lAddedUuid"];
+  }
+  if (self.hasLCoin) {
+    [dictionary setObject: [NSNumber numberWithLongLong:self.lCoin] forKey: @"lCoin"];
+  }
+  if (self.hasLPopularity) {
+    [dictionary setObject: [NSNumber numberWithLongLong:self.lPopularity] forKey: @"lPopularity"];
+  }
+  [self.unknownFields storeInDictionary:dictionary];
+}
 - (BOOL) isEqual:(id)other {
   if (other == self) {
     return YES;
@@ -4546,26 +4803,26 @@ static CSAdminAddCoin* defaultCSAdminAddCoinInstance = nil;
 @end
 
 @interface CSAdminAddCoinBuilder()
-@property (strong) CSAdminAddCoin* result;
+@property (strong) CSAdminAddCoin* resultCsadminAddCoin;
 @end
 
 @implementation CSAdminAddCoinBuilder
-@synthesize result;
-- (id) init {
+@synthesize resultCsadminAddCoin;
+- (instancetype) init {
   if ((self = [super init])) {
-    self.result = [[CSAdminAddCoin alloc] init];
+    self.resultCsadminAddCoin = [[CSAdminAddCoin alloc] init];
   }
   return self;
 }
 - (PBGeneratedMessage*) internalGetResult {
-  return result;
+  return resultCsadminAddCoin;
 }
 - (CSAdminAddCoinBuilder*) clear {
-  self.result = [[CSAdminAddCoin alloc] init];
+  self.resultCsadminAddCoin = [[CSAdminAddCoin alloc] init];
   return self;
 }
 - (CSAdminAddCoinBuilder*) clone {
-  return [CSAdminAddCoin builderWithPrototype:result];
+  return [CSAdminAddCoin builderWithPrototype:resultCsadminAddCoin];
 }
 - (CSAdminAddCoin*) defaultInstance {
   return [CSAdminAddCoin defaultInstance];
@@ -4575,8 +4832,8 @@ static CSAdminAddCoin* defaultCSAdminAddCoinInstance = nil;
   return [self buildPartial];
 }
 - (CSAdminAddCoin*) buildPartial {
-  CSAdminAddCoin* returnMe = result;
-  self.result = nil;
+  CSAdminAddCoin* returnMe = resultCsadminAddCoin;
+  self.resultCsadminAddCoin = nil;
   return returnMe;
 }
 - (CSAdminAddCoinBuilder*) mergeFrom:(CSAdminAddCoin*) other {
@@ -4636,67 +4893,67 @@ static CSAdminAddCoin* defaultCSAdminAddCoinInstance = nil;
   }
 }
 - (BOOL) hasUuid {
-  return result.hasUuid;
+  return resultCsadminAddCoin.hasUuid;
 }
 - (SInt64) uuid {
-  return result.uuid;
+  return resultCsadminAddCoin.uuid;
 }
 - (CSAdminAddCoinBuilder*) setUuid:(SInt64) value {
-  result.hasUuid = YES;
-  result.uuid = value;
+  resultCsadminAddCoin.hasUuid = YES;
+  resultCsadminAddCoin.uuid = value;
   return self;
 }
 - (CSAdminAddCoinBuilder*) clearUuid {
-  result.hasUuid = NO;
-  result.uuid = 0L;
+  resultCsadminAddCoin.hasUuid = NO;
+  resultCsadminAddCoin.uuid = 0L;
   return self;
 }
 - (BOOL) hasLAddedUuid {
-  return result.hasLAddedUuid;
+  return resultCsadminAddCoin.hasLAddedUuid;
 }
 - (SInt64) lAddedUuid {
-  return result.lAddedUuid;
+  return resultCsadminAddCoin.lAddedUuid;
 }
 - (CSAdminAddCoinBuilder*) setLAddedUuid:(SInt64) value {
-  result.hasLAddedUuid = YES;
-  result.lAddedUuid = value;
+  resultCsadminAddCoin.hasLAddedUuid = YES;
+  resultCsadminAddCoin.lAddedUuid = value;
   return self;
 }
 - (CSAdminAddCoinBuilder*) clearLAddedUuid {
-  result.hasLAddedUuid = NO;
-  result.lAddedUuid = 0L;
+  resultCsadminAddCoin.hasLAddedUuid = NO;
+  resultCsadminAddCoin.lAddedUuid = 0L;
   return self;
 }
 - (BOOL) hasLCoin {
-  return result.hasLCoin;
+  return resultCsadminAddCoin.hasLCoin;
 }
 - (SInt64) lCoin {
-  return result.lCoin;
+  return resultCsadminAddCoin.lCoin;
 }
 - (CSAdminAddCoinBuilder*) setLCoin:(SInt64) value {
-  result.hasLCoin = YES;
-  result.lCoin = value;
+  resultCsadminAddCoin.hasLCoin = YES;
+  resultCsadminAddCoin.lCoin = value;
   return self;
 }
 - (CSAdminAddCoinBuilder*) clearLCoin {
-  result.hasLCoin = NO;
-  result.lCoin = 0L;
+  resultCsadminAddCoin.hasLCoin = NO;
+  resultCsadminAddCoin.lCoin = 0L;
   return self;
 }
 - (BOOL) hasLPopularity {
-  return result.hasLPopularity;
+  return resultCsadminAddCoin.hasLPopularity;
 }
 - (SInt64) lPopularity {
-  return result.lPopularity;
+  return resultCsadminAddCoin.lPopularity;
 }
 - (CSAdminAddCoinBuilder*) setLPopularity:(SInt64) value {
-  result.hasLPopularity = YES;
-  result.lPopularity = value;
+  resultCsadminAddCoin.hasLPopularity = YES;
+  resultCsadminAddCoin.lPopularity = value;
   return self;
 }
 - (CSAdminAddCoinBuilder*) clearLPopularity {
-  result.hasLPopularity = NO;
-  result.lPopularity = 0L;
+  resultCsadminAddCoin.hasLPopularity = NO;
+  resultCsadminAddCoin.lPopularity = 0L;
   return self;
 }
 @end
@@ -4710,11 +4967,11 @@ static CSAdminAddCoin* defaultCSAdminAddCoinInstance = nil;
 - (BOOL) hasEErrCode {
   return !!hasEErrCode_;
 }
-- (void) setHasEErrCode:(BOOL) value_ {
-  hasEErrCode_ = !!value_;
+- (void) setHasEErrCode:(BOOL) _value_ {
+  hasEErrCode_ = !!_value_;
 }
 @synthesize eErrCode;
-- (id) init {
+- (instancetype) init {
   if ((self = [super init])) {
     self.eErrCode = ERROR_CODE_TYPEErrorCodeTypeSuccess;
   }
@@ -4726,10 +4983,10 @@ static SCAdminAddCoinRsp* defaultSCAdminAddCoinRspInstance = nil;
     defaultSCAdminAddCoinRspInstance = [[SCAdminAddCoinRsp alloc] init];
   }
 }
-+ (SCAdminAddCoinRsp*) defaultInstance {
++ (instancetype) defaultInstance {
   return defaultSCAdminAddCoinRspInstance;
 }
-- (SCAdminAddCoinRsp*) defaultInstance {
+- (instancetype) defaultInstance {
   return defaultSCAdminAddCoinRspInstance;
 }
 - (BOOL) isInitialized {
@@ -4790,9 +5047,15 @@ static SCAdminAddCoinRsp* defaultSCAdminAddCoinRspInstance = nil;
 }
 - (void) writeDescriptionTo:(NSMutableString*) output withIndent:(NSString*) indent {
   if (self.hasEErrCode) {
-    [output appendFormat:@"%@%@: %d\n", indent, @"eErrCode", self.eErrCode];
+    [output appendFormat:@"%@%@: %@\n", indent, @"eErrCode", NSStringFromERROR_CODE_TYPE(self.eErrCode)];
   }
   [self.unknownFields writeDescriptionTo:output withIndent:indent];
+}
+- (void) storeInDictionary:(NSMutableDictionary *)dictionary {
+  if (self.hasEErrCode) {
+    [dictionary setObject: @(self.eErrCode) forKey: @"eErrCode"];
+  }
+  [self.unknownFields storeInDictionary:dictionary];
 }
 - (BOOL) isEqual:(id)other {
   if (other == self) {
@@ -4818,26 +5081,26 @@ static SCAdminAddCoinRsp* defaultSCAdminAddCoinRspInstance = nil;
 @end
 
 @interface SCAdminAddCoinRspBuilder()
-@property (strong) SCAdminAddCoinRsp* result;
+@property (strong) SCAdminAddCoinRsp* resultScadminAddCoinRsp;
 @end
 
 @implementation SCAdminAddCoinRspBuilder
-@synthesize result;
-- (id) init {
+@synthesize resultScadminAddCoinRsp;
+- (instancetype) init {
   if ((self = [super init])) {
-    self.result = [[SCAdminAddCoinRsp alloc] init];
+    self.resultScadminAddCoinRsp = [[SCAdminAddCoinRsp alloc] init];
   }
   return self;
 }
 - (PBGeneratedMessage*) internalGetResult {
-  return result;
+  return resultScadminAddCoinRsp;
 }
 - (SCAdminAddCoinRspBuilder*) clear {
-  self.result = [[SCAdminAddCoinRsp alloc] init];
+  self.resultScadminAddCoinRsp = [[SCAdminAddCoinRsp alloc] init];
   return self;
 }
 - (SCAdminAddCoinRspBuilder*) clone {
-  return [SCAdminAddCoinRsp builderWithPrototype:result];
+  return [SCAdminAddCoinRsp builderWithPrototype:resultScadminAddCoinRsp];
 }
 - (SCAdminAddCoinRsp*) defaultInstance {
   return [SCAdminAddCoinRsp defaultInstance];
@@ -4847,8 +5110,8 @@ static SCAdminAddCoinRsp* defaultSCAdminAddCoinRspInstance = nil;
   return [self buildPartial];
 }
 - (SCAdminAddCoinRsp*) buildPartial {
-  SCAdminAddCoinRsp* returnMe = result;
-  self.result = nil;
+  SCAdminAddCoinRsp* returnMe = resultScadminAddCoinRsp;
+  self.resultScadminAddCoinRsp = nil;
   return returnMe;
 }
 - (SCAdminAddCoinRspBuilder*) mergeFrom:(SCAdminAddCoinRsp*) other {
@@ -4892,19 +5155,19 @@ static SCAdminAddCoinRsp* defaultSCAdminAddCoinRspInstance = nil;
   }
 }
 - (BOOL) hasEErrCode {
-  return result.hasEErrCode;
+  return resultScadminAddCoinRsp.hasEErrCode;
 }
 - (ERROR_CODE_TYPE) eErrCode {
-  return result.eErrCode;
+  return resultScadminAddCoinRsp.eErrCode;
 }
 - (SCAdminAddCoinRspBuilder*) setEErrCode:(ERROR_CODE_TYPE) value {
-  result.hasEErrCode = YES;
-  result.eErrCode = value;
+  resultScadminAddCoinRsp.hasEErrCode = YES;
+  resultScadminAddCoinRsp.eErrCode = value;
   return self;
 }
 - (SCAdminAddCoinRspBuilder*) clearEErrCode {
-  result.hasEErrCode = NO;
-  result.eErrCode = ERROR_CODE_TYPEErrorCodeTypeSuccess;
+  resultScadminAddCoinRsp.hasEErrCode = NO;
+  resultScadminAddCoinRsp.eErrCode = ERROR_CODE_TYPEErrorCodeTypeSuccess;
   return self;
 }
 @end
@@ -4920,25 +5183,25 @@ static SCAdminAddCoinRsp* defaultSCAdminAddCoinRspInstance = nil;
 - (BOOL) hasUuid {
   return !!hasUuid_;
 }
-- (void) setHasUuid:(BOOL) value_ {
-  hasUuid_ = !!value_;
+- (void) setHasUuid:(BOOL) _value_ {
+  hasUuid_ = !!_value_;
 }
 @synthesize uuid;
 - (BOOL) hasLClubId {
   return !!hasLClubId_;
 }
-- (void) setHasLClubId:(BOOL) value_ {
-  hasLClubId_ = !!value_;
+- (void) setHasLClubId:(BOOL) _value_ {
+  hasLClubId_ = !!_value_;
 }
 @synthesize lClubId;
 - (BOOL) hasLFund {
   return !!hasLFund_;
 }
-- (void) setHasLFund:(BOOL) value_ {
-  hasLFund_ = !!value_;
+- (void) setHasLFund:(BOOL) _value_ {
+  hasLFund_ = !!_value_;
 }
 @synthesize lFund;
-- (id) init {
+- (instancetype) init {
   if ((self = [super init])) {
     self.uuid = 0L;
     self.lClubId = 0L;
@@ -4952,10 +5215,10 @@ static CSAdminAddClubFund* defaultCSAdminAddClubFundInstance = nil;
     defaultCSAdminAddClubFundInstance = [[CSAdminAddClubFund alloc] init];
   }
 }
-+ (CSAdminAddClubFund*) defaultInstance {
++ (instancetype) defaultInstance {
   return defaultCSAdminAddClubFundInstance;
 }
-- (CSAdminAddClubFund*) defaultInstance {
+- (instancetype) defaultInstance {
   return defaultCSAdminAddClubFundInstance;
 }
 - (BOOL) isInitialized {
@@ -5044,6 +5307,18 @@ static CSAdminAddClubFund* defaultCSAdminAddClubFundInstance = nil;
   }
   [self.unknownFields writeDescriptionTo:output withIndent:indent];
 }
+- (void) storeInDictionary:(NSMutableDictionary *)dictionary {
+  if (self.hasUuid) {
+    [dictionary setObject: [NSNumber numberWithLongLong:self.uuid] forKey: @"uuid"];
+  }
+  if (self.hasLClubId) {
+    [dictionary setObject: [NSNumber numberWithLongLong:self.lClubId] forKey: @"lClubId"];
+  }
+  if (self.hasLFund) {
+    [dictionary setObject: [NSNumber numberWithLongLong:self.lFund] forKey: @"lFund"];
+  }
+  [self.unknownFields storeInDictionary:dictionary];
+}
 - (BOOL) isEqual:(id)other {
   if (other == self) {
     return YES;
@@ -5078,26 +5353,26 @@ static CSAdminAddClubFund* defaultCSAdminAddClubFundInstance = nil;
 @end
 
 @interface CSAdminAddClubFundBuilder()
-@property (strong) CSAdminAddClubFund* result;
+@property (strong) CSAdminAddClubFund* resultCsadminAddClubFund;
 @end
 
 @implementation CSAdminAddClubFundBuilder
-@synthesize result;
-- (id) init {
+@synthesize resultCsadminAddClubFund;
+- (instancetype) init {
   if ((self = [super init])) {
-    self.result = [[CSAdminAddClubFund alloc] init];
+    self.resultCsadminAddClubFund = [[CSAdminAddClubFund alloc] init];
   }
   return self;
 }
 - (PBGeneratedMessage*) internalGetResult {
-  return result;
+  return resultCsadminAddClubFund;
 }
 - (CSAdminAddClubFundBuilder*) clear {
-  self.result = [[CSAdminAddClubFund alloc] init];
+  self.resultCsadminAddClubFund = [[CSAdminAddClubFund alloc] init];
   return self;
 }
 - (CSAdminAddClubFundBuilder*) clone {
-  return [CSAdminAddClubFund builderWithPrototype:result];
+  return [CSAdminAddClubFund builderWithPrototype:resultCsadminAddClubFund];
 }
 - (CSAdminAddClubFund*) defaultInstance {
   return [CSAdminAddClubFund defaultInstance];
@@ -5107,8 +5382,8 @@ static CSAdminAddClubFund* defaultCSAdminAddClubFundInstance = nil;
   return [self buildPartial];
 }
 - (CSAdminAddClubFund*) buildPartial {
-  CSAdminAddClubFund* returnMe = result;
-  self.result = nil;
+  CSAdminAddClubFund* returnMe = resultCsadminAddClubFund;
+  self.resultCsadminAddClubFund = nil;
   return returnMe;
 }
 - (CSAdminAddClubFundBuilder*) mergeFrom:(CSAdminAddClubFund*) other {
@@ -5161,51 +5436,51 @@ static CSAdminAddClubFund* defaultCSAdminAddClubFundInstance = nil;
   }
 }
 - (BOOL) hasUuid {
-  return result.hasUuid;
+  return resultCsadminAddClubFund.hasUuid;
 }
 - (SInt64) uuid {
-  return result.uuid;
+  return resultCsadminAddClubFund.uuid;
 }
 - (CSAdminAddClubFundBuilder*) setUuid:(SInt64) value {
-  result.hasUuid = YES;
-  result.uuid = value;
+  resultCsadminAddClubFund.hasUuid = YES;
+  resultCsadminAddClubFund.uuid = value;
   return self;
 }
 - (CSAdminAddClubFundBuilder*) clearUuid {
-  result.hasUuid = NO;
-  result.uuid = 0L;
+  resultCsadminAddClubFund.hasUuid = NO;
+  resultCsadminAddClubFund.uuid = 0L;
   return self;
 }
 - (BOOL) hasLClubId {
-  return result.hasLClubId;
+  return resultCsadminAddClubFund.hasLClubId;
 }
 - (SInt64) lClubId {
-  return result.lClubId;
+  return resultCsadminAddClubFund.lClubId;
 }
 - (CSAdminAddClubFundBuilder*) setLClubId:(SInt64) value {
-  result.hasLClubId = YES;
-  result.lClubId = value;
+  resultCsadminAddClubFund.hasLClubId = YES;
+  resultCsadminAddClubFund.lClubId = value;
   return self;
 }
 - (CSAdminAddClubFundBuilder*) clearLClubId {
-  result.hasLClubId = NO;
-  result.lClubId = 0L;
+  resultCsadminAddClubFund.hasLClubId = NO;
+  resultCsadminAddClubFund.lClubId = 0L;
   return self;
 }
 - (BOOL) hasLFund {
-  return result.hasLFund;
+  return resultCsadminAddClubFund.hasLFund;
 }
 - (SInt64) lFund {
-  return result.lFund;
+  return resultCsadminAddClubFund.lFund;
 }
 - (CSAdminAddClubFundBuilder*) setLFund:(SInt64) value {
-  result.hasLFund = YES;
-  result.lFund = value;
+  resultCsadminAddClubFund.hasLFund = YES;
+  resultCsadminAddClubFund.lFund = value;
   return self;
 }
 - (CSAdminAddClubFundBuilder*) clearLFund {
-  result.hasLFund = NO;
-  result.lFund = 0L;
+  resultCsadminAddClubFund.hasLFund = NO;
+  resultCsadminAddClubFund.lFund = 0L;
   return self;
 }
 @end
@@ -5220,18 +5495,18 @@ static CSAdminAddClubFund* defaultCSAdminAddClubFundInstance = nil;
 - (BOOL) hasEErrCode {
   return !!hasEErrCode_;
 }
-- (void) setHasEErrCode:(BOOL) value_ {
-  hasEErrCode_ = !!value_;
+- (void) setHasEErrCode:(BOOL) _value_ {
+  hasEErrCode_ = !!_value_;
 }
 @synthesize eErrCode;
 - (BOOL) hasStClubBaseInfo {
   return !!hasStClubBaseInfo_;
 }
-- (void) setHasStClubBaseInfo:(BOOL) value_ {
-  hasStClubBaseInfo_ = !!value_;
+- (void) setHasStClubBaseInfo:(BOOL) _value_ {
+  hasStClubBaseInfo_ = !!_value_;
 }
 @synthesize stClubBaseInfo;
-- (id) init {
+- (instancetype) init {
   if ((self = [super init])) {
     self.eErrCode = ERROR_CODE_TYPEErrorCodeTypeSuccess;
     self.stClubBaseInfo = [ClubBaseInfo defaultInstance];
@@ -5244,10 +5519,10 @@ static SCAdminAddClubFundRsp* defaultSCAdminAddClubFundRspInstance = nil;
     defaultSCAdminAddClubFundRspInstance = [[SCAdminAddClubFundRsp alloc] init];
   }
 }
-+ (SCAdminAddClubFundRsp*) defaultInstance {
++ (instancetype) defaultInstance {
   return defaultSCAdminAddClubFundRspInstance;
 }
-- (SCAdminAddClubFundRsp*) defaultInstance {
+- (instancetype) defaultInstance {
   return defaultSCAdminAddClubFundRspInstance;
 }
 - (BOOL) isInitialized {
@@ -5319,7 +5594,7 @@ static SCAdminAddClubFundRsp* defaultSCAdminAddClubFundRspInstance = nil;
 }
 - (void) writeDescriptionTo:(NSMutableString*) output withIndent:(NSString*) indent {
   if (self.hasEErrCode) {
-    [output appendFormat:@"%@%@: %d\n", indent, @"eErrCode", self.eErrCode];
+    [output appendFormat:@"%@%@: %@\n", indent, @"eErrCode", NSStringFromERROR_CODE_TYPE(self.eErrCode)];
   }
   if (self.hasStClubBaseInfo) {
     [output appendFormat:@"%@%@ {\n", indent, @"stClubBaseInfo"];
@@ -5328,6 +5603,17 @@ static SCAdminAddClubFundRsp* defaultSCAdminAddClubFundRspInstance = nil;
     [output appendFormat:@"%@}\n", indent];
   }
   [self.unknownFields writeDescriptionTo:output withIndent:indent];
+}
+- (void) storeInDictionary:(NSMutableDictionary *)dictionary {
+  if (self.hasEErrCode) {
+    [dictionary setObject: @(self.eErrCode) forKey: @"eErrCode"];
+  }
+  if (self.hasStClubBaseInfo) {
+   NSMutableDictionary *messageDictionary = [NSMutableDictionary dictionary]; 
+   [self.stClubBaseInfo storeInDictionary:messageDictionary];
+   [dictionary setObject:[NSDictionary dictionaryWithDictionary:messageDictionary] forKey:@"stClubBaseInfo"];
+  }
+  [self.unknownFields storeInDictionary:dictionary];
 }
 - (BOOL) isEqual:(id)other {
   if (other == self) {
@@ -5358,26 +5644,26 @@ static SCAdminAddClubFundRsp* defaultSCAdminAddClubFundRspInstance = nil;
 @end
 
 @interface SCAdminAddClubFundRspBuilder()
-@property (strong) SCAdminAddClubFundRsp* result;
+@property (strong) SCAdminAddClubFundRsp* resultScadminAddClubFundRsp;
 @end
 
 @implementation SCAdminAddClubFundRspBuilder
-@synthesize result;
-- (id) init {
+@synthesize resultScadminAddClubFundRsp;
+- (instancetype) init {
   if ((self = [super init])) {
-    self.result = [[SCAdminAddClubFundRsp alloc] init];
+    self.resultScadminAddClubFundRsp = [[SCAdminAddClubFundRsp alloc] init];
   }
   return self;
 }
 - (PBGeneratedMessage*) internalGetResult {
-  return result;
+  return resultScadminAddClubFundRsp;
 }
 - (SCAdminAddClubFundRspBuilder*) clear {
-  self.result = [[SCAdminAddClubFundRsp alloc] init];
+  self.resultScadminAddClubFundRsp = [[SCAdminAddClubFundRsp alloc] init];
   return self;
 }
 - (SCAdminAddClubFundRspBuilder*) clone {
-  return [SCAdminAddClubFundRsp builderWithPrototype:result];
+  return [SCAdminAddClubFundRsp builderWithPrototype:resultScadminAddClubFundRsp];
 }
 - (SCAdminAddClubFundRsp*) defaultInstance {
   return [SCAdminAddClubFundRsp defaultInstance];
@@ -5387,8 +5673,8 @@ static SCAdminAddClubFundRsp* defaultSCAdminAddClubFundRspInstance = nil;
   return [self buildPartial];
 }
 - (SCAdminAddClubFundRsp*) buildPartial {
-  SCAdminAddClubFundRsp* returnMe = result;
-  self.result = nil;
+  SCAdminAddClubFundRsp* returnMe = resultScadminAddClubFundRsp;
+  self.resultScadminAddClubFundRsp = nil;
   return returnMe;
 }
 - (SCAdminAddClubFundRspBuilder*) mergeFrom:(SCAdminAddClubFundRsp*) other {
@@ -5444,49 +5730,49 @@ static SCAdminAddClubFundRsp* defaultSCAdminAddClubFundRspInstance = nil;
   }
 }
 - (BOOL) hasEErrCode {
-  return result.hasEErrCode;
+  return resultScadminAddClubFundRsp.hasEErrCode;
 }
 - (ERROR_CODE_TYPE) eErrCode {
-  return result.eErrCode;
+  return resultScadminAddClubFundRsp.eErrCode;
 }
 - (SCAdminAddClubFundRspBuilder*) setEErrCode:(ERROR_CODE_TYPE) value {
-  result.hasEErrCode = YES;
-  result.eErrCode = value;
+  resultScadminAddClubFundRsp.hasEErrCode = YES;
+  resultScadminAddClubFundRsp.eErrCode = value;
   return self;
 }
 - (SCAdminAddClubFundRspBuilder*) clearEErrCode {
-  result.hasEErrCode = NO;
-  result.eErrCode = ERROR_CODE_TYPEErrorCodeTypeSuccess;
+  resultScadminAddClubFundRsp.hasEErrCode = NO;
+  resultScadminAddClubFundRsp.eErrCode = ERROR_CODE_TYPEErrorCodeTypeSuccess;
   return self;
 }
 - (BOOL) hasStClubBaseInfo {
-  return result.hasStClubBaseInfo;
+  return resultScadminAddClubFundRsp.hasStClubBaseInfo;
 }
 - (ClubBaseInfo*) stClubBaseInfo {
-  return result.stClubBaseInfo;
+  return resultScadminAddClubFundRsp.stClubBaseInfo;
 }
 - (SCAdminAddClubFundRspBuilder*) setStClubBaseInfo:(ClubBaseInfo*) value {
-  result.hasStClubBaseInfo = YES;
-  result.stClubBaseInfo = value;
+  resultScadminAddClubFundRsp.hasStClubBaseInfo = YES;
+  resultScadminAddClubFundRsp.stClubBaseInfo = value;
   return self;
 }
 - (SCAdminAddClubFundRspBuilder*) setStClubBaseInfoBuilder:(ClubBaseInfoBuilder*) builderForValue {
   return [self setStClubBaseInfo:[builderForValue build]];
 }
 - (SCAdminAddClubFundRspBuilder*) mergeStClubBaseInfo:(ClubBaseInfo*) value {
-  if (result.hasStClubBaseInfo &&
-      result.stClubBaseInfo != [ClubBaseInfo defaultInstance]) {
-    result.stClubBaseInfo =
-      [[[ClubBaseInfo builderWithPrototype:result.stClubBaseInfo] mergeFrom:value] buildPartial];
+  if (resultScadminAddClubFundRsp.hasStClubBaseInfo &&
+      resultScadminAddClubFundRsp.stClubBaseInfo != [ClubBaseInfo defaultInstance]) {
+    resultScadminAddClubFundRsp.stClubBaseInfo =
+      [[[ClubBaseInfo builderWithPrototype:resultScadminAddClubFundRsp.stClubBaseInfo] mergeFrom:value] buildPartial];
   } else {
-    result.stClubBaseInfo = value;
+    resultScadminAddClubFundRsp.stClubBaseInfo = value;
   }
-  result.hasStClubBaseInfo = YES;
+  resultScadminAddClubFundRsp.hasStClubBaseInfo = YES;
   return self;
 }
 - (SCAdminAddClubFundRspBuilder*) clearStClubBaseInfo {
-  result.hasStClubBaseInfo = NO;
-  result.stClubBaseInfo = [ClubBaseInfo defaultInstance];
+  resultScadminAddClubFundRsp.hasStClubBaseInfo = NO;
+  resultScadminAddClubFundRsp.stClubBaseInfo = [ClubBaseInfo defaultInstance];
   return self;
 }
 @end
@@ -5503,32 +5789,32 @@ static SCAdminAddClubFundRsp* defaultSCAdminAddClubFundRspInstance = nil;
 - (BOOL) hasLPrepayId {
   return !!hasLPrepayId_;
 }
-- (void) setHasLPrepayId:(BOOL) value_ {
-  hasLPrepayId_ = !!value_;
+- (void) setHasLPrepayId:(BOOL) _value_ {
+  hasLPrepayId_ = !!_value_;
 }
 @synthesize lPrepayId;
 - (BOOL) hasSNonceStr {
   return !!hasSNonceStr_;
 }
-- (void) setHasSNonceStr:(BOOL) value_ {
-  hasSNonceStr_ = !!value_;
+- (void) setHasSNonceStr:(BOOL) _value_ {
+  hasSNonceStr_ = !!_value_;
 }
 @synthesize sNonceStr;
 - (BOOL) hasLTimeStamp {
   return !!hasLTimeStamp_;
 }
-- (void) setHasLTimeStamp:(BOOL) value_ {
-  hasLTimeStamp_ = !!value_;
+- (void) setHasLTimeStamp:(BOOL) _value_ {
+  hasLTimeStamp_ = !!_value_;
 }
 @synthesize lTimeStamp;
 - (BOOL) hasSSign {
   return !!hasSSign_;
 }
-- (void) setHasSSign:(BOOL) value_ {
-  hasSSign_ = !!value_;
+- (void) setHasSSign:(BOOL) _value_ {
+  hasSSign_ = !!_value_;
 }
 @synthesize sSign;
-- (id) init {
+- (instancetype) init {
   if ((self = [super init])) {
     self.lPrepayId = @"";
     self.sNonceStr = @"";
@@ -5543,10 +5829,10 @@ static WXOrderInfo* defaultWXOrderInfoInstance = nil;
     defaultWXOrderInfoInstance = [[WXOrderInfo alloc] init];
   }
 }
-+ (WXOrderInfo*) defaultInstance {
++ (instancetype) defaultInstance {
   return defaultWXOrderInfoInstance;
 }
-- (WXOrderInfo*) defaultInstance {
+- (instancetype) defaultInstance {
   return defaultWXOrderInfoInstance;
 }
 - (BOOL) isInitialized {
@@ -5638,6 +5924,21 @@ static WXOrderInfo* defaultWXOrderInfoInstance = nil;
   }
   [self.unknownFields writeDescriptionTo:output withIndent:indent];
 }
+- (void) storeInDictionary:(NSMutableDictionary *)dictionary {
+  if (self.hasLPrepayId) {
+    [dictionary setObject: self.lPrepayId forKey: @"lPrepayId"];
+  }
+  if (self.hasSNonceStr) {
+    [dictionary setObject: self.sNonceStr forKey: @"sNonceStr"];
+  }
+  if (self.hasLTimeStamp) {
+    [dictionary setObject: [NSNumber numberWithLongLong:self.lTimeStamp] forKey: @"lTimeStamp"];
+  }
+  if (self.hasSSign) {
+    [dictionary setObject: self.sSign forKey: @"sSign"];
+  }
+  [self.unknownFields storeInDictionary:dictionary];
+}
 - (BOOL) isEqual:(id)other {
   if (other == self) {
     return YES;
@@ -5677,26 +5978,26 @@ static WXOrderInfo* defaultWXOrderInfoInstance = nil;
 @end
 
 @interface WXOrderInfoBuilder()
-@property (strong) WXOrderInfo* result;
+@property (strong) WXOrderInfo* resultWxorderInfo;
 @end
 
 @implementation WXOrderInfoBuilder
-@synthesize result;
-- (id) init {
+@synthesize resultWxorderInfo;
+- (instancetype) init {
   if ((self = [super init])) {
-    self.result = [[WXOrderInfo alloc] init];
+    self.resultWxorderInfo = [[WXOrderInfo alloc] init];
   }
   return self;
 }
 - (PBGeneratedMessage*) internalGetResult {
-  return result;
+  return resultWxorderInfo;
 }
 - (WXOrderInfoBuilder*) clear {
-  self.result = [[WXOrderInfo alloc] init];
+  self.resultWxorderInfo = [[WXOrderInfo alloc] init];
   return self;
 }
 - (WXOrderInfoBuilder*) clone {
-  return [WXOrderInfo builderWithPrototype:result];
+  return [WXOrderInfo builderWithPrototype:resultWxorderInfo];
 }
 - (WXOrderInfo*) defaultInstance {
   return [WXOrderInfo defaultInstance];
@@ -5706,8 +6007,8 @@ static WXOrderInfo* defaultWXOrderInfoInstance = nil;
   return [self buildPartial];
 }
 - (WXOrderInfo*) buildPartial {
-  WXOrderInfo* returnMe = result;
-  self.result = nil;
+  WXOrderInfo* returnMe = resultWxorderInfo;
+  self.resultWxorderInfo = nil;
   return returnMe;
 }
 - (WXOrderInfoBuilder*) mergeFrom:(WXOrderInfo*) other {
@@ -5767,67 +6068,67 @@ static WXOrderInfo* defaultWXOrderInfoInstance = nil;
   }
 }
 - (BOOL) hasLPrepayId {
-  return result.hasLPrepayId;
+  return resultWxorderInfo.hasLPrepayId;
 }
 - (NSString*) lPrepayId {
-  return result.lPrepayId;
+  return resultWxorderInfo.lPrepayId;
 }
 - (WXOrderInfoBuilder*) setLPrepayId:(NSString*) value {
-  result.hasLPrepayId = YES;
-  result.lPrepayId = value;
+  resultWxorderInfo.hasLPrepayId = YES;
+  resultWxorderInfo.lPrepayId = value;
   return self;
 }
 - (WXOrderInfoBuilder*) clearLPrepayId {
-  result.hasLPrepayId = NO;
-  result.lPrepayId = @"";
+  resultWxorderInfo.hasLPrepayId = NO;
+  resultWxorderInfo.lPrepayId = @"";
   return self;
 }
 - (BOOL) hasSNonceStr {
-  return result.hasSNonceStr;
+  return resultWxorderInfo.hasSNonceStr;
 }
 - (NSString*) sNonceStr {
-  return result.sNonceStr;
+  return resultWxorderInfo.sNonceStr;
 }
 - (WXOrderInfoBuilder*) setSNonceStr:(NSString*) value {
-  result.hasSNonceStr = YES;
-  result.sNonceStr = value;
+  resultWxorderInfo.hasSNonceStr = YES;
+  resultWxorderInfo.sNonceStr = value;
   return self;
 }
 - (WXOrderInfoBuilder*) clearSNonceStr {
-  result.hasSNonceStr = NO;
-  result.sNonceStr = @"";
+  resultWxorderInfo.hasSNonceStr = NO;
+  resultWxorderInfo.sNonceStr = @"";
   return self;
 }
 - (BOOL) hasLTimeStamp {
-  return result.hasLTimeStamp;
+  return resultWxorderInfo.hasLTimeStamp;
 }
 - (SInt64) lTimeStamp {
-  return result.lTimeStamp;
+  return resultWxorderInfo.lTimeStamp;
 }
 - (WXOrderInfoBuilder*) setLTimeStamp:(SInt64) value {
-  result.hasLTimeStamp = YES;
-  result.lTimeStamp = value;
+  resultWxorderInfo.hasLTimeStamp = YES;
+  resultWxorderInfo.lTimeStamp = value;
   return self;
 }
 - (WXOrderInfoBuilder*) clearLTimeStamp {
-  result.hasLTimeStamp = NO;
-  result.lTimeStamp = 0L;
+  resultWxorderInfo.hasLTimeStamp = NO;
+  resultWxorderInfo.lTimeStamp = 0L;
   return self;
 }
 - (BOOL) hasSSign {
-  return result.hasSSign;
+  return resultWxorderInfo.hasSSign;
 }
 - (NSString*) sSign {
-  return result.sSign;
+  return resultWxorderInfo.sSign;
 }
 - (WXOrderInfoBuilder*) setSSign:(NSString*) value {
-  result.hasSSign = YES;
-  result.sSign = value;
+  resultWxorderInfo.hasSSign = YES;
+  resultWxorderInfo.sSign = value;
   return self;
 }
 - (WXOrderInfoBuilder*) clearSSign {
-  result.hasSSign = NO;
-  result.sSign = @"";
+  resultWxorderInfo.hasSSign = NO;
+  resultWxorderInfo.sSign = @"";
   return self;
 }
 @end
@@ -5847,53 +6148,53 @@ static WXOrderInfo* defaultWXOrderInfoInstance = nil;
 - (BOOL) hasLOrderId {
   return !!hasLOrderId_;
 }
-- (void) setHasLOrderId:(BOOL) value_ {
-  hasLOrderId_ = !!value_;
+- (void) setHasLOrderId:(BOOL) _value_ {
+  hasLOrderId_ = !!_value_;
 }
 @synthesize lOrderId;
 - (BOOL) hasICoinStoreItemId {
   return !!hasICoinStoreItemId_;
 }
-- (void) setHasICoinStoreItemId:(BOOL) value_ {
-  hasICoinStoreItemId_ = !!value_;
+- (void) setHasICoinStoreItemId:(BOOL) _value_ {
+  hasICoinStoreItemId_ = !!_value_;
 }
 @synthesize iCoinStoreItemId;
 - (BOOL) hasLOrderTime {
   return !!hasLOrderTime_;
 }
-- (void) setHasLOrderTime:(BOOL) value_ {
-  hasLOrderTime_ = !!value_;
+- (void) setHasLOrderTime:(BOOL) _value_ {
+  hasLOrderTime_ = !!_value_;
 }
 @synthesize lOrderTime;
 - (BOOL) hasEOrderType {
   return !!hasEOrderType_;
 }
-- (void) setHasEOrderType:(BOOL) value_ {
-  hasEOrderType_ = !!value_;
+- (void) setHasEOrderType:(BOOL) _value_ {
+  hasEOrderType_ = !!_value_;
 }
 @synthesize eOrderType;
 - (BOOL) hasEPaymentType {
   return !!hasEPaymentType_;
 }
-- (void) setHasEPaymentType:(BOOL) value_ {
-  hasEPaymentType_ = !!value_;
+- (void) setHasEPaymentType:(BOOL) _value_ {
+  hasEPaymentType_ = !!_value_;
 }
 @synthesize ePaymentType;
 - (BOOL) hasStWxorderInfo {
   return !!hasStWxorderInfo_;
 }
-- (void) setHasStWxorderInfo:(BOOL) value_ {
-  hasStWxorderInfo_ = !!value_;
+- (void) setHasStWxorderInfo:(BOOL) _value_ {
+  hasStWxorderInfo_ = !!_value_;
 }
 @synthesize stWxorderInfo;
 - (BOOL) hasSOrderId {
   return !!hasSOrderId_;
 }
-- (void) setHasSOrderId:(BOOL) value_ {
-  hasSOrderId_ = !!value_;
+- (void) setHasSOrderId:(BOOL) _value_ {
+  hasSOrderId_ = !!_value_;
 }
 @synthesize sOrderId;
-- (id) init {
+- (instancetype) init {
   if ((self = [super init])) {
     self.lOrderId = 0L;
     self.iCoinStoreItemId = 0;
@@ -5911,10 +6212,10 @@ static AndroidOrderInfo* defaultAndroidOrderInfoInstance = nil;
     defaultAndroidOrderInfoInstance = [[AndroidOrderInfo alloc] init];
   }
 }
-+ (AndroidOrderInfo*) defaultInstance {
++ (instancetype) defaultInstance {
   return defaultAndroidOrderInfoInstance;
 }
-- (AndroidOrderInfo*) defaultInstance {
+- (instancetype) defaultInstance {
   return defaultAndroidOrderInfoInstance;
 }
 - (BOOL) isInitialized {
@@ -6028,10 +6329,10 @@ static AndroidOrderInfo* defaultAndroidOrderInfoInstance = nil;
     [output appendFormat:@"%@%@: %@\n", indent, @"lOrderTime", [NSNumber numberWithLongLong:self.lOrderTime]];
   }
   if (self.hasEOrderType) {
-    [output appendFormat:@"%@%@: %d\n", indent, @"eOrderType", self.eOrderType];
+    [output appendFormat:@"%@%@: %@\n", indent, @"eOrderType", NSStringFromORDER_TYPE(self.eOrderType)];
   }
   if (self.hasEPaymentType) {
-    [output appendFormat:@"%@%@: %d\n", indent, @"ePaymentType", self.ePaymentType];
+    [output appendFormat:@"%@%@: %@\n", indent, @"ePaymentType", NSStringFromPAYMENT_TYPE(self.ePaymentType)];
   }
   if (self.hasStWxorderInfo) {
     [output appendFormat:@"%@%@ {\n", indent, @"stWxorderInfo"];
@@ -6043,6 +6344,32 @@ static AndroidOrderInfo* defaultAndroidOrderInfoInstance = nil;
     [output appendFormat:@"%@%@: %@\n", indent, @"sOrderId", self.sOrderId];
   }
   [self.unknownFields writeDescriptionTo:output withIndent:indent];
+}
+- (void) storeInDictionary:(NSMutableDictionary *)dictionary {
+  if (self.hasLOrderId) {
+    [dictionary setObject: [NSNumber numberWithLongLong:self.lOrderId] forKey: @"lOrderId"];
+  }
+  if (self.hasICoinStoreItemId) {
+    [dictionary setObject: [NSNumber numberWithInteger:self.iCoinStoreItemId] forKey: @"iCoinStoreItemId"];
+  }
+  if (self.hasLOrderTime) {
+    [dictionary setObject: [NSNumber numberWithLongLong:self.lOrderTime] forKey: @"lOrderTime"];
+  }
+  if (self.hasEOrderType) {
+    [dictionary setObject: @(self.eOrderType) forKey: @"eOrderType"];
+  }
+  if (self.hasEPaymentType) {
+    [dictionary setObject: @(self.ePaymentType) forKey: @"ePaymentType"];
+  }
+  if (self.hasStWxorderInfo) {
+   NSMutableDictionary *messageDictionary = [NSMutableDictionary dictionary]; 
+   [self.stWxorderInfo storeInDictionary:messageDictionary];
+   [dictionary setObject:[NSDictionary dictionaryWithDictionary:messageDictionary] forKey:@"stWxorderInfo"];
+  }
+  if (self.hasSOrderId) {
+    [dictionary setObject: self.sOrderId forKey: @"sOrderId"];
+  }
+  [self.unknownFields storeInDictionary:dictionary];
 }
 - (BOOL) isEqual:(id)other {
   if (other == self) {
@@ -6098,26 +6425,26 @@ static AndroidOrderInfo* defaultAndroidOrderInfoInstance = nil;
 @end
 
 @interface AndroidOrderInfoBuilder()
-@property (strong) AndroidOrderInfo* result;
+@property (strong) AndroidOrderInfo* resultAndroidOrderInfo;
 @end
 
 @implementation AndroidOrderInfoBuilder
-@synthesize result;
-- (id) init {
+@synthesize resultAndroidOrderInfo;
+- (instancetype) init {
   if ((self = [super init])) {
-    self.result = [[AndroidOrderInfo alloc] init];
+    self.resultAndroidOrderInfo = [[AndroidOrderInfo alloc] init];
   }
   return self;
 }
 - (PBGeneratedMessage*) internalGetResult {
-  return result;
+  return resultAndroidOrderInfo;
 }
 - (AndroidOrderInfoBuilder*) clear {
-  self.result = [[AndroidOrderInfo alloc] init];
+  self.resultAndroidOrderInfo = [[AndroidOrderInfo alloc] init];
   return self;
 }
 - (AndroidOrderInfoBuilder*) clone {
-  return [AndroidOrderInfo builderWithPrototype:result];
+  return [AndroidOrderInfo builderWithPrototype:resultAndroidOrderInfo];
 }
 - (AndroidOrderInfo*) defaultInstance {
   return [AndroidOrderInfo defaultInstance];
@@ -6127,8 +6454,8 @@ static AndroidOrderInfo* defaultAndroidOrderInfoInstance = nil;
   return [self buildPartial];
 }
 - (AndroidOrderInfo*) buildPartial {
-  AndroidOrderInfo* returnMe = result;
-  self.result = nil;
+  AndroidOrderInfo* returnMe = resultAndroidOrderInfo;
+  self.resultAndroidOrderInfo = nil;
   return returnMe;
 }
 - (AndroidOrderInfoBuilder*) mergeFrom:(AndroidOrderInfo*) other {
@@ -6224,129 +6551,129 @@ static AndroidOrderInfo* defaultAndroidOrderInfoInstance = nil;
   }
 }
 - (BOOL) hasLOrderId {
-  return result.hasLOrderId;
+  return resultAndroidOrderInfo.hasLOrderId;
 }
 - (SInt64) lOrderId {
-  return result.lOrderId;
+  return resultAndroidOrderInfo.lOrderId;
 }
 - (AndroidOrderInfoBuilder*) setLOrderId:(SInt64) value {
-  result.hasLOrderId = YES;
-  result.lOrderId = value;
+  resultAndroidOrderInfo.hasLOrderId = YES;
+  resultAndroidOrderInfo.lOrderId = value;
   return self;
 }
 - (AndroidOrderInfoBuilder*) clearLOrderId {
-  result.hasLOrderId = NO;
-  result.lOrderId = 0L;
+  resultAndroidOrderInfo.hasLOrderId = NO;
+  resultAndroidOrderInfo.lOrderId = 0L;
   return self;
 }
 - (BOOL) hasICoinStoreItemId {
-  return result.hasICoinStoreItemId;
+  return resultAndroidOrderInfo.hasICoinStoreItemId;
 }
 - (SInt32) iCoinStoreItemId {
-  return result.iCoinStoreItemId;
+  return resultAndroidOrderInfo.iCoinStoreItemId;
 }
 - (AndroidOrderInfoBuilder*) setICoinStoreItemId:(SInt32) value {
-  result.hasICoinStoreItemId = YES;
-  result.iCoinStoreItemId = value;
+  resultAndroidOrderInfo.hasICoinStoreItemId = YES;
+  resultAndroidOrderInfo.iCoinStoreItemId = value;
   return self;
 }
 - (AndroidOrderInfoBuilder*) clearICoinStoreItemId {
-  result.hasICoinStoreItemId = NO;
-  result.iCoinStoreItemId = 0;
+  resultAndroidOrderInfo.hasICoinStoreItemId = NO;
+  resultAndroidOrderInfo.iCoinStoreItemId = 0;
   return self;
 }
 - (BOOL) hasLOrderTime {
-  return result.hasLOrderTime;
+  return resultAndroidOrderInfo.hasLOrderTime;
 }
 - (SInt64) lOrderTime {
-  return result.lOrderTime;
+  return resultAndroidOrderInfo.lOrderTime;
 }
 - (AndroidOrderInfoBuilder*) setLOrderTime:(SInt64) value {
-  result.hasLOrderTime = YES;
-  result.lOrderTime = value;
+  resultAndroidOrderInfo.hasLOrderTime = YES;
+  resultAndroidOrderInfo.lOrderTime = value;
   return self;
 }
 - (AndroidOrderInfoBuilder*) clearLOrderTime {
-  result.hasLOrderTime = NO;
-  result.lOrderTime = 0L;
+  resultAndroidOrderInfo.hasLOrderTime = NO;
+  resultAndroidOrderInfo.lOrderTime = 0L;
   return self;
 }
 - (BOOL) hasEOrderType {
-  return result.hasEOrderType;
+  return resultAndroidOrderInfo.hasEOrderType;
 }
 - (ORDER_TYPE) eOrderType {
-  return result.eOrderType;
+  return resultAndroidOrderInfo.eOrderType;
 }
 - (AndroidOrderInfoBuilder*) setEOrderType:(ORDER_TYPE) value {
-  result.hasEOrderType = YES;
-  result.eOrderType = value;
+  resultAndroidOrderInfo.hasEOrderType = YES;
+  resultAndroidOrderInfo.eOrderType = value;
   return self;
 }
 - (AndroidOrderInfoBuilder*) clearEOrderType {
-  result.hasEOrderType = NO;
-  result.eOrderType = ORDER_TYPEOrderTypeOrdered;
+  resultAndroidOrderInfo.hasEOrderType = NO;
+  resultAndroidOrderInfo.eOrderType = ORDER_TYPEOrderTypeOrdered;
   return self;
 }
 - (BOOL) hasEPaymentType {
-  return result.hasEPaymentType;
+  return resultAndroidOrderInfo.hasEPaymentType;
 }
 - (PAYMENT_TYPE) ePaymentType {
-  return result.ePaymentType;
+  return resultAndroidOrderInfo.ePaymentType;
 }
 - (AndroidOrderInfoBuilder*) setEPaymentType:(PAYMENT_TYPE) value {
-  result.hasEPaymentType = YES;
-  result.ePaymentType = value;
+  resultAndroidOrderInfo.hasEPaymentType = YES;
+  resultAndroidOrderInfo.ePaymentType = value;
   return self;
 }
 - (AndroidOrderInfoBuilder*) clearEPaymentType {
-  result.hasEPaymentType = NO;
-  result.ePaymentType = PAYMENT_TYPEPaymentTypeWeixin;
+  resultAndroidOrderInfo.hasEPaymentType = NO;
+  resultAndroidOrderInfo.ePaymentType = PAYMENT_TYPEPaymentTypeWeixin;
   return self;
 }
 - (BOOL) hasStWxorderInfo {
-  return result.hasStWxorderInfo;
+  return resultAndroidOrderInfo.hasStWxorderInfo;
 }
 - (WXOrderInfo*) stWxorderInfo {
-  return result.stWxorderInfo;
+  return resultAndroidOrderInfo.stWxorderInfo;
 }
 - (AndroidOrderInfoBuilder*) setStWxorderInfo:(WXOrderInfo*) value {
-  result.hasStWxorderInfo = YES;
-  result.stWxorderInfo = value;
+  resultAndroidOrderInfo.hasStWxorderInfo = YES;
+  resultAndroidOrderInfo.stWxorderInfo = value;
   return self;
 }
 - (AndroidOrderInfoBuilder*) setStWxorderInfoBuilder:(WXOrderInfoBuilder*) builderForValue {
   return [self setStWxorderInfo:[builderForValue build]];
 }
 - (AndroidOrderInfoBuilder*) mergeStWxorderInfo:(WXOrderInfo*) value {
-  if (result.hasStWxorderInfo &&
-      result.stWxorderInfo != [WXOrderInfo defaultInstance]) {
-    result.stWxorderInfo =
-      [[[WXOrderInfo builderWithPrototype:result.stWxorderInfo] mergeFrom:value] buildPartial];
+  if (resultAndroidOrderInfo.hasStWxorderInfo &&
+      resultAndroidOrderInfo.stWxorderInfo != [WXOrderInfo defaultInstance]) {
+    resultAndroidOrderInfo.stWxorderInfo =
+      [[[WXOrderInfo builderWithPrototype:resultAndroidOrderInfo.stWxorderInfo] mergeFrom:value] buildPartial];
   } else {
-    result.stWxorderInfo = value;
+    resultAndroidOrderInfo.stWxorderInfo = value;
   }
-  result.hasStWxorderInfo = YES;
+  resultAndroidOrderInfo.hasStWxorderInfo = YES;
   return self;
 }
 - (AndroidOrderInfoBuilder*) clearStWxorderInfo {
-  result.hasStWxorderInfo = NO;
-  result.stWxorderInfo = [WXOrderInfo defaultInstance];
+  resultAndroidOrderInfo.hasStWxorderInfo = NO;
+  resultAndroidOrderInfo.stWxorderInfo = [WXOrderInfo defaultInstance];
   return self;
 }
 - (BOOL) hasSOrderId {
-  return result.hasSOrderId;
+  return resultAndroidOrderInfo.hasSOrderId;
 }
 - (NSString*) sOrderId {
-  return result.sOrderId;
+  return resultAndroidOrderInfo.sOrderId;
 }
 - (AndroidOrderInfoBuilder*) setSOrderId:(NSString*) value {
-  result.hasSOrderId = YES;
-  result.sOrderId = value;
+  resultAndroidOrderInfo.hasSOrderId = YES;
+  resultAndroidOrderInfo.sOrderId = value;
   return self;
 }
 - (AndroidOrderInfoBuilder*) clearSOrderId {
-  result.hasSOrderId = NO;
-  result.sOrderId = @"";
+  resultAndroidOrderInfo.hasSOrderId = NO;
+  resultAndroidOrderInfo.sOrderId = @"";
   return self;
 }
 @end
@@ -6362,25 +6689,25 @@ static AndroidOrderInfo* defaultAndroidOrderInfoInstance = nil;
 - (BOOL) hasUuid {
   return !!hasUuid_;
 }
-- (void) setHasUuid:(BOOL) value_ {
-  hasUuid_ = !!value_;
+- (void) setHasUuid:(BOOL) _value_ {
+  hasUuid_ = !!_value_;
 }
 @synthesize uuid;
 - (BOOL) hasICoinStoreItemId {
   return !!hasICoinStoreItemId_;
 }
-- (void) setHasICoinStoreItemId:(BOOL) value_ {
-  hasICoinStoreItemId_ = !!value_;
+- (void) setHasICoinStoreItemId:(BOOL) _value_ {
+  hasICoinStoreItemId_ = !!_value_;
 }
 @synthesize iCoinStoreItemId;
 - (BOOL) hasIMobleSystem {
   return !!hasIMobleSystem_;
 }
-- (void) setHasIMobleSystem:(BOOL) value_ {
-  hasIMobleSystem_ = !!value_;
+- (void) setHasIMobleSystem:(BOOL) _value_ {
+  hasIMobleSystem_ = !!_value_;
 }
 @synthesize iMobleSystem;
-- (id) init {
+- (instancetype) init {
   if ((self = [super init])) {
     self.uuid = 0L;
     self.iCoinStoreItemId = 0;
@@ -6394,10 +6721,10 @@ static CSPreBuyCoinAndroid* defaultCSPreBuyCoinAndroidInstance = nil;
     defaultCSPreBuyCoinAndroidInstance = [[CSPreBuyCoinAndroid alloc] init];
   }
 }
-+ (CSPreBuyCoinAndroid*) defaultInstance {
++ (instancetype) defaultInstance {
   return defaultCSPreBuyCoinAndroidInstance;
 }
-- (CSPreBuyCoinAndroid*) defaultInstance {
+- (instancetype) defaultInstance {
   return defaultCSPreBuyCoinAndroidInstance;
 }
 - (BOOL) isInitialized {
@@ -6486,6 +6813,18 @@ static CSPreBuyCoinAndroid* defaultCSPreBuyCoinAndroidInstance = nil;
   }
   [self.unknownFields writeDescriptionTo:output withIndent:indent];
 }
+- (void) storeInDictionary:(NSMutableDictionary *)dictionary {
+  if (self.hasUuid) {
+    [dictionary setObject: [NSNumber numberWithLongLong:self.uuid] forKey: @"uuid"];
+  }
+  if (self.hasICoinStoreItemId) {
+    [dictionary setObject: [NSNumber numberWithInteger:self.iCoinStoreItemId] forKey: @"iCoinStoreItemId"];
+  }
+  if (self.hasIMobleSystem) {
+    [dictionary setObject: [NSNumber numberWithInteger:self.iMobleSystem] forKey: @"iMobleSystem"];
+  }
+  [self.unknownFields storeInDictionary:dictionary];
+}
 - (BOOL) isEqual:(id)other {
   if (other == self) {
     return YES;
@@ -6520,26 +6859,26 @@ static CSPreBuyCoinAndroid* defaultCSPreBuyCoinAndroidInstance = nil;
 @end
 
 @interface CSPreBuyCoinAndroidBuilder()
-@property (strong) CSPreBuyCoinAndroid* result;
+@property (strong) CSPreBuyCoinAndroid* resultCspreBuyCoinAndroid;
 @end
 
 @implementation CSPreBuyCoinAndroidBuilder
-@synthesize result;
-- (id) init {
+@synthesize resultCspreBuyCoinAndroid;
+- (instancetype) init {
   if ((self = [super init])) {
-    self.result = [[CSPreBuyCoinAndroid alloc] init];
+    self.resultCspreBuyCoinAndroid = [[CSPreBuyCoinAndroid alloc] init];
   }
   return self;
 }
 - (PBGeneratedMessage*) internalGetResult {
-  return result;
+  return resultCspreBuyCoinAndroid;
 }
 - (CSPreBuyCoinAndroidBuilder*) clear {
-  self.result = [[CSPreBuyCoinAndroid alloc] init];
+  self.resultCspreBuyCoinAndroid = [[CSPreBuyCoinAndroid alloc] init];
   return self;
 }
 - (CSPreBuyCoinAndroidBuilder*) clone {
-  return [CSPreBuyCoinAndroid builderWithPrototype:result];
+  return [CSPreBuyCoinAndroid builderWithPrototype:resultCspreBuyCoinAndroid];
 }
 - (CSPreBuyCoinAndroid*) defaultInstance {
   return [CSPreBuyCoinAndroid defaultInstance];
@@ -6549,8 +6888,8 @@ static CSPreBuyCoinAndroid* defaultCSPreBuyCoinAndroidInstance = nil;
   return [self buildPartial];
 }
 - (CSPreBuyCoinAndroid*) buildPartial {
-  CSPreBuyCoinAndroid* returnMe = result;
-  self.result = nil;
+  CSPreBuyCoinAndroid* returnMe = resultCspreBuyCoinAndroid;
+  self.resultCspreBuyCoinAndroid = nil;
   return returnMe;
 }
 - (CSPreBuyCoinAndroidBuilder*) mergeFrom:(CSPreBuyCoinAndroid*) other {
@@ -6603,51 +6942,51 @@ static CSPreBuyCoinAndroid* defaultCSPreBuyCoinAndroidInstance = nil;
   }
 }
 - (BOOL) hasUuid {
-  return result.hasUuid;
+  return resultCspreBuyCoinAndroid.hasUuid;
 }
 - (SInt64) uuid {
-  return result.uuid;
+  return resultCspreBuyCoinAndroid.uuid;
 }
 - (CSPreBuyCoinAndroidBuilder*) setUuid:(SInt64) value {
-  result.hasUuid = YES;
-  result.uuid = value;
+  resultCspreBuyCoinAndroid.hasUuid = YES;
+  resultCspreBuyCoinAndroid.uuid = value;
   return self;
 }
 - (CSPreBuyCoinAndroidBuilder*) clearUuid {
-  result.hasUuid = NO;
-  result.uuid = 0L;
+  resultCspreBuyCoinAndroid.hasUuid = NO;
+  resultCspreBuyCoinAndroid.uuid = 0L;
   return self;
 }
 - (BOOL) hasICoinStoreItemId {
-  return result.hasICoinStoreItemId;
+  return resultCspreBuyCoinAndroid.hasICoinStoreItemId;
 }
 - (SInt32) iCoinStoreItemId {
-  return result.iCoinStoreItemId;
+  return resultCspreBuyCoinAndroid.iCoinStoreItemId;
 }
 - (CSPreBuyCoinAndroidBuilder*) setICoinStoreItemId:(SInt32) value {
-  result.hasICoinStoreItemId = YES;
-  result.iCoinStoreItemId = value;
+  resultCspreBuyCoinAndroid.hasICoinStoreItemId = YES;
+  resultCspreBuyCoinAndroid.iCoinStoreItemId = value;
   return self;
 }
 - (CSPreBuyCoinAndroidBuilder*) clearICoinStoreItemId {
-  result.hasICoinStoreItemId = NO;
-  result.iCoinStoreItemId = 0;
+  resultCspreBuyCoinAndroid.hasICoinStoreItemId = NO;
+  resultCspreBuyCoinAndroid.iCoinStoreItemId = 0;
   return self;
 }
 - (BOOL) hasIMobleSystem {
-  return result.hasIMobleSystem;
+  return resultCspreBuyCoinAndroid.hasIMobleSystem;
 }
 - (SInt32) iMobleSystem {
-  return result.iMobleSystem;
+  return resultCspreBuyCoinAndroid.iMobleSystem;
 }
 - (CSPreBuyCoinAndroidBuilder*) setIMobleSystem:(SInt32) value {
-  result.hasIMobleSystem = YES;
-  result.iMobleSystem = value;
+  resultCspreBuyCoinAndroid.hasIMobleSystem = YES;
+  resultCspreBuyCoinAndroid.iMobleSystem = value;
   return self;
 }
 - (CSPreBuyCoinAndroidBuilder*) clearIMobleSystem {
-  result.hasIMobleSystem = NO;
-  result.iMobleSystem = 0;
+  resultCspreBuyCoinAndroid.hasIMobleSystem = NO;
+  resultCspreBuyCoinAndroid.iMobleSystem = 0;
   return self;
 }
 @end
@@ -6662,18 +7001,18 @@ static CSPreBuyCoinAndroid* defaultCSPreBuyCoinAndroidInstance = nil;
 - (BOOL) hasEErrCode {
   return !!hasEErrCode_;
 }
-- (void) setHasEErrCode:(BOOL) value_ {
-  hasEErrCode_ = !!value_;
+- (void) setHasEErrCode:(BOOL) _value_ {
+  hasEErrCode_ = !!_value_;
 }
 @synthesize eErrCode;
 - (BOOL) hasStAndroidOrderInfo {
   return !!hasStAndroidOrderInfo_;
 }
-- (void) setHasStAndroidOrderInfo:(BOOL) value_ {
-  hasStAndroidOrderInfo_ = !!value_;
+- (void) setHasStAndroidOrderInfo:(BOOL) _value_ {
+  hasStAndroidOrderInfo_ = !!_value_;
 }
 @synthesize stAndroidOrderInfo;
-- (id) init {
+- (instancetype) init {
   if ((self = [super init])) {
     self.eErrCode = ERROR_CODE_TYPEErrorCodeTypeSuccess;
     self.stAndroidOrderInfo = [AndroidOrderInfo defaultInstance];
@@ -6686,10 +7025,10 @@ static SCPreBuyCoinAndroidRsp* defaultSCPreBuyCoinAndroidRspInstance = nil;
     defaultSCPreBuyCoinAndroidRspInstance = [[SCPreBuyCoinAndroidRsp alloc] init];
   }
 }
-+ (SCPreBuyCoinAndroidRsp*) defaultInstance {
++ (instancetype) defaultInstance {
   return defaultSCPreBuyCoinAndroidRspInstance;
 }
-- (SCPreBuyCoinAndroidRsp*) defaultInstance {
+- (instancetype) defaultInstance {
   return defaultSCPreBuyCoinAndroidRspInstance;
 }
 - (BOOL) isInitialized {
@@ -6761,7 +7100,7 @@ static SCPreBuyCoinAndroidRsp* defaultSCPreBuyCoinAndroidRspInstance = nil;
 }
 - (void) writeDescriptionTo:(NSMutableString*) output withIndent:(NSString*) indent {
   if (self.hasEErrCode) {
-    [output appendFormat:@"%@%@: %d\n", indent, @"eErrCode", self.eErrCode];
+    [output appendFormat:@"%@%@: %@\n", indent, @"eErrCode", NSStringFromERROR_CODE_TYPE(self.eErrCode)];
   }
   if (self.hasStAndroidOrderInfo) {
     [output appendFormat:@"%@%@ {\n", indent, @"stAndroidOrderInfo"];
@@ -6770,6 +7109,17 @@ static SCPreBuyCoinAndroidRsp* defaultSCPreBuyCoinAndroidRspInstance = nil;
     [output appendFormat:@"%@}\n", indent];
   }
   [self.unknownFields writeDescriptionTo:output withIndent:indent];
+}
+- (void) storeInDictionary:(NSMutableDictionary *)dictionary {
+  if (self.hasEErrCode) {
+    [dictionary setObject: @(self.eErrCode) forKey: @"eErrCode"];
+  }
+  if (self.hasStAndroidOrderInfo) {
+   NSMutableDictionary *messageDictionary = [NSMutableDictionary dictionary]; 
+   [self.stAndroidOrderInfo storeInDictionary:messageDictionary];
+   [dictionary setObject:[NSDictionary dictionaryWithDictionary:messageDictionary] forKey:@"stAndroidOrderInfo"];
+  }
+  [self.unknownFields storeInDictionary:dictionary];
 }
 - (BOOL) isEqual:(id)other {
   if (other == self) {
@@ -6800,26 +7150,26 @@ static SCPreBuyCoinAndroidRsp* defaultSCPreBuyCoinAndroidRspInstance = nil;
 @end
 
 @interface SCPreBuyCoinAndroidRspBuilder()
-@property (strong) SCPreBuyCoinAndroidRsp* result;
+@property (strong) SCPreBuyCoinAndroidRsp* resultScpreBuyCoinAndroidRsp;
 @end
 
 @implementation SCPreBuyCoinAndroidRspBuilder
-@synthesize result;
-- (id) init {
+@synthesize resultScpreBuyCoinAndroidRsp;
+- (instancetype) init {
   if ((self = [super init])) {
-    self.result = [[SCPreBuyCoinAndroidRsp alloc] init];
+    self.resultScpreBuyCoinAndroidRsp = [[SCPreBuyCoinAndroidRsp alloc] init];
   }
   return self;
 }
 - (PBGeneratedMessage*) internalGetResult {
-  return result;
+  return resultScpreBuyCoinAndroidRsp;
 }
 - (SCPreBuyCoinAndroidRspBuilder*) clear {
-  self.result = [[SCPreBuyCoinAndroidRsp alloc] init];
+  self.resultScpreBuyCoinAndroidRsp = [[SCPreBuyCoinAndroidRsp alloc] init];
   return self;
 }
 - (SCPreBuyCoinAndroidRspBuilder*) clone {
-  return [SCPreBuyCoinAndroidRsp builderWithPrototype:result];
+  return [SCPreBuyCoinAndroidRsp builderWithPrototype:resultScpreBuyCoinAndroidRsp];
 }
 - (SCPreBuyCoinAndroidRsp*) defaultInstance {
   return [SCPreBuyCoinAndroidRsp defaultInstance];
@@ -6829,8 +7179,8 @@ static SCPreBuyCoinAndroidRsp* defaultSCPreBuyCoinAndroidRspInstance = nil;
   return [self buildPartial];
 }
 - (SCPreBuyCoinAndroidRsp*) buildPartial {
-  SCPreBuyCoinAndroidRsp* returnMe = result;
-  self.result = nil;
+  SCPreBuyCoinAndroidRsp* returnMe = resultScpreBuyCoinAndroidRsp;
+  self.resultScpreBuyCoinAndroidRsp = nil;
   return returnMe;
 }
 - (SCPreBuyCoinAndroidRspBuilder*) mergeFrom:(SCPreBuyCoinAndroidRsp*) other {
@@ -6886,49 +7236,49 @@ static SCPreBuyCoinAndroidRsp* defaultSCPreBuyCoinAndroidRspInstance = nil;
   }
 }
 - (BOOL) hasEErrCode {
-  return result.hasEErrCode;
+  return resultScpreBuyCoinAndroidRsp.hasEErrCode;
 }
 - (ERROR_CODE_TYPE) eErrCode {
-  return result.eErrCode;
+  return resultScpreBuyCoinAndroidRsp.eErrCode;
 }
 - (SCPreBuyCoinAndroidRspBuilder*) setEErrCode:(ERROR_CODE_TYPE) value {
-  result.hasEErrCode = YES;
-  result.eErrCode = value;
+  resultScpreBuyCoinAndroidRsp.hasEErrCode = YES;
+  resultScpreBuyCoinAndroidRsp.eErrCode = value;
   return self;
 }
 - (SCPreBuyCoinAndroidRspBuilder*) clearEErrCode {
-  result.hasEErrCode = NO;
-  result.eErrCode = ERROR_CODE_TYPEErrorCodeTypeSuccess;
+  resultScpreBuyCoinAndroidRsp.hasEErrCode = NO;
+  resultScpreBuyCoinAndroidRsp.eErrCode = ERROR_CODE_TYPEErrorCodeTypeSuccess;
   return self;
 }
 - (BOOL) hasStAndroidOrderInfo {
-  return result.hasStAndroidOrderInfo;
+  return resultScpreBuyCoinAndroidRsp.hasStAndroidOrderInfo;
 }
 - (AndroidOrderInfo*) stAndroidOrderInfo {
-  return result.stAndroidOrderInfo;
+  return resultScpreBuyCoinAndroidRsp.stAndroidOrderInfo;
 }
 - (SCPreBuyCoinAndroidRspBuilder*) setStAndroidOrderInfo:(AndroidOrderInfo*) value {
-  result.hasStAndroidOrderInfo = YES;
-  result.stAndroidOrderInfo = value;
+  resultScpreBuyCoinAndroidRsp.hasStAndroidOrderInfo = YES;
+  resultScpreBuyCoinAndroidRsp.stAndroidOrderInfo = value;
   return self;
 }
 - (SCPreBuyCoinAndroidRspBuilder*) setStAndroidOrderInfoBuilder:(AndroidOrderInfoBuilder*) builderForValue {
   return [self setStAndroidOrderInfo:[builderForValue build]];
 }
 - (SCPreBuyCoinAndroidRspBuilder*) mergeStAndroidOrderInfo:(AndroidOrderInfo*) value {
-  if (result.hasStAndroidOrderInfo &&
-      result.stAndroidOrderInfo != [AndroidOrderInfo defaultInstance]) {
-    result.stAndroidOrderInfo =
-      [[[AndroidOrderInfo builderWithPrototype:result.stAndroidOrderInfo] mergeFrom:value] buildPartial];
+  if (resultScpreBuyCoinAndroidRsp.hasStAndroidOrderInfo &&
+      resultScpreBuyCoinAndroidRsp.stAndroidOrderInfo != [AndroidOrderInfo defaultInstance]) {
+    resultScpreBuyCoinAndroidRsp.stAndroidOrderInfo =
+      [[[AndroidOrderInfo builderWithPrototype:resultScpreBuyCoinAndroidRsp.stAndroidOrderInfo] mergeFrom:value] buildPartial];
   } else {
-    result.stAndroidOrderInfo = value;
+    resultScpreBuyCoinAndroidRsp.stAndroidOrderInfo = value;
   }
-  result.hasStAndroidOrderInfo = YES;
+  resultScpreBuyCoinAndroidRsp.hasStAndroidOrderInfo = YES;
   return self;
 }
 - (SCPreBuyCoinAndroidRspBuilder*) clearStAndroidOrderInfo {
-  result.hasStAndroidOrderInfo = NO;
-  result.stAndroidOrderInfo = [AndroidOrderInfo defaultInstance];
+  resultScpreBuyCoinAndroidRsp.hasStAndroidOrderInfo = NO;
+  resultScpreBuyCoinAndroidRsp.stAndroidOrderInfo = [AndroidOrderInfo defaultInstance];
   return self;
 }
 @end
@@ -6944,25 +7294,25 @@ static SCPreBuyCoinAndroidRsp* defaultSCPreBuyCoinAndroidRspInstance = nil;
 - (BOOL) hasUuid {
   return !!hasUuid_;
 }
-- (void) setHasUuid:(BOOL) value_ {
-  hasUuid_ = !!value_;
+- (void) setHasUuid:(BOOL) _value_ {
+  hasUuid_ = !!_value_;
 }
 @synthesize uuid;
 - (BOOL) hasICoinStoreItemId {
   return !!hasICoinStoreItemId_;
 }
-- (void) setHasICoinStoreItemId:(BOOL) value_ {
-  hasICoinStoreItemId_ = !!value_;
+- (void) setHasICoinStoreItemId:(BOOL) _value_ {
+  hasICoinStoreItemId_ = !!_value_;
 }
 @synthesize iCoinStoreItemId;
 - (BOOL) hasIMobleSystem {
   return !!hasIMobleSystem_;
 }
-- (void) setHasIMobleSystem:(BOOL) value_ {
-  hasIMobleSystem_ = !!value_;
+- (void) setHasIMobleSystem:(BOOL) _value_ {
+  hasIMobleSystem_ = !!_value_;
 }
 @synthesize iMobleSystem;
-- (id) init {
+- (instancetype) init {
   if ((self = [super init])) {
     self.uuid = 0L;
     self.iCoinStoreItemId = 0;
@@ -6976,10 +7326,10 @@ static CSPreBuyCoinAndroidV2* defaultCSPreBuyCoinAndroidV2Instance = nil;
     defaultCSPreBuyCoinAndroidV2Instance = [[CSPreBuyCoinAndroidV2 alloc] init];
   }
 }
-+ (CSPreBuyCoinAndroidV2*) defaultInstance {
++ (instancetype) defaultInstance {
   return defaultCSPreBuyCoinAndroidV2Instance;
 }
-- (CSPreBuyCoinAndroidV2*) defaultInstance {
+- (instancetype) defaultInstance {
   return defaultCSPreBuyCoinAndroidV2Instance;
 }
 - (BOOL) isInitialized {
@@ -7068,6 +7418,18 @@ static CSPreBuyCoinAndroidV2* defaultCSPreBuyCoinAndroidV2Instance = nil;
   }
   [self.unknownFields writeDescriptionTo:output withIndent:indent];
 }
+- (void) storeInDictionary:(NSMutableDictionary *)dictionary {
+  if (self.hasUuid) {
+    [dictionary setObject: [NSNumber numberWithLongLong:self.uuid] forKey: @"uuid"];
+  }
+  if (self.hasICoinStoreItemId) {
+    [dictionary setObject: [NSNumber numberWithInteger:self.iCoinStoreItemId] forKey: @"iCoinStoreItemId"];
+  }
+  if (self.hasIMobleSystem) {
+    [dictionary setObject: [NSNumber numberWithInteger:self.iMobleSystem] forKey: @"iMobleSystem"];
+  }
+  [self.unknownFields storeInDictionary:dictionary];
+}
 - (BOOL) isEqual:(id)other {
   if (other == self) {
     return YES;
@@ -7102,26 +7464,26 @@ static CSPreBuyCoinAndroidV2* defaultCSPreBuyCoinAndroidV2Instance = nil;
 @end
 
 @interface CSPreBuyCoinAndroidV2Builder()
-@property (strong) CSPreBuyCoinAndroidV2* result;
+@property (strong) CSPreBuyCoinAndroidV2* resultCspreBuyCoinAndroidV2;
 @end
 
 @implementation CSPreBuyCoinAndroidV2Builder
-@synthesize result;
-- (id) init {
+@synthesize resultCspreBuyCoinAndroidV2;
+- (instancetype) init {
   if ((self = [super init])) {
-    self.result = [[CSPreBuyCoinAndroidV2 alloc] init];
+    self.resultCspreBuyCoinAndroidV2 = [[CSPreBuyCoinAndroidV2 alloc] init];
   }
   return self;
 }
 - (PBGeneratedMessage*) internalGetResult {
-  return result;
+  return resultCspreBuyCoinAndroidV2;
 }
 - (CSPreBuyCoinAndroidV2Builder*) clear {
-  self.result = [[CSPreBuyCoinAndroidV2 alloc] init];
+  self.resultCspreBuyCoinAndroidV2 = [[CSPreBuyCoinAndroidV2 alloc] init];
   return self;
 }
 - (CSPreBuyCoinAndroidV2Builder*) clone {
-  return [CSPreBuyCoinAndroidV2 builderWithPrototype:result];
+  return [CSPreBuyCoinAndroidV2 builderWithPrototype:resultCspreBuyCoinAndroidV2];
 }
 - (CSPreBuyCoinAndroidV2*) defaultInstance {
   return [CSPreBuyCoinAndroidV2 defaultInstance];
@@ -7131,8 +7493,8 @@ static CSPreBuyCoinAndroidV2* defaultCSPreBuyCoinAndroidV2Instance = nil;
   return [self buildPartial];
 }
 - (CSPreBuyCoinAndroidV2*) buildPartial {
-  CSPreBuyCoinAndroidV2* returnMe = result;
-  self.result = nil;
+  CSPreBuyCoinAndroidV2* returnMe = resultCspreBuyCoinAndroidV2;
+  self.resultCspreBuyCoinAndroidV2 = nil;
   return returnMe;
 }
 - (CSPreBuyCoinAndroidV2Builder*) mergeFrom:(CSPreBuyCoinAndroidV2*) other {
@@ -7185,51 +7547,51 @@ static CSPreBuyCoinAndroidV2* defaultCSPreBuyCoinAndroidV2Instance = nil;
   }
 }
 - (BOOL) hasUuid {
-  return result.hasUuid;
+  return resultCspreBuyCoinAndroidV2.hasUuid;
 }
 - (SInt64) uuid {
-  return result.uuid;
+  return resultCspreBuyCoinAndroidV2.uuid;
 }
 - (CSPreBuyCoinAndroidV2Builder*) setUuid:(SInt64) value {
-  result.hasUuid = YES;
-  result.uuid = value;
+  resultCspreBuyCoinAndroidV2.hasUuid = YES;
+  resultCspreBuyCoinAndroidV2.uuid = value;
   return self;
 }
 - (CSPreBuyCoinAndroidV2Builder*) clearUuid {
-  result.hasUuid = NO;
-  result.uuid = 0L;
+  resultCspreBuyCoinAndroidV2.hasUuid = NO;
+  resultCspreBuyCoinAndroidV2.uuid = 0L;
   return self;
 }
 - (BOOL) hasICoinStoreItemId {
-  return result.hasICoinStoreItemId;
+  return resultCspreBuyCoinAndroidV2.hasICoinStoreItemId;
 }
 - (SInt32) iCoinStoreItemId {
-  return result.iCoinStoreItemId;
+  return resultCspreBuyCoinAndroidV2.iCoinStoreItemId;
 }
 - (CSPreBuyCoinAndroidV2Builder*) setICoinStoreItemId:(SInt32) value {
-  result.hasICoinStoreItemId = YES;
-  result.iCoinStoreItemId = value;
+  resultCspreBuyCoinAndroidV2.hasICoinStoreItemId = YES;
+  resultCspreBuyCoinAndroidV2.iCoinStoreItemId = value;
   return self;
 }
 - (CSPreBuyCoinAndroidV2Builder*) clearICoinStoreItemId {
-  result.hasICoinStoreItemId = NO;
-  result.iCoinStoreItemId = 0;
+  resultCspreBuyCoinAndroidV2.hasICoinStoreItemId = NO;
+  resultCspreBuyCoinAndroidV2.iCoinStoreItemId = 0;
   return self;
 }
 - (BOOL) hasIMobleSystem {
-  return result.hasIMobleSystem;
+  return resultCspreBuyCoinAndroidV2.hasIMobleSystem;
 }
 - (SInt32) iMobleSystem {
-  return result.iMobleSystem;
+  return resultCspreBuyCoinAndroidV2.iMobleSystem;
 }
 - (CSPreBuyCoinAndroidV2Builder*) setIMobleSystem:(SInt32) value {
-  result.hasIMobleSystem = YES;
-  result.iMobleSystem = value;
+  resultCspreBuyCoinAndroidV2.hasIMobleSystem = YES;
+  resultCspreBuyCoinAndroidV2.iMobleSystem = value;
   return self;
 }
 - (CSPreBuyCoinAndroidV2Builder*) clearIMobleSystem {
-  result.hasIMobleSystem = NO;
-  result.iMobleSystem = 0;
+  resultCspreBuyCoinAndroidV2.hasIMobleSystem = NO;
+  resultCspreBuyCoinAndroidV2.iMobleSystem = 0;
   return self;
 }
 @end
@@ -7244,18 +7606,18 @@ static CSPreBuyCoinAndroidV2* defaultCSPreBuyCoinAndroidV2Instance = nil;
 - (BOOL) hasEErrCode {
   return !!hasEErrCode_;
 }
-- (void) setHasEErrCode:(BOOL) value_ {
-  hasEErrCode_ = !!value_;
+- (void) setHasEErrCode:(BOOL) _value_ {
+  hasEErrCode_ = !!_value_;
 }
 @synthesize eErrCode;
 - (BOOL) hasStAndroidOrderInfo {
   return !!hasStAndroidOrderInfo_;
 }
-- (void) setHasStAndroidOrderInfo:(BOOL) value_ {
-  hasStAndroidOrderInfo_ = !!value_;
+- (void) setHasStAndroidOrderInfo:(BOOL) _value_ {
+  hasStAndroidOrderInfo_ = !!_value_;
 }
 @synthesize stAndroidOrderInfo;
-- (id) init {
+- (instancetype) init {
   if ((self = [super init])) {
     self.eErrCode = ERROR_CODE_TYPEErrorCodeTypeSuccess;
     self.stAndroidOrderInfo = [AndroidOrderInfo defaultInstance];
@@ -7268,10 +7630,10 @@ static SCPreBuyCoinAndroidV2Rsp* defaultSCPreBuyCoinAndroidV2RspInstance = nil;
     defaultSCPreBuyCoinAndroidV2RspInstance = [[SCPreBuyCoinAndroidV2Rsp alloc] init];
   }
 }
-+ (SCPreBuyCoinAndroidV2Rsp*) defaultInstance {
++ (instancetype) defaultInstance {
   return defaultSCPreBuyCoinAndroidV2RspInstance;
 }
-- (SCPreBuyCoinAndroidV2Rsp*) defaultInstance {
+- (instancetype) defaultInstance {
   return defaultSCPreBuyCoinAndroidV2RspInstance;
 }
 - (BOOL) isInitialized {
@@ -7343,7 +7705,7 @@ static SCPreBuyCoinAndroidV2Rsp* defaultSCPreBuyCoinAndroidV2RspInstance = nil;
 }
 - (void) writeDescriptionTo:(NSMutableString*) output withIndent:(NSString*) indent {
   if (self.hasEErrCode) {
-    [output appendFormat:@"%@%@: %d\n", indent, @"eErrCode", self.eErrCode];
+    [output appendFormat:@"%@%@: %@\n", indent, @"eErrCode", NSStringFromERROR_CODE_TYPE(self.eErrCode)];
   }
   if (self.hasStAndroidOrderInfo) {
     [output appendFormat:@"%@%@ {\n", indent, @"stAndroidOrderInfo"];
@@ -7352,6 +7714,17 @@ static SCPreBuyCoinAndroidV2Rsp* defaultSCPreBuyCoinAndroidV2RspInstance = nil;
     [output appendFormat:@"%@}\n", indent];
   }
   [self.unknownFields writeDescriptionTo:output withIndent:indent];
+}
+- (void) storeInDictionary:(NSMutableDictionary *)dictionary {
+  if (self.hasEErrCode) {
+    [dictionary setObject: @(self.eErrCode) forKey: @"eErrCode"];
+  }
+  if (self.hasStAndroidOrderInfo) {
+   NSMutableDictionary *messageDictionary = [NSMutableDictionary dictionary]; 
+   [self.stAndroidOrderInfo storeInDictionary:messageDictionary];
+   [dictionary setObject:[NSDictionary dictionaryWithDictionary:messageDictionary] forKey:@"stAndroidOrderInfo"];
+  }
+  [self.unknownFields storeInDictionary:dictionary];
 }
 - (BOOL) isEqual:(id)other {
   if (other == self) {
@@ -7382,26 +7755,26 @@ static SCPreBuyCoinAndroidV2Rsp* defaultSCPreBuyCoinAndroidV2RspInstance = nil;
 @end
 
 @interface SCPreBuyCoinAndroidV2RspBuilder()
-@property (strong) SCPreBuyCoinAndroidV2Rsp* result;
+@property (strong) SCPreBuyCoinAndroidV2Rsp* resultScpreBuyCoinAndroidV2Rsp;
 @end
 
 @implementation SCPreBuyCoinAndroidV2RspBuilder
-@synthesize result;
-- (id) init {
+@synthesize resultScpreBuyCoinAndroidV2Rsp;
+- (instancetype) init {
   if ((self = [super init])) {
-    self.result = [[SCPreBuyCoinAndroidV2Rsp alloc] init];
+    self.resultScpreBuyCoinAndroidV2Rsp = [[SCPreBuyCoinAndroidV2Rsp alloc] init];
   }
   return self;
 }
 - (PBGeneratedMessage*) internalGetResult {
-  return result;
+  return resultScpreBuyCoinAndroidV2Rsp;
 }
 - (SCPreBuyCoinAndroidV2RspBuilder*) clear {
-  self.result = [[SCPreBuyCoinAndroidV2Rsp alloc] init];
+  self.resultScpreBuyCoinAndroidV2Rsp = [[SCPreBuyCoinAndroidV2Rsp alloc] init];
   return self;
 }
 - (SCPreBuyCoinAndroidV2RspBuilder*) clone {
-  return [SCPreBuyCoinAndroidV2Rsp builderWithPrototype:result];
+  return [SCPreBuyCoinAndroidV2Rsp builderWithPrototype:resultScpreBuyCoinAndroidV2Rsp];
 }
 - (SCPreBuyCoinAndroidV2Rsp*) defaultInstance {
   return [SCPreBuyCoinAndroidV2Rsp defaultInstance];
@@ -7411,8 +7784,8 @@ static SCPreBuyCoinAndroidV2Rsp* defaultSCPreBuyCoinAndroidV2RspInstance = nil;
   return [self buildPartial];
 }
 - (SCPreBuyCoinAndroidV2Rsp*) buildPartial {
-  SCPreBuyCoinAndroidV2Rsp* returnMe = result;
-  self.result = nil;
+  SCPreBuyCoinAndroidV2Rsp* returnMe = resultScpreBuyCoinAndroidV2Rsp;
+  self.resultScpreBuyCoinAndroidV2Rsp = nil;
   return returnMe;
 }
 - (SCPreBuyCoinAndroidV2RspBuilder*) mergeFrom:(SCPreBuyCoinAndroidV2Rsp*) other {
@@ -7468,49 +7841,49 @@ static SCPreBuyCoinAndroidV2Rsp* defaultSCPreBuyCoinAndroidV2RspInstance = nil;
   }
 }
 - (BOOL) hasEErrCode {
-  return result.hasEErrCode;
+  return resultScpreBuyCoinAndroidV2Rsp.hasEErrCode;
 }
 - (ERROR_CODE_TYPE) eErrCode {
-  return result.eErrCode;
+  return resultScpreBuyCoinAndroidV2Rsp.eErrCode;
 }
 - (SCPreBuyCoinAndroidV2RspBuilder*) setEErrCode:(ERROR_CODE_TYPE) value {
-  result.hasEErrCode = YES;
-  result.eErrCode = value;
+  resultScpreBuyCoinAndroidV2Rsp.hasEErrCode = YES;
+  resultScpreBuyCoinAndroidV2Rsp.eErrCode = value;
   return self;
 }
 - (SCPreBuyCoinAndroidV2RspBuilder*) clearEErrCode {
-  result.hasEErrCode = NO;
-  result.eErrCode = ERROR_CODE_TYPEErrorCodeTypeSuccess;
+  resultScpreBuyCoinAndroidV2Rsp.hasEErrCode = NO;
+  resultScpreBuyCoinAndroidV2Rsp.eErrCode = ERROR_CODE_TYPEErrorCodeTypeSuccess;
   return self;
 }
 - (BOOL) hasStAndroidOrderInfo {
-  return result.hasStAndroidOrderInfo;
+  return resultScpreBuyCoinAndroidV2Rsp.hasStAndroidOrderInfo;
 }
 - (AndroidOrderInfo*) stAndroidOrderInfo {
-  return result.stAndroidOrderInfo;
+  return resultScpreBuyCoinAndroidV2Rsp.stAndroidOrderInfo;
 }
 - (SCPreBuyCoinAndroidV2RspBuilder*) setStAndroidOrderInfo:(AndroidOrderInfo*) value {
-  result.hasStAndroidOrderInfo = YES;
-  result.stAndroidOrderInfo = value;
+  resultScpreBuyCoinAndroidV2Rsp.hasStAndroidOrderInfo = YES;
+  resultScpreBuyCoinAndroidV2Rsp.stAndroidOrderInfo = value;
   return self;
 }
 - (SCPreBuyCoinAndroidV2RspBuilder*) setStAndroidOrderInfoBuilder:(AndroidOrderInfoBuilder*) builderForValue {
   return [self setStAndroidOrderInfo:[builderForValue build]];
 }
 - (SCPreBuyCoinAndroidV2RspBuilder*) mergeStAndroidOrderInfo:(AndroidOrderInfo*) value {
-  if (result.hasStAndroidOrderInfo &&
-      result.stAndroidOrderInfo != [AndroidOrderInfo defaultInstance]) {
-    result.stAndroidOrderInfo =
-      [[[AndroidOrderInfo builderWithPrototype:result.stAndroidOrderInfo] mergeFrom:value] buildPartial];
+  if (resultScpreBuyCoinAndroidV2Rsp.hasStAndroidOrderInfo &&
+      resultScpreBuyCoinAndroidV2Rsp.stAndroidOrderInfo != [AndroidOrderInfo defaultInstance]) {
+    resultScpreBuyCoinAndroidV2Rsp.stAndroidOrderInfo =
+      [[[AndroidOrderInfo builderWithPrototype:resultScpreBuyCoinAndroidV2Rsp.stAndroidOrderInfo] mergeFrom:value] buildPartial];
   } else {
-    result.stAndroidOrderInfo = value;
+    resultScpreBuyCoinAndroidV2Rsp.stAndroidOrderInfo = value;
   }
-  result.hasStAndroidOrderInfo = YES;
+  resultScpreBuyCoinAndroidV2Rsp.hasStAndroidOrderInfo = YES;
   return self;
 }
 - (SCPreBuyCoinAndroidV2RspBuilder*) clearStAndroidOrderInfo {
-  result.hasStAndroidOrderInfo = NO;
-  result.stAndroidOrderInfo = [AndroidOrderInfo defaultInstance];
+  resultScpreBuyCoinAndroidV2Rsp.hasStAndroidOrderInfo = NO;
+  resultScpreBuyCoinAndroidV2Rsp.stAndroidOrderInfo = [AndroidOrderInfo defaultInstance];
   return self;
 }
 @end
@@ -7527,32 +7900,32 @@ static SCPreBuyCoinAndroidV2Rsp* defaultSCPreBuyCoinAndroidV2RspInstance = nil;
 - (BOOL) hasUuid {
   return !!hasUuid_;
 }
-- (void) setHasUuid:(BOOL) value_ {
-  hasUuid_ = !!value_;
+- (void) setHasUuid:(BOOL) _value_ {
+  hasUuid_ = !!_value_;
 }
 @synthesize uuid;
 - (BOOL) hasICoinStoreItemId {
   return !!hasICoinStoreItemId_;
 }
-- (void) setHasICoinStoreItemId:(BOOL) value_ {
-  hasICoinStoreItemId_ = !!value_;
+- (void) setHasICoinStoreItemId:(BOOL) _value_ {
+  hasICoinStoreItemId_ = !!_value_;
 }
 @synthesize iCoinStoreItemId;
 - (BOOL) hasSPurchaseData {
   return !!hasSPurchaseData_;
 }
-- (void) setHasSPurchaseData:(BOOL) value_ {
-  hasSPurchaseData_ = !!value_;
+- (void) setHasSPurchaseData:(BOOL) _value_ {
+  hasSPurchaseData_ = !!_value_;
 }
 @synthesize sPurchaseData;
 - (BOOL) hasSPurchaseSignature {
   return !!hasSPurchaseSignature_;
 }
-- (void) setHasSPurchaseSignature:(BOOL) value_ {
-  hasSPurchaseSignature_ = !!value_;
+- (void) setHasSPurchaseSignature:(BOOL) _value_ {
+  hasSPurchaseSignature_ = !!_value_;
 }
 @synthesize sPurchaseSignature;
-- (id) init {
+- (instancetype) init {
   if ((self = [super init])) {
     self.uuid = 0L;
     self.iCoinStoreItemId = 0;
@@ -7567,10 +7940,10 @@ static CSBuyCoinAndroid* defaultCSBuyCoinAndroidInstance = nil;
     defaultCSBuyCoinAndroidInstance = [[CSBuyCoinAndroid alloc] init];
   }
 }
-+ (CSBuyCoinAndroid*) defaultInstance {
++ (instancetype) defaultInstance {
   return defaultCSBuyCoinAndroidInstance;
 }
-- (CSBuyCoinAndroid*) defaultInstance {
+- (instancetype) defaultInstance {
   return defaultCSBuyCoinAndroidInstance;
 }
 - (BOOL) isInitialized {
@@ -7665,6 +8038,21 @@ static CSBuyCoinAndroid* defaultCSBuyCoinAndroidInstance = nil;
   }
   [self.unknownFields writeDescriptionTo:output withIndent:indent];
 }
+- (void) storeInDictionary:(NSMutableDictionary *)dictionary {
+  if (self.hasUuid) {
+    [dictionary setObject: [NSNumber numberWithLongLong:self.uuid] forKey: @"uuid"];
+  }
+  if (self.hasICoinStoreItemId) {
+    [dictionary setObject: [NSNumber numberWithInteger:self.iCoinStoreItemId] forKey: @"iCoinStoreItemId"];
+  }
+  if (self.hasSPurchaseData) {
+    [dictionary setObject: self.sPurchaseData forKey: @"sPurchaseData"];
+  }
+  if (self.hasSPurchaseSignature) {
+    [dictionary setObject: self.sPurchaseSignature forKey: @"sPurchaseSignature"];
+  }
+  [self.unknownFields storeInDictionary:dictionary];
+}
 - (BOOL) isEqual:(id)other {
   if (other == self) {
     return YES;
@@ -7704,26 +8092,26 @@ static CSBuyCoinAndroid* defaultCSBuyCoinAndroidInstance = nil;
 @end
 
 @interface CSBuyCoinAndroidBuilder()
-@property (strong) CSBuyCoinAndroid* result;
+@property (strong) CSBuyCoinAndroid* resultCsbuyCoinAndroid;
 @end
 
 @implementation CSBuyCoinAndroidBuilder
-@synthesize result;
-- (id) init {
+@synthesize resultCsbuyCoinAndroid;
+- (instancetype) init {
   if ((self = [super init])) {
-    self.result = [[CSBuyCoinAndroid alloc] init];
+    self.resultCsbuyCoinAndroid = [[CSBuyCoinAndroid alloc] init];
   }
   return self;
 }
 - (PBGeneratedMessage*) internalGetResult {
-  return result;
+  return resultCsbuyCoinAndroid;
 }
 - (CSBuyCoinAndroidBuilder*) clear {
-  self.result = [[CSBuyCoinAndroid alloc] init];
+  self.resultCsbuyCoinAndroid = [[CSBuyCoinAndroid alloc] init];
   return self;
 }
 - (CSBuyCoinAndroidBuilder*) clone {
-  return [CSBuyCoinAndroid builderWithPrototype:result];
+  return [CSBuyCoinAndroid builderWithPrototype:resultCsbuyCoinAndroid];
 }
 - (CSBuyCoinAndroid*) defaultInstance {
   return [CSBuyCoinAndroid defaultInstance];
@@ -7733,8 +8121,8 @@ static CSBuyCoinAndroid* defaultCSBuyCoinAndroidInstance = nil;
   return [self buildPartial];
 }
 - (CSBuyCoinAndroid*) buildPartial {
-  CSBuyCoinAndroid* returnMe = result;
-  self.result = nil;
+  CSBuyCoinAndroid* returnMe = resultCsbuyCoinAndroid;
+  self.resultCsbuyCoinAndroid = nil;
   return returnMe;
 }
 - (CSBuyCoinAndroidBuilder*) mergeFrom:(CSBuyCoinAndroid*) other {
@@ -7794,67 +8182,67 @@ static CSBuyCoinAndroid* defaultCSBuyCoinAndroidInstance = nil;
   }
 }
 - (BOOL) hasUuid {
-  return result.hasUuid;
+  return resultCsbuyCoinAndroid.hasUuid;
 }
 - (SInt64) uuid {
-  return result.uuid;
+  return resultCsbuyCoinAndroid.uuid;
 }
 - (CSBuyCoinAndroidBuilder*) setUuid:(SInt64) value {
-  result.hasUuid = YES;
-  result.uuid = value;
+  resultCsbuyCoinAndroid.hasUuid = YES;
+  resultCsbuyCoinAndroid.uuid = value;
   return self;
 }
 - (CSBuyCoinAndroidBuilder*) clearUuid {
-  result.hasUuid = NO;
-  result.uuid = 0L;
+  resultCsbuyCoinAndroid.hasUuid = NO;
+  resultCsbuyCoinAndroid.uuid = 0L;
   return self;
 }
 - (BOOL) hasICoinStoreItemId {
-  return result.hasICoinStoreItemId;
+  return resultCsbuyCoinAndroid.hasICoinStoreItemId;
 }
 - (SInt32) iCoinStoreItemId {
-  return result.iCoinStoreItemId;
+  return resultCsbuyCoinAndroid.iCoinStoreItemId;
 }
 - (CSBuyCoinAndroidBuilder*) setICoinStoreItemId:(SInt32) value {
-  result.hasICoinStoreItemId = YES;
-  result.iCoinStoreItemId = value;
+  resultCsbuyCoinAndroid.hasICoinStoreItemId = YES;
+  resultCsbuyCoinAndroid.iCoinStoreItemId = value;
   return self;
 }
 - (CSBuyCoinAndroidBuilder*) clearICoinStoreItemId {
-  result.hasICoinStoreItemId = NO;
-  result.iCoinStoreItemId = 0;
+  resultCsbuyCoinAndroid.hasICoinStoreItemId = NO;
+  resultCsbuyCoinAndroid.iCoinStoreItemId = 0;
   return self;
 }
 - (BOOL) hasSPurchaseData {
-  return result.hasSPurchaseData;
+  return resultCsbuyCoinAndroid.hasSPurchaseData;
 }
 - (NSString*) sPurchaseData {
-  return result.sPurchaseData;
+  return resultCsbuyCoinAndroid.sPurchaseData;
 }
 - (CSBuyCoinAndroidBuilder*) setSPurchaseData:(NSString*) value {
-  result.hasSPurchaseData = YES;
-  result.sPurchaseData = value;
+  resultCsbuyCoinAndroid.hasSPurchaseData = YES;
+  resultCsbuyCoinAndroid.sPurchaseData = value;
   return self;
 }
 - (CSBuyCoinAndroidBuilder*) clearSPurchaseData {
-  result.hasSPurchaseData = NO;
-  result.sPurchaseData = @"";
+  resultCsbuyCoinAndroid.hasSPurchaseData = NO;
+  resultCsbuyCoinAndroid.sPurchaseData = @"";
   return self;
 }
 - (BOOL) hasSPurchaseSignature {
-  return result.hasSPurchaseSignature;
+  return resultCsbuyCoinAndroid.hasSPurchaseSignature;
 }
 - (NSString*) sPurchaseSignature {
-  return result.sPurchaseSignature;
+  return resultCsbuyCoinAndroid.sPurchaseSignature;
 }
 - (CSBuyCoinAndroidBuilder*) setSPurchaseSignature:(NSString*) value {
-  result.hasSPurchaseSignature = YES;
-  result.sPurchaseSignature = value;
+  resultCsbuyCoinAndroid.hasSPurchaseSignature = YES;
+  resultCsbuyCoinAndroid.sPurchaseSignature = value;
   return self;
 }
 - (CSBuyCoinAndroidBuilder*) clearSPurchaseSignature {
-  result.hasSPurchaseSignature = NO;
-  result.sPurchaseSignature = @"";
+  resultCsbuyCoinAndroid.hasSPurchaseSignature = NO;
+  resultCsbuyCoinAndroid.sPurchaseSignature = @"";
   return self;
 }
 @end
@@ -7871,32 +8259,32 @@ static CSBuyCoinAndroid* defaultCSBuyCoinAndroidInstance = nil;
 - (BOOL) hasEErrCode {
   return !!hasEErrCode_;
 }
-- (void) setHasEErrCode:(BOOL) value_ {
-  hasEErrCode_ = !!value_;
+- (void) setHasEErrCode:(BOOL) _value_ {
+  hasEErrCode_ = !!_value_;
 }
 @synthesize eErrCode;
 - (BOOL) hasEOrderType {
   return !!hasEOrderType_;
 }
-- (void) setHasEOrderType:(BOOL) value_ {
-  hasEOrderType_ = !!value_;
+- (void) setHasEOrderType:(BOOL) _value_ {
+  hasEOrderType_ = !!_value_;
 }
 @synthesize eOrderType;
 - (BOOL) hasLCoin {
   return !!hasLCoin_;
 }
-- (void) setHasLCoin:(BOOL) value_ {
-  hasLCoin_ = !!value_;
+- (void) setHasLCoin:(BOOL) _value_ {
+  hasLCoin_ = !!_value_;
 }
 @synthesize lCoin;
 - (BOOL) hasLOrderId {
   return !!hasLOrderId_;
 }
-- (void) setHasLOrderId:(BOOL) value_ {
-  hasLOrderId_ = !!value_;
+- (void) setHasLOrderId:(BOOL) _value_ {
+  hasLOrderId_ = !!_value_;
 }
 @synthesize lOrderId;
-- (id) init {
+- (instancetype) init {
   if ((self = [super init])) {
     self.eErrCode = ERROR_CODE_TYPEErrorCodeTypeSuccess;
     self.eOrderType = ORDER_TYPEOrderTypeOrdered;
@@ -7911,10 +8299,10 @@ static SCBuyCoinAndroidRsp* defaultSCBuyCoinAndroidRspInstance = nil;
     defaultSCBuyCoinAndroidRspInstance = [[SCBuyCoinAndroidRsp alloc] init];
   }
 }
-+ (SCBuyCoinAndroidRsp*) defaultInstance {
++ (instancetype) defaultInstance {
   return defaultSCBuyCoinAndroidRspInstance;
 }
-- (SCBuyCoinAndroidRsp*) defaultInstance {
+- (instancetype) defaultInstance {
   return defaultSCBuyCoinAndroidRspInstance;
 }
 - (BOOL) isInitialized {
@@ -7993,10 +8381,10 @@ static SCBuyCoinAndroidRsp* defaultSCBuyCoinAndroidRspInstance = nil;
 }
 - (void) writeDescriptionTo:(NSMutableString*) output withIndent:(NSString*) indent {
   if (self.hasEErrCode) {
-    [output appendFormat:@"%@%@: %d\n", indent, @"eErrCode", self.eErrCode];
+    [output appendFormat:@"%@%@: %@\n", indent, @"eErrCode", NSStringFromERROR_CODE_TYPE(self.eErrCode)];
   }
   if (self.hasEOrderType) {
-    [output appendFormat:@"%@%@: %d\n", indent, @"eOrderType", self.eOrderType];
+    [output appendFormat:@"%@%@: %@\n", indent, @"eOrderType", NSStringFromORDER_TYPE(self.eOrderType)];
   }
   if (self.hasLCoin) {
     [output appendFormat:@"%@%@: %@\n", indent, @"lCoin", [NSNumber numberWithLongLong:self.lCoin]];
@@ -8005,6 +8393,21 @@ static SCBuyCoinAndroidRsp* defaultSCBuyCoinAndroidRspInstance = nil;
     [output appendFormat:@"%@%@: %@\n", indent, @"lOrderId", [NSNumber numberWithLongLong:self.lOrderId]];
   }
   [self.unknownFields writeDescriptionTo:output withIndent:indent];
+}
+- (void) storeInDictionary:(NSMutableDictionary *)dictionary {
+  if (self.hasEErrCode) {
+    [dictionary setObject: @(self.eErrCode) forKey: @"eErrCode"];
+  }
+  if (self.hasEOrderType) {
+    [dictionary setObject: @(self.eOrderType) forKey: @"eOrderType"];
+  }
+  if (self.hasLCoin) {
+    [dictionary setObject: [NSNumber numberWithLongLong:self.lCoin] forKey: @"lCoin"];
+  }
+  if (self.hasLOrderId) {
+    [dictionary setObject: [NSNumber numberWithLongLong:self.lOrderId] forKey: @"lOrderId"];
+  }
+  [self.unknownFields storeInDictionary:dictionary];
 }
 - (BOOL) isEqual:(id)other {
   if (other == self) {
@@ -8045,26 +8448,26 @@ static SCBuyCoinAndroidRsp* defaultSCBuyCoinAndroidRspInstance = nil;
 @end
 
 @interface SCBuyCoinAndroidRspBuilder()
-@property (strong) SCBuyCoinAndroidRsp* result;
+@property (strong) SCBuyCoinAndroidRsp* resultScbuyCoinAndroidRsp;
 @end
 
 @implementation SCBuyCoinAndroidRspBuilder
-@synthesize result;
-- (id) init {
+@synthesize resultScbuyCoinAndroidRsp;
+- (instancetype) init {
   if ((self = [super init])) {
-    self.result = [[SCBuyCoinAndroidRsp alloc] init];
+    self.resultScbuyCoinAndroidRsp = [[SCBuyCoinAndroidRsp alloc] init];
   }
   return self;
 }
 - (PBGeneratedMessage*) internalGetResult {
-  return result;
+  return resultScbuyCoinAndroidRsp;
 }
 - (SCBuyCoinAndroidRspBuilder*) clear {
-  self.result = [[SCBuyCoinAndroidRsp alloc] init];
+  self.resultScbuyCoinAndroidRsp = [[SCBuyCoinAndroidRsp alloc] init];
   return self;
 }
 - (SCBuyCoinAndroidRspBuilder*) clone {
-  return [SCBuyCoinAndroidRsp builderWithPrototype:result];
+  return [SCBuyCoinAndroidRsp builderWithPrototype:resultScbuyCoinAndroidRsp];
 }
 - (SCBuyCoinAndroidRsp*) defaultInstance {
   return [SCBuyCoinAndroidRsp defaultInstance];
@@ -8074,8 +8477,8 @@ static SCBuyCoinAndroidRsp* defaultSCBuyCoinAndroidRspInstance = nil;
   return [self buildPartial];
 }
 - (SCBuyCoinAndroidRsp*) buildPartial {
-  SCBuyCoinAndroidRsp* returnMe = result;
-  self.result = nil;
+  SCBuyCoinAndroidRsp* returnMe = resultScbuyCoinAndroidRsp;
+  self.resultScbuyCoinAndroidRsp = nil;
   return returnMe;
 }
 - (SCBuyCoinAndroidRspBuilder*) mergeFrom:(SCBuyCoinAndroidRsp*) other {
@@ -8145,67 +8548,67 @@ static SCBuyCoinAndroidRsp* defaultSCBuyCoinAndroidRspInstance = nil;
   }
 }
 - (BOOL) hasEErrCode {
-  return result.hasEErrCode;
+  return resultScbuyCoinAndroidRsp.hasEErrCode;
 }
 - (ERROR_CODE_TYPE) eErrCode {
-  return result.eErrCode;
+  return resultScbuyCoinAndroidRsp.eErrCode;
 }
 - (SCBuyCoinAndroidRspBuilder*) setEErrCode:(ERROR_CODE_TYPE) value {
-  result.hasEErrCode = YES;
-  result.eErrCode = value;
+  resultScbuyCoinAndroidRsp.hasEErrCode = YES;
+  resultScbuyCoinAndroidRsp.eErrCode = value;
   return self;
 }
 - (SCBuyCoinAndroidRspBuilder*) clearEErrCode {
-  result.hasEErrCode = NO;
-  result.eErrCode = ERROR_CODE_TYPEErrorCodeTypeSuccess;
+  resultScbuyCoinAndroidRsp.hasEErrCode = NO;
+  resultScbuyCoinAndroidRsp.eErrCode = ERROR_CODE_TYPEErrorCodeTypeSuccess;
   return self;
 }
 - (BOOL) hasEOrderType {
-  return result.hasEOrderType;
+  return resultScbuyCoinAndroidRsp.hasEOrderType;
 }
 - (ORDER_TYPE) eOrderType {
-  return result.eOrderType;
+  return resultScbuyCoinAndroidRsp.eOrderType;
 }
 - (SCBuyCoinAndroidRspBuilder*) setEOrderType:(ORDER_TYPE) value {
-  result.hasEOrderType = YES;
-  result.eOrderType = value;
+  resultScbuyCoinAndroidRsp.hasEOrderType = YES;
+  resultScbuyCoinAndroidRsp.eOrderType = value;
   return self;
 }
 - (SCBuyCoinAndroidRspBuilder*) clearEOrderType {
-  result.hasEOrderType = NO;
-  result.eOrderType = ORDER_TYPEOrderTypeOrdered;
+  resultScbuyCoinAndroidRsp.hasEOrderType = NO;
+  resultScbuyCoinAndroidRsp.eOrderType = ORDER_TYPEOrderTypeOrdered;
   return self;
 }
 - (BOOL) hasLCoin {
-  return result.hasLCoin;
+  return resultScbuyCoinAndroidRsp.hasLCoin;
 }
 - (SInt64) lCoin {
-  return result.lCoin;
+  return resultScbuyCoinAndroidRsp.lCoin;
 }
 - (SCBuyCoinAndroidRspBuilder*) setLCoin:(SInt64) value {
-  result.hasLCoin = YES;
-  result.lCoin = value;
+  resultScbuyCoinAndroidRsp.hasLCoin = YES;
+  resultScbuyCoinAndroidRsp.lCoin = value;
   return self;
 }
 - (SCBuyCoinAndroidRspBuilder*) clearLCoin {
-  result.hasLCoin = NO;
-  result.lCoin = 0L;
+  resultScbuyCoinAndroidRsp.hasLCoin = NO;
+  resultScbuyCoinAndroidRsp.lCoin = 0L;
   return self;
 }
 - (BOOL) hasLOrderId {
-  return result.hasLOrderId;
+  return resultScbuyCoinAndroidRsp.hasLOrderId;
 }
 - (SInt64) lOrderId {
-  return result.lOrderId;
+  return resultScbuyCoinAndroidRsp.lOrderId;
 }
 - (SCBuyCoinAndroidRspBuilder*) setLOrderId:(SInt64) value {
-  result.hasLOrderId = YES;
-  result.lOrderId = value;
+  resultScbuyCoinAndroidRsp.hasLOrderId = YES;
+  resultScbuyCoinAndroidRsp.lOrderId = value;
   return self;
 }
 - (SCBuyCoinAndroidRspBuilder*) clearLOrderId {
-  result.hasLOrderId = NO;
-  result.lOrderId = 0L;
+  resultScbuyCoinAndroidRsp.hasLOrderId = NO;
+  resultScbuyCoinAndroidRsp.lOrderId = 0L;
   return self;
 }
 @end

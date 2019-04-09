@@ -31,6 +31,19 @@ BOOL LEAGUE_ACTIsValidValue(LEAGUE_ACT value) {
       return NO;
   }
 }
+NSString *NSStringFromLEAGUE_ACT(LEAGUE_ACT value) {
+  switch (value) {
+    case LEAGUE_ACTLeagueAcceptInvite:
+      return @"LEAGUE_ACTLeagueAcceptInvite";
+    case LEAGUE_ACTLeagueDenyInvite:
+      return @"LEAGUE_ACTLeagueDenyInvite";
+    case LEAGUE_ACTLeagueRemoveInvite:
+      return @"LEAGUE_ACTLeagueRemoveInvite";
+    default:
+      return nil;
+  }
+}
+
 BOOL LEAGUE_SEARCH_TYPEIsValidValue(LEAGUE_SEARCH_TYPE value) {
   switch (value) {
     case LEAGUE_SEARCH_TYPELeagueIdSearch:
@@ -39,6 +52,15 @@ BOOL LEAGUE_SEARCH_TYPEIsValidValue(LEAGUE_SEARCH_TYPE value) {
       return NO;
   }
 }
+NSString *NSStringFromLEAGUE_SEARCH_TYPE(LEAGUE_SEARCH_TYPE value) {
+  switch (value) {
+    case LEAGUE_SEARCH_TYPELeagueIdSearch:
+      return @"LEAGUE_SEARCH_TYPELeagueIdSearch";
+    default:
+      return nil;
+  }
+}
+
 BOOL LEAGUE_MESSAGE_TYPEIsValidValue(LEAGUE_MESSAGE_TYPE value) {
   switch (value) {
     case LEAGUE_MESSAGE_TYPELeagueMessageApply:
@@ -52,6 +74,25 @@ BOOL LEAGUE_MESSAGE_TYPEIsValidValue(LEAGUE_MESSAGE_TYPE value) {
       return NO;
   }
 }
+NSString *NSStringFromLEAGUE_MESSAGE_TYPE(LEAGUE_MESSAGE_TYPE value) {
+  switch (value) {
+    case LEAGUE_MESSAGE_TYPELeagueMessageApply:
+      return @"LEAGUE_MESSAGE_TYPELeagueMessageApply";
+    case LEAGUE_MESSAGE_TYPELeagueMessageAccept:
+      return @"LEAGUE_MESSAGE_TYPELeagueMessageAccept";
+    case LEAGUE_MESSAGE_TYPELeagueMessageDeny:
+      return @"LEAGUE_MESSAGE_TYPELeagueMessageDeny";
+    case LEAGUE_MESSAGE_TYPELeagueMessageRemove:
+      return @"LEAGUE_MESSAGE_TYPELeagueMessageRemove";
+    case LEAGUE_MESSAGE_TYPELeagueMessageQuit:
+      return @"LEAGUE_MESSAGE_TYPELeagueMessageQuit";
+    case LEAGUE_MESSAGE_TYPELeagueMessageEnter:
+      return @"LEAGUE_MESSAGE_TYPELeagueMessageEnter";
+    default:
+      return nil;
+  }
+}
+
 @interface LeagueBaseInfo ()
 @property SInt64 lLeagueId;
 @property SInt64 stLeagueCreator;
@@ -77,123 +118,123 @@ BOOL LEAGUE_MESSAGE_TYPEIsValidValue(LEAGUE_MESSAGE_TYPE value) {
 - (BOOL) hasLLeagueId {
   return !!hasLLeagueId_;
 }
-- (void) setHasLLeagueId:(BOOL) value_ {
-  hasLLeagueId_ = !!value_;
+- (void) setHasLLeagueId:(BOOL) _value_ {
+  hasLLeagueId_ = !!_value_;
 }
 @synthesize lLeagueId;
 - (BOOL) hasStLeagueCreator {
   return !!hasStLeagueCreator_;
 }
-- (void) setHasStLeagueCreator:(BOOL) value_ {
-  hasStLeagueCreator_ = !!value_;
+- (void) setHasStLeagueCreator:(BOOL) _value_ {
+  hasStLeagueCreator_ = !!_value_;
 }
 @synthesize stLeagueCreator;
 - (BOOL) hasSLeagueName {
   return !!hasSLeagueName_;
 }
-- (void) setHasSLeagueName:(BOOL) value_ {
-  hasSLeagueName_ = !!value_;
+- (void) setHasSLeagueName:(BOOL) _value_ {
+  hasSLeagueName_ = !!_value_;
 }
 @synthesize sLeagueName;
 - (BOOL) hasBLeagueMute {
   return !!hasBLeagueMute_;
 }
-- (void) setHasBLeagueMute:(BOOL) value_ {
-  hasBLeagueMute_ = !!value_;
+- (void) setHasBLeagueMute:(BOOL) _value_ {
+  hasBLeagueMute_ = !!_value_;
 }
 @synthesize bLeagueMute;
 - (BOOL) hasIMaxMembers {
   return !!hasIMaxMembers_;
 }
-- (void) setHasIMaxMembers:(BOOL) value_ {
-  hasIMaxMembers_ = !!value_;
+- (void) setHasIMaxMembers:(BOOL) _value_ {
+  hasIMaxMembers_ = !!_value_;
 }
 @synthesize iMaxMembers;
 - (BOOL) hasLCreateTime {
   return !!hasLCreateTime_;
 }
-- (void) setHasLCreateTime:(BOOL) value_ {
-  hasLCreateTime_ = !!value_;
+- (void) setHasLCreateTime:(BOOL) _value_ {
+  hasLCreateTime_ = !!_value_;
 }
 @synthesize lCreateTime;
 - (BOOL) hasIStatus {
   return !!hasIStatus_;
 }
-- (void) setHasIStatus:(BOOL) value_ {
-  hasIStatus_ = !!value_;
+- (void) setHasIStatus:(BOOL) _value_ {
+  hasIStatus_ = !!_value_;
 }
 @synthesize iStatus;
 - (BOOL) hasBCredit {
   return !!hasBCredit_;
 }
-- (void) setHasBCredit:(BOOL) value_ {
-  hasBCredit_ = !!value_;
+- (void) setHasBCredit:(BOOL) _value_ {
+  hasBCredit_ = !!_value_;
 }
 @synthesize bCredit;
 - (BOOL) hasLCreditBalance {
   return !!hasLCreditBalance_;
 }
-- (void) setHasLCreditBalance:(BOOL) value_ {
-  hasLCreditBalance_ = !!value_;
+- (void) setHasLCreditBalance:(BOOL) _value_ {
+  hasLCreditBalance_ = !!_value_;
 }
 @synthesize lCreditBalance;
 - (BOOL) hasLCreditIssued {
   return !!hasLCreditIssued_;
 }
-- (void) setHasLCreditIssued:(BOOL) value_ {
-  hasLCreditIssued_ = !!value_;
+- (void) setHasLCreditIssued:(BOOL) _value_ {
+  hasLCreditIssued_ = !!_value_;
 }
 @synthesize lCreditIssued;
 - (BOOL) hasSLeagueCreditName {
   return !!hasSLeagueCreditName_;
 }
-- (void) setHasSLeagueCreditName:(BOOL) value_ {
-  hasSLeagueCreditName_ = !!value_;
+- (void) setHasSLeagueCreditName:(BOOL) _value_ {
+  hasSLeagueCreditName_ = !!_value_;
 }
 @synthesize sLeagueCreditName;
 - (BOOL) hasLDrawNum {
   return !!hasLDrawNum_;
 }
-- (void) setHasLDrawNum:(BOOL) value_ {
-  hasLDrawNum_ = !!value_;
+- (void) setHasLDrawNum:(BOOL) _value_ {
+  hasLDrawNum_ = !!_value_;
 }
 @synthesize lDrawNum;
 - (BOOL) hasLWinBackNum {
   return !!hasLWinBackNum_;
 }
-- (void) setHasLWinBackNum:(BOOL) value_ {
-  hasLWinBackNum_ = !!value_;
+- (void) setHasLWinBackNum:(BOOL) _value_ {
+  hasLWinBackNum_ = !!_value_;
 }
 @synthesize lWinBackNum;
 - (BOOL) hasLLoseBackNum {
   return !!hasLLoseBackNum_;
 }
-- (void) setHasLLoseBackNum:(BOOL) value_ {
-  hasLLoseBackNum_ = !!value_;
+- (void) setHasLLoseBackNum:(BOOL) _value_ {
+  hasLLoseBackNum_ = !!_value_;
 }
 @synthesize lLoseBackNum;
 - (BOOL) hasLInsHandsNum {
   return !!hasLInsHandsNum_;
 }
-- (void) setHasLInsHandsNum:(BOOL) value_ {
-  hasLInsHandsNum_ = !!value_;
+- (void) setHasLInsHandsNum:(BOOL) _value_ {
+  hasLInsHandsNum_ = !!_value_;
 }
 @synthesize lInsHandsNum;
 - (BOOL) hasBPotDrawCredit {
   return !!hasBPotDrawCredit_;
 }
-- (void) setHasBPotDrawCredit:(BOOL) value_ {
-  hasBPotDrawCredit_ = !!value_;
+- (void) setHasBPotDrawCredit:(BOOL) _value_ {
+  hasBPotDrawCredit_ = !!_value_;
 }
 @synthesize bPotDrawCredit;
 - (BOOL) hasLClubBackNum {
   return !!hasLClubBackNum_;
 }
-- (void) setHasLClubBackNum:(BOOL) value_ {
-  hasLClubBackNum_ = !!value_;
+- (void) setHasLClubBackNum:(BOOL) _value_ {
+  hasLClubBackNum_ = !!_value_;
 }
 @synthesize lClubBackNum;
-- (id) init {
+- (instancetype) init {
   if ((self = [super init])) {
     self.lLeagueId = 0L;
     self.stLeagueCreator = 0L;
@@ -221,10 +262,10 @@ static LeagueBaseInfo* defaultLeagueBaseInfoInstance = nil;
     defaultLeagueBaseInfoInstance = [[LeagueBaseInfo alloc] init];
   }
 }
-+ (LeagueBaseInfo*) defaultInstance {
++ (instancetype) defaultInstance {
   return defaultLeagueBaseInfoInstance;
 }
-- (LeagueBaseInfo*) defaultInstance {
+- (instancetype) defaultInstance {
   return defaultLeagueBaseInfoInstance;
 }
 - (BOOL) isInitialized {
@@ -439,6 +480,60 @@ static LeagueBaseInfo* defaultLeagueBaseInfoInstance = nil;
   }
   [self.unknownFields writeDescriptionTo:output withIndent:indent];
 }
+- (void) storeInDictionary:(NSMutableDictionary *)dictionary {
+  if (self.hasLLeagueId) {
+    [dictionary setObject: [NSNumber numberWithLongLong:self.lLeagueId] forKey: @"lLeagueId"];
+  }
+  if (self.hasStLeagueCreator) {
+    [dictionary setObject: [NSNumber numberWithLongLong:self.stLeagueCreator] forKey: @"stLeagueCreator"];
+  }
+  if (self.hasSLeagueName) {
+    [dictionary setObject: self.sLeagueName forKey: @"sLeagueName"];
+  }
+  if (self.hasBLeagueMute) {
+    [dictionary setObject: [NSNumber numberWithInteger:self.bLeagueMute] forKey: @"bLeagueMute"];
+  }
+  if (self.hasIMaxMembers) {
+    [dictionary setObject: [NSNumber numberWithInteger:self.iMaxMembers] forKey: @"iMaxMembers"];
+  }
+  if (self.hasLCreateTime) {
+    [dictionary setObject: [NSNumber numberWithLongLong:self.lCreateTime] forKey: @"lCreateTime"];
+  }
+  if (self.hasIStatus) {
+    [dictionary setObject: [NSNumber numberWithInteger:self.iStatus] forKey: @"iStatus"];
+  }
+  if (self.hasBCredit) {
+    [dictionary setObject: [NSNumber numberWithInteger:self.bCredit] forKey: @"bCredit"];
+  }
+  if (self.hasLCreditBalance) {
+    [dictionary setObject: [NSNumber numberWithLongLong:self.lCreditBalance] forKey: @"lCreditBalance"];
+  }
+  if (self.hasLCreditIssued) {
+    [dictionary setObject: [NSNumber numberWithLongLong:self.lCreditIssued] forKey: @"lCreditIssued"];
+  }
+  if (self.hasSLeagueCreditName) {
+    [dictionary setObject: self.sLeagueCreditName forKey: @"sLeagueCreditName"];
+  }
+  if (self.hasLDrawNum) {
+    [dictionary setObject: [NSNumber numberWithLongLong:self.lDrawNum] forKey: @"lDrawNum"];
+  }
+  if (self.hasLWinBackNum) {
+    [dictionary setObject: [NSNumber numberWithLongLong:self.lWinBackNum] forKey: @"lWinBackNum"];
+  }
+  if (self.hasLLoseBackNum) {
+    [dictionary setObject: [NSNumber numberWithLongLong:self.lLoseBackNum] forKey: @"lLoseBackNum"];
+  }
+  if (self.hasLInsHandsNum) {
+    [dictionary setObject: [NSNumber numberWithLongLong:self.lInsHandsNum] forKey: @"lInsHandsNum"];
+  }
+  if (self.hasBPotDrawCredit) {
+    [dictionary setObject: [NSNumber numberWithInteger:self.bPotDrawCredit] forKey: @"bPotDrawCredit"];
+  }
+  if (self.hasLClubBackNum) {
+    [dictionary setObject: [NSNumber numberWithLongLong:self.lClubBackNum] forKey: @"lClubBackNum"];
+  }
+  [self.unknownFields storeInDictionary:dictionary];
+}
 - (BOOL) isEqual:(id)other {
   if (other == self) {
     return YES;
@@ -543,26 +638,26 @@ static LeagueBaseInfo* defaultLeagueBaseInfoInstance = nil;
 @end
 
 @interface LeagueBaseInfoBuilder()
-@property (strong) LeagueBaseInfo* result;
+@property (strong) LeagueBaseInfo* resultLeagueBaseInfo;
 @end
 
 @implementation LeagueBaseInfoBuilder
-@synthesize result;
-- (id) init {
+@synthesize resultLeagueBaseInfo;
+- (instancetype) init {
   if ((self = [super init])) {
-    self.result = [[LeagueBaseInfo alloc] init];
+    self.resultLeagueBaseInfo = [[LeagueBaseInfo alloc] init];
   }
   return self;
 }
 - (PBGeneratedMessage*) internalGetResult {
-  return result;
+  return resultLeagueBaseInfo;
 }
 - (LeagueBaseInfoBuilder*) clear {
-  self.result = [[LeagueBaseInfo alloc] init];
+  self.resultLeagueBaseInfo = [[LeagueBaseInfo alloc] init];
   return self;
 }
 - (LeagueBaseInfoBuilder*) clone {
-  return [LeagueBaseInfo builderWithPrototype:result];
+  return [LeagueBaseInfo builderWithPrototype:resultLeagueBaseInfo];
 }
 - (LeagueBaseInfo*) defaultInstance {
   return [LeagueBaseInfo defaultInstance];
@@ -572,8 +667,8 @@ static LeagueBaseInfo* defaultLeagueBaseInfoInstance = nil;
   return [self buildPartial];
 }
 - (LeagueBaseInfo*) buildPartial {
-  LeagueBaseInfo* returnMe = result;
-  self.result = nil;
+  LeagueBaseInfo* returnMe = resultLeagueBaseInfo;
+  self.resultLeagueBaseInfo = nil;
   return returnMe;
 }
 - (LeagueBaseInfoBuilder*) mergeFrom:(LeagueBaseInfo*) other {
@@ -724,282 +819,282 @@ static LeagueBaseInfo* defaultLeagueBaseInfoInstance = nil;
   }
 }
 - (BOOL) hasLLeagueId {
-  return result.hasLLeagueId;
+  return resultLeagueBaseInfo.hasLLeagueId;
 }
 - (SInt64) lLeagueId {
-  return result.lLeagueId;
+  return resultLeagueBaseInfo.lLeagueId;
 }
 - (LeagueBaseInfoBuilder*) setLLeagueId:(SInt64) value {
-  result.hasLLeagueId = YES;
-  result.lLeagueId = value;
+  resultLeagueBaseInfo.hasLLeagueId = YES;
+  resultLeagueBaseInfo.lLeagueId = value;
   return self;
 }
 - (LeagueBaseInfoBuilder*) clearLLeagueId {
-  result.hasLLeagueId = NO;
-  result.lLeagueId = 0L;
+  resultLeagueBaseInfo.hasLLeagueId = NO;
+  resultLeagueBaseInfo.lLeagueId = 0L;
   return self;
 }
 - (BOOL) hasStLeagueCreator {
-  return result.hasStLeagueCreator;
+  return resultLeagueBaseInfo.hasStLeagueCreator;
 }
 - (SInt64) stLeagueCreator {
-  return result.stLeagueCreator;
+  return resultLeagueBaseInfo.stLeagueCreator;
 }
 - (LeagueBaseInfoBuilder*) setStLeagueCreator:(SInt64) value {
-  result.hasStLeagueCreator = YES;
-  result.stLeagueCreator = value;
+  resultLeagueBaseInfo.hasStLeagueCreator = YES;
+  resultLeagueBaseInfo.stLeagueCreator = value;
   return self;
 }
 - (LeagueBaseInfoBuilder*) clearStLeagueCreator {
-  result.hasStLeagueCreator = NO;
-  result.stLeagueCreator = 0L;
+  resultLeagueBaseInfo.hasStLeagueCreator = NO;
+  resultLeagueBaseInfo.stLeagueCreator = 0L;
   return self;
 }
 - (BOOL) hasSLeagueName {
-  return result.hasSLeagueName;
+  return resultLeagueBaseInfo.hasSLeagueName;
 }
 - (NSString*) sLeagueName {
-  return result.sLeagueName;
+  return resultLeagueBaseInfo.sLeagueName;
 }
 - (LeagueBaseInfoBuilder*) setSLeagueName:(NSString*) value {
-  result.hasSLeagueName = YES;
-  result.sLeagueName = value;
+  resultLeagueBaseInfo.hasSLeagueName = YES;
+  resultLeagueBaseInfo.sLeagueName = value;
   return self;
 }
 - (LeagueBaseInfoBuilder*) clearSLeagueName {
-  result.hasSLeagueName = NO;
-  result.sLeagueName = @"";
+  resultLeagueBaseInfo.hasSLeagueName = NO;
+  resultLeagueBaseInfo.sLeagueName = @"";
   return self;
 }
 - (BOOL) hasBLeagueMute {
-  return result.hasBLeagueMute;
+  return resultLeagueBaseInfo.hasBLeagueMute;
 }
 - (SInt32) bLeagueMute {
-  return result.bLeagueMute;
+  return resultLeagueBaseInfo.bLeagueMute;
 }
 - (LeagueBaseInfoBuilder*) setBLeagueMute:(SInt32) value {
-  result.hasBLeagueMute = YES;
-  result.bLeagueMute = value;
+  resultLeagueBaseInfo.hasBLeagueMute = YES;
+  resultLeagueBaseInfo.bLeagueMute = value;
   return self;
 }
 - (LeagueBaseInfoBuilder*) clearBLeagueMute {
-  result.hasBLeagueMute = NO;
-  result.bLeagueMute = 0;
+  resultLeagueBaseInfo.hasBLeagueMute = NO;
+  resultLeagueBaseInfo.bLeagueMute = 0;
   return self;
 }
 - (BOOL) hasIMaxMembers {
-  return result.hasIMaxMembers;
+  return resultLeagueBaseInfo.hasIMaxMembers;
 }
 - (SInt32) iMaxMembers {
-  return result.iMaxMembers;
+  return resultLeagueBaseInfo.iMaxMembers;
 }
 - (LeagueBaseInfoBuilder*) setIMaxMembers:(SInt32) value {
-  result.hasIMaxMembers = YES;
-  result.iMaxMembers = value;
+  resultLeagueBaseInfo.hasIMaxMembers = YES;
+  resultLeagueBaseInfo.iMaxMembers = value;
   return self;
 }
 - (LeagueBaseInfoBuilder*) clearIMaxMembers {
-  result.hasIMaxMembers = NO;
-  result.iMaxMembers = 0;
+  resultLeagueBaseInfo.hasIMaxMembers = NO;
+  resultLeagueBaseInfo.iMaxMembers = 0;
   return self;
 }
 - (BOOL) hasLCreateTime {
-  return result.hasLCreateTime;
+  return resultLeagueBaseInfo.hasLCreateTime;
 }
 - (SInt64) lCreateTime {
-  return result.lCreateTime;
+  return resultLeagueBaseInfo.lCreateTime;
 }
 - (LeagueBaseInfoBuilder*) setLCreateTime:(SInt64) value {
-  result.hasLCreateTime = YES;
-  result.lCreateTime = value;
+  resultLeagueBaseInfo.hasLCreateTime = YES;
+  resultLeagueBaseInfo.lCreateTime = value;
   return self;
 }
 - (LeagueBaseInfoBuilder*) clearLCreateTime {
-  result.hasLCreateTime = NO;
-  result.lCreateTime = 0L;
+  resultLeagueBaseInfo.hasLCreateTime = NO;
+  resultLeagueBaseInfo.lCreateTime = 0L;
   return self;
 }
 - (BOOL) hasIStatus {
-  return result.hasIStatus;
+  return resultLeagueBaseInfo.hasIStatus;
 }
 - (SInt32) iStatus {
-  return result.iStatus;
+  return resultLeagueBaseInfo.iStatus;
 }
 - (LeagueBaseInfoBuilder*) setIStatus:(SInt32) value {
-  result.hasIStatus = YES;
-  result.iStatus = value;
+  resultLeagueBaseInfo.hasIStatus = YES;
+  resultLeagueBaseInfo.iStatus = value;
   return self;
 }
 - (LeagueBaseInfoBuilder*) clearIStatus {
-  result.hasIStatus = NO;
-  result.iStatus = 0;
+  resultLeagueBaseInfo.hasIStatus = NO;
+  resultLeagueBaseInfo.iStatus = 0;
   return self;
 }
 - (BOOL) hasBCredit {
-  return result.hasBCredit;
+  return resultLeagueBaseInfo.hasBCredit;
 }
 - (SInt32) bCredit {
-  return result.bCredit;
+  return resultLeagueBaseInfo.bCredit;
 }
 - (LeagueBaseInfoBuilder*) setBCredit:(SInt32) value {
-  result.hasBCredit = YES;
-  result.bCredit = value;
+  resultLeagueBaseInfo.hasBCredit = YES;
+  resultLeagueBaseInfo.bCredit = value;
   return self;
 }
 - (LeagueBaseInfoBuilder*) clearBCredit {
-  result.hasBCredit = NO;
-  result.bCredit = 0;
+  resultLeagueBaseInfo.hasBCredit = NO;
+  resultLeagueBaseInfo.bCredit = 0;
   return self;
 }
 - (BOOL) hasLCreditBalance {
-  return result.hasLCreditBalance;
+  return resultLeagueBaseInfo.hasLCreditBalance;
 }
 - (SInt64) lCreditBalance {
-  return result.lCreditBalance;
+  return resultLeagueBaseInfo.lCreditBalance;
 }
 - (LeagueBaseInfoBuilder*) setLCreditBalance:(SInt64) value {
-  result.hasLCreditBalance = YES;
-  result.lCreditBalance = value;
+  resultLeagueBaseInfo.hasLCreditBalance = YES;
+  resultLeagueBaseInfo.lCreditBalance = value;
   return self;
 }
 - (LeagueBaseInfoBuilder*) clearLCreditBalance {
-  result.hasLCreditBalance = NO;
-  result.lCreditBalance = 0L;
+  resultLeagueBaseInfo.hasLCreditBalance = NO;
+  resultLeagueBaseInfo.lCreditBalance = 0L;
   return self;
 }
 - (BOOL) hasLCreditIssued {
-  return result.hasLCreditIssued;
+  return resultLeagueBaseInfo.hasLCreditIssued;
 }
 - (SInt64) lCreditIssued {
-  return result.lCreditIssued;
+  return resultLeagueBaseInfo.lCreditIssued;
 }
 - (LeagueBaseInfoBuilder*) setLCreditIssued:(SInt64) value {
-  result.hasLCreditIssued = YES;
-  result.lCreditIssued = value;
+  resultLeagueBaseInfo.hasLCreditIssued = YES;
+  resultLeagueBaseInfo.lCreditIssued = value;
   return self;
 }
 - (LeagueBaseInfoBuilder*) clearLCreditIssued {
-  result.hasLCreditIssued = NO;
-  result.lCreditIssued = 0L;
+  resultLeagueBaseInfo.hasLCreditIssued = NO;
+  resultLeagueBaseInfo.lCreditIssued = 0L;
   return self;
 }
 - (BOOL) hasSLeagueCreditName {
-  return result.hasSLeagueCreditName;
+  return resultLeagueBaseInfo.hasSLeagueCreditName;
 }
 - (NSString*) sLeagueCreditName {
-  return result.sLeagueCreditName;
+  return resultLeagueBaseInfo.sLeagueCreditName;
 }
 - (LeagueBaseInfoBuilder*) setSLeagueCreditName:(NSString*) value {
-  result.hasSLeagueCreditName = YES;
-  result.sLeagueCreditName = value;
+  resultLeagueBaseInfo.hasSLeagueCreditName = YES;
+  resultLeagueBaseInfo.sLeagueCreditName = value;
   return self;
 }
 - (LeagueBaseInfoBuilder*) clearSLeagueCreditName {
-  result.hasSLeagueCreditName = NO;
-  result.sLeagueCreditName = @"";
+  resultLeagueBaseInfo.hasSLeagueCreditName = NO;
+  resultLeagueBaseInfo.sLeagueCreditName = @"";
   return self;
 }
 - (BOOL) hasLDrawNum {
-  return result.hasLDrawNum;
+  return resultLeagueBaseInfo.hasLDrawNum;
 }
 - (SInt64) lDrawNum {
-  return result.lDrawNum;
+  return resultLeagueBaseInfo.lDrawNum;
 }
 - (LeagueBaseInfoBuilder*) setLDrawNum:(SInt64) value {
-  result.hasLDrawNum = YES;
-  result.lDrawNum = value;
+  resultLeagueBaseInfo.hasLDrawNum = YES;
+  resultLeagueBaseInfo.lDrawNum = value;
   return self;
 }
 - (LeagueBaseInfoBuilder*) clearLDrawNum {
-  result.hasLDrawNum = NO;
-  result.lDrawNum = 0L;
+  resultLeagueBaseInfo.hasLDrawNum = NO;
+  resultLeagueBaseInfo.lDrawNum = 0L;
   return self;
 }
 - (BOOL) hasLWinBackNum {
-  return result.hasLWinBackNum;
+  return resultLeagueBaseInfo.hasLWinBackNum;
 }
 - (SInt64) lWinBackNum {
-  return result.lWinBackNum;
+  return resultLeagueBaseInfo.lWinBackNum;
 }
 - (LeagueBaseInfoBuilder*) setLWinBackNum:(SInt64) value {
-  result.hasLWinBackNum = YES;
-  result.lWinBackNum = value;
+  resultLeagueBaseInfo.hasLWinBackNum = YES;
+  resultLeagueBaseInfo.lWinBackNum = value;
   return self;
 }
 - (LeagueBaseInfoBuilder*) clearLWinBackNum {
-  result.hasLWinBackNum = NO;
-  result.lWinBackNum = 0L;
+  resultLeagueBaseInfo.hasLWinBackNum = NO;
+  resultLeagueBaseInfo.lWinBackNum = 0L;
   return self;
 }
 - (BOOL) hasLLoseBackNum {
-  return result.hasLLoseBackNum;
+  return resultLeagueBaseInfo.hasLLoseBackNum;
 }
 - (SInt64) lLoseBackNum {
-  return result.lLoseBackNum;
+  return resultLeagueBaseInfo.lLoseBackNum;
 }
 - (LeagueBaseInfoBuilder*) setLLoseBackNum:(SInt64) value {
-  result.hasLLoseBackNum = YES;
-  result.lLoseBackNum = value;
+  resultLeagueBaseInfo.hasLLoseBackNum = YES;
+  resultLeagueBaseInfo.lLoseBackNum = value;
   return self;
 }
 - (LeagueBaseInfoBuilder*) clearLLoseBackNum {
-  result.hasLLoseBackNum = NO;
-  result.lLoseBackNum = 0L;
+  resultLeagueBaseInfo.hasLLoseBackNum = NO;
+  resultLeagueBaseInfo.lLoseBackNum = 0L;
   return self;
 }
 - (BOOL) hasLInsHandsNum {
-  return result.hasLInsHandsNum;
+  return resultLeagueBaseInfo.hasLInsHandsNum;
 }
 - (SInt64) lInsHandsNum {
-  return result.lInsHandsNum;
+  return resultLeagueBaseInfo.lInsHandsNum;
 }
 - (LeagueBaseInfoBuilder*) setLInsHandsNum:(SInt64) value {
-  result.hasLInsHandsNum = YES;
-  result.lInsHandsNum = value;
+  resultLeagueBaseInfo.hasLInsHandsNum = YES;
+  resultLeagueBaseInfo.lInsHandsNum = value;
   return self;
 }
 - (LeagueBaseInfoBuilder*) clearLInsHandsNum {
-  result.hasLInsHandsNum = NO;
-  result.lInsHandsNum = 0L;
+  resultLeagueBaseInfo.hasLInsHandsNum = NO;
+  resultLeagueBaseInfo.lInsHandsNum = 0L;
   return self;
 }
 - (BOOL) hasBPotDrawCredit {
-  return result.hasBPotDrawCredit;
+  return resultLeagueBaseInfo.hasBPotDrawCredit;
 }
 - (SInt32) bPotDrawCredit {
-  return result.bPotDrawCredit;
+  return resultLeagueBaseInfo.bPotDrawCredit;
 }
 - (LeagueBaseInfoBuilder*) setBPotDrawCredit:(SInt32) value {
-  result.hasBPotDrawCredit = YES;
-  result.bPotDrawCredit = value;
+  resultLeagueBaseInfo.hasBPotDrawCredit = YES;
+  resultLeagueBaseInfo.bPotDrawCredit = value;
   return self;
 }
 - (LeagueBaseInfoBuilder*) clearBPotDrawCredit {
-  result.hasBPotDrawCredit = NO;
-  result.bPotDrawCredit = 0;
+  resultLeagueBaseInfo.hasBPotDrawCredit = NO;
+  resultLeagueBaseInfo.bPotDrawCredit = 0;
   return self;
 }
 - (BOOL) hasLClubBackNum {
-  return result.hasLClubBackNum;
+  return resultLeagueBaseInfo.hasLClubBackNum;
 }
 - (SInt64) lClubBackNum {
-  return result.lClubBackNum;
+  return resultLeagueBaseInfo.lClubBackNum;
 }
 - (LeagueBaseInfoBuilder*) setLClubBackNum:(SInt64) value {
-  result.hasLClubBackNum = YES;
-  result.lClubBackNum = value;
+  resultLeagueBaseInfo.hasLClubBackNum = YES;
+  resultLeagueBaseInfo.lClubBackNum = value;
   return self;
 }
 - (LeagueBaseInfoBuilder*) clearLClubBackNum {
-  result.hasLClubBackNum = NO;
-  result.lClubBackNum = 0L;
+  resultLeagueBaseInfo.hasLClubBackNum = NO;
+  resultLeagueBaseInfo.lClubBackNum = 0L;
   return self;
 }
 @end
 
 @interface LeagueInfo ()
 @property (strong) LeagueBaseInfo* stLeagueBaseInfo;
-@property (strong) NSMutableArray * vClubBaseInfosArray;
+@property (strong) NSMutableArray<ClubBaseInfo*> * vClubBaseInfosArray;
 @end
 
 @implementation LeagueInfo
@@ -1007,13 +1102,13 @@ static LeagueBaseInfo* defaultLeagueBaseInfoInstance = nil;
 - (BOOL) hasStLeagueBaseInfo {
   return !!hasStLeagueBaseInfo_;
 }
-- (void) setHasStLeagueBaseInfo:(BOOL) value_ {
-  hasStLeagueBaseInfo_ = !!value_;
+- (void) setHasStLeagueBaseInfo:(BOOL) _value_ {
+  hasStLeagueBaseInfo_ = !!_value_;
 }
 @synthesize stLeagueBaseInfo;
 @synthesize vClubBaseInfosArray;
 @dynamic vClubBaseInfos;
-- (id) init {
+- (instancetype) init {
   if ((self = [super init])) {
     self.stLeagueBaseInfo = [LeagueBaseInfo defaultInstance];
   }
@@ -1025,13 +1120,13 @@ static LeagueInfo* defaultLeagueInfoInstance = nil;
     defaultLeagueInfoInstance = [[LeagueInfo alloc] init];
   }
 }
-+ (LeagueInfo*) defaultInstance {
++ (instancetype) defaultInstance {
   return defaultLeagueInfoInstance;
 }
-- (LeagueInfo*) defaultInstance {
+- (instancetype) defaultInstance {
   return defaultLeagueInfoInstance;
 }
-- (NSArray *)vClubBaseInfos {
+- (NSArray<ClubBaseInfo*> *)vClubBaseInfos {
   return vClubBaseInfosArray;
 }
 - (ClubBaseInfo*)vClubBaseInfosAtIndex:(NSUInteger)index {
@@ -1125,6 +1220,19 @@ static LeagueInfo* defaultLeagueInfoInstance = nil;
   }];
   [self.unknownFields writeDescriptionTo:output withIndent:indent];
 }
+- (void) storeInDictionary:(NSMutableDictionary *)dictionary {
+  if (self.hasStLeagueBaseInfo) {
+   NSMutableDictionary *messageDictionary = [NSMutableDictionary dictionary]; 
+   [self.stLeagueBaseInfo storeInDictionary:messageDictionary];
+   [dictionary setObject:[NSDictionary dictionaryWithDictionary:messageDictionary] forKey:@"stLeagueBaseInfo"];
+  }
+  for (ClubBaseInfo* element in self.vClubBaseInfosArray) {
+    NSMutableDictionary *elementDictionary = [NSMutableDictionary dictionary];
+    [element storeInDictionary:elementDictionary];
+    [dictionary setObject:[NSDictionary dictionaryWithDictionary:elementDictionary] forKey:@"vClubBaseInfos"];
+  }
+  [self.unknownFields storeInDictionary:dictionary];
+}
 - (BOOL) isEqual:(id)other {
   if (other == self) {
     return YES;
@@ -1153,26 +1261,26 @@ static LeagueInfo* defaultLeagueInfoInstance = nil;
 @end
 
 @interface LeagueInfoBuilder()
-@property (strong) LeagueInfo* result;
+@property (strong) LeagueInfo* resultLeagueInfo;
 @end
 
 @implementation LeagueInfoBuilder
-@synthesize result;
-- (id) init {
+@synthesize resultLeagueInfo;
+- (instancetype) init {
   if ((self = [super init])) {
-    self.result = [[LeagueInfo alloc] init];
+    self.resultLeagueInfo = [[LeagueInfo alloc] init];
   }
   return self;
 }
 - (PBGeneratedMessage*) internalGetResult {
-  return result;
+  return resultLeagueInfo;
 }
 - (LeagueInfoBuilder*) clear {
-  self.result = [[LeagueInfo alloc] init];
+  self.resultLeagueInfo = [[LeagueInfo alloc] init];
   return self;
 }
 - (LeagueInfoBuilder*) clone {
-  return [LeagueInfo builderWithPrototype:result];
+  return [LeagueInfo builderWithPrototype:resultLeagueInfo];
 }
 - (LeagueInfo*) defaultInstance {
   return [LeagueInfo defaultInstance];
@@ -1182,8 +1290,8 @@ static LeagueInfo* defaultLeagueInfoInstance = nil;
   return [self buildPartial];
 }
 - (LeagueInfo*) buildPartial {
-  LeagueInfo* returnMe = result;
-  self.result = nil;
+  LeagueInfo* returnMe = resultLeagueInfo;
+  self.resultLeagueInfo = nil;
   return returnMe;
 }
 - (LeagueInfoBuilder*) mergeFrom:(LeagueInfo*) other {
@@ -1194,10 +1302,10 @@ static LeagueInfo* defaultLeagueInfoInstance = nil;
     [self mergeStLeagueBaseInfo:other.stLeagueBaseInfo];
   }
   if (other.vClubBaseInfosArray.count > 0) {
-    if (result.vClubBaseInfosArray == nil) {
-      result.vClubBaseInfosArray = [[NSMutableArray alloc] initWithArray:other.vClubBaseInfosArray];
+    if (resultLeagueInfo.vClubBaseInfosArray == nil) {
+      resultLeagueInfo.vClubBaseInfosArray = [[NSMutableArray alloc] initWithArray:other.vClubBaseInfosArray];
     } else {
-      [result.vClubBaseInfosArray addObjectsFromArray:other.vClubBaseInfosArray];
+      [resultLeagueInfo.vClubBaseInfosArray addObjectsFromArray:other.vClubBaseInfosArray];
     }
   }
   [self mergeUnknownFields:other.unknownFields];
@@ -1240,54 +1348,54 @@ static LeagueInfo* defaultLeagueInfoInstance = nil;
   }
 }
 - (BOOL) hasStLeagueBaseInfo {
-  return result.hasStLeagueBaseInfo;
+  return resultLeagueInfo.hasStLeagueBaseInfo;
 }
 - (LeagueBaseInfo*) stLeagueBaseInfo {
-  return result.stLeagueBaseInfo;
+  return resultLeagueInfo.stLeagueBaseInfo;
 }
 - (LeagueInfoBuilder*) setStLeagueBaseInfo:(LeagueBaseInfo*) value {
-  result.hasStLeagueBaseInfo = YES;
-  result.stLeagueBaseInfo = value;
+  resultLeagueInfo.hasStLeagueBaseInfo = YES;
+  resultLeagueInfo.stLeagueBaseInfo = value;
   return self;
 }
 - (LeagueInfoBuilder*) setStLeagueBaseInfoBuilder:(LeagueBaseInfoBuilder*) builderForValue {
   return [self setStLeagueBaseInfo:[builderForValue build]];
 }
 - (LeagueInfoBuilder*) mergeStLeagueBaseInfo:(LeagueBaseInfo*) value {
-  if (result.hasStLeagueBaseInfo &&
-      result.stLeagueBaseInfo != [LeagueBaseInfo defaultInstance]) {
-    result.stLeagueBaseInfo =
-      [[[LeagueBaseInfo builderWithPrototype:result.stLeagueBaseInfo] mergeFrom:value] buildPartial];
+  if (resultLeagueInfo.hasStLeagueBaseInfo &&
+      resultLeagueInfo.stLeagueBaseInfo != [LeagueBaseInfo defaultInstance]) {
+    resultLeagueInfo.stLeagueBaseInfo =
+      [[[LeagueBaseInfo builderWithPrototype:resultLeagueInfo.stLeagueBaseInfo] mergeFrom:value] buildPartial];
   } else {
-    result.stLeagueBaseInfo = value;
+    resultLeagueInfo.stLeagueBaseInfo = value;
   }
-  result.hasStLeagueBaseInfo = YES;
+  resultLeagueInfo.hasStLeagueBaseInfo = YES;
   return self;
 }
 - (LeagueInfoBuilder*) clearStLeagueBaseInfo {
-  result.hasStLeagueBaseInfo = NO;
-  result.stLeagueBaseInfo = [LeagueBaseInfo defaultInstance];
+  resultLeagueInfo.hasStLeagueBaseInfo = NO;
+  resultLeagueInfo.stLeagueBaseInfo = [LeagueBaseInfo defaultInstance];
   return self;
 }
-- (NSMutableArray *)vClubBaseInfos {
-  return result.vClubBaseInfosArray;
+- (NSMutableArray<ClubBaseInfo*> *)vClubBaseInfos {
+  return resultLeagueInfo.vClubBaseInfosArray;
 }
 - (ClubBaseInfo*)vClubBaseInfosAtIndex:(NSUInteger)index {
-  return [result vClubBaseInfosAtIndex:index];
+  return [resultLeagueInfo vClubBaseInfosAtIndex:index];
 }
 - (LeagueInfoBuilder *)addVClubBaseInfos:(ClubBaseInfo*)value {
-  if (result.vClubBaseInfosArray == nil) {
-    result.vClubBaseInfosArray = [[NSMutableArray alloc]init];
+  if (resultLeagueInfo.vClubBaseInfosArray == nil) {
+    resultLeagueInfo.vClubBaseInfosArray = [[NSMutableArray alloc]init];
   }
-  [result.vClubBaseInfosArray addObject:value];
+  [resultLeagueInfo.vClubBaseInfosArray addObject:value];
   return self;
 }
-- (LeagueInfoBuilder *)setVClubBaseInfosArray:(NSArray *)array {
-  result.vClubBaseInfosArray = [[NSMutableArray alloc]initWithArray:array];
+- (LeagueInfoBuilder *)setVClubBaseInfosArray:(NSArray<ClubBaseInfo*> *)array {
+  resultLeagueInfo.vClubBaseInfosArray = [[NSMutableArray alloc]initWithArray:array];
   return self;
 }
 - (LeagueInfoBuilder *)clearVClubBaseInfos {
-  result.vClubBaseInfosArray = nil;
+  resultLeagueInfo.vClubBaseInfosArray = nil;
   return self;
 }
 @end
@@ -1303,25 +1411,25 @@ static LeagueInfo* defaultLeagueInfoInstance = nil;
 - (BOOL) hasUuid {
   return !!hasUuid_;
 }
-- (void) setHasUuid:(BOOL) value_ {
-  hasUuid_ = !!value_;
+- (void) setHasUuid:(BOOL) _value_ {
+  hasUuid_ = !!_value_;
 }
 @synthesize uuid;
 - (BOOL) hasLClubId {
   return !!hasLClubId_;
 }
-- (void) setHasLClubId:(BOOL) value_ {
-  hasLClubId_ = !!value_;
+- (void) setHasLClubId:(BOOL) _value_ {
+  hasLClubId_ = !!_value_;
 }
 @synthesize lClubId;
 - (BOOL) hasSLeagueName {
   return !!hasSLeagueName_;
 }
-- (void) setHasSLeagueName:(BOOL) value_ {
-  hasSLeagueName_ = !!value_;
+- (void) setHasSLeagueName:(BOOL) _value_ {
+  hasSLeagueName_ = !!_value_;
 }
 @synthesize sLeagueName;
-- (id) init {
+- (instancetype) init {
   if ((self = [super init])) {
     self.uuid = 0L;
     self.lClubId = 0L;
@@ -1335,10 +1443,10 @@ static CSCreateLeague* defaultCSCreateLeagueInstance = nil;
     defaultCSCreateLeagueInstance = [[CSCreateLeague alloc] init];
   }
 }
-+ (CSCreateLeague*) defaultInstance {
++ (instancetype) defaultInstance {
   return defaultCSCreateLeagueInstance;
 }
-- (CSCreateLeague*) defaultInstance {
+- (instancetype) defaultInstance {
   return defaultCSCreateLeagueInstance;
 }
 - (BOOL) isInitialized {
@@ -1427,6 +1535,18 @@ static CSCreateLeague* defaultCSCreateLeagueInstance = nil;
   }
   [self.unknownFields writeDescriptionTo:output withIndent:indent];
 }
+- (void) storeInDictionary:(NSMutableDictionary *)dictionary {
+  if (self.hasUuid) {
+    [dictionary setObject: [NSNumber numberWithLongLong:self.uuid] forKey: @"uuid"];
+  }
+  if (self.hasLClubId) {
+    [dictionary setObject: [NSNumber numberWithLongLong:self.lClubId] forKey: @"lClubId"];
+  }
+  if (self.hasSLeagueName) {
+    [dictionary setObject: self.sLeagueName forKey: @"sLeagueName"];
+  }
+  [self.unknownFields storeInDictionary:dictionary];
+}
 - (BOOL) isEqual:(id)other {
   if (other == self) {
     return YES;
@@ -1461,26 +1581,26 @@ static CSCreateLeague* defaultCSCreateLeagueInstance = nil;
 @end
 
 @interface CSCreateLeagueBuilder()
-@property (strong) CSCreateLeague* result;
+@property (strong) CSCreateLeague* resultCscreateLeague;
 @end
 
 @implementation CSCreateLeagueBuilder
-@synthesize result;
-- (id) init {
+@synthesize resultCscreateLeague;
+- (instancetype) init {
   if ((self = [super init])) {
-    self.result = [[CSCreateLeague alloc] init];
+    self.resultCscreateLeague = [[CSCreateLeague alloc] init];
   }
   return self;
 }
 - (PBGeneratedMessage*) internalGetResult {
-  return result;
+  return resultCscreateLeague;
 }
 - (CSCreateLeagueBuilder*) clear {
-  self.result = [[CSCreateLeague alloc] init];
+  self.resultCscreateLeague = [[CSCreateLeague alloc] init];
   return self;
 }
 - (CSCreateLeagueBuilder*) clone {
-  return [CSCreateLeague builderWithPrototype:result];
+  return [CSCreateLeague builderWithPrototype:resultCscreateLeague];
 }
 - (CSCreateLeague*) defaultInstance {
   return [CSCreateLeague defaultInstance];
@@ -1490,8 +1610,8 @@ static CSCreateLeague* defaultCSCreateLeagueInstance = nil;
   return [self buildPartial];
 }
 - (CSCreateLeague*) buildPartial {
-  CSCreateLeague* returnMe = result;
-  self.result = nil;
+  CSCreateLeague* returnMe = resultCscreateLeague;
+  self.resultCscreateLeague = nil;
   return returnMe;
 }
 - (CSCreateLeagueBuilder*) mergeFrom:(CSCreateLeague*) other {
@@ -1544,51 +1664,51 @@ static CSCreateLeague* defaultCSCreateLeagueInstance = nil;
   }
 }
 - (BOOL) hasUuid {
-  return result.hasUuid;
+  return resultCscreateLeague.hasUuid;
 }
 - (SInt64) uuid {
-  return result.uuid;
+  return resultCscreateLeague.uuid;
 }
 - (CSCreateLeagueBuilder*) setUuid:(SInt64) value {
-  result.hasUuid = YES;
-  result.uuid = value;
+  resultCscreateLeague.hasUuid = YES;
+  resultCscreateLeague.uuid = value;
   return self;
 }
 - (CSCreateLeagueBuilder*) clearUuid {
-  result.hasUuid = NO;
-  result.uuid = 0L;
+  resultCscreateLeague.hasUuid = NO;
+  resultCscreateLeague.uuid = 0L;
   return self;
 }
 - (BOOL) hasLClubId {
-  return result.hasLClubId;
+  return resultCscreateLeague.hasLClubId;
 }
 - (SInt64) lClubId {
-  return result.lClubId;
+  return resultCscreateLeague.lClubId;
 }
 - (CSCreateLeagueBuilder*) setLClubId:(SInt64) value {
-  result.hasLClubId = YES;
-  result.lClubId = value;
+  resultCscreateLeague.hasLClubId = YES;
+  resultCscreateLeague.lClubId = value;
   return self;
 }
 - (CSCreateLeagueBuilder*) clearLClubId {
-  result.hasLClubId = NO;
-  result.lClubId = 0L;
+  resultCscreateLeague.hasLClubId = NO;
+  resultCscreateLeague.lClubId = 0L;
   return self;
 }
 - (BOOL) hasSLeagueName {
-  return result.hasSLeagueName;
+  return resultCscreateLeague.hasSLeagueName;
 }
 - (NSString*) sLeagueName {
-  return result.sLeagueName;
+  return resultCscreateLeague.sLeagueName;
 }
 - (CSCreateLeagueBuilder*) setSLeagueName:(NSString*) value {
-  result.hasSLeagueName = YES;
-  result.sLeagueName = value;
+  resultCscreateLeague.hasSLeagueName = YES;
+  resultCscreateLeague.sLeagueName = value;
   return self;
 }
 - (CSCreateLeagueBuilder*) clearSLeagueName {
-  result.hasSLeagueName = NO;
-  result.sLeagueName = @"";
+  resultCscreateLeague.hasSLeagueName = NO;
+  resultCscreateLeague.sLeagueName = @"";
   return self;
 }
 @end
@@ -1603,18 +1723,18 @@ static CSCreateLeague* defaultCSCreateLeagueInstance = nil;
 - (BOOL) hasEErrCode {
   return !!hasEErrCode_;
 }
-- (void) setHasEErrCode:(BOOL) value_ {
-  hasEErrCode_ = !!value_;
+- (void) setHasEErrCode:(BOOL) _value_ {
+  hasEErrCode_ = !!_value_;
 }
 @synthesize eErrCode;
 - (BOOL) hasStLeagueInfo {
   return !!hasStLeagueInfo_;
 }
-- (void) setHasStLeagueInfo:(BOOL) value_ {
-  hasStLeagueInfo_ = !!value_;
+- (void) setHasStLeagueInfo:(BOOL) _value_ {
+  hasStLeagueInfo_ = !!_value_;
 }
 @synthesize stLeagueInfo;
-- (id) init {
+- (instancetype) init {
   if ((self = [super init])) {
     self.eErrCode = ERROR_CODE_TYPEErrorCodeTypeSuccess;
     self.stLeagueInfo = [LeagueInfo defaultInstance];
@@ -1627,10 +1747,10 @@ static SCCreateLeagueRsp* defaultSCCreateLeagueRspInstance = nil;
     defaultSCCreateLeagueRspInstance = [[SCCreateLeagueRsp alloc] init];
   }
 }
-+ (SCCreateLeagueRsp*) defaultInstance {
++ (instancetype) defaultInstance {
   return defaultSCCreateLeagueRspInstance;
 }
-- (SCCreateLeagueRsp*) defaultInstance {
+- (instancetype) defaultInstance {
   return defaultSCCreateLeagueRspInstance;
 }
 - (BOOL) isInitialized {
@@ -1702,7 +1822,7 @@ static SCCreateLeagueRsp* defaultSCCreateLeagueRspInstance = nil;
 }
 - (void) writeDescriptionTo:(NSMutableString*) output withIndent:(NSString*) indent {
   if (self.hasEErrCode) {
-    [output appendFormat:@"%@%@: %d\n", indent, @"eErrCode", self.eErrCode];
+    [output appendFormat:@"%@%@: %@\n", indent, @"eErrCode", NSStringFromERROR_CODE_TYPE(self.eErrCode)];
   }
   if (self.hasStLeagueInfo) {
     [output appendFormat:@"%@%@ {\n", indent, @"stLeagueInfo"];
@@ -1711,6 +1831,17 @@ static SCCreateLeagueRsp* defaultSCCreateLeagueRspInstance = nil;
     [output appendFormat:@"%@}\n", indent];
   }
   [self.unknownFields writeDescriptionTo:output withIndent:indent];
+}
+- (void) storeInDictionary:(NSMutableDictionary *)dictionary {
+  if (self.hasEErrCode) {
+    [dictionary setObject: @(self.eErrCode) forKey: @"eErrCode"];
+  }
+  if (self.hasStLeagueInfo) {
+   NSMutableDictionary *messageDictionary = [NSMutableDictionary dictionary]; 
+   [self.stLeagueInfo storeInDictionary:messageDictionary];
+   [dictionary setObject:[NSDictionary dictionaryWithDictionary:messageDictionary] forKey:@"stLeagueInfo"];
+  }
+  [self.unknownFields storeInDictionary:dictionary];
 }
 - (BOOL) isEqual:(id)other {
   if (other == self) {
@@ -1741,26 +1872,26 @@ static SCCreateLeagueRsp* defaultSCCreateLeagueRspInstance = nil;
 @end
 
 @interface SCCreateLeagueRspBuilder()
-@property (strong) SCCreateLeagueRsp* result;
+@property (strong) SCCreateLeagueRsp* resultSccreateLeagueRsp;
 @end
 
 @implementation SCCreateLeagueRspBuilder
-@synthesize result;
-- (id) init {
+@synthesize resultSccreateLeagueRsp;
+- (instancetype) init {
   if ((self = [super init])) {
-    self.result = [[SCCreateLeagueRsp alloc] init];
+    self.resultSccreateLeagueRsp = [[SCCreateLeagueRsp alloc] init];
   }
   return self;
 }
 - (PBGeneratedMessage*) internalGetResult {
-  return result;
+  return resultSccreateLeagueRsp;
 }
 - (SCCreateLeagueRspBuilder*) clear {
-  self.result = [[SCCreateLeagueRsp alloc] init];
+  self.resultSccreateLeagueRsp = [[SCCreateLeagueRsp alloc] init];
   return self;
 }
 - (SCCreateLeagueRspBuilder*) clone {
-  return [SCCreateLeagueRsp builderWithPrototype:result];
+  return [SCCreateLeagueRsp builderWithPrototype:resultSccreateLeagueRsp];
 }
 - (SCCreateLeagueRsp*) defaultInstance {
   return [SCCreateLeagueRsp defaultInstance];
@@ -1770,8 +1901,8 @@ static SCCreateLeagueRsp* defaultSCCreateLeagueRspInstance = nil;
   return [self buildPartial];
 }
 - (SCCreateLeagueRsp*) buildPartial {
-  SCCreateLeagueRsp* returnMe = result;
-  self.result = nil;
+  SCCreateLeagueRsp* returnMe = resultSccreateLeagueRsp;
+  self.resultSccreateLeagueRsp = nil;
   return returnMe;
 }
 - (SCCreateLeagueRspBuilder*) mergeFrom:(SCCreateLeagueRsp*) other {
@@ -1827,49 +1958,49 @@ static SCCreateLeagueRsp* defaultSCCreateLeagueRspInstance = nil;
   }
 }
 - (BOOL) hasEErrCode {
-  return result.hasEErrCode;
+  return resultSccreateLeagueRsp.hasEErrCode;
 }
 - (ERROR_CODE_TYPE) eErrCode {
-  return result.eErrCode;
+  return resultSccreateLeagueRsp.eErrCode;
 }
 - (SCCreateLeagueRspBuilder*) setEErrCode:(ERROR_CODE_TYPE) value {
-  result.hasEErrCode = YES;
-  result.eErrCode = value;
+  resultSccreateLeagueRsp.hasEErrCode = YES;
+  resultSccreateLeagueRsp.eErrCode = value;
   return self;
 }
 - (SCCreateLeagueRspBuilder*) clearEErrCode {
-  result.hasEErrCode = NO;
-  result.eErrCode = ERROR_CODE_TYPEErrorCodeTypeSuccess;
+  resultSccreateLeagueRsp.hasEErrCode = NO;
+  resultSccreateLeagueRsp.eErrCode = ERROR_CODE_TYPEErrorCodeTypeSuccess;
   return self;
 }
 - (BOOL) hasStLeagueInfo {
-  return result.hasStLeagueInfo;
+  return resultSccreateLeagueRsp.hasStLeagueInfo;
 }
 - (LeagueInfo*) stLeagueInfo {
-  return result.stLeagueInfo;
+  return resultSccreateLeagueRsp.stLeagueInfo;
 }
 - (SCCreateLeagueRspBuilder*) setStLeagueInfo:(LeagueInfo*) value {
-  result.hasStLeagueInfo = YES;
-  result.stLeagueInfo = value;
+  resultSccreateLeagueRsp.hasStLeagueInfo = YES;
+  resultSccreateLeagueRsp.stLeagueInfo = value;
   return self;
 }
 - (SCCreateLeagueRspBuilder*) setStLeagueInfoBuilder:(LeagueInfoBuilder*) builderForValue {
   return [self setStLeagueInfo:[builderForValue build]];
 }
 - (SCCreateLeagueRspBuilder*) mergeStLeagueInfo:(LeagueInfo*) value {
-  if (result.hasStLeagueInfo &&
-      result.stLeagueInfo != [LeagueInfo defaultInstance]) {
-    result.stLeagueInfo =
-      [[[LeagueInfo builderWithPrototype:result.stLeagueInfo] mergeFrom:value] buildPartial];
+  if (resultSccreateLeagueRsp.hasStLeagueInfo &&
+      resultSccreateLeagueRsp.stLeagueInfo != [LeagueInfo defaultInstance]) {
+    resultSccreateLeagueRsp.stLeagueInfo =
+      [[[LeagueInfo builderWithPrototype:resultSccreateLeagueRsp.stLeagueInfo] mergeFrom:value] buildPartial];
   } else {
-    result.stLeagueInfo = value;
+    resultSccreateLeagueRsp.stLeagueInfo = value;
   }
-  result.hasStLeagueInfo = YES;
+  resultSccreateLeagueRsp.hasStLeagueInfo = YES;
   return self;
 }
 - (SCCreateLeagueRspBuilder*) clearStLeagueInfo {
-  result.hasStLeagueInfo = NO;
-  result.stLeagueInfo = [LeagueInfo defaultInstance];
+  resultSccreateLeagueRsp.hasStLeagueInfo = NO;
+  resultSccreateLeagueRsp.stLeagueInfo = [LeagueInfo defaultInstance];
   return self;
 }
 @end
@@ -1886,32 +2017,32 @@ static SCCreateLeagueRsp* defaultSCCreateLeagueRspInstance = nil;
 - (BOOL) hasUuid {
   return !!hasUuid_;
 }
-- (void) setHasUuid:(BOOL) value_ {
-  hasUuid_ = !!value_;
+- (void) setHasUuid:(BOOL) _value_ {
+  hasUuid_ = !!_value_;
 }
 @synthesize uuid;
 - (BOOL) hasLClubId {
   return !!hasLClubId_;
 }
-- (void) setHasLClubId:(BOOL) value_ {
-  hasLClubId_ = !!value_;
+- (void) setHasLClubId:(BOOL) _value_ {
+  hasLClubId_ = !!_value_;
 }
 @synthesize lClubId;
 - (BOOL) hasLLeagueId {
   return !!hasLLeagueId_;
 }
-- (void) setHasLLeagueId:(BOOL) value_ {
-  hasLLeagueId_ = !!value_;
+- (void) setHasLLeagueId:(BOOL) _value_ {
+  hasLLeagueId_ = !!_value_;
 }
 @synthesize lLeagueId;
 - (BOOL) hasSHint {
   return !!hasSHint_;
 }
-- (void) setHasSHint:(BOOL) value_ {
-  hasSHint_ = !!value_;
+- (void) setHasSHint:(BOOL) _value_ {
+  hasSHint_ = !!_value_;
 }
 @synthesize sHint;
-- (id) init {
+- (instancetype) init {
   if ((self = [super init])) {
     self.uuid = 0L;
     self.lClubId = 0L;
@@ -1926,10 +2057,10 @@ static CSEnterLeague* defaultCSEnterLeagueInstance = nil;
     defaultCSEnterLeagueInstance = [[CSEnterLeague alloc] init];
   }
 }
-+ (CSEnterLeague*) defaultInstance {
++ (instancetype) defaultInstance {
   return defaultCSEnterLeagueInstance;
 }
-- (CSEnterLeague*) defaultInstance {
+- (instancetype) defaultInstance {
   return defaultCSEnterLeagueInstance;
 }
 - (BOOL) isInitialized {
@@ -2027,6 +2158,21 @@ static CSEnterLeague* defaultCSEnterLeagueInstance = nil;
   }
   [self.unknownFields writeDescriptionTo:output withIndent:indent];
 }
+- (void) storeInDictionary:(NSMutableDictionary *)dictionary {
+  if (self.hasUuid) {
+    [dictionary setObject: [NSNumber numberWithLongLong:self.uuid] forKey: @"uuid"];
+  }
+  if (self.hasLClubId) {
+    [dictionary setObject: [NSNumber numberWithLongLong:self.lClubId] forKey: @"lClubId"];
+  }
+  if (self.hasLLeagueId) {
+    [dictionary setObject: [NSNumber numberWithLongLong:self.lLeagueId] forKey: @"lLeagueId"];
+  }
+  if (self.hasSHint) {
+    [dictionary setObject: self.sHint forKey: @"sHint"];
+  }
+  [self.unknownFields storeInDictionary:dictionary];
+}
 - (BOOL) isEqual:(id)other {
   if (other == self) {
     return YES;
@@ -2066,26 +2212,26 @@ static CSEnterLeague* defaultCSEnterLeagueInstance = nil;
 @end
 
 @interface CSEnterLeagueBuilder()
-@property (strong) CSEnterLeague* result;
+@property (strong) CSEnterLeague* resultCsenterLeague;
 @end
 
 @implementation CSEnterLeagueBuilder
-@synthesize result;
-- (id) init {
+@synthesize resultCsenterLeague;
+- (instancetype) init {
   if ((self = [super init])) {
-    self.result = [[CSEnterLeague alloc] init];
+    self.resultCsenterLeague = [[CSEnterLeague alloc] init];
   }
   return self;
 }
 - (PBGeneratedMessage*) internalGetResult {
-  return result;
+  return resultCsenterLeague;
 }
 - (CSEnterLeagueBuilder*) clear {
-  self.result = [[CSEnterLeague alloc] init];
+  self.resultCsenterLeague = [[CSEnterLeague alloc] init];
   return self;
 }
 - (CSEnterLeagueBuilder*) clone {
-  return [CSEnterLeague builderWithPrototype:result];
+  return [CSEnterLeague builderWithPrototype:resultCsenterLeague];
 }
 - (CSEnterLeague*) defaultInstance {
   return [CSEnterLeague defaultInstance];
@@ -2095,8 +2241,8 @@ static CSEnterLeague* defaultCSEnterLeagueInstance = nil;
   return [self buildPartial];
 }
 - (CSEnterLeague*) buildPartial {
-  CSEnterLeague* returnMe = result;
-  self.result = nil;
+  CSEnterLeague* returnMe = resultCsenterLeague;
+  self.resultCsenterLeague = nil;
   return returnMe;
 }
 - (CSEnterLeagueBuilder*) mergeFrom:(CSEnterLeague*) other {
@@ -2156,67 +2302,67 @@ static CSEnterLeague* defaultCSEnterLeagueInstance = nil;
   }
 }
 - (BOOL) hasUuid {
-  return result.hasUuid;
+  return resultCsenterLeague.hasUuid;
 }
 - (SInt64) uuid {
-  return result.uuid;
+  return resultCsenterLeague.uuid;
 }
 - (CSEnterLeagueBuilder*) setUuid:(SInt64) value {
-  result.hasUuid = YES;
-  result.uuid = value;
+  resultCsenterLeague.hasUuid = YES;
+  resultCsenterLeague.uuid = value;
   return self;
 }
 - (CSEnterLeagueBuilder*) clearUuid {
-  result.hasUuid = NO;
-  result.uuid = 0L;
+  resultCsenterLeague.hasUuid = NO;
+  resultCsenterLeague.uuid = 0L;
   return self;
 }
 - (BOOL) hasLClubId {
-  return result.hasLClubId;
+  return resultCsenterLeague.hasLClubId;
 }
 - (SInt64) lClubId {
-  return result.lClubId;
+  return resultCsenterLeague.lClubId;
 }
 - (CSEnterLeagueBuilder*) setLClubId:(SInt64) value {
-  result.hasLClubId = YES;
-  result.lClubId = value;
+  resultCsenterLeague.hasLClubId = YES;
+  resultCsenterLeague.lClubId = value;
   return self;
 }
 - (CSEnterLeagueBuilder*) clearLClubId {
-  result.hasLClubId = NO;
-  result.lClubId = 0L;
+  resultCsenterLeague.hasLClubId = NO;
+  resultCsenterLeague.lClubId = 0L;
   return self;
 }
 - (BOOL) hasLLeagueId {
-  return result.hasLLeagueId;
+  return resultCsenterLeague.hasLLeagueId;
 }
 - (SInt64) lLeagueId {
-  return result.lLeagueId;
+  return resultCsenterLeague.lLeagueId;
 }
 - (CSEnterLeagueBuilder*) setLLeagueId:(SInt64) value {
-  result.hasLLeagueId = YES;
-  result.lLeagueId = value;
+  resultCsenterLeague.hasLLeagueId = YES;
+  resultCsenterLeague.lLeagueId = value;
   return self;
 }
 - (CSEnterLeagueBuilder*) clearLLeagueId {
-  result.hasLLeagueId = NO;
-  result.lLeagueId = 0L;
+  resultCsenterLeague.hasLLeagueId = NO;
+  resultCsenterLeague.lLeagueId = 0L;
   return self;
 }
 - (BOOL) hasSHint {
-  return result.hasSHint;
+  return resultCsenterLeague.hasSHint;
 }
 - (NSString*) sHint {
-  return result.sHint;
+  return resultCsenterLeague.sHint;
 }
 - (CSEnterLeagueBuilder*) setSHint:(NSString*) value {
-  result.hasSHint = YES;
-  result.sHint = value;
+  resultCsenterLeague.hasSHint = YES;
+  resultCsenterLeague.sHint = value;
   return self;
 }
 - (CSEnterLeagueBuilder*) clearSHint {
-  result.hasSHint = NO;
-  result.sHint = @"";
+  resultCsenterLeague.hasSHint = NO;
+  resultCsenterLeague.sHint = @"";
   return self;
 }
 @end
@@ -2231,18 +2377,18 @@ static CSEnterLeague* defaultCSEnterLeagueInstance = nil;
 - (BOOL) hasEErrCode {
   return !!hasEErrCode_;
 }
-- (void) setHasEErrCode:(BOOL) value_ {
-  hasEErrCode_ = !!value_;
+- (void) setHasEErrCode:(BOOL) _value_ {
+  hasEErrCode_ = !!_value_;
 }
 @synthesize eErrCode;
 - (BOOL) hasLLeagueId {
   return !!hasLLeagueId_;
 }
-- (void) setHasLLeagueId:(BOOL) value_ {
-  hasLLeagueId_ = !!value_;
+- (void) setHasLLeagueId:(BOOL) _value_ {
+  hasLLeagueId_ = !!_value_;
 }
 @synthesize lLeagueId;
-- (id) init {
+- (instancetype) init {
   if ((self = [super init])) {
     self.eErrCode = ERROR_CODE_TYPEErrorCodeTypeSuccess;
     self.lLeagueId = 0L;
@@ -2255,10 +2401,10 @@ static SCEnterLeagueRsp* defaultSCEnterLeagueRspInstance = nil;
     defaultSCEnterLeagueRspInstance = [[SCEnterLeagueRsp alloc] init];
   }
 }
-+ (SCEnterLeagueRsp*) defaultInstance {
++ (instancetype) defaultInstance {
   return defaultSCEnterLeagueRspInstance;
 }
-- (SCEnterLeagueRsp*) defaultInstance {
+- (instancetype) defaultInstance {
   return defaultSCEnterLeagueRspInstance;
 }
 - (BOOL) isInitialized {
@@ -2325,12 +2471,21 @@ static SCEnterLeagueRsp* defaultSCEnterLeagueRspInstance = nil;
 }
 - (void) writeDescriptionTo:(NSMutableString*) output withIndent:(NSString*) indent {
   if (self.hasEErrCode) {
-    [output appendFormat:@"%@%@: %d\n", indent, @"eErrCode", self.eErrCode];
+    [output appendFormat:@"%@%@: %@\n", indent, @"eErrCode", NSStringFromERROR_CODE_TYPE(self.eErrCode)];
   }
   if (self.hasLLeagueId) {
     [output appendFormat:@"%@%@: %@\n", indent, @"lLeagueId", [NSNumber numberWithLongLong:self.lLeagueId]];
   }
   [self.unknownFields writeDescriptionTo:output withIndent:indent];
+}
+- (void) storeInDictionary:(NSMutableDictionary *)dictionary {
+  if (self.hasEErrCode) {
+    [dictionary setObject: @(self.eErrCode) forKey: @"eErrCode"];
+  }
+  if (self.hasLLeagueId) {
+    [dictionary setObject: [NSNumber numberWithLongLong:self.lLeagueId] forKey: @"lLeagueId"];
+  }
+  [self.unknownFields storeInDictionary:dictionary];
 }
 - (BOOL) isEqual:(id)other {
   if (other == self) {
@@ -2361,26 +2516,26 @@ static SCEnterLeagueRsp* defaultSCEnterLeagueRspInstance = nil;
 @end
 
 @interface SCEnterLeagueRspBuilder()
-@property (strong) SCEnterLeagueRsp* result;
+@property (strong) SCEnterLeagueRsp* resultScenterLeagueRsp;
 @end
 
 @implementation SCEnterLeagueRspBuilder
-@synthesize result;
-- (id) init {
+@synthesize resultScenterLeagueRsp;
+- (instancetype) init {
   if ((self = [super init])) {
-    self.result = [[SCEnterLeagueRsp alloc] init];
+    self.resultScenterLeagueRsp = [[SCEnterLeagueRsp alloc] init];
   }
   return self;
 }
 - (PBGeneratedMessage*) internalGetResult {
-  return result;
+  return resultScenterLeagueRsp;
 }
 - (SCEnterLeagueRspBuilder*) clear {
-  self.result = [[SCEnterLeagueRsp alloc] init];
+  self.resultScenterLeagueRsp = [[SCEnterLeagueRsp alloc] init];
   return self;
 }
 - (SCEnterLeagueRspBuilder*) clone {
-  return [SCEnterLeagueRsp builderWithPrototype:result];
+  return [SCEnterLeagueRsp builderWithPrototype:resultScenterLeagueRsp];
 }
 - (SCEnterLeagueRsp*) defaultInstance {
   return [SCEnterLeagueRsp defaultInstance];
@@ -2390,8 +2545,8 @@ static SCEnterLeagueRsp* defaultSCEnterLeagueRspInstance = nil;
   return [self buildPartial];
 }
 - (SCEnterLeagueRsp*) buildPartial {
-  SCEnterLeagueRsp* returnMe = result;
-  self.result = nil;
+  SCEnterLeagueRsp* returnMe = resultScenterLeagueRsp;
+  self.resultScenterLeagueRsp = nil;
   return returnMe;
 }
 - (SCEnterLeagueRspBuilder*) mergeFrom:(SCEnterLeagueRsp*) other {
@@ -2442,35 +2597,35 @@ static SCEnterLeagueRsp* defaultSCEnterLeagueRspInstance = nil;
   }
 }
 - (BOOL) hasEErrCode {
-  return result.hasEErrCode;
+  return resultScenterLeagueRsp.hasEErrCode;
 }
 - (ERROR_CODE_TYPE) eErrCode {
-  return result.eErrCode;
+  return resultScenterLeagueRsp.eErrCode;
 }
 - (SCEnterLeagueRspBuilder*) setEErrCode:(ERROR_CODE_TYPE) value {
-  result.hasEErrCode = YES;
-  result.eErrCode = value;
+  resultScenterLeagueRsp.hasEErrCode = YES;
+  resultScenterLeagueRsp.eErrCode = value;
   return self;
 }
 - (SCEnterLeagueRspBuilder*) clearEErrCode {
-  result.hasEErrCode = NO;
-  result.eErrCode = ERROR_CODE_TYPEErrorCodeTypeSuccess;
+  resultScenterLeagueRsp.hasEErrCode = NO;
+  resultScenterLeagueRsp.eErrCode = ERROR_CODE_TYPEErrorCodeTypeSuccess;
   return self;
 }
 - (BOOL) hasLLeagueId {
-  return result.hasLLeagueId;
+  return resultScenterLeagueRsp.hasLLeagueId;
 }
 - (SInt64) lLeagueId {
-  return result.lLeagueId;
+  return resultScenterLeagueRsp.lLeagueId;
 }
 - (SCEnterLeagueRspBuilder*) setLLeagueId:(SInt64) value {
-  result.hasLLeagueId = YES;
-  result.lLeagueId = value;
+  resultScenterLeagueRsp.hasLLeagueId = YES;
+  resultScenterLeagueRsp.lLeagueId = value;
   return self;
 }
 - (SCEnterLeagueRspBuilder*) clearLLeagueId {
-  result.hasLLeagueId = NO;
-  result.lLeagueId = 0L;
+  resultScenterLeagueRsp.hasLLeagueId = NO;
+  resultScenterLeagueRsp.lLeagueId = 0L;
   return self;
 }
 @end
@@ -2489,46 +2644,46 @@ static SCEnterLeagueRsp* defaultSCEnterLeagueRspInstance = nil;
 - (BOOL) hasUuid {
   return !!hasUuid_;
 }
-- (void) setHasUuid:(BOOL) value_ {
-  hasUuid_ = !!value_;
+- (void) setHasUuid:(BOOL) _value_ {
+  hasUuid_ = !!_value_;
 }
 @synthesize uuid;
 - (BOOL) hasLClubId {
   return !!hasLClubId_;
 }
-- (void) setHasLClubId:(BOOL) value_ {
-  hasLClubId_ = !!value_;
+- (void) setHasLClubId:(BOOL) _value_ {
+  hasLClubId_ = !!_value_;
 }
 @synthesize lClubId;
 - (BOOL) hasLLeagueId {
   return !!hasLLeagueId_;
 }
-- (void) setHasLLeagueId:(BOOL) value_ {
-  hasLLeagueId_ = !!value_;
+- (void) setHasLLeagueId:(BOOL) _value_ {
+  hasLLeagueId_ = !!_value_;
 }
 @synthesize lLeagueId;
 - (BOOL) hasLActionedClubdId {
   return !!hasLActionedClubdId_;
 }
-- (void) setHasLActionedClubdId:(BOOL) value_ {
-  hasLActionedClubdId_ = !!value_;
+- (void) setHasLActionedClubdId:(BOOL) _value_ {
+  hasLActionedClubdId_ = !!_value_;
 }
 @synthesize lActionedClubdId;
 - (BOOL) hasELeagueAct {
   return !!hasELeagueAct_;
 }
-- (void) setHasELeagueAct:(BOOL) value_ {
-  hasELeagueAct_ = !!value_;
+- (void) setHasELeagueAct:(BOOL) _value_ {
+  hasELeagueAct_ = !!_value_;
 }
 @synthesize eLeagueAct;
 - (BOOL) hasSHint {
   return !!hasSHint_;
 }
-- (void) setHasSHint:(BOOL) value_ {
-  hasSHint_ = !!value_;
+- (void) setHasSHint:(BOOL) _value_ {
+  hasSHint_ = !!_value_;
 }
 @synthesize sHint;
-- (id) init {
+- (instancetype) init {
   if ((self = [super init])) {
     self.uuid = 0L;
     self.lClubId = 0L;
@@ -2545,10 +2700,10 @@ static CSLeagueAction* defaultCSLeagueActionInstance = nil;
     defaultCSLeagueActionInstance = [[CSLeagueAction alloc] init];
   }
 }
-+ (CSLeagueAction*) defaultInstance {
++ (instancetype) defaultInstance {
   return defaultCSLeagueActionInstance;
 }
-- (CSLeagueAction*) defaultInstance {
+- (instancetype) defaultInstance {
   return defaultCSLeagueActionInstance;
 }
 - (BOOL) isInitialized {
@@ -2663,12 +2818,33 @@ static CSLeagueAction* defaultCSLeagueActionInstance = nil;
     [output appendFormat:@"%@%@: %@\n", indent, @"lActionedClubdId", [NSNumber numberWithLongLong:self.lActionedClubdId]];
   }
   if (self.hasELeagueAct) {
-    [output appendFormat:@"%@%@: %d\n", indent, @"eLeagueAct", self.eLeagueAct];
+    [output appendFormat:@"%@%@: %@\n", indent, @"eLeagueAct", NSStringFromLEAGUE_ACT(self.eLeagueAct)];
   }
   if (self.hasSHint) {
     [output appendFormat:@"%@%@: %@\n", indent, @"sHint", self.sHint];
   }
   [self.unknownFields writeDescriptionTo:output withIndent:indent];
+}
+- (void) storeInDictionary:(NSMutableDictionary *)dictionary {
+  if (self.hasUuid) {
+    [dictionary setObject: [NSNumber numberWithLongLong:self.uuid] forKey: @"uuid"];
+  }
+  if (self.hasLClubId) {
+    [dictionary setObject: [NSNumber numberWithLongLong:self.lClubId] forKey: @"lClubId"];
+  }
+  if (self.hasLLeagueId) {
+    [dictionary setObject: [NSNumber numberWithLongLong:self.lLeagueId] forKey: @"lLeagueId"];
+  }
+  if (self.hasLActionedClubdId) {
+    [dictionary setObject: [NSNumber numberWithLongLong:self.lActionedClubdId] forKey: @"lActionedClubdId"];
+  }
+  if (self.hasELeagueAct) {
+    [dictionary setObject: @(self.eLeagueAct) forKey: @"eLeagueAct"];
+  }
+  if (self.hasSHint) {
+    [dictionary setObject: self.sHint forKey: @"sHint"];
+  }
+  [self.unknownFields storeInDictionary:dictionary];
 }
 - (BOOL) isEqual:(id)other {
   if (other == self) {
@@ -2719,26 +2895,26 @@ static CSLeagueAction* defaultCSLeagueActionInstance = nil;
 @end
 
 @interface CSLeagueActionBuilder()
-@property (strong) CSLeagueAction* result;
+@property (strong) CSLeagueAction* resultCsleagueAction;
 @end
 
 @implementation CSLeagueActionBuilder
-@synthesize result;
-- (id) init {
+@synthesize resultCsleagueAction;
+- (instancetype) init {
   if ((self = [super init])) {
-    self.result = [[CSLeagueAction alloc] init];
+    self.resultCsleagueAction = [[CSLeagueAction alloc] init];
   }
   return self;
 }
 - (PBGeneratedMessage*) internalGetResult {
-  return result;
+  return resultCsleagueAction;
 }
 - (CSLeagueActionBuilder*) clear {
-  self.result = [[CSLeagueAction alloc] init];
+  self.resultCsleagueAction = [[CSLeagueAction alloc] init];
   return self;
 }
 - (CSLeagueActionBuilder*) clone {
-  return [CSLeagueAction builderWithPrototype:result];
+  return [CSLeagueAction builderWithPrototype:resultCsleagueAction];
 }
 - (CSLeagueAction*) defaultInstance {
   return [CSLeagueAction defaultInstance];
@@ -2748,8 +2924,8 @@ static CSLeagueAction* defaultCSLeagueActionInstance = nil;
   return [self buildPartial];
 }
 - (CSLeagueAction*) buildPartial {
-  CSLeagueAction* returnMe = result;
-  self.result = nil;
+  CSLeagueAction* returnMe = resultCsleagueAction;
+  self.resultCsleagueAction = nil;
   return returnMe;
 }
 - (CSLeagueActionBuilder*) mergeFrom:(CSLeagueAction*) other {
@@ -2828,99 +3004,99 @@ static CSLeagueAction* defaultCSLeagueActionInstance = nil;
   }
 }
 - (BOOL) hasUuid {
-  return result.hasUuid;
+  return resultCsleagueAction.hasUuid;
 }
 - (SInt64) uuid {
-  return result.uuid;
+  return resultCsleagueAction.uuid;
 }
 - (CSLeagueActionBuilder*) setUuid:(SInt64) value {
-  result.hasUuid = YES;
-  result.uuid = value;
+  resultCsleagueAction.hasUuid = YES;
+  resultCsleagueAction.uuid = value;
   return self;
 }
 - (CSLeagueActionBuilder*) clearUuid {
-  result.hasUuid = NO;
-  result.uuid = 0L;
+  resultCsleagueAction.hasUuid = NO;
+  resultCsleagueAction.uuid = 0L;
   return self;
 }
 - (BOOL) hasLClubId {
-  return result.hasLClubId;
+  return resultCsleagueAction.hasLClubId;
 }
 - (SInt64) lClubId {
-  return result.lClubId;
+  return resultCsleagueAction.lClubId;
 }
 - (CSLeagueActionBuilder*) setLClubId:(SInt64) value {
-  result.hasLClubId = YES;
-  result.lClubId = value;
+  resultCsleagueAction.hasLClubId = YES;
+  resultCsleagueAction.lClubId = value;
   return self;
 }
 - (CSLeagueActionBuilder*) clearLClubId {
-  result.hasLClubId = NO;
-  result.lClubId = 0L;
+  resultCsleagueAction.hasLClubId = NO;
+  resultCsleagueAction.lClubId = 0L;
   return self;
 }
 - (BOOL) hasLLeagueId {
-  return result.hasLLeagueId;
+  return resultCsleagueAction.hasLLeagueId;
 }
 - (SInt64) lLeagueId {
-  return result.lLeagueId;
+  return resultCsleagueAction.lLeagueId;
 }
 - (CSLeagueActionBuilder*) setLLeagueId:(SInt64) value {
-  result.hasLLeagueId = YES;
-  result.lLeagueId = value;
+  resultCsleagueAction.hasLLeagueId = YES;
+  resultCsleagueAction.lLeagueId = value;
   return self;
 }
 - (CSLeagueActionBuilder*) clearLLeagueId {
-  result.hasLLeagueId = NO;
-  result.lLeagueId = 0L;
+  resultCsleagueAction.hasLLeagueId = NO;
+  resultCsleagueAction.lLeagueId = 0L;
   return self;
 }
 - (BOOL) hasLActionedClubdId {
-  return result.hasLActionedClubdId;
+  return resultCsleagueAction.hasLActionedClubdId;
 }
 - (SInt64) lActionedClubdId {
-  return result.lActionedClubdId;
+  return resultCsleagueAction.lActionedClubdId;
 }
 - (CSLeagueActionBuilder*) setLActionedClubdId:(SInt64) value {
-  result.hasLActionedClubdId = YES;
-  result.lActionedClubdId = value;
+  resultCsleagueAction.hasLActionedClubdId = YES;
+  resultCsleagueAction.lActionedClubdId = value;
   return self;
 }
 - (CSLeagueActionBuilder*) clearLActionedClubdId {
-  result.hasLActionedClubdId = NO;
-  result.lActionedClubdId = 0L;
+  resultCsleagueAction.hasLActionedClubdId = NO;
+  resultCsleagueAction.lActionedClubdId = 0L;
   return self;
 }
 - (BOOL) hasELeagueAct {
-  return result.hasELeagueAct;
+  return resultCsleagueAction.hasELeagueAct;
 }
 - (LEAGUE_ACT) eLeagueAct {
-  return result.eLeagueAct;
+  return resultCsleagueAction.eLeagueAct;
 }
 - (CSLeagueActionBuilder*) setELeagueAct:(LEAGUE_ACT) value {
-  result.hasELeagueAct = YES;
-  result.eLeagueAct = value;
+  resultCsleagueAction.hasELeagueAct = YES;
+  resultCsleagueAction.eLeagueAct = value;
   return self;
 }
 - (CSLeagueActionBuilder*) clearELeagueAct {
-  result.hasELeagueAct = NO;
-  result.eLeagueAct = LEAGUE_ACTLeagueAcceptInvite;
+  resultCsleagueAction.hasELeagueAct = NO;
+  resultCsleagueAction.eLeagueAct = LEAGUE_ACTLeagueAcceptInvite;
   return self;
 }
 - (BOOL) hasSHint {
-  return result.hasSHint;
+  return resultCsleagueAction.hasSHint;
 }
 - (NSString*) sHint {
-  return result.sHint;
+  return resultCsleagueAction.sHint;
 }
 - (CSLeagueActionBuilder*) setSHint:(NSString*) value {
-  result.hasSHint = YES;
-  result.sHint = value;
+  resultCsleagueAction.hasSHint = YES;
+  resultCsleagueAction.sHint = value;
   return self;
 }
 - (CSLeagueActionBuilder*) clearSHint {
-  result.hasSHint = NO;
-  result.sHint = @"";
+  resultCsleagueAction.hasSHint = NO;
+  resultCsleagueAction.sHint = @"";
   return self;
 }
 @end
@@ -2937,32 +3113,32 @@ static CSLeagueAction* defaultCSLeagueActionInstance = nil;
 - (BOOL) hasEErrCode {
   return !!hasEErrCode_;
 }
-- (void) setHasEErrCode:(BOOL) value_ {
-  hasEErrCode_ = !!value_;
+- (void) setHasEErrCode:(BOOL) _value_ {
+  hasEErrCode_ = !!_value_;
 }
 @synthesize eErrCode;
 - (BOOL) hasStLeagueInfo {
   return !!hasStLeagueInfo_;
 }
-- (void) setHasStLeagueInfo:(BOOL) value_ {
-  hasStLeagueInfo_ = !!value_;
+- (void) setHasStLeagueInfo:(BOOL) _value_ {
+  hasStLeagueInfo_ = !!_value_;
 }
 @synthesize stLeagueInfo;
 - (BOOL) hasELeagueAct {
   return !!hasELeagueAct_;
 }
-- (void) setHasELeagueAct:(BOOL) value_ {
-  hasELeagueAct_ = !!value_;
+- (void) setHasELeagueAct:(BOOL) _value_ {
+  hasELeagueAct_ = !!_value_;
 }
 @synthesize eLeagueAct;
 - (BOOL) hasLActionedClubdId {
   return !!hasLActionedClubdId_;
 }
-- (void) setHasLActionedClubdId:(BOOL) value_ {
-  hasLActionedClubdId_ = !!value_;
+- (void) setHasLActionedClubdId:(BOOL) _value_ {
+  hasLActionedClubdId_ = !!_value_;
 }
 @synthesize lActionedClubdId;
-- (id) init {
+- (instancetype) init {
   if ((self = [super init])) {
     self.eErrCode = ERROR_CODE_TYPEErrorCodeTypeSuccess;
     self.stLeagueInfo = [LeagueInfo defaultInstance];
@@ -2977,10 +3153,10 @@ static SCLeagueActionRsp* defaultSCLeagueActionRspInstance = nil;
     defaultSCLeagueActionRspInstance = [[SCLeagueActionRsp alloc] init];
   }
 }
-+ (SCLeagueActionRsp*) defaultInstance {
++ (instancetype) defaultInstance {
   return defaultSCLeagueActionRspInstance;
 }
-- (SCLeagueActionRsp*) defaultInstance {
+- (instancetype) defaultInstance {
   return defaultSCLeagueActionRspInstance;
 }
 - (BOOL) isInitialized {
@@ -3064,7 +3240,7 @@ static SCLeagueActionRsp* defaultSCLeagueActionRspInstance = nil;
 }
 - (void) writeDescriptionTo:(NSMutableString*) output withIndent:(NSString*) indent {
   if (self.hasEErrCode) {
-    [output appendFormat:@"%@%@: %d\n", indent, @"eErrCode", self.eErrCode];
+    [output appendFormat:@"%@%@: %@\n", indent, @"eErrCode", NSStringFromERROR_CODE_TYPE(self.eErrCode)];
   }
   if (self.hasStLeagueInfo) {
     [output appendFormat:@"%@%@ {\n", indent, @"stLeagueInfo"];
@@ -3073,12 +3249,29 @@ static SCLeagueActionRsp* defaultSCLeagueActionRspInstance = nil;
     [output appendFormat:@"%@}\n", indent];
   }
   if (self.hasELeagueAct) {
-    [output appendFormat:@"%@%@: %d\n", indent, @"eLeagueAct", self.eLeagueAct];
+    [output appendFormat:@"%@%@: %@\n", indent, @"eLeagueAct", NSStringFromLEAGUE_ACT(self.eLeagueAct)];
   }
   if (self.hasLActionedClubdId) {
     [output appendFormat:@"%@%@: %@\n", indent, @"lActionedClubdId", [NSNumber numberWithLongLong:self.lActionedClubdId]];
   }
   [self.unknownFields writeDescriptionTo:output withIndent:indent];
+}
+- (void) storeInDictionary:(NSMutableDictionary *)dictionary {
+  if (self.hasEErrCode) {
+    [dictionary setObject: @(self.eErrCode) forKey: @"eErrCode"];
+  }
+  if (self.hasStLeagueInfo) {
+   NSMutableDictionary *messageDictionary = [NSMutableDictionary dictionary]; 
+   [self.stLeagueInfo storeInDictionary:messageDictionary];
+   [dictionary setObject:[NSDictionary dictionaryWithDictionary:messageDictionary] forKey:@"stLeagueInfo"];
+  }
+  if (self.hasELeagueAct) {
+    [dictionary setObject: @(self.eLeagueAct) forKey: @"eLeagueAct"];
+  }
+  if (self.hasLActionedClubdId) {
+    [dictionary setObject: [NSNumber numberWithLongLong:self.lActionedClubdId] forKey: @"lActionedClubdId"];
+  }
+  [self.unknownFields storeInDictionary:dictionary];
 }
 - (BOOL) isEqual:(id)other {
   if (other == self) {
@@ -3119,26 +3312,26 @@ static SCLeagueActionRsp* defaultSCLeagueActionRspInstance = nil;
 @end
 
 @interface SCLeagueActionRspBuilder()
-@property (strong) SCLeagueActionRsp* result;
+@property (strong) SCLeagueActionRsp* resultScleagueActionRsp;
 @end
 
 @implementation SCLeagueActionRspBuilder
-@synthesize result;
-- (id) init {
+@synthesize resultScleagueActionRsp;
+- (instancetype) init {
   if ((self = [super init])) {
-    self.result = [[SCLeagueActionRsp alloc] init];
+    self.resultScleagueActionRsp = [[SCLeagueActionRsp alloc] init];
   }
   return self;
 }
 - (PBGeneratedMessage*) internalGetResult {
-  return result;
+  return resultScleagueActionRsp;
 }
 - (SCLeagueActionRspBuilder*) clear {
-  self.result = [[SCLeagueActionRsp alloc] init];
+  self.resultScleagueActionRsp = [[SCLeagueActionRsp alloc] init];
   return self;
 }
 - (SCLeagueActionRspBuilder*) clone {
-  return [SCLeagueActionRsp builderWithPrototype:result];
+  return [SCLeagueActionRsp builderWithPrototype:resultScleagueActionRsp];
 }
 - (SCLeagueActionRsp*) defaultInstance {
   return [SCLeagueActionRsp defaultInstance];
@@ -3148,8 +3341,8 @@ static SCLeagueActionRsp* defaultSCLeagueActionRspInstance = nil;
   return [self buildPartial];
 }
 - (SCLeagueActionRsp*) buildPartial {
-  SCLeagueActionRsp* returnMe = result;
-  self.result = nil;
+  SCLeagueActionRsp* returnMe = resultScleagueActionRsp;
+  self.resultScleagueActionRsp = nil;
   return returnMe;
 }
 - (SCLeagueActionRspBuilder*) mergeFrom:(SCLeagueActionRsp*) other {
@@ -3224,81 +3417,81 @@ static SCLeagueActionRsp* defaultSCLeagueActionRspInstance = nil;
   }
 }
 - (BOOL) hasEErrCode {
-  return result.hasEErrCode;
+  return resultScleagueActionRsp.hasEErrCode;
 }
 - (ERROR_CODE_TYPE) eErrCode {
-  return result.eErrCode;
+  return resultScleagueActionRsp.eErrCode;
 }
 - (SCLeagueActionRspBuilder*) setEErrCode:(ERROR_CODE_TYPE) value {
-  result.hasEErrCode = YES;
-  result.eErrCode = value;
+  resultScleagueActionRsp.hasEErrCode = YES;
+  resultScleagueActionRsp.eErrCode = value;
   return self;
 }
 - (SCLeagueActionRspBuilder*) clearEErrCode {
-  result.hasEErrCode = NO;
-  result.eErrCode = ERROR_CODE_TYPEErrorCodeTypeSuccess;
+  resultScleagueActionRsp.hasEErrCode = NO;
+  resultScleagueActionRsp.eErrCode = ERROR_CODE_TYPEErrorCodeTypeSuccess;
   return self;
 }
 - (BOOL) hasStLeagueInfo {
-  return result.hasStLeagueInfo;
+  return resultScleagueActionRsp.hasStLeagueInfo;
 }
 - (LeagueInfo*) stLeagueInfo {
-  return result.stLeagueInfo;
+  return resultScleagueActionRsp.stLeagueInfo;
 }
 - (SCLeagueActionRspBuilder*) setStLeagueInfo:(LeagueInfo*) value {
-  result.hasStLeagueInfo = YES;
-  result.stLeagueInfo = value;
+  resultScleagueActionRsp.hasStLeagueInfo = YES;
+  resultScleagueActionRsp.stLeagueInfo = value;
   return self;
 }
 - (SCLeagueActionRspBuilder*) setStLeagueInfoBuilder:(LeagueInfoBuilder*) builderForValue {
   return [self setStLeagueInfo:[builderForValue build]];
 }
 - (SCLeagueActionRspBuilder*) mergeStLeagueInfo:(LeagueInfo*) value {
-  if (result.hasStLeagueInfo &&
-      result.stLeagueInfo != [LeagueInfo defaultInstance]) {
-    result.stLeagueInfo =
-      [[[LeagueInfo builderWithPrototype:result.stLeagueInfo] mergeFrom:value] buildPartial];
+  if (resultScleagueActionRsp.hasStLeagueInfo &&
+      resultScleagueActionRsp.stLeagueInfo != [LeagueInfo defaultInstance]) {
+    resultScleagueActionRsp.stLeagueInfo =
+      [[[LeagueInfo builderWithPrototype:resultScleagueActionRsp.stLeagueInfo] mergeFrom:value] buildPartial];
   } else {
-    result.stLeagueInfo = value;
+    resultScleagueActionRsp.stLeagueInfo = value;
   }
-  result.hasStLeagueInfo = YES;
+  resultScleagueActionRsp.hasStLeagueInfo = YES;
   return self;
 }
 - (SCLeagueActionRspBuilder*) clearStLeagueInfo {
-  result.hasStLeagueInfo = NO;
-  result.stLeagueInfo = [LeagueInfo defaultInstance];
+  resultScleagueActionRsp.hasStLeagueInfo = NO;
+  resultScleagueActionRsp.stLeagueInfo = [LeagueInfo defaultInstance];
   return self;
 }
 - (BOOL) hasELeagueAct {
-  return result.hasELeagueAct;
+  return resultScleagueActionRsp.hasELeagueAct;
 }
 - (LEAGUE_ACT) eLeagueAct {
-  return result.eLeagueAct;
+  return resultScleagueActionRsp.eLeagueAct;
 }
 - (SCLeagueActionRspBuilder*) setELeagueAct:(LEAGUE_ACT) value {
-  result.hasELeagueAct = YES;
-  result.eLeagueAct = value;
+  resultScleagueActionRsp.hasELeagueAct = YES;
+  resultScleagueActionRsp.eLeagueAct = value;
   return self;
 }
 - (SCLeagueActionRspBuilder*) clearELeagueAct {
-  result.hasELeagueAct = NO;
-  result.eLeagueAct = LEAGUE_ACTLeagueAcceptInvite;
+  resultScleagueActionRsp.hasELeagueAct = NO;
+  resultScleagueActionRsp.eLeagueAct = LEAGUE_ACTLeagueAcceptInvite;
   return self;
 }
 - (BOOL) hasLActionedClubdId {
-  return result.hasLActionedClubdId;
+  return resultScleagueActionRsp.hasLActionedClubdId;
 }
 - (SInt64) lActionedClubdId {
-  return result.lActionedClubdId;
+  return resultScleagueActionRsp.lActionedClubdId;
 }
 - (SCLeagueActionRspBuilder*) setLActionedClubdId:(SInt64) value {
-  result.hasLActionedClubdId = YES;
-  result.lActionedClubdId = value;
+  resultScleagueActionRsp.hasLActionedClubdId = YES;
+  resultScleagueActionRsp.lActionedClubdId = value;
   return self;
 }
 - (SCLeagueActionRspBuilder*) clearLActionedClubdId {
-  result.hasLActionedClubdId = NO;
-  result.lActionedClubdId = 0L;
+  resultScleagueActionRsp.hasLActionedClubdId = NO;
+  resultScleagueActionRsp.lActionedClubdId = 0L;
   return self;
 }
 @end
@@ -3315,32 +3508,32 @@ static SCLeagueActionRsp* defaultSCLeagueActionRspInstance = nil;
 - (BOOL) hasUuid {
   return !!hasUuid_;
 }
-- (void) setHasUuid:(BOOL) value_ {
-  hasUuid_ = !!value_;
+- (void) setHasUuid:(BOOL) _value_ {
+  hasUuid_ = !!_value_;
 }
 @synthesize uuid;
 - (BOOL) hasLClubId {
   return !!hasLClubId_;
 }
-- (void) setHasLClubId:(BOOL) value_ {
-  hasLClubId_ = !!value_;
+- (void) setHasLClubId:(BOOL) _value_ {
+  hasLClubId_ = !!_value_;
 }
 @synthesize lClubId;
 - (BOOL) hasSKeyWord {
   return !!hasSKeyWord_;
 }
-- (void) setHasSKeyWord:(BOOL) value_ {
-  hasSKeyWord_ = !!value_;
+- (void) setHasSKeyWord:(BOOL) _value_ {
+  hasSKeyWord_ = !!_value_;
 }
 @synthesize sKeyWord;
 - (BOOL) hasEClubSearchType {
   return !!hasEClubSearchType_;
 }
-- (void) setHasEClubSearchType:(BOOL) value_ {
-  hasEClubSearchType_ = !!value_;
+- (void) setHasEClubSearchType:(BOOL) _value_ {
+  hasEClubSearchType_ = !!_value_;
 }
 @synthesize eClubSearchType;
-- (id) init {
+- (instancetype) init {
   if ((self = [super init])) {
     self.uuid = 0L;
     self.lClubId = 0L;
@@ -3355,10 +3548,10 @@ static CSSearchLeague* defaultCSSearchLeagueInstance = nil;
     defaultCSSearchLeagueInstance = [[CSSearchLeague alloc] init];
   }
 }
-+ (CSSearchLeague*) defaultInstance {
++ (instancetype) defaultInstance {
   return defaultCSSearchLeagueInstance;
 }
-- (CSSearchLeague*) defaultInstance {
+- (instancetype) defaultInstance {
   return defaultCSSearchLeagueInstance;
 }
 - (BOOL) isInitialized {
@@ -3452,9 +3645,24 @@ static CSSearchLeague* defaultCSSearchLeagueInstance = nil;
     [output appendFormat:@"%@%@: %@\n", indent, @"sKeyWord", self.sKeyWord];
   }
   if (self.hasEClubSearchType) {
-    [output appendFormat:@"%@%@: %d\n", indent, @"eClubSearchType", self.eClubSearchType];
+    [output appendFormat:@"%@%@: %@\n", indent, @"eClubSearchType", NSStringFromLEAGUE_SEARCH_TYPE(self.eClubSearchType)];
   }
   [self.unknownFields writeDescriptionTo:output withIndent:indent];
+}
+- (void) storeInDictionary:(NSMutableDictionary *)dictionary {
+  if (self.hasUuid) {
+    [dictionary setObject: [NSNumber numberWithLongLong:self.uuid] forKey: @"uuid"];
+  }
+  if (self.hasLClubId) {
+    [dictionary setObject: [NSNumber numberWithLongLong:self.lClubId] forKey: @"lClubId"];
+  }
+  if (self.hasSKeyWord) {
+    [dictionary setObject: self.sKeyWord forKey: @"sKeyWord"];
+  }
+  if (self.hasEClubSearchType) {
+    [dictionary setObject: @(self.eClubSearchType) forKey: @"eClubSearchType"];
+  }
+  [self.unknownFields storeInDictionary:dictionary];
 }
 - (BOOL) isEqual:(id)other {
   if (other == self) {
@@ -3495,26 +3703,26 @@ static CSSearchLeague* defaultCSSearchLeagueInstance = nil;
 @end
 
 @interface CSSearchLeagueBuilder()
-@property (strong) CSSearchLeague* result;
+@property (strong) CSSearchLeague* resultCssearchLeague;
 @end
 
 @implementation CSSearchLeagueBuilder
-@synthesize result;
-- (id) init {
+@synthesize resultCssearchLeague;
+- (instancetype) init {
   if ((self = [super init])) {
-    self.result = [[CSSearchLeague alloc] init];
+    self.resultCssearchLeague = [[CSSearchLeague alloc] init];
   }
   return self;
 }
 - (PBGeneratedMessage*) internalGetResult {
-  return result;
+  return resultCssearchLeague;
 }
 - (CSSearchLeagueBuilder*) clear {
-  self.result = [[CSSearchLeague alloc] init];
+  self.resultCssearchLeague = [[CSSearchLeague alloc] init];
   return self;
 }
 - (CSSearchLeagueBuilder*) clone {
-  return [CSSearchLeague builderWithPrototype:result];
+  return [CSSearchLeague builderWithPrototype:resultCssearchLeague];
 }
 - (CSSearchLeague*) defaultInstance {
   return [CSSearchLeague defaultInstance];
@@ -3524,8 +3732,8 @@ static CSSearchLeague* defaultCSSearchLeagueInstance = nil;
   return [self buildPartial];
 }
 - (CSSearchLeague*) buildPartial {
-  CSSearchLeague* returnMe = result;
-  self.result = nil;
+  CSSearchLeague* returnMe = resultCssearchLeague;
+  self.resultCssearchLeague = nil;
   return returnMe;
 }
 - (CSSearchLeagueBuilder*) mergeFrom:(CSSearchLeague*) other {
@@ -3590,67 +3798,67 @@ static CSSearchLeague* defaultCSSearchLeagueInstance = nil;
   }
 }
 - (BOOL) hasUuid {
-  return result.hasUuid;
+  return resultCssearchLeague.hasUuid;
 }
 - (SInt64) uuid {
-  return result.uuid;
+  return resultCssearchLeague.uuid;
 }
 - (CSSearchLeagueBuilder*) setUuid:(SInt64) value {
-  result.hasUuid = YES;
-  result.uuid = value;
+  resultCssearchLeague.hasUuid = YES;
+  resultCssearchLeague.uuid = value;
   return self;
 }
 - (CSSearchLeagueBuilder*) clearUuid {
-  result.hasUuid = NO;
-  result.uuid = 0L;
+  resultCssearchLeague.hasUuid = NO;
+  resultCssearchLeague.uuid = 0L;
   return self;
 }
 - (BOOL) hasLClubId {
-  return result.hasLClubId;
+  return resultCssearchLeague.hasLClubId;
 }
 - (SInt64) lClubId {
-  return result.lClubId;
+  return resultCssearchLeague.lClubId;
 }
 - (CSSearchLeagueBuilder*) setLClubId:(SInt64) value {
-  result.hasLClubId = YES;
-  result.lClubId = value;
+  resultCssearchLeague.hasLClubId = YES;
+  resultCssearchLeague.lClubId = value;
   return self;
 }
 - (CSSearchLeagueBuilder*) clearLClubId {
-  result.hasLClubId = NO;
-  result.lClubId = 0L;
+  resultCssearchLeague.hasLClubId = NO;
+  resultCssearchLeague.lClubId = 0L;
   return self;
 }
 - (BOOL) hasSKeyWord {
-  return result.hasSKeyWord;
+  return resultCssearchLeague.hasSKeyWord;
 }
 - (NSString*) sKeyWord {
-  return result.sKeyWord;
+  return resultCssearchLeague.sKeyWord;
 }
 - (CSSearchLeagueBuilder*) setSKeyWord:(NSString*) value {
-  result.hasSKeyWord = YES;
-  result.sKeyWord = value;
+  resultCssearchLeague.hasSKeyWord = YES;
+  resultCssearchLeague.sKeyWord = value;
   return self;
 }
 - (CSSearchLeagueBuilder*) clearSKeyWord {
-  result.hasSKeyWord = NO;
-  result.sKeyWord = @"";
+  resultCssearchLeague.hasSKeyWord = NO;
+  resultCssearchLeague.sKeyWord = @"";
   return self;
 }
 - (BOOL) hasEClubSearchType {
-  return result.hasEClubSearchType;
+  return resultCssearchLeague.hasEClubSearchType;
 }
 - (LEAGUE_SEARCH_TYPE) eClubSearchType {
-  return result.eClubSearchType;
+  return resultCssearchLeague.eClubSearchType;
 }
 - (CSSearchLeagueBuilder*) setEClubSearchType:(LEAGUE_SEARCH_TYPE) value {
-  result.hasEClubSearchType = YES;
-  result.eClubSearchType = value;
+  resultCssearchLeague.hasEClubSearchType = YES;
+  resultCssearchLeague.eClubSearchType = value;
   return self;
 }
 - (CSSearchLeagueBuilder*) clearEClubSearchType {
-  result.hasEClubSearchType = NO;
-  result.eClubSearchType = LEAGUE_SEARCH_TYPELeagueIdSearch;
+  resultCssearchLeague.hasEClubSearchType = NO;
+  resultCssearchLeague.eClubSearchType = LEAGUE_SEARCH_TYPELeagueIdSearch;
   return self;
 }
 @end
@@ -3665,18 +3873,18 @@ static CSSearchLeague* defaultCSSearchLeagueInstance = nil;
 - (BOOL) hasEErrCode {
   return !!hasEErrCode_;
 }
-- (void) setHasEErrCode:(BOOL) value_ {
-  hasEErrCode_ = !!value_;
+- (void) setHasEErrCode:(BOOL) _value_ {
+  hasEErrCode_ = !!_value_;
 }
 @synthesize eErrCode;
 - (BOOL) hasStLeagueInfo {
   return !!hasStLeagueInfo_;
 }
-- (void) setHasStLeagueInfo:(BOOL) value_ {
-  hasStLeagueInfo_ = !!value_;
+- (void) setHasStLeagueInfo:(BOOL) _value_ {
+  hasStLeagueInfo_ = !!_value_;
 }
 @synthesize stLeagueInfo;
-- (id) init {
+- (instancetype) init {
   if ((self = [super init])) {
     self.eErrCode = ERROR_CODE_TYPEErrorCodeTypeSuccess;
     self.stLeagueInfo = [LeagueInfo defaultInstance];
@@ -3689,10 +3897,10 @@ static SCSearchLeagueRsp* defaultSCSearchLeagueRspInstance = nil;
     defaultSCSearchLeagueRspInstance = [[SCSearchLeagueRsp alloc] init];
   }
 }
-+ (SCSearchLeagueRsp*) defaultInstance {
++ (instancetype) defaultInstance {
   return defaultSCSearchLeagueRspInstance;
 }
-- (SCSearchLeagueRsp*) defaultInstance {
+- (instancetype) defaultInstance {
   return defaultSCSearchLeagueRspInstance;
 }
 - (BOOL) isInitialized {
@@ -3764,7 +3972,7 @@ static SCSearchLeagueRsp* defaultSCSearchLeagueRspInstance = nil;
 }
 - (void) writeDescriptionTo:(NSMutableString*) output withIndent:(NSString*) indent {
   if (self.hasEErrCode) {
-    [output appendFormat:@"%@%@: %d\n", indent, @"eErrCode", self.eErrCode];
+    [output appendFormat:@"%@%@: %@\n", indent, @"eErrCode", NSStringFromERROR_CODE_TYPE(self.eErrCode)];
   }
   if (self.hasStLeagueInfo) {
     [output appendFormat:@"%@%@ {\n", indent, @"stLeagueInfo"];
@@ -3773,6 +3981,17 @@ static SCSearchLeagueRsp* defaultSCSearchLeagueRspInstance = nil;
     [output appendFormat:@"%@}\n", indent];
   }
   [self.unknownFields writeDescriptionTo:output withIndent:indent];
+}
+- (void) storeInDictionary:(NSMutableDictionary *)dictionary {
+  if (self.hasEErrCode) {
+    [dictionary setObject: @(self.eErrCode) forKey: @"eErrCode"];
+  }
+  if (self.hasStLeagueInfo) {
+   NSMutableDictionary *messageDictionary = [NSMutableDictionary dictionary]; 
+   [self.stLeagueInfo storeInDictionary:messageDictionary];
+   [dictionary setObject:[NSDictionary dictionaryWithDictionary:messageDictionary] forKey:@"stLeagueInfo"];
+  }
+  [self.unknownFields storeInDictionary:dictionary];
 }
 - (BOOL) isEqual:(id)other {
   if (other == self) {
@@ -3803,26 +4022,26 @@ static SCSearchLeagueRsp* defaultSCSearchLeagueRspInstance = nil;
 @end
 
 @interface SCSearchLeagueRspBuilder()
-@property (strong) SCSearchLeagueRsp* result;
+@property (strong) SCSearchLeagueRsp* resultScsearchLeagueRsp;
 @end
 
 @implementation SCSearchLeagueRspBuilder
-@synthesize result;
-- (id) init {
+@synthesize resultScsearchLeagueRsp;
+- (instancetype) init {
   if ((self = [super init])) {
-    self.result = [[SCSearchLeagueRsp alloc] init];
+    self.resultScsearchLeagueRsp = [[SCSearchLeagueRsp alloc] init];
   }
   return self;
 }
 - (PBGeneratedMessage*) internalGetResult {
-  return result;
+  return resultScsearchLeagueRsp;
 }
 - (SCSearchLeagueRspBuilder*) clear {
-  self.result = [[SCSearchLeagueRsp alloc] init];
+  self.resultScsearchLeagueRsp = [[SCSearchLeagueRsp alloc] init];
   return self;
 }
 - (SCSearchLeagueRspBuilder*) clone {
-  return [SCSearchLeagueRsp builderWithPrototype:result];
+  return [SCSearchLeagueRsp builderWithPrototype:resultScsearchLeagueRsp];
 }
 - (SCSearchLeagueRsp*) defaultInstance {
   return [SCSearchLeagueRsp defaultInstance];
@@ -3832,8 +4051,8 @@ static SCSearchLeagueRsp* defaultSCSearchLeagueRspInstance = nil;
   return [self buildPartial];
 }
 - (SCSearchLeagueRsp*) buildPartial {
-  SCSearchLeagueRsp* returnMe = result;
-  self.result = nil;
+  SCSearchLeagueRsp* returnMe = resultScsearchLeagueRsp;
+  self.resultScsearchLeagueRsp = nil;
   return returnMe;
 }
 - (SCSearchLeagueRspBuilder*) mergeFrom:(SCSearchLeagueRsp*) other {
@@ -3889,49 +4108,49 @@ static SCSearchLeagueRsp* defaultSCSearchLeagueRspInstance = nil;
   }
 }
 - (BOOL) hasEErrCode {
-  return result.hasEErrCode;
+  return resultScsearchLeagueRsp.hasEErrCode;
 }
 - (ERROR_CODE_TYPE) eErrCode {
-  return result.eErrCode;
+  return resultScsearchLeagueRsp.eErrCode;
 }
 - (SCSearchLeagueRspBuilder*) setEErrCode:(ERROR_CODE_TYPE) value {
-  result.hasEErrCode = YES;
-  result.eErrCode = value;
+  resultScsearchLeagueRsp.hasEErrCode = YES;
+  resultScsearchLeagueRsp.eErrCode = value;
   return self;
 }
 - (SCSearchLeagueRspBuilder*) clearEErrCode {
-  result.hasEErrCode = NO;
-  result.eErrCode = ERROR_CODE_TYPEErrorCodeTypeSuccess;
+  resultScsearchLeagueRsp.hasEErrCode = NO;
+  resultScsearchLeagueRsp.eErrCode = ERROR_CODE_TYPEErrorCodeTypeSuccess;
   return self;
 }
 - (BOOL) hasStLeagueInfo {
-  return result.hasStLeagueInfo;
+  return resultScsearchLeagueRsp.hasStLeagueInfo;
 }
 - (LeagueInfo*) stLeagueInfo {
-  return result.stLeagueInfo;
+  return resultScsearchLeagueRsp.stLeagueInfo;
 }
 - (SCSearchLeagueRspBuilder*) setStLeagueInfo:(LeagueInfo*) value {
-  result.hasStLeagueInfo = YES;
-  result.stLeagueInfo = value;
+  resultScsearchLeagueRsp.hasStLeagueInfo = YES;
+  resultScsearchLeagueRsp.stLeagueInfo = value;
   return self;
 }
 - (SCSearchLeagueRspBuilder*) setStLeagueInfoBuilder:(LeagueInfoBuilder*) builderForValue {
   return [self setStLeagueInfo:[builderForValue build]];
 }
 - (SCSearchLeagueRspBuilder*) mergeStLeagueInfo:(LeagueInfo*) value {
-  if (result.hasStLeagueInfo &&
-      result.stLeagueInfo != [LeagueInfo defaultInstance]) {
-    result.stLeagueInfo =
-      [[[LeagueInfo builderWithPrototype:result.stLeagueInfo] mergeFrom:value] buildPartial];
+  if (resultScsearchLeagueRsp.hasStLeagueInfo &&
+      resultScsearchLeagueRsp.stLeagueInfo != [LeagueInfo defaultInstance]) {
+    resultScsearchLeagueRsp.stLeagueInfo =
+      [[[LeagueInfo builderWithPrototype:resultScsearchLeagueRsp.stLeagueInfo] mergeFrom:value] buildPartial];
   } else {
-    result.stLeagueInfo = value;
+    resultScsearchLeagueRsp.stLeagueInfo = value;
   }
-  result.hasStLeagueInfo = YES;
+  resultScsearchLeagueRsp.hasStLeagueInfo = YES;
   return self;
 }
 - (SCSearchLeagueRspBuilder*) clearStLeagueInfo {
-  result.hasStLeagueInfo = NO;
-  result.stLeagueInfo = [LeagueInfo defaultInstance];
+  resultScsearchLeagueRsp.hasStLeagueInfo = NO;
+  resultScsearchLeagueRsp.stLeagueInfo = [LeagueInfo defaultInstance];
   return self;
 }
 @end
@@ -3947,25 +4166,25 @@ static SCSearchLeagueRsp* defaultSCSearchLeagueRspInstance = nil;
 - (BOOL) hasUuid {
   return !!hasUuid_;
 }
-- (void) setHasUuid:(BOOL) value_ {
-  hasUuid_ = !!value_;
+- (void) setHasUuid:(BOOL) _value_ {
+  hasUuid_ = !!_value_;
 }
 @synthesize uuid;
 - (BOOL) hasLLeagueId {
   return !!hasLLeagueId_;
 }
-- (void) setHasLLeagueId:(BOOL) value_ {
-  hasLLeagueId_ = !!value_;
+- (void) setHasLLeagueId:(BOOL) _value_ {
+  hasLLeagueId_ = !!_value_;
 }
 @synthesize lLeagueId;
 - (BOOL) hasBLeagueMute {
   return !!hasBLeagueMute_;
 }
-- (void) setHasBLeagueMute:(BOOL) value_ {
-  hasBLeagueMute_ = !!value_;
+- (void) setHasBLeagueMute:(BOOL) _value_ {
+  hasBLeagueMute_ = !!_value_;
 }
 @synthesize bLeagueMute;
-- (id) init {
+- (instancetype) init {
   if ((self = [super init])) {
     self.uuid = 0L;
     self.lLeagueId = 0L;
@@ -3979,10 +4198,10 @@ static CSSetLeagueSetting* defaultCSSetLeagueSettingInstance = nil;
     defaultCSSetLeagueSettingInstance = [[CSSetLeagueSetting alloc] init];
   }
 }
-+ (CSSetLeagueSetting*) defaultInstance {
++ (instancetype) defaultInstance {
   return defaultCSSetLeagueSettingInstance;
 }
-- (CSSetLeagueSetting*) defaultInstance {
+- (instancetype) defaultInstance {
   return defaultCSSetLeagueSettingInstance;
 }
 - (BOOL) isInitialized {
@@ -4068,6 +4287,18 @@ static CSSetLeagueSetting* defaultCSSetLeagueSettingInstance = nil;
   }
   [self.unknownFields writeDescriptionTo:output withIndent:indent];
 }
+- (void) storeInDictionary:(NSMutableDictionary *)dictionary {
+  if (self.hasUuid) {
+    [dictionary setObject: [NSNumber numberWithLongLong:self.uuid] forKey: @"uuid"];
+  }
+  if (self.hasLLeagueId) {
+    [dictionary setObject: [NSNumber numberWithLongLong:self.lLeagueId] forKey: @"lLeagueId"];
+  }
+  if (self.hasBLeagueMute) {
+    [dictionary setObject: [NSNumber numberWithInteger:self.bLeagueMute] forKey: @"bLeagueMute"];
+  }
+  [self.unknownFields storeInDictionary:dictionary];
+}
 - (BOOL) isEqual:(id)other {
   if (other == self) {
     return YES;
@@ -4102,26 +4333,26 @@ static CSSetLeagueSetting* defaultCSSetLeagueSettingInstance = nil;
 @end
 
 @interface CSSetLeagueSettingBuilder()
-@property (strong) CSSetLeagueSetting* result;
+@property (strong) CSSetLeagueSetting* resultCssetLeagueSetting;
 @end
 
 @implementation CSSetLeagueSettingBuilder
-@synthesize result;
-- (id) init {
+@synthesize resultCssetLeagueSetting;
+- (instancetype) init {
   if ((self = [super init])) {
-    self.result = [[CSSetLeagueSetting alloc] init];
+    self.resultCssetLeagueSetting = [[CSSetLeagueSetting alloc] init];
   }
   return self;
 }
 - (PBGeneratedMessage*) internalGetResult {
-  return result;
+  return resultCssetLeagueSetting;
 }
 - (CSSetLeagueSettingBuilder*) clear {
-  self.result = [[CSSetLeagueSetting alloc] init];
+  self.resultCssetLeagueSetting = [[CSSetLeagueSetting alloc] init];
   return self;
 }
 - (CSSetLeagueSettingBuilder*) clone {
-  return [CSSetLeagueSetting builderWithPrototype:result];
+  return [CSSetLeagueSetting builderWithPrototype:resultCssetLeagueSetting];
 }
 - (CSSetLeagueSetting*) defaultInstance {
   return [CSSetLeagueSetting defaultInstance];
@@ -4131,8 +4362,8 @@ static CSSetLeagueSetting* defaultCSSetLeagueSettingInstance = nil;
   return [self buildPartial];
 }
 - (CSSetLeagueSetting*) buildPartial {
-  CSSetLeagueSetting* returnMe = result;
-  self.result = nil;
+  CSSetLeagueSetting* returnMe = resultCssetLeagueSetting;
+  self.resultCssetLeagueSetting = nil;
   return returnMe;
 }
 - (CSSetLeagueSettingBuilder*) mergeFrom:(CSSetLeagueSetting*) other {
@@ -4185,51 +4416,51 @@ static CSSetLeagueSetting* defaultCSSetLeagueSettingInstance = nil;
   }
 }
 - (BOOL) hasUuid {
-  return result.hasUuid;
+  return resultCssetLeagueSetting.hasUuid;
 }
 - (SInt64) uuid {
-  return result.uuid;
+  return resultCssetLeagueSetting.uuid;
 }
 - (CSSetLeagueSettingBuilder*) setUuid:(SInt64) value {
-  result.hasUuid = YES;
-  result.uuid = value;
+  resultCssetLeagueSetting.hasUuid = YES;
+  resultCssetLeagueSetting.uuid = value;
   return self;
 }
 - (CSSetLeagueSettingBuilder*) clearUuid {
-  result.hasUuid = NO;
-  result.uuid = 0L;
+  resultCssetLeagueSetting.hasUuid = NO;
+  resultCssetLeagueSetting.uuid = 0L;
   return self;
 }
 - (BOOL) hasLLeagueId {
-  return result.hasLLeagueId;
+  return resultCssetLeagueSetting.hasLLeagueId;
 }
 - (SInt64) lLeagueId {
-  return result.lLeagueId;
+  return resultCssetLeagueSetting.lLeagueId;
 }
 - (CSSetLeagueSettingBuilder*) setLLeagueId:(SInt64) value {
-  result.hasLLeagueId = YES;
-  result.lLeagueId = value;
+  resultCssetLeagueSetting.hasLLeagueId = YES;
+  resultCssetLeagueSetting.lLeagueId = value;
   return self;
 }
 - (CSSetLeagueSettingBuilder*) clearLLeagueId {
-  result.hasLLeagueId = NO;
-  result.lLeagueId = 0L;
+  resultCssetLeagueSetting.hasLLeagueId = NO;
+  resultCssetLeagueSetting.lLeagueId = 0L;
   return self;
 }
 - (BOOL) hasBLeagueMute {
-  return result.hasBLeagueMute;
+  return resultCssetLeagueSetting.hasBLeagueMute;
 }
 - (SInt32) bLeagueMute {
-  return result.bLeagueMute;
+  return resultCssetLeagueSetting.bLeagueMute;
 }
 - (CSSetLeagueSettingBuilder*) setBLeagueMute:(SInt32) value {
-  result.hasBLeagueMute = YES;
-  result.bLeagueMute = value;
+  resultCssetLeagueSetting.hasBLeagueMute = YES;
+  resultCssetLeagueSetting.bLeagueMute = value;
   return self;
 }
 - (CSSetLeagueSettingBuilder*) clearBLeagueMute {
-  result.hasBLeagueMute = NO;
-  result.bLeagueMute = 0;
+  resultCssetLeagueSetting.hasBLeagueMute = NO;
+  resultCssetLeagueSetting.bLeagueMute = 0;
   return self;
 }
 @end
@@ -4244,18 +4475,18 @@ static CSSetLeagueSetting* defaultCSSetLeagueSettingInstance = nil;
 - (BOOL) hasEErrCode {
   return !!hasEErrCode_;
 }
-- (void) setHasEErrCode:(BOOL) value_ {
-  hasEErrCode_ = !!value_;
+- (void) setHasEErrCode:(BOOL) _value_ {
+  hasEErrCode_ = !!_value_;
 }
 @synthesize eErrCode;
 - (BOOL) hasStLeagueBaseInfo {
   return !!hasStLeagueBaseInfo_;
 }
-- (void) setHasStLeagueBaseInfo:(BOOL) value_ {
-  hasStLeagueBaseInfo_ = !!value_;
+- (void) setHasStLeagueBaseInfo:(BOOL) _value_ {
+  hasStLeagueBaseInfo_ = !!_value_;
 }
 @synthesize stLeagueBaseInfo;
-- (id) init {
+- (instancetype) init {
   if ((self = [super init])) {
     self.eErrCode = ERROR_CODE_TYPEErrorCodeTypeSuccess;
     self.stLeagueBaseInfo = [LeagueBaseInfo defaultInstance];
@@ -4268,10 +4499,10 @@ static SCSetLeagueSettingRsp* defaultSCSetLeagueSettingRspInstance = nil;
     defaultSCSetLeagueSettingRspInstance = [[SCSetLeagueSettingRsp alloc] init];
   }
 }
-+ (SCSetLeagueSettingRsp*) defaultInstance {
++ (instancetype) defaultInstance {
   return defaultSCSetLeagueSettingRspInstance;
 }
-- (SCSetLeagueSettingRsp*) defaultInstance {
+- (instancetype) defaultInstance {
   return defaultSCSetLeagueSettingRspInstance;
 }
 - (BOOL) isInitialized {
@@ -4343,7 +4574,7 @@ static SCSetLeagueSettingRsp* defaultSCSetLeagueSettingRspInstance = nil;
 }
 - (void) writeDescriptionTo:(NSMutableString*) output withIndent:(NSString*) indent {
   if (self.hasEErrCode) {
-    [output appendFormat:@"%@%@: %d\n", indent, @"eErrCode", self.eErrCode];
+    [output appendFormat:@"%@%@: %@\n", indent, @"eErrCode", NSStringFromERROR_CODE_TYPE(self.eErrCode)];
   }
   if (self.hasStLeagueBaseInfo) {
     [output appendFormat:@"%@%@ {\n", indent, @"stLeagueBaseInfo"];
@@ -4352,6 +4583,17 @@ static SCSetLeagueSettingRsp* defaultSCSetLeagueSettingRspInstance = nil;
     [output appendFormat:@"%@}\n", indent];
   }
   [self.unknownFields writeDescriptionTo:output withIndent:indent];
+}
+- (void) storeInDictionary:(NSMutableDictionary *)dictionary {
+  if (self.hasEErrCode) {
+    [dictionary setObject: @(self.eErrCode) forKey: @"eErrCode"];
+  }
+  if (self.hasStLeagueBaseInfo) {
+   NSMutableDictionary *messageDictionary = [NSMutableDictionary dictionary]; 
+   [self.stLeagueBaseInfo storeInDictionary:messageDictionary];
+   [dictionary setObject:[NSDictionary dictionaryWithDictionary:messageDictionary] forKey:@"stLeagueBaseInfo"];
+  }
+  [self.unknownFields storeInDictionary:dictionary];
 }
 - (BOOL) isEqual:(id)other {
   if (other == self) {
@@ -4382,26 +4624,26 @@ static SCSetLeagueSettingRsp* defaultSCSetLeagueSettingRspInstance = nil;
 @end
 
 @interface SCSetLeagueSettingRspBuilder()
-@property (strong) SCSetLeagueSettingRsp* result;
+@property (strong) SCSetLeagueSettingRsp* resultScsetLeagueSettingRsp;
 @end
 
 @implementation SCSetLeagueSettingRspBuilder
-@synthesize result;
-- (id) init {
+@synthesize resultScsetLeagueSettingRsp;
+- (instancetype) init {
   if ((self = [super init])) {
-    self.result = [[SCSetLeagueSettingRsp alloc] init];
+    self.resultScsetLeagueSettingRsp = [[SCSetLeagueSettingRsp alloc] init];
   }
   return self;
 }
 - (PBGeneratedMessage*) internalGetResult {
-  return result;
+  return resultScsetLeagueSettingRsp;
 }
 - (SCSetLeagueSettingRspBuilder*) clear {
-  self.result = [[SCSetLeagueSettingRsp alloc] init];
+  self.resultScsetLeagueSettingRsp = [[SCSetLeagueSettingRsp alloc] init];
   return self;
 }
 - (SCSetLeagueSettingRspBuilder*) clone {
-  return [SCSetLeagueSettingRsp builderWithPrototype:result];
+  return [SCSetLeagueSettingRsp builderWithPrototype:resultScsetLeagueSettingRsp];
 }
 - (SCSetLeagueSettingRsp*) defaultInstance {
   return [SCSetLeagueSettingRsp defaultInstance];
@@ -4411,8 +4653,8 @@ static SCSetLeagueSettingRsp* defaultSCSetLeagueSettingRspInstance = nil;
   return [self buildPartial];
 }
 - (SCSetLeagueSettingRsp*) buildPartial {
-  SCSetLeagueSettingRsp* returnMe = result;
-  self.result = nil;
+  SCSetLeagueSettingRsp* returnMe = resultScsetLeagueSettingRsp;
+  self.resultScsetLeagueSettingRsp = nil;
   return returnMe;
 }
 - (SCSetLeagueSettingRspBuilder*) mergeFrom:(SCSetLeagueSettingRsp*) other {
@@ -4468,49 +4710,49 @@ static SCSetLeagueSettingRsp* defaultSCSetLeagueSettingRspInstance = nil;
   }
 }
 - (BOOL) hasEErrCode {
-  return result.hasEErrCode;
+  return resultScsetLeagueSettingRsp.hasEErrCode;
 }
 - (ERROR_CODE_TYPE) eErrCode {
-  return result.eErrCode;
+  return resultScsetLeagueSettingRsp.eErrCode;
 }
 - (SCSetLeagueSettingRspBuilder*) setEErrCode:(ERROR_CODE_TYPE) value {
-  result.hasEErrCode = YES;
-  result.eErrCode = value;
+  resultScsetLeagueSettingRsp.hasEErrCode = YES;
+  resultScsetLeagueSettingRsp.eErrCode = value;
   return self;
 }
 - (SCSetLeagueSettingRspBuilder*) clearEErrCode {
-  result.hasEErrCode = NO;
-  result.eErrCode = ERROR_CODE_TYPEErrorCodeTypeSuccess;
+  resultScsetLeagueSettingRsp.hasEErrCode = NO;
+  resultScsetLeagueSettingRsp.eErrCode = ERROR_CODE_TYPEErrorCodeTypeSuccess;
   return self;
 }
 - (BOOL) hasStLeagueBaseInfo {
-  return result.hasStLeagueBaseInfo;
+  return resultScsetLeagueSettingRsp.hasStLeagueBaseInfo;
 }
 - (LeagueBaseInfo*) stLeagueBaseInfo {
-  return result.stLeagueBaseInfo;
+  return resultScsetLeagueSettingRsp.stLeagueBaseInfo;
 }
 - (SCSetLeagueSettingRspBuilder*) setStLeagueBaseInfo:(LeagueBaseInfo*) value {
-  result.hasStLeagueBaseInfo = YES;
-  result.stLeagueBaseInfo = value;
+  resultScsetLeagueSettingRsp.hasStLeagueBaseInfo = YES;
+  resultScsetLeagueSettingRsp.stLeagueBaseInfo = value;
   return self;
 }
 - (SCSetLeagueSettingRspBuilder*) setStLeagueBaseInfoBuilder:(LeagueBaseInfoBuilder*) builderForValue {
   return [self setStLeagueBaseInfo:[builderForValue build]];
 }
 - (SCSetLeagueSettingRspBuilder*) mergeStLeagueBaseInfo:(LeagueBaseInfo*) value {
-  if (result.hasStLeagueBaseInfo &&
-      result.stLeagueBaseInfo != [LeagueBaseInfo defaultInstance]) {
-    result.stLeagueBaseInfo =
-      [[[LeagueBaseInfo builderWithPrototype:result.stLeagueBaseInfo] mergeFrom:value] buildPartial];
+  if (resultScsetLeagueSettingRsp.hasStLeagueBaseInfo &&
+      resultScsetLeagueSettingRsp.stLeagueBaseInfo != [LeagueBaseInfo defaultInstance]) {
+    resultScsetLeagueSettingRsp.stLeagueBaseInfo =
+      [[[LeagueBaseInfo builderWithPrototype:resultScsetLeagueSettingRsp.stLeagueBaseInfo] mergeFrom:value] buildPartial];
   } else {
-    result.stLeagueBaseInfo = value;
+    resultScsetLeagueSettingRsp.stLeagueBaseInfo = value;
   }
-  result.hasStLeagueBaseInfo = YES;
+  resultScsetLeagueSettingRsp.hasStLeagueBaseInfo = YES;
   return self;
 }
 - (SCSetLeagueSettingRspBuilder*) clearStLeagueBaseInfo {
-  result.hasStLeagueBaseInfo = NO;
-  result.stLeagueBaseInfo = [LeagueBaseInfo defaultInstance];
+  resultScsetLeagueSettingRsp.hasStLeagueBaseInfo = NO;
+  resultScsetLeagueSettingRsp.stLeagueBaseInfo = [LeagueBaseInfo defaultInstance];
   return self;
 }
 @end
@@ -4526,25 +4768,25 @@ static SCSetLeagueSettingRsp* defaultSCSetLeagueSettingRspInstance = nil;
 - (BOOL) hasUuid {
   return !!hasUuid_;
 }
-- (void) setHasUuid:(BOOL) value_ {
-  hasUuid_ = !!value_;
+- (void) setHasUuid:(BOOL) _value_ {
+  hasUuid_ = !!_value_;
 }
 @synthesize uuid;
 - (BOOL) hasLClubId {
   return !!hasLClubId_;
 }
-- (void) setHasLClubId:(BOOL) value_ {
-  hasLClubId_ = !!value_;
+- (void) setHasLClubId:(BOOL) _value_ {
+  hasLClubId_ = !!_value_;
 }
 @synthesize lClubId;
 - (BOOL) hasLLeagueId {
   return !!hasLLeagueId_;
 }
-- (void) setHasLLeagueId:(BOOL) value_ {
-  hasLLeagueId_ = !!value_;
+- (void) setHasLLeagueId:(BOOL) _value_ {
+  hasLLeagueId_ = !!_value_;
 }
 @synthesize lLeagueId;
-- (id) init {
+- (instancetype) init {
   if ((self = [super init])) {
     self.uuid = 0L;
     self.lClubId = 0L;
@@ -4558,10 +4800,10 @@ static CSQuitLeague* defaultCSQuitLeagueInstance = nil;
     defaultCSQuitLeagueInstance = [[CSQuitLeague alloc] init];
   }
 }
-+ (CSQuitLeague*) defaultInstance {
++ (instancetype) defaultInstance {
   return defaultCSQuitLeagueInstance;
 }
-- (CSQuitLeague*) defaultInstance {
+- (instancetype) defaultInstance {
   return defaultCSQuitLeagueInstance;
 }
 - (BOOL) isInitialized {
@@ -4650,6 +4892,18 @@ static CSQuitLeague* defaultCSQuitLeagueInstance = nil;
   }
   [self.unknownFields writeDescriptionTo:output withIndent:indent];
 }
+- (void) storeInDictionary:(NSMutableDictionary *)dictionary {
+  if (self.hasUuid) {
+    [dictionary setObject: [NSNumber numberWithLongLong:self.uuid] forKey: @"uuid"];
+  }
+  if (self.hasLClubId) {
+    [dictionary setObject: [NSNumber numberWithLongLong:self.lClubId] forKey: @"lClubId"];
+  }
+  if (self.hasLLeagueId) {
+    [dictionary setObject: [NSNumber numberWithLongLong:self.lLeagueId] forKey: @"lLeagueId"];
+  }
+  [self.unknownFields storeInDictionary:dictionary];
+}
 - (BOOL) isEqual:(id)other {
   if (other == self) {
     return YES;
@@ -4684,26 +4938,26 @@ static CSQuitLeague* defaultCSQuitLeagueInstance = nil;
 @end
 
 @interface CSQuitLeagueBuilder()
-@property (strong) CSQuitLeague* result;
+@property (strong) CSQuitLeague* resultCsquitLeague;
 @end
 
 @implementation CSQuitLeagueBuilder
-@synthesize result;
-- (id) init {
+@synthesize resultCsquitLeague;
+- (instancetype) init {
   if ((self = [super init])) {
-    self.result = [[CSQuitLeague alloc] init];
+    self.resultCsquitLeague = [[CSQuitLeague alloc] init];
   }
   return self;
 }
 - (PBGeneratedMessage*) internalGetResult {
-  return result;
+  return resultCsquitLeague;
 }
 - (CSQuitLeagueBuilder*) clear {
-  self.result = [[CSQuitLeague alloc] init];
+  self.resultCsquitLeague = [[CSQuitLeague alloc] init];
   return self;
 }
 - (CSQuitLeagueBuilder*) clone {
-  return [CSQuitLeague builderWithPrototype:result];
+  return [CSQuitLeague builderWithPrototype:resultCsquitLeague];
 }
 - (CSQuitLeague*) defaultInstance {
   return [CSQuitLeague defaultInstance];
@@ -4713,8 +4967,8 @@ static CSQuitLeague* defaultCSQuitLeagueInstance = nil;
   return [self buildPartial];
 }
 - (CSQuitLeague*) buildPartial {
-  CSQuitLeague* returnMe = result;
-  self.result = nil;
+  CSQuitLeague* returnMe = resultCsquitLeague;
+  self.resultCsquitLeague = nil;
   return returnMe;
 }
 - (CSQuitLeagueBuilder*) mergeFrom:(CSQuitLeague*) other {
@@ -4767,51 +5021,51 @@ static CSQuitLeague* defaultCSQuitLeagueInstance = nil;
   }
 }
 - (BOOL) hasUuid {
-  return result.hasUuid;
+  return resultCsquitLeague.hasUuid;
 }
 - (SInt64) uuid {
-  return result.uuid;
+  return resultCsquitLeague.uuid;
 }
 - (CSQuitLeagueBuilder*) setUuid:(SInt64) value {
-  result.hasUuid = YES;
-  result.uuid = value;
+  resultCsquitLeague.hasUuid = YES;
+  resultCsquitLeague.uuid = value;
   return self;
 }
 - (CSQuitLeagueBuilder*) clearUuid {
-  result.hasUuid = NO;
-  result.uuid = 0L;
+  resultCsquitLeague.hasUuid = NO;
+  resultCsquitLeague.uuid = 0L;
   return self;
 }
 - (BOOL) hasLClubId {
-  return result.hasLClubId;
+  return resultCsquitLeague.hasLClubId;
 }
 - (SInt64) lClubId {
-  return result.lClubId;
+  return resultCsquitLeague.lClubId;
 }
 - (CSQuitLeagueBuilder*) setLClubId:(SInt64) value {
-  result.hasLClubId = YES;
-  result.lClubId = value;
+  resultCsquitLeague.hasLClubId = YES;
+  resultCsquitLeague.lClubId = value;
   return self;
 }
 - (CSQuitLeagueBuilder*) clearLClubId {
-  result.hasLClubId = NO;
-  result.lClubId = 0L;
+  resultCsquitLeague.hasLClubId = NO;
+  resultCsquitLeague.lClubId = 0L;
   return self;
 }
 - (BOOL) hasLLeagueId {
-  return result.hasLLeagueId;
+  return resultCsquitLeague.hasLLeagueId;
 }
 - (SInt64) lLeagueId {
-  return result.lLeagueId;
+  return resultCsquitLeague.lLeagueId;
 }
 - (CSQuitLeagueBuilder*) setLLeagueId:(SInt64) value {
-  result.hasLLeagueId = YES;
-  result.lLeagueId = value;
+  resultCsquitLeague.hasLLeagueId = YES;
+  resultCsquitLeague.lLeagueId = value;
   return self;
 }
 - (CSQuitLeagueBuilder*) clearLLeagueId {
-  result.hasLLeagueId = NO;
-  result.lLeagueId = 0L;
+  resultCsquitLeague.hasLLeagueId = NO;
+  resultCsquitLeague.lLeagueId = 0L;
   return self;
 }
 @end
@@ -4827,25 +5081,25 @@ static CSQuitLeague* defaultCSQuitLeagueInstance = nil;
 - (BOOL) hasEErrCode {
   return !!hasEErrCode_;
 }
-- (void) setHasEErrCode:(BOOL) value_ {
-  hasEErrCode_ = !!value_;
+- (void) setHasEErrCode:(BOOL) _value_ {
+  hasEErrCode_ = !!_value_;
 }
 @synthesize eErrCode;
 - (BOOL) hasLClubId {
   return !!hasLClubId_;
 }
-- (void) setHasLClubId:(BOOL) value_ {
-  hasLClubId_ = !!value_;
+- (void) setHasLClubId:(BOOL) _value_ {
+  hasLClubId_ = !!_value_;
 }
 @synthesize lClubId;
 - (BOOL) hasLLeagueId {
   return !!hasLLeagueId_;
 }
-- (void) setHasLLeagueId:(BOOL) value_ {
-  hasLLeagueId_ = !!value_;
+- (void) setHasLLeagueId:(BOOL) _value_ {
+  hasLLeagueId_ = !!_value_;
 }
 @synthesize lLeagueId;
-- (id) init {
+- (instancetype) init {
   if ((self = [super init])) {
     self.eErrCode = ERROR_CODE_TYPEErrorCodeTypeSuccess;
     self.lClubId = 0L;
@@ -4859,10 +5113,10 @@ static SCQuitLeagueRsp* defaultSCQuitLeagueRspInstance = nil;
     defaultSCQuitLeagueRspInstance = [[SCQuitLeagueRsp alloc] init];
   }
 }
-+ (SCQuitLeagueRsp*) defaultInstance {
++ (instancetype) defaultInstance {
   return defaultSCQuitLeagueRspInstance;
 }
-- (SCQuitLeagueRsp*) defaultInstance {
+- (instancetype) defaultInstance {
   return defaultSCQuitLeagueRspInstance;
 }
 - (BOOL) isInitialized {
@@ -4935,7 +5189,7 @@ static SCQuitLeagueRsp* defaultSCQuitLeagueRspInstance = nil;
 }
 - (void) writeDescriptionTo:(NSMutableString*) output withIndent:(NSString*) indent {
   if (self.hasEErrCode) {
-    [output appendFormat:@"%@%@: %d\n", indent, @"eErrCode", self.eErrCode];
+    [output appendFormat:@"%@%@: %@\n", indent, @"eErrCode", NSStringFromERROR_CODE_TYPE(self.eErrCode)];
   }
   if (self.hasLClubId) {
     [output appendFormat:@"%@%@: %@\n", indent, @"lClubId", [NSNumber numberWithLongLong:self.lClubId]];
@@ -4944,6 +5198,18 @@ static SCQuitLeagueRsp* defaultSCQuitLeagueRspInstance = nil;
     [output appendFormat:@"%@%@: %@\n", indent, @"lLeagueId", [NSNumber numberWithLongLong:self.lLeagueId]];
   }
   [self.unknownFields writeDescriptionTo:output withIndent:indent];
+}
+- (void) storeInDictionary:(NSMutableDictionary *)dictionary {
+  if (self.hasEErrCode) {
+    [dictionary setObject: @(self.eErrCode) forKey: @"eErrCode"];
+  }
+  if (self.hasLClubId) {
+    [dictionary setObject: [NSNumber numberWithLongLong:self.lClubId] forKey: @"lClubId"];
+  }
+  if (self.hasLLeagueId) {
+    [dictionary setObject: [NSNumber numberWithLongLong:self.lLeagueId] forKey: @"lLeagueId"];
+  }
+  [self.unknownFields storeInDictionary:dictionary];
 }
 - (BOOL) isEqual:(id)other {
   if (other == self) {
@@ -4979,26 +5245,26 @@ static SCQuitLeagueRsp* defaultSCQuitLeagueRspInstance = nil;
 @end
 
 @interface SCQuitLeagueRspBuilder()
-@property (strong) SCQuitLeagueRsp* result;
+@property (strong) SCQuitLeagueRsp* resultScquitLeagueRsp;
 @end
 
 @implementation SCQuitLeagueRspBuilder
-@synthesize result;
-- (id) init {
+@synthesize resultScquitLeagueRsp;
+- (instancetype) init {
   if ((self = [super init])) {
-    self.result = [[SCQuitLeagueRsp alloc] init];
+    self.resultScquitLeagueRsp = [[SCQuitLeagueRsp alloc] init];
   }
   return self;
 }
 - (PBGeneratedMessage*) internalGetResult {
-  return result;
+  return resultScquitLeagueRsp;
 }
 - (SCQuitLeagueRspBuilder*) clear {
-  self.result = [[SCQuitLeagueRsp alloc] init];
+  self.resultScquitLeagueRsp = [[SCQuitLeagueRsp alloc] init];
   return self;
 }
 - (SCQuitLeagueRspBuilder*) clone {
-  return [SCQuitLeagueRsp builderWithPrototype:result];
+  return [SCQuitLeagueRsp builderWithPrototype:resultScquitLeagueRsp];
 }
 - (SCQuitLeagueRsp*) defaultInstance {
   return [SCQuitLeagueRsp defaultInstance];
@@ -5008,8 +5274,8 @@ static SCQuitLeagueRsp* defaultSCQuitLeagueRspInstance = nil;
   return [self buildPartial];
 }
 - (SCQuitLeagueRsp*) buildPartial {
-  SCQuitLeagueRsp* returnMe = result;
-  self.result = nil;
+  SCQuitLeagueRsp* returnMe = resultScquitLeagueRsp;
+  self.resultScquitLeagueRsp = nil;
   return returnMe;
 }
 - (SCQuitLeagueRspBuilder*) mergeFrom:(SCQuitLeagueRsp*) other {
@@ -5067,51 +5333,51 @@ static SCQuitLeagueRsp* defaultSCQuitLeagueRspInstance = nil;
   }
 }
 - (BOOL) hasEErrCode {
-  return result.hasEErrCode;
+  return resultScquitLeagueRsp.hasEErrCode;
 }
 - (ERROR_CODE_TYPE) eErrCode {
-  return result.eErrCode;
+  return resultScquitLeagueRsp.eErrCode;
 }
 - (SCQuitLeagueRspBuilder*) setEErrCode:(ERROR_CODE_TYPE) value {
-  result.hasEErrCode = YES;
-  result.eErrCode = value;
+  resultScquitLeagueRsp.hasEErrCode = YES;
+  resultScquitLeagueRsp.eErrCode = value;
   return self;
 }
 - (SCQuitLeagueRspBuilder*) clearEErrCode {
-  result.hasEErrCode = NO;
-  result.eErrCode = ERROR_CODE_TYPEErrorCodeTypeSuccess;
+  resultScquitLeagueRsp.hasEErrCode = NO;
+  resultScquitLeagueRsp.eErrCode = ERROR_CODE_TYPEErrorCodeTypeSuccess;
   return self;
 }
 - (BOOL) hasLClubId {
-  return result.hasLClubId;
+  return resultScquitLeagueRsp.hasLClubId;
 }
 - (SInt64) lClubId {
-  return result.lClubId;
+  return resultScquitLeagueRsp.lClubId;
 }
 - (SCQuitLeagueRspBuilder*) setLClubId:(SInt64) value {
-  result.hasLClubId = YES;
-  result.lClubId = value;
+  resultScquitLeagueRsp.hasLClubId = YES;
+  resultScquitLeagueRsp.lClubId = value;
   return self;
 }
 - (SCQuitLeagueRspBuilder*) clearLClubId {
-  result.hasLClubId = NO;
-  result.lClubId = 0L;
+  resultScquitLeagueRsp.hasLClubId = NO;
+  resultScquitLeagueRsp.lClubId = 0L;
   return self;
 }
 - (BOOL) hasLLeagueId {
-  return result.hasLLeagueId;
+  return resultScquitLeagueRsp.hasLLeagueId;
 }
 - (SInt64) lLeagueId {
-  return result.lLeagueId;
+  return resultScquitLeagueRsp.lLeagueId;
 }
 - (SCQuitLeagueRspBuilder*) setLLeagueId:(SInt64) value {
-  result.hasLLeagueId = YES;
-  result.lLeagueId = value;
+  resultScquitLeagueRsp.hasLLeagueId = YES;
+  resultScquitLeagueRsp.lLeagueId = value;
   return self;
 }
 - (SCQuitLeagueRspBuilder*) clearLLeagueId {
-  result.hasLLeagueId = NO;
-  result.lLeagueId = 0L;
+  resultScquitLeagueRsp.hasLLeagueId = NO;
+  resultScquitLeagueRsp.lLeagueId = 0L;
   return self;
 }
 @end
@@ -5126,18 +5392,18 @@ static SCQuitLeagueRsp* defaultSCQuitLeagueRspInstance = nil;
 - (BOOL) hasUuid {
   return !!hasUuid_;
 }
-- (void) setHasUuid:(BOOL) value_ {
-  hasUuid_ = !!value_;
+- (void) setHasUuid:(BOOL) _value_ {
+  hasUuid_ = !!_value_;
 }
 @synthesize uuid;
 - (BOOL) hasLLeagueId {
   return !!hasLLeagueId_;
 }
-- (void) setHasLLeagueId:(BOOL) value_ {
-  hasLLeagueId_ = !!value_;
+- (void) setHasLLeagueId:(BOOL) _value_ {
+  hasLLeagueId_ = !!_value_;
 }
 @synthesize lLeagueId;
-- (id) init {
+- (instancetype) init {
   if ((self = [super init])) {
     self.uuid = 0L;
     self.lLeagueId = 0L;
@@ -5150,10 +5416,10 @@ static CSGetLeagueBaseInfoByLeagueID* defaultCSGetLeagueBaseInfoByLeagueIDInstan
     defaultCSGetLeagueBaseInfoByLeagueIDInstance = [[CSGetLeagueBaseInfoByLeagueID alloc] init];
   }
 }
-+ (CSGetLeagueBaseInfoByLeagueID*) defaultInstance {
++ (instancetype) defaultInstance {
   return defaultCSGetLeagueBaseInfoByLeagueIDInstance;
 }
-- (CSGetLeagueBaseInfoByLeagueID*) defaultInstance {
+- (instancetype) defaultInstance {
   return defaultCSGetLeagueBaseInfoByLeagueIDInstance;
 }
 - (BOOL) isInitialized {
@@ -5230,6 +5496,15 @@ static CSGetLeagueBaseInfoByLeagueID* defaultCSGetLeagueBaseInfoByLeagueIDInstan
   }
   [self.unknownFields writeDescriptionTo:output withIndent:indent];
 }
+- (void) storeInDictionary:(NSMutableDictionary *)dictionary {
+  if (self.hasUuid) {
+    [dictionary setObject: [NSNumber numberWithLongLong:self.uuid] forKey: @"uuid"];
+  }
+  if (self.hasLLeagueId) {
+    [dictionary setObject: [NSNumber numberWithLongLong:self.lLeagueId] forKey: @"lLeagueId"];
+  }
+  [self.unknownFields storeInDictionary:dictionary];
+}
 - (BOOL) isEqual:(id)other {
   if (other == self) {
     return YES;
@@ -5259,26 +5534,26 @@ static CSGetLeagueBaseInfoByLeagueID* defaultCSGetLeagueBaseInfoByLeagueIDInstan
 @end
 
 @interface CSGetLeagueBaseInfoByLeagueIDBuilder()
-@property (strong) CSGetLeagueBaseInfoByLeagueID* result;
+@property (strong) CSGetLeagueBaseInfoByLeagueID* resultCsgetLeagueBaseInfoByLeagueId;
 @end
 
 @implementation CSGetLeagueBaseInfoByLeagueIDBuilder
-@synthesize result;
-- (id) init {
+@synthesize resultCsgetLeagueBaseInfoByLeagueId;
+- (instancetype) init {
   if ((self = [super init])) {
-    self.result = [[CSGetLeagueBaseInfoByLeagueID alloc] init];
+    self.resultCsgetLeagueBaseInfoByLeagueId = [[CSGetLeagueBaseInfoByLeagueID alloc] init];
   }
   return self;
 }
 - (PBGeneratedMessage*) internalGetResult {
-  return result;
+  return resultCsgetLeagueBaseInfoByLeagueId;
 }
 - (CSGetLeagueBaseInfoByLeagueIDBuilder*) clear {
-  self.result = [[CSGetLeagueBaseInfoByLeagueID alloc] init];
+  self.resultCsgetLeagueBaseInfoByLeagueId = [[CSGetLeagueBaseInfoByLeagueID alloc] init];
   return self;
 }
 - (CSGetLeagueBaseInfoByLeagueIDBuilder*) clone {
-  return [CSGetLeagueBaseInfoByLeagueID builderWithPrototype:result];
+  return [CSGetLeagueBaseInfoByLeagueID builderWithPrototype:resultCsgetLeagueBaseInfoByLeagueId];
 }
 - (CSGetLeagueBaseInfoByLeagueID*) defaultInstance {
   return [CSGetLeagueBaseInfoByLeagueID defaultInstance];
@@ -5288,8 +5563,8 @@ static CSGetLeagueBaseInfoByLeagueID* defaultCSGetLeagueBaseInfoByLeagueIDInstan
   return [self buildPartial];
 }
 - (CSGetLeagueBaseInfoByLeagueID*) buildPartial {
-  CSGetLeagueBaseInfoByLeagueID* returnMe = result;
-  self.result = nil;
+  CSGetLeagueBaseInfoByLeagueID* returnMe = resultCsgetLeagueBaseInfoByLeagueId;
+  self.resultCsgetLeagueBaseInfoByLeagueId = nil;
   return returnMe;
 }
 - (CSGetLeagueBaseInfoByLeagueIDBuilder*) mergeFrom:(CSGetLeagueBaseInfoByLeagueID*) other {
@@ -5335,35 +5610,35 @@ static CSGetLeagueBaseInfoByLeagueID* defaultCSGetLeagueBaseInfoByLeagueIDInstan
   }
 }
 - (BOOL) hasUuid {
-  return result.hasUuid;
+  return resultCsgetLeagueBaseInfoByLeagueId.hasUuid;
 }
 - (SInt64) uuid {
-  return result.uuid;
+  return resultCsgetLeagueBaseInfoByLeagueId.uuid;
 }
 - (CSGetLeagueBaseInfoByLeagueIDBuilder*) setUuid:(SInt64) value {
-  result.hasUuid = YES;
-  result.uuid = value;
+  resultCsgetLeagueBaseInfoByLeagueId.hasUuid = YES;
+  resultCsgetLeagueBaseInfoByLeagueId.uuid = value;
   return self;
 }
 - (CSGetLeagueBaseInfoByLeagueIDBuilder*) clearUuid {
-  result.hasUuid = NO;
-  result.uuid = 0L;
+  resultCsgetLeagueBaseInfoByLeagueId.hasUuid = NO;
+  resultCsgetLeagueBaseInfoByLeagueId.uuid = 0L;
   return self;
 }
 - (BOOL) hasLLeagueId {
-  return result.hasLLeagueId;
+  return resultCsgetLeagueBaseInfoByLeagueId.hasLLeagueId;
 }
 - (SInt64) lLeagueId {
-  return result.lLeagueId;
+  return resultCsgetLeagueBaseInfoByLeagueId.lLeagueId;
 }
 - (CSGetLeagueBaseInfoByLeagueIDBuilder*) setLLeagueId:(SInt64) value {
-  result.hasLLeagueId = YES;
-  result.lLeagueId = value;
+  resultCsgetLeagueBaseInfoByLeagueId.hasLLeagueId = YES;
+  resultCsgetLeagueBaseInfoByLeagueId.lLeagueId = value;
   return self;
 }
 - (CSGetLeagueBaseInfoByLeagueIDBuilder*) clearLLeagueId {
-  result.hasLLeagueId = NO;
-  result.lLeagueId = 0L;
+  resultCsgetLeagueBaseInfoByLeagueId.hasLLeagueId = NO;
+  resultCsgetLeagueBaseInfoByLeagueId.lLeagueId = 0L;
   return self;
 }
 @end
@@ -5378,18 +5653,18 @@ static CSGetLeagueBaseInfoByLeagueID* defaultCSGetLeagueBaseInfoByLeagueIDInstan
 - (BOOL) hasEErrCode {
   return !!hasEErrCode_;
 }
-- (void) setHasEErrCode:(BOOL) value_ {
-  hasEErrCode_ = !!value_;
+- (void) setHasEErrCode:(BOOL) _value_ {
+  hasEErrCode_ = !!_value_;
 }
 @synthesize eErrCode;
 - (BOOL) hasStLeagueBaseInfo {
   return !!hasStLeagueBaseInfo_;
 }
-- (void) setHasStLeagueBaseInfo:(BOOL) value_ {
-  hasStLeagueBaseInfo_ = !!value_;
+- (void) setHasStLeagueBaseInfo:(BOOL) _value_ {
+  hasStLeagueBaseInfo_ = !!_value_;
 }
 @synthesize stLeagueBaseInfo;
-- (id) init {
+- (instancetype) init {
   if ((self = [super init])) {
     self.eErrCode = ERROR_CODE_TYPEErrorCodeTypeSuccess;
     self.stLeagueBaseInfo = [LeagueBaseInfo defaultInstance];
@@ -5402,10 +5677,10 @@ static SCGetLeagueBaseInfoByLeagueIDRsp* defaultSCGetLeagueBaseInfoByLeagueIDRsp
     defaultSCGetLeagueBaseInfoByLeagueIDRspInstance = [[SCGetLeagueBaseInfoByLeagueIDRsp alloc] init];
   }
 }
-+ (SCGetLeagueBaseInfoByLeagueIDRsp*) defaultInstance {
++ (instancetype) defaultInstance {
   return defaultSCGetLeagueBaseInfoByLeagueIDRspInstance;
 }
-- (SCGetLeagueBaseInfoByLeagueIDRsp*) defaultInstance {
+- (instancetype) defaultInstance {
   return defaultSCGetLeagueBaseInfoByLeagueIDRspInstance;
 }
 - (BOOL) isInitialized {
@@ -5477,7 +5752,7 @@ static SCGetLeagueBaseInfoByLeagueIDRsp* defaultSCGetLeagueBaseInfoByLeagueIDRsp
 }
 - (void) writeDescriptionTo:(NSMutableString*) output withIndent:(NSString*) indent {
   if (self.hasEErrCode) {
-    [output appendFormat:@"%@%@: %d\n", indent, @"eErrCode", self.eErrCode];
+    [output appendFormat:@"%@%@: %@\n", indent, @"eErrCode", NSStringFromERROR_CODE_TYPE(self.eErrCode)];
   }
   if (self.hasStLeagueBaseInfo) {
     [output appendFormat:@"%@%@ {\n", indent, @"stLeagueBaseInfo"];
@@ -5486,6 +5761,17 @@ static SCGetLeagueBaseInfoByLeagueIDRsp* defaultSCGetLeagueBaseInfoByLeagueIDRsp
     [output appendFormat:@"%@}\n", indent];
   }
   [self.unknownFields writeDescriptionTo:output withIndent:indent];
+}
+- (void) storeInDictionary:(NSMutableDictionary *)dictionary {
+  if (self.hasEErrCode) {
+    [dictionary setObject: @(self.eErrCode) forKey: @"eErrCode"];
+  }
+  if (self.hasStLeagueBaseInfo) {
+   NSMutableDictionary *messageDictionary = [NSMutableDictionary dictionary]; 
+   [self.stLeagueBaseInfo storeInDictionary:messageDictionary];
+   [dictionary setObject:[NSDictionary dictionaryWithDictionary:messageDictionary] forKey:@"stLeagueBaseInfo"];
+  }
+  [self.unknownFields storeInDictionary:dictionary];
 }
 - (BOOL) isEqual:(id)other {
   if (other == self) {
@@ -5516,26 +5802,26 @@ static SCGetLeagueBaseInfoByLeagueIDRsp* defaultSCGetLeagueBaseInfoByLeagueIDRsp
 @end
 
 @interface SCGetLeagueBaseInfoByLeagueIDRspBuilder()
-@property (strong) SCGetLeagueBaseInfoByLeagueIDRsp* result;
+@property (strong) SCGetLeagueBaseInfoByLeagueIDRsp* resultScgetLeagueBaseInfoByLeagueIdrsp;
 @end
 
 @implementation SCGetLeagueBaseInfoByLeagueIDRspBuilder
-@synthesize result;
-- (id) init {
+@synthesize resultScgetLeagueBaseInfoByLeagueIdrsp;
+- (instancetype) init {
   if ((self = [super init])) {
-    self.result = [[SCGetLeagueBaseInfoByLeagueIDRsp alloc] init];
+    self.resultScgetLeagueBaseInfoByLeagueIdrsp = [[SCGetLeagueBaseInfoByLeagueIDRsp alloc] init];
   }
   return self;
 }
 - (PBGeneratedMessage*) internalGetResult {
-  return result;
+  return resultScgetLeagueBaseInfoByLeagueIdrsp;
 }
 - (SCGetLeagueBaseInfoByLeagueIDRspBuilder*) clear {
-  self.result = [[SCGetLeagueBaseInfoByLeagueIDRsp alloc] init];
+  self.resultScgetLeagueBaseInfoByLeagueIdrsp = [[SCGetLeagueBaseInfoByLeagueIDRsp alloc] init];
   return self;
 }
 - (SCGetLeagueBaseInfoByLeagueIDRspBuilder*) clone {
-  return [SCGetLeagueBaseInfoByLeagueIDRsp builderWithPrototype:result];
+  return [SCGetLeagueBaseInfoByLeagueIDRsp builderWithPrototype:resultScgetLeagueBaseInfoByLeagueIdrsp];
 }
 - (SCGetLeagueBaseInfoByLeagueIDRsp*) defaultInstance {
   return [SCGetLeagueBaseInfoByLeagueIDRsp defaultInstance];
@@ -5545,8 +5831,8 @@ static SCGetLeagueBaseInfoByLeagueIDRsp* defaultSCGetLeagueBaseInfoByLeagueIDRsp
   return [self buildPartial];
 }
 - (SCGetLeagueBaseInfoByLeagueIDRsp*) buildPartial {
-  SCGetLeagueBaseInfoByLeagueIDRsp* returnMe = result;
-  self.result = nil;
+  SCGetLeagueBaseInfoByLeagueIDRsp* returnMe = resultScgetLeagueBaseInfoByLeagueIdrsp;
+  self.resultScgetLeagueBaseInfoByLeagueIdrsp = nil;
   return returnMe;
 }
 - (SCGetLeagueBaseInfoByLeagueIDRspBuilder*) mergeFrom:(SCGetLeagueBaseInfoByLeagueIDRsp*) other {
@@ -5602,49 +5888,49 @@ static SCGetLeagueBaseInfoByLeagueIDRsp* defaultSCGetLeagueBaseInfoByLeagueIDRsp
   }
 }
 - (BOOL) hasEErrCode {
-  return result.hasEErrCode;
+  return resultScgetLeagueBaseInfoByLeagueIdrsp.hasEErrCode;
 }
 - (ERROR_CODE_TYPE) eErrCode {
-  return result.eErrCode;
+  return resultScgetLeagueBaseInfoByLeagueIdrsp.eErrCode;
 }
 - (SCGetLeagueBaseInfoByLeagueIDRspBuilder*) setEErrCode:(ERROR_CODE_TYPE) value {
-  result.hasEErrCode = YES;
-  result.eErrCode = value;
+  resultScgetLeagueBaseInfoByLeagueIdrsp.hasEErrCode = YES;
+  resultScgetLeagueBaseInfoByLeagueIdrsp.eErrCode = value;
   return self;
 }
 - (SCGetLeagueBaseInfoByLeagueIDRspBuilder*) clearEErrCode {
-  result.hasEErrCode = NO;
-  result.eErrCode = ERROR_CODE_TYPEErrorCodeTypeSuccess;
+  resultScgetLeagueBaseInfoByLeagueIdrsp.hasEErrCode = NO;
+  resultScgetLeagueBaseInfoByLeagueIdrsp.eErrCode = ERROR_CODE_TYPEErrorCodeTypeSuccess;
   return self;
 }
 - (BOOL) hasStLeagueBaseInfo {
-  return result.hasStLeagueBaseInfo;
+  return resultScgetLeagueBaseInfoByLeagueIdrsp.hasStLeagueBaseInfo;
 }
 - (LeagueBaseInfo*) stLeagueBaseInfo {
-  return result.stLeagueBaseInfo;
+  return resultScgetLeagueBaseInfoByLeagueIdrsp.stLeagueBaseInfo;
 }
 - (SCGetLeagueBaseInfoByLeagueIDRspBuilder*) setStLeagueBaseInfo:(LeagueBaseInfo*) value {
-  result.hasStLeagueBaseInfo = YES;
-  result.stLeagueBaseInfo = value;
+  resultScgetLeagueBaseInfoByLeagueIdrsp.hasStLeagueBaseInfo = YES;
+  resultScgetLeagueBaseInfoByLeagueIdrsp.stLeagueBaseInfo = value;
   return self;
 }
 - (SCGetLeagueBaseInfoByLeagueIDRspBuilder*) setStLeagueBaseInfoBuilder:(LeagueBaseInfoBuilder*) builderForValue {
   return [self setStLeagueBaseInfo:[builderForValue build]];
 }
 - (SCGetLeagueBaseInfoByLeagueIDRspBuilder*) mergeStLeagueBaseInfo:(LeagueBaseInfo*) value {
-  if (result.hasStLeagueBaseInfo &&
-      result.stLeagueBaseInfo != [LeagueBaseInfo defaultInstance]) {
-    result.stLeagueBaseInfo =
-      [[[LeagueBaseInfo builderWithPrototype:result.stLeagueBaseInfo] mergeFrom:value] buildPartial];
+  if (resultScgetLeagueBaseInfoByLeagueIdrsp.hasStLeagueBaseInfo &&
+      resultScgetLeagueBaseInfoByLeagueIdrsp.stLeagueBaseInfo != [LeagueBaseInfo defaultInstance]) {
+    resultScgetLeagueBaseInfoByLeagueIdrsp.stLeagueBaseInfo =
+      [[[LeagueBaseInfo builderWithPrototype:resultScgetLeagueBaseInfoByLeagueIdrsp.stLeagueBaseInfo] mergeFrom:value] buildPartial];
   } else {
-    result.stLeagueBaseInfo = value;
+    resultScgetLeagueBaseInfoByLeagueIdrsp.stLeagueBaseInfo = value;
   }
-  result.hasStLeagueBaseInfo = YES;
+  resultScgetLeagueBaseInfoByLeagueIdrsp.hasStLeagueBaseInfo = YES;
   return self;
 }
 - (SCGetLeagueBaseInfoByLeagueIDRspBuilder*) clearStLeagueBaseInfo {
-  result.hasStLeagueBaseInfo = NO;
-  result.stLeagueBaseInfo = [LeagueBaseInfo defaultInstance];
+  resultScgetLeagueBaseInfoByLeagueIdrsp.hasStLeagueBaseInfo = NO;
+  resultScgetLeagueBaseInfoByLeagueIdrsp.stLeagueBaseInfo = [LeagueBaseInfo defaultInstance];
   return self;
 }
 @end
@@ -5659,18 +5945,18 @@ static SCGetLeagueBaseInfoByLeagueIDRsp* defaultSCGetLeagueBaseInfoByLeagueIDRsp
 - (BOOL) hasUuid {
   return !!hasUuid_;
 }
-- (void) setHasUuid:(BOOL) value_ {
-  hasUuid_ = !!value_;
+- (void) setHasUuid:(BOOL) _value_ {
+  hasUuid_ = !!_value_;
 }
 @synthesize uuid;
 - (BOOL) hasLLeagueId {
   return !!hasLLeagueId_;
 }
-- (void) setHasLLeagueId:(BOOL) value_ {
-  hasLLeagueId_ = !!value_;
+- (void) setHasLLeagueId:(BOOL) _value_ {
+  hasLLeagueId_ = !!_value_;
 }
 @synthesize lLeagueId;
-- (id) init {
+- (instancetype) init {
   if ((self = [super init])) {
     self.uuid = 0L;
     self.lLeagueId = 0L;
@@ -5683,10 +5969,10 @@ static CSGetLeagueByLeagueID* defaultCSGetLeagueByLeagueIDInstance = nil;
     defaultCSGetLeagueByLeagueIDInstance = [[CSGetLeagueByLeagueID alloc] init];
   }
 }
-+ (CSGetLeagueByLeagueID*) defaultInstance {
++ (instancetype) defaultInstance {
   return defaultCSGetLeagueByLeagueIDInstance;
 }
-- (CSGetLeagueByLeagueID*) defaultInstance {
+- (instancetype) defaultInstance {
   return defaultCSGetLeagueByLeagueIDInstance;
 }
 - (BOOL) isInitialized {
@@ -5763,6 +6049,15 @@ static CSGetLeagueByLeagueID* defaultCSGetLeagueByLeagueIDInstance = nil;
   }
   [self.unknownFields writeDescriptionTo:output withIndent:indent];
 }
+- (void) storeInDictionary:(NSMutableDictionary *)dictionary {
+  if (self.hasUuid) {
+    [dictionary setObject: [NSNumber numberWithLongLong:self.uuid] forKey: @"uuid"];
+  }
+  if (self.hasLLeagueId) {
+    [dictionary setObject: [NSNumber numberWithLongLong:self.lLeagueId] forKey: @"lLeagueId"];
+  }
+  [self.unknownFields storeInDictionary:dictionary];
+}
 - (BOOL) isEqual:(id)other {
   if (other == self) {
     return YES;
@@ -5792,26 +6087,26 @@ static CSGetLeagueByLeagueID* defaultCSGetLeagueByLeagueIDInstance = nil;
 @end
 
 @interface CSGetLeagueByLeagueIDBuilder()
-@property (strong) CSGetLeagueByLeagueID* result;
+@property (strong) CSGetLeagueByLeagueID* resultCsgetLeagueByLeagueId;
 @end
 
 @implementation CSGetLeagueByLeagueIDBuilder
-@synthesize result;
-- (id) init {
+@synthesize resultCsgetLeagueByLeagueId;
+- (instancetype) init {
   if ((self = [super init])) {
-    self.result = [[CSGetLeagueByLeagueID alloc] init];
+    self.resultCsgetLeagueByLeagueId = [[CSGetLeagueByLeagueID alloc] init];
   }
   return self;
 }
 - (PBGeneratedMessage*) internalGetResult {
-  return result;
+  return resultCsgetLeagueByLeagueId;
 }
 - (CSGetLeagueByLeagueIDBuilder*) clear {
-  self.result = [[CSGetLeagueByLeagueID alloc] init];
+  self.resultCsgetLeagueByLeagueId = [[CSGetLeagueByLeagueID alloc] init];
   return self;
 }
 - (CSGetLeagueByLeagueIDBuilder*) clone {
-  return [CSGetLeagueByLeagueID builderWithPrototype:result];
+  return [CSGetLeagueByLeagueID builderWithPrototype:resultCsgetLeagueByLeagueId];
 }
 - (CSGetLeagueByLeagueID*) defaultInstance {
   return [CSGetLeagueByLeagueID defaultInstance];
@@ -5821,8 +6116,8 @@ static CSGetLeagueByLeagueID* defaultCSGetLeagueByLeagueIDInstance = nil;
   return [self buildPartial];
 }
 - (CSGetLeagueByLeagueID*) buildPartial {
-  CSGetLeagueByLeagueID* returnMe = result;
-  self.result = nil;
+  CSGetLeagueByLeagueID* returnMe = resultCsgetLeagueByLeagueId;
+  self.resultCsgetLeagueByLeagueId = nil;
   return returnMe;
 }
 - (CSGetLeagueByLeagueIDBuilder*) mergeFrom:(CSGetLeagueByLeagueID*) other {
@@ -5868,35 +6163,35 @@ static CSGetLeagueByLeagueID* defaultCSGetLeagueByLeagueIDInstance = nil;
   }
 }
 - (BOOL) hasUuid {
-  return result.hasUuid;
+  return resultCsgetLeagueByLeagueId.hasUuid;
 }
 - (SInt64) uuid {
-  return result.uuid;
+  return resultCsgetLeagueByLeagueId.uuid;
 }
 - (CSGetLeagueByLeagueIDBuilder*) setUuid:(SInt64) value {
-  result.hasUuid = YES;
-  result.uuid = value;
+  resultCsgetLeagueByLeagueId.hasUuid = YES;
+  resultCsgetLeagueByLeagueId.uuid = value;
   return self;
 }
 - (CSGetLeagueByLeagueIDBuilder*) clearUuid {
-  result.hasUuid = NO;
-  result.uuid = 0L;
+  resultCsgetLeagueByLeagueId.hasUuid = NO;
+  resultCsgetLeagueByLeagueId.uuid = 0L;
   return self;
 }
 - (BOOL) hasLLeagueId {
-  return result.hasLLeagueId;
+  return resultCsgetLeagueByLeagueId.hasLLeagueId;
 }
 - (SInt64) lLeagueId {
-  return result.lLeagueId;
+  return resultCsgetLeagueByLeagueId.lLeagueId;
 }
 - (CSGetLeagueByLeagueIDBuilder*) setLLeagueId:(SInt64) value {
-  result.hasLLeagueId = YES;
-  result.lLeagueId = value;
+  resultCsgetLeagueByLeagueId.hasLLeagueId = YES;
+  resultCsgetLeagueByLeagueId.lLeagueId = value;
   return self;
 }
 - (CSGetLeagueByLeagueIDBuilder*) clearLLeagueId {
-  result.hasLLeagueId = NO;
-  result.lLeagueId = 0L;
+  resultCsgetLeagueByLeagueId.hasLLeagueId = NO;
+  resultCsgetLeagueByLeagueId.lLeagueId = 0L;
   return self;
 }
 @end
@@ -5911,18 +6206,18 @@ static CSGetLeagueByLeagueID* defaultCSGetLeagueByLeagueIDInstance = nil;
 - (BOOL) hasEErrCode {
   return !!hasEErrCode_;
 }
-- (void) setHasEErrCode:(BOOL) value_ {
-  hasEErrCode_ = !!value_;
+- (void) setHasEErrCode:(BOOL) _value_ {
+  hasEErrCode_ = !!_value_;
 }
 @synthesize eErrCode;
 - (BOOL) hasStLeagueInfo {
   return !!hasStLeagueInfo_;
 }
-- (void) setHasStLeagueInfo:(BOOL) value_ {
-  hasStLeagueInfo_ = !!value_;
+- (void) setHasStLeagueInfo:(BOOL) _value_ {
+  hasStLeagueInfo_ = !!_value_;
 }
 @synthesize stLeagueInfo;
-- (id) init {
+- (instancetype) init {
   if ((self = [super init])) {
     self.eErrCode = ERROR_CODE_TYPEErrorCodeTypeSuccess;
     self.stLeagueInfo = [LeagueInfo defaultInstance];
@@ -5935,10 +6230,10 @@ static SCGetLeagueByLeagueIDRsp* defaultSCGetLeagueByLeagueIDRspInstance = nil;
     defaultSCGetLeagueByLeagueIDRspInstance = [[SCGetLeagueByLeagueIDRsp alloc] init];
   }
 }
-+ (SCGetLeagueByLeagueIDRsp*) defaultInstance {
++ (instancetype) defaultInstance {
   return defaultSCGetLeagueByLeagueIDRspInstance;
 }
-- (SCGetLeagueByLeagueIDRsp*) defaultInstance {
+- (instancetype) defaultInstance {
   return defaultSCGetLeagueByLeagueIDRspInstance;
 }
 - (BOOL) isInitialized {
@@ -6010,7 +6305,7 @@ static SCGetLeagueByLeagueIDRsp* defaultSCGetLeagueByLeagueIDRspInstance = nil;
 }
 - (void) writeDescriptionTo:(NSMutableString*) output withIndent:(NSString*) indent {
   if (self.hasEErrCode) {
-    [output appendFormat:@"%@%@: %d\n", indent, @"eErrCode", self.eErrCode];
+    [output appendFormat:@"%@%@: %@\n", indent, @"eErrCode", NSStringFromERROR_CODE_TYPE(self.eErrCode)];
   }
   if (self.hasStLeagueInfo) {
     [output appendFormat:@"%@%@ {\n", indent, @"stLeagueInfo"];
@@ -6019,6 +6314,17 @@ static SCGetLeagueByLeagueIDRsp* defaultSCGetLeagueByLeagueIDRspInstance = nil;
     [output appendFormat:@"%@}\n", indent];
   }
   [self.unknownFields writeDescriptionTo:output withIndent:indent];
+}
+- (void) storeInDictionary:(NSMutableDictionary *)dictionary {
+  if (self.hasEErrCode) {
+    [dictionary setObject: @(self.eErrCode) forKey: @"eErrCode"];
+  }
+  if (self.hasStLeagueInfo) {
+   NSMutableDictionary *messageDictionary = [NSMutableDictionary dictionary]; 
+   [self.stLeagueInfo storeInDictionary:messageDictionary];
+   [dictionary setObject:[NSDictionary dictionaryWithDictionary:messageDictionary] forKey:@"stLeagueInfo"];
+  }
+  [self.unknownFields storeInDictionary:dictionary];
 }
 - (BOOL) isEqual:(id)other {
   if (other == self) {
@@ -6049,26 +6355,26 @@ static SCGetLeagueByLeagueIDRsp* defaultSCGetLeagueByLeagueIDRspInstance = nil;
 @end
 
 @interface SCGetLeagueByLeagueIDRspBuilder()
-@property (strong) SCGetLeagueByLeagueIDRsp* result;
+@property (strong) SCGetLeagueByLeagueIDRsp* resultScgetLeagueByLeagueIdrsp;
 @end
 
 @implementation SCGetLeagueByLeagueIDRspBuilder
-@synthesize result;
-- (id) init {
+@synthesize resultScgetLeagueByLeagueIdrsp;
+- (instancetype) init {
   if ((self = [super init])) {
-    self.result = [[SCGetLeagueByLeagueIDRsp alloc] init];
+    self.resultScgetLeagueByLeagueIdrsp = [[SCGetLeagueByLeagueIDRsp alloc] init];
   }
   return self;
 }
 - (PBGeneratedMessage*) internalGetResult {
-  return result;
+  return resultScgetLeagueByLeagueIdrsp;
 }
 - (SCGetLeagueByLeagueIDRspBuilder*) clear {
-  self.result = [[SCGetLeagueByLeagueIDRsp alloc] init];
+  self.resultScgetLeagueByLeagueIdrsp = [[SCGetLeagueByLeagueIDRsp alloc] init];
   return self;
 }
 - (SCGetLeagueByLeagueIDRspBuilder*) clone {
-  return [SCGetLeagueByLeagueIDRsp builderWithPrototype:result];
+  return [SCGetLeagueByLeagueIDRsp builderWithPrototype:resultScgetLeagueByLeagueIdrsp];
 }
 - (SCGetLeagueByLeagueIDRsp*) defaultInstance {
   return [SCGetLeagueByLeagueIDRsp defaultInstance];
@@ -6078,8 +6384,8 @@ static SCGetLeagueByLeagueIDRsp* defaultSCGetLeagueByLeagueIDRspInstance = nil;
   return [self buildPartial];
 }
 - (SCGetLeagueByLeagueIDRsp*) buildPartial {
-  SCGetLeagueByLeagueIDRsp* returnMe = result;
-  self.result = nil;
+  SCGetLeagueByLeagueIDRsp* returnMe = resultScgetLeagueByLeagueIdrsp;
+  self.resultScgetLeagueByLeagueIdrsp = nil;
   return returnMe;
 }
 - (SCGetLeagueByLeagueIDRspBuilder*) mergeFrom:(SCGetLeagueByLeagueIDRsp*) other {
@@ -6135,49 +6441,49 @@ static SCGetLeagueByLeagueIDRsp* defaultSCGetLeagueByLeagueIDRspInstance = nil;
   }
 }
 - (BOOL) hasEErrCode {
-  return result.hasEErrCode;
+  return resultScgetLeagueByLeagueIdrsp.hasEErrCode;
 }
 - (ERROR_CODE_TYPE) eErrCode {
-  return result.eErrCode;
+  return resultScgetLeagueByLeagueIdrsp.eErrCode;
 }
 - (SCGetLeagueByLeagueIDRspBuilder*) setEErrCode:(ERROR_CODE_TYPE) value {
-  result.hasEErrCode = YES;
-  result.eErrCode = value;
+  resultScgetLeagueByLeagueIdrsp.hasEErrCode = YES;
+  resultScgetLeagueByLeagueIdrsp.eErrCode = value;
   return self;
 }
 - (SCGetLeagueByLeagueIDRspBuilder*) clearEErrCode {
-  result.hasEErrCode = NO;
-  result.eErrCode = ERROR_CODE_TYPEErrorCodeTypeSuccess;
+  resultScgetLeagueByLeagueIdrsp.hasEErrCode = NO;
+  resultScgetLeagueByLeagueIdrsp.eErrCode = ERROR_CODE_TYPEErrorCodeTypeSuccess;
   return self;
 }
 - (BOOL) hasStLeagueInfo {
-  return result.hasStLeagueInfo;
+  return resultScgetLeagueByLeagueIdrsp.hasStLeagueInfo;
 }
 - (LeagueInfo*) stLeagueInfo {
-  return result.stLeagueInfo;
+  return resultScgetLeagueByLeagueIdrsp.stLeagueInfo;
 }
 - (SCGetLeagueByLeagueIDRspBuilder*) setStLeagueInfo:(LeagueInfo*) value {
-  result.hasStLeagueInfo = YES;
-  result.stLeagueInfo = value;
+  resultScgetLeagueByLeagueIdrsp.hasStLeagueInfo = YES;
+  resultScgetLeagueByLeagueIdrsp.stLeagueInfo = value;
   return self;
 }
 - (SCGetLeagueByLeagueIDRspBuilder*) setStLeagueInfoBuilder:(LeagueInfoBuilder*) builderForValue {
   return [self setStLeagueInfo:[builderForValue build]];
 }
 - (SCGetLeagueByLeagueIDRspBuilder*) mergeStLeagueInfo:(LeagueInfo*) value {
-  if (result.hasStLeagueInfo &&
-      result.stLeagueInfo != [LeagueInfo defaultInstance]) {
-    result.stLeagueInfo =
-      [[[LeagueInfo builderWithPrototype:result.stLeagueInfo] mergeFrom:value] buildPartial];
+  if (resultScgetLeagueByLeagueIdrsp.hasStLeagueInfo &&
+      resultScgetLeagueByLeagueIdrsp.stLeagueInfo != [LeagueInfo defaultInstance]) {
+    resultScgetLeagueByLeagueIdrsp.stLeagueInfo =
+      [[[LeagueInfo builderWithPrototype:resultScgetLeagueByLeagueIdrsp.stLeagueInfo] mergeFrom:value] buildPartial];
   } else {
-    result.stLeagueInfo = value;
+    resultScgetLeagueByLeagueIdrsp.stLeagueInfo = value;
   }
-  result.hasStLeagueInfo = YES;
+  resultScgetLeagueByLeagueIdrsp.hasStLeagueInfo = YES;
   return self;
 }
 - (SCGetLeagueByLeagueIDRspBuilder*) clearStLeagueInfo {
-  result.hasStLeagueInfo = NO;
-  result.stLeagueInfo = [LeagueInfo defaultInstance];
+  resultScgetLeagueByLeagueIdrsp.hasStLeagueInfo = NO;
+  resultScgetLeagueByLeagueIdrsp.stLeagueInfo = [LeagueInfo defaultInstance];
   return self;
 }
 @end
@@ -6192,18 +6498,18 @@ static SCGetLeagueByLeagueIDRsp* defaultSCGetLeagueByLeagueIDRspInstance = nil;
 - (BOOL) hasUuid {
   return !!hasUuid_;
 }
-- (void) setHasUuid:(BOOL) value_ {
-  hasUuid_ = !!value_;
+- (void) setHasUuid:(BOOL) _value_ {
+  hasUuid_ = !!_value_;
 }
 @synthesize uuid;
 - (BOOL) hasLClubId {
   return !!hasLClubId_;
 }
-- (void) setHasLClubId:(BOOL) value_ {
-  hasLClubId_ = !!value_;
+- (void) setHasLClubId:(BOOL) _value_ {
+  hasLClubId_ = !!_value_;
 }
 @synthesize lClubId;
-- (id) init {
+- (instancetype) init {
   if ((self = [super init])) {
     self.uuid = 0L;
     self.lClubId = 0L;
@@ -6216,10 +6522,10 @@ static CSGetLeagueInfoByClubID* defaultCSGetLeagueInfoByClubIDInstance = nil;
     defaultCSGetLeagueInfoByClubIDInstance = [[CSGetLeagueInfoByClubID alloc] init];
   }
 }
-+ (CSGetLeagueInfoByClubID*) defaultInstance {
++ (instancetype) defaultInstance {
   return defaultCSGetLeagueInfoByClubIDInstance;
 }
-- (CSGetLeagueInfoByClubID*) defaultInstance {
+- (instancetype) defaultInstance {
   return defaultCSGetLeagueInfoByClubIDInstance;
 }
 - (BOOL) isInitialized {
@@ -6296,6 +6602,15 @@ static CSGetLeagueInfoByClubID* defaultCSGetLeagueInfoByClubIDInstance = nil;
   }
   [self.unknownFields writeDescriptionTo:output withIndent:indent];
 }
+- (void) storeInDictionary:(NSMutableDictionary *)dictionary {
+  if (self.hasUuid) {
+    [dictionary setObject: [NSNumber numberWithLongLong:self.uuid] forKey: @"uuid"];
+  }
+  if (self.hasLClubId) {
+    [dictionary setObject: [NSNumber numberWithLongLong:self.lClubId] forKey: @"lClubId"];
+  }
+  [self.unknownFields storeInDictionary:dictionary];
+}
 - (BOOL) isEqual:(id)other {
   if (other == self) {
     return YES;
@@ -6325,26 +6640,26 @@ static CSGetLeagueInfoByClubID* defaultCSGetLeagueInfoByClubIDInstance = nil;
 @end
 
 @interface CSGetLeagueInfoByClubIDBuilder()
-@property (strong) CSGetLeagueInfoByClubID* result;
+@property (strong) CSGetLeagueInfoByClubID* resultCsgetLeagueInfoByClubId;
 @end
 
 @implementation CSGetLeagueInfoByClubIDBuilder
-@synthesize result;
-- (id) init {
+@synthesize resultCsgetLeagueInfoByClubId;
+- (instancetype) init {
   if ((self = [super init])) {
-    self.result = [[CSGetLeagueInfoByClubID alloc] init];
+    self.resultCsgetLeagueInfoByClubId = [[CSGetLeagueInfoByClubID alloc] init];
   }
   return self;
 }
 - (PBGeneratedMessage*) internalGetResult {
-  return result;
+  return resultCsgetLeagueInfoByClubId;
 }
 - (CSGetLeagueInfoByClubIDBuilder*) clear {
-  self.result = [[CSGetLeagueInfoByClubID alloc] init];
+  self.resultCsgetLeagueInfoByClubId = [[CSGetLeagueInfoByClubID alloc] init];
   return self;
 }
 - (CSGetLeagueInfoByClubIDBuilder*) clone {
-  return [CSGetLeagueInfoByClubID builderWithPrototype:result];
+  return [CSGetLeagueInfoByClubID builderWithPrototype:resultCsgetLeagueInfoByClubId];
 }
 - (CSGetLeagueInfoByClubID*) defaultInstance {
   return [CSGetLeagueInfoByClubID defaultInstance];
@@ -6354,8 +6669,8 @@ static CSGetLeagueInfoByClubID* defaultCSGetLeagueInfoByClubIDInstance = nil;
   return [self buildPartial];
 }
 - (CSGetLeagueInfoByClubID*) buildPartial {
-  CSGetLeagueInfoByClubID* returnMe = result;
-  self.result = nil;
+  CSGetLeagueInfoByClubID* returnMe = resultCsgetLeagueInfoByClubId;
+  self.resultCsgetLeagueInfoByClubId = nil;
   return returnMe;
 }
 - (CSGetLeagueInfoByClubIDBuilder*) mergeFrom:(CSGetLeagueInfoByClubID*) other {
@@ -6401,35 +6716,35 @@ static CSGetLeagueInfoByClubID* defaultCSGetLeagueInfoByClubIDInstance = nil;
   }
 }
 - (BOOL) hasUuid {
-  return result.hasUuid;
+  return resultCsgetLeagueInfoByClubId.hasUuid;
 }
 - (SInt64) uuid {
-  return result.uuid;
+  return resultCsgetLeagueInfoByClubId.uuid;
 }
 - (CSGetLeagueInfoByClubIDBuilder*) setUuid:(SInt64) value {
-  result.hasUuid = YES;
-  result.uuid = value;
+  resultCsgetLeagueInfoByClubId.hasUuid = YES;
+  resultCsgetLeagueInfoByClubId.uuid = value;
   return self;
 }
 - (CSGetLeagueInfoByClubIDBuilder*) clearUuid {
-  result.hasUuid = NO;
-  result.uuid = 0L;
+  resultCsgetLeagueInfoByClubId.hasUuid = NO;
+  resultCsgetLeagueInfoByClubId.uuid = 0L;
   return self;
 }
 - (BOOL) hasLClubId {
-  return result.hasLClubId;
+  return resultCsgetLeagueInfoByClubId.hasLClubId;
 }
 - (SInt64) lClubId {
-  return result.lClubId;
+  return resultCsgetLeagueInfoByClubId.lClubId;
 }
 - (CSGetLeagueInfoByClubIDBuilder*) setLClubId:(SInt64) value {
-  result.hasLClubId = YES;
-  result.lClubId = value;
+  resultCsgetLeagueInfoByClubId.hasLClubId = YES;
+  resultCsgetLeagueInfoByClubId.lClubId = value;
   return self;
 }
 - (CSGetLeagueInfoByClubIDBuilder*) clearLClubId {
-  result.hasLClubId = NO;
-  result.lClubId = 0L;
+  resultCsgetLeagueInfoByClubId.hasLClubId = NO;
+  resultCsgetLeagueInfoByClubId.lClubId = 0L;
   return self;
 }
 @end
@@ -6437,7 +6752,7 @@ static CSGetLeagueInfoByClubID* defaultCSGetLeagueInfoByClubIDInstance = nil;
 @interface SCGetLeagueInfoByClubIDRsp ()
 @property ERROR_CODE_TYPE eErrCode;
 @property SInt64 lClubId;
-@property (strong) NSMutableArray * vLeagueInfosArray;
+@property (strong) NSMutableArray<LeagueInfo*> * vLeagueInfosArray;
 @end
 
 @implementation SCGetLeagueInfoByClubIDRsp
@@ -6445,20 +6760,20 @@ static CSGetLeagueInfoByClubID* defaultCSGetLeagueInfoByClubIDInstance = nil;
 - (BOOL) hasEErrCode {
   return !!hasEErrCode_;
 }
-- (void) setHasEErrCode:(BOOL) value_ {
-  hasEErrCode_ = !!value_;
+- (void) setHasEErrCode:(BOOL) _value_ {
+  hasEErrCode_ = !!_value_;
 }
 @synthesize eErrCode;
 - (BOOL) hasLClubId {
   return !!hasLClubId_;
 }
-- (void) setHasLClubId:(BOOL) value_ {
-  hasLClubId_ = !!value_;
+- (void) setHasLClubId:(BOOL) _value_ {
+  hasLClubId_ = !!_value_;
 }
 @synthesize lClubId;
 @synthesize vLeagueInfosArray;
 @dynamic vLeagueInfos;
-- (id) init {
+- (instancetype) init {
   if ((self = [super init])) {
     self.eErrCode = ERROR_CODE_TYPEErrorCodeTypeSuccess;
     self.lClubId = 0L;
@@ -6471,13 +6786,13 @@ static SCGetLeagueInfoByClubIDRsp* defaultSCGetLeagueInfoByClubIDRspInstance = n
     defaultSCGetLeagueInfoByClubIDRspInstance = [[SCGetLeagueInfoByClubIDRsp alloc] init];
   }
 }
-+ (SCGetLeagueInfoByClubIDRsp*) defaultInstance {
++ (instancetype) defaultInstance {
   return defaultSCGetLeagueInfoByClubIDRspInstance;
 }
-- (SCGetLeagueInfoByClubIDRsp*) defaultInstance {
+- (instancetype) defaultInstance {
   return defaultSCGetLeagueInfoByClubIDRspInstance;
 }
-- (NSArray *)vLeagueInfos {
+- (NSArray<LeagueInfo*> *)vLeagueInfos {
   return vLeagueInfosArray;
 }
 - (LeagueInfo*)vLeagueInfosAtIndex:(NSUInteger)index {
@@ -6561,7 +6876,7 @@ static SCGetLeagueInfoByClubIDRsp* defaultSCGetLeagueInfoByClubIDRspInstance = n
 }
 - (void) writeDescriptionTo:(NSMutableString*) output withIndent:(NSString*) indent {
   if (self.hasEErrCode) {
-    [output appendFormat:@"%@%@: %d\n", indent, @"eErrCode", self.eErrCode];
+    [output appendFormat:@"%@%@: %@\n", indent, @"eErrCode", NSStringFromERROR_CODE_TYPE(self.eErrCode)];
   }
   if (self.hasLClubId) {
     [output appendFormat:@"%@%@: %@\n", indent, @"lClubId", [NSNumber numberWithLongLong:self.lClubId]];
@@ -6573,6 +6888,20 @@ static SCGetLeagueInfoByClubIDRsp* defaultSCGetLeagueInfoByClubIDRspInstance = n
     [output appendFormat:@"%@}\n", indent];
   }];
   [self.unknownFields writeDescriptionTo:output withIndent:indent];
+}
+- (void) storeInDictionary:(NSMutableDictionary *)dictionary {
+  if (self.hasEErrCode) {
+    [dictionary setObject: @(self.eErrCode) forKey: @"eErrCode"];
+  }
+  if (self.hasLClubId) {
+    [dictionary setObject: [NSNumber numberWithLongLong:self.lClubId] forKey: @"lClubId"];
+  }
+  for (LeagueInfo* element in self.vLeagueInfosArray) {
+    NSMutableDictionary *elementDictionary = [NSMutableDictionary dictionary];
+    [element storeInDictionary:elementDictionary];
+    [dictionary setObject:[NSDictionary dictionaryWithDictionary:elementDictionary] forKey:@"vLeagueInfos"];
+  }
+  [self.unknownFields storeInDictionary:dictionary];
 }
 - (BOOL) isEqual:(id)other {
   if (other == self) {
@@ -6607,26 +6936,26 @@ static SCGetLeagueInfoByClubIDRsp* defaultSCGetLeagueInfoByClubIDRspInstance = n
 @end
 
 @interface SCGetLeagueInfoByClubIDRspBuilder()
-@property (strong) SCGetLeagueInfoByClubIDRsp* result;
+@property (strong) SCGetLeagueInfoByClubIDRsp* resultScgetLeagueInfoByClubIdrsp;
 @end
 
 @implementation SCGetLeagueInfoByClubIDRspBuilder
-@synthesize result;
-- (id) init {
+@synthesize resultScgetLeagueInfoByClubIdrsp;
+- (instancetype) init {
   if ((self = [super init])) {
-    self.result = [[SCGetLeagueInfoByClubIDRsp alloc] init];
+    self.resultScgetLeagueInfoByClubIdrsp = [[SCGetLeagueInfoByClubIDRsp alloc] init];
   }
   return self;
 }
 - (PBGeneratedMessage*) internalGetResult {
-  return result;
+  return resultScgetLeagueInfoByClubIdrsp;
 }
 - (SCGetLeagueInfoByClubIDRspBuilder*) clear {
-  self.result = [[SCGetLeagueInfoByClubIDRsp alloc] init];
+  self.resultScgetLeagueInfoByClubIdrsp = [[SCGetLeagueInfoByClubIDRsp alloc] init];
   return self;
 }
 - (SCGetLeagueInfoByClubIDRspBuilder*) clone {
-  return [SCGetLeagueInfoByClubIDRsp builderWithPrototype:result];
+  return [SCGetLeagueInfoByClubIDRsp builderWithPrototype:resultScgetLeagueInfoByClubIdrsp];
 }
 - (SCGetLeagueInfoByClubIDRsp*) defaultInstance {
   return [SCGetLeagueInfoByClubIDRsp defaultInstance];
@@ -6636,8 +6965,8 @@ static SCGetLeagueInfoByClubIDRsp* defaultSCGetLeagueInfoByClubIDRspInstance = n
   return [self buildPartial];
 }
 - (SCGetLeagueInfoByClubIDRsp*) buildPartial {
-  SCGetLeagueInfoByClubIDRsp* returnMe = result;
-  self.result = nil;
+  SCGetLeagueInfoByClubIDRsp* returnMe = resultScgetLeagueInfoByClubIdrsp;
+  self.resultScgetLeagueInfoByClubIdrsp = nil;
   return returnMe;
 }
 - (SCGetLeagueInfoByClubIDRspBuilder*) mergeFrom:(SCGetLeagueInfoByClubIDRsp*) other {
@@ -6651,10 +6980,10 @@ static SCGetLeagueInfoByClubIDRsp* defaultSCGetLeagueInfoByClubIDRspInstance = n
     [self setLClubId:other.lClubId];
   }
   if (other.vLeagueInfosArray.count > 0) {
-    if (result.vLeagueInfosArray == nil) {
-      result.vLeagueInfosArray = [[NSMutableArray alloc] initWithArray:other.vLeagueInfosArray];
+    if (resultScgetLeagueInfoByClubIdrsp.vLeagueInfosArray == nil) {
+      resultScgetLeagueInfoByClubIdrsp.vLeagueInfosArray = [[NSMutableArray alloc] initWithArray:other.vLeagueInfosArray];
     } else {
-      [result.vLeagueInfosArray addObjectsFromArray:other.vLeagueInfosArray];
+      [resultScgetLeagueInfoByClubIdrsp.vLeagueInfosArray addObjectsFromArray:other.vLeagueInfosArray];
     }
   }
   [self mergeUnknownFields:other.unknownFields];
@@ -6701,56 +7030,56 @@ static SCGetLeagueInfoByClubIDRsp* defaultSCGetLeagueInfoByClubIDRspInstance = n
   }
 }
 - (BOOL) hasEErrCode {
-  return result.hasEErrCode;
+  return resultScgetLeagueInfoByClubIdrsp.hasEErrCode;
 }
 - (ERROR_CODE_TYPE) eErrCode {
-  return result.eErrCode;
+  return resultScgetLeagueInfoByClubIdrsp.eErrCode;
 }
 - (SCGetLeagueInfoByClubIDRspBuilder*) setEErrCode:(ERROR_CODE_TYPE) value {
-  result.hasEErrCode = YES;
-  result.eErrCode = value;
+  resultScgetLeagueInfoByClubIdrsp.hasEErrCode = YES;
+  resultScgetLeagueInfoByClubIdrsp.eErrCode = value;
   return self;
 }
 - (SCGetLeagueInfoByClubIDRspBuilder*) clearEErrCode {
-  result.hasEErrCode = NO;
-  result.eErrCode = ERROR_CODE_TYPEErrorCodeTypeSuccess;
+  resultScgetLeagueInfoByClubIdrsp.hasEErrCode = NO;
+  resultScgetLeagueInfoByClubIdrsp.eErrCode = ERROR_CODE_TYPEErrorCodeTypeSuccess;
   return self;
 }
 - (BOOL) hasLClubId {
-  return result.hasLClubId;
+  return resultScgetLeagueInfoByClubIdrsp.hasLClubId;
 }
 - (SInt64) lClubId {
-  return result.lClubId;
+  return resultScgetLeagueInfoByClubIdrsp.lClubId;
 }
 - (SCGetLeagueInfoByClubIDRspBuilder*) setLClubId:(SInt64) value {
-  result.hasLClubId = YES;
-  result.lClubId = value;
+  resultScgetLeagueInfoByClubIdrsp.hasLClubId = YES;
+  resultScgetLeagueInfoByClubIdrsp.lClubId = value;
   return self;
 }
 - (SCGetLeagueInfoByClubIDRspBuilder*) clearLClubId {
-  result.hasLClubId = NO;
-  result.lClubId = 0L;
+  resultScgetLeagueInfoByClubIdrsp.hasLClubId = NO;
+  resultScgetLeagueInfoByClubIdrsp.lClubId = 0L;
   return self;
 }
-- (NSMutableArray *)vLeagueInfos {
-  return result.vLeagueInfosArray;
+- (NSMutableArray<LeagueInfo*> *)vLeagueInfos {
+  return resultScgetLeagueInfoByClubIdrsp.vLeagueInfosArray;
 }
 - (LeagueInfo*)vLeagueInfosAtIndex:(NSUInteger)index {
-  return [result vLeagueInfosAtIndex:index];
+  return [resultScgetLeagueInfoByClubIdrsp vLeagueInfosAtIndex:index];
 }
 - (SCGetLeagueInfoByClubIDRspBuilder *)addVLeagueInfos:(LeagueInfo*)value {
-  if (result.vLeagueInfosArray == nil) {
-    result.vLeagueInfosArray = [[NSMutableArray alloc]init];
+  if (resultScgetLeagueInfoByClubIdrsp.vLeagueInfosArray == nil) {
+    resultScgetLeagueInfoByClubIdrsp.vLeagueInfosArray = [[NSMutableArray alloc]init];
   }
-  [result.vLeagueInfosArray addObject:value];
+  [resultScgetLeagueInfoByClubIdrsp.vLeagueInfosArray addObject:value];
   return self;
 }
-- (SCGetLeagueInfoByClubIDRspBuilder *)setVLeagueInfosArray:(NSArray *)array {
-  result.vLeagueInfosArray = [[NSMutableArray alloc]initWithArray:array];
+- (SCGetLeagueInfoByClubIDRspBuilder *)setVLeagueInfosArray:(NSArray<LeagueInfo*> *)array {
+  resultScgetLeagueInfoByClubIdrsp.vLeagueInfosArray = [[NSMutableArray alloc]initWithArray:array];
   return self;
 }
 - (SCGetLeagueInfoByClubIDRspBuilder *)clearVLeagueInfos {
-  result.vLeagueInfosArray = nil;
+  resultScgetLeagueInfoByClubIdrsp.vLeagueInfosArray = nil;
   return self;
 }
 @end
@@ -6767,32 +7096,32 @@ static SCGetLeagueInfoByClubIDRsp* defaultSCGetLeagueInfoByClubIDRspInstance = n
 - (BOOL) hasUuid {
   return !!hasUuid_;
 }
-- (void) setHasUuid:(BOOL) value_ {
-  hasUuid_ = !!value_;
+- (void) setHasUuid:(BOOL) _value_ {
+  hasUuid_ = !!_value_;
 }
 @synthesize uuid;
 - (BOOL) hasLClubId {
   return !!hasLClubId_;
 }
-- (void) setHasLClubId:(BOOL) value_ {
-  hasLClubId_ = !!value_;
+- (void) setHasLClubId:(BOOL) _value_ {
+  hasLClubId_ = !!_value_;
 }
 @synthesize lClubId;
 - (BOOL) hasLLeagueId {
   return !!hasLLeagueId_;
 }
-- (void) setHasLLeagueId:(BOOL) value_ {
-  hasLLeagueId_ = !!value_;
+- (void) setHasLLeagueId:(BOOL) _value_ {
+  hasLLeagueId_ = !!_value_;
 }
 @synthesize lLeagueId;
 - (BOOL) hasINum {
   return !!hasINum_;
 }
-- (void) setHasINum:(BOOL) value_ {
-  hasINum_ = !!value_;
+- (void) setHasINum:(BOOL) _value_ {
+  hasINum_ = !!_value_;
 }
 @synthesize iNum;
-- (id) init {
+- (instancetype) init {
   if ((self = [super init])) {
     self.uuid = 0L;
     self.lClubId = 0L;
@@ -6807,10 +7136,10 @@ static CSAddLeagueMaxMember* defaultCSAddLeagueMaxMemberInstance = nil;
     defaultCSAddLeagueMaxMemberInstance = [[CSAddLeagueMaxMember alloc] init];
   }
 }
-+ (CSAddLeagueMaxMember*) defaultInstance {
++ (instancetype) defaultInstance {
   return defaultCSAddLeagueMaxMemberInstance;
 }
-- (CSAddLeagueMaxMember*) defaultInstance {
+- (instancetype) defaultInstance {
   return defaultCSAddLeagueMaxMemberInstance;
 }
 - (BOOL) isInitialized {
@@ -6911,6 +7240,21 @@ static CSAddLeagueMaxMember* defaultCSAddLeagueMaxMemberInstance = nil;
   }
   [self.unknownFields writeDescriptionTo:output withIndent:indent];
 }
+- (void) storeInDictionary:(NSMutableDictionary *)dictionary {
+  if (self.hasUuid) {
+    [dictionary setObject: [NSNumber numberWithLongLong:self.uuid] forKey: @"uuid"];
+  }
+  if (self.hasLClubId) {
+    [dictionary setObject: [NSNumber numberWithLongLong:self.lClubId] forKey: @"lClubId"];
+  }
+  if (self.hasLLeagueId) {
+    [dictionary setObject: [NSNumber numberWithLongLong:self.lLeagueId] forKey: @"lLeagueId"];
+  }
+  if (self.hasINum) {
+    [dictionary setObject: [NSNumber numberWithInteger:self.iNum] forKey: @"iNum"];
+  }
+  [self.unknownFields storeInDictionary:dictionary];
+}
 - (BOOL) isEqual:(id)other {
   if (other == self) {
     return YES;
@@ -6950,26 +7294,26 @@ static CSAddLeagueMaxMember* defaultCSAddLeagueMaxMemberInstance = nil;
 @end
 
 @interface CSAddLeagueMaxMemberBuilder()
-@property (strong) CSAddLeagueMaxMember* result;
+@property (strong) CSAddLeagueMaxMember* resultCsaddLeagueMaxMember;
 @end
 
 @implementation CSAddLeagueMaxMemberBuilder
-@synthesize result;
-- (id) init {
+@synthesize resultCsaddLeagueMaxMember;
+- (instancetype) init {
   if ((self = [super init])) {
-    self.result = [[CSAddLeagueMaxMember alloc] init];
+    self.resultCsaddLeagueMaxMember = [[CSAddLeagueMaxMember alloc] init];
   }
   return self;
 }
 - (PBGeneratedMessage*) internalGetResult {
-  return result;
+  return resultCsaddLeagueMaxMember;
 }
 - (CSAddLeagueMaxMemberBuilder*) clear {
-  self.result = [[CSAddLeagueMaxMember alloc] init];
+  self.resultCsaddLeagueMaxMember = [[CSAddLeagueMaxMember alloc] init];
   return self;
 }
 - (CSAddLeagueMaxMemberBuilder*) clone {
-  return [CSAddLeagueMaxMember builderWithPrototype:result];
+  return [CSAddLeagueMaxMember builderWithPrototype:resultCsaddLeagueMaxMember];
 }
 - (CSAddLeagueMaxMember*) defaultInstance {
   return [CSAddLeagueMaxMember defaultInstance];
@@ -6979,8 +7323,8 @@ static CSAddLeagueMaxMember* defaultCSAddLeagueMaxMemberInstance = nil;
   return [self buildPartial];
 }
 - (CSAddLeagueMaxMember*) buildPartial {
-  CSAddLeagueMaxMember* returnMe = result;
-  self.result = nil;
+  CSAddLeagueMaxMember* returnMe = resultCsaddLeagueMaxMember;
+  self.resultCsaddLeagueMaxMember = nil;
   return returnMe;
 }
 - (CSAddLeagueMaxMemberBuilder*) mergeFrom:(CSAddLeagueMaxMember*) other {
@@ -7040,67 +7384,67 @@ static CSAddLeagueMaxMember* defaultCSAddLeagueMaxMemberInstance = nil;
   }
 }
 - (BOOL) hasUuid {
-  return result.hasUuid;
+  return resultCsaddLeagueMaxMember.hasUuid;
 }
 - (SInt64) uuid {
-  return result.uuid;
+  return resultCsaddLeagueMaxMember.uuid;
 }
 - (CSAddLeagueMaxMemberBuilder*) setUuid:(SInt64) value {
-  result.hasUuid = YES;
-  result.uuid = value;
+  resultCsaddLeagueMaxMember.hasUuid = YES;
+  resultCsaddLeagueMaxMember.uuid = value;
   return self;
 }
 - (CSAddLeagueMaxMemberBuilder*) clearUuid {
-  result.hasUuid = NO;
-  result.uuid = 0L;
+  resultCsaddLeagueMaxMember.hasUuid = NO;
+  resultCsaddLeagueMaxMember.uuid = 0L;
   return self;
 }
 - (BOOL) hasLClubId {
-  return result.hasLClubId;
+  return resultCsaddLeagueMaxMember.hasLClubId;
 }
 - (SInt64) lClubId {
-  return result.lClubId;
+  return resultCsaddLeagueMaxMember.lClubId;
 }
 - (CSAddLeagueMaxMemberBuilder*) setLClubId:(SInt64) value {
-  result.hasLClubId = YES;
-  result.lClubId = value;
+  resultCsaddLeagueMaxMember.hasLClubId = YES;
+  resultCsaddLeagueMaxMember.lClubId = value;
   return self;
 }
 - (CSAddLeagueMaxMemberBuilder*) clearLClubId {
-  result.hasLClubId = NO;
-  result.lClubId = 0L;
+  resultCsaddLeagueMaxMember.hasLClubId = NO;
+  resultCsaddLeagueMaxMember.lClubId = 0L;
   return self;
 }
 - (BOOL) hasLLeagueId {
-  return result.hasLLeagueId;
+  return resultCsaddLeagueMaxMember.hasLLeagueId;
 }
 - (SInt64) lLeagueId {
-  return result.lLeagueId;
+  return resultCsaddLeagueMaxMember.lLeagueId;
 }
 - (CSAddLeagueMaxMemberBuilder*) setLLeagueId:(SInt64) value {
-  result.hasLLeagueId = YES;
-  result.lLeagueId = value;
+  resultCsaddLeagueMaxMember.hasLLeagueId = YES;
+  resultCsaddLeagueMaxMember.lLeagueId = value;
   return self;
 }
 - (CSAddLeagueMaxMemberBuilder*) clearLLeagueId {
-  result.hasLLeagueId = NO;
-  result.lLeagueId = 0L;
+  resultCsaddLeagueMaxMember.hasLLeagueId = NO;
+  resultCsaddLeagueMaxMember.lLeagueId = 0L;
   return self;
 }
 - (BOOL) hasINum {
-  return result.hasINum;
+  return resultCsaddLeagueMaxMember.hasINum;
 }
 - (SInt32) iNum {
-  return result.iNum;
+  return resultCsaddLeagueMaxMember.iNum;
 }
 - (CSAddLeagueMaxMemberBuilder*) setINum:(SInt32) value {
-  result.hasINum = YES;
-  result.iNum = value;
+  resultCsaddLeagueMaxMember.hasINum = YES;
+  resultCsaddLeagueMaxMember.iNum = value;
   return self;
 }
 - (CSAddLeagueMaxMemberBuilder*) clearINum {
-  result.hasINum = NO;
-  result.iNum = 0;
+  resultCsaddLeagueMaxMember.hasINum = NO;
+  resultCsaddLeagueMaxMember.iNum = 0;
   return self;
 }
 @end
@@ -7116,25 +7460,25 @@ static CSAddLeagueMaxMember* defaultCSAddLeagueMaxMemberInstance = nil;
 - (BOOL) hasEErrCode {
   return !!hasEErrCode_;
 }
-- (void) setHasEErrCode:(BOOL) value_ {
-  hasEErrCode_ = !!value_;
+- (void) setHasEErrCode:(BOOL) _value_ {
+  hasEErrCode_ = !!_value_;
 }
 @synthesize eErrCode;
 - (BOOL) hasLClubId {
   return !!hasLClubId_;
 }
-- (void) setHasLClubId:(BOOL) value_ {
-  hasLClubId_ = !!value_;
+- (void) setHasLClubId:(BOOL) _value_ {
+  hasLClubId_ = !!_value_;
 }
 @synthesize lClubId;
 - (BOOL) hasIMaxMembers {
   return !!hasIMaxMembers_;
 }
-- (void) setHasIMaxMembers:(BOOL) value_ {
-  hasIMaxMembers_ = !!value_;
+- (void) setHasIMaxMembers:(BOOL) _value_ {
+  hasIMaxMembers_ = !!_value_;
 }
 @synthesize iMaxMembers;
-- (id) init {
+- (instancetype) init {
   if ((self = [super init])) {
     self.eErrCode = ERROR_CODE_TYPEErrorCodeTypeSuccess;
     self.lClubId = 0L;
@@ -7148,10 +7492,10 @@ static SCAddLeagueMaxMemberRsp* defaultSCAddLeagueMaxMemberRspInstance = nil;
     defaultSCAddLeagueMaxMemberRspInstance = [[SCAddLeagueMaxMemberRsp alloc] init];
   }
 }
-+ (SCAddLeagueMaxMemberRsp*) defaultInstance {
++ (instancetype) defaultInstance {
   return defaultSCAddLeagueMaxMemberRspInstance;
 }
-- (SCAddLeagueMaxMemberRsp*) defaultInstance {
+- (instancetype) defaultInstance {
   return defaultSCAddLeagueMaxMemberRspInstance;
 }
 - (BOOL) isInitialized {
@@ -7224,7 +7568,7 @@ static SCAddLeagueMaxMemberRsp* defaultSCAddLeagueMaxMemberRspInstance = nil;
 }
 - (void) writeDescriptionTo:(NSMutableString*) output withIndent:(NSString*) indent {
   if (self.hasEErrCode) {
-    [output appendFormat:@"%@%@: %d\n", indent, @"eErrCode", self.eErrCode];
+    [output appendFormat:@"%@%@: %@\n", indent, @"eErrCode", NSStringFromERROR_CODE_TYPE(self.eErrCode)];
   }
   if (self.hasLClubId) {
     [output appendFormat:@"%@%@: %@\n", indent, @"lClubId", [NSNumber numberWithLongLong:self.lClubId]];
@@ -7233,6 +7577,18 @@ static SCAddLeagueMaxMemberRsp* defaultSCAddLeagueMaxMemberRspInstance = nil;
     [output appendFormat:@"%@%@: %@\n", indent, @"iMaxMembers", [NSNumber numberWithInteger:self.iMaxMembers]];
   }
   [self.unknownFields writeDescriptionTo:output withIndent:indent];
+}
+- (void) storeInDictionary:(NSMutableDictionary *)dictionary {
+  if (self.hasEErrCode) {
+    [dictionary setObject: @(self.eErrCode) forKey: @"eErrCode"];
+  }
+  if (self.hasLClubId) {
+    [dictionary setObject: [NSNumber numberWithLongLong:self.lClubId] forKey: @"lClubId"];
+  }
+  if (self.hasIMaxMembers) {
+    [dictionary setObject: [NSNumber numberWithInteger:self.iMaxMembers] forKey: @"iMaxMembers"];
+  }
+  [self.unknownFields storeInDictionary:dictionary];
 }
 - (BOOL) isEqual:(id)other {
   if (other == self) {
@@ -7268,26 +7624,26 @@ static SCAddLeagueMaxMemberRsp* defaultSCAddLeagueMaxMemberRspInstance = nil;
 @end
 
 @interface SCAddLeagueMaxMemberRspBuilder()
-@property (strong) SCAddLeagueMaxMemberRsp* result;
+@property (strong) SCAddLeagueMaxMemberRsp* resultScaddLeagueMaxMemberRsp;
 @end
 
 @implementation SCAddLeagueMaxMemberRspBuilder
-@synthesize result;
-- (id) init {
+@synthesize resultScaddLeagueMaxMemberRsp;
+- (instancetype) init {
   if ((self = [super init])) {
-    self.result = [[SCAddLeagueMaxMemberRsp alloc] init];
+    self.resultScaddLeagueMaxMemberRsp = [[SCAddLeagueMaxMemberRsp alloc] init];
   }
   return self;
 }
 - (PBGeneratedMessage*) internalGetResult {
-  return result;
+  return resultScaddLeagueMaxMemberRsp;
 }
 - (SCAddLeagueMaxMemberRspBuilder*) clear {
-  self.result = [[SCAddLeagueMaxMemberRsp alloc] init];
+  self.resultScaddLeagueMaxMemberRsp = [[SCAddLeagueMaxMemberRsp alloc] init];
   return self;
 }
 - (SCAddLeagueMaxMemberRspBuilder*) clone {
-  return [SCAddLeagueMaxMemberRsp builderWithPrototype:result];
+  return [SCAddLeagueMaxMemberRsp builderWithPrototype:resultScaddLeagueMaxMemberRsp];
 }
 - (SCAddLeagueMaxMemberRsp*) defaultInstance {
   return [SCAddLeagueMaxMemberRsp defaultInstance];
@@ -7297,8 +7653,8 @@ static SCAddLeagueMaxMemberRsp* defaultSCAddLeagueMaxMemberRspInstance = nil;
   return [self buildPartial];
 }
 - (SCAddLeagueMaxMemberRsp*) buildPartial {
-  SCAddLeagueMaxMemberRsp* returnMe = result;
-  self.result = nil;
+  SCAddLeagueMaxMemberRsp* returnMe = resultScaddLeagueMaxMemberRsp;
+  self.resultScaddLeagueMaxMemberRsp = nil;
   return returnMe;
 }
 - (SCAddLeagueMaxMemberRspBuilder*) mergeFrom:(SCAddLeagueMaxMemberRsp*) other {
@@ -7356,51 +7712,51 @@ static SCAddLeagueMaxMemberRsp* defaultSCAddLeagueMaxMemberRspInstance = nil;
   }
 }
 - (BOOL) hasEErrCode {
-  return result.hasEErrCode;
+  return resultScaddLeagueMaxMemberRsp.hasEErrCode;
 }
 - (ERROR_CODE_TYPE) eErrCode {
-  return result.eErrCode;
+  return resultScaddLeagueMaxMemberRsp.eErrCode;
 }
 - (SCAddLeagueMaxMemberRspBuilder*) setEErrCode:(ERROR_CODE_TYPE) value {
-  result.hasEErrCode = YES;
-  result.eErrCode = value;
+  resultScaddLeagueMaxMemberRsp.hasEErrCode = YES;
+  resultScaddLeagueMaxMemberRsp.eErrCode = value;
   return self;
 }
 - (SCAddLeagueMaxMemberRspBuilder*) clearEErrCode {
-  result.hasEErrCode = NO;
-  result.eErrCode = ERROR_CODE_TYPEErrorCodeTypeSuccess;
+  resultScaddLeagueMaxMemberRsp.hasEErrCode = NO;
+  resultScaddLeagueMaxMemberRsp.eErrCode = ERROR_CODE_TYPEErrorCodeTypeSuccess;
   return self;
 }
 - (BOOL) hasLClubId {
-  return result.hasLClubId;
+  return resultScaddLeagueMaxMemberRsp.hasLClubId;
 }
 - (SInt64) lClubId {
-  return result.lClubId;
+  return resultScaddLeagueMaxMemberRsp.lClubId;
 }
 - (SCAddLeagueMaxMemberRspBuilder*) setLClubId:(SInt64) value {
-  result.hasLClubId = YES;
-  result.lClubId = value;
+  resultScaddLeagueMaxMemberRsp.hasLClubId = YES;
+  resultScaddLeagueMaxMemberRsp.lClubId = value;
   return self;
 }
 - (SCAddLeagueMaxMemberRspBuilder*) clearLClubId {
-  result.hasLClubId = NO;
-  result.lClubId = 0L;
+  resultScaddLeagueMaxMemberRsp.hasLClubId = NO;
+  resultScaddLeagueMaxMemberRsp.lClubId = 0L;
   return self;
 }
 - (BOOL) hasIMaxMembers {
-  return result.hasIMaxMembers;
+  return resultScaddLeagueMaxMemberRsp.hasIMaxMembers;
 }
 - (SInt32) iMaxMembers {
-  return result.iMaxMembers;
+  return resultScaddLeagueMaxMemberRsp.iMaxMembers;
 }
 - (SCAddLeagueMaxMemberRspBuilder*) setIMaxMembers:(SInt32) value {
-  result.hasIMaxMembers = YES;
-  result.iMaxMembers = value;
+  resultScaddLeagueMaxMemberRsp.hasIMaxMembers = YES;
+  resultScaddLeagueMaxMemberRsp.iMaxMembers = value;
   return self;
 }
 - (SCAddLeagueMaxMemberRspBuilder*) clearIMaxMembers {
-  result.hasIMaxMembers = NO;
-  result.iMaxMembers = 0;
+  resultScaddLeagueMaxMemberRsp.hasIMaxMembers = NO;
+  resultScaddLeagueMaxMemberRsp.iMaxMembers = 0;
   return self;
 }
 @end
@@ -7421,60 +7777,60 @@ static SCAddLeagueMaxMemberRsp* defaultSCAddLeagueMaxMemberRspInstance = nil;
 - (BOOL) hasLMsgId {
   return !!hasLMsgId_;
 }
-- (void) setHasLMsgId:(BOOL) value_ {
-  hasLMsgId_ = !!value_;
+- (void) setHasLMsgId:(BOOL) _value_ {
+  hasLMsgId_ = !!_value_;
 }
 @synthesize lMsgId;
 - (BOOL) hasELeagueMessageType {
   return !!hasELeagueMessageType_;
 }
-- (void) setHasELeagueMessageType:(BOOL) value_ {
-  hasELeagueMessageType_ = !!value_;
+- (void) setHasELeagueMessageType:(BOOL) _value_ {
+  hasELeagueMessageType_ = !!_value_;
 }
 @synthesize eLeagueMessageType;
 - (BOOL) hasStFromClub {
   return !!hasStFromClub_;
 }
-- (void) setHasStFromClub:(BOOL) value_ {
-  hasStFromClub_ = !!value_;
+- (void) setHasStFromClub:(BOOL) _value_ {
+  hasStFromClub_ = !!_value_;
 }
 @synthesize stFromClub;
 - (BOOL) hasStToClub {
   return !!hasStToClub_;
 }
-- (void) setHasStToClub:(BOOL) value_ {
-  hasStToClub_ = !!value_;
+- (void) setHasStToClub:(BOOL) _value_ {
+  hasStToClub_ = !!_value_;
 }
 @synthesize stToClub;
 - (BOOL) hasStLeagueBaseInfo {
   return !!hasStLeagueBaseInfo_;
 }
-- (void) setHasStLeagueBaseInfo:(BOOL) value_ {
-  hasStLeagueBaseInfo_ = !!value_;
+- (void) setHasStLeagueBaseInfo:(BOOL) _value_ {
+  hasStLeagueBaseInfo_ = !!_value_;
 }
 @synthesize stLeagueBaseInfo;
 - (BOOL) hasSMsg {
   return !!hasSMsg_;
 }
-- (void) setHasSMsg:(BOOL) value_ {
-  hasSMsg_ = !!value_;
+- (void) setHasSMsg:(BOOL) _value_ {
+  hasSMsg_ = !!_value_;
 }
 @synthesize sMsg;
 - (BOOL) hasLFromUuid {
   return !!hasLFromUuid_;
 }
-- (void) setHasLFromUuid:(BOOL) value_ {
-  hasLFromUuid_ = !!value_;
+- (void) setHasLFromUuid:(BOOL) _value_ {
+  hasLFromUuid_ = !!_value_;
 }
 @synthesize lFromUuid;
 - (BOOL) hasSFromNick {
   return !!hasSFromNick_;
 }
-- (void) setHasSFromNick:(BOOL) value_ {
-  hasSFromNick_ = !!value_;
+- (void) setHasSFromNick:(BOOL) _value_ {
+  hasSFromNick_ = !!_value_;
 }
 @synthesize sFromNick;
-- (id) init {
+- (instancetype) init {
   if ((self = [super init])) {
     self.lMsgId = 0L;
     self.eLeagueMessageType = LEAGUE_MESSAGE_TYPELeagueMessageApply;
@@ -7493,10 +7849,10 @@ static LeaguePushMsg* defaultLeaguePushMsgInstance = nil;
     defaultLeaguePushMsgInstance = [[LeaguePushMsg alloc] init];
   }
 }
-+ (LeaguePushMsg*) defaultInstance {
++ (instancetype) defaultInstance {
   return defaultLeaguePushMsgInstance;
 }
-- (LeaguePushMsg*) defaultInstance {
+- (instancetype) defaultInstance {
   return defaultLeaguePushMsgInstance;
 }
 - (BOOL) isInitialized {
@@ -7620,7 +7976,7 @@ static LeaguePushMsg* defaultLeaguePushMsgInstance = nil;
     [output appendFormat:@"%@%@: %@\n", indent, @"lMsgId", [NSNumber numberWithLongLong:self.lMsgId]];
   }
   if (self.hasELeagueMessageType) {
-    [output appendFormat:@"%@%@: %d\n", indent, @"eLeagueMessageType", self.eLeagueMessageType];
+    [output appendFormat:@"%@%@: %@\n", indent, @"eLeagueMessageType", NSStringFromLEAGUE_MESSAGE_TYPE(self.eLeagueMessageType)];
   }
   if (self.hasStFromClub) {
     [output appendFormat:@"%@%@ {\n", indent, @"stFromClub"];
@@ -7650,6 +8006,39 @@ static LeaguePushMsg* defaultLeaguePushMsgInstance = nil;
     [output appendFormat:@"%@%@: %@\n", indent, @"sFromNick", self.sFromNick];
   }
   [self.unknownFields writeDescriptionTo:output withIndent:indent];
+}
+- (void) storeInDictionary:(NSMutableDictionary *)dictionary {
+  if (self.hasLMsgId) {
+    [dictionary setObject: [NSNumber numberWithLongLong:self.lMsgId] forKey: @"lMsgId"];
+  }
+  if (self.hasELeagueMessageType) {
+    [dictionary setObject: @(self.eLeagueMessageType) forKey: @"eLeagueMessageType"];
+  }
+  if (self.hasStFromClub) {
+   NSMutableDictionary *messageDictionary = [NSMutableDictionary dictionary]; 
+   [self.stFromClub storeInDictionary:messageDictionary];
+   [dictionary setObject:[NSDictionary dictionaryWithDictionary:messageDictionary] forKey:@"stFromClub"];
+  }
+  if (self.hasStToClub) {
+   NSMutableDictionary *messageDictionary = [NSMutableDictionary dictionary]; 
+   [self.stToClub storeInDictionary:messageDictionary];
+   [dictionary setObject:[NSDictionary dictionaryWithDictionary:messageDictionary] forKey:@"stToClub"];
+  }
+  if (self.hasStLeagueBaseInfo) {
+   NSMutableDictionary *messageDictionary = [NSMutableDictionary dictionary]; 
+   [self.stLeagueBaseInfo storeInDictionary:messageDictionary];
+   [dictionary setObject:[NSDictionary dictionaryWithDictionary:messageDictionary] forKey:@"stLeagueBaseInfo"];
+  }
+  if (self.hasSMsg) {
+    [dictionary setObject: self.sMsg forKey: @"sMsg"];
+  }
+  if (self.hasLFromUuid) {
+    [dictionary setObject: [NSNumber numberWithLongLong:self.lFromUuid] forKey: @"lFromUuid"];
+  }
+  if (self.hasSFromNick) {
+    [dictionary setObject: self.sFromNick forKey: @"sFromNick"];
+  }
+  [self.unknownFields storeInDictionary:dictionary];
 }
 - (BOOL) isEqual:(id)other {
   if (other == self) {
@@ -7710,26 +8099,26 @@ static LeaguePushMsg* defaultLeaguePushMsgInstance = nil;
 @end
 
 @interface LeaguePushMsgBuilder()
-@property (strong) LeaguePushMsg* result;
+@property (strong) LeaguePushMsg* resultLeaguePushMsg;
 @end
 
 @implementation LeaguePushMsgBuilder
-@synthesize result;
-- (id) init {
+@synthesize resultLeaguePushMsg;
+- (instancetype) init {
   if ((self = [super init])) {
-    self.result = [[LeaguePushMsg alloc] init];
+    self.resultLeaguePushMsg = [[LeaguePushMsg alloc] init];
   }
   return self;
 }
 - (PBGeneratedMessage*) internalGetResult {
-  return result;
+  return resultLeaguePushMsg;
 }
 - (LeaguePushMsgBuilder*) clear {
-  self.result = [[LeaguePushMsg alloc] init];
+  self.resultLeaguePushMsg = [[LeaguePushMsg alloc] init];
   return self;
 }
 - (LeaguePushMsgBuilder*) clone {
-  return [LeaguePushMsg builderWithPrototype:result];
+  return [LeaguePushMsg builderWithPrototype:resultLeaguePushMsg];
 }
 - (LeaguePushMsg*) defaultInstance {
   return [LeaguePushMsg defaultInstance];
@@ -7739,8 +8128,8 @@ static LeaguePushMsg* defaultLeaguePushMsgInstance = nil;
   return [self buildPartial];
 }
 - (LeaguePushMsg*) buildPartial {
-  LeaguePushMsg* returnMe = result;
-  self.result = nil;
+  LeaguePushMsg* returnMe = resultLeaguePushMsg;
+  self.resultLeaguePushMsg = nil;
   return returnMe;
 }
 - (LeaguePushMsgBuilder*) mergeFrom:(LeaguePushMsg*) other {
@@ -7848,186 +8237,186 @@ static LeaguePushMsg* defaultLeaguePushMsgInstance = nil;
   }
 }
 - (BOOL) hasLMsgId {
-  return result.hasLMsgId;
+  return resultLeaguePushMsg.hasLMsgId;
 }
 - (SInt64) lMsgId {
-  return result.lMsgId;
+  return resultLeaguePushMsg.lMsgId;
 }
 - (LeaguePushMsgBuilder*) setLMsgId:(SInt64) value {
-  result.hasLMsgId = YES;
-  result.lMsgId = value;
+  resultLeaguePushMsg.hasLMsgId = YES;
+  resultLeaguePushMsg.lMsgId = value;
   return self;
 }
 - (LeaguePushMsgBuilder*) clearLMsgId {
-  result.hasLMsgId = NO;
-  result.lMsgId = 0L;
+  resultLeaguePushMsg.hasLMsgId = NO;
+  resultLeaguePushMsg.lMsgId = 0L;
   return self;
 }
 - (BOOL) hasELeagueMessageType {
-  return result.hasELeagueMessageType;
+  return resultLeaguePushMsg.hasELeagueMessageType;
 }
 - (LEAGUE_MESSAGE_TYPE) eLeagueMessageType {
-  return result.eLeagueMessageType;
+  return resultLeaguePushMsg.eLeagueMessageType;
 }
 - (LeaguePushMsgBuilder*) setELeagueMessageType:(LEAGUE_MESSAGE_TYPE) value {
-  result.hasELeagueMessageType = YES;
-  result.eLeagueMessageType = value;
+  resultLeaguePushMsg.hasELeagueMessageType = YES;
+  resultLeaguePushMsg.eLeagueMessageType = value;
   return self;
 }
 - (LeaguePushMsgBuilder*) clearELeagueMessageType {
-  result.hasELeagueMessageType = NO;
-  result.eLeagueMessageType = LEAGUE_MESSAGE_TYPELeagueMessageApply;
+  resultLeaguePushMsg.hasELeagueMessageType = NO;
+  resultLeaguePushMsg.eLeagueMessageType = LEAGUE_MESSAGE_TYPELeagueMessageApply;
   return self;
 }
 - (BOOL) hasStFromClub {
-  return result.hasStFromClub;
+  return resultLeaguePushMsg.hasStFromClub;
 }
 - (ClubBaseInfo*) stFromClub {
-  return result.stFromClub;
+  return resultLeaguePushMsg.stFromClub;
 }
 - (LeaguePushMsgBuilder*) setStFromClub:(ClubBaseInfo*) value {
-  result.hasStFromClub = YES;
-  result.stFromClub = value;
+  resultLeaguePushMsg.hasStFromClub = YES;
+  resultLeaguePushMsg.stFromClub = value;
   return self;
 }
 - (LeaguePushMsgBuilder*) setStFromClubBuilder:(ClubBaseInfoBuilder*) builderForValue {
   return [self setStFromClub:[builderForValue build]];
 }
 - (LeaguePushMsgBuilder*) mergeStFromClub:(ClubBaseInfo*) value {
-  if (result.hasStFromClub &&
-      result.stFromClub != [ClubBaseInfo defaultInstance]) {
-    result.stFromClub =
-      [[[ClubBaseInfo builderWithPrototype:result.stFromClub] mergeFrom:value] buildPartial];
+  if (resultLeaguePushMsg.hasStFromClub &&
+      resultLeaguePushMsg.stFromClub != [ClubBaseInfo defaultInstance]) {
+    resultLeaguePushMsg.stFromClub =
+      [[[ClubBaseInfo builderWithPrototype:resultLeaguePushMsg.stFromClub] mergeFrom:value] buildPartial];
   } else {
-    result.stFromClub = value;
+    resultLeaguePushMsg.stFromClub = value;
   }
-  result.hasStFromClub = YES;
+  resultLeaguePushMsg.hasStFromClub = YES;
   return self;
 }
 - (LeaguePushMsgBuilder*) clearStFromClub {
-  result.hasStFromClub = NO;
-  result.stFromClub = [ClubBaseInfo defaultInstance];
+  resultLeaguePushMsg.hasStFromClub = NO;
+  resultLeaguePushMsg.stFromClub = [ClubBaseInfo defaultInstance];
   return self;
 }
 - (BOOL) hasStToClub {
-  return result.hasStToClub;
+  return resultLeaguePushMsg.hasStToClub;
 }
 - (ClubBaseInfo*) stToClub {
-  return result.stToClub;
+  return resultLeaguePushMsg.stToClub;
 }
 - (LeaguePushMsgBuilder*) setStToClub:(ClubBaseInfo*) value {
-  result.hasStToClub = YES;
-  result.stToClub = value;
+  resultLeaguePushMsg.hasStToClub = YES;
+  resultLeaguePushMsg.stToClub = value;
   return self;
 }
 - (LeaguePushMsgBuilder*) setStToClubBuilder:(ClubBaseInfoBuilder*) builderForValue {
   return [self setStToClub:[builderForValue build]];
 }
 - (LeaguePushMsgBuilder*) mergeStToClub:(ClubBaseInfo*) value {
-  if (result.hasStToClub &&
-      result.stToClub != [ClubBaseInfo defaultInstance]) {
-    result.stToClub =
-      [[[ClubBaseInfo builderWithPrototype:result.stToClub] mergeFrom:value] buildPartial];
+  if (resultLeaguePushMsg.hasStToClub &&
+      resultLeaguePushMsg.stToClub != [ClubBaseInfo defaultInstance]) {
+    resultLeaguePushMsg.stToClub =
+      [[[ClubBaseInfo builderWithPrototype:resultLeaguePushMsg.stToClub] mergeFrom:value] buildPartial];
   } else {
-    result.stToClub = value;
+    resultLeaguePushMsg.stToClub = value;
   }
-  result.hasStToClub = YES;
+  resultLeaguePushMsg.hasStToClub = YES;
   return self;
 }
 - (LeaguePushMsgBuilder*) clearStToClub {
-  result.hasStToClub = NO;
-  result.stToClub = [ClubBaseInfo defaultInstance];
+  resultLeaguePushMsg.hasStToClub = NO;
+  resultLeaguePushMsg.stToClub = [ClubBaseInfo defaultInstance];
   return self;
 }
 - (BOOL) hasStLeagueBaseInfo {
-  return result.hasStLeagueBaseInfo;
+  return resultLeaguePushMsg.hasStLeagueBaseInfo;
 }
 - (LeagueBaseInfo*) stLeagueBaseInfo {
-  return result.stLeagueBaseInfo;
+  return resultLeaguePushMsg.stLeagueBaseInfo;
 }
 - (LeaguePushMsgBuilder*) setStLeagueBaseInfo:(LeagueBaseInfo*) value {
-  result.hasStLeagueBaseInfo = YES;
-  result.stLeagueBaseInfo = value;
+  resultLeaguePushMsg.hasStLeagueBaseInfo = YES;
+  resultLeaguePushMsg.stLeagueBaseInfo = value;
   return self;
 }
 - (LeaguePushMsgBuilder*) setStLeagueBaseInfoBuilder:(LeagueBaseInfoBuilder*) builderForValue {
   return [self setStLeagueBaseInfo:[builderForValue build]];
 }
 - (LeaguePushMsgBuilder*) mergeStLeagueBaseInfo:(LeagueBaseInfo*) value {
-  if (result.hasStLeagueBaseInfo &&
-      result.stLeagueBaseInfo != [LeagueBaseInfo defaultInstance]) {
-    result.stLeagueBaseInfo =
-      [[[LeagueBaseInfo builderWithPrototype:result.stLeagueBaseInfo] mergeFrom:value] buildPartial];
+  if (resultLeaguePushMsg.hasStLeagueBaseInfo &&
+      resultLeaguePushMsg.stLeagueBaseInfo != [LeagueBaseInfo defaultInstance]) {
+    resultLeaguePushMsg.stLeagueBaseInfo =
+      [[[LeagueBaseInfo builderWithPrototype:resultLeaguePushMsg.stLeagueBaseInfo] mergeFrom:value] buildPartial];
   } else {
-    result.stLeagueBaseInfo = value;
+    resultLeaguePushMsg.stLeagueBaseInfo = value;
   }
-  result.hasStLeagueBaseInfo = YES;
+  resultLeaguePushMsg.hasStLeagueBaseInfo = YES;
   return self;
 }
 - (LeaguePushMsgBuilder*) clearStLeagueBaseInfo {
-  result.hasStLeagueBaseInfo = NO;
-  result.stLeagueBaseInfo = [LeagueBaseInfo defaultInstance];
+  resultLeaguePushMsg.hasStLeagueBaseInfo = NO;
+  resultLeaguePushMsg.stLeagueBaseInfo = [LeagueBaseInfo defaultInstance];
   return self;
 }
 - (BOOL) hasSMsg {
-  return result.hasSMsg;
+  return resultLeaguePushMsg.hasSMsg;
 }
 - (NSString*) sMsg {
-  return result.sMsg;
+  return resultLeaguePushMsg.sMsg;
 }
 - (LeaguePushMsgBuilder*) setSMsg:(NSString*) value {
-  result.hasSMsg = YES;
-  result.sMsg = value;
+  resultLeaguePushMsg.hasSMsg = YES;
+  resultLeaguePushMsg.sMsg = value;
   return self;
 }
 - (LeaguePushMsgBuilder*) clearSMsg {
-  result.hasSMsg = NO;
-  result.sMsg = @"";
+  resultLeaguePushMsg.hasSMsg = NO;
+  resultLeaguePushMsg.sMsg = @"";
   return self;
 }
 - (BOOL) hasLFromUuid {
-  return result.hasLFromUuid;
+  return resultLeaguePushMsg.hasLFromUuid;
 }
 - (SInt64) lFromUuid {
-  return result.lFromUuid;
+  return resultLeaguePushMsg.lFromUuid;
 }
 - (LeaguePushMsgBuilder*) setLFromUuid:(SInt64) value {
-  result.hasLFromUuid = YES;
-  result.lFromUuid = value;
+  resultLeaguePushMsg.hasLFromUuid = YES;
+  resultLeaguePushMsg.lFromUuid = value;
   return self;
 }
 - (LeaguePushMsgBuilder*) clearLFromUuid {
-  result.hasLFromUuid = NO;
-  result.lFromUuid = 0L;
+  resultLeaguePushMsg.hasLFromUuid = NO;
+  resultLeaguePushMsg.lFromUuid = 0L;
   return self;
 }
 - (BOOL) hasSFromNick {
-  return result.hasSFromNick;
+  return resultLeaguePushMsg.hasSFromNick;
 }
 - (NSString*) sFromNick {
-  return result.sFromNick;
+  return resultLeaguePushMsg.sFromNick;
 }
 - (LeaguePushMsgBuilder*) setSFromNick:(NSString*) value {
-  result.hasSFromNick = YES;
-  result.sFromNick = value;
+  resultLeaguePushMsg.hasSFromNick = YES;
+  resultLeaguePushMsg.sFromNick = value;
   return self;
 }
 - (LeaguePushMsgBuilder*) clearSFromNick {
-  result.hasSFromNick = NO;
-  result.sFromNick = @"";
+  resultLeaguePushMsg.hasSFromNick = NO;
+  resultLeaguePushMsg.sFromNick = @"";
   return self;
 }
 @end
 
 @interface SCSystemLeagueMsg ()
-@property (strong) NSMutableArray * vMsgsArray;
+@property (strong) NSMutableArray<LeaguePushMsg*> * vMsgsArray;
 @end
 
 @implementation SCSystemLeagueMsg
 
 @synthesize vMsgsArray;
 @dynamic vMsgs;
-- (id) init {
+- (instancetype) init {
   if ((self = [super init])) {
   }
   return self;
@@ -8038,13 +8427,13 @@ static SCSystemLeagueMsg* defaultSCSystemLeagueMsgInstance = nil;
     defaultSCSystemLeagueMsgInstance = [[SCSystemLeagueMsg alloc] init];
   }
 }
-+ (SCSystemLeagueMsg*) defaultInstance {
++ (instancetype) defaultInstance {
   return defaultSCSystemLeagueMsgInstance;
 }
-- (SCSystemLeagueMsg*) defaultInstance {
+- (instancetype) defaultInstance {
   return defaultSCSystemLeagueMsgInstance;
 }
-- (NSArray *)vMsgs {
+- (NSArray<LeaguePushMsg*> *)vMsgs {
   return vMsgsArray;
 }
 - (LeaguePushMsg*)vMsgsAtIndex:(NSUInteger)index {
@@ -8120,6 +8509,14 @@ static SCSystemLeagueMsg* defaultSCSystemLeagueMsgInstance = nil;
   }];
   [self.unknownFields writeDescriptionTo:output withIndent:indent];
 }
+- (void) storeInDictionary:(NSMutableDictionary *)dictionary {
+  for (LeaguePushMsg* element in self.vMsgsArray) {
+    NSMutableDictionary *elementDictionary = [NSMutableDictionary dictionary];
+    [element storeInDictionary:elementDictionary];
+    [dictionary setObject:[NSDictionary dictionaryWithDictionary:elementDictionary] forKey:@"vMsgs"];
+  }
+  [self.unknownFields storeInDictionary:dictionary];
+}
 - (BOOL) isEqual:(id)other {
   if (other == self) {
     return YES;
@@ -8143,26 +8540,26 @@ static SCSystemLeagueMsg* defaultSCSystemLeagueMsgInstance = nil;
 @end
 
 @interface SCSystemLeagueMsgBuilder()
-@property (strong) SCSystemLeagueMsg* result;
+@property (strong) SCSystemLeagueMsg* resultScsystemLeagueMsg;
 @end
 
 @implementation SCSystemLeagueMsgBuilder
-@synthesize result;
-- (id) init {
+@synthesize resultScsystemLeagueMsg;
+- (instancetype) init {
   if ((self = [super init])) {
-    self.result = [[SCSystemLeagueMsg alloc] init];
+    self.resultScsystemLeagueMsg = [[SCSystemLeagueMsg alloc] init];
   }
   return self;
 }
 - (PBGeneratedMessage*) internalGetResult {
-  return result;
+  return resultScsystemLeagueMsg;
 }
 - (SCSystemLeagueMsgBuilder*) clear {
-  self.result = [[SCSystemLeagueMsg alloc] init];
+  self.resultScsystemLeagueMsg = [[SCSystemLeagueMsg alloc] init];
   return self;
 }
 - (SCSystemLeagueMsgBuilder*) clone {
-  return [SCSystemLeagueMsg builderWithPrototype:result];
+  return [SCSystemLeagueMsg builderWithPrototype:resultScsystemLeagueMsg];
 }
 - (SCSystemLeagueMsg*) defaultInstance {
   return [SCSystemLeagueMsg defaultInstance];
@@ -8172,8 +8569,8 @@ static SCSystemLeagueMsg* defaultSCSystemLeagueMsgInstance = nil;
   return [self buildPartial];
 }
 - (SCSystemLeagueMsg*) buildPartial {
-  SCSystemLeagueMsg* returnMe = result;
-  self.result = nil;
+  SCSystemLeagueMsg* returnMe = resultScsystemLeagueMsg;
+  self.resultScsystemLeagueMsg = nil;
   return returnMe;
 }
 - (SCSystemLeagueMsgBuilder*) mergeFrom:(SCSystemLeagueMsg*) other {
@@ -8181,10 +8578,10 @@ static SCSystemLeagueMsg* defaultSCSystemLeagueMsgInstance = nil;
     return self;
   }
   if (other.vMsgsArray.count > 0) {
-    if (result.vMsgsArray == nil) {
-      result.vMsgsArray = [[NSMutableArray alloc] initWithArray:other.vMsgsArray];
+    if (resultScsystemLeagueMsg.vMsgsArray == nil) {
+      resultScsystemLeagueMsg.vMsgsArray = [[NSMutableArray alloc] initWithArray:other.vMsgsArray];
     } else {
-      [result.vMsgsArray addObjectsFromArray:other.vMsgsArray];
+      [resultScsystemLeagueMsg.vMsgsArray addObjectsFromArray:other.vMsgsArray];
     }
   }
   [self mergeUnknownFields:other.unknownFields];
@@ -8217,25 +8614,25 @@ static SCSystemLeagueMsg* defaultSCSystemLeagueMsgInstance = nil;
     }
   }
 }
-- (NSMutableArray *)vMsgs {
-  return result.vMsgsArray;
+- (NSMutableArray<LeaguePushMsg*> *)vMsgs {
+  return resultScsystemLeagueMsg.vMsgsArray;
 }
 - (LeaguePushMsg*)vMsgsAtIndex:(NSUInteger)index {
-  return [result vMsgsAtIndex:index];
+  return [resultScsystemLeagueMsg vMsgsAtIndex:index];
 }
 - (SCSystemLeagueMsgBuilder *)addVMsgs:(LeaguePushMsg*)value {
-  if (result.vMsgsArray == nil) {
-    result.vMsgsArray = [[NSMutableArray alloc]init];
+  if (resultScsystemLeagueMsg.vMsgsArray == nil) {
+    resultScsystemLeagueMsg.vMsgsArray = [[NSMutableArray alloc]init];
   }
-  [result.vMsgsArray addObject:value];
+  [resultScsystemLeagueMsg.vMsgsArray addObject:value];
   return self;
 }
-- (SCSystemLeagueMsgBuilder *)setVMsgsArray:(NSArray *)array {
-  result.vMsgsArray = [[NSMutableArray alloc]initWithArray:array];
+- (SCSystemLeagueMsgBuilder *)setVMsgsArray:(NSArray<LeaguePushMsg*> *)array {
+  resultScsystemLeagueMsg.vMsgsArray = [[NSMutableArray alloc]initWithArray:array];
   return self;
 }
 - (SCSystemLeagueMsgBuilder *)clearVMsgs {
-  result.vMsgsArray = nil;
+  resultScsystemLeagueMsg.vMsgsArray = nil;
   return self;
 }
 @end
@@ -8250,13 +8647,13 @@ static SCSystemLeagueMsg* defaultSCSystemLeagueMsgInstance = nil;
 - (BOOL) hasUuid {
   return !!hasUuid_;
 }
-- (void) setHasUuid:(BOOL) value_ {
-  hasUuid_ = !!value_;
+- (void) setHasUuid:(BOOL) _value_ {
+  hasUuid_ = !!_value_;
 }
 @synthesize uuid;
 @synthesize vMsgIdsArray;
 @dynamic vMsgIds;
-- (id) init {
+- (instancetype) init {
   if ((self = [super init])) {
     self.uuid = 0L;
   }
@@ -8268,10 +8665,10 @@ static CSSystemLeagueMsgRsp* defaultCSSystemLeagueMsgRspInstance = nil;
     defaultCSSystemLeagueMsgRspInstance = [[CSSystemLeagueMsgRsp alloc] init];
   }
 }
-+ (CSSystemLeagueMsgRsp*) defaultInstance {
++ (instancetype) defaultInstance {
   return defaultCSSystemLeagueMsgRspInstance;
 }
-- (CSSystemLeagueMsgRsp*) defaultInstance {
+- (instancetype) defaultInstance {
   return defaultCSSystemLeagueMsgRspInstance;
 }
 - (PBArray *)vMsgIds {
@@ -8362,6 +8759,18 @@ static CSSystemLeagueMsgRsp* defaultCSSystemLeagueMsgRspInstance = nil;
   }];
   [self.unknownFields writeDescriptionTo:output withIndent:indent];
 }
+- (void) storeInDictionary:(NSMutableDictionary *)dictionary {
+  if (self.hasUuid) {
+    [dictionary setObject: [NSNumber numberWithLongLong:self.uuid] forKey: @"uuid"];
+  }
+  NSMutableArray * vMsgIdsArrayArray = [NSMutableArray new];
+  NSUInteger vMsgIdsArrayCount=self.vMsgIdsArray.count;
+  for(int i=0;i<vMsgIdsArrayCount;i++){
+    [vMsgIdsArrayArray addObject: @([self.vMsgIdsArray int64AtIndex:i])];
+  }
+  [dictionary setObject: vMsgIdsArrayArray forKey: @"vMsgIds"];
+  [self.unknownFields storeInDictionary:dictionary];
+}
 - (BOOL) isEqual:(id)other {
   if (other == self) {
     return YES;
@@ -8381,7 +8790,7 @@ static CSSystemLeagueMsgRsp* defaultCSSystemLeagueMsgRspInstance = nil;
   if (self.hasUuid) {
     hashCode = hashCode * 31 + [[NSNumber numberWithLongLong:self.uuid] hash];
   }
-  [self.vMsgIdsArray enumerateObjectsUsingBlock:^(id obj, NSUInteger idx, BOOL *stop) {
+  [self.vMsgIdsArray enumerateObjectsUsingBlock:^(NSNumber *obj, NSUInteger idx, BOOL *stop) {
     hashCode = hashCode * 31 + [obj longValue];
   }];
   hashCode = hashCode * 31 + [self.unknownFields hash];
@@ -8390,26 +8799,26 @@ static CSSystemLeagueMsgRsp* defaultCSSystemLeagueMsgRspInstance = nil;
 @end
 
 @interface CSSystemLeagueMsgRspBuilder()
-@property (strong) CSSystemLeagueMsgRsp* result;
+@property (strong) CSSystemLeagueMsgRsp* resultCssystemLeagueMsgRsp;
 @end
 
 @implementation CSSystemLeagueMsgRspBuilder
-@synthesize result;
-- (id) init {
+@synthesize resultCssystemLeagueMsgRsp;
+- (instancetype) init {
   if ((self = [super init])) {
-    self.result = [[CSSystemLeagueMsgRsp alloc] init];
+    self.resultCssystemLeagueMsgRsp = [[CSSystemLeagueMsgRsp alloc] init];
   }
   return self;
 }
 - (PBGeneratedMessage*) internalGetResult {
-  return result;
+  return resultCssystemLeagueMsgRsp;
 }
 - (CSSystemLeagueMsgRspBuilder*) clear {
-  self.result = [[CSSystemLeagueMsgRsp alloc] init];
+  self.resultCssystemLeagueMsgRsp = [[CSSystemLeagueMsgRsp alloc] init];
   return self;
 }
 - (CSSystemLeagueMsgRspBuilder*) clone {
-  return [CSSystemLeagueMsgRsp builderWithPrototype:result];
+  return [CSSystemLeagueMsgRsp builderWithPrototype:resultCssystemLeagueMsgRsp];
 }
 - (CSSystemLeagueMsgRsp*) defaultInstance {
   return [CSSystemLeagueMsgRsp defaultInstance];
@@ -8419,8 +8828,8 @@ static CSSystemLeagueMsgRsp* defaultCSSystemLeagueMsgRspInstance = nil;
   return [self buildPartial];
 }
 - (CSSystemLeagueMsgRsp*) buildPartial {
-  CSSystemLeagueMsgRsp* returnMe = result;
-  self.result = nil;
+  CSSystemLeagueMsgRsp* returnMe = resultCssystemLeagueMsgRsp;
+  self.resultCssystemLeagueMsgRsp = nil;
   return returnMe;
 }
 - (CSSystemLeagueMsgRspBuilder*) mergeFrom:(CSSystemLeagueMsgRsp*) other {
@@ -8431,10 +8840,10 @@ static CSSystemLeagueMsgRsp* defaultCSSystemLeagueMsgRspInstance = nil;
     [self setUuid:other.uuid];
   }
   if (other.vMsgIdsArray.count > 0) {
-    if (result.vMsgIdsArray == nil) {
-      result.vMsgIdsArray = [other.vMsgIdsArray copy];
+    if (resultCssystemLeagueMsgRsp.vMsgIdsArray == nil) {
+      resultCssystemLeagueMsgRsp.vMsgIdsArray = [other.vMsgIdsArray copy];
     } else {
-      [result.vMsgIdsArray appendArray:other.vMsgIdsArray];
+      [resultCssystemLeagueMsgRsp.vMsgIdsArray appendArray:other.vMsgIdsArray];
     }
   }
   [self mergeUnknownFields:other.unknownFields];
@@ -8470,44 +8879,44 @@ static CSSystemLeagueMsgRsp* defaultCSSystemLeagueMsgRspInstance = nil;
   }
 }
 - (BOOL) hasUuid {
-  return result.hasUuid;
+  return resultCssystemLeagueMsgRsp.hasUuid;
 }
 - (SInt64) uuid {
-  return result.uuid;
+  return resultCssystemLeagueMsgRsp.uuid;
 }
 - (CSSystemLeagueMsgRspBuilder*) setUuid:(SInt64) value {
-  result.hasUuid = YES;
-  result.uuid = value;
+  resultCssystemLeagueMsgRsp.hasUuid = YES;
+  resultCssystemLeagueMsgRsp.uuid = value;
   return self;
 }
 - (CSSystemLeagueMsgRspBuilder*) clearUuid {
-  result.hasUuid = NO;
-  result.uuid = 0L;
+  resultCssystemLeagueMsgRsp.hasUuid = NO;
+  resultCssystemLeagueMsgRsp.uuid = 0L;
   return self;
 }
 - (PBAppendableArray *)vMsgIds {
-  return result.vMsgIdsArray;
+  return resultCssystemLeagueMsgRsp.vMsgIdsArray;
 }
 - (SInt64)vMsgIdsAtIndex:(NSUInteger)index {
-  return [result vMsgIdsAtIndex:index];
+  return [resultCssystemLeagueMsgRsp vMsgIdsAtIndex:index];
 }
 - (CSSystemLeagueMsgRspBuilder *)addVMsgIds:(SInt64)value {
-  if (result.vMsgIdsArray == nil) {
-    result.vMsgIdsArray = [PBAppendableArray arrayWithValueType:PBArrayValueTypeInt64];
+  if (resultCssystemLeagueMsgRsp.vMsgIdsArray == nil) {
+    resultCssystemLeagueMsgRsp.vMsgIdsArray = [PBAppendableArray arrayWithValueType:PBArrayValueTypeInt64];
   }
-  [result.vMsgIdsArray addInt64:value];
+  [resultCssystemLeagueMsgRsp.vMsgIdsArray addInt64:value];
   return self;
 }
 - (CSSystemLeagueMsgRspBuilder *)setVMsgIdsArray:(NSArray *)array {
-  result.vMsgIdsArray = [PBAppendableArray arrayWithArray:array valueType:PBArrayValueTypeInt64];
+  resultCssystemLeagueMsgRsp.vMsgIdsArray = [PBAppendableArray arrayWithArray:array valueType:PBArrayValueTypeInt64];
   return self;
 }
 - (CSSystemLeagueMsgRspBuilder *)setVMsgIdsValues:(const SInt64 *)values count:(NSUInteger)count {
-  result.vMsgIdsArray = [PBAppendableArray arrayWithValues:values count:count valueType:PBArrayValueTypeInt64];
+  resultCssystemLeagueMsgRsp.vMsgIdsArray = [PBAppendableArray arrayWithValues:values count:count valueType:PBArrayValueTypeInt64];
   return self;
 }
 - (CSSystemLeagueMsgRspBuilder *)clearVMsgIds {
-  result.vMsgIdsArray = nil;
+  resultCssystemLeagueMsgRsp.vMsgIdsArray = nil;
   return self;
 }
 @end

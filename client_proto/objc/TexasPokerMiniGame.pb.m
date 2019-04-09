@@ -39,6 +39,33 @@ BOOL PATTERNS_TYPEIsValidValue(PATTERNS_TYPE value) {
       return NO;
   }
 }
+NSString *NSStringFromPATTERNS_TYPE(PATTERNS_TYPE value) {
+  switch (value) {
+    case PATTERNS_TYPENone:
+      return @"PATTERNS_TYPENone";
+    case PATTERNS_TYPEOnePairJj:
+      return @"PATTERNS_TYPEOnePairJj";
+    case PATTERNS_TYPETwoPair:
+      return @"PATTERNS_TYPETwoPair";
+    case PATTERNS_TYPEThreeOfAKind:
+      return @"PATTERNS_TYPEThreeOfAKind";
+    case PATTERNS_TYPEStraight:
+      return @"PATTERNS_TYPEStraight";
+    case PATTERNS_TYPEFlush:
+      return @"PATTERNS_TYPEFlush";
+    case PATTERNS_TYPEFullHouse:
+      return @"PATTERNS_TYPEFullHouse";
+    case PATTERNS_TYPEFourOfAKind:
+      return @"PATTERNS_TYPEFourOfAKind";
+    case PATTERNS_TYPEStraightFlush:
+      return @"PATTERNS_TYPEStraightFlush";
+    case PATTERNS_TYPERoyalFlush:
+      return @"PATTERNS_TYPERoyalFlush";
+    default:
+      return nil;
+  }
+}
+
 BOOL CHECK_RESULTIsValidValue(CHECK_RESULT value) {
   switch (value) {
     case CHECK_RESULTResultLost:
@@ -49,6 +76,19 @@ BOOL CHECK_RESULTIsValidValue(CHECK_RESULT value) {
       return NO;
   }
 }
+NSString *NSStringFromCHECK_RESULT(CHECK_RESULT value) {
+  switch (value) {
+    case CHECK_RESULTResultLost:
+      return @"CHECK_RESULTResultLost";
+    case CHECK_RESULTResultWin:
+      return @"CHECK_RESULTResultWin";
+    case CHECK_RESULTResultDraw:
+      return @"CHECK_RESULTResultDraw";
+    default:
+      return nil;
+  }
+}
+
 @interface CSMiniGameIni ()
 @property SInt64 uuid;
 @end
@@ -58,11 +98,11 @@ BOOL CHECK_RESULTIsValidValue(CHECK_RESULT value) {
 - (BOOL) hasUuid {
   return !!hasUuid_;
 }
-- (void) setHasUuid:(BOOL) value_ {
-  hasUuid_ = !!value_;
+- (void) setHasUuid:(BOOL) _value_ {
+  hasUuid_ = !!_value_;
 }
 @synthesize uuid;
-- (id) init {
+- (instancetype) init {
   if ((self = [super init])) {
     self.uuid = 0L;
   }
@@ -74,10 +114,10 @@ static CSMiniGameIni* defaultCSMiniGameIniInstance = nil;
     defaultCSMiniGameIniInstance = [[CSMiniGameIni alloc] init];
   }
 }
-+ (CSMiniGameIni*) defaultInstance {
++ (instancetype) defaultInstance {
   return defaultCSMiniGameIniInstance;
 }
-- (CSMiniGameIni*) defaultInstance {
+- (instancetype) defaultInstance {
   return defaultCSMiniGameIniInstance;
 }
 - (BOOL) isInitialized {
@@ -142,6 +182,12 @@ static CSMiniGameIni* defaultCSMiniGameIniInstance = nil;
   }
   [self.unknownFields writeDescriptionTo:output withIndent:indent];
 }
+- (void) storeInDictionary:(NSMutableDictionary *)dictionary {
+  if (self.hasUuid) {
+    [dictionary setObject: [NSNumber numberWithLongLong:self.uuid] forKey: @"uuid"];
+  }
+  [self.unknownFields storeInDictionary:dictionary];
+}
 - (BOOL) isEqual:(id)other {
   if (other == self) {
     return YES;
@@ -166,26 +212,26 @@ static CSMiniGameIni* defaultCSMiniGameIniInstance = nil;
 @end
 
 @interface CSMiniGameIniBuilder()
-@property (strong) CSMiniGameIni* result;
+@property (strong) CSMiniGameIni* resultCsminiGameIni;
 @end
 
 @implementation CSMiniGameIniBuilder
-@synthesize result;
-- (id) init {
+@synthesize resultCsminiGameIni;
+- (instancetype) init {
   if ((self = [super init])) {
-    self.result = [[CSMiniGameIni alloc] init];
+    self.resultCsminiGameIni = [[CSMiniGameIni alloc] init];
   }
   return self;
 }
 - (PBGeneratedMessage*) internalGetResult {
-  return result;
+  return resultCsminiGameIni;
 }
 - (CSMiniGameIniBuilder*) clear {
-  self.result = [[CSMiniGameIni alloc] init];
+  self.resultCsminiGameIni = [[CSMiniGameIni alloc] init];
   return self;
 }
 - (CSMiniGameIniBuilder*) clone {
-  return [CSMiniGameIni builderWithPrototype:result];
+  return [CSMiniGameIni builderWithPrototype:resultCsminiGameIni];
 }
 - (CSMiniGameIni*) defaultInstance {
   return [CSMiniGameIni defaultInstance];
@@ -195,8 +241,8 @@ static CSMiniGameIni* defaultCSMiniGameIniInstance = nil;
   return [self buildPartial];
 }
 - (CSMiniGameIni*) buildPartial {
-  CSMiniGameIni* returnMe = result;
-  self.result = nil;
+  CSMiniGameIni* returnMe = resultCsminiGameIni;
+  self.resultCsminiGameIni = nil;
   return returnMe;
 }
 - (CSMiniGameIniBuilder*) mergeFrom:(CSMiniGameIni*) other {
@@ -235,19 +281,19 @@ static CSMiniGameIni* defaultCSMiniGameIniInstance = nil;
   }
 }
 - (BOOL) hasUuid {
-  return result.hasUuid;
+  return resultCsminiGameIni.hasUuid;
 }
 - (SInt64) uuid {
-  return result.uuid;
+  return resultCsminiGameIni.uuid;
 }
 - (CSMiniGameIniBuilder*) setUuid:(SInt64) value {
-  result.hasUuid = YES;
-  result.uuid = value;
+  resultCsminiGameIni.hasUuid = YES;
+  resultCsminiGameIni.uuid = value;
   return self;
 }
 - (CSMiniGameIniBuilder*) clearUuid {
-  result.hasUuid = NO;
-  result.uuid = 0L;
+  resultCsminiGameIni.hasUuid = NO;
+  resultCsminiGameIni.uuid = 0L;
   return self;
 }
 @end
@@ -273,36 +319,36 @@ static CSMiniGameIni* defaultCSMiniGameIniInstance = nil;
 - (BOOL) hasEErrorCode {
   return !!hasEErrorCode_;
 }
-- (void) setHasEErrorCode:(BOOL) value_ {
-  hasEErrorCode_ = !!value_;
+- (void) setHasEErrorCode:(BOOL) _value_ {
+  hasEErrorCode_ = !!_value_;
 }
 @synthesize eErrorCode;
 - (BOOL) hasIFlag {
   return !!hasIFlag_;
 }
-- (void) setHasIFlag:(BOOL) value_ {
-  hasIFlag_ = !!value_;
+- (void) setHasIFlag:(BOOL) _value_ {
+  hasIFlag_ = !!_value_;
 }
 @synthesize iFlag;
 - (BOOL) hasECmd {
   return !!hasECmd_;
 }
-- (void) setHasECmd:(BOOL) value_ {
-  hasECmd_ = !!value_;
+- (void) setHasECmd:(BOOL) _value_ {
+  hasECmd_ = !!_value_;
 }
 @synthesize eCmd;
 - (BOOL) hasIPoolCoin {
   return !!hasIPoolCoin_;
 }
-- (void) setHasIPoolCoin:(BOOL) value_ {
-  hasIPoolCoin_ = !!value_;
+- (void) setHasIPoolCoin:(BOOL) _value_ {
+  hasIPoolCoin_ = !!_value_;
 }
 @synthesize iPoolCoin;
 - (BOOL) hasICurCoin {
   return !!hasICurCoin_;
 }
-- (void) setHasICurCoin:(BOOL) value_ {
-  hasICurCoin_ = !!value_;
+- (void) setHasICurCoin:(BOOL) _value_ {
+  hasICurCoin_ = !!_value_;
 }
 @synthesize iCurCoin;
 @synthesize vCmdStartCardsArray;
@@ -310,8 +356,8 @@ static CSMiniGameIni* defaultCSMiniGameIniInstance = nil;
 - (BOOL) hasECmdChangePattern {
   return !!hasECmdChangePattern_;
 }
-- (void) setHasECmdChangePattern:(BOOL) value_ {
-  hasECmdChangePattern_ = !!value_;
+- (void) setHasECmdChangePattern:(BOOL) _value_ {
+  hasECmdChangePattern_ = !!_value_;
 }
 @synthesize eCmdChangePattern;
 @synthesize vCmdChangeSeqsArray;
@@ -321,27 +367,27 @@ static CSMiniGameIni* defaultCSMiniGameIniInstance = nil;
 - (BOOL) hasICmdDoubleCard {
   return !!hasICmdDoubleCard_;
 }
-- (void) setHasICmdDoubleCard:(BOOL) value_ {
-  hasICmdDoubleCard_ = !!value_;
+- (void) setHasICmdDoubleCard:(BOOL) _value_ {
+  hasICmdDoubleCard_ = !!_value_;
 }
 @synthesize iCmdDoubleCard;
 - (BOOL) hasECmdCheckResult {
   return !!hasECmdCheckResult_;
 }
-- (void) setHasECmdCheckResult:(BOOL) value_ {
-  hasECmdCheckResult_ = !!value_;
+- (void) setHasECmdCheckResult:(BOOL) _value_ {
+  hasECmdCheckResult_ = !!_value_;
 }
 @synthesize eCmdCheckResult;
 - (BOOL) hasICmdCheckSeq {
   return !!hasICmdCheckSeq_;
 }
-- (void) setHasICmdCheckSeq:(BOOL) value_ {
-  hasICmdCheckSeq_ = !!value_;
+- (void) setHasICmdCheckSeq:(BOOL) _value_ {
+  hasICmdCheckSeq_ = !!_value_;
 }
 @synthesize iCmdCheckSeq;
 @synthesize vCmdCheckCardsArray;
 @dynamic vCmdCheckCards;
-- (id) init {
+- (instancetype) init {
   if ((self = [super init])) {
     self.eErrorCode = ERROR_CODE_TYPEErrorCodeTypeSuccess;
     self.iFlag = 0;
@@ -361,10 +407,10 @@ static SCMiniGameIniRsp* defaultSCMiniGameIniRspInstance = nil;
     defaultSCMiniGameIniRspInstance = [[SCMiniGameIniRsp alloc] init];
   }
 }
-+ (SCMiniGameIniRsp*) defaultInstance {
++ (instancetype) defaultInstance {
   return defaultSCMiniGameIniRspInstance;
 }
-- (SCMiniGameIniRsp*) defaultInstance {
+- (instancetype) defaultInstance {
   return defaultSCMiniGameIniRspInstance;
 }
 - (PBArray *)vCmdStartCards {
@@ -568,13 +614,13 @@ static SCMiniGameIniRsp* defaultSCMiniGameIniRspInstance = nil;
 }
 - (void) writeDescriptionTo:(NSMutableString*) output withIndent:(NSString*) indent {
   if (self.hasEErrorCode) {
-    [output appendFormat:@"%@%@: %d\n", indent, @"eErrorCode", self.eErrorCode];
+    [output appendFormat:@"%@%@: %@\n", indent, @"eErrorCode", NSStringFromERROR_CODE_TYPE(self.eErrorCode)];
   }
   if (self.hasIFlag) {
     [output appendFormat:@"%@%@: %@\n", indent, @"iFlag", [NSNumber numberWithInteger:self.iFlag]];
   }
   if (self.hasECmd) {
-    [output appendFormat:@"%@%@: %d\n", indent, @"eCmd", self.eCmd];
+    [output appendFormat:@"%@%@: %@\n", indent, @"eCmd", NSStringFromTEXAS_CMD(self.eCmd)];
   }
   if (self.hasIPoolCoin) {
     [output appendFormat:@"%@%@: %@\n", indent, @"iPoolCoin", [NSNumber numberWithInteger:self.iPoolCoin]];
@@ -586,7 +632,7 @@ static SCMiniGameIniRsp* defaultSCMiniGameIniRspInstance = nil;
     [output appendFormat:@"%@%@: %@\n", indent, @"vCmdStartCards", obj];
   }];
   if (self.hasECmdChangePattern) {
-    [output appendFormat:@"%@%@: %d\n", indent, @"eCmdChangePattern", self.eCmdChangePattern];
+    [output appendFormat:@"%@%@: %@\n", indent, @"eCmdChangePattern", NSStringFromPATTERNS_TYPE(self.eCmdChangePattern)];
   }
   [self.vCmdChangeSeqsArray enumerateObjectsUsingBlock:^(id obj, NSUInteger idx, BOOL *stop) {
     [output appendFormat:@"%@%@: %@\n", indent, @"vCmdChangeSeqs", obj];
@@ -598,7 +644,7 @@ static SCMiniGameIniRsp* defaultSCMiniGameIniRspInstance = nil;
     [output appendFormat:@"%@%@: %@\n", indent, @"iCmdDoubleCard", [NSNumber numberWithInteger:self.iCmdDoubleCard]];
   }
   if (self.hasECmdCheckResult) {
-    [output appendFormat:@"%@%@: %d\n", indent, @"eCmdCheckResult", self.eCmdCheckResult];
+    [output appendFormat:@"%@%@: %@\n", indent, @"eCmdCheckResult", NSStringFromCHECK_RESULT(self.eCmdCheckResult)];
   }
   if (self.hasICmdCheckSeq) {
     [output appendFormat:@"%@%@: %@\n", indent, @"iCmdCheckSeq", [NSNumber numberWithInteger:self.iCmdCheckSeq]];
@@ -607,6 +653,60 @@ static SCMiniGameIniRsp* defaultSCMiniGameIniRspInstance = nil;
     [output appendFormat:@"%@%@: %@\n", indent, @"vCmdCheckCards", obj];
   }];
   [self.unknownFields writeDescriptionTo:output withIndent:indent];
+}
+- (void) storeInDictionary:(NSMutableDictionary *)dictionary {
+  if (self.hasEErrorCode) {
+    [dictionary setObject: @(self.eErrorCode) forKey: @"eErrorCode"];
+  }
+  if (self.hasIFlag) {
+    [dictionary setObject: [NSNumber numberWithInteger:self.iFlag] forKey: @"iFlag"];
+  }
+  if (self.hasECmd) {
+    [dictionary setObject: @(self.eCmd) forKey: @"eCmd"];
+  }
+  if (self.hasIPoolCoin) {
+    [dictionary setObject: [NSNumber numberWithInteger:self.iPoolCoin] forKey: @"iPoolCoin"];
+  }
+  if (self.hasICurCoin) {
+    [dictionary setObject: [NSNumber numberWithInteger:self.iCurCoin] forKey: @"iCurCoin"];
+  }
+  NSMutableArray * vCmdStartCardsArrayArray = [NSMutableArray new];
+  NSUInteger vCmdStartCardsArrayCount=self.vCmdStartCardsArray.count;
+  for(int i=0;i<vCmdStartCardsArrayCount;i++){
+    [vCmdStartCardsArrayArray addObject: @([self.vCmdStartCardsArray int32AtIndex:i])];
+  }
+  [dictionary setObject: vCmdStartCardsArrayArray forKey: @"vCmdStartCards"];
+  if (self.hasECmdChangePattern) {
+    [dictionary setObject: @(self.eCmdChangePattern) forKey: @"eCmdChangePattern"];
+  }
+  NSMutableArray * vCmdChangeSeqsArrayArray = [NSMutableArray new];
+  NSUInteger vCmdChangeSeqsArrayCount=self.vCmdChangeSeqsArray.count;
+  for(int i=0;i<vCmdChangeSeqsArrayCount;i++){
+    [vCmdChangeSeqsArrayArray addObject: @([self.vCmdChangeSeqsArray int32AtIndex:i])];
+  }
+  [dictionary setObject: vCmdChangeSeqsArrayArray forKey: @"vCmdChangeSeqs"];
+  NSMutableArray * vCmdChangeCardsArrayArray = [NSMutableArray new];
+  NSUInteger vCmdChangeCardsArrayCount=self.vCmdChangeCardsArray.count;
+  for(int i=0;i<vCmdChangeCardsArrayCount;i++){
+    [vCmdChangeCardsArrayArray addObject: @([self.vCmdChangeCardsArray int32AtIndex:i])];
+  }
+  [dictionary setObject: vCmdChangeCardsArrayArray forKey: @"vCmdChangeCards"];
+  if (self.hasICmdDoubleCard) {
+    [dictionary setObject: [NSNumber numberWithInteger:self.iCmdDoubleCard] forKey: @"iCmdDoubleCard"];
+  }
+  if (self.hasECmdCheckResult) {
+    [dictionary setObject: @(self.eCmdCheckResult) forKey: @"eCmdCheckResult"];
+  }
+  if (self.hasICmdCheckSeq) {
+    [dictionary setObject: [NSNumber numberWithInteger:self.iCmdCheckSeq] forKey: @"iCmdCheckSeq"];
+  }
+  NSMutableArray * vCmdCheckCardsArrayArray = [NSMutableArray new];
+  NSUInteger vCmdCheckCardsArrayCount=self.vCmdCheckCardsArray.count;
+  for(int i=0;i<vCmdCheckCardsArrayCount;i++){
+    [vCmdCheckCardsArrayArray addObject: @([self.vCmdCheckCardsArray int32AtIndex:i])];
+  }
+  [dictionary setObject: vCmdCheckCardsArrayArray forKey: @"vCmdCheckCards"];
+  [self.unknownFields storeInDictionary:dictionary];
 }
 - (BOOL) isEqual:(id)other {
   if (other == self) {
@@ -658,16 +758,16 @@ static SCMiniGameIniRsp* defaultSCMiniGameIniRspInstance = nil;
   if (self.hasICurCoin) {
     hashCode = hashCode * 31 + [[NSNumber numberWithInteger:self.iCurCoin] hash];
   }
-  [self.vCmdStartCardsArray enumerateObjectsUsingBlock:^(id obj, NSUInteger idx, BOOL *stop) {
+  [self.vCmdStartCardsArray enumerateObjectsUsingBlock:^(NSNumber *obj, NSUInteger idx, BOOL *stop) {
     hashCode = hashCode * 31 + [obj longValue];
   }];
   if (self.hasECmdChangePattern) {
     hashCode = hashCode * 31 + self.eCmdChangePattern;
   }
-  [self.vCmdChangeSeqsArray enumerateObjectsUsingBlock:^(id obj, NSUInteger idx, BOOL *stop) {
+  [self.vCmdChangeSeqsArray enumerateObjectsUsingBlock:^(NSNumber *obj, NSUInteger idx, BOOL *stop) {
     hashCode = hashCode * 31 + [obj longValue];
   }];
-  [self.vCmdChangeCardsArray enumerateObjectsUsingBlock:^(id obj, NSUInteger idx, BOOL *stop) {
+  [self.vCmdChangeCardsArray enumerateObjectsUsingBlock:^(NSNumber *obj, NSUInteger idx, BOOL *stop) {
     hashCode = hashCode * 31 + [obj longValue];
   }];
   if (self.hasICmdDoubleCard) {
@@ -679,7 +779,7 @@ static SCMiniGameIniRsp* defaultSCMiniGameIniRspInstance = nil;
   if (self.hasICmdCheckSeq) {
     hashCode = hashCode * 31 + [[NSNumber numberWithInteger:self.iCmdCheckSeq] hash];
   }
-  [self.vCmdCheckCardsArray enumerateObjectsUsingBlock:^(id obj, NSUInteger idx, BOOL *stop) {
+  [self.vCmdCheckCardsArray enumerateObjectsUsingBlock:^(NSNumber *obj, NSUInteger idx, BOOL *stop) {
     hashCode = hashCode * 31 + [obj longValue];
   }];
   hashCode = hashCode * 31 + [self.unknownFields hash];
@@ -688,26 +788,26 @@ static SCMiniGameIniRsp* defaultSCMiniGameIniRspInstance = nil;
 @end
 
 @interface SCMiniGameIniRspBuilder()
-@property (strong) SCMiniGameIniRsp* result;
+@property (strong) SCMiniGameIniRsp* resultScminiGameIniRsp;
 @end
 
 @implementation SCMiniGameIniRspBuilder
-@synthesize result;
-- (id) init {
+@synthesize resultScminiGameIniRsp;
+- (instancetype) init {
   if ((self = [super init])) {
-    self.result = [[SCMiniGameIniRsp alloc] init];
+    self.resultScminiGameIniRsp = [[SCMiniGameIniRsp alloc] init];
   }
   return self;
 }
 - (PBGeneratedMessage*) internalGetResult {
-  return result;
+  return resultScminiGameIniRsp;
 }
 - (SCMiniGameIniRspBuilder*) clear {
-  self.result = [[SCMiniGameIniRsp alloc] init];
+  self.resultScminiGameIniRsp = [[SCMiniGameIniRsp alloc] init];
   return self;
 }
 - (SCMiniGameIniRspBuilder*) clone {
-  return [SCMiniGameIniRsp builderWithPrototype:result];
+  return [SCMiniGameIniRsp builderWithPrototype:resultScminiGameIniRsp];
 }
 - (SCMiniGameIniRsp*) defaultInstance {
   return [SCMiniGameIniRsp defaultInstance];
@@ -717,8 +817,8 @@ static SCMiniGameIniRsp* defaultSCMiniGameIniRspInstance = nil;
   return [self buildPartial];
 }
 - (SCMiniGameIniRsp*) buildPartial {
-  SCMiniGameIniRsp* returnMe = result;
-  self.result = nil;
+  SCMiniGameIniRsp* returnMe = resultScminiGameIniRsp;
+  self.resultScminiGameIniRsp = nil;
   return returnMe;
 }
 - (SCMiniGameIniRspBuilder*) mergeFrom:(SCMiniGameIniRsp*) other {
@@ -741,27 +841,27 @@ static SCMiniGameIniRsp* defaultSCMiniGameIniRspInstance = nil;
     [self setICurCoin:other.iCurCoin];
   }
   if (other.vCmdStartCardsArray.count > 0) {
-    if (result.vCmdStartCardsArray == nil) {
-      result.vCmdStartCardsArray = [other.vCmdStartCardsArray copy];
+    if (resultScminiGameIniRsp.vCmdStartCardsArray == nil) {
+      resultScminiGameIniRsp.vCmdStartCardsArray = [other.vCmdStartCardsArray copy];
     } else {
-      [result.vCmdStartCardsArray appendArray:other.vCmdStartCardsArray];
+      [resultScminiGameIniRsp.vCmdStartCardsArray appendArray:other.vCmdStartCardsArray];
     }
   }
   if (other.hasECmdChangePattern) {
     [self setECmdChangePattern:other.eCmdChangePattern];
   }
   if (other.vCmdChangeSeqsArray.count > 0) {
-    if (result.vCmdChangeSeqsArray == nil) {
-      result.vCmdChangeSeqsArray = [other.vCmdChangeSeqsArray copy];
+    if (resultScminiGameIniRsp.vCmdChangeSeqsArray == nil) {
+      resultScminiGameIniRsp.vCmdChangeSeqsArray = [other.vCmdChangeSeqsArray copy];
     } else {
-      [result.vCmdChangeSeqsArray appendArray:other.vCmdChangeSeqsArray];
+      [resultScminiGameIniRsp.vCmdChangeSeqsArray appendArray:other.vCmdChangeSeqsArray];
     }
   }
   if (other.vCmdChangeCardsArray.count > 0) {
-    if (result.vCmdChangeCardsArray == nil) {
-      result.vCmdChangeCardsArray = [other.vCmdChangeCardsArray copy];
+    if (resultScminiGameIniRsp.vCmdChangeCardsArray == nil) {
+      resultScminiGameIniRsp.vCmdChangeCardsArray = [other.vCmdChangeCardsArray copy];
     } else {
-      [result.vCmdChangeCardsArray appendArray:other.vCmdChangeCardsArray];
+      [resultScminiGameIniRsp.vCmdChangeCardsArray appendArray:other.vCmdChangeCardsArray];
     }
   }
   if (other.hasICmdDoubleCard) {
@@ -774,10 +874,10 @@ static SCMiniGameIniRsp* defaultSCMiniGameIniRspInstance = nil;
     [self setICmdCheckSeq:other.iCmdCheckSeq];
   }
   if (other.vCmdCheckCardsArray.count > 0) {
-    if (result.vCmdCheckCardsArray == nil) {
-      result.vCmdCheckCardsArray = [other.vCmdCheckCardsArray copy];
+    if (resultScminiGameIniRsp.vCmdCheckCardsArray == nil) {
+      resultScminiGameIniRsp.vCmdCheckCardsArray = [other.vCmdCheckCardsArray copy];
     } else {
-      [result.vCmdCheckCardsArray appendArray:other.vCmdCheckCardsArray];
+      [resultScminiGameIniRsp.vCmdCheckCardsArray appendArray:other.vCmdCheckCardsArray];
     }
   }
   [self mergeUnknownFields:other.unknownFields];
@@ -877,247 +977,247 @@ static SCMiniGameIniRsp* defaultSCMiniGameIniRspInstance = nil;
   }
 }
 - (BOOL) hasEErrorCode {
-  return result.hasEErrorCode;
+  return resultScminiGameIniRsp.hasEErrorCode;
 }
 - (ERROR_CODE_TYPE) eErrorCode {
-  return result.eErrorCode;
+  return resultScminiGameIniRsp.eErrorCode;
 }
 - (SCMiniGameIniRspBuilder*) setEErrorCode:(ERROR_CODE_TYPE) value {
-  result.hasEErrorCode = YES;
-  result.eErrorCode = value;
+  resultScminiGameIniRsp.hasEErrorCode = YES;
+  resultScminiGameIniRsp.eErrorCode = value;
   return self;
 }
 - (SCMiniGameIniRspBuilder*) clearEErrorCode {
-  result.hasEErrorCode = NO;
-  result.eErrorCode = ERROR_CODE_TYPEErrorCodeTypeSuccess;
+  resultScminiGameIniRsp.hasEErrorCode = NO;
+  resultScminiGameIniRsp.eErrorCode = ERROR_CODE_TYPEErrorCodeTypeSuccess;
   return self;
 }
 - (BOOL) hasIFlag {
-  return result.hasIFlag;
+  return resultScminiGameIniRsp.hasIFlag;
 }
 - (SInt32) iFlag {
-  return result.iFlag;
+  return resultScminiGameIniRsp.iFlag;
 }
 - (SCMiniGameIniRspBuilder*) setIFlag:(SInt32) value {
-  result.hasIFlag = YES;
-  result.iFlag = value;
+  resultScminiGameIniRsp.hasIFlag = YES;
+  resultScminiGameIniRsp.iFlag = value;
   return self;
 }
 - (SCMiniGameIniRspBuilder*) clearIFlag {
-  result.hasIFlag = NO;
-  result.iFlag = 0;
+  resultScminiGameIniRsp.hasIFlag = NO;
+  resultScminiGameIniRsp.iFlag = 0;
   return self;
 }
 - (BOOL) hasECmd {
-  return result.hasECmd;
+  return resultScminiGameIniRsp.hasECmd;
 }
 - (TEXAS_CMD) eCmd {
-  return result.eCmd;
+  return resultScminiGameIniRsp.eCmd;
 }
 - (SCMiniGameIniRspBuilder*) setECmd:(TEXAS_CMD) value {
-  result.hasECmd = YES;
-  result.eCmd = value;
+  resultScminiGameIniRsp.hasECmd = YES;
+  resultScminiGameIniRsp.eCmd = value;
   return self;
 }
 - (SCMiniGameIniRspBuilder*) clearECmd {
-  result.hasECmd = NO;
-  result.eCmd = TEXAS_CMDCmdCsregister;
+  resultScminiGameIniRsp.hasECmd = NO;
+  resultScminiGameIniRsp.eCmd = TEXAS_CMDCmdCsregister;
   return self;
 }
 - (BOOL) hasIPoolCoin {
-  return result.hasIPoolCoin;
+  return resultScminiGameIniRsp.hasIPoolCoin;
 }
 - (SInt32) iPoolCoin {
-  return result.iPoolCoin;
+  return resultScminiGameIniRsp.iPoolCoin;
 }
 - (SCMiniGameIniRspBuilder*) setIPoolCoin:(SInt32) value {
-  result.hasIPoolCoin = YES;
-  result.iPoolCoin = value;
+  resultScminiGameIniRsp.hasIPoolCoin = YES;
+  resultScminiGameIniRsp.iPoolCoin = value;
   return self;
 }
 - (SCMiniGameIniRspBuilder*) clearIPoolCoin {
-  result.hasIPoolCoin = NO;
-  result.iPoolCoin = 0;
+  resultScminiGameIniRsp.hasIPoolCoin = NO;
+  resultScminiGameIniRsp.iPoolCoin = 0;
   return self;
 }
 - (BOOL) hasICurCoin {
-  return result.hasICurCoin;
+  return resultScminiGameIniRsp.hasICurCoin;
 }
 - (SInt32) iCurCoin {
-  return result.iCurCoin;
+  return resultScminiGameIniRsp.iCurCoin;
 }
 - (SCMiniGameIniRspBuilder*) setICurCoin:(SInt32) value {
-  result.hasICurCoin = YES;
-  result.iCurCoin = value;
+  resultScminiGameIniRsp.hasICurCoin = YES;
+  resultScminiGameIniRsp.iCurCoin = value;
   return self;
 }
 - (SCMiniGameIniRspBuilder*) clearICurCoin {
-  result.hasICurCoin = NO;
-  result.iCurCoin = 0;
+  resultScminiGameIniRsp.hasICurCoin = NO;
+  resultScminiGameIniRsp.iCurCoin = 0;
   return self;
 }
 - (PBAppendableArray *)vCmdStartCards {
-  return result.vCmdStartCardsArray;
+  return resultScminiGameIniRsp.vCmdStartCardsArray;
 }
 - (SInt32)vCmdStartCardsAtIndex:(NSUInteger)index {
-  return [result vCmdStartCardsAtIndex:index];
+  return [resultScminiGameIniRsp vCmdStartCardsAtIndex:index];
 }
 - (SCMiniGameIniRspBuilder *)addVCmdStartCards:(SInt32)value {
-  if (result.vCmdStartCardsArray == nil) {
-    result.vCmdStartCardsArray = [PBAppendableArray arrayWithValueType:PBArrayValueTypeInt32];
+  if (resultScminiGameIniRsp.vCmdStartCardsArray == nil) {
+    resultScminiGameIniRsp.vCmdStartCardsArray = [PBAppendableArray arrayWithValueType:PBArrayValueTypeInt32];
   }
-  [result.vCmdStartCardsArray addInt32:value];
+  [resultScminiGameIniRsp.vCmdStartCardsArray addInt32:value];
   return self;
 }
 - (SCMiniGameIniRspBuilder *)setVCmdStartCardsArray:(NSArray *)array {
-  result.vCmdStartCardsArray = [PBAppendableArray arrayWithArray:array valueType:PBArrayValueTypeInt32];
+  resultScminiGameIniRsp.vCmdStartCardsArray = [PBAppendableArray arrayWithArray:array valueType:PBArrayValueTypeInt32];
   return self;
 }
 - (SCMiniGameIniRspBuilder *)setVCmdStartCardsValues:(const SInt32 *)values count:(NSUInteger)count {
-  result.vCmdStartCardsArray = [PBAppendableArray arrayWithValues:values count:count valueType:PBArrayValueTypeInt32];
+  resultScminiGameIniRsp.vCmdStartCardsArray = [PBAppendableArray arrayWithValues:values count:count valueType:PBArrayValueTypeInt32];
   return self;
 }
 - (SCMiniGameIniRspBuilder *)clearVCmdStartCards {
-  result.vCmdStartCardsArray = nil;
+  resultScminiGameIniRsp.vCmdStartCardsArray = nil;
   return self;
 }
 - (BOOL) hasECmdChangePattern {
-  return result.hasECmdChangePattern;
+  return resultScminiGameIniRsp.hasECmdChangePattern;
 }
 - (PATTERNS_TYPE) eCmdChangePattern {
-  return result.eCmdChangePattern;
+  return resultScminiGameIniRsp.eCmdChangePattern;
 }
 - (SCMiniGameIniRspBuilder*) setECmdChangePattern:(PATTERNS_TYPE) value {
-  result.hasECmdChangePattern = YES;
-  result.eCmdChangePattern = value;
+  resultScminiGameIniRsp.hasECmdChangePattern = YES;
+  resultScminiGameIniRsp.eCmdChangePattern = value;
   return self;
 }
 - (SCMiniGameIniRspBuilder*) clearECmdChangePattern {
-  result.hasECmdChangePattern = NO;
-  result.eCmdChangePattern = PATTERNS_TYPENone;
+  resultScminiGameIniRsp.hasECmdChangePattern = NO;
+  resultScminiGameIniRsp.eCmdChangePattern = PATTERNS_TYPENone;
   return self;
 }
 - (PBAppendableArray *)vCmdChangeSeqs {
-  return result.vCmdChangeSeqsArray;
+  return resultScminiGameIniRsp.vCmdChangeSeqsArray;
 }
 - (SInt32)vCmdChangeSeqsAtIndex:(NSUInteger)index {
-  return [result vCmdChangeSeqsAtIndex:index];
+  return [resultScminiGameIniRsp vCmdChangeSeqsAtIndex:index];
 }
 - (SCMiniGameIniRspBuilder *)addVCmdChangeSeqs:(SInt32)value {
-  if (result.vCmdChangeSeqsArray == nil) {
-    result.vCmdChangeSeqsArray = [PBAppendableArray arrayWithValueType:PBArrayValueTypeInt32];
+  if (resultScminiGameIniRsp.vCmdChangeSeqsArray == nil) {
+    resultScminiGameIniRsp.vCmdChangeSeqsArray = [PBAppendableArray arrayWithValueType:PBArrayValueTypeInt32];
   }
-  [result.vCmdChangeSeqsArray addInt32:value];
+  [resultScminiGameIniRsp.vCmdChangeSeqsArray addInt32:value];
   return self;
 }
 - (SCMiniGameIniRspBuilder *)setVCmdChangeSeqsArray:(NSArray *)array {
-  result.vCmdChangeSeqsArray = [PBAppendableArray arrayWithArray:array valueType:PBArrayValueTypeInt32];
+  resultScminiGameIniRsp.vCmdChangeSeqsArray = [PBAppendableArray arrayWithArray:array valueType:PBArrayValueTypeInt32];
   return self;
 }
 - (SCMiniGameIniRspBuilder *)setVCmdChangeSeqsValues:(const SInt32 *)values count:(NSUInteger)count {
-  result.vCmdChangeSeqsArray = [PBAppendableArray arrayWithValues:values count:count valueType:PBArrayValueTypeInt32];
+  resultScminiGameIniRsp.vCmdChangeSeqsArray = [PBAppendableArray arrayWithValues:values count:count valueType:PBArrayValueTypeInt32];
   return self;
 }
 - (SCMiniGameIniRspBuilder *)clearVCmdChangeSeqs {
-  result.vCmdChangeSeqsArray = nil;
+  resultScminiGameIniRsp.vCmdChangeSeqsArray = nil;
   return self;
 }
 - (PBAppendableArray *)vCmdChangeCards {
-  return result.vCmdChangeCardsArray;
+  return resultScminiGameIniRsp.vCmdChangeCardsArray;
 }
 - (SInt32)vCmdChangeCardsAtIndex:(NSUInteger)index {
-  return [result vCmdChangeCardsAtIndex:index];
+  return [resultScminiGameIniRsp vCmdChangeCardsAtIndex:index];
 }
 - (SCMiniGameIniRspBuilder *)addVCmdChangeCards:(SInt32)value {
-  if (result.vCmdChangeCardsArray == nil) {
-    result.vCmdChangeCardsArray = [PBAppendableArray arrayWithValueType:PBArrayValueTypeInt32];
+  if (resultScminiGameIniRsp.vCmdChangeCardsArray == nil) {
+    resultScminiGameIniRsp.vCmdChangeCardsArray = [PBAppendableArray arrayWithValueType:PBArrayValueTypeInt32];
   }
-  [result.vCmdChangeCardsArray addInt32:value];
+  [resultScminiGameIniRsp.vCmdChangeCardsArray addInt32:value];
   return self;
 }
 - (SCMiniGameIniRspBuilder *)setVCmdChangeCardsArray:(NSArray *)array {
-  result.vCmdChangeCardsArray = [PBAppendableArray arrayWithArray:array valueType:PBArrayValueTypeInt32];
+  resultScminiGameIniRsp.vCmdChangeCardsArray = [PBAppendableArray arrayWithArray:array valueType:PBArrayValueTypeInt32];
   return self;
 }
 - (SCMiniGameIniRspBuilder *)setVCmdChangeCardsValues:(const SInt32 *)values count:(NSUInteger)count {
-  result.vCmdChangeCardsArray = [PBAppendableArray arrayWithValues:values count:count valueType:PBArrayValueTypeInt32];
+  resultScminiGameIniRsp.vCmdChangeCardsArray = [PBAppendableArray arrayWithValues:values count:count valueType:PBArrayValueTypeInt32];
   return self;
 }
 - (SCMiniGameIniRspBuilder *)clearVCmdChangeCards {
-  result.vCmdChangeCardsArray = nil;
+  resultScminiGameIniRsp.vCmdChangeCardsArray = nil;
   return self;
 }
 - (BOOL) hasICmdDoubleCard {
-  return result.hasICmdDoubleCard;
+  return resultScminiGameIniRsp.hasICmdDoubleCard;
 }
 - (SInt32) iCmdDoubleCard {
-  return result.iCmdDoubleCard;
+  return resultScminiGameIniRsp.iCmdDoubleCard;
 }
 - (SCMiniGameIniRspBuilder*) setICmdDoubleCard:(SInt32) value {
-  result.hasICmdDoubleCard = YES;
-  result.iCmdDoubleCard = value;
+  resultScminiGameIniRsp.hasICmdDoubleCard = YES;
+  resultScminiGameIniRsp.iCmdDoubleCard = value;
   return self;
 }
 - (SCMiniGameIniRspBuilder*) clearICmdDoubleCard {
-  result.hasICmdDoubleCard = NO;
-  result.iCmdDoubleCard = 0;
+  resultScminiGameIniRsp.hasICmdDoubleCard = NO;
+  resultScminiGameIniRsp.iCmdDoubleCard = 0;
   return self;
 }
 - (BOOL) hasECmdCheckResult {
-  return result.hasECmdCheckResult;
+  return resultScminiGameIniRsp.hasECmdCheckResult;
 }
 - (CHECK_RESULT) eCmdCheckResult {
-  return result.eCmdCheckResult;
+  return resultScminiGameIniRsp.eCmdCheckResult;
 }
 - (SCMiniGameIniRspBuilder*) setECmdCheckResult:(CHECK_RESULT) value {
-  result.hasECmdCheckResult = YES;
-  result.eCmdCheckResult = value;
+  resultScminiGameIniRsp.hasECmdCheckResult = YES;
+  resultScminiGameIniRsp.eCmdCheckResult = value;
   return self;
 }
 - (SCMiniGameIniRspBuilder*) clearECmdCheckResult {
-  result.hasECmdCheckResult = NO;
-  result.eCmdCheckResult = CHECK_RESULTResultLost;
+  resultScminiGameIniRsp.hasECmdCheckResult = NO;
+  resultScminiGameIniRsp.eCmdCheckResult = CHECK_RESULTResultLost;
   return self;
 }
 - (BOOL) hasICmdCheckSeq {
-  return result.hasICmdCheckSeq;
+  return resultScminiGameIniRsp.hasICmdCheckSeq;
 }
 - (SInt32) iCmdCheckSeq {
-  return result.iCmdCheckSeq;
+  return resultScminiGameIniRsp.iCmdCheckSeq;
 }
 - (SCMiniGameIniRspBuilder*) setICmdCheckSeq:(SInt32) value {
-  result.hasICmdCheckSeq = YES;
-  result.iCmdCheckSeq = value;
+  resultScminiGameIniRsp.hasICmdCheckSeq = YES;
+  resultScminiGameIniRsp.iCmdCheckSeq = value;
   return self;
 }
 - (SCMiniGameIniRspBuilder*) clearICmdCheckSeq {
-  result.hasICmdCheckSeq = NO;
-  result.iCmdCheckSeq = 0;
+  resultScminiGameIniRsp.hasICmdCheckSeq = NO;
+  resultScminiGameIniRsp.iCmdCheckSeq = 0;
   return self;
 }
 - (PBAppendableArray *)vCmdCheckCards {
-  return result.vCmdCheckCardsArray;
+  return resultScminiGameIniRsp.vCmdCheckCardsArray;
 }
 - (SInt32)vCmdCheckCardsAtIndex:(NSUInteger)index {
-  return [result vCmdCheckCardsAtIndex:index];
+  return [resultScminiGameIniRsp vCmdCheckCardsAtIndex:index];
 }
 - (SCMiniGameIniRspBuilder *)addVCmdCheckCards:(SInt32)value {
-  if (result.vCmdCheckCardsArray == nil) {
-    result.vCmdCheckCardsArray = [PBAppendableArray arrayWithValueType:PBArrayValueTypeInt32];
+  if (resultScminiGameIniRsp.vCmdCheckCardsArray == nil) {
+    resultScminiGameIniRsp.vCmdCheckCardsArray = [PBAppendableArray arrayWithValueType:PBArrayValueTypeInt32];
   }
-  [result.vCmdCheckCardsArray addInt32:value];
+  [resultScminiGameIniRsp.vCmdCheckCardsArray addInt32:value];
   return self;
 }
 - (SCMiniGameIniRspBuilder *)setVCmdCheckCardsArray:(NSArray *)array {
-  result.vCmdCheckCardsArray = [PBAppendableArray arrayWithArray:array valueType:PBArrayValueTypeInt32];
+  resultScminiGameIniRsp.vCmdCheckCardsArray = [PBAppendableArray arrayWithArray:array valueType:PBArrayValueTypeInt32];
   return self;
 }
 - (SCMiniGameIniRspBuilder *)setVCmdCheckCardsValues:(const SInt32 *)values count:(NSUInteger)count {
-  result.vCmdCheckCardsArray = [PBAppendableArray arrayWithValues:values count:count valueType:PBArrayValueTypeInt32];
+  resultScminiGameIniRsp.vCmdCheckCardsArray = [PBAppendableArray arrayWithValues:values count:count valueType:PBArrayValueTypeInt32];
   return self;
 }
 - (SCMiniGameIniRspBuilder *)clearVCmdCheckCards {
-  result.vCmdCheckCardsArray = nil;
+  resultScminiGameIniRsp.vCmdCheckCardsArray = nil;
   return self;
 }
 @end
@@ -1132,18 +1232,18 @@ static SCMiniGameIniRsp* defaultSCMiniGameIniRspInstance = nil;
 - (BOOL) hasUuid {
   return !!hasUuid_;
 }
-- (void) setHasUuid:(BOOL) value_ {
-  hasUuid_ = !!value_;
+- (void) setHasUuid:(BOOL) _value_ {
+  hasUuid_ = !!_value_;
 }
 @synthesize uuid;
 - (BOOL) hasIBet {
   return !!hasIBet_;
 }
-- (void) setHasIBet:(BOOL) value_ {
-  hasIBet_ = !!value_;
+- (void) setHasIBet:(BOOL) _value_ {
+  hasIBet_ = !!_value_;
 }
 @synthesize iBet;
-- (id) init {
+- (instancetype) init {
   if ((self = [super init])) {
     self.uuid = 0L;
     self.iBet = 0;
@@ -1156,10 +1256,10 @@ static CSMiniGameStart* defaultCSMiniGameStartInstance = nil;
     defaultCSMiniGameStartInstance = [[CSMiniGameStart alloc] init];
   }
 }
-+ (CSMiniGameStart*) defaultInstance {
++ (instancetype) defaultInstance {
   return defaultCSMiniGameStartInstance;
 }
-- (CSMiniGameStart*) defaultInstance {
+- (instancetype) defaultInstance {
   return defaultCSMiniGameStartInstance;
 }
 - (BOOL) isInitialized {
@@ -1236,6 +1336,15 @@ static CSMiniGameStart* defaultCSMiniGameStartInstance = nil;
   }
   [self.unknownFields writeDescriptionTo:output withIndent:indent];
 }
+- (void) storeInDictionary:(NSMutableDictionary *)dictionary {
+  if (self.hasUuid) {
+    [dictionary setObject: [NSNumber numberWithLongLong:self.uuid] forKey: @"uuid"];
+  }
+  if (self.hasIBet) {
+    [dictionary setObject: [NSNumber numberWithInteger:self.iBet] forKey: @"iBet"];
+  }
+  [self.unknownFields storeInDictionary:dictionary];
+}
 - (BOOL) isEqual:(id)other {
   if (other == self) {
     return YES;
@@ -1265,26 +1374,26 @@ static CSMiniGameStart* defaultCSMiniGameStartInstance = nil;
 @end
 
 @interface CSMiniGameStartBuilder()
-@property (strong) CSMiniGameStart* result;
+@property (strong) CSMiniGameStart* resultCsminiGameStart;
 @end
 
 @implementation CSMiniGameStartBuilder
-@synthesize result;
-- (id) init {
+@synthesize resultCsminiGameStart;
+- (instancetype) init {
   if ((self = [super init])) {
-    self.result = [[CSMiniGameStart alloc] init];
+    self.resultCsminiGameStart = [[CSMiniGameStart alloc] init];
   }
   return self;
 }
 - (PBGeneratedMessage*) internalGetResult {
-  return result;
+  return resultCsminiGameStart;
 }
 - (CSMiniGameStartBuilder*) clear {
-  self.result = [[CSMiniGameStart alloc] init];
+  self.resultCsminiGameStart = [[CSMiniGameStart alloc] init];
   return self;
 }
 - (CSMiniGameStartBuilder*) clone {
-  return [CSMiniGameStart builderWithPrototype:result];
+  return [CSMiniGameStart builderWithPrototype:resultCsminiGameStart];
 }
 - (CSMiniGameStart*) defaultInstance {
   return [CSMiniGameStart defaultInstance];
@@ -1294,8 +1403,8 @@ static CSMiniGameStart* defaultCSMiniGameStartInstance = nil;
   return [self buildPartial];
 }
 - (CSMiniGameStart*) buildPartial {
-  CSMiniGameStart* returnMe = result;
-  self.result = nil;
+  CSMiniGameStart* returnMe = resultCsminiGameStart;
+  self.resultCsminiGameStart = nil;
   return returnMe;
 }
 - (CSMiniGameStartBuilder*) mergeFrom:(CSMiniGameStart*) other {
@@ -1341,35 +1450,35 @@ static CSMiniGameStart* defaultCSMiniGameStartInstance = nil;
   }
 }
 - (BOOL) hasUuid {
-  return result.hasUuid;
+  return resultCsminiGameStart.hasUuid;
 }
 - (SInt64) uuid {
-  return result.uuid;
+  return resultCsminiGameStart.uuid;
 }
 - (CSMiniGameStartBuilder*) setUuid:(SInt64) value {
-  result.hasUuid = YES;
-  result.uuid = value;
+  resultCsminiGameStart.hasUuid = YES;
+  resultCsminiGameStart.uuid = value;
   return self;
 }
 - (CSMiniGameStartBuilder*) clearUuid {
-  result.hasUuid = NO;
-  result.uuid = 0L;
+  resultCsminiGameStart.hasUuid = NO;
+  resultCsminiGameStart.uuid = 0L;
   return self;
 }
 - (BOOL) hasIBet {
-  return result.hasIBet;
+  return resultCsminiGameStart.hasIBet;
 }
 - (SInt32) iBet {
-  return result.iBet;
+  return resultCsminiGameStart.iBet;
 }
 - (CSMiniGameStartBuilder*) setIBet:(SInt32) value {
-  result.hasIBet = YES;
-  result.iBet = value;
+  resultCsminiGameStart.hasIBet = YES;
+  resultCsminiGameStart.iBet = value;
   return self;
 }
 - (CSMiniGameStartBuilder*) clearIBet {
-  result.hasIBet = NO;
-  result.iBet = 0;
+  resultCsminiGameStart.hasIBet = NO;
+  resultCsminiGameStart.iBet = 0;
   return self;
 }
 @end
@@ -1385,8 +1494,8 @@ static CSMiniGameStart* defaultCSMiniGameStartInstance = nil;
 - (BOOL) hasEErrorCode {
   return !!hasEErrorCode_;
 }
-- (void) setHasEErrorCode:(BOOL) value_ {
-  hasEErrorCode_ = !!value_;
+- (void) setHasEErrorCode:(BOOL) _value_ {
+  hasEErrorCode_ = !!_value_;
 }
 @synthesize eErrorCode;
 @synthesize vCardsArray;
@@ -1394,11 +1503,11 @@ static CSMiniGameStart* defaultCSMiniGameStartInstance = nil;
 - (BOOL) hasICurCoin {
   return !!hasICurCoin_;
 }
-- (void) setHasICurCoin:(BOOL) value_ {
-  hasICurCoin_ = !!value_;
+- (void) setHasICurCoin:(BOOL) _value_ {
+  hasICurCoin_ = !!_value_;
 }
 @synthesize iCurCoin;
-- (id) init {
+- (instancetype) init {
   if ((self = [super init])) {
     self.eErrorCode = ERROR_CODE_TYPEErrorCodeTypeSuccess;
     self.iCurCoin = 0;
@@ -1411,10 +1520,10 @@ static SCMiniGameStartRsp* defaultSCMiniGameStartRspInstance = nil;
     defaultSCMiniGameStartRspInstance = [[SCMiniGameStartRsp alloc] init];
   }
 }
-+ (SCMiniGameStartRsp*) defaultInstance {
++ (instancetype) defaultInstance {
   return defaultSCMiniGameStartRspInstance;
 }
-- (SCMiniGameStartRsp*) defaultInstance {
+- (instancetype) defaultInstance {
   return defaultSCMiniGameStartRspInstance;
 }
 - (PBArray *)vCards {
@@ -1504,7 +1613,7 @@ static SCMiniGameStartRsp* defaultSCMiniGameStartRspInstance = nil;
 }
 - (void) writeDescriptionTo:(NSMutableString*) output withIndent:(NSString*) indent {
   if (self.hasEErrorCode) {
-    [output appendFormat:@"%@%@: %d\n", indent, @"eErrorCode", self.eErrorCode];
+    [output appendFormat:@"%@%@: %@\n", indent, @"eErrorCode", NSStringFromERROR_CODE_TYPE(self.eErrorCode)];
   }
   [self.vCardsArray enumerateObjectsUsingBlock:^(id obj, NSUInteger idx, BOOL *stop) {
     [output appendFormat:@"%@%@: %@\n", indent, @"vCards", obj];
@@ -1513,6 +1622,21 @@ static SCMiniGameStartRsp* defaultSCMiniGameStartRspInstance = nil;
     [output appendFormat:@"%@%@: %@\n", indent, @"iCurCoin", [NSNumber numberWithInteger:self.iCurCoin]];
   }
   [self.unknownFields writeDescriptionTo:output withIndent:indent];
+}
+- (void) storeInDictionary:(NSMutableDictionary *)dictionary {
+  if (self.hasEErrorCode) {
+    [dictionary setObject: @(self.eErrorCode) forKey: @"eErrorCode"];
+  }
+  NSMutableArray * vCardsArrayArray = [NSMutableArray new];
+  NSUInteger vCardsArrayCount=self.vCardsArray.count;
+  for(int i=0;i<vCardsArrayCount;i++){
+    [vCardsArrayArray addObject: @([self.vCardsArray int32AtIndex:i])];
+  }
+  [dictionary setObject: vCardsArrayArray forKey: @"vCards"];
+  if (self.hasICurCoin) {
+    [dictionary setObject: [NSNumber numberWithInteger:self.iCurCoin] forKey: @"iCurCoin"];
+  }
+  [self.unknownFields storeInDictionary:dictionary];
 }
 - (BOOL) isEqual:(id)other {
   if (other == self) {
@@ -1535,7 +1659,7 @@ static SCMiniGameStartRsp* defaultSCMiniGameStartRspInstance = nil;
   if (self.hasEErrorCode) {
     hashCode = hashCode * 31 + self.eErrorCode;
   }
-  [self.vCardsArray enumerateObjectsUsingBlock:^(id obj, NSUInteger idx, BOOL *stop) {
+  [self.vCardsArray enumerateObjectsUsingBlock:^(NSNumber *obj, NSUInteger idx, BOOL *stop) {
     hashCode = hashCode * 31 + [obj longValue];
   }];
   if (self.hasICurCoin) {
@@ -1547,26 +1671,26 @@ static SCMiniGameStartRsp* defaultSCMiniGameStartRspInstance = nil;
 @end
 
 @interface SCMiniGameStartRspBuilder()
-@property (strong) SCMiniGameStartRsp* result;
+@property (strong) SCMiniGameStartRsp* resultScminiGameStartRsp;
 @end
 
 @implementation SCMiniGameStartRspBuilder
-@synthesize result;
-- (id) init {
+@synthesize resultScminiGameStartRsp;
+- (instancetype) init {
   if ((self = [super init])) {
-    self.result = [[SCMiniGameStartRsp alloc] init];
+    self.resultScminiGameStartRsp = [[SCMiniGameStartRsp alloc] init];
   }
   return self;
 }
 - (PBGeneratedMessage*) internalGetResult {
-  return result;
+  return resultScminiGameStartRsp;
 }
 - (SCMiniGameStartRspBuilder*) clear {
-  self.result = [[SCMiniGameStartRsp alloc] init];
+  self.resultScminiGameStartRsp = [[SCMiniGameStartRsp alloc] init];
   return self;
 }
 - (SCMiniGameStartRspBuilder*) clone {
-  return [SCMiniGameStartRsp builderWithPrototype:result];
+  return [SCMiniGameStartRsp builderWithPrototype:resultScminiGameStartRsp];
 }
 - (SCMiniGameStartRsp*) defaultInstance {
   return [SCMiniGameStartRsp defaultInstance];
@@ -1576,8 +1700,8 @@ static SCMiniGameStartRsp* defaultSCMiniGameStartRspInstance = nil;
   return [self buildPartial];
 }
 - (SCMiniGameStartRsp*) buildPartial {
-  SCMiniGameStartRsp* returnMe = result;
-  self.result = nil;
+  SCMiniGameStartRsp* returnMe = resultScminiGameStartRsp;
+  self.resultScminiGameStartRsp = nil;
   return returnMe;
 }
 - (SCMiniGameStartRspBuilder*) mergeFrom:(SCMiniGameStartRsp*) other {
@@ -1588,10 +1712,10 @@ static SCMiniGameStartRsp* defaultSCMiniGameStartRspInstance = nil;
     [self setEErrorCode:other.eErrorCode];
   }
   if (other.vCardsArray.count > 0) {
-    if (result.vCardsArray == nil) {
-      result.vCardsArray = [other.vCardsArray copy];
+    if (resultScminiGameStartRsp.vCardsArray == nil) {
+      resultScminiGameStartRsp.vCardsArray = [other.vCardsArray copy];
     } else {
-      [result.vCardsArray appendArray:other.vCardsArray];
+      [resultScminiGameStartRsp.vCardsArray appendArray:other.vCardsArray];
     }
   }
   if (other.hasICurCoin) {
@@ -1639,60 +1763,60 @@ static SCMiniGameStartRsp* defaultSCMiniGameStartRspInstance = nil;
   }
 }
 - (BOOL) hasEErrorCode {
-  return result.hasEErrorCode;
+  return resultScminiGameStartRsp.hasEErrorCode;
 }
 - (ERROR_CODE_TYPE) eErrorCode {
-  return result.eErrorCode;
+  return resultScminiGameStartRsp.eErrorCode;
 }
 - (SCMiniGameStartRspBuilder*) setEErrorCode:(ERROR_CODE_TYPE) value {
-  result.hasEErrorCode = YES;
-  result.eErrorCode = value;
+  resultScminiGameStartRsp.hasEErrorCode = YES;
+  resultScminiGameStartRsp.eErrorCode = value;
   return self;
 }
 - (SCMiniGameStartRspBuilder*) clearEErrorCode {
-  result.hasEErrorCode = NO;
-  result.eErrorCode = ERROR_CODE_TYPEErrorCodeTypeSuccess;
+  resultScminiGameStartRsp.hasEErrorCode = NO;
+  resultScminiGameStartRsp.eErrorCode = ERROR_CODE_TYPEErrorCodeTypeSuccess;
   return self;
 }
 - (PBAppendableArray *)vCards {
-  return result.vCardsArray;
+  return resultScminiGameStartRsp.vCardsArray;
 }
 - (SInt32)vCardsAtIndex:(NSUInteger)index {
-  return [result vCardsAtIndex:index];
+  return [resultScminiGameStartRsp vCardsAtIndex:index];
 }
 - (SCMiniGameStartRspBuilder *)addVCards:(SInt32)value {
-  if (result.vCardsArray == nil) {
-    result.vCardsArray = [PBAppendableArray arrayWithValueType:PBArrayValueTypeInt32];
+  if (resultScminiGameStartRsp.vCardsArray == nil) {
+    resultScminiGameStartRsp.vCardsArray = [PBAppendableArray arrayWithValueType:PBArrayValueTypeInt32];
   }
-  [result.vCardsArray addInt32:value];
+  [resultScminiGameStartRsp.vCardsArray addInt32:value];
   return self;
 }
 - (SCMiniGameStartRspBuilder *)setVCardsArray:(NSArray *)array {
-  result.vCardsArray = [PBAppendableArray arrayWithArray:array valueType:PBArrayValueTypeInt32];
+  resultScminiGameStartRsp.vCardsArray = [PBAppendableArray arrayWithArray:array valueType:PBArrayValueTypeInt32];
   return self;
 }
 - (SCMiniGameStartRspBuilder *)setVCardsValues:(const SInt32 *)values count:(NSUInteger)count {
-  result.vCardsArray = [PBAppendableArray arrayWithValues:values count:count valueType:PBArrayValueTypeInt32];
+  resultScminiGameStartRsp.vCardsArray = [PBAppendableArray arrayWithValues:values count:count valueType:PBArrayValueTypeInt32];
   return self;
 }
 - (SCMiniGameStartRspBuilder *)clearVCards {
-  result.vCardsArray = nil;
+  resultScminiGameStartRsp.vCardsArray = nil;
   return self;
 }
 - (BOOL) hasICurCoin {
-  return result.hasICurCoin;
+  return resultScminiGameStartRsp.hasICurCoin;
 }
 - (SInt32) iCurCoin {
-  return result.iCurCoin;
+  return resultScminiGameStartRsp.iCurCoin;
 }
 - (SCMiniGameStartRspBuilder*) setICurCoin:(SInt32) value {
-  result.hasICurCoin = YES;
-  result.iCurCoin = value;
+  resultScminiGameStartRsp.hasICurCoin = YES;
+  resultScminiGameStartRsp.iCurCoin = value;
   return self;
 }
 - (SCMiniGameStartRspBuilder*) clearICurCoin {
-  result.hasICurCoin = NO;
-  result.iCurCoin = 0;
+  resultScminiGameStartRsp.hasICurCoin = NO;
+  resultScminiGameStartRsp.iCurCoin = 0;
   return self;
 }
 @end
@@ -1707,13 +1831,13 @@ static SCMiniGameStartRsp* defaultSCMiniGameStartRspInstance = nil;
 - (BOOL) hasUuid {
   return !!hasUuid_;
 }
-- (void) setHasUuid:(BOOL) value_ {
-  hasUuid_ = !!value_;
+- (void) setHasUuid:(BOOL) _value_ {
+  hasUuid_ = !!_value_;
 }
 @synthesize uuid;
 @synthesize vSeqsArray;
 @dynamic vSeqs;
-- (id) init {
+- (instancetype) init {
   if ((self = [super init])) {
     self.uuid = 0L;
   }
@@ -1725,10 +1849,10 @@ static CSMiniGameChange* defaultCSMiniGameChangeInstance = nil;
     defaultCSMiniGameChangeInstance = [[CSMiniGameChange alloc] init];
   }
 }
-+ (CSMiniGameChange*) defaultInstance {
++ (instancetype) defaultInstance {
   return defaultCSMiniGameChangeInstance;
 }
-- (CSMiniGameChange*) defaultInstance {
+- (instancetype) defaultInstance {
   return defaultCSMiniGameChangeInstance;
 }
 - (PBArray *)vSeqs {
@@ -1819,6 +1943,18 @@ static CSMiniGameChange* defaultCSMiniGameChangeInstance = nil;
   }];
   [self.unknownFields writeDescriptionTo:output withIndent:indent];
 }
+- (void) storeInDictionary:(NSMutableDictionary *)dictionary {
+  if (self.hasUuid) {
+    [dictionary setObject: [NSNumber numberWithLongLong:self.uuid] forKey: @"uuid"];
+  }
+  NSMutableArray * vSeqsArrayArray = [NSMutableArray new];
+  NSUInteger vSeqsArrayCount=self.vSeqsArray.count;
+  for(int i=0;i<vSeqsArrayCount;i++){
+    [vSeqsArrayArray addObject: @([self.vSeqsArray int32AtIndex:i])];
+  }
+  [dictionary setObject: vSeqsArrayArray forKey: @"vSeqs"];
+  [self.unknownFields storeInDictionary:dictionary];
+}
 - (BOOL) isEqual:(id)other {
   if (other == self) {
     return YES;
@@ -1838,7 +1974,7 @@ static CSMiniGameChange* defaultCSMiniGameChangeInstance = nil;
   if (self.hasUuid) {
     hashCode = hashCode * 31 + [[NSNumber numberWithLongLong:self.uuid] hash];
   }
-  [self.vSeqsArray enumerateObjectsUsingBlock:^(id obj, NSUInteger idx, BOOL *stop) {
+  [self.vSeqsArray enumerateObjectsUsingBlock:^(NSNumber *obj, NSUInteger idx, BOOL *stop) {
     hashCode = hashCode * 31 + [obj longValue];
   }];
   hashCode = hashCode * 31 + [self.unknownFields hash];
@@ -1847,26 +1983,26 @@ static CSMiniGameChange* defaultCSMiniGameChangeInstance = nil;
 @end
 
 @interface CSMiniGameChangeBuilder()
-@property (strong) CSMiniGameChange* result;
+@property (strong) CSMiniGameChange* resultCsminiGameChange;
 @end
 
 @implementation CSMiniGameChangeBuilder
-@synthesize result;
-- (id) init {
+@synthesize resultCsminiGameChange;
+- (instancetype) init {
   if ((self = [super init])) {
-    self.result = [[CSMiniGameChange alloc] init];
+    self.resultCsminiGameChange = [[CSMiniGameChange alloc] init];
   }
   return self;
 }
 - (PBGeneratedMessage*) internalGetResult {
-  return result;
+  return resultCsminiGameChange;
 }
 - (CSMiniGameChangeBuilder*) clear {
-  self.result = [[CSMiniGameChange alloc] init];
+  self.resultCsminiGameChange = [[CSMiniGameChange alloc] init];
   return self;
 }
 - (CSMiniGameChangeBuilder*) clone {
-  return [CSMiniGameChange builderWithPrototype:result];
+  return [CSMiniGameChange builderWithPrototype:resultCsminiGameChange];
 }
 - (CSMiniGameChange*) defaultInstance {
   return [CSMiniGameChange defaultInstance];
@@ -1876,8 +2012,8 @@ static CSMiniGameChange* defaultCSMiniGameChangeInstance = nil;
   return [self buildPartial];
 }
 - (CSMiniGameChange*) buildPartial {
-  CSMiniGameChange* returnMe = result;
-  self.result = nil;
+  CSMiniGameChange* returnMe = resultCsminiGameChange;
+  self.resultCsminiGameChange = nil;
   return returnMe;
 }
 - (CSMiniGameChangeBuilder*) mergeFrom:(CSMiniGameChange*) other {
@@ -1888,10 +2024,10 @@ static CSMiniGameChange* defaultCSMiniGameChangeInstance = nil;
     [self setUuid:other.uuid];
   }
   if (other.vSeqsArray.count > 0) {
-    if (result.vSeqsArray == nil) {
-      result.vSeqsArray = [other.vSeqsArray copy];
+    if (resultCsminiGameChange.vSeqsArray == nil) {
+      resultCsminiGameChange.vSeqsArray = [other.vSeqsArray copy];
     } else {
-      [result.vSeqsArray appendArray:other.vSeqsArray];
+      [resultCsminiGameChange.vSeqsArray appendArray:other.vSeqsArray];
     }
   }
   [self mergeUnknownFields:other.unknownFields];
@@ -1927,44 +2063,44 @@ static CSMiniGameChange* defaultCSMiniGameChangeInstance = nil;
   }
 }
 - (BOOL) hasUuid {
-  return result.hasUuid;
+  return resultCsminiGameChange.hasUuid;
 }
 - (SInt64) uuid {
-  return result.uuid;
+  return resultCsminiGameChange.uuid;
 }
 - (CSMiniGameChangeBuilder*) setUuid:(SInt64) value {
-  result.hasUuid = YES;
-  result.uuid = value;
+  resultCsminiGameChange.hasUuid = YES;
+  resultCsminiGameChange.uuid = value;
   return self;
 }
 - (CSMiniGameChangeBuilder*) clearUuid {
-  result.hasUuid = NO;
-  result.uuid = 0L;
+  resultCsminiGameChange.hasUuid = NO;
+  resultCsminiGameChange.uuid = 0L;
   return self;
 }
 - (PBAppendableArray *)vSeqs {
-  return result.vSeqsArray;
+  return resultCsminiGameChange.vSeqsArray;
 }
 - (SInt32)vSeqsAtIndex:(NSUInteger)index {
-  return [result vSeqsAtIndex:index];
+  return [resultCsminiGameChange vSeqsAtIndex:index];
 }
 - (CSMiniGameChangeBuilder *)addVSeqs:(SInt32)value {
-  if (result.vSeqsArray == nil) {
-    result.vSeqsArray = [PBAppendableArray arrayWithValueType:PBArrayValueTypeInt32];
+  if (resultCsminiGameChange.vSeqsArray == nil) {
+    resultCsminiGameChange.vSeqsArray = [PBAppendableArray arrayWithValueType:PBArrayValueTypeInt32];
   }
-  [result.vSeqsArray addInt32:value];
+  [resultCsminiGameChange.vSeqsArray addInt32:value];
   return self;
 }
 - (CSMiniGameChangeBuilder *)setVSeqsArray:(NSArray *)array {
-  result.vSeqsArray = [PBAppendableArray arrayWithArray:array valueType:PBArrayValueTypeInt32];
+  resultCsminiGameChange.vSeqsArray = [PBAppendableArray arrayWithArray:array valueType:PBArrayValueTypeInt32];
   return self;
 }
 - (CSMiniGameChangeBuilder *)setVSeqsValues:(const SInt32 *)values count:(NSUInteger)count {
-  result.vSeqsArray = [PBAppendableArray arrayWithValues:values count:count valueType:PBArrayValueTypeInt32];
+  resultCsminiGameChange.vSeqsArray = [PBAppendableArray arrayWithValues:values count:count valueType:PBArrayValueTypeInt32];
   return self;
 }
 - (CSMiniGameChangeBuilder *)clearVSeqs {
-  result.vSeqsArray = nil;
+  resultCsminiGameChange.vSeqsArray = nil;
   return self;
 }
 @end
@@ -1981,27 +2117,27 @@ static CSMiniGameChange* defaultCSMiniGameChangeInstance = nil;
 - (BOOL) hasEErrorCode {
   return !!hasEErrorCode_;
 }
-- (void) setHasEErrorCode:(BOOL) value_ {
-  hasEErrorCode_ = !!value_;
+- (void) setHasEErrorCode:(BOOL) _value_ {
+  hasEErrorCode_ = !!_value_;
 }
 @synthesize eErrorCode;
 - (BOOL) hasIPoolCoin {
   return !!hasIPoolCoin_;
 }
-- (void) setHasIPoolCoin:(BOOL) value_ {
-  hasIPoolCoin_ = !!value_;
+- (void) setHasIPoolCoin:(BOOL) _value_ {
+  hasIPoolCoin_ = !!_value_;
 }
 @synthesize iPoolCoin;
 - (BOOL) hasEPattern {
   return !!hasEPattern_;
 }
-- (void) setHasEPattern:(BOOL) value_ {
-  hasEPattern_ = !!value_;
+- (void) setHasEPattern:(BOOL) _value_ {
+  hasEPattern_ = !!_value_;
 }
 @synthesize ePattern;
 @synthesize vCardsArray;
 @dynamic vCards;
-- (id) init {
+- (instancetype) init {
   if ((self = [super init])) {
     self.eErrorCode = ERROR_CODE_TYPEErrorCodeTypeSuccess;
     self.iPoolCoin = 0;
@@ -2015,10 +2151,10 @@ static SCMiniGameChangeRsp* defaultSCMiniGameChangeRspInstance = nil;
     defaultSCMiniGameChangeRspInstance = [[SCMiniGameChangeRsp alloc] init];
   }
 }
-+ (SCMiniGameChangeRsp*) defaultInstance {
++ (instancetype) defaultInstance {
   return defaultSCMiniGameChangeRspInstance;
 }
-- (SCMiniGameChangeRsp*) defaultInstance {
+- (instancetype) defaultInstance {
   return defaultSCMiniGameChangeRspInstance;
 }
 - (PBArray *)vCards {
@@ -2114,18 +2250,36 @@ static SCMiniGameChangeRsp* defaultSCMiniGameChangeRspInstance = nil;
 }
 - (void) writeDescriptionTo:(NSMutableString*) output withIndent:(NSString*) indent {
   if (self.hasEErrorCode) {
-    [output appendFormat:@"%@%@: %d\n", indent, @"eErrorCode", self.eErrorCode];
+    [output appendFormat:@"%@%@: %@\n", indent, @"eErrorCode", NSStringFromERROR_CODE_TYPE(self.eErrorCode)];
   }
   if (self.hasIPoolCoin) {
     [output appendFormat:@"%@%@: %@\n", indent, @"iPoolCoin", [NSNumber numberWithInteger:self.iPoolCoin]];
   }
   if (self.hasEPattern) {
-    [output appendFormat:@"%@%@: %d\n", indent, @"ePattern", self.ePattern];
+    [output appendFormat:@"%@%@: %@\n", indent, @"ePattern", NSStringFromPATTERNS_TYPE(self.ePattern)];
   }
   [self.vCardsArray enumerateObjectsUsingBlock:^(id obj, NSUInteger idx, BOOL *stop) {
     [output appendFormat:@"%@%@: %@\n", indent, @"vCards", obj];
   }];
   [self.unknownFields writeDescriptionTo:output withIndent:indent];
+}
+- (void) storeInDictionary:(NSMutableDictionary *)dictionary {
+  if (self.hasEErrorCode) {
+    [dictionary setObject: @(self.eErrorCode) forKey: @"eErrorCode"];
+  }
+  if (self.hasIPoolCoin) {
+    [dictionary setObject: [NSNumber numberWithInteger:self.iPoolCoin] forKey: @"iPoolCoin"];
+  }
+  if (self.hasEPattern) {
+    [dictionary setObject: @(self.ePattern) forKey: @"ePattern"];
+  }
+  NSMutableArray * vCardsArrayArray = [NSMutableArray new];
+  NSUInteger vCardsArrayCount=self.vCardsArray.count;
+  for(int i=0;i<vCardsArrayCount;i++){
+    [vCardsArrayArray addObject: @([self.vCardsArray int32AtIndex:i])];
+  }
+  [dictionary setObject: vCardsArrayArray forKey: @"vCards"];
+  [self.unknownFields storeInDictionary:dictionary];
 }
 - (BOOL) isEqual:(id)other {
   if (other == self) {
@@ -2156,7 +2310,7 @@ static SCMiniGameChangeRsp* defaultSCMiniGameChangeRspInstance = nil;
   if (self.hasEPattern) {
     hashCode = hashCode * 31 + self.ePattern;
   }
-  [self.vCardsArray enumerateObjectsUsingBlock:^(id obj, NSUInteger idx, BOOL *stop) {
+  [self.vCardsArray enumerateObjectsUsingBlock:^(NSNumber *obj, NSUInteger idx, BOOL *stop) {
     hashCode = hashCode * 31 + [obj longValue];
   }];
   hashCode = hashCode * 31 + [self.unknownFields hash];
@@ -2165,26 +2319,26 @@ static SCMiniGameChangeRsp* defaultSCMiniGameChangeRspInstance = nil;
 @end
 
 @interface SCMiniGameChangeRspBuilder()
-@property (strong) SCMiniGameChangeRsp* result;
+@property (strong) SCMiniGameChangeRsp* resultScminiGameChangeRsp;
 @end
 
 @implementation SCMiniGameChangeRspBuilder
-@synthesize result;
-- (id) init {
+@synthesize resultScminiGameChangeRsp;
+- (instancetype) init {
   if ((self = [super init])) {
-    self.result = [[SCMiniGameChangeRsp alloc] init];
+    self.resultScminiGameChangeRsp = [[SCMiniGameChangeRsp alloc] init];
   }
   return self;
 }
 - (PBGeneratedMessage*) internalGetResult {
-  return result;
+  return resultScminiGameChangeRsp;
 }
 - (SCMiniGameChangeRspBuilder*) clear {
-  self.result = [[SCMiniGameChangeRsp alloc] init];
+  self.resultScminiGameChangeRsp = [[SCMiniGameChangeRsp alloc] init];
   return self;
 }
 - (SCMiniGameChangeRspBuilder*) clone {
-  return [SCMiniGameChangeRsp builderWithPrototype:result];
+  return [SCMiniGameChangeRsp builderWithPrototype:resultScminiGameChangeRsp];
 }
 - (SCMiniGameChangeRsp*) defaultInstance {
   return [SCMiniGameChangeRsp defaultInstance];
@@ -2194,8 +2348,8 @@ static SCMiniGameChangeRsp* defaultSCMiniGameChangeRspInstance = nil;
   return [self buildPartial];
 }
 - (SCMiniGameChangeRsp*) buildPartial {
-  SCMiniGameChangeRsp* returnMe = result;
-  self.result = nil;
+  SCMiniGameChangeRsp* returnMe = resultScminiGameChangeRsp;
+  self.resultScminiGameChangeRsp = nil;
   return returnMe;
 }
 - (SCMiniGameChangeRspBuilder*) mergeFrom:(SCMiniGameChangeRsp*) other {
@@ -2212,10 +2366,10 @@ static SCMiniGameChangeRsp* defaultSCMiniGameChangeRspInstance = nil;
     [self setEPattern:other.ePattern];
   }
   if (other.vCardsArray.count > 0) {
-    if (result.vCardsArray == nil) {
-      result.vCardsArray = [other.vCardsArray copy];
+    if (resultScminiGameChangeRsp.vCardsArray == nil) {
+      resultScminiGameChangeRsp.vCardsArray = [other.vCardsArray copy];
     } else {
-      [result.vCardsArray appendArray:other.vCardsArray];
+      [resultScminiGameChangeRsp.vCardsArray appendArray:other.vCardsArray];
     }
   }
   [self mergeUnknownFields:other.unknownFields];
@@ -2269,76 +2423,76 @@ static SCMiniGameChangeRsp* defaultSCMiniGameChangeRspInstance = nil;
   }
 }
 - (BOOL) hasEErrorCode {
-  return result.hasEErrorCode;
+  return resultScminiGameChangeRsp.hasEErrorCode;
 }
 - (ERROR_CODE_TYPE) eErrorCode {
-  return result.eErrorCode;
+  return resultScminiGameChangeRsp.eErrorCode;
 }
 - (SCMiniGameChangeRspBuilder*) setEErrorCode:(ERROR_CODE_TYPE) value {
-  result.hasEErrorCode = YES;
-  result.eErrorCode = value;
+  resultScminiGameChangeRsp.hasEErrorCode = YES;
+  resultScminiGameChangeRsp.eErrorCode = value;
   return self;
 }
 - (SCMiniGameChangeRspBuilder*) clearEErrorCode {
-  result.hasEErrorCode = NO;
-  result.eErrorCode = ERROR_CODE_TYPEErrorCodeTypeSuccess;
+  resultScminiGameChangeRsp.hasEErrorCode = NO;
+  resultScminiGameChangeRsp.eErrorCode = ERROR_CODE_TYPEErrorCodeTypeSuccess;
   return self;
 }
 - (BOOL) hasIPoolCoin {
-  return result.hasIPoolCoin;
+  return resultScminiGameChangeRsp.hasIPoolCoin;
 }
 - (SInt32) iPoolCoin {
-  return result.iPoolCoin;
+  return resultScminiGameChangeRsp.iPoolCoin;
 }
 - (SCMiniGameChangeRspBuilder*) setIPoolCoin:(SInt32) value {
-  result.hasIPoolCoin = YES;
-  result.iPoolCoin = value;
+  resultScminiGameChangeRsp.hasIPoolCoin = YES;
+  resultScminiGameChangeRsp.iPoolCoin = value;
   return self;
 }
 - (SCMiniGameChangeRspBuilder*) clearIPoolCoin {
-  result.hasIPoolCoin = NO;
-  result.iPoolCoin = 0;
+  resultScminiGameChangeRsp.hasIPoolCoin = NO;
+  resultScminiGameChangeRsp.iPoolCoin = 0;
   return self;
 }
 - (BOOL) hasEPattern {
-  return result.hasEPattern;
+  return resultScminiGameChangeRsp.hasEPattern;
 }
 - (PATTERNS_TYPE) ePattern {
-  return result.ePattern;
+  return resultScminiGameChangeRsp.ePattern;
 }
 - (SCMiniGameChangeRspBuilder*) setEPattern:(PATTERNS_TYPE) value {
-  result.hasEPattern = YES;
-  result.ePattern = value;
+  resultScminiGameChangeRsp.hasEPattern = YES;
+  resultScminiGameChangeRsp.ePattern = value;
   return self;
 }
 - (SCMiniGameChangeRspBuilder*) clearEPattern {
-  result.hasEPattern = NO;
-  result.ePattern = PATTERNS_TYPENone;
+  resultScminiGameChangeRsp.hasEPattern = NO;
+  resultScminiGameChangeRsp.ePattern = PATTERNS_TYPENone;
   return self;
 }
 - (PBAppendableArray *)vCards {
-  return result.vCardsArray;
+  return resultScminiGameChangeRsp.vCardsArray;
 }
 - (SInt32)vCardsAtIndex:(NSUInteger)index {
-  return [result vCardsAtIndex:index];
+  return [resultScminiGameChangeRsp vCardsAtIndex:index];
 }
 - (SCMiniGameChangeRspBuilder *)addVCards:(SInt32)value {
-  if (result.vCardsArray == nil) {
-    result.vCardsArray = [PBAppendableArray arrayWithValueType:PBArrayValueTypeInt32];
+  if (resultScminiGameChangeRsp.vCardsArray == nil) {
+    resultScminiGameChangeRsp.vCardsArray = [PBAppendableArray arrayWithValueType:PBArrayValueTypeInt32];
   }
-  [result.vCardsArray addInt32:value];
+  [resultScminiGameChangeRsp.vCardsArray addInt32:value];
   return self;
 }
 - (SCMiniGameChangeRspBuilder *)setVCardsArray:(NSArray *)array {
-  result.vCardsArray = [PBAppendableArray arrayWithArray:array valueType:PBArrayValueTypeInt32];
+  resultScminiGameChangeRsp.vCardsArray = [PBAppendableArray arrayWithArray:array valueType:PBArrayValueTypeInt32];
   return self;
 }
 - (SCMiniGameChangeRspBuilder *)setVCardsValues:(const SInt32 *)values count:(NSUInteger)count {
-  result.vCardsArray = [PBAppendableArray arrayWithValues:values count:count valueType:PBArrayValueTypeInt32];
+  resultScminiGameChangeRsp.vCardsArray = [PBAppendableArray arrayWithValues:values count:count valueType:PBArrayValueTypeInt32];
   return self;
 }
 - (SCMiniGameChangeRspBuilder *)clearVCards {
-  result.vCardsArray = nil;
+  resultScminiGameChangeRsp.vCardsArray = nil;
   return self;
 }
 @end
@@ -2352,11 +2506,11 @@ static SCMiniGameChangeRsp* defaultSCMiniGameChangeRspInstance = nil;
 - (BOOL) hasUuid {
   return !!hasUuid_;
 }
-- (void) setHasUuid:(BOOL) value_ {
-  hasUuid_ = !!value_;
+- (void) setHasUuid:(BOOL) _value_ {
+  hasUuid_ = !!_value_;
 }
 @synthesize uuid;
-- (id) init {
+- (instancetype) init {
   if ((self = [super init])) {
     self.uuid = 0L;
   }
@@ -2368,10 +2522,10 @@ static CSMiniGameDouble* defaultCSMiniGameDoubleInstance = nil;
     defaultCSMiniGameDoubleInstance = [[CSMiniGameDouble alloc] init];
   }
 }
-+ (CSMiniGameDouble*) defaultInstance {
++ (instancetype) defaultInstance {
   return defaultCSMiniGameDoubleInstance;
 }
-- (CSMiniGameDouble*) defaultInstance {
+- (instancetype) defaultInstance {
   return defaultCSMiniGameDoubleInstance;
 }
 - (BOOL) isInitialized {
@@ -2436,6 +2590,12 @@ static CSMiniGameDouble* defaultCSMiniGameDoubleInstance = nil;
   }
   [self.unknownFields writeDescriptionTo:output withIndent:indent];
 }
+- (void) storeInDictionary:(NSMutableDictionary *)dictionary {
+  if (self.hasUuid) {
+    [dictionary setObject: [NSNumber numberWithLongLong:self.uuid] forKey: @"uuid"];
+  }
+  [self.unknownFields storeInDictionary:dictionary];
+}
 - (BOOL) isEqual:(id)other {
   if (other == self) {
     return YES;
@@ -2460,26 +2620,26 @@ static CSMiniGameDouble* defaultCSMiniGameDoubleInstance = nil;
 @end
 
 @interface CSMiniGameDoubleBuilder()
-@property (strong) CSMiniGameDouble* result;
+@property (strong) CSMiniGameDouble* resultCsminiGameDouble;
 @end
 
 @implementation CSMiniGameDoubleBuilder
-@synthesize result;
-- (id) init {
+@synthesize resultCsminiGameDouble;
+- (instancetype) init {
   if ((self = [super init])) {
-    self.result = [[CSMiniGameDouble alloc] init];
+    self.resultCsminiGameDouble = [[CSMiniGameDouble alloc] init];
   }
   return self;
 }
 - (PBGeneratedMessage*) internalGetResult {
-  return result;
+  return resultCsminiGameDouble;
 }
 - (CSMiniGameDoubleBuilder*) clear {
-  self.result = [[CSMiniGameDouble alloc] init];
+  self.resultCsminiGameDouble = [[CSMiniGameDouble alloc] init];
   return self;
 }
 - (CSMiniGameDoubleBuilder*) clone {
-  return [CSMiniGameDouble builderWithPrototype:result];
+  return [CSMiniGameDouble builderWithPrototype:resultCsminiGameDouble];
 }
 - (CSMiniGameDouble*) defaultInstance {
   return [CSMiniGameDouble defaultInstance];
@@ -2489,8 +2649,8 @@ static CSMiniGameDouble* defaultCSMiniGameDoubleInstance = nil;
   return [self buildPartial];
 }
 - (CSMiniGameDouble*) buildPartial {
-  CSMiniGameDouble* returnMe = result;
-  self.result = nil;
+  CSMiniGameDouble* returnMe = resultCsminiGameDouble;
+  self.resultCsminiGameDouble = nil;
   return returnMe;
 }
 - (CSMiniGameDoubleBuilder*) mergeFrom:(CSMiniGameDouble*) other {
@@ -2529,19 +2689,19 @@ static CSMiniGameDouble* defaultCSMiniGameDoubleInstance = nil;
   }
 }
 - (BOOL) hasUuid {
-  return result.hasUuid;
+  return resultCsminiGameDouble.hasUuid;
 }
 - (SInt64) uuid {
-  return result.uuid;
+  return resultCsminiGameDouble.uuid;
 }
 - (CSMiniGameDoubleBuilder*) setUuid:(SInt64) value {
-  result.hasUuid = YES;
-  result.uuid = value;
+  resultCsminiGameDouble.hasUuid = YES;
+  resultCsminiGameDouble.uuid = value;
   return self;
 }
 - (CSMiniGameDoubleBuilder*) clearUuid {
-  result.hasUuid = NO;
-  result.uuid = 0L;
+  resultCsminiGameDouble.hasUuid = NO;
+  resultCsminiGameDouble.uuid = 0L;
   return self;
 }
 @end
@@ -2556,18 +2716,18 @@ static CSMiniGameDouble* defaultCSMiniGameDoubleInstance = nil;
 - (BOOL) hasEErrorCode {
   return !!hasEErrorCode_;
 }
-- (void) setHasEErrorCode:(BOOL) value_ {
-  hasEErrorCode_ = !!value_;
+- (void) setHasEErrorCode:(BOOL) _value_ {
+  hasEErrorCode_ = !!_value_;
 }
 @synthesize eErrorCode;
 - (BOOL) hasICard {
   return !!hasICard_;
 }
-- (void) setHasICard:(BOOL) value_ {
-  hasICard_ = !!value_;
+- (void) setHasICard:(BOOL) _value_ {
+  hasICard_ = !!_value_;
 }
 @synthesize iCard;
-- (id) init {
+- (instancetype) init {
   if ((self = [super init])) {
     self.eErrorCode = ERROR_CODE_TYPEErrorCodeTypeSuccess;
     self.iCard = 0;
@@ -2580,10 +2740,10 @@ static SCMiniGameDoubleRsp* defaultSCMiniGameDoubleRspInstance = nil;
     defaultSCMiniGameDoubleRspInstance = [[SCMiniGameDoubleRsp alloc] init];
   }
 }
-+ (SCMiniGameDoubleRsp*) defaultInstance {
++ (instancetype) defaultInstance {
   return defaultSCMiniGameDoubleRspInstance;
 }
-- (SCMiniGameDoubleRsp*) defaultInstance {
+- (instancetype) defaultInstance {
   return defaultSCMiniGameDoubleRspInstance;
 }
 - (BOOL) isInitialized {
@@ -2650,12 +2810,21 @@ static SCMiniGameDoubleRsp* defaultSCMiniGameDoubleRspInstance = nil;
 }
 - (void) writeDescriptionTo:(NSMutableString*) output withIndent:(NSString*) indent {
   if (self.hasEErrorCode) {
-    [output appendFormat:@"%@%@: %d\n", indent, @"eErrorCode", self.eErrorCode];
+    [output appendFormat:@"%@%@: %@\n", indent, @"eErrorCode", NSStringFromERROR_CODE_TYPE(self.eErrorCode)];
   }
   if (self.hasICard) {
     [output appendFormat:@"%@%@: %@\n", indent, @"iCard", [NSNumber numberWithInteger:self.iCard]];
   }
   [self.unknownFields writeDescriptionTo:output withIndent:indent];
+}
+- (void) storeInDictionary:(NSMutableDictionary *)dictionary {
+  if (self.hasEErrorCode) {
+    [dictionary setObject: @(self.eErrorCode) forKey: @"eErrorCode"];
+  }
+  if (self.hasICard) {
+    [dictionary setObject: [NSNumber numberWithInteger:self.iCard] forKey: @"iCard"];
+  }
+  [self.unknownFields storeInDictionary:dictionary];
 }
 - (BOOL) isEqual:(id)other {
   if (other == self) {
@@ -2686,26 +2855,26 @@ static SCMiniGameDoubleRsp* defaultSCMiniGameDoubleRspInstance = nil;
 @end
 
 @interface SCMiniGameDoubleRspBuilder()
-@property (strong) SCMiniGameDoubleRsp* result;
+@property (strong) SCMiniGameDoubleRsp* resultScminiGameDoubleRsp;
 @end
 
 @implementation SCMiniGameDoubleRspBuilder
-@synthesize result;
-- (id) init {
+@synthesize resultScminiGameDoubleRsp;
+- (instancetype) init {
   if ((self = [super init])) {
-    self.result = [[SCMiniGameDoubleRsp alloc] init];
+    self.resultScminiGameDoubleRsp = [[SCMiniGameDoubleRsp alloc] init];
   }
   return self;
 }
 - (PBGeneratedMessage*) internalGetResult {
-  return result;
+  return resultScminiGameDoubleRsp;
 }
 - (SCMiniGameDoubleRspBuilder*) clear {
-  self.result = [[SCMiniGameDoubleRsp alloc] init];
+  self.resultScminiGameDoubleRsp = [[SCMiniGameDoubleRsp alloc] init];
   return self;
 }
 - (SCMiniGameDoubleRspBuilder*) clone {
-  return [SCMiniGameDoubleRsp builderWithPrototype:result];
+  return [SCMiniGameDoubleRsp builderWithPrototype:resultScminiGameDoubleRsp];
 }
 - (SCMiniGameDoubleRsp*) defaultInstance {
   return [SCMiniGameDoubleRsp defaultInstance];
@@ -2715,8 +2884,8 @@ static SCMiniGameDoubleRsp* defaultSCMiniGameDoubleRspInstance = nil;
   return [self buildPartial];
 }
 - (SCMiniGameDoubleRsp*) buildPartial {
-  SCMiniGameDoubleRsp* returnMe = result;
-  self.result = nil;
+  SCMiniGameDoubleRsp* returnMe = resultScminiGameDoubleRsp;
+  self.resultScminiGameDoubleRsp = nil;
   return returnMe;
 }
 - (SCMiniGameDoubleRspBuilder*) mergeFrom:(SCMiniGameDoubleRsp*) other {
@@ -2767,35 +2936,35 @@ static SCMiniGameDoubleRsp* defaultSCMiniGameDoubleRspInstance = nil;
   }
 }
 - (BOOL) hasEErrorCode {
-  return result.hasEErrorCode;
+  return resultScminiGameDoubleRsp.hasEErrorCode;
 }
 - (ERROR_CODE_TYPE) eErrorCode {
-  return result.eErrorCode;
+  return resultScminiGameDoubleRsp.eErrorCode;
 }
 - (SCMiniGameDoubleRspBuilder*) setEErrorCode:(ERROR_CODE_TYPE) value {
-  result.hasEErrorCode = YES;
-  result.eErrorCode = value;
+  resultScminiGameDoubleRsp.hasEErrorCode = YES;
+  resultScminiGameDoubleRsp.eErrorCode = value;
   return self;
 }
 - (SCMiniGameDoubleRspBuilder*) clearEErrorCode {
-  result.hasEErrorCode = NO;
-  result.eErrorCode = ERROR_CODE_TYPEErrorCodeTypeSuccess;
+  resultScminiGameDoubleRsp.hasEErrorCode = NO;
+  resultScminiGameDoubleRsp.eErrorCode = ERROR_CODE_TYPEErrorCodeTypeSuccess;
   return self;
 }
 - (BOOL) hasICard {
-  return result.hasICard;
+  return resultScminiGameDoubleRsp.hasICard;
 }
 - (SInt32) iCard {
-  return result.iCard;
+  return resultScminiGameDoubleRsp.iCard;
 }
 - (SCMiniGameDoubleRspBuilder*) setICard:(SInt32) value {
-  result.hasICard = YES;
-  result.iCard = value;
+  resultScminiGameDoubleRsp.hasICard = YES;
+  resultScminiGameDoubleRsp.iCard = value;
   return self;
 }
 - (SCMiniGameDoubleRspBuilder*) clearICard {
-  result.hasICard = NO;
-  result.iCard = 0;
+  resultScminiGameDoubleRsp.hasICard = NO;
+  resultScminiGameDoubleRsp.iCard = 0;
   return self;
 }
 @end
@@ -2810,18 +2979,18 @@ static SCMiniGameDoubleRsp* defaultSCMiniGameDoubleRspInstance = nil;
 - (BOOL) hasUuid {
   return !!hasUuid_;
 }
-- (void) setHasUuid:(BOOL) value_ {
-  hasUuid_ = !!value_;
+- (void) setHasUuid:(BOOL) _value_ {
+  hasUuid_ = !!_value_;
 }
 @synthesize uuid;
 - (BOOL) hasISeq {
   return !!hasISeq_;
 }
-- (void) setHasISeq:(BOOL) value_ {
-  hasISeq_ = !!value_;
+- (void) setHasISeq:(BOOL) _value_ {
+  hasISeq_ = !!_value_;
 }
 @synthesize iSeq;
-- (id) init {
+- (instancetype) init {
   if ((self = [super init])) {
     self.uuid = 0L;
     self.iSeq = 0;
@@ -2834,10 +3003,10 @@ static CSMiniGameCheck* defaultCSMiniGameCheckInstance = nil;
     defaultCSMiniGameCheckInstance = [[CSMiniGameCheck alloc] init];
   }
 }
-+ (CSMiniGameCheck*) defaultInstance {
++ (instancetype) defaultInstance {
   return defaultCSMiniGameCheckInstance;
 }
-- (CSMiniGameCheck*) defaultInstance {
+- (instancetype) defaultInstance {
   return defaultCSMiniGameCheckInstance;
 }
 - (BOOL) isInitialized {
@@ -2914,6 +3083,15 @@ static CSMiniGameCheck* defaultCSMiniGameCheckInstance = nil;
   }
   [self.unknownFields writeDescriptionTo:output withIndent:indent];
 }
+- (void) storeInDictionary:(NSMutableDictionary *)dictionary {
+  if (self.hasUuid) {
+    [dictionary setObject: [NSNumber numberWithLongLong:self.uuid] forKey: @"uuid"];
+  }
+  if (self.hasISeq) {
+    [dictionary setObject: [NSNumber numberWithInteger:self.iSeq] forKey: @"iSeq"];
+  }
+  [self.unknownFields storeInDictionary:dictionary];
+}
 - (BOOL) isEqual:(id)other {
   if (other == self) {
     return YES;
@@ -2943,26 +3121,26 @@ static CSMiniGameCheck* defaultCSMiniGameCheckInstance = nil;
 @end
 
 @interface CSMiniGameCheckBuilder()
-@property (strong) CSMiniGameCheck* result;
+@property (strong) CSMiniGameCheck* resultCsminiGameCheck;
 @end
 
 @implementation CSMiniGameCheckBuilder
-@synthesize result;
-- (id) init {
+@synthesize resultCsminiGameCheck;
+- (instancetype) init {
   if ((self = [super init])) {
-    self.result = [[CSMiniGameCheck alloc] init];
+    self.resultCsminiGameCheck = [[CSMiniGameCheck alloc] init];
   }
   return self;
 }
 - (PBGeneratedMessage*) internalGetResult {
-  return result;
+  return resultCsminiGameCheck;
 }
 - (CSMiniGameCheckBuilder*) clear {
-  self.result = [[CSMiniGameCheck alloc] init];
+  self.resultCsminiGameCheck = [[CSMiniGameCheck alloc] init];
   return self;
 }
 - (CSMiniGameCheckBuilder*) clone {
-  return [CSMiniGameCheck builderWithPrototype:result];
+  return [CSMiniGameCheck builderWithPrototype:resultCsminiGameCheck];
 }
 - (CSMiniGameCheck*) defaultInstance {
   return [CSMiniGameCheck defaultInstance];
@@ -2972,8 +3150,8 @@ static CSMiniGameCheck* defaultCSMiniGameCheckInstance = nil;
   return [self buildPartial];
 }
 - (CSMiniGameCheck*) buildPartial {
-  CSMiniGameCheck* returnMe = result;
-  self.result = nil;
+  CSMiniGameCheck* returnMe = resultCsminiGameCheck;
+  self.resultCsminiGameCheck = nil;
   return returnMe;
 }
 - (CSMiniGameCheckBuilder*) mergeFrom:(CSMiniGameCheck*) other {
@@ -3019,35 +3197,35 @@ static CSMiniGameCheck* defaultCSMiniGameCheckInstance = nil;
   }
 }
 - (BOOL) hasUuid {
-  return result.hasUuid;
+  return resultCsminiGameCheck.hasUuid;
 }
 - (SInt64) uuid {
-  return result.uuid;
+  return resultCsminiGameCheck.uuid;
 }
 - (CSMiniGameCheckBuilder*) setUuid:(SInt64) value {
-  result.hasUuid = YES;
-  result.uuid = value;
+  resultCsminiGameCheck.hasUuid = YES;
+  resultCsminiGameCheck.uuid = value;
   return self;
 }
 - (CSMiniGameCheckBuilder*) clearUuid {
-  result.hasUuid = NO;
-  result.uuid = 0L;
+  resultCsminiGameCheck.hasUuid = NO;
+  resultCsminiGameCheck.uuid = 0L;
   return self;
 }
 - (BOOL) hasISeq {
-  return result.hasISeq;
+  return resultCsminiGameCheck.hasISeq;
 }
 - (SInt32) iSeq {
-  return result.iSeq;
+  return resultCsminiGameCheck.iSeq;
 }
 - (CSMiniGameCheckBuilder*) setISeq:(SInt32) value {
-  result.hasISeq = YES;
-  result.iSeq = value;
+  resultCsminiGameCheck.hasISeq = YES;
+  resultCsminiGameCheck.iSeq = value;
   return self;
 }
 - (CSMiniGameCheckBuilder*) clearISeq {
-  result.hasISeq = NO;
-  result.iSeq = 0;
+  resultCsminiGameCheck.hasISeq = NO;
+  resultCsminiGameCheck.iSeq = 0;
   return self;
 }
 @end
@@ -3064,27 +3242,27 @@ static CSMiniGameCheck* defaultCSMiniGameCheckInstance = nil;
 - (BOOL) hasEErrorCode {
   return !!hasEErrorCode_;
 }
-- (void) setHasEErrorCode:(BOOL) value_ {
-  hasEErrorCode_ = !!value_;
+- (void) setHasEErrorCode:(BOOL) _value_ {
+  hasEErrorCode_ = !!_value_;
 }
 @synthesize eErrorCode;
 - (BOOL) hasEResult {
   return !!hasEResult_;
 }
-- (void) setHasEResult:(BOOL) value_ {
-  hasEResult_ = !!value_;
+- (void) setHasEResult:(BOOL) _value_ {
+  hasEResult_ = !!_value_;
 }
 @synthesize eResult;
 - (BOOL) hasIPoolCoin {
   return !!hasIPoolCoin_;
 }
-- (void) setHasIPoolCoin:(BOOL) value_ {
-  hasIPoolCoin_ = !!value_;
+- (void) setHasIPoolCoin:(BOOL) _value_ {
+  hasIPoolCoin_ = !!_value_;
 }
 @synthesize iPoolCoin;
 @synthesize vCardsArray;
 @dynamic vCards;
-- (id) init {
+- (instancetype) init {
   if ((self = [super init])) {
     self.eErrorCode = ERROR_CODE_TYPEErrorCodeTypeSuccess;
     self.eResult = CHECK_RESULTResultLost;
@@ -3098,10 +3276,10 @@ static SCMiniGameCheckRsp* defaultSCMiniGameCheckRspInstance = nil;
     defaultSCMiniGameCheckRspInstance = [[SCMiniGameCheckRsp alloc] init];
   }
 }
-+ (SCMiniGameCheckRsp*) defaultInstance {
++ (instancetype) defaultInstance {
   return defaultSCMiniGameCheckRspInstance;
 }
-- (SCMiniGameCheckRsp*) defaultInstance {
+- (instancetype) defaultInstance {
   return defaultSCMiniGameCheckRspInstance;
 }
 - (PBArray *)vCards {
@@ -3197,10 +3375,10 @@ static SCMiniGameCheckRsp* defaultSCMiniGameCheckRspInstance = nil;
 }
 - (void) writeDescriptionTo:(NSMutableString*) output withIndent:(NSString*) indent {
   if (self.hasEErrorCode) {
-    [output appendFormat:@"%@%@: %d\n", indent, @"eErrorCode", self.eErrorCode];
+    [output appendFormat:@"%@%@: %@\n", indent, @"eErrorCode", NSStringFromERROR_CODE_TYPE(self.eErrorCode)];
   }
   if (self.hasEResult) {
-    [output appendFormat:@"%@%@: %d\n", indent, @"eResult", self.eResult];
+    [output appendFormat:@"%@%@: %@\n", indent, @"eResult", NSStringFromCHECK_RESULT(self.eResult)];
   }
   if (self.hasIPoolCoin) {
     [output appendFormat:@"%@%@: %@\n", indent, @"iPoolCoin", [NSNumber numberWithInteger:self.iPoolCoin]];
@@ -3209,6 +3387,24 @@ static SCMiniGameCheckRsp* defaultSCMiniGameCheckRspInstance = nil;
     [output appendFormat:@"%@%@: %@\n", indent, @"vCards", obj];
   }];
   [self.unknownFields writeDescriptionTo:output withIndent:indent];
+}
+- (void) storeInDictionary:(NSMutableDictionary *)dictionary {
+  if (self.hasEErrorCode) {
+    [dictionary setObject: @(self.eErrorCode) forKey: @"eErrorCode"];
+  }
+  if (self.hasEResult) {
+    [dictionary setObject: @(self.eResult) forKey: @"eResult"];
+  }
+  if (self.hasIPoolCoin) {
+    [dictionary setObject: [NSNumber numberWithInteger:self.iPoolCoin] forKey: @"iPoolCoin"];
+  }
+  NSMutableArray * vCardsArrayArray = [NSMutableArray new];
+  NSUInteger vCardsArrayCount=self.vCardsArray.count;
+  for(int i=0;i<vCardsArrayCount;i++){
+    [vCardsArrayArray addObject: @([self.vCardsArray int32AtIndex:i])];
+  }
+  [dictionary setObject: vCardsArrayArray forKey: @"vCards"];
+  [self.unknownFields storeInDictionary:dictionary];
 }
 - (BOOL) isEqual:(id)other {
   if (other == self) {
@@ -3239,7 +3435,7 @@ static SCMiniGameCheckRsp* defaultSCMiniGameCheckRspInstance = nil;
   if (self.hasIPoolCoin) {
     hashCode = hashCode * 31 + [[NSNumber numberWithInteger:self.iPoolCoin] hash];
   }
-  [self.vCardsArray enumerateObjectsUsingBlock:^(id obj, NSUInteger idx, BOOL *stop) {
+  [self.vCardsArray enumerateObjectsUsingBlock:^(NSNumber *obj, NSUInteger idx, BOOL *stop) {
     hashCode = hashCode * 31 + [obj longValue];
   }];
   hashCode = hashCode * 31 + [self.unknownFields hash];
@@ -3248,26 +3444,26 @@ static SCMiniGameCheckRsp* defaultSCMiniGameCheckRspInstance = nil;
 @end
 
 @interface SCMiniGameCheckRspBuilder()
-@property (strong) SCMiniGameCheckRsp* result;
+@property (strong) SCMiniGameCheckRsp* resultScminiGameCheckRsp;
 @end
 
 @implementation SCMiniGameCheckRspBuilder
-@synthesize result;
-- (id) init {
+@synthesize resultScminiGameCheckRsp;
+- (instancetype) init {
   if ((self = [super init])) {
-    self.result = [[SCMiniGameCheckRsp alloc] init];
+    self.resultScminiGameCheckRsp = [[SCMiniGameCheckRsp alloc] init];
   }
   return self;
 }
 - (PBGeneratedMessage*) internalGetResult {
-  return result;
+  return resultScminiGameCheckRsp;
 }
 - (SCMiniGameCheckRspBuilder*) clear {
-  self.result = [[SCMiniGameCheckRsp alloc] init];
+  self.resultScminiGameCheckRsp = [[SCMiniGameCheckRsp alloc] init];
   return self;
 }
 - (SCMiniGameCheckRspBuilder*) clone {
-  return [SCMiniGameCheckRsp builderWithPrototype:result];
+  return [SCMiniGameCheckRsp builderWithPrototype:resultScminiGameCheckRsp];
 }
 - (SCMiniGameCheckRsp*) defaultInstance {
   return [SCMiniGameCheckRsp defaultInstance];
@@ -3277,8 +3473,8 @@ static SCMiniGameCheckRsp* defaultSCMiniGameCheckRspInstance = nil;
   return [self buildPartial];
 }
 - (SCMiniGameCheckRsp*) buildPartial {
-  SCMiniGameCheckRsp* returnMe = result;
-  self.result = nil;
+  SCMiniGameCheckRsp* returnMe = resultScminiGameCheckRsp;
+  self.resultScminiGameCheckRsp = nil;
   return returnMe;
 }
 - (SCMiniGameCheckRspBuilder*) mergeFrom:(SCMiniGameCheckRsp*) other {
@@ -3295,10 +3491,10 @@ static SCMiniGameCheckRsp* defaultSCMiniGameCheckRspInstance = nil;
     [self setIPoolCoin:other.iPoolCoin];
   }
   if (other.vCardsArray.count > 0) {
-    if (result.vCardsArray == nil) {
-      result.vCardsArray = [other.vCardsArray copy];
+    if (resultScminiGameCheckRsp.vCardsArray == nil) {
+      resultScminiGameCheckRsp.vCardsArray = [other.vCardsArray copy];
     } else {
-      [result.vCardsArray appendArray:other.vCardsArray];
+      [resultScminiGameCheckRsp.vCardsArray appendArray:other.vCardsArray];
     }
   }
   [self mergeUnknownFields:other.unknownFields];
@@ -3352,76 +3548,76 @@ static SCMiniGameCheckRsp* defaultSCMiniGameCheckRspInstance = nil;
   }
 }
 - (BOOL) hasEErrorCode {
-  return result.hasEErrorCode;
+  return resultScminiGameCheckRsp.hasEErrorCode;
 }
 - (ERROR_CODE_TYPE) eErrorCode {
-  return result.eErrorCode;
+  return resultScminiGameCheckRsp.eErrorCode;
 }
 - (SCMiniGameCheckRspBuilder*) setEErrorCode:(ERROR_CODE_TYPE) value {
-  result.hasEErrorCode = YES;
-  result.eErrorCode = value;
+  resultScminiGameCheckRsp.hasEErrorCode = YES;
+  resultScminiGameCheckRsp.eErrorCode = value;
   return self;
 }
 - (SCMiniGameCheckRspBuilder*) clearEErrorCode {
-  result.hasEErrorCode = NO;
-  result.eErrorCode = ERROR_CODE_TYPEErrorCodeTypeSuccess;
+  resultScminiGameCheckRsp.hasEErrorCode = NO;
+  resultScminiGameCheckRsp.eErrorCode = ERROR_CODE_TYPEErrorCodeTypeSuccess;
   return self;
 }
 - (BOOL) hasEResult {
-  return result.hasEResult;
+  return resultScminiGameCheckRsp.hasEResult;
 }
 - (CHECK_RESULT) eResult {
-  return result.eResult;
+  return resultScminiGameCheckRsp.eResult;
 }
 - (SCMiniGameCheckRspBuilder*) setEResult:(CHECK_RESULT) value {
-  result.hasEResult = YES;
-  result.eResult = value;
+  resultScminiGameCheckRsp.hasEResult = YES;
+  resultScminiGameCheckRsp.eResult = value;
   return self;
 }
 - (SCMiniGameCheckRspBuilder*) clearEResult {
-  result.hasEResult = NO;
-  result.eResult = CHECK_RESULTResultLost;
+  resultScminiGameCheckRsp.hasEResult = NO;
+  resultScminiGameCheckRsp.eResult = CHECK_RESULTResultLost;
   return self;
 }
 - (BOOL) hasIPoolCoin {
-  return result.hasIPoolCoin;
+  return resultScminiGameCheckRsp.hasIPoolCoin;
 }
 - (SInt32) iPoolCoin {
-  return result.iPoolCoin;
+  return resultScminiGameCheckRsp.iPoolCoin;
 }
 - (SCMiniGameCheckRspBuilder*) setIPoolCoin:(SInt32) value {
-  result.hasIPoolCoin = YES;
-  result.iPoolCoin = value;
+  resultScminiGameCheckRsp.hasIPoolCoin = YES;
+  resultScminiGameCheckRsp.iPoolCoin = value;
   return self;
 }
 - (SCMiniGameCheckRspBuilder*) clearIPoolCoin {
-  result.hasIPoolCoin = NO;
-  result.iPoolCoin = 0;
+  resultScminiGameCheckRsp.hasIPoolCoin = NO;
+  resultScminiGameCheckRsp.iPoolCoin = 0;
   return self;
 }
 - (PBAppendableArray *)vCards {
-  return result.vCardsArray;
+  return resultScminiGameCheckRsp.vCardsArray;
 }
 - (SInt32)vCardsAtIndex:(NSUInteger)index {
-  return [result vCardsAtIndex:index];
+  return [resultScminiGameCheckRsp vCardsAtIndex:index];
 }
 - (SCMiniGameCheckRspBuilder *)addVCards:(SInt32)value {
-  if (result.vCardsArray == nil) {
-    result.vCardsArray = [PBAppendableArray arrayWithValueType:PBArrayValueTypeInt32];
+  if (resultScminiGameCheckRsp.vCardsArray == nil) {
+    resultScminiGameCheckRsp.vCardsArray = [PBAppendableArray arrayWithValueType:PBArrayValueTypeInt32];
   }
-  [result.vCardsArray addInt32:value];
+  [resultScminiGameCheckRsp.vCardsArray addInt32:value];
   return self;
 }
 - (SCMiniGameCheckRspBuilder *)setVCardsArray:(NSArray *)array {
-  result.vCardsArray = [PBAppendableArray arrayWithArray:array valueType:PBArrayValueTypeInt32];
+  resultScminiGameCheckRsp.vCardsArray = [PBAppendableArray arrayWithArray:array valueType:PBArrayValueTypeInt32];
   return self;
 }
 - (SCMiniGameCheckRspBuilder *)setVCardsValues:(const SInt32 *)values count:(NSUInteger)count {
-  result.vCardsArray = [PBAppendableArray arrayWithValues:values count:count valueType:PBArrayValueTypeInt32];
+  resultScminiGameCheckRsp.vCardsArray = [PBAppendableArray arrayWithValues:values count:count valueType:PBArrayValueTypeInt32];
   return self;
 }
 - (SCMiniGameCheckRspBuilder *)clearVCards {
-  result.vCardsArray = nil;
+  resultScminiGameCheckRsp.vCardsArray = nil;
   return self;
 }
 @end
@@ -3435,11 +3631,11 @@ static SCMiniGameCheckRsp* defaultSCMiniGameCheckRspInstance = nil;
 - (BOOL) hasUuid {
   return !!hasUuid_;
 }
-- (void) setHasUuid:(BOOL) value_ {
-  hasUuid_ = !!value_;
+- (void) setHasUuid:(BOOL) _value_ {
+  hasUuid_ = !!_value_;
 }
 @synthesize uuid;
-- (id) init {
+- (instancetype) init {
   if ((self = [super init])) {
     self.uuid = 0L;
   }
@@ -3451,10 +3647,10 @@ static CSMiniGameExit* defaultCSMiniGameExitInstance = nil;
     defaultCSMiniGameExitInstance = [[CSMiniGameExit alloc] init];
   }
 }
-+ (CSMiniGameExit*) defaultInstance {
++ (instancetype) defaultInstance {
   return defaultCSMiniGameExitInstance;
 }
-- (CSMiniGameExit*) defaultInstance {
+- (instancetype) defaultInstance {
   return defaultCSMiniGameExitInstance;
 }
 - (BOOL) isInitialized {
@@ -3519,6 +3715,12 @@ static CSMiniGameExit* defaultCSMiniGameExitInstance = nil;
   }
   [self.unknownFields writeDescriptionTo:output withIndent:indent];
 }
+- (void) storeInDictionary:(NSMutableDictionary *)dictionary {
+  if (self.hasUuid) {
+    [dictionary setObject: [NSNumber numberWithLongLong:self.uuid] forKey: @"uuid"];
+  }
+  [self.unknownFields storeInDictionary:dictionary];
+}
 - (BOOL) isEqual:(id)other {
   if (other == self) {
     return YES;
@@ -3543,26 +3745,26 @@ static CSMiniGameExit* defaultCSMiniGameExitInstance = nil;
 @end
 
 @interface CSMiniGameExitBuilder()
-@property (strong) CSMiniGameExit* result;
+@property (strong) CSMiniGameExit* resultCsminiGameExit;
 @end
 
 @implementation CSMiniGameExitBuilder
-@synthesize result;
-- (id) init {
+@synthesize resultCsminiGameExit;
+- (instancetype) init {
   if ((self = [super init])) {
-    self.result = [[CSMiniGameExit alloc] init];
+    self.resultCsminiGameExit = [[CSMiniGameExit alloc] init];
   }
   return self;
 }
 - (PBGeneratedMessage*) internalGetResult {
-  return result;
+  return resultCsminiGameExit;
 }
 - (CSMiniGameExitBuilder*) clear {
-  self.result = [[CSMiniGameExit alloc] init];
+  self.resultCsminiGameExit = [[CSMiniGameExit alloc] init];
   return self;
 }
 - (CSMiniGameExitBuilder*) clone {
-  return [CSMiniGameExit builderWithPrototype:result];
+  return [CSMiniGameExit builderWithPrototype:resultCsminiGameExit];
 }
 - (CSMiniGameExit*) defaultInstance {
   return [CSMiniGameExit defaultInstance];
@@ -3572,8 +3774,8 @@ static CSMiniGameExit* defaultCSMiniGameExitInstance = nil;
   return [self buildPartial];
 }
 - (CSMiniGameExit*) buildPartial {
-  CSMiniGameExit* returnMe = result;
-  self.result = nil;
+  CSMiniGameExit* returnMe = resultCsminiGameExit;
+  self.resultCsminiGameExit = nil;
   return returnMe;
 }
 - (CSMiniGameExitBuilder*) mergeFrom:(CSMiniGameExit*) other {
@@ -3612,19 +3814,19 @@ static CSMiniGameExit* defaultCSMiniGameExitInstance = nil;
   }
 }
 - (BOOL) hasUuid {
-  return result.hasUuid;
+  return resultCsminiGameExit.hasUuid;
 }
 - (SInt64) uuid {
-  return result.uuid;
+  return resultCsminiGameExit.uuid;
 }
 - (CSMiniGameExitBuilder*) setUuid:(SInt64) value {
-  result.hasUuid = YES;
-  result.uuid = value;
+  resultCsminiGameExit.hasUuid = YES;
+  resultCsminiGameExit.uuid = value;
   return self;
 }
 - (CSMiniGameExitBuilder*) clearUuid {
-  result.hasUuid = NO;
-  result.uuid = 0L;
+  resultCsminiGameExit.hasUuid = NO;
+  resultCsminiGameExit.uuid = 0L;
   return self;
 }
 @end
@@ -3638,11 +3840,11 @@ static CSMiniGameExit* defaultCSMiniGameExitInstance = nil;
 - (BOOL) hasEErrorCode {
   return !!hasEErrorCode_;
 }
-- (void) setHasEErrorCode:(BOOL) value_ {
-  hasEErrorCode_ = !!value_;
+- (void) setHasEErrorCode:(BOOL) _value_ {
+  hasEErrorCode_ = !!_value_;
 }
 @synthesize eErrorCode;
-- (id) init {
+- (instancetype) init {
   if ((self = [super init])) {
     self.eErrorCode = ERROR_CODE_TYPEErrorCodeTypeSuccess;
   }
@@ -3654,10 +3856,10 @@ static SCMiniGameExitRsp* defaultSCMiniGameExitRspInstance = nil;
     defaultSCMiniGameExitRspInstance = [[SCMiniGameExitRsp alloc] init];
   }
 }
-+ (SCMiniGameExitRsp*) defaultInstance {
++ (instancetype) defaultInstance {
   return defaultSCMiniGameExitRspInstance;
 }
-- (SCMiniGameExitRsp*) defaultInstance {
+- (instancetype) defaultInstance {
   return defaultSCMiniGameExitRspInstance;
 }
 - (BOOL) isInitialized {
@@ -3718,9 +3920,15 @@ static SCMiniGameExitRsp* defaultSCMiniGameExitRspInstance = nil;
 }
 - (void) writeDescriptionTo:(NSMutableString*) output withIndent:(NSString*) indent {
   if (self.hasEErrorCode) {
-    [output appendFormat:@"%@%@: %d\n", indent, @"eErrorCode", self.eErrorCode];
+    [output appendFormat:@"%@%@: %@\n", indent, @"eErrorCode", NSStringFromERROR_CODE_TYPE(self.eErrorCode)];
   }
   [self.unknownFields writeDescriptionTo:output withIndent:indent];
+}
+- (void) storeInDictionary:(NSMutableDictionary *)dictionary {
+  if (self.hasEErrorCode) {
+    [dictionary setObject: @(self.eErrorCode) forKey: @"eErrorCode"];
+  }
+  [self.unknownFields storeInDictionary:dictionary];
 }
 - (BOOL) isEqual:(id)other {
   if (other == self) {
@@ -3746,26 +3954,26 @@ static SCMiniGameExitRsp* defaultSCMiniGameExitRspInstance = nil;
 @end
 
 @interface SCMiniGameExitRspBuilder()
-@property (strong) SCMiniGameExitRsp* result;
+@property (strong) SCMiniGameExitRsp* resultScminiGameExitRsp;
 @end
 
 @implementation SCMiniGameExitRspBuilder
-@synthesize result;
-- (id) init {
+@synthesize resultScminiGameExitRsp;
+- (instancetype) init {
   if ((self = [super init])) {
-    self.result = [[SCMiniGameExitRsp alloc] init];
+    self.resultScminiGameExitRsp = [[SCMiniGameExitRsp alloc] init];
   }
   return self;
 }
 - (PBGeneratedMessage*) internalGetResult {
-  return result;
+  return resultScminiGameExitRsp;
 }
 - (SCMiniGameExitRspBuilder*) clear {
-  self.result = [[SCMiniGameExitRsp alloc] init];
+  self.resultScminiGameExitRsp = [[SCMiniGameExitRsp alloc] init];
   return self;
 }
 - (SCMiniGameExitRspBuilder*) clone {
-  return [SCMiniGameExitRsp builderWithPrototype:result];
+  return [SCMiniGameExitRsp builderWithPrototype:resultScminiGameExitRsp];
 }
 - (SCMiniGameExitRsp*) defaultInstance {
   return [SCMiniGameExitRsp defaultInstance];
@@ -3775,8 +3983,8 @@ static SCMiniGameExitRsp* defaultSCMiniGameExitRspInstance = nil;
   return [self buildPartial];
 }
 - (SCMiniGameExitRsp*) buildPartial {
-  SCMiniGameExitRsp* returnMe = result;
-  self.result = nil;
+  SCMiniGameExitRsp* returnMe = resultScminiGameExitRsp;
+  self.resultScminiGameExitRsp = nil;
   return returnMe;
 }
 - (SCMiniGameExitRspBuilder*) mergeFrom:(SCMiniGameExitRsp*) other {
@@ -3820,19 +4028,19 @@ static SCMiniGameExitRsp* defaultSCMiniGameExitRspInstance = nil;
   }
 }
 - (BOOL) hasEErrorCode {
-  return result.hasEErrorCode;
+  return resultScminiGameExitRsp.hasEErrorCode;
 }
 - (ERROR_CODE_TYPE) eErrorCode {
-  return result.eErrorCode;
+  return resultScminiGameExitRsp.eErrorCode;
 }
 - (SCMiniGameExitRspBuilder*) setEErrorCode:(ERROR_CODE_TYPE) value {
-  result.hasEErrorCode = YES;
-  result.eErrorCode = value;
+  resultScminiGameExitRsp.hasEErrorCode = YES;
+  resultScminiGameExitRsp.eErrorCode = value;
   return self;
 }
 - (SCMiniGameExitRspBuilder*) clearEErrorCode {
-  result.hasEErrorCode = NO;
-  result.eErrorCode = ERROR_CODE_TYPEErrorCodeTypeSuccess;
+  resultScminiGameExitRsp.hasEErrorCode = NO;
+  resultScminiGameExitRsp.eErrorCode = ERROR_CODE_TYPEErrorCodeTypeSuccess;
   return self;
 }
 @end

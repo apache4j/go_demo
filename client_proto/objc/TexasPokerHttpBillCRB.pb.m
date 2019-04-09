@@ -34,7 +34,7 @@ static PBExtensionRegistry* extensionRegistry = nil;
 @property SInt32 iRoomSeats;
 @property SInt64 lTotalBuyin;
 @property SInt64 lTotalGameNum;
-@property (strong) NSMutableArray * vUserCrbBillInfoNetArray;
+@property (strong) NSMutableArray<UserCrbBillInfoNet*> * vUserCrbBillInfoNetArray;
 @property CREATE_ROOM_TYPE eCreateRoomType;
 @property (strong) NSString* sFromText;
 @property SInt64 lFromRoomId;
@@ -50,85 +50,85 @@ static PBExtensionRegistry* extensionRegistry = nil;
 - (BOOL) hasLBillId {
   return !!hasLBillId_;
 }
-- (void) setHasLBillId:(BOOL) value_ {
-  hasLBillId_ = !!value_;
+- (void) setHasLBillId:(BOOL) _value_ {
+  hasLBillId_ = !!_value_;
 }
 @synthesize lBillId;
 - (BOOL) hasBOwnerDeleted {
   return !!hasBOwnerDeleted_;
 }
-- (void) setHasBOwnerDeleted:(BOOL) value_ {
-  hasBOwnerDeleted_ = !!value_;
+- (void) setHasBOwnerDeleted:(BOOL) _value_ {
+  hasBOwnerDeleted_ = !!_value_;
 }
 @synthesize bOwnerDeleted;
 - (BOOL) hasSRoomName {
   return !!hasSRoomName_;
 }
-- (void) setHasSRoomName:(BOOL) value_ {
-  hasSRoomName_ = !!value_;
+- (void) setHasSRoomName:(BOOL) _value_ {
+  hasSRoomName_ = !!_value_;
 }
 @synthesize sRoomName;
 - (BOOL) hasStCreateUserBaseInfo {
   return !!hasStCreateUserBaseInfo_;
 }
-- (void) setHasStCreateUserBaseInfo:(BOOL) value_ {
-  hasStCreateUserBaseInfo_ = !!value_;
+- (void) setHasStCreateUserBaseInfo:(BOOL) _value_ {
+  hasStCreateUserBaseInfo_ = !!_value_;
 }
 @synthesize stCreateUserBaseInfo;
 - (BOOL) hasLCreateTime {
   return !!hasLCreateTime_;
 }
-- (void) setHasLCreateTime:(BOOL) value_ {
-  hasLCreateTime_ = !!value_;
+- (void) setHasLCreateTime:(BOOL) _value_ {
+  hasLCreateTime_ = !!_value_;
 }
 @synthesize lCreateTime;
 - (BOOL) hasLStartTime {
   return !!hasLStartTime_;
 }
-- (void) setHasLStartTime:(BOOL) value_ {
-  hasLStartTime_ = !!value_;
+- (void) setHasLStartTime:(BOOL) _value_ {
+  hasLStartTime_ = !!_value_;
 }
 @synthesize lStartTime;
 - (BOOL) hasLMinBet {
   return !!hasLMinBet_;
 }
-- (void) setHasLMinBet:(BOOL) value_ {
-  hasLMinBet_ = !!value_;
+- (void) setHasLMinBet:(BOOL) _value_ {
+  hasLMinBet_ = !!_value_;
 }
 @synthesize lMinBet;
 - (BOOL) hasLMaxBet {
   return !!hasLMaxBet_;
 }
-- (void) setHasLMaxBet:(BOOL) value_ {
-  hasLMaxBet_ = !!value_;
+- (void) setHasLMaxBet:(BOOL) _value_ {
+  hasLMaxBet_ = !!_value_;
 }
 @synthesize lMaxBet;
 - (BOOL) hasLDuration {
   return !!hasLDuration_;
 }
-- (void) setHasLDuration:(BOOL) value_ {
-  hasLDuration_ = !!value_;
+- (void) setHasLDuration:(BOOL) _value_ {
+  hasLDuration_ = !!_value_;
 }
 @synthesize lDuration;
 - (BOOL) hasIRoomSeats {
   return !!hasIRoomSeats_;
 }
-- (void) setHasIRoomSeats:(BOOL) value_ {
-  hasIRoomSeats_ = !!value_;
+- (void) setHasIRoomSeats:(BOOL) _value_ {
+  hasIRoomSeats_ = !!_value_;
 }
 @synthesize iRoomSeats;
 - (BOOL) hasLTotalBuyin {
   return !!hasLTotalBuyin_;
 }
-- (void) setHasLTotalBuyin:(BOOL) value_ {
-  hasLTotalBuyin_ = !!value_;
+- (void) setHasLTotalBuyin:(BOOL) _value_ {
+  hasLTotalBuyin_ = !!_value_;
 }
 @synthesize lTotalBuyin;
 - (BOOL) hasLTotalGameNum {
   return !!hasLTotalGameNum_;
 }
-- (void) setHasLTotalGameNum:(BOOL) value_ {
-  hasLTotalGameNum_ = !!value_;
+- (void) setHasLTotalGameNum:(BOOL) _value_ {
+  hasLTotalGameNum_ = !!_value_;
 }
 @synthesize lTotalGameNum;
 @synthesize vUserCrbBillInfoNetArray;
@@ -136,60 +136,60 @@ static PBExtensionRegistry* extensionRegistry = nil;
 - (BOOL) hasECreateRoomType {
   return !!hasECreateRoomType_;
 }
-- (void) setHasECreateRoomType:(BOOL) value_ {
-  hasECreateRoomType_ = !!value_;
+- (void) setHasECreateRoomType:(BOOL) _value_ {
+  hasECreateRoomType_ = !!_value_;
 }
 @synthesize eCreateRoomType;
 - (BOOL) hasSFromText {
   return !!hasSFromText_;
 }
-- (void) setHasSFromText:(BOOL) value_ {
-  hasSFromText_ = !!value_;
+- (void) setHasSFromText:(BOOL) _value_ {
+  hasSFromText_ = !!_value_;
 }
 @synthesize sFromText;
 - (BOOL) hasLFromRoomId {
   return !!hasLFromRoomId_;
 }
-- (void) setHasLFromRoomId:(BOOL) value_ {
-  hasLFromRoomId_ = !!value_;
+- (void) setHasLFromRoomId:(BOOL) _value_ {
+  hasLFromRoomId_ = !!_value_;
 }
 @synthesize lFromRoomId;
 - (BOOL) hasLSyncedLeagueId {
   return !!hasLSyncedLeagueId_;
 }
-- (void) setHasLSyncedLeagueId:(BOOL) value_ {
-  hasLSyncedLeagueId_ = !!value_;
+- (void) setHasLSyncedLeagueId:(BOOL) _value_ {
+  hasLSyncedLeagueId_ = !!_value_;
 }
 @synthesize lSyncedLeagueId;
 - (BOOL) hasSSyncedLeagueName {
   return !!hasSSyncedLeagueName_;
 }
-- (void) setHasSSyncedLeagueName:(BOOL) value_ {
-  hasSSyncedLeagueName_ = !!value_;
+- (void) setHasSSyncedLeagueName:(BOOL) _value_ {
+  hasSSyncedLeagueName_ = !!_value_;
 }
 @synthesize sSyncedLeagueName;
 - (BOOL) hasLProfitStacks {
   return !!hasLProfitStacks_;
 }
-- (void) setHasLProfitStacks:(BOOL) value_ {
-  hasLProfitStacks_ = !!value_;
+- (void) setHasLProfitStacks:(BOOL) _value_ {
+  hasLProfitStacks_ = !!_value_;
 }
 @synthesize lProfitStacks;
 - (BOOL) hasLMaxPoint {
   return !!hasLMaxPoint_;
 }
-- (void) setHasLMaxPoint:(BOOL) value_ {
-  hasLMaxPoint_ = !!value_;
+- (void) setHasLMaxPoint:(BOOL) _value_ {
+  hasLMaxPoint_ = !!_value_;
 }
 @synthesize lMaxPoint;
 - (BOOL) hasLPotResult {
   return !!hasLPotResult_;
 }
-- (void) setHasLPotResult:(BOOL) value_ {
-  hasLPotResult_ = !!value_;
+- (void) setHasLPotResult:(BOOL) _value_ {
+  hasLPotResult_ = !!_value_;
 }
 @synthesize lPotResult;
-- (id) init {
+- (instancetype) init {
   if ((self = [super init])) {
     self.lBillId = 0L;
     self.bOwnerDeleted = 0;
@@ -220,13 +220,13 @@ static CrbBillInfoNet* defaultCrbBillInfoNetInstance = nil;
     defaultCrbBillInfoNetInstance = [[CrbBillInfoNet alloc] init];
   }
 }
-+ (CrbBillInfoNet*) defaultInstance {
++ (instancetype) defaultInstance {
   return defaultCrbBillInfoNetInstance;
 }
-- (CrbBillInfoNet*) defaultInstance {
+- (instancetype) defaultInstance {
   return defaultCrbBillInfoNetInstance;
 }
-- (NSArray *)vUserCrbBillInfoNet {
+- (NSArray<UserCrbBillInfoNet*> *)vUserCrbBillInfoNet {
   return vUserCrbBillInfoNetArray;
 }
 - (UserCrbBillInfoNet*)vUserCrbBillInfoNetAtIndex:(NSUInteger)index {
@@ -468,7 +468,7 @@ static CrbBillInfoNet* defaultCrbBillInfoNetInstance = nil;
     [output appendFormat:@"%@}\n", indent];
   }];
   if (self.hasECreateRoomType) {
-    [output appendFormat:@"%@%@: %d\n", indent, @"eCreateRoomType", self.eCreateRoomType];
+    [output appendFormat:@"%@%@: %@\n", indent, @"eCreateRoomType", NSStringFromCREATE_ROOM_TYPE(self.eCreateRoomType)];
   }
   if (self.hasSFromText) {
     [output appendFormat:@"%@%@: %@\n", indent, @"sFromText", self.sFromText];
@@ -492,6 +492,76 @@ static CrbBillInfoNet* defaultCrbBillInfoNetInstance = nil;
     [output appendFormat:@"%@%@: %@\n", indent, @"lPotResult", [NSNumber numberWithLongLong:self.lPotResult]];
   }
   [self.unknownFields writeDescriptionTo:output withIndent:indent];
+}
+- (void) storeInDictionary:(NSMutableDictionary *)dictionary {
+  if (self.hasLBillId) {
+    [dictionary setObject: [NSNumber numberWithLongLong:self.lBillId] forKey: @"lBillId"];
+  }
+  if (self.hasBOwnerDeleted) {
+    [dictionary setObject: [NSNumber numberWithInteger:self.bOwnerDeleted] forKey: @"bOwnerDeleted"];
+  }
+  if (self.hasSRoomName) {
+    [dictionary setObject: self.sRoomName forKey: @"sRoomName"];
+  }
+  if (self.hasStCreateUserBaseInfo) {
+   NSMutableDictionary *messageDictionary = [NSMutableDictionary dictionary]; 
+   [self.stCreateUserBaseInfo storeInDictionary:messageDictionary];
+   [dictionary setObject:[NSDictionary dictionaryWithDictionary:messageDictionary] forKey:@"stCreateUserBaseInfo"];
+  }
+  if (self.hasLCreateTime) {
+    [dictionary setObject: [NSNumber numberWithLongLong:self.lCreateTime] forKey: @"lCreateTime"];
+  }
+  if (self.hasLStartTime) {
+    [dictionary setObject: [NSNumber numberWithLongLong:self.lStartTime] forKey: @"lStartTime"];
+  }
+  if (self.hasLMinBet) {
+    [dictionary setObject: [NSNumber numberWithLongLong:self.lMinBet] forKey: @"lMinBet"];
+  }
+  if (self.hasLMaxBet) {
+    [dictionary setObject: [NSNumber numberWithLongLong:self.lMaxBet] forKey: @"lMaxBet"];
+  }
+  if (self.hasLDuration) {
+    [dictionary setObject: [NSNumber numberWithLongLong:self.lDuration] forKey: @"lDuration"];
+  }
+  if (self.hasIRoomSeats) {
+    [dictionary setObject: [NSNumber numberWithInteger:self.iRoomSeats] forKey: @"iRoomSeats"];
+  }
+  if (self.hasLTotalBuyin) {
+    [dictionary setObject: [NSNumber numberWithLongLong:self.lTotalBuyin] forKey: @"lTotalBuyin"];
+  }
+  if (self.hasLTotalGameNum) {
+    [dictionary setObject: [NSNumber numberWithLongLong:self.lTotalGameNum] forKey: @"lTotalGameNum"];
+  }
+  for (UserCrbBillInfoNet* element in self.vUserCrbBillInfoNetArray) {
+    NSMutableDictionary *elementDictionary = [NSMutableDictionary dictionary];
+    [element storeInDictionary:elementDictionary];
+    [dictionary setObject:[NSDictionary dictionaryWithDictionary:elementDictionary] forKey:@"vUserCrbBillInfoNet"];
+  }
+  if (self.hasECreateRoomType) {
+    [dictionary setObject: @(self.eCreateRoomType) forKey: @"eCreateRoomType"];
+  }
+  if (self.hasSFromText) {
+    [dictionary setObject: self.sFromText forKey: @"sFromText"];
+  }
+  if (self.hasLFromRoomId) {
+    [dictionary setObject: [NSNumber numberWithLongLong:self.lFromRoomId] forKey: @"lFromRoomId"];
+  }
+  if (self.hasLSyncedLeagueId) {
+    [dictionary setObject: [NSNumber numberWithLongLong:self.lSyncedLeagueId] forKey: @"lSyncedLeagueId"];
+  }
+  if (self.hasSSyncedLeagueName) {
+    [dictionary setObject: self.sSyncedLeagueName forKey: @"sSyncedLeagueName"];
+  }
+  if (self.hasLProfitStacks) {
+    [dictionary setObject: [NSNumber numberWithLongLong:self.lProfitStacks] forKey: @"lProfitStacks"];
+  }
+  if (self.hasLMaxPoint) {
+    [dictionary setObject: [NSNumber numberWithLongLong:self.lMaxPoint] forKey: @"lMaxPoint"];
+  }
+  if (self.hasLPotResult) {
+    [dictionary setObject: [NSNumber numberWithLongLong:self.lPotResult] forKey: @"lPotResult"];
+  }
+  [self.unknownFields storeInDictionary:dictionary];
 }
 - (BOOL) isEqual:(id)other {
   if (other == self) {
@@ -616,26 +686,26 @@ static CrbBillInfoNet* defaultCrbBillInfoNetInstance = nil;
 @end
 
 @interface CrbBillInfoNetBuilder()
-@property (strong) CrbBillInfoNet* result;
+@property (strong) CrbBillInfoNet* resultCrbBillInfoNet;
 @end
 
 @implementation CrbBillInfoNetBuilder
-@synthesize result;
-- (id) init {
+@synthesize resultCrbBillInfoNet;
+- (instancetype) init {
   if ((self = [super init])) {
-    self.result = [[CrbBillInfoNet alloc] init];
+    self.resultCrbBillInfoNet = [[CrbBillInfoNet alloc] init];
   }
   return self;
 }
 - (PBGeneratedMessage*) internalGetResult {
-  return result;
+  return resultCrbBillInfoNet;
 }
 - (CrbBillInfoNetBuilder*) clear {
-  self.result = [[CrbBillInfoNet alloc] init];
+  self.resultCrbBillInfoNet = [[CrbBillInfoNet alloc] init];
   return self;
 }
 - (CrbBillInfoNetBuilder*) clone {
-  return [CrbBillInfoNet builderWithPrototype:result];
+  return [CrbBillInfoNet builderWithPrototype:resultCrbBillInfoNet];
 }
 - (CrbBillInfoNet*) defaultInstance {
   return [CrbBillInfoNet defaultInstance];
@@ -645,8 +715,8 @@ static CrbBillInfoNet* defaultCrbBillInfoNetInstance = nil;
   return [self buildPartial];
 }
 - (CrbBillInfoNet*) buildPartial {
-  CrbBillInfoNet* returnMe = result;
-  self.result = nil;
+  CrbBillInfoNet* returnMe = resultCrbBillInfoNet;
+  self.resultCrbBillInfoNet = nil;
   return returnMe;
 }
 - (CrbBillInfoNetBuilder*) mergeFrom:(CrbBillInfoNet*) other {
@@ -690,10 +760,10 @@ static CrbBillInfoNet* defaultCrbBillInfoNetInstance = nil;
     [self setLTotalGameNum:other.lTotalGameNum];
   }
   if (other.vUserCrbBillInfoNetArray.count > 0) {
-    if (result.vUserCrbBillInfoNetArray == nil) {
-      result.vUserCrbBillInfoNetArray = [[NSMutableArray alloc] initWithArray:other.vUserCrbBillInfoNetArray];
+    if (resultCrbBillInfoNet.vUserCrbBillInfoNetArray == nil) {
+      resultCrbBillInfoNet.vUserCrbBillInfoNetArray = [[NSMutableArray alloc] initWithArray:other.vUserCrbBillInfoNetArray];
     } else {
-      [result.vUserCrbBillInfoNetArray addObjectsFromArray:other.vUserCrbBillInfoNetArray];
+      [resultCrbBillInfoNet.vUserCrbBillInfoNetArray addObjectsFromArray:other.vUserCrbBillInfoNetArray];
     }
   }
   if (other.hasECreateRoomType) {
@@ -841,358 +911,358 @@ static CrbBillInfoNet* defaultCrbBillInfoNetInstance = nil;
   }
 }
 - (BOOL) hasLBillId {
-  return result.hasLBillId;
+  return resultCrbBillInfoNet.hasLBillId;
 }
 - (SInt64) lBillId {
-  return result.lBillId;
+  return resultCrbBillInfoNet.lBillId;
 }
 - (CrbBillInfoNetBuilder*) setLBillId:(SInt64) value {
-  result.hasLBillId = YES;
-  result.lBillId = value;
+  resultCrbBillInfoNet.hasLBillId = YES;
+  resultCrbBillInfoNet.lBillId = value;
   return self;
 }
 - (CrbBillInfoNetBuilder*) clearLBillId {
-  result.hasLBillId = NO;
-  result.lBillId = 0L;
+  resultCrbBillInfoNet.hasLBillId = NO;
+  resultCrbBillInfoNet.lBillId = 0L;
   return self;
 }
 - (BOOL) hasBOwnerDeleted {
-  return result.hasBOwnerDeleted;
+  return resultCrbBillInfoNet.hasBOwnerDeleted;
 }
 - (SInt32) bOwnerDeleted {
-  return result.bOwnerDeleted;
+  return resultCrbBillInfoNet.bOwnerDeleted;
 }
 - (CrbBillInfoNetBuilder*) setBOwnerDeleted:(SInt32) value {
-  result.hasBOwnerDeleted = YES;
-  result.bOwnerDeleted = value;
+  resultCrbBillInfoNet.hasBOwnerDeleted = YES;
+  resultCrbBillInfoNet.bOwnerDeleted = value;
   return self;
 }
 - (CrbBillInfoNetBuilder*) clearBOwnerDeleted {
-  result.hasBOwnerDeleted = NO;
-  result.bOwnerDeleted = 0;
+  resultCrbBillInfoNet.hasBOwnerDeleted = NO;
+  resultCrbBillInfoNet.bOwnerDeleted = 0;
   return self;
 }
 - (BOOL) hasSRoomName {
-  return result.hasSRoomName;
+  return resultCrbBillInfoNet.hasSRoomName;
 }
 - (NSString*) sRoomName {
-  return result.sRoomName;
+  return resultCrbBillInfoNet.sRoomName;
 }
 - (CrbBillInfoNetBuilder*) setSRoomName:(NSString*) value {
-  result.hasSRoomName = YES;
-  result.sRoomName = value;
+  resultCrbBillInfoNet.hasSRoomName = YES;
+  resultCrbBillInfoNet.sRoomName = value;
   return self;
 }
 - (CrbBillInfoNetBuilder*) clearSRoomName {
-  result.hasSRoomName = NO;
-  result.sRoomName = @"";
+  resultCrbBillInfoNet.hasSRoomName = NO;
+  resultCrbBillInfoNet.sRoomName = @"";
   return self;
 }
 - (BOOL) hasStCreateUserBaseInfo {
-  return result.hasStCreateUserBaseInfo;
+  return resultCrbBillInfoNet.hasStCreateUserBaseInfo;
 }
 - (UserBaseInfoNet*) stCreateUserBaseInfo {
-  return result.stCreateUserBaseInfo;
+  return resultCrbBillInfoNet.stCreateUserBaseInfo;
 }
 - (CrbBillInfoNetBuilder*) setStCreateUserBaseInfo:(UserBaseInfoNet*) value {
-  result.hasStCreateUserBaseInfo = YES;
-  result.stCreateUserBaseInfo = value;
+  resultCrbBillInfoNet.hasStCreateUserBaseInfo = YES;
+  resultCrbBillInfoNet.stCreateUserBaseInfo = value;
   return self;
 }
 - (CrbBillInfoNetBuilder*) setStCreateUserBaseInfoBuilder:(UserBaseInfoNetBuilder*) builderForValue {
   return [self setStCreateUserBaseInfo:[builderForValue build]];
 }
 - (CrbBillInfoNetBuilder*) mergeStCreateUserBaseInfo:(UserBaseInfoNet*) value {
-  if (result.hasStCreateUserBaseInfo &&
-      result.stCreateUserBaseInfo != [UserBaseInfoNet defaultInstance]) {
-    result.stCreateUserBaseInfo =
-      [[[UserBaseInfoNet builderWithPrototype:result.stCreateUserBaseInfo] mergeFrom:value] buildPartial];
+  if (resultCrbBillInfoNet.hasStCreateUserBaseInfo &&
+      resultCrbBillInfoNet.stCreateUserBaseInfo != [UserBaseInfoNet defaultInstance]) {
+    resultCrbBillInfoNet.stCreateUserBaseInfo =
+      [[[UserBaseInfoNet builderWithPrototype:resultCrbBillInfoNet.stCreateUserBaseInfo] mergeFrom:value] buildPartial];
   } else {
-    result.stCreateUserBaseInfo = value;
+    resultCrbBillInfoNet.stCreateUserBaseInfo = value;
   }
-  result.hasStCreateUserBaseInfo = YES;
+  resultCrbBillInfoNet.hasStCreateUserBaseInfo = YES;
   return self;
 }
 - (CrbBillInfoNetBuilder*) clearStCreateUserBaseInfo {
-  result.hasStCreateUserBaseInfo = NO;
-  result.stCreateUserBaseInfo = [UserBaseInfoNet defaultInstance];
+  resultCrbBillInfoNet.hasStCreateUserBaseInfo = NO;
+  resultCrbBillInfoNet.stCreateUserBaseInfo = [UserBaseInfoNet defaultInstance];
   return self;
 }
 - (BOOL) hasLCreateTime {
-  return result.hasLCreateTime;
+  return resultCrbBillInfoNet.hasLCreateTime;
 }
 - (SInt64) lCreateTime {
-  return result.lCreateTime;
+  return resultCrbBillInfoNet.lCreateTime;
 }
 - (CrbBillInfoNetBuilder*) setLCreateTime:(SInt64) value {
-  result.hasLCreateTime = YES;
-  result.lCreateTime = value;
+  resultCrbBillInfoNet.hasLCreateTime = YES;
+  resultCrbBillInfoNet.lCreateTime = value;
   return self;
 }
 - (CrbBillInfoNetBuilder*) clearLCreateTime {
-  result.hasLCreateTime = NO;
-  result.lCreateTime = 0L;
+  resultCrbBillInfoNet.hasLCreateTime = NO;
+  resultCrbBillInfoNet.lCreateTime = 0L;
   return self;
 }
 - (BOOL) hasLStartTime {
-  return result.hasLStartTime;
+  return resultCrbBillInfoNet.hasLStartTime;
 }
 - (SInt64) lStartTime {
-  return result.lStartTime;
+  return resultCrbBillInfoNet.lStartTime;
 }
 - (CrbBillInfoNetBuilder*) setLStartTime:(SInt64) value {
-  result.hasLStartTime = YES;
-  result.lStartTime = value;
+  resultCrbBillInfoNet.hasLStartTime = YES;
+  resultCrbBillInfoNet.lStartTime = value;
   return self;
 }
 - (CrbBillInfoNetBuilder*) clearLStartTime {
-  result.hasLStartTime = NO;
-  result.lStartTime = 0L;
+  resultCrbBillInfoNet.hasLStartTime = NO;
+  resultCrbBillInfoNet.lStartTime = 0L;
   return self;
 }
 - (BOOL) hasLMinBet {
-  return result.hasLMinBet;
+  return resultCrbBillInfoNet.hasLMinBet;
 }
 - (SInt64) lMinBet {
-  return result.lMinBet;
+  return resultCrbBillInfoNet.lMinBet;
 }
 - (CrbBillInfoNetBuilder*) setLMinBet:(SInt64) value {
-  result.hasLMinBet = YES;
-  result.lMinBet = value;
+  resultCrbBillInfoNet.hasLMinBet = YES;
+  resultCrbBillInfoNet.lMinBet = value;
   return self;
 }
 - (CrbBillInfoNetBuilder*) clearLMinBet {
-  result.hasLMinBet = NO;
-  result.lMinBet = 0L;
+  resultCrbBillInfoNet.hasLMinBet = NO;
+  resultCrbBillInfoNet.lMinBet = 0L;
   return self;
 }
 - (BOOL) hasLMaxBet {
-  return result.hasLMaxBet;
+  return resultCrbBillInfoNet.hasLMaxBet;
 }
 - (SInt64) lMaxBet {
-  return result.lMaxBet;
+  return resultCrbBillInfoNet.lMaxBet;
 }
 - (CrbBillInfoNetBuilder*) setLMaxBet:(SInt64) value {
-  result.hasLMaxBet = YES;
-  result.lMaxBet = value;
+  resultCrbBillInfoNet.hasLMaxBet = YES;
+  resultCrbBillInfoNet.lMaxBet = value;
   return self;
 }
 - (CrbBillInfoNetBuilder*) clearLMaxBet {
-  result.hasLMaxBet = NO;
-  result.lMaxBet = 0L;
+  resultCrbBillInfoNet.hasLMaxBet = NO;
+  resultCrbBillInfoNet.lMaxBet = 0L;
   return self;
 }
 - (BOOL) hasLDuration {
-  return result.hasLDuration;
+  return resultCrbBillInfoNet.hasLDuration;
 }
 - (SInt64) lDuration {
-  return result.lDuration;
+  return resultCrbBillInfoNet.lDuration;
 }
 - (CrbBillInfoNetBuilder*) setLDuration:(SInt64) value {
-  result.hasLDuration = YES;
-  result.lDuration = value;
+  resultCrbBillInfoNet.hasLDuration = YES;
+  resultCrbBillInfoNet.lDuration = value;
   return self;
 }
 - (CrbBillInfoNetBuilder*) clearLDuration {
-  result.hasLDuration = NO;
-  result.lDuration = 0L;
+  resultCrbBillInfoNet.hasLDuration = NO;
+  resultCrbBillInfoNet.lDuration = 0L;
   return self;
 }
 - (BOOL) hasIRoomSeats {
-  return result.hasIRoomSeats;
+  return resultCrbBillInfoNet.hasIRoomSeats;
 }
 - (SInt32) iRoomSeats {
-  return result.iRoomSeats;
+  return resultCrbBillInfoNet.iRoomSeats;
 }
 - (CrbBillInfoNetBuilder*) setIRoomSeats:(SInt32) value {
-  result.hasIRoomSeats = YES;
-  result.iRoomSeats = value;
+  resultCrbBillInfoNet.hasIRoomSeats = YES;
+  resultCrbBillInfoNet.iRoomSeats = value;
   return self;
 }
 - (CrbBillInfoNetBuilder*) clearIRoomSeats {
-  result.hasIRoomSeats = NO;
-  result.iRoomSeats = 0;
+  resultCrbBillInfoNet.hasIRoomSeats = NO;
+  resultCrbBillInfoNet.iRoomSeats = 0;
   return self;
 }
 - (BOOL) hasLTotalBuyin {
-  return result.hasLTotalBuyin;
+  return resultCrbBillInfoNet.hasLTotalBuyin;
 }
 - (SInt64) lTotalBuyin {
-  return result.lTotalBuyin;
+  return resultCrbBillInfoNet.lTotalBuyin;
 }
 - (CrbBillInfoNetBuilder*) setLTotalBuyin:(SInt64) value {
-  result.hasLTotalBuyin = YES;
-  result.lTotalBuyin = value;
+  resultCrbBillInfoNet.hasLTotalBuyin = YES;
+  resultCrbBillInfoNet.lTotalBuyin = value;
   return self;
 }
 - (CrbBillInfoNetBuilder*) clearLTotalBuyin {
-  result.hasLTotalBuyin = NO;
-  result.lTotalBuyin = 0L;
+  resultCrbBillInfoNet.hasLTotalBuyin = NO;
+  resultCrbBillInfoNet.lTotalBuyin = 0L;
   return self;
 }
 - (BOOL) hasLTotalGameNum {
-  return result.hasLTotalGameNum;
+  return resultCrbBillInfoNet.hasLTotalGameNum;
 }
 - (SInt64) lTotalGameNum {
-  return result.lTotalGameNum;
+  return resultCrbBillInfoNet.lTotalGameNum;
 }
 - (CrbBillInfoNetBuilder*) setLTotalGameNum:(SInt64) value {
-  result.hasLTotalGameNum = YES;
-  result.lTotalGameNum = value;
+  resultCrbBillInfoNet.hasLTotalGameNum = YES;
+  resultCrbBillInfoNet.lTotalGameNum = value;
   return self;
 }
 - (CrbBillInfoNetBuilder*) clearLTotalGameNum {
-  result.hasLTotalGameNum = NO;
-  result.lTotalGameNum = 0L;
+  resultCrbBillInfoNet.hasLTotalGameNum = NO;
+  resultCrbBillInfoNet.lTotalGameNum = 0L;
   return self;
 }
-- (NSMutableArray *)vUserCrbBillInfoNet {
-  return result.vUserCrbBillInfoNetArray;
+- (NSMutableArray<UserCrbBillInfoNet*> *)vUserCrbBillInfoNet {
+  return resultCrbBillInfoNet.vUserCrbBillInfoNetArray;
 }
 - (UserCrbBillInfoNet*)vUserCrbBillInfoNetAtIndex:(NSUInteger)index {
-  return [result vUserCrbBillInfoNetAtIndex:index];
+  return [resultCrbBillInfoNet vUserCrbBillInfoNetAtIndex:index];
 }
 - (CrbBillInfoNetBuilder *)addVUserCrbBillInfoNet:(UserCrbBillInfoNet*)value {
-  if (result.vUserCrbBillInfoNetArray == nil) {
-    result.vUserCrbBillInfoNetArray = [[NSMutableArray alloc]init];
+  if (resultCrbBillInfoNet.vUserCrbBillInfoNetArray == nil) {
+    resultCrbBillInfoNet.vUserCrbBillInfoNetArray = [[NSMutableArray alloc]init];
   }
-  [result.vUserCrbBillInfoNetArray addObject:value];
+  [resultCrbBillInfoNet.vUserCrbBillInfoNetArray addObject:value];
   return self;
 }
-- (CrbBillInfoNetBuilder *)setVUserCrbBillInfoNetArray:(NSArray *)array {
-  result.vUserCrbBillInfoNetArray = [[NSMutableArray alloc]initWithArray:array];
+- (CrbBillInfoNetBuilder *)setVUserCrbBillInfoNetArray:(NSArray<UserCrbBillInfoNet*> *)array {
+  resultCrbBillInfoNet.vUserCrbBillInfoNetArray = [[NSMutableArray alloc]initWithArray:array];
   return self;
 }
 - (CrbBillInfoNetBuilder *)clearVUserCrbBillInfoNet {
-  result.vUserCrbBillInfoNetArray = nil;
+  resultCrbBillInfoNet.vUserCrbBillInfoNetArray = nil;
   return self;
 }
 - (BOOL) hasECreateRoomType {
-  return result.hasECreateRoomType;
+  return resultCrbBillInfoNet.hasECreateRoomType;
 }
 - (CREATE_ROOM_TYPE) eCreateRoomType {
-  return result.eCreateRoomType;
+  return resultCrbBillInfoNet.eCreateRoomType;
 }
 - (CrbBillInfoNetBuilder*) setECreateRoomType:(CREATE_ROOM_TYPE) value {
-  result.hasECreateRoomType = YES;
-  result.eCreateRoomType = value;
+  resultCrbBillInfoNet.hasECreateRoomType = YES;
+  resultCrbBillInfoNet.eCreateRoomType = value;
   return self;
 }
 - (CrbBillInfoNetBuilder*) clearECreateRoomType {
-  result.hasECreateRoomType = NO;
-  result.eCreateRoomType = CREATE_ROOM_TYPECahtRoom;
+  resultCrbBillInfoNet.hasECreateRoomType = NO;
+  resultCrbBillInfoNet.eCreateRoomType = CREATE_ROOM_TYPECahtRoom;
   return self;
 }
 - (BOOL) hasSFromText {
-  return result.hasSFromText;
+  return resultCrbBillInfoNet.hasSFromText;
 }
 - (NSString*) sFromText {
-  return result.sFromText;
+  return resultCrbBillInfoNet.sFromText;
 }
 - (CrbBillInfoNetBuilder*) setSFromText:(NSString*) value {
-  result.hasSFromText = YES;
-  result.sFromText = value;
+  resultCrbBillInfoNet.hasSFromText = YES;
+  resultCrbBillInfoNet.sFromText = value;
   return self;
 }
 - (CrbBillInfoNetBuilder*) clearSFromText {
-  result.hasSFromText = NO;
-  result.sFromText = @"";
+  resultCrbBillInfoNet.hasSFromText = NO;
+  resultCrbBillInfoNet.sFromText = @"";
   return self;
 }
 - (BOOL) hasLFromRoomId {
-  return result.hasLFromRoomId;
+  return resultCrbBillInfoNet.hasLFromRoomId;
 }
 - (SInt64) lFromRoomId {
-  return result.lFromRoomId;
+  return resultCrbBillInfoNet.lFromRoomId;
 }
 - (CrbBillInfoNetBuilder*) setLFromRoomId:(SInt64) value {
-  result.hasLFromRoomId = YES;
-  result.lFromRoomId = value;
+  resultCrbBillInfoNet.hasLFromRoomId = YES;
+  resultCrbBillInfoNet.lFromRoomId = value;
   return self;
 }
 - (CrbBillInfoNetBuilder*) clearLFromRoomId {
-  result.hasLFromRoomId = NO;
-  result.lFromRoomId = 0L;
+  resultCrbBillInfoNet.hasLFromRoomId = NO;
+  resultCrbBillInfoNet.lFromRoomId = 0L;
   return self;
 }
 - (BOOL) hasLSyncedLeagueId {
-  return result.hasLSyncedLeagueId;
+  return resultCrbBillInfoNet.hasLSyncedLeagueId;
 }
 - (SInt64) lSyncedLeagueId {
-  return result.lSyncedLeagueId;
+  return resultCrbBillInfoNet.lSyncedLeagueId;
 }
 - (CrbBillInfoNetBuilder*) setLSyncedLeagueId:(SInt64) value {
-  result.hasLSyncedLeagueId = YES;
-  result.lSyncedLeagueId = value;
+  resultCrbBillInfoNet.hasLSyncedLeagueId = YES;
+  resultCrbBillInfoNet.lSyncedLeagueId = value;
   return self;
 }
 - (CrbBillInfoNetBuilder*) clearLSyncedLeagueId {
-  result.hasLSyncedLeagueId = NO;
-  result.lSyncedLeagueId = 0L;
+  resultCrbBillInfoNet.hasLSyncedLeagueId = NO;
+  resultCrbBillInfoNet.lSyncedLeagueId = 0L;
   return self;
 }
 - (BOOL) hasSSyncedLeagueName {
-  return result.hasSSyncedLeagueName;
+  return resultCrbBillInfoNet.hasSSyncedLeagueName;
 }
 - (NSString*) sSyncedLeagueName {
-  return result.sSyncedLeagueName;
+  return resultCrbBillInfoNet.sSyncedLeagueName;
 }
 - (CrbBillInfoNetBuilder*) setSSyncedLeagueName:(NSString*) value {
-  result.hasSSyncedLeagueName = YES;
-  result.sSyncedLeagueName = value;
+  resultCrbBillInfoNet.hasSSyncedLeagueName = YES;
+  resultCrbBillInfoNet.sSyncedLeagueName = value;
   return self;
 }
 - (CrbBillInfoNetBuilder*) clearSSyncedLeagueName {
-  result.hasSSyncedLeagueName = NO;
-  result.sSyncedLeagueName = @"";
+  resultCrbBillInfoNet.hasSSyncedLeagueName = NO;
+  resultCrbBillInfoNet.sSyncedLeagueName = @"";
   return self;
 }
 - (BOOL) hasLProfitStacks {
-  return result.hasLProfitStacks;
+  return resultCrbBillInfoNet.hasLProfitStacks;
 }
 - (SInt64) lProfitStacks {
-  return result.lProfitStacks;
+  return resultCrbBillInfoNet.lProfitStacks;
 }
 - (CrbBillInfoNetBuilder*) setLProfitStacks:(SInt64) value {
-  result.hasLProfitStacks = YES;
-  result.lProfitStacks = value;
+  resultCrbBillInfoNet.hasLProfitStacks = YES;
+  resultCrbBillInfoNet.lProfitStacks = value;
   return self;
 }
 - (CrbBillInfoNetBuilder*) clearLProfitStacks {
-  result.hasLProfitStacks = NO;
-  result.lProfitStacks = 0L;
+  resultCrbBillInfoNet.hasLProfitStacks = NO;
+  resultCrbBillInfoNet.lProfitStacks = 0L;
   return self;
 }
 - (BOOL) hasLMaxPoint {
-  return result.hasLMaxPoint;
+  return resultCrbBillInfoNet.hasLMaxPoint;
 }
 - (SInt64) lMaxPoint {
-  return result.lMaxPoint;
+  return resultCrbBillInfoNet.lMaxPoint;
 }
 - (CrbBillInfoNetBuilder*) setLMaxPoint:(SInt64) value {
-  result.hasLMaxPoint = YES;
-  result.lMaxPoint = value;
+  resultCrbBillInfoNet.hasLMaxPoint = YES;
+  resultCrbBillInfoNet.lMaxPoint = value;
   return self;
 }
 - (CrbBillInfoNetBuilder*) clearLMaxPoint {
-  result.hasLMaxPoint = NO;
-  result.lMaxPoint = 0L;
+  resultCrbBillInfoNet.hasLMaxPoint = NO;
+  resultCrbBillInfoNet.lMaxPoint = 0L;
   return self;
 }
 - (BOOL) hasLPotResult {
-  return result.hasLPotResult;
+  return resultCrbBillInfoNet.hasLPotResult;
 }
 - (SInt64) lPotResult {
-  return result.lPotResult;
+  return resultCrbBillInfoNet.lPotResult;
 }
 - (CrbBillInfoNetBuilder*) setLPotResult:(SInt64) value {
-  result.hasLPotResult = YES;
-  result.lPotResult = value;
+  resultCrbBillInfoNet.hasLPotResult = YES;
+  resultCrbBillInfoNet.lPotResult = value;
   return self;
 }
 - (CrbBillInfoNetBuilder*) clearLPotResult {
-  result.hasLPotResult = NO;
-  result.lPotResult = 0L;
+  resultCrbBillInfoNet.hasLPotResult = NO;
+  resultCrbBillInfoNet.lPotResult = 0L;
   return self;
 }
 @end
@@ -1214,67 +1284,67 @@ static CrbBillInfoNet* defaultCrbBillInfoNetInstance = nil;
 - (BOOL) hasStCrbBillInfoNet {
   return !!hasStCrbBillInfoNet_;
 }
-- (void) setHasStCrbBillInfoNet:(BOOL) value_ {
-  hasStCrbBillInfoNet_ = !!value_;
+- (void) setHasStCrbBillInfoNet:(BOOL) _value_ {
+  hasStCrbBillInfoNet_ = !!_value_;
 }
 @synthesize stCrbBillInfoNet;
 - (BOOL) hasBClubManager {
   return !!hasBClubManager_;
 }
-- (void) setHasBClubManager:(BOOL) value_ {
-  hasBClubManager_ = !!value_;
+- (void) setHasBClubManager:(BOOL) _value_ {
+  hasBClubManager_ = !!_value_;
 }
 @synthesize bClubManager;
 - (BOOL) hasSFromClubName {
   return !!hasSFromClubName_;
 }
-- (void) setHasSFromClubName:(BOOL) value_ {
-  hasSFromClubName_ = !!value_;
+- (void) setHasSFromClubName:(BOOL) _value_ {
+  hasSFromClubName_ = !!_value_;
 }
 @synthesize sFromClubName;
 - (BOOL) hasSFromClubUrl {
   return !!hasSFromClubUrl_;
 }
-- (void) setHasSFromClubUrl:(BOOL) value_ {
-  hasSFromClubUrl_ = !!value_;
+- (void) setHasSFromClubUrl:(BOOL) _value_ {
+  hasSFromClubUrl_ = !!_value_;
 }
 @synthesize sFromClubUrl;
 - (BOOL) hasSFromClubCreatorName {
   return !!hasSFromClubCreatorName_;
 }
-- (void) setHasSFromClubCreatorName:(BOOL) value_ {
-  hasSFromClubCreatorName_ = !!value_;
+- (void) setHasSFromClubCreatorName:(BOOL) _value_ {
+  hasSFromClubCreatorName_ = !!_value_;
 }
 @synthesize sFromClubCreatorName;
 - (BOOL) hasLFromClubCreatorNameUuid {
   return !!hasLFromClubCreatorNameUuid_;
 }
-- (void) setHasLFromClubCreatorNameUuid:(BOOL) value_ {
-  hasLFromClubCreatorNameUuid_ = !!value_;
+- (void) setHasLFromClubCreatorNameUuid:(BOOL) _value_ {
+  hasLFromClubCreatorNameUuid_ = !!_value_;
 }
 @synthesize lFromClubCreatorNameUuid;
 - (BOOL) hasSBillUrl {
   return !!hasSBillUrl_;
 }
-- (void) setHasSBillUrl:(BOOL) value_ {
-  hasSBillUrl_ = !!value_;
+- (void) setHasSBillUrl:(BOOL) _value_ {
+  hasSBillUrl_ = !!_value_;
 }
 @synthesize sBillUrl;
 - (BOOL) hasSBillShareUrl {
   return !!hasSBillShareUrl_;
 }
-- (void) setHasSBillShareUrl:(BOOL) value_ {
-  hasSBillShareUrl_ = !!value_;
+- (void) setHasSBillShareUrl:(BOOL) _value_ {
+  hasSBillShareUrl_ = !!_value_;
 }
 @synthesize sBillShareUrl;
 - (BOOL) hasBCredit {
   return !!hasBCredit_;
 }
-- (void) setHasBCredit:(BOOL) value_ {
-  hasBCredit_ = !!value_;
+- (void) setHasBCredit:(BOOL) _value_ {
+  hasBCredit_ = !!_value_;
 }
 @synthesize bCredit;
-- (id) init {
+- (instancetype) init {
   if ((self = [super init])) {
     self.stCrbBillInfoNet = [CrbBillInfoNet defaultInstance];
     self.bClubManager = 0;
@@ -1294,10 +1364,10 @@ static CrbBillBaseInfoNet* defaultCrbBillBaseInfoNetInstance = nil;
     defaultCrbBillBaseInfoNetInstance = [[CrbBillBaseInfoNet alloc] init];
   }
 }
-+ (CrbBillBaseInfoNet*) defaultInstance {
++ (instancetype) defaultInstance {
   return defaultCrbBillBaseInfoNetInstance;
 }
-- (CrbBillBaseInfoNet*) defaultInstance {
+- (instancetype) defaultInstance {
   return defaultCrbBillBaseInfoNetInstance;
 }
 - (BOOL) isInitialized {
@@ -1439,6 +1509,38 @@ static CrbBillBaseInfoNet* defaultCrbBillBaseInfoNetInstance = nil;
   }
   [self.unknownFields writeDescriptionTo:output withIndent:indent];
 }
+- (void) storeInDictionary:(NSMutableDictionary *)dictionary {
+  if (self.hasStCrbBillInfoNet) {
+   NSMutableDictionary *messageDictionary = [NSMutableDictionary dictionary]; 
+   [self.stCrbBillInfoNet storeInDictionary:messageDictionary];
+   [dictionary setObject:[NSDictionary dictionaryWithDictionary:messageDictionary] forKey:@"stCrbBillInfoNet"];
+  }
+  if (self.hasBClubManager) {
+    [dictionary setObject: [NSNumber numberWithInteger:self.bClubManager] forKey: @"bClubManager"];
+  }
+  if (self.hasSFromClubName) {
+    [dictionary setObject: self.sFromClubName forKey: @"sFromClubName"];
+  }
+  if (self.hasSFromClubUrl) {
+    [dictionary setObject: self.sFromClubUrl forKey: @"sFromClubUrl"];
+  }
+  if (self.hasSFromClubCreatorName) {
+    [dictionary setObject: self.sFromClubCreatorName forKey: @"sFromClubCreatorName"];
+  }
+  if (self.hasLFromClubCreatorNameUuid) {
+    [dictionary setObject: [NSNumber numberWithLongLong:self.lFromClubCreatorNameUuid] forKey: @"lFromClubCreatorNameUuid"];
+  }
+  if (self.hasSBillUrl) {
+    [dictionary setObject: self.sBillUrl forKey: @"sBillUrl"];
+  }
+  if (self.hasSBillShareUrl) {
+    [dictionary setObject: self.sBillShareUrl forKey: @"sBillShareUrl"];
+  }
+  if (self.hasBCredit) {
+    [dictionary setObject: [NSNumber numberWithInteger:self.bCredit] forKey: @"bCredit"];
+  }
+  [self.unknownFields storeInDictionary:dictionary];
+}
 - (BOOL) isEqual:(id)other {
   if (other == self) {
     return YES;
@@ -1503,26 +1605,26 @@ static CrbBillBaseInfoNet* defaultCrbBillBaseInfoNetInstance = nil;
 @end
 
 @interface CrbBillBaseInfoNetBuilder()
-@property (strong) CrbBillBaseInfoNet* result;
+@property (strong) CrbBillBaseInfoNet* resultCrbBillBaseInfoNet;
 @end
 
 @implementation CrbBillBaseInfoNetBuilder
-@synthesize result;
-- (id) init {
+@synthesize resultCrbBillBaseInfoNet;
+- (instancetype) init {
   if ((self = [super init])) {
-    self.result = [[CrbBillBaseInfoNet alloc] init];
+    self.resultCrbBillBaseInfoNet = [[CrbBillBaseInfoNet alloc] init];
   }
   return self;
 }
 - (PBGeneratedMessage*) internalGetResult {
-  return result;
+  return resultCrbBillBaseInfoNet;
 }
 - (CrbBillBaseInfoNetBuilder*) clear {
-  self.result = [[CrbBillBaseInfoNet alloc] init];
+  self.resultCrbBillBaseInfoNet = [[CrbBillBaseInfoNet alloc] init];
   return self;
 }
 - (CrbBillBaseInfoNetBuilder*) clone {
-  return [CrbBillBaseInfoNet builderWithPrototype:result];
+  return [CrbBillBaseInfoNet builderWithPrototype:resultCrbBillBaseInfoNet];
 }
 - (CrbBillBaseInfoNet*) defaultInstance {
   return [CrbBillBaseInfoNet defaultInstance];
@@ -1532,8 +1634,8 @@ static CrbBillBaseInfoNet* defaultCrbBillBaseInfoNetInstance = nil;
   return [self buildPartial];
 }
 - (CrbBillBaseInfoNet*) buildPartial {
-  CrbBillBaseInfoNet* returnMe = result;
-  self.result = nil;
+  CrbBillBaseInfoNet* returnMe = resultCrbBillBaseInfoNet;
+  self.resultCrbBillBaseInfoNet = nil;
   return returnMe;
 }
 - (CrbBillBaseInfoNetBuilder*) mergeFrom:(CrbBillBaseInfoNet*) other {
@@ -1633,161 +1735,161 @@ static CrbBillBaseInfoNet* defaultCrbBillBaseInfoNetInstance = nil;
   }
 }
 - (BOOL) hasStCrbBillInfoNet {
-  return result.hasStCrbBillInfoNet;
+  return resultCrbBillBaseInfoNet.hasStCrbBillInfoNet;
 }
 - (CrbBillInfoNet*) stCrbBillInfoNet {
-  return result.stCrbBillInfoNet;
+  return resultCrbBillBaseInfoNet.stCrbBillInfoNet;
 }
 - (CrbBillBaseInfoNetBuilder*) setStCrbBillInfoNet:(CrbBillInfoNet*) value {
-  result.hasStCrbBillInfoNet = YES;
-  result.stCrbBillInfoNet = value;
+  resultCrbBillBaseInfoNet.hasStCrbBillInfoNet = YES;
+  resultCrbBillBaseInfoNet.stCrbBillInfoNet = value;
   return self;
 }
 - (CrbBillBaseInfoNetBuilder*) setStCrbBillInfoNetBuilder:(CrbBillInfoNetBuilder*) builderForValue {
   return [self setStCrbBillInfoNet:[builderForValue build]];
 }
 - (CrbBillBaseInfoNetBuilder*) mergeStCrbBillInfoNet:(CrbBillInfoNet*) value {
-  if (result.hasStCrbBillInfoNet &&
-      result.stCrbBillInfoNet != [CrbBillInfoNet defaultInstance]) {
-    result.stCrbBillInfoNet =
-      [[[CrbBillInfoNet builderWithPrototype:result.stCrbBillInfoNet] mergeFrom:value] buildPartial];
+  if (resultCrbBillBaseInfoNet.hasStCrbBillInfoNet &&
+      resultCrbBillBaseInfoNet.stCrbBillInfoNet != [CrbBillInfoNet defaultInstance]) {
+    resultCrbBillBaseInfoNet.stCrbBillInfoNet =
+      [[[CrbBillInfoNet builderWithPrototype:resultCrbBillBaseInfoNet.stCrbBillInfoNet] mergeFrom:value] buildPartial];
   } else {
-    result.stCrbBillInfoNet = value;
+    resultCrbBillBaseInfoNet.stCrbBillInfoNet = value;
   }
-  result.hasStCrbBillInfoNet = YES;
+  resultCrbBillBaseInfoNet.hasStCrbBillInfoNet = YES;
   return self;
 }
 - (CrbBillBaseInfoNetBuilder*) clearStCrbBillInfoNet {
-  result.hasStCrbBillInfoNet = NO;
-  result.stCrbBillInfoNet = [CrbBillInfoNet defaultInstance];
+  resultCrbBillBaseInfoNet.hasStCrbBillInfoNet = NO;
+  resultCrbBillBaseInfoNet.stCrbBillInfoNet = [CrbBillInfoNet defaultInstance];
   return self;
 }
 - (BOOL) hasBClubManager {
-  return result.hasBClubManager;
+  return resultCrbBillBaseInfoNet.hasBClubManager;
 }
 - (SInt32) bClubManager {
-  return result.bClubManager;
+  return resultCrbBillBaseInfoNet.bClubManager;
 }
 - (CrbBillBaseInfoNetBuilder*) setBClubManager:(SInt32) value {
-  result.hasBClubManager = YES;
-  result.bClubManager = value;
+  resultCrbBillBaseInfoNet.hasBClubManager = YES;
+  resultCrbBillBaseInfoNet.bClubManager = value;
   return self;
 }
 - (CrbBillBaseInfoNetBuilder*) clearBClubManager {
-  result.hasBClubManager = NO;
-  result.bClubManager = 0;
+  resultCrbBillBaseInfoNet.hasBClubManager = NO;
+  resultCrbBillBaseInfoNet.bClubManager = 0;
   return self;
 }
 - (BOOL) hasSFromClubName {
-  return result.hasSFromClubName;
+  return resultCrbBillBaseInfoNet.hasSFromClubName;
 }
 - (NSString*) sFromClubName {
-  return result.sFromClubName;
+  return resultCrbBillBaseInfoNet.sFromClubName;
 }
 - (CrbBillBaseInfoNetBuilder*) setSFromClubName:(NSString*) value {
-  result.hasSFromClubName = YES;
-  result.sFromClubName = value;
+  resultCrbBillBaseInfoNet.hasSFromClubName = YES;
+  resultCrbBillBaseInfoNet.sFromClubName = value;
   return self;
 }
 - (CrbBillBaseInfoNetBuilder*) clearSFromClubName {
-  result.hasSFromClubName = NO;
-  result.sFromClubName = @"";
+  resultCrbBillBaseInfoNet.hasSFromClubName = NO;
+  resultCrbBillBaseInfoNet.sFromClubName = @"";
   return self;
 }
 - (BOOL) hasSFromClubUrl {
-  return result.hasSFromClubUrl;
+  return resultCrbBillBaseInfoNet.hasSFromClubUrl;
 }
 - (NSString*) sFromClubUrl {
-  return result.sFromClubUrl;
+  return resultCrbBillBaseInfoNet.sFromClubUrl;
 }
 - (CrbBillBaseInfoNetBuilder*) setSFromClubUrl:(NSString*) value {
-  result.hasSFromClubUrl = YES;
-  result.sFromClubUrl = value;
+  resultCrbBillBaseInfoNet.hasSFromClubUrl = YES;
+  resultCrbBillBaseInfoNet.sFromClubUrl = value;
   return self;
 }
 - (CrbBillBaseInfoNetBuilder*) clearSFromClubUrl {
-  result.hasSFromClubUrl = NO;
-  result.sFromClubUrl = @"";
+  resultCrbBillBaseInfoNet.hasSFromClubUrl = NO;
+  resultCrbBillBaseInfoNet.sFromClubUrl = @"";
   return self;
 }
 - (BOOL) hasSFromClubCreatorName {
-  return result.hasSFromClubCreatorName;
+  return resultCrbBillBaseInfoNet.hasSFromClubCreatorName;
 }
 - (NSString*) sFromClubCreatorName {
-  return result.sFromClubCreatorName;
+  return resultCrbBillBaseInfoNet.sFromClubCreatorName;
 }
 - (CrbBillBaseInfoNetBuilder*) setSFromClubCreatorName:(NSString*) value {
-  result.hasSFromClubCreatorName = YES;
-  result.sFromClubCreatorName = value;
+  resultCrbBillBaseInfoNet.hasSFromClubCreatorName = YES;
+  resultCrbBillBaseInfoNet.sFromClubCreatorName = value;
   return self;
 }
 - (CrbBillBaseInfoNetBuilder*) clearSFromClubCreatorName {
-  result.hasSFromClubCreatorName = NO;
-  result.sFromClubCreatorName = @"";
+  resultCrbBillBaseInfoNet.hasSFromClubCreatorName = NO;
+  resultCrbBillBaseInfoNet.sFromClubCreatorName = @"";
   return self;
 }
 - (BOOL) hasLFromClubCreatorNameUuid {
-  return result.hasLFromClubCreatorNameUuid;
+  return resultCrbBillBaseInfoNet.hasLFromClubCreatorNameUuid;
 }
 - (SInt64) lFromClubCreatorNameUuid {
-  return result.lFromClubCreatorNameUuid;
+  return resultCrbBillBaseInfoNet.lFromClubCreatorNameUuid;
 }
 - (CrbBillBaseInfoNetBuilder*) setLFromClubCreatorNameUuid:(SInt64) value {
-  result.hasLFromClubCreatorNameUuid = YES;
-  result.lFromClubCreatorNameUuid = value;
+  resultCrbBillBaseInfoNet.hasLFromClubCreatorNameUuid = YES;
+  resultCrbBillBaseInfoNet.lFromClubCreatorNameUuid = value;
   return self;
 }
 - (CrbBillBaseInfoNetBuilder*) clearLFromClubCreatorNameUuid {
-  result.hasLFromClubCreatorNameUuid = NO;
-  result.lFromClubCreatorNameUuid = 0L;
+  resultCrbBillBaseInfoNet.hasLFromClubCreatorNameUuid = NO;
+  resultCrbBillBaseInfoNet.lFromClubCreatorNameUuid = 0L;
   return self;
 }
 - (BOOL) hasSBillUrl {
-  return result.hasSBillUrl;
+  return resultCrbBillBaseInfoNet.hasSBillUrl;
 }
 - (NSString*) sBillUrl {
-  return result.sBillUrl;
+  return resultCrbBillBaseInfoNet.sBillUrl;
 }
 - (CrbBillBaseInfoNetBuilder*) setSBillUrl:(NSString*) value {
-  result.hasSBillUrl = YES;
-  result.sBillUrl = value;
+  resultCrbBillBaseInfoNet.hasSBillUrl = YES;
+  resultCrbBillBaseInfoNet.sBillUrl = value;
   return self;
 }
 - (CrbBillBaseInfoNetBuilder*) clearSBillUrl {
-  result.hasSBillUrl = NO;
-  result.sBillUrl = @"";
+  resultCrbBillBaseInfoNet.hasSBillUrl = NO;
+  resultCrbBillBaseInfoNet.sBillUrl = @"";
   return self;
 }
 - (BOOL) hasSBillShareUrl {
-  return result.hasSBillShareUrl;
+  return resultCrbBillBaseInfoNet.hasSBillShareUrl;
 }
 - (NSString*) sBillShareUrl {
-  return result.sBillShareUrl;
+  return resultCrbBillBaseInfoNet.sBillShareUrl;
 }
 - (CrbBillBaseInfoNetBuilder*) setSBillShareUrl:(NSString*) value {
-  result.hasSBillShareUrl = YES;
-  result.sBillShareUrl = value;
+  resultCrbBillBaseInfoNet.hasSBillShareUrl = YES;
+  resultCrbBillBaseInfoNet.sBillShareUrl = value;
   return self;
 }
 - (CrbBillBaseInfoNetBuilder*) clearSBillShareUrl {
-  result.hasSBillShareUrl = NO;
-  result.sBillShareUrl = @"";
+  resultCrbBillBaseInfoNet.hasSBillShareUrl = NO;
+  resultCrbBillBaseInfoNet.sBillShareUrl = @"";
   return self;
 }
 - (BOOL) hasBCredit {
-  return result.hasBCredit;
+  return resultCrbBillBaseInfoNet.hasBCredit;
 }
 - (SInt32) bCredit {
-  return result.bCredit;
+  return resultCrbBillBaseInfoNet.bCredit;
 }
 - (CrbBillBaseInfoNetBuilder*) setBCredit:(SInt32) value {
-  result.hasBCredit = YES;
-  result.bCredit = value;
+  resultCrbBillBaseInfoNet.hasBCredit = YES;
+  resultCrbBillBaseInfoNet.bCredit = value;
   return self;
 }
 - (CrbBillBaseInfoNetBuilder*) clearBCredit {
-  result.hasBCredit = NO;
-  result.bCredit = 0;
+  resultCrbBillBaseInfoNet.hasBCredit = NO;
+  resultCrbBillBaseInfoNet.bCredit = 0;
   return self;
 }
 @end
@@ -1809,67 +1911,67 @@ static CrbBillBaseInfoNet* defaultCrbBillBaseInfoNetInstance = nil;
 - (BOOL) hasUuid {
   return !!hasUuid_;
 }
-- (void) setHasUuid:(BOOL) value_ {
-  hasUuid_ = !!value_;
+- (void) setHasUuid:(BOOL) _value_ {
+  hasUuid_ = !!_value_;
 }
 @synthesize uuid;
 - (BOOL) hasLTotalBuyStacks {
   return !!hasLTotalBuyStacks_;
 }
-- (void) setHasLTotalBuyStacks:(BOOL) value_ {
-  hasLTotalBuyStacks_ = !!value_;
+- (void) setHasLTotalBuyStacks:(BOOL) _value_ {
+  hasLTotalBuyStacks_ = !!_value_;
 }
 @synthesize lTotalBuyStacks;
 - (BOOL) hasLRemainBuyStacks {
   return !!hasLRemainBuyStacks_;
 }
-- (void) setHasLRemainBuyStacks:(BOOL) value_ {
-  hasLRemainBuyStacks_ = !!value_;
+- (void) setHasLRemainBuyStacks:(BOOL) _value_ {
+  hasLRemainBuyStacks_ = !!_value_;
 }
 @synthesize lRemainBuyStacks;
 - (BOOL) hasLClubId {
   return !!hasLClubId_;
 }
-- (void) setHasLClubId:(BOOL) value_ {
-  hasLClubId_ = !!value_;
+- (void) setHasLClubId:(BOOL) _value_ {
+  hasLClubId_ = !!_value_;
 }
 @synthesize lClubId;
 - (BOOL) hasSClubName {
   return !!hasSClubName_;
 }
-- (void) setHasSClubName:(BOOL) value_ {
-  hasSClubName_ = !!value_;
+- (void) setHasSClubName:(BOOL) _value_ {
+  hasSClubName_ = !!_value_;
 }
 @synthesize sClubName;
 - (BOOL) hasBDealer {
   return !!hasBDealer_;
 }
-- (void) setHasBDealer:(BOOL) value_ {
-  hasBDealer_ = !!value_;
+- (void) setHasBDealer:(BOOL) _value_ {
+  hasBDealer_ = !!_value_;
 }
 @synthesize bDealer;
 - (BOOL) hasLDealerProfitStacks {
   return !!hasLDealerProfitStacks_;
 }
-- (void) setHasLDealerProfitStacks:(BOOL) value_ {
-  hasLDealerProfitStacks_ = !!value_;
+- (void) setHasLDealerProfitStacks:(BOOL) _value_ {
+  hasLDealerProfitStacks_ = !!_value_;
 }
 @synthesize lDealerProfitStacks;
 - (BOOL) hasLPotAnte {
   return !!hasLPotAnte_;
 }
-- (void) setHasLPotAnte:(BOOL) value_ {
-  hasLPotAnte_ = !!value_;
+- (void) setHasLPotAnte:(BOOL) _value_ {
+  hasLPotAnte_ = !!_value_;
 }
 @synthesize lPotAnte;
 - (BOOL) hasLWinPoolNum {
   return !!hasLWinPoolNum_;
 }
-- (void) setHasLWinPoolNum:(BOOL) value_ {
-  hasLWinPoolNum_ = !!value_;
+- (void) setHasLWinPoolNum:(BOOL) _value_ {
+  hasLWinPoolNum_ = !!_value_;
 }
 @synthesize lWinPoolNum;
-- (id) init {
+- (instancetype) init {
   if ((self = [super init])) {
     self.uuid = 0L;
     self.lTotalBuyStacks = 0L;
@@ -1889,10 +1991,10 @@ static UserCrbBillInfoNet* defaultUserCrbBillInfoNetInstance = nil;
     defaultUserCrbBillInfoNetInstance = [[UserCrbBillInfoNet alloc] init];
   }
 }
-+ (UserCrbBillInfoNet*) defaultInstance {
++ (instancetype) defaultInstance {
   return defaultUserCrbBillInfoNetInstance;
 }
-- (UserCrbBillInfoNet*) defaultInstance {
+- (instancetype) defaultInstance {
   return defaultUserCrbBillInfoNetInstance;
 }
 - (BOOL) isInitialized {
@@ -2029,6 +2131,36 @@ static UserCrbBillInfoNet* defaultUserCrbBillInfoNetInstance = nil;
   }
   [self.unknownFields writeDescriptionTo:output withIndent:indent];
 }
+- (void) storeInDictionary:(NSMutableDictionary *)dictionary {
+  if (self.hasUuid) {
+    [dictionary setObject: [NSNumber numberWithLongLong:self.uuid] forKey: @"uuid"];
+  }
+  if (self.hasLTotalBuyStacks) {
+    [dictionary setObject: [NSNumber numberWithLongLong:self.lTotalBuyStacks] forKey: @"lTotalBuyStacks"];
+  }
+  if (self.hasLRemainBuyStacks) {
+    [dictionary setObject: [NSNumber numberWithLongLong:self.lRemainBuyStacks] forKey: @"lRemainBuyStacks"];
+  }
+  if (self.hasLClubId) {
+    [dictionary setObject: [NSNumber numberWithLongLong:self.lClubId] forKey: @"lClubId"];
+  }
+  if (self.hasSClubName) {
+    [dictionary setObject: self.sClubName forKey: @"sClubName"];
+  }
+  if (self.hasBDealer) {
+    [dictionary setObject: [NSNumber numberWithInteger:self.bDealer] forKey: @"bDealer"];
+  }
+  if (self.hasLDealerProfitStacks) {
+    [dictionary setObject: [NSNumber numberWithLongLong:self.lDealerProfitStacks] forKey: @"lDealerProfitStacks"];
+  }
+  if (self.hasLPotAnte) {
+    [dictionary setObject: [NSNumber numberWithLongLong:self.lPotAnte] forKey: @"lPotAnte"];
+  }
+  if (self.hasLWinPoolNum) {
+    [dictionary setObject: [NSNumber numberWithLongLong:self.lWinPoolNum] forKey: @"lWinPoolNum"];
+  }
+  [self.unknownFields storeInDictionary:dictionary];
+}
 - (BOOL) isEqual:(id)other {
   if (other == self) {
     return YES;
@@ -2093,26 +2225,26 @@ static UserCrbBillInfoNet* defaultUserCrbBillInfoNetInstance = nil;
 @end
 
 @interface UserCrbBillInfoNetBuilder()
-@property (strong) UserCrbBillInfoNet* result;
+@property (strong) UserCrbBillInfoNet* resultUserCrbBillInfoNet;
 @end
 
 @implementation UserCrbBillInfoNetBuilder
-@synthesize result;
-- (id) init {
+@synthesize resultUserCrbBillInfoNet;
+- (instancetype) init {
   if ((self = [super init])) {
-    self.result = [[UserCrbBillInfoNet alloc] init];
+    self.resultUserCrbBillInfoNet = [[UserCrbBillInfoNet alloc] init];
   }
   return self;
 }
 - (PBGeneratedMessage*) internalGetResult {
-  return result;
+  return resultUserCrbBillInfoNet;
 }
 - (UserCrbBillInfoNetBuilder*) clear {
-  self.result = [[UserCrbBillInfoNet alloc] init];
+  self.resultUserCrbBillInfoNet = [[UserCrbBillInfoNet alloc] init];
   return self;
 }
 - (UserCrbBillInfoNetBuilder*) clone {
-  return [UserCrbBillInfoNet builderWithPrototype:result];
+  return [UserCrbBillInfoNet builderWithPrototype:resultUserCrbBillInfoNet];
 }
 - (UserCrbBillInfoNet*) defaultInstance {
   return [UserCrbBillInfoNet defaultInstance];
@@ -2122,8 +2254,8 @@ static UserCrbBillInfoNet* defaultUserCrbBillInfoNetInstance = nil;
   return [self buildPartial];
 }
 - (UserCrbBillInfoNet*) buildPartial {
-  UserCrbBillInfoNet* returnMe = result;
-  self.result = nil;
+  UserCrbBillInfoNet* returnMe = resultUserCrbBillInfoNet;
+  self.resultUserCrbBillInfoNet = nil;
   return returnMe;
 }
 - (UserCrbBillInfoNetBuilder*) mergeFrom:(UserCrbBillInfoNet*) other {
@@ -2218,147 +2350,147 @@ static UserCrbBillInfoNet* defaultUserCrbBillInfoNetInstance = nil;
   }
 }
 - (BOOL) hasUuid {
-  return result.hasUuid;
+  return resultUserCrbBillInfoNet.hasUuid;
 }
 - (SInt64) uuid {
-  return result.uuid;
+  return resultUserCrbBillInfoNet.uuid;
 }
 - (UserCrbBillInfoNetBuilder*) setUuid:(SInt64) value {
-  result.hasUuid = YES;
-  result.uuid = value;
+  resultUserCrbBillInfoNet.hasUuid = YES;
+  resultUserCrbBillInfoNet.uuid = value;
   return self;
 }
 - (UserCrbBillInfoNetBuilder*) clearUuid {
-  result.hasUuid = NO;
-  result.uuid = 0L;
+  resultUserCrbBillInfoNet.hasUuid = NO;
+  resultUserCrbBillInfoNet.uuid = 0L;
   return self;
 }
 - (BOOL) hasLTotalBuyStacks {
-  return result.hasLTotalBuyStacks;
+  return resultUserCrbBillInfoNet.hasLTotalBuyStacks;
 }
 - (SInt64) lTotalBuyStacks {
-  return result.lTotalBuyStacks;
+  return resultUserCrbBillInfoNet.lTotalBuyStacks;
 }
 - (UserCrbBillInfoNetBuilder*) setLTotalBuyStacks:(SInt64) value {
-  result.hasLTotalBuyStacks = YES;
-  result.lTotalBuyStacks = value;
+  resultUserCrbBillInfoNet.hasLTotalBuyStacks = YES;
+  resultUserCrbBillInfoNet.lTotalBuyStacks = value;
   return self;
 }
 - (UserCrbBillInfoNetBuilder*) clearLTotalBuyStacks {
-  result.hasLTotalBuyStacks = NO;
-  result.lTotalBuyStacks = 0L;
+  resultUserCrbBillInfoNet.hasLTotalBuyStacks = NO;
+  resultUserCrbBillInfoNet.lTotalBuyStacks = 0L;
   return self;
 }
 - (BOOL) hasLRemainBuyStacks {
-  return result.hasLRemainBuyStacks;
+  return resultUserCrbBillInfoNet.hasLRemainBuyStacks;
 }
 - (SInt64) lRemainBuyStacks {
-  return result.lRemainBuyStacks;
+  return resultUserCrbBillInfoNet.lRemainBuyStacks;
 }
 - (UserCrbBillInfoNetBuilder*) setLRemainBuyStacks:(SInt64) value {
-  result.hasLRemainBuyStacks = YES;
-  result.lRemainBuyStacks = value;
+  resultUserCrbBillInfoNet.hasLRemainBuyStacks = YES;
+  resultUserCrbBillInfoNet.lRemainBuyStacks = value;
   return self;
 }
 - (UserCrbBillInfoNetBuilder*) clearLRemainBuyStacks {
-  result.hasLRemainBuyStacks = NO;
-  result.lRemainBuyStacks = 0L;
+  resultUserCrbBillInfoNet.hasLRemainBuyStacks = NO;
+  resultUserCrbBillInfoNet.lRemainBuyStacks = 0L;
   return self;
 }
 - (BOOL) hasLClubId {
-  return result.hasLClubId;
+  return resultUserCrbBillInfoNet.hasLClubId;
 }
 - (SInt64) lClubId {
-  return result.lClubId;
+  return resultUserCrbBillInfoNet.lClubId;
 }
 - (UserCrbBillInfoNetBuilder*) setLClubId:(SInt64) value {
-  result.hasLClubId = YES;
-  result.lClubId = value;
+  resultUserCrbBillInfoNet.hasLClubId = YES;
+  resultUserCrbBillInfoNet.lClubId = value;
   return self;
 }
 - (UserCrbBillInfoNetBuilder*) clearLClubId {
-  result.hasLClubId = NO;
-  result.lClubId = 0L;
+  resultUserCrbBillInfoNet.hasLClubId = NO;
+  resultUserCrbBillInfoNet.lClubId = 0L;
   return self;
 }
 - (BOOL) hasSClubName {
-  return result.hasSClubName;
+  return resultUserCrbBillInfoNet.hasSClubName;
 }
 - (NSString*) sClubName {
-  return result.sClubName;
+  return resultUserCrbBillInfoNet.sClubName;
 }
 - (UserCrbBillInfoNetBuilder*) setSClubName:(NSString*) value {
-  result.hasSClubName = YES;
-  result.sClubName = value;
+  resultUserCrbBillInfoNet.hasSClubName = YES;
+  resultUserCrbBillInfoNet.sClubName = value;
   return self;
 }
 - (UserCrbBillInfoNetBuilder*) clearSClubName {
-  result.hasSClubName = NO;
-  result.sClubName = @"";
+  resultUserCrbBillInfoNet.hasSClubName = NO;
+  resultUserCrbBillInfoNet.sClubName = @"";
   return self;
 }
 - (BOOL) hasBDealer {
-  return result.hasBDealer;
+  return resultUserCrbBillInfoNet.hasBDealer;
 }
 - (SInt32) bDealer {
-  return result.bDealer;
+  return resultUserCrbBillInfoNet.bDealer;
 }
 - (UserCrbBillInfoNetBuilder*) setBDealer:(SInt32) value {
-  result.hasBDealer = YES;
-  result.bDealer = value;
+  resultUserCrbBillInfoNet.hasBDealer = YES;
+  resultUserCrbBillInfoNet.bDealer = value;
   return self;
 }
 - (UserCrbBillInfoNetBuilder*) clearBDealer {
-  result.hasBDealer = NO;
-  result.bDealer = 0;
+  resultUserCrbBillInfoNet.hasBDealer = NO;
+  resultUserCrbBillInfoNet.bDealer = 0;
   return self;
 }
 - (BOOL) hasLDealerProfitStacks {
-  return result.hasLDealerProfitStacks;
+  return resultUserCrbBillInfoNet.hasLDealerProfitStacks;
 }
 - (SInt64) lDealerProfitStacks {
-  return result.lDealerProfitStacks;
+  return resultUserCrbBillInfoNet.lDealerProfitStacks;
 }
 - (UserCrbBillInfoNetBuilder*) setLDealerProfitStacks:(SInt64) value {
-  result.hasLDealerProfitStacks = YES;
-  result.lDealerProfitStacks = value;
+  resultUserCrbBillInfoNet.hasLDealerProfitStacks = YES;
+  resultUserCrbBillInfoNet.lDealerProfitStacks = value;
   return self;
 }
 - (UserCrbBillInfoNetBuilder*) clearLDealerProfitStacks {
-  result.hasLDealerProfitStacks = NO;
-  result.lDealerProfitStacks = 0L;
+  resultUserCrbBillInfoNet.hasLDealerProfitStacks = NO;
+  resultUserCrbBillInfoNet.lDealerProfitStacks = 0L;
   return self;
 }
 - (BOOL) hasLPotAnte {
-  return result.hasLPotAnte;
+  return resultUserCrbBillInfoNet.hasLPotAnte;
 }
 - (SInt64) lPotAnte {
-  return result.lPotAnte;
+  return resultUserCrbBillInfoNet.lPotAnte;
 }
 - (UserCrbBillInfoNetBuilder*) setLPotAnte:(SInt64) value {
-  result.hasLPotAnte = YES;
-  result.lPotAnte = value;
+  resultUserCrbBillInfoNet.hasLPotAnte = YES;
+  resultUserCrbBillInfoNet.lPotAnte = value;
   return self;
 }
 - (UserCrbBillInfoNetBuilder*) clearLPotAnte {
-  result.hasLPotAnte = NO;
-  result.lPotAnte = 0L;
+  resultUserCrbBillInfoNet.hasLPotAnte = NO;
+  resultUserCrbBillInfoNet.lPotAnte = 0L;
   return self;
 }
 - (BOOL) hasLWinPoolNum {
-  return result.hasLWinPoolNum;
+  return resultUserCrbBillInfoNet.hasLWinPoolNum;
 }
 - (SInt64) lWinPoolNum {
-  return result.lWinPoolNum;
+  return resultUserCrbBillInfoNet.lWinPoolNum;
 }
 - (UserCrbBillInfoNetBuilder*) setLWinPoolNum:(SInt64) value {
-  result.hasLWinPoolNum = YES;
-  result.lWinPoolNum = value;
+  resultUserCrbBillInfoNet.hasLWinPoolNum = YES;
+  resultUserCrbBillInfoNet.lWinPoolNum = value;
   return self;
 }
 - (UserCrbBillInfoNetBuilder*) clearLWinPoolNum {
-  result.hasLWinPoolNum = NO;
-  result.lWinPoolNum = 0L;
+  resultUserCrbBillInfoNet.hasLWinPoolNum = NO;
+  resultUserCrbBillInfoNet.lWinPoolNum = 0L;
   return self;
 }
 @end
@@ -2373,18 +2505,18 @@ static UserCrbBillInfoNet* defaultUserCrbBillInfoNetInstance = nil;
 - (BOOL) hasStCrbBillBaseInfoNet {
   return !!hasStCrbBillBaseInfoNet_;
 }
-- (void) setHasStCrbBillBaseInfoNet:(BOOL) value_ {
-  hasStCrbBillBaseInfoNet_ = !!value_;
+- (void) setHasStCrbBillBaseInfoNet:(BOOL) _value_ {
+  hasStCrbBillBaseInfoNet_ = !!_value_;
 }
 @synthesize stCrbBillBaseInfoNet;
 - (BOOL) hasLShareUuid {
   return !!hasLShareUuid_;
 }
-- (void) setHasLShareUuid:(BOOL) value_ {
-  hasLShareUuid_ = !!value_;
+- (void) setHasLShareUuid:(BOOL) _value_ {
+  hasLShareUuid_ = !!_value_;
 }
 @synthesize lShareUuid;
-- (id) init {
+- (instancetype) init {
   if ((self = [super init])) {
     self.stCrbBillBaseInfoNet = [CrbBillBaseInfoNet defaultInstance];
     self.lShareUuid = 0L;
@@ -2397,10 +2529,10 @@ static ShareCrbBillInfoNet* defaultShareCrbBillInfoNetInstance = nil;
     defaultShareCrbBillInfoNetInstance = [[ShareCrbBillInfoNet alloc] init];
   }
 }
-+ (ShareCrbBillInfoNet*) defaultInstance {
++ (instancetype) defaultInstance {
   return defaultShareCrbBillInfoNetInstance;
 }
-- (ShareCrbBillInfoNet*) defaultInstance {
+- (instancetype) defaultInstance {
   return defaultShareCrbBillInfoNetInstance;
 }
 - (BOOL) isInitialized {
@@ -2480,6 +2612,17 @@ static ShareCrbBillInfoNet* defaultShareCrbBillInfoNetInstance = nil;
   }
   [self.unknownFields writeDescriptionTo:output withIndent:indent];
 }
+- (void) storeInDictionary:(NSMutableDictionary *)dictionary {
+  if (self.hasStCrbBillBaseInfoNet) {
+   NSMutableDictionary *messageDictionary = [NSMutableDictionary dictionary]; 
+   [self.stCrbBillBaseInfoNet storeInDictionary:messageDictionary];
+   [dictionary setObject:[NSDictionary dictionaryWithDictionary:messageDictionary] forKey:@"stCrbBillBaseInfoNet"];
+  }
+  if (self.hasLShareUuid) {
+    [dictionary setObject: [NSNumber numberWithLongLong:self.lShareUuid] forKey: @"lShareUuid"];
+  }
+  [self.unknownFields storeInDictionary:dictionary];
+}
 - (BOOL) isEqual:(id)other {
   if (other == self) {
     return YES;
@@ -2509,26 +2652,26 @@ static ShareCrbBillInfoNet* defaultShareCrbBillInfoNetInstance = nil;
 @end
 
 @interface ShareCrbBillInfoNetBuilder()
-@property (strong) ShareCrbBillInfoNet* result;
+@property (strong) ShareCrbBillInfoNet* resultShareCrbBillInfoNet;
 @end
 
 @implementation ShareCrbBillInfoNetBuilder
-@synthesize result;
-- (id) init {
+@synthesize resultShareCrbBillInfoNet;
+- (instancetype) init {
   if ((self = [super init])) {
-    self.result = [[ShareCrbBillInfoNet alloc] init];
+    self.resultShareCrbBillInfoNet = [[ShareCrbBillInfoNet alloc] init];
   }
   return self;
 }
 - (PBGeneratedMessage*) internalGetResult {
-  return result;
+  return resultShareCrbBillInfoNet;
 }
 - (ShareCrbBillInfoNetBuilder*) clear {
-  self.result = [[ShareCrbBillInfoNet alloc] init];
+  self.resultShareCrbBillInfoNet = [[ShareCrbBillInfoNet alloc] init];
   return self;
 }
 - (ShareCrbBillInfoNetBuilder*) clone {
-  return [ShareCrbBillInfoNet builderWithPrototype:result];
+  return [ShareCrbBillInfoNet builderWithPrototype:resultShareCrbBillInfoNet];
 }
 - (ShareCrbBillInfoNet*) defaultInstance {
   return [ShareCrbBillInfoNet defaultInstance];
@@ -2538,8 +2681,8 @@ static ShareCrbBillInfoNet* defaultShareCrbBillInfoNetInstance = nil;
   return [self buildPartial];
 }
 - (ShareCrbBillInfoNet*) buildPartial {
-  ShareCrbBillInfoNet* returnMe = result;
-  self.result = nil;
+  ShareCrbBillInfoNet* returnMe = resultShareCrbBillInfoNet;
+  self.resultShareCrbBillInfoNet = nil;
   return returnMe;
 }
 - (ShareCrbBillInfoNetBuilder*) mergeFrom:(ShareCrbBillInfoNet*) other {
@@ -2590,49 +2733,49 @@ static ShareCrbBillInfoNet* defaultShareCrbBillInfoNetInstance = nil;
   }
 }
 - (BOOL) hasStCrbBillBaseInfoNet {
-  return result.hasStCrbBillBaseInfoNet;
+  return resultShareCrbBillInfoNet.hasStCrbBillBaseInfoNet;
 }
 - (CrbBillBaseInfoNet*) stCrbBillBaseInfoNet {
-  return result.stCrbBillBaseInfoNet;
+  return resultShareCrbBillInfoNet.stCrbBillBaseInfoNet;
 }
 - (ShareCrbBillInfoNetBuilder*) setStCrbBillBaseInfoNet:(CrbBillBaseInfoNet*) value {
-  result.hasStCrbBillBaseInfoNet = YES;
-  result.stCrbBillBaseInfoNet = value;
+  resultShareCrbBillInfoNet.hasStCrbBillBaseInfoNet = YES;
+  resultShareCrbBillInfoNet.stCrbBillBaseInfoNet = value;
   return self;
 }
 - (ShareCrbBillInfoNetBuilder*) setStCrbBillBaseInfoNetBuilder:(CrbBillBaseInfoNetBuilder*) builderForValue {
   return [self setStCrbBillBaseInfoNet:[builderForValue build]];
 }
 - (ShareCrbBillInfoNetBuilder*) mergeStCrbBillBaseInfoNet:(CrbBillBaseInfoNet*) value {
-  if (result.hasStCrbBillBaseInfoNet &&
-      result.stCrbBillBaseInfoNet != [CrbBillBaseInfoNet defaultInstance]) {
-    result.stCrbBillBaseInfoNet =
-      [[[CrbBillBaseInfoNet builderWithPrototype:result.stCrbBillBaseInfoNet] mergeFrom:value] buildPartial];
+  if (resultShareCrbBillInfoNet.hasStCrbBillBaseInfoNet &&
+      resultShareCrbBillInfoNet.stCrbBillBaseInfoNet != [CrbBillBaseInfoNet defaultInstance]) {
+    resultShareCrbBillInfoNet.stCrbBillBaseInfoNet =
+      [[[CrbBillBaseInfoNet builderWithPrototype:resultShareCrbBillInfoNet.stCrbBillBaseInfoNet] mergeFrom:value] buildPartial];
   } else {
-    result.stCrbBillBaseInfoNet = value;
+    resultShareCrbBillInfoNet.stCrbBillBaseInfoNet = value;
   }
-  result.hasStCrbBillBaseInfoNet = YES;
+  resultShareCrbBillInfoNet.hasStCrbBillBaseInfoNet = YES;
   return self;
 }
 - (ShareCrbBillInfoNetBuilder*) clearStCrbBillBaseInfoNet {
-  result.hasStCrbBillBaseInfoNet = NO;
-  result.stCrbBillBaseInfoNet = [CrbBillBaseInfoNet defaultInstance];
+  resultShareCrbBillInfoNet.hasStCrbBillBaseInfoNet = NO;
+  resultShareCrbBillInfoNet.stCrbBillBaseInfoNet = [CrbBillBaseInfoNet defaultInstance];
   return self;
 }
 - (BOOL) hasLShareUuid {
-  return result.hasLShareUuid;
+  return resultShareCrbBillInfoNet.hasLShareUuid;
 }
 - (SInt64) lShareUuid {
-  return result.lShareUuid;
+  return resultShareCrbBillInfoNet.lShareUuid;
 }
 - (ShareCrbBillInfoNetBuilder*) setLShareUuid:(SInt64) value {
-  result.hasLShareUuid = YES;
-  result.lShareUuid = value;
+  resultShareCrbBillInfoNet.hasLShareUuid = YES;
+  resultShareCrbBillInfoNet.lShareUuid = value;
   return self;
 }
 - (ShareCrbBillInfoNetBuilder*) clearLShareUuid {
-  result.hasLShareUuid = NO;
-  result.lShareUuid = 0L;
+  resultShareCrbBillInfoNet.hasLShareUuid = NO;
+  resultShareCrbBillInfoNet.lShareUuid = 0L;
   return self;
 }
 @end
@@ -2647,18 +2790,18 @@ static ShareCrbBillInfoNet* defaultShareCrbBillInfoNetInstance = nil;
 - (BOOL) hasUuid {
   return !!hasUuid_;
 }
-- (void) setHasUuid:(BOOL) value_ {
-  hasUuid_ = !!value_;
+- (void) setHasUuid:(BOOL) _value_ {
+  hasUuid_ = !!_value_;
 }
 @synthesize uuid;
 - (BOOL) hasLRoomId {
   return !!hasLRoomId_;
 }
-- (void) setHasLRoomId:(BOOL) value_ {
-  hasLRoomId_ = !!value_;
+- (void) setHasLRoomId:(BOOL) _value_ {
+  hasLRoomId_ = !!_value_;
 }
 @synthesize lRoomId;
-- (id) init {
+- (instancetype) init {
   if ((self = [super init])) {
     self.uuid = 0L;
     self.lRoomId = 0L;
@@ -2671,10 +2814,10 @@ static CSGetCrbBillInfoByRoomID* defaultCSGetCrbBillInfoByRoomIDInstance = nil;
     defaultCSGetCrbBillInfoByRoomIDInstance = [[CSGetCrbBillInfoByRoomID alloc] init];
   }
 }
-+ (CSGetCrbBillInfoByRoomID*) defaultInstance {
++ (instancetype) defaultInstance {
   return defaultCSGetCrbBillInfoByRoomIDInstance;
 }
-- (CSGetCrbBillInfoByRoomID*) defaultInstance {
+- (instancetype) defaultInstance {
   return defaultCSGetCrbBillInfoByRoomIDInstance;
 }
 - (BOOL) isInitialized {
@@ -2748,6 +2891,15 @@ static CSGetCrbBillInfoByRoomID* defaultCSGetCrbBillInfoByRoomIDInstance = nil;
   }
   [self.unknownFields writeDescriptionTo:output withIndent:indent];
 }
+- (void) storeInDictionary:(NSMutableDictionary *)dictionary {
+  if (self.hasUuid) {
+    [dictionary setObject: [NSNumber numberWithLongLong:self.uuid] forKey: @"uuid"];
+  }
+  if (self.hasLRoomId) {
+    [dictionary setObject: [NSNumber numberWithLongLong:self.lRoomId] forKey: @"lRoomId"];
+  }
+  [self.unknownFields storeInDictionary:dictionary];
+}
 - (BOOL) isEqual:(id)other {
   if (other == self) {
     return YES;
@@ -2777,26 +2929,26 @@ static CSGetCrbBillInfoByRoomID* defaultCSGetCrbBillInfoByRoomIDInstance = nil;
 @end
 
 @interface CSGetCrbBillInfoByRoomIDBuilder()
-@property (strong) CSGetCrbBillInfoByRoomID* result;
+@property (strong) CSGetCrbBillInfoByRoomID* resultCsgetCrbBillInfoByRoomId;
 @end
 
 @implementation CSGetCrbBillInfoByRoomIDBuilder
-@synthesize result;
-- (id) init {
+@synthesize resultCsgetCrbBillInfoByRoomId;
+- (instancetype) init {
   if ((self = [super init])) {
-    self.result = [[CSGetCrbBillInfoByRoomID alloc] init];
+    self.resultCsgetCrbBillInfoByRoomId = [[CSGetCrbBillInfoByRoomID alloc] init];
   }
   return self;
 }
 - (PBGeneratedMessage*) internalGetResult {
-  return result;
+  return resultCsgetCrbBillInfoByRoomId;
 }
 - (CSGetCrbBillInfoByRoomIDBuilder*) clear {
-  self.result = [[CSGetCrbBillInfoByRoomID alloc] init];
+  self.resultCsgetCrbBillInfoByRoomId = [[CSGetCrbBillInfoByRoomID alloc] init];
   return self;
 }
 - (CSGetCrbBillInfoByRoomIDBuilder*) clone {
-  return [CSGetCrbBillInfoByRoomID builderWithPrototype:result];
+  return [CSGetCrbBillInfoByRoomID builderWithPrototype:resultCsgetCrbBillInfoByRoomId];
 }
 - (CSGetCrbBillInfoByRoomID*) defaultInstance {
   return [CSGetCrbBillInfoByRoomID defaultInstance];
@@ -2806,8 +2958,8 @@ static CSGetCrbBillInfoByRoomID* defaultCSGetCrbBillInfoByRoomIDInstance = nil;
   return [self buildPartial];
 }
 - (CSGetCrbBillInfoByRoomID*) buildPartial {
-  CSGetCrbBillInfoByRoomID* returnMe = result;
-  self.result = nil;
+  CSGetCrbBillInfoByRoomID* returnMe = resultCsgetCrbBillInfoByRoomId;
+  self.resultCsgetCrbBillInfoByRoomId = nil;
   return returnMe;
 }
 - (CSGetCrbBillInfoByRoomIDBuilder*) mergeFrom:(CSGetCrbBillInfoByRoomID*) other {
@@ -2853,35 +3005,35 @@ static CSGetCrbBillInfoByRoomID* defaultCSGetCrbBillInfoByRoomIDInstance = nil;
   }
 }
 - (BOOL) hasUuid {
-  return result.hasUuid;
+  return resultCsgetCrbBillInfoByRoomId.hasUuid;
 }
 - (SInt64) uuid {
-  return result.uuid;
+  return resultCsgetCrbBillInfoByRoomId.uuid;
 }
 - (CSGetCrbBillInfoByRoomIDBuilder*) setUuid:(SInt64) value {
-  result.hasUuid = YES;
-  result.uuid = value;
+  resultCsgetCrbBillInfoByRoomId.hasUuid = YES;
+  resultCsgetCrbBillInfoByRoomId.uuid = value;
   return self;
 }
 - (CSGetCrbBillInfoByRoomIDBuilder*) clearUuid {
-  result.hasUuid = NO;
-  result.uuid = 0L;
+  resultCsgetCrbBillInfoByRoomId.hasUuid = NO;
+  resultCsgetCrbBillInfoByRoomId.uuid = 0L;
   return self;
 }
 - (BOOL) hasLRoomId {
-  return result.hasLRoomId;
+  return resultCsgetCrbBillInfoByRoomId.hasLRoomId;
 }
 - (SInt64) lRoomId {
-  return result.lRoomId;
+  return resultCsgetCrbBillInfoByRoomId.lRoomId;
 }
 - (CSGetCrbBillInfoByRoomIDBuilder*) setLRoomId:(SInt64) value {
-  result.hasLRoomId = YES;
-  result.lRoomId = value;
+  resultCsgetCrbBillInfoByRoomId.hasLRoomId = YES;
+  resultCsgetCrbBillInfoByRoomId.lRoomId = value;
   return self;
 }
 - (CSGetCrbBillInfoByRoomIDBuilder*) clearLRoomId {
-  result.hasLRoomId = NO;
-  result.lRoomId = 0L;
+  resultCsgetCrbBillInfoByRoomId.hasLRoomId = NO;
+  resultCsgetCrbBillInfoByRoomId.lRoomId = 0L;
   return self;
 }
 @end
@@ -2889,9 +3041,9 @@ static CSGetCrbBillInfoByRoomID* defaultCSGetCrbBillInfoByRoomIDInstance = nil;
 @interface SCGetCrbBillInfoByRoomIDRsp ()
 @property ERROR_CODE_TYPE eErrCode;
 @property (strong) CrbBillBaseInfoNet* stCrbBillBaseInfoNet;
-@property (strong) NSMutableArray * vPlaysArray;
-@property (strong) NSMutableArray * vStandBysOnlineArray;
-@property (strong) NSMutableArray * vStandBysOfflineArray;
+@property (strong) NSMutableArray<UserBaseInfoNet*> * vPlaysArray;
+@property (strong) NSMutableArray<UserBaseInfoNet*> * vStandBysOnlineArray;
+@property (strong) NSMutableArray<UserBaseInfoNet*> * vStandBysOfflineArray;
 @property SInt64 lGameRoomId;
 @end
 
@@ -2900,15 +3052,15 @@ static CSGetCrbBillInfoByRoomID* defaultCSGetCrbBillInfoByRoomIDInstance = nil;
 - (BOOL) hasEErrCode {
   return !!hasEErrCode_;
 }
-- (void) setHasEErrCode:(BOOL) value_ {
-  hasEErrCode_ = !!value_;
+- (void) setHasEErrCode:(BOOL) _value_ {
+  hasEErrCode_ = !!_value_;
 }
 @synthesize eErrCode;
 - (BOOL) hasStCrbBillBaseInfoNet {
   return !!hasStCrbBillBaseInfoNet_;
 }
-- (void) setHasStCrbBillBaseInfoNet:(BOOL) value_ {
-  hasStCrbBillBaseInfoNet_ = !!value_;
+- (void) setHasStCrbBillBaseInfoNet:(BOOL) _value_ {
+  hasStCrbBillBaseInfoNet_ = !!_value_;
 }
 @synthesize stCrbBillBaseInfoNet;
 @synthesize vPlaysArray;
@@ -2920,11 +3072,11 @@ static CSGetCrbBillInfoByRoomID* defaultCSGetCrbBillInfoByRoomIDInstance = nil;
 - (BOOL) hasLGameRoomId {
   return !!hasLGameRoomId_;
 }
-- (void) setHasLGameRoomId:(BOOL) value_ {
-  hasLGameRoomId_ = !!value_;
+- (void) setHasLGameRoomId:(BOOL) _value_ {
+  hasLGameRoomId_ = !!_value_;
 }
 @synthesize lGameRoomId;
-- (id) init {
+- (instancetype) init {
   if ((self = [super init])) {
     self.eErrCode = ERROR_CODE_TYPEErrorCodeTypeSuccess;
     self.stCrbBillBaseInfoNet = [CrbBillBaseInfoNet defaultInstance];
@@ -2938,25 +3090,25 @@ static SCGetCrbBillInfoByRoomIDRsp* defaultSCGetCrbBillInfoByRoomIDRspInstance =
     defaultSCGetCrbBillInfoByRoomIDRspInstance = [[SCGetCrbBillInfoByRoomIDRsp alloc] init];
   }
 }
-+ (SCGetCrbBillInfoByRoomIDRsp*) defaultInstance {
++ (instancetype) defaultInstance {
   return defaultSCGetCrbBillInfoByRoomIDRspInstance;
 }
-- (SCGetCrbBillInfoByRoomIDRsp*) defaultInstance {
+- (instancetype) defaultInstance {
   return defaultSCGetCrbBillInfoByRoomIDRspInstance;
 }
-- (NSArray *)vPlays {
+- (NSArray<UserBaseInfoNet*> *)vPlays {
   return vPlaysArray;
 }
 - (UserBaseInfoNet*)vPlaysAtIndex:(NSUInteger)index {
   return [vPlaysArray objectAtIndex:index];
 }
-- (NSArray *)vStandBysOnline {
+- (NSArray<UserBaseInfoNet*> *)vStandBysOnline {
   return vStandBysOnlineArray;
 }
 - (UserBaseInfoNet*)vStandBysOnlineAtIndex:(NSUInteger)index {
   return [vStandBysOnlineArray objectAtIndex:index];
 }
-- (NSArray *)vStandBysOffline {
+- (NSArray<UserBaseInfoNet*> *)vStandBysOffline {
   return vStandBysOfflineArray;
 }
 - (UserBaseInfoNet*)vStandBysOfflineAtIndex:(NSUInteger)index {
@@ -3079,7 +3231,7 @@ static SCGetCrbBillInfoByRoomIDRsp* defaultSCGetCrbBillInfoByRoomIDRspInstance =
 }
 - (void) writeDescriptionTo:(NSMutableString*) output withIndent:(NSString*) indent {
   if (self.hasEErrCode) {
-    [output appendFormat:@"%@%@: %d\n", indent, @"eErrCode", self.eErrCode];
+    [output appendFormat:@"%@%@: %@\n", indent, @"eErrCode", NSStringFromERROR_CODE_TYPE(self.eErrCode)];
   }
   if (self.hasStCrbBillBaseInfoNet) {
     [output appendFormat:@"%@%@ {\n", indent, @"stCrbBillBaseInfoNet"];
@@ -3109,6 +3261,35 @@ static SCGetCrbBillInfoByRoomIDRsp* defaultSCGetCrbBillInfoByRoomIDRspInstance =
     [output appendFormat:@"%@%@: %@\n", indent, @"lGameRoomId", [NSNumber numberWithLongLong:self.lGameRoomId]];
   }
   [self.unknownFields writeDescriptionTo:output withIndent:indent];
+}
+- (void) storeInDictionary:(NSMutableDictionary *)dictionary {
+  if (self.hasEErrCode) {
+    [dictionary setObject: @(self.eErrCode) forKey: @"eErrCode"];
+  }
+  if (self.hasStCrbBillBaseInfoNet) {
+   NSMutableDictionary *messageDictionary = [NSMutableDictionary dictionary]; 
+   [self.stCrbBillBaseInfoNet storeInDictionary:messageDictionary];
+   [dictionary setObject:[NSDictionary dictionaryWithDictionary:messageDictionary] forKey:@"stCrbBillBaseInfoNet"];
+  }
+  for (UserBaseInfoNet* element in self.vPlaysArray) {
+    NSMutableDictionary *elementDictionary = [NSMutableDictionary dictionary];
+    [element storeInDictionary:elementDictionary];
+    [dictionary setObject:[NSDictionary dictionaryWithDictionary:elementDictionary] forKey:@"vPlays"];
+  }
+  for (UserBaseInfoNet* element in self.vStandBysOnlineArray) {
+    NSMutableDictionary *elementDictionary = [NSMutableDictionary dictionary];
+    [element storeInDictionary:elementDictionary];
+    [dictionary setObject:[NSDictionary dictionaryWithDictionary:elementDictionary] forKey:@"vStandBysOnline"];
+  }
+  for (UserBaseInfoNet* element in self.vStandBysOfflineArray) {
+    NSMutableDictionary *elementDictionary = [NSMutableDictionary dictionary];
+    [element storeInDictionary:elementDictionary];
+    [dictionary setObject:[NSDictionary dictionaryWithDictionary:elementDictionary] forKey:@"vStandBysOffline"];
+  }
+  if (self.hasLGameRoomId) {
+    [dictionary setObject: [NSNumber numberWithLongLong:self.lGameRoomId] forKey: @"lGameRoomId"];
+  }
+  [self.unknownFields storeInDictionary:dictionary];
 }
 - (BOOL) isEqual:(id)other {
   if (other == self) {
@@ -3156,26 +3337,26 @@ static SCGetCrbBillInfoByRoomIDRsp* defaultSCGetCrbBillInfoByRoomIDRspInstance =
 @end
 
 @interface SCGetCrbBillInfoByRoomIDRspBuilder()
-@property (strong) SCGetCrbBillInfoByRoomIDRsp* result;
+@property (strong) SCGetCrbBillInfoByRoomIDRsp* resultScgetCrbBillInfoByRoomIdrsp;
 @end
 
 @implementation SCGetCrbBillInfoByRoomIDRspBuilder
-@synthesize result;
-- (id) init {
+@synthesize resultScgetCrbBillInfoByRoomIdrsp;
+- (instancetype) init {
   if ((self = [super init])) {
-    self.result = [[SCGetCrbBillInfoByRoomIDRsp alloc] init];
+    self.resultScgetCrbBillInfoByRoomIdrsp = [[SCGetCrbBillInfoByRoomIDRsp alloc] init];
   }
   return self;
 }
 - (PBGeneratedMessage*) internalGetResult {
-  return result;
+  return resultScgetCrbBillInfoByRoomIdrsp;
 }
 - (SCGetCrbBillInfoByRoomIDRspBuilder*) clear {
-  self.result = [[SCGetCrbBillInfoByRoomIDRsp alloc] init];
+  self.resultScgetCrbBillInfoByRoomIdrsp = [[SCGetCrbBillInfoByRoomIDRsp alloc] init];
   return self;
 }
 - (SCGetCrbBillInfoByRoomIDRspBuilder*) clone {
-  return [SCGetCrbBillInfoByRoomIDRsp builderWithPrototype:result];
+  return [SCGetCrbBillInfoByRoomIDRsp builderWithPrototype:resultScgetCrbBillInfoByRoomIdrsp];
 }
 - (SCGetCrbBillInfoByRoomIDRsp*) defaultInstance {
   return [SCGetCrbBillInfoByRoomIDRsp defaultInstance];
@@ -3185,8 +3366,8 @@ static SCGetCrbBillInfoByRoomIDRsp* defaultSCGetCrbBillInfoByRoomIDRspInstance =
   return [self buildPartial];
 }
 - (SCGetCrbBillInfoByRoomIDRsp*) buildPartial {
-  SCGetCrbBillInfoByRoomIDRsp* returnMe = result;
-  self.result = nil;
+  SCGetCrbBillInfoByRoomIDRsp* returnMe = resultScgetCrbBillInfoByRoomIdrsp;
+  self.resultScgetCrbBillInfoByRoomIdrsp = nil;
   return returnMe;
 }
 - (SCGetCrbBillInfoByRoomIDRspBuilder*) mergeFrom:(SCGetCrbBillInfoByRoomIDRsp*) other {
@@ -3200,24 +3381,24 @@ static SCGetCrbBillInfoByRoomIDRsp* defaultSCGetCrbBillInfoByRoomIDRspInstance =
     [self mergeStCrbBillBaseInfoNet:other.stCrbBillBaseInfoNet];
   }
   if (other.vPlaysArray.count > 0) {
-    if (result.vPlaysArray == nil) {
-      result.vPlaysArray = [[NSMutableArray alloc] initWithArray:other.vPlaysArray];
+    if (resultScgetCrbBillInfoByRoomIdrsp.vPlaysArray == nil) {
+      resultScgetCrbBillInfoByRoomIdrsp.vPlaysArray = [[NSMutableArray alloc] initWithArray:other.vPlaysArray];
     } else {
-      [result.vPlaysArray addObjectsFromArray:other.vPlaysArray];
+      [resultScgetCrbBillInfoByRoomIdrsp.vPlaysArray addObjectsFromArray:other.vPlaysArray];
     }
   }
   if (other.vStandBysOnlineArray.count > 0) {
-    if (result.vStandBysOnlineArray == nil) {
-      result.vStandBysOnlineArray = [[NSMutableArray alloc] initWithArray:other.vStandBysOnlineArray];
+    if (resultScgetCrbBillInfoByRoomIdrsp.vStandBysOnlineArray == nil) {
+      resultScgetCrbBillInfoByRoomIdrsp.vStandBysOnlineArray = [[NSMutableArray alloc] initWithArray:other.vStandBysOnlineArray];
     } else {
-      [result.vStandBysOnlineArray addObjectsFromArray:other.vStandBysOnlineArray];
+      [resultScgetCrbBillInfoByRoomIdrsp.vStandBysOnlineArray addObjectsFromArray:other.vStandBysOnlineArray];
     }
   }
   if (other.vStandBysOfflineArray.count > 0) {
-    if (result.vStandBysOfflineArray == nil) {
-      result.vStandBysOfflineArray = [[NSMutableArray alloc] initWithArray:other.vStandBysOfflineArray];
+    if (resultScgetCrbBillInfoByRoomIdrsp.vStandBysOfflineArray == nil) {
+      resultScgetCrbBillInfoByRoomIdrsp.vStandBysOfflineArray = [[NSMutableArray alloc] initWithArray:other.vStandBysOfflineArray];
     } else {
-      [result.vStandBysOfflineArray addObjectsFromArray:other.vStandBysOfflineArray];
+      [resultScgetCrbBillInfoByRoomIdrsp.vStandBysOfflineArray addObjectsFromArray:other.vStandBysOfflineArray];
     }
   }
   if (other.hasLGameRoomId) {
@@ -3288,128 +3469,128 @@ static SCGetCrbBillInfoByRoomIDRsp* defaultSCGetCrbBillInfoByRoomIDRspInstance =
   }
 }
 - (BOOL) hasEErrCode {
-  return result.hasEErrCode;
+  return resultScgetCrbBillInfoByRoomIdrsp.hasEErrCode;
 }
 - (ERROR_CODE_TYPE) eErrCode {
-  return result.eErrCode;
+  return resultScgetCrbBillInfoByRoomIdrsp.eErrCode;
 }
 - (SCGetCrbBillInfoByRoomIDRspBuilder*) setEErrCode:(ERROR_CODE_TYPE) value {
-  result.hasEErrCode = YES;
-  result.eErrCode = value;
+  resultScgetCrbBillInfoByRoomIdrsp.hasEErrCode = YES;
+  resultScgetCrbBillInfoByRoomIdrsp.eErrCode = value;
   return self;
 }
 - (SCGetCrbBillInfoByRoomIDRspBuilder*) clearEErrCode {
-  result.hasEErrCode = NO;
-  result.eErrCode = ERROR_CODE_TYPEErrorCodeTypeSuccess;
+  resultScgetCrbBillInfoByRoomIdrsp.hasEErrCode = NO;
+  resultScgetCrbBillInfoByRoomIdrsp.eErrCode = ERROR_CODE_TYPEErrorCodeTypeSuccess;
   return self;
 }
 - (BOOL) hasStCrbBillBaseInfoNet {
-  return result.hasStCrbBillBaseInfoNet;
+  return resultScgetCrbBillInfoByRoomIdrsp.hasStCrbBillBaseInfoNet;
 }
 - (CrbBillBaseInfoNet*) stCrbBillBaseInfoNet {
-  return result.stCrbBillBaseInfoNet;
+  return resultScgetCrbBillInfoByRoomIdrsp.stCrbBillBaseInfoNet;
 }
 - (SCGetCrbBillInfoByRoomIDRspBuilder*) setStCrbBillBaseInfoNet:(CrbBillBaseInfoNet*) value {
-  result.hasStCrbBillBaseInfoNet = YES;
-  result.stCrbBillBaseInfoNet = value;
+  resultScgetCrbBillInfoByRoomIdrsp.hasStCrbBillBaseInfoNet = YES;
+  resultScgetCrbBillInfoByRoomIdrsp.stCrbBillBaseInfoNet = value;
   return self;
 }
 - (SCGetCrbBillInfoByRoomIDRspBuilder*) setStCrbBillBaseInfoNetBuilder:(CrbBillBaseInfoNetBuilder*) builderForValue {
   return [self setStCrbBillBaseInfoNet:[builderForValue build]];
 }
 - (SCGetCrbBillInfoByRoomIDRspBuilder*) mergeStCrbBillBaseInfoNet:(CrbBillBaseInfoNet*) value {
-  if (result.hasStCrbBillBaseInfoNet &&
-      result.stCrbBillBaseInfoNet != [CrbBillBaseInfoNet defaultInstance]) {
-    result.stCrbBillBaseInfoNet =
-      [[[CrbBillBaseInfoNet builderWithPrototype:result.stCrbBillBaseInfoNet] mergeFrom:value] buildPartial];
+  if (resultScgetCrbBillInfoByRoomIdrsp.hasStCrbBillBaseInfoNet &&
+      resultScgetCrbBillInfoByRoomIdrsp.stCrbBillBaseInfoNet != [CrbBillBaseInfoNet defaultInstance]) {
+    resultScgetCrbBillInfoByRoomIdrsp.stCrbBillBaseInfoNet =
+      [[[CrbBillBaseInfoNet builderWithPrototype:resultScgetCrbBillInfoByRoomIdrsp.stCrbBillBaseInfoNet] mergeFrom:value] buildPartial];
   } else {
-    result.stCrbBillBaseInfoNet = value;
+    resultScgetCrbBillInfoByRoomIdrsp.stCrbBillBaseInfoNet = value;
   }
-  result.hasStCrbBillBaseInfoNet = YES;
+  resultScgetCrbBillInfoByRoomIdrsp.hasStCrbBillBaseInfoNet = YES;
   return self;
 }
 - (SCGetCrbBillInfoByRoomIDRspBuilder*) clearStCrbBillBaseInfoNet {
-  result.hasStCrbBillBaseInfoNet = NO;
-  result.stCrbBillBaseInfoNet = [CrbBillBaseInfoNet defaultInstance];
+  resultScgetCrbBillInfoByRoomIdrsp.hasStCrbBillBaseInfoNet = NO;
+  resultScgetCrbBillInfoByRoomIdrsp.stCrbBillBaseInfoNet = [CrbBillBaseInfoNet defaultInstance];
   return self;
 }
-- (NSMutableArray *)vPlays {
-  return result.vPlaysArray;
+- (NSMutableArray<UserBaseInfoNet*> *)vPlays {
+  return resultScgetCrbBillInfoByRoomIdrsp.vPlaysArray;
 }
 - (UserBaseInfoNet*)vPlaysAtIndex:(NSUInteger)index {
-  return [result vPlaysAtIndex:index];
+  return [resultScgetCrbBillInfoByRoomIdrsp vPlaysAtIndex:index];
 }
 - (SCGetCrbBillInfoByRoomIDRspBuilder *)addVPlays:(UserBaseInfoNet*)value {
-  if (result.vPlaysArray == nil) {
-    result.vPlaysArray = [[NSMutableArray alloc]init];
+  if (resultScgetCrbBillInfoByRoomIdrsp.vPlaysArray == nil) {
+    resultScgetCrbBillInfoByRoomIdrsp.vPlaysArray = [[NSMutableArray alloc]init];
   }
-  [result.vPlaysArray addObject:value];
+  [resultScgetCrbBillInfoByRoomIdrsp.vPlaysArray addObject:value];
   return self;
 }
-- (SCGetCrbBillInfoByRoomIDRspBuilder *)setVPlaysArray:(NSArray *)array {
-  result.vPlaysArray = [[NSMutableArray alloc]initWithArray:array];
+- (SCGetCrbBillInfoByRoomIDRspBuilder *)setVPlaysArray:(NSArray<UserBaseInfoNet*> *)array {
+  resultScgetCrbBillInfoByRoomIdrsp.vPlaysArray = [[NSMutableArray alloc]initWithArray:array];
   return self;
 }
 - (SCGetCrbBillInfoByRoomIDRspBuilder *)clearVPlays {
-  result.vPlaysArray = nil;
+  resultScgetCrbBillInfoByRoomIdrsp.vPlaysArray = nil;
   return self;
 }
-- (NSMutableArray *)vStandBysOnline {
-  return result.vStandBysOnlineArray;
+- (NSMutableArray<UserBaseInfoNet*> *)vStandBysOnline {
+  return resultScgetCrbBillInfoByRoomIdrsp.vStandBysOnlineArray;
 }
 - (UserBaseInfoNet*)vStandBysOnlineAtIndex:(NSUInteger)index {
-  return [result vStandBysOnlineAtIndex:index];
+  return [resultScgetCrbBillInfoByRoomIdrsp vStandBysOnlineAtIndex:index];
 }
 - (SCGetCrbBillInfoByRoomIDRspBuilder *)addVStandBysOnline:(UserBaseInfoNet*)value {
-  if (result.vStandBysOnlineArray == nil) {
-    result.vStandBysOnlineArray = [[NSMutableArray alloc]init];
+  if (resultScgetCrbBillInfoByRoomIdrsp.vStandBysOnlineArray == nil) {
+    resultScgetCrbBillInfoByRoomIdrsp.vStandBysOnlineArray = [[NSMutableArray alloc]init];
   }
-  [result.vStandBysOnlineArray addObject:value];
+  [resultScgetCrbBillInfoByRoomIdrsp.vStandBysOnlineArray addObject:value];
   return self;
 }
-- (SCGetCrbBillInfoByRoomIDRspBuilder *)setVStandBysOnlineArray:(NSArray *)array {
-  result.vStandBysOnlineArray = [[NSMutableArray alloc]initWithArray:array];
+- (SCGetCrbBillInfoByRoomIDRspBuilder *)setVStandBysOnlineArray:(NSArray<UserBaseInfoNet*> *)array {
+  resultScgetCrbBillInfoByRoomIdrsp.vStandBysOnlineArray = [[NSMutableArray alloc]initWithArray:array];
   return self;
 }
 - (SCGetCrbBillInfoByRoomIDRspBuilder *)clearVStandBysOnline {
-  result.vStandBysOnlineArray = nil;
+  resultScgetCrbBillInfoByRoomIdrsp.vStandBysOnlineArray = nil;
   return self;
 }
-- (NSMutableArray *)vStandBysOffline {
-  return result.vStandBysOfflineArray;
+- (NSMutableArray<UserBaseInfoNet*> *)vStandBysOffline {
+  return resultScgetCrbBillInfoByRoomIdrsp.vStandBysOfflineArray;
 }
 - (UserBaseInfoNet*)vStandBysOfflineAtIndex:(NSUInteger)index {
-  return [result vStandBysOfflineAtIndex:index];
+  return [resultScgetCrbBillInfoByRoomIdrsp vStandBysOfflineAtIndex:index];
 }
 - (SCGetCrbBillInfoByRoomIDRspBuilder *)addVStandBysOffline:(UserBaseInfoNet*)value {
-  if (result.vStandBysOfflineArray == nil) {
-    result.vStandBysOfflineArray = [[NSMutableArray alloc]init];
+  if (resultScgetCrbBillInfoByRoomIdrsp.vStandBysOfflineArray == nil) {
+    resultScgetCrbBillInfoByRoomIdrsp.vStandBysOfflineArray = [[NSMutableArray alloc]init];
   }
-  [result.vStandBysOfflineArray addObject:value];
+  [resultScgetCrbBillInfoByRoomIdrsp.vStandBysOfflineArray addObject:value];
   return self;
 }
-- (SCGetCrbBillInfoByRoomIDRspBuilder *)setVStandBysOfflineArray:(NSArray *)array {
-  result.vStandBysOfflineArray = [[NSMutableArray alloc]initWithArray:array];
+- (SCGetCrbBillInfoByRoomIDRspBuilder *)setVStandBysOfflineArray:(NSArray<UserBaseInfoNet*> *)array {
+  resultScgetCrbBillInfoByRoomIdrsp.vStandBysOfflineArray = [[NSMutableArray alloc]initWithArray:array];
   return self;
 }
 - (SCGetCrbBillInfoByRoomIDRspBuilder *)clearVStandBysOffline {
-  result.vStandBysOfflineArray = nil;
+  resultScgetCrbBillInfoByRoomIdrsp.vStandBysOfflineArray = nil;
   return self;
 }
 - (BOOL) hasLGameRoomId {
-  return result.hasLGameRoomId;
+  return resultScgetCrbBillInfoByRoomIdrsp.hasLGameRoomId;
 }
 - (SInt64) lGameRoomId {
-  return result.lGameRoomId;
+  return resultScgetCrbBillInfoByRoomIdrsp.lGameRoomId;
 }
 - (SCGetCrbBillInfoByRoomIDRspBuilder*) setLGameRoomId:(SInt64) value {
-  result.hasLGameRoomId = YES;
-  result.lGameRoomId = value;
+  resultScgetCrbBillInfoByRoomIdrsp.hasLGameRoomId = YES;
+  resultScgetCrbBillInfoByRoomIdrsp.lGameRoomId = value;
   return self;
 }
 - (SCGetCrbBillInfoByRoomIDRspBuilder*) clearLGameRoomId {
-  result.hasLGameRoomId = NO;
-  result.lGameRoomId = 0L;
+  resultScgetCrbBillInfoByRoomIdrsp.hasLGameRoomId = NO;
+  resultScgetCrbBillInfoByRoomIdrsp.lGameRoomId = 0L;
   return self;
 }
 @end
@@ -3424,18 +3605,18 @@ static SCGetCrbBillInfoByRoomIDRsp* defaultSCGetCrbBillInfoByRoomIDRspInstance =
 - (BOOL) hasLBillId {
   return !!hasLBillId_;
 }
-- (void) setHasLBillId:(BOOL) value_ {
-  hasLBillId_ = !!value_;
+- (void) setHasLBillId:(BOOL) _value_ {
+  hasLBillId_ = !!_value_;
 }
 @synthesize lBillId;
 - (BOOL) hasUuid {
   return !!hasUuid_;
 }
-- (void) setHasUuid:(BOOL) value_ {
-  hasUuid_ = !!value_;
+- (void) setHasUuid:(BOOL) _value_ {
+  hasUuid_ = !!_value_;
 }
 @synthesize uuid;
-- (id) init {
+- (instancetype) init {
   if ((self = [super init])) {
     self.lBillId = 0L;
     self.uuid = 0L;
@@ -3448,10 +3629,10 @@ static CSRemoveCrbBill* defaultCSRemoveCrbBillInstance = nil;
     defaultCSRemoveCrbBillInstance = [[CSRemoveCrbBill alloc] init];
   }
 }
-+ (CSRemoveCrbBill*) defaultInstance {
++ (instancetype) defaultInstance {
   return defaultCSRemoveCrbBillInstance;
 }
-- (CSRemoveCrbBill*) defaultInstance {
+- (instancetype) defaultInstance {
   return defaultCSRemoveCrbBillInstance;
 }
 - (BOOL) isInitialized {
@@ -3528,6 +3709,15 @@ static CSRemoveCrbBill* defaultCSRemoveCrbBillInstance = nil;
   }
   [self.unknownFields writeDescriptionTo:output withIndent:indent];
 }
+- (void) storeInDictionary:(NSMutableDictionary *)dictionary {
+  if (self.hasLBillId) {
+    [dictionary setObject: [NSNumber numberWithLongLong:self.lBillId] forKey: @"lBillId"];
+  }
+  if (self.hasUuid) {
+    [dictionary setObject: [NSNumber numberWithLongLong:self.uuid] forKey: @"uuid"];
+  }
+  [self.unknownFields storeInDictionary:dictionary];
+}
 - (BOOL) isEqual:(id)other {
   if (other == self) {
     return YES;
@@ -3557,26 +3747,26 @@ static CSRemoveCrbBill* defaultCSRemoveCrbBillInstance = nil;
 @end
 
 @interface CSRemoveCrbBillBuilder()
-@property (strong) CSRemoveCrbBill* result;
+@property (strong) CSRemoveCrbBill* resultCsremoveCrbBill;
 @end
 
 @implementation CSRemoveCrbBillBuilder
-@synthesize result;
-- (id) init {
+@synthesize resultCsremoveCrbBill;
+- (instancetype) init {
   if ((self = [super init])) {
-    self.result = [[CSRemoveCrbBill alloc] init];
+    self.resultCsremoveCrbBill = [[CSRemoveCrbBill alloc] init];
   }
   return self;
 }
 - (PBGeneratedMessage*) internalGetResult {
-  return result;
+  return resultCsremoveCrbBill;
 }
 - (CSRemoveCrbBillBuilder*) clear {
-  self.result = [[CSRemoveCrbBill alloc] init];
+  self.resultCsremoveCrbBill = [[CSRemoveCrbBill alloc] init];
   return self;
 }
 - (CSRemoveCrbBillBuilder*) clone {
-  return [CSRemoveCrbBill builderWithPrototype:result];
+  return [CSRemoveCrbBill builderWithPrototype:resultCsremoveCrbBill];
 }
 - (CSRemoveCrbBill*) defaultInstance {
   return [CSRemoveCrbBill defaultInstance];
@@ -3586,8 +3776,8 @@ static CSRemoveCrbBill* defaultCSRemoveCrbBillInstance = nil;
   return [self buildPartial];
 }
 - (CSRemoveCrbBill*) buildPartial {
-  CSRemoveCrbBill* returnMe = result;
-  self.result = nil;
+  CSRemoveCrbBill* returnMe = resultCsremoveCrbBill;
+  self.resultCsremoveCrbBill = nil;
   return returnMe;
 }
 - (CSRemoveCrbBillBuilder*) mergeFrom:(CSRemoveCrbBill*) other {
@@ -3633,35 +3823,35 @@ static CSRemoveCrbBill* defaultCSRemoveCrbBillInstance = nil;
   }
 }
 - (BOOL) hasLBillId {
-  return result.hasLBillId;
+  return resultCsremoveCrbBill.hasLBillId;
 }
 - (SInt64) lBillId {
-  return result.lBillId;
+  return resultCsremoveCrbBill.lBillId;
 }
 - (CSRemoveCrbBillBuilder*) setLBillId:(SInt64) value {
-  result.hasLBillId = YES;
-  result.lBillId = value;
+  resultCsremoveCrbBill.hasLBillId = YES;
+  resultCsremoveCrbBill.lBillId = value;
   return self;
 }
 - (CSRemoveCrbBillBuilder*) clearLBillId {
-  result.hasLBillId = NO;
-  result.lBillId = 0L;
+  resultCsremoveCrbBill.hasLBillId = NO;
+  resultCsremoveCrbBill.lBillId = 0L;
   return self;
 }
 - (BOOL) hasUuid {
-  return result.hasUuid;
+  return resultCsremoveCrbBill.hasUuid;
 }
 - (SInt64) uuid {
-  return result.uuid;
+  return resultCsremoveCrbBill.uuid;
 }
 - (CSRemoveCrbBillBuilder*) setUuid:(SInt64) value {
-  result.hasUuid = YES;
-  result.uuid = value;
+  resultCsremoveCrbBill.hasUuid = YES;
+  resultCsremoveCrbBill.uuid = value;
   return self;
 }
 - (CSRemoveCrbBillBuilder*) clearUuid {
-  result.hasUuid = NO;
-  result.uuid = 0L;
+  resultCsremoveCrbBill.hasUuid = NO;
+  resultCsremoveCrbBill.uuid = 0L;
   return self;
 }
 @end
@@ -3676,18 +3866,18 @@ static CSRemoveCrbBill* defaultCSRemoveCrbBillInstance = nil;
 - (BOOL) hasEErrCode {
   return !!hasEErrCode_;
 }
-- (void) setHasEErrCode:(BOOL) value_ {
-  hasEErrCode_ = !!value_;
+- (void) setHasEErrCode:(BOOL) _value_ {
+  hasEErrCode_ = !!_value_;
 }
 @synthesize eErrCode;
 - (BOOL) hasLBillId {
   return !!hasLBillId_;
 }
-- (void) setHasLBillId:(BOOL) value_ {
-  hasLBillId_ = !!value_;
+- (void) setHasLBillId:(BOOL) _value_ {
+  hasLBillId_ = !!_value_;
 }
 @synthesize lBillId;
-- (id) init {
+- (instancetype) init {
   if ((self = [super init])) {
     self.eErrCode = ERROR_CODE_TYPEErrorCodeTypeSuccess;
     self.lBillId = 0L;
@@ -3700,10 +3890,10 @@ static SCRemoveCrbBillRsp* defaultSCRemoveCrbBillRspInstance = nil;
     defaultSCRemoveCrbBillRspInstance = [[SCRemoveCrbBillRsp alloc] init];
   }
 }
-+ (SCRemoveCrbBillRsp*) defaultInstance {
++ (instancetype) defaultInstance {
   return defaultSCRemoveCrbBillRspInstance;
 }
-- (SCRemoveCrbBillRsp*) defaultInstance {
+- (instancetype) defaultInstance {
   return defaultSCRemoveCrbBillRspInstance;
 }
 - (BOOL) isInitialized {
@@ -3770,12 +3960,21 @@ static SCRemoveCrbBillRsp* defaultSCRemoveCrbBillRspInstance = nil;
 }
 - (void) writeDescriptionTo:(NSMutableString*) output withIndent:(NSString*) indent {
   if (self.hasEErrCode) {
-    [output appendFormat:@"%@%@: %d\n", indent, @"eErrCode", self.eErrCode];
+    [output appendFormat:@"%@%@: %@\n", indent, @"eErrCode", NSStringFromERROR_CODE_TYPE(self.eErrCode)];
   }
   if (self.hasLBillId) {
     [output appendFormat:@"%@%@: %@\n", indent, @"lBillId", [NSNumber numberWithLongLong:self.lBillId]];
   }
   [self.unknownFields writeDescriptionTo:output withIndent:indent];
+}
+- (void) storeInDictionary:(NSMutableDictionary *)dictionary {
+  if (self.hasEErrCode) {
+    [dictionary setObject: @(self.eErrCode) forKey: @"eErrCode"];
+  }
+  if (self.hasLBillId) {
+    [dictionary setObject: [NSNumber numberWithLongLong:self.lBillId] forKey: @"lBillId"];
+  }
+  [self.unknownFields storeInDictionary:dictionary];
 }
 - (BOOL) isEqual:(id)other {
   if (other == self) {
@@ -3806,26 +4005,26 @@ static SCRemoveCrbBillRsp* defaultSCRemoveCrbBillRspInstance = nil;
 @end
 
 @interface SCRemoveCrbBillRspBuilder()
-@property (strong) SCRemoveCrbBillRsp* result;
+@property (strong) SCRemoveCrbBillRsp* resultScremoveCrbBillRsp;
 @end
 
 @implementation SCRemoveCrbBillRspBuilder
-@synthesize result;
-- (id) init {
+@synthesize resultScremoveCrbBillRsp;
+- (instancetype) init {
   if ((self = [super init])) {
-    self.result = [[SCRemoveCrbBillRsp alloc] init];
+    self.resultScremoveCrbBillRsp = [[SCRemoveCrbBillRsp alloc] init];
   }
   return self;
 }
 - (PBGeneratedMessage*) internalGetResult {
-  return result;
+  return resultScremoveCrbBillRsp;
 }
 - (SCRemoveCrbBillRspBuilder*) clear {
-  self.result = [[SCRemoveCrbBillRsp alloc] init];
+  self.resultScremoveCrbBillRsp = [[SCRemoveCrbBillRsp alloc] init];
   return self;
 }
 - (SCRemoveCrbBillRspBuilder*) clone {
-  return [SCRemoveCrbBillRsp builderWithPrototype:result];
+  return [SCRemoveCrbBillRsp builderWithPrototype:resultScremoveCrbBillRsp];
 }
 - (SCRemoveCrbBillRsp*) defaultInstance {
   return [SCRemoveCrbBillRsp defaultInstance];
@@ -3835,8 +4034,8 @@ static SCRemoveCrbBillRsp* defaultSCRemoveCrbBillRspInstance = nil;
   return [self buildPartial];
 }
 - (SCRemoveCrbBillRsp*) buildPartial {
-  SCRemoveCrbBillRsp* returnMe = result;
-  self.result = nil;
+  SCRemoveCrbBillRsp* returnMe = resultScremoveCrbBillRsp;
+  self.resultScremoveCrbBillRsp = nil;
   return returnMe;
 }
 - (SCRemoveCrbBillRspBuilder*) mergeFrom:(SCRemoveCrbBillRsp*) other {
@@ -3887,35 +4086,35 @@ static SCRemoveCrbBillRsp* defaultSCRemoveCrbBillRspInstance = nil;
   }
 }
 - (BOOL) hasEErrCode {
-  return result.hasEErrCode;
+  return resultScremoveCrbBillRsp.hasEErrCode;
 }
 - (ERROR_CODE_TYPE) eErrCode {
-  return result.eErrCode;
+  return resultScremoveCrbBillRsp.eErrCode;
 }
 - (SCRemoveCrbBillRspBuilder*) setEErrCode:(ERROR_CODE_TYPE) value {
-  result.hasEErrCode = YES;
-  result.eErrCode = value;
+  resultScremoveCrbBillRsp.hasEErrCode = YES;
+  resultScremoveCrbBillRsp.eErrCode = value;
   return self;
 }
 - (SCRemoveCrbBillRspBuilder*) clearEErrCode {
-  result.hasEErrCode = NO;
-  result.eErrCode = ERROR_CODE_TYPEErrorCodeTypeSuccess;
+  resultScremoveCrbBillRsp.hasEErrCode = NO;
+  resultScremoveCrbBillRsp.eErrCode = ERROR_CODE_TYPEErrorCodeTypeSuccess;
   return self;
 }
 - (BOOL) hasLBillId {
-  return result.hasLBillId;
+  return resultScremoveCrbBillRsp.hasLBillId;
 }
 - (SInt64) lBillId {
-  return result.lBillId;
+  return resultScremoveCrbBillRsp.lBillId;
 }
 - (SCRemoveCrbBillRspBuilder*) setLBillId:(SInt64) value {
-  result.hasLBillId = YES;
-  result.lBillId = value;
+  resultScremoveCrbBillRsp.hasLBillId = YES;
+  resultScremoveCrbBillRsp.lBillId = value;
   return self;
 }
 - (SCRemoveCrbBillRspBuilder*) clearLBillId {
-  result.hasLBillId = NO;
-  result.lBillId = 0L;
+  resultScremoveCrbBillRsp.hasLBillId = NO;
+  resultScremoveCrbBillRsp.lBillId = 0L;
   return self;
 }
 @end
@@ -3933,39 +4132,39 @@ static SCRemoveCrbBillRsp* defaultSCRemoveCrbBillRspInstance = nil;
 - (BOOL) hasUuid {
   return !!hasUuid_;
 }
-- (void) setHasUuid:(BOOL) value_ {
-  hasUuid_ = !!value_;
+- (void) setHasUuid:(BOOL) _value_ {
+  hasUuid_ = !!_value_;
 }
 @synthesize uuid;
 - (BOOL) hasLClubId {
   return !!hasLClubId_;
 }
-- (void) setHasLClubId:(BOOL) value_ {
-  hasLClubId_ = !!value_;
+- (void) setHasLClubId:(BOOL) _value_ {
+  hasLClubId_ = !!_value_;
 }
 @synthesize lClubId;
 - (BOOL) hasLNewestTime {
   return !!hasLNewestTime_;
 }
-- (void) setHasLNewestTime:(BOOL) value_ {
-  hasLNewestTime_ = !!value_;
+- (void) setHasLNewestTime:(BOOL) _value_ {
+  hasLNewestTime_ = !!_value_;
 }
 @synthesize lNewestTime;
 - (BOOL) hasINum {
   return !!hasINum_;
 }
-- (void) setHasINum:(BOOL) value_ {
-  hasINum_ = !!value_;
+- (void) setHasINum:(BOOL) _value_ {
+  hasINum_ = !!_value_;
 }
 @synthesize iNum;
 - (BOOL) hasSTimeZoneId {
   return !!hasSTimeZoneId_;
 }
-- (void) setHasSTimeZoneId:(BOOL) value_ {
-  hasSTimeZoneId_ = !!value_;
+- (void) setHasSTimeZoneId:(BOOL) _value_ {
+  hasSTimeZoneId_ = !!_value_;
 }
 @synthesize sTimeZoneId;
-- (id) init {
+- (instancetype) init {
   if ((self = [super init])) {
     self.uuid = 0L;
     self.lClubId = 0L;
@@ -3981,10 +4180,10 @@ static CSGetCrbBillInfos* defaultCSGetCrbBillInfosInstance = nil;
     defaultCSGetCrbBillInfosInstance = [[CSGetCrbBillInfos alloc] init];
   }
 }
-+ (CSGetCrbBillInfos*) defaultInstance {
++ (instancetype) defaultInstance {
   return defaultCSGetCrbBillInfosInstance;
 }
-- (CSGetCrbBillInfos*) defaultInstance {
+- (instancetype) defaultInstance {
   return defaultCSGetCrbBillInfosInstance;
 }
 - (BOOL) isInitialized {
@@ -4088,6 +4287,24 @@ static CSGetCrbBillInfos* defaultCSGetCrbBillInfosInstance = nil;
   }
   [self.unknownFields writeDescriptionTo:output withIndent:indent];
 }
+- (void) storeInDictionary:(NSMutableDictionary *)dictionary {
+  if (self.hasUuid) {
+    [dictionary setObject: [NSNumber numberWithLongLong:self.uuid] forKey: @"uuid"];
+  }
+  if (self.hasLClubId) {
+    [dictionary setObject: [NSNumber numberWithLongLong:self.lClubId] forKey: @"lClubId"];
+  }
+  if (self.hasLNewestTime) {
+    [dictionary setObject: [NSNumber numberWithLongLong:self.lNewestTime] forKey: @"lNewestTime"];
+  }
+  if (self.hasINum) {
+    [dictionary setObject: [NSNumber numberWithInteger:self.iNum] forKey: @"iNum"];
+  }
+  if (self.hasSTimeZoneId) {
+    [dictionary setObject: self.sTimeZoneId forKey: @"sTimeZoneId"];
+  }
+  [self.unknownFields storeInDictionary:dictionary];
+}
 - (BOOL) isEqual:(id)other {
   if (other == self) {
     return YES;
@@ -4132,26 +4349,26 @@ static CSGetCrbBillInfos* defaultCSGetCrbBillInfosInstance = nil;
 @end
 
 @interface CSGetCrbBillInfosBuilder()
-@property (strong) CSGetCrbBillInfos* result;
+@property (strong) CSGetCrbBillInfos* resultCsgetCrbBillInfos;
 @end
 
 @implementation CSGetCrbBillInfosBuilder
-@synthesize result;
-- (id) init {
+@synthesize resultCsgetCrbBillInfos;
+- (instancetype) init {
   if ((self = [super init])) {
-    self.result = [[CSGetCrbBillInfos alloc] init];
+    self.resultCsgetCrbBillInfos = [[CSGetCrbBillInfos alloc] init];
   }
   return self;
 }
 - (PBGeneratedMessage*) internalGetResult {
-  return result;
+  return resultCsgetCrbBillInfos;
 }
 - (CSGetCrbBillInfosBuilder*) clear {
-  self.result = [[CSGetCrbBillInfos alloc] init];
+  self.resultCsgetCrbBillInfos = [[CSGetCrbBillInfos alloc] init];
   return self;
 }
 - (CSGetCrbBillInfosBuilder*) clone {
-  return [CSGetCrbBillInfos builderWithPrototype:result];
+  return [CSGetCrbBillInfos builderWithPrototype:resultCsgetCrbBillInfos];
 }
 - (CSGetCrbBillInfos*) defaultInstance {
   return [CSGetCrbBillInfos defaultInstance];
@@ -4161,8 +4378,8 @@ static CSGetCrbBillInfos* defaultCSGetCrbBillInfosInstance = nil;
   return [self buildPartial];
 }
 - (CSGetCrbBillInfos*) buildPartial {
-  CSGetCrbBillInfos* returnMe = result;
-  self.result = nil;
+  CSGetCrbBillInfos* returnMe = resultCsgetCrbBillInfos;
+  self.resultCsgetCrbBillInfos = nil;
   return returnMe;
 }
 - (CSGetCrbBillInfosBuilder*) mergeFrom:(CSGetCrbBillInfos*) other {
@@ -4229,83 +4446,83 @@ static CSGetCrbBillInfos* defaultCSGetCrbBillInfosInstance = nil;
   }
 }
 - (BOOL) hasUuid {
-  return result.hasUuid;
+  return resultCsgetCrbBillInfos.hasUuid;
 }
 - (SInt64) uuid {
-  return result.uuid;
+  return resultCsgetCrbBillInfos.uuid;
 }
 - (CSGetCrbBillInfosBuilder*) setUuid:(SInt64) value {
-  result.hasUuid = YES;
-  result.uuid = value;
+  resultCsgetCrbBillInfos.hasUuid = YES;
+  resultCsgetCrbBillInfos.uuid = value;
   return self;
 }
 - (CSGetCrbBillInfosBuilder*) clearUuid {
-  result.hasUuid = NO;
-  result.uuid = 0L;
+  resultCsgetCrbBillInfos.hasUuid = NO;
+  resultCsgetCrbBillInfos.uuid = 0L;
   return self;
 }
 - (BOOL) hasLClubId {
-  return result.hasLClubId;
+  return resultCsgetCrbBillInfos.hasLClubId;
 }
 - (SInt64) lClubId {
-  return result.lClubId;
+  return resultCsgetCrbBillInfos.lClubId;
 }
 - (CSGetCrbBillInfosBuilder*) setLClubId:(SInt64) value {
-  result.hasLClubId = YES;
-  result.lClubId = value;
+  resultCsgetCrbBillInfos.hasLClubId = YES;
+  resultCsgetCrbBillInfos.lClubId = value;
   return self;
 }
 - (CSGetCrbBillInfosBuilder*) clearLClubId {
-  result.hasLClubId = NO;
-  result.lClubId = 0L;
+  resultCsgetCrbBillInfos.hasLClubId = NO;
+  resultCsgetCrbBillInfos.lClubId = 0L;
   return self;
 }
 - (BOOL) hasLNewestTime {
-  return result.hasLNewestTime;
+  return resultCsgetCrbBillInfos.hasLNewestTime;
 }
 - (SInt64) lNewestTime {
-  return result.lNewestTime;
+  return resultCsgetCrbBillInfos.lNewestTime;
 }
 - (CSGetCrbBillInfosBuilder*) setLNewestTime:(SInt64) value {
-  result.hasLNewestTime = YES;
-  result.lNewestTime = value;
+  resultCsgetCrbBillInfos.hasLNewestTime = YES;
+  resultCsgetCrbBillInfos.lNewestTime = value;
   return self;
 }
 - (CSGetCrbBillInfosBuilder*) clearLNewestTime {
-  result.hasLNewestTime = NO;
-  result.lNewestTime = 0L;
+  resultCsgetCrbBillInfos.hasLNewestTime = NO;
+  resultCsgetCrbBillInfos.lNewestTime = 0L;
   return self;
 }
 - (BOOL) hasINum {
-  return result.hasINum;
+  return resultCsgetCrbBillInfos.hasINum;
 }
 - (SInt32) iNum {
-  return result.iNum;
+  return resultCsgetCrbBillInfos.iNum;
 }
 - (CSGetCrbBillInfosBuilder*) setINum:(SInt32) value {
-  result.hasINum = YES;
-  result.iNum = value;
+  resultCsgetCrbBillInfos.hasINum = YES;
+  resultCsgetCrbBillInfos.iNum = value;
   return self;
 }
 - (CSGetCrbBillInfosBuilder*) clearINum {
-  result.hasINum = NO;
-  result.iNum = 0;
+  resultCsgetCrbBillInfos.hasINum = NO;
+  resultCsgetCrbBillInfos.iNum = 0;
   return self;
 }
 - (BOOL) hasSTimeZoneId {
-  return result.hasSTimeZoneId;
+  return resultCsgetCrbBillInfos.hasSTimeZoneId;
 }
 - (NSString*) sTimeZoneId {
-  return result.sTimeZoneId;
+  return resultCsgetCrbBillInfos.sTimeZoneId;
 }
 - (CSGetCrbBillInfosBuilder*) setSTimeZoneId:(NSString*) value {
-  result.hasSTimeZoneId = YES;
-  result.sTimeZoneId = value;
+  resultCsgetCrbBillInfos.hasSTimeZoneId = YES;
+  resultCsgetCrbBillInfos.sTimeZoneId = value;
   return self;
 }
 - (CSGetCrbBillInfosBuilder*) clearSTimeZoneId {
-  result.hasSTimeZoneId = NO;
-  result.sTimeZoneId = @"";
+  resultCsgetCrbBillInfos.hasSTimeZoneId = NO;
+  resultCsgetCrbBillInfos.sTimeZoneId = @"";
   return self;
 }
 @end
@@ -4314,7 +4531,7 @@ static CSGetCrbBillInfos* defaultCSGetCrbBillInfosInstance = nil;
 @property ERROR_CODE_TYPE eErrCode;
 @property SInt64 lClubId;
 @property SInt32 iNum;
-@property (strong) NSMutableArray * vCrbBillBaseInfoNetArray;
+@property (strong) NSMutableArray<CrbBillBaseInfoNet*> * vCrbBillBaseInfoNetArray;
 @property SInt64 lNewestTime;
 @end
 
@@ -4323,22 +4540,22 @@ static CSGetCrbBillInfos* defaultCSGetCrbBillInfosInstance = nil;
 - (BOOL) hasEErrCode {
   return !!hasEErrCode_;
 }
-- (void) setHasEErrCode:(BOOL) value_ {
-  hasEErrCode_ = !!value_;
+- (void) setHasEErrCode:(BOOL) _value_ {
+  hasEErrCode_ = !!_value_;
 }
 @synthesize eErrCode;
 - (BOOL) hasLClubId {
   return !!hasLClubId_;
 }
-- (void) setHasLClubId:(BOOL) value_ {
-  hasLClubId_ = !!value_;
+- (void) setHasLClubId:(BOOL) _value_ {
+  hasLClubId_ = !!_value_;
 }
 @synthesize lClubId;
 - (BOOL) hasINum {
   return !!hasINum_;
 }
-- (void) setHasINum:(BOOL) value_ {
-  hasINum_ = !!value_;
+- (void) setHasINum:(BOOL) _value_ {
+  hasINum_ = !!_value_;
 }
 @synthesize iNum;
 @synthesize vCrbBillBaseInfoNetArray;
@@ -4346,11 +4563,11 @@ static CSGetCrbBillInfos* defaultCSGetCrbBillInfosInstance = nil;
 - (BOOL) hasLNewestTime {
   return !!hasLNewestTime_;
 }
-- (void) setHasLNewestTime:(BOOL) value_ {
-  hasLNewestTime_ = !!value_;
+- (void) setHasLNewestTime:(BOOL) _value_ {
+  hasLNewestTime_ = !!_value_;
 }
 @synthesize lNewestTime;
-- (id) init {
+- (instancetype) init {
   if ((self = [super init])) {
     self.eErrCode = ERROR_CODE_TYPEErrorCodeTypeSuccess;
     self.lClubId = 0L;
@@ -4365,13 +4582,13 @@ static SCGetCrbBillInfosRsp* defaultSCGetCrbBillInfosRspInstance = nil;
     defaultSCGetCrbBillInfosRspInstance = [[SCGetCrbBillInfosRsp alloc] init];
   }
 }
-+ (SCGetCrbBillInfosRsp*) defaultInstance {
++ (instancetype) defaultInstance {
   return defaultSCGetCrbBillInfosRspInstance;
 }
-- (SCGetCrbBillInfosRsp*) defaultInstance {
+- (instancetype) defaultInstance {
   return defaultSCGetCrbBillInfosRspInstance;
 }
-- (NSArray *)vCrbBillBaseInfoNet {
+- (NSArray<CrbBillBaseInfoNet*> *)vCrbBillBaseInfoNet {
   return vCrbBillBaseInfoNetArray;
 }
 - (CrbBillBaseInfoNet*)vCrbBillBaseInfoNetAtIndex:(NSUInteger)index {
@@ -4467,7 +4684,7 @@ static SCGetCrbBillInfosRsp* defaultSCGetCrbBillInfosRspInstance = nil;
 }
 - (void) writeDescriptionTo:(NSMutableString*) output withIndent:(NSString*) indent {
   if (self.hasEErrCode) {
-    [output appendFormat:@"%@%@: %d\n", indent, @"eErrCode", self.eErrCode];
+    [output appendFormat:@"%@%@: %@\n", indent, @"eErrCode", NSStringFromERROR_CODE_TYPE(self.eErrCode)];
   }
   if (self.hasLClubId) {
     [output appendFormat:@"%@%@: %@\n", indent, @"lClubId", [NSNumber numberWithLongLong:self.lClubId]];
@@ -4485,6 +4702,26 @@ static SCGetCrbBillInfosRsp* defaultSCGetCrbBillInfosRspInstance = nil;
     [output appendFormat:@"%@%@: %@\n", indent, @"lNewestTime", [NSNumber numberWithLongLong:self.lNewestTime]];
   }
   [self.unknownFields writeDescriptionTo:output withIndent:indent];
+}
+- (void) storeInDictionary:(NSMutableDictionary *)dictionary {
+  if (self.hasEErrCode) {
+    [dictionary setObject: @(self.eErrCode) forKey: @"eErrCode"];
+  }
+  if (self.hasLClubId) {
+    [dictionary setObject: [NSNumber numberWithLongLong:self.lClubId] forKey: @"lClubId"];
+  }
+  if (self.hasINum) {
+    [dictionary setObject: [NSNumber numberWithInteger:self.iNum] forKey: @"iNum"];
+  }
+  for (CrbBillBaseInfoNet* element in self.vCrbBillBaseInfoNetArray) {
+    NSMutableDictionary *elementDictionary = [NSMutableDictionary dictionary];
+    [element storeInDictionary:elementDictionary];
+    [dictionary setObject:[NSDictionary dictionaryWithDictionary:elementDictionary] forKey:@"vCrbBillBaseInfoNet"];
+  }
+  if (self.hasLNewestTime) {
+    [dictionary setObject: [NSNumber numberWithLongLong:self.lNewestTime] forKey: @"lNewestTime"];
+  }
+  [self.unknownFields storeInDictionary:dictionary];
 }
 - (BOOL) isEqual:(id)other {
   if (other == self) {
@@ -4529,26 +4766,26 @@ static SCGetCrbBillInfosRsp* defaultSCGetCrbBillInfosRspInstance = nil;
 @end
 
 @interface SCGetCrbBillInfosRspBuilder()
-@property (strong) SCGetCrbBillInfosRsp* result;
+@property (strong) SCGetCrbBillInfosRsp* resultScgetCrbBillInfosRsp;
 @end
 
 @implementation SCGetCrbBillInfosRspBuilder
-@synthesize result;
-- (id) init {
+@synthesize resultScgetCrbBillInfosRsp;
+- (instancetype) init {
   if ((self = [super init])) {
-    self.result = [[SCGetCrbBillInfosRsp alloc] init];
+    self.resultScgetCrbBillInfosRsp = [[SCGetCrbBillInfosRsp alloc] init];
   }
   return self;
 }
 - (PBGeneratedMessage*) internalGetResult {
-  return result;
+  return resultScgetCrbBillInfosRsp;
 }
 - (SCGetCrbBillInfosRspBuilder*) clear {
-  self.result = [[SCGetCrbBillInfosRsp alloc] init];
+  self.resultScgetCrbBillInfosRsp = [[SCGetCrbBillInfosRsp alloc] init];
   return self;
 }
 - (SCGetCrbBillInfosRspBuilder*) clone {
-  return [SCGetCrbBillInfosRsp builderWithPrototype:result];
+  return [SCGetCrbBillInfosRsp builderWithPrototype:resultScgetCrbBillInfosRsp];
 }
 - (SCGetCrbBillInfosRsp*) defaultInstance {
   return [SCGetCrbBillInfosRsp defaultInstance];
@@ -4558,8 +4795,8 @@ static SCGetCrbBillInfosRsp* defaultSCGetCrbBillInfosRspInstance = nil;
   return [self buildPartial];
 }
 - (SCGetCrbBillInfosRsp*) buildPartial {
-  SCGetCrbBillInfosRsp* returnMe = result;
-  self.result = nil;
+  SCGetCrbBillInfosRsp* returnMe = resultScgetCrbBillInfosRsp;
+  self.resultScgetCrbBillInfosRsp = nil;
   return returnMe;
 }
 - (SCGetCrbBillInfosRspBuilder*) mergeFrom:(SCGetCrbBillInfosRsp*) other {
@@ -4576,10 +4813,10 @@ static SCGetCrbBillInfosRsp* defaultSCGetCrbBillInfosRspInstance = nil;
     [self setINum:other.iNum];
   }
   if (other.vCrbBillBaseInfoNetArray.count > 0) {
-    if (result.vCrbBillBaseInfoNetArray == nil) {
-      result.vCrbBillBaseInfoNetArray = [[NSMutableArray alloc] initWithArray:other.vCrbBillBaseInfoNetArray];
+    if (resultScgetCrbBillInfosRsp.vCrbBillBaseInfoNetArray == nil) {
+      resultScgetCrbBillInfosRsp.vCrbBillBaseInfoNetArray = [[NSMutableArray alloc] initWithArray:other.vCrbBillBaseInfoNetArray];
     } else {
-      [result.vCrbBillBaseInfoNetArray addObjectsFromArray:other.vCrbBillBaseInfoNetArray];
+      [resultScgetCrbBillInfosRsp.vCrbBillBaseInfoNetArray addObjectsFromArray:other.vCrbBillBaseInfoNetArray];
     }
   }
   if (other.hasLNewestTime) {
@@ -4637,88 +4874,88 @@ static SCGetCrbBillInfosRsp* defaultSCGetCrbBillInfosRspInstance = nil;
   }
 }
 - (BOOL) hasEErrCode {
-  return result.hasEErrCode;
+  return resultScgetCrbBillInfosRsp.hasEErrCode;
 }
 - (ERROR_CODE_TYPE) eErrCode {
-  return result.eErrCode;
+  return resultScgetCrbBillInfosRsp.eErrCode;
 }
 - (SCGetCrbBillInfosRspBuilder*) setEErrCode:(ERROR_CODE_TYPE) value {
-  result.hasEErrCode = YES;
-  result.eErrCode = value;
+  resultScgetCrbBillInfosRsp.hasEErrCode = YES;
+  resultScgetCrbBillInfosRsp.eErrCode = value;
   return self;
 }
 - (SCGetCrbBillInfosRspBuilder*) clearEErrCode {
-  result.hasEErrCode = NO;
-  result.eErrCode = ERROR_CODE_TYPEErrorCodeTypeSuccess;
+  resultScgetCrbBillInfosRsp.hasEErrCode = NO;
+  resultScgetCrbBillInfosRsp.eErrCode = ERROR_CODE_TYPEErrorCodeTypeSuccess;
   return self;
 }
 - (BOOL) hasLClubId {
-  return result.hasLClubId;
+  return resultScgetCrbBillInfosRsp.hasLClubId;
 }
 - (SInt64) lClubId {
-  return result.lClubId;
+  return resultScgetCrbBillInfosRsp.lClubId;
 }
 - (SCGetCrbBillInfosRspBuilder*) setLClubId:(SInt64) value {
-  result.hasLClubId = YES;
-  result.lClubId = value;
+  resultScgetCrbBillInfosRsp.hasLClubId = YES;
+  resultScgetCrbBillInfosRsp.lClubId = value;
   return self;
 }
 - (SCGetCrbBillInfosRspBuilder*) clearLClubId {
-  result.hasLClubId = NO;
-  result.lClubId = 0L;
+  resultScgetCrbBillInfosRsp.hasLClubId = NO;
+  resultScgetCrbBillInfosRsp.lClubId = 0L;
   return self;
 }
 - (BOOL) hasINum {
-  return result.hasINum;
+  return resultScgetCrbBillInfosRsp.hasINum;
 }
 - (SInt32) iNum {
-  return result.iNum;
+  return resultScgetCrbBillInfosRsp.iNum;
 }
 - (SCGetCrbBillInfosRspBuilder*) setINum:(SInt32) value {
-  result.hasINum = YES;
-  result.iNum = value;
+  resultScgetCrbBillInfosRsp.hasINum = YES;
+  resultScgetCrbBillInfosRsp.iNum = value;
   return self;
 }
 - (SCGetCrbBillInfosRspBuilder*) clearINum {
-  result.hasINum = NO;
-  result.iNum = 0;
+  resultScgetCrbBillInfosRsp.hasINum = NO;
+  resultScgetCrbBillInfosRsp.iNum = 0;
   return self;
 }
-- (NSMutableArray *)vCrbBillBaseInfoNet {
-  return result.vCrbBillBaseInfoNetArray;
+- (NSMutableArray<CrbBillBaseInfoNet*> *)vCrbBillBaseInfoNet {
+  return resultScgetCrbBillInfosRsp.vCrbBillBaseInfoNetArray;
 }
 - (CrbBillBaseInfoNet*)vCrbBillBaseInfoNetAtIndex:(NSUInteger)index {
-  return [result vCrbBillBaseInfoNetAtIndex:index];
+  return [resultScgetCrbBillInfosRsp vCrbBillBaseInfoNetAtIndex:index];
 }
 - (SCGetCrbBillInfosRspBuilder *)addVCrbBillBaseInfoNet:(CrbBillBaseInfoNet*)value {
-  if (result.vCrbBillBaseInfoNetArray == nil) {
-    result.vCrbBillBaseInfoNetArray = [[NSMutableArray alloc]init];
+  if (resultScgetCrbBillInfosRsp.vCrbBillBaseInfoNetArray == nil) {
+    resultScgetCrbBillInfosRsp.vCrbBillBaseInfoNetArray = [[NSMutableArray alloc]init];
   }
-  [result.vCrbBillBaseInfoNetArray addObject:value];
+  [resultScgetCrbBillInfosRsp.vCrbBillBaseInfoNetArray addObject:value];
   return self;
 }
-- (SCGetCrbBillInfosRspBuilder *)setVCrbBillBaseInfoNetArray:(NSArray *)array {
-  result.vCrbBillBaseInfoNetArray = [[NSMutableArray alloc]initWithArray:array];
+- (SCGetCrbBillInfosRspBuilder *)setVCrbBillBaseInfoNetArray:(NSArray<CrbBillBaseInfoNet*> *)array {
+  resultScgetCrbBillInfosRsp.vCrbBillBaseInfoNetArray = [[NSMutableArray alloc]initWithArray:array];
   return self;
 }
 - (SCGetCrbBillInfosRspBuilder *)clearVCrbBillBaseInfoNet {
-  result.vCrbBillBaseInfoNetArray = nil;
+  resultScgetCrbBillInfosRsp.vCrbBillBaseInfoNetArray = nil;
   return self;
 }
 - (BOOL) hasLNewestTime {
-  return result.hasLNewestTime;
+  return resultScgetCrbBillInfosRsp.hasLNewestTime;
 }
 - (SInt64) lNewestTime {
-  return result.lNewestTime;
+  return resultScgetCrbBillInfosRsp.lNewestTime;
 }
 - (SCGetCrbBillInfosRspBuilder*) setLNewestTime:(SInt64) value {
-  result.hasLNewestTime = YES;
-  result.lNewestTime = value;
+  resultScgetCrbBillInfosRsp.hasLNewestTime = YES;
+  resultScgetCrbBillInfosRsp.lNewestTime = value;
   return self;
 }
 - (SCGetCrbBillInfosRspBuilder*) clearLNewestTime {
-  result.hasLNewestTime = NO;
-  result.lNewestTime = 0L;
+  resultScgetCrbBillInfosRsp.hasLNewestTime = NO;
+  resultScgetCrbBillInfosRsp.lNewestTime = 0L;
   return self;
 }
 @end
@@ -4734,25 +4971,25 @@ static SCGetCrbBillInfosRsp* defaultSCGetCrbBillInfosRspInstance = nil;
 - (BOOL) hasUuid {
   return !!hasUuid_;
 }
-- (void) setHasUuid:(BOOL) value_ {
-  hasUuid_ = !!value_;
+- (void) setHasUuid:(BOOL) _value_ {
+  hasUuid_ = !!_value_;
 }
 @synthesize uuid;
 - (BOOL) hasLBillId {
   return !!hasLBillId_;
 }
-- (void) setHasLBillId:(BOOL) value_ {
-  hasLBillId_ = !!value_;
+- (void) setHasLBillId:(BOOL) _value_ {
+  hasLBillId_ = !!_value_;
 }
 @synthesize lBillId;
 - (BOOL) hasIShareFlag {
   return !!hasIShareFlag_;
 }
-- (void) setHasIShareFlag:(BOOL) value_ {
-  hasIShareFlag_ = !!value_;
+- (void) setHasIShareFlag:(BOOL) _value_ {
+  hasIShareFlag_ = !!_value_;
 }
 @synthesize iShareFlag;
-- (id) init {
+- (instancetype) init {
   if ((self = [super init])) {
     self.uuid = 0L;
     self.lBillId = 0L;
@@ -4766,10 +5003,10 @@ static CSGetCrbBillInfoByBillID* defaultCSGetCrbBillInfoByBillIDInstance = nil;
     defaultCSGetCrbBillInfoByBillIDInstance = [[CSGetCrbBillInfoByBillID alloc] init];
   }
 }
-+ (CSGetCrbBillInfoByBillID*) defaultInstance {
++ (instancetype) defaultInstance {
   return defaultCSGetCrbBillInfoByBillIDInstance;
 }
-- (CSGetCrbBillInfoByBillID*) defaultInstance {
+- (instancetype) defaultInstance {
   return defaultCSGetCrbBillInfoByBillIDInstance;
 }
 - (BOOL) isInitialized {
@@ -4855,6 +5092,18 @@ static CSGetCrbBillInfoByBillID* defaultCSGetCrbBillInfoByBillIDInstance = nil;
   }
   [self.unknownFields writeDescriptionTo:output withIndent:indent];
 }
+- (void) storeInDictionary:(NSMutableDictionary *)dictionary {
+  if (self.hasUuid) {
+    [dictionary setObject: [NSNumber numberWithLongLong:self.uuid] forKey: @"uuid"];
+  }
+  if (self.hasLBillId) {
+    [dictionary setObject: [NSNumber numberWithLongLong:self.lBillId] forKey: @"lBillId"];
+  }
+  if (self.hasIShareFlag) {
+    [dictionary setObject: [NSNumber numberWithInteger:self.iShareFlag] forKey: @"iShareFlag"];
+  }
+  [self.unknownFields storeInDictionary:dictionary];
+}
 - (BOOL) isEqual:(id)other {
   if (other == self) {
     return YES;
@@ -4889,26 +5138,26 @@ static CSGetCrbBillInfoByBillID* defaultCSGetCrbBillInfoByBillIDInstance = nil;
 @end
 
 @interface CSGetCrbBillInfoByBillIDBuilder()
-@property (strong) CSGetCrbBillInfoByBillID* result;
+@property (strong) CSGetCrbBillInfoByBillID* resultCsgetCrbBillInfoByBillId;
 @end
 
 @implementation CSGetCrbBillInfoByBillIDBuilder
-@synthesize result;
-- (id) init {
+@synthesize resultCsgetCrbBillInfoByBillId;
+- (instancetype) init {
   if ((self = [super init])) {
-    self.result = [[CSGetCrbBillInfoByBillID alloc] init];
+    self.resultCsgetCrbBillInfoByBillId = [[CSGetCrbBillInfoByBillID alloc] init];
   }
   return self;
 }
 - (PBGeneratedMessage*) internalGetResult {
-  return result;
+  return resultCsgetCrbBillInfoByBillId;
 }
 - (CSGetCrbBillInfoByBillIDBuilder*) clear {
-  self.result = [[CSGetCrbBillInfoByBillID alloc] init];
+  self.resultCsgetCrbBillInfoByBillId = [[CSGetCrbBillInfoByBillID alloc] init];
   return self;
 }
 - (CSGetCrbBillInfoByBillIDBuilder*) clone {
-  return [CSGetCrbBillInfoByBillID builderWithPrototype:result];
+  return [CSGetCrbBillInfoByBillID builderWithPrototype:resultCsgetCrbBillInfoByBillId];
 }
 - (CSGetCrbBillInfoByBillID*) defaultInstance {
   return [CSGetCrbBillInfoByBillID defaultInstance];
@@ -4918,8 +5167,8 @@ static CSGetCrbBillInfoByBillID* defaultCSGetCrbBillInfoByBillIDInstance = nil;
   return [self buildPartial];
 }
 - (CSGetCrbBillInfoByBillID*) buildPartial {
-  CSGetCrbBillInfoByBillID* returnMe = result;
-  self.result = nil;
+  CSGetCrbBillInfoByBillID* returnMe = resultCsgetCrbBillInfoByBillId;
+  self.resultCsgetCrbBillInfoByBillId = nil;
   return returnMe;
 }
 - (CSGetCrbBillInfoByBillIDBuilder*) mergeFrom:(CSGetCrbBillInfoByBillID*) other {
@@ -4972,51 +5221,51 @@ static CSGetCrbBillInfoByBillID* defaultCSGetCrbBillInfoByBillIDInstance = nil;
   }
 }
 - (BOOL) hasUuid {
-  return result.hasUuid;
+  return resultCsgetCrbBillInfoByBillId.hasUuid;
 }
 - (SInt64) uuid {
-  return result.uuid;
+  return resultCsgetCrbBillInfoByBillId.uuid;
 }
 - (CSGetCrbBillInfoByBillIDBuilder*) setUuid:(SInt64) value {
-  result.hasUuid = YES;
-  result.uuid = value;
+  resultCsgetCrbBillInfoByBillId.hasUuid = YES;
+  resultCsgetCrbBillInfoByBillId.uuid = value;
   return self;
 }
 - (CSGetCrbBillInfoByBillIDBuilder*) clearUuid {
-  result.hasUuid = NO;
-  result.uuid = 0L;
+  resultCsgetCrbBillInfoByBillId.hasUuid = NO;
+  resultCsgetCrbBillInfoByBillId.uuid = 0L;
   return self;
 }
 - (BOOL) hasLBillId {
-  return result.hasLBillId;
+  return resultCsgetCrbBillInfoByBillId.hasLBillId;
 }
 - (SInt64) lBillId {
-  return result.lBillId;
+  return resultCsgetCrbBillInfoByBillId.lBillId;
 }
 - (CSGetCrbBillInfoByBillIDBuilder*) setLBillId:(SInt64) value {
-  result.hasLBillId = YES;
-  result.lBillId = value;
+  resultCsgetCrbBillInfoByBillId.hasLBillId = YES;
+  resultCsgetCrbBillInfoByBillId.lBillId = value;
   return self;
 }
 - (CSGetCrbBillInfoByBillIDBuilder*) clearLBillId {
-  result.hasLBillId = NO;
-  result.lBillId = 0L;
+  resultCsgetCrbBillInfoByBillId.hasLBillId = NO;
+  resultCsgetCrbBillInfoByBillId.lBillId = 0L;
   return self;
 }
 - (BOOL) hasIShareFlag {
-  return result.hasIShareFlag;
+  return resultCsgetCrbBillInfoByBillId.hasIShareFlag;
 }
 - (SInt32) iShareFlag {
-  return result.iShareFlag;
+  return resultCsgetCrbBillInfoByBillId.iShareFlag;
 }
 - (CSGetCrbBillInfoByBillIDBuilder*) setIShareFlag:(SInt32) value {
-  result.hasIShareFlag = YES;
-  result.iShareFlag = value;
+  resultCsgetCrbBillInfoByBillId.hasIShareFlag = YES;
+  resultCsgetCrbBillInfoByBillId.iShareFlag = value;
   return self;
 }
 - (CSGetCrbBillInfoByBillIDBuilder*) clearIShareFlag {
-  result.hasIShareFlag = NO;
-  result.iShareFlag = 0;
+  resultCsgetCrbBillInfoByBillId.hasIShareFlag = NO;
+  resultCsgetCrbBillInfoByBillId.iShareFlag = 0;
   return self;
 }
 @end
@@ -5032,25 +5281,25 @@ static CSGetCrbBillInfoByBillID* defaultCSGetCrbBillInfoByBillIDInstance = nil;
 - (BOOL) hasEErrCode {
   return !!hasEErrCode_;
 }
-- (void) setHasEErrCode:(BOOL) value_ {
-  hasEErrCode_ = !!value_;
+- (void) setHasEErrCode:(BOOL) _value_ {
+  hasEErrCode_ = !!_value_;
 }
 @synthesize eErrCode;
 - (BOOL) hasStCrbBillBaseInfoNet {
   return !!hasStCrbBillBaseInfoNet_;
 }
-- (void) setHasStCrbBillBaseInfoNet:(BOOL) value_ {
-  hasStCrbBillBaseInfoNet_ = !!value_;
+- (void) setHasStCrbBillBaseInfoNet:(BOOL) _value_ {
+  hasStCrbBillBaseInfoNet_ = !!_value_;
 }
 @synthesize stCrbBillBaseInfoNet;
 - (BOOL) hasIShareFlag {
   return !!hasIShareFlag_;
 }
-- (void) setHasIShareFlag:(BOOL) value_ {
-  hasIShareFlag_ = !!value_;
+- (void) setHasIShareFlag:(BOOL) _value_ {
+  hasIShareFlag_ = !!_value_;
 }
 @synthesize iShareFlag;
-- (id) init {
+- (instancetype) init {
   if ((self = [super init])) {
     self.eErrCode = ERROR_CODE_TYPEErrorCodeTypeSuccess;
     self.stCrbBillBaseInfoNet = [CrbBillBaseInfoNet defaultInstance];
@@ -5064,10 +5313,10 @@ static SCGetCrbBillInfoByBillIDRsp* defaultSCGetCrbBillInfoByBillIDRspInstance =
     defaultSCGetCrbBillInfoByBillIDRspInstance = [[SCGetCrbBillInfoByBillIDRsp alloc] init];
   }
 }
-+ (SCGetCrbBillInfoByBillIDRsp*) defaultInstance {
++ (instancetype) defaultInstance {
   return defaultSCGetCrbBillInfoByBillIDRspInstance;
 }
-- (SCGetCrbBillInfoByBillIDRsp*) defaultInstance {
+- (instancetype) defaultInstance {
   return defaultSCGetCrbBillInfoByBillIDRspInstance;
 }
 - (BOOL) isInitialized {
@@ -5145,7 +5394,7 @@ static SCGetCrbBillInfoByBillIDRsp* defaultSCGetCrbBillInfoByBillIDRspInstance =
 }
 - (void) writeDescriptionTo:(NSMutableString*) output withIndent:(NSString*) indent {
   if (self.hasEErrCode) {
-    [output appendFormat:@"%@%@: %d\n", indent, @"eErrCode", self.eErrCode];
+    [output appendFormat:@"%@%@: %@\n", indent, @"eErrCode", NSStringFromERROR_CODE_TYPE(self.eErrCode)];
   }
   if (self.hasStCrbBillBaseInfoNet) {
     [output appendFormat:@"%@%@ {\n", indent, @"stCrbBillBaseInfoNet"];
@@ -5157,6 +5406,20 @@ static SCGetCrbBillInfoByBillIDRsp* defaultSCGetCrbBillInfoByBillIDRspInstance =
     [output appendFormat:@"%@%@: %@\n", indent, @"iShareFlag", [NSNumber numberWithInteger:self.iShareFlag]];
   }
   [self.unknownFields writeDescriptionTo:output withIndent:indent];
+}
+- (void) storeInDictionary:(NSMutableDictionary *)dictionary {
+  if (self.hasEErrCode) {
+    [dictionary setObject: @(self.eErrCode) forKey: @"eErrCode"];
+  }
+  if (self.hasStCrbBillBaseInfoNet) {
+   NSMutableDictionary *messageDictionary = [NSMutableDictionary dictionary]; 
+   [self.stCrbBillBaseInfoNet storeInDictionary:messageDictionary];
+   [dictionary setObject:[NSDictionary dictionaryWithDictionary:messageDictionary] forKey:@"stCrbBillBaseInfoNet"];
+  }
+  if (self.hasIShareFlag) {
+    [dictionary setObject: [NSNumber numberWithInteger:self.iShareFlag] forKey: @"iShareFlag"];
+  }
+  [self.unknownFields storeInDictionary:dictionary];
 }
 - (BOOL) isEqual:(id)other {
   if (other == self) {
@@ -5192,26 +5455,26 @@ static SCGetCrbBillInfoByBillIDRsp* defaultSCGetCrbBillInfoByBillIDRspInstance =
 @end
 
 @interface SCGetCrbBillInfoByBillIDRspBuilder()
-@property (strong) SCGetCrbBillInfoByBillIDRsp* result;
+@property (strong) SCGetCrbBillInfoByBillIDRsp* resultScgetCrbBillInfoByBillIdrsp;
 @end
 
 @implementation SCGetCrbBillInfoByBillIDRspBuilder
-@synthesize result;
-- (id) init {
+@synthesize resultScgetCrbBillInfoByBillIdrsp;
+- (instancetype) init {
   if ((self = [super init])) {
-    self.result = [[SCGetCrbBillInfoByBillIDRsp alloc] init];
+    self.resultScgetCrbBillInfoByBillIdrsp = [[SCGetCrbBillInfoByBillIDRsp alloc] init];
   }
   return self;
 }
 - (PBGeneratedMessage*) internalGetResult {
-  return result;
+  return resultScgetCrbBillInfoByBillIdrsp;
 }
 - (SCGetCrbBillInfoByBillIDRspBuilder*) clear {
-  self.result = [[SCGetCrbBillInfoByBillIDRsp alloc] init];
+  self.resultScgetCrbBillInfoByBillIdrsp = [[SCGetCrbBillInfoByBillIDRsp alloc] init];
   return self;
 }
 - (SCGetCrbBillInfoByBillIDRspBuilder*) clone {
-  return [SCGetCrbBillInfoByBillIDRsp builderWithPrototype:result];
+  return [SCGetCrbBillInfoByBillIDRsp builderWithPrototype:resultScgetCrbBillInfoByBillIdrsp];
 }
 - (SCGetCrbBillInfoByBillIDRsp*) defaultInstance {
   return [SCGetCrbBillInfoByBillIDRsp defaultInstance];
@@ -5221,8 +5484,8 @@ static SCGetCrbBillInfoByBillIDRsp* defaultSCGetCrbBillInfoByBillIDRspInstance =
   return [self buildPartial];
 }
 - (SCGetCrbBillInfoByBillIDRsp*) buildPartial {
-  SCGetCrbBillInfoByBillIDRsp* returnMe = result;
-  self.result = nil;
+  SCGetCrbBillInfoByBillIDRsp* returnMe = resultScgetCrbBillInfoByBillIdrsp;
+  self.resultScgetCrbBillInfoByBillIdrsp = nil;
   return returnMe;
 }
 - (SCGetCrbBillInfoByBillIDRspBuilder*) mergeFrom:(SCGetCrbBillInfoByBillIDRsp*) other {
@@ -5285,65 +5548,65 @@ static SCGetCrbBillInfoByBillIDRsp* defaultSCGetCrbBillInfoByBillIDRspInstance =
   }
 }
 - (BOOL) hasEErrCode {
-  return result.hasEErrCode;
+  return resultScgetCrbBillInfoByBillIdrsp.hasEErrCode;
 }
 - (ERROR_CODE_TYPE) eErrCode {
-  return result.eErrCode;
+  return resultScgetCrbBillInfoByBillIdrsp.eErrCode;
 }
 - (SCGetCrbBillInfoByBillIDRspBuilder*) setEErrCode:(ERROR_CODE_TYPE) value {
-  result.hasEErrCode = YES;
-  result.eErrCode = value;
+  resultScgetCrbBillInfoByBillIdrsp.hasEErrCode = YES;
+  resultScgetCrbBillInfoByBillIdrsp.eErrCode = value;
   return self;
 }
 - (SCGetCrbBillInfoByBillIDRspBuilder*) clearEErrCode {
-  result.hasEErrCode = NO;
-  result.eErrCode = ERROR_CODE_TYPEErrorCodeTypeSuccess;
+  resultScgetCrbBillInfoByBillIdrsp.hasEErrCode = NO;
+  resultScgetCrbBillInfoByBillIdrsp.eErrCode = ERROR_CODE_TYPEErrorCodeTypeSuccess;
   return self;
 }
 - (BOOL) hasStCrbBillBaseInfoNet {
-  return result.hasStCrbBillBaseInfoNet;
+  return resultScgetCrbBillInfoByBillIdrsp.hasStCrbBillBaseInfoNet;
 }
 - (CrbBillBaseInfoNet*) stCrbBillBaseInfoNet {
-  return result.stCrbBillBaseInfoNet;
+  return resultScgetCrbBillInfoByBillIdrsp.stCrbBillBaseInfoNet;
 }
 - (SCGetCrbBillInfoByBillIDRspBuilder*) setStCrbBillBaseInfoNet:(CrbBillBaseInfoNet*) value {
-  result.hasStCrbBillBaseInfoNet = YES;
-  result.stCrbBillBaseInfoNet = value;
+  resultScgetCrbBillInfoByBillIdrsp.hasStCrbBillBaseInfoNet = YES;
+  resultScgetCrbBillInfoByBillIdrsp.stCrbBillBaseInfoNet = value;
   return self;
 }
 - (SCGetCrbBillInfoByBillIDRspBuilder*) setStCrbBillBaseInfoNetBuilder:(CrbBillBaseInfoNetBuilder*) builderForValue {
   return [self setStCrbBillBaseInfoNet:[builderForValue build]];
 }
 - (SCGetCrbBillInfoByBillIDRspBuilder*) mergeStCrbBillBaseInfoNet:(CrbBillBaseInfoNet*) value {
-  if (result.hasStCrbBillBaseInfoNet &&
-      result.stCrbBillBaseInfoNet != [CrbBillBaseInfoNet defaultInstance]) {
-    result.stCrbBillBaseInfoNet =
-      [[[CrbBillBaseInfoNet builderWithPrototype:result.stCrbBillBaseInfoNet] mergeFrom:value] buildPartial];
+  if (resultScgetCrbBillInfoByBillIdrsp.hasStCrbBillBaseInfoNet &&
+      resultScgetCrbBillInfoByBillIdrsp.stCrbBillBaseInfoNet != [CrbBillBaseInfoNet defaultInstance]) {
+    resultScgetCrbBillInfoByBillIdrsp.stCrbBillBaseInfoNet =
+      [[[CrbBillBaseInfoNet builderWithPrototype:resultScgetCrbBillInfoByBillIdrsp.stCrbBillBaseInfoNet] mergeFrom:value] buildPartial];
   } else {
-    result.stCrbBillBaseInfoNet = value;
+    resultScgetCrbBillInfoByBillIdrsp.stCrbBillBaseInfoNet = value;
   }
-  result.hasStCrbBillBaseInfoNet = YES;
+  resultScgetCrbBillInfoByBillIdrsp.hasStCrbBillBaseInfoNet = YES;
   return self;
 }
 - (SCGetCrbBillInfoByBillIDRspBuilder*) clearStCrbBillBaseInfoNet {
-  result.hasStCrbBillBaseInfoNet = NO;
-  result.stCrbBillBaseInfoNet = [CrbBillBaseInfoNet defaultInstance];
+  resultScgetCrbBillInfoByBillIdrsp.hasStCrbBillBaseInfoNet = NO;
+  resultScgetCrbBillInfoByBillIdrsp.stCrbBillBaseInfoNet = [CrbBillBaseInfoNet defaultInstance];
   return self;
 }
 - (BOOL) hasIShareFlag {
-  return result.hasIShareFlag;
+  return resultScgetCrbBillInfoByBillIdrsp.hasIShareFlag;
 }
 - (SInt32) iShareFlag {
-  return result.iShareFlag;
+  return resultScgetCrbBillInfoByBillIdrsp.iShareFlag;
 }
 - (SCGetCrbBillInfoByBillIDRspBuilder*) setIShareFlag:(SInt32) value {
-  result.hasIShareFlag = YES;
-  result.iShareFlag = value;
+  resultScgetCrbBillInfoByBillIdrsp.hasIShareFlag = YES;
+  resultScgetCrbBillInfoByBillIdrsp.iShareFlag = value;
   return self;
 }
 - (SCGetCrbBillInfoByBillIDRspBuilder*) clearIShareFlag {
-  result.hasIShareFlag = NO;
-  result.iShareFlag = 0;
+  resultScgetCrbBillInfoByBillIdrsp.hasIShareFlag = NO;
+  resultScgetCrbBillInfoByBillIdrsp.iShareFlag = 0;
   return self;
 }
 @end
