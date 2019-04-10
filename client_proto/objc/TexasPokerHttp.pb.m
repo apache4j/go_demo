@@ -34,21 +34,6 @@ BOOL UPDATE_TYPEIsValidValue(UPDATE_TYPE value) {
       return NO;
   }
 }
-NSString *NSStringFromUPDATE_TYPE(UPDATE_TYPE value) {
-  switch (value) {
-    case UPDATE_TYPEUpdateNo:
-      return @"UPDATE_TYPEUpdateNo";
-    case UPDATE_TYPEUpdateForce:
-      return @"UPDATE_TYPEUpdateForce";
-    case UPDATE_TYPEUpdateNoForce:
-      return @"UPDATE_TYPEUpdateNoForce";
-    case UPDATE_TYPEUpdateMaintenance:
-      return @"UPDATE_TYPEUpdateMaintenance";
-    default:
-      return nil;
-  }
-}
-
 BOOL FLASH_PAGE_ACT_TYPEIsValidValue(FLASH_PAGE_ACT_TYPE value) {
   switch (value) {
     case FLASH_PAGE_ACT_TYPEFlashPageActNoType:
@@ -59,19 +44,6 @@ BOOL FLASH_PAGE_ACT_TYPEIsValidValue(FLASH_PAGE_ACT_TYPE value) {
       return NO;
   }
 }
-NSString *NSStringFromFLASH_PAGE_ACT_TYPE(FLASH_PAGE_ACT_TYPE value) {
-  switch (value) {
-    case FLASH_PAGE_ACT_TYPEFlashPageActNoType:
-      return @"FLASH_PAGE_ACT_TYPEFlashPageActNoType";
-    case FLASH_PAGE_ACT_TYPEFlashPageActNativeType:
-      return @"FLASH_PAGE_ACT_TYPEFlashPageActNativeType";
-    case FLASH_PAGE_ACT_TYPEFlashPageActUrlType:
-      return @"FLASH_PAGE_ACT_TYPEFlashPageActUrlType";
-    default:
-      return nil;
-  }
-}
-
 BOOL SAVE_FAVORITE_TYPEIsValidValue(SAVE_FAVORITE_TYPE value) {
   switch (value) {
     case SAVE_FAVORITE_TYPESaveFavoriteTypeId:
@@ -81,17 +53,6 @@ BOOL SAVE_FAVORITE_TYPEIsValidValue(SAVE_FAVORITE_TYPE value) {
       return NO;
   }
 }
-NSString *NSStringFromSAVE_FAVORITE_TYPE(SAVE_FAVORITE_TYPE value) {
-  switch (value) {
-    case SAVE_FAVORITE_TYPESaveFavoriteTypeId:
-      return @"SAVE_FAVORITE_TYPESaveFavoriteTypeId";
-    case SAVE_FAVORITE_TYPESaveFavoriteTypeUrl:
-      return @"SAVE_FAVORITE_TYPESaveFavoriteTypeUrl";
-    default:
-      return nil;
-  }
-}
-
 BOOL SYSTEM_MESSAGE_ENTRY_TYPEIsValidValue(SYSTEM_MESSAGE_ENTRY_TYPE value) {
   switch (value) {
     case SYSTEM_MESSAGE_ENTRY_TYPESystemMessageEntryAnnouncement:
@@ -102,19 +63,6 @@ BOOL SYSTEM_MESSAGE_ENTRY_TYPEIsValidValue(SYSTEM_MESSAGE_ENTRY_TYPE value) {
       return NO;
   }
 }
-NSString *NSStringFromSYSTEM_MESSAGE_ENTRY_TYPE(SYSTEM_MESSAGE_ENTRY_TYPE value) {
-  switch (value) {
-    case SYSTEM_MESSAGE_ENTRY_TYPESystemMessageEntryAnnouncement:
-      return @"SYSTEM_MESSAGE_ENTRY_TYPESystemMessageEntryAnnouncement";
-    case SYSTEM_MESSAGE_ENTRY_TYPESystemMessageEntryTournament:
-      return @"SYSTEM_MESSAGE_ENTRY_TYPESystemMessageEntryTournament";
-    case SYSTEM_MESSAGE_ENTRY_TYPESystemMessageEntryPrizes:
-      return @"SYSTEM_MESSAGE_ENTRY_TYPESystemMessageEntryPrizes";
-    default:
-      return nil;
-  }
-}
-
 BOOL NEW_SYSTEM_MESSAGE_TYPEIsValidValue(NEW_SYSTEM_MESSAGE_TYPE value) {
   switch (value) {
     case NEW_SYSTEM_MESSAGE_TYPESystemMessageSystemNotify:
@@ -131,31 +79,6 @@ BOOL NEW_SYSTEM_MESSAGE_TYPEIsValidValue(NEW_SYSTEM_MESSAGE_TYPE value) {
       return NO;
   }
 }
-NSString *NSStringFromNEW_SYSTEM_MESSAGE_TYPE(NEW_SYSTEM_MESSAGE_TYPE value) {
-  switch (value) {
-    case NEW_SYSTEM_MESSAGE_TYPESystemMessageSystemNotify:
-      return @"NEW_SYSTEM_MESSAGE_TYPESystemMessageSystemNotify";
-    case NEW_SYSTEM_MESSAGE_TYPESystemMessageTournamentInfo:
-      return @"NEW_SYSTEM_MESSAGE_TYPESystemMessageTournamentInfo";
-    case NEW_SYSTEM_MESSAGE_TYPESystemMessageAwardNotice:
-      return @"NEW_SYSTEM_MESSAGE_TYPESystemMessageAwardNotice";
-    case NEW_SYSTEM_MESSAGE_TYPESystemMessageWelfareInformation:
-      return @"NEW_SYSTEM_MESSAGE_TYPESystemMessageWelfareInformation";
-    case NEW_SYSTEM_MESSAGE_TYPESystemMessageMttPopularityPrize:
-      return @"NEW_SYSTEM_MESSAGE_TYPESystemMessageMttPopularityPrize";
-    case NEW_SYSTEM_MESSAGE_TYPESystemMessageMttTicketPrize:
-      return @"NEW_SYSTEM_MESSAGE_TYPESystemMessageMttTicketPrize";
-    case NEW_SYSTEM_MESSAGE_TYPESystemMessageMttObjectPrize:
-      return @"NEW_SYSTEM_MESSAGE_TYPESystemMessageMttObjectPrize";
-    case NEW_SYSTEM_MESSAGE_TYPESystemMessageMttCancelNoPlayer:
-      return @"NEW_SYSTEM_MESSAGE_TYPESystemMessageMttCancelNoPlayer";
-    case NEW_SYSTEM_MESSAGE_TYPESystemMessageMttCancelSystem:
-      return @"NEW_SYSTEM_MESSAGE_TYPESystemMessageMttCancelSystem";
-    default:
-      return nil;
-  }
-}
-
 BOOL SYSTEM_MESSAGE_CONTENT_TYPEIsValidValue(SYSTEM_MESSAGE_CONTENT_TYPE value) {
   switch (value) {
     case SYSTEM_MESSAGE_CONTENT_TYPESystemMessageContentNotice:
@@ -166,19 +89,6 @@ BOOL SYSTEM_MESSAGE_CONTENT_TYPEIsValidValue(SYSTEM_MESSAGE_CONTENT_TYPE value) 
       return NO;
   }
 }
-NSString *NSStringFromSYSTEM_MESSAGE_CONTENT_TYPE(SYSTEM_MESSAGE_CONTENT_TYPE value) {
-  switch (value) {
-    case SYSTEM_MESSAGE_CONTENT_TYPESystemMessageContentNotice:
-      return @"SYSTEM_MESSAGE_CONTENT_TYPESystemMessageContentNotice";
-    case SYSTEM_MESSAGE_CONTENT_TYPESystemMessageContentObjectPrize:
-      return @"SYSTEM_MESSAGE_CONTENT_TYPESystemMessageContentObjectPrize";
-    case SYSTEM_MESSAGE_CONTENT_TYPESystemMessageContentCoin:
-      return @"SYSTEM_MESSAGE_CONTENT_TYPESystemMessageContentCoin";
-    default:
-      return nil;
-  }
-}
-
 BOOL TICKET_HISTORY_TYPEIsValidValue(TICKET_HISTORY_TYPE value) {
   switch (value) {
     case TICKET_HISTORY_TYPETicketHistorySend:
@@ -189,19 +99,6 @@ BOOL TICKET_HISTORY_TYPEIsValidValue(TICKET_HISTORY_TYPE value) {
       return NO;
   }
 }
-NSString *NSStringFromTICKET_HISTORY_TYPE(TICKET_HISTORY_TYPE value) {
-  switch (value) {
-    case TICKET_HISTORY_TYPETicketHistorySend:
-      return @"TICKET_HISTORY_TYPETicketHistorySend";
-    case TICKET_HISTORY_TYPETicketHistoryReceived:
-      return @"TICKET_HISTORY_TYPETicketHistoryReceived";
-    case TICKET_HISTORY_TYPETicketHistoryExchange:
-      return @"TICKET_HISTORY_TYPETicketHistoryExchange";
-    default:
-      return nil;
-  }
-}
-
 @interface AppUpdateInfo ()
 @property UPDATE_TYPE eUpdateType;
 @property (strong) NSString* strUrl;
@@ -213,25 +110,25 @@ NSString *NSStringFromTICKET_HISTORY_TYPE(TICKET_HISTORY_TYPE value) {
 - (BOOL) hasEUpdateType {
   return !!hasEUpdateType_;
 }
-- (void) setHasEUpdateType:(BOOL) _value_ {
-  hasEUpdateType_ = !!_value_;
+- (void) setHasEUpdateType:(BOOL) value_ {
+  hasEUpdateType_ = !!value_;
 }
 @synthesize eUpdateType;
 - (BOOL) hasStrUrl {
   return !!hasStrUrl_;
 }
-- (void) setHasStrUrl:(BOOL) _value_ {
-  hasStrUrl_ = !!_value_;
+- (void) setHasStrUrl:(BOOL) value_ {
+  hasStrUrl_ = !!value_;
 }
 @synthesize strUrl;
 - (BOOL) hasStrDesc {
   return !!hasStrDesc_;
 }
-- (void) setHasStrDesc:(BOOL) _value_ {
-  hasStrDesc_ = !!_value_;
+- (void) setHasStrDesc:(BOOL) value_ {
+  hasStrDesc_ = !!value_;
 }
 @synthesize strDesc;
-- (instancetype) init {
+- (id) init {
   if ((self = [super init])) {
     self.eUpdateType = UPDATE_TYPEUpdateNo;
     self.strUrl = @"";
@@ -245,10 +142,10 @@ static AppUpdateInfo* defaultAppUpdateInfoInstance = nil;
     defaultAppUpdateInfoInstance = [[AppUpdateInfo alloc] init];
   }
 }
-+ (instancetype) defaultInstance {
++ (AppUpdateInfo*) defaultInstance {
   return defaultAppUpdateInfoInstance;
 }
-- (instancetype) defaultInstance {
+- (AppUpdateInfo*) defaultInstance {
   return defaultAppUpdateInfoInstance;
 }
 - (BOOL) isInitialized {
@@ -321,7 +218,7 @@ static AppUpdateInfo* defaultAppUpdateInfoInstance = nil;
 }
 - (void) writeDescriptionTo:(NSMutableString*) output withIndent:(NSString*) indent {
   if (self.hasEUpdateType) {
-    [output appendFormat:@"%@%@: %@\n", indent, @"eUpdateType", NSStringFromUPDATE_TYPE(self.eUpdateType)];
+    [output appendFormat:@"%@%@: %d\n", indent, @"eUpdateType", self.eUpdateType];
   }
   if (self.hasStrUrl) {
     [output appendFormat:@"%@%@: %@\n", indent, @"strUrl", self.strUrl];
@@ -330,18 +227,6 @@ static AppUpdateInfo* defaultAppUpdateInfoInstance = nil;
     [output appendFormat:@"%@%@: %@\n", indent, @"strDesc", self.strDesc];
   }
   [self.unknownFields writeDescriptionTo:output withIndent:indent];
-}
-- (void) storeInDictionary:(NSMutableDictionary *)dictionary {
-  if (self.hasEUpdateType) {
-    [dictionary setObject: @(self.eUpdateType) forKey: @"eUpdateType"];
-  }
-  if (self.hasStrUrl) {
-    [dictionary setObject: self.strUrl forKey: @"strUrl"];
-  }
-  if (self.hasStrDesc) {
-    [dictionary setObject: self.strDesc forKey: @"strDesc"];
-  }
-  [self.unknownFields storeInDictionary:dictionary];
 }
 - (BOOL) isEqual:(id)other {
   if (other == self) {
@@ -377,26 +262,26 @@ static AppUpdateInfo* defaultAppUpdateInfoInstance = nil;
 @end
 
 @interface AppUpdateInfoBuilder()
-@property (strong) AppUpdateInfo* resultAppUpdateInfo;
+@property (strong) AppUpdateInfo* result;
 @end
 
 @implementation AppUpdateInfoBuilder
-@synthesize resultAppUpdateInfo;
-- (instancetype) init {
+@synthesize result;
+- (id) init {
   if ((self = [super init])) {
-    self.resultAppUpdateInfo = [[AppUpdateInfo alloc] init];
+    self.result = [[AppUpdateInfo alloc] init];
   }
   return self;
 }
 - (PBGeneratedMessage*) internalGetResult {
-  return resultAppUpdateInfo;
+  return result;
 }
 - (AppUpdateInfoBuilder*) clear {
-  self.resultAppUpdateInfo = [[AppUpdateInfo alloc] init];
+  self.result = [[AppUpdateInfo alloc] init];
   return self;
 }
 - (AppUpdateInfoBuilder*) clone {
-  return [AppUpdateInfo builderWithPrototype:resultAppUpdateInfo];
+  return [AppUpdateInfo builderWithPrototype:result];
 }
 - (AppUpdateInfo*) defaultInstance {
   return [AppUpdateInfo defaultInstance];
@@ -406,8 +291,8 @@ static AppUpdateInfo* defaultAppUpdateInfoInstance = nil;
   return [self buildPartial];
 }
 - (AppUpdateInfo*) buildPartial {
-  AppUpdateInfo* returnMe = resultAppUpdateInfo;
-  self.resultAppUpdateInfo = nil;
+  AppUpdateInfo* returnMe = result;
+  self.result = nil;
   return returnMe;
 }
 - (AppUpdateInfoBuilder*) mergeFrom:(AppUpdateInfo*) other {
@@ -465,51 +350,51 @@ static AppUpdateInfo* defaultAppUpdateInfoInstance = nil;
   }
 }
 - (BOOL) hasEUpdateType {
-  return resultAppUpdateInfo.hasEUpdateType;
+  return result.hasEUpdateType;
 }
 - (UPDATE_TYPE) eUpdateType {
-  return resultAppUpdateInfo.eUpdateType;
+  return result.eUpdateType;
 }
 - (AppUpdateInfoBuilder*) setEUpdateType:(UPDATE_TYPE) value {
-  resultAppUpdateInfo.hasEUpdateType = YES;
-  resultAppUpdateInfo.eUpdateType = value;
+  result.hasEUpdateType = YES;
+  result.eUpdateType = value;
   return self;
 }
 - (AppUpdateInfoBuilder*) clearEUpdateType {
-  resultAppUpdateInfo.hasEUpdateType = NO;
-  resultAppUpdateInfo.eUpdateType = UPDATE_TYPEUpdateNo;
+  result.hasEUpdateType = NO;
+  result.eUpdateType = UPDATE_TYPEUpdateNo;
   return self;
 }
 - (BOOL) hasStrUrl {
-  return resultAppUpdateInfo.hasStrUrl;
+  return result.hasStrUrl;
 }
 - (NSString*) strUrl {
-  return resultAppUpdateInfo.strUrl;
+  return result.strUrl;
 }
 - (AppUpdateInfoBuilder*) setStrUrl:(NSString*) value {
-  resultAppUpdateInfo.hasStrUrl = YES;
-  resultAppUpdateInfo.strUrl = value;
+  result.hasStrUrl = YES;
+  result.strUrl = value;
   return self;
 }
 - (AppUpdateInfoBuilder*) clearStrUrl {
-  resultAppUpdateInfo.hasStrUrl = NO;
-  resultAppUpdateInfo.strUrl = @"";
+  result.hasStrUrl = NO;
+  result.strUrl = @"";
   return self;
 }
 - (BOOL) hasStrDesc {
-  return resultAppUpdateInfo.hasStrDesc;
+  return result.hasStrDesc;
 }
 - (NSString*) strDesc {
-  return resultAppUpdateInfo.strDesc;
+  return result.strDesc;
 }
 - (AppUpdateInfoBuilder*) setStrDesc:(NSString*) value {
-  resultAppUpdateInfo.hasStrDesc = YES;
-  resultAppUpdateInfo.strDesc = value;
+  result.hasStrDesc = YES;
+  result.strDesc = value;
   return self;
 }
 - (AppUpdateInfoBuilder*) clearStrDesc {
-  resultAppUpdateInfo.hasStrDesc = NO;
-  resultAppUpdateInfo.strDesc = @"";
+  result.hasStrDesc = NO;
+  result.strDesc = @"";
   return self;
 }
 @end
@@ -525,25 +410,25 @@ static AppUpdateInfo* defaultAppUpdateInfoInstance = nil;
 - (BOOL) hasEUpdateType {
   return !!hasEUpdateType_;
 }
-- (void) setHasEUpdateType:(BOOL) _value_ {
-  hasEUpdateType_ = !!_value_;
+- (void) setHasEUpdateType:(BOOL) value_ {
+  hasEUpdateType_ = !!value_;
 }
 @synthesize eUpdateType;
 - (BOOL) hasStrConfig {
   return !!hasStrConfig_;
 }
-- (void) setHasStrConfig:(BOOL) _value_ {
-  hasStrConfig_ = !!_value_;
+- (void) setHasStrConfig:(BOOL) value_ {
+  hasStrConfig_ = !!value_;
 }
 @synthesize strConfig;
 - (BOOL) hasStrDesc {
   return !!hasStrDesc_;
 }
-- (void) setHasStrDesc:(BOOL) _value_ {
-  hasStrDesc_ = !!_value_;
+- (void) setHasStrDesc:(BOOL) value_ {
+  hasStrDesc_ = !!value_;
 }
 @synthesize strDesc;
-- (instancetype) init {
+- (id) init {
   if ((self = [super init])) {
     self.eUpdateType = UPDATE_TYPEUpdateNo;
     self.strConfig = @"";
@@ -557,10 +442,10 @@ static LuaUpdateInfo* defaultLuaUpdateInfoInstance = nil;
     defaultLuaUpdateInfoInstance = [[LuaUpdateInfo alloc] init];
   }
 }
-+ (instancetype) defaultInstance {
++ (LuaUpdateInfo*) defaultInstance {
   return defaultLuaUpdateInfoInstance;
 }
-- (instancetype) defaultInstance {
+- (LuaUpdateInfo*) defaultInstance {
   return defaultLuaUpdateInfoInstance;
 }
 - (BOOL) isInitialized {
@@ -633,7 +518,7 @@ static LuaUpdateInfo* defaultLuaUpdateInfoInstance = nil;
 }
 - (void) writeDescriptionTo:(NSMutableString*) output withIndent:(NSString*) indent {
   if (self.hasEUpdateType) {
-    [output appendFormat:@"%@%@: %@\n", indent, @"eUpdateType", NSStringFromUPDATE_TYPE(self.eUpdateType)];
+    [output appendFormat:@"%@%@: %d\n", indent, @"eUpdateType", self.eUpdateType];
   }
   if (self.hasStrConfig) {
     [output appendFormat:@"%@%@: %@\n", indent, @"strConfig", self.strConfig];
@@ -642,18 +527,6 @@ static LuaUpdateInfo* defaultLuaUpdateInfoInstance = nil;
     [output appendFormat:@"%@%@: %@\n", indent, @"strDesc", self.strDesc];
   }
   [self.unknownFields writeDescriptionTo:output withIndent:indent];
-}
-- (void) storeInDictionary:(NSMutableDictionary *)dictionary {
-  if (self.hasEUpdateType) {
-    [dictionary setObject: @(self.eUpdateType) forKey: @"eUpdateType"];
-  }
-  if (self.hasStrConfig) {
-    [dictionary setObject: self.strConfig forKey: @"strConfig"];
-  }
-  if (self.hasStrDesc) {
-    [dictionary setObject: self.strDesc forKey: @"strDesc"];
-  }
-  [self.unknownFields storeInDictionary:dictionary];
 }
 - (BOOL) isEqual:(id)other {
   if (other == self) {
@@ -689,26 +562,26 @@ static LuaUpdateInfo* defaultLuaUpdateInfoInstance = nil;
 @end
 
 @interface LuaUpdateInfoBuilder()
-@property (strong) LuaUpdateInfo* resultLuaUpdateInfo;
+@property (strong) LuaUpdateInfo* result;
 @end
 
 @implementation LuaUpdateInfoBuilder
-@synthesize resultLuaUpdateInfo;
-- (instancetype) init {
+@synthesize result;
+- (id) init {
   if ((self = [super init])) {
-    self.resultLuaUpdateInfo = [[LuaUpdateInfo alloc] init];
+    self.result = [[LuaUpdateInfo alloc] init];
   }
   return self;
 }
 - (PBGeneratedMessage*) internalGetResult {
-  return resultLuaUpdateInfo;
+  return result;
 }
 - (LuaUpdateInfoBuilder*) clear {
-  self.resultLuaUpdateInfo = [[LuaUpdateInfo alloc] init];
+  self.result = [[LuaUpdateInfo alloc] init];
   return self;
 }
 - (LuaUpdateInfoBuilder*) clone {
-  return [LuaUpdateInfo builderWithPrototype:resultLuaUpdateInfo];
+  return [LuaUpdateInfo builderWithPrototype:result];
 }
 - (LuaUpdateInfo*) defaultInstance {
   return [LuaUpdateInfo defaultInstance];
@@ -718,8 +591,8 @@ static LuaUpdateInfo* defaultLuaUpdateInfoInstance = nil;
   return [self buildPartial];
 }
 - (LuaUpdateInfo*) buildPartial {
-  LuaUpdateInfo* returnMe = resultLuaUpdateInfo;
-  self.resultLuaUpdateInfo = nil;
+  LuaUpdateInfo* returnMe = result;
+  self.result = nil;
   return returnMe;
 }
 - (LuaUpdateInfoBuilder*) mergeFrom:(LuaUpdateInfo*) other {
@@ -777,51 +650,51 @@ static LuaUpdateInfo* defaultLuaUpdateInfoInstance = nil;
   }
 }
 - (BOOL) hasEUpdateType {
-  return resultLuaUpdateInfo.hasEUpdateType;
+  return result.hasEUpdateType;
 }
 - (UPDATE_TYPE) eUpdateType {
-  return resultLuaUpdateInfo.eUpdateType;
+  return result.eUpdateType;
 }
 - (LuaUpdateInfoBuilder*) setEUpdateType:(UPDATE_TYPE) value {
-  resultLuaUpdateInfo.hasEUpdateType = YES;
-  resultLuaUpdateInfo.eUpdateType = value;
+  result.hasEUpdateType = YES;
+  result.eUpdateType = value;
   return self;
 }
 - (LuaUpdateInfoBuilder*) clearEUpdateType {
-  resultLuaUpdateInfo.hasEUpdateType = NO;
-  resultLuaUpdateInfo.eUpdateType = UPDATE_TYPEUpdateNo;
+  result.hasEUpdateType = NO;
+  result.eUpdateType = UPDATE_TYPEUpdateNo;
   return self;
 }
 - (BOOL) hasStrConfig {
-  return resultLuaUpdateInfo.hasStrConfig;
+  return result.hasStrConfig;
 }
 - (NSString*) strConfig {
-  return resultLuaUpdateInfo.strConfig;
+  return result.strConfig;
 }
 - (LuaUpdateInfoBuilder*) setStrConfig:(NSString*) value {
-  resultLuaUpdateInfo.hasStrConfig = YES;
-  resultLuaUpdateInfo.strConfig = value;
+  result.hasStrConfig = YES;
+  result.strConfig = value;
   return self;
 }
 - (LuaUpdateInfoBuilder*) clearStrConfig {
-  resultLuaUpdateInfo.hasStrConfig = NO;
-  resultLuaUpdateInfo.strConfig = @"";
+  result.hasStrConfig = NO;
+  result.strConfig = @"";
   return self;
 }
 - (BOOL) hasStrDesc {
-  return resultLuaUpdateInfo.hasStrDesc;
+  return result.hasStrDesc;
 }
 - (NSString*) strDesc {
-  return resultLuaUpdateInfo.strDesc;
+  return result.strDesc;
 }
 - (LuaUpdateInfoBuilder*) setStrDesc:(NSString*) value {
-  resultLuaUpdateInfo.hasStrDesc = YES;
-  resultLuaUpdateInfo.strDesc = value;
+  result.hasStrDesc = YES;
+  result.strDesc = value;
   return self;
 }
 - (LuaUpdateInfoBuilder*) clearStrDesc {
-  resultLuaUpdateInfo.hasStrDesc = NO;
-  resultLuaUpdateInfo.strDesc = @"";
+  result.hasStrDesc = NO;
+  result.strDesc = @"";
   return self;
 }
 @end
@@ -846,88 +719,88 @@ static LuaUpdateInfo* defaultLuaUpdateInfoInstance = nil;
 - (BOOL) hasUuid {
   return !!hasUuid_;
 }
-- (void) setHasUuid:(BOOL) _value_ {
-  hasUuid_ = !!_value_;
+- (void) setHasUuid:(BOOL) value_ {
+  hasUuid_ = !!value_;
 }
 @synthesize uuid;
 - (BOOL) hasIMobleSystem {
   return !!hasIMobleSystem_;
 }
-- (void) setHasIMobleSystem:(BOOL) _value_ {
-  hasIMobleSystem_ = !!_value_;
+- (void) setHasIMobleSystem:(BOOL) value_ {
+  hasIMobleSystem_ = !!value_;
 }
 @synthesize iMobleSystem;
 - (BOOL) hasISysVersion {
   return !!hasISysVersion_;
 }
-- (void) setHasISysVersion:(BOOL) _value_ {
-  hasISysVersion_ = !!_value_;
+- (void) setHasISysVersion:(BOOL) value_ {
+  hasISysVersion_ = !!value_;
 }
 @synthesize iSysVersion;
 - (BOOL) hasStrMobileVersion {
   return !!hasStrMobileVersion_;
 }
-- (void) setHasStrMobileVersion:(BOOL) _value_ {
-  hasStrMobileVersion_ = !!_value_;
+- (void) setHasStrMobileVersion:(BOOL) value_ {
+  hasStrMobileVersion_ = !!value_;
 }
 @synthesize strMobileVersion;
 - (BOOL) hasStrMobileScreen {
   return !!hasStrMobileScreen_;
 }
-- (void) setHasStrMobileScreen:(BOOL) _value_ {
-  hasStrMobileScreen_ = !!_value_;
+- (void) setHasStrMobileScreen:(BOOL) value_ {
+  hasStrMobileScreen_ = !!value_;
 }
 @synthesize strMobileScreen;
 - (BOOL) hasIAuto {
   return !!hasIAuto_;
 }
-- (void) setHasIAuto:(BOOL) _value_ {
-  hasIAuto_ = !!_value_;
+- (void) setHasIAuto:(BOOL) value_ {
+  hasIAuto_ = !!value_;
 }
 @synthesize iAuto;
 - (BOOL) hasILuaVersion {
   return !!hasILuaVersion_;
 }
-- (void) setHasILuaVersion:(BOOL) _value_ {
-  hasILuaVersion_ = !!_value_;
+- (void) setHasILuaVersion:(BOOL) value_ {
+  hasILuaVersion_ = !!value_;
 }
 @synthesize iLuaVersion;
 - (BOOL) hasSExtra {
   return !!hasSExtra_;
 }
-- (void) setHasSExtra:(BOOL) _value_ {
-  hasSExtra_ = !!_value_;
+- (void) setHasSExtra:(BOOL) value_ {
+  hasSExtra_ = !!value_;
 }
 @synthesize sExtra;
 - (BOOL) hasELanguageType {
   return !!hasELanguageType_;
 }
-- (void) setHasELanguageType:(BOOL) _value_ {
-  hasELanguageType_ = !!_value_;
+- (void) setHasELanguageType:(BOOL) value_ {
+  hasELanguageType_ = !!value_;
 }
 @synthesize eLanguageType;
 - (BOOL) hasEDeviceType {
   return !!hasEDeviceType_;
 }
-- (void) setHasEDeviceType:(BOOL) _value_ {
-  hasEDeviceType_ = !!_value_;
+- (void) setHasEDeviceType:(BOOL) value_ {
+  hasEDeviceType_ = !!value_;
 }
 @synthesize eDeviceType;
 - (BOOL) hasIChannel {
   return !!hasIChannel_;
 }
-- (void) setHasIChannel:(BOOL) _value_ {
-  hasIChannel_ = !!_value_;
+- (void) setHasIChannel:(BOOL) value_ {
+  hasIChannel_ = !!value_;
 }
 @synthesize iChannel;
 - (BOOL) hasILanguageType {
   return !!hasILanguageType_;
 }
-- (void) setHasILanguageType:(BOOL) _value_ {
-  hasILanguageType_ = !!_value_;
+- (void) setHasILanguageType:(BOOL) value_ {
+  hasILanguageType_ = !!value_;
 }
 @synthesize iLanguageType;
-- (instancetype) init {
+- (id) init {
   if ((self = [super init])) {
     self.uuid = 0L;
     self.iMobleSystem = 0;
@@ -950,10 +823,10 @@ static CSUpdate* defaultCSUpdateInstance = nil;
     defaultCSUpdateInstance = [[CSUpdate alloc] init];
   }
 }
-+ (instancetype) defaultInstance {
++ (CSUpdate*) defaultInstance {
   return defaultCSUpdateInstance;
 }
-- (instancetype) defaultInstance {
+- (CSUpdate*) defaultInstance {
   return defaultCSUpdateInstance;
 }
 - (BOOL) isInitialized {
@@ -1113,10 +986,10 @@ static CSUpdate* defaultCSUpdateInstance = nil;
     [output appendFormat:@"%@%@: %@\n", indent, @"sExtra", self.sExtra];
   }
   if (self.hasELanguageType) {
-    [output appendFormat:@"%@%@: %@\n", indent, @"eLanguageType", NSStringFromLANGUAGE_TYPE(self.eLanguageType)];
+    [output appendFormat:@"%@%@: %d\n", indent, @"eLanguageType", self.eLanguageType];
   }
   if (self.hasEDeviceType) {
-    [output appendFormat:@"%@%@: %@\n", indent, @"eDeviceType", NSStringFromDEVICE_TYPE(self.eDeviceType)];
+    [output appendFormat:@"%@%@: %d\n", indent, @"eDeviceType", self.eDeviceType];
   }
   if (self.hasIChannel) {
     [output appendFormat:@"%@%@: %@\n", indent, @"iChannel", [NSNumber numberWithInteger:self.iChannel]];
@@ -1125,45 +998,6 @@ static CSUpdate* defaultCSUpdateInstance = nil;
     [output appendFormat:@"%@%@: %@\n", indent, @"iLanguageType", [NSNumber numberWithInteger:self.iLanguageType]];
   }
   [self.unknownFields writeDescriptionTo:output withIndent:indent];
-}
-- (void) storeInDictionary:(NSMutableDictionary *)dictionary {
-  if (self.hasUuid) {
-    [dictionary setObject: [NSNumber numberWithLongLong:self.uuid] forKey: @"uuid"];
-  }
-  if (self.hasIMobleSystem) {
-    [dictionary setObject: [NSNumber numberWithInteger:self.iMobleSystem] forKey: @"iMobleSystem"];
-  }
-  if (self.hasISysVersion) {
-    [dictionary setObject: [NSNumber numberWithInteger:self.iSysVersion] forKey: @"iSysVersion"];
-  }
-  if (self.hasStrMobileVersion) {
-    [dictionary setObject: self.strMobileVersion forKey: @"strMobileVersion"];
-  }
-  if (self.hasStrMobileScreen) {
-    [dictionary setObject: self.strMobileScreen forKey: @"strMobileScreen"];
-  }
-  if (self.hasIAuto) {
-    [dictionary setObject: [NSNumber numberWithInteger:self.iAuto] forKey: @"iAuto"];
-  }
-  if (self.hasILuaVersion) {
-    [dictionary setObject: [NSNumber numberWithInteger:self.iLuaVersion] forKey: @"iLuaVersion"];
-  }
-  if (self.hasSExtra) {
-    [dictionary setObject: self.sExtra forKey: @"sExtra"];
-  }
-  if (self.hasELanguageType) {
-    [dictionary setObject: @(self.eLanguageType) forKey: @"eLanguageType"];
-  }
-  if (self.hasEDeviceType) {
-    [dictionary setObject: @(self.eDeviceType) forKey: @"eDeviceType"];
-  }
-  if (self.hasIChannel) {
-    [dictionary setObject: [NSNumber numberWithInteger:self.iChannel] forKey: @"iChannel"];
-  }
-  if (self.hasILanguageType) {
-    [dictionary setObject: [NSNumber numberWithInteger:self.iLanguageType] forKey: @"iLanguageType"];
-  }
-  [self.unknownFields storeInDictionary:dictionary];
 }
 - (BOOL) isEqual:(id)other {
   if (other == self) {
@@ -1244,26 +1078,26 @@ static CSUpdate* defaultCSUpdateInstance = nil;
 @end
 
 @interface CSUpdateBuilder()
-@property (strong) CSUpdate* resultCsupdate;
+@property (strong) CSUpdate* result;
 @end
 
 @implementation CSUpdateBuilder
-@synthesize resultCsupdate;
-- (instancetype) init {
+@synthesize result;
+- (id) init {
   if ((self = [super init])) {
-    self.resultCsupdate = [[CSUpdate alloc] init];
+    self.result = [[CSUpdate alloc] init];
   }
   return self;
 }
 - (PBGeneratedMessage*) internalGetResult {
-  return resultCsupdate;
+  return result;
 }
 - (CSUpdateBuilder*) clear {
-  self.resultCsupdate = [[CSUpdate alloc] init];
+  self.result = [[CSUpdate alloc] init];
   return self;
 }
 - (CSUpdateBuilder*) clone {
-  return [CSUpdate builderWithPrototype:resultCsupdate];
+  return [CSUpdate builderWithPrototype:result];
 }
 - (CSUpdate*) defaultInstance {
   return [CSUpdate defaultInstance];
@@ -1273,8 +1107,8 @@ static CSUpdate* defaultCSUpdateInstance = nil;
   return [self buildPartial];
 }
 - (CSUpdate*) buildPartial {
-  CSUpdate* returnMe = resultCsupdate;
-  self.resultCsupdate = nil;
+  CSUpdate* returnMe = result;
+  self.result = nil;
   return returnMe;
 }
 - (CSUpdateBuilder*) mergeFrom:(CSUpdate*) other {
@@ -1400,195 +1234,195 @@ static CSUpdate* defaultCSUpdateInstance = nil;
   }
 }
 - (BOOL) hasUuid {
-  return resultCsupdate.hasUuid;
+  return result.hasUuid;
 }
 - (SInt64) uuid {
-  return resultCsupdate.uuid;
+  return result.uuid;
 }
 - (CSUpdateBuilder*) setUuid:(SInt64) value {
-  resultCsupdate.hasUuid = YES;
-  resultCsupdate.uuid = value;
+  result.hasUuid = YES;
+  result.uuid = value;
   return self;
 }
 - (CSUpdateBuilder*) clearUuid {
-  resultCsupdate.hasUuid = NO;
-  resultCsupdate.uuid = 0L;
+  result.hasUuid = NO;
+  result.uuid = 0L;
   return self;
 }
 - (BOOL) hasIMobleSystem {
-  return resultCsupdate.hasIMobleSystem;
+  return result.hasIMobleSystem;
 }
 - (SInt32) iMobleSystem {
-  return resultCsupdate.iMobleSystem;
+  return result.iMobleSystem;
 }
 - (CSUpdateBuilder*) setIMobleSystem:(SInt32) value {
-  resultCsupdate.hasIMobleSystem = YES;
-  resultCsupdate.iMobleSystem = value;
+  result.hasIMobleSystem = YES;
+  result.iMobleSystem = value;
   return self;
 }
 - (CSUpdateBuilder*) clearIMobleSystem {
-  resultCsupdate.hasIMobleSystem = NO;
-  resultCsupdate.iMobleSystem = 0;
+  result.hasIMobleSystem = NO;
+  result.iMobleSystem = 0;
   return self;
 }
 - (BOOL) hasISysVersion {
-  return resultCsupdate.hasISysVersion;
+  return result.hasISysVersion;
 }
 - (SInt32) iSysVersion {
-  return resultCsupdate.iSysVersion;
+  return result.iSysVersion;
 }
 - (CSUpdateBuilder*) setISysVersion:(SInt32) value {
-  resultCsupdate.hasISysVersion = YES;
-  resultCsupdate.iSysVersion = value;
+  result.hasISysVersion = YES;
+  result.iSysVersion = value;
   return self;
 }
 - (CSUpdateBuilder*) clearISysVersion {
-  resultCsupdate.hasISysVersion = NO;
-  resultCsupdate.iSysVersion = 0;
+  result.hasISysVersion = NO;
+  result.iSysVersion = 0;
   return self;
 }
 - (BOOL) hasStrMobileVersion {
-  return resultCsupdate.hasStrMobileVersion;
+  return result.hasStrMobileVersion;
 }
 - (NSString*) strMobileVersion {
-  return resultCsupdate.strMobileVersion;
+  return result.strMobileVersion;
 }
 - (CSUpdateBuilder*) setStrMobileVersion:(NSString*) value {
-  resultCsupdate.hasStrMobileVersion = YES;
-  resultCsupdate.strMobileVersion = value;
+  result.hasStrMobileVersion = YES;
+  result.strMobileVersion = value;
   return self;
 }
 - (CSUpdateBuilder*) clearStrMobileVersion {
-  resultCsupdate.hasStrMobileVersion = NO;
-  resultCsupdate.strMobileVersion = @"";
+  result.hasStrMobileVersion = NO;
+  result.strMobileVersion = @"";
   return self;
 }
 - (BOOL) hasStrMobileScreen {
-  return resultCsupdate.hasStrMobileScreen;
+  return result.hasStrMobileScreen;
 }
 - (NSString*) strMobileScreen {
-  return resultCsupdate.strMobileScreen;
+  return result.strMobileScreen;
 }
 - (CSUpdateBuilder*) setStrMobileScreen:(NSString*) value {
-  resultCsupdate.hasStrMobileScreen = YES;
-  resultCsupdate.strMobileScreen = value;
+  result.hasStrMobileScreen = YES;
+  result.strMobileScreen = value;
   return self;
 }
 - (CSUpdateBuilder*) clearStrMobileScreen {
-  resultCsupdate.hasStrMobileScreen = NO;
-  resultCsupdate.strMobileScreen = @"";
+  result.hasStrMobileScreen = NO;
+  result.strMobileScreen = @"";
   return self;
 }
 - (BOOL) hasIAuto {
-  return resultCsupdate.hasIAuto;
+  return result.hasIAuto;
 }
 - (SInt32) iAuto {
-  return resultCsupdate.iAuto;
+  return result.iAuto;
 }
 - (CSUpdateBuilder*) setIAuto:(SInt32) value {
-  resultCsupdate.hasIAuto = YES;
-  resultCsupdate.iAuto = value;
+  result.hasIAuto = YES;
+  result.iAuto = value;
   return self;
 }
 - (CSUpdateBuilder*) clearIAuto {
-  resultCsupdate.hasIAuto = NO;
-  resultCsupdate.iAuto = 0;
+  result.hasIAuto = NO;
+  result.iAuto = 0;
   return self;
 }
 - (BOOL) hasILuaVersion {
-  return resultCsupdate.hasILuaVersion;
+  return result.hasILuaVersion;
 }
 - (SInt32) iLuaVersion {
-  return resultCsupdate.iLuaVersion;
+  return result.iLuaVersion;
 }
 - (CSUpdateBuilder*) setILuaVersion:(SInt32) value {
-  resultCsupdate.hasILuaVersion = YES;
-  resultCsupdate.iLuaVersion = value;
+  result.hasILuaVersion = YES;
+  result.iLuaVersion = value;
   return self;
 }
 - (CSUpdateBuilder*) clearILuaVersion {
-  resultCsupdate.hasILuaVersion = NO;
-  resultCsupdate.iLuaVersion = 0;
+  result.hasILuaVersion = NO;
+  result.iLuaVersion = 0;
   return self;
 }
 - (BOOL) hasSExtra {
-  return resultCsupdate.hasSExtra;
+  return result.hasSExtra;
 }
 - (NSString*) sExtra {
-  return resultCsupdate.sExtra;
+  return result.sExtra;
 }
 - (CSUpdateBuilder*) setSExtra:(NSString*) value {
-  resultCsupdate.hasSExtra = YES;
-  resultCsupdate.sExtra = value;
+  result.hasSExtra = YES;
+  result.sExtra = value;
   return self;
 }
 - (CSUpdateBuilder*) clearSExtra {
-  resultCsupdate.hasSExtra = NO;
-  resultCsupdate.sExtra = @"";
+  result.hasSExtra = NO;
+  result.sExtra = @"";
   return self;
 }
 - (BOOL) hasELanguageType {
-  return resultCsupdate.hasELanguageType;
+  return result.hasELanguageType;
 }
 - (LANGUAGE_TYPE) eLanguageType {
-  return resultCsupdate.eLanguageType;
+  return result.eLanguageType;
 }
 - (CSUpdateBuilder*) setELanguageType:(LANGUAGE_TYPE) value {
-  resultCsupdate.hasELanguageType = YES;
-  resultCsupdate.eLanguageType = value;
+  result.hasELanguageType = YES;
+  result.eLanguageType = value;
   return self;
 }
 - (CSUpdateBuilder*) clearELanguageType {
-  resultCsupdate.hasELanguageType = NO;
-  resultCsupdate.eLanguageType = LANGUAGE_TYPELanguageTypeSimplifiedChinese;
+  result.hasELanguageType = NO;
+  result.eLanguageType = LANGUAGE_TYPELanguageTypeSimplifiedChinese;
   return self;
 }
 - (BOOL) hasEDeviceType {
-  return resultCsupdate.hasEDeviceType;
+  return result.hasEDeviceType;
 }
 - (DEVICE_TYPE) eDeviceType {
-  return resultCsupdate.eDeviceType;
+  return result.eDeviceType;
 }
 - (CSUpdateBuilder*) setEDeviceType:(DEVICE_TYPE) value {
-  resultCsupdate.hasEDeviceType = YES;
-  resultCsupdate.eDeviceType = value;
+  result.hasEDeviceType = YES;
+  result.eDeviceType = value;
   return self;
 }
 - (CSUpdateBuilder*) clearEDeviceType {
-  resultCsupdate.hasEDeviceType = NO;
-  resultCsupdate.eDeviceType = DEVICE_TYPEDeviceTypeAll;
+  result.hasEDeviceType = NO;
+  result.eDeviceType = DEVICE_TYPEDeviceTypeAll;
   return self;
 }
 - (BOOL) hasIChannel {
-  return resultCsupdate.hasIChannel;
+  return result.hasIChannel;
 }
 - (SInt32) iChannel {
-  return resultCsupdate.iChannel;
+  return result.iChannel;
 }
 - (CSUpdateBuilder*) setIChannel:(SInt32) value {
-  resultCsupdate.hasIChannel = YES;
-  resultCsupdate.iChannel = value;
+  result.hasIChannel = YES;
+  result.iChannel = value;
   return self;
 }
 - (CSUpdateBuilder*) clearIChannel {
-  resultCsupdate.hasIChannel = NO;
-  resultCsupdate.iChannel = 0;
+  result.hasIChannel = NO;
+  result.iChannel = 0;
   return self;
 }
 - (BOOL) hasILanguageType {
-  return resultCsupdate.hasILanguageType;
+  return result.hasILanguageType;
 }
 - (SInt32) iLanguageType {
-  return resultCsupdate.iLanguageType;
+  return result.iLanguageType;
 }
 - (CSUpdateBuilder*) setILanguageType:(SInt32) value {
-  resultCsupdate.hasILanguageType = YES;
-  resultCsupdate.iLanguageType = value;
+  result.hasILanguageType = YES;
+  result.iLanguageType = value;
   return self;
 }
 - (CSUpdateBuilder*) clearILanguageType {
-  resultCsupdate.hasILanguageType = NO;
-  resultCsupdate.iLanguageType = 0;
+  result.hasILanguageType = NO;
+  result.iLanguageType = 0;
   return self;
 }
 @end
@@ -1605,32 +1439,32 @@ static CSUpdate* defaultCSUpdateInstance = nil;
 - (BOOL) hasEErrCode {
   return !!hasEErrCode_;
 }
-- (void) setHasEErrCode:(BOOL) _value_ {
-  hasEErrCode_ = !!_value_;
+- (void) setHasEErrCode:(BOOL) value_ {
+  hasEErrCode_ = !!value_;
 }
 @synthesize eErrCode;
 - (BOOL) hasStAppUpdateInfo {
   return !!hasStAppUpdateInfo_;
 }
-- (void) setHasStAppUpdateInfo:(BOOL) _value_ {
-  hasStAppUpdateInfo_ = !!_value_;
+- (void) setHasStAppUpdateInfo:(BOOL) value_ {
+  hasStAppUpdateInfo_ = !!value_;
 }
 @synthesize stAppUpdateInfo;
 - (BOOL) hasStLuaUpdateInfo {
   return !!hasStLuaUpdateInfo_;
 }
-- (void) setHasStLuaUpdateInfo:(BOOL) _value_ {
-  hasStLuaUpdateInfo_ = !!_value_;
+- (void) setHasStLuaUpdateInfo:(BOOL) value_ {
+  hasStLuaUpdateInfo_ = !!value_;
 }
 @synthesize stLuaUpdateInfo;
 - (BOOL) hasSHint {
   return !!hasSHint_;
 }
-- (void) setHasSHint:(BOOL) _value_ {
-  hasSHint_ = !!_value_;
+- (void) setHasSHint:(BOOL) value_ {
+  hasSHint_ = !!value_;
 }
 @synthesize sHint;
-- (instancetype) init {
+- (id) init {
   if ((self = [super init])) {
     self.eErrCode = ERROR_CODE_TYPEErrorCodeTypeSuccess;
     self.stAppUpdateInfo = [AppUpdateInfo defaultInstance];
@@ -1645,10 +1479,10 @@ static SCUpdateRsp* defaultSCUpdateRspInstance = nil;
     defaultSCUpdateRspInstance = [[SCUpdateRsp alloc] init];
   }
 }
-+ (instancetype) defaultInstance {
++ (SCUpdateRsp*) defaultInstance {
   return defaultSCUpdateRspInstance;
 }
-- (instancetype) defaultInstance {
+- (SCUpdateRsp*) defaultInstance {
   return defaultSCUpdateRspInstance;
 }
 - (BOOL) isInitialized {
@@ -1737,7 +1571,7 @@ static SCUpdateRsp* defaultSCUpdateRspInstance = nil;
 }
 - (void) writeDescriptionTo:(NSMutableString*) output withIndent:(NSString*) indent {
   if (self.hasEErrCode) {
-    [output appendFormat:@"%@%@: %@\n", indent, @"eErrCode", NSStringFromERROR_CODE_TYPE(self.eErrCode)];
+    [output appendFormat:@"%@%@: %d\n", indent, @"eErrCode", self.eErrCode];
   }
   if (self.hasStAppUpdateInfo) {
     [output appendFormat:@"%@%@ {\n", indent, @"stAppUpdateInfo"];
@@ -1755,25 +1589,6 @@ static SCUpdateRsp* defaultSCUpdateRspInstance = nil;
     [output appendFormat:@"%@%@: %@\n", indent, @"sHint", self.sHint];
   }
   [self.unknownFields writeDescriptionTo:output withIndent:indent];
-}
-- (void) storeInDictionary:(NSMutableDictionary *)dictionary {
-  if (self.hasEErrCode) {
-    [dictionary setObject: @(self.eErrCode) forKey: @"eErrCode"];
-  }
-  if (self.hasStAppUpdateInfo) {
-   NSMutableDictionary *messageDictionary = [NSMutableDictionary dictionary]; 
-   [self.stAppUpdateInfo storeInDictionary:messageDictionary];
-   [dictionary setObject:[NSDictionary dictionaryWithDictionary:messageDictionary] forKey:@"stAppUpdateInfo"];
-  }
-  if (self.hasStLuaUpdateInfo) {
-   NSMutableDictionary *messageDictionary = [NSMutableDictionary dictionary]; 
-   [self.stLuaUpdateInfo storeInDictionary:messageDictionary];
-   [dictionary setObject:[NSDictionary dictionaryWithDictionary:messageDictionary] forKey:@"stLuaUpdateInfo"];
-  }
-  if (self.hasSHint) {
-    [dictionary setObject: self.sHint forKey: @"sHint"];
-  }
-  [self.unknownFields storeInDictionary:dictionary];
 }
 - (BOOL) isEqual:(id)other {
   if (other == self) {
@@ -1814,26 +1629,26 @@ static SCUpdateRsp* defaultSCUpdateRspInstance = nil;
 @end
 
 @interface SCUpdateRspBuilder()
-@property (strong) SCUpdateRsp* resultScupdateRsp;
+@property (strong) SCUpdateRsp* result;
 @end
 
 @implementation SCUpdateRspBuilder
-@synthesize resultScupdateRsp;
-- (instancetype) init {
+@synthesize result;
+- (id) init {
   if ((self = [super init])) {
-    self.resultScupdateRsp = [[SCUpdateRsp alloc] init];
+    self.result = [[SCUpdateRsp alloc] init];
   }
   return self;
 }
 - (PBGeneratedMessage*) internalGetResult {
-  return resultScupdateRsp;
+  return result;
 }
 - (SCUpdateRspBuilder*) clear {
-  self.resultScupdateRsp = [[SCUpdateRsp alloc] init];
+  self.result = [[SCUpdateRsp alloc] init];
   return self;
 }
 - (SCUpdateRspBuilder*) clone {
-  return [SCUpdateRsp builderWithPrototype:resultScupdateRsp];
+  return [SCUpdateRsp builderWithPrototype:result];
 }
 - (SCUpdateRsp*) defaultInstance {
   return [SCUpdateRsp defaultInstance];
@@ -1843,8 +1658,8 @@ static SCUpdateRsp* defaultSCUpdateRspInstance = nil;
   return [self buildPartial];
 }
 - (SCUpdateRsp*) buildPartial {
-  SCUpdateRsp* returnMe = resultScupdateRsp;
-  self.resultScupdateRsp = nil;
+  SCUpdateRsp* returnMe = result;
+  self.result = nil;
   return returnMe;
 }
 - (SCUpdateRspBuilder*) mergeFrom:(SCUpdateRsp*) other {
@@ -1919,95 +1734,95 @@ static SCUpdateRsp* defaultSCUpdateRspInstance = nil;
   }
 }
 - (BOOL) hasEErrCode {
-  return resultScupdateRsp.hasEErrCode;
+  return result.hasEErrCode;
 }
 - (ERROR_CODE_TYPE) eErrCode {
-  return resultScupdateRsp.eErrCode;
+  return result.eErrCode;
 }
 - (SCUpdateRspBuilder*) setEErrCode:(ERROR_CODE_TYPE) value {
-  resultScupdateRsp.hasEErrCode = YES;
-  resultScupdateRsp.eErrCode = value;
+  result.hasEErrCode = YES;
+  result.eErrCode = value;
   return self;
 }
 - (SCUpdateRspBuilder*) clearEErrCode {
-  resultScupdateRsp.hasEErrCode = NO;
-  resultScupdateRsp.eErrCode = ERROR_CODE_TYPEErrorCodeTypeSuccess;
+  result.hasEErrCode = NO;
+  result.eErrCode = ERROR_CODE_TYPEErrorCodeTypeSuccess;
   return self;
 }
 - (BOOL) hasStAppUpdateInfo {
-  return resultScupdateRsp.hasStAppUpdateInfo;
+  return result.hasStAppUpdateInfo;
 }
 - (AppUpdateInfo*) stAppUpdateInfo {
-  return resultScupdateRsp.stAppUpdateInfo;
+  return result.stAppUpdateInfo;
 }
 - (SCUpdateRspBuilder*) setStAppUpdateInfo:(AppUpdateInfo*) value {
-  resultScupdateRsp.hasStAppUpdateInfo = YES;
-  resultScupdateRsp.stAppUpdateInfo = value;
+  result.hasStAppUpdateInfo = YES;
+  result.stAppUpdateInfo = value;
   return self;
 }
 - (SCUpdateRspBuilder*) setStAppUpdateInfoBuilder:(AppUpdateInfoBuilder*) builderForValue {
   return [self setStAppUpdateInfo:[builderForValue build]];
 }
 - (SCUpdateRspBuilder*) mergeStAppUpdateInfo:(AppUpdateInfo*) value {
-  if (resultScupdateRsp.hasStAppUpdateInfo &&
-      resultScupdateRsp.stAppUpdateInfo != [AppUpdateInfo defaultInstance]) {
-    resultScupdateRsp.stAppUpdateInfo =
-      [[[AppUpdateInfo builderWithPrototype:resultScupdateRsp.stAppUpdateInfo] mergeFrom:value] buildPartial];
+  if (result.hasStAppUpdateInfo &&
+      result.stAppUpdateInfo != [AppUpdateInfo defaultInstance]) {
+    result.stAppUpdateInfo =
+      [[[AppUpdateInfo builderWithPrototype:result.stAppUpdateInfo] mergeFrom:value] buildPartial];
   } else {
-    resultScupdateRsp.stAppUpdateInfo = value;
+    result.stAppUpdateInfo = value;
   }
-  resultScupdateRsp.hasStAppUpdateInfo = YES;
+  result.hasStAppUpdateInfo = YES;
   return self;
 }
 - (SCUpdateRspBuilder*) clearStAppUpdateInfo {
-  resultScupdateRsp.hasStAppUpdateInfo = NO;
-  resultScupdateRsp.stAppUpdateInfo = [AppUpdateInfo defaultInstance];
+  result.hasStAppUpdateInfo = NO;
+  result.stAppUpdateInfo = [AppUpdateInfo defaultInstance];
   return self;
 }
 - (BOOL) hasStLuaUpdateInfo {
-  return resultScupdateRsp.hasStLuaUpdateInfo;
+  return result.hasStLuaUpdateInfo;
 }
 - (LuaUpdateInfo*) stLuaUpdateInfo {
-  return resultScupdateRsp.stLuaUpdateInfo;
+  return result.stLuaUpdateInfo;
 }
 - (SCUpdateRspBuilder*) setStLuaUpdateInfo:(LuaUpdateInfo*) value {
-  resultScupdateRsp.hasStLuaUpdateInfo = YES;
-  resultScupdateRsp.stLuaUpdateInfo = value;
+  result.hasStLuaUpdateInfo = YES;
+  result.stLuaUpdateInfo = value;
   return self;
 }
 - (SCUpdateRspBuilder*) setStLuaUpdateInfoBuilder:(LuaUpdateInfoBuilder*) builderForValue {
   return [self setStLuaUpdateInfo:[builderForValue build]];
 }
 - (SCUpdateRspBuilder*) mergeStLuaUpdateInfo:(LuaUpdateInfo*) value {
-  if (resultScupdateRsp.hasStLuaUpdateInfo &&
-      resultScupdateRsp.stLuaUpdateInfo != [LuaUpdateInfo defaultInstance]) {
-    resultScupdateRsp.stLuaUpdateInfo =
-      [[[LuaUpdateInfo builderWithPrototype:resultScupdateRsp.stLuaUpdateInfo] mergeFrom:value] buildPartial];
+  if (result.hasStLuaUpdateInfo &&
+      result.stLuaUpdateInfo != [LuaUpdateInfo defaultInstance]) {
+    result.stLuaUpdateInfo =
+      [[[LuaUpdateInfo builderWithPrototype:result.stLuaUpdateInfo] mergeFrom:value] buildPartial];
   } else {
-    resultScupdateRsp.stLuaUpdateInfo = value;
+    result.stLuaUpdateInfo = value;
   }
-  resultScupdateRsp.hasStLuaUpdateInfo = YES;
+  result.hasStLuaUpdateInfo = YES;
   return self;
 }
 - (SCUpdateRspBuilder*) clearStLuaUpdateInfo {
-  resultScupdateRsp.hasStLuaUpdateInfo = NO;
-  resultScupdateRsp.stLuaUpdateInfo = [LuaUpdateInfo defaultInstance];
+  result.hasStLuaUpdateInfo = NO;
+  result.stLuaUpdateInfo = [LuaUpdateInfo defaultInstance];
   return self;
 }
 - (BOOL) hasSHint {
-  return resultScupdateRsp.hasSHint;
+  return result.hasSHint;
 }
 - (NSString*) sHint {
-  return resultScupdateRsp.sHint;
+  return result.sHint;
 }
 - (SCUpdateRspBuilder*) setSHint:(NSString*) value {
-  resultScupdateRsp.hasSHint = YES;
-  resultScupdateRsp.sHint = value;
+  result.hasSHint = YES;
+  result.sHint = value;
   return self;
 }
 - (SCUpdateRspBuilder*) clearSHint {
-  resultScupdateRsp.hasSHint = NO;
-  resultScupdateRsp.sHint = @"";
+  result.hasSHint = NO;
+  result.sHint = @"";
   return self;
 }
 @end
@@ -2025,39 +1840,39 @@ static SCUpdateRsp* defaultSCUpdateRspInstance = nil;
 - (BOOL) hasUuid {
   return !!hasUuid_;
 }
-- (void) setHasUuid:(BOOL) _value_ {
-  hasUuid_ = !!_value_;
+- (void) setHasUuid:(BOOL) value_ {
+  hasUuid_ = !!value_;
 }
 @synthesize uuid;
 - (BOOL) hasLFeedbackId {
   return !!hasLFeedbackId_;
 }
-- (void) setHasLFeedbackId:(BOOL) _value_ {
-  hasLFeedbackId_ = !!_value_;
+- (void) setHasLFeedbackId:(BOOL) value_ {
+  hasLFeedbackId_ = !!value_;
 }
 @synthesize lFeedbackId;
 - (BOOL) hasIMobleSystem {
   return !!hasIMobleSystem_;
 }
-- (void) setHasIMobleSystem:(BOOL) _value_ {
-  hasIMobleSystem_ = !!_value_;
+- (void) setHasIMobleSystem:(BOOL) value_ {
+  hasIMobleSystem_ = !!value_;
 }
 @synthesize iMobleSystem;
 - (BOOL) hasISysVersion {
   return !!hasISysVersion_;
 }
-- (void) setHasISysVersion:(BOOL) _value_ {
-  hasISysVersion_ = !!_value_;
+- (void) setHasISysVersion:(BOOL) value_ {
+  hasISysVersion_ = !!value_;
 }
 @synthesize iSysVersion;
 - (BOOL) hasSContent {
   return !!hasSContent_;
 }
-- (void) setHasSContent:(BOOL) _value_ {
-  hasSContent_ = !!_value_;
+- (void) setHasSContent:(BOOL) value_ {
+  hasSContent_ = !!value_;
 }
 @synthesize sContent;
-- (instancetype) init {
+- (id) init {
   if ((self = [super init])) {
     self.uuid = 0L;
     self.lFeedbackId = 0L;
@@ -2073,10 +1888,10 @@ static CSFeedback* defaultCSFeedbackInstance = nil;
     defaultCSFeedbackInstance = [[CSFeedback alloc] init];
   }
 }
-+ (instancetype) defaultInstance {
++ (CSFeedback*) defaultInstance {
   return defaultCSFeedbackInstance;
 }
-- (instancetype) defaultInstance {
+- (CSFeedback*) defaultInstance {
   return defaultCSFeedbackInstance;
 }
 - (BOOL) isInitialized {
@@ -2189,24 +2004,6 @@ static CSFeedback* defaultCSFeedbackInstance = nil;
   }
   [self.unknownFields writeDescriptionTo:output withIndent:indent];
 }
-- (void) storeInDictionary:(NSMutableDictionary *)dictionary {
-  if (self.hasUuid) {
-    [dictionary setObject: [NSNumber numberWithLongLong:self.uuid] forKey: @"uuid"];
-  }
-  if (self.hasLFeedbackId) {
-    [dictionary setObject: [NSNumber numberWithLongLong:self.lFeedbackId] forKey: @"lFeedbackId"];
-  }
-  if (self.hasIMobleSystem) {
-    [dictionary setObject: [NSNumber numberWithInteger:self.iMobleSystem] forKey: @"iMobleSystem"];
-  }
-  if (self.hasISysVersion) {
-    [dictionary setObject: [NSNumber numberWithInteger:self.iSysVersion] forKey: @"iSysVersion"];
-  }
-  if (self.hasSContent) {
-    [dictionary setObject: self.sContent forKey: @"sContent"];
-  }
-  [self.unknownFields storeInDictionary:dictionary];
-}
 - (BOOL) isEqual:(id)other {
   if (other == self) {
     return YES;
@@ -2251,26 +2048,26 @@ static CSFeedback* defaultCSFeedbackInstance = nil;
 @end
 
 @interface CSFeedbackBuilder()
-@property (strong) CSFeedback* resultCsfeedback;
+@property (strong) CSFeedback* result;
 @end
 
 @implementation CSFeedbackBuilder
-@synthesize resultCsfeedback;
-- (instancetype) init {
+@synthesize result;
+- (id) init {
   if ((self = [super init])) {
-    self.resultCsfeedback = [[CSFeedback alloc] init];
+    self.result = [[CSFeedback alloc] init];
   }
   return self;
 }
 - (PBGeneratedMessage*) internalGetResult {
-  return resultCsfeedback;
+  return result;
 }
 - (CSFeedbackBuilder*) clear {
-  self.resultCsfeedback = [[CSFeedback alloc] init];
+  self.result = [[CSFeedback alloc] init];
   return self;
 }
 - (CSFeedbackBuilder*) clone {
-  return [CSFeedback builderWithPrototype:resultCsfeedback];
+  return [CSFeedback builderWithPrototype:result];
 }
 - (CSFeedback*) defaultInstance {
   return [CSFeedback defaultInstance];
@@ -2280,8 +2077,8 @@ static CSFeedback* defaultCSFeedbackInstance = nil;
   return [self buildPartial];
 }
 - (CSFeedback*) buildPartial {
-  CSFeedback* returnMe = resultCsfeedback;
-  self.resultCsfeedback = nil;
+  CSFeedback* returnMe = result;
+  self.result = nil;
   return returnMe;
 }
 - (CSFeedbackBuilder*) mergeFrom:(CSFeedback*) other {
@@ -2348,83 +2145,83 @@ static CSFeedback* defaultCSFeedbackInstance = nil;
   }
 }
 - (BOOL) hasUuid {
-  return resultCsfeedback.hasUuid;
+  return result.hasUuid;
 }
 - (SInt64) uuid {
-  return resultCsfeedback.uuid;
+  return result.uuid;
 }
 - (CSFeedbackBuilder*) setUuid:(SInt64) value {
-  resultCsfeedback.hasUuid = YES;
-  resultCsfeedback.uuid = value;
+  result.hasUuid = YES;
+  result.uuid = value;
   return self;
 }
 - (CSFeedbackBuilder*) clearUuid {
-  resultCsfeedback.hasUuid = NO;
-  resultCsfeedback.uuid = 0L;
+  result.hasUuid = NO;
+  result.uuid = 0L;
   return self;
 }
 - (BOOL) hasLFeedbackId {
-  return resultCsfeedback.hasLFeedbackId;
+  return result.hasLFeedbackId;
 }
 - (SInt64) lFeedbackId {
-  return resultCsfeedback.lFeedbackId;
+  return result.lFeedbackId;
 }
 - (CSFeedbackBuilder*) setLFeedbackId:(SInt64) value {
-  resultCsfeedback.hasLFeedbackId = YES;
-  resultCsfeedback.lFeedbackId = value;
+  result.hasLFeedbackId = YES;
+  result.lFeedbackId = value;
   return self;
 }
 - (CSFeedbackBuilder*) clearLFeedbackId {
-  resultCsfeedback.hasLFeedbackId = NO;
-  resultCsfeedback.lFeedbackId = 0L;
+  result.hasLFeedbackId = NO;
+  result.lFeedbackId = 0L;
   return self;
 }
 - (BOOL) hasIMobleSystem {
-  return resultCsfeedback.hasIMobleSystem;
+  return result.hasIMobleSystem;
 }
 - (SInt32) iMobleSystem {
-  return resultCsfeedback.iMobleSystem;
+  return result.iMobleSystem;
 }
 - (CSFeedbackBuilder*) setIMobleSystem:(SInt32) value {
-  resultCsfeedback.hasIMobleSystem = YES;
-  resultCsfeedback.iMobleSystem = value;
+  result.hasIMobleSystem = YES;
+  result.iMobleSystem = value;
   return self;
 }
 - (CSFeedbackBuilder*) clearIMobleSystem {
-  resultCsfeedback.hasIMobleSystem = NO;
-  resultCsfeedback.iMobleSystem = 0;
+  result.hasIMobleSystem = NO;
+  result.iMobleSystem = 0;
   return self;
 }
 - (BOOL) hasISysVersion {
-  return resultCsfeedback.hasISysVersion;
+  return result.hasISysVersion;
 }
 - (SInt32) iSysVersion {
-  return resultCsfeedback.iSysVersion;
+  return result.iSysVersion;
 }
 - (CSFeedbackBuilder*) setISysVersion:(SInt32) value {
-  resultCsfeedback.hasISysVersion = YES;
-  resultCsfeedback.iSysVersion = value;
+  result.hasISysVersion = YES;
+  result.iSysVersion = value;
   return self;
 }
 - (CSFeedbackBuilder*) clearISysVersion {
-  resultCsfeedback.hasISysVersion = NO;
-  resultCsfeedback.iSysVersion = 0;
+  result.hasISysVersion = NO;
+  result.iSysVersion = 0;
   return self;
 }
 - (BOOL) hasSContent {
-  return resultCsfeedback.hasSContent;
+  return result.hasSContent;
 }
 - (NSString*) sContent {
-  return resultCsfeedback.sContent;
+  return result.sContent;
 }
 - (CSFeedbackBuilder*) setSContent:(NSString*) value {
-  resultCsfeedback.hasSContent = YES;
-  resultCsfeedback.sContent = value;
+  result.hasSContent = YES;
+  result.sContent = value;
   return self;
 }
 - (CSFeedbackBuilder*) clearSContent {
-  resultCsfeedback.hasSContent = NO;
-  resultCsfeedback.sContent = @"";
+  result.hasSContent = NO;
+  result.sContent = @"";
   return self;
 }
 @end
@@ -2439,18 +2236,18 @@ static CSFeedback* defaultCSFeedbackInstance = nil;
 - (BOOL) hasEErrCode {
   return !!hasEErrCode_;
 }
-- (void) setHasEErrCode:(BOOL) _value_ {
-  hasEErrCode_ = !!_value_;
+- (void) setHasEErrCode:(BOOL) value_ {
+  hasEErrCode_ = !!value_;
 }
 @synthesize eErrCode;
 - (BOOL) hasLFeedbackId {
   return !!hasLFeedbackId_;
 }
-- (void) setHasLFeedbackId:(BOOL) _value_ {
-  hasLFeedbackId_ = !!_value_;
+- (void) setHasLFeedbackId:(BOOL) value_ {
+  hasLFeedbackId_ = !!value_;
 }
 @synthesize lFeedbackId;
-- (instancetype) init {
+- (id) init {
   if ((self = [super init])) {
     self.eErrCode = ERROR_CODE_TYPEErrorCodeTypeSuccess;
     self.lFeedbackId = 0L;
@@ -2463,10 +2260,10 @@ static SCFeedbackRsp* defaultSCFeedbackRspInstance = nil;
     defaultSCFeedbackRspInstance = [[SCFeedbackRsp alloc] init];
   }
 }
-+ (instancetype) defaultInstance {
++ (SCFeedbackRsp*) defaultInstance {
   return defaultSCFeedbackRspInstance;
 }
-- (instancetype) defaultInstance {
+- (SCFeedbackRsp*) defaultInstance {
   return defaultSCFeedbackRspInstance;
 }
 - (BOOL) isInitialized {
@@ -2533,21 +2330,12 @@ static SCFeedbackRsp* defaultSCFeedbackRspInstance = nil;
 }
 - (void) writeDescriptionTo:(NSMutableString*) output withIndent:(NSString*) indent {
   if (self.hasEErrCode) {
-    [output appendFormat:@"%@%@: %@\n", indent, @"eErrCode", NSStringFromERROR_CODE_TYPE(self.eErrCode)];
+    [output appendFormat:@"%@%@: %d\n", indent, @"eErrCode", self.eErrCode];
   }
   if (self.hasLFeedbackId) {
     [output appendFormat:@"%@%@: %@\n", indent, @"lFeedbackId", [NSNumber numberWithLongLong:self.lFeedbackId]];
   }
   [self.unknownFields writeDescriptionTo:output withIndent:indent];
-}
-- (void) storeInDictionary:(NSMutableDictionary *)dictionary {
-  if (self.hasEErrCode) {
-    [dictionary setObject: @(self.eErrCode) forKey: @"eErrCode"];
-  }
-  if (self.hasLFeedbackId) {
-    [dictionary setObject: [NSNumber numberWithLongLong:self.lFeedbackId] forKey: @"lFeedbackId"];
-  }
-  [self.unknownFields storeInDictionary:dictionary];
 }
 - (BOOL) isEqual:(id)other {
   if (other == self) {
@@ -2578,26 +2366,26 @@ static SCFeedbackRsp* defaultSCFeedbackRspInstance = nil;
 @end
 
 @interface SCFeedbackRspBuilder()
-@property (strong) SCFeedbackRsp* resultScfeedbackRsp;
+@property (strong) SCFeedbackRsp* result;
 @end
 
 @implementation SCFeedbackRspBuilder
-@synthesize resultScfeedbackRsp;
-- (instancetype) init {
+@synthesize result;
+- (id) init {
   if ((self = [super init])) {
-    self.resultScfeedbackRsp = [[SCFeedbackRsp alloc] init];
+    self.result = [[SCFeedbackRsp alloc] init];
   }
   return self;
 }
 - (PBGeneratedMessage*) internalGetResult {
-  return resultScfeedbackRsp;
+  return result;
 }
 - (SCFeedbackRspBuilder*) clear {
-  self.resultScfeedbackRsp = [[SCFeedbackRsp alloc] init];
+  self.result = [[SCFeedbackRsp alloc] init];
   return self;
 }
 - (SCFeedbackRspBuilder*) clone {
-  return [SCFeedbackRsp builderWithPrototype:resultScfeedbackRsp];
+  return [SCFeedbackRsp builderWithPrototype:result];
 }
 - (SCFeedbackRsp*) defaultInstance {
   return [SCFeedbackRsp defaultInstance];
@@ -2607,8 +2395,8 @@ static SCFeedbackRsp* defaultSCFeedbackRspInstance = nil;
   return [self buildPartial];
 }
 - (SCFeedbackRsp*) buildPartial {
-  SCFeedbackRsp* returnMe = resultScfeedbackRsp;
-  self.resultScfeedbackRsp = nil;
+  SCFeedbackRsp* returnMe = result;
+  self.result = nil;
   return returnMe;
 }
 - (SCFeedbackRspBuilder*) mergeFrom:(SCFeedbackRsp*) other {
@@ -2659,35 +2447,35 @@ static SCFeedbackRsp* defaultSCFeedbackRspInstance = nil;
   }
 }
 - (BOOL) hasEErrCode {
-  return resultScfeedbackRsp.hasEErrCode;
+  return result.hasEErrCode;
 }
 - (ERROR_CODE_TYPE) eErrCode {
-  return resultScfeedbackRsp.eErrCode;
+  return result.eErrCode;
 }
 - (SCFeedbackRspBuilder*) setEErrCode:(ERROR_CODE_TYPE) value {
-  resultScfeedbackRsp.hasEErrCode = YES;
-  resultScfeedbackRsp.eErrCode = value;
+  result.hasEErrCode = YES;
+  result.eErrCode = value;
   return self;
 }
 - (SCFeedbackRspBuilder*) clearEErrCode {
-  resultScfeedbackRsp.hasEErrCode = NO;
-  resultScfeedbackRsp.eErrCode = ERROR_CODE_TYPEErrorCodeTypeSuccess;
+  result.hasEErrCode = NO;
+  result.eErrCode = ERROR_CODE_TYPEErrorCodeTypeSuccess;
   return self;
 }
 - (BOOL) hasLFeedbackId {
-  return resultScfeedbackRsp.hasLFeedbackId;
+  return result.hasLFeedbackId;
 }
 - (SInt64) lFeedbackId {
-  return resultScfeedbackRsp.lFeedbackId;
+  return result.lFeedbackId;
 }
 - (SCFeedbackRspBuilder*) setLFeedbackId:(SInt64) value {
-  resultScfeedbackRsp.hasLFeedbackId = YES;
-  resultScfeedbackRsp.lFeedbackId = value;
+  result.hasLFeedbackId = YES;
+  result.lFeedbackId = value;
   return self;
 }
 - (SCFeedbackRspBuilder*) clearLFeedbackId {
-  resultScfeedbackRsp.hasLFeedbackId = NO;
-  resultScfeedbackRsp.lFeedbackId = 0L;
+  result.hasLFeedbackId = NO;
+  result.lFeedbackId = 0L;
   return self;
 }
 @end
@@ -2703,25 +2491,25 @@ static SCFeedbackRsp* defaultSCFeedbackRspInstance = nil;
 - (BOOL) hasUuid {
   return !!hasUuid_;
 }
-- (void) setHasUuid:(BOOL) _value_ {
-  hasUuid_ = !!_value_;
+- (void) setHasUuid:(BOOL) value_ {
+  hasUuid_ = !!value_;
 }
 @synthesize uuid;
 - (BOOL) hasIOffset {
   return !!hasIOffset_;
 }
-- (void) setHasIOffset:(BOOL) _value_ {
-  hasIOffset_ = !!_value_;
+- (void) setHasIOffset:(BOOL) value_ {
+  hasIOffset_ = !!value_;
 }
 @synthesize iOffset;
 - (BOOL) hasINum {
   return !!hasINum_;
 }
-- (void) setHasINum:(BOOL) _value_ {
-  hasINum_ = !!_value_;
+- (void) setHasINum:(BOOL) value_ {
+  hasINum_ = !!value_;
 }
 @synthesize iNum;
-- (instancetype) init {
+- (id) init {
   if ((self = [super init])) {
     self.uuid = 0L;
     self.iOffset = 0;
@@ -2735,10 +2523,10 @@ static CSGetBannerInfos* defaultCSGetBannerInfosInstance = nil;
     defaultCSGetBannerInfosInstance = [[CSGetBannerInfos alloc] init];
   }
 }
-+ (instancetype) defaultInstance {
++ (CSGetBannerInfos*) defaultInstance {
   return defaultCSGetBannerInfosInstance;
 }
-- (instancetype) defaultInstance {
+- (CSGetBannerInfos*) defaultInstance {
   return defaultCSGetBannerInfosInstance;
 }
 - (BOOL) isInitialized {
@@ -2827,18 +2615,6 @@ static CSGetBannerInfos* defaultCSGetBannerInfosInstance = nil;
   }
   [self.unknownFields writeDescriptionTo:output withIndent:indent];
 }
-- (void) storeInDictionary:(NSMutableDictionary *)dictionary {
-  if (self.hasUuid) {
-    [dictionary setObject: [NSNumber numberWithLongLong:self.uuid] forKey: @"uuid"];
-  }
-  if (self.hasIOffset) {
-    [dictionary setObject: [NSNumber numberWithInteger:self.iOffset] forKey: @"iOffset"];
-  }
-  if (self.hasINum) {
-    [dictionary setObject: [NSNumber numberWithInteger:self.iNum] forKey: @"iNum"];
-  }
-  [self.unknownFields storeInDictionary:dictionary];
-}
 - (BOOL) isEqual:(id)other {
   if (other == self) {
     return YES;
@@ -2873,26 +2649,26 @@ static CSGetBannerInfos* defaultCSGetBannerInfosInstance = nil;
 @end
 
 @interface CSGetBannerInfosBuilder()
-@property (strong) CSGetBannerInfos* resultCsgetBannerInfos;
+@property (strong) CSGetBannerInfos* result;
 @end
 
 @implementation CSGetBannerInfosBuilder
-@synthesize resultCsgetBannerInfos;
-- (instancetype) init {
+@synthesize result;
+- (id) init {
   if ((self = [super init])) {
-    self.resultCsgetBannerInfos = [[CSGetBannerInfos alloc] init];
+    self.result = [[CSGetBannerInfos alloc] init];
   }
   return self;
 }
 - (PBGeneratedMessage*) internalGetResult {
-  return resultCsgetBannerInfos;
+  return result;
 }
 - (CSGetBannerInfosBuilder*) clear {
-  self.resultCsgetBannerInfos = [[CSGetBannerInfos alloc] init];
+  self.result = [[CSGetBannerInfos alloc] init];
   return self;
 }
 - (CSGetBannerInfosBuilder*) clone {
-  return [CSGetBannerInfos builderWithPrototype:resultCsgetBannerInfos];
+  return [CSGetBannerInfos builderWithPrototype:result];
 }
 - (CSGetBannerInfos*) defaultInstance {
   return [CSGetBannerInfos defaultInstance];
@@ -2902,8 +2678,8 @@ static CSGetBannerInfos* defaultCSGetBannerInfosInstance = nil;
   return [self buildPartial];
 }
 - (CSGetBannerInfos*) buildPartial {
-  CSGetBannerInfos* returnMe = resultCsgetBannerInfos;
-  self.resultCsgetBannerInfos = nil;
+  CSGetBannerInfos* returnMe = result;
+  self.result = nil;
   return returnMe;
 }
 - (CSGetBannerInfosBuilder*) mergeFrom:(CSGetBannerInfos*) other {
@@ -2956,58 +2732,58 @@ static CSGetBannerInfos* defaultCSGetBannerInfosInstance = nil;
   }
 }
 - (BOOL) hasUuid {
-  return resultCsgetBannerInfos.hasUuid;
+  return result.hasUuid;
 }
 - (SInt64) uuid {
-  return resultCsgetBannerInfos.uuid;
+  return result.uuid;
 }
 - (CSGetBannerInfosBuilder*) setUuid:(SInt64) value {
-  resultCsgetBannerInfos.hasUuid = YES;
-  resultCsgetBannerInfos.uuid = value;
+  result.hasUuid = YES;
+  result.uuid = value;
   return self;
 }
 - (CSGetBannerInfosBuilder*) clearUuid {
-  resultCsgetBannerInfos.hasUuid = NO;
-  resultCsgetBannerInfos.uuid = 0L;
+  result.hasUuid = NO;
+  result.uuid = 0L;
   return self;
 }
 - (BOOL) hasIOffset {
-  return resultCsgetBannerInfos.hasIOffset;
+  return result.hasIOffset;
 }
 - (SInt32) iOffset {
-  return resultCsgetBannerInfos.iOffset;
+  return result.iOffset;
 }
 - (CSGetBannerInfosBuilder*) setIOffset:(SInt32) value {
-  resultCsgetBannerInfos.hasIOffset = YES;
-  resultCsgetBannerInfos.iOffset = value;
+  result.hasIOffset = YES;
+  result.iOffset = value;
   return self;
 }
 - (CSGetBannerInfosBuilder*) clearIOffset {
-  resultCsgetBannerInfos.hasIOffset = NO;
-  resultCsgetBannerInfos.iOffset = 0;
+  result.hasIOffset = NO;
+  result.iOffset = 0;
   return self;
 }
 - (BOOL) hasINum {
-  return resultCsgetBannerInfos.hasINum;
+  return result.hasINum;
 }
 - (SInt32) iNum {
-  return resultCsgetBannerInfos.iNum;
+  return result.iNum;
 }
 - (CSGetBannerInfosBuilder*) setINum:(SInt32) value {
-  resultCsgetBannerInfos.hasINum = YES;
-  resultCsgetBannerInfos.iNum = value;
+  result.hasINum = YES;
+  result.iNum = value;
   return self;
 }
 - (CSGetBannerInfosBuilder*) clearINum {
-  resultCsgetBannerInfos.hasINum = NO;
-  resultCsgetBannerInfos.iNum = 0;
+  result.hasINum = NO;
+  result.iNum = 0;
   return self;
 }
 @end
 
 @interface SCGetBannerInfosRsp ()
 @property ERROR_CODE_TYPE eErrCode;
-@property (strong) NSMutableArray<BannerInfo*> * vBannerInfosArray;
+@property (strong) NSMutableArray * vBannerInfosArray;
 @property SInt32 iOffset;
 @end
 
@@ -3016,8 +2792,8 @@ static CSGetBannerInfos* defaultCSGetBannerInfosInstance = nil;
 - (BOOL) hasEErrCode {
   return !!hasEErrCode_;
 }
-- (void) setHasEErrCode:(BOOL) _value_ {
-  hasEErrCode_ = !!_value_;
+- (void) setHasEErrCode:(BOOL) value_ {
+  hasEErrCode_ = !!value_;
 }
 @synthesize eErrCode;
 @synthesize vBannerInfosArray;
@@ -3025,11 +2801,11 @@ static CSGetBannerInfos* defaultCSGetBannerInfosInstance = nil;
 - (BOOL) hasIOffset {
   return !!hasIOffset_;
 }
-- (void) setHasIOffset:(BOOL) _value_ {
-  hasIOffset_ = !!_value_;
+- (void) setHasIOffset:(BOOL) value_ {
+  hasIOffset_ = !!value_;
 }
 @synthesize iOffset;
-- (instancetype) init {
+- (id) init {
   if ((self = [super init])) {
     self.eErrCode = ERROR_CODE_TYPEErrorCodeTypeSuccess;
     self.iOffset = 0;
@@ -3042,13 +2818,13 @@ static SCGetBannerInfosRsp* defaultSCGetBannerInfosRspInstance = nil;
     defaultSCGetBannerInfosRspInstance = [[SCGetBannerInfosRsp alloc] init];
   }
 }
-+ (instancetype) defaultInstance {
++ (SCGetBannerInfosRsp*) defaultInstance {
   return defaultSCGetBannerInfosRspInstance;
 }
-- (instancetype) defaultInstance {
+- (SCGetBannerInfosRsp*) defaultInstance {
   return defaultSCGetBannerInfosRspInstance;
 }
-- (NSArray<BannerInfo*> *)vBannerInfos {
+- (NSArray *)vBannerInfos {
   return vBannerInfosArray;
 }
 - (BannerInfo*)vBannerInfosAtIndex:(NSUInteger)index {
@@ -3132,7 +2908,7 @@ static SCGetBannerInfosRsp* defaultSCGetBannerInfosRspInstance = nil;
 }
 - (void) writeDescriptionTo:(NSMutableString*) output withIndent:(NSString*) indent {
   if (self.hasEErrCode) {
-    [output appendFormat:@"%@%@: %@\n", indent, @"eErrCode", NSStringFromERROR_CODE_TYPE(self.eErrCode)];
+    [output appendFormat:@"%@%@: %d\n", indent, @"eErrCode", self.eErrCode];
   }
   [self.vBannerInfosArray enumerateObjectsUsingBlock:^(BannerInfo *element, NSUInteger idx, BOOL *stop) {
     [output appendFormat:@"%@%@ {\n", indent, @"vBannerInfos"];
@@ -3144,20 +2920,6 @@ static SCGetBannerInfosRsp* defaultSCGetBannerInfosRspInstance = nil;
     [output appendFormat:@"%@%@: %@\n", indent, @"iOffset", [NSNumber numberWithInteger:self.iOffset]];
   }
   [self.unknownFields writeDescriptionTo:output withIndent:indent];
-}
-- (void) storeInDictionary:(NSMutableDictionary *)dictionary {
-  if (self.hasEErrCode) {
-    [dictionary setObject: @(self.eErrCode) forKey: @"eErrCode"];
-  }
-  for (BannerInfo* element in self.vBannerInfosArray) {
-    NSMutableDictionary *elementDictionary = [NSMutableDictionary dictionary];
-    [element storeInDictionary:elementDictionary];
-    [dictionary setObject:[NSDictionary dictionaryWithDictionary:elementDictionary] forKey:@"vBannerInfos"];
-  }
-  if (self.hasIOffset) {
-    [dictionary setObject: [NSNumber numberWithInteger:self.iOffset] forKey: @"iOffset"];
-  }
-  [self.unknownFields storeInDictionary:dictionary];
 }
 - (BOOL) isEqual:(id)other {
   if (other == self) {
@@ -3192,26 +2954,26 @@ static SCGetBannerInfosRsp* defaultSCGetBannerInfosRspInstance = nil;
 @end
 
 @interface SCGetBannerInfosRspBuilder()
-@property (strong) SCGetBannerInfosRsp* resultScgetBannerInfosRsp;
+@property (strong) SCGetBannerInfosRsp* result;
 @end
 
 @implementation SCGetBannerInfosRspBuilder
-@synthesize resultScgetBannerInfosRsp;
-- (instancetype) init {
+@synthesize result;
+- (id) init {
   if ((self = [super init])) {
-    self.resultScgetBannerInfosRsp = [[SCGetBannerInfosRsp alloc] init];
+    self.result = [[SCGetBannerInfosRsp alloc] init];
   }
   return self;
 }
 - (PBGeneratedMessage*) internalGetResult {
-  return resultScgetBannerInfosRsp;
+  return result;
 }
 - (SCGetBannerInfosRspBuilder*) clear {
-  self.resultScgetBannerInfosRsp = [[SCGetBannerInfosRsp alloc] init];
+  self.result = [[SCGetBannerInfosRsp alloc] init];
   return self;
 }
 - (SCGetBannerInfosRspBuilder*) clone {
-  return [SCGetBannerInfosRsp builderWithPrototype:resultScgetBannerInfosRsp];
+  return [SCGetBannerInfosRsp builderWithPrototype:result];
 }
 - (SCGetBannerInfosRsp*) defaultInstance {
   return [SCGetBannerInfosRsp defaultInstance];
@@ -3221,8 +2983,8 @@ static SCGetBannerInfosRsp* defaultSCGetBannerInfosRspInstance = nil;
   return [self buildPartial];
 }
 - (SCGetBannerInfosRsp*) buildPartial {
-  SCGetBannerInfosRsp* returnMe = resultScgetBannerInfosRsp;
-  self.resultScgetBannerInfosRsp = nil;
+  SCGetBannerInfosRsp* returnMe = result;
+  self.result = nil;
   return returnMe;
 }
 - (SCGetBannerInfosRspBuilder*) mergeFrom:(SCGetBannerInfosRsp*) other {
@@ -3233,10 +2995,10 @@ static SCGetBannerInfosRsp* defaultSCGetBannerInfosRspInstance = nil;
     [self setEErrCode:other.eErrCode];
   }
   if (other.vBannerInfosArray.count > 0) {
-    if (resultScgetBannerInfosRsp.vBannerInfosArray == nil) {
-      resultScgetBannerInfosRsp.vBannerInfosArray = [[NSMutableArray alloc] initWithArray:other.vBannerInfosArray];
+    if (result.vBannerInfosArray == nil) {
+      result.vBannerInfosArray = [[NSMutableArray alloc] initWithArray:other.vBannerInfosArray];
     } else {
-      [resultScgetBannerInfosRsp.vBannerInfosArray addObjectsFromArray:other.vBannerInfosArray];
+      [result.vBannerInfosArray addObjectsFromArray:other.vBannerInfosArray];
     }
   }
   if (other.hasIOffset) {
@@ -3286,56 +3048,56 @@ static SCGetBannerInfosRsp* defaultSCGetBannerInfosRspInstance = nil;
   }
 }
 - (BOOL) hasEErrCode {
-  return resultScgetBannerInfosRsp.hasEErrCode;
+  return result.hasEErrCode;
 }
 - (ERROR_CODE_TYPE) eErrCode {
-  return resultScgetBannerInfosRsp.eErrCode;
+  return result.eErrCode;
 }
 - (SCGetBannerInfosRspBuilder*) setEErrCode:(ERROR_CODE_TYPE) value {
-  resultScgetBannerInfosRsp.hasEErrCode = YES;
-  resultScgetBannerInfosRsp.eErrCode = value;
+  result.hasEErrCode = YES;
+  result.eErrCode = value;
   return self;
 }
 - (SCGetBannerInfosRspBuilder*) clearEErrCode {
-  resultScgetBannerInfosRsp.hasEErrCode = NO;
-  resultScgetBannerInfosRsp.eErrCode = ERROR_CODE_TYPEErrorCodeTypeSuccess;
+  result.hasEErrCode = NO;
+  result.eErrCode = ERROR_CODE_TYPEErrorCodeTypeSuccess;
   return self;
 }
-- (NSMutableArray<BannerInfo*> *)vBannerInfos {
-  return resultScgetBannerInfosRsp.vBannerInfosArray;
+- (NSMutableArray *)vBannerInfos {
+  return result.vBannerInfosArray;
 }
 - (BannerInfo*)vBannerInfosAtIndex:(NSUInteger)index {
-  return [resultScgetBannerInfosRsp vBannerInfosAtIndex:index];
+  return [result vBannerInfosAtIndex:index];
 }
 - (SCGetBannerInfosRspBuilder *)addVBannerInfos:(BannerInfo*)value {
-  if (resultScgetBannerInfosRsp.vBannerInfosArray == nil) {
-    resultScgetBannerInfosRsp.vBannerInfosArray = [[NSMutableArray alloc]init];
+  if (result.vBannerInfosArray == nil) {
+    result.vBannerInfosArray = [[NSMutableArray alloc]init];
   }
-  [resultScgetBannerInfosRsp.vBannerInfosArray addObject:value];
+  [result.vBannerInfosArray addObject:value];
   return self;
 }
-- (SCGetBannerInfosRspBuilder *)setVBannerInfosArray:(NSArray<BannerInfo*> *)array {
-  resultScgetBannerInfosRsp.vBannerInfosArray = [[NSMutableArray alloc]initWithArray:array];
+- (SCGetBannerInfosRspBuilder *)setVBannerInfosArray:(NSArray *)array {
+  result.vBannerInfosArray = [[NSMutableArray alloc]initWithArray:array];
   return self;
 }
 - (SCGetBannerInfosRspBuilder *)clearVBannerInfos {
-  resultScgetBannerInfosRsp.vBannerInfosArray = nil;
+  result.vBannerInfosArray = nil;
   return self;
 }
 - (BOOL) hasIOffset {
-  return resultScgetBannerInfosRsp.hasIOffset;
+  return result.hasIOffset;
 }
 - (SInt32) iOffset {
-  return resultScgetBannerInfosRsp.iOffset;
+  return result.iOffset;
 }
 - (SCGetBannerInfosRspBuilder*) setIOffset:(SInt32) value {
-  resultScgetBannerInfosRsp.hasIOffset = YES;
-  resultScgetBannerInfosRsp.iOffset = value;
+  result.hasIOffset = YES;
+  result.iOffset = value;
   return self;
 }
 - (SCGetBannerInfosRspBuilder*) clearIOffset {
-  resultScgetBannerInfosRsp.hasIOffset = NO;
-  resultScgetBannerInfosRsp.iOffset = 0;
+  result.hasIOffset = NO;
+  result.iOffset = 0;
   return self;
 }
 @end
@@ -3360,50 +3122,50 @@ static SCGetBannerInfosRsp* defaultSCGetBannerInfosRspInstance = nil;
 - (BOOL) hasUuid {
   return !!hasUuid_;
 }
-- (void) setHasUuid:(BOOL) _value_ {
-  hasUuid_ = !!_value_;
+- (void) setHasUuid:(BOOL) value_ {
+  hasUuid_ = !!value_;
 }
 @synthesize uuid;
 - (BOOL) hasLSaveUserUuid {
   return !!hasLSaveUserUuid_;
 }
-- (void) setHasLSaveUserUuid:(BOOL) _value_ {
-  hasLSaveUserUuid_ = !!_value_;
+- (void) setHasLSaveUserUuid:(BOOL) value_ {
+  hasLSaveUserUuid_ = !!value_;
 }
 @synthesize lSaveUserUuid;
 - (BOOL) hasLShareUserUuid {
   return !!hasLShareUserUuid_;
 }
-- (void) setHasLShareUserUuid:(BOOL) _value_ {
-  hasLShareUserUuid_ = !!_value_;
+- (void) setHasLShareUserUuid:(BOOL) value_ {
+  hasLShareUserUuid_ = !!value_;
 }
 @synthesize lShareUserUuid;
 - (BOOL) hasLBigBlind {
   return !!hasLBigBlind_;
 }
-- (void) setHasLBigBlind:(BOOL) _value_ {
-  hasLBigBlind_ = !!_value_;
+- (void) setHasLBigBlind:(BOOL) value_ {
+  hasLBigBlind_ = !!value_;
 }
 @synthesize lBigBlind;
 - (BOOL) hasLSmallBlind {
   return !!hasLSmallBlind_;
 }
-- (void) setHasLSmallBlind:(BOOL) _value_ {
-  hasLSmallBlind_ = !!_value_;
+- (void) setHasLSmallBlind:(BOOL) value_ {
+  hasLSmallBlind_ = !!value_;
 }
 @synthesize lSmallBlind;
 - (BOOL) hasLWinStacks {
   return !!hasLWinStacks_;
 }
-- (void) setHasLWinStacks:(BOOL) _value_ {
-  hasLWinStacks_ = !!_value_;
+- (void) setHasLWinStacks:(BOOL) value_ {
+  hasLWinStacks_ = !!value_;
 }
 @synthesize lWinStacks;
 - (BOOL) hasStrRoomName {
   return !!hasStrRoomName_;
 }
-- (void) setHasStrRoomName:(BOOL) _value_ {
-  hasStrRoomName_ = !!_value_;
+- (void) setHasStrRoomName:(BOOL) value_ {
+  hasStrRoomName_ = !!value_;
 }
 @synthesize strRoomName;
 @synthesize vHandCardsArray;
@@ -3411,32 +3173,32 @@ static SCGetBannerInfosRsp* defaultSCGetBannerInfosRspInstance = nil;
 - (BOOL) hasVVoiceDatas {
   return !!hasVVoiceDatas_;
 }
-- (void) setHasVVoiceDatas:(BOOL) _value_ {
-  hasVVoiceDatas_ = !!_value_;
+- (void) setHasVVoiceDatas:(BOOL) value_ {
+  hasVVoiceDatas_ = !!value_;
 }
 @synthesize vVoiceDatas;
 - (BOOL) hasIAnte {
   return !!hasIAnte_;
 }
-- (void) setHasIAnte:(BOOL) _value_ {
-  hasIAnte_ = !!_value_;
+- (void) setHasIAnte:(BOOL) value_ {
+  hasIAnte_ = !!value_;
 }
 @synthesize iAnte;
 - (BOOL) hasELanguageType {
   return !!hasELanguageType_;
 }
-- (void) setHasELanguageType:(BOOL) _value_ {
-  hasELanguageType_ = !!_value_;
+- (void) setHasELanguageType:(BOOL) value_ {
+  hasELanguageType_ = !!value_;
 }
 @synthesize eLanguageType;
 - (BOOL) hasILanguageType {
   return !!hasILanguageType_;
 }
-- (void) setHasILanguageType:(BOOL) _value_ {
-  hasILanguageType_ = !!_value_;
+- (void) setHasILanguageType:(BOOL) value_ {
+  hasILanguageType_ = !!value_;
 }
 @synthesize iLanguageType;
-- (instancetype) init {
+- (id) init {
   if ((self = [super init])) {
     self.uuid = 0L;
     self.lSaveUserUuid = 0L;
@@ -3458,10 +3220,10 @@ static CSSaveFavorite* defaultCSSaveFavoriteInstance = nil;
     defaultCSSaveFavoriteInstance = [[CSSaveFavorite alloc] init];
   }
 }
-+ (instancetype) defaultInstance {
++ (CSSaveFavorite*) defaultInstance {
   return defaultCSSaveFavoriteInstance;
 }
-- (instancetype) defaultInstance {
+- (CSSaveFavorite*) defaultInstance {
   return defaultCSSaveFavoriteInstance;
 }
 - (PBArray *)vHandCards {
@@ -3653,54 +3415,12 @@ static CSSaveFavorite* defaultCSSaveFavoriteInstance = nil;
     [output appendFormat:@"%@%@: %@\n", indent, @"iAnte", [NSNumber numberWithInteger:self.iAnte]];
   }
   if (self.hasELanguageType) {
-    [output appendFormat:@"%@%@: %@\n", indent, @"eLanguageType", NSStringFromLANGUAGE_TYPE(self.eLanguageType)];
+    [output appendFormat:@"%@%@: %d\n", indent, @"eLanguageType", self.eLanguageType];
   }
   if (self.hasILanguageType) {
     [output appendFormat:@"%@%@: %@\n", indent, @"iLanguageType", [NSNumber numberWithInteger:self.iLanguageType]];
   }
   [self.unknownFields writeDescriptionTo:output withIndent:indent];
-}
-- (void) storeInDictionary:(NSMutableDictionary *)dictionary {
-  if (self.hasUuid) {
-    [dictionary setObject: [NSNumber numberWithLongLong:self.uuid] forKey: @"uuid"];
-  }
-  if (self.hasLSaveUserUuid) {
-    [dictionary setObject: [NSNumber numberWithLongLong:self.lSaveUserUuid] forKey: @"lSaveUserUuid"];
-  }
-  if (self.hasLShareUserUuid) {
-    [dictionary setObject: [NSNumber numberWithLongLong:self.lShareUserUuid] forKey: @"lShareUserUuid"];
-  }
-  if (self.hasLBigBlind) {
-    [dictionary setObject: [NSNumber numberWithLongLong:self.lBigBlind] forKey: @"lBigBlind"];
-  }
-  if (self.hasLSmallBlind) {
-    [dictionary setObject: [NSNumber numberWithLongLong:self.lSmallBlind] forKey: @"lSmallBlind"];
-  }
-  if (self.hasLWinStacks) {
-    [dictionary setObject: [NSNumber numberWithLongLong:self.lWinStacks] forKey: @"lWinStacks"];
-  }
-  if (self.hasStrRoomName) {
-    [dictionary setObject: self.strRoomName forKey: @"strRoomName"];
-  }
-  NSMutableArray * vHandCardsArrayArray = [NSMutableArray new];
-  NSUInteger vHandCardsArrayCount=self.vHandCardsArray.count;
-  for(int i=0;i<vHandCardsArrayCount;i++){
-    [vHandCardsArrayArray addObject: @([self.vHandCardsArray int32AtIndex:i])];
-  }
-  [dictionary setObject: vHandCardsArrayArray forKey: @"vHandCards"];
-  if (self.hasVVoiceDatas) {
-    [dictionary setObject: self.vVoiceDatas forKey: @"vVoiceDatas"];
-  }
-  if (self.hasIAnte) {
-    [dictionary setObject: [NSNumber numberWithInteger:self.iAnte] forKey: @"iAnte"];
-  }
-  if (self.hasELanguageType) {
-    [dictionary setObject: @(self.eLanguageType) forKey: @"eLanguageType"];
-  }
-  if (self.hasILanguageType) {
-    [dictionary setObject: [NSNumber numberWithInteger:self.iLanguageType] forKey: @"iLanguageType"];
-  }
-  [self.unknownFields storeInDictionary:dictionary];
 }
 - (BOOL) isEqual:(id)other {
   if (other == self) {
@@ -3759,7 +3479,7 @@ static CSSaveFavorite* defaultCSSaveFavoriteInstance = nil;
   if (self.hasStrRoomName) {
     hashCode = hashCode * 31 + [self.strRoomName hash];
   }
-  [self.vHandCardsArray enumerateObjectsUsingBlock:^(NSNumber *obj, NSUInteger idx, BOOL *stop) {
+  [self.vHandCardsArray enumerateObjectsUsingBlock:^(id obj, NSUInteger idx, BOOL *stop) {
     hashCode = hashCode * 31 + [obj longValue];
   }];
   if (self.hasVVoiceDatas) {
@@ -3780,26 +3500,26 @@ static CSSaveFavorite* defaultCSSaveFavoriteInstance = nil;
 @end
 
 @interface CSSaveFavoriteBuilder()
-@property (strong) CSSaveFavorite* resultCssaveFavorite;
+@property (strong) CSSaveFavorite* result;
 @end
 
 @implementation CSSaveFavoriteBuilder
-@synthesize resultCssaveFavorite;
-- (instancetype) init {
+@synthesize result;
+- (id) init {
   if ((self = [super init])) {
-    self.resultCssaveFavorite = [[CSSaveFavorite alloc] init];
+    self.result = [[CSSaveFavorite alloc] init];
   }
   return self;
 }
 - (PBGeneratedMessage*) internalGetResult {
-  return resultCssaveFavorite;
+  return result;
 }
 - (CSSaveFavoriteBuilder*) clear {
-  self.resultCssaveFavorite = [[CSSaveFavorite alloc] init];
+  self.result = [[CSSaveFavorite alloc] init];
   return self;
 }
 - (CSSaveFavoriteBuilder*) clone {
-  return [CSSaveFavorite builderWithPrototype:resultCssaveFavorite];
+  return [CSSaveFavorite builderWithPrototype:result];
 }
 - (CSSaveFavorite*) defaultInstance {
   return [CSSaveFavorite defaultInstance];
@@ -3809,8 +3529,8 @@ static CSSaveFavorite* defaultCSSaveFavoriteInstance = nil;
   return [self buildPartial];
 }
 - (CSSaveFavorite*) buildPartial {
-  CSSaveFavorite* returnMe = resultCssaveFavorite;
-  self.resultCssaveFavorite = nil;
+  CSSaveFavorite* returnMe = result;
+  self.result = nil;
   return returnMe;
 }
 - (CSSaveFavoriteBuilder*) mergeFrom:(CSSaveFavorite*) other {
@@ -3839,10 +3559,10 @@ static CSSaveFavorite* defaultCSSaveFavoriteInstance = nil;
     [self setStrRoomName:other.strRoomName];
   }
   if (other.vHandCardsArray.count > 0) {
-    if (resultCssaveFavorite.vHandCardsArray == nil) {
-      resultCssaveFavorite.vHandCardsArray = [other.vHandCardsArray copy];
+    if (result.vHandCardsArray == nil) {
+      result.vHandCardsArray = [other.vHandCardsArray copy];
     } else {
-      [resultCssaveFavorite.vHandCardsArray appendArray:other.vHandCardsArray];
+      [result.vHandCardsArray appendArray:other.vHandCardsArray];
     }
   }
   if (other.hasVVoiceDatas) {
@@ -3935,204 +3655,204 @@ static CSSaveFavorite* defaultCSSaveFavoriteInstance = nil;
   }
 }
 - (BOOL) hasUuid {
-  return resultCssaveFavorite.hasUuid;
+  return result.hasUuid;
 }
 - (SInt64) uuid {
-  return resultCssaveFavorite.uuid;
+  return result.uuid;
 }
 - (CSSaveFavoriteBuilder*) setUuid:(SInt64) value {
-  resultCssaveFavorite.hasUuid = YES;
-  resultCssaveFavorite.uuid = value;
+  result.hasUuid = YES;
+  result.uuid = value;
   return self;
 }
 - (CSSaveFavoriteBuilder*) clearUuid {
-  resultCssaveFavorite.hasUuid = NO;
-  resultCssaveFavorite.uuid = 0L;
+  result.hasUuid = NO;
+  result.uuid = 0L;
   return self;
 }
 - (BOOL) hasLSaveUserUuid {
-  return resultCssaveFavorite.hasLSaveUserUuid;
+  return result.hasLSaveUserUuid;
 }
 - (SInt64) lSaveUserUuid {
-  return resultCssaveFavorite.lSaveUserUuid;
+  return result.lSaveUserUuid;
 }
 - (CSSaveFavoriteBuilder*) setLSaveUserUuid:(SInt64) value {
-  resultCssaveFavorite.hasLSaveUserUuid = YES;
-  resultCssaveFavorite.lSaveUserUuid = value;
+  result.hasLSaveUserUuid = YES;
+  result.lSaveUserUuid = value;
   return self;
 }
 - (CSSaveFavoriteBuilder*) clearLSaveUserUuid {
-  resultCssaveFavorite.hasLSaveUserUuid = NO;
-  resultCssaveFavorite.lSaveUserUuid = 0L;
+  result.hasLSaveUserUuid = NO;
+  result.lSaveUserUuid = 0L;
   return self;
 }
 - (BOOL) hasLShareUserUuid {
-  return resultCssaveFavorite.hasLShareUserUuid;
+  return result.hasLShareUserUuid;
 }
 - (SInt64) lShareUserUuid {
-  return resultCssaveFavorite.lShareUserUuid;
+  return result.lShareUserUuid;
 }
 - (CSSaveFavoriteBuilder*) setLShareUserUuid:(SInt64) value {
-  resultCssaveFavorite.hasLShareUserUuid = YES;
-  resultCssaveFavorite.lShareUserUuid = value;
+  result.hasLShareUserUuid = YES;
+  result.lShareUserUuid = value;
   return self;
 }
 - (CSSaveFavoriteBuilder*) clearLShareUserUuid {
-  resultCssaveFavorite.hasLShareUserUuid = NO;
-  resultCssaveFavorite.lShareUserUuid = 0L;
+  result.hasLShareUserUuid = NO;
+  result.lShareUserUuid = 0L;
   return self;
 }
 - (BOOL) hasLBigBlind {
-  return resultCssaveFavorite.hasLBigBlind;
+  return result.hasLBigBlind;
 }
 - (SInt64) lBigBlind {
-  return resultCssaveFavorite.lBigBlind;
+  return result.lBigBlind;
 }
 - (CSSaveFavoriteBuilder*) setLBigBlind:(SInt64) value {
-  resultCssaveFavorite.hasLBigBlind = YES;
-  resultCssaveFavorite.lBigBlind = value;
+  result.hasLBigBlind = YES;
+  result.lBigBlind = value;
   return self;
 }
 - (CSSaveFavoriteBuilder*) clearLBigBlind {
-  resultCssaveFavorite.hasLBigBlind = NO;
-  resultCssaveFavorite.lBigBlind = 0L;
+  result.hasLBigBlind = NO;
+  result.lBigBlind = 0L;
   return self;
 }
 - (BOOL) hasLSmallBlind {
-  return resultCssaveFavorite.hasLSmallBlind;
+  return result.hasLSmallBlind;
 }
 - (SInt64) lSmallBlind {
-  return resultCssaveFavorite.lSmallBlind;
+  return result.lSmallBlind;
 }
 - (CSSaveFavoriteBuilder*) setLSmallBlind:(SInt64) value {
-  resultCssaveFavorite.hasLSmallBlind = YES;
-  resultCssaveFavorite.lSmallBlind = value;
+  result.hasLSmallBlind = YES;
+  result.lSmallBlind = value;
   return self;
 }
 - (CSSaveFavoriteBuilder*) clearLSmallBlind {
-  resultCssaveFavorite.hasLSmallBlind = NO;
-  resultCssaveFavorite.lSmallBlind = 0L;
+  result.hasLSmallBlind = NO;
+  result.lSmallBlind = 0L;
   return self;
 }
 - (BOOL) hasLWinStacks {
-  return resultCssaveFavorite.hasLWinStacks;
+  return result.hasLWinStacks;
 }
 - (SInt64) lWinStacks {
-  return resultCssaveFavorite.lWinStacks;
+  return result.lWinStacks;
 }
 - (CSSaveFavoriteBuilder*) setLWinStacks:(SInt64) value {
-  resultCssaveFavorite.hasLWinStacks = YES;
-  resultCssaveFavorite.lWinStacks = value;
+  result.hasLWinStacks = YES;
+  result.lWinStacks = value;
   return self;
 }
 - (CSSaveFavoriteBuilder*) clearLWinStacks {
-  resultCssaveFavorite.hasLWinStacks = NO;
-  resultCssaveFavorite.lWinStacks = 0L;
+  result.hasLWinStacks = NO;
+  result.lWinStacks = 0L;
   return self;
 }
 - (BOOL) hasStrRoomName {
-  return resultCssaveFavorite.hasStrRoomName;
+  return result.hasStrRoomName;
 }
 - (NSString*) strRoomName {
-  return resultCssaveFavorite.strRoomName;
+  return result.strRoomName;
 }
 - (CSSaveFavoriteBuilder*) setStrRoomName:(NSString*) value {
-  resultCssaveFavorite.hasStrRoomName = YES;
-  resultCssaveFavorite.strRoomName = value;
+  result.hasStrRoomName = YES;
+  result.strRoomName = value;
   return self;
 }
 - (CSSaveFavoriteBuilder*) clearStrRoomName {
-  resultCssaveFavorite.hasStrRoomName = NO;
-  resultCssaveFavorite.strRoomName = @"";
+  result.hasStrRoomName = NO;
+  result.strRoomName = @"";
   return self;
 }
 - (PBAppendableArray *)vHandCards {
-  return resultCssaveFavorite.vHandCardsArray;
+  return result.vHandCardsArray;
 }
 - (SInt32)vHandCardsAtIndex:(NSUInteger)index {
-  return [resultCssaveFavorite vHandCardsAtIndex:index];
+  return [result vHandCardsAtIndex:index];
 }
 - (CSSaveFavoriteBuilder *)addVHandCards:(SInt32)value {
-  if (resultCssaveFavorite.vHandCardsArray == nil) {
-    resultCssaveFavorite.vHandCardsArray = [PBAppendableArray arrayWithValueType:PBArrayValueTypeInt32];
+  if (result.vHandCardsArray == nil) {
+    result.vHandCardsArray = [PBAppendableArray arrayWithValueType:PBArrayValueTypeInt32];
   }
-  [resultCssaveFavorite.vHandCardsArray addInt32:value];
+  [result.vHandCardsArray addInt32:value];
   return self;
 }
 - (CSSaveFavoriteBuilder *)setVHandCardsArray:(NSArray *)array {
-  resultCssaveFavorite.vHandCardsArray = [PBAppendableArray arrayWithArray:array valueType:PBArrayValueTypeInt32];
+  result.vHandCardsArray = [PBAppendableArray arrayWithArray:array valueType:PBArrayValueTypeInt32];
   return self;
 }
 - (CSSaveFavoriteBuilder *)setVHandCardsValues:(const SInt32 *)values count:(NSUInteger)count {
-  resultCssaveFavorite.vHandCardsArray = [PBAppendableArray arrayWithValues:values count:count valueType:PBArrayValueTypeInt32];
+  result.vHandCardsArray = [PBAppendableArray arrayWithValues:values count:count valueType:PBArrayValueTypeInt32];
   return self;
 }
 - (CSSaveFavoriteBuilder *)clearVHandCards {
-  resultCssaveFavorite.vHandCardsArray = nil;
+  result.vHandCardsArray = nil;
   return self;
 }
 - (BOOL) hasVVoiceDatas {
-  return resultCssaveFavorite.hasVVoiceDatas;
+  return result.hasVVoiceDatas;
 }
 - (NSData*) vVoiceDatas {
-  return resultCssaveFavorite.vVoiceDatas;
+  return result.vVoiceDatas;
 }
 - (CSSaveFavoriteBuilder*) setVVoiceDatas:(NSData*) value {
-  resultCssaveFavorite.hasVVoiceDatas = YES;
-  resultCssaveFavorite.vVoiceDatas = value;
+  result.hasVVoiceDatas = YES;
+  result.vVoiceDatas = value;
   return self;
 }
 - (CSSaveFavoriteBuilder*) clearVVoiceDatas {
-  resultCssaveFavorite.hasVVoiceDatas = NO;
-  resultCssaveFavorite.vVoiceDatas = [NSData data];
+  result.hasVVoiceDatas = NO;
+  result.vVoiceDatas = [NSData data];
   return self;
 }
 - (BOOL) hasIAnte {
-  return resultCssaveFavorite.hasIAnte;
+  return result.hasIAnte;
 }
 - (SInt32) iAnte {
-  return resultCssaveFavorite.iAnte;
+  return result.iAnte;
 }
 - (CSSaveFavoriteBuilder*) setIAnte:(SInt32) value {
-  resultCssaveFavorite.hasIAnte = YES;
-  resultCssaveFavorite.iAnte = value;
+  result.hasIAnte = YES;
+  result.iAnte = value;
   return self;
 }
 - (CSSaveFavoriteBuilder*) clearIAnte {
-  resultCssaveFavorite.hasIAnte = NO;
-  resultCssaveFavorite.iAnte = 0;
+  result.hasIAnte = NO;
+  result.iAnte = 0;
   return self;
 }
 - (BOOL) hasELanguageType {
-  return resultCssaveFavorite.hasELanguageType;
+  return result.hasELanguageType;
 }
 - (LANGUAGE_TYPE) eLanguageType {
-  return resultCssaveFavorite.eLanguageType;
+  return result.eLanguageType;
 }
 - (CSSaveFavoriteBuilder*) setELanguageType:(LANGUAGE_TYPE) value {
-  resultCssaveFavorite.hasELanguageType = YES;
-  resultCssaveFavorite.eLanguageType = value;
+  result.hasELanguageType = YES;
+  result.eLanguageType = value;
   return self;
 }
 - (CSSaveFavoriteBuilder*) clearELanguageType {
-  resultCssaveFavorite.hasELanguageType = NO;
-  resultCssaveFavorite.eLanguageType = LANGUAGE_TYPELanguageTypeSimplifiedChinese;
+  result.hasELanguageType = NO;
+  result.eLanguageType = LANGUAGE_TYPELanguageTypeSimplifiedChinese;
   return self;
 }
 - (BOOL) hasILanguageType {
-  return resultCssaveFavorite.hasILanguageType;
+  return result.hasILanguageType;
 }
 - (SInt32) iLanguageType {
-  return resultCssaveFavorite.iLanguageType;
+  return result.iLanguageType;
 }
 - (CSSaveFavoriteBuilder*) setILanguageType:(SInt32) value {
-  resultCssaveFavorite.hasILanguageType = YES;
-  resultCssaveFavorite.iLanguageType = value;
+  result.hasILanguageType = YES;
+  result.iLanguageType = value;
   return self;
 }
 - (CSSaveFavoriteBuilder*) clearILanguageType {
-  resultCssaveFavorite.hasILanguageType = NO;
-  resultCssaveFavorite.iLanguageType = 0;
+  result.hasILanguageType = NO;
+  result.iLanguageType = 0;
   return self;
 }
 @end
@@ -4147,18 +3867,18 @@ static CSSaveFavorite* defaultCSSaveFavoriteInstance = nil;
 - (BOOL) hasEErrCode {
   return !!hasEErrCode_;
 }
-- (void) setHasEErrCode:(BOOL) _value_ {
-  hasEErrCode_ = !!_value_;
+- (void) setHasEErrCode:(BOOL) value_ {
+  hasEErrCode_ = !!value_;
 }
 @synthesize eErrCode;
 - (BOOL) hasStPokerProcessBaseInfo {
   return !!hasStPokerProcessBaseInfo_;
 }
-- (void) setHasStPokerProcessBaseInfo:(BOOL) _value_ {
-  hasStPokerProcessBaseInfo_ = !!_value_;
+- (void) setHasStPokerProcessBaseInfo:(BOOL) value_ {
+  hasStPokerProcessBaseInfo_ = !!value_;
 }
 @synthesize stPokerProcessBaseInfo;
-- (instancetype) init {
+- (id) init {
   if ((self = [super init])) {
     self.eErrCode = ERROR_CODE_TYPEErrorCodeTypeSuccess;
     self.stPokerProcessBaseInfo = [PokerProcessInfo defaultInstance];
@@ -4171,10 +3891,10 @@ static SCSaveFavoriteRsp* defaultSCSaveFavoriteRspInstance = nil;
     defaultSCSaveFavoriteRspInstance = [[SCSaveFavoriteRsp alloc] init];
   }
 }
-+ (instancetype) defaultInstance {
++ (SCSaveFavoriteRsp*) defaultInstance {
   return defaultSCSaveFavoriteRspInstance;
 }
-- (instancetype) defaultInstance {
+- (SCSaveFavoriteRsp*) defaultInstance {
   return defaultSCSaveFavoriteRspInstance;
 }
 - (BOOL) isInitialized {
@@ -4246,7 +3966,7 @@ static SCSaveFavoriteRsp* defaultSCSaveFavoriteRspInstance = nil;
 }
 - (void) writeDescriptionTo:(NSMutableString*) output withIndent:(NSString*) indent {
   if (self.hasEErrCode) {
-    [output appendFormat:@"%@%@: %@\n", indent, @"eErrCode", NSStringFromERROR_CODE_TYPE(self.eErrCode)];
+    [output appendFormat:@"%@%@: %d\n", indent, @"eErrCode", self.eErrCode];
   }
   if (self.hasStPokerProcessBaseInfo) {
     [output appendFormat:@"%@%@ {\n", indent, @"stPokerProcessBaseInfo"];
@@ -4255,17 +3975,6 @@ static SCSaveFavoriteRsp* defaultSCSaveFavoriteRspInstance = nil;
     [output appendFormat:@"%@}\n", indent];
   }
   [self.unknownFields writeDescriptionTo:output withIndent:indent];
-}
-- (void) storeInDictionary:(NSMutableDictionary *)dictionary {
-  if (self.hasEErrCode) {
-    [dictionary setObject: @(self.eErrCode) forKey: @"eErrCode"];
-  }
-  if (self.hasStPokerProcessBaseInfo) {
-   NSMutableDictionary *messageDictionary = [NSMutableDictionary dictionary]; 
-   [self.stPokerProcessBaseInfo storeInDictionary:messageDictionary];
-   [dictionary setObject:[NSDictionary dictionaryWithDictionary:messageDictionary] forKey:@"stPokerProcessBaseInfo"];
-  }
-  [self.unknownFields storeInDictionary:dictionary];
 }
 - (BOOL) isEqual:(id)other {
   if (other == self) {
@@ -4296,26 +4005,26 @@ static SCSaveFavoriteRsp* defaultSCSaveFavoriteRspInstance = nil;
 @end
 
 @interface SCSaveFavoriteRspBuilder()
-@property (strong) SCSaveFavoriteRsp* resultScsaveFavoriteRsp;
+@property (strong) SCSaveFavoriteRsp* result;
 @end
 
 @implementation SCSaveFavoriteRspBuilder
-@synthesize resultScsaveFavoriteRsp;
-- (instancetype) init {
+@synthesize result;
+- (id) init {
   if ((self = [super init])) {
-    self.resultScsaveFavoriteRsp = [[SCSaveFavoriteRsp alloc] init];
+    self.result = [[SCSaveFavoriteRsp alloc] init];
   }
   return self;
 }
 - (PBGeneratedMessage*) internalGetResult {
-  return resultScsaveFavoriteRsp;
+  return result;
 }
 - (SCSaveFavoriteRspBuilder*) clear {
-  self.resultScsaveFavoriteRsp = [[SCSaveFavoriteRsp alloc] init];
+  self.result = [[SCSaveFavoriteRsp alloc] init];
   return self;
 }
 - (SCSaveFavoriteRspBuilder*) clone {
-  return [SCSaveFavoriteRsp builderWithPrototype:resultScsaveFavoriteRsp];
+  return [SCSaveFavoriteRsp builderWithPrototype:result];
 }
 - (SCSaveFavoriteRsp*) defaultInstance {
   return [SCSaveFavoriteRsp defaultInstance];
@@ -4325,8 +4034,8 @@ static SCSaveFavoriteRsp* defaultSCSaveFavoriteRspInstance = nil;
   return [self buildPartial];
 }
 - (SCSaveFavoriteRsp*) buildPartial {
-  SCSaveFavoriteRsp* returnMe = resultScsaveFavoriteRsp;
-  self.resultScsaveFavoriteRsp = nil;
+  SCSaveFavoriteRsp* returnMe = result;
+  self.result = nil;
   return returnMe;
 }
 - (SCSaveFavoriteRspBuilder*) mergeFrom:(SCSaveFavoriteRsp*) other {
@@ -4382,49 +4091,49 @@ static SCSaveFavoriteRsp* defaultSCSaveFavoriteRspInstance = nil;
   }
 }
 - (BOOL) hasEErrCode {
-  return resultScsaveFavoriteRsp.hasEErrCode;
+  return result.hasEErrCode;
 }
 - (ERROR_CODE_TYPE) eErrCode {
-  return resultScsaveFavoriteRsp.eErrCode;
+  return result.eErrCode;
 }
 - (SCSaveFavoriteRspBuilder*) setEErrCode:(ERROR_CODE_TYPE) value {
-  resultScsaveFavoriteRsp.hasEErrCode = YES;
-  resultScsaveFavoriteRsp.eErrCode = value;
+  result.hasEErrCode = YES;
+  result.eErrCode = value;
   return self;
 }
 - (SCSaveFavoriteRspBuilder*) clearEErrCode {
-  resultScsaveFavoriteRsp.hasEErrCode = NO;
-  resultScsaveFavoriteRsp.eErrCode = ERROR_CODE_TYPEErrorCodeTypeSuccess;
+  result.hasEErrCode = NO;
+  result.eErrCode = ERROR_CODE_TYPEErrorCodeTypeSuccess;
   return self;
 }
 - (BOOL) hasStPokerProcessBaseInfo {
-  return resultScsaveFavoriteRsp.hasStPokerProcessBaseInfo;
+  return result.hasStPokerProcessBaseInfo;
 }
 - (PokerProcessInfo*) stPokerProcessBaseInfo {
-  return resultScsaveFavoriteRsp.stPokerProcessBaseInfo;
+  return result.stPokerProcessBaseInfo;
 }
 - (SCSaveFavoriteRspBuilder*) setStPokerProcessBaseInfo:(PokerProcessInfo*) value {
-  resultScsaveFavoriteRsp.hasStPokerProcessBaseInfo = YES;
-  resultScsaveFavoriteRsp.stPokerProcessBaseInfo = value;
+  result.hasStPokerProcessBaseInfo = YES;
+  result.stPokerProcessBaseInfo = value;
   return self;
 }
 - (SCSaveFavoriteRspBuilder*) setStPokerProcessBaseInfoBuilder:(PokerProcessInfoBuilder*) builderForValue {
   return [self setStPokerProcessBaseInfo:[builderForValue build]];
 }
 - (SCSaveFavoriteRspBuilder*) mergeStPokerProcessBaseInfo:(PokerProcessInfo*) value {
-  if (resultScsaveFavoriteRsp.hasStPokerProcessBaseInfo &&
-      resultScsaveFavoriteRsp.stPokerProcessBaseInfo != [PokerProcessInfo defaultInstance]) {
-    resultScsaveFavoriteRsp.stPokerProcessBaseInfo =
-      [[[PokerProcessInfo builderWithPrototype:resultScsaveFavoriteRsp.stPokerProcessBaseInfo] mergeFrom:value] buildPartial];
+  if (result.hasStPokerProcessBaseInfo &&
+      result.stPokerProcessBaseInfo != [PokerProcessInfo defaultInstance]) {
+    result.stPokerProcessBaseInfo =
+      [[[PokerProcessInfo builderWithPrototype:result.stPokerProcessBaseInfo] mergeFrom:value] buildPartial];
   } else {
-    resultScsaveFavoriteRsp.stPokerProcessBaseInfo = value;
+    result.stPokerProcessBaseInfo = value;
   }
-  resultScsaveFavoriteRsp.hasStPokerProcessBaseInfo = YES;
+  result.hasStPokerProcessBaseInfo = YES;
   return self;
 }
 - (SCSaveFavoriteRspBuilder*) clearStPokerProcessBaseInfo {
-  resultScsaveFavoriteRsp.hasStPokerProcessBaseInfo = NO;
-  resultScsaveFavoriteRsp.stPokerProcessBaseInfo = [PokerProcessInfo defaultInstance];
+  result.hasStPokerProcessBaseInfo = NO;
+  result.stPokerProcessBaseInfo = [PokerProcessInfo defaultInstance];
   return self;
 }
 @end
@@ -4449,50 +4158,50 @@ static SCSaveFavoriteRsp* defaultSCSaveFavoriteRspInstance = nil;
 - (BOOL) hasUuid {
   return !!hasUuid_;
 }
-- (void) setHasUuid:(BOOL) _value_ {
-  hasUuid_ = !!_value_;
+- (void) setHasUuid:(BOOL) value_ {
+  hasUuid_ = !!value_;
 }
 @synthesize uuid;
 - (BOOL) hasLSaveUserUuid {
   return !!hasLSaveUserUuid_;
 }
-- (void) setHasLSaveUserUuid:(BOOL) _value_ {
-  hasLSaveUserUuid_ = !!_value_;
+- (void) setHasLSaveUserUuid:(BOOL) value_ {
+  hasLSaveUserUuid_ = !!value_;
 }
 @synthesize lSaveUserUuid;
 - (BOOL) hasLShareUserUuid {
   return !!hasLShareUserUuid_;
 }
-- (void) setHasLShareUserUuid:(BOOL) _value_ {
-  hasLShareUserUuid_ = !!_value_;
+- (void) setHasLShareUserUuid:(BOOL) value_ {
+  hasLShareUserUuid_ = !!value_;
 }
 @synthesize lShareUserUuid;
 - (BOOL) hasLBigBlind {
   return !!hasLBigBlind_;
 }
-- (void) setHasLBigBlind:(BOOL) _value_ {
-  hasLBigBlind_ = !!_value_;
+- (void) setHasLBigBlind:(BOOL) value_ {
+  hasLBigBlind_ = !!value_;
 }
 @synthesize lBigBlind;
 - (BOOL) hasLSmallBlind {
   return !!hasLSmallBlind_;
 }
-- (void) setHasLSmallBlind:(BOOL) _value_ {
-  hasLSmallBlind_ = !!_value_;
+- (void) setHasLSmallBlind:(BOOL) value_ {
+  hasLSmallBlind_ = !!value_;
 }
 @synthesize lSmallBlind;
 - (BOOL) hasLWinStacks {
   return !!hasLWinStacks_;
 }
-- (void) setHasLWinStacks:(BOOL) _value_ {
-  hasLWinStacks_ = !!_value_;
+- (void) setHasLWinStacks:(BOOL) value_ {
+  hasLWinStacks_ = !!value_;
 }
 @synthesize lWinStacks;
 - (BOOL) hasStrRoomName {
   return !!hasStrRoomName_;
 }
-- (void) setHasStrRoomName:(BOOL) _value_ {
-  hasStrRoomName_ = !!_value_;
+- (void) setHasStrRoomName:(BOOL) value_ {
+  hasStrRoomName_ = !!value_;
 }
 @synthesize strRoomName;
 @synthesize vHandCardsArray;
@@ -4500,32 +4209,32 @@ static SCSaveFavoriteRsp* defaultSCSaveFavoriteRspInstance = nil;
 - (BOOL) hasLPokerProcessId {
   return !!hasLPokerProcessId_;
 }
-- (void) setHasLPokerProcessId:(BOOL) _value_ {
-  hasLPokerProcessId_ = !!_value_;
+- (void) setHasLPokerProcessId:(BOOL) value_ {
+  hasLPokerProcessId_ = !!value_;
 }
 @synthesize lPokerProcessId;
 - (BOOL) hasIAnte {
   return !!hasIAnte_;
 }
-- (void) setHasIAnte:(BOOL) _value_ {
-  hasIAnte_ = !!_value_;
+- (void) setHasIAnte:(BOOL) value_ {
+  hasIAnte_ = !!value_;
 }
 @synthesize iAnte;
 - (BOOL) hasELanguageType {
   return !!hasELanguageType_;
 }
-- (void) setHasELanguageType:(BOOL) _value_ {
-  hasELanguageType_ = !!_value_;
+- (void) setHasELanguageType:(BOOL) value_ {
+  hasELanguageType_ = !!value_;
 }
 @synthesize eLanguageType;
 - (BOOL) hasILanguageType {
   return !!hasILanguageType_;
 }
-- (void) setHasILanguageType:(BOOL) _value_ {
-  hasILanguageType_ = !!_value_;
+- (void) setHasILanguageType:(BOOL) value_ {
+  hasILanguageType_ = !!value_;
 }
 @synthesize iLanguageType;
-- (instancetype) init {
+- (id) init {
   if ((self = [super init])) {
     self.uuid = 0L;
     self.lSaveUserUuid = 0L;
@@ -4547,10 +4256,10 @@ static CSSaveFavoriteUrl* defaultCSSaveFavoriteUrlInstance = nil;
     defaultCSSaveFavoriteUrlInstance = [[CSSaveFavoriteUrl alloc] init];
   }
 }
-+ (instancetype) defaultInstance {
++ (CSSaveFavoriteUrl*) defaultInstance {
   return defaultCSSaveFavoriteUrlInstance;
 }
-- (instancetype) defaultInstance {
+- (CSSaveFavoriteUrl*) defaultInstance {
   return defaultCSSaveFavoriteUrlInstance;
 }
 - (PBArray *)vHandCards {
@@ -4745,54 +4454,12 @@ static CSSaveFavoriteUrl* defaultCSSaveFavoriteUrlInstance = nil;
     [output appendFormat:@"%@%@: %@\n", indent, @"iAnte", [NSNumber numberWithInteger:self.iAnte]];
   }
   if (self.hasELanguageType) {
-    [output appendFormat:@"%@%@: %@\n", indent, @"eLanguageType", NSStringFromLANGUAGE_TYPE(self.eLanguageType)];
+    [output appendFormat:@"%@%@: %d\n", indent, @"eLanguageType", self.eLanguageType];
   }
   if (self.hasILanguageType) {
     [output appendFormat:@"%@%@: %@\n", indent, @"iLanguageType", [NSNumber numberWithInteger:self.iLanguageType]];
   }
   [self.unknownFields writeDescriptionTo:output withIndent:indent];
-}
-- (void) storeInDictionary:(NSMutableDictionary *)dictionary {
-  if (self.hasUuid) {
-    [dictionary setObject: [NSNumber numberWithLongLong:self.uuid] forKey: @"uuid"];
-  }
-  if (self.hasLSaveUserUuid) {
-    [dictionary setObject: [NSNumber numberWithLongLong:self.lSaveUserUuid] forKey: @"lSaveUserUuid"];
-  }
-  if (self.hasLShareUserUuid) {
-    [dictionary setObject: [NSNumber numberWithLongLong:self.lShareUserUuid] forKey: @"lShareUserUuid"];
-  }
-  if (self.hasLBigBlind) {
-    [dictionary setObject: [NSNumber numberWithLongLong:self.lBigBlind] forKey: @"lBigBlind"];
-  }
-  if (self.hasLSmallBlind) {
-    [dictionary setObject: [NSNumber numberWithLongLong:self.lSmallBlind] forKey: @"lSmallBlind"];
-  }
-  if (self.hasLWinStacks) {
-    [dictionary setObject: [NSNumber numberWithLongLong:self.lWinStacks] forKey: @"lWinStacks"];
-  }
-  if (self.hasStrRoomName) {
-    [dictionary setObject: self.strRoomName forKey: @"strRoomName"];
-  }
-  NSMutableArray * vHandCardsArrayArray = [NSMutableArray new];
-  NSUInteger vHandCardsArrayCount=self.vHandCardsArray.count;
-  for(int i=0;i<vHandCardsArrayCount;i++){
-    [vHandCardsArrayArray addObject: @([self.vHandCardsArray int32AtIndex:i])];
-  }
-  [dictionary setObject: vHandCardsArrayArray forKey: @"vHandCards"];
-  if (self.hasLPokerProcessId) {
-    [dictionary setObject: [NSNumber numberWithLongLong:self.lPokerProcessId] forKey: @"lPokerProcessId"];
-  }
-  if (self.hasIAnte) {
-    [dictionary setObject: [NSNumber numberWithInteger:self.iAnte] forKey: @"iAnte"];
-  }
-  if (self.hasELanguageType) {
-    [dictionary setObject: @(self.eLanguageType) forKey: @"eLanguageType"];
-  }
-  if (self.hasILanguageType) {
-    [dictionary setObject: [NSNumber numberWithInteger:self.iLanguageType] forKey: @"iLanguageType"];
-  }
-  [self.unknownFields storeInDictionary:dictionary];
 }
 - (BOOL) isEqual:(id)other {
   if (other == self) {
@@ -4851,7 +4518,7 @@ static CSSaveFavoriteUrl* defaultCSSaveFavoriteUrlInstance = nil;
   if (self.hasStrRoomName) {
     hashCode = hashCode * 31 + [self.strRoomName hash];
   }
-  [self.vHandCardsArray enumerateObjectsUsingBlock:^(NSNumber *obj, NSUInteger idx, BOOL *stop) {
+  [self.vHandCardsArray enumerateObjectsUsingBlock:^(id obj, NSUInteger idx, BOOL *stop) {
     hashCode = hashCode * 31 + [obj longValue];
   }];
   if (self.hasLPokerProcessId) {
@@ -4872,26 +4539,26 @@ static CSSaveFavoriteUrl* defaultCSSaveFavoriteUrlInstance = nil;
 @end
 
 @interface CSSaveFavoriteUrlBuilder()
-@property (strong) CSSaveFavoriteUrl* resultCssaveFavoriteUrl;
+@property (strong) CSSaveFavoriteUrl* result;
 @end
 
 @implementation CSSaveFavoriteUrlBuilder
-@synthesize resultCssaveFavoriteUrl;
-- (instancetype) init {
+@synthesize result;
+- (id) init {
   if ((self = [super init])) {
-    self.resultCssaveFavoriteUrl = [[CSSaveFavoriteUrl alloc] init];
+    self.result = [[CSSaveFavoriteUrl alloc] init];
   }
   return self;
 }
 - (PBGeneratedMessage*) internalGetResult {
-  return resultCssaveFavoriteUrl;
+  return result;
 }
 - (CSSaveFavoriteUrlBuilder*) clear {
-  self.resultCssaveFavoriteUrl = [[CSSaveFavoriteUrl alloc] init];
+  self.result = [[CSSaveFavoriteUrl alloc] init];
   return self;
 }
 - (CSSaveFavoriteUrlBuilder*) clone {
-  return [CSSaveFavoriteUrl builderWithPrototype:resultCssaveFavoriteUrl];
+  return [CSSaveFavoriteUrl builderWithPrototype:result];
 }
 - (CSSaveFavoriteUrl*) defaultInstance {
   return [CSSaveFavoriteUrl defaultInstance];
@@ -4901,8 +4568,8 @@ static CSSaveFavoriteUrl* defaultCSSaveFavoriteUrlInstance = nil;
   return [self buildPartial];
 }
 - (CSSaveFavoriteUrl*) buildPartial {
-  CSSaveFavoriteUrl* returnMe = resultCssaveFavoriteUrl;
-  self.resultCssaveFavoriteUrl = nil;
+  CSSaveFavoriteUrl* returnMe = result;
+  self.result = nil;
   return returnMe;
 }
 - (CSSaveFavoriteUrlBuilder*) mergeFrom:(CSSaveFavoriteUrl*) other {
@@ -4931,10 +4598,10 @@ static CSSaveFavoriteUrl* defaultCSSaveFavoriteUrlInstance = nil;
     [self setStrRoomName:other.strRoomName];
   }
   if (other.vHandCardsArray.count > 0) {
-    if (resultCssaveFavoriteUrl.vHandCardsArray == nil) {
-      resultCssaveFavoriteUrl.vHandCardsArray = [other.vHandCardsArray copy];
+    if (result.vHandCardsArray == nil) {
+      result.vHandCardsArray = [other.vHandCardsArray copy];
     } else {
-      [resultCssaveFavoriteUrl.vHandCardsArray appendArray:other.vHandCardsArray];
+      [result.vHandCardsArray appendArray:other.vHandCardsArray];
     }
   }
   if (other.hasLPokerProcessId) {
@@ -5027,204 +4694,204 @@ static CSSaveFavoriteUrl* defaultCSSaveFavoriteUrlInstance = nil;
   }
 }
 - (BOOL) hasUuid {
-  return resultCssaveFavoriteUrl.hasUuid;
+  return result.hasUuid;
 }
 - (SInt64) uuid {
-  return resultCssaveFavoriteUrl.uuid;
+  return result.uuid;
 }
 - (CSSaveFavoriteUrlBuilder*) setUuid:(SInt64) value {
-  resultCssaveFavoriteUrl.hasUuid = YES;
-  resultCssaveFavoriteUrl.uuid = value;
+  result.hasUuid = YES;
+  result.uuid = value;
   return self;
 }
 - (CSSaveFavoriteUrlBuilder*) clearUuid {
-  resultCssaveFavoriteUrl.hasUuid = NO;
-  resultCssaveFavoriteUrl.uuid = 0L;
+  result.hasUuid = NO;
+  result.uuid = 0L;
   return self;
 }
 - (BOOL) hasLSaveUserUuid {
-  return resultCssaveFavoriteUrl.hasLSaveUserUuid;
+  return result.hasLSaveUserUuid;
 }
 - (SInt64) lSaveUserUuid {
-  return resultCssaveFavoriteUrl.lSaveUserUuid;
+  return result.lSaveUserUuid;
 }
 - (CSSaveFavoriteUrlBuilder*) setLSaveUserUuid:(SInt64) value {
-  resultCssaveFavoriteUrl.hasLSaveUserUuid = YES;
-  resultCssaveFavoriteUrl.lSaveUserUuid = value;
+  result.hasLSaveUserUuid = YES;
+  result.lSaveUserUuid = value;
   return self;
 }
 - (CSSaveFavoriteUrlBuilder*) clearLSaveUserUuid {
-  resultCssaveFavoriteUrl.hasLSaveUserUuid = NO;
-  resultCssaveFavoriteUrl.lSaveUserUuid = 0L;
+  result.hasLSaveUserUuid = NO;
+  result.lSaveUserUuid = 0L;
   return self;
 }
 - (BOOL) hasLShareUserUuid {
-  return resultCssaveFavoriteUrl.hasLShareUserUuid;
+  return result.hasLShareUserUuid;
 }
 - (SInt64) lShareUserUuid {
-  return resultCssaveFavoriteUrl.lShareUserUuid;
+  return result.lShareUserUuid;
 }
 - (CSSaveFavoriteUrlBuilder*) setLShareUserUuid:(SInt64) value {
-  resultCssaveFavoriteUrl.hasLShareUserUuid = YES;
-  resultCssaveFavoriteUrl.lShareUserUuid = value;
+  result.hasLShareUserUuid = YES;
+  result.lShareUserUuid = value;
   return self;
 }
 - (CSSaveFavoriteUrlBuilder*) clearLShareUserUuid {
-  resultCssaveFavoriteUrl.hasLShareUserUuid = NO;
-  resultCssaveFavoriteUrl.lShareUserUuid = 0L;
+  result.hasLShareUserUuid = NO;
+  result.lShareUserUuid = 0L;
   return self;
 }
 - (BOOL) hasLBigBlind {
-  return resultCssaveFavoriteUrl.hasLBigBlind;
+  return result.hasLBigBlind;
 }
 - (SInt64) lBigBlind {
-  return resultCssaveFavoriteUrl.lBigBlind;
+  return result.lBigBlind;
 }
 - (CSSaveFavoriteUrlBuilder*) setLBigBlind:(SInt64) value {
-  resultCssaveFavoriteUrl.hasLBigBlind = YES;
-  resultCssaveFavoriteUrl.lBigBlind = value;
+  result.hasLBigBlind = YES;
+  result.lBigBlind = value;
   return self;
 }
 - (CSSaveFavoriteUrlBuilder*) clearLBigBlind {
-  resultCssaveFavoriteUrl.hasLBigBlind = NO;
-  resultCssaveFavoriteUrl.lBigBlind = 0L;
+  result.hasLBigBlind = NO;
+  result.lBigBlind = 0L;
   return self;
 }
 - (BOOL) hasLSmallBlind {
-  return resultCssaveFavoriteUrl.hasLSmallBlind;
+  return result.hasLSmallBlind;
 }
 - (SInt64) lSmallBlind {
-  return resultCssaveFavoriteUrl.lSmallBlind;
+  return result.lSmallBlind;
 }
 - (CSSaveFavoriteUrlBuilder*) setLSmallBlind:(SInt64) value {
-  resultCssaveFavoriteUrl.hasLSmallBlind = YES;
-  resultCssaveFavoriteUrl.lSmallBlind = value;
+  result.hasLSmallBlind = YES;
+  result.lSmallBlind = value;
   return self;
 }
 - (CSSaveFavoriteUrlBuilder*) clearLSmallBlind {
-  resultCssaveFavoriteUrl.hasLSmallBlind = NO;
-  resultCssaveFavoriteUrl.lSmallBlind = 0L;
+  result.hasLSmallBlind = NO;
+  result.lSmallBlind = 0L;
   return self;
 }
 - (BOOL) hasLWinStacks {
-  return resultCssaveFavoriteUrl.hasLWinStacks;
+  return result.hasLWinStacks;
 }
 - (SInt64) lWinStacks {
-  return resultCssaveFavoriteUrl.lWinStacks;
+  return result.lWinStacks;
 }
 - (CSSaveFavoriteUrlBuilder*) setLWinStacks:(SInt64) value {
-  resultCssaveFavoriteUrl.hasLWinStacks = YES;
-  resultCssaveFavoriteUrl.lWinStacks = value;
+  result.hasLWinStacks = YES;
+  result.lWinStacks = value;
   return self;
 }
 - (CSSaveFavoriteUrlBuilder*) clearLWinStacks {
-  resultCssaveFavoriteUrl.hasLWinStacks = NO;
-  resultCssaveFavoriteUrl.lWinStacks = 0L;
+  result.hasLWinStacks = NO;
+  result.lWinStacks = 0L;
   return self;
 }
 - (BOOL) hasStrRoomName {
-  return resultCssaveFavoriteUrl.hasStrRoomName;
+  return result.hasStrRoomName;
 }
 - (NSString*) strRoomName {
-  return resultCssaveFavoriteUrl.strRoomName;
+  return result.strRoomName;
 }
 - (CSSaveFavoriteUrlBuilder*) setStrRoomName:(NSString*) value {
-  resultCssaveFavoriteUrl.hasStrRoomName = YES;
-  resultCssaveFavoriteUrl.strRoomName = value;
+  result.hasStrRoomName = YES;
+  result.strRoomName = value;
   return self;
 }
 - (CSSaveFavoriteUrlBuilder*) clearStrRoomName {
-  resultCssaveFavoriteUrl.hasStrRoomName = NO;
-  resultCssaveFavoriteUrl.strRoomName = @"";
+  result.hasStrRoomName = NO;
+  result.strRoomName = @"";
   return self;
 }
 - (PBAppendableArray *)vHandCards {
-  return resultCssaveFavoriteUrl.vHandCardsArray;
+  return result.vHandCardsArray;
 }
 - (SInt32)vHandCardsAtIndex:(NSUInteger)index {
-  return [resultCssaveFavoriteUrl vHandCardsAtIndex:index];
+  return [result vHandCardsAtIndex:index];
 }
 - (CSSaveFavoriteUrlBuilder *)addVHandCards:(SInt32)value {
-  if (resultCssaveFavoriteUrl.vHandCardsArray == nil) {
-    resultCssaveFavoriteUrl.vHandCardsArray = [PBAppendableArray arrayWithValueType:PBArrayValueTypeInt32];
+  if (result.vHandCardsArray == nil) {
+    result.vHandCardsArray = [PBAppendableArray arrayWithValueType:PBArrayValueTypeInt32];
   }
-  [resultCssaveFavoriteUrl.vHandCardsArray addInt32:value];
+  [result.vHandCardsArray addInt32:value];
   return self;
 }
 - (CSSaveFavoriteUrlBuilder *)setVHandCardsArray:(NSArray *)array {
-  resultCssaveFavoriteUrl.vHandCardsArray = [PBAppendableArray arrayWithArray:array valueType:PBArrayValueTypeInt32];
+  result.vHandCardsArray = [PBAppendableArray arrayWithArray:array valueType:PBArrayValueTypeInt32];
   return self;
 }
 - (CSSaveFavoriteUrlBuilder *)setVHandCardsValues:(const SInt32 *)values count:(NSUInteger)count {
-  resultCssaveFavoriteUrl.vHandCardsArray = [PBAppendableArray arrayWithValues:values count:count valueType:PBArrayValueTypeInt32];
+  result.vHandCardsArray = [PBAppendableArray arrayWithValues:values count:count valueType:PBArrayValueTypeInt32];
   return self;
 }
 - (CSSaveFavoriteUrlBuilder *)clearVHandCards {
-  resultCssaveFavoriteUrl.vHandCardsArray = nil;
+  result.vHandCardsArray = nil;
   return self;
 }
 - (BOOL) hasLPokerProcessId {
-  return resultCssaveFavoriteUrl.hasLPokerProcessId;
+  return result.hasLPokerProcessId;
 }
 - (SInt64) lPokerProcessId {
-  return resultCssaveFavoriteUrl.lPokerProcessId;
+  return result.lPokerProcessId;
 }
 - (CSSaveFavoriteUrlBuilder*) setLPokerProcessId:(SInt64) value {
-  resultCssaveFavoriteUrl.hasLPokerProcessId = YES;
-  resultCssaveFavoriteUrl.lPokerProcessId = value;
+  result.hasLPokerProcessId = YES;
+  result.lPokerProcessId = value;
   return self;
 }
 - (CSSaveFavoriteUrlBuilder*) clearLPokerProcessId {
-  resultCssaveFavoriteUrl.hasLPokerProcessId = NO;
-  resultCssaveFavoriteUrl.lPokerProcessId = 0L;
+  result.hasLPokerProcessId = NO;
+  result.lPokerProcessId = 0L;
   return self;
 }
 - (BOOL) hasIAnte {
-  return resultCssaveFavoriteUrl.hasIAnte;
+  return result.hasIAnte;
 }
 - (SInt32) iAnte {
-  return resultCssaveFavoriteUrl.iAnte;
+  return result.iAnte;
 }
 - (CSSaveFavoriteUrlBuilder*) setIAnte:(SInt32) value {
-  resultCssaveFavoriteUrl.hasIAnte = YES;
-  resultCssaveFavoriteUrl.iAnte = value;
+  result.hasIAnte = YES;
+  result.iAnte = value;
   return self;
 }
 - (CSSaveFavoriteUrlBuilder*) clearIAnte {
-  resultCssaveFavoriteUrl.hasIAnte = NO;
-  resultCssaveFavoriteUrl.iAnte = 0;
+  result.hasIAnte = NO;
+  result.iAnte = 0;
   return self;
 }
 - (BOOL) hasELanguageType {
-  return resultCssaveFavoriteUrl.hasELanguageType;
+  return result.hasELanguageType;
 }
 - (LANGUAGE_TYPE) eLanguageType {
-  return resultCssaveFavoriteUrl.eLanguageType;
+  return result.eLanguageType;
 }
 - (CSSaveFavoriteUrlBuilder*) setELanguageType:(LANGUAGE_TYPE) value {
-  resultCssaveFavoriteUrl.hasELanguageType = YES;
-  resultCssaveFavoriteUrl.eLanguageType = value;
+  result.hasELanguageType = YES;
+  result.eLanguageType = value;
   return self;
 }
 - (CSSaveFavoriteUrlBuilder*) clearELanguageType {
-  resultCssaveFavoriteUrl.hasELanguageType = NO;
-  resultCssaveFavoriteUrl.eLanguageType = LANGUAGE_TYPELanguageTypeSimplifiedChinese;
+  result.hasELanguageType = NO;
+  result.eLanguageType = LANGUAGE_TYPELanguageTypeSimplifiedChinese;
   return self;
 }
 - (BOOL) hasILanguageType {
-  return resultCssaveFavoriteUrl.hasILanguageType;
+  return result.hasILanguageType;
 }
 - (SInt32) iLanguageType {
-  return resultCssaveFavoriteUrl.iLanguageType;
+  return result.iLanguageType;
 }
 - (CSSaveFavoriteUrlBuilder*) setILanguageType:(SInt32) value {
-  resultCssaveFavoriteUrl.hasILanguageType = YES;
-  resultCssaveFavoriteUrl.iLanguageType = value;
+  result.hasILanguageType = YES;
+  result.iLanguageType = value;
   return self;
 }
 - (CSSaveFavoriteUrlBuilder*) clearILanguageType {
-  resultCssaveFavoriteUrl.hasILanguageType = NO;
-  resultCssaveFavoriteUrl.iLanguageType = 0;
+  result.hasILanguageType = NO;
+  result.iLanguageType = 0;
   return self;
 }
 @end
@@ -5239,18 +4906,18 @@ static CSSaveFavoriteUrl* defaultCSSaveFavoriteUrlInstance = nil;
 - (BOOL) hasEErrCode {
   return !!hasEErrCode_;
 }
-- (void) setHasEErrCode:(BOOL) _value_ {
-  hasEErrCode_ = !!_value_;
+- (void) setHasEErrCode:(BOOL) value_ {
+  hasEErrCode_ = !!value_;
 }
 @synthesize eErrCode;
 - (BOOL) hasStPokerProcessBaseInfo {
   return !!hasStPokerProcessBaseInfo_;
 }
-- (void) setHasStPokerProcessBaseInfo:(BOOL) _value_ {
-  hasStPokerProcessBaseInfo_ = !!_value_;
+- (void) setHasStPokerProcessBaseInfo:(BOOL) value_ {
+  hasStPokerProcessBaseInfo_ = !!value_;
 }
 @synthesize stPokerProcessBaseInfo;
-- (instancetype) init {
+- (id) init {
   if ((self = [super init])) {
     self.eErrCode = ERROR_CODE_TYPEErrorCodeTypeSuccess;
     self.stPokerProcessBaseInfo = [PokerProcessInfo defaultInstance];
@@ -5263,10 +4930,10 @@ static SCSaveFavoriteUrlRsp* defaultSCSaveFavoriteUrlRspInstance = nil;
     defaultSCSaveFavoriteUrlRspInstance = [[SCSaveFavoriteUrlRsp alloc] init];
   }
 }
-+ (instancetype) defaultInstance {
++ (SCSaveFavoriteUrlRsp*) defaultInstance {
   return defaultSCSaveFavoriteUrlRspInstance;
 }
-- (instancetype) defaultInstance {
+- (SCSaveFavoriteUrlRsp*) defaultInstance {
   return defaultSCSaveFavoriteUrlRspInstance;
 }
 - (BOOL) isInitialized {
@@ -5338,7 +5005,7 @@ static SCSaveFavoriteUrlRsp* defaultSCSaveFavoriteUrlRspInstance = nil;
 }
 - (void) writeDescriptionTo:(NSMutableString*) output withIndent:(NSString*) indent {
   if (self.hasEErrCode) {
-    [output appendFormat:@"%@%@: %@\n", indent, @"eErrCode", NSStringFromERROR_CODE_TYPE(self.eErrCode)];
+    [output appendFormat:@"%@%@: %d\n", indent, @"eErrCode", self.eErrCode];
   }
   if (self.hasStPokerProcessBaseInfo) {
     [output appendFormat:@"%@%@ {\n", indent, @"stPokerProcessBaseInfo"];
@@ -5347,17 +5014,6 @@ static SCSaveFavoriteUrlRsp* defaultSCSaveFavoriteUrlRspInstance = nil;
     [output appendFormat:@"%@}\n", indent];
   }
   [self.unknownFields writeDescriptionTo:output withIndent:indent];
-}
-- (void) storeInDictionary:(NSMutableDictionary *)dictionary {
-  if (self.hasEErrCode) {
-    [dictionary setObject: @(self.eErrCode) forKey: @"eErrCode"];
-  }
-  if (self.hasStPokerProcessBaseInfo) {
-   NSMutableDictionary *messageDictionary = [NSMutableDictionary dictionary]; 
-   [self.stPokerProcessBaseInfo storeInDictionary:messageDictionary];
-   [dictionary setObject:[NSDictionary dictionaryWithDictionary:messageDictionary] forKey:@"stPokerProcessBaseInfo"];
-  }
-  [self.unknownFields storeInDictionary:dictionary];
 }
 - (BOOL) isEqual:(id)other {
   if (other == self) {
@@ -5388,26 +5044,26 @@ static SCSaveFavoriteUrlRsp* defaultSCSaveFavoriteUrlRspInstance = nil;
 @end
 
 @interface SCSaveFavoriteUrlRspBuilder()
-@property (strong) SCSaveFavoriteUrlRsp* resultScsaveFavoriteUrlRsp;
+@property (strong) SCSaveFavoriteUrlRsp* result;
 @end
 
 @implementation SCSaveFavoriteUrlRspBuilder
-@synthesize resultScsaveFavoriteUrlRsp;
-- (instancetype) init {
+@synthesize result;
+- (id) init {
   if ((self = [super init])) {
-    self.resultScsaveFavoriteUrlRsp = [[SCSaveFavoriteUrlRsp alloc] init];
+    self.result = [[SCSaveFavoriteUrlRsp alloc] init];
   }
   return self;
 }
 - (PBGeneratedMessage*) internalGetResult {
-  return resultScsaveFavoriteUrlRsp;
+  return result;
 }
 - (SCSaveFavoriteUrlRspBuilder*) clear {
-  self.resultScsaveFavoriteUrlRsp = [[SCSaveFavoriteUrlRsp alloc] init];
+  self.result = [[SCSaveFavoriteUrlRsp alloc] init];
   return self;
 }
 - (SCSaveFavoriteUrlRspBuilder*) clone {
-  return [SCSaveFavoriteUrlRsp builderWithPrototype:resultScsaveFavoriteUrlRsp];
+  return [SCSaveFavoriteUrlRsp builderWithPrototype:result];
 }
 - (SCSaveFavoriteUrlRsp*) defaultInstance {
   return [SCSaveFavoriteUrlRsp defaultInstance];
@@ -5417,8 +5073,8 @@ static SCSaveFavoriteUrlRsp* defaultSCSaveFavoriteUrlRspInstance = nil;
   return [self buildPartial];
 }
 - (SCSaveFavoriteUrlRsp*) buildPartial {
-  SCSaveFavoriteUrlRsp* returnMe = resultScsaveFavoriteUrlRsp;
-  self.resultScsaveFavoriteUrlRsp = nil;
+  SCSaveFavoriteUrlRsp* returnMe = result;
+  self.result = nil;
   return returnMe;
 }
 - (SCSaveFavoriteUrlRspBuilder*) mergeFrom:(SCSaveFavoriteUrlRsp*) other {
@@ -5474,49 +5130,49 @@ static SCSaveFavoriteUrlRsp* defaultSCSaveFavoriteUrlRspInstance = nil;
   }
 }
 - (BOOL) hasEErrCode {
-  return resultScsaveFavoriteUrlRsp.hasEErrCode;
+  return result.hasEErrCode;
 }
 - (ERROR_CODE_TYPE) eErrCode {
-  return resultScsaveFavoriteUrlRsp.eErrCode;
+  return result.eErrCode;
 }
 - (SCSaveFavoriteUrlRspBuilder*) setEErrCode:(ERROR_CODE_TYPE) value {
-  resultScsaveFavoriteUrlRsp.hasEErrCode = YES;
-  resultScsaveFavoriteUrlRsp.eErrCode = value;
+  result.hasEErrCode = YES;
+  result.eErrCode = value;
   return self;
 }
 - (SCSaveFavoriteUrlRspBuilder*) clearEErrCode {
-  resultScsaveFavoriteUrlRsp.hasEErrCode = NO;
-  resultScsaveFavoriteUrlRsp.eErrCode = ERROR_CODE_TYPEErrorCodeTypeSuccess;
+  result.hasEErrCode = NO;
+  result.eErrCode = ERROR_CODE_TYPEErrorCodeTypeSuccess;
   return self;
 }
 - (BOOL) hasStPokerProcessBaseInfo {
-  return resultScsaveFavoriteUrlRsp.hasStPokerProcessBaseInfo;
+  return result.hasStPokerProcessBaseInfo;
 }
 - (PokerProcessInfo*) stPokerProcessBaseInfo {
-  return resultScsaveFavoriteUrlRsp.stPokerProcessBaseInfo;
+  return result.stPokerProcessBaseInfo;
 }
 - (SCSaveFavoriteUrlRspBuilder*) setStPokerProcessBaseInfo:(PokerProcessInfo*) value {
-  resultScsaveFavoriteUrlRsp.hasStPokerProcessBaseInfo = YES;
-  resultScsaveFavoriteUrlRsp.stPokerProcessBaseInfo = value;
+  result.hasStPokerProcessBaseInfo = YES;
+  result.stPokerProcessBaseInfo = value;
   return self;
 }
 - (SCSaveFavoriteUrlRspBuilder*) setStPokerProcessBaseInfoBuilder:(PokerProcessInfoBuilder*) builderForValue {
   return [self setStPokerProcessBaseInfo:[builderForValue build]];
 }
 - (SCSaveFavoriteUrlRspBuilder*) mergeStPokerProcessBaseInfo:(PokerProcessInfo*) value {
-  if (resultScsaveFavoriteUrlRsp.hasStPokerProcessBaseInfo &&
-      resultScsaveFavoriteUrlRsp.stPokerProcessBaseInfo != [PokerProcessInfo defaultInstance]) {
-    resultScsaveFavoriteUrlRsp.stPokerProcessBaseInfo =
-      [[[PokerProcessInfo builderWithPrototype:resultScsaveFavoriteUrlRsp.stPokerProcessBaseInfo] mergeFrom:value] buildPartial];
+  if (result.hasStPokerProcessBaseInfo &&
+      result.stPokerProcessBaseInfo != [PokerProcessInfo defaultInstance]) {
+    result.stPokerProcessBaseInfo =
+      [[[PokerProcessInfo builderWithPrototype:result.stPokerProcessBaseInfo] mergeFrom:value] buildPartial];
   } else {
-    resultScsaveFavoriteUrlRsp.stPokerProcessBaseInfo = value;
+    result.stPokerProcessBaseInfo = value;
   }
-  resultScsaveFavoriteUrlRsp.hasStPokerProcessBaseInfo = YES;
+  result.hasStPokerProcessBaseInfo = YES;
   return self;
 }
 - (SCSaveFavoriteUrlRspBuilder*) clearStPokerProcessBaseInfo {
-  resultScsaveFavoriteUrlRsp.hasStPokerProcessBaseInfo = NO;
-  resultScsaveFavoriteUrlRsp.stPokerProcessBaseInfo = [PokerProcessInfo defaultInstance];
+  result.hasStPokerProcessBaseInfo = NO;
+  result.stPokerProcessBaseInfo = [PokerProcessInfo defaultInstance];
   return self;
 }
 @end
@@ -5530,11 +5186,11 @@ static SCSaveFavoriteUrlRsp* defaultSCSaveFavoriteUrlRspInstance = nil;
 - (BOOL) hasUuid {
   return !!hasUuid_;
 }
-- (void) setHasUuid:(BOOL) _value_ {
-  hasUuid_ = !!_value_;
+- (void) setHasUuid:(BOOL) value_ {
+  hasUuid_ = !!value_;
 }
 @synthesize uuid;
-- (instancetype) init {
+- (id) init {
   if ((self = [super init])) {
     self.uuid = 0L;
   }
@@ -5546,10 +5202,10 @@ static CSGetFavoriteList* defaultCSGetFavoriteListInstance = nil;
     defaultCSGetFavoriteListInstance = [[CSGetFavoriteList alloc] init];
   }
 }
-+ (instancetype) defaultInstance {
++ (CSGetFavoriteList*) defaultInstance {
   return defaultCSGetFavoriteListInstance;
 }
-- (instancetype) defaultInstance {
+- (CSGetFavoriteList*) defaultInstance {
   return defaultCSGetFavoriteListInstance;
 }
 - (BOOL) isInitialized {
@@ -5614,12 +5270,6 @@ static CSGetFavoriteList* defaultCSGetFavoriteListInstance = nil;
   }
   [self.unknownFields writeDescriptionTo:output withIndent:indent];
 }
-- (void) storeInDictionary:(NSMutableDictionary *)dictionary {
-  if (self.hasUuid) {
-    [dictionary setObject: [NSNumber numberWithLongLong:self.uuid] forKey: @"uuid"];
-  }
-  [self.unknownFields storeInDictionary:dictionary];
-}
 - (BOOL) isEqual:(id)other {
   if (other == self) {
     return YES;
@@ -5644,26 +5294,26 @@ static CSGetFavoriteList* defaultCSGetFavoriteListInstance = nil;
 @end
 
 @interface CSGetFavoriteListBuilder()
-@property (strong) CSGetFavoriteList* resultCsgetFavoriteList;
+@property (strong) CSGetFavoriteList* result;
 @end
 
 @implementation CSGetFavoriteListBuilder
-@synthesize resultCsgetFavoriteList;
-- (instancetype) init {
+@synthesize result;
+- (id) init {
   if ((self = [super init])) {
-    self.resultCsgetFavoriteList = [[CSGetFavoriteList alloc] init];
+    self.result = [[CSGetFavoriteList alloc] init];
   }
   return self;
 }
 - (PBGeneratedMessage*) internalGetResult {
-  return resultCsgetFavoriteList;
+  return result;
 }
 - (CSGetFavoriteListBuilder*) clear {
-  self.resultCsgetFavoriteList = [[CSGetFavoriteList alloc] init];
+  self.result = [[CSGetFavoriteList alloc] init];
   return self;
 }
 - (CSGetFavoriteListBuilder*) clone {
-  return [CSGetFavoriteList builderWithPrototype:resultCsgetFavoriteList];
+  return [CSGetFavoriteList builderWithPrototype:result];
 }
 - (CSGetFavoriteList*) defaultInstance {
   return [CSGetFavoriteList defaultInstance];
@@ -5673,8 +5323,8 @@ static CSGetFavoriteList* defaultCSGetFavoriteListInstance = nil;
   return [self buildPartial];
 }
 - (CSGetFavoriteList*) buildPartial {
-  CSGetFavoriteList* returnMe = resultCsgetFavoriteList;
-  self.resultCsgetFavoriteList = nil;
+  CSGetFavoriteList* returnMe = result;
+  self.result = nil;
   return returnMe;
 }
 - (CSGetFavoriteListBuilder*) mergeFrom:(CSGetFavoriteList*) other {
@@ -5713,26 +5363,26 @@ static CSGetFavoriteList* defaultCSGetFavoriteListInstance = nil;
   }
 }
 - (BOOL) hasUuid {
-  return resultCsgetFavoriteList.hasUuid;
+  return result.hasUuid;
 }
 - (SInt64) uuid {
-  return resultCsgetFavoriteList.uuid;
+  return result.uuid;
 }
 - (CSGetFavoriteListBuilder*) setUuid:(SInt64) value {
-  resultCsgetFavoriteList.hasUuid = YES;
-  resultCsgetFavoriteList.uuid = value;
+  result.hasUuid = YES;
+  result.uuid = value;
   return self;
 }
 - (CSGetFavoriteListBuilder*) clearUuid {
-  resultCsgetFavoriteList.hasUuid = NO;
-  resultCsgetFavoriteList.uuid = 0L;
+  result.hasUuid = NO;
+  result.uuid = 0L;
   return self;
 }
 @end
 
 @interface SCGetFavoriteListRsp ()
 @property ERROR_CODE_TYPE eErrCode;
-@property (strong) NSMutableArray<PokerProcessInfo*> * vPokerProcessBaseInfoArray;
+@property (strong) NSMutableArray * vPokerProcessBaseInfoArray;
 @end
 
 @implementation SCGetFavoriteListRsp
@@ -5740,13 +5390,13 @@ static CSGetFavoriteList* defaultCSGetFavoriteListInstance = nil;
 - (BOOL) hasEErrCode {
   return !!hasEErrCode_;
 }
-- (void) setHasEErrCode:(BOOL) _value_ {
-  hasEErrCode_ = !!_value_;
+- (void) setHasEErrCode:(BOOL) value_ {
+  hasEErrCode_ = !!value_;
 }
 @synthesize eErrCode;
 @synthesize vPokerProcessBaseInfoArray;
 @dynamic vPokerProcessBaseInfo;
-- (instancetype) init {
+- (id) init {
   if ((self = [super init])) {
     self.eErrCode = ERROR_CODE_TYPEErrorCodeTypeSuccess;
   }
@@ -5758,13 +5408,13 @@ static SCGetFavoriteListRsp* defaultSCGetFavoriteListRspInstance = nil;
     defaultSCGetFavoriteListRspInstance = [[SCGetFavoriteListRsp alloc] init];
   }
 }
-+ (instancetype) defaultInstance {
++ (SCGetFavoriteListRsp*) defaultInstance {
   return defaultSCGetFavoriteListRspInstance;
 }
-- (instancetype) defaultInstance {
+- (SCGetFavoriteListRsp*) defaultInstance {
   return defaultSCGetFavoriteListRspInstance;
 }
-- (NSArray<PokerProcessInfo*> *)vPokerProcessBaseInfo {
+- (NSArray *)vPokerProcessBaseInfo {
   return vPokerProcessBaseInfoArray;
 }
 - (PokerProcessInfo*)vPokerProcessBaseInfoAtIndex:(NSUInteger)index {
@@ -5842,7 +5492,7 @@ static SCGetFavoriteListRsp* defaultSCGetFavoriteListRspInstance = nil;
 }
 - (void) writeDescriptionTo:(NSMutableString*) output withIndent:(NSString*) indent {
   if (self.hasEErrCode) {
-    [output appendFormat:@"%@%@: %@\n", indent, @"eErrCode", NSStringFromERROR_CODE_TYPE(self.eErrCode)];
+    [output appendFormat:@"%@%@: %d\n", indent, @"eErrCode", self.eErrCode];
   }
   [self.vPokerProcessBaseInfoArray enumerateObjectsUsingBlock:^(PokerProcessInfo *element, NSUInteger idx, BOOL *stop) {
     [output appendFormat:@"%@%@ {\n", indent, @"vPokerProcessBaseInfo"];
@@ -5851,17 +5501,6 @@ static SCGetFavoriteListRsp* defaultSCGetFavoriteListRspInstance = nil;
     [output appendFormat:@"%@}\n", indent];
   }];
   [self.unknownFields writeDescriptionTo:output withIndent:indent];
-}
-- (void) storeInDictionary:(NSMutableDictionary *)dictionary {
-  if (self.hasEErrCode) {
-    [dictionary setObject: @(self.eErrCode) forKey: @"eErrCode"];
-  }
-  for (PokerProcessInfo* element in self.vPokerProcessBaseInfoArray) {
-    NSMutableDictionary *elementDictionary = [NSMutableDictionary dictionary];
-    [element storeInDictionary:elementDictionary];
-    [dictionary setObject:[NSDictionary dictionaryWithDictionary:elementDictionary] forKey:@"vPokerProcessBaseInfo"];
-  }
-  [self.unknownFields storeInDictionary:dictionary];
 }
 - (BOOL) isEqual:(id)other {
   if (other == self) {
@@ -5891,26 +5530,26 @@ static SCGetFavoriteListRsp* defaultSCGetFavoriteListRspInstance = nil;
 @end
 
 @interface SCGetFavoriteListRspBuilder()
-@property (strong) SCGetFavoriteListRsp* resultScgetFavoriteListRsp;
+@property (strong) SCGetFavoriteListRsp* result;
 @end
 
 @implementation SCGetFavoriteListRspBuilder
-@synthesize resultScgetFavoriteListRsp;
-- (instancetype) init {
+@synthesize result;
+- (id) init {
   if ((self = [super init])) {
-    self.resultScgetFavoriteListRsp = [[SCGetFavoriteListRsp alloc] init];
+    self.result = [[SCGetFavoriteListRsp alloc] init];
   }
   return self;
 }
 - (PBGeneratedMessage*) internalGetResult {
-  return resultScgetFavoriteListRsp;
+  return result;
 }
 - (SCGetFavoriteListRspBuilder*) clear {
-  self.resultScgetFavoriteListRsp = [[SCGetFavoriteListRsp alloc] init];
+  self.result = [[SCGetFavoriteListRsp alloc] init];
   return self;
 }
 - (SCGetFavoriteListRspBuilder*) clone {
-  return [SCGetFavoriteListRsp builderWithPrototype:resultScgetFavoriteListRsp];
+  return [SCGetFavoriteListRsp builderWithPrototype:result];
 }
 - (SCGetFavoriteListRsp*) defaultInstance {
   return [SCGetFavoriteListRsp defaultInstance];
@@ -5920,8 +5559,8 @@ static SCGetFavoriteListRsp* defaultSCGetFavoriteListRspInstance = nil;
   return [self buildPartial];
 }
 - (SCGetFavoriteListRsp*) buildPartial {
-  SCGetFavoriteListRsp* returnMe = resultScgetFavoriteListRsp;
-  self.resultScgetFavoriteListRsp = nil;
+  SCGetFavoriteListRsp* returnMe = result;
+  self.result = nil;
   return returnMe;
 }
 - (SCGetFavoriteListRspBuilder*) mergeFrom:(SCGetFavoriteListRsp*) other {
@@ -5932,10 +5571,10 @@ static SCGetFavoriteListRsp* defaultSCGetFavoriteListRspInstance = nil;
     [self setEErrCode:other.eErrCode];
   }
   if (other.vPokerProcessBaseInfoArray.count > 0) {
-    if (resultScgetFavoriteListRsp.vPokerProcessBaseInfoArray == nil) {
-      resultScgetFavoriteListRsp.vPokerProcessBaseInfoArray = [[NSMutableArray alloc] initWithArray:other.vPokerProcessBaseInfoArray];
+    if (result.vPokerProcessBaseInfoArray == nil) {
+      result.vPokerProcessBaseInfoArray = [[NSMutableArray alloc] initWithArray:other.vPokerProcessBaseInfoArray];
     } else {
-      [resultScgetFavoriteListRsp.vPokerProcessBaseInfoArray addObjectsFromArray:other.vPokerProcessBaseInfoArray];
+      [result.vPokerProcessBaseInfoArray addObjectsFromArray:other.vPokerProcessBaseInfoArray];
     }
   }
   [self mergeUnknownFields:other.unknownFields];
@@ -5978,40 +5617,40 @@ static SCGetFavoriteListRsp* defaultSCGetFavoriteListRspInstance = nil;
   }
 }
 - (BOOL) hasEErrCode {
-  return resultScgetFavoriteListRsp.hasEErrCode;
+  return result.hasEErrCode;
 }
 - (ERROR_CODE_TYPE) eErrCode {
-  return resultScgetFavoriteListRsp.eErrCode;
+  return result.eErrCode;
 }
 - (SCGetFavoriteListRspBuilder*) setEErrCode:(ERROR_CODE_TYPE) value {
-  resultScgetFavoriteListRsp.hasEErrCode = YES;
-  resultScgetFavoriteListRsp.eErrCode = value;
+  result.hasEErrCode = YES;
+  result.eErrCode = value;
   return self;
 }
 - (SCGetFavoriteListRspBuilder*) clearEErrCode {
-  resultScgetFavoriteListRsp.hasEErrCode = NO;
-  resultScgetFavoriteListRsp.eErrCode = ERROR_CODE_TYPEErrorCodeTypeSuccess;
+  result.hasEErrCode = NO;
+  result.eErrCode = ERROR_CODE_TYPEErrorCodeTypeSuccess;
   return self;
 }
-- (NSMutableArray<PokerProcessInfo*> *)vPokerProcessBaseInfo {
-  return resultScgetFavoriteListRsp.vPokerProcessBaseInfoArray;
+- (NSMutableArray *)vPokerProcessBaseInfo {
+  return result.vPokerProcessBaseInfoArray;
 }
 - (PokerProcessInfo*)vPokerProcessBaseInfoAtIndex:(NSUInteger)index {
-  return [resultScgetFavoriteListRsp vPokerProcessBaseInfoAtIndex:index];
+  return [result vPokerProcessBaseInfoAtIndex:index];
 }
 - (SCGetFavoriteListRspBuilder *)addVPokerProcessBaseInfo:(PokerProcessInfo*)value {
-  if (resultScgetFavoriteListRsp.vPokerProcessBaseInfoArray == nil) {
-    resultScgetFavoriteListRsp.vPokerProcessBaseInfoArray = [[NSMutableArray alloc]init];
+  if (result.vPokerProcessBaseInfoArray == nil) {
+    result.vPokerProcessBaseInfoArray = [[NSMutableArray alloc]init];
   }
-  [resultScgetFavoriteListRsp.vPokerProcessBaseInfoArray addObject:value];
+  [result.vPokerProcessBaseInfoArray addObject:value];
   return self;
 }
-- (SCGetFavoriteListRspBuilder *)setVPokerProcessBaseInfoArray:(NSArray<PokerProcessInfo*> *)array {
-  resultScgetFavoriteListRsp.vPokerProcessBaseInfoArray = [[NSMutableArray alloc]initWithArray:array];
+- (SCGetFavoriteListRspBuilder *)setVPokerProcessBaseInfoArray:(NSArray *)array {
+  result.vPokerProcessBaseInfoArray = [[NSMutableArray alloc]initWithArray:array];
   return self;
 }
 - (SCGetFavoriteListRspBuilder *)clearVPokerProcessBaseInfo {
-  resultScgetFavoriteListRsp.vPokerProcessBaseInfoArray = nil;
+  result.vPokerProcessBaseInfoArray = nil;
   return self;
 }
 @end
@@ -6026,18 +5665,18 @@ static SCGetFavoriteListRsp* defaultSCGetFavoriteListRspInstance = nil;
 - (BOOL) hasUuid {
   return !!hasUuid_;
 }
-- (void) setHasUuid:(BOOL) _value_ {
-  hasUuid_ = !!_value_;
+- (void) setHasUuid:(BOOL) value_ {
+  hasUuid_ = !!value_;
 }
 @synthesize uuid;
 - (BOOL) hasPokerprocessid {
   return !!hasPokerprocessid_;
 }
-- (void) setHasPokerprocessid:(BOOL) _value_ {
-  hasPokerprocessid_ = !!_value_;
+- (void) setHasPokerprocessid:(BOOL) value_ {
+  hasPokerprocessid_ = !!value_;
 }
 @synthesize pokerprocessid;
-- (instancetype) init {
+- (id) init {
   if ((self = [super init])) {
     self.uuid = 0L;
     self.pokerprocessid = 0L;
@@ -6050,10 +5689,10 @@ static CSRemoveFavorite* defaultCSRemoveFavoriteInstance = nil;
     defaultCSRemoveFavoriteInstance = [[CSRemoveFavorite alloc] init];
   }
 }
-+ (instancetype) defaultInstance {
++ (CSRemoveFavorite*) defaultInstance {
   return defaultCSRemoveFavoriteInstance;
 }
-- (instancetype) defaultInstance {
+- (CSRemoveFavorite*) defaultInstance {
   return defaultCSRemoveFavoriteInstance;
 }
 - (BOOL) isInitialized {
@@ -6130,15 +5769,6 @@ static CSRemoveFavorite* defaultCSRemoveFavoriteInstance = nil;
   }
   [self.unknownFields writeDescriptionTo:output withIndent:indent];
 }
-- (void) storeInDictionary:(NSMutableDictionary *)dictionary {
-  if (self.hasUuid) {
-    [dictionary setObject: [NSNumber numberWithLongLong:self.uuid] forKey: @"uuid"];
-  }
-  if (self.hasPokerprocessid) {
-    [dictionary setObject: [NSNumber numberWithLongLong:self.pokerprocessid] forKey: @"pokerprocessid"];
-  }
-  [self.unknownFields storeInDictionary:dictionary];
-}
 - (BOOL) isEqual:(id)other {
   if (other == self) {
     return YES;
@@ -6168,26 +5798,26 @@ static CSRemoveFavorite* defaultCSRemoveFavoriteInstance = nil;
 @end
 
 @interface CSRemoveFavoriteBuilder()
-@property (strong) CSRemoveFavorite* resultCsremoveFavorite;
+@property (strong) CSRemoveFavorite* result;
 @end
 
 @implementation CSRemoveFavoriteBuilder
-@synthesize resultCsremoveFavorite;
-- (instancetype) init {
+@synthesize result;
+- (id) init {
   if ((self = [super init])) {
-    self.resultCsremoveFavorite = [[CSRemoveFavorite alloc] init];
+    self.result = [[CSRemoveFavorite alloc] init];
   }
   return self;
 }
 - (PBGeneratedMessage*) internalGetResult {
-  return resultCsremoveFavorite;
+  return result;
 }
 - (CSRemoveFavoriteBuilder*) clear {
-  self.resultCsremoveFavorite = [[CSRemoveFavorite alloc] init];
+  self.result = [[CSRemoveFavorite alloc] init];
   return self;
 }
 - (CSRemoveFavoriteBuilder*) clone {
-  return [CSRemoveFavorite builderWithPrototype:resultCsremoveFavorite];
+  return [CSRemoveFavorite builderWithPrototype:result];
 }
 - (CSRemoveFavorite*) defaultInstance {
   return [CSRemoveFavorite defaultInstance];
@@ -6197,8 +5827,8 @@ static CSRemoveFavorite* defaultCSRemoveFavoriteInstance = nil;
   return [self buildPartial];
 }
 - (CSRemoveFavorite*) buildPartial {
-  CSRemoveFavorite* returnMe = resultCsremoveFavorite;
-  self.resultCsremoveFavorite = nil;
+  CSRemoveFavorite* returnMe = result;
+  self.result = nil;
   return returnMe;
 }
 - (CSRemoveFavoriteBuilder*) mergeFrom:(CSRemoveFavorite*) other {
@@ -6244,35 +5874,35 @@ static CSRemoveFavorite* defaultCSRemoveFavoriteInstance = nil;
   }
 }
 - (BOOL) hasUuid {
-  return resultCsremoveFavorite.hasUuid;
+  return result.hasUuid;
 }
 - (SInt64) uuid {
-  return resultCsremoveFavorite.uuid;
+  return result.uuid;
 }
 - (CSRemoveFavoriteBuilder*) setUuid:(SInt64) value {
-  resultCsremoveFavorite.hasUuid = YES;
-  resultCsremoveFavorite.uuid = value;
+  result.hasUuid = YES;
+  result.uuid = value;
   return self;
 }
 - (CSRemoveFavoriteBuilder*) clearUuid {
-  resultCsremoveFavorite.hasUuid = NO;
-  resultCsremoveFavorite.uuid = 0L;
+  result.hasUuid = NO;
+  result.uuid = 0L;
   return self;
 }
 - (BOOL) hasPokerprocessid {
-  return resultCsremoveFavorite.hasPokerprocessid;
+  return result.hasPokerprocessid;
 }
 - (SInt64) pokerprocessid {
-  return resultCsremoveFavorite.pokerprocessid;
+  return result.pokerprocessid;
 }
 - (CSRemoveFavoriteBuilder*) setPokerprocessid:(SInt64) value {
-  resultCsremoveFavorite.hasPokerprocessid = YES;
-  resultCsremoveFavorite.pokerprocessid = value;
+  result.hasPokerprocessid = YES;
+  result.pokerprocessid = value;
   return self;
 }
 - (CSRemoveFavoriteBuilder*) clearPokerprocessid {
-  resultCsremoveFavorite.hasPokerprocessid = NO;
-  resultCsremoveFavorite.pokerprocessid = 0L;
+  result.hasPokerprocessid = NO;
+  result.pokerprocessid = 0L;
   return self;
 }
 @end
@@ -6287,18 +5917,18 @@ static CSRemoveFavorite* defaultCSRemoveFavoriteInstance = nil;
 - (BOOL) hasEErrCode {
   return !!hasEErrCode_;
 }
-- (void) setHasEErrCode:(BOOL) _value_ {
-  hasEErrCode_ = !!_value_;
+- (void) setHasEErrCode:(BOOL) value_ {
+  hasEErrCode_ = !!value_;
 }
 @synthesize eErrCode;
 - (BOOL) hasPokerprocessid {
   return !!hasPokerprocessid_;
 }
-- (void) setHasPokerprocessid:(BOOL) _value_ {
-  hasPokerprocessid_ = !!_value_;
+- (void) setHasPokerprocessid:(BOOL) value_ {
+  hasPokerprocessid_ = !!value_;
 }
 @synthesize pokerprocessid;
-- (instancetype) init {
+- (id) init {
   if ((self = [super init])) {
     self.eErrCode = ERROR_CODE_TYPEErrorCodeTypeSuccess;
     self.pokerprocessid = 0L;
@@ -6311,10 +5941,10 @@ static SCRemoveFavoriteRsp* defaultSCRemoveFavoriteRspInstance = nil;
     defaultSCRemoveFavoriteRspInstance = [[SCRemoveFavoriteRsp alloc] init];
   }
 }
-+ (instancetype) defaultInstance {
++ (SCRemoveFavoriteRsp*) defaultInstance {
   return defaultSCRemoveFavoriteRspInstance;
 }
-- (instancetype) defaultInstance {
+- (SCRemoveFavoriteRsp*) defaultInstance {
   return defaultSCRemoveFavoriteRspInstance;
 }
 - (BOOL) isInitialized {
@@ -6381,21 +6011,12 @@ static SCRemoveFavoriteRsp* defaultSCRemoveFavoriteRspInstance = nil;
 }
 - (void) writeDescriptionTo:(NSMutableString*) output withIndent:(NSString*) indent {
   if (self.hasEErrCode) {
-    [output appendFormat:@"%@%@: %@\n", indent, @"eErrCode", NSStringFromERROR_CODE_TYPE(self.eErrCode)];
+    [output appendFormat:@"%@%@: %d\n", indent, @"eErrCode", self.eErrCode];
   }
   if (self.hasPokerprocessid) {
     [output appendFormat:@"%@%@: %@\n", indent, @"pokerprocessid", [NSNumber numberWithLongLong:self.pokerprocessid]];
   }
   [self.unknownFields writeDescriptionTo:output withIndent:indent];
-}
-- (void) storeInDictionary:(NSMutableDictionary *)dictionary {
-  if (self.hasEErrCode) {
-    [dictionary setObject: @(self.eErrCode) forKey: @"eErrCode"];
-  }
-  if (self.hasPokerprocessid) {
-    [dictionary setObject: [NSNumber numberWithLongLong:self.pokerprocessid] forKey: @"pokerprocessid"];
-  }
-  [self.unknownFields storeInDictionary:dictionary];
 }
 - (BOOL) isEqual:(id)other {
   if (other == self) {
@@ -6426,26 +6047,26 @@ static SCRemoveFavoriteRsp* defaultSCRemoveFavoriteRspInstance = nil;
 @end
 
 @interface SCRemoveFavoriteRspBuilder()
-@property (strong) SCRemoveFavoriteRsp* resultScremoveFavoriteRsp;
+@property (strong) SCRemoveFavoriteRsp* result;
 @end
 
 @implementation SCRemoveFavoriteRspBuilder
-@synthesize resultScremoveFavoriteRsp;
-- (instancetype) init {
+@synthesize result;
+- (id) init {
   if ((self = [super init])) {
-    self.resultScremoveFavoriteRsp = [[SCRemoveFavoriteRsp alloc] init];
+    self.result = [[SCRemoveFavoriteRsp alloc] init];
   }
   return self;
 }
 - (PBGeneratedMessage*) internalGetResult {
-  return resultScremoveFavoriteRsp;
+  return result;
 }
 - (SCRemoveFavoriteRspBuilder*) clear {
-  self.resultScremoveFavoriteRsp = [[SCRemoveFavoriteRsp alloc] init];
+  self.result = [[SCRemoveFavoriteRsp alloc] init];
   return self;
 }
 - (SCRemoveFavoriteRspBuilder*) clone {
-  return [SCRemoveFavoriteRsp builderWithPrototype:resultScremoveFavoriteRsp];
+  return [SCRemoveFavoriteRsp builderWithPrototype:result];
 }
 - (SCRemoveFavoriteRsp*) defaultInstance {
   return [SCRemoveFavoriteRsp defaultInstance];
@@ -6455,8 +6076,8 @@ static SCRemoveFavoriteRsp* defaultSCRemoveFavoriteRspInstance = nil;
   return [self buildPartial];
 }
 - (SCRemoveFavoriteRsp*) buildPartial {
-  SCRemoveFavoriteRsp* returnMe = resultScremoveFavoriteRsp;
-  self.resultScremoveFavoriteRsp = nil;
+  SCRemoveFavoriteRsp* returnMe = result;
+  self.result = nil;
   return returnMe;
 }
 - (SCRemoveFavoriteRspBuilder*) mergeFrom:(SCRemoveFavoriteRsp*) other {
@@ -6507,35 +6128,35 @@ static SCRemoveFavoriteRsp* defaultSCRemoveFavoriteRspInstance = nil;
   }
 }
 - (BOOL) hasEErrCode {
-  return resultScremoveFavoriteRsp.hasEErrCode;
+  return result.hasEErrCode;
 }
 - (ERROR_CODE_TYPE) eErrCode {
-  return resultScremoveFavoriteRsp.eErrCode;
+  return result.eErrCode;
 }
 - (SCRemoveFavoriteRspBuilder*) setEErrCode:(ERROR_CODE_TYPE) value {
-  resultScremoveFavoriteRsp.hasEErrCode = YES;
-  resultScremoveFavoriteRsp.eErrCode = value;
+  result.hasEErrCode = YES;
+  result.eErrCode = value;
   return self;
 }
 - (SCRemoveFavoriteRspBuilder*) clearEErrCode {
-  resultScremoveFavoriteRsp.hasEErrCode = NO;
-  resultScremoveFavoriteRsp.eErrCode = ERROR_CODE_TYPEErrorCodeTypeSuccess;
+  result.hasEErrCode = NO;
+  result.eErrCode = ERROR_CODE_TYPEErrorCodeTypeSuccess;
   return self;
 }
 - (BOOL) hasPokerprocessid {
-  return resultScremoveFavoriteRsp.hasPokerprocessid;
+  return result.hasPokerprocessid;
 }
 - (SInt64) pokerprocessid {
-  return resultScremoveFavoriteRsp.pokerprocessid;
+  return result.pokerprocessid;
 }
 - (SCRemoveFavoriteRspBuilder*) setPokerprocessid:(SInt64) value {
-  resultScremoveFavoriteRsp.hasPokerprocessid = YES;
-  resultScremoveFavoriteRsp.pokerprocessid = value;
+  result.hasPokerprocessid = YES;
+  result.pokerprocessid = value;
   return self;
 }
 - (SCRemoveFavoriteRspBuilder*) clearPokerprocessid {
-  resultScremoveFavoriteRsp.hasPokerprocessid = NO;
-  resultScremoveFavoriteRsp.pokerprocessid = 0L;
+  result.hasPokerprocessid = NO;
+  result.pokerprocessid = 0L;
   return self;
 }
 @end
@@ -6552,32 +6173,32 @@ static SCRemoveFavoriteRsp* defaultSCRemoveFavoriteRspInstance = nil;
 - (BOOL) hasUuid {
   return !!hasUuid_;
 }
-- (void) setHasUuid:(BOOL) _value_ {
-  hasUuid_ = !!_value_;
+- (void) setHasUuid:(BOOL) value_ {
+  hasUuid_ = !!value_;
 }
 @synthesize uuid;
 - (BOOL) hasLSaveUserUuid {
   return !!hasLSaveUserUuid_;
 }
-- (void) setHasLSaveUserUuid:(BOOL) _value_ {
-  hasLSaveUserUuid_ = !!_value_;
+- (void) setHasLSaveUserUuid:(BOOL) value_ {
+  hasLSaveUserUuid_ = !!value_;
 }
 @synthesize lSaveUserUuid;
 - (BOOL) hasLRoomId {
   return !!hasLRoomId_;
 }
-- (void) setHasLRoomId:(BOOL) _value_ {
-  hasLRoomId_ = !!_value_;
+- (void) setHasLRoomId:(BOOL) value_ {
+  hasLRoomId_ = !!value_;
 }
 @synthesize lRoomId;
 - (BOOL) hasLHandId {
   return !!hasLHandId_;
 }
-- (void) setHasLHandId:(BOOL) _value_ {
-  hasLHandId_ = !!_value_;
+- (void) setHasLHandId:(BOOL) value_ {
+  hasLHandId_ = !!value_;
 }
 @synthesize lHandId;
-- (instancetype) init {
+- (id) init {
   if ((self = [super init])) {
     self.uuid = 0L;
     self.lSaveUserUuid = 0L;
@@ -6592,10 +6213,10 @@ static CSRemoveFavoriteV2* defaultCSRemoveFavoriteV2Instance = nil;
     defaultCSRemoveFavoriteV2Instance = [[CSRemoveFavoriteV2 alloc] init];
   }
 }
-+ (instancetype) defaultInstance {
++ (CSRemoveFavoriteV2*) defaultInstance {
   return defaultCSRemoveFavoriteV2Instance;
 }
-- (instancetype) defaultInstance {
+- (CSRemoveFavoriteV2*) defaultInstance {
   return defaultCSRemoveFavoriteV2Instance;
 }
 - (BOOL) isInitialized {
@@ -6696,21 +6317,6 @@ static CSRemoveFavoriteV2* defaultCSRemoveFavoriteV2Instance = nil;
   }
   [self.unknownFields writeDescriptionTo:output withIndent:indent];
 }
-- (void) storeInDictionary:(NSMutableDictionary *)dictionary {
-  if (self.hasUuid) {
-    [dictionary setObject: [NSNumber numberWithLongLong:self.uuid] forKey: @"uuid"];
-  }
-  if (self.hasLSaveUserUuid) {
-    [dictionary setObject: [NSNumber numberWithLongLong:self.lSaveUserUuid] forKey: @"lSaveUserUuid"];
-  }
-  if (self.hasLRoomId) {
-    [dictionary setObject: [NSNumber numberWithLongLong:self.lRoomId] forKey: @"lRoomId"];
-  }
-  if (self.hasLHandId) {
-    [dictionary setObject: [NSNumber numberWithLongLong:self.lHandId] forKey: @"lHandId"];
-  }
-  [self.unknownFields storeInDictionary:dictionary];
-}
 - (BOOL) isEqual:(id)other {
   if (other == self) {
     return YES;
@@ -6750,26 +6356,26 @@ static CSRemoveFavoriteV2* defaultCSRemoveFavoriteV2Instance = nil;
 @end
 
 @interface CSRemoveFavoriteV2Builder()
-@property (strong) CSRemoveFavoriteV2* resultCsremoveFavoriteV2;
+@property (strong) CSRemoveFavoriteV2* result;
 @end
 
 @implementation CSRemoveFavoriteV2Builder
-@synthesize resultCsremoveFavoriteV2;
-- (instancetype) init {
+@synthesize result;
+- (id) init {
   if ((self = [super init])) {
-    self.resultCsremoveFavoriteV2 = [[CSRemoveFavoriteV2 alloc] init];
+    self.result = [[CSRemoveFavoriteV2 alloc] init];
   }
   return self;
 }
 - (PBGeneratedMessage*) internalGetResult {
-  return resultCsremoveFavoriteV2;
+  return result;
 }
 - (CSRemoveFavoriteV2Builder*) clear {
-  self.resultCsremoveFavoriteV2 = [[CSRemoveFavoriteV2 alloc] init];
+  self.result = [[CSRemoveFavoriteV2 alloc] init];
   return self;
 }
 - (CSRemoveFavoriteV2Builder*) clone {
-  return [CSRemoveFavoriteV2 builderWithPrototype:resultCsremoveFavoriteV2];
+  return [CSRemoveFavoriteV2 builderWithPrototype:result];
 }
 - (CSRemoveFavoriteV2*) defaultInstance {
   return [CSRemoveFavoriteV2 defaultInstance];
@@ -6779,8 +6385,8 @@ static CSRemoveFavoriteV2* defaultCSRemoveFavoriteV2Instance = nil;
   return [self buildPartial];
 }
 - (CSRemoveFavoriteV2*) buildPartial {
-  CSRemoveFavoriteV2* returnMe = resultCsremoveFavoriteV2;
-  self.resultCsremoveFavoriteV2 = nil;
+  CSRemoveFavoriteV2* returnMe = result;
+  self.result = nil;
   return returnMe;
 }
 - (CSRemoveFavoriteV2Builder*) mergeFrom:(CSRemoveFavoriteV2*) other {
@@ -6840,67 +6446,67 @@ static CSRemoveFavoriteV2* defaultCSRemoveFavoriteV2Instance = nil;
   }
 }
 - (BOOL) hasUuid {
-  return resultCsremoveFavoriteV2.hasUuid;
+  return result.hasUuid;
 }
 - (SInt64) uuid {
-  return resultCsremoveFavoriteV2.uuid;
+  return result.uuid;
 }
 - (CSRemoveFavoriteV2Builder*) setUuid:(SInt64) value {
-  resultCsremoveFavoriteV2.hasUuid = YES;
-  resultCsremoveFavoriteV2.uuid = value;
+  result.hasUuid = YES;
+  result.uuid = value;
   return self;
 }
 - (CSRemoveFavoriteV2Builder*) clearUuid {
-  resultCsremoveFavoriteV2.hasUuid = NO;
-  resultCsremoveFavoriteV2.uuid = 0L;
+  result.hasUuid = NO;
+  result.uuid = 0L;
   return self;
 }
 - (BOOL) hasLSaveUserUuid {
-  return resultCsremoveFavoriteV2.hasLSaveUserUuid;
+  return result.hasLSaveUserUuid;
 }
 - (SInt64) lSaveUserUuid {
-  return resultCsremoveFavoriteV2.lSaveUserUuid;
+  return result.lSaveUserUuid;
 }
 - (CSRemoveFavoriteV2Builder*) setLSaveUserUuid:(SInt64) value {
-  resultCsremoveFavoriteV2.hasLSaveUserUuid = YES;
-  resultCsremoveFavoriteV2.lSaveUserUuid = value;
+  result.hasLSaveUserUuid = YES;
+  result.lSaveUserUuid = value;
   return self;
 }
 - (CSRemoveFavoriteV2Builder*) clearLSaveUserUuid {
-  resultCsremoveFavoriteV2.hasLSaveUserUuid = NO;
-  resultCsremoveFavoriteV2.lSaveUserUuid = 0L;
+  result.hasLSaveUserUuid = NO;
+  result.lSaveUserUuid = 0L;
   return self;
 }
 - (BOOL) hasLRoomId {
-  return resultCsremoveFavoriteV2.hasLRoomId;
+  return result.hasLRoomId;
 }
 - (SInt64) lRoomId {
-  return resultCsremoveFavoriteV2.lRoomId;
+  return result.lRoomId;
 }
 - (CSRemoveFavoriteV2Builder*) setLRoomId:(SInt64) value {
-  resultCsremoveFavoriteV2.hasLRoomId = YES;
-  resultCsremoveFavoriteV2.lRoomId = value;
+  result.hasLRoomId = YES;
+  result.lRoomId = value;
   return self;
 }
 - (CSRemoveFavoriteV2Builder*) clearLRoomId {
-  resultCsremoveFavoriteV2.hasLRoomId = NO;
-  resultCsremoveFavoriteV2.lRoomId = 0L;
+  result.hasLRoomId = NO;
+  result.lRoomId = 0L;
   return self;
 }
 - (BOOL) hasLHandId {
-  return resultCsremoveFavoriteV2.hasLHandId;
+  return result.hasLHandId;
 }
 - (SInt64) lHandId {
-  return resultCsremoveFavoriteV2.lHandId;
+  return result.lHandId;
 }
 - (CSRemoveFavoriteV2Builder*) setLHandId:(SInt64) value {
-  resultCsremoveFavoriteV2.hasLHandId = YES;
-  resultCsremoveFavoriteV2.lHandId = value;
+  result.hasLHandId = YES;
+  result.lHandId = value;
   return self;
 }
 - (CSRemoveFavoriteV2Builder*) clearLHandId {
-  resultCsremoveFavoriteV2.hasLHandId = NO;
-  resultCsremoveFavoriteV2.lHandId = 0L;
+  result.hasLHandId = NO;
+  result.lHandId = 0L;
   return self;
 }
 @end
@@ -6917,32 +6523,32 @@ static CSRemoveFavoriteV2* defaultCSRemoveFavoriteV2Instance = nil;
 - (BOOL) hasEErrCode {
   return !!hasEErrCode_;
 }
-- (void) setHasEErrCode:(BOOL) _value_ {
-  hasEErrCode_ = !!_value_;
+- (void) setHasEErrCode:(BOOL) value_ {
+  hasEErrCode_ = !!value_;
 }
 @synthesize eErrCode;
 - (BOOL) hasLSaveUserUuid {
   return !!hasLSaveUserUuid_;
 }
-- (void) setHasLSaveUserUuid:(BOOL) _value_ {
-  hasLSaveUserUuid_ = !!_value_;
+- (void) setHasLSaveUserUuid:(BOOL) value_ {
+  hasLSaveUserUuid_ = !!value_;
 }
 @synthesize lSaveUserUuid;
 - (BOOL) hasLRoomId {
   return !!hasLRoomId_;
 }
-- (void) setHasLRoomId:(BOOL) _value_ {
-  hasLRoomId_ = !!_value_;
+- (void) setHasLRoomId:(BOOL) value_ {
+  hasLRoomId_ = !!value_;
 }
 @synthesize lRoomId;
 - (BOOL) hasLHandId {
   return !!hasLHandId_;
 }
-- (void) setHasLHandId:(BOOL) _value_ {
-  hasLHandId_ = !!_value_;
+- (void) setHasLHandId:(BOOL) value_ {
+  hasLHandId_ = !!value_;
 }
 @synthesize lHandId;
-- (instancetype) init {
+- (id) init {
   if ((self = [super init])) {
     self.eErrCode = ERROR_CODE_TYPEErrorCodeTypeSuccess;
     self.lSaveUserUuid = 0L;
@@ -6957,10 +6563,10 @@ static SCRemoveFavoriteV2Rsp* defaultSCRemoveFavoriteV2RspInstance = nil;
     defaultSCRemoveFavoriteV2RspInstance = [[SCRemoveFavoriteV2Rsp alloc] init];
   }
 }
-+ (instancetype) defaultInstance {
++ (SCRemoveFavoriteV2Rsp*) defaultInstance {
   return defaultSCRemoveFavoriteV2RspInstance;
 }
-- (instancetype) defaultInstance {
+- (SCRemoveFavoriteV2Rsp*) defaultInstance {
   return defaultSCRemoveFavoriteV2RspInstance;
 }
 - (BOOL) isInitialized {
@@ -7039,7 +6645,7 @@ static SCRemoveFavoriteV2Rsp* defaultSCRemoveFavoriteV2RspInstance = nil;
 }
 - (void) writeDescriptionTo:(NSMutableString*) output withIndent:(NSString*) indent {
   if (self.hasEErrCode) {
-    [output appendFormat:@"%@%@: %@\n", indent, @"eErrCode", NSStringFromERROR_CODE_TYPE(self.eErrCode)];
+    [output appendFormat:@"%@%@: %d\n", indent, @"eErrCode", self.eErrCode];
   }
   if (self.hasLSaveUserUuid) {
     [output appendFormat:@"%@%@: %@\n", indent, @"lSaveUserUuid", [NSNumber numberWithLongLong:self.lSaveUserUuid]];
@@ -7051,21 +6657,6 @@ static SCRemoveFavoriteV2Rsp* defaultSCRemoveFavoriteV2RspInstance = nil;
     [output appendFormat:@"%@%@: %@\n", indent, @"lHandId", [NSNumber numberWithLongLong:self.lHandId]];
   }
   [self.unknownFields writeDescriptionTo:output withIndent:indent];
-}
-- (void) storeInDictionary:(NSMutableDictionary *)dictionary {
-  if (self.hasEErrCode) {
-    [dictionary setObject: @(self.eErrCode) forKey: @"eErrCode"];
-  }
-  if (self.hasLSaveUserUuid) {
-    [dictionary setObject: [NSNumber numberWithLongLong:self.lSaveUserUuid] forKey: @"lSaveUserUuid"];
-  }
-  if (self.hasLRoomId) {
-    [dictionary setObject: [NSNumber numberWithLongLong:self.lRoomId] forKey: @"lRoomId"];
-  }
-  if (self.hasLHandId) {
-    [dictionary setObject: [NSNumber numberWithLongLong:self.lHandId] forKey: @"lHandId"];
-  }
-  [self.unknownFields storeInDictionary:dictionary];
 }
 - (BOOL) isEqual:(id)other {
   if (other == self) {
@@ -7106,26 +6697,26 @@ static SCRemoveFavoriteV2Rsp* defaultSCRemoveFavoriteV2RspInstance = nil;
 @end
 
 @interface SCRemoveFavoriteV2RspBuilder()
-@property (strong) SCRemoveFavoriteV2Rsp* resultScremoveFavoriteV2Rsp;
+@property (strong) SCRemoveFavoriteV2Rsp* result;
 @end
 
 @implementation SCRemoveFavoriteV2RspBuilder
-@synthesize resultScremoveFavoriteV2Rsp;
-- (instancetype) init {
+@synthesize result;
+- (id) init {
   if ((self = [super init])) {
-    self.resultScremoveFavoriteV2Rsp = [[SCRemoveFavoriteV2Rsp alloc] init];
+    self.result = [[SCRemoveFavoriteV2Rsp alloc] init];
   }
   return self;
 }
 - (PBGeneratedMessage*) internalGetResult {
-  return resultScremoveFavoriteV2Rsp;
+  return result;
 }
 - (SCRemoveFavoriteV2RspBuilder*) clear {
-  self.resultScremoveFavoriteV2Rsp = [[SCRemoveFavoriteV2Rsp alloc] init];
+  self.result = [[SCRemoveFavoriteV2Rsp alloc] init];
   return self;
 }
 - (SCRemoveFavoriteV2RspBuilder*) clone {
-  return [SCRemoveFavoriteV2Rsp builderWithPrototype:resultScremoveFavoriteV2Rsp];
+  return [SCRemoveFavoriteV2Rsp builderWithPrototype:result];
 }
 - (SCRemoveFavoriteV2Rsp*) defaultInstance {
   return [SCRemoveFavoriteV2Rsp defaultInstance];
@@ -7135,8 +6726,8 @@ static SCRemoveFavoriteV2Rsp* defaultSCRemoveFavoriteV2RspInstance = nil;
   return [self buildPartial];
 }
 - (SCRemoveFavoriteV2Rsp*) buildPartial {
-  SCRemoveFavoriteV2Rsp* returnMe = resultScremoveFavoriteV2Rsp;
-  self.resultScremoveFavoriteV2Rsp = nil;
+  SCRemoveFavoriteV2Rsp* returnMe = result;
+  self.result = nil;
   return returnMe;
 }
 - (SCRemoveFavoriteV2RspBuilder*) mergeFrom:(SCRemoveFavoriteV2Rsp*) other {
@@ -7201,67 +6792,67 @@ static SCRemoveFavoriteV2Rsp* defaultSCRemoveFavoriteV2RspInstance = nil;
   }
 }
 - (BOOL) hasEErrCode {
-  return resultScremoveFavoriteV2Rsp.hasEErrCode;
+  return result.hasEErrCode;
 }
 - (ERROR_CODE_TYPE) eErrCode {
-  return resultScremoveFavoriteV2Rsp.eErrCode;
+  return result.eErrCode;
 }
 - (SCRemoveFavoriteV2RspBuilder*) setEErrCode:(ERROR_CODE_TYPE) value {
-  resultScremoveFavoriteV2Rsp.hasEErrCode = YES;
-  resultScremoveFavoriteV2Rsp.eErrCode = value;
+  result.hasEErrCode = YES;
+  result.eErrCode = value;
   return self;
 }
 - (SCRemoveFavoriteV2RspBuilder*) clearEErrCode {
-  resultScremoveFavoriteV2Rsp.hasEErrCode = NO;
-  resultScremoveFavoriteV2Rsp.eErrCode = ERROR_CODE_TYPEErrorCodeTypeSuccess;
+  result.hasEErrCode = NO;
+  result.eErrCode = ERROR_CODE_TYPEErrorCodeTypeSuccess;
   return self;
 }
 - (BOOL) hasLSaveUserUuid {
-  return resultScremoveFavoriteV2Rsp.hasLSaveUserUuid;
+  return result.hasLSaveUserUuid;
 }
 - (SInt64) lSaveUserUuid {
-  return resultScremoveFavoriteV2Rsp.lSaveUserUuid;
+  return result.lSaveUserUuid;
 }
 - (SCRemoveFavoriteV2RspBuilder*) setLSaveUserUuid:(SInt64) value {
-  resultScremoveFavoriteV2Rsp.hasLSaveUserUuid = YES;
-  resultScremoveFavoriteV2Rsp.lSaveUserUuid = value;
+  result.hasLSaveUserUuid = YES;
+  result.lSaveUserUuid = value;
   return self;
 }
 - (SCRemoveFavoriteV2RspBuilder*) clearLSaveUserUuid {
-  resultScremoveFavoriteV2Rsp.hasLSaveUserUuid = NO;
-  resultScremoveFavoriteV2Rsp.lSaveUserUuid = 0L;
+  result.hasLSaveUserUuid = NO;
+  result.lSaveUserUuid = 0L;
   return self;
 }
 - (BOOL) hasLRoomId {
-  return resultScremoveFavoriteV2Rsp.hasLRoomId;
+  return result.hasLRoomId;
 }
 - (SInt64) lRoomId {
-  return resultScremoveFavoriteV2Rsp.lRoomId;
+  return result.lRoomId;
 }
 - (SCRemoveFavoriteV2RspBuilder*) setLRoomId:(SInt64) value {
-  resultScremoveFavoriteV2Rsp.hasLRoomId = YES;
-  resultScremoveFavoriteV2Rsp.lRoomId = value;
+  result.hasLRoomId = YES;
+  result.lRoomId = value;
   return self;
 }
 - (SCRemoveFavoriteV2RspBuilder*) clearLRoomId {
-  resultScremoveFavoriteV2Rsp.hasLRoomId = NO;
-  resultScremoveFavoriteV2Rsp.lRoomId = 0L;
+  result.hasLRoomId = NO;
+  result.lRoomId = 0L;
   return self;
 }
 - (BOOL) hasLHandId {
-  return resultScremoveFavoriteV2Rsp.hasLHandId;
+  return result.hasLHandId;
 }
 - (SInt64) lHandId {
-  return resultScremoveFavoriteV2Rsp.lHandId;
+  return result.lHandId;
 }
 - (SCRemoveFavoriteV2RspBuilder*) setLHandId:(SInt64) value {
-  resultScremoveFavoriteV2Rsp.hasLHandId = YES;
-  resultScremoveFavoriteV2Rsp.lHandId = value;
+  result.hasLHandId = YES;
+  result.lHandId = value;
   return self;
 }
 - (SCRemoveFavoriteV2RspBuilder*) clearLHandId {
-  resultScremoveFavoriteV2Rsp.hasLHandId = NO;
-  resultScremoveFavoriteV2Rsp.lHandId = 0L;
+  result.hasLHandId = NO;
+  result.lHandId = 0L;
   return self;
 }
 @end
@@ -7278,32 +6869,32 @@ static SCRemoveFavoriteV2Rsp* defaultSCRemoveFavoriteV2RspInstance = nil;
 - (BOOL) hasUuid {
   return !!hasUuid_;
 }
-- (void) setHasUuid:(BOOL) _value_ {
-  hasUuid_ = !!_value_;
+- (void) setHasUuid:(BOOL) value_ {
+  hasUuid_ = !!value_;
 }
 @synthesize uuid;
 - (BOOL) hasLSaveUserUuid {
   return !!hasLSaveUserUuid_;
 }
-- (void) setHasLSaveUserUuid:(BOOL) _value_ {
-  hasLSaveUserUuid_ = !!_value_;
+- (void) setHasLSaveUserUuid:(BOOL) value_ {
+  hasLSaveUserUuid_ = !!value_;
 }
 @synthesize lSaveUserUuid;
 - (BOOL) hasLRoomId {
   return !!hasLRoomId_;
 }
-- (void) setHasLRoomId:(BOOL) _value_ {
-  hasLRoomId_ = !!_value_;
+- (void) setHasLRoomId:(BOOL) value_ {
+  hasLRoomId_ = !!value_;
 }
 @synthesize lRoomId;
 - (BOOL) hasLHandId {
   return !!hasLHandId_;
 }
-- (void) setHasLHandId:(BOOL) _value_ {
-  hasLHandId_ = !!_value_;
+- (void) setHasLHandId:(BOOL) value_ {
+  hasLHandId_ = !!value_;
 }
 @synthesize lHandId;
-- (instancetype) init {
+- (id) init {
   if ((self = [super init])) {
     self.uuid = 0L;
     self.lSaveUserUuid = 0L;
@@ -7318,10 +6909,10 @@ static CSRemoveOfcFavorite* defaultCSRemoveOfcFavoriteInstance = nil;
     defaultCSRemoveOfcFavoriteInstance = [[CSRemoveOfcFavorite alloc] init];
   }
 }
-+ (instancetype) defaultInstance {
++ (CSRemoveOfcFavorite*) defaultInstance {
   return defaultCSRemoveOfcFavoriteInstance;
 }
-- (instancetype) defaultInstance {
+- (CSRemoveOfcFavorite*) defaultInstance {
   return defaultCSRemoveOfcFavoriteInstance;
 }
 - (BOOL) isInitialized {
@@ -7422,21 +7013,6 @@ static CSRemoveOfcFavorite* defaultCSRemoveOfcFavoriteInstance = nil;
   }
   [self.unknownFields writeDescriptionTo:output withIndent:indent];
 }
-- (void) storeInDictionary:(NSMutableDictionary *)dictionary {
-  if (self.hasUuid) {
-    [dictionary setObject: [NSNumber numberWithLongLong:self.uuid] forKey: @"uuid"];
-  }
-  if (self.hasLSaveUserUuid) {
-    [dictionary setObject: [NSNumber numberWithLongLong:self.lSaveUserUuid] forKey: @"lSaveUserUuid"];
-  }
-  if (self.hasLRoomId) {
-    [dictionary setObject: [NSNumber numberWithLongLong:self.lRoomId] forKey: @"lRoomId"];
-  }
-  if (self.hasLHandId) {
-    [dictionary setObject: [NSNumber numberWithLongLong:self.lHandId] forKey: @"lHandId"];
-  }
-  [self.unknownFields storeInDictionary:dictionary];
-}
 - (BOOL) isEqual:(id)other {
   if (other == self) {
     return YES;
@@ -7476,26 +7052,26 @@ static CSRemoveOfcFavorite* defaultCSRemoveOfcFavoriteInstance = nil;
 @end
 
 @interface CSRemoveOfcFavoriteBuilder()
-@property (strong) CSRemoveOfcFavorite* resultCsremoveOfcFavorite;
+@property (strong) CSRemoveOfcFavorite* result;
 @end
 
 @implementation CSRemoveOfcFavoriteBuilder
-@synthesize resultCsremoveOfcFavorite;
-- (instancetype) init {
+@synthesize result;
+- (id) init {
   if ((self = [super init])) {
-    self.resultCsremoveOfcFavorite = [[CSRemoveOfcFavorite alloc] init];
+    self.result = [[CSRemoveOfcFavorite alloc] init];
   }
   return self;
 }
 - (PBGeneratedMessage*) internalGetResult {
-  return resultCsremoveOfcFavorite;
+  return result;
 }
 - (CSRemoveOfcFavoriteBuilder*) clear {
-  self.resultCsremoveOfcFavorite = [[CSRemoveOfcFavorite alloc] init];
+  self.result = [[CSRemoveOfcFavorite alloc] init];
   return self;
 }
 - (CSRemoveOfcFavoriteBuilder*) clone {
-  return [CSRemoveOfcFavorite builderWithPrototype:resultCsremoveOfcFavorite];
+  return [CSRemoveOfcFavorite builderWithPrototype:result];
 }
 - (CSRemoveOfcFavorite*) defaultInstance {
   return [CSRemoveOfcFavorite defaultInstance];
@@ -7505,8 +7081,8 @@ static CSRemoveOfcFavorite* defaultCSRemoveOfcFavoriteInstance = nil;
   return [self buildPartial];
 }
 - (CSRemoveOfcFavorite*) buildPartial {
-  CSRemoveOfcFavorite* returnMe = resultCsremoveOfcFavorite;
-  self.resultCsremoveOfcFavorite = nil;
+  CSRemoveOfcFavorite* returnMe = result;
+  self.result = nil;
   return returnMe;
 }
 - (CSRemoveOfcFavoriteBuilder*) mergeFrom:(CSRemoveOfcFavorite*) other {
@@ -7566,67 +7142,67 @@ static CSRemoveOfcFavorite* defaultCSRemoveOfcFavoriteInstance = nil;
   }
 }
 - (BOOL) hasUuid {
-  return resultCsremoveOfcFavorite.hasUuid;
+  return result.hasUuid;
 }
 - (SInt64) uuid {
-  return resultCsremoveOfcFavorite.uuid;
+  return result.uuid;
 }
 - (CSRemoveOfcFavoriteBuilder*) setUuid:(SInt64) value {
-  resultCsremoveOfcFavorite.hasUuid = YES;
-  resultCsremoveOfcFavorite.uuid = value;
+  result.hasUuid = YES;
+  result.uuid = value;
   return self;
 }
 - (CSRemoveOfcFavoriteBuilder*) clearUuid {
-  resultCsremoveOfcFavorite.hasUuid = NO;
-  resultCsremoveOfcFavorite.uuid = 0L;
+  result.hasUuid = NO;
+  result.uuid = 0L;
   return self;
 }
 - (BOOL) hasLSaveUserUuid {
-  return resultCsremoveOfcFavorite.hasLSaveUserUuid;
+  return result.hasLSaveUserUuid;
 }
 - (SInt64) lSaveUserUuid {
-  return resultCsremoveOfcFavorite.lSaveUserUuid;
+  return result.lSaveUserUuid;
 }
 - (CSRemoveOfcFavoriteBuilder*) setLSaveUserUuid:(SInt64) value {
-  resultCsremoveOfcFavorite.hasLSaveUserUuid = YES;
-  resultCsremoveOfcFavorite.lSaveUserUuid = value;
+  result.hasLSaveUserUuid = YES;
+  result.lSaveUserUuid = value;
   return self;
 }
 - (CSRemoveOfcFavoriteBuilder*) clearLSaveUserUuid {
-  resultCsremoveOfcFavorite.hasLSaveUserUuid = NO;
-  resultCsremoveOfcFavorite.lSaveUserUuid = 0L;
+  result.hasLSaveUserUuid = NO;
+  result.lSaveUserUuid = 0L;
   return self;
 }
 - (BOOL) hasLRoomId {
-  return resultCsremoveOfcFavorite.hasLRoomId;
+  return result.hasLRoomId;
 }
 - (SInt64) lRoomId {
-  return resultCsremoveOfcFavorite.lRoomId;
+  return result.lRoomId;
 }
 - (CSRemoveOfcFavoriteBuilder*) setLRoomId:(SInt64) value {
-  resultCsremoveOfcFavorite.hasLRoomId = YES;
-  resultCsremoveOfcFavorite.lRoomId = value;
+  result.hasLRoomId = YES;
+  result.lRoomId = value;
   return self;
 }
 - (CSRemoveOfcFavoriteBuilder*) clearLRoomId {
-  resultCsremoveOfcFavorite.hasLRoomId = NO;
-  resultCsremoveOfcFavorite.lRoomId = 0L;
+  result.hasLRoomId = NO;
+  result.lRoomId = 0L;
   return self;
 }
 - (BOOL) hasLHandId {
-  return resultCsremoveOfcFavorite.hasLHandId;
+  return result.hasLHandId;
 }
 - (SInt64) lHandId {
-  return resultCsremoveOfcFavorite.lHandId;
+  return result.lHandId;
 }
 - (CSRemoveOfcFavoriteBuilder*) setLHandId:(SInt64) value {
-  resultCsremoveOfcFavorite.hasLHandId = YES;
-  resultCsremoveOfcFavorite.lHandId = value;
+  result.hasLHandId = YES;
+  result.lHandId = value;
   return self;
 }
 - (CSRemoveOfcFavoriteBuilder*) clearLHandId {
-  resultCsremoveOfcFavorite.hasLHandId = NO;
-  resultCsremoveOfcFavorite.lHandId = 0L;
+  result.hasLHandId = NO;
+  result.lHandId = 0L;
   return self;
 }
 @end
@@ -7643,32 +7219,32 @@ static CSRemoveOfcFavorite* defaultCSRemoveOfcFavoriteInstance = nil;
 - (BOOL) hasEErrCode {
   return !!hasEErrCode_;
 }
-- (void) setHasEErrCode:(BOOL) _value_ {
-  hasEErrCode_ = !!_value_;
+- (void) setHasEErrCode:(BOOL) value_ {
+  hasEErrCode_ = !!value_;
 }
 @synthesize eErrCode;
 - (BOOL) hasLSaveUserUuid {
   return !!hasLSaveUserUuid_;
 }
-- (void) setHasLSaveUserUuid:(BOOL) _value_ {
-  hasLSaveUserUuid_ = !!_value_;
+- (void) setHasLSaveUserUuid:(BOOL) value_ {
+  hasLSaveUserUuid_ = !!value_;
 }
 @synthesize lSaveUserUuid;
 - (BOOL) hasLRoomId {
   return !!hasLRoomId_;
 }
-- (void) setHasLRoomId:(BOOL) _value_ {
-  hasLRoomId_ = !!_value_;
+- (void) setHasLRoomId:(BOOL) value_ {
+  hasLRoomId_ = !!value_;
 }
 @synthesize lRoomId;
 - (BOOL) hasLHandId {
   return !!hasLHandId_;
 }
-- (void) setHasLHandId:(BOOL) _value_ {
-  hasLHandId_ = !!_value_;
+- (void) setHasLHandId:(BOOL) value_ {
+  hasLHandId_ = !!value_;
 }
 @synthesize lHandId;
-- (instancetype) init {
+- (id) init {
   if ((self = [super init])) {
     self.eErrCode = ERROR_CODE_TYPEErrorCodeTypeSuccess;
     self.lSaveUserUuid = 0L;
@@ -7683,10 +7259,10 @@ static SCRemoveOfcFavoriteRsp* defaultSCRemoveOfcFavoriteRspInstance = nil;
     defaultSCRemoveOfcFavoriteRspInstance = [[SCRemoveOfcFavoriteRsp alloc] init];
   }
 }
-+ (instancetype) defaultInstance {
++ (SCRemoveOfcFavoriteRsp*) defaultInstance {
   return defaultSCRemoveOfcFavoriteRspInstance;
 }
-- (instancetype) defaultInstance {
+- (SCRemoveOfcFavoriteRsp*) defaultInstance {
   return defaultSCRemoveOfcFavoriteRspInstance;
 }
 - (BOOL) isInitialized {
@@ -7765,7 +7341,7 @@ static SCRemoveOfcFavoriteRsp* defaultSCRemoveOfcFavoriteRspInstance = nil;
 }
 - (void) writeDescriptionTo:(NSMutableString*) output withIndent:(NSString*) indent {
   if (self.hasEErrCode) {
-    [output appendFormat:@"%@%@: %@\n", indent, @"eErrCode", NSStringFromERROR_CODE_TYPE(self.eErrCode)];
+    [output appendFormat:@"%@%@: %d\n", indent, @"eErrCode", self.eErrCode];
   }
   if (self.hasLSaveUserUuid) {
     [output appendFormat:@"%@%@: %@\n", indent, @"lSaveUserUuid", [NSNumber numberWithLongLong:self.lSaveUserUuid]];
@@ -7777,21 +7353,6 @@ static SCRemoveOfcFavoriteRsp* defaultSCRemoveOfcFavoriteRspInstance = nil;
     [output appendFormat:@"%@%@: %@\n", indent, @"lHandId", [NSNumber numberWithLongLong:self.lHandId]];
   }
   [self.unknownFields writeDescriptionTo:output withIndent:indent];
-}
-- (void) storeInDictionary:(NSMutableDictionary *)dictionary {
-  if (self.hasEErrCode) {
-    [dictionary setObject: @(self.eErrCode) forKey: @"eErrCode"];
-  }
-  if (self.hasLSaveUserUuid) {
-    [dictionary setObject: [NSNumber numberWithLongLong:self.lSaveUserUuid] forKey: @"lSaveUserUuid"];
-  }
-  if (self.hasLRoomId) {
-    [dictionary setObject: [NSNumber numberWithLongLong:self.lRoomId] forKey: @"lRoomId"];
-  }
-  if (self.hasLHandId) {
-    [dictionary setObject: [NSNumber numberWithLongLong:self.lHandId] forKey: @"lHandId"];
-  }
-  [self.unknownFields storeInDictionary:dictionary];
 }
 - (BOOL) isEqual:(id)other {
   if (other == self) {
@@ -7832,26 +7393,26 @@ static SCRemoveOfcFavoriteRsp* defaultSCRemoveOfcFavoriteRspInstance = nil;
 @end
 
 @interface SCRemoveOfcFavoriteRspBuilder()
-@property (strong) SCRemoveOfcFavoriteRsp* resultScremoveOfcFavoriteRsp;
+@property (strong) SCRemoveOfcFavoriteRsp* result;
 @end
 
 @implementation SCRemoveOfcFavoriteRspBuilder
-@synthesize resultScremoveOfcFavoriteRsp;
-- (instancetype) init {
+@synthesize result;
+- (id) init {
   if ((self = [super init])) {
-    self.resultScremoveOfcFavoriteRsp = [[SCRemoveOfcFavoriteRsp alloc] init];
+    self.result = [[SCRemoveOfcFavoriteRsp alloc] init];
   }
   return self;
 }
 - (PBGeneratedMessage*) internalGetResult {
-  return resultScremoveOfcFavoriteRsp;
+  return result;
 }
 - (SCRemoveOfcFavoriteRspBuilder*) clear {
-  self.resultScremoveOfcFavoriteRsp = [[SCRemoveOfcFavoriteRsp alloc] init];
+  self.result = [[SCRemoveOfcFavoriteRsp alloc] init];
   return self;
 }
 - (SCRemoveOfcFavoriteRspBuilder*) clone {
-  return [SCRemoveOfcFavoriteRsp builderWithPrototype:resultScremoveOfcFavoriteRsp];
+  return [SCRemoveOfcFavoriteRsp builderWithPrototype:result];
 }
 - (SCRemoveOfcFavoriteRsp*) defaultInstance {
   return [SCRemoveOfcFavoriteRsp defaultInstance];
@@ -7861,8 +7422,8 @@ static SCRemoveOfcFavoriteRsp* defaultSCRemoveOfcFavoriteRspInstance = nil;
   return [self buildPartial];
 }
 - (SCRemoveOfcFavoriteRsp*) buildPartial {
-  SCRemoveOfcFavoriteRsp* returnMe = resultScremoveOfcFavoriteRsp;
-  self.resultScremoveOfcFavoriteRsp = nil;
+  SCRemoveOfcFavoriteRsp* returnMe = result;
+  self.result = nil;
   return returnMe;
 }
 - (SCRemoveOfcFavoriteRspBuilder*) mergeFrom:(SCRemoveOfcFavoriteRsp*) other {
@@ -7927,67 +7488,67 @@ static SCRemoveOfcFavoriteRsp* defaultSCRemoveOfcFavoriteRspInstance = nil;
   }
 }
 - (BOOL) hasEErrCode {
-  return resultScremoveOfcFavoriteRsp.hasEErrCode;
+  return result.hasEErrCode;
 }
 - (ERROR_CODE_TYPE) eErrCode {
-  return resultScremoveOfcFavoriteRsp.eErrCode;
+  return result.eErrCode;
 }
 - (SCRemoveOfcFavoriteRspBuilder*) setEErrCode:(ERROR_CODE_TYPE) value {
-  resultScremoveOfcFavoriteRsp.hasEErrCode = YES;
-  resultScremoveOfcFavoriteRsp.eErrCode = value;
+  result.hasEErrCode = YES;
+  result.eErrCode = value;
   return self;
 }
 - (SCRemoveOfcFavoriteRspBuilder*) clearEErrCode {
-  resultScremoveOfcFavoriteRsp.hasEErrCode = NO;
-  resultScremoveOfcFavoriteRsp.eErrCode = ERROR_CODE_TYPEErrorCodeTypeSuccess;
+  result.hasEErrCode = NO;
+  result.eErrCode = ERROR_CODE_TYPEErrorCodeTypeSuccess;
   return self;
 }
 - (BOOL) hasLSaveUserUuid {
-  return resultScremoveOfcFavoriteRsp.hasLSaveUserUuid;
+  return result.hasLSaveUserUuid;
 }
 - (SInt64) lSaveUserUuid {
-  return resultScremoveOfcFavoriteRsp.lSaveUserUuid;
+  return result.lSaveUserUuid;
 }
 - (SCRemoveOfcFavoriteRspBuilder*) setLSaveUserUuid:(SInt64) value {
-  resultScremoveOfcFavoriteRsp.hasLSaveUserUuid = YES;
-  resultScremoveOfcFavoriteRsp.lSaveUserUuid = value;
+  result.hasLSaveUserUuid = YES;
+  result.lSaveUserUuid = value;
   return self;
 }
 - (SCRemoveOfcFavoriteRspBuilder*) clearLSaveUserUuid {
-  resultScremoveOfcFavoriteRsp.hasLSaveUserUuid = NO;
-  resultScremoveOfcFavoriteRsp.lSaveUserUuid = 0L;
+  result.hasLSaveUserUuid = NO;
+  result.lSaveUserUuid = 0L;
   return self;
 }
 - (BOOL) hasLRoomId {
-  return resultScremoveOfcFavoriteRsp.hasLRoomId;
+  return result.hasLRoomId;
 }
 - (SInt64) lRoomId {
-  return resultScremoveOfcFavoriteRsp.lRoomId;
+  return result.lRoomId;
 }
 - (SCRemoveOfcFavoriteRspBuilder*) setLRoomId:(SInt64) value {
-  resultScremoveOfcFavoriteRsp.hasLRoomId = YES;
-  resultScremoveOfcFavoriteRsp.lRoomId = value;
+  result.hasLRoomId = YES;
+  result.lRoomId = value;
   return self;
 }
 - (SCRemoveOfcFavoriteRspBuilder*) clearLRoomId {
-  resultScremoveOfcFavoriteRsp.hasLRoomId = NO;
-  resultScremoveOfcFavoriteRsp.lRoomId = 0L;
+  result.hasLRoomId = NO;
+  result.lRoomId = 0L;
   return self;
 }
 - (BOOL) hasLHandId {
-  return resultScremoveOfcFavoriteRsp.hasLHandId;
+  return result.hasLHandId;
 }
 - (SInt64) lHandId {
-  return resultScremoveOfcFavoriteRsp.lHandId;
+  return result.lHandId;
 }
 - (SCRemoveOfcFavoriteRspBuilder*) setLHandId:(SInt64) value {
-  resultScremoveOfcFavoriteRsp.hasLHandId = YES;
-  resultScremoveOfcFavoriteRsp.lHandId = value;
+  result.hasLHandId = YES;
+  result.lHandId = value;
   return self;
 }
 - (SCRemoveOfcFavoriteRspBuilder*) clearLHandId {
-  resultScremoveOfcFavoriteRsp.hasLHandId = NO;
-  resultScremoveOfcFavoriteRsp.lHandId = 0L;
+  result.hasLHandId = NO;
+  result.lHandId = 0L;
   return self;
 }
 @end
@@ -8009,67 +7570,67 @@ static SCRemoveOfcFavoriteRsp* defaultSCRemoveOfcFavoriteRspInstance = nil;
 - (BOOL) hasUuid {
   return !!hasUuid_;
 }
-- (void) setHasUuid:(BOOL) _value_ {
-  hasUuid_ = !!_value_;
+- (void) setHasUuid:(BOOL) value_ {
+  hasUuid_ = !!value_;
 }
 @synthesize uuid;
 - (BOOL) hasLSaveUserUuid {
   return !!hasLSaveUserUuid_;
 }
-- (void) setHasLSaveUserUuid:(BOOL) _value_ {
-  hasLSaveUserUuid_ = !!_value_;
+- (void) setHasLSaveUserUuid:(BOOL) value_ {
+  hasLSaveUserUuid_ = !!value_;
 }
 @synthesize lSaveUserUuid;
 - (BOOL) hasLRoomId {
   return !!hasLRoomId_;
 }
-- (void) setHasLRoomId:(BOOL) _value_ {
-  hasLRoomId_ = !!_value_;
+- (void) setHasLRoomId:(BOOL) value_ {
+  hasLRoomId_ = !!value_;
 }
 @synthesize lRoomId;
 - (BOOL) hasLHandId {
   return !!hasLHandId_;
 }
-- (void) setHasLHandId:(BOOL) _value_ {
-  hasLHandId_ = !!_value_;
+- (void) setHasLHandId:(BOOL) value_ {
+  hasLHandId_ = !!value_;
 }
 @synthesize lHandId;
 - (BOOL) hasSFavoriteUrl {
   return !!hasSFavoriteUrl_;
 }
-- (void) setHasSFavoriteUrl:(BOOL) _value_ {
-  hasSFavoriteUrl_ = !!_value_;
+- (void) setHasSFavoriteUrl:(BOOL) value_ {
+  hasSFavoriteUrl_ = !!value_;
 }
 @synthesize sFavoriteUrl;
 - (BOOL) hasESaveFavoriteType {
   return !!hasESaveFavoriteType_;
 }
-- (void) setHasESaveFavoriteType:(BOOL) _value_ {
-  hasESaveFavoriteType_ = !!_value_;
+- (void) setHasESaveFavoriteType:(BOOL) value_ {
+  hasESaveFavoriteType_ = !!value_;
 }
 @synthesize eSaveFavoriteType;
 - (BOOL) hasSFavoriteName {
   return !!hasSFavoriteName_;
 }
-- (void) setHasSFavoriteName:(BOOL) _value_ {
-  hasSFavoriteName_ = !!_value_;
+- (void) setHasSFavoriteName:(BOOL) value_ {
+  hasSFavoriteName_ = !!value_;
 }
 @synthesize sFavoriteName;
 - (BOOL) hasELanguageType {
   return !!hasELanguageType_;
 }
-- (void) setHasELanguageType:(BOOL) _value_ {
-  hasELanguageType_ = !!_value_;
+- (void) setHasELanguageType:(BOOL) value_ {
+  hasELanguageType_ = !!value_;
 }
 @synthesize eLanguageType;
 - (BOOL) hasILanguageType {
   return !!hasILanguageType_;
 }
-- (void) setHasILanguageType:(BOOL) _value_ {
-  hasILanguageType_ = !!_value_;
+- (void) setHasILanguageType:(BOOL) value_ {
+  hasILanguageType_ = !!value_;
 }
 @synthesize iLanguageType;
-- (instancetype) init {
+- (id) init {
   if ((self = [super init])) {
     self.uuid = 0L;
     self.lSaveUserUuid = 0L;
@@ -8089,10 +7650,10 @@ static CSSaveFavoriteV2* defaultCSSaveFavoriteV2Instance = nil;
     defaultCSSaveFavoriteV2Instance = [[CSSaveFavoriteV2 alloc] init];
   }
 }
-+ (instancetype) defaultInstance {
++ (CSSaveFavoriteV2*) defaultInstance {
   return defaultCSSaveFavoriteV2Instance;
 }
-- (instancetype) defaultInstance {
+- (CSSaveFavoriteV2*) defaultInstance {
   return defaultCSSaveFavoriteV2Instance;
 }
 - (BOOL) isInitialized {
@@ -8216,48 +7777,18 @@ static CSSaveFavoriteV2* defaultCSSaveFavoriteV2Instance = nil;
     [output appendFormat:@"%@%@: %@\n", indent, @"sFavoriteUrl", self.sFavoriteUrl];
   }
   if (self.hasESaveFavoriteType) {
-    [output appendFormat:@"%@%@: %@\n", indent, @"eSaveFavoriteType", NSStringFromSAVE_FAVORITE_TYPE(self.eSaveFavoriteType)];
+    [output appendFormat:@"%@%@: %d\n", indent, @"eSaveFavoriteType", self.eSaveFavoriteType];
   }
   if (self.hasSFavoriteName) {
     [output appendFormat:@"%@%@: %@\n", indent, @"sFavoriteName", self.sFavoriteName];
   }
   if (self.hasELanguageType) {
-    [output appendFormat:@"%@%@: %@\n", indent, @"eLanguageType", NSStringFromLANGUAGE_TYPE(self.eLanguageType)];
+    [output appendFormat:@"%@%@: %d\n", indent, @"eLanguageType", self.eLanguageType];
   }
   if (self.hasILanguageType) {
     [output appendFormat:@"%@%@: %@\n", indent, @"iLanguageType", [NSNumber numberWithInteger:self.iLanguageType]];
   }
   [self.unknownFields writeDescriptionTo:output withIndent:indent];
-}
-- (void) storeInDictionary:(NSMutableDictionary *)dictionary {
-  if (self.hasUuid) {
-    [dictionary setObject: [NSNumber numberWithLongLong:self.uuid] forKey: @"uuid"];
-  }
-  if (self.hasLSaveUserUuid) {
-    [dictionary setObject: [NSNumber numberWithLongLong:self.lSaveUserUuid] forKey: @"lSaveUserUuid"];
-  }
-  if (self.hasLRoomId) {
-    [dictionary setObject: [NSNumber numberWithLongLong:self.lRoomId] forKey: @"lRoomId"];
-  }
-  if (self.hasLHandId) {
-    [dictionary setObject: [NSNumber numberWithLongLong:self.lHandId] forKey: @"lHandId"];
-  }
-  if (self.hasSFavoriteUrl) {
-    [dictionary setObject: self.sFavoriteUrl forKey: @"sFavoriteUrl"];
-  }
-  if (self.hasESaveFavoriteType) {
-    [dictionary setObject: @(self.eSaveFavoriteType) forKey: @"eSaveFavoriteType"];
-  }
-  if (self.hasSFavoriteName) {
-    [dictionary setObject: self.sFavoriteName forKey: @"sFavoriteName"];
-  }
-  if (self.hasELanguageType) {
-    [dictionary setObject: @(self.eLanguageType) forKey: @"eLanguageType"];
-  }
-  if (self.hasILanguageType) {
-    [dictionary setObject: [NSNumber numberWithInteger:self.iLanguageType] forKey: @"iLanguageType"];
-  }
-  [self.unknownFields storeInDictionary:dictionary];
 }
 - (BOOL) isEqual:(id)other {
   if (other == self) {
@@ -8323,26 +7854,26 @@ static CSSaveFavoriteV2* defaultCSSaveFavoriteV2Instance = nil;
 @end
 
 @interface CSSaveFavoriteV2Builder()
-@property (strong) CSSaveFavoriteV2* resultCssaveFavoriteV2;
+@property (strong) CSSaveFavoriteV2* result;
 @end
 
 @implementation CSSaveFavoriteV2Builder
-@synthesize resultCssaveFavoriteV2;
-- (instancetype) init {
+@synthesize result;
+- (id) init {
   if ((self = [super init])) {
-    self.resultCssaveFavoriteV2 = [[CSSaveFavoriteV2 alloc] init];
+    self.result = [[CSSaveFavoriteV2 alloc] init];
   }
   return self;
 }
 - (PBGeneratedMessage*) internalGetResult {
-  return resultCssaveFavoriteV2;
+  return result;
 }
 - (CSSaveFavoriteV2Builder*) clear {
-  self.resultCssaveFavoriteV2 = [[CSSaveFavoriteV2 alloc] init];
+  self.result = [[CSSaveFavoriteV2 alloc] init];
   return self;
 }
 - (CSSaveFavoriteV2Builder*) clone {
-  return [CSSaveFavoriteV2 builderWithPrototype:resultCssaveFavoriteV2];
+  return [CSSaveFavoriteV2 builderWithPrototype:result];
 }
 - (CSSaveFavoriteV2*) defaultInstance {
   return [CSSaveFavoriteV2 defaultInstance];
@@ -8352,8 +7883,8 @@ static CSSaveFavoriteV2* defaultCSSaveFavoriteV2Instance = nil;
   return [self buildPartial];
 }
 - (CSSaveFavoriteV2*) buildPartial {
-  CSSaveFavoriteV2* returnMe = resultCssaveFavoriteV2;
-  self.resultCssaveFavoriteV2 = nil;
+  CSSaveFavoriteV2* returnMe = result;
+  self.result = nil;
   return returnMe;
 }
 - (CSSaveFavoriteV2Builder*) mergeFrom:(CSSaveFavoriteV2*) other {
@@ -8458,147 +7989,147 @@ static CSSaveFavoriteV2* defaultCSSaveFavoriteV2Instance = nil;
   }
 }
 - (BOOL) hasUuid {
-  return resultCssaveFavoriteV2.hasUuid;
+  return result.hasUuid;
 }
 - (SInt64) uuid {
-  return resultCssaveFavoriteV2.uuid;
+  return result.uuid;
 }
 - (CSSaveFavoriteV2Builder*) setUuid:(SInt64) value {
-  resultCssaveFavoriteV2.hasUuid = YES;
-  resultCssaveFavoriteV2.uuid = value;
+  result.hasUuid = YES;
+  result.uuid = value;
   return self;
 }
 - (CSSaveFavoriteV2Builder*) clearUuid {
-  resultCssaveFavoriteV2.hasUuid = NO;
-  resultCssaveFavoriteV2.uuid = 0L;
+  result.hasUuid = NO;
+  result.uuid = 0L;
   return self;
 }
 - (BOOL) hasLSaveUserUuid {
-  return resultCssaveFavoriteV2.hasLSaveUserUuid;
+  return result.hasLSaveUserUuid;
 }
 - (SInt64) lSaveUserUuid {
-  return resultCssaveFavoriteV2.lSaveUserUuid;
+  return result.lSaveUserUuid;
 }
 - (CSSaveFavoriteV2Builder*) setLSaveUserUuid:(SInt64) value {
-  resultCssaveFavoriteV2.hasLSaveUserUuid = YES;
-  resultCssaveFavoriteV2.lSaveUserUuid = value;
+  result.hasLSaveUserUuid = YES;
+  result.lSaveUserUuid = value;
   return self;
 }
 - (CSSaveFavoriteV2Builder*) clearLSaveUserUuid {
-  resultCssaveFavoriteV2.hasLSaveUserUuid = NO;
-  resultCssaveFavoriteV2.lSaveUserUuid = 0L;
+  result.hasLSaveUserUuid = NO;
+  result.lSaveUserUuid = 0L;
   return self;
 }
 - (BOOL) hasLRoomId {
-  return resultCssaveFavoriteV2.hasLRoomId;
+  return result.hasLRoomId;
 }
 - (SInt64) lRoomId {
-  return resultCssaveFavoriteV2.lRoomId;
+  return result.lRoomId;
 }
 - (CSSaveFavoriteV2Builder*) setLRoomId:(SInt64) value {
-  resultCssaveFavoriteV2.hasLRoomId = YES;
-  resultCssaveFavoriteV2.lRoomId = value;
+  result.hasLRoomId = YES;
+  result.lRoomId = value;
   return self;
 }
 - (CSSaveFavoriteV2Builder*) clearLRoomId {
-  resultCssaveFavoriteV2.hasLRoomId = NO;
-  resultCssaveFavoriteV2.lRoomId = 0L;
+  result.hasLRoomId = NO;
+  result.lRoomId = 0L;
   return self;
 }
 - (BOOL) hasLHandId {
-  return resultCssaveFavoriteV2.hasLHandId;
+  return result.hasLHandId;
 }
 - (SInt64) lHandId {
-  return resultCssaveFavoriteV2.lHandId;
+  return result.lHandId;
 }
 - (CSSaveFavoriteV2Builder*) setLHandId:(SInt64) value {
-  resultCssaveFavoriteV2.hasLHandId = YES;
-  resultCssaveFavoriteV2.lHandId = value;
+  result.hasLHandId = YES;
+  result.lHandId = value;
   return self;
 }
 - (CSSaveFavoriteV2Builder*) clearLHandId {
-  resultCssaveFavoriteV2.hasLHandId = NO;
-  resultCssaveFavoriteV2.lHandId = 0L;
+  result.hasLHandId = NO;
+  result.lHandId = 0L;
   return self;
 }
 - (BOOL) hasSFavoriteUrl {
-  return resultCssaveFavoriteV2.hasSFavoriteUrl;
+  return result.hasSFavoriteUrl;
 }
 - (NSString*) sFavoriteUrl {
-  return resultCssaveFavoriteV2.sFavoriteUrl;
+  return result.sFavoriteUrl;
 }
 - (CSSaveFavoriteV2Builder*) setSFavoriteUrl:(NSString*) value {
-  resultCssaveFavoriteV2.hasSFavoriteUrl = YES;
-  resultCssaveFavoriteV2.sFavoriteUrl = value;
+  result.hasSFavoriteUrl = YES;
+  result.sFavoriteUrl = value;
   return self;
 }
 - (CSSaveFavoriteV2Builder*) clearSFavoriteUrl {
-  resultCssaveFavoriteV2.hasSFavoriteUrl = NO;
-  resultCssaveFavoriteV2.sFavoriteUrl = @"";
+  result.hasSFavoriteUrl = NO;
+  result.sFavoriteUrl = @"";
   return self;
 }
 - (BOOL) hasESaveFavoriteType {
-  return resultCssaveFavoriteV2.hasESaveFavoriteType;
+  return result.hasESaveFavoriteType;
 }
 - (SAVE_FAVORITE_TYPE) eSaveFavoriteType {
-  return resultCssaveFavoriteV2.eSaveFavoriteType;
+  return result.eSaveFavoriteType;
 }
 - (CSSaveFavoriteV2Builder*) setESaveFavoriteType:(SAVE_FAVORITE_TYPE) value {
-  resultCssaveFavoriteV2.hasESaveFavoriteType = YES;
-  resultCssaveFavoriteV2.eSaveFavoriteType = value;
+  result.hasESaveFavoriteType = YES;
+  result.eSaveFavoriteType = value;
   return self;
 }
 - (CSSaveFavoriteV2Builder*) clearESaveFavoriteType {
-  resultCssaveFavoriteV2.hasESaveFavoriteType = NO;
-  resultCssaveFavoriteV2.eSaveFavoriteType = SAVE_FAVORITE_TYPESaveFavoriteTypeId;
+  result.hasESaveFavoriteType = NO;
+  result.eSaveFavoriteType = SAVE_FAVORITE_TYPESaveFavoriteTypeId;
   return self;
 }
 - (BOOL) hasSFavoriteName {
-  return resultCssaveFavoriteV2.hasSFavoriteName;
+  return result.hasSFavoriteName;
 }
 - (NSString*) sFavoriteName {
-  return resultCssaveFavoriteV2.sFavoriteName;
+  return result.sFavoriteName;
 }
 - (CSSaveFavoriteV2Builder*) setSFavoriteName:(NSString*) value {
-  resultCssaveFavoriteV2.hasSFavoriteName = YES;
-  resultCssaveFavoriteV2.sFavoriteName = value;
+  result.hasSFavoriteName = YES;
+  result.sFavoriteName = value;
   return self;
 }
 - (CSSaveFavoriteV2Builder*) clearSFavoriteName {
-  resultCssaveFavoriteV2.hasSFavoriteName = NO;
-  resultCssaveFavoriteV2.sFavoriteName = @"";
+  result.hasSFavoriteName = NO;
+  result.sFavoriteName = @"";
   return self;
 }
 - (BOOL) hasELanguageType {
-  return resultCssaveFavoriteV2.hasELanguageType;
+  return result.hasELanguageType;
 }
 - (LANGUAGE_TYPE) eLanguageType {
-  return resultCssaveFavoriteV2.eLanguageType;
+  return result.eLanguageType;
 }
 - (CSSaveFavoriteV2Builder*) setELanguageType:(LANGUAGE_TYPE) value {
-  resultCssaveFavoriteV2.hasELanguageType = YES;
-  resultCssaveFavoriteV2.eLanguageType = value;
+  result.hasELanguageType = YES;
+  result.eLanguageType = value;
   return self;
 }
 - (CSSaveFavoriteV2Builder*) clearELanguageType {
-  resultCssaveFavoriteV2.hasELanguageType = NO;
-  resultCssaveFavoriteV2.eLanguageType = LANGUAGE_TYPELanguageTypeSimplifiedChinese;
+  result.hasELanguageType = NO;
+  result.eLanguageType = LANGUAGE_TYPELanguageTypeSimplifiedChinese;
   return self;
 }
 - (BOOL) hasILanguageType {
-  return resultCssaveFavoriteV2.hasILanguageType;
+  return result.hasILanguageType;
 }
 - (SInt32) iLanguageType {
-  return resultCssaveFavoriteV2.iLanguageType;
+  return result.iLanguageType;
 }
 - (CSSaveFavoriteV2Builder*) setILanguageType:(SInt32) value {
-  resultCssaveFavoriteV2.hasILanguageType = YES;
-  resultCssaveFavoriteV2.iLanguageType = value;
+  result.hasILanguageType = YES;
+  result.iLanguageType = value;
   return self;
 }
 - (CSSaveFavoriteV2Builder*) clearILanguageType {
-  resultCssaveFavoriteV2.hasILanguageType = NO;
-  resultCssaveFavoriteV2.iLanguageType = 0;
+  result.hasILanguageType = NO;
+  result.iLanguageType = 0;
   return self;
 }
 @end
@@ -8614,25 +8145,25 @@ static CSSaveFavoriteV2* defaultCSSaveFavoriteV2Instance = nil;
 - (BOOL) hasEErrCode {
   return !!hasEErrCode_;
 }
-- (void) setHasEErrCode:(BOOL) _value_ {
-  hasEErrCode_ = !!_value_;
+- (void) setHasEErrCode:(BOOL) value_ {
+  hasEErrCode_ = !!value_;
 }
 @synthesize eErrCode;
 - (BOOL) hasStFavoritePokerHistoryInfo {
   return !!hasStFavoritePokerHistoryInfo_;
 }
-- (void) setHasStFavoritePokerHistoryInfo:(BOOL) _value_ {
-  hasStFavoritePokerHistoryInfo_ = !!_value_;
+- (void) setHasStFavoritePokerHistoryInfo:(BOOL) value_ {
+  hasStFavoritePokerHistoryInfo_ = !!value_;
 }
 @synthesize stFavoritePokerHistoryInfo;
 - (BOOL) hasLGameRoomId {
   return !!hasLGameRoomId_;
 }
-- (void) setHasLGameRoomId:(BOOL) _value_ {
-  hasLGameRoomId_ = !!_value_;
+- (void) setHasLGameRoomId:(BOOL) value_ {
+  hasLGameRoomId_ = !!value_;
 }
 @synthesize lGameRoomId;
-- (instancetype) init {
+- (id) init {
   if ((self = [super init])) {
     self.eErrCode = ERROR_CODE_TYPEErrorCodeTypeSuccess;
     self.stFavoritePokerHistoryInfo = [FavoritePokerHistoryInfo defaultInstance];
@@ -8646,10 +8177,10 @@ static SCSaveFavoriteV2Rsp* defaultSCSaveFavoriteV2RspInstance = nil;
     defaultSCSaveFavoriteV2RspInstance = [[SCSaveFavoriteV2Rsp alloc] init];
   }
 }
-+ (instancetype) defaultInstance {
++ (SCSaveFavoriteV2Rsp*) defaultInstance {
   return defaultSCSaveFavoriteV2RspInstance;
 }
-- (instancetype) defaultInstance {
+- (SCSaveFavoriteV2Rsp*) defaultInstance {
   return defaultSCSaveFavoriteV2RspInstance;
 }
 - (BOOL) isInitialized {
@@ -8727,7 +8258,7 @@ static SCSaveFavoriteV2Rsp* defaultSCSaveFavoriteV2RspInstance = nil;
 }
 - (void) writeDescriptionTo:(NSMutableString*) output withIndent:(NSString*) indent {
   if (self.hasEErrCode) {
-    [output appendFormat:@"%@%@: %@\n", indent, @"eErrCode", NSStringFromERROR_CODE_TYPE(self.eErrCode)];
+    [output appendFormat:@"%@%@: %d\n", indent, @"eErrCode", self.eErrCode];
   }
   if (self.hasStFavoritePokerHistoryInfo) {
     [output appendFormat:@"%@%@ {\n", indent, @"stFavoritePokerHistoryInfo"];
@@ -8739,20 +8270,6 @@ static SCSaveFavoriteV2Rsp* defaultSCSaveFavoriteV2RspInstance = nil;
     [output appendFormat:@"%@%@: %@\n", indent, @"lGameRoomId", [NSNumber numberWithLongLong:self.lGameRoomId]];
   }
   [self.unknownFields writeDescriptionTo:output withIndent:indent];
-}
-- (void) storeInDictionary:(NSMutableDictionary *)dictionary {
-  if (self.hasEErrCode) {
-    [dictionary setObject: @(self.eErrCode) forKey: @"eErrCode"];
-  }
-  if (self.hasStFavoritePokerHistoryInfo) {
-   NSMutableDictionary *messageDictionary = [NSMutableDictionary dictionary]; 
-   [self.stFavoritePokerHistoryInfo storeInDictionary:messageDictionary];
-   [dictionary setObject:[NSDictionary dictionaryWithDictionary:messageDictionary] forKey:@"stFavoritePokerHistoryInfo"];
-  }
-  if (self.hasLGameRoomId) {
-    [dictionary setObject: [NSNumber numberWithLongLong:self.lGameRoomId] forKey: @"lGameRoomId"];
-  }
-  [self.unknownFields storeInDictionary:dictionary];
 }
 - (BOOL) isEqual:(id)other {
   if (other == self) {
@@ -8788,26 +8305,26 @@ static SCSaveFavoriteV2Rsp* defaultSCSaveFavoriteV2RspInstance = nil;
 @end
 
 @interface SCSaveFavoriteV2RspBuilder()
-@property (strong) SCSaveFavoriteV2Rsp* resultScsaveFavoriteV2Rsp;
+@property (strong) SCSaveFavoriteV2Rsp* result;
 @end
 
 @implementation SCSaveFavoriteV2RspBuilder
-@synthesize resultScsaveFavoriteV2Rsp;
-- (instancetype) init {
+@synthesize result;
+- (id) init {
   if ((self = [super init])) {
-    self.resultScsaveFavoriteV2Rsp = [[SCSaveFavoriteV2Rsp alloc] init];
+    self.result = [[SCSaveFavoriteV2Rsp alloc] init];
   }
   return self;
 }
 - (PBGeneratedMessage*) internalGetResult {
-  return resultScsaveFavoriteV2Rsp;
+  return result;
 }
 - (SCSaveFavoriteV2RspBuilder*) clear {
-  self.resultScsaveFavoriteV2Rsp = [[SCSaveFavoriteV2Rsp alloc] init];
+  self.result = [[SCSaveFavoriteV2Rsp alloc] init];
   return self;
 }
 - (SCSaveFavoriteV2RspBuilder*) clone {
-  return [SCSaveFavoriteV2Rsp builderWithPrototype:resultScsaveFavoriteV2Rsp];
+  return [SCSaveFavoriteV2Rsp builderWithPrototype:result];
 }
 - (SCSaveFavoriteV2Rsp*) defaultInstance {
   return [SCSaveFavoriteV2Rsp defaultInstance];
@@ -8817,8 +8334,8 @@ static SCSaveFavoriteV2Rsp* defaultSCSaveFavoriteV2RspInstance = nil;
   return [self buildPartial];
 }
 - (SCSaveFavoriteV2Rsp*) buildPartial {
-  SCSaveFavoriteV2Rsp* returnMe = resultScsaveFavoriteV2Rsp;
-  self.resultScsaveFavoriteV2Rsp = nil;
+  SCSaveFavoriteV2Rsp* returnMe = result;
+  self.result = nil;
   return returnMe;
 }
 - (SCSaveFavoriteV2RspBuilder*) mergeFrom:(SCSaveFavoriteV2Rsp*) other {
@@ -8881,65 +8398,65 @@ static SCSaveFavoriteV2Rsp* defaultSCSaveFavoriteV2RspInstance = nil;
   }
 }
 - (BOOL) hasEErrCode {
-  return resultScsaveFavoriteV2Rsp.hasEErrCode;
+  return result.hasEErrCode;
 }
 - (ERROR_CODE_TYPE) eErrCode {
-  return resultScsaveFavoriteV2Rsp.eErrCode;
+  return result.eErrCode;
 }
 - (SCSaveFavoriteV2RspBuilder*) setEErrCode:(ERROR_CODE_TYPE) value {
-  resultScsaveFavoriteV2Rsp.hasEErrCode = YES;
-  resultScsaveFavoriteV2Rsp.eErrCode = value;
+  result.hasEErrCode = YES;
+  result.eErrCode = value;
   return self;
 }
 - (SCSaveFavoriteV2RspBuilder*) clearEErrCode {
-  resultScsaveFavoriteV2Rsp.hasEErrCode = NO;
-  resultScsaveFavoriteV2Rsp.eErrCode = ERROR_CODE_TYPEErrorCodeTypeSuccess;
+  result.hasEErrCode = NO;
+  result.eErrCode = ERROR_CODE_TYPEErrorCodeTypeSuccess;
   return self;
 }
 - (BOOL) hasStFavoritePokerHistoryInfo {
-  return resultScsaveFavoriteV2Rsp.hasStFavoritePokerHistoryInfo;
+  return result.hasStFavoritePokerHistoryInfo;
 }
 - (FavoritePokerHistoryInfo*) stFavoritePokerHistoryInfo {
-  return resultScsaveFavoriteV2Rsp.stFavoritePokerHistoryInfo;
+  return result.stFavoritePokerHistoryInfo;
 }
 - (SCSaveFavoriteV2RspBuilder*) setStFavoritePokerHistoryInfo:(FavoritePokerHistoryInfo*) value {
-  resultScsaveFavoriteV2Rsp.hasStFavoritePokerHistoryInfo = YES;
-  resultScsaveFavoriteV2Rsp.stFavoritePokerHistoryInfo = value;
+  result.hasStFavoritePokerHistoryInfo = YES;
+  result.stFavoritePokerHistoryInfo = value;
   return self;
 }
 - (SCSaveFavoriteV2RspBuilder*) setStFavoritePokerHistoryInfoBuilder:(FavoritePokerHistoryInfoBuilder*) builderForValue {
   return [self setStFavoritePokerHistoryInfo:[builderForValue build]];
 }
 - (SCSaveFavoriteV2RspBuilder*) mergeStFavoritePokerHistoryInfo:(FavoritePokerHistoryInfo*) value {
-  if (resultScsaveFavoriteV2Rsp.hasStFavoritePokerHistoryInfo &&
-      resultScsaveFavoriteV2Rsp.stFavoritePokerHistoryInfo != [FavoritePokerHistoryInfo defaultInstance]) {
-    resultScsaveFavoriteV2Rsp.stFavoritePokerHistoryInfo =
-      [[[FavoritePokerHistoryInfo builderWithPrototype:resultScsaveFavoriteV2Rsp.stFavoritePokerHistoryInfo] mergeFrom:value] buildPartial];
+  if (result.hasStFavoritePokerHistoryInfo &&
+      result.stFavoritePokerHistoryInfo != [FavoritePokerHistoryInfo defaultInstance]) {
+    result.stFavoritePokerHistoryInfo =
+      [[[FavoritePokerHistoryInfo builderWithPrototype:result.stFavoritePokerHistoryInfo] mergeFrom:value] buildPartial];
   } else {
-    resultScsaveFavoriteV2Rsp.stFavoritePokerHistoryInfo = value;
+    result.stFavoritePokerHistoryInfo = value;
   }
-  resultScsaveFavoriteV2Rsp.hasStFavoritePokerHistoryInfo = YES;
+  result.hasStFavoritePokerHistoryInfo = YES;
   return self;
 }
 - (SCSaveFavoriteV2RspBuilder*) clearStFavoritePokerHistoryInfo {
-  resultScsaveFavoriteV2Rsp.hasStFavoritePokerHistoryInfo = NO;
-  resultScsaveFavoriteV2Rsp.stFavoritePokerHistoryInfo = [FavoritePokerHistoryInfo defaultInstance];
+  result.hasStFavoritePokerHistoryInfo = NO;
+  result.stFavoritePokerHistoryInfo = [FavoritePokerHistoryInfo defaultInstance];
   return self;
 }
 - (BOOL) hasLGameRoomId {
-  return resultScsaveFavoriteV2Rsp.hasLGameRoomId;
+  return result.hasLGameRoomId;
 }
 - (SInt64) lGameRoomId {
-  return resultScsaveFavoriteV2Rsp.lGameRoomId;
+  return result.lGameRoomId;
 }
 - (SCSaveFavoriteV2RspBuilder*) setLGameRoomId:(SInt64) value {
-  resultScsaveFavoriteV2Rsp.hasLGameRoomId = YES;
-  resultScsaveFavoriteV2Rsp.lGameRoomId = value;
+  result.hasLGameRoomId = YES;
+  result.lGameRoomId = value;
   return self;
 }
 - (SCSaveFavoriteV2RspBuilder*) clearLGameRoomId {
-  resultScsaveFavoriteV2Rsp.hasLGameRoomId = NO;
-  resultScsaveFavoriteV2Rsp.lGameRoomId = 0L;
+  result.hasLGameRoomId = NO;
+  result.lGameRoomId = 0L;
   return self;
 }
 @end
@@ -8961,67 +8478,67 @@ static SCSaveFavoriteV2Rsp* defaultSCSaveFavoriteV2RspInstance = nil;
 - (BOOL) hasUuid {
   return !!hasUuid_;
 }
-- (void) setHasUuid:(BOOL) _value_ {
-  hasUuid_ = !!_value_;
+- (void) setHasUuid:(BOOL) value_ {
+  hasUuid_ = !!value_;
 }
 @synthesize uuid;
 - (BOOL) hasLSaveUserUuid {
   return !!hasLSaveUserUuid_;
 }
-- (void) setHasLSaveUserUuid:(BOOL) _value_ {
-  hasLSaveUserUuid_ = !!_value_;
+- (void) setHasLSaveUserUuid:(BOOL) value_ {
+  hasLSaveUserUuid_ = !!value_;
 }
 @synthesize lSaveUserUuid;
 - (BOOL) hasLRoomId {
   return !!hasLRoomId_;
 }
-- (void) setHasLRoomId:(BOOL) _value_ {
-  hasLRoomId_ = !!_value_;
+- (void) setHasLRoomId:(BOOL) value_ {
+  hasLRoomId_ = !!value_;
 }
 @synthesize lRoomId;
 - (BOOL) hasLHandId {
   return !!hasLHandId_;
 }
-- (void) setHasLHandId:(BOOL) _value_ {
-  hasLHandId_ = !!_value_;
+- (void) setHasLHandId:(BOOL) value_ {
+  hasLHandId_ = !!value_;
 }
 @synthesize lHandId;
 - (BOOL) hasSFavoriteUrl {
   return !!hasSFavoriteUrl_;
 }
-- (void) setHasSFavoriteUrl:(BOOL) _value_ {
-  hasSFavoriteUrl_ = !!_value_;
+- (void) setHasSFavoriteUrl:(BOOL) value_ {
+  hasSFavoriteUrl_ = !!value_;
 }
 @synthesize sFavoriteUrl;
 - (BOOL) hasESaveFavoriteType {
   return !!hasESaveFavoriteType_;
 }
-- (void) setHasESaveFavoriteType:(BOOL) _value_ {
-  hasESaveFavoriteType_ = !!_value_;
+- (void) setHasESaveFavoriteType:(BOOL) value_ {
+  hasESaveFavoriteType_ = !!value_;
 }
 @synthesize eSaveFavoriteType;
 - (BOOL) hasSFavoriteName {
   return !!hasSFavoriteName_;
 }
-- (void) setHasSFavoriteName:(BOOL) _value_ {
-  hasSFavoriteName_ = !!_value_;
+- (void) setHasSFavoriteName:(BOOL) value_ {
+  hasSFavoriteName_ = !!value_;
 }
 @synthesize sFavoriteName;
 - (BOOL) hasELanguageType {
   return !!hasELanguageType_;
 }
-- (void) setHasELanguageType:(BOOL) _value_ {
-  hasELanguageType_ = !!_value_;
+- (void) setHasELanguageType:(BOOL) value_ {
+  hasELanguageType_ = !!value_;
 }
 @synthesize eLanguageType;
 - (BOOL) hasILanguageType {
   return !!hasILanguageType_;
 }
-- (void) setHasILanguageType:(BOOL) _value_ {
-  hasILanguageType_ = !!_value_;
+- (void) setHasILanguageType:(BOOL) value_ {
+  hasILanguageType_ = !!value_;
 }
 @synthesize iLanguageType;
-- (instancetype) init {
+- (id) init {
   if ((self = [super init])) {
     self.uuid = 0L;
     self.lSaveUserUuid = 0L;
@@ -9041,10 +8558,10 @@ static CSSaveOfcFavorite* defaultCSSaveOfcFavoriteInstance = nil;
     defaultCSSaveOfcFavoriteInstance = [[CSSaveOfcFavorite alloc] init];
   }
 }
-+ (instancetype) defaultInstance {
++ (CSSaveOfcFavorite*) defaultInstance {
   return defaultCSSaveOfcFavoriteInstance;
 }
-- (instancetype) defaultInstance {
+- (CSSaveOfcFavorite*) defaultInstance {
   return defaultCSSaveOfcFavoriteInstance;
 }
 - (BOOL) isInitialized {
@@ -9168,48 +8685,18 @@ static CSSaveOfcFavorite* defaultCSSaveOfcFavoriteInstance = nil;
     [output appendFormat:@"%@%@: %@\n", indent, @"sFavoriteUrl", self.sFavoriteUrl];
   }
   if (self.hasESaveFavoriteType) {
-    [output appendFormat:@"%@%@: %@\n", indent, @"eSaveFavoriteType", NSStringFromSAVE_FAVORITE_TYPE(self.eSaveFavoriteType)];
+    [output appendFormat:@"%@%@: %d\n", indent, @"eSaveFavoriteType", self.eSaveFavoriteType];
   }
   if (self.hasSFavoriteName) {
     [output appendFormat:@"%@%@: %@\n", indent, @"sFavoriteName", self.sFavoriteName];
   }
   if (self.hasELanguageType) {
-    [output appendFormat:@"%@%@: %@\n", indent, @"eLanguageType", NSStringFromLANGUAGE_TYPE(self.eLanguageType)];
+    [output appendFormat:@"%@%@: %d\n", indent, @"eLanguageType", self.eLanguageType];
   }
   if (self.hasILanguageType) {
     [output appendFormat:@"%@%@: %@\n", indent, @"iLanguageType", [NSNumber numberWithInteger:self.iLanguageType]];
   }
   [self.unknownFields writeDescriptionTo:output withIndent:indent];
-}
-- (void) storeInDictionary:(NSMutableDictionary *)dictionary {
-  if (self.hasUuid) {
-    [dictionary setObject: [NSNumber numberWithLongLong:self.uuid] forKey: @"uuid"];
-  }
-  if (self.hasLSaveUserUuid) {
-    [dictionary setObject: [NSNumber numberWithLongLong:self.lSaveUserUuid] forKey: @"lSaveUserUuid"];
-  }
-  if (self.hasLRoomId) {
-    [dictionary setObject: [NSNumber numberWithLongLong:self.lRoomId] forKey: @"lRoomId"];
-  }
-  if (self.hasLHandId) {
-    [dictionary setObject: [NSNumber numberWithLongLong:self.lHandId] forKey: @"lHandId"];
-  }
-  if (self.hasSFavoriteUrl) {
-    [dictionary setObject: self.sFavoriteUrl forKey: @"sFavoriteUrl"];
-  }
-  if (self.hasESaveFavoriteType) {
-    [dictionary setObject: @(self.eSaveFavoriteType) forKey: @"eSaveFavoriteType"];
-  }
-  if (self.hasSFavoriteName) {
-    [dictionary setObject: self.sFavoriteName forKey: @"sFavoriteName"];
-  }
-  if (self.hasELanguageType) {
-    [dictionary setObject: @(self.eLanguageType) forKey: @"eLanguageType"];
-  }
-  if (self.hasILanguageType) {
-    [dictionary setObject: [NSNumber numberWithInteger:self.iLanguageType] forKey: @"iLanguageType"];
-  }
-  [self.unknownFields storeInDictionary:dictionary];
 }
 - (BOOL) isEqual:(id)other {
   if (other == self) {
@@ -9275,26 +8762,26 @@ static CSSaveOfcFavorite* defaultCSSaveOfcFavoriteInstance = nil;
 @end
 
 @interface CSSaveOfcFavoriteBuilder()
-@property (strong) CSSaveOfcFavorite* resultCssaveOfcFavorite;
+@property (strong) CSSaveOfcFavorite* result;
 @end
 
 @implementation CSSaveOfcFavoriteBuilder
-@synthesize resultCssaveOfcFavorite;
-- (instancetype) init {
+@synthesize result;
+- (id) init {
   if ((self = [super init])) {
-    self.resultCssaveOfcFavorite = [[CSSaveOfcFavorite alloc] init];
+    self.result = [[CSSaveOfcFavorite alloc] init];
   }
   return self;
 }
 - (PBGeneratedMessage*) internalGetResult {
-  return resultCssaveOfcFavorite;
+  return result;
 }
 - (CSSaveOfcFavoriteBuilder*) clear {
-  self.resultCssaveOfcFavorite = [[CSSaveOfcFavorite alloc] init];
+  self.result = [[CSSaveOfcFavorite alloc] init];
   return self;
 }
 - (CSSaveOfcFavoriteBuilder*) clone {
-  return [CSSaveOfcFavorite builderWithPrototype:resultCssaveOfcFavorite];
+  return [CSSaveOfcFavorite builderWithPrototype:result];
 }
 - (CSSaveOfcFavorite*) defaultInstance {
   return [CSSaveOfcFavorite defaultInstance];
@@ -9304,8 +8791,8 @@ static CSSaveOfcFavorite* defaultCSSaveOfcFavoriteInstance = nil;
   return [self buildPartial];
 }
 - (CSSaveOfcFavorite*) buildPartial {
-  CSSaveOfcFavorite* returnMe = resultCssaveOfcFavorite;
-  self.resultCssaveOfcFavorite = nil;
+  CSSaveOfcFavorite* returnMe = result;
+  self.result = nil;
   return returnMe;
 }
 - (CSSaveOfcFavoriteBuilder*) mergeFrom:(CSSaveOfcFavorite*) other {
@@ -9410,147 +8897,147 @@ static CSSaveOfcFavorite* defaultCSSaveOfcFavoriteInstance = nil;
   }
 }
 - (BOOL) hasUuid {
-  return resultCssaveOfcFavorite.hasUuid;
+  return result.hasUuid;
 }
 - (SInt64) uuid {
-  return resultCssaveOfcFavorite.uuid;
+  return result.uuid;
 }
 - (CSSaveOfcFavoriteBuilder*) setUuid:(SInt64) value {
-  resultCssaveOfcFavorite.hasUuid = YES;
-  resultCssaveOfcFavorite.uuid = value;
+  result.hasUuid = YES;
+  result.uuid = value;
   return self;
 }
 - (CSSaveOfcFavoriteBuilder*) clearUuid {
-  resultCssaveOfcFavorite.hasUuid = NO;
-  resultCssaveOfcFavorite.uuid = 0L;
+  result.hasUuid = NO;
+  result.uuid = 0L;
   return self;
 }
 - (BOOL) hasLSaveUserUuid {
-  return resultCssaveOfcFavorite.hasLSaveUserUuid;
+  return result.hasLSaveUserUuid;
 }
 - (SInt64) lSaveUserUuid {
-  return resultCssaveOfcFavorite.lSaveUserUuid;
+  return result.lSaveUserUuid;
 }
 - (CSSaveOfcFavoriteBuilder*) setLSaveUserUuid:(SInt64) value {
-  resultCssaveOfcFavorite.hasLSaveUserUuid = YES;
-  resultCssaveOfcFavorite.lSaveUserUuid = value;
+  result.hasLSaveUserUuid = YES;
+  result.lSaveUserUuid = value;
   return self;
 }
 - (CSSaveOfcFavoriteBuilder*) clearLSaveUserUuid {
-  resultCssaveOfcFavorite.hasLSaveUserUuid = NO;
-  resultCssaveOfcFavorite.lSaveUserUuid = 0L;
+  result.hasLSaveUserUuid = NO;
+  result.lSaveUserUuid = 0L;
   return self;
 }
 - (BOOL) hasLRoomId {
-  return resultCssaveOfcFavorite.hasLRoomId;
+  return result.hasLRoomId;
 }
 - (SInt64) lRoomId {
-  return resultCssaveOfcFavorite.lRoomId;
+  return result.lRoomId;
 }
 - (CSSaveOfcFavoriteBuilder*) setLRoomId:(SInt64) value {
-  resultCssaveOfcFavorite.hasLRoomId = YES;
-  resultCssaveOfcFavorite.lRoomId = value;
+  result.hasLRoomId = YES;
+  result.lRoomId = value;
   return self;
 }
 - (CSSaveOfcFavoriteBuilder*) clearLRoomId {
-  resultCssaveOfcFavorite.hasLRoomId = NO;
-  resultCssaveOfcFavorite.lRoomId = 0L;
+  result.hasLRoomId = NO;
+  result.lRoomId = 0L;
   return self;
 }
 - (BOOL) hasLHandId {
-  return resultCssaveOfcFavorite.hasLHandId;
+  return result.hasLHandId;
 }
 - (SInt64) lHandId {
-  return resultCssaveOfcFavorite.lHandId;
+  return result.lHandId;
 }
 - (CSSaveOfcFavoriteBuilder*) setLHandId:(SInt64) value {
-  resultCssaveOfcFavorite.hasLHandId = YES;
-  resultCssaveOfcFavorite.lHandId = value;
+  result.hasLHandId = YES;
+  result.lHandId = value;
   return self;
 }
 - (CSSaveOfcFavoriteBuilder*) clearLHandId {
-  resultCssaveOfcFavorite.hasLHandId = NO;
-  resultCssaveOfcFavorite.lHandId = 0L;
+  result.hasLHandId = NO;
+  result.lHandId = 0L;
   return self;
 }
 - (BOOL) hasSFavoriteUrl {
-  return resultCssaveOfcFavorite.hasSFavoriteUrl;
+  return result.hasSFavoriteUrl;
 }
 - (NSString*) sFavoriteUrl {
-  return resultCssaveOfcFavorite.sFavoriteUrl;
+  return result.sFavoriteUrl;
 }
 - (CSSaveOfcFavoriteBuilder*) setSFavoriteUrl:(NSString*) value {
-  resultCssaveOfcFavorite.hasSFavoriteUrl = YES;
-  resultCssaveOfcFavorite.sFavoriteUrl = value;
+  result.hasSFavoriteUrl = YES;
+  result.sFavoriteUrl = value;
   return self;
 }
 - (CSSaveOfcFavoriteBuilder*) clearSFavoriteUrl {
-  resultCssaveOfcFavorite.hasSFavoriteUrl = NO;
-  resultCssaveOfcFavorite.sFavoriteUrl = @"";
+  result.hasSFavoriteUrl = NO;
+  result.sFavoriteUrl = @"";
   return self;
 }
 - (BOOL) hasESaveFavoriteType {
-  return resultCssaveOfcFavorite.hasESaveFavoriteType;
+  return result.hasESaveFavoriteType;
 }
 - (SAVE_FAVORITE_TYPE) eSaveFavoriteType {
-  return resultCssaveOfcFavorite.eSaveFavoriteType;
+  return result.eSaveFavoriteType;
 }
 - (CSSaveOfcFavoriteBuilder*) setESaveFavoriteType:(SAVE_FAVORITE_TYPE) value {
-  resultCssaveOfcFavorite.hasESaveFavoriteType = YES;
-  resultCssaveOfcFavorite.eSaveFavoriteType = value;
+  result.hasESaveFavoriteType = YES;
+  result.eSaveFavoriteType = value;
   return self;
 }
 - (CSSaveOfcFavoriteBuilder*) clearESaveFavoriteType {
-  resultCssaveOfcFavorite.hasESaveFavoriteType = NO;
-  resultCssaveOfcFavorite.eSaveFavoriteType = SAVE_FAVORITE_TYPESaveFavoriteTypeId;
+  result.hasESaveFavoriteType = NO;
+  result.eSaveFavoriteType = SAVE_FAVORITE_TYPESaveFavoriteTypeId;
   return self;
 }
 - (BOOL) hasSFavoriteName {
-  return resultCssaveOfcFavorite.hasSFavoriteName;
+  return result.hasSFavoriteName;
 }
 - (NSString*) sFavoriteName {
-  return resultCssaveOfcFavorite.sFavoriteName;
+  return result.sFavoriteName;
 }
 - (CSSaveOfcFavoriteBuilder*) setSFavoriteName:(NSString*) value {
-  resultCssaveOfcFavorite.hasSFavoriteName = YES;
-  resultCssaveOfcFavorite.sFavoriteName = value;
+  result.hasSFavoriteName = YES;
+  result.sFavoriteName = value;
   return self;
 }
 - (CSSaveOfcFavoriteBuilder*) clearSFavoriteName {
-  resultCssaveOfcFavorite.hasSFavoriteName = NO;
-  resultCssaveOfcFavorite.sFavoriteName = @"";
+  result.hasSFavoriteName = NO;
+  result.sFavoriteName = @"";
   return self;
 }
 - (BOOL) hasELanguageType {
-  return resultCssaveOfcFavorite.hasELanguageType;
+  return result.hasELanguageType;
 }
 - (LANGUAGE_TYPE) eLanguageType {
-  return resultCssaveOfcFavorite.eLanguageType;
+  return result.eLanguageType;
 }
 - (CSSaveOfcFavoriteBuilder*) setELanguageType:(LANGUAGE_TYPE) value {
-  resultCssaveOfcFavorite.hasELanguageType = YES;
-  resultCssaveOfcFavorite.eLanguageType = value;
+  result.hasELanguageType = YES;
+  result.eLanguageType = value;
   return self;
 }
 - (CSSaveOfcFavoriteBuilder*) clearELanguageType {
-  resultCssaveOfcFavorite.hasELanguageType = NO;
-  resultCssaveOfcFavorite.eLanguageType = LANGUAGE_TYPELanguageTypeSimplifiedChinese;
+  result.hasELanguageType = NO;
+  result.eLanguageType = LANGUAGE_TYPELanguageTypeSimplifiedChinese;
   return self;
 }
 - (BOOL) hasILanguageType {
-  return resultCssaveOfcFavorite.hasILanguageType;
+  return result.hasILanguageType;
 }
 - (SInt32) iLanguageType {
-  return resultCssaveOfcFavorite.iLanguageType;
+  return result.iLanguageType;
 }
 - (CSSaveOfcFavoriteBuilder*) setILanguageType:(SInt32) value {
-  resultCssaveOfcFavorite.hasILanguageType = YES;
-  resultCssaveOfcFavorite.iLanguageType = value;
+  result.hasILanguageType = YES;
+  result.iLanguageType = value;
   return self;
 }
 - (CSSaveOfcFavoriteBuilder*) clearILanguageType {
-  resultCssaveOfcFavorite.hasILanguageType = NO;
-  resultCssaveOfcFavorite.iLanguageType = 0;
+  result.hasILanguageType = NO;
+  result.iLanguageType = 0;
   return self;
 }
 @end
@@ -9566,25 +9053,25 @@ static CSSaveOfcFavorite* defaultCSSaveOfcFavoriteInstance = nil;
 - (BOOL) hasEErrCode {
   return !!hasEErrCode_;
 }
-- (void) setHasEErrCode:(BOOL) _value_ {
-  hasEErrCode_ = !!_value_;
+- (void) setHasEErrCode:(BOOL) value_ {
+  hasEErrCode_ = !!value_;
 }
 @synthesize eErrCode;
 - (BOOL) hasStFavoritePokerOfcHistoryInfo {
   return !!hasStFavoritePokerOfcHistoryInfo_;
 }
-- (void) setHasStFavoritePokerOfcHistoryInfo:(BOOL) _value_ {
-  hasStFavoritePokerOfcHistoryInfo_ = !!_value_;
+- (void) setHasStFavoritePokerOfcHistoryInfo:(BOOL) value_ {
+  hasStFavoritePokerOfcHistoryInfo_ = !!value_;
 }
 @synthesize stFavoritePokerOfcHistoryInfo;
 - (BOOL) hasLGameRoomId {
   return !!hasLGameRoomId_;
 }
-- (void) setHasLGameRoomId:(BOOL) _value_ {
-  hasLGameRoomId_ = !!_value_;
+- (void) setHasLGameRoomId:(BOOL) value_ {
+  hasLGameRoomId_ = !!value_;
 }
 @synthesize lGameRoomId;
-- (instancetype) init {
+- (id) init {
   if ((self = [super init])) {
     self.eErrCode = ERROR_CODE_TYPEErrorCodeTypeSuccess;
     self.stFavoritePokerOfcHistoryInfo = [FavoritePokerOfcHistoryInfo defaultInstance];
@@ -9598,10 +9085,10 @@ static SCSaveOfcFavoriteRsp* defaultSCSaveOfcFavoriteRspInstance = nil;
     defaultSCSaveOfcFavoriteRspInstance = [[SCSaveOfcFavoriteRsp alloc] init];
   }
 }
-+ (instancetype) defaultInstance {
++ (SCSaveOfcFavoriteRsp*) defaultInstance {
   return defaultSCSaveOfcFavoriteRspInstance;
 }
-- (instancetype) defaultInstance {
+- (SCSaveOfcFavoriteRsp*) defaultInstance {
   return defaultSCSaveOfcFavoriteRspInstance;
 }
 - (BOOL) isInitialized {
@@ -9679,7 +9166,7 @@ static SCSaveOfcFavoriteRsp* defaultSCSaveOfcFavoriteRspInstance = nil;
 }
 - (void) writeDescriptionTo:(NSMutableString*) output withIndent:(NSString*) indent {
   if (self.hasEErrCode) {
-    [output appendFormat:@"%@%@: %@\n", indent, @"eErrCode", NSStringFromERROR_CODE_TYPE(self.eErrCode)];
+    [output appendFormat:@"%@%@: %d\n", indent, @"eErrCode", self.eErrCode];
   }
   if (self.hasStFavoritePokerOfcHistoryInfo) {
     [output appendFormat:@"%@%@ {\n", indent, @"stFavoritePokerOfcHistoryInfo"];
@@ -9691,20 +9178,6 @@ static SCSaveOfcFavoriteRsp* defaultSCSaveOfcFavoriteRspInstance = nil;
     [output appendFormat:@"%@%@: %@\n", indent, @"lGameRoomId", [NSNumber numberWithLongLong:self.lGameRoomId]];
   }
   [self.unknownFields writeDescriptionTo:output withIndent:indent];
-}
-- (void) storeInDictionary:(NSMutableDictionary *)dictionary {
-  if (self.hasEErrCode) {
-    [dictionary setObject: @(self.eErrCode) forKey: @"eErrCode"];
-  }
-  if (self.hasStFavoritePokerOfcHistoryInfo) {
-   NSMutableDictionary *messageDictionary = [NSMutableDictionary dictionary]; 
-   [self.stFavoritePokerOfcHistoryInfo storeInDictionary:messageDictionary];
-   [dictionary setObject:[NSDictionary dictionaryWithDictionary:messageDictionary] forKey:@"stFavoritePokerOfcHistoryInfo"];
-  }
-  if (self.hasLGameRoomId) {
-    [dictionary setObject: [NSNumber numberWithLongLong:self.lGameRoomId] forKey: @"lGameRoomId"];
-  }
-  [self.unknownFields storeInDictionary:dictionary];
 }
 - (BOOL) isEqual:(id)other {
   if (other == self) {
@@ -9740,26 +9213,26 @@ static SCSaveOfcFavoriteRsp* defaultSCSaveOfcFavoriteRspInstance = nil;
 @end
 
 @interface SCSaveOfcFavoriteRspBuilder()
-@property (strong) SCSaveOfcFavoriteRsp* resultScsaveOfcFavoriteRsp;
+@property (strong) SCSaveOfcFavoriteRsp* result;
 @end
 
 @implementation SCSaveOfcFavoriteRspBuilder
-@synthesize resultScsaveOfcFavoriteRsp;
-- (instancetype) init {
+@synthesize result;
+- (id) init {
   if ((self = [super init])) {
-    self.resultScsaveOfcFavoriteRsp = [[SCSaveOfcFavoriteRsp alloc] init];
+    self.result = [[SCSaveOfcFavoriteRsp alloc] init];
   }
   return self;
 }
 - (PBGeneratedMessage*) internalGetResult {
-  return resultScsaveOfcFavoriteRsp;
+  return result;
 }
 - (SCSaveOfcFavoriteRspBuilder*) clear {
-  self.resultScsaveOfcFavoriteRsp = [[SCSaveOfcFavoriteRsp alloc] init];
+  self.result = [[SCSaveOfcFavoriteRsp alloc] init];
   return self;
 }
 - (SCSaveOfcFavoriteRspBuilder*) clone {
-  return [SCSaveOfcFavoriteRsp builderWithPrototype:resultScsaveOfcFavoriteRsp];
+  return [SCSaveOfcFavoriteRsp builderWithPrototype:result];
 }
 - (SCSaveOfcFavoriteRsp*) defaultInstance {
   return [SCSaveOfcFavoriteRsp defaultInstance];
@@ -9769,8 +9242,8 @@ static SCSaveOfcFavoriteRsp* defaultSCSaveOfcFavoriteRspInstance = nil;
   return [self buildPartial];
 }
 - (SCSaveOfcFavoriteRsp*) buildPartial {
-  SCSaveOfcFavoriteRsp* returnMe = resultScsaveOfcFavoriteRsp;
-  self.resultScsaveOfcFavoriteRsp = nil;
+  SCSaveOfcFavoriteRsp* returnMe = result;
+  self.result = nil;
   return returnMe;
 }
 - (SCSaveOfcFavoriteRspBuilder*) mergeFrom:(SCSaveOfcFavoriteRsp*) other {
@@ -9833,65 +9306,65 @@ static SCSaveOfcFavoriteRsp* defaultSCSaveOfcFavoriteRspInstance = nil;
   }
 }
 - (BOOL) hasEErrCode {
-  return resultScsaveOfcFavoriteRsp.hasEErrCode;
+  return result.hasEErrCode;
 }
 - (ERROR_CODE_TYPE) eErrCode {
-  return resultScsaveOfcFavoriteRsp.eErrCode;
+  return result.eErrCode;
 }
 - (SCSaveOfcFavoriteRspBuilder*) setEErrCode:(ERROR_CODE_TYPE) value {
-  resultScsaveOfcFavoriteRsp.hasEErrCode = YES;
-  resultScsaveOfcFavoriteRsp.eErrCode = value;
+  result.hasEErrCode = YES;
+  result.eErrCode = value;
   return self;
 }
 - (SCSaveOfcFavoriteRspBuilder*) clearEErrCode {
-  resultScsaveOfcFavoriteRsp.hasEErrCode = NO;
-  resultScsaveOfcFavoriteRsp.eErrCode = ERROR_CODE_TYPEErrorCodeTypeSuccess;
+  result.hasEErrCode = NO;
+  result.eErrCode = ERROR_CODE_TYPEErrorCodeTypeSuccess;
   return self;
 }
 - (BOOL) hasStFavoritePokerOfcHistoryInfo {
-  return resultScsaveOfcFavoriteRsp.hasStFavoritePokerOfcHistoryInfo;
+  return result.hasStFavoritePokerOfcHistoryInfo;
 }
 - (FavoritePokerOfcHistoryInfo*) stFavoritePokerOfcHistoryInfo {
-  return resultScsaveOfcFavoriteRsp.stFavoritePokerOfcHistoryInfo;
+  return result.stFavoritePokerOfcHistoryInfo;
 }
 - (SCSaveOfcFavoriteRspBuilder*) setStFavoritePokerOfcHistoryInfo:(FavoritePokerOfcHistoryInfo*) value {
-  resultScsaveOfcFavoriteRsp.hasStFavoritePokerOfcHistoryInfo = YES;
-  resultScsaveOfcFavoriteRsp.stFavoritePokerOfcHistoryInfo = value;
+  result.hasStFavoritePokerOfcHistoryInfo = YES;
+  result.stFavoritePokerOfcHistoryInfo = value;
   return self;
 }
 - (SCSaveOfcFavoriteRspBuilder*) setStFavoritePokerOfcHistoryInfoBuilder:(FavoritePokerOfcHistoryInfoBuilder*) builderForValue {
   return [self setStFavoritePokerOfcHistoryInfo:[builderForValue build]];
 }
 - (SCSaveOfcFavoriteRspBuilder*) mergeStFavoritePokerOfcHistoryInfo:(FavoritePokerOfcHistoryInfo*) value {
-  if (resultScsaveOfcFavoriteRsp.hasStFavoritePokerOfcHistoryInfo &&
-      resultScsaveOfcFavoriteRsp.stFavoritePokerOfcHistoryInfo != [FavoritePokerOfcHistoryInfo defaultInstance]) {
-    resultScsaveOfcFavoriteRsp.stFavoritePokerOfcHistoryInfo =
-      [[[FavoritePokerOfcHistoryInfo builderWithPrototype:resultScsaveOfcFavoriteRsp.stFavoritePokerOfcHistoryInfo] mergeFrom:value] buildPartial];
+  if (result.hasStFavoritePokerOfcHistoryInfo &&
+      result.stFavoritePokerOfcHistoryInfo != [FavoritePokerOfcHistoryInfo defaultInstance]) {
+    result.stFavoritePokerOfcHistoryInfo =
+      [[[FavoritePokerOfcHistoryInfo builderWithPrototype:result.stFavoritePokerOfcHistoryInfo] mergeFrom:value] buildPartial];
   } else {
-    resultScsaveOfcFavoriteRsp.stFavoritePokerOfcHistoryInfo = value;
+    result.stFavoritePokerOfcHistoryInfo = value;
   }
-  resultScsaveOfcFavoriteRsp.hasStFavoritePokerOfcHistoryInfo = YES;
+  result.hasStFavoritePokerOfcHistoryInfo = YES;
   return self;
 }
 - (SCSaveOfcFavoriteRspBuilder*) clearStFavoritePokerOfcHistoryInfo {
-  resultScsaveOfcFavoriteRsp.hasStFavoritePokerOfcHistoryInfo = NO;
-  resultScsaveOfcFavoriteRsp.stFavoritePokerOfcHistoryInfo = [FavoritePokerOfcHistoryInfo defaultInstance];
+  result.hasStFavoritePokerOfcHistoryInfo = NO;
+  result.stFavoritePokerOfcHistoryInfo = [FavoritePokerOfcHistoryInfo defaultInstance];
   return self;
 }
 - (BOOL) hasLGameRoomId {
-  return resultScsaveOfcFavoriteRsp.hasLGameRoomId;
+  return result.hasLGameRoomId;
 }
 - (SInt64) lGameRoomId {
-  return resultScsaveOfcFavoriteRsp.lGameRoomId;
+  return result.lGameRoomId;
 }
 - (SCSaveOfcFavoriteRspBuilder*) setLGameRoomId:(SInt64) value {
-  resultScsaveOfcFavoriteRsp.hasLGameRoomId = YES;
-  resultScsaveOfcFavoriteRsp.lGameRoomId = value;
+  result.hasLGameRoomId = YES;
+  result.lGameRoomId = value;
   return self;
 }
 - (SCSaveOfcFavoriteRspBuilder*) clearLGameRoomId {
-  resultScsaveOfcFavoriteRsp.hasLGameRoomId = NO;
-  resultScsaveOfcFavoriteRsp.lGameRoomId = 0L;
+  result.hasLGameRoomId = NO;
+  result.lGameRoomId = 0L;
   return self;
 }
 @end
@@ -9913,67 +9386,67 @@ static SCSaveOfcFavoriteRsp* defaultSCSaveOfcFavoriteRspInstance = nil;
 - (BOOL) hasUuid {
   return !!hasUuid_;
 }
-- (void) setHasUuid:(BOOL) _value_ {
-  hasUuid_ = !!_value_;
+- (void) setHasUuid:(BOOL) value_ {
+  hasUuid_ = !!value_;
 }
 @synthesize uuid;
 - (BOOL) hasLSaveUserUuid {
   return !!hasLSaveUserUuid_;
 }
-- (void) setHasLSaveUserUuid:(BOOL) _value_ {
-  hasLSaveUserUuid_ = !!_value_;
+- (void) setHasLSaveUserUuid:(BOOL) value_ {
+  hasLSaveUserUuid_ = !!value_;
 }
 @synthesize lSaveUserUuid;
 - (BOOL) hasLRoomId {
   return !!hasLRoomId_;
 }
-- (void) setHasLRoomId:(BOOL) _value_ {
-  hasLRoomId_ = !!_value_;
+- (void) setHasLRoomId:(BOOL) value_ {
+  hasLRoomId_ = !!value_;
 }
 @synthesize lRoomId;
 - (BOOL) hasLHandId {
   return !!hasLHandId_;
 }
-- (void) setHasLHandId:(BOOL) _value_ {
-  hasLHandId_ = !!_value_;
+- (void) setHasLHandId:(BOOL) value_ {
+  hasLHandId_ = !!value_;
 }
 @synthesize lHandId;
 - (BOOL) hasSFavoriteUrl {
   return !!hasSFavoriteUrl_;
 }
-- (void) setHasSFavoriteUrl:(BOOL) _value_ {
-  hasSFavoriteUrl_ = !!_value_;
+- (void) setHasSFavoriteUrl:(BOOL) value_ {
+  hasSFavoriteUrl_ = !!value_;
 }
 @synthesize sFavoriteUrl;
 - (BOOL) hasESaveFavoriteType {
   return !!hasESaveFavoriteType_;
 }
-- (void) setHasESaveFavoriteType:(BOOL) _value_ {
-  hasESaveFavoriteType_ = !!_value_;
+- (void) setHasESaveFavoriteType:(BOOL) value_ {
+  hasESaveFavoriteType_ = !!value_;
 }
 @synthesize eSaveFavoriteType;
 - (BOOL) hasELanguageType {
   return !!hasELanguageType_;
 }
-- (void) setHasELanguageType:(BOOL) _value_ {
-  hasELanguageType_ = !!_value_;
+- (void) setHasELanguageType:(BOOL) value_ {
+  hasELanguageType_ = !!value_;
 }
 @synthesize eLanguageType;
 - (BOOL) hasBAnonymous {
   return !!hasBAnonymous_;
 }
-- (void) setHasBAnonymous:(BOOL) _value_ {
-  hasBAnonymous_ = !!_value_;
+- (void) setHasBAnonymous:(BOOL) value_ {
+  hasBAnonymous_ = !!value_;
 }
 @synthesize bAnonymous;
 - (BOOL) hasILanguageType {
   return !!hasILanguageType_;
 }
-- (void) setHasILanguageType:(BOOL) _value_ {
-  hasILanguageType_ = !!_value_;
+- (void) setHasILanguageType:(BOOL) value_ {
+  hasILanguageType_ = !!value_;
 }
 @synthesize iLanguageType;
-- (instancetype) init {
+- (id) init {
   if ((self = [super init])) {
     self.uuid = 0L;
     self.lSaveUserUuid = 0L;
@@ -9993,10 +9466,10 @@ static CSShareFavorite* defaultCSShareFavoriteInstance = nil;
     defaultCSShareFavoriteInstance = [[CSShareFavorite alloc] init];
   }
 }
-+ (instancetype) defaultInstance {
++ (CSShareFavorite*) defaultInstance {
   return defaultCSShareFavoriteInstance;
 }
-- (instancetype) defaultInstance {
+- (CSShareFavorite*) defaultInstance {
   return defaultCSShareFavoriteInstance;
 }
 - (BOOL) isInitialized {
@@ -10120,10 +9593,10 @@ static CSShareFavorite* defaultCSShareFavoriteInstance = nil;
     [output appendFormat:@"%@%@: %@\n", indent, @"sFavoriteUrl", self.sFavoriteUrl];
   }
   if (self.hasESaveFavoriteType) {
-    [output appendFormat:@"%@%@: %@\n", indent, @"eSaveFavoriteType", NSStringFromSAVE_FAVORITE_TYPE(self.eSaveFavoriteType)];
+    [output appendFormat:@"%@%@: %d\n", indent, @"eSaveFavoriteType", self.eSaveFavoriteType];
   }
   if (self.hasELanguageType) {
-    [output appendFormat:@"%@%@: %@\n", indent, @"eLanguageType", NSStringFromLANGUAGE_TYPE(self.eLanguageType)];
+    [output appendFormat:@"%@%@: %d\n", indent, @"eLanguageType", self.eLanguageType];
   }
   if (self.hasBAnonymous) {
     [output appendFormat:@"%@%@: %@\n", indent, @"bAnonymous", [NSNumber numberWithInteger:self.bAnonymous]];
@@ -10132,36 +9605,6 @@ static CSShareFavorite* defaultCSShareFavoriteInstance = nil;
     [output appendFormat:@"%@%@: %@\n", indent, @"iLanguageType", [NSNumber numberWithInteger:self.iLanguageType]];
   }
   [self.unknownFields writeDescriptionTo:output withIndent:indent];
-}
-- (void) storeInDictionary:(NSMutableDictionary *)dictionary {
-  if (self.hasUuid) {
-    [dictionary setObject: [NSNumber numberWithLongLong:self.uuid] forKey: @"uuid"];
-  }
-  if (self.hasLSaveUserUuid) {
-    [dictionary setObject: [NSNumber numberWithLongLong:self.lSaveUserUuid] forKey: @"lSaveUserUuid"];
-  }
-  if (self.hasLRoomId) {
-    [dictionary setObject: [NSNumber numberWithLongLong:self.lRoomId] forKey: @"lRoomId"];
-  }
-  if (self.hasLHandId) {
-    [dictionary setObject: [NSNumber numberWithLongLong:self.lHandId] forKey: @"lHandId"];
-  }
-  if (self.hasSFavoriteUrl) {
-    [dictionary setObject: self.sFavoriteUrl forKey: @"sFavoriteUrl"];
-  }
-  if (self.hasESaveFavoriteType) {
-    [dictionary setObject: @(self.eSaveFavoriteType) forKey: @"eSaveFavoriteType"];
-  }
-  if (self.hasELanguageType) {
-    [dictionary setObject: @(self.eLanguageType) forKey: @"eLanguageType"];
-  }
-  if (self.hasBAnonymous) {
-    [dictionary setObject: [NSNumber numberWithInteger:self.bAnonymous] forKey: @"bAnonymous"];
-  }
-  if (self.hasILanguageType) {
-    [dictionary setObject: [NSNumber numberWithInteger:self.iLanguageType] forKey: @"iLanguageType"];
-  }
-  [self.unknownFields storeInDictionary:dictionary];
 }
 - (BOOL) isEqual:(id)other {
   if (other == self) {
@@ -10227,26 +9670,26 @@ static CSShareFavorite* defaultCSShareFavoriteInstance = nil;
 @end
 
 @interface CSShareFavoriteBuilder()
-@property (strong) CSShareFavorite* resultCsshareFavorite;
+@property (strong) CSShareFavorite* result;
 @end
 
 @implementation CSShareFavoriteBuilder
-@synthesize resultCsshareFavorite;
-- (instancetype) init {
+@synthesize result;
+- (id) init {
   if ((self = [super init])) {
-    self.resultCsshareFavorite = [[CSShareFavorite alloc] init];
+    self.result = [[CSShareFavorite alloc] init];
   }
   return self;
 }
 - (PBGeneratedMessage*) internalGetResult {
-  return resultCsshareFavorite;
+  return result;
 }
 - (CSShareFavoriteBuilder*) clear {
-  self.resultCsshareFavorite = [[CSShareFavorite alloc] init];
+  self.result = [[CSShareFavorite alloc] init];
   return self;
 }
 - (CSShareFavoriteBuilder*) clone {
-  return [CSShareFavorite builderWithPrototype:resultCsshareFavorite];
+  return [CSShareFavorite builderWithPrototype:result];
 }
 - (CSShareFavorite*) defaultInstance {
   return [CSShareFavorite defaultInstance];
@@ -10256,8 +9699,8 @@ static CSShareFavorite* defaultCSShareFavoriteInstance = nil;
   return [self buildPartial];
 }
 - (CSShareFavorite*) buildPartial {
-  CSShareFavorite* returnMe = resultCsshareFavorite;
-  self.resultCsshareFavorite = nil;
+  CSShareFavorite* returnMe = result;
+  self.result = nil;
   return returnMe;
 }
 - (CSShareFavoriteBuilder*) mergeFrom:(CSShareFavorite*) other {
@@ -10362,147 +9805,147 @@ static CSShareFavorite* defaultCSShareFavoriteInstance = nil;
   }
 }
 - (BOOL) hasUuid {
-  return resultCsshareFavorite.hasUuid;
+  return result.hasUuid;
 }
 - (SInt64) uuid {
-  return resultCsshareFavorite.uuid;
+  return result.uuid;
 }
 - (CSShareFavoriteBuilder*) setUuid:(SInt64) value {
-  resultCsshareFavorite.hasUuid = YES;
-  resultCsshareFavorite.uuid = value;
+  result.hasUuid = YES;
+  result.uuid = value;
   return self;
 }
 - (CSShareFavoriteBuilder*) clearUuid {
-  resultCsshareFavorite.hasUuid = NO;
-  resultCsshareFavorite.uuid = 0L;
+  result.hasUuid = NO;
+  result.uuid = 0L;
   return self;
 }
 - (BOOL) hasLSaveUserUuid {
-  return resultCsshareFavorite.hasLSaveUserUuid;
+  return result.hasLSaveUserUuid;
 }
 - (SInt64) lSaveUserUuid {
-  return resultCsshareFavorite.lSaveUserUuid;
+  return result.lSaveUserUuid;
 }
 - (CSShareFavoriteBuilder*) setLSaveUserUuid:(SInt64) value {
-  resultCsshareFavorite.hasLSaveUserUuid = YES;
-  resultCsshareFavorite.lSaveUserUuid = value;
+  result.hasLSaveUserUuid = YES;
+  result.lSaveUserUuid = value;
   return self;
 }
 - (CSShareFavoriteBuilder*) clearLSaveUserUuid {
-  resultCsshareFavorite.hasLSaveUserUuid = NO;
-  resultCsshareFavorite.lSaveUserUuid = 0L;
+  result.hasLSaveUserUuid = NO;
+  result.lSaveUserUuid = 0L;
   return self;
 }
 - (BOOL) hasLRoomId {
-  return resultCsshareFavorite.hasLRoomId;
+  return result.hasLRoomId;
 }
 - (SInt64) lRoomId {
-  return resultCsshareFavorite.lRoomId;
+  return result.lRoomId;
 }
 - (CSShareFavoriteBuilder*) setLRoomId:(SInt64) value {
-  resultCsshareFavorite.hasLRoomId = YES;
-  resultCsshareFavorite.lRoomId = value;
+  result.hasLRoomId = YES;
+  result.lRoomId = value;
   return self;
 }
 - (CSShareFavoriteBuilder*) clearLRoomId {
-  resultCsshareFavorite.hasLRoomId = NO;
-  resultCsshareFavorite.lRoomId = 0L;
+  result.hasLRoomId = NO;
+  result.lRoomId = 0L;
   return self;
 }
 - (BOOL) hasLHandId {
-  return resultCsshareFavorite.hasLHandId;
+  return result.hasLHandId;
 }
 - (SInt64) lHandId {
-  return resultCsshareFavorite.lHandId;
+  return result.lHandId;
 }
 - (CSShareFavoriteBuilder*) setLHandId:(SInt64) value {
-  resultCsshareFavorite.hasLHandId = YES;
-  resultCsshareFavorite.lHandId = value;
+  result.hasLHandId = YES;
+  result.lHandId = value;
   return self;
 }
 - (CSShareFavoriteBuilder*) clearLHandId {
-  resultCsshareFavorite.hasLHandId = NO;
-  resultCsshareFavorite.lHandId = 0L;
+  result.hasLHandId = NO;
+  result.lHandId = 0L;
   return self;
 }
 - (BOOL) hasSFavoriteUrl {
-  return resultCsshareFavorite.hasSFavoriteUrl;
+  return result.hasSFavoriteUrl;
 }
 - (NSString*) sFavoriteUrl {
-  return resultCsshareFavorite.sFavoriteUrl;
+  return result.sFavoriteUrl;
 }
 - (CSShareFavoriteBuilder*) setSFavoriteUrl:(NSString*) value {
-  resultCsshareFavorite.hasSFavoriteUrl = YES;
-  resultCsshareFavorite.sFavoriteUrl = value;
+  result.hasSFavoriteUrl = YES;
+  result.sFavoriteUrl = value;
   return self;
 }
 - (CSShareFavoriteBuilder*) clearSFavoriteUrl {
-  resultCsshareFavorite.hasSFavoriteUrl = NO;
-  resultCsshareFavorite.sFavoriteUrl = @"";
+  result.hasSFavoriteUrl = NO;
+  result.sFavoriteUrl = @"";
   return self;
 }
 - (BOOL) hasESaveFavoriteType {
-  return resultCsshareFavorite.hasESaveFavoriteType;
+  return result.hasESaveFavoriteType;
 }
 - (SAVE_FAVORITE_TYPE) eSaveFavoriteType {
-  return resultCsshareFavorite.eSaveFavoriteType;
+  return result.eSaveFavoriteType;
 }
 - (CSShareFavoriteBuilder*) setESaveFavoriteType:(SAVE_FAVORITE_TYPE) value {
-  resultCsshareFavorite.hasESaveFavoriteType = YES;
-  resultCsshareFavorite.eSaveFavoriteType = value;
+  result.hasESaveFavoriteType = YES;
+  result.eSaveFavoriteType = value;
   return self;
 }
 - (CSShareFavoriteBuilder*) clearESaveFavoriteType {
-  resultCsshareFavorite.hasESaveFavoriteType = NO;
-  resultCsshareFavorite.eSaveFavoriteType = SAVE_FAVORITE_TYPESaveFavoriteTypeId;
+  result.hasESaveFavoriteType = NO;
+  result.eSaveFavoriteType = SAVE_FAVORITE_TYPESaveFavoriteTypeId;
   return self;
 }
 - (BOOL) hasELanguageType {
-  return resultCsshareFavorite.hasELanguageType;
+  return result.hasELanguageType;
 }
 - (LANGUAGE_TYPE) eLanguageType {
-  return resultCsshareFavorite.eLanguageType;
+  return result.eLanguageType;
 }
 - (CSShareFavoriteBuilder*) setELanguageType:(LANGUAGE_TYPE) value {
-  resultCsshareFavorite.hasELanguageType = YES;
-  resultCsshareFavorite.eLanguageType = value;
+  result.hasELanguageType = YES;
+  result.eLanguageType = value;
   return self;
 }
 - (CSShareFavoriteBuilder*) clearELanguageType {
-  resultCsshareFavorite.hasELanguageType = NO;
-  resultCsshareFavorite.eLanguageType = LANGUAGE_TYPELanguageTypeSimplifiedChinese;
+  result.hasELanguageType = NO;
+  result.eLanguageType = LANGUAGE_TYPELanguageTypeSimplifiedChinese;
   return self;
 }
 - (BOOL) hasBAnonymous {
-  return resultCsshareFavorite.hasBAnonymous;
+  return result.hasBAnonymous;
 }
 - (SInt32) bAnonymous {
-  return resultCsshareFavorite.bAnonymous;
+  return result.bAnonymous;
 }
 - (CSShareFavoriteBuilder*) setBAnonymous:(SInt32) value {
-  resultCsshareFavorite.hasBAnonymous = YES;
-  resultCsshareFavorite.bAnonymous = value;
+  result.hasBAnonymous = YES;
+  result.bAnonymous = value;
   return self;
 }
 - (CSShareFavoriteBuilder*) clearBAnonymous {
-  resultCsshareFavorite.hasBAnonymous = NO;
-  resultCsshareFavorite.bAnonymous = 0;
+  result.hasBAnonymous = NO;
+  result.bAnonymous = 0;
   return self;
 }
 - (BOOL) hasILanguageType {
-  return resultCsshareFavorite.hasILanguageType;
+  return result.hasILanguageType;
 }
 - (SInt32) iLanguageType {
-  return resultCsshareFavorite.iLanguageType;
+  return result.iLanguageType;
 }
 - (CSShareFavoriteBuilder*) setILanguageType:(SInt32) value {
-  resultCsshareFavorite.hasILanguageType = YES;
-  resultCsshareFavorite.iLanguageType = value;
+  result.hasILanguageType = YES;
+  result.iLanguageType = value;
   return self;
 }
 - (CSShareFavoriteBuilder*) clearILanguageType {
-  resultCsshareFavorite.hasILanguageType = NO;
-  resultCsshareFavorite.iLanguageType = 0;
+  result.hasILanguageType = NO;
+  result.iLanguageType = 0;
   return self;
 }
 @end
@@ -10519,32 +9962,32 @@ static CSShareFavorite* defaultCSShareFavoriteInstance = nil;
 - (BOOL) hasEErrCode {
   return !!hasEErrCode_;
 }
-- (void) setHasEErrCode:(BOOL) _value_ {
-  hasEErrCode_ = !!_value_;
+- (void) setHasEErrCode:(BOOL) value_ {
+  hasEErrCode_ = !!value_;
 }
 @synthesize eErrCode;
 - (BOOL) hasStFavoritePokerHistoryInfo {
   return !!hasStFavoritePokerHistoryInfo_;
 }
-- (void) setHasStFavoritePokerHistoryInfo:(BOOL) _value_ {
-  hasStFavoritePokerHistoryInfo_ = !!_value_;
+- (void) setHasStFavoritePokerHistoryInfo:(BOOL) value_ {
+  hasStFavoritePokerHistoryInfo_ = !!value_;
 }
 @synthesize stFavoritePokerHistoryInfo;
 - (BOOL) hasLGameRoomId {
   return !!hasLGameRoomId_;
 }
-- (void) setHasLGameRoomId:(BOOL) _value_ {
-  hasLGameRoomId_ = !!_value_;
+- (void) setHasLGameRoomId:(BOOL) value_ {
+  hasLGameRoomId_ = !!value_;
 }
 @synthesize lGameRoomId;
 - (BOOL) hasBAnonymous {
   return !!hasBAnonymous_;
 }
-- (void) setHasBAnonymous:(BOOL) _value_ {
-  hasBAnonymous_ = !!_value_;
+- (void) setHasBAnonymous:(BOOL) value_ {
+  hasBAnonymous_ = !!value_;
 }
 @synthesize bAnonymous;
-- (instancetype) init {
+- (id) init {
   if ((self = [super init])) {
     self.eErrCode = ERROR_CODE_TYPEErrorCodeTypeSuccess;
     self.stFavoritePokerHistoryInfo = [FavoritePokerHistoryInfo defaultInstance];
@@ -10559,10 +10002,10 @@ static SCShareFavoriteRsp* defaultSCShareFavoriteRspInstance = nil;
     defaultSCShareFavoriteRspInstance = [[SCShareFavoriteRsp alloc] init];
   }
 }
-+ (instancetype) defaultInstance {
++ (SCShareFavoriteRsp*) defaultInstance {
   return defaultSCShareFavoriteRspInstance;
 }
-- (instancetype) defaultInstance {
+- (SCShareFavoriteRsp*) defaultInstance {
   return defaultSCShareFavoriteRspInstance;
 }
 - (BOOL) isInitialized {
@@ -10646,7 +10089,7 @@ static SCShareFavoriteRsp* defaultSCShareFavoriteRspInstance = nil;
 }
 - (void) writeDescriptionTo:(NSMutableString*) output withIndent:(NSString*) indent {
   if (self.hasEErrCode) {
-    [output appendFormat:@"%@%@: %@\n", indent, @"eErrCode", NSStringFromERROR_CODE_TYPE(self.eErrCode)];
+    [output appendFormat:@"%@%@: %d\n", indent, @"eErrCode", self.eErrCode];
   }
   if (self.hasStFavoritePokerHistoryInfo) {
     [output appendFormat:@"%@%@ {\n", indent, @"stFavoritePokerHistoryInfo"];
@@ -10661,23 +10104,6 @@ static SCShareFavoriteRsp* defaultSCShareFavoriteRspInstance = nil;
     [output appendFormat:@"%@%@: %@\n", indent, @"bAnonymous", [NSNumber numberWithInteger:self.bAnonymous]];
   }
   [self.unknownFields writeDescriptionTo:output withIndent:indent];
-}
-- (void) storeInDictionary:(NSMutableDictionary *)dictionary {
-  if (self.hasEErrCode) {
-    [dictionary setObject: @(self.eErrCode) forKey: @"eErrCode"];
-  }
-  if (self.hasStFavoritePokerHistoryInfo) {
-   NSMutableDictionary *messageDictionary = [NSMutableDictionary dictionary]; 
-   [self.stFavoritePokerHistoryInfo storeInDictionary:messageDictionary];
-   [dictionary setObject:[NSDictionary dictionaryWithDictionary:messageDictionary] forKey:@"stFavoritePokerHistoryInfo"];
-  }
-  if (self.hasLGameRoomId) {
-    [dictionary setObject: [NSNumber numberWithLongLong:self.lGameRoomId] forKey: @"lGameRoomId"];
-  }
-  if (self.hasBAnonymous) {
-    [dictionary setObject: [NSNumber numberWithInteger:self.bAnonymous] forKey: @"bAnonymous"];
-  }
-  [self.unknownFields storeInDictionary:dictionary];
 }
 - (BOOL) isEqual:(id)other {
   if (other == self) {
@@ -10718,26 +10144,26 @@ static SCShareFavoriteRsp* defaultSCShareFavoriteRspInstance = nil;
 @end
 
 @interface SCShareFavoriteRspBuilder()
-@property (strong) SCShareFavoriteRsp* resultScshareFavoriteRsp;
+@property (strong) SCShareFavoriteRsp* result;
 @end
 
 @implementation SCShareFavoriteRspBuilder
-@synthesize resultScshareFavoriteRsp;
-- (instancetype) init {
+@synthesize result;
+- (id) init {
   if ((self = [super init])) {
-    self.resultScshareFavoriteRsp = [[SCShareFavoriteRsp alloc] init];
+    self.result = [[SCShareFavoriteRsp alloc] init];
   }
   return self;
 }
 - (PBGeneratedMessage*) internalGetResult {
-  return resultScshareFavoriteRsp;
+  return result;
 }
 - (SCShareFavoriteRspBuilder*) clear {
-  self.resultScshareFavoriteRsp = [[SCShareFavoriteRsp alloc] init];
+  self.result = [[SCShareFavoriteRsp alloc] init];
   return self;
 }
 - (SCShareFavoriteRspBuilder*) clone {
-  return [SCShareFavoriteRsp builderWithPrototype:resultScshareFavoriteRsp];
+  return [SCShareFavoriteRsp builderWithPrototype:result];
 }
 - (SCShareFavoriteRsp*) defaultInstance {
   return [SCShareFavoriteRsp defaultInstance];
@@ -10747,8 +10173,8 @@ static SCShareFavoriteRsp* defaultSCShareFavoriteRspInstance = nil;
   return [self buildPartial];
 }
 - (SCShareFavoriteRsp*) buildPartial {
-  SCShareFavoriteRsp* returnMe = resultScshareFavoriteRsp;
-  self.resultScshareFavoriteRsp = nil;
+  SCShareFavoriteRsp* returnMe = result;
+  self.result = nil;
   return returnMe;
 }
 - (SCShareFavoriteRspBuilder*) mergeFrom:(SCShareFavoriteRsp*) other {
@@ -10818,81 +10244,81 @@ static SCShareFavoriteRsp* defaultSCShareFavoriteRspInstance = nil;
   }
 }
 - (BOOL) hasEErrCode {
-  return resultScshareFavoriteRsp.hasEErrCode;
+  return result.hasEErrCode;
 }
 - (ERROR_CODE_TYPE) eErrCode {
-  return resultScshareFavoriteRsp.eErrCode;
+  return result.eErrCode;
 }
 - (SCShareFavoriteRspBuilder*) setEErrCode:(ERROR_CODE_TYPE) value {
-  resultScshareFavoriteRsp.hasEErrCode = YES;
-  resultScshareFavoriteRsp.eErrCode = value;
+  result.hasEErrCode = YES;
+  result.eErrCode = value;
   return self;
 }
 - (SCShareFavoriteRspBuilder*) clearEErrCode {
-  resultScshareFavoriteRsp.hasEErrCode = NO;
-  resultScshareFavoriteRsp.eErrCode = ERROR_CODE_TYPEErrorCodeTypeSuccess;
+  result.hasEErrCode = NO;
+  result.eErrCode = ERROR_CODE_TYPEErrorCodeTypeSuccess;
   return self;
 }
 - (BOOL) hasStFavoritePokerHistoryInfo {
-  return resultScshareFavoriteRsp.hasStFavoritePokerHistoryInfo;
+  return result.hasStFavoritePokerHistoryInfo;
 }
 - (FavoritePokerHistoryInfo*) stFavoritePokerHistoryInfo {
-  return resultScshareFavoriteRsp.stFavoritePokerHistoryInfo;
+  return result.stFavoritePokerHistoryInfo;
 }
 - (SCShareFavoriteRspBuilder*) setStFavoritePokerHistoryInfo:(FavoritePokerHistoryInfo*) value {
-  resultScshareFavoriteRsp.hasStFavoritePokerHistoryInfo = YES;
-  resultScshareFavoriteRsp.stFavoritePokerHistoryInfo = value;
+  result.hasStFavoritePokerHistoryInfo = YES;
+  result.stFavoritePokerHistoryInfo = value;
   return self;
 }
 - (SCShareFavoriteRspBuilder*) setStFavoritePokerHistoryInfoBuilder:(FavoritePokerHistoryInfoBuilder*) builderForValue {
   return [self setStFavoritePokerHistoryInfo:[builderForValue build]];
 }
 - (SCShareFavoriteRspBuilder*) mergeStFavoritePokerHistoryInfo:(FavoritePokerHistoryInfo*) value {
-  if (resultScshareFavoriteRsp.hasStFavoritePokerHistoryInfo &&
-      resultScshareFavoriteRsp.stFavoritePokerHistoryInfo != [FavoritePokerHistoryInfo defaultInstance]) {
-    resultScshareFavoriteRsp.stFavoritePokerHistoryInfo =
-      [[[FavoritePokerHistoryInfo builderWithPrototype:resultScshareFavoriteRsp.stFavoritePokerHistoryInfo] mergeFrom:value] buildPartial];
+  if (result.hasStFavoritePokerHistoryInfo &&
+      result.stFavoritePokerHistoryInfo != [FavoritePokerHistoryInfo defaultInstance]) {
+    result.stFavoritePokerHistoryInfo =
+      [[[FavoritePokerHistoryInfo builderWithPrototype:result.stFavoritePokerHistoryInfo] mergeFrom:value] buildPartial];
   } else {
-    resultScshareFavoriteRsp.stFavoritePokerHistoryInfo = value;
+    result.stFavoritePokerHistoryInfo = value;
   }
-  resultScshareFavoriteRsp.hasStFavoritePokerHistoryInfo = YES;
+  result.hasStFavoritePokerHistoryInfo = YES;
   return self;
 }
 - (SCShareFavoriteRspBuilder*) clearStFavoritePokerHistoryInfo {
-  resultScshareFavoriteRsp.hasStFavoritePokerHistoryInfo = NO;
-  resultScshareFavoriteRsp.stFavoritePokerHistoryInfo = [FavoritePokerHistoryInfo defaultInstance];
+  result.hasStFavoritePokerHistoryInfo = NO;
+  result.stFavoritePokerHistoryInfo = [FavoritePokerHistoryInfo defaultInstance];
   return self;
 }
 - (BOOL) hasLGameRoomId {
-  return resultScshareFavoriteRsp.hasLGameRoomId;
+  return result.hasLGameRoomId;
 }
 - (SInt64) lGameRoomId {
-  return resultScshareFavoriteRsp.lGameRoomId;
+  return result.lGameRoomId;
 }
 - (SCShareFavoriteRspBuilder*) setLGameRoomId:(SInt64) value {
-  resultScshareFavoriteRsp.hasLGameRoomId = YES;
-  resultScshareFavoriteRsp.lGameRoomId = value;
+  result.hasLGameRoomId = YES;
+  result.lGameRoomId = value;
   return self;
 }
 - (SCShareFavoriteRspBuilder*) clearLGameRoomId {
-  resultScshareFavoriteRsp.hasLGameRoomId = NO;
-  resultScshareFavoriteRsp.lGameRoomId = 0L;
+  result.hasLGameRoomId = NO;
+  result.lGameRoomId = 0L;
   return self;
 }
 - (BOOL) hasBAnonymous {
-  return resultScshareFavoriteRsp.hasBAnonymous;
+  return result.hasBAnonymous;
 }
 - (SInt32) bAnonymous {
-  return resultScshareFavoriteRsp.bAnonymous;
+  return result.bAnonymous;
 }
 - (SCShareFavoriteRspBuilder*) setBAnonymous:(SInt32) value {
-  resultScshareFavoriteRsp.hasBAnonymous = YES;
-  resultScshareFavoriteRsp.bAnonymous = value;
+  result.hasBAnonymous = YES;
+  result.bAnonymous = value;
   return self;
 }
 - (SCShareFavoriteRspBuilder*) clearBAnonymous {
-  resultScshareFavoriteRsp.hasBAnonymous = NO;
-  resultScshareFavoriteRsp.bAnonymous = 0;
+  result.hasBAnonymous = NO;
+  result.bAnonymous = 0;
   return self;
 }
 @end
@@ -10914,67 +10340,67 @@ static SCShareFavoriteRsp* defaultSCShareFavoriteRspInstance = nil;
 - (BOOL) hasUuid {
   return !!hasUuid_;
 }
-- (void) setHasUuid:(BOOL) _value_ {
-  hasUuid_ = !!_value_;
+- (void) setHasUuid:(BOOL) value_ {
+  hasUuid_ = !!value_;
 }
 @synthesize uuid;
 - (BOOL) hasLSaveUserUuid {
   return !!hasLSaveUserUuid_;
 }
-- (void) setHasLSaveUserUuid:(BOOL) _value_ {
-  hasLSaveUserUuid_ = !!_value_;
+- (void) setHasLSaveUserUuid:(BOOL) value_ {
+  hasLSaveUserUuid_ = !!value_;
 }
 @synthesize lSaveUserUuid;
 - (BOOL) hasLRoomId {
   return !!hasLRoomId_;
 }
-- (void) setHasLRoomId:(BOOL) _value_ {
-  hasLRoomId_ = !!_value_;
+- (void) setHasLRoomId:(BOOL) value_ {
+  hasLRoomId_ = !!value_;
 }
 @synthesize lRoomId;
 - (BOOL) hasLHandId {
   return !!hasLHandId_;
 }
-- (void) setHasLHandId:(BOOL) _value_ {
-  hasLHandId_ = !!_value_;
+- (void) setHasLHandId:(BOOL) value_ {
+  hasLHandId_ = !!value_;
 }
 @synthesize lHandId;
 - (BOOL) hasSFavoriteUrl {
   return !!hasSFavoriteUrl_;
 }
-- (void) setHasSFavoriteUrl:(BOOL) _value_ {
-  hasSFavoriteUrl_ = !!_value_;
+- (void) setHasSFavoriteUrl:(BOOL) value_ {
+  hasSFavoriteUrl_ = !!value_;
 }
 @synthesize sFavoriteUrl;
 - (BOOL) hasESaveFavoriteType {
   return !!hasESaveFavoriteType_;
 }
-- (void) setHasESaveFavoriteType:(BOOL) _value_ {
-  hasESaveFavoriteType_ = !!_value_;
+- (void) setHasESaveFavoriteType:(BOOL) value_ {
+  hasESaveFavoriteType_ = !!value_;
 }
 @synthesize eSaveFavoriteType;
 - (BOOL) hasELanguageType {
   return !!hasELanguageType_;
 }
-- (void) setHasELanguageType:(BOOL) _value_ {
-  hasELanguageType_ = !!_value_;
+- (void) setHasELanguageType:(BOOL) value_ {
+  hasELanguageType_ = !!value_;
 }
 @synthesize eLanguageType;
 - (BOOL) hasBAnonymous {
   return !!hasBAnonymous_;
 }
-- (void) setHasBAnonymous:(BOOL) _value_ {
-  hasBAnonymous_ = !!_value_;
+- (void) setHasBAnonymous:(BOOL) value_ {
+  hasBAnonymous_ = !!value_;
 }
 @synthesize bAnonymous;
 - (BOOL) hasILanguageType {
   return !!hasILanguageType_;
 }
-- (void) setHasILanguageType:(BOOL) _value_ {
-  hasILanguageType_ = !!_value_;
+- (void) setHasILanguageType:(BOOL) value_ {
+  hasILanguageType_ = !!value_;
 }
 @synthesize iLanguageType;
-- (instancetype) init {
+- (id) init {
   if ((self = [super init])) {
     self.uuid = 0L;
     self.lSaveUserUuid = 0L;
@@ -10994,10 +10420,10 @@ static CSShareOfcFavorite* defaultCSShareOfcFavoriteInstance = nil;
     defaultCSShareOfcFavoriteInstance = [[CSShareOfcFavorite alloc] init];
   }
 }
-+ (instancetype) defaultInstance {
++ (CSShareOfcFavorite*) defaultInstance {
   return defaultCSShareOfcFavoriteInstance;
 }
-- (instancetype) defaultInstance {
+- (CSShareOfcFavorite*) defaultInstance {
   return defaultCSShareOfcFavoriteInstance;
 }
 - (BOOL) isInitialized {
@@ -11121,10 +10547,10 @@ static CSShareOfcFavorite* defaultCSShareOfcFavoriteInstance = nil;
     [output appendFormat:@"%@%@: %@\n", indent, @"sFavoriteUrl", self.sFavoriteUrl];
   }
   if (self.hasESaveFavoriteType) {
-    [output appendFormat:@"%@%@: %@\n", indent, @"eSaveFavoriteType", NSStringFromSAVE_FAVORITE_TYPE(self.eSaveFavoriteType)];
+    [output appendFormat:@"%@%@: %d\n", indent, @"eSaveFavoriteType", self.eSaveFavoriteType];
   }
   if (self.hasELanguageType) {
-    [output appendFormat:@"%@%@: %@\n", indent, @"eLanguageType", NSStringFromLANGUAGE_TYPE(self.eLanguageType)];
+    [output appendFormat:@"%@%@: %d\n", indent, @"eLanguageType", self.eLanguageType];
   }
   if (self.hasBAnonymous) {
     [output appendFormat:@"%@%@: %@\n", indent, @"bAnonymous", [NSNumber numberWithInteger:self.bAnonymous]];
@@ -11133,36 +10559,6 @@ static CSShareOfcFavorite* defaultCSShareOfcFavoriteInstance = nil;
     [output appendFormat:@"%@%@: %@\n", indent, @"iLanguageType", [NSNumber numberWithInteger:self.iLanguageType]];
   }
   [self.unknownFields writeDescriptionTo:output withIndent:indent];
-}
-- (void) storeInDictionary:(NSMutableDictionary *)dictionary {
-  if (self.hasUuid) {
-    [dictionary setObject: [NSNumber numberWithLongLong:self.uuid] forKey: @"uuid"];
-  }
-  if (self.hasLSaveUserUuid) {
-    [dictionary setObject: [NSNumber numberWithLongLong:self.lSaveUserUuid] forKey: @"lSaveUserUuid"];
-  }
-  if (self.hasLRoomId) {
-    [dictionary setObject: [NSNumber numberWithLongLong:self.lRoomId] forKey: @"lRoomId"];
-  }
-  if (self.hasLHandId) {
-    [dictionary setObject: [NSNumber numberWithLongLong:self.lHandId] forKey: @"lHandId"];
-  }
-  if (self.hasSFavoriteUrl) {
-    [dictionary setObject: self.sFavoriteUrl forKey: @"sFavoriteUrl"];
-  }
-  if (self.hasESaveFavoriteType) {
-    [dictionary setObject: @(self.eSaveFavoriteType) forKey: @"eSaveFavoriteType"];
-  }
-  if (self.hasELanguageType) {
-    [dictionary setObject: @(self.eLanguageType) forKey: @"eLanguageType"];
-  }
-  if (self.hasBAnonymous) {
-    [dictionary setObject: [NSNumber numberWithInteger:self.bAnonymous] forKey: @"bAnonymous"];
-  }
-  if (self.hasILanguageType) {
-    [dictionary setObject: [NSNumber numberWithInteger:self.iLanguageType] forKey: @"iLanguageType"];
-  }
-  [self.unknownFields storeInDictionary:dictionary];
 }
 - (BOOL) isEqual:(id)other {
   if (other == self) {
@@ -11228,26 +10624,26 @@ static CSShareOfcFavorite* defaultCSShareOfcFavoriteInstance = nil;
 @end
 
 @interface CSShareOfcFavoriteBuilder()
-@property (strong) CSShareOfcFavorite* resultCsshareOfcFavorite;
+@property (strong) CSShareOfcFavorite* result;
 @end
 
 @implementation CSShareOfcFavoriteBuilder
-@synthesize resultCsshareOfcFavorite;
-- (instancetype) init {
+@synthesize result;
+- (id) init {
   if ((self = [super init])) {
-    self.resultCsshareOfcFavorite = [[CSShareOfcFavorite alloc] init];
+    self.result = [[CSShareOfcFavorite alloc] init];
   }
   return self;
 }
 - (PBGeneratedMessage*) internalGetResult {
-  return resultCsshareOfcFavorite;
+  return result;
 }
 - (CSShareOfcFavoriteBuilder*) clear {
-  self.resultCsshareOfcFavorite = [[CSShareOfcFavorite alloc] init];
+  self.result = [[CSShareOfcFavorite alloc] init];
   return self;
 }
 - (CSShareOfcFavoriteBuilder*) clone {
-  return [CSShareOfcFavorite builderWithPrototype:resultCsshareOfcFavorite];
+  return [CSShareOfcFavorite builderWithPrototype:result];
 }
 - (CSShareOfcFavorite*) defaultInstance {
   return [CSShareOfcFavorite defaultInstance];
@@ -11257,8 +10653,8 @@ static CSShareOfcFavorite* defaultCSShareOfcFavoriteInstance = nil;
   return [self buildPartial];
 }
 - (CSShareOfcFavorite*) buildPartial {
-  CSShareOfcFavorite* returnMe = resultCsshareOfcFavorite;
-  self.resultCsshareOfcFavorite = nil;
+  CSShareOfcFavorite* returnMe = result;
+  self.result = nil;
   return returnMe;
 }
 - (CSShareOfcFavoriteBuilder*) mergeFrom:(CSShareOfcFavorite*) other {
@@ -11363,147 +10759,147 @@ static CSShareOfcFavorite* defaultCSShareOfcFavoriteInstance = nil;
   }
 }
 - (BOOL) hasUuid {
-  return resultCsshareOfcFavorite.hasUuid;
+  return result.hasUuid;
 }
 - (SInt64) uuid {
-  return resultCsshareOfcFavorite.uuid;
+  return result.uuid;
 }
 - (CSShareOfcFavoriteBuilder*) setUuid:(SInt64) value {
-  resultCsshareOfcFavorite.hasUuid = YES;
-  resultCsshareOfcFavorite.uuid = value;
+  result.hasUuid = YES;
+  result.uuid = value;
   return self;
 }
 - (CSShareOfcFavoriteBuilder*) clearUuid {
-  resultCsshareOfcFavorite.hasUuid = NO;
-  resultCsshareOfcFavorite.uuid = 0L;
+  result.hasUuid = NO;
+  result.uuid = 0L;
   return self;
 }
 - (BOOL) hasLSaveUserUuid {
-  return resultCsshareOfcFavorite.hasLSaveUserUuid;
+  return result.hasLSaveUserUuid;
 }
 - (SInt64) lSaveUserUuid {
-  return resultCsshareOfcFavorite.lSaveUserUuid;
+  return result.lSaveUserUuid;
 }
 - (CSShareOfcFavoriteBuilder*) setLSaveUserUuid:(SInt64) value {
-  resultCsshareOfcFavorite.hasLSaveUserUuid = YES;
-  resultCsshareOfcFavorite.lSaveUserUuid = value;
+  result.hasLSaveUserUuid = YES;
+  result.lSaveUserUuid = value;
   return self;
 }
 - (CSShareOfcFavoriteBuilder*) clearLSaveUserUuid {
-  resultCsshareOfcFavorite.hasLSaveUserUuid = NO;
-  resultCsshareOfcFavorite.lSaveUserUuid = 0L;
+  result.hasLSaveUserUuid = NO;
+  result.lSaveUserUuid = 0L;
   return self;
 }
 - (BOOL) hasLRoomId {
-  return resultCsshareOfcFavorite.hasLRoomId;
+  return result.hasLRoomId;
 }
 - (SInt64) lRoomId {
-  return resultCsshareOfcFavorite.lRoomId;
+  return result.lRoomId;
 }
 - (CSShareOfcFavoriteBuilder*) setLRoomId:(SInt64) value {
-  resultCsshareOfcFavorite.hasLRoomId = YES;
-  resultCsshareOfcFavorite.lRoomId = value;
+  result.hasLRoomId = YES;
+  result.lRoomId = value;
   return self;
 }
 - (CSShareOfcFavoriteBuilder*) clearLRoomId {
-  resultCsshareOfcFavorite.hasLRoomId = NO;
-  resultCsshareOfcFavorite.lRoomId = 0L;
+  result.hasLRoomId = NO;
+  result.lRoomId = 0L;
   return self;
 }
 - (BOOL) hasLHandId {
-  return resultCsshareOfcFavorite.hasLHandId;
+  return result.hasLHandId;
 }
 - (SInt64) lHandId {
-  return resultCsshareOfcFavorite.lHandId;
+  return result.lHandId;
 }
 - (CSShareOfcFavoriteBuilder*) setLHandId:(SInt64) value {
-  resultCsshareOfcFavorite.hasLHandId = YES;
-  resultCsshareOfcFavorite.lHandId = value;
+  result.hasLHandId = YES;
+  result.lHandId = value;
   return self;
 }
 - (CSShareOfcFavoriteBuilder*) clearLHandId {
-  resultCsshareOfcFavorite.hasLHandId = NO;
-  resultCsshareOfcFavorite.lHandId = 0L;
+  result.hasLHandId = NO;
+  result.lHandId = 0L;
   return self;
 }
 - (BOOL) hasSFavoriteUrl {
-  return resultCsshareOfcFavorite.hasSFavoriteUrl;
+  return result.hasSFavoriteUrl;
 }
 - (NSString*) sFavoriteUrl {
-  return resultCsshareOfcFavorite.sFavoriteUrl;
+  return result.sFavoriteUrl;
 }
 - (CSShareOfcFavoriteBuilder*) setSFavoriteUrl:(NSString*) value {
-  resultCsshareOfcFavorite.hasSFavoriteUrl = YES;
-  resultCsshareOfcFavorite.sFavoriteUrl = value;
+  result.hasSFavoriteUrl = YES;
+  result.sFavoriteUrl = value;
   return self;
 }
 - (CSShareOfcFavoriteBuilder*) clearSFavoriteUrl {
-  resultCsshareOfcFavorite.hasSFavoriteUrl = NO;
-  resultCsshareOfcFavorite.sFavoriteUrl = @"";
+  result.hasSFavoriteUrl = NO;
+  result.sFavoriteUrl = @"";
   return self;
 }
 - (BOOL) hasESaveFavoriteType {
-  return resultCsshareOfcFavorite.hasESaveFavoriteType;
+  return result.hasESaveFavoriteType;
 }
 - (SAVE_FAVORITE_TYPE) eSaveFavoriteType {
-  return resultCsshareOfcFavorite.eSaveFavoriteType;
+  return result.eSaveFavoriteType;
 }
 - (CSShareOfcFavoriteBuilder*) setESaveFavoriteType:(SAVE_FAVORITE_TYPE) value {
-  resultCsshareOfcFavorite.hasESaveFavoriteType = YES;
-  resultCsshareOfcFavorite.eSaveFavoriteType = value;
+  result.hasESaveFavoriteType = YES;
+  result.eSaveFavoriteType = value;
   return self;
 }
 - (CSShareOfcFavoriteBuilder*) clearESaveFavoriteType {
-  resultCsshareOfcFavorite.hasESaveFavoriteType = NO;
-  resultCsshareOfcFavorite.eSaveFavoriteType = SAVE_FAVORITE_TYPESaveFavoriteTypeId;
+  result.hasESaveFavoriteType = NO;
+  result.eSaveFavoriteType = SAVE_FAVORITE_TYPESaveFavoriteTypeId;
   return self;
 }
 - (BOOL) hasELanguageType {
-  return resultCsshareOfcFavorite.hasELanguageType;
+  return result.hasELanguageType;
 }
 - (LANGUAGE_TYPE) eLanguageType {
-  return resultCsshareOfcFavorite.eLanguageType;
+  return result.eLanguageType;
 }
 - (CSShareOfcFavoriteBuilder*) setELanguageType:(LANGUAGE_TYPE) value {
-  resultCsshareOfcFavorite.hasELanguageType = YES;
-  resultCsshareOfcFavorite.eLanguageType = value;
+  result.hasELanguageType = YES;
+  result.eLanguageType = value;
   return self;
 }
 - (CSShareOfcFavoriteBuilder*) clearELanguageType {
-  resultCsshareOfcFavorite.hasELanguageType = NO;
-  resultCsshareOfcFavorite.eLanguageType = LANGUAGE_TYPELanguageTypeSimplifiedChinese;
+  result.hasELanguageType = NO;
+  result.eLanguageType = LANGUAGE_TYPELanguageTypeSimplifiedChinese;
   return self;
 }
 - (BOOL) hasBAnonymous {
-  return resultCsshareOfcFavorite.hasBAnonymous;
+  return result.hasBAnonymous;
 }
 - (SInt32) bAnonymous {
-  return resultCsshareOfcFavorite.bAnonymous;
+  return result.bAnonymous;
 }
 - (CSShareOfcFavoriteBuilder*) setBAnonymous:(SInt32) value {
-  resultCsshareOfcFavorite.hasBAnonymous = YES;
-  resultCsshareOfcFavorite.bAnonymous = value;
+  result.hasBAnonymous = YES;
+  result.bAnonymous = value;
   return self;
 }
 - (CSShareOfcFavoriteBuilder*) clearBAnonymous {
-  resultCsshareOfcFavorite.hasBAnonymous = NO;
-  resultCsshareOfcFavorite.bAnonymous = 0;
+  result.hasBAnonymous = NO;
+  result.bAnonymous = 0;
   return self;
 }
 - (BOOL) hasILanguageType {
-  return resultCsshareOfcFavorite.hasILanguageType;
+  return result.hasILanguageType;
 }
 - (SInt32) iLanguageType {
-  return resultCsshareOfcFavorite.iLanguageType;
+  return result.iLanguageType;
 }
 - (CSShareOfcFavoriteBuilder*) setILanguageType:(SInt32) value {
-  resultCsshareOfcFavorite.hasILanguageType = YES;
-  resultCsshareOfcFavorite.iLanguageType = value;
+  result.hasILanguageType = YES;
+  result.iLanguageType = value;
   return self;
 }
 - (CSShareOfcFavoriteBuilder*) clearILanguageType {
-  resultCsshareOfcFavorite.hasILanguageType = NO;
-  resultCsshareOfcFavorite.iLanguageType = 0;
+  result.hasILanguageType = NO;
+  result.iLanguageType = 0;
   return self;
 }
 @end
@@ -11520,32 +10916,32 @@ static CSShareOfcFavorite* defaultCSShareOfcFavoriteInstance = nil;
 - (BOOL) hasEErrCode {
   return !!hasEErrCode_;
 }
-- (void) setHasEErrCode:(BOOL) _value_ {
-  hasEErrCode_ = !!_value_;
+- (void) setHasEErrCode:(BOOL) value_ {
+  hasEErrCode_ = !!value_;
 }
 @synthesize eErrCode;
 - (BOOL) hasStFavoritePokerOfcHistoryInfo {
   return !!hasStFavoritePokerOfcHistoryInfo_;
 }
-- (void) setHasStFavoritePokerOfcHistoryInfo:(BOOL) _value_ {
-  hasStFavoritePokerOfcHistoryInfo_ = !!_value_;
+- (void) setHasStFavoritePokerOfcHistoryInfo:(BOOL) value_ {
+  hasStFavoritePokerOfcHistoryInfo_ = !!value_;
 }
 @synthesize stFavoritePokerOfcHistoryInfo;
 - (BOOL) hasLGameRoomId {
   return !!hasLGameRoomId_;
 }
-- (void) setHasLGameRoomId:(BOOL) _value_ {
-  hasLGameRoomId_ = !!_value_;
+- (void) setHasLGameRoomId:(BOOL) value_ {
+  hasLGameRoomId_ = !!value_;
 }
 @synthesize lGameRoomId;
 - (BOOL) hasBAnonymous {
   return !!hasBAnonymous_;
 }
-- (void) setHasBAnonymous:(BOOL) _value_ {
-  hasBAnonymous_ = !!_value_;
+- (void) setHasBAnonymous:(BOOL) value_ {
+  hasBAnonymous_ = !!value_;
 }
 @synthesize bAnonymous;
-- (instancetype) init {
+- (id) init {
   if ((self = [super init])) {
     self.eErrCode = ERROR_CODE_TYPEErrorCodeTypeSuccess;
     self.stFavoritePokerOfcHistoryInfo = [FavoritePokerOfcHistoryInfo defaultInstance];
@@ -11560,10 +10956,10 @@ static SCShareOfcFavoriteRsp* defaultSCShareOfcFavoriteRspInstance = nil;
     defaultSCShareOfcFavoriteRspInstance = [[SCShareOfcFavoriteRsp alloc] init];
   }
 }
-+ (instancetype) defaultInstance {
++ (SCShareOfcFavoriteRsp*) defaultInstance {
   return defaultSCShareOfcFavoriteRspInstance;
 }
-- (instancetype) defaultInstance {
+- (SCShareOfcFavoriteRsp*) defaultInstance {
   return defaultSCShareOfcFavoriteRspInstance;
 }
 - (BOOL) isInitialized {
@@ -11647,7 +11043,7 @@ static SCShareOfcFavoriteRsp* defaultSCShareOfcFavoriteRspInstance = nil;
 }
 - (void) writeDescriptionTo:(NSMutableString*) output withIndent:(NSString*) indent {
   if (self.hasEErrCode) {
-    [output appendFormat:@"%@%@: %@\n", indent, @"eErrCode", NSStringFromERROR_CODE_TYPE(self.eErrCode)];
+    [output appendFormat:@"%@%@: %d\n", indent, @"eErrCode", self.eErrCode];
   }
   if (self.hasStFavoritePokerOfcHistoryInfo) {
     [output appendFormat:@"%@%@ {\n", indent, @"stFavoritePokerOfcHistoryInfo"];
@@ -11662,23 +11058,6 @@ static SCShareOfcFavoriteRsp* defaultSCShareOfcFavoriteRspInstance = nil;
     [output appendFormat:@"%@%@: %@\n", indent, @"bAnonymous", [NSNumber numberWithInteger:self.bAnonymous]];
   }
   [self.unknownFields writeDescriptionTo:output withIndent:indent];
-}
-- (void) storeInDictionary:(NSMutableDictionary *)dictionary {
-  if (self.hasEErrCode) {
-    [dictionary setObject: @(self.eErrCode) forKey: @"eErrCode"];
-  }
-  if (self.hasStFavoritePokerOfcHistoryInfo) {
-   NSMutableDictionary *messageDictionary = [NSMutableDictionary dictionary]; 
-   [self.stFavoritePokerOfcHistoryInfo storeInDictionary:messageDictionary];
-   [dictionary setObject:[NSDictionary dictionaryWithDictionary:messageDictionary] forKey:@"stFavoritePokerOfcHistoryInfo"];
-  }
-  if (self.hasLGameRoomId) {
-    [dictionary setObject: [NSNumber numberWithLongLong:self.lGameRoomId] forKey: @"lGameRoomId"];
-  }
-  if (self.hasBAnonymous) {
-    [dictionary setObject: [NSNumber numberWithInteger:self.bAnonymous] forKey: @"bAnonymous"];
-  }
-  [self.unknownFields storeInDictionary:dictionary];
 }
 - (BOOL) isEqual:(id)other {
   if (other == self) {
@@ -11719,26 +11098,26 @@ static SCShareOfcFavoriteRsp* defaultSCShareOfcFavoriteRspInstance = nil;
 @end
 
 @interface SCShareOfcFavoriteRspBuilder()
-@property (strong) SCShareOfcFavoriteRsp* resultScshareOfcFavoriteRsp;
+@property (strong) SCShareOfcFavoriteRsp* result;
 @end
 
 @implementation SCShareOfcFavoriteRspBuilder
-@synthesize resultScshareOfcFavoriteRsp;
-- (instancetype) init {
+@synthesize result;
+- (id) init {
   if ((self = [super init])) {
-    self.resultScshareOfcFavoriteRsp = [[SCShareOfcFavoriteRsp alloc] init];
+    self.result = [[SCShareOfcFavoriteRsp alloc] init];
   }
   return self;
 }
 - (PBGeneratedMessage*) internalGetResult {
-  return resultScshareOfcFavoriteRsp;
+  return result;
 }
 - (SCShareOfcFavoriteRspBuilder*) clear {
-  self.resultScshareOfcFavoriteRsp = [[SCShareOfcFavoriteRsp alloc] init];
+  self.result = [[SCShareOfcFavoriteRsp alloc] init];
   return self;
 }
 - (SCShareOfcFavoriteRspBuilder*) clone {
-  return [SCShareOfcFavoriteRsp builderWithPrototype:resultScshareOfcFavoriteRsp];
+  return [SCShareOfcFavoriteRsp builderWithPrototype:result];
 }
 - (SCShareOfcFavoriteRsp*) defaultInstance {
   return [SCShareOfcFavoriteRsp defaultInstance];
@@ -11748,8 +11127,8 @@ static SCShareOfcFavoriteRsp* defaultSCShareOfcFavoriteRspInstance = nil;
   return [self buildPartial];
 }
 - (SCShareOfcFavoriteRsp*) buildPartial {
-  SCShareOfcFavoriteRsp* returnMe = resultScshareOfcFavoriteRsp;
-  self.resultScshareOfcFavoriteRsp = nil;
+  SCShareOfcFavoriteRsp* returnMe = result;
+  self.result = nil;
   return returnMe;
 }
 - (SCShareOfcFavoriteRspBuilder*) mergeFrom:(SCShareOfcFavoriteRsp*) other {
@@ -11819,81 +11198,81 @@ static SCShareOfcFavoriteRsp* defaultSCShareOfcFavoriteRspInstance = nil;
   }
 }
 - (BOOL) hasEErrCode {
-  return resultScshareOfcFavoriteRsp.hasEErrCode;
+  return result.hasEErrCode;
 }
 - (ERROR_CODE_TYPE) eErrCode {
-  return resultScshareOfcFavoriteRsp.eErrCode;
+  return result.eErrCode;
 }
 - (SCShareOfcFavoriteRspBuilder*) setEErrCode:(ERROR_CODE_TYPE) value {
-  resultScshareOfcFavoriteRsp.hasEErrCode = YES;
-  resultScshareOfcFavoriteRsp.eErrCode = value;
+  result.hasEErrCode = YES;
+  result.eErrCode = value;
   return self;
 }
 - (SCShareOfcFavoriteRspBuilder*) clearEErrCode {
-  resultScshareOfcFavoriteRsp.hasEErrCode = NO;
-  resultScshareOfcFavoriteRsp.eErrCode = ERROR_CODE_TYPEErrorCodeTypeSuccess;
+  result.hasEErrCode = NO;
+  result.eErrCode = ERROR_CODE_TYPEErrorCodeTypeSuccess;
   return self;
 }
 - (BOOL) hasStFavoritePokerOfcHistoryInfo {
-  return resultScshareOfcFavoriteRsp.hasStFavoritePokerOfcHistoryInfo;
+  return result.hasStFavoritePokerOfcHistoryInfo;
 }
 - (FavoritePokerOfcHistoryInfo*) stFavoritePokerOfcHistoryInfo {
-  return resultScshareOfcFavoriteRsp.stFavoritePokerOfcHistoryInfo;
+  return result.stFavoritePokerOfcHistoryInfo;
 }
 - (SCShareOfcFavoriteRspBuilder*) setStFavoritePokerOfcHistoryInfo:(FavoritePokerOfcHistoryInfo*) value {
-  resultScshareOfcFavoriteRsp.hasStFavoritePokerOfcHistoryInfo = YES;
-  resultScshareOfcFavoriteRsp.stFavoritePokerOfcHistoryInfo = value;
+  result.hasStFavoritePokerOfcHistoryInfo = YES;
+  result.stFavoritePokerOfcHistoryInfo = value;
   return self;
 }
 - (SCShareOfcFavoriteRspBuilder*) setStFavoritePokerOfcHistoryInfoBuilder:(FavoritePokerOfcHistoryInfoBuilder*) builderForValue {
   return [self setStFavoritePokerOfcHistoryInfo:[builderForValue build]];
 }
 - (SCShareOfcFavoriteRspBuilder*) mergeStFavoritePokerOfcHistoryInfo:(FavoritePokerOfcHistoryInfo*) value {
-  if (resultScshareOfcFavoriteRsp.hasStFavoritePokerOfcHistoryInfo &&
-      resultScshareOfcFavoriteRsp.stFavoritePokerOfcHistoryInfo != [FavoritePokerOfcHistoryInfo defaultInstance]) {
-    resultScshareOfcFavoriteRsp.stFavoritePokerOfcHistoryInfo =
-      [[[FavoritePokerOfcHistoryInfo builderWithPrototype:resultScshareOfcFavoriteRsp.stFavoritePokerOfcHistoryInfo] mergeFrom:value] buildPartial];
+  if (result.hasStFavoritePokerOfcHistoryInfo &&
+      result.stFavoritePokerOfcHistoryInfo != [FavoritePokerOfcHistoryInfo defaultInstance]) {
+    result.stFavoritePokerOfcHistoryInfo =
+      [[[FavoritePokerOfcHistoryInfo builderWithPrototype:result.stFavoritePokerOfcHistoryInfo] mergeFrom:value] buildPartial];
   } else {
-    resultScshareOfcFavoriteRsp.stFavoritePokerOfcHistoryInfo = value;
+    result.stFavoritePokerOfcHistoryInfo = value;
   }
-  resultScshareOfcFavoriteRsp.hasStFavoritePokerOfcHistoryInfo = YES;
+  result.hasStFavoritePokerOfcHistoryInfo = YES;
   return self;
 }
 - (SCShareOfcFavoriteRspBuilder*) clearStFavoritePokerOfcHistoryInfo {
-  resultScshareOfcFavoriteRsp.hasStFavoritePokerOfcHistoryInfo = NO;
-  resultScshareOfcFavoriteRsp.stFavoritePokerOfcHistoryInfo = [FavoritePokerOfcHistoryInfo defaultInstance];
+  result.hasStFavoritePokerOfcHistoryInfo = NO;
+  result.stFavoritePokerOfcHistoryInfo = [FavoritePokerOfcHistoryInfo defaultInstance];
   return self;
 }
 - (BOOL) hasLGameRoomId {
-  return resultScshareOfcFavoriteRsp.hasLGameRoomId;
+  return result.hasLGameRoomId;
 }
 - (SInt64) lGameRoomId {
-  return resultScshareOfcFavoriteRsp.lGameRoomId;
+  return result.lGameRoomId;
 }
 - (SCShareOfcFavoriteRspBuilder*) setLGameRoomId:(SInt64) value {
-  resultScshareOfcFavoriteRsp.hasLGameRoomId = YES;
-  resultScshareOfcFavoriteRsp.lGameRoomId = value;
+  result.hasLGameRoomId = YES;
+  result.lGameRoomId = value;
   return self;
 }
 - (SCShareOfcFavoriteRspBuilder*) clearLGameRoomId {
-  resultScshareOfcFavoriteRsp.hasLGameRoomId = NO;
-  resultScshareOfcFavoriteRsp.lGameRoomId = 0L;
+  result.hasLGameRoomId = NO;
+  result.lGameRoomId = 0L;
   return self;
 }
 - (BOOL) hasBAnonymous {
-  return resultScshareOfcFavoriteRsp.hasBAnonymous;
+  return result.hasBAnonymous;
 }
 - (SInt32) bAnonymous {
-  return resultScshareOfcFavoriteRsp.bAnonymous;
+  return result.bAnonymous;
 }
 - (SCShareOfcFavoriteRspBuilder*) setBAnonymous:(SInt32) value {
-  resultScshareOfcFavoriteRsp.hasBAnonymous = YES;
-  resultScshareOfcFavoriteRsp.bAnonymous = value;
+  result.hasBAnonymous = YES;
+  result.bAnonymous = value;
   return self;
 }
 - (SCShareOfcFavoriteRspBuilder*) clearBAnonymous {
-  resultScshareOfcFavoriteRsp.hasBAnonymous = NO;
-  resultScshareOfcFavoriteRsp.bAnonymous = 0;
+  result.hasBAnonymous = NO;
+  result.bAnonymous = 0;
   return self;
 }
 @end
@@ -11914,60 +11293,60 @@ static SCShareOfcFavoriteRsp* defaultSCShareOfcFavoriteRspInstance = nil;
 - (BOOL) hasUuid {
   return !!hasUuid_;
 }
-- (void) setHasUuid:(BOOL) _value_ {
-  hasUuid_ = !!_value_;
+- (void) setHasUuid:(BOOL) value_ {
+  hasUuid_ = !!value_;
 }
 @synthesize uuid;
 - (BOOL) hasLSaveUserUuid {
   return !!hasLSaveUserUuid_;
 }
-- (void) setHasLSaveUserUuid:(BOOL) _value_ {
-  hasLSaveUserUuid_ = !!_value_;
+- (void) setHasLSaveUserUuid:(BOOL) value_ {
+  hasLSaveUserUuid_ = !!value_;
 }
 @synthesize lSaveUserUuid;
 - (BOOL) hasLRoomId {
   return !!hasLRoomId_;
 }
-- (void) setHasLRoomId:(BOOL) _value_ {
-  hasLRoomId_ = !!_value_;
+- (void) setHasLRoomId:(BOOL) value_ {
+  hasLRoomId_ = !!value_;
 }
 @synthesize lRoomId;
 - (BOOL) hasLHandId {
   return !!hasLHandId_;
 }
-- (void) setHasLHandId:(BOOL) _value_ {
-  hasLHandId_ = !!_value_;
+- (void) setHasLHandId:(BOOL) value_ {
+  hasLHandId_ = !!value_;
 }
 @synthesize lHandId;
 - (BOOL) hasSFavoriteUrl {
   return !!hasSFavoriteUrl_;
 }
-- (void) setHasSFavoriteUrl:(BOOL) _value_ {
-  hasSFavoriteUrl_ = !!_value_;
+- (void) setHasSFavoriteUrl:(BOOL) value_ {
+  hasSFavoriteUrl_ = !!value_;
 }
 @synthesize sFavoriteUrl;
 - (BOOL) hasESaveFavoriteType {
   return !!hasESaveFavoriteType_;
 }
-- (void) setHasESaveFavoriteType:(BOOL) _value_ {
-  hasESaveFavoriteType_ = !!_value_;
+- (void) setHasESaveFavoriteType:(BOOL) value_ {
+  hasESaveFavoriteType_ = !!value_;
 }
 @synthesize eSaveFavoriteType;
 - (BOOL) hasSFavoriteName {
   return !!hasSFavoriteName_;
 }
-- (void) setHasSFavoriteName:(BOOL) _value_ {
-  hasSFavoriteName_ = !!_value_;
+- (void) setHasSFavoriteName:(BOOL) value_ {
+  hasSFavoriteName_ = !!value_;
 }
 @synthesize sFavoriteName;
 - (BOOL) hasBSaved {
   return !!hasBSaved_;
 }
-- (void) setHasBSaved:(BOOL) _value_ {
-  hasBSaved_ = !!_value_;
+- (void) setHasBSaved:(BOOL) value_ {
+  hasBSaved_ = !!value_;
 }
 @synthesize bSaved;
-- (instancetype) init {
+- (id) init {
   if ((self = [super init])) {
     self.uuid = 0L;
     self.lSaveUserUuid = 0L;
@@ -11986,10 +11365,10 @@ static CSRenameFavorite* defaultCSRenameFavoriteInstance = nil;
     defaultCSRenameFavoriteInstance = [[CSRenameFavorite alloc] init];
   }
 }
-+ (instancetype) defaultInstance {
++ (CSRenameFavorite*) defaultInstance {
   return defaultCSRenameFavoriteInstance;
 }
-- (instancetype) defaultInstance {
+- (CSRenameFavorite*) defaultInstance {
   return defaultCSRenameFavoriteInstance;
 }
 - (BOOL) isInitialized {
@@ -12110,7 +11489,7 @@ static CSRenameFavorite* defaultCSRenameFavoriteInstance = nil;
     [output appendFormat:@"%@%@: %@\n", indent, @"sFavoriteUrl", self.sFavoriteUrl];
   }
   if (self.hasESaveFavoriteType) {
-    [output appendFormat:@"%@%@: %@\n", indent, @"eSaveFavoriteType", NSStringFromSAVE_FAVORITE_TYPE(self.eSaveFavoriteType)];
+    [output appendFormat:@"%@%@: %d\n", indent, @"eSaveFavoriteType", self.eSaveFavoriteType];
   }
   if (self.hasSFavoriteName) {
     [output appendFormat:@"%@%@: %@\n", indent, @"sFavoriteName", self.sFavoriteName];
@@ -12119,33 +11498,6 @@ static CSRenameFavorite* defaultCSRenameFavoriteInstance = nil;
     [output appendFormat:@"%@%@: %@\n", indent, @"bSaved", [NSNumber numberWithInteger:self.bSaved]];
   }
   [self.unknownFields writeDescriptionTo:output withIndent:indent];
-}
-- (void) storeInDictionary:(NSMutableDictionary *)dictionary {
-  if (self.hasUuid) {
-    [dictionary setObject: [NSNumber numberWithLongLong:self.uuid] forKey: @"uuid"];
-  }
-  if (self.hasLSaveUserUuid) {
-    [dictionary setObject: [NSNumber numberWithLongLong:self.lSaveUserUuid] forKey: @"lSaveUserUuid"];
-  }
-  if (self.hasLRoomId) {
-    [dictionary setObject: [NSNumber numberWithLongLong:self.lRoomId] forKey: @"lRoomId"];
-  }
-  if (self.hasLHandId) {
-    [dictionary setObject: [NSNumber numberWithLongLong:self.lHandId] forKey: @"lHandId"];
-  }
-  if (self.hasSFavoriteUrl) {
-    [dictionary setObject: self.sFavoriteUrl forKey: @"sFavoriteUrl"];
-  }
-  if (self.hasESaveFavoriteType) {
-    [dictionary setObject: @(self.eSaveFavoriteType) forKey: @"eSaveFavoriteType"];
-  }
-  if (self.hasSFavoriteName) {
-    [dictionary setObject: self.sFavoriteName forKey: @"sFavoriteName"];
-  }
-  if (self.hasBSaved) {
-    [dictionary setObject: [NSNumber numberWithInteger:self.bSaved] forKey: @"bSaved"];
-  }
-  [self.unknownFields storeInDictionary:dictionary];
 }
 - (BOOL) isEqual:(id)other {
   if (other == self) {
@@ -12206,26 +11558,26 @@ static CSRenameFavorite* defaultCSRenameFavoriteInstance = nil;
 @end
 
 @interface CSRenameFavoriteBuilder()
-@property (strong) CSRenameFavorite* resultCsrenameFavorite;
+@property (strong) CSRenameFavorite* result;
 @end
 
 @implementation CSRenameFavoriteBuilder
-@synthesize resultCsrenameFavorite;
-- (instancetype) init {
+@synthesize result;
+- (id) init {
   if ((self = [super init])) {
-    self.resultCsrenameFavorite = [[CSRenameFavorite alloc] init];
+    self.result = [[CSRenameFavorite alloc] init];
   }
   return self;
 }
 - (PBGeneratedMessage*) internalGetResult {
-  return resultCsrenameFavorite;
+  return result;
 }
 - (CSRenameFavoriteBuilder*) clear {
-  self.resultCsrenameFavorite = [[CSRenameFavorite alloc] init];
+  self.result = [[CSRenameFavorite alloc] init];
   return self;
 }
 - (CSRenameFavoriteBuilder*) clone {
-  return [CSRenameFavorite builderWithPrototype:resultCsrenameFavorite];
+  return [CSRenameFavorite builderWithPrototype:result];
 }
 - (CSRenameFavorite*) defaultInstance {
   return [CSRenameFavorite defaultInstance];
@@ -12235,8 +11587,8 @@ static CSRenameFavorite* defaultCSRenameFavoriteInstance = nil;
   return [self buildPartial];
 }
 - (CSRenameFavorite*) buildPartial {
-  CSRenameFavorite* returnMe = resultCsrenameFavorite;
-  self.resultCsrenameFavorite = nil;
+  CSRenameFavorite* returnMe = result;
+  self.result = nil;
   return returnMe;
 }
 - (CSRenameFavoriteBuilder*) mergeFrom:(CSRenameFavorite*) other {
@@ -12329,131 +11681,131 @@ static CSRenameFavorite* defaultCSRenameFavoriteInstance = nil;
   }
 }
 - (BOOL) hasUuid {
-  return resultCsrenameFavorite.hasUuid;
+  return result.hasUuid;
 }
 - (SInt64) uuid {
-  return resultCsrenameFavorite.uuid;
+  return result.uuid;
 }
 - (CSRenameFavoriteBuilder*) setUuid:(SInt64) value {
-  resultCsrenameFavorite.hasUuid = YES;
-  resultCsrenameFavorite.uuid = value;
+  result.hasUuid = YES;
+  result.uuid = value;
   return self;
 }
 - (CSRenameFavoriteBuilder*) clearUuid {
-  resultCsrenameFavorite.hasUuid = NO;
-  resultCsrenameFavorite.uuid = 0L;
+  result.hasUuid = NO;
+  result.uuid = 0L;
   return self;
 }
 - (BOOL) hasLSaveUserUuid {
-  return resultCsrenameFavorite.hasLSaveUserUuid;
+  return result.hasLSaveUserUuid;
 }
 - (SInt64) lSaveUserUuid {
-  return resultCsrenameFavorite.lSaveUserUuid;
+  return result.lSaveUserUuid;
 }
 - (CSRenameFavoriteBuilder*) setLSaveUserUuid:(SInt64) value {
-  resultCsrenameFavorite.hasLSaveUserUuid = YES;
-  resultCsrenameFavorite.lSaveUserUuid = value;
+  result.hasLSaveUserUuid = YES;
+  result.lSaveUserUuid = value;
   return self;
 }
 - (CSRenameFavoriteBuilder*) clearLSaveUserUuid {
-  resultCsrenameFavorite.hasLSaveUserUuid = NO;
-  resultCsrenameFavorite.lSaveUserUuid = 0L;
+  result.hasLSaveUserUuid = NO;
+  result.lSaveUserUuid = 0L;
   return self;
 }
 - (BOOL) hasLRoomId {
-  return resultCsrenameFavorite.hasLRoomId;
+  return result.hasLRoomId;
 }
 - (SInt64) lRoomId {
-  return resultCsrenameFavorite.lRoomId;
+  return result.lRoomId;
 }
 - (CSRenameFavoriteBuilder*) setLRoomId:(SInt64) value {
-  resultCsrenameFavorite.hasLRoomId = YES;
-  resultCsrenameFavorite.lRoomId = value;
+  result.hasLRoomId = YES;
+  result.lRoomId = value;
   return self;
 }
 - (CSRenameFavoriteBuilder*) clearLRoomId {
-  resultCsrenameFavorite.hasLRoomId = NO;
-  resultCsrenameFavorite.lRoomId = 0L;
+  result.hasLRoomId = NO;
+  result.lRoomId = 0L;
   return self;
 }
 - (BOOL) hasLHandId {
-  return resultCsrenameFavorite.hasLHandId;
+  return result.hasLHandId;
 }
 - (SInt64) lHandId {
-  return resultCsrenameFavorite.lHandId;
+  return result.lHandId;
 }
 - (CSRenameFavoriteBuilder*) setLHandId:(SInt64) value {
-  resultCsrenameFavorite.hasLHandId = YES;
-  resultCsrenameFavorite.lHandId = value;
+  result.hasLHandId = YES;
+  result.lHandId = value;
   return self;
 }
 - (CSRenameFavoriteBuilder*) clearLHandId {
-  resultCsrenameFavorite.hasLHandId = NO;
-  resultCsrenameFavorite.lHandId = 0L;
+  result.hasLHandId = NO;
+  result.lHandId = 0L;
   return self;
 }
 - (BOOL) hasSFavoriteUrl {
-  return resultCsrenameFavorite.hasSFavoriteUrl;
+  return result.hasSFavoriteUrl;
 }
 - (NSString*) sFavoriteUrl {
-  return resultCsrenameFavorite.sFavoriteUrl;
+  return result.sFavoriteUrl;
 }
 - (CSRenameFavoriteBuilder*) setSFavoriteUrl:(NSString*) value {
-  resultCsrenameFavorite.hasSFavoriteUrl = YES;
-  resultCsrenameFavorite.sFavoriteUrl = value;
+  result.hasSFavoriteUrl = YES;
+  result.sFavoriteUrl = value;
   return self;
 }
 - (CSRenameFavoriteBuilder*) clearSFavoriteUrl {
-  resultCsrenameFavorite.hasSFavoriteUrl = NO;
-  resultCsrenameFavorite.sFavoriteUrl = @"";
+  result.hasSFavoriteUrl = NO;
+  result.sFavoriteUrl = @"";
   return self;
 }
 - (BOOL) hasESaveFavoriteType {
-  return resultCsrenameFavorite.hasESaveFavoriteType;
+  return result.hasESaveFavoriteType;
 }
 - (SAVE_FAVORITE_TYPE) eSaveFavoriteType {
-  return resultCsrenameFavorite.eSaveFavoriteType;
+  return result.eSaveFavoriteType;
 }
 - (CSRenameFavoriteBuilder*) setESaveFavoriteType:(SAVE_FAVORITE_TYPE) value {
-  resultCsrenameFavorite.hasESaveFavoriteType = YES;
-  resultCsrenameFavorite.eSaveFavoriteType = value;
+  result.hasESaveFavoriteType = YES;
+  result.eSaveFavoriteType = value;
   return self;
 }
 - (CSRenameFavoriteBuilder*) clearESaveFavoriteType {
-  resultCsrenameFavorite.hasESaveFavoriteType = NO;
-  resultCsrenameFavorite.eSaveFavoriteType = SAVE_FAVORITE_TYPESaveFavoriteTypeId;
+  result.hasESaveFavoriteType = NO;
+  result.eSaveFavoriteType = SAVE_FAVORITE_TYPESaveFavoriteTypeId;
   return self;
 }
 - (BOOL) hasSFavoriteName {
-  return resultCsrenameFavorite.hasSFavoriteName;
+  return result.hasSFavoriteName;
 }
 - (NSString*) sFavoriteName {
-  return resultCsrenameFavorite.sFavoriteName;
+  return result.sFavoriteName;
 }
 - (CSRenameFavoriteBuilder*) setSFavoriteName:(NSString*) value {
-  resultCsrenameFavorite.hasSFavoriteName = YES;
-  resultCsrenameFavorite.sFavoriteName = value;
+  result.hasSFavoriteName = YES;
+  result.sFavoriteName = value;
   return self;
 }
 - (CSRenameFavoriteBuilder*) clearSFavoriteName {
-  resultCsrenameFavorite.hasSFavoriteName = NO;
-  resultCsrenameFavorite.sFavoriteName = @"";
+  result.hasSFavoriteName = NO;
+  result.sFavoriteName = @"";
   return self;
 }
 - (BOOL) hasBSaved {
-  return resultCsrenameFavorite.hasBSaved;
+  return result.hasBSaved;
 }
 - (SInt32) bSaved {
-  return resultCsrenameFavorite.bSaved;
+  return result.bSaved;
 }
 - (CSRenameFavoriteBuilder*) setBSaved:(SInt32) value {
-  resultCsrenameFavorite.hasBSaved = YES;
-  resultCsrenameFavorite.bSaved = value;
+  result.hasBSaved = YES;
+  result.bSaved = value;
   return self;
 }
 - (CSRenameFavoriteBuilder*) clearBSaved {
-  resultCsrenameFavorite.hasBSaved = NO;
-  resultCsrenameFavorite.bSaved = 0;
+  result.hasBSaved = NO;
+  result.bSaved = 0;
   return self;
 }
 @end
@@ -12469,25 +11821,25 @@ static CSRenameFavorite* defaultCSRenameFavoriteInstance = nil;
 - (BOOL) hasEErrCode {
   return !!hasEErrCode_;
 }
-- (void) setHasEErrCode:(BOOL) _value_ {
-  hasEErrCode_ = !!_value_;
+- (void) setHasEErrCode:(BOOL) value_ {
+  hasEErrCode_ = !!value_;
 }
 @synthesize eErrCode;
 - (BOOL) hasStFavoritePokerHistoryInfo {
   return !!hasStFavoritePokerHistoryInfo_;
 }
-- (void) setHasStFavoritePokerHistoryInfo:(BOOL) _value_ {
-  hasStFavoritePokerHistoryInfo_ = !!_value_;
+- (void) setHasStFavoritePokerHistoryInfo:(BOOL) value_ {
+  hasStFavoritePokerHistoryInfo_ = !!value_;
 }
 @synthesize stFavoritePokerHistoryInfo;
 - (BOOL) hasBSaved {
   return !!hasBSaved_;
 }
-- (void) setHasBSaved:(BOOL) _value_ {
-  hasBSaved_ = !!_value_;
+- (void) setHasBSaved:(BOOL) value_ {
+  hasBSaved_ = !!value_;
 }
 @synthesize bSaved;
-- (instancetype) init {
+- (id) init {
   if ((self = [super init])) {
     self.eErrCode = ERROR_CODE_TYPEErrorCodeTypeSuccess;
     self.stFavoritePokerHistoryInfo = [FavoritePokerHistoryInfo defaultInstance];
@@ -12501,10 +11853,10 @@ static SCRenameFavoriteRsp* defaultSCRenameFavoriteRspInstance = nil;
     defaultSCRenameFavoriteRspInstance = [[SCRenameFavoriteRsp alloc] init];
   }
 }
-+ (instancetype) defaultInstance {
++ (SCRenameFavoriteRsp*) defaultInstance {
   return defaultSCRenameFavoriteRspInstance;
 }
-- (instancetype) defaultInstance {
+- (SCRenameFavoriteRsp*) defaultInstance {
   return defaultSCRenameFavoriteRspInstance;
 }
 - (BOOL) isInitialized {
@@ -12582,7 +11934,7 @@ static SCRenameFavoriteRsp* defaultSCRenameFavoriteRspInstance = nil;
 }
 - (void) writeDescriptionTo:(NSMutableString*) output withIndent:(NSString*) indent {
   if (self.hasEErrCode) {
-    [output appendFormat:@"%@%@: %@\n", indent, @"eErrCode", NSStringFromERROR_CODE_TYPE(self.eErrCode)];
+    [output appendFormat:@"%@%@: %d\n", indent, @"eErrCode", self.eErrCode];
   }
   if (self.hasStFavoritePokerHistoryInfo) {
     [output appendFormat:@"%@%@ {\n", indent, @"stFavoritePokerHistoryInfo"];
@@ -12594,20 +11946,6 @@ static SCRenameFavoriteRsp* defaultSCRenameFavoriteRspInstance = nil;
     [output appendFormat:@"%@%@: %@\n", indent, @"bSaved", [NSNumber numberWithInteger:self.bSaved]];
   }
   [self.unknownFields writeDescriptionTo:output withIndent:indent];
-}
-- (void) storeInDictionary:(NSMutableDictionary *)dictionary {
-  if (self.hasEErrCode) {
-    [dictionary setObject: @(self.eErrCode) forKey: @"eErrCode"];
-  }
-  if (self.hasStFavoritePokerHistoryInfo) {
-   NSMutableDictionary *messageDictionary = [NSMutableDictionary dictionary]; 
-   [self.stFavoritePokerHistoryInfo storeInDictionary:messageDictionary];
-   [dictionary setObject:[NSDictionary dictionaryWithDictionary:messageDictionary] forKey:@"stFavoritePokerHistoryInfo"];
-  }
-  if (self.hasBSaved) {
-    [dictionary setObject: [NSNumber numberWithInteger:self.bSaved] forKey: @"bSaved"];
-  }
-  [self.unknownFields storeInDictionary:dictionary];
 }
 - (BOOL) isEqual:(id)other {
   if (other == self) {
@@ -12643,26 +11981,26 @@ static SCRenameFavoriteRsp* defaultSCRenameFavoriteRspInstance = nil;
 @end
 
 @interface SCRenameFavoriteRspBuilder()
-@property (strong) SCRenameFavoriteRsp* resultScrenameFavoriteRsp;
+@property (strong) SCRenameFavoriteRsp* result;
 @end
 
 @implementation SCRenameFavoriteRspBuilder
-@synthesize resultScrenameFavoriteRsp;
-- (instancetype) init {
+@synthesize result;
+- (id) init {
   if ((self = [super init])) {
-    self.resultScrenameFavoriteRsp = [[SCRenameFavoriteRsp alloc] init];
+    self.result = [[SCRenameFavoriteRsp alloc] init];
   }
   return self;
 }
 - (PBGeneratedMessage*) internalGetResult {
-  return resultScrenameFavoriteRsp;
+  return result;
 }
 - (SCRenameFavoriteRspBuilder*) clear {
-  self.resultScrenameFavoriteRsp = [[SCRenameFavoriteRsp alloc] init];
+  self.result = [[SCRenameFavoriteRsp alloc] init];
   return self;
 }
 - (SCRenameFavoriteRspBuilder*) clone {
-  return [SCRenameFavoriteRsp builderWithPrototype:resultScrenameFavoriteRsp];
+  return [SCRenameFavoriteRsp builderWithPrototype:result];
 }
 - (SCRenameFavoriteRsp*) defaultInstance {
   return [SCRenameFavoriteRsp defaultInstance];
@@ -12672,8 +12010,8 @@ static SCRenameFavoriteRsp* defaultSCRenameFavoriteRspInstance = nil;
   return [self buildPartial];
 }
 - (SCRenameFavoriteRsp*) buildPartial {
-  SCRenameFavoriteRsp* returnMe = resultScrenameFavoriteRsp;
-  self.resultScrenameFavoriteRsp = nil;
+  SCRenameFavoriteRsp* returnMe = result;
+  self.result = nil;
   return returnMe;
 }
 - (SCRenameFavoriteRspBuilder*) mergeFrom:(SCRenameFavoriteRsp*) other {
@@ -12736,65 +12074,65 @@ static SCRenameFavoriteRsp* defaultSCRenameFavoriteRspInstance = nil;
   }
 }
 - (BOOL) hasEErrCode {
-  return resultScrenameFavoriteRsp.hasEErrCode;
+  return result.hasEErrCode;
 }
 - (ERROR_CODE_TYPE) eErrCode {
-  return resultScrenameFavoriteRsp.eErrCode;
+  return result.eErrCode;
 }
 - (SCRenameFavoriteRspBuilder*) setEErrCode:(ERROR_CODE_TYPE) value {
-  resultScrenameFavoriteRsp.hasEErrCode = YES;
-  resultScrenameFavoriteRsp.eErrCode = value;
+  result.hasEErrCode = YES;
+  result.eErrCode = value;
   return self;
 }
 - (SCRenameFavoriteRspBuilder*) clearEErrCode {
-  resultScrenameFavoriteRsp.hasEErrCode = NO;
-  resultScrenameFavoriteRsp.eErrCode = ERROR_CODE_TYPEErrorCodeTypeSuccess;
+  result.hasEErrCode = NO;
+  result.eErrCode = ERROR_CODE_TYPEErrorCodeTypeSuccess;
   return self;
 }
 - (BOOL) hasStFavoritePokerHistoryInfo {
-  return resultScrenameFavoriteRsp.hasStFavoritePokerHistoryInfo;
+  return result.hasStFavoritePokerHistoryInfo;
 }
 - (FavoritePokerHistoryInfo*) stFavoritePokerHistoryInfo {
-  return resultScrenameFavoriteRsp.stFavoritePokerHistoryInfo;
+  return result.stFavoritePokerHistoryInfo;
 }
 - (SCRenameFavoriteRspBuilder*) setStFavoritePokerHistoryInfo:(FavoritePokerHistoryInfo*) value {
-  resultScrenameFavoriteRsp.hasStFavoritePokerHistoryInfo = YES;
-  resultScrenameFavoriteRsp.stFavoritePokerHistoryInfo = value;
+  result.hasStFavoritePokerHistoryInfo = YES;
+  result.stFavoritePokerHistoryInfo = value;
   return self;
 }
 - (SCRenameFavoriteRspBuilder*) setStFavoritePokerHistoryInfoBuilder:(FavoritePokerHistoryInfoBuilder*) builderForValue {
   return [self setStFavoritePokerHistoryInfo:[builderForValue build]];
 }
 - (SCRenameFavoriteRspBuilder*) mergeStFavoritePokerHistoryInfo:(FavoritePokerHistoryInfo*) value {
-  if (resultScrenameFavoriteRsp.hasStFavoritePokerHistoryInfo &&
-      resultScrenameFavoriteRsp.stFavoritePokerHistoryInfo != [FavoritePokerHistoryInfo defaultInstance]) {
-    resultScrenameFavoriteRsp.stFavoritePokerHistoryInfo =
-      [[[FavoritePokerHistoryInfo builderWithPrototype:resultScrenameFavoriteRsp.stFavoritePokerHistoryInfo] mergeFrom:value] buildPartial];
+  if (result.hasStFavoritePokerHistoryInfo &&
+      result.stFavoritePokerHistoryInfo != [FavoritePokerHistoryInfo defaultInstance]) {
+    result.stFavoritePokerHistoryInfo =
+      [[[FavoritePokerHistoryInfo builderWithPrototype:result.stFavoritePokerHistoryInfo] mergeFrom:value] buildPartial];
   } else {
-    resultScrenameFavoriteRsp.stFavoritePokerHistoryInfo = value;
+    result.stFavoritePokerHistoryInfo = value;
   }
-  resultScrenameFavoriteRsp.hasStFavoritePokerHistoryInfo = YES;
+  result.hasStFavoritePokerHistoryInfo = YES;
   return self;
 }
 - (SCRenameFavoriteRspBuilder*) clearStFavoritePokerHistoryInfo {
-  resultScrenameFavoriteRsp.hasStFavoritePokerHistoryInfo = NO;
-  resultScrenameFavoriteRsp.stFavoritePokerHistoryInfo = [FavoritePokerHistoryInfo defaultInstance];
+  result.hasStFavoritePokerHistoryInfo = NO;
+  result.stFavoritePokerHistoryInfo = [FavoritePokerHistoryInfo defaultInstance];
   return self;
 }
 - (BOOL) hasBSaved {
-  return resultScrenameFavoriteRsp.hasBSaved;
+  return result.hasBSaved;
 }
 - (SInt32) bSaved {
-  return resultScrenameFavoriteRsp.bSaved;
+  return result.bSaved;
 }
 - (SCRenameFavoriteRspBuilder*) setBSaved:(SInt32) value {
-  resultScrenameFavoriteRsp.hasBSaved = YES;
-  resultScrenameFavoriteRsp.bSaved = value;
+  result.hasBSaved = YES;
+  result.bSaved = value;
   return self;
 }
 - (SCRenameFavoriteRspBuilder*) clearBSaved {
-  resultScrenameFavoriteRsp.hasBSaved = NO;
-  resultScrenameFavoriteRsp.bSaved = 0;
+  result.hasBSaved = NO;
+  result.bSaved = 0;
   return self;
 }
 @end
@@ -12815,60 +12153,60 @@ static SCRenameFavoriteRsp* defaultSCRenameFavoriteRspInstance = nil;
 - (BOOL) hasUuid {
   return !!hasUuid_;
 }
-- (void) setHasUuid:(BOOL) _value_ {
-  hasUuid_ = !!_value_;
+- (void) setHasUuid:(BOOL) value_ {
+  hasUuid_ = !!value_;
 }
 @synthesize uuid;
 - (BOOL) hasLSaveUserUuid {
   return !!hasLSaveUserUuid_;
 }
-- (void) setHasLSaveUserUuid:(BOOL) _value_ {
-  hasLSaveUserUuid_ = !!_value_;
+- (void) setHasLSaveUserUuid:(BOOL) value_ {
+  hasLSaveUserUuid_ = !!value_;
 }
 @synthesize lSaveUserUuid;
 - (BOOL) hasLRoomId {
   return !!hasLRoomId_;
 }
-- (void) setHasLRoomId:(BOOL) _value_ {
-  hasLRoomId_ = !!_value_;
+- (void) setHasLRoomId:(BOOL) value_ {
+  hasLRoomId_ = !!value_;
 }
 @synthesize lRoomId;
 - (BOOL) hasLHandId {
   return !!hasLHandId_;
 }
-- (void) setHasLHandId:(BOOL) _value_ {
-  hasLHandId_ = !!_value_;
+- (void) setHasLHandId:(BOOL) value_ {
+  hasLHandId_ = !!value_;
 }
 @synthesize lHandId;
 - (BOOL) hasSFavoriteUrl {
   return !!hasSFavoriteUrl_;
 }
-- (void) setHasSFavoriteUrl:(BOOL) _value_ {
-  hasSFavoriteUrl_ = !!_value_;
+- (void) setHasSFavoriteUrl:(BOOL) value_ {
+  hasSFavoriteUrl_ = !!value_;
 }
 @synthesize sFavoriteUrl;
 - (BOOL) hasESaveFavoriteType {
   return !!hasESaveFavoriteType_;
 }
-- (void) setHasESaveFavoriteType:(BOOL) _value_ {
-  hasESaveFavoriteType_ = !!_value_;
+- (void) setHasESaveFavoriteType:(BOOL) value_ {
+  hasESaveFavoriteType_ = !!value_;
 }
 @synthesize eSaveFavoriteType;
 - (BOOL) hasSFavoriteName {
   return !!hasSFavoriteName_;
 }
-- (void) setHasSFavoriteName:(BOOL) _value_ {
-  hasSFavoriteName_ = !!_value_;
+- (void) setHasSFavoriteName:(BOOL) value_ {
+  hasSFavoriteName_ = !!value_;
 }
 @synthesize sFavoriteName;
 - (BOOL) hasBSaved {
   return !!hasBSaved_;
 }
-- (void) setHasBSaved:(BOOL) _value_ {
-  hasBSaved_ = !!_value_;
+- (void) setHasBSaved:(BOOL) value_ {
+  hasBSaved_ = !!value_;
 }
 @synthesize bSaved;
-- (instancetype) init {
+- (id) init {
   if ((self = [super init])) {
     self.uuid = 0L;
     self.lSaveUserUuid = 0L;
@@ -12887,10 +12225,10 @@ static CSRenameOfcFavorite* defaultCSRenameOfcFavoriteInstance = nil;
     defaultCSRenameOfcFavoriteInstance = [[CSRenameOfcFavorite alloc] init];
   }
 }
-+ (instancetype) defaultInstance {
++ (CSRenameOfcFavorite*) defaultInstance {
   return defaultCSRenameOfcFavoriteInstance;
 }
-- (instancetype) defaultInstance {
+- (CSRenameOfcFavorite*) defaultInstance {
   return defaultCSRenameOfcFavoriteInstance;
 }
 - (BOOL) isInitialized {
@@ -13011,7 +12349,7 @@ static CSRenameOfcFavorite* defaultCSRenameOfcFavoriteInstance = nil;
     [output appendFormat:@"%@%@: %@\n", indent, @"sFavoriteUrl", self.sFavoriteUrl];
   }
   if (self.hasESaveFavoriteType) {
-    [output appendFormat:@"%@%@: %@\n", indent, @"eSaveFavoriteType", NSStringFromSAVE_FAVORITE_TYPE(self.eSaveFavoriteType)];
+    [output appendFormat:@"%@%@: %d\n", indent, @"eSaveFavoriteType", self.eSaveFavoriteType];
   }
   if (self.hasSFavoriteName) {
     [output appendFormat:@"%@%@: %@\n", indent, @"sFavoriteName", self.sFavoriteName];
@@ -13020,33 +12358,6 @@ static CSRenameOfcFavorite* defaultCSRenameOfcFavoriteInstance = nil;
     [output appendFormat:@"%@%@: %@\n", indent, @"bSaved", [NSNumber numberWithInteger:self.bSaved]];
   }
   [self.unknownFields writeDescriptionTo:output withIndent:indent];
-}
-- (void) storeInDictionary:(NSMutableDictionary *)dictionary {
-  if (self.hasUuid) {
-    [dictionary setObject: [NSNumber numberWithLongLong:self.uuid] forKey: @"uuid"];
-  }
-  if (self.hasLSaveUserUuid) {
-    [dictionary setObject: [NSNumber numberWithLongLong:self.lSaveUserUuid] forKey: @"lSaveUserUuid"];
-  }
-  if (self.hasLRoomId) {
-    [dictionary setObject: [NSNumber numberWithLongLong:self.lRoomId] forKey: @"lRoomId"];
-  }
-  if (self.hasLHandId) {
-    [dictionary setObject: [NSNumber numberWithLongLong:self.lHandId] forKey: @"lHandId"];
-  }
-  if (self.hasSFavoriteUrl) {
-    [dictionary setObject: self.sFavoriteUrl forKey: @"sFavoriteUrl"];
-  }
-  if (self.hasESaveFavoriteType) {
-    [dictionary setObject: @(self.eSaveFavoriteType) forKey: @"eSaveFavoriteType"];
-  }
-  if (self.hasSFavoriteName) {
-    [dictionary setObject: self.sFavoriteName forKey: @"sFavoriteName"];
-  }
-  if (self.hasBSaved) {
-    [dictionary setObject: [NSNumber numberWithInteger:self.bSaved] forKey: @"bSaved"];
-  }
-  [self.unknownFields storeInDictionary:dictionary];
 }
 - (BOOL) isEqual:(id)other {
   if (other == self) {
@@ -13107,26 +12418,26 @@ static CSRenameOfcFavorite* defaultCSRenameOfcFavoriteInstance = nil;
 @end
 
 @interface CSRenameOfcFavoriteBuilder()
-@property (strong) CSRenameOfcFavorite* resultCsrenameOfcFavorite;
+@property (strong) CSRenameOfcFavorite* result;
 @end
 
 @implementation CSRenameOfcFavoriteBuilder
-@synthesize resultCsrenameOfcFavorite;
-- (instancetype) init {
+@synthesize result;
+- (id) init {
   if ((self = [super init])) {
-    self.resultCsrenameOfcFavorite = [[CSRenameOfcFavorite alloc] init];
+    self.result = [[CSRenameOfcFavorite alloc] init];
   }
   return self;
 }
 - (PBGeneratedMessage*) internalGetResult {
-  return resultCsrenameOfcFavorite;
+  return result;
 }
 - (CSRenameOfcFavoriteBuilder*) clear {
-  self.resultCsrenameOfcFavorite = [[CSRenameOfcFavorite alloc] init];
+  self.result = [[CSRenameOfcFavorite alloc] init];
   return self;
 }
 - (CSRenameOfcFavoriteBuilder*) clone {
-  return [CSRenameOfcFavorite builderWithPrototype:resultCsrenameOfcFavorite];
+  return [CSRenameOfcFavorite builderWithPrototype:result];
 }
 - (CSRenameOfcFavorite*) defaultInstance {
   return [CSRenameOfcFavorite defaultInstance];
@@ -13136,8 +12447,8 @@ static CSRenameOfcFavorite* defaultCSRenameOfcFavoriteInstance = nil;
   return [self buildPartial];
 }
 - (CSRenameOfcFavorite*) buildPartial {
-  CSRenameOfcFavorite* returnMe = resultCsrenameOfcFavorite;
-  self.resultCsrenameOfcFavorite = nil;
+  CSRenameOfcFavorite* returnMe = result;
+  self.result = nil;
   return returnMe;
 }
 - (CSRenameOfcFavoriteBuilder*) mergeFrom:(CSRenameOfcFavorite*) other {
@@ -13230,131 +12541,131 @@ static CSRenameOfcFavorite* defaultCSRenameOfcFavoriteInstance = nil;
   }
 }
 - (BOOL) hasUuid {
-  return resultCsrenameOfcFavorite.hasUuid;
+  return result.hasUuid;
 }
 - (SInt64) uuid {
-  return resultCsrenameOfcFavorite.uuid;
+  return result.uuid;
 }
 - (CSRenameOfcFavoriteBuilder*) setUuid:(SInt64) value {
-  resultCsrenameOfcFavorite.hasUuid = YES;
-  resultCsrenameOfcFavorite.uuid = value;
+  result.hasUuid = YES;
+  result.uuid = value;
   return self;
 }
 - (CSRenameOfcFavoriteBuilder*) clearUuid {
-  resultCsrenameOfcFavorite.hasUuid = NO;
-  resultCsrenameOfcFavorite.uuid = 0L;
+  result.hasUuid = NO;
+  result.uuid = 0L;
   return self;
 }
 - (BOOL) hasLSaveUserUuid {
-  return resultCsrenameOfcFavorite.hasLSaveUserUuid;
+  return result.hasLSaveUserUuid;
 }
 - (SInt64) lSaveUserUuid {
-  return resultCsrenameOfcFavorite.lSaveUserUuid;
+  return result.lSaveUserUuid;
 }
 - (CSRenameOfcFavoriteBuilder*) setLSaveUserUuid:(SInt64) value {
-  resultCsrenameOfcFavorite.hasLSaveUserUuid = YES;
-  resultCsrenameOfcFavorite.lSaveUserUuid = value;
+  result.hasLSaveUserUuid = YES;
+  result.lSaveUserUuid = value;
   return self;
 }
 - (CSRenameOfcFavoriteBuilder*) clearLSaveUserUuid {
-  resultCsrenameOfcFavorite.hasLSaveUserUuid = NO;
-  resultCsrenameOfcFavorite.lSaveUserUuid = 0L;
+  result.hasLSaveUserUuid = NO;
+  result.lSaveUserUuid = 0L;
   return self;
 }
 - (BOOL) hasLRoomId {
-  return resultCsrenameOfcFavorite.hasLRoomId;
+  return result.hasLRoomId;
 }
 - (SInt64) lRoomId {
-  return resultCsrenameOfcFavorite.lRoomId;
+  return result.lRoomId;
 }
 - (CSRenameOfcFavoriteBuilder*) setLRoomId:(SInt64) value {
-  resultCsrenameOfcFavorite.hasLRoomId = YES;
-  resultCsrenameOfcFavorite.lRoomId = value;
+  result.hasLRoomId = YES;
+  result.lRoomId = value;
   return self;
 }
 - (CSRenameOfcFavoriteBuilder*) clearLRoomId {
-  resultCsrenameOfcFavorite.hasLRoomId = NO;
-  resultCsrenameOfcFavorite.lRoomId = 0L;
+  result.hasLRoomId = NO;
+  result.lRoomId = 0L;
   return self;
 }
 - (BOOL) hasLHandId {
-  return resultCsrenameOfcFavorite.hasLHandId;
+  return result.hasLHandId;
 }
 - (SInt64) lHandId {
-  return resultCsrenameOfcFavorite.lHandId;
+  return result.lHandId;
 }
 - (CSRenameOfcFavoriteBuilder*) setLHandId:(SInt64) value {
-  resultCsrenameOfcFavorite.hasLHandId = YES;
-  resultCsrenameOfcFavorite.lHandId = value;
+  result.hasLHandId = YES;
+  result.lHandId = value;
   return self;
 }
 - (CSRenameOfcFavoriteBuilder*) clearLHandId {
-  resultCsrenameOfcFavorite.hasLHandId = NO;
-  resultCsrenameOfcFavorite.lHandId = 0L;
+  result.hasLHandId = NO;
+  result.lHandId = 0L;
   return self;
 }
 - (BOOL) hasSFavoriteUrl {
-  return resultCsrenameOfcFavorite.hasSFavoriteUrl;
+  return result.hasSFavoriteUrl;
 }
 - (NSString*) sFavoriteUrl {
-  return resultCsrenameOfcFavorite.sFavoriteUrl;
+  return result.sFavoriteUrl;
 }
 - (CSRenameOfcFavoriteBuilder*) setSFavoriteUrl:(NSString*) value {
-  resultCsrenameOfcFavorite.hasSFavoriteUrl = YES;
-  resultCsrenameOfcFavorite.sFavoriteUrl = value;
+  result.hasSFavoriteUrl = YES;
+  result.sFavoriteUrl = value;
   return self;
 }
 - (CSRenameOfcFavoriteBuilder*) clearSFavoriteUrl {
-  resultCsrenameOfcFavorite.hasSFavoriteUrl = NO;
-  resultCsrenameOfcFavorite.sFavoriteUrl = @"";
+  result.hasSFavoriteUrl = NO;
+  result.sFavoriteUrl = @"";
   return self;
 }
 - (BOOL) hasESaveFavoriteType {
-  return resultCsrenameOfcFavorite.hasESaveFavoriteType;
+  return result.hasESaveFavoriteType;
 }
 - (SAVE_FAVORITE_TYPE) eSaveFavoriteType {
-  return resultCsrenameOfcFavorite.eSaveFavoriteType;
+  return result.eSaveFavoriteType;
 }
 - (CSRenameOfcFavoriteBuilder*) setESaveFavoriteType:(SAVE_FAVORITE_TYPE) value {
-  resultCsrenameOfcFavorite.hasESaveFavoriteType = YES;
-  resultCsrenameOfcFavorite.eSaveFavoriteType = value;
+  result.hasESaveFavoriteType = YES;
+  result.eSaveFavoriteType = value;
   return self;
 }
 - (CSRenameOfcFavoriteBuilder*) clearESaveFavoriteType {
-  resultCsrenameOfcFavorite.hasESaveFavoriteType = NO;
-  resultCsrenameOfcFavorite.eSaveFavoriteType = SAVE_FAVORITE_TYPESaveFavoriteTypeId;
+  result.hasESaveFavoriteType = NO;
+  result.eSaveFavoriteType = SAVE_FAVORITE_TYPESaveFavoriteTypeId;
   return self;
 }
 - (BOOL) hasSFavoriteName {
-  return resultCsrenameOfcFavorite.hasSFavoriteName;
+  return result.hasSFavoriteName;
 }
 - (NSString*) sFavoriteName {
-  return resultCsrenameOfcFavorite.sFavoriteName;
+  return result.sFavoriteName;
 }
 - (CSRenameOfcFavoriteBuilder*) setSFavoriteName:(NSString*) value {
-  resultCsrenameOfcFavorite.hasSFavoriteName = YES;
-  resultCsrenameOfcFavorite.sFavoriteName = value;
+  result.hasSFavoriteName = YES;
+  result.sFavoriteName = value;
   return self;
 }
 - (CSRenameOfcFavoriteBuilder*) clearSFavoriteName {
-  resultCsrenameOfcFavorite.hasSFavoriteName = NO;
-  resultCsrenameOfcFavorite.sFavoriteName = @"";
+  result.hasSFavoriteName = NO;
+  result.sFavoriteName = @"";
   return self;
 }
 - (BOOL) hasBSaved {
-  return resultCsrenameOfcFavorite.hasBSaved;
+  return result.hasBSaved;
 }
 - (SInt32) bSaved {
-  return resultCsrenameOfcFavorite.bSaved;
+  return result.bSaved;
 }
 - (CSRenameOfcFavoriteBuilder*) setBSaved:(SInt32) value {
-  resultCsrenameOfcFavorite.hasBSaved = YES;
-  resultCsrenameOfcFavorite.bSaved = value;
+  result.hasBSaved = YES;
+  result.bSaved = value;
   return self;
 }
 - (CSRenameOfcFavoriteBuilder*) clearBSaved {
-  resultCsrenameOfcFavorite.hasBSaved = NO;
-  resultCsrenameOfcFavorite.bSaved = 0;
+  result.hasBSaved = NO;
+  result.bSaved = 0;
   return self;
 }
 @end
@@ -13370,25 +12681,25 @@ static CSRenameOfcFavorite* defaultCSRenameOfcFavoriteInstance = nil;
 - (BOOL) hasEErrCode {
   return !!hasEErrCode_;
 }
-- (void) setHasEErrCode:(BOOL) _value_ {
-  hasEErrCode_ = !!_value_;
+- (void) setHasEErrCode:(BOOL) value_ {
+  hasEErrCode_ = !!value_;
 }
 @synthesize eErrCode;
 - (BOOL) hasStFavoritePokerOfcHistoryInfo {
   return !!hasStFavoritePokerOfcHistoryInfo_;
 }
-- (void) setHasStFavoritePokerOfcHistoryInfo:(BOOL) _value_ {
-  hasStFavoritePokerOfcHistoryInfo_ = !!_value_;
+- (void) setHasStFavoritePokerOfcHistoryInfo:(BOOL) value_ {
+  hasStFavoritePokerOfcHistoryInfo_ = !!value_;
 }
 @synthesize stFavoritePokerOfcHistoryInfo;
 - (BOOL) hasBSaved {
   return !!hasBSaved_;
 }
-- (void) setHasBSaved:(BOOL) _value_ {
-  hasBSaved_ = !!_value_;
+- (void) setHasBSaved:(BOOL) value_ {
+  hasBSaved_ = !!value_;
 }
 @synthesize bSaved;
-- (instancetype) init {
+- (id) init {
   if ((self = [super init])) {
     self.eErrCode = ERROR_CODE_TYPEErrorCodeTypeSuccess;
     self.stFavoritePokerOfcHistoryInfo = [FavoritePokerOfcHistoryInfo defaultInstance];
@@ -13402,10 +12713,10 @@ static SCRenameOfcFavoriteRsp* defaultSCRenameOfcFavoriteRspInstance = nil;
     defaultSCRenameOfcFavoriteRspInstance = [[SCRenameOfcFavoriteRsp alloc] init];
   }
 }
-+ (instancetype) defaultInstance {
++ (SCRenameOfcFavoriteRsp*) defaultInstance {
   return defaultSCRenameOfcFavoriteRspInstance;
 }
-- (instancetype) defaultInstance {
+- (SCRenameOfcFavoriteRsp*) defaultInstance {
   return defaultSCRenameOfcFavoriteRspInstance;
 }
 - (BOOL) isInitialized {
@@ -13483,7 +12794,7 @@ static SCRenameOfcFavoriteRsp* defaultSCRenameOfcFavoriteRspInstance = nil;
 }
 - (void) writeDescriptionTo:(NSMutableString*) output withIndent:(NSString*) indent {
   if (self.hasEErrCode) {
-    [output appendFormat:@"%@%@: %@\n", indent, @"eErrCode", NSStringFromERROR_CODE_TYPE(self.eErrCode)];
+    [output appendFormat:@"%@%@: %d\n", indent, @"eErrCode", self.eErrCode];
   }
   if (self.hasStFavoritePokerOfcHistoryInfo) {
     [output appendFormat:@"%@%@ {\n", indent, @"stFavoritePokerOfcHistoryInfo"];
@@ -13495,20 +12806,6 @@ static SCRenameOfcFavoriteRsp* defaultSCRenameOfcFavoriteRspInstance = nil;
     [output appendFormat:@"%@%@: %@\n", indent, @"bSaved", [NSNumber numberWithInteger:self.bSaved]];
   }
   [self.unknownFields writeDescriptionTo:output withIndent:indent];
-}
-- (void) storeInDictionary:(NSMutableDictionary *)dictionary {
-  if (self.hasEErrCode) {
-    [dictionary setObject: @(self.eErrCode) forKey: @"eErrCode"];
-  }
-  if (self.hasStFavoritePokerOfcHistoryInfo) {
-   NSMutableDictionary *messageDictionary = [NSMutableDictionary dictionary]; 
-   [self.stFavoritePokerOfcHistoryInfo storeInDictionary:messageDictionary];
-   [dictionary setObject:[NSDictionary dictionaryWithDictionary:messageDictionary] forKey:@"stFavoritePokerOfcHistoryInfo"];
-  }
-  if (self.hasBSaved) {
-    [dictionary setObject: [NSNumber numberWithInteger:self.bSaved] forKey: @"bSaved"];
-  }
-  [self.unknownFields storeInDictionary:dictionary];
 }
 - (BOOL) isEqual:(id)other {
   if (other == self) {
@@ -13544,26 +12841,26 @@ static SCRenameOfcFavoriteRsp* defaultSCRenameOfcFavoriteRspInstance = nil;
 @end
 
 @interface SCRenameOfcFavoriteRspBuilder()
-@property (strong) SCRenameOfcFavoriteRsp* resultScrenameOfcFavoriteRsp;
+@property (strong) SCRenameOfcFavoriteRsp* result;
 @end
 
 @implementation SCRenameOfcFavoriteRspBuilder
-@synthesize resultScrenameOfcFavoriteRsp;
-- (instancetype) init {
+@synthesize result;
+- (id) init {
   if ((self = [super init])) {
-    self.resultScrenameOfcFavoriteRsp = [[SCRenameOfcFavoriteRsp alloc] init];
+    self.result = [[SCRenameOfcFavoriteRsp alloc] init];
   }
   return self;
 }
 - (PBGeneratedMessage*) internalGetResult {
-  return resultScrenameOfcFavoriteRsp;
+  return result;
 }
 - (SCRenameOfcFavoriteRspBuilder*) clear {
-  self.resultScrenameOfcFavoriteRsp = [[SCRenameOfcFavoriteRsp alloc] init];
+  self.result = [[SCRenameOfcFavoriteRsp alloc] init];
   return self;
 }
 - (SCRenameOfcFavoriteRspBuilder*) clone {
-  return [SCRenameOfcFavoriteRsp builderWithPrototype:resultScrenameOfcFavoriteRsp];
+  return [SCRenameOfcFavoriteRsp builderWithPrototype:result];
 }
 - (SCRenameOfcFavoriteRsp*) defaultInstance {
   return [SCRenameOfcFavoriteRsp defaultInstance];
@@ -13573,8 +12870,8 @@ static SCRenameOfcFavoriteRsp* defaultSCRenameOfcFavoriteRspInstance = nil;
   return [self buildPartial];
 }
 - (SCRenameOfcFavoriteRsp*) buildPartial {
-  SCRenameOfcFavoriteRsp* returnMe = resultScrenameOfcFavoriteRsp;
-  self.resultScrenameOfcFavoriteRsp = nil;
+  SCRenameOfcFavoriteRsp* returnMe = result;
+  self.result = nil;
   return returnMe;
 }
 - (SCRenameOfcFavoriteRspBuilder*) mergeFrom:(SCRenameOfcFavoriteRsp*) other {
@@ -13637,65 +12934,65 @@ static SCRenameOfcFavoriteRsp* defaultSCRenameOfcFavoriteRspInstance = nil;
   }
 }
 - (BOOL) hasEErrCode {
-  return resultScrenameOfcFavoriteRsp.hasEErrCode;
+  return result.hasEErrCode;
 }
 - (ERROR_CODE_TYPE) eErrCode {
-  return resultScrenameOfcFavoriteRsp.eErrCode;
+  return result.eErrCode;
 }
 - (SCRenameOfcFavoriteRspBuilder*) setEErrCode:(ERROR_CODE_TYPE) value {
-  resultScrenameOfcFavoriteRsp.hasEErrCode = YES;
-  resultScrenameOfcFavoriteRsp.eErrCode = value;
+  result.hasEErrCode = YES;
+  result.eErrCode = value;
   return self;
 }
 - (SCRenameOfcFavoriteRspBuilder*) clearEErrCode {
-  resultScrenameOfcFavoriteRsp.hasEErrCode = NO;
-  resultScrenameOfcFavoriteRsp.eErrCode = ERROR_CODE_TYPEErrorCodeTypeSuccess;
+  result.hasEErrCode = NO;
+  result.eErrCode = ERROR_CODE_TYPEErrorCodeTypeSuccess;
   return self;
 }
 - (BOOL) hasStFavoritePokerOfcHistoryInfo {
-  return resultScrenameOfcFavoriteRsp.hasStFavoritePokerOfcHistoryInfo;
+  return result.hasStFavoritePokerOfcHistoryInfo;
 }
 - (FavoritePokerOfcHistoryInfo*) stFavoritePokerOfcHistoryInfo {
-  return resultScrenameOfcFavoriteRsp.stFavoritePokerOfcHistoryInfo;
+  return result.stFavoritePokerOfcHistoryInfo;
 }
 - (SCRenameOfcFavoriteRspBuilder*) setStFavoritePokerOfcHistoryInfo:(FavoritePokerOfcHistoryInfo*) value {
-  resultScrenameOfcFavoriteRsp.hasStFavoritePokerOfcHistoryInfo = YES;
-  resultScrenameOfcFavoriteRsp.stFavoritePokerOfcHistoryInfo = value;
+  result.hasStFavoritePokerOfcHistoryInfo = YES;
+  result.stFavoritePokerOfcHistoryInfo = value;
   return self;
 }
 - (SCRenameOfcFavoriteRspBuilder*) setStFavoritePokerOfcHistoryInfoBuilder:(FavoritePokerOfcHistoryInfoBuilder*) builderForValue {
   return [self setStFavoritePokerOfcHistoryInfo:[builderForValue build]];
 }
 - (SCRenameOfcFavoriteRspBuilder*) mergeStFavoritePokerOfcHistoryInfo:(FavoritePokerOfcHistoryInfo*) value {
-  if (resultScrenameOfcFavoriteRsp.hasStFavoritePokerOfcHistoryInfo &&
-      resultScrenameOfcFavoriteRsp.stFavoritePokerOfcHistoryInfo != [FavoritePokerOfcHistoryInfo defaultInstance]) {
-    resultScrenameOfcFavoriteRsp.stFavoritePokerOfcHistoryInfo =
-      [[[FavoritePokerOfcHistoryInfo builderWithPrototype:resultScrenameOfcFavoriteRsp.stFavoritePokerOfcHistoryInfo] mergeFrom:value] buildPartial];
+  if (result.hasStFavoritePokerOfcHistoryInfo &&
+      result.stFavoritePokerOfcHistoryInfo != [FavoritePokerOfcHistoryInfo defaultInstance]) {
+    result.stFavoritePokerOfcHistoryInfo =
+      [[[FavoritePokerOfcHistoryInfo builderWithPrototype:result.stFavoritePokerOfcHistoryInfo] mergeFrom:value] buildPartial];
   } else {
-    resultScrenameOfcFavoriteRsp.stFavoritePokerOfcHistoryInfo = value;
+    result.stFavoritePokerOfcHistoryInfo = value;
   }
-  resultScrenameOfcFavoriteRsp.hasStFavoritePokerOfcHistoryInfo = YES;
+  result.hasStFavoritePokerOfcHistoryInfo = YES;
   return self;
 }
 - (SCRenameOfcFavoriteRspBuilder*) clearStFavoritePokerOfcHistoryInfo {
-  resultScrenameOfcFavoriteRsp.hasStFavoritePokerOfcHistoryInfo = NO;
-  resultScrenameOfcFavoriteRsp.stFavoritePokerOfcHistoryInfo = [FavoritePokerOfcHistoryInfo defaultInstance];
+  result.hasStFavoritePokerOfcHistoryInfo = NO;
+  result.stFavoritePokerOfcHistoryInfo = [FavoritePokerOfcHistoryInfo defaultInstance];
   return self;
 }
 - (BOOL) hasBSaved {
-  return resultScrenameOfcFavoriteRsp.hasBSaved;
+  return result.hasBSaved;
 }
 - (SInt32) bSaved {
-  return resultScrenameOfcFavoriteRsp.bSaved;
+  return result.bSaved;
 }
 - (SCRenameOfcFavoriteRspBuilder*) setBSaved:(SInt32) value {
-  resultScrenameOfcFavoriteRsp.hasBSaved = YES;
-  resultScrenameOfcFavoriteRsp.bSaved = value;
+  result.hasBSaved = YES;
+  result.bSaved = value;
   return self;
 }
 - (SCRenameOfcFavoriteRspBuilder*) clearBSaved {
-  resultScrenameOfcFavoriteRsp.hasBSaved = NO;
-  resultScrenameOfcFavoriteRsp.bSaved = 0;
+  result.hasBSaved = NO;
+  result.bSaved = 0;
   return self;
 }
 @end
@@ -13710,18 +13007,18 @@ static SCRenameOfcFavoriteRsp* defaultSCRenameOfcFavoriteRspInstance = nil;
 - (BOOL) hasUuid {
   return !!hasUuid_;
 }
-- (void) setHasUuid:(BOOL) _value_ {
-  hasUuid_ = !!_value_;
+- (void) setHasUuid:(BOOL) value_ {
+  hasUuid_ = !!value_;
 }
 @synthesize uuid;
 - (BOOL) hasLGameRoomId {
   return !!hasLGameRoomId_;
 }
-- (void) setHasLGameRoomId:(BOOL) _value_ {
-  hasLGameRoomId_ = !!_value_;
+- (void) setHasLGameRoomId:(BOOL) value_ {
+  hasLGameRoomId_ = !!value_;
 }
 @synthesize lGameRoomId;
-- (instancetype) init {
+- (id) init {
   if ((self = [super init])) {
     self.uuid = 0L;
     self.lGameRoomId = 0L;
@@ -13734,10 +13031,10 @@ static CSGetFavoriteListV2* defaultCSGetFavoriteListV2Instance = nil;
     defaultCSGetFavoriteListV2Instance = [[CSGetFavoriteListV2 alloc] init];
   }
 }
-+ (instancetype) defaultInstance {
++ (CSGetFavoriteListV2*) defaultInstance {
   return defaultCSGetFavoriteListV2Instance;
 }
-- (instancetype) defaultInstance {
+- (CSGetFavoriteListV2*) defaultInstance {
   return defaultCSGetFavoriteListV2Instance;
 }
 - (BOOL) isInitialized {
@@ -13811,15 +13108,6 @@ static CSGetFavoriteListV2* defaultCSGetFavoriteListV2Instance = nil;
   }
   [self.unknownFields writeDescriptionTo:output withIndent:indent];
 }
-- (void) storeInDictionary:(NSMutableDictionary *)dictionary {
-  if (self.hasUuid) {
-    [dictionary setObject: [NSNumber numberWithLongLong:self.uuid] forKey: @"uuid"];
-  }
-  if (self.hasLGameRoomId) {
-    [dictionary setObject: [NSNumber numberWithLongLong:self.lGameRoomId] forKey: @"lGameRoomId"];
-  }
-  [self.unknownFields storeInDictionary:dictionary];
-}
 - (BOOL) isEqual:(id)other {
   if (other == self) {
     return YES;
@@ -13849,26 +13137,26 @@ static CSGetFavoriteListV2* defaultCSGetFavoriteListV2Instance = nil;
 @end
 
 @interface CSGetFavoriteListV2Builder()
-@property (strong) CSGetFavoriteListV2* resultCsgetFavoriteListV2;
+@property (strong) CSGetFavoriteListV2* result;
 @end
 
 @implementation CSGetFavoriteListV2Builder
-@synthesize resultCsgetFavoriteListV2;
-- (instancetype) init {
+@synthesize result;
+- (id) init {
   if ((self = [super init])) {
-    self.resultCsgetFavoriteListV2 = [[CSGetFavoriteListV2 alloc] init];
+    self.result = [[CSGetFavoriteListV2 alloc] init];
   }
   return self;
 }
 - (PBGeneratedMessage*) internalGetResult {
-  return resultCsgetFavoriteListV2;
+  return result;
 }
 - (CSGetFavoriteListV2Builder*) clear {
-  self.resultCsgetFavoriteListV2 = [[CSGetFavoriteListV2 alloc] init];
+  self.result = [[CSGetFavoriteListV2 alloc] init];
   return self;
 }
 - (CSGetFavoriteListV2Builder*) clone {
-  return [CSGetFavoriteListV2 builderWithPrototype:resultCsgetFavoriteListV2];
+  return [CSGetFavoriteListV2 builderWithPrototype:result];
 }
 - (CSGetFavoriteListV2*) defaultInstance {
   return [CSGetFavoriteListV2 defaultInstance];
@@ -13878,8 +13166,8 @@ static CSGetFavoriteListV2* defaultCSGetFavoriteListV2Instance = nil;
   return [self buildPartial];
 }
 - (CSGetFavoriteListV2*) buildPartial {
-  CSGetFavoriteListV2* returnMe = resultCsgetFavoriteListV2;
-  self.resultCsgetFavoriteListV2 = nil;
+  CSGetFavoriteListV2* returnMe = result;
+  self.result = nil;
   return returnMe;
 }
 - (CSGetFavoriteListV2Builder*) mergeFrom:(CSGetFavoriteListV2*) other {
@@ -13925,45 +13213,45 @@ static CSGetFavoriteListV2* defaultCSGetFavoriteListV2Instance = nil;
   }
 }
 - (BOOL) hasUuid {
-  return resultCsgetFavoriteListV2.hasUuid;
+  return result.hasUuid;
 }
 - (SInt64) uuid {
-  return resultCsgetFavoriteListV2.uuid;
+  return result.uuid;
 }
 - (CSGetFavoriteListV2Builder*) setUuid:(SInt64) value {
-  resultCsgetFavoriteListV2.hasUuid = YES;
-  resultCsgetFavoriteListV2.uuid = value;
+  result.hasUuid = YES;
+  result.uuid = value;
   return self;
 }
 - (CSGetFavoriteListV2Builder*) clearUuid {
-  resultCsgetFavoriteListV2.hasUuid = NO;
-  resultCsgetFavoriteListV2.uuid = 0L;
+  result.hasUuid = NO;
+  result.uuid = 0L;
   return self;
 }
 - (BOOL) hasLGameRoomId {
-  return resultCsgetFavoriteListV2.hasLGameRoomId;
+  return result.hasLGameRoomId;
 }
 - (SInt64) lGameRoomId {
-  return resultCsgetFavoriteListV2.lGameRoomId;
+  return result.lGameRoomId;
 }
 - (CSGetFavoriteListV2Builder*) setLGameRoomId:(SInt64) value {
-  resultCsgetFavoriteListV2.hasLGameRoomId = YES;
-  resultCsgetFavoriteListV2.lGameRoomId = value;
+  result.hasLGameRoomId = YES;
+  result.lGameRoomId = value;
   return self;
 }
 - (CSGetFavoriteListV2Builder*) clearLGameRoomId {
-  resultCsgetFavoriteListV2.hasLGameRoomId = NO;
-  resultCsgetFavoriteListV2.lGameRoomId = 0L;
+  result.hasLGameRoomId = NO;
+  result.lGameRoomId = 0L;
   return self;
 }
 @end
 
 @interface SCGetFavoriteListV2Rsp ()
 @property ERROR_CODE_TYPE eErrCode;
-@property (strong) NSMutableArray<FavoritePokerHistoryInfo*> * stFavoritePokerHistoryInfoArray;
-@property (strong) NSMutableArray<FavoritePokerOfcHistoryInfo*> * stFavoritePokerOfcHistoryInfoArray;
+@property (strong) NSMutableArray * stFavoritePokerHistoryInfoArray;
+@property (strong) NSMutableArray * stFavoritePokerOfcHistoryInfoArray;
 @property SInt64 lGameRoomId;
-@property (strong) NSMutableArray<FavoritePokerCrbHistoryInfo*> * stFavoritePokerCrbHistoryInfoArray;
+@property (strong) NSMutableArray * stFavoritePokerCrbHistoryInfoArray;
 @end
 
 @implementation SCGetFavoriteListV2Rsp
@@ -13971,8 +13259,8 @@ static CSGetFavoriteListV2* defaultCSGetFavoriteListV2Instance = nil;
 - (BOOL) hasEErrCode {
   return !!hasEErrCode_;
 }
-- (void) setHasEErrCode:(BOOL) _value_ {
-  hasEErrCode_ = !!_value_;
+- (void) setHasEErrCode:(BOOL) value_ {
+  hasEErrCode_ = !!value_;
 }
 @synthesize eErrCode;
 @synthesize stFavoritePokerHistoryInfoArray;
@@ -13982,13 +13270,13 @@ static CSGetFavoriteListV2* defaultCSGetFavoriteListV2Instance = nil;
 - (BOOL) hasLGameRoomId {
   return !!hasLGameRoomId_;
 }
-- (void) setHasLGameRoomId:(BOOL) _value_ {
-  hasLGameRoomId_ = !!_value_;
+- (void) setHasLGameRoomId:(BOOL) value_ {
+  hasLGameRoomId_ = !!value_;
 }
 @synthesize lGameRoomId;
 @synthesize stFavoritePokerCrbHistoryInfoArray;
 @dynamic stFavoritePokerCrbHistoryInfo;
-- (instancetype) init {
+- (id) init {
   if ((self = [super init])) {
     self.eErrCode = ERROR_CODE_TYPEErrorCodeTypeSuccess;
     self.lGameRoomId = 0L;
@@ -14001,25 +13289,25 @@ static SCGetFavoriteListV2Rsp* defaultSCGetFavoriteListV2RspInstance = nil;
     defaultSCGetFavoriteListV2RspInstance = [[SCGetFavoriteListV2Rsp alloc] init];
   }
 }
-+ (instancetype) defaultInstance {
++ (SCGetFavoriteListV2Rsp*) defaultInstance {
   return defaultSCGetFavoriteListV2RspInstance;
 }
-- (instancetype) defaultInstance {
+- (SCGetFavoriteListV2Rsp*) defaultInstance {
   return defaultSCGetFavoriteListV2RspInstance;
 }
-- (NSArray<FavoritePokerHistoryInfo*> *)stFavoritePokerHistoryInfo {
+- (NSArray *)stFavoritePokerHistoryInfo {
   return stFavoritePokerHistoryInfoArray;
 }
 - (FavoritePokerHistoryInfo*)stFavoritePokerHistoryInfoAtIndex:(NSUInteger)index {
   return [stFavoritePokerHistoryInfoArray objectAtIndex:index];
 }
-- (NSArray<FavoritePokerOfcHistoryInfo*> *)stFavoritePokerOfcHistoryInfo {
+- (NSArray *)stFavoritePokerOfcHistoryInfo {
   return stFavoritePokerOfcHistoryInfoArray;
 }
 - (FavoritePokerOfcHistoryInfo*)stFavoritePokerOfcHistoryInfoAtIndex:(NSUInteger)index {
   return [stFavoritePokerOfcHistoryInfoArray objectAtIndex:index];
 }
-- (NSArray<FavoritePokerCrbHistoryInfo*> *)stFavoritePokerCrbHistoryInfo {
+- (NSArray *)stFavoritePokerCrbHistoryInfo {
   return stFavoritePokerCrbHistoryInfoArray;
 }
 - (FavoritePokerCrbHistoryInfo*)stFavoritePokerCrbHistoryInfoAtIndex:(NSUInteger)index {
@@ -14131,7 +13419,7 @@ static SCGetFavoriteListV2Rsp* defaultSCGetFavoriteListV2RspInstance = nil;
 }
 - (void) writeDescriptionTo:(NSMutableString*) output withIndent:(NSString*) indent {
   if (self.hasEErrCode) {
-    [output appendFormat:@"%@%@: %@\n", indent, @"eErrCode", NSStringFromERROR_CODE_TYPE(self.eErrCode)];
+    [output appendFormat:@"%@%@: %d\n", indent, @"eErrCode", self.eErrCode];
   }
   [self.stFavoritePokerHistoryInfoArray enumerateObjectsUsingBlock:^(FavoritePokerHistoryInfo *element, NSUInteger idx, BOOL *stop) {
     [output appendFormat:@"%@%@ {\n", indent, @"stFavoritePokerHistoryInfo"];
@@ -14155,30 +13443,6 @@ static SCGetFavoriteListV2Rsp* defaultSCGetFavoriteListV2RspInstance = nil;
     [output appendFormat:@"%@}\n", indent];
   }];
   [self.unknownFields writeDescriptionTo:output withIndent:indent];
-}
-- (void) storeInDictionary:(NSMutableDictionary *)dictionary {
-  if (self.hasEErrCode) {
-    [dictionary setObject: @(self.eErrCode) forKey: @"eErrCode"];
-  }
-  for (FavoritePokerHistoryInfo* element in self.stFavoritePokerHistoryInfoArray) {
-    NSMutableDictionary *elementDictionary = [NSMutableDictionary dictionary];
-    [element storeInDictionary:elementDictionary];
-    [dictionary setObject:[NSDictionary dictionaryWithDictionary:elementDictionary] forKey:@"stFavoritePokerHistoryInfo"];
-  }
-  for (FavoritePokerOfcHistoryInfo* element in self.stFavoritePokerOfcHistoryInfoArray) {
-    NSMutableDictionary *elementDictionary = [NSMutableDictionary dictionary];
-    [element storeInDictionary:elementDictionary];
-    [dictionary setObject:[NSDictionary dictionaryWithDictionary:elementDictionary] forKey:@"stFavoritePokerOfcHistoryInfo"];
-  }
-  if (self.hasLGameRoomId) {
-    [dictionary setObject: [NSNumber numberWithLongLong:self.lGameRoomId] forKey: @"lGameRoomId"];
-  }
-  for (FavoritePokerCrbHistoryInfo* element in self.stFavoritePokerCrbHistoryInfoArray) {
-    NSMutableDictionary *elementDictionary = [NSMutableDictionary dictionary];
-    [element storeInDictionary:elementDictionary];
-    [dictionary setObject:[NSDictionary dictionaryWithDictionary:elementDictionary] forKey:@"stFavoritePokerCrbHistoryInfo"];
-  }
-  [self.unknownFields storeInDictionary:dictionary];
 }
 - (BOOL) isEqual:(id)other {
   if (other == self) {
@@ -14221,26 +13485,26 @@ static SCGetFavoriteListV2Rsp* defaultSCGetFavoriteListV2RspInstance = nil;
 @end
 
 @interface SCGetFavoriteListV2RspBuilder()
-@property (strong) SCGetFavoriteListV2Rsp* resultScgetFavoriteListV2Rsp;
+@property (strong) SCGetFavoriteListV2Rsp* result;
 @end
 
 @implementation SCGetFavoriteListV2RspBuilder
-@synthesize resultScgetFavoriteListV2Rsp;
-- (instancetype) init {
+@synthesize result;
+- (id) init {
   if ((self = [super init])) {
-    self.resultScgetFavoriteListV2Rsp = [[SCGetFavoriteListV2Rsp alloc] init];
+    self.result = [[SCGetFavoriteListV2Rsp alloc] init];
   }
   return self;
 }
 - (PBGeneratedMessage*) internalGetResult {
-  return resultScgetFavoriteListV2Rsp;
+  return result;
 }
 - (SCGetFavoriteListV2RspBuilder*) clear {
-  self.resultScgetFavoriteListV2Rsp = [[SCGetFavoriteListV2Rsp alloc] init];
+  self.result = [[SCGetFavoriteListV2Rsp alloc] init];
   return self;
 }
 - (SCGetFavoriteListV2RspBuilder*) clone {
-  return [SCGetFavoriteListV2Rsp builderWithPrototype:resultScgetFavoriteListV2Rsp];
+  return [SCGetFavoriteListV2Rsp builderWithPrototype:result];
 }
 - (SCGetFavoriteListV2Rsp*) defaultInstance {
   return [SCGetFavoriteListV2Rsp defaultInstance];
@@ -14250,8 +13514,8 @@ static SCGetFavoriteListV2Rsp* defaultSCGetFavoriteListV2RspInstance = nil;
   return [self buildPartial];
 }
 - (SCGetFavoriteListV2Rsp*) buildPartial {
-  SCGetFavoriteListV2Rsp* returnMe = resultScgetFavoriteListV2Rsp;
-  self.resultScgetFavoriteListV2Rsp = nil;
+  SCGetFavoriteListV2Rsp* returnMe = result;
+  self.result = nil;
   return returnMe;
 }
 - (SCGetFavoriteListV2RspBuilder*) mergeFrom:(SCGetFavoriteListV2Rsp*) other {
@@ -14262,27 +13526,27 @@ static SCGetFavoriteListV2Rsp* defaultSCGetFavoriteListV2RspInstance = nil;
     [self setEErrCode:other.eErrCode];
   }
   if (other.stFavoritePokerHistoryInfoArray.count > 0) {
-    if (resultScgetFavoriteListV2Rsp.stFavoritePokerHistoryInfoArray == nil) {
-      resultScgetFavoriteListV2Rsp.stFavoritePokerHistoryInfoArray = [[NSMutableArray alloc] initWithArray:other.stFavoritePokerHistoryInfoArray];
+    if (result.stFavoritePokerHistoryInfoArray == nil) {
+      result.stFavoritePokerHistoryInfoArray = [[NSMutableArray alloc] initWithArray:other.stFavoritePokerHistoryInfoArray];
     } else {
-      [resultScgetFavoriteListV2Rsp.stFavoritePokerHistoryInfoArray addObjectsFromArray:other.stFavoritePokerHistoryInfoArray];
+      [result.stFavoritePokerHistoryInfoArray addObjectsFromArray:other.stFavoritePokerHistoryInfoArray];
     }
   }
   if (other.stFavoritePokerOfcHistoryInfoArray.count > 0) {
-    if (resultScgetFavoriteListV2Rsp.stFavoritePokerOfcHistoryInfoArray == nil) {
-      resultScgetFavoriteListV2Rsp.stFavoritePokerOfcHistoryInfoArray = [[NSMutableArray alloc] initWithArray:other.stFavoritePokerOfcHistoryInfoArray];
+    if (result.stFavoritePokerOfcHistoryInfoArray == nil) {
+      result.stFavoritePokerOfcHistoryInfoArray = [[NSMutableArray alloc] initWithArray:other.stFavoritePokerOfcHistoryInfoArray];
     } else {
-      [resultScgetFavoriteListV2Rsp.stFavoritePokerOfcHistoryInfoArray addObjectsFromArray:other.stFavoritePokerOfcHistoryInfoArray];
+      [result.stFavoritePokerOfcHistoryInfoArray addObjectsFromArray:other.stFavoritePokerOfcHistoryInfoArray];
     }
   }
   if (other.hasLGameRoomId) {
     [self setLGameRoomId:other.lGameRoomId];
   }
   if (other.stFavoritePokerCrbHistoryInfoArray.count > 0) {
-    if (resultScgetFavoriteListV2Rsp.stFavoritePokerCrbHistoryInfoArray == nil) {
-      resultScgetFavoriteListV2Rsp.stFavoritePokerCrbHistoryInfoArray = [[NSMutableArray alloc] initWithArray:other.stFavoritePokerCrbHistoryInfoArray];
+    if (result.stFavoritePokerCrbHistoryInfoArray == nil) {
+      result.stFavoritePokerCrbHistoryInfoArray = [[NSMutableArray alloc] initWithArray:other.stFavoritePokerCrbHistoryInfoArray];
     } else {
-      [resultScgetFavoriteListV2Rsp.stFavoritePokerCrbHistoryInfoArray addObjectsFromArray:other.stFavoritePokerCrbHistoryInfoArray];
+      [result.stFavoritePokerCrbHistoryInfoArray addObjectsFromArray:other.stFavoritePokerCrbHistoryInfoArray];
     }
   }
   [self mergeUnknownFields:other.unknownFields];
@@ -14341,98 +13605,98 @@ static SCGetFavoriteListV2Rsp* defaultSCGetFavoriteListV2RspInstance = nil;
   }
 }
 - (BOOL) hasEErrCode {
-  return resultScgetFavoriteListV2Rsp.hasEErrCode;
+  return result.hasEErrCode;
 }
 - (ERROR_CODE_TYPE) eErrCode {
-  return resultScgetFavoriteListV2Rsp.eErrCode;
+  return result.eErrCode;
 }
 - (SCGetFavoriteListV2RspBuilder*) setEErrCode:(ERROR_CODE_TYPE) value {
-  resultScgetFavoriteListV2Rsp.hasEErrCode = YES;
-  resultScgetFavoriteListV2Rsp.eErrCode = value;
+  result.hasEErrCode = YES;
+  result.eErrCode = value;
   return self;
 }
 - (SCGetFavoriteListV2RspBuilder*) clearEErrCode {
-  resultScgetFavoriteListV2Rsp.hasEErrCode = NO;
-  resultScgetFavoriteListV2Rsp.eErrCode = ERROR_CODE_TYPEErrorCodeTypeSuccess;
+  result.hasEErrCode = NO;
+  result.eErrCode = ERROR_CODE_TYPEErrorCodeTypeSuccess;
   return self;
 }
-- (NSMutableArray<FavoritePokerHistoryInfo*> *)stFavoritePokerHistoryInfo {
-  return resultScgetFavoriteListV2Rsp.stFavoritePokerHistoryInfoArray;
+- (NSMutableArray *)stFavoritePokerHistoryInfo {
+  return result.stFavoritePokerHistoryInfoArray;
 }
 - (FavoritePokerHistoryInfo*)stFavoritePokerHistoryInfoAtIndex:(NSUInteger)index {
-  return [resultScgetFavoriteListV2Rsp stFavoritePokerHistoryInfoAtIndex:index];
+  return [result stFavoritePokerHistoryInfoAtIndex:index];
 }
 - (SCGetFavoriteListV2RspBuilder *)addStFavoritePokerHistoryInfo:(FavoritePokerHistoryInfo*)value {
-  if (resultScgetFavoriteListV2Rsp.stFavoritePokerHistoryInfoArray == nil) {
-    resultScgetFavoriteListV2Rsp.stFavoritePokerHistoryInfoArray = [[NSMutableArray alloc]init];
+  if (result.stFavoritePokerHistoryInfoArray == nil) {
+    result.stFavoritePokerHistoryInfoArray = [[NSMutableArray alloc]init];
   }
-  [resultScgetFavoriteListV2Rsp.stFavoritePokerHistoryInfoArray addObject:value];
+  [result.stFavoritePokerHistoryInfoArray addObject:value];
   return self;
 }
-- (SCGetFavoriteListV2RspBuilder *)setStFavoritePokerHistoryInfoArray:(NSArray<FavoritePokerHistoryInfo*> *)array {
-  resultScgetFavoriteListV2Rsp.stFavoritePokerHistoryInfoArray = [[NSMutableArray alloc]initWithArray:array];
+- (SCGetFavoriteListV2RspBuilder *)setStFavoritePokerHistoryInfoArray:(NSArray *)array {
+  result.stFavoritePokerHistoryInfoArray = [[NSMutableArray alloc]initWithArray:array];
   return self;
 }
 - (SCGetFavoriteListV2RspBuilder *)clearStFavoritePokerHistoryInfo {
-  resultScgetFavoriteListV2Rsp.stFavoritePokerHistoryInfoArray = nil;
+  result.stFavoritePokerHistoryInfoArray = nil;
   return self;
 }
-- (NSMutableArray<FavoritePokerOfcHistoryInfo*> *)stFavoritePokerOfcHistoryInfo {
-  return resultScgetFavoriteListV2Rsp.stFavoritePokerOfcHistoryInfoArray;
+- (NSMutableArray *)stFavoritePokerOfcHistoryInfo {
+  return result.stFavoritePokerOfcHistoryInfoArray;
 }
 - (FavoritePokerOfcHistoryInfo*)stFavoritePokerOfcHistoryInfoAtIndex:(NSUInteger)index {
-  return [resultScgetFavoriteListV2Rsp stFavoritePokerOfcHistoryInfoAtIndex:index];
+  return [result stFavoritePokerOfcHistoryInfoAtIndex:index];
 }
 - (SCGetFavoriteListV2RspBuilder *)addStFavoritePokerOfcHistoryInfo:(FavoritePokerOfcHistoryInfo*)value {
-  if (resultScgetFavoriteListV2Rsp.stFavoritePokerOfcHistoryInfoArray == nil) {
-    resultScgetFavoriteListV2Rsp.stFavoritePokerOfcHistoryInfoArray = [[NSMutableArray alloc]init];
+  if (result.stFavoritePokerOfcHistoryInfoArray == nil) {
+    result.stFavoritePokerOfcHistoryInfoArray = [[NSMutableArray alloc]init];
   }
-  [resultScgetFavoriteListV2Rsp.stFavoritePokerOfcHistoryInfoArray addObject:value];
+  [result.stFavoritePokerOfcHistoryInfoArray addObject:value];
   return self;
 }
-- (SCGetFavoriteListV2RspBuilder *)setStFavoritePokerOfcHistoryInfoArray:(NSArray<FavoritePokerOfcHistoryInfo*> *)array {
-  resultScgetFavoriteListV2Rsp.stFavoritePokerOfcHistoryInfoArray = [[NSMutableArray alloc]initWithArray:array];
+- (SCGetFavoriteListV2RspBuilder *)setStFavoritePokerOfcHistoryInfoArray:(NSArray *)array {
+  result.stFavoritePokerOfcHistoryInfoArray = [[NSMutableArray alloc]initWithArray:array];
   return self;
 }
 - (SCGetFavoriteListV2RspBuilder *)clearStFavoritePokerOfcHistoryInfo {
-  resultScgetFavoriteListV2Rsp.stFavoritePokerOfcHistoryInfoArray = nil;
+  result.stFavoritePokerOfcHistoryInfoArray = nil;
   return self;
 }
 - (BOOL) hasLGameRoomId {
-  return resultScgetFavoriteListV2Rsp.hasLGameRoomId;
+  return result.hasLGameRoomId;
 }
 - (SInt64) lGameRoomId {
-  return resultScgetFavoriteListV2Rsp.lGameRoomId;
+  return result.lGameRoomId;
 }
 - (SCGetFavoriteListV2RspBuilder*) setLGameRoomId:(SInt64) value {
-  resultScgetFavoriteListV2Rsp.hasLGameRoomId = YES;
-  resultScgetFavoriteListV2Rsp.lGameRoomId = value;
+  result.hasLGameRoomId = YES;
+  result.lGameRoomId = value;
   return self;
 }
 - (SCGetFavoriteListV2RspBuilder*) clearLGameRoomId {
-  resultScgetFavoriteListV2Rsp.hasLGameRoomId = NO;
-  resultScgetFavoriteListV2Rsp.lGameRoomId = 0L;
+  result.hasLGameRoomId = NO;
+  result.lGameRoomId = 0L;
   return self;
 }
-- (NSMutableArray<FavoritePokerCrbHistoryInfo*> *)stFavoritePokerCrbHistoryInfo {
-  return resultScgetFavoriteListV2Rsp.stFavoritePokerCrbHistoryInfoArray;
+- (NSMutableArray *)stFavoritePokerCrbHistoryInfo {
+  return result.stFavoritePokerCrbHistoryInfoArray;
 }
 - (FavoritePokerCrbHistoryInfo*)stFavoritePokerCrbHistoryInfoAtIndex:(NSUInteger)index {
-  return [resultScgetFavoriteListV2Rsp stFavoritePokerCrbHistoryInfoAtIndex:index];
+  return [result stFavoritePokerCrbHistoryInfoAtIndex:index];
 }
 - (SCGetFavoriteListV2RspBuilder *)addStFavoritePokerCrbHistoryInfo:(FavoritePokerCrbHistoryInfo*)value {
-  if (resultScgetFavoriteListV2Rsp.stFavoritePokerCrbHistoryInfoArray == nil) {
-    resultScgetFavoriteListV2Rsp.stFavoritePokerCrbHistoryInfoArray = [[NSMutableArray alloc]init];
+  if (result.stFavoritePokerCrbHistoryInfoArray == nil) {
+    result.stFavoritePokerCrbHistoryInfoArray = [[NSMutableArray alloc]init];
   }
-  [resultScgetFavoriteListV2Rsp.stFavoritePokerCrbHistoryInfoArray addObject:value];
+  [result.stFavoritePokerCrbHistoryInfoArray addObject:value];
   return self;
 }
-- (SCGetFavoriteListV2RspBuilder *)setStFavoritePokerCrbHistoryInfoArray:(NSArray<FavoritePokerCrbHistoryInfo*> *)array {
-  resultScgetFavoriteListV2Rsp.stFavoritePokerCrbHistoryInfoArray = [[NSMutableArray alloc]initWithArray:array];
+- (SCGetFavoriteListV2RspBuilder *)setStFavoritePokerCrbHistoryInfoArray:(NSArray *)array {
+  result.stFavoritePokerCrbHistoryInfoArray = [[NSMutableArray alloc]initWithArray:array];
   return self;
 }
 - (SCGetFavoriteListV2RspBuilder *)clearStFavoritePokerCrbHistoryInfo {
-  resultScgetFavoriteListV2Rsp.stFavoritePokerCrbHistoryInfoArray = nil;
+  result.stFavoritePokerCrbHistoryInfoArray = nil;
   return self;
 }
 @end
@@ -14447,18 +13711,18 @@ static SCGetFavoriteListV2Rsp* defaultSCGetFavoriteListV2RspInstance = nil;
 - (BOOL) hasUuid {
   return !!hasUuid_;
 }
-- (void) setHasUuid:(BOOL) _value_ {
-  hasUuid_ = !!_value_;
+- (void) setHasUuid:(BOOL) value_ {
+  hasUuid_ = !!value_;
 }
 @synthesize uuid;
 - (BOOL) hasLGameRoomId {
   return !!hasLGameRoomId_;
 }
-- (void) setHasLGameRoomId:(BOOL) _value_ {
-  hasLGameRoomId_ = !!_value_;
+- (void) setHasLGameRoomId:(BOOL) value_ {
+  hasLGameRoomId_ = !!value_;
 }
 @synthesize lGameRoomId;
-- (instancetype) init {
+- (id) init {
   if ((self = [super init])) {
     self.uuid = 0L;
     self.lGameRoomId = 0L;
@@ -14471,10 +13735,10 @@ static CSGetLastPokerHandResult* defaultCSGetLastPokerHandResultInstance = nil;
     defaultCSGetLastPokerHandResultInstance = [[CSGetLastPokerHandResult alloc] init];
   }
 }
-+ (instancetype) defaultInstance {
++ (CSGetLastPokerHandResult*) defaultInstance {
   return defaultCSGetLastPokerHandResultInstance;
 }
-- (instancetype) defaultInstance {
+- (CSGetLastPokerHandResult*) defaultInstance {
   return defaultCSGetLastPokerHandResultInstance;
 }
 - (BOOL) isInitialized {
@@ -14551,15 +13815,6 @@ static CSGetLastPokerHandResult* defaultCSGetLastPokerHandResultInstance = nil;
   }
   [self.unknownFields writeDescriptionTo:output withIndent:indent];
 }
-- (void) storeInDictionary:(NSMutableDictionary *)dictionary {
-  if (self.hasUuid) {
-    [dictionary setObject: [NSNumber numberWithLongLong:self.uuid] forKey: @"uuid"];
-  }
-  if (self.hasLGameRoomId) {
-    [dictionary setObject: [NSNumber numberWithLongLong:self.lGameRoomId] forKey: @"lGameRoomId"];
-  }
-  [self.unknownFields storeInDictionary:dictionary];
-}
 - (BOOL) isEqual:(id)other {
   if (other == self) {
     return YES;
@@ -14589,26 +13844,26 @@ static CSGetLastPokerHandResult* defaultCSGetLastPokerHandResultInstance = nil;
 @end
 
 @interface CSGetLastPokerHandResultBuilder()
-@property (strong) CSGetLastPokerHandResult* resultCsgetLastPokerHandResult;
+@property (strong) CSGetLastPokerHandResult* result;
 @end
 
 @implementation CSGetLastPokerHandResultBuilder
-@synthesize resultCsgetLastPokerHandResult;
-- (instancetype) init {
+@synthesize result;
+- (id) init {
   if ((self = [super init])) {
-    self.resultCsgetLastPokerHandResult = [[CSGetLastPokerHandResult alloc] init];
+    self.result = [[CSGetLastPokerHandResult alloc] init];
   }
   return self;
 }
 - (PBGeneratedMessage*) internalGetResult {
-  return resultCsgetLastPokerHandResult;
+  return result;
 }
 - (CSGetLastPokerHandResultBuilder*) clear {
-  self.resultCsgetLastPokerHandResult = [[CSGetLastPokerHandResult alloc] init];
+  self.result = [[CSGetLastPokerHandResult alloc] init];
   return self;
 }
 - (CSGetLastPokerHandResultBuilder*) clone {
-  return [CSGetLastPokerHandResult builderWithPrototype:resultCsgetLastPokerHandResult];
+  return [CSGetLastPokerHandResult builderWithPrototype:result];
 }
 - (CSGetLastPokerHandResult*) defaultInstance {
   return [CSGetLastPokerHandResult defaultInstance];
@@ -14618,8 +13873,8 @@ static CSGetLastPokerHandResult* defaultCSGetLastPokerHandResultInstance = nil;
   return [self buildPartial];
 }
 - (CSGetLastPokerHandResult*) buildPartial {
-  CSGetLastPokerHandResult* returnMe = resultCsgetLastPokerHandResult;
-  self.resultCsgetLastPokerHandResult = nil;
+  CSGetLastPokerHandResult* returnMe = result;
+  self.result = nil;
   return returnMe;
 }
 - (CSGetLastPokerHandResultBuilder*) mergeFrom:(CSGetLastPokerHandResult*) other {
@@ -14665,35 +13920,35 @@ static CSGetLastPokerHandResult* defaultCSGetLastPokerHandResultInstance = nil;
   }
 }
 - (BOOL) hasUuid {
-  return resultCsgetLastPokerHandResult.hasUuid;
+  return result.hasUuid;
 }
 - (SInt64) uuid {
-  return resultCsgetLastPokerHandResult.uuid;
+  return result.uuid;
 }
 - (CSGetLastPokerHandResultBuilder*) setUuid:(SInt64) value {
-  resultCsgetLastPokerHandResult.hasUuid = YES;
-  resultCsgetLastPokerHandResult.uuid = value;
+  result.hasUuid = YES;
+  result.uuid = value;
   return self;
 }
 - (CSGetLastPokerHandResultBuilder*) clearUuid {
-  resultCsgetLastPokerHandResult.hasUuid = NO;
-  resultCsgetLastPokerHandResult.uuid = 0L;
+  result.hasUuid = NO;
+  result.uuid = 0L;
   return self;
 }
 - (BOOL) hasLGameRoomId {
-  return resultCsgetLastPokerHandResult.hasLGameRoomId;
+  return result.hasLGameRoomId;
 }
 - (SInt64) lGameRoomId {
-  return resultCsgetLastPokerHandResult.lGameRoomId;
+  return result.lGameRoomId;
 }
 - (CSGetLastPokerHandResultBuilder*) setLGameRoomId:(SInt64) value {
-  resultCsgetLastPokerHandResult.hasLGameRoomId = YES;
-  resultCsgetLastPokerHandResult.lGameRoomId = value;
+  result.hasLGameRoomId = YES;
+  result.lGameRoomId = value;
   return self;
 }
 - (CSGetLastPokerHandResultBuilder*) clearLGameRoomId {
-  resultCsgetLastPokerHandResult.hasLGameRoomId = NO;
-  resultCsgetLastPokerHandResult.lGameRoomId = 0L;
+  result.hasLGameRoomId = NO;
+  result.lGameRoomId = 0L;
   return self;
 }
 @end
@@ -14709,25 +13964,25 @@ static CSGetLastPokerHandResult* defaultCSGetLastPokerHandResultInstance = nil;
 - (BOOL) hasEErrCode {
   return !!hasEErrCode_;
 }
-- (void) setHasEErrCode:(BOOL) _value_ {
-  hasEErrCode_ = !!_value_;
+- (void) setHasEErrCode:(BOOL) value_ {
+  hasEErrCode_ = !!value_;
 }
 @synthesize eErrCode;
 - (BOOL) hasStPokerHandResult {
   return !!hasStPokerHandResult_;
 }
-- (void) setHasStPokerHandResult:(BOOL) _value_ {
-  hasStPokerHandResult_ = !!_value_;
+- (void) setHasStPokerHandResult:(BOOL) value_ {
+  hasStPokerHandResult_ = !!value_;
 }
 @synthesize stPokerHandResult;
 - (BOOL) hasLGameRoomId {
   return !!hasLGameRoomId_;
 }
-- (void) setHasLGameRoomId:(BOOL) _value_ {
-  hasLGameRoomId_ = !!_value_;
+- (void) setHasLGameRoomId:(BOOL) value_ {
+  hasLGameRoomId_ = !!value_;
 }
 @synthesize lGameRoomId;
-- (instancetype) init {
+- (id) init {
   if ((self = [super init])) {
     self.eErrCode = ERROR_CODE_TYPEErrorCodeTypeSuccess;
     self.stPokerHandResult = [PokerHandResult defaultInstance];
@@ -14741,10 +13996,10 @@ static SCGetLastPokerHandResultRsp* defaultSCGetLastPokerHandResultRspInstance =
     defaultSCGetLastPokerHandResultRspInstance = [[SCGetLastPokerHandResultRsp alloc] init];
   }
 }
-+ (instancetype) defaultInstance {
++ (SCGetLastPokerHandResultRsp*) defaultInstance {
   return defaultSCGetLastPokerHandResultRspInstance;
 }
-- (instancetype) defaultInstance {
+- (SCGetLastPokerHandResultRsp*) defaultInstance {
   return defaultSCGetLastPokerHandResultRspInstance;
 }
 - (BOOL) isInitialized {
@@ -14822,7 +14077,7 @@ static SCGetLastPokerHandResultRsp* defaultSCGetLastPokerHandResultRspInstance =
 }
 - (void) writeDescriptionTo:(NSMutableString*) output withIndent:(NSString*) indent {
   if (self.hasEErrCode) {
-    [output appendFormat:@"%@%@: %@\n", indent, @"eErrCode", NSStringFromERROR_CODE_TYPE(self.eErrCode)];
+    [output appendFormat:@"%@%@: %d\n", indent, @"eErrCode", self.eErrCode];
   }
   if (self.hasStPokerHandResult) {
     [output appendFormat:@"%@%@ {\n", indent, @"stPokerHandResult"];
@@ -14834,20 +14089,6 @@ static SCGetLastPokerHandResultRsp* defaultSCGetLastPokerHandResultRspInstance =
     [output appendFormat:@"%@%@: %@\n", indent, @"lGameRoomId", [NSNumber numberWithLongLong:self.lGameRoomId]];
   }
   [self.unknownFields writeDescriptionTo:output withIndent:indent];
-}
-- (void) storeInDictionary:(NSMutableDictionary *)dictionary {
-  if (self.hasEErrCode) {
-    [dictionary setObject: @(self.eErrCode) forKey: @"eErrCode"];
-  }
-  if (self.hasStPokerHandResult) {
-   NSMutableDictionary *messageDictionary = [NSMutableDictionary dictionary]; 
-   [self.stPokerHandResult storeInDictionary:messageDictionary];
-   [dictionary setObject:[NSDictionary dictionaryWithDictionary:messageDictionary] forKey:@"stPokerHandResult"];
-  }
-  if (self.hasLGameRoomId) {
-    [dictionary setObject: [NSNumber numberWithLongLong:self.lGameRoomId] forKey: @"lGameRoomId"];
-  }
-  [self.unknownFields storeInDictionary:dictionary];
 }
 - (BOOL) isEqual:(id)other {
   if (other == self) {
@@ -14883,26 +14124,26 @@ static SCGetLastPokerHandResultRsp* defaultSCGetLastPokerHandResultRspInstance =
 @end
 
 @interface SCGetLastPokerHandResultRspBuilder()
-@property (strong) SCGetLastPokerHandResultRsp* resultScgetLastPokerHandResultRsp;
+@property (strong) SCGetLastPokerHandResultRsp* result;
 @end
 
 @implementation SCGetLastPokerHandResultRspBuilder
-@synthesize resultScgetLastPokerHandResultRsp;
-- (instancetype) init {
+@synthesize result;
+- (id) init {
   if ((self = [super init])) {
-    self.resultScgetLastPokerHandResultRsp = [[SCGetLastPokerHandResultRsp alloc] init];
+    self.result = [[SCGetLastPokerHandResultRsp alloc] init];
   }
   return self;
 }
 - (PBGeneratedMessage*) internalGetResult {
-  return resultScgetLastPokerHandResultRsp;
+  return result;
 }
 - (SCGetLastPokerHandResultRspBuilder*) clear {
-  self.resultScgetLastPokerHandResultRsp = [[SCGetLastPokerHandResultRsp alloc] init];
+  self.result = [[SCGetLastPokerHandResultRsp alloc] init];
   return self;
 }
 - (SCGetLastPokerHandResultRspBuilder*) clone {
-  return [SCGetLastPokerHandResultRsp builderWithPrototype:resultScgetLastPokerHandResultRsp];
+  return [SCGetLastPokerHandResultRsp builderWithPrototype:result];
 }
 - (SCGetLastPokerHandResultRsp*) defaultInstance {
   return [SCGetLastPokerHandResultRsp defaultInstance];
@@ -14912,8 +14153,8 @@ static SCGetLastPokerHandResultRsp* defaultSCGetLastPokerHandResultRspInstance =
   return [self buildPartial];
 }
 - (SCGetLastPokerHandResultRsp*) buildPartial {
-  SCGetLastPokerHandResultRsp* returnMe = resultScgetLastPokerHandResultRsp;
-  self.resultScgetLastPokerHandResultRsp = nil;
+  SCGetLastPokerHandResultRsp* returnMe = result;
+  self.result = nil;
   return returnMe;
 }
 - (SCGetLastPokerHandResultRspBuilder*) mergeFrom:(SCGetLastPokerHandResultRsp*) other {
@@ -14976,65 +14217,65 @@ static SCGetLastPokerHandResultRsp* defaultSCGetLastPokerHandResultRspInstance =
   }
 }
 - (BOOL) hasEErrCode {
-  return resultScgetLastPokerHandResultRsp.hasEErrCode;
+  return result.hasEErrCode;
 }
 - (ERROR_CODE_TYPE) eErrCode {
-  return resultScgetLastPokerHandResultRsp.eErrCode;
+  return result.eErrCode;
 }
 - (SCGetLastPokerHandResultRspBuilder*) setEErrCode:(ERROR_CODE_TYPE) value {
-  resultScgetLastPokerHandResultRsp.hasEErrCode = YES;
-  resultScgetLastPokerHandResultRsp.eErrCode = value;
+  result.hasEErrCode = YES;
+  result.eErrCode = value;
   return self;
 }
 - (SCGetLastPokerHandResultRspBuilder*) clearEErrCode {
-  resultScgetLastPokerHandResultRsp.hasEErrCode = NO;
-  resultScgetLastPokerHandResultRsp.eErrCode = ERROR_CODE_TYPEErrorCodeTypeSuccess;
+  result.hasEErrCode = NO;
+  result.eErrCode = ERROR_CODE_TYPEErrorCodeTypeSuccess;
   return self;
 }
 - (BOOL) hasStPokerHandResult {
-  return resultScgetLastPokerHandResultRsp.hasStPokerHandResult;
+  return result.hasStPokerHandResult;
 }
 - (PokerHandResult*) stPokerHandResult {
-  return resultScgetLastPokerHandResultRsp.stPokerHandResult;
+  return result.stPokerHandResult;
 }
 - (SCGetLastPokerHandResultRspBuilder*) setStPokerHandResult:(PokerHandResult*) value {
-  resultScgetLastPokerHandResultRsp.hasStPokerHandResult = YES;
-  resultScgetLastPokerHandResultRsp.stPokerHandResult = value;
+  result.hasStPokerHandResult = YES;
+  result.stPokerHandResult = value;
   return self;
 }
 - (SCGetLastPokerHandResultRspBuilder*) setStPokerHandResultBuilder:(PokerHandResultBuilder*) builderForValue {
   return [self setStPokerHandResult:[builderForValue build]];
 }
 - (SCGetLastPokerHandResultRspBuilder*) mergeStPokerHandResult:(PokerHandResult*) value {
-  if (resultScgetLastPokerHandResultRsp.hasStPokerHandResult &&
-      resultScgetLastPokerHandResultRsp.stPokerHandResult != [PokerHandResult defaultInstance]) {
-    resultScgetLastPokerHandResultRsp.stPokerHandResult =
-      [[[PokerHandResult builderWithPrototype:resultScgetLastPokerHandResultRsp.stPokerHandResult] mergeFrom:value] buildPartial];
+  if (result.hasStPokerHandResult &&
+      result.stPokerHandResult != [PokerHandResult defaultInstance]) {
+    result.stPokerHandResult =
+      [[[PokerHandResult builderWithPrototype:result.stPokerHandResult] mergeFrom:value] buildPartial];
   } else {
-    resultScgetLastPokerHandResultRsp.stPokerHandResult = value;
+    result.stPokerHandResult = value;
   }
-  resultScgetLastPokerHandResultRsp.hasStPokerHandResult = YES;
+  result.hasStPokerHandResult = YES;
   return self;
 }
 - (SCGetLastPokerHandResultRspBuilder*) clearStPokerHandResult {
-  resultScgetLastPokerHandResultRsp.hasStPokerHandResult = NO;
-  resultScgetLastPokerHandResultRsp.stPokerHandResult = [PokerHandResult defaultInstance];
+  result.hasStPokerHandResult = NO;
+  result.stPokerHandResult = [PokerHandResult defaultInstance];
   return self;
 }
 - (BOOL) hasLGameRoomId {
-  return resultScgetLastPokerHandResultRsp.hasLGameRoomId;
+  return result.hasLGameRoomId;
 }
 - (SInt64) lGameRoomId {
-  return resultScgetLastPokerHandResultRsp.lGameRoomId;
+  return result.lGameRoomId;
 }
 - (SCGetLastPokerHandResultRspBuilder*) setLGameRoomId:(SInt64) value {
-  resultScgetLastPokerHandResultRsp.hasLGameRoomId = YES;
-  resultScgetLastPokerHandResultRsp.lGameRoomId = value;
+  result.hasLGameRoomId = YES;
+  result.lGameRoomId = value;
   return self;
 }
 - (SCGetLastPokerHandResultRspBuilder*) clearLGameRoomId {
-  resultScgetLastPokerHandResultRsp.hasLGameRoomId = NO;
-  resultScgetLastPokerHandResultRsp.lGameRoomId = 0L;
+  result.hasLGameRoomId = NO;
+  result.lGameRoomId = 0L;
   return self;
 }
 @end
@@ -15050,25 +14291,25 @@ static SCGetLastPokerHandResultRsp* defaultSCGetLastPokerHandResultRspInstance =
 - (BOOL) hasUuid {
   return !!hasUuid_;
 }
-- (void) setHasUuid:(BOOL) _value_ {
-  hasUuid_ = !!_value_;
+- (void) setHasUuid:(BOOL) value_ {
+  hasUuid_ = !!value_;
 }
 @synthesize uuid;
 - (BOOL) hasLGameRoomId {
   return !!hasLGameRoomId_;
 }
-- (void) setHasLGameRoomId:(BOOL) _value_ {
-  hasLGameRoomId_ = !!_value_;
+- (void) setHasLGameRoomId:(BOOL) value_ {
+  hasLGameRoomId_ = !!value_;
 }
 @synthesize lGameRoomId;
 - (BOOL) hasLGameHandId {
   return !!hasLGameHandId_;
 }
-- (void) setHasLGameHandId:(BOOL) _value_ {
-  hasLGameHandId_ = !!_value_;
+- (void) setHasLGameHandId:(BOOL) value_ {
+  hasLGameHandId_ = !!value_;
 }
 @synthesize lGameHandId;
-- (instancetype) init {
+- (id) init {
   if ((self = [super init])) {
     self.uuid = 0L;
     self.lGameRoomId = 0L;
@@ -15082,10 +14323,10 @@ static CSGetPokerHandResultByHandID* defaultCSGetPokerHandResultByHandIDInstance
     defaultCSGetPokerHandResultByHandIDInstance = [[CSGetPokerHandResultByHandID alloc] init];
   }
 }
-+ (instancetype) defaultInstance {
++ (CSGetPokerHandResultByHandID*) defaultInstance {
   return defaultCSGetPokerHandResultByHandIDInstance;
 }
-- (instancetype) defaultInstance {
+- (CSGetPokerHandResultByHandID*) defaultInstance {
   return defaultCSGetPokerHandResultByHandIDInstance;
 }
 - (BOOL) isInitialized {
@@ -15174,18 +14415,6 @@ static CSGetPokerHandResultByHandID* defaultCSGetPokerHandResultByHandIDInstance
   }
   [self.unknownFields writeDescriptionTo:output withIndent:indent];
 }
-- (void) storeInDictionary:(NSMutableDictionary *)dictionary {
-  if (self.hasUuid) {
-    [dictionary setObject: [NSNumber numberWithLongLong:self.uuid] forKey: @"uuid"];
-  }
-  if (self.hasLGameRoomId) {
-    [dictionary setObject: [NSNumber numberWithLongLong:self.lGameRoomId] forKey: @"lGameRoomId"];
-  }
-  if (self.hasLGameHandId) {
-    [dictionary setObject: [NSNumber numberWithLongLong:self.lGameHandId] forKey: @"lGameHandId"];
-  }
-  [self.unknownFields storeInDictionary:dictionary];
-}
 - (BOOL) isEqual:(id)other {
   if (other == self) {
     return YES;
@@ -15220,26 +14449,26 @@ static CSGetPokerHandResultByHandID* defaultCSGetPokerHandResultByHandIDInstance
 @end
 
 @interface CSGetPokerHandResultByHandIDBuilder()
-@property (strong) CSGetPokerHandResultByHandID* resultCsgetPokerHandResultByHandId;
+@property (strong) CSGetPokerHandResultByHandID* result;
 @end
 
 @implementation CSGetPokerHandResultByHandIDBuilder
-@synthesize resultCsgetPokerHandResultByHandId;
-- (instancetype) init {
+@synthesize result;
+- (id) init {
   if ((self = [super init])) {
-    self.resultCsgetPokerHandResultByHandId = [[CSGetPokerHandResultByHandID alloc] init];
+    self.result = [[CSGetPokerHandResultByHandID alloc] init];
   }
   return self;
 }
 - (PBGeneratedMessage*) internalGetResult {
-  return resultCsgetPokerHandResultByHandId;
+  return result;
 }
 - (CSGetPokerHandResultByHandIDBuilder*) clear {
-  self.resultCsgetPokerHandResultByHandId = [[CSGetPokerHandResultByHandID alloc] init];
+  self.result = [[CSGetPokerHandResultByHandID alloc] init];
   return self;
 }
 - (CSGetPokerHandResultByHandIDBuilder*) clone {
-  return [CSGetPokerHandResultByHandID builderWithPrototype:resultCsgetPokerHandResultByHandId];
+  return [CSGetPokerHandResultByHandID builderWithPrototype:result];
 }
 - (CSGetPokerHandResultByHandID*) defaultInstance {
   return [CSGetPokerHandResultByHandID defaultInstance];
@@ -15249,8 +14478,8 @@ static CSGetPokerHandResultByHandID* defaultCSGetPokerHandResultByHandIDInstance
   return [self buildPartial];
 }
 - (CSGetPokerHandResultByHandID*) buildPartial {
-  CSGetPokerHandResultByHandID* returnMe = resultCsgetPokerHandResultByHandId;
-  self.resultCsgetPokerHandResultByHandId = nil;
+  CSGetPokerHandResultByHandID* returnMe = result;
+  self.result = nil;
   return returnMe;
 }
 - (CSGetPokerHandResultByHandIDBuilder*) mergeFrom:(CSGetPokerHandResultByHandID*) other {
@@ -15303,51 +14532,51 @@ static CSGetPokerHandResultByHandID* defaultCSGetPokerHandResultByHandIDInstance
   }
 }
 - (BOOL) hasUuid {
-  return resultCsgetPokerHandResultByHandId.hasUuid;
+  return result.hasUuid;
 }
 - (SInt64) uuid {
-  return resultCsgetPokerHandResultByHandId.uuid;
+  return result.uuid;
 }
 - (CSGetPokerHandResultByHandIDBuilder*) setUuid:(SInt64) value {
-  resultCsgetPokerHandResultByHandId.hasUuid = YES;
-  resultCsgetPokerHandResultByHandId.uuid = value;
+  result.hasUuid = YES;
+  result.uuid = value;
   return self;
 }
 - (CSGetPokerHandResultByHandIDBuilder*) clearUuid {
-  resultCsgetPokerHandResultByHandId.hasUuid = NO;
-  resultCsgetPokerHandResultByHandId.uuid = 0L;
+  result.hasUuid = NO;
+  result.uuid = 0L;
   return self;
 }
 - (BOOL) hasLGameRoomId {
-  return resultCsgetPokerHandResultByHandId.hasLGameRoomId;
+  return result.hasLGameRoomId;
 }
 - (SInt64) lGameRoomId {
-  return resultCsgetPokerHandResultByHandId.lGameRoomId;
+  return result.lGameRoomId;
 }
 - (CSGetPokerHandResultByHandIDBuilder*) setLGameRoomId:(SInt64) value {
-  resultCsgetPokerHandResultByHandId.hasLGameRoomId = YES;
-  resultCsgetPokerHandResultByHandId.lGameRoomId = value;
+  result.hasLGameRoomId = YES;
+  result.lGameRoomId = value;
   return self;
 }
 - (CSGetPokerHandResultByHandIDBuilder*) clearLGameRoomId {
-  resultCsgetPokerHandResultByHandId.hasLGameRoomId = NO;
-  resultCsgetPokerHandResultByHandId.lGameRoomId = 0L;
+  result.hasLGameRoomId = NO;
+  result.lGameRoomId = 0L;
   return self;
 }
 - (BOOL) hasLGameHandId {
-  return resultCsgetPokerHandResultByHandId.hasLGameHandId;
+  return result.hasLGameHandId;
 }
 - (SInt64) lGameHandId {
-  return resultCsgetPokerHandResultByHandId.lGameHandId;
+  return result.lGameHandId;
 }
 - (CSGetPokerHandResultByHandIDBuilder*) setLGameHandId:(SInt64) value {
-  resultCsgetPokerHandResultByHandId.hasLGameHandId = YES;
-  resultCsgetPokerHandResultByHandId.lGameHandId = value;
+  result.hasLGameHandId = YES;
+  result.lGameHandId = value;
   return self;
 }
 - (CSGetPokerHandResultByHandIDBuilder*) clearLGameHandId {
-  resultCsgetPokerHandResultByHandId.hasLGameHandId = NO;
-  resultCsgetPokerHandResultByHandId.lGameHandId = 0L;
+  result.hasLGameHandId = NO;
+  result.lGameHandId = 0L;
   return self;
 }
 @end
@@ -15363,25 +14592,25 @@ static CSGetPokerHandResultByHandID* defaultCSGetPokerHandResultByHandIDInstance
 - (BOOL) hasEErrCode {
   return !!hasEErrCode_;
 }
-- (void) setHasEErrCode:(BOOL) _value_ {
-  hasEErrCode_ = !!_value_;
+- (void) setHasEErrCode:(BOOL) value_ {
+  hasEErrCode_ = !!value_;
 }
 @synthesize eErrCode;
 - (BOOL) hasStPokerHandResult {
   return !!hasStPokerHandResult_;
 }
-- (void) setHasStPokerHandResult:(BOOL) _value_ {
-  hasStPokerHandResult_ = !!_value_;
+- (void) setHasStPokerHandResult:(BOOL) value_ {
+  hasStPokerHandResult_ = !!value_;
 }
 @synthesize stPokerHandResult;
 - (BOOL) hasLGameRoomId {
   return !!hasLGameRoomId_;
 }
-- (void) setHasLGameRoomId:(BOOL) _value_ {
-  hasLGameRoomId_ = !!_value_;
+- (void) setHasLGameRoomId:(BOOL) value_ {
+  hasLGameRoomId_ = !!value_;
 }
 @synthesize lGameRoomId;
-- (instancetype) init {
+- (id) init {
   if ((self = [super init])) {
     self.eErrCode = ERROR_CODE_TYPEErrorCodeTypeSuccess;
     self.stPokerHandResult = [PokerHandResult defaultInstance];
@@ -15395,10 +14624,10 @@ static SCGetPokerHandResultByHandIDRsp* defaultSCGetPokerHandResultByHandIDRspIn
     defaultSCGetPokerHandResultByHandIDRspInstance = [[SCGetPokerHandResultByHandIDRsp alloc] init];
   }
 }
-+ (instancetype) defaultInstance {
++ (SCGetPokerHandResultByHandIDRsp*) defaultInstance {
   return defaultSCGetPokerHandResultByHandIDRspInstance;
 }
-- (instancetype) defaultInstance {
+- (SCGetPokerHandResultByHandIDRsp*) defaultInstance {
   return defaultSCGetPokerHandResultByHandIDRspInstance;
 }
 - (BOOL) isInitialized {
@@ -15476,7 +14705,7 @@ static SCGetPokerHandResultByHandIDRsp* defaultSCGetPokerHandResultByHandIDRspIn
 }
 - (void) writeDescriptionTo:(NSMutableString*) output withIndent:(NSString*) indent {
   if (self.hasEErrCode) {
-    [output appendFormat:@"%@%@: %@\n", indent, @"eErrCode", NSStringFromERROR_CODE_TYPE(self.eErrCode)];
+    [output appendFormat:@"%@%@: %d\n", indent, @"eErrCode", self.eErrCode];
   }
   if (self.hasStPokerHandResult) {
     [output appendFormat:@"%@%@ {\n", indent, @"stPokerHandResult"];
@@ -15488,20 +14717,6 @@ static SCGetPokerHandResultByHandIDRsp* defaultSCGetPokerHandResultByHandIDRspIn
     [output appendFormat:@"%@%@: %@\n", indent, @"lGameRoomId", [NSNumber numberWithLongLong:self.lGameRoomId]];
   }
   [self.unknownFields writeDescriptionTo:output withIndent:indent];
-}
-- (void) storeInDictionary:(NSMutableDictionary *)dictionary {
-  if (self.hasEErrCode) {
-    [dictionary setObject: @(self.eErrCode) forKey: @"eErrCode"];
-  }
-  if (self.hasStPokerHandResult) {
-   NSMutableDictionary *messageDictionary = [NSMutableDictionary dictionary]; 
-   [self.stPokerHandResult storeInDictionary:messageDictionary];
-   [dictionary setObject:[NSDictionary dictionaryWithDictionary:messageDictionary] forKey:@"stPokerHandResult"];
-  }
-  if (self.hasLGameRoomId) {
-    [dictionary setObject: [NSNumber numberWithLongLong:self.lGameRoomId] forKey: @"lGameRoomId"];
-  }
-  [self.unknownFields storeInDictionary:dictionary];
 }
 - (BOOL) isEqual:(id)other {
   if (other == self) {
@@ -15537,26 +14752,26 @@ static SCGetPokerHandResultByHandIDRsp* defaultSCGetPokerHandResultByHandIDRspIn
 @end
 
 @interface SCGetPokerHandResultByHandIDRspBuilder()
-@property (strong) SCGetPokerHandResultByHandIDRsp* resultScgetPokerHandResultByHandIdrsp;
+@property (strong) SCGetPokerHandResultByHandIDRsp* result;
 @end
 
 @implementation SCGetPokerHandResultByHandIDRspBuilder
-@synthesize resultScgetPokerHandResultByHandIdrsp;
-- (instancetype) init {
+@synthesize result;
+- (id) init {
   if ((self = [super init])) {
-    self.resultScgetPokerHandResultByHandIdrsp = [[SCGetPokerHandResultByHandIDRsp alloc] init];
+    self.result = [[SCGetPokerHandResultByHandIDRsp alloc] init];
   }
   return self;
 }
 - (PBGeneratedMessage*) internalGetResult {
-  return resultScgetPokerHandResultByHandIdrsp;
+  return result;
 }
 - (SCGetPokerHandResultByHandIDRspBuilder*) clear {
-  self.resultScgetPokerHandResultByHandIdrsp = [[SCGetPokerHandResultByHandIDRsp alloc] init];
+  self.result = [[SCGetPokerHandResultByHandIDRsp alloc] init];
   return self;
 }
 - (SCGetPokerHandResultByHandIDRspBuilder*) clone {
-  return [SCGetPokerHandResultByHandIDRsp builderWithPrototype:resultScgetPokerHandResultByHandIdrsp];
+  return [SCGetPokerHandResultByHandIDRsp builderWithPrototype:result];
 }
 - (SCGetPokerHandResultByHandIDRsp*) defaultInstance {
   return [SCGetPokerHandResultByHandIDRsp defaultInstance];
@@ -15566,8 +14781,8 @@ static SCGetPokerHandResultByHandIDRsp* defaultSCGetPokerHandResultByHandIDRspIn
   return [self buildPartial];
 }
 - (SCGetPokerHandResultByHandIDRsp*) buildPartial {
-  SCGetPokerHandResultByHandIDRsp* returnMe = resultScgetPokerHandResultByHandIdrsp;
-  self.resultScgetPokerHandResultByHandIdrsp = nil;
+  SCGetPokerHandResultByHandIDRsp* returnMe = result;
+  self.result = nil;
   return returnMe;
 }
 - (SCGetPokerHandResultByHandIDRspBuilder*) mergeFrom:(SCGetPokerHandResultByHandIDRsp*) other {
@@ -15630,65 +14845,65 @@ static SCGetPokerHandResultByHandIDRsp* defaultSCGetPokerHandResultByHandIDRspIn
   }
 }
 - (BOOL) hasEErrCode {
-  return resultScgetPokerHandResultByHandIdrsp.hasEErrCode;
+  return result.hasEErrCode;
 }
 - (ERROR_CODE_TYPE) eErrCode {
-  return resultScgetPokerHandResultByHandIdrsp.eErrCode;
+  return result.eErrCode;
 }
 - (SCGetPokerHandResultByHandIDRspBuilder*) setEErrCode:(ERROR_CODE_TYPE) value {
-  resultScgetPokerHandResultByHandIdrsp.hasEErrCode = YES;
-  resultScgetPokerHandResultByHandIdrsp.eErrCode = value;
+  result.hasEErrCode = YES;
+  result.eErrCode = value;
   return self;
 }
 - (SCGetPokerHandResultByHandIDRspBuilder*) clearEErrCode {
-  resultScgetPokerHandResultByHandIdrsp.hasEErrCode = NO;
-  resultScgetPokerHandResultByHandIdrsp.eErrCode = ERROR_CODE_TYPEErrorCodeTypeSuccess;
+  result.hasEErrCode = NO;
+  result.eErrCode = ERROR_CODE_TYPEErrorCodeTypeSuccess;
   return self;
 }
 - (BOOL) hasStPokerHandResult {
-  return resultScgetPokerHandResultByHandIdrsp.hasStPokerHandResult;
+  return result.hasStPokerHandResult;
 }
 - (PokerHandResult*) stPokerHandResult {
-  return resultScgetPokerHandResultByHandIdrsp.stPokerHandResult;
+  return result.stPokerHandResult;
 }
 - (SCGetPokerHandResultByHandIDRspBuilder*) setStPokerHandResult:(PokerHandResult*) value {
-  resultScgetPokerHandResultByHandIdrsp.hasStPokerHandResult = YES;
-  resultScgetPokerHandResultByHandIdrsp.stPokerHandResult = value;
+  result.hasStPokerHandResult = YES;
+  result.stPokerHandResult = value;
   return self;
 }
 - (SCGetPokerHandResultByHandIDRspBuilder*) setStPokerHandResultBuilder:(PokerHandResultBuilder*) builderForValue {
   return [self setStPokerHandResult:[builderForValue build]];
 }
 - (SCGetPokerHandResultByHandIDRspBuilder*) mergeStPokerHandResult:(PokerHandResult*) value {
-  if (resultScgetPokerHandResultByHandIdrsp.hasStPokerHandResult &&
-      resultScgetPokerHandResultByHandIdrsp.stPokerHandResult != [PokerHandResult defaultInstance]) {
-    resultScgetPokerHandResultByHandIdrsp.stPokerHandResult =
-      [[[PokerHandResult builderWithPrototype:resultScgetPokerHandResultByHandIdrsp.stPokerHandResult] mergeFrom:value] buildPartial];
+  if (result.hasStPokerHandResult &&
+      result.stPokerHandResult != [PokerHandResult defaultInstance]) {
+    result.stPokerHandResult =
+      [[[PokerHandResult builderWithPrototype:result.stPokerHandResult] mergeFrom:value] buildPartial];
   } else {
-    resultScgetPokerHandResultByHandIdrsp.stPokerHandResult = value;
+    result.stPokerHandResult = value;
   }
-  resultScgetPokerHandResultByHandIdrsp.hasStPokerHandResult = YES;
+  result.hasStPokerHandResult = YES;
   return self;
 }
 - (SCGetPokerHandResultByHandIDRspBuilder*) clearStPokerHandResult {
-  resultScgetPokerHandResultByHandIdrsp.hasStPokerHandResult = NO;
-  resultScgetPokerHandResultByHandIdrsp.stPokerHandResult = [PokerHandResult defaultInstance];
+  result.hasStPokerHandResult = NO;
+  result.stPokerHandResult = [PokerHandResult defaultInstance];
   return self;
 }
 - (BOOL) hasLGameRoomId {
-  return resultScgetPokerHandResultByHandIdrsp.hasLGameRoomId;
+  return result.hasLGameRoomId;
 }
 - (SInt64) lGameRoomId {
-  return resultScgetPokerHandResultByHandIdrsp.lGameRoomId;
+  return result.lGameRoomId;
 }
 - (SCGetPokerHandResultByHandIDRspBuilder*) setLGameRoomId:(SInt64) value {
-  resultScgetPokerHandResultByHandIdrsp.hasLGameRoomId = YES;
-  resultScgetPokerHandResultByHandIdrsp.lGameRoomId = value;
+  result.hasLGameRoomId = YES;
+  result.lGameRoomId = value;
   return self;
 }
 - (SCGetPokerHandResultByHandIDRspBuilder*) clearLGameRoomId {
-  resultScgetPokerHandResultByHandIdrsp.hasLGameRoomId = NO;
-  resultScgetPokerHandResultByHandIdrsp.lGameRoomId = 0L;
+  result.hasLGameRoomId = NO;
+  result.lGameRoomId = 0L;
   return self;
 }
 @end
@@ -15704,25 +14919,25 @@ static SCGetPokerHandResultByHandIDRsp* defaultSCGetPokerHandResultByHandIDRspIn
 - (BOOL) hasUuid {
   return !!hasUuid_;
 }
-- (void) setHasUuid:(BOOL) _value_ {
-  hasUuid_ = !!_value_;
+- (void) setHasUuid:(BOOL) value_ {
+  hasUuid_ = !!value_;
 }
 @synthesize uuid;
 - (BOOL) hasLGameRoomId {
   return !!hasLGameRoomId_;
 }
-- (void) setHasLGameRoomId:(BOOL) _value_ {
-  hasLGameRoomId_ = !!_value_;
+- (void) setHasLGameRoomId:(BOOL) value_ {
+  hasLGameRoomId_ = !!value_;
 }
 @synthesize lGameRoomId;
 - (BOOL) hasLGameHandId {
   return !!hasLGameHandId_;
 }
-- (void) setHasLGameHandId:(BOOL) _value_ {
-  hasLGameHandId_ = !!_value_;
+- (void) setHasLGameHandId:(BOOL) value_ {
+  hasLGameHandId_ = !!value_;
 }
 @synthesize lGameHandId;
-- (instancetype) init {
+- (id) init {
   if ((self = [super init])) {
     self.uuid = 0L;
     self.lGameRoomId = 0L;
@@ -15736,10 +14951,10 @@ static CSGetPokerOfcHandResultByHandID* defaultCSGetPokerOfcHandResultByHandIDIn
     defaultCSGetPokerOfcHandResultByHandIDInstance = [[CSGetPokerOfcHandResultByHandID alloc] init];
   }
 }
-+ (instancetype) defaultInstance {
++ (CSGetPokerOfcHandResultByHandID*) defaultInstance {
   return defaultCSGetPokerOfcHandResultByHandIDInstance;
 }
-- (instancetype) defaultInstance {
+- (CSGetPokerOfcHandResultByHandID*) defaultInstance {
   return defaultCSGetPokerOfcHandResultByHandIDInstance;
 }
 - (BOOL) isInitialized {
@@ -15828,18 +15043,6 @@ static CSGetPokerOfcHandResultByHandID* defaultCSGetPokerOfcHandResultByHandIDIn
   }
   [self.unknownFields writeDescriptionTo:output withIndent:indent];
 }
-- (void) storeInDictionary:(NSMutableDictionary *)dictionary {
-  if (self.hasUuid) {
-    [dictionary setObject: [NSNumber numberWithLongLong:self.uuid] forKey: @"uuid"];
-  }
-  if (self.hasLGameRoomId) {
-    [dictionary setObject: [NSNumber numberWithLongLong:self.lGameRoomId] forKey: @"lGameRoomId"];
-  }
-  if (self.hasLGameHandId) {
-    [dictionary setObject: [NSNumber numberWithLongLong:self.lGameHandId] forKey: @"lGameHandId"];
-  }
-  [self.unknownFields storeInDictionary:dictionary];
-}
 - (BOOL) isEqual:(id)other {
   if (other == self) {
     return YES;
@@ -15874,26 +15077,26 @@ static CSGetPokerOfcHandResultByHandID* defaultCSGetPokerOfcHandResultByHandIDIn
 @end
 
 @interface CSGetPokerOfcHandResultByHandIDBuilder()
-@property (strong) CSGetPokerOfcHandResultByHandID* resultCsgetPokerOfcHandResultByHandId;
+@property (strong) CSGetPokerOfcHandResultByHandID* result;
 @end
 
 @implementation CSGetPokerOfcHandResultByHandIDBuilder
-@synthesize resultCsgetPokerOfcHandResultByHandId;
-- (instancetype) init {
+@synthesize result;
+- (id) init {
   if ((self = [super init])) {
-    self.resultCsgetPokerOfcHandResultByHandId = [[CSGetPokerOfcHandResultByHandID alloc] init];
+    self.result = [[CSGetPokerOfcHandResultByHandID alloc] init];
   }
   return self;
 }
 - (PBGeneratedMessage*) internalGetResult {
-  return resultCsgetPokerOfcHandResultByHandId;
+  return result;
 }
 - (CSGetPokerOfcHandResultByHandIDBuilder*) clear {
-  self.resultCsgetPokerOfcHandResultByHandId = [[CSGetPokerOfcHandResultByHandID alloc] init];
+  self.result = [[CSGetPokerOfcHandResultByHandID alloc] init];
   return self;
 }
 - (CSGetPokerOfcHandResultByHandIDBuilder*) clone {
-  return [CSGetPokerOfcHandResultByHandID builderWithPrototype:resultCsgetPokerOfcHandResultByHandId];
+  return [CSGetPokerOfcHandResultByHandID builderWithPrototype:result];
 }
 - (CSGetPokerOfcHandResultByHandID*) defaultInstance {
   return [CSGetPokerOfcHandResultByHandID defaultInstance];
@@ -15903,8 +15106,8 @@ static CSGetPokerOfcHandResultByHandID* defaultCSGetPokerOfcHandResultByHandIDIn
   return [self buildPartial];
 }
 - (CSGetPokerOfcHandResultByHandID*) buildPartial {
-  CSGetPokerOfcHandResultByHandID* returnMe = resultCsgetPokerOfcHandResultByHandId;
-  self.resultCsgetPokerOfcHandResultByHandId = nil;
+  CSGetPokerOfcHandResultByHandID* returnMe = result;
+  self.result = nil;
   return returnMe;
 }
 - (CSGetPokerOfcHandResultByHandIDBuilder*) mergeFrom:(CSGetPokerOfcHandResultByHandID*) other {
@@ -15957,51 +15160,51 @@ static CSGetPokerOfcHandResultByHandID* defaultCSGetPokerOfcHandResultByHandIDIn
   }
 }
 - (BOOL) hasUuid {
-  return resultCsgetPokerOfcHandResultByHandId.hasUuid;
+  return result.hasUuid;
 }
 - (SInt64) uuid {
-  return resultCsgetPokerOfcHandResultByHandId.uuid;
+  return result.uuid;
 }
 - (CSGetPokerOfcHandResultByHandIDBuilder*) setUuid:(SInt64) value {
-  resultCsgetPokerOfcHandResultByHandId.hasUuid = YES;
-  resultCsgetPokerOfcHandResultByHandId.uuid = value;
+  result.hasUuid = YES;
+  result.uuid = value;
   return self;
 }
 - (CSGetPokerOfcHandResultByHandIDBuilder*) clearUuid {
-  resultCsgetPokerOfcHandResultByHandId.hasUuid = NO;
-  resultCsgetPokerOfcHandResultByHandId.uuid = 0L;
+  result.hasUuid = NO;
+  result.uuid = 0L;
   return self;
 }
 - (BOOL) hasLGameRoomId {
-  return resultCsgetPokerOfcHandResultByHandId.hasLGameRoomId;
+  return result.hasLGameRoomId;
 }
 - (SInt64) lGameRoomId {
-  return resultCsgetPokerOfcHandResultByHandId.lGameRoomId;
+  return result.lGameRoomId;
 }
 - (CSGetPokerOfcHandResultByHandIDBuilder*) setLGameRoomId:(SInt64) value {
-  resultCsgetPokerOfcHandResultByHandId.hasLGameRoomId = YES;
-  resultCsgetPokerOfcHandResultByHandId.lGameRoomId = value;
+  result.hasLGameRoomId = YES;
+  result.lGameRoomId = value;
   return self;
 }
 - (CSGetPokerOfcHandResultByHandIDBuilder*) clearLGameRoomId {
-  resultCsgetPokerOfcHandResultByHandId.hasLGameRoomId = NO;
-  resultCsgetPokerOfcHandResultByHandId.lGameRoomId = 0L;
+  result.hasLGameRoomId = NO;
+  result.lGameRoomId = 0L;
   return self;
 }
 - (BOOL) hasLGameHandId {
-  return resultCsgetPokerOfcHandResultByHandId.hasLGameHandId;
+  return result.hasLGameHandId;
 }
 - (SInt64) lGameHandId {
-  return resultCsgetPokerOfcHandResultByHandId.lGameHandId;
+  return result.lGameHandId;
 }
 - (CSGetPokerOfcHandResultByHandIDBuilder*) setLGameHandId:(SInt64) value {
-  resultCsgetPokerOfcHandResultByHandId.hasLGameHandId = YES;
-  resultCsgetPokerOfcHandResultByHandId.lGameHandId = value;
+  result.hasLGameHandId = YES;
+  result.lGameHandId = value;
   return self;
 }
 - (CSGetPokerOfcHandResultByHandIDBuilder*) clearLGameHandId {
-  resultCsgetPokerOfcHandResultByHandId.hasLGameHandId = NO;
-  resultCsgetPokerOfcHandResultByHandId.lGameHandId = 0L;
+  result.hasLGameHandId = NO;
+  result.lGameHandId = 0L;
   return self;
 }
 @end
@@ -16017,25 +15220,25 @@ static CSGetPokerOfcHandResultByHandID* defaultCSGetPokerOfcHandResultByHandIDIn
 - (BOOL) hasEErrCode {
   return !!hasEErrCode_;
 }
-- (void) setHasEErrCode:(BOOL) _value_ {
-  hasEErrCode_ = !!_value_;
+- (void) setHasEErrCode:(BOOL) value_ {
+  hasEErrCode_ = !!value_;
 }
 @synthesize eErrCode;
 - (BOOL) hasStPokerOfcHandResult {
   return !!hasStPokerOfcHandResult_;
 }
-- (void) setHasStPokerOfcHandResult:(BOOL) _value_ {
-  hasStPokerOfcHandResult_ = !!_value_;
+- (void) setHasStPokerOfcHandResult:(BOOL) value_ {
+  hasStPokerOfcHandResult_ = !!value_;
 }
 @synthesize stPokerOfcHandResult;
 - (BOOL) hasLGameRoomId {
   return !!hasLGameRoomId_;
 }
-- (void) setHasLGameRoomId:(BOOL) _value_ {
-  hasLGameRoomId_ = !!_value_;
+- (void) setHasLGameRoomId:(BOOL) value_ {
+  hasLGameRoomId_ = !!value_;
 }
 @synthesize lGameRoomId;
-- (instancetype) init {
+- (id) init {
   if ((self = [super init])) {
     self.eErrCode = ERROR_CODE_TYPEErrorCodeTypeSuccess;
     self.stPokerOfcHandResult = [PokerOfcHandResult defaultInstance];
@@ -16049,10 +15252,10 @@ static SCGetPokerOfcHandResultByHandIDRsp* defaultSCGetPokerOfcHandResultByHandI
     defaultSCGetPokerOfcHandResultByHandIDRspInstance = [[SCGetPokerOfcHandResultByHandIDRsp alloc] init];
   }
 }
-+ (instancetype) defaultInstance {
++ (SCGetPokerOfcHandResultByHandIDRsp*) defaultInstance {
   return defaultSCGetPokerOfcHandResultByHandIDRspInstance;
 }
-- (instancetype) defaultInstance {
+- (SCGetPokerOfcHandResultByHandIDRsp*) defaultInstance {
   return defaultSCGetPokerOfcHandResultByHandIDRspInstance;
 }
 - (BOOL) isInitialized {
@@ -16125,7 +15328,7 @@ static SCGetPokerOfcHandResultByHandIDRsp* defaultSCGetPokerOfcHandResultByHandI
 }
 - (void) writeDescriptionTo:(NSMutableString*) output withIndent:(NSString*) indent {
   if (self.hasEErrCode) {
-    [output appendFormat:@"%@%@: %@\n", indent, @"eErrCode", NSStringFromERROR_CODE_TYPE(self.eErrCode)];
+    [output appendFormat:@"%@%@: %d\n", indent, @"eErrCode", self.eErrCode];
   }
   if (self.hasStPokerOfcHandResult) {
     [output appendFormat:@"%@%@ {\n", indent, @"stPokerOfcHandResult"];
@@ -16137,20 +15340,6 @@ static SCGetPokerOfcHandResultByHandIDRsp* defaultSCGetPokerOfcHandResultByHandI
     [output appendFormat:@"%@%@: %@\n", indent, @"lGameRoomId", [NSNumber numberWithLongLong:self.lGameRoomId]];
   }
   [self.unknownFields writeDescriptionTo:output withIndent:indent];
-}
-- (void) storeInDictionary:(NSMutableDictionary *)dictionary {
-  if (self.hasEErrCode) {
-    [dictionary setObject: @(self.eErrCode) forKey: @"eErrCode"];
-  }
-  if (self.hasStPokerOfcHandResult) {
-   NSMutableDictionary *messageDictionary = [NSMutableDictionary dictionary]; 
-   [self.stPokerOfcHandResult storeInDictionary:messageDictionary];
-   [dictionary setObject:[NSDictionary dictionaryWithDictionary:messageDictionary] forKey:@"stPokerOfcHandResult"];
-  }
-  if (self.hasLGameRoomId) {
-    [dictionary setObject: [NSNumber numberWithLongLong:self.lGameRoomId] forKey: @"lGameRoomId"];
-  }
-  [self.unknownFields storeInDictionary:dictionary];
 }
 - (BOOL) isEqual:(id)other {
   if (other == self) {
@@ -16186,26 +15375,26 @@ static SCGetPokerOfcHandResultByHandIDRsp* defaultSCGetPokerOfcHandResultByHandI
 @end
 
 @interface SCGetPokerOfcHandResultByHandIDRspBuilder()
-@property (strong) SCGetPokerOfcHandResultByHandIDRsp* resultScgetPokerOfcHandResultByHandIdrsp;
+@property (strong) SCGetPokerOfcHandResultByHandIDRsp* result;
 @end
 
 @implementation SCGetPokerOfcHandResultByHandIDRspBuilder
-@synthesize resultScgetPokerOfcHandResultByHandIdrsp;
-- (instancetype) init {
+@synthesize result;
+- (id) init {
   if ((self = [super init])) {
-    self.resultScgetPokerOfcHandResultByHandIdrsp = [[SCGetPokerOfcHandResultByHandIDRsp alloc] init];
+    self.result = [[SCGetPokerOfcHandResultByHandIDRsp alloc] init];
   }
   return self;
 }
 - (PBGeneratedMessage*) internalGetResult {
-  return resultScgetPokerOfcHandResultByHandIdrsp;
+  return result;
 }
 - (SCGetPokerOfcHandResultByHandIDRspBuilder*) clear {
-  self.resultScgetPokerOfcHandResultByHandIdrsp = [[SCGetPokerOfcHandResultByHandIDRsp alloc] init];
+  self.result = [[SCGetPokerOfcHandResultByHandIDRsp alloc] init];
   return self;
 }
 - (SCGetPokerOfcHandResultByHandIDRspBuilder*) clone {
-  return [SCGetPokerOfcHandResultByHandIDRsp builderWithPrototype:resultScgetPokerOfcHandResultByHandIdrsp];
+  return [SCGetPokerOfcHandResultByHandIDRsp builderWithPrototype:result];
 }
 - (SCGetPokerOfcHandResultByHandIDRsp*) defaultInstance {
   return [SCGetPokerOfcHandResultByHandIDRsp defaultInstance];
@@ -16215,8 +15404,8 @@ static SCGetPokerOfcHandResultByHandIDRsp* defaultSCGetPokerOfcHandResultByHandI
   return [self buildPartial];
 }
 - (SCGetPokerOfcHandResultByHandIDRsp*) buildPartial {
-  SCGetPokerOfcHandResultByHandIDRsp* returnMe = resultScgetPokerOfcHandResultByHandIdrsp;
-  self.resultScgetPokerOfcHandResultByHandIdrsp = nil;
+  SCGetPokerOfcHandResultByHandIDRsp* returnMe = result;
+  self.result = nil;
   return returnMe;
 }
 - (SCGetPokerOfcHandResultByHandIDRspBuilder*) mergeFrom:(SCGetPokerOfcHandResultByHandIDRsp*) other {
@@ -16279,65 +15468,65 @@ static SCGetPokerOfcHandResultByHandIDRsp* defaultSCGetPokerOfcHandResultByHandI
   }
 }
 - (BOOL) hasEErrCode {
-  return resultScgetPokerOfcHandResultByHandIdrsp.hasEErrCode;
+  return result.hasEErrCode;
 }
 - (ERROR_CODE_TYPE) eErrCode {
-  return resultScgetPokerOfcHandResultByHandIdrsp.eErrCode;
+  return result.eErrCode;
 }
 - (SCGetPokerOfcHandResultByHandIDRspBuilder*) setEErrCode:(ERROR_CODE_TYPE) value {
-  resultScgetPokerOfcHandResultByHandIdrsp.hasEErrCode = YES;
-  resultScgetPokerOfcHandResultByHandIdrsp.eErrCode = value;
+  result.hasEErrCode = YES;
+  result.eErrCode = value;
   return self;
 }
 - (SCGetPokerOfcHandResultByHandIDRspBuilder*) clearEErrCode {
-  resultScgetPokerOfcHandResultByHandIdrsp.hasEErrCode = NO;
-  resultScgetPokerOfcHandResultByHandIdrsp.eErrCode = ERROR_CODE_TYPEErrorCodeTypeSuccess;
+  result.hasEErrCode = NO;
+  result.eErrCode = ERROR_CODE_TYPEErrorCodeTypeSuccess;
   return self;
 }
 - (BOOL) hasStPokerOfcHandResult {
-  return resultScgetPokerOfcHandResultByHandIdrsp.hasStPokerOfcHandResult;
+  return result.hasStPokerOfcHandResult;
 }
 - (PokerOfcHandResult*) stPokerOfcHandResult {
-  return resultScgetPokerOfcHandResultByHandIdrsp.stPokerOfcHandResult;
+  return result.stPokerOfcHandResult;
 }
 - (SCGetPokerOfcHandResultByHandIDRspBuilder*) setStPokerOfcHandResult:(PokerOfcHandResult*) value {
-  resultScgetPokerOfcHandResultByHandIdrsp.hasStPokerOfcHandResult = YES;
-  resultScgetPokerOfcHandResultByHandIdrsp.stPokerOfcHandResult = value;
+  result.hasStPokerOfcHandResult = YES;
+  result.stPokerOfcHandResult = value;
   return self;
 }
 - (SCGetPokerOfcHandResultByHandIDRspBuilder*) setStPokerOfcHandResultBuilder:(PokerOfcHandResultBuilder*) builderForValue {
   return [self setStPokerOfcHandResult:[builderForValue build]];
 }
 - (SCGetPokerOfcHandResultByHandIDRspBuilder*) mergeStPokerOfcHandResult:(PokerOfcHandResult*) value {
-  if (resultScgetPokerOfcHandResultByHandIdrsp.hasStPokerOfcHandResult &&
-      resultScgetPokerOfcHandResultByHandIdrsp.stPokerOfcHandResult != [PokerOfcHandResult defaultInstance]) {
-    resultScgetPokerOfcHandResultByHandIdrsp.stPokerOfcHandResult =
-      [[[PokerOfcHandResult builderWithPrototype:resultScgetPokerOfcHandResultByHandIdrsp.stPokerOfcHandResult] mergeFrom:value] buildPartial];
+  if (result.hasStPokerOfcHandResult &&
+      result.stPokerOfcHandResult != [PokerOfcHandResult defaultInstance]) {
+    result.stPokerOfcHandResult =
+      [[[PokerOfcHandResult builderWithPrototype:result.stPokerOfcHandResult] mergeFrom:value] buildPartial];
   } else {
-    resultScgetPokerOfcHandResultByHandIdrsp.stPokerOfcHandResult = value;
+    result.stPokerOfcHandResult = value;
   }
-  resultScgetPokerOfcHandResultByHandIdrsp.hasStPokerOfcHandResult = YES;
+  result.hasStPokerOfcHandResult = YES;
   return self;
 }
 - (SCGetPokerOfcHandResultByHandIDRspBuilder*) clearStPokerOfcHandResult {
-  resultScgetPokerOfcHandResultByHandIdrsp.hasStPokerOfcHandResult = NO;
-  resultScgetPokerOfcHandResultByHandIdrsp.stPokerOfcHandResult = [PokerOfcHandResult defaultInstance];
+  result.hasStPokerOfcHandResult = NO;
+  result.stPokerOfcHandResult = [PokerOfcHandResult defaultInstance];
   return self;
 }
 - (BOOL) hasLGameRoomId {
-  return resultScgetPokerOfcHandResultByHandIdrsp.hasLGameRoomId;
+  return result.hasLGameRoomId;
 }
 - (SInt64) lGameRoomId {
-  return resultScgetPokerOfcHandResultByHandIdrsp.lGameRoomId;
+  return result.lGameRoomId;
 }
 - (SCGetPokerOfcHandResultByHandIDRspBuilder*) setLGameRoomId:(SInt64) value {
-  resultScgetPokerOfcHandResultByHandIdrsp.hasLGameRoomId = YES;
-  resultScgetPokerOfcHandResultByHandIdrsp.lGameRoomId = value;
+  result.hasLGameRoomId = YES;
+  result.lGameRoomId = value;
   return self;
 }
 - (SCGetPokerOfcHandResultByHandIDRspBuilder*) clearLGameRoomId {
-  resultScgetPokerOfcHandResultByHandIdrsp.hasLGameRoomId = NO;
-  resultScgetPokerOfcHandResultByHandIdrsp.lGameRoomId = 0L;
+  result.hasLGameRoomId = NO;
+  result.lGameRoomId = 0L;
   return self;
 }
 @end
@@ -16353,25 +15542,25 @@ static SCGetPokerOfcHandResultByHandIDRsp* defaultSCGetPokerOfcHandResultByHandI
 - (BOOL) hasUuid {
   return !!hasUuid_;
 }
-- (void) setHasUuid:(BOOL) _value_ {
-  hasUuid_ = !!_value_;
+- (void) setHasUuid:(BOOL) value_ {
+  hasUuid_ = !!value_;
 }
 @synthesize uuid;
 - (BOOL) hasLGameRoomId {
   return !!hasLGameRoomId_;
 }
-- (void) setHasLGameRoomId:(BOOL) _value_ {
-  hasLGameRoomId_ = !!_value_;
+- (void) setHasLGameRoomId:(BOOL) value_ {
+  hasLGameRoomId_ = !!value_;
 }
 @synthesize lGameRoomId;
 - (BOOL) hasEGameRoomType {
   return !!hasEGameRoomType_;
 }
-- (void) setHasEGameRoomType:(BOOL) _value_ {
-  hasEGameRoomType_ = !!_value_;
+- (void) setHasEGameRoomType:(BOOL) value_ {
+  hasEGameRoomType_ = !!value_;
 }
 @synthesize eGameRoomType;
-- (instancetype) init {
+- (id) init {
   if ((self = [super init])) {
     self.uuid = 0L;
     self.lGameRoomId = 0L;
@@ -16385,10 +15574,10 @@ static CSGetAllPokerHistory* defaultCSGetAllPokerHistoryInstance = nil;
     defaultCSGetAllPokerHistoryInstance = [[CSGetAllPokerHistory alloc] init];
   }
 }
-+ (instancetype) defaultInstance {
++ (CSGetAllPokerHistory*) defaultInstance {
   return defaultCSGetAllPokerHistoryInstance;
 }
-- (instancetype) defaultInstance {
+- (CSGetAllPokerHistory*) defaultInstance {
   return defaultCSGetAllPokerHistoryInstance;
 }
 - (BOOL) isInitialized {
@@ -16470,21 +15659,9 @@ static CSGetAllPokerHistory* defaultCSGetAllPokerHistoryInstance = nil;
     [output appendFormat:@"%@%@: %@\n", indent, @"lGameRoomId", [NSNumber numberWithLongLong:self.lGameRoomId]];
   }
   if (self.hasEGameRoomType) {
-    [output appendFormat:@"%@%@: %@\n", indent, @"eGameRoomType", NSStringFromGAME_ROOM_TYPE(self.eGameRoomType)];
+    [output appendFormat:@"%@%@: %d\n", indent, @"eGameRoomType", self.eGameRoomType];
   }
   [self.unknownFields writeDescriptionTo:output withIndent:indent];
-}
-- (void) storeInDictionary:(NSMutableDictionary *)dictionary {
-  if (self.hasUuid) {
-    [dictionary setObject: [NSNumber numberWithLongLong:self.uuid] forKey: @"uuid"];
-  }
-  if (self.hasLGameRoomId) {
-    [dictionary setObject: [NSNumber numberWithLongLong:self.lGameRoomId] forKey: @"lGameRoomId"];
-  }
-  if (self.hasEGameRoomType) {
-    [dictionary setObject: @(self.eGameRoomType) forKey: @"eGameRoomType"];
-  }
-  [self.unknownFields storeInDictionary:dictionary];
 }
 - (BOOL) isEqual:(id)other {
   if (other == self) {
@@ -16520,26 +15697,26 @@ static CSGetAllPokerHistory* defaultCSGetAllPokerHistoryInstance = nil;
 @end
 
 @interface CSGetAllPokerHistoryBuilder()
-@property (strong) CSGetAllPokerHistory* resultCsgetAllPokerHistory;
+@property (strong) CSGetAllPokerHistory* result;
 @end
 
 @implementation CSGetAllPokerHistoryBuilder
-@synthesize resultCsgetAllPokerHistory;
-- (instancetype) init {
+@synthesize result;
+- (id) init {
   if ((self = [super init])) {
-    self.resultCsgetAllPokerHistory = [[CSGetAllPokerHistory alloc] init];
+    self.result = [[CSGetAllPokerHistory alloc] init];
   }
   return self;
 }
 - (PBGeneratedMessage*) internalGetResult {
-  return resultCsgetAllPokerHistory;
+  return result;
 }
 - (CSGetAllPokerHistoryBuilder*) clear {
-  self.resultCsgetAllPokerHistory = [[CSGetAllPokerHistory alloc] init];
+  self.result = [[CSGetAllPokerHistory alloc] init];
   return self;
 }
 - (CSGetAllPokerHistoryBuilder*) clone {
-  return [CSGetAllPokerHistory builderWithPrototype:resultCsgetAllPokerHistory];
+  return [CSGetAllPokerHistory builderWithPrototype:result];
 }
 - (CSGetAllPokerHistory*) defaultInstance {
   return [CSGetAllPokerHistory defaultInstance];
@@ -16549,8 +15726,8 @@ static CSGetAllPokerHistory* defaultCSGetAllPokerHistoryInstance = nil;
   return [self buildPartial];
 }
 - (CSGetAllPokerHistory*) buildPartial {
-  CSGetAllPokerHistory* returnMe = resultCsgetAllPokerHistory;
-  self.resultCsgetAllPokerHistory = nil;
+  CSGetAllPokerHistory* returnMe = result;
+  self.result = nil;
   return returnMe;
 }
 - (CSGetAllPokerHistoryBuilder*) mergeFrom:(CSGetAllPokerHistory*) other {
@@ -16608,59 +15785,59 @@ static CSGetAllPokerHistory* defaultCSGetAllPokerHistoryInstance = nil;
   }
 }
 - (BOOL) hasUuid {
-  return resultCsgetAllPokerHistory.hasUuid;
+  return result.hasUuid;
 }
 - (SInt64) uuid {
-  return resultCsgetAllPokerHistory.uuid;
+  return result.uuid;
 }
 - (CSGetAllPokerHistoryBuilder*) setUuid:(SInt64) value {
-  resultCsgetAllPokerHistory.hasUuid = YES;
-  resultCsgetAllPokerHistory.uuid = value;
+  result.hasUuid = YES;
+  result.uuid = value;
   return self;
 }
 - (CSGetAllPokerHistoryBuilder*) clearUuid {
-  resultCsgetAllPokerHistory.hasUuid = NO;
-  resultCsgetAllPokerHistory.uuid = 0L;
+  result.hasUuid = NO;
+  result.uuid = 0L;
   return self;
 }
 - (BOOL) hasLGameRoomId {
-  return resultCsgetAllPokerHistory.hasLGameRoomId;
+  return result.hasLGameRoomId;
 }
 - (SInt64) lGameRoomId {
-  return resultCsgetAllPokerHistory.lGameRoomId;
+  return result.lGameRoomId;
 }
 - (CSGetAllPokerHistoryBuilder*) setLGameRoomId:(SInt64) value {
-  resultCsgetAllPokerHistory.hasLGameRoomId = YES;
-  resultCsgetAllPokerHistory.lGameRoomId = value;
+  result.hasLGameRoomId = YES;
+  result.lGameRoomId = value;
   return self;
 }
 - (CSGetAllPokerHistoryBuilder*) clearLGameRoomId {
-  resultCsgetAllPokerHistory.hasLGameRoomId = NO;
-  resultCsgetAllPokerHistory.lGameRoomId = 0L;
+  result.hasLGameRoomId = NO;
+  result.lGameRoomId = 0L;
   return self;
 }
 - (BOOL) hasEGameRoomType {
-  return resultCsgetAllPokerHistory.hasEGameRoomType;
+  return result.hasEGameRoomType;
 }
 - (GAME_ROOM_TYPE) eGameRoomType {
-  return resultCsgetAllPokerHistory.eGameRoomType;
+  return result.eGameRoomType;
 }
 - (CSGetAllPokerHistoryBuilder*) setEGameRoomType:(GAME_ROOM_TYPE) value {
-  resultCsgetAllPokerHistory.hasEGameRoomType = YES;
-  resultCsgetAllPokerHistory.eGameRoomType = value;
+  result.hasEGameRoomType = YES;
+  result.eGameRoomType = value;
   return self;
 }
 - (CSGetAllPokerHistoryBuilder*) clearEGameRoomType {
-  resultCsgetAllPokerHistory.hasEGameRoomType = NO;
-  resultCsgetAllPokerHistory.eGameRoomType = GAME_ROOM_TYPEGameRoomNormal;
+  result.hasEGameRoomType = NO;
+  result.eGameRoomType = GAME_ROOM_TYPEGameRoomNormal;
   return self;
 }
 @end
 
 @interface SCGetAllPokerHistoryRsp ()
 @property ERROR_CODE_TYPE eErrCode;
-@property (strong) NSMutableArray<PokerHistoryInfo*> * vPokerHistoryInfosArray;
-@property (strong) NSMutableArray<BravoPokerHistoryInfo*> * vBravoPokerHistoryInfosArray;
+@property (strong) NSMutableArray * vPokerHistoryInfosArray;
+@property (strong) NSMutableArray * vBravoPokerHistoryInfosArray;
 @end
 
 @implementation SCGetAllPokerHistoryRsp
@@ -16668,15 +15845,15 @@ static CSGetAllPokerHistory* defaultCSGetAllPokerHistoryInstance = nil;
 - (BOOL) hasEErrCode {
   return !!hasEErrCode_;
 }
-- (void) setHasEErrCode:(BOOL) _value_ {
-  hasEErrCode_ = !!_value_;
+- (void) setHasEErrCode:(BOOL) value_ {
+  hasEErrCode_ = !!value_;
 }
 @synthesize eErrCode;
 @synthesize vPokerHistoryInfosArray;
 @dynamic vPokerHistoryInfos;
 @synthesize vBravoPokerHistoryInfosArray;
 @dynamic vBravoPokerHistoryInfos;
-- (instancetype) init {
+- (id) init {
   if ((self = [super init])) {
     self.eErrCode = ERROR_CODE_TYPEErrorCodeTypeSuccess;
   }
@@ -16688,19 +15865,19 @@ static SCGetAllPokerHistoryRsp* defaultSCGetAllPokerHistoryRspInstance = nil;
     defaultSCGetAllPokerHistoryRspInstance = [[SCGetAllPokerHistoryRsp alloc] init];
   }
 }
-+ (instancetype) defaultInstance {
++ (SCGetAllPokerHistoryRsp*) defaultInstance {
   return defaultSCGetAllPokerHistoryRspInstance;
 }
-- (instancetype) defaultInstance {
+- (SCGetAllPokerHistoryRsp*) defaultInstance {
   return defaultSCGetAllPokerHistoryRspInstance;
 }
-- (NSArray<PokerHistoryInfo*> *)vPokerHistoryInfos {
+- (NSArray *)vPokerHistoryInfos {
   return vPokerHistoryInfosArray;
 }
 - (PokerHistoryInfo*)vPokerHistoryInfosAtIndex:(NSUInteger)index {
   return [vPokerHistoryInfosArray objectAtIndex:index];
 }
-- (NSArray<BravoPokerHistoryInfo*> *)vBravoPokerHistoryInfos {
+- (NSArray *)vBravoPokerHistoryInfos {
   return vBravoPokerHistoryInfosArray;
 }
 - (BravoPokerHistoryInfo*)vBravoPokerHistoryInfosAtIndex:(NSUInteger)index {
@@ -16792,7 +15969,7 @@ static SCGetAllPokerHistoryRsp* defaultSCGetAllPokerHistoryRspInstance = nil;
 }
 - (void) writeDescriptionTo:(NSMutableString*) output withIndent:(NSString*) indent {
   if (self.hasEErrCode) {
-    [output appendFormat:@"%@%@: %@\n", indent, @"eErrCode", NSStringFromERROR_CODE_TYPE(self.eErrCode)];
+    [output appendFormat:@"%@%@: %d\n", indent, @"eErrCode", self.eErrCode];
   }
   [self.vPokerHistoryInfosArray enumerateObjectsUsingBlock:^(PokerHistoryInfo *element, NSUInteger idx, BOOL *stop) {
     [output appendFormat:@"%@%@ {\n", indent, @"vPokerHistoryInfos"];
@@ -16807,22 +15984,6 @@ static SCGetAllPokerHistoryRsp* defaultSCGetAllPokerHistoryRspInstance = nil;
     [output appendFormat:@"%@}\n", indent];
   }];
   [self.unknownFields writeDescriptionTo:output withIndent:indent];
-}
-- (void) storeInDictionary:(NSMutableDictionary *)dictionary {
-  if (self.hasEErrCode) {
-    [dictionary setObject: @(self.eErrCode) forKey: @"eErrCode"];
-  }
-  for (PokerHistoryInfo* element in self.vPokerHistoryInfosArray) {
-    NSMutableDictionary *elementDictionary = [NSMutableDictionary dictionary];
-    [element storeInDictionary:elementDictionary];
-    [dictionary setObject:[NSDictionary dictionaryWithDictionary:elementDictionary] forKey:@"vPokerHistoryInfos"];
-  }
-  for (BravoPokerHistoryInfo* element in self.vBravoPokerHistoryInfosArray) {
-    NSMutableDictionary *elementDictionary = [NSMutableDictionary dictionary];
-    [element storeInDictionary:elementDictionary];
-    [dictionary setObject:[NSDictionary dictionaryWithDictionary:elementDictionary] forKey:@"vBravoPokerHistoryInfos"];
-  }
-  [self.unknownFields storeInDictionary:dictionary];
 }
 - (BOOL) isEqual:(id)other {
   if (other == self) {
@@ -16856,26 +16017,26 @@ static SCGetAllPokerHistoryRsp* defaultSCGetAllPokerHistoryRspInstance = nil;
 @end
 
 @interface SCGetAllPokerHistoryRspBuilder()
-@property (strong) SCGetAllPokerHistoryRsp* resultScgetAllPokerHistoryRsp;
+@property (strong) SCGetAllPokerHistoryRsp* result;
 @end
 
 @implementation SCGetAllPokerHistoryRspBuilder
-@synthesize resultScgetAllPokerHistoryRsp;
-- (instancetype) init {
+@synthesize result;
+- (id) init {
   if ((self = [super init])) {
-    self.resultScgetAllPokerHistoryRsp = [[SCGetAllPokerHistoryRsp alloc] init];
+    self.result = [[SCGetAllPokerHistoryRsp alloc] init];
   }
   return self;
 }
 - (PBGeneratedMessage*) internalGetResult {
-  return resultScgetAllPokerHistoryRsp;
+  return result;
 }
 - (SCGetAllPokerHistoryRspBuilder*) clear {
-  self.resultScgetAllPokerHistoryRsp = [[SCGetAllPokerHistoryRsp alloc] init];
+  self.result = [[SCGetAllPokerHistoryRsp alloc] init];
   return self;
 }
 - (SCGetAllPokerHistoryRspBuilder*) clone {
-  return [SCGetAllPokerHistoryRsp builderWithPrototype:resultScgetAllPokerHistoryRsp];
+  return [SCGetAllPokerHistoryRsp builderWithPrototype:result];
 }
 - (SCGetAllPokerHistoryRsp*) defaultInstance {
   return [SCGetAllPokerHistoryRsp defaultInstance];
@@ -16885,8 +16046,8 @@ static SCGetAllPokerHistoryRsp* defaultSCGetAllPokerHistoryRspInstance = nil;
   return [self buildPartial];
 }
 - (SCGetAllPokerHistoryRsp*) buildPartial {
-  SCGetAllPokerHistoryRsp* returnMe = resultScgetAllPokerHistoryRsp;
-  self.resultScgetAllPokerHistoryRsp = nil;
+  SCGetAllPokerHistoryRsp* returnMe = result;
+  self.result = nil;
   return returnMe;
 }
 - (SCGetAllPokerHistoryRspBuilder*) mergeFrom:(SCGetAllPokerHistoryRsp*) other {
@@ -16897,17 +16058,17 @@ static SCGetAllPokerHistoryRsp* defaultSCGetAllPokerHistoryRspInstance = nil;
     [self setEErrCode:other.eErrCode];
   }
   if (other.vPokerHistoryInfosArray.count > 0) {
-    if (resultScgetAllPokerHistoryRsp.vPokerHistoryInfosArray == nil) {
-      resultScgetAllPokerHistoryRsp.vPokerHistoryInfosArray = [[NSMutableArray alloc] initWithArray:other.vPokerHistoryInfosArray];
+    if (result.vPokerHistoryInfosArray == nil) {
+      result.vPokerHistoryInfosArray = [[NSMutableArray alloc] initWithArray:other.vPokerHistoryInfosArray];
     } else {
-      [resultScgetAllPokerHistoryRsp.vPokerHistoryInfosArray addObjectsFromArray:other.vPokerHistoryInfosArray];
+      [result.vPokerHistoryInfosArray addObjectsFromArray:other.vPokerHistoryInfosArray];
     }
   }
   if (other.vBravoPokerHistoryInfosArray.count > 0) {
-    if (resultScgetAllPokerHistoryRsp.vBravoPokerHistoryInfosArray == nil) {
-      resultScgetAllPokerHistoryRsp.vBravoPokerHistoryInfosArray = [[NSMutableArray alloc] initWithArray:other.vBravoPokerHistoryInfosArray];
+    if (result.vBravoPokerHistoryInfosArray == nil) {
+      result.vBravoPokerHistoryInfosArray = [[NSMutableArray alloc] initWithArray:other.vBravoPokerHistoryInfosArray];
     } else {
-      [resultScgetAllPokerHistoryRsp.vBravoPokerHistoryInfosArray addObjectsFromArray:other.vBravoPokerHistoryInfosArray];
+      [result.vBravoPokerHistoryInfosArray addObjectsFromArray:other.vBravoPokerHistoryInfosArray];
     }
   }
   [self mergeUnknownFields:other.unknownFields];
@@ -16956,61 +16117,61 @@ static SCGetAllPokerHistoryRsp* defaultSCGetAllPokerHistoryRspInstance = nil;
   }
 }
 - (BOOL) hasEErrCode {
-  return resultScgetAllPokerHistoryRsp.hasEErrCode;
+  return result.hasEErrCode;
 }
 - (ERROR_CODE_TYPE) eErrCode {
-  return resultScgetAllPokerHistoryRsp.eErrCode;
+  return result.eErrCode;
 }
 - (SCGetAllPokerHistoryRspBuilder*) setEErrCode:(ERROR_CODE_TYPE) value {
-  resultScgetAllPokerHistoryRsp.hasEErrCode = YES;
-  resultScgetAllPokerHistoryRsp.eErrCode = value;
+  result.hasEErrCode = YES;
+  result.eErrCode = value;
   return self;
 }
 - (SCGetAllPokerHistoryRspBuilder*) clearEErrCode {
-  resultScgetAllPokerHistoryRsp.hasEErrCode = NO;
-  resultScgetAllPokerHistoryRsp.eErrCode = ERROR_CODE_TYPEErrorCodeTypeSuccess;
+  result.hasEErrCode = NO;
+  result.eErrCode = ERROR_CODE_TYPEErrorCodeTypeSuccess;
   return self;
 }
-- (NSMutableArray<PokerHistoryInfo*> *)vPokerHistoryInfos {
-  return resultScgetAllPokerHistoryRsp.vPokerHistoryInfosArray;
+- (NSMutableArray *)vPokerHistoryInfos {
+  return result.vPokerHistoryInfosArray;
 }
 - (PokerHistoryInfo*)vPokerHistoryInfosAtIndex:(NSUInteger)index {
-  return [resultScgetAllPokerHistoryRsp vPokerHistoryInfosAtIndex:index];
+  return [result vPokerHistoryInfosAtIndex:index];
 }
 - (SCGetAllPokerHistoryRspBuilder *)addVPokerHistoryInfos:(PokerHistoryInfo*)value {
-  if (resultScgetAllPokerHistoryRsp.vPokerHistoryInfosArray == nil) {
-    resultScgetAllPokerHistoryRsp.vPokerHistoryInfosArray = [[NSMutableArray alloc]init];
+  if (result.vPokerHistoryInfosArray == nil) {
+    result.vPokerHistoryInfosArray = [[NSMutableArray alloc]init];
   }
-  [resultScgetAllPokerHistoryRsp.vPokerHistoryInfosArray addObject:value];
+  [result.vPokerHistoryInfosArray addObject:value];
   return self;
 }
-- (SCGetAllPokerHistoryRspBuilder *)setVPokerHistoryInfosArray:(NSArray<PokerHistoryInfo*> *)array {
-  resultScgetAllPokerHistoryRsp.vPokerHistoryInfosArray = [[NSMutableArray alloc]initWithArray:array];
+- (SCGetAllPokerHistoryRspBuilder *)setVPokerHistoryInfosArray:(NSArray *)array {
+  result.vPokerHistoryInfosArray = [[NSMutableArray alloc]initWithArray:array];
   return self;
 }
 - (SCGetAllPokerHistoryRspBuilder *)clearVPokerHistoryInfos {
-  resultScgetAllPokerHistoryRsp.vPokerHistoryInfosArray = nil;
+  result.vPokerHistoryInfosArray = nil;
   return self;
 }
-- (NSMutableArray<BravoPokerHistoryInfo*> *)vBravoPokerHistoryInfos {
-  return resultScgetAllPokerHistoryRsp.vBravoPokerHistoryInfosArray;
+- (NSMutableArray *)vBravoPokerHistoryInfos {
+  return result.vBravoPokerHistoryInfosArray;
 }
 - (BravoPokerHistoryInfo*)vBravoPokerHistoryInfosAtIndex:(NSUInteger)index {
-  return [resultScgetAllPokerHistoryRsp vBravoPokerHistoryInfosAtIndex:index];
+  return [result vBravoPokerHistoryInfosAtIndex:index];
 }
 - (SCGetAllPokerHistoryRspBuilder *)addVBravoPokerHistoryInfos:(BravoPokerHistoryInfo*)value {
-  if (resultScgetAllPokerHistoryRsp.vBravoPokerHistoryInfosArray == nil) {
-    resultScgetAllPokerHistoryRsp.vBravoPokerHistoryInfosArray = [[NSMutableArray alloc]init];
+  if (result.vBravoPokerHistoryInfosArray == nil) {
+    result.vBravoPokerHistoryInfosArray = [[NSMutableArray alloc]init];
   }
-  [resultScgetAllPokerHistoryRsp.vBravoPokerHistoryInfosArray addObject:value];
+  [result.vBravoPokerHistoryInfosArray addObject:value];
   return self;
 }
-- (SCGetAllPokerHistoryRspBuilder *)setVBravoPokerHistoryInfosArray:(NSArray<BravoPokerHistoryInfo*> *)array {
-  resultScgetAllPokerHistoryRsp.vBravoPokerHistoryInfosArray = [[NSMutableArray alloc]initWithArray:array];
+- (SCGetAllPokerHistoryRspBuilder *)setVBravoPokerHistoryInfosArray:(NSArray *)array {
+  result.vBravoPokerHistoryInfosArray = [[NSMutableArray alloc]initWithArray:array];
   return self;
 }
 - (SCGetAllPokerHistoryRspBuilder *)clearVBravoPokerHistoryInfos {
-  resultScgetAllPokerHistoryRsp.vBravoPokerHistoryInfosArray = nil;
+  result.vBravoPokerHistoryInfosArray = nil;
   return self;
 }
 @end
@@ -17032,67 +16193,67 @@ static SCGetAllPokerHistoryRsp* defaultSCGetAllPokerHistoryRspInstance = nil;
 - (BOOL) hasLSystemMsgId {
   return !!hasLSystemMsgId_;
 }
-- (void) setHasLSystemMsgId:(BOOL) _value_ {
-  hasLSystemMsgId_ = !!_value_;
+- (void) setHasLSystemMsgId:(BOOL) value_ {
+  hasLSystemMsgId_ = !!value_;
 }
 @synthesize lSystemMsgId;
 - (BOOL) hasESystemMessageType {
   return !!hasESystemMessageType_;
 }
-- (void) setHasESystemMessageType:(BOOL) _value_ {
-  hasESystemMessageType_ = !!_value_;
+- (void) setHasESystemMessageType:(BOOL) value_ {
+  hasESystemMessageType_ = !!value_;
 }
 @synthesize eSystemMessageType;
 - (BOOL) hasSSystemMsgTitle {
   return !!hasSSystemMsgTitle_;
 }
-- (void) setHasSSystemMsgTitle:(BOOL) _value_ {
-  hasSSystemMsgTitle_ = !!_value_;
+- (void) setHasSSystemMsgTitle:(BOOL) value_ {
+  hasSSystemMsgTitle_ = !!value_;
 }
 @synthesize sSystemMsgTitle;
 - (BOOL) hasSSystemMsgSummary {
   return !!hasSSystemMsgSummary_;
 }
-- (void) setHasSSystemMsgSummary:(BOOL) _value_ {
-  hasSSystemMsgSummary_ = !!_value_;
+- (void) setHasSSystemMsgSummary:(BOOL) value_ {
+  hasSSystemMsgSummary_ = !!value_;
 }
 @synthesize sSystemMsgSummary;
 - (BOOL) hasESystemMessageContentType {
   return !!hasESystemMessageContentType_;
 }
-- (void) setHasESystemMessageContentType:(BOOL) _value_ {
-  hasESystemMessageContentType_ = !!_value_;
+- (void) setHasESystemMessageContentType:(BOOL) value_ {
+  hasESystemMessageContentType_ = !!value_;
 }
 @synthesize eSystemMessageContentType;
 - (BOOL) hasSSystemMsgUrl {
   return !!hasSSystemMsgUrl_;
 }
-- (void) setHasSSystemMsgUrl:(BOOL) _value_ {
-  hasSSystemMsgUrl_ = !!_value_;
+- (void) setHasSSystemMsgUrl:(BOOL) value_ {
+  hasSSystemMsgUrl_ = !!value_;
 }
 @synthesize sSystemMsgUrl;
 - (BOOL) hasSSystemMsgImgUrl {
   return !!hasSSystemMsgImgUrl_;
 }
-- (void) setHasSSystemMsgImgUrl:(BOOL) _value_ {
-  hasSSystemMsgImgUrl_ = !!_value_;
+- (void) setHasSSystemMsgImgUrl:(BOOL) value_ {
+  hasSSystemMsgImgUrl_ = !!value_;
 }
 @synthesize sSystemMsgImgUrl;
 - (BOOL) hasLSystemSendTime {
   return !!hasLSystemSendTime_;
 }
-- (void) setHasLSystemSendTime:(BOOL) _value_ {
-  hasLSystemSendTime_ = !!_value_;
+- (void) setHasLSystemSendTime:(BOOL) value_ {
+  hasLSystemSendTime_ = !!value_;
 }
 @synthesize lSystemSendTime;
 - (BOOL) hasLMttgameRoomId {
   return !!hasLMttgameRoomId_;
 }
-- (void) setHasLMttgameRoomId:(BOOL) _value_ {
-  hasLMttgameRoomId_ = !!_value_;
+- (void) setHasLMttgameRoomId:(BOOL) value_ {
+  hasLMttgameRoomId_ = !!value_;
 }
 @synthesize lMttgameRoomId;
-- (instancetype) init {
+- (id) init {
   if ((self = [super init])) {
     self.lSystemMsgId = 0L;
     self.eSystemMessageType = NEW_SYSTEM_MESSAGE_TYPESystemMessageSystemNotify;
@@ -17112,10 +16273,10 @@ static SystemMsgBaseInfo* defaultSystemMsgBaseInfoInstance = nil;
     defaultSystemMsgBaseInfoInstance = [[SystemMsgBaseInfo alloc] init];
   }
 }
-+ (instancetype) defaultInstance {
++ (SystemMsgBaseInfo*) defaultInstance {
   return defaultSystemMsgBaseInfoInstance;
 }
-- (instancetype) defaultInstance {
+- (SystemMsgBaseInfo*) defaultInstance {
   return defaultSystemMsgBaseInfoInstance;
 }
 - (BOOL) isInitialized {
@@ -17239,7 +16400,7 @@ static SystemMsgBaseInfo* defaultSystemMsgBaseInfoInstance = nil;
     [output appendFormat:@"%@%@: %@\n", indent, @"lSystemMsgId", [NSNumber numberWithLongLong:self.lSystemMsgId]];
   }
   if (self.hasESystemMessageType) {
-    [output appendFormat:@"%@%@: %@\n", indent, @"eSystemMessageType", NSStringFromNEW_SYSTEM_MESSAGE_TYPE(self.eSystemMessageType)];
+    [output appendFormat:@"%@%@: %d\n", indent, @"eSystemMessageType", self.eSystemMessageType];
   }
   if (self.hasSSystemMsgTitle) {
     [output appendFormat:@"%@%@: %@\n", indent, @"sSystemMsgTitle", self.sSystemMsgTitle];
@@ -17248,7 +16409,7 @@ static SystemMsgBaseInfo* defaultSystemMsgBaseInfoInstance = nil;
     [output appendFormat:@"%@%@: %@\n", indent, @"sSystemMsgSummary", self.sSystemMsgSummary];
   }
   if (self.hasESystemMessageContentType) {
-    [output appendFormat:@"%@%@: %@\n", indent, @"eSystemMessageContentType", NSStringFromSYSTEM_MESSAGE_CONTENT_TYPE(self.eSystemMessageContentType)];
+    [output appendFormat:@"%@%@: %d\n", indent, @"eSystemMessageContentType", self.eSystemMessageContentType];
   }
   if (self.hasSSystemMsgUrl) {
     [output appendFormat:@"%@%@: %@\n", indent, @"sSystemMsgUrl", self.sSystemMsgUrl];
@@ -17263,36 +16424,6 @@ static SystemMsgBaseInfo* defaultSystemMsgBaseInfoInstance = nil;
     [output appendFormat:@"%@%@: %@\n", indent, @"lMttgameRoomId", [NSNumber numberWithLongLong:self.lMttgameRoomId]];
   }
   [self.unknownFields writeDescriptionTo:output withIndent:indent];
-}
-- (void) storeInDictionary:(NSMutableDictionary *)dictionary {
-  if (self.hasLSystemMsgId) {
-    [dictionary setObject: [NSNumber numberWithLongLong:self.lSystemMsgId] forKey: @"lSystemMsgId"];
-  }
-  if (self.hasESystemMessageType) {
-    [dictionary setObject: @(self.eSystemMessageType) forKey: @"eSystemMessageType"];
-  }
-  if (self.hasSSystemMsgTitle) {
-    [dictionary setObject: self.sSystemMsgTitle forKey: @"sSystemMsgTitle"];
-  }
-  if (self.hasSSystemMsgSummary) {
-    [dictionary setObject: self.sSystemMsgSummary forKey: @"sSystemMsgSummary"];
-  }
-  if (self.hasESystemMessageContentType) {
-    [dictionary setObject: @(self.eSystemMessageContentType) forKey: @"eSystemMessageContentType"];
-  }
-  if (self.hasSSystemMsgUrl) {
-    [dictionary setObject: self.sSystemMsgUrl forKey: @"sSystemMsgUrl"];
-  }
-  if (self.hasSSystemMsgImgUrl) {
-    [dictionary setObject: self.sSystemMsgImgUrl forKey: @"sSystemMsgImgUrl"];
-  }
-  if (self.hasLSystemSendTime) {
-    [dictionary setObject: [NSNumber numberWithLongLong:self.lSystemSendTime] forKey: @"lSystemSendTime"];
-  }
-  if (self.hasLMttgameRoomId) {
-    [dictionary setObject: [NSNumber numberWithLongLong:self.lMttgameRoomId] forKey: @"lMttgameRoomId"];
-  }
-  [self.unknownFields storeInDictionary:dictionary];
 }
 - (BOOL) isEqual:(id)other {
   if (other == self) {
@@ -17358,26 +16489,26 @@ static SystemMsgBaseInfo* defaultSystemMsgBaseInfoInstance = nil;
 @end
 
 @interface SystemMsgBaseInfoBuilder()
-@property (strong) SystemMsgBaseInfo* resultSystemMsgBaseInfo;
+@property (strong) SystemMsgBaseInfo* result;
 @end
 
 @implementation SystemMsgBaseInfoBuilder
-@synthesize resultSystemMsgBaseInfo;
-- (instancetype) init {
+@synthesize result;
+- (id) init {
   if ((self = [super init])) {
-    self.resultSystemMsgBaseInfo = [[SystemMsgBaseInfo alloc] init];
+    self.result = [[SystemMsgBaseInfo alloc] init];
   }
   return self;
 }
 - (PBGeneratedMessage*) internalGetResult {
-  return resultSystemMsgBaseInfo;
+  return result;
 }
 - (SystemMsgBaseInfoBuilder*) clear {
-  self.resultSystemMsgBaseInfo = [[SystemMsgBaseInfo alloc] init];
+  self.result = [[SystemMsgBaseInfo alloc] init];
   return self;
 }
 - (SystemMsgBaseInfoBuilder*) clone {
-  return [SystemMsgBaseInfo builderWithPrototype:resultSystemMsgBaseInfo];
+  return [SystemMsgBaseInfo builderWithPrototype:result];
 }
 - (SystemMsgBaseInfo*) defaultInstance {
   return [SystemMsgBaseInfo defaultInstance];
@@ -17387,8 +16518,8 @@ static SystemMsgBaseInfo* defaultSystemMsgBaseInfoInstance = nil;
   return [self buildPartial];
 }
 - (SystemMsgBaseInfo*) buildPartial {
-  SystemMsgBaseInfo* returnMe = resultSystemMsgBaseInfo;
-  self.resultSystemMsgBaseInfo = nil;
+  SystemMsgBaseInfo* returnMe = result;
+  self.result = nil;
   return returnMe;
 }
 - (SystemMsgBaseInfoBuilder*) mergeFrom:(SystemMsgBaseInfo*) other {
@@ -17493,147 +16624,147 @@ static SystemMsgBaseInfo* defaultSystemMsgBaseInfoInstance = nil;
   }
 }
 - (BOOL) hasLSystemMsgId {
-  return resultSystemMsgBaseInfo.hasLSystemMsgId;
+  return result.hasLSystemMsgId;
 }
 - (SInt64) lSystemMsgId {
-  return resultSystemMsgBaseInfo.lSystemMsgId;
+  return result.lSystemMsgId;
 }
 - (SystemMsgBaseInfoBuilder*) setLSystemMsgId:(SInt64) value {
-  resultSystemMsgBaseInfo.hasLSystemMsgId = YES;
-  resultSystemMsgBaseInfo.lSystemMsgId = value;
+  result.hasLSystemMsgId = YES;
+  result.lSystemMsgId = value;
   return self;
 }
 - (SystemMsgBaseInfoBuilder*) clearLSystemMsgId {
-  resultSystemMsgBaseInfo.hasLSystemMsgId = NO;
-  resultSystemMsgBaseInfo.lSystemMsgId = 0L;
+  result.hasLSystemMsgId = NO;
+  result.lSystemMsgId = 0L;
   return self;
 }
 - (BOOL) hasESystemMessageType {
-  return resultSystemMsgBaseInfo.hasESystemMessageType;
+  return result.hasESystemMessageType;
 }
 - (NEW_SYSTEM_MESSAGE_TYPE) eSystemMessageType {
-  return resultSystemMsgBaseInfo.eSystemMessageType;
+  return result.eSystemMessageType;
 }
 - (SystemMsgBaseInfoBuilder*) setESystemMessageType:(NEW_SYSTEM_MESSAGE_TYPE) value {
-  resultSystemMsgBaseInfo.hasESystemMessageType = YES;
-  resultSystemMsgBaseInfo.eSystemMessageType = value;
+  result.hasESystemMessageType = YES;
+  result.eSystemMessageType = value;
   return self;
 }
 - (SystemMsgBaseInfoBuilder*) clearESystemMessageType {
-  resultSystemMsgBaseInfo.hasESystemMessageType = NO;
-  resultSystemMsgBaseInfo.eSystemMessageType = NEW_SYSTEM_MESSAGE_TYPESystemMessageSystemNotify;
+  result.hasESystemMessageType = NO;
+  result.eSystemMessageType = NEW_SYSTEM_MESSAGE_TYPESystemMessageSystemNotify;
   return self;
 }
 - (BOOL) hasSSystemMsgTitle {
-  return resultSystemMsgBaseInfo.hasSSystemMsgTitle;
+  return result.hasSSystemMsgTitle;
 }
 - (NSString*) sSystemMsgTitle {
-  return resultSystemMsgBaseInfo.sSystemMsgTitle;
+  return result.sSystemMsgTitle;
 }
 - (SystemMsgBaseInfoBuilder*) setSSystemMsgTitle:(NSString*) value {
-  resultSystemMsgBaseInfo.hasSSystemMsgTitle = YES;
-  resultSystemMsgBaseInfo.sSystemMsgTitle = value;
+  result.hasSSystemMsgTitle = YES;
+  result.sSystemMsgTitle = value;
   return self;
 }
 - (SystemMsgBaseInfoBuilder*) clearSSystemMsgTitle {
-  resultSystemMsgBaseInfo.hasSSystemMsgTitle = NO;
-  resultSystemMsgBaseInfo.sSystemMsgTitle = @"";
+  result.hasSSystemMsgTitle = NO;
+  result.sSystemMsgTitle = @"";
   return self;
 }
 - (BOOL) hasSSystemMsgSummary {
-  return resultSystemMsgBaseInfo.hasSSystemMsgSummary;
+  return result.hasSSystemMsgSummary;
 }
 - (NSString*) sSystemMsgSummary {
-  return resultSystemMsgBaseInfo.sSystemMsgSummary;
+  return result.sSystemMsgSummary;
 }
 - (SystemMsgBaseInfoBuilder*) setSSystemMsgSummary:(NSString*) value {
-  resultSystemMsgBaseInfo.hasSSystemMsgSummary = YES;
-  resultSystemMsgBaseInfo.sSystemMsgSummary = value;
+  result.hasSSystemMsgSummary = YES;
+  result.sSystemMsgSummary = value;
   return self;
 }
 - (SystemMsgBaseInfoBuilder*) clearSSystemMsgSummary {
-  resultSystemMsgBaseInfo.hasSSystemMsgSummary = NO;
-  resultSystemMsgBaseInfo.sSystemMsgSummary = @"";
+  result.hasSSystemMsgSummary = NO;
+  result.sSystemMsgSummary = @"";
   return self;
 }
 - (BOOL) hasESystemMessageContentType {
-  return resultSystemMsgBaseInfo.hasESystemMessageContentType;
+  return result.hasESystemMessageContentType;
 }
 - (SYSTEM_MESSAGE_CONTENT_TYPE) eSystemMessageContentType {
-  return resultSystemMsgBaseInfo.eSystemMessageContentType;
+  return result.eSystemMessageContentType;
 }
 - (SystemMsgBaseInfoBuilder*) setESystemMessageContentType:(SYSTEM_MESSAGE_CONTENT_TYPE) value {
-  resultSystemMsgBaseInfo.hasESystemMessageContentType = YES;
-  resultSystemMsgBaseInfo.eSystemMessageContentType = value;
+  result.hasESystemMessageContentType = YES;
+  result.eSystemMessageContentType = value;
   return self;
 }
 - (SystemMsgBaseInfoBuilder*) clearESystemMessageContentType {
-  resultSystemMsgBaseInfo.hasESystemMessageContentType = NO;
-  resultSystemMsgBaseInfo.eSystemMessageContentType = SYSTEM_MESSAGE_CONTENT_TYPESystemMessageContentNotice;
+  result.hasESystemMessageContentType = NO;
+  result.eSystemMessageContentType = SYSTEM_MESSAGE_CONTENT_TYPESystemMessageContentNotice;
   return self;
 }
 - (BOOL) hasSSystemMsgUrl {
-  return resultSystemMsgBaseInfo.hasSSystemMsgUrl;
+  return result.hasSSystemMsgUrl;
 }
 - (NSString*) sSystemMsgUrl {
-  return resultSystemMsgBaseInfo.sSystemMsgUrl;
+  return result.sSystemMsgUrl;
 }
 - (SystemMsgBaseInfoBuilder*) setSSystemMsgUrl:(NSString*) value {
-  resultSystemMsgBaseInfo.hasSSystemMsgUrl = YES;
-  resultSystemMsgBaseInfo.sSystemMsgUrl = value;
+  result.hasSSystemMsgUrl = YES;
+  result.sSystemMsgUrl = value;
   return self;
 }
 - (SystemMsgBaseInfoBuilder*) clearSSystemMsgUrl {
-  resultSystemMsgBaseInfo.hasSSystemMsgUrl = NO;
-  resultSystemMsgBaseInfo.sSystemMsgUrl = @"";
+  result.hasSSystemMsgUrl = NO;
+  result.sSystemMsgUrl = @"";
   return self;
 }
 - (BOOL) hasSSystemMsgImgUrl {
-  return resultSystemMsgBaseInfo.hasSSystemMsgImgUrl;
+  return result.hasSSystemMsgImgUrl;
 }
 - (NSString*) sSystemMsgImgUrl {
-  return resultSystemMsgBaseInfo.sSystemMsgImgUrl;
+  return result.sSystemMsgImgUrl;
 }
 - (SystemMsgBaseInfoBuilder*) setSSystemMsgImgUrl:(NSString*) value {
-  resultSystemMsgBaseInfo.hasSSystemMsgImgUrl = YES;
-  resultSystemMsgBaseInfo.sSystemMsgImgUrl = value;
+  result.hasSSystemMsgImgUrl = YES;
+  result.sSystemMsgImgUrl = value;
   return self;
 }
 - (SystemMsgBaseInfoBuilder*) clearSSystemMsgImgUrl {
-  resultSystemMsgBaseInfo.hasSSystemMsgImgUrl = NO;
-  resultSystemMsgBaseInfo.sSystemMsgImgUrl = @"";
+  result.hasSSystemMsgImgUrl = NO;
+  result.sSystemMsgImgUrl = @"";
   return self;
 }
 - (BOOL) hasLSystemSendTime {
-  return resultSystemMsgBaseInfo.hasLSystemSendTime;
+  return result.hasLSystemSendTime;
 }
 - (SInt64) lSystemSendTime {
-  return resultSystemMsgBaseInfo.lSystemSendTime;
+  return result.lSystemSendTime;
 }
 - (SystemMsgBaseInfoBuilder*) setLSystemSendTime:(SInt64) value {
-  resultSystemMsgBaseInfo.hasLSystemSendTime = YES;
-  resultSystemMsgBaseInfo.lSystemSendTime = value;
+  result.hasLSystemSendTime = YES;
+  result.lSystemSendTime = value;
   return self;
 }
 - (SystemMsgBaseInfoBuilder*) clearLSystemSendTime {
-  resultSystemMsgBaseInfo.hasLSystemSendTime = NO;
-  resultSystemMsgBaseInfo.lSystemSendTime = 0L;
+  result.hasLSystemSendTime = NO;
+  result.lSystemSendTime = 0L;
   return self;
 }
 - (BOOL) hasLMttgameRoomId {
-  return resultSystemMsgBaseInfo.hasLMttgameRoomId;
+  return result.hasLMttgameRoomId;
 }
 - (SInt64) lMttgameRoomId {
-  return resultSystemMsgBaseInfo.lMttgameRoomId;
+  return result.lMttgameRoomId;
 }
 - (SystemMsgBaseInfoBuilder*) setLMttgameRoomId:(SInt64) value {
-  resultSystemMsgBaseInfo.hasLMttgameRoomId = YES;
-  resultSystemMsgBaseInfo.lMttgameRoomId = value;
+  result.hasLMttgameRoomId = YES;
+  result.lMttgameRoomId = value;
   return self;
 }
 - (SystemMsgBaseInfoBuilder*) clearLMttgameRoomId {
-  resultSystemMsgBaseInfo.hasLMttgameRoomId = NO;
-  resultSystemMsgBaseInfo.lMttgameRoomId = 0L;
+  result.hasLMttgameRoomId = NO;
+  result.lMttgameRoomId = 0L;
   return self;
 }
 @end
@@ -17651,39 +16782,39 @@ static SystemMsgBaseInfo* defaultSystemMsgBaseInfoInstance = nil;
 - (BOOL) hasStSystemMsgBaseInfo {
   return !!hasStSystemMsgBaseInfo_;
 }
-- (void) setHasStSystemMsgBaseInfo:(BOOL) _value_ {
-  hasStSystemMsgBaseInfo_ = !!_value_;
+- (void) setHasStSystemMsgBaseInfo:(BOOL) value_ {
+  hasStSystemMsgBaseInfo_ = !!value_;
 }
 @synthesize stSystemMsgBaseInfo;
 - (BOOL) hasSSystemMsgDetail {
   return !!hasSSystemMsgDetail_;
 }
-- (void) setHasSSystemMsgDetail:(BOOL) _value_ {
-  hasSSystemMsgDetail_ = !!_value_;
+- (void) setHasSSystemMsgDetail:(BOOL) value_ {
+  hasSSystemMsgDetail_ = !!value_;
 }
 @synthesize sSystemMsgDetail;
 - (BOOL) hasSSystemMsgDetailImgUrl {
   return !!hasSSystemMsgDetailImgUrl_;
 }
-- (void) setHasSSystemMsgDetailImgUrl:(BOOL) _value_ {
-  hasSSystemMsgDetailImgUrl_ = !!_value_;
+- (void) setHasSSystemMsgDetailImgUrl:(BOOL) value_ {
+  hasSSystemMsgDetailImgUrl_ = !!value_;
 }
 @synthesize sSystemMsgDetailImgUrl;
 - (BOOL) hasBGet {
   return !!hasBGet_;
 }
-- (void) setHasBGet:(BOOL) _value_ {
-  hasBGet_ = !!_value_;
+- (void) setHasBGet:(BOOL) value_ {
+  hasBGet_ = !!value_;
 }
 @synthesize bGet;
 - (BOOL) hasESystemMessageEntryType {
   return !!hasESystemMessageEntryType_;
 }
-- (void) setHasESystemMessageEntryType:(BOOL) _value_ {
-  hasESystemMessageEntryType_ = !!_value_;
+- (void) setHasESystemMessageEntryType:(BOOL) value_ {
+  hasESystemMessageEntryType_ = !!value_;
 }
 @synthesize eSystemMessageEntryType;
-- (instancetype) init {
+- (id) init {
   if ((self = [super init])) {
     self.stSystemMsgBaseInfo = [SystemMsgBaseInfo defaultInstance];
     self.sSystemMsgDetail = @"";
@@ -17699,10 +16830,10 @@ static SystemMsgInfo* defaultSystemMsgInfoInstance = nil;
     defaultSystemMsgInfoInstance = [[SystemMsgInfo alloc] init];
   }
 }
-+ (instancetype) defaultInstance {
++ (SystemMsgInfo*) defaultInstance {
   return defaultSystemMsgInfoInstance;
 }
-- (instancetype) defaultInstance {
+- (SystemMsgInfo*) defaultInstance {
   return defaultSystemMsgInfoInstance;
 }
 - (BOOL) isInitialized {
@@ -17805,29 +16936,9 @@ static SystemMsgInfo* defaultSystemMsgInfoInstance = nil;
     [output appendFormat:@"%@%@: %@\n", indent, @"bGet", [NSNumber numberWithInteger:self.bGet]];
   }
   if (self.hasESystemMessageEntryType) {
-    [output appendFormat:@"%@%@: %@\n", indent, @"eSystemMessageEntryType", NSStringFromSYSTEM_MESSAGE_ENTRY_TYPE(self.eSystemMessageEntryType)];
+    [output appendFormat:@"%@%@: %d\n", indent, @"eSystemMessageEntryType", self.eSystemMessageEntryType];
   }
   [self.unknownFields writeDescriptionTo:output withIndent:indent];
-}
-- (void) storeInDictionary:(NSMutableDictionary *)dictionary {
-  if (self.hasStSystemMsgBaseInfo) {
-   NSMutableDictionary *messageDictionary = [NSMutableDictionary dictionary]; 
-   [self.stSystemMsgBaseInfo storeInDictionary:messageDictionary];
-   [dictionary setObject:[NSDictionary dictionaryWithDictionary:messageDictionary] forKey:@"stSystemMsgBaseInfo"];
-  }
-  if (self.hasSSystemMsgDetail) {
-    [dictionary setObject: self.sSystemMsgDetail forKey: @"sSystemMsgDetail"];
-  }
-  if (self.hasSSystemMsgDetailImgUrl) {
-    [dictionary setObject: self.sSystemMsgDetailImgUrl forKey: @"sSystemMsgDetailImgUrl"];
-  }
-  if (self.hasBGet) {
-    [dictionary setObject: [NSNumber numberWithInteger:self.bGet] forKey: @"bGet"];
-  }
-  if (self.hasESystemMessageEntryType) {
-    [dictionary setObject: @(self.eSystemMessageEntryType) forKey: @"eSystemMessageEntryType"];
-  }
-  [self.unknownFields storeInDictionary:dictionary];
 }
 - (BOOL) isEqual:(id)other {
   if (other == self) {
@@ -17873,26 +16984,26 @@ static SystemMsgInfo* defaultSystemMsgInfoInstance = nil;
 @end
 
 @interface SystemMsgInfoBuilder()
-@property (strong) SystemMsgInfo* resultSystemMsgInfo;
+@property (strong) SystemMsgInfo* result;
 @end
 
 @implementation SystemMsgInfoBuilder
-@synthesize resultSystemMsgInfo;
-- (instancetype) init {
+@synthesize result;
+- (id) init {
   if ((self = [super init])) {
-    self.resultSystemMsgInfo = [[SystemMsgInfo alloc] init];
+    self.result = [[SystemMsgInfo alloc] init];
   }
   return self;
 }
 - (PBGeneratedMessage*) internalGetResult {
-  return resultSystemMsgInfo;
+  return result;
 }
 - (SystemMsgInfoBuilder*) clear {
-  self.resultSystemMsgInfo = [[SystemMsgInfo alloc] init];
+  self.result = [[SystemMsgInfo alloc] init];
   return self;
 }
 - (SystemMsgInfoBuilder*) clone {
-  return [SystemMsgInfo builderWithPrototype:resultSystemMsgInfo];
+  return [SystemMsgInfo builderWithPrototype:result];
 }
 - (SystemMsgInfo*) defaultInstance {
   return [SystemMsgInfo defaultInstance];
@@ -17902,8 +17013,8 @@ static SystemMsgInfo* defaultSystemMsgInfoInstance = nil;
   return [self buildPartial];
 }
 - (SystemMsgInfo*) buildPartial {
-  SystemMsgInfo* returnMe = resultSystemMsgInfo;
-  self.resultSystemMsgInfo = nil;
+  SystemMsgInfo* returnMe = result;
+  self.result = nil;
   return returnMe;
 }
 - (SystemMsgInfoBuilder*) mergeFrom:(SystemMsgInfo*) other {
@@ -17980,97 +17091,97 @@ static SystemMsgInfo* defaultSystemMsgInfoInstance = nil;
   }
 }
 - (BOOL) hasStSystemMsgBaseInfo {
-  return resultSystemMsgInfo.hasStSystemMsgBaseInfo;
+  return result.hasStSystemMsgBaseInfo;
 }
 - (SystemMsgBaseInfo*) stSystemMsgBaseInfo {
-  return resultSystemMsgInfo.stSystemMsgBaseInfo;
+  return result.stSystemMsgBaseInfo;
 }
 - (SystemMsgInfoBuilder*) setStSystemMsgBaseInfo:(SystemMsgBaseInfo*) value {
-  resultSystemMsgInfo.hasStSystemMsgBaseInfo = YES;
-  resultSystemMsgInfo.stSystemMsgBaseInfo = value;
+  result.hasStSystemMsgBaseInfo = YES;
+  result.stSystemMsgBaseInfo = value;
   return self;
 }
 - (SystemMsgInfoBuilder*) setStSystemMsgBaseInfoBuilder:(SystemMsgBaseInfoBuilder*) builderForValue {
   return [self setStSystemMsgBaseInfo:[builderForValue build]];
 }
 - (SystemMsgInfoBuilder*) mergeStSystemMsgBaseInfo:(SystemMsgBaseInfo*) value {
-  if (resultSystemMsgInfo.hasStSystemMsgBaseInfo &&
-      resultSystemMsgInfo.stSystemMsgBaseInfo != [SystemMsgBaseInfo defaultInstance]) {
-    resultSystemMsgInfo.stSystemMsgBaseInfo =
-      [[[SystemMsgBaseInfo builderWithPrototype:resultSystemMsgInfo.stSystemMsgBaseInfo] mergeFrom:value] buildPartial];
+  if (result.hasStSystemMsgBaseInfo &&
+      result.stSystemMsgBaseInfo != [SystemMsgBaseInfo defaultInstance]) {
+    result.stSystemMsgBaseInfo =
+      [[[SystemMsgBaseInfo builderWithPrototype:result.stSystemMsgBaseInfo] mergeFrom:value] buildPartial];
   } else {
-    resultSystemMsgInfo.stSystemMsgBaseInfo = value;
+    result.stSystemMsgBaseInfo = value;
   }
-  resultSystemMsgInfo.hasStSystemMsgBaseInfo = YES;
+  result.hasStSystemMsgBaseInfo = YES;
   return self;
 }
 - (SystemMsgInfoBuilder*) clearStSystemMsgBaseInfo {
-  resultSystemMsgInfo.hasStSystemMsgBaseInfo = NO;
-  resultSystemMsgInfo.stSystemMsgBaseInfo = [SystemMsgBaseInfo defaultInstance];
+  result.hasStSystemMsgBaseInfo = NO;
+  result.stSystemMsgBaseInfo = [SystemMsgBaseInfo defaultInstance];
   return self;
 }
 - (BOOL) hasSSystemMsgDetail {
-  return resultSystemMsgInfo.hasSSystemMsgDetail;
+  return result.hasSSystemMsgDetail;
 }
 - (NSString*) sSystemMsgDetail {
-  return resultSystemMsgInfo.sSystemMsgDetail;
+  return result.sSystemMsgDetail;
 }
 - (SystemMsgInfoBuilder*) setSSystemMsgDetail:(NSString*) value {
-  resultSystemMsgInfo.hasSSystemMsgDetail = YES;
-  resultSystemMsgInfo.sSystemMsgDetail = value;
+  result.hasSSystemMsgDetail = YES;
+  result.sSystemMsgDetail = value;
   return self;
 }
 - (SystemMsgInfoBuilder*) clearSSystemMsgDetail {
-  resultSystemMsgInfo.hasSSystemMsgDetail = NO;
-  resultSystemMsgInfo.sSystemMsgDetail = @"";
+  result.hasSSystemMsgDetail = NO;
+  result.sSystemMsgDetail = @"";
   return self;
 }
 - (BOOL) hasSSystemMsgDetailImgUrl {
-  return resultSystemMsgInfo.hasSSystemMsgDetailImgUrl;
+  return result.hasSSystemMsgDetailImgUrl;
 }
 - (NSString*) sSystemMsgDetailImgUrl {
-  return resultSystemMsgInfo.sSystemMsgDetailImgUrl;
+  return result.sSystemMsgDetailImgUrl;
 }
 - (SystemMsgInfoBuilder*) setSSystemMsgDetailImgUrl:(NSString*) value {
-  resultSystemMsgInfo.hasSSystemMsgDetailImgUrl = YES;
-  resultSystemMsgInfo.sSystemMsgDetailImgUrl = value;
+  result.hasSSystemMsgDetailImgUrl = YES;
+  result.sSystemMsgDetailImgUrl = value;
   return self;
 }
 - (SystemMsgInfoBuilder*) clearSSystemMsgDetailImgUrl {
-  resultSystemMsgInfo.hasSSystemMsgDetailImgUrl = NO;
-  resultSystemMsgInfo.sSystemMsgDetailImgUrl = @"";
+  result.hasSSystemMsgDetailImgUrl = NO;
+  result.sSystemMsgDetailImgUrl = @"";
   return self;
 }
 - (BOOL) hasBGet {
-  return resultSystemMsgInfo.hasBGet;
+  return result.hasBGet;
 }
 - (SInt32) bGet {
-  return resultSystemMsgInfo.bGet;
+  return result.bGet;
 }
 - (SystemMsgInfoBuilder*) setBGet:(SInt32) value {
-  resultSystemMsgInfo.hasBGet = YES;
-  resultSystemMsgInfo.bGet = value;
+  result.hasBGet = YES;
+  result.bGet = value;
   return self;
 }
 - (SystemMsgInfoBuilder*) clearBGet {
-  resultSystemMsgInfo.hasBGet = NO;
-  resultSystemMsgInfo.bGet = 0;
+  result.hasBGet = NO;
+  result.bGet = 0;
   return self;
 }
 - (BOOL) hasESystemMessageEntryType {
-  return resultSystemMsgInfo.hasESystemMessageEntryType;
+  return result.hasESystemMessageEntryType;
 }
 - (SYSTEM_MESSAGE_ENTRY_TYPE) eSystemMessageEntryType {
-  return resultSystemMsgInfo.eSystemMessageEntryType;
+  return result.eSystemMessageEntryType;
 }
 - (SystemMsgInfoBuilder*) setESystemMessageEntryType:(SYSTEM_MESSAGE_ENTRY_TYPE) value {
-  resultSystemMsgInfo.hasESystemMessageEntryType = YES;
-  resultSystemMsgInfo.eSystemMessageEntryType = value;
+  result.hasESystemMessageEntryType = YES;
+  result.eSystemMessageEntryType = value;
   return self;
 }
 - (SystemMsgInfoBuilder*) clearESystemMessageEntryType {
-  resultSystemMsgInfo.hasESystemMessageEntryType = NO;
-  resultSystemMsgInfo.eSystemMessageEntryType = SYSTEM_MESSAGE_ENTRY_TYPESystemMessageEntryAnnouncement;
+  result.hasESystemMessageEntryType = NO;
+  result.eSystemMessageEntryType = SYSTEM_MESSAGE_ENTRY_TYPESystemMessageEntryAnnouncement;
   return self;
 }
 @end
@@ -18087,32 +17198,32 @@ static SystemMsgInfo* defaultSystemMsgInfoInstance = nil;
 - (BOOL) hasUuid {
   return !!hasUuid_;
 }
-- (void) setHasUuid:(BOOL) _value_ {
-  hasUuid_ = !!_value_;
+- (void) setHasUuid:(BOOL) value_ {
+  hasUuid_ = !!value_;
 }
 @synthesize uuid;
 - (BOOL) hasINum {
   return !!hasINum_;
 }
-- (void) setHasINum:(BOOL) _value_ {
-  hasINum_ = !!_value_;
+- (void) setHasINum:(BOOL) value_ {
+  hasINum_ = !!value_;
 }
 @synthesize iNum;
 - (BOOL) hasIOffset {
   return !!hasIOffset_;
 }
-- (void) setHasIOffset:(BOOL) _value_ {
-  hasIOffset_ = !!_value_;
+- (void) setHasIOffset:(BOOL) value_ {
+  hasIOffset_ = !!value_;
 }
 @synthesize iOffset;
 - (BOOL) hasESystemMessageEntryType {
   return !!hasESystemMessageEntryType_;
 }
-- (void) setHasESystemMessageEntryType:(BOOL) _value_ {
-  hasESystemMessageEntryType_ = !!_value_;
+- (void) setHasESystemMessageEntryType:(BOOL) value_ {
+  hasESystemMessageEntryType_ = !!value_;
 }
 @synthesize eSystemMessageEntryType;
-- (instancetype) init {
+- (id) init {
   if ((self = [super init])) {
     self.uuid = 0L;
     self.iNum = 0;
@@ -18127,10 +17238,10 @@ static CSGetSystemMsgs* defaultCSGetSystemMsgsInstance = nil;
     defaultCSGetSystemMsgsInstance = [[CSGetSystemMsgs alloc] init];
   }
 }
-+ (instancetype) defaultInstance {
++ (CSGetSystemMsgs*) defaultInstance {
   return defaultCSGetSystemMsgsInstance;
 }
-- (instancetype) defaultInstance {
+- (CSGetSystemMsgs*) defaultInstance {
   return defaultCSGetSystemMsgsInstance;
 }
 - (BOOL) isInitialized {
@@ -18224,24 +17335,9 @@ static CSGetSystemMsgs* defaultCSGetSystemMsgsInstance = nil;
     [output appendFormat:@"%@%@: %@\n", indent, @"iOffset", [NSNumber numberWithInteger:self.iOffset]];
   }
   if (self.hasESystemMessageEntryType) {
-    [output appendFormat:@"%@%@: %@\n", indent, @"eSystemMessageEntryType", NSStringFromSYSTEM_MESSAGE_ENTRY_TYPE(self.eSystemMessageEntryType)];
+    [output appendFormat:@"%@%@: %d\n", indent, @"eSystemMessageEntryType", self.eSystemMessageEntryType];
   }
   [self.unknownFields writeDescriptionTo:output withIndent:indent];
-}
-- (void) storeInDictionary:(NSMutableDictionary *)dictionary {
-  if (self.hasUuid) {
-    [dictionary setObject: [NSNumber numberWithLongLong:self.uuid] forKey: @"uuid"];
-  }
-  if (self.hasINum) {
-    [dictionary setObject: [NSNumber numberWithInteger:self.iNum] forKey: @"iNum"];
-  }
-  if (self.hasIOffset) {
-    [dictionary setObject: [NSNumber numberWithInteger:self.iOffset] forKey: @"iOffset"];
-  }
-  if (self.hasESystemMessageEntryType) {
-    [dictionary setObject: @(self.eSystemMessageEntryType) forKey: @"eSystemMessageEntryType"];
-  }
-  [self.unknownFields storeInDictionary:dictionary];
 }
 - (BOOL) isEqual:(id)other {
   if (other == self) {
@@ -18282,26 +17378,26 @@ static CSGetSystemMsgs* defaultCSGetSystemMsgsInstance = nil;
 @end
 
 @interface CSGetSystemMsgsBuilder()
-@property (strong) CSGetSystemMsgs* resultCsgetSystemMsgs;
+@property (strong) CSGetSystemMsgs* result;
 @end
 
 @implementation CSGetSystemMsgsBuilder
-@synthesize resultCsgetSystemMsgs;
-- (instancetype) init {
+@synthesize result;
+- (id) init {
   if ((self = [super init])) {
-    self.resultCsgetSystemMsgs = [[CSGetSystemMsgs alloc] init];
+    self.result = [[CSGetSystemMsgs alloc] init];
   }
   return self;
 }
 - (PBGeneratedMessage*) internalGetResult {
-  return resultCsgetSystemMsgs;
+  return result;
 }
 - (CSGetSystemMsgsBuilder*) clear {
-  self.resultCsgetSystemMsgs = [[CSGetSystemMsgs alloc] init];
+  self.result = [[CSGetSystemMsgs alloc] init];
   return self;
 }
 - (CSGetSystemMsgsBuilder*) clone {
-  return [CSGetSystemMsgs builderWithPrototype:resultCsgetSystemMsgs];
+  return [CSGetSystemMsgs builderWithPrototype:result];
 }
 - (CSGetSystemMsgs*) defaultInstance {
   return [CSGetSystemMsgs defaultInstance];
@@ -18311,8 +17407,8 @@ static CSGetSystemMsgs* defaultCSGetSystemMsgsInstance = nil;
   return [self buildPartial];
 }
 - (CSGetSystemMsgs*) buildPartial {
-  CSGetSystemMsgs* returnMe = resultCsgetSystemMsgs;
-  self.resultCsgetSystemMsgs = nil;
+  CSGetSystemMsgs* returnMe = result;
+  self.result = nil;
   return returnMe;
 }
 - (CSGetSystemMsgsBuilder*) mergeFrom:(CSGetSystemMsgs*) other {
@@ -18377,74 +17473,74 @@ static CSGetSystemMsgs* defaultCSGetSystemMsgsInstance = nil;
   }
 }
 - (BOOL) hasUuid {
-  return resultCsgetSystemMsgs.hasUuid;
+  return result.hasUuid;
 }
 - (SInt64) uuid {
-  return resultCsgetSystemMsgs.uuid;
+  return result.uuid;
 }
 - (CSGetSystemMsgsBuilder*) setUuid:(SInt64) value {
-  resultCsgetSystemMsgs.hasUuid = YES;
-  resultCsgetSystemMsgs.uuid = value;
+  result.hasUuid = YES;
+  result.uuid = value;
   return self;
 }
 - (CSGetSystemMsgsBuilder*) clearUuid {
-  resultCsgetSystemMsgs.hasUuid = NO;
-  resultCsgetSystemMsgs.uuid = 0L;
+  result.hasUuid = NO;
+  result.uuid = 0L;
   return self;
 }
 - (BOOL) hasINum {
-  return resultCsgetSystemMsgs.hasINum;
+  return result.hasINum;
 }
 - (SInt32) iNum {
-  return resultCsgetSystemMsgs.iNum;
+  return result.iNum;
 }
 - (CSGetSystemMsgsBuilder*) setINum:(SInt32) value {
-  resultCsgetSystemMsgs.hasINum = YES;
-  resultCsgetSystemMsgs.iNum = value;
+  result.hasINum = YES;
+  result.iNum = value;
   return self;
 }
 - (CSGetSystemMsgsBuilder*) clearINum {
-  resultCsgetSystemMsgs.hasINum = NO;
-  resultCsgetSystemMsgs.iNum = 0;
+  result.hasINum = NO;
+  result.iNum = 0;
   return self;
 }
 - (BOOL) hasIOffset {
-  return resultCsgetSystemMsgs.hasIOffset;
+  return result.hasIOffset;
 }
 - (SInt32) iOffset {
-  return resultCsgetSystemMsgs.iOffset;
+  return result.iOffset;
 }
 - (CSGetSystemMsgsBuilder*) setIOffset:(SInt32) value {
-  resultCsgetSystemMsgs.hasIOffset = YES;
-  resultCsgetSystemMsgs.iOffset = value;
+  result.hasIOffset = YES;
+  result.iOffset = value;
   return self;
 }
 - (CSGetSystemMsgsBuilder*) clearIOffset {
-  resultCsgetSystemMsgs.hasIOffset = NO;
-  resultCsgetSystemMsgs.iOffset = 0;
+  result.hasIOffset = NO;
+  result.iOffset = 0;
   return self;
 }
 - (BOOL) hasESystemMessageEntryType {
-  return resultCsgetSystemMsgs.hasESystemMessageEntryType;
+  return result.hasESystemMessageEntryType;
 }
 - (SYSTEM_MESSAGE_ENTRY_TYPE) eSystemMessageEntryType {
-  return resultCsgetSystemMsgs.eSystemMessageEntryType;
+  return result.eSystemMessageEntryType;
 }
 - (CSGetSystemMsgsBuilder*) setESystemMessageEntryType:(SYSTEM_MESSAGE_ENTRY_TYPE) value {
-  resultCsgetSystemMsgs.hasESystemMessageEntryType = YES;
-  resultCsgetSystemMsgs.eSystemMessageEntryType = value;
+  result.hasESystemMessageEntryType = YES;
+  result.eSystemMessageEntryType = value;
   return self;
 }
 - (CSGetSystemMsgsBuilder*) clearESystemMessageEntryType {
-  resultCsgetSystemMsgs.hasESystemMessageEntryType = NO;
-  resultCsgetSystemMsgs.eSystemMessageEntryType = SYSTEM_MESSAGE_ENTRY_TYPESystemMessageEntryAnnouncement;
+  result.hasESystemMessageEntryType = NO;
+  result.eSystemMessageEntryType = SYSTEM_MESSAGE_ENTRY_TYPESystemMessageEntryAnnouncement;
   return self;
 }
 @end
 
 @interface SCGetSystemMsgsRsp ()
 @property ERROR_CODE_TYPE eErrCode;
-@property (strong) NSMutableArray<SystemMsgBaseInfo*> * vSystemMsgBaseInfosArray;
+@property (strong) NSMutableArray * vSystemMsgBaseInfosArray;
 @property SInt64 iNum;
 @property SInt32 iOffset;
 @property SYSTEM_MESSAGE_ENTRY_TYPE eSystemMessageEntryType;
@@ -18455,8 +17551,8 @@ static CSGetSystemMsgs* defaultCSGetSystemMsgsInstance = nil;
 - (BOOL) hasEErrCode {
   return !!hasEErrCode_;
 }
-- (void) setHasEErrCode:(BOOL) _value_ {
-  hasEErrCode_ = !!_value_;
+- (void) setHasEErrCode:(BOOL) value_ {
+  hasEErrCode_ = !!value_;
 }
 @synthesize eErrCode;
 @synthesize vSystemMsgBaseInfosArray;
@@ -18464,25 +17560,25 @@ static CSGetSystemMsgs* defaultCSGetSystemMsgsInstance = nil;
 - (BOOL) hasINum {
   return !!hasINum_;
 }
-- (void) setHasINum:(BOOL) _value_ {
-  hasINum_ = !!_value_;
+- (void) setHasINum:(BOOL) value_ {
+  hasINum_ = !!value_;
 }
 @synthesize iNum;
 - (BOOL) hasIOffset {
   return !!hasIOffset_;
 }
-- (void) setHasIOffset:(BOOL) _value_ {
-  hasIOffset_ = !!_value_;
+- (void) setHasIOffset:(BOOL) value_ {
+  hasIOffset_ = !!value_;
 }
 @synthesize iOffset;
 - (BOOL) hasESystemMessageEntryType {
   return !!hasESystemMessageEntryType_;
 }
-- (void) setHasESystemMessageEntryType:(BOOL) _value_ {
-  hasESystemMessageEntryType_ = !!_value_;
+- (void) setHasESystemMessageEntryType:(BOOL) value_ {
+  hasESystemMessageEntryType_ = !!value_;
 }
 @synthesize eSystemMessageEntryType;
-- (instancetype) init {
+- (id) init {
   if ((self = [super init])) {
     self.eErrCode = ERROR_CODE_TYPEErrorCodeTypeSuccess;
     self.iNum = 0L;
@@ -18497,13 +17593,13 @@ static SCGetSystemMsgsRsp* defaultSCGetSystemMsgsRspInstance = nil;
     defaultSCGetSystemMsgsRspInstance = [[SCGetSystemMsgsRsp alloc] init];
   }
 }
-+ (instancetype) defaultInstance {
++ (SCGetSystemMsgsRsp*) defaultInstance {
   return defaultSCGetSystemMsgsRspInstance;
 }
-- (instancetype) defaultInstance {
+- (SCGetSystemMsgsRsp*) defaultInstance {
   return defaultSCGetSystemMsgsRspInstance;
 }
-- (NSArray<SystemMsgBaseInfo*> *)vSystemMsgBaseInfos {
+- (NSArray *)vSystemMsgBaseInfos {
   return vSystemMsgBaseInfosArray;
 }
 - (SystemMsgBaseInfo*)vSystemMsgBaseInfosAtIndex:(NSUInteger)index {
@@ -18599,7 +17695,7 @@ static SCGetSystemMsgsRsp* defaultSCGetSystemMsgsRspInstance = nil;
 }
 - (void) writeDescriptionTo:(NSMutableString*) output withIndent:(NSString*) indent {
   if (self.hasEErrCode) {
-    [output appendFormat:@"%@%@: %@\n", indent, @"eErrCode", NSStringFromERROR_CODE_TYPE(self.eErrCode)];
+    [output appendFormat:@"%@%@: %d\n", indent, @"eErrCode", self.eErrCode];
   }
   [self.vSystemMsgBaseInfosArray enumerateObjectsUsingBlock:^(SystemMsgBaseInfo *element, NSUInteger idx, BOOL *stop) {
     [output appendFormat:@"%@%@ {\n", indent, @"vSystemMsgBaseInfos"];
@@ -18614,29 +17710,9 @@ static SCGetSystemMsgsRsp* defaultSCGetSystemMsgsRspInstance = nil;
     [output appendFormat:@"%@%@: %@\n", indent, @"iOffset", [NSNumber numberWithInteger:self.iOffset]];
   }
   if (self.hasESystemMessageEntryType) {
-    [output appendFormat:@"%@%@: %@\n", indent, @"eSystemMessageEntryType", NSStringFromSYSTEM_MESSAGE_ENTRY_TYPE(self.eSystemMessageEntryType)];
+    [output appendFormat:@"%@%@: %d\n", indent, @"eSystemMessageEntryType", self.eSystemMessageEntryType];
   }
   [self.unknownFields writeDescriptionTo:output withIndent:indent];
-}
-- (void) storeInDictionary:(NSMutableDictionary *)dictionary {
-  if (self.hasEErrCode) {
-    [dictionary setObject: @(self.eErrCode) forKey: @"eErrCode"];
-  }
-  for (SystemMsgBaseInfo* element in self.vSystemMsgBaseInfosArray) {
-    NSMutableDictionary *elementDictionary = [NSMutableDictionary dictionary];
-    [element storeInDictionary:elementDictionary];
-    [dictionary setObject:[NSDictionary dictionaryWithDictionary:elementDictionary] forKey:@"vSystemMsgBaseInfos"];
-  }
-  if (self.hasINum) {
-    [dictionary setObject: [NSNumber numberWithLongLong:self.iNum] forKey: @"iNum"];
-  }
-  if (self.hasIOffset) {
-    [dictionary setObject: [NSNumber numberWithInteger:self.iOffset] forKey: @"iOffset"];
-  }
-  if (self.hasESystemMessageEntryType) {
-    [dictionary setObject: @(self.eSystemMessageEntryType) forKey: @"eSystemMessageEntryType"];
-  }
-  [self.unknownFields storeInDictionary:dictionary];
 }
 - (BOOL) isEqual:(id)other {
   if (other == self) {
@@ -18681,26 +17757,26 @@ static SCGetSystemMsgsRsp* defaultSCGetSystemMsgsRspInstance = nil;
 @end
 
 @interface SCGetSystemMsgsRspBuilder()
-@property (strong) SCGetSystemMsgsRsp* resultScgetSystemMsgsRsp;
+@property (strong) SCGetSystemMsgsRsp* result;
 @end
 
 @implementation SCGetSystemMsgsRspBuilder
-@synthesize resultScgetSystemMsgsRsp;
-- (instancetype) init {
+@synthesize result;
+- (id) init {
   if ((self = [super init])) {
-    self.resultScgetSystemMsgsRsp = [[SCGetSystemMsgsRsp alloc] init];
+    self.result = [[SCGetSystemMsgsRsp alloc] init];
   }
   return self;
 }
 - (PBGeneratedMessage*) internalGetResult {
-  return resultScgetSystemMsgsRsp;
+  return result;
 }
 - (SCGetSystemMsgsRspBuilder*) clear {
-  self.resultScgetSystemMsgsRsp = [[SCGetSystemMsgsRsp alloc] init];
+  self.result = [[SCGetSystemMsgsRsp alloc] init];
   return self;
 }
 - (SCGetSystemMsgsRspBuilder*) clone {
-  return [SCGetSystemMsgsRsp builderWithPrototype:resultScgetSystemMsgsRsp];
+  return [SCGetSystemMsgsRsp builderWithPrototype:result];
 }
 - (SCGetSystemMsgsRsp*) defaultInstance {
   return [SCGetSystemMsgsRsp defaultInstance];
@@ -18710,8 +17786,8 @@ static SCGetSystemMsgsRsp* defaultSCGetSystemMsgsRspInstance = nil;
   return [self buildPartial];
 }
 - (SCGetSystemMsgsRsp*) buildPartial {
-  SCGetSystemMsgsRsp* returnMe = resultScgetSystemMsgsRsp;
-  self.resultScgetSystemMsgsRsp = nil;
+  SCGetSystemMsgsRsp* returnMe = result;
+  self.result = nil;
   return returnMe;
 }
 - (SCGetSystemMsgsRspBuilder*) mergeFrom:(SCGetSystemMsgsRsp*) other {
@@ -18722,10 +17798,10 @@ static SCGetSystemMsgsRsp* defaultSCGetSystemMsgsRspInstance = nil;
     [self setEErrCode:other.eErrCode];
   }
   if (other.vSystemMsgBaseInfosArray.count > 0) {
-    if (resultScgetSystemMsgsRsp.vSystemMsgBaseInfosArray == nil) {
-      resultScgetSystemMsgsRsp.vSystemMsgBaseInfosArray = [[NSMutableArray alloc] initWithArray:other.vSystemMsgBaseInfosArray];
+    if (result.vSystemMsgBaseInfosArray == nil) {
+      result.vSystemMsgBaseInfosArray = [[NSMutableArray alloc] initWithArray:other.vSystemMsgBaseInfosArray];
     } else {
-      [resultScgetSystemMsgsRsp.vSystemMsgBaseInfosArray addObjectsFromArray:other.vSystemMsgBaseInfosArray];
+      [result.vSystemMsgBaseInfosArray addObjectsFromArray:other.vSystemMsgBaseInfosArray];
     }
   }
   if (other.hasINum) {
@@ -18794,88 +17870,88 @@ static SCGetSystemMsgsRsp* defaultSCGetSystemMsgsRspInstance = nil;
   }
 }
 - (BOOL) hasEErrCode {
-  return resultScgetSystemMsgsRsp.hasEErrCode;
+  return result.hasEErrCode;
 }
 - (ERROR_CODE_TYPE) eErrCode {
-  return resultScgetSystemMsgsRsp.eErrCode;
+  return result.eErrCode;
 }
 - (SCGetSystemMsgsRspBuilder*) setEErrCode:(ERROR_CODE_TYPE) value {
-  resultScgetSystemMsgsRsp.hasEErrCode = YES;
-  resultScgetSystemMsgsRsp.eErrCode = value;
+  result.hasEErrCode = YES;
+  result.eErrCode = value;
   return self;
 }
 - (SCGetSystemMsgsRspBuilder*) clearEErrCode {
-  resultScgetSystemMsgsRsp.hasEErrCode = NO;
-  resultScgetSystemMsgsRsp.eErrCode = ERROR_CODE_TYPEErrorCodeTypeSuccess;
+  result.hasEErrCode = NO;
+  result.eErrCode = ERROR_CODE_TYPEErrorCodeTypeSuccess;
   return self;
 }
-- (NSMutableArray<SystemMsgBaseInfo*> *)vSystemMsgBaseInfos {
-  return resultScgetSystemMsgsRsp.vSystemMsgBaseInfosArray;
+- (NSMutableArray *)vSystemMsgBaseInfos {
+  return result.vSystemMsgBaseInfosArray;
 }
 - (SystemMsgBaseInfo*)vSystemMsgBaseInfosAtIndex:(NSUInteger)index {
-  return [resultScgetSystemMsgsRsp vSystemMsgBaseInfosAtIndex:index];
+  return [result vSystemMsgBaseInfosAtIndex:index];
 }
 - (SCGetSystemMsgsRspBuilder *)addVSystemMsgBaseInfos:(SystemMsgBaseInfo*)value {
-  if (resultScgetSystemMsgsRsp.vSystemMsgBaseInfosArray == nil) {
-    resultScgetSystemMsgsRsp.vSystemMsgBaseInfosArray = [[NSMutableArray alloc]init];
+  if (result.vSystemMsgBaseInfosArray == nil) {
+    result.vSystemMsgBaseInfosArray = [[NSMutableArray alloc]init];
   }
-  [resultScgetSystemMsgsRsp.vSystemMsgBaseInfosArray addObject:value];
+  [result.vSystemMsgBaseInfosArray addObject:value];
   return self;
 }
-- (SCGetSystemMsgsRspBuilder *)setVSystemMsgBaseInfosArray:(NSArray<SystemMsgBaseInfo*> *)array {
-  resultScgetSystemMsgsRsp.vSystemMsgBaseInfosArray = [[NSMutableArray alloc]initWithArray:array];
+- (SCGetSystemMsgsRspBuilder *)setVSystemMsgBaseInfosArray:(NSArray *)array {
+  result.vSystemMsgBaseInfosArray = [[NSMutableArray alloc]initWithArray:array];
   return self;
 }
 - (SCGetSystemMsgsRspBuilder *)clearVSystemMsgBaseInfos {
-  resultScgetSystemMsgsRsp.vSystemMsgBaseInfosArray = nil;
+  result.vSystemMsgBaseInfosArray = nil;
   return self;
 }
 - (BOOL) hasINum {
-  return resultScgetSystemMsgsRsp.hasINum;
+  return result.hasINum;
 }
 - (SInt64) iNum {
-  return resultScgetSystemMsgsRsp.iNum;
+  return result.iNum;
 }
 - (SCGetSystemMsgsRspBuilder*) setINum:(SInt64) value {
-  resultScgetSystemMsgsRsp.hasINum = YES;
-  resultScgetSystemMsgsRsp.iNum = value;
+  result.hasINum = YES;
+  result.iNum = value;
   return self;
 }
 - (SCGetSystemMsgsRspBuilder*) clearINum {
-  resultScgetSystemMsgsRsp.hasINum = NO;
-  resultScgetSystemMsgsRsp.iNum = 0L;
+  result.hasINum = NO;
+  result.iNum = 0L;
   return self;
 }
 - (BOOL) hasIOffset {
-  return resultScgetSystemMsgsRsp.hasIOffset;
+  return result.hasIOffset;
 }
 - (SInt32) iOffset {
-  return resultScgetSystemMsgsRsp.iOffset;
+  return result.iOffset;
 }
 - (SCGetSystemMsgsRspBuilder*) setIOffset:(SInt32) value {
-  resultScgetSystemMsgsRsp.hasIOffset = YES;
-  resultScgetSystemMsgsRsp.iOffset = value;
+  result.hasIOffset = YES;
+  result.iOffset = value;
   return self;
 }
 - (SCGetSystemMsgsRspBuilder*) clearIOffset {
-  resultScgetSystemMsgsRsp.hasIOffset = NO;
-  resultScgetSystemMsgsRsp.iOffset = 0;
+  result.hasIOffset = NO;
+  result.iOffset = 0;
   return self;
 }
 - (BOOL) hasESystemMessageEntryType {
-  return resultScgetSystemMsgsRsp.hasESystemMessageEntryType;
+  return result.hasESystemMessageEntryType;
 }
 - (SYSTEM_MESSAGE_ENTRY_TYPE) eSystemMessageEntryType {
-  return resultScgetSystemMsgsRsp.eSystemMessageEntryType;
+  return result.eSystemMessageEntryType;
 }
 - (SCGetSystemMsgsRspBuilder*) setESystemMessageEntryType:(SYSTEM_MESSAGE_ENTRY_TYPE) value {
-  resultScgetSystemMsgsRsp.hasESystemMessageEntryType = YES;
-  resultScgetSystemMsgsRsp.eSystemMessageEntryType = value;
+  result.hasESystemMessageEntryType = YES;
+  result.eSystemMessageEntryType = value;
   return self;
 }
 - (SCGetSystemMsgsRspBuilder*) clearESystemMessageEntryType {
-  resultScgetSystemMsgsRsp.hasESystemMessageEntryType = NO;
-  resultScgetSystemMsgsRsp.eSystemMessageEntryType = SYSTEM_MESSAGE_ENTRY_TYPESystemMessageEntryAnnouncement;
+  result.hasESystemMessageEntryType = NO;
+  result.eSystemMessageEntryType = SYSTEM_MESSAGE_ENTRY_TYPESystemMessageEntryAnnouncement;
   return self;
 }
 @end
@@ -18890,18 +17966,18 @@ static SCGetSystemMsgsRsp* defaultSCGetSystemMsgsRspInstance = nil;
 - (BOOL) hasUuid {
   return !!hasUuid_;
 }
-- (void) setHasUuid:(BOOL) _value_ {
-  hasUuid_ = !!_value_;
+- (void) setHasUuid:(BOOL) value_ {
+  hasUuid_ = !!value_;
 }
 @synthesize uuid;
 - (BOOL) hasLSystemMsgId {
   return !!hasLSystemMsgId_;
 }
-- (void) setHasLSystemMsgId:(BOOL) _value_ {
-  hasLSystemMsgId_ = !!_value_;
+- (void) setHasLSystemMsgId:(BOOL) value_ {
+  hasLSystemMsgId_ = !!value_;
 }
 @synthesize lSystemMsgId;
-- (instancetype) init {
+- (id) init {
   if ((self = [super init])) {
     self.uuid = 0L;
     self.lSystemMsgId = 0L;
@@ -18914,10 +17990,10 @@ static CSGetSystemMsgByID* defaultCSGetSystemMsgByIDInstance = nil;
     defaultCSGetSystemMsgByIDInstance = [[CSGetSystemMsgByID alloc] init];
   }
 }
-+ (instancetype) defaultInstance {
++ (CSGetSystemMsgByID*) defaultInstance {
   return defaultCSGetSystemMsgByIDInstance;
 }
-- (instancetype) defaultInstance {
+- (CSGetSystemMsgByID*) defaultInstance {
   return defaultCSGetSystemMsgByIDInstance;
 }
 - (BOOL) isInitialized {
@@ -18994,15 +18070,6 @@ static CSGetSystemMsgByID* defaultCSGetSystemMsgByIDInstance = nil;
   }
   [self.unknownFields writeDescriptionTo:output withIndent:indent];
 }
-- (void) storeInDictionary:(NSMutableDictionary *)dictionary {
-  if (self.hasUuid) {
-    [dictionary setObject: [NSNumber numberWithLongLong:self.uuid] forKey: @"uuid"];
-  }
-  if (self.hasLSystemMsgId) {
-    [dictionary setObject: [NSNumber numberWithLongLong:self.lSystemMsgId] forKey: @"lSystemMsgId"];
-  }
-  [self.unknownFields storeInDictionary:dictionary];
-}
 - (BOOL) isEqual:(id)other {
   if (other == self) {
     return YES;
@@ -19032,26 +18099,26 @@ static CSGetSystemMsgByID* defaultCSGetSystemMsgByIDInstance = nil;
 @end
 
 @interface CSGetSystemMsgByIDBuilder()
-@property (strong) CSGetSystemMsgByID* resultCsgetSystemMsgById;
+@property (strong) CSGetSystemMsgByID* result;
 @end
 
 @implementation CSGetSystemMsgByIDBuilder
-@synthesize resultCsgetSystemMsgById;
-- (instancetype) init {
+@synthesize result;
+- (id) init {
   if ((self = [super init])) {
-    self.resultCsgetSystemMsgById = [[CSGetSystemMsgByID alloc] init];
+    self.result = [[CSGetSystemMsgByID alloc] init];
   }
   return self;
 }
 - (PBGeneratedMessage*) internalGetResult {
-  return resultCsgetSystemMsgById;
+  return result;
 }
 - (CSGetSystemMsgByIDBuilder*) clear {
-  self.resultCsgetSystemMsgById = [[CSGetSystemMsgByID alloc] init];
+  self.result = [[CSGetSystemMsgByID alloc] init];
   return self;
 }
 - (CSGetSystemMsgByIDBuilder*) clone {
-  return [CSGetSystemMsgByID builderWithPrototype:resultCsgetSystemMsgById];
+  return [CSGetSystemMsgByID builderWithPrototype:result];
 }
 - (CSGetSystemMsgByID*) defaultInstance {
   return [CSGetSystemMsgByID defaultInstance];
@@ -19061,8 +18128,8 @@ static CSGetSystemMsgByID* defaultCSGetSystemMsgByIDInstance = nil;
   return [self buildPartial];
 }
 - (CSGetSystemMsgByID*) buildPartial {
-  CSGetSystemMsgByID* returnMe = resultCsgetSystemMsgById;
-  self.resultCsgetSystemMsgById = nil;
+  CSGetSystemMsgByID* returnMe = result;
+  self.result = nil;
   return returnMe;
 }
 - (CSGetSystemMsgByIDBuilder*) mergeFrom:(CSGetSystemMsgByID*) other {
@@ -19108,35 +18175,35 @@ static CSGetSystemMsgByID* defaultCSGetSystemMsgByIDInstance = nil;
   }
 }
 - (BOOL) hasUuid {
-  return resultCsgetSystemMsgById.hasUuid;
+  return result.hasUuid;
 }
 - (SInt64) uuid {
-  return resultCsgetSystemMsgById.uuid;
+  return result.uuid;
 }
 - (CSGetSystemMsgByIDBuilder*) setUuid:(SInt64) value {
-  resultCsgetSystemMsgById.hasUuid = YES;
-  resultCsgetSystemMsgById.uuid = value;
+  result.hasUuid = YES;
+  result.uuid = value;
   return self;
 }
 - (CSGetSystemMsgByIDBuilder*) clearUuid {
-  resultCsgetSystemMsgById.hasUuid = NO;
-  resultCsgetSystemMsgById.uuid = 0L;
+  result.hasUuid = NO;
+  result.uuid = 0L;
   return self;
 }
 - (BOOL) hasLSystemMsgId {
-  return resultCsgetSystemMsgById.hasLSystemMsgId;
+  return result.hasLSystemMsgId;
 }
 - (SInt64) lSystemMsgId {
-  return resultCsgetSystemMsgById.lSystemMsgId;
+  return result.lSystemMsgId;
 }
 - (CSGetSystemMsgByIDBuilder*) setLSystemMsgId:(SInt64) value {
-  resultCsgetSystemMsgById.hasLSystemMsgId = YES;
-  resultCsgetSystemMsgById.lSystemMsgId = value;
+  result.hasLSystemMsgId = YES;
+  result.lSystemMsgId = value;
   return self;
 }
 - (CSGetSystemMsgByIDBuilder*) clearLSystemMsgId {
-  resultCsgetSystemMsgById.hasLSystemMsgId = NO;
-  resultCsgetSystemMsgById.lSystemMsgId = 0L;
+  result.hasLSystemMsgId = NO;
+  result.lSystemMsgId = 0L;
   return self;
 }
 @end
@@ -19151,18 +18218,18 @@ static CSGetSystemMsgByID* defaultCSGetSystemMsgByIDInstance = nil;
 - (BOOL) hasEErrCode {
   return !!hasEErrCode_;
 }
-- (void) setHasEErrCode:(BOOL) _value_ {
-  hasEErrCode_ = !!_value_;
+- (void) setHasEErrCode:(BOOL) value_ {
+  hasEErrCode_ = !!value_;
 }
 @synthesize eErrCode;
 - (BOOL) hasStSystemMsgInfo {
   return !!hasStSystemMsgInfo_;
 }
-- (void) setHasStSystemMsgInfo:(BOOL) _value_ {
-  hasStSystemMsgInfo_ = !!_value_;
+- (void) setHasStSystemMsgInfo:(BOOL) value_ {
+  hasStSystemMsgInfo_ = !!value_;
 }
 @synthesize stSystemMsgInfo;
-- (instancetype) init {
+- (id) init {
   if ((self = [super init])) {
     self.eErrCode = ERROR_CODE_TYPEErrorCodeTypeSuccess;
     self.stSystemMsgInfo = [SystemMsgInfo defaultInstance];
@@ -19175,10 +18242,10 @@ static SCGetSystemMsgByIDRsp* defaultSCGetSystemMsgByIDRspInstance = nil;
     defaultSCGetSystemMsgByIDRspInstance = [[SCGetSystemMsgByIDRsp alloc] init];
   }
 }
-+ (instancetype) defaultInstance {
++ (SCGetSystemMsgByIDRsp*) defaultInstance {
   return defaultSCGetSystemMsgByIDRspInstance;
 }
-- (instancetype) defaultInstance {
+- (SCGetSystemMsgByIDRsp*) defaultInstance {
   return defaultSCGetSystemMsgByIDRspInstance;
 }
 - (BOOL) isInitialized {
@@ -19250,7 +18317,7 @@ static SCGetSystemMsgByIDRsp* defaultSCGetSystemMsgByIDRspInstance = nil;
 }
 - (void) writeDescriptionTo:(NSMutableString*) output withIndent:(NSString*) indent {
   if (self.hasEErrCode) {
-    [output appendFormat:@"%@%@: %@\n", indent, @"eErrCode", NSStringFromERROR_CODE_TYPE(self.eErrCode)];
+    [output appendFormat:@"%@%@: %d\n", indent, @"eErrCode", self.eErrCode];
   }
   if (self.hasStSystemMsgInfo) {
     [output appendFormat:@"%@%@ {\n", indent, @"stSystemMsgInfo"];
@@ -19259,17 +18326,6 @@ static SCGetSystemMsgByIDRsp* defaultSCGetSystemMsgByIDRspInstance = nil;
     [output appendFormat:@"%@}\n", indent];
   }
   [self.unknownFields writeDescriptionTo:output withIndent:indent];
-}
-- (void) storeInDictionary:(NSMutableDictionary *)dictionary {
-  if (self.hasEErrCode) {
-    [dictionary setObject: @(self.eErrCode) forKey: @"eErrCode"];
-  }
-  if (self.hasStSystemMsgInfo) {
-   NSMutableDictionary *messageDictionary = [NSMutableDictionary dictionary]; 
-   [self.stSystemMsgInfo storeInDictionary:messageDictionary];
-   [dictionary setObject:[NSDictionary dictionaryWithDictionary:messageDictionary] forKey:@"stSystemMsgInfo"];
-  }
-  [self.unknownFields storeInDictionary:dictionary];
 }
 - (BOOL) isEqual:(id)other {
   if (other == self) {
@@ -19300,26 +18356,26 @@ static SCGetSystemMsgByIDRsp* defaultSCGetSystemMsgByIDRspInstance = nil;
 @end
 
 @interface SCGetSystemMsgByIDRspBuilder()
-@property (strong) SCGetSystemMsgByIDRsp* resultScgetSystemMsgByIdrsp;
+@property (strong) SCGetSystemMsgByIDRsp* result;
 @end
 
 @implementation SCGetSystemMsgByIDRspBuilder
-@synthesize resultScgetSystemMsgByIdrsp;
-- (instancetype) init {
+@synthesize result;
+- (id) init {
   if ((self = [super init])) {
-    self.resultScgetSystemMsgByIdrsp = [[SCGetSystemMsgByIDRsp alloc] init];
+    self.result = [[SCGetSystemMsgByIDRsp alloc] init];
   }
   return self;
 }
 - (PBGeneratedMessage*) internalGetResult {
-  return resultScgetSystemMsgByIdrsp;
+  return result;
 }
 - (SCGetSystemMsgByIDRspBuilder*) clear {
-  self.resultScgetSystemMsgByIdrsp = [[SCGetSystemMsgByIDRsp alloc] init];
+  self.result = [[SCGetSystemMsgByIDRsp alloc] init];
   return self;
 }
 - (SCGetSystemMsgByIDRspBuilder*) clone {
-  return [SCGetSystemMsgByIDRsp builderWithPrototype:resultScgetSystemMsgByIdrsp];
+  return [SCGetSystemMsgByIDRsp builderWithPrototype:result];
 }
 - (SCGetSystemMsgByIDRsp*) defaultInstance {
   return [SCGetSystemMsgByIDRsp defaultInstance];
@@ -19329,8 +18385,8 @@ static SCGetSystemMsgByIDRsp* defaultSCGetSystemMsgByIDRspInstance = nil;
   return [self buildPartial];
 }
 - (SCGetSystemMsgByIDRsp*) buildPartial {
-  SCGetSystemMsgByIDRsp* returnMe = resultScgetSystemMsgByIdrsp;
-  self.resultScgetSystemMsgByIdrsp = nil;
+  SCGetSystemMsgByIDRsp* returnMe = result;
+  self.result = nil;
   return returnMe;
 }
 - (SCGetSystemMsgByIDRspBuilder*) mergeFrom:(SCGetSystemMsgByIDRsp*) other {
@@ -19386,49 +18442,49 @@ static SCGetSystemMsgByIDRsp* defaultSCGetSystemMsgByIDRspInstance = nil;
   }
 }
 - (BOOL) hasEErrCode {
-  return resultScgetSystemMsgByIdrsp.hasEErrCode;
+  return result.hasEErrCode;
 }
 - (ERROR_CODE_TYPE) eErrCode {
-  return resultScgetSystemMsgByIdrsp.eErrCode;
+  return result.eErrCode;
 }
 - (SCGetSystemMsgByIDRspBuilder*) setEErrCode:(ERROR_CODE_TYPE) value {
-  resultScgetSystemMsgByIdrsp.hasEErrCode = YES;
-  resultScgetSystemMsgByIdrsp.eErrCode = value;
+  result.hasEErrCode = YES;
+  result.eErrCode = value;
   return self;
 }
 - (SCGetSystemMsgByIDRspBuilder*) clearEErrCode {
-  resultScgetSystemMsgByIdrsp.hasEErrCode = NO;
-  resultScgetSystemMsgByIdrsp.eErrCode = ERROR_CODE_TYPEErrorCodeTypeSuccess;
+  result.hasEErrCode = NO;
+  result.eErrCode = ERROR_CODE_TYPEErrorCodeTypeSuccess;
   return self;
 }
 - (BOOL) hasStSystemMsgInfo {
-  return resultScgetSystemMsgByIdrsp.hasStSystemMsgInfo;
+  return result.hasStSystemMsgInfo;
 }
 - (SystemMsgInfo*) stSystemMsgInfo {
-  return resultScgetSystemMsgByIdrsp.stSystemMsgInfo;
+  return result.stSystemMsgInfo;
 }
 - (SCGetSystemMsgByIDRspBuilder*) setStSystemMsgInfo:(SystemMsgInfo*) value {
-  resultScgetSystemMsgByIdrsp.hasStSystemMsgInfo = YES;
-  resultScgetSystemMsgByIdrsp.stSystemMsgInfo = value;
+  result.hasStSystemMsgInfo = YES;
+  result.stSystemMsgInfo = value;
   return self;
 }
 - (SCGetSystemMsgByIDRspBuilder*) setStSystemMsgInfoBuilder:(SystemMsgInfoBuilder*) builderForValue {
   return [self setStSystemMsgInfo:[builderForValue build]];
 }
 - (SCGetSystemMsgByIDRspBuilder*) mergeStSystemMsgInfo:(SystemMsgInfo*) value {
-  if (resultScgetSystemMsgByIdrsp.hasStSystemMsgInfo &&
-      resultScgetSystemMsgByIdrsp.stSystemMsgInfo != [SystemMsgInfo defaultInstance]) {
-    resultScgetSystemMsgByIdrsp.stSystemMsgInfo =
-      [[[SystemMsgInfo builderWithPrototype:resultScgetSystemMsgByIdrsp.stSystemMsgInfo] mergeFrom:value] buildPartial];
+  if (result.hasStSystemMsgInfo &&
+      result.stSystemMsgInfo != [SystemMsgInfo defaultInstance]) {
+    result.stSystemMsgInfo =
+      [[[SystemMsgInfo builderWithPrototype:result.stSystemMsgInfo] mergeFrom:value] buildPartial];
   } else {
-    resultScgetSystemMsgByIdrsp.stSystemMsgInfo = value;
+    result.stSystemMsgInfo = value;
   }
-  resultScgetSystemMsgByIdrsp.hasStSystemMsgInfo = YES;
+  result.hasStSystemMsgInfo = YES;
   return self;
 }
 - (SCGetSystemMsgByIDRspBuilder*) clearStSystemMsgInfo {
-  resultScgetSystemMsgByIdrsp.hasStSystemMsgInfo = NO;
-  resultScgetSystemMsgByIdrsp.stSystemMsgInfo = [SystemMsgInfo defaultInstance];
+  result.hasStSystemMsgInfo = NO;
+  result.stSystemMsgInfo = [SystemMsgInfo defaultInstance];
   return self;
 }
 @end
@@ -19443,18 +18499,18 @@ static SCGetSystemMsgByIDRsp* defaultSCGetSystemMsgByIDRspInstance = nil;
 - (BOOL) hasUuid {
   return !!hasUuid_;
 }
-- (void) setHasUuid:(BOOL) _value_ {
-  hasUuid_ = !!_value_;
+- (void) setHasUuid:(BOOL) value_ {
+  hasUuid_ = !!value_;
 }
 @synthesize uuid;
 - (BOOL) hasLSystemMsgId {
   return !!hasLSystemMsgId_;
 }
-- (void) setHasLSystemMsgId:(BOOL) _value_ {
-  hasLSystemMsgId_ = !!_value_;
+- (void) setHasLSystemMsgId:(BOOL) value_ {
+  hasLSystemMsgId_ = !!value_;
 }
 @synthesize lSystemMsgId;
-- (instancetype) init {
+- (id) init {
   if ((self = [super init])) {
     self.uuid = 0L;
     self.lSystemMsgId = 0L;
@@ -19467,10 +18523,10 @@ static CSGetBenefits* defaultCSGetBenefitsInstance = nil;
     defaultCSGetBenefitsInstance = [[CSGetBenefits alloc] init];
   }
 }
-+ (instancetype) defaultInstance {
++ (CSGetBenefits*) defaultInstance {
   return defaultCSGetBenefitsInstance;
 }
-- (instancetype) defaultInstance {
+- (CSGetBenefits*) defaultInstance {
   return defaultCSGetBenefitsInstance;
 }
 - (BOOL) isInitialized {
@@ -19547,15 +18603,6 @@ static CSGetBenefits* defaultCSGetBenefitsInstance = nil;
   }
   [self.unknownFields writeDescriptionTo:output withIndent:indent];
 }
-- (void) storeInDictionary:(NSMutableDictionary *)dictionary {
-  if (self.hasUuid) {
-    [dictionary setObject: [NSNumber numberWithLongLong:self.uuid] forKey: @"uuid"];
-  }
-  if (self.hasLSystemMsgId) {
-    [dictionary setObject: [NSNumber numberWithLongLong:self.lSystemMsgId] forKey: @"lSystemMsgId"];
-  }
-  [self.unknownFields storeInDictionary:dictionary];
-}
 - (BOOL) isEqual:(id)other {
   if (other == self) {
     return YES;
@@ -19585,26 +18632,26 @@ static CSGetBenefits* defaultCSGetBenefitsInstance = nil;
 @end
 
 @interface CSGetBenefitsBuilder()
-@property (strong) CSGetBenefits* resultCsgetBenefits;
+@property (strong) CSGetBenefits* result;
 @end
 
 @implementation CSGetBenefitsBuilder
-@synthesize resultCsgetBenefits;
-- (instancetype) init {
+@synthesize result;
+- (id) init {
   if ((self = [super init])) {
-    self.resultCsgetBenefits = [[CSGetBenefits alloc] init];
+    self.result = [[CSGetBenefits alloc] init];
   }
   return self;
 }
 - (PBGeneratedMessage*) internalGetResult {
-  return resultCsgetBenefits;
+  return result;
 }
 - (CSGetBenefitsBuilder*) clear {
-  self.resultCsgetBenefits = [[CSGetBenefits alloc] init];
+  self.result = [[CSGetBenefits alloc] init];
   return self;
 }
 - (CSGetBenefitsBuilder*) clone {
-  return [CSGetBenefits builderWithPrototype:resultCsgetBenefits];
+  return [CSGetBenefits builderWithPrototype:result];
 }
 - (CSGetBenefits*) defaultInstance {
   return [CSGetBenefits defaultInstance];
@@ -19614,8 +18661,8 @@ static CSGetBenefits* defaultCSGetBenefitsInstance = nil;
   return [self buildPartial];
 }
 - (CSGetBenefits*) buildPartial {
-  CSGetBenefits* returnMe = resultCsgetBenefits;
-  self.resultCsgetBenefits = nil;
+  CSGetBenefits* returnMe = result;
+  self.result = nil;
   return returnMe;
 }
 - (CSGetBenefitsBuilder*) mergeFrom:(CSGetBenefits*) other {
@@ -19661,35 +18708,35 @@ static CSGetBenefits* defaultCSGetBenefitsInstance = nil;
   }
 }
 - (BOOL) hasUuid {
-  return resultCsgetBenefits.hasUuid;
+  return result.hasUuid;
 }
 - (SInt64) uuid {
-  return resultCsgetBenefits.uuid;
+  return result.uuid;
 }
 - (CSGetBenefitsBuilder*) setUuid:(SInt64) value {
-  resultCsgetBenefits.hasUuid = YES;
-  resultCsgetBenefits.uuid = value;
+  result.hasUuid = YES;
+  result.uuid = value;
   return self;
 }
 - (CSGetBenefitsBuilder*) clearUuid {
-  resultCsgetBenefits.hasUuid = NO;
-  resultCsgetBenefits.uuid = 0L;
+  result.hasUuid = NO;
+  result.uuid = 0L;
   return self;
 }
 - (BOOL) hasLSystemMsgId {
-  return resultCsgetBenefits.hasLSystemMsgId;
+  return result.hasLSystemMsgId;
 }
 - (SInt64) lSystemMsgId {
-  return resultCsgetBenefits.lSystemMsgId;
+  return result.lSystemMsgId;
 }
 - (CSGetBenefitsBuilder*) setLSystemMsgId:(SInt64) value {
-  resultCsgetBenefits.hasLSystemMsgId = YES;
-  resultCsgetBenefits.lSystemMsgId = value;
+  result.hasLSystemMsgId = YES;
+  result.lSystemMsgId = value;
   return self;
 }
 - (CSGetBenefitsBuilder*) clearLSystemMsgId {
-  resultCsgetBenefits.hasLSystemMsgId = NO;
-  resultCsgetBenefits.lSystemMsgId = 0L;
+  result.hasLSystemMsgId = NO;
+  result.lSystemMsgId = 0L;
   return self;
 }
 @end
@@ -19707,39 +18754,39 @@ static CSGetBenefits* defaultCSGetBenefitsInstance = nil;
 - (BOOL) hasEErrCode {
   return !!hasEErrCode_;
 }
-- (void) setHasEErrCode:(BOOL) _value_ {
-  hasEErrCode_ = !!_value_;
+- (void) setHasEErrCode:(BOOL) value_ {
+  hasEErrCode_ = !!value_;
 }
 @synthesize eErrCode;
 - (BOOL) hasStUserBaseInfoN {
   return !!hasStUserBaseInfoN_;
 }
-- (void) setHasStUserBaseInfoN:(BOOL) _value_ {
-  hasStUserBaseInfoN_ = !!_value_;
+- (void) setHasStUserBaseInfoN:(BOOL) value_ {
+  hasStUserBaseInfoN_ = !!value_;
 }
 @synthesize stUserBaseInfoN;
 - (BOOL) hasLCoin {
   return !!hasLCoin_;
 }
-- (void) setHasLCoin:(BOOL) _value_ {
-  hasLCoin_ = !!_value_;
+- (void) setHasLCoin:(BOOL) value_ {
+  hasLCoin_ = !!value_;
 }
 @synthesize lCoin;
 - (BOOL) hasLPopularity {
   return !!hasLPopularity_;
 }
-- (void) setHasLPopularity:(BOOL) _value_ {
-  hasLPopularity_ = !!_value_;
+- (void) setHasLPopularity:(BOOL) value_ {
+  hasLPopularity_ = !!value_;
 }
 @synthesize lPopularity;
 - (BOOL) hasLSystemMsgId {
   return !!hasLSystemMsgId_;
 }
-- (void) setHasLSystemMsgId:(BOOL) _value_ {
-  hasLSystemMsgId_ = !!_value_;
+- (void) setHasLSystemMsgId:(BOOL) value_ {
+  hasLSystemMsgId_ = !!value_;
 }
 @synthesize lSystemMsgId;
-- (instancetype) init {
+- (id) init {
   if ((self = [super init])) {
     self.eErrCode = ERROR_CODE_TYPEErrorCodeTypeSuccess;
     self.stUserBaseInfoN = [UserBaseInfoNet defaultInstance];
@@ -19755,10 +18802,10 @@ static SCGetBenefitsRsp* defaultSCGetBenefitsRspInstance = nil;
     defaultSCGetBenefitsRspInstance = [[SCGetBenefitsRsp alloc] init];
   }
 }
-+ (instancetype) defaultInstance {
++ (SCGetBenefitsRsp*) defaultInstance {
   return defaultSCGetBenefitsRspInstance;
 }
-- (instancetype) defaultInstance {
+- (SCGetBenefitsRsp*) defaultInstance {
   return defaultSCGetBenefitsRspInstance;
 }
 - (BOOL) isInitialized {
@@ -19848,7 +18895,7 @@ static SCGetBenefitsRsp* defaultSCGetBenefitsRspInstance = nil;
 }
 - (void) writeDescriptionTo:(NSMutableString*) output withIndent:(NSString*) indent {
   if (self.hasEErrCode) {
-    [output appendFormat:@"%@%@: %@\n", indent, @"eErrCode", NSStringFromERROR_CODE_TYPE(self.eErrCode)];
+    [output appendFormat:@"%@%@: %d\n", indent, @"eErrCode", self.eErrCode];
   }
   if (self.hasStUserBaseInfoN) {
     [output appendFormat:@"%@%@ {\n", indent, @"stUserBaseInfoN"];
@@ -19866,26 +18913,6 @@ static SCGetBenefitsRsp* defaultSCGetBenefitsRspInstance = nil;
     [output appendFormat:@"%@%@: %@\n", indent, @"lSystemMsgId", [NSNumber numberWithLongLong:self.lSystemMsgId]];
   }
   [self.unknownFields writeDescriptionTo:output withIndent:indent];
-}
-- (void) storeInDictionary:(NSMutableDictionary *)dictionary {
-  if (self.hasEErrCode) {
-    [dictionary setObject: @(self.eErrCode) forKey: @"eErrCode"];
-  }
-  if (self.hasStUserBaseInfoN) {
-   NSMutableDictionary *messageDictionary = [NSMutableDictionary dictionary]; 
-   [self.stUserBaseInfoN storeInDictionary:messageDictionary];
-   [dictionary setObject:[NSDictionary dictionaryWithDictionary:messageDictionary] forKey:@"stUserBaseInfoN"];
-  }
-  if (self.hasLCoin) {
-    [dictionary setObject: [NSNumber numberWithLongLong:self.lCoin] forKey: @"lCoin"];
-  }
-  if (self.hasLPopularity) {
-    [dictionary setObject: [NSNumber numberWithLongLong:self.lPopularity] forKey: @"lPopularity"];
-  }
-  if (self.hasLSystemMsgId) {
-    [dictionary setObject: [NSNumber numberWithLongLong:self.lSystemMsgId] forKey: @"lSystemMsgId"];
-  }
-  [self.unknownFields storeInDictionary:dictionary];
 }
 - (BOOL) isEqual:(id)other {
   if (other == self) {
@@ -19931,26 +18958,26 @@ static SCGetBenefitsRsp* defaultSCGetBenefitsRspInstance = nil;
 @end
 
 @interface SCGetBenefitsRspBuilder()
-@property (strong) SCGetBenefitsRsp* resultScgetBenefitsRsp;
+@property (strong) SCGetBenefitsRsp* result;
 @end
 
 @implementation SCGetBenefitsRspBuilder
-@synthesize resultScgetBenefitsRsp;
-- (instancetype) init {
+@synthesize result;
+- (id) init {
   if ((self = [super init])) {
-    self.resultScgetBenefitsRsp = [[SCGetBenefitsRsp alloc] init];
+    self.result = [[SCGetBenefitsRsp alloc] init];
   }
   return self;
 }
 - (PBGeneratedMessage*) internalGetResult {
-  return resultScgetBenefitsRsp;
+  return result;
 }
 - (SCGetBenefitsRspBuilder*) clear {
-  self.resultScgetBenefitsRsp = [[SCGetBenefitsRsp alloc] init];
+  self.result = [[SCGetBenefitsRsp alloc] init];
   return self;
 }
 - (SCGetBenefitsRspBuilder*) clone {
-  return [SCGetBenefitsRsp builderWithPrototype:resultScgetBenefitsRsp];
+  return [SCGetBenefitsRsp builderWithPrototype:result];
 }
 - (SCGetBenefitsRsp*) defaultInstance {
   return [SCGetBenefitsRsp defaultInstance];
@@ -19960,8 +18987,8 @@ static SCGetBenefitsRsp* defaultSCGetBenefitsRspInstance = nil;
   return [self buildPartial];
 }
 - (SCGetBenefitsRsp*) buildPartial {
-  SCGetBenefitsRsp* returnMe = resultScgetBenefitsRsp;
-  self.resultScgetBenefitsRsp = nil;
+  SCGetBenefitsRsp* returnMe = result;
+  self.result = nil;
   return returnMe;
 }
 - (SCGetBenefitsRspBuilder*) mergeFrom:(SCGetBenefitsRsp*) other {
@@ -20038,97 +19065,97 @@ static SCGetBenefitsRsp* defaultSCGetBenefitsRspInstance = nil;
   }
 }
 - (BOOL) hasEErrCode {
-  return resultScgetBenefitsRsp.hasEErrCode;
+  return result.hasEErrCode;
 }
 - (ERROR_CODE_TYPE) eErrCode {
-  return resultScgetBenefitsRsp.eErrCode;
+  return result.eErrCode;
 }
 - (SCGetBenefitsRspBuilder*) setEErrCode:(ERROR_CODE_TYPE) value {
-  resultScgetBenefitsRsp.hasEErrCode = YES;
-  resultScgetBenefitsRsp.eErrCode = value;
+  result.hasEErrCode = YES;
+  result.eErrCode = value;
   return self;
 }
 - (SCGetBenefitsRspBuilder*) clearEErrCode {
-  resultScgetBenefitsRsp.hasEErrCode = NO;
-  resultScgetBenefitsRsp.eErrCode = ERROR_CODE_TYPEErrorCodeTypeSuccess;
+  result.hasEErrCode = NO;
+  result.eErrCode = ERROR_CODE_TYPEErrorCodeTypeSuccess;
   return self;
 }
 - (BOOL) hasStUserBaseInfoN {
-  return resultScgetBenefitsRsp.hasStUserBaseInfoN;
+  return result.hasStUserBaseInfoN;
 }
 - (UserBaseInfoNet*) stUserBaseInfoN {
-  return resultScgetBenefitsRsp.stUserBaseInfoN;
+  return result.stUserBaseInfoN;
 }
 - (SCGetBenefitsRspBuilder*) setStUserBaseInfoN:(UserBaseInfoNet*) value {
-  resultScgetBenefitsRsp.hasStUserBaseInfoN = YES;
-  resultScgetBenefitsRsp.stUserBaseInfoN = value;
+  result.hasStUserBaseInfoN = YES;
+  result.stUserBaseInfoN = value;
   return self;
 }
 - (SCGetBenefitsRspBuilder*) setStUserBaseInfoNBuilder:(UserBaseInfoNetBuilder*) builderForValue {
   return [self setStUserBaseInfoN:[builderForValue build]];
 }
 - (SCGetBenefitsRspBuilder*) mergeStUserBaseInfoN:(UserBaseInfoNet*) value {
-  if (resultScgetBenefitsRsp.hasStUserBaseInfoN &&
-      resultScgetBenefitsRsp.stUserBaseInfoN != [UserBaseInfoNet defaultInstance]) {
-    resultScgetBenefitsRsp.stUserBaseInfoN =
-      [[[UserBaseInfoNet builderWithPrototype:resultScgetBenefitsRsp.stUserBaseInfoN] mergeFrom:value] buildPartial];
+  if (result.hasStUserBaseInfoN &&
+      result.stUserBaseInfoN != [UserBaseInfoNet defaultInstance]) {
+    result.stUserBaseInfoN =
+      [[[UserBaseInfoNet builderWithPrototype:result.stUserBaseInfoN] mergeFrom:value] buildPartial];
   } else {
-    resultScgetBenefitsRsp.stUserBaseInfoN = value;
+    result.stUserBaseInfoN = value;
   }
-  resultScgetBenefitsRsp.hasStUserBaseInfoN = YES;
+  result.hasStUserBaseInfoN = YES;
   return self;
 }
 - (SCGetBenefitsRspBuilder*) clearStUserBaseInfoN {
-  resultScgetBenefitsRsp.hasStUserBaseInfoN = NO;
-  resultScgetBenefitsRsp.stUserBaseInfoN = [UserBaseInfoNet defaultInstance];
+  result.hasStUserBaseInfoN = NO;
+  result.stUserBaseInfoN = [UserBaseInfoNet defaultInstance];
   return self;
 }
 - (BOOL) hasLCoin {
-  return resultScgetBenefitsRsp.hasLCoin;
+  return result.hasLCoin;
 }
 - (SInt64) lCoin {
-  return resultScgetBenefitsRsp.lCoin;
+  return result.lCoin;
 }
 - (SCGetBenefitsRspBuilder*) setLCoin:(SInt64) value {
-  resultScgetBenefitsRsp.hasLCoin = YES;
-  resultScgetBenefitsRsp.lCoin = value;
+  result.hasLCoin = YES;
+  result.lCoin = value;
   return self;
 }
 - (SCGetBenefitsRspBuilder*) clearLCoin {
-  resultScgetBenefitsRsp.hasLCoin = NO;
-  resultScgetBenefitsRsp.lCoin = 0L;
+  result.hasLCoin = NO;
+  result.lCoin = 0L;
   return self;
 }
 - (BOOL) hasLPopularity {
-  return resultScgetBenefitsRsp.hasLPopularity;
+  return result.hasLPopularity;
 }
 - (SInt64) lPopularity {
-  return resultScgetBenefitsRsp.lPopularity;
+  return result.lPopularity;
 }
 - (SCGetBenefitsRspBuilder*) setLPopularity:(SInt64) value {
-  resultScgetBenefitsRsp.hasLPopularity = YES;
-  resultScgetBenefitsRsp.lPopularity = value;
+  result.hasLPopularity = YES;
+  result.lPopularity = value;
   return self;
 }
 - (SCGetBenefitsRspBuilder*) clearLPopularity {
-  resultScgetBenefitsRsp.hasLPopularity = NO;
-  resultScgetBenefitsRsp.lPopularity = 0L;
+  result.hasLPopularity = NO;
+  result.lPopularity = 0L;
   return self;
 }
 - (BOOL) hasLSystemMsgId {
-  return resultScgetBenefitsRsp.hasLSystemMsgId;
+  return result.hasLSystemMsgId;
 }
 - (SInt64) lSystemMsgId {
-  return resultScgetBenefitsRsp.lSystemMsgId;
+  return result.lSystemMsgId;
 }
 - (SCGetBenefitsRspBuilder*) setLSystemMsgId:(SInt64) value {
-  resultScgetBenefitsRsp.hasLSystemMsgId = YES;
-  resultScgetBenefitsRsp.lSystemMsgId = value;
+  result.hasLSystemMsgId = YES;
+  result.lSystemMsgId = value;
   return self;
 }
 - (SCGetBenefitsRspBuilder*) clearLSystemMsgId {
-  resultScgetBenefitsRsp.hasLSystemMsgId = NO;
-  resultScgetBenefitsRsp.lSystemMsgId = 0L;
+  result.hasLSystemMsgId = NO;
+  result.lSystemMsgId = 0L;
   return self;
 }
 @end
@@ -20153,88 +19180,88 @@ static SCGetBenefitsRsp* defaultSCGetBenefitsRspInstance = nil;
 - (BOOL) hasLFlashPageId {
   return !!hasLFlashPageId_;
 }
-- (void) setHasLFlashPageId:(BOOL) _value_ {
-  hasLFlashPageId_ = !!_value_;
+- (void) setHasLFlashPageId:(BOOL) value_ {
+  hasLFlashPageId_ = !!value_;
 }
 @synthesize lFlashPageId;
 - (BOOL) hasSFlashUrl {
   return !!hasSFlashUrl_;
 }
-- (void) setHasSFlashUrl:(BOOL) _value_ {
-  hasSFlashUrl_ = !!_value_;
+- (void) setHasSFlashUrl:(BOOL) value_ {
+  hasSFlashUrl_ = !!value_;
 }
 @synthesize sFlashUrl;
 - (BOOL) hasIBeginTime {
   return !!hasIBeginTime_;
 }
-- (void) setHasIBeginTime:(BOOL) _value_ {
-  hasIBeginTime_ = !!_value_;
+- (void) setHasIBeginTime:(BOOL) value_ {
+  hasIBeginTime_ = !!value_;
 }
 @synthesize iBeginTime;
 - (BOOL) hasIEndTime {
   return !!hasIEndTime_;
 }
-- (void) setHasIEndTime:(BOOL) _value_ {
-  hasIEndTime_ = !!_value_;
+- (void) setHasIEndTime:(BOOL) value_ {
+  hasIEndTime_ = !!value_;
 }
 @synthesize iEndTime;
 - (BOOL) hasIDuration {
   return !!hasIDuration_;
 }
-- (void) setHasIDuration:(BOOL) _value_ {
-  hasIDuration_ = !!_value_;
+- (void) setHasIDuration:(BOOL) value_ {
+  hasIDuration_ = !!value_;
 }
 @synthesize iDuration;
 - (BOOL) hasEFlashPageActType {
   return !!hasEFlashPageActType_;
 }
-- (void) setHasEFlashPageActType:(BOOL) _value_ {
-  hasEFlashPageActType_ = !!_value_;
+- (void) setHasEFlashPageActType:(BOOL) value_ {
+  hasEFlashPageActType_ = !!value_;
 }
 @synthesize eFlashPageActType;
 - (BOOL) hasSJumpUrl {
   return !!hasSJumpUrl_;
 }
-- (void) setHasSJumpUrl:(BOOL) _value_ {
-  hasSJumpUrl_ = !!_value_;
+- (void) setHasSJumpUrl:(BOOL) value_ {
+  hasSJumpUrl_ = !!value_;
 }
 @synthesize sJumpUrl;
 - (BOOL) hasSNativeExtra {
   return !!hasSNativeExtra_;
 }
-- (void) setHasSNativeExtra:(BOOL) _value_ {
-  hasSNativeExtra_ = !!_value_;
+- (void) setHasSNativeExtra:(BOOL) value_ {
+  hasSNativeExtra_ = !!value_;
 }
 @synthesize sNativeExtra;
 - (BOOL) hasSUrlStitle {
   return !!hasSUrlStitle_;
 }
-- (void) setHasSUrlStitle:(BOOL) _value_ {
-  hasSUrlStitle_ = !!_value_;
+- (void) setHasSUrlStitle:(BOOL) value_ {
+  hasSUrlStitle_ = !!value_;
 }
 @synthesize sUrlStitle;
 - (BOOL) hasSUrlSimage {
   return !!hasSUrlSimage_;
 }
-- (void) setHasSUrlSimage:(BOOL) _value_ {
-  hasSUrlSimage_ = !!_value_;
+- (void) setHasSUrlSimage:(BOOL) value_ {
+  hasSUrlSimage_ = !!value_;
 }
 @synthesize sUrlSimage;
 - (BOOL) hasSUrlSummary {
   return !!hasSUrlSummary_;
 }
-- (void) setHasSUrlSummary:(BOOL) _value_ {
-  hasSUrlSummary_ = !!_value_;
+- (void) setHasSUrlSummary:(BOOL) value_ {
+  hasSUrlSummary_ = !!value_;
 }
 @synthesize sUrlSummary;
 - (BOOL) hasIStartTimes {
   return !!hasIStartTimes_;
 }
-- (void) setHasIStartTimes:(BOOL) _value_ {
-  hasIStartTimes_ = !!_value_;
+- (void) setHasIStartTimes:(BOOL) value_ {
+  hasIStartTimes_ = !!value_;
 }
 @synthesize iStartTimes;
-- (instancetype) init {
+- (id) init {
   if ((self = [super init])) {
     self.lFlashPageId = 0L;
     self.sFlashUrl = @"";
@@ -20257,10 +19284,10 @@ static FlashPageInfo* defaultFlashPageInfoInstance = nil;
     defaultFlashPageInfoInstance = [[FlashPageInfo alloc] init];
   }
 }
-+ (instancetype) defaultInstance {
++ (FlashPageInfo*) defaultInstance {
   return defaultFlashPageInfoInstance;
 }
-- (instancetype) defaultInstance {
+- (FlashPageInfo*) defaultInstance {
   return defaultFlashPageInfoInstance;
 }
 - (BOOL) isInitialized {
@@ -20405,7 +19432,7 @@ static FlashPageInfo* defaultFlashPageInfoInstance = nil;
     [output appendFormat:@"%@%@: %@\n", indent, @"iDuration", [NSNumber numberWithInteger:self.iDuration]];
   }
   if (self.hasEFlashPageActType) {
-    [output appendFormat:@"%@%@: %@\n", indent, @"eFlashPageActType", NSStringFromFLASH_PAGE_ACT_TYPE(self.eFlashPageActType)];
+    [output appendFormat:@"%@%@: %d\n", indent, @"eFlashPageActType", self.eFlashPageActType];
   }
   if (self.hasSJumpUrl) {
     [output appendFormat:@"%@%@: %@\n", indent, @"sJumpUrl", self.sJumpUrl];
@@ -20426,45 +19453,6 @@ static FlashPageInfo* defaultFlashPageInfoInstance = nil;
     [output appendFormat:@"%@%@: %@\n", indent, @"iStartTimes", [NSNumber numberWithInteger:self.iStartTimes]];
   }
   [self.unknownFields writeDescriptionTo:output withIndent:indent];
-}
-- (void) storeInDictionary:(NSMutableDictionary *)dictionary {
-  if (self.hasLFlashPageId) {
-    [dictionary setObject: [NSNumber numberWithLongLong:self.lFlashPageId] forKey: @"lFlashPageId"];
-  }
-  if (self.hasSFlashUrl) {
-    [dictionary setObject: self.sFlashUrl forKey: @"sFlashUrl"];
-  }
-  if (self.hasIBeginTime) {
-    [dictionary setObject: [NSNumber numberWithLongLong:self.iBeginTime] forKey: @"iBeginTime"];
-  }
-  if (self.hasIEndTime) {
-    [dictionary setObject: [NSNumber numberWithLongLong:self.iEndTime] forKey: @"iEndTime"];
-  }
-  if (self.hasIDuration) {
-    [dictionary setObject: [NSNumber numberWithInteger:self.iDuration] forKey: @"iDuration"];
-  }
-  if (self.hasEFlashPageActType) {
-    [dictionary setObject: @(self.eFlashPageActType) forKey: @"eFlashPageActType"];
-  }
-  if (self.hasSJumpUrl) {
-    [dictionary setObject: self.sJumpUrl forKey: @"sJumpUrl"];
-  }
-  if (self.hasSNativeExtra) {
-    [dictionary setObject: self.sNativeExtra forKey: @"sNativeExtra"];
-  }
-  if (self.hasSUrlStitle) {
-    [dictionary setObject: self.sUrlStitle forKey: @"sUrlStitle"];
-  }
-  if (self.hasSUrlSimage) {
-    [dictionary setObject: self.sUrlSimage forKey: @"sUrlSimage"];
-  }
-  if (self.hasSUrlSummary) {
-    [dictionary setObject: self.sUrlSummary forKey: @"sUrlSummary"];
-  }
-  if (self.hasIStartTimes) {
-    [dictionary setObject: [NSNumber numberWithInteger:self.iStartTimes] forKey: @"iStartTimes"];
-  }
-  [self.unknownFields storeInDictionary:dictionary];
 }
 - (BOOL) isEqual:(id)other {
   if (other == self) {
@@ -20545,26 +19533,26 @@ static FlashPageInfo* defaultFlashPageInfoInstance = nil;
 @end
 
 @interface FlashPageInfoBuilder()
-@property (strong) FlashPageInfo* resultFlashPageInfo;
+@property (strong) FlashPageInfo* result;
 @end
 
 @implementation FlashPageInfoBuilder
-@synthesize resultFlashPageInfo;
-- (instancetype) init {
+@synthesize result;
+- (id) init {
   if ((self = [super init])) {
-    self.resultFlashPageInfo = [[FlashPageInfo alloc] init];
+    self.result = [[FlashPageInfo alloc] init];
   }
   return self;
 }
 - (PBGeneratedMessage*) internalGetResult {
-  return resultFlashPageInfo;
+  return result;
 }
 - (FlashPageInfoBuilder*) clear {
-  self.resultFlashPageInfo = [[FlashPageInfo alloc] init];
+  self.result = [[FlashPageInfo alloc] init];
   return self;
 }
 - (FlashPageInfoBuilder*) clone {
-  return [FlashPageInfo builderWithPrototype:resultFlashPageInfo];
+  return [FlashPageInfo builderWithPrototype:result];
 }
 - (FlashPageInfo*) defaultInstance {
   return [FlashPageInfo defaultInstance];
@@ -20574,8 +19562,8 @@ static FlashPageInfo* defaultFlashPageInfoInstance = nil;
   return [self buildPartial];
 }
 - (FlashPageInfo*) buildPartial {
-  FlashPageInfo* returnMe = resultFlashPageInfo;
-  self.resultFlashPageInfo = nil;
+  FlashPageInfo* returnMe = result;
+  self.result = nil;
   return returnMe;
 }
 - (FlashPageInfoBuilder*) mergeFrom:(FlashPageInfo*) other {
@@ -20696,195 +19684,195 @@ static FlashPageInfo* defaultFlashPageInfoInstance = nil;
   }
 }
 - (BOOL) hasLFlashPageId {
-  return resultFlashPageInfo.hasLFlashPageId;
+  return result.hasLFlashPageId;
 }
 - (SInt64) lFlashPageId {
-  return resultFlashPageInfo.lFlashPageId;
+  return result.lFlashPageId;
 }
 - (FlashPageInfoBuilder*) setLFlashPageId:(SInt64) value {
-  resultFlashPageInfo.hasLFlashPageId = YES;
-  resultFlashPageInfo.lFlashPageId = value;
+  result.hasLFlashPageId = YES;
+  result.lFlashPageId = value;
   return self;
 }
 - (FlashPageInfoBuilder*) clearLFlashPageId {
-  resultFlashPageInfo.hasLFlashPageId = NO;
-  resultFlashPageInfo.lFlashPageId = 0L;
+  result.hasLFlashPageId = NO;
+  result.lFlashPageId = 0L;
   return self;
 }
 - (BOOL) hasSFlashUrl {
-  return resultFlashPageInfo.hasSFlashUrl;
+  return result.hasSFlashUrl;
 }
 - (NSString*) sFlashUrl {
-  return resultFlashPageInfo.sFlashUrl;
+  return result.sFlashUrl;
 }
 - (FlashPageInfoBuilder*) setSFlashUrl:(NSString*) value {
-  resultFlashPageInfo.hasSFlashUrl = YES;
-  resultFlashPageInfo.sFlashUrl = value;
+  result.hasSFlashUrl = YES;
+  result.sFlashUrl = value;
   return self;
 }
 - (FlashPageInfoBuilder*) clearSFlashUrl {
-  resultFlashPageInfo.hasSFlashUrl = NO;
-  resultFlashPageInfo.sFlashUrl = @"";
+  result.hasSFlashUrl = NO;
+  result.sFlashUrl = @"";
   return self;
 }
 - (BOOL) hasIBeginTime {
-  return resultFlashPageInfo.hasIBeginTime;
+  return result.hasIBeginTime;
 }
 - (SInt64) iBeginTime {
-  return resultFlashPageInfo.iBeginTime;
+  return result.iBeginTime;
 }
 - (FlashPageInfoBuilder*) setIBeginTime:(SInt64) value {
-  resultFlashPageInfo.hasIBeginTime = YES;
-  resultFlashPageInfo.iBeginTime = value;
+  result.hasIBeginTime = YES;
+  result.iBeginTime = value;
   return self;
 }
 - (FlashPageInfoBuilder*) clearIBeginTime {
-  resultFlashPageInfo.hasIBeginTime = NO;
-  resultFlashPageInfo.iBeginTime = 0L;
+  result.hasIBeginTime = NO;
+  result.iBeginTime = 0L;
   return self;
 }
 - (BOOL) hasIEndTime {
-  return resultFlashPageInfo.hasIEndTime;
+  return result.hasIEndTime;
 }
 - (SInt64) iEndTime {
-  return resultFlashPageInfo.iEndTime;
+  return result.iEndTime;
 }
 - (FlashPageInfoBuilder*) setIEndTime:(SInt64) value {
-  resultFlashPageInfo.hasIEndTime = YES;
-  resultFlashPageInfo.iEndTime = value;
+  result.hasIEndTime = YES;
+  result.iEndTime = value;
   return self;
 }
 - (FlashPageInfoBuilder*) clearIEndTime {
-  resultFlashPageInfo.hasIEndTime = NO;
-  resultFlashPageInfo.iEndTime = 0L;
+  result.hasIEndTime = NO;
+  result.iEndTime = 0L;
   return self;
 }
 - (BOOL) hasIDuration {
-  return resultFlashPageInfo.hasIDuration;
+  return result.hasIDuration;
 }
 - (SInt32) iDuration {
-  return resultFlashPageInfo.iDuration;
+  return result.iDuration;
 }
 - (FlashPageInfoBuilder*) setIDuration:(SInt32) value {
-  resultFlashPageInfo.hasIDuration = YES;
-  resultFlashPageInfo.iDuration = value;
+  result.hasIDuration = YES;
+  result.iDuration = value;
   return self;
 }
 - (FlashPageInfoBuilder*) clearIDuration {
-  resultFlashPageInfo.hasIDuration = NO;
-  resultFlashPageInfo.iDuration = 0;
+  result.hasIDuration = NO;
+  result.iDuration = 0;
   return self;
 }
 - (BOOL) hasEFlashPageActType {
-  return resultFlashPageInfo.hasEFlashPageActType;
+  return result.hasEFlashPageActType;
 }
 - (FLASH_PAGE_ACT_TYPE) eFlashPageActType {
-  return resultFlashPageInfo.eFlashPageActType;
+  return result.eFlashPageActType;
 }
 - (FlashPageInfoBuilder*) setEFlashPageActType:(FLASH_PAGE_ACT_TYPE) value {
-  resultFlashPageInfo.hasEFlashPageActType = YES;
-  resultFlashPageInfo.eFlashPageActType = value;
+  result.hasEFlashPageActType = YES;
+  result.eFlashPageActType = value;
   return self;
 }
 - (FlashPageInfoBuilder*) clearEFlashPageActType {
-  resultFlashPageInfo.hasEFlashPageActType = NO;
-  resultFlashPageInfo.eFlashPageActType = FLASH_PAGE_ACT_TYPEFlashPageActNoType;
+  result.hasEFlashPageActType = NO;
+  result.eFlashPageActType = FLASH_PAGE_ACT_TYPEFlashPageActNoType;
   return self;
 }
 - (BOOL) hasSJumpUrl {
-  return resultFlashPageInfo.hasSJumpUrl;
+  return result.hasSJumpUrl;
 }
 - (NSString*) sJumpUrl {
-  return resultFlashPageInfo.sJumpUrl;
+  return result.sJumpUrl;
 }
 - (FlashPageInfoBuilder*) setSJumpUrl:(NSString*) value {
-  resultFlashPageInfo.hasSJumpUrl = YES;
-  resultFlashPageInfo.sJumpUrl = value;
+  result.hasSJumpUrl = YES;
+  result.sJumpUrl = value;
   return self;
 }
 - (FlashPageInfoBuilder*) clearSJumpUrl {
-  resultFlashPageInfo.hasSJumpUrl = NO;
-  resultFlashPageInfo.sJumpUrl = @"";
+  result.hasSJumpUrl = NO;
+  result.sJumpUrl = @"";
   return self;
 }
 - (BOOL) hasSNativeExtra {
-  return resultFlashPageInfo.hasSNativeExtra;
+  return result.hasSNativeExtra;
 }
 - (NSString*) sNativeExtra {
-  return resultFlashPageInfo.sNativeExtra;
+  return result.sNativeExtra;
 }
 - (FlashPageInfoBuilder*) setSNativeExtra:(NSString*) value {
-  resultFlashPageInfo.hasSNativeExtra = YES;
-  resultFlashPageInfo.sNativeExtra = value;
+  result.hasSNativeExtra = YES;
+  result.sNativeExtra = value;
   return self;
 }
 - (FlashPageInfoBuilder*) clearSNativeExtra {
-  resultFlashPageInfo.hasSNativeExtra = NO;
-  resultFlashPageInfo.sNativeExtra = @"";
+  result.hasSNativeExtra = NO;
+  result.sNativeExtra = @"";
   return self;
 }
 - (BOOL) hasSUrlStitle {
-  return resultFlashPageInfo.hasSUrlStitle;
+  return result.hasSUrlStitle;
 }
 - (NSString*) sUrlStitle {
-  return resultFlashPageInfo.sUrlStitle;
+  return result.sUrlStitle;
 }
 - (FlashPageInfoBuilder*) setSUrlStitle:(NSString*) value {
-  resultFlashPageInfo.hasSUrlStitle = YES;
-  resultFlashPageInfo.sUrlStitle = value;
+  result.hasSUrlStitle = YES;
+  result.sUrlStitle = value;
   return self;
 }
 - (FlashPageInfoBuilder*) clearSUrlStitle {
-  resultFlashPageInfo.hasSUrlStitle = NO;
-  resultFlashPageInfo.sUrlStitle = @"";
+  result.hasSUrlStitle = NO;
+  result.sUrlStitle = @"";
   return self;
 }
 - (BOOL) hasSUrlSimage {
-  return resultFlashPageInfo.hasSUrlSimage;
+  return result.hasSUrlSimage;
 }
 - (NSString*) sUrlSimage {
-  return resultFlashPageInfo.sUrlSimage;
+  return result.sUrlSimage;
 }
 - (FlashPageInfoBuilder*) setSUrlSimage:(NSString*) value {
-  resultFlashPageInfo.hasSUrlSimage = YES;
-  resultFlashPageInfo.sUrlSimage = value;
+  result.hasSUrlSimage = YES;
+  result.sUrlSimage = value;
   return self;
 }
 - (FlashPageInfoBuilder*) clearSUrlSimage {
-  resultFlashPageInfo.hasSUrlSimage = NO;
-  resultFlashPageInfo.sUrlSimage = @"";
+  result.hasSUrlSimage = NO;
+  result.sUrlSimage = @"";
   return self;
 }
 - (BOOL) hasSUrlSummary {
-  return resultFlashPageInfo.hasSUrlSummary;
+  return result.hasSUrlSummary;
 }
 - (NSString*) sUrlSummary {
-  return resultFlashPageInfo.sUrlSummary;
+  return result.sUrlSummary;
 }
 - (FlashPageInfoBuilder*) setSUrlSummary:(NSString*) value {
-  resultFlashPageInfo.hasSUrlSummary = YES;
-  resultFlashPageInfo.sUrlSummary = value;
+  result.hasSUrlSummary = YES;
+  result.sUrlSummary = value;
   return self;
 }
 - (FlashPageInfoBuilder*) clearSUrlSummary {
-  resultFlashPageInfo.hasSUrlSummary = NO;
-  resultFlashPageInfo.sUrlSummary = @"";
+  result.hasSUrlSummary = NO;
+  result.sUrlSummary = @"";
   return self;
 }
 - (BOOL) hasIStartTimes {
-  return resultFlashPageInfo.hasIStartTimes;
+  return result.hasIStartTimes;
 }
 - (SInt32) iStartTimes {
-  return resultFlashPageInfo.iStartTimes;
+  return result.iStartTimes;
 }
 - (FlashPageInfoBuilder*) setIStartTimes:(SInt32) value {
-  resultFlashPageInfo.hasIStartTimes = YES;
-  resultFlashPageInfo.iStartTimes = value;
+  result.hasIStartTimes = YES;
+  result.iStartTimes = value;
   return self;
 }
 - (FlashPageInfoBuilder*) clearIStartTimes {
-  resultFlashPageInfo.hasIStartTimes = NO;
-  resultFlashPageInfo.iStartTimes = 0;
+  result.hasIStartTimes = NO;
+  result.iStartTimes = 0;
   return self;
 }
 @end
@@ -20902,39 +19890,39 @@ static FlashPageInfo* defaultFlashPageInfoInstance = nil;
 - (BOOL) hasUuid {
   return !!hasUuid_;
 }
-- (void) setHasUuid:(BOOL) _value_ {
-  hasUuid_ = !!_value_;
+- (void) setHasUuid:(BOOL) value_ {
+  hasUuid_ = !!value_;
 }
 @synthesize uuid;
 - (BOOL) hasIScreenWidth {
   return !!hasIScreenWidth_;
 }
-- (void) setHasIScreenWidth:(BOOL) _value_ {
-  hasIScreenWidth_ = !!_value_;
+- (void) setHasIScreenWidth:(BOOL) value_ {
+  hasIScreenWidth_ = !!value_;
 }
 @synthesize iScreenWidth;
 - (BOOL) hasIScreenHeight {
   return !!hasIScreenHeight_;
 }
-- (void) setHasIScreenHeight:(BOOL) _value_ {
-  hasIScreenHeight_ = !!_value_;
+- (void) setHasIScreenHeight:(BOOL) value_ {
+  hasIScreenHeight_ = !!value_;
 }
 @synthesize iScreenHeight;
 - (BOOL) hasELanguageType {
   return !!hasELanguageType_;
 }
-- (void) setHasELanguageType:(BOOL) _value_ {
-  hasELanguageType_ = !!_value_;
+- (void) setHasELanguageType:(BOOL) value_ {
+  hasELanguageType_ = !!value_;
 }
 @synthesize eLanguageType;
 - (BOOL) hasILanguageType {
   return !!hasILanguageType_;
 }
-- (void) setHasILanguageType:(BOOL) _value_ {
-  hasILanguageType_ = !!_value_;
+- (void) setHasILanguageType:(BOOL) value_ {
+  hasILanguageType_ = !!value_;
 }
 @synthesize iLanguageType;
-- (instancetype) init {
+- (id) init {
   if ((self = [super init])) {
     self.uuid = 0L;
     self.iScreenWidth = 0;
@@ -20950,10 +19938,10 @@ static CSGetFlashPageInfos* defaultCSGetFlashPageInfosInstance = nil;
     defaultCSGetFlashPageInfosInstance = [[CSGetFlashPageInfos alloc] init];
   }
 }
-+ (instancetype) defaultInstance {
++ (CSGetFlashPageInfos*) defaultInstance {
   return defaultCSGetFlashPageInfosInstance;
 }
-- (instancetype) defaultInstance {
+- (CSGetFlashPageInfos*) defaultInstance {
   return defaultCSGetFlashPageInfosInstance;
 }
 - (BOOL) isInitialized {
@@ -21047,30 +20035,12 @@ static CSGetFlashPageInfos* defaultCSGetFlashPageInfosInstance = nil;
     [output appendFormat:@"%@%@: %@\n", indent, @"iScreenHeight", [NSNumber numberWithInteger:self.iScreenHeight]];
   }
   if (self.hasELanguageType) {
-    [output appendFormat:@"%@%@: %@\n", indent, @"eLanguageType", NSStringFromLANGUAGE_TYPE(self.eLanguageType)];
+    [output appendFormat:@"%@%@: %d\n", indent, @"eLanguageType", self.eLanguageType];
   }
   if (self.hasILanguageType) {
     [output appendFormat:@"%@%@: %@\n", indent, @"iLanguageType", [NSNumber numberWithInteger:self.iLanguageType]];
   }
   [self.unknownFields writeDescriptionTo:output withIndent:indent];
-}
-- (void) storeInDictionary:(NSMutableDictionary *)dictionary {
-  if (self.hasUuid) {
-    [dictionary setObject: [NSNumber numberWithLongLong:self.uuid] forKey: @"uuid"];
-  }
-  if (self.hasIScreenWidth) {
-    [dictionary setObject: [NSNumber numberWithInteger:self.iScreenWidth] forKey: @"iScreenWidth"];
-  }
-  if (self.hasIScreenHeight) {
-    [dictionary setObject: [NSNumber numberWithInteger:self.iScreenHeight] forKey: @"iScreenHeight"];
-  }
-  if (self.hasELanguageType) {
-    [dictionary setObject: @(self.eLanguageType) forKey: @"eLanguageType"];
-  }
-  if (self.hasILanguageType) {
-    [dictionary setObject: [NSNumber numberWithInteger:self.iLanguageType] forKey: @"iLanguageType"];
-  }
-  [self.unknownFields storeInDictionary:dictionary];
 }
 - (BOOL) isEqual:(id)other {
   if (other == self) {
@@ -21116,26 +20086,26 @@ static CSGetFlashPageInfos* defaultCSGetFlashPageInfosInstance = nil;
 @end
 
 @interface CSGetFlashPageInfosBuilder()
-@property (strong) CSGetFlashPageInfos* resultCsgetFlashPageInfos;
+@property (strong) CSGetFlashPageInfos* result;
 @end
 
 @implementation CSGetFlashPageInfosBuilder
-@synthesize resultCsgetFlashPageInfos;
-- (instancetype) init {
+@synthesize result;
+- (id) init {
   if ((self = [super init])) {
-    self.resultCsgetFlashPageInfos = [[CSGetFlashPageInfos alloc] init];
+    self.result = [[CSGetFlashPageInfos alloc] init];
   }
   return self;
 }
 - (PBGeneratedMessage*) internalGetResult {
-  return resultCsgetFlashPageInfos;
+  return result;
 }
 - (CSGetFlashPageInfosBuilder*) clear {
-  self.resultCsgetFlashPageInfos = [[CSGetFlashPageInfos alloc] init];
+  self.result = [[CSGetFlashPageInfos alloc] init];
   return self;
 }
 - (CSGetFlashPageInfosBuilder*) clone {
-  return [CSGetFlashPageInfos builderWithPrototype:resultCsgetFlashPageInfos];
+  return [CSGetFlashPageInfos builderWithPrototype:result];
 }
 - (CSGetFlashPageInfos*) defaultInstance {
   return [CSGetFlashPageInfos defaultInstance];
@@ -21145,8 +20115,8 @@ static CSGetFlashPageInfos* defaultCSGetFlashPageInfosInstance = nil;
   return [self buildPartial];
 }
 - (CSGetFlashPageInfos*) buildPartial {
-  CSGetFlashPageInfos* returnMe = resultCsgetFlashPageInfos;
-  self.resultCsgetFlashPageInfos = nil;
+  CSGetFlashPageInfos* returnMe = result;
+  self.result = nil;
   return returnMe;
 }
 - (CSGetFlashPageInfosBuilder*) mergeFrom:(CSGetFlashPageInfos*) other {
@@ -21218,90 +20188,90 @@ static CSGetFlashPageInfos* defaultCSGetFlashPageInfosInstance = nil;
   }
 }
 - (BOOL) hasUuid {
-  return resultCsgetFlashPageInfos.hasUuid;
+  return result.hasUuid;
 }
 - (SInt64) uuid {
-  return resultCsgetFlashPageInfos.uuid;
+  return result.uuid;
 }
 - (CSGetFlashPageInfosBuilder*) setUuid:(SInt64) value {
-  resultCsgetFlashPageInfos.hasUuid = YES;
-  resultCsgetFlashPageInfos.uuid = value;
+  result.hasUuid = YES;
+  result.uuid = value;
   return self;
 }
 - (CSGetFlashPageInfosBuilder*) clearUuid {
-  resultCsgetFlashPageInfos.hasUuid = NO;
-  resultCsgetFlashPageInfos.uuid = 0L;
+  result.hasUuid = NO;
+  result.uuid = 0L;
   return self;
 }
 - (BOOL) hasIScreenWidth {
-  return resultCsgetFlashPageInfos.hasIScreenWidth;
+  return result.hasIScreenWidth;
 }
 - (SInt32) iScreenWidth {
-  return resultCsgetFlashPageInfos.iScreenWidth;
+  return result.iScreenWidth;
 }
 - (CSGetFlashPageInfosBuilder*) setIScreenWidth:(SInt32) value {
-  resultCsgetFlashPageInfos.hasIScreenWidth = YES;
-  resultCsgetFlashPageInfos.iScreenWidth = value;
+  result.hasIScreenWidth = YES;
+  result.iScreenWidth = value;
   return self;
 }
 - (CSGetFlashPageInfosBuilder*) clearIScreenWidth {
-  resultCsgetFlashPageInfos.hasIScreenWidth = NO;
-  resultCsgetFlashPageInfos.iScreenWidth = 0;
+  result.hasIScreenWidth = NO;
+  result.iScreenWidth = 0;
   return self;
 }
 - (BOOL) hasIScreenHeight {
-  return resultCsgetFlashPageInfos.hasIScreenHeight;
+  return result.hasIScreenHeight;
 }
 - (SInt32) iScreenHeight {
-  return resultCsgetFlashPageInfos.iScreenHeight;
+  return result.iScreenHeight;
 }
 - (CSGetFlashPageInfosBuilder*) setIScreenHeight:(SInt32) value {
-  resultCsgetFlashPageInfos.hasIScreenHeight = YES;
-  resultCsgetFlashPageInfos.iScreenHeight = value;
+  result.hasIScreenHeight = YES;
+  result.iScreenHeight = value;
   return self;
 }
 - (CSGetFlashPageInfosBuilder*) clearIScreenHeight {
-  resultCsgetFlashPageInfos.hasIScreenHeight = NO;
-  resultCsgetFlashPageInfos.iScreenHeight = 0;
+  result.hasIScreenHeight = NO;
+  result.iScreenHeight = 0;
   return self;
 }
 - (BOOL) hasELanguageType {
-  return resultCsgetFlashPageInfos.hasELanguageType;
+  return result.hasELanguageType;
 }
 - (LANGUAGE_TYPE) eLanguageType {
-  return resultCsgetFlashPageInfos.eLanguageType;
+  return result.eLanguageType;
 }
 - (CSGetFlashPageInfosBuilder*) setELanguageType:(LANGUAGE_TYPE) value {
-  resultCsgetFlashPageInfos.hasELanguageType = YES;
-  resultCsgetFlashPageInfos.eLanguageType = value;
+  result.hasELanguageType = YES;
+  result.eLanguageType = value;
   return self;
 }
 - (CSGetFlashPageInfosBuilder*) clearELanguageType {
-  resultCsgetFlashPageInfos.hasELanguageType = NO;
-  resultCsgetFlashPageInfos.eLanguageType = LANGUAGE_TYPELanguageTypeSimplifiedChinese;
+  result.hasELanguageType = NO;
+  result.eLanguageType = LANGUAGE_TYPELanguageTypeSimplifiedChinese;
   return self;
 }
 - (BOOL) hasILanguageType {
-  return resultCsgetFlashPageInfos.hasILanguageType;
+  return result.hasILanguageType;
 }
 - (SInt32) iLanguageType {
-  return resultCsgetFlashPageInfos.iLanguageType;
+  return result.iLanguageType;
 }
 - (CSGetFlashPageInfosBuilder*) setILanguageType:(SInt32) value {
-  resultCsgetFlashPageInfos.hasILanguageType = YES;
-  resultCsgetFlashPageInfos.iLanguageType = value;
+  result.hasILanguageType = YES;
+  result.iLanguageType = value;
   return self;
 }
 - (CSGetFlashPageInfosBuilder*) clearILanguageType {
-  resultCsgetFlashPageInfos.hasILanguageType = NO;
-  resultCsgetFlashPageInfos.iLanguageType = 0;
+  result.hasILanguageType = NO;
+  result.iLanguageType = 0;
   return self;
 }
 @end
 
 @interface SCGetFlashPageInfosRsp ()
 @property ERROR_CODE_TYPE eErrCode;
-@property (strong) NSMutableArray<FlashPageInfo*> * vFlashPageInfosArray;
+@property (strong) NSMutableArray * vFlashPageInfosArray;
 @end
 
 @implementation SCGetFlashPageInfosRsp
@@ -21309,13 +20279,13 @@ static CSGetFlashPageInfos* defaultCSGetFlashPageInfosInstance = nil;
 - (BOOL) hasEErrCode {
   return !!hasEErrCode_;
 }
-- (void) setHasEErrCode:(BOOL) _value_ {
-  hasEErrCode_ = !!_value_;
+- (void) setHasEErrCode:(BOOL) value_ {
+  hasEErrCode_ = !!value_;
 }
 @synthesize eErrCode;
 @synthesize vFlashPageInfosArray;
 @dynamic vFlashPageInfos;
-- (instancetype) init {
+- (id) init {
   if ((self = [super init])) {
     self.eErrCode = ERROR_CODE_TYPEErrorCodeTypeSuccess;
   }
@@ -21327,13 +20297,13 @@ static SCGetFlashPageInfosRsp* defaultSCGetFlashPageInfosRspInstance = nil;
     defaultSCGetFlashPageInfosRspInstance = [[SCGetFlashPageInfosRsp alloc] init];
   }
 }
-+ (instancetype) defaultInstance {
++ (SCGetFlashPageInfosRsp*) defaultInstance {
   return defaultSCGetFlashPageInfosRspInstance;
 }
-- (instancetype) defaultInstance {
+- (SCGetFlashPageInfosRsp*) defaultInstance {
   return defaultSCGetFlashPageInfosRspInstance;
 }
-- (NSArray<FlashPageInfo*> *)vFlashPageInfos {
+- (NSArray *)vFlashPageInfos {
   return vFlashPageInfosArray;
 }
 - (FlashPageInfo*)vFlashPageInfosAtIndex:(NSUInteger)index {
@@ -21411,7 +20381,7 @@ static SCGetFlashPageInfosRsp* defaultSCGetFlashPageInfosRspInstance = nil;
 }
 - (void) writeDescriptionTo:(NSMutableString*) output withIndent:(NSString*) indent {
   if (self.hasEErrCode) {
-    [output appendFormat:@"%@%@: %@\n", indent, @"eErrCode", NSStringFromERROR_CODE_TYPE(self.eErrCode)];
+    [output appendFormat:@"%@%@: %d\n", indent, @"eErrCode", self.eErrCode];
   }
   [self.vFlashPageInfosArray enumerateObjectsUsingBlock:^(FlashPageInfo *element, NSUInteger idx, BOOL *stop) {
     [output appendFormat:@"%@%@ {\n", indent, @"vFlashPageInfos"];
@@ -21420,17 +20390,6 @@ static SCGetFlashPageInfosRsp* defaultSCGetFlashPageInfosRspInstance = nil;
     [output appendFormat:@"%@}\n", indent];
   }];
   [self.unknownFields writeDescriptionTo:output withIndent:indent];
-}
-- (void) storeInDictionary:(NSMutableDictionary *)dictionary {
-  if (self.hasEErrCode) {
-    [dictionary setObject: @(self.eErrCode) forKey: @"eErrCode"];
-  }
-  for (FlashPageInfo* element in self.vFlashPageInfosArray) {
-    NSMutableDictionary *elementDictionary = [NSMutableDictionary dictionary];
-    [element storeInDictionary:elementDictionary];
-    [dictionary setObject:[NSDictionary dictionaryWithDictionary:elementDictionary] forKey:@"vFlashPageInfos"];
-  }
-  [self.unknownFields storeInDictionary:dictionary];
 }
 - (BOOL) isEqual:(id)other {
   if (other == self) {
@@ -21460,26 +20419,26 @@ static SCGetFlashPageInfosRsp* defaultSCGetFlashPageInfosRspInstance = nil;
 @end
 
 @interface SCGetFlashPageInfosRspBuilder()
-@property (strong) SCGetFlashPageInfosRsp* resultScgetFlashPageInfosRsp;
+@property (strong) SCGetFlashPageInfosRsp* result;
 @end
 
 @implementation SCGetFlashPageInfosRspBuilder
-@synthesize resultScgetFlashPageInfosRsp;
-- (instancetype) init {
+@synthesize result;
+- (id) init {
   if ((self = [super init])) {
-    self.resultScgetFlashPageInfosRsp = [[SCGetFlashPageInfosRsp alloc] init];
+    self.result = [[SCGetFlashPageInfosRsp alloc] init];
   }
   return self;
 }
 - (PBGeneratedMessage*) internalGetResult {
-  return resultScgetFlashPageInfosRsp;
+  return result;
 }
 - (SCGetFlashPageInfosRspBuilder*) clear {
-  self.resultScgetFlashPageInfosRsp = [[SCGetFlashPageInfosRsp alloc] init];
+  self.result = [[SCGetFlashPageInfosRsp alloc] init];
   return self;
 }
 - (SCGetFlashPageInfosRspBuilder*) clone {
-  return [SCGetFlashPageInfosRsp builderWithPrototype:resultScgetFlashPageInfosRsp];
+  return [SCGetFlashPageInfosRsp builderWithPrototype:result];
 }
 - (SCGetFlashPageInfosRsp*) defaultInstance {
   return [SCGetFlashPageInfosRsp defaultInstance];
@@ -21489,8 +20448,8 @@ static SCGetFlashPageInfosRsp* defaultSCGetFlashPageInfosRspInstance = nil;
   return [self buildPartial];
 }
 - (SCGetFlashPageInfosRsp*) buildPartial {
-  SCGetFlashPageInfosRsp* returnMe = resultScgetFlashPageInfosRsp;
-  self.resultScgetFlashPageInfosRsp = nil;
+  SCGetFlashPageInfosRsp* returnMe = result;
+  self.result = nil;
   return returnMe;
 }
 - (SCGetFlashPageInfosRspBuilder*) mergeFrom:(SCGetFlashPageInfosRsp*) other {
@@ -21501,10 +20460,10 @@ static SCGetFlashPageInfosRsp* defaultSCGetFlashPageInfosRspInstance = nil;
     [self setEErrCode:other.eErrCode];
   }
   if (other.vFlashPageInfosArray.count > 0) {
-    if (resultScgetFlashPageInfosRsp.vFlashPageInfosArray == nil) {
-      resultScgetFlashPageInfosRsp.vFlashPageInfosArray = [[NSMutableArray alloc] initWithArray:other.vFlashPageInfosArray];
+    if (result.vFlashPageInfosArray == nil) {
+      result.vFlashPageInfosArray = [[NSMutableArray alloc] initWithArray:other.vFlashPageInfosArray];
     } else {
-      [resultScgetFlashPageInfosRsp.vFlashPageInfosArray addObjectsFromArray:other.vFlashPageInfosArray];
+      [result.vFlashPageInfosArray addObjectsFromArray:other.vFlashPageInfosArray];
     }
   }
   [self mergeUnknownFields:other.unknownFields];
@@ -21547,40 +20506,40 @@ static SCGetFlashPageInfosRsp* defaultSCGetFlashPageInfosRspInstance = nil;
   }
 }
 - (BOOL) hasEErrCode {
-  return resultScgetFlashPageInfosRsp.hasEErrCode;
+  return result.hasEErrCode;
 }
 - (ERROR_CODE_TYPE) eErrCode {
-  return resultScgetFlashPageInfosRsp.eErrCode;
+  return result.eErrCode;
 }
 - (SCGetFlashPageInfosRspBuilder*) setEErrCode:(ERROR_CODE_TYPE) value {
-  resultScgetFlashPageInfosRsp.hasEErrCode = YES;
-  resultScgetFlashPageInfosRsp.eErrCode = value;
+  result.hasEErrCode = YES;
+  result.eErrCode = value;
   return self;
 }
 - (SCGetFlashPageInfosRspBuilder*) clearEErrCode {
-  resultScgetFlashPageInfosRsp.hasEErrCode = NO;
-  resultScgetFlashPageInfosRsp.eErrCode = ERROR_CODE_TYPEErrorCodeTypeSuccess;
+  result.hasEErrCode = NO;
+  result.eErrCode = ERROR_CODE_TYPEErrorCodeTypeSuccess;
   return self;
 }
-- (NSMutableArray<FlashPageInfo*> *)vFlashPageInfos {
-  return resultScgetFlashPageInfosRsp.vFlashPageInfosArray;
+- (NSMutableArray *)vFlashPageInfos {
+  return result.vFlashPageInfosArray;
 }
 - (FlashPageInfo*)vFlashPageInfosAtIndex:(NSUInteger)index {
-  return [resultScgetFlashPageInfosRsp vFlashPageInfosAtIndex:index];
+  return [result vFlashPageInfosAtIndex:index];
 }
 - (SCGetFlashPageInfosRspBuilder *)addVFlashPageInfos:(FlashPageInfo*)value {
-  if (resultScgetFlashPageInfosRsp.vFlashPageInfosArray == nil) {
-    resultScgetFlashPageInfosRsp.vFlashPageInfosArray = [[NSMutableArray alloc]init];
+  if (result.vFlashPageInfosArray == nil) {
+    result.vFlashPageInfosArray = [[NSMutableArray alloc]init];
   }
-  [resultScgetFlashPageInfosRsp.vFlashPageInfosArray addObject:value];
+  [result.vFlashPageInfosArray addObject:value];
   return self;
 }
-- (SCGetFlashPageInfosRspBuilder *)setVFlashPageInfosArray:(NSArray<FlashPageInfo*> *)array {
-  resultScgetFlashPageInfosRsp.vFlashPageInfosArray = [[NSMutableArray alloc]initWithArray:array];
+- (SCGetFlashPageInfosRspBuilder *)setVFlashPageInfosArray:(NSArray *)array {
+  result.vFlashPageInfosArray = [[NSMutableArray alloc]initWithArray:array];
   return self;
 }
 - (SCGetFlashPageInfosRspBuilder *)clearVFlashPageInfos {
-  resultScgetFlashPageInfosRsp.vFlashPageInfosArray = nil;
+  result.vFlashPageInfosArray = nil;
   return self;
 }
 @end
@@ -21594,11 +20553,11 @@ static SCGetFlashPageInfosRsp* defaultSCGetFlashPageInfosRspInstance = nil;
 - (BOOL) hasUuid {
   return !!hasUuid_;
 }
-- (void) setHasUuid:(BOOL) _value_ {
-  hasUuid_ = !!_value_;
+- (void) setHasUuid:(BOOL) value_ {
+  hasUuid_ = !!value_;
 }
 @synthesize uuid;
-- (instancetype) init {
+- (id) init {
   if ((self = [super init])) {
     self.uuid = 0L;
   }
@@ -21610,10 +20569,10 @@ static CSGetFestivalMode* defaultCSGetFestivalModeInstance = nil;
     defaultCSGetFestivalModeInstance = [[CSGetFestivalMode alloc] init];
   }
 }
-+ (instancetype) defaultInstance {
++ (CSGetFestivalMode*) defaultInstance {
   return defaultCSGetFestivalModeInstance;
 }
-- (instancetype) defaultInstance {
+- (CSGetFestivalMode*) defaultInstance {
   return defaultCSGetFestivalModeInstance;
 }
 - (BOOL) isInitialized {
@@ -21678,12 +20637,6 @@ static CSGetFestivalMode* defaultCSGetFestivalModeInstance = nil;
   }
   [self.unknownFields writeDescriptionTo:output withIndent:indent];
 }
-- (void) storeInDictionary:(NSMutableDictionary *)dictionary {
-  if (self.hasUuid) {
-    [dictionary setObject: [NSNumber numberWithLongLong:self.uuid] forKey: @"uuid"];
-  }
-  [self.unknownFields storeInDictionary:dictionary];
-}
 - (BOOL) isEqual:(id)other {
   if (other == self) {
     return YES;
@@ -21708,26 +20661,26 @@ static CSGetFestivalMode* defaultCSGetFestivalModeInstance = nil;
 @end
 
 @interface CSGetFestivalModeBuilder()
-@property (strong) CSGetFestivalMode* resultCsgetFestivalMode;
+@property (strong) CSGetFestivalMode* result;
 @end
 
 @implementation CSGetFestivalModeBuilder
-@synthesize resultCsgetFestivalMode;
-- (instancetype) init {
+@synthesize result;
+- (id) init {
   if ((self = [super init])) {
-    self.resultCsgetFestivalMode = [[CSGetFestivalMode alloc] init];
+    self.result = [[CSGetFestivalMode alloc] init];
   }
   return self;
 }
 - (PBGeneratedMessage*) internalGetResult {
-  return resultCsgetFestivalMode;
+  return result;
 }
 - (CSGetFestivalModeBuilder*) clear {
-  self.resultCsgetFestivalMode = [[CSGetFestivalMode alloc] init];
+  self.result = [[CSGetFestivalMode alloc] init];
   return self;
 }
 - (CSGetFestivalModeBuilder*) clone {
-  return [CSGetFestivalMode builderWithPrototype:resultCsgetFestivalMode];
+  return [CSGetFestivalMode builderWithPrototype:result];
 }
 - (CSGetFestivalMode*) defaultInstance {
   return [CSGetFestivalMode defaultInstance];
@@ -21737,8 +20690,8 @@ static CSGetFestivalMode* defaultCSGetFestivalModeInstance = nil;
   return [self buildPartial];
 }
 - (CSGetFestivalMode*) buildPartial {
-  CSGetFestivalMode* returnMe = resultCsgetFestivalMode;
-  self.resultCsgetFestivalMode = nil;
+  CSGetFestivalMode* returnMe = result;
+  self.result = nil;
   return returnMe;
 }
 - (CSGetFestivalModeBuilder*) mergeFrom:(CSGetFestivalMode*) other {
@@ -21777,19 +20730,19 @@ static CSGetFestivalMode* defaultCSGetFestivalModeInstance = nil;
   }
 }
 - (BOOL) hasUuid {
-  return resultCsgetFestivalMode.hasUuid;
+  return result.hasUuid;
 }
 - (SInt64) uuid {
-  return resultCsgetFestivalMode.uuid;
+  return result.uuid;
 }
 - (CSGetFestivalModeBuilder*) setUuid:(SInt64) value {
-  resultCsgetFestivalMode.hasUuid = YES;
-  resultCsgetFestivalMode.uuid = value;
+  result.hasUuid = YES;
+  result.uuid = value;
   return self;
 }
 - (CSGetFestivalModeBuilder*) clearUuid {
-  resultCsgetFestivalMode.hasUuid = NO;
-  resultCsgetFestivalMode.uuid = 0L;
+  result.hasUuid = NO;
+  result.uuid = 0L;
   return self;
 }
 @end
@@ -21804,18 +20757,18 @@ static CSGetFestivalMode* defaultCSGetFestivalModeInstance = nil;
 - (BOOL) hasEErrCode {
   return !!hasEErrCode_;
 }
-- (void) setHasEErrCode:(BOOL) _value_ {
-  hasEErrCode_ = !!_value_;
+- (void) setHasEErrCode:(BOOL) value_ {
+  hasEErrCode_ = !!value_;
 }
 @synthesize eErrCode;
 - (BOOL) hasBFestivalMode {
   return !!hasBFestivalMode_;
 }
-- (void) setHasBFestivalMode:(BOOL) _value_ {
-  hasBFestivalMode_ = !!_value_;
+- (void) setHasBFestivalMode:(BOOL) value_ {
+  hasBFestivalMode_ = !!value_;
 }
 @synthesize bFestivalMode;
-- (instancetype) init {
+- (id) init {
   if ((self = [super init])) {
     self.eErrCode = ERROR_CODE_TYPEErrorCodeTypeSuccess;
     self.bFestivalMode = 0;
@@ -21828,10 +20781,10 @@ static SCGetFestivalModeRsp* defaultSCGetFestivalModeRspInstance = nil;
     defaultSCGetFestivalModeRspInstance = [[SCGetFestivalModeRsp alloc] init];
   }
 }
-+ (instancetype) defaultInstance {
++ (SCGetFestivalModeRsp*) defaultInstance {
   return defaultSCGetFestivalModeRspInstance;
 }
-- (instancetype) defaultInstance {
+- (SCGetFestivalModeRsp*) defaultInstance {
   return defaultSCGetFestivalModeRspInstance;
 }
 - (BOOL) isInitialized {
@@ -21898,21 +20851,12 @@ static SCGetFestivalModeRsp* defaultSCGetFestivalModeRspInstance = nil;
 }
 - (void) writeDescriptionTo:(NSMutableString*) output withIndent:(NSString*) indent {
   if (self.hasEErrCode) {
-    [output appendFormat:@"%@%@: %@\n", indent, @"eErrCode", NSStringFromERROR_CODE_TYPE(self.eErrCode)];
+    [output appendFormat:@"%@%@: %d\n", indent, @"eErrCode", self.eErrCode];
   }
   if (self.hasBFestivalMode) {
     [output appendFormat:@"%@%@: %@\n", indent, @"bFestivalMode", [NSNumber numberWithInteger:self.bFestivalMode]];
   }
   [self.unknownFields writeDescriptionTo:output withIndent:indent];
-}
-- (void) storeInDictionary:(NSMutableDictionary *)dictionary {
-  if (self.hasEErrCode) {
-    [dictionary setObject: @(self.eErrCode) forKey: @"eErrCode"];
-  }
-  if (self.hasBFestivalMode) {
-    [dictionary setObject: [NSNumber numberWithInteger:self.bFestivalMode] forKey: @"bFestivalMode"];
-  }
-  [self.unknownFields storeInDictionary:dictionary];
 }
 - (BOOL) isEqual:(id)other {
   if (other == self) {
@@ -21943,26 +20887,26 @@ static SCGetFestivalModeRsp* defaultSCGetFestivalModeRspInstance = nil;
 @end
 
 @interface SCGetFestivalModeRspBuilder()
-@property (strong) SCGetFestivalModeRsp* resultScgetFestivalModeRsp;
+@property (strong) SCGetFestivalModeRsp* result;
 @end
 
 @implementation SCGetFestivalModeRspBuilder
-@synthesize resultScgetFestivalModeRsp;
-- (instancetype) init {
+@synthesize result;
+- (id) init {
   if ((self = [super init])) {
-    self.resultScgetFestivalModeRsp = [[SCGetFestivalModeRsp alloc] init];
+    self.result = [[SCGetFestivalModeRsp alloc] init];
   }
   return self;
 }
 - (PBGeneratedMessage*) internalGetResult {
-  return resultScgetFestivalModeRsp;
+  return result;
 }
 - (SCGetFestivalModeRspBuilder*) clear {
-  self.resultScgetFestivalModeRsp = [[SCGetFestivalModeRsp alloc] init];
+  self.result = [[SCGetFestivalModeRsp alloc] init];
   return self;
 }
 - (SCGetFestivalModeRspBuilder*) clone {
-  return [SCGetFestivalModeRsp builderWithPrototype:resultScgetFestivalModeRsp];
+  return [SCGetFestivalModeRsp builderWithPrototype:result];
 }
 - (SCGetFestivalModeRsp*) defaultInstance {
   return [SCGetFestivalModeRsp defaultInstance];
@@ -21972,8 +20916,8 @@ static SCGetFestivalModeRsp* defaultSCGetFestivalModeRspInstance = nil;
   return [self buildPartial];
 }
 - (SCGetFestivalModeRsp*) buildPartial {
-  SCGetFestivalModeRsp* returnMe = resultScgetFestivalModeRsp;
-  self.resultScgetFestivalModeRsp = nil;
+  SCGetFestivalModeRsp* returnMe = result;
+  self.result = nil;
   return returnMe;
 }
 - (SCGetFestivalModeRspBuilder*) mergeFrom:(SCGetFestivalModeRsp*) other {
@@ -22024,35 +20968,35 @@ static SCGetFestivalModeRsp* defaultSCGetFestivalModeRspInstance = nil;
   }
 }
 - (BOOL) hasEErrCode {
-  return resultScgetFestivalModeRsp.hasEErrCode;
+  return result.hasEErrCode;
 }
 - (ERROR_CODE_TYPE) eErrCode {
-  return resultScgetFestivalModeRsp.eErrCode;
+  return result.eErrCode;
 }
 - (SCGetFestivalModeRspBuilder*) setEErrCode:(ERROR_CODE_TYPE) value {
-  resultScgetFestivalModeRsp.hasEErrCode = YES;
-  resultScgetFestivalModeRsp.eErrCode = value;
+  result.hasEErrCode = YES;
+  result.eErrCode = value;
   return self;
 }
 - (SCGetFestivalModeRspBuilder*) clearEErrCode {
-  resultScgetFestivalModeRsp.hasEErrCode = NO;
-  resultScgetFestivalModeRsp.eErrCode = ERROR_CODE_TYPEErrorCodeTypeSuccess;
+  result.hasEErrCode = NO;
+  result.eErrCode = ERROR_CODE_TYPEErrorCodeTypeSuccess;
   return self;
 }
 - (BOOL) hasBFestivalMode {
-  return resultScgetFestivalModeRsp.hasBFestivalMode;
+  return result.hasBFestivalMode;
 }
 - (SInt32) bFestivalMode {
-  return resultScgetFestivalModeRsp.bFestivalMode;
+  return result.bFestivalMode;
 }
 - (SCGetFestivalModeRspBuilder*) setBFestivalMode:(SInt32) value {
-  resultScgetFestivalModeRsp.hasBFestivalMode = YES;
-  resultScgetFestivalModeRsp.bFestivalMode = value;
+  result.hasBFestivalMode = YES;
+  result.bFestivalMode = value;
   return self;
 }
 - (SCGetFestivalModeRspBuilder*) clearBFestivalMode {
-  resultScgetFestivalModeRsp.hasBFestivalMode = NO;
-  resultScgetFestivalModeRsp.bFestivalMode = 0;
+  result.hasBFestivalMode = NO;
+  result.bFestivalMode = 0;
   return self;
 }
 @end
@@ -22070,39 +21014,39 @@ static SCGetFestivalModeRsp* defaultSCGetFestivalModeRspInstance = nil;
 - (BOOL) hasITicketTypeId {
   return !!hasITicketTypeId_;
 }
-- (void) setHasITicketTypeId:(BOOL) _value_ {
-  hasITicketTypeId_ = !!_value_;
+- (void) setHasITicketTypeId:(BOOL) value_ {
+  hasITicketTypeId_ = !!value_;
 }
 @synthesize iTicketTypeId;
 - (BOOL) hasSTicketName {
   return !!hasSTicketName_;
 }
-- (void) setHasSTicketName:(BOOL) _value_ {
-  hasSTicketName_ = !!_value_;
+- (void) setHasSTicketName:(BOOL) value_ {
+  hasSTicketName_ = !!value_;
 }
 @synthesize sTicketName;
 - (BOOL) hasSTicketDesc {
   return !!hasSTicketDesc_;
 }
-- (void) setHasSTicketDesc:(BOOL) _value_ {
-  hasSTicketDesc_ = !!_value_;
+- (void) setHasSTicketDesc:(BOOL) value_ {
+  hasSTicketDesc_ = !!value_;
 }
 @synthesize sTicketDesc;
 - (BOOL) hasSTicketIconUrl {
   return !!hasSTicketIconUrl_;
 }
-- (void) setHasSTicketIconUrl:(BOOL) _value_ {
-  hasSTicketIconUrl_ = !!_value_;
+- (void) setHasSTicketIconUrl:(BOOL) value_ {
+  hasSTicketIconUrl_ = !!value_;
 }
 @synthesize sTicketIconUrl;
 - (BOOL) hasIPrice {
   return !!hasIPrice_;
 }
-- (void) setHasIPrice:(BOOL) _value_ {
-  hasIPrice_ = !!_value_;
+- (void) setHasIPrice:(BOOL) value_ {
+  hasIPrice_ = !!value_;
 }
 @synthesize iPrice;
-- (instancetype) init {
+- (id) init {
   if ((self = [super init])) {
     self.iTicketTypeId = 0;
     self.sTicketName = @"";
@@ -22118,10 +21062,10 @@ static TicketShopItem* defaultTicketShopItemInstance = nil;
     defaultTicketShopItemInstance = [[TicketShopItem alloc] init];
   }
 }
-+ (instancetype) defaultInstance {
++ (TicketShopItem*) defaultInstance {
   return defaultTicketShopItemInstance;
 }
-- (instancetype) defaultInstance {
+- (TicketShopItem*) defaultInstance {
   return defaultTicketShopItemInstance;
 }
 - (BOOL) isInitialized {
@@ -22231,24 +21175,6 @@ static TicketShopItem* defaultTicketShopItemInstance = nil;
   }
   [self.unknownFields writeDescriptionTo:output withIndent:indent];
 }
-- (void) storeInDictionary:(NSMutableDictionary *)dictionary {
-  if (self.hasITicketTypeId) {
-    [dictionary setObject: [NSNumber numberWithInteger:self.iTicketTypeId] forKey: @"iTicketTypeId"];
-  }
-  if (self.hasSTicketName) {
-    [dictionary setObject: self.sTicketName forKey: @"sTicketName"];
-  }
-  if (self.hasSTicketDesc) {
-    [dictionary setObject: self.sTicketDesc forKey: @"sTicketDesc"];
-  }
-  if (self.hasSTicketIconUrl) {
-    [dictionary setObject: self.sTicketIconUrl forKey: @"sTicketIconUrl"];
-  }
-  if (self.hasIPrice) {
-    [dictionary setObject: [NSNumber numberWithInteger:self.iPrice] forKey: @"iPrice"];
-  }
-  [self.unknownFields storeInDictionary:dictionary];
-}
 - (BOOL) isEqual:(id)other {
   if (other == self) {
     return YES;
@@ -22293,26 +21219,26 @@ static TicketShopItem* defaultTicketShopItemInstance = nil;
 @end
 
 @interface TicketShopItemBuilder()
-@property (strong) TicketShopItem* resultTicketShopItem;
+@property (strong) TicketShopItem* result;
 @end
 
 @implementation TicketShopItemBuilder
-@synthesize resultTicketShopItem;
-- (instancetype) init {
+@synthesize result;
+- (id) init {
   if ((self = [super init])) {
-    self.resultTicketShopItem = [[TicketShopItem alloc] init];
+    self.result = [[TicketShopItem alloc] init];
   }
   return self;
 }
 - (PBGeneratedMessage*) internalGetResult {
-  return resultTicketShopItem;
+  return result;
 }
 - (TicketShopItemBuilder*) clear {
-  self.resultTicketShopItem = [[TicketShopItem alloc] init];
+  self.result = [[TicketShopItem alloc] init];
   return self;
 }
 - (TicketShopItemBuilder*) clone {
-  return [TicketShopItem builderWithPrototype:resultTicketShopItem];
+  return [TicketShopItem builderWithPrototype:result];
 }
 - (TicketShopItem*) defaultInstance {
   return [TicketShopItem defaultInstance];
@@ -22322,8 +21248,8 @@ static TicketShopItem* defaultTicketShopItemInstance = nil;
   return [self buildPartial];
 }
 - (TicketShopItem*) buildPartial {
-  TicketShopItem* returnMe = resultTicketShopItem;
-  self.resultTicketShopItem = nil;
+  TicketShopItem* returnMe = result;
+  self.result = nil;
   return returnMe;
 }
 - (TicketShopItemBuilder*) mergeFrom:(TicketShopItem*) other {
@@ -22390,83 +21316,83 @@ static TicketShopItem* defaultTicketShopItemInstance = nil;
   }
 }
 - (BOOL) hasITicketTypeId {
-  return resultTicketShopItem.hasITicketTypeId;
+  return result.hasITicketTypeId;
 }
 - (SInt32) iTicketTypeId {
-  return resultTicketShopItem.iTicketTypeId;
+  return result.iTicketTypeId;
 }
 - (TicketShopItemBuilder*) setITicketTypeId:(SInt32) value {
-  resultTicketShopItem.hasITicketTypeId = YES;
-  resultTicketShopItem.iTicketTypeId = value;
+  result.hasITicketTypeId = YES;
+  result.iTicketTypeId = value;
   return self;
 }
 - (TicketShopItemBuilder*) clearITicketTypeId {
-  resultTicketShopItem.hasITicketTypeId = NO;
-  resultTicketShopItem.iTicketTypeId = 0;
+  result.hasITicketTypeId = NO;
+  result.iTicketTypeId = 0;
   return self;
 }
 - (BOOL) hasSTicketName {
-  return resultTicketShopItem.hasSTicketName;
+  return result.hasSTicketName;
 }
 - (NSString*) sTicketName {
-  return resultTicketShopItem.sTicketName;
+  return result.sTicketName;
 }
 - (TicketShopItemBuilder*) setSTicketName:(NSString*) value {
-  resultTicketShopItem.hasSTicketName = YES;
-  resultTicketShopItem.sTicketName = value;
+  result.hasSTicketName = YES;
+  result.sTicketName = value;
   return self;
 }
 - (TicketShopItemBuilder*) clearSTicketName {
-  resultTicketShopItem.hasSTicketName = NO;
-  resultTicketShopItem.sTicketName = @"";
+  result.hasSTicketName = NO;
+  result.sTicketName = @"";
   return self;
 }
 - (BOOL) hasSTicketDesc {
-  return resultTicketShopItem.hasSTicketDesc;
+  return result.hasSTicketDesc;
 }
 - (NSString*) sTicketDesc {
-  return resultTicketShopItem.sTicketDesc;
+  return result.sTicketDesc;
 }
 - (TicketShopItemBuilder*) setSTicketDesc:(NSString*) value {
-  resultTicketShopItem.hasSTicketDesc = YES;
-  resultTicketShopItem.sTicketDesc = value;
+  result.hasSTicketDesc = YES;
+  result.sTicketDesc = value;
   return self;
 }
 - (TicketShopItemBuilder*) clearSTicketDesc {
-  resultTicketShopItem.hasSTicketDesc = NO;
-  resultTicketShopItem.sTicketDesc = @"";
+  result.hasSTicketDesc = NO;
+  result.sTicketDesc = @"";
   return self;
 }
 - (BOOL) hasSTicketIconUrl {
-  return resultTicketShopItem.hasSTicketIconUrl;
+  return result.hasSTicketIconUrl;
 }
 - (NSString*) sTicketIconUrl {
-  return resultTicketShopItem.sTicketIconUrl;
+  return result.sTicketIconUrl;
 }
 - (TicketShopItemBuilder*) setSTicketIconUrl:(NSString*) value {
-  resultTicketShopItem.hasSTicketIconUrl = YES;
-  resultTicketShopItem.sTicketIconUrl = value;
+  result.hasSTicketIconUrl = YES;
+  result.sTicketIconUrl = value;
   return self;
 }
 - (TicketShopItemBuilder*) clearSTicketIconUrl {
-  resultTicketShopItem.hasSTicketIconUrl = NO;
-  resultTicketShopItem.sTicketIconUrl = @"";
+  result.hasSTicketIconUrl = NO;
+  result.sTicketIconUrl = @"";
   return self;
 }
 - (BOOL) hasIPrice {
-  return resultTicketShopItem.hasIPrice;
+  return result.hasIPrice;
 }
 - (SInt32) iPrice {
-  return resultTicketShopItem.iPrice;
+  return result.iPrice;
 }
 - (TicketShopItemBuilder*) setIPrice:(SInt32) value {
-  resultTicketShopItem.hasIPrice = YES;
-  resultTicketShopItem.iPrice = value;
+  result.hasIPrice = YES;
+  result.iPrice = value;
   return self;
 }
 - (TicketShopItemBuilder*) clearIPrice {
-  resultTicketShopItem.hasIPrice = NO;
-  resultTicketShopItem.iPrice = 0;
+  result.hasIPrice = NO;
+  result.iPrice = 0;
   return self;
 }
 @end
@@ -22480,11 +21406,11 @@ static TicketShopItem* defaultTicketShopItemInstance = nil;
 - (BOOL) hasUuid {
   return !!hasUuid_;
 }
-- (void) setHasUuid:(BOOL) _value_ {
-  hasUuid_ = !!_value_;
+- (void) setHasUuid:(BOOL) value_ {
+  hasUuid_ = !!value_;
 }
 @synthesize uuid;
-- (instancetype) init {
+- (id) init {
   if ((self = [super init])) {
     self.uuid = 0L;
   }
@@ -22496,10 +21422,10 @@ static CSGetTicketShop* defaultCSGetTicketShopInstance = nil;
     defaultCSGetTicketShopInstance = [[CSGetTicketShop alloc] init];
   }
 }
-+ (instancetype) defaultInstance {
++ (CSGetTicketShop*) defaultInstance {
   return defaultCSGetTicketShopInstance;
 }
-- (instancetype) defaultInstance {
+- (CSGetTicketShop*) defaultInstance {
   return defaultCSGetTicketShopInstance;
 }
 - (BOOL) isInitialized {
@@ -22564,12 +21490,6 @@ static CSGetTicketShop* defaultCSGetTicketShopInstance = nil;
   }
   [self.unknownFields writeDescriptionTo:output withIndent:indent];
 }
-- (void) storeInDictionary:(NSMutableDictionary *)dictionary {
-  if (self.hasUuid) {
-    [dictionary setObject: [NSNumber numberWithLongLong:self.uuid] forKey: @"uuid"];
-  }
-  [self.unknownFields storeInDictionary:dictionary];
-}
 - (BOOL) isEqual:(id)other {
   if (other == self) {
     return YES;
@@ -22594,26 +21514,26 @@ static CSGetTicketShop* defaultCSGetTicketShopInstance = nil;
 @end
 
 @interface CSGetTicketShopBuilder()
-@property (strong) CSGetTicketShop* resultCsgetTicketShop;
+@property (strong) CSGetTicketShop* result;
 @end
 
 @implementation CSGetTicketShopBuilder
-@synthesize resultCsgetTicketShop;
-- (instancetype) init {
+@synthesize result;
+- (id) init {
   if ((self = [super init])) {
-    self.resultCsgetTicketShop = [[CSGetTicketShop alloc] init];
+    self.result = [[CSGetTicketShop alloc] init];
   }
   return self;
 }
 - (PBGeneratedMessage*) internalGetResult {
-  return resultCsgetTicketShop;
+  return result;
 }
 - (CSGetTicketShopBuilder*) clear {
-  self.resultCsgetTicketShop = [[CSGetTicketShop alloc] init];
+  self.result = [[CSGetTicketShop alloc] init];
   return self;
 }
 - (CSGetTicketShopBuilder*) clone {
-  return [CSGetTicketShop builderWithPrototype:resultCsgetTicketShop];
+  return [CSGetTicketShop builderWithPrototype:result];
 }
 - (CSGetTicketShop*) defaultInstance {
   return [CSGetTicketShop defaultInstance];
@@ -22623,8 +21543,8 @@ static CSGetTicketShop* defaultCSGetTicketShopInstance = nil;
   return [self buildPartial];
 }
 - (CSGetTicketShop*) buildPartial {
-  CSGetTicketShop* returnMe = resultCsgetTicketShop;
-  self.resultCsgetTicketShop = nil;
+  CSGetTicketShop* returnMe = result;
+  self.result = nil;
   return returnMe;
 }
 - (CSGetTicketShopBuilder*) mergeFrom:(CSGetTicketShop*) other {
@@ -22663,26 +21583,26 @@ static CSGetTicketShop* defaultCSGetTicketShopInstance = nil;
   }
 }
 - (BOOL) hasUuid {
-  return resultCsgetTicketShop.hasUuid;
+  return result.hasUuid;
 }
 - (SInt64) uuid {
-  return resultCsgetTicketShop.uuid;
+  return result.uuid;
 }
 - (CSGetTicketShopBuilder*) setUuid:(SInt64) value {
-  resultCsgetTicketShop.hasUuid = YES;
-  resultCsgetTicketShop.uuid = value;
+  result.hasUuid = YES;
+  result.uuid = value;
   return self;
 }
 - (CSGetTicketShopBuilder*) clearUuid {
-  resultCsgetTicketShop.hasUuid = NO;
-  resultCsgetTicketShop.uuid = 0L;
+  result.hasUuid = NO;
+  result.uuid = 0L;
   return self;
 }
 @end
 
 @interface SCGetTicketShopRsp ()
 @property ERROR_CODE_TYPE eErrCode;
-@property (strong) NSMutableArray<TicketShopItem*> * vTicketShopItemsArray;
+@property (strong) NSMutableArray * vTicketShopItemsArray;
 @end
 
 @implementation SCGetTicketShopRsp
@@ -22690,13 +21610,13 @@ static CSGetTicketShop* defaultCSGetTicketShopInstance = nil;
 - (BOOL) hasEErrCode {
   return !!hasEErrCode_;
 }
-- (void) setHasEErrCode:(BOOL) _value_ {
-  hasEErrCode_ = !!_value_;
+- (void) setHasEErrCode:(BOOL) value_ {
+  hasEErrCode_ = !!value_;
 }
 @synthesize eErrCode;
 @synthesize vTicketShopItemsArray;
 @dynamic vTicketShopItems;
-- (instancetype) init {
+- (id) init {
   if ((self = [super init])) {
     self.eErrCode = ERROR_CODE_TYPEErrorCodeTypeSuccess;
   }
@@ -22708,13 +21628,13 @@ static SCGetTicketShopRsp* defaultSCGetTicketShopRspInstance = nil;
     defaultSCGetTicketShopRspInstance = [[SCGetTicketShopRsp alloc] init];
   }
 }
-+ (instancetype) defaultInstance {
++ (SCGetTicketShopRsp*) defaultInstance {
   return defaultSCGetTicketShopRspInstance;
 }
-- (instancetype) defaultInstance {
+- (SCGetTicketShopRsp*) defaultInstance {
   return defaultSCGetTicketShopRspInstance;
 }
-- (NSArray<TicketShopItem*> *)vTicketShopItems {
+- (NSArray *)vTicketShopItems {
   return vTicketShopItemsArray;
 }
 - (TicketShopItem*)vTicketShopItemsAtIndex:(NSUInteger)index {
@@ -22792,7 +21712,7 @@ static SCGetTicketShopRsp* defaultSCGetTicketShopRspInstance = nil;
 }
 - (void) writeDescriptionTo:(NSMutableString*) output withIndent:(NSString*) indent {
   if (self.hasEErrCode) {
-    [output appendFormat:@"%@%@: %@\n", indent, @"eErrCode", NSStringFromERROR_CODE_TYPE(self.eErrCode)];
+    [output appendFormat:@"%@%@: %d\n", indent, @"eErrCode", self.eErrCode];
   }
   [self.vTicketShopItemsArray enumerateObjectsUsingBlock:^(TicketShopItem *element, NSUInteger idx, BOOL *stop) {
     [output appendFormat:@"%@%@ {\n", indent, @"vTicketShopItems"];
@@ -22801,17 +21721,6 @@ static SCGetTicketShopRsp* defaultSCGetTicketShopRspInstance = nil;
     [output appendFormat:@"%@}\n", indent];
   }];
   [self.unknownFields writeDescriptionTo:output withIndent:indent];
-}
-- (void) storeInDictionary:(NSMutableDictionary *)dictionary {
-  if (self.hasEErrCode) {
-    [dictionary setObject: @(self.eErrCode) forKey: @"eErrCode"];
-  }
-  for (TicketShopItem* element in self.vTicketShopItemsArray) {
-    NSMutableDictionary *elementDictionary = [NSMutableDictionary dictionary];
-    [element storeInDictionary:elementDictionary];
-    [dictionary setObject:[NSDictionary dictionaryWithDictionary:elementDictionary] forKey:@"vTicketShopItems"];
-  }
-  [self.unknownFields storeInDictionary:dictionary];
 }
 - (BOOL) isEqual:(id)other {
   if (other == self) {
@@ -22841,26 +21750,26 @@ static SCGetTicketShopRsp* defaultSCGetTicketShopRspInstance = nil;
 @end
 
 @interface SCGetTicketShopRspBuilder()
-@property (strong) SCGetTicketShopRsp* resultScgetTicketShopRsp;
+@property (strong) SCGetTicketShopRsp* result;
 @end
 
 @implementation SCGetTicketShopRspBuilder
-@synthesize resultScgetTicketShopRsp;
-- (instancetype) init {
+@synthesize result;
+- (id) init {
   if ((self = [super init])) {
-    self.resultScgetTicketShopRsp = [[SCGetTicketShopRsp alloc] init];
+    self.result = [[SCGetTicketShopRsp alloc] init];
   }
   return self;
 }
 - (PBGeneratedMessage*) internalGetResult {
-  return resultScgetTicketShopRsp;
+  return result;
 }
 - (SCGetTicketShopRspBuilder*) clear {
-  self.resultScgetTicketShopRsp = [[SCGetTicketShopRsp alloc] init];
+  self.result = [[SCGetTicketShopRsp alloc] init];
   return self;
 }
 - (SCGetTicketShopRspBuilder*) clone {
-  return [SCGetTicketShopRsp builderWithPrototype:resultScgetTicketShopRsp];
+  return [SCGetTicketShopRsp builderWithPrototype:result];
 }
 - (SCGetTicketShopRsp*) defaultInstance {
   return [SCGetTicketShopRsp defaultInstance];
@@ -22870,8 +21779,8 @@ static SCGetTicketShopRsp* defaultSCGetTicketShopRspInstance = nil;
   return [self buildPartial];
 }
 - (SCGetTicketShopRsp*) buildPartial {
-  SCGetTicketShopRsp* returnMe = resultScgetTicketShopRsp;
-  self.resultScgetTicketShopRsp = nil;
+  SCGetTicketShopRsp* returnMe = result;
+  self.result = nil;
   return returnMe;
 }
 - (SCGetTicketShopRspBuilder*) mergeFrom:(SCGetTicketShopRsp*) other {
@@ -22882,10 +21791,10 @@ static SCGetTicketShopRsp* defaultSCGetTicketShopRspInstance = nil;
     [self setEErrCode:other.eErrCode];
   }
   if (other.vTicketShopItemsArray.count > 0) {
-    if (resultScgetTicketShopRsp.vTicketShopItemsArray == nil) {
-      resultScgetTicketShopRsp.vTicketShopItemsArray = [[NSMutableArray alloc] initWithArray:other.vTicketShopItemsArray];
+    if (result.vTicketShopItemsArray == nil) {
+      result.vTicketShopItemsArray = [[NSMutableArray alloc] initWithArray:other.vTicketShopItemsArray];
     } else {
-      [resultScgetTicketShopRsp.vTicketShopItemsArray addObjectsFromArray:other.vTicketShopItemsArray];
+      [result.vTicketShopItemsArray addObjectsFromArray:other.vTicketShopItemsArray];
     }
   }
   [self mergeUnknownFields:other.unknownFields];
@@ -22928,40 +21837,40 @@ static SCGetTicketShopRsp* defaultSCGetTicketShopRspInstance = nil;
   }
 }
 - (BOOL) hasEErrCode {
-  return resultScgetTicketShopRsp.hasEErrCode;
+  return result.hasEErrCode;
 }
 - (ERROR_CODE_TYPE) eErrCode {
-  return resultScgetTicketShopRsp.eErrCode;
+  return result.eErrCode;
 }
 - (SCGetTicketShopRspBuilder*) setEErrCode:(ERROR_CODE_TYPE) value {
-  resultScgetTicketShopRsp.hasEErrCode = YES;
-  resultScgetTicketShopRsp.eErrCode = value;
+  result.hasEErrCode = YES;
+  result.eErrCode = value;
   return self;
 }
 - (SCGetTicketShopRspBuilder*) clearEErrCode {
-  resultScgetTicketShopRsp.hasEErrCode = NO;
-  resultScgetTicketShopRsp.eErrCode = ERROR_CODE_TYPEErrorCodeTypeSuccess;
+  result.hasEErrCode = NO;
+  result.eErrCode = ERROR_CODE_TYPEErrorCodeTypeSuccess;
   return self;
 }
-- (NSMutableArray<TicketShopItem*> *)vTicketShopItems {
-  return resultScgetTicketShopRsp.vTicketShopItemsArray;
+- (NSMutableArray *)vTicketShopItems {
+  return result.vTicketShopItemsArray;
 }
 - (TicketShopItem*)vTicketShopItemsAtIndex:(NSUInteger)index {
-  return [resultScgetTicketShopRsp vTicketShopItemsAtIndex:index];
+  return [result vTicketShopItemsAtIndex:index];
 }
 - (SCGetTicketShopRspBuilder *)addVTicketShopItems:(TicketShopItem*)value {
-  if (resultScgetTicketShopRsp.vTicketShopItemsArray == nil) {
-    resultScgetTicketShopRsp.vTicketShopItemsArray = [[NSMutableArray alloc]init];
+  if (result.vTicketShopItemsArray == nil) {
+    result.vTicketShopItemsArray = [[NSMutableArray alloc]init];
   }
-  [resultScgetTicketShopRsp.vTicketShopItemsArray addObject:value];
+  [result.vTicketShopItemsArray addObject:value];
   return self;
 }
-- (SCGetTicketShopRspBuilder *)setVTicketShopItemsArray:(NSArray<TicketShopItem*> *)array {
-  resultScgetTicketShopRsp.vTicketShopItemsArray = [[NSMutableArray alloc]initWithArray:array];
+- (SCGetTicketShopRspBuilder *)setVTicketShopItemsArray:(NSArray *)array {
+  result.vTicketShopItemsArray = [[NSMutableArray alloc]initWithArray:array];
   return self;
 }
 - (SCGetTicketShopRspBuilder *)clearVTicketShopItems {
-  resultScgetTicketShopRsp.vTicketShopItemsArray = nil;
+  result.vTicketShopItemsArray = nil;
   return self;
 }
 @end
@@ -22976,18 +21885,18 @@ static SCGetTicketShopRsp* defaultSCGetTicketShopRspInstance = nil;
 - (BOOL) hasUuid {
   return !!hasUuid_;
 }
-- (void) setHasUuid:(BOOL) _value_ {
-  hasUuid_ = !!_value_;
+- (void) setHasUuid:(BOOL) value_ {
+  hasUuid_ = !!value_;
 }
 @synthesize uuid;
 - (BOOL) hasITicketTypeId {
   return !!hasITicketTypeId_;
 }
-- (void) setHasITicketTypeId:(BOOL) _value_ {
-  hasITicketTypeId_ = !!_value_;
+- (void) setHasITicketTypeId:(BOOL) value_ {
+  hasITicketTypeId_ = !!value_;
 }
 @synthesize iTicketTypeId;
-- (instancetype) init {
+- (id) init {
   if ((self = [super init])) {
     self.uuid = 0L;
     self.iTicketTypeId = 0;
@@ -23000,10 +21909,10 @@ static CSBuyTicket* defaultCSBuyTicketInstance = nil;
     defaultCSBuyTicketInstance = [[CSBuyTicket alloc] init];
   }
 }
-+ (instancetype) defaultInstance {
++ (CSBuyTicket*) defaultInstance {
   return defaultCSBuyTicketInstance;
 }
-- (instancetype) defaultInstance {
+- (CSBuyTicket*) defaultInstance {
   return defaultCSBuyTicketInstance;
 }
 - (BOOL) isInitialized {
@@ -23080,15 +21989,6 @@ static CSBuyTicket* defaultCSBuyTicketInstance = nil;
   }
   [self.unknownFields writeDescriptionTo:output withIndent:indent];
 }
-- (void) storeInDictionary:(NSMutableDictionary *)dictionary {
-  if (self.hasUuid) {
-    [dictionary setObject: [NSNumber numberWithLongLong:self.uuid] forKey: @"uuid"];
-  }
-  if (self.hasITicketTypeId) {
-    [dictionary setObject: [NSNumber numberWithInteger:self.iTicketTypeId] forKey: @"iTicketTypeId"];
-  }
-  [self.unknownFields storeInDictionary:dictionary];
-}
 - (BOOL) isEqual:(id)other {
   if (other == self) {
     return YES;
@@ -23118,26 +22018,26 @@ static CSBuyTicket* defaultCSBuyTicketInstance = nil;
 @end
 
 @interface CSBuyTicketBuilder()
-@property (strong) CSBuyTicket* resultCsbuyTicket;
+@property (strong) CSBuyTicket* result;
 @end
 
 @implementation CSBuyTicketBuilder
-@synthesize resultCsbuyTicket;
-- (instancetype) init {
+@synthesize result;
+- (id) init {
   if ((self = [super init])) {
-    self.resultCsbuyTicket = [[CSBuyTicket alloc] init];
+    self.result = [[CSBuyTicket alloc] init];
   }
   return self;
 }
 - (PBGeneratedMessage*) internalGetResult {
-  return resultCsbuyTicket;
+  return result;
 }
 - (CSBuyTicketBuilder*) clear {
-  self.resultCsbuyTicket = [[CSBuyTicket alloc] init];
+  self.result = [[CSBuyTicket alloc] init];
   return self;
 }
 - (CSBuyTicketBuilder*) clone {
-  return [CSBuyTicket builderWithPrototype:resultCsbuyTicket];
+  return [CSBuyTicket builderWithPrototype:result];
 }
 - (CSBuyTicket*) defaultInstance {
   return [CSBuyTicket defaultInstance];
@@ -23147,8 +22047,8 @@ static CSBuyTicket* defaultCSBuyTicketInstance = nil;
   return [self buildPartial];
 }
 - (CSBuyTicket*) buildPartial {
-  CSBuyTicket* returnMe = resultCsbuyTicket;
-  self.resultCsbuyTicket = nil;
+  CSBuyTicket* returnMe = result;
+  self.result = nil;
   return returnMe;
 }
 - (CSBuyTicketBuilder*) mergeFrom:(CSBuyTicket*) other {
@@ -23194,35 +22094,35 @@ static CSBuyTicket* defaultCSBuyTicketInstance = nil;
   }
 }
 - (BOOL) hasUuid {
-  return resultCsbuyTicket.hasUuid;
+  return result.hasUuid;
 }
 - (SInt64) uuid {
-  return resultCsbuyTicket.uuid;
+  return result.uuid;
 }
 - (CSBuyTicketBuilder*) setUuid:(SInt64) value {
-  resultCsbuyTicket.hasUuid = YES;
-  resultCsbuyTicket.uuid = value;
+  result.hasUuid = YES;
+  result.uuid = value;
   return self;
 }
 - (CSBuyTicketBuilder*) clearUuid {
-  resultCsbuyTicket.hasUuid = NO;
-  resultCsbuyTicket.uuid = 0L;
+  result.hasUuid = NO;
+  result.uuid = 0L;
   return self;
 }
 - (BOOL) hasITicketTypeId {
-  return resultCsbuyTicket.hasITicketTypeId;
+  return result.hasITicketTypeId;
 }
 - (SInt32) iTicketTypeId {
-  return resultCsbuyTicket.iTicketTypeId;
+  return result.iTicketTypeId;
 }
 - (CSBuyTicketBuilder*) setITicketTypeId:(SInt32) value {
-  resultCsbuyTicket.hasITicketTypeId = YES;
-  resultCsbuyTicket.iTicketTypeId = value;
+  result.hasITicketTypeId = YES;
+  result.iTicketTypeId = value;
   return self;
 }
 - (CSBuyTicketBuilder*) clearITicketTypeId {
-  resultCsbuyTicket.hasITicketTypeId = NO;
-  resultCsbuyTicket.iTicketTypeId = 0;
+  result.hasITicketTypeId = NO;
+  result.iTicketTypeId = 0;
   return self;
 }
 @end
@@ -23238,25 +22138,25 @@ static CSBuyTicket* defaultCSBuyTicketInstance = nil;
 - (BOOL) hasEErrCode {
   return !!hasEErrCode_;
 }
-- (void) setHasEErrCode:(BOOL) _value_ {
-  hasEErrCode_ = !!_value_;
+- (void) setHasEErrCode:(BOOL) value_ {
+  hasEErrCode_ = !!value_;
 }
 @synthesize eErrCode;
 - (BOOL) hasITicketTypeId {
   return !!hasITicketTypeId_;
 }
-- (void) setHasITicketTypeId:(BOOL) _value_ {
-  hasITicketTypeId_ = !!_value_;
+- (void) setHasITicketTypeId:(BOOL) value_ {
+  hasITicketTypeId_ = !!value_;
 }
 @synthesize iTicketTypeId;
 - (BOOL) hasLCoin {
   return !!hasLCoin_;
 }
-- (void) setHasLCoin:(BOOL) _value_ {
-  hasLCoin_ = !!_value_;
+- (void) setHasLCoin:(BOOL) value_ {
+  hasLCoin_ = !!value_;
 }
 @synthesize lCoin;
-- (instancetype) init {
+- (id) init {
   if ((self = [super init])) {
     self.eErrCode = ERROR_CODE_TYPEErrorCodeTypeSuccess;
     self.iTicketTypeId = 0;
@@ -23270,10 +22170,10 @@ static SCBuyTicketRsp* defaultSCBuyTicketRspInstance = nil;
     defaultSCBuyTicketRspInstance = [[SCBuyTicketRsp alloc] init];
   }
 }
-+ (instancetype) defaultInstance {
++ (SCBuyTicketRsp*) defaultInstance {
   return defaultSCBuyTicketRspInstance;
 }
-- (instancetype) defaultInstance {
+- (SCBuyTicketRsp*) defaultInstance {
   return defaultSCBuyTicketRspInstance;
 }
 - (BOOL) isInitialized {
@@ -23346,7 +22246,7 @@ static SCBuyTicketRsp* defaultSCBuyTicketRspInstance = nil;
 }
 - (void) writeDescriptionTo:(NSMutableString*) output withIndent:(NSString*) indent {
   if (self.hasEErrCode) {
-    [output appendFormat:@"%@%@: %@\n", indent, @"eErrCode", NSStringFromERROR_CODE_TYPE(self.eErrCode)];
+    [output appendFormat:@"%@%@: %d\n", indent, @"eErrCode", self.eErrCode];
   }
   if (self.hasITicketTypeId) {
     [output appendFormat:@"%@%@: %@\n", indent, @"iTicketTypeId", [NSNumber numberWithInteger:self.iTicketTypeId]];
@@ -23355,18 +22255,6 @@ static SCBuyTicketRsp* defaultSCBuyTicketRspInstance = nil;
     [output appendFormat:@"%@%@: %@\n", indent, @"lCoin", [NSNumber numberWithLongLong:self.lCoin]];
   }
   [self.unknownFields writeDescriptionTo:output withIndent:indent];
-}
-- (void) storeInDictionary:(NSMutableDictionary *)dictionary {
-  if (self.hasEErrCode) {
-    [dictionary setObject: @(self.eErrCode) forKey: @"eErrCode"];
-  }
-  if (self.hasITicketTypeId) {
-    [dictionary setObject: [NSNumber numberWithInteger:self.iTicketTypeId] forKey: @"iTicketTypeId"];
-  }
-  if (self.hasLCoin) {
-    [dictionary setObject: [NSNumber numberWithLongLong:self.lCoin] forKey: @"lCoin"];
-  }
-  [self.unknownFields storeInDictionary:dictionary];
 }
 - (BOOL) isEqual:(id)other {
   if (other == self) {
@@ -23402,26 +22290,26 @@ static SCBuyTicketRsp* defaultSCBuyTicketRspInstance = nil;
 @end
 
 @interface SCBuyTicketRspBuilder()
-@property (strong) SCBuyTicketRsp* resultScbuyTicketRsp;
+@property (strong) SCBuyTicketRsp* result;
 @end
 
 @implementation SCBuyTicketRspBuilder
-@synthesize resultScbuyTicketRsp;
-- (instancetype) init {
+@synthesize result;
+- (id) init {
   if ((self = [super init])) {
-    self.resultScbuyTicketRsp = [[SCBuyTicketRsp alloc] init];
+    self.result = [[SCBuyTicketRsp alloc] init];
   }
   return self;
 }
 - (PBGeneratedMessage*) internalGetResult {
-  return resultScbuyTicketRsp;
+  return result;
 }
 - (SCBuyTicketRspBuilder*) clear {
-  self.resultScbuyTicketRsp = [[SCBuyTicketRsp alloc] init];
+  self.result = [[SCBuyTicketRsp alloc] init];
   return self;
 }
 - (SCBuyTicketRspBuilder*) clone {
-  return [SCBuyTicketRsp builderWithPrototype:resultScbuyTicketRsp];
+  return [SCBuyTicketRsp builderWithPrototype:result];
 }
 - (SCBuyTicketRsp*) defaultInstance {
   return [SCBuyTicketRsp defaultInstance];
@@ -23431,8 +22319,8 @@ static SCBuyTicketRsp* defaultSCBuyTicketRspInstance = nil;
   return [self buildPartial];
 }
 - (SCBuyTicketRsp*) buildPartial {
-  SCBuyTicketRsp* returnMe = resultScbuyTicketRsp;
-  self.resultScbuyTicketRsp = nil;
+  SCBuyTicketRsp* returnMe = result;
+  self.result = nil;
   return returnMe;
 }
 - (SCBuyTicketRspBuilder*) mergeFrom:(SCBuyTicketRsp*) other {
@@ -23490,51 +22378,51 @@ static SCBuyTicketRsp* defaultSCBuyTicketRspInstance = nil;
   }
 }
 - (BOOL) hasEErrCode {
-  return resultScbuyTicketRsp.hasEErrCode;
+  return result.hasEErrCode;
 }
 - (ERROR_CODE_TYPE) eErrCode {
-  return resultScbuyTicketRsp.eErrCode;
+  return result.eErrCode;
 }
 - (SCBuyTicketRspBuilder*) setEErrCode:(ERROR_CODE_TYPE) value {
-  resultScbuyTicketRsp.hasEErrCode = YES;
-  resultScbuyTicketRsp.eErrCode = value;
+  result.hasEErrCode = YES;
+  result.eErrCode = value;
   return self;
 }
 - (SCBuyTicketRspBuilder*) clearEErrCode {
-  resultScbuyTicketRsp.hasEErrCode = NO;
-  resultScbuyTicketRsp.eErrCode = ERROR_CODE_TYPEErrorCodeTypeSuccess;
+  result.hasEErrCode = NO;
+  result.eErrCode = ERROR_CODE_TYPEErrorCodeTypeSuccess;
   return self;
 }
 - (BOOL) hasITicketTypeId {
-  return resultScbuyTicketRsp.hasITicketTypeId;
+  return result.hasITicketTypeId;
 }
 - (SInt32) iTicketTypeId {
-  return resultScbuyTicketRsp.iTicketTypeId;
+  return result.iTicketTypeId;
 }
 - (SCBuyTicketRspBuilder*) setITicketTypeId:(SInt32) value {
-  resultScbuyTicketRsp.hasITicketTypeId = YES;
-  resultScbuyTicketRsp.iTicketTypeId = value;
+  result.hasITicketTypeId = YES;
+  result.iTicketTypeId = value;
   return self;
 }
 - (SCBuyTicketRspBuilder*) clearITicketTypeId {
-  resultScbuyTicketRsp.hasITicketTypeId = NO;
-  resultScbuyTicketRsp.iTicketTypeId = 0;
+  result.hasITicketTypeId = NO;
+  result.iTicketTypeId = 0;
   return self;
 }
 - (BOOL) hasLCoin {
-  return resultScbuyTicketRsp.hasLCoin;
+  return result.hasLCoin;
 }
 - (SInt64) lCoin {
-  return resultScbuyTicketRsp.lCoin;
+  return result.lCoin;
 }
 - (SCBuyTicketRspBuilder*) setLCoin:(SInt64) value {
-  resultScbuyTicketRsp.hasLCoin = YES;
-  resultScbuyTicketRsp.lCoin = value;
+  result.hasLCoin = YES;
+  result.lCoin = value;
   return self;
 }
 - (SCBuyTicketRspBuilder*) clearLCoin {
-  resultScbuyTicketRsp.hasLCoin = NO;
-  resultScbuyTicketRsp.lCoin = 0L;
+  result.hasLCoin = NO;
+  result.lCoin = 0L;
   return self;
 }
 @end
@@ -23549,18 +22437,18 @@ static SCBuyTicketRsp* defaultSCBuyTicketRspInstance = nil;
 - (BOOL) hasUuid {
   return !!hasUuid_;
 }
-- (void) setHasUuid:(BOOL) _value_ {
-  hasUuid_ = !!_value_;
+- (void) setHasUuid:(BOOL) value_ {
+  hasUuid_ = !!value_;
 }
 @synthesize uuid;
 - (BOOL) hasSRedeemCode {
   return !!hasSRedeemCode_;
 }
-- (void) setHasSRedeemCode:(BOOL) _value_ {
-  hasSRedeemCode_ = !!_value_;
+- (void) setHasSRedeemCode:(BOOL) value_ {
+  hasSRedeemCode_ = !!value_;
 }
 @synthesize sRedeemCode;
-- (instancetype) init {
+- (id) init {
   if ((self = [super init])) {
     self.uuid = 0L;
     self.sRedeemCode = @"";
@@ -23573,10 +22461,10 @@ static CSExchangeTicket* defaultCSExchangeTicketInstance = nil;
     defaultCSExchangeTicketInstance = [[CSExchangeTicket alloc] init];
   }
 }
-+ (instancetype) defaultInstance {
++ (CSExchangeTicket*) defaultInstance {
   return defaultCSExchangeTicketInstance;
 }
-- (instancetype) defaultInstance {
+- (CSExchangeTicket*) defaultInstance {
   return defaultCSExchangeTicketInstance;
 }
 - (BOOL) isInitialized {
@@ -23653,15 +22541,6 @@ static CSExchangeTicket* defaultCSExchangeTicketInstance = nil;
   }
   [self.unknownFields writeDescriptionTo:output withIndent:indent];
 }
-- (void) storeInDictionary:(NSMutableDictionary *)dictionary {
-  if (self.hasUuid) {
-    [dictionary setObject: [NSNumber numberWithLongLong:self.uuid] forKey: @"uuid"];
-  }
-  if (self.hasSRedeemCode) {
-    [dictionary setObject: self.sRedeemCode forKey: @"sRedeemCode"];
-  }
-  [self.unknownFields storeInDictionary:dictionary];
-}
 - (BOOL) isEqual:(id)other {
   if (other == self) {
     return YES;
@@ -23691,26 +22570,26 @@ static CSExchangeTicket* defaultCSExchangeTicketInstance = nil;
 @end
 
 @interface CSExchangeTicketBuilder()
-@property (strong) CSExchangeTicket* resultCsexchangeTicket;
+@property (strong) CSExchangeTicket* result;
 @end
 
 @implementation CSExchangeTicketBuilder
-@synthesize resultCsexchangeTicket;
-- (instancetype) init {
+@synthesize result;
+- (id) init {
   if ((self = [super init])) {
-    self.resultCsexchangeTicket = [[CSExchangeTicket alloc] init];
+    self.result = [[CSExchangeTicket alloc] init];
   }
   return self;
 }
 - (PBGeneratedMessage*) internalGetResult {
-  return resultCsexchangeTicket;
+  return result;
 }
 - (CSExchangeTicketBuilder*) clear {
-  self.resultCsexchangeTicket = [[CSExchangeTicket alloc] init];
+  self.result = [[CSExchangeTicket alloc] init];
   return self;
 }
 - (CSExchangeTicketBuilder*) clone {
-  return [CSExchangeTicket builderWithPrototype:resultCsexchangeTicket];
+  return [CSExchangeTicket builderWithPrototype:result];
 }
 - (CSExchangeTicket*) defaultInstance {
   return [CSExchangeTicket defaultInstance];
@@ -23720,8 +22599,8 @@ static CSExchangeTicket* defaultCSExchangeTicketInstance = nil;
   return [self buildPartial];
 }
 - (CSExchangeTicket*) buildPartial {
-  CSExchangeTicket* returnMe = resultCsexchangeTicket;
-  self.resultCsexchangeTicket = nil;
+  CSExchangeTicket* returnMe = result;
+  self.result = nil;
   return returnMe;
 }
 - (CSExchangeTicketBuilder*) mergeFrom:(CSExchangeTicket*) other {
@@ -23767,35 +22646,35 @@ static CSExchangeTicket* defaultCSExchangeTicketInstance = nil;
   }
 }
 - (BOOL) hasUuid {
-  return resultCsexchangeTicket.hasUuid;
+  return result.hasUuid;
 }
 - (SInt64) uuid {
-  return resultCsexchangeTicket.uuid;
+  return result.uuid;
 }
 - (CSExchangeTicketBuilder*) setUuid:(SInt64) value {
-  resultCsexchangeTicket.hasUuid = YES;
-  resultCsexchangeTicket.uuid = value;
+  result.hasUuid = YES;
+  result.uuid = value;
   return self;
 }
 - (CSExchangeTicketBuilder*) clearUuid {
-  resultCsexchangeTicket.hasUuid = NO;
-  resultCsexchangeTicket.uuid = 0L;
+  result.hasUuid = NO;
+  result.uuid = 0L;
   return self;
 }
 - (BOOL) hasSRedeemCode {
-  return resultCsexchangeTicket.hasSRedeemCode;
+  return result.hasSRedeemCode;
 }
 - (NSString*) sRedeemCode {
-  return resultCsexchangeTicket.sRedeemCode;
+  return result.sRedeemCode;
 }
 - (CSExchangeTicketBuilder*) setSRedeemCode:(NSString*) value {
-  resultCsexchangeTicket.hasSRedeemCode = YES;
-  resultCsexchangeTicket.sRedeemCode = value;
+  result.hasSRedeemCode = YES;
+  result.sRedeemCode = value;
   return self;
 }
 - (CSExchangeTicketBuilder*) clearSRedeemCode {
-  resultCsexchangeTicket.hasSRedeemCode = NO;
-  resultCsexchangeTicket.sRedeemCode = @"";
+  result.hasSRedeemCode = NO;
+  result.sRedeemCode = @"";
   return self;
 }
 @end
@@ -23810,18 +22689,18 @@ static CSExchangeTicket* defaultCSExchangeTicketInstance = nil;
 - (BOOL) hasEErrCode {
   return !!hasEErrCode_;
 }
-- (void) setHasEErrCode:(BOOL) _value_ {
-  hasEErrCode_ = !!_value_;
+- (void) setHasEErrCode:(BOOL) value_ {
+  hasEErrCode_ = !!value_;
 }
 @synthesize eErrCode;
 - (BOOL) hasStTicketInfos {
   return !!hasStTicketInfos_;
 }
-- (void) setHasStTicketInfos:(BOOL) _value_ {
-  hasStTicketInfos_ = !!_value_;
+- (void) setHasStTicketInfos:(BOOL) value_ {
+  hasStTicketInfos_ = !!value_;
 }
 @synthesize stTicketInfos;
-- (instancetype) init {
+- (id) init {
   if ((self = [super init])) {
     self.eErrCode = ERROR_CODE_TYPEErrorCodeTypeSuccess;
     self.stTicketInfos = [TicketInfo defaultInstance];
@@ -23834,10 +22713,10 @@ static SCExchangeTicketRsp* defaultSCExchangeTicketRspInstance = nil;
     defaultSCExchangeTicketRspInstance = [[SCExchangeTicketRsp alloc] init];
   }
 }
-+ (instancetype) defaultInstance {
++ (SCExchangeTicketRsp*) defaultInstance {
   return defaultSCExchangeTicketRspInstance;
 }
-- (instancetype) defaultInstance {
+- (SCExchangeTicketRsp*) defaultInstance {
   return defaultSCExchangeTicketRspInstance;
 }
 - (BOOL) isInitialized {
@@ -23909,7 +22788,7 @@ static SCExchangeTicketRsp* defaultSCExchangeTicketRspInstance = nil;
 }
 - (void) writeDescriptionTo:(NSMutableString*) output withIndent:(NSString*) indent {
   if (self.hasEErrCode) {
-    [output appendFormat:@"%@%@: %@\n", indent, @"eErrCode", NSStringFromERROR_CODE_TYPE(self.eErrCode)];
+    [output appendFormat:@"%@%@: %d\n", indent, @"eErrCode", self.eErrCode];
   }
   if (self.hasStTicketInfos) {
     [output appendFormat:@"%@%@ {\n", indent, @"stTicketInfos"];
@@ -23918,17 +22797,6 @@ static SCExchangeTicketRsp* defaultSCExchangeTicketRspInstance = nil;
     [output appendFormat:@"%@}\n", indent];
   }
   [self.unknownFields writeDescriptionTo:output withIndent:indent];
-}
-- (void) storeInDictionary:(NSMutableDictionary *)dictionary {
-  if (self.hasEErrCode) {
-    [dictionary setObject: @(self.eErrCode) forKey: @"eErrCode"];
-  }
-  if (self.hasStTicketInfos) {
-   NSMutableDictionary *messageDictionary = [NSMutableDictionary dictionary]; 
-   [self.stTicketInfos storeInDictionary:messageDictionary];
-   [dictionary setObject:[NSDictionary dictionaryWithDictionary:messageDictionary] forKey:@"stTicketInfos"];
-  }
-  [self.unknownFields storeInDictionary:dictionary];
 }
 - (BOOL) isEqual:(id)other {
   if (other == self) {
@@ -23959,26 +22827,26 @@ static SCExchangeTicketRsp* defaultSCExchangeTicketRspInstance = nil;
 @end
 
 @interface SCExchangeTicketRspBuilder()
-@property (strong) SCExchangeTicketRsp* resultScexchangeTicketRsp;
+@property (strong) SCExchangeTicketRsp* result;
 @end
 
 @implementation SCExchangeTicketRspBuilder
-@synthesize resultScexchangeTicketRsp;
-- (instancetype) init {
+@synthesize result;
+- (id) init {
   if ((self = [super init])) {
-    self.resultScexchangeTicketRsp = [[SCExchangeTicketRsp alloc] init];
+    self.result = [[SCExchangeTicketRsp alloc] init];
   }
   return self;
 }
 - (PBGeneratedMessage*) internalGetResult {
-  return resultScexchangeTicketRsp;
+  return result;
 }
 - (SCExchangeTicketRspBuilder*) clear {
-  self.resultScexchangeTicketRsp = [[SCExchangeTicketRsp alloc] init];
+  self.result = [[SCExchangeTicketRsp alloc] init];
   return self;
 }
 - (SCExchangeTicketRspBuilder*) clone {
-  return [SCExchangeTicketRsp builderWithPrototype:resultScexchangeTicketRsp];
+  return [SCExchangeTicketRsp builderWithPrototype:result];
 }
 - (SCExchangeTicketRsp*) defaultInstance {
   return [SCExchangeTicketRsp defaultInstance];
@@ -23988,8 +22856,8 @@ static SCExchangeTicketRsp* defaultSCExchangeTicketRspInstance = nil;
   return [self buildPartial];
 }
 - (SCExchangeTicketRsp*) buildPartial {
-  SCExchangeTicketRsp* returnMe = resultScexchangeTicketRsp;
-  self.resultScexchangeTicketRsp = nil;
+  SCExchangeTicketRsp* returnMe = result;
+  self.result = nil;
   return returnMe;
 }
 - (SCExchangeTicketRspBuilder*) mergeFrom:(SCExchangeTicketRsp*) other {
@@ -24045,49 +22913,49 @@ static SCExchangeTicketRsp* defaultSCExchangeTicketRspInstance = nil;
   }
 }
 - (BOOL) hasEErrCode {
-  return resultScexchangeTicketRsp.hasEErrCode;
+  return result.hasEErrCode;
 }
 - (ERROR_CODE_TYPE) eErrCode {
-  return resultScexchangeTicketRsp.eErrCode;
+  return result.eErrCode;
 }
 - (SCExchangeTicketRspBuilder*) setEErrCode:(ERROR_CODE_TYPE) value {
-  resultScexchangeTicketRsp.hasEErrCode = YES;
-  resultScexchangeTicketRsp.eErrCode = value;
+  result.hasEErrCode = YES;
+  result.eErrCode = value;
   return self;
 }
 - (SCExchangeTicketRspBuilder*) clearEErrCode {
-  resultScexchangeTicketRsp.hasEErrCode = NO;
-  resultScexchangeTicketRsp.eErrCode = ERROR_CODE_TYPEErrorCodeTypeSuccess;
+  result.hasEErrCode = NO;
+  result.eErrCode = ERROR_CODE_TYPEErrorCodeTypeSuccess;
   return self;
 }
 - (BOOL) hasStTicketInfos {
-  return resultScexchangeTicketRsp.hasStTicketInfos;
+  return result.hasStTicketInfos;
 }
 - (TicketInfo*) stTicketInfos {
-  return resultScexchangeTicketRsp.stTicketInfos;
+  return result.stTicketInfos;
 }
 - (SCExchangeTicketRspBuilder*) setStTicketInfos:(TicketInfo*) value {
-  resultScexchangeTicketRsp.hasStTicketInfos = YES;
-  resultScexchangeTicketRsp.stTicketInfos = value;
+  result.hasStTicketInfos = YES;
+  result.stTicketInfos = value;
   return self;
 }
 - (SCExchangeTicketRspBuilder*) setStTicketInfosBuilder:(TicketInfoBuilder*) builderForValue {
   return [self setStTicketInfos:[builderForValue build]];
 }
 - (SCExchangeTicketRspBuilder*) mergeStTicketInfos:(TicketInfo*) value {
-  if (resultScexchangeTicketRsp.hasStTicketInfos &&
-      resultScexchangeTicketRsp.stTicketInfos != [TicketInfo defaultInstance]) {
-    resultScexchangeTicketRsp.stTicketInfos =
-      [[[TicketInfo builderWithPrototype:resultScexchangeTicketRsp.stTicketInfos] mergeFrom:value] buildPartial];
+  if (result.hasStTicketInfos &&
+      result.stTicketInfos != [TicketInfo defaultInstance]) {
+    result.stTicketInfos =
+      [[[TicketInfo builderWithPrototype:result.stTicketInfos] mergeFrom:value] buildPartial];
   } else {
-    resultScexchangeTicketRsp.stTicketInfos = value;
+    result.stTicketInfos = value;
   }
-  resultScexchangeTicketRsp.hasStTicketInfos = YES;
+  result.hasStTicketInfos = YES;
   return self;
 }
 - (SCExchangeTicketRspBuilder*) clearStTicketInfos {
-  resultScexchangeTicketRsp.hasStTicketInfos = NO;
-  resultScexchangeTicketRsp.stTicketInfos = [TicketInfo defaultInstance];
+  result.hasStTicketInfos = NO;
+  result.stTicketInfos = [TicketInfo defaultInstance];
   return self;
 }
 @end
@@ -24107,53 +22975,53 @@ static SCExchangeTicketRsp* defaultSCExchangeTicketRspInstance = nil;
 - (BOOL) hasUuid {
   return !!hasUuid_;
 }
-- (void) setHasUuid:(BOOL) _value_ {
-  hasUuid_ = !!_value_;
+- (void) setHasUuid:(BOOL) value_ {
+  hasUuid_ = !!value_;
 }
 @synthesize uuid;
 - (BOOL) hasSPhoneNumber {
   return !!hasSPhoneNumber_;
 }
-- (void) setHasSPhoneNumber:(BOOL) _value_ {
-  hasSPhoneNumber_ = !!_value_;
+- (void) setHasSPhoneNumber:(BOOL) value_ {
+  hasSPhoneNumber_ = !!value_;
 }
 @synthesize sPhoneNumber;
 - (BOOL) hasSAddress {
   return !!hasSAddress_;
 }
-- (void) setHasSAddress:(BOOL) _value_ {
-  hasSAddress_ = !!_value_;
+- (void) setHasSAddress:(BOOL) value_ {
+  hasSAddress_ = !!value_;
 }
 @synthesize sAddress;
 - (BOOL) hasSPostCode {
   return !!hasSPostCode_;
 }
-- (void) setHasSPostCode:(BOOL) _value_ {
-  hasSPostCode_ = !!_value_;
+- (void) setHasSPostCode:(BOOL) value_ {
+  hasSPostCode_ = !!value_;
 }
 @synthesize sPostCode;
 - (BOOL) hasSEmail {
   return !!hasSEmail_;
 }
-- (void) setHasSEmail:(BOOL) _value_ {
-  hasSEmail_ = !!_value_;
+- (void) setHasSEmail:(BOOL) value_ {
+  hasSEmail_ = !!value_;
 }
 @synthesize sEmail;
 - (BOOL) hasLMttgameRoomId {
   return !!hasLMttgameRoomId_;
 }
-- (void) setHasLMttgameRoomId:(BOOL) _value_ {
-  hasLMttgameRoomId_ = !!_value_;
+- (void) setHasLMttgameRoomId:(BOOL) value_ {
+  hasLMttgameRoomId_ = !!value_;
 }
 @synthesize lMttgameRoomId;
 - (BOOL) hasSUserName {
   return !!hasSUserName_;
 }
-- (void) setHasSUserName:(BOOL) _value_ {
-  hasSUserName_ = !!_value_;
+- (void) setHasSUserName:(BOOL) value_ {
+  hasSUserName_ = !!value_;
 }
 @synthesize sUserName;
-- (instancetype) init {
+- (id) init {
   if ((self = [super init])) {
     self.uuid = 0L;
     self.sPhoneNumber = @"";
@@ -24171,10 +23039,10 @@ static CSUploadUserAddressInfo* defaultCSUploadUserAddressInfoInstance = nil;
     defaultCSUploadUserAddressInfoInstance = [[CSUploadUserAddressInfo alloc] init];
   }
 }
-+ (instancetype) defaultInstance {
++ (CSUploadUserAddressInfo*) defaultInstance {
   return defaultCSUploadUserAddressInfoInstance;
 }
-- (instancetype) defaultInstance {
+- (CSUploadUserAddressInfo*) defaultInstance {
   return defaultCSUploadUserAddressInfoInstance;
 }
 - (BOOL) isInitialized {
@@ -24293,30 +23161,6 @@ static CSUploadUserAddressInfo* defaultCSUploadUserAddressInfoInstance = nil;
   }
   [self.unknownFields writeDescriptionTo:output withIndent:indent];
 }
-- (void) storeInDictionary:(NSMutableDictionary *)dictionary {
-  if (self.hasUuid) {
-    [dictionary setObject: [NSNumber numberWithLongLong:self.uuid] forKey: @"uuid"];
-  }
-  if (self.hasSPhoneNumber) {
-    [dictionary setObject: self.sPhoneNumber forKey: @"sPhoneNumber"];
-  }
-  if (self.hasSAddress) {
-    [dictionary setObject: self.sAddress forKey: @"sAddress"];
-  }
-  if (self.hasSPostCode) {
-    [dictionary setObject: self.sPostCode forKey: @"sPostCode"];
-  }
-  if (self.hasSEmail) {
-    [dictionary setObject: self.sEmail forKey: @"sEmail"];
-  }
-  if (self.hasLMttgameRoomId) {
-    [dictionary setObject: [NSNumber numberWithLongLong:self.lMttgameRoomId] forKey: @"lMttgameRoomId"];
-  }
-  if (self.hasSUserName) {
-    [dictionary setObject: self.sUserName forKey: @"sUserName"];
-  }
-  [self.unknownFields storeInDictionary:dictionary];
-}
 - (BOOL) isEqual:(id)other {
   if (other == self) {
     return YES;
@@ -24371,26 +23215,26 @@ static CSUploadUserAddressInfo* defaultCSUploadUserAddressInfoInstance = nil;
 @end
 
 @interface CSUploadUserAddressInfoBuilder()
-@property (strong) CSUploadUserAddressInfo* resultCsuploadUserAddressInfo;
+@property (strong) CSUploadUserAddressInfo* result;
 @end
 
 @implementation CSUploadUserAddressInfoBuilder
-@synthesize resultCsuploadUserAddressInfo;
-- (instancetype) init {
+@synthesize result;
+- (id) init {
   if ((self = [super init])) {
-    self.resultCsuploadUserAddressInfo = [[CSUploadUserAddressInfo alloc] init];
+    self.result = [[CSUploadUserAddressInfo alloc] init];
   }
   return self;
 }
 - (PBGeneratedMessage*) internalGetResult {
-  return resultCsuploadUserAddressInfo;
+  return result;
 }
 - (CSUploadUserAddressInfoBuilder*) clear {
-  self.resultCsuploadUserAddressInfo = [[CSUploadUserAddressInfo alloc] init];
+  self.result = [[CSUploadUserAddressInfo alloc] init];
   return self;
 }
 - (CSUploadUserAddressInfoBuilder*) clone {
-  return [CSUploadUserAddressInfo builderWithPrototype:resultCsuploadUserAddressInfo];
+  return [CSUploadUserAddressInfo builderWithPrototype:result];
 }
 - (CSUploadUserAddressInfo*) defaultInstance {
   return [CSUploadUserAddressInfo defaultInstance];
@@ -24400,8 +23244,8 @@ static CSUploadUserAddressInfo* defaultCSUploadUserAddressInfoInstance = nil;
   return [self buildPartial];
 }
 - (CSUploadUserAddressInfo*) buildPartial {
-  CSUploadUserAddressInfo* returnMe = resultCsuploadUserAddressInfo;
-  self.resultCsuploadUserAddressInfo = nil;
+  CSUploadUserAddressInfo* returnMe = result;
+  self.result = nil;
   return returnMe;
 }
 - (CSUploadUserAddressInfoBuilder*) mergeFrom:(CSUploadUserAddressInfo*) other {
@@ -24482,115 +23326,115 @@ static CSUploadUserAddressInfo* defaultCSUploadUserAddressInfoInstance = nil;
   }
 }
 - (BOOL) hasUuid {
-  return resultCsuploadUserAddressInfo.hasUuid;
+  return result.hasUuid;
 }
 - (SInt64) uuid {
-  return resultCsuploadUserAddressInfo.uuid;
+  return result.uuid;
 }
 - (CSUploadUserAddressInfoBuilder*) setUuid:(SInt64) value {
-  resultCsuploadUserAddressInfo.hasUuid = YES;
-  resultCsuploadUserAddressInfo.uuid = value;
+  result.hasUuid = YES;
+  result.uuid = value;
   return self;
 }
 - (CSUploadUserAddressInfoBuilder*) clearUuid {
-  resultCsuploadUserAddressInfo.hasUuid = NO;
-  resultCsuploadUserAddressInfo.uuid = 0L;
+  result.hasUuid = NO;
+  result.uuid = 0L;
   return self;
 }
 - (BOOL) hasSPhoneNumber {
-  return resultCsuploadUserAddressInfo.hasSPhoneNumber;
+  return result.hasSPhoneNumber;
 }
 - (NSString*) sPhoneNumber {
-  return resultCsuploadUserAddressInfo.sPhoneNumber;
+  return result.sPhoneNumber;
 }
 - (CSUploadUserAddressInfoBuilder*) setSPhoneNumber:(NSString*) value {
-  resultCsuploadUserAddressInfo.hasSPhoneNumber = YES;
-  resultCsuploadUserAddressInfo.sPhoneNumber = value;
+  result.hasSPhoneNumber = YES;
+  result.sPhoneNumber = value;
   return self;
 }
 - (CSUploadUserAddressInfoBuilder*) clearSPhoneNumber {
-  resultCsuploadUserAddressInfo.hasSPhoneNumber = NO;
-  resultCsuploadUserAddressInfo.sPhoneNumber = @"";
+  result.hasSPhoneNumber = NO;
+  result.sPhoneNumber = @"";
   return self;
 }
 - (BOOL) hasSAddress {
-  return resultCsuploadUserAddressInfo.hasSAddress;
+  return result.hasSAddress;
 }
 - (NSString*) sAddress {
-  return resultCsuploadUserAddressInfo.sAddress;
+  return result.sAddress;
 }
 - (CSUploadUserAddressInfoBuilder*) setSAddress:(NSString*) value {
-  resultCsuploadUserAddressInfo.hasSAddress = YES;
-  resultCsuploadUserAddressInfo.sAddress = value;
+  result.hasSAddress = YES;
+  result.sAddress = value;
   return self;
 }
 - (CSUploadUserAddressInfoBuilder*) clearSAddress {
-  resultCsuploadUserAddressInfo.hasSAddress = NO;
-  resultCsuploadUserAddressInfo.sAddress = @"";
+  result.hasSAddress = NO;
+  result.sAddress = @"";
   return self;
 }
 - (BOOL) hasSPostCode {
-  return resultCsuploadUserAddressInfo.hasSPostCode;
+  return result.hasSPostCode;
 }
 - (NSString*) sPostCode {
-  return resultCsuploadUserAddressInfo.sPostCode;
+  return result.sPostCode;
 }
 - (CSUploadUserAddressInfoBuilder*) setSPostCode:(NSString*) value {
-  resultCsuploadUserAddressInfo.hasSPostCode = YES;
-  resultCsuploadUserAddressInfo.sPostCode = value;
+  result.hasSPostCode = YES;
+  result.sPostCode = value;
   return self;
 }
 - (CSUploadUserAddressInfoBuilder*) clearSPostCode {
-  resultCsuploadUserAddressInfo.hasSPostCode = NO;
-  resultCsuploadUserAddressInfo.sPostCode = @"";
+  result.hasSPostCode = NO;
+  result.sPostCode = @"";
   return self;
 }
 - (BOOL) hasSEmail {
-  return resultCsuploadUserAddressInfo.hasSEmail;
+  return result.hasSEmail;
 }
 - (NSString*) sEmail {
-  return resultCsuploadUserAddressInfo.sEmail;
+  return result.sEmail;
 }
 - (CSUploadUserAddressInfoBuilder*) setSEmail:(NSString*) value {
-  resultCsuploadUserAddressInfo.hasSEmail = YES;
-  resultCsuploadUserAddressInfo.sEmail = value;
+  result.hasSEmail = YES;
+  result.sEmail = value;
   return self;
 }
 - (CSUploadUserAddressInfoBuilder*) clearSEmail {
-  resultCsuploadUserAddressInfo.hasSEmail = NO;
-  resultCsuploadUserAddressInfo.sEmail = @"";
+  result.hasSEmail = NO;
+  result.sEmail = @"";
   return self;
 }
 - (BOOL) hasLMttgameRoomId {
-  return resultCsuploadUserAddressInfo.hasLMttgameRoomId;
+  return result.hasLMttgameRoomId;
 }
 - (SInt64) lMttgameRoomId {
-  return resultCsuploadUserAddressInfo.lMttgameRoomId;
+  return result.lMttgameRoomId;
 }
 - (CSUploadUserAddressInfoBuilder*) setLMttgameRoomId:(SInt64) value {
-  resultCsuploadUserAddressInfo.hasLMttgameRoomId = YES;
-  resultCsuploadUserAddressInfo.lMttgameRoomId = value;
+  result.hasLMttgameRoomId = YES;
+  result.lMttgameRoomId = value;
   return self;
 }
 - (CSUploadUserAddressInfoBuilder*) clearLMttgameRoomId {
-  resultCsuploadUserAddressInfo.hasLMttgameRoomId = NO;
-  resultCsuploadUserAddressInfo.lMttgameRoomId = 0L;
+  result.hasLMttgameRoomId = NO;
+  result.lMttgameRoomId = 0L;
   return self;
 }
 - (BOOL) hasSUserName {
-  return resultCsuploadUserAddressInfo.hasSUserName;
+  return result.hasSUserName;
 }
 - (NSString*) sUserName {
-  return resultCsuploadUserAddressInfo.sUserName;
+  return result.sUserName;
 }
 - (CSUploadUserAddressInfoBuilder*) setSUserName:(NSString*) value {
-  resultCsuploadUserAddressInfo.hasSUserName = YES;
-  resultCsuploadUserAddressInfo.sUserName = value;
+  result.hasSUserName = YES;
+  result.sUserName = value;
   return self;
 }
 - (CSUploadUserAddressInfoBuilder*) clearSUserName {
-  resultCsuploadUserAddressInfo.hasSUserName = NO;
-  resultCsuploadUserAddressInfo.sUserName = @"";
+  result.hasSUserName = NO;
+  result.sUserName = @"";
   return self;
 }
 @end
@@ -24604,11 +23448,11 @@ static CSUploadUserAddressInfo* defaultCSUploadUserAddressInfoInstance = nil;
 - (BOOL) hasEErrCode {
   return !!hasEErrCode_;
 }
-- (void) setHasEErrCode:(BOOL) _value_ {
-  hasEErrCode_ = !!_value_;
+- (void) setHasEErrCode:(BOOL) value_ {
+  hasEErrCode_ = !!value_;
 }
 @synthesize eErrCode;
-- (instancetype) init {
+- (id) init {
   if ((self = [super init])) {
     self.eErrCode = ERROR_CODE_TYPEErrorCodeTypeSuccess;
   }
@@ -24620,10 +23464,10 @@ static SCUploadUserAddressInfoRsp* defaultSCUploadUserAddressInfoRspInstance = n
     defaultSCUploadUserAddressInfoRspInstance = [[SCUploadUserAddressInfoRsp alloc] init];
   }
 }
-+ (instancetype) defaultInstance {
++ (SCUploadUserAddressInfoRsp*) defaultInstance {
   return defaultSCUploadUserAddressInfoRspInstance;
 }
-- (instancetype) defaultInstance {
+- (SCUploadUserAddressInfoRsp*) defaultInstance {
   return defaultSCUploadUserAddressInfoRspInstance;
 }
 - (BOOL) isInitialized {
@@ -24684,15 +23528,9 @@ static SCUploadUserAddressInfoRsp* defaultSCUploadUserAddressInfoRspInstance = n
 }
 - (void) writeDescriptionTo:(NSMutableString*) output withIndent:(NSString*) indent {
   if (self.hasEErrCode) {
-    [output appendFormat:@"%@%@: %@\n", indent, @"eErrCode", NSStringFromERROR_CODE_TYPE(self.eErrCode)];
+    [output appendFormat:@"%@%@: %d\n", indent, @"eErrCode", self.eErrCode];
   }
   [self.unknownFields writeDescriptionTo:output withIndent:indent];
-}
-- (void) storeInDictionary:(NSMutableDictionary *)dictionary {
-  if (self.hasEErrCode) {
-    [dictionary setObject: @(self.eErrCode) forKey: @"eErrCode"];
-  }
-  [self.unknownFields storeInDictionary:dictionary];
 }
 - (BOOL) isEqual:(id)other {
   if (other == self) {
@@ -24718,26 +23556,26 @@ static SCUploadUserAddressInfoRsp* defaultSCUploadUserAddressInfoRspInstance = n
 @end
 
 @interface SCUploadUserAddressInfoRspBuilder()
-@property (strong) SCUploadUserAddressInfoRsp* resultScuploadUserAddressInfoRsp;
+@property (strong) SCUploadUserAddressInfoRsp* result;
 @end
 
 @implementation SCUploadUserAddressInfoRspBuilder
-@synthesize resultScuploadUserAddressInfoRsp;
-- (instancetype) init {
+@synthesize result;
+- (id) init {
   if ((self = [super init])) {
-    self.resultScuploadUserAddressInfoRsp = [[SCUploadUserAddressInfoRsp alloc] init];
+    self.result = [[SCUploadUserAddressInfoRsp alloc] init];
   }
   return self;
 }
 - (PBGeneratedMessage*) internalGetResult {
-  return resultScuploadUserAddressInfoRsp;
+  return result;
 }
 - (SCUploadUserAddressInfoRspBuilder*) clear {
-  self.resultScuploadUserAddressInfoRsp = [[SCUploadUserAddressInfoRsp alloc] init];
+  self.result = [[SCUploadUserAddressInfoRsp alloc] init];
   return self;
 }
 - (SCUploadUserAddressInfoRspBuilder*) clone {
-  return [SCUploadUserAddressInfoRsp builderWithPrototype:resultScuploadUserAddressInfoRsp];
+  return [SCUploadUserAddressInfoRsp builderWithPrototype:result];
 }
 - (SCUploadUserAddressInfoRsp*) defaultInstance {
   return [SCUploadUserAddressInfoRsp defaultInstance];
@@ -24747,8 +23585,8 @@ static SCUploadUserAddressInfoRsp* defaultSCUploadUserAddressInfoRspInstance = n
   return [self buildPartial];
 }
 - (SCUploadUserAddressInfoRsp*) buildPartial {
-  SCUploadUserAddressInfoRsp* returnMe = resultScuploadUserAddressInfoRsp;
-  self.resultScuploadUserAddressInfoRsp = nil;
+  SCUploadUserAddressInfoRsp* returnMe = result;
+  self.result = nil;
   return returnMe;
 }
 - (SCUploadUserAddressInfoRspBuilder*) mergeFrom:(SCUploadUserAddressInfoRsp*) other {
@@ -24792,19 +23630,19 @@ static SCUploadUserAddressInfoRsp* defaultSCUploadUserAddressInfoRspInstance = n
   }
 }
 - (BOOL) hasEErrCode {
-  return resultScuploadUserAddressInfoRsp.hasEErrCode;
+  return result.hasEErrCode;
 }
 - (ERROR_CODE_TYPE) eErrCode {
-  return resultScuploadUserAddressInfoRsp.eErrCode;
+  return result.eErrCode;
 }
 - (SCUploadUserAddressInfoRspBuilder*) setEErrCode:(ERROR_CODE_TYPE) value {
-  resultScuploadUserAddressInfoRsp.hasEErrCode = YES;
-  resultScuploadUserAddressInfoRsp.eErrCode = value;
+  result.hasEErrCode = YES;
+  result.eErrCode = value;
   return self;
 }
 - (SCUploadUserAddressInfoRspBuilder*) clearEErrCode {
-  resultScuploadUserAddressInfoRsp.hasEErrCode = NO;
-  resultScuploadUserAddressInfoRsp.eErrCode = ERROR_CODE_TYPEErrorCodeTypeSuccess;
+  result.hasEErrCode = NO;
+  result.eErrCode = ERROR_CODE_TYPEErrorCodeTypeSuccess;
   return self;
 }
 @end
@@ -24826,67 +23664,67 @@ static SCUploadUserAddressInfoRsp* defaultSCUploadUserAddressInfoRspInstance = n
 - (BOOL) hasLMsgId {
   return !!hasLMsgId_;
 }
-- (void) setHasLMsgId:(BOOL) _value_ {
-  hasLMsgId_ = !!_value_;
+- (void) setHasLMsgId:(BOOL) value_ {
+  hasLMsgId_ = !!value_;
 }
 @synthesize lMsgId;
 - (BOOL) hasUuid {
   return !!hasUuid_;
 }
-- (void) setHasUuid:(BOOL) _value_ {
-  hasUuid_ = !!_value_;
+- (void) setHasUuid:(BOOL) value_ {
+  hasUuid_ = !!value_;
 }
 @synthesize uuid;
 - (BOOL) hasSNickName {
   return !!hasSNickName_;
 }
-- (void) setHasSNickName:(BOOL) _value_ {
-  hasSNickName_ = !!_value_;
+- (void) setHasSNickName:(BOOL) value_ {
+  hasSNickName_ = !!value_;
 }
 @synthesize sNickName;
 - (BOOL) hasSShowId {
   return !!hasSShowId_;
 }
-- (void) setHasSShowId:(BOOL) _value_ {
-  hasSShowId_ = !!_value_;
+- (void) setHasSShowId:(BOOL) value_ {
+  hasSShowId_ = !!value_;
 }
 @synthesize sShowId;
 - (BOOL) hasETicketHistoryType {
   return !!hasETicketHistoryType_;
 }
-- (void) setHasETicketHistoryType:(BOOL) _value_ {
-  hasETicketHistoryType_ = !!_value_;
+- (void) setHasETicketHistoryType:(BOOL) value_ {
+  hasETicketHistoryType_ = !!value_;
 }
 @synthesize eTicketHistoryType;
 - (BOOL) hasSTicketName {
   return !!hasSTicketName_;
 }
-- (void) setHasSTicketName:(BOOL) _value_ {
-  hasSTicketName_ = !!_value_;
+- (void) setHasSTicketName:(BOOL) value_ {
+  hasSTicketName_ = !!value_;
 }
 @synthesize sTicketName;
 - (BOOL) hasITicketNum {
   return !!hasITicketNum_;
 }
-- (void) setHasITicketNum:(BOOL) _value_ {
-  hasITicketNum_ = !!_value_;
+- (void) setHasITicketNum:(BOOL) value_ {
+  hasITicketNum_ = !!value_;
 }
 @synthesize iTicketNum;
 - (BOOL) hasSRedeemCode {
   return !!hasSRedeemCode_;
 }
-- (void) setHasSRedeemCode:(BOOL) _value_ {
-  hasSRedeemCode_ = !!_value_;
+- (void) setHasSRedeemCode:(BOOL) value_ {
+  hasSRedeemCode_ = !!value_;
 }
 @synthesize sRedeemCode;
 - (BOOL) hasLCreateTime {
   return !!hasLCreateTime_;
 }
-- (void) setHasLCreateTime:(BOOL) _value_ {
-  hasLCreateTime_ = !!_value_;
+- (void) setHasLCreateTime:(BOOL) value_ {
+  hasLCreateTime_ = !!value_;
 }
 @synthesize lCreateTime;
-- (instancetype) init {
+- (id) init {
   if ((self = [super init])) {
     self.lMsgId = 0L;
     self.uuid = 0L;
@@ -24906,10 +23744,10 @@ static TicketHistory* defaultTicketHistoryInstance = nil;
     defaultTicketHistoryInstance = [[TicketHistory alloc] init];
   }
 }
-+ (instancetype) defaultInstance {
++ (TicketHistory*) defaultInstance {
   return defaultTicketHistoryInstance;
 }
-- (instancetype) defaultInstance {
+- (TicketHistory*) defaultInstance {
   return defaultTicketHistoryInstance;
 }
 - (BOOL) isInitialized {
@@ -25042,7 +23880,7 @@ static TicketHistory* defaultTicketHistoryInstance = nil;
     [output appendFormat:@"%@%@: %@\n", indent, @"sShowId", self.sShowId];
   }
   if (self.hasETicketHistoryType) {
-    [output appendFormat:@"%@%@: %@\n", indent, @"eTicketHistoryType", NSStringFromTICKET_HISTORY_TYPE(self.eTicketHistoryType)];
+    [output appendFormat:@"%@%@: %d\n", indent, @"eTicketHistoryType", self.eTicketHistoryType];
   }
   if (self.hasSTicketName) {
     [output appendFormat:@"%@%@: %@\n", indent, @"sTicketName", self.sTicketName];
@@ -25057,36 +23895,6 @@ static TicketHistory* defaultTicketHistoryInstance = nil;
     [output appendFormat:@"%@%@: %@\n", indent, @"lCreateTime", [NSNumber numberWithLongLong:self.lCreateTime]];
   }
   [self.unknownFields writeDescriptionTo:output withIndent:indent];
-}
-- (void) storeInDictionary:(NSMutableDictionary *)dictionary {
-  if (self.hasLMsgId) {
-    [dictionary setObject: [NSNumber numberWithLongLong:self.lMsgId] forKey: @"lMsgId"];
-  }
-  if (self.hasUuid) {
-    [dictionary setObject: [NSNumber numberWithLongLong:self.uuid] forKey: @"uuid"];
-  }
-  if (self.hasSNickName) {
-    [dictionary setObject: self.sNickName forKey: @"sNickName"];
-  }
-  if (self.hasSShowId) {
-    [dictionary setObject: self.sShowId forKey: @"sShowId"];
-  }
-  if (self.hasETicketHistoryType) {
-    [dictionary setObject: @(self.eTicketHistoryType) forKey: @"eTicketHistoryType"];
-  }
-  if (self.hasSTicketName) {
-    [dictionary setObject: self.sTicketName forKey: @"sTicketName"];
-  }
-  if (self.hasITicketNum) {
-    [dictionary setObject: [NSNumber numberWithInteger:self.iTicketNum] forKey: @"iTicketNum"];
-  }
-  if (self.hasSRedeemCode) {
-    [dictionary setObject: self.sRedeemCode forKey: @"sRedeemCode"];
-  }
-  if (self.hasLCreateTime) {
-    [dictionary setObject: [NSNumber numberWithLongLong:self.lCreateTime] forKey: @"lCreateTime"];
-  }
-  [self.unknownFields storeInDictionary:dictionary];
 }
 - (BOOL) isEqual:(id)other {
   if (other == self) {
@@ -25152,26 +23960,26 @@ static TicketHistory* defaultTicketHistoryInstance = nil;
 @end
 
 @interface TicketHistoryBuilder()
-@property (strong) TicketHistory* resultTicketHistory;
+@property (strong) TicketHistory* result;
 @end
 
 @implementation TicketHistoryBuilder
-@synthesize resultTicketHistory;
-- (instancetype) init {
+@synthesize result;
+- (id) init {
   if ((self = [super init])) {
-    self.resultTicketHistory = [[TicketHistory alloc] init];
+    self.result = [[TicketHistory alloc] init];
   }
   return self;
 }
 - (PBGeneratedMessage*) internalGetResult {
-  return resultTicketHistory;
+  return result;
 }
 - (TicketHistoryBuilder*) clear {
-  self.resultTicketHistory = [[TicketHistory alloc] init];
+  self.result = [[TicketHistory alloc] init];
   return self;
 }
 - (TicketHistoryBuilder*) clone {
-  return [TicketHistory builderWithPrototype:resultTicketHistory];
+  return [TicketHistory builderWithPrototype:result];
 }
 - (TicketHistory*) defaultInstance {
   return [TicketHistory defaultInstance];
@@ -25181,8 +23989,8 @@ static TicketHistory* defaultTicketHistoryInstance = nil;
   return [self buildPartial];
 }
 - (TicketHistory*) buildPartial {
-  TicketHistory* returnMe = resultTicketHistory;
-  self.resultTicketHistory = nil;
+  TicketHistory* returnMe = result;
+  self.result = nil;
   return returnMe;
 }
 - (TicketHistoryBuilder*) mergeFrom:(TicketHistory*) other {
@@ -25282,147 +24090,147 @@ static TicketHistory* defaultTicketHistoryInstance = nil;
   }
 }
 - (BOOL) hasLMsgId {
-  return resultTicketHistory.hasLMsgId;
+  return result.hasLMsgId;
 }
 - (SInt64) lMsgId {
-  return resultTicketHistory.lMsgId;
+  return result.lMsgId;
 }
 - (TicketHistoryBuilder*) setLMsgId:(SInt64) value {
-  resultTicketHistory.hasLMsgId = YES;
-  resultTicketHistory.lMsgId = value;
+  result.hasLMsgId = YES;
+  result.lMsgId = value;
   return self;
 }
 - (TicketHistoryBuilder*) clearLMsgId {
-  resultTicketHistory.hasLMsgId = NO;
-  resultTicketHistory.lMsgId = 0L;
+  result.hasLMsgId = NO;
+  result.lMsgId = 0L;
   return self;
 }
 - (BOOL) hasUuid {
-  return resultTicketHistory.hasUuid;
+  return result.hasUuid;
 }
 - (SInt64) uuid {
-  return resultTicketHistory.uuid;
+  return result.uuid;
 }
 - (TicketHistoryBuilder*) setUuid:(SInt64) value {
-  resultTicketHistory.hasUuid = YES;
-  resultTicketHistory.uuid = value;
+  result.hasUuid = YES;
+  result.uuid = value;
   return self;
 }
 - (TicketHistoryBuilder*) clearUuid {
-  resultTicketHistory.hasUuid = NO;
-  resultTicketHistory.uuid = 0L;
+  result.hasUuid = NO;
+  result.uuid = 0L;
   return self;
 }
 - (BOOL) hasSNickName {
-  return resultTicketHistory.hasSNickName;
+  return result.hasSNickName;
 }
 - (NSString*) sNickName {
-  return resultTicketHistory.sNickName;
+  return result.sNickName;
 }
 - (TicketHistoryBuilder*) setSNickName:(NSString*) value {
-  resultTicketHistory.hasSNickName = YES;
-  resultTicketHistory.sNickName = value;
+  result.hasSNickName = YES;
+  result.sNickName = value;
   return self;
 }
 - (TicketHistoryBuilder*) clearSNickName {
-  resultTicketHistory.hasSNickName = NO;
-  resultTicketHistory.sNickName = @"";
+  result.hasSNickName = NO;
+  result.sNickName = @"";
   return self;
 }
 - (BOOL) hasSShowId {
-  return resultTicketHistory.hasSShowId;
+  return result.hasSShowId;
 }
 - (NSString*) sShowId {
-  return resultTicketHistory.sShowId;
+  return result.sShowId;
 }
 - (TicketHistoryBuilder*) setSShowId:(NSString*) value {
-  resultTicketHistory.hasSShowId = YES;
-  resultTicketHistory.sShowId = value;
+  result.hasSShowId = YES;
+  result.sShowId = value;
   return self;
 }
 - (TicketHistoryBuilder*) clearSShowId {
-  resultTicketHistory.hasSShowId = NO;
-  resultTicketHistory.sShowId = @"";
+  result.hasSShowId = NO;
+  result.sShowId = @"";
   return self;
 }
 - (BOOL) hasETicketHistoryType {
-  return resultTicketHistory.hasETicketHistoryType;
+  return result.hasETicketHistoryType;
 }
 - (TICKET_HISTORY_TYPE) eTicketHistoryType {
-  return resultTicketHistory.eTicketHistoryType;
+  return result.eTicketHistoryType;
 }
 - (TicketHistoryBuilder*) setETicketHistoryType:(TICKET_HISTORY_TYPE) value {
-  resultTicketHistory.hasETicketHistoryType = YES;
-  resultTicketHistory.eTicketHistoryType = value;
+  result.hasETicketHistoryType = YES;
+  result.eTicketHistoryType = value;
   return self;
 }
 - (TicketHistoryBuilder*) clearETicketHistoryType {
-  resultTicketHistory.hasETicketHistoryType = NO;
-  resultTicketHistory.eTicketHistoryType = TICKET_HISTORY_TYPETicketHistorySend;
+  result.hasETicketHistoryType = NO;
+  result.eTicketHistoryType = TICKET_HISTORY_TYPETicketHistorySend;
   return self;
 }
 - (BOOL) hasSTicketName {
-  return resultTicketHistory.hasSTicketName;
+  return result.hasSTicketName;
 }
 - (NSString*) sTicketName {
-  return resultTicketHistory.sTicketName;
+  return result.sTicketName;
 }
 - (TicketHistoryBuilder*) setSTicketName:(NSString*) value {
-  resultTicketHistory.hasSTicketName = YES;
-  resultTicketHistory.sTicketName = value;
+  result.hasSTicketName = YES;
+  result.sTicketName = value;
   return self;
 }
 - (TicketHistoryBuilder*) clearSTicketName {
-  resultTicketHistory.hasSTicketName = NO;
-  resultTicketHistory.sTicketName = @"";
+  result.hasSTicketName = NO;
+  result.sTicketName = @"";
   return self;
 }
 - (BOOL) hasITicketNum {
-  return resultTicketHistory.hasITicketNum;
+  return result.hasITicketNum;
 }
 - (SInt32) iTicketNum {
-  return resultTicketHistory.iTicketNum;
+  return result.iTicketNum;
 }
 - (TicketHistoryBuilder*) setITicketNum:(SInt32) value {
-  resultTicketHistory.hasITicketNum = YES;
-  resultTicketHistory.iTicketNum = value;
+  result.hasITicketNum = YES;
+  result.iTicketNum = value;
   return self;
 }
 - (TicketHistoryBuilder*) clearITicketNum {
-  resultTicketHistory.hasITicketNum = NO;
-  resultTicketHistory.iTicketNum = 0;
+  result.hasITicketNum = NO;
+  result.iTicketNum = 0;
   return self;
 }
 - (BOOL) hasSRedeemCode {
-  return resultTicketHistory.hasSRedeemCode;
+  return result.hasSRedeemCode;
 }
 - (NSString*) sRedeemCode {
-  return resultTicketHistory.sRedeemCode;
+  return result.sRedeemCode;
 }
 - (TicketHistoryBuilder*) setSRedeemCode:(NSString*) value {
-  resultTicketHistory.hasSRedeemCode = YES;
-  resultTicketHistory.sRedeemCode = value;
+  result.hasSRedeemCode = YES;
+  result.sRedeemCode = value;
   return self;
 }
 - (TicketHistoryBuilder*) clearSRedeemCode {
-  resultTicketHistory.hasSRedeemCode = NO;
-  resultTicketHistory.sRedeemCode = @"";
+  result.hasSRedeemCode = NO;
+  result.sRedeemCode = @"";
   return self;
 }
 - (BOOL) hasLCreateTime {
-  return resultTicketHistory.hasLCreateTime;
+  return result.hasLCreateTime;
 }
 - (SInt64) lCreateTime {
-  return resultTicketHistory.lCreateTime;
+  return result.lCreateTime;
 }
 - (TicketHistoryBuilder*) setLCreateTime:(SInt64) value {
-  resultTicketHistory.hasLCreateTime = YES;
-  resultTicketHistory.lCreateTime = value;
+  result.hasLCreateTime = YES;
+  result.lCreateTime = value;
   return self;
 }
 - (TicketHistoryBuilder*) clearLCreateTime {
-  resultTicketHistory.hasLCreateTime = NO;
-  resultTicketHistory.lCreateTime = 0L;
+  result.hasLCreateTime = NO;
+  result.lCreateTime = 0L;
   return self;
 }
 @end
@@ -25438,25 +24246,25 @@ static TicketHistory* defaultTicketHistoryInstance = nil;
 - (BOOL) hasUuid {
   return !!hasUuid_;
 }
-- (void) setHasUuid:(BOOL) _value_ {
-  hasUuid_ = !!_value_;
+- (void) setHasUuid:(BOOL) value_ {
+  hasUuid_ = !!value_;
 }
 @synthesize uuid;
 - (BOOL) hasIOffset {
   return !!hasIOffset_;
 }
-- (void) setHasIOffset:(BOOL) _value_ {
-  hasIOffset_ = !!_value_;
+- (void) setHasIOffset:(BOOL) value_ {
+  hasIOffset_ = !!value_;
 }
 @synthesize iOffset;
 - (BOOL) hasINum {
   return !!hasINum_;
 }
-- (void) setHasINum:(BOOL) _value_ {
-  hasINum_ = !!_value_;
+- (void) setHasINum:(BOOL) value_ {
+  hasINum_ = !!value_;
 }
 @synthesize iNum;
-- (instancetype) init {
+- (id) init {
   if ((self = [super init])) {
     self.uuid = 0L;
     self.iOffset = 0;
@@ -25470,10 +24278,10 @@ static CSGetTicketHistory* defaultCSGetTicketHistoryInstance = nil;
     defaultCSGetTicketHistoryInstance = [[CSGetTicketHistory alloc] init];
   }
 }
-+ (instancetype) defaultInstance {
++ (CSGetTicketHistory*) defaultInstance {
   return defaultCSGetTicketHistoryInstance;
 }
-- (instancetype) defaultInstance {
+- (CSGetTicketHistory*) defaultInstance {
   return defaultCSGetTicketHistoryInstance;
 }
 - (BOOL) isInitialized {
@@ -25562,18 +24370,6 @@ static CSGetTicketHistory* defaultCSGetTicketHistoryInstance = nil;
   }
   [self.unknownFields writeDescriptionTo:output withIndent:indent];
 }
-- (void) storeInDictionary:(NSMutableDictionary *)dictionary {
-  if (self.hasUuid) {
-    [dictionary setObject: [NSNumber numberWithLongLong:self.uuid] forKey: @"uuid"];
-  }
-  if (self.hasIOffset) {
-    [dictionary setObject: [NSNumber numberWithInteger:self.iOffset] forKey: @"iOffset"];
-  }
-  if (self.hasINum) {
-    [dictionary setObject: [NSNumber numberWithInteger:self.iNum] forKey: @"iNum"];
-  }
-  [self.unknownFields storeInDictionary:dictionary];
-}
 - (BOOL) isEqual:(id)other {
   if (other == self) {
     return YES;
@@ -25608,26 +24404,26 @@ static CSGetTicketHistory* defaultCSGetTicketHistoryInstance = nil;
 @end
 
 @interface CSGetTicketHistoryBuilder()
-@property (strong) CSGetTicketHistory* resultCsgetTicketHistory;
+@property (strong) CSGetTicketHistory* result;
 @end
 
 @implementation CSGetTicketHistoryBuilder
-@synthesize resultCsgetTicketHistory;
-- (instancetype) init {
+@synthesize result;
+- (id) init {
   if ((self = [super init])) {
-    self.resultCsgetTicketHistory = [[CSGetTicketHistory alloc] init];
+    self.result = [[CSGetTicketHistory alloc] init];
   }
   return self;
 }
 - (PBGeneratedMessage*) internalGetResult {
-  return resultCsgetTicketHistory;
+  return result;
 }
 - (CSGetTicketHistoryBuilder*) clear {
-  self.resultCsgetTicketHistory = [[CSGetTicketHistory alloc] init];
+  self.result = [[CSGetTicketHistory alloc] init];
   return self;
 }
 - (CSGetTicketHistoryBuilder*) clone {
-  return [CSGetTicketHistory builderWithPrototype:resultCsgetTicketHistory];
+  return [CSGetTicketHistory builderWithPrototype:result];
 }
 - (CSGetTicketHistory*) defaultInstance {
   return [CSGetTicketHistory defaultInstance];
@@ -25637,8 +24433,8 @@ static CSGetTicketHistory* defaultCSGetTicketHistoryInstance = nil;
   return [self buildPartial];
 }
 - (CSGetTicketHistory*) buildPartial {
-  CSGetTicketHistory* returnMe = resultCsgetTicketHistory;
-  self.resultCsgetTicketHistory = nil;
+  CSGetTicketHistory* returnMe = result;
+  self.result = nil;
   return returnMe;
 }
 - (CSGetTicketHistoryBuilder*) mergeFrom:(CSGetTicketHistory*) other {
@@ -25691,58 +24487,58 @@ static CSGetTicketHistory* defaultCSGetTicketHistoryInstance = nil;
   }
 }
 - (BOOL) hasUuid {
-  return resultCsgetTicketHistory.hasUuid;
+  return result.hasUuid;
 }
 - (SInt64) uuid {
-  return resultCsgetTicketHistory.uuid;
+  return result.uuid;
 }
 - (CSGetTicketHistoryBuilder*) setUuid:(SInt64) value {
-  resultCsgetTicketHistory.hasUuid = YES;
-  resultCsgetTicketHistory.uuid = value;
+  result.hasUuid = YES;
+  result.uuid = value;
   return self;
 }
 - (CSGetTicketHistoryBuilder*) clearUuid {
-  resultCsgetTicketHistory.hasUuid = NO;
-  resultCsgetTicketHistory.uuid = 0L;
+  result.hasUuid = NO;
+  result.uuid = 0L;
   return self;
 }
 - (BOOL) hasIOffset {
-  return resultCsgetTicketHistory.hasIOffset;
+  return result.hasIOffset;
 }
 - (SInt32) iOffset {
-  return resultCsgetTicketHistory.iOffset;
+  return result.iOffset;
 }
 - (CSGetTicketHistoryBuilder*) setIOffset:(SInt32) value {
-  resultCsgetTicketHistory.hasIOffset = YES;
-  resultCsgetTicketHistory.iOffset = value;
+  result.hasIOffset = YES;
+  result.iOffset = value;
   return self;
 }
 - (CSGetTicketHistoryBuilder*) clearIOffset {
-  resultCsgetTicketHistory.hasIOffset = NO;
-  resultCsgetTicketHistory.iOffset = 0;
+  result.hasIOffset = NO;
+  result.iOffset = 0;
   return self;
 }
 - (BOOL) hasINum {
-  return resultCsgetTicketHistory.hasINum;
+  return result.hasINum;
 }
 - (SInt32) iNum {
-  return resultCsgetTicketHistory.iNum;
+  return result.iNum;
 }
 - (CSGetTicketHistoryBuilder*) setINum:(SInt32) value {
-  resultCsgetTicketHistory.hasINum = YES;
-  resultCsgetTicketHistory.iNum = value;
+  result.hasINum = YES;
+  result.iNum = value;
   return self;
 }
 - (CSGetTicketHistoryBuilder*) clearINum {
-  resultCsgetTicketHistory.hasINum = NO;
-  resultCsgetTicketHistory.iNum = 0;
+  result.hasINum = NO;
+  result.iNum = 0;
   return self;
 }
 @end
 
 @interface SCGetTicketHistoryRsp ()
 @property ERROR_CODE_TYPE eErrCode;
-@property (strong) NSMutableArray<TicketHistory*> * vTicketHistorysArray;
+@property (strong) NSMutableArray * vTicketHistorysArray;
 @property SInt32 iOffset;
 @property SInt32 iTotalNum;
 @end
@@ -25752,8 +24548,8 @@ static CSGetTicketHistory* defaultCSGetTicketHistoryInstance = nil;
 - (BOOL) hasEErrCode {
   return !!hasEErrCode_;
 }
-- (void) setHasEErrCode:(BOOL) _value_ {
-  hasEErrCode_ = !!_value_;
+- (void) setHasEErrCode:(BOOL) value_ {
+  hasEErrCode_ = !!value_;
 }
 @synthesize eErrCode;
 @synthesize vTicketHistorysArray;
@@ -25761,18 +24557,18 @@ static CSGetTicketHistory* defaultCSGetTicketHistoryInstance = nil;
 - (BOOL) hasIOffset {
   return !!hasIOffset_;
 }
-- (void) setHasIOffset:(BOOL) _value_ {
-  hasIOffset_ = !!_value_;
+- (void) setHasIOffset:(BOOL) value_ {
+  hasIOffset_ = !!value_;
 }
 @synthesize iOffset;
 - (BOOL) hasITotalNum {
   return !!hasITotalNum_;
 }
-- (void) setHasITotalNum:(BOOL) _value_ {
-  hasITotalNum_ = !!_value_;
+- (void) setHasITotalNum:(BOOL) value_ {
+  hasITotalNum_ = !!value_;
 }
 @synthesize iTotalNum;
-- (instancetype) init {
+- (id) init {
   if ((self = [super init])) {
     self.eErrCode = ERROR_CODE_TYPEErrorCodeTypeSuccess;
     self.iOffset = 0;
@@ -25786,13 +24582,13 @@ static SCGetTicketHistoryRsp* defaultSCGetTicketHistoryRspInstance = nil;
     defaultSCGetTicketHistoryRspInstance = [[SCGetTicketHistoryRsp alloc] init];
   }
 }
-+ (instancetype) defaultInstance {
++ (SCGetTicketHistoryRsp*) defaultInstance {
   return defaultSCGetTicketHistoryRspInstance;
 }
-- (instancetype) defaultInstance {
+- (SCGetTicketHistoryRsp*) defaultInstance {
   return defaultSCGetTicketHistoryRspInstance;
 }
-- (NSArray<TicketHistory*> *)vTicketHistorys {
+- (NSArray *)vTicketHistorys {
   return vTicketHistorysArray;
 }
 - (TicketHistory*)vTicketHistorysAtIndex:(NSUInteger)index {
@@ -25882,7 +24678,7 @@ static SCGetTicketHistoryRsp* defaultSCGetTicketHistoryRspInstance = nil;
 }
 - (void) writeDescriptionTo:(NSMutableString*) output withIndent:(NSString*) indent {
   if (self.hasEErrCode) {
-    [output appendFormat:@"%@%@: %@\n", indent, @"eErrCode", NSStringFromERROR_CODE_TYPE(self.eErrCode)];
+    [output appendFormat:@"%@%@: %d\n", indent, @"eErrCode", self.eErrCode];
   }
   [self.vTicketHistorysArray enumerateObjectsUsingBlock:^(TicketHistory *element, NSUInteger idx, BOOL *stop) {
     [output appendFormat:@"%@%@ {\n", indent, @"vTicketHistorys"];
@@ -25897,23 +24693,6 @@ static SCGetTicketHistoryRsp* defaultSCGetTicketHistoryRspInstance = nil;
     [output appendFormat:@"%@%@: %@\n", indent, @"iTotalNum", [NSNumber numberWithInteger:self.iTotalNum]];
   }
   [self.unknownFields writeDescriptionTo:output withIndent:indent];
-}
-- (void) storeInDictionary:(NSMutableDictionary *)dictionary {
-  if (self.hasEErrCode) {
-    [dictionary setObject: @(self.eErrCode) forKey: @"eErrCode"];
-  }
-  for (TicketHistory* element in self.vTicketHistorysArray) {
-    NSMutableDictionary *elementDictionary = [NSMutableDictionary dictionary];
-    [element storeInDictionary:elementDictionary];
-    [dictionary setObject:[NSDictionary dictionaryWithDictionary:elementDictionary] forKey:@"vTicketHistorys"];
-  }
-  if (self.hasIOffset) {
-    [dictionary setObject: [NSNumber numberWithInteger:self.iOffset] forKey: @"iOffset"];
-  }
-  if (self.hasITotalNum) {
-    [dictionary setObject: [NSNumber numberWithInteger:self.iTotalNum] forKey: @"iTotalNum"];
-  }
-  [self.unknownFields storeInDictionary:dictionary];
 }
 - (BOOL) isEqual:(id)other {
   if (other == self) {
@@ -25953,26 +24732,26 @@ static SCGetTicketHistoryRsp* defaultSCGetTicketHistoryRspInstance = nil;
 @end
 
 @interface SCGetTicketHistoryRspBuilder()
-@property (strong) SCGetTicketHistoryRsp* resultScgetTicketHistoryRsp;
+@property (strong) SCGetTicketHistoryRsp* result;
 @end
 
 @implementation SCGetTicketHistoryRspBuilder
-@synthesize resultScgetTicketHistoryRsp;
-- (instancetype) init {
+@synthesize result;
+- (id) init {
   if ((self = [super init])) {
-    self.resultScgetTicketHistoryRsp = [[SCGetTicketHistoryRsp alloc] init];
+    self.result = [[SCGetTicketHistoryRsp alloc] init];
   }
   return self;
 }
 - (PBGeneratedMessage*) internalGetResult {
-  return resultScgetTicketHistoryRsp;
+  return result;
 }
 - (SCGetTicketHistoryRspBuilder*) clear {
-  self.resultScgetTicketHistoryRsp = [[SCGetTicketHistoryRsp alloc] init];
+  self.result = [[SCGetTicketHistoryRsp alloc] init];
   return self;
 }
 - (SCGetTicketHistoryRspBuilder*) clone {
-  return [SCGetTicketHistoryRsp builderWithPrototype:resultScgetTicketHistoryRsp];
+  return [SCGetTicketHistoryRsp builderWithPrototype:result];
 }
 - (SCGetTicketHistoryRsp*) defaultInstance {
   return [SCGetTicketHistoryRsp defaultInstance];
@@ -25982,8 +24761,8 @@ static SCGetTicketHistoryRsp* defaultSCGetTicketHistoryRspInstance = nil;
   return [self buildPartial];
 }
 - (SCGetTicketHistoryRsp*) buildPartial {
-  SCGetTicketHistoryRsp* returnMe = resultScgetTicketHistoryRsp;
-  self.resultScgetTicketHistoryRsp = nil;
+  SCGetTicketHistoryRsp* returnMe = result;
+  self.result = nil;
   return returnMe;
 }
 - (SCGetTicketHistoryRspBuilder*) mergeFrom:(SCGetTicketHistoryRsp*) other {
@@ -25994,10 +24773,10 @@ static SCGetTicketHistoryRsp* defaultSCGetTicketHistoryRspInstance = nil;
     [self setEErrCode:other.eErrCode];
   }
   if (other.vTicketHistorysArray.count > 0) {
-    if (resultScgetTicketHistoryRsp.vTicketHistorysArray == nil) {
-      resultScgetTicketHistoryRsp.vTicketHistorysArray = [[NSMutableArray alloc] initWithArray:other.vTicketHistorysArray];
+    if (result.vTicketHistorysArray == nil) {
+      result.vTicketHistorysArray = [[NSMutableArray alloc] initWithArray:other.vTicketHistorysArray];
     } else {
-      [resultScgetTicketHistoryRsp.vTicketHistorysArray addObjectsFromArray:other.vTicketHistorysArray];
+      [result.vTicketHistorysArray addObjectsFromArray:other.vTicketHistorysArray];
     }
   }
   if (other.hasIOffset) {
@@ -26054,72 +24833,72 @@ static SCGetTicketHistoryRsp* defaultSCGetTicketHistoryRspInstance = nil;
   }
 }
 - (BOOL) hasEErrCode {
-  return resultScgetTicketHistoryRsp.hasEErrCode;
+  return result.hasEErrCode;
 }
 - (ERROR_CODE_TYPE) eErrCode {
-  return resultScgetTicketHistoryRsp.eErrCode;
+  return result.eErrCode;
 }
 - (SCGetTicketHistoryRspBuilder*) setEErrCode:(ERROR_CODE_TYPE) value {
-  resultScgetTicketHistoryRsp.hasEErrCode = YES;
-  resultScgetTicketHistoryRsp.eErrCode = value;
+  result.hasEErrCode = YES;
+  result.eErrCode = value;
   return self;
 }
 - (SCGetTicketHistoryRspBuilder*) clearEErrCode {
-  resultScgetTicketHistoryRsp.hasEErrCode = NO;
-  resultScgetTicketHistoryRsp.eErrCode = ERROR_CODE_TYPEErrorCodeTypeSuccess;
+  result.hasEErrCode = NO;
+  result.eErrCode = ERROR_CODE_TYPEErrorCodeTypeSuccess;
   return self;
 }
-- (NSMutableArray<TicketHistory*> *)vTicketHistorys {
-  return resultScgetTicketHistoryRsp.vTicketHistorysArray;
+- (NSMutableArray *)vTicketHistorys {
+  return result.vTicketHistorysArray;
 }
 - (TicketHistory*)vTicketHistorysAtIndex:(NSUInteger)index {
-  return [resultScgetTicketHistoryRsp vTicketHistorysAtIndex:index];
+  return [result vTicketHistorysAtIndex:index];
 }
 - (SCGetTicketHistoryRspBuilder *)addVTicketHistorys:(TicketHistory*)value {
-  if (resultScgetTicketHistoryRsp.vTicketHistorysArray == nil) {
-    resultScgetTicketHistoryRsp.vTicketHistorysArray = [[NSMutableArray alloc]init];
+  if (result.vTicketHistorysArray == nil) {
+    result.vTicketHistorysArray = [[NSMutableArray alloc]init];
   }
-  [resultScgetTicketHistoryRsp.vTicketHistorysArray addObject:value];
+  [result.vTicketHistorysArray addObject:value];
   return self;
 }
-- (SCGetTicketHistoryRspBuilder *)setVTicketHistorysArray:(NSArray<TicketHistory*> *)array {
-  resultScgetTicketHistoryRsp.vTicketHistorysArray = [[NSMutableArray alloc]initWithArray:array];
+- (SCGetTicketHistoryRspBuilder *)setVTicketHistorysArray:(NSArray *)array {
+  result.vTicketHistorysArray = [[NSMutableArray alloc]initWithArray:array];
   return self;
 }
 - (SCGetTicketHistoryRspBuilder *)clearVTicketHistorys {
-  resultScgetTicketHistoryRsp.vTicketHistorysArray = nil;
+  result.vTicketHistorysArray = nil;
   return self;
 }
 - (BOOL) hasIOffset {
-  return resultScgetTicketHistoryRsp.hasIOffset;
+  return result.hasIOffset;
 }
 - (SInt32) iOffset {
-  return resultScgetTicketHistoryRsp.iOffset;
+  return result.iOffset;
 }
 - (SCGetTicketHistoryRspBuilder*) setIOffset:(SInt32) value {
-  resultScgetTicketHistoryRsp.hasIOffset = YES;
-  resultScgetTicketHistoryRsp.iOffset = value;
+  result.hasIOffset = YES;
+  result.iOffset = value;
   return self;
 }
 - (SCGetTicketHistoryRspBuilder*) clearIOffset {
-  resultScgetTicketHistoryRsp.hasIOffset = NO;
-  resultScgetTicketHistoryRsp.iOffset = 0;
+  result.hasIOffset = NO;
+  result.iOffset = 0;
   return self;
 }
 - (BOOL) hasITotalNum {
-  return resultScgetTicketHistoryRsp.hasITotalNum;
+  return result.hasITotalNum;
 }
 - (SInt32) iTotalNum {
-  return resultScgetTicketHistoryRsp.iTotalNum;
+  return result.iTotalNum;
 }
 - (SCGetTicketHistoryRspBuilder*) setITotalNum:(SInt32) value {
-  resultScgetTicketHistoryRsp.hasITotalNum = YES;
-  resultScgetTicketHistoryRsp.iTotalNum = value;
+  result.hasITotalNum = YES;
+  result.iTotalNum = value;
   return self;
 }
 - (SCGetTicketHistoryRspBuilder*) clearITotalNum {
-  resultScgetTicketHistoryRsp.hasITotalNum = NO;
-  resultScgetTicketHistoryRsp.iTotalNum = 0;
+  result.hasITotalNum = NO;
+  result.iTotalNum = 0;
   return self;
 }
 @end
@@ -26140,60 +24919,60 @@ static SCGetTicketHistoryRsp* defaultSCGetTicketHistoryRspInstance = nil;
 - (BOOL) hasIOfferer {
   return !!hasIOfferer_;
 }
-- (void) setHasIOfferer:(BOOL) _value_ {
-  hasIOfferer_ = !!_value_;
+- (void) setHasIOfferer:(BOOL) value_ {
+  hasIOfferer_ = !!value_;
 }
 @synthesize iOfferer;
 - (BOOL) hasUuid {
   return !!hasUuid_;
 }
-- (void) setHasUuid:(BOOL) _value_ {
-  hasUuid_ = !!_value_;
+- (void) setHasUuid:(BOOL) value_ {
+  hasUuid_ = !!value_;
 }
 @synthesize uuid;
 - (BOOL) hasSNickName {
   return !!hasSNickName_;
 }
-- (void) setHasSNickName:(BOOL) _value_ {
-  hasSNickName_ = !!_value_;
+- (void) setHasSNickName:(BOOL) value_ {
+  hasSNickName_ = !!value_;
 }
 @synthesize sNickName;
 - (BOOL) hasSShowId {
   return !!hasSShowId_;
 }
-- (void) setHasSShowId:(BOOL) _value_ {
-  hasSShowId_ = !!_value_;
+- (void) setHasSShowId:(BOOL) value_ {
+  hasSShowId_ = !!value_;
 }
 @synthesize sShowId;
 - (BOOL) hasLOfferRewardsPopularity {
   return !!hasLOfferRewardsPopularity_;
 }
-- (void) setHasLOfferRewardsPopularity:(BOOL) _value_ {
-  hasLOfferRewardsPopularity_ = !!_value_;
+- (void) setHasLOfferRewardsPopularity:(BOOL) value_ {
+  hasLOfferRewardsPopularity_ = !!value_;
 }
 @synthesize lOfferRewardsPopularity;
 - (BOOL) hasLTimeStamp {
   return !!hasLTimeStamp_;
 }
-- (void) setHasLTimeStamp:(BOOL) _value_ {
-  hasLTimeStamp_ = !!_value_;
+- (void) setHasLTimeStamp:(BOOL) value_ {
+  hasLTimeStamp_ = !!value_;
 }
 @synthesize lTimeStamp;
 - (BOOL) hasSFavoriteName {
   return !!hasSFavoriteName_;
 }
-- (void) setHasSFavoriteName:(BOOL) _value_ {
-  hasSFavoriteName_ = !!_value_;
+- (void) setHasSFavoriteName:(BOOL) value_ {
+  hasSFavoriteName_ = !!value_;
 }
 @synthesize sFavoriteName;
 - (BOOL) hasLSequenceNumber {
   return !!hasLSequenceNumber_;
 }
-- (void) setHasLSequenceNumber:(BOOL) _value_ {
-  hasLSequenceNumber_ = !!_value_;
+- (void) setHasLSequenceNumber:(BOOL) value_ {
+  hasLSequenceNumber_ = !!value_;
 }
 @synthesize lSequenceNumber;
-- (instancetype) init {
+- (id) init {
   if ((self = [super init])) {
     self.iOfferer = 0;
     self.uuid = 0L;
@@ -26212,10 +24991,10 @@ static OfferRewardsHistory* defaultOfferRewardsHistoryInstance = nil;
     defaultOfferRewardsHistoryInstance = [[OfferRewardsHistory alloc] init];
   }
 }
-+ (instancetype) defaultInstance {
++ (OfferRewardsHistory*) defaultInstance {
   return defaultOfferRewardsHistoryInstance;
 }
-- (instancetype) defaultInstance {
+- (OfferRewardsHistory*) defaultInstance {
   return defaultOfferRewardsHistoryInstance;
 }
 - (BOOL) isInitialized {
@@ -26364,33 +25143,6 @@ static OfferRewardsHistory* defaultOfferRewardsHistoryInstance = nil;
   }
   [self.unknownFields writeDescriptionTo:output withIndent:indent];
 }
-- (void) storeInDictionary:(NSMutableDictionary *)dictionary {
-  if (self.hasIOfferer) {
-    [dictionary setObject: [NSNumber numberWithInteger:self.iOfferer] forKey: @"iOfferer"];
-  }
-  if (self.hasUuid) {
-    [dictionary setObject: [NSNumber numberWithLongLong:self.uuid] forKey: @"uuid"];
-  }
-  if (self.hasSNickName) {
-    [dictionary setObject: self.sNickName forKey: @"sNickName"];
-  }
-  if (self.hasSShowId) {
-    [dictionary setObject: self.sShowId forKey: @"sShowId"];
-  }
-  if (self.hasLOfferRewardsPopularity) {
-    [dictionary setObject: [NSNumber numberWithLongLong:self.lOfferRewardsPopularity] forKey: @"lOfferRewardsPopularity"];
-  }
-  if (self.hasLTimeStamp) {
-    [dictionary setObject: [NSNumber numberWithLongLong:self.lTimeStamp] forKey: @"lTimeStamp"];
-  }
-  if (self.hasSFavoriteName) {
-    [dictionary setObject: self.sFavoriteName forKey: @"sFavoriteName"];
-  }
-  if (self.hasLSequenceNumber) {
-    [dictionary setObject: [NSNumber numberWithLongLong:self.lSequenceNumber] forKey: @"lSequenceNumber"];
-  }
-  [self.unknownFields storeInDictionary:dictionary];
-}
 - (BOOL) isEqual:(id)other {
   if (other == self) {
     return YES;
@@ -26450,26 +25202,26 @@ static OfferRewardsHistory* defaultOfferRewardsHistoryInstance = nil;
 @end
 
 @interface OfferRewardsHistoryBuilder()
-@property (strong) OfferRewardsHistory* resultOfferRewardsHistory;
+@property (strong) OfferRewardsHistory* result;
 @end
 
 @implementation OfferRewardsHistoryBuilder
-@synthesize resultOfferRewardsHistory;
-- (instancetype) init {
+@synthesize result;
+- (id) init {
   if ((self = [super init])) {
-    self.resultOfferRewardsHistory = [[OfferRewardsHistory alloc] init];
+    self.result = [[OfferRewardsHistory alloc] init];
   }
   return self;
 }
 - (PBGeneratedMessage*) internalGetResult {
-  return resultOfferRewardsHistory;
+  return result;
 }
 - (OfferRewardsHistoryBuilder*) clear {
-  self.resultOfferRewardsHistory = [[OfferRewardsHistory alloc] init];
+  self.result = [[OfferRewardsHistory alloc] init];
   return self;
 }
 - (OfferRewardsHistoryBuilder*) clone {
-  return [OfferRewardsHistory builderWithPrototype:resultOfferRewardsHistory];
+  return [OfferRewardsHistory builderWithPrototype:result];
 }
 - (OfferRewardsHistory*) defaultInstance {
   return [OfferRewardsHistory defaultInstance];
@@ -26479,8 +25231,8 @@ static OfferRewardsHistory* defaultOfferRewardsHistoryInstance = nil;
   return [self buildPartial];
 }
 - (OfferRewardsHistory*) buildPartial {
-  OfferRewardsHistory* returnMe = resultOfferRewardsHistory;
-  self.resultOfferRewardsHistory = nil;
+  OfferRewardsHistory* returnMe = result;
+  self.result = nil;
   return returnMe;
 }
 - (OfferRewardsHistoryBuilder*) mergeFrom:(OfferRewardsHistory*) other {
@@ -26568,131 +25320,131 @@ static OfferRewardsHistory* defaultOfferRewardsHistoryInstance = nil;
   }
 }
 - (BOOL) hasIOfferer {
-  return resultOfferRewardsHistory.hasIOfferer;
+  return result.hasIOfferer;
 }
 - (SInt32) iOfferer {
-  return resultOfferRewardsHistory.iOfferer;
+  return result.iOfferer;
 }
 - (OfferRewardsHistoryBuilder*) setIOfferer:(SInt32) value {
-  resultOfferRewardsHistory.hasIOfferer = YES;
-  resultOfferRewardsHistory.iOfferer = value;
+  result.hasIOfferer = YES;
+  result.iOfferer = value;
   return self;
 }
 - (OfferRewardsHistoryBuilder*) clearIOfferer {
-  resultOfferRewardsHistory.hasIOfferer = NO;
-  resultOfferRewardsHistory.iOfferer = 0;
+  result.hasIOfferer = NO;
+  result.iOfferer = 0;
   return self;
 }
 - (BOOL) hasUuid {
-  return resultOfferRewardsHistory.hasUuid;
+  return result.hasUuid;
 }
 - (SInt64) uuid {
-  return resultOfferRewardsHistory.uuid;
+  return result.uuid;
 }
 - (OfferRewardsHistoryBuilder*) setUuid:(SInt64) value {
-  resultOfferRewardsHistory.hasUuid = YES;
-  resultOfferRewardsHistory.uuid = value;
+  result.hasUuid = YES;
+  result.uuid = value;
   return self;
 }
 - (OfferRewardsHistoryBuilder*) clearUuid {
-  resultOfferRewardsHistory.hasUuid = NO;
-  resultOfferRewardsHistory.uuid = 0L;
+  result.hasUuid = NO;
+  result.uuid = 0L;
   return self;
 }
 - (BOOL) hasSNickName {
-  return resultOfferRewardsHistory.hasSNickName;
+  return result.hasSNickName;
 }
 - (NSString*) sNickName {
-  return resultOfferRewardsHistory.sNickName;
+  return result.sNickName;
 }
 - (OfferRewardsHistoryBuilder*) setSNickName:(NSString*) value {
-  resultOfferRewardsHistory.hasSNickName = YES;
-  resultOfferRewardsHistory.sNickName = value;
+  result.hasSNickName = YES;
+  result.sNickName = value;
   return self;
 }
 - (OfferRewardsHistoryBuilder*) clearSNickName {
-  resultOfferRewardsHistory.hasSNickName = NO;
-  resultOfferRewardsHistory.sNickName = @"";
+  result.hasSNickName = NO;
+  result.sNickName = @"";
   return self;
 }
 - (BOOL) hasSShowId {
-  return resultOfferRewardsHistory.hasSShowId;
+  return result.hasSShowId;
 }
 - (NSString*) sShowId {
-  return resultOfferRewardsHistory.sShowId;
+  return result.sShowId;
 }
 - (OfferRewardsHistoryBuilder*) setSShowId:(NSString*) value {
-  resultOfferRewardsHistory.hasSShowId = YES;
-  resultOfferRewardsHistory.sShowId = value;
+  result.hasSShowId = YES;
+  result.sShowId = value;
   return self;
 }
 - (OfferRewardsHistoryBuilder*) clearSShowId {
-  resultOfferRewardsHistory.hasSShowId = NO;
-  resultOfferRewardsHistory.sShowId = @"";
+  result.hasSShowId = NO;
+  result.sShowId = @"";
   return self;
 }
 - (BOOL) hasLOfferRewardsPopularity {
-  return resultOfferRewardsHistory.hasLOfferRewardsPopularity;
+  return result.hasLOfferRewardsPopularity;
 }
 - (SInt64) lOfferRewardsPopularity {
-  return resultOfferRewardsHistory.lOfferRewardsPopularity;
+  return result.lOfferRewardsPopularity;
 }
 - (OfferRewardsHistoryBuilder*) setLOfferRewardsPopularity:(SInt64) value {
-  resultOfferRewardsHistory.hasLOfferRewardsPopularity = YES;
-  resultOfferRewardsHistory.lOfferRewardsPopularity = value;
+  result.hasLOfferRewardsPopularity = YES;
+  result.lOfferRewardsPopularity = value;
   return self;
 }
 - (OfferRewardsHistoryBuilder*) clearLOfferRewardsPopularity {
-  resultOfferRewardsHistory.hasLOfferRewardsPopularity = NO;
-  resultOfferRewardsHistory.lOfferRewardsPopularity = 0L;
+  result.hasLOfferRewardsPopularity = NO;
+  result.lOfferRewardsPopularity = 0L;
   return self;
 }
 - (BOOL) hasLTimeStamp {
-  return resultOfferRewardsHistory.hasLTimeStamp;
+  return result.hasLTimeStamp;
 }
 - (SInt64) lTimeStamp {
-  return resultOfferRewardsHistory.lTimeStamp;
+  return result.lTimeStamp;
 }
 - (OfferRewardsHistoryBuilder*) setLTimeStamp:(SInt64) value {
-  resultOfferRewardsHistory.hasLTimeStamp = YES;
-  resultOfferRewardsHistory.lTimeStamp = value;
+  result.hasLTimeStamp = YES;
+  result.lTimeStamp = value;
   return self;
 }
 - (OfferRewardsHistoryBuilder*) clearLTimeStamp {
-  resultOfferRewardsHistory.hasLTimeStamp = NO;
-  resultOfferRewardsHistory.lTimeStamp = 0L;
+  result.hasLTimeStamp = NO;
+  result.lTimeStamp = 0L;
   return self;
 }
 - (BOOL) hasSFavoriteName {
-  return resultOfferRewardsHistory.hasSFavoriteName;
+  return result.hasSFavoriteName;
 }
 - (NSString*) sFavoriteName {
-  return resultOfferRewardsHistory.sFavoriteName;
+  return result.sFavoriteName;
 }
 - (OfferRewardsHistoryBuilder*) setSFavoriteName:(NSString*) value {
-  resultOfferRewardsHistory.hasSFavoriteName = YES;
-  resultOfferRewardsHistory.sFavoriteName = value;
+  result.hasSFavoriteName = YES;
+  result.sFavoriteName = value;
   return self;
 }
 - (OfferRewardsHistoryBuilder*) clearSFavoriteName {
-  resultOfferRewardsHistory.hasSFavoriteName = NO;
-  resultOfferRewardsHistory.sFavoriteName = @"";
+  result.hasSFavoriteName = NO;
+  result.sFavoriteName = @"";
   return self;
 }
 - (BOOL) hasLSequenceNumber {
-  return resultOfferRewardsHistory.hasLSequenceNumber;
+  return result.hasLSequenceNumber;
 }
 - (SInt64) lSequenceNumber {
-  return resultOfferRewardsHistory.lSequenceNumber;
+  return result.lSequenceNumber;
 }
 - (OfferRewardsHistoryBuilder*) setLSequenceNumber:(SInt64) value {
-  resultOfferRewardsHistory.hasLSequenceNumber = YES;
-  resultOfferRewardsHistory.lSequenceNumber = value;
+  result.hasLSequenceNumber = YES;
+  result.lSequenceNumber = value;
   return self;
 }
 - (OfferRewardsHistoryBuilder*) clearLSequenceNumber {
-  resultOfferRewardsHistory.hasLSequenceNumber = NO;
-  resultOfferRewardsHistory.lSequenceNumber = 0L;
+  result.hasLSequenceNumber = NO;
+  result.lSequenceNumber = 0L;
   return self;
 }
 @end
@@ -26708,25 +25460,25 @@ static OfferRewardsHistory* defaultOfferRewardsHistoryInstance = nil;
 - (BOOL) hasUuid {
   return !!hasUuid_;
 }
-- (void) setHasUuid:(BOOL) _value_ {
-  hasUuid_ = !!_value_;
+- (void) setHasUuid:(BOOL) value_ {
+  hasUuid_ = !!value_;
 }
 @synthesize uuid;
 - (BOOL) hasIOffset {
   return !!hasIOffset_;
 }
-- (void) setHasIOffset:(BOOL) _value_ {
-  hasIOffset_ = !!_value_;
+- (void) setHasIOffset:(BOOL) value_ {
+  hasIOffset_ = !!value_;
 }
 @synthesize iOffset;
 - (BOOL) hasINum {
   return !!hasINum_;
 }
-- (void) setHasINum:(BOOL) _value_ {
-  hasINum_ = !!_value_;
+- (void) setHasINum:(BOOL) value_ {
+  hasINum_ = !!value_;
 }
 @synthesize iNum;
-- (instancetype) init {
+- (id) init {
   if ((self = [super init])) {
     self.uuid = 0L;
     self.iOffset = 0;
@@ -26740,10 +25492,10 @@ static CSGetOfferRewardsHistory* defaultCSGetOfferRewardsHistoryInstance = nil;
     defaultCSGetOfferRewardsHistoryInstance = [[CSGetOfferRewardsHistory alloc] init];
   }
 }
-+ (instancetype) defaultInstance {
++ (CSGetOfferRewardsHistory*) defaultInstance {
   return defaultCSGetOfferRewardsHistoryInstance;
 }
-- (instancetype) defaultInstance {
+- (CSGetOfferRewardsHistory*) defaultInstance {
   return defaultCSGetOfferRewardsHistoryInstance;
 }
 - (BOOL) isInitialized {
@@ -26832,18 +25584,6 @@ static CSGetOfferRewardsHistory* defaultCSGetOfferRewardsHistoryInstance = nil;
   }
   [self.unknownFields writeDescriptionTo:output withIndent:indent];
 }
-- (void) storeInDictionary:(NSMutableDictionary *)dictionary {
-  if (self.hasUuid) {
-    [dictionary setObject: [NSNumber numberWithLongLong:self.uuid] forKey: @"uuid"];
-  }
-  if (self.hasIOffset) {
-    [dictionary setObject: [NSNumber numberWithInteger:self.iOffset] forKey: @"iOffset"];
-  }
-  if (self.hasINum) {
-    [dictionary setObject: [NSNumber numberWithInteger:self.iNum] forKey: @"iNum"];
-  }
-  [self.unknownFields storeInDictionary:dictionary];
-}
 - (BOOL) isEqual:(id)other {
   if (other == self) {
     return YES;
@@ -26878,26 +25618,26 @@ static CSGetOfferRewardsHistory* defaultCSGetOfferRewardsHistoryInstance = nil;
 @end
 
 @interface CSGetOfferRewardsHistoryBuilder()
-@property (strong) CSGetOfferRewardsHistory* resultCsgetOfferRewardsHistory;
+@property (strong) CSGetOfferRewardsHistory* result;
 @end
 
 @implementation CSGetOfferRewardsHistoryBuilder
-@synthesize resultCsgetOfferRewardsHistory;
-- (instancetype) init {
+@synthesize result;
+- (id) init {
   if ((self = [super init])) {
-    self.resultCsgetOfferRewardsHistory = [[CSGetOfferRewardsHistory alloc] init];
+    self.result = [[CSGetOfferRewardsHistory alloc] init];
   }
   return self;
 }
 - (PBGeneratedMessage*) internalGetResult {
-  return resultCsgetOfferRewardsHistory;
+  return result;
 }
 - (CSGetOfferRewardsHistoryBuilder*) clear {
-  self.resultCsgetOfferRewardsHistory = [[CSGetOfferRewardsHistory alloc] init];
+  self.result = [[CSGetOfferRewardsHistory alloc] init];
   return self;
 }
 - (CSGetOfferRewardsHistoryBuilder*) clone {
-  return [CSGetOfferRewardsHistory builderWithPrototype:resultCsgetOfferRewardsHistory];
+  return [CSGetOfferRewardsHistory builderWithPrototype:result];
 }
 - (CSGetOfferRewardsHistory*) defaultInstance {
   return [CSGetOfferRewardsHistory defaultInstance];
@@ -26907,8 +25647,8 @@ static CSGetOfferRewardsHistory* defaultCSGetOfferRewardsHistoryInstance = nil;
   return [self buildPartial];
 }
 - (CSGetOfferRewardsHistory*) buildPartial {
-  CSGetOfferRewardsHistory* returnMe = resultCsgetOfferRewardsHistory;
-  self.resultCsgetOfferRewardsHistory = nil;
+  CSGetOfferRewardsHistory* returnMe = result;
+  self.result = nil;
   return returnMe;
 }
 - (CSGetOfferRewardsHistoryBuilder*) mergeFrom:(CSGetOfferRewardsHistory*) other {
@@ -26961,58 +25701,58 @@ static CSGetOfferRewardsHistory* defaultCSGetOfferRewardsHistoryInstance = nil;
   }
 }
 - (BOOL) hasUuid {
-  return resultCsgetOfferRewardsHistory.hasUuid;
+  return result.hasUuid;
 }
 - (SInt64) uuid {
-  return resultCsgetOfferRewardsHistory.uuid;
+  return result.uuid;
 }
 - (CSGetOfferRewardsHistoryBuilder*) setUuid:(SInt64) value {
-  resultCsgetOfferRewardsHistory.hasUuid = YES;
-  resultCsgetOfferRewardsHistory.uuid = value;
+  result.hasUuid = YES;
+  result.uuid = value;
   return self;
 }
 - (CSGetOfferRewardsHistoryBuilder*) clearUuid {
-  resultCsgetOfferRewardsHistory.hasUuid = NO;
-  resultCsgetOfferRewardsHistory.uuid = 0L;
+  result.hasUuid = NO;
+  result.uuid = 0L;
   return self;
 }
 - (BOOL) hasIOffset {
-  return resultCsgetOfferRewardsHistory.hasIOffset;
+  return result.hasIOffset;
 }
 - (SInt32) iOffset {
-  return resultCsgetOfferRewardsHistory.iOffset;
+  return result.iOffset;
 }
 - (CSGetOfferRewardsHistoryBuilder*) setIOffset:(SInt32) value {
-  resultCsgetOfferRewardsHistory.hasIOffset = YES;
-  resultCsgetOfferRewardsHistory.iOffset = value;
+  result.hasIOffset = YES;
+  result.iOffset = value;
   return self;
 }
 - (CSGetOfferRewardsHistoryBuilder*) clearIOffset {
-  resultCsgetOfferRewardsHistory.hasIOffset = NO;
-  resultCsgetOfferRewardsHistory.iOffset = 0;
+  result.hasIOffset = NO;
+  result.iOffset = 0;
   return self;
 }
 - (BOOL) hasINum {
-  return resultCsgetOfferRewardsHistory.hasINum;
+  return result.hasINum;
 }
 - (SInt32) iNum {
-  return resultCsgetOfferRewardsHistory.iNum;
+  return result.iNum;
 }
 - (CSGetOfferRewardsHistoryBuilder*) setINum:(SInt32) value {
-  resultCsgetOfferRewardsHistory.hasINum = YES;
-  resultCsgetOfferRewardsHistory.iNum = value;
+  result.hasINum = YES;
+  result.iNum = value;
   return self;
 }
 - (CSGetOfferRewardsHistoryBuilder*) clearINum {
-  resultCsgetOfferRewardsHistory.hasINum = NO;
-  resultCsgetOfferRewardsHistory.iNum = 0;
+  result.hasINum = NO;
+  result.iNum = 0;
   return self;
 }
 @end
 
 @interface SCGetOfferRewardsHistoryRsp ()
 @property ERROR_CODE_TYPE eErrCode;
-@property (strong) NSMutableArray<OfferRewardsHistory*> * vOfferRewardsHistorysArray;
+@property (strong) NSMutableArray * vOfferRewardsHistorysArray;
 @property SInt32 iOffset;
 @end
 
@@ -27021,8 +25761,8 @@ static CSGetOfferRewardsHistory* defaultCSGetOfferRewardsHistoryInstance = nil;
 - (BOOL) hasEErrCode {
   return !!hasEErrCode_;
 }
-- (void) setHasEErrCode:(BOOL) _value_ {
-  hasEErrCode_ = !!_value_;
+- (void) setHasEErrCode:(BOOL) value_ {
+  hasEErrCode_ = !!value_;
 }
 @synthesize eErrCode;
 @synthesize vOfferRewardsHistorysArray;
@@ -27030,11 +25770,11 @@ static CSGetOfferRewardsHistory* defaultCSGetOfferRewardsHistoryInstance = nil;
 - (BOOL) hasIOffset {
   return !!hasIOffset_;
 }
-- (void) setHasIOffset:(BOOL) _value_ {
-  hasIOffset_ = !!_value_;
+- (void) setHasIOffset:(BOOL) value_ {
+  hasIOffset_ = !!value_;
 }
 @synthesize iOffset;
-- (instancetype) init {
+- (id) init {
   if ((self = [super init])) {
     self.eErrCode = ERROR_CODE_TYPEErrorCodeTypeSuccess;
     self.iOffset = 0;
@@ -27047,13 +25787,13 @@ static SCGetOfferRewardsHistoryRsp* defaultSCGetOfferRewardsHistoryRspInstance =
     defaultSCGetOfferRewardsHistoryRspInstance = [[SCGetOfferRewardsHistoryRsp alloc] init];
   }
 }
-+ (instancetype) defaultInstance {
++ (SCGetOfferRewardsHistoryRsp*) defaultInstance {
   return defaultSCGetOfferRewardsHistoryRspInstance;
 }
-- (instancetype) defaultInstance {
+- (SCGetOfferRewardsHistoryRsp*) defaultInstance {
   return defaultSCGetOfferRewardsHistoryRspInstance;
 }
-- (NSArray<OfferRewardsHistory*> *)vOfferRewardsHistorys {
+- (NSArray *)vOfferRewardsHistorys {
   return vOfferRewardsHistorysArray;
 }
 - (OfferRewardsHistory*)vOfferRewardsHistorysAtIndex:(NSUInteger)index {
@@ -27140,7 +25880,7 @@ static SCGetOfferRewardsHistoryRsp* defaultSCGetOfferRewardsHistoryRspInstance =
 }
 - (void) writeDescriptionTo:(NSMutableString*) output withIndent:(NSString*) indent {
   if (self.hasEErrCode) {
-    [output appendFormat:@"%@%@: %@\n", indent, @"eErrCode", NSStringFromERROR_CODE_TYPE(self.eErrCode)];
+    [output appendFormat:@"%@%@: %d\n", indent, @"eErrCode", self.eErrCode];
   }
   [self.vOfferRewardsHistorysArray enumerateObjectsUsingBlock:^(OfferRewardsHistory *element, NSUInteger idx, BOOL *stop) {
     [output appendFormat:@"%@%@ {\n", indent, @"vOfferRewardsHistorys"];
@@ -27152,20 +25892,6 @@ static SCGetOfferRewardsHistoryRsp* defaultSCGetOfferRewardsHistoryRspInstance =
     [output appendFormat:@"%@%@: %@\n", indent, @"iOffset", [NSNumber numberWithInteger:self.iOffset]];
   }
   [self.unknownFields writeDescriptionTo:output withIndent:indent];
-}
-- (void) storeInDictionary:(NSMutableDictionary *)dictionary {
-  if (self.hasEErrCode) {
-    [dictionary setObject: @(self.eErrCode) forKey: @"eErrCode"];
-  }
-  for (OfferRewardsHistory* element in self.vOfferRewardsHistorysArray) {
-    NSMutableDictionary *elementDictionary = [NSMutableDictionary dictionary];
-    [element storeInDictionary:elementDictionary];
-    [dictionary setObject:[NSDictionary dictionaryWithDictionary:elementDictionary] forKey:@"vOfferRewardsHistorys"];
-  }
-  if (self.hasIOffset) {
-    [dictionary setObject: [NSNumber numberWithInteger:self.iOffset] forKey: @"iOffset"];
-  }
-  [self.unknownFields storeInDictionary:dictionary];
 }
 - (BOOL) isEqual:(id)other {
   if (other == self) {
@@ -27200,26 +25926,26 @@ static SCGetOfferRewardsHistoryRsp* defaultSCGetOfferRewardsHistoryRspInstance =
 @end
 
 @interface SCGetOfferRewardsHistoryRspBuilder()
-@property (strong) SCGetOfferRewardsHistoryRsp* resultScgetOfferRewardsHistoryRsp;
+@property (strong) SCGetOfferRewardsHistoryRsp* result;
 @end
 
 @implementation SCGetOfferRewardsHistoryRspBuilder
-@synthesize resultScgetOfferRewardsHistoryRsp;
-- (instancetype) init {
+@synthesize result;
+- (id) init {
   if ((self = [super init])) {
-    self.resultScgetOfferRewardsHistoryRsp = [[SCGetOfferRewardsHistoryRsp alloc] init];
+    self.result = [[SCGetOfferRewardsHistoryRsp alloc] init];
   }
   return self;
 }
 - (PBGeneratedMessage*) internalGetResult {
-  return resultScgetOfferRewardsHistoryRsp;
+  return result;
 }
 - (SCGetOfferRewardsHistoryRspBuilder*) clear {
-  self.resultScgetOfferRewardsHistoryRsp = [[SCGetOfferRewardsHistoryRsp alloc] init];
+  self.result = [[SCGetOfferRewardsHistoryRsp alloc] init];
   return self;
 }
 - (SCGetOfferRewardsHistoryRspBuilder*) clone {
-  return [SCGetOfferRewardsHistoryRsp builderWithPrototype:resultScgetOfferRewardsHistoryRsp];
+  return [SCGetOfferRewardsHistoryRsp builderWithPrototype:result];
 }
 - (SCGetOfferRewardsHistoryRsp*) defaultInstance {
   return [SCGetOfferRewardsHistoryRsp defaultInstance];
@@ -27229,8 +25955,8 @@ static SCGetOfferRewardsHistoryRsp* defaultSCGetOfferRewardsHistoryRspInstance =
   return [self buildPartial];
 }
 - (SCGetOfferRewardsHistoryRsp*) buildPartial {
-  SCGetOfferRewardsHistoryRsp* returnMe = resultScgetOfferRewardsHistoryRsp;
-  self.resultScgetOfferRewardsHistoryRsp = nil;
+  SCGetOfferRewardsHistoryRsp* returnMe = result;
+  self.result = nil;
   return returnMe;
 }
 - (SCGetOfferRewardsHistoryRspBuilder*) mergeFrom:(SCGetOfferRewardsHistoryRsp*) other {
@@ -27241,10 +25967,10 @@ static SCGetOfferRewardsHistoryRsp* defaultSCGetOfferRewardsHistoryRspInstance =
     [self setEErrCode:other.eErrCode];
   }
   if (other.vOfferRewardsHistorysArray.count > 0) {
-    if (resultScgetOfferRewardsHistoryRsp.vOfferRewardsHistorysArray == nil) {
-      resultScgetOfferRewardsHistoryRsp.vOfferRewardsHistorysArray = [[NSMutableArray alloc] initWithArray:other.vOfferRewardsHistorysArray];
+    if (result.vOfferRewardsHistorysArray == nil) {
+      result.vOfferRewardsHistorysArray = [[NSMutableArray alloc] initWithArray:other.vOfferRewardsHistorysArray];
     } else {
-      [resultScgetOfferRewardsHistoryRsp.vOfferRewardsHistorysArray addObjectsFromArray:other.vOfferRewardsHistorysArray];
+      [result.vOfferRewardsHistorysArray addObjectsFromArray:other.vOfferRewardsHistorysArray];
     }
   }
   if (other.hasIOffset) {
@@ -27294,56 +26020,56 @@ static SCGetOfferRewardsHistoryRsp* defaultSCGetOfferRewardsHistoryRspInstance =
   }
 }
 - (BOOL) hasEErrCode {
-  return resultScgetOfferRewardsHistoryRsp.hasEErrCode;
+  return result.hasEErrCode;
 }
 - (ERROR_CODE_TYPE) eErrCode {
-  return resultScgetOfferRewardsHistoryRsp.eErrCode;
+  return result.eErrCode;
 }
 - (SCGetOfferRewardsHistoryRspBuilder*) setEErrCode:(ERROR_CODE_TYPE) value {
-  resultScgetOfferRewardsHistoryRsp.hasEErrCode = YES;
-  resultScgetOfferRewardsHistoryRsp.eErrCode = value;
+  result.hasEErrCode = YES;
+  result.eErrCode = value;
   return self;
 }
 - (SCGetOfferRewardsHistoryRspBuilder*) clearEErrCode {
-  resultScgetOfferRewardsHistoryRsp.hasEErrCode = NO;
-  resultScgetOfferRewardsHistoryRsp.eErrCode = ERROR_CODE_TYPEErrorCodeTypeSuccess;
+  result.hasEErrCode = NO;
+  result.eErrCode = ERROR_CODE_TYPEErrorCodeTypeSuccess;
   return self;
 }
-- (NSMutableArray<OfferRewardsHistory*> *)vOfferRewardsHistorys {
-  return resultScgetOfferRewardsHistoryRsp.vOfferRewardsHistorysArray;
+- (NSMutableArray *)vOfferRewardsHistorys {
+  return result.vOfferRewardsHistorysArray;
 }
 - (OfferRewardsHistory*)vOfferRewardsHistorysAtIndex:(NSUInteger)index {
-  return [resultScgetOfferRewardsHistoryRsp vOfferRewardsHistorysAtIndex:index];
+  return [result vOfferRewardsHistorysAtIndex:index];
 }
 - (SCGetOfferRewardsHistoryRspBuilder *)addVOfferRewardsHistorys:(OfferRewardsHistory*)value {
-  if (resultScgetOfferRewardsHistoryRsp.vOfferRewardsHistorysArray == nil) {
-    resultScgetOfferRewardsHistoryRsp.vOfferRewardsHistorysArray = [[NSMutableArray alloc]init];
+  if (result.vOfferRewardsHistorysArray == nil) {
+    result.vOfferRewardsHistorysArray = [[NSMutableArray alloc]init];
   }
-  [resultScgetOfferRewardsHistoryRsp.vOfferRewardsHistorysArray addObject:value];
+  [result.vOfferRewardsHistorysArray addObject:value];
   return self;
 }
-- (SCGetOfferRewardsHistoryRspBuilder *)setVOfferRewardsHistorysArray:(NSArray<OfferRewardsHistory*> *)array {
-  resultScgetOfferRewardsHistoryRsp.vOfferRewardsHistorysArray = [[NSMutableArray alloc]initWithArray:array];
+- (SCGetOfferRewardsHistoryRspBuilder *)setVOfferRewardsHistorysArray:(NSArray *)array {
+  result.vOfferRewardsHistorysArray = [[NSMutableArray alloc]initWithArray:array];
   return self;
 }
 - (SCGetOfferRewardsHistoryRspBuilder *)clearVOfferRewardsHistorys {
-  resultScgetOfferRewardsHistoryRsp.vOfferRewardsHistorysArray = nil;
+  result.vOfferRewardsHistorysArray = nil;
   return self;
 }
 - (BOOL) hasIOffset {
-  return resultScgetOfferRewardsHistoryRsp.hasIOffset;
+  return result.hasIOffset;
 }
 - (SInt32) iOffset {
-  return resultScgetOfferRewardsHistoryRsp.iOffset;
+  return result.iOffset;
 }
 - (SCGetOfferRewardsHistoryRspBuilder*) setIOffset:(SInt32) value {
-  resultScgetOfferRewardsHistoryRsp.hasIOffset = YES;
-  resultScgetOfferRewardsHistoryRsp.iOffset = value;
+  result.hasIOffset = YES;
+  result.iOffset = value;
   return self;
 }
 - (SCGetOfferRewardsHistoryRspBuilder*) clearIOffset {
-  resultScgetOfferRewardsHistoryRsp.hasIOffset = NO;
-  resultScgetOfferRewardsHistoryRsp.iOffset = 0;
+  result.hasIOffset = NO;
+  result.iOffset = 0;
   return self;
 }
 @end
@@ -27358,18 +26084,18 @@ static SCGetOfferRewardsHistoryRsp* defaultSCGetOfferRewardsHistoryRspInstance =
 - (BOOL) hasUuid {
   return !!hasUuid_;
 }
-- (void) setHasUuid:(BOOL) _value_ {
-  hasUuid_ = !!_value_;
+- (void) setHasUuid:(BOOL) value_ {
+  hasUuid_ = !!value_;
 }
 @synthesize uuid;
 - (BOOL) hasLGameRoomId {
   return !!hasLGameRoomId_;
 }
-- (void) setHasLGameRoomId:(BOOL) _value_ {
-  hasLGameRoomId_ = !!_value_;
+- (void) setHasLGameRoomId:(BOOL) value_ {
+  hasLGameRoomId_ = !!value_;
 }
 @synthesize lGameRoomId;
-- (instancetype) init {
+- (id) init {
   if ((self = [super init])) {
     self.uuid = 0L;
     self.lGameRoomId = 0L;
@@ -27382,10 +26108,10 @@ static CSGetLastPokerTextHandResult* defaultCSGetLastPokerTextHandResultInstance
     defaultCSGetLastPokerTextHandResultInstance = [[CSGetLastPokerTextHandResult alloc] init];
   }
 }
-+ (instancetype) defaultInstance {
++ (CSGetLastPokerTextHandResult*) defaultInstance {
   return defaultCSGetLastPokerTextHandResultInstance;
 }
-- (instancetype) defaultInstance {
+- (CSGetLastPokerTextHandResult*) defaultInstance {
   return defaultCSGetLastPokerTextHandResultInstance;
 }
 - (BOOL) isInitialized {
@@ -27462,15 +26188,6 @@ static CSGetLastPokerTextHandResult* defaultCSGetLastPokerTextHandResultInstance
   }
   [self.unknownFields writeDescriptionTo:output withIndent:indent];
 }
-- (void) storeInDictionary:(NSMutableDictionary *)dictionary {
-  if (self.hasUuid) {
-    [dictionary setObject: [NSNumber numberWithLongLong:self.uuid] forKey: @"uuid"];
-  }
-  if (self.hasLGameRoomId) {
-    [dictionary setObject: [NSNumber numberWithLongLong:self.lGameRoomId] forKey: @"lGameRoomId"];
-  }
-  [self.unknownFields storeInDictionary:dictionary];
-}
 - (BOOL) isEqual:(id)other {
   if (other == self) {
     return YES;
@@ -27500,26 +26217,26 @@ static CSGetLastPokerTextHandResult* defaultCSGetLastPokerTextHandResultInstance
 @end
 
 @interface CSGetLastPokerTextHandResultBuilder()
-@property (strong) CSGetLastPokerTextHandResult* resultCsgetLastPokerTextHandResult;
+@property (strong) CSGetLastPokerTextHandResult* result;
 @end
 
 @implementation CSGetLastPokerTextHandResultBuilder
-@synthesize resultCsgetLastPokerTextHandResult;
-- (instancetype) init {
+@synthesize result;
+- (id) init {
   if ((self = [super init])) {
-    self.resultCsgetLastPokerTextHandResult = [[CSGetLastPokerTextHandResult alloc] init];
+    self.result = [[CSGetLastPokerTextHandResult alloc] init];
   }
   return self;
 }
 - (PBGeneratedMessage*) internalGetResult {
-  return resultCsgetLastPokerTextHandResult;
+  return result;
 }
 - (CSGetLastPokerTextHandResultBuilder*) clear {
-  self.resultCsgetLastPokerTextHandResult = [[CSGetLastPokerTextHandResult alloc] init];
+  self.result = [[CSGetLastPokerTextHandResult alloc] init];
   return self;
 }
 - (CSGetLastPokerTextHandResultBuilder*) clone {
-  return [CSGetLastPokerTextHandResult builderWithPrototype:resultCsgetLastPokerTextHandResult];
+  return [CSGetLastPokerTextHandResult builderWithPrototype:result];
 }
 - (CSGetLastPokerTextHandResult*) defaultInstance {
   return [CSGetLastPokerTextHandResult defaultInstance];
@@ -27529,8 +26246,8 @@ static CSGetLastPokerTextHandResult* defaultCSGetLastPokerTextHandResultInstance
   return [self buildPartial];
 }
 - (CSGetLastPokerTextHandResult*) buildPartial {
-  CSGetLastPokerTextHandResult* returnMe = resultCsgetLastPokerTextHandResult;
-  self.resultCsgetLastPokerTextHandResult = nil;
+  CSGetLastPokerTextHandResult* returnMe = result;
+  self.result = nil;
   return returnMe;
 }
 - (CSGetLastPokerTextHandResultBuilder*) mergeFrom:(CSGetLastPokerTextHandResult*) other {
@@ -27576,35 +26293,35 @@ static CSGetLastPokerTextHandResult* defaultCSGetLastPokerTextHandResultInstance
   }
 }
 - (BOOL) hasUuid {
-  return resultCsgetLastPokerTextHandResult.hasUuid;
+  return result.hasUuid;
 }
 - (SInt64) uuid {
-  return resultCsgetLastPokerTextHandResult.uuid;
+  return result.uuid;
 }
 - (CSGetLastPokerTextHandResultBuilder*) setUuid:(SInt64) value {
-  resultCsgetLastPokerTextHandResult.hasUuid = YES;
-  resultCsgetLastPokerTextHandResult.uuid = value;
+  result.hasUuid = YES;
+  result.uuid = value;
   return self;
 }
 - (CSGetLastPokerTextHandResultBuilder*) clearUuid {
-  resultCsgetLastPokerTextHandResult.hasUuid = NO;
-  resultCsgetLastPokerTextHandResult.uuid = 0L;
+  result.hasUuid = NO;
+  result.uuid = 0L;
   return self;
 }
 - (BOOL) hasLGameRoomId {
-  return resultCsgetLastPokerTextHandResult.hasLGameRoomId;
+  return result.hasLGameRoomId;
 }
 - (SInt64) lGameRoomId {
-  return resultCsgetLastPokerTextHandResult.lGameRoomId;
+  return result.lGameRoomId;
 }
 - (CSGetLastPokerTextHandResultBuilder*) setLGameRoomId:(SInt64) value {
-  resultCsgetLastPokerTextHandResult.hasLGameRoomId = YES;
-  resultCsgetLastPokerTextHandResult.lGameRoomId = value;
+  result.hasLGameRoomId = YES;
+  result.lGameRoomId = value;
   return self;
 }
 - (CSGetLastPokerTextHandResultBuilder*) clearLGameRoomId {
-  resultCsgetLastPokerTextHandResult.hasLGameRoomId = NO;
-  resultCsgetLastPokerTextHandResult.lGameRoomId = 0L;
+  result.hasLGameRoomId = NO;
+  result.lGameRoomId = 0L;
   return self;
 }
 @end
@@ -27620,25 +26337,25 @@ static CSGetLastPokerTextHandResult* defaultCSGetLastPokerTextHandResultInstance
 - (BOOL) hasEErrCode {
   return !!hasEErrCode_;
 }
-- (void) setHasEErrCode:(BOOL) _value_ {
-  hasEErrCode_ = !!_value_;
+- (void) setHasEErrCode:(BOOL) value_ {
+  hasEErrCode_ = !!value_;
 }
 @synthesize eErrCode;
 - (BOOL) hasStPokerHandTextInfo {
   return !!hasStPokerHandTextInfo_;
 }
-- (void) setHasStPokerHandTextInfo:(BOOL) _value_ {
-  hasStPokerHandTextInfo_ = !!_value_;
+- (void) setHasStPokerHandTextInfo:(BOOL) value_ {
+  hasStPokerHandTextInfo_ = !!value_;
 }
 @synthesize stPokerHandTextInfo;
 - (BOOL) hasLGameRoomId {
   return !!hasLGameRoomId_;
 }
-- (void) setHasLGameRoomId:(BOOL) _value_ {
-  hasLGameRoomId_ = !!_value_;
+- (void) setHasLGameRoomId:(BOOL) value_ {
+  hasLGameRoomId_ = !!value_;
 }
 @synthesize lGameRoomId;
-- (instancetype) init {
+- (id) init {
   if ((self = [super init])) {
     self.eErrCode = ERROR_CODE_TYPEErrorCodeTypeSuccess;
     self.stPokerHandTextInfo = [PokerHandTextInfo defaultInstance];
@@ -27652,10 +26369,10 @@ static SCGetLastPokerTextHandResultRsp* defaultSCGetLastPokerTextHandResultRspIn
     defaultSCGetLastPokerTextHandResultRspInstance = [[SCGetLastPokerTextHandResultRsp alloc] init];
   }
 }
-+ (instancetype) defaultInstance {
++ (SCGetLastPokerTextHandResultRsp*) defaultInstance {
   return defaultSCGetLastPokerTextHandResultRspInstance;
 }
-- (instancetype) defaultInstance {
+- (SCGetLastPokerTextHandResultRsp*) defaultInstance {
   return defaultSCGetLastPokerTextHandResultRspInstance;
 }
 - (BOOL) isInitialized {
@@ -27728,7 +26445,7 @@ static SCGetLastPokerTextHandResultRsp* defaultSCGetLastPokerTextHandResultRspIn
 }
 - (void) writeDescriptionTo:(NSMutableString*) output withIndent:(NSString*) indent {
   if (self.hasEErrCode) {
-    [output appendFormat:@"%@%@: %@\n", indent, @"eErrCode", NSStringFromERROR_CODE_TYPE(self.eErrCode)];
+    [output appendFormat:@"%@%@: %d\n", indent, @"eErrCode", self.eErrCode];
   }
   if (self.hasStPokerHandTextInfo) {
     [output appendFormat:@"%@%@ {\n", indent, @"stPokerHandTextInfo"];
@@ -27740,20 +26457,6 @@ static SCGetLastPokerTextHandResultRsp* defaultSCGetLastPokerTextHandResultRspIn
     [output appendFormat:@"%@%@: %@\n", indent, @"lGameRoomId", [NSNumber numberWithLongLong:self.lGameRoomId]];
   }
   [self.unknownFields writeDescriptionTo:output withIndent:indent];
-}
-- (void) storeInDictionary:(NSMutableDictionary *)dictionary {
-  if (self.hasEErrCode) {
-    [dictionary setObject: @(self.eErrCode) forKey: @"eErrCode"];
-  }
-  if (self.hasStPokerHandTextInfo) {
-   NSMutableDictionary *messageDictionary = [NSMutableDictionary dictionary]; 
-   [self.stPokerHandTextInfo storeInDictionary:messageDictionary];
-   [dictionary setObject:[NSDictionary dictionaryWithDictionary:messageDictionary] forKey:@"stPokerHandTextInfo"];
-  }
-  if (self.hasLGameRoomId) {
-    [dictionary setObject: [NSNumber numberWithLongLong:self.lGameRoomId] forKey: @"lGameRoomId"];
-  }
-  [self.unknownFields storeInDictionary:dictionary];
 }
 - (BOOL) isEqual:(id)other {
   if (other == self) {
@@ -27789,26 +26492,26 @@ static SCGetLastPokerTextHandResultRsp* defaultSCGetLastPokerTextHandResultRspIn
 @end
 
 @interface SCGetLastPokerTextHandResultRspBuilder()
-@property (strong) SCGetLastPokerTextHandResultRsp* resultScgetLastPokerTextHandResultRsp;
+@property (strong) SCGetLastPokerTextHandResultRsp* result;
 @end
 
 @implementation SCGetLastPokerTextHandResultRspBuilder
-@synthesize resultScgetLastPokerTextHandResultRsp;
-- (instancetype) init {
+@synthesize result;
+- (id) init {
   if ((self = [super init])) {
-    self.resultScgetLastPokerTextHandResultRsp = [[SCGetLastPokerTextHandResultRsp alloc] init];
+    self.result = [[SCGetLastPokerTextHandResultRsp alloc] init];
   }
   return self;
 }
 - (PBGeneratedMessage*) internalGetResult {
-  return resultScgetLastPokerTextHandResultRsp;
+  return result;
 }
 - (SCGetLastPokerTextHandResultRspBuilder*) clear {
-  self.resultScgetLastPokerTextHandResultRsp = [[SCGetLastPokerTextHandResultRsp alloc] init];
+  self.result = [[SCGetLastPokerTextHandResultRsp alloc] init];
   return self;
 }
 - (SCGetLastPokerTextHandResultRspBuilder*) clone {
-  return [SCGetLastPokerTextHandResultRsp builderWithPrototype:resultScgetLastPokerTextHandResultRsp];
+  return [SCGetLastPokerTextHandResultRsp builderWithPrototype:result];
 }
 - (SCGetLastPokerTextHandResultRsp*) defaultInstance {
   return [SCGetLastPokerTextHandResultRsp defaultInstance];
@@ -27818,8 +26521,8 @@ static SCGetLastPokerTextHandResultRsp* defaultSCGetLastPokerTextHandResultRspIn
   return [self buildPartial];
 }
 - (SCGetLastPokerTextHandResultRsp*) buildPartial {
-  SCGetLastPokerTextHandResultRsp* returnMe = resultScgetLastPokerTextHandResultRsp;
-  self.resultScgetLastPokerTextHandResultRsp = nil;
+  SCGetLastPokerTextHandResultRsp* returnMe = result;
+  self.result = nil;
   return returnMe;
 }
 - (SCGetLastPokerTextHandResultRspBuilder*) mergeFrom:(SCGetLastPokerTextHandResultRsp*) other {
@@ -27882,65 +26585,65 @@ static SCGetLastPokerTextHandResultRsp* defaultSCGetLastPokerTextHandResultRspIn
   }
 }
 - (BOOL) hasEErrCode {
-  return resultScgetLastPokerTextHandResultRsp.hasEErrCode;
+  return result.hasEErrCode;
 }
 - (ERROR_CODE_TYPE) eErrCode {
-  return resultScgetLastPokerTextHandResultRsp.eErrCode;
+  return result.eErrCode;
 }
 - (SCGetLastPokerTextHandResultRspBuilder*) setEErrCode:(ERROR_CODE_TYPE) value {
-  resultScgetLastPokerTextHandResultRsp.hasEErrCode = YES;
-  resultScgetLastPokerTextHandResultRsp.eErrCode = value;
+  result.hasEErrCode = YES;
+  result.eErrCode = value;
   return self;
 }
 - (SCGetLastPokerTextHandResultRspBuilder*) clearEErrCode {
-  resultScgetLastPokerTextHandResultRsp.hasEErrCode = NO;
-  resultScgetLastPokerTextHandResultRsp.eErrCode = ERROR_CODE_TYPEErrorCodeTypeSuccess;
+  result.hasEErrCode = NO;
+  result.eErrCode = ERROR_CODE_TYPEErrorCodeTypeSuccess;
   return self;
 }
 - (BOOL) hasStPokerHandTextInfo {
-  return resultScgetLastPokerTextHandResultRsp.hasStPokerHandTextInfo;
+  return result.hasStPokerHandTextInfo;
 }
 - (PokerHandTextInfo*) stPokerHandTextInfo {
-  return resultScgetLastPokerTextHandResultRsp.stPokerHandTextInfo;
+  return result.stPokerHandTextInfo;
 }
 - (SCGetLastPokerTextHandResultRspBuilder*) setStPokerHandTextInfo:(PokerHandTextInfo*) value {
-  resultScgetLastPokerTextHandResultRsp.hasStPokerHandTextInfo = YES;
-  resultScgetLastPokerTextHandResultRsp.stPokerHandTextInfo = value;
+  result.hasStPokerHandTextInfo = YES;
+  result.stPokerHandTextInfo = value;
   return self;
 }
 - (SCGetLastPokerTextHandResultRspBuilder*) setStPokerHandTextInfoBuilder:(PokerHandTextInfoBuilder*) builderForValue {
   return [self setStPokerHandTextInfo:[builderForValue build]];
 }
 - (SCGetLastPokerTextHandResultRspBuilder*) mergeStPokerHandTextInfo:(PokerHandTextInfo*) value {
-  if (resultScgetLastPokerTextHandResultRsp.hasStPokerHandTextInfo &&
-      resultScgetLastPokerTextHandResultRsp.stPokerHandTextInfo != [PokerHandTextInfo defaultInstance]) {
-    resultScgetLastPokerTextHandResultRsp.stPokerHandTextInfo =
-      [[[PokerHandTextInfo builderWithPrototype:resultScgetLastPokerTextHandResultRsp.stPokerHandTextInfo] mergeFrom:value] buildPartial];
+  if (result.hasStPokerHandTextInfo &&
+      result.stPokerHandTextInfo != [PokerHandTextInfo defaultInstance]) {
+    result.stPokerHandTextInfo =
+      [[[PokerHandTextInfo builderWithPrototype:result.stPokerHandTextInfo] mergeFrom:value] buildPartial];
   } else {
-    resultScgetLastPokerTextHandResultRsp.stPokerHandTextInfo = value;
+    result.stPokerHandTextInfo = value;
   }
-  resultScgetLastPokerTextHandResultRsp.hasStPokerHandTextInfo = YES;
+  result.hasStPokerHandTextInfo = YES;
   return self;
 }
 - (SCGetLastPokerTextHandResultRspBuilder*) clearStPokerHandTextInfo {
-  resultScgetLastPokerTextHandResultRsp.hasStPokerHandTextInfo = NO;
-  resultScgetLastPokerTextHandResultRsp.stPokerHandTextInfo = [PokerHandTextInfo defaultInstance];
+  result.hasStPokerHandTextInfo = NO;
+  result.stPokerHandTextInfo = [PokerHandTextInfo defaultInstance];
   return self;
 }
 - (BOOL) hasLGameRoomId {
-  return resultScgetLastPokerTextHandResultRsp.hasLGameRoomId;
+  return result.hasLGameRoomId;
 }
 - (SInt64) lGameRoomId {
-  return resultScgetLastPokerTextHandResultRsp.lGameRoomId;
+  return result.lGameRoomId;
 }
 - (SCGetLastPokerTextHandResultRspBuilder*) setLGameRoomId:(SInt64) value {
-  resultScgetLastPokerTextHandResultRsp.hasLGameRoomId = YES;
-  resultScgetLastPokerTextHandResultRsp.lGameRoomId = value;
+  result.hasLGameRoomId = YES;
+  result.lGameRoomId = value;
   return self;
 }
 - (SCGetLastPokerTextHandResultRspBuilder*) clearLGameRoomId {
-  resultScgetLastPokerTextHandResultRsp.hasLGameRoomId = NO;
-  resultScgetLastPokerTextHandResultRsp.lGameRoomId = 0L;
+  result.hasLGameRoomId = NO;
+  result.lGameRoomId = 0L;
   return self;
 }
 @end
@@ -27956,25 +26659,25 @@ static SCGetLastPokerTextHandResultRsp* defaultSCGetLastPokerTextHandResultRspIn
 - (BOOL) hasUuid {
   return !!hasUuid_;
 }
-- (void) setHasUuid:(BOOL) _value_ {
-  hasUuid_ = !!_value_;
+- (void) setHasUuid:(BOOL) value_ {
+  hasUuid_ = !!value_;
 }
 @synthesize uuid;
 - (BOOL) hasLGameRoomId {
   return !!hasLGameRoomId_;
 }
-- (void) setHasLGameRoomId:(BOOL) _value_ {
-  hasLGameRoomId_ = !!_value_;
+- (void) setHasLGameRoomId:(BOOL) value_ {
+  hasLGameRoomId_ = !!value_;
 }
 @synthesize lGameRoomId;
 - (BOOL) hasLGameHandId {
   return !!hasLGameHandId_;
 }
-- (void) setHasLGameHandId:(BOOL) _value_ {
-  hasLGameHandId_ = !!_value_;
+- (void) setHasLGameHandId:(BOOL) value_ {
+  hasLGameHandId_ = !!value_;
 }
 @synthesize lGameHandId;
-- (instancetype) init {
+- (id) init {
   if ((self = [super init])) {
     self.uuid = 0L;
     self.lGameRoomId = 0L;
@@ -27988,10 +26691,10 @@ static CSGetPokerTextHandResultByHandID* defaultCSGetPokerTextHandResultByHandID
     defaultCSGetPokerTextHandResultByHandIDInstance = [[CSGetPokerTextHandResultByHandID alloc] init];
   }
 }
-+ (instancetype) defaultInstance {
++ (CSGetPokerTextHandResultByHandID*) defaultInstance {
   return defaultCSGetPokerTextHandResultByHandIDInstance;
 }
-- (instancetype) defaultInstance {
+- (CSGetPokerTextHandResultByHandID*) defaultInstance {
   return defaultCSGetPokerTextHandResultByHandIDInstance;
 }
 - (BOOL) isInitialized {
@@ -28080,18 +26783,6 @@ static CSGetPokerTextHandResultByHandID* defaultCSGetPokerTextHandResultByHandID
   }
   [self.unknownFields writeDescriptionTo:output withIndent:indent];
 }
-- (void) storeInDictionary:(NSMutableDictionary *)dictionary {
-  if (self.hasUuid) {
-    [dictionary setObject: [NSNumber numberWithLongLong:self.uuid] forKey: @"uuid"];
-  }
-  if (self.hasLGameRoomId) {
-    [dictionary setObject: [NSNumber numberWithLongLong:self.lGameRoomId] forKey: @"lGameRoomId"];
-  }
-  if (self.hasLGameHandId) {
-    [dictionary setObject: [NSNumber numberWithLongLong:self.lGameHandId] forKey: @"lGameHandId"];
-  }
-  [self.unknownFields storeInDictionary:dictionary];
-}
 - (BOOL) isEqual:(id)other {
   if (other == self) {
     return YES;
@@ -28126,26 +26817,26 @@ static CSGetPokerTextHandResultByHandID* defaultCSGetPokerTextHandResultByHandID
 @end
 
 @interface CSGetPokerTextHandResultByHandIDBuilder()
-@property (strong) CSGetPokerTextHandResultByHandID* resultCsgetPokerTextHandResultByHandId;
+@property (strong) CSGetPokerTextHandResultByHandID* result;
 @end
 
 @implementation CSGetPokerTextHandResultByHandIDBuilder
-@synthesize resultCsgetPokerTextHandResultByHandId;
-- (instancetype) init {
+@synthesize result;
+- (id) init {
   if ((self = [super init])) {
-    self.resultCsgetPokerTextHandResultByHandId = [[CSGetPokerTextHandResultByHandID alloc] init];
+    self.result = [[CSGetPokerTextHandResultByHandID alloc] init];
   }
   return self;
 }
 - (PBGeneratedMessage*) internalGetResult {
-  return resultCsgetPokerTextHandResultByHandId;
+  return result;
 }
 - (CSGetPokerTextHandResultByHandIDBuilder*) clear {
-  self.resultCsgetPokerTextHandResultByHandId = [[CSGetPokerTextHandResultByHandID alloc] init];
+  self.result = [[CSGetPokerTextHandResultByHandID alloc] init];
   return self;
 }
 - (CSGetPokerTextHandResultByHandIDBuilder*) clone {
-  return [CSGetPokerTextHandResultByHandID builderWithPrototype:resultCsgetPokerTextHandResultByHandId];
+  return [CSGetPokerTextHandResultByHandID builderWithPrototype:result];
 }
 - (CSGetPokerTextHandResultByHandID*) defaultInstance {
   return [CSGetPokerTextHandResultByHandID defaultInstance];
@@ -28155,8 +26846,8 @@ static CSGetPokerTextHandResultByHandID* defaultCSGetPokerTextHandResultByHandID
   return [self buildPartial];
 }
 - (CSGetPokerTextHandResultByHandID*) buildPartial {
-  CSGetPokerTextHandResultByHandID* returnMe = resultCsgetPokerTextHandResultByHandId;
-  self.resultCsgetPokerTextHandResultByHandId = nil;
+  CSGetPokerTextHandResultByHandID* returnMe = result;
+  self.result = nil;
   return returnMe;
 }
 - (CSGetPokerTextHandResultByHandIDBuilder*) mergeFrom:(CSGetPokerTextHandResultByHandID*) other {
@@ -28209,51 +26900,51 @@ static CSGetPokerTextHandResultByHandID* defaultCSGetPokerTextHandResultByHandID
   }
 }
 - (BOOL) hasUuid {
-  return resultCsgetPokerTextHandResultByHandId.hasUuid;
+  return result.hasUuid;
 }
 - (SInt64) uuid {
-  return resultCsgetPokerTextHandResultByHandId.uuid;
+  return result.uuid;
 }
 - (CSGetPokerTextHandResultByHandIDBuilder*) setUuid:(SInt64) value {
-  resultCsgetPokerTextHandResultByHandId.hasUuid = YES;
-  resultCsgetPokerTextHandResultByHandId.uuid = value;
+  result.hasUuid = YES;
+  result.uuid = value;
   return self;
 }
 - (CSGetPokerTextHandResultByHandIDBuilder*) clearUuid {
-  resultCsgetPokerTextHandResultByHandId.hasUuid = NO;
-  resultCsgetPokerTextHandResultByHandId.uuid = 0L;
+  result.hasUuid = NO;
+  result.uuid = 0L;
   return self;
 }
 - (BOOL) hasLGameRoomId {
-  return resultCsgetPokerTextHandResultByHandId.hasLGameRoomId;
+  return result.hasLGameRoomId;
 }
 - (SInt64) lGameRoomId {
-  return resultCsgetPokerTextHandResultByHandId.lGameRoomId;
+  return result.lGameRoomId;
 }
 - (CSGetPokerTextHandResultByHandIDBuilder*) setLGameRoomId:(SInt64) value {
-  resultCsgetPokerTextHandResultByHandId.hasLGameRoomId = YES;
-  resultCsgetPokerTextHandResultByHandId.lGameRoomId = value;
+  result.hasLGameRoomId = YES;
+  result.lGameRoomId = value;
   return self;
 }
 - (CSGetPokerTextHandResultByHandIDBuilder*) clearLGameRoomId {
-  resultCsgetPokerTextHandResultByHandId.hasLGameRoomId = NO;
-  resultCsgetPokerTextHandResultByHandId.lGameRoomId = 0L;
+  result.hasLGameRoomId = NO;
+  result.lGameRoomId = 0L;
   return self;
 }
 - (BOOL) hasLGameHandId {
-  return resultCsgetPokerTextHandResultByHandId.hasLGameHandId;
+  return result.hasLGameHandId;
 }
 - (SInt64) lGameHandId {
-  return resultCsgetPokerTextHandResultByHandId.lGameHandId;
+  return result.lGameHandId;
 }
 - (CSGetPokerTextHandResultByHandIDBuilder*) setLGameHandId:(SInt64) value {
-  resultCsgetPokerTextHandResultByHandId.hasLGameHandId = YES;
-  resultCsgetPokerTextHandResultByHandId.lGameHandId = value;
+  result.hasLGameHandId = YES;
+  result.lGameHandId = value;
   return self;
 }
 - (CSGetPokerTextHandResultByHandIDBuilder*) clearLGameHandId {
-  resultCsgetPokerTextHandResultByHandId.hasLGameHandId = NO;
-  resultCsgetPokerTextHandResultByHandId.lGameHandId = 0L;
+  result.hasLGameHandId = NO;
+  result.lGameHandId = 0L;
   return self;
 }
 @end
@@ -28269,25 +26960,25 @@ static CSGetPokerTextHandResultByHandID* defaultCSGetPokerTextHandResultByHandID
 - (BOOL) hasEErrCode {
   return !!hasEErrCode_;
 }
-- (void) setHasEErrCode:(BOOL) _value_ {
-  hasEErrCode_ = !!_value_;
+- (void) setHasEErrCode:(BOOL) value_ {
+  hasEErrCode_ = !!value_;
 }
 @synthesize eErrCode;
 - (BOOL) hasStPokerHandTextInfo {
   return !!hasStPokerHandTextInfo_;
 }
-- (void) setHasStPokerHandTextInfo:(BOOL) _value_ {
-  hasStPokerHandTextInfo_ = !!_value_;
+- (void) setHasStPokerHandTextInfo:(BOOL) value_ {
+  hasStPokerHandTextInfo_ = !!value_;
 }
 @synthesize stPokerHandTextInfo;
 - (BOOL) hasLGameRoomId {
   return !!hasLGameRoomId_;
 }
-- (void) setHasLGameRoomId:(BOOL) _value_ {
-  hasLGameRoomId_ = !!_value_;
+- (void) setHasLGameRoomId:(BOOL) value_ {
+  hasLGameRoomId_ = !!value_;
 }
 @synthesize lGameRoomId;
-- (instancetype) init {
+- (id) init {
   if ((self = [super init])) {
     self.eErrCode = ERROR_CODE_TYPEErrorCodeTypeSuccess;
     self.stPokerHandTextInfo = [PokerHandTextInfo defaultInstance];
@@ -28301,10 +26992,10 @@ static SCGetPokerTextHandResultByHandIDRsp* defaultSCGetPokerTextHandResultByHan
     defaultSCGetPokerTextHandResultByHandIDRspInstance = [[SCGetPokerTextHandResultByHandIDRsp alloc] init];
   }
 }
-+ (instancetype) defaultInstance {
++ (SCGetPokerTextHandResultByHandIDRsp*) defaultInstance {
   return defaultSCGetPokerTextHandResultByHandIDRspInstance;
 }
-- (instancetype) defaultInstance {
+- (SCGetPokerTextHandResultByHandIDRsp*) defaultInstance {
   return defaultSCGetPokerTextHandResultByHandIDRspInstance;
 }
 - (BOOL) isInitialized {
@@ -28377,7 +27068,7 @@ static SCGetPokerTextHandResultByHandIDRsp* defaultSCGetPokerTextHandResultByHan
 }
 - (void) writeDescriptionTo:(NSMutableString*) output withIndent:(NSString*) indent {
   if (self.hasEErrCode) {
-    [output appendFormat:@"%@%@: %@\n", indent, @"eErrCode", NSStringFromERROR_CODE_TYPE(self.eErrCode)];
+    [output appendFormat:@"%@%@: %d\n", indent, @"eErrCode", self.eErrCode];
   }
   if (self.hasStPokerHandTextInfo) {
     [output appendFormat:@"%@%@ {\n", indent, @"stPokerHandTextInfo"];
@@ -28389,20 +27080,6 @@ static SCGetPokerTextHandResultByHandIDRsp* defaultSCGetPokerTextHandResultByHan
     [output appendFormat:@"%@%@: %@\n", indent, @"lGameRoomId", [NSNumber numberWithLongLong:self.lGameRoomId]];
   }
   [self.unknownFields writeDescriptionTo:output withIndent:indent];
-}
-- (void) storeInDictionary:(NSMutableDictionary *)dictionary {
-  if (self.hasEErrCode) {
-    [dictionary setObject: @(self.eErrCode) forKey: @"eErrCode"];
-  }
-  if (self.hasStPokerHandTextInfo) {
-   NSMutableDictionary *messageDictionary = [NSMutableDictionary dictionary]; 
-   [self.stPokerHandTextInfo storeInDictionary:messageDictionary];
-   [dictionary setObject:[NSDictionary dictionaryWithDictionary:messageDictionary] forKey:@"stPokerHandTextInfo"];
-  }
-  if (self.hasLGameRoomId) {
-    [dictionary setObject: [NSNumber numberWithLongLong:self.lGameRoomId] forKey: @"lGameRoomId"];
-  }
-  [self.unknownFields storeInDictionary:dictionary];
 }
 - (BOOL) isEqual:(id)other {
   if (other == self) {
@@ -28438,26 +27115,26 @@ static SCGetPokerTextHandResultByHandIDRsp* defaultSCGetPokerTextHandResultByHan
 @end
 
 @interface SCGetPokerTextHandResultByHandIDRspBuilder()
-@property (strong) SCGetPokerTextHandResultByHandIDRsp* resultScgetPokerTextHandResultByHandIdrsp;
+@property (strong) SCGetPokerTextHandResultByHandIDRsp* result;
 @end
 
 @implementation SCGetPokerTextHandResultByHandIDRspBuilder
-@synthesize resultScgetPokerTextHandResultByHandIdrsp;
-- (instancetype) init {
+@synthesize result;
+- (id) init {
   if ((self = [super init])) {
-    self.resultScgetPokerTextHandResultByHandIdrsp = [[SCGetPokerTextHandResultByHandIDRsp alloc] init];
+    self.result = [[SCGetPokerTextHandResultByHandIDRsp alloc] init];
   }
   return self;
 }
 - (PBGeneratedMessage*) internalGetResult {
-  return resultScgetPokerTextHandResultByHandIdrsp;
+  return result;
 }
 - (SCGetPokerTextHandResultByHandIDRspBuilder*) clear {
-  self.resultScgetPokerTextHandResultByHandIdrsp = [[SCGetPokerTextHandResultByHandIDRsp alloc] init];
+  self.result = [[SCGetPokerTextHandResultByHandIDRsp alloc] init];
   return self;
 }
 - (SCGetPokerTextHandResultByHandIDRspBuilder*) clone {
-  return [SCGetPokerTextHandResultByHandIDRsp builderWithPrototype:resultScgetPokerTextHandResultByHandIdrsp];
+  return [SCGetPokerTextHandResultByHandIDRsp builderWithPrototype:result];
 }
 - (SCGetPokerTextHandResultByHandIDRsp*) defaultInstance {
   return [SCGetPokerTextHandResultByHandIDRsp defaultInstance];
@@ -28467,8 +27144,8 @@ static SCGetPokerTextHandResultByHandIDRsp* defaultSCGetPokerTextHandResultByHan
   return [self buildPartial];
 }
 - (SCGetPokerTextHandResultByHandIDRsp*) buildPartial {
-  SCGetPokerTextHandResultByHandIDRsp* returnMe = resultScgetPokerTextHandResultByHandIdrsp;
-  self.resultScgetPokerTextHandResultByHandIdrsp = nil;
+  SCGetPokerTextHandResultByHandIDRsp* returnMe = result;
+  self.result = nil;
   return returnMe;
 }
 - (SCGetPokerTextHandResultByHandIDRspBuilder*) mergeFrom:(SCGetPokerTextHandResultByHandIDRsp*) other {
@@ -28531,65 +27208,65 @@ static SCGetPokerTextHandResultByHandIDRsp* defaultSCGetPokerTextHandResultByHan
   }
 }
 - (BOOL) hasEErrCode {
-  return resultScgetPokerTextHandResultByHandIdrsp.hasEErrCode;
+  return result.hasEErrCode;
 }
 - (ERROR_CODE_TYPE) eErrCode {
-  return resultScgetPokerTextHandResultByHandIdrsp.eErrCode;
+  return result.eErrCode;
 }
 - (SCGetPokerTextHandResultByHandIDRspBuilder*) setEErrCode:(ERROR_CODE_TYPE) value {
-  resultScgetPokerTextHandResultByHandIdrsp.hasEErrCode = YES;
-  resultScgetPokerTextHandResultByHandIdrsp.eErrCode = value;
+  result.hasEErrCode = YES;
+  result.eErrCode = value;
   return self;
 }
 - (SCGetPokerTextHandResultByHandIDRspBuilder*) clearEErrCode {
-  resultScgetPokerTextHandResultByHandIdrsp.hasEErrCode = NO;
-  resultScgetPokerTextHandResultByHandIdrsp.eErrCode = ERROR_CODE_TYPEErrorCodeTypeSuccess;
+  result.hasEErrCode = NO;
+  result.eErrCode = ERROR_CODE_TYPEErrorCodeTypeSuccess;
   return self;
 }
 - (BOOL) hasStPokerHandTextInfo {
-  return resultScgetPokerTextHandResultByHandIdrsp.hasStPokerHandTextInfo;
+  return result.hasStPokerHandTextInfo;
 }
 - (PokerHandTextInfo*) stPokerHandTextInfo {
-  return resultScgetPokerTextHandResultByHandIdrsp.stPokerHandTextInfo;
+  return result.stPokerHandTextInfo;
 }
 - (SCGetPokerTextHandResultByHandIDRspBuilder*) setStPokerHandTextInfo:(PokerHandTextInfo*) value {
-  resultScgetPokerTextHandResultByHandIdrsp.hasStPokerHandTextInfo = YES;
-  resultScgetPokerTextHandResultByHandIdrsp.stPokerHandTextInfo = value;
+  result.hasStPokerHandTextInfo = YES;
+  result.stPokerHandTextInfo = value;
   return self;
 }
 - (SCGetPokerTextHandResultByHandIDRspBuilder*) setStPokerHandTextInfoBuilder:(PokerHandTextInfoBuilder*) builderForValue {
   return [self setStPokerHandTextInfo:[builderForValue build]];
 }
 - (SCGetPokerTextHandResultByHandIDRspBuilder*) mergeStPokerHandTextInfo:(PokerHandTextInfo*) value {
-  if (resultScgetPokerTextHandResultByHandIdrsp.hasStPokerHandTextInfo &&
-      resultScgetPokerTextHandResultByHandIdrsp.stPokerHandTextInfo != [PokerHandTextInfo defaultInstance]) {
-    resultScgetPokerTextHandResultByHandIdrsp.stPokerHandTextInfo =
-      [[[PokerHandTextInfo builderWithPrototype:resultScgetPokerTextHandResultByHandIdrsp.stPokerHandTextInfo] mergeFrom:value] buildPartial];
+  if (result.hasStPokerHandTextInfo &&
+      result.stPokerHandTextInfo != [PokerHandTextInfo defaultInstance]) {
+    result.stPokerHandTextInfo =
+      [[[PokerHandTextInfo builderWithPrototype:result.stPokerHandTextInfo] mergeFrom:value] buildPartial];
   } else {
-    resultScgetPokerTextHandResultByHandIdrsp.stPokerHandTextInfo = value;
+    result.stPokerHandTextInfo = value;
   }
-  resultScgetPokerTextHandResultByHandIdrsp.hasStPokerHandTextInfo = YES;
+  result.hasStPokerHandTextInfo = YES;
   return self;
 }
 - (SCGetPokerTextHandResultByHandIDRspBuilder*) clearStPokerHandTextInfo {
-  resultScgetPokerTextHandResultByHandIdrsp.hasStPokerHandTextInfo = NO;
-  resultScgetPokerTextHandResultByHandIdrsp.stPokerHandTextInfo = [PokerHandTextInfo defaultInstance];
+  result.hasStPokerHandTextInfo = NO;
+  result.stPokerHandTextInfo = [PokerHandTextInfo defaultInstance];
   return self;
 }
 - (BOOL) hasLGameRoomId {
-  return resultScgetPokerTextHandResultByHandIdrsp.hasLGameRoomId;
+  return result.hasLGameRoomId;
 }
 - (SInt64) lGameRoomId {
-  return resultScgetPokerTextHandResultByHandIdrsp.lGameRoomId;
+  return result.lGameRoomId;
 }
 - (SCGetPokerTextHandResultByHandIDRspBuilder*) setLGameRoomId:(SInt64) value {
-  resultScgetPokerTextHandResultByHandIdrsp.hasLGameRoomId = YES;
-  resultScgetPokerTextHandResultByHandIdrsp.lGameRoomId = value;
+  result.hasLGameRoomId = YES;
+  result.lGameRoomId = value;
   return self;
 }
 - (SCGetPokerTextHandResultByHandIDRspBuilder*) clearLGameRoomId {
-  resultScgetPokerTextHandResultByHandIdrsp.hasLGameRoomId = NO;
-  resultScgetPokerTextHandResultByHandIdrsp.lGameRoomId = 0L;
+  result.hasLGameRoomId = NO;
+  result.lGameRoomId = 0L;
   return self;
 }
 @end
@@ -28603,11 +27280,11 @@ static SCGetPokerTextHandResultByHandIDRsp* defaultSCGetPokerTextHandResultByHan
 - (BOOL) hasUuid {
   return !!hasUuid_;
 }
-- (void) setHasUuid:(BOOL) _value_ {
-  hasUuid_ = !!_value_;
+- (void) setHasUuid:(BOOL) value_ {
+  hasUuid_ = !!value_;
 }
 @synthesize uuid;
-- (instancetype) init {
+- (id) init {
   if ((self = [super init])) {
     self.uuid = 0L;
   }
@@ -28619,10 +27296,10 @@ static CSGetClubMessagePushTemplate* defaultCSGetClubMessagePushTemplateInstance
     defaultCSGetClubMessagePushTemplateInstance = [[CSGetClubMessagePushTemplate alloc] init];
   }
 }
-+ (instancetype) defaultInstance {
++ (CSGetClubMessagePushTemplate*) defaultInstance {
   return defaultCSGetClubMessagePushTemplateInstance;
 }
-- (instancetype) defaultInstance {
+- (CSGetClubMessagePushTemplate*) defaultInstance {
   return defaultCSGetClubMessagePushTemplateInstance;
 }
 - (BOOL) isInitialized {
@@ -28687,12 +27364,6 @@ static CSGetClubMessagePushTemplate* defaultCSGetClubMessagePushTemplateInstance
   }
   [self.unknownFields writeDescriptionTo:output withIndent:indent];
 }
-- (void) storeInDictionary:(NSMutableDictionary *)dictionary {
-  if (self.hasUuid) {
-    [dictionary setObject: [NSNumber numberWithLongLong:self.uuid] forKey: @"uuid"];
-  }
-  [self.unknownFields storeInDictionary:dictionary];
-}
 - (BOOL) isEqual:(id)other {
   if (other == self) {
     return YES;
@@ -28717,26 +27388,26 @@ static CSGetClubMessagePushTemplate* defaultCSGetClubMessagePushTemplateInstance
 @end
 
 @interface CSGetClubMessagePushTemplateBuilder()
-@property (strong) CSGetClubMessagePushTemplate* resultCsgetClubMessagePushTemplate;
+@property (strong) CSGetClubMessagePushTemplate* result;
 @end
 
 @implementation CSGetClubMessagePushTemplateBuilder
-@synthesize resultCsgetClubMessagePushTemplate;
-- (instancetype) init {
+@synthesize result;
+- (id) init {
   if ((self = [super init])) {
-    self.resultCsgetClubMessagePushTemplate = [[CSGetClubMessagePushTemplate alloc] init];
+    self.result = [[CSGetClubMessagePushTemplate alloc] init];
   }
   return self;
 }
 - (PBGeneratedMessage*) internalGetResult {
-  return resultCsgetClubMessagePushTemplate;
+  return result;
 }
 - (CSGetClubMessagePushTemplateBuilder*) clear {
-  self.resultCsgetClubMessagePushTemplate = [[CSGetClubMessagePushTemplate alloc] init];
+  self.result = [[CSGetClubMessagePushTemplate alloc] init];
   return self;
 }
 - (CSGetClubMessagePushTemplateBuilder*) clone {
-  return [CSGetClubMessagePushTemplate builderWithPrototype:resultCsgetClubMessagePushTemplate];
+  return [CSGetClubMessagePushTemplate builderWithPrototype:result];
 }
 - (CSGetClubMessagePushTemplate*) defaultInstance {
   return [CSGetClubMessagePushTemplate defaultInstance];
@@ -28746,8 +27417,8 @@ static CSGetClubMessagePushTemplate* defaultCSGetClubMessagePushTemplateInstance
   return [self buildPartial];
 }
 - (CSGetClubMessagePushTemplate*) buildPartial {
-  CSGetClubMessagePushTemplate* returnMe = resultCsgetClubMessagePushTemplate;
-  self.resultCsgetClubMessagePushTemplate = nil;
+  CSGetClubMessagePushTemplate* returnMe = result;
+  self.result = nil;
   return returnMe;
 }
 - (CSGetClubMessagePushTemplateBuilder*) mergeFrom:(CSGetClubMessagePushTemplate*) other {
@@ -28786,26 +27457,26 @@ static CSGetClubMessagePushTemplate* defaultCSGetClubMessagePushTemplateInstance
   }
 }
 - (BOOL) hasUuid {
-  return resultCsgetClubMessagePushTemplate.hasUuid;
+  return result.hasUuid;
 }
 - (SInt64) uuid {
-  return resultCsgetClubMessagePushTemplate.uuid;
+  return result.uuid;
 }
 - (CSGetClubMessagePushTemplateBuilder*) setUuid:(SInt64) value {
-  resultCsgetClubMessagePushTemplate.hasUuid = YES;
-  resultCsgetClubMessagePushTemplate.uuid = value;
+  result.hasUuid = YES;
+  result.uuid = value;
   return self;
 }
 - (CSGetClubMessagePushTemplateBuilder*) clearUuid {
-  resultCsgetClubMessagePushTemplate.hasUuid = NO;
-  resultCsgetClubMessagePushTemplate.uuid = 0L;
+  result.hasUuid = NO;
+  result.uuid = 0L;
   return self;
 }
 @end
 
 @interface SCGetClubMessagePushTemplateRsp ()
 @property ERROR_CODE_TYPE eErrCode;
-@property (strong) NSMutableArray<ClubMessagePushInfo*> * vClubMessagePushInfosArray;
+@property (strong) NSMutableArray * vClubMessagePushInfosArray;
 @end
 
 @implementation SCGetClubMessagePushTemplateRsp
@@ -28813,13 +27484,13 @@ static CSGetClubMessagePushTemplate* defaultCSGetClubMessagePushTemplateInstance
 - (BOOL) hasEErrCode {
   return !!hasEErrCode_;
 }
-- (void) setHasEErrCode:(BOOL) _value_ {
-  hasEErrCode_ = !!_value_;
+- (void) setHasEErrCode:(BOOL) value_ {
+  hasEErrCode_ = !!value_;
 }
 @synthesize eErrCode;
 @synthesize vClubMessagePushInfosArray;
 @dynamic vClubMessagePushInfos;
-- (instancetype) init {
+- (id) init {
   if ((self = [super init])) {
     self.eErrCode = ERROR_CODE_TYPEErrorCodeTypeSuccess;
   }
@@ -28831,13 +27502,13 @@ static SCGetClubMessagePushTemplateRsp* defaultSCGetClubMessagePushTemplateRspIn
     defaultSCGetClubMessagePushTemplateRspInstance = [[SCGetClubMessagePushTemplateRsp alloc] init];
   }
 }
-+ (instancetype) defaultInstance {
++ (SCGetClubMessagePushTemplateRsp*) defaultInstance {
   return defaultSCGetClubMessagePushTemplateRspInstance;
 }
-- (instancetype) defaultInstance {
+- (SCGetClubMessagePushTemplateRsp*) defaultInstance {
   return defaultSCGetClubMessagePushTemplateRspInstance;
 }
-- (NSArray<ClubMessagePushInfo*> *)vClubMessagePushInfos {
+- (NSArray *)vClubMessagePushInfos {
   return vClubMessagePushInfosArray;
 }
 - (ClubMessagePushInfo*)vClubMessagePushInfosAtIndex:(NSUInteger)index {
@@ -28915,7 +27586,7 @@ static SCGetClubMessagePushTemplateRsp* defaultSCGetClubMessagePushTemplateRspIn
 }
 - (void) writeDescriptionTo:(NSMutableString*) output withIndent:(NSString*) indent {
   if (self.hasEErrCode) {
-    [output appendFormat:@"%@%@: %@\n", indent, @"eErrCode", NSStringFromERROR_CODE_TYPE(self.eErrCode)];
+    [output appendFormat:@"%@%@: %d\n", indent, @"eErrCode", self.eErrCode];
   }
   [self.vClubMessagePushInfosArray enumerateObjectsUsingBlock:^(ClubMessagePushInfo *element, NSUInteger idx, BOOL *stop) {
     [output appendFormat:@"%@%@ {\n", indent, @"vClubMessagePushInfos"];
@@ -28924,17 +27595,6 @@ static SCGetClubMessagePushTemplateRsp* defaultSCGetClubMessagePushTemplateRspIn
     [output appendFormat:@"%@}\n", indent];
   }];
   [self.unknownFields writeDescriptionTo:output withIndent:indent];
-}
-- (void) storeInDictionary:(NSMutableDictionary *)dictionary {
-  if (self.hasEErrCode) {
-    [dictionary setObject: @(self.eErrCode) forKey: @"eErrCode"];
-  }
-  for (ClubMessagePushInfo* element in self.vClubMessagePushInfosArray) {
-    NSMutableDictionary *elementDictionary = [NSMutableDictionary dictionary];
-    [element storeInDictionary:elementDictionary];
-    [dictionary setObject:[NSDictionary dictionaryWithDictionary:elementDictionary] forKey:@"vClubMessagePushInfos"];
-  }
-  [self.unknownFields storeInDictionary:dictionary];
 }
 - (BOOL) isEqual:(id)other {
   if (other == self) {
@@ -28964,26 +27624,26 @@ static SCGetClubMessagePushTemplateRsp* defaultSCGetClubMessagePushTemplateRspIn
 @end
 
 @interface SCGetClubMessagePushTemplateRspBuilder()
-@property (strong) SCGetClubMessagePushTemplateRsp* resultScgetClubMessagePushTemplateRsp;
+@property (strong) SCGetClubMessagePushTemplateRsp* result;
 @end
 
 @implementation SCGetClubMessagePushTemplateRspBuilder
-@synthesize resultScgetClubMessagePushTemplateRsp;
-- (instancetype) init {
+@synthesize result;
+- (id) init {
   if ((self = [super init])) {
-    self.resultScgetClubMessagePushTemplateRsp = [[SCGetClubMessagePushTemplateRsp alloc] init];
+    self.result = [[SCGetClubMessagePushTemplateRsp alloc] init];
   }
   return self;
 }
 - (PBGeneratedMessage*) internalGetResult {
-  return resultScgetClubMessagePushTemplateRsp;
+  return result;
 }
 - (SCGetClubMessagePushTemplateRspBuilder*) clear {
-  self.resultScgetClubMessagePushTemplateRsp = [[SCGetClubMessagePushTemplateRsp alloc] init];
+  self.result = [[SCGetClubMessagePushTemplateRsp alloc] init];
   return self;
 }
 - (SCGetClubMessagePushTemplateRspBuilder*) clone {
-  return [SCGetClubMessagePushTemplateRsp builderWithPrototype:resultScgetClubMessagePushTemplateRsp];
+  return [SCGetClubMessagePushTemplateRsp builderWithPrototype:result];
 }
 - (SCGetClubMessagePushTemplateRsp*) defaultInstance {
   return [SCGetClubMessagePushTemplateRsp defaultInstance];
@@ -28993,8 +27653,8 @@ static SCGetClubMessagePushTemplateRsp* defaultSCGetClubMessagePushTemplateRspIn
   return [self buildPartial];
 }
 - (SCGetClubMessagePushTemplateRsp*) buildPartial {
-  SCGetClubMessagePushTemplateRsp* returnMe = resultScgetClubMessagePushTemplateRsp;
-  self.resultScgetClubMessagePushTemplateRsp = nil;
+  SCGetClubMessagePushTemplateRsp* returnMe = result;
+  self.result = nil;
   return returnMe;
 }
 - (SCGetClubMessagePushTemplateRspBuilder*) mergeFrom:(SCGetClubMessagePushTemplateRsp*) other {
@@ -29005,10 +27665,10 @@ static SCGetClubMessagePushTemplateRsp* defaultSCGetClubMessagePushTemplateRspIn
     [self setEErrCode:other.eErrCode];
   }
   if (other.vClubMessagePushInfosArray.count > 0) {
-    if (resultScgetClubMessagePushTemplateRsp.vClubMessagePushInfosArray == nil) {
-      resultScgetClubMessagePushTemplateRsp.vClubMessagePushInfosArray = [[NSMutableArray alloc] initWithArray:other.vClubMessagePushInfosArray];
+    if (result.vClubMessagePushInfosArray == nil) {
+      result.vClubMessagePushInfosArray = [[NSMutableArray alloc] initWithArray:other.vClubMessagePushInfosArray];
     } else {
-      [resultScgetClubMessagePushTemplateRsp.vClubMessagePushInfosArray addObjectsFromArray:other.vClubMessagePushInfosArray];
+      [result.vClubMessagePushInfosArray addObjectsFromArray:other.vClubMessagePushInfosArray];
     }
   }
   [self mergeUnknownFields:other.unknownFields];
@@ -29051,40 +27711,40 @@ static SCGetClubMessagePushTemplateRsp* defaultSCGetClubMessagePushTemplateRspIn
   }
 }
 - (BOOL) hasEErrCode {
-  return resultScgetClubMessagePushTemplateRsp.hasEErrCode;
+  return result.hasEErrCode;
 }
 - (ERROR_CODE_TYPE) eErrCode {
-  return resultScgetClubMessagePushTemplateRsp.eErrCode;
+  return result.eErrCode;
 }
 - (SCGetClubMessagePushTemplateRspBuilder*) setEErrCode:(ERROR_CODE_TYPE) value {
-  resultScgetClubMessagePushTemplateRsp.hasEErrCode = YES;
-  resultScgetClubMessagePushTemplateRsp.eErrCode = value;
+  result.hasEErrCode = YES;
+  result.eErrCode = value;
   return self;
 }
 - (SCGetClubMessagePushTemplateRspBuilder*) clearEErrCode {
-  resultScgetClubMessagePushTemplateRsp.hasEErrCode = NO;
-  resultScgetClubMessagePushTemplateRsp.eErrCode = ERROR_CODE_TYPEErrorCodeTypeSuccess;
+  result.hasEErrCode = NO;
+  result.eErrCode = ERROR_CODE_TYPEErrorCodeTypeSuccess;
   return self;
 }
-- (NSMutableArray<ClubMessagePushInfo*> *)vClubMessagePushInfos {
-  return resultScgetClubMessagePushTemplateRsp.vClubMessagePushInfosArray;
+- (NSMutableArray *)vClubMessagePushInfos {
+  return result.vClubMessagePushInfosArray;
 }
 - (ClubMessagePushInfo*)vClubMessagePushInfosAtIndex:(NSUInteger)index {
-  return [resultScgetClubMessagePushTemplateRsp vClubMessagePushInfosAtIndex:index];
+  return [result vClubMessagePushInfosAtIndex:index];
 }
 - (SCGetClubMessagePushTemplateRspBuilder *)addVClubMessagePushInfos:(ClubMessagePushInfo*)value {
-  if (resultScgetClubMessagePushTemplateRsp.vClubMessagePushInfosArray == nil) {
-    resultScgetClubMessagePushTemplateRsp.vClubMessagePushInfosArray = [[NSMutableArray alloc]init];
+  if (result.vClubMessagePushInfosArray == nil) {
+    result.vClubMessagePushInfosArray = [[NSMutableArray alloc]init];
   }
-  [resultScgetClubMessagePushTemplateRsp.vClubMessagePushInfosArray addObject:value];
+  [result.vClubMessagePushInfosArray addObject:value];
   return self;
 }
-- (SCGetClubMessagePushTemplateRspBuilder *)setVClubMessagePushInfosArray:(NSArray<ClubMessagePushInfo*> *)array {
-  resultScgetClubMessagePushTemplateRsp.vClubMessagePushInfosArray = [[NSMutableArray alloc]initWithArray:array];
+- (SCGetClubMessagePushTemplateRspBuilder *)setVClubMessagePushInfosArray:(NSArray *)array {
+  result.vClubMessagePushInfosArray = [[NSMutableArray alloc]initWithArray:array];
   return self;
 }
 - (SCGetClubMessagePushTemplateRspBuilder *)clearVClubMessagePushInfos {
-  resultScgetClubMessagePushTemplateRsp.vClubMessagePushInfosArray = nil;
+  result.vClubMessagePushInfosArray = nil;
   return self;
 }
 @end
@@ -29100,25 +27760,25 @@ static SCGetClubMessagePushTemplateRsp* defaultSCGetClubMessagePushTemplateRspIn
 - (BOOL) hasUuid {
   return !!hasUuid_;
 }
-- (void) setHasUuid:(BOOL) _value_ {
-  hasUuid_ = !!_value_;
+- (void) setHasUuid:(BOOL) value_ {
+  hasUuid_ = !!value_;
 }
 @synthesize uuid;
 - (BOOL) hasEClubMessagePushActType {
   return !!hasEClubMessagePushActType_;
 }
-- (void) setHasEClubMessagePushActType:(BOOL) _value_ {
-  hasEClubMessagePushActType_ = !!_value_;
+- (void) setHasEClubMessagePushActType:(BOOL) value_ {
+  hasEClubMessagePushActType_ = !!value_;
 }
 @synthesize eClubMessagePushActType;
 - (BOOL) hasStClubMessagePushInfo {
   return !!hasStClubMessagePushInfo_;
 }
-- (void) setHasStClubMessagePushInfo:(BOOL) _value_ {
-  hasStClubMessagePushInfo_ = !!_value_;
+- (void) setHasStClubMessagePushInfo:(BOOL) value_ {
+  hasStClubMessagePushInfo_ = !!value_;
 }
 @synthesize stClubMessagePushInfo;
-- (instancetype) init {
+- (id) init {
   if ((self = [super init])) {
     self.uuid = 0L;
     self.eClubMessagePushActType = CLUB_MESSAGE_PUSH_ACT_TYPEClubMessagePushActTypeAdd;
@@ -29132,10 +27792,10 @@ static CSSetClubMessagePushTemplate* defaultCSSetClubMessagePushTemplateInstance
     defaultCSSetClubMessagePushTemplateInstance = [[CSSetClubMessagePushTemplate alloc] init];
   }
 }
-+ (instancetype) defaultInstance {
++ (CSSetClubMessagePushTemplate*) defaultInstance {
   return defaultCSSetClubMessagePushTemplateInstance;
 }
-- (instancetype) defaultInstance {
+- (CSSetClubMessagePushTemplate*) defaultInstance {
   return defaultCSSetClubMessagePushTemplateInstance;
 }
 - (BOOL) isInitialized {
@@ -29220,7 +27880,7 @@ static CSSetClubMessagePushTemplate* defaultCSSetClubMessagePushTemplateInstance
     [output appendFormat:@"%@%@: %@\n", indent, @"uuid", [NSNumber numberWithLongLong:self.uuid]];
   }
   if (self.hasEClubMessagePushActType) {
-    [output appendFormat:@"%@%@: %@\n", indent, @"eClubMessagePushActType", NSStringFromCLUB_MESSAGE_PUSH_ACT_TYPE(self.eClubMessagePushActType)];
+    [output appendFormat:@"%@%@: %d\n", indent, @"eClubMessagePushActType", self.eClubMessagePushActType];
   }
   if (self.hasStClubMessagePushInfo) {
     [output appendFormat:@"%@%@ {\n", indent, @"stClubMessagePushInfo"];
@@ -29229,20 +27889,6 @@ static CSSetClubMessagePushTemplate* defaultCSSetClubMessagePushTemplateInstance
     [output appendFormat:@"%@}\n", indent];
   }
   [self.unknownFields writeDescriptionTo:output withIndent:indent];
-}
-- (void) storeInDictionary:(NSMutableDictionary *)dictionary {
-  if (self.hasUuid) {
-    [dictionary setObject: [NSNumber numberWithLongLong:self.uuid] forKey: @"uuid"];
-  }
-  if (self.hasEClubMessagePushActType) {
-    [dictionary setObject: @(self.eClubMessagePushActType) forKey: @"eClubMessagePushActType"];
-  }
-  if (self.hasStClubMessagePushInfo) {
-   NSMutableDictionary *messageDictionary = [NSMutableDictionary dictionary]; 
-   [self.stClubMessagePushInfo storeInDictionary:messageDictionary];
-   [dictionary setObject:[NSDictionary dictionaryWithDictionary:messageDictionary] forKey:@"stClubMessagePushInfo"];
-  }
-  [self.unknownFields storeInDictionary:dictionary];
 }
 - (BOOL) isEqual:(id)other {
   if (other == self) {
@@ -29278,26 +27924,26 @@ static CSSetClubMessagePushTemplate* defaultCSSetClubMessagePushTemplateInstance
 @end
 
 @interface CSSetClubMessagePushTemplateBuilder()
-@property (strong) CSSetClubMessagePushTemplate* resultCssetClubMessagePushTemplate;
+@property (strong) CSSetClubMessagePushTemplate* result;
 @end
 
 @implementation CSSetClubMessagePushTemplateBuilder
-@synthesize resultCssetClubMessagePushTemplate;
-- (instancetype) init {
+@synthesize result;
+- (id) init {
   if ((self = [super init])) {
-    self.resultCssetClubMessagePushTemplate = [[CSSetClubMessagePushTemplate alloc] init];
+    self.result = [[CSSetClubMessagePushTemplate alloc] init];
   }
   return self;
 }
 - (PBGeneratedMessage*) internalGetResult {
-  return resultCssetClubMessagePushTemplate;
+  return result;
 }
 - (CSSetClubMessagePushTemplateBuilder*) clear {
-  self.resultCssetClubMessagePushTemplate = [[CSSetClubMessagePushTemplate alloc] init];
+  self.result = [[CSSetClubMessagePushTemplate alloc] init];
   return self;
 }
 - (CSSetClubMessagePushTemplateBuilder*) clone {
-  return [CSSetClubMessagePushTemplate builderWithPrototype:resultCssetClubMessagePushTemplate];
+  return [CSSetClubMessagePushTemplate builderWithPrototype:result];
 }
 - (CSSetClubMessagePushTemplate*) defaultInstance {
   return [CSSetClubMessagePushTemplate defaultInstance];
@@ -29307,8 +27953,8 @@ static CSSetClubMessagePushTemplate* defaultCSSetClubMessagePushTemplateInstance
   return [self buildPartial];
 }
 - (CSSetClubMessagePushTemplate*) buildPartial {
-  CSSetClubMessagePushTemplate* returnMe = resultCssetClubMessagePushTemplate;
-  self.resultCssetClubMessagePushTemplate = nil;
+  CSSetClubMessagePushTemplate* returnMe = result;
+  self.result = nil;
   return returnMe;
 }
 - (CSSetClubMessagePushTemplateBuilder*) mergeFrom:(CSSetClubMessagePushTemplate*) other {
@@ -29371,65 +28017,65 @@ static CSSetClubMessagePushTemplate* defaultCSSetClubMessagePushTemplateInstance
   }
 }
 - (BOOL) hasUuid {
-  return resultCssetClubMessagePushTemplate.hasUuid;
+  return result.hasUuid;
 }
 - (SInt64) uuid {
-  return resultCssetClubMessagePushTemplate.uuid;
+  return result.uuid;
 }
 - (CSSetClubMessagePushTemplateBuilder*) setUuid:(SInt64) value {
-  resultCssetClubMessagePushTemplate.hasUuid = YES;
-  resultCssetClubMessagePushTemplate.uuid = value;
+  result.hasUuid = YES;
+  result.uuid = value;
   return self;
 }
 - (CSSetClubMessagePushTemplateBuilder*) clearUuid {
-  resultCssetClubMessagePushTemplate.hasUuid = NO;
-  resultCssetClubMessagePushTemplate.uuid = 0L;
+  result.hasUuid = NO;
+  result.uuid = 0L;
   return self;
 }
 - (BOOL) hasEClubMessagePushActType {
-  return resultCssetClubMessagePushTemplate.hasEClubMessagePushActType;
+  return result.hasEClubMessagePushActType;
 }
 - (CLUB_MESSAGE_PUSH_ACT_TYPE) eClubMessagePushActType {
-  return resultCssetClubMessagePushTemplate.eClubMessagePushActType;
+  return result.eClubMessagePushActType;
 }
 - (CSSetClubMessagePushTemplateBuilder*) setEClubMessagePushActType:(CLUB_MESSAGE_PUSH_ACT_TYPE) value {
-  resultCssetClubMessagePushTemplate.hasEClubMessagePushActType = YES;
-  resultCssetClubMessagePushTemplate.eClubMessagePushActType = value;
+  result.hasEClubMessagePushActType = YES;
+  result.eClubMessagePushActType = value;
   return self;
 }
 - (CSSetClubMessagePushTemplateBuilder*) clearEClubMessagePushActType {
-  resultCssetClubMessagePushTemplate.hasEClubMessagePushActType = NO;
-  resultCssetClubMessagePushTemplate.eClubMessagePushActType = CLUB_MESSAGE_PUSH_ACT_TYPEClubMessagePushActTypeAdd;
+  result.hasEClubMessagePushActType = NO;
+  result.eClubMessagePushActType = CLUB_MESSAGE_PUSH_ACT_TYPEClubMessagePushActTypeAdd;
   return self;
 }
 - (BOOL) hasStClubMessagePushInfo {
-  return resultCssetClubMessagePushTemplate.hasStClubMessagePushInfo;
+  return result.hasStClubMessagePushInfo;
 }
 - (ClubMessagePushInfo*) stClubMessagePushInfo {
-  return resultCssetClubMessagePushTemplate.stClubMessagePushInfo;
+  return result.stClubMessagePushInfo;
 }
 - (CSSetClubMessagePushTemplateBuilder*) setStClubMessagePushInfo:(ClubMessagePushInfo*) value {
-  resultCssetClubMessagePushTemplate.hasStClubMessagePushInfo = YES;
-  resultCssetClubMessagePushTemplate.stClubMessagePushInfo = value;
+  result.hasStClubMessagePushInfo = YES;
+  result.stClubMessagePushInfo = value;
   return self;
 }
 - (CSSetClubMessagePushTemplateBuilder*) setStClubMessagePushInfoBuilder:(ClubMessagePushInfoBuilder*) builderForValue {
   return [self setStClubMessagePushInfo:[builderForValue build]];
 }
 - (CSSetClubMessagePushTemplateBuilder*) mergeStClubMessagePushInfo:(ClubMessagePushInfo*) value {
-  if (resultCssetClubMessagePushTemplate.hasStClubMessagePushInfo &&
-      resultCssetClubMessagePushTemplate.stClubMessagePushInfo != [ClubMessagePushInfo defaultInstance]) {
-    resultCssetClubMessagePushTemplate.stClubMessagePushInfo =
-      [[[ClubMessagePushInfo builderWithPrototype:resultCssetClubMessagePushTemplate.stClubMessagePushInfo] mergeFrom:value] buildPartial];
+  if (result.hasStClubMessagePushInfo &&
+      result.stClubMessagePushInfo != [ClubMessagePushInfo defaultInstance]) {
+    result.stClubMessagePushInfo =
+      [[[ClubMessagePushInfo builderWithPrototype:result.stClubMessagePushInfo] mergeFrom:value] buildPartial];
   } else {
-    resultCssetClubMessagePushTemplate.stClubMessagePushInfo = value;
+    result.stClubMessagePushInfo = value;
   }
-  resultCssetClubMessagePushTemplate.hasStClubMessagePushInfo = YES;
+  result.hasStClubMessagePushInfo = YES;
   return self;
 }
 - (CSSetClubMessagePushTemplateBuilder*) clearStClubMessagePushInfo {
-  resultCssetClubMessagePushTemplate.hasStClubMessagePushInfo = NO;
-  resultCssetClubMessagePushTemplate.stClubMessagePushInfo = [ClubMessagePushInfo defaultInstance];
+  result.hasStClubMessagePushInfo = NO;
+  result.stClubMessagePushInfo = [ClubMessagePushInfo defaultInstance];
   return self;
 }
 @end
@@ -29445,25 +28091,25 @@ static CSSetClubMessagePushTemplate* defaultCSSetClubMessagePushTemplateInstance
 - (BOOL) hasEErrCode {
   return !!hasEErrCode_;
 }
-- (void) setHasEErrCode:(BOOL) _value_ {
-  hasEErrCode_ = !!_value_;
+- (void) setHasEErrCode:(BOOL) value_ {
+  hasEErrCode_ = !!value_;
 }
 @synthesize eErrCode;
 - (BOOL) hasStClubMessagePushInfo {
   return !!hasStClubMessagePushInfo_;
 }
-- (void) setHasStClubMessagePushInfo:(BOOL) _value_ {
-  hasStClubMessagePushInfo_ = !!_value_;
+- (void) setHasStClubMessagePushInfo:(BOOL) value_ {
+  hasStClubMessagePushInfo_ = !!value_;
 }
 @synthesize stClubMessagePushInfo;
 - (BOOL) hasEClubMessagePushActType {
   return !!hasEClubMessagePushActType_;
 }
-- (void) setHasEClubMessagePushActType:(BOOL) _value_ {
-  hasEClubMessagePushActType_ = !!_value_;
+- (void) setHasEClubMessagePushActType:(BOOL) value_ {
+  hasEClubMessagePushActType_ = !!value_;
 }
 @synthesize eClubMessagePushActType;
-- (instancetype) init {
+- (id) init {
   if ((self = [super init])) {
     self.eErrCode = ERROR_CODE_TYPEErrorCodeTypeSuccess;
     self.stClubMessagePushInfo = [ClubMessagePushInfo defaultInstance];
@@ -29477,10 +28123,10 @@ static SCSetClubMessagePushTemplateRsp* defaultSCSetClubMessagePushTemplateRspIn
     defaultSCSetClubMessagePushTemplateRspInstance = [[SCSetClubMessagePushTemplateRsp alloc] init];
   }
 }
-+ (instancetype) defaultInstance {
++ (SCSetClubMessagePushTemplateRsp*) defaultInstance {
   return defaultSCSetClubMessagePushTemplateRspInstance;
 }
-- (instancetype) defaultInstance {
+- (SCSetClubMessagePushTemplateRsp*) defaultInstance {
   return defaultSCSetClubMessagePushTemplateRspInstance;
 }
 - (BOOL) isInitialized {
@@ -29558,7 +28204,7 @@ static SCSetClubMessagePushTemplateRsp* defaultSCSetClubMessagePushTemplateRspIn
 }
 - (void) writeDescriptionTo:(NSMutableString*) output withIndent:(NSString*) indent {
   if (self.hasEErrCode) {
-    [output appendFormat:@"%@%@: %@\n", indent, @"eErrCode", NSStringFromERROR_CODE_TYPE(self.eErrCode)];
+    [output appendFormat:@"%@%@: %d\n", indent, @"eErrCode", self.eErrCode];
   }
   if (self.hasStClubMessagePushInfo) {
     [output appendFormat:@"%@%@ {\n", indent, @"stClubMessagePushInfo"];
@@ -29567,23 +28213,9 @@ static SCSetClubMessagePushTemplateRsp* defaultSCSetClubMessagePushTemplateRspIn
     [output appendFormat:@"%@}\n", indent];
   }
   if (self.hasEClubMessagePushActType) {
-    [output appendFormat:@"%@%@: %@\n", indent, @"eClubMessagePushActType", NSStringFromCLUB_MESSAGE_PUSH_ACT_TYPE(self.eClubMessagePushActType)];
+    [output appendFormat:@"%@%@: %d\n", indent, @"eClubMessagePushActType", self.eClubMessagePushActType];
   }
   [self.unknownFields writeDescriptionTo:output withIndent:indent];
-}
-- (void) storeInDictionary:(NSMutableDictionary *)dictionary {
-  if (self.hasEErrCode) {
-    [dictionary setObject: @(self.eErrCode) forKey: @"eErrCode"];
-  }
-  if (self.hasStClubMessagePushInfo) {
-   NSMutableDictionary *messageDictionary = [NSMutableDictionary dictionary]; 
-   [self.stClubMessagePushInfo storeInDictionary:messageDictionary];
-   [dictionary setObject:[NSDictionary dictionaryWithDictionary:messageDictionary] forKey:@"stClubMessagePushInfo"];
-  }
-  if (self.hasEClubMessagePushActType) {
-    [dictionary setObject: @(self.eClubMessagePushActType) forKey: @"eClubMessagePushActType"];
-  }
-  [self.unknownFields storeInDictionary:dictionary];
 }
 - (BOOL) isEqual:(id)other {
   if (other == self) {
@@ -29619,26 +28251,26 @@ static SCSetClubMessagePushTemplateRsp* defaultSCSetClubMessagePushTemplateRspIn
 @end
 
 @interface SCSetClubMessagePushTemplateRspBuilder()
-@property (strong) SCSetClubMessagePushTemplateRsp* resultScsetClubMessagePushTemplateRsp;
+@property (strong) SCSetClubMessagePushTemplateRsp* result;
 @end
 
 @implementation SCSetClubMessagePushTemplateRspBuilder
-@synthesize resultScsetClubMessagePushTemplateRsp;
-- (instancetype) init {
+@synthesize result;
+- (id) init {
   if ((self = [super init])) {
-    self.resultScsetClubMessagePushTemplateRsp = [[SCSetClubMessagePushTemplateRsp alloc] init];
+    self.result = [[SCSetClubMessagePushTemplateRsp alloc] init];
   }
   return self;
 }
 - (PBGeneratedMessage*) internalGetResult {
-  return resultScsetClubMessagePushTemplateRsp;
+  return result;
 }
 - (SCSetClubMessagePushTemplateRspBuilder*) clear {
-  self.resultScsetClubMessagePushTemplateRsp = [[SCSetClubMessagePushTemplateRsp alloc] init];
+  self.result = [[SCSetClubMessagePushTemplateRsp alloc] init];
   return self;
 }
 - (SCSetClubMessagePushTemplateRspBuilder*) clone {
-  return [SCSetClubMessagePushTemplateRsp builderWithPrototype:resultScsetClubMessagePushTemplateRsp];
+  return [SCSetClubMessagePushTemplateRsp builderWithPrototype:result];
 }
 - (SCSetClubMessagePushTemplateRsp*) defaultInstance {
   return [SCSetClubMessagePushTemplateRsp defaultInstance];
@@ -29648,8 +28280,8 @@ static SCSetClubMessagePushTemplateRsp* defaultSCSetClubMessagePushTemplateRspIn
   return [self buildPartial];
 }
 - (SCSetClubMessagePushTemplateRsp*) buildPartial {
-  SCSetClubMessagePushTemplateRsp* returnMe = resultScsetClubMessagePushTemplateRsp;
-  self.resultScsetClubMessagePushTemplateRsp = nil;
+  SCSetClubMessagePushTemplateRsp* returnMe = result;
+  self.result = nil;
   return returnMe;
 }
 - (SCSetClubMessagePushTemplateRspBuilder*) mergeFrom:(SCSetClubMessagePushTemplateRsp*) other {
@@ -29717,65 +28349,65 @@ static SCSetClubMessagePushTemplateRsp* defaultSCSetClubMessagePushTemplateRspIn
   }
 }
 - (BOOL) hasEErrCode {
-  return resultScsetClubMessagePushTemplateRsp.hasEErrCode;
+  return result.hasEErrCode;
 }
 - (ERROR_CODE_TYPE) eErrCode {
-  return resultScsetClubMessagePushTemplateRsp.eErrCode;
+  return result.eErrCode;
 }
 - (SCSetClubMessagePushTemplateRspBuilder*) setEErrCode:(ERROR_CODE_TYPE) value {
-  resultScsetClubMessagePushTemplateRsp.hasEErrCode = YES;
-  resultScsetClubMessagePushTemplateRsp.eErrCode = value;
+  result.hasEErrCode = YES;
+  result.eErrCode = value;
   return self;
 }
 - (SCSetClubMessagePushTemplateRspBuilder*) clearEErrCode {
-  resultScsetClubMessagePushTemplateRsp.hasEErrCode = NO;
-  resultScsetClubMessagePushTemplateRsp.eErrCode = ERROR_CODE_TYPEErrorCodeTypeSuccess;
+  result.hasEErrCode = NO;
+  result.eErrCode = ERROR_CODE_TYPEErrorCodeTypeSuccess;
   return self;
 }
 - (BOOL) hasStClubMessagePushInfo {
-  return resultScsetClubMessagePushTemplateRsp.hasStClubMessagePushInfo;
+  return result.hasStClubMessagePushInfo;
 }
 - (ClubMessagePushInfo*) stClubMessagePushInfo {
-  return resultScsetClubMessagePushTemplateRsp.stClubMessagePushInfo;
+  return result.stClubMessagePushInfo;
 }
 - (SCSetClubMessagePushTemplateRspBuilder*) setStClubMessagePushInfo:(ClubMessagePushInfo*) value {
-  resultScsetClubMessagePushTemplateRsp.hasStClubMessagePushInfo = YES;
-  resultScsetClubMessagePushTemplateRsp.stClubMessagePushInfo = value;
+  result.hasStClubMessagePushInfo = YES;
+  result.stClubMessagePushInfo = value;
   return self;
 }
 - (SCSetClubMessagePushTemplateRspBuilder*) setStClubMessagePushInfoBuilder:(ClubMessagePushInfoBuilder*) builderForValue {
   return [self setStClubMessagePushInfo:[builderForValue build]];
 }
 - (SCSetClubMessagePushTemplateRspBuilder*) mergeStClubMessagePushInfo:(ClubMessagePushInfo*) value {
-  if (resultScsetClubMessagePushTemplateRsp.hasStClubMessagePushInfo &&
-      resultScsetClubMessagePushTemplateRsp.stClubMessagePushInfo != [ClubMessagePushInfo defaultInstance]) {
-    resultScsetClubMessagePushTemplateRsp.stClubMessagePushInfo =
-      [[[ClubMessagePushInfo builderWithPrototype:resultScsetClubMessagePushTemplateRsp.stClubMessagePushInfo] mergeFrom:value] buildPartial];
+  if (result.hasStClubMessagePushInfo &&
+      result.stClubMessagePushInfo != [ClubMessagePushInfo defaultInstance]) {
+    result.stClubMessagePushInfo =
+      [[[ClubMessagePushInfo builderWithPrototype:result.stClubMessagePushInfo] mergeFrom:value] buildPartial];
   } else {
-    resultScsetClubMessagePushTemplateRsp.stClubMessagePushInfo = value;
+    result.stClubMessagePushInfo = value;
   }
-  resultScsetClubMessagePushTemplateRsp.hasStClubMessagePushInfo = YES;
+  result.hasStClubMessagePushInfo = YES;
   return self;
 }
 - (SCSetClubMessagePushTemplateRspBuilder*) clearStClubMessagePushInfo {
-  resultScsetClubMessagePushTemplateRsp.hasStClubMessagePushInfo = NO;
-  resultScsetClubMessagePushTemplateRsp.stClubMessagePushInfo = [ClubMessagePushInfo defaultInstance];
+  result.hasStClubMessagePushInfo = NO;
+  result.stClubMessagePushInfo = [ClubMessagePushInfo defaultInstance];
   return self;
 }
 - (BOOL) hasEClubMessagePushActType {
-  return resultScsetClubMessagePushTemplateRsp.hasEClubMessagePushActType;
+  return result.hasEClubMessagePushActType;
 }
 - (CLUB_MESSAGE_PUSH_ACT_TYPE) eClubMessagePushActType {
-  return resultScsetClubMessagePushTemplateRsp.eClubMessagePushActType;
+  return result.eClubMessagePushActType;
 }
 - (SCSetClubMessagePushTemplateRspBuilder*) setEClubMessagePushActType:(CLUB_MESSAGE_PUSH_ACT_TYPE) value {
-  resultScsetClubMessagePushTemplateRsp.hasEClubMessagePushActType = YES;
-  resultScsetClubMessagePushTemplateRsp.eClubMessagePushActType = value;
+  result.hasEClubMessagePushActType = YES;
+  result.eClubMessagePushActType = value;
   return self;
 }
 - (SCSetClubMessagePushTemplateRspBuilder*) clearEClubMessagePushActType {
-  resultScsetClubMessagePushTemplateRsp.hasEClubMessagePushActType = NO;
-  resultScsetClubMessagePushTemplateRsp.eClubMessagePushActType = CLUB_MESSAGE_PUSH_ACT_TYPEClubMessagePushActTypeAdd;
+  result.hasEClubMessagePushActType = NO;
+  result.eClubMessagePushActType = CLUB_MESSAGE_PUSH_ACT_TYPEClubMessagePushActTypeAdd;
   return self;
 }
 @end
@@ -29789,11 +28421,11 @@ static SCSetClubMessagePushTemplateRsp* defaultSCSetClubMessagePushTemplateRspIn
 - (BOOL) hasUuid {
   return !!hasUuid_;
 }
-- (void) setHasUuid:(BOOL) _value_ {
-  hasUuid_ = !!_value_;
+- (void) setHasUuid:(BOOL) value_ {
+  hasUuid_ = !!value_;
 }
 @synthesize uuid;
-- (instancetype) init {
+- (id) init {
   if ((self = [super init])) {
     self.uuid = 0L;
   }
@@ -29805,10 +28437,10 @@ static CSGetManageClubBaseInfos* defaultCSGetManageClubBaseInfosInstance = nil;
     defaultCSGetManageClubBaseInfosInstance = [[CSGetManageClubBaseInfos alloc] init];
   }
 }
-+ (instancetype) defaultInstance {
++ (CSGetManageClubBaseInfos*) defaultInstance {
   return defaultCSGetManageClubBaseInfosInstance;
 }
-- (instancetype) defaultInstance {
+- (CSGetManageClubBaseInfos*) defaultInstance {
   return defaultCSGetManageClubBaseInfosInstance;
 }
 - (BOOL) isInitialized {
@@ -29873,12 +28505,6 @@ static CSGetManageClubBaseInfos* defaultCSGetManageClubBaseInfosInstance = nil;
   }
   [self.unknownFields writeDescriptionTo:output withIndent:indent];
 }
-- (void) storeInDictionary:(NSMutableDictionary *)dictionary {
-  if (self.hasUuid) {
-    [dictionary setObject: [NSNumber numberWithLongLong:self.uuid] forKey: @"uuid"];
-  }
-  [self.unknownFields storeInDictionary:dictionary];
-}
 - (BOOL) isEqual:(id)other {
   if (other == self) {
     return YES;
@@ -29903,26 +28529,26 @@ static CSGetManageClubBaseInfos* defaultCSGetManageClubBaseInfosInstance = nil;
 @end
 
 @interface CSGetManageClubBaseInfosBuilder()
-@property (strong) CSGetManageClubBaseInfos* resultCsgetManageClubBaseInfos;
+@property (strong) CSGetManageClubBaseInfos* result;
 @end
 
 @implementation CSGetManageClubBaseInfosBuilder
-@synthesize resultCsgetManageClubBaseInfos;
-- (instancetype) init {
+@synthesize result;
+- (id) init {
   if ((self = [super init])) {
-    self.resultCsgetManageClubBaseInfos = [[CSGetManageClubBaseInfos alloc] init];
+    self.result = [[CSGetManageClubBaseInfos alloc] init];
   }
   return self;
 }
 - (PBGeneratedMessage*) internalGetResult {
-  return resultCsgetManageClubBaseInfos;
+  return result;
 }
 - (CSGetManageClubBaseInfosBuilder*) clear {
-  self.resultCsgetManageClubBaseInfos = [[CSGetManageClubBaseInfos alloc] init];
+  self.result = [[CSGetManageClubBaseInfos alloc] init];
   return self;
 }
 - (CSGetManageClubBaseInfosBuilder*) clone {
-  return [CSGetManageClubBaseInfos builderWithPrototype:resultCsgetManageClubBaseInfos];
+  return [CSGetManageClubBaseInfos builderWithPrototype:result];
 }
 - (CSGetManageClubBaseInfos*) defaultInstance {
   return [CSGetManageClubBaseInfos defaultInstance];
@@ -29932,8 +28558,8 @@ static CSGetManageClubBaseInfos* defaultCSGetManageClubBaseInfosInstance = nil;
   return [self buildPartial];
 }
 - (CSGetManageClubBaseInfos*) buildPartial {
-  CSGetManageClubBaseInfos* returnMe = resultCsgetManageClubBaseInfos;
-  self.resultCsgetManageClubBaseInfos = nil;
+  CSGetManageClubBaseInfos* returnMe = result;
+  self.result = nil;
   return returnMe;
 }
 - (CSGetManageClubBaseInfosBuilder*) mergeFrom:(CSGetManageClubBaseInfos*) other {
@@ -29972,26 +28598,26 @@ static CSGetManageClubBaseInfos* defaultCSGetManageClubBaseInfosInstance = nil;
   }
 }
 - (BOOL) hasUuid {
-  return resultCsgetManageClubBaseInfos.hasUuid;
+  return result.hasUuid;
 }
 - (SInt64) uuid {
-  return resultCsgetManageClubBaseInfos.uuid;
+  return result.uuid;
 }
 - (CSGetManageClubBaseInfosBuilder*) setUuid:(SInt64) value {
-  resultCsgetManageClubBaseInfos.hasUuid = YES;
-  resultCsgetManageClubBaseInfos.uuid = value;
+  result.hasUuid = YES;
+  result.uuid = value;
   return self;
 }
 - (CSGetManageClubBaseInfosBuilder*) clearUuid {
-  resultCsgetManageClubBaseInfos.hasUuid = NO;
-  resultCsgetManageClubBaseInfos.uuid = 0L;
+  result.hasUuid = NO;
+  result.uuid = 0L;
   return self;
 }
 @end
 
 @interface SCGetManageClubBaseInfosRsp ()
 @property ERROR_CODE_TYPE eErrCode;
-@property (strong) NSMutableArray<ClubBaseInfo*> * vClubBaseInfosArray;
+@property (strong) NSMutableArray * vClubBaseInfosArray;
 @end
 
 @implementation SCGetManageClubBaseInfosRsp
@@ -29999,13 +28625,13 @@ static CSGetManageClubBaseInfos* defaultCSGetManageClubBaseInfosInstance = nil;
 - (BOOL) hasEErrCode {
   return !!hasEErrCode_;
 }
-- (void) setHasEErrCode:(BOOL) _value_ {
-  hasEErrCode_ = !!_value_;
+- (void) setHasEErrCode:(BOOL) value_ {
+  hasEErrCode_ = !!value_;
 }
 @synthesize eErrCode;
 @synthesize vClubBaseInfosArray;
 @dynamic vClubBaseInfos;
-- (instancetype) init {
+- (id) init {
   if ((self = [super init])) {
     self.eErrCode = ERROR_CODE_TYPEErrorCodeTypeSuccess;
   }
@@ -30017,13 +28643,13 @@ static SCGetManageClubBaseInfosRsp* defaultSCGetManageClubBaseInfosRspInstance =
     defaultSCGetManageClubBaseInfosRspInstance = [[SCGetManageClubBaseInfosRsp alloc] init];
   }
 }
-+ (instancetype) defaultInstance {
++ (SCGetManageClubBaseInfosRsp*) defaultInstance {
   return defaultSCGetManageClubBaseInfosRspInstance;
 }
-- (instancetype) defaultInstance {
+- (SCGetManageClubBaseInfosRsp*) defaultInstance {
   return defaultSCGetManageClubBaseInfosRspInstance;
 }
-- (NSArray<ClubBaseInfo*> *)vClubBaseInfos {
+- (NSArray *)vClubBaseInfos {
   return vClubBaseInfosArray;
 }
 - (ClubBaseInfo*)vClubBaseInfosAtIndex:(NSUInteger)index {
@@ -30101,7 +28727,7 @@ static SCGetManageClubBaseInfosRsp* defaultSCGetManageClubBaseInfosRspInstance =
 }
 - (void) writeDescriptionTo:(NSMutableString*) output withIndent:(NSString*) indent {
   if (self.hasEErrCode) {
-    [output appendFormat:@"%@%@: %@\n", indent, @"eErrCode", NSStringFromERROR_CODE_TYPE(self.eErrCode)];
+    [output appendFormat:@"%@%@: %d\n", indent, @"eErrCode", self.eErrCode];
   }
   [self.vClubBaseInfosArray enumerateObjectsUsingBlock:^(ClubBaseInfo *element, NSUInteger idx, BOOL *stop) {
     [output appendFormat:@"%@%@ {\n", indent, @"vClubBaseInfos"];
@@ -30110,17 +28736,6 @@ static SCGetManageClubBaseInfosRsp* defaultSCGetManageClubBaseInfosRspInstance =
     [output appendFormat:@"%@}\n", indent];
   }];
   [self.unknownFields writeDescriptionTo:output withIndent:indent];
-}
-- (void) storeInDictionary:(NSMutableDictionary *)dictionary {
-  if (self.hasEErrCode) {
-    [dictionary setObject: @(self.eErrCode) forKey: @"eErrCode"];
-  }
-  for (ClubBaseInfo* element in self.vClubBaseInfosArray) {
-    NSMutableDictionary *elementDictionary = [NSMutableDictionary dictionary];
-    [element storeInDictionary:elementDictionary];
-    [dictionary setObject:[NSDictionary dictionaryWithDictionary:elementDictionary] forKey:@"vClubBaseInfos"];
-  }
-  [self.unknownFields storeInDictionary:dictionary];
 }
 - (BOOL) isEqual:(id)other {
   if (other == self) {
@@ -30150,26 +28765,26 @@ static SCGetManageClubBaseInfosRsp* defaultSCGetManageClubBaseInfosRspInstance =
 @end
 
 @interface SCGetManageClubBaseInfosRspBuilder()
-@property (strong) SCGetManageClubBaseInfosRsp* resultScgetManageClubBaseInfosRsp;
+@property (strong) SCGetManageClubBaseInfosRsp* result;
 @end
 
 @implementation SCGetManageClubBaseInfosRspBuilder
-@synthesize resultScgetManageClubBaseInfosRsp;
-- (instancetype) init {
+@synthesize result;
+- (id) init {
   if ((self = [super init])) {
-    self.resultScgetManageClubBaseInfosRsp = [[SCGetManageClubBaseInfosRsp alloc] init];
+    self.result = [[SCGetManageClubBaseInfosRsp alloc] init];
   }
   return self;
 }
 - (PBGeneratedMessage*) internalGetResult {
-  return resultScgetManageClubBaseInfosRsp;
+  return result;
 }
 - (SCGetManageClubBaseInfosRspBuilder*) clear {
-  self.resultScgetManageClubBaseInfosRsp = [[SCGetManageClubBaseInfosRsp alloc] init];
+  self.result = [[SCGetManageClubBaseInfosRsp alloc] init];
   return self;
 }
 - (SCGetManageClubBaseInfosRspBuilder*) clone {
-  return [SCGetManageClubBaseInfosRsp builderWithPrototype:resultScgetManageClubBaseInfosRsp];
+  return [SCGetManageClubBaseInfosRsp builderWithPrototype:result];
 }
 - (SCGetManageClubBaseInfosRsp*) defaultInstance {
   return [SCGetManageClubBaseInfosRsp defaultInstance];
@@ -30179,8 +28794,8 @@ static SCGetManageClubBaseInfosRsp* defaultSCGetManageClubBaseInfosRspInstance =
   return [self buildPartial];
 }
 - (SCGetManageClubBaseInfosRsp*) buildPartial {
-  SCGetManageClubBaseInfosRsp* returnMe = resultScgetManageClubBaseInfosRsp;
-  self.resultScgetManageClubBaseInfosRsp = nil;
+  SCGetManageClubBaseInfosRsp* returnMe = result;
+  self.result = nil;
   return returnMe;
 }
 - (SCGetManageClubBaseInfosRspBuilder*) mergeFrom:(SCGetManageClubBaseInfosRsp*) other {
@@ -30191,10 +28806,10 @@ static SCGetManageClubBaseInfosRsp* defaultSCGetManageClubBaseInfosRspInstance =
     [self setEErrCode:other.eErrCode];
   }
   if (other.vClubBaseInfosArray.count > 0) {
-    if (resultScgetManageClubBaseInfosRsp.vClubBaseInfosArray == nil) {
-      resultScgetManageClubBaseInfosRsp.vClubBaseInfosArray = [[NSMutableArray alloc] initWithArray:other.vClubBaseInfosArray];
+    if (result.vClubBaseInfosArray == nil) {
+      result.vClubBaseInfosArray = [[NSMutableArray alloc] initWithArray:other.vClubBaseInfosArray];
     } else {
-      [resultScgetManageClubBaseInfosRsp.vClubBaseInfosArray addObjectsFromArray:other.vClubBaseInfosArray];
+      [result.vClubBaseInfosArray addObjectsFromArray:other.vClubBaseInfosArray];
     }
   }
   [self mergeUnknownFields:other.unknownFields];
@@ -30237,40 +28852,40 @@ static SCGetManageClubBaseInfosRsp* defaultSCGetManageClubBaseInfosRspInstance =
   }
 }
 - (BOOL) hasEErrCode {
-  return resultScgetManageClubBaseInfosRsp.hasEErrCode;
+  return result.hasEErrCode;
 }
 - (ERROR_CODE_TYPE) eErrCode {
-  return resultScgetManageClubBaseInfosRsp.eErrCode;
+  return result.eErrCode;
 }
 - (SCGetManageClubBaseInfosRspBuilder*) setEErrCode:(ERROR_CODE_TYPE) value {
-  resultScgetManageClubBaseInfosRsp.hasEErrCode = YES;
-  resultScgetManageClubBaseInfosRsp.eErrCode = value;
+  result.hasEErrCode = YES;
+  result.eErrCode = value;
   return self;
 }
 - (SCGetManageClubBaseInfosRspBuilder*) clearEErrCode {
-  resultScgetManageClubBaseInfosRsp.hasEErrCode = NO;
-  resultScgetManageClubBaseInfosRsp.eErrCode = ERROR_CODE_TYPEErrorCodeTypeSuccess;
+  result.hasEErrCode = NO;
+  result.eErrCode = ERROR_CODE_TYPEErrorCodeTypeSuccess;
   return self;
 }
-- (NSMutableArray<ClubBaseInfo*> *)vClubBaseInfos {
-  return resultScgetManageClubBaseInfosRsp.vClubBaseInfosArray;
+- (NSMutableArray *)vClubBaseInfos {
+  return result.vClubBaseInfosArray;
 }
 - (ClubBaseInfo*)vClubBaseInfosAtIndex:(NSUInteger)index {
-  return [resultScgetManageClubBaseInfosRsp vClubBaseInfosAtIndex:index];
+  return [result vClubBaseInfosAtIndex:index];
 }
 - (SCGetManageClubBaseInfosRspBuilder *)addVClubBaseInfos:(ClubBaseInfo*)value {
-  if (resultScgetManageClubBaseInfosRsp.vClubBaseInfosArray == nil) {
-    resultScgetManageClubBaseInfosRsp.vClubBaseInfosArray = [[NSMutableArray alloc]init];
+  if (result.vClubBaseInfosArray == nil) {
+    result.vClubBaseInfosArray = [[NSMutableArray alloc]init];
   }
-  [resultScgetManageClubBaseInfosRsp.vClubBaseInfosArray addObject:value];
+  [result.vClubBaseInfosArray addObject:value];
   return self;
 }
-- (SCGetManageClubBaseInfosRspBuilder *)setVClubBaseInfosArray:(NSArray<ClubBaseInfo*> *)array {
-  resultScgetManageClubBaseInfosRsp.vClubBaseInfosArray = [[NSMutableArray alloc]initWithArray:array];
+- (SCGetManageClubBaseInfosRspBuilder *)setVClubBaseInfosArray:(NSArray *)array {
+  result.vClubBaseInfosArray = [[NSMutableArray alloc]initWithArray:array];
   return self;
 }
 - (SCGetManageClubBaseInfosRspBuilder *)clearVClubBaseInfos {
-  resultScgetManageClubBaseInfosRsp.vClubBaseInfosArray = nil;
+  result.vClubBaseInfosArray = nil;
   return self;
 }
 @end
@@ -30284,11 +28899,11 @@ static SCGetManageClubBaseInfosRsp* defaultSCGetManageClubBaseInfosRspInstance =
 - (BOOL) hasUuid {
   return !!hasUuid_;
 }
-- (void) setHasUuid:(BOOL) _value_ {
-  hasUuid_ = !!_value_;
+- (void) setHasUuid:(BOOL) value_ {
+  hasUuid_ = !!value_;
 }
 @synthesize uuid;
-- (instancetype) init {
+- (id) init {
   if ((self = [super init])) {
     self.uuid = 0L;
   }
@@ -30300,10 +28915,10 @@ static CSGetAllH5MiniGames* defaultCSGetAllH5MiniGamesInstance = nil;
     defaultCSGetAllH5MiniGamesInstance = [[CSGetAllH5MiniGames alloc] init];
   }
 }
-+ (instancetype) defaultInstance {
++ (CSGetAllH5MiniGames*) defaultInstance {
   return defaultCSGetAllH5MiniGamesInstance;
 }
-- (instancetype) defaultInstance {
+- (CSGetAllH5MiniGames*) defaultInstance {
   return defaultCSGetAllH5MiniGamesInstance;
 }
 - (BOOL) isInitialized {
@@ -30368,12 +28983,6 @@ static CSGetAllH5MiniGames* defaultCSGetAllH5MiniGamesInstance = nil;
   }
   [self.unknownFields writeDescriptionTo:output withIndent:indent];
 }
-- (void) storeInDictionary:(NSMutableDictionary *)dictionary {
-  if (self.hasUuid) {
-    [dictionary setObject: [NSNumber numberWithLongLong:self.uuid] forKey: @"uuid"];
-  }
-  [self.unknownFields storeInDictionary:dictionary];
-}
 - (BOOL) isEqual:(id)other {
   if (other == self) {
     return YES;
@@ -30398,26 +29007,26 @@ static CSGetAllH5MiniGames* defaultCSGetAllH5MiniGamesInstance = nil;
 @end
 
 @interface CSGetAllH5MiniGamesBuilder()
-@property (strong) CSGetAllH5MiniGames* resultCsgetAllH5MiniGames;
+@property (strong) CSGetAllH5MiniGames* result;
 @end
 
 @implementation CSGetAllH5MiniGamesBuilder
-@synthesize resultCsgetAllH5MiniGames;
-- (instancetype) init {
+@synthesize result;
+- (id) init {
   if ((self = [super init])) {
-    self.resultCsgetAllH5MiniGames = [[CSGetAllH5MiniGames alloc] init];
+    self.result = [[CSGetAllH5MiniGames alloc] init];
   }
   return self;
 }
 - (PBGeneratedMessage*) internalGetResult {
-  return resultCsgetAllH5MiniGames;
+  return result;
 }
 - (CSGetAllH5MiniGamesBuilder*) clear {
-  self.resultCsgetAllH5MiniGames = [[CSGetAllH5MiniGames alloc] init];
+  self.result = [[CSGetAllH5MiniGames alloc] init];
   return self;
 }
 - (CSGetAllH5MiniGamesBuilder*) clone {
-  return [CSGetAllH5MiniGames builderWithPrototype:resultCsgetAllH5MiniGames];
+  return [CSGetAllH5MiniGames builderWithPrototype:result];
 }
 - (CSGetAllH5MiniGames*) defaultInstance {
   return [CSGetAllH5MiniGames defaultInstance];
@@ -30427,8 +29036,8 @@ static CSGetAllH5MiniGames* defaultCSGetAllH5MiniGamesInstance = nil;
   return [self buildPartial];
 }
 - (CSGetAllH5MiniGames*) buildPartial {
-  CSGetAllH5MiniGames* returnMe = resultCsgetAllH5MiniGames;
-  self.resultCsgetAllH5MiniGames = nil;
+  CSGetAllH5MiniGames* returnMe = result;
+  self.result = nil;
   return returnMe;
 }
 - (CSGetAllH5MiniGamesBuilder*) mergeFrom:(CSGetAllH5MiniGames*) other {
@@ -30467,26 +29076,26 @@ static CSGetAllH5MiniGames* defaultCSGetAllH5MiniGamesInstance = nil;
   }
 }
 - (BOOL) hasUuid {
-  return resultCsgetAllH5MiniGames.hasUuid;
+  return result.hasUuid;
 }
 - (SInt64) uuid {
-  return resultCsgetAllH5MiniGames.uuid;
+  return result.uuid;
 }
 - (CSGetAllH5MiniGamesBuilder*) setUuid:(SInt64) value {
-  resultCsgetAllH5MiniGames.hasUuid = YES;
-  resultCsgetAllH5MiniGames.uuid = value;
+  result.hasUuid = YES;
+  result.uuid = value;
   return self;
 }
 - (CSGetAllH5MiniGamesBuilder*) clearUuid {
-  resultCsgetAllH5MiniGames.hasUuid = NO;
-  resultCsgetAllH5MiniGames.uuid = 0L;
+  result.hasUuid = NO;
+  result.uuid = 0L;
   return self;
 }
 @end
 
 @interface SCGetAllH5MiniGamesRsp ()
 @property ERROR_CODE_TYPE eErrorCode;
-@property (strong) NSMutableArray<MiniGameInfo*> * vMiniGameInfosArray;
+@property (strong) NSMutableArray * vMiniGameInfosArray;
 @end
 
 @implementation SCGetAllH5MiniGamesRsp
@@ -30494,13 +29103,13 @@ static CSGetAllH5MiniGames* defaultCSGetAllH5MiniGamesInstance = nil;
 - (BOOL) hasEErrorCode {
   return !!hasEErrorCode_;
 }
-- (void) setHasEErrorCode:(BOOL) _value_ {
-  hasEErrorCode_ = !!_value_;
+- (void) setHasEErrorCode:(BOOL) value_ {
+  hasEErrorCode_ = !!value_;
 }
 @synthesize eErrorCode;
 @synthesize vMiniGameInfosArray;
 @dynamic vMiniGameInfos;
-- (instancetype) init {
+- (id) init {
   if ((self = [super init])) {
     self.eErrorCode = ERROR_CODE_TYPEErrorCodeTypeSuccess;
   }
@@ -30512,13 +29121,13 @@ static SCGetAllH5MiniGamesRsp* defaultSCGetAllH5MiniGamesRspInstance = nil;
     defaultSCGetAllH5MiniGamesRspInstance = [[SCGetAllH5MiniGamesRsp alloc] init];
   }
 }
-+ (instancetype) defaultInstance {
++ (SCGetAllH5MiniGamesRsp*) defaultInstance {
   return defaultSCGetAllH5MiniGamesRspInstance;
 }
-- (instancetype) defaultInstance {
+- (SCGetAllH5MiniGamesRsp*) defaultInstance {
   return defaultSCGetAllH5MiniGamesRspInstance;
 }
-- (NSArray<MiniGameInfo*> *)vMiniGameInfos {
+- (NSArray *)vMiniGameInfos {
   return vMiniGameInfosArray;
 }
 - (MiniGameInfo*)vMiniGameInfosAtIndex:(NSUInteger)index {
@@ -30596,7 +29205,7 @@ static SCGetAllH5MiniGamesRsp* defaultSCGetAllH5MiniGamesRspInstance = nil;
 }
 - (void) writeDescriptionTo:(NSMutableString*) output withIndent:(NSString*) indent {
   if (self.hasEErrorCode) {
-    [output appendFormat:@"%@%@: %@\n", indent, @"eErrorCode", NSStringFromERROR_CODE_TYPE(self.eErrorCode)];
+    [output appendFormat:@"%@%@: %d\n", indent, @"eErrorCode", self.eErrorCode];
   }
   [self.vMiniGameInfosArray enumerateObjectsUsingBlock:^(MiniGameInfo *element, NSUInteger idx, BOOL *stop) {
     [output appendFormat:@"%@%@ {\n", indent, @"vMiniGameInfos"];
@@ -30605,17 +29214,6 @@ static SCGetAllH5MiniGamesRsp* defaultSCGetAllH5MiniGamesRspInstance = nil;
     [output appendFormat:@"%@}\n", indent];
   }];
   [self.unknownFields writeDescriptionTo:output withIndent:indent];
-}
-- (void) storeInDictionary:(NSMutableDictionary *)dictionary {
-  if (self.hasEErrorCode) {
-    [dictionary setObject: @(self.eErrorCode) forKey: @"eErrorCode"];
-  }
-  for (MiniGameInfo* element in self.vMiniGameInfosArray) {
-    NSMutableDictionary *elementDictionary = [NSMutableDictionary dictionary];
-    [element storeInDictionary:elementDictionary];
-    [dictionary setObject:[NSDictionary dictionaryWithDictionary:elementDictionary] forKey:@"vMiniGameInfos"];
-  }
-  [self.unknownFields storeInDictionary:dictionary];
 }
 - (BOOL) isEqual:(id)other {
   if (other == self) {
@@ -30645,26 +29243,26 @@ static SCGetAllH5MiniGamesRsp* defaultSCGetAllH5MiniGamesRspInstance = nil;
 @end
 
 @interface SCGetAllH5MiniGamesRspBuilder()
-@property (strong) SCGetAllH5MiniGamesRsp* resultScgetAllH5MiniGamesRsp;
+@property (strong) SCGetAllH5MiniGamesRsp* result;
 @end
 
 @implementation SCGetAllH5MiniGamesRspBuilder
-@synthesize resultScgetAllH5MiniGamesRsp;
-- (instancetype) init {
+@synthesize result;
+- (id) init {
   if ((self = [super init])) {
-    self.resultScgetAllH5MiniGamesRsp = [[SCGetAllH5MiniGamesRsp alloc] init];
+    self.result = [[SCGetAllH5MiniGamesRsp alloc] init];
   }
   return self;
 }
 - (PBGeneratedMessage*) internalGetResult {
-  return resultScgetAllH5MiniGamesRsp;
+  return result;
 }
 - (SCGetAllH5MiniGamesRspBuilder*) clear {
-  self.resultScgetAllH5MiniGamesRsp = [[SCGetAllH5MiniGamesRsp alloc] init];
+  self.result = [[SCGetAllH5MiniGamesRsp alloc] init];
   return self;
 }
 - (SCGetAllH5MiniGamesRspBuilder*) clone {
-  return [SCGetAllH5MiniGamesRsp builderWithPrototype:resultScgetAllH5MiniGamesRsp];
+  return [SCGetAllH5MiniGamesRsp builderWithPrototype:result];
 }
 - (SCGetAllH5MiniGamesRsp*) defaultInstance {
   return [SCGetAllH5MiniGamesRsp defaultInstance];
@@ -30674,8 +29272,8 @@ static SCGetAllH5MiniGamesRsp* defaultSCGetAllH5MiniGamesRspInstance = nil;
   return [self buildPartial];
 }
 - (SCGetAllH5MiniGamesRsp*) buildPartial {
-  SCGetAllH5MiniGamesRsp* returnMe = resultScgetAllH5MiniGamesRsp;
-  self.resultScgetAllH5MiniGamesRsp = nil;
+  SCGetAllH5MiniGamesRsp* returnMe = result;
+  self.result = nil;
   return returnMe;
 }
 - (SCGetAllH5MiniGamesRspBuilder*) mergeFrom:(SCGetAllH5MiniGamesRsp*) other {
@@ -30686,10 +29284,10 @@ static SCGetAllH5MiniGamesRsp* defaultSCGetAllH5MiniGamesRspInstance = nil;
     [self setEErrorCode:other.eErrorCode];
   }
   if (other.vMiniGameInfosArray.count > 0) {
-    if (resultScgetAllH5MiniGamesRsp.vMiniGameInfosArray == nil) {
-      resultScgetAllH5MiniGamesRsp.vMiniGameInfosArray = [[NSMutableArray alloc] initWithArray:other.vMiniGameInfosArray];
+    if (result.vMiniGameInfosArray == nil) {
+      result.vMiniGameInfosArray = [[NSMutableArray alloc] initWithArray:other.vMiniGameInfosArray];
     } else {
-      [resultScgetAllH5MiniGamesRsp.vMiniGameInfosArray addObjectsFromArray:other.vMiniGameInfosArray];
+      [result.vMiniGameInfosArray addObjectsFromArray:other.vMiniGameInfosArray];
     }
   }
   [self mergeUnknownFields:other.unknownFields];
@@ -30732,40 +29330,40 @@ static SCGetAllH5MiniGamesRsp* defaultSCGetAllH5MiniGamesRspInstance = nil;
   }
 }
 - (BOOL) hasEErrorCode {
-  return resultScgetAllH5MiniGamesRsp.hasEErrorCode;
+  return result.hasEErrorCode;
 }
 - (ERROR_CODE_TYPE) eErrorCode {
-  return resultScgetAllH5MiniGamesRsp.eErrorCode;
+  return result.eErrorCode;
 }
 - (SCGetAllH5MiniGamesRspBuilder*) setEErrorCode:(ERROR_CODE_TYPE) value {
-  resultScgetAllH5MiniGamesRsp.hasEErrorCode = YES;
-  resultScgetAllH5MiniGamesRsp.eErrorCode = value;
+  result.hasEErrorCode = YES;
+  result.eErrorCode = value;
   return self;
 }
 - (SCGetAllH5MiniGamesRspBuilder*) clearEErrorCode {
-  resultScgetAllH5MiniGamesRsp.hasEErrorCode = NO;
-  resultScgetAllH5MiniGamesRsp.eErrorCode = ERROR_CODE_TYPEErrorCodeTypeSuccess;
+  result.hasEErrorCode = NO;
+  result.eErrorCode = ERROR_CODE_TYPEErrorCodeTypeSuccess;
   return self;
 }
-- (NSMutableArray<MiniGameInfo*> *)vMiniGameInfos {
-  return resultScgetAllH5MiniGamesRsp.vMiniGameInfosArray;
+- (NSMutableArray *)vMiniGameInfos {
+  return result.vMiniGameInfosArray;
 }
 - (MiniGameInfo*)vMiniGameInfosAtIndex:(NSUInteger)index {
-  return [resultScgetAllH5MiniGamesRsp vMiniGameInfosAtIndex:index];
+  return [result vMiniGameInfosAtIndex:index];
 }
 - (SCGetAllH5MiniGamesRspBuilder *)addVMiniGameInfos:(MiniGameInfo*)value {
-  if (resultScgetAllH5MiniGamesRsp.vMiniGameInfosArray == nil) {
-    resultScgetAllH5MiniGamesRsp.vMiniGameInfosArray = [[NSMutableArray alloc]init];
+  if (result.vMiniGameInfosArray == nil) {
+    result.vMiniGameInfosArray = [[NSMutableArray alloc]init];
   }
-  [resultScgetAllH5MiniGamesRsp.vMiniGameInfosArray addObject:value];
+  [result.vMiniGameInfosArray addObject:value];
   return self;
 }
-- (SCGetAllH5MiniGamesRspBuilder *)setVMiniGameInfosArray:(NSArray<MiniGameInfo*> *)array {
-  resultScgetAllH5MiniGamesRsp.vMiniGameInfosArray = [[NSMutableArray alloc]initWithArray:array];
+- (SCGetAllH5MiniGamesRspBuilder *)setVMiniGameInfosArray:(NSArray *)array {
+  result.vMiniGameInfosArray = [[NSMutableArray alloc]initWithArray:array];
   return self;
 }
 - (SCGetAllH5MiniGamesRspBuilder *)clearVMiniGameInfos {
-  resultScgetAllH5MiniGamesRsp.vMiniGameInfosArray = nil;
+  result.vMiniGameInfosArray = nil;
   return self;
 }
 @end
@@ -30780,18 +29378,18 @@ static SCGetAllH5MiniGamesRsp* defaultSCGetAllH5MiniGamesRspInstance = nil;
 - (BOOL) hasUuid {
   return !!hasUuid_;
 }
-- (void) setHasUuid:(BOOL) _value_ {
-  hasUuid_ = !!_value_;
+- (void) setHasUuid:(BOOL) value_ {
+  hasUuid_ = !!value_;
 }
 @synthesize uuid;
 - (BOOL) hasIGameCode {
   return !!hasIGameCode_;
 }
-- (void) setHasIGameCode:(BOOL) _value_ {
-  hasIGameCode_ = !!_value_;
+- (void) setHasIGameCode:(BOOL) value_ {
+  hasIGameCode_ = !!value_;
 }
 @synthesize iGameCode;
-- (instancetype) init {
+- (id) init {
   if ((self = [super init])) {
     self.uuid = 0L;
     self.iGameCode = 0;
@@ -30804,10 +29402,10 @@ static CSGetMiniGameToken* defaultCSGetMiniGameTokenInstance = nil;
     defaultCSGetMiniGameTokenInstance = [[CSGetMiniGameToken alloc] init];
   }
 }
-+ (instancetype) defaultInstance {
++ (CSGetMiniGameToken*) defaultInstance {
   return defaultCSGetMiniGameTokenInstance;
 }
-- (instancetype) defaultInstance {
+- (CSGetMiniGameToken*) defaultInstance {
   return defaultCSGetMiniGameTokenInstance;
 }
 - (BOOL) isInitialized {
@@ -30884,15 +29482,6 @@ static CSGetMiniGameToken* defaultCSGetMiniGameTokenInstance = nil;
   }
   [self.unknownFields writeDescriptionTo:output withIndent:indent];
 }
-- (void) storeInDictionary:(NSMutableDictionary *)dictionary {
-  if (self.hasUuid) {
-    [dictionary setObject: [NSNumber numberWithLongLong:self.uuid] forKey: @"uuid"];
-  }
-  if (self.hasIGameCode) {
-    [dictionary setObject: [NSNumber numberWithInteger:self.iGameCode] forKey: @"iGameCode"];
-  }
-  [self.unknownFields storeInDictionary:dictionary];
-}
 - (BOOL) isEqual:(id)other {
   if (other == self) {
     return YES;
@@ -30922,26 +29511,26 @@ static CSGetMiniGameToken* defaultCSGetMiniGameTokenInstance = nil;
 @end
 
 @interface CSGetMiniGameTokenBuilder()
-@property (strong) CSGetMiniGameToken* resultCsgetMiniGameToken;
+@property (strong) CSGetMiniGameToken* result;
 @end
 
 @implementation CSGetMiniGameTokenBuilder
-@synthesize resultCsgetMiniGameToken;
-- (instancetype) init {
+@synthesize result;
+- (id) init {
   if ((self = [super init])) {
-    self.resultCsgetMiniGameToken = [[CSGetMiniGameToken alloc] init];
+    self.result = [[CSGetMiniGameToken alloc] init];
   }
   return self;
 }
 - (PBGeneratedMessage*) internalGetResult {
-  return resultCsgetMiniGameToken;
+  return result;
 }
 - (CSGetMiniGameTokenBuilder*) clear {
-  self.resultCsgetMiniGameToken = [[CSGetMiniGameToken alloc] init];
+  self.result = [[CSGetMiniGameToken alloc] init];
   return self;
 }
 - (CSGetMiniGameTokenBuilder*) clone {
-  return [CSGetMiniGameToken builderWithPrototype:resultCsgetMiniGameToken];
+  return [CSGetMiniGameToken builderWithPrototype:result];
 }
 - (CSGetMiniGameToken*) defaultInstance {
   return [CSGetMiniGameToken defaultInstance];
@@ -30951,8 +29540,8 @@ static CSGetMiniGameToken* defaultCSGetMiniGameTokenInstance = nil;
   return [self buildPartial];
 }
 - (CSGetMiniGameToken*) buildPartial {
-  CSGetMiniGameToken* returnMe = resultCsgetMiniGameToken;
-  self.resultCsgetMiniGameToken = nil;
+  CSGetMiniGameToken* returnMe = result;
+  self.result = nil;
   return returnMe;
 }
 - (CSGetMiniGameTokenBuilder*) mergeFrom:(CSGetMiniGameToken*) other {
@@ -30998,35 +29587,35 @@ static CSGetMiniGameToken* defaultCSGetMiniGameTokenInstance = nil;
   }
 }
 - (BOOL) hasUuid {
-  return resultCsgetMiniGameToken.hasUuid;
+  return result.hasUuid;
 }
 - (SInt64) uuid {
-  return resultCsgetMiniGameToken.uuid;
+  return result.uuid;
 }
 - (CSGetMiniGameTokenBuilder*) setUuid:(SInt64) value {
-  resultCsgetMiniGameToken.hasUuid = YES;
-  resultCsgetMiniGameToken.uuid = value;
+  result.hasUuid = YES;
+  result.uuid = value;
   return self;
 }
 - (CSGetMiniGameTokenBuilder*) clearUuid {
-  resultCsgetMiniGameToken.hasUuid = NO;
-  resultCsgetMiniGameToken.uuid = 0L;
+  result.hasUuid = NO;
+  result.uuid = 0L;
   return self;
 }
 - (BOOL) hasIGameCode {
-  return resultCsgetMiniGameToken.hasIGameCode;
+  return result.hasIGameCode;
 }
 - (SInt32) iGameCode {
-  return resultCsgetMiniGameToken.iGameCode;
+  return result.iGameCode;
 }
 - (CSGetMiniGameTokenBuilder*) setIGameCode:(SInt32) value {
-  resultCsgetMiniGameToken.hasIGameCode = YES;
-  resultCsgetMiniGameToken.iGameCode = value;
+  result.hasIGameCode = YES;
+  result.iGameCode = value;
   return self;
 }
 - (CSGetMiniGameTokenBuilder*) clearIGameCode {
-  resultCsgetMiniGameToken.hasIGameCode = NO;
-  resultCsgetMiniGameToken.iGameCode = 0;
+  result.hasIGameCode = NO;
+  result.iGameCode = 0;
   return self;
 }
 @end
@@ -31042,25 +29631,25 @@ static CSGetMiniGameToken* defaultCSGetMiniGameTokenInstance = nil;
 - (BOOL) hasEErrorCode {
   return !!hasEErrorCode_;
 }
-- (void) setHasEErrorCode:(BOOL) _value_ {
-  hasEErrorCode_ = !!_value_;
+- (void) setHasEErrorCode:(BOOL) value_ {
+  hasEErrorCode_ = !!value_;
 }
 @synthesize eErrorCode;
 - (BOOL) hasSUserAuthenticationToken {
   return !!hasSUserAuthenticationToken_;
 }
-- (void) setHasSUserAuthenticationToken:(BOOL) _value_ {
-  hasSUserAuthenticationToken_ = !!_value_;
+- (void) setHasSUserAuthenticationToken:(BOOL) value_ {
+  hasSUserAuthenticationToken_ = !!value_;
 }
 @synthesize sUserAuthenticationToken;
 - (BOOL) hasIGameCode {
   return !!hasIGameCode_;
 }
-- (void) setHasIGameCode:(BOOL) _value_ {
-  hasIGameCode_ = !!_value_;
+- (void) setHasIGameCode:(BOOL) value_ {
+  hasIGameCode_ = !!value_;
 }
 @synthesize iGameCode;
-- (instancetype) init {
+- (id) init {
   if ((self = [super init])) {
     self.eErrorCode = ERROR_CODE_TYPEErrorCodeTypeSuccess;
     self.sUserAuthenticationToken = @"";
@@ -31074,10 +29663,10 @@ static SCGetMiniGameTokenRsp* defaultSCGetMiniGameTokenRspInstance = nil;
     defaultSCGetMiniGameTokenRspInstance = [[SCGetMiniGameTokenRsp alloc] init];
   }
 }
-+ (instancetype) defaultInstance {
++ (SCGetMiniGameTokenRsp*) defaultInstance {
   return defaultSCGetMiniGameTokenRspInstance;
 }
-- (instancetype) defaultInstance {
+- (SCGetMiniGameTokenRsp*) defaultInstance {
   return defaultSCGetMiniGameTokenRspInstance;
 }
 - (BOOL) isInitialized {
@@ -31150,7 +29739,7 @@ static SCGetMiniGameTokenRsp* defaultSCGetMiniGameTokenRspInstance = nil;
 }
 - (void) writeDescriptionTo:(NSMutableString*) output withIndent:(NSString*) indent {
   if (self.hasEErrorCode) {
-    [output appendFormat:@"%@%@: %@\n", indent, @"eErrorCode", NSStringFromERROR_CODE_TYPE(self.eErrorCode)];
+    [output appendFormat:@"%@%@: %d\n", indent, @"eErrorCode", self.eErrorCode];
   }
   if (self.hasSUserAuthenticationToken) {
     [output appendFormat:@"%@%@: %@\n", indent, @"sUserAuthenticationToken", self.sUserAuthenticationToken];
@@ -31159,18 +29748,6 @@ static SCGetMiniGameTokenRsp* defaultSCGetMiniGameTokenRspInstance = nil;
     [output appendFormat:@"%@%@: %@\n", indent, @"iGameCode", [NSNumber numberWithInteger:self.iGameCode]];
   }
   [self.unknownFields writeDescriptionTo:output withIndent:indent];
-}
-- (void) storeInDictionary:(NSMutableDictionary *)dictionary {
-  if (self.hasEErrorCode) {
-    [dictionary setObject: @(self.eErrorCode) forKey: @"eErrorCode"];
-  }
-  if (self.hasSUserAuthenticationToken) {
-    [dictionary setObject: self.sUserAuthenticationToken forKey: @"sUserAuthenticationToken"];
-  }
-  if (self.hasIGameCode) {
-    [dictionary setObject: [NSNumber numberWithInteger:self.iGameCode] forKey: @"iGameCode"];
-  }
-  [self.unknownFields storeInDictionary:dictionary];
 }
 - (BOOL) isEqual:(id)other {
   if (other == self) {
@@ -31206,26 +29783,26 @@ static SCGetMiniGameTokenRsp* defaultSCGetMiniGameTokenRspInstance = nil;
 @end
 
 @interface SCGetMiniGameTokenRspBuilder()
-@property (strong) SCGetMiniGameTokenRsp* resultScgetMiniGameTokenRsp;
+@property (strong) SCGetMiniGameTokenRsp* result;
 @end
 
 @implementation SCGetMiniGameTokenRspBuilder
-@synthesize resultScgetMiniGameTokenRsp;
-- (instancetype) init {
+@synthesize result;
+- (id) init {
   if ((self = [super init])) {
-    self.resultScgetMiniGameTokenRsp = [[SCGetMiniGameTokenRsp alloc] init];
+    self.result = [[SCGetMiniGameTokenRsp alloc] init];
   }
   return self;
 }
 - (PBGeneratedMessage*) internalGetResult {
-  return resultScgetMiniGameTokenRsp;
+  return result;
 }
 - (SCGetMiniGameTokenRspBuilder*) clear {
-  self.resultScgetMiniGameTokenRsp = [[SCGetMiniGameTokenRsp alloc] init];
+  self.result = [[SCGetMiniGameTokenRsp alloc] init];
   return self;
 }
 - (SCGetMiniGameTokenRspBuilder*) clone {
-  return [SCGetMiniGameTokenRsp builderWithPrototype:resultScgetMiniGameTokenRsp];
+  return [SCGetMiniGameTokenRsp builderWithPrototype:result];
 }
 - (SCGetMiniGameTokenRsp*) defaultInstance {
   return [SCGetMiniGameTokenRsp defaultInstance];
@@ -31235,8 +29812,8 @@ static SCGetMiniGameTokenRsp* defaultSCGetMiniGameTokenRspInstance = nil;
   return [self buildPartial];
 }
 - (SCGetMiniGameTokenRsp*) buildPartial {
-  SCGetMiniGameTokenRsp* returnMe = resultScgetMiniGameTokenRsp;
-  self.resultScgetMiniGameTokenRsp = nil;
+  SCGetMiniGameTokenRsp* returnMe = result;
+  self.result = nil;
   return returnMe;
 }
 - (SCGetMiniGameTokenRspBuilder*) mergeFrom:(SCGetMiniGameTokenRsp*) other {
@@ -31294,51 +29871,51 @@ static SCGetMiniGameTokenRsp* defaultSCGetMiniGameTokenRspInstance = nil;
   }
 }
 - (BOOL) hasEErrorCode {
-  return resultScgetMiniGameTokenRsp.hasEErrorCode;
+  return result.hasEErrorCode;
 }
 - (ERROR_CODE_TYPE) eErrorCode {
-  return resultScgetMiniGameTokenRsp.eErrorCode;
+  return result.eErrorCode;
 }
 - (SCGetMiniGameTokenRspBuilder*) setEErrorCode:(ERROR_CODE_TYPE) value {
-  resultScgetMiniGameTokenRsp.hasEErrorCode = YES;
-  resultScgetMiniGameTokenRsp.eErrorCode = value;
+  result.hasEErrorCode = YES;
+  result.eErrorCode = value;
   return self;
 }
 - (SCGetMiniGameTokenRspBuilder*) clearEErrorCode {
-  resultScgetMiniGameTokenRsp.hasEErrorCode = NO;
-  resultScgetMiniGameTokenRsp.eErrorCode = ERROR_CODE_TYPEErrorCodeTypeSuccess;
+  result.hasEErrorCode = NO;
+  result.eErrorCode = ERROR_CODE_TYPEErrorCodeTypeSuccess;
   return self;
 }
 - (BOOL) hasSUserAuthenticationToken {
-  return resultScgetMiniGameTokenRsp.hasSUserAuthenticationToken;
+  return result.hasSUserAuthenticationToken;
 }
 - (NSString*) sUserAuthenticationToken {
-  return resultScgetMiniGameTokenRsp.sUserAuthenticationToken;
+  return result.sUserAuthenticationToken;
 }
 - (SCGetMiniGameTokenRspBuilder*) setSUserAuthenticationToken:(NSString*) value {
-  resultScgetMiniGameTokenRsp.hasSUserAuthenticationToken = YES;
-  resultScgetMiniGameTokenRsp.sUserAuthenticationToken = value;
+  result.hasSUserAuthenticationToken = YES;
+  result.sUserAuthenticationToken = value;
   return self;
 }
 - (SCGetMiniGameTokenRspBuilder*) clearSUserAuthenticationToken {
-  resultScgetMiniGameTokenRsp.hasSUserAuthenticationToken = NO;
-  resultScgetMiniGameTokenRsp.sUserAuthenticationToken = @"";
+  result.hasSUserAuthenticationToken = NO;
+  result.sUserAuthenticationToken = @"";
   return self;
 }
 - (BOOL) hasIGameCode {
-  return resultScgetMiniGameTokenRsp.hasIGameCode;
+  return result.hasIGameCode;
 }
 - (SInt32) iGameCode {
-  return resultScgetMiniGameTokenRsp.iGameCode;
+  return result.iGameCode;
 }
 - (SCGetMiniGameTokenRspBuilder*) setIGameCode:(SInt32) value {
-  resultScgetMiniGameTokenRsp.hasIGameCode = YES;
-  resultScgetMiniGameTokenRsp.iGameCode = value;
+  result.hasIGameCode = YES;
+  result.iGameCode = value;
   return self;
 }
 - (SCGetMiniGameTokenRspBuilder*) clearIGameCode {
-  resultScgetMiniGameTokenRsp.hasIGameCode = NO;
-  resultScgetMiniGameTokenRsp.iGameCode = 0;
+  result.hasIGameCode = NO;
+  result.iGameCode = 0;
   return self;
 }
 @end
@@ -31355,32 +29932,32 @@ static SCGetMiniGameTokenRsp* defaultSCGetMiniGameTokenRspInstance = nil;
 - (BOOL) hasUuid {
   return !!hasUuid_;
 }
-- (void) setHasUuid:(BOOL) _value_ {
-  hasUuid_ = !!_value_;
+- (void) setHasUuid:(BOOL) value_ {
+  hasUuid_ = !!value_;
 }
 @synthesize uuid;
 - (BOOL) hasIOffset {
   return !!hasIOffset_;
 }
-- (void) setHasIOffset:(BOOL) _value_ {
-  hasIOffset_ = !!_value_;
+- (void) setHasIOffset:(BOOL) value_ {
+  hasIOffset_ = !!value_;
 }
 @synthesize iOffset;
 - (BOOL) hasINum {
   return !!hasINum_;
 }
-- (void) setHasINum:(BOOL) _value_ {
-  hasINum_ = !!_value_;
+- (void) setHasINum:(BOOL) value_ {
+  hasINum_ = !!value_;
 }
 @synthesize iNum;
 - (BOOL) hasKeyword {
   return !!hasKeyword_;
 }
-- (void) setHasKeyword:(BOOL) _value_ {
-  hasKeyword_ = !!_value_;
+- (void) setHasKeyword:(BOOL) value_ {
+  hasKeyword_ = !!value_;
 }
 @synthesize keyword;
-- (instancetype) init {
+- (id) init {
   if ((self = [super init])) {
     self.uuid = 0L;
     self.iOffset = 0;
@@ -31395,10 +29972,10 @@ static CSGetMarkList* defaultCSGetMarkListInstance = nil;
     defaultCSGetMarkListInstance = [[CSGetMarkList alloc] init];
   }
 }
-+ (instancetype) defaultInstance {
++ (CSGetMarkList*) defaultInstance {
   return defaultCSGetMarkListInstance;
 }
-- (instancetype) defaultInstance {
+- (CSGetMarkList*) defaultInstance {
   return defaultCSGetMarkListInstance;
 }
 - (BOOL) isInitialized {
@@ -31496,21 +30073,6 @@ static CSGetMarkList* defaultCSGetMarkListInstance = nil;
   }
   [self.unknownFields writeDescriptionTo:output withIndent:indent];
 }
-- (void) storeInDictionary:(NSMutableDictionary *)dictionary {
-  if (self.hasUuid) {
-    [dictionary setObject: [NSNumber numberWithLongLong:self.uuid] forKey: @"uuid"];
-  }
-  if (self.hasIOffset) {
-    [dictionary setObject: [NSNumber numberWithInteger:self.iOffset] forKey: @"iOffset"];
-  }
-  if (self.hasINum) {
-    [dictionary setObject: [NSNumber numberWithInteger:self.iNum] forKey: @"iNum"];
-  }
-  if (self.hasKeyword) {
-    [dictionary setObject: self.keyword forKey: @"keyword"];
-  }
-  [self.unknownFields storeInDictionary:dictionary];
-}
 - (BOOL) isEqual:(id)other {
   if (other == self) {
     return YES;
@@ -31550,26 +30112,26 @@ static CSGetMarkList* defaultCSGetMarkListInstance = nil;
 @end
 
 @interface CSGetMarkListBuilder()
-@property (strong) CSGetMarkList* resultCsgetMarkList;
+@property (strong) CSGetMarkList* result;
 @end
 
 @implementation CSGetMarkListBuilder
-@synthesize resultCsgetMarkList;
-- (instancetype) init {
+@synthesize result;
+- (id) init {
   if ((self = [super init])) {
-    self.resultCsgetMarkList = [[CSGetMarkList alloc] init];
+    self.result = [[CSGetMarkList alloc] init];
   }
   return self;
 }
 - (PBGeneratedMessage*) internalGetResult {
-  return resultCsgetMarkList;
+  return result;
 }
 - (CSGetMarkListBuilder*) clear {
-  self.resultCsgetMarkList = [[CSGetMarkList alloc] init];
+  self.result = [[CSGetMarkList alloc] init];
   return self;
 }
 - (CSGetMarkListBuilder*) clone {
-  return [CSGetMarkList builderWithPrototype:resultCsgetMarkList];
+  return [CSGetMarkList builderWithPrototype:result];
 }
 - (CSGetMarkList*) defaultInstance {
   return [CSGetMarkList defaultInstance];
@@ -31579,8 +30141,8 @@ static CSGetMarkList* defaultCSGetMarkListInstance = nil;
   return [self buildPartial];
 }
 - (CSGetMarkList*) buildPartial {
-  CSGetMarkList* returnMe = resultCsgetMarkList;
-  self.resultCsgetMarkList = nil;
+  CSGetMarkList* returnMe = result;
+  self.result = nil;
   return returnMe;
 }
 - (CSGetMarkListBuilder*) mergeFrom:(CSGetMarkList*) other {
@@ -31640,74 +30202,74 @@ static CSGetMarkList* defaultCSGetMarkListInstance = nil;
   }
 }
 - (BOOL) hasUuid {
-  return resultCsgetMarkList.hasUuid;
+  return result.hasUuid;
 }
 - (SInt64) uuid {
-  return resultCsgetMarkList.uuid;
+  return result.uuid;
 }
 - (CSGetMarkListBuilder*) setUuid:(SInt64) value {
-  resultCsgetMarkList.hasUuid = YES;
-  resultCsgetMarkList.uuid = value;
+  result.hasUuid = YES;
+  result.uuid = value;
   return self;
 }
 - (CSGetMarkListBuilder*) clearUuid {
-  resultCsgetMarkList.hasUuid = NO;
-  resultCsgetMarkList.uuid = 0L;
+  result.hasUuid = NO;
+  result.uuid = 0L;
   return self;
 }
 - (BOOL) hasIOffset {
-  return resultCsgetMarkList.hasIOffset;
+  return result.hasIOffset;
 }
 - (SInt32) iOffset {
-  return resultCsgetMarkList.iOffset;
+  return result.iOffset;
 }
 - (CSGetMarkListBuilder*) setIOffset:(SInt32) value {
-  resultCsgetMarkList.hasIOffset = YES;
-  resultCsgetMarkList.iOffset = value;
+  result.hasIOffset = YES;
+  result.iOffset = value;
   return self;
 }
 - (CSGetMarkListBuilder*) clearIOffset {
-  resultCsgetMarkList.hasIOffset = NO;
-  resultCsgetMarkList.iOffset = 0;
+  result.hasIOffset = NO;
+  result.iOffset = 0;
   return self;
 }
 - (BOOL) hasINum {
-  return resultCsgetMarkList.hasINum;
+  return result.hasINum;
 }
 - (SInt32) iNum {
-  return resultCsgetMarkList.iNum;
+  return result.iNum;
 }
 - (CSGetMarkListBuilder*) setINum:(SInt32) value {
-  resultCsgetMarkList.hasINum = YES;
-  resultCsgetMarkList.iNum = value;
+  result.hasINum = YES;
+  result.iNum = value;
   return self;
 }
 - (CSGetMarkListBuilder*) clearINum {
-  resultCsgetMarkList.hasINum = NO;
-  resultCsgetMarkList.iNum = 0;
+  result.hasINum = NO;
+  result.iNum = 0;
   return self;
 }
 - (BOOL) hasKeyword {
-  return resultCsgetMarkList.hasKeyword;
+  return result.hasKeyword;
 }
 - (NSString*) keyword {
-  return resultCsgetMarkList.keyword;
+  return result.keyword;
 }
 - (CSGetMarkListBuilder*) setKeyword:(NSString*) value {
-  resultCsgetMarkList.hasKeyword = YES;
-  resultCsgetMarkList.keyword = value;
+  result.hasKeyword = YES;
+  result.keyword = value;
   return self;
 }
 - (CSGetMarkListBuilder*) clearKeyword {
-  resultCsgetMarkList.hasKeyword = NO;
-  resultCsgetMarkList.keyword = @"";
+  result.hasKeyword = NO;
+  result.keyword = @"";
   return self;
 }
 @end
 
 @interface SCGetMarkListRsp ()
 @property ERROR_CODE_TYPE iErrCode;
-@property (strong) NSMutableArray<MarkUserInfo*> * vMarkUserInfoArray;
+@property (strong) NSMutableArray * vMarkUserInfoArray;
 @property SInt32 iMarkCount;
 @property SInt32 iOffset;
 @property SInt32 iMarkTotalCount;
@@ -31718,8 +30280,8 @@ static CSGetMarkList* defaultCSGetMarkListInstance = nil;
 - (BOOL) hasIErrCode {
   return !!hasIErrCode_;
 }
-- (void) setHasIErrCode:(BOOL) _value_ {
-  hasIErrCode_ = !!_value_;
+- (void) setHasIErrCode:(BOOL) value_ {
+  hasIErrCode_ = !!value_;
 }
 @synthesize iErrCode;
 @synthesize vMarkUserInfoArray;
@@ -31727,25 +30289,25 @@ static CSGetMarkList* defaultCSGetMarkListInstance = nil;
 - (BOOL) hasIMarkCount {
   return !!hasIMarkCount_;
 }
-- (void) setHasIMarkCount:(BOOL) _value_ {
-  hasIMarkCount_ = !!_value_;
+- (void) setHasIMarkCount:(BOOL) value_ {
+  hasIMarkCount_ = !!value_;
 }
 @synthesize iMarkCount;
 - (BOOL) hasIOffset {
   return !!hasIOffset_;
 }
-- (void) setHasIOffset:(BOOL) _value_ {
-  hasIOffset_ = !!_value_;
+- (void) setHasIOffset:(BOOL) value_ {
+  hasIOffset_ = !!value_;
 }
 @synthesize iOffset;
 - (BOOL) hasIMarkTotalCount {
   return !!hasIMarkTotalCount_;
 }
-- (void) setHasIMarkTotalCount:(BOOL) _value_ {
-  hasIMarkTotalCount_ = !!_value_;
+- (void) setHasIMarkTotalCount:(BOOL) value_ {
+  hasIMarkTotalCount_ = !!value_;
 }
 @synthesize iMarkTotalCount;
-- (instancetype) init {
+- (id) init {
   if ((self = [super init])) {
     self.iErrCode = ERROR_CODE_TYPEErrorCodeTypeSuccess;
     self.iMarkCount = 0;
@@ -31760,13 +30322,13 @@ static SCGetMarkListRsp* defaultSCGetMarkListRspInstance = nil;
     defaultSCGetMarkListRspInstance = [[SCGetMarkListRsp alloc] init];
   }
 }
-+ (instancetype) defaultInstance {
++ (SCGetMarkListRsp*) defaultInstance {
   return defaultSCGetMarkListRspInstance;
 }
-- (instancetype) defaultInstance {
+- (SCGetMarkListRsp*) defaultInstance {
   return defaultSCGetMarkListRspInstance;
 }
-- (NSArray<MarkUserInfo*> *)vMarkUserInfo {
+- (NSArray *)vMarkUserInfo {
   return vMarkUserInfoArray;
 }
 - (MarkUserInfo*)vMarkUserInfoAtIndex:(NSUInteger)index {
@@ -31862,7 +30424,7 @@ static SCGetMarkListRsp* defaultSCGetMarkListRspInstance = nil;
 }
 - (void) writeDescriptionTo:(NSMutableString*) output withIndent:(NSString*) indent {
   if (self.hasIErrCode) {
-    [output appendFormat:@"%@%@: %@\n", indent, @"iErrCode", NSStringFromERROR_CODE_TYPE(self.iErrCode)];
+    [output appendFormat:@"%@%@: %d\n", indent, @"iErrCode", self.iErrCode];
   }
   [self.vMarkUserInfoArray enumerateObjectsUsingBlock:^(MarkUserInfo *element, NSUInteger idx, BOOL *stop) {
     [output appendFormat:@"%@%@ {\n", indent, @"vMarkUserInfo"];
@@ -31880,26 +30442,6 @@ static SCGetMarkListRsp* defaultSCGetMarkListRspInstance = nil;
     [output appendFormat:@"%@%@: %@\n", indent, @"iMarkTotalCount", [NSNumber numberWithInteger:self.iMarkTotalCount]];
   }
   [self.unknownFields writeDescriptionTo:output withIndent:indent];
-}
-- (void) storeInDictionary:(NSMutableDictionary *)dictionary {
-  if (self.hasIErrCode) {
-    [dictionary setObject: @(self.iErrCode) forKey: @"iErrCode"];
-  }
-  for (MarkUserInfo* element in self.vMarkUserInfoArray) {
-    NSMutableDictionary *elementDictionary = [NSMutableDictionary dictionary];
-    [element storeInDictionary:elementDictionary];
-    [dictionary setObject:[NSDictionary dictionaryWithDictionary:elementDictionary] forKey:@"vMarkUserInfo"];
-  }
-  if (self.hasIMarkCount) {
-    [dictionary setObject: [NSNumber numberWithInteger:self.iMarkCount] forKey: @"iMarkCount"];
-  }
-  if (self.hasIOffset) {
-    [dictionary setObject: [NSNumber numberWithInteger:self.iOffset] forKey: @"iOffset"];
-  }
-  if (self.hasIMarkTotalCount) {
-    [dictionary setObject: [NSNumber numberWithInteger:self.iMarkTotalCount] forKey: @"iMarkTotalCount"];
-  }
-  [self.unknownFields storeInDictionary:dictionary];
 }
 - (BOOL) isEqual:(id)other {
   if (other == self) {
@@ -31944,26 +30486,26 @@ static SCGetMarkListRsp* defaultSCGetMarkListRspInstance = nil;
 @end
 
 @interface SCGetMarkListRspBuilder()
-@property (strong) SCGetMarkListRsp* resultScgetMarkListRsp;
+@property (strong) SCGetMarkListRsp* result;
 @end
 
 @implementation SCGetMarkListRspBuilder
-@synthesize resultScgetMarkListRsp;
-- (instancetype) init {
+@synthesize result;
+- (id) init {
   if ((self = [super init])) {
-    self.resultScgetMarkListRsp = [[SCGetMarkListRsp alloc] init];
+    self.result = [[SCGetMarkListRsp alloc] init];
   }
   return self;
 }
 - (PBGeneratedMessage*) internalGetResult {
-  return resultScgetMarkListRsp;
+  return result;
 }
 - (SCGetMarkListRspBuilder*) clear {
-  self.resultScgetMarkListRsp = [[SCGetMarkListRsp alloc] init];
+  self.result = [[SCGetMarkListRsp alloc] init];
   return self;
 }
 - (SCGetMarkListRspBuilder*) clone {
-  return [SCGetMarkListRsp builderWithPrototype:resultScgetMarkListRsp];
+  return [SCGetMarkListRsp builderWithPrototype:result];
 }
 - (SCGetMarkListRsp*) defaultInstance {
   return [SCGetMarkListRsp defaultInstance];
@@ -31973,8 +30515,8 @@ static SCGetMarkListRsp* defaultSCGetMarkListRspInstance = nil;
   return [self buildPartial];
 }
 - (SCGetMarkListRsp*) buildPartial {
-  SCGetMarkListRsp* returnMe = resultScgetMarkListRsp;
-  self.resultScgetMarkListRsp = nil;
+  SCGetMarkListRsp* returnMe = result;
+  self.result = nil;
   return returnMe;
 }
 - (SCGetMarkListRspBuilder*) mergeFrom:(SCGetMarkListRsp*) other {
@@ -31985,10 +30527,10 @@ static SCGetMarkListRsp* defaultSCGetMarkListRspInstance = nil;
     [self setIErrCode:other.iErrCode];
   }
   if (other.vMarkUserInfoArray.count > 0) {
-    if (resultScgetMarkListRsp.vMarkUserInfoArray == nil) {
-      resultScgetMarkListRsp.vMarkUserInfoArray = [[NSMutableArray alloc] initWithArray:other.vMarkUserInfoArray];
+    if (result.vMarkUserInfoArray == nil) {
+      result.vMarkUserInfoArray = [[NSMutableArray alloc] initWithArray:other.vMarkUserInfoArray];
     } else {
-      [resultScgetMarkListRsp.vMarkUserInfoArray addObjectsFromArray:other.vMarkUserInfoArray];
+      [result.vMarkUserInfoArray addObjectsFromArray:other.vMarkUserInfoArray];
     }
   }
   if (other.hasIMarkCount) {
@@ -32052,88 +30594,88 @@ static SCGetMarkListRsp* defaultSCGetMarkListRspInstance = nil;
   }
 }
 - (BOOL) hasIErrCode {
-  return resultScgetMarkListRsp.hasIErrCode;
+  return result.hasIErrCode;
 }
 - (ERROR_CODE_TYPE) iErrCode {
-  return resultScgetMarkListRsp.iErrCode;
+  return result.iErrCode;
 }
 - (SCGetMarkListRspBuilder*) setIErrCode:(ERROR_CODE_TYPE) value {
-  resultScgetMarkListRsp.hasIErrCode = YES;
-  resultScgetMarkListRsp.iErrCode = value;
+  result.hasIErrCode = YES;
+  result.iErrCode = value;
   return self;
 }
 - (SCGetMarkListRspBuilder*) clearIErrCode {
-  resultScgetMarkListRsp.hasIErrCode = NO;
-  resultScgetMarkListRsp.iErrCode = ERROR_CODE_TYPEErrorCodeTypeSuccess;
+  result.hasIErrCode = NO;
+  result.iErrCode = ERROR_CODE_TYPEErrorCodeTypeSuccess;
   return self;
 }
-- (NSMutableArray<MarkUserInfo*> *)vMarkUserInfo {
-  return resultScgetMarkListRsp.vMarkUserInfoArray;
+- (NSMutableArray *)vMarkUserInfo {
+  return result.vMarkUserInfoArray;
 }
 - (MarkUserInfo*)vMarkUserInfoAtIndex:(NSUInteger)index {
-  return [resultScgetMarkListRsp vMarkUserInfoAtIndex:index];
+  return [result vMarkUserInfoAtIndex:index];
 }
 - (SCGetMarkListRspBuilder *)addVMarkUserInfo:(MarkUserInfo*)value {
-  if (resultScgetMarkListRsp.vMarkUserInfoArray == nil) {
-    resultScgetMarkListRsp.vMarkUserInfoArray = [[NSMutableArray alloc]init];
+  if (result.vMarkUserInfoArray == nil) {
+    result.vMarkUserInfoArray = [[NSMutableArray alloc]init];
   }
-  [resultScgetMarkListRsp.vMarkUserInfoArray addObject:value];
+  [result.vMarkUserInfoArray addObject:value];
   return self;
 }
-- (SCGetMarkListRspBuilder *)setVMarkUserInfoArray:(NSArray<MarkUserInfo*> *)array {
-  resultScgetMarkListRsp.vMarkUserInfoArray = [[NSMutableArray alloc]initWithArray:array];
+- (SCGetMarkListRspBuilder *)setVMarkUserInfoArray:(NSArray *)array {
+  result.vMarkUserInfoArray = [[NSMutableArray alloc]initWithArray:array];
   return self;
 }
 - (SCGetMarkListRspBuilder *)clearVMarkUserInfo {
-  resultScgetMarkListRsp.vMarkUserInfoArray = nil;
+  result.vMarkUserInfoArray = nil;
   return self;
 }
 - (BOOL) hasIMarkCount {
-  return resultScgetMarkListRsp.hasIMarkCount;
+  return result.hasIMarkCount;
 }
 - (SInt32) iMarkCount {
-  return resultScgetMarkListRsp.iMarkCount;
+  return result.iMarkCount;
 }
 - (SCGetMarkListRspBuilder*) setIMarkCount:(SInt32) value {
-  resultScgetMarkListRsp.hasIMarkCount = YES;
-  resultScgetMarkListRsp.iMarkCount = value;
+  result.hasIMarkCount = YES;
+  result.iMarkCount = value;
   return self;
 }
 - (SCGetMarkListRspBuilder*) clearIMarkCount {
-  resultScgetMarkListRsp.hasIMarkCount = NO;
-  resultScgetMarkListRsp.iMarkCount = 0;
+  result.hasIMarkCount = NO;
+  result.iMarkCount = 0;
   return self;
 }
 - (BOOL) hasIOffset {
-  return resultScgetMarkListRsp.hasIOffset;
+  return result.hasIOffset;
 }
 - (SInt32) iOffset {
-  return resultScgetMarkListRsp.iOffset;
+  return result.iOffset;
 }
 - (SCGetMarkListRspBuilder*) setIOffset:(SInt32) value {
-  resultScgetMarkListRsp.hasIOffset = YES;
-  resultScgetMarkListRsp.iOffset = value;
+  result.hasIOffset = YES;
+  result.iOffset = value;
   return self;
 }
 - (SCGetMarkListRspBuilder*) clearIOffset {
-  resultScgetMarkListRsp.hasIOffset = NO;
-  resultScgetMarkListRsp.iOffset = 0;
+  result.hasIOffset = NO;
+  result.iOffset = 0;
   return self;
 }
 - (BOOL) hasIMarkTotalCount {
-  return resultScgetMarkListRsp.hasIMarkTotalCount;
+  return result.hasIMarkTotalCount;
 }
 - (SInt32) iMarkTotalCount {
-  return resultScgetMarkListRsp.iMarkTotalCount;
+  return result.iMarkTotalCount;
 }
 - (SCGetMarkListRspBuilder*) setIMarkTotalCount:(SInt32) value {
-  resultScgetMarkListRsp.hasIMarkTotalCount = YES;
-  resultScgetMarkListRsp.iMarkTotalCount = value;
+  result.hasIMarkTotalCount = YES;
+  result.iMarkTotalCount = value;
   return self;
 }
 - (SCGetMarkListRspBuilder*) clearIMarkTotalCount {
-  resultScgetMarkListRsp.hasIMarkTotalCount = NO;
-  resultScgetMarkListRsp.iMarkTotalCount = 0;
+  result.hasIMarkTotalCount = NO;
+  result.iMarkTotalCount = 0;
   return self;
 }
 @end
@@ -32153,53 +30695,53 @@ static SCGetMarkListRsp* defaultSCGetMarkListRspInstance = nil;
 - (BOOL) hasUuid {
   return !!hasUuid_;
 }
-- (void) setHasUuid:(BOOL) _value_ {
-  hasUuid_ = !!_value_;
+- (void) setHasUuid:(BOOL) value_ {
+  hasUuid_ = !!value_;
 }
 @synthesize uuid;
 - (BOOL) hasStrNick {
   return !!hasStrNick_;
 }
-- (void) setHasStrNick:(BOOL) _value_ {
-  hasStrNick_ = !!_value_;
+- (void) setHasStrNick:(BOOL) value_ {
+  hasStrNick_ = !!value_;
 }
 @synthesize strNick;
 - (BOOL) hasSShowid {
   return !!hasSShowid_;
 }
-- (void) setHasSShowid:(BOOL) _value_ {
-  hasSShowid_ = !!_value_;
+- (void) setHasSShowid:(BOOL) value_ {
+  hasSShowid_ = !!value_;
 }
 @synthesize sShowid;
 - (BOOL) hasSRemarkContent {
   return !!hasSRemarkContent_;
 }
-- (void) setHasSRemarkContent:(BOOL) _value_ {
-  hasSRemarkContent_ = !!_value_;
+- (void) setHasSRemarkContent:(BOOL) value_ {
+  hasSRemarkContent_ = !!value_;
 }
 @synthesize sRemarkContent;
 - (BOOL) hasSAlias {
   return !!hasSAlias_;
 }
-- (void) setHasSAlias:(BOOL) _value_ {
-  hasSAlias_ = !!_value_;
+- (void) setHasSAlias:(BOOL) value_ {
+  hasSAlias_ = !!value_;
 }
 @synthesize sAlias;
 - (BOOL) hasStrSmallCover {
   return !!hasStrSmallCover_;
 }
-- (void) setHasStrSmallCover:(BOOL) _value_ {
-  hasStrSmallCover_ = !!_value_;
+- (void) setHasStrSmallCover:(BOOL) value_ {
+  hasStrSmallCover_ = !!value_;
 }
 @synthesize strSmallCover;
 - (BOOL) hasIGender {
   return !!hasIGender_;
 }
-- (void) setHasIGender:(BOOL) _value_ {
-  hasIGender_ = !!_value_;
+- (void) setHasIGender:(BOOL) value_ {
+  hasIGender_ = !!value_;
 }
 @synthesize iGender;
-- (instancetype) init {
+- (id) init {
   if ((self = [super init])) {
     self.uuid = 0L;
     self.strNick = @"";
@@ -32217,10 +30759,10 @@ static MarkUserInfo* defaultMarkUserInfoInstance = nil;
     defaultMarkUserInfoInstance = [[MarkUserInfo alloc] init];
   }
 }
-+ (instancetype) defaultInstance {
++ (MarkUserInfo*) defaultInstance {
   return defaultMarkUserInfoInstance;
 }
-- (instancetype) defaultInstance {
+- (MarkUserInfo*) defaultInstance {
   return defaultMarkUserInfoInstance;
 }
 - (BOOL) isInitialized {
@@ -32339,30 +30881,6 @@ static MarkUserInfo* defaultMarkUserInfoInstance = nil;
   }
   [self.unknownFields writeDescriptionTo:output withIndent:indent];
 }
-- (void) storeInDictionary:(NSMutableDictionary *)dictionary {
-  if (self.hasUuid) {
-    [dictionary setObject: [NSNumber numberWithLongLong:self.uuid] forKey: @"uuid"];
-  }
-  if (self.hasStrNick) {
-    [dictionary setObject: self.strNick forKey: @"strNick"];
-  }
-  if (self.hasSShowid) {
-    [dictionary setObject: self.sShowid forKey: @"sShowid"];
-  }
-  if (self.hasSRemarkContent) {
-    [dictionary setObject: self.sRemarkContent forKey: @"sRemarkContent"];
-  }
-  if (self.hasSAlias) {
-    [dictionary setObject: self.sAlias forKey: @"sAlias"];
-  }
-  if (self.hasStrSmallCover) {
-    [dictionary setObject: self.strSmallCover forKey: @"strSmallCover"];
-  }
-  if (self.hasIGender) {
-    [dictionary setObject: [NSNumber numberWithInteger:self.iGender] forKey: @"iGender"];
-  }
-  [self.unknownFields storeInDictionary:dictionary];
-}
 - (BOOL) isEqual:(id)other {
   if (other == self) {
     return YES;
@@ -32417,26 +30935,26 @@ static MarkUserInfo* defaultMarkUserInfoInstance = nil;
 @end
 
 @interface MarkUserInfoBuilder()
-@property (strong) MarkUserInfo* resultMarkUserInfo;
+@property (strong) MarkUserInfo* result;
 @end
 
 @implementation MarkUserInfoBuilder
-@synthesize resultMarkUserInfo;
-- (instancetype) init {
+@synthesize result;
+- (id) init {
   if ((self = [super init])) {
-    self.resultMarkUserInfo = [[MarkUserInfo alloc] init];
+    self.result = [[MarkUserInfo alloc] init];
   }
   return self;
 }
 - (PBGeneratedMessage*) internalGetResult {
-  return resultMarkUserInfo;
+  return result;
 }
 - (MarkUserInfoBuilder*) clear {
-  self.resultMarkUserInfo = [[MarkUserInfo alloc] init];
+  self.result = [[MarkUserInfo alloc] init];
   return self;
 }
 - (MarkUserInfoBuilder*) clone {
-  return [MarkUserInfo builderWithPrototype:resultMarkUserInfo];
+  return [MarkUserInfo builderWithPrototype:result];
 }
 - (MarkUserInfo*) defaultInstance {
   return [MarkUserInfo defaultInstance];
@@ -32446,8 +30964,8 @@ static MarkUserInfo* defaultMarkUserInfoInstance = nil;
   return [self buildPartial];
 }
 - (MarkUserInfo*) buildPartial {
-  MarkUserInfo* returnMe = resultMarkUserInfo;
-  self.resultMarkUserInfo = nil;
+  MarkUserInfo* returnMe = result;
+  self.result = nil;
   return returnMe;
 }
 - (MarkUserInfoBuilder*) mergeFrom:(MarkUserInfo*) other {
@@ -32528,115 +31046,115 @@ static MarkUserInfo* defaultMarkUserInfoInstance = nil;
   }
 }
 - (BOOL) hasUuid {
-  return resultMarkUserInfo.hasUuid;
+  return result.hasUuid;
 }
 - (SInt64) uuid {
-  return resultMarkUserInfo.uuid;
+  return result.uuid;
 }
 - (MarkUserInfoBuilder*) setUuid:(SInt64) value {
-  resultMarkUserInfo.hasUuid = YES;
-  resultMarkUserInfo.uuid = value;
+  result.hasUuid = YES;
+  result.uuid = value;
   return self;
 }
 - (MarkUserInfoBuilder*) clearUuid {
-  resultMarkUserInfo.hasUuid = NO;
-  resultMarkUserInfo.uuid = 0L;
+  result.hasUuid = NO;
+  result.uuid = 0L;
   return self;
 }
 - (BOOL) hasStrNick {
-  return resultMarkUserInfo.hasStrNick;
+  return result.hasStrNick;
 }
 - (NSString*) strNick {
-  return resultMarkUserInfo.strNick;
+  return result.strNick;
 }
 - (MarkUserInfoBuilder*) setStrNick:(NSString*) value {
-  resultMarkUserInfo.hasStrNick = YES;
-  resultMarkUserInfo.strNick = value;
+  result.hasStrNick = YES;
+  result.strNick = value;
   return self;
 }
 - (MarkUserInfoBuilder*) clearStrNick {
-  resultMarkUserInfo.hasStrNick = NO;
-  resultMarkUserInfo.strNick = @"";
+  result.hasStrNick = NO;
+  result.strNick = @"";
   return self;
 }
 - (BOOL) hasSShowid {
-  return resultMarkUserInfo.hasSShowid;
+  return result.hasSShowid;
 }
 - (NSString*) sShowid {
-  return resultMarkUserInfo.sShowid;
+  return result.sShowid;
 }
 - (MarkUserInfoBuilder*) setSShowid:(NSString*) value {
-  resultMarkUserInfo.hasSShowid = YES;
-  resultMarkUserInfo.sShowid = value;
+  result.hasSShowid = YES;
+  result.sShowid = value;
   return self;
 }
 - (MarkUserInfoBuilder*) clearSShowid {
-  resultMarkUserInfo.hasSShowid = NO;
-  resultMarkUserInfo.sShowid = @"";
+  result.hasSShowid = NO;
+  result.sShowid = @"";
   return self;
 }
 - (BOOL) hasSRemarkContent {
-  return resultMarkUserInfo.hasSRemarkContent;
+  return result.hasSRemarkContent;
 }
 - (NSString*) sRemarkContent {
-  return resultMarkUserInfo.sRemarkContent;
+  return result.sRemarkContent;
 }
 - (MarkUserInfoBuilder*) setSRemarkContent:(NSString*) value {
-  resultMarkUserInfo.hasSRemarkContent = YES;
-  resultMarkUserInfo.sRemarkContent = value;
+  result.hasSRemarkContent = YES;
+  result.sRemarkContent = value;
   return self;
 }
 - (MarkUserInfoBuilder*) clearSRemarkContent {
-  resultMarkUserInfo.hasSRemarkContent = NO;
-  resultMarkUserInfo.sRemarkContent = @"";
+  result.hasSRemarkContent = NO;
+  result.sRemarkContent = @"";
   return self;
 }
 - (BOOL) hasSAlias {
-  return resultMarkUserInfo.hasSAlias;
+  return result.hasSAlias;
 }
 - (NSString*) sAlias {
-  return resultMarkUserInfo.sAlias;
+  return result.sAlias;
 }
 - (MarkUserInfoBuilder*) setSAlias:(NSString*) value {
-  resultMarkUserInfo.hasSAlias = YES;
-  resultMarkUserInfo.sAlias = value;
+  result.hasSAlias = YES;
+  result.sAlias = value;
   return self;
 }
 - (MarkUserInfoBuilder*) clearSAlias {
-  resultMarkUserInfo.hasSAlias = NO;
-  resultMarkUserInfo.sAlias = @"";
+  result.hasSAlias = NO;
+  result.sAlias = @"";
   return self;
 }
 - (BOOL) hasStrSmallCover {
-  return resultMarkUserInfo.hasStrSmallCover;
+  return result.hasStrSmallCover;
 }
 - (NSString*) strSmallCover {
-  return resultMarkUserInfo.strSmallCover;
+  return result.strSmallCover;
 }
 - (MarkUserInfoBuilder*) setStrSmallCover:(NSString*) value {
-  resultMarkUserInfo.hasStrSmallCover = YES;
-  resultMarkUserInfo.strSmallCover = value;
+  result.hasStrSmallCover = YES;
+  result.strSmallCover = value;
   return self;
 }
 - (MarkUserInfoBuilder*) clearStrSmallCover {
-  resultMarkUserInfo.hasStrSmallCover = NO;
-  resultMarkUserInfo.strSmallCover = @"";
+  result.hasStrSmallCover = NO;
+  result.strSmallCover = @"";
   return self;
 }
 - (BOOL) hasIGender {
-  return resultMarkUserInfo.hasIGender;
+  return result.hasIGender;
 }
 - (SInt32) iGender {
-  return resultMarkUserInfo.iGender;
+  return result.iGender;
 }
 - (MarkUserInfoBuilder*) setIGender:(SInt32) value {
-  resultMarkUserInfo.hasIGender = YES;
-  resultMarkUserInfo.iGender = value;
+  result.hasIGender = YES;
+  result.iGender = value;
   return self;
 }
 - (MarkUserInfoBuilder*) clearIGender {
-  resultMarkUserInfo.hasIGender = NO;
-  resultMarkUserInfo.iGender = 0;
+  result.hasIGender = NO;
+  result.iGender = 0;
   return self;
 }
 @end
@@ -32651,18 +31169,18 @@ static MarkUserInfo* defaultMarkUserInfoInstance = nil;
 - (BOOL) hasUuid {
   return !!hasUuid_;
 }
-- (void) setHasUuid:(BOOL) _value_ {
-  hasUuid_ = !!_value_;
+- (void) setHasUuid:(BOOL) value_ {
+  hasUuid_ = !!value_;
 }
 @synthesize uuid;
 - (BOOL) hasTargetUuid {
   return !!hasTargetUuid_;
 }
-- (void) setHasTargetUuid:(BOOL) _value_ {
-  hasTargetUuid_ = !!_value_;
+- (void) setHasTargetUuid:(BOOL) value_ {
+  hasTargetUuid_ = !!value_;
 }
 @synthesize targetUuid;
-- (instancetype) init {
+- (id) init {
   if ((self = [super init])) {
     self.uuid = 0L;
     self.targetUuid = 0L;
@@ -32675,10 +31193,10 @@ static CSDeleteMark* defaultCSDeleteMarkInstance = nil;
     defaultCSDeleteMarkInstance = [[CSDeleteMark alloc] init];
   }
 }
-+ (instancetype) defaultInstance {
++ (CSDeleteMark*) defaultInstance {
   return defaultCSDeleteMarkInstance;
 }
-- (instancetype) defaultInstance {
+- (CSDeleteMark*) defaultInstance {
   return defaultCSDeleteMarkInstance;
 }
 - (BOOL) isInitialized {
@@ -32755,15 +31273,6 @@ static CSDeleteMark* defaultCSDeleteMarkInstance = nil;
   }
   [self.unknownFields writeDescriptionTo:output withIndent:indent];
 }
-- (void) storeInDictionary:(NSMutableDictionary *)dictionary {
-  if (self.hasUuid) {
-    [dictionary setObject: [NSNumber numberWithLongLong:self.uuid] forKey: @"uuid"];
-  }
-  if (self.hasTargetUuid) {
-    [dictionary setObject: [NSNumber numberWithLongLong:self.targetUuid] forKey: @"targetUuid"];
-  }
-  [self.unknownFields storeInDictionary:dictionary];
-}
 - (BOOL) isEqual:(id)other {
   if (other == self) {
     return YES;
@@ -32793,26 +31302,26 @@ static CSDeleteMark* defaultCSDeleteMarkInstance = nil;
 @end
 
 @interface CSDeleteMarkBuilder()
-@property (strong) CSDeleteMark* resultCsdeleteMark;
+@property (strong) CSDeleteMark* result;
 @end
 
 @implementation CSDeleteMarkBuilder
-@synthesize resultCsdeleteMark;
-- (instancetype) init {
+@synthesize result;
+- (id) init {
   if ((self = [super init])) {
-    self.resultCsdeleteMark = [[CSDeleteMark alloc] init];
+    self.result = [[CSDeleteMark alloc] init];
   }
   return self;
 }
 - (PBGeneratedMessage*) internalGetResult {
-  return resultCsdeleteMark;
+  return result;
 }
 - (CSDeleteMarkBuilder*) clear {
-  self.resultCsdeleteMark = [[CSDeleteMark alloc] init];
+  self.result = [[CSDeleteMark alloc] init];
   return self;
 }
 - (CSDeleteMarkBuilder*) clone {
-  return [CSDeleteMark builderWithPrototype:resultCsdeleteMark];
+  return [CSDeleteMark builderWithPrototype:result];
 }
 - (CSDeleteMark*) defaultInstance {
   return [CSDeleteMark defaultInstance];
@@ -32822,8 +31331,8 @@ static CSDeleteMark* defaultCSDeleteMarkInstance = nil;
   return [self buildPartial];
 }
 - (CSDeleteMark*) buildPartial {
-  CSDeleteMark* returnMe = resultCsdeleteMark;
-  self.resultCsdeleteMark = nil;
+  CSDeleteMark* returnMe = result;
+  self.result = nil;
   return returnMe;
 }
 - (CSDeleteMarkBuilder*) mergeFrom:(CSDeleteMark*) other {
@@ -32869,35 +31378,35 @@ static CSDeleteMark* defaultCSDeleteMarkInstance = nil;
   }
 }
 - (BOOL) hasUuid {
-  return resultCsdeleteMark.hasUuid;
+  return result.hasUuid;
 }
 - (SInt64) uuid {
-  return resultCsdeleteMark.uuid;
+  return result.uuid;
 }
 - (CSDeleteMarkBuilder*) setUuid:(SInt64) value {
-  resultCsdeleteMark.hasUuid = YES;
-  resultCsdeleteMark.uuid = value;
+  result.hasUuid = YES;
+  result.uuid = value;
   return self;
 }
 - (CSDeleteMarkBuilder*) clearUuid {
-  resultCsdeleteMark.hasUuid = NO;
-  resultCsdeleteMark.uuid = 0L;
+  result.hasUuid = NO;
+  result.uuid = 0L;
   return self;
 }
 - (BOOL) hasTargetUuid {
-  return resultCsdeleteMark.hasTargetUuid;
+  return result.hasTargetUuid;
 }
 - (SInt64) targetUuid {
-  return resultCsdeleteMark.targetUuid;
+  return result.targetUuid;
 }
 - (CSDeleteMarkBuilder*) setTargetUuid:(SInt64) value {
-  resultCsdeleteMark.hasTargetUuid = YES;
-  resultCsdeleteMark.targetUuid = value;
+  result.hasTargetUuid = YES;
+  result.targetUuid = value;
   return self;
 }
 - (CSDeleteMarkBuilder*) clearTargetUuid {
-  resultCsdeleteMark.hasTargetUuid = NO;
-  resultCsdeleteMark.targetUuid = 0L;
+  result.hasTargetUuid = NO;
+  result.targetUuid = 0L;
   return self;
 }
 @end
@@ -32913,25 +31422,25 @@ static CSDeleteMark* defaultCSDeleteMarkInstance = nil;
 - (BOOL) hasIErrCode {
   return !!hasIErrCode_;
 }
-- (void) setHasIErrCode:(BOOL) _value_ {
-  hasIErrCode_ = !!_value_;
+- (void) setHasIErrCode:(BOOL) value_ {
+  hasIErrCode_ = !!value_;
 }
 @synthesize iErrCode;
 - (BOOL) hasTargetUuid {
   return !!hasTargetUuid_;
 }
-- (void) setHasTargetUuid:(BOOL) _value_ {
-  hasTargetUuid_ = !!_value_;
+- (void) setHasTargetUuid:(BOOL) value_ {
+  hasTargetUuid_ = !!value_;
 }
 @synthesize targetUuid;
 - (BOOL) hasIMarkTotalCount {
   return !!hasIMarkTotalCount_;
 }
-- (void) setHasIMarkTotalCount:(BOOL) _value_ {
-  hasIMarkTotalCount_ = !!_value_;
+- (void) setHasIMarkTotalCount:(BOOL) value_ {
+  hasIMarkTotalCount_ = !!value_;
 }
 @synthesize iMarkTotalCount;
-- (instancetype) init {
+- (id) init {
   if ((self = [super init])) {
     self.iErrCode = ERROR_CODE_TYPEErrorCodeTypeSuccess;
     self.targetUuid = 0L;
@@ -32945,10 +31454,10 @@ static SCDeleteMarkRsp* defaultSCDeleteMarkRspInstance = nil;
     defaultSCDeleteMarkRspInstance = [[SCDeleteMarkRsp alloc] init];
   }
 }
-+ (instancetype) defaultInstance {
++ (SCDeleteMarkRsp*) defaultInstance {
   return defaultSCDeleteMarkRspInstance;
 }
-- (instancetype) defaultInstance {
+- (SCDeleteMarkRsp*) defaultInstance {
   return defaultSCDeleteMarkRspInstance;
 }
 - (BOOL) isInitialized {
@@ -33021,7 +31530,7 @@ static SCDeleteMarkRsp* defaultSCDeleteMarkRspInstance = nil;
 }
 - (void) writeDescriptionTo:(NSMutableString*) output withIndent:(NSString*) indent {
   if (self.hasIErrCode) {
-    [output appendFormat:@"%@%@: %@\n", indent, @"iErrCode", NSStringFromERROR_CODE_TYPE(self.iErrCode)];
+    [output appendFormat:@"%@%@: %d\n", indent, @"iErrCode", self.iErrCode];
   }
   if (self.hasTargetUuid) {
     [output appendFormat:@"%@%@: %@\n", indent, @"targetUuid", [NSNumber numberWithLongLong:self.targetUuid]];
@@ -33030,18 +31539,6 @@ static SCDeleteMarkRsp* defaultSCDeleteMarkRspInstance = nil;
     [output appendFormat:@"%@%@: %@\n", indent, @"iMarkTotalCount", [NSNumber numberWithInteger:self.iMarkTotalCount]];
   }
   [self.unknownFields writeDescriptionTo:output withIndent:indent];
-}
-- (void) storeInDictionary:(NSMutableDictionary *)dictionary {
-  if (self.hasIErrCode) {
-    [dictionary setObject: @(self.iErrCode) forKey: @"iErrCode"];
-  }
-  if (self.hasTargetUuid) {
-    [dictionary setObject: [NSNumber numberWithLongLong:self.targetUuid] forKey: @"targetUuid"];
-  }
-  if (self.hasIMarkTotalCount) {
-    [dictionary setObject: [NSNumber numberWithInteger:self.iMarkTotalCount] forKey: @"iMarkTotalCount"];
-  }
-  [self.unknownFields storeInDictionary:dictionary];
 }
 - (BOOL) isEqual:(id)other {
   if (other == self) {
@@ -33077,26 +31574,26 @@ static SCDeleteMarkRsp* defaultSCDeleteMarkRspInstance = nil;
 @end
 
 @interface SCDeleteMarkRspBuilder()
-@property (strong) SCDeleteMarkRsp* resultScdeleteMarkRsp;
+@property (strong) SCDeleteMarkRsp* result;
 @end
 
 @implementation SCDeleteMarkRspBuilder
-@synthesize resultScdeleteMarkRsp;
-- (instancetype) init {
+@synthesize result;
+- (id) init {
   if ((self = [super init])) {
-    self.resultScdeleteMarkRsp = [[SCDeleteMarkRsp alloc] init];
+    self.result = [[SCDeleteMarkRsp alloc] init];
   }
   return self;
 }
 - (PBGeneratedMessage*) internalGetResult {
-  return resultScdeleteMarkRsp;
+  return result;
 }
 - (SCDeleteMarkRspBuilder*) clear {
-  self.resultScdeleteMarkRsp = [[SCDeleteMarkRsp alloc] init];
+  self.result = [[SCDeleteMarkRsp alloc] init];
   return self;
 }
 - (SCDeleteMarkRspBuilder*) clone {
-  return [SCDeleteMarkRsp builderWithPrototype:resultScdeleteMarkRsp];
+  return [SCDeleteMarkRsp builderWithPrototype:result];
 }
 - (SCDeleteMarkRsp*) defaultInstance {
   return [SCDeleteMarkRsp defaultInstance];
@@ -33106,8 +31603,8 @@ static SCDeleteMarkRsp* defaultSCDeleteMarkRspInstance = nil;
   return [self buildPartial];
 }
 - (SCDeleteMarkRsp*) buildPartial {
-  SCDeleteMarkRsp* returnMe = resultScdeleteMarkRsp;
-  self.resultScdeleteMarkRsp = nil;
+  SCDeleteMarkRsp* returnMe = result;
+  self.result = nil;
   return returnMe;
 }
 - (SCDeleteMarkRspBuilder*) mergeFrom:(SCDeleteMarkRsp*) other {
@@ -33165,51 +31662,51 @@ static SCDeleteMarkRsp* defaultSCDeleteMarkRspInstance = nil;
   }
 }
 - (BOOL) hasIErrCode {
-  return resultScdeleteMarkRsp.hasIErrCode;
+  return result.hasIErrCode;
 }
 - (ERROR_CODE_TYPE) iErrCode {
-  return resultScdeleteMarkRsp.iErrCode;
+  return result.iErrCode;
 }
 - (SCDeleteMarkRspBuilder*) setIErrCode:(ERROR_CODE_TYPE) value {
-  resultScdeleteMarkRsp.hasIErrCode = YES;
-  resultScdeleteMarkRsp.iErrCode = value;
+  result.hasIErrCode = YES;
+  result.iErrCode = value;
   return self;
 }
 - (SCDeleteMarkRspBuilder*) clearIErrCode {
-  resultScdeleteMarkRsp.hasIErrCode = NO;
-  resultScdeleteMarkRsp.iErrCode = ERROR_CODE_TYPEErrorCodeTypeSuccess;
+  result.hasIErrCode = NO;
+  result.iErrCode = ERROR_CODE_TYPEErrorCodeTypeSuccess;
   return self;
 }
 - (BOOL) hasTargetUuid {
-  return resultScdeleteMarkRsp.hasTargetUuid;
+  return result.hasTargetUuid;
 }
 - (SInt64) targetUuid {
-  return resultScdeleteMarkRsp.targetUuid;
+  return result.targetUuid;
 }
 - (SCDeleteMarkRspBuilder*) setTargetUuid:(SInt64) value {
-  resultScdeleteMarkRsp.hasTargetUuid = YES;
-  resultScdeleteMarkRsp.targetUuid = value;
+  result.hasTargetUuid = YES;
+  result.targetUuid = value;
   return self;
 }
 - (SCDeleteMarkRspBuilder*) clearTargetUuid {
-  resultScdeleteMarkRsp.hasTargetUuid = NO;
-  resultScdeleteMarkRsp.targetUuid = 0L;
+  result.hasTargetUuid = NO;
+  result.targetUuid = 0L;
   return self;
 }
 - (BOOL) hasIMarkTotalCount {
-  return resultScdeleteMarkRsp.hasIMarkTotalCount;
+  return result.hasIMarkTotalCount;
 }
 - (SInt32) iMarkTotalCount {
-  return resultScdeleteMarkRsp.iMarkTotalCount;
+  return result.iMarkTotalCount;
 }
 - (SCDeleteMarkRspBuilder*) setIMarkTotalCount:(SInt32) value {
-  resultScdeleteMarkRsp.hasIMarkTotalCount = YES;
-  resultScdeleteMarkRsp.iMarkTotalCount = value;
+  result.hasIMarkTotalCount = YES;
+  result.iMarkTotalCount = value;
   return self;
 }
 - (SCDeleteMarkRspBuilder*) clearIMarkTotalCount {
-  resultScdeleteMarkRsp.hasIMarkTotalCount = NO;
-  resultScdeleteMarkRsp.iMarkTotalCount = 0;
+  result.hasIMarkTotalCount = NO;
+  result.iMarkTotalCount = 0;
   return self;
 }
 @end
@@ -33225,25 +31722,25 @@ static SCDeleteMarkRsp* defaultSCDeleteMarkRspInstance = nil;
 - (BOOL) hasUuid {
   return !!hasUuid_;
 }
-- (void) setHasUuid:(BOOL) _value_ {
-  hasUuid_ = !!_value_;
+- (void) setHasUuid:(BOOL) value_ {
+  hasUuid_ = !!value_;
 }
 @synthesize uuid;
 - (BOOL) hasIType {
   return !!hasIType_;
 }
-- (void) setHasIType:(BOOL) _value_ {
-  hasIType_ = !!_value_;
+- (void) setHasIType:(BOOL) value_ {
+  hasIType_ = !!value_;
 }
 @synthesize iType;
 - (BOOL) hasSUrl {
   return !!hasSUrl_;
 }
-- (void) setHasSUrl:(BOOL) _value_ {
-  hasSUrl_ = !!_value_;
+- (void) setHasSUrl:(BOOL) value_ {
+  hasSUrl_ = !!value_;
 }
 @synthesize sUrl;
-- (instancetype) init {
+- (id) init {
   if ((self = [super init])) {
     self.uuid = 0L;
     self.iType = 0;
@@ -33257,10 +31754,10 @@ static CSGetShareUrl* defaultCSGetShareUrlInstance = nil;
     defaultCSGetShareUrlInstance = [[CSGetShareUrl alloc] init];
   }
 }
-+ (instancetype) defaultInstance {
++ (CSGetShareUrl*) defaultInstance {
   return defaultCSGetShareUrlInstance;
 }
-- (instancetype) defaultInstance {
+- (CSGetShareUrl*) defaultInstance {
   return defaultCSGetShareUrlInstance;
 }
 - (BOOL) isInitialized {
@@ -33349,18 +31846,6 @@ static CSGetShareUrl* defaultCSGetShareUrlInstance = nil;
   }
   [self.unknownFields writeDescriptionTo:output withIndent:indent];
 }
-- (void) storeInDictionary:(NSMutableDictionary *)dictionary {
-  if (self.hasUuid) {
-    [dictionary setObject: [NSNumber numberWithLongLong:self.uuid] forKey: @"uuid"];
-  }
-  if (self.hasIType) {
-    [dictionary setObject: [NSNumber numberWithInteger:self.iType] forKey: @"iType"];
-  }
-  if (self.hasSUrl) {
-    [dictionary setObject: self.sUrl forKey: @"sUrl"];
-  }
-  [self.unknownFields storeInDictionary:dictionary];
-}
 - (BOOL) isEqual:(id)other {
   if (other == self) {
     return YES;
@@ -33395,26 +31880,26 @@ static CSGetShareUrl* defaultCSGetShareUrlInstance = nil;
 @end
 
 @interface CSGetShareUrlBuilder()
-@property (strong) CSGetShareUrl* resultCsgetShareUrl;
+@property (strong) CSGetShareUrl* result;
 @end
 
 @implementation CSGetShareUrlBuilder
-@synthesize resultCsgetShareUrl;
-- (instancetype) init {
+@synthesize result;
+- (id) init {
   if ((self = [super init])) {
-    self.resultCsgetShareUrl = [[CSGetShareUrl alloc] init];
+    self.result = [[CSGetShareUrl alloc] init];
   }
   return self;
 }
 - (PBGeneratedMessage*) internalGetResult {
-  return resultCsgetShareUrl;
+  return result;
 }
 - (CSGetShareUrlBuilder*) clear {
-  self.resultCsgetShareUrl = [[CSGetShareUrl alloc] init];
+  self.result = [[CSGetShareUrl alloc] init];
   return self;
 }
 - (CSGetShareUrlBuilder*) clone {
-  return [CSGetShareUrl builderWithPrototype:resultCsgetShareUrl];
+  return [CSGetShareUrl builderWithPrototype:result];
 }
 - (CSGetShareUrl*) defaultInstance {
   return [CSGetShareUrl defaultInstance];
@@ -33424,8 +31909,8 @@ static CSGetShareUrl* defaultCSGetShareUrlInstance = nil;
   return [self buildPartial];
 }
 - (CSGetShareUrl*) buildPartial {
-  CSGetShareUrl* returnMe = resultCsgetShareUrl;
-  self.resultCsgetShareUrl = nil;
+  CSGetShareUrl* returnMe = result;
+  self.result = nil;
   return returnMe;
 }
 - (CSGetShareUrlBuilder*) mergeFrom:(CSGetShareUrl*) other {
@@ -33478,51 +31963,51 @@ static CSGetShareUrl* defaultCSGetShareUrlInstance = nil;
   }
 }
 - (BOOL) hasUuid {
-  return resultCsgetShareUrl.hasUuid;
+  return result.hasUuid;
 }
 - (SInt64) uuid {
-  return resultCsgetShareUrl.uuid;
+  return result.uuid;
 }
 - (CSGetShareUrlBuilder*) setUuid:(SInt64) value {
-  resultCsgetShareUrl.hasUuid = YES;
-  resultCsgetShareUrl.uuid = value;
+  result.hasUuid = YES;
+  result.uuid = value;
   return self;
 }
 - (CSGetShareUrlBuilder*) clearUuid {
-  resultCsgetShareUrl.hasUuid = NO;
-  resultCsgetShareUrl.uuid = 0L;
+  result.hasUuid = NO;
+  result.uuid = 0L;
   return self;
 }
 - (BOOL) hasIType {
-  return resultCsgetShareUrl.hasIType;
+  return result.hasIType;
 }
 - (SInt32) iType {
-  return resultCsgetShareUrl.iType;
+  return result.iType;
 }
 - (CSGetShareUrlBuilder*) setIType:(SInt32) value {
-  resultCsgetShareUrl.hasIType = YES;
-  resultCsgetShareUrl.iType = value;
+  result.hasIType = YES;
+  result.iType = value;
   return self;
 }
 - (CSGetShareUrlBuilder*) clearIType {
-  resultCsgetShareUrl.hasIType = NO;
-  resultCsgetShareUrl.iType = 0;
+  result.hasIType = NO;
+  result.iType = 0;
   return self;
 }
 - (BOOL) hasSUrl {
-  return resultCsgetShareUrl.hasSUrl;
+  return result.hasSUrl;
 }
 - (NSString*) sUrl {
-  return resultCsgetShareUrl.sUrl;
+  return result.sUrl;
 }
 - (CSGetShareUrlBuilder*) setSUrl:(NSString*) value {
-  resultCsgetShareUrl.hasSUrl = YES;
-  resultCsgetShareUrl.sUrl = value;
+  result.hasSUrl = YES;
+  result.sUrl = value;
   return self;
 }
 - (CSGetShareUrlBuilder*) clearSUrl {
-  resultCsgetShareUrl.hasSUrl = NO;
-  resultCsgetShareUrl.sUrl = @"";
+  result.hasSUrl = NO;
+  result.sUrl = @"";
   return self;
 }
 @end
@@ -33537,18 +32022,18 @@ static CSGetShareUrl* defaultCSGetShareUrlInstance = nil;
 - (BOOL) hasEErrorCode {
   return !!hasEErrorCode_;
 }
-- (void) setHasEErrorCode:(BOOL) _value_ {
-  hasEErrorCode_ = !!_value_;
+- (void) setHasEErrorCode:(BOOL) value_ {
+  hasEErrorCode_ = !!value_;
 }
 @synthesize eErrorCode;
 - (BOOL) hasSShareUrl {
   return !!hasSShareUrl_;
 }
-- (void) setHasSShareUrl:(BOOL) _value_ {
-  hasSShareUrl_ = !!_value_;
+- (void) setHasSShareUrl:(BOOL) value_ {
+  hasSShareUrl_ = !!value_;
 }
 @synthesize sShareUrl;
-- (instancetype) init {
+- (id) init {
   if ((self = [super init])) {
     self.eErrorCode = ERROR_CODE_TYPEErrorCodeTypeSuccess;
     self.sShareUrl = @"";
@@ -33561,10 +32046,10 @@ static SCGetShareUrlRsp* defaultSCGetShareUrlRspInstance = nil;
     defaultSCGetShareUrlRspInstance = [[SCGetShareUrlRsp alloc] init];
   }
 }
-+ (instancetype) defaultInstance {
++ (SCGetShareUrlRsp*) defaultInstance {
   return defaultSCGetShareUrlRspInstance;
 }
-- (instancetype) defaultInstance {
+- (SCGetShareUrlRsp*) defaultInstance {
   return defaultSCGetShareUrlRspInstance;
 }
 - (BOOL) isInitialized {
@@ -33631,21 +32116,12 @@ static SCGetShareUrlRsp* defaultSCGetShareUrlRspInstance = nil;
 }
 - (void) writeDescriptionTo:(NSMutableString*) output withIndent:(NSString*) indent {
   if (self.hasEErrorCode) {
-    [output appendFormat:@"%@%@: %@\n", indent, @"eErrorCode", NSStringFromERROR_CODE_TYPE(self.eErrorCode)];
+    [output appendFormat:@"%@%@: %d\n", indent, @"eErrorCode", self.eErrorCode];
   }
   if (self.hasSShareUrl) {
     [output appendFormat:@"%@%@: %@\n", indent, @"sShareUrl", self.sShareUrl];
   }
   [self.unknownFields writeDescriptionTo:output withIndent:indent];
-}
-- (void) storeInDictionary:(NSMutableDictionary *)dictionary {
-  if (self.hasEErrorCode) {
-    [dictionary setObject: @(self.eErrorCode) forKey: @"eErrorCode"];
-  }
-  if (self.hasSShareUrl) {
-    [dictionary setObject: self.sShareUrl forKey: @"sShareUrl"];
-  }
-  [self.unknownFields storeInDictionary:dictionary];
 }
 - (BOOL) isEqual:(id)other {
   if (other == self) {
@@ -33676,26 +32152,26 @@ static SCGetShareUrlRsp* defaultSCGetShareUrlRspInstance = nil;
 @end
 
 @interface SCGetShareUrlRspBuilder()
-@property (strong) SCGetShareUrlRsp* resultScgetShareUrlRsp;
+@property (strong) SCGetShareUrlRsp* result;
 @end
 
 @implementation SCGetShareUrlRspBuilder
-@synthesize resultScgetShareUrlRsp;
-- (instancetype) init {
+@synthesize result;
+- (id) init {
   if ((self = [super init])) {
-    self.resultScgetShareUrlRsp = [[SCGetShareUrlRsp alloc] init];
+    self.result = [[SCGetShareUrlRsp alloc] init];
   }
   return self;
 }
 - (PBGeneratedMessage*) internalGetResult {
-  return resultScgetShareUrlRsp;
+  return result;
 }
 - (SCGetShareUrlRspBuilder*) clear {
-  self.resultScgetShareUrlRsp = [[SCGetShareUrlRsp alloc] init];
+  self.result = [[SCGetShareUrlRsp alloc] init];
   return self;
 }
 - (SCGetShareUrlRspBuilder*) clone {
-  return [SCGetShareUrlRsp builderWithPrototype:resultScgetShareUrlRsp];
+  return [SCGetShareUrlRsp builderWithPrototype:result];
 }
 - (SCGetShareUrlRsp*) defaultInstance {
   return [SCGetShareUrlRsp defaultInstance];
@@ -33705,8 +32181,8 @@ static SCGetShareUrlRsp* defaultSCGetShareUrlRspInstance = nil;
   return [self buildPartial];
 }
 - (SCGetShareUrlRsp*) buildPartial {
-  SCGetShareUrlRsp* returnMe = resultScgetShareUrlRsp;
-  self.resultScgetShareUrlRsp = nil;
+  SCGetShareUrlRsp* returnMe = result;
+  self.result = nil;
   return returnMe;
 }
 - (SCGetShareUrlRspBuilder*) mergeFrom:(SCGetShareUrlRsp*) other {
@@ -33757,35 +32233,35 @@ static SCGetShareUrlRsp* defaultSCGetShareUrlRspInstance = nil;
   }
 }
 - (BOOL) hasEErrorCode {
-  return resultScgetShareUrlRsp.hasEErrorCode;
+  return result.hasEErrorCode;
 }
 - (ERROR_CODE_TYPE) eErrorCode {
-  return resultScgetShareUrlRsp.eErrorCode;
+  return result.eErrorCode;
 }
 - (SCGetShareUrlRspBuilder*) setEErrorCode:(ERROR_CODE_TYPE) value {
-  resultScgetShareUrlRsp.hasEErrorCode = YES;
-  resultScgetShareUrlRsp.eErrorCode = value;
+  result.hasEErrorCode = YES;
+  result.eErrorCode = value;
   return self;
 }
 - (SCGetShareUrlRspBuilder*) clearEErrorCode {
-  resultScgetShareUrlRsp.hasEErrorCode = NO;
-  resultScgetShareUrlRsp.eErrorCode = ERROR_CODE_TYPEErrorCodeTypeSuccess;
+  result.hasEErrorCode = NO;
+  result.eErrorCode = ERROR_CODE_TYPEErrorCodeTypeSuccess;
   return self;
 }
 - (BOOL) hasSShareUrl {
-  return resultScgetShareUrlRsp.hasSShareUrl;
+  return result.hasSShareUrl;
 }
 - (NSString*) sShareUrl {
-  return resultScgetShareUrlRsp.sShareUrl;
+  return result.sShareUrl;
 }
 - (SCGetShareUrlRspBuilder*) setSShareUrl:(NSString*) value {
-  resultScgetShareUrlRsp.hasSShareUrl = YES;
-  resultScgetShareUrlRsp.sShareUrl = value;
+  result.hasSShareUrl = YES;
+  result.sShareUrl = value;
   return self;
 }
 - (SCGetShareUrlRspBuilder*) clearSShareUrl {
-  resultScgetShareUrlRsp.hasSShareUrl = NO;
-  resultScgetShareUrlRsp.sShareUrl = @"";
+  result.hasSShareUrl = NO;
+  result.sShareUrl = @"";
   return self;
 }
 @end
@@ -33801,25 +32277,25 @@ static SCGetShareUrlRsp* defaultSCGetShareUrlRspInstance = nil;
 - (BOOL) hasUuid {
   return !!hasUuid_;
 }
-- (void) setHasUuid:(BOOL) _value_ {
-  hasUuid_ = !!_value_;
+- (void) setHasUuid:(BOOL) value_ {
+  hasUuid_ = !!value_;
 }
 @synthesize uuid;
 - (BOOL) hasLGameRoomId {
   return !!hasLGameRoomId_;
 }
-- (void) setHasLGameRoomId:(BOOL) _value_ {
-  hasLGameRoomId_ = !!_value_;
+- (void) setHasLGameRoomId:(BOOL) value_ {
+  hasLGameRoomId_ = !!value_;
 }
 @synthesize lGameRoomId;
 - (BOOL) hasLGameHandId {
   return !!hasLGameHandId_;
 }
-- (void) setHasLGameHandId:(BOOL) _value_ {
-  hasLGameHandId_ = !!_value_;
+- (void) setHasLGameHandId:(BOOL) value_ {
+  hasLGameHandId_ = !!value_;
 }
 @synthesize lGameHandId;
-- (instancetype) init {
+- (id) init {
   if ((self = [super init])) {
     self.uuid = 0L;
     self.lGameRoomId = 0L;
@@ -33833,10 +32309,10 @@ static CSGetPokerCrbHandResultByHandID* defaultCSGetPokerCrbHandResultByHandIDIn
     defaultCSGetPokerCrbHandResultByHandIDInstance = [[CSGetPokerCrbHandResultByHandID alloc] init];
   }
 }
-+ (instancetype) defaultInstance {
++ (CSGetPokerCrbHandResultByHandID*) defaultInstance {
   return defaultCSGetPokerCrbHandResultByHandIDInstance;
 }
-- (instancetype) defaultInstance {
+- (CSGetPokerCrbHandResultByHandID*) defaultInstance {
   return defaultCSGetPokerCrbHandResultByHandIDInstance;
 }
 - (BOOL) isInitialized {
@@ -33925,18 +32401,6 @@ static CSGetPokerCrbHandResultByHandID* defaultCSGetPokerCrbHandResultByHandIDIn
   }
   [self.unknownFields writeDescriptionTo:output withIndent:indent];
 }
-- (void) storeInDictionary:(NSMutableDictionary *)dictionary {
-  if (self.hasUuid) {
-    [dictionary setObject: [NSNumber numberWithLongLong:self.uuid] forKey: @"uuid"];
-  }
-  if (self.hasLGameRoomId) {
-    [dictionary setObject: [NSNumber numberWithLongLong:self.lGameRoomId] forKey: @"lGameRoomId"];
-  }
-  if (self.hasLGameHandId) {
-    [dictionary setObject: [NSNumber numberWithLongLong:self.lGameHandId] forKey: @"lGameHandId"];
-  }
-  [self.unknownFields storeInDictionary:dictionary];
-}
 - (BOOL) isEqual:(id)other {
   if (other == self) {
     return YES;
@@ -33971,26 +32435,26 @@ static CSGetPokerCrbHandResultByHandID* defaultCSGetPokerCrbHandResultByHandIDIn
 @end
 
 @interface CSGetPokerCrbHandResultByHandIDBuilder()
-@property (strong) CSGetPokerCrbHandResultByHandID* resultCsgetPokerCrbHandResultByHandId;
+@property (strong) CSGetPokerCrbHandResultByHandID* result;
 @end
 
 @implementation CSGetPokerCrbHandResultByHandIDBuilder
-@synthesize resultCsgetPokerCrbHandResultByHandId;
-- (instancetype) init {
+@synthesize result;
+- (id) init {
   if ((self = [super init])) {
-    self.resultCsgetPokerCrbHandResultByHandId = [[CSGetPokerCrbHandResultByHandID alloc] init];
+    self.result = [[CSGetPokerCrbHandResultByHandID alloc] init];
   }
   return self;
 }
 - (PBGeneratedMessage*) internalGetResult {
-  return resultCsgetPokerCrbHandResultByHandId;
+  return result;
 }
 - (CSGetPokerCrbHandResultByHandIDBuilder*) clear {
-  self.resultCsgetPokerCrbHandResultByHandId = [[CSGetPokerCrbHandResultByHandID alloc] init];
+  self.result = [[CSGetPokerCrbHandResultByHandID alloc] init];
   return self;
 }
 - (CSGetPokerCrbHandResultByHandIDBuilder*) clone {
-  return [CSGetPokerCrbHandResultByHandID builderWithPrototype:resultCsgetPokerCrbHandResultByHandId];
+  return [CSGetPokerCrbHandResultByHandID builderWithPrototype:result];
 }
 - (CSGetPokerCrbHandResultByHandID*) defaultInstance {
   return [CSGetPokerCrbHandResultByHandID defaultInstance];
@@ -34000,8 +32464,8 @@ static CSGetPokerCrbHandResultByHandID* defaultCSGetPokerCrbHandResultByHandIDIn
   return [self buildPartial];
 }
 - (CSGetPokerCrbHandResultByHandID*) buildPartial {
-  CSGetPokerCrbHandResultByHandID* returnMe = resultCsgetPokerCrbHandResultByHandId;
-  self.resultCsgetPokerCrbHandResultByHandId = nil;
+  CSGetPokerCrbHandResultByHandID* returnMe = result;
+  self.result = nil;
   return returnMe;
 }
 - (CSGetPokerCrbHandResultByHandIDBuilder*) mergeFrom:(CSGetPokerCrbHandResultByHandID*) other {
@@ -34054,51 +32518,51 @@ static CSGetPokerCrbHandResultByHandID* defaultCSGetPokerCrbHandResultByHandIDIn
   }
 }
 - (BOOL) hasUuid {
-  return resultCsgetPokerCrbHandResultByHandId.hasUuid;
+  return result.hasUuid;
 }
 - (SInt64) uuid {
-  return resultCsgetPokerCrbHandResultByHandId.uuid;
+  return result.uuid;
 }
 - (CSGetPokerCrbHandResultByHandIDBuilder*) setUuid:(SInt64) value {
-  resultCsgetPokerCrbHandResultByHandId.hasUuid = YES;
-  resultCsgetPokerCrbHandResultByHandId.uuid = value;
+  result.hasUuid = YES;
+  result.uuid = value;
   return self;
 }
 - (CSGetPokerCrbHandResultByHandIDBuilder*) clearUuid {
-  resultCsgetPokerCrbHandResultByHandId.hasUuid = NO;
-  resultCsgetPokerCrbHandResultByHandId.uuid = 0L;
+  result.hasUuid = NO;
+  result.uuid = 0L;
   return self;
 }
 - (BOOL) hasLGameRoomId {
-  return resultCsgetPokerCrbHandResultByHandId.hasLGameRoomId;
+  return result.hasLGameRoomId;
 }
 - (SInt64) lGameRoomId {
-  return resultCsgetPokerCrbHandResultByHandId.lGameRoomId;
+  return result.lGameRoomId;
 }
 - (CSGetPokerCrbHandResultByHandIDBuilder*) setLGameRoomId:(SInt64) value {
-  resultCsgetPokerCrbHandResultByHandId.hasLGameRoomId = YES;
-  resultCsgetPokerCrbHandResultByHandId.lGameRoomId = value;
+  result.hasLGameRoomId = YES;
+  result.lGameRoomId = value;
   return self;
 }
 - (CSGetPokerCrbHandResultByHandIDBuilder*) clearLGameRoomId {
-  resultCsgetPokerCrbHandResultByHandId.hasLGameRoomId = NO;
-  resultCsgetPokerCrbHandResultByHandId.lGameRoomId = 0L;
+  result.hasLGameRoomId = NO;
+  result.lGameRoomId = 0L;
   return self;
 }
 - (BOOL) hasLGameHandId {
-  return resultCsgetPokerCrbHandResultByHandId.hasLGameHandId;
+  return result.hasLGameHandId;
 }
 - (SInt64) lGameHandId {
-  return resultCsgetPokerCrbHandResultByHandId.lGameHandId;
+  return result.lGameHandId;
 }
 - (CSGetPokerCrbHandResultByHandIDBuilder*) setLGameHandId:(SInt64) value {
-  resultCsgetPokerCrbHandResultByHandId.hasLGameHandId = YES;
-  resultCsgetPokerCrbHandResultByHandId.lGameHandId = value;
+  result.hasLGameHandId = YES;
+  result.lGameHandId = value;
   return self;
 }
 - (CSGetPokerCrbHandResultByHandIDBuilder*) clearLGameHandId {
-  resultCsgetPokerCrbHandResultByHandId.hasLGameHandId = NO;
-  resultCsgetPokerCrbHandResultByHandId.lGameHandId = 0L;
+  result.hasLGameHandId = NO;
+  result.lGameHandId = 0L;
   return self;
 }
 @end
@@ -34114,25 +32578,25 @@ static CSGetPokerCrbHandResultByHandID* defaultCSGetPokerCrbHandResultByHandIDIn
 - (BOOL) hasEErrCode {
   return !!hasEErrCode_;
 }
-- (void) setHasEErrCode:(BOOL) _value_ {
-  hasEErrCode_ = !!_value_;
+- (void) setHasEErrCode:(BOOL) value_ {
+  hasEErrCode_ = !!value_;
 }
 @synthesize eErrCode;
 - (BOOL) hasStPokerCrbHandResult {
   return !!hasStPokerCrbHandResult_;
 }
-- (void) setHasStPokerCrbHandResult:(BOOL) _value_ {
-  hasStPokerCrbHandResult_ = !!_value_;
+- (void) setHasStPokerCrbHandResult:(BOOL) value_ {
+  hasStPokerCrbHandResult_ = !!value_;
 }
 @synthesize stPokerCrbHandResult;
 - (BOOL) hasLGameRoomId {
   return !!hasLGameRoomId_;
 }
-- (void) setHasLGameRoomId:(BOOL) _value_ {
-  hasLGameRoomId_ = !!_value_;
+- (void) setHasLGameRoomId:(BOOL) value_ {
+  hasLGameRoomId_ = !!value_;
 }
 @synthesize lGameRoomId;
-- (instancetype) init {
+- (id) init {
   if ((self = [super init])) {
     self.eErrCode = ERROR_CODE_TYPEErrorCodeTypeSuccess;
     self.stPokerCrbHandResult = [PokerCrbHandResult defaultInstance];
@@ -34146,10 +32610,10 @@ static SCGetPokerCrbHandResultByHandIDRsp* defaultSCGetPokerCrbHandResultByHandI
     defaultSCGetPokerCrbHandResultByHandIDRspInstance = [[SCGetPokerCrbHandResultByHandIDRsp alloc] init];
   }
 }
-+ (instancetype) defaultInstance {
++ (SCGetPokerCrbHandResultByHandIDRsp*) defaultInstance {
   return defaultSCGetPokerCrbHandResultByHandIDRspInstance;
 }
-- (instancetype) defaultInstance {
+- (SCGetPokerCrbHandResultByHandIDRsp*) defaultInstance {
   return defaultSCGetPokerCrbHandResultByHandIDRspInstance;
 }
 - (BOOL) isInitialized {
@@ -34227,7 +32691,7 @@ static SCGetPokerCrbHandResultByHandIDRsp* defaultSCGetPokerCrbHandResultByHandI
 }
 - (void) writeDescriptionTo:(NSMutableString*) output withIndent:(NSString*) indent {
   if (self.hasEErrCode) {
-    [output appendFormat:@"%@%@: %@\n", indent, @"eErrCode", NSStringFromERROR_CODE_TYPE(self.eErrCode)];
+    [output appendFormat:@"%@%@: %d\n", indent, @"eErrCode", self.eErrCode];
   }
   if (self.hasStPokerCrbHandResult) {
     [output appendFormat:@"%@%@ {\n", indent, @"stPokerCrbHandResult"];
@@ -34239,20 +32703,6 @@ static SCGetPokerCrbHandResultByHandIDRsp* defaultSCGetPokerCrbHandResultByHandI
     [output appendFormat:@"%@%@: %@\n", indent, @"lGameRoomId", [NSNumber numberWithLongLong:self.lGameRoomId]];
   }
   [self.unknownFields writeDescriptionTo:output withIndent:indent];
-}
-- (void) storeInDictionary:(NSMutableDictionary *)dictionary {
-  if (self.hasEErrCode) {
-    [dictionary setObject: @(self.eErrCode) forKey: @"eErrCode"];
-  }
-  if (self.hasStPokerCrbHandResult) {
-   NSMutableDictionary *messageDictionary = [NSMutableDictionary dictionary]; 
-   [self.stPokerCrbHandResult storeInDictionary:messageDictionary];
-   [dictionary setObject:[NSDictionary dictionaryWithDictionary:messageDictionary] forKey:@"stPokerCrbHandResult"];
-  }
-  if (self.hasLGameRoomId) {
-    [dictionary setObject: [NSNumber numberWithLongLong:self.lGameRoomId] forKey: @"lGameRoomId"];
-  }
-  [self.unknownFields storeInDictionary:dictionary];
 }
 - (BOOL) isEqual:(id)other {
   if (other == self) {
@@ -34288,26 +32738,26 @@ static SCGetPokerCrbHandResultByHandIDRsp* defaultSCGetPokerCrbHandResultByHandI
 @end
 
 @interface SCGetPokerCrbHandResultByHandIDRspBuilder()
-@property (strong) SCGetPokerCrbHandResultByHandIDRsp* resultScgetPokerCrbHandResultByHandIdrsp;
+@property (strong) SCGetPokerCrbHandResultByHandIDRsp* result;
 @end
 
 @implementation SCGetPokerCrbHandResultByHandIDRspBuilder
-@synthesize resultScgetPokerCrbHandResultByHandIdrsp;
-- (instancetype) init {
+@synthesize result;
+- (id) init {
   if ((self = [super init])) {
-    self.resultScgetPokerCrbHandResultByHandIdrsp = [[SCGetPokerCrbHandResultByHandIDRsp alloc] init];
+    self.result = [[SCGetPokerCrbHandResultByHandIDRsp alloc] init];
   }
   return self;
 }
 - (PBGeneratedMessage*) internalGetResult {
-  return resultScgetPokerCrbHandResultByHandIdrsp;
+  return result;
 }
 - (SCGetPokerCrbHandResultByHandIDRspBuilder*) clear {
-  self.resultScgetPokerCrbHandResultByHandIdrsp = [[SCGetPokerCrbHandResultByHandIDRsp alloc] init];
+  self.result = [[SCGetPokerCrbHandResultByHandIDRsp alloc] init];
   return self;
 }
 - (SCGetPokerCrbHandResultByHandIDRspBuilder*) clone {
-  return [SCGetPokerCrbHandResultByHandIDRsp builderWithPrototype:resultScgetPokerCrbHandResultByHandIdrsp];
+  return [SCGetPokerCrbHandResultByHandIDRsp builderWithPrototype:result];
 }
 - (SCGetPokerCrbHandResultByHandIDRsp*) defaultInstance {
   return [SCGetPokerCrbHandResultByHandIDRsp defaultInstance];
@@ -34317,8 +32767,8 @@ static SCGetPokerCrbHandResultByHandIDRsp* defaultSCGetPokerCrbHandResultByHandI
   return [self buildPartial];
 }
 - (SCGetPokerCrbHandResultByHandIDRsp*) buildPartial {
-  SCGetPokerCrbHandResultByHandIDRsp* returnMe = resultScgetPokerCrbHandResultByHandIdrsp;
-  self.resultScgetPokerCrbHandResultByHandIdrsp = nil;
+  SCGetPokerCrbHandResultByHandIDRsp* returnMe = result;
+  self.result = nil;
   return returnMe;
 }
 - (SCGetPokerCrbHandResultByHandIDRspBuilder*) mergeFrom:(SCGetPokerCrbHandResultByHandIDRsp*) other {
@@ -34381,65 +32831,65 @@ static SCGetPokerCrbHandResultByHandIDRsp* defaultSCGetPokerCrbHandResultByHandI
   }
 }
 - (BOOL) hasEErrCode {
-  return resultScgetPokerCrbHandResultByHandIdrsp.hasEErrCode;
+  return result.hasEErrCode;
 }
 - (ERROR_CODE_TYPE) eErrCode {
-  return resultScgetPokerCrbHandResultByHandIdrsp.eErrCode;
+  return result.eErrCode;
 }
 - (SCGetPokerCrbHandResultByHandIDRspBuilder*) setEErrCode:(ERROR_CODE_TYPE) value {
-  resultScgetPokerCrbHandResultByHandIdrsp.hasEErrCode = YES;
-  resultScgetPokerCrbHandResultByHandIdrsp.eErrCode = value;
+  result.hasEErrCode = YES;
+  result.eErrCode = value;
   return self;
 }
 - (SCGetPokerCrbHandResultByHandIDRspBuilder*) clearEErrCode {
-  resultScgetPokerCrbHandResultByHandIdrsp.hasEErrCode = NO;
-  resultScgetPokerCrbHandResultByHandIdrsp.eErrCode = ERROR_CODE_TYPEErrorCodeTypeSuccess;
+  result.hasEErrCode = NO;
+  result.eErrCode = ERROR_CODE_TYPEErrorCodeTypeSuccess;
   return self;
 }
 - (BOOL) hasStPokerCrbHandResult {
-  return resultScgetPokerCrbHandResultByHandIdrsp.hasStPokerCrbHandResult;
+  return result.hasStPokerCrbHandResult;
 }
 - (PokerCrbHandResult*) stPokerCrbHandResult {
-  return resultScgetPokerCrbHandResultByHandIdrsp.stPokerCrbHandResult;
+  return result.stPokerCrbHandResult;
 }
 - (SCGetPokerCrbHandResultByHandIDRspBuilder*) setStPokerCrbHandResult:(PokerCrbHandResult*) value {
-  resultScgetPokerCrbHandResultByHandIdrsp.hasStPokerCrbHandResult = YES;
-  resultScgetPokerCrbHandResultByHandIdrsp.stPokerCrbHandResult = value;
+  result.hasStPokerCrbHandResult = YES;
+  result.stPokerCrbHandResult = value;
   return self;
 }
 - (SCGetPokerCrbHandResultByHandIDRspBuilder*) setStPokerCrbHandResultBuilder:(PokerCrbHandResultBuilder*) builderForValue {
   return [self setStPokerCrbHandResult:[builderForValue build]];
 }
 - (SCGetPokerCrbHandResultByHandIDRspBuilder*) mergeStPokerCrbHandResult:(PokerCrbHandResult*) value {
-  if (resultScgetPokerCrbHandResultByHandIdrsp.hasStPokerCrbHandResult &&
-      resultScgetPokerCrbHandResultByHandIdrsp.stPokerCrbHandResult != [PokerCrbHandResult defaultInstance]) {
-    resultScgetPokerCrbHandResultByHandIdrsp.stPokerCrbHandResult =
-      [[[PokerCrbHandResult builderWithPrototype:resultScgetPokerCrbHandResultByHandIdrsp.stPokerCrbHandResult] mergeFrom:value] buildPartial];
+  if (result.hasStPokerCrbHandResult &&
+      result.stPokerCrbHandResult != [PokerCrbHandResult defaultInstance]) {
+    result.stPokerCrbHandResult =
+      [[[PokerCrbHandResult builderWithPrototype:result.stPokerCrbHandResult] mergeFrom:value] buildPartial];
   } else {
-    resultScgetPokerCrbHandResultByHandIdrsp.stPokerCrbHandResult = value;
+    result.stPokerCrbHandResult = value;
   }
-  resultScgetPokerCrbHandResultByHandIdrsp.hasStPokerCrbHandResult = YES;
+  result.hasStPokerCrbHandResult = YES;
   return self;
 }
 - (SCGetPokerCrbHandResultByHandIDRspBuilder*) clearStPokerCrbHandResult {
-  resultScgetPokerCrbHandResultByHandIdrsp.hasStPokerCrbHandResult = NO;
-  resultScgetPokerCrbHandResultByHandIdrsp.stPokerCrbHandResult = [PokerCrbHandResult defaultInstance];
+  result.hasStPokerCrbHandResult = NO;
+  result.stPokerCrbHandResult = [PokerCrbHandResult defaultInstance];
   return self;
 }
 - (BOOL) hasLGameRoomId {
-  return resultScgetPokerCrbHandResultByHandIdrsp.hasLGameRoomId;
+  return result.hasLGameRoomId;
 }
 - (SInt64) lGameRoomId {
-  return resultScgetPokerCrbHandResultByHandIdrsp.lGameRoomId;
+  return result.lGameRoomId;
 }
 - (SCGetPokerCrbHandResultByHandIDRspBuilder*) setLGameRoomId:(SInt64) value {
-  resultScgetPokerCrbHandResultByHandIdrsp.hasLGameRoomId = YES;
-  resultScgetPokerCrbHandResultByHandIdrsp.lGameRoomId = value;
+  result.hasLGameRoomId = YES;
+  result.lGameRoomId = value;
   return self;
 }
 - (SCGetPokerCrbHandResultByHandIDRspBuilder*) clearLGameRoomId {
-  resultScgetPokerCrbHandResultByHandIdrsp.hasLGameRoomId = NO;
-  resultScgetPokerCrbHandResultByHandIdrsp.lGameRoomId = 0L;
+  result.hasLGameRoomId = NO;
+  result.lGameRoomId = 0L;
   return self;
 }
 @end
@@ -34461,67 +32911,67 @@ static SCGetPokerCrbHandResultByHandIDRsp* defaultSCGetPokerCrbHandResultByHandI
 - (BOOL) hasUuid {
   return !!hasUuid_;
 }
-- (void) setHasUuid:(BOOL) _value_ {
-  hasUuid_ = !!_value_;
+- (void) setHasUuid:(BOOL) value_ {
+  hasUuid_ = !!value_;
 }
 @synthesize uuid;
 - (BOOL) hasLSaveUserUuid {
   return !!hasLSaveUserUuid_;
 }
-- (void) setHasLSaveUserUuid:(BOOL) _value_ {
-  hasLSaveUserUuid_ = !!_value_;
+- (void) setHasLSaveUserUuid:(BOOL) value_ {
+  hasLSaveUserUuid_ = !!value_;
 }
 @synthesize lSaveUserUuid;
 - (BOOL) hasLRoomId {
   return !!hasLRoomId_;
 }
-- (void) setHasLRoomId:(BOOL) _value_ {
-  hasLRoomId_ = !!_value_;
+- (void) setHasLRoomId:(BOOL) value_ {
+  hasLRoomId_ = !!value_;
 }
 @synthesize lRoomId;
 - (BOOL) hasLHandId {
   return !!hasLHandId_;
 }
-- (void) setHasLHandId:(BOOL) _value_ {
-  hasLHandId_ = !!_value_;
+- (void) setHasLHandId:(BOOL) value_ {
+  hasLHandId_ = !!value_;
 }
 @synthesize lHandId;
 - (BOOL) hasSFavoriteUrl {
   return !!hasSFavoriteUrl_;
 }
-- (void) setHasSFavoriteUrl:(BOOL) _value_ {
-  hasSFavoriteUrl_ = !!_value_;
+- (void) setHasSFavoriteUrl:(BOOL) value_ {
+  hasSFavoriteUrl_ = !!value_;
 }
 @synthesize sFavoriteUrl;
 - (BOOL) hasESaveFavoriteType {
   return !!hasESaveFavoriteType_;
 }
-- (void) setHasESaveFavoriteType:(BOOL) _value_ {
-  hasESaveFavoriteType_ = !!_value_;
+- (void) setHasESaveFavoriteType:(BOOL) value_ {
+  hasESaveFavoriteType_ = !!value_;
 }
 @synthesize eSaveFavoriteType;
 - (BOOL) hasSFavoriteName {
   return !!hasSFavoriteName_;
 }
-- (void) setHasSFavoriteName:(BOOL) _value_ {
-  hasSFavoriteName_ = !!_value_;
+- (void) setHasSFavoriteName:(BOOL) value_ {
+  hasSFavoriteName_ = !!value_;
 }
 @synthesize sFavoriteName;
 - (BOOL) hasELanguageType {
   return !!hasELanguageType_;
 }
-- (void) setHasELanguageType:(BOOL) _value_ {
-  hasELanguageType_ = !!_value_;
+- (void) setHasELanguageType:(BOOL) value_ {
+  hasELanguageType_ = !!value_;
 }
 @synthesize eLanguageType;
 - (BOOL) hasILanguageType {
   return !!hasILanguageType_;
 }
-- (void) setHasILanguageType:(BOOL) _value_ {
-  hasILanguageType_ = !!_value_;
+- (void) setHasILanguageType:(BOOL) value_ {
+  hasILanguageType_ = !!value_;
 }
 @synthesize iLanguageType;
-- (instancetype) init {
+- (id) init {
   if ((self = [super init])) {
     self.uuid = 0L;
     self.lSaveUserUuid = 0L;
@@ -34541,10 +32991,10 @@ static CSSaveCrbFavorite* defaultCSSaveCrbFavoriteInstance = nil;
     defaultCSSaveCrbFavoriteInstance = [[CSSaveCrbFavorite alloc] init];
   }
 }
-+ (instancetype) defaultInstance {
++ (CSSaveCrbFavorite*) defaultInstance {
   return defaultCSSaveCrbFavoriteInstance;
 }
-- (instancetype) defaultInstance {
+- (CSSaveCrbFavorite*) defaultInstance {
   return defaultCSSaveCrbFavoriteInstance;
 }
 - (BOOL) isInitialized {
@@ -34668,48 +33118,18 @@ static CSSaveCrbFavorite* defaultCSSaveCrbFavoriteInstance = nil;
     [output appendFormat:@"%@%@: %@\n", indent, @"sFavoriteUrl", self.sFavoriteUrl];
   }
   if (self.hasESaveFavoriteType) {
-    [output appendFormat:@"%@%@: %@\n", indent, @"eSaveFavoriteType", NSStringFromSAVE_FAVORITE_TYPE(self.eSaveFavoriteType)];
+    [output appendFormat:@"%@%@: %d\n", indent, @"eSaveFavoriteType", self.eSaveFavoriteType];
   }
   if (self.hasSFavoriteName) {
     [output appendFormat:@"%@%@: %@\n", indent, @"sFavoriteName", self.sFavoriteName];
   }
   if (self.hasELanguageType) {
-    [output appendFormat:@"%@%@: %@\n", indent, @"eLanguageType", NSStringFromLANGUAGE_TYPE(self.eLanguageType)];
+    [output appendFormat:@"%@%@: %d\n", indent, @"eLanguageType", self.eLanguageType];
   }
   if (self.hasILanguageType) {
     [output appendFormat:@"%@%@: %@\n", indent, @"iLanguageType", [NSNumber numberWithInteger:self.iLanguageType]];
   }
   [self.unknownFields writeDescriptionTo:output withIndent:indent];
-}
-- (void) storeInDictionary:(NSMutableDictionary *)dictionary {
-  if (self.hasUuid) {
-    [dictionary setObject: [NSNumber numberWithLongLong:self.uuid] forKey: @"uuid"];
-  }
-  if (self.hasLSaveUserUuid) {
-    [dictionary setObject: [NSNumber numberWithLongLong:self.lSaveUserUuid] forKey: @"lSaveUserUuid"];
-  }
-  if (self.hasLRoomId) {
-    [dictionary setObject: [NSNumber numberWithLongLong:self.lRoomId] forKey: @"lRoomId"];
-  }
-  if (self.hasLHandId) {
-    [dictionary setObject: [NSNumber numberWithLongLong:self.lHandId] forKey: @"lHandId"];
-  }
-  if (self.hasSFavoriteUrl) {
-    [dictionary setObject: self.sFavoriteUrl forKey: @"sFavoriteUrl"];
-  }
-  if (self.hasESaveFavoriteType) {
-    [dictionary setObject: @(self.eSaveFavoriteType) forKey: @"eSaveFavoriteType"];
-  }
-  if (self.hasSFavoriteName) {
-    [dictionary setObject: self.sFavoriteName forKey: @"sFavoriteName"];
-  }
-  if (self.hasELanguageType) {
-    [dictionary setObject: @(self.eLanguageType) forKey: @"eLanguageType"];
-  }
-  if (self.hasILanguageType) {
-    [dictionary setObject: [NSNumber numberWithInteger:self.iLanguageType] forKey: @"iLanguageType"];
-  }
-  [self.unknownFields storeInDictionary:dictionary];
 }
 - (BOOL) isEqual:(id)other {
   if (other == self) {
@@ -34775,26 +33195,26 @@ static CSSaveCrbFavorite* defaultCSSaveCrbFavoriteInstance = nil;
 @end
 
 @interface CSSaveCrbFavoriteBuilder()
-@property (strong) CSSaveCrbFavorite* resultCssaveCrbFavorite;
+@property (strong) CSSaveCrbFavorite* result;
 @end
 
 @implementation CSSaveCrbFavoriteBuilder
-@synthesize resultCssaveCrbFavorite;
-- (instancetype) init {
+@synthesize result;
+- (id) init {
   if ((self = [super init])) {
-    self.resultCssaveCrbFavorite = [[CSSaveCrbFavorite alloc] init];
+    self.result = [[CSSaveCrbFavorite alloc] init];
   }
   return self;
 }
 - (PBGeneratedMessage*) internalGetResult {
-  return resultCssaveCrbFavorite;
+  return result;
 }
 - (CSSaveCrbFavoriteBuilder*) clear {
-  self.resultCssaveCrbFavorite = [[CSSaveCrbFavorite alloc] init];
+  self.result = [[CSSaveCrbFavorite alloc] init];
   return self;
 }
 - (CSSaveCrbFavoriteBuilder*) clone {
-  return [CSSaveCrbFavorite builderWithPrototype:resultCssaveCrbFavorite];
+  return [CSSaveCrbFavorite builderWithPrototype:result];
 }
 - (CSSaveCrbFavorite*) defaultInstance {
   return [CSSaveCrbFavorite defaultInstance];
@@ -34804,8 +33224,8 @@ static CSSaveCrbFavorite* defaultCSSaveCrbFavoriteInstance = nil;
   return [self buildPartial];
 }
 - (CSSaveCrbFavorite*) buildPartial {
-  CSSaveCrbFavorite* returnMe = resultCssaveCrbFavorite;
-  self.resultCssaveCrbFavorite = nil;
+  CSSaveCrbFavorite* returnMe = result;
+  self.result = nil;
   return returnMe;
 }
 - (CSSaveCrbFavoriteBuilder*) mergeFrom:(CSSaveCrbFavorite*) other {
@@ -34910,147 +33330,147 @@ static CSSaveCrbFavorite* defaultCSSaveCrbFavoriteInstance = nil;
   }
 }
 - (BOOL) hasUuid {
-  return resultCssaveCrbFavorite.hasUuid;
+  return result.hasUuid;
 }
 - (SInt64) uuid {
-  return resultCssaveCrbFavorite.uuid;
+  return result.uuid;
 }
 - (CSSaveCrbFavoriteBuilder*) setUuid:(SInt64) value {
-  resultCssaveCrbFavorite.hasUuid = YES;
-  resultCssaveCrbFavorite.uuid = value;
+  result.hasUuid = YES;
+  result.uuid = value;
   return self;
 }
 - (CSSaveCrbFavoriteBuilder*) clearUuid {
-  resultCssaveCrbFavorite.hasUuid = NO;
-  resultCssaveCrbFavorite.uuid = 0L;
+  result.hasUuid = NO;
+  result.uuid = 0L;
   return self;
 }
 - (BOOL) hasLSaveUserUuid {
-  return resultCssaveCrbFavorite.hasLSaveUserUuid;
+  return result.hasLSaveUserUuid;
 }
 - (SInt64) lSaveUserUuid {
-  return resultCssaveCrbFavorite.lSaveUserUuid;
+  return result.lSaveUserUuid;
 }
 - (CSSaveCrbFavoriteBuilder*) setLSaveUserUuid:(SInt64) value {
-  resultCssaveCrbFavorite.hasLSaveUserUuid = YES;
-  resultCssaveCrbFavorite.lSaveUserUuid = value;
+  result.hasLSaveUserUuid = YES;
+  result.lSaveUserUuid = value;
   return self;
 }
 - (CSSaveCrbFavoriteBuilder*) clearLSaveUserUuid {
-  resultCssaveCrbFavorite.hasLSaveUserUuid = NO;
-  resultCssaveCrbFavorite.lSaveUserUuid = 0L;
+  result.hasLSaveUserUuid = NO;
+  result.lSaveUserUuid = 0L;
   return self;
 }
 - (BOOL) hasLRoomId {
-  return resultCssaveCrbFavorite.hasLRoomId;
+  return result.hasLRoomId;
 }
 - (SInt64) lRoomId {
-  return resultCssaveCrbFavorite.lRoomId;
+  return result.lRoomId;
 }
 - (CSSaveCrbFavoriteBuilder*) setLRoomId:(SInt64) value {
-  resultCssaveCrbFavorite.hasLRoomId = YES;
-  resultCssaveCrbFavorite.lRoomId = value;
+  result.hasLRoomId = YES;
+  result.lRoomId = value;
   return self;
 }
 - (CSSaveCrbFavoriteBuilder*) clearLRoomId {
-  resultCssaveCrbFavorite.hasLRoomId = NO;
-  resultCssaveCrbFavorite.lRoomId = 0L;
+  result.hasLRoomId = NO;
+  result.lRoomId = 0L;
   return self;
 }
 - (BOOL) hasLHandId {
-  return resultCssaveCrbFavorite.hasLHandId;
+  return result.hasLHandId;
 }
 - (SInt64) lHandId {
-  return resultCssaveCrbFavorite.lHandId;
+  return result.lHandId;
 }
 - (CSSaveCrbFavoriteBuilder*) setLHandId:(SInt64) value {
-  resultCssaveCrbFavorite.hasLHandId = YES;
-  resultCssaveCrbFavorite.lHandId = value;
+  result.hasLHandId = YES;
+  result.lHandId = value;
   return self;
 }
 - (CSSaveCrbFavoriteBuilder*) clearLHandId {
-  resultCssaveCrbFavorite.hasLHandId = NO;
-  resultCssaveCrbFavorite.lHandId = 0L;
+  result.hasLHandId = NO;
+  result.lHandId = 0L;
   return self;
 }
 - (BOOL) hasSFavoriteUrl {
-  return resultCssaveCrbFavorite.hasSFavoriteUrl;
+  return result.hasSFavoriteUrl;
 }
 - (NSString*) sFavoriteUrl {
-  return resultCssaveCrbFavorite.sFavoriteUrl;
+  return result.sFavoriteUrl;
 }
 - (CSSaveCrbFavoriteBuilder*) setSFavoriteUrl:(NSString*) value {
-  resultCssaveCrbFavorite.hasSFavoriteUrl = YES;
-  resultCssaveCrbFavorite.sFavoriteUrl = value;
+  result.hasSFavoriteUrl = YES;
+  result.sFavoriteUrl = value;
   return self;
 }
 - (CSSaveCrbFavoriteBuilder*) clearSFavoriteUrl {
-  resultCssaveCrbFavorite.hasSFavoriteUrl = NO;
-  resultCssaveCrbFavorite.sFavoriteUrl = @"";
+  result.hasSFavoriteUrl = NO;
+  result.sFavoriteUrl = @"";
   return self;
 }
 - (BOOL) hasESaveFavoriteType {
-  return resultCssaveCrbFavorite.hasESaveFavoriteType;
+  return result.hasESaveFavoriteType;
 }
 - (SAVE_FAVORITE_TYPE) eSaveFavoriteType {
-  return resultCssaveCrbFavorite.eSaveFavoriteType;
+  return result.eSaveFavoriteType;
 }
 - (CSSaveCrbFavoriteBuilder*) setESaveFavoriteType:(SAVE_FAVORITE_TYPE) value {
-  resultCssaveCrbFavorite.hasESaveFavoriteType = YES;
-  resultCssaveCrbFavorite.eSaveFavoriteType = value;
+  result.hasESaveFavoriteType = YES;
+  result.eSaveFavoriteType = value;
   return self;
 }
 - (CSSaveCrbFavoriteBuilder*) clearESaveFavoriteType {
-  resultCssaveCrbFavorite.hasESaveFavoriteType = NO;
-  resultCssaveCrbFavorite.eSaveFavoriteType = SAVE_FAVORITE_TYPESaveFavoriteTypeId;
+  result.hasESaveFavoriteType = NO;
+  result.eSaveFavoriteType = SAVE_FAVORITE_TYPESaveFavoriteTypeId;
   return self;
 }
 - (BOOL) hasSFavoriteName {
-  return resultCssaveCrbFavorite.hasSFavoriteName;
+  return result.hasSFavoriteName;
 }
 - (NSString*) sFavoriteName {
-  return resultCssaveCrbFavorite.sFavoriteName;
+  return result.sFavoriteName;
 }
 - (CSSaveCrbFavoriteBuilder*) setSFavoriteName:(NSString*) value {
-  resultCssaveCrbFavorite.hasSFavoriteName = YES;
-  resultCssaveCrbFavorite.sFavoriteName = value;
+  result.hasSFavoriteName = YES;
+  result.sFavoriteName = value;
   return self;
 }
 - (CSSaveCrbFavoriteBuilder*) clearSFavoriteName {
-  resultCssaveCrbFavorite.hasSFavoriteName = NO;
-  resultCssaveCrbFavorite.sFavoriteName = @"";
+  result.hasSFavoriteName = NO;
+  result.sFavoriteName = @"";
   return self;
 }
 - (BOOL) hasELanguageType {
-  return resultCssaveCrbFavorite.hasELanguageType;
+  return result.hasELanguageType;
 }
 - (LANGUAGE_TYPE) eLanguageType {
-  return resultCssaveCrbFavorite.eLanguageType;
+  return result.eLanguageType;
 }
 - (CSSaveCrbFavoriteBuilder*) setELanguageType:(LANGUAGE_TYPE) value {
-  resultCssaveCrbFavorite.hasELanguageType = YES;
-  resultCssaveCrbFavorite.eLanguageType = value;
+  result.hasELanguageType = YES;
+  result.eLanguageType = value;
   return self;
 }
 - (CSSaveCrbFavoriteBuilder*) clearELanguageType {
-  resultCssaveCrbFavorite.hasELanguageType = NO;
-  resultCssaveCrbFavorite.eLanguageType = LANGUAGE_TYPELanguageTypeSimplifiedChinese;
+  result.hasELanguageType = NO;
+  result.eLanguageType = LANGUAGE_TYPELanguageTypeSimplifiedChinese;
   return self;
 }
 - (BOOL) hasILanguageType {
-  return resultCssaveCrbFavorite.hasILanguageType;
+  return result.hasILanguageType;
 }
 - (SInt32) iLanguageType {
-  return resultCssaveCrbFavorite.iLanguageType;
+  return result.iLanguageType;
 }
 - (CSSaveCrbFavoriteBuilder*) setILanguageType:(SInt32) value {
-  resultCssaveCrbFavorite.hasILanguageType = YES;
-  resultCssaveCrbFavorite.iLanguageType = value;
+  result.hasILanguageType = YES;
+  result.iLanguageType = value;
   return self;
 }
 - (CSSaveCrbFavoriteBuilder*) clearILanguageType {
-  resultCssaveCrbFavorite.hasILanguageType = NO;
-  resultCssaveCrbFavorite.iLanguageType = 0;
+  result.hasILanguageType = NO;
+  result.iLanguageType = 0;
   return self;
 }
 @end
@@ -35066,25 +33486,25 @@ static CSSaveCrbFavorite* defaultCSSaveCrbFavoriteInstance = nil;
 - (BOOL) hasEErrCode {
   return !!hasEErrCode_;
 }
-- (void) setHasEErrCode:(BOOL) _value_ {
-  hasEErrCode_ = !!_value_;
+- (void) setHasEErrCode:(BOOL) value_ {
+  hasEErrCode_ = !!value_;
 }
 @synthesize eErrCode;
 - (BOOL) hasStFavoritePokerCrbHistoryInfo {
   return !!hasStFavoritePokerCrbHistoryInfo_;
 }
-- (void) setHasStFavoritePokerCrbHistoryInfo:(BOOL) _value_ {
-  hasStFavoritePokerCrbHistoryInfo_ = !!_value_;
+- (void) setHasStFavoritePokerCrbHistoryInfo:(BOOL) value_ {
+  hasStFavoritePokerCrbHistoryInfo_ = !!value_;
 }
 @synthesize stFavoritePokerCrbHistoryInfo;
 - (BOOL) hasLGameRoomId {
   return !!hasLGameRoomId_;
 }
-- (void) setHasLGameRoomId:(BOOL) _value_ {
-  hasLGameRoomId_ = !!_value_;
+- (void) setHasLGameRoomId:(BOOL) value_ {
+  hasLGameRoomId_ = !!value_;
 }
 @synthesize lGameRoomId;
-- (instancetype) init {
+- (id) init {
   if ((self = [super init])) {
     self.eErrCode = ERROR_CODE_TYPEErrorCodeTypeSuccess;
     self.stFavoritePokerCrbHistoryInfo = [FavoritePokerCrbHistoryInfo defaultInstance];
@@ -35098,10 +33518,10 @@ static SCSaveCrbFavoriteRsp* defaultSCSaveCrbFavoriteRspInstance = nil;
     defaultSCSaveCrbFavoriteRspInstance = [[SCSaveCrbFavoriteRsp alloc] init];
   }
 }
-+ (instancetype) defaultInstance {
++ (SCSaveCrbFavoriteRsp*) defaultInstance {
   return defaultSCSaveCrbFavoriteRspInstance;
 }
-- (instancetype) defaultInstance {
+- (SCSaveCrbFavoriteRsp*) defaultInstance {
   return defaultSCSaveCrbFavoriteRspInstance;
 }
 - (BOOL) isInitialized {
@@ -35179,7 +33599,7 @@ static SCSaveCrbFavoriteRsp* defaultSCSaveCrbFavoriteRspInstance = nil;
 }
 - (void) writeDescriptionTo:(NSMutableString*) output withIndent:(NSString*) indent {
   if (self.hasEErrCode) {
-    [output appendFormat:@"%@%@: %@\n", indent, @"eErrCode", NSStringFromERROR_CODE_TYPE(self.eErrCode)];
+    [output appendFormat:@"%@%@: %d\n", indent, @"eErrCode", self.eErrCode];
   }
   if (self.hasStFavoritePokerCrbHistoryInfo) {
     [output appendFormat:@"%@%@ {\n", indent, @"stFavoritePokerCrbHistoryInfo"];
@@ -35191,20 +33611,6 @@ static SCSaveCrbFavoriteRsp* defaultSCSaveCrbFavoriteRspInstance = nil;
     [output appendFormat:@"%@%@: %@\n", indent, @"lGameRoomId", [NSNumber numberWithLongLong:self.lGameRoomId]];
   }
   [self.unknownFields writeDescriptionTo:output withIndent:indent];
-}
-- (void) storeInDictionary:(NSMutableDictionary *)dictionary {
-  if (self.hasEErrCode) {
-    [dictionary setObject: @(self.eErrCode) forKey: @"eErrCode"];
-  }
-  if (self.hasStFavoritePokerCrbHistoryInfo) {
-   NSMutableDictionary *messageDictionary = [NSMutableDictionary dictionary]; 
-   [self.stFavoritePokerCrbHistoryInfo storeInDictionary:messageDictionary];
-   [dictionary setObject:[NSDictionary dictionaryWithDictionary:messageDictionary] forKey:@"stFavoritePokerCrbHistoryInfo"];
-  }
-  if (self.hasLGameRoomId) {
-    [dictionary setObject: [NSNumber numberWithLongLong:self.lGameRoomId] forKey: @"lGameRoomId"];
-  }
-  [self.unknownFields storeInDictionary:dictionary];
 }
 - (BOOL) isEqual:(id)other {
   if (other == self) {
@@ -35240,26 +33646,26 @@ static SCSaveCrbFavoriteRsp* defaultSCSaveCrbFavoriteRspInstance = nil;
 @end
 
 @interface SCSaveCrbFavoriteRspBuilder()
-@property (strong) SCSaveCrbFavoriteRsp* resultScsaveCrbFavoriteRsp;
+@property (strong) SCSaveCrbFavoriteRsp* result;
 @end
 
 @implementation SCSaveCrbFavoriteRspBuilder
-@synthesize resultScsaveCrbFavoriteRsp;
-- (instancetype) init {
+@synthesize result;
+- (id) init {
   if ((self = [super init])) {
-    self.resultScsaveCrbFavoriteRsp = [[SCSaveCrbFavoriteRsp alloc] init];
+    self.result = [[SCSaveCrbFavoriteRsp alloc] init];
   }
   return self;
 }
 - (PBGeneratedMessage*) internalGetResult {
-  return resultScsaveCrbFavoriteRsp;
+  return result;
 }
 - (SCSaveCrbFavoriteRspBuilder*) clear {
-  self.resultScsaveCrbFavoriteRsp = [[SCSaveCrbFavoriteRsp alloc] init];
+  self.result = [[SCSaveCrbFavoriteRsp alloc] init];
   return self;
 }
 - (SCSaveCrbFavoriteRspBuilder*) clone {
-  return [SCSaveCrbFavoriteRsp builderWithPrototype:resultScsaveCrbFavoriteRsp];
+  return [SCSaveCrbFavoriteRsp builderWithPrototype:result];
 }
 - (SCSaveCrbFavoriteRsp*) defaultInstance {
   return [SCSaveCrbFavoriteRsp defaultInstance];
@@ -35269,8 +33675,8 @@ static SCSaveCrbFavoriteRsp* defaultSCSaveCrbFavoriteRspInstance = nil;
   return [self buildPartial];
 }
 - (SCSaveCrbFavoriteRsp*) buildPartial {
-  SCSaveCrbFavoriteRsp* returnMe = resultScsaveCrbFavoriteRsp;
-  self.resultScsaveCrbFavoriteRsp = nil;
+  SCSaveCrbFavoriteRsp* returnMe = result;
+  self.result = nil;
   return returnMe;
 }
 - (SCSaveCrbFavoriteRspBuilder*) mergeFrom:(SCSaveCrbFavoriteRsp*) other {
@@ -35333,65 +33739,65 @@ static SCSaveCrbFavoriteRsp* defaultSCSaveCrbFavoriteRspInstance = nil;
   }
 }
 - (BOOL) hasEErrCode {
-  return resultScsaveCrbFavoriteRsp.hasEErrCode;
+  return result.hasEErrCode;
 }
 - (ERROR_CODE_TYPE) eErrCode {
-  return resultScsaveCrbFavoriteRsp.eErrCode;
+  return result.eErrCode;
 }
 - (SCSaveCrbFavoriteRspBuilder*) setEErrCode:(ERROR_CODE_TYPE) value {
-  resultScsaveCrbFavoriteRsp.hasEErrCode = YES;
-  resultScsaveCrbFavoriteRsp.eErrCode = value;
+  result.hasEErrCode = YES;
+  result.eErrCode = value;
   return self;
 }
 - (SCSaveCrbFavoriteRspBuilder*) clearEErrCode {
-  resultScsaveCrbFavoriteRsp.hasEErrCode = NO;
-  resultScsaveCrbFavoriteRsp.eErrCode = ERROR_CODE_TYPEErrorCodeTypeSuccess;
+  result.hasEErrCode = NO;
+  result.eErrCode = ERROR_CODE_TYPEErrorCodeTypeSuccess;
   return self;
 }
 - (BOOL) hasStFavoritePokerCrbHistoryInfo {
-  return resultScsaveCrbFavoriteRsp.hasStFavoritePokerCrbHistoryInfo;
+  return result.hasStFavoritePokerCrbHistoryInfo;
 }
 - (FavoritePokerCrbHistoryInfo*) stFavoritePokerCrbHistoryInfo {
-  return resultScsaveCrbFavoriteRsp.stFavoritePokerCrbHistoryInfo;
+  return result.stFavoritePokerCrbHistoryInfo;
 }
 - (SCSaveCrbFavoriteRspBuilder*) setStFavoritePokerCrbHistoryInfo:(FavoritePokerCrbHistoryInfo*) value {
-  resultScsaveCrbFavoriteRsp.hasStFavoritePokerCrbHistoryInfo = YES;
-  resultScsaveCrbFavoriteRsp.stFavoritePokerCrbHistoryInfo = value;
+  result.hasStFavoritePokerCrbHistoryInfo = YES;
+  result.stFavoritePokerCrbHistoryInfo = value;
   return self;
 }
 - (SCSaveCrbFavoriteRspBuilder*) setStFavoritePokerCrbHistoryInfoBuilder:(FavoritePokerCrbHistoryInfoBuilder*) builderForValue {
   return [self setStFavoritePokerCrbHistoryInfo:[builderForValue build]];
 }
 - (SCSaveCrbFavoriteRspBuilder*) mergeStFavoritePokerCrbHistoryInfo:(FavoritePokerCrbHistoryInfo*) value {
-  if (resultScsaveCrbFavoriteRsp.hasStFavoritePokerCrbHistoryInfo &&
-      resultScsaveCrbFavoriteRsp.stFavoritePokerCrbHistoryInfo != [FavoritePokerCrbHistoryInfo defaultInstance]) {
-    resultScsaveCrbFavoriteRsp.stFavoritePokerCrbHistoryInfo =
-      [[[FavoritePokerCrbHistoryInfo builderWithPrototype:resultScsaveCrbFavoriteRsp.stFavoritePokerCrbHistoryInfo] mergeFrom:value] buildPartial];
+  if (result.hasStFavoritePokerCrbHistoryInfo &&
+      result.stFavoritePokerCrbHistoryInfo != [FavoritePokerCrbHistoryInfo defaultInstance]) {
+    result.stFavoritePokerCrbHistoryInfo =
+      [[[FavoritePokerCrbHistoryInfo builderWithPrototype:result.stFavoritePokerCrbHistoryInfo] mergeFrom:value] buildPartial];
   } else {
-    resultScsaveCrbFavoriteRsp.stFavoritePokerCrbHistoryInfo = value;
+    result.stFavoritePokerCrbHistoryInfo = value;
   }
-  resultScsaveCrbFavoriteRsp.hasStFavoritePokerCrbHistoryInfo = YES;
+  result.hasStFavoritePokerCrbHistoryInfo = YES;
   return self;
 }
 - (SCSaveCrbFavoriteRspBuilder*) clearStFavoritePokerCrbHistoryInfo {
-  resultScsaveCrbFavoriteRsp.hasStFavoritePokerCrbHistoryInfo = NO;
-  resultScsaveCrbFavoriteRsp.stFavoritePokerCrbHistoryInfo = [FavoritePokerCrbHistoryInfo defaultInstance];
+  result.hasStFavoritePokerCrbHistoryInfo = NO;
+  result.stFavoritePokerCrbHistoryInfo = [FavoritePokerCrbHistoryInfo defaultInstance];
   return self;
 }
 - (BOOL) hasLGameRoomId {
-  return resultScsaveCrbFavoriteRsp.hasLGameRoomId;
+  return result.hasLGameRoomId;
 }
 - (SInt64) lGameRoomId {
-  return resultScsaveCrbFavoriteRsp.lGameRoomId;
+  return result.lGameRoomId;
 }
 - (SCSaveCrbFavoriteRspBuilder*) setLGameRoomId:(SInt64) value {
-  resultScsaveCrbFavoriteRsp.hasLGameRoomId = YES;
-  resultScsaveCrbFavoriteRsp.lGameRoomId = value;
+  result.hasLGameRoomId = YES;
+  result.lGameRoomId = value;
   return self;
 }
 - (SCSaveCrbFavoriteRspBuilder*) clearLGameRoomId {
-  resultScsaveCrbFavoriteRsp.hasLGameRoomId = NO;
-  resultScsaveCrbFavoriteRsp.lGameRoomId = 0L;
+  result.hasLGameRoomId = NO;
+  result.lGameRoomId = 0L;
   return self;
 }
 @end
@@ -35412,60 +33818,60 @@ static SCSaveCrbFavoriteRsp* defaultSCSaveCrbFavoriteRspInstance = nil;
 - (BOOL) hasUuid {
   return !!hasUuid_;
 }
-- (void) setHasUuid:(BOOL) _value_ {
-  hasUuid_ = !!_value_;
+- (void) setHasUuid:(BOOL) value_ {
+  hasUuid_ = !!value_;
 }
 @synthesize uuid;
 - (BOOL) hasLSaveUserUuid {
   return !!hasLSaveUserUuid_;
 }
-- (void) setHasLSaveUserUuid:(BOOL) _value_ {
-  hasLSaveUserUuid_ = !!_value_;
+- (void) setHasLSaveUserUuid:(BOOL) value_ {
+  hasLSaveUserUuid_ = !!value_;
 }
 @synthesize lSaveUserUuid;
 - (BOOL) hasLRoomId {
   return !!hasLRoomId_;
 }
-- (void) setHasLRoomId:(BOOL) _value_ {
-  hasLRoomId_ = !!_value_;
+- (void) setHasLRoomId:(BOOL) value_ {
+  hasLRoomId_ = !!value_;
 }
 @synthesize lRoomId;
 - (BOOL) hasLHandId {
   return !!hasLHandId_;
 }
-- (void) setHasLHandId:(BOOL) _value_ {
-  hasLHandId_ = !!_value_;
+- (void) setHasLHandId:(BOOL) value_ {
+  hasLHandId_ = !!value_;
 }
 @synthesize lHandId;
 - (BOOL) hasSFavoriteUrl {
   return !!hasSFavoriteUrl_;
 }
-- (void) setHasSFavoriteUrl:(BOOL) _value_ {
-  hasSFavoriteUrl_ = !!_value_;
+- (void) setHasSFavoriteUrl:(BOOL) value_ {
+  hasSFavoriteUrl_ = !!value_;
 }
 @synthesize sFavoriteUrl;
 - (BOOL) hasESaveFavoriteType {
   return !!hasESaveFavoriteType_;
 }
-- (void) setHasESaveFavoriteType:(BOOL) _value_ {
-  hasESaveFavoriteType_ = !!_value_;
+- (void) setHasESaveFavoriteType:(BOOL) value_ {
+  hasESaveFavoriteType_ = !!value_;
 }
 @synthesize eSaveFavoriteType;
 - (BOOL) hasSFavoriteName {
   return !!hasSFavoriteName_;
 }
-- (void) setHasSFavoriteName:(BOOL) _value_ {
-  hasSFavoriteName_ = !!_value_;
+- (void) setHasSFavoriteName:(BOOL) value_ {
+  hasSFavoriteName_ = !!value_;
 }
 @synthesize sFavoriteName;
 - (BOOL) hasBSaved {
   return !!hasBSaved_;
 }
-- (void) setHasBSaved:(BOOL) _value_ {
-  hasBSaved_ = !!_value_;
+- (void) setHasBSaved:(BOOL) value_ {
+  hasBSaved_ = !!value_;
 }
 @synthesize bSaved;
-- (instancetype) init {
+- (id) init {
   if ((self = [super init])) {
     self.uuid = 0L;
     self.lSaveUserUuid = 0L;
@@ -35484,10 +33890,10 @@ static CSRenameCrbFavorite* defaultCSRenameCrbFavoriteInstance = nil;
     defaultCSRenameCrbFavoriteInstance = [[CSRenameCrbFavorite alloc] init];
   }
 }
-+ (instancetype) defaultInstance {
++ (CSRenameCrbFavorite*) defaultInstance {
   return defaultCSRenameCrbFavoriteInstance;
 }
-- (instancetype) defaultInstance {
+- (CSRenameCrbFavorite*) defaultInstance {
   return defaultCSRenameCrbFavoriteInstance;
 }
 - (BOOL) isInitialized {
@@ -35608,7 +34014,7 @@ static CSRenameCrbFavorite* defaultCSRenameCrbFavoriteInstance = nil;
     [output appendFormat:@"%@%@: %@\n", indent, @"sFavoriteUrl", self.sFavoriteUrl];
   }
   if (self.hasESaveFavoriteType) {
-    [output appendFormat:@"%@%@: %@\n", indent, @"eSaveFavoriteType", NSStringFromSAVE_FAVORITE_TYPE(self.eSaveFavoriteType)];
+    [output appendFormat:@"%@%@: %d\n", indent, @"eSaveFavoriteType", self.eSaveFavoriteType];
   }
   if (self.hasSFavoriteName) {
     [output appendFormat:@"%@%@: %@\n", indent, @"sFavoriteName", self.sFavoriteName];
@@ -35617,33 +34023,6 @@ static CSRenameCrbFavorite* defaultCSRenameCrbFavoriteInstance = nil;
     [output appendFormat:@"%@%@: %@\n", indent, @"bSaved", [NSNumber numberWithInteger:self.bSaved]];
   }
   [self.unknownFields writeDescriptionTo:output withIndent:indent];
-}
-- (void) storeInDictionary:(NSMutableDictionary *)dictionary {
-  if (self.hasUuid) {
-    [dictionary setObject: [NSNumber numberWithLongLong:self.uuid] forKey: @"uuid"];
-  }
-  if (self.hasLSaveUserUuid) {
-    [dictionary setObject: [NSNumber numberWithLongLong:self.lSaveUserUuid] forKey: @"lSaveUserUuid"];
-  }
-  if (self.hasLRoomId) {
-    [dictionary setObject: [NSNumber numberWithLongLong:self.lRoomId] forKey: @"lRoomId"];
-  }
-  if (self.hasLHandId) {
-    [dictionary setObject: [NSNumber numberWithLongLong:self.lHandId] forKey: @"lHandId"];
-  }
-  if (self.hasSFavoriteUrl) {
-    [dictionary setObject: self.sFavoriteUrl forKey: @"sFavoriteUrl"];
-  }
-  if (self.hasESaveFavoriteType) {
-    [dictionary setObject: @(self.eSaveFavoriteType) forKey: @"eSaveFavoriteType"];
-  }
-  if (self.hasSFavoriteName) {
-    [dictionary setObject: self.sFavoriteName forKey: @"sFavoriteName"];
-  }
-  if (self.hasBSaved) {
-    [dictionary setObject: [NSNumber numberWithInteger:self.bSaved] forKey: @"bSaved"];
-  }
-  [self.unknownFields storeInDictionary:dictionary];
 }
 - (BOOL) isEqual:(id)other {
   if (other == self) {
@@ -35704,26 +34083,26 @@ static CSRenameCrbFavorite* defaultCSRenameCrbFavoriteInstance = nil;
 @end
 
 @interface CSRenameCrbFavoriteBuilder()
-@property (strong) CSRenameCrbFavorite* resultCsrenameCrbFavorite;
+@property (strong) CSRenameCrbFavorite* result;
 @end
 
 @implementation CSRenameCrbFavoriteBuilder
-@synthesize resultCsrenameCrbFavorite;
-- (instancetype) init {
+@synthesize result;
+- (id) init {
   if ((self = [super init])) {
-    self.resultCsrenameCrbFavorite = [[CSRenameCrbFavorite alloc] init];
+    self.result = [[CSRenameCrbFavorite alloc] init];
   }
   return self;
 }
 - (PBGeneratedMessage*) internalGetResult {
-  return resultCsrenameCrbFavorite;
+  return result;
 }
 - (CSRenameCrbFavoriteBuilder*) clear {
-  self.resultCsrenameCrbFavorite = [[CSRenameCrbFavorite alloc] init];
+  self.result = [[CSRenameCrbFavorite alloc] init];
   return self;
 }
 - (CSRenameCrbFavoriteBuilder*) clone {
-  return [CSRenameCrbFavorite builderWithPrototype:resultCsrenameCrbFavorite];
+  return [CSRenameCrbFavorite builderWithPrototype:result];
 }
 - (CSRenameCrbFavorite*) defaultInstance {
   return [CSRenameCrbFavorite defaultInstance];
@@ -35733,8 +34112,8 @@ static CSRenameCrbFavorite* defaultCSRenameCrbFavoriteInstance = nil;
   return [self buildPartial];
 }
 - (CSRenameCrbFavorite*) buildPartial {
-  CSRenameCrbFavorite* returnMe = resultCsrenameCrbFavorite;
-  self.resultCsrenameCrbFavorite = nil;
+  CSRenameCrbFavorite* returnMe = result;
+  self.result = nil;
   return returnMe;
 }
 - (CSRenameCrbFavoriteBuilder*) mergeFrom:(CSRenameCrbFavorite*) other {
@@ -35827,131 +34206,131 @@ static CSRenameCrbFavorite* defaultCSRenameCrbFavoriteInstance = nil;
   }
 }
 - (BOOL) hasUuid {
-  return resultCsrenameCrbFavorite.hasUuid;
+  return result.hasUuid;
 }
 - (SInt64) uuid {
-  return resultCsrenameCrbFavorite.uuid;
+  return result.uuid;
 }
 - (CSRenameCrbFavoriteBuilder*) setUuid:(SInt64) value {
-  resultCsrenameCrbFavorite.hasUuid = YES;
-  resultCsrenameCrbFavorite.uuid = value;
+  result.hasUuid = YES;
+  result.uuid = value;
   return self;
 }
 - (CSRenameCrbFavoriteBuilder*) clearUuid {
-  resultCsrenameCrbFavorite.hasUuid = NO;
-  resultCsrenameCrbFavorite.uuid = 0L;
+  result.hasUuid = NO;
+  result.uuid = 0L;
   return self;
 }
 - (BOOL) hasLSaveUserUuid {
-  return resultCsrenameCrbFavorite.hasLSaveUserUuid;
+  return result.hasLSaveUserUuid;
 }
 - (SInt64) lSaveUserUuid {
-  return resultCsrenameCrbFavorite.lSaveUserUuid;
+  return result.lSaveUserUuid;
 }
 - (CSRenameCrbFavoriteBuilder*) setLSaveUserUuid:(SInt64) value {
-  resultCsrenameCrbFavorite.hasLSaveUserUuid = YES;
-  resultCsrenameCrbFavorite.lSaveUserUuid = value;
+  result.hasLSaveUserUuid = YES;
+  result.lSaveUserUuid = value;
   return self;
 }
 - (CSRenameCrbFavoriteBuilder*) clearLSaveUserUuid {
-  resultCsrenameCrbFavorite.hasLSaveUserUuid = NO;
-  resultCsrenameCrbFavorite.lSaveUserUuid = 0L;
+  result.hasLSaveUserUuid = NO;
+  result.lSaveUserUuid = 0L;
   return self;
 }
 - (BOOL) hasLRoomId {
-  return resultCsrenameCrbFavorite.hasLRoomId;
+  return result.hasLRoomId;
 }
 - (SInt64) lRoomId {
-  return resultCsrenameCrbFavorite.lRoomId;
+  return result.lRoomId;
 }
 - (CSRenameCrbFavoriteBuilder*) setLRoomId:(SInt64) value {
-  resultCsrenameCrbFavorite.hasLRoomId = YES;
-  resultCsrenameCrbFavorite.lRoomId = value;
+  result.hasLRoomId = YES;
+  result.lRoomId = value;
   return self;
 }
 - (CSRenameCrbFavoriteBuilder*) clearLRoomId {
-  resultCsrenameCrbFavorite.hasLRoomId = NO;
-  resultCsrenameCrbFavorite.lRoomId = 0L;
+  result.hasLRoomId = NO;
+  result.lRoomId = 0L;
   return self;
 }
 - (BOOL) hasLHandId {
-  return resultCsrenameCrbFavorite.hasLHandId;
+  return result.hasLHandId;
 }
 - (SInt64) lHandId {
-  return resultCsrenameCrbFavorite.lHandId;
+  return result.lHandId;
 }
 - (CSRenameCrbFavoriteBuilder*) setLHandId:(SInt64) value {
-  resultCsrenameCrbFavorite.hasLHandId = YES;
-  resultCsrenameCrbFavorite.lHandId = value;
+  result.hasLHandId = YES;
+  result.lHandId = value;
   return self;
 }
 - (CSRenameCrbFavoriteBuilder*) clearLHandId {
-  resultCsrenameCrbFavorite.hasLHandId = NO;
-  resultCsrenameCrbFavorite.lHandId = 0L;
+  result.hasLHandId = NO;
+  result.lHandId = 0L;
   return self;
 }
 - (BOOL) hasSFavoriteUrl {
-  return resultCsrenameCrbFavorite.hasSFavoriteUrl;
+  return result.hasSFavoriteUrl;
 }
 - (NSString*) sFavoriteUrl {
-  return resultCsrenameCrbFavorite.sFavoriteUrl;
+  return result.sFavoriteUrl;
 }
 - (CSRenameCrbFavoriteBuilder*) setSFavoriteUrl:(NSString*) value {
-  resultCsrenameCrbFavorite.hasSFavoriteUrl = YES;
-  resultCsrenameCrbFavorite.sFavoriteUrl = value;
+  result.hasSFavoriteUrl = YES;
+  result.sFavoriteUrl = value;
   return self;
 }
 - (CSRenameCrbFavoriteBuilder*) clearSFavoriteUrl {
-  resultCsrenameCrbFavorite.hasSFavoriteUrl = NO;
-  resultCsrenameCrbFavorite.sFavoriteUrl = @"";
+  result.hasSFavoriteUrl = NO;
+  result.sFavoriteUrl = @"";
   return self;
 }
 - (BOOL) hasESaveFavoriteType {
-  return resultCsrenameCrbFavorite.hasESaveFavoriteType;
+  return result.hasESaveFavoriteType;
 }
 - (SAVE_FAVORITE_TYPE) eSaveFavoriteType {
-  return resultCsrenameCrbFavorite.eSaveFavoriteType;
+  return result.eSaveFavoriteType;
 }
 - (CSRenameCrbFavoriteBuilder*) setESaveFavoriteType:(SAVE_FAVORITE_TYPE) value {
-  resultCsrenameCrbFavorite.hasESaveFavoriteType = YES;
-  resultCsrenameCrbFavorite.eSaveFavoriteType = value;
+  result.hasESaveFavoriteType = YES;
+  result.eSaveFavoriteType = value;
   return self;
 }
 - (CSRenameCrbFavoriteBuilder*) clearESaveFavoriteType {
-  resultCsrenameCrbFavorite.hasESaveFavoriteType = NO;
-  resultCsrenameCrbFavorite.eSaveFavoriteType = SAVE_FAVORITE_TYPESaveFavoriteTypeId;
+  result.hasESaveFavoriteType = NO;
+  result.eSaveFavoriteType = SAVE_FAVORITE_TYPESaveFavoriteTypeId;
   return self;
 }
 - (BOOL) hasSFavoriteName {
-  return resultCsrenameCrbFavorite.hasSFavoriteName;
+  return result.hasSFavoriteName;
 }
 - (NSString*) sFavoriteName {
-  return resultCsrenameCrbFavorite.sFavoriteName;
+  return result.sFavoriteName;
 }
 - (CSRenameCrbFavoriteBuilder*) setSFavoriteName:(NSString*) value {
-  resultCsrenameCrbFavorite.hasSFavoriteName = YES;
-  resultCsrenameCrbFavorite.sFavoriteName = value;
+  result.hasSFavoriteName = YES;
+  result.sFavoriteName = value;
   return self;
 }
 - (CSRenameCrbFavoriteBuilder*) clearSFavoriteName {
-  resultCsrenameCrbFavorite.hasSFavoriteName = NO;
-  resultCsrenameCrbFavorite.sFavoriteName = @"";
+  result.hasSFavoriteName = NO;
+  result.sFavoriteName = @"";
   return self;
 }
 - (BOOL) hasBSaved {
-  return resultCsrenameCrbFavorite.hasBSaved;
+  return result.hasBSaved;
 }
 - (SInt32) bSaved {
-  return resultCsrenameCrbFavorite.bSaved;
+  return result.bSaved;
 }
 - (CSRenameCrbFavoriteBuilder*) setBSaved:(SInt32) value {
-  resultCsrenameCrbFavorite.hasBSaved = YES;
-  resultCsrenameCrbFavorite.bSaved = value;
+  result.hasBSaved = YES;
+  result.bSaved = value;
   return self;
 }
 - (CSRenameCrbFavoriteBuilder*) clearBSaved {
-  resultCsrenameCrbFavorite.hasBSaved = NO;
-  resultCsrenameCrbFavorite.bSaved = 0;
+  result.hasBSaved = NO;
+  result.bSaved = 0;
   return self;
 }
 @end
@@ -35967,25 +34346,25 @@ static CSRenameCrbFavorite* defaultCSRenameCrbFavoriteInstance = nil;
 - (BOOL) hasEErrCode {
   return !!hasEErrCode_;
 }
-- (void) setHasEErrCode:(BOOL) _value_ {
-  hasEErrCode_ = !!_value_;
+- (void) setHasEErrCode:(BOOL) value_ {
+  hasEErrCode_ = !!value_;
 }
 @synthesize eErrCode;
 - (BOOL) hasStFavoritePokerCrbHistoryInfo {
   return !!hasStFavoritePokerCrbHistoryInfo_;
 }
-- (void) setHasStFavoritePokerCrbHistoryInfo:(BOOL) _value_ {
-  hasStFavoritePokerCrbHistoryInfo_ = !!_value_;
+- (void) setHasStFavoritePokerCrbHistoryInfo:(BOOL) value_ {
+  hasStFavoritePokerCrbHistoryInfo_ = !!value_;
 }
 @synthesize stFavoritePokerCrbHistoryInfo;
 - (BOOL) hasBSaved {
   return !!hasBSaved_;
 }
-- (void) setHasBSaved:(BOOL) _value_ {
-  hasBSaved_ = !!_value_;
+- (void) setHasBSaved:(BOOL) value_ {
+  hasBSaved_ = !!value_;
 }
 @synthesize bSaved;
-- (instancetype) init {
+- (id) init {
   if ((self = [super init])) {
     self.eErrCode = ERROR_CODE_TYPEErrorCodeTypeSuccess;
     self.stFavoritePokerCrbHistoryInfo = [FavoritePokerCrbHistoryInfo defaultInstance];
@@ -35999,10 +34378,10 @@ static SCRenameCrbFavoriteRsp* defaultSCRenameCrbFavoriteRspInstance = nil;
     defaultSCRenameCrbFavoriteRspInstance = [[SCRenameCrbFavoriteRsp alloc] init];
   }
 }
-+ (instancetype) defaultInstance {
++ (SCRenameCrbFavoriteRsp*) defaultInstance {
   return defaultSCRenameCrbFavoriteRspInstance;
 }
-- (instancetype) defaultInstance {
+- (SCRenameCrbFavoriteRsp*) defaultInstance {
   return defaultSCRenameCrbFavoriteRspInstance;
 }
 - (BOOL) isInitialized {
@@ -36080,7 +34459,7 @@ static SCRenameCrbFavoriteRsp* defaultSCRenameCrbFavoriteRspInstance = nil;
 }
 - (void) writeDescriptionTo:(NSMutableString*) output withIndent:(NSString*) indent {
   if (self.hasEErrCode) {
-    [output appendFormat:@"%@%@: %@\n", indent, @"eErrCode", NSStringFromERROR_CODE_TYPE(self.eErrCode)];
+    [output appendFormat:@"%@%@: %d\n", indent, @"eErrCode", self.eErrCode];
   }
   if (self.hasStFavoritePokerCrbHistoryInfo) {
     [output appendFormat:@"%@%@ {\n", indent, @"stFavoritePokerCrbHistoryInfo"];
@@ -36092,20 +34471,6 @@ static SCRenameCrbFavoriteRsp* defaultSCRenameCrbFavoriteRspInstance = nil;
     [output appendFormat:@"%@%@: %@\n", indent, @"bSaved", [NSNumber numberWithInteger:self.bSaved]];
   }
   [self.unknownFields writeDescriptionTo:output withIndent:indent];
-}
-- (void) storeInDictionary:(NSMutableDictionary *)dictionary {
-  if (self.hasEErrCode) {
-    [dictionary setObject: @(self.eErrCode) forKey: @"eErrCode"];
-  }
-  if (self.hasStFavoritePokerCrbHistoryInfo) {
-   NSMutableDictionary *messageDictionary = [NSMutableDictionary dictionary]; 
-   [self.stFavoritePokerCrbHistoryInfo storeInDictionary:messageDictionary];
-   [dictionary setObject:[NSDictionary dictionaryWithDictionary:messageDictionary] forKey:@"stFavoritePokerCrbHistoryInfo"];
-  }
-  if (self.hasBSaved) {
-    [dictionary setObject: [NSNumber numberWithInteger:self.bSaved] forKey: @"bSaved"];
-  }
-  [self.unknownFields storeInDictionary:dictionary];
 }
 - (BOOL) isEqual:(id)other {
   if (other == self) {
@@ -36141,26 +34506,26 @@ static SCRenameCrbFavoriteRsp* defaultSCRenameCrbFavoriteRspInstance = nil;
 @end
 
 @interface SCRenameCrbFavoriteRspBuilder()
-@property (strong) SCRenameCrbFavoriteRsp* resultScrenameCrbFavoriteRsp;
+@property (strong) SCRenameCrbFavoriteRsp* result;
 @end
 
 @implementation SCRenameCrbFavoriteRspBuilder
-@synthesize resultScrenameCrbFavoriteRsp;
-- (instancetype) init {
+@synthesize result;
+- (id) init {
   if ((self = [super init])) {
-    self.resultScrenameCrbFavoriteRsp = [[SCRenameCrbFavoriteRsp alloc] init];
+    self.result = [[SCRenameCrbFavoriteRsp alloc] init];
   }
   return self;
 }
 - (PBGeneratedMessage*) internalGetResult {
-  return resultScrenameCrbFavoriteRsp;
+  return result;
 }
 - (SCRenameCrbFavoriteRspBuilder*) clear {
-  self.resultScrenameCrbFavoriteRsp = [[SCRenameCrbFavoriteRsp alloc] init];
+  self.result = [[SCRenameCrbFavoriteRsp alloc] init];
   return self;
 }
 - (SCRenameCrbFavoriteRspBuilder*) clone {
-  return [SCRenameCrbFavoriteRsp builderWithPrototype:resultScrenameCrbFavoriteRsp];
+  return [SCRenameCrbFavoriteRsp builderWithPrototype:result];
 }
 - (SCRenameCrbFavoriteRsp*) defaultInstance {
   return [SCRenameCrbFavoriteRsp defaultInstance];
@@ -36170,8 +34535,8 @@ static SCRenameCrbFavoriteRsp* defaultSCRenameCrbFavoriteRspInstance = nil;
   return [self buildPartial];
 }
 - (SCRenameCrbFavoriteRsp*) buildPartial {
-  SCRenameCrbFavoriteRsp* returnMe = resultScrenameCrbFavoriteRsp;
-  self.resultScrenameCrbFavoriteRsp = nil;
+  SCRenameCrbFavoriteRsp* returnMe = result;
+  self.result = nil;
   return returnMe;
 }
 - (SCRenameCrbFavoriteRspBuilder*) mergeFrom:(SCRenameCrbFavoriteRsp*) other {
@@ -36234,65 +34599,65 @@ static SCRenameCrbFavoriteRsp* defaultSCRenameCrbFavoriteRspInstance = nil;
   }
 }
 - (BOOL) hasEErrCode {
-  return resultScrenameCrbFavoriteRsp.hasEErrCode;
+  return result.hasEErrCode;
 }
 - (ERROR_CODE_TYPE) eErrCode {
-  return resultScrenameCrbFavoriteRsp.eErrCode;
+  return result.eErrCode;
 }
 - (SCRenameCrbFavoriteRspBuilder*) setEErrCode:(ERROR_CODE_TYPE) value {
-  resultScrenameCrbFavoriteRsp.hasEErrCode = YES;
-  resultScrenameCrbFavoriteRsp.eErrCode = value;
+  result.hasEErrCode = YES;
+  result.eErrCode = value;
   return self;
 }
 - (SCRenameCrbFavoriteRspBuilder*) clearEErrCode {
-  resultScrenameCrbFavoriteRsp.hasEErrCode = NO;
-  resultScrenameCrbFavoriteRsp.eErrCode = ERROR_CODE_TYPEErrorCodeTypeSuccess;
+  result.hasEErrCode = NO;
+  result.eErrCode = ERROR_CODE_TYPEErrorCodeTypeSuccess;
   return self;
 }
 - (BOOL) hasStFavoritePokerCrbHistoryInfo {
-  return resultScrenameCrbFavoriteRsp.hasStFavoritePokerCrbHistoryInfo;
+  return result.hasStFavoritePokerCrbHistoryInfo;
 }
 - (FavoritePokerCrbHistoryInfo*) stFavoritePokerCrbHistoryInfo {
-  return resultScrenameCrbFavoriteRsp.stFavoritePokerCrbHistoryInfo;
+  return result.stFavoritePokerCrbHistoryInfo;
 }
 - (SCRenameCrbFavoriteRspBuilder*) setStFavoritePokerCrbHistoryInfo:(FavoritePokerCrbHistoryInfo*) value {
-  resultScrenameCrbFavoriteRsp.hasStFavoritePokerCrbHistoryInfo = YES;
-  resultScrenameCrbFavoriteRsp.stFavoritePokerCrbHistoryInfo = value;
+  result.hasStFavoritePokerCrbHistoryInfo = YES;
+  result.stFavoritePokerCrbHistoryInfo = value;
   return self;
 }
 - (SCRenameCrbFavoriteRspBuilder*) setStFavoritePokerCrbHistoryInfoBuilder:(FavoritePokerCrbHistoryInfoBuilder*) builderForValue {
   return [self setStFavoritePokerCrbHistoryInfo:[builderForValue build]];
 }
 - (SCRenameCrbFavoriteRspBuilder*) mergeStFavoritePokerCrbHistoryInfo:(FavoritePokerCrbHistoryInfo*) value {
-  if (resultScrenameCrbFavoriteRsp.hasStFavoritePokerCrbHistoryInfo &&
-      resultScrenameCrbFavoriteRsp.stFavoritePokerCrbHistoryInfo != [FavoritePokerCrbHistoryInfo defaultInstance]) {
-    resultScrenameCrbFavoriteRsp.stFavoritePokerCrbHistoryInfo =
-      [[[FavoritePokerCrbHistoryInfo builderWithPrototype:resultScrenameCrbFavoriteRsp.stFavoritePokerCrbHistoryInfo] mergeFrom:value] buildPartial];
+  if (result.hasStFavoritePokerCrbHistoryInfo &&
+      result.stFavoritePokerCrbHistoryInfo != [FavoritePokerCrbHistoryInfo defaultInstance]) {
+    result.stFavoritePokerCrbHistoryInfo =
+      [[[FavoritePokerCrbHistoryInfo builderWithPrototype:result.stFavoritePokerCrbHistoryInfo] mergeFrom:value] buildPartial];
   } else {
-    resultScrenameCrbFavoriteRsp.stFavoritePokerCrbHistoryInfo = value;
+    result.stFavoritePokerCrbHistoryInfo = value;
   }
-  resultScrenameCrbFavoriteRsp.hasStFavoritePokerCrbHistoryInfo = YES;
+  result.hasStFavoritePokerCrbHistoryInfo = YES;
   return self;
 }
 - (SCRenameCrbFavoriteRspBuilder*) clearStFavoritePokerCrbHistoryInfo {
-  resultScrenameCrbFavoriteRsp.hasStFavoritePokerCrbHistoryInfo = NO;
-  resultScrenameCrbFavoriteRsp.stFavoritePokerCrbHistoryInfo = [FavoritePokerCrbHistoryInfo defaultInstance];
+  result.hasStFavoritePokerCrbHistoryInfo = NO;
+  result.stFavoritePokerCrbHistoryInfo = [FavoritePokerCrbHistoryInfo defaultInstance];
   return self;
 }
 - (BOOL) hasBSaved {
-  return resultScrenameCrbFavoriteRsp.hasBSaved;
+  return result.hasBSaved;
 }
 - (SInt32) bSaved {
-  return resultScrenameCrbFavoriteRsp.bSaved;
+  return result.bSaved;
 }
 - (SCRenameCrbFavoriteRspBuilder*) setBSaved:(SInt32) value {
-  resultScrenameCrbFavoriteRsp.hasBSaved = YES;
-  resultScrenameCrbFavoriteRsp.bSaved = value;
+  result.hasBSaved = YES;
+  result.bSaved = value;
   return self;
 }
 - (SCRenameCrbFavoriteRspBuilder*) clearBSaved {
-  resultScrenameCrbFavoriteRsp.hasBSaved = NO;
-  resultScrenameCrbFavoriteRsp.bSaved = 0;
+  result.hasBSaved = NO;
+  result.bSaved = 0;
   return self;
 }
 @end
@@ -36314,67 +34679,67 @@ static SCRenameCrbFavoriteRsp* defaultSCRenameCrbFavoriteRspInstance = nil;
 - (BOOL) hasUuid {
   return !!hasUuid_;
 }
-- (void) setHasUuid:(BOOL) _value_ {
-  hasUuid_ = !!_value_;
+- (void) setHasUuid:(BOOL) value_ {
+  hasUuid_ = !!value_;
 }
 @synthesize uuid;
 - (BOOL) hasLSaveUserUuid {
   return !!hasLSaveUserUuid_;
 }
-- (void) setHasLSaveUserUuid:(BOOL) _value_ {
-  hasLSaveUserUuid_ = !!_value_;
+- (void) setHasLSaveUserUuid:(BOOL) value_ {
+  hasLSaveUserUuid_ = !!value_;
 }
 @synthesize lSaveUserUuid;
 - (BOOL) hasLRoomId {
   return !!hasLRoomId_;
 }
-- (void) setHasLRoomId:(BOOL) _value_ {
-  hasLRoomId_ = !!_value_;
+- (void) setHasLRoomId:(BOOL) value_ {
+  hasLRoomId_ = !!value_;
 }
 @synthesize lRoomId;
 - (BOOL) hasLHandId {
   return !!hasLHandId_;
 }
-- (void) setHasLHandId:(BOOL) _value_ {
-  hasLHandId_ = !!_value_;
+- (void) setHasLHandId:(BOOL) value_ {
+  hasLHandId_ = !!value_;
 }
 @synthesize lHandId;
 - (BOOL) hasSFavoriteUrl {
   return !!hasSFavoriteUrl_;
 }
-- (void) setHasSFavoriteUrl:(BOOL) _value_ {
-  hasSFavoriteUrl_ = !!_value_;
+- (void) setHasSFavoriteUrl:(BOOL) value_ {
+  hasSFavoriteUrl_ = !!value_;
 }
 @synthesize sFavoriteUrl;
 - (BOOL) hasESaveFavoriteType {
   return !!hasESaveFavoriteType_;
 }
-- (void) setHasESaveFavoriteType:(BOOL) _value_ {
-  hasESaveFavoriteType_ = !!_value_;
+- (void) setHasESaveFavoriteType:(BOOL) value_ {
+  hasESaveFavoriteType_ = !!value_;
 }
 @synthesize eSaveFavoriteType;
 - (BOOL) hasELanguageType {
   return !!hasELanguageType_;
 }
-- (void) setHasELanguageType:(BOOL) _value_ {
-  hasELanguageType_ = !!_value_;
+- (void) setHasELanguageType:(BOOL) value_ {
+  hasELanguageType_ = !!value_;
 }
 @synthesize eLanguageType;
 - (BOOL) hasBAnonymous {
   return !!hasBAnonymous_;
 }
-- (void) setHasBAnonymous:(BOOL) _value_ {
-  hasBAnonymous_ = !!_value_;
+- (void) setHasBAnonymous:(BOOL) value_ {
+  hasBAnonymous_ = !!value_;
 }
 @synthesize bAnonymous;
 - (BOOL) hasILanguageType {
   return !!hasILanguageType_;
 }
-- (void) setHasILanguageType:(BOOL) _value_ {
-  hasILanguageType_ = !!_value_;
+- (void) setHasILanguageType:(BOOL) value_ {
+  hasILanguageType_ = !!value_;
 }
 @synthesize iLanguageType;
-- (instancetype) init {
+- (id) init {
   if ((self = [super init])) {
     self.uuid = 0L;
     self.lSaveUserUuid = 0L;
@@ -36394,10 +34759,10 @@ static CSShareCrbFavorite* defaultCSShareCrbFavoriteInstance = nil;
     defaultCSShareCrbFavoriteInstance = [[CSShareCrbFavorite alloc] init];
   }
 }
-+ (instancetype) defaultInstance {
++ (CSShareCrbFavorite*) defaultInstance {
   return defaultCSShareCrbFavoriteInstance;
 }
-- (instancetype) defaultInstance {
+- (CSShareCrbFavorite*) defaultInstance {
   return defaultCSShareCrbFavoriteInstance;
 }
 - (BOOL) isInitialized {
@@ -36521,10 +34886,10 @@ static CSShareCrbFavorite* defaultCSShareCrbFavoriteInstance = nil;
     [output appendFormat:@"%@%@: %@\n", indent, @"sFavoriteUrl", self.sFavoriteUrl];
   }
   if (self.hasESaveFavoriteType) {
-    [output appendFormat:@"%@%@: %@\n", indent, @"eSaveFavoriteType", NSStringFromSAVE_FAVORITE_TYPE(self.eSaveFavoriteType)];
+    [output appendFormat:@"%@%@: %d\n", indent, @"eSaveFavoriteType", self.eSaveFavoriteType];
   }
   if (self.hasELanguageType) {
-    [output appendFormat:@"%@%@: %@\n", indent, @"eLanguageType", NSStringFromLANGUAGE_TYPE(self.eLanguageType)];
+    [output appendFormat:@"%@%@: %d\n", indent, @"eLanguageType", self.eLanguageType];
   }
   if (self.hasBAnonymous) {
     [output appendFormat:@"%@%@: %@\n", indent, @"bAnonymous", [NSNumber numberWithInteger:self.bAnonymous]];
@@ -36533,36 +34898,6 @@ static CSShareCrbFavorite* defaultCSShareCrbFavoriteInstance = nil;
     [output appendFormat:@"%@%@: %@\n", indent, @"iLanguageType", [NSNumber numberWithInteger:self.iLanguageType]];
   }
   [self.unknownFields writeDescriptionTo:output withIndent:indent];
-}
-- (void) storeInDictionary:(NSMutableDictionary *)dictionary {
-  if (self.hasUuid) {
-    [dictionary setObject: [NSNumber numberWithLongLong:self.uuid] forKey: @"uuid"];
-  }
-  if (self.hasLSaveUserUuid) {
-    [dictionary setObject: [NSNumber numberWithLongLong:self.lSaveUserUuid] forKey: @"lSaveUserUuid"];
-  }
-  if (self.hasLRoomId) {
-    [dictionary setObject: [NSNumber numberWithLongLong:self.lRoomId] forKey: @"lRoomId"];
-  }
-  if (self.hasLHandId) {
-    [dictionary setObject: [NSNumber numberWithLongLong:self.lHandId] forKey: @"lHandId"];
-  }
-  if (self.hasSFavoriteUrl) {
-    [dictionary setObject: self.sFavoriteUrl forKey: @"sFavoriteUrl"];
-  }
-  if (self.hasESaveFavoriteType) {
-    [dictionary setObject: @(self.eSaveFavoriteType) forKey: @"eSaveFavoriteType"];
-  }
-  if (self.hasELanguageType) {
-    [dictionary setObject: @(self.eLanguageType) forKey: @"eLanguageType"];
-  }
-  if (self.hasBAnonymous) {
-    [dictionary setObject: [NSNumber numberWithInteger:self.bAnonymous] forKey: @"bAnonymous"];
-  }
-  if (self.hasILanguageType) {
-    [dictionary setObject: [NSNumber numberWithInteger:self.iLanguageType] forKey: @"iLanguageType"];
-  }
-  [self.unknownFields storeInDictionary:dictionary];
 }
 - (BOOL) isEqual:(id)other {
   if (other == self) {
@@ -36628,26 +34963,26 @@ static CSShareCrbFavorite* defaultCSShareCrbFavoriteInstance = nil;
 @end
 
 @interface CSShareCrbFavoriteBuilder()
-@property (strong) CSShareCrbFavorite* resultCsshareCrbFavorite;
+@property (strong) CSShareCrbFavorite* result;
 @end
 
 @implementation CSShareCrbFavoriteBuilder
-@synthesize resultCsshareCrbFavorite;
-- (instancetype) init {
+@synthesize result;
+- (id) init {
   if ((self = [super init])) {
-    self.resultCsshareCrbFavorite = [[CSShareCrbFavorite alloc] init];
+    self.result = [[CSShareCrbFavorite alloc] init];
   }
   return self;
 }
 - (PBGeneratedMessage*) internalGetResult {
-  return resultCsshareCrbFavorite;
+  return result;
 }
 - (CSShareCrbFavoriteBuilder*) clear {
-  self.resultCsshareCrbFavorite = [[CSShareCrbFavorite alloc] init];
+  self.result = [[CSShareCrbFavorite alloc] init];
   return self;
 }
 - (CSShareCrbFavoriteBuilder*) clone {
-  return [CSShareCrbFavorite builderWithPrototype:resultCsshareCrbFavorite];
+  return [CSShareCrbFavorite builderWithPrototype:result];
 }
 - (CSShareCrbFavorite*) defaultInstance {
   return [CSShareCrbFavorite defaultInstance];
@@ -36657,8 +34992,8 @@ static CSShareCrbFavorite* defaultCSShareCrbFavoriteInstance = nil;
   return [self buildPartial];
 }
 - (CSShareCrbFavorite*) buildPartial {
-  CSShareCrbFavorite* returnMe = resultCsshareCrbFavorite;
-  self.resultCsshareCrbFavorite = nil;
+  CSShareCrbFavorite* returnMe = result;
+  self.result = nil;
   return returnMe;
 }
 - (CSShareCrbFavoriteBuilder*) mergeFrom:(CSShareCrbFavorite*) other {
@@ -36763,147 +35098,147 @@ static CSShareCrbFavorite* defaultCSShareCrbFavoriteInstance = nil;
   }
 }
 - (BOOL) hasUuid {
-  return resultCsshareCrbFavorite.hasUuid;
+  return result.hasUuid;
 }
 - (SInt64) uuid {
-  return resultCsshareCrbFavorite.uuid;
+  return result.uuid;
 }
 - (CSShareCrbFavoriteBuilder*) setUuid:(SInt64) value {
-  resultCsshareCrbFavorite.hasUuid = YES;
-  resultCsshareCrbFavorite.uuid = value;
+  result.hasUuid = YES;
+  result.uuid = value;
   return self;
 }
 - (CSShareCrbFavoriteBuilder*) clearUuid {
-  resultCsshareCrbFavorite.hasUuid = NO;
-  resultCsshareCrbFavorite.uuid = 0L;
+  result.hasUuid = NO;
+  result.uuid = 0L;
   return self;
 }
 - (BOOL) hasLSaveUserUuid {
-  return resultCsshareCrbFavorite.hasLSaveUserUuid;
+  return result.hasLSaveUserUuid;
 }
 - (SInt64) lSaveUserUuid {
-  return resultCsshareCrbFavorite.lSaveUserUuid;
+  return result.lSaveUserUuid;
 }
 - (CSShareCrbFavoriteBuilder*) setLSaveUserUuid:(SInt64) value {
-  resultCsshareCrbFavorite.hasLSaveUserUuid = YES;
-  resultCsshareCrbFavorite.lSaveUserUuid = value;
+  result.hasLSaveUserUuid = YES;
+  result.lSaveUserUuid = value;
   return self;
 }
 - (CSShareCrbFavoriteBuilder*) clearLSaveUserUuid {
-  resultCsshareCrbFavorite.hasLSaveUserUuid = NO;
-  resultCsshareCrbFavorite.lSaveUserUuid = 0L;
+  result.hasLSaveUserUuid = NO;
+  result.lSaveUserUuid = 0L;
   return self;
 }
 - (BOOL) hasLRoomId {
-  return resultCsshareCrbFavorite.hasLRoomId;
+  return result.hasLRoomId;
 }
 - (SInt64) lRoomId {
-  return resultCsshareCrbFavorite.lRoomId;
+  return result.lRoomId;
 }
 - (CSShareCrbFavoriteBuilder*) setLRoomId:(SInt64) value {
-  resultCsshareCrbFavorite.hasLRoomId = YES;
-  resultCsshareCrbFavorite.lRoomId = value;
+  result.hasLRoomId = YES;
+  result.lRoomId = value;
   return self;
 }
 - (CSShareCrbFavoriteBuilder*) clearLRoomId {
-  resultCsshareCrbFavorite.hasLRoomId = NO;
-  resultCsshareCrbFavorite.lRoomId = 0L;
+  result.hasLRoomId = NO;
+  result.lRoomId = 0L;
   return self;
 }
 - (BOOL) hasLHandId {
-  return resultCsshareCrbFavorite.hasLHandId;
+  return result.hasLHandId;
 }
 - (SInt64) lHandId {
-  return resultCsshareCrbFavorite.lHandId;
+  return result.lHandId;
 }
 - (CSShareCrbFavoriteBuilder*) setLHandId:(SInt64) value {
-  resultCsshareCrbFavorite.hasLHandId = YES;
-  resultCsshareCrbFavorite.lHandId = value;
+  result.hasLHandId = YES;
+  result.lHandId = value;
   return self;
 }
 - (CSShareCrbFavoriteBuilder*) clearLHandId {
-  resultCsshareCrbFavorite.hasLHandId = NO;
-  resultCsshareCrbFavorite.lHandId = 0L;
+  result.hasLHandId = NO;
+  result.lHandId = 0L;
   return self;
 }
 - (BOOL) hasSFavoriteUrl {
-  return resultCsshareCrbFavorite.hasSFavoriteUrl;
+  return result.hasSFavoriteUrl;
 }
 - (NSString*) sFavoriteUrl {
-  return resultCsshareCrbFavorite.sFavoriteUrl;
+  return result.sFavoriteUrl;
 }
 - (CSShareCrbFavoriteBuilder*) setSFavoriteUrl:(NSString*) value {
-  resultCsshareCrbFavorite.hasSFavoriteUrl = YES;
-  resultCsshareCrbFavorite.sFavoriteUrl = value;
+  result.hasSFavoriteUrl = YES;
+  result.sFavoriteUrl = value;
   return self;
 }
 - (CSShareCrbFavoriteBuilder*) clearSFavoriteUrl {
-  resultCsshareCrbFavorite.hasSFavoriteUrl = NO;
-  resultCsshareCrbFavorite.sFavoriteUrl = @"";
+  result.hasSFavoriteUrl = NO;
+  result.sFavoriteUrl = @"";
   return self;
 }
 - (BOOL) hasESaveFavoriteType {
-  return resultCsshareCrbFavorite.hasESaveFavoriteType;
+  return result.hasESaveFavoriteType;
 }
 - (SAVE_FAVORITE_TYPE) eSaveFavoriteType {
-  return resultCsshareCrbFavorite.eSaveFavoriteType;
+  return result.eSaveFavoriteType;
 }
 - (CSShareCrbFavoriteBuilder*) setESaveFavoriteType:(SAVE_FAVORITE_TYPE) value {
-  resultCsshareCrbFavorite.hasESaveFavoriteType = YES;
-  resultCsshareCrbFavorite.eSaveFavoriteType = value;
+  result.hasESaveFavoriteType = YES;
+  result.eSaveFavoriteType = value;
   return self;
 }
 - (CSShareCrbFavoriteBuilder*) clearESaveFavoriteType {
-  resultCsshareCrbFavorite.hasESaveFavoriteType = NO;
-  resultCsshareCrbFavorite.eSaveFavoriteType = SAVE_FAVORITE_TYPESaveFavoriteTypeId;
+  result.hasESaveFavoriteType = NO;
+  result.eSaveFavoriteType = SAVE_FAVORITE_TYPESaveFavoriteTypeId;
   return self;
 }
 - (BOOL) hasELanguageType {
-  return resultCsshareCrbFavorite.hasELanguageType;
+  return result.hasELanguageType;
 }
 - (LANGUAGE_TYPE) eLanguageType {
-  return resultCsshareCrbFavorite.eLanguageType;
+  return result.eLanguageType;
 }
 - (CSShareCrbFavoriteBuilder*) setELanguageType:(LANGUAGE_TYPE) value {
-  resultCsshareCrbFavorite.hasELanguageType = YES;
-  resultCsshareCrbFavorite.eLanguageType = value;
+  result.hasELanguageType = YES;
+  result.eLanguageType = value;
   return self;
 }
 - (CSShareCrbFavoriteBuilder*) clearELanguageType {
-  resultCsshareCrbFavorite.hasELanguageType = NO;
-  resultCsshareCrbFavorite.eLanguageType = LANGUAGE_TYPELanguageTypeSimplifiedChinese;
+  result.hasELanguageType = NO;
+  result.eLanguageType = LANGUAGE_TYPELanguageTypeSimplifiedChinese;
   return self;
 }
 - (BOOL) hasBAnonymous {
-  return resultCsshareCrbFavorite.hasBAnonymous;
+  return result.hasBAnonymous;
 }
 - (SInt32) bAnonymous {
-  return resultCsshareCrbFavorite.bAnonymous;
+  return result.bAnonymous;
 }
 - (CSShareCrbFavoriteBuilder*) setBAnonymous:(SInt32) value {
-  resultCsshareCrbFavorite.hasBAnonymous = YES;
-  resultCsshareCrbFavorite.bAnonymous = value;
+  result.hasBAnonymous = YES;
+  result.bAnonymous = value;
   return self;
 }
 - (CSShareCrbFavoriteBuilder*) clearBAnonymous {
-  resultCsshareCrbFavorite.hasBAnonymous = NO;
-  resultCsshareCrbFavorite.bAnonymous = 0;
+  result.hasBAnonymous = NO;
+  result.bAnonymous = 0;
   return self;
 }
 - (BOOL) hasILanguageType {
-  return resultCsshareCrbFavorite.hasILanguageType;
+  return result.hasILanguageType;
 }
 - (SInt32) iLanguageType {
-  return resultCsshareCrbFavorite.iLanguageType;
+  return result.iLanguageType;
 }
 - (CSShareCrbFavoriteBuilder*) setILanguageType:(SInt32) value {
-  resultCsshareCrbFavorite.hasILanguageType = YES;
-  resultCsshareCrbFavorite.iLanguageType = value;
+  result.hasILanguageType = YES;
+  result.iLanguageType = value;
   return self;
 }
 - (CSShareCrbFavoriteBuilder*) clearILanguageType {
-  resultCsshareCrbFavorite.hasILanguageType = NO;
-  resultCsshareCrbFavorite.iLanguageType = 0;
+  result.hasILanguageType = NO;
+  result.iLanguageType = 0;
   return self;
 }
 @end
@@ -36920,32 +35255,32 @@ static CSShareCrbFavorite* defaultCSShareCrbFavoriteInstance = nil;
 - (BOOL) hasEErrCode {
   return !!hasEErrCode_;
 }
-- (void) setHasEErrCode:(BOOL) _value_ {
-  hasEErrCode_ = !!_value_;
+- (void) setHasEErrCode:(BOOL) value_ {
+  hasEErrCode_ = !!value_;
 }
 @synthesize eErrCode;
 - (BOOL) hasStFavoritePokerCrbHistoryInfo {
   return !!hasStFavoritePokerCrbHistoryInfo_;
 }
-- (void) setHasStFavoritePokerCrbHistoryInfo:(BOOL) _value_ {
-  hasStFavoritePokerCrbHistoryInfo_ = !!_value_;
+- (void) setHasStFavoritePokerCrbHistoryInfo:(BOOL) value_ {
+  hasStFavoritePokerCrbHistoryInfo_ = !!value_;
 }
 @synthesize stFavoritePokerCrbHistoryInfo;
 - (BOOL) hasLGameRoomId {
   return !!hasLGameRoomId_;
 }
-- (void) setHasLGameRoomId:(BOOL) _value_ {
-  hasLGameRoomId_ = !!_value_;
+- (void) setHasLGameRoomId:(BOOL) value_ {
+  hasLGameRoomId_ = !!value_;
 }
 @synthesize lGameRoomId;
 - (BOOL) hasBAnonymous {
   return !!hasBAnonymous_;
 }
-- (void) setHasBAnonymous:(BOOL) _value_ {
-  hasBAnonymous_ = !!_value_;
+- (void) setHasBAnonymous:(BOOL) value_ {
+  hasBAnonymous_ = !!value_;
 }
 @synthesize bAnonymous;
-- (instancetype) init {
+- (id) init {
   if ((self = [super init])) {
     self.eErrCode = ERROR_CODE_TYPEErrorCodeTypeSuccess;
     self.stFavoritePokerCrbHistoryInfo = [FavoritePokerCrbHistoryInfo defaultInstance];
@@ -36960,10 +35295,10 @@ static SCShareCrbFavoriteRsp* defaultSCShareCrbFavoriteRspInstance = nil;
     defaultSCShareCrbFavoriteRspInstance = [[SCShareCrbFavoriteRsp alloc] init];
   }
 }
-+ (instancetype) defaultInstance {
++ (SCShareCrbFavoriteRsp*) defaultInstance {
   return defaultSCShareCrbFavoriteRspInstance;
 }
-- (instancetype) defaultInstance {
+- (SCShareCrbFavoriteRsp*) defaultInstance {
   return defaultSCShareCrbFavoriteRspInstance;
 }
 - (BOOL) isInitialized {
@@ -37047,7 +35382,7 @@ static SCShareCrbFavoriteRsp* defaultSCShareCrbFavoriteRspInstance = nil;
 }
 - (void) writeDescriptionTo:(NSMutableString*) output withIndent:(NSString*) indent {
   if (self.hasEErrCode) {
-    [output appendFormat:@"%@%@: %@\n", indent, @"eErrCode", NSStringFromERROR_CODE_TYPE(self.eErrCode)];
+    [output appendFormat:@"%@%@: %d\n", indent, @"eErrCode", self.eErrCode];
   }
   if (self.hasStFavoritePokerCrbHistoryInfo) {
     [output appendFormat:@"%@%@ {\n", indent, @"stFavoritePokerCrbHistoryInfo"];
@@ -37062,23 +35397,6 @@ static SCShareCrbFavoriteRsp* defaultSCShareCrbFavoriteRspInstance = nil;
     [output appendFormat:@"%@%@: %@\n", indent, @"bAnonymous", [NSNumber numberWithInteger:self.bAnonymous]];
   }
   [self.unknownFields writeDescriptionTo:output withIndent:indent];
-}
-- (void) storeInDictionary:(NSMutableDictionary *)dictionary {
-  if (self.hasEErrCode) {
-    [dictionary setObject: @(self.eErrCode) forKey: @"eErrCode"];
-  }
-  if (self.hasStFavoritePokerCrbHistoryInfo) {
-   NSMutableDictionary *messageDictionary = [NSMutableDictionary dictionary]; 
-   [self.stFavoritePokerCrbHistoryInfo storeInDictionary:messageDictionary];
-   [dictionary setObject:[NSDictionary dictionaryWithDictionary:messageDictionary] forKey:@"stFavoritePokerCrbHistoryInfo"];
-  }
-  if (self.hasLGameRoomId) {
-    [dictionary setObject: [NSNumber numberWithLongLong:self.lGameRoomId] forKey: @"lGameRoomId"];
-  }
-  if (self.hasBAnonymous) {
-    [dictionary setObject: [NSNumber numberWithInteger:self.bAnonymous] forKey: @"bAnonymous"];
-  }
-  [self.unknownFields storeInDictionary:dictionary];
 }
 - (BOOL) isEqual:(id)other {
   if (other == self) {
@@ -37119,26 +35437,26 @@ static SCShareCrbFavoriteRsp* defaultSCShareCrbFavoriteRspInstance = nil;
 @end
 
 @interface SCShareCrbFavoriteRspBuilder()
-@property (strong) SCShareCrbFavoriteRsp* resultScshareCrbFavoriteRsp;
+@property (strong) SCShareCrbFavoriteRsp* result;
 @end
 
 @implementation SCShareCrbFavoriteRspBuilder
-@synthesize resultScshareCrbFavoriteRsp;
-- (instancetype) init {
+@synthesize result;
+- (id) init {
   if ((self = [super init])) {
-    self.resultScshareCrbFavoriteRsp = [[SCShareCrbFavoriteRsp alloc] init];
+    self.result = [[SCShareCrbFavoriteRsp alloc] init];
   }
   return self;
 }
 - (PBGeneratedMessage*) internalGetResult {
-  return resultScshareCrbFavoriteRsp;
+  return result;
 }
 - (SCShareCrbFavoriteRspBuilder*) clear {
-  self.resultScshareCrbFavoriteRsp = [[SCShareCrbFavoriteRsp alloc] init];
+  self.result = [[SCShareCrbFavoriteRsp alloc] init];
   return self;
 }
 - (SCShareCrbFavoriteRspBuilder*) clone {
-  return [SCShareCrbFavoriteRsp builderWithPrototype:resultScshareCrbFavoriteRsp];
+  return [SCShareCrbFavoriteRsp builderWithPrototype:result];
 }
 - (SCShareCrbFavoriteRsp*) defaultInstance {
   return [SCShareCrbFavoriteRsp defaultInstance];
@@ -37148,8 +35466,8 @@ static SCShareCrbFavoriteRsp* defaultSCShareCrbFavoriteRspInstance = nil;
   return [self buildPartial];
 }
 - (SCShareCrbFavoriteRsp*) buildPartial {
-  SCShareCrbFavoriteRsp* returnMe = resultScshareCrbFavoriteRsp;
-  self.resultScshareCrbFavoriteRsp = nil;
+  SCShareCrbFavoriteRsp* returnMe = result;
+  self.result = nil;
   return returnMe;
 }
 - (SCShareCrbFavoriteRspBuilder*) mergeFrom:(SCShareCrbFavoriteRsp*) other {
@@ -37219,81 +35537,81 @@ static SCShareCrbFavoriteRsp* defaultSCShareCrbFavoriteRspInstance = nil;
   }
 }
 - (BOOL) hasEErrCode {
-  return resultScshareCrbFavoriteRsp.hasEErrCode;
+  return result.hasEErrCode;
 }
 - (ERROR_CODE_TYPE) eErrCode {
-  return resultScshareCrbFavoriteRsp.eErrCode;
+  return result.eErrCode;
 }
 - (SCShareCrbFavoriteRspBuilder*) setEErrCode:(ERROR_CODE_TYPE) value {
-  resultScshareCrbFavoriteRsp.hasEErrCode = YES;
-  resultScshareCrbFavoriteRsp.eErrCode = value;
+  result.hasEErrCode = YES;
+  result.eErrCode = value;
   return self;
 }
 - (SCShareCrbFavoriteRspBuilder*) clearEErrCode {
-  resultScshareCrbFavoriteRsp.hasEErrCode = NO;
-  resultScshareCrbFavoriteRsp.eErrCode = ERROR_CODE_TYPEErrorCodeTypeSuccess;
+  result.hasEErrCode = NO;
+  result.eErrCode = ERROR_CODE_TYPEErrorCodeTypeSuccess;
   return self;
 }
 - (BOOL) hasStFavoritePokerCrbHistoryInfo {
-  return resultScshareCrbFavoriteRsp.hasStFavoritePokerCrbHistoryInfo;
+  return result.hasStFavoritePokerCrbHistoryInfo;
 }
 - (FavoritePokerCrbHistoryInfo*) stFavoritePokerCrbHistoryInfo {
-  return resultScshareCrbFavoriteRsp.stFavoritePokerCrbHistoryInfo;
+  return result.stFavoritePokerCrbHistoryInfo;
 }
 - (SCShareCrbFavoriteRspBuilder*) setStFavoritePokerCrbHistoryInfo:(FavoritePokerCrbHistoryInfo*) value {
-  resultScshareCrbFavoriteRsp.hasStFavoritePokerCrbHistoryInfo = YES;
-  resultScshareCrbFavoriteRsp.stFavoritePokerCrbHistoryInfo = value;
+  result.hasStFavoritePokerCrbHistoryInfo = YES;
+  result.stFavoritePokerCrbHistoryInfo = value;
   return self;
 }
 - (SCShareCrbFavoriteRspBuilder*) setStFavoritePokerCrbHistoryInfoBuilder:(FavoritePokerCrbHistoryInfoBuilder*) builderForValue {
   return [self setStFavoritePokerCrbHistoryInfo:[builderForValue build]];
 }
 - (SCShareCrbFavoriteRspBuilder*) mergeStFavoritePokerCrbHistoryInfo:(FavoritePokerCrbHistoryInfo*) value {
-  if (resultScshareCrbFavoriteRsp.hasStFavoritePokerCrbHistoryInfo &&
-      resultScshareCrbFavoriteRsp.stFavoritePokerCrbHistoryInfo != [FavoritePokerCrbHistoryInfo defaultInstance]) {
-    resultScshareCrbFavoriteRsp.stFavoritePokerCrbHistoryInfo =
-      [[[FavoritePokerCrbHistoryInfo builderWithPrototype:resultScshareCrbFavoriteRsp.stFavoritePokerCrbHistoryInfo] mergeFrom:value] buildPartial];
+  if (result.hasStFavoritePokerCrbHistoryInfo &&
+      result.stFavoritePokerCrbHistoryInfo != [FavoritePokerCrbHistoryInfo defaultInstance]) {
+    result.stFavoritePokerCrbHistoryInfo =
+      [[[FavoritePokerCrbHistoryInfo builderWithPrototype:result.stFavoritePokerCrbHistoryInfo] mergeFrom:value] buildPartial];
   } else {
-    resultScshareCrbFavoriteRsp.stFavoritePokerCrbHistoryInfo = value;
+    result.stFavoritePokerCrbHistoryInfo = value;
   }
-  resultScshareCrbFavoriteRsp.hasStFavoritePokerCrbHistoryInfo = YES;
+  result.hasStFavoritePokerCrbHistoryInfo = YES;
   return self;
 }
 - (SCShareCrbFavoriteRspBuilder*) clearStFavoritePokerCrbHistoryInfo {
-  resultScshareCrbFavoriteRsp.hasStFavoritePokerCrbHistoryInfo = NO;
-  resultScshareCrbFavoriteRsp.stFavoritePokerCrbHistoryInfo = [FavoritePokerCrbHistoryInfo defaultInstance];
+  result.hasStFavoritePokerCrbHistoryInfo = NO;
+  result.stFavoritePokerCrbHistoryInfo = [FavoritePokerCrbHistoryInfo defaultInstance];
   return self;
 }
 - (BOOL) hasLGameRoomId {
-  return resultScshareCrbFavoriteRsp.hasLGameRoomId;
+  return result.hasLGameRoomId;
 }
 - (SInt64) lGameRoomId {
-  return resultScshareCrbFavoriteRsp.lGameRoomId;
+  return result.lGameRoomId;
 }
 - (SCShareCrbFavoriteRspBuilder*) setLGameRoomId:(SInt64) value {
-  resultScshareCrbFavoriteRsp.hasLGameRoomId = YES;
-  resultScshareCrbFavoriteRsp.lGameRoomId = value;
+  result.hasLGameRoomId = YES;
+  result.lGameRoomId = value;
   return self;
 }
 - (SCShareCrbFavoriteRspBuilder*) clearLGameRoomId {
-  resultScshareCrbFavoriteRsp.hasLGameRoomId = NO;
-  resultScshareCrbFavoriteRsp.lGameRoomId = 0L;
+  result.hasLGameRoomId = NO;
+  result.lGameRoomId = 0L;
   return self;
 }
 - (BOOL) hasBAnonymous {
-  return resultScshareCrbFavoriteRsp.hasBAnonymous;
+  return result.hasBAnonymous;
 }
 - (SInt32) bAnonymous {
-  return resultScshareCrbFavoriteRsp.bAnonymous;
+  return result.bAnonymous;
 }
 - (SCShareCrbFavoriteRspBuilder*) setBAnonymous:(SInt32) value {
-  resultScshareCrbFavoriteRsp.hasBAnonymous = YES;
-  resultScshareCrbFavoriteRsp.bAnonymous = value;
+  result.hasBAnonymous = YES;
+  result.bAnonymous = value;
   return self;
 }
 - (SCShareCrbFavoriteRspBuilder*) clearBAnonymous {
-  resultScshareCrbFavoriteRsp.hasBAnonymous = NO;
-  resultScshareCrbFavoriteRsp.bAnonymous = 0;
+  result.hasBAnonymous = NO;
+  result.bAnonymous = 0;
   return self;
 }
 @end
@@ -37310,32 +35628,32 @@ static SCShareCrbFavoriteRsp* defaultSCShareCrbFavoriteRspInstance = nil;
 - (BOOL) hasUuid {
   return !!hasUuid_;
 }
-- (void) setHasUuid:(BOOL) _value_ {
-  hasUuid_ = !!_value_;
+- (void) setHasUuid:(BOOL) value_ {
+  hasUuid_ = !!value_;
 }
 @synthesize uuid;
 - (BOOL) hasLSaveUserUuid {
   return !!hasLSaveUserUuid_;
 }
-- (void) setHasLSaveUserUuid:(BOOL) _value_ {
-  hasLSaveUserUuid_ = !!_value_;
+- (void) setHasLSaveUserUuid:(BOOL) value_ {
+  hasLSaveUserUuid_ = !!value_;
 }
 @synthesize lSaveUserUuid;
 - (BOOL) hasLRoomId {
   return !!hasLRoomId_;
 }
-- (void) setHasLRoomId:(BOOL) _value_ {
-  hasLRoomId_ = !!_value_;
+- (void) setHasLRoomId:(BOOL) value_ {
+  hasLRoomId_ = !!value_;
 }
 @synthesize lRoomId;
 - (BOOL) hasLHandId {
   return !!hasLHandId_;
 }
-- (void) setHasLHandId:(BOOL) _value_ {
-  hasLHandId_ = !!_value_;
+- (void) setHasLHandId:(BOOL) value_ {
+  hasLHandId_ = !!value_;
 }
 @synthesize lHandId;
-- (instancetype) init {
+- (id) init {
   if ((self = [super init])) {
     self.uuid = 0L;
     self.lSaveUserUuid = 0L;
@@ -37350,10 +35668,10 @@ static CSRemoveCrbFavorite* defaultCSRemoveCrbFavoriteInstance = nil;
     defaultCSRemoveCrbFavoriteInstance = [[CSRemoveCrbFavorite alloc] init];
   }
 }
-+ (instancetype) defaultInstance {
++ (CSRemoveCrbFavorite*) defaultInstance {
   return defaultCSRemoveCrbFavoriteInstance;
 }
-- (instancetype) defaultInstance {
+- (CSRemoveCrbFavorite*) defaultInstance {
   return defaultCSRemoveCrbFavoriteInstance;
 }
 - (BOOL) isInitialized {
@@ -37454,21 +35772,6 @@ static CSRemoveCrbFavorite* defaultCSRemoveCrbFavoriteInstance = nil;
   }
   [self.unknownFields writeDescriptionTo:output withIndent:indent];
 }
-- (void) storeInDictionary:(NSMutableDictionary *)dictionary {
-  if (self.hasUuid) {
-    [dictionary setObject: [NSNumber numberWithLongLong:self.uuid] forKey: @"uuid"];
-  }
-  if (self.hasLSaveUserUuid) {
-    [dictionary setObject: [NSNumber numberWithLongLong:self.lSaveUserUuid] forKey: @"lSaveUserUuid"];
-  }
-  if (self.hasLRoomId) {
-    [dictionary setObject: [NSNumber numberWithLongLong:self.lRoomId] forKey: @"lRoomId"];
-  }
-  if (self.hasLHandId) {
-    [dictionary setObject: [NSNumber numberWithLongLong:self.lHandId] forKey: @"lHandId"];
-  }
-  [self.unknownFields storeInDictionary:dictionary];
-}
 - (BOOL) isEqual:(id)other {
   if (other == self) {
     return YES;
@@ -37508,26 +35811,26 @@ static CSRemoveCrbFavorite* defaultCSRemoveCrbFavoriteInstance = nil;
 @end
 
 @interface CSRemoveCrbFavoriteBuilder()
-@property (strong) CSRemoveCrbFavorite* resultCsremoveCrbFavorite;
+@property (strong) CSRemoveCrbFavorite* result;
 @end
 
 @implementation CSRemoveCrbFavoriteBuilder
-@synthesize resultCsremoveCrbFavorite;
-- (instancetype) init {
+@synthesize result;
+- (id) init {
   if ((self = [super init])) {
-    self.resultCsremoveCrbFavorite = [[CSRemoveCrbFavorite alloc] init];
+    self.result = [[CSRemoveCrbFavorite alloc] init];
   }
   return self;
 }
 - (PBGeneratedMessage*) internalGetResult {
-  return resultCsremoveCrbFavorite;
+  return result;
 }
 - (CSRemoveCrbFavoriteBuilder*) clear {
-  self.resultCsremoveCrbFavorite = [[CSRemoveCrbFavorite alloc] init];
+  self.result = [[CSRemoveCrbFavorite alloc] init];
   return self;
 }
 - (CSRemoveCrbFavoriteBuilder*) clone {
-  return [CSRemoveCrbFavorite builderWithPrototype:resultCsremoveCrbFavorite];
+  return [CSRemoveCrbFavorite builderWithPrototype:result];
 }
 - (CSRemoveCrbFavorite*) defaultInstance {
   return [CSRemoveCrbFavorite defaultInstance];
@@ -37537,8 +35840,8 @@ static CSRemoveCrbFavorite* defaultCSRemoveCrbFavoriteInstance = nil;
   return [self buildPartial];
 }
 - (CSRemoveCrbFavorite*) buildPartial {
-  CSRemoveCrbFavorite* returnMe = resultCsremoveCrbFavorite;
-  self.resultCsremoveCrbFavorite = nil;
+  CSRemoveCrbFavorite* returnMe = result;
+  self.result = nil;
   return returnMe;
 }
 - (CSRemoveCrbFavoriteBuilder*) mergeFrom:(CSRemoveCrbFavorite*) other {
@@ -37598,67 +35901,67 @@ static CSRemoveCrbFavorite* defaultCSRemoveCrbFavoriteInstance = nil;
   }
 }
 - (BOOL) hasUuid {
-  return resultCsremoveCrbFavorite.hasUuid;
+  return result.hasUuid;
 }
 - (SInt64) uuid {
-  return resultCsremoveCrbFavorite.uuid;
+  return result.uuid;
 }
 - (CSRemoveCrbFavoriteBuilder*) setUuid:(SInt64) value {
-  resultCsremoveCrbFavorite.hasUuid = YES;
-  resultCsremoveCrbFavorite.uuid = value;
+  result.hasUuid = YES;
+  result.uuid = value;
   return self;
 }
 - (CSRemoveCrbFavoriteBuilder*) clearUuid {
-  resultCsremoveCrbFavorite.hasUuid = NO;
-  resultCsremoveCrbFavorite.uuid = 0L;
+  result.hasUuid = NO;
+  result.uuid = 0L;
   return self;
 }
 - (BOOL) hasLSaveUserUuid {
-  return resultCsremoveCrbFavorite.hasLSaveUserUuid;
+  return result.hasLSaveUserUuid;
 }
 - (SInt64) lSaveUserUuid {
-  return resultCsremoveCrbFavorite.lSaveUserUuid;
+  return result.lSaveUserUuid;
 }
 - (CSRemoveCrbFavoriteBuilder*) setLSaveUserUuid:(SInt64) value {
-  resultCsremoveCrbFavorite.hasLSaveUserUuid = YES;
-  resultCsremoveCrbFavorite.lSaveUserUuid = value;
+  result.hasLSaveUserUuid = YES;
+  result.lSaveUserUuid = value;
   return self;
 }
 - (CSRemoveCrbFavoriteBuilder*) clearLSaveUserUuid {
-  resultCsremoveCrbFavorite.hasLSaveUserUuid = NO;
-  resultCsremoveCrbFavorite.lSaveUserUuid = 0L;
+  result.hasLSaveUserUuid = NO;
+  result.lSaveUserUuid = 0L;
   return self;
 }
 - (BOOL) hasLRoomId {
-  return resultCsremoveCrbFavorite.hasLRoomId;
+  return result.hasLRoomId;
 }
 - (SInt64) lRoomId {
-  return resultCsremoveCrbFavorite.lRoomId;
+  return result.lRoomId;
 }
 - (CSRemoveCrbFavoriteBuilder*) setLRoomId:(SInt64) value {
-  resultCsremoveCrbFavorite.hasLRoomId = YES;
-  resultCsremoveCrbFavorite.lRoomId = value;
+  result.hasLRoomId = YES;
+  result.lRoomId = value;
   return self;
 }
 - (CSRemoveCrbFavoriteBuilder*) clearLRoomId {
-  resultCsremoveCrbFavorite.hasLRoomId = NO;
-  resultCsremoveCrbFavorite.lRoomId = 0L;
+  result.hasLRoomId = NO;
+  result.lRoomId = 0L;
   return self;
 }
 - (BOOL) hasLHandId {
-  return resultCsremoveCrbFavorite.hasLHandId;
+  return result.hasLHandId;
 }
 - (SInt64) lHandId {
-  return resultCsremoveCrbFavorite.lHandId;
+  return result.lHandId;
 }
 - (CSRemoveCrbFavoriteBuilder*) setLHandId:(SInt64) value {
-  resultCsremoveCrbFavorite.hasLHandId = YES;
-  resultCsremoveCrbFavorite.lHandId = value;
+  result.hasLHandId = YES;
+  result.lHandId = value;
   return self;
 }
 - (CSRemoveCrbFavoriteBuilder*) clearLHandId {
-  resultCsremoveCrbFavorite.hasLHandId = NO;
-  resultCsremoveCrbFavorite.lHandId = 0L;
+  result.hasLHandId = NO;
+  result.lHandId = 0L;
   return self;
 }
 @end
@@ -37675,32 +35978,32 @@ static CSRemoveCrbFavorite* defaultCSRemoveCrbFavoriteInstance = nil;
 - (BOOL) hasEErrCode {
   return !!hasEErrCode_;
 }
-- (void) setHasEErrCode:(BOOL) _value_ {
-  hasEErrCode_ = !!_value_;
+- (void) setHasEErrCode:(BOOL) value_ {
+  hasEErrCode_ = !!value_;
 }
 @synthesize eErrCode;
 - (BOOL) hasLSaveUserUuid {
   return !!hasLSaveUserUuid_;
 }
-- (void) setHasLSaveUserUuid:(BOOL) _value_ {
-  hasLSaveUserUuid_ = !!_value_;
+- (void) setHasLSaveUserUuid:(BOOL) value_ {
+  hasLSaveUserUuid_ = !!value_;
 }
 @synthesize lSaveUserUuid;
 - (BOOL) hasLRoomId {
   return !!hasLRoomId_;
 }
-- (void) setHasLRoomId:(BOOL) _value_ {
-  hasLRoomId_ = !!_value_;
+- (void) setHasLRoomId:(BOOL) value_ {
+  hasLRoomId_ = !!value_;
 }
 @synthesize lRoomId;
 - (BOOL) hasLHandId {
   return !!hasLHandId_;
 }
-- (void) setHasLHandId:(BOOL) _value_ {
-  hasLHandId_ = !!_value_;
+- (void) setHasLHandId:(BOOL) value_ {
+  hasLHandId_ = !!value_;
 }
 @synthesize lHandId;
-- (instancetype) init {
+- (id) init {
   if ((self = [super init])) {
     self.eErrCode = ERROR_CODE_TYPEErrorCodeTypeSuccess;
     self.lSaveUserUuid = 0L;
@@ -37715,10 +36018,10 @@ static SCRemoveCrbFavoriteRsp* defaultSCRemoveCrbFavoriteRspInstance = nil;
     defaultSCRemoveCrbFavoriteRspInstance = [[SCRemoveCrbFavoriteRsp alloc] init];
   }
 }
-+ (instancetype) defaultInstance {
++ (SCRemoveCrbFavoriteRsp*) defaultInstance {
   return defaultSCRemoveCrbFavoriteRspInstance;
 }
-- (instancetype) defaultInstance {
+- (SCRemoveCrbFavoriteRsp*) defaultInstance {
   return defaultSCRemoveCrbFavoriteRspInstance;
 }
 - (BOOL) isInitialized {
@@ -37797,7 +36100,7 @@ static SCRemoveCrbFavoriteRsp* defaultSCRemoveCrbFavoriteRspInstance = nil;
 }
 - (void) writeDescriptionTo:(NSMutableString*) output withIndent:(NSString*) indent {
   if (self.hasEErrCode) {
-    [output appendFormat:@"%@%@: %@\n", indent, @"eErrCode", NSStringFromERROR_CODE_TYPE(self.eErrCode)];
+    [output appendFormat:@"%@%@: %d\n", indent, @"eErrCode", self.eErrCode];
   }
   if (self.hasLSaveUserUuid) {
     [output appendFormat:@"%@%@: %@\n", indent, @"lSaveUserUuid", [NSNumber numberWithLongLong:self.lSaveUserUuid]];
@@ -37809,21 +36112,6 @@ static SCRemoveCrbFavoriteRsp* defaultSCRemoveCrbFavoriteRspInstance = nil;
     [output appendFormat:@"%@%@: %@\n", indent, @"lHandId", [NSNumber numberWithLongLong:self.lHandId]];
   }
   [self.unknownFields writeDescriptionTo:output withIndent:indent];
-}
-- (void) storeInDictionary:(NSMutableDictionary *)dictionary {
-  if (self.hasEErrCode) {
-    [dictionary setObject: @(self.eErrCode) forKey: @"eErrCode"];
-  }
-  if (self.hasLSaveUserUuid) {
-    [dictionary setObject: [NSNumber numberWithLongLong:self.lSaveUserUuid] forKey: @"lSaveUserUuid"];
-  }
-  if (self.hasLRoomId) {
-    [dictionary setObject: [NSNumber numberWithLongLong:self.lRoomId] forKey: @"lRoomId"];
-  }
-  if (self.hasLHandId) {
-    [dictionary setObject: [NSNumber numberWithLongLong:self.lHandId] forKey: @"lHandId"];
-  }
-  [self.unknownFields storeInDictionary:dictionary];
 }
 - (BOOL) isEqual:(id)other {
   if (other == self) {
@@ -37864,26 +36152,26 @@ static SCRemoveCrbFavoriteRsp* defaultSCRemoveCrbFavoriteRspInstance = nil;
 @end
 
 @interface SCRemoveCrbFavoriteRspBuilder()
-@property (strong) SCRemoveCrbFavoriteRsp* resultScremoveCrbFavoriteRsp;
+@property (strong) SCRemoveCrbFavoriteRsp* result;
 @end
 
 @implementation SCRemoveCrbFavoriteRspBuilder
-@synthesize resultScremoveCrbFavoriteRsp;
-- (instancetype) init {
+@synthesize result;
+- (id) init {
   if ((self = [super init])) {
-    self.resultScremoveCrbFavoriteRsp = [[SCRemoveCrbFavoriteRsp alloc] init];
+    self.result = [[SCRemoveCrbFavoriteRsp alloc] init];
   }
   return self;
 }
 - (PBGeneratedMessage*) internalGetResult {
-  return resultScremoveCrbFavoriteRsp;
+  return result;
 }
 - (SCRemoveCrbFavoriteRspBuilder*) clear {
-  self.resultScremoveCrbFavoriteRsp = [[SCRemoveCrbFavoriteRsp alloc] init];
+  self.result = [[SCRemoveCrbFavoriteRsp alloc] init];
   return self;
 }
 - (SCRemoveCrbFavoriteRspBuilder*) clone {
-  return [SCRemoveCrbFavoriteRsp builderWithPrototype:resultScremoveCrbFavoriteRsp];
+  return [SCRemoveCrbFavoriteRsp builderWithPrototype:result];
 }
 - (SCRemoveCrbFavoriteRsp*) defaultInstance {
   return [SCRemoveCrbFavoriteRsp defaultInstance];
@@ -37893,8 +36181,8 @@ static SCRemoveCrbFavoriteRsp* defaultSCRemoveCrbFavoriteRspInstance = nil;
   return [self buildPartial];
 }
 - (SCRemoveCrbFavoriteRsp*) buildPartial {
-  SCRemoveCrbFavoriteRsp* returnMe = resultScremoveCrbFavoriteRsp;
-  self.resultScremoveCrbFavoriteRsp = nil;
+  SCRemoveCrbFavoriteRsp* returnMe = result;
+  self.result = nil;
   return returnMe;
 }
 - (SCRemoveCrbFavoriteRspBuilder*) mergeFrom:(SCRemoveCrbFavoriteRsp*) other {
@@ -37959,67 +36247,67 @@ static SCRemoveCrbFavoriteRsp* defaultSCRemoveCrbFavoriteRspInstance = nil;
   }
 }
 - (BOOL) hasEErrCode {
-  return resultScremoveCrbFavoriteRsp.hasEErrCode;
+  return result.hasEErrCode;
 }
 - (ERROR_CODE_TYPE) eErrCode {
-  return resultScremoveCrbFavoriteRsp.eErrCode;
+  return result.eErrCode;
 }
 - (SCRemoveCrbFavoriteRspBuilder*) setEErrCode:(ERROR_CODE_TYPE) value {
-  resultScremoveCrbFavoriteRsp.hasEErrCode = YES;
-  resultScremoveCrbFavoriteRsp.eErrCode = value;
+  result.hasEErrCode = YES;
+  result.eErrCode = value;
   return self;
 }
 - (SCRemoveCrbFavoriteRspBuilder*) clearEErrCode {
-  resultScremoveCrbFavoriteRsp.hasEErrCode = NO;
-  resultScremoveCrbFavoriteRsp.eErrCode = ERROR_CODE_TYPEErrorCodeTypeSuccess;
+  result.hasEErrCode = NO;
+  result.eErrCode = ERROR_CODE_TYPEErrorCodeTypeSuccess;
   return self;
 }
 - (BOOL) hasLSaveUserUuid {
-  return resultScremoveCrbFavoriteRsp.hasLSaveUserUuid;
+  return result.hasLSaveUserUuid;
 }
 - (SInt64) lSaveUserUuid {
-  return resultScremoveCrbFavoriteRsp.lSaveUserUuid;
+  return result.lSaveUserUuid;
 }
 - (SCRemoveCrbFavoriteRspBuilder*) setLSaveUserUuid:(SInt64) value {
-  resultScremoveCrbFavoriteRsp.hasLSaveUserUuid = YES;
-  resultScremoveCrbFavoriteRsp.lSaveUserUuid = value;
+  result.hasLSaveUserUuid = YES;
+  result.lSaveUserUuid = value;
   return self;
 }
 - (SCRemoveCrbFavoriteRspBuilder*) clearLSaveUserUuid {
-  resultScremoveCrbFavoriteRsp.hasLSaveUserUuid = NO;
-  resultScremoveCrbFavoriteRsp.lSaveUserUuid = 0L;
+  result.hasLSaveUserUuid = NO;
+  result.lSaveUserUuid = 0L;
   return self;
 }
 - (BOOL) hasLRoomId {
-  return resultScremoveCrbFavoriteRsp.hasLRoomId;
+  return result.hasLRoomId;
 }
 - (SInt64) lRoomId {
-  return resultScremoveCrbFavoriteRsp.lRoomId;
+  return result.lRoomId;
 }
 - (SCRemoveCrbFavoriteRspBuilder*) setLRoomId:(SInt64) value {
-  resultScremoveCrbFavoriteRsp.hasLRoomId = YES;
-  resultScremoveCrbFavoriteRsp.lRoomId = value;
+  result.hasLRoomId = YES;
+  result.lRoomId = value;
   return self;
 }
 - (SCRemoveCrbFavoriteRspBuilder*) clearLRoomId {
-  resultScremoveCrbFavoriteRsp.hasLRoomId = NO;
-  resultScremoveCrbFavoriteRsp.lRoomId = 0L;
+  result.hasLRoomId = NO;
+  result.lRoomId = 0L;
   return self;
 }
 - (BOOL) hasLHandId {
-  return resultScremoveCrbFavoriteRsp.hasLHandId;
+  return result.hasLHandId;
 }
 - (SInt64) lHandId {
-  return resultScremoveCrbFavoriteRsp.lHandId;
+  return result.lHandId;
 }
 - (SCRemoveCrbFavoriteRspBuilder*) setLHandId:(SInt64) value {
-  resultScremoveCrbFavoriteRsp.hasLHandId = YES;
-  resultScremoveCrbFavoriteRsp.lHandId = value;
+  result.hasLHandId = YES;
+  result.lHandId = value;
   return self;
 }
 - (SCRemoveCrbFavoriteRspBuilder*) clearLHandId {
-  resultScremoveCrbFavoriteRsp.hasLHandId = NO;
-  resultScremoveCrbFavoriteRsp.lHandId = 0L;
+  result.hasLHandId = NO;
+  result.lHandId = 0L;
   return self;
 }
 @end
@@ -38037,39 +36325,39 @@ static SCRemoveCrbFavoriteRsp* defaultSCRemoveCrbFavoriteRspInstance = nil;
 - (BOOL) hasUuid {
   return !!hasUuid_;
 }
-- (void) setHasUuid:(BOOL) _value_ {
-  hasUuid_ = !!_value_;
+- (void) setHasUuid:(BOOL) value_ {
+  hasUuid_ = !!value_;
 }
 @synthesize uuid;
 - (BOOL) hasLClubId {
   return !!hasLClubId_;
 }
-- (void) setHasLClubId:(BOOL) _value_ {
-  hasLClubId_ = !!_value_;
+- (void) setHasLClubId:(BOOL) value_ {
+  hasLClubId_ = !!value_;
 }
 @synthesize lClubId;
 - (BOOL) hasIPoolType {
   return !!hasIPoolType_;
 }
-- (void) setHasIPoolType:(BOOL) _value_ {
-  hasIPoolType_ = !!_value_;
+- (void) setHasIPoolType:(BOOL) value_ {
+  hasIPoolType_ = !!value_;
 }
 @synthesize iPoolType;
 - (BOOL) hasLUpdatePoolNum {
   return !!hasLUpdatePoolNum_;
 }
-- (void) setHasLUpdatePoolNum:(BOOL) _value_ {
-  hasLUpdatePoolNum_ = !!_value_;
+- (void) setHasLUpdatePoolNum:(BOOL) value_ {
+  hasLUpdatePoolNum_ = !!value_;
 }
 @synthesize lUpdatePoolNum;
 - (BOOL) hasLUpdatePoolAnte {
   return !!hasLUpdatePoolAnte_;
 }
-- (void) setHasLUpdatePoolAnte:(BOOL) _value_ {
-  hasLUpdatePoolAnte_ = !!_value_;
+- (void) setHasLUpdatePoolAnte:(BOOL) value_ {
+  hasLUpdatePoolAnte_ = !!value_;
 }
 @synthesize lUpdatePoolAnte;
-- (instancetype) init {
+- (id) init {
   if ((self = [super init])) {
     self.uuid = 0L;
     self.lClubId = 0L;
@@ -38085,10 +36373,10 @@ static CSUpdatePoolInfo* defaultCSUpdatePoolInfoInstance = nil;
     defaultCSUpdatePoolInfoInstance = [[CSUpdatePoolInfo alloc] init];
   }
 }
-+ (instancetype) defaultInstance {
++ (CSUpdatePoolInfo*) defaultInstance {
   return defaultCSUpdatePoolInfoInstance;
 }
-- (instancetype) defaultInstance {
+- (CSUpdatePoolInfo*) defaultInstance {
   return defaultCSUpdatePoolInfoInstance;
 }
 - (BOOL) isInitialized {
@@ -38195,24 +36483,6 @@ static CSUpdatePoolInfo* defaultCSUpdatePoolInfoInstance = nil;
   }
   [self.unknownFields writeDescriptionTo:output withIndent:indent];
 }
-- (void) storeInDictionary:(NSMutableDictionary *)dictionary {
-  if (self.hasUuid) {
-    [dictionary setObject: [NSNumber numberWithLongLong:self.uuid] forKey: @"uuid"];
-  }
-  if (self.hasLClubId) {
-    [dictionary setObject: [NSNumber numberWithLongLong:self.lClubId] forKey: @"lClubId"];
-  }
-  if (self.hasIPoolType) {
-    [dictionary setObject: [NSNumber numberWithInteger:self.iPoolType] forKey: @"iPoolType"];
-  }
-  if (self.hasLUpdatePoolNum) {
-    [dictionary setObject: [NSNumber numberWithLongLong:self.lUpdatePoolNum] forKey: @"lUpdatePoolNum"];
-  }
-  if (self.hasLUpdatePoolAnte) {
-    [dictionary setObject: [NSNumber numberWithLongLong:self.lUpdatePoolAnte] forKey: @"lUpdatePoolAnte"];
-  }
-  [self.unknownFields storeInDictionary:dictionary];
-}
 - (BOOL) isEqual:(id)other {
   if (other == self) {
     return YES;
@@ -38257,26 +36527,26 @@ static CSUpdatePoolInfo* defaultCSUpdatePoolInfoInstance = nil;
 @end
 
 @interface CSUpdatePoolInfoBuilder()
-@property (strong) CSUpdatePoolInfo* resultCsupdatePoolInfo;
+@property (strong) CSUpdatePoolInfo* result;
 @end
 
 @implementation CSUpdatePoolInfoBuilder
-@synthesize resultCsupdatePoolInfo;
-- (instancetype) init {
+@synthesize result;
+- (id) init {
   if ((self = [super init])) {
-    self.resultCsupdatePoolInfo = [[CSUpdatePoolInfo alloc] init];
+    self.result = [[CSUpdatePoolInfo alloc] init];
   }
   return self;
 }
 - (PBGeneratedMessage*) internalGetResult {
-  return resultCsupdatePoolInfo;
+  return result;
 }
 - (CSUpdatePoolInfoBuilder*) clear {
-  self.resultCsupdatePoolInfo = [[CSUpdatePoolInfo alloc] init];
+  self.result = [[CSUpdatePoolInfo alloc] init];
   return self;
 }
 - (CSUpdatePoolInfoBuilder*) clone {
-  return [CSUpdatePoolInfo builderWithPrototype:resultCsupdatePoolInfo];
+  return [CSUpdatePoolInfo builderWithPrototype:result];
 }
 - (CSUpdatePoolInfo*) defaultInstance {
   return [CSUpdatePoolInfo defaultInstance];
@@ -38286,8 +36556,8 @@ static CSUpdatePoolInfo* defaultCSUpdatePoolInfoInstance = nil;
   return [self buildPartial];
 }
 - (CSUpdatePoolInfo*) buildPartial {
-  CSUpdatePoolInfo* returnMe = resultCsupdatePoolInfo;
-  self.resultCsupdatePoolInfo = nil;
+  CSUpdatePoolInfo* returnMe = result;
+  self.result = nil;
   return returnMe;
 }
 - (CSUpdatePoolInfoBuilder*) mergeFrom:(CSUpdatePoolInfo*) other {
@@ -38354,83 +36624,83 @@ static CSUpdatePoolInfo* defaultCSUpdatePoolInfoInstance = nil;
   }
 }
 - (BOOL) hasUuid {
-  return resultCsupdatePoolInfo.hasUuid;
+  return result.hasUuid;
 }
 - (SInt64) uuid {
-  return resultCsupdatePoolInfo.uuid;
+  return result.uuid;
 }
 - (CSUpdatePoolInfoBuilder*) setUuid:(SInt64) value {
-  resultCsupdatePoolInfo.hasUuid = YES;
-  resultCsupdatePoolInfo.uuid = value;
+  result.hasUuid = YES;
+  result.uuid = value;
   return self;
 }
 - (CSUpdatePoolInfoBuilder*) clearUuid {
-  resultCsupdatePoolInfo.hasUuid = NO;
-  resultCsupdatePoolInfo.uuid = 0L;
+  result.hasUuid = NO;
+  result.uuid = 0L;
   return self;
 }
 - (BOOL) hasLClubId {
-  return resultCsupdatePoolInfo.hasLClubId;
+  return result.hasLClubId;
 }
 - (SInt64) lClubId {
-  return resultCsupdatePoolInfo.lClubId;
+  return result.lClubId;
 }
 - (CSUpdatePoolInfoBuilder*) setLClubId:(SInt64) value {
-  resultCsupdatePoolInfo.hasLClubId = YES;
-  resultCsupdatePoolInfo.lClubId = value;
+  result.hasLClubId = YES;
+  result.lClubId = value;
   return self;
 }
 - (CSUpdatePoolInfoBuilder*) clearLClubId {
-  resultCsupdatePoolInfo.hasLClubId = NO;
-  resultCsupdatePoolInfo.lClubId = 0L;
+  result.hasLClubId = NO;
+  result.lClubId = 0L;
   return self;
 }
 - (BOOL) hasIPoolType {
-  return resultCsupdatePoolInfo.hasIPoolType;
+  return result.hasIPoolType;
 }
 - (SInt32) iPoolType {
-  return resultCsupdatePoolInfo.iPoolType;
+  return result.iPoolType;
 }
 - (CSUpdatePoolInfoBuilder*) setIPoolType:(SInt32) value {
-  resultCsupdatePoolInfo.hasIPoolType = YES;
-  resultCsupdatePoolInfo.iPoolType = value;
+  result.hasIPoolType = YES;
+  result.iPoolType = value;
   return self;
 }
 - (CSUpdatePoolInfoBuilder*) clearIPoolType {
-  resultCsupdatePoolInfo.hasIPoolType = NO;
-  resultCsupdatePoolInfo.iPoolType = 0;
+  result.hasIPoolType = NO;
+  result.iPoolType = 0;
   return self;
 }
 - (BOOL) hasLUpdatePoolNum {
-  return resultCsupdatePoolInfo.hasLUpdatePoolNum;
+  return result.hasLUpdatePoolNum;
 }
 - (SInt64) lUpdatePoolNum {
-  return resultCsupdatePoolInfo.lUpdatePoolNum;
+  return result.lUpdatePoolNum;
 }
 - (CSUpdatePoolInfoBuilder*) setLUpdatePoolNum:(SInt64) value {
-  resultCsupdatePoolInfo.hasLUpdatePoolNum = YES;
-  resultCsupdatePoolInfo.lUpdatePoolNum = value;
+  result.hasLUpdatePoolNum = YES;
+  result.lUpdatePoolNum = value;
   return self;
 }
 - (CSUpdatePoolInfoBuilder*) clearLUpdatePoolNum {
-  resultCsupdatePoolInfo.hasLUpdatePoolNum = NO;
-  resultCsupdatePoolInfo.lUpdatePoolNum = 0L;
+  result.hasLUpdatePoolNum = NO;
+  result.lUpdatePoolNum = 0L;
   return self;
 }
 - (BOOL) hasLUpdatePoolAnte {
-  return resultCsupdatePoolInfo.hasLUpdatePoolAnte;
+  return result.hasLUpdatePoolAnte;
 }
 - (SInt64) lUpdatePoolAnte {
-  return resultCsupdatePoolInfo.lUpdatePoolAnte;
+  return result.lUpdatePoolAnte;
 }
 - (CSUpdatePoolInfoBuilder*) setLUpdatePoolAnte:(SInt64) value {
-  resultCsupdatePoolInfo.hasLUpdatePoolAnte = YES;
-  resultCsupdatePoolInfo.lUpdatePoolAnte = value;
+  result.hasLUpdatePoolAnte = YES;
+  result.lUpdatePoolAnte = value;
   return self;
 }
 - (CSUpdatePoolInfoBuilder*) clearLUpdatePoolAnte {
-  resultCsupdatePoolInfo.hasLUpdatePoolAnte = NO;
-  resultCsupdatePoolInfo.lUpdatePoolAnte = 0L;
+  result.hasLUpdatePoolAnte = NO;
+  result.lUpdatePoolAnte = 0L;
   return self;
 }
 @end
@@ -38445,18 +36715,18 @@ static CSUpdatePoolInfo* defaultCSUpdatePoolInfoInstance = nil;
 - (BOOL) hasEErrCode {
   return !!hasEErrCode_;
 }
-- (void) setHasEErrCode:(BOOL) _value_ {
-  hasEErrCode_ = !!_value_;
+- (void) setHasEErrCode:(BOOL) value_ {
+  hasEErrCode_ = !!value_;
 }
 @synthesize eErrCode;
 - (BOOL) hasStCrbPoolInfo {
   return !!hasStCrbPoolInfo_;
 }
-- (void) setHasStCrbPoolInfo:(BOOL) _value_ {
-  hasStCrbPoolInfo_ = !!_value_;
+- (void) setHasStCrbPoolInfo:(BOOL) value_ {
+  hasStCrbPoolInfo_ = !!value_;
 }
 @synthesize stCrbPoolInfo;
-- (instancetype) init {
+- (id) init {
   if ((self = [super init])) {
     self.eErrCode = ERROR_CODE_TYPEErrorCodeTypeSuccess;
     self.stCrbPoolInfo = [PoolInfo defaultInstance];
@@ -38469,10 +36739,10 @@ static SCUpdatePoolInfo* defaultSCUpdatePoolInfoInstance = nil;
     defaultSCUpdatePoolInfoInstance = [[SCUpdatePoolInfo alloc] init];
   }
 }
-+ (instancetype) defaultInstance {
++ (SCUpdatePoolInfo*) defaultInstance {
   return defaultSCUpdatePoolInfoInstance;
 }
-- (instancetype) defaultInstance {
+- (SCUpdatePoolInfo*) defaultInstance {
   return defaultSCUpdatePoolInfoInstance;
 }
 - (BOOL) isInitialized {
@@ -38544,7 +36814,7 @@ static SCUpdatePoolInfo* defaultSCUpdatePoolInfoInstance = nil;
 }
 - (void) writeDescriptionTo:(NSMutableString*) output withIndent:(NSString*) indent {
   if (self.hasEErrCode) {
-    [output appendFormat:@"%@%@: %@\n", indent, @"eErrCode", NSStringFromERROR_CODE_TYPE(self.eErrCode)];
+    [output appendFormat:@"%@%@: %d\n", indent, @"eErrCode", self.eErrCode];
   }
   if (self.hasStCrbPoolInfo) {
     [output appendFormat:@"%@%@ {\n", indent, @"stCrbPoolInfo"];
@@ -38553,17 +36823,6 @@ static SCUpdatePoolInfo* defaultSCUpdatePoolInfoInstance = nil;
     [output appendFormat:@"%@}\n", indent];
   }
   [self.unknownFields writeDescriptionTo:output withIndent:indent];
-}
-- (void) storeInDictionary:(NSMutableDictionary *)dictionary {
-  if (self.hasEErrCode) {
-    [dictionary setObject: @(self.eErrCode) forKey: @"eErrCode"];
-  }
-  if (self.hasStCrbPoolInfo) {
-   NSMutableDictionary *messageDictionary = [NSMutableDictionary dictionary]; 
-   [self.stCrbPoolInfo storeInDictionary:messageDictionary];
-   [dictionary setObject:[NSDictionary dictionaryWithDictionary:messageDictionary] forKey:@"stCrbPoolInfo"];
-  }
-  [self.unknownFields storeInDictionary:dictionary];
 }
 - (BOOL) isEqual:(id)other {
   if (other == self) {
@@ -38594,26 +36853,26 @@ static SCUpdatePoolInfo* defaultSCUpdatePoolInfoInstance = nil;
 @end
 
 @interface SCUpdatePoolInfoBuilder()
-@property (strong) SCUpdatePoolInfo* resultScupdatePoolInfo;
+@property (strong) SCUpdatePoolInfo* result;
 @end
 
 @implementation SCUpdatePoolInfoBuilder
-@synthesize resultScupdatePoolInfo;
-- (instancetype) init {
+@synthesize result;
+- (id) init {
   if ((self = [super init])) {
-    self.resultScupdatePoolInfo = [[SCUpdatePoolInfo alloc] init];
+    self.result = [[SCUpdatePoolInfo alloc] init];
   }
   return self;
 }
 - (PBGeneratedMessage*) internalGetResult {
-  return resultScupdatePoolInfo;
+  return result;
 }
 - (SCUpdatePoolInfoBuilder*) clear {
-  self.resultScupdatePoolInfo = [[SCUpdatePoolInfo alloc] init];
+  self.result = [[SCUpdatePoolInfo alloc] init];
   return self;
 }
 - (SCUpdatePoolInfoBuilder*) clone {
-  return [SCUpdatePoolInfo builderWithPrototype:resultScupdatePoolInfo];
+  return [SCUpdatePoolInfo builderWithPrototype:result];
 }
 - (SCUpdatePoolInfo*) defaultInstance {
   return [SCUpdatePoolInfo defaultInstance];
@@ -38623,8 +36882,8 @@ static SCUpdatePoolInfo* defaultSCUpdatePoolInfoInstance = nil;
   return [self buildPartial];
 }
 - (SCUpdatePoolInfo*) buildPartial {
-  SCUpdatePoolInfo* returnMe = resultScupdatePoolInfo;
-  self.resultScupdatePoolInfo = nil;
+  SCUpdatePoolInfo* returnMe = result;
+  self.result = nil;
   return returnMe;
 }
 - (SCUpdatePoolInfoBuilder*) mergeFrom:(SCUpdatePoolInfo*) other {
@@ -38680,49 +36939,49 @@ static SCUpdatePoolInfo* defaultSCUpdatePoolInfoInstance = nil;
   }
 }
 - (BOOL) hasEErrCode {
-  return resultScupdatePoolInfo.hasEErrCode;
+  return result.hasEErrCode;
 }
 - (ERROR_CODE_TYPE) eErrCode {
-  return resultScupdatePoolInfo.eErrCode;
+  return result.eErrCode;
 }
 - (SCUpdatePoolInfoBuilder*) setEErrCode:(ERROR_CODE_TYPE) value {
-  resultScupdatePoolInfo.hasEErrCode = YES;
-  resultScupdatePoolInfo.eErrCode = value;
+  result.hasEErrCode = YES;
+  result.eErrCode = value;
   return self;
 }
 - (SCUpdatePoolInfoBuilder*) clearEErrCode {
-  resultScupdatePoolInfo.hasEErrCode = NO;
-  resultScupdatePoolInfo.eErrCode = ERROR_CODE_TYPEErrorCodeTypeSuccess;
+  result.hasEErrCode = NO;
+  result.eErrCode = ERROR_CODE_TYPEErrorCodeTypeSuccess;
   return self;
 }
 - (BOOL) hasStCrbPoolInfo {
-  return resultScupdatePoolInfo.hasStCrbPoolInfo;
+  return result.hasStCrbPoolInfo;
 }
 - (PoolInfo*) stCrbPoolInfo {
-  return resultScupdatePoolInfo.stCrbPoolInfo;
+  return result.stCrbPoolInfo;
 }
 - (SCUpdatePoolInfoBuilder*) setStCrbPoolInfo:(PoolInfo*) value {
-  resultScupdatePoolInfo.hasStCrbPoolInfo = YES;
-  resultScupdatePoolInfo.stCrbPoolInfo = value;
+  result.hasStCrbPoolInfo = YES;
+  result.stCrbPoolInfo = value;
   return self;
 }
 - (SCUpdatePoolInfoBuilder*) setStCrbPoolInfoBuilder:(PoolInfoBuilder*) builderForValue {
   return [self setStCrbPoolInfo:[builderForValue build]];
 }
 - (SCUpdatePoolInfoBuilder*) mergeStCrbPoolInfo:(PoolInfo*) value {
-  if (resultScupdatePoolInfo.hasStCrbPoolInfo &&
-      resultScupdatePoolInfo.stCrbPoolInfo != [PoolInfo defaultInstance]) {
-    resultScupdatePoolInfo.stCrbPoolInfo =
-      [[[PoolInfo builderWithPrototype:resultScupdatePoolInfo.stCrbPoolInfo] mergeFrom:value] buildPartial];
+  if (result.hasStCrbPoolInfo &&
+      result.stCrbPoolInfo != [PoolInfo defaultInstance]) {
+    result.stCrbPoolInfo =
+      [[[PoolInfo builderWithPrototype:result.stCrbPoolInfo] mergeFrom:value] buildPartial];
   } else {
-    resultScupdatePoolInfo.stCrbPoolInfo = value;
+    result.stCrbPoolInfo = value;
   }
-  resultScupdatePoolInfo.hasStCrbPoolInfo = YES;
+  result.hasStCrbPoolInfo = YES;
   return self;
 }
 - (SCUpdatePoolInfoBuilder*) clearStCrbPoolInfo {
-  resultScupdatePoolInfo.hasStCrbPoolInfo = NO;
-  resultScupdatePoolInfo.stCrbPoolInfo = [PoolInfo defaultInstance];
+  result.hasStCrbPoolInfo = NO;
+  result.stCrbPoolInfo = [PoolInfo defaultInstance];
   return self;
 }
 @end
@@ -38738,25 +36997,25 @@ static SCUpdatePoolInfo* defaultSCUpdatePoolInfoInstance = nil;
 - (BOOL) hasUuid {
   return !!hasUuid_;
 }
-- (void) setHasUuid:(BOOL) _value_ {
-  hasUuid_ = !!_value_;
+- (void) setHasUuid:(BOOL) value_ {
+  hasUuid_ = !!value_;
 }
 @synthesize uuid;
 - (BOOL) hasLClubId {
   return !!hasLClubId_;
 }
-- (void) setHasLClubId:(BOOL) _value_ {
-  hasLClubId_ = !!_value_;
+- (void) setHasLClubId:(BOOL) value_ {
+  hasLClubId_ = !!value_;
 }
 @synthesize lClubId;
 - (BOOL) hasIPoolType {
   return !!hasIPoolType_;
 }
-- (void) setHasIPoolType:(BOOL) _value_ {
-  hasIPoolType_ = !!_value_;
+- (void) setHasIPoolType:(BOOL) value_ {
+  hasIPoolType_ = !!value_;
 }
 @synthesize iPoolType;
-- (instancetype) init {
+- (id) init {
   if ((self = [super init])) {
     self.uuid = 0L;
     self.lClubId = 0L;
@@ -38770,10 +37029,10 @@ static CSGetPoolBaseInfo* defaultCSGetPoolBaseInfoInstance = nil;
     defaultCSGetPoolBaseInfoInstance = [[CSGetPoolBaseInfo alloc] init];
   }
 }
-+ (instancetype) defaultInstance {
++ (CSGetPoolBaseInfo*) defaultInstance {
   return defaultCSGetPoolBaseInfoInstance;
 }
-- (instancetype) defaultInstance {
+- (CSGetPoolBaseInfo*) defaultInstance {
   return defaultCSGetPoolBaseInfoInstance;
 }
 - (BOOL) isInitialized {
@@ -38862,18 +37121,6 @@ static CSGetPoolBaseInfo* defaultCSGetPoolBaseInfoInstance = nil;
   }
   [self.unknownFields writeDescriptionTo:output withIndent:indent];
 }
-- (void) storeInDictionary:(NSMutableDictionary *)dictionary {
-  if (self.hasUuid) {
-    [dictionary setObject: [NSNumber numberWithLongLong:self.uuid] forKey: @"uuid"];
-  }
-  if (self.hasLClubId) {
-    [dictionary setObject: [NSNumber numberWithLongLong:self.lClubId] forKey: @"lClubId"];
-  }
-  if (self.hasIPoolType) {
-    [dictionary setObject: [NSNumber numberWithInteger:self.iPoolType] forKey: @"iPoolType"];
-  }
-  [self.unknownFields storeInDictionary:dictionary];
-}
 - (BOOL) isEqual:(id)other {
   if (other == self) {
     return YES;
@@ -38908,26 +37155,26 @@ static CSGetPoolBaseInfo* defaultCSGetPoolBaseInfoInstance = nil;
 @end
 
 @interface CSGetPoolBaseInfoBuilder()
-@property (strong) CSGetPoolBaseInfo* resultCsgetPoolBaseInfo;
+@property (strong) CSGetPoolBaseInfo* result;
 @end
 
 @implementation CSGetPoolBaseInfoBuilder
-@synthesize resultCsgetPoolBaseInfo;
-- (instancetype) init {
+@synthesize result;
+- (id) init {
   if ((self = [super init])) {
-    self.resultCsgetPoolBaseInfo = [[CSGetPoolBaseInfo alloc] init];
+    self.result = [[CSGetPoolBaseInfo alloc] init];
   }
   return self;
 }
 - (PBGeneratedMessage*) internalGetResult {
-  return resultCsgetPoolBaseInfo;
+  return result;
 }
 - (CSGetPoolBaseInfoBuilder*) clear {
-  self.resultCsgetPoolBaseInfo = [[CSGetPoolBaseInfo alloc] init];
+  self.result = [[CSGetPoolBaseInfo alloc] init];
   return self;
 }
 - (CSGetPoolBaseInfoBuilder*) clone {
-  return [CSGetPoolBaseInfo builderWithPrototype:resultCsgetPoolBaseInfo];
+  return [CSGetPoolBaseInfo builderWithPrototype:result];
 }
 - (CSGetPoolBaseInfo*) defaultInstance {
   return [CSGetPoolBaseInfo defaultInstance];
@@ -38937,8 +37184,8 @@ static CSGetPoolBaseInfo* defaultCSGetPoolBaseInfoInstance = nil;
   return [self buildPartial];
 }
 - (CSGetPoolBaseInfo*) buildPartial {
-  CSGetPoolBaseInfo* returnMe = resultCsgetPoolBaseInfo;
-  self.resultCsgetPoolBaseInfo = nil;
+  CSGetPoolBaseInfo* returnMe = result;
+  self.result = nil;
   return returnMe;
 }
 - (CSGetPoolBaseInfoBuilder*) mergeFrom:(CSGetPoolBaseInfo*) other {
@@ -38991,51 +37238,51 @@ static CSGetPoolBaseInfo* defaultCSGetPoolBaseInfoInstance = nil;
   }
 }
 - (BOOL) hasUuid {
-  return resultCsgetPoolBaseInfo.hasUuid;
+  return result.hasUuid;
 }
 - (SInt64) uuid {
-  return resultCsgetPoolBaseInfo.uuid;
+  return result.uuid;
 }
 - (CSGetPoolBaseInfoBuilder*) setUuid:(SInt64) value {
-  resultCsgetPoolBaseInfo.hasUuid = YES;
-  resultCsgetPoolBaseInfo.uuid = value;
+  result.hasUuid = YES;
+  result.uuid = value;
   return self;
 }
 - (CSGetPoolBaseInfoBuilder*) clearUuid {
-  resultCsgetPoolBaseInfo.hasUuid = NO;
-  resultCsgetPoolBaseInfo.uuid = 0L;
+  result.hasUuid = NO;
+  result.uuid = 0L;
   return self;
 }
 - (BOOL) hasLClubId {
-  return resultCsgetPoolBaseInfo.hasLClubId;
+  return result.hasLClubId;
 }
 - (SInt64) lClubId {
-  return resultCsgetPoolBaseInfo.lClubId;
+  return result.lClubId;
 }
 - (CSGetPoolBaseInfoBuilder*) setLClubId:(SInt64) value {
-  resultCsgetPoolBaseInfo.hasLClubId = YES;
-  resultCsgetPoolBaseInfo.lClubId = value;
+  result.hasLClubId = YES;
+  result.lClubId = value;
   return self;
 }
 - (CSGetPoolBaseInfoBuilder*) clearLClubId {
-  resultCsgetPoolBaseInfo.hasLClubId = NO;
-  resultCsgetPoolBaseInfo.lClubId = 0L;
+  result.hasLClubId = NO;
+  result.lClubId = 0L;
   return self;
 }
 - (BOOL) hasIPoolType {
-  return resultCsgetPoolBaseInfo.hasIPoolType;
+  return result.hasIPoolType;
 }
 - (SInt32) iPoolType {
-  return resultCsgetPoolBaseInfo.iPoolType;
+  return result.iPoolType;
 }
 - (CSGetPoolBaseInfoBuilder*) setIPoolType:(SInt32) value {
-  resultCsgetPoolBaseInfo.hasIPoolType = YES;
-  resultCsgetPoolBaseInfo.iPoolType = value;
+  result.hasIPoolType = YES;
+  result.iPoolType = value;
   return self;
 }
 - (CSGetPoolBaseInfoBuilder*) clearIPoolType {
-  resultCsgetPoolBaseInfo.hasIPoolType = NO;
-  resultCsgetPoolBaseInfo.iPoolType = 0;
+  result.hasIPoolType = NO;
+  result.iPoolType = 0;
   return self;
 }
 @end
@@ -39050,18 +37297,18 @@ static CSGetPoolBaseInfo* defaultCSGetPoolBaseInfoInstance = nil;
 - (BOOL) hasEErrCode {
   return !!hasEErrCode_;
 }
-- (void) setHasEErrCode:(BOOL) _value_ {
-  hasEErrCode_ = !!_value_;
+- (void) setHasEErrCode:(BOOL) value_ {
+  hasEErrCode_ = !!value_;
 }
 @synthesize eErrCode;
 - (BOOL) hasStCrbPoolInfo {
   return !!hasStCrbPoolInfo_;
 }
-- (void) setHasStCrbPoolInfo:(BOOL) _value_ {
-  hasStCrbPoolInfo_ = !!_value_;
+- (void) setHasStCrbPoolInfo:(BOOL) value_ {
+  hasStCrbPoolInfo_ = !!value_;
 }
 @synthesize stCrbPoolInfo;
-- (instancetype) init {
+- (id) init {
   if ((self = [super init])) {
     self.eErrCode = ERROR_CODE_TYPEErrorCodeTypeSuccess;
     self.stCrbPoolInfo = [PoolInfo defaultInstance];
@@ -39074,10 +37321,10 @@ static SCGetPoolBaseInfo* defaultSCGetPoolBaseInfoInstance = nil;
     defaultSCGetPoolBaseInfoInstance = [[SCGetPoolBaseInfo alloc] init];
   }
 }
-+ (instancetype) defaultInstance {
++ (SCGetPoolBaseInfo*) defaultInstance {
   return defaultSCGetPoolBaseInfoInstance;
 }
-- (instancetype) defaultInstance {
+- (SCGetPoolBaseInfo*) defaultInstance {
   return defaultSCGetPoolBaseInfoInstance;
 }
 - (BOOL) isInitialized {
@@ -39149,7 +37396,7 @@ static SCGetPoolBaseInfo* defaultSCGetPoolBaseInfoInstance = nil;
 }
 - (void) writeDescriptionTo:(NSMutableString*) output withIndent:(NSString*) indent {
   if (self.hasEErrCode) {
-    [output appendFormat:@"%@%@: %@\n", indent, @"eErrCode", NSStringFromERROR_CODE_TYPE(self.eErrCode)];
+    [output appendFormat:@"%@%@: %d\n", indent, @"eErrCode", self.eErrCode];
   }
   if (self.hasStCrbPoolInfo) {
     [output appendFormat:@"%@%@ {\n", indent, @"stCrbPoolInfo"];
@@ -39158,17 +37405,6 @@ static SCGetPoolBaseInfo* defaultSCGetPoolBaseInfoInstance = nil;
     [output appendFormat:@"%@}\n", indent];
   }
   [self.unknownFields writeDescriptionTo:output withIndent:indent];
-}
-- (void) storeInDictionary:(NSMutableDictionary *)dictionary {
-  if (self.hasEErrCode) {
-    [dictionary setObject: @(self.eErrCode) forKey: @"eErrCode"];
-  }
-  if (self.hasStCrbPoolInfo) {
-   NSMutableDictionary *messageDictionary = [NSMutableDictionary dictionary]; 
-   [self.stCrbPoolInfo storeInDictionary:messageDictionary];
-   [dictionary setObject:[NSDictionary dictionaryWithDictionary:messageDictionary] forKey:@"stCrbPoolInfo"];
-  }
-  [self.unknownFields storeInDictionary:dictionary];
 }
 - (BOOL) isEqual:(id)other {
   if (other == self) {
@@ -39199,26 +37435,26 @@ static SCGetPoolBaseInfo* defaultSCGetPoolBaseInfoInstance = nil;
 @end
 
 @interface SCGetPoolBaseInfoBuilder()
-@property (strong) SCGetPoolBaseInfo* resultScgetPoolBaseInfo;
+@property (strong) SCGetPoolBaseInfo* result;
 @end
 
 @implementation SCGetPoolBaseInfoBuilder
-@synthesize resultScgetPoolBaseInfo;
-- (instancetype) init {
+@synthesize result;
+- (id) init {
   if ((self = [super init])) {
-    self.resultScgetPoolBaseInfo = [[SCGetPoolBaseInfo alloc] init];
+    self.result = [[SCGetPoolBaseInfo alloc] init];
   }
   return self;
 }
 - (PBGeneratedMessage*) internalGetResult {
-  return resultScgetPoolBaseInfo;
+  return result;
 }
 - (SCGetPoolBaseInfoBuilder*) clear {
-  self.resultScgetPoolBaseInfo = [[SCGetPoolBaseInfo alloc] init];
+  self.result = [[SCGetPoolBaseInfo alloc] init];
   return self;
 }
 - (SCGetPoolBaseInfoBuilder*) clone {
-  return [SCGetPoolBaseInfo builderWithPrototype:resultScgetPoolBaseInfo];
+  return [SCGetPoolBaseInfo builderWithPrototype:result];
 }
 - (SCGetPoolBaseInfo*) defaultInstance {
   return [SCGetPoolBaseInfo defaultInstance];
@@ -39228,8 +37464,8 @@ static SCGetPoolBaseInfo* defaultSCGetPoolBaseInfoInstance = nil;
   return [self buildPartial];
 }
 - (SCGetPoolBaseInfo*) buildPartial {
-  SCGetPoolBaseInfo* returnMe = resultScgetPoolBaseInfo;
-  self.resultScgetPoolBaseInfo = nil;
+  SCGetPoolBaseInfo* returnMe = result;
+  self.result = nil;
   return returnMe;
 }
 - (SCGetPoolBaseInfoBuilder*) mergeFrom:(SCGetPoolBaseInfo*) other {
@@ -39285,49 +37521,49 @@ static SCGetPoolBaseInfo* defaultSCGetPoolBaseInfoInstance = nil;
   }
 }
 - (BOOL) hasEErrCode {
-  return resultScgetPoolBaseInfo.hasEErrCode;
+  return result.hasEErrCode;
 }
 - (ERROR_CODE_TYPE) eErrCode {
-  return resultScgetPoolBaseInfo.eErrCode;
+  return result.eErrCode;
 }
 - (SCGetPoolBaseInfoBuilder*) setEErrCode:(ERROR_CODE_TYPE) value {
-  resultScgetPoolBaseInfo.hasEErrCode = YES;
-  resultScgetPoolBaseInfo.eErrCode = value;
+  result.hasEErrCode = YES;
+  result.eErrCode = value;
   return self;
 }
 - (SCGetPoolBaseInfoBuilder*) clearEErrCode {
-  resultScgetPoolBaseInfo.hasEErrCode = NO;
-  resultScgetPoolBaseInfo.eErrCode = ERROR_CODE_TYPEErrorCodeTypeSuccess;
+  result.hasEErrCode = NO;
+  result.eErrCode = ERROR_CODE_TYPEErrorCodeTypeSuccess;
   return self;
 }
 - (BOOL) hasStCrbPoolInfo {
-  return resultScgetPoolBaseInfo.hasStCrbPoolInfo;
+  return result.hasStCrbPoolInfo;
 }
 - (PoolInfo*) stCrbPoolInfo {
-  return resultScgetPoolBaseInfo.stCrbPoolInfo;
+  return result.stCrbPoolInfo;
 }
 - (SCGetPoolBaseInfoBuilder*) setStCrbPoolInfo:(PoolInfo*) value {
-  resultScgetPoolBaseInfo.hasStCrbPoolInfo = YES;
-  resultScgetPoolBaseInfo.stCrbPoolInfo = value;
+  result.hasStCrbPoolInfo = YES;
+  result.stCrbPoolInfo = value;
   return self;
 }
 - (SCGetPoolBaseInfoBuilder*) setStCrbPoolInfoBuilder:(PoolInfoBuilder*) builderForValue {
   return [self setStCrbPoolInfo:[builderForValue build]];
 }
 - (SCGetPoolBaseInfoBuilder*) mergeStCrbPoolInfo:(PoolInfo*) value {
-  if (resultScgetPoolBaseInfo.hasStCrbPoolInfo &&
-      resultScgetPoolBaseInfo.stCrbPoolInfo != [PoolInfo defaultInstance]) {
-    resultScgetPoolBaseInfo.stCrbPoolInfo =
-      [[[PoolInfo builderWithPrototype:resultScgetPoolBaseInfo.stCrbPoolInfo] mergeFrom:value] buildPartial];
+  if (result.hasStCrbPoolInfo &&
+      result.stCrbPoolInfo != [PoolInfo defaultInstance]) {
+    result.stCrbPoolInfo =
+      [[[PoolInfo builderWithPrototype:result.stCrbPoolInfo] mergeFrom:value] buildPartial];
   } else {
-    resultScgetPoolBaseInfo.stCrbPoolInfo = value;
+    result.stCrbPoolInfo = value;
   }
-  resultScgetPoolBaseInfo.hasStCrbPoolInfo = YES;
+  result.hasStCrbPoolInfo = YES;
   return self;
 }
 - (SCGetPoolBaseInfoBuilder*) clearStCrbPoolInfo {
-  resultScgetPoolBaseInfo.hasStCrbPoolInfo = NO;
-  resultScgetPoolBaseInfo.stCrbPoolInfo = [PoolInfo defaultInstance];
+  result.hasStCrbPoolInfo = NO;
+  result.stCrbPoolInfo = [PoolInfo defaultInstance];
   return self;
 }
 @end

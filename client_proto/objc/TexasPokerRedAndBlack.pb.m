@@ -34,25 +34,6 @@ BOOL REDANDBLACK_PATTERNS_TYPEIsValidValue(REDANDBLACK_PATTERNS_TYPE value) {
       return NO;
   }
 }
-NSString *NSStringFromREDANDBLACK_PATTERNS_TYPE(REDANDBLACK_PATTERNS_TYPE value) {
-  switch (value) {
-    case REDANDBLACK_PATTERNS_TYPEHighCard:
-      return @"REDANDBLACK_PATTERNS_TYPEHighCard";
-    case REDANDBLACK_PATTERNS_TYPEPair:
-      return @"REDANDBLACK_PATTERNS_TYPEPair";
-    case REDANDBLACK_PATTERNS_TYPEStraight:
-      return @"REDANDBLACK_PATTERNS_TYPEStraight";
-    case REDANDBLACK_PATTERNS_TYPEFlush:
-      return @"REDANDBLACK_PATTERNS_TYPEFlush";
-    case REDANDBLACK_PATTERNS_TYPEStraightFlush:
-      return @"REDANDBLACK_PATTERNS_TYPEStraightFlush";
-    case REDANDBLACK_PATTERNS_TYPEThreeOfAKind:
-      return @"REDANDBLACK_PATTERNS_TYPEThreeOfAKind";
-    default:
-      return nil;
-  }
-}
-
 BOOL REDANDBLACK_CHECK_RESULTIsValidValue(REDANDBLACK_CHECK_RESULT value) {
   switch (value) {
     case REDANDBLACK_CHECK_RESULTDraw:
@@ -63,19 +44,6 @@ BOOL REDANDBLACK_CHECK_RESULTIsValidValue(REDANDBLACK_CHECK_RESULT value) {
       return NO;
   }
 }
-NSString *NSStringFromREDANDBLACK_CHECK_RESULT(REDANDBLACK_CHECK_RESULT value) {
-  switch (value) {
-    case REDANDBLACK_CHECK_RESULTDraw:
-      return @"REDANDBLACK_CHECK_RESULTDraw";
-    case REDANDBLACK_CHECK_RESULTBlackWin:
-      return @"REDANDBLACK_CHECK_RESULTBlackWin";
-    case REDANDBLACK_CHECK_RESULTRedWin:
-      return @"REDANDBLACK_CHECK_RESULTRedWin";
-    default:
-      return nil;
-  }
-}
-
 BOOL REDANDBLACK_ZONEIsValidValue(REDANDBLACK_ZONE value) {
   switch (value) {
     case REDANDBLACK_ZONEZoneBlackWin:
@@ -88,23 +56,6 @@ BOOL REDANDBLACK_ZONEIsValidValue(REDANDBLACK_ZONE value) {
       return NO;
   }
 }
-NSString *NSStringFromREDANDBLACK_ZONE(REDANDBLACK_ZONE value) {
-  switch (value) {
-    case REDANDBLACK_ZONEZoneBlackWin:
-      return @"REDANDBLACK_ZONEZoneBlackWin";
-    case REDANDBLACK_ZONEZoneRedWin:
-      return @"REDANDBLACK_ZONEZoneRedWin";
-    case REDANDBLACK_ZONEZoneBlackImmediateWin:
-      return @"REDANDBLACK_ZONEZoneBlackImmediateWin";
-    case REDANDBLACK_ZONEZoneRedImmediateWin:
-      return @"REDANDBLACK_ZONEZoneRedImmediateWin";
-    case REDANDBLACK_ZONEZoneLuckyStrikeWin:
-      return @"REDANDBLACK_ZONEZoneLuckyStrikeWin";
-    default:
-      return nil;
-  }
-}
-
 BOOL REDANDBLACK_TABLE_STATUSIsValidValue(REDANDBLACK_TABLE_STATUS value) {
   switch (value) {
     case REDANDBLACK_TABLE_STATUSIniting:
@@ -115,19 +66,6 @@ BOOL REDANDBLACK_TABLE_STATUSIsValidValue(REDANDBLACK_TABLE_STATUS value) {
       return NO;
   }
 }
-NSString *NSStringFromREDANDBLACK_TABLE_STATUS(REDANDBLACK_TABLE_STATUS value) {
-  switch (value) {
-    case REDANDBLACK_TABLE_STATUSIniting:
-      return @"REDANDBLACK_TABLE_STATUSIniting";
-    case REDANDBLACK_TABLE_STATUSBetTime:
-      return @"REDANDBLACK_TABLE_STATUSBetTime";
-    case REDANDBLACK_TABLE_STATUSShowdown:
-      return @"REDANDBLACK_TABLE_STATUSShowdown";
-    default:
-      return nil;
-  }
-}
-
 @interface BetZone ()
 @property SInt64 lBlack;
 @property SInt64 lRed;
@@ -141,39 +79,39 @@ NSString *NSStringFromREDANDBLACK_TABLE_STATUS(REDANDBLACK_TABLE_STATUS value) {
 - (BOOL) hasLBlack {
   return !!hasLBlack_;
 }
-- (void) setHasLBlack:(BOOL) _value_ {
-  hasLBlack_ = !!_value_;
+- (void) setHasLBlack:(BOOL) value_ {
+  hasLBlack_ = !!value_;
 }
 @synthesize lBlack;
 - (BOOL) hasLRed {
   return !!hasLRed_;
 }
-- (void) setHasLRed:(BOOL) _value_ {
-  hasLRed_ = !!_value_;
+- (void) setHasLRed:(BOOL) value_ {
+  hasLRed_ = !!value_;
 }
 @synthesize lRed;
 - (BOOL) hasLBlackImmediate {
   return !!hasLBlackImmediate_;
 }
-- (void) setHasLBlackImmediate:(BOOL) _value_ {
-  hasLBlackImmediate_ = !!_value_;
+- (void) setHasLBlackImmediate:(BOOL) value_ {
+  hasLBlackImmediate_ = !!value_;
 }
 @synthesize lBlackImmediate;
 - (BOOL) hasLRedImmediate {
   return !!hasLRedImmediate_;
 }
-- (void) setHasLRedImmediate:(BOOL) _value_ {
-  hasLRedImmediate_ = !!_value_;
+- (void) setHasLRedImmediate:(BOOL) value_ {
+  hasLRedImmediate_ = !!value_;
 }
 @synthesize lRedImmediate;
 - (BOOL) hasLLuckyStrike {
   return !!hasLLuckyStrike_;
 }
-- (void) setHasLLuckyStrike:(BOOL) _value_ {
-  hasLLuckyStrike_ = !!_value_;
+- (void) setHasLLuckyStrike:(BOOL) value_ {
+  hasLLuckyStrike_ = !!value_;
 }
 @synthesize lLuckyStrike;
-- (instancetype) init {
+- (id) init {
   if ((self = [super init])) {
     self.lBlack = 0L;
     self.lRed = 0L;
@@ -189,10 +127,10 @@ static BetZone* defaultBetZoneInstance = nil;
     defaultBetZoneInstance = [[BetZone alloc] init];
   }
 }
-+ (instancetype) defaultInstance {
++ (BetZone*) defaultInstance {
   return defaultBetZoneInstance;
 }
-- (instancetype) defaultInstance {
+- (BetZone*) defaultInstance {
   return defaultBetZoneInstance;
 }
 - (BOOL) isInitialized {
@@ -290,24 +228,6 @@ static BetZone* defaultBetZoneInstance = nil;
   }
   [self.unknownFields writeDescriptionTo:output withIndent:indent];
 }
-- (void) storeInDictionary:(NSMutableDictionary *)dictionary {
-  if (self.hasLBlack) {
-    [dictionary setObject: [NSNumber numberWithLongLong:self.lBlack] forKey: @"lBlack"];
-  }
-  if (self.hasLRed) {
-    [dictionary setObject: [NSNumber numberWithLongLong:self.lRed] forKey: @"lRed"];
-  }
-  if (self.hasLBlackImmediate) {
-    [dictionary setObject: [NSNumber numberWithLongLong:self.lBlackImmediate] forKey: @"lBlackImmediate"];
-  }
-  if (self.hasLRedImmediate) {
-    [dictionary setObject: [NSNumber numberWithLongLong:self.lRedImmediate] forKey: @"lRedImmediate"];
-  }
-  if (self.hasLLuckyStrike) {
-    [dictionary setObject: [NSNumber numberWithLongLong:self.lLuckyStrike] forKey: @"lLuckyStrike"];
-  }
-  [self.unknownFields storeInDictionary:dictionary];
-}
 - (BOOL) isEqual:(id)other {
   if (other == self) {
     return YES;
@@ -352,26 +272,26 @@ static BetZone* defaultBetZoneInstance = nil;
 @end
 
 @interface BetZoneBuilder()
-@property (strong) BetZone* resultBetZone;
+@property (strong) BetZone* result;
 @end
 
 @implementation BetZoneBuilder
-@synthesize resultBetZone;
-- (instancetype) init {
+@synthesize result;
+- (id) init {
   if ((self = [super init])) {
-    self.resultBetZone = [[BetZone alloc] init];
+    self.result = [[BetZone alloc] init];
   }
   return self;
 }
 - (PBGeneratedMessage*) internalGetResult {
-  return resultBetZone;
+  return result;
 }
 - (BetZoneBuilder*) clear {
-  self.resultBetZone = [[BetZone alloc] init];
+  self.result = [[BetZone alloc] init];
   return self;
 }
 - (BetZoneBuilder*) clone {
-  return [BetZone builderWithPrototype:resultBetZone];
+  return [BetZone builderWithPrototype:result];
 }
 - (BetZone*) defaultInstance {
   return [BetZone defaultInstance];
@@ -381,8 +301,8 @@ static BetZone* defaultBetZoneInstance = nil;
   return [self buildPartial];
 }
 - (BetZone*) buildPartial {
-  BetZone* returnMe = resultBetZone;
-  self.resultBetZone = nil;
+  BetZone* returnMe = result;
+  self.result = nil;
   return returnMe;
 }
 - (BetZoneBuilder*) mergeFrom:(BetZone*) other {
@@ -449,83 +369,83 @@ static BetZone* defaultBetZoneInstance = nil;
   }
 }
 - (BOOL) hasLBlack {
-  return resultBetZone.hasLBlack;
+  return result.hasLBlack;
 }
 - (SInt64) lBlack {
-  return resultBetZone.lBlack;
+  return result.lBlack;
 }
 - (BetZoneBuilder*) setLBlack:(SInt64) value {
-  resultBetZone.hasLBlack = YES;
-  resultBetZone.lBlack = value;
+  result.hasLBlack = YES;
+  result.lBlack = value;
   return self;
 }
 - (BetZoneBuilder*) clearLBlack {
-  resultBetZone.hasLBlack = NO;
-  resultBetZone.lBlack = 0L;
+  result.hasLBlack = NO;
+  result.lBlack = 0L;
   return self;
 }
 - (BOOL) hasLRed {
-  return resultBetZone.hasLRed;
+  return result.hasLRed;
 }
 - (SInt64) lRed {
-  return resultBetZone.lRed;
+  return result.lRed;
 }
 - (BetZoneBuilder*) setLRed:(SInt64) value {
-  resultBetZone.hasLRed = YES;
-  resultBetZone.lRed = value;
+  result.hasLRed = YES;
+  result.lRed = value;
   return self;
 }
 - (BetZoneBuilder*) clearLRed {
-  resultBetZone.hasLRed = NO;
-  resultBetZone.lRed = 0L;
+  result.hasLRed = NO;
+  result.lRed = 0L;
   return self;
 }
 - (BOOL) hasLBlackImmediate {
-  return resultBetZone.hasLBlackImmediate;
+  return result.hasLBlackImmediate;
 }
 - (SInt64) lBlackImmediate {
-  return resultBetZone.lBlackImmediate;
+  return result.lBlackImmediate;
 }
 - (BetZoneBuilder*) setLBlackImmediate:(SInt64) value {
-  resultBetZone.hasLBlackImmediate = YES;
-  resultBetZone.lBlackImmediate = value;
+  result.hasLBlackImmediate = YES;
+  result.lBlackImmediate = value;
   return self;
 }
 - (BetZoneBuilder*) clearLBlackImmediate {
-  resultBetZone.hasLBlackImmediate = NO;
-  resultBetZone.lBlackImmediate = 0L;
+  result.hasLBlackImmediate = NO;
+  result.lBlackImmediate = 0L;
   return self;
 }
 - (BOOL) hasLRedImmediate {
-  return resultBetZone.hasLRedImmediate;
+  return result.hasLRedImmediate;
 }
 - (SInt64) lRedImmediate {
-  return resultBetZone.lRedImmediate;
+  return result.lRedImmediate;
 }
 - (BetZoneBuilder*) setLRedImmediate:(SInt64) value {
-  resultBetZone.hasLRedImmediate = YES;
-  resultBetZone.lRedImmediate = value;
+  result.hasLRedImmediate = YES;
+  result.lRedImmediate = value;
   return self;
 }
 - (BetZoneBuilder*) clearLRedImmediate {
-  resultBetZone.hasLRedImmediate = NO;
-  resultBetZone.lRedImmediate = 0L;
+  result.hasLRedImmediate = NO;
+  result.lRedImmediate = 0L;
   return self;
 }
 - (BOOL) hasLLuckyStrike {
-  return resultBetZone.hasLLuckyStrike;
+  return result.hasLLuckyStrike;
 }
 - (SInt64) lLuckyStrike {
-  return resultBetZone.lLuckyStrike;
+  return result.lLuckyStrike;
 }
 - (BetZoneBuilder*) setLLuckyStrike:(SInt64) value {
-  resultBetZone.hasLLuckyStrike = YES;
-  resultBetZone.lLuckyStrike = value;
+  result.hasLLuckyStrike = YES;
+  result.lLuckyStrike = value;
   return self;
 }
 - (BetZoneBuilder*) clearLLuckyStrike {
-  resultBetZone.hasLLuckyStrike = NO;
-  resultBetZone.lLuckyStrike = 0L;
+  result.hasLLuckyStrike = NO;
+  result.lLuckyStrike = 0L;
   return self;
 }
 @end
@@ -543,39 +463,39 @@ static BetZone* defaultBetZoneInstance = nil;
 - (BOOL) hasLUuid {
   return !!hasLUuid_;
 }
-- (void) setHasLUuid:(BOOL) _value_ {
-  hasLUuid_ = !!_value_;
+- (void) setHasLUuid:(BOOL) value_ {
+  hasLUuid_ = !!value_;
 }
 @synthesize lUuid;
 - (BOOL) hasLCurCoin {
   return !!hasLCurCoin_;
 }
-- (void) setHasLCurCoin:(BOOL) _value_ {
-  hasLCurCoin_ = !!_value_;
+- (void) setHasLCurCoin:(BOOL) value_ {
+  hasLCurCoin_ = !!value_;
 }
 @synthesize lCurCoin;
 - (BOOL) hasLWinCoin {
   return !!hasLWinCoin_;
 }
-- (void) setHasLWinCoin:(BOOL) _value_ {
-  hasLWinCoin_ = !!_value_;
+- (void) setHasLWinCoin:(BOOL) value_ {
+  hasLWinCoin_ = !!value_;
 }
 @synthesize lWinCoin;
 - (BOOL) hasSUrl {
   return !!hasSUrl_;
 }
-- (void) setHasSUrl:(BOOL) _value_ {
-  hasSUrl_ = !!_value_;
+- (void) setHasSUrl:(BOOL) value_ {
+  hasSUrl_ = !!value_;
 }
 @synthesize sUrl;
 - (BOOL) hasIGender {
   return !!hasIGender_;
 }
-- (void) setHasIGender:(BOOL) _value_ {
-  hasIGender_ = !!_value_;
+- (void) setHasIGender:(BOOL) value_ {
+  hasIGender_ = !!value_;
 }
 @synthesize iGender;
-- (instancetype) init {
+- (id) init {
   if ((self = [super init])) {
     self.lUuid = 0L;
     self.lCurCoin = 0L;
@@ -591,10 +511,10 @@ static TablePlayerInfo* defaultTablePlayerInfoInstance = nil;
     defaultTablePlayerInfoInstance = [[TablePlayerInfo alloc] init];
   }
 }
-+ (instancetype) defaultInstance {
++ (TablePlayerInfo*) defaultInstance {
   return defaultTablePlayerInfoInstance;
 }
-- (instancetype) defaultInstance {
+- (TablePlayerInfo*) defaultInstance {
   return defaultTablePlayerInfoInstance;
 }
 - (BOOL) isInitialized {
@@ -692,24 +612,6 @@ static TablePlayerInfo* defaultTablePlayerInfoInstance = nil;
   }
   [self.unknownFields writeDescriptionTo:output withIndent:indent];
 }
-- (void) storeInDictionary:(NSMutableDictionary *)dictionary {
-  if (self.hasLUuid) {
-    [dictionary setObject: [NSNumber numberWithLongLong:self.lUuid] forKey: @"lUuid"];
-  }
-  if (self.hasLCurCoin) {
-    [dictionary setObject: [NSNumber numberWithLongLong:self.lCurCoin] forKey: @"lCurCoin"];
-  }
-  if (self.hasLWinCoin) {
-    [dictionary setObject: [NSNumber numberWithLongLong:self.lWinCoin] forKey: @"lWinCoin"];
-  }
-  if (self.hasSUrl) {
-    [dictionary setObject: self.sUrl forKey: @"sUrl"];
-  }
-  if (self.hasIGender) {
-    [dictionary setObject: [NSNumber numberWithInteger:self.iGender] forKey: @"iGender"];
-  }
-  [self.unknownFields storeInDictionary:dictionary];
-}
 - (BOOL) isEqual:(id)other {
   if (other == self) {
     return YES;
@@ -754,26 +656,26 @@ static TablePlayerInfo* defaultTablePlayerInfoInstance = nil;
 @end
 
 @interface TablePlayerInfoBuilder()
-@property (strong) TablePlayerInfo* resultTablePlayerInfo;
+@property (strong) TablePlayerInfo* result;
 @end
 
 @implementation TablePlayerInfoBuilder
-@synthesize resultTablePlayerInfo;
-- (instancetype) init {
+@synthesize result;
+- (id) init {
   if ((self = [super init])) {
-    self.resultTablePlayerInfo = [[TablePlayerInfo alloc] init];
+    self.result = [[TablePlayerInfo alloc] init];
   }
   return self;
 }
 - (PBGeneratedMessage*) internalGetResult {
-  return resultTablePlayerInfo;
+  return result;
 }
 - (TablePlayerInfoBuilder*) clear {
-  self.resultTablePlayerInfo = [[TablePlayerInfo alloc] init];
+  self.result = [[TablePlayerInfo alloc] init];
   return self;
 }
 - (TablePlayerInfoBuilder*) clone {
-  return [TablePlayerInfo builderWithPrototype:resultTablePlayerInfo];
+  return [TablePlayerInfo builderWithPrototype:result];
 }
 - (TablePlayerInfo*) defaultInstance {
   return [TablePlayerInfo defaultInstance];
@@ -783,8 +685,8 @@ static TablePlayerInfo* defaultTablePlayerInfoInstance = nil;
   return [self buildPartial];
 }
 - (TablePlayerInfo*) buildPartial {
-  TablePlayerInfo* returnMe = resultTablePlayerInfo;
-  self.resultTablePlayerInfo = nil;
+  TablePlayerInfo* returnMe = result;
+  self.result = nil;
   return returnMe;
 }
 - (TablePlayerInfoBuilder*) mergeFrom:(TablePlayerInfo*) other {
@@ -851,83 +753,83 @@ static TablePlayerInfo* defaultTablePlayerInfoInstance = nil;
   }
 }
 - (BOOL) hasLUuid {
-  return resultTablePlayerInfo.hasLUuid;
+  return result.hasLUuid;
 }
 - (SInt64) lUuid {
-  return resultTablePlayerInfo.lUuid;
+  return result.lUuid;
 }
 - (TablePlayerInfoBuilder*) setLUuid:(SInt64) value {
-  resultTablePlayerInfo.hasLUuid = YES;
-  resultTablePlayerInfo.lUuid = value;
+  result.hasLUuid = YES;
+  result.lUuid = value;
   return self;
 }
 - (TablePlayerInfoBuilder*) clearLUuid {
-  resultTablePlayerInfo.hasLUuid = NO;
-  resultTablePlayerInfo.lUuid = 0L;
+  result.hasLUuid = NO;
+  result.lUuid = 0L;
   return self;
 }
 - (BOOL) hasLCurCoin {
-  return resultTablePlayerInfo.hasLCurCoin;
+  return result.hasLCurCoin;
 }
 - (SInt64) lCurCoin {
-  return resultTablePlayerInfo.lCurCoin;
+  return result.lCurCoin;
 }
 - (TablePlayerInfoBuilder*) setLCurCoin:(SInt64) value {
-  resultTablePlayerInfo.hasLCurCoin = YES;
-  resultTablePlayerInfo.lCurCoin = value;
+  result.hasLCurCoin = YES;
+  result.lCurCoin = value;
   return self;
 }
 - (TablePlayerInfoBuilder*) clearLCurCoin {
-  resultTablePlayerInfo.hasLCurCoin = NO;
-  resultTablePlayerInfo.lCurCoin = 0L;
+  result.hasLCurCoin = NO;
+  result.lCurCoin = 0L;
   return self;
 }
 - (BOOL) hasLWinCoin {
-  return resultTablePlayerInfo.hasLWinCoin;
+  return result.hasLWinCoin;
 }
 - (SInt64) lWinCoin {
-  return resultTablePlayerInfo.lWinCoin;
+  return result.lWinCoin;
 }
 - (TablePlayerInfoBuilder*) setLWinCoin:(SInt64) value {
-  resultTablePlayerInfo.hasLWinCoin = YES;
-  resultTablePlayerInfo.lWinCoin = value;
+  result.hasLWinCoin = YES;
+  result.lWinCoin = value;
   return self;
 }
 - (TablePlayerInfoBuilder*) clearLWinCoin {
-  resultTablePlayerInfo.hasLWinCoin = NO;
-  resultTablePlayerInfo.lWinCoin = 0L;
+  result.hasLWinCoin = NO;
+  result.lWinCoin = 0L;
   return self;
 }
 - (BOOL) hasSUrl {
-  return resultTablePlayerInfo.hasSUrl;
+  return result.hasSUrl;
 }
 - (NSString*) sUrl {
-  return resultTablePlayerInfo.sUrl;
+  return result.sUrl;
 }
 - (TablePlayerInfoBuilder*) setSUrl:(NSString*) value {
-  resultTablePlayerInfo.hasSUrl = YES;
-  resultTablePlayerInfo.sUrl = value;
+  result.hasSUrl = YES;
+  result.sUrl = value;
   return self;
 }
 - (TablePlayerInfoBuilder*) clearSUrl {
-  resultTablePlayerInfo.hasSUrl = NO;
-  resultTablePlayerInfo.sUrl = @"";
+  result.hasSUrl = NO;
+  result.sUrl = @"";
   return self;
 }
 - (BOOL) hasIGender {
-  return resultTablePlayerInfo.hasIGender;
+  return result.hasIGender;
 }
 - (SInt32) iGender {
-  return resultTablePlayerInfo.iGender;
+  return result.iGender;
 }
 - (TablePlayerInfoBuilder*) setIGender:(SInt32) value {
-  resultTablePlayerInfo.hasIGender = YES;
-  resultTablePlayerInfo.iGender = value;
+  result.hasIGender = YES;
+  result.iGender = value;
   return self;
 }
 - (TablePlayerInfoBuilder*) clearIGender {
-  resultTablePlayerInfo.hasIGender = NO;
-  resultTablePlayerInfo.iGender = 0;
+  result.hasIGender = NO;
+  result.iGender = 0;
   return self;
 }
 @end
@@ -942,7 +844,7 @@ static TablePlayerInfo* defaultTablePlayerInfoInstance = nil;
 @property REDANDBLACK_PATTERNS_TYPE eRedPattern;
 @property REDANDBLACK_CHECK_RESULT eResult;
 @property (strong) PBAppendableArray * vZoneResultArray;
-@property (strong) NSMutableArray<TablePlayerInfo*> * vPlayersArray;
+@property (strong) NSMutableArray * vPlayersArray;
 @property SInt32 iPlayerNum;
 @property SInt32 iMaxNum;
 @property SInt64 lCurCoin;
@@ -957,15 +859,15 @@ static TablePlayerInfo* defaultTablePlayerInfoInstance = nil;
 - (BOOL) hasITableId {
   return !!hasITableId_;
 }
-- (void) setHasITableId:(BOOL) _value_ {
-  hasITableId_ = !!_value_;
+- (void) setHasITableId:(BOOL) value_ {
+  hasITableId_ = !!value_;
 }
 @synthesize iTableId;
 - (BOOL) hasETableStatus {
   return !!hasETableStatus_;
 }
-- (void) setHasETableStatus:(BOOL) _value_ {
-  hasETableStatus_ = !!_value_;
+- (void) setHasETableStatus:(BOOL) value_ {
+  hasETableStatus_ = !!value_;
 }
 @synthesize eTableStatus;
 @synthesize vBlackCardsArray;
@@ -975,29 +877,29 @@ static TablePlayerInfo* defaultTablePlayerInfoInstance = nil;
 - (BOOL) hasStBetZone {
   return !!hasStBetZone_;
 }
-- (void) setHasStBetZone:(BOOL) _value_ {
-  hasStBetZone_ = !!_value_;
+- (void) setHasStBetZone:(BOOL) value_ {
+  hasStBetZone_ = !!value_;
 }
 @synthesize stBetZone;
 - (BOOL) hasEBlackPattern {
   return !!hasEBlackPattern_;
 }
-- (void) setHasEBlackPattern:(BOOL) _value_ {
-  hasEBlackPattern_ = !!_value_;
+- (void) setHasEBlackPattern:(BOOL) value_ {
+  hasEBlackPattern_ = !!value_;
 }
 @synthesize eBlackPattern;
 - (BOOL) hasERedPattern {
   return !!hasERedPattern_;
 }
-- (void) setHasERedPattern:(BOOL) _value_ {
-  hasERedPattern_ = !!_value_;
+- (void) setHasERedPattern:(BOOL) value_ {
+  hasERedPattern_ = !!value_;
 }
 @synthesize eRedPattern;
 - (BOOL) hasEResult {
   return !!hasEResult_;
 }
-- (void) setHasEResult:(BOOL) _value_ {
-  hasEResult_ = !!_value_;
+- (void) setHasEResult:(BOOL) value_ {
+  hasEResult_ = !!value_;
 }
 @synthesize eResult;
 @synthesize vZoneResultArray;
@@ -1007,22 +909,22 @@ static TablePlayerInfo* defaultTablePlayerInfoInstance = nil;
 - (BOOL) hasIPlayerNum {
   return !!hasIPlayerNum_;
 }
-- (void) setHasIPlayerNum:(BOOL) _value_ {
-  hasIPlayerNum_ = !!_value_;
+- (void) setHasIPlayerNum:(BOOL) value_ {
+  hasIPlayerNum_ = !!value_;
 }
 @synthesize iPlayerNum;
 - (BOOL) hasIMaxNum {
   return !!hasIMaxNum_;
 }
-- (void) setHasIMaxNum:(BOOL) _value_ {
-  hasIMaxNum_ = !!_value_;
+- (void) setHasIMaxNum:(BOOL) value_ {
+  hasIMaxNum_ = !!value_;
 }
 @synthesize iMaxNum;
 - (BOOL) hasLCurCoin {
   return !!hasLCurCoin_;
 }
-- (void) setHasLCurCoin:(BOOL) _value_ {
-  hasLCurCoin_ = !!_value_;
+- (void) setHasLCurCoin:(BOOL) value_ {
+  hasLCurCoin_ = !!value_;
 }
 @synthesize lCurCoin;
 @synthesize vRecordsArray;
@@ -1030,25 +932,25 @@ static TablePlayerInfo* defaultTablePlayerInfoInstance = nil;
 - (BOOL) hasLGameStart {
   return !!hasLGameStart_;
 }
-- (void) setHasLGameStart:(BOOL) _value_ {
-  hasLGameStart_ = !!_value_;
+- (void) setHasLGameStart:(BOOL) value_ {
+  hasLGameStart_ = !!value_;
 }
 @synthesize lGameStart;
 - (BOOL) hasLGameEnd {
   return !!hasLGameEnd_;
 }
-- (void) setHasLGameEnd:(BOOL) _value_ {
-  hasLGameEnd_ = !!_value_;
+- (void) setHasLGameEnd:(BOOL) value_ {
+  hasLGameEnd_ = !!value_;
 }
 @synthesize lGameEnd;
 - (BOOL) hasIInterval {
   return !!hasIInterval_;
 }
-- (void) setHasIInterval:(BOOL) _value_ {
-  hasIInterval_ = !!_value_;
+- (void) setHasIInterval:(BOOL) value_ {
+  hasIInterval_ = !!value_;
 }
 @synthesize iInterval;
-- (instancetype) init {
+- (id) init {
   if ((self = [super init])) {
     self.iTableId = 0;
     self.eTableStatus = REDANDBLACK_TABLE_STATUSIniting;
@@ -1071,10 +973,10 @@ static EnterTableInfo* defaultEnterTableInfoInstance = nil;
     defaultEnterTableInfoInstance = [[EnterTableInfo alloc] init];
   }
 }
-+ (instancetype) defaultInstance {
++ (EnterTableInfo*) defaultInstance {
   return defaultEnterTableInfoInstance;
 }
-- (instancetype) defaultInstance {
+- (EnterTableInfo*) defaultInstance {
   return defaultEnterTableInfoInstance;
 }
 - (PBArray *)vBlackCards {
@@ -1095,7 +997,7 @@ static EnterTableInfo* defaultEnterTableInfoInstance = nil;
 - (REDANDBLACK_ZONE)vZoneResultAtIndex:(NSUInteger)index {
   return (REDANDBLACK_ZONE)[vZoneResultArray enumAtIndex:index];
 }
-- (NSArray<TablePlayerInfo*> *)vPlayers {
+- (NSArray *)vPlayers {
   return vPlayersArray;
 }
 - (TablePlayerInfo*)vPlayersAtIndex:(NSUInteger)index {
@@ -1303,7 +1205,7 @@ static EnterTableInfo* defaultEnterTableInfoInstance = nil;
     [output appendFormat:@"%@%@: %@\n", indent, @"iTableId", [NSNumber numberWithInteger:self.iTableId]];
   }
   if (self.hasETableStatus) {
-    [output appendFormat:@"%@%@: %@\n", indent, @"eTableStatus", NSStringFromREDANDBLACK_TABLE_STATUS(self.eTableStatus)];
+    [output appendFormat:@"%@%@: %d\n", indent, @"eTableStatus", self.eTableStatus];
   }
   [self.vBlackCardsArray enumerateObjectsUsingBlock:^(id obj, NSUInteger idx, BOOL *stop) {
     [output appendFormat:@"%@%@: %@\n", indent, @"vBlackCards", obj];
@@ -1318,16 +1220,16 @@ static EnterTableInfo* defaultEnterTableInfoInstance = nil;
     [output appendFormat:@"%@}\n", indent];
   }
   if (self.hasEBlackPattern) {
-    [output appendFormat:@"%@%@: %@\n", indent, @"eBlackPattern", NSStringFromREDANDBLACK_PATTERNS_TYPE(self.eBlackPattern)];
+    [output appendFormat:@"%@%@: %d\n", indent, @"eBlackPattern", self.eBlackPattern];
   }
   if (self.hasERedPattern) {
-    [output appendFormat:@"%@%@: %@\n", indent, @"eRedPattern", NSStringFromREDANDBLACK_PATTERNS_TYPE(self.eRedPattern)];
+    [output appendFormat:@"%@%@: %d\n", indent, @"eRedPattern", self.eRedPattern];
   }
   if (self.hasEResult) {
-    [output appendFormat:@"%@%@: %@\n", indent, @"eResult", NSStringFromREDANDBLACK_CHECK_RESULT(self.eResult)];
+    [output appendFormat:@"%@%@: %d\n", indent, @"eResult", self.eResult];
   }
   [self.vZoneResultArray enumerateObjectsUsingBlock:^(id element, NSUInteger idx, BOOL *stop) {
-    [output appendFormat:@"%@%@: %@\n", indent, @"vZoneResult", NSStringFromREDANDBLACK_ZONE([(NSNumber *)element intValue])];
+    [output appendFormat:@"%@%@: %@\n", indent, @"vZoneResult", element];
   }];
   [self.vPlayersArray enumerateObjectsUsingBlock:^(TablePlayerInfo *element, NSUInteger idx, BOOL *stop) {
     [output appendFormat:@"%@%@ {\n", indent, @"vPlayers"];
@@ -1357,79 +1259,6 @@ static EnterTableInfo* defaultEnterTableInfoInstance = nil;
     [output appendFormat:@"%@%@: %@\n", indent, @"iInterval", [NSNumber numberWithInteger:self.iInterval]];
   }
   [self.unknownFields writeDescriptionTo:output withIndent:indent];
-}
-- (void) storeInDictionary:(NSMutableDictionary *)dictionary {
-  if (self.hasITableId) {
-    [dictionary setObject: [NSNumber numberWithInteger:self.iTableId] forKey: @"iTableId"];
-  }
-  if (self.hasETableStatus) {
-    [dictionary setObject: @(self.eTableStatus) forKey: @"eTableStatus"];
-  }
-  NSMutableArray * vBlackCardsArrayArray = [NSMutableArray new];
-  NSUInteger vBlackCardsArrayCount=self.vBlackCardsArray.count;
-  for(int i=0;i<vBlackCardsArrayCount;i++){
-    [vBlackCardsArrayArray addObject: @([self.vBlackCardsArray int32AtIndex:i])];
-  }
-  [dictionary setObject: vBlackCardsArrayArray forKey: @"vBlackCards"];
-  NSMutableArray * vRedCardsArrayArray = [NSMutableArray new];
-  NSUInteger vRedCardsArrayCount=self.vRedCardsArray.count;
-  for(int i=0;i<vRedCardsArrayCount;i++){
-    [vRedCardsArrayArray addObject: @([self.vRedCardsArray int32AtIndex:i])];
-  }
-  [dictionary setObject: vRedCardsArrayArray forKey: @"vRedCards"];
-  if (self.hasStBetZone) {
-   NSMutableDictionary *messageDictionary = [NSMutableDictionary dictionary]; 
-   [self.stBetZone storeInDictionary:messageDictionary];
-   [dictionary setObject:[NSDictionary dictionaryWithDictionary:messageDictionary] forKey:@"stBetZone"];
-  }
-  if (self.hasEBlackPattern) {
-    [dictionary setObject: @(self.eBlackPattern) forKey: @"eBlackPattern"];
-  }
-  if (self.hasERedPattern) {
-    [dictionary setObject: @(self.eRedPattern) forKey: @"eRedPattern"];
-  }
-  if (self.hasEResult) {
-    [dictionary setObject: @(self.eResult) forKey: @"eResult"];
-  }
-  const NSUInteger vZoneResultArrayCount = self.vZoneResultArray.count;
-  if (vZoneResultArrayCount > 0) {
-    const REDANDBLACK_ZONE *vZoneResultArrayValues = (const REDANDBLACK_ZONE *)self.vZoneResultArray.data;
-    NSMutableArray * vZoneResultArrayArray = [NSMutableArray new];
-    for (NSUInteger i = 0; i < vZoneResultArrayCount; ++i) {
-      [vZoneResultArrayArray addObject: @(vZoneResultArrayValues[i])];
-    }
-    [dictionary setObject: vZoneResultArrayArray forKey: @"vZoneResult"];
-  }
-  for (TablePlayerInfo* element in self.vPlayersArray) {
-    NSMutableDictionary *elementDictionary = [NSMutableDictionary dictionary];
-    [element storeInDictionary:elementDictionary];
-    [dictionary setObject:[NSDictionary dictionaryWithDictionary:elementDictionary] forKey:@"vPlayers"];
-  }
-  if (self.hasIPlayerNum) {
-    [dictionary setObject: [NSNumber numberWithInteger:self.iPlayerNum] forKey: @"iPlayerNum"];
-  }
-  if (self.hasIMaxNum) {
-    [dictionary setObject: [NSNumber numberWithInteger:self.iMaxNum] forKey: @"iMaxNum"];
-  }
-  if (self.hasLCurCoin) {
-    [dictionary setObject: [NSNumber numberWithLongLong:self.lCurCoin] forKey: @"lCurCoin"];
-  }
-  NSMutableArray * vRecordsArrayArray = [NSMutableArray new];
-  NSUInteger vRecordsArrayCount=self.vRecordsArray.count;
-  for(int i=0;i<vRecordsArrayCount;i++){
-    [vRecordsArrayArray addObject: @([self.vRecordsArray int32AtIndex:i])];
-  }
-  [dictionary setObject: vRecordsArrayArray forKey: @"vRecords"];
-  if (self.hasLGameStart) {
-    [dictionary setObject: [NSNumber numberWithLongLong:self.lGameStart] forKey: @"lGameStart"];
-  }
-  if (self.hasLGameEnd) {
-    [dictionary setObject: [NSNumber numberWithLongLong:self.lGameEnd] forKey: @"lGameEnd"];
-  }
-  if (self.hasIInterval) {
-    [dictionary setObject: [NSNumber numberWithInteger:self.iInterval] forKey: @"iInterval"];
-  }
-  [self.unknownFields storeInDictionary:dictionary];
 }
 - (BOOL) isEqual:(id)other {
   if (other == self) {
@@ -1479,10 +1308,10 @@ static EnterTableInfo* defaultEnterTableInfoInstance = nil;
   if (self.hasETableStatus) {
     hashCode = hashCode * 31 + self.eTableStatus;
   }
-  [self.vBlackCardsArray enumerateObjectsUsingBlock:^(NSNumber *obj, NSUInteger idx, BOOL *stop) {
+  [self.vBlackCardsArray enumerateObjectsUsingBlock:^(id obj, NSUInteger idx, BOOL *stop) {
     hashCode = hashCode * 31 + [obj longValue];
   }];
-  [self.vRedCardsArray enumerateObjectsUsingBlock:^(NSNumber *obj, NSUInteger idx, BOOL *stop) {
+  [self.vRedCardsArray enumerateObjectsUsingBlock:^(id obj, NSUInteger idx, BOOL *stop) {
     hashCode = hashCode * 31 + [obj longValue];
   }];
   if (self.hasStBetZone) {
@@ -1512,7 +1341,7 @@ static EnterTableInfo* defaultEnterTableInfoInstance = nil;
   if (self.hasLCurCoin) {
     hashCode = hashCode * 31 + [[NSNumber numberWithLongLong:self.lCurCoin] hash];
   }
-  [self.vRecordsArray enumerateObjectsUsingBlock:^(NSNumber *obj, NSUInteger idx, BOOL *stop) {
+  [self.vRecordsArray enumerateObjectsUsingBlock:^(id obj, NSUInteger idx, BOOL *stop) {
     hashCode = hashCode * 31 + [obj longValue];
   }];
   if (self.hasLGameStart) {
@@ -1530,26 +1359,26 @@ static EnterTableInfo* defaultEnterTableInfoInstance = nil;
 @end
 
 @interface EnterTableInfoBuilder()
-@property (strong) EnterTableInfo* resultEnterTableInfo;
+@property (strong) EnterTableInfo* result;
 @end
 
 @implementation EnterTableInfoBuilder
-@synthesize resultEnterTableInfo;
-- (instancetype) init {
+@synthesize result;
+- (id) init {
   if ((self = [super init])) {
-    self.resultEnterTableInfo = [[EnterTableInfo alloc] init];
+    self.result = [[EnterTableInfo alloc] init];
   }
   return self;
 }
 - (PBGeneratedMessage*) internalGetResult {
-  return resultEnterTableInfo;
+  return result;
 }
 - (EnterTableInfoBuilder*) clear {
-  self.resultEnterTableInfo = [[EnterTableInfo alloc] init];
+  self.result = [[EnterTableInfo alloc] init];
   return self;
 }
 - (EnterTableInfoBuilder*) clone {
-  return [EnterTableInfo builderWithPrototype:resultEnterTableInfo];
+  return [EnterTableInfo builderWithPrototype:result];
 }
 - (EnterTableInfo*) defaultInstance {
   return [EnterTableInfo defaultInstance];
@@ -1559,8 +1388,8 @@ static EnterTableInfo* defaultEnterTableInfoInstance = nil;
   return [self buildPartial];
 }
 - (EnterTableInfo*) buildPartial {
-  EnterTableInfo* returnMe = resultEnterTableInfo;
-  self.resultEnterTableInfo = nil;
+  EnterTableInfo* returnMe = result;
+  self.result = nil;
   return returnMe;
 }
 - (EnterTableInfoBuilder*) mergeFrom:(EnterTableInfo*) other {
@@ -1574,17 +1403,17 @@ static EnterTableInfo* defaultEnterTableInfoInstance = nil;
     [self setETableStatus:other.eTableStatus];
   }
   if (other.vBlackCardsArray.count > 0) {
-    if (resultEnterTableInfo.vBlackCardsArray == nil) {
-      resultEnterTableInfo.vBlackCardsArray = [other.vBlackCardsArray copy];
+    if (result.vBlackCardsArray == nil) {
+      result.vBlackCardsArray = [other.vBlackCardsArray copy];
     } else {
-      [resultEnterTableInfo.vBlackCardsArray appendArray:other.vBlackCardsArray];
+      [result.vBlackCardsArray appendArray:other.vBlackCardsArray];
     }
   }
   if (other.vRedCardsArray.count > 0) {
-    if (resultEnterTableInfo.vRedCardsArray == nil) {
-      resultEnterTableInfo.vRedCardsArray = [other.vRedCardsArray copy];
+    if (result.vRedCardsArray == nil) {
+      result.vRedCardsArray = [other.vRedCardsArray copy];
     } else {
-      [resultEnterTableInfo.vRedCardsArray appendArray:other.vRedCardsArray];
+      [result.vRedCardsArray appendArray:other.vRedCardsArray];
     }
   }
   if (other.hasStBetZone) {
@@ -1600,17 +1429,17 @@ static EnterTableInfo* defaultEnterTableInfoInstance = nil;
     [self setEResult:other.eResult];
   }
   if (other.vZoneResultArray.count > 0) {
-    if (resultEnterTableInfo.vZoneResultArray == nil) {
-      resultEnterTableInfo.vZoneResultArray = [other.vZoneResultArray copy];
+    if (result.vZoneResultArray == nil) {
+      result.vZoneResultArray = [other.vZoneResultArray copy];
     } else {
-      [resultEnterTableInfo.vZoneResultArray appendArray:other.vZoneResultArray];
+      [result.vZoneResultArray appendArray:other.vZoneResultArray];
     }
   }
   if (other.vPlayersArray.count > 0) {
-    if (resultEnterTableInfo.vPlayersArray == nil) {
-      resultEnterTableInfo.vPlayersArray = [[NSMutableArray alloc] initWithArray:other.vPlayersArray];
+    if (result.vPlayersArray == nil) {
+      result.vPlayersArray = [[NSMutableArray alloc] initWithArray:other.vPlayersArray];
     } else {
-      [resultEnterTableInfo.vPlayersArray addObjectsFromArray:other.vPlayersArray];
+      [result.vPlayersArray addObjectsFromArray:other.vPlayersArray];
     }
   }
   if (other.hasIPlayerNum) {
@@ -1623,10 +1452,10 @@ static EnterTableInfo* defaultEnterTableInfoInstance = nil;
     [self setLCurCoin:other.lCurCoin];
   }
   if (other.vRecordsArray.count > 0) {
-    if (resultEnterTableInfo.vRecordsArray == nil) {
-      resultEnterTableInfo.vRecordsArray = [other.vRecordsArray copy];
+    if (result.vRecordsArray == nil) {
+      result.vRecordsArray = [other.vRecordsArray copy];
     } else {
-      [resultEnterTableInfo.vRecordsArray appendArray:other.vRecordsArray];
+      [result.vRecordsArray appendArray:other.vRecordsArray];
     }
   }
   if (other.hasLGameStart) {
@@ -1763,330 +1592,330 @@ static EnterTableInfo* defaultEnterTableInfoInstance = nil;
   }
 }
 - (BOOL) hasITableId {
-  return resultEnterTableInfo.hasITableId;
+  return result.hasITableId;
 }
 - (SInt32) iTableId {
-  return resultEnterTableInfo.iTableId;
+  return result.iTableId;
 }
 - (EnterTableInfoBuilder*) setITableId:(SInt32) value {
-  resultEnterTableInfo.hasITableId = YES;
-  resultEnterTableInfo.iTableId = value;
+  result.hasITableId = YES;
+  result.iTableId = value;
   return self;
 }
 - (EnterTableInfoBuilder*) clearITableId {
-  resultEnterTableInfo.hasITableId = NO;
-  resultEnterTableInfo.iTableId = 0;
+  result.hasITableId = NO;
+  result.iTableId = 0;
   return self;
 }
 - (BOOL) hasETableStatus {
-  return resultEnterTableInfo.hasETableStatus;
+  return result.hasETableStatus;
 }
 - (REDANDBLACK_TABLE_STATUS) eTableStatus {
-  return resultEnterTableInfo.eTableStatus;
+  return result.eTableStatus;
 }
 - (EnterTableInfoBuilder*) setETableStatus:(REDANDBLACK_TABLE_STATUS) value {
-  resultEnterTableInfo.hasETableStatus = YES;
-  resultEnterTableInfo.eTableStatus = value;
+  result.hasETableStatus = YES;
+  result.eTableStatus = value;
   return self;
 }
 - (EnterTableInfoBuilder*) clearETableStatus {
-  resultEnterTableInfo.hasETableStatus = NO;
-  resultEnterTableInfo.eTableStatus = REDANDBLACK_TABLE_STATUSIniting;
+  result.hasETableStatus = NO;
+  result.eTableStatus = REDANDBLACK_TABLE_STATUSIniting;
   return self;
 }
 - (PBAppendableArray *)vBlackCards {
-  return resultEnterTableInfo.vBlackCardsArray;
+  return result.vBlackCardsArray;
 }
 - (SInt32)vBlackCardsAtIndex:(NSUInteger)index {
-  return [resultEnterTableInfo vBlackCardsAtIndex:index];
+  return [result vBlackCardsAtIndex:index];
 }
 - (EnterTableInfoBuilder *)addVBlackCards:(SInt32)value {
-  if (resultEnterTableInfo.vBlackCardsArray == nil) {
-    resultEnterTableInfo.vBlackCardsArray = [PBAppendableArray arrayWithValueType:PBArrayValueTypeInt32];
+  if (result.vBlackCardsArray == nil) {
+    result.vBlackCardsArray = [PBAppendableArray arrayWithValueType:PBArrayValueTypeInt32];
   }
-  [resultEnterTableInfo.vBlackCardsArray addInt32:value];
+  [result.vBlackCardsArray addInt32:value];
   return self;
 }
 - (EnterTableInfoBuilder *)setVBlackCardsArray:(NSArray *)array {
-  resultEnterTableInfo.vBlackCardsArray = [PBAppendableArray arrayWithArray:array valueType:PBArrayValueTypeInt32];
+  result.vBlackCardsArray = [PBAppendableArray arrayWithArray:array valueType:PBArrayValueTypeInt32];
   return self;
 }
 - (EnterTableInfoBuilder *)setVBlackCardsValues:(const SInt32 *)values count:(NSUInteger)count {
-  resultEnterTableInfo.vBlackCardsArray = [PBAppendableArray arrayWithValues:values count:count valueType:PBArrayValueTypeInt32];
+  result.vBlackCardsArray = [PBAppendableArray arrayWithValues:values count:count valueType:PBArrayValueTypeInt32];
   return self;
 }
 - (EnterTableInfoBuilder *)clearVBlackCards {
-  resultEnterTableInfo.vBlackCardsArray = nil;
+  result.vBlackCardsArray = nil;
   return self;
 }
 - (PBAppendableArray *)vRedCards {
-  return resultEnterTableInfo.vRedCardsArray;
+  return result.vRedCardsArray;
 }
 - (SInt32)vRedCardsAtIndex:(NSUInteger)index {
-  return [resultEnterTableInfo vRedCardsAtIndex:index];
+  return [result vRedCardsAtIndex:index];
 }
 - (EnterTableInfoBuilder *)addVRedCards:(SInt32)value {
-  if (resultEnterTableInfo.vRedCardsArray == nil) {
-    resultEnterTableInfo.vRedCardsArray = [PBAppendableArray arrayWithValueType:PBArrayValueTypeInt32];
+  if (result.vRedCardsArray == nil) {
+    result.vRedCardsArray = [PBAppendableArray arrayWithValueType:PBArrayValueTypeInt32];
   }
-  [resultEnterTableInfo.vRedCardsArray addInt32:value];
+  [result.vRedCardsArray addInt32:value];
   return self;
 }
 - (EnterTableInfoBuilder *)setVRedCardsArray:(NSArray *)array {
-  resultEnterTableInfo.vRedCardsArray = [PBAppendableArray arrayWithArray:array valueType:PBArrayValueTypeInt32];
+  result.vRedCardsArray = [PBAppendableArray arrayWithArray:array valueType:PBArrayValueTypeInt32];
   return self;
 }
 - (EnterTableInfoBuilder *)setVRedCardsValues:(const SInt32 *)values count:(NSUInteger)count {
-  resultEnterTableInfo.vRedCardsArray = [PBAppendableArray arrayWithValues:values count:count valueType:PBArrayValueTypeInt32];
+  result.vRedCardsArray = [PBAppendableArray arrayWithValues:values count:count valueType:PBArrayValueTypeInt32];
   return self;
 }
 - (EnterTableInfoBuilder *)clearVRedCards {
-  resultEnterTableInfo.vRedCardsArray = nil;
+  result.vRedCardsArray = nil;
   return self;
 }
 - (BOOL) hasStBetZone {
-  return resultEnterTableInfo.hasStBetZone;
+  return result.hasStBetZone;
 }
 - (BetZone*) stBetZone {
-  return resultEnterTableInfo.stBetZone;
+  return result.stBetZone;
 }
 - (EnterTableInfoBuilder*) setStBetZone:(BetZone*) value {
-  resultEnterTableInfo.hasStBetZone = YES;
-  resultEnterTableInfo.stBetZone = value;
+  result.hasStBetZone = YES;
+  result.stBetZone = value;
   return self;
 }
 - (EnterTableInfoBuilder*) setStBetZoneBuilder:(BetZoneBuilder*) builderForValue {
   return [self setStBetZone:[builderForValue build]];
 }
 - (EnterTableInfoBuilder*) mergeStBetZone:(BetZone*) value {
-  if (resultEnterTableInfo.hasStBetZone &&
-      resultEnterTableInfo.stBetZone != [BetZone defaultInstance]) {
-    resultEnterTableInfo.stBetZone =
-      [[[BetZone builderWithPrototype:resultEnterTableInfo.stBetZone] mergeFrom:value] buildPartial];
+  if (result.hasStBetZone &&
+      result.stBetZone != [BetZone defaultInstance]) {
+    result.stBetZone =
+      [[[BetZone builderWithPrototype:result.stBetZone] mergeFrom:value] buildPartial];
   } else {
-    resultEnterTableInfo.stBetZone = value;
+    result.stBetZone = value;
   }
-  resultEnterTableInfo.hasStBetZone = YES;
+  result.hasStBetZone = YES;
   return self;
 }
 - (EnterTableInfoBuilder*) clearStBetZone {
-  resultEnterTableInfo.hasStBetZone = NO;
-  resultEnterTableInfo.stBetZone = [BetZone defaultInstance];
+  result.hasStBetZone = NO;
+  result.stBetZone = [BetZone defaultInstance];
   return self;
 }
 - (BOOL) hasEBlackPattern {
-  return resultEnterTableInfo.hasEBlackPattern;
+  return result.hasEBlackPattern;
 }
 - (REDANDBLACK_PATTERNS_TYPE) eBlackPattern {
-  return resultEnterTableInfo.eBlackPattern;
+  return result.eBlackPattern;
 }
 - (EnterTableInfoBuilder*) setEBlackPattern:(REDANDBLACK_PATTERNS_TYPE) value {
-  resultEnterTableInfo.hasEBlackPattern = YES;
-  resultEnterTableInfo.eBlackPattern = value;
+  result.hasEBlackPattern = YES;
+  result.eBlackPattern = value;
   return self;
 }
 - (EnterTableInfoBuilder*) clearEBlackPattern {
-  resultEnterTableInfo.hasEBlackPattern = NO;
-  resultEnterTableInfo.eBlackPattern = REDANDBLACK_PATTERNS_TYPEHighCard;
+  result.hasEBlackPattern = NO;
+  result.eBlackPattern = REDANDBLACK_PATTERNS_TYPEHighCard;
   return self;
 }
 - (BOOL) hasERedPattern {
-  return resultEnterTableInfo.hasERedPattern;
+  return result.hasERedPattern;
 }
 - (REDANDBLACK_PATTERNS_TYPE) eRedPattern {
-  return resultEnterTableInfo.eRedPattern;
+  return result.eRedPattern;
 }
 - (EnterTableInfoBuilder*) setERedPattern:(REDANDBLACK_PATTERNS_TYPE) value {
-  resultEnterTableInfo.hasERedPattern = YES;
-  resultEnterTableInfo.eRedPattern = value;
+  result.hasERedPattern = YES;
+  result.eRedPattern = value;
   return self;
 }
 - (EnterTableInfoBuilder*) clearERedPattern {
-  resultEnterTableInfo.hasERedPattern = NO;
-  resultEnterTableInfo.eRedPattern = REDANDBLACK_PATTERNS_TYPEHighCard;
+  result.hasERedPattern = NO;
+  result.eRedPattern = REDANDBLACK_PATTERNS_TYPEHighCard;
   return self;
 }
 - (BOOL) hasEResult {
-  return resultEnterTableInfo.hasEResult;
+  return result.hasEResult;
 }
 - (REDANDBLACK_CHECK_RESULT) eResult {
-  return resultEnterTableInfo.eResult;
+  return result.eResult;
 }
 - (EnterTableInfoBuilder*) setEResult:(REDANDBLACK_CHECK_RESULT) value {
-  resultEnterTableInfo.hasEResult = YES;
-  resultEnterTableInfo.eResult = value;
+  result.hasEResult = YES;
+  result.eResult = value;
   return self;
 }
 - (EnterTableInfoBuilder*) clearEResult {
-  resultEnterTableInfo.hasEResult = NO;
-  resultEnterTableInfo.eResult = REDANDBLACK_CHECK_RESULTDraw;
+  result.hasEResult = NO;
+  result.eResult = REDANDBLACK_CHECK_RESULTDraw;
   return self;
 }
 - (PBAppendableArray *)vZoneResult {
-  return resultEnterTableInfo.vZoneResultArray;
+  return result.vZoneResultArray;
 }
 - (REDANDBLACK_ZONE)vZoneResultAtIndex:(NSUInteger)index {
-  return [resultEnterTableInfo vZoneResultAtIndex:index];
+  return [result vZoneResultAtIndex:index];
 }
 - (EnterTableInfoBuilder *)addVZoneResult:(REDANDBLACK_ZONE)value {
-  if (resultEnterTableInfo.vZoneResultArray == nil) {
-    resultEnterTableInfo.vZoneResultArray = [PBAppendableArray arrayWithValueType:PBArrayValueTypeInt32];
+  if (result.vZoneResultArray == nil) {
+    result.vZoneResultArray = [PBAppendableArray arrayWithValueType:PBArrayValueTypeInt32];
   }
-  [resultEnterTableInfo.vZoneResultArray addEnum:value];
+  [result.vZoneResultArray addEnum:value];
   return self;
 }
 - (EnterTableInfoBuilder *)setVZoneResultArray:(NSArray *)array {
-  resultEnterTableInfo.vZoneResultArray = [PBAppendableArray arrayWithArray:array valueType:PBArrayValueTypeInt32];
+  result.vZoneResultArray = [PBAppendableArray arrayWithArray:array valueType:PBArrayValueTypeInt32];
   return self;
 }
 - (EnterTableInfoBuilder *)setVZoneResultValues:(const REDANDBLACK_ZONE *)values count:(NSUInteger)count {
-  resultEnterTableInfo.vZoneResultArray = [PBAppendableArray arrayWithValues:values count:count valueType:PBArrayValueTypeInt32];
+  result.vZoneResultArray = [PBAppendableArray arrayWithValues:values count:count valueType:PBArrayValueTypeInt32];
   return self;
 }
 - (EnterTableInfoBuilder *)clearVZoneResult {
-  resultEnterTableInfo.vZoneResultArray = nil;
+  result.vZoneResultArray = nil;
   return self;
 }
-- (NSMutableArray<TablePlayerInfo*> *)vPlayers {
-  return resultEnterTableInfo.vPlayersArray;
+- (NSMutableArray *)vPlayers {
+  return result.vPlayersArray;
 }
 - (TablePlayerInfo*)vPlayersAtIndex:(NSUInteger)index {
-  return [resultEnterTableInfo vPlayersAtIndex:index];
+  return [result vPlayersAtIndex:index];
 }
 - (EnterTableInfoBuilder *)addVPlayers:(TablePlayerInfo*)value {
-  if (resultEnterTableInfo.vPlayersArray == nil) {
-    resultEnterTableInfo.vPlayersArray = [[NSMutableArray alloc]init];
+  if (result.vPlayersArray == nil) {
+    result.vPlayersArray = [[NSMutableArray alloc]init];
   }
-  [resultEnterTableInfo.vPlayersArray addObject:value];
+  [result.vPlayersArray addObject:value];
   return self;
 }
-- (EnterTableInfoBuilder *)setVPlayersArray:(NSArray<TablePlayerInfo*> *)array {
-  resultEnterTableInfo.vPlayersArray = [[NSMutableArray alloc]initWithArray:array];
+- (EnterTableInfoBuilder *)setVPlayersArray:(NSArray *)array {
+  result.vPlayersArray = [[NSMutableArray alloc]initWithArray:array];
   return self;
 }
 - (EnterTableInfoBuilder *)clearVPlayers {
-  resultEnterTableInfo.vPlayersArray = nil;
+  result.vPlayersArray = nil;
   return self;
 }
 - (BOOL) hasIPlayerNum {
-  return resultEnterTableInfo.hasIPlayerNum;
+  return result.hasIPlayerNum;
 }
 - (SInt32) iPlayerNum {
-  return resultEnterTableInfo.iPlayerNum;
+  return result.iPlayerNum;
 }
 - (EnterTableInfoBuilder*) setIPlayerNum:(SInt32) value {
-  resultEnterTableInfo.hasIPlayerNum = YES;
-  resultEnterTableInfo.iPlayerNum = value;
+  result.hasIPlayerNum = YES;
+  result.iPlayerNum = value;
   return self;
 }
 - (EnterTableInfoBuilder*) clearIPlayerNum {
-  resultEnterTableInfo.hasIPlayerNum = NO;
-  resultEnterTableInfo.iPlayerNum = 0;
+  result.hasIPlayerNum = NO;
+  result.iPlayerNum = 0;
   return self;
 }
 - (BOOL) hasIMaxNum {
-  return resultEnterTableInfo.hasIMaxNum;
+  return result.hasIMaxNum;
 }
 - (SInt32) iMaxNum {
-  return resultEnterTableInfo.iMaxNum;
+  return result.iMaxNum;
 }
 - (EnterTableInfoBuilder*) setIMaxNum:(SInt32) value {
-  resultEnterTableInfo.hasIMaxNum = YES;
-  resultEnterTableInfo.iMaxNum = value;
+  result.hasIMaxNum = YES;
+  result.iMaxNum = value;
   return self;
 }
 - (EnterTableInfoBuilder*) clearIMaxNum {
-  resultEnterTableInfo.hasIMaxNum = NO;
-  resultEnterTableInfo.iMaxNum = 0;
+  result.hasIMaxNum = NO;
+  result.iMaxNum = 0;
   return self;
 }
 - (BOOL) hasLCurCoin {
-  return resultEnterTableInfo.hasLCurCoin;
+  return result.hasLCurCoin;
 }
 - (SInt64) lCurCoin {
-  return resultEnterTableInfo.lCurCoin;
+  return result.lCurCoin;
 }
 - (EnterTableInfoBuilder*) setLCurCoin:(SInt64) value {
-  resultEnterTableInfo.hasLCurCoin = YES;
-  resultEnterTableInfo.lCurCoin = value;
+  result.hasLCurCoin = YES;
+  result.lCurCoin = value;
   return self;
 }
 - (EnterTableInfoBuilder*) clearLCurCoin {
-  resultEnterTableInfo.hasLCurCoin = NO;
-  resultEnterTableInfo.lCurCoin = 0L;
+  result.hasLCurCoin = NO;
+  result.lCurCoin = 0L;
   return self;
 }
 - (PBAppendableArray *)vRecords {
-  return resultEnterTableInfo.vRecordsArray;
+  return result.vRecordsArray;
 }
 - (SInt32)vRecordsAtIndex:(NSUInteger)index {
-  return [resultEnterTableInfo vRecordsAtIndex:index];
+  return [result vRecordsAtIndex:index];
 }
 - (EnterTableInfoBuilder *)addVRecords:(SInt32)value {
-  if (resultEnterTableInfo.vRecordsArray == nil) {
-    resultEnterTableInfo.vRecordsArray = [PBAppendableArray arrayWithValueType:PBArrayValueTypeInt32];
+  if (result.vRecordsArray == nil) {
+    result.vRecordsArray = [PBAppendableArray arrayWithValueType:PBArrayValueTypeInt32];
   }
-  [resultEnterTableInfo.vRecordsArray addInt32:value];
+  [result.vRecordsArray addInt32:value];
   return self;
 }
 - (EnterTableInfoBuilder *)setVRecordsArray:(NSArray *)array {
-  resultEnterTableInfo.vRecordsArray = [PBAppendableArray arrayWithArray:array valueType:PBArrayValueTypeInt32];
+  result.vRecordsArray = [PBAppendableArray arrayWithArray:array valueType:PBArrayValueTypeInt32];
   return self;
 }
 - (EnterTableInfoBuilder *)setVRecordsValues:(const SInt32 *)values count:(NSUInteger)count {
-  resultEnterTableInfo.vRecordsArray = [PBAppendableArray arrayWithValues:values count:count valueType:PBArrayValueTypeInt32];
+  result.vRecordsArray = [PBAppendableArray arrayWithValues:values count:count valueType:PBArrayValueTypeInt32];
   return self;
 }
 - (EnterTableInfoBuilder *)clearVRecords {
-  resultEnterTableInfo.vRecordsArray = nil;
+  result.vRecordsArray = nil;
   return self;
 }
 - (BOOL) hasLGameStart {
-  return resultEnterTableInfo.hasLGameStart;
+  return result.hasLGameStart;
 }
 - (SInt64) lGameStart {
-  return resultEnterTableInfo.lGameStart;
+  return result.lGameStart;
 }
 - (EnterTableInfoBuilder*) setLGameStart:(SInt64) value {
-  resultEnterTableInfo.hasLGameStart = YES;
-  resultEnterTableInfo.lGameStart = value;
+  result.hasLGameStart = YES;
+  result.lGameStart = value;
   return self;
 }
 - (EnterTableInfoBuilder*) clearLGameStart {
-  resultEnterTableInfo.hasLGameStart = NO;
-  resultEnterTableInfo.lGameStart = 0L;
+  result.hasLGameStart = NO;
+  result.lGameStart = 0L;
   return self;
 }
 - (BOOL) hasLGameEnd {
-  return resultEnterTableInfo.hasLGameEnd;
+  return result.hasLGameEnd;
 }
 - (SInt64) lGameEnd {
-  return resultEnterTableInfo.lGameEnd;
+  return result.lGameEnd;
 }
 - (EnterTableInfoBuilder*) setLGameEnd:(SInt64) value {
-  resultEnterTableInfo.hasLGameEnd = YES;
-  resultEnterTableInfo.lGameEnd = value;
+  result.hasLGameEnd = YES;
+  result.lGameEnd = value;
   return self;
 }
 - (EnterTableInfoBuilder*) clearLGameEnd {
-  resultEnterTableInfo.hasLGameEnd = NO;
-  resultEnterTableInfo.lGameEnd = 0L;
+  result.hasLGameEnd = NO;
+  result.lGameEnd = 0L;
   return self;
 }
 - (BOOL) hasIInterval {
-  return resultEnterTableInfo.hasIInterval;
+  return result.hasIInterval;
 }
 - (SInt32) iInterval {
-  return resultEnterTableInfo.iInterval;
+  return result.iInterval;
 }
 - (EnterTableInfoBuilder*) setIInterval:(SInt32) value {
-  resultEnterTableInfo.hasIInterval = YES;
-  resultEnterTableInfo.iInterval = value;
+  result.hasIInterval = YES;
+  result.iInterval = value;
   return self;
 }
 - (EnterTableInfoBuilder*) clearIInterval {
-  resultEnterTableInfo.hasIInterval = NO;
-  resultEnterTableInfo.iInterval = 0;
+  result.hasIInterval = NO;
+  result.iInterval = 0;
   return self;
 }
 @end
@@ -2100,11 +1929,11 @@ static EnterTableInfo* defaultEnterTableInfoInstance = nil;
 - (BOOL) hasLUuid {
   return !!hasLUuid_;
 }
-- (void) setHasLUuid:(BOOL) _value_ {
-  hasLUuid_ = !!_value_;
+- (void) setHasLUuid:(BOOL) value_ {
+  hasLUuid_ = !!value_;
 }
 @synthesize lUuid;
-- (instancetype) init {
+- (id) init {
   if ((self = [super init])) {
     self.lUuid = 0L;
   }
@@ -2116,10 +1945,10 @@ static CSRedAndBlackEnterRoom* defaultCSRedAndBlackEnterRoomInstance = nil;
     defaultCSRedAndBlackEnterRoomInstance = [[CSRedAndBlackEnterRoom alloc] init];
   }
 }
-+ (instancetype) defaultInstance {
++ (CSRedAndBlackEnterRoom*) defaultInstance {
   return defaultCSRedAndBlackEnterRoomInstance;
 }
-- (instancetype) defaultInstance {
+- (CSRedAndBlackEnterRoom*) defaultInstance {
   return defaultCSRedAndBlackEnterRoomInstance;
 }
 - (BOOL) isInitialized {
@@ -2181,12 +2010,6 @@ static CSRedAndBlackEnterRoom* defaultCSRedAndBlackEnterRoomInstance = nil;
   }
   [self.unknownFields writeDescriptionTo:output withIndent:indent];
 }
-- (void) storeInDictionary:(NSMutableDictionary *)dictionary {
-  if (self.hasLUuid) {
-    [dictionary setObject: [NSNumber numberWithLongLong:self.lUuid] forKey: @"lUuid"];
-  }
-  [self.unknownFields storeInDictionary:dictionary];
-}
 - (BOOL) isEqual:(id)other {
   if (other == self) {
     return YES;
@@ -2211,26 +2034,26 @@ static CSRedAndBlackEnterRoom* defaultCSRedAndBlackEnterRoomInstance = nil;
 @end
 
 @interface CSRedAndBlackEnterRoomBuilder()
-@property (strong) CSRedAndBlackEnterRoom* resultCsredAndBlackEnterRoom;
+@property (strong) CSRedAndBlackEnterRoom* result;
 @end
 
 @implementation CSRedAndBlackEnterRoomBuilder
-@synthesize resultCsredAndBlackEnterRoom;
-- (instancetype) init {
+@synthesize result;
+- (id) init {
   if ((self = [super init])) {
-    self.resultCsredAndBlackEnterRoom = [[CSRedAndBlackEnterRoom alloc] init];
+    self.result = [[CSRedAndBlackEnterRoom alloc] init];
   }
   return self;
 }
 - (PBGeneratedMessage*) internalGetResult {
-  return resultCsredAndBlackEnterRoom;
+  return result;
 }
 - (CSRedAndBlackEnterRoomBuilder*) clear {
-  self.resultCsredAndBlackEnterRoom = [[CSRedAndBlackEnterRoom alloc] init];
+  self.result = [[CSRedAndBlackEnterRoom alloc] init];
   return self;
 }
 - (CSRedAndBlackEnterRoomBuilder*) clone {
-  return [CSRedAndBlackEnterRoom builderWithPrototype:resultCsredAndBlackEnterRoom];
+  return [CSRedAndBlackEnterRoom builderWithPrototype:result];
 }
 - (CSRedAndBlackEnterRoom*) defaultInstance {
   return [CSRedAndBlackEnterRoom defaultInstance];
@@ -2240,8 +2063,8 @@ static CSRedAndBlackEnterRoom* defaultCSRedAndBlackEnterRoomInstance = nil;
   return [self buildPartial];
 }
 - (CSRedAndBlackEnterRoom*) buildPartial {
-  CSRedAndBlackEnterRoom* returnMe = resultCsredAndBlackEnterRoom;
-  self.resultCsredAndBlackEnterRoom = nil;
+  CSRedAndBlackEnterRoom* returnMe = result;
+  self.result = nil;
   return returnMe;
 }
 - (CSRedAndBlackEnterRoomBuilder*) mergeFrom:(CSRedAndBlackEnterRoom*) other {
@@ -2280,19 +2103,19 @@ static CSRedAndBlackEnterRoom* defaultCSRedAndBlackEnterRoomInstance = nil;
   }
 }
 - (BOOL) hasLUuid {
-  return resultCsredAndBlackEnterRoom.hasLUuid;
+  return result.hasLUuid;
 }
 - (SInt64) lUuid {
-  return resultCsredAndBlackEnterRoom.lUuid;
+  return result.lUuid;
 }
 - (CSRedAndBlackEnterRoomBuilder*) setLUuid:(SInt64) value {
-  resultCsredAndBlackEnterRoom.hasLUuid = YES;
-  resultCsredAndBlackEnterRoom.lUuid = value;
+  result.hasLUuid = YES;
+  result.lUuid = value;
   return self;
 }
 - (CSRedAndBlackEnterRoomBuilder*) clearLUuid {
-  resultCsredAndBlackEnterRoom.hasLUuid = NO;
-  resultCsredAndBlackEnterRoom.lUuid = 0L;
+  result.hasLUuid = NO;
+  result.lUuid = 0L;
   return self;
 }
 @end
@@ -2307,18 +2130,18 @@ static CSRedAndBlackEnterRoom* defaultCSRedAndBlackEnterRoomInstance = nil;
 - (BOOL) hasEErrorCode {
   return !!hasEErrorCode_;
 }
-- (void) setHasEErrorCode:(BOOL) _value_ {
-  hasEErrorCode_ = !!_value_;
+- (void) setHasEErrorCode:(BOOL) value_ {
+  hasEErrorCode_ = !!value_;
 }
 @synthesize eErrorCode;
 - (BOOL) hasStEnterTableInfo {
   return !!hasStEnterTableInfo_;
 }
-- (void) setHasStEnterTableInfo:(BOOL) _value_ {
-  hasStEnterTableInfo_ = !!_value_;
+- (void) setHasStEnterTableInfo:(BOOL) value_ {
+  hasStEnterTableInfo_ = !!value_;
 }
 @synthesize stEnterTableInfo;
-- (instancetype) init {
+- (id) init {
   if ((self = [super init])) {
     self.eErrorCode = ERROR_CODE_TYPEErrorCodeTypeSuccess;
     self.stEnterTableInfo = [EnterTableInfo defaultInstance];
@@ -2331,10 +2154,10 @@ static SCRedAndBlackEnterRoomRsp* defaultSCRedAndBlackEnterRoomRspInstance = nil
     defaultSCRedAndBlackEnterRoomRspInstance = [[SCRedAndBlackEnterRoomRsp alloc] init];
   }
 }
-+ (instancetype) defaultInstance {
++ (SCRedAndBlackEnterRoomRsp*) defaultInstance {
   return defaultSCRedAndBlackEnterRoomRspInstance;
 }
-- (instancetype) defaultInstance {
+- (SCRedAndBlackEnterRoomRsp*) defaultInstance {
   return defaultSCRedAndBlackEnterRoomRspInstance;
 }
 - (BOOL) isInitialized {
@@ -2398,7 +2221,7 @@ static SCRedAndBlackEnterRoomRsp* defaultSCRedAndBlackEnterRoomRspInstance = nil
 }
 - (void) writeDescriptionTo:(NSMutableString*) output withIndent:(NSString*) indent {
   if (self.hasEErrorCode) {
-    [output appendFormat:@"%@%@: %@\n", indent, @"eErrorCode", NSStringFromERROR_CODE_TYPE(self.eErrorCode)];
+    [output appendFormat:@"%@%@: %d\n", indent, @"eErrorCode", self.eErrorCode];
   }
   if (self.hasStEnterTableInfo) {
     [output appendFormat:@"%@%@ {\n", indent, @"stEnterTableInfo"];
@@ -2407,17 +2230,6 @@ static SCRedAndBlackEnterRoomRsp* defaultSCRedAndBlackEnterRoomRspInstance = nil
     [output appendFormat:@"%@}\n", indent];
   }
   [self.unknownFields writeDescriptionTo:output withIndent:indent];
-}
-- (void) storeInDictionary:(NSMutableDictionary *)dictionary {
-  if (self.hasEErrorCode) {
-    [dictionary setObject: @(self.eErrorCode) forKey: @"eErrorCode"];
-  }
-  if (self.hasStEnterTableInfo) {
-   NSMutableDictionary *messageDictionary = [NSMutableDictionary dictionary]; 
-   [self.stEnterTableInfo storeInDictionary:messageDictionary];
-   [dictionary setObject:[NSDictionary dictionaryWithDictionary:messageDictionary] forKey:@"stEnterTableInfo"];
-  }
-  [self.unknownFields storeInDictionary:dictionary];
 }
 - (BOOL) isEqual:(id)other {
   if (other == self) {
@@ -2448,26 +2260,26 @@ static SCRedAndBlackEnterRoomRsp* defaultSCRedAndBlackEnterRoomRspInstance = nil
 @end
 
 @interface SCRedAndBlackEnterRoomRspBuilder()
-@property (strong) SCRedAndBlackEnterRoomRsp* resultScredAndBlackEnterRoomRsp;
+@property (strong) SCRedAndBlackEnterRoomRsp* result;
 @end
 
 @implementation SCRedAndBlackEnterRoomRspBuilder
-@synthesize resultScredAndBlackEnterRoomRsp;
-- (instancetype) init {
+@synthesize result;
+- (id) init {
   if ((self = [super init])) {
-    self.resultScredAndBlackEnterRoomRsp = [[SCRedAndBlackEnterRoomRsp alloc] init];
+    self.result = [[SCRedAndBlackEnterRoomRsp alloc] init];
   }
   return self;
 }
 - (PBGeneratedMessage*) internalGetResult {
-  return resultScredAndBlackEnterRoomRsp;
+  return result;
 }
 - (SCRedAndBlackEnterRoomRspBuilder*) clear {
-  self.resultScredAndBlackEnterRoomRsp = [[SCRedAndBlackEnterRoomRsp alloc] init];
+  self.result = [[SCRedAndBlackEnterRoomRsp alloc] init];
   return self;
 }
 - (SCRedAndBlackEnterRoomRspBuilder*) clone {
-  return [SCRedAndBlackEnterRoomRsp builderWithPrototype:resultScredAndBlackEnterRoomRsp];
+  return [SCRedAndBlackEnterRoomRsp builderWithPrototype:result];
 }
 - (SCRedAndBlackEnterRoomRsp*) defaultInstance {
   return [SCRedAndBlackEnterRoomRsp defaultInstance];
@@ -2477,8 +2289,8 @@ static SCRedAndBlackEnterRoomRsp* defaultSCRedAndBlackEnterRoomRspInstance = nil
   return [self buildPartial];
 }
 - (SCRedAndBlackEnterRoomRsp*) buildPartial {
-  SCRedAndBlackEnterRoomRsp* returnMe = resultScredAndBlackEnterRoomRsp;
-  self.resultScredAndBlackEnterRoomRsp = nil;
+  SCRedAndBlackEnterRoomRsp* returnMe = result;
+  self.result = nil;
   return returnMe;
 }
 - (SCRedAndBlackEnterRoomRspBuilder*) mergeFrom:(SCRedAndBlackEnterRoomRsp*) other {
@@ -2534,49 +2346,49 @@ static SCRedAndBlackEnterRoomRsp* defaultSCRedAndBlackEnterRoomRspInstance = nil
   }
 }
 - (BOOL) hasEErrorCode {
-  return resultScredAndBlackEnterRoomRsp.hasEErrorCode;
+  return result.hasEErrorCode;
 }
 - (ERROR_CODE_TYPE) eErrorCode {
-  return resultScredAndBlackEnterRoomRsp.eErrorCode;
+  return result.eErrorCode;
 }
 - (SCRedAndBlackEnterRoomRspBuilder*) setEErrorCode:(ERROR_CODE_TYPE) value {
-  resultScredAndBlackEnterRoomRsp.hasEErrorCode = YES;
-  resultScredAndBlackEnterRoomRsp.eErrorCode = value;
+  result.hasEErrorCode = YES;
+  result.eErrorCode = value;
   return self;
 }
 - (SCRedAndBlackEnterRoomRspBuilder*) clearEErrorCode {
-  resultScredAndBlackEnterRoomRsp.hasEErrorCode = NO;
-  resultScredAndBlackEnterRoomRsp.eErrorCode = ERROR_CODE_TYPEErrorCodeTypeSuccess;
+  result.hasEErrorCode = NO;
+  result.eErrorCode = ERROR_CODE_TYPEErrorCodeTypeSuccess;
   return self;
 }
 - (BOOL) hasStEnterTableInfo {
-  return resultScredAndBlackEnterRoomRsp.hasStEnterTableInfo;
+  return result.hasStEnterTableInfo;
 }
 - (EnterTableInfo*) stEnterTableInfo {
-  return resultScredAndBlackEnterRoomRsp.stEnterTableInfo;
+  return result.stEnterTableInfo;
 }
 - (SCRedAndBlackEnterRoomRspBuilder*) setStEnterTableInfo:(EnterTableInfo*) value {
-  resultScredAndBlackEnterRoomRsp.hasStEnterTableInfo = YES;
-  resultScredAndBlackEnterRoomRsp.stEnterTableInfo = value;
+  result.hasStEnterTableInfo = YES;
+  result.stEnterTableInfo = value;
   return self;
 }
 - (SCRedAndBlackEnterRoomRspBuilder*) setStEnterTableInfoBuilder:(EnterTableInfoBuilder*) builderForValue {
   return [self setStEnterTableInfo:[builderForValue build]];
 }
 - (SCRedAndBlackEnterRoomRspBuilder*) mergeStEnterTableInfo:(EnterTableInfo*) value {
-  if (resultScredAndBlackEnterRoomRsp.hasStEnterTableInfo &&
-      resultScredAndBlackEnterRoomRsp.stEnterTableInfo != [EnterTableInfo defaultInstance]) {
-    resultScredAndBlackEnterRoomRsp.stEnterTableInfo =
-      [[[EnterTableInfo builderWithPrototype:resultScredAndBlackEnterRoomRsp.stEnterTableInfo] mergeFrom:value] buildPartial];
+  if (result.hasStEnterTableInfo &&
+      result.stEnterTableInfo != [EnterTableInfo defaultInstance]) {
+    result.stEnterTableInfo =
+      [[[EnterTableInfo builderWithPrototype:result.stEnterTableInfo] mergeFrom:value] buildPartial];
   } else {
-    resultScredAndBlackEnterRoomRsp.stEnterTableInfo = value;
+    result.stEnterTableInfo = value;
   }
-  resultScredAndBlackEnterRoomRsp.hasStEnterTableInfo = YES;
+  result.hasStEnterTableInfo = YES;
   return self;
 }
 - (SCRedAndBlackEnterRoomRspBuilder*) clearStEnterTableInfo {
-  resultScredAndBlackEnterRoomRsp.hasStEnterTableInfo = NO;
-  resultScredAndBlackEnterRoomRsp.stEnterTableInfo = [EnterTableInfo defaultInstance];
+  result.hasStEnterTableInfo = NO;
+  result.stEnterTableInfo = [EnterTableInfo defaultInstance];
   return self;
 }
 @end
@@ -2591,18 +2403,18 @@ static SCRedAndBlackEnterRoomRsp* defaultSCRedAndBlackEnterRoomRspInstance = nil
 - (BOOL) hasLUuid {
   return !!hasLUuid_;
 }
-- (void) setHasLUuid:(BOOL) _value_ {
-  hasLUuid_ = !!_value_;
+- (void) setHasLUuid:(BOOL) value_ {
+  hasLUuid_ = !!value_;
 }
 @synthesize lUuid;
 - (BOOL) hasITableId {
   return !!hasITableId_;
 }
-- (void) setHasITableId:(BOOL) _value_ {
-  hasITableId_ = !!_value_;
+- (void) setHasITableId:(BOOL) value_ {
+  hasITableId_ = !!value_;
 }
 @synthesize iTableId;
-- (instancetype) init {
+- (id) init {
   if ((self = [super init])) {
     self.lUuid = 0L;
     self.iTableId = 0;
@@ -2615,10 +2427,10 @@ static CSRedAndBlackRefreshRoom* defaultCSRedAndBlackRefreshRoomInstance = nil;
     defaultCSRedAndBlackRefreshRoomInstance = [[CSRedAndBlackRefreshRoom alloc] init];
   }
 }
-+ (instancetype) defaultInstance {
++ (CSRedAndBlackRefreshRoom*) defaultInstance {
   return defaultCSRedAndBlackRefreshRoomInstance;
 }
-- (instancetype) defaultInstance {
+- (CSRedAndBlackRefreshRoom*) defaultInstance {
   return defaultCSRedAndBlackRefreshRoomInstance;
 }
 - (BOOL) isInitialized {
@@ -2689,15 +2501,6 @@ static CSRedAndBlackRefreshRoom* defaultCSRedAndBlackRefreshRoomInstance = nil;
   }
   [self.unknownFields writeDescriptionTo:output withIndent:indent];
 }
-- (void) storeInDictionary:(NSMutableDictionary *)dictionary {
-  if (self.hasLUuid) {
-    [dictionary setObject: [NSNumber numberWithLongLong:self.lUuid] forKey: @"lUuid"];
-  }
-  if (self.hasITableId) {
-    [dictionary setObject: [NSNumber numberWithInteger:self.iTableId] forKey: @"iTableId"];
-  }
-  [self.unknownFields storeInDictionary:dictionary];
-}
 - (BOOL) isEqual:(id)other {
   if (other == self) {
     return YES;
@@ -2727,26 +2530,26 @@ static CSRedAndBlackRefreshRoom* defaultCSRedAndBlackRefreshRoomInstance = nil;
 @end
 
 @interface CSRedAndBlackRefreshRoomBuilder()
-@property (strong) CSRedAndBlackRefreshRoom* resultCsredAndBlackRefreshRoom;
+@property (strong) CSRedAndBlackRefreshRoom* result;
 @end
 
 @implementation CSRedAndBlackRefreshRoomBuilder
-@synthesize resultCsredAndBlackRefreshRoom;
-- (instancetype) init {
+@synthesize result;
+- (id) init {
   if ((self = [super init])) {
-    self.resultCsredAndBlackRefreshRoom = [[CSRedAndBlackRefreshRoom alloc] init];
+    self.result = [[CSRedAndBlackRefreshRoom alloc] init];
   }
   return self;
 }
 - (PBGeneratedMessage*) internalGetResult {
-  return resultCsredAndBlackRefreshRoom;
+  return result;
 }
 - (CSRedAndBlackRefreshRoomBuilder*) clear {
-  self.resultCsredAndBlackRefreshRoom = [[CSRedAndBlackRefreshRoom alloc] init];
+  self.result = [[CSRedAndBlackRefreshRoom alloc] init];
   return self;
 }
 - (CSRedAndBlackRefreshRoomBuilder*) clone {
-  return [CSRedAndBlackRefreshRoom builderWithPrototype:resultCsredAndBlackRefreshRoom];
+  return [CSRedAndBlackRefreshRoom builderWithPrototype:result];
 }
 - (CSRedAndBlackRefreshRoom*) defaultInstance {
   return [CSRedAndBlackRefreshRoom defaultInstance];
@@ -2756,8 +2559,8 @@ static CSRedAndBlackRefreshRoom* defaultCSRedAndBlackRefreshRoomInstance = nil;
   return [self buildPartial];
 }
 - (CSRedAndBlackRefreshRoom*) buildPartial {
-  CSRedAndBlackRefreshRoom* returnMe = resultCsredAndBlackRefreshRoom;
-  self.resultCsredAndBlackRefreshRoom = nil;
+  CSRedAndBlackRefreshRoom* returnMe = result;
+  self.result = nil;
   return returnMe;
 }
 - (CSRedAndBlackRefreshRoomBuilder*) mergeFrom:(CSRedAndBlackRefreshRoom*) other {
@@ -2803,35 +2606,35 @@ static CSRedAndBlackRefreshRoom* defaultCSRedAndBlackRefreshRoomInstance = nil;
   }
 }
 - (BOOL) hasLUuid {
-  return resultCsredAndBlackRefreshRoom.hasLUuid;
+  return result.hasLUuid;
 }
 - (SInt64) lUuid {
-  return resultCsredAndBlackRefreshRoom.lUuid;
+  return result.lUuid;
 }
 - (CSRedAndBlackRefreshRoomBuilder*) setLUuid:(SInt64) value {
-  resultCsredAndBlackRefreshRoom.hasLUuid = YES;
-  resultCsredAndBlackRefreshRoom.lUuid = value;
+  result.hasLUuid = YES;
+  result.lUuid = value;
   return self;
 }
 - (CSRedAndBlackRefreshRoomBuilder*) clearLUuid {
-  resultCsredAndBlackRefreshRoom.hasLUuid = NO;
-  resultCsredAndBlackRefreshRoom.lUuid = 0L;
+  result.hasLUuid = NO;
+  result.lUuid = 0L;
   return self;
 }
 - (BOOL) hasITableId {
-  return resultCsredAndBlackRefreshRoom.hasITableId;
+  return result.hasITableId;
 }
 - (SInt32) iTableId {
-  return resultCsredAndBlackRefreshRoom.iTableId;
+  return result.iTableId;
 }
 - (CSRedAndBlackRefreshRoomBuilder*) setITableId:(SInt32) value {
-  resultCsredAndBlackRefreshRoom.hasITableId = YES;
-  resultCsredAndBlackRefreshRoom.iTableId = value;
+  result.hasITableId = YES;
+  result.iTableId = value;
   return self;
 }
 - (CSRedAndBlackRefreshRoomBuilder*) clearITableId {
-  resultCsredAndBlackRefreshRoom.hasITableId = NO;
-  resultCsredAndBlackRefreshRoom.iTableId = 0;
+  result.hasITableId = NO;
+  result.iTableId = 0;
   return self;
 }
 @end
@@ -2846,18 +2649,18 @@ static CSRedAndBlackRefreshRoom* defaultCSRedAndBlackRefreshRoomInstance = nil;
 - (BOOL) hasEErrorCode {
   return !!hasEErrorCode_;
 }
-- (void) setHasEErrorCode:(BOOL) _value_ {
-  hasEErrorCode_ = !!_value_;
+- (void) setHasEErrorCode:(BOOL) value_ {
+  hasEErrorCode_ = !!value_;
 }
 @synthesize eErrorCode;
 - (BOOL) hasStEnterTableInfo {
   return !!hasStEnterTableInfo_;
 }
-- (void) setHasStEnterTableInfo:(BOOL) _value_ {
-  hasStEnterTableInfo_ = !!_value_;
+- (void) setHasStEnterTableInfo:(BOOL) value_ {
+  hasStEnterTableInfo_ = !!value_;
 }
 @synthesize stEnterTableInfo;
-- (instancetype) init {
+- (id) init {
   if ((self = [super init])) {
     self.eErrorCode = ERROR_CODE_TYPEErrorCodeTypeSuccess;
     self.stEnterTableInfo = [EnterTableInfo defaultInstance];
@@ -2870,10 +2673,10 @@ static SCRedAndBlackRefreshRoomRsp* defaultSCRedAndBlackRefreshRoomRspInstance =
     defaultSCRedAndBlackRefreshRoomRspInstance = [[SCRedAndBlackRefreshRoomRsp alloc] init];
   }
 }
-+ (instancetype) defaultInstance {
++ (SCRedAndBlackRefreshRoomRsp*) defaultInstance {
   return defaultSCRedAndBlackRefreshRoomRspInstance;
 }
-- (instancetype) defaultInstance {
+- (SCRedAndBlackRefreshRoomRsp*) defaultInstance {
   return defaultSCRedAndBlackRefreshRoomRspInstance;
 }
 - (BOOL) isInitialized {
@@ -2937,7 +2740,7 @@ static SCRedAndBlackRefreshRoomRsp* defaultSCRedAndBlackRefreshRoomRspInstance =
 }
 - (void) writeDescriptionTo:(NSMutableString*) output withIndent:(NSString*) indent {
   if (self.hasEErrorCode) {
-    [output appendFormat:@"%@%@: %@\n", indent, @"eErrorCode", NSStringFromERROR_CODE_TYPE(self.eErrorCode)];
+    [output appendFormat:@"%@%@: %d\n", indent, @"eErrorCode", self.eErrorCode];
   }
   if (self.hasStEnterTableInfo) {
     [output appendFormat:@"%@%@ {\n", indent, @"stEnterTableInfo"];
@@ -2946,17 +2749,6 @@ static SCRedAndBlackRefreshRoomRsp* defaultSCRedAndBlackRefreshRoomRspInstance =
     [output appendFormat:@"%@}\n", indent];
   }
   [self.unknownFields writeDescriptionTo:output withIndent:indent];
-}
-- (void) storeInDictionary:(NSMutableDictionary *)dictionary {
-  if (self.hasEErrorCode) {
-    [dictionary setObject: @(self.eErrorCode) forKey: @"eErrorCode"];
-  }
-  if (self.hasStEnterTableInfo) {
-   NSMutableDictionary *messageDictionary = [NSMutableDictionary dictionary]; 
-   [self.stEnterTableInfo storeInDictionary:messageDictionary];
-   [dictionary setObject:[NSDictionary dictionaryWithDictionary:messageDictionary] forKey:@"stEnterTableInfo"];
-  }
-  [self.unknownFields storeInDictionary:dictionary];
 }
 - (BOOL) isEqual:(id)other {
   if (other == self) {
@@ -2987,26 +2779,26 @@ static SCRedAndBlackRefreshRoomRsp* defaultSCRedAndBlackRefreshRoomRspInstance =
 @end
 
 @interface SCRedAndBlackRefreshRoomRspBuilder()
-@property (strong) SCRedAndBlackRefreshRoomRsp* resultScredAndBlackRefreshRoomRsp;
+@property (strong) SCRedAndBlackRefreshRoomRsp* result;
 @end
 
 @implementation SCRedAndBlackRefreshRoomRspBuilder
-@synthesize resultScredAndBlackRefreshRoomRsp;
-- (instancetype) init {
+@synthesize result;
+- (id) init {
   if ((self = [super init])) {
-    self.resultScredAndBlackRefreshRoomRsp = [[SCRedAndBlackRefreshRoomRsp alloc] init];
+    self.result = [[SCRedAndBlackRefreshRoomRsp alloc] init];
   }
   return self;
 }
 - (PBGeneratedMessage*) internalGetResult {
-  return resultScredAndBlackRefreshRoomRsp;
+  return result;
 }
 - (SCRedAndBlackRefreshRoomRspBuilder*) clear {
-  self.resultScredAndBlackRefreshRoomRsp = [[SCRedAndBlackRefreshRoomRsp alloc] init];
+  self.result = [[SCRedAndBlackRefreshRoomRsp alloc] init];
   return self;
 }
 - (SCRedAndBlackRefreshRoomRspBuilder*) clone {
-  return [SCRedAndBlackRefreshRoomRsp builderWithPrototype:resultScredAndBlackRefreshRoomRsp];
+  return [SCRedAndBlackRefreshRoomRsp builderWithPrototype:result];
 }
 - (SCRedAndBlackRefreshRoomRsp*) defaultInstance {
   return [SCRedAndBlackRefreshRoomRsp defaultInstance];
@@ -3016,8 +2808,8 @@ static SCRedAndBlackRefreshRoomRsp* defaultSCRedAndBlackRefreshRoomRspInstance =
   return [self buildPartial];
 }
 - (SCRedAndBlackRefreshRoomRsp*) buildPartial {
-  SCRedAndBlackRefreshRoomRsp* returnMe = resultScredAndBlackRefreshRoomRsp;
-  self.resultScredAndBlackRefreshRoomRsp = nil;
+  SCRedAndBlackRefreshRoomRsp* returnMe = result;
+  self.result = nil;
   return returnMe;
 }
 - (SCRedAndBlackRefreshRoomRspBuilder*) mergeFrom:(SCRedAndBlackRefreshRoomRsp*) other {
@@ -3073,49 +2865,49 @@ static SCRedAndBlackRefreshRoomRsp* defaultSCRedAndBlackRefreshRoomRspInstance =
   }
 }
 - (BOOL) hasEErrorCode {
-  return resultScredAndBlackRefreshRoomRsp.hasEErrorCode;
+  return result.hasEErrorCode;
 }
 - (ERROR_CODE_TYPE) eErrorCode {
-  return resultScredAndBlackRefreshRoomRsp.eErrorCode;
+  return result.eErrorCode;
 }
 - (SCRedAndBlackRefreshRoomRspBuilder*) setEErrorCode:(ERROR_CODE_TYPE) value {
-  resultScredAndBlackRefreshRoomRsp.hasEErrorCode = YES;
-  resultScredAndBlackRefreshRoomRsp.eErrorCode = value;
+  result.hasEErrorCode = YES;
+  result.eErrorCode = value;
   return self;
 }
 - (SCRedAndBlackRefreshRoomRspBuilder*) clearEErrorCode {
-  resultScredAndBlackRefreshRoomRsp.hasEErrorCode = NO;
-  resultScredAndBlackRefreshRoomRsp.eErrorCode = ERROR_CODE_TYPEErrorCodeTypeSuccess;
+  result.hasEErrorCode = NO;
+  result.eErrorCode = ERROR_CODE_TYPEErrorCodeTypeSuccess;
   return self;
 }
 - (BOOL) hasStEnterTableInfo {
-  return resultScredAndBlackRefreshRoomRsp.hasStEnterTableInfo;
+  return result.hasStEnterTableInfo;
 }
 - (EnterTableInfo*) stEnterTableInfo {
-  return resultScredAndBlackRefreshRoomRsp.stEnterTableInfo;
+  return result.stEnterTableInfo;
 }
 - (SCRedAndBlackRefreshRoomRspBuilder*) setStEnterTableInfo:(EnterTableInfo*) value {
-  resultScredAndBlackRefreshRoomRsp.hasStEnterTableInfo = YES;
-  resultScredAndBlackRefreshRoomRsp.stEnterTableInfo = value;
+  result.hasStEnterTableInfo = YES;
+  result.stEnterTableInfo = value;
   return self;
 }
 - (SCRedAndBlackRefreshRoomRspBuilder*) setStEnterTableInfoBuilder:(EnterTableInfoBuilder*) builderForValue {
   return [self setStEnterTableInfo:[builderForValue build]];
 }
 - (SCRedAndBlackRefreshRoomRspBuilder*) mergeStEnterTableInfo:(EnterTableInfo*) value {
-  if (resultScredAndBlackRefreshRoomRsp.hasStEnterTableInfo &&
-      resultScredAndBlackRefreshRoomRsp.stEnterTableInfo != [EnterTableInfo defaultInstance]) {
-    resultScredAndBlackRefreshRoomRsp.stEnterTableInfo =
-      [[[EnterTableInfo builderWithPrototype:resultScredAndBlackRefreshRoomRsp.stEnterTableInfo] mergeFrom:value] buildPartial];
+  if (result.hasStEnterTableInfo &&
+      result.stEnterTableInfo != [EnterTableInfo defaultInstance]) {
+    result.stEnterTableInfo =
+      [[[EnterTableInfo builderWithPrototype:result.stEnterTableInfo] mergeFrom:value] buildPartial];
   } else {
-    resultScredAndBlackRefreshRoomRsp.stEnterTableInfo = value;
+    result.stEnterTableInfo = value;
   }
-  resultScredAndBlackRefreshRoomRsp.hasStEnterTableInfo = YES;
+  result.hasStEnterTableInfo = YES;
   return self;
 }
 - (SCRedAndBlackRefreshRoomRspBuilder*) clearStEnterTableInfo {
-  resultScredAndBlackRefreshRoomRsp.hasStEnterTableInfo = NO;
-  resultScredAndBlackRefreshRoomRsp.stEnterTableInfo = [EnterTableInfo defaultInstance];
+  result.hasStEnterTableInfo = NO;
+  result.stEnterTableInfo = [EnterTableInfo defaultInstance];
   return self;
 }
 @end
@@ -3130,18 +2922,18 @@ static SCRedAndBlackRefreshRoomRsp* defaultSCRedAndBlackRefreshRoomRspInstance =
 - (BOOL) hasLUuid {
   return !!hasLUuid_;
 }
-- (void) setHasLUuid:(BOOL) _value_ {
-  hasLUuid_ = !!_value_;
+- (void) setHasLUuid:(BOOL) value_ {
+  hasLUuid_ = !!value_;
 }
 @synthesize lUuid;
 - (BOOL) hasITableId {
   return !!hasITableId_;
 }
-- (void) setHasITableId:(BOOL) _value_ {
-  hasITableId_ = !!_value_;
+- (void) setHasITableId:(BOOL) value_ {
+  hasITableId_ = !!value_;
 }
 @synthesize iTableId;
-- (instancetype) init {
+- (id) init {
   if ((self = [super init])) {
     self.lUuid = 0L;
     self.iTableId = 0;
@@ -3154,10 +2946,10 @@ static CSRedAndBlackChangeTable* defaultCSRedAndBlackChangeTableInstance = nil;
     defaultCSRedAndBlackChangeTableInstance = [[CSRedAndBlackChangeTable alloc] init];
   }
 }
-+ (instancetype) defaultInstance {
++ (CSRedAndBlackChangeTable*) defaultInstance {
   return defaultCSRedAndBlackChangeTableInstance;
 }
-- (instancetype) defaultInstance {
+- (CSRedAndBlackChangeTable*) defaultInstance {
   return defaultCSRedAndBlackChangeTableInstance;
 }
 - (BOOL) isInitialized {
@@ -3228,15 +3020,6 @@ static CSRedAndBlackChangeTable* defaultCSRedAndBlackChangeTableInstance = nil;
   }
   [self.unknownFields writeDescriptionTo:output withIndent:indent];
 }
-- (void) storeInDictionary:(NSMutableDictionary *)dictionary {
-  if (self.hasLUuid) {
-    [dictionary setObject: [NSNumber numberWithLongLong:self.lUuid] forKey: @"lUuid"];
-  }
-  if (self.hasITableId) {
-    [dictionary setObject: [NSNumber numberWithInteger:self.iTableId] forKey: @"iTableId"];
-  }
-  [self.unknownFields storeInDictionary:dictionary];
-}
 - (BOOL) isEqual:(id)other {
   if (other == self) {
     return YES;
@@ -3266,26 +3049,26 @@ static CSRedAndBlackChangeTable* defaultCSRedAndBlackChangeTableInstance = nil;
 @end
 
 @interface CSRedAndBlackChangeTableBuilder()
-@property (strong) CSRedAndBlackChangeTable* resultCsredAndBlackChangeTable;
+@property (strong) CSRedAndBlackChangeTable* result;
 @end
 
 @implementation CSRedAndBlackChangeTableBuilder
-@synthesize resultCsredAndBlackChangeTable;
-- (instancetype) init {
+@synthesize result;
+- (id) init {
   if ((self = [super init])) {
-    self.resultCsredAndBlackChangeTable = [[CSRedAndBlackChangeTable alloc] init];
+    self.result = [[CSRedAndBlackChangeTable alloc] init];
   }
   return self;
 }
 - (PBGeneratedMessage*) internalGetResult {
-  return resultCsredAndBlackChangeTable;
+  return result;
 }
 - (CSRedAndBlackChangeTableBuilder*) clear {
-  self.resultCsredAndBlackChangeTable = [[CSRedAndBlackChangeTable alloc] init];
+  self.result = [[CSRedAndBlackChangeTable alloc] init];
   return self;
 }
 - (CSRedAndBlackChangeTableBuilder*) clone {
-  return [CSRedAndBlackChangeTable builderWithPrototype:resultCsredAndBlackChangeTable];
+  return [CSRedAndBlackChangeTable builderWithPrototype:result];
 }
 - (CSRedAndBlackChangeTable*) defaultInstance {
   return [CSRedAndBlackChangeTable defaultInstance];
@@ -3295,8 +3078,8 @@ static CSRedAndBlackChangeTable* defaultCSRedAndBlackChangeTableInstance = nil;
   return [self buildPartial];
 }
 - (CSRedAndBlackChangeTable*) buildPartial {
-  CSRedAndBlackChangeTable* returnMe = resultCsredAndBlackChangeTable;
-  self.resultCsredAndBlackChangeTable = nil;
+  CSRedAndBlackChangeTable* returnMe = result;
+  self.result = nil;
   return returnMe;
 }
 - (CSRedAndBlackChangeTableBuilder*) mergeFrom:(CSRedAndBlackChangeTable*) other {
@@ -3342,35 +3125,35 @@ static CSRedAndBlackChangeTable* defaultCSRedAndBlackChangeTableInstance = nil;
   }
 }
 - (BOOL) hasLUuid {
-  return resultCsredAndBlackChangeTable.hasLUuid;
+  return result.hasLUuid;
 }
 - (SInt64) lUuid {
-  return resultCsredAndBlackChangeTable.lUuid;
+  return result.lUuid;
 }
 - (CSRedAndBlackChangeTableBuilder*) setLUuid:(SInt64) value {
-  resultCsredAndBlackChangeTable.hasLUuid = YES;
-  resultCsredAndBlackChangeTable.lUuid = value;
+  result.hasLUuid = YES;
+  result.lUuid = value;
   return self;
 }
 - (CSRedAndBlackChangeTableBuilder*) clearLUuid {
-  resultCsredAndBlackChangeTable.hasLUuid = NO;
-  resultCsredAndBlackChangeTable.lUuid = 0L;
+  result.hasLUuid = NO;
+  result.lUuid = 0L;
   return self;
 }
 - (BOOL) hasITableId {
-  return resultCsredAndBlackChangeTable.hasITableId;
+  return result.hasITableId;
 }
 - (SInt32) iTableId {
-  return resultCsredAndBlackChangeTable.iTableId;
+  return result.iTableId;
 }
 - (CSRedAndBlackChangeTableBuilder*) setITableId:(SInt32) value {
-  resultCsredAndBlackChangeTable.hasITableId = YES;
-  resultCsredAndBlackChangeTable.iTableId = value;
+  result.hasITableId = YES;
+  result.iTableId = value;
   return self;
 }
 - (CSRedAndBlackChangeTableBuilder*) clearITableId {
-  resultCsredAndBlackChangeTable.hasITableId = NO;
-  resultCsredAndBlackChangeTable.iTableId = 0;
+  result.hasITableId = NO;
+  result.iTableId = 0;
   return self;
 }
 @end
@@ -3385,18 +3168,18 @@ static CSRedAndBlackChangeTable* defaultCSRedAndBlackChangeTableInstance = nil;
 - (BOOL) hasEErrorCode {
   return !!hasEErrorCode_;
 }
-- (void) setHasEErrorCode:(BOOL) _value_ {
-  hasEErrorCode_ = !!_value_;
+- (void) setHasEErrorCode:(BOOL) value_ {
+  hasEErrorCode_ = !!value_;
 }
 @synthesize eErrorCode;
 - (BOOL) hasStEnterTableInfo {
   return !!hasStEnterTableInfo_;
 }
-- (void) setHasStEnterTableInfo:(BOOL) _value_ {
-  hasStEnterTableInfo_ = !!_value_;
+- (void) setHasStEnterTableInfo:(BOOL) value_ {
+  hasStEnterTableInfo_ = !!value_;
 }
 @synthesize stEnterTableInfo;
-- (instancetype) init {
+- (id) init {
   if ((self = [super init])) {
     self.eErrorCode = ERROR_CODE_TYPEErrorCodeTypeSuccess;
     self.stEnterTableInfo = [EnterTableInfo defaultInstance];
@@ -3409,10 +3192,10 @@ static SCRedAndBlackChangeTableRsp* defaultSCRedAndBlackChangeTableRspInstance =
     defaultSCRedAndBlackChangeTableRspInstance = [[SCRedAndBlackChangeTableRsp alloc] init];
   }
 }
-+ (instancetype) defaultInstance {
++ (SCRedAndBlackChangeTableRsp*) defaultInstance {
   return defaultSCRedAndBlackChangeTableRspInstance;
 }
-- (instancetype) defaultInstance {
+- (SCRedAndBlackChangeTableRsp*) defaultInstance {
   return defaultSCRedAndBlackChangeTableRspInstance;
 }
 - (BOOL) isInitialized {
@@ -3476,7 +3259,7 @@ static SCRedAndBlackChangeTableRsp* defaultSCRedAndBlackChangeTableRspInstance =
 }
 - (void) writeDescriptionTo:(NSMutableString*) output withIndent:(NSString*) indent {
   if (self.hasEErrorCode) {
-    [output appendFormat:@"%@%@: %@\n", indent, @"eErrorCode", NSStringFromERROR_CODE_TYPE(self.eErrorCode)];
+    [output appendFormat:@"%@%@: %d\n", indent, @"eErrorCode", self.eErrorCode];
   }
   if (self.hasStEnterTableInfo) {
     [output appendFormat:@"%@%@ {\n", indent, @"stEnterTableInfo"];
@@ -3485,17 +3268,6 @@ static SCRedAndBlackChangeTableRsp* defaultSCRedAndBlackChangeTableRspInstance =
     [output appendFormat:@"%@}\n", indent];
   }
   [self.unknownFields writeDescriptionTo:output withIndent:indent];
-}
-- (void) storeInDictionary:(NSMutableDictionary *)dictionary {
-  if (self.hasEErrorCode) {
-    [dictionary setObject: @(self.eErrorCode) forKey: @"eErrorCode"];
-  }
-  if (self.hasStEnterTableInfo) {
-   NSMutableDictionary *messageDictionary = [NSMutableDictionary dictionary]; 
-   [self.stEnterTableInfo storeInDictionary:messageDictionary];
-   [dictionary setObject:[NSDictionary dictionaryWithDictionary:messageDictionary] forKey:@"stEnterTableInfo"];
-  }
-  [self.unknownFields storeInDictionary:dictionary];
 }
 - (BOOL) isEqual:(id)other {
   if (other == self) {
@@ -3526,26 +3298,26 @@ static SCRedAndBlackChangeTableRsp* defaultSCRedAndBlackChangeTableRspInstance =
 @end
 
 @interface SCRedAndBlackChangeTableRspBuilder()
-@property (strong) SCRedAndBlackChangeTableRsp* resultScredAndBlackChangeTableRsp;
+@property (strong) SCRedAndBlackChangeTableRsp* result;
 @end
 
 @implementation SCRedAndBlackChangeTableRspBuilder
-@synthesize resultScredAndBlackChangeTableRsp;
-- (instancetype) init {
+@synthesize result;
+- (id) init {
   if ((self = [super init])) {
-    self.resultScredAndBlackChangeTableRsp = [[SCRedAndBlackChangeTableRsp alloc] init];
+    self.result = [[SCRedAndBlackChangeTableRsp alloc] init];
   }
   return self;
 }
 - (PBGeneratedMessage*) internalGetResult {
-  return resultScredAndBlackChangeTableRsp;
+  return result;
 }
 - (SCRedAndBlackChangeTableRspBuilder*) clear {
-  self.resultScredAndBlackChangeTableRsp = [[SCRedAndBlackChangeTableRsp alloc] init];
+  self.result = [[SCRedAndBlackChangeTableRsp alloc] init];
   return self;
 }
 - (SCRedAndBlackChangeTableRspBuilder*) clone {
-  return [SCRedAndBlackChangeTableRsp builderWithPrototype:resultScredAndBlackChangeTableRsp];
+  return [SCRedAndBlackChangeTableRsp builderWithPrototype:result];
 }
 - (SCRedAndBlackChangeTableRsp*) defaultInstance {
   return [SCRedAndBlackChangeTableRsp defaultInstance];
@@ -3555,8 +3327,8 @@ static SCRedAndBlackChangeTableRsp* defaultSCRedAndBlackChangeTableRspInstance =
   return [self buildPartial];
 }
 - (SCRedAndBlackChangeTableRsp*) buildPartial {
-  SCRedAndBlackChangeTableRsp* returnMe = resultScredAndBlackChangeTableRsp;
-  self.resultScredAndBlackChangeTableRsp = nil;
+  SCRedAndBlackChangeTableRsp* returnMe = result;
+  self.result = nil;
   return returnMe;
 }
 - (SCRedAndBlackChangeTableRspBuilder*) mergeFrom:(SCRedAndBlackChangeTableRsp*) other {
@@ -3612,49 +3384,49 @@ static SCRedAndBlackChangeTableRsp* defaultSCRedAndBlackChangeTableRspInstance =
   }
 }
 - (BOOL) hasEErrorCode {
-  return resultScredAndBlackChangeTableRsp.hasEErrorCode;
+  return result.hasEErrorCode;
 }
 - (ERROR_CODE_TYPE) eErrorCode {
-  return resultScredAndBlackChangeTableRsp.eErrorCode;
+  return result.eErrorCode;
 }
 - (SCRedAndBlackChangeTableRspBuilder*) setEErrorCode:(ERROR_CODE_TYPE) value {
-  resultScredAndBlackChangeTableRsp.hasEErrorCode = YES;
-  resultScredAndBlackChangeTableRsp.eErrorCode = value;
+  result.hasEErrorCode = YES;
+  result.eErrorCode = value;
   return self;
 }
 - (SCRedAndBlackChangeTableRspBuilder*) clearEErrorCode {
-  resultScredAndBlackChangeTableRsp.hasEErrorCode = NO;
-  resultScredAndBlackChangeTableRsp.eErrorCode = ERROR_CODE_TYPEErrorCodeTypeSuccess;
+  result.hasEErrorCode = NO;
+  result.eErrorCode = ERROR_CODE_TYPEErrorCodeTypeSuccess;
   return self;
 }
 - (BOOL) hasStEnterTableInfo {
-  return resultScredAndBlackChangeTableRsp.hasStEnterTableInfo;
+  return result.hasStEnterTableInfo;
 }
 - (EnterTableInfo*) stEnterTableInfo {
-  return resultScredAndBlackChangeTableRsp.stEnterTableInfo;
+  return result.stEnterTableInfo;
 }
 - (SCRedAndBlackChangeTableRspBuilder*) setStEnterTableInfo:(EnterTableInfo*) value {
-  resultScredAndBlackChangeTableRsp.hasStEnterTableInfo = YES;
-  resultScredAndBlackChangeTableRsp.stEnterTableInfo = value;
+  result.hasStEnterTableInfo = YES;
+  result.stEnterTableInfo = value;
   return self;
 }
 - (SCRedAndBlackChangeTableRspBuilder*) setStEnterTableInfoBuilder:(EnterTableInfoBuilder*) builderForValue {
   return [self setStEnterTableInfo:[builderForValue build]];
 }
 - (SCRedAndBlackChangeTableRspBuilder*) mergeStEnterTableInfo:(EnterTableInfo*) value {
-  if (resultScredAndBlackChangeTableRsp.hasStEnterTableInfo &&
-      resultScredAndBlackChangeTableRsp.stEnterTableInfo != [EnterTableInfo defaultInstance]) {
-    resultScredAndBlackChangeTableRsp.stEnterTableInfo =
-      [[[EnterTableInfo builderWithPrototype:resultScredAndBlackChangeTableRsp.stEnterTableInfo] mergeFrom:value] buildPartial];
+  if (result.hasStEnterTableInfo &&
+      result.stEnterTableInfo != [EnterTableInfo defaultInstance]) {
+    result.stEnterTableInfo =
+      [[[EnterTableInfo builderWithPrototype:result.stEnterTableInfo] mergeFrom:value] buildPartial];
   } else {
-    resultScredAndBlackChangeTableRsp.stEnterTableInfo = value;
+    result.stEnterTableInfo = value;
   }
-  resultScredAndBlackChangeTableRsp.hasStEnterTableInfo = YES;
+  result.hasStEnterTableInfo = YES;
   return self;
 }
 - (SCRedAndBlackChangeTableRspBuilder*) clearStEnterTableInfo {
-  resultScredAndBlackChangeTableRsp.hasStEnterTableInfo = NO;
-  resultScredAndBlackChangeTableRsp.stEnterTableInfo = [EnterTableInfo defaultInstance];
+  result.hasStEnterTableInfo = NO;
+  result.stEnterTableInfo = [EnterTableInfo defaultInstance];
   return self;
 }
 @end
@@ -3669,18 +3441,18 @@ static SCRedAndBlackChangeTableRsp* defaultSCRedAndBlackChangeTableRspInstance =
 - (BOOL) hasLUuid {
   return !!hasLUuid_;
 }
-- (void) setHasLUuid:(BOOL) _value_ {
-  hasLUuid_ = !!_value_;
+- (void) setHasLUuid:(BOOL) value_ {
+  hasLUuid_ = !!value_;
 }
 @synthesize lUuid;
 - (BOOL) hasITableId {
   return !!hasITableId_;
 }
-- (void) setHasITableId:(BOOL) _value_ {
-  hasITableId_ = !!_value_;
+- (void) setHasITableId:(BOOL) value_ {
+  hasITableId_ = !!value_;
 }
 @synthesize iTableId;
-- (instancetype) init {
+- (id) init {
   if ((self = [super init])) {
     self.lUuid = 0L;
     self.iTableId = 0;
@@ -3693,10 +3465,10 @@ static CSRedAndBlackExit* defaultCSRedAndBlackExitInstance = nil;
     defaultCSRedAndBlackExitInstance = [[CSRedAndBlackExit alloc] init];
   }
 }
-+ (instancetype) defaultInstance {
++ (CSRedAndBlackExit*) defaultInstance {
   return defaultCSRedAndBlackExitInstance;
 }
-- (instancetype) defaultInstance {
+- (CSRedAndBlackExit*) defaultInstance {
   return defaultCSRedAndBlackExitInstance;
 }
 - (BOOL) isInitialized {
@@ -3767,15 +3539,6 @@ static CSRedAndBlackExit* defaultCSRedAndBlackExitInstance = nil;
   }
   [self.unknownFields writeDescriptionTo:output withIndent:indent];
 }
-- (void) storeInDictionary:(NSMutableDictionary *)dictionary {
-  if (self.hasLUuid) {
-    [dictionary setObject: [NSNumber numberWithLongLong:self.lUuid] forKey: @"lUuid"];
-  }
-  if (self.hasITableId) {
-    [dictionary setObject: [NSNumber numberWithInteger:self.iTableId] forKey: @"iTableId"];
-  }
-  [self.unknownFields storeInDictionary:dictionary];
-}
 - (BOOL) isEqual:(id)other {
   if (other == self) {
     return YES;
@@ -3805,26 +3568,26 @@ static CSRedAndBlackExit* defaultCSRedAndBlackExitInstance = nil;
 @end
 
 @interface CSRedAndBlackExitBuilder()
-@property (strong) CSRedAndBlackExit* resultCsredAndBlackExit;
+@property (strong) CSRedAndBlackExit* result;
 @end
 
 @implementation CSRedAndBlackExitBuilder
-@synthesize resultCsredAndBlackExit;
-- (instancetype) init {
+@synthesize result;
+- (id) init {
   if ((self = [super init])) {
-    self.resultCsredAndBlackExit = [[CSRedAndBlackExit alloc] init];
+    self.result = [[CSRedAndBlackExit alloc] init];
   }
   return self;
 }
 - (PBGeneratedMessage*) internalGetResult {
-  return resultCsredAndBlackExit;
+  return result;
 }
 - (CSRedAndBlackExitBuilder*) clear {
-  self.resultCsredAndBlackExit = [[CSRedAndBlackExit alloc] init];
+  self.result = [[CSRedAndBlackExit alloc] init];
   return self;
 }
 - (CSRedAndBlackExitBuilder*) clone {
-  return [CSRedAndBlackExit builderWithPrototype:resultCsredAndBlackExit];
+  return [CSRedAndBlackExit builderWithPrototype:result];
 }
 - (CSRedAndBlackExit*) defaultInstance {
   return [CSRedAndBlackExit defaultInstance];
@@ -3834,8 +3597,8 @@ static CSRedAndBlackExit* defaultCSRedAndBlackExitInstance = nil;
   return [self buildPartial];
 }
 - (CSRedAndBlackExit*) buildPartial {
-  CSRedAndBlackExit* returnMe = resultCsredAndBlackExit;
-  self.resultCsredAndBlackExit = nil;
+  CSRedAndBlackExit* returnMe = result;
+  self.result = nil;
   return returnMe;
 }
 - (CSRedAndBlackExitBuilder*) mergeFrom:(CSRedAndBlackExit*) other {
@@ -3881,35 +3644,35 @@ static CSRedAndBlackExit* defaultCSRedAndBlackExitInstance = nil;
   }
 }
 - (BOOL) hasLUuid {
-  return resultCsredAndBlackExit.hasLUuid;
+  return result.hasLUuid;
 }
 - (SInt64) lUuid {
-  return resultCsredAndBlackExit.lUuid;
+  return result.lUuid;
 }
 - (CSRedAndBlackExitBuilder*) setLUuid:(SInt64) value {
-  resultCsredAndBlackExit.hasLUuid = YES;
-  resultCsredAndBlackExit.lUuid = value;
+  result.hasLUuid = YES;
+  result.lUuid = value;
   return self;
 }
 - (CSRedAndBlackExitBuilder*) clearLUuid {
-  resultCsredAndBlackExit.hasLUuid = NO;
-  resultCsredAndBlackExit.lUuid = 0L;
+  result.hasLUuid = NO;
+  result.lUuid = 0L;
   return self;
 }
 - (BOOL) hasITableId {
-  return resultCsredAndBlackExit.hasITableId;
+  return result.hasITableId;
 }
 - (SInt32) iTableId {
-  return resultCsredAndBlackExit.iTableId;
+  return result.iTableId;
 }
 - (CSRedAndBlackExitBuilder*) setITableId:(SInt32) value {
-  resultCsredAndBlackExit.hasITableId = YES;
-  resultCsredAndBlackExit.iTableId = value;
+  result.hasITableId = YES;
+  result.iTableId = value;
   return self;
 }
 - (CSRedAndBlackExitBuilder*) clearITableId {
-  resultCsredAndBlackExit.hasITableId = NO;
-  resultCsredAndBlackExit.iTableId = 0;
+  result.hasITableId = NO;
+  result.iTableId = 0;
   return self;
 }
 @end
@@ -3923,11 +3686,11 @@ static CSRedAndBlackExit* defaultCSRedAndBlackExitInstance = nil;
 - (BOOL) hasEErrorCode {
   return !!hasEErrorCode_;
 }
-- (void) setHasEErrorCode:(BOOL) _value_ {
-  hasEErrorCode_ = !!_value_;
+- (void) setHasEErrorCode:(BOOL) value_ {
+  hasEErrorCode_ = !!value_;
 }
 @synthesize eErrorCode;
-- (instancetype) init {
+- (id) init {
   if ((self = [super init])) {
     self.eErrorCode = ERROR_CODE_TYPEErrorCodeTypeSuccess;
   }
@@ -3939,10 +3702,10 @@ static SCRedAndBlackExitRsp* defaultSCRedAndBlackExitRspInstance = nil;
     defaultSCRedAndBlackExitRspInstance = [[SCRedAndBlackExitRsp alloc] init];
   }
 }
-+ (instancetype) defaultInstance {
++ (SCRedAndBlackExitRsp*) defaultInstance {
   return defaultSCRedAndBlackExitRspInstance;
 }
-- (instancetype) defaultInstance {
+- (SCRedAndBlackExitRsp*) defaultInstance {
   return defaultSCRedAndBlackExitRspInstance;
 }
 - (BOOL) isInitialized {
@@ -4000,15 +3763,9 @@ static SCRedAndBlackExitRsp* defaultSCRedAndBlackExitRspInstance = nil;
 }
 - (void) writeDescriptionTo:(NSMutableString*) output withIndent:(NSString*) indent {
   if (self.hasEErrorCode) {
-    [output appendFormat:@"%@%@: %@\n", indent, @"eErrorCode", NSStringFromERROR_CODE_TYPE(self.eErrorCode)];
+    [output appendFormat:@"%@%@: %d\n", indent, @"eErrorCode", self.eErrorCode];
   }
   [self.unknownFields writeDescriptionTo:output withIndent:indent];
-}
-- (void) storeInDictionary:(NSMutableDictionary *)dictionary {
-  if (self.hasEErrorCode) {
-    [dictionary setObject: @(self.eErrorCode) forKey: @"eErrorCode"];
-  }
-  [self.unknownFields storeInDictionary:dictionary];
 }
 - (BOOL) isEqual:(id)other {
   if (other == self) {
@@ -4034,26 +3791,26 @@ static SCRedAndBlackExitRsp* defaultSCRedAndBlackExitRspInstance = nil;
 @end
 
 @interface SCRedAndBlackExitRspBuilder()
-@property (strong) SCRedAndBlackExitRsp* resultScredAndBlackExitRsp;
+@property (strong) SCRedAndBlackExitRsp* result;
 @end
 
 @implementation SCRedAndBlackExitRspBuilder
-@synthesize resultScredAndBlackExitRsp;
-- (instancetype) init {
+@synthesize result;
+- (id) init {
   if ((self = [super init])) {
-    self.resultScredAndBlackExitRsp = [[SCRedAndBlackExitRsp alloc] init];
+    self.result = [[SCRedAndBlackExitRsp alloc] init];
   }
   return self;
 }
 - (PBGeneratedMessage*) internalGetResult {
-  return resultScredAndBlackExitRsp;
+  return result;
 }
 - (SCRedAndBlackExitRspBuilder*) clear {
-  self.resultScredAndBlackExitRsp = [[SCRedAndBlackExitRsp alloc] init];
+  self.result = [[SCRedAndBlackExitRsp alloc] init];
   return self;
 }
 - (SCRedAndBlackExitRspBuilder*) clone {
-  return [SCRedAndBlackExitRsp builderWithPrototype:resultScredAndBlackExitRsp];
+  return [SCRedAndBlackExitRsp builderWithPrototype:result];
 }
 - (SCRedAndBlackExitRsp*) defaultInstance {
   return [SCRedAndBlackExitRsp defaultInstance];
@@ -4063,8 +3820,8 @@ static SCRedAndBlackExitRsp* defaultSCRedAndBlackExitRspInstance = nil;
   return [self buildPartial];
 }
 - (SCRedAndBlackExitRsp*) buildPartial {
-  SCRedAndBlackExitRsp* returnMe = resultScredAndBlackExitRsp;
-  self.resultScredAndBlackExitRsp = nil;
+  SCRedAndBlackExitRsp* returnMe = result;
+  self.result = nil;
   return returnMe;
 }
 - (SCRedAndBlackExitRspBuilder*) mergeFrom:(SCRedAndBlackExitRsp*) other {
@@ -4108,19 +3865,19 @@ static SCRedAndBlackExitRsp* defaultSCRedAndBlackExitRspInstance = nil;
   }
 }
 - (BOOL) hasEErrorCode {
-  return resultScredAndBlackExitRsp.hasEErrorCode;
+  return result.hasEErrorCode;
 }
 - (ERROR_CODE_TYPE) eErrorCode {
-  return resultScredAndBlackExitRsp.eErrorCode;
+  return result.eErrorCode;
 }
 - (SCRedAndBlackExitRspBuilder*) setEErrorCode:(ERROR_CODE_TYPE) value {
-  resultScredAndBlackExitRsp.hasEErrorCode = YES;
-  resultScredAndBlackExitRsp.eErrorCode = value;
+  result.hasEErrorCode = YES;
+  result.eErrorCode = value;
   return self;
 }
 - (SCRedAndBlackExitRspBuilder*) clearEErrorCode {
-  resultScredAndBlackExitRsp.hasEErrorCode = NO;
-  resultScredAndBlackExitRsp.eErrorCode = ERROR_CODE_TYPEErrorCodeTypeSuccess;
+  result.hasEErrorCode = NO;
+  result.eErrorCode = ERROR_CODE_TYPEErrorCodeTypeSuccess;
   return self;
 }
 @end
@@ -4137,32 +3894,32 @@ static SCRedAndBlackExitRsp* defaultSCRedAndBlackExitRspInstance = nil;
 - (BOOL) hasLUuid {
   return !!hasLUuid_;
 }
-- (void) setHasLUuid:(BOOL) _value_ {
-  hasLUuid_ = !!_value_;
+- (void) setHasLUuid:(BOOL) value_ {
+  hasLUuid_ = !!value_;
 }
 @synthesize lUuid;
 - (BOOL) hasITableId {
   return !!hasITableId_;
 }
-- (void) setHasITableId:(BOOL) _value_ {
-  hasITableId_ = !!_value_;
+- (void) setHasITableId:(BOOL) value_ {
+  hasITableId_ = !!value_;
 }
 @synthesize iTableId;
 - (BOOL) hasLBetChips {
   return !!hasLBetChips_;
 }
-- (void) setHasLBetChips:(BOOL) _value_ {
-  hasLBetChips_ = !!_value_;
+- (void) setHasLBetChips:(BOOL) value_ {
+  hasLBetChips_ = !!value_;
 }
 @synthesize lBetChips;
 - (BOOL) hasEZone {
   return !!hasEZone_;
 }
-- (void) setHasEZone:(BOOL) _value_ {
-  hasEZone_ = !!_value_;
+- (void) setHasEZone:(BOOL) value_ {
+  hasEZone_ = !!value_;
 }
 @synthesize eZone;
-- (instancetype) init {
+- (id) init {
   if ((self = [super init])) {
     self.lUuid = 0L;
     self.iTableId = 0;
@@ -4177,10 +3934,10 @@ static CSRedAndBlackBet* defaultCSRedAndBlackBetInstance = nil;
     defaultCSRedAndBlackBetInstance = [[CSRedAndBlackBet alloc] init];
   }
 }
-+ (instancetype) defaultInstance {
++ (CSRedAndBlackBet*) defaultInstance {
   return defaultCSRedAndBlackBetInstance;
 }
-- (instancetype) defaultInstance {
+- (CSRedAndBlackBet*) defaultInstance {
   return defaultCSRedAndBlackBetInstance;
 }
 - (BOOL) isInitialized {
@@ -4265,24 +4022,9 @@ static CSRedAndBlackBet* defaultCSRedAndBlackBetInstance = nil;
     [output appendFormat:@"%@%@: %@\n", indent, @"lBetChips", [NSNumber numberWithLongLong:self.lBetChips]];
   }
   if (self.hasEZone) {
-    [output appendFormat:@"%@%@: %@\n", indent, @"eZone", NSStringFromREDANDBLACK_ZONE(self.eZone)];
+    [output appendFormat:@"%@%@: %d\n", indent, @"eZone", self.eZone];
   }
   [self.unknownFields writeDescriptionTo:output withIndent:indent];
-}
-- (void) storeInDictionary:(NSMutableDictionary *)dictionary {
-  if (self.hasLUuid) {
-    [dictionary setObject: [NSNumber numberWithLongLong:self.lUuid] forKey: @"lUuid"];
-  }
-  if (self.hasITableId) {
-    [dictionary setObject: [NSNumber numberWithInteger:self.iTableId] forKey: @"iTableId"];
-  }
-  if (self.hasLBetChips) {
-    [dictionary setObject: [NSNumber numberWithLongLong:self.lBetChips] forKey: @"lBetChips"];
-  }
-  if (self.hasEZone) {
-    [dictionary setObject: @(self.eZone) forKey: @"eZone"];
-  }
-  [self.unknownFields storeInDictionary:dictionary];
 }
 - (BOOL) isEqual:(id)other {
   if (other == self) {
@@ -4323,26 +4065,26 @@ static CSRedAndBlackBet* defaultCSRedAndBlackBetInstance = nil;
 @end
 
 @interface CSRedAndBlackBetBuilder()
-@property (strong) CSRedAndBlackBet* resultCsredAndBlackBet;
+@property (strong) CSRedAndBlackBet* result;
 @end
 
 @implementation CSRedAndBlackBetBuilder
-@synthesize resultCsredAndBlackBet;
-- (instancetype) init {
+@synthesize result;
+- (id) init {
   if ((self = [super init])) {
-    self.resultCsredAndBlackBet = [[CSRedAndBlackBet alloc] init];
+    self.result = [[CSRedAndBlackBet alloc] init];
   }
   return self;
 }
 - (PBGeneratedMessage*) internalGetResult {
-  return resultCsredAndBlackBet;
+  return result;
 }
 - (CSRedAndBlackBetBuilder*) clear {
-  self.resultCsredAndBlackBet = [[CSRedAndBlackBet alloc] init];
+  self.result = [[CSRedAndBlackBet alloc] init];
   return self;
 }
 - (CSRedAndBlackBetBuilder*) clone {
-  return [CSRedAndBlackBet builderWithPrototype:resultCsredAndBlackBet];
+  return [CSRedAndBlackBet builderWithPrototype:result];
 }
 - (CSRedAndBlackBet*) defaultInstance {
   return [CSRedAndBlackBet defaultInstance];
@@ -4352,8 +4094,8 @@ static CSRedAndBlackBet* defaultCSRedAndBlackBetInstance = nil;
   return [self buildPartial];
 }
 - (CSRedAndBlackBet*) buildPartial {
-  CSRedAndBlackBet* returnMe = resultCsredAndBlackBet;
-  self.resultCsredAndBlackBet = nil;
+  CSRedAndBlackBet* returnMe = result;
+  self.result = nil;
   return returnMe;
 }
 - (CSRedAndBlackBetBuilder*) mergeFrom:(CSRedAndBlackBet*) other {
@@ -4418,67 +4160,67 @@ static CSRedAndBlackBet* defaultCSRedAndBlackBetInstance = nil;
   }
 }
 - (BOOL) hasLUuid {
-  return resultCsredAndBlackBet.hasLUuid;
+  return result.hasLUuid;
 }
 - (SInt64) lUuid {
-  return resultCsredAndBlackBet.lUuid;
+  return result.lUuid;
 }
 - (CSRedAndBlackBetBuilder*) setLUuid:(SInt64) value {
-  resultCsredAndBlackBet.hasLUuid = YES;
-  resultCsredAndBlackBet.lUuid = value;
+  result.hasLUuid = YES;
+  result.lUuid = value;
   return self;
 }
 - (CSRedAndBlackBetBuilder*) clearLUuid {
-  resultCsredAndBlackBet.hasLUuid = NO;
-  resultCsredAndBlackBet.lUuid = 0L;
+  result.hasLUuid = NO;
+  result.lUuid = 0L;
   return self;
 }
 - (BOOL) hasITableId {
-  return resultCsredAndBlackBet.hasITableId;
+  return result.hasITableId;
 }
 - (SInt32) iTableId {
-  return resultCsredAndBlackBet.iTableId;
+  return result.iTableId;
 }
 - (CSRedAndBlackBetBuilder*) setITableId:(SInt32) value {
-  resultCsredAndBlackBet.hasITableId = YES;
-  resultCsredAndBlackBet.iTableId = value;
+  result.hasITableId = YES;
+  result.iTableId = value;
   return self;
 }
 - (CSRedAndBlackBetBuilder*) clearITableId {
-  resultCsredAndBlackBet.hasITableId = NO;
-  resultCsredAndBlackBet.iTableId = 0;
+  result.hasITableId = NO;
+  result.iTableId = 0;
   return self;
 }
 - (BOOL) hasLBetChips {
-  return resultCsredAndBlackBet.hasLBetChips;
+  return result.hasLBetChips;
 }
 - (SInt64) lBetChips {
-  return resultCsredAndBlackBet.lBetChips;
+  return result.lBetChips;
 }
 - (CSRedAndBlackBetBuilder*) setLBetChips:(SInt64) value {
-  resultCsredAndBlackBet.hasLBetChips = YES;
-  resultCsredAndBlackBet.lBetChips = value;
+  result.hasLBetChips = YES;
+  result.lBetChips = value;
   return self;
 }
 - (CSRedAndBlackBetBuilder*) clearLBetChips {
-  resultCsredAndBlackBet.hasLBetChips = NO;
-  resultCsredAndBlackBet.lBetChips = 0L;
+  result.hasLBetChips = NO;
+  result.lBetChips = 0L;
   return self;
 }
 - (BOOL) hasEZone {
-  return resultCsredAndBlackBet.hasEZone;
+  return result.hasEZone;
 }
 - (REDANDBLACK_ZONE) eZone {
-  return resultCsredAndBlackBet.eZone;
+  return result.eZone;
 }
 - (CSRedAndBlackBetBuilder*) setEZone:(REDANDBLACK_ZONE) value {
-  resultCsredAndBlackBet.hasEZone = YES;
-  resultCsredAndBlackBet.eZone = value;
+  result.hasEZone = YES;
+  result.eZone = value;
   return self;
 }
 - (CSRedAndBlackBetBuilder*) clearEZone {
-  resultCsredAndBlackBet.hasEZone = NO;
-  resultCsredAndBlackBet.eZone = REDANDBLACK_ZONEZoneBlackWin;
+  result.hasEZone = NO;
+  result.eZone = REDANDBLACK_ZONEZoneBlackWin;
   return self;
 }
 @end
@@ -4497,46 +4239,46 @@ static CSRedAndBlackBet* defaultCSRedAndBlackBetInstance = nil;
 - (BOOL) hasEErrorCode {
   return !!hasEErrorCode_;
 }
-- (void) setHasEErrorCode:(BOOL) _value_ {
-  hasEErrorCode_ = !!_value_;
+- (void) setHasEErrorCode:(BOOL) value_ {
+  hasEErrorCode_ = !!value_;
 }
 @synthesize eErrorCode;
 - (BOOL) hasLCurCoin {
   return !!hasLCurCoin_;
 }
-- (void) setHasLCurCoin:(BOOL) _value_ {
-  hasLCurCoin_ = !!_value_;
+- (void) setHasLCurCoin:(BOOL) value_ {
+  hasLCurCoin_ = !!value_;
 }
 @synthesize lCurCoin;
 - (BOOL) hasLPlayerZoneCoin {
   return !!hasLPlayerZoneCoin_;
 }
-- (void) setHasLPlayerZoneCoin:(BOOL) _value_ {
-  hasLPlayerZoneCoin_ = !!_value_;
+- (void) setHasLPlayerZoneCoin:(BOOL) value_ {
+  hasLPlayerZoneCoin_ = !!value_;
 }
 @synthesize lPlayerZoneCoin;
 - (BOOL) hasLTotalZoneCoin {
   return !!hasLTotalZoneCoin_;
 }
-- (void) setHasLTotalZoneCoin:(BOOL) _value_ {
-  hasLTotalZoneCoin_ = !!_value_;
+- (void) setHasLTotalZoneCoin:(BOOL) value_ {
+  hasLTotalZoneCoin_ = !!value_;
 }
 @synthesize lTotalZoneCoin;
 - (BOOL) hasEZone {
   return !!hasEZone_;
 }
-- (void) setHasEZone:(BOOL) _value_ {
-  hasEZone_ = !!_value_;
+- (void) setHasEZone:(BOOL) value_ {
+  hasEZone_ = !!value_;
 }
 @synthesize eZone;
 - (BOOL) hasLBetChips {
   return !!hasLBetChips_;
 }
-- (void) setHasLBetChips:(BOOL) _value_ {
-  hasLBetChips_ = !!_value_;
+- (void) setHasLBetChips:(BOOL) value_ {
+  hasLBetChips_ = !!value_;
 }
 @synthesize lBetChips;
-- (instancetype) init {
+- (id) init {
   if ((self = [super init])) {
     self.eErrorCode = ERROR_CODE_TYPEErrorCodeTypeSuccess;
     self.lCurCoin = 0L;
@@ -4553,10 +4295,10 @@ static SCRedAndBlackBetRsp* defaultSCRedAndBlackBetRspInstance = nil;
     defaultSCRedAndBlackBetRspInstance = [[SCRedAndBlackBetRsp alloc] init];
   }
 }
-+ (instancetype) defaultInstance {
++ (SCRedAndBlackBetRsp*) defaultInstance {
   return defaultSCRedAndBlackBetRspInstance;
 }
-- (instancetype) defaultInstance {
+- (SCRedAndBlackBetRsp*) defaultInstance {
   return defaultSCRedAndBlackBetRspInstance;
 }
 - (BOOL) isInitialized {
@@ -4644,7 +4386,7 @@ static SCRedAndBlackBetRsp* defaultSCRedAndBlackBetRspInstance = nil;
 }
 - (void) writeDescriptionTo:(NSMutableString*) output withIndent:(NSString*) indent {
   if (self.hasEErrorCode) {
-    [output appendFormat:@"%@%@: %@\n", indent, @"eErrorCode", NSStringFromERROR_CODE_TYPE(self.eErrorCode)];
+    [output appendFormat:@"%@%@: %d\n", indent, @"eErrorCode", self.eErrorCode];
   }
   if (self.hasLCurCoin) {
     [output appendFormat:@"%@%@: %@\n", indent, @"lCurCoin", [NSNumber numberWithLongLong:self.lCurCoin]];
@@ -4656,33 +4398,12 @@ static SCRedAndBlackBetRsp* defaultSCRedAndBlackBetRspInstance = nil;
     [output appendFormat:@"%@%@: %@\n", indent, @"lTotalZoneCoin", [NSNumber numberWithLongLong:self.lTotalZoneCoin]];
   }
   if (self.hasEZone) {
-    [output appendFormat:@"%@%@: %@\n", indent, @"eZone", NSStringFromREDANDBLACK_ZONE(self.eZone)];
+    [output appendFormat:@"%@%@: %d\n", indent, @"eZone", self.eZone];
   }
   if (self.hasLBetChips) {
     [output appendFormat:@"%@%@: %@\n", indent, @"lBetChips", [NSNumber numberWithLongLong:self.lBetChips]];
   }
   [self.unknownFields writeDescriptionTo:output withIndent:indent];
-}
-- (void) storeInDictionary:(NSMutableDictionary *)dictionary {
-  if (self.hasEErrorCode) {
-    [dictionary setObject: @(self.eErrorCode) forKey: @"eErrorCode"];
-  }
-  if (self.hasLCurCoin) {
-    [dictionary setObject: [NSNumber numberWithLongLong:self.lCurCoin] forKey: @"lCurCoin"];
-  }
-  if (self.hasLPlayerZoneCoin) {
-    [dictionary setObject: [NSNumber numberWithLongLong:self.lPlayerZoneCoin] forKey: @"lPlayerZoneCoin"];
-  }
-  if (self.hasLTotalZoneCoin) {
-    [dictionary setObject: [NSNumber numberWithLongLong:self.lTotalZoneCoin] forKey: @"lTotalZoneCoin"];
-  }
-  if (self.hasEZone) {
-    [dictionary setObject: @(self.eZone) forKey: @"eZone"];
-  }
-  if (self.hasLBetChips) {
-    [dictionary setObject: [NSNumber numberWithLongLong:self.lBetChips] forKey: @"lBetChips"];
-  }
-  [self.unknownFields storeInDictionary:dictionary];
 }
 - (BOOL) isEqual:(id)other {
   if (other == self) {
@@ -4733,26 +4454,26 @@ static SCRedAndBlackBetRsp* defaultSCRedAndBlackBetRspInstance = nil;
 @end
 
 @interface SCRedAndBlackBetRspBuilder()
-@property (strong) SCRedAndBlackBetRsp* resultScredAndBlackBetRsp;
+@property (strong) SCRedAndBlackBetRsp* result;
 @end
 
 @implementation SCRedAndBlackBetRspBuilder
-@synthesize resultScredAndBlackBetRsp;
-- (instancetype) init {
+@synthesize result;
+- (id) init {
   if ((self = [super init])) {
-    self.resultScredAndBlackBetRsp = [[SCRedAndBlackBetRsp alloc] init];
+    self.result = [[SCRedAndBlackBetRsp alloc] init];
   }
   return self;
 }
 - (PBGeneratedMessage*) internalGetResult {
-  return resultScredAndBlackBetRsp;
+  return result;
 }
 - (SCRedAndBlackBetRspBuilder*) clear {
-  self.resultScredAndBlackBetRsp = [[SCRedAndBlackBetRsp alloc] init];
+  self.result = [[SCRedAndBlackBetRsp alloc] init];
   return self;
 }
 - (SCRedAndBlackBetRspBuilder*) clone {
-  return [SCRedAndBlackBetRsp builderWithPrototype:resultScredAndBlackBetRsp];
+  return [SCRedAndBlackBetRsp builderWithPrototype:result];
 }
 - (SCRedAndBlackBetRsp*) defaultInstance {
   return [SCRedAndBlackBetRsp defaultInstance];
@@ -4762,8 +4483,8 @@ static SCRedAndBlackBetRsp* defaultSCRedAndBlackBetRspInstance = nil;
   return [self buildPartial];
 }
 - (SCRedAndBlackBetRsp*) buildPartial {
-  SCRedAndBlackBetRsp* returnMe = resultScredAndBlackBetRsp;
-  self.resultScredAndBlackBetRsp = nil;
+  SCRedAndBlackBetRsp* returnMe = result;
+  self.result = nil;
   return returnMe;
 }
 - (SCRedAndBlackBetRspBuilder*) mergeFrom:(SCRedAndBlackBetRsp*) other {
@@ -4847,99 +4568,99 @@ static SCRedAndBlackBetRsp* defaultSCRedAndBlackBetRspInstance = nil;
   }
 }
 - (BOOL) hasEErrorCode {
-  return resultScredAndBlackBetRsp.hasEErrorCode;
+  return result.hasEErrorCode;
 }
 - (ERROR_CODE_TYPE) eErrorCode {
-  return resultScredAndBlackBetRsp.eErrorCode;
+  return result.eErrorCode;
 }
 - (SCRedAndBlackBetRspBuilder*) setEErrorCode:(ERROR_CODE_TYPE) value {
-  resultScredAndBlackBetRsp.hasEErrorCode = YES;
-  resultScredAndBlackBetRsp.eErrorCode = value;
+  result.hasEErrorCode = YES;
+  result.eErrorCode = value;
   return self;
 }
 - (SCRedAndBlackBetRspBuilder*) clearEErrorCode {
-  resultScredAndBlackBetRsp.hasEErrorCode = NO;
-  resultScredAndBlackBetRsp.eErrorCode = ERROR_CODE_TYPEErrorCodeTypeSuccess;
+  result.hasEErrorCode = NO;
+  result.eErrorCode = ERROR_CODE_TYPEErrorCodeTypeSuccess;
   return self;
 }
 - (BOOL) hasLCurCoin {
-  return resultScredAndBlackBetRsp.hasLCurCoin;
+  return result.hasLCurCoin;
 }
 - (SInt64) lCurCoin {
-  return resultScredAndBlackBetRsp.lCurCoin;
+  return result.lCurCoin;
 }
 - (SCRedAndBlackBetRspBuilder*) setLCurCoin:(SInt64) value {
-  resultScredAndBlackBetRsp.hasLCurCoin = YES;
-  resultScredAndBlackBetRsp.lCurCoin = value;
+  result.hasLCurCoin = YES;
+  result.lCurCoin = value;
   return self;
 }
 - (SCRedAndBlackBetRspBuilder*) clearLCurCoin {
-  resultScredAndBlackBetRsp.hasLCurCoin = NO;
-  resultScredAndBlackBetRsp.lCurCoin = 0L;
+  result.hasLCurCoin = NO;
+  result.lCurCoin = 0L;
   return self;
 }
 - (BOOL) hasLPlayerZoneCoin {
-  return resultScredAndBlackBetRsp.hasLPlayerZoneCoin;
+  return result.hasLPlayerZoneCoin;
 }
 - (SInt64) lPlayerZoneCoin {
-  return resultScredAndBlackBetRsp.lPlayerZoneCoin;
+  return result.lPlayerZoneCoin;
 }
 - (SCRedAndBlackBetRspBuilder*) setLPlayerZoneCoin:(SInt64) value {
-  resultScredAndBlackBetRsp.hasLPlayerZoneCoin = YES;
-  resultScredAndBlackBetRsp.lPlayerZoneCoin = value;
+  result.hasLPlayerZoneCoin = YES;
+  result.lPlayerZoneCoin = value;
   return self;
 }
 - (SCRedAndBlackBetRspBuilder*) clearLPlayerZoneCoin {
-  resultScredAndBlackBetRsp.hasLPlayerZoneCoin = NO;
-  resultScredAndBlackBetRsp.lPlayerZoneCoin = 0L;
+  result.hasLPlayerZoneCoin = NO;
+  result.lPlayerZoneCoin = 0L;
   return self;
 }
 - (BOOL) hasLTotalZoneCoin {
-  return resultScredAndBlackBetRsp.hasLTotalZoneCoin;
+  return result.hasLTotalZoneCoin;
 }
 - (SInt64) lTotalZoneCoin {
-  return resultScredAndBlackBetRsp.lTotalZoneCoin;
+  return result.lTotalZoneCoin;
 }
 - (SCRedAndBlackBetRspBuilder*) setLTotalZoneCoin:(SInt64) value {
-  resultScredAndBlackBetRsp.hasLTotalZoneCoin = YES;
-  resultScredAndBlackBetRsp.lTotalZoneCoin = value;
+  result.hasLTotalZoneCoin = YES;
+  result.lTotalZoneCoin = value;
   return self;
 }
 - (SCRedAndBlackBetRspBuilder*) clearLTotalZoneCoin {
-  resultScredAndBlackBetRsp.hasLTotalZoneCoin = NO;
-  resultScredAndBlackBetRsp.lTotalZoneCoin = 0L;
+  result.hasLTotalZoneCoin = NO;
+  result.lTotalZoneCoin = 0L;
   return self;
 }
 - (BOOL) hasEZone {
-  return resultScredAndBlackBetRsp.hasEZone;
+  return result.hasEZone;
 }
 - (REDANDBLACK_ZONE) eZone {
-  return resultScredAndBlackBetRsp.eZone;
+  return result.eZone;
 }
 - (SCRedAndBlackBetRspBuilder*) setEZone:(REDANDBLACK_ZONE) value {
-  resultScredAndBlackBetRsp.hasEZone = YES;
-  resultScredAndBlackBetRsp.eZone = value;
+  result.hasEZone = YES;
+  result.eZone = value;
   return self;
 }
 - (SCRedAndBlackBetRspBuilder*) clearEZone {
-  resultScredAndBlackBetRsp.hasEZone = NO;
-  resultScredAndBlackBetRsp.eZone = REDANDBLACK_ZONEZoneBlackWin;
+  result.hasEZone = NO;
+  result.eZone = REDANDBLACK_ZONEZoneBlackWin;
   return self;
 }
 - (BOOL) hasLBetChips {
-  return resultScredAndBlackBetRsp.hasLBetChips;
+  return result.hasLBetChips;
 }
 - (SInt64) lBetChips {
-  return resultScredAndBlackBetRsp.lBetChips;
+  return result.lBetChips;
 }
 - (SCRedAndBlackBetRspBuilder*) setLBetChips:(SInt64) value {
-  resultScredAndBlackBetRsp.hasLBetChips = YES;
-  resultScredAndBlackBetRsp.lBetChips = value;
+  result.hasLBetChips = YES;
+  result.lBetChips = value;
   return self;
 }
 - (SCRedAndBlackBetRspBuilder*) clearLBetChips {
-  resultScredAndBlackBetRsp.hasLBetChips = NO;
-  resultScredAndBlackBetRsp.lBetChips = 0L;
+  result.hasLBetChips = NO;
+  result.lBetChips = 0L;
   return self;
 }
 @end
@@ -4954,18 +4675,18 @@ static SCRedAndBlackBetRsp* defaultSCRedAndBlackBetRspInstance = nil;
 - (BOOL) hasLGameStart {
   return !!hasLGameStart_;
 }
-- (void) setHasLGameStart:(BOOL) _value_ {
-  hasLGameStart_ = !!_value_;
+- (void) setHasLGameStart:(BOOL) value_ {
+  hasLGameStart_ = !!value_;
 }
 @synthesize lGameStart;
 - (BOOL) hasLGameEnd {
   return !!hasLGameEnd_;
 }
-- (void) setHasLGameEnd:(BOOL) _value_ {
-  hasLGameEnd_ = !!_value_;
+- (void) setHasLGameEnd:(BOOL) value_ {
+  hasLGameEnd_ = !!value_;
 }
 @synthesize lGameEnd;
-- (instancetype) init {
+- (id) init {
   if ((self = [super init])) {
     self.lGameStart = 0L;
     self.lGameEnd = 0L;
@@ -4978,10 +4699,10 @@ static SCRedAndBlackGameStart* defaultSCRedAndBlackGameStartInstance = nil;
     defaultSCRedAndBlackGameStartInstance = [[SCRedAndBlackGameStart alloc] init];
   }
 }
-+ (instancetype) defaultInstance {
++ (SCRedAndBlackGameStart*) defaultInstance {
   return defaultSCRedAndBlackGameStartInstance;
 }
-- (instancetype) defaultInstance {
+- (SCRedAndBlackGameStart*) defaultInstance {
   return defaultSCRedAndBlackGameStartInstance;
 }
 - (BOOL) isInitialized {
@@ -5052,15 +4773,6 @@ static SCRedAndBlackGameStart* defaultSCRedAndBlackGameStartInstance = nil;
   }
   [self.unknownFields writeDescriptionTo:output withIndent:indent];
 }
-- (void) storeInDictionary:(NSMutableDictionary *)dictionary {
-  if (self.hasLGameStart) {
-    [dictionary setObject: [NSNumber numberWithLongLong:self.lGameStart] forKey: @"lGameStart"];
-  }
-  if (self.hasLGameEnd) {
-    [dictionary setObject: [NSNumber numberWithLongLong:self.lGameEnd] forKey: @"lGameEnd"];
-  }
-  [self.unknownFields storeInDictionary:dictionary];
-}
 - (BOOL) isEqual:(id)other {
   if (other == self) {
     return YES;
@@ -5090,26 +4802,26 @@ static SCRedAndBlackGameStart* defaultSCRedAndBlackGameStartInstance = nil;
 @end
 
 @interface SCRedAndBlackGameStartBuilder()
-@property (strong) SCRedAndBlackGameStart* resultScredAndBlackGameStart;
+@property (strong) SCRedAndBlackGameStart* result;
 @end
 
 @implementation SCRedAndBlackGameStartBuilder
-@synthesize resultScredAndBlackGameStart;
-- (instancetype) init {
+@synthesize result;
+- (id) init {
   if ((self = [super init])) {
-    self.resultScredAndBlackGameStart = [[SCRedAndBlackGameStart alloc] init];
+    self.result = [[SCRedAndBlackGameStart alloc] init];
   }
   return self;
 }
 - (PBGeneratedMessage*) internalGetResult {
-  return resultScredAndBlackGameStart;
+  return result;
 }
 - (SCRedAndBlackGameStartBuilder*) clear {
-  self.resultScredAndBlackGameStart = [[SCRedAndBlackGameStart alloc] init];
+  self.result = [[SCRedAndBlackGameStart alloc] init];
   return self;
 }
 - (SCRedAndBlackGameStartBuilder*) clone {
-  return [SCRedAndBlackGameStart builderWithPrototype:resultScredAndBlackGameStart];
+  return [SCRedAndBlackGameStart builderWithPrototype:result];
 }
 - (SCRedAndBlackGameStart*) defaultInstance {
   return [SCRedAndBlackGameStart defaultInstance];
@@ -5119,8 +4831,8 @@ static SCRedAndBlackGameStart* defaultSCRedAndBlackGameStartInstance = nil;
   return [self buildPartial];
 }
 - (SCRedAndBlackGameStart*) buildPartial {
-  SCRedAndBlackGameStart* returnMe = resultScredAndBlackGameStart;
-  self.resultScredAndBlackGameStart = nil;
+  SCRedAndBlackGameStart* returnMe = result;
+  self.result = nil;
   return returnMe;
 }
 - (SCRedAndBlackGameStartBuilder*) mergeFrom:(SCRedAndBlackGameStart*) other {
@@ -5166,35 +4878,35 @@ static SCRedAndBlackGameStart* defaultSCRedAndBlackGameStartInstance = nil;
   }
 }
 - (BOOL) hasLGameStart {
-  return resultScredAndBlackGameStart.hasLGameStart;
+  return result.hasLGameStart;
 }
 - (SInt64) lGameStart {
-  return resultScredAndBlackGameStart.lGameStart;
+  return result.lGameStart;
 }
 - (SCRedAndBlackGameStartBuilder*) setLGameStart:(SInt64) value {
-  resultScredAndBlackGameStart.hasLGameStart = YES;
-  resultScredAndBlackGameStart.lGameStart = value;
+  result.hasLGameStart = YES;
+  result.lGameStart = value;
   return self;
 }
 - (SCRedAndBlackGameStartBuilder*) clearLGameStart {
-  resultScredAndBlackGameStart.hasLGameStart = NO;
-  resultScredAndBlackGameStart.lGameStart = 0L;
+  result.hasLGameStart = NO;
+  result.lGameStart = 0L;
   return self;
 }
 - (BOOL) hasLGameEnd {
-  return resultScredAndBlackGameStart.hasLGameEnd;
+  return result.hasLGameEnd;
 }
 - (SInt64) lGameEnd {
-  return resultScredAndBlackGameStart.lGameEnd;
+  return result.lGameEnd;
 }
 - (SCRedAndBlackGameStartBuilder*) setLGameEnd:(SInt64) value {
-  resultScredAndBlackGameStart.hasLGameEnd = YES;
-  resultScredAndBlackGameStart.lGameEnd = value;
+  result.hasLGameEnd = YES;
+  result.lGameEnd = value;
   return self;
 }
 - (SCRedAndBlackGameStartBuilder*) clearLGameEnd {
-  resultScredAndBlackGameStart.hasLGameEnd = NO;
-  resultScredAndBlackGameStart.lGameEnd = 0L;
+  result.hasLGameEnd = NO;
+  result.lGameEnd = 0L;
   return self;
 }
 @end
@@ -5207,7 +4919,7 @@ static SCRedAndBlackGameStart* defaultSCRedAndBlackGameStartInstance = nil;
 @property REDANDBLACK_CHECK_RESULT eResult;
 @property (strong) BetZone* stBetZone;
 @property (strong) PBAppendableArray * vZoneResultArray;
-@property (strong) NSMutableArray<TablePlayerInfo*> * vPlayersArray;
+@property (strong) NSMutableArray * vPlayersArray;
 @property SInt64 lCurCoin;
 @property SInt64 lWinCoin;
 @property SInt32 iIsWin;
@@ -5222,8 +4934,8 @@ static SCRedAndBlackGameStart* defaultSCRedAndBlackGameStartInstance = nil;
 - (BOOL) hasEBlackPattern {
   return !!hasEBlackPattern_;
 }
-- (void) setHasEBlackPattern:(BOOL) _value_ {
-  hasEBlackPattern_ = !!_value_;
+- (void) setHasEBlackPattern:(BOOL) value_ {
+  hasEBlackPattern_ = !!value_;
 }
 @synthesize eBlackPattern;
 @synthesize vRedCardsArray;
@@ -5231,22 +4943,22 @@ static SCRedAndBlackGameStart* defaultSCRedAndBlackGameStartInstance = nil;
 - (BOOL) hasERedPattern {
   return !!hasERedPattern_;
 }
-- (void) setHasERedPattern:(BOOL) _value_ {
-  hasERedPattern_ = !!_value_;
+- (void) setHasERedPattern:(BOOL) value_ {
+  hasERedPattern_ = !!value_;
 }
 @synthesize eRedPattern;
 - (BOOL) hasEResult {
   return !!hasEResult_;
 }
-- (void) setHasEResult:(BOOL) _value_ {
-  hasEResult_ = !!_value_;
+- (void) setHasEResult:(BOOL) value_ {
+  hasEResult_ = !!value_;
 }
 @synthesize eResult;
 - (BOOL) hasStBetZone {
   return !!hasStBetZone_;
 }
-- (void) setHasStBetZone:(BOOL) _value_ {
-  hasStBetZone_ = !!_value_;
+- (void) setHasStBetZone:(BOOL) value_ {
+  hasStBetZone_ = !!value_;
 }
 @synthesize stBetZone;
 @synthesize vZoneResultArray;
@@ -5256,22 +4968,22 @@ static SCRedAndBlackGameStart* defaultSCRedAndBlackGameStartInstance = nil;
 - (BOOL) hasLCurCoin {
   return !!hasLCurCoin_;
 }
-- (void) setHasLCurCoin:(BOOL) _value_ {
-  hasLCurCoin_ = !!_value_;
+- (void) setHasLCurCoin:(BOOL) value_ {
+  hasLCurCoin_ = !!value_;
 }
 @synthesize lCurCoin;
 - (BOOL) hasLWinCoin {
   return !!hasLWinCoin_;
 }
-- (void) setHasLWinCoin:(BOOL) _value_ {
-  hasLWinCoin_ = !!_value_;
+- (void) setHasLWinCoin:(BOOL) value_ {
+  hasLWinCoin_ = !!value_;
 }
 @synthesize lWinCoin;
 - (BOOL) hasIIsWin {
   return !!hasIIsWin_;
 }
-- (void) setHasIIsWin:(BOOL) _value_ {
-  hasIIsWin_ = !!_value_;
+- (void) setHasIIsWin:(BOOL) value_ {
+  hasIIsWin_ = !!value_;
 }
 @synthesize iIsWin;
 @synthesize vRecordsArray;
@@ -5279,11 +4991,11 @@ static SCRedAndBlackGameStart* defaultSCRedAndBlackGameStartInstance = nil;
 - (BOOL) hasIPlayerNum {
   return !!hasIPlayerNum_;
 }
-- (void) setHasIPlayerNum:(BOOL) _value_ {
-  hasIPlayerNum_ = !!_value_;
+- (void) setHasIPlayerNum:(BOOL) value_ {
+  hasIPlayerNum_ = !!value_;
 }
 @synthesize iPlayerNum;
-- (instancetype) init {
+- (id) init {
   if ((self = [super init])) {
     self.eBlackPattern = REDANDBLACK_PATTERNS_TYPEHighCard;
     self.eRedPattern = REDANDBLACK_PATTERNS_TYPEHighCard;
@@ -5302,10 +5014,10 @@ static SCRedAndBlackShowDown* defaultSCRedAndBlackShowDownInstance = nil;
     defaultSCRedAndBlackShowDownInstance = [[SCRedAndBlackShowDown alloc] init];
   }
 }
-+ (instancetype) defaultInstance {
++ (SCRedAndBlackShowDown*) defaultInstance {
   return defaultSCRedAndBlackShowDownInstance;
 }
-- (instancetype) defaultInstance {
+- (SCRedAndBlackShowDown*) defaultInstance {
   return defaultSCRedAndBlackShowDownInstance;
 }
 - (PBArray *)vBlackCards {
@@ -5326,7 +5038,7 @@ static SCRedAndBlackShowDown* defaultSCRedAndBlackShowDownInstance = nil;
 - (REDANDBLACK_ZONE)vZoneResultAtIndex:(NSUInteger)index {
   return (REDANDBLACK_ZONE)[vZoneResultArray enumAtIndex:index];
 }
-- (NSArray<TablePlayerInfo*> *)vPlayers {
+- (NSArray *)vPlayers {
   return vPlayersArray;
 }
 - (TablePlayerInfo*)vPlayersAtIndex:(NSUInteger)index {
@@ -5510,16 +5222,16 @@ static SCRedAndBlackShowDown* defaultSCRedAndBlackShowDownInstance = nil;
     [output appendFormat:@"%@%@: %@\n", indent, @"vBlackCards", obj];
   }];
   if (self.hasEBlackPattern) {
-    [output appendFormat:@"%@%@: %@\n", indent, @"eBlackPattern", NSStringFromREDANDBLACK_PATTERNS_TYPE(self.eBlackPattern)];
+    [output appendFormat:@"%@%@: %d\n", indent, @"eBlackPattern", self.eBlackPattern];
   }
   [self.vRedCardsArray enumerateObjectsUsingBlock:^(id obj, NSUInteger idx, BOOL *stop) {
     [output appendFormat:@"%@%@: %@\n", indent, @"vRedCards", obj];
   }];
   if (self.hasERedPattern) {
-    [output appendFormat:@"%@%@: %@\n", indent, @"eRedPattern", NSStringFromREDANDBLACK_PATTERNS_TYPE(self.eRedPattern)];
+    [output appendFormat:@"%@%@: %d\n", indent, @"eRedPattern", self.eRedPattern];
   }
   if (self.hasEResult) {
-    [output appendFormat:@"%@%@: %@\n", indent, @"eResult", NSStringFromREDANDBLACK_CHECK_RESULT(self.eResult)];
+    [output appendFormat:@"%@%@: %d\n", indent, @"eResult", self.eResult];
   }
   if (self.hasStBetZone) {
     [output appendFormat:@"%@%@ {\n", indent, @"stBetZone"];
@@ -5528,7 +5240,7 @@ static SCRedAndBlackShowDown* defaultSCRedAndBlackShowDownInstance = nil;
     [output appendFormat:@"%@}\n", indent];
   }
   [self.vZoneResultArray enumerateObjectsUsingBlock:^(id element, NSUInteger idx, BOOL *stop) {
-    [output appendFormat:@"%@%@: %@\n", indent, @"vZoneResult", NSStringFromREDANDBLACK_ZONE([(NSNumber *)element intValue])];
+    [output appendFormat:@"%@%@: %@\n", indent, @"vZoneResult", element];
   }];
   [self.vPlayersArray enumerateObjectsUsingBlock:^(TablePlayerInfo *element, NSUInteger idx, BOOL *stop) {
     [output appendFormat:@"%@%@ {\n", indent, @"vPlayers"];
@@ -5552,67 +5264,6 @@ static SCRedAndBlackShowDown* defaultSCRedAndBlackShowDownInstance = nil;
     [output appendFormat:@"%@%@: %@\n", indent, @"iPlayerNum", [NSNumber numberWithInteger:self.iPlayerNum]];
   }
   [self.unknownFields writeDescriptionTo:output withIndent:indent];
-}
-- (void) storeInDictionary:(NSMutableDictionary *)dictionary {
-  NSMutableArray * vBlackCardsArrayArray = [NSMutableArray new];
-  NSUInteger vBlackCardsArrayCount=self.vBlackCardsArray.count;
-  for(int i=0;i<vBlackCardsArrayCount;i++){
-    [vBlackCardsArrayArray addObject: @([self.vBlackCardsArray int32AtIndex:i])];
-  }
-  [dictionary setObject: vBlackCardsArrayArray forKey: @"vBlackCards"];
-  if (self.hasEBlackPattern) {
-    [dictionary setObject: @(self.eBlackPattern) forKey: @"eBlackPattern"];
-  }
-  NSMutableArray * vRedCardsArrayArray = [NSMutableArray new];
-  NSUInteger vRedCardsArrayCount=self.vRedCardsArray.count;
-  for(int i=0;i<vRedCardsArrayCount;i++){
-    [vRedCardsArrayArray addObject: @([self.vRedCardsArray int32AtIndex:i])];
-  }
-  [dictionary setObject: vRedCardsArrayArray forKey: @"vRedCards"];
-  if (self.hasERedPattern) {
-    [dictionary setObject: @(self.eRedPattern) forKey: @"eRedPattern"];
-  }
-  if (self.hasEResult) {
-    [dictionary setObject: @(self.eResult) forKey: @"eResult"];
-  }
-  if (self.hasStBetZone) {
-   NSMutableDictionary *messageDictionary = [NSMutableDictionary dictionary]; 
-   [self.stBetZone storeInDictionary:messageDictionary];
-   [dictionary setObject:[NSDictionary dictionaryWithDictionary:messageDictionary] forKey:@"stBetZone"];
-  }
-  const NSUInteger vZoneResultArrayCount = self.vZoneResultArray.count;
-  if (vZoneResultArrayCount > 0) {
-    const REDANDBLACK_ZONE *vZoneResultArrayValues = (const REDANDBLACK_ZONE *)self.vZoneResultArray.data;
-    NSMutableArray * vZoneResultArrayArray = [NSMutableArray new];
-    for (NSUInteger i = 0; i < vZoneResultArrayCount; ++i) {
-      [vZoneResultArrayArray addObject: @(vZoneResultArrayValues[i])];
-    }
-    [dictionary setObject: vZoneResultArrayArray forKey: @"vZoneResult"];
-  }
-  for (TablePlayerInfo* element in self.vPlayersArray) {
-    NSMutableDictionary *elementDictionary = [NSMutableDictionary dictionary];
-    [element storeInDictionary:elementDictionary];
-    [dictionary setObject:[NSDictionary dictionaryWithDictionary:elementDictionary] forKey:@"vPlayers"];
-  }
-  if (self.hasLCurCoin) {
-    [dictionary setObject: [NSNumber numberWithLongLong:self.lCurCoin] forKey: @"lCurCoin"];
-  }
-  if (self.hasLWinCoin) {
-    [dictionary setObject: [NSNumber numberWithLongLong:self.lWinCoin] forKey: @"lWinCoin"];
-  }
-  if (self.hasIIsWin) {
-    [dictionary setObject: [NSNumber numberWithInteger:self.iIsWin] forKey: @"iIsWin"];
-  }
-  NSMutableArray * vRecordsArrayArray = [NSMutableArray new];
-  NSUInteger vRecordsArrayCount=self.vRecordsArray.count;
-  for(int i=0;i<vRecordsArrayCount;i++){
-    [vRecordsArrayArray addObject: @([self.vRecordsArray int32AtIndex:i])];
-  }
-  [dictionary setObject: vRecordsArrayArray forKey: @"vRecords"];
-  if (self.hasIPlayerNum) {
-    [dictionary setObject: [NSNumber numberWithInteger:self.iPlayerNum] forKey: @"iPlayerNum"];
-  }
-  [self.unknownFields storeInDictionary:dictionary];
 }
 - (BOOL) isEqual:(id)other {
   if (other == self) {
@@ -5648,13 +5299,13 @@ static SCRedAndBlackShowDown* defaultSCRedAndBlackShowDownInstance = nil;
 }
 - (NSUInteger) hash {
   __block NSUInteger hashCode = 7;
-  [self.vBlackCardsArray enumerateObjectsUsingBlock:^(NSNumber *obj, NSUInteger idx, BOOL *stop) {
+  [self.vBlackCardsArray enumerateObjectsUsingBlock:^(id obj, NSUInteger idx, BOOL *stop) {
     hashCode = hashCode * 31 + [obj longValue];
   }];
   if (self.hasEBlackPattern) {
     hashCode = hashCode * 31 + self.eBlackPattern;
   }
-  [self.vRedCardsArray enumerateObjectsUsingBlock:^(NSNumber *obj, NSUInteger idx, BOOL *stop) {
+  [self.vRedCardsArray enumerateObjectsUsingBlock:^(id obj, NSUInteger idx, BOOL *stop) {
     hashCode = hashCode * 31 + [obj longValue];
   }];
   if (self.hasERedPattern) {
@@ -5681,7 +5332,7 @@ static SCRedAndBlackShowDown* defaultSCRedAndBlackShowDownInstance = nil;
   if (self.hasIIsWin) {
     hashCode = hashCode * 31 + [[NSNumber numberWithInteger:self.iIsWin] hash];
   }
-  [self.vRecordsArray enumerateObjectsUsingBlock:^(NSNumber *obj, NSUInteger idx, BOOL *stop) {
+  [self.vRecordsArray enumerateObjectsUsingBlock:^(id obj, NSUInteger idx, BOOL *stop) {
     hashCode = hashCode * 31 + [obj longValue];
   }];
   if (self.hasIPlayerNum) {
@@ -5693,26 +5344,26 @@ static SCRedAndBlackShowDown* defaultSCRedAndBlackShowDownInstance = nil;
 @end
 
 @interface SCRedAndBlackShowDownBuilder()
-@property (strong) SCRedAndBlackShowDown* resultScredAndBlackShowDown;
+@property (strong) SCRedAndBlackShowDown* result;
 @end
 
 @implementation SCRedAndBlackShowDownBuilder
-@synthesize resultScredAndBlackShowDown;
-- (instancetype) init {
+@synthesize result;
+- (id) init {
   if ((self = [super init])) {
-    self.resultScredAndBlackShowDown = [[SCRedAndBlackShowDown alloc] init];
+    self.result = [[SCRedAndBlackShowDown alloc] init];
   }
   return self;
 }
 - (PBGeneratedMessage*) internalGetResult {
-  return resultScredAndBlackShowDown;
+  return result;
 }
 - (SCRedAndBlackShowDownBuilder*) clear {
-  self.resultScredAndBlackShowDown = [[SCRedAndBlackShowDown alloc] init];
+  self.result = [[SCRedAndBlackShowDown alloc] init];
   return self;
 }
 - (SCRedAndBlackShowDownBuilder*) clone {
-  return [SCRedAndBlackShowDown builderWithPrototype:resultScredAndBlackShowDown];
+  return [SCRedAndBlackShowDown builderWithPrototype:result];
 }
 - (SCRedAndBlackShowDown*) defaultInstance {
   return [SCRedAndBlackShowDown defaultInstance];
@@ -5722,8 +5373,8 @@ static SCRedAndBlackShowDown* defaultSCRedAndBlackShowDownInstance = nil;
   return [self buildPartial];
 }
 - (SCRedAndBlackShowDown*) buildPartial {
-  SCRedAndBlackShowDown* returnMe = resultScredAndBlackShowDown;
-  self.resultScredAndBlackShowDown = nil;
+  SCRedAndBlackShowDown* returnMe = result;
+  self.result = nil;
   return returnMe;
 }
 - (SCRedAndBlackShowDownBuilder*) mergeFrom:(SCRedAndBlackShowDown*) other {
@@ -5731,20 +5382,20 @@ static SCRedAndBlackShowDown* defaultSCRedAndBlackShowDownInstance = nil;
     return self;
   }
   if (other.vBlackCardsArray.count > 0) {
-    if (resultScredAndBlackShowDown.vBlackCardsArray == nil) {
-      resultScredAndBlackShowDown.vBlackCardsArray = [other.vBlackCardsArray copy];
+    if (result.vBlackCardsArray == nil) {
+      result.vBlackCardsArray = [other.vBlackCardsArray copy];
     } else {
-      [resultScredAndBlackShowDown.vBlackCardsArray appendArray:other.vBlackCardsArray];
+      [result.vBlackCardsArray appendArray:other.vBlackCardsArray];
     }
   }
   if (other.hasEBlackPattern) {
     [self setEBlackPattern:other.eBlackPattern];
   }
   if (other.vRedCardsArray.count > 0) {
-    if (resultScredAndBlackShowDown.vRedCardsArray == nil) {
-      resultScredAndBlackShowDown.vRedCardsArray = [other.vRedCardsArray copy];
+    if (result.vRedCardsArray == nil) {
+      result.vRedCardsArray = [other.vRedCardsArray copy];
     } else {
-      [resultScredAndBlackShowDown.vRedCardsArray appendArray:other.vRedCardsArray];
+      [result.vRedCardsArray appendArray:other.vRedCardsArray];
     }
   }
   if (other.hasERedPattern) {
@@ -5757,17 +5408,17 @@ static SCRedAndBlackShowDown* defaultSCRedAndBlackShowDownInstance = nil;
     [self mergeStBetZone:other.stBetZone];
   }
   if (other.vZoneResultArray.count > 0) {
-    if (resultScredAndBlackShowDown.vZoneResultArray == nil) {
-      resultScredAndBlackShowDown.vZoneResultArray = [other.vZoneResultArray copy];
+    if (result.vZoneResultArray == nil) {
+      result.vZoneResultArray = [other.vZoneResultArray copy];
     } else {
-      [resultScredAndBlackShowDown.vZoneResultArray appendArray:other.vZoneResultArray];
+      [result.vZoneResultArray appendArray:other.vZoneResultArray];
     }
   }
   if (other.vPlayersArray.count > 0) {
-    if (resultScredAndBlackShowDown.vPlayersArray == nil) {
-      resultScredAndBlackShowDown.vPlayersArray = [[NSMutableArray alloc] initWithArray:other.vPlayersArray];
+    if (result.vPlayersArray == nil) {
+      result.vPlayersArray = [[NSMutableArray alloc] initWithArray:other.vPlayersArray];
     } else {
-      [resultScredAndBlackShowDown.vPlayersArray addObjectsFromArray:other.vPlayersArray];
+      [result.vPlayersArray addObjectsFromArray:other.vPlayersArray];
     }
   }
   if (other.hasLCurCoin) {
@@ -5780,10 +5431,10 @@ static SCRedAndBlackShowDown* defaultSCRedAndBlackShowDownInstance = nil;
     [self setIIsWin:other.iIsWin];
   }
   if (other.vRecordsArray.count > 0) {
-    if (resultScredAndBlackShowDown.vRecordsArray == nil) {
-      resultScredAndBlackShowDown.vRecordsArray = [other.vRecordsArray copy];
+    if (result.vRecordsArray == nil) {
+      result.vRecordsArray = [other.vRecordsArray copy];
     } else {
-      [resultScredAndBlackShowDown.vRecordsArray appendArray:other.vRecordsArray];
+      [result.vRecordsArray appendArray:other.vRecordsArray];
     }
   }
   if (other.hasIPlayerNum) {
@@ -5893,266 +5544,266 @@ static SCRedAndBlackShowDown* defaultSCRedAndBlackShowDownInstance = nil;
   }
 }
 - (PBAppendableArray *)vBlackCards {
-  return resultScredAndBlackShowDown.vBlackCardsArray;
+  return result.vBlackCardsArray;
 }
 - (SInt32)vBlackCardsAtIndex:(NSUInteger)index {
-  return [resultScredAndBlackShowDown vBlackCardsAtIndex:index];
+  return [result vBlackCardsAtIndex:index];
 }
 - (SCRedAndBlackShowDownBuilder *)addVBlackCards:(SInt32)value {
-  if (resultScredAndBlackShowDown.vBlackCardsArray == nil) {
-    resultScredAndBlackShowDown.vBlackCardsArray = [PBAppendableArray arrayWithValueType:PBArrayValueTypeInt32];
+  if (result.vBlackCardsArray == nil) {
+    result.vBlackCardsArray = [PBAppendableArray arrayWithValueType:PBArrayValueTypeInt32];
   }
-  [resultScredAndBlackShowDown.vBlackCardsArray addInt32:value];
+  [result.vBlackCardsArray addInt32:value];
   return self;
 }
 - (SCRedAndBlackShowDownBuilder *)setVBlackCardsArray:(NSArray *)array {
-  resultScredAndBlackShowDown.vBlackCardsArray = [PBAppendableArray arrayWithArray:array valueType:PBArrayValueTypeInt32];
+  result.vBlackCardsArray = [PBAppendableArray arrayWithArray:array valueType:PBArrayValueTypeInt32];
   return self;
 }
 - (SCRedAndBlackShowDownBuilder *)setVBlackCardsValues:(const SInt32 *)values count:(NSUInteger)count {
-  resultScredAndBlackShowDown.vBlackCardsArray = [PBAppendableArray arrayWithValues:values count:count valueType:PBArrayValueTypeInt32];
+  result.vBlackCardsArray = [PBAppendableArray arrayWithValues:values count:count valueType:PBArrayValueTypeInt32];
   return self;
 }
 - (SCRedAndBlackShowDownBuilder *)clearVBlackCards {
-  resultScredAndBlackShowDown.vBlackCardsArray = nil;
+  result.vBlackCardsArray = nil;
   return self;
 }
 - (BOOL) hasEBlackPattern {
-  return resultScredAndBlackShowDown.hasEBlackPattern;
+  return result.hasEBlackPattern;
 }
 - (REDANDBLACK_PATTERNS_TYPE) eBlackPattern {
-  return resultScredAndBlackShowDown.eBlackPattern;
+  return result.eBlackPattern;
 }
 - (SCRedAndBlackShowDownBuilder*) setEBlackPattern:(REDANDBLACK_PATTERNS_TYPE) value {
-  resultScredAndBlackShowDown.hasEBlackPattern = YES;
-  resultScredAndBlackShowDown.eBlackPattern = value;
+  result.hasEBlackPattern = YES;
+  result.eBlackPattern = value;
   return self;
 }
 - (SCRedAndBlackShowDownBuilder*) clearEBlackPattern {
-  resultScredAndBlackShowDown.hasEBlackPattern = NO;
-  resultScredAndBlackShowDown.eBlackPattern = REDANDBLACK_PATTERNS_TYPEHighCard;
+  result.hasEBlackPattern = NO;
+  result.eBlackPattern = REDANDBLACK_PATTERNS_TYPEHighCard;
   return self;
 }
 - (PBAppendableArray *)vRedCards {
-  return resultScredAndBlackShowDown.vRedCardsArray;
+  return result.vRedCardsArray;
 }
 - (SInt32)vRedCardsAtIndex:(NSUInteger)index {
-  return [resultScredAndBlackShowDown vRedCardsAtIndex:index];
+  return [result vRedCardsAtIndex:index];
 }
 - (SCRedAndBlackShowDownBuilder *)addVRedCards:(SInt32)value {
-  if (resultScredAndBlackShowDown.vRedCardsArray == nil) {
-    resultScredAndBlackShowDown.vRedCardsArray = [PBAppendableArray arrayWithValueType:PBArrayValueTypeInt32];
+  if (result.vRedCardsArray == nil) {
+    result.vRedCardsArray = [PBAppendableArray arrayWithValueType:PBArrayValueTypeInt32];
   }
-  [resultScredAndBlackShowDown.vRedCardsArray addInt32:value];
+  [result.vRedCardsArray addInt32:value];
   return self;
 }
 - (SCRedAndBlackShowDownBuilder *)setVRedCardsArray:(NSArray *)array {
-  resultScredAndBlackShowDown.vRedCardsArray = [PBAppendableArray arrayWithArray:array valueType:PBArrayValueTypeInt32];
+  result.vRedCardsArray = [PBAppendableArray arrayWithArray:array valueType:PBArrayValueTypeInt32];
   return self;
 }
 - (SCRedAndBlackShowDownBuilder *)setVRedCardsValues:(const SInt32 *)values count:(NSUInteger)count {
-  resultScredAndBlackShowDown.vRedCardsArray = [PBAppendableArray arrayWithValues:values count:count valueType:PBArrayValueTypeInt32];
+  result.vRedCardsArray = [PBAppendableArray arrayWithValues:values count:count valueType:PBArrayValueTypeInt32];
   return self;
 }
 - (SCRedAndBlackShowDownBuilder *)clearVRedCards {
-  resultScredAndBlackShowDown.vRedCardsArray = nil;
+  result.vRedCardsArray = nil;
   return self;
 }
 - (BOOL) hasERedPattern {
-  return resultScredAndBlackShowDown.hasERedPattern;
+  return result.hasERedPattern;
 }
 - (REDANDBLACK_PATTERNS_TYPE) eRedPattern {
-  return resultScredAndBlackShowDown.eRedPattern;
+  return result.eRedPattern;
 }
 - (SCRedAndBlackShowDownBuilder*) setERedPattern:(REDANDBLACK_PATTERNS_TYPE) value {
-  resultScredAndBlackShowDown.hasERedPattern = YES;
-  resultScredAndBlackShowDown.eRedPattern = value;
+  result.hasERedPattern = YES;
+  result.eRedPattern = value;
   return self;
 }
 - (SCRedAndBlackShowDownBuilder*) clearERedPattern {
-  resultScredAndBlackShowDown.hasERedPattern = NO;
-  resultScredAndBlackShowDown.eRedPattern = REDANDBLACK_PATTERNS_TYPEHighCard;
+  result.hasERedPattern = NO;
+  result.eRedPattern = REDANDBLACK_PATTERNS_TYPEHighCard;
   return self;
 }
 - (BOOL) hasEResult {
-  return resultScredAndBlackShowDown.hasEResult;
+  return result.hasEResult;
 }
 - (REDANDBLACK_CHECK_RESULT) eResult {
-  return resultScredAndBlackShowDown.eResult;
+  return result.eResult;
 }
 - (SCRedAndBlackShowDownBuilder*) setEResult:(REDANDBLACK_CHECK_RESULT) value {
-  resultScredAndBlackShowDown.hasEResult = YES;
-  resultScredAndBlackShowDown.eResult = value;
+  result.hasEResult = YES;
+  result.eResult = value;
   return self;
 }
 - (SCRedAndBlackShowDownBuilder*) clearEResult {
-  resultScredAndBlackShowDown.hasEResult = NO;
-  resultScredAndBlackShowDown.eResult = REDANDBLACK_CHECK_RESULTDraw;
+  result.hasEResult = NO;
+  result.eResult = REDANDBLACK_CHECK_RESULTDraw;
   return self;
 }
 - (BOOL) hasStBetZone {
-  return resultScredAndBlackShowDown.hasStBetZone;
+  return result.hasStBetZone;
 }
 - (BetZone*) stBetZone {
-  return resultScredAndBlackShowDown.stBetZone;
+  return result.stBetZone;
 }
 - (SCRedAndBlackShowDownBuilder*) setStBetZone:(BetZone*) value {
-  resultScredAndBlackShowDown.hasStBetZone = YES;
-  resultScredAndBlackShowDown.stBetZone = value;
+  result.hasStBetZone = YES;
+  result.stBetZone = value;
   return self;
 }
 - (SCRedAndBlackShowDownBuilder*) setStBetZoneBuilder:(BetZoneBuilder*) builderForValue {
   return [self setStBetZone:[builderForValue build]];
 }
 - (SCRedAndBlackShowDownBuilder*) mergeStBetZone:(BetZone*) value {
-  if (resultScredAndBlackShowDown.hasStBetZone &&
-      resultScredAndBlackShowDown.stBetZone != [BetZone defaultInstance]) {
-    resultScredAndBlackShowDown.stBetZone =
-      [[[BetZone builderWithPrototype:resultScredAndBlackShowDown.stBetZone] mergeFrom:value] buildPartial];
+  if (result.hasStBetZone &&
+      result.stBetZone != [BetZone defaultInstance]) {
+    result.stBetZone =
+      [[[BetZone builderWithPrototype:result.stBetZone] mergeFrom:value] buildPartial];
   } else {
-    resultScredAndBlackShowDown.stBetZone = value;
+    result.stBetZone = value;
   }
-  resultScredAndBlackShowDown.hasStBetZone = YES;
+  result.hasStBetZone = YES;
   return self;
 }
 - (SCRedAndBlackShowDownBuilder*) clearStBetZone {
-  resultScredAndBlackShowDown.hasStBetZone = NO;
-  resultScredAndBlackShowDown.stBetZone = [BetZone defaultInstance];
+  result.hasStBetZone = NO;
+  result.stBetZone = [BetZone defaultInstance];
   return self;
 }
 - (PBAppendableArray *)vZoneResult {
-  return resultScredAndBlackShowDown.vZoneResultArray;
+  return result.vZoneResultArray;
 }
 - (REDANDBLACK_ZONE)vZoneResultAtIndex:(NSUInteger)index {
-  return [resultScredAndBlackShowDown vZoneResultAtIndex:index];
+  return [result vZoneResultAtIndex:index];
 }
 - (SCRedAndBlackShowDownBuilder *)addVZoneResult:(REDANDBLACK_ZONE)value {
-  if (resultScredAndBlackShowDown.vZoneResultArray == nil) {
-    resultScredAndBlackShowDown.vZoneResultArray = [PBAppendableArray arrayWithValueType:PBArrayValueTypeInt32];
+  if (result.vZoneResultArray == nil) {
+    result.vZoneResultArray = [PBAppendableArray arrayWithValueType:PBArrayValueTypeInt32];
   }
-  [resultScredAndBlackShowDown.vZoneResultArray addEnum:value];
+  [result.vZoneResultArray addEnum:value];
   return self;
 }
 - (SCRedAndBlackShowDownBuilder *)setVZoneResultArray:(NSArray *)array {
-  resultScredAndBlackShowDown.vZoneResultArray = [PBAppendableArray arrayWithArray:array valueType:PBArrayValueTypeInt32];
+  result.vZoneResultArray = [PBAppendableArray arrayWithArray:array valueType:PBArrayValueTypeInt32];
   return self;
 }
 - (SCRedAndBlackShowDownBuilder *)setVZoneResultValues:(const REDANDBLACK_ZONE *)values count:(NSUInteger)count {
-  resultScredAndBlackShowDown.vZoneResultArray = [PBAppendableArray arrayWithValues:values count:count valueType:PBArrayValueTypeInt32];
+  result.vZoneResultArray = [PBAppendableArray arrayWithValues:values count:count valueType:PBArrayValueTypeInt32];
   return self;
 }
 - (SCRedAndBlackShowDownBuilder *)clearVZoneResult {
-  resultScredAndBlackShowDown.vZoneResultArray = nil;
+  result.vZoneResultArray = nil;
   return self;
 }
-- (NSMutableArray<TablePlayerInfo*> *)vPlayers {
-  return resultScredAndBlackShowDown.vPlayersArray;
+- (NSMutableArray *)vPlayers {
+  return result.vPlayersArray;
 }
 - (TablePlayerInfo*)vPlayersAtIndex:(NSUInteger)index {
-  return [resultScredAndBlackShowDown vPlayersAtIndex:index];
+  return [result vPlayersAtIndex:index];
 }
 - (SCRedAndBlackShowDownBuilder *)addVPlayers:(TablePlayerInfo*)value {
-  if (resultScredAndBlackShowDown.vPlayersArray == nil) {
-    resultScredAndBlackShowDown.vPlayersArray = [[NSMutableArray alloc]init];
+  if (result.vPlayersArray == nil) {
+    result.vPlayersArray = [[NSMutableArray alloc]init];
   }
-  [resultScredAndBlackShowDown.vPlayersArray addObject:value];
+  [result.vPlayersArray addObject:value];
   return self;
 }
-- (SCRedAndBlackShowDownBuilder *)setVPlayersArray:(NSArray<TablePlayerInfo*> *)array {
-  resultScredAndBlackShowDown.vPlayersArray = [[NSMutableArray alloc]initWithArray:array];
+- (SCRedAndBlackShowDownBuilder *)setVPlayersArray:(NSArray *)array {
+  result.vPlayersArray = [[NSMutableArray alloc]initWithArray:array];
   return self;
 }
 - (SCRedAndBlackShowDownBuilder *)clearVPlayers {
-  resultScredAndBlackShowDown.vPlayersArray = nil;
+  result.vPlayersArray = nil;
   return self;
 }
 - (BOOL) hasLCurCoin {
-  return resultScredAndBlackShowDown.hasLCurCoin;
+  return result.hasLCurCoin;
 }
 - (SInt64) lCurCoin {
-  return resultScredAndBlackShowDown.lCurCoin;
+  return result.lCurCoin;
 }
 - (SCRedAndBlackShowDownBuilder*) setLCurCoin:(SInt64) value {
-  resultScredAndBlackShowDown.hasLCurCoin = YES;
-  resultScredAndBlackShowDown.lCurCoin = value;
+  result.hasLCurCoin = YES;
+  result.lCurCoin = value;
   return self;
 }
 - (SCRedAndBlackShowDownBuilder*) clearLCurCoin {
-  resultScredAndBlackShowDown.hasLCurCoin = NO;
-  resultScredAndBlackShowDown.lCurCoin = 0L;
+  result.hasLCurCoin = NO;
+  result.lCurCoin = 0L;
   return self;
 }
 - (BOOL) hasLWinCoin {
-  return resultScredAndBlackShowDown.hasLWinCoin;
+  return result.hasLWinCoin;
 }
 - (SInt64) lWinCoin {
-  return resultScredAndBlackShowDown.lWinCoin;
+  return result.lWinCoin;
 }
 - (SCRedAndBlackShowDownBuilder*) setLWinCoin:(SInt64) value {
-  resultScredAndBlackShowDown.hasLWinCoin = YES;
-  resultScredAndBlackShowDown.lWinCoin = value;
+  result.hasLWinCoin = YES;
+  result.lWinCoin = value;
   return self;
 }
 - (SCRedAndBlackShowDownBuilder*) clearLWinCoin {
-  resultScredAndBlackShowDown.hasLWinCoin = NO;
-  resultScredAndBlackShowDown.lWinCoin = 0L;
+  result.hasLWinCoin = NO;
+  result.lWinCoin = 0L;
   return self;
 }
 - (BOOL) hasIIsWin {
-  return resultScredAndBlackShowDown.hasIIsWin;
+  return result.hasIIsWin;
 }
 - (SInt32) iIsWin {
-  return resultScredAndBlackShowDown.iIsWin;
+  return result.iIsWin;
 }
 - (SCRedAndBlackShowDownBuilder*) setIIsWin:(SInt32) value {
-  resultScredAndBlackShowDown.hasIIsWin = YES;
-  resultScredAndBlackShowDown.iIsWin = value;
+  result.hasIIsWin = YES;
+  result.iIsWin = value;
   return self;
 }
 - (SCRedAndBlackShowDownBuilder*) clearIIsWin {
-  resultScredAndBlackShowDown.hasIIsWin = NO;
-  resultScredAndBlackShowDown.iIsWin = 0;
+  result.hasIIsWin = NO;
+  result.iIsWin = 0;
   return self;
 }
 - (PBAppendableArray *)vRecords {
-  return resultScredAndBlackShowDown.vRecordsArray;
+  return result.vRecordsArray;
 }
 - (SInt32)vRecordsAtIndex:(NSUInteger)index {
-  return [resultScredAndBlackShowDown vRecordsAtIndex:index];
+  return [result vRecordsAtIndex:index];
 }
 - (SCRedAndBlackShowDownBuilder *)addVRecords:(SInt32)value {
-  if (resultScredAndBlackShowDown.vRecordsArray == nil) {
-    resultScredAndBlackShowDown.vRecordsArray = [PBAppendableArray arrayWithValueType:PBArrayValueTypeInt32];
+  if (result.vRecordsArray == nil) {
+    result.vRecordsArray = [PBAppendableArray arrayWithValueType:PBArrayValueTypeInt32];
   }
-  [resultScredAndBlackShowDown.vRecordsArray addInt32:value];
+  [result.vRecordsArray addInt32:value];
   return self;
 }
 - (SCRedAndBlackShowDownBuilder *)setVRecordsArray:(NSArray *)array {
-  resultScredAndBlackShowDown.vRecordsArray = [PBAppendableArray arrayWithArray:array valueType:PBArrayValueTypeInt32];
+  result.vRecordsArray = [PBAppendableArray arrayWithArray:array valueType:PBArrayValueTypeInt32];
   return self;
 }
 - (SCRedAndBlackShowDownBuilder *)setVRecordsValues:(const SInt32 *)values count:(NSUInteger)count {
-  resultScredAndBlackShowDown.vRecordsArray = [PBAppendableArray arrayWithValues:values count:count valueType:PBArrayValueTypeInt32];
+  result.vRecordsArray = [PBAppendableArray arrayWithValues:values count:count valueType:PBArrayValueTypeInt32];
   return self;
 }
 - (SCRedAndBlackShowDownBuilder *)clearVRecords {
-  resultScredAndBlackShowDown.vRecordsArray = nil;
+  result.vRecordsArray = nil;
   return self;
 }
 - (BOOL) hasIPlayerNum {
-  return resultScredAndBlackShowDown.hasIPlayerNum;
+  return result.hasIPlayerNum;
 }
 - (SInt32) iPlayerNum {
-  return resultScredAndBlackShowDown.iPlayerNum;
+  return result.iPlayerNum;
 }
 - (SCRedAndBlackShowDownBuilder*) setIPlayerNum:(SInt32) value {
-  resultScredAndBlackShowDown.hasIPlayerNum = YES;
-  resultScredAndBlackShowDown.iPlayerNum = value;
+  result.hasIPlayerNum = YES;
+  result.iPlayerNum = value;
   return self;
 }
 - (SCRedAndBlackShowDownBuilder*) clearIPlayerNum {
-  resultScredAndBlackShowDown.hasIPlayerNum = NO;
-  resultScredAndBlackShowDown.iPlayerNum = 0;
+  result.hasIPlayerNum = NO;
+  result.iPlayerNum = 0;
   return self;
 }
 @end
@@ -6170,39 +5821,39 @@ static SCRedAndBlackShowDown* defaultSCRedAndBlackShowDownInstance = nil;
 - (BOOL) hasLUuid {
   return !!hasLUuid_;
 }
-- (void) setHasLUuid:(BOOL) _value_ {
-  hasLUuid_ = !!_value_;
+- (void) setHasLUuid:(BOOL) value_ {
+  hasLUuid_ = !!value_;
 }
 @synthesize lUuid;
 - (BOOL) hasLBetChips {
   return !!hasLBetChips_;
 }
-- (void) setHasLBetChips:(BOOL) _value_ {
-  hasLBetChips_ = !!_value_;
+- (void) setHasLBetChips:(BOOL) value_ {
+  hasLBetChips_ = !!value_;
 }
 @synthesize lBetChips;
 - (BOOL) hasEZone {
   return !!hasEZone_;
 }
-- (void) setHasEZone:(BOOL) _value_ {
-  hasEZone_ = !!_value_;
+- (void) setHasEZone:(BOOL) value_ {
+  hasEZone_ = !!value_;
 }
 @synthesize eZone;
 - (BOOL) hasStBetZone {
   return !!hasStBetZone_;
 }
-- (void) setHasStBetZone:(BOOL) _value_ {
-  hasStBetZone_ = !!_value_;
+- (void) setHasStBetZone:(BOOL) value_ {
+  hasStBetZone_ = !!value_;
 }
 @synthesize stBetZone;
 - (BOOL) hasLCurCoin {
   return !!hasLCurCoin_;
 }
-- (void) setHasLCurCoin:(BOOL) _value_ {
-  hasLCurCoin_ = !!_value_;
+- (void) setHasLCurCoin:(BOOL) value_ {
+  hasLCurCoin_ = !!value_;
 }
 @synthesize lCurCoin;
-- (instancetype) init {
+- (id) init {
   if ((self = [super init])) {
     self.lUuid = 0L;
     self.lBetChips = 0L;
@@ -6218,10 +5869,10 @@ static SCRedAndBlackTablePlayerBet* defaultSCRedAndBlackTablePlayerBetInstance =
     defaultSCRedAndBlackTablePlayerBetInstance = [[SCRedAndBlackTablePlayerBet alloc] init];
   }
 }
-+ (instancetype) defaultInstance {
++ (SCRedAndBlackTablePlayerBet*) defaultInstance {
   return defaultSCRedAndBlackTablePlayerBetInstance;
 }
-- (instancetype) defaultInstance {
+- (SCRedAndBlackTablePlayerBet*) defaultInstance {
   return defaultSCRedAndBlackTablePlayerBetInstance;
 }
 - (BOOL) isInitialized {
@@ -6309,7 +5960,7 @@ static SCRedAndBlackTablePlayerBet* defaultSCRedAndBlackTablePlayerBetInstance =
     [output appendFormat:@"%@%@: %@\n", indent, @"lBetChips", [NSNumber numberWithLongLong:self.lBetChips]];
   }
   if (self.hasEZone) {
-    [output appendFormat:@"%@%@: %@\n", indent, @"eZone", NSStringFromREDANDBLACK_ZONE(self.eZone)];
+    [output appendFormat:@"%@%@: %d\n", indent, @"eZone", self.eZone];
   }
   if (self.hasStBetZone) {
     [output appendFormat:@"%@%@ {\n", indent, @"stBetZone"];
@@ -6321,26 +5972,6 @@ static SCRedAndBlackTablePlayerBet* defaultSCRedAndBlackTablePlayerBetInstance =
     [output appendFormat:@"%@%@: %@\n", indent, @"lCurCoin", [NSNumber numberWithLongLong:self.lCurCoin]];
   }
   [self.unknownFields writeDescriptionTo:output withIndent:indent];
-}
-- (void) storeInDictionary:(NSMutableDictionary *)dictionary {
-  if (self.hasLUuid) {
-    [dictionary setObject: [NSNumber numberWithLongLong:self.lUuid] forKey: @"lUuid"];
-  }
-  if (self.hasLBetChips) {
-    [dictionary setObject: [NSNumber numberWithLongLong:self.lBetChips] forKey: @"lBetChips"];
-  }
-  if (self.hasEZone) {
-    [dictionary setObject: @(self.eZone) forKey: @"eZone"];
-  }
-  if (self.hasStBetZone) {
-   NSMutableDictionary *messageDictionary = [NSMutableDictionary dictionary]; 
-   [self.stBetZone storeInDictionary:messageDictionary];
-   [dictionary setObject:[NSDictionary dictionaryWithDictionary:messageDictionary] forKey:@"stBetZone"];
-  }
-  if (self.hasLCurCoin) {
-    [dictionary setObject: [NSNumber numberWithLongLong:self.lCurCoin] forKey: @"lCurCoin"];
-  }
-  [self.unknownFields storeInDictionary:dictionary];
 }
 - (BOOL) isEqual:(id)other {
   if (other == self) {
@@ -6386,26 +6017,26 @@ static SCRedAndBlackTablePlayerBet* defaultSCRedAndBlackTablePlayerBetInstance =
 @end
 
 @interface SCRedAndBlackTablePlayerBetBuilder()
-@property (strong) SCRedAndBlackTablePlayerBet* resultScredAndBlackTablePlayerBet;
+@property (strong) SCRedAndBlackTablePlayerBet* result;
 @end
 
 @implementation SCRedAndBlackTablePlayerBetBuilder
-@synthesize resultScredAndBlackTablePlayerBet;
-- (instancetype) init {
+@synthesize result;
+- (id) init {
   if ((self = [super init])) {
-    self.resultScredAndBlackTablePlayerBet = [[SCRedAndBlackTablePlayerBet alloc] init];
+    self.result = [[SCRedAndBlackTablePlayerBet alloc] init];
   }
   return self;
 }
 - (PBGeneratedMessage*) internalGetResult {
-  return resultScredAndBlackTablePlayerBet;
+  return result;
 }
 - (SCRedAndBlackTablePlayerBetBuilder*) clear {
-  self.resultScredAndBlackTablePlayerBet = [[SCRedAndBlackTablePlayerBet alloc] init];
+  self.result = [[SCRedAndBlackTablePlayerBet alloc] init];
   return self;
 }
 - (SCRedAndBlackTablePlayerBetBuilder*) clone {
-  return [SCRedAndBlackTablePlayerBet builderWithPrototype:resultScredAndBlackTablePlayerBet];
+  return [SCRedAndBlackTablePlayerBet builderWithPrototype:result];
 }
 - (SCRedAndBlackTablePlayerBet*) defaultInstance {
   return [SCRedAndBlackTablePlayerBet defaultInstance];
@@ -6415,8 +6046,8 @@ static SCRedAndBlackTablePlayerBet* defaultSCRedAndBlackTablePlayerBetInstance =
   return [self buildPartial];
 }
 - (SCRedAndBlackTablePlayerBet*) buildPartial {
-  SCRedAndBlackTablePlayerBet* returnMe = resultScredAndBlackTablePlayerBet;
-  self.resultScredAndBlackTablePlayerBet = nil;
+  SCRedAndBlackTablePlayerBet* returnMe = result;
+  self.result = nil;
   return returnMe;
 }
 - (SCRedAndBlackTablePlayerBetBuilder*) mergeFrom:(SCRedAndBlackTablePlayerBet*) other {
@@ -6493,97 +6124,97 @@ static SCRedAndBlackTablePlayerBet* defaultSCRedAndBlackTablePlayerBetInstance =
   }
 }
 - (BOOL) hasLUuid {
-  return resultScredAndBlackTablePlayerBet.hasLUuid;
+  return result.hasLUuid;
 }
 - (SInt64) lUuid {
-  return resultScredAndBlackTablePlayerBet.lUuid;
+  return result.lUuid;
 }
 - (SCRedAndBlackTablePlayerBetBuilder*) setLUuid:(SInt64) value {
-  resultScredAndBlackTablePlayerBet.hasLUuid = YES;
-  resultScredAndBlackTablePlayerBet.lUuid = value;
+  result.hasLUuid = YES;
+  result.lUuid = value;
   return self;
 }
 - (SCRedAndBlackTablePlayerBetBuilder*) clearLUuid {
-  resultScredAndBlackTablePlayerBet.hasLUuid = NO;
-  resultScredAndBlackTablePlayerBet.lUuid = 0L;
+  result.hasLUuid = NO;
+  result.lUuid = 0L;
   return self;
 }
 - (BOOL) hasLBetChips {
-  return resultScredAndBlackTablePlayerBet.hasLBetChips;
+  return result.hasLBetChips;
 }
 - (SInt64) lBetChips {
-  return resultScredAndBlackTablePlayerBet.lBetChips;
+  return result.lBetChips;
 }
 - (SCRedAndBlackTablePlayerBetBuilder*) setLBetChips:(SInt64) value {
-  resultScredAndBlackTablePlayerBet.hasLBetChips = YES;
-  resultScredAndBlackTablePlayerBet.lBetChips = value;
+  result.hasLBetChips = YES;
+  result.lBetChips = value;
   return self;
 }
 - (SCRedAndBlackTablePlayerBetBuilder*) clearLBetChips {
-  resultScredAndBlackTablePlayerBet.hasLBetChips = NO;
-  resultScredAndBlackTablePlayerBet.lBetChips = 0L;
+  result.hasLBetChips = NO;
+  result.lBetChips = 0L;
   return self;
 }
 - (BOOL) hasEZone {
-  return resultScredAndBlackTablePlayerBet.hasEZone;
+  return result.hasEZone;
 }
 - (REDANDBLACK_ZONE) eZone {
-  return resultScredAndBlackTablePlayerBet.eZone;
+  return result.eZone;
 }
 - (SCRedAndBlackTablePlayerBetBuilder*) setEZone:(REDANDBLACK_ZONE) value {
-  resultScredAndBlackTablePlayerBet.hasEZone = YES;
-  resultScredAndBlackTablePlayerBet.eZone = value;
+  result.hasEZone = YES;
+  result.eZone = value;
   return self;
 }
 - (SCRedAndBlackTablePlayerBetBuilder*) clearEZone {
-  resultScredAndBlackTablePlayerBet.hasEZone = NO;
-  resultScredAndBlackTablePlayerBet.eZone = REDANDBLACK_ZONEZoneBlackWin;
+  result.hasEZone = NO;
+  result.eZone = REDANDBLACK_ZONEZoneBlackWin;
   return self;
 }
 - (BOOL) hasStBetZone {
-  return resultScredAndBlackTablePlayerBet.hasStBetZone;
+  return result.hasStBetZone;
 }
 - (BetZone*) stBetZone {
-  return resultScredAndBlackTablePlayerBet.stBetZone;
+  return result.stBetZone;
 }
 - (SCRedAndBlackTablePlayerBetBuilder*) setStBetZone:(BetZone*) value {
-  resultScredAndBlackTablePlayerBet.hasStBetZone = YES;
-  resultScredAndBlackTablePlayerBet.stBetZone = value;
+  result.hasStBetZone = YES;
+  result.stBetZone = value;
   return self;
 }
 - (SCRedAndBlackTablePlayerBetBuilder*) setStBetZoneBuilder:(BetZoneBuilder*) builderForValue {
   return [self setStBetZone:[builderForValue build]];
 }
 - (SCRedAndBlackTablePlayerBetBuilder*) mergeStBetZone:(BetZone*) value {
-  if (resultScredAndBlackTablePlayerBet.hasStBetZone &&
-      resultScredAndBlackTablePlayerBet.stBetZone != [BetZone defaultInstance]) {
-    resultScredAndBlackTablePlayerBet.stBetZone =
-      [[[BetZone builderWithPrototype:resultScredAndBlackTablePlayerBet.stBetZone] mergeFrom:value] buildPartial];
+  if (result.hasStBetZone &&
+      result.stBetZone != [BetZone defaultInstance]) {
+    result.stBetZone =
+      [[[BetZone builderWithPrototype:result.stBetZone] mergeFrom:value] buildPartial];
   } else {
-    resultScredAndBlackTablePlayerBet.stBetZone = value;
+    result.stBetZone = value;
   }
-  resultScredAndBlackTablePlayerBet.hasStBetZone = YES;
+  result.hasStBetZone = YES;
   return self;
 }
 - (SCRedAndBlackTablePlayerBetBuilder*) clearStBetZone {
-  resultScredAndBlackTablePlayerBet.hasStBetZone = NO;
-  resultScredAndBlackTablePlayerBet.stBetZone = [BetZone defaultInstance];
+  result.hasStBetZone = NO;
+  result.stBetZone = [BetZone defaultInstance];
   return self;
 }
 - (BOOL) hasLCurCoin {
-  return resultScredAndBlackTablePlayerBet.hasLCurCoin;
+  return result.hasLCurCoin;
 }
 - (SInt64) lCurCoin {
-  return resultScredAndBlackTablePlayerBet.lCurCoin;
+  return result.lCurCoin;
 }
 - (SCRedAndBlackTablePlayerBetBuilder*) setLCurCoin:(SInt64) value {
-  resultScredAndBlackTablePlayerBet.hasLCurCoin = YES;
-  resultScredAndBlackTablePlayerBet.lCurCoin = value;
+  result.hasLCurCoin = YES;
+  result.lCurCoin = value;
   return self;
 }
 - (SCRedAndBlackTablePlayerBetBuilder*) clearLCurCoin {
-  resultScredAndBlackTablePlayerBet.hasLCurCoin = NO;
-  resultScredAndBlackTablePlayerBet.lCurCoin = 0L;
+  result.hasLCurCoin = NO;
+  result.lCurCoin = 0L;
   return self;
 }
 @end
@@ -6597,11 +6228,11 @@ static SCRedAndBlackTablePlayerBet* defaultSCRedAndBlackTablePlayerBetInstance =
 - (BOOL) hasStBetZone {
   return !!hasStBetZone_;
 }
-- (void) setHasStBetZone:(BOOL) _value_ {
-  hasStBetZone_ = !!_value_;
+- (void) setHasStBetZone:(BOOL) value_ {
+  hasStBetZone_ = !!value_;
 }
 @synthesize stBetZone;
-- (instancetype) init {
+- (id) init {
   if ((self = [super init])) {
     self.stBetZone = [BetZone defaultInstance];
   }
@@ -6613,10 +6244,10 @@ static SCRedAndBlackPushBetZone* defaultSCRedAndBlackPushBetZoneInstance = nil;
     defaultSCRedAndBlackPushBetZoneInstance = [[SCRedAndBlackPushBetZone alloc] init];
   }
 }
-+ (instancetype) defaultInstance {
++ (SCRedAndBlackPushBetZone*) defaultInstance {
   return defaultSCRedAndBlackPushBetZoneInstance;
 }
-- (instancetype) defaultInstance {
+- (SCRedAndBlackPushBetZone*) defaultInstance {
   return defaultSCRedAndBlackPushBetZoneInstance;
 }
 - (BOOL) isInitialized {
@@ -6681,14 +6312,6 @@ static SCRedAndBlackPushBetZone* defaultSCRedAndBlackPushBetZoneInstance = nil;
   }
   [self.unknownFields writeDescriptionTo:output withIndent:indent];
 }
-- (void) storeInDictionary:(NSMutableDictionary *)dictionary {
-  if (self.hasStBetZone) {
-   NSMutableDictionary *messageDictionary = [NSMutableDictionary dictionary]; 
-   [self.stBetZone storeInDictionary:messageDictionary];
-   [dictionary setObject:[NSDictionary dictionaryWithDictionary:messageDictionary] forKey:@"stBetZone"];
-  }
-  [self.unknownFields storeInDictionary:dictionary];
-}
 - (BOOL) isEqual:(id)other {
   if (other == self) {
     return YES;
@@ -6713,26 +6336,26 @@ static SCRedAndBlackPushBetZone* defaultSCRedAndBlackPushBetZoneInstance = nil;
 @end
 
 @interface SCRedAndBlackPushBetZoneBuilder()
-@property (strong) SCRedAndBlackPushBetZone* resultScredAndBlackPushBetZone;
+@property (strong) SCRedAndBlackPushBetZone* result;
 @end
 
 @implementation SCRedAndBlackPushBetZoneBuilder
-@synthesize resultScredAndBlackPushBetZone;
-- (instancetype) init {
+@synthesize result;
+- (id) init {
   if ((self = [super init])) {
-    self.resultScredAndBlackPushBetZone = [[SCRedAndBlackPushBetZone alloc] init];
+    self.result = [[SCRedAndBlackPushBetZone alloc] init];
   }
   return self;
 }
 - (PBGeneratedMessage*) internalGetResult {
-  return resultScredAndBlackPushBetZone;
+  return result;
 }
 - (SCRedAndBlackPushBetZoneBuilder*) clear {
-  self.resultScredAndBlackPushBetZone = [[SCRedAndBlackPushBetZone alloc] init];
+  self.result = [[SCRedAndBlackPushBetZone alloc] init];
   return self;
 }
 - (SCRedAndBlackPushBetZoneBuilder*) clone {
-  return [SCRedAndBlackPushBetZone builderWithPrototype:resultScredAndBlackPushBetZone];
+  return [SCRedAndBlackPushBetZone builderWithPrototype:result];
 }
 - (SCRedAndBlackPushBetZone*) defaultInstance {
   return [SCRedAndBlackPushBetZone defaultInstance];
@@ -6742,8 +6365,8 @@ static SCRedAndBlackPushBetZone* defaultSCRedAndBlackPushBetZoneInstance = nil;
   return [self buildPartial];
 }
 - (SCRedAndBlackPushBetZone*) buildPartial {
-  SCRedAndBlackPushBetZone* returnMe = resultScredAndBlackPushBetZone;
-  self.resultScredAndBlackPushBetZone = nil;
+  SCRedAndBlackPushBetZone* returnMe = result;
+  self.result = nil;
   return returnMe;
 }
 - (SCRedAndBlackPushBetZoneBuilder*) mergeFrom:(SCRedAndBlackPushBetZone*) other {
@@ -6787,33 +6410,33 @@ static SCRedAndBlackPushBetZone* defaultSCRedAndBlackPushBetZoneInstance = nil;
   }
 }
 - (BOOL) hasStBetZone {
-  return resultScredAndBlackPushBetZone.hasStBetZone;
+  return result.hasStBetZone;
 }
 - (BetZone*) stBetZone {
-  return resultScredAndBlackPushBetZone.stBetZone;
+  return result.stBetZone;
 }
 - (SCRedAndBlackPushBetZoneBuilder*) setStBetZone:(BetZone*) value {
-  resultScredAndBlackPushBetZone.hasStBetZone = YES;
-  resultScredAndBlackPushBetZone.stBetZone = value;
+  result.hasStBetZone = YES;
+  result.stBetZone = value;
   return self;
 }
 - (SCRedAndBlackPushBetZoneBuilder*) setStBetZoneBuilder:(BetZoneBuilder*) builderForValue {
   return [self setStBetZone:[builderForValue build]];
 }
 - (SCRedAndBlackPushBetZoneBuilder*) mergeStBetZone:(BetZone*) value {
-  if (resultScredAndBlackPushBetZone.hasStBetZone &&
-      resultScredAndBlackPushBetZone.stBetZone != [BetZone defaultInstance]) {
-    resultScredAndBlackPushBetZone.stBetZone =
-      [[[BetZone builderWithPrototype:resultScredAndBlackPushBetZone.stBetZone] mergeFrom:value] buildPartial];
+  if (result.hasStBetZone &&
+      result.stBetZone != [BetZone defaultInstance]) {
+    result.stBetZone =
+      [[[BetZone builderWithPrototype:result.stBetZone] mergeFrom:value] buildPartial];
   } else {
-    resultScredAndBlackPushBetZone.stBetZone = value;
+    result.stBetZone = value;
   }
-  resultScredAndBlackPushBetZone.hasStBetZone = YES;
+  result.hasStBetZone = YES;
   return self;
 }
 - (SCRedAndBlackPushBetZoneBuilder*) clearStBetZone {
-  resultScredAndBlackPushBetZone.hasStBetZone = NO;
-  resultScredAndBlackPushBetZone.stBetZone = [BetZone defaultInstance];
+  result.hasStBetZone = NO;
+  result.stBetZone = [BetZone defaultInstance];
   return self;
 }
 @end
@@ -6831,39 +6454,39 @@ static SCRedAndBlackPushBetZone* defaultSCRedAndBlackPushBetZoneInstance = nil;
 - (BOOL) hasLExitUuid {
   return !!hasLExitUuid_;
 }
-- (void) setHasLExitUuid:(BOOL) _value_ {
-  hasLExitUuid_ = !!_value_;
+- (void) setHasLExitUuid:(BOOL) value_ {
+  hasLExitUuid_ = !!value_;
 }
 @synthesize lExitUuid;
 - (BOOL) hasLNewUuid {
   return !!hasLNewUuid_;
 }
-- (void) setHasLNewUuid:(BOOL) _value_ {
-  hasLNewUuid_ = !!_value_;
+- (void) setHasLNewUuid:(BOOL) value_ {
+  hasLNewUuid_ = !!value_;
 }
 @synthesize lNewUuid;
 - (BOOL) hasLCurCoin {
   return !!hasLCurCoin_;
 }
-- (void) setHasLCurCoin:(BOOL) _value_ {
-  hasLCurCoin_ = !!_value_;
+- (void) setHasLCurCoin:(BOOL) value_ {
+  hasLCurCoin_ = !!value_;
 }
 @synthesize lCurCoin;
 - (BOOL) hasSUrl {
   return !!hasSUrl_;
 }
-- (void) setHasSUrl:(BOOL) _value_ {
-  hasSUrl_ = !!_value_;
+- (void) setHasSUrl:(BOOL) value_ {
+  hasSUrl_ = !!value_;
 }
 @synthesize sUrl;
 - (BOOL) hasIGender {
   return !!hasIGender_;
 }
-- (void) setHasIGender:(BOOL) _value_ {
-  hasIGender_ = !!_value_;
+- (void) setHasIGender:(BOOL) value_ {
+  hasIGender_ = !!value_;
 }
 @synthesize iGender;
-- (instancetype) init {
+- (id) init {
   if ((self = [super init])) {
     self.lExitUuid = 0L;
     self.lNewUuid = 0L;
@@ -6879,10 +6502,10 @@ static SCRedAndBlackPlayerLeave* defaultSCRedAndBlackPlayerLeaveInstance = nil;
     defaultSCRedAndBlackPlayerLeaveInstance = [[SCRedAndBlackPlayerLeave alloc] init];
   }
 }
-+ (instancetype) defaultInstance {
++ (SCRedAndBlackPlayerLeave*) defaultInstance {
   return defaultSCRedAndBlackPlayerLeaveInstance;
 }
-- (instancetype) defaultInstance {
+- (SCRedAndBlackPlayerLeave*) defaultInstance {
   return defaultSCRedAndBlackPlayerLeaveInstance;
 }
 - (BOOL) isInitialized {
@@ -6980,24 +6603,6 @@ static SCRedAndBlackPlayerLeave* defaultSCRedAndBlackPlayerLeaveInstance = nil;
   }
   [self.unknownFields writeDescriptionTo:output withIndent:indent];
 }
-- (void) storeInDictionary:(NSMutableDictionary *)dictionary {
-  if (self.hasLExitUuid) {
-    [dictionary setObject: [NSNumber numberWithLongLong:self.lExitUuid] forKey: @"lExitUuid"];
-  }
-  if (self.hasLNewUuid) {
-    [dictionary setObject: [NSNumber numberWithLongLong:self.lNewUuid] forKey: @"lNewUuid"];
-  }
-  if (self.hasLCurCoin) {
-    [dictionary setObject: [NSNumber numberWithLongLong:self.lCurCoin] forKey: @"lCurCoin"];
-  }
-  if (self.hasSUrl) {
-    [dictionary setObject: self.sUrl forKey: @"sUrl"];
-  }
-  if (self.hasIGender) {
-    [dictionary setObject: [NSNumber numberWithInteger:self.iGender] forKey: @"iGender"];
-  }
-  [self.unknownFields storeInDictionary:dictionary];
-}
 - (BOOL) isEqual:(id)other {
   if (other == self) {
     return YES;
@@ -7042,26 +6647,26 @@ static SCRedAndBlackPlayerLeave* defaultSCRedAndBlackPlayerLeaveInstance = nil;
 @end
 
 @interface SCRedAndBlackPlayerLeaveBuilder()
-@property (strong) SCRedAndBlackPlayerLeave* resultScredAndBlackPlayerLeave;
+@property (strong) SCRedAndBlackPlayerLeave* result;
 @end
 
 @implementation SCRedAndBlackPlayerLeaveBuilder
-@synthesize resultScredAndBlackPlayerLeave;
-- (instancetype) init {
+@synthesize result;
+- (id) init {
   if ((self = [super init])) {
-    self.resultScredAndBlackPlayerLeave = [[SCRedAndBlackPlayerLeave alloc] init];
+    self.result = [[SCRedAndBlackPlayerLeave alloc] init];
   }
   return self;
 }
 - (PBGeneratedMessage*) internalGetResult {
-  return resultScredAndBlackPlayerLeave;
+  return result;
 }
 - (SCRedAndBlackPlayerLeaveBuilder*) clear {
-  self.resultScredAndBlackPlayerLeave = [[SCRedAndBlackPlayerLeave alloc] init];
+  self.result = [[SCRedAndBlackPlayerLeave alloc] init];
   return self;
 }
 - (SCRedAndBlackPlayerLeaveBuilder*) clone {
-  return [SCRedAndBlackPlayerLeave builderWithPrototype:resultScredAndBlackPlayerLeave];
+  return [SCRedAndBlackPlayerLeave builderWithPrototype:result];
 }
 - (SCRedAndBlackPlayerLeave*) defaultInstance {
   return [SCRedAndBlackPlayerLeave defaultInstance];
@@ -7071,8 +6676,8 @@ static SCRedAndBlackPlayerLeave* defaultSCRedAndBlackPlayerLeaveInstance = nil;
   return [self buildPartial];
 }
 - (SCRedAndBlackPlayerLeave*) buildPartial {
-  SCRedAndBlackPlayerLeave* returnMe = resultScredAndBlackPlayerLeave;
-  self.resultScredAndBlackPlayerLeave = nil;
+  SCRedAndBlackPlayerLeave* returnMe = result;
+  self.result = nil;
   return returnMe;
 }
 - (SCRedAndBlackPlayerLeaveBuilder*) mergeFrom:(SCRedAndBlackPlayerLeave*) other {
@@ -7139,83 +6744,83 @@ static SCRedAndBlackPlayerLeave* defaultSCRedAndBlackPlayerLeaveInstance = nil;
   }
 }
 - (BOOL) hasLExitUuid {
-  return resultScredAndBlackPlayerLeave.hasLExitUuid;
+  return result.hasLExitUuid;
 }
 - (SInt64) lExitUuid {
-  return resultScredAndBlackPlayerLeave.lExitUuid;
+  return result.lExitUuid;
 }
 - (SCRedAndBlackPlayerLeaveBuilder*) setLExitUuid:(SInt64) value {
-  resultScredAndBlackPlayerLeave.hasLExitUuid = YES;
-  resultScredAndBlackPlayerLeave.lExitUuid = value;
+  result.hasLExitUuid = YES;
+  result.lExitUuid = value;
   return self;
 }
 - (SCRedAndBlackPlayerLeaveBuilder*) clearLExitUuid {
-  resultScredAndBlackPlayerLeave.hasLExitUuid = NO;
-  resultScredAndBlackPlayerLeave.lExitUuid = 0L;
+  result.hasLExitUuid = NO;
+  result.lExitUuid = 0L;
   return self;
 }
 - (BOOL) hasLNewUuid {
-  return resultScredAndBlackPlayerLeave.hasLNewUuid;
+  return result.hasLNewUuid;
 }
 - (SInt64) lNewUuid {
-  return resultScredAndBlackPlayerLeave.lNewUuid;
+  return result.lNewUuid;
 }
 - (SCRedAndBlackPlayerLeaveBuilder*) setLNewUuid:(SInt64) value {
-  resultScredAndBlackPlayerLeave.hasLNewUuid = YES;
-  resultScredAndBlackPlayerLeave.lNewUuid = value;
+  result.hasLNewUuid = YES;
+  result.lNewUuid = value;
   return self;
 }
 - (SCRedAndBlackPlayerLeaveBuilder*) clearLNewUuid {
-  resultScredAndBlackPlayerLeave.hasLNewUuid = NO;
-  resultScredAndBlackPlayerLeave.lNewUuid = 0L;
+  result.hasLNewUuid = NO;
+  result.lNewUuid = 0L;
   return self;
 }
 - (BOOL) hasLCurCoin {
-  return resultScredAndBlackPlayerLeave.hasLCurCoin;
+  return result.hasLCurCoin;
 }
 - (SInt64) lCurCoin {
-  return resultScredAndBlackPlayerLeave.lCurCoin;
+  return result.lCurCoin;
 }
 - (SCRedAndBlackPlayerLeaveBuilder*) setLCurCoin:(SInt64) value {
-  resultScredAndBlackPlayerLeave.hasLCurCoin = YES;
-  resultScredAndBlackPlayerLeave.lCurCoin = value;
+  result.hasLCurCoin = YES;
+  result.lCurCoin = value;
   return self;
 }
 - (SCRedAndBlackPlayerLeaveBuilder*) clearLCurCoin {
-  resultScredAndBlackPlayerLeave.hasLCurCoin = NO;
-  resultScredAndBlackPlayerLeave.lCurCoin = 0L;
+  result.hasLCurCoin = NO;
+  result.lCurCoin = 0L;
   return self;
 }
 - (BOOL) hasSUrl {
-  return resultScredAndBlackPlayerLeave.hasSUrl;
+  return result.hasSUrl;
 }
 - (NSString*) sUrl {
-  return resultScredAndBlackPlayerLeave.sUrl;
+  return result.sUrl;
 }
 - (SCRedAndBlackPlayerLeaveBuilder*) setSUrl:(NSString*) value {
-  resultScredAndBlackPlayerLeave.hasSUrl = YES;
-  resultScredAndBlackPlayerLeave.sUrl = value;
+  result.hasSUrl = YES;
+  result.sUrl = value;
   return self;
 }
 - (SCRedAndBlackPlayerLeaveBuilder*) clearSUrl {
-  resultScredAndBlackPlayerLeave.hasSUrl = NO;
-  resultScredAndBlackPlayerLeave.sUrl = @"";
+  result.hasSUrl = NO;
+  result.sUrl = @"";
   return self;
 }
 - (BOOL) hasIGender {
-  return resultScredAndBlackPlayerLeave.hasIGender;
+  return result.hasIGender;
 }
 - (SInt32) iGender {
-  return resultScredAndBlackPlayerLeave.iGender;
+  return result.iGender;
 }
 - (SCRedAndBlackPlayerLeaveBuilder*) setIGender:(SInt32) value {
-  resultScredAndBlackPlayerLeave.hasIGender = YES;
-  resultScredAndBlackPlayerLeave.iGender = value;
+  result.hasIGender = YES;
+  result.iGender = value;
   return self;
 }
 - (SCRedAndBlackPlayerLeaveBuilder*) clearIGender {
-  resultScredAndBlackPlayerLeave.hasIGender = NO;
-  resultScredAndBlackPlayerLeave.iGender = 0;
+  result.hasIGender = NO;
+  result.iGender = 0;
   return self;
 }
 @end
@@ -7229,11 +6834,11 @@ static SCRedAndBlackPlayerLeave* defaultSCRedAndBlackPlayerLeaveInstance = nil;
 - (BOOL) hasIBreak {
   return !!hasIBreak_;
 }
-- (void) setHasIBreak:(BOOL) _value_ {
-  hasIBreak_ = !!_value_;
+- (void) setHasIBreak:(BOOL) value_ {
+  hasIBreak_ = !!value_;
 }
 @synthesize iBreak;
-- (instancetype) init {
+- (id) init {
   if ((self = [super init])) {
     self.iBreak = 0;
   }
@@ -7245,10 +6850,10 @@ static SCRedAndBlackLinkBroken* defaultSCRedAndBlackLinkBrokenInstance = nil;
     defaultSCRedAndBlackLinkBrokenInstance = [[SCRedAndBlackLinkBroken alloc] init];
   }
 }
-+ (instancetype) defaultInstance {
++ (SCRedAndBlackLinkBroken*) defaultInstance {
   return defaultSCRedAndBlackLinkBrokenInstance;
 }
-- (instancetype) defaultInstance {
+- (SCRedAndBlackLinkBroken*) defaultInstance {
   return defaultSCRedAndBlackLinkBrokenInstance;
 }
 - (BOOL) isInitialized {
@@ -7310,12 +6915,6 @@ static SCRedAndBlackLinkBroken* defaultSCRedAndBlackLinkBrokenInstance = nil;
   }
   [self.unknownFields writeDescriptionTo:output withIndent:indent];
 }
-- (void) storeInDictionary:(NSMutableDictionary *)dictionary {
-  if (self.hasIBreak) {
-    [dictionary setObject: [NSNumber numberWithInteger:self.iBreak] forKey: @"iBreak"];
-  }
-  [self.unknownFields storeInDictionary:dictionary];
-}
 - (BOOL) isEqual:(id)other {
   if (other == self) {
     return YES;
@@ -7340,26 +6939,26 @@ static SCRedAndBlackLinkBroken* defaultSCRedAndBlackLinkBrokenInstance = nil;
 @end
 
 @interface SCRedAndBlackLinkBrokenBuilder()
-@property (strong) SCRedAndBlackLinkBroken* resultScredAndBlackLinkBroken;
+@property (strong) SCRedAndBlackLinkBroken* result;
 @end
 
 @implementation SCRedAndBlackLinkBrokenBuilder
-@synthesize resultScredAndBlackLinkBroken;
-- (instancetype) init {
+@synthesize result;
+- (id) init {
   if ((self = [super init])) {
-    self.resultScredAndBlackLinkBroken = [[SCRedAndBlackLinkBroken alloc] init];
+    self.result = [[SCRedAndBlackLinkBroken alloc] init];
   }
   return self;
 }
 - (PBGeneratedMessage*) internalGetResult {
-  return resultScredAndBlackLinkBroken;
+  return result;
 }
 - (SCRedAndBlackLinkBrokenBuilder*) clear {
-  self.resultScredAndBlackLinkBroken = [[SCRedAndBlackLinkBroken alloc] init];
+  self.result = [[SCRedAndBlackLinkBroken alloc] init];
   return self;
 }
 - (SCRedAndBlackLinkBrokenBuilder*) clone {
-  return [SCRedAndBlackLinkBroken builderWithPrototype:resultScredAndBlackLinkBroken];
+  return [SCRedAndBlackLinkBroken builderWithPrototype:result];
 }
 - (SCRedAndBlackLinkBroken*) defaultInstance {
   return [SCRedAndBlackLinkBroken defaultInstance];
@@ -7369,8 +6968,8 @@ static SCRedAndBlackLinkBroken* defaultSCRedAndBlackLinkBrokenInstance = nil;
   return [self buildPartial];
 }
 - (SCRedAndBlackLinkBroken*) buildPartial {
-  SCRedAndBlackLinkBroken* returnMe = resultScredAndBlackLinkBroken;
-  self.resultScredAndBlackLinkBroken = nil;
+  SCRedAndBlackLinkBroken* returnMe = result;
+  self.result = nil;
   return returnMe;
 }
 - (SCRedAndBlackLinkBrokenBuilder*) mergeFrom:(SCRedAndBlackLinkBroken*) other {
@@ -7409,19 +7008,19 @@ static SCRedAndBlackLinkBroken* defaultSCRedAndBlackLinkBrokenInstance = nil;
   }
 }
 - (BOOL) hasIBreak {
-  return resultScredAndBlackLinkBroken.hasIBreak;
+  return result.hasIBreak;
 }
 - (SInt32) iBreak {
-  return resultScredAndBlackLinkBroken.iBreak;
+  return result.iBreak;
 }
 - (SCRedAndBlackLinkBrokenBuilder*) setIBreak:(SInt32) value {
-  resultScredAndBlackLinkBroken.hasIBreak = YES;
-  resultScredAndBlackLinkBroken.iBreak = value;
+  result.hasIBreak = YES;
+  result.iBreak = value;
   return self;
 }
 - (SCRedAndBlackLinkBrokenBuilder*) clearIBreak {
-  resultScredAndBlackLinkBroken.hasIBreak = NO;
-  resultScredAndBlackLinkBroken.iBreak = 0;
+  result.hasIBreak = NO;
+  result.iBreak = 0;
   return self;
 }
 @end

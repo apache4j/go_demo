@@ -38,33 +38,6 @@ BOOL CARIBBEAN_PATTERNS_TYPEIsValidValue(CARIBBEAN_PATTERNS_TYPE value) {
       return NO;
   }
 }
-NSString *NSStringFromCARIBBEAN_PATTERNS_TYPE(CARIBBEAN_PATTERNS_TYPE value) {
-  switch (value) {
-    case CARIBBEAN_PATTERNS_TYPEHighCard:
-      return @"CARIBBEAN_PATTERNS_TYPEHighCard";
-    case CARIBBEAN_PATTERNS_TYPEOnePair:
-      return @"CARIBBEAN_PATTERNS_TYPEOnePair";
-    case CARIBBEAN_PATTERNS_TYPETwoPair:
-      return @"CARIBBEAN_PATTERNS_TYPETwoPair";
-    case CARIBBEAN_PATTERNS_TYPEThreeOfAKind:
-      return @"CARIBBEAN_PATTERNS_TYPEThreeOfAKind";
-    case CARIBBEAN_PATTERNS_TYPEStraight:
-      return @"CARIBBEAN_PATTERNS_TYPEStraight";
-    case CARIBBEAN_PATTERNS_TYPEFlush:
-      return @"CARIBBEAN_PATTERNS_TYPEFlush";
-    case CARIBBEAN_PATTERNS_TYPEFullHouse:
-      return @"CARIBBEAN_PATTERNS_TYPEFullHouse";
-    case CARIBBEAN_PATTERNS_TYPEFourOfAKind:
-      return @"CARIBBEAN_PATTERNS_TYPEFourOfAKind";
-    case CARIBBEAN_PATTERNS_TYPEStraightFlush:
-      return @"CARIBBEAN_PATTERNS_TYPEStraightFlush";
-    case CARIBBEAN_PATTERNS_TYPERoyalFlush:
-      return @"CARIBBEAN_PATTERNS_TYPERoyalFlush";
-    default:
-      return nil;
-  }
-}
-
 BOOL CHECK_ACTIONIsValidValue(CHECK_ACTION value) {
   switch (value) {
     case CHECK_ACTIONActionFold:
@@ -74,17 +47,6 @@ BOOL CHECK_ACTIONIsValidValue(CHECK_ACTION value) {
       return NO;
   }
 }
-NSString *NSStringFromCHECK_ACTION(CHECK_ACTION value) {
-  switch (value) {
-    case CHECK_ACTIONActionFold:
-      return @"CHECK_ACTIONActionFold";
-    case CHECK_ACTIONActionRaise:
-      return @"CHECK_ACTIONActionRaise";
-    default:
-      return nil;
-  }
-}
-
 BOOL CARIBBEAN_CHECK_RESULTIsValidValue(CARIBBEAN_CHECK_RESULT value) {
   switch (value) {
     case CARIBBEAN_CHECK_RESULTResultLost:
@@ -95,19 +57,6 @@ BOOL CARIBBEAN_CHECK_RESULTIsValidValue(CARIBBEAN_CHECK_RESULT value) {
       return NO;
   }
 }
-NSString *NSStringFromCARIBBEAN_CHECK_RESULT(CARIBBEAN_CHECK_RESULT value) {
-  switch (value) {
-    case CARIBBEAN_CHECK_RESULTResultLost:
-      return @"CARIBBEAN_CHECK_RESULTResultLost";
-    case CARIBBEAN_CHECK_RESULTResultWin:
-      return @"CARIBBEAN_CHECK_RESULTResultWin";
-    case CARIBBEAN_CHECK_RESULTResultDraw:
-      return @"CARIBBEAN_CHECK_RESULTResultDraw";
-    default:
-      return nil;
-  }
-}
-
 @interface WinPlayerInfo ()
 @property (strong) NSString* sNickName;
 @property CARIBBEAN_PATTERNS_TYPE ePattern;
@@ -119,25 +68,25 @@ NSString *NSStringFromCARIBBEAN_CHECK_RESULT(CARIBBEAN_CHECK_RESULT value) {
 - (BOOL) hasSNickName {
   return !!hasSNickName_;
 }
-- (void) setHasSNickName:(BOOL) _value_ {
-  hasSNickName_ = !!_value_;
+- (void) setHasSNickName:(BOOL) value_ {
+  hasSNickName_ = !!value_;
 }
 @synthesize sNickName;
 - (BOOL) hasEPattern {
   return !!hasEPattern_;
 }
-- (void) setHasEPattern:(BOOL) _value_ {
-  hasEPattern_ = !!_value_;
+- (void) setHasEPattern:(BOOL) value_ {
+  hasEPattern_ = !!value_;
 }
 @synthesize ePattern;
 - (BOOL) hasLWinCoin {
   return !!hasLWinCoin_;
 }
-- (void) setHasLWinCoin:(BOOL) _value_ {
-  hasLWinCoin_ = !!_value_;
+- (void) setHasLWinCoin:(BOOL) value_ {
+  hasLWinCoin_ = !!value_;
 }
 @synthesize lWinCoin;
-- (instancetype) init {
+- (id) init {
   if ((self = [super init])) {
     self.sNickName = @"";
     self.ePattern = CARIBBEAN_PATTERNS_TYPEHighCard;
@@ -151,10 +100,10 @@ static WinPlayerInfo* defaultWinPlayerInfoInstance = nil;
     defaultWinPlayerInfoInstance = [[WinPlayerInfo alloc] init];
   }
 }
-+ (instancetype) defaultInstance {
++ (WinPlayerInfo*) defaultInstance {
   return defaultWinPlayerInfoInstance;
 }
-- (instancetype) defaultInstance {
+- (WinPlayerInfo*) defaultInstance {
   return defaultWinPlayerInfoInstance;
 }
 - (BOOL) isInitialized {
@@ -227,24 +176,12 @@ static WinPlayerInfo* defaultWinPlayerInfoInstance = nil;
     [output appendFormat:@"%@%@: %@\n", indent, @"sNickName", self.sNickName];
   }
   if (self.hasEPattern) {
-    [output appendFormat:@"%@%@: %@\n", indent, @"ePattern", NSStringFromCARIBBEAN_PATTERNS_TYPE(self.ePattern)];
+    [output appendFormat:@"%@%@: %d\n", indent, @"ePattern", self.ePattern];
   }
   if (self.hasLWinCoin) {
     [output appendFormat:@"%@%@: %@\n", indent, @"lWinCoin", [NSNumber numberWithLongLong:self.lWinCoin]];
   }
   [self.unknownFields writeDescriptionTo:output withIndent:indent];
-}
-- (void) storeInDictionary:(NSMutableDictionary *)dictionary {
-  if (self.hasSNickName) {
-    [dictionary setObject: self.sNickName forKey: @"sNickName"];
-  }
-  if (self.hasEPattern) {
-    [dictionary setObject: @(self.ePattern) forKey: @"ePattern"];
-  }
-  if (self.hasLWinCoin) {
-    [dictionary setObject: [NSNumber numberWithLongLong:self.lWinCoin] forKey: @"lWinCoin"];
-  }
-  [self.unknownFields storeInDictionary:dictionary];
 }
 - (BOOL) isEqual:(id)other {
   if (other == self) {
@@ -280,26 +217,26 @@ static WinPlayerInfo* defaultWinPlayerInfoInstance = nil;
 @end
 
 @interface WinPlayerInfoBuilder()
-@property (strong) WinPlayerInfo* resultWinPlayerInfo;
+@property (strong) WinPlayerInfo* result;
 @end
 
 @implementation WinPlayerInfoBuilder
-@synthesize resultWinPlayerInfo;
-- (instancetype) init {
+@synthesize result;
+- (id) init {
   if ((self = [super init])) {
-    self.resultWinPlayerInfo = [[WinPlayerInfo alloc] init];
+    self.result = [[WinPlayerInfo alloc] init];
   }
   return self;
 }
 - (PBGeneratedMessage*) internalGetResult {
-  return resultWinPlayerInfo;
+  return result;
 }
 - (WinPlayerInfoBuilder*) clear {
-  self.resultWinPlayerInfo = [[WinPlayerInfo alloc] init];
+  self.result = [[WinPlayerInfo alloc] init];
   return self;
 }
 - (WinPlayerInfoBuilder*) clone {
-  return [WinPlayerInfo builderWithPrototype:resultWinPlayerInfo];
+  return [WinPlayerInfo builderWithPrototype:result];
 }
 - (WinPlayerInfo*) defaultInstance {
   return [WinPlayerInfo defaultInstance];
@@ -309,8 +246,8 @@ static WinPlayerInfo* defaultWinPlayerInfoInstance = nil;
   return [self buildPartial];
 }
 - (WinPlayerInfo*) buildPartial {
-  WinPlayerInfo* returnMe = resultWinPlayerInfo;
-  self.resultWinPlayerInfo = nil;
+  WinPlayerInfo* returnMe = result;
+  self.result = nil;
   return returnMe;
 }
 - (WinPlayerInfoBuilder*) mergeFrom:(WinPlayerInfo*) other {
@@ -368,51 +305,51 @@ static WinPlayerInfo* defaultWinPlayerInfoInstance = nil;
   }
 }
 - (BOOL) hasSNickName {
-  return resultWinPlayerInfo.hasSNickName;
+  return result.hasSNickName;
 }
 - (NSString*) sNickName {
-  return resultWinPlayerInfo.sNickName;
+  return result.sNickName;
 }
 - (WinPlayerInfoBuilder*) setSNickName:(NSString*) value {
-  resultWinPlayerInfo.hasSNickName = YES;
-  resultWinPlayerInfo.sNickName = value;
+  result.hasSNickName = YES;
+  result.sNickName = value;
   return self;
 }
 - (WinPlayerInfoBuilder*) clearSNickName {
-  resultWinPlayerInfo.hasSNickName = NO;
-  resultWinPlayerInfo.sNickName = @"";
+  result.hasSNickName = NO;
+  result.sNickName = @"";
   return self;
 }
 - (BOOL) hasEPattern {
-  return resultWinPlayerInfo.hasEPattern;
+  return result.hasEPattern;
 }
 - (CARIBBEAN_PATTERNS_TYPE) ePattern {
-  return resultWinPlayerInfo.ePattern;
+  return result.ePattern;
 }
 - (WinPlayerInfoBuilder*) setEPattern:(CARIBBEAN_PATTERNS_TYPE) value {
-  resultWinPlayerInfo.hasEPattern = YES;
-  resultWinPlayerInfo.ePattern = value;
+  result.hasEPattern = YES;
+  result.ePattern = value;
   return self;
 }
 - (WinPlayerInfoBuilder*) clearEPattern {
-  resultWinPlayerInfo.hasEPattern = NO;
-  resultWinPlayerInfo.ePattern = CARIBBEAN_PATTERNS_TYPEHighCard;
+  result.hasEPattern = NO;
+  result.ePattern = CARIBBEAN_PATTERNS_TYPEHighCard;
   return self;
 }
 - (BOOL) hasLWinCoin {
-  return resultWinPlayerInfo.hasLWinCoin;
+  return result.hasLWinCoin;
 }
 - (SInt64) lWinCoin {
-  return resultWinPlayerInfo.lWinCoin;
+  return result.lWinCoin;
 }
 - (WinPlayerInfoBuilder*) setLWinCoin:(SInt64) value {
-  resultWinPlayerInfo.hasLWinCoin = YES;
-  resultWinPlayerInfo.lWinCoin = value;
+  result.hasLWinCoin = YES;
+  result.lWinCoin = value;
   return self;
 }
 - (WinPlayerInfoBuilder*) clearLWinCoin {
-  resultWinPlayerInfo.hasLWinCoin = NO;
-  resultWinPlayerInfo.lWinCoin = 0L;
+  result.hasLWinCoin = NO;
+  result.lWinCoin = 0L;
   return self;
 }
 @end
@@ -426,11 +363,11 @@ static WinPlayerInfo* defaultWinPlayerInfoInstance = nil;
 - (BOOL) hasUuid {
   return !!hasUuid_;
 }
-- (void) setHasUuid:(BOOL) _value_ {
-  hasUuid_ = !!_value_;
+- (void) setHasUuid:(BOOL) value_ {
+  hasUuid_ = !!value_;
 }
 @synthesize uuid;
-- (instancetype) init {
+- (id) init {
   if ((self = [super init])) {
     self.uuid = 0L;
   }
@@ -442,10 +379,10 @@ static CSCaribbeanStudIni* defaultCSCaribbeanStudIniInstance = nil;
     defaultCSCaribbeanStudIniInstance = [[CSCaribbeanStudIni alloc] init];
   }
 }
-+ (instancetype) defaultInstance {
++ (CSCaribbeanStudIni*) defaultInstance {
   return defaultCSCaribbeanStudIniInstance;
 }
-- (instancetype) defaultInstance {
+- (CSCaribbeanStudIni*) defaultInstance {
   return defaultCSCaribbeanStudIniInstance;
 }
 - (BOOL) isInitialized {
@@ -510,12 +447,6 @@ static CSCaribbeanStudIni* defaultCSCaribbeanStudIniInstance = nil;
   }
   [self.unknownFields writeDescriptionTo:output withIndent:indent];
 }
-- (void) storeInDictionary:(NSMutableDictionary *)dictionary {
-  if (self.hasUuid) {
-    [dictionary setObject: [NSNumber numberWithLongLong:self.uuid] forKey: @"uuid"];
-  }
-  [self.unknownFields storeInDictionary:dictionary];
-}
 - (BOOL) isEqual:(id)other {
   if (other == self) {
     return YES;
@@ -540,26 +471,26 @@ static CSCaribbeanStudIni* defaultCSCaribbeanStudIniInstance = nil;
 @end
 
 @interface CSCaribbeanStudIniBuilder()
-@property (strong) CSCaribbeanStudIni* resultCscaribbeanStudIni;
+@property (strong) CSCaribbeanStudIni* result;
 @end
 
 @implementation CSCaribbeanStudIniBuilder
-@synthesize resultCscaribbeanStudIni;
-- (instancetype) init {
+@synthesize result;
+- (id) init {
   if ((self = [super init])) {
-    self.resultCscaribbeanStudIni = [[CSCaribbeanStudIni alloc] init];
+    self.result = [[CSCaribbeanStudIni alloc] init];
   }
   return self;
 }
 - (PBGeneratedMessage*) internalGetResult {
-  return resultCscaribbeanStudIni;
+  return result;
 }
 - (CSCaribbeanStudIniBuilder*) clear {
-  self.resultCscaribbeanStudIni = [[CSCaribbeanStudIni alloc] init];
+  self.result = [[CSCaribbeanStudIni alloc] init];
   return self;
 }
 - (CSCaribbeanStudIniBuilder*) clone {
-  return [CSCaribbeanStudIni builderWithPrototype:resultCscaribbeanStudIni];
+  return [CSCaribbeanStudIni builderWithPrototype:result];
 }
 - (CSCaribbeanStudIni*) defaultInstance {
   return [CSCaribbeanStudIni defaultInstance];
@@ -569,8 +500,8 @@ static CSCaribbeanStudIni* defaultCSCaribbeanStudIniInstance = nil;
   return [self buildPartial];
 }
 - (CSCaribbeanStudIni*) buildPartial {
-  CSCaribbeanStudIni* returnMe = resultCscaribbeanStudIni;
-  self.resultCscaribbeanStudIni = nil;
+  CSCaribbeanStudIni* returnMe = result;
+  self.result = nil;
   return returnMe;
 }
 - (CSCaribbeanStudIniBuilder*) mergeFrom:(CSCaribbeanStudIni*) other {
@@ -609,19 +540,19 @@ static CSCaribbeanStudIni* defaultCSCaribbeanStudIniInstance = nil;
   }
 }
 - (BOOL) hasUuid {
-  return resultCscaribbeanStudIni.hasUuid;
+  return result.hasUuid;
 }
 - (SInt64) uuid {
-  return resultCscaribbeanStudIni.uuid;
+  return result.uuid;
 }
 - (CSCaribbeanStudIniBuilder*) setUuid:(SInt64) value {
-  resultCscaribbeanStudIni.hasUuid = YES;
-  resultCscaribbeanStudIni.uuid = value;
+  result.hasUuid = YES;
+  result.uuid = value;
   return self;
 }
 - (CSCaribbeanStudIniBuilder*) clearUuid {
-  resultCscaribbeanStudIni.hasUuid = NO;
-  resultCscaribbeanStudIni.uuid = 0L;
+  result.hasUuid = NO;
+  result.uuid = 0L;
   return self;
 }
 @end
@@ -639,39 +570,39 @@ static CSCaribbeanStudIni* defaultCSCaribbeanStudIniInstance = nil;
 - (BOOL) hasEErrorCode {
   return !!hasEErrorCode_;
 }
-- (void) setHasEErrorCode:(BOOL) _value_ {
-  hasEErrorCode_ = !!_value_;
+- (void) setHasEErrorCode:(BOOL) value_ {
+  hasEErrorCode_ = !!value_;
 }
 @synthesize eErrorCode;
 - (BOOL) hasLPool {
   return !!hasLPool_;
 }
-- (void) setHasLPool:(BOOL) _value_ {
-  hasLPool_ = !!_value_;
+- (void) setHasLPool:(BOOL) value_ {
+  hasLPool_ = !!value_;
 }
 @synthesize lPool;
 - (BOOL) hasLCurCoin {
   return !!hasLCurCoin_;
 }
-- (void) setHasLCurCoin:(BOOL) _value_ {
-  hasLCurCoin_ = !!_value_;
+- (void) setHasLCurCoin:(BOOL) value_ {
+  hasLCurCoin_ = !!value_;
 }
 @synthesize lCurCoin;
 - (BOOL) hasLPond {
   return !!hasLPond_;
 }
-- (void) setHasLPond:(BOOL) _value_ {
-  hasLPond_ = !!_value_;
+- (void) setHasLPond:(BOOL) value_ {
+  hasLPond_ = !!value_;
 }
 @synthesize lPond;
 - (BOOL) hasLMinBet {
   return !!hasLMinBet_;
 }
-- (void) setHasLMinBet:(BOOL) _value_ {
-  hasLMinBet_ = !!_value_;
+- (void) setHasLMinBet:(BOOL) value_ {
+  hasLMinBet_ = !!value_;
 }
 @synthesize lMinBet;
-- (instancetype) init {
+- (id) init {
   if ((self = [super init])) {
     self.eErrorCode = ERROR_CODE_TYPEErrorCodeTypeSuccess;
     self.lPool = 0L;
@@ -687,10 +618,10 @@ static SCCaribbeanStudIniRsp* defaultSCCaribbeanStudIniRspInstance = nil;
     defaultSCCaribbeanStudIniRspInstance = [[SCCaribbeanStudIniRsp alloc] init];
   }
 }
-+ (instancetype) defaultInstance {
++ (SCCaribbeanStudIniRsp*) defaultInstance {
   return defaultSCCaribbeanStudIniRspInstance;
 }
-- (instancetype) defaultInstance {
+- (SCCaribbeanStudIniRsp*) defaultInstance {
   return defaultSCCaribbeanStudIniRspInstance;
 }
 - (BOOL) isInitialized {
@@ -775,7 +706,7 @@ static SCCaribbeanStudIniRsp* defaultSCCaribbeanStudIniRspInstance = nil;
 }
 - (void) writeDescriptionTo:(NSMutableString*) output withIndent:(NSString*) indent {
   if (self.hasEErrorCode) {
-    [output appendFormat:@"%@%@: %@\n", indent, @"eErrorCode", NSStringFromERROR_CODE_TYPE(self.eErrorCode)];
+    [output appendFormat:@"%@%@: %d\n", indent, @"eErrorCode", self.eErrorCode];
   }
   if (self.hasLPool) {
     [output appendFormat:@"%@%@: %@\n", indent, @"lPool", [NSNumber numberWithLongLong:self.lPool]];
@@ -790,24 +721,6 @@ static SCCaribbeanStudIniRsp* defaultSCCaribbeanStudIniRspInstance = nil;
     [output appendFormat:@"%@%@: %@\n", indent, @"lMinBet", [NSNumber numberWithLongLong:self.lMinBet]];
   }
   [self.unknownFields writeDescriptionTo:output withIndent:indent];
-}
-- (void) storeInDictionary:(NSMutableDictionary *)dictionary {
-  if (self.hasEErrorCode) {
-    [dictionary setObject: @(self.eErrorCode) forKey: @"eErrorCode"];
-  }
-  if (self.hasLPool) {
-    [dictionary setObject: [NSNumber numberWithLongLong:self.lPool] forKey: @"lPool"];
-  }
-  if (self.hasLCurCoin) {
-    [dictionary setObject: [NSNumber numberWithLongLong:self.lCurCoin] forKey: @"lCurCoin"];
-  }
-  if (self.hasLPond) {
-    [dictionary setObject: [NSNumber numberWithLongLong:self.lPond] forKey: @"lPond"];
-  }
-  if (self.hasLMinBet) {
-    [dictionary setObject: [NSNumber numberWithLongLong:self.lMinBet] forKey: @"lMinBet"];
-  }
-  [self.unknownFields storeInDictionary:dictionary];
 }
 - (BOOL) isEqual:(id)other {
   if (other == self) {
@@ -853,26 +766,26 @@ static SCCaribbeanStudIniRsp* defaultSCCaribbeanStudIniRspInstance = nil;
 @end
 
 @interface SCCaribbeanStudIniRspBuilder()
-@property (strong) SCCaribbeanStudIniRsp* resultSccaribbeanStudIniRsp;
+@property (strong) SCCaribbeanStudIniRsp* result;
 @end
 
 @implementation SCCaribbeanStudIniRspBuilder
-@synthesize resultSccaribbeanStudIniRsp;
-- (instancetype) init {
+@synthesize result;
+- (id) init {
   if ((self = [super init])) {
-    self.resultSccaribbeanStudIniRsp = [[SCCaribbeanStudIniRsp alloc] init];
+    self.result = [[SCCaribbeanStudIniRsp alloc] init];
   }
   return self;
 }
 - (PBGeneratedMessage*) internalGetResult {
-  return resultSccaribbeanStudIniRsp;
+  return result;
 }
 - (SCCaribbeanStudIniRspBuilder*) clear {
-  self.resultSccaribbeanStudIniRsp = [[SCCaribbeanStudIniRsp alloc] init];
+  self.result = [[SCCaribbeanStudIniRsp alloc] init];
   return self;
 }
 - (SCCaribbeanStudIniRspBuilder*) clone {
-  return [SCCaribbeanStudIniRsp builderWithPrototype:resultSccaribbeanStudIniRsp];
+  return [SCCaribbeanStudIniRsp builderWithPrototype:result];
 }
 - (SCCaribbeanStudIniRsp*) defaultInstance {
   return [SCCaribbeanStudIniRsp defaultInstance];
@@ -882,8 +795,8 @@ static SCCaribbeanStudIniRsp* defaultSCCaribbeanStudIniRspInstance = nil;
   return [self buildPartial];
 }
 - (SCCaribbeanStudIniRsp*) buildPartial {
-  SCCaribbeanStudIniRsp* returnMe = resultSccaribbeanStudIniRsp;
-  self.resultSccaribbeanStudIniRsp = nil;
+  SCCaribbeanStudIniRsp* returnMe = result;
+  self.result = nil;
   return returnMe;
 }
 - (SCCaribbeanStudIniRspBuilder*) mergeFrom:(SCCaribbeanStudIniRsp*) other {
@@ -955,83 +868,83 @@ static SCCaribbeanStudIniRsp* defaultSCCaribbeanStudIniRspInstance = nil;
   }
 }
 - (BOOL) hasEErrorCode {
-  return resultSccaribbeanStudIniRsp.hasEErrorCode;
+  return result.hasEErrorCode;
 }
 - (ERROR_CODE_TYPE) eErrorCode {
-  return resultSccaribbeanStudIniRsp.eErrorCode;
+  return result.eErrorCode;
 }
 - (SCCaribbeanStudIniRspBuilder*) setEErrorCode:(ERROR_CODE_TYPE) value {
-  resultSccaribbeanStudIniRsp.hasEErrorCode = YES;
-  resultSccaribbeanStudIniRsp.eErrorCode = value;
+  result.hasEErrorCode = YES;
+  result.eErrorCode = value;
   return self;
 }
 - (SCCaribbeanStudIniRspBuilder*) clearEErrorCode {
-  resultSccaribbeanStudIniRsp.hasEErrorCode = NO;
-  resultSccaribbeanStudIniRsp.eErrorCode = ERROR_CODE_TYPEErrorCodeTypeSuccess;
+  result.hasEErrorCode = NO;
+  result.eErrorCode = ERROR_CODE_TYPEErrorCodeTypeSuccess;
   return self;
 }
 - (BOOL) hasLPool {
-  return resultSccaribbeanStudIniRsp.hasLPool;
+  return result.hasLPool;
 }
 - (SInt64) lPool {
-  return resultSccaribbeanStudIniRsp.lPool;
+  return result.lPool;
 }
 - (SCCaribbeanStudIniRspBuilder*) setLPool:(SInt64) value {
-  resultSccaribbeanStudIniRsp.hasLPool = YES;
-  resultSccaribbeanStudIniRsp.lPool = value;
+  result.hasLPool = YES;
+  result.lPool = value;
   return self;
 }
 - (SCCaribbeanStudIniRspBuilder*) clearLPool {
-  resultSccaribbeanStudIniRsp.hasLPool = NO;
-  resultSccaribbeanStudIniRsp.lPool = 0L;
+  result.hasLPool = NO;
+  result.lPool = 0L;
   return self;
 }
 - (BOOL) hasLCurCoin {
-  return resultSccaribbeanStudIniRsp.hasLCurCoin;
+  return result.hasLCurCoin;
 }
 - (SInt64) lCurCoin {
-  return resultSccaribbeanStudIniRsp.lCurCoin;
+  return result.lCurCoin;
 }
 - (SCCaribbeanStudIniRspBuilder*) setLCurCoin:(SInt64) value {
-  resultSccaribbeanStudIniRsp.hasLCurCoin = YES;
-  resultSccaribbeanStudIniRsp.lCurCoin = value;
+  result.hasLCurCoin = YES;
+  result.lCurCoin = value;
   return self;
 }
 - (SCCaribbeanStudIniRspBuilder*) clearLCurCoin {
-  resultSccaribbeanStudIniRsp.hasLCurCoin = NO;
-  resultSccaribbeanStudIniRsp.lCurCoin = 0L;
+  result.hasLCurCoin = NO;
+  result.lCurCoin = 0L;
   return self;
 }
 - (BOOL) hasLPond {
-  return resultSccaribbeanStudIniRsp.hasLPond;
+  return result.hasLPond;
 }
 - (SInt64) lPond {
-  return resultSccaribbeanStudIniRsp.lPond;
+  return result.lPond;
 }
 - (SCCaribbeanStudIniRspBuilder*) setLPond:(SInt64) value {
-  resultSccaribbeanStudIniRsp.hasLPond = YES;
-  resultSccaribbeanStudIniRsp.lPond = value;
+  result.hasLPond = YES;
+  result.lPond = value;
   return self;
 }
 - (SCCaribbeanStudIniRspBuilder*) clearLPond {
-  resultSccaribbeanStudIniRsp.hasLPond = NO;
-  resultSccaribbeanStudIniRsp.lPond = 0L;
+  result.hasLPond = NO;
+  result.lPond = 0L;
   return self;
 }
 - (BOOL) hasLMinBet {
-  return resultSccaribbeanStudIniRsp.hasLMinBet;
+  return result.hasLMinBet;
 }
 - (SInt64) lMinBet {
-  return resultSccaribbeanStudIniRsp.lMinBet;
+  return result.lMinBet;
 }
 - (SCCaribbeanStudIniRspBuilder*) setLMinBet:(SInt64) value {
-  resultSccaribbeanStudIniRsp.hasLMinBet = YES;
-  resultSccaribbeanStudIniRsp.lMinBet = value;
+  result.hasLMinBet = YES;
+  result.lMinBet = value;
   return self;
 }
 - (SCCaribbeanStudIniRspBuilder*) clearLMinBet {
-  resultSccaribbeanStudIniRsp.hasLMinBet = NO;
-  resultSccaribbeanStudIniRsp.lMinBet = 0L;
+  result.hasLMinBet = NO;
+  result.lMinBet = 0L;
   return self;
 }
 @end
@@ -1047,25 +960,25 @@ static SCCaribbeanStudIniRsp* defaultSCCaribbeanStudIniRspInstance = nil;
 - (BOOL) hasUuid {
   return !!hasUuid_;
 }
-- (void) setHasUuid:(BOOL) _value_ {
-  hasUuid_ = !!_value_;
+- (void) setHasUuid:(BOOL) value_ {
+  hasUuid_ = !!value_;
 }
 @synthesize uuid;
 - (BOOL) hasLChip {
   return !!hasLChip_;
 }
-- (void) setHasLChip:(BOOL) _value_ {
-  hasLChip_ = !!_value_;
+- (void) setHasLChip:(BOOL) value_ {
+  hasLChip_ = !!value_;
 }
 @synthesize lChip;
 - (BOOL) hasIBet {
   return !!hasIBet_;
 }
-- (void) setHasIBet:(BOOL) _value_ {
-  hasIBet_ = !!_value_;
+- (void) setHasIBet:(BOOL) value_ {
+  hasIBet_ = !!value_;
 }
 @synthesize iBet;
-- (instancetype) init {
+- (id) init {
   if ((self = [super init])) {
     self.uuid = 0L;
     self.lChip = 0L;
@@ -1079,10 +992,10 @@ static CSCaribbeanStudStart* defaultCSCaribbeanStudStartInstance = nil;
     defaultCSCaribbeanStudStartInstance = [[CSCaribbeanStudStart alloc] init];
   }
 }
-+ (instancetype) defaultInstance {
++ (CSCaribbeanStudStart*) defaultInstance {
   return defaultCSCaribbeanStudStartInstance;
 }
-- (instancetype) defaultInstance {
+- (CSCaribbeanStudStart*) defaultInstance {
   return defaultCSCaribbeanStudStartInstance;
 }
 - (BOOL) isInitialized {
@@ -1171,18 +1084,6 @@ static CSCaribbeanStudStart* defaultCSCaribbeanStudStartInstance = nil;
   }
   [self.unknownFields writeDescriptionTo:output withIndent:indent];
 }
-- (void) storeInDictionary:(NSMutableDictionary *)dictionary {
-  if (self.hasUuid) {
-    [dictionary setObject: [NSNumber numberWithLongLong:self.uuid] forKey: @"uuid"];
-  }
-  if (self.hasLChip) {
-    [dictionary setObject: [NSNumber numberWithLongLong:self.lChip] forKey: @"lChip"];
-  }
-  if (self.hasIBet) {
-    [dictionary setObject: [NSNumber numberWithInteger:self.iBet] forKey: @"iBet"];
-  }
-  [self.unknownFields storeInDictionary:dictionary];
-}
 - (BOOL) isEqual:(id)other {
   if (other == self) {
     return YES;
@@ -1217,26 +1118,26 @@ static CSCaribbeanStudStart* defaultCSCaribbeanStudStartInstance = nil;
 @end
 
 @interface CSCaribbeanStudStartBuilder()
-@property (strong) CSCaribbeanStudStart* resultCscaribbeanStudStart;
+@property (strong) CSCaribbeanStudStart* result;
 @end
 
 @implementation CSCaribbeanStudStartBuilder
-@synthesize resultCscaribbeanStudStart;
-- (instancetype) init {
+@synthesize result;
+- (id) init {
   if ((self = [super init])) {
-    self.resultCscaribbeanStudStart = [[CSCaribbeanStudStart alloc] init];
+    self.result = [[CSCaribbeanStudStart alloc] init];
   }
   return self;
 }
 - (PBGeneratedMessage*) internalGetResult {
-  return resultCscaribbeanStudStart;
+  return result;
 }
 - (CSCaribbeanStudStartBuilder*) clear {
-  self.resultCscaribbeanStudStart = [[CSCaribbeanStudStart alloc] init];
+  self.result = [[CSCaribbeanStudStart alloc] init];
   return self;
 }
 - (CSCaribbeanStudStartBuilder*) clone {
-  return [CSCaribbeanStudStart builderWithPrototype:resultCscaribbeanStudStart];
+  return [CSCaribbeanStudStart builderWithPrototype:result];
 }
 - (CSCaribbeanStudStart*) defaultInstance {
   return [CSCaribbeanStudStart defaultInstance];
@@ -1246,8 +1147,8 @@ static CSCaribbeanStudStart* defaultCSCaribbeanStudStartInstance = nil;
   return [self buildPartial];
 }
 - (CSCaribbeanStudStart*) buildPartial {
-  CSCaribbeanStudStart* returnMe = resultCscaribbeanStudStart;
-  self.resultCscaribbeanStudStart = nil;
+  CSCaribbeanStudStart* returnMe = result;
+  self.result = nil;
   return returnMe;
 }
 - (CSCaribbeanStudStartBuilder*) mergeFrom:(CSCaribbeanStudStart*) other {
@@ -1300,51 +1201,51 @@ static CSCaribbeanStudStart* defaultCSCaribbeanStudStartInstance = nil;
   }
 }
 - (BOOL) hasUuid {
-  return resultCscaribbeanStudStart.hasUuid;
+  return result.hasUuid;
 }
 - (SInt64) uuid {
-  return resultCscaribbeanStudStart.uuid;
+  return result.uuid;
 }
 - (CSCaribbeanStudStartBuilder*) setUuid:(SInt64) value {
-  resultCscaribbeanStudStart.hasUuid = YES;
-  resultCscaribbeanStudStart.uuid = value;
+  result.hasUuid = YES;
+  result.uuid = value;
   return self;
 }
 - (CSCaribbeanStudStartBuilder*) clearUuid {
-  resultCscaribbeanStudStart.hasUuid = NO;
-  resultCscaribbeanStudStart.uuid = 0L;
+  result.hasUuid = NO;
+  result.uuid = 0L;
   return self;
 }
 - (BOOL) hasLChip {
-  return resultCscaribbeanStudStart.hasLChip;
+  return result.hasLChip;
 }
 - (SInt64) lChip {
-  return resultCscaribbeanStudStart.lChip;
+  return result.lChip;
 }
 - (CSCaribbeanStudStartBuilder*) setLChip:(SInt64) value {
-  resultCscaribbeanStudStart.hasLChip = YES;
-  resultCscaribbeanStudStart.lChip = value;
+  result.hasLChip = YES;
+  result.lChip = value;
   return self;
 }
 - (CSCaribbeanStudStartBuilder*) clearLChip {
-  resultCscaribbeanStudStart.hasLChip = NO;
-  resultCscaribbeanStudStart.lChip = 0L;
+  result.hasLChip = NO;
+  result.lChip = 0L;
   return self;
 }
 - (BOOL) hasIBet {
-  return resultCscaribbeanStudStart.hasIBet;
+  return result.hasIBet;
 }
 - (SInt32) iBet {
-  return resultCscaribbeanStudStart.iBet;
+  return result.iBet;
 }
 - (CSCaribbeanStudStartBuilder*) setIBet:(SInt32) value {
-  resultCscaribbeanStudStart.hasIBet = YES;
-  resultCscaribbeanStudStart.iBet = value;
+  result.hasIBet = YES;
+  result.iBet = value;
   return self;
 }
 - (CSCaribbeanStudStartBuilder*) clearIBet {
-  resultCscaribbeanStudStart.hasIBet = NO;
-  resultCscaribbeanStudStart.iBet = 0;
+  result.hasIBet = NO;
+  result.iBet = 0;
   return self;
 }
 @end
@@ -1365,8 +1266,8 @@ static CSCaribbeanStudStart* defaultCSCaribbeanStudStartInstance = nil;
 - (BOOL) hasEErrorCode {
   return !!hasEErrorCode_;
 }
-- (void) setHasEErrorCode:(BOOL) _value_ {
-  hasEErrorCode_ = !!_value_;
+- (void) setHasEErrorCode:(BOOL) value_ {
+  hasEErrorCode_ = !!value_;
 }
 @synthesize eErrorCode;
 @synthesize vPlayerCardsArray;
@@ -1374,46 +1275,46 @@ static CSCaribbeanStudStart* defaultCSCaribbeanStudStartInstance = nil;
 - (BOOL) hasEPlayerPattern {
   return !!hasEPlayerPattern_;
 }
-- (void) setHasEPlayerPattern:(BOOL) _value_ {
-  hasEPlayerPattern_ = !!_value_;
+- (void) setHasEPlayerPattern:(BOOL) value_ {
+  hasEPlayerPattern_ = !!value_;
 }
 @synthesize ePlayerPattern;
 - (BOOL) hasIDealerCard {
   return !!hasIDealerCard_;
 }
-- (void) setHasIDealerCard:(BOOL) _value_ {
-  hasIDealerCard_ = !!_value_;
+- (void) setHasIDealerCard:(BOOL) value_ {
+  hasIDealerCard_ = !!value_;
 }
 @synthesize iDealerCard;
 - (BOOL) hasLCurCoin {
   return !!hasLCurCoin_;
 }
-- (void) setHasLCurCoin:(BOOL) _value_ {
-  hasLCurCoin_ = !!_value_;
+- (void) setHasLCurCoin:(BOOL) value_ {
+  hasLCurCoin_ = !!value_;
 }
 @synthesize lCurCoin;
 - (BOOL) hasIWinPool {
   return !!hasIWinPool_;
 }
-- (void) setHasIWinPool:(BOOL) _value_ {
-  hasIWinPool_ = !!_value_;
+- (void) setHasIWinPool:(BOOL) value_ {
+  hasIWinPool_ = !!value_;
 }
 @synthesize iWinPool;
 - (BOOL) hasLWinCoin {
   return !!hasLWinCoin_;
 }
-- (void) setHasLWinCoin:(BOOL) _value_ {
-  hasLWinCoin_ = !!_value_;
+- (void) setHasLWinCoin:(BOOL) value_ {
+  hasLWinCoin_ = !!value_;
 }
 @synthesize lWinCoin;
 - (BOOL) hasLPool {
   return !!hasLPool_;
 }
-- (void) setHasLPool:(BOOL) _value_ {
-  hasLPool_ = !!_value_;
+- (void) setHasLPool:(BOOL) value_ {
+  hasLPool_ = !!value_;
 }
 @synthesize lPool;
-- (instancetype) init {
+- (id) init {
   if ((self = [super init])) {
     self.eErrorCode = ERROR_CODE_TYPEErrorCodeTypeSuccess;
     self.ePlayerPattern = CARIBBEAN_PATTERNS_TYPEHighCard;
@@ -1431,10 +1332,10 @@ static SCCaribbeanStudStartRsp* defaultSCCaribbeanStudStartRspInstance = nil;
     defaultSCCaribbeanStudStartRspInstance = [[SCCaribbeanStudStartRsp alloc] init];
   }
 }
-+ (instancetype) defaultInstance {
++ (SCCaribbeanStudStartRsp*) defaultInstance {
   return defaultSCCaribbeanStudStartRspInstance;
 }
-- (instancetype) defaultInstance {
+- (SCCaribbeanStudStartRsp*) defaultInstance {
   return defaultSCCaribbeanStudStartRspInstance;
 }
 - (PBArray *)vPlayerCards {
@@ -1554,13 +1455,13 @@ static SCCaribbeanStudStartRsp* defaultSCCaribbeanStudStartRspInstance = nil;
 }
 - (void) writeDescriptionTo:(NSMutableString*) output withIndent:(NSString*) indent {
   if (self.hasEErrorCode) {
-    [output appendFormat:@"%@%@: %@\n", indent, @"eErrorCode", NSStringFromERROR_CODE_TYPE(self.eErrorCode)];
+    [output appendFormat:@"%@%@: %d\n", indent, @"eErrorCode", self.eErrorCode];
   }
   [self.vPlayerCardsArray enumerateObjectsUsingBlock:^(id obj, NSUInteger idx, BOOL *stop) {
     [output appendFormat:@"%@%@: %@\n", indent, @"vPlayerCards", obj];
   }];
   if (self.hasEPlayerPattern) {
-    [output appendFormat:@"%@%@: %@\n", indent, @"ePlayerPattern", NSStringFromCARIBBEAN_PATTERNS_TYPE(self.ePlayerPattern)];
+    [output appendFormat:@"%@%@: %d\n", indent, @"ePlayerPattern", self.ePlayerPattern];
   }
   if (self.hasIDealerCard) {
     [output appendFormat:@"%@%@: %@\n", indent, @"iDealerCard", [NSNumber numberWithInteger:self.iDealerCard]];
@@ -1578,36 +1479,6 @@ static SCCaribbeanStudStartRsp* defaultSCCaribbeanStudStartRspInstance = nil;
     [output appendFormat:@"%@%@: %@\n", indent, @"lPool", [NSNumber numberWithLongLong:self.lPool]];
   }
   [self.unknownFields writeDescriptionTo:output withIndent:indent];
-}
-- (void) storeInDictionary:(NSMutableDictionary *)dictionary {
-  if (self.hasEErrorCode) {
-    [dictionary setObject: @(self.eErrorCode) forKey: @"eErrorCode"];
-  }
-  NSMutableArray * vPlayerCardsArrayArray = [NSMutableArray new];
-  NSUInteger vPlayerCardsArrayCount=self.vPlayerCardsArray.count;
-  for(int i=0;i<vPlayerCardsArrayCount;i++){
-    [vPlayerCardsArrayArray addObject: @([self.vPlayerCardsArray int32AtIndex:i])];
-  }
-  [dictionary setObject: vPlayerCardsArrayArray forKey: @"vPlayerCards"];
-  if (self.hasEPlayerPattern) {
-    [dictionary setObject: @(self.ePlayerPattern) forKey: @"ePlayerPattern"];
-  }
-  if (self.hasIDealerCard) {
-    [dictionary setObject: [NSNumber numberWithInteger:self.iDealerCard] forKey: @"iDealerCard"];
-  }
-  if (self.hasLCurCoin) {
-    [dictionary setObject: [NSNumber numberWithLongLong:self.lCurCoin] forKey: @"lCurCoin"];
-  }
-  if (self.hasIWinPool) {
-    [dictionary setObject: [NSNumber numberWithInteger:self.iWinPool] forKey: @"iWinPool"];
-  }
-  if (self.hasLWinCoin) {
-    [dictionary setObject: [NSNumber numberWithLongLong:self.lWinCoin] forKey: @"lWinCoin"];
-  }
-  if (self.hasLPool) {
-    [dictionary setObject: [NSNumber numberWithLongLong:self.lPool] forKey: @"lPool"];
-  }
-  [self.unknownFields storeInDictionary:dictionary];
 }
 - (BOOL) isEqual:(id)other {
   if (other == self) {
@@ -1640,7 +1511,7 @@ static SCCaribbeanStudStartRsp* defaultSCCaribbeanStudStartRspInstance = nil;
   if (self.hasEErrorCode) {
     hashCode = hashCode * 31 + self.eErrorCode;
   }
-  [self.vPlayerCardsArray enumerateObjectsUsingBlock:^(NSNumber *obj, NSUInteger idx, BOOL *stop) {
+  [self.vPlayerCardsArray enumerateObjectsUsingBlock:^(id obj, NSUInteger idx, BOOL *stop) {
     hashCode = hashCode * 31 + [obj longValue];
   }];
   if (self.hasEPlayerPattern) {
@@ -1667,26 +1538,26 @@ static SCCaribbeanStudStartRsp* defaultSCCaribbeanStudStartRspInstance = nil;
 @end
 
 @interface SCCaribbeanStudStartRspBuilder()
-@property (strong) SCCaribbeanStudStartRsp* resultSccaribbeanStudStartRsp;
+@property (strong) SCCaribbeanStudStartRsp* result;
 @end
 
 @implementation SCCaribbeanStudStartRspBuilder
-@synthesize resultSccaribbeanStudStartRsp;
-- (instancetype) init {
+@synthesize result;
+- (id) init {
   if ((self = [super init])) {
-    self.resultSccaribbeanStudStartRsp = [[SCCaribbeanStudStartRsp alloc] init];
+    self.result = [[SCCaribbeanStudStartRsp alloc] init];
   }
   return self;
 }
 - (PBGeneratedMessage*) internalGetResult {
-  return resultSccaribbeanStudStartRsp;
+  return result;
 }
 - (SCCaribbeanStudStartRspBuilder*) clear {
-  self.resultSccaribbeanStudStartRsp = [[SCCaribbeanStudStartRsp alloc] init];
+  self.result = [[SCCaribbeanStudStartRsp alloc] init];
   return self;
 }
 - (SCCaribbeanStudStartRspBuilder*) clone {
-  return [SCCaribbeanStudStartRsp builderWithPrototype:resultSccaribbeanStudStartRsp];
+  return [SCCaribbeanStudStartRsp builderWithPrototype:result];
 }
 - (SCCaribbeanStudStartRsp*) defaultInstance {
   return [SCCaribbeanStudStartRsp defaultInstance];
@@ -1696,8 +1567,8 @@ static SCCaribbeanStudStartRsp* defaultSCCaribbeanStudStartRspInstance = nil;
   return [self buildPartial];
 }
 - (SCCaribbeanStudStartRsp*) buildPartial {
-  SCCaribbeanStudStartRsp* returnMe = resultSccaribbeanStudStartRsp;
-  self.resultSccaribbeanStudStartRsp = nil;
+  SCCaribbeanStudStartRsp* returnMe = result;
+  self.result = nil;
   return returnMe;
 }
 - (SCCaribbeanStudStartRspBuilder*) mergeFrom:(SCCaribbeanStudStartRsp*) other {
@@ -1708,10 +1579,10 @@ static SCCaribbeanStudStartRsp* defaultSCCaribbeanStudStartRspInstance = nil;
     [self setEErrorCode:other.eErrorCode];
   }
   if (other.vPlayerCardsArray.count > 0) {
-    if (resultSccaribbeanStudStartRsp.vPlayerCardsArray == nil) {
-      resultSccaribbeanStudStartRsp.vPlayerCardsArray = [other.vPlayerCardsArray copy];
+    if (result.vPlayerCardsArray == nil) {
+      result.vPlayerCardsArray = [other.vPlayerCardsArray copy];
     } else {
-      [resultSccaribbeanStudStartRsp.vPlayerCardsArray appendArray:other.vPlayerCardsArray];
+      [result.vPlayerCardsArray appendArray:other.vPlayerCardsArray];
     }
   }
   if (other.hasEPlayerPattern) {
@@ -1799,140 +1670,140 @@ static SCCaribbeanStudStartRsp* defaultSCCaribbeanStudStartRspInstance = nil;
   }
 }
 - (BOOL) hasEErrorCode {
-  return resultSccaribbeanStudStartRsp.hasEErrorCode;
+  return result.hasEErrorCode;
 }
 - (ERROR_CODE_TYPE) eErrorCode {
-  return resultSccaribbeanStudStartRsp.eErrorCode;
+  return result.eErrorCode;
 }
 - (SCCaribbeanStudStartRspBuilder*) setEErrorCode:(ERROR_CODE_TYPE) value {
-  resultSccaribbeanStudStartRsp.hasEErrorCode = YES;
-  resultSccaribbeanStudStartRsp.eErrorCode = value;
+  result.hasEErrorCode = YES;
+  result.eErrorCode = value;
   return self;
 }
 - (SCCaribbeanStudStartRspBuilder*) clearEErrorCode {
-  resultSccaribbeanStudStartRsp.hasEErrorCode = NO;
-  resultSccaribbeanStudStartRsp.eErrorCode = ERROR_CODE_TYPEErrorCodeTypeSuccess;
+  result.hasEErrorCode = NO;
+  result.eErrorCode = ERROR_CODE_TYPEErrorCodeTypeSuccess;
   return self;
 }
 - (PBAppendableArray *)vPlayerCards {
-  return resultSccaribbeanStudStartRsp.vPlayerCardsArray;
+  return result.vPlayerCardsArray;
 }
 - (SInt32)vPlayerCardsAtIndex:(NSUInteger)index {
-  return [resultSccaribbeanStudStartRsp vPlayerCardsAtIndex:index];
+  return [result vPlayerCardsAtIndex:index];
 }
 - (SCCaribbeanStudStartRspBuilder *)addVPlayerCards:(SInt32)value {
-  if (resultSccaribbeanStudStartRsp.vPlayerCardsArray == nil) {
-    resultSccaribbeanStudStartRsp.vPlayerCardsArray = [PBAppendableArray arrayWithValueType:PBArrayValueTypeInt32];
+  if (result.vPlayerCardsArray == nil) {
+    result.vPlayerCardsArray = [PBAppendableArray arrayWithValueType:PBArrayValueTypeInt32];
   }
-  [resultSccaribbeanStudStartRsp.vPlayerCardsArray addInt32:value];
+  [result.vPlayerCardsArray addInt32:value];
   return self;
 }
 - (SCCaribbeanStudStartRspBuilder *)setVPlayerCardsArray:(NSArray *)array {
-  resultSccaribbeanStudStartRsp.vPlayerCardsArray = [PBAppendableArray arrayWithArray:array valueType:PBArrayValueTypeInt32];
+  result.vPlayerCardsArray = [PBAppendableArray arrayWithArray:array valueType:PBArrayValueTypeInt32];
   return self;
 }
 - (SCCaribbeanStudStartRspBuilder *)setVPlayerCardsValues:(const SInt32 *)values count:(NSUInteger)count {
-  resultSccaribbeanStudStartRsp.vPlayerCardsArray = [PBAppendableArray arrayWithValues:values count:count valueType:PBArrayValueTypeInt32];
+  result.vPlayerCardsArray = [PBAppendableArray arrayWithValues:values count:count valueType:PBArrayValueTypeInt32];
   return self;
 }
 - (SCCaribbeanStudStartRspBuilder *)clearVPlayerCards {
-  resultSccaribbeanStudStartRsp.vPlayerCardsArray = nil;
+  result.vPlayerCardsArray = nil;
   return self;
 }
 - (BOOL) hasEPlayerPattern {
-  return resultSccaribbeanStudStartRsp.hasEPlayerPattern;
+  return result.hasEPlayerPattern;
 }
 - (CARIBBEAN_PATTERNS_TYPE) ePlayerPattern {
-  return resultSccaribbeanStudStartRsp.ePlayerPattern;
+  return result.ePlayerPattern;
 }
 - (SCCaribbeanStudStartRspBuilder*) setEPlayerPattern:(CARIBBEAN_PATTERNS_TYPE) value {
-  resultSccaribbeanStudStartRsp.hasEPlayerPattern = YES;
-  resultSccaribbeanStudStartRsp.ePlayerPattern = value;
+  result.hasEPlayerPattern = YES;
+  result.ePlayerPattern = value;
   return self;
 }
 - (SCCaribbeanStudStartRspBuilder*) clearEPlayerPattern {
-  resultSccaribbeanStudStartRsp.hasEPlayerPattern = NO;
-  resultSccaribbeanStudStartRsp.ePlayerPattern = CARIBBEAN_PATTERNS_TYPEHighCard;
+  result.hasEPlayerPattern = NO;
+  result.ePlayerPattern = CARIBBEAN_PATTERNS_TYPEHighCard;
   return self;
 }
 - (BOOL) hasIDealerCard {
-  return resultSccaribbeanStudStartRsp.hasIDealerCard;
+  return result.hasIDealerCard;
 }
 - (SInt32) iDealerCard {
-  return resultSccaribbeanStudStartRsp.iDealerCard;
+  return result.iDealerCard;
 }
 - (SCCaribbeanStudStartRspBuilder*) setIDealerCard:(SInt32) value {
-  resultSccaribbeanStudStartRsp.hasIDealerCard = YES;
-  resultSccaribbeanStudStartRsp.iDealerCard = value;
+  result.hasIDealerCard = YES;
+  result.iDealerCard = value;
   return self;
 }
 - (SCCaribbeanStudStartRspBuilder*) clearIDealerCard {
-  resultSccaribbeanStudStartRsp.hasIDealerCard = NO;
-  resultSccaribbeanStudStartRsp.iDealerCard = 0;
+  result.hasIDealerCard = NO;
+  result.iDealerCard = 0;
   return self;
 }
 - (BOOL) hasLCurCoin {
-  return resultSccaribbeanStudStartRsp.hasLCurCoin;
+  return result.hasLCurCoin;
 }
 - (SInt64) lCurCoin {
-  return resultSccaribbeanStudStartRsp.lCurCoin;
+  return result.lCurCoin;
 }
 - (SCCaribbeanStudStartRspBuilder*) setLCurCoin:(SInt64) value {
-  resultSccaribbeanStudStartRsp.hasLCurCoin = YES;
-  resultSccaribbeanStudStartRsp.lCurCoin = value;
+  result.hasLCurCoin = YES;
+  result.lCurCoin = value;
   return self;
 }
 - (SCCaribbeanStudStartRspBuilder*) clearLCurCoin {
-  resultSccaribbeanStudStartRsp.hasLCurCoin = NO;
-  resultSccaribbeanStudStartRsp.lCurCoin = 0L;
+  result.hasLCurCoin = NO;
+  result.lCurCoin = 0L;
   return self;
 }
 - (BOOL) hasIWinPool {
-  return resultSccaribbeanStudStartRsp.hasIWinPool;
+  return result.hasIWinPool;
 }
 - (SInt32) iWinPool {
-  return resultSccaribbeanStudStartRsp.iWinPool;
+  return result.iWinPool;
 }
 - (SCCaribbeanStudStartRspBuilder*) setIWinPool:(SInt32) value {
-  resultSccaribbeanStudStartRsp.hasIWinPool = YES;
-  resultSccaribbeanStudStartRsp.iWinPool = value;
+  result.hasIWinPool = YES;
+  result.iWinPool = value;
   return self;
 }
 - (SCCaribbeanStudStartRspBuilder*) clearIWinPool {
-  resultSccaribbeanStudStartRsp.hasIWinPool = NO;
-  resultSccaribbeanStudStartRsp.iWinPool = 0;
+  result.hasIWinPool = NO;
+  result.iWinPool = 0;
   return self;
 }
 - (BOOL) hasLWinCoin {
-  return resultSccaribbeanStudStartRsp.hasLWinCoin;
+  return result.hasLWinCoin;
 }
 - (SInt64) lWinCoin {
-  return resultSccaribbeanStudStartRsp.lWinCoin;
+  return result.lWinCoin;
 }
 - (SCCaribbeanStudStartRspBuilder*) setLWinCoin:(SInt64) value {
-  resultSccaribbeanStudStartRsp.hasLWinCoin = YES;
-  resultSccaribbeanStudStartRsp.lWinCoin = value;
+  result.hasLWinCoin = YES;
+  result.lWinCoin = value;
   return self;
 }
 - (SCCaribbeanStudStartRspBuilder*) clearLWinCoin {
-  resultSccaribbeanStudStartRsp.hasLWinCoin = NO;
-  resultSccaribbeanStudStartRsp.lWinCoin = 0L;
+  result.hasLWinCoin = NO;
+  result.lWinCoin = 0L;
   return self;
 }
 - (BOOL) hasLPool {
-  return resultSccaribbeanStudStartRsp.hasLPool;
+  return result.hasLPool;
 }
 - (SInt64) lPool {
-  return resultSccaribbeanStudStartRsp.lPool;
+  return result.lPool;
 }
 - (SCCaribbeanStudStartRspBuilder*) setLPool:(SInt64) value {
-  resultSccaribbeanStudStartRsp.hasLPool = YES;
-  resultSccaribbeanStudStartRsp.lPool = value;
+  result.hasLPool = YES;
+  result.lPool = value;
   return self;
 }
 - (SCCaribbeanStudStartRspBuilder*) clearLPool {
-  resultSccaribbeanStudStartRsp.hasLPool = NO;
-  resultSccaribbeanStudStartRsp.lPool = 0L;
+  result.hasLPool = NO;
+  result.lPool = 0L;
   return self;
 }
 @end
@@ -1947,18 +1818,18 @@ static SCCaribbeanStudStartRsp* defaultSCCaribbeanStudStartRspInstance = nil;
 - (BOOL) hasUuid {
   return !!hasUuid_;
 }
-- (void) setHasUuid:(BOOL) _value_ {
-  hasUuid_ = !!_value_;
+- (void) setHasUuid:(BOOL) value_ {
+  hasUuid_ = !!value_;
 }
 @synthesize uuid;
 - (BOOL) hasEAction {
   return !!hasEAction_;
 }
-- (void) setHasEAction:(BOOL) _value_ {
-  hasEAction_ = !!_value_;
+- (void) setHasEAction:(BOOL) value_ {
+  hasEAction_ = !!value_;
 }
 @synthesize eAction;
-- (instancetype) init {
+- (id) init {
   if ((self = [super init])) {
     self.uuid = 0L;
     self.eAction = CHECK_ACTIONActionFold;
@@ -1971,10 +1842,10 @@ static CSCaribbeanStudCheck* defaultCSCaribbeanStudCheckInstance = nil;
     defaultCSCaribbeanStudCheckInstance = [[CSCaribbeanStudCheck alloc] init];
   }
 }
-+ (instancetype) defaultInstance {
++ (CSCaribbeanStudCheck*) defaultInstance {
   return defaultCSCaribbeanStudCheckInstance;
 }
-- (instancetype) defaultInstance {
+- (CSCaribbeanStudCheck*) defaultInstance {
   return defaultCSCaribbeanStudCheckInstance;
 }
 - (BOOL) isInitialized {
@@ -2047,18 +1918,9 @@ static CSCaribbeanStudCheck* defaultCSCaribbeanStudCheckInstance = nil;
     [output appendFormat:@"%@%@: %@\n", indent, @"uuid", [NSNumber numberWithLongLong:self.uuid]];
   }
   if (self.hasEAction) {
-    [output appendFormat:@"%@%@: %@\n", indent, @"eAction", NSStringFromCHECK_ACTION(self.eAction)];
+    [output appendFormat:@"%@%@: %d\n", indent, @"eAction", self.eAction];
   }
   [self.unknownFields writeDescriptionTo:output withIndent:indent];
-}
-- (void) storeInDictionary:(NSMutableDictionary *)dictionary {
-  if (self.hasUuid) {
-    [dictionary setObject: [NSNumber numberWithLongLong:self.uuid] forKey: @"uuid"];
-  }
-  if (self.hasEAction) {
-    [dictionary setObject: @(self.eAction) forKey: @"eAction"];
-  }
-  [self.unknownFields storeInDictionary:dictionary];
 }
 - (BOOL) isEqual:(id)other {
   if (other == self) {
@@ -2089,26 +1951,26 @@ static CSCaribbeanStudCheck* defaultCSCaribbeanStudCheckInstance = nil;
 @end
 
 @interface CSCaribbeanStudCheckBuilder()
-@property (strong) CSCaribbeanStudCheck* resultCscaribbeanStudCheck;
+@property (strong) CSCaribbeanStudCheck* result;
 @end
 
 @implementation CSCaribbeanStudCheckBuilder
-@synthesize resultCscaribbeanStudCheck;
-- (instancetype) init {
+@synthesize result;
+- (id) init {
   if ((self = [super init])) {
-    self.resultCscaribbeanStudCheck = [[CSCaribbeanStudCheck alloc] init];
+    self.result = [[CSCaribbeanStudCheck alloc] init];
   }
   return self;
 }
 - (PBGeneratedMessage*) internalGetResult {
-  return resultCscaribbeanStudCheck;
+  return result;
 }
 - (CSCaribbeanStudCheckBuilder*) clear {
-  self.resultCscaribbeanStudCheck = [[CSCaribbeanStudCheck alloc] init];
+  self.result = [[CSCaribbeanStudCheck alloc] init];
   return self;
 }
 - (CSCaribbeanStudCheckBuilder*) clone {
-  return [CSCaribbeanStudCheck builderWithPrototype:resultCscaribbeanStudCheck];
+  return [CSCaribbeanStudCheck builderWithPrototype:result];
 }
 - (CSCaribbeanStudCheck*) defaultInstance {
   return [CSCaribbeanStudCheck defaultInstance];
@@ -2118,8 +1980,8 @@ static CSCaribbeanStudCheck* defaultCSCaribbeanStudCheckInstance = nil;
   return [self buildPartial];
 }
 - (CSCaribbeanStudCheck*) buildPartial {
-  CSCaribbeanStudCheck* returnMe = resultCscaribbeanStudCheck;
-  self.resultCscaribbeanStudCheck = nil;
+  CSCaribbeanStudCheck* returnMe = result;
+  self.result = nil;
   return returnMe;
 }
 - (CSCaribbeanStudCheckBuilder*) mergeFrom:(CSCaribbeanStudCheck*) other {
@@ -2170,35 +2032,35 @@ static CSCaribbeanStudCheck* defaultCSCaribbeanStudCheckInstance = nil;
   }
 }
 - (BOOL) hasUuid {
-  return resultCscaribbeanStudCheck.hasUuid;
+  return result.hasUuid;
 }
 - (SInt64) uuid {
-  return resultCscaribbeanStudCheck.uuid;
+  return result.uuid;
 }
 - (CSCaribbeanStudCheckBuilder*) setUuid:(SInt64) value {
-  resultCscaribbeanStudCheck.hasUuid = YES;
-  resultCscaribbeanStudCheck.uuid = value;
+  result.hasUuid = YES;
+  result.uuid = value;
   return self;
 }
 - (CSCaribbeanStudCheckBuilder*) clearUuid {
-  resultCscaribbeanStudCheck.hasUuid = NO;
-  resultCscaribbeanStudCheck.uuid = 0L;
+  result.hasUuid = NO;
+  result.uuid = 0L;
   return self;
 }
 - (BOOL) hasEAction {
-  return resultCscaribbeanStudCheck.hasEAction;
+  return result.hasEAction;
 }
 - (CHECK_ACTION) eAction {
-  return resultCscaribbeanStudCheck.eAction;
+  return result.eAction;
 }
 - (CSCaribbeanStudCheckBuilder*) setEAction:(CHECK_ACTION) value {
-  resultCscaribbeanStudCheck.hasEAction = YES;
-  resultCscaribbeanStudCheck.eAction = value;
+  result.hasEAction = YES;
+  result.eAction = value;
   return self;
 }
 - (CSCaribbeanStudCheckBuilder*) clearEAction {
-  resultCscaribbeanStudCheck.hasEAction = NO;
-  resultCscaribbeanStudCheck.eAction = CHECK_ACTIONActionFold;
+  result.hasEAction = NO;
+  result.eAction = CHECK_ACTIONActionFold;
   return self;
 }
 @end
@@ -2218,8 +2080,8 @@ static CSCaribbeanStudCheck* defaultCSCaribbeanStudCheckInstance = nil;
 - (BOOL) hasEErrorCode {
   return !!hasEErrorCode_;
 }
-- (void) setHasEErrorCode:(BOOL) _value_ {
-  hasEErrorCode_ = !!_value_;
+- (void) setHasEErrorCode:(BOOL) value_ {
+  hasEErrorCode_ = !!value_;
 }
 @synthesize eErrorCode;
 @synthesize vDealerCardsArray;
@@ -2227,39 +2089,39 @@ static CSCaribbeanStudCheck* defaultCSCaribbeanStudCheckInstance = nil;
 - (BOOL) hasEDealerPattern {
   return !!hasEDealerPattern_;
 }
-- (void) setHasEDealerPattern:(BOOL) _value_ {
-  hasEDealerPattern_ = !!_value_;
+- (void) setHasEDealerPattern:(BOOL) value_ {
+  hasEDealerPattern_ = !!value_;
 }
 @synthesize eDealerPattern;
 - (BOOL) hasIValid {
   return !!hasIValid_;
 }
-- (void) setHasIValid:(BOOL) _value_ {
-  hasIValid_ = !!_value_;
+- (void) setHasIValid:(BOOL) value_ {
+  hasIValid_ = !!value_;
 }
 @synthesize iValid;
 - (BOOL) hasEResult {
   return !!hasEResult_;
 }
-- (void) setHasEResult:(BOOL) _value_ {
-  hasEResult_ = !!_value_;
+- (void) setHasEResult:(BOOL) value_ {
+  hasEResult_ = !!value_;
 }
 @synthesize eResult;
 - (BOOL) hasLCurCoin {
   return !!hasLCurCoin_;
 }
-- (void) setHasLCurCoin:(BOOL) _value_ {
-  hasLCurCoin_ = !!_value_;
+- (void) setHasLCurCoin:(BOOL) value_ {
+  hasLCurCoin_ = !!value_;
 }
 @synthesize lCurCoin;
 - (BOOL) hasLPool {
   return !!hasLPool_;
 }
-- (void) setHasLPool:(BOOL) _value_ {
-  hasLPool_ = !!_value_;
+- (void) setHasLPool:(BOOL) value_ {
+  hasLPool_ = !!value_;
 }
 @synthesize lPool;
-- (instancetype) init {
+- (id) init {
   if ((self = [super init])) {
     self.eErrorCode = ERROR_CODE_TYPEErrorCodeTypeSuccess;
     self.eDealerPattern = CARIBBEAN_PATTERNS_TYPEHighCard;
@@ -2276,10 +2138,10 @@ static SCCaribbeanStudCheckRsp* defaultSCCaribbeanStudCheckRspInstance = nil;
     defaultSCCaribbeanStudCheckRspInstance = [[SCCaribbeanStudCheckRsp alloc] init];
   }
 }
-+ (instancetype) defaultInstance {
++ (SCCaribbeanStudCheckRsp*) defaultInstance {
   return defaultSCCaribbeanStudCheckRspInstance;
 }
-- (instancetype) defaultInstance {
+- (SCCaribbeanStudCheckRsp*) defaultInstance {
   return defaultSCCaribbeanStudCheckRspInstance;
 }
 - (PBArray *)vDealerCards {
@@ -2393,19 +2255,19 @@ static SCCaribbeanStudCheckRsp* defaultSCCaribbeanStudCheckRspInstance = nil;
 }
 - (void) writeDescriptionTo:(NSMutableString*) output withIndent:(NSString*) indent {
   if (self.hasEErrorCode) {
-    [output appendFormat:@"%@%@: %@\n", indent, @"eErrorCode", NSStringFromERROR_CODE_TYPE(self.eErrorCode)];
+    [output appendFormat:@"%@%@: %d\n", indent, @"eErrorCode", self.eErrorCode];
   }
   [self.vDealerCardsArray enumerateObjectsUsingBlock:^(id obj, NSUInteger idx, BOOL *stop) {
     [output appendFormat:@"%@%@: %@\n", indent, @"vDealerCards", obj];
   }];
   if (self.hasEDealerPattern) {
-    [output appendFormat:@"%@%@: %@\n", indent, @"eDealerPattern", NSStringFromCARIBBEAN_PATTERNS_TYPE(self.eDealerPattern)];
+    [output appendFormat:@"%@%@: %d\n", indent, @"eDealerPattern", self.eDealerPattern];
   }
   if (self.hasIValid) {
     [output appendFormat:@"%@%@: %@\n", indent, @"iValid", [NSNumber numberWithInteger:self.iValid]];
   }
   if (self.hasEResult) {
-    [output appendFormat:@"%@%@: %@\n", indent, @"eResult", NSStringFromCARIBBEAN_CHECK_RESULT(self.eResult)];
+    [output appendFormat:@"%@%@: %d\n", indent, @"eResult", self.eResult];
   }
   if (self.hasLCurCoin) {
     [output appendFormat:@"%@%@: %@\n", indent, @"lCurCoin", [NSNumber numberWithLongLong:self.lCurCoin]];
@@ -2414,33 +2276,6 @@ static SCCaribbeanStudCheckRsp* defaultSCCaribbeanStudCheckRspInstance = nil;
     [output appendFormat:@"%@%@: %@\n", indent, @"lPool", [NSNumber numberWithLongLong:self.lPool]];
   }
   [self.unknownFields writeDescriptionTo:output withIndent:indent];
-}
-- (void) storeInDictionary:(NSMutableDictionary *)dictionary {
-  if (self.hasEErrorCode) {
-    [dictionary setObject: @(self.eErrorCode) forKey: @"eErrorCode"];
-  }
-  NSMutableArray * vDealerCardsArrayArray = [NSMutableArray new];
-  NSUInteger vDealerCardsArrayCount=self.vDealerCardsArray.count;
-  for(int i=0;i<vDealerCardsArrayCount;i++){
-    [vDealerCardsArrayArray addObject: @([self.vDealerCardsArray int32AtIndex:i])];
-  }
-  [dictionary setObject: vDealerCardsArrayArray forKey: @"vDealerCards"];
-  if (self.hasEDealerPattern) {
-    [dictionary setObject: @(self.eDealerPattern) forKey: @"eDealerPattern"];
-  }
-  if (self.hasIValid) {
-    [dictionary setObject: [NSNumber numberWithInteger:self.iValid] forKey: @"iValid"];
-  }
-  if (self.hasEResult) {
-    [dictionary setObject: @(self.eResult) forKey: @"eResult"];
-  }
-  if (self.hasLCurCoin) {
-    [dictionary setObject: [NSNumber numberWithLongLong:self.lCurCoin] forKey: @"lCurCoin"];
-  }
-  if (self.hasLPool) {
-    [dictionary setObject: [NSNumber numberWithLongLong:self.lPool] forKey: @"lPool"];
-  }
-  [self.unknownFields storeInDictionary:dictionary];
 }
 - (BOOL) isEqual:(id)other {
   if (other == self) {
@@ -2471,7 +2306,7 @@ static SCCaribbeanStudCheckRsp* defaultSCCaribbeanStudCheckRspInstance = nil;
   if (self.hasEErrorCode) {
     hashCode = hashCode * 31 + self.eErrorCode;
   }
-  [self.vDealerCardsArray enumerateObjectsUsingBlock:^(NSNumber *obj, NSUInteger idx, BOOL *stop) {
+  [self.vDealerCardsArray enumerateObjectsUsingBlock:^(id obj, NSUInteger idx, BOOL *stop) {
     hashCode = hashCode * 31 + [obj longValue];
   }];
   if (self.hasEDealerPattern) {
@@ -2495,26 +2330,26 @@ static SCCaribbeanStudCheckRsp* defaultSCCaribbeanStudCheckRspInstance = nil;
 @end
 
 @interface SCCaribbeanStudCheckRspBuilder()
-@property (strong) SCCaribbeanStudCheckRsp* resultSccaribbeanStudCheckRsp;
+@property (strong) SCCaribbeanStudCheckRsp* result;
 @end
 
 @implementation SCCaribbeanStudCheckRspBuilder
-@synthesize resultSccaribbeanStudCheckRsp;
-- (instancetype) init {
+@synthesize result;
+- (id) init {
   if ((self = [super init])) {
-    self.resultSccaribbeanStudCheckRsp = [[SCCaribbeanStudCheckRsp alloc] init];
+    self.result = [[SCCaribbeanStudCheckRsp alloc] init];
   }
   return self;
 }
 - (PBGeneratedMessage*) internalGetResult {
-  return resultSccaribbeanStudCheckRsp;
+  return result;
 }
 - (SCCaribbeanStudCheckRspBuilder*) clear {
-  self.resultSccaribbeanStudCheckRsp = [[SCCaribbeanStudCheckRsp alloc] init];
+  self.result = [[SCCaribbeanStudCheckRsp alloc] init];
   return self;
 }
 - (SCCaribbeanStudCheckRspBuilder*) clone {
-  return [SCCaribbeanStudCheckRsp builderWithPrototype:resultSccaribbeanStudCheckRsp];
+  return [SCCaribbeanStudCheckRsp builderWithPrototype:result];
 }
 - (SCCaribbeanStudCheckRsp*) defaultInstance {
   return [SCCaribbeanStudCheckRsp defaultInstance];
@@ -2524,8 +2359,8 @@ static SCCaribbeanStudCheckRsp* defaultSCCaribbeanStudCheckRspInstance = nil;
   return [self buildPartial];
 }
 - (SCCaribbeanStudCheckRsp*) buildPartial {
-  SCCaribbeanStudCheckRsp* returnMe = resultSccaribbeanStudCheckRsp;
-  self.resultSccaribbeanStudCheckRsp = nil;
+  SCCaribbeanStudCheckRsp* returnMe = result;
+  self.result = nil;
   return returnMe;
 }
 - (SCCaribbeanStudCheckRspBuilder*) mergeFrom:(SCCaribbeanStudCheckRsp*) other {
@@ -2536,10 +2371,10 @@ static SCCaribbeanStudCheckRsp* defaultSCCaribbeanStudCheckRspInstance = nil;
     [self setEErrorCode:other.eErrorCode];
   }
   if (other.vDealerCardsArray.count > 0) {
-    if (resultSccaribbeanStudCheckRsp.vDealerCardsArray == nil) {
-      resultSccaribbeanStudCheckRsp.vDealerCardsArray = [other.vDealerCardsArray copy];
+    if (result.vDealerCardsArray == nil) {
+      result.vDealerCardsArray = [other.vDealerCardsArray copy];
     } else {
-      [resultSccaribbeanStudCheckRsp.vDealerCardsArray appendArray:other.vDealerCardsArray];
+      [result.vDealerCardsArray appendArray:other.vDealerCardsArray];
     }
   }
   if (other.hasEDealerPattern) {
@@ -2625,124 +2460,124 @@ static SCCaribbeanStudCheckRsp* defaultSCCaribbeanStudCheckRspInstance = nil;
   }
 }
 - (BOOL) hasEErrorCode {
-  return resultSccaribbeanStudCheckRsp.hasEErrorCode;
+  return result.hasEErrorCode;
 }
 - (ERROR_CODE_TYPE) eErrorCode {
-  return resultSccaribbeanStudCheckRsp.eErrorCode;
+  return result.eErrorCode;
 }
 - (SCCaribbeanStudCheckRspBuilder*) setEErrorCode:(ERROR_CODE_TYPE) value {
-  resultSccaribbeanStudCheckRsp.hasEErrorCode = YES;
-  resultSccaribbeanStudCheckRsp.eErrorCode = value;
+  result.hasEErrorCode = YES;
+  result.eErrorCode = value;
   return self;
 }
 - (SCCaribbeanStudCheckRspBuilder*) clearEErrorCode {
-  resultSccaribbeanStudCheckRsp.hasEErrorCode = NO;
-  resultSccaribbeanStudCheckRsp.eErrorCode = ERROR_CODE_TYPEErrorCodeTypeSuccess;
+  result.hasEErrorCode = NO;
+  result.eErrorCode = ERROR_CODE_TYPEErrorCodeTypeSuccess;
   return self;
 }
 - (PBAppendableArray *)vDealerCards {
-  return resultSccaribbeanStudCheckRsp.vDealerCardsArray;
+  return result.vDealerCardsArray;
 }
 - (SInt32)vDealerCardsAtIndex:(NSUInteger)index {
-  return [resultSccaribbeanStudCheckRsp vDealerCardsAtIndex:index];
+  return [result vDealerCardsAtIndex:index];
 }
 - (SCCaribbeanStudCheckRspBuilder *)addVDealerCards:(SInt32)value {
-  if (resultSccaribbeanStudCheckRsp.vDealerCardsArray == nil) {
-    resultSccaribbeanStudCheckRsp.vDealerCardsArray = [PBAppendableArray arrayWithValueType:PBArrayValueTypeInt32];
+  if (result.vDealerCardsArray == nil) {
+    result.vDealerCardsArray = [PBAppendableArray arrayWithValueType:PBArrayValueTypeInt32];
   }
-  [resultSccaribbeanStudCheckRsp.vDealerCardsArray addInt32:value];
+  [result.vDealerCardsArray addInt32:value];
   return self;
 }
 - (SCCaribbeanStudCheckRspBuilder *)setVDealerCardsArray:(NSArray *)array {
-  resultSccaribbeanStudCheckRsp.vDealerCardsArray = [PBAppendableArray arrayWithArray:array valueType:PBArrayValueTypeInt32];
+  result.vDealerCardsArray = [PBAppendableArray arrayWithArray:array valueType:PBArrayValueTypeInt32];
   return self;
 }
 - (SCCaribbeanStudCheckRspBuilder *)setVDealerCardsValues:(const SInt32 *)values count:(NSUInteger)count {
-  resultSccaribbeanStudCheckRsp.vDealerCardsArray = [PBAppendableArray arrayWithValues:values count:count valueType:PBArrayValueTypeInt32];
+  result.vDealerCardsArray = [PBAppendableArray arrayWithValues:values count:count valueType:PBArrayValueTypeInt32];
   return self;
 }
 - (SCCaribbeanStudCheckRspBuilder *)clearVDealerCards {
-  resultSccaribbeanStudCheckRsp.vDealerCardsArray = nil;
+  result.vDealerCardsArray = nil;
   return self;
 }
 - (BOOL) hasEDealerPattern {
-  return resultSccaribbeanStudCheckRsp.hasEDealerPattern;
+  return result.hasEDealerPattern;
 }
 - (CARIBBEAN_PATTERNS_TYPE) eDealerPattern {
-  return resultSccaribbeanStudCheckRsp.eDealerPattern;
+  return result.eDealerPattern;
 }
 - (SCCaribbeanStudCheckRspBuilder*) setEDealerPattern:(CARIBBEAN_PATTERNS_TYPE) value {
-  resultSccaribbeanStudCheckRsp.hasEDealerPattern = YES;
-  resultSccaribbeanStudCheckRsp.eDealerPattern = value;
+  result.hasEDealerPattern = YES;
+  result.eDealerPattern = value;
   return self;
 }
 - (SCCaribbeanStudCheckRspBuilder*) clearEDealerPattern {
-  resultSccaribbeanStudCheckRsp.hasEDealerPattern = NO;
-  resultSccaribbeanStudCheckRsp.eDealerPattern = CARIBBEAN_PATTERNS_TYPEHighCard;
+  result.hasEDealerPattern = NO;
+  result.eDealerPattern = CARIBBEAN_PATTERNS_TYPEHighCard;
   return self;
 }
 - (BOOL) hasIValid {
-  return resultSccaribbeanStudCheckRsp.hasIValid;
+  return result.hasIValid;
 }
 - (SInt32) iValid {
-  return resultSccaribbeanStudCheckRsp.iValid;
+  return result.iValid;
 }
 - (SCCaribbeanStudCheckRspBuilder*) setIValid:(SInt32) value {
-  resultSccaribbeanStudCheckRsp.hasIValid = YES;
-  resultSccaribbeanStudCheckRsp.iValid = value;
+  result.hasIValid = YES;
+  result.iValid = value;
   return self;
 }
 - (SCCaribbeanStudCheckRspBuilder*) clearIValid {
-  resultSccaribbeanStudCheckRsp.hasIValid = NO;
-  resultSccaribbeanStudCheckRsp.iValid = 0;
+  result.hasIValid = NO;
+  result.iValid = 0;
   return self;
 }
 - (BOOL) hasEResult {
-  return resultSccaribbeanStudCheckRsp.hasEResult;
+  return result.hasEResult;
 }
 - (CARIBBEAN_CHECK_RESULT) eResult {
-  return resultSccaribbeanStudCheckRsp.eResult;
+  return result.eResult;
 }
 - (SCCaribbeanStudCheckRspBuilder*) setEResult:(CARIBBEAN_CHECK_RESULT) value {
-  resultSccaribbeanStudCheckRsp.hasEResult = YES;
-  resultSccaribbeanStudCheckRsp.eResult = value;
+  result.hasEResult = YES;
+  result.eResult = value;
   return self;
 }
 - (SCCaribbeanStudCheckRspBuilder*) clearEResult {
-  resultSccaribbeanStudCheckRsp.hasEResult = NO;
-  resultSccaribbeanStudCheckRsp.eResult = CARIBBEAN_CHECK_RESULTResultLost;
+  result.hasEResult = NO;
+  result.eResult = CARIBBEAN_CHECK_RESULTResultLost;
   return self;
 }
 - (BOOL) hasLCurCoin {
-  return resultSccaribbeanStudCheckRsp.hasLCurCoin;
+  return result.hasLCurCoin;
 }
 - (SInt64) lCurCoin {
-  return resultSccaribbeanStudCheckRsp.lCurCoin;
+  return result.lCurCoin;
 }
 - (SCCaribbeanStudCheckRspBuilder*) setLCurCoin:(SInt64) value {
-  resultSccaribbeanStudCheckRsp.hasLCurCoin = YES;
-  resultSccaribbeanStudCheckRsp.lCurCoin = value;
+  result.hasLCurCoin = YES;
+  result.lCurCoin = value;
   return self;
 }
 - (SCCaribbeanStudCheckRspBuilder*) clearLCurCoin {
-  resultSccaribbeanStudCheckRsp.hasLCurCoin = NO;
-  resultSccaribbeanStudCheckRsp.lCurCoin = 0L;
+  result.hasLCurCoin = NO;
+  result.lCurCoin = 0L;
   return self;
 }
 - (BOOL) hasLPool {
-  return resultSccaribbeanStudCheckRsp.hasLPool;
+  return result.hasLPool;
 }
 - (SInt64) lPool {
-  return resultSccaribbeanStudCheckRsp.lPool;
+  return result.lPool;
 }
 - (SCCaribbeanStudCheckRspBuilder*) setLPool:(SInt64) value {
-  resultSccaribbeanStudCheckRsp.hasLPool = YES;
-  resultSccaribbeanStudCheckRsp.lPool = value;
+  result.hasLPool = YES;
+  result.lPool = value;
   return self;
 }
 - (SCCaribbeanStudCheckRspBuilder*) clearLPool {
-  resultSccaribbeanStudCheckRsp.hasLPool = NO;
-  resultSccaribbeanStudCheckRsp.lPool = 0L;
+  result.hasLPool = NO;
+  result.lPool = 0L;
   return self;
 }
 @end
@@ -2756,11 +2591,11 @@ static SCCaribbeanStudCheckRsp* defaultSCCaribbeanStudCheckRspInstance = nil;
 - (BOOL) hasUuid {
   return !!hasUuid_;
 }
-- (void) setHasUuid:(BOOL) _value_ {
-  hasUuid_ = !!_value_;
+- (void) setHasUuid:(BOOL) value_ {
+  hasUuid_ = !!value_;
 }
 @synthesize uuid;
-- (instancetype) init {
+- (id) init {
   if ((self = [super init])) {
     self.uuid = 0L;
   }
@@ -2772,10 +2607,10 @@ static CSCaribbeanStudRefresh* defaultCSCaribbeanStudRefreshInstance = nil;
     defaultCSCaribbeanStudRefreshInstance = [[CSCaribbeanStudRefresh alloc] init];
   }
 }
-+ (instancetype) defaultInstance {
++ (CSCaribbeanStudRefresh*) defaultInstance {
   return defaultCSCaribbeanStudRefreshInstance;
 }
-- (instancetype) defaultInstance {
+- (CSCaribbeanStudRefresh*) defaultInstance {
   return defaultCSCaribbeanStudRefreshInstance;
 }
 - (BOOL) isInitialized {
@@ -2840,12 +2675,6 @@ static CSCaribbeanStudRefresh* defaultCSCaribbeanStudRefreshInstance = nil;
   }
   [self.unknownFields writeDescriptionTo:output withIndent:indent];
 }
-- (void) storeInDictionary:(NSMutableDictionary *)dictionary {
-  if (self.hasUuid) {
-    [dictionary setObject: [NSNumber numberWithLongLong:self.uuid] forKey: @"uuid"];
-  }
-  [self.unknownFields storeInDictionary:dictionary];
-}
 - (BOOL) isEqual:(id)other {
   if (other == self) {
     return YES;
@@ -2870,26 +2699,26 @@ static CSCaribbeanStudRefresh* defaultCSCaribbeanStudRefreshInstance = nil;
 @end
 
 @interface CSCaribbeanStudRefreshBuilder()
-@property (strong) CSCaribbeanStudRefresh* resultCscaribbeanStudRefresh;
+@property (strong) CSCaribbeanStudRefresh* result;
 @end
 
 @implementation CSCaribbeanStudRefreshBuilder
-@synthesize resultCscaribbeanStudRefresh;
-- (instancetype) init {
+@synthesize result;
+- (id) init {
   if ((self = [super init])) {
-    self.resultCscaribbeanStudRefresh = [[CSCaribbeanStudRefresh alloc] init];
+    self.result = [[CSCaribbeanStudRefresh alloc] init];
   }
   return self;
 }
 - (PBGeneratedMessage*) internalGetResult {
-  return resultCscaribbeanStudRefresh;
+  return result;
 }
 - (CSCaribbeanStudRefreshBuilder*) clear {
-  self.resultCscaribbeanStudRefresh = [[CSCaribbeanStudRefresh alloc] init];
+  self.result = [[CSCaribbeanStudRefresh alloc] init];
   return self;
 }
 - (CSCaribbeanStudRefreshBuilder*) clone {
-  return [CSCaribbeanStudRefresh builderWithPrototype:resultCscaribbeanStudRefresh];
+  return [CSCaribbeanStudRefresh builderWithPrototype:result];
 }
 - (CSCaribbeanStudRefresh*) defaultInstance {
   return [CSCaribbeanStudRefresh defaultInstance];
@@ -2899,8 +2728,8 @@ static CSCaribbeanStudRefresh* defaultCSCaribbeanStudRefreshInstance = nil;
   return [self buildPartial];
 }
 - (CSCaribbeanStudRefresh*) buildPartial {
-  CSCaribbeanStudRefresh* returnMe = resultCscaribbeanStudRefresh;
-  self.resultCscaribbeanStudRefresh = nil;
+  CSCaribbeanStudRefresh* returnMe = result;
+  self.result = nil;
   return returnMe;
 }
 - (CSCaribbeanStudRefreshBuilder*) mergeFrom:(CSCaribbeanStudRefresh*) other {
@@ -2939,19 +2768,19 @@ static CSCaribbeanStudRefresh* defaultCSCaribbeanStudRefreshInstance = nil;
   }
 }
 - (BOOL) hasUuid {
-  return resultCscaribbeanStudRefresh.hasUuid;
+  return result.hasUuid;
 }
 - (SInt64) uuid {
-  return resultCscaribbeanStudRefresh.uuid;
+  return result.uuid;
 }
 - (CSCaribbeanStudRefreshBuilder*) setUuid:(SInt64) value {
-  resultCscaribbeanStudRefresh.hasUuid = YES;
-  resultCscaribbeanStudRefresh.uuid = value;
+  result.hasUuid = YES;
+  result.uuid = value;
   return self;
 }
 - (CSCaribbeanStudRefreshBuilder*) clearUuid {
-  resultCscaribbeanStudRefresh.hasUuid = NO;
-  resultCscaribbeanStudRefresh.uuid = 0L;
+  result.hasUuid = NO;
+  result.uuid = 0L;
   return self;
 }
 @end
@@ -2959,7 +2788,7 @@ static CSCaribbeanStudRefresh* defaultCSCaribbeanStudRefreshInstance = nil;
 @interface SCCaribbeanStudRefreshRsp ()
 @property ERROR_CODE_TYPE eErrorCode;
 @property SInt64 lPool;
-@property (strong) NSMutableArray<WinPlayerInfo*> * vInfosArray;
+@property (strong) NSMutableArray * vInfosArray;
 @end
 
 @implementation SCCaribbeanStudRefreshRsp
@@ -2967,20 +2796,20 @@ static CSCaribbeanStudRefresh* defaultCSCaribbeanStudRefreshInstance = nil;
 - (BOOL) hasEErrorCode {
   return !!hasEErrorCode_;
 }
-- (void) setHasEErrorCode:(BOOL) _value_ {
-  hasEErrorCode_ = !!_value_;
+- (void) setHasEErrorCode:(BOOL) value_ {
+  hasEErrorCode_ = !!value_;
 }
 @synthesize eErrorCode;
 - (BOOL) hasLPool {
   return !!hasLPool_;
 }
-- (void) setHasLPool:(BOOL) _value_ {
-  hasLPool_ = !!_value_;
+- (void) setHasLPool:(BOOL) value_ {
+  hasLPool_ = !!value_;
 }
 @synthesize lPool;
 @synthesize vInfosArray;
 @dynamic vInfos;
-- (instancetype) init {
+- (id) init {
   if ((self = [super init])) {
     self.eErrorCode = ERROR_CODE_TYPEErrorCodeTypeSuccess;
     self.lPool = 0L;
@@ -2993,13 +2822,13 @@ static SCCaribbeanStudRefreshRsp* defaultSCCaribbeanStudRefreshRspInstance = nil
     defaultSCCaribbeanStudRefreshRspInstance = [[SCCaribbeanStudRefreshRsp alloc] init];
   }
 }
-+ (instancetype) defaultInstance {
++ (SCCaribbeanStudRefreshRsp*) defaultInstance {
   return defaultSCCaribbeanStudRefreshRspInstance;
 }
-- (instancetype) defaultInstance {
+- (SCCaribbeanStudRefreshRsp*) defaultInstance {
   return defaultSCCaribbeanStudRefreshRspInstance;
 }
-- (NSArray<WinPlayerInfo*> *)vInfos {
+- (NSArray *)vInfos {
   return vInfosArray;
 }
 - (WinPlayerInfo*)vInfosAtIndex:(NSUInteger)index {
@@ -3075,7 +2904,7 @@ static SCCaribbeanStudRefreshRsp* defaultSCCaribbeanStudRefreshRspInstance = nil
 }
 - (void) writeDescriptionTo:(NSMutableString*) output withIndent:(NSString*) indent {
   if (self.hasEErrorCode) {
-    [output appendFormat:@"%@%@: %@\n", indent, @"eErrorCode", NSStringFromERROR_CODE_TYPE(self.eErrorCode)];
+    [output appendFormat:@"%@%@: %d\n", indent, @"eErrorCode", self.eErrorCode];
   }
   if (self.hasLPool) {
     [output appendFormat:@"%@%@: %@\n", indent, @"lPool", [NSNumber numberWithLongLong:self.lPool]];
@@ -3087,20 +2916,6 @@ static SCCaribbeanStudRefreshRsp* defaultSCCaribbeanStudRefreshRspInstance = nil
     [output appendFormat:@"%@}\n", indent];
   }];
   [self.unknownFields writeDescriptionTo:output withIndent:indent];
-}
-- (void) storeInDictionary:(NSMutableDictionary *)dictionary {
-  if (self.hasEErrorCode) {
-    [dictionary setObject: @(self.eErrorCode) forKey: @"eErrorCode"];
-  }
-  if (self.hasLPool) {
-    [dictionary setObject: [NSNumber numberWithLongLong:self.lPool] forKey: @"lPool"];
-  }
-  for (WinPlayerInfo* element in self.vInfosArray) {
-    NSMutableDictionary *elementDictionary = [NSMutableDictionary dictionary];
-    [element storeInDictionary:elementDictionary];
-    [dictionary setObject:[NSDictionary dictionaryWithDictionary:elementDictionary] forKey:@"vInfos"];
-  }
-  [self.unknownFields storeInDictionary:dictionary];
 }
 - (BOOL) isEqual:(id)other {
   if (other == self) {
@@ -3135,26 +2950,26 @@ static SCCaribbeanStudRefreshRsp* defaultSCCaribbeanStudRefreshRspInstance = nil
 @end
 
 @interface SCCaribbeanStudRefreshRspBuilder()
-@property (strong) SCCaribbeanStudRefreshRsp* resultSccaribbeanStudRefreshRsp;
+@property (strong) SCCaribbeanStudRefreshRsp* result;
 @end
 
 @implementation SCCaribbeanStudRefreshRspBuilder
-@synthesize resultSccaribbeanStudRefreshRsp;
-- (instancetype) init {
+@synthesize result;
+- (id) init {
   if ((self = [super init])) {
-    self.resultSccaribbeanStudRefreshRsp = [[SCCaribbeanStudRefreshRsp alloc] init];
+    self.result = [[SCCaribbeanStudRefreshRsp alloc] init];
   }
   return self;
 }
 - (PBGeneratedMessage*) internalGetResult {
-  return resultSccaribbeanStudRefreshRsp;
+  return result;
 }
 - (SCCaribbeanStudRefreshRspBuilder*) clear {
-  self.resultSccaribbeanStudRefreshRsp = [[SCCaribbeanStudRefreshRsp alloc] init];
+  self.result = [[SCCaribbeanStudRefreshRsp alloc] init];
   return self;
 }
 - (SCCaribbeanStudRefreshRspBuilder*) clone {
-  return [SCCaribbeanStudRefreshRsp builderWithPrototype:resultSccaribbeanStudRefreshRsp];
+  return [SCCaribbeanStudRefreshRsp builderWithPrototype:result];
 }
 - (SCCaribbeanStudRefreshRsp*) defaultInstance {
   return [SCCaribbeanStudRefreshRsp defaultInstance];
@@ -3164,8 +2979,8 @@ static SCCaribbeanStudRefreshRsp* defaultSCCaribbeanStudRefreshRspInstance = nil
   return [self buildPartial];
 }
 - (SCCaribbeanStudRefreshRsp*) buildPartial {
-  SCCaribbeanStudRefreshRsp* returnMe = resultSccaribbeanStudRefreshRsp;
-  self.resultSccaribbeanStudRefreshRsp = nil;
+  SCCaribbeanStudRefreshRsp* returnMe = result;
+  self.result = nil;
   return returnMe;
 }
 - (SCCaribbeanStudRefreshRspBuilder*) mergeFrom:(SCCaribbeanStudRefreshRsp*) other {
@@ -3179,10 +2994,10 @@ static SCCaribbeanStudRefreshRsp* defaultSCCaribbeanStudRefreshRspInstance = nil
     [self setLPool:other.lPool];
   }
   if (other.vInfosArray.count > 0) {
-    if (resultSccaribbeanStudRefreshRsp.vInfosArray == nil) {
-      resultSccaribbeanStudRefreshRsp.vInfosArray = [[NSMutableArray alloc] initWithArray:other.vInfosArray];
+    if (result.vInfosArray == nil) {
+      result.vInfosArray = [[NSMutableArray alloc] initWithArray:other.vInfosArray];
     } else {
-      [resultSccaribbeanStudRefreshRsp.vInfosArray addObjectsFromArray:other.vInfosArray];
+      [result.vInfosArray addObjectsFromArray:other.vInfosArray];
     }
   }
   [self mergeUnknownFields:other.unknownFields];
@@ -3229,56 +3044,56 @@ static SCCaribbeanStudRefreshRsp* defaultSCCaribbeanStudRefreshRspInstance = nil
   }
 }
 - (BOOL) hasEErrorCode {
-  return resultSccaribbeanStudRefreshRsp.hasEErrorCode;
+  return result.hasEErrorCode;
 }
 - (ERROR_CODE_TYPE) eErrorCode {
-  return resultSccaribbeanStudRefreshRsp.eErrorCode;
+  return result.eErrorCode;
 }
 - (SCCaribbeanStudRefreshRspBuilder*) setEErrorCode:(ERROR_CODE_TYPE) value {
-  resultSccaribbeanStudRefreshRsp.hasEErrorCode = YES;
-  resultSccaribbeanStudRefreshRsp.eErrorCode = value;
+  result.hasEErrorCode = YES;
+  result.eErrorCode = value;
   return self;
 }
 - (SCCaribbeanStudRefreshRspBuilder*) clearEErrorCode {
-  resultSccaribbeanStudRefreshRsp.hasEErrorCode = NO;
-  resultSccaribbeanStudRefreshRsp.eErrorCode = ERROR_CODE_TYPEErrorCodeTypeSuccess;
+  result.hasEErrorCode = NO;
+  result.eErrorCode = ERROR_CODE_TYPEErrorCodeTypeSuccess;
   return self;
 }
 - (BOOL) hasLPool {
-  return resultSccaribbeanStudRefreshRsp.hasLPool;
+  return result.hasLPool;
 }
 - (SInt64) lPool {
-  return resultSccaribbeanStudRefreshRsp.lPool;
+  return result.lPool;
 }
 - (SCCaribbeanStudRefreshRspBuilder*) setLPool:(SInt64) value {
-  resultSccaribbeanStudRefreshRsp.hasLPool = YES;
-  resultSccaribbeanStudRefreshRsp.lPool = value;
+  result.hasLPool = YES;
+  result.lPool = value;
   return self;
 }
 - (SCCaribbeanStudRefreshRspBuilder*) clearLPool {
-  resultSccaribbeanStudRefreshRsp.hasLPool = NO;
-  resultSccaribbeanStudRefreshRsp.lPool = 0L;
+  result.hasLPool = NO;
+  result.lPool = 0L;
   return self;
 }
-- (NSMutableArray<WinPlayerInfo*> *)vInfos {
-  return resultSccaribbeanStudRefreshRsp.vInfosArray;
+- (NSMutableArray *)vInfos {
+  return result.vInfosArray;
 }
 - (WinPlayerInfo*)vInfosAtIndex:(NSUInteger)index {
-  return [resultSccaribbeanStudRefreshRsp vInfosAtIndex:index];
+  return [result vInfosAtIndex:index];
 }
 - (SCCaribbeanStudRefreshRspBuilder *)addVInfos:(WinPlayerInfo*)value {
-  if (resultSccaribbeanStudRefreshRsp.vInfosArray == nil) {
-    resultSccaribbeanStudRefreshRsp.vInfosArray = [[NSMutableArray alloc]init];
+  if (result.vInfosArray == nil) {
+    result.vInfosArray = [[NSMutableArray alloc]init];
   }
-  [resultSccaribbeanStudRefreshRsp.vInfosArray addObject:value];
+  [result.vInfosArray addObject:value];
   return self;
 }
-- (SCCaribbeanStudRefreshRspBuilder *)setVInfosArray:(NSArray<WinPlayerInfo*> *)array {
-  resultSccaribbeanStudRefreshRsp.vInfosArray = [[NSMutableArray alloc]initWithArray:array];
+- (SCCaribbeanStudRefreshRspBuilder *)setVInfosArray:(NSArray *)array {
+  result.vInfosArray = [[NSMutableArray alloc]initWithArray:array];
   return self;
 }
 - (SCCaribbeanStudRefreshRspBuilder *)clearVInfos {
-  resultSccaribbeanStudRefreshRsp.vInfosArray = nil;
+  result.vInfosArray = nil;
   return self;
 }
 @end

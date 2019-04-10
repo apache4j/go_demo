@@ -40,35 +40,6 @@ BOOL MTT_GAME_ROOM_MESSAGE_TYPEIsValidValue(MTT_GAME_ROOM_MESSAGE_TYPE value) {
       return NO;
   }
 }
-NSString *NSStringFromMTT_GAME_ROOM_MESSAGE_TYPE(MTT_GAME_ROOM_MESSAGE_TYPE value) {
-  switch (value) {
-    case MTT_GAME_ROOM_MESSAGE_TYPEMttGameRoomMessageMttStart:
-      return @"MTT_GAME_ROOM_MESSAGE_TYPEMttGameRoomMessageMttStart";
-    case MTT_GAME_ROOM_MESSAGE_TYPEMttGameRoomMessageMttBreak:
-      return @"MTT_GAME_ROOM_MESSAGE_TYPEMttGameRoomMessageMttBreak";
-    case MTT_GAME_ROOM_MESSAGE_TYPEMttGameRoomMessageMttSametime:
-      return @"MTT_GAME_ROOM_MESSAGE_TYPEMttGameRoomMessageMttSametime";
-    case MTT_GAME_ROOM_MESSAGE_TYPEMttGameRoomMessageMttMovetable:
-      return @"MTT_GAME_ROOM_MESSAGE_TYPEMttGameRoomMessageMttMovetable";
-    case MTT_GAME_ROOM_MESSAGE_TYPEMttGameRoomMessageMttReadytoplay:
-      return @"MTT_GAME_ROOM_MESSAGE_TYPEMttGameRoomMessageMttReadytoplay";
-    case MTT_GAME_ROOM_MESSAGE_TYPEMttGameRoomMessageMttBlindup:
-      return @"MTT_GAME_ROOM_MESSAGE_TYPEMttGameRoomMessageMttBlindup";
-    case MTT_GAME_ROOM_MESSAGE_TYPEMttGameRoomMessageMttCancel:
-      return @"MTT_GAME_ROOM_MESSAGE_TYPEMttGameRoomMessageMttCancel";
-    case MTT_GAME_ROOM_MESSAGE_TYPEMttGameRoomMessageMttRank:
-      return @"MTT_GAME_ROOM_MESSAGE_TYPEMttGameRoomMessageMttRank";
-    case MTT_GAME_ROOM_MESSAGE_TYPEMttGameRoomMessageMttAutoReentryFailed:
-      return @"MTT_GAME_ROOM_MESSAGE_TYPEMttGameRoomMessageMttAutoReentryFailed";
-    case MTT_GAME_ROOM_MESSAGE_TYPEMttGameRoomMessageMttNeedReentry:
-      return @"MTT_GAME_ROOM_MESSAGE_TYPEMttGameRoomMessageMttNeedReentry";
-    case MTT_GAME_ROOM_MESSAGE_TYPEMttGameRoomMessageMttOver:
-      return @"MTT_GAME_ROOM_MESSAGE_TYPEMttGameRoomMessageMttOver";
-    default:
-      return nil;
-  }
-}
-
 @interface MTTBlindLevelInfo ()
 @property SInt32 iLevel;
 @property SInt64 lSmallBlind;
@@ -82,39 +53,39 @@ NSString *NSStringFromMTT_GAME_ROOM_MESSAGE_TYPE(MTT_GAME_ROOM_MESSAGE_TYPE valu
 - (BOOL) hasILevel {
   return !!hasILevel_;
 }
-- (void) setHasILevel:(BOOL) _value_ {
-  hasILevel_ = !!_value_;
+- (void) setHasILevel:(BOOL) value_ {
+  hasILevel_ = !!value_;
 }
 @synthesize iLevel;
 - (BOOL) hasLSmallBlind {
   return !!hasLSmallBlind_;
 }
-- (void) setHasLSmallBlind:(BOOL) _value_ {
-  hasLSmallBlind_ = !!_value_;
+- (void) setHasLSmallBlind:(BOOL) value_ {
+  hasLSmallBlind_ = !!value_;
 }
 @synthesize lSmallBlind;
 - (BOOL) hasLBigBlind {
   return !!hasLBigBlind_;
 }
-- (void) setHasLBigBlind:(BOOL) _value_ {
-  hasLBigBlind_ = !!_value_;
+- (void) setHasLBigBlind:(BOOL) value_ {
+  hasLBigBlind_ = !!value_;
 }
 @synthesize lBigBlind;
 - (BOOL) hasLAnte {
   return !!hasLAnte_;
 }
-- (void) setHasLAnte:(BOOL) _value_ {
-  hasLAnte_ = !!_value_;
+- (void) setHasLAnte:(BOOL) value_ {
+  hasLAnte_ = !!value_;
 }
 @synthesize lAnte;
 - (BOOL) hasIDuration {
   return !!hasIDuration_;
 }
-- (void) setHasIDuration:(BOOL) _value_ {
-  hasIDuration_ = !!_value_;
+- (void) setHasIDuration:(BOOL) value_ {
+  hasIDuration_ = !!value_;
 }
 @synthesize iDuration;
-- (instancetype) init {
+- (id) init {
   if ((self = [super init])) {
     self.iLevel = 0;
     self.lSmallBlind = 0L;
@@ -130,10 +101,10 @@ static MTTBlindLevelInfo* defaultMTTBlindLevelInfoInstance = nil;
     defaultMTTBlindLevelInfoInstance = [[MTTBlindLevelInfo alloc] init];
   }
 }
-+ (instancetype) defaultInstance {
++ (MTTBlindLevelInfo*) defaultInstance {
   return defaultMTTBlindLevelInfoInstance;
 }
-- (instancetype) defaultInstance {
+- (MTTBlindLevelInfo*) defaultInstance {
   return defaultMTTBlindLevelInfoInstance;
 }
 - (BOOL) isInitialized {
@@ -246,24 +217,6 @@ static MTTBlindLevelInfo* defaultMTTBlindLevelInfoInstance = nil;
   }
   [self.unknownFields writeDescriptionTo:output withIndent:indent];
 }
-- (void) storeInDictionary:(NSMutableDictionary *)dictionary {
-  if (self.hasILevel) {
-    [dictionary setObject: [NSNumber numberWithInteger:self.iLevel] forKey: @"iLevel"];
-  }
-  if (self.hasLSmallBlind) {
-    [dictionary setObject: [NSNumber numberWithLongLong:self.lSmallBlind] forKey: @"lSmallBlind"];
-  }
-  if (self.hasLBigBlind) {
-    [dictionary setObject: [NSNumber numberWithLongLong:self.lBigBlind] forKey: @"lBigBlind"];
-  }
-  if (self.hasLAnte) {
-    [dictionary setObject: [NSNumber numberWithLongLong:self.lAnte] forKey: @"lAnte"];
-  }
-  if (self.hasIDuration) {
-    [dictionary setObject: [NSNumber numberWithInteger:self.iDuration] forKey: @"iDuration"];
-  }
-  [self.unknownFields storeInDictionary:dictionary];
-}
 - (BOOL) isEqual:(id)other {
   if (other == self) {
     return YES;
@@ -308,26 +261,26 @@ static MTTBlindLevelInfo* defaultMTTBlindLevelInfoInstance = nil;
 @end
 
 @interface MTTBlindLevelInfoBuilder()
-@property (strong) MTTBlindLevelInfo* resultMttblindLevelInfo;
+@property (strong) MTTBlindLevelInfo* result;
 @end
 
 @implementation MTTBlindLevelInfoBuilder
-@synthesize resultMttblindLevelInfo;
-- (instancetype) init {
+@synthesize result;
+- (id) init {
   if ((self = [super init])) {
-    self.resultMttblindLevelInfo = [[MTTBlindLevelInfo alloc] init];
+    self.result = [[MTTBlindLevelInfo alloc] init];
   }
   return self;
 }
 - (PBGeneratedMessage*) internalGetResult {
-  return resultMttblindLevelInfo;
+  return result;
 }
 - (MTTBlindLevelInfoBuilder*) clear {
-  self.resultMttblindLevelInfo = [[MTTBlindLevelInfo alloc] init];
+  self.result = [[MTTBlindLevelInfo alloc] init];
   return self;
 }
 - (MTTBlindLevelInfoBuilder*) clone {
-  return [MTTBlindLevelInfo builderWithPrototype:resultMttblindLevelInfo];
+  return [MTTBlindLevelInfo builderWithPrototype:result];
 }
 - (MTTBlindLevelInfo*) defaultInstance {
   return [MTTBlindLevelInfo defaultInstance];
@@ -337,8 +290,8 @@ static MTTBlindLevelInfo* defaultMTTBlindLevelInfoInstance = nil;
   return [self buildPartial];
 }
 - (MTTBlindLevelInfo*) buildPartial {
-  MTTBlindLevelInfo* returnMe = resultMttblindLevelInfo;
-  self.resultMttblindLevelInfo = nil;
+  MTTBlindLevelInfo* returnMe = result;
+  self.result = nil;
   return returnMe;
 }
 - (MTTBlindLevelInfoBuilder*) mergeFrom:(MTTBlindLevelInfo*) other {
@@ -405,90 +358,90 @@ static MTTBlindLevelInfo* defaultMTTBlindLevelInfoInstance = nil;
   }
 }
 - (BOOL) hasILevel {
-  return resultMttblindLevelInfo.hasILevel;
+  return result.hasILevel;
 }
 - (SInt32) iLevel {
-  return resultMttblindLevelInfo.iLevel;
+  return result.iLevel;
 }
 - (MTTBlindLevelInfoBuilder*) setILevel:(SInt32) value {
-  resultMttblindLevelInfo.hasILevel = YES;
-  resultMttblindLevelInfo.iLevel = value;
+  result.hasILevel = YES;
+  result.iLevel = value;
   return self;
 }
 - (MTTBlindLevelInfoBuilder*) clearILevel {
-  resultMttblindLevelInfo.hasILevel = NO;
-  resultMttblindLevelInfo.iLevel = 0;
+  result.hasILevel = NO;
+  result.iLevel = 0;
   return self;
 }
 - (BOOL) hasLSmallBlind {
-  return resultMttblindLevelInfo.hasLSmallBlind;
+  return result.hasLSmallBlind;
 }
 - (SInt64) lSmallBlind {
-  return resultMttblindLevelInfo.lSmallBlind;
+  return result.lSmallBlind;
 }
 - (MTTBlindLevelInfoBuilder*) setLSmallBlind:(SInt64) value {
-  resultMttblindLevelInfo.hasLSmallBlind = YES;
-  resultMttblindLevelInfo.lSmallBlind = value;
+  result.hasLSmallBlind = YES;
+  result.lSmallBlind = value;
   return self;
 }
 - (MTTBlindLevelInfoBuilder*) clearLSmallBlind {
-  resultMttblindLevelInfo.hasLSmallBlind = NO;
-  resultMttblindLevelInfo.lSmallBlind = 0L;
+  result.hasLSmallBlind = NO;
+  result.lSmallBlind = 0L;
   return self;
 }
 - (BOOL) hasLBigBlind {
-  return resultMttblindLevelInfo.hasLBigBlind;
+  return result.hasLBigBlind;
 }
 - (SInt64) lBigBlind {
-  return resultMttblindLevelInfo.lBigBlind;
+  return result.lBigBlind;
 }
 - (MTTBlindLevelInfoBuilder*) setLBigBlind:(SInt64) value {
-  resultMttblindLevelInfo.hasLBigBlind = YES;
-  resultMttblindLevelInfo.lBigBlind = value;
+  result.hasLBigBlind = YES;
+  result.lBigBlind = value;
   return self;
 }
 - (MTTBlindLevelInfoBuilder*) clearLBigBlind {
-  resultMttblindLevelInfo.hasLBigBlind = NO;
-  resultMttblindLevelInfo.lBigBlind = 0L;
+  result.hasLBigBlind = NO;
+  result.lBigBlind = 0L;
   return self;
 }
 - (BOOL) hasLAnte {
-  return resultMttblindLevelInfo.hasLAnte;
+  return result.hasLAnte;
 }
 - (SInt64) lAnte {
-  return resultMttblindLevelInfo.lAnte;
+  return result.lAnte;
 }
 - (MTTBlindLevelInfoBuilder*) setLAnte:(SInt64) value {
-  resultMttblindLevelInfo.hasLAnte = YES;
-  resultMttblindLevelInfo.lAnte = value;
+  result.hasLAnte = YES;
+  result.lAnte = value;
   return self;
 }
 - (MTTBlindLevelInfoBuilder*) clearLAnte {
-  resultMttblindLevelInfo.hasLAnte = NO;
-  resultMttblindLevelInfo.lAnte = 0L;
+  result.hasLAnte = NO;
+  result.lAnte = 0L;
   return self;
 }
 - (BOOL) hasIDuration {
-  return resultMttblindLevelInfo.hasIDuration;
+  return result.hasIDuration;
 }
 - (SInt32) iDuration {
-  return resultMttblindLevelInfo.iDuration;
+  return result.iDuration;
 }
 - (MTTBlindLevelInfoBuilder*) setIDuration:(SInt32) value {
-  resultMttblindLevelInfo.hasIDuration = YES;
-  resultMttblindLevelInfo.iDuration = value;
+  result.hasIDuration = YES;
+  result.iDuration = value;
   return self;
 }
 - (MTTBlindLevelInfoBuilder*) clearIDuration {
-  resultMttblindLevelInfo.hasIDuration = NO;
-  resultMttblindLevelInfo.iDuration = 0;
+  result.hasIDuration = NO;
+  result.iDuration = 0;
   return self;
 }
 @end
 
 @interface MTTBlindInfo ()
 @property SInt64 lMttgameRoomId;
-@property (strong) NSMutableArray<MTTBlindLevelInfo*> * vMttblindLevelInfovsArray;
+@property (strong) NSMutableArray * vMttblindLevelInfovsArray;
 @end
 
 @implementation MTTBlindInfo
@@ -496,13 +449,13 @@ static MTTBlindLevelInfo* defaultMTTBlindLevelInfoInstance = nil;
 - (BOOL) hasLMttgameRoomId {
   return !!hasLMttgameRoomId_;
 }
-- (void) setHasLMttgameRoomId:(BOOL) _value_ {
-  hasLMttgameRoomId_ = !!_value_;
+- (void) setHasLMttgameRoomId:(BOOL) value_ {
+  hasLMttgameRoomId_ = !!value_;
 }
 @synthesize lMttgameRoomId;
 @synthesize vMttblindLevelInfovsArray;
 @dynamic vMttblindLevelInfovs;
-- (instancetype) init {
+- (id) init {
   if ((self = [super init])) {
     self.lMttgameRoomId = 0L;
   }
@@ -514,13 +467,13 @@ static MTTBlindInfo* defaultMTTBlindInfoInstance = nil;
     defaultMTTBlindInfoInstance = [[MTTBlindInfo alloc] init];
   }
 }
-+ (instancetype) defaultInstance {
++ (MTTBlindInfo*) defaultInstance {
   return defaultMTTBlindInfoInstance;
 }
-- (instancetype) defaultInstance {
+- (MTTBlindInfo*) defaultInstance {
   return defaultMTTBlindInfoInstance;
 }
-- (NSArray<MTTBlindLevelInfo*> *)vMttblindLevelInfovs {
+- (NSArray *)vMttblindLevelInfovs {
   return vMttblindLevelInfovsArray;
 }
 - (MTTBlindLevelInfo*)vMttblindLevelInfovsAtIndex:(NSUInteger)index {
@@ -608,17 +561,6 @@ static MTTBlindInfo* defaultMTTBlindInfoInstance = nil;
   }];
   [self.unknownFields writeDescriptionTo:output withIndent:indent];
 }
-- (void) storeInDictionary:(NSMutableDictionary *)dictionary {
-  if (self.hasLMttgameRoomId) {
-    [dictionary setObject: [NSNumber numberWithLongLong:self.lMttgameRoomId] forKey: @"lMttgameRoomId"];
-  }
-  for (MTTBlindLevelInfo* element in self.vMttblindLevelInfovsArray) {
-    NSMutableDictionary *elementDictionary = [NSMutableDictionary dictionary];
-    [element storeInDictionary:elementDictionary];
-    [dictionary setObject:[NSDictionary dictionaryWithDictionary:elementDictionary] forKey:@"vMttblindLevelInfovs"];
-  }
-  [self.unknownFields storeInDictionary:dictionary];
-}
 - (BOOL) isEqual:(id)other {
   if (other == self) {
     return YES;
@@ -647,26 +589,26 @@ static MTTBlindInfo* defaultMTTBlindInfoInstance = nil;
 @end
 
 @interface MTTBlindInfoBuilder()
-@property (strong) MTTBlindInfo* resultMttblindInfo;
+@property (strong) MTTBlindInfo* result;
 @end
 
 @implementation MTTBlindInfoBuilder
-@synthesize resultMttblindInfo;
-- (instancetype) init {
+@synthesize result;
+- (id) init {
   if ((self = [super init])) {
-    self.resultMttblindInfo = [[MTTBlindInfo alloc] init];
+    self.result = [[MTTBlindInfo alloc] init];
   }
   return self;
 }
 - (PBGeneratedMessage*) internalGetResult {
-  return resultMttblindInfo;
+  return result;
 }
 - (MTTBlindInfoBuilder*) clear {
-  self.resultMttblindInfo = [[MTTBlindInfo alloc] init];
+  self.result = [[MTTBlindInfo alloc] init];
   return self;
 }
 - (MTTBlindInfoBuilder*) clone {
-  return [MTTBlindInfo builderWithPrototype:resultMttblindInfo];
+  return [MTTBlindInfo builderWithPrototype:result];
 }
 - (MTTBlindInfo*) defaultInstance {
   return [MTTBlindInfo defaultInstance];
@@ -676,8 +618,8 @@ static MTTBlindInfo* defaultMTTBlindInfoInstance = nil;
   return [self buildPartial];
 }
 - (MTTBlindInfo*) buildPartial {
-  MTTBlindInfo* returnMe = resultMttblindInfo;
-  self.resultMttblindInfo = nil;
+  MTTBlindInfo* returnMe = result;
+  self.result = nil;
   return returnMe;
 }
 - (MTTBlindInfoBuilder*) mergeFrom:(MTTBlindInfo*) other {
@@ -688,10 +630,10 @@ static MTTBlindInfo* defaultMTTBlindInfoInstance = nil;
     [self setLMttgameRoomId:other.lMttgameRoomId];
   }
   if (other.vMttblindLevelInfovsArray.count > 0) {
-    if (resultMttblindInfo.vMttblindLevelInfovsArray == nil) {
-      resultMttblindInfo.vMttblindLevelInfovsArray = [[NSMutableArray alloc] initWithArray:other.vMttblindLevelInfovsArray];
+    if (result.vMttblindLevelInfovsArray == nil) {
+      result.vMttblindLevelInfovsArray = [[NSMutableArray alloc] initWithArray:other.vMttblindLevelInfovsArray];
     } else {
-      [resultMttblindInfo.vMttblindLevelInfovsArray addObjectsFromArray:other.vMttblindLevelInfovsArray];
+      [result.vMttblindLevelInfovsArray addObjectsFromArray:other.vMttblindLevelInfovsArray];
     }
   }
   [self mergeUnknownFields:other.unknownFields];
@@ -729,40 +671,40 @@ static MTTBlindInfo* defaultMTTBlindInfoInstance = nil;
   }
 }
 - (BOOL) hasLMttgameRoomId {
-  return resultMttblindInfo.hasLMttgameRoomId;
+  return result.hasLMttgameRoomId;
 }
 - (SInt64) lMttgameRoomId {
-  return resultMttblindInfo.lMttgameRoomId;
+  return result.lMttgameRoomId;
 }
 - (MTTBlindInfoBuilder*) setLMttgameRoomId:(SInt64) value {
-  resultMttblindInfo.hasLMttgameRoomId = YES;
-  resultMttblindInfo.lMttgameRoomId = value;
+  result.hasLMttgameRoomId = YES;
+  result.lMttgameRoomId = value;
   return self;
 }
 - (MTTBlindInfoBuilder*) clearLMttgameRoomId {
-  resultMttblindInfo.hasLMttgameRoomId = NO;
-  resultMttblindInfo.lMttgameRoomId = 0L;
+  result.hasLMttgameRoomId = NO;
+  result.lMttgameRoomId = 0L;
   return self;
 }
-- (NSMutableArray<MTTBlindLevelInfo*> *)vMttblindLevelInfovs {
-  return resultMttblindInfo.vMttblindLevelInfovsArray;
+- (NSMutableArray *)vMttblindLevelInfovs {
+  return result.vMttblindLevelInfovsArray;
 }
 - (MTTBlindLevelInfo*)vMttblindLevelInfovsAtIndex:(NSUInteger)index {
-  return [resultMttblindInfo vMttblindLevelInfovsAtIndex:index];
+  return [result vMttblindLevelInfovsAtIndex:index];
 }
 - (MTTBlindInfoBuilder *)addVMttblindLevelInfovs:(MTTBlindLevelInfo*)value {
-  if (resultMttblindInfo.vMttblindLevelInfovsArray == nil) {
-    resultMttblindInfo.vMttblindLevelInfovsArray = [[NSMutableArray alloc]init];
+  if (result.vMttblindLevelInfovsArray == nil) {
+    result.vMttblindLevelInfovsArray = [[NSMutableArray alloc]init];
   }
-  [resultMttblindInfo.vMttblindLevelInfovsArray addObject:value];
+  [result.vMttblindLevelInfovsArray addObject:value];
   return self;
 }
-- (MTTBlindInfoBuilder *)setVMttblindLevelInfovsArray:(NSArray<MTTBlindLevelInfo*> *)array {
-  resultMttblindInfo.vMttblindLevelInfovsArray = [[NSMutableArray alloc]initWithArray:array];
+- (MTTBlindInfoBuilder *)setVMttblindLevelInfovsArray:(NSArray *)array {
+  result.vMttblindLevelInfovsArray = [[NSMutableArray alloc]initWithArray:array];
   return self;
 }
 - (MTTBlindInfoBuilder *)clearVMttblindLevelInfovs {
-  resultMttblindInfo.vMttblindLevelInfovsArray = nil;
+  result.vMttblindLevelInfovsArray = nil;
   return self;
 }
 @end
@@ -777,18 +719,18 @@ static MTTBlindInfo* defaultMTTBlindInfoInstance = nil;
 - (BOOL) hasSLevel {
   return !!hasSLevel_;
 }
-- (void) setHasSLevel:(BOOL) _value_ {
-  hasSLevel_ = !!_value_;
+- (void) setHasSLevel:(BOOL) value_ {
+  hasSLevel_ = !!value_;
 }
 @synthesize sLevel;
 - (BOOL) hasSBonus {
   return !!hasSBonus_;
 }
-- (void) setHasSBonus:(BOOL) _value_ {
-  hasSBonus_ = !!_value_;
+- (void) setHasSBonus:(BOOL) value_ {
+  hasSBonus_ = !!value_;
 }
 @synthesize sBonus;
-- (instancetype) init {
+- (id) init {
   if ((self = [super init])) {
     self.sLevel = @"";
     self.sBonus = @"";
@@ -801,10 +743,10 @@ static MTTBonusLevelInfo* defaultMTTBonusLevelInfoInstance = nil;
     defaultMTTBonusLevelInfoInstance = [[MTTBonusLevelInfo alloc] init];
   }
 }
-+ (instancetype) defaultInstance {
++ (MTTBonusLevelInfo*) defaultInstance {
   return defaultMTTBonusLevelInfoInstance;
 }
-- (instancetype) defaultInstance {
+- (MTTBonusLevelInfo*) defaultInstance {
   return defaultMTTBonusLevelInfoInstance;
 }
 - (BOOL) isInitialized {
@@ -881,15 +823,6 @@ static MTTBonusLevelInfo* defaultMTTBonusLevelInfoInstance = nil;
   }
   [self.unknownFields writeDescriptionTo:output withIndent:indent];
 }
-- (void) storeInDictionary:(NSMutableDictionary *)dictionary {
-  if (self.hasSLevel) {
-    [dictionary setObject: self.sLevel forKey: @"sLevel"];
-  }
-  if (self.hasSBonus) {
-    [dictionary setObject: self.sBonus forKey: @"sBonus"];
-  }
-  [self.unknownFields storeInDictionary:dictionary];
-}
 - (BOOL) isEqual:(id)other {
   if (other == self) {
     return YES;
@@ -919,26 +852,26 @@ static MTTBonusLevelInfo* defaultMTTBonusLevelInfoInstance = nil;
 @end
 
 @interface MTTBonusLevelInfoBuilder()
-@property (strong) MTTBonusLevelInfo* resultMttbonusLevelInfo;
+@property (strong) MTTBonusLevelInfo* result;
 @end
 
 @implementation MTTBonusLevelInfoBuilder
-@synthesize resultMttbonusLevelInfo;
-- (instancetype) init {
+@synthesize result;
+- (id) init {
   if ((self = [super init])) {
-    self.resultMttbonusLevelInfo = [[MTTBonusLevelInfo alloc] init];
+    self.result = [[MTTBonusLevelInfo alloc] init];
   }
   return self;
 }
 - (PBGeneratedMessage*) internalGetResult {
-  return resultMttbonusLevelInfo;
+  return result;
 }
 - (MTTBonusLevelInfoBuilder*) clear {
-  self.resultMttbonusLevelInfo = [[MTTBonusLevelInfo alloc] init];
+  self.result = [[MTTBonusLevelInfo alloc] init];
   return self;
 }
 - (MTTBonusLevelInfoBuilder*) clone {
-  return [MTTBonusLevelInfo builderWithPrototype:resultMttbonusLevelInfo];
+  return [MTTBonusLevelInfo builderWithPrototype:result];
 }
 - (MTTBonusLevelInfo*) defaultInstance {
   return [MTTBonusLevelInfo defaultInstance];
@@ -948,8 +881,8 @@ static MTTBonusLevelInfo* defaultMTTBonusLevelInfoInstance = nil;
   return [self buildPartial];
 }
 - (MTTBonusLevelInfo*) buildPartial {
-  MTTBonusLevelInfo* returnMe = resultMttbonusLevelInfo;
-  self.resultMttbonusLevelInfo = nil;
+  MTTBonusLevelInfo* returnMe = result;
+  self.result = nil;
   return returnMe;
 }
 - (MTTBonusLevelInfoBuilder*) mergeFrom:(MTTBonusLevelInfo*) other {
@@ -995,35 +928,35 @@ static MTTBonusLevelInfo* defaultMTTBonusLevelInfoInstance = nil;
   }
 }
 - (BOOL) hasSLevel {
-  return resultMttbonusLevelInfo.hasSLevel;
+  return result.hasSLevel;
 }
 - (NSString*) sLevel {
-  return resultMttbonusLevelInfo.sLevel;
+  return result.sLevel;
 }
 - (MTTBonusLevelInfoBuilder*) setSLevel:(NSString*) value {
-  resultMttbonusLevelInfo.hasSLevel = YES;
-  resultMttbonusLevelInfo.sLevel = value;
+  result.hasSLevel = YES;
+  result.sLevel = value;
   return self;
 }
 - (MTTBonusLevelInfoBuilder*) clearSLevel {
-  resultMttbonusLevelInfo.hasSLevel = NO;
-  resultMttbonusLevelInfo.sLevel = @"";
+  result.hasSLevel = NO;
+  result.sLevel = @"";
   return self;
 }
 - (BOOL) hasSBonus {
-  return resultMttbonusLevelInfo.hasSBonus;
+  return result.hasSBonus;
 }
 - (NSString*) sBonus {
-  return resultMttbonusLevelInfo.sBonus;
+  return result.sBonus;
 }
 - (MTTBonusLevelInfoBuilder*) setSBonus:(NSString*) value {
-  resultMttbonusLevelInfo.hasSBonus = YES;
-  resultMttbonusLevelInfo.sBonus = value;
+  result.hasSBonus = YES;
+  result.sBonus = value;
   return self;
 }
 - (MTTBonusLevelInfoBuilder*) clearSBonus {
-  resultMttbonusLevelInfo.hasSBonus = NO;
-  resultMttbonusLevelInfo.sBonus = @"";
+  result.hasSBonus = NO;
+  result.sBonus = @"";
   return self;
 }
 @end
@@ -1042,46 +975,46 @@ static MTTBonusLevelInfo* defaultMTTBonusLevelInfoInstance = nil;
 - (BOOL) hasUuid {
   return !!hasUuid_;
 }
-- (void) setHasUuid:(BOOL) _value_ {
-  hasUuid_ = !!_value_;
+- (void) setHasUuid:(BOOL) value_ {
+  hasUuid_ = !!value_;
 }
 @synthesize uuid;
 - (BOOL) hasIRank {
   return !!hasIRank_;
 }
-- (void) setHasIRank:(BOOL) _value_ {
-  hasIRank_ = !!_value_;
+- (void) setHasIRank:(BOOL) value_ {
+  hasIRank_ = !!value_;
 }
 @synthesize iRank;
 - (BOOL) hasSNickname {
   return !!hasSNickname_;
 }
-- (void) setHasSNickname:(BOOL) _value_ {
-  hasSNickname_ = !!_value_;
+- (void) setHasSNickname:(BOOL) value_ {
+  hasSNickname_ = !!value_;
 }
 @synthesize sNickname;
 - (BOOL) hasLRemainStacks {
   return !!hasLRemainStacks_;
 }
-- (void) setHasLRemainStacks:(BOOL) _value_ {
-  hasLRemainStacks_ = !!_value_;
+- (void) setHasLRemainStacks:(BOOL) value_ {
+  hasLRemainStacks_ = !!value_;
 }
 @synthesize lRemainStacks;
 - (BOOL) hasBPlaying {
   return !!hasBPlaying_;
 }
-- (void) setHasBPlaying:(BOOL) _value_ {
-  hasBPlaying_ = !!_value_;
+- (void) setHasBPlaying:(BOOL) value_ {
+  hasBPlaying_ = !!value_;
 }
 @synthesize bPlaying;
 - (BOOL) hasITableIndex {
   return !!hasITableIndex_;
 }
-- (void) setHasITableIndex:(BOOL) _value_ {
-  hasITableIndex_ = !!_value_;
+- (void) setHasITableIndex:(BOOL) value_ {
+  hasITableIndex_ = !!value_;
 }
 @synthesize iTableIndex;
-- (instancetype) init {
+- (id) init {
   if ((self = [super init])) {
     self.uuid = 0L;
     self.iRank = 0;
@@ -1098,10 +1031,10 @@ static MTTUserInfo* defaultMTTUserInfoInstance = nil;
     defaultMTTUserInfoInstance = [[MTTUserInfo alloc] init];
   }
 }
-+ (instancetype) defaultInstance {
++ (MTTUserInfo*) defaultInstance {
   return defaultMTTUserInfoInstance;
 }
-- (instancetype) defaultInstance {
+- (MTTUserInfo*) defaultInstance {
   return defaultMTTUserInfoInstance;
 }
 - (BOOL) isInitialized {
@@ -1223,27 +1156,6 @@ static MTTUserInfo* defaultMTTUserInfoInstance = nil;
   }
   [self.unknownFields writeDescriptionTo:output withIndent:indent];
 }
-- (void) storeInDictionary:(NSMutableDictionary *)dictionary {
-  if (self.hasUuid) {
-    [dictionary setObject: [NSNumber numberWithLongLong:self.uuid] forKey: @"uuid"];
-  }
-  if (self.hasIRank) {
-    [dictionary setObject: [NSNumber numberWithInteger:self.iRank] forKey: @"iRank"];
-  }
-  if (self.hasSNickname) {
-    [dictionary setObject: self.sNickname forKey: @"sNickname"];
-  }
-  if (self.hasLRemainStacks) {
-    [dictionary setObject: [NSNumber numberWithLongLong:self.lRemainStacks] forKey: @"lRemainStacks"];
-  }
-  if (self.hasBPlaying) {
-    [dictionary setObject: [NSNumber numberWithInteger:self.bPlaying] forKey: @"bPlaying"];
-  }
-  if (self.hasITableIndex) {
-    [dictionary setObject: [NSNumber numberWithInteger:self.iTableIndex] forKey: @"iTableIndex"];
-  }
-  [self.unknownFields storeInDictionary:dictionary];
-}
 - (BOOL) isEqual:(id)other {
   if (other == self) {
     return YES;
@@ -1293,26 +1205,26 @@ static MTTUserInfo* defaultMTTUserInfoInstance = nil;
 @end
 
 @interface MTTUserInfoBuilder()
-@property (strong) MTTUserInfo* resultMttuserInfo;
+@property (strong) MTTUserInfo* result;
 @end
 
 @implementation MTTUserInfoBuilder
-@synthesize resultMttuserInfo;
-- (instancetype) init {
+@synthesize result;
+- (id) init {
   if ((self = [super init])) {
-    self.resultMttuserInfo = [[MTTUserInfo alloc] init];
+    self.result = [[MTTUserInfo alloc] init];
   }
   return self;
 }
 - (PBGeneratedMessage*) internalGetResult {
-  return resultMttuserInfo;
+  return result;
 }
 - (MTTUserInfoBuilder*) clear {
-  self.resultMttuserInfo = [[MTTUserInfo alloc] init];
+  self.result = [[MTTUserInfo alloc] init];
   return self;
 }
 - (MTTUserInfoBuilder*) clone {
-  return [MTTUserInfo builderWithPrototype:resultMttuserInfo];
+  return [MTTUserInfo builderWithPrototype:result];
 }
 - (MTTUserInfo*) defaultInstance {
   return [MTTUserInfo defaultInstance];
@@ -1322,8 +1234,8 @@ static MTTUserInfo* defaultMTTUserInfoInstance = nil;
   return [self buildPartial];
 }
 - (MTTUserInfo*) buildPartial {
-  MTTUserInfo* returnMe = resultMttuserInfo;
-  self.resultMttuserInfo = nil;
+  MTTUserInfo* returnMe = result;
+  self.result = nil;
   return returnMe;
 }
 - (MTTUserInfoBuilder*) mergeFrom:(MTTUserInfo*) other {
@@ -1397,106 +1309,106 @@ static MTTUserInfo* defaultMTTUserInfoInstance = nil;
   }
 }
 - (BOOL) hasUuid {
-  return resultMttuserInfo.hasUuid;
+  return result.hasUuid;
 }
 - (SInt64) uuid {
-  return resultMttuserInfo.uuid;
+  return result.uuid;
 }
 - (MTTUserInfoBuilder*) setUuid:(SInt64) value {
-  resultMttuserInfo.hasUuid = YES;
-  resultMttuserInfo.uuid = value;
+  result.hasUuid = YES;
+  result.uuid = value;
   return self;
 }
 - (MTTUserInfoBuilder*) clearUuid {
-  resultMttuserInfo.hasUuid = NO;
-  resultMttuserInfo.uuid = 0L;
+  result.hasUuid = NO;
+  result.uuid = 0L;
   return self;
 }
 - (BOOL) hasIRank {
-  return resultMttuserInfo.hasIRank;
+  return result.hasIRank;
 }
 - (SInt32) iRank {
-  return resultMttuserInfo.iRank;
+  return result.iRank;
 }
 - (MTTUserInfoBuilder*) setIRank:(SInt32) value {
-  resultMttuserInfo.hasIRank = YES;
-  resultMttuserInfo.iRank = value;
+  result.hasIRank = YES;
+  result.iRank = value;
   return self;
 }
 - (MTTUserInfoBuilder*) clearIRank {
-  resultMttuserInfo.hasIRank = NO;
-  resultMttuserInfo.iRank = 0;
+  result.hasIRank = NO;
+  result.iRank = 0;
   return self;
 }
 - (BOOL) hasSNickname {
-  return resultMttuserInfo.hasSNickname;
+  return result.hasSNickname;
 }
 - (NSString*) sNickname {
-  return resultMttuserInfo.sNickname;
+  return result.sNickname;
 }
 - (MTTUserInfoBuilder*) setSNickname:(NSString*) value {
-  resultMttuserInfo.hasSNickname = YES;
-  resultMttuserInfo.sNickname = value;
+  result.hasSNickname = YES;
+  result.sNickname = value;
   return self;
 }
 - (MTTUserInfoBuilder*) clearSNickname {
-  resultMttuserInfo.hasSNickname = NO;
-  resultMttuserInfo.sNickname = @"";
+  result.hasSNickname = NO;
+  result.sNickname = @"";
   return self;
 }
 - (BOOL) hasLRemainStacks {
-  return resultMttuserInfo.hasLRemainStacks;
+  return result.hasLRemainStacks;
 }
 - (SInt64) lRemainStacks {
-  return resultMttuserInfo.lRemainStacks;
+  return result.lRemainStacks;
 }
 - (MTTUserInfoBuilder*) setLRemainStacks:(SInt64) value {
-  resultMttuserInfo.hasLRemainStacks = YES;
-  resultMttuserInfo.lRemainStacks = value;
+  result.hasLRemainStacks = YES;
+  result.lRemainStacks = value;
   return self;
 }
 - (MTTUserInfoBuilder*) clearLRemainStacks {
-  resultMttuserInfo.hasLRemainStacks = NO;
-  resultMttuserInfo.lRemainStacks = 0L;
+  result.hasLRemainStacks = NO;
+  result.lRemainStacks = 0L;
   return self;
 }
 - (BOOL) hasBPlaying {
-  return resultMttuserInfo.hasBPlaying;
+  return result.hasBPlaying;
 }
 - (SInt32) bPlaying {
-  return resultMttuserInfo.bPlaying;
+  return result.bPlaying;
 }
 - (MTTUserInfoBuilder*) setBPlaying:(SInt32) value {
-  resultMttuserInfo.hasBPlaying = YES;
-  resultMttuserInfo.bPlaying = value;
+  result.hasBPlaying = YES;
+  result.bPlaying = value;
   return self;
 }
 - (MTTUserInfoBuilder*) clearBPlaying {
-  resultMttuserInfo.hasBPlaying = NO;
-  resultMttuserInfo.bPlaying = 0;
+  result.hasBPlaying = NO;
+  result.bPlaying = 0;
   return self;
 }
 - (BOOL) hasITableIndex {
-  return resultMttuserInfo.hasITableIndex;
+  return result.hasITableIndex;
 }
 - (SInt32) iTableIndex {
-  return resultMttuserInfo.iTableIndex;
+  return result.iTableIndex;
 }
 - (MTTUserInfoBuilder*) setITableIndex:(SInt32) value {
-  resultMttuserInfo.hasITableIndex = YES;
-  resultMttuserInfo.iTableIndex = value;
+  result.hasITableIndex = YES;
+  result.iTableIndex = value;
   return self;
 }
 - (MTTUserInfoBuilder*) clearITableIndex {
-  resultMttuserInfo.hasITableIndex = NO;
-  resultMttuserInfo.iTableIndex = 0;
+  result.hasITableIndex = NO;
+  result.iTableIndex = 0;
   return self;
 }
 @end
 
 @interface MTTUserInfos ()
 @property SInt64 lMttgameRoomId;
-@property (strong) NSMutableArray<MTTUserInfo*> * vMttuserInfosArray;
+@property (strong) NSMutableArray * vMttuserInfosArray;
 @property (strong) MTTUserInfo* stMttuserInfo;
 @property SInt32 iMtttotalUsers;
 @property SInt32 iMttperpageUsers;
@@ -1509,8 +1421,8 @@ static MTTUserInfo* defaultMTTUserInfoInstance = nil;
 - (BOOL) hasLMttgameRoomId {
   return !!hasLMttgameRoomId_;
 }
-- (void) setHasLMttgameRoomId:(BOOL) _value_ {
-  hasLMttgameRoomId_ = !!_value_;
+- (void) setHasLMttgameRoomId:(BOOL) value_ {
+  hasLMttgameRoomId_ = !!value_;
 }
 @synthesize lMttgameRoomId;
 @synthesize vMttuserInfosArray;
@@ -1518,39 +1430,39 @@ static MTTUserInfo* defaultMTTUserInfoInstance = nil;
 - (BOOL) hasStMttuserInfo {
   return !!hasStMttuserInfo_;
 }
-- (void) setHasStMttuserInfo:(BOOL) _value_ {
-  hasStMttuserInfo_ = !!_value_;
+- (void) setHasStMttuserInfo:(BOOL) value_ {
+  hasStMttuserInfo_ = !!value_;
 }
 @synthesize stMttuserInfo;
 - (BOOL) hasIMtttotalUsers {
   return !!hasIMtttotalUsers_;
 }
-- (void) setHasIMtttotalUsers:(BOOL) _value_ {
-  hasIMtttotalUsers_ = !!_value_;
+- (void) setHasIMtttotalUsers:(BOOL) value_ {
+  hasIMtttotalUsers_ = !!value_;
 }
 @synthesize iMtttotalUsers;
 - (BOOL) hasIMttperpageUsers {
   return !!hasIMttperpageUsers_;
 }
-- (void) setHasIMttperpageUsers:(BOOL) _value_ {
-  hasIMttperpageUsers_ = !!_value_;
+- (void) setHasIMttperpageUsers:(BOOL) value_ {
+  hasIMttperpageUsers_ = !!value_;
 }
 @synthesize iMttperpageUsers;
 - (BOOL) hasIMttremainUsers {
   return !!hasIMttremainUsers_;
 }
-- (void) setHasIMttremainUsers:(BOOL) _value_ {
-  hasIMttremainUsers_ = !!_value_;
+- (void) setHasIMttremainUsers:(BOOL) value_ {
+  hasIMttremainUsers_ = !!value_;
 }
 @synthesize iMttremainUsers;
 - (BOOL) hasIMtttotalReentryUsers {
   return !!hasIMtttotalReentryUsers_;
 }
-- (void) setHasIMtttotalReentryUsers:(BOOL) _value_ {
-  hasIMtttotalReentryUsers_ = !!_value_;
+- (void) setHasIMtttotalReentryUsers:(BOOL) value_ {
+  hasIMtttotalReentryUsers_ = !!value_;
 }
 @synthesize iMtttotalReentryUsers;
-- (instancetype) init {
+- (id) init {
   if ((self = [super init])) {
     self.lMttgameRoomId = 0L;
     self.stMttuserInfo = [MTTUserInfo defaultInstance];
@@ -1567,13 +1479,13 @@ static MTTUserInfos* defaultMTTUserInfosInstance = nil;
     defaultMTTUserInfosInstance = [[MTTUserInfos alloc] init];
   }
 }
-+ (instancetype) defaultInstance {
++ (MTTUserInfos*) defaultInstance {
   return defaultMTTUserInfosInstance;
 }
-- (instancetype) defaultInstance {
+- (MTTUserInfos*) defaultInstance {
   return defaultMTTUserInfosInstance;
 }
-- (NSArray<MTTUserInfo*> *)vMttuserInfos {
+- (NSArray *)vMttuserInfos {
   return vMttuserInfosArray;
 }
 - (MTTUserInfo*)vMttuserInfosAtIndex:(NSUInteger)index {
@@ -1714,34 +1626,6 @@ static MTTUserInfos* defaultMTTUserInfosInstance = nil;
   }
   [self.unknownFields writeDescriptionTo:output withIndent:indent];
 }
-- (void) storeInDictionary:(NSMutableDictionary *)dictionary {
-  if (self.hasLMttgameRoomId) {
-    [dictionary setObject: [NSNumber numberWithLongLong:self.lMttgameRoomId] forKey: @"lMttgameRoomId"];
-  }
-  for (MTTUserInfo* element in self.vMttuserInfosArray) {
-    NSMutableDictionary *elementDictionary = [NSMutableDictionary dictionary];
-    [element storeInDictionary:elementDictionary];
-    [dictionary setObject:[NSDictionary dictionaryWithDictionary:elementDictionary] forKey:@"vMttuserInfos"];
-  }
-  if (self.hasStMttuserInfo) {
-   NSMutableDictionary *messageDictionary = [NSMutableDictionary dictionary]; 
-   [self.stMttuserInfo storeInDictionary:messageDictionary];
-   [dictionary setObject:[NSDictionary dictionaryWithDictionary:messageDictionary] forKey:@"stMttuserInfo"];
-  }
-  if (self.hasIMtttotalUsers) {
-    [dictionary setObject: [NSNumber numberWithInteger:self.iMtttotalUsers] forKey: @"iMtttotalUsers"];
-  }
-  if (self.hasIMttperpageUsers) {
-    [dictionary setObject: [NSNumber numberWithInteger:self.iMttperpageUsers] forKey: @"iMttperpageUsers"];
-  }
-  if (self.hasIMttremainUsers) {
-    [dictionary setObject: [NSNumber numberWithInteger:self.iMttremainUsers] forKey: @"iMttremainUsers"];
-  }
-  if (self.hasIMtttotalReentryUsers) {
-    [dictionary setObject: [NSNumber numberWithInteger:self.iMtttotalReentryUsers] forKey: @"iMtttotalReentryUsers"];
-  }
-  [self.unknownFields storeInDictionary:dictionary];
-}
 - (BOOL) isEqual:(id)other {
   if (other == self) {
     return YES;
@@ -1795,26 +1679,26 @@ static MTTUserInfos* defaultMTTUserInfosInstance = nil;
 @end
 
 @interface MTTUserInfosBuilder()
-@property (strong) MTTUserInfos* resultMttuserInfos;
+@property (strong) MTTUserInfos* result;
 @end
 
 @implementation MTTUserInfosBuilder
-@synthesize resultMttuserInfos;
-- (instancetype) init {
+@synthesize result;
+- (id) init {
   if ((self = [super init])) {
-    self.resultMttuserInfos = [[MTTUserInfos alloc] init];
+    self.result = [[MTTUserInfos alloc] init];
   }
   return self;
 }
 - (PBGeneratedMessage*) internalGetResult {
-  return resultMttuserInfos;
+  return result;
 }
 - (MTTUserInfosBuilder*) clear {
-  self.resultMttuserInfos = [[MTTUserInfos alloc] init];
+  self.result = [[MTTUserInfos alloc] init];
   return self;
 }
 - (MTTUserInfosBuilder*) clone {
-  return [MTTUserInfos builderWithPrototype:resultMttuserInfos];
+  return [MTTUserInfos builderWithPrototype:result];
 }
 - (MTTUserInfos*) defaultInstance {
   return [MTTUserInfos defaultInstance];
@@ -1824,8 +1708,8 @@ static MTTUserInfos* defaultMTTUserInfosInstance = nil;
   return [self buildPartial];
 }
 - (MTTUserInfos*) buildPartial {
-  MTTUserInfos* returnMe = resultMttuserInfos;
-  self.resultMttuserInfos = nil;
+  MTTUserInfos* returnMe = result;
+  self.result = nil;
   return returnMe;
 }
 - (MTTUserInfosBuilder*) mergeFrom:(MTTUserInfos*) other {
@@ -1836,10 +1720,10 @@ static MTTUserInfos* defaultMTTUserInfosInstance = nil;
     [self setLMttgameRoomId:other.lMttgameRoomId];
   }
   if (other.vMttuserInfosArray.count > 0) {
-    if (resultMttuserInfos.vMttuserInfosArray == nil) {
-      resultMttuserInfos.vMttuserInfosArray = [[NSMutableArray alloc] initWithArray:other.vMttuserInfosArray];
+    if (result.vMttuserInfosArray == nil) {
+      result.vMttuserInfosArray = [[NSMutableArray alloc] initWithArray:other.vMttuserInfosArray];
     } else {
-      [resultMttuserInfos.vMttuserInfosArray addObjectsFromArray:other.vMttuserInfosArray];
+      [result.vMttuserInfosArray addObjectsFromArray:other.vMttuserInfosArray];
     }
   }
   if (other.hasStMttuserInfo) {
@@ -1917,134 +1801,134 @@ static MTTUserInfos* defaultMTTUserInfosInstance = nil;
   }
 }
 - (BOOL) hasLMttgameRoomId {
-  return resultMttuserInfos.hasLMttgameRoomId;
+  return result.hasLMttgameRoomId;
 }
 - (SInt64) lMttgameRoomId {
-  return resultMttuserInfos.lMttgameRoomId;
+  return result.lMttgameRoomId;
 }
 - (MTTUserInfosBuilder*) setLMttgameRoomId:(SInt64) value {
-  resultMttuserInfos.hasLMttgameRoomId = YES;
-  resultMttuserInfos.lMttgameRoomId = value;
+  result.hasLMttgameRoomId = YES;
+  result.lMttgameRoomId = value;
   return self;
 }
 - (MTTUserInfosBuilder*) clearLMttgameRoomId {
-  resultMttuserInfos.hasLMttgameRoomId = NO;
-  resultMttuserInfos.lMttgameRoomId = 0L;
+  result.hasLMttgameRoomId = NO;
+  result.lMttgameRoomId = 0L;
   return self;
 }
-- (NSMutableArray<MTTUserInfo*> *)vMttuserInfos {
-  return resultMttuserInfos.vMttuserInfosArray;
+- (NSMutableArray *)vMttuserInfos {
+  return result.vMttuserInfosArray;
 }
 - (MTTUserInfo*)vMttuserInfosAtIndex:(NSUInteger)index {
-  return [resultMttuserInfos vMttuserInfosAtIndex:index];
+  return [result vMttuserInfosAtIndex:index];
 }
 - (MTTUserInfosBuilder *)addVMttuserInfos:(MTTUserInfo*)value {
-  if (resultMttuserInfos.vMttuserInfosArray == nil) {
-    resultMttuserInfos.vMttuserInfosArray = [[NSMutableArray alloc]init];
+  if (result.vMttuserInfosArray == nil) {
+    result.vMttuserInfosArray = [[NSMutableArray alloc]init];
   }
-  [resultMttuserInfos.vMttuserInfosArray addObject:value];
+  [result.vMttuserInfosArray addObject:value];
   return self;
 }
-- (MTTUserInfosBuilder *)setVMttuserInfosArray:(NSArray<MTTUserInfo*> *)array {
-  resultMttuserInfos.vMttuserInfosArray = [[NSMutableArray alloc]initWithArray:array];
+- (MTTUserInfosBuilder *)setVMttuserInfosArray:(NSArray *)array {
+  result.vMttuserInfosArray = [[NSMutableArray alloc]initWithArray:array];
   return self;
 }
 - (MTTUserInfosBuilder *)clearVMttuserInfos {
-  resultMttuserInfos.vMttuserInfosArray = nil;
+  result.vMttuserInfosArray = nil;
   return self;
 }
 - (BOOL) hasStMttuserInfo {
-  return resultMttuserInfos.hasStMttuserInfo;
+  return result.hasStMttuserInfo;
 }
 - (MTTUserInfo*) stMttuserInfo {
-  return resultMttuserInfos.stMttuserInfo;
+  return result.stMttuserInfo;
 }
 - (MTTUserInfosBuilder*) setStMttuserInfo:(MTTUserInfo*) value {
-  resultMttuserInfos.hasStMttuserInfo = YES;
-  resultMttuserInfos.stMttuserInfo = value;
+  result.hasStMttuserInfo = YES;
+  result.stMttuserInfo = value;
   return self;
 }
 - (MTTUserInfosBuilder*) setStMttuserInfoBuilder:(MTTUserInfoBuilder*) builderForValue {
   return [self setStMttuserInfo:[builderForValue build]];
 }
 - (MTTUserInfosBuilder*) mergeStMttuserInfo:(MTTUserInfo*) value {
-  if (resultMttuserInfos.hasStMttuserInfo &&
-      resultMttuserInfos.stMttuserInfo != [MTTUserInfo defaultInstance]) {
-    resultMttuserInfos.stMttuserInfo =
-      [[[MTTUserInfo builderWithPrototype:resultMttuserInfos.stMttuserInfo] mergeFrom:value] buildPartial];
+  if (result.hasStMttuserInfo &&
+      result.stMttuserInfo != [MTTUserInfo defaultInstance]) {
+    result.stMttuserInfo =
+      [[[MTTUserInfo builderWithPrototype:result.stMttuserInfo] mergeFrom:value] buildPartial];
   } else {
-    resultMttuserInfos.stMttuserInfo = value;
+    result.stMttuserInfo = value;
   }
-  resultMttuserInfos.hasStMttuserInfo = YES;
+  result.hasStMttuserInfo = YES;
   return self;
 }
 - (MTTUserInfosBuilder*) clearStMttuserInfo {
-  resultMttuserInfos.hasStMttuserInfo = NO;
-  resultMttuserInfos.stMttuserInfo = [MTTUserInfo defaultInstance];
+  result.hasStMttuserInfo = NO;
+  result.stMttuserInfo = [MTTUserInfo defaultInstance];
   return self;
 }
 - (BOOL) hasIMtttotalUsers {
-  return resultMttuserInfos.hasIMtttotalUsers;
+  return result.hasIMtttotalUsers;
 }
 - (SInt32) iMtttotalUsers {
-  return resultMttuserInfos.iMtttotalUsers;
+  return result.iMtttotalUsers;
 }
 - (MTTUserInfosBuilder*) setIMtttotalUsers:(SInt32) value {
-  resultMttuserInfos.hasIMtttotalUsers = YES;
-  resultMttuserInfos.iMtttotalUsers = value;
+  result.hasIMtttotalUsers = YES;
+  result.iMtttotalUsers = value;
   return self;
 }
 - (MTTUserInfosBuilder*) clearIMtttotalUsers {
-  resultMttuserInfos.hasIMtttotalUsers = NO;
-  resultMttuserInfos.iMtttotalUsers = 0;
+  result.hasIMtttotalUsers = NO;
+  result.iMtttotalUsers = 0;
   return self;
 }
 - (BOOL) hasIMttperpageUsers {
-  return resultMttuserInfos.hasIMttperpageUsers;
+  return result.hasIMttperpageUsers;
 }
 - (SInt32) iMttperpageUsers {
-  return resultMttuserInfos.iMttperpageUsers;
+  return result.iMttperpageUsers;
 }
 - (MTTUserInfosBuilder*) setIMttperpageUsers:(SInt32) value {
-  resultMttuserInfos.hasIMttperpageUsers = YES;
-  resultMttuserInfos.iMttperpageUsers = value;
+  result.hasIMttperpageUsers = YES;
+  result.iMttperpageUsers = value;
   return self;
 }
 - (MTTUserInfosBuilder*) clearIMttperpageUsers {
-  resultMttuserInfos.hasIMttperpageUsers = NO;
-  resultMttuserInfos.iMttperpageUsers = 0;
+  result.hasIMttperpageUsers = NO;
+  result.iMttperpageUsers = 0;
   return self;
 }
 - (BOOL) hasIMttremainUsers {
-  return resultMttuserInfos.hasIMttremainUsers;
+  return result.hasIMttremainUsers;
 }
 - (SInt32) iMttremainUsers {
-  return resultMttuserInfos.iMttremainUsers;
+  return result.iMttremainUsers;
 }
 - (MTTUserInfosBuilder*) setIMttremainUsers:(SInt32) value {
-  resultMttuserInfos.hasIMttremainUsers = YES;
-  resultMttuserInfos.iMttremainUsers = value;
+  result.hasIMttremainUsers = YES;
+  result.iMttremainUsers = value;
   return self;
 }
 - (MTTUserInfosBuilder*) clearIMttremainUsers {
-  resultMttuserInfos.hasIMttremainUsers = NO;
-  resultMttuserInfos.iMttremainUsers = 0;
+  result.hasIMttremainUsers = NO;
+  result.iMttremainUsers = 0;
   return self;
 }
 - (BOOL) hasIMtttotalReentryUsers {
-  return resultMttuserInfos.hasIMtttotalReentryUsers;
+  return result.hasIMtttotalReentryUsers;
 }
 - (SInt32) iMtttotalReentryUsers {
-  return resultMttuserInfos.iMtttotalReentryUsers;
+  return result.iMtttotalReentryUsers;
 }
 - (MTTUserInfosBuilder*) setIMtttotalReentryUsers:(SInt32) value {
-  resultMttuserInfos.hasIMtttotalReentryUsers = YES;
-  resultMttuserInfos.iMtttotalReentryUsers = value;
+  result.hasIMtttotalReentryUsers = YES;
+  result.iMtttotalReentryUsers = value;
   return self;
 }
 - (MTTUserInfosBuilder*) clearIMtttotalReentryUsers {
-  resultMttuserInfos.hasIMtttotalReentryUsers = NO;
-  resultMttuserInfos.iMtttotalReentryUsers = 0;
+  result.hasIMtttotalReentryUsers = NO;
+  result.iMtttotalReentryUsers = 0;
   return self;
 }
 @end
@@ -2061,32 +1945,32 @@ static MTTUserInfos* defaultMTTUserInfosInstance = nil;
 - (BOOL) hasITableIndex {
   return !!hasITableIndex_;
 }
-- (void) setHasITableIndex:(BOOL) _value_ {
-  hasITableIndex_ = !!_value_;
+- (void) setHasITableIndex:(BOOL) value_ {
+  hasITableIndex_ = !!value_;
 }
 @synthesize iTableIndex;
 - (BOOL) hasIUserNums {
   return !!hasIUserNums_;
 }
-- (void) setHasIUserNums:(BOOL) _value_ {
-  hasIUserNums_ = !!_value_;
+- (void) setHasIUserNums:(BOOL) value_ {
+  hasIUserNums_ = !!value_;
 }
 @synthesize iUserNums;
 - (BOOL) hasLMinStacks {
   return !!hasLMinStacks_;
 }
-- (void) setHasLMinStacks:(BOOL) _value_ {
-  hasLMinStacks_ = !!_value_;
+- (void) setHasLMinStacks:(BOOL) value_ {
+  hasLMinStacks_ = !!value_;
 }
 @synthesize lMinStacks;
 - (BOOL) hasLMaxStacks {
   return !!hasLMaxStacks_;
 }
-- (void) setHasLMaxStacks:(BOOL) _value_ {
-  hasLMaxStacks_ = !!_value_;
+- (void) setHasLMaxStacks:(BOOL) value_ {
+  hasLMaxStacks_ = !!value_;
 }
 @synthesize lMaxStacks;
-- (instancetype) init {
+- (id) init {
   if ((self = [super init])) {
     self.iTableIndex = 0;
     self.iUserNums = 0;
@@ -2101,10 +1985,10 @@ static MTTTableInfo* defaultMTTTableInfoInstance = nil;
     defaultMTTTableInfoInstance = [[MTTTableInfo alloc] init];
   }
 }
-+ (instancetype) defaultInstance {
++ (MTTTableInfo*) defaultInstance {
   return defaultMTTTableInfoInstance;
 }
-- (instancetype) defaultInstance {
+- (MTTTableInfo*) defaultInstance {
   return defaultMTTTableInfoInstance;
 }
 - (BOOL) isInitialized {
@@ -2205,21 +2089,6 @@ static MTTTableInfo* defaultMTTTableInfoInstance = nil;
   }
   [self.unknownFields writeDescriptionTo:output withIndent:indent];
 }
-- (void) storeInDictionary:(NSMutableDictionary *)dictionary {
-  if (self.hasITableIndex) {
-    [dictionary setObject: [NSNumber numberWithInteger:self.iTableIndex] forKey: @"iTableIndex"];
-  }
-  if (self.hasIUserNums) {
-    [dictionary setObject: [NSNumber numberWithInteger:self.iUserNums] forKey: @"iUserNums"];
-  }
-  if (self.hasLMinStacks) {
-    [dictionary setObject: [NSNumber numberWithLongLong:self.lMinStacks] forKey: @"lMinStacks"];
-  }
-  if (self.hasLMaxStacks) {
-    [dictionary setObject: [NSNumber numberWithLongLong:self.lMaxStacks] forKey: @"lMaxStacks"];
-  }
-  [self.unknownFields storeInDictionary:dictionary];
-}
 - (BOOL) isEqual:(id)other {
   if (other == self) {
     return YES;
@@ -2259,26 +2128,26 @@ static MTTTableInfo* defaultMTTTableInfoInstance = nil;
 @end
 
 @interface MTTTableInfoBuilder()
-@property (strong) MTTTableInfo* resultMtttableInfo;
+@property (strong) MTTTableInfo* result;
 @end
 
 @implementation MTTTableInfoBuilder
-@synthesize resultMtttableInfo;
-- (instancetype) init {
+@synthesize result;
+- (id) init {
   if ((self = [super init])) {
-    self.resultMtttableInfo = [[MTTTableInfo alloc] init];
+    self.result = [[MTTTableInfo alloc] init];
   }
   return self;
 }
 - (PBGeneratedMessage*) internalGetResult {
-  return resultMtttableInfo;
+  return result;
 }
 - (MTTTableInfoBuilder*) clear {
-  self.resultMtttableInfo = [[MTTTableInfo alloc] init];
+  self.result = [[MTTTableInfo alloc] init];
   return self;
 }
 - (MTTTableInfoBuilder*) clone {
-  return [MTTTableInfo builderWithPrototype:resultMtttableInfo];
+  return [MTTTableInfo builderWithPrototype:result];
 }
 - (MTTTableInfo*) defaultInstance {
   return [MTTTableInfo defaultInstance];
@@ -2288,8 +2157,8 @@ static MTTTableInfo* defaultMTTTableInfoInstance = nil;
   return [self buildPartial];
 }
 - (MTTTableInfo*) buildPartial {
-  MTTTableInfo* returnMe = resultMtttableInfo;
-  self.resultMtttableInfo = nil;
+  MTTTableInfo* returnMe = result;
+  self.result = nil;
   return returnMe;
 }
 - (MTTTableInfoBuilder*) mergeFrom:(MTTTableInfo*) other {
@@ -2349,74 +2218,74 @@ static MTTTableInfo* defaultMTTTableInfoInstance = nil;
   }
 }
 - (BOOL) hasITableIndex {
-  return resultMtttableInfo.hasITableIndex;
+  return result.hasITableIndex;
 }
 - (SInt32) iTableIndex {
-  return resultMtttableInfo.iTableIndex;
+  return result.iTableIndex;
 }
 - (MTTTableInfoBuilder*) setITableIndex:(SInt32) value {
-  resultMtttableInfo.hasITableIndex = YES;
-  resultMtttableInfo.iTableIndex = value;
+  result.hasITableIndex = YES;
+  result.iTableIndex = value;
   return self;
 }
 - (MTTTableInfoBuilder*) clearITableIndex {
-  resultMtttableInfo.hasITableIndex = NO;
-  resultMtttableInfo.iTableIndex = 0;
+  result.hasITableIndex = NO;
+  result.iTableIndex = 0;
   return self;
 }
 - (BOOL) hasIUserNums {
-  return resultMtttableInfo.hasIUserNums;
+  return result.hasIUserNums;
 }
 - (SInt32) iUserNums {
-  return resultMtttableInfo.iUserNums;
+  return result.iUserNums;
 }
 - (MTTTableInfoBuilder*) setIUserNums:(SInt32) value {
-  resultMtttableInfo.hasIUserNums = YES;
-  resultMtttableInfo.iUserNums = value;
+  result.hasIUserNums = YES;
+  result.iUserNums = value;
   return self;
 }
 - (MTTTableInfoBuilder*) clearIUserNums {
-  resultMtttableInfo.hasIUserNums = NO;
-  resultMtttableInfo.iUserNums = 0;
+  result.hasIUserNums = NO;
+  result.iUserNums = 0;
   return self;
 }
 - (BOOL) hasLMinStacks {
-  return resultMtttableInfo.hasLMinStacks;
+  return result.hasLMinStacks;
 }
 - (SInt64) lMinStacks {
-  return resultMtttableInfo.lMinStacks;
+  return result.lMinStacks;
 }
 - (MTTTableInfoBuilder*) setLMinStacks:(SInt64) value {
-  resultMtttableInfo.hasLMinStacks = YES;
-  resultMtttableInfo.lMinStacks = value;
+  result.hasLMinStacks = YES;
+  result.lMinStacks = value;
   return self;
 }
 - (MTTTableInfoBuilder*) clearLMinStacks {
-  resultMtttableInfo.hasLMinStacks = NO;
-  resultMtttableInfo.lMinStacks = 0L;
+  result.hasLMinStacks = NO;
+  result.lMinStacks = 0L;
   return self;
 }
 - (BOOL) hasLMaxStacks {
-  return resultMtttableInfo.hasLMaxStacks;
+  return result.hasLMaxStacks;
 }
 - (SInt64) lMaxStacks {
-  return resultMtttableInfo.lMaxStacks;
+  return result.lMaxStacks;
 }
 - (MTTTableInfoBuilder*) setLMaxStacks:(SInt64) value {
-  resultMtttableInfo.hasLMaxStacks = YES;
-  resultMtttableInfo.lMaxStacks = value;
+  result.hasLMaxStacks = YES;
+  result.lMaxStacks = value;
   return self;
 }
 - (MTTTableInfoBuilder*) clearLMaxStacks {
-  resultMtttableInfo.hasLMaxStacks = NO;
-  resultMtttableInfo.lMaxStacks = 0L;
+  result.hasLMaxStacks = NO;
+  result.lMaxStacks = 0L;
   return self;
 }
 @end
 
 @interface MTTTableInfos ()
 @property SInt64 lMttgameRoomId;
-@property (strong) NSMutableArray<MTTTableInfo*> * vMtttableInfovsArray;
+@property (strong) NSMutableArray * vMtttableInfovsArray;
 @property SInt32 iTableIndex;
 @property SInt32 bInGame;
 @end
@@ -2426,8 +2295,8 @@ static MTTTableInfo* defaultMTTTableInfoInstance = nil;
 - (BOOL) hasLMttgameRoomId {
   return !!hasLMttgameRoomId_;
 }
-- (void) setHasLMttgameRoomId:(BOOL) _value_ {
-  hasLMttgameRoomId_ = !!_value_;
+- (void) setHasLMttgameRoomId:(BOOL) value_ {
+  hasLMttgameRoomId_ = !!value_;
 }
 @synthesize lMttgameRoomId;
 @synthesize vMtttableInfovsArray;
@@ -2435,18 +2304,18 @@ static MTTTableInfo* defaultMTTTableInfoInstance = nil;
 - (BOOL) hasITableIndex {
   return !!hasITableIndex_;
 }
-- (void) setHasITableIndex:(BOOL) _value_ {
-  hasITableIndex_ = !!_value_;
+- (void) setHasITableIndex:(BOOL) value_ {
+  hasITableIndex_ = !!value_;
 }
 @synthesize iTableIndex;
 - (BOOL) hasBInGame {
   return !!hasBInGame_;
 }
-- (void) setHasBInGame:(BOOL) _value_ {
-  hasBInGame_ = !!_value_;
+- (void) setHasBInGame:(BOOL) value_ {
+  hasBInGame_ = !!value_;
 }
 @synthesize bInGame;
-- (instancetype) init {
+- (id) init {
   if ((self = [super init])) {
     self.lMttgameRoomId = 0L;
     self.iTableIndex = 0;
@@ -2460,13 +2329,13 @@ static MTTTableInfos* defaultMTTTableInfosInstance = nil;
     defaultMTTTableInfosInstance = [[MTTTableInfos alloc] init];
   }
 }
-+ (instancetype) defaultInstance {
++ (MTTTableInfos*) defaultInstance {
   return defaultMTTTableInfosInstance;
 }
-- (instancetype) defaultInstance {
+- (MTTTableInfos*) defaultInstance {
   return defaultMTTTableInfosInstance;
 }
-- (NSArray<MTTTableInfo*> *)vMtttableInfovs {
+- (NSArray *)vMtttableInfovs {
   return vMtttableInfovsArray;
 }
 - (MTTTableInfo*)vMtttableInfovsAtIndex:(NSUInteger)index {
@@ -2578,23 +2447,6 @@ static MTTTableInfos* defaultMTTTableInfosInstance = nil;
   }
   [self.unknownFields writeDescriptionTo:output withIndent:indent];
 }
-- (void) storeInDictionary:(NSMutableDictionary *)dictionary {
-  if (self.hasLMttgameRoomId) {
-    [dictionary setObject: [NSNumber numberWithLongLong:self.lMttgameRoomId] forKey: @"lMttgameRoomId"];
-  }
-  for (MTTTableInfo* element in self.vMtttableInfovsArray) {
-    NSMutableDictionary *elementDictionary = [NSMutableDictionary dictionary];
-    [element storeInDictionary:elementDictionary];
-    [dictionary setObject:[NSDictionary dictionaryWithDictionary:elementDictionary] forKey:@"vMtttableInfovs"];
-  }
-  if (self.hasITableIndex) {
-    [dictionary setObject: [NSNumber numberWithInteger:self.iTableIndex] forKey: @"iTableIndex"];
-  }
-  if (self.hasBInGame) {
-    [dictionary setObject: [NSNumber numberWithInteger:self.bInGame] forKey: @"bInGame"];
-  }
-  [self.unknownFields storeInDictionary:dictionary];
-}
 - (BOOL) isEqual:(id)other {
   if (other == self) {
     return YES;
@@ -2633,26 +2485,26 @@ static MTTTableInfos* defaultMTTTableInfosInstance = nil;
 @end
 
 @interface MTTTableInfosBuilder()
-@property (strong) MTTTableInfos* resultMtttableInfos;
+@property (strong) MTTTableInfos* result;
 @end
 
 @implementation MTTTableInfosBuilder
-@synthesize resultMtttableInfos;
-- (instancetype) init {
+@synthesize result;
+- (id) init {
   if ((self = [super init])) {
-    self.resultMtttableInfos = [[MTTTableInfos alloc] init];
+    self.result = [[MTTTableInfos alloc] init];
   }
   return self;
 }
 - (PBGeneratedMessage*) internalGetResult {
-  return resultMtttableInfos;
+  return result;
 }
 - (MTTTableInfosBuilder*) clear {
-  self.resultMtttableInfos = [[MTTTableInfos alloc] init];
+  self.result = [[MTTTableInfos alloc] init];
   return self;
 }
 - (MTTTableInfosBuilder*) clone {
-  return [MTTTableInfos builderWithPrototype:resultMtttableInfos];
+  return [MTTTableInfos builderWithPrototype:result];
 }
 - (MTTTableInfos*) defaultInstance {
   return [MTTTableInfos defaultInstance];
@@ -2662,8 +2514,8 @@ static MTTTableInfos* defaultMTTTableInfosInstance = nil;
   return [self buildPartial];
 }
 - (MTTTableInfos*) buildPartial {
-  MTTTableInfos* returnMe = resultMtttableInfos;
-  self.resultMtttableInfos = nil;
+  MTTTableInfos* returnMe = result;
+  self.result = nil;
   return returnMe;
 }
 - (MTTTableInfosBuilder*) mergeFrom:(MTTTableInfos*) other {
@@ -2674,10 +2526,10 @@ static MTTTableInfos* defaultMTTTableInfosInstance = nil;
     [self setLMttgameRoomId:other.lMttgameRoomId];
   }
   if (other.vMtttableInfovsArray.count > 0) {
-    if (resultMtttableInfos.vMtttableInfovsArray == nil) {
-      resultMtttableInfos.vMtttableInfovsArray = [[NSMutableArray alloc] initWithArray:other.vMtttableInfovsArray];
+    if (result.vMtttableInfovsArray == nil) {
+      result.vMtttableInfovsArray = [[NSMutableArray alloc] initWithArray:other.vMtttableInfovsArray];
     } else {
-      [resultMtttableInfos.vMtttableInfovsArray addObjectsFromArray:other.vMtttableInfovsArray];
+      [result.vMtttableInfovsArray addObjectsFromArray:other.vMtttableInfovsArray];
     }
   }
   if (other.hasITableIndex) {
@@ -2729,72 +2581,72 @@ static MTTTableInfos* defaultMTTTableInfosInstance = nil;
   }
 }
 - (BOOL) hasLMttgameRoomId {
-  return resultMtttableInfos.hasLMttgameRoomId;
+  return result.hasLMttgameRoomId;
 }
 - (SInt64) lMttgameRoomId {
-  return resultMtttableInfos.lMttgameRoomId;
+  return result.lMttgameRoomId;
 }
 - (MTTTableInfosBuilder*) setLMttgameRoomId:(SInt64) value {
-  resultMtttableInfos.hasLMttgameRoomId = YES;
-  resultMtttableInfos.lMttgameRoomId = value;
+  result.hasLMttgameRoomId = YES;
+  result.lMttgameRoomId = value;
   return self;
 }
 - (MTTTableInfosBuilder*) clearLMttgameRoomId {
-  resultMtttableInfos.hasLMttgameRoomId = NO;
-  resultMtttableInfos.lMttgameRoomId = 0L;
+  result.hasLMttgameRoomId = NO;
+  result.lMttgameRoomId = 0L;
   return self;
 }
-- (NSMutableArray<MTTTableInfo*> *)vMtttableInfovs {
-  return resultMtttableInfos.vMtttableInfovsArray;
+- (NSMutableArray *)vMtttableInfovs {
+  return result.vMtttableInfovsArray;
 }
 - (MTTTableInfo*)vMtttableInfovsAtIndex:(NSUInteger)index {
-  return [resultMtttableInfos vMtttableInfovsAtIndex:index];
+  return [result vMtttableInfovsAtIndex:index];
 }
 - (MTTTableInfosBuilder *)addVMtttableInfovs:(MTTTableInfo*)value {
-  if (resultMtttableInfos.vMtttableInfovsArray == nil) {
-    resultMtttableInfos.vMtttableInfovsArray = [[NSMutableArray alloc]init];
+  if (result.vMtttableInfovsArray == nil) {
+    result.vMtttableInfovsArray = [[NSMutableArray alloc]init];
   }
-  [resultMtttableInfos.vMtttableInfovsArray addObject:value];
+  [result.vMtttableInfovsArray addObject:value];
   return self;
 }
-- (MTTTableInfosBuilder *)setVMtttableInfovsArray:(NSArray<MTTTableInfo*> *)array {
-  resultMtttableInfos.vMtttableInfovsArray = [[NSMutableArray alloc]initWithArray:array];
+- (MTTTableInfosBuilder *)setVMtttableInfovsArray:(NSArray *)array {
+  result.vMtttableInfovsArray = [[NSMutableArray alloc]initWithArray:array];
   return self;
 }
 - (MTTTableInfosBuilder *)clearVMtttableInfovs {
-  resultMtttableInfos.vMtttableInfovsArray = nil;
+  result.vMtttableInfovsArray = nil;
   return self;
 }
 - (BOOL) hasITableIndex {
-  return resultMtttableInfos.hasITableIndex;
+  return result.hasITableIndex;
 }
 - (SInt32) iTableIndex {
-  return resultMtttableInfos.iTableIndex;
+  return result.iTableIndex;
 }
 - (MTTTableInfosBuilder*) setITableIndex:(SInt32) value {
-  resultMtttableInfos.hasITableIndex = YES;
-  resultMtttableInfos.iTableIndex = value;
+  result.hasITableIndex = YES;
+  result.iTableIndex = value;
   return self;
 }
 - (MTTTableInfosBuilder*) clearITableIndex {
-  resultMtttableInfos.hasITableIndex = NO;
-  resultMtttableInfos.iTableIndex = 0;
+  result.hasITableIndex = NO;
+  result.iTableIndex = 0;
   return self;
 }
 - (BOOL) hasBInGame {
-  return resultMtttableInfos.hasBInGame;
+  return result.hasBInGame;
 }
 - (SInt32) bInGame {
-  return resultMtttableInfos.bInGame;
+  return result.bInGame;
 }
 - (MTTTableInfosBuilder*) setBInGame:(SInt32) value {
-  resultMtttableInfos.hasBInGame = YES;
-  resultMtttableInfos.bInGame = value;
+  result.hasBInGame = YES;
+  result.bInGame = value;
   return self;
 }
 - (MTTTableInfosBuilder*) clearBInGame {
-  resultMtttableInfos.hasBInGame = NO;
-  resultMtttableInfos.bInGame = 0;
+  result.hasBInGame = NO;
+  result.bInGame = 0;
   return self;
 }
 @end
@@ -2816,67 +2668,67 @@ static MTTTableInfos* defaultMTTTableInfosInstance = nil;
 - (BOOL) hasStMttgameRoomBaseInfo {
   return !!hasStMttgameRoomBaseInfo_;
 }
-- (void) setHasStMttgameRoomBaseInfo:(BOOL) _value_ {
-  hasStMttgameRoomBaseInfo_ = !!_value_;
+- (void) setHasStMttgameRoomBaseInfo:(BOOL) value_ {
+  hasStMttgameRoomBaseInfo_ = !!value_;
 }
 @synthesize stMttgameRoomBaseInfo;
 - (BOOL) hasLOriginalStacks {
   return !!hasLOriginalStacks_;
 }
-- (void) setHasLOriginalStacks:(BOOL) _value_ {
-  hasLOriginalStacks_ = !!_value_;
+- (void) setHasLOriginalStacks:(BOOL) value_ {
+  hasLOriginalStacks_ = !!value_;
 }
 @synthesize lOriginalStacks;
 - (BOOL) hasIPrepareInterval {
   return !!hasIPrepareInterval_;
 }
-- (void) setHasIPrepareInterval:(BOOL) _value_ {
-  hasIPrepareInterval_ = !!_value_;
+- (void) setHasIPrepareInterval:(BOOL) value_ {
+  hasIPrepareInterval_ = !!value_;
 }
 @synthesize iPrepareInterval;
 - (BOOL) hasLAverageStacks {
   return !!hasLAverageStacks_;
 }
-- (void) setHasLAverageStacks:(BOOL) _value_ {
-  hasLAverageStacks_ = !!_value_;
+- (void) setHasLAverageStacks:(BOOL) value_ {
+  hasLAverageStacks_ = !!value_;
 }
 @synthesize lAverageStacks;
 - (BOOL) hasLNextBlindTime {
   return !!hasLNextBlindTime_;
 }
-- (void) setHasLNextBlindTime:(BOOL) _value_ {
-  hasLNextBlindTime_ = !!_value_;
+- (void) setHasLNextBlindTime:(BOOL) value_ {
+  hasLNextBlindTime_ = !!value_;
 }
 @synthesize lNextBlindTime;
 - (BOOL) hasStCurrentMttblindLevelInfo {
   return !!hasStCurrentMttblindLevelInfo_;
 }
-- (void) setHasStCurrentMttblindLevelInfo:(BOOL) _value_ {
-  hasStCurrentMttblindLevelInfo_ = !!_value_;
+- (void) setHasStCurrentMttblindLevelInfo:(BOOL) value_ {
+  hasStCurrentMttblindLevelInfo_ = !!value_;
 }
 @synthesize stCurrentMttblindLevelInfo;
 - (BOOL) hasStNextMttblindLevelInfo {
   return !!hasStNextMttblindLevelInfo_;
 }
-- (void) setHasStNextMttblindLevelInfo:(BOOL) _value_ {
-  hasStNextMttblindLevelInfo_ = !!_value_;
+- (void) setHasStNextMttblindLevelInfo:(BOOL) value_ {
+  hasStNextMttblindLevelInfo_ = !!value_;
 }
 @synthesize stNextMttblindLevelInfo;
 - (BOOL) hasITotalReentryNums {
   return !!hasITotalReentryNums_;
 }
-- (void) setHasITotalReentryNums:(BOOL) _value_ {
-  hasITotalReentryNums_ = !!_value_;
+- (void) setHasITotalReentryNums:(BOOL) value_ {
+  hasITotalReentryNums_ = !!value_;
 }
 @synthesize iTotalReentryNums;
 - (BOOL) hasSMttdesc {
   return !!hasSMttdesc_;
 }
-- (void) setHasSMttdesc:(BOOL) _value_ {
-  hasSMttdesc_ = !!_value_;
+- (void) setHasSMttdesc:(BOOL) value_ {
+  hasSMttdesc_ = !!value_;
 }
 @synthesize sMttdesc;
-- (instancetype) init {
+- (id) init {
   if ((self = [super init])) {
     self.stMttgameRoomBaseInfo = [MTTGameRoomBaseInfo defaultInstance];
     self.lOriginalStacks = 0L;
@@ -2896,10 +2748,10 @@ static MTTGameRoomRealtimeInfo* defaultMTTGameRoomRealtimeInfoInstance = nil;
     defaultMTTGameRoomRealtimeInfoInstance = [[MTTGameRoomRealtimeInfo alloc] init];
   }
 }
-+ (instancetype) defaultInstance {
++ (MTTGameRoomRealtimeInfo*) defaultInstance {
   return defaultMTTGameRoomRealtimeInfoInstance;
 }
-- (instancetype) defaultInstance {
+- (MTTGameRoomRealtimeInfo*) defaultInstance {
   return defaultMTTGameRoomRealtimeInfoInstance;
 }
 - (BOOL) isInitialized {
@@ -3075,42 +2927,6 @@ static MTTGameRoomRealtimeInfo* defaultMTTGameRoomRealtimeInfoInstance = nil;
   }
   [self.unknownFields writeDescriptionTo:output withIndent:indent];
 }
-- (void) storeInDictionary:(NSMutableDictionary *)dictionary {
-  if (self.hasStMttgameRoomBaseInfo) {
-   NSMutableDictionary *messageDictionary = [NSMutableDictionary dictionary]; 
-   [self.stMttgameRoomBaseInfo storeInDictionary:messageDictionary];
-   [dictionary setObject:[NSDictionary dictionaryWithDictionary:messageDictionary] forKey:@"stMttgameRoomBaseInfo"];
-  }
-  if (self.hasLOriginalStacks) {
-    [dictionary setObject: [NSNumber numberWithLongLong:self.lOriginalStacks] forKey: @"lOriginalStacks"];
-  }
-  if (self.hasIPrepareInterval) {
-    [dictionary setObject: [NSNumber numberWithInteger:self.iPrepareInterval] forKey: @"iPrepareInterval"];
-  }
-  if (self.hasLAverageStacks) {
-    [dictionary setObject: [NSNumber numberWithLongLong:self.lAverageStacks] forKey: @"lAverageStacks"];
-  }
-  if (self.hasLNextBlindTime) {
-    [dictionary setObject: [NSNumber numberWithLongLong:self.lNextBlindTime] forKey: @"lNextBlindTime"];
-  }
-  if (self.hasStCurrentMttblindLevelInfo) {
-   NSMutableDictionary *messageDictionary = [NSMutableDictionary dictionary]; 
-   [self.stCurrentMttblindLevelInfo storeInDictionary:messageDictionary];
-   [dictionary setObject:[NSDictionary dictionaryWithDictionary:messageDictionary] forKey:@"stCurrentMttblindLevelInfo"];
-  }
-  if (self.hasStNextMttblindLevelInfo) {
-   NSMutableDictionary *messageDictionary = [NSMutableDictionary dictionary]; 
-   [self.stNextMttblindLevelInfo storeInDictionary:messageDictionary];
-   [dictionary setObject:[NSDictionary dictionaryWithDictionary:messageDictionary] forKey:@"stNextMttblindLevelInfo"];
-  }
-  if (self.hasITotalReentryNums) {
-    [dictionary setObject: [NSNumber numberWithInteger:self.iTotalReentryNums] forKey: @"iTotalReentryNums"];
-  }
-  if (self.hasSMttdesc) {
-    [dictionary setObject: self.sMttdesc forKey: @"sMttdesc"];
-  }
-  [self.unknownFields storeInDictionary:dictionary];
-}
 - (BOOL) isEqual:(id)other {
   if (other == self) {
     return YES;
@@ -3175,26 +2991,26 @@ static MTTGameRoomRealtimeInfo* defaultMTTGameRoomRealtimeInfoInstance = nil;
 @end
 
 @interface MTTGameRoomRealtimeInfoBuilder()
-@property (strong) MTTGameRoomRealtimeInfo* resultMttgameRoomRealtimeInfo;
+@property (strong) MTTGameRoomRealtimeInfo* result;
 @end
 
 @implementation MTTGameRoomRealtimeInfoBuilder
-@synthesize resultMttgameRoomRealtimeInfo;
-- (instancetype) init {
+@synthesize result;
+- (id) init {
   if ((self = [super init])) {
-    self.resultMttgameRoomRealtimeInfo = [[MTTGameRoomRealtimeInfo alloc] init];
+    self.result = [[MTTGameRoomRealtimeInfo alloc] init];
   }
   return self;
 }
 - (PBGeneratedMessage*) internalGetResult {
-  return resultMttgameRoomRealtimeInfo;
+  return result;
 }
 - (MTTGameRoomRealtimeInfoBuilder*) clear {
-  self.resultMttgameRoomRealtimeInfo = [[MTTGameRoomRealtimeInfo alloc] init];
+  self.result = [[MTTGameRoomRealtimeInfo alloc] init];
   return self;
 }
 - (MTTGameRoomRealtimeInfoBuilder*) clone {
-  return [MTTGameRoomRealtimeInfo builderWithPrototype:resultMttgameRoomRealtimeInfo];
+  return [MTTGameRoomRealtimeInfo builderWithPrototype:result];
 }
 - (MTTGameRoomRealtimeInfo*) defaultInstance {
   return [MTTGameRoomRealtimeInfo defaultInstance];
@@ -3204,8 +3020,8 @@ static MTTGameRoomRealtimeInfo* defaultMTTGameRoomRealtimeInfoInstance = nil;
   return [self buildPartial];
 }
 - (MTTGameRoomRealtimeInfo*) buildPartial {
-  MTTGameRoomRealtimeInfo* returnMe = resultMttgameRoomRealtimeInfo;
-  self.resultMttgameRoomRealtimeInfo = nil;
+  MTTGameRoomRealtimeInfo* returnMe = result;
+  self.result = nil;
   return returnMe;
 }
 - (MTTGameRoomRealtimeInfoBuilder*) mergeFrom:(MTTGameRoomRealtimeInfo*) other {
@@ -3315,189 +3131,189 @@ static MTTGameRoomRealtimeInfo* defaultMTTGameRoomRealtimeInfoInstance = nil;
   }
 }
 - (BOOL) hasStMttgameRoomBaseInfo {
-  return resultMttgameRoomRealtimeInfo.hasStMttgameRoomBaseInfo;
+  return result.hasStMttgameRoomBaseInfo;
 }
 - (MTTGameRoomBaseInfo*) stMttgameRoomBaseInfo {
-  return resultMttgameRoomRealtimeInfo.stMttgameRoomBaseInfo;
+  return result.stMttgameRoomBaseInfo;
 }
 - (MTTGameRoomRealtimeInfoBuilder*) setStMttgameRoomBaseInfo:(MTTGameRoomBaseInfo*) value {
-  resultMttgameRoomRealtimeInfo.hasStMttgameRoomBaseInfo = YES;
-  resultMttgameRoomRealtimeInfo.stMttgameRoomBaseInfo = value;
+  result.hasStMttgameRoomBaseInfo = YES;
+  result.stMttgameRoomBaseInfo = value;
   return self;
 }
 - (MTTGameRoomRealtimeInfoBuilder*) setStMttgameRoomBaseInfoBuilder:(MTTGameRoomBaseInfoBuilder*) builderForValue {
   return [self setStMttgameRoomBaseInfo:[builderForValue build]];
 }
 - (MTTGameRoomRealtimeInfoBuilder*) mergeStMttgameRoomBaseInfo:(MTTGameRoomBaseInfo*) value {
-  if (resultMttgameRoomRealtimeInfo.hasStMttgameRoomBaseInfo &&
-      resultMttgameRoomRealtimeInfo.stMttgameRoomBaseInfo != [MTTGameRoomBaseInfo defaultInstance]) {
-    resultMttgameRoomRealtimeInfo.stMttgameRoomBaseInfo =
-      [[[MTTGameRoomBaseInfo builderWithPrototype:resultMttgameRoomRealtimeInfo.stMttgameRoomBaseInfo] mergeFrom:value] buildPartial];
+  if (result.hasStMttgameRoomBaseInfo &&
+      result.stMttgameRoomBaseInfo != [MTTGameRoomBaseInfo defaultInstance]) {
+    result.stMttgameRoomBaseInfo =
+      [[[MTTGameRoomBaseInfo builderWithPrototype:result.stMttgameRoomBaseInfo] mergeFrom:value] buildPartial];
   } else {
-    resultMttgameRoomRealtimeInfo.stMttgameRoomBaseInfo = value;
+    result.stMttgameRoomBaseInfo = value;
   }
-  resultMttgameRoomRealtimeInfo.hasStMttgameRoomBaseInfo = YES;
+  result.hasStMttgameRoomBaseInfo = YES;
   return self;
 }
 - (MTTGameRoomRealtimeInfoBuilder*) clearStMttgameRoomBaseInfo {
-  resultMttgameRoomRealtimeInfo.hasStMttgameRoomBaseInfo = NO;
-  resultMttgameRoomRealtimeInfo.stMttgameRoomBaseInfo = [MTTGameRoomBaseInfo defaultInstance];
+  result.hasStMttgameRoomBaseInfo = NO;
+  result.stMttgameRoomBaseInfo = [MTTGameRoomBaseInfo defaultInstance];
   return self;
 }
 - (BOOL) hasLOriginalStacks {
-  return resultMttgameRoomRealtimeInfo.hasLOriginalStacks;
+  return result.hasLOriginalStacks;
 }
 - (SInt64) lOriginalStacks {
-  return resultMttgameRoomRealtimeInfo.lOriginalStacks;
+  return result.lOriginalStacks;
 }
 - (MTTGameRoomRealtimeInfoBuilder*) setLOriginalStacks:(SInt64) value {
-  resultMttgameRoomRealtimeInfo.hasLOriginalStacks = YES;
-  resultMttgameRoomRealtimeInfo.lOriginalStacks = value;
+  result.hasLOriginalStacks = YES;
+  result.lOriginalStacks = value;
   return self;
 }
 - (MTTGameRoomRealtimeInfoBuilder*) clearLOriginalStacks {
-  resultMttgameRoomRealtimeInfo.hasLOriginalStacks = NO;
-  resultMttgameRoomRealtimeInfo.lOriginalStacks = 0L;
+  result.hasLOriginalStacks = NO;
+  result.lOriginalStacks = 0L;
   return self;
 }
 - (BOOL) hasIPrepareInterval {
-  return resultMttgameRoomRealtimeInfo.hasIPrepareInterval;
+  return result.hasIPrepareInterval;
 }
 - (SInt32) iPrepareInterval {
-  return resultMttgameRoomRealtimeInfo.iPrepareInterval;
+  return result.iPrepareInterval;
 }
 - (MTTGameRoomRealtimeInfoBuilder*) setIPrepareInterval:(SInt32) value {
-  resultMttgameRoomRealtimeInfo.hasIPrepareInterval = YES;
-  resultMttgameRoomRealtimeInfo.iPrepareInterval = value;
+  result.hasIPrepareInterval = YES;
+  result.iPrepareInterval = value;
   return self;
 }
 - (MTTGameRoomRealtimeInfoBuilder*) clearIPrepareInterval {
-  resultMttgameRoomRealtimeInfo.hasIPrepareInterval = NO;
-  resultMttgameRoomRealtimeInfo.iPrepareInterval = 0;
+  result.hasIPrepareInterval = NO;
+  result.iPrepareInterval = 0;
   return self;
 }
 - (BOOL) hasLAverageStacks {
-  return resultMttgameRoomRealtimeInfo.hasLAverageStacks;
+  return result.hasLAverageStacks;
 }
 - (SInt64) lAverageStacks {
-  return resultMttgameRoomRealtimeInfo.lAverageStacks;
+  return result.lAverageStacks;
 }
 - (MTTGameRoomRealtimeInfoBuilder*) setLAverageStacks:(SInt64) value {
-  resultMttgameRoomRealtimeInfo.hasLAverageStacks = YES;
-  resultMttgameRoomRealtimeInfo.lAverageStacks = value;
+  result.hasLAverageStacks = YES;
+  result.lAverageStacks = value;
   return self;
 }
 - (MTTGameRoomRealtimeInfoBuilder*) clearLAverageStacks {
-  resultMttgameRoomRealtimeInfo.hasLAverageStacks = NO;
-  resultMttgameRoomRealtimeInfo.lAverageStacks = 0L;
+  result.hasLAverageStacks = NO;
+  result.lAverageStacks = 0L;
   return self;
 }
 - (BOOL) hasLNextBlindTime {
-  return resultMttgameRoomRealtimeInfo.hasLNextBlindTime;
+  return result.hasLNextBlindTime;
 }
 - (SInt64) lNextBlindTime {
-  return resultMttgameRoomRealtimeInfo.lNextBlindTime;
+  return result.lNextBlindTime;
 }
 - (MTTGameRoomRealtimeInfoBuilder*) setLNextBlindTime:(SInt64) value {
-  resultMttgameRoomRealtimeInfo.hasLNextBlindTime = YES;
-  resultMttgameRoomRealtimeInfo.lNextBlindTime = value;
+  result.hasLNextBlindTime = YES;
+  result.lNextBlindTime = value;
   return self;
 }
 - (MTTGameRoomRealtimeInfoBuilder*) clearLNextBlindTime {
-  resultMttgameRoomRealtimeInfo.hasLNextBlindTime = NO;
-  resultMttgameRoomRealtimeInfo.lNextBlindTime = 0L;
+  result.hasLNextBlindTime = NO;
+  result.lNextBlindTime = 0L;
   return self;
 }
 - (BOOL) hasStCurrentMttblindLevelInfo {
-  return resultMttgameRoomRealtimeInfo.hasStCurrentMttblindLevelInfo;
+  return result.hasStCurrentMttblindLevelInfo;
 }
 - (MTTBlindLevelInfo*) stCurrentMttblindLevelInfo {
-  return resultMttgameRoomRealtimeInfo.stCurrentMttblindLevelInfo;
+  return result.stCurrentMttblindLevelInfo;
 }
 - (MTTGameRoomRealtimeInfoBuilder*) setStCurrentMttblindLevelInfo:(MTTBlindLevelInfo*) value {
-  resultMttgameRoomRealtimeInfo.hasStCurrentMttblindLevelInfo = YES;
-  resultMttgameRoomRealtimeInfo.stCurrentMttblindLevelInfo = value;
+  result.hasStCurrentMttblindLevelInfo = YES;
+  result.stCurrentMttblindLevelInfo = value;
   return self;
 }
 - (MTTGameRoomRealtimeInfoBuilder*) setStCurrentMttblindLevelInfoBuilder:(MTTBlindLevelInfoBuilder*) builderForValue {
   return [self setStCurrentMttblindLevelInfo:[builderForValue build]];
 }
 - (MTTGameRoomRealtimeInfoBuilder*) mergeStCurrentMttblindLevelInfo:(MTTBlindLevelInfo*) value {
-  if (resultMttgameRoomRealtimeInfo.hasStCurrentMttblindLevelInfo &&
-      resultMttgameRoomRealtimeInfo.stCurrentMttblindLevelInfo != [MTTBlindLevelInfo defaultInstance]) {
-    resultMttgameRoomRealtimeInfo.stCurrentMttblindLevelInfo =
-      [[[MTTBlindLevelInfo builderWithPrototype:resultMttgameRoomRealtimeInfo.stCurrentMttblindLevelInfo] mergeFrom:value] buildPartial];
+  if (result.hasStCurrentMttblindLevelInfo &&
+      result.stCurrentMttblindLevelInfo != [MTTBlindLevelInfo defaultInstance]) {
+    result.stCurrentMttblindLevelInfo =
+      [[[MTTBlindLevelInfo builderWithPrototype:result.stCurrentMttblindLevelInfo] mergeFrom:value] buildPartial];
   } else {
-    resultMttgameRoomRealtimeInfo.stCurrentMttblindLevelInfo = value;
+    result.stCurrentMttblindLevelInfo = value;
   }
-  resultMttgameRoomRealtimeInfo.hasStCurrentMttblindLevelInfo = YES;
+  result.hasStCurrentMttblindLevelInfo = YES;
   return self;
 }
 - (MTTGameRoomRealtimeInfoBuilder*) clearStCurrentMttblindLevelInfo {
-  resultMttgameRoomRealtimeInfo.hasStCurrentMttblindLevelInfo = NO;
-  resultMttgameRoomRealtimeInfo.stCurrentMttblindLevelInfo = [MTTBlindLevelInfo defaultInstance];
+  result.hasStCurrentMttblindLevelInfo = NO;
+  result.stCurrentMttblindLevelInfo = [MTTBlindLevelInfo defaultInstance];
   return self;
 }
 - (BOOL) hasStNextMttblindLevelInfo {
-  return resultMttgameRoomRealtimeInfo.hasStNextMttblindLevelInfo;
+  return result.hasStNextMttblindLevelInfo;
 }
 - (MTTBlindLevelInfo*) stNextMttblindLevelInfo {
-  return resultMttgameRoomRealtimeInfo.stNextMttblindLevelInfo;
+  return result.stNextMttblindLevelInfo;
 }
 - (MTTGameRoomRealtimeInfoBuilder*) setStNextMttblindLevelInfo:(MTTBlindLevelInfo*) value {
-  resultMttgameRoomRealtimeInfo.hasStNextMttblindLevelInfo = YES;
-  resultMttgameRoomRealtimeInfo.stNextMttblindLevelInfo = value;
+  result.hasStNextMttblindLevelInfo = YES;
+  result.stNextMttblindLevelInfo = value;
   return self;
 }
 - (MTTGameRoomRealtimeInfoBuilder*) setStNextMttblindLevelInfoBuilder:(MTTBlindLevelInfoBuilder*) builderForValue {
   return [self setStNextMttblindLevelInfo:[builderForValue build]];
 }
 - (MTTGameRoomRealtimeInfoBuilder*) mergeStNextMttblindLevelInfo:(MTTBlindLevelInfo*) value {
-  if (resultMttgameRoomRealtimeInfo.hasStNextMttblindLevelInfo &&
-      resultMttgameRoomRealtimeInfo.stNextMttblindLevelInfo != [MTTBlindLevelInfo defaultInstance]) {
-    resultMttgameRoomRealtimeInfo.stNextMttblindLevelInfo =
-      [[[MTTBlindLevelInfo builderWithPrototype:resultMttgameRoomRealtimeInfo.stNextMttblindLevelInfo] mergeFrom:value] buildPartial];
+  if (result.hasStNextMttblindLevelInfo &&
+      result.stNextMttblindLevelInfo != [MTTBlindLevelInfo defaultInstance]) {
+    result.stNextMttblindLevelInfo =
+      [[[MTTBlindLevelInfo builderWithPrototype:result.stNextMttblindLevelInfo] mergeFrom:value] buildPartial];
   } else {
-    resultMttgameRoomRealtimeInfo.stNextMttblindLevelInfo = value;
+    result.stNextMttblindLevelInfo = value;
   }
-  resultMttgameRoomRealtimeInfo.hasStNextMttblindLevelInfo = YES;
+  result.hasStNextMttblindLevelInfo = YES;
   return self;
 }
 - (MTTGameRoomRealtimeInfoBuilder*) clearStNextMttblindLevelInfo {
-  resultMttgameRoomRealtimeInfo.hasStNextMttblindLevelInfo = NO;
-  resultMttgameRoomRealtimeInfo.stNextMttblindLevelInfo = [MTTBlindLevelInfo defaultInstance];
+  result.hasStNextMttblindLevelInfo = NO;
+  result.stNextMttblindLevelInfo = [MTTBlindLevelInfo defaultInstance];
   return self;
 }
 - (BOOL) hasITotalReentryNums {
-  return resultMttgameRoomRealtimeInfo.hasITotalReentryNums;
+  return result.hasITotalReentryNums;
 }
 - (SInt32) iTotalReentryNums {
-  return resultMttgameRoomRealtimeInfo.iTotalReentryNums;
+  return result.iTotalReentryNums;
 }
 - (MTTGameRoomRealtimeInfoBuilder*) setITotalReentryNums:(SInt32) value {
-  resultMttgameRoomRealtimeInfo.hasITotalReentryNums = YES;
-  resultMttgameRoomRealtimeInfo.iTotalReentryNums = value;
+  result.hasITotalReentryNums = YES;
+  result.iTotalReentryNums = value;
   return self;
 }
 - (MTTGameRoomRealtimeInfoBuilder*) clearITotalReentryNums {
-  resultMttgameRoomRealtimeInfo.hasITotalReentryNums = NO;
-  resultMttgameRoomRealtimeInfo.iTotalReentryNums = 0;
+  result.hasITotalReentryNums = NO;
+  result.iTotalReentryNums = 0;
   return self;
 }
 - (BOOL) hasSMttdesc {
-  return resultMttgameRoomRealtimeInfo.hasSMttdesc;
+  return result.hasSMttdesc;
 }
 - (NSString*) sMttdesc {
-  return resultMttgameRoomRealtimeInfo.sMttdesc;
+  return result.sMttdesc;
 }
 - (MTTGameRoomRealtimeInfoBuilder*) setSMttdesc:(NSString*) value {
-  resultMttgameRoomRealtimeInfo.hasSMttdesc = YES;
-  resultMttgameRoomRealtimeInfo.sMttdesc = value;
+  result.hasSMttdesc = YES;
+  result.sMttdesc = value;
   return self;
 }
 - (MTTGameRoomRealtimeInfoBuilder*) clearSMttdesc {
-  resultMttgameRoomRealtimeInfo.hasSMttdesc = NO;
-  resultMttgameRoomRealtimeInfo.sMttdesc = @"";
+  result.hasSMttdesc = NO;
+  result.sMttdesc = @"";
   return self;
 }
 @end
@@ -3507,7 +3323,7 @@ static MTTGameRoomRealtimeInfo* defaultMTTGameRoomRealtimeInfoInstance = nil;
 @property (strong) NSString* sTotalBounds;
 @property SInt32 iBounsLimit;
 @property SInt32 iRemainPlayersNum;
-@property (strong) NSMutableArray<MTTBonusLevelInfo*> * vMttbonusLevelInfosArray;
+@property (strong) NSMutableArray * vMttbonusLevelInfosArray;
 @property (strong) MTTBonusLevelInfo* stNextMttbonusLevelInfo;
 @end
 
@@ -3516,29 +3332,29 @@ static MTTGameRoomRealtimeInfo* defaultMTTGameRoomRealtimeInfoInstance = nil;
 - (BOOL) hasLMttgameRoomId {
   return !!hasLMttgameRoomId_;
 }
-- (void) setHasLMttgameRoomId:(BOOL) _value_ {
-  hasLMttgameRoomId_ = !!_value_;
+- (void) setHasLMttgameRoomId:(BOOL) value_ {
+  hasLMttgameRoomId_ = !!value_;
 }
 @synthesize lMttgameRoomId;
 - (BOOL) hasSTotalBounds {
   return !!hasSTotalBounds_;
 }
-- (void) setHasSTotalBounds:(BOOL) _value_ {
-  hasSTotalBounds_ = !!_value_;
+- (void) setHasSTotalBounds:(BOOL) value_ {
+  hasSTotalBounds_ = !!value_;
 }
 @synthesize sTotalBounds;
 - (BOOL) hasIBounsLimit {
   return !!hasIBounsLimit_;
 }
-- (void) setHasIBounsLimit:(BOOL) _value_ {
-  hasIBounsLimit_ = !!_value_;
+- (void) setHasIBounsLimit:(BOOL) value_ {
+  hasIBounsLimit_ = !!value_;
 }
 @synthesize iBounsLimit;
 - (BOOL) hasIRemainPlayersNum {
   return !!hasIRemainPlayersNum_;
 }
-- (void) setHasIRemainPlayersNum:(BOOL) _value_ {
-  hasIRemainPlayersNum_ = !!_value_;
+- (void) setHasIRemainPlayersNum:(BOOL) value_ {
+  hasIRemainPlayersNum_ = !!value_;
 }
 @synthesize iRemainPlayersNum;
 @synthesize vMttbonusLevelInfosArray;
@@ -3546,11 +3362,11 @@ static MTTGameRoomRealtimeInfo* defaultMTTGameRoomRealtimeInfoInstance = nil;
 - (BOOL) hasStNextMttbonusLevelInfo {
   return !!hasStNextMttbonusLevelInfo_;
 }
-- (void) setHasStNextMttbonusLevelInfo:(BOOL) _value_ {
-  hasStNextMttbonusLevelInfo_ = !!_value_;
+- (void) setHasStNextMttbonusLevelInfo:(BOOL) value_ {
+  hasStNextMttbonusLevelInfo_ = !!value_;
 }
 @synthesize stNextMttbonusLevelInfo;
-- (instancetype) init {
+- (id) init {
   if ((self = [super init])) {
     self.lMttgameRoomId = 0L;
     self.sTotalBounds = @"";
@@ -3566,13 +3382,13 @@ static MTTBonusInfo* defaultMTTBonusInfoInstance = nil;
     defaultMTTBonusInfoInstance = [[MTTBonusInfo alloc] init];
   }
 }
-+ (instancetype) defaultInstance {
++ (MTTBonusInfo*) defaultInstance {
   return defaultMTTBonusInfoInstance;
 }
-- (instancetype) defaultInstance {
+- (MTTBonusInfo*) defaultInstance {
   return defaultMTTBonusInfoInstance;
 }
-- (NSArray<MTTBonusLevelInfo*> *)vMttbonusLevelInfos {
+- (NSArray *)vMttbonusLevelInfos {
   return vMttbonusLevelInfosArray;
 }
 - (MTTBonusLevelInfo*)vMttbonusLevelInfosAtIndex:(NSUInteger)index {
@@ -3713,31 +3529,6 @@ static MTTBonusInfo* defaultMTTBonusInfoInstance = nil;
   }
   [self.unknownFields writeDescriptionTo:output withIndent:indent];
 }
-- (void) storeInDictionary:(NSMutableDictionary *)dictionary {
-  if (self.hasLMttgameRoomId) {
-    [dictionary setObject: [NSNumber numberWithLongLong:self.lMttgameRoomId] forKey: @"lMttgameRoomId"];
-  }
-  if (self.hasSTotalBounds) {
-    [dictionary setObject: self.sTotalBounds forKey: @"sTotalBounds"];
-  }
-  if (self.hasIBounsLimit) {
-    [dictionary setObject: [NSNumber numberWithInteger:self.iBounsLimit] forKey: @"iBounsLimit"];
-  }
-  if (self.hasIRemainPlayersNum) {
-    [dictionary setObject: [NSNumber numberWithInteger:self.iRemainPlayersNum] forKey: @"iRemainPlayersNum"];
-  }
-  for (MTTBonusLevelInfo* element in self.vMttbonusLevelInfosArray) {
-    NSMutableDictionary *elementDictionary = [NSMutableDictionary dictionary];
-    [element storeInDictionary:elementDictionary];
-    [dictionary setObject:[NSDictionary dictionaryWithDictionary:elementDictionary] forKey:@"vMttbonusLevelInfos"];
-  }
-  if (self.hasStNextMttbonusLevelInfo) {
-   NSMutableDictionary *messageDictionary = [NSMutableDictionary dictionary]; 
-   [self.stNextMttbonusLevelInfo storeInDictionary:messageDictionary];
-   [dictionary setObject:[NSDictionary dictionaryWithDictionary:messageDictionary] forKey:@"stNextMttbonusLevelInfo"];
-  }
-  [self.unknownFields storeInDictionary:dictionary];
-}
 - (BOOL) isEqual:(id)other {
   if (other == self) {
     return YES;
@@ -3786,26 +3577,26 @@ static MTTBonusInfo* defaultMTTBonusInfoInstance = nil;
 @end
 
 @interface MTTBonusInfoBuilder()
-@property (strong) MTTBonusInfo* resultMttbonusInfo;
+@property (strong) MTTBonusInfo* result;
 @end
 
 @implementation MTTBonusInfoBuilder
-@synthesize resultMttbonusInfo;
-- (instancetype) init {
+@synthesize result;
+- (id) init {
   if ((self = [super init])) {
-    self.resultMttbonusInfo = [[MTTBonusInfo alloc] init];
+    self.result = [[MTTBonusInfo alloc] init];
   }
   return self;
 }
 - (PBGeneratedMessage*) internalGetResult {
-  return resultMttbonusInfo;
+  return result;
 }
 - (MTTBonusInfoBuilder*) clear {
-  self.resultMttbonusInfo = [[MTTBonusInfo alloc] init];
+  self.result = [[MTTBonusInfo alloc] init];
   return self;
 }
 - (MTTBonusInfoBuilder*) clone {
-  return [MTTBonusInfo builderWithPrototype:resultMttbonusInfo];
+  return [MTTBonusInfo builderWithPrototype:result];
 }
 - (MTTBonusInfo*) defaultInstance {
   return [MTTBonusInfo defaultInstance];
@@ -3815,8 +3606,8 @@ static MTTBonusInfo* defaultMTTBonusInfoInstance = nil;
   return [self buildPartial];
 }
 - (MTTBonusInfo*) buildPartial {
-  MTTBonusInfo* returnMe = resultMttbonusInfo;
-  self.resultMttbonusInfo = nil;
+  MTTBonusInfo* returnMe = result;
+  self.result = nil;
   return returnMe;
 }
 - (MTTBonusInfoBuilder*) mergeFrom:(MTTBonusInfo*) other {
@@ -3836,10 +3627,10 @@ static MTTBonusInfo* defaultMTTBonusInfoInstance = nil;
     [self setIRemainPlayersNum:other.iRemainPlayersNum];
   }
   if (other.vMttbonusLevelInfosArray.count > 0) {
-    if (resultMttbonusInfo.vMttbonusLevelInfosArray == nil) {
-      resultMttbonusInfo.vMttbonusLevelInfosArray = [[NSMutableArray alloc] initWithArray:other.vMttbonusLevelInfosArray];
+    if (result.vMttbonusLevelInfosArray == nil) {
+      result.vMttbonusLevelInfosArray = [[NSMutableArray alloc] initWithArray:other.vMttbonusLevelInfosArray];
     } else {
-      [resultMttbonusInfo.vMttbonusLevelInfosArray addObjectsFromArray:other.vMttbonusLevelInfosArray];
+      [result.vMttbonusLevelInfosArray addObjectsFromArray:other.vMttbonusLevelInfosArray];
     }
   }
   if (other.hasStNextMttbonusLevelInfo) {
@@ -3901,118 +3692,118 @@ static MTTBonusInfo* defaultMTTBonusInfoInstance = nil;
   }
 }
 - (BOOL) hasLMttgameRoomId {
-  return resultMttbonusInfo.hasLMttgameRoomId;
+  return result.hasLMttgameRoomId;
 }
 - (SInt64) lMttgameRoomId {
-  return resultMttbonusInfo.lMttgameRoomId;
+  return result.lMttgameRoomId;
 }
 - (MTTBonusInfoBuilder*) setLMttgameRoomId:(SInt64) value {
-  resultMttbonusInfo.hasLMttgameRoomId = YES;
-  resultMttbonusInfo.lMttgameRoomId = value;
+  result.hasLMttgameRoomId = YES;
+  result.lMttgameRoomId = value;
   return self;
 }
 - (MTTBonusInfoBuilder*) clearLMttgameRoomId {
-  resultMttbonusInfo.hasLMttgameRoomId = NO;
-  resultMttbonusInfo.lMttgameRoomId = 0L;
+  result.hasLMttgameRoomId = NO;
+  result.lMttgameRoomId = 0L;
   return self;
 }
 - (BOOL) hasSTotalBounds {
-  return resultMttbonusInfo.hasSTotalBounds;
+  return result.hasSTotalBounds;
 }
 - (NSString*) sTotalBounds {
-  return resultMttbonusInfo.sTotalBounds;
+  return result.sTotalBounds;
 }
 - (MTTBonusInfoBuilder*) setSTotalBounds:(NSString*) value {
-  resultMttbonusInfo.hasSTotalBounds = YES;
-  resultMttbonusInfo.sTotalBounds = value;
+  result.hasSTotalBounds = YES;
+  result.sTotalBounds = value;
   return self;
 }
 - (MTTBonusInfoBuilder*) clearSTotalBounds {
-  resultMttbonusInfo.hasSTotalBounds = NO;
-  resultMttbonusInfo.sTotalBounds = @"";
+  result.hasSTotalBounds = NO;
+  result.sTotalBounds = @"";
   return self;
 }
 - (BOOL) hasIBounsLimit {
-  return resultMttbonusInfo.hasIBounsLimit;
+  return result.hasIBounsLimit;
 }
 - (SInt32) iBounsLimit {
-  return resultMttbonusInfo.iBounsLimit;
+  return result.iBounsLimit;
 }
 - (MTTBonusInfoBuilder*) setIBounsLimit:(SInt32) value {
-  resultMttbonusInfo.hasIBounsLimit = YES;
-  resultMttbonusInfo.iBounsLimit = value;
+  result.hasIBounsLimit = YES;
+  result.iBounsLimit = value;
   return self;
 }
 - (MTTBonusInfoBuilder*) clearIBounsLimit {
-  resultMttbonusInfo.hasIBounsLimit = NO;
-  resultMttbonusInfo.iBounsLimit = 0;
+  result.hasIBounsLimit = NO;
+  result.iBounsLimit = 0;
   return self;
 }
 - (BOOL) hasIRemainPlayersNum {
-  return resultMttbonusInfo.hasIRemainPlayersNum;
+  return result.hasIRemainPlayersNum;
 }
 - (SInt32) iRemainPlayersNum {
-  return resultMttbonusInfo.iRemainPlayersNum;
+  return result.iRemainPlayersNum;
 }
 - (MTTBonusInfoBuilder*) setIRemainPlayersNum:(SInt32) value {
-  resultMttbonusInfo.hasIRemainPlayersNum = YES;
-  resultMttbonusInfo.iRemainPlayersNum = value;
+  result.hasIRemainPlayersNum = YES;
+  result.iRemainPlayersNum = value;
   return self;
 }
 - (MTTBonusInfoBuilder*) clearIRemainPlayersNum {
-  resultMttbonusInfo.hasIRemainPlayersNum = NO;
-  resultMttbonusInfo.iRemainPlayersNum = 0;
+  result.hasIRemainPlayersNum = NO;
+  result.iRemainPlayersNum = 0;
   return self;
 }
-- (NSMutableArray<MTTBonusLevelInfo*> *)vMttbonusLevelInfos {
-  return resultMttbonusInfo.vMttbonusLevelInfosArray;
+- (NSMutableArray *)vMttbonusLevelInfos {
+  return result.vMttbonusLevelInfosArray;
 }
 - (MTTBonusLevelInfo*)vMttbonusLevelInfosAtIndex:(NSUInteger)index {
-  return [resultMttbonusInfo vMttbonusLevelInfosAtIndex:index];
+  return [result vMttbonusLevelInfosAtIndex:index];
 }
 - (MTTBonusInfoBuilder *)addVMttbonusLevelInfos:(MTTBonusLevelInfo*)value {
-  if (resultMttbonusInfo.vMttbonusLevelInfosArray == nil) {
-    resultMttbonusInfo.vMttbonusLevelInfosArray = [[NSMutableArray alloc]init];
+  if (result.vMttbonusLevelInfosArray == nil) {
+    result.vMttbonusLevelInfosArray = [[NSMutableArray alloc]init];
   }
-  [resultMttbonusInfo.vMttbonusLevelInfosArray addObject:value];
+  [result.vMttbonusLevelInfosArray addObject:value];
   return self;
 }
-- (MTTBonusInfoBuilder *)setVMttbonusLevelInfosArray:(NSArray<MTTBonusLevelInfo*> *)array {
-  resultMttbonusInfo.vMttbonusLevelInfosArray = [[NSMutableArray alloc]initWithArray:array];
+- (MTTBonusInfoBuilder *)setVMttbonusLevelInfosArray:(NSArray *)array {
+  result.vMttbonusLevelInfosArray = [[NSMutableArray alloc]initWithArray:array];
   return self;
 }
 - (MTTBonusInfoBuilder *)clearVMttbonusLevelInfos {
-  resultMttbonusInfo.vMttbonusLevelInfosArray = nil;
+  result.vMttbonusLevelInfosArray = nil;
   return self;
 }
 - (BOOL) hasStNextMttbonusLevelInfo {
-  return resultMttbonusInfo.hasStNextMttbonusLevelInfo;
+  return result.hasStNextMttbonusLevelInfo;
 }
 - (MTTBonusLevelInfo*) stNextMttbonusLevelInfo {
-  return resultMttbonusInfo.stNextMttbonusLevelInfo;
+  return result.stNextMttbonusLevelInfo;
 }
 - (MTTBonusInfoBuilder*) setStNextMttbonusLevelInfo:(MTTBonusLevelInfo*) value {
-  resultMttbonusInfo.hasStNextMttbonusLevelInfo = YES;
-  resultMttbonusInfo.stNextMttbonusLevelInfo = value;
+  result.hasStNextMttbonusLevelInfo = YES;
+  result.stNextMttbonusLevelInfo = value;
   return self;
 }
 - (MTTBonusInfoBuilder*) setStNextMttbonusLevelInfoBuilder:(MTTBonusLevelInfoBuilder*) builderForValue {
   return [self setStNextMttbonusLevelInfo:[builderForValue build]];
 }
 - (MTTBonusInfoBuilder*) mergeStNextMttbonusLevelInfo:(MTTBonusLevelInfo*) value {
-  if (resultMttbonusInfo.hasStNextMttbonusLevelInfo &&
-      resultMttbonusInfo.stNextMttbonusLevelInfo != [MTTBonusLevelInfo defaultInstance]) {
-    resultMttbonusInfo.stNextMttbonusLevelInfo =
-      [[[MTTBonusLevelInfo builderWithPrototype:resultMttbonusInfo.stNextMttbonusLevelInfo] mergeFrom:value] buildPartial];
+  if (result.hasStNextMttbonusLevelInfo &&
+      result.stNextMttbonusLevelInfo != [MTTBonusLevelInfo defaultInstance]) {
+    result.stNextMttbonusLevelInfo =
+      [[[MTTBonusLevelInfo builderWithPrototype:result.stNextMttbonusLevelInfo] mergeFrom:value] buildPartial];
   } else {
-    resultMttbonusInfo.stNextMttbonusLevelInfo = value;
+    result.stNextMttbonusLevelInfo = value;
   }
-  resultMttbonusInfo.hasStNextMttbonusLevelInfo = YES;
+  result.hasStNextMttbonusLevelInfo = YES;
   return self;
 }
 - (MTTBonusInfoBuilder*) clearStNextMttbonusLevelInfo {
-  resultMttbonusInfo.hasStNextMttbonusLevelInfo = NO;
-  resultMttbonusInfo.stNextMttbonusLevelInfo = [MTTBonusLevelInfo defaultInstance];
+  result.hasStNextMttbonusLevelInfo = NO;
+  result.stNextMttbonusLevelInfo = [MTTBonusLevelInfo defaultInstance];
   return self;
 }
 @end
@@ -4026,11 +3817,11 @@ static MTTBonusInfo* defaultMTTBonusInfoInstance = nil;
 - (BOOL) hasUuid {
   return !!hasUuid_;
 }
-- (void) setHasUuid:(BOOL) _value_ {
-  hasUuid_ = !!_value_;
+- (void) setHasUuid:(BOOL) value_ {
+  hasUuid_ = !!value_;
 }
 @synthesize uuid;
-- (instancetype) init {
+- (id) init {
   if ((self = [super init])) {
     self.uuid = 0L;
   }
@@ -4042,10 +3833,10 @@ static CSGetMTTGameRoomBaseInfos* defaultCSGetMTTGameRoomBaseInfosInstance = nil
     defaultCSGetMTTGameRoomBaseInfosInstance = [[CSGetMTTGameRoomBaseInfos alloc] init];
   }
 }
-+ (instancetype) defaultInstance {
++ (CSGetMTTGameRoomBaseInfos*) defaultInstance {
   return defaultCSGetMTTGameRoomBaseInfosInstance;
 }
-- (instancetype) defaultInstance {
+- (CSGetMTTGameRoomBaseInfos*) defaultInstance {
   return defaultCSGetMTTGameRoomBaseInfosInstance;
 }
 - (BOOL) isInitialized {
@@ -4107,12 +3898,6 @@ static CSGetMTTGameRoomBaseInfos* defaultCSGetMTTGameRoomBaseInfosInstance = nil
   }
   [self.unknownFields writeDescriptionTo:output withIndent:indent];
 }
-- (void) storeInDictionary:(NSMutableDictionary *)dictionary {
-  if (self.hasUuid) {
-    [dictionary setObject: [NSNumber numberWithLongLong:self.uuid] forKey: @"uuid"];
-  }
-  [self.unknownFields storeInDictionary:dictionary];
-}
 - (BOOL) isEqual:(id)other {
   if (other == self) {
     return YES;
@@ -4137,26 +3922,26 @@ static CSGetMTTGameRoomBaseInfos* defaultCSGetMTTGameRoomBaseInfosInstance = nil
 @end
 
 @interface CSGetMTTGameRoomBaseInfosBuilder()
-@property (strong) CSGetMTTGameRoomBaseInfos* resultCsgetMttgameRoomBaseInfos;
+@property (strong) CSGetMTTGameRoomBaseInfos* result;
 @end
 
 @implementation CSGetMTTGameRoomBaseInfosBuilder
-@synthesize resultCsgetMttgameRoomBaseInfos;
-- (instancetype) init {
+@synthesize result;
+- (id) init {
   if ((self = [super init])) {
-    self.resultCsgetMttgameRoomBaseInfos = [[CSGetMTTGameRoomBaseInfos alloc] init];
+    self.result = [[CSGetMTTGameRoomBaseInfos alloc] init];
   }
   return self;
 }
 - (PBGeneratedMessage*) internalGetResult {
-  return resultCsgetMttgameRoomBaseInfos;
+  return result;
 }
 - (CSGetMTTGameRoomBaseInfosBuilder*) clear {
-  self.resultCsgetMttgameRoomBaseInfos = [[CSGetMTTGameRoomBaseInfos alloc] init];
+  self.result = [[CSGetMTTGameRoomBaseInfos alloc] init];
   return self;
 }
 - (CSGetMTTGameRoomBaseInfosBuilder*) clone {
-  return [CSGetMTTGameRoomBaseInfos builderWithPrototype:resultCsgetMttgameRoomBaseInfos];
+  return [CSGetMTTGameRoomBaseInfos builderWithPrototype:result];
 }
 - (CSGetMTTGameRoomBaseInfos*) defaultInstance {
   return [CSGetMTTGameRoomBaseInfos defaultInstance];
@@ -4166,8 +3951,8 @@ static CSGetMTTGameRoomBaseInfos* defaultCSGetMTTGameRoomBaseInfosInstance = nil
   return [self buildPartial];
 }
 - (CSGetMTTGameRoomBaseInfos*) buildPartial {
-  CSGetMTTGameRoomBaseInfos* returnMe = resultCsgetMttgameRoomBaseInfos;
-  self.resultCsgetMttgameRoomBaseInfos = nil;
+  CSGetMTTGameRoomBaseInfos* returnMe = result;
+  self.result = nil;
   return returnMe;
 }
 - (CSGetMTTGameRoomBaseInfosBuilder*) mergeFrom:(CSGetMTTGameRoomBaseInfos*) other {
@@ -4206,26 +3991,26 @@ static CSGetMTTGameRoomBaseInfos* defaultCSGetMTTGameRoomBaseInfosInstance = nil
   }
 }
 - (BOOL) hasUuid {
-  return resultCsgetMttgameRoomBaseInfos.hasUuid;
+  return result.hasUuid;
 }
 - (SInt64) uuid {
-  return resultCsgetMttgameRoomBaseInfos.uuid;
+  return result.uuid;
 }
 - (CSGetMTTGameRoomBaseInfosBuilder*) setUuid:(SInt64) value {
-  resultCsgetMttgameRoomBaseInfos.hasUuid = YES;
-  resultCsgetMttgameRoomBaseInfos.uuid = value;
+  result.hasUuid = YES;
+  result.uuid = value;
   return self;
 }
 - (CSGetMTTGameRoomBaseInfosBuilder*) clearUuid {
-  resultCsgetMttgameRoomBaseInfos.hasUuid = NO;
-  resultCsgetMttgameRoomBaseInfos.uuid = 0L;
+  result.hasUuid = NO;
+  result.uuid = 0L;
   return self;
 }
 @end
 
 @interface SCGetMTTGameRoomBaseInfosRsp ()
 @property ERROR_CODE_TYPE eErrCode;
-@property (strong) NSMutableArray<MTTGameRoomBaseInfo*> * vMttgameRoomBaseInfosArray;
+@property (strong) NSMutableArray * vMttgameRoomBaseInfosArray;
 @end
 
 @implementation SCGetMTTGameRoomBaseInfosRsp
@@ -4233,13 +4018,13 @@ static CSGetMTTGameRoomBaseInfos* defaultCSGetMTTGameRoomBaseInfosInstance = nil
 - (BOOL) hasEErrCode {
   return !!hasEErrCode_;
 }
-- (void) setHasEErrCode:(BOOL) _value_ {
-  hasEErrCode_ = !!_value_;
+- (void) setHasEErrCode:(BOOL) value_ {
+  hasEErrCode_ = !!value_;
 }
 @synthesize eErrCode;
 @synthesize vMttgameRoomBaseInfosArray;
 @dynamic vMttgameRoomBaseInfos;
-- (instancetype) init {
+- (id) init {
   if ((self = [super init])) {
     self.eErrCode = ERROR_CODE_TYPEErrorCodeTypeSuccess;
   }
@@ -4251,13 +4036,13 @@ static SCGetMTTGameRoomBaseInfosRsp* defaultSCGetMTTGameRoomBaseInfosRspInstance
     defaultSCGetMTTGameRoomBaseInfosRspInstance = [[SCGetMTTGameRoomBaseInfosRsp alloc] init];
   }
 }
-+ (instancetype) defaultInstance {
++ (SCGetMTTGameRoomBaseInfosRsp*) defaultInstance {
   return defaultSCGetMTTGameRoomBaseInfosRspInstance;
 }
-- (instancetype) defaultInstance {
+- (SCGetMTTGameRoomBaseInfosRsp*) defaultInstance {
   return defaultSCGetMTTGameRoomBaseInfosRspInstance;
 }
-- (NSArray<MTTGameRoomBaseInfo*> *)vMttgameRoomBaseInfos {
+- (NSArray *)vMttgameRoomBaseInfos {
   return vMttgameRoomBaseInfosArray;
 }
 - (MTTGameRoomBaseInfo*)vMttgameRoomBaseInfosAtIndex:(NSUInteger)index {
@@ -4335,7 +4120,7 @@ static SCGetMTTGameRoomBaseInfosRsp* defaultSCGetMTTGameRoomBaseInfosRspInstance
 }
 - (void) writeDescriptionTo:(NSMutableString*) output withIndent:(NSString*) indent {
   if (self.hasEErrCode) {
-    [output appendFormat:@"%@%@: %@\n", indent, @"eErrCode", NSStringFromERROR_CODE_TYPE(self.eErrCode)];
+    [output appendFormat:@"%@%@: %d\n", indent, @"eErrCode", self.eErrCode];
   }
   [self.vMttgameRoomBaseInfosArray enumerateObjectsUsingBlock:^(MTTGameRoomBaseInfo *element, NSUInteger idx, BOOL *stop) {
     [output appendFormat:@"%@%@ {\n", indent, @"vMttgameRoomBaseInfos"];
@@ -4344,17 +4129,6 @@ static SCGetMTTGameRoomBaseInfosRsp* defaultSCGetMTTGameRoomBaseInfosRspInstance
     [output appendFormat:@"%@}\n", indent];
   }];
   [self.unknownFields writeDescriptionTo:output withIndent:indent];
-}
-- (void) storeInDictionary:(NSMutableDictionary *)dictionary {
-  if (self.hasEErrCode) {
-    [dictionary setObject: @(self.eErrCode) forKey: @"eErrCode"];
-  }
-  for (MTTGameRoomBaseInfo* element in self.vMttgameRoomBaseInfosArray) {
-    NSMutableDictionary *elementDictionary = [NSMutableDictionary dictionary];
-    [element storeInDictionary:elementDictionary];
-    [dictionary setObject:[NSDictionary dictionaryWithDictionary:elementDictionary] forKey:@"vMttgameRoomBaseInfos"];
-  }
-  [self.unknownFields storeInDictionary:dictionary];
 }
 - (BOOL) isEqual:(id)other {
   if (other == self) {
@@ -4384,26 +4158,26 @@ static SCGetMTTGameRoomBaseInfosRsp* defaultSCGetMTTGameRoomBaseInfosRspInstance
 @end
 
 @interface SCGetMTTGameRoomBaseInfosRspBuilder()
-@property (strong) SCGetMTTGameRoomBaseInfosRsp* resultScgetMttgameRoomBaseInfosRsp;
+@property (strong) SCGetMTTGameRoomBaseInfosRsp* result;
 @end
 
 @implementation SCGetMTTGameRoomBaseInfosRspBuilder
-@synthesize resultScgetMttgameRoomBaseInfosRsp;
-- (instancetype) init {
+@synthesize result;
+- (id) init {
   if ((self = [super init])) {
-    self.resultScgetMttgameRoomBaseInfosRsp = [[SCGetMTTGameRoomBaseInfosRsp alloc] init];
+    self.result = [[SCGetMTTGameRoomBaseInfosRsp alloc] init];
   }
   return self;
 }
 - (PBGeneratedMessage*) internalGetResult {
-  return resultScgetMttgameRoomBaseInfosRsp;
+  return result;
 }
 - (SCGetMTTGameRoomBaseInfosRspBuilder*) clear {
-  self.resultScgetMttgameRoomBaseInfosRsp = [[SCGetMTTGameRoomBaseInfosRsp alloc] init];
+  self.result = [[SCGetMTTGameRoomBaseInfosRsp alloc] init];
   return self;
 }
 - (SCGetMTTGameRoomBaseInfosRspBuilder*) clone {
-  return [SCGetMTTGameRoomBaseInfosRsp builderWithPrototype:resultScgetMttgameRoomBaseInfosRsp];
+  return [SCGetMTTGameRoomBaseInfosRsp builderWithPrototype:result];
 }
 - (SCGetMTTGameRoomBaseInfosRsp*) defaultInstance {
   return [SCGetMTTGameRoomBaseInfosRsp defaultInstance];
@@ -4413,8 +4187,8 @@ static SCGetMTTGameRoomBaseInfosRsp* defaultSCGetMTTGameRoomBaseInfosRspInstance
   return [self buildPartial];
 }
 - (SCGetMTTGameRoomBaseInfosRsp*) buildPartial {
-  SCGetMTTGameRoomBaseInfosRsp* returnMe = resultScgetMttgameRoomBaseInfosRsp;
-  self.resultScgetMttgameRoomBaseInfosRsp = nil;
+  SCGetMTTGameRoomBaseInfosRsp* returnMe = result;
+  self.result = nil;
   return returnMe;
 }
 - (SCGetMTTGameRoomBaseInfosRspBuilder*) mergeFrom:(SCGetMTTGameRoomBaseInfosRsp*) other {
@@ -4425,10 +4199,10 @@ static SCGetMTTGameRoomBaseInfosRsp* defaultSCGetMTTGameRoomBaseInfosRspInstance
     [self setEErrCode:other.eErrCode];
   }
   if (other.vMttgameRoomBaseInfosArray.count > 0) {
-    if (resultScgetMttgameRoomBaseInfosRsp.vMttgameRoomBaseInfosArray == nil) {
-      resultScgetMttgameRoomBaseInfosRsp.vMttgameRoomBaseInfosArray = [[NSMutableArray alloc] initWithArray:other.vMttgameRoomBaseInfosArray];
+    if (result.vMttgameRoomBaseInfosArray == nil) {
+      result.vMttgameRoomBaseInfosArray = [[NSMutableArray alloc] initWithArray:other.vMttgameRoomBaseInfosArray];
     } else {
-      [resultScgetMttgameRoomBaseInfosRsp.vMttgameRoomBaseInfosArray addObjectsFromArray:other.vMttgameRoomBaseInfosArray];
+      [result.vMttgameRoomBaseInfosArray addObjectsFromArray:other.vMttgameRoomBaseInfosArray];
     }
   }
   [self mergeUnknownFields:other.unknownFields];
@@ -4471,40 +4245,40 @@ static SCGetMTTGameRoomBaseInfosRsp* defaultSCGetMTTGameRoomBaseInfosRspInstance
   }
 }
 - (BOOL) hasEErrCode {
-  return resultScgetMttgameRoomBaseInfosRsp.hasEErrCode;
+  return result.hasEErrCode;
 }
 - (ERROR_CODE_TYPE) eErrCode {
-  return resultScgetMttgameRoomBaseInfosRsp.eErrCode;
+  return result.eErrCode;
 }
 - (SCGetMTTGameRoomBaseInfosRspBuilder*) setEErrCode:(ERROR_CODE_TYPE) value {
-  resultScgetMttgameRoomBaseInfosRsp.hasEErrCode = YES;
-  resultScgetMttgameRoomBaseInfosRsp.eErrCode = value;
+  result.hasEErrCode = YES;
+  result.eErrCode = value;
   return self;
 }
 - (SCGetMTTGameRoomBaseInfosRspBuilder*) clearEErrCode {
-  resultScgetMttgameRoomBaseInfosRsp.hasEErrCode = NO;
-  resultScgetMttgameRoomBaseInfosRsp.eErrCode = ERROR_CODE_TYPEErrorCodeTypeSuccess;
+  result.hasEErrCode = NO;
+  result.eErrCode = ERROR_CODE_TYPEErrorCodeTypeSuccess;
   return self;
 }
-- (NSMutableArray<MTTGameRoomBaseInfo*> *)vMttgameRoomBaseInfos {
-  return resultScgetMttgameRoomBaseInfosRsp.vMttgameRoomBaseInfosArray;
+- (NSMutableArray *)vMttgameRoomBaseInfos {
+  return result.vMttgameRoomBaseInfosArray;
 }
 - (MTTGameRoomBaseInfo*)vMttgameRoomBaseInfosAtIndex:(NSUInteger)index {
-  return [resultScgetMttgameRoomBaseInfosRsp vMttgameRoomBaseInfosAtIndex:index];
+  return [result vMttgameRoomBaseInfosAtIndex:index];
 }
 - (SCGetMTTGameRoomBaseInfosRspBuilder *)addVMttgameRoomBaseInfos:(MTTGameRoomBaseInfo*)value {
-  if (resultScgetMttgameRoomBaseInfosRsp.vMttgameRoomBaseInfosArray == nil) {
-    resultScgetMttgameRoomBaseInfosRsp.vMttgameRoomBaseInfosArray = [[NSMutableArray alloc]init];
+  if (result.vMttgameRoomBaseInfosArray == nil) {
+    result.vMttgameRoomBaseInfosArray = [[NSMutableArray alloc]init];
   }
-  [resultScgetMttgameRoomBaseInfosRsp.vMttgameRoomBaseInfosArray addObject:value];
+  [result.vMttgameRoomBaseInfosArray addObject:value];
   return self;
 }
-- (SCGetMTTGameRoomBaseInfosRspBuilder *)setVMttgameRoomBaseInfosArray:(NSArray<MTTGameRoomBaseInfo*> *)array {
-  resultScgetMttgameRoomBaseInfosRsp.vMttgameRoomBaseInfosArray = [[NSMutableArray alloc]initWithArray:array];
+- (SCGetMTTGameRoomBaseInfosRspBuilder *)setVMttgameRoomBaseInfosArray:(NSArray *)array {
+  result.vMttgameRoomBaseInfosArray = [[NSMutableArray alloc]initWithArray:array];
   return self;
 }
 - (SCGetMTTGameRoomBaseInfosRspBuilder *)clearVMttgameRoomBaseInfos {
-  resultScgetMttgameRoomBaseInfosRsp.vMttgameRoomBaseInfosArray = nil;
+  result.vMttgameRoomBaseInfosArray = nil;
   return self;
 }
 @end
@@ -4520,25 +4294,25 @@ static SCGetMTTGameRoomBaseInfosRsp* defaultSCGetMTTGameRoomBaseInfosRspInstance
 - (BOOL) hasUuid {
   return !!hasUuid_;
 }
-- (void) setHasUuid:(BOOL) _value_ {
-  hasUuid_ = !!_value_;
+- (void) setHasUuid:(BOOL) value_ {
+  hasUuid_ = !!value_;
 }
 @synthesize uuid;
 - (BOOL) hasLMttgameRoomId {
   return !!hasLMttgameRoomId_;
 }
-- (void) setHasLMttgameRoomId:(BOOL) _value_ {
-  hasLMttgameRoomId_ = !!_value_;
+- (void) setHasLMttgameRoomId:(BOOL) value_ {
+  hasLMttgameRoomId_ = !!value_;
 }
 @synthesize lMttgameRoomId;
 - (BOOL) hasLGamneRoomId {
   return !!hasLGamneRoomId_;
 }
-- (void) setHasLGamneRoomId:(BOOL) _value_ {
-  hasLGamneRoomId_ = !!_value_;
+- (void) setHasLGamneRoomId:(BOOL) value_ {
+  hasLGamneRoomId_ = !!value_;
 }
 @synthesize lGamneRoomId;
-- (instancetype) init {
+- (id) init {
   if ((self = [super init])) {
     self.uuid = 0L;
     self.lMttgameRoomId = 0L;
@@ -4552,10 +4326,10 @@ static CSGetMTTGameRoomBaseInfoByRoomID* defaultCSGetMTTGameRoomBaseInfoByRoomID
     defaultCSGetMTTGameRoomBaseInfoByRoomIDInstance = [[CSGetMTTGameRoomBaseInfoByRoomID alloc] init];
   }
 }
-+ (instancetype) defaultInstance {
++ (CSGetMTTGameRoomBaseInfoByRoomID*) defaultInstance {
   return defaultCSGetMTTGameRoomBaseInfoByRoomIDInstance;
 }
-- (instancetype) defaultInstance {
+- (CSGetMTTGameRoomBaseInfoByRoomID*) defaultInstance {
   return defaultCSGetMTTGameRoomBaseInfoByRoomIDInstance;
 }
 - (BOOL) isInitialized {
@@ -4635,18 +4409,6 @@ static CSGetMTTGameRoomBaseInfoByRoomID* defaultCSGetMTTGameRoomBaseInfoByRoomID
   }
   [self.unknownFields writeDescriptionTo:output withIndent:indent];
 }
-- (void) storeInDictionary:(NSMutableDictionary *)dictionary {
-  if (self.hasUuid) {
-    [dictionary setObject: [NSNumber numberWithLongLong:self.uuid] forKey: @"uuid"];
-  }
-  if (self.hasLMttgameRoomId) {
-    [dictionary setObject: [NSNumber numberWithLongLong:self.lMttgameRoomId] forKey: @"lMttgameRoomId"];
-  }
-  if (self.hasLGamneRoomId) {
-    [dictionary setObject: [NSNumber numberWithLongLong:self.lGamneRoomId] forKey: @"lGamneRoomId"];
-  }
-  [self.unknownFields storeInDictionary:dictionary];
-}
 - (BOOL) isEqual:(id)other {
   if (other == self) {
     return YES;
@@ -4681,26 +4443,26 @@ static CSGetMTTGameRoomBaseInfoByRoomID* defaultCSGetMTTGameRoomBaseInfoByRoomID
 @end
 
 @interface CSGetMTTGameRoomBaseInfoByRoomIDBuilder()
-@property (strong) CSGetMTTGameRoomBaseInfoByRoomID* resultCsgetMttgameRoomBaseInfoByRoomId;
+@property (strong) CSGetMTTGameRoomBaseInfoByRoomID* result;
 @end
 
 @implementation CSGetMTTGameRoomBaseInfoByRoomIDBuilder
-@synthesize resultCsgetMttgameRoomBaseInfoByRoomId;
-- (instancetype) init {
+@synthesize result;
+- (id) init {
   if ((self = [super init])) {
-    self.resultCsgetMttgameRoomBaseInfoByRoomId = [[CSGetMTTGameRoomBaseInfoByRoomID alloc] init];
+    self.result = [[CSGetMTTGameRoomBaseInfoByRoomID alloc] init];
   }
   return self;
 }
 - (PBGeneratedMessage*) internalGetResult {
-  return resultCsgetMttgameRoomBaseInfoByRoomId;
+  return result;
 }
 - (CSGetMTTGameRoomBaseInfoByRoomIDBuilder*) clear {
-  self.resultCsgetMttgameRoomBaseInfoByRoomId = [[CSGetMTTGameRoomBaseInfoByRoomID alloc] init];
+  self.result = [[CSGetMTTGameRoomBaseInfoByRoomID alloc] init];
   return self;
 }
 - (CSGetMTTGameRoomBaseInfoByRoomIDBuilder*) clone {
-  return [CSGetMTTGameRoomBaseInfoByRoomID builderWithPrototype:resultCsgetMttgameRoomBaseInfoByRoomId];
+  return [CSGetMTTGameRoomBaseInfoByRoomID builderWithPrototype:result];
 }
 - (CSGetMTTGameRoomBaseInfoByRoomID*) defaultInstance {
   return [CSGetMTTGameRoomBaseInfoByRoomID defaultInstance];
@@ -4710,8 +4472,8 @@ static CSGetMTTGameRoomBaseInfoByRoomID* defaultCSGetMTTGameRoomBaseInfoByRoomID
   return [self buildPartial];
 }
 - (CSGetMTTGameRoomBaseInfoByRoomID*) buildPartial {
-  CSGetMTTGameRoomBaseInfoByRoomID* returnMe = resultCsgetMttgameRoomBaseInfoByRoomId;
-  self.resultCsgetMttgameRoomBaseInfoByRoomId = nil;
+  CSGetMTTGameRoomBaseInfoByRoomID* returnMe = result;
+  self.result = nil;
   return returnMe;
 }
 - (CSGetMTTGameRoomBaseInfoByRoomIDBuilder*) mergeFrom:(CSGetMTTGameRoomBaseInfoByRoomID*) other {
@@ -4764,51 +4526,51 @@ static CSGetMTTGameRoomBaseInfoByRoomID* defaultCSGetMTTGameRoomBaseInfoByRoomID
   }
 }
 - (BOOL) hasUuid {
-  return resultCsgetMttgameRoomBaseInfoByRoomId.hasUuid;
+  return result.hasUuid;
 }
 - (SInt64) uuid {
-  return resultCsgetMttgameRoomBaseInfoByRoomId.uuid;
+  return result.uuid;
 }
 - (CSGetMTTGameRoomBaseInfoByRoomIDBuilder*) setUuid:(SInt64) value {
-  resultCsgetMttgameRoomBaseInfoByRoomId.hasUuid = YES;
-  resultCsgetMttgameRoomBaseInfoByRoomId.uuid = value;
+  result.hasUuid = YES;
+  result.uuid = value;
   return self;
 }
 - (CSGetMTTGameRoomBaseInfoByRoomIDBuilder*) clearUuid {
-  resultCsgetMttgameRoomBaseInfoByRoomId.hasUuid = NO;
-  resultCsgetMttgameRoomBaseInfoByRoomId.uuid = 0L;
+  result.hasUuid = NO;
+  result.uuid = 0L;
   return self;
 }
 - (BOOL) hasLMttgameRoomId {
-  return resultCsgetMttgameRoomBaseInfoByRoomId.hasLMttgameRoomId;
+  return result.hasLMttgameRoomId;
 }
 - (SInt64) lMttgameRoomId {
-  return resultCsgetMttgameRoomBaseInfoByRoomId.lMttgameRoomId;
+  return result.lMttgameRoomId;
 }
 - (CSGetMTTGameRoomBaseInfoByRoomIDBuilder*) setLMttgameRoomId:(SInt64) value {
-  resultCsgetMttgameRoomBaseInfoByRoomId.hasLMttgameRoomId = YES;
-  resultCsgetMttgameRoomBaseInfoByRoomId.lMttgameRoomId = value;
+  result.hasLMttgameRoomId = YES;
+  result.lMttgameRoomId = value;
   return self;
 }
 - (CSGetMTTGameRoomBaseInfoByRoomIDBuilder*) clearLMttgameRoomId {
-  resultCsgetMttgameRoomBaseInfoByRoomId.hasLMttgameRoomId = NO;
-  resultCsgetMttgameRoomBaseInfoByRoomId.lMttgameRoomId = 0L;
+  result.hasLMttgameRoomId = NO;
+  result.lMttgameRoomId = 0L;
   return self;
 }
 - (BOOL) hasLGamneRoomId {
-  return resultCsgetMttgameRoomBaseInfoByRoomId.hasLGamneRoomId;
+  return result.hasLGamneRoomId;
 }
 - (SInt64) lGamneRoomId {
-  return resultCsgetMttgameRoomBaseInfoByRoomId.lGamneRoomId;
+  return result.lGamneRoomId;
 }
 - (CSGetMTTGameRoomBaseInfoByRoomIDBuilder*) setLGamneRoomId:(SInt64) value {
-  resultCsgetMttgameRoomBaseInfoByRoomId.hasLGamneRoomId = YES;
-  resultCsgetMttgameRoomBaseInfoByRoomId.lGamneRoomId = value;
+  result.hasLGamneRoomId = YES;
+  result.lGamneRoomId = value;
   return self;
 }
 - (CSGetMTTGameRoomBaseInfoByRoomIDBuilder*) clearLGamneRoomId {
-  resultCsgetMttgameRoomBaseInfoByRoomId.hasLGamneRoomId = NO;
-  resultCsgetMttgameRoomBaseInfoByRoomId.lGamneRoomId = 0L;
+  result.hasLGamneRoomId = NO;
+  result.lGamneRoomId = 0L;
   return self;
 }
 @end
@@ -4824,25 +4586,25 @@ static CSGetMTTGameRoomBaseInfoByRoomID* defaultCSGetMTTGameRoomBaseInfoByRoomID
 - (BOOL) hasEErrCode {
   return !!hasEErrCode_;
 }
-- (void) setHasEErrCode:(BOOL) _value_ {
-  hasEErrCode_ = !!_value_;
+- (void) setHasEErrCode:(BOOL) value_ {
+  hasEErrCode_ = !!value_;
 }
 @synthesize eErrCode;
 - (BOOL) hasStMttgameRoomBaseInfo {
   return !!hasStMttgameRoomBaseInfo_;
 }
-- (void) setHasStMttgameRoomBaseInfo:(BOOL) _value_ {
-  hasStMttgameRoomBaseInfo_ = !!_value_;
+- (void) setHasStMttgameRoomBaseInfo:(BOOL) value_ {
+  hasStMttgameRoomBaseInfo_ = !!value_;
 }
 @synthesize stMttgameRoomBaseInfo;
 - (BOOL) hasLGamneRoomId {
   return !!hasLGamneRoomId_;
 }
-- (void) setHasLGamneRoomId:(BOOL) _value_ {
-  hasLGamneRoomId_ = !!_value_;
+- (void) setHasLGamneRoomId:(BOOL) value_ {
+  hasLGamneRoomId_ = !!value_;
 }
 @synthesize lGamneRoomId;
-- (instancetype) init {
+- (id) init {
   if ((self = [super init])) {
     self.eErrCode = ERROR_CODE_TYPEErrorCodeTypeSuccess;
     self.stMttgameRoomBaseInfo = [MTTGameRoomBaseInfo defaultInstance];
@@ -4856,10 +4618,10 @@ static SCGetMTTGameRoomBaseInfoByRoomIDRsp* defaultSCGetMTTGameRoomBaseInfoByRoo
     defaultSCGetMTTGameRoomBaseInfoByRoomIDRspInstance = [[SCGetMTTGameRoomBaseInfoByRoomIDRsp alloc] init];
   }
 }
-+ (instancetype) defaultInstance {
++ (SCGetMTTGameRoomBaseInfoByRoomIDRsp*) defaultInstance {
   return defaultSCGetMTTGameRoomBaseInfoByRoomIDRspInstance;
 }
-- (instancetype) defaultInstance {
+- (SCGetMTTGameRoomBaseInfoByRoomIDRsp*) defaultInstance {
   return defaultSCGetMTTGameRoomBaseInfoByRoomIDRspInstance;
 }
 - (BOOL) isInitialized {
@@ -4937,7 +4699,7 @@ static SCGetMTTGameRoomBaseInfoByRoomIDRsp* defaultSCGetMTTGameRoomBaseInfoByRoo
 }
 - (void) writeDescriptionTo:(NSMutableString*) output withIndent:(NSString*) indent {
   if (self.hasEErrCode) {
-    [output appendFormat:@"%@%@: %@\n", indent, @"eErrCode", NSStringFromERROR_CODE_TYPE(self.eErrCode)];
+    [output appendFormat:@"%@%@: %d\n", indent, @"eErrCode", self.eErrCode];
   }
   if (self.hasStMttgameRoomBaseInfo) {
     [output appendFormat:@"%@%@ {\n", indent, @"stMttgameRoomBaseInfo"];
@@ -4949,20 +4711,6 @@ static SCGetMTTGameRoomBaseInfoByRoomIDRsp* defaultSCGetMTTGameRoomBaseInfoByRoo
     [output appendFormat:@"%@%@: %@\n", indent, @"lGamneRoomId", [NSNumber numberWithLongLong:self.lGamneRoomId]];
   }
   [self.unknownFields writeDescriptionTo:output withIndent:indent];
-}
-- (void) storeInDictionary:(NSMutableDictionary *)dictionary {
-  if (self.hasEErrCode) {
-    [dictionary setObject: @(self.eErrCode) forKey: @"eErrCode"];
-  }
-  if (self.hasStMttgameRoomBaseInfo) {
-   NSMutableDictionary *messageDictionary = [NSMutableDictionary dictionary]; 
-   [self.stMttgameRoomBaseInfo storeInDictionary:messageDictionary];
-   [dictionary setObject:[NSDictionary dictionaryWithDictionary:messageDictionary] forKey:@"stMttgameRoomBaseInfo"];
-  }
-  if (self.hasLGamneRoomId) {
-    [dictionary setObject: [NSNumber numberWithLongLong:self.lGamneRoomId] forKey: @"lGamneRoomId"];
-  }
-  [self.unknownFields storeInDictionary:dictionary];
 }
 - (BOOL) isEqual:(id)other {
   if (other == self) {
@@ -4998,26 +4746,26 @@ static SCGetMTTGameRoomBaseInfoByRoomIDRsp* defaultSCGetMTTGameRoomBaseInfoByRoo
 @end
 
 @interface SCGetMTTGameRoomBaseInfoByRoomIDRspBuilder()
-@property (strong) SCGetMTTGameRoomBaseInfoByRoomIDRsp* resultScgetMttgameRoomBaseInfoByRoomIdrsp;
+@property (strong) SCGetMTTGameRoomBaseInfoByRoomIDRsp* result;
 @end
 
 @implementation SCGetMTTGameRoomBaseInfoByRoomIDRspBuilder
-@synthesize resultScgetMttgameRoomBaseInfoByRoomIdrsp;
-- (instancetype) init {
+@synthesize result;
+- (id) init {
   if ((self = [super init])) {
-    self.resultScgetMttgameRoomBaseInfoByRoomIdrsp = [[SCGetMTTGameRoomBaseInfoByRoomIDRsp alloc] init];
+    self.result = [[SCGetMTTGameRoomBaseInfoByRoomIDRsp alloc] init];
   }
   return self;
 }
 - (PBGeneratedMessage*) internalGetResult {
-  return resultScgetMttgameRoomBaseInfoByRoomIdrsp;
+  return result;
 }
 - (SCGetMTTGameRoomBaseInfoByRoomIDRspBuilder*) clear {
-  self.resultScgetMttgameRoomBaseInfoByRoomIdrsp = [[SCGetMTTGameRoomBaseInfoByRoomIDRsp alloc] init];
+  self.result = [[SCGetMTTGameRoomBaseInfoByRoomIDRsp alloc] init];
   return self;
 }
 - (SCGetMTTGameRoomBaseInfoByRoomIDRspBuilder*) clone {
-  return [SCGetMTTGameRoomBaseInfoByRoomIDRsp builderWithPrototype:resultScgetMttgameRoomBaseInfoByRoomIdrsp];
+  return [SCGetMTTGameRoomBaseInfoByRoomIDRsp builderWithPrototype:result];
 }
 - (SCGetMTTGameRoomBaseInfoByRoomIDRsp*) defaultInstance {
   return [SCGetMTTGameRoomBaseInfoByRoomIDRsp defaultInstance];
@@ -5027,8 +4775,8 @@ static SCGetMTTGameRoomBaseInfoByRoomIDRsp* defaultSCGetMTTGameRoomBaseInfoByRoo
   return [self buildPartial];
 }
 - (SCGetMTTGameRoomBaseInfoByRoomIDRsp*) buildPartial {
-  SCGetMTTGameRoomBaseInfoByRoomIDRsp* returnMe = resultScgetMttgameRoomBaseInfoByRoomIdrsp;
-  self.resultScgetMttgameRoomBaseInfoByRoomIdrsp = nil;
+  SCGetMTTGameRoomBaseInfoByRoomIDRsp* returnMe = result;
+  self.result = nil;
   return returnMe;
 }
 - (SCGetMTTGameRoomBaseInfoByRoomIDRspBuilder*) mergeFrom:(SCGetMTTGameRoomBaseInfoByRoomIDRsp*) other {
@@ -5091,65 +4839,65 @@ static SCGetMTTGameRoomBaseInfoByRoomIDRsp* defaultSCGetMTTGameRoomBaseInfoByRoo
   }
 }
 - (BOOL) hasEErrCode {
-  return resultScgetMttgameRoomBaseInfoByRoomIdrsp.hasEErrCode;
+  return result.hasEErrCode;
 }
 - (ERROR_CODE_TYPE) eErrCode {
-  return resultScgetMttgameRoomBaseInfoByRoomIdrsp.eErrCode;
+  return result.eErrCode;
 }
 - (SCGetMTTGameRoomBaseInfoByRoomIDRspBuilder*) setEErrCode:(ERROR_CODE_TYPE) value {
-  resultScgetMttgameRoomBaseInfoByRoomIdrsp.hasEErrCode = YES;
-  resultScgetMttgameRoomBaseInfoByRoomIdrsp.eErrCode = value;
+  result.hasEErrCode = YES;
+  result.eErrCode = value;
   return self;
 }
 - (SCGetMTTGameRoomBaseInfoByRoomIDRspBuilder*) clearEErrCode {
-  resultScgetMttgameRoomBaseInfoByRoomIdrsp.hasEErrCode = NO;
-  resultScgetMttgameRoomBaseInfoByRoomIdrsp.eErrCode = ERROR_CODE_TYPEErrorCodeTypeSuccess;
+  result.hasEErrCode = NO;
+  result.eErrCode = ERROR_CODE_TYPEErrorCodeTypeSuccess;
   return self;
 }
 - (BOOL) hasStMttgameRoomBaseInfo {
-  return resultScgetMttgameRoomBaseInfoByRoomIdrsp.hasStMttgameRoomBaseInfo;
+  return result.hasStMttgameRoomBaseInfo;
 }
 - (MTTGameRoomBaseInfo*) stMttgameRoomBaseInfo {
-  return resultScgetMttgameRoomBaseInfoByRoomIdrsp.stMttgameRoomBaseInfo;
+  return result.stMttgameRoomBaseInfo;
 }
 - (SCGetMTTGameRoomBaseInfoByRoomIDRspBuilder*) setStMttgameRoomBaseInfo:(MTTGameRoomBaseInfo*) value {
-  resultScgetMttgameRoomBaseInfoByRoomIdrsp.hasStMttgameRoomBaseInfo = YES;
-  resultScgetMttgameRoomBaseInfoByRoomIdrsp.stMttgameRoomBaseInfo = value;
+  result.hasStMttgameRoomBaseInfo = YES;
+  result.stMttgameRoomBaseInfo = value;
   return self;
 }
 - (SCGetMTTGameRoomBaseInfoByRoomIDRspBuilder*) setStMttgameRoomBaseInfoBuilder:(MTTGameRoomBaseInfoBuilder*) builderForValue {
   return [self setStMttgameRoomBaseInfo:[builderForValue build]];
 }
 - (SCGetMTTGameRoomBaseInfoByRoomIDRspBuilder*) mergeStMttgameRoomBaseInfo:(MTTGameRoomBaseInfo*) value {
-  if (resultScgetMttgameRoomBaseInfoByRoomIdrsp.hasStMttgameRoomBaseInfo &&
-      resultScgetMttgameRoomBaseInfoByRoomIdrsp.stMttgameRoomBaseInfo != [MTTGameRoomBaseInfo defaultInstance]) {
-    resultScgetMttgameRoomBaseInfoByRoomIdrsp.stMttgameRoomBaseInfo =
-      [[[MTTGameRoomBaseInfo builderWithPrototype:resultScgetMttgameRoomBaseInfoByRoomIdrsp.stMttgameRoomBaseInfo] mergeFrom:value] buildPartial];
+  if (result.hasStMttgameRoomBaseInfo &&
+      result.stMttgameRoomBaseInfo != [MTTGameRoomBaseInfo defaultInstance]) {
+    result.stMttgameRoomBaseInfo =
+      [[[MTTGameRoomBaseInfo builderWithPrototype:result.stMttgameRoomBaseInfo] mergeFrom:value] buildPartial];
   } else {
-    resultScgetMttgameRoomBaseInfoByRoomIdrsp.stMttgameRoomBaseInfo = value;
+    result.stMttgameRoomBaseInfo = value;
   }
-  resultScgetMttgameRoomBaseInfoByRoomIdrsp.hasStMttgameRoomBaseInfo = YES;
+  result.hasStMttgameRoomBaseInfo = YES;
   return self;
 }
 - (SCGetMTTGameRoomBaseInfoByRoomIDRspBuilder*) clearStMttgameRoomBaseInfo {
-  resultScgetMttgameRoomBaseInfoByRoomIdrsp.hasStMttgameRoomBaseInfo = NO;
-  resultScgetMttgameRoomBaseInfoByRoomIdrsp.stMttgameRoomBaseInfo = [MTTGameRoomBaseInfo defaultInstance];
+  result.hasStMttgameRoomBaseInfo = NO;
+  result.stMttgameRoomBaseInfo = [MTTGameRoomBaseInfo defaultInstance];
   return self;
 }
 - (BOOL) hasLGamneRoomId {
-  return resultScgetMttgameRoomBaseInfoByRoomIdrsp.hasLGamneRoomId;
+  return result.hasLGamneRoomId;
 }
 - (SInt64) lGamneRoomId {
-  return resultScgetMttgameRoomBaseInfoByRoomIdrsp.lGamneRoomId;
+  return result.lGamneRoomId;
 }
 - (SCGetMTTGameRoomBaseInfoByRoomIDRspBuilder*) setLGamneRoomId:(SInt64) value {
-  resultScgetMttgameRoomBaseInfoByRoomIdrsp.hasLGamneRoomId = YES;
-  resultScgetMttgameRoomBaseInfoByRoomIdrsp.lGamneRoomId = value;
+  result.hasLGamneRoomId = YES;
+  result.lGamneRoomId = value;
   return self;
 }
 - (SCGetMTTGameRoomBaseInfoByRoomIDRspBuilder*) clearLGamneRoomId {
-  resultScgetMttgameRoomBaseInfoByRoomIdrsp.hasLGamneRoomId = NO;
-  resultScgetMttgameRoomBaseInfoByRoomIdrsp.lGamneRoomId = 0L;
+  result.hasLGamneRoomId = NO;
+  result.lGamneRoomId = 0L;
   return self;
 }
 @end
@@ -5165,25 +4913,25 @@ static SCGetMTTGameRoomBaseInfoByRoomIDRsp* defaultSCGetMTTGameRoomBaseInfoByRoo
 - (BOOL) hasLMttgameRoomId {
   return !!hasLMttgameRoomId_;
 }
-- (void) setHasLMttgameRoomId:(BOOL) _value_ {
-  hasLMttgameRoomId_ = !!_value_;
+- (void) setHasLMttgameRoomId:(BOOL) value_ {
+  hasLMttgameRoomId_ = !!value_;
 }
 @synthesize lMttgameRoomId;
 - (BOOL) hasUuid {
   return !!hasUuid_;
 }
-- (void) setHasUuid:(BOOL) _value_ {
-  hasUuid_ = !!_value_;
+- (void) setHasUuid:(BOOL) value_ {
+  hasUuid_ = !!value_;
 }
 @synthesize uuid;
 - (BOOL) hasLGamneRoomId {
   return !!hasLGamneRoomId_;
 }
-- (void) setHasLGamneRoomId:(BOOL) _value_ {
-  hasLGamneRoomId_ = !!_value_;
+- (void) setHasLGamneRoomId:(BOOL) value_ {
+  hasLGamneRoomId_ = !!value_;
 }
 @synthesize lGamneRoomId;
-- (instancetype) init {
+- (id) init {
   if ((self = [super init])) {
     self.lMttgameRoomId = 0L;
     self.uuid = 0L;
@@ -5197,10 +4945,10 @@ static CSGetMTTGameRoomRealtimeInfoByRoomID* defaultCSGetMTTGameRoomRealtimeInfo
     defaultCSGetMTTGameRoomRealtimeInfoByRoomIDInstance = [[CSGetMTTGameRoomRealtimeInfoByRoomID alloc] init];
   }
 }
-+ (instancetype) defaultInstance {
++ (CSGetMTTGameRoomRealtimeInfoByRoomID*) defaultInstance {
   return defaultCSGetMTTGameRoomRealtimeInfoByRoomIDInstance;
 }
-- (instancetype) defaultInstance {
+- (CSGetMTTGameRoomRealtimeInfoByRoomID*) defaultInstance {
   return defaultCSGetMTTGameRoomRealtimeInfoByRoomIDInstance;
 }
 - (BOOL) isInitialized {
@@ -5283,18 +5031,6 @@ static CSGetMTTGameRoomRealtimeInfoByRoomID* defaultCSGetMTTGameRoomRealtimeInfo
   }
   [self.unknownFields writeDescriptionTo:output withIndent:indent];
 }
-- (void) storeInDictionary:(NSMutableDictionary *)dictionary {
-  if (self.hasLMttgameRoomId) {
-    [dictionary setObject: [NSNumber numberWithLongLong:self.lMttgameRoomId] forKey: @"lMttgameRoomId"];
-  }
-  if (self.hasUuid) {
-    [dictionary setObject: [NSNumber numberWithLongLong:self.uuid] forKey: @"uuid"];
-  }
-  if (self.hasLGamneRoomId) {
-    [dictionary setObject: [NSNumber numberWithLongLong:self.lGamneRoomId] forKey: @"lGamneRoomId"];
-  }
-  [self.unknownFields storeInDictionary:dictionary];
-}
 - (BOOL) isEqual:(id)other {
   if (other == self) {
     return YES;
@@ -5329,26 +5065,26 @@ static CSGetMTTGameRoomRealtimeInfoByRoomID* defaultCSGetMTTGameRoomRealtimeInfo
 @end
 
 @interface CSGetMTTGameRoomRealtimeInfoByRoomIDBuilder()
-@property (strong) CSGetMTTGameRoomRealtimeInfoByRoomID* resultCsgetMttgameRoomRealtimeInfoByRoomId;
+@property (strong) CSGetMTTGameRoomRealtimeInfoByRoomID* result;
 @end
 
 @implementation CSGetMTTGameRoomRealtimeInfoByRoomIDBuilder
-@synthesize resultCsgetMttgameRoomRealtimeInfoByRoomId;
-- (instancetype) init {
+@synthesize result;
+- (id) init {
   if ((self = [super init])) {
-    self.resultCsgetMttgameRoomRealtimeInfoByRoomId = [[CSGetMTTGameRoomRealtimeInfoByRoomID alloc] init];
+    self.result = [[CSGetMTTGameRoomRealtimeInfoByRoomID alloc] init];
   }
   return self;
 }
 - (PBGeneratedMessage*) internalGetResult {
-  return resultCsgetMttgameRoomRealtimeInfoByRoomId;
+  return result;
 }
 - (CSGetMTTGameRoomRealtimeInfoByRoomIDBuilder*) clear {
-  self.resultCsgetMttgameRoomRealtimeInfoByRoomId = [[CSGetMTTGameRoomRealtimeInfoByRoomID alloc] init];
+  self.result = [[CSGetMTTGameRoomRealtimeInfoByRoomID alloc] init];
   return self;
 }
 - (CSGetMTTGameRoomRealtimeInfoByRoomIDBuilder*) clone {
-  return [CSGetMTTGameRoomRealtimeInfoByRoomID builderWithPrototype:resultCsgetMttgameRoomRealtimeInfoByRoomId];
+  return [CSGetMTTGameRoomRealtimeInfoByRoomID builderWithPrototype:result];
 }
 - (CSGetMTTGameRoomRealtimeInfoByRoomID*) defaultInstance {
   return [CSGetMTTGameRoomRealtimeInfoByRoomID defaultInstance];
@@ -5358,8 +5094,8 @@ static CSGetMTTGameRoomRealtimeInfoByRoomID* defaultCSGetMTTGameRoomRealtimeInfo
   return [self buildPartial];
 }
 - (CSGetMTTGameRoomRealtimeInfoByRoomID*) buildPartial {
-  CSGetMTTGameRoomRealtimeInfoByRoomID* returnMe = resultCsgetMttgameRoomRealtimeInfoByRoomId;
-  self.resultCsgetMttgameRoomRealtimeInfoByRoomId = nil;
+  CSGetMTTGameRoomRealtimeInfoByRoomID* returnMe = result;
+  self.result = nil;
   return returnMe;
 }
 - (CSGetMTTGameRoomRealtimeInfoByRoomIDBuilder*) mergeFrom:(CSGetMTTGameRoomRealtimeInfoByRoomID*) other {
@@ -5412,51 +5148,51 @@ static CSGetMTTGameRoomRealtimeInfoByRoomID* defaultCSGetMTTGameRoomRealtimeInfo
   }
 }
 - (BOOL) hasLMttgameRoomId {
-  return resultCsgetMttgameRoomRealtimeInfoByRoomId.hasLMttgameRoomId;
+  return result.hasLMttgameRoomId;
 }
 - (SInt64) lMttgameRoomId {
-  return resultCsgetMttgameRoomRealtimeInfoByRoomId.lMttgameRoomId;
+  return result.lMttgameRoomId;
 }
 - (CSGetMTTGameRoomRealtimeInfoByRoomIDBuilder*) setLMttgameRoomId:(SInt64) value {
-  resultCsgetMttgameRoomRealtimeInfoByRoomId.hasLMttgameRoomId = YES;
-  resultCsgetMttgameRoomRealtimeInfoByRoomId.lMttgameRoomId = value;
+  result.hasLMttgameRoomId = YES;
+  result.lMttgameRoomId = value;
   return self;
 }
 - (CSGetMTTGameRoomRealtimeInfoByRoomIDBuilder*) clearLMttgameRoomId {
-  resultCsgetMttgameRoomRealtimeInfoByRoomId.hasLMttgameRoomId = NO;
-  resultCsgetMttgameRoomRealtimeInfoByRoomId.lMttgameRoomId = 0L;
+  result.hasLMttgameRoomId = NO;
+  result.lMttgameRoomId = 0L;
   return self;
 }
 - (BOOL) hasUuid {
-  return resultCsgetMttgameRoomRealtimeInfoByRoomId.hasUuid;
+  return result.hasUuid;
 }
 - (SInt64) uuid {
-  return resultCsgetMttgameRoomRealtimeInfoByRoomId.uuid;
+  return result.uuid;
 }
 - (CSGetMTTGameRoomRealtimeInfoByRoomIDBuilder*) setUuid:(SInt64) value {
-  resultCsgetMttgameRoomRealtimeInfoByRoomId.hasUuid = YES;
-  resultCsgetMttgameRoomRealtimeInfoByRoomId.uuid = value;
+  result.hasUuid = YES;
+  result.uuid = value;
   return self;
 }
 - (CSGetMTTGameRoomRealtimeInfoByRoomIDBuilder*) clearUuid {
-  resultCsgetMttgameRoomRealtimeInfoByRoomId.hasUuid = NO;
-  resultCsgetMttgameRoomRealtimeInfoByRoomId.uuid = 0L;
+  result.hasUuid = NO;
+  result.uuid = 0L;
   return self;
 }
 - (BOOL) hasLGamneRoomId {
-  return resultCsgetMttgameRoomRealtimeInfoByRoomId.hasLGamneRoomId;
+  return result.hasLGamneRoomId;
 }
 - (SInt64) lGamneRoomId {
-  return resultCsgetMttgameRoomRealtimeInfoByRoomId.lGamneRoomId;
+  return result.lGamneRoomId;
 }
 - (CSGetMTTGameRoomRealtimeInfoByRoomIDBuilder*) setLGamneRoomId:(SInt64) value {
-  resultCsgetMttgameRoomRealtimeInfoByRoomId.hasLGamneRoomId = YES;
-  resultCsgetMttgameRoomRealtimeInfoByRoomId.lGamneRoomId = value;
+  result.hasLGamneRoomId = YES;
+  result.lGamneRoomId = value;
   return self;
 }
 - (CSGetMTTGameRoomRealtimeInfoByRoomIDBuilder*) clearLGamneRoomId {
-  resultCsgetMttgameRoomRealtimeInfoByRoomId.hasLGamneRoomId = NO;
-  resultCsgetMttgameRoomRealtimeInfoByRoomId.lGamneRoomId = 0L;
+  result.hasLGamneRoomId = NO;
+  result.lGamneRoomId = 0L;
   return self;
 }
 @end
@@ -5472,25 +5208,25 @@ static CSGetMTTGameRoomRealtimeInfoByRoomID* defaultCSGetMTTGameRoomRealtimeInfo
 - (BOOL) hasEErrCode {
   return !!hasEErrCode_;
 }
-- (void) setHasEErrCode:(BOOL) _value_ {
-  hasEErrCode_ = !!_value_;
+- (void) setHasEErrCode:(BOOL) value_ {
+  hasEErrCode_ = !!value_;
 }
 @synthesize eErrCode;
 - (BOOL) hasStMttgameRoomRealtimeInfo {
   return !!hasStMttgameRoomRealtimeInfo_;
 }
-- (void) setHasStMttgameRoomRealtimeInfo:(BOOL) _value_ {
-  hasStMttgameRoomRealtimeInfo_ = !!_value_;
+- (void) setHasStMttgameRoomRealtimeInfo:(BOOL) value_ {
+  hasStMttgameRoomRealtimeInfo_ = !!value_;
 }
 @synthesize stMttgameRoomRealtimeInfo;
 - (BOOL) hasLGamneRoomId {
   return !!hasLGamneRoomId_;
 }
-- (void) setHasLGamneRoomId:(BOOL) _value_ {
-  hasLGamneRoomId_ = !!_value_;
+- (void) setHasLGamneRoomId:(BOOL) value_ {
+  hasLGamneRoomId_ = !!value_;
 }
 @synthesize lGamneRoomId;
-- (instancetype) init {
+- (id) init {
   if ((self = [super init])) {
     self.eErrCode = ERROR_CODE_TYPEErrorCodeTypeSuccess;
     self.stMttgameRoomRealtimeInfo = [MTTGameRoomRealtimeInfo defaultInstance];
@@ -5504,10 +5240,10 @@ static SCGetMTTGameRoomRealtimeInfoByRoomIDRsp* defaultSCGetMTTGameRoomRealtimeI
     defaultSCGetMTTGameRoomRealtimeInfoByRoomIDRspInstance = [[SCGetMTTGameRoomRealtimeInfoByRoomIDRsp alloc] init];
   }
 }
-+ (instancetype) defaultInstance {
++ (SCGetMTTGameRoomRealtimeInfoByRoomIDRsp*) defaultInstance {
   return defaultSCGetMTTGameRoomRealtimeInfoByRoomIDRspInstance;
 }
-- (instancetype) defaultInstance {
+- (SCGetMTTGameRoomRealtimeInfoByRoomIDRsp*) defaultInstance {
   return defaultSCGetMTTGameRoomRealtimeInfoByRoomIDRspInstance;
 }
 - (BOOL) isInitialized {
@@ -5585,7 +5321,7 @@ static SCGetMTTGameRoomRealtimeInfoByRoomIDRsp* defaultSCGetMTTGameRoomRealtimeI
 }
 - (void) writeDescriptionTo:(NSMutableString*) output withIndent:(NSString*) indent {
   if (self.hasEErrCode) {
-    [output appendFormat:@"%@%@: %@\n", indent, @"eErrCode", NSStringFromERROR_CODE_TYPE(self.eErrCode)];
+    [output appendFormat:@"%@%@: %d\n", indent, @"eErrCode", self.eErrCode];
   }
   if (self.hasStMttgameRoomRealtimeInfo) {
     [output appendFormat:@"%@%@ {\n", indent, @"stMttgameRoomRealtimeInfo"];
@@ -5597,20 +5333,6 @@ static SCGetMTTGameRoomRealtimeInfoByRoomIDRsp* defaultSCGetMTTGameRoomRealtimeI
     [output appendFormat:@"%@%@: %@\n", indent, @"lGamneRoomId", [NSNumber numberWithLongLong:self.lGamneRoomId]];
   }
   [self.unknownFields writeDescriptionTo:output withIndent:indent];
-}
-- (void) storeInDictionary:(NSMutableDictionary *)dictionary {
-  if (self.hasEErrCode) {
-    [dictionary setObject: @(self.eErrCode) forKey: @"eErrCode"];
-  }
-  if (self.hasStMttgameRoomRealtimeInfo) {
-   NSMutableDictionary *messageDictionary = [NSMutableDictionary dictionary]; 
-   [self.stMttgameRoomRealtimeInfo storeInDictionary:messageDictionary];
-   [dictionary setObject:[NSDictionary dictionaryWithDictionary:messageDictionary] forKey:@"stMttgameRoomRealtimeInfo"];
-  }
-  if (self.hasLGamneRoomId) {
-    [dictionary setObject: [NSNumber numberWithLongLong:self.lGamneRoomId] forKey: @"lGamneRoomId"];
-  }
-  [self.unknownFields storeInDictionary:dictionary];
 }
 - (BOOL) isEqual:(id)other {
   if (other == self) {
@@ -5646,26 +5368,26 @@ static SCGetMTTGameRoomRealtimeInfoByRoomIDRsp* defaultSCGetMTTGameRoomRealtimeI
 @end
 
 @interface SCGetMTTGameRoomRealtimeInfoByRoomIDRspBuilder()
-@property (strong) SCGetMTTGameRoomRealtimeInfoByRoomIDRsp* resultScgetMttgameRoomRealtimeInfoByRoomIdrsp;
+@property (strong) SCGetMTTGameRoomRealtimeInfoByRoomIDRsp* result;
 @end
 
 @implementation SCGetMTTGameRoomRealtimeInfoByRoomIDRspBuilder
-@synthesize resultScgetMttgameRoomRealtimeInfoByRoomIdrsp;
-- (instancetype) init {
+@synthesize result;
+- (id) init {
   if ((self = [super init])) {
-    self.resultScgetMttgameRoomRealtimeInfoByRoomIdrsp = [[SCGetMTTGameRoomRealtimeInfoByRoomIDRsp alloc] init];
+    self.result = [[SCGetMTTGameRoomRealtimeInfoByRoomIDRsp alloc] init];
   }
   return self;
 }
 - (PBGeneratedMessage*) internalGetResult {
-  return resultScgetMttgameRoomRealtimeInfoByRoomIdrsp;
+  return result;
 }
 - (SCGetMTTGameRoomRealtimeInfoByRoomIDRspBuilder*) clear {
-  self.resultScgetMttgameRoomRealtimeInfoByRoomIdrsp = [[SCGetMTTGameRoomRealtimeInfoByRoomIDRsp alloc] init];
+  self.result = [[SCGetMTTGameRoomRealtimeInfoByRoomIDRsp alloc] init];
   return self;
 }
 - (SCGetMTTGameRoomRealtimeInfoByRoomIDRspBuilder*) clone {
-  return [SCGetMTTGameRoomRealtimeInfoByRoomIDRsp builderWithPrototype:resultScgetMttgameRoomRealtimeInfoByRoomIdrsp];
+  return [SCGetMTTGameRoomRealtimeInfoByRoomIDRsp builderWithPrototype:result];
 }
 - (SCGetMTTGameRoomRealtimeInfoByRoomIDRsp*) defaultInstance {
   return [SCGetMTTGameRoomRealtimeInfoByRoomIDRsp defaultInstance];
@@ -5675,8 +5397,8 @@ static SCGetMTTGameRoomRealtimeInfoByRoomIDRsp* defaultSCGetMTTGameRoomRealtimeI
   return [self buildPartial];
 }
 - (SCGetMTTGameRoomRealtimeInfoByRoomIDRsp*) buildPartial {
-  SCGetMTTGameRoomRealtimeInfoByRoomIDRsp* returnMe = resultScgetMttgameRoomRealtimeInfoByRoomIdrsp;
-  self.resultScgetMttgameRoomRealtimeInfoByRoomIdrsp = nil;
+  SCGetMTTGameRoomRealtimeInfoByRoomIDRsp* returnMe = result;
+  self.result = nil;
   return returnMe;
 }
 - (SCGetMTTGameRoomRealtimeInfoByRoomIDRspBuilder*) mergeFrom:(SCGetMTTGameRoomRealtimeInfoByRoomIDRsp*) other {
@@ -5739,65 +5461,65 @@ static SCGetMTTGameRoomRealtimeInfoByRoomIDRsp* defaultSCGetMTTGameRoomRealtimeI
   }
 }
 - (BOOL) hasEErrCode {
-  return resultScgetMttgameRoomRealtimeInfoByRoomIdrsp.hasEErrCode;
+  return result.hasEErrCode;
 }
 - (ERROR_CODE_TYPE) eErrCode {
-  return resultScgetMttgameRoomRealtimeInfoByRoomIdrsp.eErrCode;
+  return result.eErrCode;
 }
 - (SCGetMTTGameRoomRealtimeInfoByRoomIDRspBuilder*) setEErrCode:(ERROR_CODE_TYPE) value {
-  resultScgetMttgameRoomRealtimeInfoByRoomIdrsp.hasEErrCode = YES;
-  resultScgetMttgameRoomRealtimeInfoByRoomIdrsp.eErrCode = value;
+  result.hasEErrCode = YES;
+  result.eErrCode = value;
   return self;
 }
 - (SCGetMTTGameRoomRealtimeInfoByRoomIDRspBuilder*) clearEErrCode {
-  resultScgetMttgameRoomRealtimeInfoByRoomIdrsp.hasEErrCode = NO;
-  resultScgetMttgameRoomRealtimeInfoByRoomIdrsp.eErrCode = ERROR_CODE_TYPEErrorCodeTypeSuccess;
+  result.hasEErrCode = NO;
+  result.eErrCode = ERROR_CODE_TYPEErrorCodeTypeSuccess;
   return self;
 }
 - (BOOL) hasStMttgameRoomRealtimeInfo {
-  return resultScgetMttgameRoomRealtimeInfoByRoomIdrsp.hasStMttgameRoomRealtimeInfo;
+  return result.hasStMttgameRoomRealtimeInfo;
 }
 - (MTTGameRoomRealtimeInfo*) stMttgameRoomRealtimeInfo {
-  return resultScgetMttgameRoomRealtimeInfoByRoomIdrsp.stMttgameRoomRealtimeInfo;
+  return result.stMttgameRoomRealtimeInfo;
 }
 - (SCGetMTTGameRoomRealtimeInfoByRoomIDRspBuilder*) setStMttgameRoomRealtimeInfo:(MTTGameRoomRealtimeInfo*) value {
-  resultScgetMttgameRoomRealtimeInfoByRoomIdrsp.hasStMttgameRoomRealtimeInfo = YES;
-  resultScgetMttgameRoomRealtimeInfoByRoomIdrsp.stMttgameRoomRealtimeInfo = value;
+  result.hasStMttgameRoomRealtimeInfo = YES;
+  result.stMttgameRoomRealtimeInfo = value;
   return self;
 }
 - (SCGetMTTGameRoomRealtimeInfoByRoomIDRspBuilder*) setStMttgameRoomRealtimeInfoBuilder:(MTTGameRoomRealtimeInfoBuilder*) builderForValue {
   return [self setStMttgameRoomRealtimeInfo:[builderForValue build]];
 }
 - (SCGetMTTGameRoomRealtimeInfoByRoomIDRspBuilder*) mergeStMttgameRoomRealtimeInfo:(MTTGameRoomRealtimeInfo*) value {
-  if (resultScgetMttgameRoomRealtimeInfoByRoomIdrsp.hasStMttgameRoomRealtimeInfo &&
-      resultScgetMttgameRoomRealtimeInfoByRoomIdrsp.stMttgameRoomRealtimeInfo != [MTTGameRoomRealtimeInfo defaultInstance]) {
-    resultScgetMttgameRoomRealtimeInfoByRoomIdrsp.stMttgameRoomRealtimeInfo =
-      [[[MTTGameRoomRealtimeInfo builderWithPrototype:resultScgetMttgameRoomRealtimeInfoByRoomIdrsp.stMttgameRoomRealtimeInfo] mergeFrom:value] buildPartial];
+  if (result.hasStMttgameRoomRealtimeInfo &&
+      result.stMttgameRoomRealtimeInfo != [MTTGameRoomRealtimeInfo defaultInstance]) {
+    result.stMttgameRoomRealtimeInfo =
+      [[[MTTGameRoomRealtimeInfo builderWithPrototype:result.stMttgameRoomRealtimeInfo] mergeFrom:value] buildPartial];
   } else {
-    resultScgetMttgameRoomRealtimeInfoByRoomIdrsp.stMttgameRoomRealtimeInfo = value;
+    result.stMttgameRoomRealtimeInfo = value;
   }
-  resultScgetMttgameRoomRealtimeInfoByRoomIdrsp.hasStMttgameRoomRealtimeInfo = YES;
+  result.hasStMttgameRoomRealtimeInfo = YES;
   return self;
 }
 - (SCGetMTTGameRoomRealtimeInfoByRoomIDRspBuilder*) clearStMttgameRoomRealtimeInfo {
-  resultScgetMttgameRoomRealtimeInfoByRoomIdrsp.hasStMttgameRoomRealtimeInfo = NO;
-  resultScgetMttgameRoomRealtimeInfoByRoomIdrsp.stMttgameRoomRealtimeInfo = [MTTGameRoomRealtimeInfo defaultInstance];
+  result.hasStMttgameRoomRealtimeInfo = NO;
+  result.stMttgameRoomRealtimeInfo = [MTTGameRoomRealtimeInfo defaultInstance];
   return self;
 }
 - (BOOL) hasLGamneRoomId {
-  return resultScgetMttgameRoomRealtimeInfoByRoomIdrsp.hasLGamneRoomId;
+  return result.hasLGamneRoomId;
 }
 - (SInt64) lGamneRoomId {
-  return resultScgetMttgameRoomRealtimeInfoByRoomIdrsp.lGamneRoomId;
+  return result.lGamneRoomId;
 }
 - (SCGetMTTGameRoomRealtimeInfoByRoomIDRspBuilder*) setLGamneRoomId:(SInt64) value {
-  resultScgetMttgameRoomRealtimeInfoByRoomIdrsp.hasLGamneRoomId = YES;
-  resultScgetMttgameRoomRealtimeInfoByRoomIdrsp.lGamneRoomId = value;
+  result.hasLGamneRoomId = YES;
+  result.lGamneRoomId = value;
   return self;
 }
 - (SCGetMTTGameRoomRealtimeInfoByRoomIDRspBuilder*) clearLGamneRoomId {
-  resultScgetMttgameRoomRealtimeInfoByRoomIdrsp.hasLGamneRoomId = NO;
-  resultScgetMttgameRoomRealtimeInfoByRoomIdrsp.lGamneRoomId = 0L;
+  result.hasLGamneRoomId = NO;
+  result.lGamneRoomId = 0L;
   return self;
 }
 @end
@@ -5813,25 +5535,25 @@ static SCGetMTTGameRoomRealtimeInfoByRoomIDRsp* defaultSCGetMTTGameRoomRealtimeI
 - (BOOL) hasLMttgameRoomId {
   return !!hasLMttgameRoomId_;
 }
-- (void) setHasLMttgameRoomId:(BOOL) _value_ {
-  hasLMttgameRoomId_ = !!_value_;
+- (void) setHasLMttgameRoomId:(BOOL) value_ {
+  hasLMttgameRoomId_ = !!value_;
 }
 @synthesize lMttgameRoomId;
 - (BOOL) hasUuid {
   return !!hasUuid_;
 }
-- (void) setHasUuid:(BOOL) _value_ {
-  hasUuid_ = !!_value_;
+- (void) setHasUuid:(BOOL) value_ {
+  hasUuid_ = !!value_;
 }
 @synthesize uuid;
 - (BOOL) hasLGamneRoomId {
   return !!hasLGamneRoomId_;
 }
-- (void) setHasLGamneRoomId:(BOOL) _value_ {
-  hasLGamneRoomId_ = !!_value_;
+- (void) setHasLGamneRoomId:(BOOL) value_ {
+  hasLGamneRoomId_ = !!value_;
 }
 @synthesize lGamneRoomId;
-- (instancetype) init {
+- (id) init {
   if ((self = [super init])) {
     self.lMttgameRoomId = 0L;
     self.uuid = 0L;
@@ -5845,10 +5567,10 @@ static CSGetMTTBonusInfoByRoomID* defaultCSGetMTTBonusInfoByRoomIDInstance = nil
     defaultCSGetMTTBonusInfoByRoomIDInstance = [[CSGetMTTBonusInfoByRoomID alloc] init];
   }
 }
-+ (instancetype) defaultInstance {
++ (CSGetMTTBonusInfoByRoomID*) defaultInstance {
   return defaultCSGetMTTBonusInfoByRoomIDInstance;
 }
-- (instancetype) defaultInstance {
+- (CSGetMTTBonusInfoByRoomID*) defaultInstance {
   return defaultCSGetMTTBonusInfoByRoomIDInstance;
 }
 - (BOOL) isInitialized {
@@ -5931,18 +5653,6 @@ static CSGetMTTBonusInfoByRoomID* defaultCSGetMTTBonusInfoByRoomIDInstance = nil
   }
   [self.unknownFields writeDescriptionTo:output withIndent:indent];
 }
-- (void) storeInDictionary:(NSMutableDictionary *)dictionary {
-  if (self.hasLMttgameRoomId) {
-    [dictionary setObject: [NSNumber numberWithLongLong:self.lMttgameRoomId] forKey: @"lMttgameRoomId"];
-  }
-  if (self.hasUuid) {
-    [dictionary setObject: [NSNumber numberWithLongLong:self.uuid] forKey: @"uuid"];
-  }
-  if (self.hasLGamneRoomId) {
-    [dictionary setObject: [NSNumber numberWithLongLong:self.lGamneRoomId] forKey: @"lGamneRoomId"];
-  }
-  [self.unknownFields storeInDictionary:dictionary];
-}
 - (BOOL) isEqual:(id)other {
   if (other == self) {
     return YES;
@@ -5977,26 +5687,26 @@ static CSGetMTTBonusInfoByRoomID* defaultCSGetMTTBonusInfoByRoomIDInstance = nil
 @end
 
 @interface CSGetMTTBonusInfoByRoomIDBuilder()
-@property (strong) CSGetMTTBonusInfoByRoomID* resultCsgetMttbonusInfoByRoomId;
+@property (strong) CSGetMTTBonusInfoByRoomID* result;
 @end
 
 @implementation CSGetMTTBonusInfoByRoomIDBuilder
-@synthesize resultCsgetMttbonusInfoByRoomId;
-- (instancetype) init {
+@synthesize result;
+- (id) init {
   if ((self = [super init])) {
-    self.resultCsgetMttbonusInfoByRoomId = [[CSGetMTTBonusInfoByRoomID alloc] init];
+    self.result = [[CSGetMTTBonusInfoByRoomID alloc] init];
   }
   return self;
 }
 - (PBGeneratedMessage*) internalGetResult {
-  return resultCsgetMttbonusInfoByRoomId;
+  return result;
 }
 - (CSGetMTTBonusInfoByRoomIDBuilder*) clear {
-  self.resultCsgetMttbonusInfoByRoomId = [[CSGetMTTBonusInfoByRoomID alloc] init];
+  self.result = [[CSGetMTTBonusInfoByRoomID alloc] init];
   return self;
 }
 - (CSGetMTTBonusInfoByRoomIDBuilder*) clone {
-  return [CSGetMTTBonusInfoByRoomID builderWithPrototype:resultCsgetMttbonusInfoByRoomId];
+  return [CSGetMTTBonusInfoByRoomID builderWithPrototype:result];
 }
 - (CSGetMTTBonusInfoByRoomID*) defaultInstance {
   return [CSGetMTTBonusInfoByRoomID defaultInstance];
@@ -6006,8 +5716,8 @@ static CSGetMTTBonusInfoByRoomID* defaultCSGetMTTBonusInfoByRoomIDInstance = nil
   return [self buildPartial];
 }
 - (CSGetMTTBonusInfoByRoomID*) buildPartial {
-  CSGetMTTBonusInfoByRoomID* returnMe = resultCsgetMttbonusInfoByRoomId;
-  self.resultCsgetMttbonusInfoByRoomId = nil;
+  CSGetMTTBonusInfoByRoomID* returnMe = result;
+  self.result = nil;
   return returnMe;
 }
 - (CSGetMTTBonusInfoByRoomIDBuilder*) mergeFrom:(CSGetMTTBonusInfoByRoomID*) other {
@@ -6060,51 +5770,51 @@ static CSGetMTTBonusInfoByRoomID* defaultCSGetMTTBonusInfoByRoomIDInstance = nil
   }
 }
 - (BOOL) hasLMttgameRoomId {
-  return resultCsgetMttbonusInfoByRoomId.hasLMttgameRoomId;
+  return result.hasLMttgameRoomId;
 }
 - (SInt64) lMttgameRoomId {
-  return resultCsgetMttbonusInfoByRoomId.lMttgameRoomId;
+  return result.lMttgameRoomId;
 }
 - (CSGetMTTBonusInfoByRoomIDBuilder*) setLMttgameRoomId:(SInt64) value {
-  resultCsgetMttbonusInfoByRoomId.hasLMttgameRoomId = YES;
-  resultCsgetMttbonusInfoByRoomId.lMttgameRoomId = value;
+  result.hasLMttgameRoomId = YES;
+  result.lMttgameRoomId = value;
   return self;
 }
 - (CSGetMTTBonusInfoByRoomIDBuilder*) clearLMttgameRoomId {
-  resultCsgetMttbonusInfoByRoomId.hasLMttgameRoomId = NO;
-  resultCsgetMttbonusInfoByRoomId.lMttgameRoomId = 0L;
+  result.hasLMttgameRoomId = NO;
+  result.lMttgameRoomId = 0L;
   return self;
 }
 - (BOOL) hasUuid {
-  return resultCsgetMttbonusInfoByRoomId.hasUuid;
+  return result.hasUuid;
 }
 - (SInt64) uuid {
-  return resultCsgetMttbonusInfoByRoomId.uuid;
+  return result.uuid;
 }
 - (CSGetMTTBonusInfoByRoomIDBuilder*) setUuid:(SInt64) value {
-  resultCsgetMttbonusInfoByRoomId.hasUuid = YES;
-  resultCsgetMttbonusInfoByRoomId.uuid = value;
+  result.hasUuid = YES;
+  result.uuid = value;
   return self;
 }
 - (CSGetMTTBonusInfoByRoomIDBuilder*) clearUuid {
-  resultCsgetMttbonusInfoByRoomId.hasUuid = NO;
-  resultCsgetMttbonusInfoByRoomId.uuid = 0L;
+  result.hasUuid = NO;
+  result.uuid = 0L;
   return self;
 }
 - (BOOL) hasLGamneRoomId {
-  return resultCsgetMttbonusInfoByRoomId.hasLGamneRoomId;
+  return result.hasLGamneRoomId;
 }
 - (SInt64) lGamneRoomId {
-  return resultCsgetMttbonusInfoByRoomId.lGamneRoomId;
+  return result.lGamneRoomId;
 }
 - (CSGetMTTBonusInfoByRoomIDBuilder*) setLGamneRoomId:(SInt64) value {
-  resultCsgetMttbonusInfoByRoomId.hasLGamneRoomId = YES;
-  resultCsgetMttbonusInfoByRoomId.lGamneRoomId = value;
+  result.hasLGamneRoomId = YES;
+  result.lGamneRoomId = value;
   return self;
 }
 - (CSGetMTTBonusInfoByRoomIDBuilder*) clearLGamneRoomId {
-  resultCsgetMttbonusInfoByRoomId.hasLGamneRoomId = NO;
-  resultCsgetMttbonusInfoByRoomId.lGamneRoomId = 0L;
+  result.hasLGamneRoomId = NO;
+  result.lGamneRoomId = 0L;
   return self;
 }
 @end
@@ -6121,32 +5831,32 @@ static CSGetMTTBonusInfoByRoomID* defaultCSGetMTTBonusInfoByRoomIDInstance = nil
 - (BOOL) hasEErrCode {
   return !!hasEErrCode_;
 }
-- (void) setHasEErrCode:(BOOL) _value_ {
-  hasEErrCode_ = !!_value_;
+- (void) setHasEErrCode:(BOOL) value_ {
+  hasEErrCode_ = !!value_;
 }
 @synthesize eErrCode;
 - (BOOL) hasStMttbonusInfo {
   return !!hasStMttbonusInfo_;
 }
-- (void) setHasStMttbonusInfo:(BOOL) _value_ {
-  hasStMttbonusInfo_ = !!_value_;
+- (void) setHasStMttbonusInfo:(BOOL) value_ {
+  hasStMttbonusInfo_ = !!value_;
 }
 @synthesize stMttbonusInfo;
 - (BOOL) hasEMttgameStatus {
   return !!hasEMttgameStatus_;
 }
-- (void) setHasEMttgameStatus:(BOOL) _value_ {
-  hasEMttgameStatus_ = !!_value_;
+- (void) setHasEMttgameStatus:(BOOL) value_ {
+  hasEMttgameStatus_ = !!value_;
 }
 @synthesize eMttgameStatus;
 - (BOOL) hasLGamneRoomId {
   return !!hasLGamneRoomId_;
 }
-- (void) setHasLGamneRoomId:(BOOL) _value_ {
-  hasLGamneRoomId_ = !!_value_;
+- (void) setHasLGamneRoomId:(BOOL) value_ {
+  hasLGamneRoomId_ = !!value_;
 }
 @synthesize lGamneRoomId;
-- (instancetype) init {
+- (id) init {
   if ((self = [super init])) {
     self.eErrCode = ERROR_CODE_TYPEErrorCodeTypeSuccess;
     self.stMttbonusInfo = [MTTBonusInfo defaultInstance];
@@ -6161,10 +5871,10 @@ static SCGetMTTBonusInfoByRoomIDRsp* defaultSCGetMTTBonusInfoByRoomIDRspInstance
     defaultSCGetMTTBonusInfoByRoomIDRspInstance = [[SCGetMTTBonusInfoByRoomIDRsp alloc] init];
   }
 }
-+ (instancetype) defaultInstance {
++ (SCGetMTTBonusInfoByRoomIDRsp*) defaultInstance {
   return defaultSCGetMTTBonusInfoByRoomIDRspInstance;
 }
-- (instancetype) defaultInstance {
+- (SCGetMTTBonusInfoByRoomIDRsp*) defaultInstance {
   return defaultSCGetMTTBonusInfoByRoomIDRspInstance;
 }
 - (BOOL) isInitialized {
@@ -6248,7 +5958,7 @@ static SCGetMTTBonusInfoByRoomIDRsp* defaultSCGetMTTBonusInfoByRoomIDRspInstance
 }
 - (void) writeDescriptionTo:(NSMutableString*) output withIndent:(NSString*) indent {
   if (self.hasEErrCode) {
-    [output appendFormat:@"%@%@: %@\n", indent, @"eErrCode", NSStringFromERROR_CODE_TYPE(self.eErrCode)];
+    [output appendFormat:@"%@%@: %d\n", indent, @"eErrCode", self.eErrCode];
   }
   if (self.hasStMttbonusInfo) {
     [output appendFormat:@"%@%@ {\n", indent, @"stMttbonusInfo"];
@@ -6257,29 +5967,12 @@ static SCGetMTTBonusInfoByRoomIDRsp* defaultSCGetMTTBonusInfoByRoomIDRspInstance
     [output appendFormat:@"%@}\n", indent];
   }
   if (self.hasEMttgameStatus) {
-    [output appendFormat:@"%@%@: %@\n", indent, @"eMttgameStatus", NSStringFromMTT_GAME_STATUS(self.eMttgameStatus)];
+    [output appendFormat:@"%@%@: %d\n", indent, @"eMttgameStatus", self.eMttgameStatus];
   }
   if (self.hasLGamneRoomId) {
     [output appendFormat:@"%@%@: %@\n", indent, @"lGamneRoomId", [NSNumber numberWithLongLong:self.lGamneRoomId]];
   }
   [self.unknownFields writeDescriptionTo:output withIndent:indent];
-}
-- (void) storeInDictionary:(NSMutableDictionary *)dictionary {
-  if (self.hasEErrCode) {
-    [dictionary setObject: @(self.eErrCode) forKey: @"eErrCode"];
-  }
-  if (self.hasStMttbonusInfo) {
-   NSMutableDictionary *messageDictionary = [NSMutableDictionary dictionary]; 
-   [self.stMttbonusInfo storeInDictionary:messageDictionary];
-   [dictionary setObject:[NSDictionary dictionaryWithDictionary:messageDictionary] forKey:@"stMttbonusInfo"];
-  }
-  if (self.hasEMttgameStatus) {
-    [dictionary setObject: @(self.eMttgameStatus) forKey: @"eMttgameStatus"];
-  }
-  if (self.hasLGamneRoomId) {
-    [dictionary setObject: [NSNumber numberWithLongLong:self.lGamneRoomId] forKey: @"lGamneRoomId"];
-  }
-  [self.unknownFields storeInDictionary:dictionary];
 }
 - (BOOL) isEqual:(id)other {
   if (other == self) {
@@ -6320,26 +6013,26 @@ static SCGetMTTBonusInfoByRoomIDRsp* defaultSCGetMTTBonusInfoByRoomIDRspInstance
 @end
 
 @interface SCGetMTTBonusInfoByRoomIDRspBuilder()
-@property (strong) SCGetMTTBonusInfoByRoomIDRsp* resultScgetMttbonusInfoByRoomIdrsp;
+@property (strong) SCGetMTTBonusInfoByRoomIDRsp* result;
 @end
 
 @implementation SCGetMTTBonusInfoByRoomIDRspBuilder
-@synthesize resultScgetMttbonusInfoByRoomIdrsp;
-- (instancetype) init {
+@synthesize result;
+- (id) init {
   if ((self = [super init])) {
-    self.resultScgetMttbonusInfoByRoomIdrsp = [[SCGetMTTBonusInfoByRoomIDRsp alloc] init];
+    self.result = [[SCGetMTTBonusInfoByRoomIDRsp alloc] init];
   }
   return self;
 }
 - (PBGeneratedMessage*) internalGetResult {
-  return resultScgetMttbonusInfoByRoomIdrsp;
+  return result;
 }
 - (SCGetMTTBonusInfoByRoomIDRspBuilder*) clear {
-  self.resultScgetMttbonusInfoByRoomIdrsp = [[SCGetMTTBonusInfoByRoomIDRsp alloc] init];
+  self.result = [[SCGetMTTBonusInfoByRoomIDRsp alloc] init];
   return self;
 }
 - (SCGetMTTBonusInfoByRoomIDRspBuilder*) clone {
-  return [SCGetMTTBonusInfoByRoomIDRsp builderWithPrototype:resultScgetMttbonusInfoByRoomIdrsp];
+  return [SCGetMTTBonusInfoByRoomIDRsp builderWithPrototype:result];
 }
 - (SCGetMTTBonusInfoByRoomIDRsp*) defaultInstance {
   return [SCGetMTTBonusInfoByRoomIDRsp defaultInstance];
@@ -6349,8 +6042,8 @@ static SCGetMTTBonusInfoByRoomIDRsp* defaultSCGetMTTBonusInfoByRoomIDRspInstance
   return [self buildPartial];
 }
 - (SCGetMTTBonusInfoByRoomIDRsp*) buildPartial {
-  SCGetMTTBonusInfoByRoomIDRsp* returnMe = resultScgetMttbonusInfoByRoomIdrsp;
-  self.resultScgetMttbonusInfoByRoomIdrsp = nil;
+  SCGetMTTBonusInfoByRoomIDRsp* returnMe = result;
+  self.result = nil;
   return returnMe;
 }
 - (SCGetMTTBonusInfoByRoomIDRspBuilder*) mergeFrom:(SCGetMTTBonusInfoByRoomIDRsp*) other {
@@ -6425,81 +6118,81 @@ static SCGetMTTBonusInfoByRoomIDRsp* defaultSCGetMTTBonusInfoByRoomIDRspInstance
   }
 }
 - (BOOL) hasEErrCode {
-  return resultScgetMttbonusInfoByRoomIdrsp.hasEErrCode;
+  return result.hasEErrCode;
 }
 - (ERROR_CODE_TYPE) eErrCode {
-  return resultScgetMttbonusInfoByRoomIdrsp.eErrCode;
+  return result.eErrCode;
 }
 - (SCGetMTTBonusInfoByRoomIDRspBuilder*) setEErrCode:(ERROR_CODE_TYPE) value {
-  resultScgetMttbonusInfoByRoomIdrsp.hasEErrCode = YES;
-  resultScgetMttbonusInfoByRoomIdrsp.eErrCode = value;
+  result.hasEErrCode = YES;
+  result.eErrCode = value;
   return self;
 }
 - (SCGetMTTBonusInfoByRoomIDRspBuilder*) clearEErrCode {
-  resultScgetMttbonusInfoByRoomIdrsp.hasEErrCode = NO;
-  resultScgetMttbonusInfoByRoomIdrsp.eErrCode = ERROR_CODE_TYPEErrorCodeTypeSuccess;
+  result.hasEErrCode = NO;
+  result.eErrCode = ERROR_CODE_TYPEErrorCodeTypeSuccess;
   return self;
 }
 - (BOOL) hasStMttbonusInfo {
-  return resultScgetMttbonusInfoByRoomIdrsp.hasStMttbonusInfo;
+  return result.hasStMttbonusInfo;
 }
 - (MTTBonusInfo*) stMttbonusInfo {
-  return resultScgetMttbonusInfoByRoomIdrsp.stMttbonusInfo;
+  return result.stMttbonusInfo;
 }
 - (SCGetMTTBonusInfoByRoomIDRspBuilder*) setStMttbonusInfo:(MTTBonusInfo*) value {
-  resultScgetMttbonusInfoByRoomIdrsp.hasStMttbonusInfo = YES;
-  resultScgetMttbonusInfoByRoomIdrsp.stMttbonusInfo = value;
+  result.hasStMttbonusInfo = YES;
+  result.stMttbonusInfo = value;
   return self;
 }
 - (SCGetMTTBonusInfoByRoomIDRspBuilder*) setStMttbonusInfoBuilder:(MTTBonusInfoBuilder*) builderForValue {
   return [self setStMttbonusInfo:[builderForValue build]];
 }
 - (SCGetMTTBonusInfoByRoomIDRspBuilder*) mergeStMttbonusInfo:(MTTBonusInfo*) value {
-  if (resultScgetMttbonusInfoByRoomIdrsp.hasStMttbonusInfo &&
-      resultScgetMttbonusInfoByRoomIdrsp.stMttbonusInfo != [MTTBonusInfo defaultInstance]) {
-    resultScgetMttbonusInfoByRoomIdrsp.stMttbonusInfo =
-      [[[MTTBonusInfo builderWithPrototype:resultScgetMttbonusInfoByRoomIdrsp.stMttbonusInfo] mergeFrom:value] buildPartial];
+  if (result.hasStMttbonusInfo &&
+      result.stMttbonusInfo != [MTTBonusInfo defaultInstance]) {
+    result.stMttbonusInfo =
+      [[[MTTBonusInfo builderWithPrototype:result.stMttbonusInfo] mergeFrom:value] buildPartial];
   } else {
-    resultScgetMttbonusInfoByRoomIdrsp.stMttbonusInfo = value;
+    result.stMttbonusInfo = value;
   }
-  resultScgetMttbonusInfoByRoomIdrsp.hasStMttbonusInfo = YES;
+  result.hasStMttbonusInfo = YES;
   return self;
 }
 - (SCGetMTTBonusInfoByRoomIDRspBuilder*) clearStMttbonusInfo {
-  resultScgetMttbonusInfoByRoomIdrsp.hasStMttbonusInfo = NO;
-  resultScgetMttbonusInfoByRoomIdrsp.stMttbonusInfo = [MTTBonusInfo defaultInstance];
+  result.hasStMttbonusInfo = NO;
+  result.stMttbonusInfo = [MTTBonusInfo defaultInstance];
   return self;
 }
 - (BOOL) hasEMttgameStatus {
-  return resultScgetMttbonusInfoByRoomIdrsp.hasEMttgameStatus;
+  return result.hasEMttgameStatus;
 }
 - (MTT_GAME_STATUS) eMttgameStatus {
-  return resultScgetMttbonusInfoByRoomIdrsp.eMttgameStatus;
+  return result.eMttgameStatus;
 }
 - (SCGetMTTBonusInfoByRoomIDRspBuilder*) setEMttgameStatus:(MTT_GAME_STATUS) value {
-  resultScgetMttbonusInfoByRoomIdrsp.hasEMttgameStatus = YES;
-  resultScgetMttbonusInfoByRoomIdrsp.eMttgameStatus = value;
+  result.hasEMttgameStatus = YES;
+  result.eMttgameStatus = value;
   return self;
 }
 - (SCGetMTTBonusInfoByRoomIDRspBuilder*) clearEMttgameStatus {
-  resultScgetMttbonusInfoByRoomIdrsp.hasEMttgameStatus = NO;
-  resultScgetMttbonusInfoByRoomIdrsp.eMttgameStatus = MTT_GAME_STATUSMttGameNotStart;
+  result.hasEMttgameStatus = NO;
+  result.eMttgameStatus = MTT_GAME_STATUSMttGameNotStart;
   return self;
 }
 - (BOOL) hasLGamneRoomId {
-  return resultScgetMttbonusInfoByRoomIdrsp.hasLGamneRoomId;
+  return result.hasLGamneRoomId;
 }
 - (SInt64) lGamneRoomId {
-  return resultScgetMttbonusInfoByRoomIdrsp.lGamneRoomId;
+  return result.lGamneRoomId;
 }
 - (SCGetMTTBonusInfoByRoomIDRspBuilder*) setLGamneRoomId:(SInt64) value {
-  resultScgetMttbonusInfoByRoomIdrsp.hasLGamneRoomId = YES;
-  resultScgetMttbonusInfoByRoomIdrsp.lGamneRoomId = value;
+  result.hasLGamneRoomId = YES;
+  result.lGamneRoomId = value;
   return self;
 }
 - (SCGetMTTBonusInfoByRoomIDRspBuilder*) clearLGamneRoomId {
-  resultScgetMttbonusInfoByRoomIdrsp.hasLGamneRoomId = NO;
-  resultScgetMttbonusInfoByRoomIdrsp.lGamneRoomId = 0L;
+  result.hasLGamneRoomId = NO;
+  result.lGamneRoomId = 0L;
   return self;
 }
 @end
@@ -6515,25 +6208,25 @@ static SCGetMTTBonusInfoByRoomIDRsp* defaultSCGetMTTBonusInfoByRoomIDRspInstance
 - (BOOL) hasLMttgameRoomId {
   return !!hasLMttgameRoomId_;
 }
-- (void) setHasLMttgameRoomId:(BOOL) _value_ {
-  hasLMttgameRoomId_ = !!_value_;
+- (void) setHasLMttgameRoomId:(BOOL) value_ {
+  hasLMttgameRoomId_ = !!value_;
 }
 @synthesize lMttgameRoomId;
 - (BOOL) hasUuid {
   return !!hasUuid_;
 }
-- (void) setHasUuid:(BOOL) _value_ {
-  hasUuid_ = !!_value_;
+- (void) setHasUuid:(BOOL) value_ {
+  hasUuid_ = !!value_;
 }
 @synthesize uuid;
 - (BOOL) hasLGamneRoomId {
   return !!hasLGamneRoomId_;
 }
-- (void) setHasLGamneRoomId:(BOOL) _value_ {
-  hasLGamneRoomId_ = !!_value_;
+- (void) setHasLGamneRoomId:(BOOL) value_ {
+  hasLGamneRoomId_ = !!value_;
 }
 @synthesize lGamneRoomId;
-- (instancetype) init {
+- (id) init {
   if ((self = [super init])) {
     self.lMttgameRoomId = 0L;
     self.uuid = 0L;
@@ -6547,10 +6240,10 @@ static CSGetMTTTableInfosByRoomID* defaultCSGetMTTTableInfosByRoomIDInstance = n
     defaultCSGetMTTTableInfosByRoomIDInstance = [[CSGetMTTTableInfosByRoomID alloc] init];
   }
 }
-+ (instancetype) defaultInstance {
++ (CSGetMTTTableInfosByRoomID*) defaultInstance {
   return defaultCSGetMTTTableInfosByRoomIDInstance;
 }
-- (instancetype) defaultInstance {
+- (CSGetMTTTableInfosByRoomID*) defaultInstance {
   return defaultCSGetMTTTableInfosByRoomIDInstance;
 }
 - (BOOL) isInitialized {
@@ -6633,18 +6326,6 @@ static CSGetMTTTableInfosByRoomID* defaultCSGetMTTTableInfosByRoomIDInstance = n
   }
   [self.unknownFields writeDescriptionTo:output withIndent:indent];
 }
-- (void) storeInDictionary:(NSMutableDictionary *)dictionary {
-  if (self.hasLMttgameRoomId) {
-    [dictionary setObject: [NSNumber numberWithLongLong:self.lMttgameRoomId] forKey: @"lMttgameRoomId"];
-  }
-  if (self.hasUuid) {
-    [dictionary setObject: [NSNumber numberWithLongLong:self.uuid] forKey: @"uuid"];
-  }
-  if (self.hasLGamneRoomId) {
-    [dictionary setObject: [NSNumber numberWithLongLong:self.lGamneRoomId] forKey: @"lGamneRoomId"];
-  }
-  [self.unknownFields storeInDictionary:dictionary];
-}
 - (BOOL) isEqual:(id)other {
   if (other == self) {
     return YES;
@@ -6679,26 +6360,26 @@ static CSGetMTTTableInfosByRoomID* defaultCSGetMTTTableInfosByRoomIDInstance = n
 @end
 
 @interface CSGetMTTTableInfosByRoomIDBuilder()
-@property (strong) CSGetMTTTableInfosByRoomID* resultCsgetMtttableInfosByRoomId;
+@property (strong) CSGetMTTTableInfosByRoomID* result;
 @end
 
 @implementation CSGetMTTTableInfosByRoomIDBuilder
-@synthesize resultCsgetMtttableInfosByRoomId;
-- (instancetype) init {
+@synthesize result;
+- (id) init {
   if ((self = [super init])) {
-    self.resultCsgetMtttableInfosByRoomId = [[CSGetMTTTableInfosByRoomID alloc] init];
+    self.result = [[CSGetMTTTableInfosByRoomID alloc] init];
   }
   return self;
 }
 - (PBGeneratedMessage*) internalGetResult {
-  return resultCsgetMtttableInfosByRoomId;
+  return result;
 }
 - (CSGetMTTTableInfosByRoomIDBuilder*) clear {
-  self.resultCsgetMtttableInfosByRoomId = [[CSGetMTTTableInfosByRoomID alloc] init];
+  self.result = [[CSGetMTTTableInfosByRoomID alloc] init];
   return self;
 }
 - (CSGetMTTTableInfosByRoomIDBuilder*) clone {
-  return [CSGetMTTTableInfosByRoomID builderWithPrototype:resultCsgetMtttableInfosByRoomId];
+  return [CSGetMTTTableInfosByRoomID builderWithPrototype:result];
 }
 - (CSGetMTTTableInfosByRoomID*) defaultInstance {
   return [CSGetMTTTableInfosByRoomID defaultInstance];
@@ -6708,8 +6389,8 @@ static CSGetMTTTableInfosByRoomID* defaultCSGetMTTTableInfosByRoomIDInstance = n
   return [self buildPartial];
 }
 - (CSGetMTTTableInfosByRoomID*) buildPartial {
-  CSGetMTTTableInfosByRoomID* returnMe = resultCsgetMtttableInfosByRoomId;
-  self.resultCsgetMtttableInfosByRoomId = nil;
+  CSGetMTTTableInfosByRoomID* returnMe = result;
+  self.result = nil;
   return returnMe;
 }
 - (CSGetMTTTableInfosByRoomIDBuilder*) mergeFrom:(CSGetMTTTableInfosByRoomID*) other {
@@ -6762,51 +6443,51 @@ static CSGetMTTTableInfosByRoomID* defaultCSGetMTTTableInfosByRoomIDInstance = n
   }
 }
 - (BOOL) hasLMttgameRoomId {
-  return resultCsgetMtttableInfosByRoomId.hasLMttgameRoomId;
+  return result.hasLMttgameRoomId;
 }
 - (SInt64) lMttgameRoomId {
-  return resultCsgetMtttableInfosByRoomId.lMttgameRoomId;
+  return result.lMttgameRoomId;
 }
 - (CSGetMTTTableInfosByRoomIDBuilder*) setLMttgameRoomId:(SInt64) value {
-  resultCsgetMtttableInfosByRoomId.hasLMttgameRoomId = YES;
-  resultCsgetMtttableInfosByRoomId.lMttgameRoomId = value;
+  result.hasLMttgameRoomId = YES;
+  result.lMttgameRoomId = value;
   return self;
 }
 - (CSGetMTTTableInfosByRoomIDBuilder*) clearLMttgameRoomId {
-  resultCsgetMtttableInfosByRoomId.hasLMttgameRoomId = NO;
-  resultCsgetMtttableInfosByRoomId.lMttgameRoomId = 0L;
+  result.hasLMttgameRoomId = NO;
+  result.lMttgameRoomId = 0L;
   return self;
 }
 - (BOOL) hasUuid {
-  return resultCsgetMtttableInfosByRoomId.hasUuid;
+  return result.hasUuid;
 }
 - (SInt64) uuid {
-  return resultCsgetMtttableInfosByRoomId.uuid;
+  return result.uuid;
 }
 - (CSGetMTTTableInfosByRoomIDBuilder*) setUuid:(SInt64) value {
-  resultCsgetMtttableInfosByRoomId.hasUuid = YES;
-  resultCsgetMtttableInfosByRoomId.uuid = value;
+  result.hasUuid = YES;
+  result.uuid = value;
   return self;
 }
 - (CSGetMTTTableInfosByRoomIDBuilder*) clearUuid {
-  resultCsgetMtttableInfosByRoomId.hasUuid = NO;
-  resultCsgetMtttableInfosByRoomId.uuid = 0L;
+  result.hasUuid = NO;
+  result.uuid = 0L;
   return self;
 }
 - (BOOL) hasLGamneRoomId {
-  return resultCsgetMtttableInfosByRoomId.hasLGamneRoomId;
+  return result.hasLGamneRoomId;
 }
 - (SInt64) lGamneRoomId {
-  return resultCsgetMtttableInfosByRoomId.lGamneRoomId;
+  return result.lGamneRoomId;
 }
 - (CSGetMTTTableInfosByRoomIDBuilder*) setLGamneRoomId:(SInt64) value {
-  resultCsgetMtttableInfosByRoomId.hasLGamneRoomId = YES;
-  resultCsgetMtttableInfosByRoomId.lGamneRoomId = value;
+  result.hasLGamneRoomId = YES;
+  result.lGamneRoomId = value;
   return self;
 }
 - (CSGetMTTTableInfosByRoomIDBuilder*) clearLGamneRoomId {
-  resultCsgetMtttableInfosByRoomId.hasLGamneRoomId = NO;
-  resultCsgetMtttableInfosByRoomId.lGamneRoomId = 0L;
+  result.hasLGamneRoomId = NO;
+  result.lGamneRoomId = 0L;
   return self;
 }
 @end
@@ -6823,32 +6504,32 @@ static CSGetMTTTableInfosByRoomID* defaultCSGetMTTTableInfosByRoomIDInstance = n
 - (BOOL) hasEErrCode {
   return !!hasEErrCode_;
 }
-- (void) setHasEErrCode:(BOOL) _value_ {
-  hasEErrCode_ = !!_value_;
+- (void) setHasEErrCode:(BOOL) value_ {
+  hasEErrCode_ = !!value_;
 }
 @synthesize eErrCode;
 - (BOOL) hasStMtttableInfos {
   return !!hasStMtttableInfos_;
 }
-- (void) setHasStMtttableInfos:(BOOL) _value_ {
-  hasStMtttableInfos_ = !!_value_;
+- (void) setHasStMtttableInfos:(BOOL) value_ {
+  hasStMtttableInfos_ = !!value_;
 }
 @synthesize stMtttableInfos;
 - (BOOL) hasEMttgameStatus {
   return !!hasEMttgameStatus_;
 }
-- (void) setHasEMttgameStatus:(BOOL) _value_ {
-  hasEMttgameStatus_ = !!_value_;
+- (void) setHasEMttgameStatus:(BOOL) value_ {
+  hasEMttgameStatus_ = !!value_;
 }
 @synthesize eMttgameStatus;
 - (BOOL) hasLGamneRoomId {
   return !!hasLGamneRoomId_;
 }
-- (void) setHasLGamneRoomId:(BOOL) _value_ {
-  hasLGamneRoomId_ = !!_value_;
+- (void) setHasLGamneRoomId:(BOOL) value_ {
+  hasLGamneRoomId_ = !!value_;
 }
 @synthesize lGamneRoomId;
-- (instancetype) init {
+- (id) init {
   if ((self = [super init])) {
     self.eErrCode = ERROR_CODE_TYPEErrorCodeTypeSuccess;
     self.stMtttableInfos = [MTTTableInfos defaultInstance];
@@ -6863,10 +6544,10 @@ static SCGetMTTTableInfosByRoomIDRsp* defaultSCGetMTTTableInfosByRoomIDRspInstan
     defaultSCGetMTTTableInfosByRoomIDRspInstance = [[SCGetMTTTableInfosByRoomIDRsp alloc] init];
   }
 }
-+ (instancetype) defaultInstance {
++ (SCGetMTTTableInfosByRoomIDRsp*) defaultInstance {
   return defaultSCGetMTTTableInfosByRoomIDRspInstance;
 }
-- (instancetype) defaultInstance {
+- (SCGetMTTTableInfosByRoomIDRsp*) defaultInstance {
   return defaultSCGetMTTTableInfosByRoomIDRspInstance;
 }
 - (BOOL) isInitialized {
@@ -6950,7 +6631,7 @@ static SCGetMTTTableInfosByRoomIDRsp* defaultSCGetMTTTableInfosByRoomIDRspInstan
 }
 - (void) writeDescriptionTo:(NSMutableString*) output withIndent:(NSString*) indent {
   if (self.hasEErrCode) {
-    [output appendFormat:@"%@%@: %@\n", indent, @"eErrCode", NSStringFromERROR_CODE_TYPE(self.eErrCode)];
+    [output appendFormat:@"%@%@: %d\n", indent, @"eErrCode", self.eErrCode];
   }
   if (self.hasStMtttableInfos) {
     [output appendFormat:@"%@%@ {\n", indent, @"stMtttableInfos"];
@@ -6959,29 +6640,12 @@ static SCGetMTTTableInfosByRoomIDRsp* defaultSCGetMTTTableInfosByRoomIDRspInstan
     [output appendFormat:@"%@}\n", indent];
   }
   if (self.hasEMttgameStatus) {
-    [output appendFormat:@"%@%@: %@\n", indent, @"eMttgameStatus", NSStringFromMTT_GAME_STATUS(self.eMttgameStatus)];
+    [output appendFormat:@"%@%@: %d\n", indent, @"eMttgameStatus", self.eMttgameStatus];
   }
   if (self.hasLGamneRoomId) {
     [output appendFormat:@"%@%@: %@\n", indent, @"lGamneRoomId", [NSNumber numberWithLongLong:self.lGamneRoomId]];
   }
   [self.unknownFields writeDescriptionTo:output withIndent:indent];
-}
-- (void) storeInDictionary:(NSMutableDictionary *)dictionary {
-  if (self.hasEErrCode) {
-    [dictionary setObject: @(self.eErrCode) forKey: @"eErrCode"];
-  }
-  if (self.hasStMtttableInfos) {
-   NSMutableDictionary *messageDictionary = [NSMutableDictionary dictionary]; 
-   [self.stMtttableInfos storeInDictionary:messageDictionary];
-   [dictionary setObject:[NSDictionary dictionaryWithDictionary:messageDictionary] forKey:@"stMtttableInfos"];
-  }
-  if (self.hasEMttgameStatus) {
-    [dictionary setObject: @(self.eMttgameStatus) forKey: @"eMttgameStatus"];
-  }
-  if (self.hasLGamneRoomId) {
-    [dictionary setObject: [NSNumber numberWithLongLong:self.lGamneRoomId] forKey: @"lGamneRoomId"];
-  }
-  [self.unknownFields storeInDictionary:dictionary];
 }
 - (BOOL) isEqual:(id)other {
   if (other == self) {
@@ -7022,26 +6686,26 @@ static SCGetMTTTableInfosByRoomIDRsp* defaultSCGetMTTTableInfosByRoomIDRspInstan
 @end
 
 @interface SCGetMTTTableInfosByRoomIDRspBuilder()
-@property (strong) SCGetMTTTableInfosByRoomIDRsp* resultScgetMtttableInfosByRoomIdrsp;
+@property (strong) SCGetMTTTableInfosByRoomIDRsp* result;
 @end
 
 @implementation SCGetMTTTableInfosByRoomIDRspBuilder
-@synthesize resultScgetMtttableInfosByRoomIdrsp;
-- (instancetype) init {
+@synthesize result;
+- (id) init {
   if ((self = [super init])) {
-    self.resultScgetMtttableInfosByRoomIdrsp = [[SCGetMTTTableInfosByRoomIDRsp alloc] init];
+    self.result = [[SCGetMTTTableInfosByRoomIDRsp alloc] init];
   }
   return self;
 }
 - (PBGeneratedMessage*) internalGetResult {
-  return resultScgetMtttableInfosByRoomIdrsp;
+  return result;
 }
 - (SCGetMTTTableInfosByRoomIDRspBuilder*) clear {
-  self.resultScgetMtttableInfosByRoomIdrsp = [[SCGetMTTTableInfosByRoomIDRsp alloc] init];
+  self.result = [[SCGetMTTTableInfosByRoomIDRsp alloc] init];
   return self;
 }
 - (SCGetMTTTableInfosByRoomIDRspBuilder*) clone {
-  return [SCGetMTTTableInfosByRoomIDRsp builderWithPrototype:resultScgetMtttableInfosByRoomIdrsp];
+  return [SCGetMTTTableInfosByRoomIDRsp builderWithPrototype:result];
 }
 - (SCGetMTTTableInfosByRoomIDRsp*) defaultInstance {
   return [SCGetMTTTableInfosByRoomIDRsp defaultInstance];
@@ -7051,8 +6715,8 @@ static SCGetMTTTableInfosByRoomIDRsp* defaultSCGetMTTTableInfosByRoomIDRspInstan
   return [self buildPartial];
 }
 - (SCGetMTTTableInfosByRoomIDRsp*) buildPartial {
-  SCGetMTTTableInfosByRoomIDRsp* returnMe = resultScgetMtttableInfosByRoomIdrsp;
-  self.resultScgetMtttableInfosByRoomIdrsp = nil;
+  SCGetMTTTableInfosByRoomIDRsp* returnMe = result;
+  self.result = nil;
   return returnMe;
 }
 - (SCGetMTTTableInfosByRoomIDRspBuilder*) mergeFrom:(SCGetMTTTableInfosByRoomIDRsp*) other {
@@ -7127,81 +6791,81 @@ static SCGetMTTTableInfosByRoomIDRsp* defaultSCGetMTTTableInfosByRoomIDRspInstan
   }
 }
 - (BOOL) hasEErrCode {
-  return resultScgetMtttableInfosByRoomIdrsp.hasEErrCode;
+  return result.hasEErrCode;
 }
 - (ERROR_CODE_TYPE) eErrCode {
-  return resultScgetMtttableInfosByRoomIdrsp.eErrCode;
+  return result.eErrCode;
 }
 - (SCGetMTTTableInfosByRoomIDRspBuilder*) setEErrCode:(ERROR_CODE_TYPE) value {
-  resultScgetMtttableInfosByRoomIdrsp.hasEErrCode = YES;
-  resultScgetMtttableInfosByRoomIdrsp.eErrCode = value;
+  result.hasEErrCode = YES;
+  result.eErrCode = value;
   return self;
 }
 - (SCGetMTTTableInfosByRoomIDRspBuilder*) clearEErrCode {
-  resultScgetMtttableInfosByRoomIdrsp.hasEErrCode = NO;
-  resultScgetMtttableInfosByRoomIdrsp.eErrCode = ERROR_CODE_TYPEErrorCodeTypeSuccess;
+  result.hasEErrCode = NO;
+  result.eErrCode = ERROR_CODE_TYPEErrorCodeTypeSuccess;
   return self;
 }
 - (BOOL) hasStMtttableInfos {
-  return resultScgetMtttableInfosByRoomIdrsp.hasStMtttableInfos;
+  return result.hasStMtttableInfos;
 }
 - (MTTTableInfos*) stMtttableInfos {
-  return resultScgetMtttableInfosByRoomIdrsp.stMtttableInfos;
+  return result.stMtttableInfos;
 }
 - (SCGetMTTTableInfosByRoomIDRspBuilder*) setStMtttableInfos:(MTTTableInfos*) value {
-  resultScgetMtttableInfosByRoomIdrsp.hasStMtttableInfos = YES;
-  resultScgetMtttableInfosByRoomIdrsp.stMtttableInfos = value;
+  result.hasStMtttableInfos = YES;
+  result.stMtttableInfos = value;
   return self;
 }
 - (SCGetMTTTableInfosByRoomIDRspBuilder*) setStMtttableInfosBuilder:(MTTTableInfosBuilder*) builderForValue {
   return [self setStMtttableInfos:[builderForValue build]];
 }
 - (SCGetMTTTableInfosByRoomIDRspBuilder*) mergeStMtttableInfos:(MTTTableInfos*) value {
-  if (resultScgetMtttableInfosByRoomIdrsp.hasStMtttableInfos &&
-      resultScgetMtttableInfosByRoomIdrsp.stMtttableInfos != [MTTTableInfos defaultInstance]) {
-    resultScgetMtttableInfosByRoomIdrsp.stMtttableInfos =
-      [[[MTTTableInfos builderWithPrototype:resultScgetMtttableInfosByRoomIdrsp.stMtttableInfos] mergeFrom:value] buildPartial];
+  if (result.hasStMtttableInfos &&
+      result.stMtttableInfos != [MTTTableInfos defaultInstance]) {
+    result.stMtttableInfos =
+      [[[MTTTableInfos builderWithPrototype:result.stMtttableInfos] mergeFrom:value] buildPartial];
   } else {
-    resultScgetMtttableInfosByRoomIdrsp.stMtttableInfos = value;
+    result.stMtttableInfos = value;
   }
-  resultScgetMtttableInfosByRoomIdrsp.hasStMtttableInfos = YES;
+  result.hasStMtttableInfos = YES;
   return self;
 }
 - (SCGetMTTTableInfosByRoomIDRspBuilder*) clearStMtttableInfos {
-  resultScgetMtttableInfosByRoomIdrsp.hasStMtttableInfos = NO;
-  resultScgetMtttableInfosByRoomIdrsp.stMtttableInfos = [MTTTableInfos defaultInstance];
+  result.hasStMtttableInfos = NO;
+  result.stMtttableInfos = [MTTTableInfos defaultInstance];
   return self;
 }
 - (BOOL) hasEMttgameStatus {
-  return resultScgetMtttableInfosByRoomIdrsp.hasEMttgameStatus;
+  return result.hasEMttgameStatus;
 }
 - (MTT_GAME_STATUS) eMttgameStatus {
-  return resultScgetMtttableInfosByRoomIdrsp.eMttgameStatus;
+  return result.eMttgameStatus;
 }
 - (SCGetMTTTableInfosByRoomIDRspBuilder*) setEMttgameStatus:(MTT_GAME_STATUS) value {
-  resultScgetMtttableInfosByRoomIdrsp.hasEMttgameStatus = YES;
-  resultScgetMtttableInfosByRoomIdrsp.eMttgameStatus = value;
+  result.hasEMttgameStatus = YES;
+  result.eMttgameStatus = value;
   return self;
 }
 - (SCGetMTTTableInfosByRoomIDRspBuilder*) clearEMttgameStatus {
-  resultScgetMtttableInfosByRoomIdrsp.hasEMttgameStatus = NO;
-  resultScgetMtttableInfosByRoomIdrsp.eMttgameStatus = MTT_GAME_STATUSMttGameNotStart;
+  result.hasEMttgameStatus = NO;
+  result.eMttgameStatus = MTT_GAME_STATUSMttGameNotStart;
   return self;
 }
 - (BOOL) hasLGamneRoomId {
-  return resultScgetMtttableInfosByRoomIdrsp.hasLGamneRoomId;
+  return result.hasLGamneRoomId;
 }
 - (SInt64) lGamneRoomId {
-  return resultScgetMtttableInfosByRoomIdrsp.lGamneRoomId;
+  return result.lGamneRoomId;
 }
 - (SCGetMTTTableInfosByRoomIDRspBuilder*) setLGamneRoomId:(SInt64) value {
-  resultScgetMtttableInfosByRoomIdrsp.hasLGamneRoomId = YES;
-  resultScgetMtttableInfosByRoomIdrsp.lGamneRoomId = value;
+  result.hasLGamneRoomId = YES;
+  result.lGamneRoomId = value;
   return self;
 }
 - (SCGetMTTTableInfosByRoomIDRspBuilder*) clearLGamneRoomId {
-  resultScgetMtttableInfosByRoomIdrsp.hasLGamneRoomId = NO;
-  resultScgetMtttableInfosByRoomIdrsp.lGamneRoomId = 0L;
+  result.hasLGamneRoomId = NO;
+  result.lGamneRoomId = 0L;
   return self;
 }
 @end
@@ -7219,39 +6883,39 @@ static SCGetMTTTableInfosByRoomIDRsp* defaultSCGetMTTTableInfosByRoomIDRspInstan
 - (BOOL) hasLMttgameRoomId {
   return !!hasLMttgameRoomId_;
 }
-- (void) setHasLMttgameRoomId:(BOOL) _value_ {
-  hasLMttgameRoomId_ = !!_value_;
+- (void) setHasLMttgameRoomId:(BOOL) value_ {
+  hasLMttgameRoomId_ = !!value_;
 }
 @synthesize lMttgameRoomId;
 - (BOOL) hasUuid {
   return !!hasUuid_;
 }
-- (void) setHasUuid:(BOOL) _value_ {
-  hasUuid_ = !!_value_;
+- (void) setHasUuid:(BOOL) value_ {
+  hasUuid_ = !!value_;
 }
 @synthesize uuid;
 - (BOOL) hasIOffset {
   return !!hasIOffset_;
 }
-- (void) setHasIOffset:(BOOL) _value_ {
-  hasIOffset_ = !!_value_;
+- (void) setHasIOffset:(BOOL) value_ {
+  hasIOffset_ = !!value_;
 }
 @synthesize iOffset;
 - (BOOL) hasINum {
   return !!hasINum_;
 }
-- (void) setHasINum:(BOOL) _value_ {
-  hasINum_ = !!_value_;
+- (void) setHasINum:(BOOL) value_ {
+  hasINum_ = !!value_;
 }
 @synthesize iNum;
 - (BOOL) hasLGamneRoomId {
   return !!hasLGamneRoomId_;
 }
-- (void) setHasLGamneRoomId:(BOOL) _value_ {
-  hasLGamneRoomId_ = !!_value_;
+- (void) setHasLGamneRoomId:(BOOL) value_ {
+  hasLGamneRoomId_ = !!value_;
 }
 @synthesize lGamneRoomId;
-- (instancetype) init {
+- (id) init {
   if ((self = [super init])) {
     self.lMttgameRoomId = 0L;
     self.uuid = 0L;
@@ -7267,10 +6931,10 @@ static CSGetMTTUserInfosByRoomID* defaultCSGetMTTUserInfosByRoomIDInstance = nil
     defaultCSGetMTTUserInfosByRoomIDInstance = [[CSGetMTTUserInfosByRoomID alloc] init];
   }
 }
-+ (instancetype) defaultInstance {
++ (CSGetMTTUserInfosByRoomID*) defaultInstance {
   return defaultCSGetMTTUserInfosByRoomIDInstance;
 }
-- (instancetype) defaultInstance {
+- (CSGetMTTUserInfosByRoomID*) defaultInstance {
   return defaultCSGetMTTUserInfosByRoomIDInstance;
 }
 - (BOOL) isInitialized {
@@ -7371,24 +7035,6 @@ static CSGetMTTUserInfosByRoomID* defaultCSGetMTTUserInfosByRoomIDInstance = nil
   }
   [self.unknownFields writeDescriptionTo:output withIndent:indent];
 }
-- (void) storeInDictionary:(NSMutableDictionary *)dictionary {
-  if (self.hasLMttgameRoomId) {
-    [dictionary setObject: [NSNumber numberWithLongLong:self.lMttgameRoomId] forKey: @"lMttgameRoomId"];
-  }
-  if (self.hasUuid) {
-    [dictionary setObject: [NSNumber numberWithLongLong:self.uuid] forKey: @"uuid"];
-  }
-  if (self.hasIOffset) {
-    [dictionary setObject: [NSNumber numberWithInteger:self.iOffset] forKey: @"iOffset"];
-  }
-  if (self.hasINum) {
-    [dictionary setObject: [NSNumber numberWithInteger:self.iNum] forKey: @"iNum"];
-  }
-  if (self.hasLGamneRoomId) {
-    [dictionary setObject: [NSNumber numberWithLongLong:self.lGamneRoomId] forKey: @"lGamneRoomId"];
-  }
-  [self.unknownFields storeInDictionary:dictionary];
-}
 - (BOOL) isEqual:(id)other {
   if (other == self) {
     return YES;
@@ -7433,26 +7079,26 @@ static CSGetMTTUserInfosByRoomID* defaultCSGetMTTUserInfosByRoomIDInstance = nil
 @end
 
 @interface CSGetMTTUserInfosByRoomIDBuilder()
-@property (strong) CSGetMTTUserInfosByRoomID* resultCsgetMttuserInfosByRoomId;
+@property (strong) CSGetMTTUserInfosByRoomID* result;
 @end
 
 @implementation CSGetMTTUserInfosByRoomIDBuilder
-@synthesize resultCsgetMttuserInfosByRoomId;
-- (instancetype) init {
+@synthesize result;
+- (id) init {
   if ((self = [super init])) {
-    self.resultCsgetMttuserInfosByRoomId = [[CSGetMTTUserInfosByRoomID alloc] init];
+    self.result = [[CSGetMTTUserInfosByRoomID alloc] init];
   }
   return self;
 }
 - (PBGeneratedMessage*) internalGetResult {
-  return resultCsgetMttuserInfosByRoomId;
+  return result;
 }
 - (CSGetMTTUserInfosByRoomIDBuilder*) clear {
-  self.resultCsgetMttuserInfosByRoomId = [[CSGetMTTUserInfosByRoomID alloc] init];
+  self.result = [[CSGetMTTUserInfosByRoomID alloc] init];
   return self;
 }
 - (CSGetMTTUserInfosByRoomIDBuilder*) clone {
-  return [CSGetMTTUserInfosByRoomID builderWithPrototype:resultCsgetMttuserInfosByRoomId];
+  return [CSGetMTTUserInfosByRoomID builderWithPrototype:result];
 }
 - (CSGetMTTUserInfosByRoomID*) defaultInstance {
   return [CSGetMTTUserInfosByRoomID defaultInstance];
@@ -7462,8 +7108,8 @@ static CSGetMTTUserInfosByRoomID* defaultCSGetMTTUserInfosByRoomIDInstance = nil
   return [self buildPartial];
 }
 - (CSGetMTTUserInfosByRoomID*) buildPartial {
-  CSGetMTTUserInfosByRoomID* returnMe = resultCsgetMttuserInfosByRoomId;
-  self.resultCsgetMttuserInfosByRoomId = nil;
+  CSGetMTTUserInfosByRoomID* returnMe = result;
+  self.result = nil;
   return returnMe;
 }
 - (CSGetMTTUserInfosByRoomIDBuilder*) mergeFrom:(CSGetMTTUserInfosByRoomID*) other {
@@ -7530,83 +7176,83 @@ static CSGetMTTUserInfosByRoomID* defaultCSGetMTTUserInfosByRoomIDInstance = nil
   }
 }
 - (BOOL) hasLMttgameRoomId {
-  return resultCsgetMttuserInfosByRoomId.hasLMttgameRoomId;
+  return result.hasLMttgameRoomId;
 }
 - (SInt64) lMttgameRoomId {
-  return resultCsgetMttuserInfosByRoomId.lMttgameRoomId;
+  return result.lMttgameRoomId;
 }
 - (CSGetMTTUserInfosByRoomIDBuilder*) setLMttgameRoomId:(SInt64) value {
-  resultCsgetMttuserInfosByRoomId.hasLMttgameRoomId = YES;
-  resultCsgetMttuserInfosByRoomId.lMttgameRoomId = value;
+  result.hasLMttgameRoomId = YES;
+  result.lMttgameRoomId = value;
   return self;
 }
 - (CSGetMTTUserInfosByRoomIDBuilder*) clearLMttgameRoomId {
-  resultCsgetMttuserInfosByRoomId.hasLMttgameRoomId = NO;
-  resultCsgetMttuserInfosByRoomId.lMttgameRoomId = 0L;
+  result.hasLMttgameRoomId = NO;
+  result.lMttgameRoomId = 0L;
   return self;
 }
 - (BOOL) hasUuid {
-  return resultCsgetMttuserInfosByRoomId.hasUuid;
+  return result.hasUuid;
 }
 - (SInt64) uuid {
-  return resultCsgetMttuserInfosByRoomId.uuid;
+  return result.uuid;
 }
 - (CSGetMTTUserInfosByRoomIDBuilder*) setUuid:(SInt64) value {
-  resultCsgetMttuserInfosByRoomId.hasUuid = YES;
-  resultCsgetMttuserInfosByRoomId.uuid = value;
+  result.hasUuid = YES;
+  result.uuid = value;
   return self;
 }
 - (CSGetMTTUserInfosByRoomIDBuilder*) clearUuid {
-  resultCsgetMttuserInfosByRoomId.hasUuid = NO;
-  resultCsgetMttuserInfosByRoomId.uuid = 0L;
+  result.hasUuid = NO;
+  result.uuid = 0L;
   return self;
 }
 - (BOOL) hasIOffset {
-  return resultCsgetMttuserInfosByRoomId.hasIOffset;
+  return result.hasIOffset;
 }
 - (SInt32) iOffset {
-  return resultCsgetMttuserInfosByRoomId.iOffset;
+  return result.iOffset;
 }
 - (CSGetMTTUserInfosByRoomIDBuilder*) setIOffset:(SInt32) value {
-  resultCsgetMttuserInfosByRoomId.hasIOffset = YES;
-  resultCsgetMttuserInfosByRoomId.iOffset = value;
+  result.hasIOffset = YES;
+  result.iOffset = value;
   return self;
 }
 - (CSGetMTTUserInfosByRoomIDBuilder*) clearIOffset {
-  resultCsgetMttuserInfosByRoomId.hasIOffset = NO;
-  resultCsgetMttuserInfosByRoomId.iOffset = 0;
+  result.hasIOffset = NO;
+  result.iOffset = 0;
   return self;
 }
 - (BOOL) hasINum {
-  return resultCsgetMttuserInfosByRoomId.hasINum;
+  return result.hasINum;
 }
 - (SInt32) iNum {
-  return resultCsgetMttuserInfosByRoomId.iNum;
+  return result.iNum;
 }
 - (CSGetMTTUserInfosByRoomIDBuilder*) setINum:(SInt32) value {
-  resultCsgetMttuserInfosByRoomId.hasINum = YES;
-  resultCsgetMttuserInfosByRoomId.iNum = value;
+  result.hasINum = YES;
+  result.iNum = value;
   return self;
 }
 - (CSGetMTTUserInfosByRoomIDBuilder*) clearINum {
-  resultCsgetMttuserInfosByRoomId.hasINum = NO;
-  resultCsgetMttuserInfosByRoomId.iNum = 0;
+  result.hasINum = NO;
+  result.iNum = 0;
   return self;
 }
 - (BOOL) hasLGamneRoomId {
-  return resultCsgetMttuserInfosByRoomId.hasLGamneRoomId;
+  return result.hasLGamneRoomId;
 }
 - (SInt64) lGamneRoomId {
-  return resultCsgetMttuserInfosByRoomId.lGamneRoomId;
+  return result.lGamneRoomId;
 }
 - (CSGetMTTUserInfosByRoomIDBuilder*) setLGamneRoomId:(SInt64) value {
-  resultCsgetMttuserInfosByRoomId.hasLGamneRoomId = YES;
-  resultCsgetMttuserInfosByRoomId.lGamneRoomId = value;
+  result.hasLGamneRoomId = YES;
+  result.lGamneRoomId = value;
   return self;
 }
 - (CSGetMTTUserInfosByRoomIDBuilder*) clearLGamneRoomId {
-  resultCsgetMttuserInfosByRoomId.hasLGamneRoomId = NO;
-  resultCsgetMttuserInfosByRoomId.lGamneRoomId = 0L;
+  result.hasLGamneRoomId = NO;
+  result.lGamneRoomId = 0L;
   return self;
 }
 @end
@@ -7625,46 +7271,46 @@ static CSGetMTTUserInfosByRoomID* defaultCSGetMTTUserInfosByRoomIDInstance = nil
 - (BOOL) hasEErrCode {
   return !!hasEErrCode_;
 }
-- (void) setHasEErrCode:(BOOL) _value_ {
-  hasEErrCode_ = !!_value_;
+- (void) setHasEErrCode:(BOOL) value_ {
+  hasEErrCode_ = !!value_;
 }
 @synthesize eErrCode;
 - (BOOL) hasStMttuserInfos {
   return !!hasStMttuserInfos_;
 }
-- (void) setHasStMttuserInfos:(BOOL) _value_ {
-  hasStMttuserInfos_ = !!_value_;
+- (void) setHasStMttuserInfos:(BOOL) value_ {
+  hasStMttuserInfos_ = !!value_;
 }
 @synthesize stMttuserInfos;
 - (BOOL) hasIOffset {
   return !!hasIOffset_;
 }
-- (void) setHasIOffset:(BOOL) _value_ {
-  hasIOffset_ = !!_value_;
+- (void) setHasIOffset:(BOOL) value_ {
+  hasIOffset_ = !!value_;
 }
 @synthesize iOffset;
 - (BOOL) hasEMttgameStatus {
   return !!hasEMttgameStatus_;
 }
-- (void) setHasEMttgameStatus:(BOOL) _value_ {
-  hasEMttgameStatus_ = !!_value_;
+- (void) setHasEMttgameStatus:(BOOL) value_ {
+  hasEMttgameStatus_ = !!value_;
 }
 @synthesize eMttgameStatus;
 - (BOOL) hasICurrentBlindLevel {
   return !!hasICurrentBlindLevel_;
 }
-- (void) setHasICurrentBlindLevel:(BOOL) _value_ {
-  hasICurrentBlindLevel_ = !!_value_;
+- (void) setHasICurrentBlindLevel:(BOOL) value_ {
+  hasICurrentBlindLevel_ = !!value_;
 }
 @synthesize iCurrentBlindLevel;
 - (BOOL) hasLGamneRoomId {
   return !!hasLGamneRoomId_;
 }
-- (void) setHasLGamneRoomId:(BOOL) _value_ {
-  hasLGamneRoomId_ = !!_value_;
+- (void) setHasLGamneRoomId:(BOOL) value_ {
+  hasLGamneRoomId_ = !!value_;
 }
 @synthesize lGamneRoomId;
-- (instancetype) init {
+- (id) init {
   if ((self = [super init])) {
     self.eErrCode = ERROR_CODE_TYPEErrorCodeTypeSuccess;
     self.stMttuserInfos = [MTTUserInfos defaultInstance];
@@ -7681,10 +7327,10 @@ static SCGetMTTUserInfosByRoomIDRsp* defaultSCGetMTTUserInfosByRoomIDRspInstance
     defaultSCGetMTTUserInfosByRoomIDRspInstance = [[SCGetMTTUserInfosByRoomIDRsp alloc] init];
   }
 }
-+ (instancetype) defaultInstance {
++ (SCGetMTTUserInfosByRoomIDRsp*) defaultInstance {
   return defaultSCGetMTTUserInfosByRoomIDRspInstance;
 }
-- (instancetype) defaultInstance {
+- (SCGetMTTUserInfosByRoomIDRsp*) defaultInstance {
   return defaultSCGetMTTUserInfosByRoomIDRspInstance;
 }
 - (BOOL) isInitialized {
@@ -7780,7 +7426,7 @@ static SCGetMTTUserInfosByRoomIDRsp* defaultSCGetMTTUserInfosByRoomIDRspInstance
 }
 - (void) writeDescriptionTo:(NSMutableString*) output withIndent:(NSString*) indent {
   if (self.hasEErrCode) {
-    [output appendFormat:@"%@%@: %@\n", indent, @"eErrCode", NSStringFromERROR_CODE_TYPE(self.eErrCode)];
+    [output appendFormat:@"%@%@: %d\n", indent, @"eErrCode", self.eErrCode];
   }
   if (self.hasStMttuserInfos) {
     [output appendFormat:@"%@%@ {\n", indent, @"stMttuserInfos"];
@@ -7792,7 +7438,7 @@ static SCGetMTTUserInfosByRoomIDRsp* defaultSCGetMTTUserInfosByRoomIDRspInstance
     [output appendFormat:@"%@%@: %@\n", indent, @"iOffset", [NSNumber numberWithInteger:self.iOffset]];
   }
   if (self.hasEMttgameStatus) {
-    [output appendFormat:@"%@%@: %@\n", indent, @"eMttgameStatus", NSStringFromMTT_GAME_STATUS(self.eMttgameStatus)];
+    [output appendFormat:@"%@%@: %d\n", indent, @"eMttgameStatus", self.eMttgameStatus];
   }
   if (self.hasICurrentBlindLevel) {
     [output appendFormat:@"%@%@: %@\n", indent, @"iCurrentBlindLevel", [NSNumber numberWithInteger:self.iCurrentBlindLevel]];
@@ -7801,29 +7447,6 @@ static SCGetMTTUserInfosByRoomIDRsp* defaultSCGetMTTUserInfosByRoomIDRspInstance
     [output appendFormat:@"%@%@: %@\n", indent, @"lGamneRoomId", [NSNumber numberWithLongLong:self.lGamneRoomId]];
   }
   [self.unknownFields writeDescriptionTo:output withIndent:indent];
-}
-- (void) storeInDictionary:(NSMutableDictionary *)dictionary {
-  if (self.hasEErrCode) {
-    [dictionary setObject: @(self.eErrCode) forKey: @"eErrCode"];
-  }
-  if (self.hasStMttuserInfos) {
-   NSMutableDictionary *messageDictionary = [NSMutableDictionary dictionary]; 
-   [self.stMttuserInfos storeInDictionary:messageDictionary];
-   [dictionary setObject:[NSDictionary dictionaryWithDictionary:messageDictionary] forKey:@"stMttuserInfos"];
-  }
-  if (self.hasIOffset) {
-    [dictionary setObject: [NSNumber numberWithInteger:self.iOffset] forKey: @"iOffset"];
-  }
-  if (self.hasEMttgameStatus) {
-    [dictionary setObject: @(self.eMttgameStatus) forKey: @"eMttgameStatus"];
-  }
-  if (self.hasICurrentBlindLevel) {
-    [dictionary setObject: [NSNumber numberWithInteger:self.iCurrentBlindLevel] forKey: @"iCurrentBlindLevel"];
-  }
-  if (self.hasLGamneRoomId) {
-    [dictionary setObject: [NSNumber numberWithLongLong:self.lGamneRoomId] forKey: @"lGamneRoomId"];
-  }
-  [self.unknownFields storeInDictionary:dictionary];
 }
 - (BOOL) isEqual:(id)other {
   if (other == self) {
@@ -7874,26 +7497,26 @@ static SCGetMTTUserInfosByRoomIDRsp* defaultSCGetMTTUserInfosByRoomIDRspInstance
 @end
 
 @interface SCGetMTTUserInfosByRoomIDRspBuilder()
-@property (strong) SCGetMTTUserInfosByRoomIDRsp* resultScgetMttuserInfosByRoomIdrsp;
+@property (strong) SCGetMTTUserInfosByRoomIDRsp* result;
 @end
 
 @implementation SCGetMTTUserInfosByRoomIDRspBuilder
-@synthesize resultScgetMttuserInfosByRoomIdrsp;
-- (instancetype) init {
+@synthesize result;
+- (id) init {
   if ((self = [super init])) {
-    self.resultScgetMttuserInfosByRoomIdrsp = [[SCGetMTTUserInfosByRoomIDRsp alloc] init];
+    self.result = [[SCGetMTTUserInfosByRoomIDRsp alloc] init];
   }
   return self;
 }
 - (PBGeneratedMessage*) internalGetResult {
-  return resultScgetMttuserInfosByRoomIdrsp;
+  return result;
 }
 - (SCGetMTTUserInfosByRoomIDRspBuilder*) clear {
-  self.resultScgetMttuserInfosByRoomIdrsp = [[SCGetMTTUserInfosByRoomIDRsp alloc] init];
+  self.result = [[SCGetMTTUserInfosByRoomIDRsp alloc] init];
   return self;
 }
 - (SCGetMTTUserInfosByRoomIDRspBuilder*) clone {
-  return [SCGetMTTUserInfosByRoomIDRsp builderWithPrototype:resultScgetMttuserInfosByRoomIdrsp];
+  return [SCGetMTTUserInfosByRoomIDRsp builderWithPrototype:result];
 }
 - (SCGetMTTUserInfosByRoomIDRsp*) defaultInstance {
   return [SCGetMTTUserInfosByRoomIDRsp defaultInstance];
@@ -7903,8 +7526,8 @@ static SCGetMTTUserInfosByRoomIDRsp* defaultSCGetMTTUserInfosByRoomIDRspInstance
   return [self buildPartial];
 }
 - (SCGetMTTUserInfosByRoomIDRsp*) buildPartial {
-  SCGetMTTUserInfosByRoomIDRsp* returnMe = resultScgetMttuserInfosByRoomIdrsp;
-  self.resultScgetMttuserInfosByRoomIdrsp = nil;
+  SCGetMTTUserInfosByRoomIDRsp* returnMe = result;
+  self.result = nil;
   return returnMe;
 }
 - (SCGetMTTUserInfosByRoomIDRspBuilder*) mergeFrom:(SCGetMTTUserInfosByRoomIDRsp*) other {
@@ -7993,113 +7616,113 @@ static SCGetMTTUserInfosByRoomIDRsp* defaultSCGetMTTUserInfosByRoomIDRspInstance
   }
 }
 - (BOOL) hasEErrCode {
-  return resultScgetMttuserInfosByRoomIdrsp.hasEErrCode;
+  return result.hasEErrCode;
 }
 - (ERROR_CODE_TYPE) eErrCode {
-  return resultScgetMttuserInfosByRoomIdrsp.eErrCode;
+  return result.eErrCode;
 }
 - (SCGetMTTUserInfosByRoomIDRspBuilder*) setEErrCode:(ERROR_CODE_TYPE) value {
-  resultScgetMttuserInfosByRoomIdrsp.hasEErrCode = YES;
-  resultScgetMttuserInfosByRoomIdrsp.eErrCode = value;
+  result.hasEErrCode = YES;
+  result.eErrCode = value;
   return self;
 }
 - (SCGetMTTUserInfosByRoomIDRspBuilder*) clearEErrCode {
-  resultScgetMttuserInfosByRoomIdrsp.hasEErrCode = NO;
-  resultScgetMttuserInfosByRoomIdrsp.eErrCode = ERROR_CODE_TYPEErrorCodeTypeSuccess;
+  result.hasEErrCode = NO;
+  result.eErrCode = ERROR_CODE_TYPEErrorCodeTypeSuccess;
   return self;
 }
 - (BOOL) hasStMttuserInfos {
-  return resultScgetMttuserInfosByRoomIdrsp.hasStMttuserInfos;
+  return result.hasStMttuserInfos;
 }
 - (MTTUserInfos*) stMttuserInfos {
-  return resultScgetMttuserInfosByRoomIdrsp.stMttuserInfos;
+  return result.stMttuserInfos;
 }
 - (SCGetMTTUserInfosByRoomIDRspBuilder*) setStMttuserInfos:(MTTUserInfos*) value {
-  resultScgetMttuserInfosByRoomIdrsp.hasStMttuserInfos = YES;
-  resultScgetMttuserInfosByRoomIdrsp.stMttuserInfos = value;
+  result.hasStMttuserInfos = YES;
+  result.stMttuserInfos = value;
   return self;
 }
 - (SCGetMTTUserInfosByRoomIDRspBuilder*) setStMttuserInfosBuilder:(MTTUserInfosBuilder*) builderForValue {
   return [self setStMttuserInfos:[builderForValue build]];
 }
 - (SCGetMTTUserInfosByRoomIDRspBuilder*) mergeStMttuserInfos:(MTTUserInfos*) value {
-  if (resultScgetMttuserInfosByRoomIdrsp.hasStMttuserInfos &&
-      resultScgetMttuserInfosByRoomIdrsp.stMttuserInfos != [MTTUserInfos defaultInstance]) {
-    resultScgetMttuserInfosByRoomIdrsp.stMttuserInfos =
-      [[[MTTUserInfos builderWithPrototype:resultScgetMttuserInfosByRoomIdrsp.stMttuserInfos] mergeFrom:value] buildPartial];
+  if (result.hasStMttuserInfos &&
+      result.stMttuserInfos != [MTTUserInfos defaultInstance]) {
+    result.stMttuserInfos =
+      [[[MTTUserInfos builderWithPrototype:result.stMttuserInfos] mergeFrom:value] buildPartial];
   } else {
-    resultScgetMttuserInfosByRoomIdrsp.stMttuserInfos = value;
+    result.stMttuserInfos = value;
   }
-  resultScgetMttuserInfosByRoomIdrsp.hasStMttuserInfos = YES;
+  result.hasStMttuserInfos = YES;
   return self;
 }
 - (SCGetMTTUserInfosByRoomIDRspBuilder*) clearStMttuserInfos {
-  resultScgetMttuserInfosByRoomIdrsp.hasStMttuserInfos = NO;
-  resultScgetMttuserInfosByRoomIdrsp.stMttuserInfos = [MTTUserInfos defaultInstance];
+  result.hasStMttuserInfos = NO;
+  result.stMttuserInfos = [MTTUserInfos defaultInstance];
   return self;
 }
 - (BOOL) hasIOffset {
-  return resultScgetMttuserInfosByRoomIdrsp.hasIOffset;
+  return result.hasIOffset;
 }
 - (SInt32) iOffset {
-  return resultScgetMttuserInfosByRoomIdrsp.iOffset;
+  return result.iOffset;
 }
 - (SCGetMTTUserInfosByRoomIDRspBuilder*) setIOffset:(SInt32) value {
-  resultScgetMttuserInfosByRoomIdrsp.hasIOffset = YES;
-  resultScgetMttuserInfosByRoomIdrsp.iOffset = value;
+  result.hasIOffset = YES;
+  result.iOffset = value;
   return self;
 }
 - (SCGetMTTUserInfosByRoomIDRspBuilder*) clearIOffset {
-  resultScgetMttuserInfosByRoomIdrsp.hasIOffset = NO;
-  resultScgetMttuserInfosByRoomIdrsp.iOffset = 0;
+  result.hasIOffset = NO;
+  result.iOffset = 0;
   return self;
 }
 - (BOOL) hasEMttgameStatus {
-  return resultScgetMttuserInfosByRoomIdrsp.hasEMttgameStatus;
+  return result.hasEMttgameStatus;
 }
 - (MTT_GAME_STATUS) eMttgameStatus {
-  return resultScgetMttuserInfosByRoomIdrsp.eMttgameStatus;
+  return result.eMttgameStatus;
 }
 - (SCGetMTTUserInfosByRoomIDRspBuilder*) setEMttgameStatus:(MTT_GAME_STATUS) value {
-  resultScgetMttuserInfosByRoomIdrsp.hasEMttgameStatus = YES;
-  resultScgetMttuserInfosByRoomIdrsp.eMttgameStatus = value;
+  result.hasEMttgameStatus = YES;
+  result.eMttgameStatus = value;
   return self;
 }
 - (SCGetMTTUserInfosByRoomIDRspBuilder*) clearEMttgameStatus {
-  resultScgetMttuserInfosByRoomIdrsp.hasEMttgameStatus = NO;
-  resultScgetMttuserInfosByRoomIdrsp.eMttgameStatus = MTT_GAME_STATUSMttGameNotStart;
+  result.hasEMttgameStatus = NO;
+  result.eMttgameStatus = MTT_GAME_STATUSMttGameNotStart;
   return self;
 }
 - (BOOL) hasICurrentBlindLevel {
-  return resultScgetMttuserInfosByRoomIdrsp.hasICurrentBlindLevel;
+  return result.hasICurrentBlindLevel;
 }
 - (SInt32) iCurrentBlindLevel {
-  return resultScgetMttuserInfosByRoomIdrsp.iCurrentBlindLevel;
+  return result.iCurrentBlindLevel;
 }
 - (SCGetMTTUserInfosByRoomIDRspBuilder*) setICurrentBlindLevel:(SInt32) value {
-  resultScgetMttuserInfosByRoomIdrsp.hasICurrentBlindLevel = YES;
-  resultScgetMttuserInfosByRoomIdrsp.iCurrentBlindLevel = value;
+  result.hasICurrentBlindLevel = YES;
+  result.iCurrentBlindLevel = value;
   return self;
 }
 - (SCGetMTTUserInfosByRoomIDRspBuilder*) clearICurrentBlindLevel {
-  resultScgetMttuserInfosByRoomIdrsp.hasICurrentBlindLevel = NO;
-  resultScgetMttuserInfosByRoomIdrsp.iCurrentBlindLevel = 0;
+  result.hasICurrentBlindLevel = NO;
+  result.iCurrentBlindLevel = 0;
   return self;
 }
 - (BOOL) hasLGamneRoomId {
-  return resultScgetMttuserInfosByRoomIdrsp.hasLGamneRoomId;
+  return result.hasLGamneRoomId;
 }
 - (SInt64) lGamneRoomId {
-  return resultScgetMttuserInfosByRoomIdrsp.lGamneRoomId;
+  return result.lGamneRoomId;
 }
 - (SCGetMTTUserInfosByRoomIDRspBuilder*) setLGamneRoomId:(SInt64) value {
-  resultScgetMttuserInfosByRoomIdrsp.hasLGamneRoomId = YES;
-  resultScgetMttuserInfosByRoomIdrsp.lGamneRoomId = value;
+  result.hasLGamneRoomId = YES;
+  result.lGamneRoomId = value;
   return self;
 }
 - (SCGetMTTUserInfosByRoomIDRspBuilder*) clearLGamneRoomId {
-  resultScgetMttuserInfosByRoomIdrsp.hasLGamneRoomId = NO;
-  resultScgetMttuserInfosByRoomIdrsp.lGamneRoomId = 0L;
+  result.hasLGamneRoomId = NO;
+  result.lGamneRoomId = 0L;
   return self;
 }
 @end
@@ -8116,32 +7739,32 @@ static SCGetMTTUserInfosByRoomIDRsp* defaultSCGetMTTUserInfosByRoomIDRspInstance
 - (BOOL) hasLMttgameRoomId {
   return !!hasLMttgameRoomId_;
 }
-- (void) setHasLMttgameRoomId:(BOOL) _value_ {
-  hasLMttgameRoomId_ = !!_value_;
+- (void) setHasLMttgameRoomId:(BOOL) value_ {
+  hasLMttgameRoomId_ = !!value_;
 }
 @synthesize lMttgameRoomId;
 - (BOOL) hasUuid {
   return !!hasUuid_;
 }
-- (void) setHasUuid:(BOOL) _value_ {
-  hasUuid_ = !!_value_;
+- (void) setHasUuid:(BOOL) value_ {
+  hasUuid_ = !!value_;
 }
 @synthesize uuid;
 - (BOOL) hasLGamneRoomId {
   return !!hasLGamneRoomId_;
 }
-- (void) setHasLGamneRoomId:(BOOL) _value_ {
-  hasLGamneRoomId_ = !!_value_;
+- (void) setHasLGamneRoomId:(BOOL) value_ {
+  hasLGamneRoomId_ = !!value_;
 }
 @synthesize lGamneRoomId;
 - (BOOL) hasIFromChannel {
   return !!hasIFromChannel_;
 }
-- (void) setHasIFromChannel:(BOOL) _value_ {
-  hasIFromChannel_ = !!_value_;
+- (void) setHasIFromChannel:(BOOL) value_ {
+  hasIFromChannel_ = !!value_;
 }
 @synthesize iFromChannel;
-- (instancetype) init {
+- (id) init {
   if ((self = [super init])) {
     self.lMttgameRoomId = 0L;
     self.uuid = 0L;
@@ -8156,10 +7779,10 @@ static CSGetMTTBlindInfoByRoomID* defaultCSGetMTTBlindInfoByRoomIDInstance = nil
     defaultCSGetMTTBlindInfoByRoomIDInstance = [[CSGetMTTBlindInfoByRoomID alloc] init];
   }
 }
-+ (instancetype) defaultInstance {
++ (CSGetMTTBlindInfoByRoomID*) defaultInstance {
   return defaultCSGetMTTBlindInfoByRoomIDInstance;
 }
-- (instancetype) defaultInstance {
+- (CSGetMTTBlindInfoByRoomID*) defaultInstance {
   return defaultCSGetMTTBlindInfoByRoomIDInstance;
 }
 - (BOOL) isInitialized {
@@ -8251,21 +7874,6 @@ static CSGetMTTBlindInfoByRoomID* defaultCSGetMTTBlindInfoByRoomIDInstance = nil
   }
   [self.unknownFields writeDescriptionTo:output withIndent:indent];
 }
-- (void) storeInDictionary:(NSMutableDictionary *)dictionary {
-  if (self.hasLMttgameRoomId) {
-    [dictionary setObject: [NSNumber numberWithLongLong:self.lMttgameRoomId] forKey: @"lMttgameRoomId"];
-  }
-  if (self.hasUuid) {
-    [dictionary setObject: [NSNumber numberWithLongLong:self.uuid] forKey: @"uuid"];
-  }
-  if (self.hasLGamneRoomId) {
-    [dictionary setObject: [NSNumber numberWithLongLong:self.lGamneRoomId] forKey: @"lGamneRoomId"];
-  }
-  if (self.hasIFromChannel) {
-    [dictionary setObject: [NSNumber numberWithInteger:self.iFromChannel] forKey: @"iFromChannel"];
-  }
-  [self.unknownFields storeInDictionary:dictionary];
-}
 - (BOOL) isEqual:(id)other {
   if (other == self) {
     return YES;
@@ -8305,26 +7913,26 @@ static CSGetMTTBlindInfoByRoomID* defaultCSGetMTTBlindInfoByRoomIDInstance = nil
 @end
 
 @interface CSGetMTTBlindInfoByRoomIDBuilder()
-@property (strong) CSGetMTTBlindInfoByRoomID* resultCsgetMttblindInfoByRoomId;
+@property (strong) CSGetMTTBlindInfoByRoomID* result;
 @end
 
 @implementation CSGetMTTBlindInfoByRoomIDBuilder
-@synthesize resultCsgetMttblindInfoByRoomId;
-- (instancetype) init {
+@synthesize result;
+- (id) init {
   if ((self = [super init])) {
-    self.resultCsgetMttblindInfoByRoomId = [[CSGetMTTBlindInfoByRoomID alloc] init];
+    self.result = [[CSGetMTTBlindInfoByRoomID alloc] init];
   }
   return self;
 }
 - (PBGeneratedMessage*) internalGetResult {
-  return resultCsgetMttblindInfoByRoomId;
+  return result;
 }
 - (CSGetMTTBlindInfoByRoomIDBuilder*) clear {
-  self.resultCsgetMttblindInfoByRoomId = [[CSGetMTTBlindInfoByRoomID alloc] init];
+  self.result = [[CSGetMTTBlindInfoByRoomID alloc] init];
   return self;
 }
 - (CSGetMTTBlindInfoByRoomIDBuilder*) clone {
-  return [CSGetMTTBlindInfoByRoomID builderWithPrototype:resultCsgetMttblindInfoByRoomId];
+  return [CSGetMTTBlindInfoByRoomID builderWithPrototype:result];
 }
 - (CSGetMTTBlindInfoByRoomID*) defaultInstance {
   return [CSGetMTTBlindInfoByRoomID defaultInstance];
@@ -8334,8 +7942,8 @@ static CSGetMTTBlindInfoByRoomID* defaultCSGetMTTBlindInfoByRoomIDInstance = nil
   return [self buildPartial];
 }
 - (CSGetMTTBlindInfoByRoomID*) buildPartial {
-  CSGetMTTBlindInfoByRoomID* returnMe = resultCsgetMttblindInfoByRoomId;
-  self.resultCsgetMttblindInfoByRoomId = nil;
+  CSGetMTTBlindInfoByRoomID* returnMe = result;
+  self.result = nil;
   return returnMe;
 }
 - (CSGetMTTBlindInfoByRoomIDBuilder*) mergeFrom:(CSGetMTTBlindInfoByRoomID*) other {
@@ -8395,67 +8003,67 @@ static CSGetMTTBlindInfoByRoomID* defaultCSGetMTTBlindInfoByRoomIDInstance = nil
   }
 }
 - (BOOL) hasLMttgameRoomId {
-  return resultCsgetMttblindInfoByRoomId.hasLMttgameRoomId;
+  return result.hasLMttgameRoomId;
 }
 - (SInt64) lMttgameRoomId {
-  return resultCsgetMttblindInfoByRoomId.lMttgameRoomId;
+  return result.lMttgameRoomId;
 }
 - (CSGetMTTBlindInfoByRoomIDBuilder*) setLMttgameRoomId:(SInt64) value {
-  resultCsgetMttblindInfoByRoomId.hasLMttgameRoomId = YES;
-  resultCsgetMttblindInfoByRoomId.lMttgameRoomId = value;
+  result.hasLMttgameRoomId = YES;
+  result.lMttgameRoomId = value;
   return self;
 }
 - (CSGetMTTBlindInfoByRoomIDBuilder*) clearLMttgameRoomId {
-  resultCsgetMttblindInfoByRoomId.hasLMttgameRoomId = NO;
-  resultCsgetMttblindInfoByRoomId.lMttgameRoomId = 0L;
+  result.hasLMttgameRoomId = NO;
+  result.lMttgameRoomId = 0L;
   return self;
 }
 - (BOOL) hasUuid {
-  return resultCsgetMttblindInfoByRoomId.hasUuid;
+  return result.hasUuid;
 }
 - (SInt64) uuid {
-  return resultCsgetMttblindInfoByRoomId.uuid;
+  return result.uuid;
 }
 - (CSGetMTTBlindInfoByRoomIDBuilder*) setUuid:(SInt64) value {
-  resultCsgetMttblindInfoByRoomId.hasUuid = YES;
-  resultCsgetMttblindInfoByRoomId.uuid = value;
+  result.hasUuid = YES;
+  result.uuid = value;
   return self;
 }
 - (CSGetMTTBlindInfoByRoomIDBuilder*) clearUuid {
-  resultCsgetMttblindInfoByRoomId.hasUuid = NO;
-  resultCsgetMttblindInfoByRoomId.uuid = 0L;
+  result.hasUuid = NO;
+  result.uuid = 0L;
   return self;
 }
 - (BOOL) hasLGamneRoomId {
-  return resultCsgetMttblindInfoByRoomId.hasLGamneRoomId;
+  return result.hasLGamneRoomId;
 }
 - (SInt64) lGamneRoomId {
-  return resultCsgetMttblindInfoByRoomId.lGamneRoomId;
+  return result.lGamneRoomId;
 }
 - (CSGetMTTBlindInfoByRoomIDBuilder*) setLGamneRoomId:(SInt64) value {
-  resultCsgetMttblindInfoByRoomId.hasLGamneRoomId = YES;
-  resultCsgetMttblindInfoByRoomId.lGamneRoomId = value;
+  result.hasLGamneRoomId = YES;
+  result.lGamneRoomId = value;
   return self;
 }
 - (CSGetMTTBlindInfoByRoomIDBuilder*) clearLGamneRoomId {
-  resultCsgetMttblindInfoByRoomId.hasLGamneRoomId = NO;
-  resultCsgetMttblindInfoByRoomId.lGamneRoomId = 0L;
+  result.hasLGamneRoomId = NO;
+  result.lGamneRoomId = 0L;
   return self;
 }
 - (BOOL) hasIFromChannel {
-  return resultCsgetMttblindInfoByRoomId.hasIFromChannel;
+  return result.hasIFromChannel;
 }
 - (SInt32) iFromChannel {
-  return resultCsgetMttblindInfoByRoomId.iFromChannel;
+  return result.iFromChannel;
 }
 - (CSGetMTTBlindInfoByRoomIDBuilder*) setIFromChannel:(SInt32) value {
-  resultCsgetMttblindInfoByRoomId.hasIFromChannel = YES;
-  resultCsgetMttblindInfoByRoomId.iFromChannel = value;
+  result.hasIFromChannel = YES;
+  result.iFromChannel = value;
   return self;
 }
 - (CSGetMTTBlindInfoByRoomIDBuilder*) clearIFromChannel {
-  resultCsgetMttblindInfoByRoomId.hasIFromChannel = NO;
-  resultCsgetMttblindInfoByRoomId.iFromChannel = 0;
+  result.hasIFromChannel = NO;
+  result.iFromChannel = 0;
   return self;
 }
 @end
@@ -8474,46 +8082,46 @@ static CSGetMTTBlindInfoByRoomID* defaultCSGetMTTBlindInfoByRoomIDInstance = nil
 - (BOOL) hasEErrCode {
   return !!hasEErrCode_;
 }
-- (void) setHasEErrCode:(BOOL) _value_ {
-  hasEErrCode_ = !!_value_;
+- (void) setHasEErrCode:(BOOL) value_ {
+  hasEErrCode_ = !!value_;
 }
 @synthesize eErrCode;
 - (BOOL) hasStMttblindInfo {
   return !!hasStMttblindInfo_;
 }
-- (void) setHasStMttblindInfo:(BOOL) _value_ {
-  hasStMttblindInfo_ = !!_value_;
+- (void) setHasStMttblindInfo:(BOOL) value_ {
+  hasStMttblindInfo_ = !!value_;
 }
 @synthesize stMttblindInfo;
 - (BOOL) hasEMttgameStatus {
   return !!hasEMttgameStatus_;
 }
-- (void) setHasEMttgameStatus:(BOOL) _value_ {
-  hasEMttgameStatus_ = !!_value_;
+- (void) setHasEMttgameStatus:(BOOL) value_ {
+  hasEMttgameStatus_ = !!value_;
 }
 @synthesize eMttgameStatus;
 - (BOOL) hasICurrentBlindLevel {
   return !!hasICurrentBlindLevel_;
 }
-- (void) setHasICurrentBlindLevel:(BOOL) _value_ {
-  hasICurrentBlindLevel_ = !!_value_;
+- (void) setHasICurrentBlindLevel:(BOOL) value_ {
+  hasICurrentBlindLevel_ = !!value_;
 }
 @synthesize iCurrentBlindLevel;
 - (BOOL) hasLGamneRoomId {
   return !!hasLGamneRoomId_;
 }
-- (void) setHasLGamneRoomId:(BOOL) _value_ {
-  hasLGamneRoomId_ = !!_value_;
+- (void) setHasLGamneRoomId:(BOOL) value_ {
+  hasLGamneRoomId_ = !!value_;
 }
 @synthesize lGamneRoomId;
 - (BOOL) hasIFromChannel {
   return !!hasIFromChannel_;
 }
-- (void) setHasIFromChannel:(BOOL) _value_ {
-  hasIFromChannel_ = !!_value_;
+- (void) setHasIFromChannel:(BOOL) value_ {
+  hasIFromChannel_ = !!value_;
 }
 @synthesize iFromChannel;
-- (instancetype) init {
+- (id) init {
   if ((self = [super init])) {
     self.eErrCode = ERROR_CODE_TYPEErrorCodeTypeSuccess;
     self.stMttblindInfo = [MTTBlindInfo defaultInstance];
@@ -8530,10 +8138,10 @@ static SCGetMTTBlindInfoByRoomIDRsp* defaultSCGetMTTBlindInfoByRoomIDRspInstance
     defaultSCGetMTTBlindInfoByRoomIDRspInstance = [[SCGetMTTBlindInfoByRoomIDRsp alloc] init];
   }
 }
-+ (instancetype) defaultInstance {
++ (SCGetMTTBlindInfoByRoomIDRsp*) defaultInstance {
   return defaultSCGetMTTBlindInfoByRoomIDRspInstance;
 }
-- (instancetype) defaultInstance {
+- (SCGetMTTBlindInfoByRoomIDRsp*) defaultInstance {
   return defaultSCGetMTTBlindInfoByRoomIDRspInstance;
 }
 - (BOOL) isInitialized {
@@ -8629,7 +8237,7 @@ static SCGetMTTBlindInfoByRoomIDRsp* defaultSCGetMTTBlindInfoByRoomIDRspInstance
 }
 - (void) writeDescriptionTo:(NSMutableString*) output withIndent:(NSString*) indent {
   if (self.hasEErrCode) {
-    [output appendFormat:@"%@%@: %@\n", indent, @"eErrCode", NSStringFromERROR_CODE_TYPE(self.eErrCode)];
+    [output appendFormat:@"%@%@: %d\n", indent, @"eErrCode", self.eErrCode];
   }
   if (self.hasStMttblindInfo) {
     [output appendFormat:@"%@%@ {\n", indent, @"stMttblindInfo"];
@@ -8638,7 +8246,7 @@ static SCGetMTTBlindInfoByRoomIDRsp* defaultSCGetMTTBlindInfoByRoomIDRspInstance
     [output appendFormat:@"%@}\n", indent];
   }
   if (self.hasEMttgameStatus) {
-    [output appendFormat:@"%@%@: %@\n", indent, @"eMttgameStatus", NSStringFromMTT_GAME_STATUS(self.eMttgameStatus)];
+    [output appendFormat:@"%@%@: %d\n", indent, @"eMttgameStatus", self.eMttgameStatus];
   }
   if (self.hasICurrentBlindLevel) {
     [output appendFormat:@"%@%@: %@\n", indent, @"iCurrentBlindLevel", [NSNumber numberWithInteger:self.iCurrentBlindLevel]];
@@ -8650,29 +8258,6 @@ static SCGetMTTBlindInfoByRoomIDRsp* defaultSCGetMTTBlindInfoByRoomIDRspInstance
     [output appendFormat:@"%@%@: %@\n", indent, @"iFromChannel", [NSNumber numberWithInteger:self.iFromChannel]];
   }
   [self.unknownFields writeDescriptionTo:output withIndent:indent];
-}
-- (void) storeInDictionary:(NSMutableDictionary *)dictionary {
-  if (self.hasEErrCode) {
-    [dictionary setObject: @(self.eErrCode) forKey: @"eErrCode"];
-  }
-  if (self.hasStMttblindInfo) {
-   NSMutableDictionary *messageDictionary = [NSMutableDictionary dictionary]; 
-   [self.stMttblindInfo storeInDictionary:messageDictionary];
-   [dictionary setObject:[NSDictionary dictionaryWithDictionary:messageDictionary] forKey:@"stMttblindInfo"];
-  }
-  if (self.hasEMttgameStatus) {
-    [dictionary setObject: @(self.eMttgameStatus) forKey: @"eMttgameStatus"];
-  }
-  if (self.hasICurrentBlindLevel) {
-    [dictionary setObject: [NSNumber numberWithInteger:self.iCurrentBlindLevel] forKey: @"iCurrentBlindLevel"];
-  }
-  if (self.hasLGamneRoomId) {
-    [dictionary setObject: [NSNumber numberWithLongLong:self.lGamneRoomId] forKey: @"lGamneRoomId"];
-  }
-  if (self.hasIFromChannel) {
-    [dictionary setObject: [NSNumber numberWithInteger:self.iFromChannel] forKey: @"iFromChannel"];
-  }
-  [self.unknownFields storeInDictionary:dictionary];
 }
 - (BOOL) isEqual:(id)other {
   if (other == self) {
@@ -8723,26 +8308,26 @@ static SCGetMTTBlindInfoByRoomIDRsp* defaultSCGetMTTBlindInfoByRoomIDRspInstance
 @end
 
 @interface SCGetMTTBlindInfoByRoomIDRspBuilder()
-@property (strong) SCGetMTTBlindInfoByRoomIDRsp* resultScgetMttblindInfoByRoomIdrsp;
+@property (strong) SCGetMTTBlindInfoByRoomIDRsp* result;
 @end
 
 @implementation SCGetMTTBlindInfoByRoomIDRspBuilder
-@synthesize resultScgetMttblindInfoByRoomIdrsp;
-- (instancetype) init {
+@synthesize result;
+- (id) init {
   if ((self = [super init])) {
-    self.resultScgetMttblindInfoByRoomIdrsp = [[SCGetMTTBlindInfoByRoomIDRsp alloc] init];
+    self.result = [[SCGetMTTBlindInfoByRoomIDRsp alloc] init];
   }
   return self;
 }
 - (PBGeneratedMessage*) internalGetResult {
-  return resultScgetMttblindInfoByRoomIdrsp;
+  return result;
 }
 - (SCGetMTTBlindInfoByRoomIDRspBuilder*) clear {
-  self.resultScgetMttblindInfoByRoomIdrsp = [[SCGetMTTBlindInfoByRoomIDRsp alloc] init];
+  self.result = [[SCGetMTTBlindInfoByRoomIDRsp alloc] init];
   return self;
 }
 - (SCGetMTTBlindInfoByRoomIDRspBuilder*) clone {
-  return [SCGetMTTBlindInfoByRoomIDRsp builderWithPrototype:resultScgetMttblindInfoByRoomIdrsp];
+  return [SCGetMTTBlindInfoByRoomIDRsp builderWithPrototype:result];
 }
 - (SCGetMTTBlindInfoByRoomIDRsp*) defaultInstance {
   return [SCGetMTTBlindInfoByRoomIDRsp defaultInstance];
@@ -8752,8 +8337,8 @@ static SCGetMTTBlindInfoByRoomIDRsp* defaultSCGetMTTBlindInfoByRoomIDRspInstance
   return [self buildPartial];
 }
 - (SCGetMTTBlindInfoByRoomIDRsp*) buildPartial {
-  SCGetMTTBlindInfoByRoomIDRsp* returnMe = resultScgetMttblindInfoByRoomIdrsp;
-  self.resultScgetMttblindInfoByRoomIdrsp = nil;
+  SCGetMTTBlindInfoByRoomIDRsp* returnMe = result;
+  self.result = nil;
   return returnMe;
 }
 - (SCGetMTTBlindInfoByRoomIDRspBuilder*) mergeFrom:(SCGetMTTBlindInfoByRoomIDRsp*) other {
@@ -8842,113 +8427,113 @@ static SCGetMTTBlindInfoByRoomIDRsp* defaultSCGetMTTBlindInfoByRoomIDRspInstance
   }
 }
 - (BOOL) hasEErrCode {
-  return resultScgetMttblindInfoByRoomIdrsp.hasEErrCode;
+  return result.hasEErrCode;
 }
 - (ERROR_CODE_TYPE) eErrCode {
-  return resultScgetMttblindInfoByRoomIdrsp.eErrCode;
+  return result.eErrCode;
 }
 - (SCGetMTTBlindInfoByRoomIDRspBuilder*) setEErrCode:(ERROR_CODE_TYPE) value {
-  resultScgetMttblindInfoByRoomIdrsp.hasEErrCode = YES;
-  resultScgetMttblindInfoByRoomIdrsp.eErrCode = value;
+  result.hasEErrCode = YES;
+  result.eErrCode = value;
   return self;
 }
 - (SCGetMTTBlindInfoByRoomIDRspBuilder*) clearEErrCode {
-  resultScgetMttblindInfoByRoomIdrsp.hasEErrCode = NO;
-  resultScgetMttblindInfoByRoomIdrsp.eErrCode = ERROR_CODE_TYPEErrorCodeTypeSuccess;
+  result.hasEErrCode = NO;
+  result.eErrCode = ERROR_CODE_TYPEErrorCodeTypeSuccess;
   return self;
 }
 - (BOOL) hasStMttblindInfo {
-  return resultScgetMttblindInfoByRoomIdrsp.hasStMttblindInfo;
+  return result.hasStMttblindInfo;
 }
 - (MTTBlindInfo*) stMttblindInfo {
-  return resultScgetMttblindInfoByRoomIdrsp.stMttblindInfo;
+  return result.stMttblindInfo;
 }
 - (SCGetMTTBlindInfoByRoomIDRspBuilder*) setStMttblindInfo:(MTTBlindInfo*) value {
-  resultScgetMttblindInfoByRoomIdrsp.hasStMttblindInfo = YES;
-  resultScgetMttblindInfoByRoomIdrsp.stMttblindInfo = value;
+  result.hasStMttblindInfo = YES;
+  result.stMttblindInfo = value;
   return self;
 }
 - (SCGetMTTBlindInfoByRoomIDRspBuilder*) setStMttblindInfoBuilder:(MTTBlindInfoBuilder*) builderForValue {
   return [self setStMttblindInfo:[builderForValue build]];
 }
 - (SCGetMTTBlindInfoByRoomIDRspBuilder*) mergeStMttblindInfo:(MTTBlindInfo*) value {
-  if (resultScgetMttblindInfoByRoomIdrsp.hasStMttblindInfo &&
-      resultScgetMttblindInfoByRoomIdrsp.stMttblindInfo != [MTTBlindInfo defaultInstance]) {
-    resultScgetMttblindInfoByRoomIdrsp.stMttblindInfo =
-      [[[MTTBlindInfo builderWithPrototype:resultScgetMttblindInfoByRoomIdrsp.stMttblindInfo] mergeFrom:value] buildPartial];
+  if (result.hasStMttblindInfo &&
+      result.stMttblindInfo != [MTTBlindInfo defaultInstance]) {
+    result.stMttblindInfo =
+      [[[MTTBlindInfo builderWithPrototype:result.stMttblindInfo] mergeFrom:value] buildPartial];
   } else {
-    resultScgetMttblindInfoByRoomIdrsp.stMttblindInfo = value;
+    result.stMttblindInfo = value;
   }
-  resultScgetMttblindInfoByRoomIdrsp.hasStMttblindInfo = YES;
+  result.hasStMttblindInfo = YES;
   return self;
 }
 - (SCGetMTTBlindInfoByRoomIDRspBuilder*) clearStMttblindInfo {
-  resultScgetMttblindInfoByRoomIdrsp.hasStMttblindInfo = NO;
-  resultScgetMttblindInfoByRoomIdrsp.stMttblindInfo = [MTTBlindInfo defaultInstance];
+  result.hasStMttblindInfo = NO;
+  result.stMttblindInfo = [MTTBlindInfo defaultInstance];
   return self;
 }
 - (BOOL) hasEMttgameStatus {
-  return resultScgetMttblindInfoByRoomIdrsp.hasEMttgameStatus;
+  return result.hasEMttgameStatus;
 }
 - (MTT_GAME_STATUS) eMttgameStatus {
-  return resultScgetMttblindInfoByRoomIdrsp.eMttgameStatus;
+  return result.eMttgameStatus;
 }
 - (SCGetMTTBlindInfoByRoomIDRspBuilder*) setEMttgameStatus:(MTT_GAME_STATUS) value {
-  resultScgetMttblindInfoByRoomIdrsp.hasEMttgameStatus = YES;
-  resultScgetMttblindInfoByRoomIdrsp.eMttgameStatus = value;
+  result.hasEMttgameStatus = YES;
+  result.eMttgameStatus = value;
   return self;
 }
 - (SCGetMTTBlindInfoByRoomIDRspBuilder*) clearEMttgameStatus {
-  resultScgetMttblindInfoByRoomIdrsp.hasEMttgameStatus = NO;
-  resultScgetMttblindInfoByRoomIdrsp.eMttgameStatus = MTT_GAME_STATUSMttGameNotStart;
+  result.hasEMttgameStatus = NO;
+  result.eMttgameStatus = MTT_GAME_STATUSMttGameNotStart;
   return self;
 }
 - (BOOL) hasICurrentBlindLevel {
-  return resultScgetMttblindInfoByRoomIdrsp.hasICurrentBlindLevel;
+  return result.hasICurrentBlindLevel;
 }
 - (SInt32) iCurrentBlindLevel {
-  return resultScgetMttblindInfoByRoomIdrsp.iCurrentBlindLevel;
+  return result.iCurrentBlindLevel;
 }
 - (SCGetMTTBlindInfoByRoomIDRspBuilder*) setICurrentBlindLevel:(SInt32) value {
-  resultScgetMttblindInfoByRoomIdrsp.hasICurrentBlindLevel = YES;
-  resultScgetMttblindInfoByRoomIdrsp.iCurrentBlindLevel = value;
+  result.hasICurrentBlindLevel = YES;
+  result.iCurrentBlindLevel = value;
   return self;
 }
 - (SCGetMTTBlindInfoByRoomIDRspBuilder*) clearICurrentBlindLevel {
-  resultScgetMttblindInfoByRoomIdrsp.hasICurrentBlindLevel = NO;
-  resultScgetMttblindInfoByRoomIdrsp.iCurrentBlindLevel = 0;
+  result.hasICurrentBlindLevel = NO;
+  result.iCurrentBlindLevel = 0;
   return self;
 }
 - (BOOL) hasLGamneRoomId {
-  return resultScgetMttblindInfoByRoomIdrsp.hasLGamneRoomId;
+  return result.hasLGamneRoomId;
 }
 - (SInt64) lGamneRoomId {
-  return resultScgetMttblindInfoByRoomIdrsp.lGamneRoomId;
+  return result.lGamneRoomId;
 }
 - (SCGetMTTBlindInfoByRoomIDRspBuilder*) setLGamneRoomId:(SInt64) value {
-  resultScgetMttblindInfoByRoomIdrsp.hasLGamneRoomId = YES;
-  resultScgetMttblindInfoByRoomIdrsp.lGamneRoomId = value;
+  result.hasLGamneRoomId = YES;
+  result.lGamneRoomId = value;
   return self;
 }
 - (SCGetMTTBlindInfoByRoomIDRspBuilder*) clearLGamneRoomId {
-  resultScgetMttblindInfoByRoomIdrsp.hasLGamneRoomId = NO;
-  resultScgetMttblindInfoByRoomIdrsp.lGamneRoomId = 0L;
+  result.hasLGamneRoomId = NO;
+  result.lGamneRoomId = 0L;
   return self;
 }
 - (BOOL) hasIFromChannel {
-  return resultScgetMttblindInfoByRoomIdrsp.hasIFromChannel;
+  return result.hasIFromChannel;
 }
 - (SInt32) iFromChannel {
-  return resultScgetMttblindInfoByRoomIdrsp.iFromChannel;
+  return result.iFromChannel;
 }
 - (SCGetMTTBlindInfoByRoomIDRspBuilder*) setIFromChannel:(SInt32) value {
-  resultScgetMttblindInfoByRoomIdrsp.hasIFromChannel = YES;
-  resultScgetMttblindInfoByRoomIdrsp.iFromChannel = value;
+  result.hasIFromChannel = YES;
+  result.iFromChannel = value;
   return self;
 }
 - (SCGetMTTBlindInfoByRoomIDRspBuilder*) clearIFromChannel {
-  resultScgetMttblindInfoByRoomIdrsp.hasIFromChannel = NO;
-  resultScgetMttblindInfoByRoomIdrsp.iFromChannel = 0;
+  result.hasIFromChannel = NO;
+  result.iFromChannel = 0;
   return self;
 }
 @end
@@ -8965,32 +8550,32 @@ static SCGetMTTBlindInfoByRoomIDRsp* defaultSCGetMTTBlindInfoByRoomIDRspInstance
 - (BOOL) hasUuid {
   return !!hasUuid_;
 }
-- (void) setHasUuid:(BOOL) _value_ {
-  hasUuid_ = !!_value_;
+- (void) setHasUuid:(BOOL) value_ {
+  hasUuid_ = !!value_;
 }
 @synthesize uuid;
 - (BOOL) hasLMttgameRoomId {
   return !!hasLMttgameRoomId_;
 }
-- (void) setHasLMttgameRoomId:(BOOL) _value_ {
-  hasLMttgameRoomId_ = !!_value_;
+- (void) setHasLMttgameRoomId:(BOOL) value_ {
+  hasLMttgameRoomId_ = !!value_;
 }
 @synthesize lMttgameRoomId;
 - (BOOL) hasLGamneRoomId {
   return !!hasLGamneRoomId_;
 }
-- (void) setHasLGamneRoomId:(BOOL) _value_ {
-  hasLGamneRoomId_ = !!_value_;
+- (void) setHasLGamneRoomId:(BOOL) value_ {
+  hasLGamneRoomId_ = !!value_;
 }
 @synthesize lGamneRoomId;
 - (BOOL) hasLClubId {
   return !!hasLClubId_;
 }
-- (void) setHasLClubId:(BOOL) _value_ {
-  hasLClubId_ = !!_value_;
+- (void) setHasLClubId:(BOOL) value_ {
+  hasLClubId_ = !!value_;
 }
 @synthesize lClubId;
-- (instancetype) init {
+- (id) init {
   if ((self = [super init])) {
     self.uuid = 0L;
     self.lMttgameRoomId = 0L;
@@ -9005,10 +8590,10 @@ static CSSignUpMTTGameRoom* defaultCSSignUpMTTGameRoomInstance = nil;
     defaultCSSignUpMTTGameRoomInstance = [[CSSignUpMTTGameRoom alloc] init];
   }
 }
-+ (instancetype) defaultInstance {
++ (CSSignUpMTTGameRoom*) defaultInstance {
   return defaultCSSignUpMTTGameRoomInstance;
 }
-- (instancetype) defaultInstance {
+- (CSSignUpMTTGameRoom*) defaultInstance {
   return defaultCSSignUpMTTGameRoomInstance;
 }
 - (BOOL) isInitialized {
@@ -9103,21 +8688,6 @@ static CSSignUpMTTGameRoom* defaultCSSignUpMTTGameRoomInstance = nil;
   }
   [self.unknownFields writeDescriptionTo:output withIndent:indent];
 }
-- (void) storeInDictionary:(NSMutableDictionary *)dictionary {
-  if (self.hasUuid) {
-    [dictionary setObject: [NSNumber numberWithLongLong:self.uuid] forKey: @"uuid"];
-  }
-  if (self.hasLMttgameRoomId) {
-    [dictionary setObject: [NSNumber numberWithLongLong:self.lMttgameRoomId] forKey: @"lMttgameRoomId"];
-  }
-  if (self.hasLGamneRoomId) {
-    [dictionary setObject: [NSNumber numberWithLongLong:self.lGamneRoomId] forKey: @"lGamneRoomId"];
-  }
-  if (self.hasLClubId) {
-    [dictionary setObject: [NSNumber numberWithLongLong:self.lClubId] forKey: @"lClubId"];
-  }
-  [self.unknownFields storeInDictionary:dictionary];
-}
 - (BOOL) isEqual:(id)other {
   if (other == self) {
     return YES;
@@ -9157,26 +8727,26 @@ static CSSignUpMTTGameRoom* defaultCSSignUpMTTGameRoomInstance = nil;
 @end
 
 @interface CSSignUpMTTGameRoomBuilder()
-@property (strong) CSSignUpMTTGameRoom* resultCssignUpMttgameRoom;
+@property (strong) CSSignUpMTTGameRoom* result;
 @end
 
 @implementation CSSignUpMTTGameRoomBuilder
-@synthesize resultCssignUpMttgameRoom;
-- (instancetype) init {
+@synthesize result;
+- (id) init {
   if ((self = [super init])) {
-    self.resultCssignUpMttgameRoom = [[CSSignUpMTTGameRoom alloc] init];
+    self.result = [[CSSignUpMTTGameRoom alloc] init];
   }
   return self;
 }
 - (PBGeneratedMessage*) internalGetResult {
-  return resultCssignUpMttgameRoom;
+  return result;
 }
 - (CSSignUpMTTGameRoomBuilder*) clear {
-  self.resultCssignUpMttgameRoom = [[CSSignUpMTTGameRoom alloc] init];
+  self.result = [[CSSignUpMTTGameRoom alloc] init];
   return self;
 }
 - (CSSignUpMTTGameRoomBuilder*) clone {
-  return [CSSignUpMTTGameRoom builderWithPrototype:resultCssignUpMttgameRoom];
+  return [CSSignUpMTTGameRoom builderWithPrototype:result];
 }
 - (CSSignUpMTTGameRoom*) defaultInstance {
   return [CSSignUpMTTGameRoom defaultInstance];
@@ -9186,8 +8756,8 @@ static CSSignUpMTTGameRoom* defaultCSSignUpMTTGameRoomInstance = nil;
   return [self buildPartial];
 }
 - (CSSignUpMTTGameRoom*) buildPartial {
-  CSSignUpMTTGameRoom* returnMe = resultCssignUpMttgameRoom;
-  self.resultCssignUpMttgameRoom = nil;
+  CSSignUpMTTGameRoom* returnMe = result;
+  self.result = nil;
   return returnMe;
 }
 - (CSSignUpMTTGameRoomBuilder*) mergeFrom:(CSSignUpMTTGameRoom*) other {
@@ -9247,67 +8817,67 @@ static CSSignUpMTTGameRoom* defaultCSSignUpMTTGameRoomInstance = nil;
   }
 }
 - (BOOL) hasUuid {
-  return resultCssignUpMttgameRoom.hasUuid;
+  return result.hasUuid;
 }
 - (SInt64) uuid {
-  return resultCssignUpMttgameRoom.uuid;
+  return result.uuid;
 }
 - (CSSignUpMTTGameRoomBuilder*) setUuid:(SInt64) value {
-  resultCssignUpMttgameRoom.hasUuid = YES;
-  resultCssignUpMttgameRoom.uuid = value;
+  result.hasUuid = YES;
+  result.uuid = value;
   return self;
 }
 - (CSSignUpMTTGameRoomBuilder*) clearUuid {
-  resultCssignUpMttgameRoom.hasUuid = NO;
-  resultCssignUpMttgameRoom.uuid = 0L;
+  result.hasUuid = NO;
+  result.uuid = 0L;
   return self;
 }
 - (BOOL) hasLMttgameRoomId {
-  return resultCssignUpMttgameRoom.hasLMttgameRoomId;
+  return result.hasLMttgameRoomId;
 }
 - (SInt64) lMttgameRoomId {
-  return resultCssignUpMttgameRoom.lMttgameRoomId;
+  return result.lMttgameRoomId;
 }
 - (CSSignUpMTTGameRoomBuilder*) setLMttgameRoomId:(SInt64) value {
-  resultCssignUpMttgameRoom.hasLMttgameRoomId = YES;
-  resultCssignUpMttgameRoom.lMttgameRoomId = value;
+  result.hasLMttgameRoomId = YES;
+  result.lMttgameRoomId = value;
   return self;
 }
 - (CSSignUpMTTGameRoomBuilder*) clearLMttgameRoomId {
-  resultCssignUpMttgameRoom.hasLMttgameRoomId = NO;
-  resultCssignUpMttgameRoom.lMttgameRoomId = 0L;
+  result.hasLMttgameRoomId = NO;
+  result.lMttgameRoomId = 0L;
   return self;
 }
 - (BOOL) hasLGamneRoomId {
-  return resultCssignUpMttgameRoom.hasLGamneRoomId;
+  return result.hasLGamneRoomId;
 }
 - (SInt64) lGamneRoomId {
-  return resultCssignUpMttgameRoom.lGamneRoomId;
+  return result.lGamneRoomId;
 }
 - (CSSignUpMTTGameRoomBuilder*) setLGamneRoomId:(SInt64) value {
-  resultCssignUpMttgameRoom.hasLGamneRoomId = YES;
-  resultCssignUpMttgameRoom.lGamneRoomId = value;
+  result.hasLGamneRoomId = YES;
+  result.lGamneRoomId = value;
   return self;
 }
 - (CSSignUpMTTGameRoomBuilder*) clearLGamneRoomId {
-  resultCssignUpMttgameRoom.hasLGamneRoomId = NO;
-  resultCssignUpMttgameRoom.lGamneRoomId = 0L;
+  result.hasLGamneRoomId = NO;
+  result.lGamneRoomId = 0L;
   return self;
 }
 - (BOOL) hasLClubId {
-  return resultCssignUpMttgameRoom.hasLClubId;
+  return result.hasLClubId;
 }
 - (SInt64) lClubId {
-  return resultCssignUpMttgameRoom.lClubId;
+  return result.lClubId;
 }
 - (CSSignUpMTTGameRoomBuilder*) setLClubId:(SInt64) value {
-  resultCssignUpMttgameRoom.hasLClubId = YES;
-  resultCssignUpMttgameRoom.lClubId = value;
+  result.hasLClubId = YES;
+  result.lClubId = value;
   return self;
 }
 - (CSSignUpMTTGameRoomBuilder*) clearLClubId {
-  resultCssignUpMttgameRoom.hasLClubId = NO;
-  resultCssignUpMttgameRoom.lClubId = 0L;
+  result.hasLClubId = NO;
+  result.lClubId = 0L;
   return self;
 }
 @end
@@ -9326,46 +8896,46 @@ static CSSignUpMTTGameRoom* defaultCSSignUpMTTGameRoomInstance = nil;
 - (BOOL) hasEErrCode {
   return !!hasEErrCode_;
 }
-- (void) setHasEErrCode:(BOOL) _value_ {
-  hasEErrCode_ = !!_value_;
+- (void) setHasEErrCode:(BOOL) value_ {
+  hasEErrCode_ = !!value_;
 }
 @synthesize eErrCode;
 - (BOOL) hasStMttgameRoomBaseInfo {
   return !!hasStMttgameRoomBaseInfo_;
 }
-- (void) setHasStMttgameRoomBaseInfo:(BOOL) _value_ {
-  hasStMttgameRoomBaseInfo_ = !!_value_;
+- (void) setHasStMttgameRoomBaseInfo:(BOOL) value_ {
+  hasStMttgameRoomBaseInfo_ = !!value_;
 }
 @synthesize stMttgameRoomBaseInfo;
 - (BOOL) hasStGameRoomInfo {
   return !!hasStGameRoomInfo_;
 }
-- (void) setHasStGameRoomInfo:(BOOL) _value_ {
-  hasStGameRoomInfo_ = !!_value_;
+- (void) setHasStGameRoomInfo:(BOOL) value_ {
+  hasStGameRoomInfo_ = !!value_;
 }
 @synthesize stGameRoomInfo;
 - (BOOL) hasLPopularity {
   return !!hasLPopularity_;
 }
-- (void) setHasLPopularity:(BOOL) _value_ {
-  hasLPopularity_ = !!_value_;
+- (void) setHasLPopularity:(BOOL) value_ {
+  hasLPopularity_ = !!value_;
 }
 @synthesize lPopularity;
 - (BOOL) hasLGamneRoomId {
   return !!hasLGamneRoomId_;
 }
-- (void) setHasLGamneRoomId:(BOOL) _value_ {
-  hasLGamneRoomId_ = !!_value_;
+- (void) setHasLGamneRoomId:(BOOL) value_ {
+  hasLGamneRoomId_ = !!value_;
 }
 @synthesize lGamneRoomId;
 - (BOOL) hasLClubId {
   return !!hasLClubId_;
 }
-- (void) setHasLClubId:(BOOL) _value_ {
-  hasLClubId_ = !!_value_;
+- (void) setHasLClubId:(BOOL) value_ {
+  hasLClubId_ = !!value_;
 }
 @synthesize lClubId;
-- (instancetype) init {
+- (id) init {
   if ((self = [super init])) {
     self.eErrCode = ERROR_CODE_TYPEErrorCodeTypeSuccess;
     self.stMttgameRoomBaseInfo = [MTTGameRoomBaseInfo defaultInstance];
@@ -9382,10 +8952,10 @@ static SCSignUpMTTGameRoomRsp* defaultSCSignUpMTTGameRoomRspInstance = nil;
     defaultSCSignUpMTTGameRoomRspInstance = [[SCSignUpMTTGameRoomRsp alloc] init];
   }
 }
-+ (instancetype) defaultInstance {
++ (SCSignUpMTTGameRoomRsp*) defaultInstance {
   return defaultSCSignUpMTTGameRoomRspInstance;
 }
-- (instancetype) defaultInstance {
+- (SCSignUpMTTGameRoomRsp*) defaultInstance {
   return defaultSCSignUpMTTGameRoomRspInstance;
 }
 - (BOOL) isInitialized {
@@ -9486,7 +9056,7 @@ static SCSignUpMTTGameRoomRsp* defaultSCSignUpMTTGameRoomRspInstance = nil;
 }
 - (void) writeDescriptionTo:(NSMutableString*) output withIndent:(NSString*) indent {
   if (self.hasEErrCode) {
-    [output appendFormat:@"%@%@: %@\n", indent, @"eErrCode", NSStringFromERROR_CODE_TYPE(self.eErrCode)];
+    [output appendFormat:@"%@%@: %d\n", indent, @"eErrCode", self.eErrCode];
   }
   if (self.hasStMttgameRoomBaseInfo) {
     [output appendFormat:@"%@%@ {\n", indent, @"stMttgameRoomBaseInfo"];
@@ -9510,31 +9080,6 @@ static SCSignUpMTTGameRoomRsp* defaultSCSignUpMTTGameRoomRspInstance = nil;
     [output appendFormat:@"%@%@: %@\n", indent, @"lClubId", [NSNumber numberWithLongLong:self.lClubId]];
   }
   [self.unknownFields writeDescriptionTo:output withIndent:indent];
-}
-- (void) storeInDictionary:(NSMutableDictionary *)dictionary {
-  if (self.hasEErrCode) {
-    [dictionary setObject: @(self.eErrCode) forKey: @"eErrCode"];
-  }
-  if (self.hasStMttgameRoomBaseInfo) {
-   NSMutableDictionary *messageDictionary = [NSMutableDictionary dictionary]; 
-   [self.stMttgameRoomBaseInfo storeInDictionary:messageDictionary];
-   [dictionary setObject:[NSDictionary dictionaryWithDictionary:messageDictionary] forKey:@"stMttgameRoomBaseInfo"];
-  }
-  if (self.hasStGameRoomInfo) {
-   NSMutableDictionary *messageDictionary = [NSMutableDictionary dictionary]; 
-   [self.stGameRoomInfo storeInDictionary:messageDictionary];
-   [dictionary setObject:[NSDictionary dictionaryWithDictionary:messageDictionary] forKey:@"stGameRoomInfo"];
-  }
-  if (self.hasLPopularity) {
-    [dictionary setObject: [NSNumber numberWithLongLong:self.lPopularity] forKey: @"lPopularity"];
-  }
-  if (self.hasLGamneRoomId) {
-    [dictionary setObject: [NSNumber numberWithLongLong:self.lGamneRoomId] forKey: @"lGamneRoomId"];
-  }
-  if (self.hasLClubId) {
-    [dictionary setObject: [NSNumber numberWithLongLong:self.lClubId] forKey: @"lClubId"];
-  }
-  [self.unknownFields storeInDictionary:dictionary];
 }
 - (BOOL) isEqual:(id)other {
   if (other == self) {
@@ -9585,26 +9130,26 @@ static SCSignUpMTTGameRoomRsp* defaultSCSignUpMTTGameRoomRspInstance = nil;
 @end
 
 @interface SCSignUpMTTGameRoomRspBuilder()
-@property (strong) SCSignUpMTTGameRoomRsp* resultScsignUpMttgameRoomRsp;
+@property (strong) SCSignUpMTTGameRoomRsp* result;
 @end
 
 @implementation SCSignUpMTTGameRoomRspBuilder
-@synthesize resultScsignUpMttgameRoomRsp;
-- (instancetype) init {
+@synthesize result;
+- (id) init {
   if ((self = [super init])) {
-    self.resultScsignUpMttgameRoomRsp = [[SCSignUpMTTGameRoomRsp alloc] init];
+    self.result = [[SCSignUpMTTGameRoomRsp alloc] init];
   }
   return self;
 }
 - (PBGeneratedMessage*) internalGetResult {
-  return resultScsignUpMttgameRoomRsp;
+  return result;
 }
 - (SCSignUpMTTGameRoomRspBuilder*) clear {
-  self.resultScsignUpMttgameRoomRsp = [[SCSignUpMTTGameRoomRsp alloc] init];
+  self.result = [[SCSignUpMTTGameRoomRsp alloc] init];
   return self;
 }
 - (SCSignUpMTTGameRoomRspBuilder*) clone {
-  return [SCSignUpMTTGameRoomRsp builderWithPrototype:resultScsignUpMttgameRoomRsp];
+  return [SCSignUpMTTGameRoomRsp builderWithPrototype:result];
 }
 - (SCSignUpMTTGameRoomRsp*) defaultInstance {
   return [SCSignUpMTTGameRoomRsp defaultInstance];
@@ -9614,8 +9159,8 @@ static SCSignUpMTTGameRoomRsp* defaultSCSignUpMTTGameRoomRspInstance = nil;
   return [self buildPartial];
 }
 - (SCSignUpMTTGameRoomRsp*) buildPartial {
-  SCSignUpMTTGameRoomRsp* returnMe = resultScsignUpMttgameRoomRsp;
-  self.resultScsignUpMttgameRoomRsp = nil;
+  SCSignUpMTTGameRoomRsp* returnMe = result;
+  self.result = nil;
   return returnMe;
 }
 - (SCSignUpMTTGameRoomRspBuilder*) mergeFrom:(SCSignUpMTTGameRoomRsp*) other {
@@ -9704,127 +9249,127 @@ static SCSignUpMTTGameRoomRsp* defaultSCSignUpMTTGameRoomRspInstance = nil;
   }
 }
 - (BOOL) hasEErrCode {
-  return resultScsignUpMttgameRoomRsp.hasEErrCode;
+  return result.hasEErrCode;
 }
 - (ERROR_CODE_TYPE) eErrCode {
-  return resultScsignUpMttgameRoomRsp.eErrCode;
+  return result.eErrCode;
 }
 - (SCSignUpMTTGameRoomRspBuilder*) setEErrCode:(ERROR_CODE_TYPE) value {
-  resultScsignUpMttgameRoomRsp.hasEErrCode = YES;
-  resultScsignUpMttgameRoomRsp.eErrCode = value;
+  result.hasEErrCode = YES;
+  result.eErrCode = value;
   return self;
 }
 - (SCSignUpMTTGameRoomRspBuilder*) clearEErrCode {
-  resultScsignUpMttgameRoomRsp.hasEErrCode = NO;
-  resultScsignUpMttgameRoomRsp.eErrCode = ERROR_CODE_TYPEErrorCodeTypeSuccess;
+  result.hasEErrCode = NO;
+  result.eErrCode = ERROR_CODE_TYPEErrorCodeTypeSuccess;
   return self;
 }
 - (BOOL) hasStMttgameRoomBaseInfo {
-  return resultScsignUpMttgameRoomRsp.hasStMttgameRoomBaseInfo;
+  return result.hasStMttgameRoomBaseInfo;
 }
 - (MTTGameRoomBaseInfo*) stMttgameRoomBaseInfo {
-  return resultScsignUpMttgameRoomRsp.stMttgameRoomBaseInfo;
+  return result.stMttgameRoomBaseInfo;
 }
 - (SCSignUpMTTGameRoomRspBuilder*) setStMttgameRoomBaseInfo:(MTTGameRoomBaseInfo*) value {
-  resultScsignUpMttgameRoomRsp.hasStMttgameRoomBaseInfo = YES;
-  resultScsignUpMttgameRoomRsp.stMttgameRoomBaseInfo = value;
+  result.hasStMttgameRoomBaseInfo = YES;
+  result.stMttgameRoomBaseInfo = value;
   return self;
 }
 - (SCSignUpMTTGameRoomRspBuilder*) setStMttgameRoomBaseInfoBuilder:(MTTGameRoomBaseInfoBuilder*) builderForValue {
   return [self setStMttgameRoomBaseInfo:[builderForValue build]];
 }
 - (SCSignUpMTTGameRoomRspBuilder*) mergeStMttgameRoomBaseInfo:(MTTGameRoomBaseInfo*) value {
-  if (resultScsignUpMttgameRoomRsp.hasStMttgameRoomBaseInfo &&
-      resultScsignUpMttgameRoomRsp.stMttgameRoomBaseInfo != [MTTGameRoomBaseInfo defaultInstance]) {
-    resultScsignUpMttgameRoomRsp.stMttgameRoomBaseInfo =
-      [[[MTTGameRoomBaseInfo builderWithPrototype:resultScsignUpMttgameRoomRsp.stMttgameRoomBaseInfo] mergeFrom:value] buildPartial];
+  if (result.hasStMttgameRoomBaseInfo &&
+      result.stMttgameRoomBaseInfo != [MTTGameRoomBaseInfo defaultInstance]) {
+    result.stMttgameRoomBaseInfo =
+      [[[MTTGameRoomBaseInfo builderWithPrototype:result.stMttgameRoomBaseInfo] mergeFrom:value] buildPartial];
   } else {
-    resultScsignUpMttgameRoomRsp.stMttgameRoomBaseInfo = value;
+    result.stMttgameRoomBaseInfo = value;
   }
-  resultScsignUpMttgameRoomRsp.hasStMttgameRoomBaseInfo = YES;
+  result.hasStMttgameRoomBaseInfo = YES;
   return self;
 }
 - (SCSignUpMTTGameRoomRspBuilder*) clearStMttgameRoomBaseInfo {
-  resultScsignUpMttgameRoomRsp.hasStMttgameRoomBaseInfo = NO;
-  resultScsignUpMttgameRoomRsp.stMttgameRoomBaseInfo = [MTTGameRoomBaseInfo defaultInstance];
+  result.hasStMttgameRoomBaseInfo = NO;
+  result.stMttgameRoomBaseInfo = [MTTGameRoomBaseInfo defaultInstance];
   return self;
 }
 - (BOOL) hasStGameRoomInfo {
-  return resultScsignUpMttgameRoomRsp.hasStGameRoomInfo;
+  return result.hasStGameRoomInfo;
 }
 - (GameRoomInfo*) stGameRoomInfo {
-  return resultScsignUpMttgameRoomRsp.stGameRoomInfo;
+  return result.stGameRoomInfo;
 }
 - (SCSignUpMTTGameRoomRspBuilder*) setStGameRoomInfo:(GameRoomInfo*) value {
-  resultScsignUpMttgameRoomRsp.hasStGameRoomInfo = YES;
-  resultScsignUpMttgameRoomRsp.stGameRoomInfo = value;
+  result.hasStGameRoomInfo = YES;
+  result.stGameRoomInfo = value;
   return self;
 }
 - (SCSignUpMTTGameRoomRspBuilder*) setStGameRoomInfoBuilder:(GameRoomInfoBuilder*) builderForValue {
   return [self setStGameRoomInfo:[builderForValue build]];
 }
 - (SCSignUpMTTGameRoomRspBuilder*) mergeStGameRoomInfo:(GameRoomInfo*) value {
-  if (resultScsignUpMttgameRoomRsp.hasStGameRoomInfo &&
-      resultScsignUpMttgameRoomRsp.stGameRoomInfo != [GameRoomInfo defaultInstance]) {
-    resultScsignUpMttgameRoomRsp.stGameRoomInfo =
-      [[[GameRoomInfo builderWithPrototype:resultScsignUpMttgameRoomRsp.stGameRoomInfo] mergeFrom:value] buildPartial];
+  if (result.hasStGameRoomInfo &&
+      result.stGameRoomInfo != [GameRoomInfo defaultInstance]) {
+    result.stGameRoomInfo =
+      [[[GameRoomInfo builderWithPrototype:result.stGameRoomInfo] mergeFrom:value] buildPartial];
   } else {
-    resultScsignUpMttgameRoomRsp.stGameRoomInfo = value;
+    result.stGameRoomInfo = value;
   }
-  resultScsignUpMttgameRoomRsp.hasStGameRoomInfo = YES;
+  result.hasStGameRoomInfo = YES;
   return self;
 }
 - (SCSignUpMTTGameRoomRspBuilder*) clearStGameRoomInfo {
-  resultScsignUpMttgameRoomRsp.hasStGameRoomInfo = NO;
-  resultScsignUpMttgameRoomRsp.stGameRoomInfo = [GameRoomInfo defaultInstance];
+  result.hasStGameRoomInfo = NO;
+  result.stGameRoomInfo = [GameRoomInfo defaultInstance];
   return self;
 }
 - (BOOL) hasLPopularity {
-  return resultScsignUpMttgameRoomRsp.hasLPopularity;
+  return result.hasLPopularity;
 }
 - (SInt64) lPopularity {
-  return resultScsignUpMttgameRoomRsp.lPopularity;
+  return result.lPopularity;
 }
 - (SCSignUpMTTGameRoomRspBuilder*) setLPopularity:(SInt64) value {
-  resultScsignUpMttgameRoomRsp.hasLPopularity = YES;
-  resultScsignUpMttgameRoomRsp.lPopularity = value;
+  result.hasLPopularity = YES;
+  result.lPopularity = value;
   return self;
 }
 - (SCSignUpMTTGameRoomRspBuilder*) clearLPopularity {
-  resultScsignUpMttgameRoomRsp.hasLPopularity = NO;
-  resultScsignUpMttgameRoomRsp.lPopularity = 0L;
+  result.hasLPopularity = NO;
+  result.lPopularity = 0L;
   return self;
 }
 - (BOOL) hasLGamneRoomId {
-  return resultScsignUpMttgameRoomRsp.hasLGamneRoomId;
+  return result.hasLGamneRoomId;
 }
 - (SInt64) lGamneRoomId {
-  return resultScsignUpMttgameRoomRsp.lGamneRoomId;
+  return result.lGamneRoomId;
 }
 - (SCSignUpMTTGameRoomRspBuilder*) setLGamneRoomId:(SInt64) value {
-  resultScsignUpMttgameRoomRsp.hasLGamneRoomId = YES;
-  resultScsignUpMttgameRoomRsp.lGamneRoomId = value;
+  result.hasLGamneRoomId = YES;
+  result.lGamneRoomId = value;
   return self;
 }
 - (SCSignUpMTTGameRoomRspBuilder*) clearLGamneRoomId {
-  resultScsignUpMttgameRoomRsp.hasLGamneRoomId = NO;
-  resultScsignUpMttgameRoomRsp.lGamneRoomId = 0L;
+  result.hasLGamneRoomId = NO;
+  result.lGamneRoomId = 0L;
   return self;
 }
 - (BOOL) hasLClubId {
-  return resultScsignUpMttgameRoomRsp.hasLClubId;
+  return result.hasLClubId;
 }
 - (SInt64) lClubId {
-  return resultScsignUpMttgameRoomRsp.lClubId;
+  return result.lClubId;
 }
 - (SCSignUpMTTGameRoomRspBuilder*) setLClubId:(SInt64) value {
-  resultScsignUpMttgameRoomRsp.hasLClubId = YES;
-  resultScsignUpMttgameRoomRsp.lClubId = value;
+  result.hasLClubId = YES;
+  result.lClubId = value;
   return self;
 }
 - (SCSignUpMTTGameRoomRspBuilder*) clearLClubId {
-  resultScsignUpMttgameRoomRsp.hasLClubId = NO;
-  resultScsignUpMttgameRoomRsp.lClubId = 0L;
+  result.hasLClubId = NO;
+  result.lClubId = 0L;
   return self;
 }
 @end
@@ -9840,25 +9385,25 @@ static SCSignUpMTTGameRoomRsp* defaultSCSignUpMTTGameRoomRspInstance = nil;
 - (BOOL) hasUuid {
   return !!hasUuid_;
 }
-- (void) setHasUuid:(BOOL) _value_ {
-  hasUuid_ = !!_value_;
+- (void) setHasUuid:(BOOL) value_ {
+  hasUuid_ = !!value_;
 }
 @synthesize uuid;
 - (BOOL) hasLMttgameRoomId {
   return !!hasLMttgameRoomId_;
 }
-- (void) setHasLMttgameRoomId:(BOOL) _value_ {
-  hasLMttgameRoomId_ = !!_value_;
+- (void) setHasLMttgameRoomId:(BOOL) value_ {
+  hasLMttgameRoomId_ = !!value_;
 }
 @synthesize lMttgameRoomId;
 - (BOOL) hasLGamneRoomId {
   return !!hasLGamneRoomId_;
 }
-- (void) setHasLGamneRoomId:(BOOL) _value_ {
-  hasLGamneRoomId_ = !!_value_;
+- (void) setHasLGamneRoomId:(BOOL) value_ {
+  hasLGamneRoomId_ = !!value_;
 }
 @synthesize lGamneRoomId;
-- (instancetype) init {
+- (id) init {
   if ((self = [super init])) {
     self.uuid = 0L;
     self.lMttgameRoomId = 0L;
@@ -9872,10 +9417,10 @@ static CSReentryMTTGameRoom* defaultCSReentryMTTGameRoomInstance = nil;
     defaultCSReentryMTTGameRoomInstance = [[CSReentryMTTGameRoom alloc] init];
   }
 }
-+ (instancetype) defaultInstance {
++ (CSReentryMTTGameRoom*) defaultInstance {
   return defaultCSReentryMTTGameRoomInstance;
 }
-- (instancetype) defaultInstance {
+- (CSReentryMTTGameRoom*) defaultInstance {
   return defaultCSReentryMTTGameRoomInstance;
 }
 - (BOOL) isInitialized {
@@ -9961,18 +9506,6 @@ static CSReentryMTTGameRoom* defaultCSReentryMTTGameRoomInstance = nil;
   }
   [self.unknownFields writeDescriptionTo:output withIndent:indent];
 }
-- (void) storeInDictionary:(NSMutableDictionary *)dictionary {
-  if (self.hasUuid) {
-    [dictionary setObject: [NSNumber numberWithLongLong:self.uuid] forKey: @"uuid"];
-  }
-  if (self.hasLMttgameRoomId) {
-    [dictionary setObject: [NSNumber numberWithLongLong:self.lMttgameRoomId] forKey: @"lMttgameRoomId"];
-  }
-  if (self.hasLGamneRoomId) {
-    [dictionary setObject: [NSNumber numberWithLongLong:self.lGamneRoomId] forKey: @"lGamneRoomId"];
-  }
-  [self.unknownFields storeInDictionary:dictionary];
-}
 - (BOOL) isEqual:(id)other {
   if (other == self) {
     return YES;
@@ -10007,26 +9540,26 @@ static CSReentryMTTGameRoom* defaultCSReentryMTTGameRoomInstance = nil;
 @end
 
 @interface CSReentryMTTGameRoomBuilder()
-@property (strong) CSReentryMTTGameRoom* resultCsreentryMttgameRoom;
+@property (strong) CSReentryMTTGameRoom* result;
 @end
 
 @implementation CSReentryMTTGameRoomBuilder
-@synthesize resultCsreentryMttgameRoom;
-- (instancetype) init {
+@synthesize result;
+- (id) init {
   if ((self = [super init])) {
-    self.resultCsreentryMttgameRoom = [[CSReentryMTTGameRoom alloc] init];
+    self.result = [[CSReentryMTTGameRoom alloc] init];
   }
   return self;
 }
 - (PBGeneratedMessage*) internalGetResult {
-  return resultCsreentryMttgameRoom;
+  return result;
 }
 - (CSReentryMTTGameRoomBuilder*) clear {
-  self.resultCsreentryMttgameRoom = [[CSReentryMTTGameRoom alloc] init];
+  self.result = [[CSReentryMTTGameRoom alloc] init];
   return self;
 }
 - (CSReentryMTTGameRoomBuilder*) clone {
-  return [CSReentryMTTGameRoom builderWithPrototype:resultCsreentryMttgameRoom];
+  return [CSReentryMTTGameRoom builderWithPrototype:result];
 }
 - (CSReentryMTTGameRoom*) defaultInstance {
   return [CSReentryMTTGameRoom defaultInstance];
@@ -10036,8 +9569,8 @@ static CSReentryMTTGameRoom* defaultCSReentryMTTGameRoomInstance = nil;
   return [self buildPartial];
 }
 - (CSReentryMTTGameRoom*) buildPartial {
-  CSReentryMTTGameRoom* returnMe = resultCsreentryMttgameRoom;
-  self.resultCsreentryMttgameRoom = nil;
+  CSReentryMTTGameRoom* returnMe = result;
+  self.result = nil;
   return returnMe;
 }
 - (CSReentryMTTGameRoomBuilder*) mergeFrom:(CSReentryMTTGameRoom*) other {
@@ -10090,51 +9623,51 @@ static CSReentryMTTGameRoom* defaultCSReentryMTTGameRoomInstance = nil;
   }
 }
 - (BOOL) hasUuid {
-  return resultCsreentryMttgameRoom.hasUuid;
+  return result.hasUuid;
 }
 - (SInt64) uuid {
-  return resultCsreentryMttgameRoom.uuid;
+  return result.uuid;
 }
 - (CSReentryMTTGameRoomBuilder*) setUuid:(SInt64) value {
-  resultCsreentryMttgameRoom.hasUuid = YES;
-  resultCsreentryMttgameRoom.uuid = value;
+  result.hasUuid = YES;
+  result.uuid = value;
   return self;
 }
 - (CSReentryMTTGameRoomBuilder*) clearUuid {
-  resultCsreentryMttgameRoom.hasUuid = NO;
-  resultCsreentryMttgameRoom.uuid = 0L;
+  result.hasUuid = NO;
+  result.uuid = 0L;
   return self;
 }
 - (BOOL) hasLMttgameRoomId {
-  return resultCsreentryMttgameRoom.hasLMttgameRoomId;
+  return result.hasLMttgameRoomId;
 }
 - (SInt64) lMttgameRoomId {
-  return resultCsreentryMttgameRoom.lMttgameRoomId;
+  return result.lMttgameRoomId;
 }
 - (CSReentryMTTGameRoomBuilder*) setLMttgameRoomId:(SInt64) value {
-  resultCsreentryMttgameRoom.hasLMttgameRoomId = YES;
-  resultCsreentryMttgameRoom.lMttgameRoomId = value;
+  result.hasLMttgameRoomId = YES;
+  result.lMttgameRoomId = value;
   return self;
 }
 - (CSReentryMTTGameRoomBuilder*) clearLMttgameRoomId {
-  resultCsreentryMttgameRoom.hasLMttgameRoomId = NO;
-  resultCsreentryMttgameRoom.lMttgameRoomId = 0L;
+  result.hasLMttgameRoomId = NO;
+  result.lMttgameRoomId = 0L;
   return self;
 }
 - (BOOL) hasLGamneRoomId {
-  return resultCsreentryMttgameRoom.hasLGamneRoomId;
+  return result.hasLGamneRoomId;
 }
 - (SInt64) lGamneRoomId {
-  return resultCsreentryMttgameRoom.lGamneRoomId;
+  return result.lGamneRoomId;
 }
 - (CSReentryMTTGameRoomBuilder*) setLGamneRoomId:(SInt64) value {
-  resultCsreentryMttgameRoom.hasLGamneRoomId = YES;
-  resultCsreentryMttgameRoom.lGamneRoomId = value;
+  result.hasLGamneRoomId = YES;
+  result.lGamneRoomId = value;
   return self;
 }
 - (CSReentryMTTGameRoomBuilder*) clearLGamneRoomId {
-  resultCsreentryMttgameRoom.hasLGamneRoomId = NO;
-  resultCsreentryMttgameRoom.lGamneRoomId = 0L;
+  result.hasLGamneRoomId = NO;
+  result.lGamneRoomId = 0L;
   return self;
 }
 @end
@@ -10152,39 +9685,39 @@ static CSReentryMTTGameRoom* defaultCSReentryMTTGameRoomInstance = nil;
 - (BOOL) hasEErrCode {
   return !!hasEErrCode_;
 }
-- (void) setHasEErrCode:(BOOL) _value_ {
-  hasEErrCode_ = !!_value_;
+- (void) setHasEErrCode:(BOOL) value_ {
+  hasEErrCode_ = !!value_;
 }
 @synthesize eErrCode;
 - (BOOL) hasStMttgameRoomBaseInfo {
   return !!hasStMttgameRoomBaseInfo_;
 }
-- (void) setHasStMttgameRoomBaseInfo:(BOOL) _value_ {
-  hasStMttgameRoomBaseInfo_ = !!_value_;
+- (void) setHasStMttgameRoomBaseInfo:(BOOL) value_ {
+  hasStMttgameRoomBaseInfo_ = !!value_;
 }
 @synthesize stMttgameRoomBaseInfo;
 - (BOOL) hasStGameRoomInfo {
   return !!hasStGameRoomInfo_;
 }
-- (void) setHasStGameRoomInfo:(BOOL) _value_ {
-  hasStGameRoomInfo_ = !!_value_;
+- (void) setHasStGameRoomInfo:(BOOL) value_ {
+  hasStGameRoomInfo_ = !!value_;
 }
 @synthesize stGameRoomInfo;
 - (BOOL) hasLPopularity {
   return !!hasLPopularity_;
 }
-- (void) setHasLPopularity:(BOOL) _value_ {
-  hasLPopularity_ = !!_value_;
+- (void) setHasLPopularity:(BOOL) value_ {
+  hasLPopularity_ = !!value_;
 }
 @synthesize lPopularity;
 - (BOOL) hasLGamneRoomId {
   return !!hasLGamneRoomId_;
 }
-- (void) setHasLGamneRoomId:(BOOL) _value_ {
-  hasLGamneRoomId_ = !!_value_;
+- (void) setHasLGamneRoomId:(BOOL) value_ {
+  hasLGamneRoomId_ = !!value_;
 }
 @synthesize lGamneRoomId;
-- (instancetype) init {
+- (id) init {
   if ((self = [super init])) {
     self.eErrCode = ERROR_CODE_TYPEErrorCodeTypeSuccess;
     self.stMttgameRoomBaseInfo = [MTTGameRoomBaseInfo defaultInstance];
@@ -10200,10 +9733,10 @@ static SCReentryMTTGameRoomRsp* defaultSCReentryMTTGameRoomRspInstance = nil;
     defaultSCReentryMTTGameRoomRspInstance = [[SCReentryMTTGameRoomRsp alloc] init];
   }
 }
-+ (instancetype) defaultInstance {
++ (SCReentryMTTGameRoomRsp*) defaultInstance {
   return defaultSCReentryMTTGameRoomRspInstance;
 }
-- (instancetype) defaultInstance {
+- (SCReentryMTTGameRoomRsp*) defaultInstance {
   return defaultSCReentryMTTGameRoomRspInstance;
 }
 - (BOOL) isInitialized {
@@ -10298,7 +9831,7 @@ static SCReentryMTTGameRoomRsp* defaultSCReentryMTTGameRoomRspInstance = nil;
 }
 - (void) writeDescriptionTo:(NSMutableString*) output withIndent:(NSString*) indent {
   if (self.hasEErrCode) {
-    [output appendFormat:@"%@%@: %@\n", indent, @"eErrCode", NSStringFromERROR_CODE_TYPE(self.eErrCode)];
+    [output appendFormat:@"%@%@: %d\n", indent, @"eErrCode", self.eErrCode];
   }
   if (self.hasStMttgameRoomBaseInfo) {
     [output appendFormat:@"%@%@ {\n", indent, @"stMttgameRoomBaseInfo"];
@@ -10319,28 +9852,6 @@ static SCReentryMTTGameRoomRsp* defaultSCReentryMTTGameRoomRspInstance = nil;
     [output appendFormat:@"%@%@: %@\n", indent, @"lGamneRoomId", [NSNumber numberWithLongLong:self.lGamneRoomId]];
   }
   [self.unknownFields writeDescriptionTo:output withIndent:indent];
-}
-- (void) storeInDictionary:(NSMutableDictionary *)dictionary {
-  if (self.hasEErrCode) {
-    [dictionary setObject: @(self.eErrCode) forKey: @"eErrCode"];
-  }
-  if (self.hasStMttgameRoomBaseInfo) {
-   NSMutableDictionary *messageDictionary = [NSMutableDictionary dictionary]; 
-   [self.stMttgameRoomBaseInfo storeInDictionary:messageDictionary];
-   [dictionary setObject:[NSDictionary dictionaryWithDictionary:messageDictionary] forKey:@"stMttgameRoomBaseInfo"];
-  }
-  if (self.hasStGameRoomInfo) {
-   NSMutableDictionary *messageDictionary = [NSMutableDictionary dictionary]; 
-   [self.stGameRoomInfo storeInDictionary:messageDictionary];
-   [dictionary setObject:[NSDictionary dictionaryWithDictionary:messageDictionary] forKey:@"stGameRoomInfo"];
-  }
-  if (self.hasLPopularity) {
-    [dictionary setObject: [NSNumber numberWithLongLong:self.lPopularity] forKey: @"lPopularity"];
-  }
-  if (self.hasLGamneRoomId) {
-    [dictionary setObject: [NSNumber numberWithLongLong:self.lGamneRoomId] forKey: @"lGamneRoomId"];
-  }
-  [self.unknownFields storeInDictionary:dictionary];
 }
 - (BOOL) isEqual:(id)other {
   if (other == self) {
@@ -10386,26 +9897,26 @@ static SCReentryMTTGameRoomRsp* defaultSCReentryMTTGameRoomRspInstance = nil;
 @end
 
 @interface SCReentryMTTGameRoomRspBuilder()
-@property (strong) SCReentryMTTGameRoomRsp* resultScreentryMttgameRoomRsp;
+@property (strong) SCReentryMTTGameRoomRsp* result;
 @end
 
 @implementation SCReentryMTTGameRoomRspBuilder
-@synthesize resultScreentryMttgameRoomRsp;
-- (instancetype) init {
+@synthesize result;
+- (id) init {
   if ((self = [super init])) {
-    self.resultScreentryMttgameRoomRsp = [[SCReentryMTTGameRoomRsp alloc] init];
+    self.result = [[SCReentryMTTGameRoomRsp alloc] init];
   }
   return self;
 }
 - (PBGeneratedMessage*) internalGetResult {
-  return resultScreentryMttgameRoomRsp;
+  return result;
 }
 - (SCReentryMTTGameRoomRspBuilder*) clear {
-  self.resultScreentryMttgameRoomRsp = [[SCReentryMTTGameRoomRsp alloc] init];
+  self.result = [[SCReentryMTTGameRoomRsp alloc] init];
   return self;
 }
 - (SCReentryMTTGameRoomRspBuilder*) clone {
-  return [SCReentryMTTGameRoomRsp builderWithPrototype:resultScreentryMttgameRoomRsp];
+  return [SCReentryMTTGameRoomRsp builderWithPrototype:result];
 }
 - (SCReentryMTTGameRoomRsp*) defaultInstance {
   return [SCReentryMTTGameRoomRsp defaultInstance];
@@ -10415,8 +9926,8 @@ static SCReentryMTTGameRoomRsp* defaultSCReentryMTTGameRoomRspInstance = nil;
   return [self buildPartial];
 }
 - (SCReentryMTTGameRoomRsp*) buildPartial {
-  SCReentryMTTGameRoomRsp* returnMe = resultScreentryMttgameRoomRsp;
-  self.resultScreentryMttgameRoomRsp = nil;
+  SCReentryMTTGameRoomRsp* returnMe = result;
+  self.result = nil;
   return returnMe;
 }
 - (SCReentryMTTGameRoomRspBuilder*) mergeFrom:(SCReentryMTTGameRoomRsp*) other {
@@ -10498,111 +10009,111 @@ static SCReentryMTTGameRoomRsp* defaultSCReentryMTTGameRoomRspInstance = nil;
   }
 }
 - (BOOL) hasEErrCode {
-  return resultScreentryMttgameRoomRsp.hasEErrCode;
+  return result.hasEErrCode;
 }
 - (ERROR_CODE_TYPE) eErrCode {
-  return resultScreentryMttgameRoomRsp.eErrCode;
+  return result.eErrCode;
 }
 - (SCReentryMTTGameRoomRspBuilder*) setEErrCode:(ERROR_CODE_TYPE) value {
-  resultScreentryMttgameRoomRsp.hasEErrCode = YES;
-  resultScreentryMttgameRoomRsp.eErrCode = value;
+  result.hasEErrCode = YES;
+  result.eErrCode = value;
   return self;
 }
 - (SCReentryMTTGameRoomRspBuilder*) clearEErrCode {
-  resultScreentryMttgameRoomRsp.hasEErrCode = NO;
-  resultScreentryMttgameRoomRsp.eErrCode = ERROR_CODE_TYPEErrorCodeTypeSuccess;
+  result.hasEErrCode = NO;
+  result.eErrCode = ERROR_CODE_TYPEErrorCodeTypeSuccess;
   return self;
 }
 - (BOOL) hasStMttgameRoomBaseInfo {
-  return resultScreentryMttgameRoomRsp.hasStMttgameRoomBaseInfo;
+  return result.hasStMttgameRoomBaseInfo;
 }
 - (MTTGameRoomBaseInfo*) stMttgameRoomBaseInfo {
-  return resultScreentryMttgameRoomRsp.stMttgameRoomBaseInfo;
+  return result.stMttgameRoomBaseInfo;
 }
 - (SCReentryMTTGameRoomRspBuilder*) setStMttgameRoomBaseInfo:(MTTGameRoomBaseInfo*) value {
-  resultScreentryMttgameRoomRsp.hasStMttgameRoomBaseInfo = YES;
-  resultScreentryMttgameRoomRsp.stMttgameRoomBaseInfo = value;
+  result.hasStMttgameRoomBaseInfo = YES;
+  result.stMttgameRoomBaseInfo = value;
   return self;
 }
 - (SCReentryMTTGameRoomRspBuilder*) setStMttgameRoomBaseInfoBuilder:(MTTGameRoomBaseInfoBuilder*) builderForValue {
   return [self setStMttgameRoomBaseInfo:[builderForValue build]];
 }
 - (SCReentryMTTGameRoomRspBuilder*) mergeStMttgameRoomBaseInfo:(MTTGameRoomBaseInfo*) value {
-  if (resultScreentryMttgameRoomRsp.hasStMttgameRoomBaseInfo &&
-      resultScreentryMttgameRoomRsp.stMttgameRoomBaseInfo != [MTTGameRoomBaseInfo defaultInstance]) {
-    resultScreentryMttgameRoomRsp.stMttgameRoomBaseInfo =
-      [[[MTTGameRoomBaseInfo builderWithPrototype:resultScreentryMttgameRoomRsp.stMttgameRoomBaseInfo] mergeFrom:value] buildPartial];
+  if (result.hasStMttgameRoomBaseInfo &&
+      result.stMttgameRoomBaseInfo != [MTTGameRoomBaseInfo defaultInstance]) {
+    result.stMttgameRoomBaseInfo =
+      [[[MTTGameRoomBaseInfo builderWithPrototype:result.stMttgameRoomBaseInfo] mergeFrom:value] buildPartial];
   } else {
-    resultScreentryMttgameRoomRsp.stMttgameRoomBaseInfo = value;
+    result.stMttgameRoomBaseInfo = value;
   }
-  resultScreentryMttgameRoomRsp.hasStMttgameRoomBaseInfo = YES;
+  result.hasStMttgameRoomBaseInfo = YES;
   return self;
 }
 - (SCReentryMTTGameRoomRspBuilder*) clearStMttgameRoomBaseInfo {
-  resultScreentryMttgameRoomRsp.hasStMttgameRoomBaseInfo = NO;
-  resultScreentryMttgameRoomRsp.stMttgameRoomBaseInfo = [MTTGameRoomBaseInfo defaultInstance];
+  result.hasStMttgameRoomBaseInfo = NO;
+  result.stMttgameRoomBaseInfo = [MTTGameRoomBaseInfo defaultInstance];
   return self;
 }
 - (BOOL) hasStGameRoomInfo {
-  return resultScreentryMttgameRoomRsp.hasStGameRoomInfo;
+  return result.hasStGameRoomInfo;
 }
 - (GameRoomInfo*) stGameRoomInfo {
-  return resultScreentryMttgameRoomRsp.stGameRoomInfo;
+  return result.stGameRoomInfo;
 }
 - (SCReentryMTTGameRoomRspBuilder*) setStGameRoomInfo:(GameRoomInfo*) value {
-  resultScreentryMttgameRoomRsp.hasStGameRoomInfo = YES;
-  resultScreentryMttgameRoomRsp.stGameRoomInfo = value;
+  result.hasStGameRoomInfo = YES;
+  result.stGameRoomInfo = value;
   return self;
 }
 - (SCReentryMTTGameRoomRspBuilder*) setStGameRoomInfoBuilder:(GameRoomInfoBuilder*) builderForValue {
   return [self setStGameRoomInfo:[builderForValue build]];
 }
 - (SCReentryMTTGameRoomRspBuilder*) mergeStGameRoomInfo:(GameRoomInfo*) value {
-  if (resultScreentryMttgameRoomRsp.hasStGameRoomInfo &&
-      resultScreentryMttgameRoomRsp.stGameRoomInfo != [GameRoomInfo defaultInstance]) {
-    resultScreentryMttgameRoomRsp.stGameRoomInfo =
-      [[[GameRoomInfo builderWithPrototype:resultScreentryMttgameRoomRsp.stGameRoomInfo] mergeFrom:value] buildPartial];
+  if (result.hasStGameRoomInfo &&
+      result.stGameRoomInfo != [GameRoomInfo defaultInstance]) {
+    result.stGameRoomInfo =
+      [[[GameRoomInfo builderWithPrototype:result.stGameRoomInfo] mergeFrom:value] buildPartial];
   } else {
-    resultScreentryMttgameRoomRsp.stGameRoomInfo = value;
+    result.stGameRoomInfo = value;
   }
-  resultScreentryMttgameRoomRsp.hasStGameRoomInfo = YES;
+  result.hasStGameRoomInfo = YES;
   return self;
 }
 - (SCReentryMTTGameRoomRspBuilder*) clearStGameRoomInfo {
-  resultScreentryMttgameRoomRsp.hasStGameRoomInfo = NO;
-  resultScreentryMttgameRoomRsp.stGameRoomInfo = [GameRoomInfo defaultInstance];
+  result.hasStGameRoomInfo = NO;
+  result.stGameRoomInfo = [GameRoomInfo defaultInstance];
   return self;
 }
 - (BOOL) hasLPopularity {
-  return resultScreentryMttgameRoomRsp.hasLPopularity;
+  return result.hasLPopularity;
 }
 - (SInt64) lPopularity {
-  return resultScreentryMttgameRoomRsp.lPopularity;
+  return result.lPopularity;
 }
 - (SCReentryMTTGameRoomRspBuilder*) setLPopularity:(SInt64) value {
-  resultScreentryMttgameRoomRsp.hasLPopularity = YES;
-  resultScreentryMttgameRoomRsp.lPopularity = value;
+  result.hasLPopularity = YES;
+  result.lPopularity = value;
   return self;
 }
 - (SCReentryMTTGameRoomRspBuilder*) clearLPopularity {
-  resultScreentryMttgameRoomRsp.hasLPopularity = NO;
-  resultScreentryMttgameRoomRsp.lPopularity = 0L;
+  result.hasLPopularity = NO;
+  result.lPopularity = 0L;
   return self;
 }
 - (BOOL) hasLGamneRoomId {
-  return resultScreentryMttgameRoomRsp.hasLGamneRoomId;
+  return result.hasLGamneRoomId;
 }
 - (SInt64) lGamneRoomId {
-  return resultScreentryMttgameRoomRsp.lGamneRoomId;
+  return result.lGamneRoomId;
 }
 - (SCReentryMTTGameRoomRspBuilder*) setLGamneRoomId:(SInt64) value {
-  resultScreentryMttgameRoomRsp.hasLGamneRoomId = YES;
-  resultScreentryMttgameRoomRsp.lGamneRoomId = value;
+  result.hasLGamneRoomId = YES;
+  result.lGamneRoomId = value;
   return self;
 }
 - (SCReentryMTTGameRoomRspBuilder*) clearLGamneRoomId {
-  resultScreentryMttgameRoomRsp.hasLGamneRoomId = NO;
-  resultScreentryMttgameRoomRsp.lGamneRoomId = 0L;
+  result.hasLGamneRoomId = NO;
+  result.lGamneRoomId = 0L;
   return self;
 }
 @end
@@ -10617,18 +10128,18 @@ static SCReentryMTTGameRoomRsp* defaultSCReentryMTTGameRoomRspInstance = nil;
 - (BOOL) hasUuid {
   return !!hasUuid_;
 }
-- (void) setHasUuid:(BOOL) _value_ {
-  hasUuid_ = !!_value_;
+- (void) setHasUuid:(BOOL) value_ {
+  hasUuid_ = !!value_;
 }
 @synthesize uuid;
 - (BOOL) hasLGameRoomId {
   return !!hasLGameRoomId_;
 }
-- (void) setHasLGameRoomId:(BOOL) _value_ {
-  hasLGameRoomId_ = !!_value_;
+- (void) setHasLGameRoomId:(BOOL) value_ {
+  hasLGameRoomId_ = !!value_;
 }
 @synthesize lGameRoomId;
-- (instancetype) init {
+- (id) init {
   if ((self = [super init])) {
     self.uuid = 0L;
     self.lGameRoomId = 0L;
@@ -10641,10 +10152,10 @@ static CSLeaveMTTGameRoom* defaultCSLeaveMTTGameRoomInstance = nil;
     defaultCSLeaveMTTGameRoomInstance = [[CSLeaveMTTGameRoom alloc] init];
   }
 }
-+ (instancetype) defaultInstance {
++ (CSLeaveMTTGameRoom*) defaultInstance {
   return defaultCSLeaveMTTGameRoomInstance;
 }
-- (instancetype) defaultInstance {
+- (CSLeaveMTTGameRoom*) defaultInstance {
   return defaultCSLeaveMTTGameRoomInstance;
 }
 - (BOOL) isInitialized {
@@ -10721,15 +10232,6 @@ static CSLeaveMTTGameRoom* defaultCSLeaveMTTGameRoomInstance = nil;
   }
   [self.unknownFields writeDescriptionTo:output withIndent:indent];
 }
-- (void) storeInDictionary:(NSMutableDictionary *)dictionary {
-  if (self.hasUuid) {
-    [dictionary setObject: [NSNumber numberWithLongLong:self.uuid] forKey: @"uuid"];
-  }
-  if (self.hasLGameRoomId) {
-    [dictionary setObject: [NSNumber numberWithLongLong:self.lGameRoomId] forKey: @"lGameRoomId"];
-  }
-  [self.unknownFields storeInDictionary:dictionary];
-}
 - (BOOL) isEqual:(id)other {
   if (other == self) {
     return YES;
@@ -10759,26 +10261,26 @@ static CSLeaveMTTGameRoom* defaultCSLeaveMTTGameRoomInstance = nil;
 @end
 
 @interface CSLeaveMTTGameRoomBuilder()
-@property (strong) CSLeaveMTTGameRoom* resultCsleaveMttgameRoom;
+@property (strong) CSLeaveMTTGameRoom* result;
 @end
 
 @implementation CSLeaveMTTGameRoomBuilder
-@synthesize resultCsleaveMttgameRoom;
-- (instancetype) init {
+@synthesize result;
+- (id) init {
   if ((self = [super init])) {
-    self.resultCsleaveMttgameRoom = [[CSLeaveMTTGameRoom alloc] init];
+    self.result = [[CSLeaveMTTGameRoom alloc] init];
   }
   return self;
 }
 - (PBGeneratedMessage*) internalGetResult {
-  return resultCsleaveMttgameRoom;
+  return result;
 }
 - (CSLeaveMTTGameRoomBuilder*) clear {
-  self.resultCsleaveMttgameRoom = [[CSLeaveMTTGameRoom alloc] init];
+  self.result = [[CSLeaveMTTGameRoom alloc] init];
   return self;
 }
 - (CSLeaveMTTGameRoomBuilder*) clone {
-  return [CSLeaveMTTGameRoom builderWithPrototype:resultCsleaveMttgameRoom];
+  return [CSLeaveMTTGameRoom builderWithPrototype:result];
 }
 - (CSLeaveMTTGameRoom*) defaultInstance {
   return [CSLeaveMTTGameRoom defaultInstance];
@@ -10788,8 +10290,8 @@ static CSLeaveMTTGameRoom* defaultCSLeaveMTTGameRoomInstance = nil;
   return [self buildPartial];
 }
 - (CSLeaveMTTGameRoom*) buildPartial {
-  CSLeaveMTTGameRoom* returnMe = resultCsleaveMttgameRoom;
-  self.resultCsleaveMttgameRoom = nil;
+  CSLeaveMTTGameRoom* returnMe = result;
+  self.result = nil;
   return returnMe;
 }
 - (CSLeaveMTTGameRoomBuilder*) mergeFrom:(CSLeaveMTTGameRoom*) other {
@@ -10835,35 +10337,35 @@ static CSLeaveMTTGameRoom* defaultCSLeaveMTTGameRoomInstance = nil;
   }
 }
 - (BOOL) hasUuid {
-  return resultCsleaveMttgameRoom.hasUuid;
+  return result.hasUuid;
 }
 - (SInt64) uuid {
-  return resultCsleaveMttgameRoom.uuid;
+  return result.uuid;
 }
 - (CSLeaveMTTGameRoomBuilder*) setUuid:(SInt64) value {
-  resultCsleaveMttgameRoom.hasUuid = YES;
-  resultCsleaveMttgameRoom.uuid = value;
+  result.hasUuid = YES;
+  result.uuid = value;
   return self;
 }
 - (CSLeaveMTTGameRoomBuilder*) clearUuid {
-  resultCsleaveMttgameRoom.hasUuid = NO;
-  resultCsleaveMttgameRoom.uuid = 0L;
+  result.hasUuid = NO;
+  result.uuid = 0L;
   return self;
 }
 - (BOOL) hasLGameRoomId {
-  return resultCsleaveMttgameRoom.hasLGameRoomId;
+  return result.hasLGameRoomId;
 }
 - (SInt64) lGameRoomId {
-  return resultCsleaveMttgameRoom.lGameRoomId;
+  return result.lGameRoomId;
 }
 - (CSLeaveMTTGameRoomBuilder*) setLGameRoomId:(SInt64) value {
-  resultCsleaveMttgameRoom.hasLGameRoomId = YES;
-  resultCsleaveMttgameRoom.lGameRoomId = value;
+  result.hasLGameRoomId = YES;
+  result.lGameRoomId = value;
   return self;
 }
 - (CSLeaveMTTGameRoomBuilder*) clearLGameRoomId {
-  resultCsleaveMttgameRoom.hasLGameRoomId = NO;
-  resultCsleaveMttgameRoom.lGameRoomId = 0L;
+  result.hasLGameRoomId = NO;
+  result.lGameRoomId = 0L;
   return self;
 }
 @end
@@ -10878,18 +10380,18 @@ static CSLeaveMTTGameRoom* defaultCSLeaveMTTGameRoomInstance = nil;
 - (BOOL) hasEErrCode {
   return !!hasEErrCode_;
 }
-- (void) setHasEErrCode:(BOOL) _value_ {
-  hasEErrCode_ = !!_value_;
+- (void) setHasEErrCode:(BOOL) value_ {
+  hasEErrCode_ = !!value_;
 }
 @synthesize eErrCode;
 - (BOOL) hasLGamneRoomId {
   return !!hasLGamneRoomId_;
 }
-- (void) setHasLGamneRoomId:(BOOL) _value_ {
-  hasLGamneRoomId_ = !!_value_;
+- (void) setHasLGamneRoomId:(BOOL) value_ {
+  hasLGamneRoomId_ = !!value_;
 }
 @synthesize lGamneRoomId;
-- (instancetype) init {
+- (id) init {
   if ((self = [super init])) {
     self.eErrCode = ERROR_CODE_TYPEErrorCodeTypeSuccess;
     self.lGamneRoomId = 0L;
@@ -10902,10 +10404,10 @@ static SCLeaveMTTGameRoomRsp* defaultSCLeaveMTTGameRoomRspInstance = nil;
     defaultSCLeaveMTTGameRoomRspInstance = [[SCLeaveMTTGameRoomRsp alloc] init];
   }
 }
-+ (instancetype) defaultInstance {
++ (SCLeaveMTTGameRoomRsp*) defaultInstance {
   return defaultSCLeaveMTTGameRoomRspInstance;
 }
-- (instancetype) defaultInstance {
+- (SCLeaveMTTGameRoomRsp*) defaultInstance {
   return defaultSCLeaveMTTGameRoomRspInstance;
 }
 - (BOOL) isInitialized {
@@ -10972,21 +10474,12 @@ static SCLeaveMTTGameRoomRsp* defaultSCLeaveMTTGameRoomRspInstance = nil;
 }
 - (void) writeDescriptionTo:(NSMutableString*) output withIndent:(NSString*) indent {
   if (self.hasEErrCode) {
-    [output appendFormat:@"%@%@: %@\n", indent, @"eErrCode", NSStringFromERROR_CODE_TYPE(self.eErrCode)];
+    [output appendFormat:@"%@%@: %d\n", indent, @"eErrCode", self.eErrCode];
   }
   if (self.hasLGamneRoomId) {
     [output appendFormat:@"%@%@: %@\n", indent, @"lGamneRoomId", [NSNumber numberWithLongLong:self.lGamneRoomId]];
   }
   [self.unknownFields writeDescriptionTo:output withIndent:indent];
-}
-- (void) storeInDictionary:(NSMutableDictionary *)dictionary {
-  if (self.hasEErrCode) {
-    [dictionary setObject: @(self.eErrCode) forKey: @"eErrCode"];
-  }
-  if (self.hasLGamneRoomId) {
-    [dictionary setObject: [NSNumber numberWithLongLong:self.lGamneRoomId] forKey: @"lGamneRoomId"];
-  }
-  [self.unknownFields storeInDictionary:dictionary];
 }
 - (BOOL) isEqual:(id)other {
   if (other == self) {
@@ -11017,26 +10510,26 @@ static SCLeaveMTTGameRoomRsp* defaultSCLeaveMTTGameRoomRspInstance = nil;
 @end
 
 @interface SCLeaveMTTGameRoomRspBuilder()
-@property (strong) SCLeaveMTTGameRoomRsp* resultScleaveMttgameRoomRsp;
+@property (strong) SCLeaveMTTGameRoomRsp* result;
 @end
 
 @implementation SCLeaveMTTGameRoomRspBuilder
-@synthesize resultScleaveMttgameRoomRsp;
-- (instancetype) init {
+@synthesize result;
+- (id) init {
   if ((self = [super init])) {
-    self.resultScleaveMttgameRoomRsp = [[SCLeaveMTTGameRoomRsp alloc] init];
+    self.result = [[SCLeaveMTTGameRoomRsp alloc] init];
   }
   return self;
 }
 - (PBGeneratedMessage*) internalGetResult {
-  return resultScleaveMttgameRoomRsp;
+  return result;
 }
 - (SCLeaveMTTGameRoomRspBuilder*) clear {
-  self.resultScleaveMttgameRoomRsp = [[SCLeaveMTTGameRoomRsp alloc] init];
+  self.result = [[SCLeaveMTTGameRoomRsp alloc] init];
   return self;
 }
 - (SCLeaveMTTGameRoomRspBuilder*) clone {
-  return [SCLeaveMTTGameRoomRsp builderWithPrototype:resultScleaveMttgameRoomRsp];
+  return [SCLeaveMTTGameRoomRsp builderWithPrototype:result];
 }
 - (SCLeaveMTTGameRoomRsp*) defaultInstance {
   return [SCLeaveMTTGameRoomRsp defaultInstance];
@@ -11046,8 +10539,8 @@ static SCLeaveMTTGameRoomRsp* defaultSCLeaveMTTGameRoomRspInstance = nil;
   return [self buildPartial];
 }
 - (SCLeaveMTTGameRoomRsp*) buildPartial {
-  SCLeaveMTTGameRoomRsp* returnMe = resultScleaveMttgameRoomRsp;
-  self.resultScleaveMttgameRoomRsp = nil;
+  SCLeaveMTTGameRoomRsp* returnMe = result;
+  self.result = nil;
   return returnMe;
 }
 - (SCLeaveMTTGameRoomRspBuilder*) mergeFrom:(SCLeaveMTTGameRoomRsp*) other {
@@ -11098,35 +10591,35 @@ static SCLeaveMTTGameRoomRsp* defaultSCLeaveMTTGameRoomRspInstance = nil;
   }
 }
 - (BOOL) hasEErrCode {
-  return resultScleaveMttgameRoomRsp.hasEErrCode;
+  return result.hasEErrCode;
 }
 - (ERROR_CODE_TYPE) eErrCode {
-  return resultScleaveMttgameRoomRsp.eErrCode;
+  return result.eErrCode;
 }
 - (SCLeaveMTTGameRoomRspBuilder*) setEErrCode:(ERROR_CODE_TYPE) value {
-  resultScleaveMttgameRoomRsp.hasEErrCode = YES;
-  resultScleaveMttgameRoomRsp.eErrCode = value;
+  result.hasEErrCode = YES;
+  result.eErrCode = value;
   return self;
 }
 - (SCLeaveMTTGameRoomRspBuilder*) clearEErrCode {
-  resultScleaveMttgameRoomRsp.hasEErrCode = NO;
-  resultScleaveMttgameRoomRsp.eErrCode = ERROR_CODE_TYPEErrorCodeTypeSuccess;
+  result.hasEErrCode = NO;
+  result.eErrCode = ERROR_CODE_TYPEErrorCodeTypeSuccess;
   return self;
 }
 - (BOOL) hasLGamneRoomId {
-  return resultScleaveMttgameRoomRsp.hasLGamneRoomId;
+  return result.hasLGamneRoomId;
 }
 - (SInt64) lGamneRoomId {
-  return resultScleaveMttgameRoomRsp.lGamneRoomId;
+  return result.lGamneRoomId;
 }
 - (SCLeaveMTTGameRoomRspBuilder*) setLGamneRoomId:(SInt64) value {
-  resultScleaveMttgameRoomRsp.hasLGamneRoomId = YES;
-  resultScleaveMttgameRoomRsp.lGamneRoomId = value;
+  result.hasLGamneRoomId = YES;
+  result.lGamneRoomId = value;
   return self;
 }
 - (SCLeaveMTTGameRoomRspBuilder*) clearLGamneRoomId {
-  resultScleaveMttgameRoomRsp.hasLGamneRoomId = NO;
-  resultScleaveMttgameRoomRsp.lGamneRoomId = 0L;
+  result.hasLGamneRoomId = NO;
+  result.lGamneRoomId = 0L;
   return self;
 }
 @end
@@ -11141,18 +10634,18 @@ static SCLeaveMTTGameRoomRsp* defaultSCLeaveMTTGameRoomRspInstance = nil;
 - (BOOL) hasUuid {
   return !!hasUuid_;
 }
-- (void) setHasUuid:(BOOL) _value_ {
-  hasUuid_ = !!_value_;
+- (void) setHasUuid:(BOOL) value_ {
+  hasUuid_ = !!value_;
 }
 @synthesize uuid;
 - (BOOL) hasLGameRoomId {
   return !!hasLGameRoomId_;
 }
-- (void) setHasLGameRoomId:(BOOL) _value_ {
-  hasLGameRoomId_ = !!_value_;
+- (void) setHasLGameRoomId:(BOOL) value_ {
+  hasLGameRoomId_ = !!value_;
 }
 @synthesize lGameRoomId;
-- (instancetype) init {
+- (id) init {
   if ((self = [super init])) {
     self.uuid = 0L;
     self.lGameRoomId = 0L;
@@ -11165,10 +10658,10 @@ static CSReturnMTTGameRoom* defaultCSReturnMTTGameRoomInstance = nil;
     defaultCSReturnMTTGameRoomInstance = [[CSReturnMTTGameRoom alloc] init];
   }
 }
-+ (instancetype) defaultInstance {
++ (CSReturnMTTGameRoom*) defaultInstance {
   return defaultCSReturnMTTGameRoomInstance;
 }
-- (instancetype) defaultInstance {
+- (CSReturnMTTGameRoom*) defaultInstance {
   return defaultCSReturnMTTGameRoomInstance;
 }
 - (BOOL) isInitialized {
@@ -11245,15 +10738,6 @@ static CSReturnMTTGameRoom* defaultCSReturnMTTGameRoomInstance = nil;
   }
   [self.unknownFields writeDescriptionTo:output withIndent:indent];
 }
-- (void) storeInDictionary:(NSMutableDictionary *)dictionary {
-  if (self.hasUuid) {
-    [dictionary setObject: [NSNumber numberWithLongLong:self.uuid] forKey: @"uuid"];
-  }
-  if (self.hasLGameRoomId) {
-    [dictionary setObject: [NSNumber numberWithLongLong:self.lGameRoomId] forKey: @"lGameRoomId"];
-  }
-  [self.unknownFields storeInDictionary:dictionary];
-}
 - (BOOL) isEqual:(id)other {
   if (other == self) {
     return YES;
@@ -11283,26 +10767,26 @@ static CSReturnMTTGameRoom* defaultCSReturnMTTGameRoomInstance = nil;
 @end
 
 @interface CSReturnMTTGameRoomBuilder()
-@property (strong) CSReturnMTTGameRoom* resultCsreturnMttgameRoom;
+@property (strong) CSReturnMTTGameRoom* result;
 @end
 
 @implementation CSReturnMTTGameRoomBuilder
-@synthesize resultCsreturnMttgameRoom;
-- (instancetype) init {
+@synthesize result;
+- (id) init {
   if ((self = [super init])) {
-    self.resultCsreturnMttgameRoom = [[CSReturnMTTGameRoom alloc] init];
+    self.result = [[CSReturnMTTGameRoom alloc] init];
   }
   return self;
 }
 - (PBGeneratedMessage*) internalGetResult {
-  return resultCsreturnMttgameRoom;
+  return result;
 }
 - (CSReturnMTTGameRoomBuilder*) clear {
-  self.resultCsreturnMttgameRoom = [[CSReturnMTTGameRoom alloc] init];
+  self.result = [[CSReturnMTTGameRoom alloc] init];
   return self;
 }
 - (CSReturnMTTGameRoomBuilder*) clone {
-  return [CSReturnMTTGameRoom builderWithPrototype:resultCsreturnMttgameRoom];
+  return [CSReturnMTTGameRoom builderWithPrototype:result];
 }
 - (CSReturnMTTGameRoom*) defaultInstance {
   return [CSReturnMTTGameRoom defaultInstance];
@@ -11312,8 +10796,8 @@ static CSReturnMTTGameRoom* defaultCSReturnMTTGameRoomInstance = nil;
   return [self buildPartial];
 }
 - (CSReturnMTTGameRoom*) buildPartial {
-  CSReturnMTTGameRoom* returnMe = resultCsreturnMttgameRoom;
-  self.resultCsreturnMttgameRoom = nil;
+  CSReturnMTTGameRoom* returnMe = result;
+  self.result = nil;
   return returnMe;
 }
 - (CSReturnMTTGameRoomBuilder*) mergeFrom:(CSReturnMTTGameRoom*) other {
@@ -11359,35 +10843,35 @@ static CSReturnMTTGameRoom* defaultCSReturnMTTGameRoomInstance = nil;
   }
 }
 - (BOOL) hasUuid {
-  return resultCsreturnMttgameRoom.hasUuid;
+  return result.hasUuid;
 }
 - (SInt64) uuid {
-  return resultCsreturnMttgameRoom.uuid;
+  return result.uuid;
 }
 - (CSReturnMTTGameRoomBuilder*) setUuid:(SInt64) value {
-  resultCsreturnMttgameRoom.hasUuid = YES;
-  resultCsreturnMttgameRoom.uuid = value;
+  result.hasUuid = YES;
+  result.uuid = value;
   return self;
 }
 - (CSReturnMTTGameRoomBuilder*) clearUuid {
-  resultCsreturnMttgameRoom.hasUuid = NO;
-  resultCsreturnMttgameRoom.uuid = 0L;
+  result.hasUuid = NO;
+  result.uuid = 0L;
   return self;
 }
 - (BOOL) hasLGameRoomId {
-  return resultCsreturnMttgameRoom.hasLGameRoomId;
+  return result.hasLGameRoomId;
 }
 - (SInt64) lGameRoomId {
-  return resultCsreturnMttgameRoom.lGameRoomId;
+  return result.lGameRoomId;
 }
 - (CSReturnMTTGameRoomBuilder*) setLGameRoomId:(SInt64) value {
-  resultCsreturnMttgameRoom.hasLGameRoomId = YES;
-  resultCsreturnMttgameRoom.lGameRoomId = value;
+  result.hasLGameRoomId = YES;
+  result.lGameRoomId = value;
   return self;
 }
 - (CSReturnMTTGameRoomBuilder*) clearLGameRoomId {
-  resultCsreturnMttgameRoom.hasLGameRoomId = NO;
-  resultCsreturnMttgameRoom.lGameRoomId = 0L;
+  result.hasLGameRoomId = NO;
+  result.lGameRoomId = 0L;
   return self;
 }
 @end
@@ -11402,18 +10886,18 @@ static CSReturnMTTGameRoom* defaultCSReturnMTTGameRoomInstance = nil;
 - (BOOL) hasEErrCode {
   return !!hasEErrCode_;
 }
-- (void) setHasEErrCode:(BOOL) _value_ {
-  hasEErrCode_ = !!_value_;
+- (void) setHasEErrCode:(BOOL) value_ {
+  hasEErrCode_ = !!value_;
 }
 @synthesize eErrCode;
 - (BOOL) hasLGameRoomId {
   return !!hasLGameRoomId_;
 }
-- (void) setHasLGameRoomId:(BOOL) _value_ {
-  hasLGameRoomId_ = !!_value_;
+- (void) setHasLGameRoomId:(BOOL) value_ {
+  hasLGameRoomId_ = !!value_;
 }
 @synthesize lGameRoomId;
-- (instancetype) init {
+- (id) init {
   if ((self = [super init])) {
     self.eErrCode = ERROR_CODE_TYPEErrorCodeTypeSuccess;
     self.lGameRoomId = 0L;
@@ -11426,10 +10910,10 @@ static SCReturnMTTGameRoomRsp* defaultSCReturnMTTGameRoomRspInstance = nil;
     defaultSCReturnMTTGameRoomRspInstance = [[SCReturnMTTGameRoomRsp alloc] init];
   }
 }
-+ (instancetype) defaultInstance {
++ (SCReturnMTTGameRoomRsp*) defaultInstance {
   return defaultSCReturnMTTGameRoomRspInstance;
 }
-- (instancetype) defaultInstance {
+- (SCReturnMTTGameRoomRsp*) defaultInstance {
   return defaultSCReturnMTTGameRoomRspInstance;
 }
 - (BOOL) isInitialized {
@@ -11496,21 +10980,12 @@ static SCReturnMTTGameRoomRsp* defaultSCReturnMTTGameRoomRspInstance = nil;
 }
 - (void) writeDescriptionTo:(NSMutableString*) output withIndent:(NSString*) indent {
   if (self.hasEErrCode) {
-    [output appendFormat:@"%@%@: %@\n", indent, @"eErrCode", NSStringFromERROR_CODE_TYPE(self.eErrCode)];
+    [output appendFormat:@"%@%@: %d\n", indent, @"eErrCode", self.eErrCode];
   }
   if (self.hasLGameRoomId) {
     [output appendFormat:@"%@%@: %@\n", indent, @"lGameRoomId", [NSNumber numberWithLongLong:self.lGameRoomId]];
   }
   [self.unknownFields writeDescriptionTo:output withIndent:indent];
-}
-- (void) storeInDictionary:(NSMutableDictionary *)dictionary {
-  if (self.hasEErrCode) {
-    [dictionary setObject: @(self.eErrCode) forKey: @"eErrCode"];
-  }
-  if (self.hasLGameRoomId) {
-    [dictionary setObject: [NSNumber numberWithLongLong:self.lGameRoomId] forKey: @"lGameRoomId"];
-  }
-  [self.unknownFields storeInDictionary:dictionary];
 }
 - (BOOL) isEqual:(id)other {
   if (other == self) {
@@ -11541,26 +11016,26 @@ static SCReturnMTTGameRoomRsp* defaultSCReturnMTTGameRoomRspInstance = nil;
 @end
 
 @interface SCReturnMTTGameRoomRspBuilder()
-@property (strong) SCReturnMTTGameRoomRsp* resultScreturnMttgameRoomRsp;
+@property (strong) SCReturnMTTGameRoomRsp* result;
 @end
 
 @implementation SCReturnMTTGameRoomRspBuilder
-@synthesize resultScreturnMttgameRoomRsp;
-- (instancetype) init {
+@synthesize result;
+- (id) init {
   if ((self = [super init])) {
-    self.resultScreturnMttgameRoomRsp = [[SCReturnMTTGameRoomRsp alloc] init];
+    self.result = [[SCReturnMTTGameRoomRsp alloc] init];
   }
   return self;
 }
 - (PBGeneratedMessage*) internalGetResult {
-  return resultScreturnMttgameRoomRsp;
+  return result;
 }
 - (SCReturnMTTGameRoomRspBuilder*) clear {
-  self.resultScreturnMttgameRoomRsp = [[SCReturnMTTGameRoomRsp alloc] init];
+  self.result = [[SCReturnMTTGameRoomRsp alloc] init];
   return self;
 }
 - (SCReturnMTTGameRoomRspBuilder*) clone {
-  return [SCReturnMTTGameRoomRsp builderWithPrototype:resultScreturnMttgameRoomRsp];
+  return [SCReturnMTTGameRoomRsp builderWithPrototype:result];
 }
 - (SCReturnMTTGameRoomRsp*) defaultInstance {
   return [SCReturnMTTGameRoomRsp defaultInstance];
@@ -11570,8 +11045,8 @@ static SCReturnMTTGameRoomRsp* defaultSCReturnMTTGameRoomRspInstance = nil;
   return [self buildPartial];
 }
 - (SCReturnMTTGameRoomRsp*) buildPartial {
-  SCReturnMTTGameRoomRsp* returnMe = resultScreturnMttgameRoomRsp;
-  self.resultScreturnMttgameRoomRsp = nil;
+  SCReturnMTTGameRoomRsp* returnMe = result;
+  self.result = nil;
   return returnMe;
 }
 - (SCReturnMTTGameRoomRspBuilder*) mergeFrom:(SCReturnMTTGameRoomRsp*) other {
@@ -11622,35 +11097,35 @@ static SCReturnMTTGameRoomRsp* defaultSCReturnMTTGameRoomRspInstance = nil;
   }
 }
 - (BOOL) hasEErrCode {
-  return resultScreturnMttgameRoomRsp.hasEErrCode;
+  return result.hasEErrCode;
 }
 - (ERROR_CODE_TYPE) eErrCode {
-  return resultScreturnMttgameRoomRsp.eErrCode;
+  return result.eErrCode;
 }
 - (SCReturnMTTGameRoomRspBuilder*) setEErrCode:(ERROR_CODE_TYPE) value {
-  resultScreturnMttgameRoomRsp.hasEErrCode = YES;
-  resultScreturnMttgameRoomRsp.eErrCode = value;
+  result.hasEErrCode = YES;
+  result.eErrCode = value;
   return self;
 }
 - (SCReturnMTTGameRoomRspBuilder*) clearEErrCode {
-  resultScreturnMttgameRoomRsp.hasEErrCode = NO;
-  resultScreturnMttgameRoomRsp.eErrCode = ERROR_CODE_TYPEErrorCodeTypeSuccess;
+  result.hasEErrCode = NO;
+  result.eErrCode = ERROR_CODE_TYPEErrorCodeTypeSuccess;
   return self;
 }
 - (BOOL) hasLGameRoomId {
-  return resultScreturnMttgameRoomRsp.hasLGameRoomId;
+  return result.hasLGameRoomId;
 }
 - (SInt64) lGameRoomId {
-  return resultScreturnMttgameRoomRsp.lGameRoomId;
+  return result.lGameRoomId;
 }
 - (SCReturnMTTGameRoomRspBuilder*) setLGameRoomId:(SInt64) value {
-  resultScreturnMttgameRoomRsp.hasLGameRoomId = YES;
-  resultScreturnMttgameRoomRsp.lGameRoomId = value;
+  result.hasLGameRoomId = YES;
+  result.lGameRoomId = value;
   return self;
 }
 - (SCReturnMTTGameRoomRspBuilder*) clearLGameRoomId {
-  resultScreturnMttgameRoomRsp.hasLGameRoomId = NO;
-  resultScreturnMttgameRoomRsp.lGameRoomId = 0L;
+  result.hasLGameRoomId = NO;
+  result.lGameRoomId = 0L;
   return self;
 }
 @end
@@ -11666,25 +11141,25 @@ static SCReturnMTTGameRoomRsp* defaultSCReturnMTTGameRoomRspInstance = nil;
 - (BOOL) hasUuid {
   return !!hasUuid_;
 }
-- (void) setHasUuid:(BOOL) _value_ {
-  hasUuid_ = !!_value_;
+- (void) setHasUuid:(BOOL) value_ {
+  hasUuid_ = !!value_;
 }
 @synthesize uuid;
 - (BOOL) hasLMttgameRoomId {
   return !!hasLMttgameRoomId_;
 }
-- (void) setHasLMttgameRoomId:(BOOL) _value_ {
-  hasLMttgameRoomId_ = !!_value_;
+- (void) setHasLMttgameRoomId:(BOOL) value_ {
+  hasLMttgameRoomId_ = !!value_;
 }
 @synthesize lMttgameRoomId;
 - (BOOL) hasLGamneRoomId {
   return !!hasLGamneRoomId_;
 }
-- (void) setHasLGamneRoomId:(BOOL) _value_ {
-  hasLGamneRoomId_ = !!_value_;
+- (void) setHasLGamneRoomId:(BOOL) value_ {
+  hasLGamneRoomId_ = !!value_;
 }
 @synthesize lGamneRoomId;
-- (instancetype) init {
+- (id) init {
   if ((self = [super init])) {
     self.uuid = 0L;
     self.lMttgameRoomId = 0L;
@@ -11698,10 +11173,10 @@ static CSCancelMTTGameRoom* defaultCSCancelMTTGameRoomInstance = nil;
     defaultCSCancelMTTGameRoomInstance = [[CSCancelMTTGameRoom alloc] init];
   }
 }
-+ (instancetype) defaultInstance {
++ (CSCancelMTTGameRoom*) defaultInstance {
   return defaultCSCancelMTTGameRoomInstance;
 }
-- (instancetype) defaultInstance {
+- (CSCancelMTTGameRoom*) defaultInstance {
   return defaultCSCancelMTTGameRoomInstance;
 }
 - (BOOL) isInitialized {
@@ -11787,18 +11262,6 @@ static CSCancelMTTGameRoom* defaultCSCancelMTTGameRoomInstance = nil;
   }
   [self.unknownFields writeDescriptionTo:output withIndent:indent];
 }
-- (void) storeInDictionary:(NSMutableDictionary *)dictionary {
-  if (self.hasUuid) {
-    [dictionary setObject: [NSNumber numberWithLongLong:self.uuid] forKey: @"uuid"];
-  }
-  if (self.hasLMttgameRoomId) {
-    [dictionary setObject: [NSNumber numberWithLongLong:self.lMttgameRoomId] forKey: @"lMttgameRoomId"];
-  }
-  if (self.hasLGamneRoomId) {
-    [dictionary setObject: [NSNumber numberWithLongLong:self.lGamneRoomId] forKey: @"lGamneRoomId"];
-  }
-  [self.unknownFields storeInDictionary:dictionary];
-}
 - (BOOL) isEqual:(id)other {
   if (other == self) {
     return YES;
@@ -11833,26 +11296,26 @@ static CSCancelMTTGameRoom* defaultCSCancelMTTGameRoomInstance = nil;
 @end
 
 @interface CSCancelMTTGameRoomBuilder()
-@property (strong) CSCancelMTTGameRoom* resultCscancelMttgameRoom;
+@property (strong) CSCancelMTTGameRoom* result;
 @end
 
 @implementation CSCancelMTTGameRoomBuilder
-@synthesize resultCscancelMttgameRoom;
-- (instancetype) init {
+@synthesize result;
+- (id) init {
   if ((self = [super init])) {
-    self.resultCscancelMttgameRoom = [[CSCancelMTTGameRoom alloc] init];
+    self.result = [[CSCancelMTTGameRoom alloc] init];
   }
   return self;
 }
 - (PBGeneratedMessage*) internalGetResult {
-  return resultCscancelMttgameRoom;
+  return result;
 }
 - (CSCancelMTTGameRoomBuilder*) clear {
-  self.resultCscancelMttgameRoom = [[CSCancelMTTGameRoom alloc] init];
+  self.result = [[CSCancelMTTGameRoom alloc] init];
   return self;
 }
 - (CSCancelMTTGameRoomBuilder*) clone {
-  return [CSCancelMTTGameRoom builderWithPrototype:resultCscancelMttgameRoom];
+  return [CSCancelMTTGameRoom builderWithPrototype:result];
 }
 - (CSCancelMTTGameRoom*) defaultInstance {
   return [CSCancelMTTGameRoom defaultInstance];
@@ -11862,8 +11325,8 @@ static CSCancelMTTGameRoom* defaultCSCancelMTTGameRoomInstance = nil;
   return [self buildPartial];
 }
 - (CSCancelMTTGameRoom*) buildPartial {
-  CSCancelMTTGameRoom* returnMe = resultCscancelMttgameRoom;
-  self.resultCscancelMttgameRoom = nil;
+  CSCancelMTTGameRoom* returnMe = result;
+  self.result = nil;
   return returnMe;
 }
 - (CSCancelMTTGameRoomBuilder*) mergeFrom:(CSCancelMTTGameRoom*) other {
@@ -11916,51 +11379,51 @@ static CSCancelMTTGameRoom* defaultCSCancelMTTGameRoomInstance = nil;
   }
 }
 - (BOOL) hasUuid {
-  return resultCscancelMttgameRoom.hasUuid;
+  return result.hasUuid;
 }
 - (SInt64) uuid {
-  return resultCscancelMttgameRoom.uuid;
+  return result.uuid;
 }
 - (CSCancelMTTGameRoomBuilder*) setUuid:(SInt64) value {
-  resultCscancelMttgameRoom.hasUuid = YES;
-  resultCscancelMttgameRoom.uuid = value;
+  result.hasUuid = YES;
+  result.uuid = value;
   return self;
 }
 - (CSCancelMTTGameRoomBuilder*) clearUuid {
-  resultCscancelMttgameRoom.hasUuid = NO;
-  resultCscancelMttgameRoom.uuid = 0L;
+  result.hasUuid = NO;
+  result.uuid = 0L;
   return self;
 }
 - (BOOL) hasLMttgameRoomId {
-  return resultCscancelMttgameRoom.hasLMttgameRoomId;
+  return result.hasLMttgameRoomId;
 }
 - (SInt64) lMttgameRoomId {
-  return resultCscancelMttgameRoom.lMttgameRoomId;
+  return result.lMttgameRoomId;
 }
 - (CSCancelMTTGameRoomBuilder*) setLMttgameRoomId:(SInt64) value {
-  resultCscancelMttgameRoom.hasLMttgameRoomId = YES;
-  resultCscancelMttgameRoom.lMttgameRoomId = value;
+  result.hasLMttgameRoomId = YES;
+  result.lMttgameRoomId = value;
   return self;
 }
 - (CSCancelMTTGameRoomBuilder*) clearLMttgameRoomId {
-  resultCscancelMttgameRoom.hasLMttgameRoomId = NO;
-  resultCscancelMttgameRoom.lMttgameRoomId = 0L;
+  result.hasLMttgameRoomId = NO;
+  result.lMttgameRoomId = 0L;
   return self;
 }
 - (BOOL) hasLGamneRoomId {
-  return resultCscancelMttgameRoom.hasLGamneRoomId;
+  return result.hasLGamneRoomId;
 }
 - (SInt64) lGamneRoomId {
-  return resultCscancelMttgameRoom.lGamneRoomId;
+  return result.lGamneRoomId;
 }
 - (CSCancelMTTGameRoomBuilder*) setLGamneRoomId:(SInt64) value {
-  resultCscancelMttgameRoom.hasLGamneRoomId = YES;
-  resultCscancelMttgameRoom.lGamneRoomId = value;
+  result.hasLGamneRoomId = YES;
+  result.lGamneRoomId = value;
   return self;
 }
 - (CSCancelMTTGameRoomBuilder*) clearLGamneRoomId {
-  resultCscancelMttgameRoom.hasLGamneRoomId = NO;
-  resultCscancelMttgameRoom.lGamneRoomId = 0L;
+  result.hasLGamneRoomId = NO;
+  result.lGamneRoomId = 0L;
   return self;
 }
 @end
@@ -11977,32 +11440,32 @@ static CSCancelMTTGameRoom* defaultCSCancelMTTGameRoomInstance = nil;
 - (BOOL) hasEErrCode {
   return !!hasEErrCode_;
 }
-- (void) setHasEErrCode:(BOOL) _value_ {
-  hasEErrCode_ = !!_value_;
+- (void) setHasEErrCode:(BOOL) value_ {
+  hasEErrCode_ = !!value_;
 }
 @synthesize eErrCode;
 - (BOOL) hasStMttgameRoomBaseInfo {
   return !!hasStMttgameRoomBaseInfo_;
 }
-- (void) setHasStMttgameRoomBaseInfo:(BOOL) _value_ {
-  hasStMttgameRoomBaseInfo_ = !!_value_;
+- (void) setHasStMttgameRoomBaseInfo:(BOOL) value_ {
+  hasStMttgameRoomBaseInfo_ = !!value_;
 }
 @synthesize stMttgameRoomBaseInfo;
 - (BOOL) hasLPopularity {
   return !!hasLPopularity_;
 }
-- (void) setHasLPopularity:(BOOL) _value_ {
-  hasLPopularity_ = !!_value_;
+- (void) setHasLPopularity:(BOOL) value_ {
+  hasLPopularity_ = !!value_;
 }
 @synthesize lPopularity;
 - (BOOL) hasLGamneRoomId {
   return !!hasLGamneRoomId_;
 }
-- (void) setHasLGamneRoomId:(BOOL) _value_ {
-  hasLGamneRoomId_ = !!_value_;
+- (void) setHasLGamneRoomId:(BOOL) value_ {
+  hasLGamneRoomId_ = !!value_;
 }
 @synthesize lGamneRoomId;
-- (instancetype) init {
+- (id) init {
   if ((self = [super init])) {
     self.eErrCode = ERROR_CODE_TYPEErrorCodeTypeSuccess;
     self.stMttgameRoomBaseInfo = [MTTGameRoomBaseInfo defaultInstance];
@@ -12017,10 +11480,10 @@ static SCCancelMTTGameRoomRsp* defaultSCCancelMTTGameRoomRspInstance = nil;
     defaultSCCancelMTTGameRoomRspInstance = [[SCCancelMTTGameRoomRsp alloc] init];
   }
 }
-+ (instancetype) defaultInstance {
++ (SCCancelMTTGameRoomRsp*) defaultInstance {
   return defaultSCCancelMTTGameRoomRspInstance;
 }
-- (instancetype) defaultInstance {
+- (SCCancelMTTGameRoomRsp*) defaultInstance {
   return defaultSCCancelMTTGameRoomRspInstance;
 }
 - (BOOL) isInitialized {
@@ -12104,7 +11567,7 @@ static SCCancelMTTGameRoomRsp* defaultSCCancelMTTGameRoomRspInstance = nil;
 }
 - (void) writeDescriptionTo:(NSMutableString*) output withIndent:(NSString*) indent {
   if (self.hasEErrCode) {
-    [output appendFormat:@"%@%@: %@\n", indent, @"eErrCode", NSStringFromERROR_CODE_TYPE(self.eErrCode)];
+    [output appendFormat:@"%@%@: %d\n", indent, @"eErrCode", self.eErrCode];
   }
   if (self.hasStMttgameRoomBaseInfo) {
     [output appendFormat:@"%@%@ {\n", indent, @"stMttgameRoomBaseInfo"];
@@ -12119,23 +11582,6 @@ static SCCancelMTTGameRoomRsp* defaultSCCancelMTTGameRoomRspInstance = nil;
     [output appendFormat:@"%@%@: %@\n", indent, @"lGamneRoomId", [NSNumber numberWithLongLong:self.lGamneRoomId]];
   }
   [self.unknownFields writeDescriptionTo:output withIndent:indent];
-}
-- (void) storeInDictionary:(NSMutableDictionary *)dictionary {
-  if (self.hasEErrCode) {
-    [dictionary setObject: @(self.eErrCode) forKey: @"eErrCode"];
-  }
-  if (self.hasStMttgameRoomBaseInfo) {
-   NSMutableDictionary *messageDictionary = [NSMutableDictionary dictionary]; 
-   [self.stMttgameRoomBaseInfo storeInDictionary:messageDictionary];
-   [dictionary setObject:[NSDictionary dictionaryWithDictionary:messageDictionary] forKey:@"stMttgameRoomBaseInfo"];
-  }
-  if (self.hasLPopularity) {
-    [dictionary setObject: [NSNumber numberWithLongLong:self.lPopularity] forKey: @"lPopularity"];
-  }
-  if (self.hasLGamneRoomId) {
-    [dictionary setObject: [NSNumber numberWithLongLong:self.lGamneRoomId] forKey: @"lGamneRoomId"];
-  }
-  [self.unknownFields storeInDictionary:dictionary];
 }
 - (BOOL) isEqual:(id)other {
   if (other == self) {
@@ -12176,26 +11622,26 @@ static SCCancelMTTGameRoomRsp* defaultSCCancelMTTGameRoomRspInstance = nil;
 @end
 
 @interface SCCancelMTTGameRoomRspBuilder()
-@property (strong) SCCancelMTTGameRoomRsp* resultSccancelMttgameRoomRsp;
+@property (strong) SCCancelMTTGameRoomRsp* result;
 @end
 
 @implementation SCCancelMTTGameRoomRspBuilder
-@synthesize resultSccancelMttgameRoomRsp;
-- (instancetype) init {
+@synthesize result;
+- (id) init {
   if ((self = [super init])) {
-    self.resultSccancelMttgameRoomRsp = [[SCCancelMTTGameRoomRsp alloc] init];
+    self.result = [[SCCancelMTTGameRoomRsp alloc] init];
   }
   return self;
 }
 - (PBGeneratedMessage*) internalGetResult {
-  return resultSccancelMttgameRoomRsp;
+  return result;
 }
 - (SCCancelMTTGameRoomRspBuilder*) clear {
-  self.resultSccancelMttgameRoomRsp = [[SCCancelMTTGameRoomRsp alloc] init];
+  self.result = [[SCCancelMTTGameRoomRsp alloc] init];
   return self;
 }
 - (SCCancelMTTGameRoomRspBuilder*) clone {
-  return [SCCancelMTTGameRoomRsp builderWithPrototype:resultSccancelMttgameRoomRsp];
+  return [SCCancelMTTGameRoomRsp builderWithPrototype:result];
 }
 - (SCCancelMTTGameRoomRsp*) defaultInstance {
   return [SCCancelMTTGameRoomRsp defaultInstance];
@@ -12205,8 +11651,8 @@ static SCCancelMTTGameRoomRsp* defaultSCCancelMTTGameRoomRspInstance = nil;
   return [self buildPartial];
 }
 - (SCCancelMTTGameRoomRsp*) buildPartial {
-  SCCancelMTTGameRoomRsp* returnMe = resultSccancelMttgameRoomRsp;
-  self.resultSccancelMttgameRoomRsp = nil;
+  SCCancelMTTGameRoomRsp* returnMe = result;
+  self.result = nil;
   return returnMe;
 }
 - (SCCancelMTTGameRoomRspBuilder*) mergeFrom:(SCCancelMTTGameRoomRsp*) other {
@@ -12276,81 +11722,81 @@ static SCCancelMTTGameRoomRsp* defaultSCCancelMTTGameRoomRspInstance = nil;
   }
 }
 - (BOOL) hasEErrCode {
-  return resultSccancelMttgameRoomRsp.hasEErrCode;
+  return result.hasEErrCode;
 }
 - (ERROR_CODE_TYPE) eErrCode {
-  return resultSccancelMttgameRoomRsp.eErrCode;
+  return result.eErrCode;
 }
 - (SCCancelMTTGameRoomRspBuilder*) setEErrCode:(ERROR_CODE_TYPE) value {
-  resultSccancelMttgameRoomRsp.hasEErrCode = YES;
-  resultSccancelMttgameRoomRsp.eErrCode = value;
+  result.hasEErrCode = YES;
+  result.eErrCode = value;
   return self;
 }
 - (SCCancelMTTGameRoomRspBuilder*) clearEErrCode {
-  resultSccancelMttgameRoomRsp.hasEErrCode = NO;
-  resultSccancelMttgameRoomRsp.eErrCode = ERROR_CODE_TYPEErrorCodeTypeSuccess;
+  result.hasEErrCode = NO;
+  result.eErrCode = ERROR_CODE_TYPEErrorCodeTypeSuccess;
   return self;
 }
 - (BOOL) hasStMttgameRoomBaseInfo {
-  return resultSccancelMttgameRoomRsp.hasStMttgameRoomBaseInfo;
+  return result.hasStMttgameRoomBaseInfo;
 }
 - (MTTGameRoomBaseInfo*) stMttgameRoomBaseInfo {
-  return resultSccancelMttgameRoomRsp.stMttgameRoomBaseInfo;
+  return result.stMttgameRoomBaseInfo;
 }
 - (SCCancelMTTGameRoomRspBuilder*) setStMttgameRoomBaseInfo:(MTTGameRoomBaseInfo*) value {
-  resultSccancelMttgameRoomRsp.hasStMttgameRoomBaseInfo = YES;
-  resultSccancelMttgameRoomRsp.stMttgameRoomBaseInfo = value;
+  result.hasStMttgameRoomBaseInfo = YES;
+  result.stMttgameRoomBaseInfo = value;
   return self;
 }
 - (SCCancelMTTGameRoomRspBuilder*) setStMttgameRoomBaseInfoBuilder:(MTTGameRoomBaseInfoBuilder*) builderForValue {
   return [self setStMttgameRoomBaseInfo:[builderForValue build]];
 }
 - (SCCancelMTTGameRoomRspBuilder*) mergeStMttgameRoomBaseInfo:(MTTGameRoomBaseInfo*) value {
-  if (resultSccancelMttgameRoomRsp.hasStMttgameRoomBaseInfo &&
-      resultSccancelMttgameRoomRsp.stMttgameRoomBaseInfo != [MTTGameRoomBaseInfo defaultInstance]) {
-    resultSccancelMttgameRoomRsp.stMttgameRoomBaseInfo =
-      [[[MTTGameRoomBaseInfo builderWithPrototype:resultSccancelMttgameRoomRsp.stMttgameRoomBaseInfo] mergeFrom:value] buildPartial];
+  if (result.hasStMttgameRoomBaseInfo &&
+      result.stMttgameRoomBaseInfo != [MTTGameRoomBaseInfo defaultInstance]) {
+    result.stMttgameRoomBaseInfo =
+      [[[MTTGameRoomBaseInfo builderWithPrototype:result.stMttgameRoomBaseInfo] mergeFrom:value] buildPartial];
   } else {
-    resultSccancelMttgameRoomRsp.stMttgameRoomBaseInfo = value;
+    result.stMttgameRoomBaseInfo = value;
   }
-  resultSccancelMttgameRoomRsp.hasStMttgameRoomBaseInfo = YES;
+  result.hasStMttgameRoomBaseInfo = YES;
   return self;
 }
 - (SCCancelMTTGameRoomRspBuilder*) clearStMttgameRoomBaseInfo {
-  resultSccancelMttgameRoomRsp.hasStMttgameRoomBaseInfo = NO;
-  resultSccancelMttgameRoomRsp.stMttgameRoomBaseInfo = [MTTGameRoomBaseInfo defaultInstance];
+  result.hasStMttgameRoomBaseInfo = NO;
+  result.stMttgameRoomBaseInfo = [MTTGameRoomBaseInfo defaultInstance];
   return self;
 }
 - (BOOL) hasLPopularity {
-  return resultSccancelMttgameRoomRsp.hasLPopularity;
+  return result.hasLPopularity;
 }
 - (SInt64) lPopularity {
-  return resultSccancelMttgameRoomRsp.lPopularity;
+  return result.lPopularity;
 }
 - (SCCancelMTTGameRoomRspBuilder*) setLPopularity:(SInt64) value {
-  resultSccancelMttgameRoomRsp.hasLPopularity = YES;
-  resultSccancelMttgameRoomRsp.lPopularity = value;
+  result.hasLPopularity = YES;
+  result.lPopularity = value;
   return self;
 }
 - (SCCancelMTTGameRoomRspBuilder*) clearLPopularity {
-  resultSccancelMttgameRoomRsp.hasLPopularity = NO;
-  resultSccancelMttgameRoomRsp.lPopularity = 0L;
+  result.hasLPopularity = NO;
+  result.lPopularity = 0L;
   return self;
 }
 - (BOOL) hasLGamneRoomId {
-  return resultSccancelMttgameRoomRsp.hasLGamneRoomId;
+  return result.hasLGamneRoomId;
 }
 - (SInt64) lGamneRoomId {
-  return resultSccancelMttgameRoomRsp.lGamneRoomId;
+  return result.lGamneRoomId;
 }
 - (SCCancelMTTGameRoomRspBuilder*) setLGamneRoomId:(SInt64) value {
-  resultSccancelMttgameRoomRsp.hasLGamneRoomId = YES;
-  resultSccancelMttgameRoomRsp.lGamneRoomId = value;
+  result.hasLGamneRoomId = YES;
+  result.lGamneRoomId = value;
   return self;
 }
 - (SCCancelMTTGameRoomRspBuilder*) clearLGamneRoomId {
-  resultSccancelMttgameRoomRsp.hasLGamneRoomId = NO;
-  resultSccancelMttgameRoomRsp.lGamneRoomId = 0L;
+  result.hasLGamneRoomId = NO;
+  result.lGamneRoomId = 0L;
   return self;
 }
 @end
@@ -12367,32 +11813,32 @@ static SCCancelMTTGameRoomRsp* defaultSCCancelMTTGameRoomRspInstance = nil;
 - (BOOL) hasUuid {
   return !!hasUuid_;
 }
-- (void) setHasUuid:(BOOL) _value_ {
-  hasUuid_ = !!_value_;
+- (void) setHasUuid:(BOOL) value_ {
+  hasUuid_ = !!value_;
 }
 @synthesize uuid;
 - (BOOL) hasLMttgameRoomId {
   return !!hasLMttgameRoomId_;
 }
-- (void) setHasLMttgameRoomId:(BOOL) _value_ {
-  hasLMttgameRoomId_ = !!_value_;
+- (void) setHasLMttgameRoomId:(BOOL) value_ {
+  hasLMttgameRoomId_ = !!value_;
 }
 @synthesize lMttgameRoomId;
 - (BOOL) hasLGamneRoomId {
   return !!hasLGamneRoomId_;
 }
-- (void) setHasLGamneRoomId:(BOOL) _value_ {
-  hasLGamneRoomId_ = !!_value_;
+- (void) setHasLGamneRoomId:(BOOL) value_ {
+  hasLGamneRoomId_ = !!value_;
 }
 @synthesize lGamneRoomId;
 - (BOOL) hasIFromChannel {
   return !!hasIFromChannel_;
 }
-- (void) setHasIFromChannel:(BOOL) _value_ {
-  hasIFromChannel_ = !!_value_;
+- (void) setHasIFromChannel:(BOOL) value_ {
+  hasIFromChannel_ = !!value_;
 }
 @synthesize iFromChannel;
-- (instancetype) init {
+- (id) init {
   if ((self = [super init])) {
     self.uuid = 0L;
     self.lMttgameRoomId = 0L;
@@ -12407,10 +11853,10 @@ static CSEnterMTTGameRoom* defaultCSEnterMTTGameRoomInstance = nil;
     defaultCSEnterMTTGameRoomInstance = [[CSEnterMTTGameRoom alloc] init];
   }
 }
-+ (instancetype) defaultInstance {
++ (CSEnterMTTGameRoom*) defaultInstance {
   return defaultCSEnterMTTGameRoomInstance;
 }
-- (instancetype) defaultInstance {
+- (CSEnterMTTGameRoom*) defaultInstance {
   return defaultCSEnterMTTGameRoomInstance;
 }
 - (BOOL) isInitialized {
@@ -12505,21 +11951,6 @@ static CSEnterMTTGameRoom* defaultCSEnterMTTGameRoomInstance = nil;
   }
   [self.unknownFields writeDescriptionTo:output withIndent:indent];
 }
-- (void) storeInDictionary:(NSMutableDictionary *)dictionary {
-  if (self.hasUuid) {
-    [dictionary setObject: [NSNumber numberWithLongLong:self.uuid] forKey: @"uuid"];
-  }
-  if (self.hasLMttgameRoomId) {
-    [dictionary setObject: [NSNumber numberWithLongLong:self.lMttgameRoomId] forKey: @"lMttgameRoomId"];
-  }
-  if (self.hasLGamneRoomId) {
-    [dictionary setObject: [NSNumber numberWithLongLong:self.lGamneRoomId] forKey: @"lGamneRoomId"];
-  }
-  if (self.hasIFromChannel) {
-    [dictionary setObject: [NSNumber numberWithInteger:self.iFromChannel] forKey: @"iFromChannel"];
-  }
-  [self.unknownFields storeInDictionary:dictionary];
-}
 - (BOOL) isEqual:(id)other {
   if (other == self) {
     return YES;
@@ -12559,26 +11990,26 @@ static CSEnterMTTGameRoom* defaultCSEnterMTTGameRoomInstance = nil;
 @end
 
 @interface CSEnterMTTGameRoomBuilder()
-@property (strong) CSEnterMTTGameRoom* resultCsenterMttgameRoom;
+@property (strong) CSEnterMTTGameRoom* result;
 @end
 
 @implementation CSEnterMTTGameRoomBuilder
-@synthesize resultCsenterMttgameRoom;
-- (instancetype) init {
+@synthesize result;
+- (id) init {
   if ((self = [super init])) {
-    self.resultCsenterMttgameRoom = [[CSEnterMTTGameRoom alloc] init];
+    self.result = [[CSEnterMTTGameRoom alloc] init];
   }
   return self;
 }
 - (PBGeneratedMessage*) internalGetResult {
-  return resultCsenterMttgameRoom;
+  return result;
 }
 - (CSEnterMTTGameRoomBuilder*) clear {
-  self.resultCsenterMttgameRoom = [[CSEnterMTTGameRoom alloc] init];
+  self.result = [[CSEnterMTTGameRoom alloc] init];
   return self;
 }
 - (CSEnterMTTGameRoomBuilder*) clone {
-  return [CSEnterMTTGameRoom builderWithPrototype:resultCsenterMttgameRoom];
+  return [CSEnterMTTGameRoom builderWithPrototype:result];
 }
 - (CSEnterMTTGameRoom*) defaultInstance {
   return [CSEnterMTTGameRoom defaultInstance];
@@ -12588,8 +12019,8 @@ static CSEnterMTTGameRoom* defaultCSEnterMTTGameRoomInstance = nil;
   return [self buildPartial];
 }
 - (CSEnterMTTGameRoom*) buildPartial {
-  CSEnterMTTGameRoom* returnMe = resultCsenterMttgameRoom;
-  self.resultCsenterMttgameRoom = nil;
+  CSEnterMTTGameRoom* returnMe = result;
+  self.result = nil;
   return returnMe;
 }
 - (CSEnterMTTGameRoomBuilder*) mergeFrom:(CSEnterMTTGameRoom*) other {
@@ -12649,67 +12080,67 @@ static CSEnterMTTGameRoom* defaultCSEnterMTTGameRoomInstance = nil;
   }
 }
 - (BOOL) hasUuid {
-  return resultCsenterMttgameRoom.hasUuid;
+  return result.hasUuid;
 }
 - (SInt64) uuid {
-  return resultCsenterMttgameRoom.uuid;
+  return result.uuid;
 }
 - (CSEnterMTTGameRoomBuilder*) setUuid:(SInt64) value {
-  resultCsenterMttgameRoom.hasUuid = YES;
-  resultCsenterMttgameRoom.uuid = value;
+  result.hasUuid = YES;
+  result.uuid = value;
   return self;
 }
 - (CSEnterMTTGameRoomBuilder*) clearUuid {
-  resultCsenterMttgameRoom.hasUuid = NO;
-  resultCsenterMttgameRoom.uuid = 0L;
+  result.hasUuid = NO;
+  result.uuid = 0L;
   return self;
 }
 - (BOOL) hasLMttgameRoomId {
-  return resultCsenterMttgameRoom.hasLMttgameRoomId;
+  return result.hasLMttgameRoomId;
 }
 - (SInt64) lMttgameRoomId {
-  return resultCsenterMttgameRoom.lMttgameRoomId;
+  return result.lMttgameRoomId;
 }
 - (CSEnterMTTGameRoomBuilder*) setLMttgameRoomId:(SInt64) value {
-  resultCsenterMttgameRoom.hasLMttgameRoomId = YES;
-  resultCsenterMttgameRoom.lMttgameRoomId = value;
+  result.hasLMttgameRoomId = YES;
+  result.lMttgameRoomId = value;
   return self;
 }
 - (CSEnterMTTGameRoomBuilder*) clearLMttgameRoomId {
-  resultCsenterMttgameRoom.hasLMttgameRoomId = NO;
-  resultCsenterMttgameRoom.lMttgameRoomId = 0L;
+  result.hasLMttgameRoomId = NO;
+  result.lMttgameRoomId = 0L;
   return self;
 }
 - (BOOL) hasLGamneRoomId {
-  return resultCsenterMttgameRoom.hasLGamneRoomId;
+  return result.hasLGamneRoomId;
 }
 - (SInt64) lGamneRoomId {
-  return resultCsenterMttgameRoom.lGamneRoomId;
+  return result.lGamneRoomId;
 }
 - (CSEnterMTTGameRoomBuilder*) setLGamneRoomId:(SInt64) value {
-  resultCsenterMttgameRoom.hasLGamneRoomId = YES;
-  resultCsenterMttgameRoom.lGamneRoomId = value;
+  result.hasLGamneRoomId = YES;
+  result.lGamneRoomId = value;
   return self;
 }
 - (CSEnterMTTGameRoomBuilder*) clearLGamneRoomId {
-  resultCsenterMttgameRoom.hasLGamneRoomId = NO;
-  resultCsenterMttgameRoom.lGamneRoomId = 0L;
+  result.hasLGamneRoomId = NO;
+  result.lGamneRoomId = 0L;
   return self;
 }
 - (BOOL) hasIFromChannel {
-  return resultCsenterMttgameRoom.hasIFromChannel;
+  return result.hasIFromChannel;
 }
 - (SInt32) iFromChannel {
-  return resultCsenterMttgameRoom.iFromChannel;
+  return result.iFromChannel;
 }
 - (CSEnterMTTGameRoomBuilder*) setIFromChannel:(SInt32) value {
-  resultCsenterMttgameRoom.hasIFromChannel = YES;
-  resultCsenterMttgameRoom.iFromChannel = value;
+  result.hasIFromChannel = YES;
+  result.iFromChannel = value;
   return self;
 }
 - (CSEnterMTTGameRoomBuilder*) clearIFromChannel {
-  resultCsenterMttgameRoom.hasIFromChannel = NO;
-  resultCsenterMttgameRoom.iFromChannel = 0;
+  result.hasIFromChannel = NO;
+  result.iFromChannel = 0;
   return self;
 }
 @end
@@ -12728,46 +12159,46 @@ static CSEnterMTTGameRoom* defaultCSEnterMTTGameRoomInstance = nil;
 - (BOOL) hasEErrCode {
   return !!hasEErrCode_;
 }
-- (void) setHasEErrCode:(BOOL) _value_ {
-  hasEErrCode_ = !!_value_;
+- (void) setHasEErrCode:(BOOL) value_ {
+  hasEErrCode_ = !!value_;
 }
 @synthesize eErrCode;
 - (BOOL) hasStGameRoomInfo {
   return !!hasStGameRoomInfo_;
 }
-- (void) setHasStGameRoomInfo:(BOOL) _value_ {
-  hasStGameRoomInfo_ = !!_value_;
+- (void) setHasStGameRoomInfo:(BOOL) value_ {
+  hasStGameRoomInfo_ = !!value_;
 }
 @synthesize stGameRoomInfo;
 - (BOOL) hasLMttgameRoomId {
   return !!hasLMttgameRoomId_;
 }
-- (void) setHasLMttgameRoomId:(BOOL) _value_ {
-  hasLMttgameRoomId_ = !!_value_;
+- (void) setHasLMttgameRoomId:(BOOL) value_ {
+  hasLMttgameRoomId_ = !!value_;
 }
 @synthesize lMttgameRoomId;
 - (BOOL) hasLGamneRoomId {
   return !!hasLGamneRoomId_;
 }
-- (void) setHasLGamneRoomId:(BOOL) _value_ {
-  hasLGamneRoomId_ = !!_value_;
+- (void) setHasLGamneRoomId:(BOOL) value_ {
+  hasLGamneRoomId_ = !!value_;
 }
 @synthesize lGamneRoomId;
 - (BOOL) hasStMttgameRoomBaseInfo {
   return !!hasStMttgameRoomBaseInfo_;
 }
-- (void) setHasStMttgameRoomBaseInfo:(BOOL) _value_ {
-  hasStMttgameRoomBaseInfo_ = !!_value_;
+- (void) setHasStMttgameRoomBaseInfo:(BOOL) value_ {
+  hasStMttgameRoomBaseInfo_ = !!value_;
 }
 @synthesize stMttgameRoomBaseInfo;
 - (BOOL) hasIFromChannel {
   return !!hasIFromChannel_;
 }
-- (void) setHasIFromChannel:(BOOL) _value_ {
-  hasIFromChannel_ = !!_value_;
+- (void) setHasIFromChannel:(BOOL) value_ {
+  hasIFromChannel_ = !!value_;
 }
 @synthesize iFromChannel;
-- (instancetype) init {
+- (id) init {
   if ((self = [super init])) {
     self.eErrCode = ERROR_CODE_TYPEErrorCodeTypeSuccess;
     self.stGameRoomInfo = [GameRoomInfo defaultInstance];
@@ -12784,10 +12215,10 @@ static SCEnterMTTGameRoomRsp* defaultSCEnterMTTGameRoomRspInstance = nil;
     defaultSCEnterMTTGameRoomRspInstance = [[SCEnterMTTGameRoomRsp alloc] init];
   }
 }
-+ (instancetype) defaultInstance {
++ (SCEnterMTTGameRoomRsp*) defaultInstance {
   return defaultSCEnterMTTGameRoomRspInstance;
 }
-- (instancetype) defaultInstance {
+- (SCEnterMTTGameRoomRsp*) defaultInstance {
   return defaultSCEnterMTTGameRoomRspInstance;
 }
 - (BOOL) isInitialized {
@@ -12888,7 +12319,7 @@ static SCEnterMTTGameRoomRsp* defaultSCEnterMTTGameRoomRspInstance = nil;
 }
 - (void) writeDescriptionTo:(NSMutableString*) output withIndent:(NSString*) indent {
   if (self.hasEErrCode) {
-    [output appendFormat:@"%@%@: %@\n", indent, @"eErrCode", NSStringFromERROR_CODE_TYPE(self.eErrCode)];
+    [output appendFormat:@"%@%@: %d\n", indent, @"eErrCode", self.eErrCode];
   }
   if (self.hasStGameRoomInfo) {
     [output appendFormat:@"%@%@ {\n", indent, @"stGameRoomInfo"];
@@ -12912,31 +12343,6 @@ static SCEnterMTTGameRoomRsp* defaultSCEnterMTTGameRoomRspInstance = nil;
     [output appendFormat:@"%@%@: %@\n", indent, @"iFromChannel", [NSNumber numberWithInteger:self.iFromChannel]];
   }
   [self.unknownFields writeDescriptionTo:output withIndent:indent];
-}
-- (void) storeInDictionary:(NSMutableDictionary *)dictionary {
-  if (self.hasEErrCode) {
-    [dictionary setObject: @(self.eErrCode) forKey: @"eErrCode"];
-  }
-  if (self.hasStGameRoomInfo) {
-   NSMutableDictionary *messageDictionary = [NSMutableDictionary dictionary]; 
-   [self.stGameRoomInfo storeInDictionary:messageDictionary];
-   [dictionary setObject:[NSDictionary dictionaryWithDictionary:messageDictionary] forKey:@"stGameRoomInfo"];
-  }
-  if (self.hasLMttgameRoomId) {
-    [dictionary setObject: [NSNumber numberWithLongLong:self.lMttgameRoomId] forKey: @"lMttgameRoomId"];
-  }
-  if (self.hasLGamneRoomId) {
-    [dictionary setObject: [NSNumber numberWithLongLong:self.lGamneRoomId] forKey: @"lGamneRoomId"];
-  }
-  if (self.hasStMttgameRoomBaseInfo) {
-   NSMutableDictionary *messageDictionary = [NSMutableDictionary dictionary]; 
-   [self.stMttgameRoomBaseInfo storeInDictionary:messageDictionary];
-   [dictionary setObject:[NSDictionary dictionaryWithDictionary:messageDictionary] forKey:@"stMttgameRoomBaseInfo"];
-  }
-  if (self.hasIFromChannel) {
-    [dictionary setObject: [NSNumber numberWithInteger:self.iFromChannel] forKey: @"iFromChannel"];
-  }
-  [self.unknownFields storeInDictionary:dictionary];
 }
 - (BOOL) isEqual:(id)other {
   if (other == self) {
@@ -12987,26 +12393,26 @@ static SCEnterMTTGameRoomRsp* defaultSCEnterMTTGameRoomRspInstance = nil;
 @end
 
 @interface SCEnterMTTGameRoomRspBuilder()
-@property (strong) SCEnterMTTGameRoomRsp* resultScenterMttgameRoomRsp;
+@property (strong) SCEnterMTTGameRoomRsp* result;
 @end
 
 @implementation SCEnterMTTGameRoomRspBuilder
-@synthesize resultScenterMttgameRoomRsp;
-- (instancetype) init {
+@synthesize result;
+- (id) init {
   if ((self = [super init])) {
-    self.resultScenterMttgameRoomRsp = [[SCEnterMTTGameRoomRsp alloc] init];
+    self.result = [[SCEnterMTTGameRoomRsp alloc] init];
   }
   return self;
 }
 - (PBGeneratedMessage*) internalGetResult {
-  return resultScenterMttgameRoomRsp;
+  return result;
 }
 - (SCEnterMTTGameRoomRspBuilder*) clear {
-  self.resultScenterMttgameRoomRsp = [[SCEnterMTTGameRoomRsp alloc] init];
+  self.result = [[SCEnterMTTGameRoomRsp alloc] init];
   return self;
 }
 - (SCEnterMTTGameRoomRspBuilder*) clone {
-  return [SCEnterMTTGameRoomRsp builderWithPrototype:resultScenterMttgameRoomRsp];
+  return [SCEnterMTTGameRoomRsp builderWithPrototype:result];
 }
 - (SCEnterMTTGameRoomRsp*) defaultInstance {
   return [SCEnterMTTGameRoomRsp defaultInstance];
@@ -13016,8 +12422,8 @@ static SCEnterMTTGameRoomRsp* defaultSCEnterMTTGameRoomRspInstance = nil;
   return [self buildPartial];
 }
 - (SCEnterMTTGameRoomRsp*) buildPartial {
-  SCEnterMTTGameRoomRsp* returnMe = resultScenterMttgameRoomRsp;
-  self.resultScenterMttgameRoomRsp = nil;
+  SCEnterMTTGameRoomRsp* returnMe = result;
+  self.result = nil;
   return returnMe;
 }
 - (SCEnterMTTGameRoomRspBuilder*) mergeFrom:(SCEnterMTTGameRoomRsp*) other {
@@ -13106,127 +12512,127 @@ static SCEnterMTTGameRoomRsp* defaultSCEnterMTTGameRoomRspInstance = nil;
   }
 }
 - (BOOL) hasEErrCode {
-  return resultScenterMttgameRoomRsp.hasEErrCode;
+  return result.hasEErrCode;
 }
 - (ERROR_CODE_TYPE) eErrCode {
-  return resultScenterMttgameRoomRsp.eErrCode;
+  return result.eErrCode;
 }
 - (SCEnterMTTGameRoomRspBuilder*) setEErrCode:(ERROR_CODE_TYPE) value {
-  resultScenterMttgameRoomRsp.hasEErrCode = YES;
-  resultScenterMttgameRoomRsp.eErrCode = value;
+  result.hasEErrCode = YES;
+  result.eErrCode = value;
   return self;
 }
 - (SCEnterMTTGameRoomRspBuilder*) clearEErrCode {
-  resultScenterMttgameRoomRsp.hasEErrCode = NO;
-  resultScenterMttgameRoomRsp.eErrCode = ERROR_CODE_TYPEErrorCodeTypeSuccess;
+  result.hasEErrCode = NO;
+  result.eErrCode = ERROR_CODE_TYPEErrorCodeTypeSuccess;
   return self;
 }
 - (BOOL) hasStGameRoomInfo {
-  return resultScenterMttgameRoomRsp.hasStGameRoomInfo;
+  return result.hasStGameRoomInfo;
 }
 - (GameRoomInfo*) stGameRoomInfo {
-  return resultScenterMttgameRoomRsp.stGameRoomInfo;
+  return result.stGameRoomInfo;
 }
 - (SCEnterMTTGameRoomRspBuilder*) setStGameRoomInfo:(GameRoomInfo*) value {
-  resultScenterMttgameRoomRsp.hasStGameRoomInfo = YES;
-  resultScenterMttgameRoomRsp.stGameRoomInfo = value;
+  result.hasStGameRoomInfo = YES;
+  result.stGameRoomInfo = value;
   return self;
 }
 - (SCEnterMTTGameRoomRspBuilder*) setStGameRoomInfoBuilder:(GameRoomInfoBuilder*) builderForValue {
   return [self setStGameRoomInfo:[builderForValue build]];
 }
 - (SCEnterMTTGameRoomRspBuilder*) mergeStGameRoomInfo:(GameRoomInfo*) value {
-  if (resultScenterMttgameRoomRsp.hasStGameRoomInfo &&
-      resultScenterMttgameRoomRsp.stGameRoomInfo != [GameRoomInfo defaultInstance]) {
-    resultScenterMttgameRoomRsp.stGameRoomInfo =
-      [[[GameRoomInfo builderWithPrototype:resultScenterMttgameRoomRsp.stGameRoomInfo] mergeFrom:value] buildPartial];
+  if (result.hasStGameRoomInfo &&
+      result.stGameRoomInfo != [GameRoomInfo defaultInstance]) {
+    result.stGameRoomInfo =
+      [[[GameRoomInfo builderWithPrototype:result.stGameRoomInfo] mergeFrom:value] buildPartial];
   } else {
-    resultScenterMttgameRoomRsp.stGameRoomInfo = value;
+    result.stGameRoomInfo = value;
   }
-  resultScenterMttgameRoomRsp.hasStGameRoomInfo = YES;
+  result.hasStGameRoomInfo = YES;
   return self;
 }
 - (SCEnterMTTGameRoomRspBuilder*) clearStGameRoomInfo {
-  resultScenterMttgameRoomRsp.hasStGameRoomInfo = NO;
-  resultScenterMttgameRoomRsp.stGameRoomInfo = [GameRoomInfo defaultInstance];
+  result.hasStGameRoomInfo = NO;
+  result.stGameRoomInfo = [GameRoomInfo defaultInstance];
   return self;
 }
 - (BOOL) hasLMttgameRoomId {
-  return resultScenterMttgameRoomRsp.hasLMttgameRoomId;
+  return result.hasLMttgameRoomId;
 }
 - (SInt64) lMttgameRoomId {
-  return resultScenterMttgameRoomRsp.lMttgameRoomId;
+  return result.lMttgameRoomId;
 }
 - (SCEnterMTTGameRoomRspBuilder*) setLMttgameRoomId:(SInt64) value {
-  resultScenterMttgameRoomRsp.hasLMttgameRoomId = YES;
-  resultScenterMttgameRoomRsp.lMttgameRoomId = value;
+  result.hasLMttgameRoomId = YES;
+  result.lMttgameRoomId = value;
   return self;
 }
 - (SCEnterMTTGameRoomRspBuilder*) clearLMttgameRoomId {
-  resultScenterMttgameRoomRsp.hasLMttgameRoomId = NO;
-  resultScenterMttgameRoomRsp.lMttgameRoomId = 0L;
+  result.hasLMttgameRoomId = NO;
+  result.lMttgameRoomId = 0L;
   return self;
 }
 - (BOOL) hasLGamneRoomId {
-  return resultScenterMttgameRoomRsp.hasLGamneRoomId;
+  return result.hasLGamneRoomId;
 }
 - (SInt64) lGamneRoomId {
-  return resultScenterMttgameRoomRsp.lGamneRoomId;
+  return result.lGamneRoomId;
 }
 - (SCEnterMTTGameRoomRspBuilder*) setLGamneRoomId:(SInt64) value {
-  resultScenterMttgameRoomRsp.hasLGamneRoomId = YES;
-  resultScenterMttgameRoomRsp.lGamneRoomId = value;
+  result.hasLGamneRoomId = YES;
+  result.lGamneRoomId = value;
   return self;
 }
 - (SCEnterMTTGameRoomRspBuilder*) clearLGamneRoomId {
-  resultScenterMttgameRoomRsp.hasLGamneRoomId = NO;
-  resultScenterMttgameRoomRsp.lGamneRoomId = 0L;
+  result.hasLGamneRoomId = NO;
+  result.lGamneRoomId = 0L;
   return self;
 }
 - (BOOL) hasStMttgameRoomBaseInfo {
-  return resultScenterMttgameRoomRsp.hasStMttgameRoomBaseInfo;
+  return result.hasStMttgameRoomBaseInfo;
 }
 - (MTTGameRoomBaseInfo*) stMttgameRoomBaseInfo {
-  return resultScenterMttgameRoomRsp.stMttgameRoomBaseInfo;
+  return result.stMttgameRoomBaseInfo;
 }
 - (SCEnterMTTGameRoomRspBuilder*) setStMttgameRoomBaseInfo:(MTTGameRoomBaseInfo*) value {
-  resultScenterMttgameRoomRsp.hasStMttgameRoomBaseInfo = YES;
-  resultScenterMttgameRoomRsp.stMttgameRoomBaseInfo = value;
+  result.hasStMttgameRoomBaseInfo = YES;
+  result.stMttgameRoomBaseInfo = value;
   return self;
 }
 - (SCEnterMTTGameRoomRspBuilder*) setStMttgameRoomBaseInfoBuilder:(MTTGameRoomBaseInfoBuilder*) builderForValue {
   return [self setStMttgameRoomBaseInfo:[builderForValue build]];
 }
 - (SCEnterMTTGameRoomRspBuilder*) mergeStMttgameRoomBaseInfo:(MTTGameRoomBaseInfo*) value {
-  if (resultScenterMttgameRoomRsp.hasStMttgameRoomBaseInfo &&
-      resultScenterMttgameRoomRsp.stMttgameRoomBaseInfo != [MTTGameRoomBaseInfo defaultInstance]) {
-    resultScenterMttgameRoomRsp.stMttgameRoomBaseInfo =
-      [[[MTTGameRoomBaseInfo builderWithPrototype:resultScenterMttgameRoomRsp.stMttgameRoomBaseInfo] mergeFrom:value] buildPartial];
+  if (result.hasStMttgameRoomBaseInfo &&
+      result.stMttgameRoomBaseInfo != [MTTGameRoomBaseInfo defaultInstance]) {
+    result.stMttgameRoomBaseInfo =
+      [[[MTTGameRoomBaseInfo builderWithPrototype:result.stMttgameRoomBaseInfo] mergeFrom:value] buildPartial];
   } else {
-    resultScenterMttgameRoomRsp.stMttgameRoomBaseInfo = value;
+    result.stMttgameRoomBaseInfo = value;
   }
-  resultScenterMttgameRoomRsp.hasStMttgameRoomBaseInfo = YES;
+  result.hasStMttgameRoomBaseInfo = YES;
   return self;
 }
 - (SCEnterMTTGameRoomRspBuilder*) clearStMttgameRoomBaseInfo {
-  resultScenterMttgameRoomRsp.hasStMttgameRoomBaseInfo = NO;
-  resultScenterMttgameRoomRsp.stMttgameRoomBaseInfo = [MTTGameRoomBaseInfo defaultInstance];
+  result.hasStMttgameRoomBaseInfo = NO;
+  result.stMttgameRoomBaseInfo = [MTTGameRoomBaseInfo defaultInstance];
   return self;
 }
 - (BOOL) hasIFromChannel {
-  return resultScenterMttgameRoomRsp.hasIFromChannel;
+  return result.hasIFromChannel;
 }
 - (SInt32) iFromChannel {
-  return resultScenterMttgameRoomRsp.iFromChannel;
+  return result.iFromChannel;
 }
 - (SCEnterMTTGameRoomRspBuilder*) setIFromChannel:(SInt32) value {
-  resultScenterMttgameRoomRsp.hasIFromChannel = YES;
-  resultScenterMttgameRoomRsp.iFromChannel = value;
+  result.hasIFromChannel = YES;
+  result.iFromChannel = value;
   return self;
 }
 - (SCEnterMTTGameRoomRspBuilder*) clearIFromChannel {
-  resultScenterMttgameRoomRsp.hasIFromChannel = NO;
-  resultScenterMttgameRoomRsp.iFromChannel = 0;
+  result.hasIFromChannel = NO;
+  result.iFromChannel = 0;
   return self;
 }
 @end
@@ -13243,32 +12649,32 @@ static SCEnterMTTGameRoomRsp* defaultSCEnterMTTGameRoomRspInstance = nil;
 - (BOOL) hasUuid {
   return !!hasUuid_;
 }
-- (void) setHasUuid:(BOOL) _value_ {
-  hasUuid_ = !!_value_;
+- (void) setHasUuid:(BOOL) value_ {
+  hasUuid_ = !!value_;
 }
 @synthesize uuid;
 - (BOOL) hasLMttgameRoomId {
   return !!hasLMttgameRoomId_;
 }
-- (void) setHasLMttgameRoomId:(BOOL) _value_ {
-  hasLMttgameRoomId_ = !!_value_;
+- (void) setHasLMttgameRoomId:(BOOL) value_ {
+  hasLMttgameRoomId_ = !!value_;
 }
 @synthesize lMttgameRoomId;
 - (BOOL) hasITableIndex {
   return !!hasITableIndex_;
 }
-- (void) setHasITableIndex:(BOOL) _value_ {
-  hasITableIndex_ = !!_value_;
+- (void) setHasITableIndex:(BOOL) value_ {
+  hasITableIndex_ = !!value_;
 }
 @synthesize iTableIndex;
 - (BOOL) hasLGamneRoomId {
   return !!hasLGamneRoomId_;
 }
-- (void) setHasLGamneRoomId:(BOOL) _value_ {
-  hasLGamneRoomId_ = !!_value_;
+- (void) setHasLGamneRoomId:(BOOL) value_ {
+  hasLGamneRoomId_ = !!value_;
 }
 @synthesize lGamneRoomId;
-- (instancetype) init {
+- (id) init {
   if ((self = [super init])) {
     self.uuid = 0L;
     self.lMttgameRoomId = 0L;
@@ -13283,10 +12689,10 @@ static CSWatchMTTGameRoomByRoomID* defaultCSWatchMTTGameRoomByRoomIDInstance = n
     defaultCSWatchMTTGameRoomByRoomIDInstance = [[CSWatchMTTGameRoomByRoomID alloc] init];
   }
 }
-+ (instancetype) defaultInstance {
++ (CSWatchMTTGameRoomByRoomID*) defaultInstance {
   return defaultCSWatchMTTGameRoomByRoomIDInstance;
 }
-- (instancetype) defaultInstance {
+- (CSWatchMTTGameRoomByRoomID*) defaultInstance {
   return defaultCSWatchMTTGameRoomByRoomIDInstance;
 }
 - (BOOL) isInitialized {
@@ -13384,21 +12790,6 @@ static CSWatchMTTGameRoomByRoomID* defaultCSWatchMTTGameRoomByRoomIDInstance = n
   }
   [self.unknownFields writeDescriptionTo:output withIndent:indent];
 }
-- (void) storeInDictionary:(NSMutableDictionary *)dictionary {
-  if (self.hasUuid) {
-    [dictionary setObject: [NSNumber numberWithLongLong:self.uuid] forKey: @"uuid"];
-  }
-  if (self.hasLMttgameRoomId) {
-    [dictionary setObject: [NSNumber numberWithLongLong:self.lMttgameRoomId] forKey: @"lMttgameRoomId"];
-  }
-  if (self.hasITableIndex) {
-    [dictionary setObject: [NSNumber numberWithInteger:self.iTableIndex] forKey: @"iTableIndex"];
-  }
-  if (self.hasLGamneRoomId) {
-    [dictionary setObject: [NSNumber numberWithLongLong:self.lGamneRoomId] forKey: @"lGamneRoomId"];
-  }
-  [self.unknownFields storeInDictionary:dictionary];
-}
 - (BOOL) isEqual:(id)other {
   if (other == self) {
     return YES;
@@ -13438,26 +12829,26 @@ static CSWatchMTTGameRoomByRoomID* defaultCSWatchMTTGameRoomByRoomIDInstance = n
 @end
 
 @interface CSWatchMTTGameRoomByRoomIDBuilder()
-@property (strong) CSWatchMTTGameRoomByRoomID* resultCswatchMttgameRoomByRoomId;
+@property (strong) CSWatchMTTGameRoomByRoomID* result;
 @end
 
 @implementation CSWatchMTTGameRoomByRoomIDBuilder
-@synthesize resultCswatchMttgameRoomByRoomId;
-- (instancetype) init {
+@synthesize result;
+- (id) init {
   if ((self = [super init])) {
-    self.resultCswatchMttgameRoomByRoomId = [[CSWatchMTTGameRoomByRoomID alloc] init];
+    self.result = [[CSWatchMTTGameRoomByRoomID alloc] init];
   }
   return self;
 }
 - (PBGeneratedMessage*) internalGetResult {
-  return resultCswatchMttgameRoomByRoomId;
+  return result;
 }
 - (CSWatchMTTGameRoomByRoomIDBuilder*) clear {
-  self.resultCswatchMttgameRoomByRoomId = [[CSWatchMTTGameRoomByRoomID alloc] init];
+  self.result = [[CSWatchMTTGameRoomByRoomID alloc] init];
   return self;
 }
 - (CSWatchMTTGameRoomByRoomIDBuilder*) clone {
-  return [CSWatchMTTGameRoomByRoomID builderWithPrototype:resultCswatchMttgameRoomByRoomId];
+  return [CSWatchMTTGameRoomByRoomID builderWithPrototype:result];
 }
 - (CSWatchMTTGameRoomByRoomID*) defaultInstance {
   return [CSWatchMTTGameRoomByRoomID defaultInstance];
@@ -13467,8 +12858,8 @@ static CSWatchMTTGameRoomByRoomID* defaultCSWatchMTTGameRoomByRoomIDInstance = n
   return [self buildPartial];
 }
 - (CSWatchMTTGameRoomByRoomID*) buildPartial {
-  CSWatchMTTGameRoomByRoomID* returnMe = resultCswatchMttgameRoomByRoomId;
-  self.resultCswatchMttgameRoomByRoomId = nil;
+  CSWatchMTTGameRoomByRoomID* returnMe = result;
+  self.result = nil;
   return returnMe;
 }
 - (CSWatchMTTGameRoomByRoomIDBuilder*) mergeFrom:(CSWatchMTTGameRoomByRoomID*) other {
@@ -13528,67 +12919,67 @@ static CSWatchMTTGameRoomByRoomID* defaultCSWatchMTTGameRoomByRoomIDInstance = n
   }
 }
 - (BOOL) hasUuid {
-  return resultCswatchMttgameRoomByRoomId.hasUuid;
+  return result.hasUuid;
 }
 - (SInt64) uuid {
-  return resultCswatchMttgameRoomByRoomId.uuid;
+  return result.uuid;
 }
 - (CSWatchMTTGameRoomByRoomIDBuilder*) setUuid:(SInt64) value {
-  resultCswatchMttgameRoomByRoomId.hasUuid = YES;
-  resultCswatchMttgameRoomByRoomId.uuid = value;
+  result.hasUuid = YES;
+  result.uuid = value;
   return self;
 }
 - (CSWatchMTTGameRoomByRoomIDBuilder*) clearUuid {
-  resultCswatchMttgameRoomByRoomId.hasUuid = NO;
-  resultCswatchMttgameRoomByRoomId.uuid = 0L;
+  result.hasUuid = NO;
+  result.uuid = 0L;
   return self;
 }
 - (BOOL) hasLMttgameRoomId {
-  return resultCswatchMttgameRoomByRoomId.hasLMttgameRoomId;
+  return result.hasLMttgameRoomId;
 }
 - (SInt64) lMttgameRoomId {
-  return resultCswatchMttgameRoomByRoomId.lMttgameRoomId;
+  return result.lMttgameRoomId;
 }
 - (CSWatchMTTGameRoomByRoomIDBuilder*) setLMttgameRoomId:(SInt64) value {
-  resultCswatchMttgameRoomByRoomId.hasLMttgameRoomId = YES;
-  resultCswatchMttgameRoomByRoomId.lMttgameRoomId = value;
+  result.hasLMttgameRoomId = YES;
+  result.lMttgameRoomId = value;
   return self;
 }
 - (CSWatchMTTGameRoomByRoomIDBuilder*) clearLMttgameRoomId {
-  resultCswatchMttgameRoomByRoomId.hasLMttgameRoomId = NO;
-  resultCswatchMttgameRoomByRoomId.lMttgameRoomId = 0L;
+  result.hasLMttgameRoomId = NO;
+  result.lMttgameRoomId = 0L;
   return self;
 }
 - (BOOL) hasITableIndex {
-  return resultCswatchMttgameRoomByRoomId.hasITableIndex;
+  return result.hasITableIndex;
 }
 - (SInt32) iTableIndex {
-  return resultCswatchMttgameRoomByRoomId.iTableIndex;
+  return result.iTableIndex;
 }
 - (CSWatchMTTGameRoomByRoomIDBuilder*) setITableIndex:(SInt32) value {
-  resultCswatchMttgameRoomByRoomId.hasITableIndex = YES;
-  resultCswatchMttgameRoomByRoomId.iTableIndex = value;
+  result.hasITableIndex = YES;
+  result.iTableIndex = value;
   return self;
 }
 - (CSWatchMTTGameRoomByRoomIDBuilder*) clearITableIndex {
-  resultCswatchMttgameRoomByRoomId.hasITableIndex = NO;
-  resultCswatchMttgameRoomByRoomId.iTableIndex = 0;
+  result.hasITableIndex = NO;
+  result.iTableIndex = 0;
   return self;
 }
 - (BOOL) hasLGamneRoomId {
-  return resultCswatchMttgameRoomByRoomId.hasLGamneRoomId;
+  return result.hasLGamneRoomId;
 }
 - (SInt64) lGamneRoomId {
-  return resultCswatchMttgameRoomByRoomId.lGamneRoomId;
+  return result.lGamneRoomId;
 }
 - (CSWatchMTTGameRoomByRoomIDBuilder*) setLGamneRoomId:(SInt64) value {
-  resultCswatchMttgameRoomByRoomId.hasLGamneRoomId = YES;
-  resultCswatchMttgameRoomByRoomId.lGamneRoomId = value;
+  result.hasLGamneRoomId = YES;
+  result.lGamneRoomId = value;
   return self;
 }
 - (CSWatchMTTGameRoomByRoomIDBuilder*) clearLGamneRoomId {
-  resultCswatchMttgameRoomByRoomId.hasLGamneRoomId = NO;
-  resultCswatchMttgameRoomByRoomId.lGamneRoomId = 0L;
+  result.hasLGamneRoomId = NO;
+  result.lGamneRoomId = 0L;
   return self;
 }
 @end
@@ -13606,39 +12997,39 @@ static CSWatchMTTGameRoomByRoomID* defaultCSWatchMTTGameRoomByRoomIDInstance = n
 - (BOOL) hasEErrCode {
   return !!hasEErrCode_;
 }
-- (void) setHasEErrCode:(BOOL) _value_ {
-  hasEErrCode_ = !!_value_;
+- (void) setHasEErrCode:(BOOL) value_ {
+  hasEErrCode_ = !!value_;
 }
 @synthesize eErrCode;
 - (BOOL) hasStGameRoomInfo {
   return !!hasStGameRoomInfo_;
 }
-- (void) setHasStGameRoomInfo:(BOOL) _value_ {
-  hasStGameRoomInfo_ = !!_value_;
+- (void) setHasStGameRoomInfo:(BOOL) value_ {
+  hasStGameRoomInfo_ = !!value_;
 }
 @synthesize stGameRoomInfo;
 - (BOOL) hasLMttgameRoomId {
   return !!hasLMttgameRoomId_;
 }
-- (void) setHasLMttgameRoomId:(BOOL) _value_ {
-  hasLMttgameRoomId_ = !!_value_;
+- (void) setHasLMttgameRoomId:(BOOL) value_ {
+  hasLMttgameRoomId_ = !!value_;
 }
 @synthesize lMttgameRoomId;
 - (BOOL) hasLGamneRoomId {
   return !!hasLGamneRoomId_;
 }
-- (void) setHasLGamneRoomId:(BOOL) _value_ {
-  hasLGamneRoomId_ = !!_value_;
+- (void) setHasLGamneRoomId:(BOOL) value_ {
+  hasLGamneRoomId_ = !!value_;
 }
 @synthesize lGamneRoomId;
 - (BOOL) hasStMttgameRoomBaseInfo {
   return !!hasStMttgameRoomBaseInfo_;
 }
-- (void) setHasStMttgameRoomBaseInfo:(BOOL) _value_ {
-  hasStMttgameRoomBaseInfo_ = !!_value_;
+- (void) setHasStMttgameRoomBaseInfo:(BOOL) value_ {
+  hasStMttgameRoomBaseInfo_ = !!value_;
 }
 @synthesize stMttgameRoomBaseInfo;
-- (instancetype) init {
+- (id) init {
   if ((self = [super init])) {
     self.eErrCode = ERROR_CODE_TYPEErrorCodeTypeSuccess;
     self.stGameRoomInfo = [GameRoomInfo defaultInstance];
@@ -13654,10 +13045,10 @@ static SCWatchMTTGameRoomByRoomIDRsp* defaultSCWatchMTTGameRoomByRoomIDRspInstan
     defaultSCWatchMTTGameRoomByRoomIDRspInstance = [[SCWatchMTTGameRoomByRoomIDRsp alloc] init];
   }
 }
-+ (instancetype) defaultInstance {
++ (SCWatchMTTGameRoomByRoomIDRsp*) defaultInstance {
   return defaultSCWatchMTTGameRoomByRoomIDRspInstance;
 }
-- (instancetype) defaultInstance {
+- (SCWatchMTTGameRoomByRoomIDRsp*) defaultInstance {
   return defaultSCWatchMTTGameRoomByRoomIDRspInstance;
 }
 - (BOOL) isInitialized {
@@ -13752,7 +13143,7 @@ static SCWatchMTTGameRoomByRoomIDRsp* defaultSCWatchMTTGameRoomByRoomIDRspInstan
 }
 - (void) writeDescriptionTo:(NSMutableString*) output withIndent:(NSString*) indent {
   if (self.hasEErrCode) {
-    [output appendFormat:@"%@%@: %@\n", indent, @"eErrCode", NSStringFromERROR_CODE_TYPE(self.eErrCode)];
+    [output appendFormat:@"%@%@: %d\n", indent, @"eErrCode", self.eErrCode];
   }
   if (self.hasStGameRoomInfo) {
     [output appendFormat:@"%@%@ {\n", indent, @"stGameRoomInfo"];
@@ -13773,28 +13164,6 @@ static SCWatchMTTGameRoomByRoomIDRsp* defaultSCWatchMTTGameRoomByRoomIDRspInstan
     [output appendFormat:@"%@}\n", indent];
   }
   [self.unknownFields writeDescriptionTo:output withIndent:indent];
-}
-- (void) storeInDictionary:(NSMutableDictionary *)dictionary {
-  if (self.hasEErrCode) {
-    [dictionary setObject: @(self.eErrCode) forKey: @"eErrCode"];
-  }
-  if (self.hasStGameRoomInfo) {
-   NSMutableDictionary *messageDictionary = [NSMutableDictionary dictionary]; 
-   [self.stGameRoomInfo storeInDictionary:messageDictionary];
-   [dictionary setObject:[NSDictionary dictionaryWithDictionary:messageDictionary] forKey:@"stGameRoomInfo"];
-  }
-  if (self.hasLMttgameRoomId) {
-    [dictionary setObject: [NSNumber numberWithLongLong:self.lMttgameRoomId] forKey: @"lMttgameRoomId"];
-  }
-  if (self.hasLGamneRoomId) {
-    [dictionary setObject: [NSNumber numberWithLongLong:self.lGamneRoomId] forKey: @"lGamneRoomId"];
-  }
-  if (self.hasStMttgameRoomBaseInfo) {
-   NSMutableDictionary *messageDictionary = [NSMutableDictionary dictionary]; 
-   [self.stMttgameRoomBaseInfo storeInDictionary:messageDictionary];
-   [dictionary setObject:[NSDictionary dictionaryWithDictionary:messageDictionary] forKey:@"stMttgameRoomBaseInfo"];
-  }
-  [self.unknownFields storeInDictionary:dictionary];
 }
 - (BOOL) isEqual:(id)other {
   if (other == self) {
@@ -13840,26 +13209,26 @@ static SCWatchMTTGameRoomByRoomIDRsp* defaultSCWatchMTTGameRoomByRoomIDRspInstan
 @end
 
 @interface SCWatchMTTGameRoomByRoomIDRspBuilder()
-@property (strong) SCWatchMTTGameRoomByRoomIDRsp* resultScwatchMttgameRoomByRoomIdrsp;
+@property (strong) SCWatchMTTGameRoomByRoomIDRsp* result;
 @end
 
 @implementation SCWatchMTTGameRoomByRoomIDRspBuilder
-@synthesize resultScwatchMttgameRoomByRoomIdrsp;
-- (instancetype) init {
+@synthesize result;
+- (id) init {
   if ((self = [super init])) {
-    self.resultScwatchMttgameRoomByRoomIdrsp = [[SCWatchMTTGameRoomByRoomIDRsp alloc] init];
+    self.result = [[SCWatchMTTGameRoomByRoomIDRsp alloc] init];
   }
   return self;
 }
 - (PBGeneratedMessage*) internalGetResult {
-  return resultScwatchMttgameRoomByRoomIdrsp;
+  return result;
 }
 - (SCWatchMTTGameRoomByRoomIDRspBuilder*) clear {
-  self.resultScwatchMttgameRoomByRoomIdrsp = [[SCWatchMTTGameRoomByRoomIDRsp alloc] init];
+  self.result = [[SCWatchMTTGameRoomByRoomIDRsp alloc] init];
   return self;
 }
 - (SCWatchMTTGameRoomByRoomIDRspBuilder*) clone {
-  return [SCWatchMTTGameRoomByRoomIDRsp builderWithPrototype:resultScwatchMttgameRoomByRoomIdrsp];
+  return [SCWatchMTTGameRoomByRoomIDRsp builderWithPrototype:result];
 }
 - (SCWatchMTTGameRoomByRoomIDRsp*) defaultInstance {
   return [SCWatchMTTGameRoomByRoomIDRsp defaultInstance];
@@ -13869,8 +13238,8 @@ static SCWatchMTTGameRoomByRoomIDRsp* defaultSCWatchMTTGameRoomByRoomIDRspInstan
   return [self buildPartial];
 }
 - (SCWatchMTTGameRoomByRoomIDRsp*) buildPartial {
-  SCWatchMTTGameRoomByRoomIDRsp* returnMe = resultScwatchMttgameRoomByRoomIdrsp;
-  self.resultScwatchMttgameRoomByRoomIdrsp = nil;
+  SCWatchMTTGameRoomByRoomIDRsp* returnMe = result;
+  self.result = nil;
   return returnMe;
 }
 - (SCWatchMTTGameRoomByRoomIDRspBuilder*) mergeFrom:(SCWatchMTTGameRoomByRoomIDRsp*) other {
@@ -13952,111 +13321,111 @@ static SCWatchMTTGameRoomByRoomIDRsp* defaultSCWatchMTTGameRoomByRoomIDRspInstan
   }
 }
 - (BOOL) hasEErrCode {
-  return resultScwatchMttgameRoomByRoomIdrsp.hasEErrCode;
+  return result.hasEErrCode;
 }
 - (ERROR_CODE_TYPE) eErrCode {
-  return resultScwatchMttgameRoomByRoomIdrsp.eErrCode;
+  return result.eErrCode;
 }
 - (SCWatchMTTGameRoomByRoomIDRspBuilder*) setEErrCode:(ERROR_CODE_TYPE) value {
-  resultScwatchMttgameRoomByRoomIdrsp.hasEErrCode = YES;
-  resultScwatchMttgameRoomByRoomIdrsp.eErrCode = value;
+  result.hasEErrCode = YES;
+  result.eErrCode = value;
   return self;
 }
 - (SCWatchMTTGameRoomByRoomIDRspBuilder*) clearEErrCode {
-  resultScwatchMttgameRoomByRoomIdrsp.hasEErrCode = NO;
-  resultScwatchMttgameRoomByRoomIdrsp.eErrCode = ERROR_CODE_TYPEErrorCodeTypeSuccess;
+  result.hasEErrCode = NO;
+  result.eErrCode = ERROR_CODE_TYPEErrorCodeTypeSuccess;
   return self;
 }
 - (BOOL) hasStGameRoomInfo {
-  return resultScwatchMttgameRoomByRoomIdrsp.hasStGameRoomInfo;
+  return result.hasStGameRoomInfo;
 }
 - (GameRoomInfo*) stGameRoomInfo {
-  return resultScwatchMttgameRoomByRoomIdrsp.stGameRoomInfo;
+  return result.stGameRoomInfo;
 }
 - (SCWatchMTTGameRoomByRoomIDRspBuilder*) setStGameRoomInfo:(GameRoomInfo*) value {
-  resultScwatchMttgameRoomByRoomIdrsp.hasStGameRoomInfo = YES;
-  resultScwatchMttgameRoomByRoomIdrsp.stGameRoomInfo = value;
+  result.hasStGameRoomInfo = YES;
+  result.stGameRoomInfo = value;
   return self;
 }
 - (SCWatchMTTGameRoomByRoomIDRspBuilder*) setStGameRoomInfoBuilder:(GameRoomInfoBuilder*) builderForValue {
   return [self setStGameRoomInfo:[builderForValue build]];
 }
 - (SCWatchMTTGameRoomByRoomIDRspBuilder*) mergeStGameRoomInfo:(GameRoomInfo*) value {
-  if (resultScwatchMttgameRoomByRoomIdrsp.hasStGameRoomInfo &&
-      resultScwatchMttgameRoomByRoomIdrsp.stGameRoomInfo != [GameRoomInfo defaultInstance]) {
-    resultScwatchMttgameRoomByRoomIdrsp.stGameRoomInfo =
-      [[[GameRoomInfo builderWithPrototype:resultScwatchMttgameRoomByRoomIdrsp.stGameRoomInfo] mergeFrom:value] buildPartial];
+  if (result.hasStGameRoomInfo &&
+      result.stGameRoomInfo != [GameRoomInfo defaultInstance]) {
+    result.stGameRoomInfo =
+      [[[GameRoomInfo builderWithPrototype:result.stGameRoomInfo] mergeFrom:value] buildPartial];
   } else {
-    resultScwatchMttgameRoomByRoomIdrsp.stGameRoomInfo = value;
+    result.stGameRoomInfo = value;
   }
-  resultScwatchMttgameRoomByRoomIdrsp.hasStGameRoomInfo = YES;
+  result.hasStGameRoomInfo = YES;
   return self;
 }
 - (SCWatchMTTGameRoomByRoomIDRspBuilder*) clearStGameRoomInfo {
-  resultScwatchMttgameRoomByRoomIdrsp.hasStGameRoomInfo = NO;
-  resultScwatchMttgameRoomByRoomIdrsp.stGameRoomInfo = [GameRoomInfo defaultInstance];
+  result.hasStGameRoomInfo = NO;
+  result.stGameRoomInfo = [GameRoomInfo defaultInstance];
   return self;
 }
 - (BOOL) hasLMttgameRoomId {
-  return resultScwatchMttgameRoomByRoomIdrsp.hasLMttgameRoomId;
+  return result.hasLMttgameRoomId;
 }
 - (SInt64) lMttgameRoomId {
-  return resultScwatchMttgameRoomByRoomIdrsp.lMttgameRoomId;
+  return result.lMttgameRoomId;
 }
 - (SCWatchMTTGameRoomByRoomIDRspBuilder*) setLMttgameRoomId:(SInt64) value {
-  resultScwatchMttgameRoomByRoomIdrsp.hasLMttgameRoomId = YES;
-  resultScwatchMttgameRoomByRoomIdrsp.lMttgameRoomId = value;
+  result.hasLMttgameRoomId = YES;
+  result.lMttgameRoomId = value;
   return self;
 }
 - (SCWatchMTTGameRoomByRoomIDRspBuilder*) clearLMttgameRoomId {
-  resultScwatchMttgameRoomByRoomIdrsp.hasLMttgameRoomId = NO;
-  resultScwatchMttgameRoomByRoomIdrsp.lMttgameRoomId = 0L;
+  result.hasLMttgameRoomId = NO;
+  result.lMttgameRoomId = 0L;
   return self;
 }
 - (BOOL) hasLGamneRoomId {
-  return resultScwatchMttgameRoomByRoomIdrsp.hasLGamneRoomId;
+  return result.hasLGamneRoomId;
 }
 - (SInt64) lGamneRoomId {
-  return resultScwatchMttgameRoomByRoomIdrsp.lGamneRoomId;
+  return result.lGamneRoomId;
 }
 - (SCWatchMTTGameRoomByRoomIDRspBuilder*) setLGamneRoomId:(SInt64) value {
-  resultScwatchMttgameRoomByRoomIdrsp.hasLGamneRoomId = YES;
-  resultScwatchMttgameRoomByRoomIdrsp.lGamneRoomId = value;
+  result.hasLGamneRoomId = YES;
+  result.lGamneRoomId = value;
   return self;
 }
 - (SCWatchMTTGameRoomByRoomIDRspBuilder*) clearLGamneRoomId {
-  resultScwatchMttgameRoomByRoomIdrsp.hasLGamneRoomId = NO;
-  resultScwatchMttgameRoomByRoomIdrsp.lGamneRoomId = 0L;
+  result.hasLGamneRoomId = NO;
+  result.lGamneRoomId = 0L;
   return self;
 }
 - (BOOL) hasStMttgameRoomBaseInfo {
-  return resultScwatchMttgameRoomByRoomIdrsp.hasStMttgameRoomBaseInfo;
+  return result.hasStMttgameRoomBaseInfo;
 }
 - (MTTGameRoomBaseInfo*) stMttgameRoomBaseInfo {
-  return resultScwatchMttgameRoomByRoomIdrsp.stMttgameRoomBaseInfo;
+  return result.stMttgameRoomBaseInfo;
 }
 - (SCWatchMTTGameRoomByRoomIDRspBuilder*) setStMttgameRoomBaseInfo:(MTTGameRoomBaseInfo*) value {
-  resultScwatchMttgameRoomByRoomIdrsp.hasStMttgameRoomBaseInfo = YES;
-  resultScwatchMttgameRoomByRoomIdrsp.stMttgameRoomBaseInfo = value;
+  result.hasStMttgameRoomBaseInfo = YES;
+  result.stMttgameRoomBaseInfo = value;
   return self;
 }
 - (SCWatchMTTGameRoomByRoomIDRspBuilder*) setStMttgameRoomBaseInfoBuilder:(MTTGameRoomBaseInfoBuilder*) builderForValue {
   return [self setStMttgameRoomBaseInfo:[builderForValue build]];
 }
 - (SCWatchMTTGameRoomByRoomIDRspBuilder*) mergeStMttgameRoomBaseInfo:(MTTGameRoomBaseInfo*) value {
-  if (resultScwatchMttgameRoomByRoomIdrsp.hasStMttgameRoomBaseInfo &&
-      resultScwatchMttgameRoomByRoomIdrsp.stMttgameRoomBaseInfo != [MTTGameRoomBaseInfo defaultInstance]) {
-    resultScwatchMttgameRoomByRoomIdrsp.stMttgameRoomBaseInfo =
-      [[[MTTGameRoomBaseInfo builderWithPrototype:resultScwatchMttgameRoomByRoomIdrsp.stMttgameRoomBaseInfo] mergeFrom:value] buildPartial];
+  if (result.hasStMttgameRoomBaseInfo &&
+      result.stMttgameRoomBaseInfo != [MTTGameRoomBaseInfo defaultInstance]) {
+    result.stMttgameRoomBaseInfo =
+      [[[MTTGameRoomBaseInfo builderWithPrototype:result.stMttgameRoomBaseInfo] mergeFrom:value] buildPartial];
   } else {
-    resultScwatchMttgameRoomByRoomIdrsp.stMttgameRoomBaseInfo = value;
+    result.stMttgameRoomBaseInfo = value;
   }
-  resultScwatchMttgameRoomByRoomIdrsp.hasStMttgameRoomBaseInfo = YES;
+  result.hasStMttgameRoomBaseInfo = YES;
   return self;
 }
 - (SCWatchMTTGameRoomByRoomIDRspBuilder*) clearStMttgameRoomBaseInfo {
-  resultScwatchMttgameRoomByRoomIdrsp.hasStMttgameRoomBaseInfo = NO;
-  resultScwatchMttgameRoomByRoomIdrsp.stMttgameRoomBaseInfo = [MTTGameRoomBaseInfo defaultInstance];
+  result.hasStMttgameRoomBaseInfo = NO;
+  result.stMttgameRoomBaseInfo = [MTTGameRoomBaseInfo defaultInstance];
   return self;
 }
 @end
@@ -14073,32 +13442,32 @@ static SCWatchMTTGameRoomByRoomIDRsp* defaultSCWatchMTTGameRoomByRoomIDRspInstan
 - (BOOL) hasUuid {
   return !!hasUuid_;
 }
-- (void) setHasUuid:(BOOL) _value_ {
-  hasUuid_ = !!_value_;
+- (void) setHasUuid:(BOOL) value_ {
+  hasUuid_ = !!value_;
 }
 @synthesize uuid;
 - (BOOL) hasLMttgameRoomId {
   return !!hasLMttgameRoomId_;
 }
-- (void) setHasLMttgameRoomId:(BOOL) _value_ {
-  hasLMttgameRoomId_ = !!_value_;
+- (void) setHasLMttgameRoomId:(BOOL) value_ {
+  hasLMttgameRoomId_ = !!value_;
 }
 @synthesize lMttgameRoomId;
 - (BOOL) hasLWatchUuid {
   return !!hasLWatchUuid_;
 }
-- (void) setHasLWatchUuid:(BOOL) _value_ {
-  hasLWatchUuid_ = !!_value_;
+- (void) setHasLWatchUuid:(BOOL) value_ {
+  hasLWatchUuid_ = !!value_;
 }
 @synthesize lWatchUuid;
 - (BOOL) hasLGamneRoomId {
   return !!hasLGamneRoomId_;
 }
-- (void) setHasLGamneRoomId:(BOOL) _value_ {
-  hasLGamneRoomId_ = !!_value_;
+- (void) setHasLGamneRoomId:(BOOL) value_ {
+  hasLGamneRoomId_ = !!value_;
 }
 @synthesize lGamneRoomId;
-- (instancetype) init {
+- (id) init {
   if ((self = [super init])) {
     self.uuid = 0L;
     self.lMttgameRoomId = 0L;
@@ -14113,10 +13482,10 @@ static CSWatchMTTGameRoomByUuid* defaultCSWatchMTTGameRoomByUuidInstance = nil;
     defaultCSWatchMTTGameRoomByUuidInstance = [[CSWatchMTTGameRoomByUuid alloc] init];
   }
 }
-+ (instancetype) defaultInstance {
++ (CSWatchMTTGameRoomByUuid*) defaultInstance {
   return defaultCSWatchMTTGameRoomByUuidInstance;
 }
-- (instancetype) defaultInstance {
+- (CSWatchMTTGameRoomByUuid*) defaultInstance {
   return defaultCSWatchMTTGameRoomByUuidInstance;
 }
 - (BOOL) isInitialized {
@@ -14214,21 +13583,6 @@ static CSWatchMTTGameRoomByUuid* defaultCSWatchMTTGameRoomByUuidInstance = nil;
   }
   [self.unknownFields writeDescriptionTo:output withIndent:indent];
 }
-- (void) storeInDictionary:(NSMutableDictionary *)dictionary {
-  if (self.hasUuid) {
-    [dictionary setObject: [NSNumber numberWithLongLong:self.uuid] forKey: @"uuid"];
-  }
-  if (self.hasLMttgameRoomId) {
-    [dictionary setObject: [NSNumber numberWithLongLong:self.lMttgameRoomId] forKey: @"lMttgameRoomId"];
-  }
-  if (self.hasLWatchUuid) {
-    [dictionary setObject: [NSNumber numberWithLongLong:self.lWatchUuid] forKey: @"lWatchUuid"];
-  }
-  if (self.hasLGamneRoomId) {
-    [dictionary setObject: [NSNumber numberWithLongLong:self.lGamneRoomId] forKey: @"lGamneRoomId"];
-  }
-  [self.unknownFields storeInDictionary:dictionary];
-}
 - (BOOL) isEqual:(id)other {
   if (other == self) {
     return YES;
@@ -14268,26 +13622,26 @@ static CSWatchMTTGameRoomByUuid* defaultCSWatchMTTGameRoomByUuidInstance = nil;
 @end
 
 @interface CSWatchMTTGameRoomByUuidBuilder()
-@property (strong) CSWatchMTTGameRoomByUuid* resultCswatchMttgameRoomByUuid;
+@property (strong) CSWatchMTTGameRoomByUuid* result;
 @end
 
 @implementation CSWatchMTTGameRoomByUuidBuilder
-@synthesize resultCswatchMttgameRoomByUuid;
-- (instancetype) init {
+@synthesize result;
+- (id) init {
   if ((self = [super init])) {
-    self.resultCswatchMttgameRoomByUuid = [[CSWatchMTTGameRoomByUuid alloc] init];
+    self.result = [[CSWatchMTTGameRoomByUuid alloc] init];
   }
   return self;
 }
 - (PBGeneratedMessage*) internalGetResult {
-  return resultCswatchMttgameRoomByUuid;
+  return result;
 }
 - (CSWatchMTTGameRoomByUuidBuilder*) clear {
-  self.resultCswatchMttgameRoomByUuid = [[CSWatchMTTGameRoomByUuid alloc] init];
+  self.result = [[CSWatchMTTGameRoomByUuid alloc] init];
   return self;
 }
 - (CSWatchMTTGameRoomByUuidBuilder*) clone {
-  return [CSWatchMTTGameRoomByUuid builderWithPrototype:resultCswatchMttgameRoomByUuid];
+  return [CSWatchMTTGameRoomByUuid builderWithPrototype:result];
 }
 - (CSWatchMTTGameRoomByUuid*) defaultInstance {
   return [CSWatchMTTGameRoomByUuid defaultInstance];
@@ -14297,8 +13651,8 @@ static CSWatchMTTGameRoomByUuid* defaultCSWatchMTTGameRoomByUuidInstance = nil;
   return [self buildPartial];
 }
 - (CSWatchMTTGameRoomByUuid*) buildPartial {
-  CSWatchMTTGameRoomByUuid* returnMe = resultCswatchMttgameRoomByUuid;
-  self.resultCswatchMttgameRoomByUuid = nil;
+  CSWatchMTTGameRoomByUuid* returnMe = result;
+  self.result = nil;
   return returnMe;
 }
 - (CSWatchMTTGameRoomByUuidBuilder*) mergeFrom:(CSWatchMTTGameRoomByUuid*) other {
@@ -14358,67 +13712,67 @@ static CSWatchMTTGameRoomByUuid* defaultCSWatchMTTGameRoomByUuidInstance = nil;
   }
 }
 - (BOOL) hasUuid {
-  return resultCswatchMttgameRoomByUuid.hasUuid;
+  return result.hasUuid;
 }
 - (SInt64) uuid {
-  return resultCswatchMttgameRoomByUuid.uuid;
+  return result.uuid;
 }
 - (CSWatchMTTGameRoomByUuidBuilder*) setUuid:(SInt64) value {
-  resultCswatchMttgameRoomByUuid.hasUuid = YES;
-  resultCswatchMttgameRoomByUuid.uuid = value;
+  result.hasUuid = YES;
+  result.uuid = value;
   return self;
 }
 - (CSWatchMTTGameRoomByUuidBuilder*) clearUuid {
-  resultCswatchMttgameRoomByUuid.hasUuid = NO;
-  resultCswatchMttgameRoomByUuid.uuid = 0L;
+  result.hasUuid = NO;
+  result.uuid = 0L;
   return self;
 }
 - (BOOL) hasLMttgameRoomId {
-  return resultCswatchMttgameRoomByUuid.hasLMttgameRoomId;
+  return result.hasLMttgameRoomId;
 }
 - (SInt64) lMttgameRoomId {
-  return resultCswatchMttgameRoomByUuid.lMttgameRoomId;
+  return result.lMttgameRoomId;
 }
 - (CSWatchMTTGameRoomByUuidBuilder*) setLMttgameRoomId:(SInt64) value {
-  resultCswatchMttgameRoomByUuid.hasLMttgameRoomId = YES;
-  resultCswatchMttgameRoomByUuid.lMttgameRoomId = value;
+  result.hasLMttgameRoomId = YES;
+  result.lMttgameRoomId = value;
   return self;
 }
 - (CSWatchMTTGameRoomByUuidBuilder*) clearLMttgameRoomId {
-  resultCswatchMttgameRoomByUuid.hasLMttgameRoomId = NO;
-  resultCswatchMttgameRoomByUuid.lMttgameRoomId = 0L;
+  result.hasLMttgameRoomId = NO;
+  result.lMttgameRoomId = 0L;
   return self;
 }
 - (BOOL) hasLWatchUuid {
-  return resultCswatchMttgameRoomByUuid.hasLWatchUuid;
+  return result.hasLWatchUuid;
 }
 - (SInt64) lWatchUuid {
-  return resultCswatchMttgameRoomByUuid.lWatchUuid;
+  return result.lWatchUuid;
 }
 - (CSWatchMTTGameRoomByUuidBuilder*) setLWatchUuid:(SInt64) value {
-  resultCswatchMttgameRoomByUuid.hasLWatchUuid = YES;
-  resultCswatchMttgameRoomByUuid.lWatchUuid = value;
+  result.hasLWatchUuid = YES;
+  result.lWatchUuid = value;
   return self;
 }
 - (CSWatchMTTGameRoomByUuidBuilder*) clearLWatchUuid {
-  resultCswatchMttgameRoomByUuid.hasLWatchUuid = NO;
-  resultCswatchMttgameRoomByUuid.lWatchUuid = 0L;
+  result.hasLWatchUuid = NO;
+  result.lWatchUuid = 0L;
   return self;
 }
 - (BOOL) hasLGamneRoomId {
-  return resultCswatchMttgameRoomByUuid.hasLGamneRoomId;
+  return result.hasLGamneRoomId;
 }
 - (SInt64) lGamneRoomId {
-  return resultCswatchMttgameRoomByUuid.lGamneRoomId;
+  return result.lGamneRoomId;
 }
 - (CSWatchMTTGameRoomByUuidBuilder*) setLGamneRoomId:(SInt64) value {
-  resultCswatchMttgameRoomByUuid.hasLGamneRoomId = YES;
-  resultCswatchMttgameRoomByUuid.lGamneRoomId = value;
+  result.hasLGamneRoomId = YES;
+  result.lGamneRoomId = value;
   return self;
 }
 - (CSWatchMTTGameRoomByUuidBuilder*) clearLGamneRoomId {
-  resultCswatchMttgameRoomByUuid.hasLGamneRoomId = NO;
-  resultCswatchMttgameRoomByUuid.lGamneRoomId = 0L;
+  result.hasLGamneRoomId = NO;
+  result.lGamneRoomId = 0L;
   return self;
 }
 @end
@@ -14436,39 +13790,39 @@ static CSWatchMTTGameRoomByUuid* defaultCSWatchMTTGameRoomByUuidInstance = nil;
 - (BOOL) hasEErrCode {
   return !!hasEErrCode_;
 }
-- (void) setHasEErrCode:(BOOL) _value_ {
-  hasEErrCode_ = !!_value_;
+- (void) setHasEErrCode:(BOOL) value_ {
+  hasEErrCode_ = !!value_;
 }
 @synthesize eErrCode;
 - (BOOL) hasStGameRoomInfo {
   return !!hasStGameRoomInfo_;
 }
-- (void) setHasStGameRoomInfo:(BOOL) _value_ {
-  hasStGameRoomInfo_ = !!_value_;
+- (void) setHasStGameRoomInfo:(BOOL) value_ {
+  hasStGameRoomInfo_ = !!value_;
 }
 @synthesize stGameRoomInfo;
 - (BOOL) hasLMttgameRoomId {
   return !!hasLMttgameRoomId_;
 }
-- (void) setHasLMttgameRoomId:(BOOL) _value_ {
-  hasLMttgameRoomId_ = !!_value_;
+- (void) setHasLMttgameRoomId:(BOOL) value_ {
+  hasLMttgameRoomId_ = !!value_;
 }
 @synthesize lMttgameRoomId;
 - (BOOL) hasLGamneRoomId {
   return !!hasLGamneRoomId_;
 }
-- (void) setHasLGamneRoomId:(BOOL) _value_ {
-  hasLGamneRoomId_ = !!_value_;
+- (void) setHasLGamneRoomId:(BOOL) value_ {
+  hasLGamneRoomId_ = !!value_;
 }
 @synthesize lGamneRoomId;
 - (BOOL) hasStMttgameRoomBaseInfo {
   return !!hasStMttgameRoomBaseInfo_;
 }
-- (void) setHasStMttgameRoomBaseInfo:(BOOL) _value_ {
-  hasStMttgameRoomBaseInfo_ = !!_value_;
+- (void) setHasStMttgameRoomBaseInfo:(BOOL) value_ {
+  hasStMttgameRoomBaseInfo_ = !!value_;
 }
 @synthesize stMttgameRoomBaseInfo;
-- (instancetype) init {
+- (id) init {
   if ((self = [super init])) {
     self.eErrCode = ERROR_CODE_TYPEErrorCodeTypeSuccess;
     self.stGameRoomInfo = [GameRoomInfo defaultInstance];
@@ -14484,10 +13838,10 @@ static SCWatchMTTGameRoomByUuidRsp* defaultSCWatchMTTGameRoomByUuidRspInstance =
     defaultSCWatchMTTGameRoomByUuidRspInstance = [[SCWatchMTTGameRoomByUuidRsp alloc] init];
   }
 }
-+ (instancetype) defaultInstance {
++ (SCWatchMTTGameRoomByUuidRsp*) defaultInstance {
   return defaultSCWatchMTTGameRoomByUuidRspInstance;
 }
-- (instancetype) defaultInstance {
+- (SCWatchMTTGameRoomByUuidRsp*) defaultInstance {
   return defaultSCWatchMTTGameRoomByUuidRspInstance;
 }
 - (BOOL) isInitialized {
@@ -14582,7 +13936,7 @@ static SCWatchMTTGameRoomByUuidRsp* defaultSCWatchMTTGameRoomByUuidRspInstance =
 }
 - (void) writeDescriptionTo:(NSMutableString*) output withIndent:(NSString*) indent {
   if (self.hasEErrCode) {
-    [output appendFormat:@"%@%@: %@\n", indent, @"eErrCode", NSStringFromERROR_CODE_TYPE(self.eErrCode)];
+    [output appendFormat:@"%@%@: %d\n", indent, @"eErrCode", self.eErrCode];
   }
   if (self.hasStGameRoomInfo) {
     [output appendFormat:@"%@%@ {\n", indent, @"stGameRoomInfo"];
@@ -14603,28 +13957,6 @@ static SCWatchMTTGameRoomByUuidRsp* defaultSCWatchMTTGameRoomByUuidRspInstance =
     [output appendFormat:@"%@}\n", indent];
   }
   [self.unknownFields writeDescriptionTo:output withIndent:indent];
-}
-- (void) storeInDictionary:(NSMutableDictionary *)dictionary {
-  if (self.hasEErrCode) {
-    [dictionary setObject: @(self.eErrCode) forKey: @"eErrCode"];
-  }
-  if (self.hasStGameRoomInfo) {
-   NSMutableDictionary *messageDictionary = [NSMutableDictionary dictionary]; 
-   [self.stGameRoomInfo storeInDictionary:messageDictionary];
-   [dictionary setObject:[NSDictionary dictionaryWithDictionary:messageDictionary] forKey:@"stGameRoomInfo"];
-  }
-  if (self.hasLMttgameRoomId) {
-    [dictionary setObject: [NSNumber numberWithLongLong:self.lMttgameRoomId] forKey: @"lMttgameRoomId"];
-  }
-  if (self.hasLGamneRoomId) {
-    [dictionary setObject: [NSNumber numberWithLongLong:self.lGamneRoomId] forKey: @"lGamneRoomId"];
-  }
-  if (self.hasStMttgameRoomBaseInfo) {
-   NSMutableDictionary *messageDictionary = [NSMutableDictionary dictionary]; 
-   [self.stMttgameRoomBaseInfo storeInDictionary:messageDictionary];
-   [dictionary setObject:[NSDictionary dictionaryWithDictionary:messageDictionary] forKey:@"stMttgameRoomBaseInfo"];
-  }
-  [self.unknownFields storeInDictionary:dictionary];
 }
 - (BOOL) isEqual:(id)other {
   if (other == self) {
@@ -14670,26 +14002,26 @@ static SCWatchMTTGameRoomByUuidRsp* defaultSCWatchMTTGameRoomByUuidRspInstance =
 @end
 
 @interface SCWatchMTTGameRoomByUuidRspBuilder()
-@property (strong) SCWatchMTTGameRoomByUuidRsp* resultScwatchMttgameRoomByUuidRsp;
+@property (strong) SCWatchMTTGameRoomByUuidRsp* result;
 @end
 
 @implementation SCWatchMTTGameRoomByUuidRspBuilder
-@synthesize resultScwatchMttgameRoomByUuidRsp;
-- (instancetype) init {
+@synthesize result;
+- (id) init {
   if ((self = [super init])) {
-    self.resultScwatchMttgameRoomByUuidRsp = [[SCWatchMTTGameRoomByUuidRsp alloc] init];
+    self.result = [[SCWatchMTTGameRoomByUuidRsp alloc] init];
   }
   return self;
 }
 - (PBGeneratedMessage*) internalGetResult {
-  return resultScwatchMttgameRoomByUuidRsp;
+  return result;
 }
 - (SCWatchMTTGameRoomByUuidRspBuilder*) clear {
-  self.resultScwatchMttgameRoomByUuidRsp = [[SCWatchMTTGameRoomByUuidRsp alloc] init];
+  self.result = [[SCWatchMTTGameRoomByUuidRsp alloc] init];
   return self;
 }
 - (SCWatchMTTGameRoomByUuidRspBuilder*) clone {
-  return [SCWatchMTTGameRoomByUuidRsp builderWithPrototype:resultScwatchMttgameRoomByUuidRsp];
+  return [SCWatchMTTGameRoomByUuidRsp builderWithPrototype:result];
 }
 - (SCWatchMTTGameRoomByUuidRsp*) defaultInstance {
   return [SCWatchMTTGameRoomByUuidRsp defaultInstance];
@@ -14699,8 +14031,8 @@ static SCWatchMTTGameRoomByUuidRsp* defaultSCWatchMTTGameRoomByUuidRspInstance =
   return [self buildPartial];
 }
 - (SCWatchMTTGameRoomByUuidRsp*) buildPartial {
-  SCWatchMTTGameRoomByUuidRsp* returnMe = resultScwatchMttgameRoomByUuidRsp;
-  self.resultScwatchMttgameRoomByUuidRsp = nil;
+  SCWatchMTTGameRoomByUuidRsp* returnMe = result;
+  self.result = nil;
   return returnMe;
 }
 - (SCWatchMTTGameRoomByUuidRspBuilder*) mergeFrom:(SCWatchMTTGameRoomByUuidRsp*) other {
@@ -14782,111 +14114,111 @@ static SCWatchMTTGameRoomByUuidRsp* defaultSCWatchMTTGameRoomByUuidRspInstance =
   }
 }
 - (BOOL) hasEErrCode {
-  return resultScwatchMttgameRoomByUuidRsp.hasEErrCode;
+  return result.hasEErrCode;
 }
 - (ERROR_CODE_TYPE) eErrCode {
-  return resultScwatchMttgameRoomByUuidRsp.eErrCode;
+  return result.eErrCode;
 }
 - (SCWatchMTTGameRoomByUuidRspBuilder*) setEErrCode:(ERROR_CODE_TYPE) value {
-  resultScwatchMttgameRoomByUuidRsp.hasEErrCode = YES;
-  resultScwatchMttgameRoomByUuidRsp.eErrCode = value;
+  result.hasEErrCode = YES;
+  result.eErrCode = value;
   return self;
 }
 - (SCWatchMTTGameRoomByUuidRspBuilder*) clearEErrCode {
-  resultScwatchMttgameRoomByUuidRsp.hasEErrCode = NO;
-  resultScwatchMttgameRoomByUuidRsp.eErrCode = ERROR_CODE_TYPEErrorCodeTypeSuccess;
+  result.hasEErrCode = NO;
+  result.eErrCode = ERROR_CODE_TYPEErrorCodeTypeSuccess;
   return self;
 }
 - (BOOL) hasStGameRoomInfo {
-  return resultScwatchMttgameRoomByUuidRsp.hasStGameRoomInfo;
+  return result.hasStGameRoomInfo;
 }
 - (GameRoomInfo*) stGameRoomInfo {
-  return resultScwatchMttgameRoomByUuidRsp.stGameRoomInfo;
+  return result.stGameRoomInfo;
 }
 - (SCWatchMTTGameRoomByUuidRspBuilder*) setStGameRoomInfo:(GameRoomInfo*) value {
-  resultScwatchMttgameRoomByUuidRsp.hasStGameRoomInfo = YES;
-  resultScwatchMttgameRoomByUuidRsp.stGameRoomInfo = value;
+  result.hasStGameRoomInfo = YES;
+  result.stGameRoomInfo = value;
   return self;
 }
 - (SCWatchMTTGameRoomByUuidRspBuilder*) setStGameRoomInfoBuilder:(GameRoomInfoBuilder*) builderForValue {
   return [self setStGameRoomInfo:[builderForValue build]];
 }
 - (SCWatchMTTGameRoomByUuidRspBuilder*) mergeStGameRoomInfo:(GameRoomInfo*) value {
-  if (resultScwatchMttgameRoomByUuidRsp.hasStGameRoomInfo &&
-      resultScwatchMttgameRoomByUuidRsp.stGameRoomInfo != [GameRoomInfo defaultInstance]) {
-    resultScwatchMttgameRoomByUuidRsp.stGameRoomInfo =
-      [[[GameRoomInfo builderWithPrototype:resultScwatchMttgameRoomByUuidRsp.stGameRoomInfo] mergeFrom:value] buildPartial];
+  if (result.hasStGameRoomInfo &&
+      result.stGameRoomInfo != [GameRoomInfo defaultInstance]) {
+    result.stGameRoomInfo =
+      [[[GameRoomInfo builderWithPrototype:result.stGameRoomInfo] mergeFrom:value] buildPartial];
   } else {
-    resultScwatchMttgameRoomByUuidRsp.stGameRoomInfo = value;
+    result.stGameRoomInfo = value;
   }
-  resultScwatchMttgameRoomByUuidRsp.hasStGameRoomInfo = YES;
+  result.hasStGameRoomInfo = YES;
   return self;
 }
 - (SCWatchMTTGameRoomByUuidRspBuilder*) clearStGameRoomInfo {
-  resultScwatchMttgameRoomByUuidRsp.hasStGameRoomInfo = NO;
-  resultScwatchMttgameRoomByUuidRsp.stGameRoomInfo = [GameRoomInfo defaultInstance];
+  result.hasStGameRoomInfo = NO;
+  result.stGameRoomInfo = [GameRoomInfo defaultInstance];
   return self;
 }
 - (BOOL) hasLMttgameRoomId {
-  return resultScwatchMttgameRoomByUuidRsp.hasLMttgameRoomId;
+  return result.hasLMttgameRoomId;
 }
 - (SInt64) lMttgameRoomId {
-  return resultScwatchMttgameRoomByUuidRsp.lMttgameRoomId;
+  return result.lMttgameRoomId;
 }
 - (SCWatchMTTGameRoomByUuidRspBuilder*) setLMttgameRoomId:(SInt64) value {
-  resultScwatchMttgameRoomByUuidRsp.hasLMttgameRoomId = YES;
-  resultScwatchMttgameRoomByUuidRsp.lMttgameRoomId = value;
+  result.hasLMttgameRoomId = YES;
+  result.lMttgameRoomId = value;
   return self;
 }
 - (SCWatchMTTGameRoomByUuidRspBuilder*) clearLMttgameRoomId {
-  resultScwatchMttgameRoomByUuidRsp.hasLMttgameRoomId = NO;
-  resultScwatchMttgameRoomByUuidRsp.lMttgameRoomId = 0L;
+  result.hasLMttgameRoomId = NO;
+  result.lMttgameRoomId = 0L;
   return self;
 }
 - (BOOL) hasLGamneRoomId {
-  return resultScwatchMttgameRoomByUuidRsp.hasLGamneRoomId;
+  return result.hasLGamneRoomId;
 }
 - (SInt64) lGamneRoomId {
-  return resultScwatchMttgameRoomByUuidRsp.lGamneRoomId;
+  return result.lGamneRoomId;
 }
 - (SCWatchMTTGameRoomByUuidRspBuilder*) setLGamneRoomId:(SInt64) value {
-  resultScwatchMttgameRoomByUuidRsp.hasLGamneRoomId = YES;
-  resultScwatchMttgameRoomByUuidRsp.lGamneRoomId = value;
+  result.hasLGamneRoomId = YES;
+  result.lGamneRoomId = value;
   return self;
 }
 - (SCWatchMTTGameRoomByUuidRspBuilder*) clearLGamneRoomId {
-  resultScwatchMttgameRoomByUuidRsp.hasLGamneRoomId = NO;
-  resultScwatchMttgameRoomByUuidRsp.lGamneRoomId = 0L;
+  result.hasLGamneRoomId = NO;
+  result.lGamneRoomId = 0L;
   return self;
 }
 - (BOOL) hasStMttgameRoomBaseInfo {
-  return resultScwatchMttgameRoomByUuidRsp.hasStMttgameRoomBaseInfo;
+  return result.hasStMttgameRoomBaseInfo;
 }
 - (MTTGameRoomBaseInfo*) stMttgameRoomBaseInfo {
-  return resultScwatchMttgameRoomByUuidRsp.stMttgameRoomBaseInfo;
+  return result.stMttgameRoomBaseInfo;
 }
 - (SCWatchMTTGameRoomByUuidRspBuilder*) setStMttgameRoomBaseInfo:(MTTGameRoomBaseInfo*) value {
-  resultScwatchMttgameRoomByUuidRsp.hasStMttgameRoomBaseInfo = YES;
-  resultScwatchMttgameRoomByUuidRsp.stMttgameRoomBaseInfo = value;
+  result.hasStMttgameRoomBaseInfo = YES;
+  result.stMttgameRoomBaseInfo = value;
   return self;
 }
 - (SCWatchMTTGameRoomByUuidRspBuilder*) setStMttgameRoomBaseInfoBuilder:(MTTGameRoomBaseInfoBuilder*) builderForValue {
   return [self setStMttgameRoomBaseInfo:[builderForValue build]];
 }
 - (SCWatchMTTGameRoomByUuidRspBuilder*) mergeStMttgameRoomBaseInfo:(MTTGameRoomBaseInfo*) value {
-  if (resultScwatchMttgameRoomByUuidRsp.hasStMttgameRoomBaseInfo &&
-      resultScwatchMttgameRoomByUuidRsp.stMttgameRoomBaseInfo != [MTTGameRoomBaseInfo defaultInstance]) {
-    resultScwatchMttgameRoomByUuidRsp.stMttgameRoomBaseInfo =
-      [[[MTTGameRoomBaseInfo builderWithPrototype:resultScwatchMttgameRoomByUuidRsp.stMttgameRoomBaseInfo] mergeFrom:value] buildPartial];
+  if (result.hasStMttgameRoomBaseInfo &&
+      result.stMttgameRoomBaseInfo != [MTTGameRoomBaseInfo defaultInstance]) {
+    result.stMttgameRoomBaseInfo =
+      [[[MTTGameRoomBaseInfo builderWithPrototype:result.stMttgameRoomBaseInfo] mergeFrom:value] buildPartial];
   } else {
-    resultScwatchMttgameRoomByUuidRsp.stMttgameRoomBaseInfo = value;
+    result.stMttgameRoomBaseInfo = value;
   }
-  resultScwatchMttgameRoomByUuidRsp.hasStMttgameRoomBaseInfo = YES;
+  result.hasStMttgameRoomBaseInfo = YES;
   return self;
 }
 - (SCWatchMTTGameRoomByUuidRspBuilder*) clearStMttgameRoomBaseInfo {
-  resultScwatchMttgameRoomByUuidRsp.hasStMttgameRoomBaseInfo = NO;
-  resultScwatchMttgameRoomByUuidRsp.stMttgameRoomBaseInfo = [MTTGameRoomBaseInfo defaultInstance];
+  result.hasStMttgameRoomBaseInfo = NO;
+  result.stMttgameRoomBaseInfo = [MTTGameRoomBaseInfo defaultInstance];
   return self;
 }
 @end
@@ -14901,18 +14233,18 @@ static SCWatchMTTGameRoomByUuidRsp* defaultSCWatchMTTGameRoomByUuidRspInstance =
 - (BOOL) hasUuid {
   return !!hasUuid_;
 }
-- (void) setHasUuid:(BOOL) _value_ {
-  hasUuid_ = !!_value_;
+- (void) setHasUuid:(BOOL) value_ {
+  hasUuid_ = !!value_;
 }
 @synthesize uuid;
 - (BOOL) hasLMttgameRoomId {
   return !!hasLMttgameRoomId_;
 }
-- (void) setHasLMttgameRoomId:(BOOL) _value_ {
-  hasLMttgameRoomId_ = !!_value_;
+- (void) setHasLMttgameRoomId:(BOOL) value_ {
+  hasLMttgameRoomId_ = !!value_;
 }
 @synthesize lMttgameRoomId;
-- (instancetype) init {
+- (id) init {
   if ((self = [super init])) {
     self.uuid = 0L;
     self.lMttgameRoomId = 0L;
@@ -14925,10 +14257,10 @@ static CSGCancelReentry* defaultCSGCancelReentryInstance = nil;
     defaultCSGCancelReentryInstance = [[CSGCancelReentry alloc] init];
   }
 }
-+ (instancetype) defaultInstance {
++ (CSGCancelReentry*) defaultInstance {
   return defaultCSGCancelReentryInstance;
 }
-- (instancetype) defaultInstance {
+- (CSGCancelReentry*) defaultInstance {
   return defaultCSGCancelReentryInstance;
 }
 - (BOOL) isInitialized {
@@ -15005,15 +14337,6 @@ static CSGCancelReentry* defaultCSGCancelReentryInstance = nil;
   }
   [self.unknownFields writeDescriptionTo:output withIndent:indent];
 }
-- (void) storeInDictionary:(NSMutableDictionary *)dictionary {
-  if (self.hasUuid) {
-    [dictionary setObject: [NSNumber numberWithLongLong:self.uuid] forKey: @"uuid"];
-  }
-  if (self.hasLMttgameRoomId) {
-    [dictionary setObject: [NSNumber numberWithLongLong:self.lMttgameRoomId] forKey: @"lMttgameRoomId"];
-  }
-  [self.unknownFields storeInDictionary:dictionary];
-}
 - (BOOL) isEqual:(id)other {
   if (other == self) {
     return YES;
@@ -15043,26 +14366,26 @@ static CSGCancelReentry* defaultCSGCancelReentryInstance = nil;
 @end
 
 @interface CSGCancelReentryBuilder()
-@property (strong) CSGCancelReentry* resultCsgcancelReentry;
+@property (strong) CSGCancelReentry* result;
 @end
 
 @implementation CSGCancelReentryBuilder
-@synthesize resultCsgcancelReentry;
-- (instancetype) init {
+@synthesize result;
+- (id) init {
   if ((self = [super init])) {
-    self.resultCsgcancelReentry = [[CSGCancelReentry alloc] init];
+    self.result = [[CSGCancelReentry alloc] init];
   }
   return self;
 }
 - (PBGeneratedMessage*) internalGetResult {
-  return resultCsgcancelReentry;
+  return result;
 }
 - (CSGCancelReentryBuilder*) clear {
-  self.resultCsgcancelReentry = [[CSGCancelReentry alloc] init];
+  self.result = [[CSGCancelReentry alloc] init];
   return self;
 }
 - (CSGCancelReentryBuilder*) clone {
-  return [CSGCancelReentry builderWithPrototype:resultCsgcancelReentry];
+  return [CSGCancelReentry builderWithPrototype:result];
 }
 - (CSGCancelReentry*) defaultInstance {
   return [CSGCancelReentry defaultInstance];
@@ -15072,8 +14395,8 @@ static CSGCancelReentry* defaultCSGCancelReentryInstance = nil;
   return [self buildPartial];
 }
 - (CSGCancelReentry*) buildPartial {
-  CSGCancelReentry* returnMe = resultCsgcancelReentry;
-  self.resultCsgcancelReentry = nil;
+  CSGCancelReentry* returnMe = result;
+  self.result = nil;
   return returnMe;
 }
 - (CSGCancelReentryBuilder*) mergeFrom:(CSGCancelReentry*) other {
@@ -15119,35 +14442,35 @@ static CSGCancelReentry* defaultCSGCancelReentryInstance = nil;
   }
 }
 - (BOOL) hasUuid {
-  return resultCsgcancelReentry.hasUuid;
+  return result.hasUuid;
 }
 - (SInt64) uuid {
-  return resultCsgcancelReentry.uuid;
+  return result.uuid;
 }
 - (CSGCancelReentryBuilder*) setUuid:(SInt64) value {
-  resultCsgcancelReentry.hasUuid = YES;
-  resultCsgcancelReentry.uuid = value;
+  result.hasUuid = YES;
+  result.uuid = value;
   return self;
 }
 - (CSGCancelReentryBuilder*) clearUuid {
-  resultCsgcancelReentry.hasUuid = NO;
-  resultCsgcancelReentry.uuid = 0L;
+  result.hasUuid = NO;
+  result.uuid = 0L;
   return self;
 }
 - (BOOL) hasLMttgameRoomId {
-  return resultCsgcancelReentry.hasLMttgameRoomId;
+  return result.hasLMttgameRoomId;
 }
 - (SInt64) lMttgameRoomId {
-  return resultCsgcancelReentry.lMttgameRoomId;
+  return result.lMttgameRoomId;
 }
 - (CSGCancelReentryBuilder*) setLMttgameRoomId:(SInt64) value {
-  resultCsgcancelReentry.hasLMttgameRoomId = YES;
-  resultCsgcancelReentry.lMttgameRoomId = value;
+  result.hasLMttgameRoomId = YES;
+  result.lMttgameRoomId = value;
   return self;
 }
 - (CSGCancelReentryBuilder*) clearLMttgameRoomId {
-  resultCsgcancelReentry.hasLMttgameRoomId = NO;
-  resultCsgcancelReentry.lMttgameRoomId = 0L;
+  result.hasLMttgameRoomId = NO;
+  result.lMttgameRoomId = 0L;
   return self;
 }
 @end
@@ -15162,18 +14485,18 @@ static CSGCancelReentry* defaultCSGCancelReentryInstance = nil;
 - (BOOL) hasEErrCode {
   return !!hasEErrCode_;
 }
-- (void) setHasEErrCode:(BOOL) _value_ {
-  hasEErrCode_ = !!_value_;
+- (void) setHasEErrCode:(BOOL) value_ {
+  hasEErrCode_ = !!value_;
 }
 @synthesize eErrCode;
 - (BOOL) hasLMttgameRoomId {
   return !!hasLMttgameRoomId_;
 }
-- (void) setHasLMttgameRoomId:(BOOL) _value_ {
-  hasLMttgameRoomId_ = !!_value_;
+- (void) setHasLMttgameRoomId:(BOOL) value_ {
+  hasLMttgameRoomId_ = !!value_;
 }
 @synthesize lMttgameRoomId;
-- (instancetype) init {
+- (id) init {
   if ((self = [super init])) {
     self.eErrCode = ERROR_CODE_TYPEErrorCodeTypeSuccess;
     self.lMttgameRoomId = 0L;
@@ -15186,10 +14509,10 @@ static SCGCancelReentryRsp* defaultSCGCancelReentryRspInstance = nil;
     defaultSCGCancelReentryRspInstance = [[SCGCancelReentryRsp alloc] init];
   }
 }
-+ (instancetype) defaultInstance {
++ (SCGCancelReentryRsp*) defaultInstance {
   return defaultSCGCancelReentryRspInstance;
 }
-- (instancetype) defaultInstance {
+- (SCGCancelReentryRsp*) defaultInstance {
   return defaultSCGCancelReentryRspInstance;
 }
 - (BOOL) isInitialized {
@@ -15256,21 +14579,12 @@ static SCGCancelReentryRsp* defaultSCGCancelReentryRspInstance = nil;
 }
 - (void) writeDescriptionTo:(NSMutableString*) output withIndent:(NSString*) indent {
   if (self.hasEErrCode) {
-    [output appendFormat:@"%@%@: %@\n", indent, @"eErrCode", NSStringFromERROR_CODE_TYPE(self.eErrCode)];
+    [output appendFormat:@"%@%@: %d\n", indent, @"eErrCode", self.eErrCode];
   }
   if (self.hasLMttgameRoomId) {
     [output appendFormat:@"%@%@: %@\n", indent, @"lMttgameRoomId", [NSNumber numberWithLongLong:self.lMttgameRoomId]];
   }
   [self.unknownFields writeDescriptionTo:output withIndent:indent];
-}
-- (void) storeInDictionary:(NSMutableDictionary *)dictionary {
-  if (self.hasEErrCode) {
-    [dictionary setObject: @(self.eErrCode) forKey: @"eErrCode"];
-  }
-  if (self.hasLMttgameRoomId) {
-    [dictionary setObject: [NSNumber numberWithLongLong:self.lMttgameRoomId] forKey: @"lMttgameRoomId"];
-  }
-  [self.unknownFields storeInDictionary:dictionary];
 }
 - (BOOL) isEqual:(id)other {
   if (other == self) {
@@ -15301,26 +14615,26 @@ static SCGCancelReentryRsp* defaultSCGCancelReentryRspInstance = nil;
 @end
 
 @interface SCGCancelReentryRspBuilder()
-@property (strong) SCGCancelReentryRsp* resultScgcancelReentryRsp;
+@property (strong) SCGCancelReentryRsp* result;
 @end
 
 @implementation SCGCancelReentryRspBuilder
-@synthesize resultScgcancelReentryRsp;
-- (instancetype) init {
+@synthesize result;
+- (id) init {
   if ((self = [super init])) {
-    self.resultScgcancelReentryRsp = [[SCGCancelReentryRsp alloc] init];
+    self.result = [[SCGCancelReentryRsp alloc] init];
   }
   return self;
 }
 - (PBGeneratedMessage*) internalGetResult {
-  return resultScgcancelReentryRsp;
+  return result;
 }
 - (SCGCancelReentryRspBuilder*) clear {
-  self.resultScgcancelReentryRsp = [[SCGCancelReentryRsp alloc] init];
+  self.result = [[SCGCancelReentryRsp alloc] init];
   return self;
 }
 - (SCGCancelReentryRspBuilder*) clone {
-  return [SCGCancelReentryRsp builderWithPrototype:resultScgcancelReentryRsp];
+  return [SCGCancelReentryRsp builderWithPrototype:result];
 }
 - (SCGCancelReentryRsp*) defaultInstance {
   return [SCGCancelReentryRsp defaultInstance];
@@ -15330,8 +14644,8 @@ static SCGCancelReentryRsp* defaultSCGCancelReentryRspInstance = nil;
   return [self buildPartial];
 }
 - (SCGCancelReentryRsp*) buildPartial {
-  SCGCancelReentryRsp* returnMe = resultScgcancelReentryRsp;
-  self.resultScgcancelReentryRsp = nil;
+  SCGCancelReentryRsp* returnMe = result;
+  self.result = nil;
   return returnMe;
 }
 - (SCGCancelReentryRspBuilder*) mergeFrom:(SCGCancelReentryRsp*) other {
@@ -15382,35 +14696,35 @@ static SCGCancelReentryRsp* defaultSCGCancelReentryRspInstance = nil;
   }
 }
 - (BOOL) hasEErrCode {
-  return resultScgcancelReentryRsp.hasEErrCode;
+  return result.hasEErrCode;
 }
 - (ERROR_CODE_TYPE) eErrCode {
-  return resultScgcancelReentryRsp.eErrCode;
+  return result.eErrCode;
 }
 - (SCGCancelReentryRspBuilder*) setEErrCode:(ERROR_CODE_TYPE) value {
-  resultScgcancelReentryRsp.hasEErrCode = YES;
-  resultScgcancelReentryRsp.eErrCode = value;
+  result.hasEErrCode = YES;
+  result.eErrCode = value;
   return self;
 }
 - (SCGCancelReentryRspBuilder*) clearEErrCode {
-  resultScgcancelReentryRsp.hasEErrCode = NO;
-  resultScgcancelReentryRsp.eErrCode = ERROR_CODE_TYPEErrorCodeTypeSuccess;
+  result.hasEErrCode = NO;
+  result.eErrCode = ERROR_CODE_TYPEErrorCodeTypeSuccess;
   return self;
 }
 - (BOOL) hasLMttgameRoomId {
-  return resultScgcancelReentryRsp.hasLMttgameRoomId;
+  return result.hasLMttgameRoomId;
 }
 - (SInt64) lMttgameRoomId {
-  return resultScgcancelReentryRsp.lMttgameRoomId;
+  return result.lMttgameRoomId;
 }
 - (SCGCancelReentryRspBuilder*) setLMttgameRoomId:(SInt64) value {
-  resultScgcancelReentryRsp.hasLMttgameRoomId = YES;
-  resultScgcancelReentryRsp.lMttgameRoomId = value;
+  result.hasLMttgameRoomId = YES;
+  result.lMttgameRoomId = value;
   return self;
 }
 - (SCGCancelReentryRspBuilder*) clearLMttgameRoomId {
-  resultScgcancelReentryRsp.hasLMttgameRoomId = NO;
-  resultScgcancelReentryRsp.lMttgameRoomId = 0L;
+  result.hasLMttgameRoomId = NO;
+  result.lMttgameRoomId = 0L;
   return self;
 }
 @end
@@ -15426,25 +14740,25 @@ static SCGCancelReentryRsp* defaultSCGCancelReentryRspInstance = nil;
 - (BOOL) hasUuid {
   return !!hasUuid_;
 }
-- (void) setHasUuid:(BOOL) _value_ {
-  hasUuid_ = !!_value_;
+- (void) setHasUuid:(BOOL) value_ {
+  hasUuid_ = !!value_;
 }
 @synthesize uuid;
 - (BOOL) hasLMttgameRoomId {
   return !!hasLMttgameRoomId_;
 }
-- (void) setHasLMttgameRoomId:(BOOL) _value_ {
-  hasLMttgameRoomId_ = !!_value_;
+- (void) setHasLMttgameRoomId:(BOOL) value_ {
+  hasLMttgameRoomId_ = !!value_;
 }
 @synthesize lMttgameRoomId;
 - (BOOL) hasBAutoReentry {
   return !!hasBAutoReentry_;
 }
-- (void) setHasBAutoReentry:(BOOL) _value_ {
-  hasBAutoReentry_ = !!_value_;
+- (void) setHasBAutoReentry:(BOOL) value_ {
+  hasBAutoReentry_ = !!value_;
 }
 @synthesize bAutoReentry;
-- (instancetype) init {
+- (id) init {
   if ((self = [super init])) {
     self.uuid = 0L;
     self.lMttgameRoomId = 0L;
@@ -15458,10 +14772,10 @@ static CSAutoReentry* defaultCSAutoReentryInstance = nil;
     defaultCSAutoReentryInstance = [[CSAutoReentry alloc] init];
   }
 }
-+ (instancetype) defaultInstance {
++ (CSAutoReentry*) defaultInstance {
   return defaultCSAutoReentryInstance;
 }
-- (instancetype) defaultInstance {
+- (CSAutoReentry*) defaultInstance {
   return defaultCSAutoReentryInstance;
 }
 - (BOOL) isInitialized {
@@ -15550,18 +14864,6 @@ static CSAutoReentry* defaultCSAutoReentryInstance = nil;
   }
   [self.unknownFields writeDescriptionTo:output withIndent:indent];
 }
-- (void) storeInDictionary:(NSMutableDictionary *)dictionary {
-  if (self.hasUuid) {
-    [dictionary setObject: [NSNumber numberWithLongLong:self.uuid] forKey: @"uuid"];
-  }
-  if (self.hasLMttgameRoomId) {
-    [dictionary setObject: [NSNumber numberWithLongLong:self.lMttgameRoomId] forKey: @"lMttgameRoomId"];
-  }
-  if (self.hasBAutoReentry) {
-    [dictionary setObject: [NSNumber numberWithInteger:self.bAutoReentry] forKey: @"bAutoReentry"];
-  }
-  [self.unknownFields storeInDictionary:dictionary];
-}
 - (BOOL) isEqual:(id)other {
   if (other == self) {
     return YES;
@@ -15596,26 +14898,26 @@ static CSAutoReentry* defaultCSAutoReentryInstance = nil;
 @end
 
 @interface CSAutoReentryBuilder()
-@property (strong) CSAutoReentry* resultCsautoReentry;
+@property (strong) CSAutoReentry* result;
 @end
 
 @implementation CSAutoReentryBuilder
-@synthesize resultCsautoReentry;
-- (instancetype) init {
+@synthesize result;
+- (id) init {
   if ((self = [super init])) {
-    self.resultCsautoReentry = [[CSAutoReentry alloc] init];
+    self.result = [[CSAutoReentry alloc] init];
   }
   return self;
 }
 - (PBGeneratedMessage*) internalGetResult {
-  return resultCsautoReentry;
+  return result;
 }
 - (CSAutoReentryBuilder*) clear {
-  self.resultCsautoReentry = [[CSAutoReentry alloc] init];
+  self.result = [[CSAutoReentry alloc] init];
   return self;
 }
 - (CSAutoReentryBuilder*) clone {
-  return [CSAutoReentry builderWithPrototype:resultCsautoReentry];
+  return [CSAutoReentry builderWithPrototype:result];
 }
 - (CSAutoReentry*) defaultInstance {
   return [CSAutoReentry defaultInstance];
@@ -15625,8 +14927,8 @@ static CSAutoReentry* defaultCSAutoReentryInstance = nil;
   return [self buildPartial];
 }
 - (CSAutoReentry*) buildPartial {
-  CSAutoReentry* returnMe = resultCsautoReentry;
-  self.resultCsautoReentry = nil;
+  CSAutoReentry* returnMe = result;
+  self.result = nil;
   return returnMe;
 }
 - (CSAutoReentryBuilder*) mergeFrom:(CSAutoReentry*) other {
@@ -15679,51 +14981,51 @@ static CSAutoReentry* defaultCSAutoReentryInstance = nil;
   }
 }
 - (BOOL) hasUuid {
-  return resultCsautoReentry.hasUuid;
+  return result.hasUuid;
 }
 - (SInt64) uuid {
-  return resultCsautoReentry.uuid;
+  return result.uuid;
 }
 - (CSAutoReentryBuilder*) setUuid:(SInt64) value {
-  resultCsautoReentry.hasUuid = YES;
-  resultCsautoReentry.uuid = value;
+  result.hasUuid = YES;
+  result.uuid = value;
   return self;
 }
 - (CSAutoReentryBuilder*) clearUuid {
-  resultCsautoReentry.hasUuid = NO;
-  resultCsautoReentry.uuid = 0L;
+  result.hasUuid = NO;
+  result.uuid = 0L;
   return self;
 }
 - (BOOL) hasLMttgameRoomId {
-  return resultCsautoReentry.hasLMttgameRoomId;
+  return result.hasLMttgameRoomId;
 }
 - (SInt64) lMttgameRoomId {
-  return resultCsautoReentry.lMttgameRoomId;
+  return result.lMttgameRoomId;
 }
 - (CSAutoReentryBuilder*) setLMttgameRoomId:(SInt64) value {
-  resultCsautoReentry.hasLMttgameRoomId = YES;
-  resultCsautoReentry.lMttgameRoomId = value;
+  result.hasLMttgameRoomId = YES;
+  result.lMttgameRoomId = value;
   return self;
 }
 - (CSAutoReentryBuilder*) clearLMttgameRoomId {
-  resultCsautoReentry.hasLMttgameRoomId = NO;
-  resultCsautoReentry.lMttgameRoomId = 0L;
+  result.hasLMttgameRoomId = NO;
+  result.lMttgameRoomId = 0L;
   return self;
 }
 - (BOOL) hasBAutoReentry {
-  return resultCsautoReentry.hasBAutoReentry;
+  return result.hasBAutoReentry;
 }
 - (SInt32) bAutoReentry {
-  return resultCsautoReentry.bAutoReentry;
+  return result.bAutoReentry;
 }
 - (CSAutoReentryBuilder*) setBAutoReentry:(SInt32) value {
-  resultCsautoReentry.hasBAutoReentry = YES;
-  resultCsautoReentry.bAutoReentry = value;
+  result.hasBAutoReentry = YES;
+  result.bAutoReentry = value;
   return self;
 }
 - (CSAutoReentryBuilder*) clearBAutoReentry {
-  resultCsautoReentry.hasBAutoReentry = NO;
-  resultCsautoReentry.bAutoReentry = 0;
+  result.hasBAutoReentry = NO;
+  result.bAutoReentry = 0;
   return self;
 }
 @end
@@ -15739,25 +15041,25 @@ static CSAutoReentry* defaultCSAutoReentryInstance = nil;
 - (BOOL) hasEErrCode {
   return !!hasEErrCode_;
 }
-- (void) setHasEErrCode:(BOOL) _value_ {
-  hasEErrCode_ = !!_value_;
+- (void) setHasEErrCode:(BOOL) value_ {
+  hasEErrCode_ = !!value_;
 }
 @synthesize eErrCode;
 - (BOOL) hasLMttgameRoomId {
   return !!hasLMttgameRoomId_;
 }
-- (void) setHasLMttgameRoomId:(BOOL) _value_ {
-  hasLMttgameRoomId_ = !!_value_;
+- (void) setHasLMttgameRoomId:(BOOL) value_ {
+  hasLMttgameRoomId_ = !!value_;
 }
 @synthesize lMttgameRoomId;
 - (BOOL) hasBAutoReentry {
   return !!hasBAutoReentry_;
 }
-- (void) setHasBAutoReentry:(BOOL) _value_ {
-  hasBAutoReentry_ = !!_value_;
+- (void) setHasBAutoReentry:(BOOL) value_ {
+  hasBAutoReentry_ = !!value_;
 }
 @synthesize bAutoReentry;
-- (instancetype) init {
+- (id) init {
   if ((self = [super init])) {
     self.eErrCode = ERROR_CODE_TYPEErrorCodeTypeSuccess;
     self.lMttgameRoomId = 0L;
@@ -15771,10 +15073,10 @@ static SCAutoReentryRsp* defaultSCAutoReentryRspInstance = nil;
     defaultSCAutoReentryRspInstance = [[SCAutoReentryRsp alloc] init];
   }
 }
-+ (instancetype) defaultInstance {
++ (SCAutoReentryRsp*) defaultInstance {
   return defaultSCAutoReentryRspInstance;
 }
-- (instancetype) defaultInstance {
+- (SCAutoReentryRsp*) defaultInstance {
   return defaultSCAutoReentryRspInstance;
 }
 - (BOOL) isInitialized {
@@ -15847,7 +15149,7 @@ static SCAutoReentryRsp* defaultSCAutoReentryRspInstance = nil;
 }
 - (void) writeDescriptionTo:(NSMutableString*) output withIndent:(NSString*) indent {
   if (self.hasEErrCode) {
-    [output appendFormat:@"%@%@: %@\n", indent, @"eErrCode", NSStringFromERROR_CODE_TYPE(self.eErrCode)];
+    [output appendFormat:@"%@%@: %d\n", indent, @"eErrCode", self.eErrCode];
   }
   if (self.hasLMttgameRoomId) {
     [output appendFormat:@"%@%@: %@\n", indent, @"lMttgameRoomId", [NSNumber numberWithLongLong:self.lMttgameRoomId]];
@@ -15856,18 +15158,6 @@ static SCAutoReentryRsp* defaultSCAutoReentryRspInstance = nil;
     [output appendFormat:@"%@%@: %@\n", indent, @"bAutoReentry", [NSNumber numberWithInteger:self.bAutoReentry]];
   }
   [self.unknownFields writeDescriptionTo:output withIndent:indent];
-}
-- (void) storeInDictionary:(NSMutableDictionary *)dictionary {
-  if (self.hasEErrCode) {
-    [dictionary setObject: @(self.eErrCode) forKey: @"eErrCode"];
-  }
-  if (self.hasLMttgameRoomId) {
-    [dictionary setObject: [NSNumber numberWithLongLong:self.lMttgameRoomId] forKey: @"lMttgameRoomId"];
-  }
-  if (self.hasBAutoReentry) {
-    [dictionary setObject: [NSNumber numberWithInteger:self.bAutoReentry] forKey: @"bAutoReentry"];
-  }
-  [self.unknownFields storeInDictionary:dictionary];
 }
 - (BOOL) isEqual:(id)other {
   if (other == self) {
@@ -15903,26 +15193,26 @@ static SCAutoReentryRsp* defaultSCAutoReentryRspInstance = nil;
 @end
 
 @interface SCAutoReentryRspBuilder()
-@property (strong) SCAutoReentryRsp* resultScautoReentryRsp;
+@property (strong) SCAutoReentryRsp* result;
 @end
 
 @implementation SCAutoReentryRspBuilder
-@synthesize resultScautoReentryRsp;
-- (instancetype) init {
+@synthesize result;
+- (id) init {
   if ((self = [super init])) {
-    self.resultScautoReentryRsp = [[SCAutoReentryRsp alloc] init];
+    self.result = [[SCAutoReentryRsp alloc] init];
   }
   return self;
 }
 - (PBGeneratedMessage*) internalGetResult {
-  return resultScautoReentryRsp;
+  return result;
 }
 - (SCAutoReentryRspBuilder*) clear {
-  self.resultScautoReentryRsp = [[SCAutoReentryRsp alloc] init];
+  self.result = [[SCAutoReentryRsp alloc] init];
   return self;
 }
 - (SCAutoReentryRspBuilder*) clone {
-  return [SCAutoReentryRsp builderWithPrototype:resultScautoReentryRsp];
+  return [SCAutoReentryRsp builderWithPrototype:result];
 }
 - (SCAutoReentryRsp*) defaultInstance {
   return [SCAutoReentryRsp defaultInstance];
@@ -15932,8 +15222,8 @@ static SCAutoReentryRsp* defaultSCAutoReentryRspInstance = nil;
   return [self buildPartial];
 }
 - (SCAutoReentryRsp*) buildPartial {
-  SCAutoReentryRsp* returnMe = resultScautoReentryRsp;
-  self.resultScautoReentryRsp = nil;
+  SCAutoReentryRsp* returnMe = result;
+  self.result = nil;
   return returnMe;
 }
 - (SCAutoReentryRspBuilder*) mergeFrom:(SCAutoReentryRsp*) other {
@@ -15991,51 +15281,51 @@ static SCAutoReentryRsp* defaultSCAutoReentryRspInstance = nil;
   }
 }
 - (BOOL) hasEErrCode {
-  return resultScautoReentryRsp.hasEErrCode;
+  return result.hasEErrCode;
 }
 - (ERROR_CODE_TYPE) eErrCode {
-  return resultScautoReentryRsp.eErrCode;
+  return result.eErrCode;
 }
 - (SCAutoReentryRspBuilder*) setEErrCode:(ERROR_CODE_TYPE) value {
-  resultScautoReentryRsp.hasEErrCode = YES;
-  resultScautoReentryRsp.eErrCode = value;
+  result.hasEErrCode = YES;
+  result.eErrCode = value;
   return self;
 }
 - (SCAutoReentryRspBuilder*) clearEErrCode {
-  resultScautoReentryRsp.hasEErrCode = NO;
-  resultScautoReentryRsp.eErrCode = ERROR_CODE_TYPEErrorCodeTypeSuccess;
+  result.hasEErrCode = NO;
+  result.eErrCode = ERROR_CODE_TYPEErrorCodeTypeSuccess;
   return self;
 }
 - (BOOL) hasLMttgameRoomId {
-  return resultScautoReentryRsp.hasLMttgameRoomId;
+  return result.hasLMttgameRoomId;
 }
 - (SInt64) lMttgameRoomId {
-  return resultScautoReentryRsp.lMttgameRoomId;
+  return result.lMttgameRoomId;
 }
 - (SCAutoReentryRspBuilder*) setLMttgameRoomId:(SInt64) value {
-  resultScautoReentryRsp.hasLMttgameRoomId = YES;
-  resultScautoReentryRsp.lMttgameRoomId = value;
+  result.hasLMttgameRoomId = YES;
+  result.lMttgameRoomId = value;
   return self;
 }
 - (SCAutoReentryRspBuilder*) clearLMttgameRoomId {
-  resultScautoReentryRsp.hasLMttgameRoomId = NO;
-  resultScautoReentryRsp.lMttgameRoomId = 0L;
+  result.hasLMttgameRoomId = NO;
+  result.lMttgameRoomId = 0L;
   return self;
 }
 - (BOOL) hasBAutoReentry {
-  return resultScautoReentryRsp.hasBAutoReentry;
+  return result.hasBAutoReentry;
 }
 - (SInt32) bAutoReentry {
-  return resultScautoReentryRsp.bAutoReentry;
+  return result.bAutoReentry;
 }
 - (SCAutoReentryRspBuilder*) setBAutoReentry:(SInt32) value {
-  resultScautoReentryRsp.hasBAutoReentry = YES;
-  resultScautoReentryRsp.bAutoReentry = value;
+  result.hasBAutoReentry = YES;
+  result.bAutoReentry = value;
   return self;
 }
 - (SCAutoReentryRspBuilder*) clearBAutoReentry {
-  resultScautoReentryRsp.hasBAutoReentry = NO;
-  resultScautoReentryRsp.bAutoReentry = 0;
+  result.hasBAutoReentry = NO;
+  result.bAutoReentry = 0;
   return self;
 }
 @end
@@ -16050,18 +15340,18 @@ static SCAutoReentryRsp* defaultSCAutoReentryRspInstance = nil;
 - (BOOL) hasUuid {
   return !!hasUuid_;
 }
-- (void) setHasUuid:(BOOL) _value_ {
-  hasUuid_ = !!_value_;
+- (void) setHasUuid:(BOOL) value_ {
+  hasUuid_ = !!value_;
 }
 @synthesize uuid;
 - (BOOL) hasLMttgameRoomId {
   return !!hasLMttgameRoomId_;
 }
-- (void) setHasLMttgameRoomId:(BOOL) _value_ {
-  hasLMttgameRoomId_ = !!_value_;
+- (void) setHasLMttgameRoomId:(BOOL) value_ {
+  hasLMttgameRoomId_ = !!value_;
 }
 @synthesize lMttgameRoomId;
-- (instancetype) init {
+- (id) init {
   if ((self = [super init])) {
     self.uuid = 0L;
     self.lMttgameRoomId = 0L;
@@ -16074,10 +15364,10 @@ static CSGetMTTSetting* defaultCSGetMTTSettingInstance = nil;
     defaultCSGetMTTSettingInstance = [[CSGetMTTSetting alloc] init];
   }
 }
-+ (instancetype) defaultInstance {
++ (CSGetMTTSetting*) defaultInstance {
   return defaultCSGetMTTSettingInstance;
 }
-- (instancetype) defaultInstance {
+- (CSGetMTTSetting*) defaultInstance {
   return defaultCSGetMTTSettingInstance;
 }
 - (BOOL) isInitialized {
@@ -16154,15 +15444,6 @@ static CSGetMTTSetting* defaultCSGetMTTSettingInstance = nil;
   }
   [self.unknownFields writeDescriptionTo:output withIndent:indent];
 }
-- (void) storeInDictionary:(NSMutableDictionary *)dictionary {
-  if (self.hasUuid) {
-    [dictionary setObject: [NSNumber numberWithLongLong:self.uuid] forKey: @"uuid"];
-  }
-  if (self.hasLMttgameRoomId) {
-    [dictionary setObject: [NSNumber numberWithLongLong:self.lMttgameRoomId] forKey: @"lMttgameRoomId"];
-  }
-  [self.unknownFields storeInDictionary:dictionary];
-}
 - (BOOL) isEqual:(id)other {
   if (other == self) {
     return YES;
@@ -16192,26 +15473,26 @@ static CSGetMTTSetting* defaultCSGetMTTSettingInstance = nil;
 @end
 
 @interface CSGetMTTSettingBuilder()
-@property (strong) CSGetMTTSetting* resultCsgetMttsetting;
+@property (strong) CSGetMTTSetting* result;
 @end
 
 @implementation CSGetMTTSettingBuilder
-@synthesize resultCsgetMttsetting;
-- (instancetype) init {
+@synthesize result;
+- (id) init {
   if ((self = [super init])) {
-    self.resultCsgetMttsetting = [[CSGetMTTSetting alloc] init];
+    self.result = [[CSGetMTTSetting alloc] init];
   }
   return self;
 }
 - (PBGeneratedMessage*) internalGetResult {
-  return resultCsgetMttsetting;
+  return result;
 }
 - (CSGetMTTSettingBuilder*) clear {
-  self.resultCsgetMttsetting = [[CSGetMTTSetting alloc] init];
+  self.result = [[CSGetMTTSetting alloc] init];
   return self;
 }
 - (CSGetMTTSettingBuilder*) clone {
-  return [CSGetMTTSetting builderWithPrototype:resultCsgetMttsetting];
+  return [CSGetMTTSetting builderWithPrototype:result];
 }
 - (CSGetMTTSetting*) defaultInstance {
   return [CSGetMTTSetting defaultInstance];
@@ -16221,8 +15502,8 @@ static CSGetMTTSetting* defaultCSGetMTTSettingInstance = nil;
   return [self buildPartial];
 }
 - (CSGetMTTSetting*) buildPartial {
-  CSGetMTTSetting* returnMe = resultCsgetMttsetting;
-  self.resultCsgetMttsetting = nil;
+  CSGetMTTSetting* returnMe = result;
+  self.result = nil;
   return returnMe;
 }
 - (CSGetMTTSettingBuilder*) mergeFrom:(CSGetMTTSetting*) other {
@@ -16268,35 +15549,35 @@ static CSGetMTTSetting* defaultCSGetMTTSettingInstance = nil;
   }
 }
 - (BOOL) hasUuid {
-  return resultCsgetMttsetting.hasUuid;
+  return result.hasUuid;
 }
 - (SInt64) uuid {
-  return resultCsgetMttsetting.uuid;
+  return result.uuid;
 }
 - (CSGetMTTSettingBuilder*) setUuid:(SInt64) value {
-  resultCsgetMttsetting.hasUuid = YES;
-  resultCsgetMttsetting.uuid = value;
+  result.hasUuid = YES;
+  result.uuid = value;
   return self;
 }
 - (CSGetMTTSettingBuilder*) clearUuid {
-  resultCsgetMttsetting.hasUuid = NO;
-  resultCsgetMttsetting.uuid = 0L;
+  result.hasUuid = NO;
+  result.uuid = 0L;
   return self;
 }
 - (BOOL) hasLMttgameRoomId {
-  return resultCsgetMttsetting.hasLMttgameRoomId;
+  return result.hasLMttgameRoomId;
 }
 - (SInt64) lMttgameRoomId {
-  return resultCsgetMttsetting.lMttgameRoomId;
+  return result.lMttgameRoomId;
 }
 - (CSGetMTTSettingBuilder*) setLMttgameRoomId:(SInt64) value {
-  resultCsgetMttsetting.hasLMttgameRoomId = YES;
-  resultCsgetMttsetting.lMttgameRoomId = value;
+  result.hasLMttgameRoomId = YES;
+  result.lMttgameRoomId = value;
   return self;
 }
 - (CSGetMTTSettingBuilder*) clearLMttgameRoomId {
-  resultCsgetMttsetting.hasLMttgameRoomId = NO;
-  resultCsgetMttsetting.lMttgameRoomId = 0L;
+  result.hasLMttgameRoomId = NO;
+  result.lMttgameRoomId = 0L;
   return self;
 }
 @end
@@ -16312,25 +15593,25 @@ static CSGetMTTSetting* defaultCSGetMTTSettingInstance = nil;
 - (BOOL) hasEErrCode {
   return !!hasEErrCode_;
 }
-- (void) setHasEErrCode:(BOOL) _value_ {
-  hasEErrCode_ = !!_value_;
+- (void) setHasEErrCode:(BOOL) value_ {
+  hasEErrCode_ = !!value_;
 }
 @synthesize eErrCode;
 - (BOOL) hasLMttgameRoomId {
   return !!hasLMttgameRoomId_;
 }
-- (void) setHasLMttgameRoomId:(BOOL) _value_ {
-  hasLMttgameRoomId_ = !!_value_;
+- (void) setHasLMttgameRoomId:(BOOL) value_ {
+  hasLMttgameRoomId_ = !!value_;
 }
 @synthesize lMttgameRoomId;
 - (BOOL) hasBAutoReentry {
   return !!hasBAutoReentry_;
 }
-- (void) setHasBAutoReentry:(BOOL) _value_ {
-  hasBAutoReentry_ = !!_value_;
+- (void) setHasBAutoReentry:(BOOL) value_ {
+  hasBAutoReentry_ = !!value_;
 }
 @synthesize bAutoReentry;
-- (instancetype) init {
+- (id) init {
   if ((self = [super init])) {
     self.eErrCode = ERROR_CODE_TYPEErrorCodeTypeSuccess;
     self.lMttgameRoomId = 0L;
@@ -16344,10 +15625,10 @@ static SCGetMTTSettingRsp* defaultSCGetMTTSettingRspInstance = nil;
     defaultSCGetMTTSettingRspInstance = [[SCGetMTTSettingRsp alloc] init];
   }
 }
-+ (instancetype) defaultInstance {
++ (SCGetMTTSettingRsp*) defaultInstance {
   return defaultSCGetMTTSettingRspInstance;
 }
-- (instancetype) defaultInstance {
+- (SCGetMTTSettingRsp*) defaultInstance {
   return defaultSCGetMTTSettingRspInstance;
 }
 - (BOOL) isInitialized {
@@ -16420,7 +15701,7 @@ static SCGetMTTSettingRsp* defaultSCGetMTTSettingRspInstance = nil;
 }
 - (void) writeDescriptionTo:(NSMutableString*) output withIndent:(NSString*) indent {
   if (self.hasEErrCode) {
-    [output appendFormat:@"%@%@: %@\n", indent, @"eErrCode", NSStringFromERROR_CODE_TYPE(self.eErrCode)];
+    [output appendFormat:@"%@%@: %d\n", indent, @"eErrCode", self.eErrCode];
   }
   if (self.hasLMttgameRoomId) {
     [output appendFormat:@"%@%@: %@\n", indent, @"lMttgameRoomId", [NSNumber numberWithLongLong:self.lMttgameRoomId]];
@@ -16429,18 +15710,6 @@ static SCGetMTTSettingRsp* defaultSCGetMTTSettingRspInstance = nil;
     [output appendFormat:@"%@%@: %@\n", indent, @"bAutoReentry", [NSNumber numberWithInteger:self.bAutoReentry]];
   }
   [self.unknownFields writeDescriptionTo:output withIndent:indent];
-}
-- (void) storeInDictionary:(NSMutableDictionary *)dictionary {
-  if (self.hasEErrCode) {
-    [dictionary setObject: @(self.eErrCode) forKey: @"eErrCode"];
-  }
-  if (self.hasLMttgameRoomId) {
-    [dictionary setObject: [NSNumber numberWithLongLong:self.lMttgameRoomId] forKey: @"lMttgameRoomId"];
-  }
-  if (self.hasBAutoReentry) {
-    [dictionary setObject: [NSNumber numberWithInteger:self.bAutoReentry] forKey: @"bAutoReentry"];
-  }
-  [self.unknownFields storeInDictionary:dictionary];
 }
 - (BOOL) isEqual:(id)other {
   if (other == self) {
@@ -16476,26 +15745,26 @@ static SCGetMTTSettingRsp* defaultSCGetMTTSettingRspInstance = nil;
 @end
 
 @interface SCGetMTTSettingRspBuilder()
-@property (strong) SCGetMTTSettingRsp* resultScgetMttsettingRsp;
+@property (strong) SCGetMTTSettingRsp* result;
 @end
 
 @implementation SCGetMTTSettingRspBuilder
-@synthesize resultScgetMttsettingRsp;
-- (instancetype) init {
+@synthesize result;
+- (id) init {
   if ((self = [super init])) {
-    self.resultScgetMttsettingRsp = [[SCGetMTTSettingRsp alloc] init];
+    self.result = [[SCGetMTTSettingRsp alloc] init];
   }
   return self;
 }
 - (PBGeneratedMessage*) internalGetResult {
-  return resultScgetMttsettingRsp;
+  return result;
 }
 - (SCGetMTTSettingRspBuilder*) clear {
-  self.resultScgetMttsettingRsp = [[SCGetMTTSettingRsp alloc] init];
+  self.result = [[SCGetMTTSettingRsp alloc] init];
   return self;
 }
 - (SCGetMTTSettingRspBuilder*) clone {
-  return [SCGetMTTSettingRsp builderWithPrototype:resultScgetMttsettingRsp];
+  return [SCGetMTTSettingRsp builderWithPrototype:result];
 }
 - (SCGetMTTSettingRsp*) defaultInstance {
   return [SCGetMTTSettingRsp defaultInstance];
@@ -16505,8 +15774,8 @@ static SCGetMTTSettingRsp* defaultSCGetMTTSettingRspInstance = nil;
   return [self buildPartial];
 }
 - (SCGetMTTSettingRsp*) buildPartial {
-  SCGetMTTSettingRsp* returnMe = resultScgetMttsettingRsp;
-  self.resultScgetMttsettingRsp = nil;
+  SCGetMTTSettingRsp* returnMe = result;
+  self.result = nil;
   return returnMe;
 }
 - (SCGetMTTSettingRspBuilder*) mergeFrom:(SCGetMTTSettingRsp*) other {
@@ -16564,51 +15833,51 @@ static SCGetMTTSettingRsp* defaultSCGetMTTSettingRspInstance = nil;
   }
 }
 - (BOOL) hasEErrCode {
-  return resultScgetMttsettingRsp.hasEErrCode;
+  return result.hasEErrCode;
 }
 - (ERROR_CODE_TYPE) eErrCode {
-  return resultScgetMttsettingRsp.eErrCode;
+  return result.eErrCode;
 }
 - (SCGetMTTSettingRspBuilder*) setEErrCode:(ERROR_CODE_TYPE) value {
-  resultScgetMttsettingRsp.hasEErrCode = YES;
-  resultScgetMttsettingRsp.eErrCode = value;
+  result.hasEErrCode = YES;
+  result.eErrCode = value;
   return self;
 }
 - (SCGetMTTSettingRspBuilder*) clearEErrCode {
-  resultScgetMttsettingRsp.hasEErrCode = NO;
-  resultScgetMttsettingRsp.eErrCode = ERROR_CODE_TYPEErrorCodeTypeSuccess;
+  result.hasEErrCode = NO;
+  result.eErrCode = ERROR_CODE_TYPEErrorCodeTypeSuccess;
   return self;
 }
 - (BOOL) hasLMttgameRoomId {
-  return resultScgetMttsettingRsp.hasLMttgameRoomId;
+  return result.hasLMttgameRoomId;
 }
 - (SInt64) lMttgameRoomId {
-  return resultScgetMttsettingRsp.lMttgameRoomId;
+  return result.lMttgameRoomId;
 }
 - (SCGetMTTSettingRspBuilder*) setLMttgameRoomId:(SInt64) value {
-  resultScgetMttsettingRsp.hasLMttgameRoomId = YES;
-  resultScgetMttsettingRsp.lMttgameRoomId = value;
+  result.hasLMttgameRoomId = YES;
+  result.lMttgameRoomId = value;
   return self;
 }
 - (SCGetMTTSettingRspBuilder*) clearLMttgameRoomId {
-  resultScgetMttsettingRsp.hasLMttgameRoomId = NO;
-  resultScgetMttsettingRsp.lMttgameRoomId = 0L;
+  result.hasLMttgameRoomId = NO;
+  result.lMttgameRoomId = 0L;
   return self;
 }
 - (BOOL) hasBAutoReentry {
-  return resultScgetMttsettingRsp.hasBAutoReentry;
+  return result.hasBAutoReentry;
 }
 - (SInt32) bAutoReentry {
-  return resultScgetMttsettingRsp.bAutoReentry;
+  return result.bAutoReentry;
 }
 - (SCGetMTTSettingRspBuilder*) setBAutoReentry:(SInt32) value {
-  resultScgetMttsettingRsp.hasBAutoReentry = YES;
-  resultScgetMttsettingRsp.bAutoReentry = value;
+  result.hasBAutoReentry = YES;
+  result.bAutoReentry = value;
   return self;
 }
 - (SCGetMTTSettingRspBuilder*) clearBAutoReentry {
-  resultScgetMttsettingRsp.hasBAutoReentry = NO;
-  resultScgetMttsettingRsp.bAutoReentry = 0;
+  result.hasBAutoReentry = NO;
+  result.bAutoReentry = 0;
   return self;
 }
 @end
@@ -16622,11 +15891,11 @@ static SCGetMTTSettingRsp* defaultSCGetMTTSettingRspInstance = nil;
 - (BOOL) hasLGameRoomId {
   return !!hasLGameRoomId_;
 }
-- (void) setHasLGameRoomId:(BOOL) _value_ {
-  hasLGameRoomId_ = !!_value_;
+- (void) setHasLGameRoomId:(BOOL) value_ {
+  hasLGameRoomId_ = !!value_;
 }
 @synthesize lGameRoomId;
-- (instancetype) init {
+- (id) init {
   if ((self = [super init])) {
     self.lGameRoomId = 0L;
   }
@@ -16638,10 +15907,10 @@ static BlindRaiseInfo* defaultBlindRaiseInfoInstance = nil;
     defaultBlindRaiseInfoInstance = [[BlindRaiseInfo alloc] init];
   }
 }
-+ (instancetype) defaultInstance {
++ (BlindRaiseInfo*) defaultInstance {
   return defaultBlindRaiseInfoInstance;
 }
-- (instancetype) defaultInstance {
+- (BlindRaiseInfo*) defaultInstance {
   return defaultBlindRaiseInfoInstance;
 }
 - (BOOL) isInitialized {
@@ -16706,12 +15975,6 @@ static BlindRaiseInfo* defaultBlindRaiseInfoInstance = nil;
   }
   [self.unknownFields writeDescriptionTo:output withIndent:indent];
 }
-- (void) storeInDictionary:(NSMutableDictionary *)dictionary {
-  if (self.hasLGameRoomId) {
-    [dictionary setObject: [NSNumber numberWithLongLong:self.lGameRoomId] forKey: @"lGameRoomId"];
-  }
-  [self.unknownFields storeInDictionary:dictionary];
-}
 - (BOOL) isEqual:(id)other {
   if (other == self) {
     return YES;
@@ -16736,26 +15999,26 @@ static BlindRaiseInfo* defaultBlindRaiseInfoInstance = nil;
 @end
 
 @interface BlindRaiseInfoBuilder()
-@property (strong) BlindRaiseInfo* resultBlindRaiseInfo;
+@property (strong) BlindRaiseInfo* result;
 @end
 
 @implementation BlindRaiseInfoBuilder
-@synthesize resultBlindRaiseInfo;
-- (instancetype) init {
+@synthesize result;
+- (id) init {
   if ((self = [super init])) {
-    self.resultBlindRaiseInfo = [[BlindRaiseInfo alloc] init];
+    self.result = [[BlindRaiseInfo alloc] init];
   }
   return self;
 }
 - (PBGeneratedMessage*) internalGetResult {
-  return resultBlindRaiseInfo;
+  return result;
 }
 - (BlindRaiseInfoBuilder*) clear {
-  self.resultBlindRaiseInfo = [[BlindRaiseInfo alloc] init];
+  self.result = [[BlindRaiseInfo alloc] init];
   return self;
 }
 - (BlindRaiseInfoBuilder*) clone {
-  return [BlindRaiseInfo builderWithPrototype:resultBlindRaiseInfo];
+  return [BlindRaiseInfo builderWithPrototype:result];
 }
 - (BlindRaiseInfo*) defaultInstance {
   return [BlindRaiseInfo defaultInstance];
@@ -16765,8 +16028,8 @@ static BlindRaiseInfo* defaultBlindRaiseInfoInstance = nil;
   return [self buildPartial];
 }
 - (BlindRaiseInfo*) buildPartial {
-  BlindRaiseInfo* returnMe = resultBlindRaiseInfo;
-  self.resultBlindRaiseInfo = nil;
+  BlindRaiseInfo* returnMe = result;
+  self.result = nil;
   return returnMe;
 }
 - (BlindRaiseInfoBuilder*) mergeFrom:(BlindRaiseInfo*) other {
@@ -16805,19 +16068,19 @@ static BlindRaiseInfo* defaultBlindRaiseInfoInstance = nil;
   }
 }
 - (BOOL) hasLGameRoomId {
-  return resultBlindRaiseInfo.hasLGameRoomId;
+  return result.hasLGameRoomId;
 }
 - (SInt64) lGameRoomId {
-  return resultBlindRaiseInfo.lGameRoomId;
+  return result.lGameRoomId;
 }
 - (BlindRaiseInfoBuilder*) setLGameRoomId:(SInt64) value {
-  resultBlindRaiseInfo.hasLGameRoomId = YES;
-  resultBlindRaiseInfo.lGameRoomId = value;
+  result.hasLGameRoomId = YES;
+  result.lGameRoomId = value;
   return self;
 }
 - (BlindRaiseInfoBuilder*) clearLGameRoomId {
-  resultBlindRaiseInfo.hasLGameRoomId = NO;
-  resultBlindRaiseInfo.lGameRoomId = 0L;
+  result.hasLGameRoomId = NO;
+  result.lGameRoomId = 0L;
   return self;
 }
 @end
@@ -16841,81 +16104,81 @@ static BlindRaiseInfo* defaultBlindRaiseInfoInstance = nil;
 - (BOOL) hasLMsgId {
   return !!hasLMsgId_;
 }
-- (void) setHasLMsgId:(BOOL) _value_ {
-  hasLMsgId_ = !!_value_;
+- (void) setHasLMsgId:(BOOL) value_ {
+  hasLMsgId_ = !!value_;
 }
 @synthesize lMsgId;
 - (BOOL) hasEMttgameMessageType {
   return !!hasEMttgameMessageType_;
 }
-- (void) setHasEMttgameMessageType:(BOOL) _value_ {
-  hasEMttgameMessageType_ = !!_value_;
+- (void) setHasEMttgameMessageType:(BOOL) value_ {
+  hasEMttgameMessageType_ = !!value_;
 }
 @synthesize eMttgameMessageType;
 - (BOOL) hasLFromUuid {
   return !!hasLFromUuid_;
 }
-- (void) setHasLFromUuid:(BOOL) _value_ {
-  hasLFromUuid_ = !!_value_;
+- (void) setHasLFromUuid:(BOOL) value_ {
+  hasLFromUuid_ = !!value_;
 }
 @synthesize lFromUuid;
 - (BOOL) hasSMsg {
   return !!hasSMsg_;
 }
-- (void) setHasSMsg:(BOOL) _value_ {
-  hasSMsg_ = !!_value_;
+- (void) setHasSMsg:(BOOL) value_ {
+  hasSMsg_ = !!value_;
 }
 @synthesize sMsg;
 - (BOOL) hasLCreateTime {
   return !!hasLCreateTime_;
 }
-- (void) setHasLCreateTime:(BOOL) _value_ {
-  hasLCreateTime_ = !!_value_;
+- (void) setHasLCreateTime:(BOOL) value_ {
+  hasLCreateTime_ = !!value_;
 }
 @synthesize lCreateTime;
 - (BOOL) hasLMttgameRoomId {
   return !!hasLMttgameRoomId_;
 }
-- (void) setHasLMttgameRoomId:(BOOL) _value_ {
-  hasLMttgameRoomId_ = !!_value_;
+- (void) setHasLMttgameRoomId:(BOOL) value_ {
+  hasLMttgameRoomId_ = !!value_;
 }
 @synthesize lMttgameRoomId;
 - (BOOL) hasSMtttitle {
   return !!hasSMtttitle_;
 }
-- (void) setHasSMtttitle:(BOOL) _value_ {
-  hasSMtttitle_ = !!_value_;
+- (void) setHasSMtttitle:(BOOL) value_ {
+  hasSMtttitle_ = !!value_;
 }
 @synthesize sMtttitle;
 - (BOOL) hasStGameRoomInfo {
   return !!hasStGameRoomInfo_;
 }
-- (void) setHasStGameRoomInfo:(BOOL) _value_ {
-  hasStGameRoomInfo_ = !!_value_;
+- (void) setHasStGameRoomInfo:(BOOL) value_ {
+  hasStGameRoomInfo_ = !!value_;
 }
 @synthesize stGameRoomInfo;
 - (BOOL) hasIRank {
   return !!hasIRank_;
 }
-- (void) setHasIRank:(BOOL) _value_ {
-  hasIRank_ = !!_value_;
+- (void) setHasIRank:(BOOL) value_ {
+  hasIRank_ = !!value_;
 }
 @synthesize iRank;
 - (BOOL) hasStMttblindLevelInfo {
   return !!hasStMttblindLevelInfo_;
 }
-- (void) setHasStMttblindLevelInfo:(BOOL) _value_ {
-  hasStMttblindLevelInfo_ = !!_value_;
+- (void) setHasStMttblindLevelInfo:(BOOL) value_ {
+  hasStMttblindLevelInfo_ = !!value_;
 }
 @synthesize stMttblindLevelInfo;
 - (BOOL) hasLFromGameRoomId {
   return !!hasLFromGameRoomId_;
 }
-- (void) setHasLFromGameRoomId:(BOOL) _value_ {
-  hasLFromGameRoomId_ = !!_value_;
+- (void) setHasLFromGameRoomId:(BOOL) value_ {
+  hasLFromGameRoomId_ = !!value_;
 }
 @synthesize lFromGameRoomId;
-- (instancetype) init {
+- (id) init {
   if ((self = [super init])) {
     self.lMsgId = 0L;
     self.eMttgameMessageType = MTT_GAME_ROOM_MESSAGE_TYPEMttGameRoomMessageMttStart;
@@ -16937,10 +16200,10 @@ static MTTGameRoomPushMsg* defaultMTTGameRoomPushMsgInstance = nil;
     defaultMTTGameRoomPushMsgInstance = [[MTTGameRoomPushMsg alloc] init];
   }
 }
-+ (instancetype) defaultInstance {
++ (MTTGameRoomPushMsg*) defaultInstance {
   return defaultMTTGameRoomPushMsgInstance;
 }
-- (instancetype) defaultInstance {
+- (MTTGameRoomPushMsg*) defaultInstance {
   return defaultMTTGameRoomPushMsgInstance;
 }
 - (BOOL) isInitialized {
@@ -17083,7 +16346,7 @@ static MTTGameRoomPushMsg* defaultMTTGameRoomPushMsgInstance = nil;
     [output appendFormat:@"%@%@: %@\n", indent, @"lMsgId", [NSNumber numberWithLongLong:self.lMsgId]];
   }
   if (self.hasEMttgameMessageType) {
-    [output appendFormat:@"%@%@: %@\n", indent, @"eMttgameMessageType", NSStringFromMTT_GAME_ROOM_MESSAGE_TYPE(self.eMttgameMessageType)];
+    [output appendFormat:@"%@%@: %d\n", indent, @"eMttgameMessageType", self.eMttgameMessageType];
   }
   if (self.hasLFromUuid) {
     [output appendFormat:@"%@%@: %@\n", indent, @"lFromUuid", [NSNumber numberWithLongLong:self.lFromUuid]];
@@ -17119,46 +16382,6 @@ static MTTGameRoomPushMsg* defaultMTTGameRoomPushMsgInstance = nil;
     [output appendFormat:@"%@%@: %@\n", indent, @"lFromGameRoomId", [NSNumber numberWithLongLong:self.lFromGameRoomId]];
   }
   [self.unknownFields writeDescriptionTo:output withIndent:indent];
-}
-- (void) storeInDictionary:(NSMutableDictionary *)dictionary {
-  if (self.hasLMsgId) {
-    [dictionary setObject: [NSNumber numberWithLongLong:self.lMsgId] forKey: @"lMsgId"];
-  }
-  if (self.hasEMttgameMessageType) {
-    [dictionary setObject: @(self.eMttgameMessageType) forKey: @"eMttgameMessageType"];
-  }
-  if (self.hasLFromUuid) {
-    [dictionary setObject: [NSNumber numberWithLongLong:self.lFromUuid] forKey: @"lFromUuid"];
-  }
-  if (self.hasSMsg) {
-    [dictionary setObject: self.sMsg forKey: @"sMsg"];
-  }
-  if (self.hasLCreateTime) {
-    [dictionary setObject: [NSNumber numberWithLongLong:self.lCreateTime] forKey: @"lCreateTime"];
-  }
-  if (self.hasLMttgameRoomId) {
-    [dictionary setObject: [NSNumber numberWithLongLong:self.lMttgameRoomId] forKey: @"lMttgameRoomId"];
-  }
-  if (self.hasSMtttitle) {
-    [dictionary setObject: self.sMtttitle forKey: @"sMtttitle"];
-  }
-  if (self.hasStGameRoomInfo) {
-   NSMutableDictionary *messageDictionary = [NSMutableDictionary dictionary]; 
-   [self.stGameRoomInfo storeInDictionary:messageDictionary];
-   [dictionary setObject:[NSDictionary dictionaryWithDictionary:messageDictionary] forKey:@"stGameRoomInfo"];
-  }
-  if (self.hasIRank) {
-    [dictionary setObject: [NSNumber numberWithInteger:self.iRank] forKey: @"iRank"];
-  }
-  if (self.hasStMttblindLevelInfo) {
-   NSMutableDictionary *messageDictionary = [NSMutableDictionary dictionary]; 
-   [self.stMttblindLevelInfo storeInDictionary:messageDictionary];
-   [dictionary setObject:[NSDictionary dictionaryWithDictionary:messageDictionary] forKey:@"stMttblindLevelInfo"];
-  }
-  if (self.hasLFromGameRoomId) {
-    [dictionary setObject: [NSNumber numberWithLongLong:self.lFromGameRoomId] forKey: @"lFromGameRoomId"];
-  }
-  [self.unknownFields storeInDictionary:dictionary];
 }
 - (BOOL) isEqual:(id)other {
   if (other == self) {
@@ -17234,26 +16457,26 @@ static MTTGameRoomPushMsg* defaultMTTGameRoomPushMsgInstance = nil;
 @end
 
 @interface MTTGameRoomPushMsgBuilder()
-@property (strong) MTTGameRoomPushMsg* resultMttgameRoomPushMsg;
+@property (strong) MTTGameRoomPushMsg* result;
 @end
 
 @implementation MTTGameRoomPushMsgBuilder
-@synthesize resultMttgameRoomPushMsg;
-- (instancetype) init {
+@synthesize result;
+- (id) init {
   if ((self = [super init])) {
-    self.resultMttgameRoomPushMsg = [[MTTGameRoomPushMsg alloc] init];
+    self.result = [[MTTGameRoomPushMsg alloc] init];
   }
   return self;
 }
 - (PBGeneratedMessage*) internalGetResult {
-  return resultMttgameRoomPushMsg;
+  return result;
 }
 - (MTTGameRoomPushMsgBuilder*) clear {
-  self.resultMttgameRoomPushMsg = [[MTTGameRoomPushMsg alloc] init];
+  self.result = [[MTTGameRoomPushMsg alloc] init];
   return self;
 }
 - (MTTGameRoomPushMsgBuilder*) clone {
-  return [MTTGameRoomPushMsg builderWithPrototype:resultMttgameRoomPushMsg];
+  return [MTTGameRoomPushMsg builderWithPrototype:result];
 }
 - (MTTGameRoomPushMsg*) defaultInstance {
   return [MTTGameRoomPushMsg defaultInstance];
@@ -17263,8 +16486,8 @@ static MTTGameRoomPushMsg* defaultMTTGameRoomPushMsgInstance = nil;
   return [self buildPartial];
 }
 - (MTTGameRoomPushMsg*) buildPartial {
-  MTTGameRoomPushMsg* returnMe = resultMttgameRoomPushMsg;
-  self.resultMttgameRoomPushMsg = nil;
+  MTTGameRoomPushMsg* returnMe = result;
+  self.result = nil;
   return returnMe;
 }
 - (MTTGameRoomPushMsgBuilder*) mergeFrom:(MTTGameRoomPushMsg*) other {
@@ -17388,220 +16611,220 @@ static MTTGameRoomPushMsg* defaultMTTGameRoomPushMsgInstance = nil;
   }
 }
 - (BOOL) hasLMsgId {
-  return resultMttgameRoomPushMsg.hasLMsgId;
+  return result.hasLMsgId;
 }
 - (SInt64) lMsgId {
-  return resultMttgameRoomPushMsg.lMsgId;
+  return result.lMsgId;
 }
 - (MTTGameRoomPushMsgBuilder*) setLMsgId:(SInt64) value {
-  resultMttgameRoomPushMsg.hasLMsgId = YES;
-  resultMttgameRoomPushMsg.lMsgId = value;
+  result.hasLMsgId = YES;
+  result.lMsgId = value;
   return self;
 }
 - (MTTGameRoomPushMsgBuilder*) clearLMsgId {
-  resultMttgameRoomPushMsg.hasLMsgId = NO;
-  resultMttgameRoomPushMsg.lMsgId = 0L;
+  result.hasLMsgId = NO;
+  result.lMsgId = 0L;
   return self;
 }
 - (BOOL) hasEMttgameMessageType {
-  return resultMttgameRoomPushMsg.hasEMttgameMessageType;
+  return result.hasEMttgameMessageType;
 }
 - (MTT_GAME_ROOM_MESSAGE_TYPE) eMttgameMessageType {
-  return resultMttgameRoomPushMsg.eMttgameMessageType;
+  return result.eMttgameMessageType;
 }
 - (MTTGameRoomPushMsgBuilder*) setEMttgameMessageType:(MTT_GAME_ROOM_MESSAGE_TYPE) value {
-  resultMttgameRoomPushMsg.hasEMttgameMessageType = YES;
-  resultMttgameRoomPushMsg.eMttgameMessageType = value;
+  result.hasEMttgameMessageType = YES;
+  result.eMttgameMessageType = value;
   return self;
 }
 - (MTTGameRoomPushMsgBuilder*) clearEMttgameMessageType {
-  resultMttgameRoomPushMsg.hasEMttgameMessageType = NO;
-  resultMttgameRoomPushMsg.eMttgameMessageType = MTT_GAME_ROOM_MESSAGE_TYPEMttGameRoomMessageMttStart;
+  result.hasEMttgameMessageType = NO;
+  result.eMttgameMessageType = MTT_GAME_ROOM_MESSAGE_TYPEMttGameRoomMessageMttStart;
   return self;
 }
 - (BOOL) hasLFromUuid {
-  return resultMttgameRoomPushMsg.hasLFromUuid;
+  return result.hasLFromUuid;
 }
 - (SInt64) lFromUuid {
-  return resultMttgameRoomPushMsg.lFromUuid;
+  return result.lFromUuid;
 }
 - (MTTGameRoomPushMsgBuilder*) setLFromUuid:(SInt64) value {
-  resultMttgameRoomPushMsg.hasLFromUuid = YES;
-  resultMttgameRoomPushMsg.lFromUuid = value;
+  result.hasLFromUuid = YES;
+  result.lFromUuid = value;
   return self;
 }
 - (MTTGameRoomPushMsgBuilder*) clearLFromUuid {
-  resultMttgameRoomPushMsg.hasLFromUuid = NO;
-  resultMttgameRoomPushMsg.lFromUuid = 0L;
+  result.hasLFromUuid = NO;
+  result.lFromUuid = 0L;
   return self;
 }
 - (BOOL) hasSMsg {
-  return resultMttgameRoomPushMsg.hasSMsg;
+  return result.hasSMsg;
 }
 - (NSString*) sMsg {
-  return resultMttgameRoomPushMsg.sMsg;
+  return result.sMsg;
 }
 - (MTTGameRoomPushMsgBuilder*) setSMsg:(NSString*) value {
-  resultMttgameRoomPushMsg.hasSMsg = YES;
-  resultMttgameRoomPushMsg.sMsg = value;
+  result.hasSMsg = YES;
+  result.sMsg = value;
   return self;
 }
 - (MTTGameRoomPushMsgBuilder*) clearSMsg {
-  resultMttgameRoomPushMsg.hasSMsg = NO;
-  resultMttgameRoomPushMsg.sMsg = @"";
+  result.hasSMsg = NO;
+  result.sMsg = @"";
   return self;
 }
 - (BOOL) hasLCreateTime {
-  return resultMttgameRoomPushMsg.hasLCreateTime;
+  return result.hasLCreateTime;
 }
 - (SInt64) lCreateTime {
-  return resultMttgameRoomPushMsg.lCreateTime;
+  return result.lCreateTime;
 }
 - (MTTGameRoomPushMsgBuilder*) setLCreateTime:(SInt64) value {
-  resultMttgameRoomPushMsg.hasLCreateTime = YES;
-  resultMttgameRoomPushMsg.lCreateTime = value;
+  result.hasLCreateTime = YES;
+  result.lCreateTime = value;
   return self;
 }
 - (MTTGameRoomPushMsgBuilder*) clearLCreateTime {
-  resultMttgameRoomPushMsg.hasLCreateTime = NO;
-  resultMttgameRoomPushMsg.lCreateTime = 0L;
+  result.hasLCreateTime = NO;
+  result.lCreateTime = 0L;
   return self;
 }
 - (BOOL) hasLMttgameRoomId {
-  return resultMttgameRoomPushMsg.hasLMttgameRoomId;
+  return result.hasLMttgameRoomId;
 }
 - (SInt64) lMttgameRoomId {
-  return resultMttgameRoomPushMsg.lMttgameRoomId;
+  return result.lMttgameRoomId;
 }
 - (MTTGameRoomPushMsgBuilder*) setLMttgameRoomId:(SInt64) value {
-  resultMttgameRoomPushMsg.hasLMttgameRoomId = YES;
-  resultMttgameRoomPushMsg.lMttgameRoomId = value;
+  result.hasLMttgameRoomId = YES;
+  result.lMttgameRoomId = value;
   return self;
 }
 - (MTTGameRoomPushMsgBuilder*) clearLMttgameRoomId {
-  resultMttgameRoomPushMsg.hasLMttgameRoomId = NO;
-  resultMttgameRoomPushMsg.lMttgameRoomId = 0L;
+  result.hasLMttgameRoomId = NO;
+  result.lMttgameRoomId = 0L;
   return self;
 }
 - (BOOL) hasSMtttitle {
-  return resultMttgameRoomPushMsg.hasSMtttitle;
+  return result.hasSMtttitle;
 }
 - (NSString*) sMtttitle {
-  return resultMttgameRoomPushMsg.sMtttitle;
+  return result.sMtttitle;
 }
 - (MTTGameRoomPushMsgBuilder*) setSMtttitle:(NSString*) value {
-  resultMttgameRoomPushMsg.hasSMtttitle = YES;
-  resultMttgameRoomPushMsg.sMtttitle = value;
+  result.hasSMtttitle = YES;
+  result.sMtttitle = value;
   return self;
 }
 - (MTTGameRoomPushMsgBuilder*) clearSMtttitle {
-  resultMttgameRoomPushMsg.hasSMtttitle = NO;
-  resultMttgameRoomPushMsg.sMtttitle = @"";
+  result.hasSMtttitle = NO;
+  result.sMtttitle = @"";
   return self;
 }
 - (BOOL) hasStGameRoomInfo {
-  return resultMttgameRoomPushMsg.hasStGameRoomInfo;
+  return result.hasStGameRoomInfo;
 }
 - (GameRoomInfo*) stGameRoomInfo {
-  return resultMttgameRoomPushMsg.stGameRoomInfo;
+  return result.stGameRoomInfo;
 }
 - (MTTGameRoomPushMsgBuilder*) setStGameRoomInfo:(GameRoomInfo*) value {
-  resultMttgameRoomPushMsg.hasStGameRoomInfo = YES;
-  resultMttgameRoomPushMsg.stGameRoomInfo = value;
+  result.hasStGameRoomInfo = YES;
+  result.stGameRoomInfo = value;
   return self;
 }
 - (MTTGameRoomPushMsgBuilder*) setStGameRoomInfoBuilder:(GameRoomInfoBuilder*) builderForValue {
   return [self setStGameRoomInfo:[builderForValue build]];
 }
 - (MTTGameRoomPushMsgBuilder*) mergeStGameRoomInfo:(GameRoomInfo*) value {
-  if (resultMttgameRoomPushMsg.hasStGameRoomInfo &&
-      resultMttgameRoomPushMsg.stGameRoomInfo != [GameRoomInfo defaultInstance]) {
-    resultMttgameRoomPushMsg.stGameRoomInfo =
-      [[[GameRoomInfo builderWithPrototype:resultMttgameRoomPushMsg.stGameRoomInfo] mergeFrom:value] buildPartial];
+  if (result.hasStGameRoomInfo &&
+      result.stGameRoomInfo != [GameRoomInfo defaultInstance]) {
+    result.stGameRoomInfo =
+      [[[GameRoomInfo builderWithPrototype:result.stGameRoomInfo] mergeFrom:value] buildPartial];
   } else {
-    resultMttgameRoomPushMsg.stGameRoomInfo = value;
+    result.stGameRoomInfo = value;
   }
-  resultMttgameRoomPushMsg.hasStGameRoomInfo = YES;
+  result.hasStGameRoomInfo = YES;
   return self;
 }
 - (MTTGameRoomPushMsgBuilder*) clearStGameRoomInfo {
-  resultMttgameRoomPushMsg.hasStGameRoomInfo = NO;
-  resultMttgameRoomPushMsg.stGameRoomInfo = [GameRoomInfo defaultInstance];
+  result.hasStGameRoomInfo = NO;
+  result.stGameRoomInfo = [GameRoomInfo defaultInstance];
   return self;
 }
 - (BOOL) hasIRank {
-  return resultMttgameRoomPushMsg.hasIRank;
+  return result.hasIRank;
 }
 - (SInt32) iRank {
-  return resultMttgameRoomPushMsg.iRank;
+  return result.iRank;
 }
 - (MTTGameRoomPushMsgBuilder*) setIRank:(SInt32) value {
-  resultMttgameRoomPushMsg.hasIRank = YES;
-  resultMttgameRoomPushMsg.iRank = value;
+  result.hasIRank = YES;
+  result.iRank = value;
   return self;
 }
 - (MTTGameRoomPushMsgBuilder*) clearIRank {
-  resultMttgameRoomPushMsg.hasIRank = NO;
-  resultMttgameRoomPushMsg.iRank = 0;
+  result.hasIRank = NO;
+  result.iRank = 0;
   return self;
 }
 - (BOOL) hasStMttblindLevelInfo {
-  return resultMttgameRoomPushMsg.hasStMttblindLevelInfo;
+  return result.hasStMttblindLevelInfo;
 }
 - (MTTBlindLevelInfo*) stMttblindLevelInfo {
-  return resultMttgameRoomPushMsg.stMttblindLevelInfo;
+  return result.stMttblindLevelInfo;
 }
 - (MTTGameRoomPushMsgBuilder*) setStMttblindLevelInfo:(MTTBlindLevelInfo*) value {
-  resultMttgameRoomPushMsg.hasStMttblindLevelInfo = YES;
-  resultMttgameRoomPushMsg.stMttblindLevelInfo = value;
+  result.hasStMttblindLevelInfo = YES;
+  result.stMttblindLevelInfo = value;
   return self;
 }
 - (MTTGameRoomPushMsgBuilder*) setStMttblindLevelInfoBuilder:(MTTBlindLevelInfoBuilder*) builderForValue {
   return [self setStMttblindLevelInfo:[builderForValue build]];
 }
 - (MTTGameRoomPushMsgBuilder*) mergeStMttblindLevelInfo:(MTTBlindLevelInfo*) value {
-  if (resultMttgameRoomPushMsg.hasStMttblindLevelInfo &&
-      resultMttgameRoomPushMsg.stMttblindLevelInfo != [MTTBlindLevelInfo defaultInstance]) {
-    resultMttgameRoomPushMsg.stMttblindLevelInfo =
-      [[[MTTBlindLevelInfo builderWithPrototype:resultMttgameRoomPushMsg.stMttblindLevelInfo] mergeFrom:value] buildPartial];
+  if (result.hasStMttblindLevelInfo &&
+      result.stMttblindLevelInfo != [MTTBlindLevelInfo defaultInstance]) {
+    result.stMttblindLevelInfo =
+      [[[MTTBlindLevelInfo builderWithPrototype:result.stMttblindLevelInfo] mergeFrom:value] buildPartial];
   } else {
-    resultMttgameRoomPushMsg.stMttblindLevelInfo = value;
+    result.stMttblindLevelInfo = value;
   }
-  resultMttgameRoomPushMsg.hasStMttblindLevelInfo = YES;
+  result.hasStMttblindLevelInfo = YES;
   return self;
 }
 - (MTTGameRoomPushMsgBuilder*) clearStMttblindLevelInfo {
-  resultMttgameRoomPushMsg.hasStMttblindLevelInfo = NO;
-  resultMttgameRoomPushMsg.stMttblindLevelInfo = [MTTBlindLevelInfo defaultInstance];
+  result.hasStMttblindLevelInfo = NO;
+  result.stMttblindLevelInfo = [MTTBlindLevelInfo defaultInstance];
   return self;
 }
 - (BOOL) hasLFromGameRoomId {
-  return resultMttgameRoomPushMsg.hasLFromGameRoomId;
+  return result.hasLFromGameRoomId;
 }
 - (SInt64) lFromGameRoomId {
-  return resultMttgameRoomPushMsg.lFromGameRoomId;
+  return result.lFromGameRoomId;
 }
 - (MTTGameRoomPushMsgBuilder*) setLFromGameRoomId:(SInt64) value {
-  resultMttgameRoomPushMsg.hasLFromGameRoomId = YES;
-  resultMttgameRoomPushMsg.lFromGameRoomId = value;
+  result.hasLFromGameRoomId = YES;
+  result.lFromGameRoomId = value;
   return self;
 }
 - (MTTGameRoomPushMsgBuilder*) clearLFromGameRoomId {
-  resultMttgameRoomPushMsg.hasLFromGameRoomId = NO;
-  resultMttgameRoomPushMsg.lFromGameRoomId = 0L;
+  result.hasLFromGameRoomId = NO;
+  result.lFromGameRoomId = 0L;
   return self;
 }
 @end
 
 @interface SCSystemMTTGameRoomMsg ()
-@property (strong) NSMutableArray<MTTGameRoomPushMsg*> * vMsgsArray;
+@property (strong) NSMutableArray * vMsgsArray;
 @end
 
 @implementation SCSystemMTTGameRoomMsg
 
 @synthesize vMsgsArray;
 @dynamic vMsgs;
-- (instancetype) init {
+- (id) init {
   if ((self = [super init])) {
   }
   return self;
@@ -17612,13 +16835,13 @@ static SCSystemMTTGameRoomMsg* defaultSCSystemMTTGameRoomMsgInstance = nil;
     defaultSCSystemMTTGameRoomMsgInstance = [[SCSystemMTTGameRoomMsg alloc] init];
   }
 }
-+ (instancetype) defaultInstance {
++ (SCSystemMTTGameRoomMsg*) defaultInstance {
   return defaultSCSystemMTTGameRoomMsgInstance;
 }
-- (instancetype) defaultInstance {
+- (SCSystemMTTGameRoomMsg*) defaultInstance {
   return defaultSCSystemMTTGameRoomMsgInstance;
 }
-- (NSArray<MTTGameRoomPushMsg*> *)vMsgs {
+- (NSArray *)vMsgs {
   return vMsgsArray;
 }
 - (MTTGameRoomPushMsg*)vMsgsAtIndex:(NSUInteger)index {
@@ -17694,14 +16917,6 @@ static SCSystemMTTGameRoomMsg* defaultSCSystemMTTGameRoomMsgInstance = nil;
   }];
   [self.unknownFields writeDescriptionTo:output withIndent:indent];
 }
-- (void) storeInDictionary:(NSMutableDictionary *)dictionary {
-  for (MTTGameRoomPushMsg* element in self.vMsgsArray) {
-    NSMutableDictionary *elementDictionary = [NSMutableDictionary dictionary];
-    [element storeInDictionary:elementDictionary];
-    [dictionary setObject:[NSDictionary dictionaryWithDictionary:elementDictionary] forKey:@"vMsgs"];
-  }
-  [self.unknownFields storeInDictionary:dictionary];
-}
 - (BOOL) isEqual:(id)other {
   if (other == self) {
     return YES;
@@ -17725,26 +16940,26 @@ static SCSystemMTTGameRoomMsg* defaultSCSystemMTTGameRoomMsgInstance = nil;
 @end
 
 @interface SCSystemMTTGameRoomMsgBuilder()
-@property (strong) SCSystemMTTGameRoomMsg* resultScsystemMttgameRoomMsg;
+@property (strong) SCSystemMTTGameRoomMsg* result;
 @end
 
 @implementation SCSystemMTTGameRoomMsgBuilder
-@synthesize resultScsystemMttgameRoomMsg;
-- (instancetype) init {
+@synthesize result;
+- (id) init {
   if ((self = [super init])) {
-    self.resultScsystemMttgameRoomMsg = [[SCSystemMTTGameRoomMsg alloc] init];
+    self.result = [[SCSystemMTTGameRoomMsg alloc] init];
   }
   return self;
 }
 - (PBGeneratedMessage*) internalGetResult {
-  return resultScsystemMttgameRoomMsg;
+  return result;
 }
 - (SCSystemMTTGameRoomMsgBuilder*) clear {
-  self.resultScsystemMttgameRoomMsg = [[SCSystemMTTGameRoomMsg alloc] init];
+  self.result = [[SCSystemMTTGameRoomMsg alloc] init];
   return self;
 }
 - (SCSystemMTTGameRoomMsgBuilder*) clone {
-  return [SCSystemMTTGameRoomMsg builderWithPrototype:resultScsystemMttgameRoomMsg];
+  return [SCSystemMTTGameRoomMsg builderWithPrototype:result];
 }
 - (SCSystemMTTGameRoomMsg*) defaultInstance {
   return [SCSystemMTTGameRoomMsg defaultInstance];
@@ -17754,8 +16969,8 @@ static SCSystemMTTGameRoomMsg* defaultSCSystemMTTGameRoomMsgInstance = nil;
   return [self buildPartial];
 }
 - (SCSystemMTTGameRoomMsg*) buildPartial {
-  SCSystemMTTGameRoomMsg* returnMe = resultScsystemMttgameRoomMsg;
-  self.resultScsystemMttgameRoomMsg = nil;
+  SCSystemMTTGameRoomMsg* returnMe = result;
+  self.result = nil;
   return returnMe;
 }
 - (SCSystemMTTGameRoomMsgBuilder*) mergeFrom:(SCSystemMTTGameRoomMsg*) other {
@@ -17763,10 +16978,10 @@ static SCSystemMTTGameRoomMsg* defaultSCSystemMTTGameRoomMsgInstance = nil;
     return self;
   }
   if (other.vMsgsArray.count > 0) {
-    if (resultScsystemMttgameRoomMsg.vMsgsArray == nil) {
-      resultScsystemMttgameRoomMsg.vMsgsArray = [[NSMutableArray alloc] initWithArray:other.vMsgsArray];
+    if (result.vMsgsArray == nil) {
+      result.vMsgsArray = [[NSMutableArray alloc] initWithArray:other.vMsgsArray];
     } else {
-      [resultScsystemMttgameRoomMsg.vMsgsArray addObjectsFromArray:other.vMsgsArray];
+      [result.vMsgsArray addObjectsFromArray:other.vMsgsArray];
     }
   }
   [self mergeUnknownFields:other.unknownFields];
@@ -17799,25 +17014,25 @@ static SCSystemMTTGameRoomMsg* defaultSCSystemMTTGameRoomMsgInstance = nil;
     }
   }
 }
-- (NSMutableArray<MTTGameRoomPushMsg*> *)vMsgs {
-  return resultScsystemMttgameRoomMsg.vMsgsArray;
+- (NSMutableArray *)vMsgs {
+  return result.vMsgsArray;
 }
 - (MTTGameRoomPushMsg*)vMsgsAtIndex:(NSUInteger)index {
-  return [resultScsystemMttgameRoomMsg vMsgsAtIndex:index];
+  return [result vMsgsAtIndex:index];
 }
 - (SCSystemMTTGameRoomMsgBuilder *)addVMsgs:(MTTGameRoomPushMsg*)value {
-  if (resultScsystemMttgameRoomMsg.vMsgsArray == nil) {
-    resultScsystemMttgameRoomMsg.vMsgsArray = [[NSMutableArray alloc]init];
+  if (result.vMsgsArray == nil) {
+    result.vMsgsArray = [[NSMutableArray alloc]init];
   }
-  [resultScsystemMttgameRoomMsg.vMsgsArray addObject:value];
+  [result.vMsgsArray addObject:value];
   return self;
 }
-- (SCSystemMTTGameRoomMsgBuilder *)setVMsgsArray:(NSArray<MTTGameRoomPushMsg*> *)array {
-  resultScsystemMttgameRoomMsg.vMsgsArray = [[NSMutableArray alloc]initWithArray:array];
+- (SCSystemMTTGameRoomMsgBuilder *)setVMsgsArray:(NSArray *)array {
+  result.vMsgsArray = [[NSMutableArray alloc]initWithArray:array];
   return self;
 }
 - (SCSystemMTTGameRoomMsgBuilder *)clearVMsgs {
-  resultScsystemMttgameRoomMsg.vMsgsArray = nil;
+  result.vMsgsArray = nil;
   return self;
 }
 @end
@@ -17832,13 +17047,13 @@ static SCSystemMTTGameRoomMsg* defaultSCSystemMTTGameRoomMsgInstance = nil;
 - (BOOL) hasUuid {
   return !!hasUuid_;
 }
-- (void) setHasUuid:(BOOL) _value_ {
-  hasUuid_ = !!_value_;
+- (void) setHasUuid:(BOOL) value_ {
+  hasUuid_ = !!value_;
 }
 @synthesize uuid;
 @synthesize vMsgIdsArray;
 @dynamic vMsgIds;
-- (instancetype) init {
+- (id) init {
   if ((self = [super init])) {
     self.uuid = 0L;
   }
@@ -17850,10 +17065,10 @@ static CSSystemMTTGameRoomMsgRsp* defaultCSSystemMTTGameRoomMsgRspInstance = nil
     defaultCSSystemMTTGameRoomMsgRspInstance = [[CSSystemMTTGameRoomMsgRsp alloc] init];
   }
 }
-+ (instancetype) defaultInstance {
++ (CSSystemMTTGameRoomMsgRsp*) defaultInstance {
   return defaultCSSystemMTTGameRoomMsgRspInstance;
 }
-- (instancetype) defaultInstance {
+- (CSSystemMTTGameRoomMsgRsp*) defaultInstance {
   return defaultCSSystemMTTGameRoomMsgRspInstance;
 }
 - (PBArray *)vMsgIds {
@@ -17944,18 +17159,6 @@ static CSSystemMTTGameRoomMsgRsp* defaultCSSystemMTTGameRoomMsgRspInstance = nil
   }];
   [self.unknownFields writeDescriptionTo:output withIndent:indent];
 }
-- (void) storeInDictionary:(NSMutableDictionary *)dictionary {
-  if (self.hasUuid) {
-    [dictionary setObject: [NSNumber numberWithLongLong:self.uuid] forKey: @"uuid"];
-  }
-  NSMutableArray * vMsgIdsArrayArray = [NSMutableArray new];
-  NSUInteger vMsgIdsArrayCount=self.vMsgIdsArray.count;
-  for(int i=0;i<vMsgIdsArrayCount;i++){
-    [vMsgIdsArrayArray addObject: @([self.vMsgIdsArray int64AtIndex:i])];
-  }
-  [dictionary setObject: vMsgIdsArrayArray forKey: @"vMsgIds"];
-  [self.unknownFields storeInDictionary:dictionary];
-}
 - (BOOL) isEqual:(id)other {
   if (other == self) {
     return YES;
@@ -17975,7 +17178,7 @@ static CSSystemMTTGameRoomMsgRsp* defaultCSSystemMTTGameRoomMsgRspInstance = nil
   if (self.hasUuid) {
     hashCode = hashCode * 31 + [[NSNumber numberWithLongLong:self.uuid] hash];
   }
-  [self.vMsgIdsArray enumerateObjectsUsingBlock:^(NSNumber *obj, NSUInteger idx, BOOL *stop) {
+  [self.vMsgIdsArray enumerateObjectsUsingBlock:^(id obj, NSUInteger idx, BOOL *stop) {
     hashCode = hashCode * 31 + [obj longValue];
   }];
   hashCode = hashCode * 31 + [self.unknownFields hash];
@@ -17984,26 +17187,26 @@ static CSSystemMTTGameRoomMsgRsp* defaultCSSystemMTTGameRoomMsgRspInstance = nil
 @end
 
 @interface CSSystemMTTGameRoomMsgRspBuilder()
-@property (strong) CSSystemMTTGameRoomMsgRsp* resultCssystemMttgameRoomMsgRsp;
+@property (strong) CSSystemMTTGameRoomMsgRsp* result;
 @end
 
 @implementation CSSystemMTTGameRoomMsgRspBuilder
-@synthesize resultCssystemMttgameRoomMsgRsp;
-- (instancetype) init {
+@synthesize result;
+- (id) init {
   if ((self = [super init])) {
-    self.resultCssystemMttgameRoomMsgRsp = [[CSSystemMTTGameRoomMsgRsp alloc] init];
+    self.result = [[CSSystemMTTGameRoomMsgRsp alloc] init];
   }
   return self;
 }
 - (PBGeneratedMessage*) internalGetResult {
-  return resultCssystemMttgameRoomMsgRsp;
+  return result;
 }
 - (CSSystemMTTGameRoomMsgRspBuilder*) clear {
-  self.resultCssystemMttgameRoomMsgRsp = [[CSSystemMTTGameRoomMsgRsp alloc] init];
+  self.result = [[CSSystemMTTGameRoomMsgRsp alloc] init];
   return self;
 }
 - (CSSystemMTTGameRoomMsgRspBuilder*) clone {
-  return [CSSystemMTTGameRoomMsgRsp builderWithPrototype:resultCssystemMttgameRoomMsgRsp];
+  return [CSSystemMTTGameRoomMsgRsp builderWithPrototype:result];
 }
 - (CSSystemMTTGameRoomMsgRsp*) defaultInstance {
   return [CSSystemMTTGameRoomMsgRsp defaultInstance];
@@ -18013,8 +17216,8 @@ static CSSystemMTTGameRoomMsgRsp* defaultCSSystemMTTGameRoomMsgRspInstance = nil
   return [self buildPartial];
 }
 - (CSSystemMTTGameRoomMsgRsp*) buildPartial {
-  CSSystemMTTGameRoomMsgRsp* returnMe = resultCssystemMttgameRoomMsgRsp;
-  self.resultCssystemMttgameRoomMsgRsp = nil;
+  CSSystemMTTGameRoomMsgRsp* returnMe = result;
+  self.result = nil;
   return returnMe;
 }
 - (CSSystemMTTGameRoomMsgRspBuilder*) mergeFrom:(CSSystemMTTGameRoomMsgRsp*) other {
@@ -18025,10 +17228,10 @@ static CSSystemMTTGameRoomMsgRsp* defaultCSSystemMTTGameRoomMsgRspInstance = nil
     [self setUuid:other.uuid];
   }
   if (other.vMsgIdsArray.count > 0) {
-    if (resultCssystemMttgameRoomMsgRsp.vMsgIdsArray == nil) {
-      resultCssystemMttgameRoomMsgRsp.vMsgIdsArray = [other.vMsgIdsArray copy];
+    if (result.vMsgIdsArray == nil) {
+      result.vMsgIdsArray = [other.vMsgIdsArray copy];
     } else {
-      [resultCssystemMttgameRoomMsgRsp.vMsgIdsArray appendArray:other.vMsgIdsArray];
+      [result.vMsgIdsArray appendArray:other.vMsgIdsArray];
     }
   }
   [self mergeUnknownFields:other.unknownFields];
@@ -18064,44 +17267,44 @@ static CSSystemMTTGameRoomMsgRsp* defaultCSSystemMTTGameRoomMsgRspInstance = nil
   }
 }
 - (BOOL) hasUuid {
-  return resultCssystemMttgameRoomMsgRsp.hasUuid;
+  return result.hasUuid;
 }
 - (SInt64) uuid {
-  return resultCssystemMttgameRoomMsgRsp.uuid;
+  return result.uuid;
 }
 - (CSSystemMTTGameRoomMsgRspBuilder*) setUuid:(SInt64) value {
-  resultCssystemMttgameRoomMsgRsp.hasUuid = YES;
-  resultCssystemMttgameRoomMsgRsp.uuid = value;
+  result.hasUuid = YES;
+  result.uuid = value;
   return self;
 }
 - (CSSystemMTTGameRoomMsgRspBuilder*) clearUuid {
-  resultCssystemMttgameRoomMsgRsp.hasUuid = NO;
-  resultCssystemMttgameRoomMsgRsp.uuid = 0L;
+  result.hasUuid = NO;
+  result.uuid = 0L;
   return self;
 }
 - (PBAppendableArray *)vMsgIds {
-  return resultCssystemMttgameRoomMsgRsp.vMsgIdsArray;
+  return result.vMsgIdsArray;
 }
 - (SInt64)vMsgIdsAtIndex:(NSUInteger)index {
-  return [resultCssystemMttgameRoomMsgRsp vMsgIdsAtIndex:index];
+  return [result vMsgIdsAtIndex:index];
 }
 - (CSSystemMTTGameRoomMsgRspBuilder *)addVMsgIds:(SInt64)value {
-  if (resultCssystemMttgameRoomMsgRsp.vMsgIdsArray == nil) {
-    resultCssystemMttgameRoomMsgRsp.vMsgIdsArray = [PBAppendableArray arrayWithValueType:PBArrayValueTypeInt64];
+  if (result.vMsgIdsArray == nil) {
+    result.vMsgIdsArray = [PBAppendableArray arrayWithValueType:PBArrayValueTypeInt64];
   }
-  [resultCssystemMttgameRoomMsgRsp.vMsgIdsArray addInt64:value];
+  [result.vMsgIdsArray addInt64:value];
   return self;
 }
 - (CSSystemMTTGameRoomMsgRspBuilder *)setVMsgIdsArray:(NSArray *)array {
-  resultCssystemMttgameRoomMsgRsp.vMsgIdsArray = [PBAppendableArray arrayWithArray:array valueType:PBArrayValueTypeInt64];
+  result.vMsgIdsArray = [PBAppendableArray arrayWithArray:array valueType:PBArrayValueTypeInt64];
   return self;
 }
 - (CSSystemMTTGameRoomMsgRspBuilder *)setVMsgIdsValues:(const SInt64 *)values count:(NSUInteger)count {
-  resultCssystemMttgameRoomMsgRsp.vMsgIdsArray = [PBAppendableArray arrayWithValues:values count:count valueType:PBArrayValueTypeInt64];
+  result.vMsgIdsArray = [PBAppendableArray arrayWithValues:values count:count valueType:PBArrayValueTypeInt64];
   return self;
 }
 - (CSSystemMTTGameRoomMsgRspBuilder *)clearVMsgIds {
-  resultCssystemMttgameRoomMsgRsp.vMsgIdsArray = nil;
+  result.vMsgIdsArray = nil;
   return self;
 }
 @end
@@ -18117,25 +17320,25 @@ static CSSystemMTTGameRoomMsgRsp* defaultCSSystemMTTGameRoomMsgRspInstance = nil
 - (BOOL) hasUuid {
   return !!hasUuid_;
 }
-- (void) setHasUuid:(BOOL) _value_ {
-  hasUuid_ = !!_value_;
+- (void) setHasUuid:(BOOL) value_ {
+  hasUuid_ = !!value_;
 }
 @synthesize uuid;
 - (BOOL) hasLMttgameRoomId {
   return !!hasLMttgameRoomId_;
 }
-- (void) setHasLMttgameRoomId:(BOOL) _value_ {
-  hasLMttgameRoomId_ = !!_value_;
+- (void) setHasLMttgameRoomId:(BOOL) value_ {
+  hasLMttgameRoomId_ = !!value_;
 }
 @synthesize lMttgameRoomId;
 - (BOOL) hasLGamneRoomId {
   return !!hasLGamneRoomId_;
 }
-- (void) setHasLGamneRoomId:(BOOL) _value_ {
-  hasLGamneRoomId_ = !!_value_;
+- (void) setHasLGamneRoomId:(BOOL) value_ {
+  hasLGamneRoomId_ = !!value_;
 }
 @synthesize lGamneRoomId;
-- (instancetype) init {
+- (id) init {
   if ((self = [super init])) {
     self.uuid = 0L;
     self.lMttgameRoomId = 0L;
@@ -18149,10 +17352,10 @@ static CSGetMTTTableIndex* defaultCSGetMTTTableIndexInstance = nil;
     defaultCSGetMTTTableIndexInstance = [[CSGetMTTTableIndex alloc] init];
   }
 }
-+ (instancetype) defaultInstance {
++ (CSGetMTTTableIndex*) defaultInstance {
   return defaultCSGetMTTTableIndexInstance;
 }
-- (instancetype) defaultInstance {
+- (CSGetMTTTableIndex*) defaultInstance {
   return defaultCSGetMTTTableIndexInstance;
 }
 - (BOOL) isInitialized {
@@ -18238,18 +17441,6 @@ static CSGetMTTTableIndex* defaultCSGetMTTTableIndexInstance = nil;
   }
   [self.unknownFields writeDescriptionTo:output withIndent:indent];
 }
-- (void) storeInDictionary:(NSMutableDictionary *)dictionary {
-  if (self.hasUuid) {
-    [dictionary setObject: [NSNumber numberWithLongLong:self.uuid] forKey: @"uuid"];
-  }
-  if (self.hasLMttgameRoomId) {
-    [dictionary setObject: [NSNumber numberWithLongLong:self.lMttgameRoomId] forKey: @"lMttgameRoomId"];
-  }
-  if (self.hasLGamneRoomId) {
-    [dictionary setObject: [NSNumber numberWithLongLong:self.lGamneRoomId] forKey: @"lGamneRoomId"];
-  }
-  [self.unknownFields storeInDictionary:dictionary];
-}
 - (BOOL) isEqual:(id)other {
   if (other == self) {
     return YES;
@@ -18284,26 +17475,26 @@ static CSGetMTTTableIndex* defaultCSGetMTTTableIndexInstance = nil;
 @end
 
 @interface CSGetMTTTableIndexBuilder()
-@property (strong) CSGetMTTTableIndex* resultCsgetMtttableIndex;
+@property (strong) CSGetMTTTableIndex* result;
 @end
 
 @implementation CSGetMTTTableIndexBuilder
-@synthesize resultCsgetMtttableIndex;
-- (instancetype) init {
+@synthesize result;
+- (id) init {
   if ((self = [super init])) {
-    self.resultCsgetMtttableIndex = [[CSGetMTTTableIndex alloc] init];
+    self.result = [[CSGetMTTTableIndex alloc] init];
   }
   return self;
 }
 - (PBGeneratedMessage*) internalGetResult {
-  return resultCsgetMtttableIndex;
+  return result;
 }
 - (CSGetMTTTableIndexBuilder*) clear {
-  self.resultCsgetMtttableIndex = [[CSGetMTTTableIndex alloc] init];
+  self.result = [[CSGetMTTTableIndex alloc] init];
   return self;
 }
 - (CSGetMTTTableIndexBuilder*) clone {
-  return [CSGetMTTTableIndex builderWithPrototype:resultCsgetMtttableIndex];
+  return [CSGetMTTTableIndex builderWithPrototype:result];
 }
 - (CSGetMTTTableIndex*) defaultInstance {
   return [CSGetMTTTableIndex defaultInstance];
@@ -18313,8 +17504,8 @@ static CSGetMTTTableIndex* defaultCSGetMTTTableIndexInstance = nil;
   return [self buildPartial];
 }
 - (CSGetMTTTableIndex*) buildPartial {
-  CSGetMTTTableIndex* returnMe = resultCsgetMtttableIndex;
-  self.resultCsgetMtttableIndex = nil;
+  CSGetMTTTableIndex* returnMe = result;
+  self.result = nil;
   return returnMe;
 }
 - (CSGetMTTTableIndexBuilder*) mergeFrom:(CSGetMTTTableIndex*) other {
@@ -18367,51 +17558,51 @@ static CSGetMTTTableIndex* defaultCSGetMTTTableIndexInstance = nil;
   }
 }
 - (BOOL) hasUuid {
-  return resultCsgetMtttableIndex.hasUuid;
+  return result.hasUuid;
 }
 - (SInt64) uuid {
-  return resultCsgetMtttableIndex.uuid;
+  return result.uuid;
 }
 - (CSGetMTTTableIndexBuilder*) setUuid:(SInt64) value {
-  resultCsgetMtttableIndex.hasUuid = YES;
-  resultCsgetMtttableIndex.uuid = value;
+  result.hasUuid = YES;
+  result.uuid = value;
   return self;
 }
 - (CSGetMTTTableIndexBuilder*) clearUuid {
-  resultCsgetMtttableIndex.hasUuid = NO;
-  resultCsgetMtttableIndex.uuid = 0L;
+  result.hasUuid = NO;
+  result.uuid = 0L;
   return self;
 }
 - (BOOL) hasLMttgameRoomId {
-  return resultCsgetMtttableIndex.hasLMttgameRoomId;
+  return result.hasLMttgameRoomId;
 }
 - (SInt64) lMttgameRoomId {
-  return resultCsgetMtttableIndex.lMttgameRoomId;
+  return result.lMttgameRoomId;
 }
 - (CSGetMTTTableIndexBuilder*) setLMttgameRoomId:(SInt64) value {
-  resultCsgetMtttableIndex.hasLMttgameRoomId = YES;
-  resultCsgetMtttableIndex.lMttgameRoomId = value;
+  result.hasLMttgameRoomId = YES;
+  result.lMttgameRoomId = value;
   return self;
 }
 - (CSGetMTTTableIndexBuilder*) clearLMttgameRoomId {
-  resultCsgetMtttableIndex.hasLMttgameRoomId = NO;
-  resultCsgetMtttableIndex.lMttgameRoomId = 0L;
+  result.hasLMttgameRoomId = NO;
+  result.lMttgameRoomId = 0L;
   return self;
 }
 - (BOOL) hasLGamneRoomId {
-  return resultCsgetMtttableIndex.hasLGamneRoomId;
+  return result.hasLGamneRoomId;
 }
 - (SInt64) lGamneRoomId {
-  return resultCsgetMtttableIndex.lGamneRoomId;
+  return result.lGamneRoomId;
 }
 - (CSGetMTTTableIndexBuilder*) setLGamneRoomId:(SInt64) value {
-  resultCsgetMtttableIndex.hasLGamneRoomId = YES;
-  resultCsgetMtttableIndex.lGamneRoomId = value;
+  result.hasLGamneRoomId = YES;
+  result.lGamneRoomId = value;
   return self;
 }
 - (CSGetMTTTableIndexBuilder*) clearLGamneRoomId {
-  resultCsgetMtttableIndex.hasLGamneRoomId = NO;
-  resultCsgetMtttableIndex.lGamneRoomId = 0L;
+  result.hasLGamneRoomId = NO;
+  result.lGamneRoomId = 0L;
   return self;
 }
 @end
@@ -18428,32 +17619,32 @@ static CSGetMTTTableIndex* defaultCSGetMTTTableIndexInstance = nil;
 - (BOOL) hasEErrCode {
   return !!hasEErrCode_;
 }
-- (void) setHasEErrCode:(BOOL) _value_ {
-  hasEErrCode_ = !!_value_;
+- (void) setHasEErrCode:(BOOL) value_ {
+  hasEErrCode_ = !!value_;
 }
 @synthesize eErrCode;
 - (BOOL) hasLMttgameRoomId {
   return !!hasLMttgameRoomId_;
 }
-- (void) setHasLMttgameRoomId:(BOOL) _value_ {
-  hasLMttgameRoomId_ = !!_value_;
+- (void) setHasLMttgameRoomId:(BOOL) value_ {
+  hasLMttgameRoomId_ = !!value_;
 }
 @synthesize lMttgameRoomId;
 - (BOOL) hasLGamneRoomId {
   return !!hasLGamneRoomId_;
 }
-- (void) setHasLGamneRoomId:(BOOL) _value_ {
-  hasLGamneRoomId_ = !!_value_;
+- (void) setHasLGamneRoomId:(BOOL) value_ {
+  hasLGamneRoomId_ = !!value_;
 }
 @synthesize lGamneRoomId;
 - (BOOL) hasITableIndex {
   return !!hasITableIndex_;
 }
-- (void) setHasITableIndex:(BOOL) _value_ {
-  hasITableIndex_ = !!_value_;
+- (void) setHasITableIndex:(BOOL) value_ {
+  hasITableIndex_ = !!value_;
 }
 @synthesize iTableIndex;
-- (instancetype) init {
+- (id) init {
   if ((self = [super init])) {
     self.eErrCode = ERROR_CODE_TYPEErrorCodeTypeSuccess;
     self.lMttgameRoomId = 0L;
@@ -18468,10 +17659,10 @@ static SCGetMTTTableIndexRsp* defaultSCGetMTTTableIndexRspInstance = nil;
     defaultSCGetMTTTableIndexRspInstance = [[SCGetMTTTableIndexRsp alloc] init];
   }
 }
-+ (instancetype) defaultInstance {
++ (SCGetMTTTableIndexRsp*) defaultInstance {
   return defaultSCGetMTTTableIndexRspInstance;
 }
-- (instancetype) defaultInstance {
+- (SCGetMTTTableIndexRsp*) defaultInstance {
   return defaultSCGetMTTTableIndexRspInstance;
 }
 - (BOOL) isInitialized {
@@ -18553,7 +17744,7 @@ static SCGetMTTTableIndexRsp* defaultSCGetMTTTableIndexRspInstance = nil;
 }
 - (void) writeDescriptionTo:(NSMutableString*) output withIndent:(NSString*) indent {
   if (self.hasEErrCode) {
-    [output appendFormat:@"%@%@: %@\n", indent, @"eErrCode", NSStringFromERROR_CODE_TYPE(self.eErrCode)];
+    [output appendFormat:@"%@%@: %d\n", indent, @"eErrCode", self.eErrCode];
   }
   if (self.hasLMttgameRoomId) {
     [output appendFormat:@"%@%@: %@\n", indent, @"lMttgameRoomId", [NSNumber numberWithLongLong:self.lMttgameRoomId]];
@@ -18565,21 +17756,6 @@ static SCGetMTTTableIndexRsp* defaultSCGetMTTTableIndexRspInstance = nil;
     [output appendFormat:@"%@%@: %@\n", indent, @"iTableIndex", [NSNumber numberWithInteger:self.iTableIndex]];
   }
   [self.unknownFields writeDescriptionTo:output withIndent:indent];
-}
-- (void) storeInDictionary:(NSMutableDictionary *)dictionary {
-  if (self.hasEErrCode) {
-    [dictionary setObject: @(self.eErrCode) forKey: @"eErrCode"];
-  }
-  if (self.hasLMttgameRoomId) {
-    [dictionary setObject: [NSNumber numberWithLongLong:self.lMttgameRoomId] forKey: @"lMttgameRoomId"];
-  }
-  if (self.hasLGamneRoomId) {
-    [dictionary setObject: [NSNumber numberWithLongLong:self.lGamneRoomId] forKey: @"lGamneRoomId"];
-  }
-  if (self.hasITableIndex) {
-    [dictionary setObject: [NSNumber numberWithInteger:self.iTableIndex] forKey: @"iTableIndex"];
-  }
-  [self.unknownFields storeInDictionary:dictionary];
 }
 - (BOOL) isEqual:(id)other {
   if (other == self) {
@@ -18620,26 +17796,26 @@ static SCGetMTTTableIndexRsp* defaultSCGetMTTTableIndexRspInstance = nil;
 @end
 
 @interface SCGetMTTTableIndexRspBuilder()
-@property (strong) SCGetMTTTableIndexRsp* resultScgetMtttableIndexRsp;
+@property (strong) SCGetMTTTableIndexRsp* result;
 @end
 
 @implementation SCGetMTTTableIndexRspBuilder
-@synthesize resultScgetMtttableIndexRsp;
-- (instancetype) init {
+@synthesize result;
+- (id) init {
   if ((self = [super init])) {
-    self.resultScgetMtttableIndexRsp = [[SCGetMTTTableIndexRsp alloc] init];
+    self.result = [[SCGetMTTTableIndexRsp alloc] init];
   }
   return self;
 }
 - (PBGeneratedMessage*) internalGetResult {
-  return resultScgetMtttableIndexRsp;
+  return result;
 }
 - (SCGetMTTTableIndexRspBuilder*) clear {
-  self.resultScgetMtttableIndexRsp = [[SCGetMTTTableIndexRsp alloc] init];
+  self.result = [[SCGetMTTTableIndexRsp alloc] init];
   return self;
 }
 - (SCGetMTTTableIndexRspBuilder*) clone {
-  return [SCGetMTTTableIndexRsp builderWithPrototype:resultScgetMtttableIndexRsp];
+  return [SCGetMTTTableIndexRsp builderWithPrototype:result];
 }
 - (SCGetMTTTableIndexRsp*) defaultInstance {
   return [SCGetMTTTableIndexRsp defaultInstance];
@@ -18649,8 +17825,8 @@ static SCGetMTTTableIndexRsp* defaultSCGetMTTTableIndexRspInstance = nil;
   return [self buildPartial];
 }
 - (SCGetMTTTableIndexRsp*) buildPartial {
-  SCGetMTTTableIndexRsp* returnMe = resultScgetMtttableIndexRsp;
-  self.resultScgetMtttableIndexRsp = nil;
+  SCGetMTTTableIndexRsp* returnMe = result;
+  self.result = nil;
   return returnMe;
 }
 - (SCGetMTTTableIndexRspBuilder*) mergeFrom:(SCGetMTTTableIndexRsp*) other {
@@ -18715,67 +17891,67 @@ static SCGetMTTTableIndexRsp* defaultSCGetMTTTableIndexRspInstance = nil;
   }
 }
 - (BOOL) hasEErrCode {
-  return resultScgetMtttableIndexRsp.hasEErrCode;
+  return result.hasEErrCode;
 }
 - (ERROR_CODE_TYPE) eErrCode {
-  return resultScgetMtttableIndexRsp.eErrCode;
+  return result.eErrCode;
 }
 - (SCGetMTTTableIndexRspBuilder*) setEErrCode:(ERROR_CODE_TYPE) value {
-  resultScgetMtttableIndexRsp.hasEErrCode = YES;
-  resultScgetMtttableIndexRsp.eErrCode = value;
+  result.hasEErrCode = YES;
+  result.eErrCode = value;
   return self;
 }
 - (SCGetMTTTableIndexRspBuilder*) clearEErrCode {
-  resultScgetMtttableIndexRsp.hasEErrCode = NO;
-  resultScgetMtttableIndexRsp.eErrCode = ERROR_CODE_TYPEErrorCodeTypeSuccess;
+  result.hasEErrCode = NO;
+  result.eErrCode = ERROR_CODE_TYPEErrorCodeTypeSuccess;
   return self;
 }
 - (BOOL) hasLMttgameRoomId {
-  return resultScgetMtttableIndexRsp.hasLMttgameRoomId;
+  return result.hasLMttgameRoomId;
 }
 - (SInt64) lMttgameRoomId {
-  return resultScgetMtttableIndexRsp.lMttgameRoomId;
+  return result.lMttgameRoomId;
 }
 - (SCGetMTTTableIndexRspBuilder*) setLMttgameRoomId:(SInt64) value {
-  resultScgetMtttableIndexRsp.hasLMttgameRoomId = YES;
-  resultScgetMtttableIndexRsp.lMttgameRoomId = value;
+  result.hasLMttgameRoomId = YES;
+  result.lMttgameRoomId = value;
   return self;
 }
 - (SCGetMTTTableIndexRspBuilder*) clearLMttgameRoomId {
-  resultScgetMtttableIndexRsp.hasLMttgameRoomId = NO;
-  resultScgetMtttableIndexRsp.lMttgameRoomId = 0L;
+  result.hasLMttgameRoomId = NO;
+  result.lMttgameRoomId = 0L;
   return self;
 }
 - (BOOL) hasLGamneRoomId {
-  return resultScgetMtttableIndexRsp.hasLGamneRoomId;
+  return result.hasLGamneRoomId;
 }
 - (SInt64) lGamneRoomId {
-  return resultScgetMtttableIndexRsp.lGamneRoomId;
+  return result.lGamneRoomId;
 }
 - (SCGetMTTTableIndexRspBuilder*) setLGamneRoomId:(SInt64) value {
-  resultScgetMtttableIndexRsp.hasLGamneRoomId = YES;
-  resultScgetMtttableIndexRsp.lGamneRoomId = value;
+  result.hasLGamneRoomId = YES;
+  result.lGamneRoomId = value;
   return self;
 }
 - (SCGetMTTTableIndexRspBuilder*) clearLGamneRoomId {
-  resultScgetMtttableIndexRsp.hasLGamneRoomId = NO;
-  resultScgetMtttableIndexRsp.lGamneRoomId = 0L;
+  result.hasLGamneRoomId = NO;
+  result.lGamneRoomId = 0L;
   return self;
 }
 - (BOOL) hasITableIndex {
-  return resultScgetMtttableIndexRsp.hasITableIndex;
+  return result.hasITableIndex;
 }
 - (SInt32) iTableIndex {
-  return resultScgetMtttableIndexRsp.iTableIndex;
+  return result.iTableIndex;
 }
 - (SCGetMTTTableIndexRspBuilder*) setITableIndex:(SInt32) value {
-  resultScgetMtttableIndexRsp.hasITableIndex = YES;
-  resultScgetMtttableIndexRsp.iTableIndex = value;
+  result.hasITableIndex = YES;
+  result.iTableIndex = value;
   return self;
 }
 - (SCGetMTTTableIndexRspBuilder*) clearITableIndex {
-  resultScgetMtttableIndexRsp.hasITableIndex = NO;
-  resultScgetMtttableIndexRsp.iTableIndex = 0;
+  result.hasITableIndex = NO;
+  result.iTableIndex = 0;
   return self;
 }
 @end
@@ -18789,11 +17965,11 @@ static SCGetMTTTableIndexRsp* defaultSCGetMTTTableIndexRspInstance = nil;
 - (BOOL) hasUuid {
   return !!hasUuid_;
 }
-- (void) setHasUuid:(BOOL) _value_ {
-  hasUuid_ = !!_value_;
+- (void) setHasUuid:(BOOL) value_ {
+  hasUuid_ = !!value_;
 }
 @synthesize uuid;
-- (instancetype) init {
+- (id) init {
   if ((self = [super init])) {
     self.uuid = 0L;
   }
@@ -18805,10 +17981,10 @@ static CSGetMTTGameNums* defaultCSGetMTTGameNumsInstance = nil;
     defaultCSGetMTTGameNumsInstance = [[CSGetMTTGameNums alloc] init];
   }
 }
-+ (instancetype) defaultInstance {
++ (CSGetMTTGameNums*) defaultInstance {
   return defaultCSGetMTTGameNumsInstance;
 }
-- (instancetype) defaultInstance {
+- (CSGetMTTGameNums*) defaultInstance {
   return defaultCSGetMTTGameNumsInstance;
 }
 - (BOOL) isInitialized {
@@ -18873,12 +18049,6 @@ static CSGetMTTGameNums* defaultCSGetMTTGameNumsInstance = nil;
   }
   [self.unknownFields writeDescriptionTo:output withIndent:indent];
 }
-- (void) storeInDictionary:(NSMutableDictionary *)dictionary {
-  if (self.hasUuid) {
-    [dictionary setObject: [NSNumber numberWithLongLong:self.uuid] forKey: @"uuid"];
-  }
-  [self.unknownFields storeInDictionary:dictionary];
-}
 - (BOOL) isEqual:(id)other {
   if (other == self) {
     return YES;
@@ -18903,26 +18073,26 @@ static CSGetMTTGameNums* defaultCSGetMTTGameNumsInstance = nil;
 @end
 
 @interface CSGetMTTGameNumsBuilder()
-@property (strong) CSGetMTTGameNums* resultCsgetMttgameNums;
+@property (strong) CSGetMTTGameNums* result;
 @end
 
 @implementation CSGetMTTGameNumsBuilder
-@synthesize resultCsgetMttgameNums;
-- (instancetype) init {
+@synthesize result;
+- (id) init {
   if ((self = [super init])) {
-    self.resultCsgetMttgameNums = [[CSGetMTTGameNums alloc] init];
+    self.result = [[CSGetMTTGameNums alloc] init];
   }
   return self;
 }
 - (PBGeneratedMessage*) internalGetResult {
-  return resultCsgetMttgameNums;
+  return result;
 }
 - (CSGetMTTGameNumsBuilder*) clear {
-  self.resultCsgetMttgameNums = [[CSGetMTTGameNums alloc] init];
+  self.result = [[CSGetMTTGameNums alloc] init];
   return self;
 }
 - (CSGetMTTGameNumsBuilder*) clone {
-  return [CSGetMTTGameNums builderWithPrototype:resultCsgetMttgameNums];
+  return [CSGetMTTGameNums builderWithPrototype:result];
 }
 - (CSGetMTTGameNums*) defaultInstance {
   return [CSGetMTTGameNums defaultInstance];
@@ -18932,8 +18102,8 @@ static CSGetMTTGameNums* defaultCSGetMTTGameNumsInstance = nil;
   return [self buildPartial];
 }
 - (CSGetMTTGameNums*) buildPartial {
-  CSGetMTTGameNums* returnMe = resultCsgetMttgameNums;
-  self.resultCsgetMttgameNums = nil;
+  CSGetMTTGameNums* returnMe = result;
+  self.result = nil;
   return returnMe;
 }
 - (CSGetMTTGameNumsBuilder*) mergeFrom:(CSGetMTTGameNums*) other {
@@ -18972,19 +18142,19 @@ static CSGetMTTGameNums* defaultCSGetMTTGameNumsInstance = nil;
   }
 }
 - (BOOL) hasUuid {
-  return resultCsgetMttgameNums.hasUuid;
+  return result.hasUuid;
 }
 - (SInt64) uuid {
-  return resultCsgetMttgameNums.uuid;
+  return result.uuid;
 }
 - (CSGetMTTGameNumsBuilder*) setUuid:(SInt64) value {
-  resultCsgetMttgameNums.hasUuid = YES;
-  resultCsgetMttgameNums.uuid = value;
+  result.hasUuid = YES;
+  result.uuid = value;
   return self;
 }
 - (CSGetMTTGameNumsBuilder*) clearUuid {
-  resultCsgetMttgameNums.hasUuid = NO;
-  resultCsgetMttgameNums.uuid = 0L;
+  result.hasUuid = NO;
+  result.uuid = 0L;
   return self;
 }
 @end
@@ -18999,18 +18169,18 @@ static CSGetMTTGameNums* defaultCSGetMTTGameNumsInstance = nil;
 - (BOOL) hasEErrCode {
   return !!hasEErrCode_;
 }
-- (void) setHasEErrCode:(BOOL) _value_ {
-  hasEErrCode_ = !!_value_;
+- (void) setHasEErrCode:(BOOL) value_ {
+  hasEErrCode_ = !!value_;
 }
 @synthesize eErrCode;
 - (BOOL) hasIGameNums {
   return !!hasIGameNums_;
 }
-- (void) setHasIGameNums:(BOOL) _value_ {
-  hasIGameNums_ = !!_value_;
+- (void) setHasIGameNums:(BOOL) value_ {
+  hasIGameNums_ = !!value_;
 }
 @synthesize iGameNums;
-- (instancetype) init {
+- (id) init {
   if ((self = [super init])) {
     self.eErrCode = ERROR_CODE_TYPEErrorCodeTypeSuccess;
     self.iGameNums = 0;
@@ -19023,10 +18193,10 @@ static SCGetMTTGameNumsRsp* defaultSCGetMTTGameNumsRspInstance = nil;
     defaultSCGetMTTGameNumsRspInstance = [[SCGetMTTGameNumsRsp alloc] init];
   }
 }
-+ (instancetype) defaultInstance {
++ (SCGetMTTGameNumsRsp*) defaultInstance {
   return defaultSCGetMTTGameNumsRspInstance;
 }
-- (instancetype) defaultInstance {
+- (SCGetMTTGameNumsRsp*) defaultInstance {
   return defaultSCGetMTTGameNumsRspInstance;
 }
 - (BOOL) isInitialized {
@@ -19093,21 +18263,12 @@ static SCGetMTTGameNumsRsp* defaultSCGetMTTGameNumsRspInstance = nil;
 }
 - (void) writeDescriptionTo:(NSMutableString*) output withIndent:(NSString*) indent {
   if (self.hasEErrCode) {
-    [output appendFormat:@"%@%@: %@\n", indent, @"eErrCode", NSStringFromERROR_CODE_TYPE(self.eErrCode)];
+    [output appendFormat:@"%@%@: %d\n", indent, @"eErrCode", self.eErrCode];
   }
   if (self.hasIGameNums) {
     [output appendFormat:@"%@%@: %@\n", indent, @"iGameNums", [NSNumber numberWithInteger:self.iGameNums]];
   }
   [self.unknownFields writeDescriptionTo:output withIndent:indent];
-}
-- (void) storeInDictionary:(NSMutableDictionary *)dictionary {
-  if (self.hasEErrCode) {
-    [dictionary setObject: @(self.eErrCode) forKey: @"eErrCode"];
-  }
-  if (self.hasIGameNums) {
-    [dictionary setObject: [NSNumber numberWithInteger:self.iGameNums] forKey: @"iGameNums"];
-  }
-  [self.unknownFields storeInDictionary:dictionary];
 }
 - (BOOL) isEqual:(id)other {
   if (other == self) {
@@ -19138,26 +18299,26 @@ static SCGetMTTGameNumsRsp* defaultSCGetMTTGameNumsRspInstance = nil;
 @end
 
 @interface SCGetMTTGameNumsRspBuilder()
-@property (strong) SCGetMTTGameNumsRsp* resultScgetMttgameNumsRsp;
+@property (strong) SCGetMTTGameNumsRsp* result;
 @end
 
 @implementation SCGetMTTGameNumsRspBuilder
-@synthesize resultScgetMttgameNumsRsp;
-- (instancetype) init {
+@synthesize result;
+- (id) init {
   if ((self = [super init])) {
-    self.resultScgetMttgameNumsRsp = [[SCGetMTTGameNumsRsp alloc] init];
+    self.result = [[SCGetMTTGameNumsRsp alloc] init];
   }
   return self;
 }
 - (PBGeneratedMessage*) internalGetResult {
-  return resultScgetMttgameNumsRsp;
+  return result;
 }
 - (SCGetMTTGameNumsRspBuilder*) clear {
-  self.resultScgetMttgameNumsRsp = [[SCGetMTTGameNumsRsp alloc] init];
+  self.result = [[SCGetMTTGameNumsRsp alloc] init];
   return self;
 }
 - (SCGetMTTGameNumsRspBuilder*) clone {
-  return [SCGetMTTGameNumsRsp builderWithPrototype:resultScgetMttgameNumsRsp];
+  return [SCGetMTTGameNumsRsp builderWithPrototype:result];
 }
 - (SCGetMTTGameNumsRsp*) defaultInstance {
   return [SCGetMTTGameNumsRsp defaultInstance];
@@ -19167,8 +18328,8 @@ static SCGetMTTGameNumsRsp* defaultSCGetMTTGameNumsRspInstance = nil;
   return [self buildPartial];
 }
 - (SCGetMTTGameNumsRsp*) buildPartial {
-  SCGetMTTGameNumsRsp* returnMe = resultScgetMttgameNumsRsp;
-  self.resultScgetMttgameNumsRsp = nil;
+  SCGetMTTGameNumsRsp* returnMe = result;
+  self.result = nil;
   return returnMe;
 }
 - (SCGetMTTGameNumsRspBuilder*) mergeFrom:(SCGetMTTGameNumsRsp*) other {
@@ -19219,35 +18380,35 @@ static SCGetMTTGameNumsRsp* defaultSCGetMTTGameNumsRspInstance = nil;
   }
 }
 - (BOOL) hasEErrCode {
-  return resultScgetMttgameNumsRsp.hasEErrCode;
+  return result.hasEErrCode;
 }
 - (ERROR_CODE_TYPE) eErrCode {
-  return resultScgetMttgameNumsRsp.eErrCode;
+  return result.eErrCode;
 }
 - (SCGetMTTGameNumsRspBuilder*) setEErrCode:(ERROR_CODE_TYPE) value {
-  resultScgetMttgameNumsRsp.hasEErrCode = YES;
-  resultScgetMttgameNumsRsp.eErrCode = value;
+  result.hasEErrCode = YES;
+  result.eErrCode = value;
   return self;
 }
 - (SCGetMTTGameNumsRspBuilder*) clearEErrCode {
-  resultScgetMttgameNumsRsp.hasEErrCode = NO;
-  resultScgetMttgameNumsRsp.eErrCode = ERROR_CODE_TYPEErrorCodeTypeSuccess;
+  result.hasEErrCode = NO;
+  result.eErrCode = ERROR_CODE_TYPEErrorCodeTypeSuccess;
   return self;
 }
 - (BOOL) hasIGameNums {
-  return resultScgetMttgameNumsRsp.hasIGameNums;
+  return result.hasIGameNums;
 }
 - (SInt32) iGameNums {
-  return resultScgetMttgameNumsRsp.iGameNums;
+  return result.iGameNums;
 }
 - (SCGetMTTGameNumsRspBuilder*) setIGameNums:(SInt32) value {
-  resultScgetMttgameNumsRsp.hasIGameNums = YES;
-  resultScgetMttgameNumsRsp.iGameNums = value;
+  result.hasIGameNums = YES;
+  result.iGameNums = value;
   return self;
 }
 - (SCGetMTTGameNumsRspBuilder*) clearIGameNums {
-  resultScgetMttgameNumsRsp.hasIGameNums = NO;
-  resultScgetMttgameNumsRsp.iGameNums = 0;
+  result.hasIGameNums = NO;
+  result.iGameNums = 0;
   return self;
 }
 @end
