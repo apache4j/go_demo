@@ -32061,6 +32061,7 @@ static SCSetChatInfoSettingRsp* defaultSCSetChatInfoSettingRspInstance = nil;
 @property SInt32 iLimitBb;
 @property SInt32 bChangeByNum;
 @property SInt32 bPotDrawCredit;
+@property SInt32 bLookCardTurn;
 @end
 
 @implementation GameRoomBaseInfo
@@ -32450,6 +32451,13 @@ static SCSetChatInfoSettingRsp* defaultSCSetChatInfoSettingRspInstance = nil;
   hasBPotDrawCredit_ = !!_value_;
 }
 @synthesize bPotDrawCredit;
+- (BOOL) hasBLookCardTurn {
+  return !!hasBLookCardTurn_;
+}
+- (void) setHasBLookCardTurn:(BOOL) _value_ {
+  hasBLookCardTurn_ = !!_value_;
+}
+@synthesize bLookCardTurn;
 - (instancetype) init {
   if ((self = [super init])) {
     self.lGameRoomId = 0L;
@@ -32507,6 +32515,7 @@ static SCSetChatInfoSettingRsp* defaultSCSetChatInfoSettingRspInstance = nil;
     self.iLimitBb = 0;
     self.bChangeByNum = 0;
     self.bPotDrawCredit = 0;
+    self.bLookCardTurn = 0;
   }
   return self;
 }
@@ -32724,6 +32733,9 @@ static GameRoomBaseInfo* defaultGameRoomBaseInfoInstance = nil;
   if (self.hasBPotDrawCredit) {
     [output writeInt32:55 value:self.bPotDrawCredit];
   }
+  if (self.hasBLookCardTurn) {
+    [output writeInt32:56 value:self.bLookCardTurn];
+  }
   [self.unknownFields writeToCodedOutputStream:output];
 }
 - (SInt32) serializedSize {
@@ -32897,6 +32909,9 @@ static GameRoomBaseInfo* defaultGameRoomBaseInfoInstance = nil;
   }
   if (self.hasBPotDrawCredit) {
     size_ += computeInt32Size(55, self.bPotDrawCredit);
+  }
+  if (self.hasBLookCardTurn) {
+    size_ += computeInt32Size(56, self.bLookCardTurn);
   }
   size_ += self.unknownFields.serializedSize;
   memoizedSerializedSize = size_;
@@ -33101,6 +33116,9 @@ static GameRoomBaseInfo* defaultGameRoomBaseInfoInstance = nil;
   if (self.hasBPotDrawCredit) {
     [output appendFormat:@"%@%@: %@\n", indent, @"bPotDrawCredit", [NSNumber numberWithInteger:self.bPotDrawCredit]];
   }
+  if (self.hasBLookCardTurn) {
+    [output appendFormat:@"%@%@: %@\n", indent, @"bLookCardTurn", [NSNumber numberWithInteger:self.bLookCardTurn]];
+  }
   [self.unknownFields writeDescriptionTo:output withIndent:indent];
 }
 - (void) storeInDictionary:(NSMutableDictionary *)dictionary {
@@ -33271,6 +33289,9 @@ static GameRoomBaseInfo* defaultGameRoomBaseInfoInstance = nil;
   if (self.hasBPotDrawCredit) {
     [dictionary setObject: [NSNumber numberWithInteger:self.bPotDrawCredit] forKey: @"bPotDrawCredit"];
   }
+  if (self.hasBLookCardTurn) {
+    [dictionary setObject: [NSNumber numberWithInteger:self.bLookCardTurn] forKey: @"bLookCardTurn"];
+  }
   [self.unknownFields storeInDictionary:dictionary];
 }
 - (BOOL) isEqual:(id)other {
@@ -33392,6 +33413,8 @@ static GameRoomBaseInfo* defaultGameRoomBaseInfoInstance = nil;
       (!self.hasBChangeByNum || self.bChangeByNum == otherMessage.bChangeByNum) &&
       self.hasBPotDrawCredit == otherMessage.hasBPotDrawCredit &&
       (!self.hasBPotDrawCredit || self.bPotDrawCredit == otherMessage.bPotDrawCredit) &&
+      self.hasBLookCardTurn == otherMessage.hasBLookCardTurn &&
+      (!self.hasBLookCardTurn || self.bLookCardTurn == otherMessage.bLookCardTurn) &&
       (self.unknownFields == otherMessage.unknownFields || (self.unknownFields != nil && [self.unknownFields isEqual:otherMessage.unknownFields]));
 }
 - (NSUInteger) hash {
@@ -33560,6 +33583,9 @@ static GameRoomBaseInfo* defaultGameRoomBaseInfoInstance = nil;
   }
   if (self.hasBPotDrawCredit) {
     hashCode = hashCode * 31 + [[NSNumber numberWithInteger:self.bPotDrawCredit] hash];
+  }
+  if (self.hasBLookCardTurn) {
+    hashCode = hashCode * 31 + [[NSNumber numberWithInteger:self.bLookCardTurn] hash];
   }
   hashCode = hashCode * 31 + [self.unknownFields hash];
   return hashCode;
@@ -33768,6 +33794,9 @@ static GameRoomBaseInfo* defaultGameRoomBaseInfoInstance = nil;
   }
   if (other.hasBPotDrawCredit) {
     [self setBPotDrawCredit:other.bPotDrawCredit];
+  }
+  if (other.hasBLookCardTurn) {
+    [self setBLookCardTurn:other.bLookCardTurn];
   }
   [self mergeUnknownFields:other.unknownFields];
   return self;
@@ -34028,6 +34057,10 @@ static GameRoomBaseInfo* defaultGameRoomBaseInfoInstance = nil;
       }
       case 440: {
         [self setBPotDrawCredit:[input readInt32]];
+        break;
+      }
+      case 448: {
+        [self setBLookCardTurn:[input readInt32]];
         break;
       }
     }
@@ -34925,6 +34958,22 @@ static GameRoomBaseInfo* defaultGameRoomBaseInfoInstance = nil;
 - (GameRoomBaseInfoBuilder*) clearBPotDrawCredit {
   resultGameRoomBaseInfo.hasBPotDrawCredit = NO;
   resultGameRoomBaseInfo.bPotDrawCredit = 0;
+  return self;
+}
+- (BOOL) hasBLookCardTurn {
+  return resultGameRoomBaseInfo.hasBLookCardTurn;
+}
+- (SInt32) bLookCardTurn {
+  return resultGameRoomBaseInfo.bLookCardTurn;
+}
+- (GameRoomBaseInfoBuilder*) setBLookCardTurn:(SInt32) value {
+  resultGameRoomBaseInfo.hasBLookCardTurn = YES;
+  resultGameRoomBaseInfo.bLookCardTurn = value;
+  return self;
+}
+- (GameRoomBaseInfoBuilder*) clearBLookCardTurn {
+  resultGameRoomBaseInfo.hasBLookCardTurn = NO;
+  resultGameRoomBaseInfo.bLookCardTurn = 0;
   return self;
 }
 @end
@@ -38548,6 +38597,7 @@ static GameRoomInfo* defaultGameRoomInfoInstance = nil;
 @property SInt32 iLimitBb;
 @property SInt32 bChangeByNum;
 @property SInt32 bPotDrawCredit;
+@property SInt32 bLookCardTurn;
 @end
 
 @implementation CSCreateGameRoom
@@ -38813,6 +38863,13 @@ static GameRoomInfo* defaultGameRoomInfoInstance = nil;
   hasBPotDrawCredit_ = !!_value_;
 }
 @synthesize bPotDrawCredit;
+- (BOOL) hasBLookCardTurn {
+  return !!hasBLookCardTurn_;
+}
+- (void) setHasBLookCardTurn:(BOOL) _value_ {
+  hasBLookCardTurn_ = !!_value_;
+}
+@synthesize bLookCardTurn;
 - (instancetype) init {
   if ((self = [super init])) {
     self.uuid = 0L;
@@ -38852,6 +38909,7 @@ static GameRoomInfo* defaultGameRoomInfoInstance = nil;
     self.iLimitBb = 0;
     self.bChangeByNum = 0;
     self.bPotDrawCredit = 0;
+    self.bLookCardTurn = 0;
   }
   return self;
 }
@@ -39026,6 +39084,9 @@ static CSCreateGameRoom* defaultCSCreateGameRoomInstance = nil;
   if (self.hasBPotDrawCredit) {
     [output writeInt32:38 value:self.bPotDrawCredit];
   }
+  if (self.hasBLookCardTurn) {
+    [output writeInt32:39 value:self.bLookCardTurn];
+  }
   [self.unknownFields writeToCodedOutputStream:output];
 }
 - (SInt32) serializedSize {
@@ -39148,6 +39209,9 @@ static CSCreateGameRoom* defaultCSCreateGameRoomInstance = nil;
   }
   if (self.hasBPotDrawCredit) {
     size_ += computeInt32Size(38, self.bPotDrawCredit);
+  }
+  if (self.hasBLookCardTurn) {
+    size_ += computeInt32Size(39, self.bLookCardTurn);
   }
   size_ += self.unknownFields.serializedSize;
   memoizedSerializedSize = size_;
@@ -39301,6 +39365,9 @@ static CSCreateGameRoom* defaultCSCreateGameRoomInstance = nil;
   if (self.hasBPotDrawCredit) {
     [output appendFormat:@"%@%@: %@\n", indent, @"bPotDrawCredit", [NSNumber numberWithInteger:self.bPotDrawCredit]];
   }
+  if (self.hasBLookCardTurn) {
+    [output appendFormat:@"%@%@: %@\n", indent, @"bLookCardTurn", [NSNumber numberWithInteger:self.bLookCardTurn]];
+  }
   [self.unknownFields writeDescriptionTo:output withIndent:indent];
 }
 - (void) storeInDictionary:(NSMutableDictionary *)dictionary {
@@ -39420,6 +39487,9 @@ static CSCreateGameRoom* defaultCSCreateGameRoomInstance = nil;
   if (self.hasBPotDrawCredit) {
     [dictionary setObject: [NSNumber numberWithInteger:self.bPotDrawCredit] forKey: @"bPotDrawCredit"];
   }
+  if (self.hasBLookCardTurn) {
+    [dictionary setObject: [NSNumber numberWithInteger:self.bLookCardTurn] forKey: @"bLookCardTurn"];
+  }
   [self.unknownFields storeInDictionary:dictionary];
 }
 - (BOOL) isEqual:(id)other {
@@ -39506,6 +39576,8 @@ static CSCreateGameRoom* defaultCSCreateGameRoomInstance = nil;
       (!self.hasBChangeByNum || self.bChangeByNum == otherMessage.bChangeByNum) &&
       self.hasBPotDrawCredit == otherMessage.hasBPotDrawCredit &&
       (!self.hasBPotDrawCredit || self.bPotDrawCredit == otherMessage.bPotDrawCredit) &&
+      self.hasBLookCardTurn == otherMessage.hasBLookCardTurn &&
+      (!self.hasBLookCardTurn || self.bLookCardTurn == otherMessage.bLookCardTurn) &&
       (self.unknownFields == otherMessage.unknownFields || (self.unknownFields != nil && [self.unknownFields isEqual:otherMessage.unknownFields]));
 }
 - (NSUInteger) hash {
@@ -39623,6 +39695,9 @@ static CSCreateGameRoom* defaultCSCreateGameRoomInstance = nil;
   }
   if (self.hasBPotDrawCredit) {
     hashCode = hashCode * 31 + [[NSNumber numberWithInteger:self.bPotDrawCredit] hash];
+  }
+  if (self.hasBLookCardTurn) {
+    hashCode = hashCode * 31 + [[NSNumber numberWithInteger:self.bLookCardTurn] hash];
   }
   hashCode = hashCode * 31 + [self.unknownFields hash];
   return hashCode;
@@ -39784,6 +39859,9 @@ static CSCreateGameRoom* defaultCSCreateGameRoomInstance = nil;
   }
   if (other.hasBPotDrawCredit) {
     [self setBPotDrawCredit:other.bPotDrawCredit];
+  }
+  if (other.hasBLookCardTurn) {
+    [self setBLookCardTurn:other.bLookCardTurn];
   }
   [self mergeUnknownFields:other.unknownFields];
   return self;
@@ -39973,6 +40051,10 @@ static CSCreateGameRoom* defaultCSCreateGameRoomInstance = nil;
       }
       case 304: {
         [self setBPotDrawCredit:[input readInt32]];
+        break;
+      }
+      case 312: {
+        [self setBLookCardTurn:[input readInt32]];
         break;
       }
     }
@@ -40589,6 +40671,22 @@ static CSCreateGameRoom* defaultCSCreateGameRoomInstance = nil;
 - (CSCreateGameRoomBuilder*) clearBPotDrawCredit {
   resultCscreateGameRoom.hasBPotDrawCredit = NO;
   resultCscreateGameRoom.bPotDrawCredit = 0;
+  return self;
+}
+- (BOOL) hasBLookCardTurn {
+  return resultCscreateGameRoom.hasBLookCardTurn;
+}
+- (SInt32) bLookCardTurn {
+  return resultCscreateGameRoom.bLookCardTurn;
+}
+- (CSCreateGameRoomBuilder*) setBLookCardTurn:(SInt32) value {
+  resultCscreateGameRoom.hasBLookCardTurn = YES;
+  resultCscreateGameRoom.bLookCardTurn = value;
+  return self;
+}
+- (CSCreateGameRoomBuilder*) clearBLookCardTurn {
+  resultCscreateGameRoom.hasBLookCardTurn = NO;
+  resultCscreateGameRoom.bLookCardTurn = 0;
   return self;
 }
 @end
@@ -61781,6 +61879,7 @@ static QuickGameRoomInfo* defaultQuickGameRoomInfoInstance = nil;
 @property SInt32 bForceShowCard;
 @property SInt32 bFullAllIn;
 @property SInt32 iVpiplimit;
+@property SInt32 bLookCardTurn;
 @end
 
 @implementation CSCreateQuickGameRoom
@@ -61988,6 +62087,13 @@ static QuickGameRoomInfo* defaultQuickGameRoomInfoInstance = nil;
   hasIVpiplimit_ = !!_value_;
 }
 @synthesize iVpiplimit;
+- (BOOL) hasBLookCardTurn {
+  return !!hasBLookCardTurn_;
+}
+- (void) setHasBLookCardTurn:(BOOL) _value_ {
+  hasBLookCardTurn_ = !!_value_;
+}
+@synthesize bLookCardTurn;
 - (instancetype) init {
   if ((self = [super init])) {
     self.uuid = 0L;
@@ -62019,6 +62125,7 @@ static QuickGameRoomInfo* defaultQuickGameRoomInfoInstance = nil;
     self.bForceShowCard = 0;
     self.bFullAllIn = 0;
     self.iVpiplimit = 0;
+    self.bLookCardTurn = 0;
   }
   return self;
 }
@@ -62146,6 +62253,9 @@ static CSCreateQuickGameRoom* defaultCSCreateQuickGameRoomInstance = nil;
   if (self.hasIVpiplimit) {
     [output writeInt32:29 value:self.iVpiplimit];
   }
+  if (self.hasBLookCardTurn) {
+    [output writeInt32:30 value:self.bLookCardTurn];
+  }
   [self.unknownFields writeToCodedOutputStream:output];
 }
 - (SInt32) serializedSize {
@@ -62241,6 +62351,9 @@ static CSCreateQuickGameRoom* defaultCSCreateQuickGameRoomInstance = nil;
   }
   if (self.hasIVpiplimit) {
     size_ += computeInt32Size(29, self.iVpiplimit);
+  }
+  if (self.hasBLookCardTurn) {
+    size_ += computeInt32Size(30, self.bLookCardTurn);
   }
   size_ += self.unknownFields.serializedSize;
   memoizedSerializedSize = size_;
@@ -62364,6 +62477,9 @@ static CSCreateQuickGameRoom* defaultCSCreateQuickGameRoomInstance = nil;
   if (self.hasIVpiplimit) {
     [output appendFormat:@"%@%@: %@\n", indent, @"iVpiplimit", [NSNumber numberWithInteger:self.iVpiplimit]];
   }
+  if (self.hasBLookCardTurn) {
+    [output appendFormat:@"%@%@: %@\n", indent, @"bLookCardTurn", [NSNumber numberWithInteger:self.bLookCardTurn]];
+  }
   [self.unknownFields writeDescriptionTo:output withIndent:indent];
 }
 - (void) storeInDictionary:(NSMutableDictionary *)dictionary {
@@ -62454,6 +62570,9 @@ static CSCreateQuickGameRoom* defaultCSCreateQuickGameRoomInstance = nil;
   if (self.hasIVpiplimit) {
     [dictionary setObject: [NSNumber numberWithInteger:self.iVpiplimit] forKey: @"iVpiplimit"];
   }
+  if (self.hasBLookCardTurn) {
+    [dictionary setObject: [NSNumber numberWithInteger:self.bLookCardTurn] forKey: @"bLookCardTurn"];
+  }
   [self.unknownFields storeInDictionary:dictionary];
 }
 - (BOOL) isEqual:(id)other {
@@ -62523,6 +62642,8 @@ static CSCreateQuickGameRoom* defaultCSCreateQuickGameRoomInstance = nil;
       (!self.hasBFullAllIn || self.bFullAllIn == otherMessage.bFullAllIn) &&
       self.hasIVpiplimit == otherMessage.hasIVpiplimit &&
       (!self.hasIVpiplimit || self.iVpiplimit == otherMessage.iVpiplimit) &&
+      self.hasBLookCardTurn == otherMessage.hasBLookCardTurn &&
+      (!self.hasBLookCardTurn || self.bLookCardTurn == otherMessage.bLookCardTurn) &&
       (self.unknownFields == otherMessage.unknownFields || (self.unknownFields != nil && [self.unknownFields isEqual:otherMessage.unknownFields]));
 }
 - (NSUInteger) hash {
@@ -62613,6 +62734,9 @@ static CSCreateQuickGameRoom* defaultCSCreateQuickGameRoomInstance = nil;
   }
   if (self.hasIVpiplimit) {
     hashCode = hashCode * 31 + [[NSNumber numberWithInteger:self.iVpiplimit] hash];
+  }
+  if (self.hasBLookCardTurn) {
+    hashCode = hashCode * 31 + [[NSNumber numberWithInteger:self.bLookCardTurn] hash];
   }
   hashCode = hashCode * 31 + [self.unknownFields hash];
   return hashCode;
@@ -62743,6 +62867,9 @@ static CSCreateQuickGameRoom* defaultCSCreateQuickGameRoomInstance = nil;
   }
   if (other.hasIVpiplimit) {
     [self setIVpiplimit:other.iVpiplimit];
+  }
+  if (other.hasBLookCardTurn) {
+    [self setBLookCardTurn:other.bLookCardTurn];
   }
   [self mergeUnknownFields:other.unknownFields];
   return self;
@@ -62889,6 +63016,10 @@ static CSCreateQuickGameRoom* defaultCSCreateQuickGameRoomInstance = nil;
       }
       case 232: {
         [self setIVpiplimit:[input readInt32]];
+        break;
+      }
+      case 240: {
+        [self setBLookCardTurn:[input readInt32]];
         break;
       }
     }
@@ -63356,6 +63487,22 @@ static CSCreateQuickGameRoom* defaultCSCreateQuickGameRoomInstance = nil;
 - (CSCreateQuickGameRoomBuilder*) clearIVpiplimit {
   resultCscreateQuickGameRoom.hasIVpiplimit = NO;
   resultCscreateQuickGameRoom.iVpiplimit = 0;
+  return self;
+}
+- (BOOL) hasBLookCardTurn {
+  return resultCscreateQuickGameRoom.hasBLookCardTurn;
+}
+- (SInt32) bLookCardTurn {
+  return resultCscreateQuickGameRoom.bLookCardTurn;
+}
+- (CSCreateQuickGameRoomBuilder*) setBLookCardTurn:(SInt32) value {
+  resultCscreateQuickGameRoom.hasBLookCardTurn = YES;
+  resultCscreateQuickGameRoom.bLookCardTurn = value;
+  return self;
+}
+- (CSCreateQuickGameRoomBuilder*) clearBLookCardTurn {
+  resultCscreateQuickGameRoom.hasBLookCardTurn = NO;
+  resultCscreateQuickGameRoom.bLookCardTurn = 0;
   return self;
 }
 @end

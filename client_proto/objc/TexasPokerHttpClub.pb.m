@@ -17,7 +17,6 @@ static PBExtensionRegistry* extensionRegistry = nil;
     [TexasPokerRoot registerAllExtensions:registry];
     [TexasPokerHttpBillRoot registerAllExtensions:registry];
     [TexasPokerHttpLeagueRoot registerAllExtensions:registry];
-    [TexasPokerCrbRoot registerAllExtensions:registry];
     extensionRegistry = registry;
   }
 }
@@ -28222,14 +28221,6 @@ static CSUserApplyLeagueCreditCoin* defaultCSUserApplyLeagueCreditCoinInstance =
 @interface SCUserApplyLeagueCreditCoinRsp ()
 @property ERROR_CODE_TYPE eErrCode;
 @property (strong) ClubUserCrditInfo* stClubUserCrditInfo;
-@property (strong) GameRoomInfo* stGameRoomInfo;
-@property (strong) CrbGameRoomInfo* stCrbGameRoomInfo;
-@property (strong) UserBaseInfoNet* stUserBaseInfoNet;
-@property SInt32 bWaitingBuyinConfirmation;
-@property SInt64 lBuyinTime;
-@property SInt64 lGameRoomId;
-@property SInt64 lCreditCoin;
-@property SInt64 lClubId;
 @end
 
 @implementation SCUserApplyLeagueCreditCoinRsp
@@ -28248,74 +28239,10 @@ static CSUserApplyLeagueCreditCoin* defaultCSUserApplyLeagueCreditCoinInstance =
   hasStClubUserCrditInfo_ = !!_value_;
 }
 @synthesize stClubUserCrditInfo;
-- (BOOL) hasStGameRoomInfo {
-  return !!hasStGameRoomInfo_;
-}
-- (void) setHasStGameRoomInfo:(BOOL) _value_ {
-  hasStGameRoomInfo_ = !!_value_;
-}
-@synthesize stGameRoomInfo;
-- (BOOL) hasStCrbGameRoomInfo {
-  return !!hasStCrbGameRoomInfo_;
-}
-- (void) setHasStCrbGameRoomInfo:(BOOL) _value_ {
-  hasStCrbGameRoomInfo_ = !!_value_;
-}
-@synthesize stCrbGameRoomInfo;
-- (BOOL) hasStUserBaseInfoNet {
-  return !!hasStUserBaseInfoNet_;
-}
-- (void) setHasStUserBaseInfoNet:(BOOL) _value_ {
-  hasStUserBaseInfoNet_ = !!_value_;
-}
-@synthesize stUserBaseInfoNet;
-- (BOOL) hasBWaitingBuyinConfirmation {
-  return !!hasBWaitingBuyinConfirmation_;
-}
-- (void) setHasBWaitingBuyinConfirmation:(BOOL) _value_ {
-  hasBWaitingBuyinConfirmation_ = !!_value_;
-}
-@synthesize bWaitingBuyinConfirmation;
-- (BOOL) hasLBuyinTime {
-  return !!hasLBuyinTime_;
-}
-- (void) setHasLBuyinTime:(BOOL) _value_ {
-  hasLBuyinTime_ = !!_value_;
-}
-@synthesize lBuyinTime;
-- (BOOL) hasLGameRoomId {
-  return !!hasLGameRoomId_;
-}
-- (void) setHasLGameRoomId:(BOOL) _value_ {
-  hasLGameRoomId_ = !!_value_;
-}
-@synthesize lGameRoomId;
-- (BOOL) hasLCreditCoin {
-  return !!hasLCreditCoin_;
-}
-- (void) setHasLCreditCoin:(BOOL) _value_ {
-  hasLCreditCoin_ = !!_value_;
-}
-@synthesize lCreditCoin;
-- (BOOL) hasLClubId {
-  return !!hasLClubId_;
-}
-- (void) setHasLClubId:(BOOL) _value_ {
-  hasLClubId_ = !!_value_;
-}
-@synthesize lClubId;
 - (instancetype) init {
   if ((self = [super init])) {
     self.eErrCode = ERROR_CODE_TYPEErrorCodeTypeSuccess;
     self.stClubUserCrditInfo = [ClubUserCrditInfo defaultInstance];
-    self.stGameRoomInfo = [GameRoomInfo defaultInstance];
-    self.stCrbGameRoomInfo = [CrbGameRoomInfo defaultInstance];
-    self.stUserBaseInfoNet = [UserBaseInfoNet defaultInstance];
-    self.bWaitingBuyinConfirmation = 0;
-    self.lBuyinTime = 0L;
-    self.lGameRoomId = 0L;
-    self.lCreditCoin = 0L;
-    self.lClubId = 0L;
   }
   return self;
 }
@@ -28335,21 +28262,6 @@ static SCUserApplyLeagueCreditCoinRsp* defaultSCUserApplyLeagueCreditCoinRspInst
   if (!self.hasEErrCode) {
     return NO;
   }
-  if (self.hasStGameRoomInfo) {
-    if (!self.stGameRoomInfo.isInitialized) {
-      return NO;
-    }
-  }
-  if (self.hasStCrbGameRoomInfo) {
-    if (!self.stCrbGameRoomInfo.isInitialized) {
-      return NO;
-    }
-  }
-  if (self.hasStUserBaseInfoNet) {
-    if (!self.stUserBaseInfoNet.isInitialized) {
-      return NO;
-    }
-  }
   return YES;
 }
 - (void) writeToCodedOutputStream:(PBCodedOutputStream*) output {
@@ -28358,30 +28270,6 @@ static SCUserApplyLeagueCreditCoinRsp* defaultSCUserApplyLeagueCreditCoinRspInst
   }
   if (self.hasStClubUserCrditInfo) {
     [output writeMessage:2 value:self.stClubUserCrditInfo];
-  }
-  if (self.hasStGameRoomInfo) {
-    [output writeMessage:3 value:self.stGameRoomInfo];
-  }
-  if (self.hasStCrbGameRoomInfo) {
-    [output writeMessage:4 value:self.stCrbGameRoomInfo];
-  }
-  if (self.hasStUserBaseInfoNet) {
-    [output writeMessage:5 value:self.stUserBaseInfoNet];
-  }
-  if (self.hasBWaitingBuyinConfirmation) {
-    [output writeInt32:6 value:self.bWaitingBuyinConfirmation];
-  }
-  if (self.hasLBuyinTime) {
-    [output writeInt64:7 value:self.lBuyinTime];
-  }
-  if (self.hasLGameRoomId) {
-    [output writeInt64:8 value:self.lGameRoomId];
-  }
-  if (self.hasLCreditCoin) {
-    [output writeInt64:9 value:self.lCreditCoin];
-  }
-  if (self.hasLClubId) {
-    [output writeInt64:10 value:self.lClubId];
   }
   [self.unknownFields writeToCodedOutputStream:output];
 }
@@ -28397,30 +28285,6 @@ static SCUserApplyLeagueCreditCoinRsp* defaultSCUserApplyLeagueCreditCoinRspInst
   }
   if (self.hasStClubUserCrditInfo) {
     size_ += computeMessageSize(2, self.stClubUserCrditInfo);
-  }
-  if (self.hasStGameRoomInfo) {
-    size_ += computeMessageSize(3, self.stGameRoomInfo);
-  }
-  if (self.hasStCrbGameRoomInfo) {
-    size_ += computeMessageSize(4, self.stCrbGameRoomInfo);
-  }
-  if (self.hasStUserBaseInfoNet) {
-    size_ += computeMessageSize(5, self.stUserBaseInfoNet);
-  }
-  if (self.hasBWaitingBuyinConfirmation) {
-    size_ += computeInt32Size(6, self.bWaitingBuyinConfirmation);
-  }
-  if (self.hasLBuyinTime) {
-    size_ += computeInt64Size(7, self.lBuyinTime);
-  }
-  if (self.hasLGameRoomId) {
-    size_ += computeInt64Size(8, self.lGameRoomId);
-  }
-  if (self.hasLCreditCoin) {
-    size_ += computeInt64Size(9, self.lCreditCoin);
-  }
-  if (self.hasLClubId) {
-    size_ += computeInt64Size(10, self.lClubId);
   }
   size_ += self.unknownFields.serializedSize;
   memoizedSerializedSize = size_;
@@ -28466,39 +28330,6 @@ static SCUserApplyLeagueCreditCoinRsp* defaultSCUserApplyLeagueCreditCoinRspInst
                          withIndent:[NSString stringWithFormat:@"%@  ", indent]];
     [output appendFormat:@"%@}\n", indent];
   }
-  if (self.hasStGameRoomInfo) {
-    [output appendFormat:@"%@%@ {\n", indent, @"stGameRoomInfo"];
-    [self.stGameRoomInfo writeDescriptionTo:output
-                         withIndent:[NSString stringWithFormat:@"%@  ", indent]];
-    [output appendFormat:@"%@}\n", indent];
-  }
-  if (self.hasStCrbGameRoomInfo) {
-    [output appendFormat:@"%@%@ {\n", indent, @"stCrbGameRoomInfo"];
-    [self.stCrbGameRoomInfo writeDescriptionTo:output
-                         withIndent:[NSString stringWithFormat:@"%@  ", indent]];
-    [output appendFormat:@"%@}\n", indent];
-  }
-  if (self.hasStUserBaseInfoNet) {
-    [output appendFormat:@"%@%@ {\n", indent, @"stUserBaseInfoNet"];
-    [self.stUserBaseInfoNet writeDescriptionTo:output
-                         withIndent:[NSString stringWithFormat:@"%@  ", indent]];
-    [output appendFormat:@"%@}\n", indent];
-  }
-  if (self.hasBWaitingBuyinConfirmation) {
-    [output appendFormat:@"%@%@: %@\n", indent, @"bWaitingBuyinConfirmation", [NSNumber numberWithInteger:self.bWaitingBuyinConfirmation]];
-  }
-  if (self.hasLBuyinTime) {
-    [output appendFormat:@"%@%@: %@\n", indent, @"lBuyinTime", [NSNumber numberWithLongLong:self.lBuyinTime]];
-  }
-  if (self.hasLGameRoomId) {
-    [output appendFormat:@"%@%@: %@\n", indent, @"lGameRoomId", [NSNumber numberWithLongLong:self.lGameRoomId]];
-  }
-  if (self.hasLCreditCoin) {
-    [output appendFormat:@"%@%@: %@\n", indent, @"lCreditCoin", [NSNumber numberWithLongLong:self.lCreditCoin]];
-  }
-  if (self.hasLClubId) {
-    [output appendFormat:@"%@%@: %@\n", indent, @"lClubId", [NSNumber numberWithLongLong:self.lClubId]];
-  }
   [self.unknownFields writeDescriptionTo:output withIndent:indent];
 }
 - (void) storeInDictionary:(NSMutableDictionary *)dictionary {
@@ -28509,36 +28340,6 @@ static SCUserApplyLeagueCreditCoinRsp* defaultSCUserApplyLeagueCreditCoinRspInst
    NSMutableDictionary *messageDictionary = [NSMutableDictionary dictionary]; 
    [self.stClubUserCrditInfo storeInDictionary:messageDictionary];
    [dictionary setObject:[NSDictionary dictionaryWithDictionary:messageDictionary] forKey:@"stClubUserCrditInfo"];
-  }
-  if (self.hasStGameRoomInfo) {
-   NSMutableDictionary *messageDictionary = [NSMutableDictionary dictionary]; 
-   [self.stGameRoomInfo storeInDictionary:messageDictionary];
-   [dictionary setObject:[NSDictionary dictionaryWithDictionary:messageDictionary] forKey:@"stGameRoomInfo"];
-  }
-  if (self.hasStCrbGameRoomInfo) {
-   NSMutableDictionary *messageDictionary = [NSMutableDictionary dictionary]; 
-   [self.stCrbGameRoomInfo storeInDictionary:messageDictionary];
-   [dictionary setObject:[NSDictionary dictionaryWithDictionary:messageDictionary] forKey:@"stCrbGameRoomInfo"];
-  }
-  if (self.hasStUserBaseInfoNet) {
-   NSMutableDictionary *messageDictionary = [NSMutableDictionary dictionary]; 
-   [self.stUserBaseInfoNet storeInDictionary:messageDictionary];
-   [dictionary setObject:[NSDictionary dictionaryWithDictionary:messageDictionary] forKey:@"stUserBaseInfoNet"];
-  }
-  if (self.hasBWaitingBuyinConfirmation) {
-    [dictionary setObject: [NSNumber numberWithInteger:self.bWaitingBuyinConfirmation] forKey: @"bWaitingBuyinConfirmation"];
-  }
-  if (self.hasLBuyinTime) {
-    [dictionary setObject: [NSNumber numberWithLongLong:self.lBuyinTime] forKey: @"lBuyinTime"];
-  }
-  if (self.hasLGameRoomId) {
-    [dictionary setObject: [NSNumber numberWithLongLong:self.lGameRoomId] forKey: @"lGameRoomId"];
-  }
-  if (self.hasLCreditCoin) {
-    [dictionary setObject: [NSNumber numberWithLongLong:self.lCreditCoin] forKey: @"lCreditCoin"];
-  }
-  if (self.hasLClubId) {
-    [dictionary setObject: [NSNumber numberWithLongLong:self.lClubId] forKey: @"lClubId"];
   }
   [self.unknownFields storeInDictionary:dictionary];
 }
@@ -28555,22 +28356,6 @@ static SCUserApplyLeagueCreditCoinRsp* defaultSCUserApplyLeagueCreditCoinRspInst
       (!self.hasEErrCode || self.eErrCode == otherMessage.eErrCode) &&
       self.hasStClubUserCrditInfo == otherMessage.hasStClubUserCrditInfo &&
       (!self.hasStClubUserCrditInfo || [self.stClubUserCrditInfo isEqual:otherMessage.stClubUserCrditInfo]) &&
-      self.hasStGameRoomInfo == otherMessage.hasStGameRoomInfo &&
-      (!self.hasStGameRoomInfo || [self.stGameRoomInfo isEqual:otherMessage.stGameRoomInfo]) &&
-      self.hasStCrbGameRoomInfo == otherMessage.hasStCrbGameRoomInfo &&
-      (!self.hasStCrbGameRoomInfo || [self.stCrbGameRoomInfo isEqual:otherMessage.stCrbGameRoomInfo]) &&
-      self.hasStUserBaseInfoNet == otherMessage.hasStUserBaseInfoNet &&
-      (!self.hasStUserBaseInfoNet || [self.stUserBaseInfoNet isEqual:otherMessage.stUserBaseInfoNet]) &&
-      self.hasBWaitingBuyinConfirmation == otherMessage.hasBWaitingBuyinConfirmation &&
-      (!self.hasBWaitingBuyinConfirmation || self.bWaitingBuyinConfirmation == otherMessage.bWaitingBuyinConfirmation) &&
-      self.hasLBuyinTime == otherMessage.hasLBuyinTime &&
-      (!self.hasLBuyinTime || self.lBuyinTime == otherMessage.lBuyinTime) &&
-      self.hasLGameRoomId == otherMessage.hasLGameRoomId &&
-      (!self.hasLGameRoomId || self.lGameRoomId == otherMessage.lGameRoomId) &&
-      self.hasLCreditCoin == otherMessage.hasLCreditCoin &&
-      (!self.hasLCreditCoin || self.lCreditCoin == otherMessage.lCreditCoin) &&
-      self.hasLClubId == otherMessage.hasLClubId &&
-      (!self.hasLClubId || self.lClubId == otherMessage.lClubId) &&
       (self.unknownFields == otherMessage.unknownFields || (self.unknownFields != nil && [self.unknownFields isEqual:otherMessage.unknownFields]));
 }
 - (NSUInteger) hash {
@@ -28580,30 +28365,6 @@ static SCUserApplyLeagueCreditCoinRsp* defaultSCUserApplyLeagueCreditCoinRspInst
   }
   if (self.hasStClubUserCrditInfo) {
     hashCode = hashCode * 31 + [self.stClubUserCrditInfo hash];
-  }
-  if (self.hasStGameRoomInfo) {
-    hashCode = hashCode * 31 + [self.stGameRoomInfo hash];
-  }
-  if (self.hasStCrbGameRoomInfo) {
-    hashCode = hashCode * 31 + [self.stCrbGameRoomInfo hash];
-  }
-  if (self.hasStUserBaseInfoNet) {
-    hashCode = hashCode * 31 + [self.stUserBaseInfoNet hash];
-  }
-  if (self.hasBWaitingBuyinConfirmation) {
-    hashCode = hashCode * 31 + [[NSNumber numberWithInteger:self.bWaitingBuyinConfirmation] hash];
-  }
-  if (self.hasLBuyinTime) {
-    hashCode = hashCode * 31 + [[NSNumber numberWithLongLong:self.lBuyinTime] hash];
-  }
-  if (self.hasLGameRoomId) {
-    hashCode = hashCode * 31 + [[NSNumber numberWithLongLong:self.lGameRoomId] hash];
-  }
-  if (self.hasLCreditCoin) {
-    hashCode = hashCode * 31 + [[NSNumber numberWithLongLong:self.lCreditCoin] hash];
-  }
-  if (self.hasLClubId) {
-    hashCode = hashCode * 31 + [[NSNumber numberWithLongLong:self.lClubId] hash];
   }
   hashCode = hashCode * 31 + [self.unknownFields hash];
   return hashCode;
@@ -28654,30 +28415,6 @@ static SCUserApplyLeagueCreditCoinRsp* defaultSCUserApplyLeagueCreditCoinRspInst
   if (other.hasStClubUserCrditInfo) {
     [self mergeStClubUserCrditInfo:other.stClubUserCrditInfo];
   }
-  if (other.hasStGameRoomInfo) {
-    [self mergeStGameRoomInfo:other.stGameRoomInfo];
-  }
-  if (other.hasStCrbGameRoomInfo) {
-    [self mergeStCrbGameRoomInfo:other.stCrbGameRoomInfo];
-  }
-  if (other.hasStUserBaseInfoNet) {
-    [self mergeStUserBaseInfoNet:other.stUserBaseInfoNet];
-  }
-  if (other.hasBWaitingBuyinConfirmation) {
-    [self setBWaitingBuyinConfirmation:other.bWaitingBuyinConfirmation];
-  }
-  if (other.hasLBuyinTime) {
-    [self setLBuyinTime:other.lBuyinTime];
-  }
-  if (other.hasLGameRoomId) {
-    [self setLGameRoomId:other.lGameRoomId];
-  }
-  if (other.hasLCreditCoin) {
-    [self setLCreditCoin:other.lCreditCoin];
-  }
-  if (other.hasLClubId) {
-    [self setLClubId:other.lClubId];
-  }
   [self mergeUnknownFields:other.unknownFields];
   return self;
 }
@@ -28715,53 +28452,6 @@ static SCUserApplyLeagueCreditCoinRsp* defaultSCUserApplyLeagueCreditCoinRspInst
         }
         [input readMessage:subBuilder extensionRegistry:extensionRegistry];
         [self setStClubUserCrditInfo:[subBuilder buildPartial]];
-        break;
-      }
-      case 26: {
-        GameRoomInfoBuilder* subBuilder = [GameRoomInfo builder];
-        if (self.hasStGameRoomInfo) {
-          [subBuilder mergeFrom:self.stGameRoomInfo];
-        }
-        [input readMessage:subBuilder extensionRegistry:extensionRegistry];
-        [self setStGameRoomInfo:[subBuilder buildPartial]];
-        break;
-      }
-      case 34: {
-        CrbGameRoomInfoBuilder* subBuilder = [CrbGameRoomInfo builder];
-        if (self.hasStCrbGameRoomInfo) {
-          [subBuilder mergeFrom:self.stCrbGameRoomInfo];
-        }
-        [input readMessage:subBuilder extensionRegistry:extensionRegistry];
-        [self setStCrbGameRoomInfo:[subBuilder buildPartial]];
-        break;
-      }
-      case 42: {
-        UserBaseInfoNetBuilder* subBuilder = [UserBaseInfoNet builder];
-        if (self.hasStUserBaseInfoNet) {
-          [subBuilder mergeFrom:self.stUserBaseInfoNet];
-        }
-        [input readMessage:subBuilder extensionRegistry:extensionRegistry];
-        [self setStUserBaseInfoNet:[subBuilder buildPartial]];
-        break;
-      }
-      case 48: {
-        [self setBWaitingBuyinConfirmation:[input readInt32]];
-        break;
-      }
-      case 56: {
-        [self setLBuyinTime:[input readInt64]];
-        break;
-      }
-      case 64: {
-        [self setLGameRoomId:[input readInt64]];
-        break;
-      }
-      case 72: {
-        [self setLCreditCoin:[input readInt64]];
-        break;
-      }
-      case 80: {
-        [self setLClubId:[input readInt64]];
         break;
       }
     }
@@ -28811,176 +28501,6 @@ static SCUserApplyLeagueCreditCoinRsp* defaultSCUserApplyLeagueCreditCoinRspInst
 - (SCUserApplyLeagueCreditCoinRspBuilder*) clearStClubUserCrditInfo {
   resultScuserApplyLeagueCreditCoinRsp.hasStClubUserCrditInfo = NO;
   resultScuserApplyLeagueCreditCoinRsp.stClubUserCrditInfo = [ClubUserCrditInfo defaultInstance];
-  return self;
-}
-- (BOOL) hasStGameRoomInfo {
-  return resultScuserApplyLeagueCreditCoinRsp.hasStGameRoomInfo;
-}
-- (GameRoomInfo*) stGameRoomInfo {
-  return resultScuserApplyLeagueCreditCoinRsp.stGameRoomInfo;
-}
-- (SCUserApplyLeagueCreditCoinRspBuilder*) setStGameRoomInfo:(GameRoomInfo*) value {
-  resultScuserApplyLeagueCreditCoinRsp.hasStGameRoomInfo = YES;
-  resultScuserApplyLeagueCreditCoinRsp.stGameRoomInfo = value;
-  return self;
-}
-- (SCUserApplyLeagueCreditCoinRspBuilder*) setStGameRoomInfoBuilder:(GameRoomInfoBuilder*) builderForValue {
-  return [self setStGameRoomInfo:[builderForValue build]];
-}
-- (SCUserApplyLeagueCreditCoinRspBuilder*) mergeStGameRoomInfo:(GameRoomInfo*) value {
-  if (resultScuserApplyLeagueCreditCoinRsp.hasStGameRoomInfo &&
-      resultScuserApplyLeagueCreditCoinRsp.stGameRoomInfo != [GameRoomInfo defaultInstance]) {
-    resultScuserApplyLeagueCreditCoinRsp.stGameRoomInfo =
-      [[[GameRoomInfo builderWithPrototype:resultScuserApplyLeagueCreditCoinRsp.stGameRoomInfo] mergeFrom:value] buildPartial];
-  } else {
-    resultScuserApplyLeagueCreditCoinRsp.stGameRoomInfo = value;
-  }
-  resultScuserApplyLeagueCreditCoinRsp.hasStGameRoomInfo = YES;
-  return self;
-}
-- (SCUserApplyLeagueCreditCoinRspBuilder*) clearStGameRoomInfo {
-  resultScuserApplyLeagueCreditCoinRsp.hasStGameRoomInfo = NO;
-  resultScuserApplyLeagueCreditCoinRsp.stGameRoomInfo = [GameRoomInfo defaultInstance];
-  return self;
-}
-- (BOOL) hasStCrbGameRoomInfo {
-  return resultScuserApplyLeagueCreditCoinRsp.hasStCrbGameRoomInfo;
-}
-- (CrbGameRoomInfo*) stCrbGameRoomInfo {
-  return resultScuserApplyLeagueCreditCoinRsp.stCrbGameRoomInfo;
-}
-- (SCUserApplyLeagueCreditCoinRspBuilder*) setStCrbGameRoomInfo:(CrbGameRoomInfo*) value {
-  resultScuserApplyLeagueCreditCoinRsp.hasStCrbGameRoomInfo = YES;
-  resultScuserApplyLeagueCreditCoinRsp.stCrbGameRoomInfo = value;
-  return self;
-}
-- (SCUserApplyLeagueCreditCoinRspBuilder*) setStCrbGameRoomInfoBuilder:(CrbGameRoomInfoBuilder*) builderForValue {
-  return [self setStCrbGameRoomInfo:[builderForValue build]];
-}
-- (SCUserApplyLeagueCreditCoinRspBuilder*) mergeStCrbGameRoomInfo:(CrbGameRoomInfo*) value {
-  if (resultScuserApplyLeagueCreditCoinRsp.hasStCrbGameRoomInfo &&
-      resultScuserApplyLeagueCreditCoinRsp.stCrbGameRoomInfo != [CrbGameRoomInfo defaultInstance]) {
-    resultScuserApplyLeagueCreditCoinRsp.stCrbGameRoomInfo =
-      [[[CrbGameRoomInfo builderWithPrototype:resultScuserApplyLeagueCreditCoinRsp.stCrbGameRoomInfo] mergeFrom:value] buildPartial];
-  } else {
-    resultScuserApplyLeagueCreditCoinRsp.stCrbGameRoomInfo = value;
-  }
-  resultScuserApplyLeagueCreditCoinRsp.hasStCrbGameRoomInfo = YES;
-  return self;
-}
-- (SCUserApplyLeagueCreditCoinRspBuilder*) clearStCrbGameRoomInfo {
-  resultScuserApplyLeagueCreditCoinRsp.hasStCrbGameRoomInfo = NO;
-  resultScuserApplyLeagueCreditCoinRsp.stCrbGameRoomInfo = [CrbGameRoomInfo defaultInstance];
-  return self;
-}
-- (BOOL) hasStUserBaseInfoNet {
-  return resultScuserApplyLeagueCreditCoinRsp.hasStUserBaseInfoNet;
-}
-- (UserBaseInfoNet*) stUserBaseInfoNet {
-  return resultScuserApplyLeagueCreditCoinRsp.stUserBaseInfoNet;
-}
-- (SCUserApplyLeagueCreditCoinRspBuilder*) setStUserBaseInfoNet:(UserBaseInfoNet*) value {
-  resultScuserApplyLeagueCreditCoinRsp.hasStUserBaseInfoNet = YES;
-  resultScuserApplyLeagueCreditCoinRsp.stUserBaseInfoNet = value;
-  return self;
-}
-- (SCUserApplyLeagueCreditCoinRspBuilder*) setStUserBaseInfoNetBuilder:(UserBaseInfoNetBuilder*) builderForValue {
-  return [self setStUserBaseInfoNet:[builderForValue build]];
-}
-- (SCUserApplyLeagueCreditCoinRspBuilder*) mergeStUserBaseInfoNet:(UserBaseInfoNet*) value {
-  if (resultScuserApplyLeagueCreditCoinRsp.hasStUserBaseInfoNet &&
-      resultScuserApplyLeagueCreditCoinRsp.stUserBaseInfoNet != [UserBaseInfoNet defaultInstance]) {
-    resultScuserApplyLeagueCreditCoinRsp.stUserBaseInfoNet =
-      [[[UserBaseInfoNet builderWithPrototype:resultScuserApplyLeagueCreditCoinRsp.stUserBaseInfoNet] mergeFrom:value] buildPartial];
-  } else {
-    resultScuserApplyLeagueCreditCoinRsp.stUserBaseInfoNet = value;
-  }
-  resultScuserApplyLeagueCreditCoinRsp.hasStUserBaseInfoNet = YES;
-  return self;
-}
-- (SCUserApplyLeagueCreditCoinRspBuilder*) clearStUserBaseInfoNet {
-  resultScuserApplyLeagueCreditCoinRsp.hasStUserBaseInfoNet = NO;
-  resultScuserApplyLeagueCreditCoinRsp.stUserBaseInfoNet = [UserBaseInfoNet defaultInstance];
-  return self;
-}
-- (BOOL) hasBWaitingBuyinConfirmation {
-  return resultScuserApplyLeagueCreditCoinRsp.hasBWaitingBuyinConfirmation;
-}
-- (SInt32) bWaitingBuyinConfirmation {
-  return resultScuserApplyLeagueCreditCoinRsp.bWaitingBuyinConfirmation;
-}
-- (SCUserApplyLeagueCreditCoinRspBuilder*) setBWaitingBuyinConfirmation:(SInt32) value {
-  resultScuserApplyLeagueCreditCoinRsp.hasBWaitingBuyinConfirmation = YES;
-  resultScuserApplyLeagueCreditCoinRsp.bWaitingBuyinConfirmation = value;
-  return self;
-}
-- (SCUserApplyLeagueCreditCoinRspBuilder*) clearBWaitingBuyinConfirmation {
-  resultScuserApplyLeagueCreditCoinRsp.hasBWaitingBuyinConfirmation = NO;
-  resultScuserApplyLeagueCreditCoinRsp.bWaitingBuyinConfirmation = 0;
-  return self;
-}
-- (BOOL) hasLBuyinTime {
-  return resultScuserApplyLeagueCreditCoinRsp.hasLBuyinTime;
-}
-- (SInt64) lBuyinTime {
-  return resultScuserApplyLeagueCreditCoinRsp.lBuyinTime;
-}
-- (SCUserApplyLeagueCreditCoinRspBuilder*) setLBuyinTime:(SInt64) value {
-  resultScuserApplyLeagueCreditCoinRsp.hasLBuyinTime = YES;
-  resultScuserApplyLeagueCreditCoinRsp.lBuyinTime = value;
-  return self;
-}
-- (SCUserApplyLeagueCreditCoinRspBuilder*) clearLBuyinTime {
-  resultScuserApplyLeagueCreditCoinRsp.hasLBuyinTime = NO;
-  resultScuserApplyLeagueCreditCoinRsp.lBuyinTime = 0L;
-  return self;
-}
-- (BOOL) hasLGameRoomId {
-  return resultScuserApplyLeagueCreditCoinRsp.hasLGameRoomId;
-}
-- (SInt64) lGameRoomId {
-  return resultScuserApplyLeagueCreditCoinRsp.lGameRoomId;
-}
-- (SCUserApplyLeagueCreditCoinRspBuilder*) setLGameRoomId:(SInt64) value {
-  resultScuserApplyLeagueCreditCoinRsp.hasLGameRoomId = YES;
-  resultScuserApplyLeagueCreditCoinRsp.lGameRoomId = value;
-  return self;
-}
-- (SCUserApplyLeagueCreditCoinRspBuilder*) clearLGameRoomId {
-  resultScuserApplyLeagueCreditCoinRsp.hasLGameRoomId = NO;
-  resultScuserApplyLeagueCreditCoinRsp.lGameRoomId = 0L;
-  return self;
-}
-- (BOOL) hasLCreditCoin {
-  return resultScuserApplyLeagueCreditCoinRsp.hasLCreditCoin;
-}
-- (SInt64) lCreditCoin {
-  return resultScuserApplyLeagueCreditCoinRsp.lCreditCoin;
-}
-- (SCUserApplyLeagueCreditCoinRspBuilder*) setLCreditCoin:(SInt64) value {
-  resultScuserApplyLeagueCreditCoinRsp.hasLCreditCoin = YES;
-  resultScuserApplyLeagueCreditCoinRsp.lCreditCoin = value;
-  return self;
-}
-- (SCUserApplyLeagueCreditCoinRspBuilder*) clearLCreditCoin {
-  resultScuserApplyLeagueCreditCoinRsp.hasLCreditCoin = NO;
-  resultScuserApplyLeagueCreditCoinRsp.lCreditCoin = 0L;
-  return self;
-}
-- (BOOL) hasLClubId {
-  return resultScuserApplyLeagueCreditCoinRsp.hasLClubId;
-}
-- (SInt64) lClubId {
-  return resultScuserApplyLeagueCreditCoinRsp.lClubId;
-}
-- (SCUserApplyLeagueCreditCoinRspBuilder*) setLClubId:(SInt64) value {
-  resultScuserApplyLeagueCreditCoinRsp.hasLClubId = YES;
-  resultScuserApplyLeagueCreditCoinRsp.lClubId = value;
-  return self;
-}
-- (SCUserApplyLeagueCreditCoinRspBuilder*) clearLClubId {
-  resultScuserApplyLeagueCreditCoinRsp.hasLClubId = NO;
-  resultScuserApplyLeagueCreditCoinRsp.lClubId = 0L;
   return self;
 }
 @end

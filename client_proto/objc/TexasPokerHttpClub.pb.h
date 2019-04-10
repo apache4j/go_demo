@@ -6,7 +6,6 @@
 #import "TexasPoker.pb.h"
 #import "TexasPokerHttpBill.pb.h"
 #import "TexasPokerHttpLeague.pb.h"
-#import "TexasPokerCRB.pb.h"
 // @@protoc_insertion_point(imports)
 
 @class AchievementInfoNet;
@@ -67,28 +66,10 @@
 @class CSCheckNicknameStatusBuilder;
 @class CSClubAction;
 @class CSClubActionBuilder;
-@class CSCrbBuyBuyIn;
-@class CSCrbBuyBuyInBuilder;
-@class CSCrbBuyinAction;
-@class CSCrbBuyinActionBuilder;
-@class CSCrbCancelGame;
-@class CSCrbCancelGameBuilder;
-@class CSCrbForceStandup;
-@class CSCrbForceStandupBuilder;
-@class CSCrbGameAction;
-@class CSCrbGameActionBuilder;
-@class CSCrbGameRoomStateChangeRsp;
-@class CSCrbGameRoomStateChangeRspBuilder;
-@class CSCrbStandup;
-@class CSCrbStandupBuilder;
 @class CSCreateChatRoom;
 @class CSCreateChatRoomBuilder;
 @class CSCreateClub;
 @class CSCreateClubBuilder;
-@class CSCreateCrbGameRoom;
-@class CSCreateCrbGameRoomBuilder;
-@class CSCreateCrbPot;
-@class CSCreateCrbPotBuilder;
 @class CSCreateGameRoom;
 @class CSCreateGameRoomBuilder;
 @class CSCreateLeague;
@@ -109,8 +90,6 @@
 @class CSDeleteUserCoverBuilder;
 @class CSEnterClub;
 @class CSEnterClubBuilder;
-@class CSEnterCrbGameRoom;
-@class CSEnterCrbGameRoomBuilder;
 @class CSEnterGameRoom;
 @class CSEnterGameRoomBuilder;
 @class CSEnterLeague;
@@ -171,16 +150,6 @@
 @class CSGetCrbBillInfoByRoomIDBuilder;
 @class CSGetCrbBillInfos;
 @class CSGetCrbBillInfosBuilder;
-@class CSGetCrbGameRoomBaseInfo;
-@class CSGetCrbGameRoomBaseInfoBuilder;
-@class CSGetCrbGameRoomInfoByRoomId;
-@class CSGetCrbGameRoomInfoByRoomIdBuilder;
-@class CSGetCrbGameRoomLeagueClubs;
-@class CSGetCrbGameRoomLeagueClubsBuilder;
-@class CSGetCrbStandByList;
-@class CSGetCrbStandByListBuilder;
-@class CSGetCrbStandByUuids;
-@class CSGetCrbStandByUuidsBuilder;
 @class CSGetDefaultSetting;
 @class CSGetDefaultSettingBuilder;
 @class CSGetFriendStatus;
@@ -279,8 +248,6 @@
 @class CSLogoutBuilder;
 @class CSOfferRewards;
 @class CSOfferRewardsBuilder;
-@class CSPauseCrbGame;
-@class CSPauseCrbGameBuilder;
 @class CSPauseGame;
 @class CSPauseGameBuilder;
 @class CSPresentItem;
@@ -369,8 +336,6 @@
 @class CSSetClubSettingBuilder;
 @class CSSetClubUserLevel;
 @class CSSetClubUserLevelBuilder;
-@class CSSetCrbBuyinControlState;
-@class CSSetCrbBuyinControlStateBuilder;
 @class CSSetCreditCoinToClubMember;
 @class CSSetCreditCoinToClubMemberBuilder;
 @class CSSetCreditCoinToLeagueMember;
@@ -413,8 +378,6 @@
 @class CSSignUpSNGGameRoomBuilder;
 @class CSSitDown;
 @class CSSitDownBuilder;
-@class CSSitDownCrbGameRoom;
-@class CSSitDownCrbGameRoomBuilder;
 @class CSStandUp;
 @class CSStandUpBuilder;
 @class CSStartGame;
@@ -427,8 +390,6 @@
 @class CSSystemChatRoomMsgRspBuilder;
 @class CSSystemClubMsgRsp;
 @class CSSystemClubMsgRspBuilder;
-@class CSSystemCrbGameRoomMsgRsp;
-@class CSSystemCrbGameRoomMsgRspBuilder;
 @class CSSystemFriendMsgRsp;
 @class CSSystemFriendMsgRspBuilder;
 @class CSSystemGameRoomMsgRsp;
@@ -521,20 +482,12 @@
 @class CrbFeeSettingBuilder;
 @class CrbGameRoomBaseInfo;
 @class CrbGameRoomBaseInfoBuilder;
-@class CrbGameRoomInfo;
-@class CrbGameRoomInfoBuilder;
-@class CrbGameRoomPushMsg;
-@class CrbGameRoomPushMsgBuilder;
 @class CrbGameRoomSetting;
 @class CrbGameRoomSettingBuilder;
-@class CrbUserGameInfoNet;
-@class CrbUserGameInfoNetBuilder;
 @class CreditMsgData;
 @class CreditMsgDataBuilder;
 @class DefaultSettingInfoNet;
 @class DefaultSettingInfoNetBuilder;
-@class FavoritePokerCrbHistoryInfo;
-@class FavoritePokerCrbHistoryInfoBuilder;
 @class FavoritePokerHistoryInfo;
 @class FavoritePokerHistoryInfoBuilder;
 @class FriendPushMsg;
@@ -623,14 +576,6 @@
 @class PackageItemBuilder;
 @class PicPackageInfoNet;
 @class PicPackageInfoNetBuilder;
-@class PokerCrbHandResult;
-@class PokerCrbHandResultBuilder;
-@class PokerCrbHandSaveInfo;
-@class PokerCrbHandSaveInfoBuilder;
-@class PokerCrbHistoryInfo;
-@class PokerCrbHistoryInfoBuilder;
-@class PokerCrbResultUserInfo;
-@class PokerCrbResultUserInfoBuilder;
 @class PokerHandAliasInfo;
 @class PokerHandAliasInfoBuilder;
 @class PokerHandResult;
@@ -695,28 +640,10 @@
 @class SCCheckNicknameStatusRspBuilder;
 @class SCClubActionRsp;
 @class SCClubActionRspBuilder;
-@class SCCrbBuyBuyInRsp;
-@class SCCrbBuyBuyInRspBuilder;
-@class SCCrbBuyinActionRsp;
-@class SCCrbBuyinActionRspBuilder;
-@class SCCrbCancelGameRsp;
-@class SCCrbCancelGameRspBuilder;
-@class SCCrbForceStandupRsp;
-@class SCCrbForceStandupRspBuilder;
-@class SCCrbGameActionRsp;
-@class SCCrbGameActionRspBuilder;
-@class SCCrbGameRoomStateChange;
-@class SCCrbGameRoomStateChangeBuilder;
-@class SCCrbStandupRsp;
-@class SCCrbStandupRspBuilder;
 @class SCCreateChatRoomRsp;
 @class SCCreateChatRoomRspBuilder;
 @class SCCreateClubRsp;
 @class SCCreateClubRspBuilder;
-@class SCCreateCrbGameRoomRsp;
-@class SCCreateCrbGameRoomRspBuilder;
-@class SCCreateCrbPotRsp;
-@class SCCreateCrbPotRspBuilder;
 @class SCCreateGameRoomRsp;
 @class SCCreateGameRoomRspBuilder;
 @class SCCreateLeagueRsp;
@@ -737,8 +664,6 @@
 @class SCDeleteUserCoverRspBuilder;
 @class SCEnterClubRsp;
 @class SCEnterClubRspBuilder;
-@class SCEnterCrbGameRoomRsp;
-@class SCEnterCrbGameRoomRspBuilder;
 @class SCEnterGameRoomRsp;
 @class SCEnterGameRoomRspBuilder;
 @class SCEnterLeagueRsp;
@@ -801,16 +726,6 @@
 @class SCGetCrbBillInfoByRoomIDRspBuilder;
 @class SCGetCrbBillInfosRsp;
 @class SCGetCrbBillInfosRspBuilder;
-@class SCGetCrbGameRoomBaseInfoRsp;
-@class SCGetCrbGameRoomBaseInfoRspBuilder;
-@class SCGetCrbGameRoomInfoByRoomIdRsp;
-@class SCGetCrbGameRoomInfoByRoomIdRspBuilder;
-@class SCGetCrbGameRoomLeagueClubsRsp;
-@class SCGetCrbGameRoomLeagueClubsRspBuilder;
-@class SCGetCrbStandByListRsp;
-@class SCGetCrbStandByListRspBuilder;
-@class SCGetCrbStandByUuidsRsp;
-@class SCGetCrbStandByUuidsRspBuilder;
 @class SCGetDefaultSettingRsp;
 @class SCGetDefaultSettingRspBuilder;
 @class SCGetFriendStatusRsp;
@@ -909,8 +824,6 @@
 @class SCLogoutRspBuilder;
 @class SCOfferRewardsRsp;
 @class SCOfferRewardsRspBuilder;
-@class SCPauseCrbGameRsp;
-@class SCPauseCrbGameRspBuilder;
 @class SCPauseGameRsp;
 @class SCPauseGameRspBuilder;
 @class SCPresentItemRsp;
@@ -1001,8 +914,6 @@
 @class SCSetClubSettingRspBuilder;
 @class SCSetClubUserLevelRsp;
 @class SCSetClubUserLevelRspBuilder;
-@class SCSetCrbBuyinControlStateRsp;
-@class SCSetCrbBuyinControlStateRspBuilder;
 @class SCSetCreditCoinToClubMemberRsp;
 @class SCSetCreditCoinToClubMemberRspBuilder;
 @class SCSetCreditCoinToLeagueMemberRsp;
@@ -1043,8 +954,6 @@
 @class SCShowTableCardsRspBuilder;
 @class SCSignUpSNGGameRoomRsp;
 @class SCSignUpSNGGameRoomRspBuilder;
-@class SCSitDownCrbGameRoomRsp;
-@class SCSitDownCrbGameRoomRspBuilder;
 @class SCSitDownRsp;
 @class SCSitDownRspBuilder;
 @class SCStandUpRsp;
@@ -1059,8 +968,6 @@
 @class SCSystemChatRoomMsgBuilder;
 @class SCSystemClubMsg;
 @class SCSystemClubMsgBuilder;
-@class SCSystemCrbGameRoomMsg;
-@class SCSystemCrbGameRoomMsgBuilder;
 @class SCSystemFriendMsg;
 @class SCSystemFriendMsgBuilder;
 @class SCSystemGameRoomMsg;
@@ -7311,57 +7218,17 @@ NSString *NSStringFromCREDIT_MSG_TYPE(CREDIT_MSG_TYPE value);
 
 #define SCUserApplyLeagueCreditCoinRsp_eErrCode @"eErrCode"
 #define SCUserApplyLeagueCreditCoinRsp_stClubUserCrditInfo @"stClubUserCrditInfo"
-#define SCUserApplyLeagueCreditCoinRsp_stGameRoomInfo @"stGameRoomInfo"
-#define SCUserApplyLeagueCreditCoinRsp_stCrbGameRoomInfo @"stCrbGameRoomInfo"
-#define SCUserApplyLeagueCreditCoinRsp_stUserBaseInfoNet @"stUserBaseInfoNet"
-#define SCUserApplyLeagueCreditCoinRsp_bWaitingBuyinConfirmation @"bWaitingBuyinConfirmation"
-#define SCUserApplyLeagueCreditCoinRsp_lBuyinTime @"lBuyinTime"
-#define SCUserApplyLeagueCreditCoinRsp_lGameRoomID @"lGameRoomId"
-#define SCUserApplyLeagueCreditCoinRsp_lCreditCoin @"lCreditCoin"
-#define SCUserApplyLeagueCreditCoinRsp_lClubID @"lClubId"
 @interface SCUserApplyLeagueCreditCoinRsp : PBGeneratedMessage<GeneratedMessageProtocol> {
 @private
-  BOOL hasLBuyinTime_:1;
-  BOOL hasLGameRoomId_:1;
-  BOOL hasLCreditCoin_:1;
-  BOOL hasLClubId_:1;
-  BOOL hasBWaitingBuyinConfirmation_:1;
   BOOL hasStClubUserCrditInfo_:1;
-  BOOL hasStGameRoomInfo_:1;
-  BOOL hasStCrbGameRoomInfo_:1;
-  BOOL hasStUserBaseInfoNet_:1;
   BOOL hasEErrCode_:1;
-  SInt64 lBuyinTime;
-  SInt64 lGameRoomId;
-  SInt64 lCreditCoin;
-  SInt64 lClubId;
-  SInt32 bWaitingBuyinConfirmation;
   ClubUserCrditInfo* stClubUserCrditInfo;
-  GameRoomInfo* stGameRoomInfo;
-  CrbGameRoomInfo* stCrbGameRoomInfo;
-  UserBaseInfoNet* stUserBaseInfoNet;
   ERROR_CODE_TYPE eErrCode;
 }
 - (BOOL) hasEErrCode;
 - (BOOL) hasStClubUserCrditInfo;
-- (BOOL) hasStGameRoomInfo;
-- (BOOL) hasStCrbGameRoomInfo;
-- (BOOL) hasStUserBaseInfoNet;
-- (BOOL) hasBWaitingBuyinConfirmation;
-- (BOOL) hasLBuyinTime;
-- (BOOL) hasLGameRoomId;
-- (BOOL) hasLCreditCoin;
-- (BOOL) hasLClubId;
 @property (readonly) ERROR_CODE_TYPE eErrCode;
 @property (readonly, strong) ClubUserCrditInfo* stClubUserCrditInfo;
-@property (readonly, strong) GameRoomInfo* stGameRoomInfo;
-@property (readonly, strong) CrbGameRoomInfo* stCrbGameRoomInfo;
-@property (readonly, strong) UserBaseInfoNet* stUserBaseInfoNet;
-@property (readonly) SInt32 bWaitingBuyinConfirmation;
-@property (readonly) SInt64 lBuyinTime;
-@property (readonly) SInt64 lGameRoomId;
-@property (readonly) SInt64 lCreditCoin;
-@property (readonly) SInt64 lClubId;
 
 + (instancetype) defaultInstance;
 - (instancetype) defaultInstance;
@@ -7409,52 +7276,6 @@ NSString *NSStringFromCREDIT_MSG_TYPE(CREDIT_MSG_TYPE value);
 - (SCUserApplyLeagueCreditCoinRspBuilder*) setStClubUserCrditInfoBuilder:(ClubUserCrditInfoBuilder*) builderForValue;
 - (SCUserApplyLeagueCreditCoinRspBuilder*) mergeStClubUserCrditInfo:(ClubUserCrditInfo*) value;
 - (SCUserApplyLeagueCreditCoinRspBuilder*) clearStClubUserCrditInfo;
-
-- (BOOL) hasStGameRoomInfo;
-- (GameRoomInfo*) stGameRoomInfo;
-- (SCUserApplyLeagueCreditCoinRspBuilder*) setStGameRoomInfo:(GameRoomInfo*) value;
-- (SCUserApplyLeagueCreditCoinRspBuilder*) setStGameRoomInfoBuilder:(GameRoomInfoBuilder*) builderForValue;
-- (SCUserApplyLeagueCreditCoinRspBuilder*) mergeStGameRoomInfo:(GameRoomInfo*) value;
-- (SCUserApplyLeagueCreditCoinRspBuilder*) clearStGameRoomInfo;
-
-- (BOOL) hasStCrbGameRoomInfo;
-- (CrbGameRoomInfo*) stCrbGameRoomInfo;
-- (SCUserApplyLeagueCreditCoinRspBuilder*) setStCrbGameRoomInfo:(CrbGameRoomInfo*) value;
-- (SCUserApplyLeagueCreditCoinRspBuilder*) setStCrbGameRoomInfoBuilder:(CrbGameRoomInfoBuilder*) builderForValue;
-- (SCUserApplyLeagueCreditCoinRspBuilder*) mergeStCrbGameRoomInfo:(CrbGameRoomInfo*) value;
-- (SCUserApplyLeagueCreditCoinRspBuilder*) clearStCrbGameRoomInfo;
-
-- (BOOL) hasStUserBaseInfoNet;
-- (UserBaseInfoNet*) stUserBaseInfoNet;
-- (SCUserApplyLeagueCreditCoinRspBuilder*) setStUserBaseInfoNet:(UserBaseInfoNet*) value;
-- (SCUserApplyLeagueCreditCoinRspBuilder*) setStUserBaseInfoNetBuilder:(UserBaseInfoNetBuilder*) builderForValue;
-- (SCUserApplyLeagueCreditCoinRspBuilder*) mergeStUserBaseInfoNet:(UserBaseInfoNet*) value;
-- (SCUserApplyLeagueCreditCoinRspBuilder*) clearStUserBaseInfoNet;
-
-- (BOOL) hasBWaitingBuyinConfirmation;
-- (SInt32) bWaitingBuyinConfirmation;
-- (SCUserApplyLeagueCreditCoinRspBuilder*) setBWaitingBuyinConfirmation:(SInt32) value;
-- (SCUserApplyLeagueCreditCoinRspBuilder*) clearBWaitingBuyinConfirmation;
-
-- (BOOL) hasLBuyinTime;
-- (SInt64) lBuyinTime;
-- (SCUserApplyLeagueCreditCoinRspBuilder*) setLBuyinTime:(SInt64) value;
-- (SCUserApplyLeagueCreditCoinRspBuilder*) clearLBuyinTime;
-
-- (BOOL) hasLGameRoomId;
-- (SInt64) lGameRoomId;
-- (SCUserApplyLeagueCreditCoinRspBuilder*) setLGameRoomId:(SInt64) value;
-- (SCUserApplyLeagueCreditCoinRspBuilder*) clearLGameRoomId;
-
-- (BOOL) hasLCreditCoin;
-- (SInt64) lCreditCoin;
-- (SCUserApplyLeagueCreditCoinRspBuilder*) setLCreditCoin:(SInt64) value;
-- (SCUserApplyLeagueCreditCoinRspBuilder*) clearLCreditCoin;
-
-- (BOOL) hasLClubId;
-- (SInt64) lClubId;
-- (SCUserApplyLeagueCreditCoinRspBuilder*) setLClubId:(SInt64) value;
-- (SCUserApplyLeagueCreditCoinRspBuilder*) clearLClubId;
 @end
 
 #define ApplayCreditMsg_lApplicantUuid @"lApplicantUuid"
