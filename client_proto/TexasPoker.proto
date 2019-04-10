@@ -932,6 +932,7 @@ message GameRoomBaseInfo{
     optional int32 iLimitBB=53;                                     //底池抽水封顶，BB数。100倍
     optional int32 bChangeByNum=54;                                 //底池抽水是否随人数变化。默认0，不随人数变化
     optional int32 bPotDrawCredit=55;                               //默认为0战绩抽水 1底池抽水
+    optional int32 bLookCardTurn=56;                                //依次看牌开关 0不开启 1开启
 };
 
 
@@ -1042,6 +1043,7 @@ message CSCreateGameRoom{
     optional int32 iLimitBB=36;                                             //底池抽水封顶，BB数。100倍
     optional int32 bChangeByNum=37;                                         //底池抽水是否随人数变化。默认0，不随人数变化
     optional int32 bPotDrawCredit=38;                                       //默认为0战绩抽水 1底池抽水
+    optional int32 bLookCardTurn=39;                                        //依次看牌开关 0不开启 1开启
 };
 
 message SCCreateGameRoomRsp{
@@ -1555,6 +1557,7 @@ message CSCreateQuickGameRoom{
     optional int32 bForceShowCard=27;                           //默认为0,不开启  1开启强制亮牌模式   (短牌局用)
     optional int32 bFullAllIn=28;                               //默认为0,不开启  1开启全下或弃牌模式   (短牌局用)
     optional int32 iVPIPlimit=29;                               //入池率限制。0是不限制，30表示30%入池率限制
+    optional int32 bLookCardTurn=30;                            //依次看牌开关 0不开启 1开启
 };
 
 message SCCreateQuickGameRoomRsp{
