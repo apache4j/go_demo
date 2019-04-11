@@ -388,12 +388,12 @@ message BuyInCreditRoomResponse{
 };
 
 
-message CreateGameRoomRequest{
+message CreateGameRoomByCmsRequest{
     required int64 uuid=1;                                         //创建者uuid
-    optional GameRoomBaseInfo stRoomInfo=2;                       //
-    optional GAME_ROOM_TYPE eGameType = 3;                        //
+    optional GameRoomBaseInfo stRoomInfo=2; 
+    optional GAME_ROOM_TYPE eGameType = 3;                       
 }
-message CreateGameRoomResponse{
+message CreateGameRoomByCmsResponse{
     required ERROR_CODE_TYPE eErrCode = 1;                        //命令是否成功 0 成功 1 不成功
     optional int64 lGameRoomId=2;                                 //牌局id
     optional GameRoomBaseInfo stGameRoomBaseInfo=3;               //牌局的详细信息
@@ -443,7 +443,7 @@ service MsgService {
 
     rpc setGameRoomType(SetGameRoomTypeRequest) returns (SetGameRoomTypeResponse);
 
-    rpc createGameRoom(CreateGameRoomRequest) returns(CreateGameRoomResponse);
+    rpc createGameByCmsRoom(CreateGameRoomByCmsRequest) returns(CreateGameRoomByCmsResponse);
 
     rpc setBootServer(SetBootServerRequest) returns (SetBootServerResponse);
     // 该接口仅用于时间银行激活时，游戏服通过延时道具的方式通知客户端刷新自身计时
