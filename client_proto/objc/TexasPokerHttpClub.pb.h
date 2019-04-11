@@ -1163,6 +1163,12 @@ typedef enum {
   CREDIT_MSG_TYPECreditMsgTypeSystemProfitModify = 16,
   CREDIT_MSG_TYPECreditMsgTypeSystemCowBoyDispatch = 17,
   CREDIT_MSG_TYPECreditMsgTypeProxyInsurance = 18,
+  CREDIT_MSG_TYPECreditMsgTypeCarryIn = 19,
+  CREDIT_MSG_TYPECreditMsgTypeCarryOut = 20,
+  CREDIT_MSG_TYPECreditMsgTypeSystemRestore = 21,
+  CREDIT_MSG_TYPECreditMsgTypeUserBet = 22,
+  CREDIT_MSG_TYPECreditMsgTypeUserWin = 23,
+  CREDIT_MSG_TYPECreditMsgTypeUserBackCredit = 24,
 } CREDIT_MSG_TYPE;
 
 BOOL CREDIT_MSG_TYPEIsValidValue(CREDIT_MSG_TYPE value);
@@ -8087,9 +8093,11 @@ BOOL CREDIT_MSG_TYPEIsValidValue(CREDIT_MSG_TYPE value);
 
 @interface SCGetUserCreditCoinDetailRsp : PBGeneratedMessage {
 @private
+  BOOL hasSCreditMsgDataUrl_:1;
   BOOL hasStClubUserCrditInfo_:1;
   BOOL hasStClubBaseInfo_:1;
   BOOL hasEErrCode_:1;
+  NSString* sCreditMsgDataUrl;
   ClubUserCrditInfo* stClubUserCrditInfo;
   ClubBaseInfo* stClubBaseInfo;
   ERROR_CODE_TYPE eErrCode;
@@ -8098,10 +8106,12 @@ BOOL CREDIT_MSG_TYPEIsValidValue(CREDIT_MSG_TYPE value);
 - (BOOL) hasEErrCode;
 - (BOOL) hasStClubUserCrditInfo;
 - (BOOL) hasStClubBaseInfo;
+- (BOOL) hasSCreditMsgDataUrl;
 @property (readonly) ERROR_CODE_TYPE eErrCode;
 @property (readonly, strong) NSArray * vCreditMsgDatas;
 @property (readonly, strong) ClubUserCrditInfo* stClubUserCrditInfo;
 @property (readonly, strong) ClubBaseInfo* stClubBaseInfo;
+@property (readonly, strong) NSString* sCreditMsgDataUrl;
 - (CreditMsgData*)vCreditMsgDatasAtIndex:(NSUInteger)index;
 
 + (SCGetUserCreditCoinDetailRsp*) defaultInstance;
@@ -8163,6 +8173,11 @@ BOOL CREDIT_MSG_TYPEIsValidValue(CREDIT_MSG_TYPE value);
 - (SCGetUserCreditCoinDetailRspBuilder*) setStClubBaseInfoBuilder:(ClubBaseInfoBuilder*) builderForValue;
 - (SCGetUserCreditCoinDetailRspBuilder*) mergeStClubBaseInfo:(ClubBaseInfo*) value;
 - (SCGetUserCreditCoinDetailRspBuilder*) clearStClubBaseInfo;
+
+- (BOOL) hasSCreditMsgDataUrl;
+- (NSString*) sCreditMsgDataUrl;
+- (SCGetUserCreditCoinDetailRspBuilder*) setSCreditMsgDataUrl:(NSString*) value;
+- (SCGetUserCreditCoinDetailRspBuilder*) clearSCreditMsgDataUrl;
 @end
 
 @interface CSGetClubCreditCoinDetail : PBGeneratedMessage {

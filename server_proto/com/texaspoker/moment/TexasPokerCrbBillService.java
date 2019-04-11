@@ -14025,6 +14025,15 @@ public final class TexasPokerCrbBillService {
      * </pre>
      */
     long getLBetStacks();
+
+    /**
+     * <code>optional int64 lHandId = 4;</code>
+     */
+    boolean hasLHandId();
+    /**
+     * <code>optional int64 lHandId = 4;</code>
+     */
+    long getLHandId();
   }
   /**
    * Protobuf type {@code texaspoker.StandUpToCrbBillRequest}
@@ -14095,6 +14104,11 @@ public final class TexasPokerCrbBillService {
             case 24: {
               bitField0_ |= 0x00000004;
               lBetStacks_ = input.readInt64();
+              break;
+            }
+            case 32: {
+              bitField0_ |= 0x00000008;
+              lHandId_ = input.readInt64();
               break;
             }
           }
@@ -14190,10 +14204,26 @@ public final class TexasPokerCrbBillService {
       return lBetStacks_;
     }
 
+    public static final int LHANDID_FIELD_NUMBER = 4;
+    private long lHandId_;
+    /**
+     * <code>optional int64 lHandId = 4;</code>
+     */
+    public boolean hasLHandId() {
+      return ((bitField0_ & 0x00000008) == 0x00000008);
+    }
+    /**
+     * <code>optional int64 lHandId = 4;</code>
+     */
+    public long getLHandId() {
+      return lHandId_;
+    }
+
     private void initFields() {
       uuid_ = 0L;
       lGameRoomID_ = 0L;
       lBetStacks_ = 0L;
+      lHandId_ = 0L;
     }
     private byte memoizedIsInitialized = -1;
     public final boolean isInitialized() {
@@ -14225,6 +14255,9 @@ public final class TexasPokerCrbBillService {
       if (((bitField0_ & 0x00000004) == 0x00000004)) {
         output.writeInt64(3, lBetStacks_);
       }
+      if (((bitField0_ & 0x00000008) == 0x00000008)) {
+        output.writeInt64(4, lHandId_);
+      }
       getUnknownFields().writeTo(output);
     }
 
@@ -14245,6 +14278,10 @@ public final class TexasPokerCrbBillService {
       if (((bitField0_ & 0x00000004) == 0x00000004)) {
         size += com.google.protobuf.CodedOutputStream
           .computeInt64Size(3, lBetStacks_);
+      }
+      if (((bitField0_ & 0x00000008) == 0x00000008)) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeInt64Size(4, lHandId_);
       }
       size += getUnknownFields().getSerializedSize();
       memoizedSerializedSize = size;
@@ -14373,6 +14410,8 @@ public final class TexasPokerCrbBillService {
         bitField0_ = (bitField0_ & ~0x00000002);
         lBetStacks_ = 0L;
         bitField0_ = (bitField0_ & ~0x00000004);
+        lHandId_ = 0L;
+        bitField0_ = (bitField0_ & ~0x00000008);
         return this;
       }
 
@@ -14413,6 +14452,10 @@ public final class TexasPokerCrbBillService {
           to_bitField0_ |= 0x00000004;
         }
         result.lBetStacks_ = lBetStacks_;
+        if (((from_bitField0_ & 0x00000008) == 0x00000008)) {
+          to_bitField0_ |= 0x00000008;
+        }
+        result.lHandId_ = lHandId_;
         result.bitField0_ = to_bitField0_;
         onBuilt();
         return result;
@@ -14437,6 +14480,9 @@ public final class TexasPokerCrbBillService {
         }
         if (other.hasLBetStacks()) {
           setLBetStacks(other.getLBetStacks());
+        }
+        if (other.hasLHandId()) {
+          setLHandId(other.getLHandId());
         }
         this.mergeUnknownFields(other.getUnknownFields());
         return this;
@@ -14581,6 +14627,38 @@ public final class TexasPokerCrbBillService {
       public Builder clearLBetStacks() {
         bitField0_ = (bitField0_ & ~0x00000004);
         lBetStacks_ = 0L;
+        onChanged();
+        return this;
+      }
+
+      private long lHandId_ ;
+      /**
+       * <code>optional int64 lHandId = 4;</code>
+       */
+      public boolean hasLHandId() {
+        return ((bitField0_ & 0x00000008) == 0x00000008);
+      }
+      /**
+       * <code>optional int64 lHandId = 4;</code>
+       */
+      public long getLHandId() {
+        return lHandId_;
+      }
+      /**
+       * <code>optional int64 lHandId = 4;</code>
+       */
+      public Builder setLHandId(long value) {
+        bitField0_ |= 0x00000008;
+        lHandId_ = value;
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>optional int64 lHandId = 4;</code>
+       */
+      public Builder clearLHandId() {
+        bitField0_ = (bitField0_ & ~0x00000008);
+        lHandId_ = 0L;
         onChanged();
         return this;
       }
@@ -15022,6 +15100,15 @@ public final class TexasPokerCrbBillService {
      * <code>required int64 lGameRoomID = 2;</code>
      */
     long getLGameRoomID();
+
+    /**
+     * <code>optional int64 lHandId = 3;</code>
+     */
+    boolean hasLHandId();
+    /**
+     * <code>optional int64 lHandId = 3;</code>
+     */
+    long getLHandId();
   }
   /**
    * Protobuf type {@code texaspoker.SitDownToCrbBillRequest}
@@ -15087,6 +15174,11 @@ public final class TexasPokerCrbBillService {
             case 16: {
               bitField0_ |= 0x00000002;
               lGameRoomID_ = input.readInt64();
+              break;
+            }
+            case 24: {
+              bitField0_ |= 0x00000004;
+              lHandId_ = input.readInt64();
               break;
             }
           }
@@ -15159,9 +15251,25 @@ public final class TexasPokerCrbBillService {
       return lGameRoomID_;
     }
 
+    public static final int LHANDID_FIELD_NUMBER = 3;
+    private long lHandId_;
+    /**
+     * <code>optional int64 lHandId = 3;</code>
+     */
+    public boolean hasLHandId() {
+      return ((bitField0_ & 0x00000004) == 0x00000004);
+    }
+    /**
+     * <code>optional int64 lHandId = 3;</code>
+     */
+    public long getLHandId() {
+      return lHandId_;
+    }
+
     private void initFields() {
       uuid_ = 0L;
       lGameRoomID_ = 0L;
+      lHandId_ = 0L;
     }
     private byte memoizedIsInitialized = -1;
     public final boolean isInitialized() {
@@ -15190,6 +15298,9 @@ public final class TexasPokerCrbBillService {
       if (((bitField0_ & 0x00000002) == 0x00000002)) {
         output.writeInt64(2, lGameRoomID_);
       }
+      if (((bitField0_ & 0x00000004) == 0x00000004)) {
+        output.writeInt64(3, lHandId_);
+      }
       getUnknownFields().writeTo(output);
     }
 
@@ -15206,6 +15317,10 @@ public final class TexasPokerCrbBillService {
       if (((bitField0_ & 0x00000002) == 0x00000002)) {
         size += com.google.protobuf.CodedOutputStream
           .computeInt64Size(2, lGameRoomID_);
+      }
+      if (((bitField0_ & 0x00000004) == 0x00000004)) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeInt64Size(3, lHandId_);
       }
       size += getUnknownFields().getSerializedSize();
       memoizedSerializedSize = size;
@@ -15332,6 +15447,8 @@ public final class TexasPokerCrbBillService {
         bitField0_ = (bitField0_ & ~0x00000001);
         lGameRoomID_ = 0L;
         bitField0_ = (bitField0_ & ~0x00000002);
+        lHandId_ = 0L;
+        bitField0_ = (bitField0_ & ~0x00000004);
         return this;
       }
 
@@ -15368,6 +15485,10 @@ public final class TexasPokerCrbBillService {
           to_bitField0_ |= 0x00000002;
         }
         result.lGameRoomID_ = lGameRoomID_;
+        if (((from_bitField0_ & 0x00000004) == 0x00000004)) {
+          to_bitField0_ |= 0x00000004;
+        }
+        result.lHandId_ = lHandId_;
         result.bitField0_ = to_bitField0_;
         onBuilt();
         return result;
@@ -15389,6 +15510,9 @@ public final class TexasPokerCrbBillService {
         }
         if (other.hasLGameRoomID()) {
           setLGameRoomID(other.getLGameRoomID());
+        }
+        if (other.hasLHandId()) {
+          setLHandId(other.getLHandId());
         }
         this.mergeUnknownFields(other.getUnknownFields());
         return this;
@@ -15485,6 +15609,38 @@ public final class TexasPokerCrbBillService {
       public Builder clearLGameRoomID() {
         bitField0_ = (bitField0_ & ~0x00000002);
         lGameRoomID_ = 0L;
+        onChanged();
+        return this;
+      }
+
+      private long lHandId_ ;
+      /**
+       * <code>optional int64 lHandId = 3;</code>
+       */
+      public boolean hasLHandId() {
+        return ((bitField0_ & 0x00000004) == 0x00000004);
+      }
+      /**
+       * <code>optional int64 lHandId = 3;</code>
+       */
+      public long getLHandId() {
+        return lHandId_;
+      }
+      /**
+       * <code>optional int64 lHandId = 3;</code>
+       */
+      public Builder setLHandId(long value) {
+        bitField0_ |= 0x00000004;
+        lHandId_ = value;
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>optional int64 lHandId = 3;</code>
+       */
+      public Builder clearLHandId() {
+        bitField0_ = (bitField0_ & ~0x00000004);
+        lHandId_ = 0L;
         onChanged();
         return this;
       }
@@ -17298,49 +17454,49 @@ public final class TexasPokerCrbBillService {
       "dsByRoomIdResponse\022\022\n\niErrorCode\030\001 \002(\005\022\016" +
       "\n\006vUuids\030\002 \003(\003\"+\n\027ClearCrbGameRoomReques" +
       "t\022\020\n\010vBillIDs\030\001 \003(\003\".\n\030ClearCrbGameRoomR" +
-      "esponse\022\022\n\niErrorCode\030\001 \002(\005\"P\n\027StandUpTo",
+      "esponse\022\022\n\niErrorCode\030\001 \002(\005\"a\n\027StandUpTo",
       "CrbBillRequest\022\014\n\004uuid\030\001 \002(\003\022\023\n\013lGameRoo" +
-      "mID\030\002 \002(\003\022\022\n\nlBetStacks\030\003 \001(\003\".\n\030StandUp" +
-      "ToCrbBillResponse\022\022\n\niErrorCode\030\001 \002(\005\"<\n" +
-      "\027SitDownToCrbBillRequest\022\014\n\004uuid\030\001 \002(\003\022\023" +
-      "\n\013lGameRoomID\030\002 \002(\003\"K\n\030SitDownToCrbBillR" +
-      "esponse\022/\n\neErrorCode\030\001 \002(\0162\033.texaspoker" +
-      ".ERROR_CODE_TYPE2\261\n\n\016CrbBillService\022W\n\016g" +
-      "etCrbRoomInfo\022!.texaspoker.GetCrbRoomInf" +
-      "oRequest\032\".texaspoker.GetCrbRoomInfoResp" +
-      "onse\022W\n\016getCrbBillInfo\022!.texaspoker.GetC",
-      "rbBillInfoRequest\032\".texaspoker.GetCrbBil" +
-      "lInfoResponse\022`\n\021createCrbBillInfo\022$.tex" +
-      "aspoker.CreateCrbBillInfoRequest\032%.texas" +
-      "poker.CreateCrbBillInfoResponse\022`\n\021buySt" +
-      "ackInCrbRoom\022$.texaspoker.BuyStackInCrbR" +
-      "oomRequest\032%.texaspoker.BuyStackInCrbRoo" +
-      "mResponse\022o\n\026setHandStacksInCrbRoom\022).te" +
-      "xaspoker.SetHandStacksInCrbRoomRequest\032*" +
-      ".texaspoker.SetHandStacksInCrbRoomRespon" +
-      "se\022{\n\032finishCrbGameRoomAndReturn\022-.texas",
-      "poker.FinishCrbGameRoomAndReturnRequest\032" +
-      "..texaspoker.FinishCrbGameRoomAndReturnR" +
-      "esponse\022`\n\021setCrbGameOverTag\022$.texaspoke" +
-      "r.SetCrbGameOverTagRequest\032%.texaspoker." +
-      "SetCrbGameOverTagResponse\022f\n\021loadBillIDs" +
-      "ByUuid\022\'.texaspoker.LoadCrbBillIDsByUuid" +
-      "Request\032(.texaspoker.LoadCrbBillIDsByUui" +
-      "dResponse\022x\n\031getAllPlayerUuidsByRoomId\022," +
-      ".texaspoker.GetAllPlayerUuidsByRoomIdReq" +
-      "uest\032-.texaspoker.GetAllPlayerUuidsByRoo",
-      "mIdResponse\022Z\n\017setCrbRoomStart\022\".texaspo" +
-      "ker.setCrbRoomStartRequest\032#.texaspoker." +
-      "setCrbRoomStartResponse\022]\n\020standUpToCrbB" +
-      "ill\022#.texaspoker.StandUpToCrbBillRequest" +
-      "\032$.texaspoker.StandUpToCrbBillResponse\022]" +
-      "\n\020sitDownToCrbBill\022#.texaspoker.SitDownT" +
-      "oCrbBillRequest\032$.texaspoker.SitDownToCr" +
-      "bBillResponse\022]\n\020clearCrbGameRoom\022#.texa" +
-      "spoker.ClearCrbGameRoomRequest\032$.texaspo" +
-      "ker.ClearCrbGameRoomResponseB4\n\025com.texa",
-      "spoker.momentB\030TexasPokerCrbBillService\210" +
-      "\001\001"
+      "mID\030\002 \002(\003\022\022\n\nlBetStacks\030\003 \001(\003\022\017\n\007lHandId" +
+      "\030\004 \001(\003\".\n\030StandUpToCrbBillResponse\022\022\n\niE" +
+      "rrorCode\030\001 \002(\005\"M\n\027SitDownToCrbBillReques" +
+      "t\022\014\n\004uuid\030\001 \002(\003\022\023\n\013lGameRoomID\030\002 \002(\003\022\017\n\007" +
+      "lHandId\030\003 \001(\003\"K\n\030SitDownToCrbBillRespons" +
+      "e\022/\n\neErrorCode\030\001 \002(\0162\033.texaspoker.ERROR" +
+      "_CODE_TYPE2\261\n\n\016CrbBillService\022W\n\016getCrbR" +
+      "oomInfo\022!.texaspoker.GetCrbRoomInfoReque" +
+      "st\032\".texaspoker.GetCrbRoomInfoResponse\022W",
+      "\n\016getCrbBillInfo\022!.texaspoker.GetCrbBill" +
+      "InfoRequest\032\".texaspoker.GetCrbBillInfoR" +
+      "esponse\022`\n\021createCrbBillInfo\022$.texaspoke" +
+      "r.CreateCrbBillInfoRequest\032%.texaspoker." +
+      "CreateCrbBillInfoResponse\022`\n\021buyStackInC" +
+      "rbRoom\022$.texaspoker.BuyStackInCrbRoomReq" +
+      "uest\032%.texaspoker.BuyStackInCrbRoomRespo" +
+      "nse\022o\n\026setHandStacksInCrbRoom\022).texaspok" +
+      "er.SetHandStacksInCrbRoomRequest\032*.texas" +
+      "poker.SetHandStacksInCrbRoomResponse\022{\n\032",
+      "finishCrbGameRoomAndReturn\022-.texaspoker." +
+      "FinishCrbGameRoomAndReturnRequest\032..texa" +
+      "spoker.FinishCrbGameRoomAndReturnRespons" +
+      "e\022`\n\021setCrbGameOverTag\022$.texaspoker.SetC" +
+      "rbGameOverTagRequest\032%.texaspoker.SetCrb" +
+      "GameOverTagResponse\022f\n\021loadBillIDsByUuid" +
+      "\022\'.texaspoker.LoadCrbBillIDsByUuidReques" +
+      "t\032(.texaspoker.LoadCrbBillIDsByUuidRespo" +
+      "nse\022x\n\031getAllPlayerUuidsByRoomId\022,.texas" +
+      "poker.GetAllPlayerUuidsByRoomIdRequest\032-",
+      ".texaspoker.GetAllPlayerUuidsByRoomIdRes" +
+      "ponse\022Z\n\017setCrbRoomStart\022\".texaspoker.se" +
+      "tCrbRoomStartRequest\032#.texaspoker.setCrb" +
+      "RoomStartResponse\022]\n\020standUpToCrbBill\022#." +
+      "texaspoker.StandUpToCrbBillRequest\032$.tex" +
+      "aspoker.StandUpToCrbBillResponse\022]\n\020sitD" +
+      "ownToCrbBill\022#.texaspoker.SitDownToCrbBi" +
+      "llRequest\032$.texaspoker.SitDownToCrbBillR" +
+      "esponse\022]\n\020clearCrbGameRoom\022#.texaspoker" +
+      ".ClearCrbGameRoomRequest\032$.texaspoker.Cl",
+      "earCrbGameRoomResponseB4\n\025com.texaspoker" +
+      ".momentB\030TexasPokerCrbBillService\210\001\001"
     };
     com.google.protobuf.Descriptors.FileDescriptor.InternalDescriptorAssigner assigner =
         new com.google.protobuf.Descriptors.FileDescriptor.    InternalDescriptorAssigner() {
@@ -17493,7 +17649,7 @@ public final class TexasPokerCrbBillService {
     internal_static_texaspoker_StandUpToCrbBillRequest_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_texaspoker_StandUpToCrbBillRequest_descriptor,
-        new java.lang.String[] { "Uuid", "LGameRoomID", "LBetStacks", });
+        new java.lang.String[] { "Uuid", "LGameRoomID", "LBetStacks", "LHandId", });
     internal_static_texaspoker_StandUpToCrbBillResponse_descriptor =
       getDescriptor().getMessageTypes().get(23);
     internal_static_texaspoker_StandUpToCrbBillResponse_fieldAccessorTable = new
@@ -17505,7 +17661,7 @@ public final class TexasPokerCrbBillService {
     internal_static_texaspoker_SitDownToCrbBillRequest_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_texaspoker_SitDownToCrbBillRequest_descriptor,
-        new java.lang.String[] { "Uuid", "LGameRoomID", });
+        new java.lang.String[] { "Uuid", "LGameRoomID", "LHandId", });
     internal_static_texaspoker_SitDownToCrbBillResponse_descriptor =
       getDescriptor().getMessageTypes().get(25);
     internal_static_texaspoker_SitDownToCrbBillResponse_fieldAccessorTable = new

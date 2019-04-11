@@ -112,6 +112,12 @@ BOOL CREDIT_MSG_TYPEIsValidValue(CREDIT_MSG_TYPE value) {
     case CREDIT_MSG_TYPECreditMsgTypeSystemProfitModify:
     case CREDIT_MSG_TYPECreditMsgTypeSystemCowBoyDispatch:
     case CREDIT_MSG_TYPECreditMsgTypeProxyInsurance:
+    case CREDIT_MSG_TYPECreditMsgTypeCarryIn:
+    case CREDIT_MSG_TYPECreditMsgTypeCarryOut:
+    case CREDIT_MSG_TYPECreditMsgTypeSystemRestore:
+    case CREDIT_MSG_TYPECreditMsgTypeUserBet:
+    case CREDIT_MSG_TYPECreditMsgTypeUserWin:
+    case CREDIT_MSG_TYPECreditMsgTypeUserBackCredit:
       return YES;
     default:
       return NO;
@@ -32402,6 +32408,7 @@ static CSGetUserCreditCoinDetail* defaultCSGetUserCreditCoinDetailInstance = nil
 @property (strong) NSMutableArray * vCreditMsgDatasArray;
 @property (strong) ClubUserCrditInfo* stClubUserCrditInfo;
 @property (strong) ClubBaseInfo* stClubBaseInfo;
+@property (strong) NSString* sCreditMsgDataUrl;
 @end
 
 @implementation SCGetUserCreditCoinDetailRsp
@@ -32429,11 +32436,19 @@ static CSGetUserCreditCoinDetail* defaultCSGetUserCreditCoinDetailInstance = nil
   hasStClubBaseInfo_ = !!value_;
 }
 @synthesize stClubBaseInfo;
+- (BOOL) hasSCreditMsgDataUrl {
+  return !!hasSCreditMsgDataUrl_;
+}
+- (void) setHasSCreditMsgDataUrl:(BOOL) value_ {
+  hasSCreditMsgDataUrl_ = !!value_;
+}
+@synthesize sCreditMsgDataUrl;
 - (id) init {
   if ((self = [super init])) {
     self.eErrCode = ERROR_CODE_TYPEErrorCodeTypeSuccess;
     self.stClubUserCrditInfo = [ClubUserCrditInfo defaultInstance];
     self.stClubBaseInfo = [ClubBaseInfo defaultInstance];
+    self.sCreditMsgDataUrl = @"";
   }
   return self;
 }
@@ -32479,6 +32494,9 @@ static SCGetUserCreditCoinDetailRsp* defaultSCGetUserCreditCoinDetailRspInstance
   if (self.hasStClubBaseInfo) {
     [output writeMessage:4 value:self.stClubBaseInfo];
   }
+  if (self.hasSCreditMsgDataUrl) {
+    [output writeString:5 value:self.sCreditMsgDataUrl];
+  }
   [self.unknownFields writeToCodedOutputStream:output];
 }
 - (SInt32) serializedSize {
@@ -32499,6 +32517,9 @@ static SCGetUserCreditCoinDetailRsp* defaultSCGetUserCreditCoinDetailRspInstance
   }
   if (self.hasStClubBaseInfo) {
     size_ += computeMessageSize(4, self.stClubBaseInfo);
+  }
+  if (self.hasSCreditMsgDataUrl) {
+    size_ += computeStringSize(5, self.sCreditMsgDataUrl);
   }
   size_ += self.unknownFields.serializedSize;
   memoizedSerializedSize = size_;
@@ -32556,6 +32577,9 @@ static SCGetUserCreditCoinDetailRsp* defaultSCGetUserCreditCoinDetailRspInstance
                          withIndent:[NSString stringWithFormat:@"%@  ", indent]];
     [output appendFormat:@"%@}\n", indent];
   }
+  if (self.hasSCreditMsgDataUrl) {
+    [output appendFormat:@"%@%@: %@\n", indent, @"sCreditMsgDataUrl", self.sCreditMsgDataUrl];
+  }
   [self.unknownFields writeDescriptionTo:output withIndent:indent];
 }
 - (BOOL) isEqual:(id)other {
@@ -32574,6 +32598,8 @@ static SCGetUserCreditCoinDetailRsp* defaultSCGetUserCreditCoinDetailRspInstance
       (!self.hasStClubUserCrditInfo || [self.stClubUserCrditInfo isEqual:otherMessage.stClubUserCrditInfo]) &&
       self.hasStClubBaseInfo == otherMessage.hasStClubBaseInfo &&
       (!self.hasStClubBaseInfo || [self.stClubBaseInfo isEqual:otherMessage.stClubBaseInfo]) &&
+      self.hasSCreditMsgDataUrl == otherMessage.hasSCreditMsgDataUrl &&
+      (!self.hasSCreditMsgDataUrl || [self.sCreditMsgDataUrl isEqual:otherMessage.sCreditMsgDataUrl]) &&
       (self.unknownFields == otherMessage.unknownFields || (self.unknownFields != nil && [self.unknownFields isEqual:otherMessage.unknownFields]));
 }
 - (NSUInteger) hash {
@@ -32589,6 +32615,9 @@ static SCGetUserCreditCoinDetailRsp* defaultSCGetUserCreditCoinDetailRspInstance
   }
   if (self.hasStClubBaseInfo) {
     hashCode = hashCode * 31 + [self.stClubBaseInfo hash];
+  }
+  if (self.hasSCreditMsgDataUrl) {
+    hashCode = hashCode * 31 + [self.sCreditMsgDataUrl hash];
   }
   hashCode = hashCode * 31 + [self.unknownFields hash];
   return hashCode;
@@ -32649,6 +32678,9 @@ static SCGetUserCreditCoinDetailRsp* defaultSCGetUserCreditCoinDetailRspInstance
   if (other.hasStClubBaseInfo) {
     [self mergeStClubBaseInfo:other.stClubBaseInfo];
   }
+  if (other.hasSCreditMsgDataUrl) {
+    [self setSCreditMsgDataUrl:other.sCreditMsgDataUrl];
+  }
   [self mergeUnknownFields:other.unknownFields];
   return self;
 }
@@ -32701,6 +32733,10 @@ static SCGetUserCreditCoinDetailRsp* defaultSCGetUserCreditCoinDetailRspInstance
         }
         [input readMessage:subBuilder extensionRegistry:extensionRegistry];
         [self setStClubBaseInfo:[subBuilder buildPartial]];
+        break;
+      }
+      case 42: {
+        [self setSCreditMsgDataUrl:[input readString]];
         break;
       }
     }
@@ -32801,6 +32837,22 @@ static SCGetUserCreditCoinDetailRsp* defaultSCGetUserCreditCoinDetailRspInstance
 - (SCGetUserCreditCoinDetailRspBuilder*) clearStClubBaseInfo {
   result.hasStClubBaseInfo = NO;
   result.stClubBaseInfo = [ClubBaseInfo defaultInstance];
+  return self;
+}
+- (BOOL) hasSCreditMsgDataUrl {
+  return result.hasSCreditMsgDataUrl;
+}
+- (NSString*) sCreditMsgDataUrl {
+  return result.sCreditMsgDataUrl;
+}
+- (SCGetUserCreditCoinDetailRspBuilder*) setSCreditMsgDataUrl:(NSString*) value {
+  result.hasSCreditMsgDataUrl = YES;
+  result.sCreditMsgDataUrl = value;
+  return self;
+}
+- (SCGetUserCreditCoinDetailRspBuilder*) clearSCreditMsgDataUrl {
+  result.hasSCreditMsgDataUrl = NO;
+  result.sCreditMsgDataUrl = @"";
   return self;
 }
 @end
