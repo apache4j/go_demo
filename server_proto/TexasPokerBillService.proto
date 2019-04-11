@@ -273,6 +273,8 @@ message StandUpToBillRequest{
     required int64 uuid = 1;
     required int64 lGameRoomID= 2;
     optional int64 lBetStacks=3;                         //该手玩家下注值
+    optional int64 lHandId=4;                            //房间当前手术id
+    optional GAME_ROOM_TYPE eGameType=5;                 //房间类型
 };
 message StandUpToBillResponse{
     required int32 iErrorCode = 1;
@@ -282,6 +284,8 @@ message StandUpToBillResponse{
 message SitDownToBillRequest{
     required int64 uuid = 1;
     required int64 lGameRoomID= 2;
+    optional int64 lHandId = 3;
+    optional GAME_ROOM_TYPE eGameType=4;                 //房间类型
 };
 message SitDownToBillResponse{
     required ERROR_CODE_TYPE eErrorCode = 1;             //错误码

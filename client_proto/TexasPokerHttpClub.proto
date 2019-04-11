@@ -783,6 +783,7 @@ message SCGetUserCreditCoinDetailRsp{
     repeated CreditMsgData vCreditMsgDatas=2;                   //联盟币变化记录列表
     optional ClubUserCrditInfo stClubUserCrditInfo=3;           //玩家联盟币信息
     optional ClubBaseInfo stClubBaseInfo=4;                     //玩家所在俱乐部的信息
+    optional string sCreditMsgDataUrl=5;                        //url
 };
 
 //俱乐部拉取联盟币详情页
