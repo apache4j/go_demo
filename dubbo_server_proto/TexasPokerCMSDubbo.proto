@@ -64,6 +64,8 @@ message CMSUserGameInfo{
 };
 
 
+
+
 ////////////////////////////////////////////////////////////////////////////
 //普通局CMS房间基本信息
 ////////////////////////////////////////////////////////////////////////////
@@ -1201,6 +1203,68 @@ message SetCMSLeaguePotDispatchResponse{
 }
 
 
+// [牌局类型]
+enum GAME_CMS_ROOM_SENIOR_TYPE
+{
+    GAME_CMS_ROOM_SENIOR_TYPE_NO = 0;                   //非高级局
+    GAME_CMS_ROOM_SENIOR_TYPE_NORMAL = 2;               //普通高级局
+};
+
+
+
+
+
+//创建普通局
+
+message createCMSNormlRoomRequest{
+    required int64 uuid=1;                                                  //聊天室的创建者
+    required string sRoomName=2;                                            //聊天室的名称
+    required int64 lSmallBlinds = 3;                                        //设置小盲注
+    required int64 lBigBlinds = 4;                                          //设置大盲注
+    required int64 lBuyIn = 5;                                              //每次买入的筹码数
+    required int32 bBuyIn = 6;                                              //是否可以再buyin
+    required int64 lDuration = 7;                                           //牌局持续时间
+    required int64 lFromRoomID = 8;                                         //是由那个聊天室创建的牌局
+    required int32 bPrivateRoom = 9;                                        //是否是金币局还是银币局
+    repeated CMSUserInfo vUserBaseInfos=10;                                 //牌局最初邀请的人员
+    optional CMS_GAME_ROOM_TYPE eGameRoomType = 11;                          //房间的类型，看是金币局还是银币局
+    optional int32 eCreateRoomType = 12;                                    //CMS只有俱乐部局  2
+    optional GAME_CMS_ROOM_SENIOR_TYPE eGameRoomSeniorType = 13;              //是否是高级房
+    optional int32 iMaxBuyinRatio = 14;                                     //最高买入倍数，因为pb没有小数，所以按照实际数值的10倍传入0.5串5 1传10
+    optional int32 iMinBuyinRatio = 15;                                     //最低买入倍数，因为pb没有小数，所以按照实际数值的10倍传入0.5串5 1传10
+    optional int32 bBuyinControl = 16;                                      //房主是否需要买入控制
+    optional int32 iGameRoomUserMaxNums = 17;                               //牌局人数上限 2人局/6人局/9人局
+    optional int32 iAnte = 18;                                              //前注
+    optional int32 bInsurance = 19;                                         //保险
+    optional int32 bIPLimit = 20;                                           //IP限制
+    optional int32 bGPSLimit = 21;                                          //GPS限制
+    optional int64 lLeagueID = 22;                                          //所属联盟ID
+    optional int32 bStraddle = 23;                                          //straddle设置
+    optional int32 iMinRemainRatio = 24;                                    //最小保留记分牌倍数
+    optional int32 iUnloadRatio = 25;                                       //最小带出记分牌倍数
+    optional int32 bUnloadable = 26;                                        //是否可以带出
+    optional int32 bTwiceAnte = 27;                                         //两倍ante
+    optional int32 bStraightBig = 28;                                       //是否顺子大
+    optional int32 iAutoStartNum = 29;                                      //自动开始字段，0不自动开始，其他为自动开始人数
+    optional int32 bNoLimitBet = 30;                                        //是否是无限注，默认0是非无限注
+    optional int32 bPaidStart = 31;                                         //是否付费开局，默认0是不付费，1付费
+    optional int32 bForceShowCard=32;                                       //默认为0,不开启  1开启强制亮牌模式   (短牌局用)
+    optional int32 bFullAllIn=33;                                           //默认为0,不开启  1开启全下或弃牌模式  (短牌局用)
+    optional int32 iVPIPlimit=34;                                           //入池率限制。0是不限制，30表示30%入池率限制
+    optional int32 iPotDrawFee=35;                                          //底池抽水费率，服务费列表，10000倍
+    optional int32 iLimitBB=36;                                             //底池抽水封顶，BB数。100倍
+    optional int32 bChangeByNum=37;                                         //底池抽水是否随人数变化。默认0，不随人数变化
+    optional int32 bPotDrawCredit=38;                                       //默认为0战绩抽水 1底池抽水
+    optional int32 bLookCardTurn=39;                                        //依次看牌开关 0不开启 1开启
+}
+
+
+message createCMSNormlRoomResponse{
+    required int32 eErrCode = 1;                        //命令是否成功 0 成功 1 不成功
+    optional int64 lGameRoomId=2;                                 //牌局id
+    optional CMSGameRoomBaseInfo stGameRoomBaseInfo=3;               //牌局的详细信息
+    optional CMSUserInfo stUserBaseInfoNet = 4;               //返回最新数据信息
+}
 
 
 service CMSService {
@@ -1273,6 +1337,7 @@ service CMSService {
     rpc updateCMSCreditUserFrozen(UpdateCMSCreditUserFrozenRequest) returns(UpdateCMSCreditUserFrozenResponse);
     rpc setCMSLeagueInsHands(SetCMSLeagueInsHandsRequest) returns(SetCMSLeagueInsHandsResponse);
     rpc setCMSLeaguePotDispatch(SetCMSLeaguePotDispatchRequest) returns(SetCMSLeaguePotDispatchResponse);
+    rpc createCMSNormlRoom(createCMSNormlRoomRequest) returns(createCMSNormlRoomResponse);
 }
 
 option java_generic_services = true;
