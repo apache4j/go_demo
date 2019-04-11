@@ -14,6 +14,6 @@ message CSReportLocationInfo {
 
 // 客户端向外港服务器上报IP信息回包
 message SCReportLocationInfoRsp {
-    required ERROR_CODE_TYPE eErrCode = 1;  // 错误码
+    required ERROR_CODE_TYPE eErrCodeabc = 1;  // 错误码
     required int64 uuid = 2;                // 玩家ID
 }
