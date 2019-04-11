@@ -323,19 +323,19 @@ static CSReportLocationInfo* defaultCSReportLocationInfoInstance = nil;
 @end
 
 @interface SCReportLocationInfoRsp ()
-@property ERROR_CODE_TYPE eErrCodeabc;
+@property ERROR_CODE_TYPE eErrCode;
 @property SInt64 uuid;
 @end
 
 @implementation SCReportLocationInfoRsp
 
-- (BOOL) hasEErrCodeabc {
-  return !!hasEErrCodeabc_;
+- (BOOL) hasEErrCode {
+  return !!hasEErrCode_;
 }
-- (void) setHasEErrCodeabc:(BOOL) value_ {
-  hasEErrCodeabc_ = !!value_;
+- (void) setHasEErrCode:(BOOL) value_ {
+  hasEErrCode_ = !!value_;
 }
-@synthesize eErrCodeabc;
+@synthesize eErrCode;
 - (BOOL) hasUuid {
   return !!hasUuid_;
 }
@@ -345,7 +345,7 @@ static CSReportLocationInfo* defaultCSReportLocationInfoInstance = nil;
 @synthesize uuid;
 - (id) init {
   if ((self = [super init])) {
-    self.eErrCodeabc = ERROR_CODE_TYPEErrorCodeTypeSuccess;
+    self.eErrCode = ERROR_CODE_TYPEErrorCodeTypeSuccess;
     self.uuid = 0L;
   }
   return self;
@@ -363,7 +363,7 @@ static SCReportLocationInfoRsp* defaultSCReportLocationInfoRspInstance = nil;
   return defaultSCReportLocationInfoRspInstance;
 }
 - (BOOL) isInitialized {
-  if (!self.hasEErrCodeabc) {
+  if (!self.hasEErrCode) {
     return NO;
   }
   if (!self.hasUuid) {
@@ -372,8 +372,8 @@ static SCReportLocationInfoRsp* defaultSCReportLocationInfoRspInstance = nil;
   return YES;
 }
 - (void) writeToCodedOutputStream:(PBCodedOutputStream*) output {
-  if (self.hasEErrCodeabc) {
-    [output writeEnum:1 value:self.eErrCodeabc];
+  if (self.hasEErrCode) {
+    [output writeEnum:1 value:self.eErrCode];
   }
   if (self.hasUuid) {
     [output writeInt64:2 value:self.uuid];
@@ -387,8 +387,8 @@ static SCReportLocationInfoRsp* defaultSCReportLocationInfoRspInstance = nil;
   }
 
   size_ = 0;
-  if (self.hasEErrCodeabc) {
-    size_ += computeEnumSize(1, self.eErrCodeabc);
+  if (self.hasEErrCode) {
+    size_ += computeEnumSize(1, self.eErrCode);
   }
   if (self.hasUuid) {
     size_ += computeInt64Size(2, self.uuid);
@@ -428,8 +428,8 @@ static SCReportLocationInfoRsp* defaultSCReportLocationInfoRspInstance = nil;
   return [SCReportLocationInfoRsp builderWithPrototype:self];
 }
 - (void) writeDescriptionTo:(NSMutableString*) output withIndent:(NSString*) indent {
-  if (self.hasEErrCodeabc) {
-    [output appendFormat:@"%@%@: %d\n", indent, @"eErrCodeabc", self.eErrCodeabc];
+  if (self.hasEErrCode) {
+    [output appendFormat:@"%@%@: %d\n", indent, @"eErrCode", self.eErrCode];
   }
   if (self.hasUuid) {
     [output appendFormat:@"%@%@: %@\n", indent, @"uuid", [NSNumber numberWithLongLong:self.uuid]];
@@ -445,16 +445,16 @@ static SCReportLocationInfoRsp* defaultSCReportLocationInfoRspInstance = nil;
   }
   SCReportLocationInfoRsp *otherMessage = other;
   return
-      self.hasEErrCodeabc == otherMessage.hasEErrCodeabc &&
-      (!self.hasEErrCodeabc || self.eErrCodeabc == otherMessage.eErrCodeabc) &&
+      self.hasEErrCode == otherMessage.hasEErrCode &&
+      (!self.hasEErrCode || self.eErrCode == otherMessage.eErrCode) &&
       self.hasUuid == otherMessage.hasUuid &&
       (!self.hasUuid || self.uuid == otherMessage.uuid) &&
       (self.unknownFields == otherMessage.unknownFields || (self.unknownFields != nil && [self.unknownFields isEqual:otherMessage.unknownFields]));
 }
 - (NSUInteger) hash {
   __block NSUInteger hashCode = 7;
-  if (self.hasEErrCodeabc) {
-    hashCode = hashCode * 31 + self.eErrCodeabc;
+  if (self.hasEErrCode) {
+    hashCode = hashCode * 31 + self.eErrCode;
   }
   if (self.hasUuid) {
     hashCode = hashCode * 31 + [[NSNumber numberWithLongLong:self.uuid] hash];
@@ -502,8 +502,8 @@ static SCReportLocationInfoRsp* defaultSCReportLocationInfoRspInstance = nil;
   if (other == [SCReportLocationInfoRsp defaultInstance]) {
     return self;
   }
-  if (other.hasEErrCodeabc) {
-    [self setEErrCodeabc:other.eErrCodeabc];
+  if (other.hasEErrCode) {
+    [self setEErrCode:other.eErrCode];
   }
   if (other.hasUuid) {
     [self setUuid:other.uuid];
@@ -532,7 +532,7 @@ static SCReportLocationInfoRsp* defaultSCReportLocationInfoRspInstance = nil;
       case 8: {
         ERROR_CODE_TYPE value = (ERROR_CODE_TYPE)[input readEnum];
         if (ERROR_CODE_TYPEIsValidValue(value)) {
-          [self setEErrCodeabc:value];
+          [self setEErrCode:value];
         } else {
           [unknownFields mergeVarintField:1 value:value];
         }
@@ -545,20 +545,20 @@ static SCReportLocationInfoRsp* defaultSCReportLocationInfoRspInstance = nil;
     }
   }
 }
-- (BOOL) hasEErrCodeabc {
-  return result.hasEErrCodeabc;
+- (BOOL) hasEErrCode {
+  return result.hasEErrCode;
 }
-- (ERROR_CODE_TYPE) eErrCodeabc {
-  return result.eErrCodeabc;
+- (ERROR_CODE_TYPE) eErrCode {
+  return result.eErrCode;
 }
-- (SCReportLocationInfoRspBuilder*) setEErrCodeabc:(ERROR_CODE_TYPE) value {
-  result.hasEErrCodeabc = YES;
-  result.eErrCodeabc = value;
+- (SCReportLocationInfoRspBuilder*) setEErrCode:(ERROR_CODE_TYPE) value {
+  result.hasEErrCode = YES;
+  result.eErrCode = value;
   return self;
 }
-- (SCReportLocationInfoRspBuilder*) clearEErrCodeabc {
-  result.hasEErrCodeabc = NO;
-  result.eErrCodeabc = ERROR_CODE_TYPEErrorCodeTypeSuccess;
+- (SCReportLocationInfoRspBuilder*) clearEErrCode {
+  result.hasEErrCode = NO;
+  result.eErrCode = ERROR_CODE_TYPEErrorCodeTypeSuccess;
   return self;
 }
 - (BOOL) hasUuid {

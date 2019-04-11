@@ -694,21 +694,21 @@ public final class TexasPokerHarbour {
       com.google.protobuf.MessageOrBuilder {
 
     /**
-     * <code>required .texaspoker.ERROR_CODE_TYPE eErrCodeabc = 1;</code>
+     * <code>required .texaspoker.ERROR_CODE_TYPE eErrCode = 1;</code>
      *
      * <pre>
      * 错误码
      * </pre>
      */
-    boolean hasEErrCodeabc();
+    boolean hasEErrCode();
     /**
-     * <code>required .texaspoker.ERROR_CODE_TYPE eErrCodeabc = 1;</code>
+     * <code>required .texaspoker.ERROR_CODE_TYPE eErrCode = 1;</code>
      *
      * <pre>
      * 错误码
      * </pre>
      */
-    com.texaspoker.moment.TexasPokerCommon.ERROR_CODE_TYPE getEErrCodeabc();
+    com.texaspoker.moment.TexasPokerCommon.ERROR_CODE_TYPE getEErrCode();
 
     /**
      * <code>required int64 uuid = 2;</code>
@@ -790,7 +790,7 @@ public final class TexasPokerHarbour {
                 unknownFields.mergeVarintField(1, rawValue);
               } else {
                 bitField0_ |= 0x00000001;
-                eErrCodeabc_ = value;
+                eErrCode_ = value;
               }
               break;
             }
@@ -839,27 +839,27 @@ public final class TexasPokerHarbour {
     }
 
     private int bitField0_;
-    public static final int EERRCODEABC_FIELD_NUMBER = 1;
-    private com.texaspoker.moment.TexasPokerCommon.ERROR_CODE_TYPE eErrCodeabc_;
+    public static final int EERRCODE_FIELD_NUMBER = 1;
+    private com.texaspoker.moment.TexasPokerCommon.ERROR_CODE_TYPE eErrCode_;
     /**
-     * <code>required .texaspoker.ERROR_CODE_TYPE eErrCodeabc = 1;</code>
+     * <code>required .texaspoker.ERROR_CODE_TYPE eErrCode = 1;</code>
      *
      * <pre>
      * 错误码
      * </pre>
      */
-    public boolean hasEErrCodeabc() {
+    public boolean hasEErrCode() {
       return ((bitField0_ & 0x00000001) == 0x00000001);
     }
     /**
-     * <code>required .texaspoker.ERROR_CODE_TYPE eErrCodeabc = 1;</code>
+     * <code>required .texaspoker.ERROR_CODE_TYPE eErrCode = 1;</code>
      *
      * <pre>
      * 错误码
      * </pre>
      */
-    public com.texaspoker.moment.TexasPokerCommon.ERROR_CODE_TYPE getEErrCodeabc() {
-      return eErrCodeabc_;
+    public com.texaspoker.moment.TexasPokerCommon.ERROR_CODE_TYPE getEErrCode() {
+      return eErrCode_;
     }
 
     public static final int UUID_FIELD_NUMBER = 2;
@@ -886,7 +886,7 @@ public final class TexasPokerHarbour {
     }
 
     private void initFields() {
-      eErrCodeabc_ = com.texaspoker.moment.TexasPokerCommon.ERROR_CODE_TYPE.ERROR_CODE_TYPE_SUCCESS;
+      eErrCode_ = com.texaspoker.moment.TexasPokerCommon.ERROR_CODE_TYPE.ERROR_CODE_TYPE_SUCCESS;
       uuid_ = 0L;
     }
     private byte memoizedIsInitialized = -1;
@@ -895,7 +895,7 @@ public final class TexasPokerHarbour {
       if (isInitialized == 1) return true;
       if (isInitialized == 0) return false;
 
-      if (!hasEErrCodeabc()) {
+      if (!hasEErrCode()) {
         memoizedIsInitialized = 0;
         return false;
       }
@@ -911,7 +911,7 @@ public final class TexasPokerHarbour {
                         throws java.io.IOException {
       getSerializedSize();
       if (((bitField0_ & 0x00000001) == 0x00000001)) {
-        output.writeEnum(1, eErrCodeabc_.getNumber());
+        output.writeEnum(1, eErrCode_.getNumber());
       }
       if (((bitField0_ & 0x00000002) == 0x00000002)) {
         output.writeInt64(2, uuid_);
@@ -927,7 +927,7 @@ public final class TexasPokerHarbour {
       size = 0;
       if (((bitField0_ & 0x00000001) == 0x00000001)) {
         size += com.google.protobuf.CodedOutputStream
-          .computeEnumSize(1, eErrCodeabc_.getNumber());
+          .computeEnumSize(1, eErrCode_.getNumber());
       }
       if (((bitField0_ & 0x00000002) == 0x00000002)) {
         size += com.google.protobuf.CodedOutputStream
@@ -1054,7 +1054,7 @@ public final class TexasPokerHarbour {
 
       public Builder clear() {
         super.clear();
-        eErrCodeabc_ = com.texaspoker.moment.TexasPokerCommon.ERROR_CODE_TYPE.ERROR_CODE_TYPE_SUCCESS;
+        eErrCode_ = com.texaspoker.moment.TexasPokerCommon.ERROR_CODE_TYPE.ERROR_CODE_TYPE_SUCCESS;
         bitField0_ = (bitField0_ & ~0x00000001);
         uuid_ = 0L;
         bitField0_ = (bitField0_ & ~0x00000002);
@@ -1089,7 +1089,7 @@ public final class TexasPokerHarbour {
         if (((from_bitField0_ & 0x00000001) == 0x00000001)) {
           to_bitField0_ |= 0x00000001;
         }
-        result.eErrCodeabc_ = eErrCodeabc_;
+        result.eErrCode_ = eErrCode_;
         if (((from_bitField0_ & 0x00000002) == 0x00000002)) {
           to_bitField0_ |= 0x00000002;
         }
@@ -1110,8 +1110,8 @@ public final class TexasPokerHarbour {
 
       public Builder mergeFrom(com.texaspoker.moment.TexasPokerHarbour.SCReportLocationInfoRsp other) {
         if (other == com.texaspoker.moment.TexasPokerHarbour.SCReportLocationInfoRsp.getDefaultInstance()) return this;
-        if (other.hasEErrCodeabc()) {
-          setEErrCodeabc(other.getEErrCodeabc());
+        if (other.hasEErrCode()) {
+          setEErrCode(other.getEErrCode());
         }
         if (other.hasUuid()) {
           setUuid(other.getUuid());
@@ -1121,7 +1121,7 @@ public final class TexasPokerHarbour {
       }
 
       public final boolean isInitialized() {
-        if (!hasEErrCodeabc()) {
+        if (!hasEErrCode()) {
           
           return false;
         }
@@ -1151,53 +1151,53 @@ public final class TexasPokerHarbour {
       }
       private int bitField0_;
 
-      private com.texaspoker.moment.TexasPokerCommon.ERROR_CODE_TYPE eErrCodeabc_ = com.texaspoker.moment.TexasPokerCommon.ERROR_CODE_TYPE.ERROR_CODE_TYPE_SUCCESS;
+      private com.texaspoker.moment.TexasPokerCommon.ERROR_CODE_TYPE eErrCode_ = com.texaspoker.moment.TexasPokerCommon.ERROR_CODE_TYPE.ERROR_CODE_TYPE_SUCCESS;
       /**
-       * <code>required .texaspoker.ERROR_CODE_TYPE eErrCodeabc = 1;</code>
+       * <code>required .texaspoker.ERROR_CODE_TYPE eErrCode = 1;</code>
        *
        * <pre>
        * 错误码
        * </pre>
        */
-      public boolean hasEErrCodeabc() {
+      public boolean hasEErrCode() {
         return ((bitField0_ & 0x00000001) == 0x00000001);
       }
       /**
-       * <code>required .texaspoker.ERROR_CODE_TYPE eErrCodeabc = 1;</code>
+       * <code>required .texaspoker.ERROR_CODE_TYPE eErrCode = 1;</code>
        *
        * <pre>
        * 错误码
        * </pre>
        */
-      public com.texaspoker.moment.TexasPokerCommon.ERROR_CODE_TYPE getEErrCodeabc() {
-        return eErrCodeabc_;
+      public com.texaspoker.moment.TexasPokerCommon.ERROR_CODE_TYPE getEErrCode() {
+        return eErrCode_;
       }
       /**
-       * <code>required .texaspoker.ERROR_CODE_TYPE eErrCodeabc = 1;</code>
+       * <code>required .texaspoker.ERROR_CODE_TYPE eErrCode = 1;</code>
        *
        * <pre>
        * 错误码
        * </pre>
        */
-      public Builder setEErrCodeabc(com.texaspoker.moment.TexasPokerCommon.ERROR_CODE_TYPE value) {
+      public Builder setEErrCode(com.texaspoker.moment.TexasPokerCommon.ERROR_CODE_TYPE value) {
         if (value == null) {
           throw new NullPointerException();
         }
         bitField0_ |= 0x00000001;
-        eErrCodeabc_ = value;
+        eErrCode_ = value;
         onChanged();
         return this;
       }
       /**
-       * <code>required .texaspoker.ERROR_CODE_TYPE eErrCodeabc = 1;</code>
+       * <code>required .texaspoker.ERROR_CODE_TYPE eErrCode = 1;</code>
        *
        * <pre>
        * 错误码
        * </pre>
        */
-      public Builder clearEErrCodeabc() {
+      public Builder clearEErrCode() {
         bitField0_ = (bitField0_ & ~0x00000001);
-        eErrCodeabc_ = com.texaspoker.moment.TexasPokerCommon.ERROR_CODE_TYPE.ERROR_CODE_TYPE_SUCCESS;
+        eErrCode_ = com.texaspoker.moment.TexasPokerCommon.ERROR_CODE_TYPE.ERROR_CODE_TYPE_SUCCESS;
         onChanged();
         return this;
       }
@@ -1283,11 +1283,11 @@ public final class TexasPokerHarbour {
       "\n$client_proto/TexasPokerHarbour.proto\022\n" +
       "texaspoker\032#client_proto/TexasPokerCommo" +
       "n.proto\"@\n\024CSReportLocationInfo\022\014\n\004uuid\030" +
-      "\001 \002(\003\022\014\n\004lLat\030\002 \002(\003\022\014\n\004lLon\030\003 \002(\003\"Y\n\027SCR" +
-      "eportLocationInfoRsp\0220\n\013eErrCodeabc\030\001 \002(" +
-      "\0162\033.texaspoker.ERROR_CODE_TYPE\022\014\n\004uuid\030\002" +
-      " \002(\003B*\n\025com.texaspoker.momentB\021TexasPoke" +
-      "rHarbour"
+      "\001 \002(\003\022\014\n\004lLat\030\002 \002(\003\022\014\n\004lLon\030\003 \002(\003\"V\n\027SCR" +
+      "eportLocationInfoRsp\022-\n\010eErrCode\030\001 \002(\0162\033" +
+      ".texaspoker.ERROR_CODE_TYPE\022\014\n\004uuid\030\002 \002(" +
+      "\003B*\n\025com.texaspoker.momentB\021TexasPokerHa" +
+      "rbour"
     };
     com.google.protobuf.Descriptors.FileDescriptor.InternalDescriptorAssigner assigner =
         new com.google.protobuf.Descriptors.FileDescriptor.    InternalDescriptorAssigner() {
@@ -1313,7 +1313,7 @@ public final class TexasPokerHarbour {
     internal_static_texaspoker_SCReportLocationInfoRsp_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_texaspoker_SCReportLocationInfoRsp_descriptor,
-        new java.lang.String[] { "EErrCodeabc", "Uuid", });
+        new java.lang.String[] { "EErrCode", "Uuid", });
     com.texaspoker.moment.TexasPokerCommon.getDescriptor();
   }
 

@@ -178,13 +178,13 @@
 @interface SCReportLocationInfoRsp : PBGeneratedMessage {
 @private
   BOOL hasUuid_:1;
-  BOOL hasEErrCodeabc_:1;
+  BOOL hasEErrCode_:1;
   SInt64 uuid;
-  ERROR_CODE_TYPE eErrCodeabc;
+  ERROR_CODE_TYPE eErrCode;
 }
-- (BOOL) hasEErrCodeabc;
+- (BOOL) hasEErrCode;
 - (BOOL) hasUuid;
-@property (readonly) ERROR_CODE_TYPE eErrCodeabc;
+@property (readonly) ERROR_CODE_TYPE eErrCode;
 @property (readonly) SInt64 uuid;
 
 + (SCReportLocationInfoRsp*) defaultInstance;
@@ -222,10 +222,10 @@
 - (SCReportLocationInfoRspBuilder*) mergeFromCodedInputStream:(PBCodedInputStream*) input;
 - (SCReportLocationInfoRspBuilder*) mergeFromCodedInputStream:(PBCodedInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
 
-- (BOOL) hasEErrCodeabc;
-- (ERROR_CODE_TYPE) eErrCodeabc;
-- (SCReportLocationInfoRspBuilder*) setEErrCodeabc:(ERROR_CODE_TYPE) value;
-- (SCReportLocationInfoRspBuilder*) clearEErrCodeabc;
+- (BOOL) hasEErrCode;
+- (ERROR_CODE_TYPE) eErrCode;
+- (SCReportLocationInfoRspBuilder*) setEErrCode:(ERROR_CODE_TYPE) value;
+- (SCReportLocationInfoRspBuilder*) clearEErrCode;
 
 - (BOOL) hasUuid;
 - (SInt64) uuid;
