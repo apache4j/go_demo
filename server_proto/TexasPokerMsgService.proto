@@ -389,7 +389,7 @@ message BuyInCreditRoomResponse{
 
 
 message CreateGameRoomRequest{
-    required long uuid=1;                                         //创建者uuid
+    required int64 uuid=1;                                         //创建者uuid
     optional GameRoomBaseInfo stRoomInfo=2;                       //
     optional GAME_ROOM_TYPE eGameType = 3;                        //
 }
