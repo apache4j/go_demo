@@ -1039,6 +1039,9 @@ message UpdateUserCreditInGameRequest{
     optional int64 lClubID= 3;
     optional int64 lDcredit = 4;                                       //买入,坐下(非抽水牌局) 为正值     结桌返币,站起(非抽水牌局) 为负值 
     optional int64 lBuyInStacks = 5;                                   //玩家买入筹码值 (玩家离桌再次坐下时需要传入)   
+
+    optional int64 lRoomid = 6;                                        //游戏服调用时 需传入
+    optional int64 lHandid = 7;                                        //游戏服调用时 需传入
 }
 message UpdateUserCreditInGameResponse{
     required ERROR_CODE_TYPE eErrorCode = 1;                            //错误码  是否冻结
