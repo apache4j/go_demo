@@ -87556,6 +87556,32 @@ public final class TexasPokerHttpClub {
      * </pre>
      */
     com.texaspoker.moment.TexasPokerCommon.ClubBaseInfoOrBuilder getStClubBaseInfoOrBuilder();
+
+    /**
+     * <code>optional string sCreditMsgDataUrl = 4;</code>
+     *
+     * <pre>
+     *url
+     * </pre>
+     */
+    boolean hasSCreditMsgDataUrl();
+    /**
+     * <code>optional string sCreditMsgDataUrl = 4;</code>
+     *
+     * <pre>
+     *url
+     * </pre>
+     */
+    java.lang.String getSCreditMsgDataUrl();
+    /**
+     * <code>optional string sCreditMsgDataUrl = 4;</code>
+     *
+     * <pre>
+     *url
+     * </pre>
+     */
+    com.google.protobuf.ByteString
+        getSCreditMsgDataUrlBytes();
   }
   /**
    * Protobuf type {@code texaspoker.SCGetClubCreditCoinDetailRsp}
@@ -87639,6 +87665,12 @@ public final class TexasPokerHttpClub {
                 stClubBaseInfo_ = subBuilder.buildPartial();
               }
               bitField0_ |= 0x00000002;
+              break;
+            }
+            case 34: {
+              com.google.protobuf.ByteString bs = input.readBytes();
+              bitField0_ |= 0x00000004;
+              sCreditMsgDataUrl_ = bs;
               break;
             }
           }
@@ -87787,10 +87819,65 @@ public final class TexasPokerHttpClub {
       return stClubBaseInfo_;
     }
 
+    public static final int SCREDITMSGDATAURL_FIELD_NUMBER = 4;
+    private java.lang.Object sCreditMsgDataUrl_;
+    /**
+     * <code>optional string sCreditMsgDataUrl = 4;</code>
+     *
+     * <pre>
+     *url
+     * </pre>
+     */
+    public boolean hasSCreditMsgDataUrl() {
+      return ((bitField0_ & 0x00000004) == 0x00000004);
+    }
+    /**
+     * <code>optional string sCreditMsgDataUrl = 4;</code>
+     *
+     * <pre>
+     *url
+     * </pre>
+     */
+    public java.lang.String getSCreditMsgDataUrl() {
+      java.lang.Object ref = sCreditMsgDataUrl_;
+      if (ref instanceof java.lang.String) {
+        return (java.lang.String) ref;
+      } else {
+        com.google.protobuf.ByteString bs = 
+            (com.google.protobuf.ByteString) ref;
+        java.lang.String s = bs.toStringUtf8();
+        if (bs.isValidUtf8()) {
+          sCreditMsgDataUrl_ = s;
+        }
+        return s;
+      }
+    }
+    /**
+     * <code>optional string sCreditMsgDataUrl = 4;</code>
+     *
+     * <pre>
+     *url
+     * </pre>
+     */
+    public com.google.protobuf.ByteString
+        getSCreditMsgDataUrlBytes() {
+      java.lang.Object ref = sCreditMsgDataUrl_;
+      if (ref instanceof java.lang.String) {
+        com.google.protobuf.ByteString b = 
+            com.google.protobuf.ByteString.copyFromUtf8(
+                (java.lang.String) ref);
+        sCreditMsgDataUrl_ = b;
+        return b;
+      } else {
+        return (com.google.protobuf.ByteString) ref;
+      }
+    }
+
     private void initFields() {
       eErrCode_ = com.texaspoker.moment.TexasPokerCommon.ERROR_CODE_TYPE.ERROR_CODE_TYPE_SUCCESS;
       vCreditMsgDatas_ = java.util.Collections.emptyList();
       stClubBaseInfo_ = com.texaspoker.moment.TexasPokerCommon.ClubBaseInfo.getDefaultInstance();
+      sCreditMsgDataUrl_ = "";
     }
     private byte memoizedIsInitialized = -1;
     public final boolean isInitialized() {
@@ -87824,6 +87911,9 @@ public final class TexasPokerHttpClub {
       if (((bitField0_ & 0x00000002) == 0x00000002)) {
         output.writeMessage(3, stClubBaseInfo_);
       }
+      if (((bitField0_ & 0x00000004) == 0x00000004)) {
+        output.writeBytes(4, getSCreditMsgDataUrlBytes());
+      }
       getUnknownFields().writeTo(output);
     }
 
@@ -87844,6 +87934,10 @@ public final class TexasPokerHttpClub {
       if (((bitField0_ & 0x00000002) == 0x00000002)) {
         size += com.google.protobuf.CodedOutputStream
           .computeMessageSize(3, stClubBaseInfo_);
+      }
+      if (((bitField0_ & 0x00000004) == 0x00000004)) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeBytesSize(4, getSCreditMsgDataUrlBytes());
       }
       size += getUnknownFields().getSerializedSize();
       memoizedSerializedSize = size;
@@ -87978,6 +88072,8 @@ public final class TexasPokerHttpClub {
           stClubBaseInfoBuilder_.clear();
         }
         bitField0_ = (bitField0_ & ~0x00000004);
+        sCreditMsgDataUrl_ = "";
+        bitField0_ = (bitField0_ & ~0x00000008);
         return this;
       }
 
@@ -88027,6 +88123,10 @@ public final class TexasPokerHttpClub {
         } else {
           result.stClubBaseInfo_ = stClubBaseInfoBuilder_.build();
         }
+        if (((from_bitField0_ & 0x00000008) == 0x00000008)) {
+          to_bitField0_ |= 0x00000004;
+        }
+        result.sCreditMsgDataUrl_ = sCreditMsgDataUrl_;
         result.bitField0_ = to_bitField0_;
         onBuilt();
         return result;
@@ -88074,6 +88174,11 @@ public final class TexasPokerHttpClub {
         }
         if (other.hasStClubBaseInfo()) {
           mergeStClubBaseInfo(other.getStClubBaseInfo());
+        }
+        if (other.hasSCreditMsgDataUrl()) {
+          bitField0_ |= 0x00000008;
+          sCreditMsgDataUrl_ = other.sCreditMsgDataUrl_;
+          onChanged();
         }
         this.mergeUnknownFields(other.getUnknownFields());
         return this;
@@ -88609,6 +88714,106 @@ public final class TexasPokerHttpClub {
           stClubBaseInfo_ = null;
         }
         return stClubBaseInfoBuilder_;
+      }
+
+      private java.lang.Object sCreditMsgDataUrl_ = "";
+      /**
+       * <code>optional string sCreditMsgDataUrl = 4;</code>
+       *
+       * <pre>
+       *url
+       * </pre>
+       */
+      public boolean hasSCreditMsgDataUrl() {
+        return ((bitField0_ & 0x00000008) == 0x00000008);
+      }
+      /**
+       * <code>optional string sCreditMsgDataUrl = 4;</code>
+       *
+       * <pre>
+       *url
+       * </pre>
+       */
+      public java.lang.String getSCreditMsgDataUrl() {
+        java.lang.Object ref = sCreditMsgDataUrl_;
+        if (!(ref instanceof java.lang.String)) {
+          com.google.protobuf.ByteString bs =
+              (com.google.protobuf.ByteString) ref;
+          java.lang.String s = bs.toStringUtf8();
+          if (bs.isValidUtf8()) {
+            sCreditMsgDataUrl_ = s;
+          }
+          return s;
+        } else {
+          return (java.lang.String) ref;
+        }
+      }
+      /**
+       * <code>optional string sCreditMsgDataUrl = 4;</code>
+       *
+       * <pre>
+       *url
+       * </pre>
+       */
+      public com.google.protobuf.ByteString
+          getSCreditMsgDataUrlBytes() {
+        java.lang.Object ref = sCreditMsgDataUrl_;
+        if (ref instanceof String) {
+          com.google.protobuf.ByteString b = 
+              com.google.protobuf.ByteString.copyFromUtf8(
+                  (java.lang.String) ref);
+          sCreditMsgDataUrl_ = b;
+          return b;
+        } else {
+          return (com.google.protobuf.ByteString) ref;
+        }
+      }
+      /**
+       * <code>optional string sCreditMsgDataUrl = 4;</code>
+       *
+       * <pre>
+       *url
+       * </pre>
+       */
+      public Builder setSCreditMsgDataUrl(
+          java.lang.String value) {
+        if (value == null) {
+    throw new NullPointerException();
+  }
+  bitField0_ |= 0x00000008;
+        sCreditMsgDataUrl_ = value;
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>optional string sCreditMsgDataUrl = 4;</code>
+       *
+       * <pre>
+       *url
+       * </pre>
+       */
+      public Builder clearSCreditMsgDataUrl() {
+        bitField0_ = (bitField0_ & ~0x00000008);
+        sCreditMsgDataUrl_ = getDefaultInstance().getSCreditMsgDataUrl();
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>optional string sCreditMsgDataUrl = 4;</code>
+       *
+       * <pre>
+       *url
+       * </pre>
+       */
+      public Builder setSCreditMsgDataUrlBytes(
+          com.google.protobuf.ByteString value) {
+        if (value == null) {
+    throw new NullPointerException();
+  }
+  bitField0_ |= 0x00000008;
+        sCreditMsgDataUrl_ = value;
+        onChanged();
+        return this;
       }
 
       // @@protoc_insertion_point(builder_scope:texaspoker.SCGetClubCreditCoinDetailRsp)
@@ -90931,56 +91136,57 @@ public final class TexasPokerHttpClub {
       "fo\0220\n\016stClubBaseInfo\030\004 \001(\0132\030.texaspoker." +
       "ClubBaseInfo\022\031\n\021sCreditMsgDataUrl\030\005 \001(\t\"",
       ":\n\031CSGetClubCreditCoinDetail\022\014\n\004uuid\030\001 \002" +
-      "(\003\022\017\n\007lClubID\030\002 \002(\003\"\263\001\n\034SCGetClubCreditC" +
+      "(\003\022\017\n\007lClubID\030\002 \002(\003\"\316\001\n\034SCGetClubCreditC" +
       "oinDetailRsp\022-\n\010eErrCode\030\001 \002(\0162\033.texaspo" +
       "ker.ERROR_CODE_TYPE\0222\n\017vCreditMsgDatas\030\002" +
       " \003(\0132\031.texaspoker.CreditMsgData\0220\n\016stClu" +
       "bBaseInfo\030\003 \001(\0132\030.texaspoker.ClubBaseInf" +
-      "o\"^\n\026CSUpdateClubUserStatus\022\014\n\004uuid\030\001 \002(" +
-      "\003\022\017\n\007lClubID\030\002 \002(\003\022\025\n\rlClubUserUuid\030\003 \002(" +
-      "\003\022\016\n\006bFroze\030\006 \001(\005\"\206\001\n\031SCUpdateClubUserSt" +
-      "atusRsp\022-\n\010eErrCode\030\001 \002(\0162\033.texaspoker.E",
-      "RROR_CODE_TYPE\022:\n\023stClubUserCrditInfo\030\002 " +
-      "\001(\0132\035.texaspoker.ClubUserCrditInfo*P\n\010CL" +
-      "UB_ACT\022\026\n\022CLUB_ACCEPT_INVITE\020\001\022\024\n\020CLUB_D" +
-      "ENY_INVITE\020\002\022\026\n\022CLUB_REMOVE_INVITE\020\003*y\n\017" +
-      "CLUB_USER_LEVEL\022\025\n\021CLUB_USER_CREATOR\020\001\022\032" +
-      "\n\026CLUB_USER_GAME_MANAGER\020\002\022\035\n\031CLUB_USER_" +
-      "AFFAIRS_MANAGER\020\003\022\024\n\020CLUB_USER_IUNIOR\020\004*" +
-      "=\n\020CLUB_SEARCH_TYPE\022\022\n\016CLUB_ID_SEARCH\020\001\022" +
-      "\025\n\021CLUB_OTHER_SEARCH\020\002*K\n\021FUND_BILL_TO_T" +
-      "YPE\022\032\n\026FUND_BILL_TO_TYPE_USER\020\001\022\032\n\026FUND_",
-      "BILL_TO_TYPE_CLUB\020\002*N\n\016FUND_BILL_TYPE\022\020\n" +
-      "\014FUND_BILL_IN\020\001\022\021\n\rFUND_BILL_OUT\020\002\022\027\n\023FU" +
-      "ND_BILL_MEMBER_IN\020\003*V\n\026CLUB_SELLING_ITEM" +
-      "_TYPE\022\032\n\026CLUB_SELLING_ITEM_COIN\020\001\022 \n\034CLU" +
-      "B_SELLING_ITEM_POPULARITY\020\002*o\n\023APPLY_CRE" +
-      "DIT_STATUS\022\036\n\032APPLY_CREDIT_STATUS_BUYING" +
-      "\020\001\022\032\n\026APPLY_CREDIT_STATUS_OK\020\002\022\034\n\030APPLY_" +
-      "CREDIT_STATUS_DENY\020\003*\345\006\n\017CREDIT_MSG_TYPE" +
-      "\022\031\n\025CREDIT_MSG_TYPE_COUNT\020\001\022\030\n\024CREDIT_MS" +
-      "G_TYPE_DRAW\020\002\022#\n\037CREDIT_MSG_TYPE_LEAGUE_",
-      "DISPATCH\020\003\022\031\n\025CREDIT_MSG_TYPE_PROXY\020\004\022\035\n" +
-      "\031CREDIT_MSG_TYPE_INSURANCE\020\005\022&\n\"CREDIT_M" +
-      "SG_TYPE_LEAGUE_UPDATE_CLUB\020\006\022$\n CREDIT_M" +
-      "SG_TYPE_LEAGUE_KICK_CLUB\020\007\022$\n CREDIT_MSG" +
-      "_TYPE_CLUB_UPDATE_USER\020\010\022\"\n\036CREDIT_MSG_T" +
-      "YPE_CLUB_KICK_USER\020\t\022%\n!CREDIT_MSG_TYPE_" +
-      "LEAGUE_ADD_CREDIT\020\n\022 \n\034CREDIT_MSG_TYPE_C" +
-      "RB_DISPATCH\020\013\022\"\n\036CREDIT_MSG_TYPE_USER_QU" +
-      "IT_CLUB\020\014\022$\n CREDIT_MSG_TYPE_CLUB_QUIT_L" +
-      "EAGUE\020\r\022*\n&CREDIT_MSG_TYPE_LEAGUE_RECHAR",
-      "G_POTPOOL\020\016\022)\n%CREDIT_MSG_TYPE_SYSTEM_MA" +
-      "NAGER_MODIFY\020\017\022(\n$CREDIT_MSG_TYPE_SYSTEM" +
-      "_PROFIT_MODIFY\020\020\022*\n&CREDIT_MSG_TYPE_SYST" +
-      "EM_CowBoy_DISPATCH\020\021\022#\n\037CREDIT_MSG_TYPE_" +
-      "PROXY_INSURANCE\020\022\022\034\n\030CREDIT_MSG_TYPE_CAR" +
-      "RY_IN\020\023\022\035\n\031CREDIT_MSG_TYPE_CARRY_OUT\020\024\022\"" +
-      "\n\036CREDIT_MSG_TYPE_SYSTEM_RESTORE\020\025\022\034\n\030CR" +
-      "EDIT_MSG_TYPE_USER_BET\020\026\022\034\n\030CREDIT_MSG_T" +
-      "YPE_USER_WIN\020\027\022$\n CREDIT_MSG_TYPE_USER_B" +
-      "ACK_CREDIT\020\030B+\n\025com.texaspoker.momentB\022T",
-      "exasPokerHttpClub"
+      "o\022\031\n\021sCreditMsgDataUrl\030\004 \001(\t\"^\n\026CSUpdate" +
+      "ClubUserStatus\022\014\n\004uuid\030\001 \002(\003\022\017\n\007lClubID\030" +
+      "\002 \002(\003\022\025\n\rlClubUserUuid\030\003 \002(\003\022\016\n\006bFroze\030\006" +
+      " \001(\005\"\206\001\n\031SCUpdateClubUserStatusRsp\022-\n\010eE",
+      "rrCode\030\001 \002(\0162\033.texaspoker.ERROR_CODE_TYP" +
+      "E\022:\n\023stClubUserCrditInfo\030\002 \001(\0132\035.texaspo" +
+      "ker.ClubUserCrditInfo*P\n\010CLUB_ACT\022\026\n\022CLU" +
+      "B_ACCEPT_INVITE\020\001\022\024\n\020CLUB_DENY_INVITE\020\002\022" +
+      "\026\n\022CLUB_REMOVE_INVITE\020\003*y\n\017CLUB_USER_LEV" +
+      "EL\022\025\n\021CLUB_USER_CREATOR\020\001\022\032\n\026CLUB_USER_G" +
+      "AME_MANAGER\020\002\022\035\n\031CLUB_USER_AFFAIRS_MANAG" +
+      "ER\020\003\022\024\n\020CLUB_USER_IUNIOR\020\004*=\n\020CLUB_SEARC" +
+      "H_TYPE\022\022\n\016CLUB_ID_SEARCH\020\001\022\025\n\021CLUB_OTHER" +
+      "_SEARCH\020\002*K\n\021FUND_BILL_TO_TYPE\022\032\n\026FUND_B",
+      "ILL_TO_TYPE_USER\020\001\022\032\n\026FUND_BILL_TO_TYPE_" +
+      "CLUB\020\002*N\n\016FUND_BILL_TYPE\022\020\n\014FUND_BILL_IN" +
+      "\020\001\022\021\n\rFUND_BILL_OUT\020\002\022\027\n\023FUND_BILL_MEMBE" +
+      "R_IN\020\003*V\n\026CLUB_SELLING_ITEM_TYPE\022\032\n\026CLUB" +
+      "_SELLING_ITEM_COIN\020\001\022 \n\034CLUB_SELLING_ITE" +
+      "M_POPULARITY\020\002*o\n\023APPLY_CREDIT_STATUS\022\036\n" +
+      "\032APPLY_CREDIT_STATUS_BUYING\020\001\022\032\n\026APPLY_C" +
+      "REDIT_STATUS_OK\020\002\022\034\n\030APPLY_CREDIT_STATUS" +
+      "_DENY\020\003*\345\006\n\017CREDIT_MSG_TYPE\022\031\n\025CREDIT_MS" +
+      "G_TYPE_COUNT\020\001\022\030\n\024CREDIT_MSG_TYPE_DRAW\020\002",
+      "\022#\n\037CREDIT_MSG_TYPE_LEAGUE_DISPATCH\020\003\022\031\n" +
+      "\025CREDIT_MSG_TYPE_PROXY\020\004\022\035\n\031CREDIT_MSG_T" +
+      "YPE_INSURANCE\020\005\022&\n\"CREDIT_MSG_TYPE_LEAGU" +
+      "E_UPDATE_CLUB\020\006\022$\n CREDIT_MSG_TYPE_LEAGU" +
+      "E_KICK_CLUB\020\007\022$\n CREDIT_MSG_TYPE_CLUB_UP" +
+      "DATE_USER\020\010\022\"\n\036CREDIT_MSG_TYPE_CLUB_KICK" +
+      "_USER\020\t\022%\n!CREDIT_MSG_TYPE_LEAGUE_ADD_CR" +
+      "EDIT\020\n\022 \n\034CREDIT_MSG_TYPE_CRB_DISPATCH\020\013" +
+      "\022\"\n\036CREDIT_MSG_TYPE_USER_QUIT_CLUB\020\014\022$\n " +
+      "CREDIT_MSG_TYPE_CLUB_QUIT_LEAGUE\020\r\022*\n&CR",
+      "EDIT_MSG_TYPE_LEAGUE_RECHARG_POTPOOL\020\016\022)" +
+      "\n%CREDIT_MSG_TYPE_SYSTEM_MANAGER_MODIFY\020" +
+      "\017\022(\n$CREDIT_MSG_TYPE_SYSTEM_PROFIT_MODIF" +
+      "Y\020\020\022*\n&CREDIT_MSG_TYPE_SYSTEM_CowBoy_DIS" +
+      "PATCH\020\021\022#\n\037CREDIT_MSG_TYPE_PROXY_INSURAN" +
+      "CE\020\022\022\034\n\030CREDIT_MSG_TYPE_CARRY_IN\020\023\022\035\n\031CR" +
+      "EDIT_MSG_TYPE_CARRY_OUT\020\024\022\"\n\036CREDIT_MSG_" +
+      "TYPE_SYSTEM_RESTORE\020\025\022\034\n\030CREDIT_MSG_TYPE" +
+      "_USER_BET\020\026\022\034\n\030CREDIT_MSG_TYPE_USER_WIN\020" +
+      "\027\022$\n CREDIT_MSG_TYPE_USER_BACK_CREDIT\020\030B",
+      "+\n\025com.texaspoker.momentB\022TexasPokerHttp" +
+      "Club"
     };
     com.google.protobuf.Descriptors.FileDescriptor.InternalDescriptorAssigner assigner =
         new com.google.protobuf.Descriptors.FileDescriptor.    InternalDescriptorAssigner() {
@@ -91579,7 +91785,7 @@ public final class TexasPokerHttpClub {
     internal_static_texaspoker_SCGetClubCreditCoinDetailRsp_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_texaspoker_SCGetClubCreditCoinDetailRsp_descriptor,
-        new java.lang.String[] { "EErrCode", "VCreditMsgDatas", "StClubBaseInfo", });
+        new java.lang.String[] { "EErrCode", "VCreditMsgDatas", "StClubBaseInfo", "SCreditMsgDataUrl", });
     internal_static_texaspoker_CSUpdateClubUserStatus_descriptor =
       getDescriptor().getMessageTypes().get(97);
     internal_static_texaspoker_CSUpdateClubUserStatus_fieldAccessorTable = new

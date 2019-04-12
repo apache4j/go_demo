@@ -8240,17 +8240,21 @@ BOOL CREDIT_MSG_TYPEIsValidValue(CREDIT_MSG_TYPE value);
 
 @interface SCGetClubCreditCoinDetailRsp : PBGeneratedMessage {
 @private
+  BOOL hasSCreditMsgDataUrl_:1;
   BOOL hasStClubBaseInfo_:1;
   BOOL hasEErrCode_:1;
+  NSString* sCreditMsgDataUrl;
   ClubBaseInfo* stClubBaseInfo;
   ERROR_CODE_TYPE eErrCode;
   NSMutableArray * vCreditMsgDatasArray;
 }
 - (BOOL) hasEErrCode;
 - (BOOL) hasStClubBaseInfo;
+- (BOOL) hasSCreditMsgDataUrl;
 @property (readonly) ERROR_CODE_TYPE eErrCode;
 @property (readonly, strong) NSArray * vCreditMsgDatas;
 @property (readonly, strong) ClubBaseInfo* stClubBaseInfo;
+@property (readonly, strong) NSString* sCreditMsgDataUrl;
 - (CreditMsgData*)vCreditMsgDatasAtIndex:(NSUInteger)index;
 
 + (SCGetClubCreditCoinDetailRsp*) defaultInstance;
@@ -8305,6 +8309,11 @@ BOOL CREDIT_MSG_TYPEIsValidValue(CREDIT_MSG_TYPE value);
 - (SCGetClubCreditCoinDetailRspBuilder*) setStClubBaseInfoBuilder:(ClubBaseInfoBuilder*) builderForValue;
 - (SCGetClubCreditCoinDetailRspBuilder*) mergeStClubBaseInfo:(ClubBaseInfo*) value;
 - (SCGetClubCreditCoinDetailRspBuilder*) clearStClubBaseInfo;
+
+- (BOOL) hasSCreditMsgDataUrl;
+- (NSString*) sCreditMsgDataUrl;
+- (SCGetClubCreditCoinDetailRspBuilder*) setSCreditMsgDataUrl:(NSString*) value;
+- (SCGetClubCreditCoinDetailRspBuilder*) clearSCreditMsgDataUrl;
 @end
 
 @interface CSUpdateClubUserStatus : PBGeneratedMessage {
