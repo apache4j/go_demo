@@ -28,9 +28,9 @@ enum FLOP_LOTTO_GAME_STATE {
 }
 
 // 投入游戏币类型
-enum FLOP_LOTTO_BET_ACCOUNT_TYPE {
-    FLOP_LOTTO_BET_ACCOUNT_TYPE_COIN = 1;
-    FLOP_LOTTO_BET_ACCOUNT_TYPE_LEAGUE_CREDIT = 2;
+enum FLOP_LOTTO_BET_CURRENCY {
+    FLOP_LOTTO_BET_CURRENCY_COIN = 1;
+    FLOP_LOTTO_BET_CURRENCY_LEAGUE_CREDIT = 2;
 }
 
 // 牌桌对应的野保险游戏信息
@@ -93,16 +93,16 @@ message FlopLottoPatternResultInfo {
 // 下注动作
 message CSBetFlopLotto {
     required int64 lUuid = 1;
-    required int64 lRoomId = 2;
-    required int64 lHandId = 3;
-    required int64 lBetUnit = 4; // 玩家下注单位
-    required FLOP_LOTTO_BET_ACCOUNT_TYPE eFlopLottoBetAccountType = 5;
-    required FLOP_PATTERN_TYPE eFlopPatternType = 6;
+    required int64 lRoundId = 2;
+    required int64 lRoomId = 3;
+    required int64 lBetUnit = 4; // 下注单位，如 5，25，100
+    required FLOP_LOTTO_BET_CURRENCY eFlopLottoBetCurrency = 5;
+    required FLOP_PATTERN_TYPE eBetFlopPatternType = 6;
 }
 
 message SCBetFlopLottoRsp {
-    required int64 lRoomId = 1;
-    required int64 lHandId = 2;
+    required int64 lCoin = 1;
+    required int64 lRoomId = 2;
     required ERROR_CODE_TYPE eErrorCodeType = 3;
 }
 

@@ -21,8 +21,6 @@
 @class CSGetFlopLottoGameLiveInfoBuilder;
 @class CSGetFlopLottoHistoryGames;
 @class CSGetFlopLottoHistoryGamesBuilder;
-@class CSGetFlopLottoRecentHighStakeWins;
-@class CSGetFlopLottoRecentHighStakeWinsBuilder;
 @class CSPushFlopLottoHighStakeWinsRsp;
 @class CSPushFlopLottoHighStakeWinsRspBuilder;
 @class CSPushFlopLottoLiteLiveInfoRsp;
@@ -63,6 +61,8 @@
 @class FlopLottoGameLiveInfoBuilder;
 @class FlopLottoHistoryInfo;
 @class FlopLottoHistoryInfoBuilder;
+@class FlopLottoPatternResultInfo;
+@class FlopLottoPatternResultInfoBuilder;
 @class FlopLottoRecentHighStakeWin;
 @class FlopLottoRecentHighStakeWinBuilder;
 @class FlopLottoResultInfo;
@@ -111,8 +111,6 @@
 @class SCGetFlopLottoGameLiveInfoRspBuilder;
 @class SCGetFlopLottoHistoryGamesRsp;
 @class SCGetFlopLottoHistoryGamesRspBuilder;
-@class SCGetFlopLottoRecentHighStakeWinsRsp;
-@class SCGetFlopLottoRecentHighStakeWinsRspBuilder;
 @class SCPushFlopLottoHighStakeWins;
 @class SCPushFlopLottoHighStakeWinsBuilder;
 @class SCPushFlopLottoLiteLiveInfo;
@@ -170,11 +168,11 @@ typedef enum {
 BOOL FLOP_LOTTO_GAME_STATEIsValidValue(FLOP_LOTTO_GAME_STATE value);
 
 typedef enum {
-  FLOP_LOTTO_BET_ACCOUNT_TYPEFlopLottoBetAccountTypeCoin = 1,
-  FLOP_LOTTO_BET_ACCOUNT_TYPEFlopLottoBetAccountTypeLeagueCredit = 2,
-} FLOP_LOTTO_BET_ACCOUNT_TYPE;
+  FLOP_LOTTO_BET_CURRENCYFlopLottoBetCurrencyCoin = 1,
+  FLOP_LOTTO_BET_CURRENCYFlopLottoBetCurrencyLeagueCredit = 2,
+} FLOP_LOTTO_BET_CURRENCY;
 
-BOOL FLOP_LOTTO_BET_ACCOUNT_TYPEIsValidValue(FLOP_LOTTO_BET_ACCOUNT_TYPE value);
+BOOL FLOP_LOTTO_BET_CURRENCYIsValidValue(FLOP_LOTTO_BET_CURRENCY value);
 
 
 @interface TexasPokerFlopLottoRoot : NSObject {
@@ -259,15 +257,18 @@ BOOL FLOP_LOTTO_BET_ACCOUNT_TYPEIsValidValue(FLOP_LOTTO_BET_ACCOUNT_TYPE value);
   SInt32 bEnableLeagueCredit;
   FLOP_LOTTO_GAME_STATE eFlopLottoGameState;
   NSMutableArray * vFlopLottoBetInfosArray;
+  PBAppendableArray * vLimitedFlopPatternTypesArray;
 }
 - (BOOL) hasLRoomId;
-- (BOOL) hasEFlopLottoGameState;
 - (BOOL) hasBEnableLeagueCredit;
+- (BOOL) hasEFlopLottoGameState;
 @property (readonly) SInt64 lRoomId;
-@property (readonly) FLOP_LOTTO_GAME_STATE eFlopLottoGameState;
 @property (readonly) SInt32 bEnableLeagueCredit;
 @property (readonly, strong) NSArray * vFlopLottoBetInfos;
+@property (readonly) FLOP_LOTTO_GAME_STATE eFlopLottoGameState;
+@property (readonly, strong) PBArray * vLimitedFlopPatternTypes;
 - (FlopLottoBetInfo*)vFlopLottoBetInfosAtIndex:(NSUInteger)index;
+- (FLOP_PATTERN_TYPE)vLimitedFlopPatternTypesAtIndex:(NSUInteger)index;
 
 + (FlopLottoGameLiveInfo*) defaultInstance;
 - (FlopLottoGameLiveInfo*) defaultInstance;
@@ -309,11 +310,6 @@ BOOL FLOP_LOTTO_BET_ACCOUNT_TYPEIsValidValue(FLOP_LOTTO_BET_ACCOUNT_TYPE value);
 - (FlopLottoGameLiveInfoBuilder*) setLRoomId:(SInt64) value;
 - (FlopLottoGameLiveInfoBuilder*) clearLRoomId;
 
-- (BOOL) hasEFlopLottoGameState;
-- (FLOP_LOTTO_GAME_STATE) eFlopLottoGameState;
-- (FlopLottoGameLiveInfoBuilder*) setEFlopLottoGameState:(FLOP_LOTTO_GAME_STATE) value;
-- (FlopLottoGameLiveInfoBuilder*) clearEFlopLottoGameState;
-
 - (BOOL) hasBEnableLeagueCredit;
 - (SInt32) bEnableLeagueCredit;
 - (FlopLottoGameLiveInfoBuilder*) setBEnableLeagueCredit:(SInt32) value;
@@ -324,6 +320,18 @@ BOOL FLOP_LOTTO_BET_ACCOUNT_TYPEIsValidValue(FLOP_LOTTO_BET_ACCOUNT_TYPE value);
 - (FlopLottoGameLiveInfoBuilder *)addVFlopLottoBetInfos:(FlopLottoBetInfo*)value;
 - (FlopLottoGameLiveInfoBuilder *)setVFlopLottoBetInfosArray:(NSArray *)array;
 - (FlopLottoGameLiveInfoBuilder *)clearVFlopLottoBetInfos;
+
+- (BOOL) hasEFlopLottoGameState;
+- (FLOP_LOTTO_GAME_STATE) eFlopLottoGameState;
+- (FlopLottoGameLiveInfoBuilder*) setEFlopLottoGameState:(FLOP_LOTTO_GAME_STATE) value;
+- (FlopLottoGameLiveInfoBuilder*) clearEFlopLottoGameState;
+
+- (PBAppendableArray *)vLimitedFlopPatternTypes;
+- (FLOP_PATTERN_TYPE)vLimitedFlopPatternTypesAtIndex:(NSUInteger)index;
+- (FlopLottoGameLiveInfoBuilder *)addVLimitedFlopPatternTypes:(FLOP_PATTERN_TYPE)value;
+- (FlopLottoGameLiveInfoBuilder *)setVLimitedFlopPatternTypesArray:(NSArray *)array;
+- (FlopLottoGameLiveInfoBuilder *)setVLimitedFlopPatternTypesValues:(const FLOP_PATTERN_TYPE *)values count:(NSUInteger)count;
+- (FlopLottoGameLiveInfoBuilder *)clearVLimitedFlopPatternTypes;
 @end
 
 @interface FlopLottoHistoryInfo : PBGeneratedMessage {
@@ -336,6 +344,7 @@ BOOL FLOP_LOTTO_BET_ACCOUNT_TYPEIsValidValue(FLOP_LOTTO_BET_ACCOUNT_TYPE value);
   SInt64 lHandId;
   SInt64 lTimestamp;
   FLOP_PATTERN_TYPE eFlopPatternType;
+  PBAppendableArray * vFlopCardsArray;
 }
 - (BOOL) hasLRoomId;
 - (BOOL) hasLHandId;
@@ -345,6 +354,8 @@ BOOL FLOP_LOTTO_BET_ACCOUNT_TYPEIsValidValue(FLOP_LOTTO_BET_ACCOUNT_TYPE value);
 @property (readonly) SInt64 lHandId;
 @property (readonly) SInt64 lTimestamp;
 @property (readonly) FLOP_PATTERN_TYPE eFlopPatternType;
+@property (readonly, strong) PBArray * vFlopCards;
+- (SInt32)vFlopCardsAtIndex:(NSUInteger)index;
 
 + (FlopLottoHistoryInfo*) defaultInstance;
 - (FlopLottoHistoryInfo*) defaultInstance;
@@ -400,29 +411,32 @@ BOOL FLOP_LOTTO_BET_ACCOUNT_TYPEIsValidValue(FLOP_LOTTO_BET_ACCOUNT_TYPE value);
 - (FLOP_PATTERN_TYPE) eFlopPatternType;
 - (FlopLottoHistoryInfoBuilder*) setEFlopPatternType:(FLOP_PATTERN_TYPE) value;
 - (FlopLottoHistoryInfoBuilder*) clearEFlopPatternType;
+
+- (PBAppendableArray *)vFlopCards;
+- (SInt32)vFlopCardsAtIndex:(NSUInteger)index;
+- (FlopLottoHistoryInfoBuilder *)addVFlopCards:(SInt32)value;
+- (FlopLottoHistoryInfoBuilder *)setVFlopCardsArray:(NSArray *)array;
+- (FlopLottoHistoryInfoBuilder *)setVFlopCardsValues:(const SInt32 *)values count:(NSUInteger)count;
+- (FlopLottoHistoryInfoBuilder *)clearVFlopCards;
 @end
 
 @interface FlopLottoRecentHighStakeWin : PBGeneratedMessage {
 @private
   BOOL hasLHandId_:1;
-  BOOL hasLTimestamp_:1;
   BOOL hasLWin_:1;
   BOOL hasSNickname_:1;
   BOOL hasEFlopPatternType_:1;
   SInt64 lHandId;
-  SInt64 lTimestamp;
   SInt64 lWin;
   NSString* sNickname;
   FLOP_PATTERN_TYPE eFlopPatternType;
 }
 - (BOOL) hasSNickname;
 - (BOOL) hasLHandId;
-- (BOOL) hasLTimestamp;
 - (BOOL) hasLWin;
 - (BOOL) hasEFlopPatternType;
 @property (readonly, strong) NSString* sNickname;
 @property (readonly) SInt64 lHandId;
-@property (readonly) SInt64 lTimestamp;
 @property (readonly) SInt64 lWin;
 @property (readonly) FLOP_PATTERN_TYPE eFlopPatternType;
 
@@ -470,11 +484,6 @@ BOOL FLOP_LOTTO_BET_ACCOUNT_TYPEIsValidValue(FLOP_LOTTO_BET_ACCOUNT_TYPE value);
 - (SInt64) lHandId;
 - (FlopLottoRecentHighStakeWinBuilder*) setLHandId:(SInt64) value;
 - (FlopLottoRecentHighStakeWinBuilder*) clearLHandId;
-
-- (BOOL) hasLTimestamp;
-- (SInt64) lTimestamp;
-- (FlopLottoRecentHighStakeWinBuilder*) setLTimestamp:(SInt64) value;
-- (FlopLottoRecentHighStakeWinBuilder*) clearLTimestamp;
 
 - (BOOL) hasLWin;
 - (SInt64) lWin;
@@ -566,25 +575,13 @@ BOOL FLOP_LOTTO_BET_ACCOUNT_TYPEIsValidValue(FLOP_LOTTO_BET_ACCOUNT_TYPE value);
 @interface FlopLottoResultInfo : PBGeneratedMessage {
 @private
   BOOL hasLUuid_:1;
-  BOOL hasLRoomId_:1;
-  BOOL hasLHandId_:1;
-  BOOL hasLWin_:1;
   SInt64 lUuid;
-  SInt64 lRoomId;
-  SInt64 lHandId;
-  SInt64 lWin;
-  PBAppendableArray * vFlopPatternTypeHitsArray;
+  NSMutableArray * vFlopLottoPatternResultInfoArray;
 }
 - (BOOL) hasLUuid;
-- (BOOL) hasLRoomId;
-- (BOOL) hasLHandId;
-- (BOOL) hasLWin;
 @property (readonly) SInt64 lUuid;
-@property (readonly) SInt64 lRoomId;
-@property (readonly) SInt64 lHandId;
-@property (readonly) SInt64 lWin;
-@property (readonly, strong) PBArray * vFlopPatternTypeHits;
-- (FLOP_PATTERN_TYPE)vFlopPatternTypeHitsAtIndex:(NSUInteger)index;
+@property (readonly, strong) NSArray * vFlopLottoPatternResultInfo;
+- (FlopLottoPatternResultInfo*)vFlopLottoPatternResultInfoAtIndex:(NSUInteger)index;
 
 + (FlopLottoResultInfo*) defaultInstance;
 - (FlopLottoResultInfo*) defaultInstance;
@@ -626,60 +623,98 @@ BOOL FLOP_LOTTO_BET_ACCOUNT_TYPEIsValidValue(FLOP_LOTTO_BET_ACCOUNT_TYPE value);
 - (FlopLottoResultInfoBuilder*) setLUuid:(SInt64) value;
 - (FlopLottoResultInfoBuilder*) clearLUuid;
 
-- (BOOL) hasLRoomId;
-- (SInt64) lRoomId;
-- (FlopLottoResultInfoBuilder*) setLRoomId:(SInt64) value;
-- (FlopLottoResultInfoBuilder*) clearLRoomId;
+- (NSMutableArray *)vFlopLottoPatternResultInfo;
+- (FlopLottoPatternResultInfo*)vFlopLottoPatternResultInfoAtIndex:(NSUInteger)index;
+- (FlopLottoResultInfoBuilder *)addVFlopLottoPatternResultInfo:(FlopLottoPatternResultInfo*)value;
+- (FlopLottoResultInfoBuilder *)setVFlopLottoPatternResultInfoArray:(NSArray *)array;
+- (FlopLottoResultInfoBuilder *)clearVFlopLottoPatternResultInfo;
+@end
 
-- (BOOL) hasLHandId;
-- (SInt64) lHandId;
-- (FlopLottoResultInfoBuilder*) setLHandId:(SInt64) value;
-- (FlopLottoResultInfoBuilder*) clearLHandId;
+@interface FlopLottoPatternResultInfo : PBGeneratedMessage {
+@private
+  BOOL hasLPatternWin_:1;
+  BOOL hasEFlopPatternTypeHit_:1;
+  SInt64 lPatternWin;
+  FLOP_PATTERN_TYPE eFlopPatternTypeHit;
+}
+- (BOOL) hasLPatternWin;
+- (BOOL) hasEFlopPatternTypeHit;
+@property (readonly) SInt64 lPatternWin;
+@property (readonly) FLOP_PATTERN_TYPE eFlopPatternTypeHit;
 
-- (BOOL) hasLWin;
-- (SInt64) lWin;
-- (FlopLottoResultInfoBuilder*) setLWin:(SInt64) value;
-- (FlopLottoResultInfoBuilder*) clearLWin;
++ (FlopLottoPatternResultInfo*) defaultInstance;
+- (FlopLottoPatternResultInfo*) defaultInstance;
 
-- (PBAppendableArray *)vFlopPatternTypeHits;
-- (FLOP_PATTERN_TYPE)vFlopPatternTypeHitsAtIndex:(NSUInteger)index;
-- (FlopLottoResultInfoBuilder *)addVFlopPatternTypeHits:(FLOP_PATTERN_TYPE)value;
-- (FlopLottoResultInfoBuilder *)setVFlopPatternTypeHitsArray:(NSArray *)array;
-- (FlopLottoResultInfoBuilder *)setVFlopPatternTypeHitsValues:(const FLOP_PATTERN_TYPE *)values count:(NSUInteger)count;
-- (FlopLottoResultInfoBuilder *)clearVFlopPatternTypeHits;
+- (BOOL) isInitialized;
+- (void) writeToCodedOutputStream:(PBCodedOutputStream*) output;
+- (FlopLottoPatternResultInfoBuilder*) builder;
++ (FlopLottoPatternResultInfoBuilder*) builder;
++ (FlopLottoPatternResultInfoBuilder*) builderWithPrototype:(FlopLottoPatternResultInfo*) prototype;
+- (FlopLottoPatternResultInfoBuilder*) toBuilder;
+
++ (FlopLottoPatternResultInfo*) parseFromData:(NSData*) data;
++ (FlopLottoPatternResultInfo*) parseFromData:(NSData*) data extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
++ (FlopLottoPatternResultInfo*) parseFromInputStream:(NSInputStream*) input;
++ (FlopLottoPatternResultInfo*) parseFromInputStream:(NSInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
++ (FlopLottoPatternResultInfo*) parseFromCodedInputStream:(PBCodedInputStream*) input;
++ (FlopLottoPatternResultInfo*) parseFromCodedInputStream:(PBCodedInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
+@end
+
+@interface FlopLottoPatternResultInfoBuilder : PBGeneratedMessageBuilder {
+@private
+  FlopLottoPatternResultInfo* result;
+}
+
+- (FlopLottoPatternResultInfo*) defaultInstance;
+
+- (FlopLottoPatternResultInfoBuilder*) clear;
+- (FlopLottoPatternResultInfoBuilder*) clone;
+
+- (FlopLottoPatternResultInfo*) build;
+- (FlopLottoPatternResultInfo*) buildPartial;
+
+- (FlopLottoPatternResultInfoBuilder*) mergeFrom:(FlopLottoPatternResultInfo*) other;
+- (FlopLottoPatternResultInfoBuilder*) mergeFromCodedInputStream:(PBCodedInputStream*) input;
+- (FlopLottoPatternResultInfoBuilder*) mergeFromCodedInputStream:(PBCodedInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
+
+- (BOOL) hasLPatternWin;
+- (SInt64) lPatternWin;
+- (FlopLottoPatternResultInfoBuilder*) setLPatternWin:(SInt64) value;
+- (FlopLottoPatternResultInfoBuilder*) clearLPatternWin;
+
+- (BOOL) hasEFlopPatternTypeHit;
+- (FLOP_PATTERN_TYPE) eFlopPatternTypeHit;
+- (FlopLottoPatternResultInfoBuilder*) setEFlopPatternTypeHit:(FLOP_PATTERN_TYPE) value;
+- (FlopLottoPatternResultInfoBuilder*) clearEFlopPatternTypeHit;
 @end
 
 @interface CSBetFlopLotto : PBGeneratedMessage {
 @private
   BOOL hasLUuid_:1;
+  BOOL hasLRoundId_:1;
   BOOL hasLRoomId_:1;
-  BOOL hasLHandId_:1;
   BOOL hasLBetUnit_:1;
-  BOOL hasLBetCount_:1;
-  BOOL hasEFlopLottoBetAccountType_:1;
-  BOOL hasEFlopPatternType_:1;
+  BOOL hasEFlopLottoBetCurrency_:1;
+  BOOL hasEBetFlopPatternType_:1;
   SInt64 lUuid;
+  SInt64 lRoundId;
   SInt64 lRoomId;
-  SInt64 lHandId;
   SInt64 lBetUnit;
-  SInt64 lBetCount;
-  FLOP_LOTTO_BET_ACCOUNT_TYPE eFlopLottoBetAccountType;
-  FLOP_PATTERN_TYPE eFlopPatternType;
+  FLOP_LOTTO_BET_CURRENCY eFlopLottoBetCurrency;
+  FLOP_PATTERN_TYPE eBetFlopPatternType;
 }
 - (BOOL) hasLUuid;
+- (BOOL) hasLRoundId;
 - (BOOL) hasLRoomId;
-- (BOOL) hasLHandId;
 - (BOOL) hasLBetUnit;
-- (BOOL) hasLBetCount;
-- (BOOL) hasEFlopLottoBetAccountType;
-- (BOOL) hasEFlopPatternType;
+- (BOOL) hasEFlopLottoBetCurrency;
+- (BOOL) hasEBetFlopPatternType;
 @property (readonly) SInt64 lUuid;
+@property (readonly) SInt64 lRoundId;
 @property (readonly) SInt64 lRoomId;
-@property (readonly) SInt64 lHandId;
 @property (readonly) SInt64 lBetUnit;
-@property (readonly) SInt64 lBetCount;
-@property (readonly) FLOP_LOTTO_BET_ACCOUNT_TYPE eFlopLottoBetAccountType;
-@property (readonly) FLOP_PATTERN_TYPE eFlopPatternType;
+@property (readonly) FLOP_LOTTO_BET_CURRENCY eFlopLottoBetCurrency;
+@property (readonly) FLOP_PATTERN_TYPE eBetFlopPatternType;
 
 + (CSBetFlopLotto*) defaultInstance;
 - (CSBetFlopLotto*) defaultInstance;
@@ -721,51 +756,46 @@ BOOL FLOP_LOTTO_BET_ACCOUNT_TYPEIsValidValue(FLOP_LOTTO_BET_ACCOUNT_TYPE value);
 - (CSBetFlopLottoBuilder*) setLUuid:(SInt64) value;
 - (CSBetFlopLottoBuilder*) clearLUuid;
 
+- (BOOL) hasLRoundId;
+- (SInt64) lRoundId;
+- (CSBetFlopLottoBuilder*) setLRoundId:(SInt64) value;
+- (CSBetFlopLottoBuilder*) clearLRoundId;
+
 - (BOOL) hasLRoomId;
 - (SInt64) lRoomId;
 - (CSBetFlopLottoBuilder*) setLRoomId:(SInt64) value;
 - (CSBetFlopLottoBuilder*) clearLRoomId;
-
-- (BOOL) hasLHandId;
-- (SInt64) lHandId;
-- (CSBetFlopLottoBuilder*) setLHandId:(SInt64) value;
-- (CSBetFlopLottoBuilder*) clearLHandId;
 
 - (BOOL) hasLBetUnit;
 - (SInt64) lBetUnit;
 - (CSBetFlopLottoBuilder*) setLBetUnit:(SInt64) value;
 - (CSBetFlopLottoBuilder*) clearLBetUnit;
 
-- (BOOL) hasLBetCount;
-- (SInt64) lBetCount;
-- (CSBetFlopLottoBuilder*) setLBetCount:(SInt64) value;
-- (CSBetFlopLottoBuilder*) clearLBetCount;
+- (BOOL) hasEFlopLottoBetCurrency;
+- (FLOP_LOTTO_BET_CURRENCY) eFlopLottoBetCurrency;
+- (CSBetFlopLottoBuilder*) setEFlopLottoBetCurrency:(FLOP_LOTTO_BET_CURRENCY) value;
+- (CSBetFlopLottoBuilder*) clearEFlopLottoBetCurrency;
 
-- (BOOL) hasEFlopLottoBetAccountType;
-- (FLOP_LOTTO_BET_ACCOUNT_TYPE) eFlopLottoBetAccountType;
-- (CSBetFlopLottoBuilder*) setEFlopLottoBetAccountType:(FLOP_LOTTO_BET_ACCOUNT_TYPE) value;
-- (CSBetFlopLottoBuilder*) clearEFlopLottoBetAccountType;
-
-- (BOOL) hasEFlopPatternType;
-- (FLOP_PATTERN_TYPE) eFlopPatternType;
-- (CSBetFlopLottoBuilder*) setEFlopPatternType:(FLOP_PATTERN_TYPE) value;
-- (CSBetFlopLottoBuilder*) clearEFlopPatternType;
+- (BOOL) hasEBetFlopPatternType;
+- (FLOP_PATTERN_TYPE) eBetFlopPatternType;
+- (CSBetFlopLottoBuilder*) setEBetFlopPatternType:(FLOP_PATTERN_TYPE) value;
+- (CSBetFlopLottoBuilder*) clearEBetFlopPatternType;
 @end
 
 @interface SCBetFlopLottoRsp : PBGeneratedMessage {
 @private
+  BOOL hasLCoin_:1;
   BOOL hasLRoomId_:1;
-  BOOL hasLHandId_:1;
   BOOL hasEErrorCodeType_:1;
+  SInt64 lCoin;
   SInt64 lRoomId;
-  SInt64 lHandId;
   ERROR_CODE_TYPE eErrorCodeType;
 }
+- (BOOL) hasLCoin;
 - (BOOL) hasLRoomId;
-- (BOOL) hasLHandId;
 - (BOOL) hasEErrorCodeType;
+@property (readonly) SInt64 lCoin;
 @property (readonly) SInt64 lRoomId;
-@property (readonly) SInt64 lHandId;
 @property (readonly) ERROR_CODE_TYPE eErrorCodeType;
 
 + (SCBetFlopLottoRsp*) defaultInstance;
@@ -803,15 +833,15 @@ BOOL FLOP_LOTTO_BET_ACCOUNT_TYPEIsValidValue(FLOP_LOTTO_BET_ACCOUNT_TYPE value);
 - (SCBetFlopLottoRspBuilder*) mergeFromCodedInputStream:(PBCodedInputStream*) input;
 - (SCBetFlopLottoRspBuilder*) mergeFromCodedInputStream:(PBCodedInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
 
+- (BOOL) hasLCoin;
+- (SInt64) lCoin;
+- (SCBetFlopLottoRspBuilder*) setLCoin:(SInt64) value;
+- (SCBetFlopLottoRspBuilder*) clearLCoin;
+
 - (BOOL) hasLRoomId;
 - (SInt64) lRoomId;
 - (SCBetFlopLottoRspBuilder*) setLRoomId:(SInt64) value;
 - (SCBetFlopLottoRspBuilder*) clearLRoomId;
-
-- (BOOL) hasLHandId;
-- (SInt64) lHandId;
-- (SCBetFlopLottoRspBuilder*) setLHandId:(SInt64) value;
-- (SCBetFlopLottoRspBuilder*) clearLHandId;
 
 - (BOOL) hasEErrorCodeType;
 - (ERROR_CODE_TYPE) eErrorCodeType;
@@ -1143,20 +1173,21 @@ BOOL FLOP_LOTTO_BET_ACCOUNT_TYPEIsValidValue(FLOP_LOTTO_BET_ACCOUNT_TYPE value);
 @private
   BOOL hasLRoomId_:1;
   BOOL hasStFlopLottoGameLiveInfo_:1;
+  BOOL hasStLastFlopLottoHistoryInfo_:1;
   BOOL hasEErrorCodeType_:1;
   SInt64 lRoomId;
   FlopLottoGameLiveInfo* stFlopLottoGameLiveInfo;
+  FlopLottoHistoryInfo* stLastFlopLottoHistoryInfo;
   ERROR_CODE_TYPE eErrorCodeType;
-  PBAppendableArray * vLimitedFlopPatternTypesArray;
 }
 - (BOOL) hasLRoomId;
 - (BOOL) hasStFlopLottoGameLiveInfo;
+- (BOOL) hasStLastFlopLottoHistoryInfo;
 - (BOOL) hasEErrorCodeType;
 @property (readonly) SInt64 lRoomId;
 @property (readonly, strong) FlopLottoGameLiveInfo* stFlopLottoGameLiveInfo;
-@property (readonly, strong) PBArray * vLimitedFlopPatternTypes;
+@property (readonly, strong) FlopLottoHistoryInfo* stLastFlopLottoHistoryInfo;
 @property (readonly) ERROR_CODE_TYPE eErrorCodeType;
-- (FLOP_PATTERN_TYPE)vLimitedFlopPatternTypesAtIndex:(NSUInteger)index;
 
 + (SCGetFlopLottoGameLiveInfoRsp*) defaultInstance;
 - (SCGetFlopLottoGameLiveInfoRsp*) defaultInstance;
@@ -1205,142 +1236,17 @@ BOOL FLOP_LOTTO_BET_ACCOUNT_TYPEIsValidValue(FLOP_LOTTO_BET_ACCOUNT_TYPE value);
 - (SCGetFlopLottoGameLiveInfoRspBuilder*) mergeStFlopLottoGameLiveInfo:(FlopLottoGameLiveInfo*) value;
 - (SCGetFlopLottoGameLiveInfoRspBuilder*) clearStFlopLottoGameLiveInfo;
 
-- (PBAppendableArray *)vLimitedFlopPatternTypes;
-- (FLOP_PATTERN_TYPE)vLimitedFlopPatternTypesAtIndex:(NSUInteger)index;
-- (SCGetFlopLottoGameLiveInfoRspBuilder *)addVLimitedFlopPatternTypes:(FLOP_PATTERN_TYPE)value;
-- (SCGetFlopLottoGameLiveInfoRspBuilder *)setVLimitedFlopPatternTypesArray:(NSArray *)array;
-- (SCGetFlopLottoGameLiveInfoRspBuilder *)setVLimitedFlopPatternTypesValues:(const FLOP_PATTERN_TYPE *)values count:(NSUInteger)count;
-- (SCGetFlopLottoGameLiveInfoRspBuilder *)clearVLimitedFlopPatternTypes;
+- (BOOL) hasStLastFlopLottoHistoryInfo;
+- (FlopLottoHistoryInfo*) stLastFlopLottoHistoryInfo;
+- (SCGetFlopLottoGameLiveInfoRspBuilder*) setStLastFlopLottoHistoryInfo:(FlopLottoHistoryInfo*) value;
+- (SCGetFlopLottoGameLiveInfoRspBuilder*) setStLastFlopLottoHistoryInfoBuilder:(FlopLottoHistoryInfoBuilder*) builderForValue;
+- (SCGetFlopLottoGameLiveInfoRspBuilder*) mergeStLastFlopLottoHistoryInfo:(FlopLottoHistoryInfo*) value;
+- (SCGetFlopLottoGameLiveInfoRspBuilder*) clearStLastFlopLottoHistoryInfo;
 
 - (BOOL) hasEErrorCodeType;
 - (ERROR_CODE_TYPE) eErrorCodeType;
 - (SCGetFlopLottoGameLiveInfoRspBuilder*) setEErrorCodeType:(ERROR_CODE_TYPE) value;
 - (SCGetFlopLottoGameLiveInfoRspBuilder*) clearEErrorCodeType;
-@end
-
-@interface CSGetFlopLottoRecentHighStakeWins : PBGeneratedMessage {
-@private
-  BOOL hasLUuid_:1;
-  BOOL hasLRoomId_:1;
-  SInt64 lUuid;
-  SInt64 lRoomId;
-}
-- (BOOL) hasLUuid;
-- (BOOL) hasLRoomId;
-@property (readonly) SInt64 lUuid;
-@property (readonly) SInt64 lRoomId;
-
-+ (CSGetFlopLottoRecentHighStakeWins*) defaultInstance;
-- (CSGetFlopLottoRecentHighStakeWins*) defaultInstance;
-
-- (BOOL) isInitialized;
-- (void) writeToCodedOutputStream:(PBCodedOutputStream*) output;
-- (CSGetFlopLottoRecentHighStakeWinsBuilder*) builder;
-+ (CSGetFlopLottoRecentHighStakeWinsBuilder*) builder;
-+ (CSGetFlopLottoRecentHighStakeWinsBuilder*) builderWithPrototype:(CSGetFlopLottoRecentHighStakeWins*) prototype;
-- (CSGetFlopLottoRecentHighStakeWinsBuilder*) toBuilder;
-
-+ (CSGetFlopLottoRecentHighStakeWins*) parseFromData:(NSData*) data;
-+ (CSGetFlopLottoRecentHighStakeWins*) parseFromData:(NSData*) data extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
-+ (CSGetFlopLottoRecentHighStakeWins*) parseFromInputStream:(NSInputStream*) input;
-+ (CSGetFlopLottoRecentHighStakeWins*) parseFromInputStream:(NSInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
-+ (CSGetFlopLottoRecentHighStakeWins*) parseFromCodedInputStream:(PBCodedInputStream*) input;
-+ (CSGetFlopLottoRecentHighStakeWins*) parseFromCodedInputStream:(PBCodedInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
-@end
-
-@interface CSGetFlopLottoRecentHighStakeWinsBuilder : PBGeneratedMessageBuilder {
-@private
-  CSGetFlopLottoRecentHighStakeWins* result;
-}
-
-- (CSGetFlopLottoRecentHighStakeWins*) defaultInstance;
-
-- (CSGetFlopLottoRecentHighStakeWinsBuilder*) clear;
-- (CSGetFlopLottoRecentHighStakeWinsBuilder*) clone;
-
-- (CSGetFlopLottoRecentHighStakeWins*) build;
-- (CSGetFlopLottoRecentHighStakeWins*) buildPartial;
-
-- (CSGetFlopLottoRecentHighStakeWinsBuilder*) mergeFrom:(CSGetFlopLottoRecentHighStakeWins*) other;
-- (CSGetFlopLottoRecentHighStakeWinsBuilder*) mergeFromCodedInputStream:(PBCodedInputStream*) input;
-- (CSGetFlopLottoRecentHighStakeWinsBuilder*) mergeFromCodedInputStream:(PBCodedInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
-
-- (BOOL) hasLUuid;
-- (SInt64) lUuid;
-- (CSGetFlopLottoRecentHighStakeWinsBuilder*) setLUuid:(SInt64) value;
-- (CSGetFlopLottoRecentHighStakeWinsBuilder*) clearLUuid;
-
-- (BOOL) hasLRoomId;
-- (SInt64) lRoomId;
-- (CSGetFlopLottoRecentHighStakeWinsBuilder*) setLRoomId:(SInt64) value;
-- (CSGetFlopLottoRecentHighStakeWinsBuilder*) clearLRoomId;
-@end
-
-@interface SCGetFlopLottoRecentHighStakeWinsRsp : PBGeneratedMessage {
-@private
-  BOOL hasLRoomId_:1;
-  BOOL hasEErrorCodeType_:1;
-  SInt64 lRoomId;
-  ERROR_CODE_TYPE eErrorCodeType;
-  NSMutableArray * vFlopLottoRecentHighStakeWinsArray;
-}
-- (BOOL) hasLRoomId;
-- (BOOL) hasEErrorCodeType;
-@property (readonly) SInt64 lRoomId;
-@property (readonly, strong) NSArray * vFlopLottoRecentHighStakeWins;
-@property (readonly) ERROR_CODE_TYPE eErrorCodeType;
-- (FlopLottoRecentHighStakeWin*)vFlopLottoRecentHighStakeWinsAtIndex:(NSUInteger)index;
-
-+ (SCGetFlopLottoRecentHighStakeWinsRsp*) defaultInstance;
-- (SCGetFlopLottoRecentHighStakeWinsRsp*) defaultInstance;
-
-- (BOOL) isInitialized;
-- (void) writeToCodedOutputStream:(PBCodedOutputStream*) output;
-- (SCGetFlopLottoRecentHighStakeWinsRspBuilder*) builder;
-+ (SCGetFlopLottoRecentHighStakeWinsRspBuilder*) builder;
-+ (SCGetFlopLottoRecentHighStakeWinsRspBuilder*) builderWithPrototype:(SCGetFlopLottoRecentHighStakeWinsRsp*) prototype;
-- (SCGetFlopLottoRecentHighStakeWinsRspBuilder*) toBuilder;
-
-+ (SCGetFlopLottoRecentHighStakeWinsRsp*) parseFromData:(NSData*) data;
-+ (SCGetFlopLottoRecentHighStakeWinsRsp*) parseFromData:(NSData*) data extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
-+ (SCGetFlopLottoRecentHighStakeWinsRsp*) parseFromInputStream:(NSInputStream*) input;
-+ (SCGetFlopLottoRecentHighStakeWinsRsp*) parseFromInputStream:(NSInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
-+ (SCGetFlopLottoRecentHighStakeWinsRsp*) parseFromCodedInputStream:(PBCodedInputStream*) input;
-+ (SCGetFlopLottoRecentHighStakeWinsRsp*) parseFromCodedInputStream:(PBCodedInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
-@end
-
-@interface SCGetFlopLottoRecentHighStakeWinsRspBuilder : PBGeneratedMessageBuilder {
-@private
-  SCGetFlopLottoRecentHighStakeWinsRsp* result;
-}
-
-- (SCGetFlopLottoRecentHighStakeWinsRsp*) defaultInstance;
-
-- (SCGetFlopLottoRecentHighStakeWinsRspBuilder*) clear;
-- (SCGetFlopLottoRecentHighStakeWinsRspBuilder*) clone;
-
-- (SCGetFlopLottoRecentHighStakeWinsRsp*) build;
-- (SCGetFlopLottoRecentHighStakeWinsRsp*) buildPartial;
-
-- (SCGetFlopLottoRecentHighStakeWinsRspBuilder*) mergeFrom:(SCGetFlopLottoRecentHighStakeWinsRsp*) other;
-- (SCGetFlopLottoRecentHighStakeWinsRspBuilder*) mergeFromCodedInputStream:(PBCodedInputStream*) input;
-- (SCGetFlopLottoRecentHighStakeWinsRspBuilder*) mergeFromCodedInputStream:(PBCodedInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
-
-- (BOOL) hasLRoomId;
-- (SInt64) lRoomId;
-- (SCGetFlopLottoRecentHighStakeWinsRspBuilder*) setLRoomId:(SInt64) value;
-- (SCGetFlopLottoRecentHighStakeWinsRspBuilder*) clearLRoomId;
-
-- (NSMutableArray *)vFlopLottoRecentHighStakeWins;
-- (FlopLottoRecentHighStakeWin*)vFlopLottoRecentHighStakeWinsAtIndex:(NSUInteger)index;
-- (SCGetFlopLottoRecentHighStakeWinsRspBuilder *)addVFlopLottoRecentHighStakeWins:(FlopLottoRecentHighStakeWin*)value;
-- (SCGetFlopLottoRecentHighStakeWinsRspBuilder *)setVFlopLottoRecentHighStakeWinsArray:(NSArray *)array;
-- (SCGetFlopLottoRecentHighStakeWinsRspBuilder *)clearVFlopLottoRecentHighStakeWins;
-
-- (BOOL) hasEErrorCodeType;
-- (ERROR_CODE_TYPE) eErrorCodeType;
-- (SCGetFlopLottoRecentHighStakeWinsRspBuilder*) setEErrorCodeType:(ERROR_CODE_TYPE) value;
-- (SCGetFlopLottoRecentHighStakeWinsRspBuilder*) clearEErrorCodeType;
 @end
 
 @interface SCPushFlopLottoHighStakeWins : PBGeneratedMessage {
@@ -1462,14 +1368,17 @@ BOOL FLOP_LOTTO_BET_ACCOUNT_TYPEIsValidValue(FLOP_LOTTO_BET_ACCOUNT_TYPE value);
 @interface SCPushFlopLottoResultInfo : PBGeneratedMessage {
 @private
   BOOL hasLRoomId_:1;
-  BOOL hasStFlopLottoResultInfos_:1;
+  BOOL hasLHandId_:1;
   SInt64 lRoomId;
-  FlopLottoResultInfo* stFlopLottoResultInfos;
+  SInt64 lHandId;
+  NSMutableArray * vFlopLottoResultInfosArray;
 }
 - (BOOL) hasLRoomId;
-- (BOOL) hasStFlopLottoResultInfos;
+- (BOOL) hasLHandId;
 @property (readonly) SInt64 lRoomId;
-@property (readonly, strong) FlopLottoResultInfo* stFlopLottoResultInfos;
+@property (readonly) SInt64 lHandId;
+@property (readonly, strong) NSArray * vFlopLottoResultInfos;
+- (FlopLottoResultInfo*)vFlopLottoResultInfosAtIndex:(NSUInteger)index;
 
 + (SCPushFlopLottoResultInfo*) defaultInstance;
 - (SCPushFlopLottoResultInfo*) defaultInstance;
@@ -1511,12 +1420,16 @@ BOOL FLOP_LOTTO_BET_ACCOUNT_TYPEIsValidValue(FLOP_LOTTO_BET_ACCOUNT_TYPE value);
 - (SCPushFlopLottoResultInfoBuilder*) setLRoomId:(SInt64) value;
 - (SCPushFlopLottoResultInfoBuilder*) clearLRoomId;
 
-- (BOOL) hasStFlopLottoResultInfos;
-- (FlopLottoResultInfo*) stFlopLottoResultInfos;
-- (SCPushFlopLottoResultInfoBuilder*) setStFlopLottoResultInfos:(FlopLottoResultInfo*) value;
-- (SCPushFlopLottoResultInfoBuilder*) setStFlopLottoResultInfosBuilder:(FlopLottoResultInfoBuilder*) builderForValue;
-- (SCPushFlopLottoResultInfoBuilder*) mergeStFlopLottoResultInfos:(FlopLottoResultInfo*) value;
-- (SCPushFlopLottoResultInfoBuilder*) clearStFlopLottoResultInfos;
+- (BOOL) hasLHandId;
+- (SInt64) lHandId;
+- (SCPushFlopLottoResultInfoBuilder*) setLHandId:(SInt64) value;
+- (SCPushFlopLottoResultInfoBuilder*) clearLHandId;
+
+- (NSMutableArray *)vFlopLottoResultInfos;
+- (FlopLottoResultInfo*)vFlopLottoResultInfosAtIndex:(NSUInteger)index;
+- (SCPushFlopLottoResultInfoBuilder *)addVFlopLottoResultInfos:(FlopLottoResultInfo*)value;
+- (SCPushFlopLottoResultInfoBuilder *)setVFlopLottoResultInfosArray:(NSArray *)array;
+- (SCPushFlopLottoResultInfoBuilder *)clearVFlopLottoResultInfos;
 @end
 
 @interface CSPushFlopLottoResultInfoRsp : PBGeneratedMessage {
