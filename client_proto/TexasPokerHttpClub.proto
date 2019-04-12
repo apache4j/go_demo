@@ -796,6 +796,7 @@ message SCGetClubCreditCoinDetailRsp{
     required ERROR_CODE_TYPE eErrCode=1;
     repeated CreditMsgData vCreditMsgDatas=2;                   //联盟币变化记录列表
     optional ClubBaseInfo stClubBaseInfo=3;                     //俱乐部的联盟币信息
+    optional string sCreditMsgDataUrl=4;                        //url
 };
 
 //冻结或者解冻玩家，功能限制超级联盟
