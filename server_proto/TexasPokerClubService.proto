@@ -1043,7 +1043,7 @@ message UpdateUserCreditInGameRequest{
     optional int64 lRoomid = 6;                                        //游戏服调用时 需传入
     optional int64 lHandid = 7;                                        //游戏服调用时 需传入
     optional GAME_ROOM_TYPE eGameRoomType = 8;                         //游戏类型
-    optional int64 iType=9;                                            //操作类型预留字段  1买入 2站起 3坐下 4卸码 
+    optional int64 iType=9;                                            //操作类型预留字段  1买入 2站起 3坐下 4卸码  5结算
 }
 message UpdateUserCreditInGameResponse{
     required ERROR_CODE_TYPE eErrorCode = 1;                            //错误码  是否冻结
@@ -1076,6 +1076,10 @@ message LockUserCreditRequest{
     optional double dCurrentCredit = 5;                                 //当前授信
     optional double dLastDcredit = 6;                                   //上一节点授信值 
     optional double dIntableStacks = 7;                                 //玩家当前在桌下的筹码 >=0
+
+
+    optional int64 lHandid = 8;                                        //游戏服调用时 需传入
+    optional GAME_ROOM_TYPE eGameRoomType = 9;                         //游戏类型
 }
 
 message LockUserCreditResponse{
@@ -1094,6 +1098,10 @@ message UnLockUserCreditRequest{
     optional double dCredit = 6;                                      //离桌前的授信值
     optional int64 lBuyinStacks = 7;                                  //当前买入
     optional int64 lUnloadStacks = 8;                                 //当前卸码值
+
+
+    optional int64 lHandid = 9;                                        //游戏服调用时 需传入
+    optional GAME_ROOM_TYPE eGameRoomType = 10;                         //游戏类型
 }
 
 message UnLockUserCreditResponse{
