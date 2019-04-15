@@ -31048,6 +31048,7 @@ static SCSetCreditCoinToLeagueMemberRsp* defaultSCSetCreditCoinToLeagueMemberRsp
 @property SInt32 iGameRoomType;
 @property (strong) NSString* sUserShowid;
 @property (strong) NSString* sOperateUserShowid;
+@property SInt64 lBeforeNum;
 @end
 
 @implementation CreditMsgData
@@ -31199,6 +31200,13 @@ static SCSetCreditCoinToLeagueMemberRsp* defaultSCSetCreditCoinToLeagueMemberRsp
   hasSOperateUserShowid_ = !!value_;
 }
 @synthesize sOperateUserShowid;
+- (BOOL) hasLBeforeNum {
+  return !!hasLBeforeNum_;
+}
+- (void) setHasLBeforeNum:(BOOL) value_ {
+  hasLBeforeNum_ = !!value_;
+}
+@synthesize lBeforeNum;
 - (id) init {
   if ((self = [super init])) {
     self.iType = 0;
@@ -31222,6 +31230,7 @@ static SCSetCreditCoinToLeagueMemberRsp* defaultSCSetCreditCoinToLeagueMemberRsp
     self.iGameRoomType = 0;
     self.sUserShowid = @"";
     self.sOperateUserShowid = @"";
+    self.lBeforeNum = 0L;
   }
   return self;
 }
@@ -31304,6 +31313,9 @@ static CreditMsgData* defaultCreditMsgDataInstance = nil;
   if (self.hasSOperateUserShowid) {
     [output writeString:21 value:self.sOperateUserShowid];
   }
+  if (self.hasLBeforeNum) {
+    [output writeInt64:22 value:self.lBeforeNum];
+  }
   [self.unknownFields writeToCodedOutputStream:output];
 }
 - (SInt32) serializedSize {
@@ -31375,6 +31387,9 @@ static CreditMsgData* defaultCreditMsgDataInstance = nil;
   }
   if (self.hasSOperateUserShowid) {
     size_ += computeStringSize(21, self.sOperateUserShowid);
+  }
+  if (self.hasLBeforeNum) {
+    size_ += computeInt64Size(22, self.lBeforeNum);
   }
   size_ += self.unknownFields.serializedSize;
   memoizedSerializedSize = size_;
@@ -31474,6 +31489,9 @@ static CreditMsgData* defaultCreditMsgDataInstance = nil;
   if (self.hasSOperateUserShowid) {
     [output appendFormat:@"%@%@: %@\n", indent, @"sOperateUserShowid", self.sOperateUserShowid];
   }
+  if (self.hasLBeforeNum) {
+    [output appendFormat:@"%@%@: %@\n", indent, @"lBeforeNum", [NSNumber numberWithLongLong:self.lBeforeNum]];
+  }
   [self.unknownFields writeDescriptionTo:output withIndent:indent];
 }
 - (BOOL) isEqual:(id)other {
@@ -31527,6 +31545,8 @@ static CreditMsgData* defaultCreditMsgDataInstance = nil;
       (!self.hasSUserShowid || [self.sUserShowid isEqual:otherMessage.sUserShowid]) &&
       self.hasSOperateUserShowid == otherMessage.hasSOperateUserShowid &&
       (!self.hasSOperateUserShowid || [self.sOperateUserShowid isEqual:otherMessage.sOperateUserShowid]) &&
+      self.hasLBeforeNum == otherMessage.hasLBeforeNum &&
+      (!self.hasLBeforeNum || self.lBeforeNum == otherMessage.lBeforeNum) &&
       (self.unknownFields == otherMessage.unknownFields || (self.unknownFields != nil && [self.unknownFields isEqual:otherMessage.unknownFields]));
 }
 - (NSUInteger) hash {
@@ -31593,6 +31613,9 @@ static CreditMsgData* defaultCreditMsgDataInstance = nil;
   }
   if (self.hasSOperateUserShowid) {
     hashCode = hashCode * 31 + [self.sOperateUserShowid hash];
+  }
+  if (self.hasLBeforeNum) {
+    hashCode = hashCode * 31 + [[NSNumber numberWithLongLong:self.lBeforeNum] hash];
   }
   hashCode = hashCode * 31 + [self.unknownFields hash];
   return hashCode;
@@ -31699,6 +31722,9 @@ static CreditMsgData* defaultCreditMsgDataInstance = nil;
   }
   if (other.hasSOperateUserShowid) {
     [self setSOperateUserShowid:other.sOperateUserShowid];
+  }
+  if (other.hasLBeforeNum) {
+    [self setLBeforeNum:other.lBeforeNum];
   }
   [self mergeUnknownFields:other.unknownFields];
   return self;
@@ -31808,6 +31834,10 @@ static CreditMsgData* defaultCreditMsgDataInstance = nil;
       }
       case 170: {
         [self setSOperateUserShowid:[input readString]];
+        break;
+      }
+      case 176: {
+        [self setLBeforeNum:[input readInt64]];
         break;
       }
     }
@@ -32147,6 +32177,22 @@ static CreditMsgData* defaultCreditMsgDataInstance = nil;
 - (CreditMsgDataBuilder*) clearSOperateUserShowid {
   result.hasSOperateUserShowid = NO;
   result.sOperateUserShowid = @"";
+  return self;
+}
+- (BOOL) hasLBeforeNum {
+  return result.hasLBeforeNum;
+}
+- (SInt64) lBeforeNum {
+  return result.lBeforeNum;
+}
+- (CreditMsgDataBuilder*) setLBeforeNum:(SInt64) value {
+  result.hasLBeforeNum = YES;
+  result.lBeforeNum = value;
+  return self;
+}
+- (CreditMsgDataBuilder*) clearLBeforeNum {
+  result.hasLBeforeNum = NO;
+  result.lBeforeNum = 0L;
   return self;
 }
 @end

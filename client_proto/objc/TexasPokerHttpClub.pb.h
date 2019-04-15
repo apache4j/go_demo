@@ -7815,6 +7815,7 @@ BOOL CREDIT_MSG_TYPEIsValidValue(CREDIT_MSG_TYPE value);
   BOOL hasLRoomId_:1;
   BOOL hasLUserId_:1;
   BOOL hasLOperateUserId_:1;
+  BOOL hasLBeforeNum_:1;
   BOOL hasIType_:1;
   BOOL hasIChannel_:1;
   BOOL hasIMsgType_:1;
@@ -7836,6 +7837,7 @@ BOOL CREDIT_MSG_TYPEIsValidValue(CREDIT_MSG_TYPE value);
   SInt64 lRoomId;
   SInt64 lUserId;
   SInt64 lOperateUserId;
+  SInt64 lBeforeNum;
   SInt32 iType;
   SInt32 iChannel;
   SInt32 iMsgType;
@@ -7870,6 +7872,7 @@ BOOL CREDIT_MSG_TYPEIsValidValue(CREDIT_MSG_TYPE value);
 - (BOOL) hasIGameRoomType;
 - (BOOL) hasSUserShowid;
 - (BOOL) hasSOperateUserShowid;
+- (BOOL) hasLBeforeNum;
 @property (readonly) SInt32 iType;
 @property (readonly) CREDIT_MSG_TYPE eMsgType;
 @property (readonly) SInt64 lTime;
@@ -7891,6 +7894,7 @@ BOOL CREDIT_MSG_TYPEIsValidValue(CREDIT_MSG_TYPE value);
 @property (readonly) SInt32 iGameRoomType;
 @property (readonly, strong) NSString* sUserShowid;
 @property (readonly, strong) NSString* sOperateUserShowid;
+@property (readonly) SInt64 lBeforeNum;
 
 + (CreditMsgData*) defaultInstance;
 - (CreditMsgData*) defaultInstance;
@@ -8031,6 +8035,11 @@ BOOL CREDIT_MSG_TYPEIsValidValue(CREDIT_MSG_TYPE value);
 - (NSString*) sOperateUserShowid;
 - (CreditMsgDataBuilder*) setSOperateUserShowid:(NSString*) value;
 - (CreditMsgDataBuilder*) clearSOperateUserShowid;
+
+- (BOOL) hasLBeforeNum;
+- (SInt64) lBeforeNum;
+- (CreditMsgDataBuilder*) setLBeforeNum:(SInt64) value;
+- (CreditMsgDataBuilder*) clearLBeforeNum;
 @end
 
 @interface CSGetUserCreditCoinDetail : PBGeneratedMessage {
