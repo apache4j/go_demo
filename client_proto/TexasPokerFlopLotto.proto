@@ -7,83 +7,81 @@ option java_outer_classname = "TexasPokerFlopLotto";
 
 // 翻牌圈构成牌型
 enum FLOP_PATTERN_TYPE {
-    FLOP_PATTERN_TYPE_HIGH_CARD = 1; // 普通高牌牌型
+    FLOP_PATTERN_TYPE_HIGH_CARD = 1; // 高牌
     FLOP_PATTERN_TYPE_RED_SUIT = 2; // 全红
     FLOP_PATTERN_TYPE_BLACK_SUIT = 3; // 全黑
-    FLOP_PATTERN_TYPE_FLUSH = 4; // 全红或全黑，即同花
+    FLOP_PATTERN_TYPE_FLUSH = 4; // 同花，即全红或全黑
     FLOP_PATTERN_TYPE_STRAIGHT = 5; // 顺子
-    FLOP_PATTERN_TYPE_ABB = 6; // 一对带一散牌，即 ABB
-    FLOP_PATTERN_TYPE_TEN_HIGH = 7; // 三张均在 [T,J,Q,K,A] 中，即过河
-    FLOP_PATTERN_TYPE_THREE_OF_A_KIND = 8; // 三张牌面大小相同，即豹子
-    FLOP_PATTERN_TYPE_QKA = 9; // 同花色的 [Q,K,A]，即天皇家
+    FLOP_PATTERN_TYPE_ABB = 6; // ABB，即一对带一散牌
+    FLOP_PATTERN_TYPE_TEN_HIGH = 7; // 过河，即三张均在 [T,J,Q,K,A] 中
+    FLOP_PATTERN_TYPE_THREE_OF_A_KIND = 8; // 豹子，即三张牌面大小相同
+    FLOP_PATTERN_TYPE_QKA = 9; // 天皇家，即同花色的 [Q,K,A]
 }
 
 // 游戏状态
 enum FLOP_LOTTO_GAME_STATE {
-    FLOP_LOTTO_GAME_STATE_PENDING = 1; // 等待新一轮下注中
-    FLOP_LOTTO_GAME_STATE_START = 2; // 已开启本轮下注
+    FLOP_LOTTO_GAME_STATE_PENDING = 1; // 等待新一轮下注
+    FLOP_LOTTO_GAME_STATE_START = 2; // 开始本轮下注
     FLOP_LOTTO_GAME_STATE_BET = 3; // 接受下注中
-    FLOP_LOTTO_GAME_STATE_RESULT = 4; // 停止本轮下注，系统结算中
-    FLOP_LOTTO_GAME_STATE_OVER = 5; // 本轮游戏结束
+    FLOP_LOTTO_GAME_STATE_RESULT = 4; // 停止本轮下注，系统结算并结束本轮
 }
 
-// 投入游戏币类型
+// 下注类型
 enum FLOP_LOTTO_BET_CURRENCY {
-    FLOP_LOTTO_BET_CURRENCY_COIN = 1;
-    FLOP_LOTTO_BET_CURRENCY_LEAGUE_CREDIT = 2;
+    FLOP_LOTTO_BET_CURRENCY_COIN = 1; // 游戏币
+    FLOP_LOTTO_BET_CURRENCY_LEAGUE_CREDIT = 2; // 联盟币
 }
 
-// 牌桌对应的野保险游戏信息
+// 游戏信息
 message FlopLottoGameInfo {
-    required int64 lRoomId = 1;
-    required FLOP_LOTTO_GAME_STATE eFlopLottoGameState = 2;
-    optional int32 bEnableLeagueCredit = 3; // 是否支持联盟币下注
+    required int64 lRoomId = 1; // 对应房间 ID
+    required int64 lRoundId = 2; // 野保险游戏进行的轮数
+    required FLOP_LOTTO_GAME_STATE eFlopLottoGameState = 3;
+    optional int32 bEnableLeagueCredit = 4; // 是否开启联盟币下注
 }
 
-// 牌桌对应的野保险实时数据
-message FlopLottoGameLiveInfo {
-    required int64 lRoomId = 1;
-    optional int32 bEnableLeagueCredit = 2; // 是否支持联盟币下注
-    repeated FlopLottoBetInfo vFlopLottoBetInfos = 3; // 本轮全部玩家下注信息，鉴于结构体简单，一次性区分按玩家、每种牌型汇总返回全部下注信息
-    required FLOP_LOTTO_GAME_STATE eFlopLottoGameState = 4;
-    repeated FLOP_PATTERN_TYPE vLimitedFlopPatternTypes = 5; // 支持联盟币情况下，本轮已被限红的牌型
+// 游戏实时信息
+message FlopLottoGameInfoLive {
+    required FlopLottoGameInfo stFlopLottoGameInfo = 1;
+    repeated FlopLottoBetAction vFlopLottoBetActions = 2; // 按玩家、牌型索引下发本轮全部下注数据
+    repeated FLOP_PATTERN_TYPE vLimitedFlopPatternTypes = 3; // 本轮已限红牌型，仅针对联盟币
 }
 
-// 牌桌对应的野保险历史数据
-message FlopLottoHistoryInfo {
+// 游戏历史数据
+message FlopLottoRoundHistory {
     required int64 lRoomId = 1;
-    required int64 lHandId = 2;
-    required int64 lTimestamp = 3; // 本轮开牌时间戳
+    required int64 lHandId = 2; // 对应房间手数
+    required int64 lTimestamp = 3; // Flop 时间戳
     required FLOP_PATTERN_TYPE eFlopPatternType = 4;
-    repeated int32 vFlopCards = 5; // 每手游戏的三张翻牌
+    repeated int32 vFlopCards = 5; // Flop 牌面
 }
 
-// 牌桌对应的野保险近期高额赢取记录
-message FlopLottoRecentHighStakeWin {
+// 高额赢取数据
+message FlopLottoHighStakeWin {
     required string sNickname = 1;
     required int64 lHandId = 2;
-    required int64 lWin = 3; // 盈利数量
+    required int64 lWin = 3; // 盈利
     required FLOP_PATTERN_TYPE eFlopPatternType = 4;
 }
 
 // 玩家下注信息
-message FlopLottoBetInfo {
+message FlopLottoBetAction {
+    required int64 lBetUnit = 1; // 下注单位，如 5，25，100
+    optional int64 lBetCount = 2; // 玩家在当前单位的下注数量，不赋值默认 1
+    required FLOP_PATTERN_TYPE eFlopPatternType = 3;
+    required FLOP_LOTTO_BET_CURRENCY eFlopLottoBetCurrency = 4;
+}
+
+// 玩家游戏结果信息
+message FlopLottoUserResult {
     required int64 lUuid = 1;
-    required int64 lBetUnit = 2; // 玩家下注单位
-    required int64 lBetCount = 3; // 玩家在当前单位的下注数量
-    required FLOP_PATTERN_TYPE eFlopPatternType = 4;
+    repeated FlopLottoPatternWin vFlopLottoPatternWins = 2; // 该玩家每种牌型盈利
 }
 
-// 本轮游戏结果信息，每条以玩家为单位
-message FlopLottoResultInfo {
-    required int64 lUuid = 1; // 每个获胜玩家分别填装
-    repeated FlopLottoPatternResultInfo vFlopLottoPatternResultInfo = 2;
-}
-
-// 玩家全部中奖牌型结果信息
-message FlopLottoPatternResultInfo {
-    required int64 lPatternWin = 1; // 玩家在盈利数量
-    required FLOP_PATTERN_TYPE eFlopPatternTypeHit = 2; // 本轮游戏全部命中牌型
+// 牌型赢取数据
+message FlopLottoPatternWin {
+    required int64 lPatternWin = 1; // 盈利
+    required FLOP_PATTERN_TYPE eHitFlopPatternType = 2; // 命中牌型
 }
 
 ///////////////////////////////////////////////////////////////////////////
@@ -93,103 +91,101 @@ message FlopLottoPatternResultInfo {
 // 下注动作
 message CSBetFlopLotto {
     required int64 lUuid = 1;
-    required int64 lRoundId = 2;
-    required int64 lRoomId = 3;
-    required int64 lBetUnit = 4; // 下注单位，如 5，25，100
-    required FLOP_LOTTO_BET_CURRENCY eFlopLottoBetCurrency = 5;
-    required FLOP_PATTERN_TYPE eBetFlopPatternType = 6;
+    required int64 lRoomId = 2;
+    required int64 lRoundId = 3;
+    required FlopLottoBetAction stFlopLottoBetAction = 4;
 }
 
 message SCBetFlopLottoRsp {
-    required int64 lCoin = 1;
-    required int64 lRoomId = 2;
+    required int64 lCoinBalance = 1; // 游戏币最新余额
+    required int64 lCreditBalance = 2; // 联盟币最新余额
     required ERROR_CODE_TYPE eErrorCodeType = 3;
 }
 
-// 拉取本桌对应野保险游戏信息，即仅包含基本信息，如对应房间号、当前游戏状态、是否支持联盟币下注等
+// 拉取游戏信息
 message CSGetFlopLottoGameInfo {
     required int64 lUuid = 1;
     required int64 lRoomId = 2;
 }
 
 message SCGetFlopLottoGameInfoRsp {
-    required int64 lRoomId = 1;
-    optional FlopLottoGameInfo stFlopLottoGameInfo = 2;
+    optional FlopLottoGameInfo stFlopLottoGameInfo = 1;
+    required ERROR_CODE_TYPE eErrorCodeType = 2;
+}
+
+// 拉取游戏实时信息
+message CSGetFlopLottoGameInfoLive {
+    required int64 lUuid = 1;
+    required int64 lRoomId = 2;
+}
+
+message SCGetFlopLottoGameInfoLiveRsp {
+    optional FlopLottoGameInfoLive stFlopLottoGameInfoLive = 1;
+    optional FlopLottoRoundHistory stLastFlopLottoRoundHistory = 2; // 上一轮游戏历史
     required ERROR_CODE_TYPE eErrorCodeType = 3;
 }
 
-// 拉取本桌对应野保险历史数据，即历史每轮数据，如每轮牌型、每种牌型未出现次数、手数、开牌时间戳等，用于前端展示路单，鉴于结构体简单，一次性不分页返回全部游戏历史，后台设有保护上限 1000
+// 拉取历史数据，不分页
 message CSGetFlopLottoHistoryGames {
     required int64 lUuid = 1;
     required int64 lRoomId = 2;
 }
 
 message SCGetFlopLottoHistoryGamesRsp {
-    required int64 lRoomId = 1;
-    repeated FlopLottoHistoryInfo vFlopLottoHistoryInfos = 2; // 鉴于结构体简单，一次性不分页返回全部游戏历史，后台设有保护上限 1000
-    repeated int32 iPatternMissingTimes = 3; // 每种牌型未出现次数，以 FLOP_PATTERN_TYPE.ordinal() 索引
-    required ERROR_CODE_TYPE eErrorCodeType = 4;
+    repeated FlopLottoRoundHistory vFlopLottoRoundHistories = 1;
+    repeated int32 iPatternMissingTimes = 2; // 牌型未出现次数，索引为 FLOP_PATTERN_TYPE.ordinal()
+    required ERROR_CODE_TYPE eErrorCodeType = 3;
 }
 
-// 拉取本桌对应野保险实时数据，即本轮数据，如参与玩家总数、总下注池大小、已限红牌型、每种牌型下注池已下注信息
-message CSGetFlopLottoGameLiveInfo {
+// 下发高额赢取数据
+message SCPushFlopLottoHighStakeWin {
+    required int64 lRoomId = 1;
+    repeated FlopLottoHighStakeWin vFlopLottoHighStakeWins = 2;
+}
+
+message CSPushFlopLottoHighStakeWinRsp {
+    required ERROR_CODE_TYPE eErrorCodeType = 1;
+}
+
+// 下发本轮游戏结果
+message SCPushFlopLottoResultInfo {
+    required int64 lRoomId = 1;
+    required int64 lHandId = 2;
+    required int64 lRoundId = 3;
+    repeated FlopLottoUserResult vFlopLottoUserResults = 4;
+}
+
+message CSPushFlopLottoResultInfoRsp {
+    required ERROR_CODE_TYPE eErrorCodeType = 1;
+}
+
+// 下注动作下发，适于在桌且开启弹窗时
+message SCPushFlopLottoLiveInfo {
+    required int64 lRoomId = 1;
+    repeated FlopLottoBetAction vFlopLottoBetInfos = 2; // 默认单条
+}
+
+message CSPushFlopLottoLiveInfoRsp {
+    required ERROR_CODE_TYPE eErrorCodeType = 1;
+}
+
+// 精简信息下发，适于在桌且关闭弹窗时
+message SCPushFlopLottoLiveInfoLite {
+    required int64 lRoomId = 1;
+    required int32 lJoinedCount = 2; // 参与玩家数
+    required int64 lPot = 3; // 总下注
+}
+
+message CSPushFlopLottoLiteLiveInfoRsp {
+    required ERROR_CODE_TYPE eErrorCodeType = 1;
+}
+
+// 开启弹窗后，前端应定时发送心跳包
+message CSHelloFlopLotto {
     required int64 lUuid = 1;
     required int64 lRoomId = 2;
 }
 
-message SCGetFlopLottoGameLiveInfoRsp {
-    required int64 lRoomId = 1;
-    optional FlopLottoGameLiveInfo stFlopLottoGameLiveInfo = 2;
-    optional FlopLottoHistoryInfo stLastFlopLottoHistoryInfo = 3; // 上一轮游戏历史数据
-    required ERROR_CODE_TYPE eErrorCodeType = 4;
-}
-
-// TODO: 判断当前房间 FLOP 轮下发牌面、FlopLotto 游戏状态 ENUM
-
-// TODO: HandId 问题
-
-// 野保险弹幕下发，包含单条高额盈利记录
-message SCPushFlopLottoHighStakeWins {
-    required int64 lRoomId = 1;
-    repeated FlopLottoRecentHighStakeWin vFlopLottoRecentHighStakeWins = 2;
-}
-
-message CSPushFlopLottoHighStakeWinsRsp {
-    required int64 lRoomId = 1;
-    required ERROR_CODE_TYPE eErrorCodeType = 2;
-}
-
-// 本轮游戏结果下发，包含个人盈利数量
-message SCPushFlopLottoResultInfo {
-    required int64 lRoomId = 1;
-    required int64 lHandId = 2;
-    repeated FlopLottoResultInfo vFlopLottoResultInfos = 3; // 本轮游戏结果信息，填有全部中奖玩家分数、牌型信息
-}
-
-message CSPushFlopLottoResultInfoRsp {
-    required int64 lRoomId = 1;
-    required ERROR_CODE_TYPE eErrorCodeType = 2;
-}
-
-// 本桌对应野保险下注动作下发，即详细玩家下注信息、本轮实时参与玩家总数、总下注池大小，用于下发至在桌且已开启弹窗目标，下注信息非特殊情况下每条消息只含一条
-message SCPushFlopLottoLiveInfo {
-    required int64 lRoomId = 1;
-    repeated FlopLottoBetInfo vFlopLottoBetInfos = 2;
-}
-
-message CSPushFlopLottoLiveInfoRsp {
-    required int64 lRoomId = 1;
-    required ERROR_CODE_TYPE eErrorCodeType = 2;
-}
-
-// 本桌对应野保险精简信息下发，即仅包含本轮实时参与玩家总数、总下注池大小，用于下发至在桌但未开启弹窗目标
-message SCPushFlopLottoLiteLiveInfo {
-    required int64 lRoomId = 1;
-    required int32 lJoinedCount = 2; // 总参与玩家数，由于旁观玩家亦可下注，因此注意可能大于房间座位数
-    required int64 lPot = 3; // 总下注池大小
-}
-
-message CSPushFlopLottoLiteLiveInfoRsp {
-    required int64 lRoomId = 1;
-    required ERROR_CODE_TYPE eErrorCodeType = 2;
+message SCHelloFlopLottoRsp {
+    required ERROR_CODE_TYPE eErrorCodeType = 1;
 }
