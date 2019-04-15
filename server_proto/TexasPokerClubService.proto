@@ -1042,6 +1042,7 @@ message UpdateUserCreditInGameRequest{
 
     optional int64 lRoomid = 6;                                        //游戏服调用时 需传入
     optional int64 lHandid = 7;                                        //游戏服调用时 需传入
+    optional int64 iType=8;                                            //操作类型预留字段  1买入 2站起 3坐下 4卸码 
 }
 message UpdateUserCreditInGameResponse{
     required ERROR_CODE_TYPE eErrorCode = 1;                            //错误码  是否冻结
