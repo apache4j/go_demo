@@ -770,6 +770,8 @@ message CreditMsgData
     optional int32 iGameRoomType = 19;              //游戏类型，和common协议中GAME_ROOM_TYPE枚举对应
     optional string sUserShowid = 20;               //用户showid
     optional string sOperateUserShowid = 21;        //操作用户showid
+
+    optional int64 lBeforeNum = 22;                 //前值
 }
 
 //玩家拉取联盟币详情页
