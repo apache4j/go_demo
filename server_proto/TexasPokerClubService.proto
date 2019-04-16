@@ -1032,7 +1032,7 @@ message IsLimitCreditClubBuyInResponse {
 }
 
 
-//更新玩家在桌授信值  (只游戏服调用)
+//更新玩家在桌授信值  
 message UpdateUserCreditInGameRequest{
     required int64 uuid= 1;
     optional int64 lLeagueID= 2;
@@ -1043,7 +1043,8 @@ message UpdateUserCreditInGameRequest{
     optional int64 lRoomid = 6;                                        //游戏服调用时 需传入
     optional int64 lHandid = 7;                                        //游戏服调用时 需传入
     optional GAME_ROOM_TYPE eGameRoomType = 8;                         //游戏类型
-    optional int64 iType=9;                                            //操作类型预留字段  1买入 2站起 3坐下 4卸码  5结算
+    optional int64 iType=9;                                            //操作类型预留字段  1买入 2站起 3坐下 4卸码  5结算 6俱乐部修改 7代理反水
+    optional string sRoomName=10;                                      //房间名
 }
 message UpdateUserCreditInGameResponse{
     required ERROR_CODE_TYPE eErrorCode = 1;                            //错误码  是否冻结
@@ -1080,6 +1081,7 @@ message LockUserCreditRequest{
 
     optional int64 lHandid = 8;                                        //游戏服调用时 需传入
     optional GAME_ROOM_TYPE eGameRoomType = 9;                         //游戏类型
+    optional string sRoomName=10;                                      //房间名
 }
 
 message LockUserCreditResponse{
@@ -1101,7 +1103,8 @@ message UnLockUserCreditRequest{
 
 
     optional int64 lHandid = 9;                                        //游戏服调用时 需传入
-    optional GAME_ROOM_TYPE eGameRoomType = 10;                         //游戏类型
+    optional GAME_ROOM_TYPE eGameRoomType = 10;                        //游戏类型
+    optional string sRoomName=11;                                      //房间名
 }
 
 message UnLockUserCreditResponse{

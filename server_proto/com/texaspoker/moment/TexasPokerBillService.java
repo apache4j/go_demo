@@ -25953,6 +25953,20 @@ public final class TexasPokerBillService {
      * </pre>
      */
     com.texaspoker.moment.TexasPokerCommon.GAME_ROOM_TYPE getEGameType();
+
+    /**
+     * <code>optional string sRoomName = 6;</code>
+     */
+    boolean hasSRoomName();
+    /**
+     * <code>optional string sRoomName = 6;</code>
+     */
+    java.lang.String getSRoomName();
+    /**
+     * <code>optional string sRoomName = 6;</code>
+     */
+    com.google.protobuf.ByteString
+        getSRoomNameBytes();
   }
   /**
    * Protobuf type {@code texaspoker.StandUpToBillRequest}
@@ -26039,6 +26053,12 @@ public final class TexasPokerBillService {
                 bitField0_ |= 0x00000010;
                 eGameType_ = value;
               }
+              break;
+            }
+            case 50: {
+              com.google.protobuf.ByteString bs = input.readBytes();
+              bitField0_ |= 0x00000020;
+              sRoomName_ = bs;
               break;
             }
           }
@@ -26180,12 +26200,55 @@ public final class TexasPokerBillService {
       return eGameType_;
     }
 
+    public static final int SROOMNAME_FIELD_NUMBER = 6;
+    private java.lang.Object sRoomName_;
+    /**
+     * <code>optional string sRoomName = 6;</code>
+     */
+    public boolean hasSRoomName() {
+      return ((bitField0_ & 0x00000020) == 0x00000020);
+    }
+    /**
+     * <code>optional string sRoomName = 6;</code>
+     */
+    public java.lang.String getSRoomName() {
+      java.lang.Object ref = sRoomName_;
+      if (ref instanceof java.lang.String) {
+        return (java.lang.String) ref;
+      } else {
+        com.google.protobuf.ByteString bs = 
+            (com.google.protobuf.ByteString) ref;
+        java.lang.String s = bs.toStringUtf8();
+        if (bs.isValidUtf8()) {
+          sRoomName_ = s;
+        }
+        return s;
+      }
+    }
+    /**
+     * <code>optional string sRoomName = 6;</code>
+     */
+    public com.google.protobuf.ByteString
+        getSRoomNameBytes() {
+      java.lang.Object ref = sRoomName_;
+      if (ref instanceof java.lang.String) {
+        com.google.protobuf.ByteString b = 
+            com.google.protobuf.ByteString.copyFromUtf8(
+                (java.lang.String) ref);
+        sRoomName_ = b;
+        return b;
+      } else {
+        return (com.google.protobuf.ByteString) ref;
+      }
+    }
+
     private void initFields() {
       uuid_ = 0L;
       lGameRoomID_ = 0L;
       lBetStacks_ = 0L;
       lHandId_ = 0L;
       eGameType_ = com.texaspoker.moment.TexasPokerCommon.GAME_ROOM_TYPE.GAME_ROOM_NORMAL;
+      sRoomName_ = "";
     }
     private byte memoizedIsInitialized = -1;
     public final boolean isInitialized() {
@@ -26223,6 +26286,9 @@ public final class TexasPokerBillService {
       if (((bitField0_ & 0x00000010) == 0x00000010)) {
         output.writeEnum(5, eGameType_.getNumber());
       }
+      if (((bitField0_ & 0x00000020) == 0x00000020)) {
+        output.writeBytes(6, getSRoomNameBytes());
+      }
       getUnknownFields().writeTo(output);
     }
 
@@ -26251,6 +26317,10 @@ public final class TexasPokerBillService {
       if (((bitField0_ & 0x00000010) == 0x00000010)) {
         size += com.google.protobuf.CodedOutputStream
           .computeEnumSize(5, eGameType_.getNumber());
+      }
+      if (((bitField0_ & 0x00000020) == 0x00000020)) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeBytesSize(6, getSRoomNameBytes());
       }
       size += getUnknownFields().getSerializedSize();
       memoizedSerializedSize = size;
@@ -26383,6 +26453,8 @@ public final class TexasPokerBillService {
         bitField0_ = (bitField0_ & ~0x00000008);
         eGameType_ = com.texaspoker.moment.TexasPokerCommon.GAME_ROOM_TYPE.GAME_ROOM_NORMAL;
         bitField0_ = (bitField0_ & ~0x00000010);
+        sRoomName_ = "";
+        bitField0_ = (bitField0_ & ~0x00000020);
         return this;
       }
 
@@ -26431,6 +26503,10 @@ public final class TexasPokerBillService {
           to_bitField0_ |= 0x00000010;
         }
         result.eGameType_ = eGameType_;
+        if (((from_bitField0_ & 0x00000020) == 0x00000020)) {
+          to_bitField0_ |= 0x00000020;
+        }
+        result.sRoomName_ = sRoomName_;
         result.bitField0_ = to_bitField0_;
         onBuilt();
         return result;
@@ -26461,6 +26537,11 @@ public final class TexasPokerBillService {
         }
         if (other.hasEGameType()) {
           setEGameType(other.getEGameType());
+        }
+        if (other.hasSRoomName()) {
+          bitField0_ |= 0x00000020;
+          sRoomName_ = other.sRoomName_;
+          onChanged();
         }
         this.mergeUnknownFields(other.getUnknownFields());
         return this;
@@ -26704,6 +26785,82 @@ public final class TexasPokerBillService {
       public Builder clearEGameType() {
         bitField0_ = (bitField0_ & ~0x00000010);
         eGameType_ = com.texaspoker.moment.TexasPokerCommon.GAME_ROOM_TYPE.GAME_ROOM_NORMAL;
+        onChanged();
+        return this;
+      }
+
+      private java.lang.Object sRoomName_ = "";
+      /**
+       * <code>optional string sRoomName = 6;</code>
+       */
+      public boolean hasSRoomName() {
+        return ((bitField0_ & 0x00000020) == 0x00000020);
+      }
+      /**
+       * <code>optional string sRoomName = 6;</code>
+       */
+      public java.lang.String getSRoomName() {
+        java.lang.Object ref = sRoomName_;
+        if (!(ref instanceof java.lang.String)) {
+          com.google.protobuf.ByteString bs =
+              (com.google.protobuf.ByteString) ref;
+          java.lang.String s = bs.toStringUtf8();
+          if (bs.isValidUtf8()) {
+            sRoomName_ = s;
+          }
+          return s;
+        } else {
+          return (java.lang.String) ref;
+        }
+      }
+      /**
+       * <code>optional string sRoomName = 6;</code>
+       */
+      public com.google.protobuf.ByteString
+          getSRoomNameBytes() {
+        java.lang.Object ref = sRoomName_;
+        if (ref instanceof String) {
+          com.google.protobuf.ByteString b = 
+              com.google.protobuf.ByteString.copyFromUtf8(
+                  (java.lang.String) ref);
+          sRoomName_ = b;
+          return b;
+        } else {
+          return (com.google.protobuf.ByteString) ref;
+        }
+      }
+      /**
+       * <code>optional string sRoomName = 6;</code>
+       */
+      public Builder setSRoomName(
+          java.lang.String value) {
+        if (value == null) {
+    throw new NullPointerException();
+  }
+  bitField0_ |= 0x00000020;
+        sRoomName_ = value;
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>optional string sRoomName = 6;</code>
+       */
+      public Builder clearSRoomName() {
+        bitField0_ = (bitField0_ & ~0x00000020);
+        sRoomName_ = getDefaultInstance().getSRoomName();
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>optional string sRoomName = 6;</code>
+       */
+      public Builder setSRoomNameBytes(
+          com.google.protobuf.ByteString value) {
+        if (value == null) {
+    throw new NullPointerException();
+  }
+  bitField0_ |= 0x00000020;
+        sRoomName_ = value;
         onChanged();
         return this;
       }
@@ -27171,6 +27328,20 @@ public final class TexasPokerBillService {
      * </pre>
      */
     com.texaspoker.moment.TexasPokerCommon.GAME_ROOM_TYPE getEGameType();
+
+    /**
+     * <code>optional string sRoomName = 5;</code>
+     */
+    boolean hasSRoomName();
+    /**
+     * <code>optional string sRoomName = 5;</code>
+     */
+    java.lang.String getSRoomName();
+    /**
+     * <code>optional string sRoomName = 5;</code>
+     */
+    com.google.protobuf.ByteString
+        getSRoomNameBytes();
   }
   /**
    * Protobuf type {@code texaspoker.SitDownToBillRequest}
@@ -27252,6 +27423,12 @@ public final class TexasPokerBillService {
                 bitField0_ |= 0x00000008;
                 eGameType_ = value;
               }
+              break;
+            }
+            case 42: {
+              com.google.protobuf.ByteString bs = input.readBytes();
+              bitField0_ |= 0x00000010;
+              sRoomName_ = bs;
               break;
             }
           }
@@ -27362,11 +27539,54 @@ public final class TexasPokerBillService {
       return eGameType_;
     }
 
+    public static final int SROOMNAME_FIELD_NUMBER = 5;
+    private java.lang.Object sRoomName_;
+    /**
+     * <code>optional string sRoomName = 5;</code>
+     */
+    public boolean hasSRoomName() {
+      return ((bitField0_ & 0x00000010) == 0x00000010);
+    }
+    /**
+     * <code>optional string sRoomName = 5;</code>
+     */
+    public java.lang.String getSRoomName() {
+      java.lang.Object ref = sRoomName_;
+      if (ref instanceof java.lang.String) {
+        return (java.lang.String) ref;
+      } else {
+        com.google.protobuf.ByteString bs = 
+            (com.google.protobuf.ByteString) ref;
+        java.lang.String s = bs.toStringUtf8();
+        if (bs.isValidUtf8()) {
+          sRoomName_ = s;
+        }
+        return s;
+      }
+    }
+    /**
+     * <code>optional string sRoomName = 5;</code>
+     */
+    public com.google.protobuf.ByteString
+        getSRoomNameBytes() {
+      java.lang.Object ref = sRoomName_;
+      if (ref instanceof java.lang.String) {
+        com.google.protobuf.ByteString b = 
+            com.google.protobuf.ByteString.copyFromUtf8(
+                (java.lang.String) ref);
+        sRoomName_ = b;
+        return b;
+      } else {
+        return (com.google.protobuf.ByteString) ref;
+      }
+    }
+
     private void initFields() {
       uuid_ = 0L;
       lGameRoomID_ = 0L;
       lHandId_ = 0L;
       eGameType_ = com.texaspoker.moment.TexasPokerCommon.GAME_ROOM_TYPE.GAME_ROOM_NORMAL;
+      sRoomName_ = "";
     }
     private byte memoizedIsInitialized = -1;
     public final boolean isInitialized() {
@@ -27401,6 +27621,9 @@ public final class TexasPokerBillService {
       if (((bitField0_ & 0x00000008) == 0x00000008)) {
         output.writeEnum(4, eGameType_.getNumber());
       }
+      if (((bitField0_ & 0x00000010) == 0x00000010)) {
+        output.writeBytes(5, getSRoomNameBytes());
+      }
       getUnknownFields().writeTo(output);
     }
 
@@ -27425,6 +27648,10 @@ public final class TexasPokerBillService {
       if (((bitField0_ & 0x00000008) == 0x00000008)) {
         size += com.google.protobuf.CodedOutputStream
           .computeEnumSize(4, eGameType_.getNumber());
+      }
+      if (((bitField0_ & 0x00000010) == 0x00000010)) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeBytesSize(5, getSRoomNameBytes());
       }
       size += getUnknownFields().getSerializedSize();
       memoizedSerializedSize = size;
@@ -27555,6 +27782,8 @@ public final class TexasPokerBillService {
         bitField0_ = (bitField0_ & ~0x00000004);
         eGameType_ = com.texaspoker.moment.TexasPokerCommon.GAME_ROOM_TYPE.GAME_ROOM_NORMAL;
         bitField0_ = (bitField0_ & ~0x00000008);
+        sRoomName_ = "";
+        bitField0_ = (bitField0_ & ~0x00000010);
         return this;
       }
 
@@ -27599,6 +27828,10 @@ public final class TexasPokerBillService {
           to_bitField0_ |= 0x00000008;
         }
         result.eGameType_ = eGameType_;
+        if (((from_bitField0_ & 0x00000010) == 0x00000010)) {
+          to_bitField0_ |= 0x00000010;
+        }
+        result.sRoomName_ = sRoomName_;
         result.bitField0_ = to_bitField0_;
         onBuilt();
         return result;
@@ -27626,6 +27859,11 @@ public final class TexasPokerBillService {
         }
         if (other.hasEGameType()) {
           setEGameType(other.getEGameType());
+        }
+        if (other.hasSRoomName()) {
+          bitField0_ |= 0x00000010;
+          sRoomName_ = other.sRoomName_;
+          onChanged();
         }
         this.mergeUnknownFields(other.getUnknownFields());
         return this;
@@ -27805,6 +28043,82 @@ public final class TexasPokerBillService {
       public Builder clearEGameType() {
         bitField0_ = (bitField0_ & ~0x00000008);
         eGameType_ = com.texaspoker.moment.TexasPokerCommon.GAME_ROOM_TYPE.GAME_ROOM_NORMAL;
+        onChanged();
+        return this;
+      }
+
+      private java.lang.Object sRoomName_ = "";
+      /**
+       * <code>optional string sRoomName = 5;</code>
+       */
+      public boolean hasSRoomName() {
+        return ((bitField0_ & 0x00000010) == 0x00000010);
+      }
+      /**
+       * <code>optional string sRoomName = 5;</code>
+       */
+      public java.lang.String getSRoomName() {
+        java.lang.Object ref = sRoomName_;
+        if (!(ref instanceof java.lang.String)) {
+          com.google.protobuf.ByteString bs =
+              (com.google.protobuf.ByteString) ref;
+          java.lang.String s = bs.toStringUtf8();
+          if (bs.isValidUtf8()) {
+            sRoomName_ = s;
+          }
+          return s;
+        } else {
+          return (java.lang.String) ref;
+        }
+      }
+      /**
+       * <code>optional string sRoomName = 5;</code>
+       */
+      public com.google.protobuf.ByteString
+          getSRoomNameBytes() {
+        java.lang.Object ref = sRoomName_;
+        if (ref instanceof String) {
+          com.google.protobuf.ByteString b = 
+              com.google.protobuf.ByteString.copyFromUtf8(
+                  (java.lang.String) ref);
+          sRoomName_ = b;
+          return b;
+        } else {
+          return (com.google.protobuf.ByteString) ref;
+        }
+      }
+      /**
+       * <code>optional string sRoomName = 5;</code>
+       */
+      public Builder setSRoomName(
+          java.lang.String value) {
+        if (value == null) {
+    throw new NullPointerException();
+  }
+  bitField0_ |= 0x00000010;
+        sRoomName_ = value;
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>optional string sRoomName = 5;</code>
+       */
+      public Builder clearSRoomName() {
+        bitField0_ = (bitField0_ & ~0x00000010);
+        sRoomName_ = getDefaultInstance().getSRoomName();
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>optional string sRoomName = 5;</code>
+       */
+      public Builder setSRoomNameBytes(
+          com.google.protobuf.ByteString value) {
+        if (value == null) {
+    throw new NullPointerException();
+  }
+  bitField0_ |= 0x00000010;
+        sRoomName_ = value;
         onChanged();
         return this;
       }
@@ -32465,86 +32779,87 @@ public final class TexasPokerBillService {
       "\004uuid\030\001 \002(\003\022\023\n\013lGameRoomID\030\002 \002(\003\"p\n\020Draw" +
       "BillResponse\022\022\n\niErrorCode\030\001 \002(\005\022H\n\032vUse" +
       "rRemainstackAfterDraws\030\002 \003(\0132$.texaspoke" +
-      "r.UserRemainstackAfterDraw\"\215\001\n\024StandUpTo" +
+      "r.UserRemainstackAfterDraw\"\240\001\n\024StandUpTo" +
       "BillRequest\022\014\n\004uuid\030\001 \002(\003\022\023\n\013lGameRoomID",
       "\030\002 \002(\003\022\022\n\nlBetStacks\030\003 \001(\003\022\017\n\007lHandId\030\004 " +
       "\001(\003\022-\n\teGameType\030\005 \001(\0162\032.texaspoker.GAME" +
-      "_ROOM_TYPE\"+\n\025StandUpToBillResponse\022\022\n\ni" +
-      "ErrorCode\030\001 \002(\005\"y\n\024SitDownToBillRequest\022" +
-      "\014\n\004uuid\030\001 \002(\003\022\023\n\013lGameRoomID\030\002 \002(\003\022\017\n\007lH" +
-      "andId\030\003 \001(\003\022-\n\teGameType\030\004 \001(\0162\032.texaspo" +
-      "ker.GAME_ROOM_TYPE\"H\n\025SitDownToBillRespo" +
-      "nse\022/\n\neErrorCode\030\001 \002(\0162\033.texaspoker.ERR" +
-      "OR_CODE_TYPE\"F\n\017UserPotDrawInfo\022\014\n\004uuid\030" +
-      "\001 \002(\003\022\023\n\013lGameRoomID\030\002 \002(\003\022\020\n\010lDrawNum\030\003",
-      " \001(\003\"f\n\027SetPotDrawCreditRequest\022\023\n\013lGame" +
-      "RoomID\030\001 \001(\003\0226\n\021vUserPotDrawInfos\030\002 \003(\0132" +
-      "\033.texaspoker.UserPotDrawInfo\".\n\030SetPotDr" +
-      "awCreditResponse\022\022\n\niErrorCode\030\001 \002(\0052\277\023\n" +
-      "\013BillService\022Z\n\017getUserBillInfo\022\".texasp" +
-      "oker.GetUserBillInfoRequest\032#.texaspoker" +
-      ".GetUserBillInfoResponse\022f\n\023getUserBillI" +
-      "nfoOver\022&.texaspoker.GetUserBillInfoOver" +
-      "Request\032\'.texaspoker.GetUserBillInfoOver" +
-      "Response\022c\n\022removeUserBillInfo\022%.texaspo",
-      "ker.RemoveUserBillInfoRequest\032&.texaspok" +
-      "er.RemoveUserBillInfoResponse\022Z\n\017addUser" +
-      "BillInfo\022\".texaspoker.AddUserBillInfoReq" +
-      "uest\032#.texaspoker.AddUserBillInfoRespons" +
-      "e\022Z\n\017getRoomBillInfo\022\".texaspoker.GetRoo" +
-      "mBillInfoRequest\032#.texaspoker.GetRoomBil" +
-      "lInfoResponse\022W\n\016removeBillInfo\022!.texasp" +
-      "oker.RemoveBillInfoRequest\032\".texaspoker." +
-      "RemoveBillInfoResponse\022W\n\016createBillInfo" +
-      "\022!.texaspoker.CreateBillInfoRequest\032\".te",
-      "xaspoker.CreateBillInfoResponse\022W\n\016buySt" +
-      "ackInRoom\022!.texaspoker.BuyStackInRoomReq" +
-      "uest\032\".texaspoker.BuyStackInRoomResponse" +
-      "\022i\n\024setFinalStacksInRoom\022\'.texaspoker.Se" +
-      "tFinalStacksInRoomRequest\032(.texaspoker.S" +
-      "etFinalStacksInRoomResponse\022o\n\026setCurren" +
-      "tStacksInRoom\022).texaspoker.SetCurrentSta" +
-      "cksInRoomRequest\032*.texaspoker.SetCurrent" +
-      "StacksInRoomResponse\022W\n\016setGameOverTag\022!" +
-      ".texaspoker.SetGameOverTagRequest\032\".texa",
-      "spoker.SetGameOverTagResponse\022i\n\024addInsu" +
-      "ranceGetStack\022\'.texaspoker.AddInsuranceG" +
-      "etStackRequest\032(.texaspoker.AddInsurance" +
-      "GetStackResponse\022`\n\021addInsuranceBuyin\022$." +
-      "texaspoker.AddInsuranceBuyinRequest\032%.te" +
-      "xaspoker.AddInsuranceBuyinResponse\022l\n\025se" +
-      "tFinalInsuranceInfo\022(.texaspoker.SetFina" +
-      "lInsuranceInfoRequest\032).texaspoker.SetFi" +
-      "nalInsuranceInfoResponse\022`\n\021loadBillIDsB" +
-      "yUuid\022$.texaspoker.LoadBillIDsByUuidRequ",
-      "est\032%.texaspoker.LoadBillIDsByUuidRespon" +
-      "se\022Z\n\017getAllBillUsers\022\".texaspoker.GetAl" +
-      "lBillUsersRequest\032#.texaspoker.GetAllBil" +
-      "lUsersResponse\022r\n\027finishGameRoomAndRetur" +
-      "n\022*.texaspoker.FinishGameRoomAndReturnRe" +
-      "quest\032+.texaspoker.FinishGameRoomAndRetu" +
-      "rnResponse\022Z\n\017getAverage50Win\022\".texaspok" +
-      "er.GetAverage50WinRequest\032#.texaspoker.G" +
-      "etAverage50WinResponse\022]\n\020getAverage50Lo" +
-      "se\022#.texaspoker.GetAverage50LoseRequest\032",
-      "$.texaspoker.GetAverage50LoseResponse\022Z\n" +
-      "\017getBillUserClub\022\".texaspoker.GetBillUse" +
-      "rClubRequest\032#.texaspoker.GetBillUserClu" +
-      "bResponse\022f\n\023getRoomBillBaseInfo\022&.texas" +
-      "poker.GetRoomBillBaseInfoRequest\032\'.texas" +
-      "poker.GetRoomBillBaseInfoResponse\022Q\n\014che" +
-      "ckOutBill\022\037.texaspoker.CheckOutBillReque" +
-      "st\032 .texaspoker.CheckOutBillResponse\022E\n\010" +
-      "drawBill\022\033.texaspoker.DrawBillRequest\032\034." +
-      "texaspoker.DrawBillResponse\022T\n\rstandUpTo",
-      "Bill\022 .texaspoker.StandUpToBillRequest\032!" +
-      ".texaspoker.StandUpToBillResponse\022T\n\rsit" +
-      "DownToBill\022 .texaspoker.SitDownToBillReq" +
-      "uest\032!.texaspoker.SitDownToBillResponse\022" +
-      "]\n\020setPotDrawCredit\022#.texaspoker.SetPotD" +
-      "rawCreditRequest\032$.texaspoker.SetPotDraw" +
-      "CreditResponseB1\n\025com.texaspoker.momentB" +
-      "\025TexasPokerBillService\210\001\001"
+      "_ROOM_TYPE\022\021\n\tsRoomName\030\006 \001(\t\"+\n\025StandUp" +
+      "ToBillResponse\022\022\n\niErrorCode\030\001 \002(\005\"\214\001\n\024S" +
+      "itDownToBillRequest\022\014\n\004uuid\030\001 \002(\003\022\023\n\013lGa" +
+      "meRoomID\030\002 \002(\003\022\017\n\007lHandId\030\003 \001(\003\022-\n\teGame" +
+      "Type\030\004 \001(\0162\032.texaspoker.GAME_ROOM_TYPE\022\021" +
+      "\n\tsRoomName\030\005 \001(\t\"H\n\025SitDownToBillRespon" +
+      "se\022/\n\neErrorCode\030\001 \002(\0162\033.texaspoker.ERRO" +
+      "R_CODE_TYPE\"F\n\017UserPotDrawInfo\022\014\n\004uuid\030\001",
+      " \002(\003\022\023\n\013lGameRoomID\030\002 \002(\003\022\020\n\010lDrawNum\030\003 " +
+      "\001(\003\"f\n\027SetPotDrawCreditRequest\022\023\n\013lGameR" +
+      "oomID\030\001 \001(\003\0226\n\021vUserPotDrawInfos\030\002 \003(\0132\033" +
+      ".texaspoker.UserPotDrawInfo\".\n\030SetPotDra" +
+      "wCreditResponse\022\022\n\niErrorCode\030\001 \002(\0052\277\023\n\013" +
+      "BillService\022Z\n\017getUserBillInfo\022\".texaspo" +
+      "ker.GetUserBillInfoRequest\032#.texaspoker." +
+      "GetUserBillInfoResponse\022f\n\023getUserBillIn" +
+      "foOver\022&.texaspoker.GetUserBillInfoOverR" +
+      "equest\032\'.texaspoker.GetUserBillInfoOverR",
+      "esponse\022c\n\022removeUserBillInfo\022%.texaspok" +
+      "er.RemoveUserBillInfoRequest\032&.texaspoke" +
+      "r.RemoveUserBillInfoResponse\022Z\n\017addUserB" +
+      "illInfo\022\".texaspoker.AddUserBillInfoRequ" +
+      "est\032#.texaspoker.AddUserBillInfoResponse" +
+      "\022Z\n\017getRoomBillInfo\022\".texaspoker.GetRoom" +
+      "BillInfoRequest\032#.texaspoker.GetRoomBill" +
+      "InfoResponse\022W\n\016removeBillInfo\022!.texaspo" +
+      "ker.RemoveBillInfoRequest\032\".texaspoker.R" +
+      "emoveBillInfoResponse\022W\n\016createBillInfo\022",
+      "!.texaspoker.CreateBillInfoRequest\032\".tex" +
+      "aspoker.CreateBillInfoResponse\022W\n\016buySta" +
+      "ckInRoom\022!.texaspoker.BuyStackInRoomRequ" +
+      "est\032\".texaspoker.BuyStackInRoomResponse\022" +
+      "i\n\024setFinalStacksInRoom\022\'.texaspoker.Set" +
+      "FinalStacksInRoomRequest\032(.texaspoker.Se" +
+      "tFinalStacksInRoomResponse\022o\n\026setCurrent" +
+      "StacksInRoom\022).texaspoker.SetCurrentStac" +
+      "ksInRoomRequest\032*.texaspoker.SetCurrentS" +
+      "tacksInRoomResponse\022W\n\016setGameOverTag\022!.",
+      "texaspoker.SetGameOverTagRequest\032\".texas" +
+      "poker.SetGameOverTagResponse\022i\n\024addInsur" +
+      "anceGetStack\022\'.texaspoker.AddInsuranceGe" +
+      "tStackRequest\032(.texaspoker.AddInsuranceG" +
+      "etStackResponse\022`\n\021addInsuranceBuyin\022$.t" +
+      "exaspoker.AddInsuranceBuyinRequest\032%.tex" +
+      "aspoker.AddInsuranceBuyinResponse\022l\n\025set" +
+      "FinalInsuranceInfo\022(.texaspoker.SetFinal" +
+      "InsuranceInfoRequest\032).texaspoker.SetFin" +
+      "alInsuranceInfoResponse\022`\n\021loadBillIDsBy",
+      "Uuid\022$.texaspoker.LoadBillIDsByUuidReque" +
+      "st\032%.texaspoker.LoadBillIDsByUuidRespons" +
+      "e\022Z\n\017getAllBillUsers\022\".texaspoker.GetAll" +
+      "BillUsersRequest\032#.texaspoker.GetAllBill" +
+      "UsersResponse\022r\n\027finishGameRoomAndReturn" +
+      "\022*.texaspoker.FinishGameRoomAndReturnReq" +
+      "uest\032+.texaspoker.FinishGameRoomAndRetur" +
+      "nResponse\022Z\n\017getAverage50Win\022\".texaspoke" +
+      "r.GetAverage50WinRequest\032#.texaspoker.Ge" +
+      "tAverage50WinResponse\022]\n\020getAverage50Los",
+      "e\022#.texaspoker.GetAverage50LoseRequest\032$" +
+      ".texaspoker.GetAverage50LoseResponse\022Z\n\017" +
+      "getBillUserClub\022\".texaspoker.GetBillUser" +
+      "ClubRequest\032#.texaspoker.GetBillUserClub" +
+      "Response\022f\n\023getRoomBillBaseInfo\022&.texasp" +
+      "oker.GetRoomBillBaseInfoRequest\032\'.texasp" +
+      "oker.GetRoomBillBaseInfoResponse\022Q\n\014chec" +
+      "kOutBill\022\037.texaspoker.CheckOutBillReques" +
+      "t\032 .texaspoker.CheckOutBillResponse\022E\n\010d" +
+      "rawBill\022\033.texaspoker.DrawBillRequest\032\034.t",
+      "exaspoker.DrawBillResponse\022T\n\rstandUpToB" +
+      "ill\022 .texaspoker.StandUpToBillRequest\032!." +
+      "texaspoker.StandUpToBillResponse\022T\n\rsitD" +
+      "ownToBill\022 .texaspoker.SitDownToBillRequ" +
+      "est\032!.texaspoker.SitDownToBillResponse\022]" +
+      "\n\020setPotDrawCredit\022#.texaspoker.SetPotDr" +
+      "awCreditRequest\032$.texaspoker.SetPotDrawC" +
+      "reditResponseB1\n\025com.texaspoker.momentB\025" +
+      "TexasPokerBillService\210\001\001"
     };
     com.google.protobuf.Descriptors.FileDescriptor.InternalDescriptorAssigner assigner =
         new com.google.protobuf.Descriptors.FileDescriptor.    InternalDescriptorAssigner() {
@@ -32848,7 +33163,7 @@ public final class TexasPokerBillService {
     internal_static_texaspoker_StandUpToBillRequest_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_texaspoker_StandUpToBillRequest_descriptor,
-        new java.lang.String[] { "Uuid", "LGameRoomID", "LBetStacks", "LHandId", "EGameType", });
+        new java.lang.String[] { "Uuid", "LGameRoomID", "LBetStacks", "LHandId", "EGameType", "SRoomName", });
     internal_static_texaspoker_StandUpToBillResponse_descriptor =
       getDescriptor().getMessageTypes().get(48);
     internal_static_texaspoker_StandUpToBillResponse_fieldAccessorTable = new
@@ -32860,7 +33175,7 @@ public final class TexasPokerBillService {
     internal_static_texaspoker_SitDownToBillRequest_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_texaspoker_SitDownToBillRequest_descriptor,
-        new java.lang.String[] { "Uuid", "LGameRoomID", "LHandId", "EGameType", });
+        new java.lang.String[] { "Uuid", "LGameRoomID", "LHandId", "EGameType", "SRoomName", });
     internal_static_texaspoker_SitDownToBillResponse_descriptor =
       getDescriptor().getMessageTypes().get(50);
     internal_static_texaspoker_SitDownToBillResponse_fieldAccessorTable = new
