@@ -4,7 +4,7 @@
 
 #import "TexasPokerCommon.pb.h"
 #import "TexasPokerHttpUser.pb.h"
-#import "TexaspokerBull.pb.h"
+#import "TexasPokerBull.pb.h"
 // @@protoc_insertion_point(imports)
 
 @class AchievementInfoNet;

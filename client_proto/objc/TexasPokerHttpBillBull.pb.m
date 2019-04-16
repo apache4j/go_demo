@@ -15,7 +15,7 @@ static PBExtensionRegistry* extensionRegistry = nil;
     [self registerAllExtensions:registry];
     [TexasPokerCommonRoot registerAllExtensions:registry];
     [TexasPokerHttpUserRoot registerAllExtensions:registry];
-    [TexaspokerBullRoot registerAllExtensions:registry];
+    [TexasPokerBullRoot registerAllExtensions:registry];
     extensionRegistry = registry;
   }
 }
