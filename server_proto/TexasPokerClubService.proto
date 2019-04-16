@@ -1103,8 +1103,8 @@ message UnLockUserCreditRequest{
 
 
     optional int64 lHandid = 9;                                        //游戏服调用时 需传入
-    optional GAME_ROOM_TYPE eGameRoomType = 10;                         //游戏类型
-    optional string sRoomName=10;                                      //房间名
+    optional GAME_ROOM_TYPE eGameRoomType = 10;                        //游戏类型
+    optional string sRoomName=11;                                      //房间名
 }
 
 message UnLockUserCreditResponse{
