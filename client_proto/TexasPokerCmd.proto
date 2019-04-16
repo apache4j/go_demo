@@ -383,20 +383,15 @@ enum TEXAS_CMD{
     Cmd_CSCancelCallBank = 383;                         //取消上庄排队
     // 牛牛相关协议
     Cmd_CSBullBuyBuyIn = 384;
-    Cmd_CSBullBuyinAction = 385;
     Cmd_CSBullForceStandup = 386;
     Cmd_CSBullGameAction = 387;
-    Cmd_CSBullUseDelayItem = 388;
     Cmd_CSCancelBullGame = 389;
-    Cmd_CSCancelDelegateBullGameRoom = 390;
     Cmd_CSCreateBullGameRoom = 391;
-    Cmd_CSCreateQuickBullGameRoom = 392;
 
     Cmd_CSEnterBullGameRoom = 394;
     Cmd_CSGetBullBillInfoByBillID = 395;
     Cmd_CSGetBullBillInfoByRoomID = 396;
     Cmd_CSGetBullBillInfos = 397;
-    Cmd_CSGetBullGameRoomBaseInfo = 398;
     Cmd_CSGetBullGameRoomInfoByRoomId = 399;
     Cmd_CSGetBullGameRoomLeagueClubs = 400;
     Cmd_CSGetBullStandByList = 401;
@@ -791,20 +786,15 @@ enum TEXAS_CMD{
     Cmd_SCCancelCallBankRsp = 10383;                         //取消上庄排队
     // 牛牛相关协议
     Cmd_SCBullBuyBuyInRsp = 10384;
-    Cmd_SCBullBuyinActionRsp = 10385;
     Cmd_SCBullForceStandupRsp = 10386;
     Cmd_SCBullGameActionRsp = 10387;
-    Cmd_SCBullUseDelayItemRsp = 10388;
     Cmd_SCCancelBullGameRsp = 10389;
-    Cmd_SCCancelDelegateBullGameRoomRsp = 10390;
     Cmd_SCCreateBullGameRoomRsp = 10391;
-    Cmd_SCCreateQuickBullGameRoomRsp = 10392;
 
     Cmd_SCEnterBullGameRoomRsp = 10394;
     Cmd_SCGetBullBillInfoByBillIDRsp = 10395;
     Cmd_SCGetBullBillInfoByRoomIDRsp = 10396;
     Cmd_SCGetBullBillInfosRsp = 10397;
-    Cmd_SCGetBullGameRoomBaseInfoRsp = 10398;
     Cmd_SCGetBullGameRoomInfoByRoomIdRsp = 10399;
     Cmd_SCGetBullGameRoomLeagueClubsRsp = 10400;
     Cmd_SCGetBullStandByListRsp = 10401;

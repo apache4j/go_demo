@@ -158,30 +158,6 @@ enum BULL_USER_GAME_STATE {
     BULL_USER_GAME_STATE_REFLECTED = 4;                      // 玩家思考结束
 };
 
-// 创建BULL快速房间
-message CSCreateQuickBullGameRoom {
-    required int64 uuid = 1;
-    required string sRoomName = 2;                              // 房间名称
-    optional int64 lPoint = 3;                                  // 底分,最小下注额
-    optional int64 lBuyInMultiple = 4;                          // 最小携带,n倍的底分
-    optional BULL_PROGRESSIVE_MODE eBullProgressiveMode = 5;    // 游戏类型
-    optional int32 bAllowChangeCard = 6;                        // 是否允许换牌 默认0不允许
-    optional int64 lRoomTimeLimit = 7;                          // 牌局时间上限，秒
-    optional int32 iRoomSeats = 8;                              // 座位数
-    optional int32 iPlacingTimeUpperLimit = 9;                  // 摆牌轮时间上限
-    optional int32 iCallDealerTimeUpperLimit = 10;              // 抢庄轮时间上限
-    optional int32 iBettingTimeUpperLimit = 11;                 // 下注轮时间上限
-    optional int32 bBuyinControl = 12;                          // 是否开启控制玩家带入
-    optional int32 bIpLimit = 13;                               // 是否开启 IP 限制
-    optional int32 bGpsLimit = 14;                              // 是否开启 GPS 限制
-    optional int32 iPushBetMultiple = 15;                       // 可推注倍数
-};
-
-message SCCreateQuickBullGameRoomRsp {
-    required ERROR_CODE_TYPE eErrCode = 1;
-    optional BullQuickGameRoomInfo stBullQuickGameRoomInfo = 2;
-};
-
 // 开启BULL快速房间内游戏
 message CSStartQuickBullGameRoom {
     required int64 uuid = 1;
@@ -260,17 +236,6 @@ message SCSitDownBullGameRoomRsp {
     optional BullGameRoomInfo stBullGameRoomInfo = 2;               // 离开的牌局信息
 };
 
-// 取消托管BULL房间
-message CSCancelDelegateBullGameRoom {
-    required int64 uuid = 1;
-    required int64 lBullGameRoomId = 2;                             // 房间 ID
-};
-
-message SCCancelDelegateBullGameRoomRsp {
-    required ERROR_CODE_TYPE eErrCode = 1;
-    required int64 lBullGameRoomId = 2;                            // 房间 ID
-};
-
 // 带入BULL房间
 message CSBullBuyBuyIn {
     required int64 uuid = 1;
@@ -312,17 +277,6 @@ message SCPauseBullGameRsp {
     required ERROR_CODE_TYPE eErrCode = 1;
     optional BullGameRoomBaseInfo stBullGameRoomBaseInfo = 2;       // BULL房间基本属性
     optional int64 lGameRoomId = 3;                                 // 房间 ID
-};
-
-// 结束BULL房间
-message CSEndUpBullGame {
-    required int64 uuid = 1;                                        // 房主玩家 ID
-    required int64 lGameRoomId = 2;                                 // 房间 ID
-};
-
-message SCEndUpBullGameRsp {
-    required ERROR_CODE_TYPE eErrCode = 1;
-    optional int64 lGameRoomId = 2;                                 // 房间 ID
 };
 
 // BULL游戏动作
@@ -374,17 +328,6 @@ message SCGetBullGameRoomInfoByRoomIdRsp {
     required ERROR_CODE_TYPE eErrCode = 1;
     optional BullGameRoomInfo stBullGameRoomInfo = 2;
     optional int64 lGameRoomId = 3;
-};
-
-// 获取BULL房间基本属性
-message CSGetBullGameRoomBaseInfo {
-    required int64 lGameRoomId = 1;
-    optional int64 uuid = 2;
-};
-
-message SCGetBullGameRoomBaseInfoRsp {
-    required ERROR_CODE_TYPE eErrCode = 1;
-    optional BullGameRoomBaseInfo stBullGameRoomBaseInfo = 2;
 };
 
 // 获取旁观列表
@@ -448,23 +391,6 @@ message SCLeaveBullGameRoomRsp{
     optional int64 lRoomID = 2;
 };
 
-// 同意 & 拒绝BULL的代入
-message CSBullBuyinAction{
-    required int64 uuid=1;                                      //进行买入控制的用户，即房主
-    required int64 lMsgID=2;                                    //买入控制相关的ID
-    required int64 lGameRoomID=3;                               //进行买入控制的房间
-    required int64 lActionUuid=4;                               //买入请求的用户
-    required BUYIN_CONTROL_TYPE eBuyinControlMessageType=5;     //买入控制处理类型
-};
-
-message SCBullBuyinActionRsp{
-    required ERROR_CODE_TYPE eErrCode=1;
-    optional int64 lActionUuid=2;                               //买入请求的用户
-    optional int64 lGameRoomID=3;                               //上来的房间id
-    optional int64 lMsgID = 4;                                  //本条msg的唯一标识
-    optional BUYIN_CONTROL_TYPE eBuyinControlMessageType=5;     //买入控制处理类型
-};
-
 //强制站起
 message CSBullForceStandup{
     required int64 uuid=1;                                                                      //操作的用户的uuid
@@ -487,25 +413,6 @@ message CSCancelBullGame{
 message SCCancelBullGameRsp{
     required ERROR_CODE_TYPE eErrCode=1;
     optional int64 lGameRoomID = 2;                                                             //用户要解散的牌局
-};
-
-//延时道具
-message CSBullUseDelayItem{
-    required int64 uuid=1;
-    required int64 lGameRoomID=2;
-    optional int64 lBettingID=3;
-};
-
-message SCBullUseDelayItemRsp{
-    required ERROR_CODE_TYPE eErrCode = 1;                                  //0成功，1失败
-    optional UserBaseInfoNet stUserBaseInfoNet = 2;                         //使用后返回的结果
-    optional int64 lBettingID=3;
-    optional int64 lGameRoomID=4;                                           //牌局的id
-    optional int32 iDelayTotalTimes = 5;                                    //已经使用的次数
-    optional int64 lActTime = 6;                                            //用户做动作的时间
-    optional int64 iDelayLong = 7;                                          //延时的长度
-    optional int32 iDelayCost = 8;                                          //延时需要的金币
-    optional int32 iDelaySingleTime = 9;                                    //每次延时的时间
 };
 
 //获取联盟牌局相关的俱乐部
