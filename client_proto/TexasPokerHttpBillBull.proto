@@ -106,3 +106,16 @@ message SCGetBullBillInfoByBillIDRsp {
     optional BullBillBaseInfoNet stBullBillBaseInfoNet = 2;
     optional int32 iShareFlag = 3;                                                          // 是否分享
 };
+
+// 上局回顾 / 查询指定牌局某手数据
+message CSGetPokerBullHandResultByHandID {
+    required int64 uuid = 1;                                                                // 要获取账单的用户
+    required int64 lBillID = 2;                                                             // 账单ID
+    required int64 lHandID = 3;                                                             // 手数ID
+}
+
+message SCGetPokerBullHandResultByHandIDRsp{
+    required ERROR_CODE_TYPE eErrCode = 1;
+    required int64 lBillID = 2;                                                             // 账单ID
+    optional PokerBullHandResult stPokerBullHandResult = 3;                                 // 上局回顾信息
+}
