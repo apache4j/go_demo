@@ -38,8 +38,6 @@
 @class CSAddChatRoomUserBuilder;
 @class CSBullBuyBuyIn;
 @class CSBullBuyBuyInBuilder;
-@class CSBullBuyinAction;
-@class CSBullBuyinActionBuilder;
 @class CSBullChangeCard;
 @class CSBullChangeCardBuilder;
 @class CSBullForceStandup;
@@ -48,8 +46,6 @@
 @class CSBullGameActionBuilder;
 @class CSBullGameRoomStateChangeRsp;
 @class CSBullGameRoomStateChangeRspBuilder;
-@class CSBullUseDelayItem;
-@class CSBullUseDelayItemBuilder;
 @class CSBuyBuyInV2;
 @class CSBuyBuyInV2Builder;
 @class CSBuyInsurance;
@@ -64,8 +60,6 @@
 @class CSBuyinControlMsgRspBuilder;
 @class CSCancelBullGame;
 @class CSCancelBullGameBuilder;
-@class CSCancelDelegateBullGameRoom;
-@class CSCancelDelegateBullGameRoomBuilder;
 @class CSCancelGame;
 @class CSCancelGameBuilder;
 @class CSCheckNicknameStatus;
@@ -76,8 +70,6 @@
 @class CSCreateChatRoomBuilder;
 @class CSCreateGameRoom;
 @class CSCreateGameRoomBuilder;
-@class CSCreateQuickBullGameRoom;
-@class CSCreateQuickBullGameRoomBuilder;
 @class CSCreateQuickGameRoom;
 @class CSCreateQuickGameRoomBuilder;
 @class CSCreateQuickSNGGameRoom;
@@ -88,8 +80,6 @@
 @class CSCreatorInsuranceSettingBuilder;
 @class CSDeleteUserCover;
 @class CSDeleteUserCoverBuilder;
-@class CSEndUpBullGame;
-@class CSEndUpBullGameBuilder;
 @class CSEnterBullGameRoom;
 @class CSEnterBullGameRoomBuilder;
 @class CSEnterGameRoom;
@@ -112,8 +102,6 @@
 @class CSGetBillInfoByRoomIDBuilder;
 @class CSGetBillInfosV3;
 @class CSGetBillInfosV3Builder;
-@class CSGetBullGameRoomBaseInfo;
-@class CSGetBullGameRoomBaseInfoBuilder;
 @class CSGetBullGameRoomInfoByRoomId;
 @class CSGetBullGameRoomInfoByRoomIdBuilder;
 @class CSGetBullGameRoomLeagueClubs;
@@ -540,8 +528,6 @@
 @class SCAddChatRoomUserRspBuilder;
 @class SCBullBuyBuyInRsp;
 @class SCBullBuyBuyInRspBuilder;
-@class SCBullBuyinActionRsp;
-@class SCBullBuyinActionRspBuilder;
 @class SCBullChangeCardRsp;
 @class SCBullChangeCardRspBuilder;
 @class SCBullForceStandupRsp;
@@ -550,8 +536,6 @@
 @class SCBullGameActionRspBuilder;
 @class SCBullGameRoomStateChange;
 @class SCBullGameRoomStateChangeBuilder;
-@class SCBullUseDelayItemRsp;
-@class SCBullUseDelayItemRspBuilder;
 @class SCBuyBuyInV2Rsp;
 @class SCBuyBuyInV2RspBuilder;
 @class SCBuyInsuranceDelayRsp;
@@ -566,8 +550,6 @@
 @class SCBuyinControlMsgBuilder;
 @class SCCancelBullGameRsp;
 @class SCCancelBullGameRspBuilder;
-@class SCCancelDelegateBullGameRoomRsp;
-@class SCCancelDelegateBullGameRoomRspBuilder;
 @class SCCancelGameRsp;
 @class SCCancelGameRspBuilder;
 @class SCCheckNicknameStatusRsp;
@@ -578,8 +560,6 @@
 @class SCCreateChatRoomRspBuilder;
 @class SCCreateGameRoomRsp;
 @class SCCreateGameRoomRspBuilder;
-@class SCCreateQuickBullGameRoomRsp;
-@class SCCreateQuickBullGameRoomRspBuilder;
 @class SCCreateQuickGameRoomRsp;
 @class SCCreateQuickGameRoomRspBuilder;
 @class SCCreateQuickSNGGameRoomRsp;
@@ -590,8 +570,6 @@
 @class SCCreatorInsuranceSettingRspBuilder;
 @class SCDeleteUserCoverRsp;
 @class SCDeleteUserCoverRspBuilder;
-@class SCEndUpBullGameRsp;
-@class SCEndUpBullGameRspBuilder;
 @class SCEnterBullGameRoomRsp;
 @class SCEnterBullGameRoomRspBuilder;
 @class SCEnterGameRoomRsp;
@@ -616,8 +594,6 @@
 @class SCGetBillInfoByRoomIDRspBuilder;
 @class SCGetBillInfosV3Rsp;
 @class SCGetBillInfosV3RspBuilder;
-@class SCGetBullGameRoomBaseInfoRsp;
-@class SCGetBullGameRoomBaseInfoRspBuilder;
 @class SCGetBullGameRoomInfoByRoomIdRsp;
 @class SCGetBullGameRoomInfoByRoomIdRspBuilder;
 @class SCGetBullGameRoomLeagueClubsRsp;
@@ -2064,241 +2040,6 @@ BOOL BULL_GAME_ACT_TYPEIsValidValue(BULL_GAME_ACT_TYPE value);
 - (BullUserGameInfoNetBuilder*) clearBCurrentHighestDealerFail;
 @end
 
-@interface CSCreateQuickBullGameRoom : PBGeneratedMessage {
-@private
-  BOOL hasUuid_:1;
-  BOOL hasLPoint_:1;
-  BOOL hasLBuyInMultiple_:1;
-  BOOL hasLRoomTimeLimit_:1;
-  BOOL hasBAllowChangeCard_:1;
-  BOOL hasIRoomSeats_:1;
-  BOOL hasIPlacingTimeUpperLimit_:1;
-  BOOL hasICallDealerTimeUpperLimit_:1;
-  BOOL hasIBettingTimeUpperLimit_:1;
-  BOOL hasBBuyinControl_:1;
-  BOOL hasBIpLimit_:1;
-  BOOL hasBGpsLimit_:1;
-  BOOL hasIPushBetMultiple_:1;
-  BOOL hasSRoomName_:1;
-  BOOL hasEBullProgressiveMode_:1;
-  SInt64 uuid;
-  SInt64 lPoint;
-  SInt64 lBuyInMultiple;
-  SInt64 lRoomTimeLimit;
-  SInt32 bAllowChangeCard;
-  SInt32 iRoomSeats;
-  SInt32 iPlacingTimeUpperLimit;
-  SInt32 iCallDealerTimeUpperLimit;
-  SInt32 iBettingTimeUpperLimit;
-  SInt32 bBuyinControl;
-  SInt32 bIpLimit;
-  SInt32 bGpsLimit;
-  SInt32 iPushBetMultiple;
-  NSString* sRoomName;
-  BULL_PROGRESSIVE_MODE eBullProgressiveMode;
-}
-- (BOOL) hasUuid;
-- (BOOL) hasSRoomName;
-- (BOOL) hasLPoint;
-- (BOOL) hasLBuyInMultiple;
-- (BOOL) hasEBullProgressiveMode;
-- (BOOL) hasBAllowChangeCard;
-- (BOOL) hasLRoomTimeLimit;
-- (BOOL) hasIRoomSeats;
-- (BOOL) hasIPlacingTimeUpperLimit;
-- (BOOL) hasICallDealerTimeUpperLimit;
-- (BOOL) hasIBettingTimeUpperLimit;
-- (BOOL) hasBBuyinControl;
-- (BOOL) hasBIpLimit;
-- (BOOL) hasBGpsLimit;
-- (BOOL) hasIPushBetMultiple;
-@property (readonly) SInt64 uuid;
-@property (readonly, strong) NSString* sRoomName;
-@property (readonly) SInt64 lPoint;
-@property (readonly) SInt64 lBuyInMultiple;
-@property (readonly) BULL_PROGRESSIVE_MODE eBullProgressiveMode;
-@property (readonly) SInt32 bAllowChangeCard;
-@property (readonly) SInt64 lRoomTimeLimit;
-@property (readonly) SInt32 iRoomSeats;
-@property (readonly) SInt32 iPlacingTimeUpperLimit;
-@property (readonly) SInt32 iCallDealerTimeUpperLimit;
-@property (readonly) SInt32 iBettingTimeUpperLimit;
-@property (readonly) SInt32 bBuyinControl;
-@property (readonly) SInt32 bIpLimit;
-@property (readonly) SInt32 bGpsLimit;
-@property (readonly) SInt32 iPushBetMultiple;
-
-+ (CSCreateQuickBullGameRoom*) defaultInstance;
-- (CSCreateQuickBullGameRoom*) defaultInstance;
-
-- (BOOL) isInitialized;
-- (void) writeToCodedOutputStream:(PBCodedOutputStream*) output;
-- (CSCreateQuickBullGameRoomBuilder*) builder;
-+ (CSCreateQuickBullGameRoomBuilder*) builder;
-+ (CSCreateQuickBullGameRoomBuilder*) builderWithPrototype:(CSCreateQuickBullGameRoom*) prototype;
-- (CSCreateQuickBullGameRoomBuilder*) toBuilder;
-
-+ (CSCreateQuickBullGameRoom*) parseFromData:(NSData*) data;
-+ (CSCreateQuickBullGameRoom*) parseFromData:(NSData*) data extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
-+ (CSCreateQuickBullGameRoom*) parseFromInputStream:(NSInputStream*) input;
-+ (CSCreateQuickBullGameRoom*) parseFromInputStream:(NSInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
-+ (CSCreateQuickBullGameRoom*) parseFromCodedInputStream:(PBCodedInputStream*) input;
-+ (CSCreateQuickBullGameRoom*) parseFromCodedInputStream:(PBCodedInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
-@end
-
-@interface CSCreateQuickBullGameRoomBuilder : PBGeneratedMessageBuilder {
-@private
-  CSCreateQuickBullGameRoom* result;
-}
-
-- (CSCreateQuickBullGameRoom*) defaultInstance;
-
-- (CSCreateQuickBullGameRoomBuilder*) clear;
-- (CSCreateQuickBullGameRoomBuilder*) clone;
-
-- (CSCreateQuickBullGameRoom*) build;
-- (CSCreateQuickBullGameRoom*) buildPartial;
-
-- (CSCreateQuickBullGameRoomBuilder*) mergeFrom:(CSCreateQuickBullGameRoom*) other;
-- (CSCreateQuickBullGameRoomBuilder*) mergeFromCodedInputStream:(PBCodedInputStream*) input;
-- (CSCreateQuickBullGameRoomBuilder*) mergeFromCodedInputStream:(PBCodedInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
-
-- (BOOL) hasUuid;
-- (SInt64) uuid;
-- (CSCreateQuickBullGameRoomBuilder*) setUuid:(SInt64) value;
-- (CSCreateQuickBullGameRoomBuilder*) clearUuid;
-
-- (BOOL) hasSRoomName;
-- (NSString*) sRoomName;
-- (CSCreateQuickBullGameRoomBuilder*) setSRoomName:(NSString*) value;
-- (CSCreateQuickBullGameRoomBuilder*) clearSRoomName;
-
-- (BOOL) hasLPoint;
-- (SInt64) lPoint;
-- (CSCreateQuickBullGameRoomBuilder*) setLPoint:(SInt64) value;
-- (CSCreateQuickBullGameRoomBuilder*) clearLPoint;
-
-- (BOOL) hasLBuyInMultiple;
-- (SInt64) lBuyInMultiple;
-- (CSCreateQuickBullGameRoomBuilder*) setLBuyInMultiple:(SInt64) value;
-- (CSCreateQuickBullGameRoomBuilder*) clearLBuyInMultiple;
-
-- (BOOL) hasEBullProgressiveMode;
-- (BULL_PROGRESSIVE_MODE) eBullProgressiveMode;
-- (CSCreateQuickBullGameRoomBuilder*) setEBullProgressiveMode:(BULL_PROGRESSIVE_MODE) value;
-- (CSCreateQuickBullGameRoomBuilder*) clearEBullProgressiveMode;
-
-- (BOOL) hasBAllowChangeCard;
-- (SInt32) bAllowChangeCard;
-- (CSCreateQuickBullGameRoomBuilder*) setBAllowChangeCard:(SInt32) value;
-- (CSCreateQuickBullGameRoomBuilder*) clearBAllowChangeCard;
-
-- (BOOL) hasLRoomTimeLimit;
-- (SInt64) lRoomTimeLimit;
-- (CSCreateQuickBullGameRoomBuilder*) setLRoomTimeLimit:(SInt64) value;
-- (CSCreateQuickBullGameRoomBuilder*) clearLRoomTimeLimit;
-
-- (BOOL) hasIRoomSeats;
-- (SInt32) iRoomSeats;
-- (CSCreateQuickBullGameRoomBuilder*) setIRoomSeats:(SInt32) value;
-- (CSCreateQuickBullGameRoomBuilder*) clearIRoomSeats;
-
-- (BOOL) hasIPlacingTimeUpperLimit;
-- (SInt32) iPlacingTimeUpperLimit;
-- (CSCreateQuickBullGameRoomBuilder*) setIPlacingTimeUpperLimit:(SInt32) value;
-- (CSCreateQuickBullGameRoomBuilder*) clearIPlacingTimeUpperLimit;
-
-- (BOOL) hasICallDealerTimeUpperLimit;
-- (SInt32) iCallDealerTimeUpperLimit;
-- (CSCreateQuickBullGameRoomBuilder*) setICallDealerTimeUpperLimit:(SInt32) value;
-- (CSCreateQuickBullGameRoomBuilder*) clearICallDealerTimeUpperLimit;
-
-- (BOOL) hasIBettingTimeUpperLimit;
-- (SInt32) iBettingTimeUpperLimit;
-- (CSCreateQuickBullGameRoomBuilder*) setIBettingTimeUpperLimit:(SInt32) value;
-- (CSCreateQuickBullGameRoomBuilder*) clearIBettingTimeUpperLimit;
-
-- (BOOL) hasBBuyinControl;
-- (SInt32) bBuyinControl;
-- (CSCreateQuickBullGameRoomBuilder*) setBBuyinControl:(SInt32) value;
-- (CSCreateQuickBullGameRoomBuilder*) clearBBuyinControl;
-
-- (BOOL) hasBIpLimit;
-- (SInt32) bIpLimit;
-- (CSCreateQuickBullGameRoomBuilder*) setBIpLimit:(SInt32) value;
-- (CSCreateQuickBullGameRoomBuilder*) clearBIpLimit;
-
-- (BOOL) hasBGpsLimit;
-- (SInt32) bGpsLimit;
-- (CSCreateQuickBullGameRoomBuilder*) setBGpsLimit:(SInt32) value;
-- (CSCreateQuickBullGameRoomBuilder*) clearBGpsLimit;
-
-- (BOOL) hasIPushBetMultiple;
-- (SInt32) iPushBetMultiple;
-- (CSCreateQuickBullGameRoomBuilder*) setIPushBetMultiple:(SInt32) value;
-- (CSCreateQuickBullGameRoomBuilder*) clearIPushBetMultiple;
-@end
-
-@interface SCCreateQuickBullGameRoomRsp : PBGeneratedMessage {
-@private
-  BOOL hasStBullQuickGameRoomInfo_:1;
-  BOOL hasEErrCode_:1;
-  BullQuickGameRoomInfo* stBullQuickGameRoomInfo;
-  ERROR_CODE_TYPE eErrCode;
-}
-- (BOOL) hasEErrCode;
-- (BOOL) hasStBullQuickGameRoomInfo;
-@property (readonly) ERROR_CODE_TYPE eErrCode;
-@property (readonly, strong) BullQuickGameRoomInfo* stBullQuickGameRoomInfo;
-
-+ (SCCreateQuickBullGameRoomRsp*) defaultInstance;
-- (SCCreateQuickBullGameRoomRsp*) defaultInstance;
-
-- (BOOL) isInitialized;
-- (void) writeToCodedOutputStream:(PBCodedOutputStream*) output;
-- (SCCreateQuickBullGameRoomRspBuilder*) builder;
-+ (SCCreateQuickBullGameRoomRspBuilder*) builder;
-+ (SCCreateQuickBullGameRoomRspBuilder*) builderWithPrototype:(SCCreateQuickBullGameRoomRsp*) prototype;
-- (SCCreateQuickBullGameRoomRspBuilder*) toBuilder;
-
-+ (SCCreateQuickBullGameRoomRsp*) parseFromData:(NSData*) data;
-+ (SCCreateQuickBullGameRoomRsp*) parseFromData:(NSData*) data extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
-+ (SCCreateQuickBullGameRoomRsp*) parseFromInputStream:(NSInputStream*) input;
-+ (SCCreateQuickBullGameRoomRsp*) parseFromInputStream:(NSInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
-+ (SCCreateQuickBullGameRoomRsp*) parseFromCodedInputStream:(PBCodedInputStream*) input;
-+ (SCCreateQuickBullGameRoomRsp*) parseFromCodedInputStream:(PBCodedInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
-@end
-
-@interface SCCreateQuickBullGameRoomRspBuilder : PBGeneratedMessageBuilder {
-@private
-  SCCreateQuickBullGameRoomRsp* result;
-}
-
-- (SCCreateQuickBullGameRoomRsp*) defaultInstance;
-
-- (SCCreateQuickBullGameRoomRspBuilder*) clear;
-- (SCCreateQuickBullGameRoomRspBuilder*) clone;
-
-- (SCCreateQuickBullGameRoomRsp*) build;
-- (SCCreateQuickBullGameRoomRsp*) buildPartial;
-
-- (SCCreateQuickBullGameRoomRspBuilder*) mergeFrom:(SCCreateQuickBullGameRoomRsp*) other;
-- (SCCreateQuickBullGameRoomRspBuilder*) mergeFromCodedInputStream:(PBCodedInputStream*) input;
-- (SCCreateQuickBullGameRoomRspBuilder*) mergeFromCodedInputStream:(PBCodedInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
-
-- (BOOL) hasEErrCode;
-- (ERROR_CODE_TYPE) eErrCode;
-- (SCCreateQuickBullGameRoomRspBuilder*) setEErrCode:(ERROR_CODE_TYPE) value;
-- (SCCreateQuickBullGameRoomRspBuilder*) clearEErrCode;
-
-- (BOOL) hasStBullQuickGameRoomInfo;
-- (BullQuickGameRoomInfo*) stBullQuickGameRoomInfo;
-- (SCCreateQuickBullGameRoomRspBuilder*) setStBullQuickGameRoomInfo:(BullQuickGameRoomInfo*) value;
-- (SCCreateQuickBullGameRoomRspBuilder*) setStBullQuickGameRoomInfoBuilder:(BullQuickGameRoomInfoBuilder*) builderForValue;
-- (SCCreateQuickBullGameRoomRspBuilder*) mergeStBullQuickGameRoomInfo:(BullQuickGameRoomInfo*) value;
-- (SCCreateQuickBullGameRoomRspBuilder*) clearStBullQuickGameRoomInfo;
-@end
-
 @interface CSStartQuickBullGameRoom : PBGeneratedMessage {
 @private
   BOOL hasUuid_:1;
@@ -3087,122 +2828,6 @@ BOOL BULL_GAME_ACT_TYPEIsValidValue(BULL_GAME_ACT_TYPE value);
 - (SCSitDownBullGameRoomRspBuilder*) clearStBullGameRoomInfo;
 @end
 
-@interface CSCancelDelegateBullGameRoom : PBGeneratedMessage {
-@private
-  BOOL hasUuid_:1;
-  BOOL hasLBullGameRoomId_:1;
-  SInt64 uuid;
-  SInt64 lBullGameRoomId;
-}
-- (BOOL) hasUuid;
-- (BOOL) hasLBullGameRoomId;
-@property (readonly) SInt64 uuid;
-@property (readonly) SInt64 lBullGameRoomId;
-
-+ (CSCancelDelegateBullGameRoom*) defaultInstance;
-- (CSCancelDelegateBullGameRoom*) defaultInstance;
-
-- (BOOL) isInitialized;
-- (void) writeToCodedOutputStream:(PBCodedOutputStream*) output;
-- (CSCancelDelegateBullGameRoomBuilder*) builder;
-+ (CSCancelDelegateBullGameRoomBuilder*) builder;
-+ (CSCancelDelegateBullGameRoomBuilder*) builderWithPrototype:(CSCancelDelegateBullGameRoom*) prototype;
-- (CSCancelDelegateBullGameRoomBuilder*) toBuilder;
-
-+ (CSCancelDelegateBullGameRoom*) parseFromData:(NSData*) data;
-+ (CSCancelDelegateBullGameRoom*) parseFromData:(NSData*) data extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
-+ (CSCancelDelegateBullGameRoom*) parseFromInputStream:(NSInputStream*) input;
-+ (CSCancelDelegateBullGameRoom*) parseFromInputStream:(NSInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
-+ (CSCancelDelegateBullGameRoom*) parseFromCodedInputStream:(PBCodedInputStream*) input;
-+ (CSCancelDelegateBullGameRoom*) parseFromCodedInputStream:(PBCodedInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
-@end
-
-@interface CSCancelDelegateBullGameRoomBuilder : PBGeneratedMessageBuilder {
-@private
-  CSCancelDelegateBullGameRoom* result;
-}
-
-- (CSCancelDelegateBullGameRoom*) defaultInstance;
-
-- (CSCancelDelegateBullGameRoomBuilder*) clear;
-- (CSCancelDelegateBullGameRoomBuilder*) clone;
-
-- (CSCancelDelegateBullGameRoom*) build;
-- (CSCancelDelegateBullGameRoom*) buildPartial;
-
-- (CSCancelDelegateBullGameRoomBuilder*) mergeFrom:(CSCancelDelegateBullGameRoom*) other;
-- (CSCancelDelegateBullGameRoomBuilder*) mergeFromCodedInputStream:(PBCodedInputStream*) input;
-- (CSCancelDelegateBullGameRoomBuilder*) mergeFromCodedInputStream:(PBCodedInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
-
-- (BOOL) hasUuid;
-- (SInt64) uuid;
-- (CSCancelDelegateBullGameRoomBuilder*) setUuid:(SInt64) value;
-- (CSCancelDelegateBullGameRoomBuilder*) clearUuid;
-
-- (BOOL) hasLBullGameRoomId;
-- (SInt64) lBullGameRoomId;
-- (CSCancelDelegateBullGameRoomBuilder*) setLBullGameRoomId:(SInt64) value;
-- (CSCancelDelegateBullGameRoomBuilder*) clearLBullGameRoomId;
-@end
-
-@interface SCCancelDelegateBullGameRoomRsp : PBGeneratedMessage {
-@private
-  BOOL hasLBullGameRoomId_:1;
-  BOOL hasEErrCode_:1;
-  SInt64 lBullGameRoomId;
-  ERROR_CODE_TYPE eErrCode;
-}
-- (BOOL) hasEErrCode;
-- (BOOL) hasLBullGameRoomId;
-@property (readonly) ERROR_CODE_TYPE eErrCode;
-@property (readonly) SInt64 lBullGameRoomId;
-
-+ (SCCancelDelegateBullGameRoomRsp*) defaultInstance;
-- (SCCancelDelegateBullGameRoomRsp*) defaultInstance;
-
-- (BOOL) isInitialized;
-- (void) writeToCodedOutputStream:(PBCodedOutputStream*) output;
-- (SCCancelDelegateBullGameRoomRspBuilder*) builder;
-+ (SCCancelDelegateBullGameRoomRspBuilder*) builder;
-+ (SCCancelDelegateBullGameRoomRspBuilder*) builderWithPrototype:(SCCancelDelegateBullGameRoomRsp*) prototype;
-- (SCCancelDelegateBullGameRoomRspBuilder*) toBuilder;
-
-+ (SCCancelDelegateBullGameRoomRsp*) parseFromData:(NSData*) data;
-+ (SCCancelDelegateBullGameRoomRsp*) parseFromData:(NSData*) data extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
-+ (SCCancelDelegateBullGameRoomRsp*) parseFromInputStream:(NSInputStream*) input;
-+ (SCCancelDelegateBullGameRoomRsp*) parseFromInputStream:(NSInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
-+ (SCCancelDelegateBullGameRoomRsp*) parseFromCodedInputStream:(PBCodedInputStream*) input;
-+ (SCCancelDelegateBullGameRoomRsp*) parseFromCodedInputStream:(PBCodedInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
-@end
-
-@interface SCCancelDelegateBullGameRoomRspBuilder : PBGeneratedMessageBuilder {
-@private
-  SCCancelDelegateBullGameRoomRsp* result;
-}
-
-- (SCCancelDelegateBullGameRoomRsp*) defaultInstance;
-
-- (SCCancelDelegateBullGameRoomRspBuilder*) clear;
-- (SCCancelDelegateBullGameRoomRspBuilder*) clone;
-
-- (SCCancelDelegateBullGameRoomRsp*) build;
-- (SCCancelDelegateBullGameRoomRsp*) buildPartial;
-
-- (SCCancelDelegateBullGameRoomRspBuilder*) mergeFrom:(SCCancelDelegateBullGameRoomRsp*) other;
-- (SCCancelDelegateBullGameRoomRspBuilder*) mergeFromCodedInputStream:(PBCodedInputStream*) input;
-- (SCCancelDelegateBullGameRoomRspBuilder*) mergeFromCodedInputStream:(PBCodedInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
-
-- (BOOL) hasEErrCode;
-- (ERROR_CODE_TYPE) eErrCode;
-- (SCCancelDelegateBullGameRoomRspBuilder*) setEErrCode:(ERROR_CODE_TYPE) value;
-- (SCCancelDelegateBullGameRoomRspBuilder*) clearEErrCode;
-
-- (BOOL) hasLBullGameRoomId;
-- (SInt64) lBullGameRoomId;
-- (SCCancelDelegateBullGameRoomRspBuilder*) setLBullGameRoomId:(SInt64) value;
-- (SCCancelDelegateBullGameRoomRspBuilder*) clearLBullGameRoomId;
-@end
-
 @interface CSBullBuyBuyIn : PBGeneratedMessage {
 @private
   BOOL hasUuid_:1;
@@ -3647,122 +3272,6 @@ BOOL BULL_GAME_ACT_TYPEIsValidValue(BULL_GAME_ACT_TYPE value);
 - (SInt64) lGameRoomId;
 - (SCPauseBullGameRspBuilder*) setLGameRoomId:(SInt64) value;
 - (SCPauseBullGameRspBuilder*) clearLGameRoomId;
-@end
-
-@interface CSEndUpBullGame : PBGeneratedMessage {
-@private
-  BOOL hasUuid_:1;
-  BOOL hasLGameRoomId_:1;
-  SInt64 uuid;
-  SInt64 lGameRoomId;
-}
-- (BOOL) hasUuid;
-- (BOOL) hasLGameRoomId;
-@property (readonly) SInt64 uuid;
-@property (readonly) SInt64 lGameRoomId;
-
-+ (CSEndUpBullGame*) defaultInstance;
-- (CSEndUpBullGame*) defaultInstance;
-
-- (BOOL) isInitialized;
-- (void) writeToCodedOutputStream:(PBCodedOutputStream*) output;
-- (CSEndUpBullGameBuilder*) builder;
-+ (CSEndUpBullGameBuilder*) builder;
-+ (CSEndUpBullGameBuilder*) builderWithPrototype:(CSEndUpBullGame*) prototype;
-- (CSEndUpBullGameBuilder*) toBuilder;
-
-+ (CSEndUpBullGame*) parseFromData:(NSData*) data;
-+ (CSEndUpBullGame*) parseFromData:(NSData*) data extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
-+ (CSEndUpBullGame*) parseFromInputStream:(NSInputStream*) input;
-+ (CSEndUpBullGame*) parseFromInputStream:(NSInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
-+ (CSEndUpBullGame*) parseFromCodedInputStream:(PBCodedInputStream*) input;
-+ (CSEndUpBullGame*) parseFromCodedInputStream:(PBCodedInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
-@end
-
-@interface CSEndUpBullGameBuilder : PBGeneratedMessageBuilder {
-@private
-  CSEndUpBullGame* result;
-}
-
-- (CSEndUpBullGame*) defaultInstance;
-
-- (CSEndUpBullGameBuilder*) clear;
-- (CSEndUpBullGameBuilder*) clone;
-
-- (CSEndUpBullGame*) build;
-- (CSEndUpBullGame*) buildPartial;
-
-- (CSEndUpBullGameBuilder*) mergeFrom:(CSEndUpBullGame*) other;
-- (CSEndUpBullGameBuilder*) mergeFromCodedInputStream:(PBCodedInputStream*) input;
-- (CSEndUpBullGameBuilder*) mergeFromCodedInputStream:(PBCodedInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
-
-- (BOOL) hasUuid;
-- (SInt64) uuid;
-- (CSEndUpBullGameBuilder*) setUuid:(SInt64) value;
-- (CSEndUpBullGameBuilder*) clearUuid;
-
-- (BOOL) hasLGameRoomId;
-- (SInt64) lGameRoomId;
-- (CSEndUpBullGameBuilder*) setLGameRoomId:(SInt64) value;
-- (CSEndUpBullGameBuilder*) clearLGameRoomId;
-@end
-
-@interface SCEndUpBullGameRsp : PBGeneratedMessage {
-@private
-  BOOL hasLGameRoomId_:1;
-  BOOL hasEErrCode_:1;
-  SInt64 lGameRoomId;
-  ERROR_CODE_TYPE eErrCode;
-}
-- (BOOL) hasEErrCode;
-- (BOOL) hasLGameRoomId;
-@property (readonly) ERROR_CODE_TYPE eErrCode;
-@property (readonly) SInt64 lGameRoomId;
-
-+ (SCEndUpBullGameRsp*) defaultInstance;
-- (SCEndUpBullGameRsp*) defaultInstance;
-
-- (BOOL) isInitialized;
-- (void) writeToCodedOutputStream:(PBCodedOutputStream*) output;
-- (SCEndUpBullGameRspBuilder*) builder;
-+ (SCEndUpBullGameRspBuilder*) builder;
-+ (SCEndUpBullGameRspBuilder*) builderWithPrototype:(SCEndUpBullGameRsp*) prototype;
-- (SCEndUpBullGameRspBuilder*) toBuilder;
-
-+ (SCEndUpBullGameRsp*) parseFromData:(NSData*) data;
-+ (SCEndUpBullGameRsp*) parseFromData:(NSData*) data extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
-+ (SCEndUpBullGameRsp*) parseFromInputStream:(NSInputStream*) input;
-+ (SCEndUpBullGameRsp*) parseFromInputStream:(NSInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
-+ (SCEndUpBullGameRsp*) parseFromCodedInputStream:(PBCodedInputStream*) input;
-+ (SCEndUpBullGameRsp*) parseFromCodedInputStream:(PBCodedInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
-@end
-
-@interface SCEndUpBullGameRspBuilder : PBGeneratedMessageBuilder {
-@private
-  SCEndUpBullGameRsp* result;
-}
-
-- (SCEndUpBullGameRsp*) defaultInstance;
-
-- (SCEndUpBullGameRspBuilder*) clear;
-- (SCEndUpBullGameRspBuilder*) clone;
-
-- (SCEndUpBullGameRsp*) build;
-- (SCEndUpBullGameRsp*) buildPartial;
-
-- (SCEndUpBullGameRspBuilder*) mergeFrom:(SCEndUpBullGameRsp*) other;
-- (SCEndUpBullGameRspBuilder*) mergeFromCodedInputStream:(PBCodedInputStream*) input;
-- (SCEndUpBullGameRspBuilder*) mergeFromCodedInputStream:(PBCodedInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
-
-- (BOOL) hasEErrCode;
-- (ERROR_CODE_TYPE) eErrCode;
-- (SCEndUpBullGameRspBuilder*) setEErrCode:(ERROR_CODE_TYPE) value;
-- (SCEndUpBullGameRspBuilder*) clearEErrCode;
-
-- (BOOL) hasLGameRoomId;
-- (SInt64) lGameRoomId;
-- (SCEndUpBullGameRspBuilder*) setLGameRoomId:(SInt64) value;
-- (SCEndUpBullGameRspBuilder*) clearLGameRoomId;
 @end
 
 @interface CSBullGameAction : PBGeneratedMessage {
@@ -4213,124 +3722,6 @@ BOOL BULL_GAME_ACT_TYPEIsValidValue(BULL_GAME_ACT_TYPE value);
 - (SInt64) lGameRoomId;
 - (SCGetBullGameRoomInfoByRoomIdRspBuilder*) setLGameRoomId:(SInt64) value;
 - (SCGetBullGameRoomInfoByRoomIdRspBuilder*) clearLGameRoomId;
-@end
-
-@interface CSGetBullGameRoomBaseInfo : PBGeneratedMessage {
-@private
-  BOOL hasLGameRoomId_:1;
-  BOOL hasUuid_:1;
-  SInt64 lGameRoomId;
-  SInt64 uuid;
-}
-- (BOOL) hasLGameRoomId;
-- (BOOL) hasUuid;
-@property (readonly) SInt64 lGameRoomId;
-@property (readonly) SInt64 uuid;
-
-+ (CSGetBullGameRoomBaseInfo*) defaultInstance;
-- (CSGetBullGameRoomBaseInfo*) defaultInstance;
-
-- (BOOL) isInitialized;
-- (void) writeToCodedOutputStream:(PBCodedOutputStream*) output;
-- (CSGetBullGameRoomBaseInfoBuilder*) builder;
-+ (CSGetBullGameRoomBaseInfoBuilder*) builder;
-+ (CSGetBullGameRoomBaseInfoBuilder*) builderWithPrototype:(CSGetBullGameRoomBaseInfo*) prototype;
-- (CSGetBullGameRoomBaseInfoBuilder*) toBuilder;
-
-+ (CSGetBullGameRoomBaseInfo*) parseFromData:(NSData*) data;
-+ (CSGetBullGameRoomBaseInfo*) parseFromData:(NSData*) data extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
-+ (CSGetBullGameRoomBaseInfo*) parseFromInputStream:(NSInputStream*) input;
-+ (CSGetBullGameRoomBaseInfo*) parseFromInputStream:(NSInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
-+ (CSGetBullGameRoomBaseInfo*) parseFromCodedInputStream:(PBCodedInputStream*) input;
-+ (CSGetBullGameRoomBaseInfo*) parseFromCodedInputStream:(PBCodedInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
-@end
-
-@interface CSGetBullGameRoomBaseInfoBuilder : PBGeneratedMessageBuilder {
-@private
-  CSGetBullGameRoomBaseInfo* result;
-}
-
-- (CSGetBullGameRoomBaseInfo*) defaultInstance;
-
-- (CSGetBullGameRoomBaseInfoBuilder*) clear;
-- (CSGetBullGameRoomBaseInfoBuilder*) clone;
-
-- (CSGetBullGameRoomBaseInfo*) build;
-- (CSGetBullGameRoomBaseInfo*) buildPartial;
-
-- (CSGetBullGameRoomBaseInfoBuilder*) mergeFrom:(CSGetBullGameRoomBaseInfo*) other;
-- (CSGetBullGameRoomBaseInfoBuilder*) mergeFromCodedInputStream:(PBCodedInputStream*) input;
-- (CSGetBullGameRoomBaseInfoBuilder*) mergeFromCodedInputStream:(PBCodedInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
-
-- (BOOL) hasLGameRoomId;
-- (SInt64) lGameRoomId;
-- (CSGetBullGameRoomBaseInfoBuilder*) setLGameRoomId:(SInt64) value;
-- (CSGetBullGameRoomBaseInfoBuilder*) clearLGameRoomId;
-
-- (BOOL) hasUuid;
-- (SInt64) uuid;
-- (CSGetBullGameRoomBaseInfoBuilder*) setUuid:(SInt64) value;
-- (CSGetBullGameRoomBaseInfoBuilder*) clearUuid;
-@end
-
-@interface SCGetBullGameRoomBaseInfoRsp : PBGeneratedMessage {
-@private
-  BOOL hasStBullGameRoomBaseInfo_:1;
-  BOOL hasEErrCode_:1;
-  BullGameRoomBaseInfo* stBullGameRoomBaseInfo;
-  ERROR_CODE_TYPE eErrCode;
-}
-- (BOOL) hasEErrCode;
-- (BOOL) hasStBullGameRoomBaseInfo;
-@property (readonly) ERROR_CODE_TYPE eErrCode;
-@property (readonly, strong) BullGameRoomBaseInfo* stBullGameRoomBaseInfo;
-
-+ (SCGetBullGameRoomBaseInfoRsp*) defaultInstance;
-- (SCGetBullGameRoomBaseInfoRsp*) defaultInstance;
-
-- (BOOL) isInitialized;
-- (void) writeToCodedOutputStream:(PBCodedOutputStream*) output;
-- (SCGetBullGameRoomBaseInfoRspBuilder*) builder;
-+ (SCGetBullGameRoomBaseInfoRspBuilder*) builder;
-+ (SCGetBullGameRoomBaseInfoRspBuilder*) builderWithPrototype:(SCGetBullGameRoomBaseInfoRsp*) prototype;
-- (SCGetBullGameRoomBaseInfoRspBuilder*) toBuilder;
-
-+ (SCGetBullGameRoomBaseInfoRsp*) parseFromData:(NSData*) data;
-+ (SCGetBullGameRoomBaseInfoRsp*) parseFromData:(NSData*) data extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
-+ (SCGetBullGameRoomBaseInfoRsp*) parseFromInputStream:(NSInputStream*) input;
-+ (SCGetBullGameRoomBaseInfoRsp*) parseFromInputStream:(NSInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
-+ (SCGetBullGameRoomBaseInfoRsp*) parseFromCodedInputStream:(PBCodedInputStream*) input;
-+ (SCGetBullGameRoomBaseInfoRsp*) parseFromCodedInputStream:(PBCodedInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
-@end
-
-@interface SCGetBullGameRoomBaseInfoRspBuilder : PBGeneratedMessageBuilder {
-@private
-  SCGetBullGameRoomBaseInfoRsp* result;
-}
-
-- (SCGetBullGameRoomBaseInfoRsp*) defaultInstance;
-
-- (SCGetBullGameRoomBaseInfoRspBuilder*) clear;
-- (SCGetBullGameRoomBaseInfoRspBuilder*) clone;
-
-- (SCGetBullGameRoomBaseInfoRsp*) build;
-- (SCGetBullGameRoomBaseInfoRsp*) buildPartial;
-
-- (SCGetBullGameRoomBaseInfoRspBuilder*) mergeFrom:(SCGetBullGameRoomBaseInfoRsp*) other;
-- (SCGetBullGameRoomBaseInfoRspBuilder*) mergeFromCodedInputStream:(PBCodedInputStream*) input;
-- (SCGetBullGameRoomBaseInfoRspBuilder*) mergeFromCodedInputStream:(PBCodedInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
-
-- (BOOL) hasEErrCode;
-- (ERROR_CODE_TYPE) eErrCode;
-- (SCGetBullGameRoomBaseInfoRspBuilder*) setEErrCode:(ERROR_CODE_TYPE) value;
-- (SCGetBullGameRoomBaseInfoRspBuilder*) clearEErrCode;
-
-- (BOOL) hasStBullGameRoomBaseInfo;
-- (BullGameRoomBaseInfo*) stBullGameRoomBaseInfo;
-- (SCGetBullGameRoomBaseInfoRspBuilder*) setStBullGameRoomBaseInfo:(BullGameRoomBaseInfo*) value;
-- (SCGetBullGameRoomBaseInfoRspBuilder*) setStBullGameRoomBaseInfoBuilder:(BullGameRoomBaseInfoBuilder*) builderForValue;
-- (SCGetBullGameRoomBaseInfoRspBuilder*) mergeStBullGameRoomBaseInfo:(BullGameRoomBaseInfo*) value;
-- (SCGetBullGameRoomBaseInfoRspBuilder*) clearStBullGameRoomBaseInfo;
 @end
 
 @interface CSGetBullStandByUuids : PBGeneratedMessage {
@@ -4952,176 +4343,6 @@ BOOL BULL_GAME_ACT_TYPEIsValidValue(BULL_GAME_ACT_TYPE value);
 - (SCLeaveBullGameRoomRspBuilder*) clearLRoomId;
 @end
 
-@interface CSBullBuyinAction : PBGeneratedMessage {
-@private
-  BOOL hasUuid_:1;
-  BOOL hasLMsgId_:1;
-  BOOL hasLGameRoomId_:1;
-  BOOL hasLActionUuid_:1;
-  BOOL hasEBuyinControlMessageType_:1;
-  SInt64 uuid;
-  SInt64 lMsgId;
-  SInt64 lGameRoomId;
-  SInt64 lActionUuid;
-  BUYIN_CONTROL_TYPE eBuyinControlMessageType;
-}
-- (BOOL) hasUuid;
-- (BOOL) hasLMsgId;
-- (BOOL) hasLGameRoomId;
-- (BOOL) hasLActionUuid;
-- (BOOL) hasEBuyinControlMessageType;
-@property (readonly) SInt64 uuid;
-@property (readonly) SInt64 lMsgId;
-@property (readonly) SInt64 lGameRoomId;
-@property (readonly) SInt64 lActionUuid;
-@property (readonly) BUYIN_CONTROL_TYPE eBuyinControlMessageType;
-
-+ (CSBullBuyinAction*) defaultInstance;
-- (CSBullBuyinAction*) defaultInstance;
-
-- (BOOL) isInitialized;
-- (void) writeToCodedOutputStream:(PBCodedOutputStream*) output;
-- (CSBullBuyinActionBuilder*) builder;
-+ (CSBullBuyinActionBuilder*) builder;
-+ (CSBullBuyinActionBuilder*) builderWithPrototype:(CSBullBuyinAction*) prototype;
-- (CSBullBuyinActionBuilder*) toBuilder;
-
-+ (CSBullBuyinAction*) parseFromData:(NSData*) data;
-+ (CSBullBuyinAction*) parseFromData:(NSData*) data extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
-+ (CSBullBuyinAction*) parseFromInputStream:(NSInputStream*) input;
-+ (CSBullBuyinAction*) parseFromInputStream:(NSInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
-+ (CSBullBuyinAction*) parseFromCodedInputStream:(PBCodedInputStream*) input;
-+ (CSBullBuyinAction*) parseFromCodedInputStream:(PBCodedInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
-@end
-
-@interface CSBullBuyinActionBuilder : PBGeneratedMessageBuilder {
-@private
-  CSBullBuyinAction* result;
-}
-
-- (CSBullBuyinAction*) defaultInstance;
-
-- (CSBullBuyinActionBuilder*) clear;
-- (CSBullBuyinActionBuilder*) clone;
-
-- (CSBullBuyinAction*) build;
-- (CSBullBuyinAction*) buildPartial;
-
-- (CSBullBuyinActionBuilder*) mergeFrom:(CSBullBuyinAction*) other;
-- (CSBullBuyinActionBuilder*) mergeFromCodedInputStream:(PBCodedInputStream*) input;
-- (CSBullBuyinActionBuilder*) mergeFromCodedInputStream:(PBCodedInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
-
-- (BOOL) hasUuid;
-- (SInt64) uuid;
-- (CSBullBuyinActionBuilder*) setUuid:(SInt64) value;
-- (CSBullBuyinActionBuilder*) clearUuid;
-
-- (BOOL) hasLMsgId;
-- (SInt64) lMsgId;
-- (CSBullBuyinActionBuilder*) setLMsgId:(SInt64) value;
-- (CSBullBuyinActionBuilder*) clearLMsgId;
-
-- (BOOL) hasLGameRoomId;
-- (SInt64) lGameRoomId;
-- (CSBullBuyinActionBuilder*) setLGameRoomId:(SInt64) value;
-- (CSBullBuyinActionBuilder*) clearLGameRoomId;
-
-- (BOOL) hasLActionUuid;
-- (SInt64) lActionUuid;
-- (CSBullBuyinActionBuilder*) setLActionUuid:(SInt64) value;
-- (CSBullBuyinActionBuilder*) clearLActionUuid;
-
-- (BOOL) hasEBuyinControlMessageType;
-- (BUYIN_CONTROL_TYPE) eBuyinControlMessageType;
-- (CSBullBuyinActionBuilder*) setEBuyinControlMessageType:(BUYIN_CONTROL_TYPE) value;
-- (CSBullBuyinActionBuilder*) clearEBuyinControlMessageType;
-@end
-
-@interface SCBullBuyinActionRsp : PBGeneratedMessage {
-@private
-  BOOL hasLActionUuid_:1;
-  BOOL hasLGameRoomId_:1;
-  BOOL hasLMsgId_:1;
-  BOOL hasEErrCode_:1;
-  BOOL hasEBuyinControlMessageType_:1;
-  SInt64 lActionUuid;
-  SInt64 lGameRoomId;
-  SInt64 lMsgId;
-  ERROR_CODE_TYPE eErrCode;
-  BUYIN_CONTROL_TYPE eBuyinControlMessageType;
-}
-- (BOOL) hasEErrCode;
-- (BOOL) hasLActionUuid;
-- (BOOL) hasLGameRoomId;
-- (BOOL) hasLMsgId;
-- (BOOL) hasEBuyinControlMessageType;
-@property (readonly) ERROR_CODE_TYPE eErrCode;
-@property (readonly) SInt64 lActionUuid;
-@property (readonly) SInt64 lGameRoomId;
-@property (readonly) SInt64 lMsgId;
-@property (readonly) BUYIN_CONTROL_TYPE eBuyinControlMessageType;
-
-+ (SCBullBuyinActionRsp*) defaultInstance;
-- (SCBullBuyinActionRsp*) defaultInstance;
-
-- (BOOL) isInitialized;
-- (void) writeToCodedOutputStream:(PBCodedOutputStream*) output;
-- (SCBullBuyinActionRspBuilder*) builder;
-+ (SCBullBuyinActionRspBuilder*) builder;
-+ (SCBullBuyinActionRspBuilder*) builderWithPrototype:(SCBullBuyinActionRsp*) prototype;
-- (SCBullBuyinActionRspBuilder*) toBuilder;
-
-+ (SCBullBuyinActionRsp*) parseFromData:(NSData*) data;
-+ (SCBullBuyinActionRsp*) parseFromData:(NSData*) data extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
-+ (SCBullBuyinActionRsp*) parseFromInputStream:(NSInputStream*) input;
-+ (SCBullBuyinActionRsp*) parseFromInputStream:(NSInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
-+ (SCBullBuyinActionRsp*) parseFromCodedInputStream:(PBCodedInputStream*) input;
-+ (SCBullBuyinActionRsp*) parseFromCodedInputStream:(PBCodedInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
-@end
-
-@interface SCBullBuyinActionRspBuilder : PBGeneratedMessageBuilder {
-@private
-  SCBullBuyinActionRsp* result;
-}
-
-- (SCBullBuyinActionRsp*) defaultInstance;
-
-- (SCBullBuyinActionRspBuilder*) clear;
-- (SCBullBuyinActionRspBuilder*) clone;
-
-- (SCBullBuyinActionRsp*) build;
-- (SCBullBuyinActionRsp*) buildPartial;
-
-- (SCBullBuyinActionRspBuilder*) mergeFrom:(SCBullBuyinActionRsp*) other;
-- (SCBullBuyinActionRspBuilder*) mergeFromCodedInputStream:(PBCodedInputStream*) input;
-- (SCBullBuyinActionRspBuilder*) mergeFromCodedInputStream:(PBCodedInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
-
-- (BOOL) hasEErrCode;
-- (ERROR_CODE_TYPE) eErrCode;
-- (SCBullBuyinActionRspBuilder*) setEErrCode:(ERROR_CODE_TYPE) value;
-- (SCBullBuyinActionRspBuilder*) clearEErrCode;
-
-- (BOOL) hasLActionUuid;
-- (SInt64) lActionUuid;
-- (SCBullBuyinActionRspBuilder*) setLActionUuid:(SInt64) value;
-- (SCBullBuyinActionRspBuilder*) clearLActionUuid;
-
-- (BOOL) hasLGameRoomId;
-- (SInt64) lGameRoomId;
-- (SCBullBuyinActionRspBuilder*) setLGameRoomId:(SInt64) value;
-- (SCBullBuyinActionRspBuilder*) clearLGameRoomId;
-
-- (BOOL) hasLMsgId;
-- (SInt64) lMsgId;
-- (SCBullBuyinActionRspBuilder*) setLMsgId:(SInt64) value;
-- (SCBullBuyinActionRspBuilder*) clearLMsgId;
-
-- (BOOL) hasEBuyinControlMessageType;
-- (BUYIN_CONTROL_TYPE) eBuyinControlMessageType;
-- (SCBullBuyinActionRspBuilder*) setEBuyinControlMessageType:(BUYIN_CONTROL_TYPE) value;
-- (SCBullBuyinActionRspBuilder*) clearEBuyinControlMessageType;
-@end
-
 @interface CSBullForceStandup : PBGeneratedMessage {
 @private
   BOOL hasUuid_:1;
@@ -5370,196 +4591,6 @@ BOOL BULL_GAME_ACT_TYPEIsValidValue(BULL_GAME_ACT_TYPE value);
 - (SInt64) lGameRoomId;
 - (SCCancelBullGameRspBuilder*) setLGameRoomId:(SInt64) value;
 - (SCCancelBullGameRspBuilder*) clearLGameRoomId;
-@end
-
-@interface CSBullUseDelayItem : PBGeneratedMessage {
-@private
-  BOOL hasUuid_:1;
-  BOOL hasLGameRoomId_:1;
-  BOOL hasLBettingId_:1;
-  SInt64 uuid;
-  SInt64 lGameRoomId;
-  SInt64 lBettingId;
-}
-- (BOOL) hasUuid;
-- (BOOL) hasLGameRoomId;
-- (BOOL) hasLBettingId;
-@property (readonly) SInt64 uuid;
-@property (readonly) SInt64 lGameRoomId;
-@property (readonly) SInt64 lBettingId;
-
-+ (CSBullUseDelayItem*) defaultInstance;
-- (CSBullUseDelayItem*) defaultInstance;
-
-- (BOOL) isInitialized;
-- (void) writeToCodedOutputStream:(PBCodedOutputStream*) output;
-- (CSBullUseDelayItemBuilder*) builder;
-+ (CSBullUseDelayItemBuilder*) builder;
-+ (CSBullUseDelayItemBuilder*) builderWithPrototype:(CSBullUseDelayItem*) prototype;
-- (CSBullUseDelayItemBuilder*) toBuilder;
-
-+ (CSBullUseDelayItem*) parseFromData:(NSData*) data;
-+ (CSBullUseDelayItem*) parseFromData:(NSData*) data extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
-+ (CSBullUseDelayItem*) parseFromInputStream:(NSInputStream*) input;
-+ (CSBullUseDelayItem*) parseFromInputStream:(NSInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
-+ (CSBullUseDelayItem*) parseFromCodedInputStream:(PBCodedInputStream*) input;
-+ (CSBullUseDelayItem*) parseFromCodedInputStream:(PBCodedInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
-@end
-
-@interface CSBullUseDelayItemBuilder : PBGeneratedMessageBuilder {
-@private
-  CSBullUseDelayItem* result;
-}
-
-- (CSBullUseDelayItem*) defaultInstance;
-
-- (CSBullUseDelayItemBuilder*) clear;
-- (CSBullUseDelayItemBuilder*) clone;
-
-- (CSBullUseDelayItem*) build;
-- (CSBullUseDelayItem*) buildPartial;
-
-- (CSBullUseDelayItemBuilder*) mergeFrom:(CSBullUseDelayItem*) other;
-- (CSBullUseDelayItemBuilder*) mergeFromCodedInputStream:(PBCodedInputStream*) input;
-- (CSBullUseDelayItemBuilder*) mergeFromCodedInputStream:(PBCodedInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
-
-- (BOOL) hasUuid;
-- (SInt64) uuid;
-- (CSBullUseDelayItemBuilder*) setUuid:(SInt64) value;
-- (CSBullUseDelayItemBuilder*) clearUuid;
-
-- (BOOL) hasLGameRoomId;
-- (SInt64) lGameRoomId;
-- (CSBullUseDelayItemBuilder*) setLGameRoomId:(SInt64) value;
-- (CSBullUseDelayItemBuilder*) clearLGameRoomId;
-
-- (BOOL) hasLBettingId;
-- (SInt64) lBettingId;
-- (CSBullUseDelayItemBuilder*) setLBettingId:(SInt64) value;
-- (CSBullUseDelayItemBuilder*) clearLBettingId;
-@end
-
-@interface SCBullUseDelayItemRsp : PBGeneratedMessage {
-@private
-  BOOL hasLBettingId_:1;
-  BOOL hasLGameRoomId_:1;
-  BOOL hasLActTime_:1;
-  BOOL hasIDelayLong_:1;
-  BOOL hasIDelayTotalTimes_:1;
-  BOOL hasIDelayCost_:1;
-  BOOL hasIDelaySingleTime_:1;
-  BOOL hasStUserBaseInfoNet_:1;
-  BOOL hasEErrCode_:1;
-  SInt64 lBettingId;
-  SInt64 lGameRoomId;
-  SInt64 lActTime;
-  SInt64 iDelayLong;
-  SInt32 iDelayTotalTimes;
-  SInt32 iDelayCost;
-  SInt32 iDelaySingleTime;
-  UserBaseInfoNet* stUserBaseInfoNet;
-  ERROR_CODE_TYPE eErrCode;
-}
-- (BOOL) hasEErrCode;
-- (BOOL) hasStUserBaseInfoNet;
-- (BOOL) hasLBettingId;
-- (BOOL) hasLGameRoomId;
-- (BOOL) hasIDelayTotalTimes;
-- (BOOL) hasLActTime;
-- (BOOL) hasIDelayLong;
-- (BOOL) hasIDelayCost;
-- (BOOL) hasIDelaySingleTime;
-@property (readonly) ERROR_CODE_TYPE eErrCode;
-@property (readonly, strong) UserBaseInfoNet* stUserBaseInfoNet;
-@property (readonly) SInt64 lBettingId;
-@property (readonly) SInt64 lGameRoomId;
-@property (readonly) SInt32 iDelayTotalTimes;
-@property (readonly) SInt64 lActTime;
-@property (readonly) SInt64 iDelayLong;
-@property (readonly) SInt32 iDelayCost;
-@property (readonly) SInt32 iDelaySingleTime;
-
-+ (SCBullUseDelayItemRsp*) defaultInstance;
-- (SCBullUseDelayItemRsp*) defaultInstance;
-
-- (BOOL) isInitialized;
-- (void) writeToCodedOutputStream:(PBCodedOutputStream*) output;
-- (SCBullUseDelayItemRspBuilder*) builder;
-+ (SCBullUseDelayItemRspBuilder*) builder;
-+ (SCBullUseDelayItemRspBuilder*) builderWithPrototype:(SCBullUseDelayItemRsp*) prototype;
-- (SCBullUseDelayItemRspBuilder*) toBuilder;
-
-+ (SCBullUseDelayItemRsp*) parseFromData:(NSData*) data;
-+ (SCBullUseDelayItemRsp*) parseFromData:(NSData*) data extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
-+ (SCBullUseDelayItemRsp*) parseFromInputStream:(NSInputStream*) input;
-+ (SCBullUseDelayItemRsp*) parseFromInputStream:(NSInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
-+ (SCBullUseDelayItemRsp*) parseFromCodedInputStream:(PBCodedInputStream*) input;
-+ (SCBullUseDelayItemRsp*) parseFromCodedInputStream:(PBCodedInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
-@end
-
-@interface SCBullUseDelayItemRspBuilder : PBGeneratedMessageBuilder {
-@private
-  SCBullUseDelayItemRsp* result;
-}
-
-- (SCBullUseDelayItemRsp*) defaultInstance;
-
-- (SCBullUseDelayItemRspBuilder*) clear;
-- (SCBullUseDelayItemRspBuilder*) clone;
-
-- (SCBullUseDelayItemRsp*) build;
-- (SCBullUseDelayItemRsp*) buildPartial;
-
-- (SCBullUseDelayItemRspBuilder*) mergeFrom:(SCBullUseDelayItemRsp*) other;
-- (SCBullUseDelayItemRspBuilder*) mergeFromCodedInputStream:(PBCodedInputStream*) input;
-- (SCBullUseDelayItemRspBuilder*) mergeFromCodedInputStream:(PBCodedInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
-
-- (BOOL) hasEErrCode;
-- (ERROR_CODE_TYPE) eErrCode;
-- (SCBullUseDelayItemRspBuilder*) setEErrCode:(ERROR_CODE_TYPE) value;
-- (SCBullUseDelayItemRspBuilder*) clearEErrCode;
-
-- (BOOL) hasStUserBaseInfoNet;
-- (UserBaseInfoNet*) stUserBaseInfoNet;
-- (SCBullUseDelayItemRspBuilder*) setStUserBaseInfoNet:(UserBaseInfoNet*) value;
-- (SCBullUseDelayItemRspBuilder*) setStUserBaseInfoNetBuilder:(UserBaseInfoNetBuilder*) builderForValue;
-- (SCBullUseDelayItemRspBuilder*) mergeStUserBaseInfoNet:(UserBaseInfoNet*) value;
-- (SCBullUseDelayItemRspBuilder*) clearStUserBaseInfoNet;
-
-- (BOOL) hasLBettingId;
-- (SInt64) lBettingId;
-- (SCBullUseDelayItemRspBuilder*) setLBettingId:(SInt64) value;
-- (SCBullUseDelayItemRspBuilder*) clearLBettingId;
-
-- (BOOL) hasLGameRoomId;
-- (SInt64) lGameRoomId;
-- (SCBullUseDelayItemRspBuilder*) setLGameRoomId:(SInt64) value;
-- (SCBullUseDelayItemRspBuilder*) clearLGameRoomId;
-
-- (BOOL) hasIDelayTotalTimes;
-- (SInt32) iDelayTotalTimes;
-- (SCBullUseDelayItemRspBuilder*) setIDelayTotalTimes:(SInt32) value;
-- (SCBullUseDelayItemRspBuilder*) clearIDelayTotalTimes;
-
-- (BOOL) hasLActTime;
-- (SInt64) lActTime;
-- (SCBullUseDelayItemRspBuilder*) setLActTime:(SInt64) value;
-- (SCBullUseDelayItemRspBuilder*) clearLActTime;
-
-- (BOOL) hasIDelayLong;
-- (SInt64) iDelayLong;
-- (SCBullUseDelayItemRspBuilder*) setIDelayLong:(SInt64) value;
-- (SCBullUseDelayItemRspBuilder*) clearIDelayLong;
-
-- (BOOL) hasIDelayCost;
-- (SInt32) iDelayCost;
-- (SCBullUseDelayItemRspBuilder*) setIDelayCost:(SInt32) value;
-- (SCBullUseDelayItemRspBuilder*) clearIDelayCost;
-
-- (BOOL) hasIDelaySingleTime;
-- (SInt32) iDelaySingleTime;
-- (SCBullUseDelayItemRspBuilder*) setIDelaySingleTime:(SInt32) value;
-- (SCBullUseDelayItemRspBuilder*) clearIDelaySingleTime;
 @end
 
 @interface CSGetBullGameRoomLeagueClubs : PBGeneratedMessage {

@@ -393,19 +393,14 @@ BOOL TEXAS_CMDIsValidValue(TEXAS_CMD value) {
     case TEXAS_CMDCmdCscallBank:
     case TEXAS_CMDCmdCscancelCallBank:
     case TEXAS_CMDCmdCsbullBuyBuyIn:
-    case TEXAS_CMDCmdCsbullBuyinAction:
     case TEXAS_CMDCmdCsbullForceStandup:
     case TEXAS_CMDCmdCsbullGameAction:
-    case TEXAS_CMDCmdCsbullUseDelayItem:
     case TEXAS_CMDCmdCscancelBullGame:
-    case TEXAS_CMDCmdCscancelDelegateBullGameRoom:
     case TEXAS_CMDCmdCscreateBullGameRoom:
-    case TEXAS_CMDCmdCscreateQuickBullGameRoom:
     case TEXAS_CMDCmdCsenterBullGameRoom:
     case TEXAS_CMDCmdCsgetBullBillInfoByBillId:
     case TEXAS_CMDCmdCsgetBullBillInfoByRoomId:
     case TEXAS_CMDCmdCsgetBullBillInfos:
-    case TEXAS_CMDCmdCsgetBullGameRoomBaseInfo:
     case TEXAS_CMDCmdCsgetBullGameRoomInfoByRoomId:
     case TEXAS_CMDCmdCsgetBullGameRoomLeagueClubs:
     case TEXAS_CMDCmdCsgetBullStandByList:
@@ -797,19 +792,14 @@ BOOL TEXAS_CMDIsValidValue(TEXAS_CMD value) {
     case TEXAS_CMDCmdSccallBankRsp:
     case TEXAS_CMDCmdSccancelCallBankRsp:
     case TEXAS_CMDCmdScbullBuyBuyInRsp:
-    case TEXAS_CMDCmdScbullBuyinActionRsp:
     case TEXAS_CMDCmdScbullForceStandupRsp:
     case TEXAS_CMDCmdScbullGameActionRsp:
-    case TEXAS_CMDCmdScbullUseDelayItemRsp:
     case TEXAS_CMDCmdSccancelBullGameRsp:
-    case TEXAS_CMDCmdSccancelDelegateBullGameRoomRsp:
     case TEXAS_CMDCmdSccreateBullGameRoomRsp:
-    case TEXAS_CMDCmdSccreateQuickBullGameRoomRsp:
     case TEXAS_CMDCmdScenterBullGameRoomRsp:
     case TEXAS_CMDCmdScgetBullBillInfoByBillIdrsp:
     case TEXAS_CMDCmdScgetBullBillInfoByRoomIdrsp:
     case TEXAS_CMDCmdScgetBullBillInfosRsp:
-    case TEXAS_CMDCmdScgetBullGameRoomBaseInfoRsp:
     case TEXAS_CMDCmdScgetBullGameRoomInfoByRoomIdRsp:
     case TEXAS_CMDCmdScgetBullGameRoomLeagueClubsRsp:
     case TEXAS_CMDCmdScgetBullStandByListRsp:
