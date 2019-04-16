@@ -14334,6 +14334,1468 @@ public final class TexasPokerHttpBillBull {
     // @@protoc_insertion_point(class_scope:texaspoker.SCGetBullBillInfoByBillIDRsp)
   }
 
+  public interface CSGetPokerBullHandResultByHandIDOrBuilder extends
+      // @@protoc_insertion_point(interface_extends:texaspoker.CSGetPokerBullHandResultByHandID)
+      com.google.protobuf.MessageOrBuilder {
+
+    /**
+     * <code>required int64 uuid = 1;</code>
+     *
+     * <pre>
+     * 要获取账单的用户
+     * </pre>
+     */
+    boolean hasUuid();
+    /**
+     * <code>required int64 uuid = 1;</code>
+     *
+     * <pre>
+     * 要获取账单的用户
+     * </pre>
+     */
+    long getUuid();
+
+    /**
+     * <code>required int64 lBillID = 2;</code>
+     *
+     * <pre>
+     * 账单ID
+     * </pre>
+     */
+    boolean hasLBillID();
+    /**
+     * <code>required int64 lBillID = 2;</code>
+     *
+     * <pre>
+     * 账单ID
+     * </pre>
+     */
+    long getLBillID();
+
+    /**
+     * <code>required int64 lHandID = 3;</code>
+     *
+     * <pre>
+     * 手数ID
+     * </pre>
+     */
+    boolean hasLHandID();
+    /**
+     * <code>required int64 lHandID = 3;</code>
+     *
+     * <pre>
+     * 手数ID
+     * </pre>
+     */
+    long getLHandID();
+  }
+  /**
+   * Protobuf type {@code texaspoker.CSGetPokerBullHandResultByHandID}
+   *
+   * <pre>
+   * 上局回顾 / 查询指定牌局某手数据
+   * </pre>
+   */
+  public static final class CSGetPokerBullHandResultByHandID extends
+      com.google.protobuf.GeneratedMessage implements
+      // @@protoc_insertion_point(message_implements:texaspoker.CSGetPokerBullHandResultByHandID)
+      CSGetPokerBullHandResultByHandIDOrBuilder {
+    // Use CSGetPokerBullHandResultByHandID.newBuilder() to construct.
+    private CSGetPokerBullHandResultByHandID(com.google.protobuf.GeneratedMessage.Builder<?> builder) {
+      super(builder);
+      this.unknownFields = builder.getUnknownFields();
+    }
+    private CSGetPokerBullHandResultByHandID(boolean noInit) { this.unknownFields = com.google.protobuf.UnknownFieldSet.getDefaultInstance(); }
+
+    private static final CSGetPokerBullHandResultByHandID defaultInstance;
+    public static CSGetPokerBullHandResultByHandID getDefaultInstance() {
+      return defaultInstance;
+    }
+
+    public CSGetPokerBullHandResultByHandID getDefaultInstanceForType() {
+      return defaultInstance;
+    }
+
+    private final com.google.protobuf.UnknownFieldSet unknownFields;
+    @java.lang.Override
+    public final com.google.protobuf.UnknownFieldSet
+        getUnknownFields() {
+      return this.unknownFields;
+    }
+    private CSGetPokerBullHandResultByHandID(
+        com.google.protobuf.CodedInputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      initFields();
+      int mutable_bitField0_ = 0;
+      com.google.protobuf.UnknownFieldSet.Builder unknownFields =
+          com.google.protobuf.UnknownFieldSet.newBuilder();
+      try {
+        boolean done = false;
+        while (!done) {
+          int tag = input.readTag();
+          switch (tag) {
+            case 0:
+              done = true;
+              break;
+            default: {
+              if (!parseUnknownField(input, unknownFields,
+                                     extensionRegistry, tag)) {
+                done = true;
+              }
+              break;
+            }
+            case 8: {
+              bitField0_ |= 0x00000001;
+              uuid_ = input.readInt64();
+              break;
+            }
+            case 16: {
+              bitField0_ |= 0x00000002;
+              lBillID_ = input.readInt64();
+              break;
+            }
+            case 24: {
+              bitField0_ |= 0x00000004;
+              lHandID_ = input.readInt64();
+              break;
+            }
+          }
+        }
+      } catch (com.google.protobuf.InvalidProtocolBufferException e) {
+        throw e.setUnfinishedMessage(this);
+      } catch (java.io.IOException e) {
+        throw new com.google.protobuf.InvalidProtocolBufferException(
+            e.getMessage()).setUnfinishedMessage(this);
+      } finally {
+        this.unknownFields = unknownFields.build();
+        makeExtensionsImmutable();
+      }
+    }
+    public static final com.google.protobuf.Descriptors.Descriptor
+        getDescriptor() {
+      return com.texaspoker.moment.TexasPokerHttpBillBull.internal_static_texaspoker_CSGetPokerBullHandResultByHandID_descriptor;
+    }
+
+    protected com.google.protobuf.GeneratedMessage.FieldAccessorTable
+        internalGetFieldAccessorTable() {
+      return com.texaspoker.moment.TexasPokerHttpBillBull.internal_static_texaspoker_CSGetPokerBullHandResultByHandID_fieldAccessorTable
+          .ensureFieldAccessorsInitialized(
+              com.texaspoker.moment.TexasPokerHttpBillBull.CSGetPokerBullHandResultByHandID.class, com.texaspoker.moment.TexasPokerHttpBillBull.CSGetPokerBullHandResultByHandID.Builder.class);
+    }
+
+    public static com.google.protobuf.Parser<CSGetPokerBullHandResultByHandID> PARSER =
+        new com.google.protobuf.AbstractParser<CSGetPokerBullHandResultByHandID>() {
+      public CSGetPokerBullHandResultByHandID parsePartialFrom(
+          com.google.protobuf.CodedInputStream input,
+          com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+          throws com.google.protobuf.InvalidProtocolBufferException {
+        return new CSGetPokerBullHandResultByHandID(input, extensionRegistry);
+      }
+    };
+
+    @java.lang.Override
+    public com.google.protobuf.Parser<CSGetPokerBullHandResultByHandID> getParserForType() {
+      return PARSER;
+    }
+
+    private int bitField0_;
+    public static final int UUID_FIELD_NUMBER = 1;
+    private long uuid_;
+    /**
+     * <code>required int64 uuid = 1;</code>
+     *
+     * <pre>
+     * 要获取账单的用户
+     * </pre>
+     */
+    public boolean hasUuid() {
+      return ((bitField0_ & 0x00000001) == 0x00000001);
+    }
+    /**
+     * <code>required int64 uuid = 1;</code>
+     *
+     * <pre>
+     * 要获取账单的用户
+     * </pre>
+     */
+    public long getUuid() {
+      return uuid_;
+    }
+
+    public static final int LBILLID_FIELD_NUMBER = 2;
+    private long lBillID_;
+    /**
+     * <code>required int64 lBillID = 2;</code>
+     *
+     * <pre>
+     * 账单ID
+     * </pre>
+     */
+    public boolean hasLBillID() {
+      return ((bitField0_ & 0x00000002) == 0x00000002);
+    }
+    /**
+     * <code>required int64 lBillID = 2;</code>
+     *
+     * <pre>
+     * 账单ID
+     * </pre>
+     */
+    public long getLBillID() {
+      return lBillID_;
+    }
+
+    public static final int LHANDID_FIELD_NUMBER = 3;
+    private long lHandID_;
+    /**
+     * <code>required int64 lHandID = 3;</code>
+     *
+     * <pre>
+     * 手数ID
+     * </pre>
+     */
+    public boolean hasLHandID() {
+      return ((bitField0_ & 0x00000004) == 0x00000004);
+    }
+    /**
+     * <code>required int64 lHandID = 3;</code>
+     *
+     * <pre>
+     * 手数ID
+     * </pre>
+     */
+    public long getLHandID() {
+      return lHandID_;
+    }
+
+    private void initFields() {
+      uuid_ = 0L;
+      lBillID_ = 0L;
+      lHandID_ = 0L;
+    }
+    private byte memoizedIsInitialized = -1;
+    public final boolean isInitialized() {
+      byte isInitialized = memoizedIsInitialized;
+      if (isInitialized == 1) return true;
+      if (isInitialized == 0) return false;
+
+      if (!hasUuid()) {
+        memoizedIsInitialized = 0;
+        return false;
+      }
+      if (!hasLBillID()) {
+        memoizedIsInitialized = 0;
+        return false;
+      }
+      if (!hasLHandID()) {
+        memoizedIsInitialized = 0;
+        return false;
+      }
+      memoizedIsInitialized = 1;
+      return true;
+    }
+
+    public void writeTo(com.google.protobuf.CodedOutputStream output)
+                        throws java.io.IOException {
+      getSerializedSize();
+      if (((bitField0_ & 0x00000001) == 0x00000001)) {
+        output.writeInt64(1, uuid_);
+      }
+      if (((bitField0_ & 0x00000002) == 0x00000002)) {
+        output.writeInt64(2, lBillID_);
+      }
+      if (((bitField0_ & 0x00000004) == 0x00000004)) {
+        output.writeInt64(3, lHandID_);
+      }
+      getUnknownFields().writeTo(output);
+    }
+
+    private int memoizedSerializedSize = -1;
+    public int getSerializedSize() {
+      int size = memoizedSerializedSize;
+      if (size != -1) return size;
+
+      size = 0;
+      if (((bitField0_ & 0x00000001) == 0x00000001)) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeInt64Size(1, uuid_);
+      }
+      if (((bitField0_ & 0x00000002) == 0x00000002)) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeInt64Size(2, lBillID_);
+      }
+      if (((bitField0_ & 0x00000004) == 0x00000004)) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeInt64Size(3, lHandID_);
+      }
+      size += getUnknownFields().getSerializedSize();
+      memoizedSerializedSize = size;
+      return size;
+    }
+
+    private static final long serialVersionUID = 0L;
+    @java.lang.Override
+    protected java.lang.Object writeReplace()
+        throws java.io.ObjectStreamException {
+      return super.writeReplace();
+    }
+
+    public static com.texaspoker.moment.TexasPokerHttpBillBull.CSGetPokerBullHandResultByHandID parseFrom(
+        com.google.protobuf.ByteString data)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data);
+    }
+    public static com.texaspoker.moment.TexasPokerHttpBillBull.CSGetPokerBullHandResultByHandID parseFrom(
+        com.google.protobuf.ByteString data,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data, extensionRegistry);
+    }
+    public static com.texaspoker.moment.TexasPokerHttpBillBull.CSGetPokerBullHandResultByHandID parseFrom(byte[] data)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data);
+    }
+    public static com.texaspoker.moment.TexasPokerHttpBillBull.CSGetPokerBullHandResultByHandID parseFrom(
+        byte[] data,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data, extensionRegistry);
+    }
+    public static com.texaspoker.moment.TexasPokerHttpBillBull.CSGetPokerBullHandResultByHandID parseFrom(java.io.InputStream input)
+        throws java.io.IOException {
+      return PARSER.parseFrom(input);
+    }
+    public static com.texaspoker.moment.TexasPokerHttpBillBull.CSGetPokerBullHandResultByHandID parseFrom(
+        java.io.InputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws java.io.IOException {
+      return PARSER.parseFrom(input, extensionRegistry);
+    }
+    public static com.texaspoker.moment.TexasPokerHttpBillBull.CSGetPokerBullHandResultByHandID parseDelimitedFrom(java.io.InputStream input)
+        throws java.io.IOException {
+      return PARSER.parseDelimitedFrom(input);
+    }
+    public static com.texaspoker.moment.TexasPokerHttpBillBull.CSGetPokerBullHandResultByHandID parseDelimitedFrom(
+        java.io.InputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws java.io.IOException {
+      return PARSER.parseDelimitedFrom(input, extensionRegistry);
+    }
+    public static com.texaspoker.moment.TexasPokerHttpBillBull.CSGetPokerBullHandResultByHandID parseFrom(
+        com.google.protobuf.CodedInputStream input)
+        throws java.io.IOException {
+      return PARSER.parseFrom(input);
+    }
+    public static com.texaspoker.moment.TexasPokerHttpBillBull.CSGetPokerBullHandResultByHandID parseFrom(
+        com.google.protobuf.CodedInputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws java.io.IOException {
+      return PARSER.parseFrom(input, extensionRegistry);
+    }
+
+    public static Builder newBuilder() { return Builder.create(); }
+    public Builder newBuilderForType() { return newBuilder(); }
+    public static Builder newBuilder(com.texaspoker.moment.TexasPokerHttpBillBull.CSGetPokerBullHandResultByHandID prototype) {
+      return newBuilder().mergeFrom(prototype);
+    }
+    public Builder toBuilder() { return newBuilder(this); }
+
+    @java.lang.Override
+    protected Builder newBuilderForType(
+        com.google.protobuf.GeneratedMessage.BuilderParent parent) {
+      Builder builder = new Builder(parent);
+      return builder;
+    }
+    /**
+     * Protobuf type {@code texaspoker.CSGetPokerBullHandResultByHandID}
+     *
+     * <pre>
+     * 上局回顾 / 查询指定牌局某手数据
+     * </pre>
+     */
+    public static final class Builder extends
+        com.google.protobuf.GeneratedMessage.Builder<Builder> implements
+        // @@protoc_insertion_point(builder_implements:texaspoker.CSGetPokerBullHandResultByHandID)
+        com.texaspoker.moment.TexasPokerHttpBillBull.CSGetPokerBullHandResultByHandIDOrBuilder {
+      public static final com.google.protobuf.Descriptors.Descriptor
+          getDescriptor() {
+        return com.texaspoker.moment.TexasPokerHttpBillBull.internal_static_texaspoker_CSGetPokerBullHandResultByHandID_descriptor;
+      }
+
+      protected com.google.protobuf.GeneratedMessage.FieldAccessorTable
+          internalGetFieldAccessorTable() {
+        return com.texaspoker.moment.TexasPokerHttpBillBull.internal_static_texaspoker_CSGetPokerBullHandResultByHandID_fieldAccessorTable
+            .ensureFieldAccessorsInitialized(
+                com.texaspoker.moment.TexasPokerHttpBillBull.CSGetPokerBullHandResultByHandID.class, com.texaspoker.moment.TexasPokerHttpBillBull.CSGetPokerBullHandResultByHandID.Builder.class);
+      }
+
+      // Construct using com.texaspoker.moment.TexasPokerHttpBillBull.CSGetPokerBullHandResultByHandID.newBuilder()
+      private Builder() {
+        maybeForceBuilderInitialization();
+      }
+
+      private Builder(
+          com.google.protobuf.GeneratedMessage.BuilderParent parent) {
+        super(parent);
+        maybeForceBuilderInitialization();
+      }
+      private void maybeForceBuilderInitialization() {
+        if (com.google.protobuf.GeneratedMessage.alwaysUseFieldBuilders) {
+        }
+      }
+      private static Builder create() {
+        return new Builder();
+      }
+
+      public Builder clear() {
+        super.clear();
+        uuid_ = 0L;
+        bitField0_ = (bitField0_ & ~0x00000001);
+        lBillID_ = 0L;
+        bitField0_ = (bitField0_ & ~0x00000002);
+        lHandID_ = 0L;
+        bitField0_ = (bitField0_ & ~0x00000004);
+        return this;
+      }
+
+      public Builder clone() {
+        return create().mergeFrom(buildPartial());
+      }
+
+      public com.google.protobuf.Descriptors.Descriptor
+          getDescriptorForType() {
+        return com.texaspoker.moment.TexasPokerHttpBillBull.internal_static_texaspoker_CSGetPokerBullHandResultByHandID_descriptor;
+      }
+
+      public com.texaspoker.moment.TexasPokerHttpBillBull.CSGetPokerBullHandResultByHandID getDefaultInstanceForType() {
+        return com.texaspoker.moment.TexasPokerHttpBillBull.CSGetPokerBullHandResultByHandID.getDefaultInstance();
+      }
+
+      public com.texaspoker.moment.TexasPokerHttpBillBull.CSGetPokerBullHandResultByHandID build() {
+        com.texaspoker.moment.TexasPokerHttpBillBull.CSGetPokerBullHandResultByHandID result = buildPartial();
+        if (!result.isInitialized()) {
+          throw newUninitializedMessageException(result);
+        }
+        return result;
+      }
+
+      public com.texaspoker.moment.TexasPokerHttpBillBull.CSGetPokerBullHandResultByHandID buildPartial() {
+        com.texaspoker.moment.TexasPokerHttpBillBull.CSGetPokerBullHandResultByHandID result = new com.texaspoker.moment.TexasPokerHttpBillBull.CSGetPokerBullHandResultByHandID(this);
+        int from_bitField0_ = bitField0_;
+        int to_bitField0_ = 0;
+        if (((from_bitField0_ & 0x00000001) == 0x00000001)) {
+          to_bitField0_ |= 0x00000001;
+        }
+        result.uuid_ = uuid_;
+        if (((from_bitField0_ & 0x00000002) == 0x00000002)) {
+          to_bitField0_ |= 0x00000002;
+        }
+        result.lBillID_ = lBillID_;
+        if (((from_bitField0_ & 0x00000004) == 0x00000004)) {
+          to_bitField0_ |= 0x00000004;
+        }
+        result.lHandID_ = lHandID_;
+        result.bitField0_ = to_bitField0_;
+        onBuilt();
+        return result;
+      }
+
+      public Builder mergeFrom(com.google.protobuf.Message other) {
+        if (other instanceof com.texaspoker.moment.TexasPokerHttpBillBull.CSGetPokerBullHandResultByHandID) {
+          return mergeFrom((com.texaspoker.moment.TexasPokerHttpBillBull.CSGetPokerBullHandResultByHandID)other);
+        } else {
+          super.mergeFrom(other);
+          return this;
+        }
+      }
+
+      public Builder mergeFrom(com.texaspoker.moment.TexasPokerHttpBillBull.CSGetPokerBullHandResultByHandID other) {
+        if (other == com.texaspoker.moment.TexasPokerHttpBillBull.CSGetPokerBullHandResultByHandID.getDefaultInstance()) return this;
+        if (other.hasUuid()) {
+          setUuid(other.getUuid());
+        }
+        if (other.hasLBillID()) {
+          setLBillID(other.getLBillID());
+        }
+        if (other.hasLHandID()) {
+          setLHandID(other.getLHandID());
+        }
+        this.mergeUnknownFields(other.getUnknownFields());
+        return this;
+      }
+
+      public final boolean isInitialized() {
+        if (!hasUuid()) {
+          
+          return false;
+        }
+        if (!hasLBillID()) {
+          
+          return false;
+        }
+        if (!hasLHandID()) {
+          
+          return false;
+        }
+        return true;
+      }
+
+      public Builder mergeFrom(
+          com.google.protobuf.CodedInputStream input,
+          com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+          throws java.io.IOException {
+        com.texaspoker.moment.TexasPokerHttpBillBull.CSGetPokerBullHandResultByHandID parsedMessage = null;
+        try {
+          parsedMessage = PARSER.parsePartialFrom(input, extensionRegistry);
+        } catch (com.google.protobuf.InvalidProtocolBufferException e) {
+          parsedMessage = (com.texaspoker.moment.TexasPokerHttpBillBull.CSGetPokerBullHandResultByHandID) e.getUnfinishedMessage();
+          throw e;
+        } finally {
+          if (parsedMessage != null) {
+            mergeFrom(parsedMessage);
+          }
+        }
+        return this;
+      }
+      private int bitField0_;
+
+      private long uuid_ ;
+      /**
+       * <code>required int64 uuid = 1;</code>
+       *
+       * <pre>
+       * 要获取账单的用户
+       * </pre>
+       */
+      public boolean hasUuid() {
+        return ((bitField0_ & 0x00000001) == 0x00000001);
+      }
+      /**
+       * <code>required int64 uuid = 1;</code>
+       *
+       * <pre>
+       * 要获取账单的用户
+       * </pre>
+       */
+      public long getUuid() {
+        return uuid_;
+      }
+      /**
+       * <code>required int64 uuid = 1;</code>
+       *
+       * <pre>
+       * 要获取账单的用户
+       * </pre>
+       */
+      public Builder setUuid(long value) {
+        bitField0_ |= 0x00000001;
+        uuid_ = value;
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>required int64 uuid = 1;</code>
+       *
+       * <pre>
+       * 要获取账单的用户
+       * </pre>
+       */
+      public Builder clearUuid() {
+        bitField0_ = (bitField0_ & ~0x00000001);
+        uuid_ = 0L;
+        onChanged();
+        return this;
+      }
+
+      private long lBillID_ ;
+      /**
+       * <code>required int64 lBillID = 2;</code>
+       *
+       * <pre>
+       * 账单ID
+       * </pre>
+       */
+      public boolean hasLBillID() {
+        return ((bitField0_ & 0x00000002) == 0x00000002);
+      }
+      /**
+       * <code>required int64 lBillID = 2;</code>
+       *
+       * <pre>
+       * 账单ID
+       * </pre>
+       */
+      public long getLBillID() {
+        return lBillID_;
+      }
+      /**
+       * <code>required int64 lBillID = 2;</code>
+       *
+       * <pre>
+       * 账单ID
+       * </pre>
+       */
+      public Builder setLBillID(long value) {
+        bitField0_ |= 0x00000002;
+        lBillID_ = value;
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>required int64 lBillID = 2;</code>
+       *
+       * <pre>
+       * 账单ID
+       * </pre>
+       */
+      public Builder clearLBillID() {
+        bitField0_ = (bitField0_ & ~0x00000002);
+        lBillID_ = 0L;
+        onChanged();
+        return this;
+      }
+
+      private long lHandID_ ;
+      /**
+       * <code>required int64 lHandID = 3;</code>
+       *
+       * <pre>
+       * 手数ID
+       * </pre>
+       */
+      public boolean hasLHandID() {
+        return ((bitField0_ & 0x00000004) == 0x00000004);
+      }
+      /**
+       * <code>required int64 lHandID = 3;</code>
+       *
+       * <pre>
+       * 手数ID
+       * </pre>
+       */
+      public long getLHandID() {
+        return lHandID_;
+      }
+      /**
+       * <code>required int64 lHandID = 3;</code>
+       *
+       * <pre>
+       * 手数ID
+       * </pre>
+       */
+      public Builder setLHandID(long value) {
+        bitField0_ |= 0x00000004;
+        lHandID_ = value;
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>required int64 lHandID = 3;</code>
+       *
+       * <pre>
+       * 手数ID
+       * </pre>
+       */
+      public Builder clearLHandID() {
+        bitField0_ = (bitField0_ & ~0x00000004);
+        lHandID_ = 0L;
+        onChanged();
+        return this;
+      }
+
+      // @@protoc_insertion_point(builder_scope:texaspoker.CSGetPokerBullHandResultByHandID)
+    }
+
+    static {
+      defaultInstance = new CSGetPokerBullHandResultByHandID(true);
+      defaultInstance.initFields();
+    }
+
+    // @@protoc_insertion_point(class_scope:texaspoker.CSGetPokerBullHandResultByHandID)
+  }
+
+  public interface SCGetPokerBullHandResultByHandIDRspOrBuilder extends
+      // @@protoc_insertion_point(interface_extends:texaspoker.SCGetPokerBullHandResultByHandIDRsp)
+      com.google.protobuf.MessageOrBuilder {
+
+    /**
+     * <code>required .texaspoker.ERROR_CODE_TYPE eErrCode = 1;</code>
+     */
+    boolean hasEErrCode();
+    /**
+     * <code>required .texaspoker.ERROR_CODE_TYPE eErrCode = 1;</code>
+     */
+    com.texaspoker.moment.TexasPokerCommon.ERROR_CODE_TYPE getEErrCode();
+
+    /**
+     * <code>required int64 lBillID = 2;</code>
+     *
+     * <pre>
+     * 账单ID
+     * </pre>
+     */
+    boolean hasLBillID();
+    /**
+     * <code>required int64 lBillID = 2;</code>
+     *
+     * <pre>
+     * 账单ID
+     * </pre>
+     */
+    long getLBillID();
+
+    /**
+     * <code>optional .texaspoker.PokerBullHandResult stPokerBullHandResult = 3;</code>
+     *
+     * <pre>
+     * 上局回顾信息
+     * </pre>
+     */
+    boolean hasStPokerBullHandResult();
+    /**
+     * <code>optional .texaspoker.PokerBullHandResult stPokerBullHandResult = 3;</code>
+     *
+     * <pre>
+     * 上局回顾信息
+     * </pre>
+     */
+    com.texaspoker.moment.TexasPokerBull.PokerBullHandResult getStPokerBullHandResult();
+    /**
+     * <code>optional .texaspoker.PokerBullHandResult stPokerBullHandResult = 3;</code>
+     *
+     * <pre>
+     * 上局回顾信息
+     * </pre>
+     */
+    com.texaspoker.moment.TexasPokerBull.PokerBullHandResultOrBuilder getStPokerBullHandResultOrBuilder();
+  }
+  /**
+   * Protobuf type {@code texaspoker.SCGetPokerBullHandResultByHandIDRsp}
+   */
+  public static final class SCGetPokerBullHandResultByHandIDRsp extends
+      com.google.protobuf.GeneratedMessage implements
+      // @@protoc_insertion_point(message_implements:texaspoker.SCGetPokerBullHandResultByHandIDRsp)
+      SCGetPokerBullHandResultByHandIDRspOrBuilder {
+    // Use SCGetPokerBullHandResultByHandIDRsp.newBuilder() to construct.
+    private SCGetPokerBullHandResultByHandIDRsp(com.google.protobuf.GeneratedMessage.Builder<?> builder) {
+      super(builder);
+      this.unknownFields = builder.getUnknownFields();
+    }
+    private SCGetPokerBullHandResultByHandIDRsp(boolean noInit) { this.unknownFields = com.google.protobuf.UnknownFieldSet.getDefaultInstance(); }
+
+    private static final SCGetPokerBullHandResultByHandIDRsp defaultInstance;
+    public static SCGetPokerBullHandResultByHandIDRsp getDefaultInstance() {
+      return defaultInstance;
+    }
+
+    public SCGetPokerBullHandResultByHandIDRsp getDefaultInstanceForType() {
+      return defaultInstance;
+    }
+
+    private final com.google.protobuf.UnknownFieldSet unknownFields;
+    @java.lang.Override
+    public final com.google.protobuf.UnknownFieldSet
+        getUnknownFields() {
+      return this.unknownFields;
+    }
+    private SCGetPokerBullHandResultByHandIDRsp(
+        com.google.protobuf.CodedInputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      initFields();
+      int mutable_bitField0_ = 0;
+      com.google.protobuf.UnknownFieldSet.Builder unknownFields =
+          com.google.protobuf.UnknownFieldSet.newBuilder();
+      try {
+        boolean done = false;
+        while (!done) {
+          int tag = input.readTag();
+          switch (tag) {
+            case 0:
+              done = true;
+              break;
+            default: {
+              if (!parseUnknownField(input, unknownFields,
+                                     extensionRegistry, tag)) {
+                done = true;
+              }
+              break;
+            }
+            case 8: {
+              int rawValue = input.readEnum();
+              com.texaspoker.moment.TexasPokerCommon.ERROR_CODE_TYPE value = com.texaspoker.moment.TexasPokerCommon.ERROR_CODE_TYPE.valueOf(rawValue);
+              if (value == null) {
+                unknownFields.mergeVarintField(1, rawValue);
+              } else {
+                bitField0_ |= 0x00000001;
+                eErrCode_ = value;
+              }
+              break;
+            }
+            case 16: {
+              bitField0_ |= 0x00000002;
+              lBillID_ = input.readInt64();
+              break;
+            }
+            case 26: {
+              com.texaspoker.moment.TexasPokerBull.PokerBullHandResult.Builder subBuilder = null;
+              if (((bitField0_ & 0x00000004) == 0x00000004)) {
+                subBuilder = stPokerBullHandResult_.toBuilder();
+              }
+              stPokerBullHandResult_ = input.readMessage(com.texaspoker.moment.TexasPokerBull.PokerBullHandResult.PARSER, extensionRegistry);
+              if (subBuilder != null) {
+                subBuilder.mergeFrom(stPokerBullHandResult_);
+                stPokerBullHandResult_ = subBuilder.buildPartial();
+              }
+              bitField0_ |= 0x00000004;
+              break;
+            }
+          }
+        }
+      } catch (com.google.protobuf.InvalidProtocolBufferException e) {
+        throw e.setUnfinishedMessage(this);
+      } catch (java.io.IOException e) {
+        throw new com.google.protobuf.InvalidProtocolBufferException(
+            e.getMessage()).setUnfinishedMessage(this);
+      } finally {
+        this.unknownFields = unknownFields.build();
+        makeExtensionsImmutable();
+      }
+    }
+    public static final com.google.protobuf.Descriptors.Descriptor
+        getDescriptor() {
+      return com.texaspoker.moment.TexasPokerHttpBillBull.internal_static_texaspoker_SCGetPokerBullHandResultByHandIDRsp_descriptor;
+    }
+
+    protected com.google.protobuf.GeneratedMessage.FieldAccessorTable
+        internalGetFieldAccessorTable() {
+      return com.texaspoker.moment.TexasPokerHttpBillBull.internal_static_texaspoker_SCGetPokerBullHandResultByHandIDRsp_fieldAccessorTable
+          .ensureFieldAccessorsInitialized(
+              com.texaspoker.moment.TexasPokerHttpBillBull.SCGetPokerBullHandResultByHandIDRsp.class, com.texaspoker.moment.TexasPokerHttpBillBull.SCGetPokerBullHandResultByHandIDRsp.Builder.class);
+    }
+
+    public static com.google.protobuf.Parser<SCGetPokerBullHandResultByHandIDRsp> PARSER =
+        new com.google.protobuf.AbstractParser<SCGetPokerBullHandResultByHandIDRsp>() {
+      public SCGetPokerBullHandResultByHandIDRsp parsePartialFrom(
+          com.google.protobuf.CodedInputStream input,
+          com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+          throws com.google.protobuf.InvalidProtocolBufferException {
+        return new SCGetPokerBullHandResultByHandIDRsp(input, extensionRegistry);
+      }
+    };
+
+    @java.lang.Override
+    public com.google.protobuf.Parser<SCGetPokerBullHandResultByHandIDRsp> getParserForType() {
+      return PARSER;
+    }
+
+    private int bitField0_;
+    public static final int EERRCODE_FIELD_NUMBER = 1;
+    private com.texaspoker.moment.TexasPokerCommon.ERROR_CODE_TYPE eErrCode_;
+    /**
+     * <code>required .texaspoker.ERROR_CODE_TYPE eErrCode = 1;</code>
+     */
+    public boolean hasEErrCode() {
+      return ((bitField0_ & 0x00000001) == 0x00000001);
+    }
+    /**
+     * <code>required .texaspoker.ERROR_CODE_TYPE eErrCode = 1;</code>
+     */
+    public com.texaspoker.moment.TexasPokerCommon.ERROR_CODE_TYPE getEErrCode() {
+      return eErrCode_;
+    }
+
+    public static final int LBILLID_FIELD_NUMBER = 2;
+    private long lBillID_;
+    /**
+     * <code>required int64 lBillID = 2;</code>
+     *
+     * <pre>
+     * 账单ID
+     * </pre>
+     */
+    public boolean hasLBillID() {
+      return ((bitField0_ & 0x00000002) == 0x00000002);
+    }
+    /**
+     * <code>required int64 lBillID = 2;</code>
+     *
+     * <pre>
+     * 账单ID
+     * </pre>
+     */
+    public long getLBillID() {
+      return lBillID_;
+    }
+
+    public static final int STPOKERBULLHANDRESULT_FIELD_NUMBER = 3;
+    private com.texaspoker.moment.TexasPokerBull.PokerBullHandResult stPokerBullHandResult_;
+    /**
+     * <code>optional .texaspoker.PokerBullHandResult stPokerBullHandResult = 3;</code>
+     *
+     * <pre>
+     * 上局回顾信息
+     * </pre>
+     */
+    public boolean hasStPokerBullHandResult() {
+      return ((bitField0_ & 0x00000004) == 0x00000004);
+    }
+    /**
+     * <code>optional .texaspoker.PokerBullHandResult stPokerBullHandResult = 3;</code>
+     *
+     * <pre>
+     * 上局回顾信息
+     * </pre>
+     */
+    public com.texaspoker.moment.TexasPokerBull.PokerBullHandResult getStPokerBullHandResult() {
+      return stPokerBullHandResult_;
+    }
+    /**
+     * <code>optional .texaspoker.PokerBullHandResult stPokerBullHandResult = 3;</code>
+     *
+     * <pre>
+     * 上局回顾信息
+     * </pre>
+     */
+    public com.texaspoker.moment.TexasPokerBull.PokerBullHandResultOrBuilder getStPokerBullHandResultOrBuilder() {
+      return stPokerBullHandResult_;
+    }
+
+    private void initFields() {
+      eErrCode_ = com.texaspoker.moment.TexasPokerCommon.ERROR_CODE_TYPE.ERROR_CODE_TYPE_SUCCESS;
+      lBillID_ = 0L;
+      stPokerBullHandResult_ = com.texaspoker.moment.TexasPokerBull.PokerBullHandResult.getDefaultInstance();
+    }
+    private byte memoizedIsInitialized = -1;
+    public final boolean isInitialized() {
+      byte isInitialized = memoizedIsInitialized;
+      if (isInitialized == 1) return true;
+      if (isInitialized == 0) return false;
+
+      if (!hasEErrCode()) {
+        memoizedIsInitialized = 0;
+        return false;
+      }
+      if (!hasLBillID()) {
+        memoizedIsInitialized = 0;
+        return false;
+      }
+      memoizedIsInitialized = 1;
+      return true;
+    }
+
+    public void writeTo(com.google.protobuf.CodedOutputStream output)
+                        throws java.io.IOException {
+      getSerializedSize();
+      if (((bitField0_ & 0x00000001) == 0x00000001)) {
+        output.writeEnum(1, eErrCode_.getNumber());
+      }
+      if (((bitField0_ & 0x00000002) == 0x00000002)) {
+        output.writeInt64(2, lBillID_);
+      }
+      if (((bitField0_ & 0x00000004) == 0x00000004)) {
+        output.writeMessage(3, stPokerBullHandResult_);
+      }
+      getUnknownFields().writeTo(output);
+    }
+
+    private int memoizedSerializedSize = -1;
+    public int getSerializedSize() {
+      int size = memoizedSerializedSize;
+      if (size != -1) return size;
+
+      size = 0;
+      if (((bitField0_ & 0x00000001) == 0x00000001)) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeEnumSize(1, eErrCode_.getNumber());
+      }
+      if (((bitField0_ & 0x00000002) == 0x00000002)) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeInt64Size(2, lBillID_);
+      }
+      if (((bitField0_ & 0x00000004) == 0x00000004)) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeMessageSize(3, stPokerBullHandResult_);
+      }
+      size += getUnknownFields().getSerializedSize();
+      memoizedSerializedSize = size;
+      return size;
+    }
+
+    private static final long serialVersionUID = 0L;
+    @java.lang.Override
+    protected java.lang.Object writeReplace()
+        throws java.io.ObjectStreamException {
+      return super.writeReplace();
+    }
+
+    public static com.texaspoker.moment.TexasPokerHttpBillBull.SCGetPokerBullHandResultByHandIDRsp parseFrom(
+        com.google.protobuf.ByteString data)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data);
+    }
+    public static com.texaspoker.moment.TexasPokerHttpBillBull.SCGetPokerBullHandResultByHandIDRsp parseFrom(
+        com.google.protobuf.ByteString data,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data, extensionRegistry);
+    }
+    public static com.texaspoker.moment.TexasPokerHttpBillBull.SCGetPokerBullHandResultByHandIDRsp parseFrom(byte[] data)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data);
+    }
+    public static com.texaspoker.moment.TexasPokerHttpBillBull.SCGetPokerBullHandResultByHandIDRsp parseFrom(
+        byte[] data,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data, extensionRegistry);
+    }
+    public static com.texaspoker.moment.TexasPokerHttpBillBull.SCGetPokerBullHandResultByHandIDRsp parseFrom(java.io.InputStream input)
+        throws java.io.IOException {
+      return PARSER.parseFrom(input);
+    }
+    public static com.texaspoker.moment.TexasPokerHttpBillBull.SCGetPokerBullHandResultByHandIDRsp parseFrom(
+        java.io.InputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws java.io.IOException {
+      return PARSER.parseFrom(input, extensionRegistry);
+    }
+    public static com.texaspoker.moment.TexasPokerHttpBillBull.SCGetPokerBullHandResultByHandIDRsp parseDelimitedFrom(java.io.InputStream input)
+        throws java.io.IOException {
+      return PARSER.parseDelimitedFrom(input);
+    }
+    public static com.texaspoker.moment.TexasPokerHttpBillBull.SCGetPokerBullHandResultByHandIDRsp parseDelimitedFrom(
+        java.io.InputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws java.io.IOException {
+      return PARSER.parseDelimitedFrom(input, extensionRegistry);
+    }
+    public static com.texaspoker.moment.TexasPokerHttpBillBull.SCGetPokerBullHandResultByHandIDRsp parseFrom(
+        com.google.protobuf.CodedInputStream input)
+        throws java.io.IOException {
+      return PARSER.parseFrom(input);
+    }
+    public static com.texaspoker.moment.TexasPokerHttpBillBull.SCGetPokerBullHandResultByHandIDRsp parseFrom(
+        com.google.protobuf.CodedInputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws java.io.IOException {
+      return PARSER.parseFrom(input, extensionRegistry);
+    }
+
+    public static Builder newBuilder() { return Builder.create(); }
+    public Builder newBuilderForType() { return newBuilder(); }
+    public static Builder newBuilder(com.texaspoker.moment.TexasPokerHttpBillBull.SCGetPokerBullHandResultByHandIDRsp prototype) {
+      return newBuilder().mergeFrom(prototype);
+    }
+    public Builder toBuilder() { return newBuilder(this); }
+
+    @java.lang.Override
+    protected Builder newBuilderForType(
+        com.google.protobuf.GeneratedMessage.BuilderParent parent) {
+      Builder builder = new Builder(parent);
+      return builder;
+    }
+    /**
+     * Protobuf type {@code texaspoker.SCGetPokerBullHandResultByHandIDRsp}
+     */
+    public static final class Builder extends
+        com.google.protobuf.GeneratedMessage.Builder<Builder> implements
+        // @@protoc_insertion_point(builder_implements:texaspoker.SCGetPokerBullHandResultByHandIDRsp)
+        com.texaspoker.moment.TexasPokerHttpBillBull.SCGetPokerBullHandResultByHandIDRspOrBuilder {
+      public static final com.google.protobuf.Descriptors.Descriptor
+          getDescriptor() {
+        return com.texaspoker.moment.TexasPokerHttpBillBull.internal_static_texaspoker_SCGetPokerBullHandResultByHandIDRsp_descriptor;
+      }
+
+      protected com.google.protobuf.GeneratedMessage.FieldAccessorTable
+          internalGetFieldAccessorTable() {
+        return com.texaspoker.moment.TexasPokerHttpBillBull.internal_static_texaspoker_SCGetPokerBullHandResultByHandIDRsp_fieldAccessorTable
+            .ensureFieldAccessorsInitialized(
+                com.texaspoker.moment.TexasPokerHttpBillBull.SCGetPokerBullHandResultByHandIDRsp.class, com.texaspoker.moment.TexasPokerHttpBillBull.SCGetPokerBullHandResultByHandIDRsp.Builder.class);
+      }
+
+      // Construct using com.texaspoker.moment.TexasPokerHttpBillBull.SCGetPokerBullHandResultByHandIDRsp.newBuilder()
+      private Builder() {
+        maybeForceBuilderInitialization();
+      }
+
+      private Builder(
+          com.google.protobuf.GeneratedMessage.BuilderParent parent) {
+        super(parent);
+        maybeForceBuilderInitialization();
+      }
+      private void maybeForceBuilderInitialization() {
+        if (com.google.protobuf.GeneratedMessage.alwaysUseFieldBuilders) {
+          getStPokerBullHandResultFieldBuilder();
+        }
+      }
+      private static Builder create() {
+        return new Builder();
+      }
+
+      public Builder clear() {
+        super.clear();
+        eErrCode_ = com.texaspoker.moment.TexasPokerCommon.ERROR_CODE_TYPE.ERROR_CODE_TYPE_SUCCESS;
+        bitField0_ = (bitField0_ & ~0x00000001);
+        lBillID_ = 0L;
+        bitField0_ = (bitField0_ & ~0x00000002);
+        if (stPokerBullHandResultBuilder_ == null) {
+          stPokerBullHandResult_ = com.texaspoker.moment.TexasPokerBull.PokerBullHandResult.getDefaultInstance();
+        } else {
+          stPokerBullHandResultBuilder_.clear();
+        }
+        bitField0_ = (bitField0_ & ~0x00000004);
+        return this;
+      }
+
+      public Builder clone() {
+        return create().mergeFrom(buildPartial());
+      }
+
+      public com.google.protobuf.Descriptors.Descriptor
+          getDescriptorForType() {
+        return com.texaspoker.moment.TexasPokerHttpBillBull.internal_static_texaspoker_SCGetPokerBullHandResultByHandIDRsp_descriptor;
+      }
+
+      public com.texaspoker.moment.TexasPokerHttpBillBull.SCGetPokerBullHandResultByHandIDRsp getDefaultInstanceForType() {
+        return com.texaspoker.moment.TexasPokerHttpBillBull.SCGetPokerBullHandResultByHandIDRsp.getDefaultInstance();
+      }
+
+      public com.texaspoker.moment.TexasPokerHttpBillBull.SCGetPokerBullHandResultByHandIDRsp build() {
+        com.texaspoker.moment.TexasPokerHttpBillBull.SCGetPokerBullHandResultByHandIDRsp result = buildPartial();
+        if (!result.isInitialized()) {
+          throw newUninitializedMessageException(result);
+        }
+        return result;
+      }
+
+      public com.texaspoker.moment.TexasPokerHttpBillBull.SCGetPokerBullHandResultByHandIDRsp buildPartial() {
+        com.texaspoker.moment.TexasPokerHttpBillBull.SCGetPokerBullHandResultByHandIDRsp result = new com.texaspoker.moment.TexasPokerHttpBillBull.SCGetPokerBullHandResultByHandIDRsp(this);
+        int from_bitField0_ = bitField0_;
+        int to_bitField0_ = 0;
+        if (((from_bitField0_ & 0x00000001) == 0x00000001)) {
+          to_bitField0_ |= 0x00000001;
+        }
+        result.eErrCode_ = eErrCode_;
+        if (((from_bitField0_ & 0x00000002) == 0x00000002)) {
+          to_bitField0_ |= 0x00000002;
+        }
+        result.lBillID_ = lBillID_;
+        if (((from_bitField0_ & 0x00000004) == 0x00000004)) {
+          to_bitField0_ |= 0x00000004;
+        }
+        if (stPokerBullHandResultBuilder_ == null) {
+          result.stPokerBullHandResult_ = stPokerBullHandResult_;
+        } else {
+          result.stPokerBullHandResult_ = stPokerBullHandResultBuilder_.build();
+        }
+        result.bitField0_ = to_bitField0_;
+        onBuilt();
+        return result;
+      }
+
+      public Builder mergeFrom(com.google.protobuf.Message other) {
+        if (other instanceof com.texaspoker.moment.TexasPokerHttpBillBull.SCGetPokerBullHandResultByHandIDRsp) {
+          return mergeFrom((com.texaspoker.moment.TexasPokerHttpBillBull.SCGetPokerBullHandResultByHandIDRsp)other);
+        } else {
+          super.mergeFrom(other);
+          return this;
+        }
+      }
+
+      public Builder mergeFrom(com.texaspoker.moment.TexasPokerHttpBillBull.SCGetPokerBullHandResultByHandIDRsp other) {
+        if (other == com.texaspoker.moment.TexasPokerHttpBillBull.SCGetPokerBullHandResultByHandIDRsp.getDefaultInstance()) return this;
+        if (other.hasEErrCode()) {
+          setEErrCode(other.getEErrCode());
+        }
+        if (other.hasLBillID()) {
+          setLBillID(other.getLBillID());
+        }
+        if (other.hasStPokerBullHandResult()) {
+          mergeStPokerBullHandResult(other.getStPokerBullHandResult());
+        }
+        this.mergeUnknownFields(other.getUnknownFields());
+        return this;
+      }
+
+      public final boolean isInitialized() {
+        if (!hasEErrCode()) {
+          
+          return false;
+        }
+        if (!hasLBillID()) {
+          
+          return false;
+        }
+        return true;
+      }
+
+      public Builder mergeFrom(
+          com.google.protobuf.CodedInputStream input,
+          com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+          throws java.io.IOException {
+        com.texaspoker.moment.TexasPokerHttpBillBull.SCGetPokerBullHandResultByHandIDRsp parsedMessage = null;
+        try {
+          parsedMessage = PARSER.parsePartialFrom(input, extensionRegistry);
+        } catch (com.google.protobuf.InvalidProtocolBufferException e) {
+          parsedMessage = (com.texaspoker.moment.TexasPokerHttpBillBull.SCGetPokerBullHandResultByHandIDRsp) e.getUnfinishedMessage();
+          throw e;
+        } finally {
+          if (parsedMessage != null) {
+            mergeFrom(parsedMessage);
+          }
+        }
+        return this;
+      }
+      private int bitField0_;
+
+      private com.texaspoker.moment.TexasPokerCommon.ERROR_CODE_TYPE eErrCode_ = com.texaspoker.moment.TexasPokerCommon.ERROR_CODE_TYPE.ERROR_CODE_TYPE_SUCCESS;
+      /**
+       * <code>required .texaspoker.ERROR_CODE_TYPE eErrCode = 1;</code>
+       */
+      public boolean hasEErrCode() {
+        return ((bitField0_ & 0x00000001) == 0x00000001);
+      }
+      /**
+       * <code>required .texaspoker.ERROR_CODE_TYPE eErrCode = 1;</code>
+       */
+      public com.texaspoker.moment.TexasPokerCommon.ERROR_CODE_TYPE getEErrCode() {
+        return eErrCode_;
+      }
+      /**
+       * <code>required .texaspoker.ERROR_CODE_TYPE eErrCode = 1;</code>
+       */
+      public Builder setEErrCode(com.texaspoker.moment.TexasPokerCommon.ERROR_CODE_TYPE value) {
+        if (value == null) {
+          throw new NullPointerException();
+        }
+        bitField0_ |= 0x00000001;
+        eErrCode_ = value;
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>required .texaspoker.ERROR_CODE_TYPE eErrCode = 1;</code>
+       */
+      public Builder clearEErrCode() {
+        bitField0_ = (bitField0_ & ~0x00000001);
+        eErrCode_ = com.texaspoker.moment.TexasPokerCommon.ERROR_CODE_TYPE.ERROR_CODE_TYPE_SUCCESS;
+        onChanged();
+        return this;
+      }
+
+      private long lBillID_ ;
+      /**
+       * <code>required int64 lBillID = 2;</code>
+       *
+       * <pre>
+       * 账单ID
+       * </pre>
+       */
+      public boolean hasLBillID() {
+        return ((bitField0_ & 0x00000002) == 0x00000002);
+      }
+      /**
+       * <code>required int64 lBillID = 2;</code>
+       *
+       * <pre>
+       * 账单ID
+       * </pre>
+       */
+      public long getLBillID() {
+        return lBillID_;
+      }
+      /**
+       * <code>required int64 lBillID = 2;</code>
+       *
+       * <pre>
+       * 账单ID
+       * </pre>
+       */
+      public Builder setLBillID(long value) {
+        bitField0_ |= 0x00000002;
+        lBillID_ = value;
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>required int64 lBillID = 2;</code>
+       *
+       * <pre>
+       * 账单ID
+       * </pre>
+       */
+      public Builder clearLBillID() {
+        bitField0_ = (bitField0_ & ~0x00000002);
+        lBillID_ = 0L;
+        onChanged();
+        return this;
+      }
+
+      private com.texaspoker.moment.TexasPokerBull.PokerBullHandResult stPokerBullHandResult_ = com.texaspoker.moment.TexasPokerBull.PokerBullHandResult.getDefaultInstance();
+      private com.google.protobuf.SingleFieldBuilder<
+          com.texaspoker.moment.TexasPokerBull.PokerBullHandResult, com.texaspoker.moment.TexasPokerBull.PokerBullHandResult.Builder, com.texaspoker.moment.TexasPokerBull.PokerBullHandResultOrBuilder> stPokerBullHandResultBuilder_;
+      /**
+       * <code>optional .texaspoker.PokerBullHandResult stPokerBullHandResult = 3;</code>
+       *
+       * <pre>
+       * 上局回顾信息
+       * </pre>
+       */
+      public boolean hasStPokerBullHandResult() {
+        return ((bitField0_ & 0x00000004) == 0x00000004);
+      }
+      /**
+       * <code>optional .texaspoker.PokerBullHandResult stPokerBullHandResult = 3;</code>
+       *
+       * <pre>
+       * 上局回顾信息
+       * </pre>
+       */
+      public com.texaspoker.moment.TexasPokerBull.PokerBullHandResult getStPokerBullHandResult() {
+        if (stPokerBullHandResultBuilder_ == null) {
+          return stPokerBullHandResult_;
+        } else {
+          return stPokerBullHandResultBuilder_.getMessage();
+        }
+      }
+      /**
+       * <code>optional .texaspoker.PokerBullHandResult stPokerBullHandResult = 3;</code>
+       *
+       * <pre>
+       * 上局回顾信息
+       * </pre>
+       */
+      public Builder setStPokerBullHandResult(com.texaspoker.moment.TexasPokerBull.PokerBullHandResult value) {
+        if (stPokerBullHandResultBuilder_ == null) {
+          if (value == null) {
+            throw new NullPointerException();
+          }
+          stPokerBullHandResult_ = value;
+          onChanged();
+        } else {
+          stPokerBullHandResultBuilder_.setMessage(value);
+        }
+        bitField0_ |= 0x00000004;
+        return this;
+      }
+      /**
+       * <code>optional .texaspoker.PokerBullHandResult stPokerBullHandResult = 3;</code>
+       *
+       * <pre>
+       * 上局回顾信息
+       * </pre>
+       */
+      public Builder setStPokerBullHandResult(
+          com.texaspoker.moment.TexasPokerBull.PokerBullHandResult.Builder builderForValue) {
+        if (stPokerBullHandResultBuilder_ == null) {
+          stPokerBullHandResult_ = builderForValue.build();
+          onChanged();
+        } else {
+          stPokerBullHandResultBuilder_.setMessage(builderForValue.build());
+        }
+        bitField0_ |= 0x00000004;
+        return this;
+      }
+      /**
+       * <code>optional .texaspoker.PokerBullHandResult stPokerBullHandResult = 3;</code>
+       *
+       * <pre>
+       * 上局回顾信息
+       * </pre>
+       */
+      public Builder mergeStPokerBullHandResult(com.texaspoker.moment.TexasPokerBull.PokerBullHandResult value) {
+        if (stPokerBullHandResultBuilder_ == null) {
+          if (((bitField0_ & 0x00000004) == 0x00000004) &&
+              stPokerBullHandResult_ != com.texaspoker.moment.TexasPokerBull.PokerBullHandResult.getDefaultInstance()) {
+            stPokerBullHandResult_ =
+              com.texaspoker.moment.TexasPokerBull.PokerBullHandResult.newBuilder(stPokerBullHandResult_).mergeFrom(value).buildPartial();
+          } else {
+            stPokerBullHandResult_ = value;
+          }
+          onChanged();
+        } else {
+          stPokerBullHandResultBuilder_.mergeFrom(value);
+        }
+        bitField0_ |= 0x00000004;
+        return this;
+      }
+      /**
+       * <code>optional .texaspoker.PokerBullHandResult stPokerBullHandResult = 3;</code>
+       *
+       * <pre>
+       * 上局回顾信息
+       * </pre>
+       */
+      public Builder clearStPokerBullHandResult() {
+        if (stPokerBullHandResultBuilder_ == null) {
+          stPokerBullHandResult_ = com.texaspoker.moment.TexasPokerBull.PokerBullHandResult.getDefaultInstance();
+          onChanged();
+        } else {
+          stPokerBullHandResultBuilder_.clear();
+        }
+        bitField0_ = (bitField0_ & ~0x00000004);
+        return this;
+      }
+      /**
+       * <code>optional .texaspoker.PokerBullHandResult stPokerBullHandResult = 3;</code>
+       *
+       * <pre>
+       * 上局回顾信息
+       * </pre>
+       */
+      public com.texaspoker.moment.TexasPokerBull.PokerBullHandResult.Builder getStPokerBullHandResultBuilder() {
+        bitField0_ |= 0x00000004;
+        onChanged();
+        return getStPokerBullHandResultFieldBuilder().getBuilder();
+      }
+      /**
+       * <code>optional .texaspoker.PokerBullHandResult stPokerBullHandResult = 3;</code>
+       *
+       * <pre>
+       * 上局回顾信息
+       * </pre>
+       */
+      public com.texaspoker.moment.TexasPokerBull.PokerBullHandResultOrBuilder getStPokerBullHandResultOrBuilder() {
+        if (stPokerBullHandResultBuilder_ != null) {
+          return stPokerBullHandResultBuilder_.getMessageOrBuilder();
+        } else {
+          return stPokerBullHandResult_;
+        }
+      }
+      /**
+       * <code>optional .texaspoker.PokerBullHandResult stPokerBullHandResult = 3;</code>
+       *
+       * <pre>
+       * 上局回顾信息
+       * </pre>
+       */
+      private com.google.protobuf.SingleFieldBuilder<
+          com.texaspoker.moment.TexasPokerBull.PokerBullHandResult, com.texaspoker.moment.TexasPokerBull.PokerBullHandResult.Builder, com.texaspoker.moment.TexasPokerBull.PokerBullHandResultOrBuilder> 
+          getStPokerBullHandResultFieldBuilder() {
+        if (stPokerBullHandResultBuilder_ == null) {
+          stPokerBullHandResultBuilder_ = new com.google.protobuf.SingleFieldBuilder<
+              com.texaspoker.moment.TexasPokerBull.PokerBullHandResult, com.texaspoker.moment.TexasPokerBull.PokerBullHandResult.Builder, com.texaspoker.moment.TexasPokerBull.PokerBullHandResultOrBuilder>(
+                  getStPokerBullHandResult(),
+                  getParentForChildren(),
+                  isClean());
+          stPokerBullHandResult_ = null;
+        }
+        return stPokerBullHandResultBuilder_;
+      }
+
+      // @@protoc_insertion_point(builder_scope:texaspoker.SCGetPokerBullHandResultByHandIDRsp)
+    }
+
+    static {
+      defaultInstance = new SCGetPokerBullHandResultByHandIDRsp(true);
+      defaultInstance.initFields();
+    }
+
+    // @@protoc_insertion_point(class_scope:texaspoker.SCGetPokerBullHandResultByHandIDRsp)
+  }
+
   private static final com.google.protobuf.Descriptors.Descriptor
     internal_static_texaspoker_BullBillInfoNet_descriptor;
   private static
@@ -14394,6 +15856,16 @@ public final class TexasPokerHttpBillBull {
   private static
     com.google.protobuf.GeneratedMessage.FieldAccessorTable
       internal_static_texaspoker_SCGetBullBillInfoByBillIDRsp_fieldAccessorTable;
+  private static final com.google.protobuf.Descriptors.Descriptor
+    internal_static_texaspoker_CSGetPokerBullHandResultByHandID_descriptor;
+  private static
+    com.google.protobuf.GeneratedMessage.FieldAccessorTable
+      internal_static_texaspoker_CSGetPokerBullHandResultByHandID_fieldAccessorTable;
+  private static final com.google.protobuf.Descriptors.Descriptor
+    internal_static_texaspoker_SCGetPokerBullHandResultByHandIDRsp_descriptor;
+  private static
+    com.google.protobuf.GeneratedMessage.FieldAccessorTable
+      internal_static_texaspoker_SCGetPokerBullHandResultByHandIDRsp_fieldAccessorTable;
 
   public static com.google.protobuf.Descriptors.FileDescriptor
       getDescriptor() {
@@ -14406,61 +15878,68 @@ public final class TexasPokerHttpBillBull {
       "\n)client_proto/TexasPokerHttpBillBull.pr" +
       "oto\022\ntexaspoker\032#client_proto/TexasPoker" +
       "Common.proto\032%client_proto/TexasPokerHtt" +
-      "pUser.proto\"\224\004\n\017BullBillInfoNet\022\017\n\007lBill" +
-      "ID\030\001 \002(\003\022\025\n\rbOwnerDeleted\030\002 \001(\005\022\021\n\tsRoom" +
-      "Name\030\003 \001(\t\0229\n\024stCreateUserBaseInfo\030\004 \001(\013" +
-      "2\033.texaspoker.UserBaseInfoNet\022\023\n\013lCreate" +
-      "Time\030\005 \001(\003\022\022\n\nlStartTime\030\006 \001(\003\022\016\n\006lPoint" +
-      "\030\007 \001(\003\022\026\n\016lRoomTimeLimit\030\010 \001(\003\022\022\n\niRoomS" +
-      "eats\030\t \001(\005\022\023\n\013lTotalBuyin\030\n \001(\003\022\025\n\rlTota",
-      "lGameNum\030\013 \001(\003\022=\n\024vUserBullBillInfoNet\030\014" +
-      " \003(\0132\037.texaspoker.UserBullBillInfoNet\0225\n" +
-      "\017eCreateRoomType\030\r \001(\0162\034.texaspoker.CREA" +
-      "TE_ROOM_TYPE\022\021\n\tsFromText\030\016 \001(\t\022\023\n\013lFrom" +
-      "RoomId\030\017 \001(\003\022\027\n\017lSyncedLeagueId\030\020 \001(\003\022\031\n" +
-      "\021sSyncedLeagueName\030\021 \001(\t\022\025\n\rlProfitStack" +
-      "s\030\022 \001(\003\022\021\n\tlMaxPoint\030\023 \001(\003\"\320\001\n\023BullBillB" +
-      "aseInfoNet\0226\n\021stBullBillInfoNet\030\001 \001(\0132\033." +
-      "texaspoker.BullBillInfoNet\022\024\n\014bClubManag" +
-      "er\030\002 \001(\005\022\025\n\rsFromClubName\030\003 \001(\t\022\024\n\014sFrom",
-      "ClubUrl\030\004 \001(\t\022\034\n\024sFromClubCreatorName\030\005 " +
-      "\001(\t\022 \n\030lFromClubCreatorNameUuid\030\006 \001(\003\"z\n" +
-      "\023UserBullBillInfoNet\022\014\n\004uuid\030\001 \002(\003\022\027\n\017lT" +
-      "otalBuyStacks\030\002 \001(\003\022\030\n\020lRemainBuyStacks\030" +
-      "\003 \001(\003\022\017\n\007lClubId\030\004 \001(\003\022\021\n\tsClubName\030\005 \001(" +
-      "\t\"j\n\024ShareBullBillInfoNet\022>\n\025stBullBillB" +
-      "aseInfoNet\030\001 \002(\0132\037.texaspoker.BullBillBa" +
-      "seInfoNet\022\022\n\nlShareUuid\030\002 \001(\003\":\n\031CSGetBu" +
-      "llBillInfoByRoomID\022\014\n\004uuid\030\001 \002(\003\022\017\n\007lRoo" +
-      "mID\030\002 \001(\003\"\274\002\n\034SCGetBullBillInfoByRoomIDR",
+      "pUser.proto\032!client_proto/texaspokerBull" +
+      ".proto\"\224\004\n\017BullBillInfoNet\022\017\n\007lBillID\030\001 " +
+      "\002(\003\022\025\n\rbOwnerDeleted\030\002 \001(\005\022\021\n\tsRoomName\030" +
+      "\003 \001(\t\0229\n\024stCreateUserBaseInfo\030\004 \001(\0132\033.te" +
+      "xaspoker.UserBaseInfoNet\022\023\n\013lCreateTime\030" +
+      "\005 \001(\003\022\022\n\nlStartTime\030\006 \001(\003\022\016\n\006lPoint\030\007 \001(" +
+      "\003\022\026\n\016lRoomTimeLimit\030\010 \001(\003\022\022\n\niRoomSeats\030",
+      "\t \001(\005\022\023\n\013lTotalBuyin\030\n \001(\003\022\025\n\rlTotalGame" +
+      "Num\030\013 \001(\003\022=\n\024vUserBullBillInfoNet\030\014 \003(\0132" +
+      "\037.texaspoker.UserBullBillInfoNet\0225\n\017eCre" +
+      "ateRoomType\030\r \001(\0162\034.texaspoker.CREATE_RO" +
+      "OM_TYPE\022\021\n\tsFromText\030\016 \001(\t\022\023\n\013lFromRoomI" +
+      "d\030\017 \001(\003\022\027\n\017lSyncedLeagueId\030\020 \001(\003\022\031\n\021sSyn" +
+      "cedLeagueName\030\021 \001(\t\022\025\n\rlProfitStacks\030\022 \001" +
+      "(\003\022\021\n\tlMaxPoint\030\023 \001(\003\"\320\001\n\023BullBillBaseIn" +
+      "foNet\0226\n\021stBullBillInfoNet\030\001 \001(\0132\033.texas" +
+      "poker.BullBillInfoNet\022\024\n\014bClubManager\030\002 ",
+      "\001(\005\022\025\n\rsFromClubName\030\003 \001(\t\022\024\n\014sFromClubU" +
+      "rl\030\004 \001(\t\022\034\n\024sFromClubCreatorName\030\005 \001(\t\022 " +
+      "\n\030lFromClubCreatorNameUuid\030\006 \001(\003\"z\n\023User" +
+      "BullBillInfoNet\022\014\n\004uuid\030\001 \002(\003\022\027\n\017lTotalB" +
+      "uyStacks\030\002 \001(\003\022\030\n\020lRemainBuyStacks\030\003 \001(\003" +
+      "\022\017\n\007lClubId\030\004 \001(\003\022\021\n\tsClubName\030\005 \001(\t\"j\n\024" +
+      "ShareBullBillInfoNet\022>\n\025stBullBillBaseIn" +
+      "foNet\030\001 \002(\0132\037.texaspoker.BullBillBaseInf" +
+      "oNet\022\022\n\nlShareUuid\030\002 \001(\003\":\n\031CSGetBullBil" +
+      "lInfoByRoomID\022\014\n\004uuid\030\001 \002(\003\022\017\n\007lRoomID\030\002",
+      " \001(\003\"\274\002\n\034SCGetBullBillInfoByRoomIDRsp\022-\n" +
+      "\010eErrCode\030\001 \002(\0162\033.texaspoker.ERROR_CODE_" +
+      "TYPE\022>\n\025stBullBillBaseInfoNet\030\002 \001(\0132\037.te" +
+      "xaspoker.BullBillBaseInfoNet\022+\n\006vPlays\030\003" +
+      " \003(\0132\033.texaspoker.UserBaseInfoNet\0224\n\017vSt" +
+      "andBysOnline\030\004 \003(\0132\033.texaspoker.UserBase" +
+      "InfoNet\0225\n\020vStandBysOffline\030\005 \003(\0132\033.texa" +
+      "spoker.UserBaseInfoNet\022\023\n\013lGameRoomID\030\006 " +
+      "\001(\003\"1\n\020CSRemoveBullBill\022\017\n\007lBillID\030\001 \002(\003" +
+      "\022\014\n\004uuid\030\002 \002(\003\"U\n\023SCRemoveBullBillRsp\022-\n",
+      "\010eErrCode\030\001 \002(\0162\033.texaspoker.ERROR_CODE_" +
+      "TYPE\022\017\n\007lBillID\030\002 \001(\003\"k\n\022CSGetBullBillIn" +
+      "fos\022\014\n\004uuid\030\001 \002(\003\022\017\n\007lClubId\030\002 \001(\003\022\023\n\013lN" +
+      "ewestTime\030\003 \001(\003\022\014\n\004iNum\030\004 \001(\005\022\023\n\013sTimeZo" +
+      "neId\030\005 \002(\t\"\205\002\n\025SCGetBullBillInfosRsp\022-\n\010" +
+      "eErrCode\030\001 \002(\0162\033.texaspoker.ERROR_CODE_T" +
+      "YPE\022\017\n\007lClubId\030\002 \001(\003\022\014\n\004iNum\030\003 \001(\005\022=\n\024vB" +
+      "ullBillBaseInfoNet\030\004 \003(\0132\037.texaspoker.Bu" +
+      "llBillBaseInfoNet\022\023\n\013lNewestTime\030\005 \001(\003\022J" +
+      "\n\033stUserStatisticsInfoNetBull\030\006 \003(\0132%.te",
+      "xaspoker.UserStatisticsInfoNetBull\"N\n\031CS" +
+      "GetBullBillInfoByBillID\022\014\n\004uuid\030\001 \002(\003\022\017\n" +
+      "\007lBillID\030\002 \002(\003\022\022\n\niShareFlag\030\003 \001(\005\"\241\001\n\034S" +
+      "CGetBullBillInfoByBillIDRsp\022-\n\010eErrCode\030" +
+      "\001 \002(\0162\033.texaspoker.ERROR_CODE_TYPE\022>\n\025st" +
+      "BullBillBaseInfoNet\030\002 \001(\0132\037.texaspoker.B" +
+      "ullBillBaseInfoNet\022\022\n\niShareFlag\030\003 \001(\005\"R" +
+      "\n CSGetPokerBullHandResultByHandID\022\014\n\004uu" +
+      "id\030\001 \002(\003\022\017\n\007lBillID\030\002 \002(\003\022\017\n\007lHandID\030\003 \002" +
+      "(\003\"\245\001\n#SCGetPokerBullHandResultByHandIDR",
       "sp\022-\n\010eErrCode\030\001 \002(\0162\033.texaspoker.ERROR_" +
-      "CODE_TYPE\022>\n\025stBullBillBaseInfoNet\030\002 \001(\013" +
-      "2\037.texaspoker.BullBillBaseInfoNet\022+\n\006vPl" +
-      "ays\030\003 \003(\0132\033.texaspoker.UserBaseInfoNet\0224" +
-      "\n\017vStandBysOnline\030\004 \003(\0132\033.texaspoker.Use" +
-      "rBaseInfoNet\0225\n\020vStandBysOffline\030\005 \003(\0132\033" +
-      ".texaspoker.UserBaseInfoNet\022\023\n\013lGameRoom" +
-      "ID\030\006 \001(\003\"1\n\020CSRemoveBullBill\022\017\n\007lBillID\030" +
-      "\001 \002(\003\022\014\n\004uuid\030\002 \002(\003\"U\n\023SCRemoveBullBillR" +
-      "sp\022-\n\010eErrCode\030\001 \002(\0162\033.texaspoker.ERROR_",
-      "CODE_TYPE\022\017\n\007lBillID\030\002 \001(\003\"k\n\022CSGetBullB" +
-      "illInfos\022\014\n\004uuid\030\001 \002(\003\022\017\n\007lClubId\030\002 \001(\003\022" +
-      "\023\n\013lNewestTime\030\003 \001(\003\022\014\n\004iNum\030\004 \001(\005\022\023\n\013sT" +
-      "imeZoneId\030\005 \002(\t\"\205\002\n\025SCGetBullBillInfosRs" +
-      "p\022-\n\010eErrCode\030\001 \002(\0162\033.texaspoker.ERROR_C" +
-      "ODE_TYPE\022\017\n\007lClubId\030\002 \001(\003\022\014\n\004iNum\030\003 \001(\005\022" +
-      "=\n\024vBullBillBaseInfoNet\030\004 \003(\0132\037.texaspok" +
-      "er.BullBillBaseInfoNet\022\023\n\013lNewestTime\030\005 " +
-      "\001(\003\022J\n\033stUserStatisticsInfoNetBull\030\006 \003(\013" +
-      "2%.texaspoker.UserStatisticsInfoNetBull\"",
-      "N\n\031CSGetBullBillInfoByBillID\022\014\n\004uuid\030\001 \002" +
-      "(\003\022\017\n\007lBillID\030\002 \002(\003\022\022\n\niShareFlag\030\003 \001(\005\"" +
-      "\241\001\n\034SCGetBullBillInfoByBillIDRsp\022-\n\010eErr" +
-      "Code\030\001 \002(\0162\033.texaspoker.ERROR_CODE_TYPE\022" +
-      ">\n\025stBullBillBaseInfoNet\030\002 \001(\0132\037.texaspo" +
-      "ker.BullBillBaseInfoNet\022\022\n\niShareFlag\030\003 " +
-      "\001(\005B/\n\025com.texaspoker.momentB\026TexasPoker" +
-      "HttpBillBull"
+      "CODE_TYPE\022\017\n\007lBillID\030\002 \002(\003\022>\n\025stPokerBul" +
+      "lHandResult\030\003 \001(\0132\037.texaspoker.PokerBull" +
+      "HandResultB/\n\025com.texaspoker.momentB\026Tex" +
+      "asPokerHttpBillBull"
     };
     com.google.protobuf.Descriptors.FileDescriptor.InternalDescriptorAssigner assigner =
         new com.google.protobuf.Descriptors.FileDescriptor.    InternalDescriptorAssigner() {
@@ -14475,6 +15954,7 @@ public final class TexasPokerHttpBillBull {
         new com.google.protobuf.Descriptors.FileDescriptor[] {
           com.texaspoker.moment.TexasPokerCommon.getDescriptor(),
           com.texaspoker.moment.TexasPokerHttpUser.getDescriptor(),
+          com.texaspoker.moment.TexasPokerBull.getDescriptor(),
         }, assigner);
     internal_static_texaspoker_BullBillInfoNet_descriptor =
       getDescriptor().getMessageTypes().get(0);
@@ -14548,8 +16028,21 @@ public final class TexasPokerHttpBillBull {
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_texaspoker_SCGetBullBillInfoByBillIDRsp_descriptor,
         new java.lang.String[] { "EErrCode", "StBullBillBaseInfoNet", "IShareFlag", });
+    internal_static_texaspoker_CSGetPokerBullHandResultByHandID_descriptor =
+      getDescriptor().getMessageTypes().get(12);
+    internal_static_texaspoker_CSGetPokerBullHandResultByHandID_fieldAccessorTable = new
+      com.google.protobuf.GeneratedMessage.FieldAccessorTable(
+        internal_static_texaspoker_CSGetPokerBullHandResultByHandID_descriptor,
+        new java.lang.String[] { "Uuid", "LBillID", "LHandID", });
+    internal_static_texaspoker_SCGetPokerBullHandResultByHandIDRsp_descriptor =
+      getDescriptor().getMessageTypes().get(13);
+    internal_static_texaspoker_SCGetPokerBullHandResultByHandIDRsp_fieldAccessorTable = new
+      com.google.protobuf.GeneratedMessage.FieldAccessorTable(
+        internal_static_texaspoker_SCGetPokerBullHandResultByHandIDRsp_descriptor,
+        new java.lang.String[] { "EErrCode", "LBillID", "StPokerBullHandResult", });
     com.texaspoker.moment.TexasPokerCommon.getDescriptor();
     com.texaspoker.moment.TexasPokerHttpUser.getDescriptor();
+    com.texaspoker.moment.TexasPokerBull.getDescriptor();
   }
 
   // @@protoc_insertion_point(outer_class_scope)

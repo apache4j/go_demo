@@ -15,6 +15,7 @@ static PBExtensionRegistry* extensionRegistry = nil;
     [self registerAllExtensions:registry];
     [TexasPokerCommonRoot registerAllExtensions:registry];
     [TexasPokerHttpUserRoot registerAllExtensions:registry];
+    [TexaspokerBullRoot registerAllExtensions:registry];
     extensionRegistry = registry;
   }
 }
@@ -4998,6 +4999,632 @@ static SCGetBullBillInfoByBillIDRsp* defaultSCGetBullBillInfoByBillIDRspInstance
 - (SCGetBullBillInfoByBillIDRspBuilder*) clearIShareFlag {
   result.hasIShareFlag = NO;
   result.iShareFlag = 0;
+  return self;
+}
+@end
+
+@interface CSGetPokerBullHandResultByHandID ()
+@property SInt64 uuid;
+@property SInt64 lBillId;
+@property SInt64 lHandId;
+@end
+
+@implementation CSGetPokerBullHandResultByHandID
+
+- (BOOL) hasUuid {
+  return !!hasUuid_;
+}
+- (void) setHasUuid:(BOOL) value_ {
+  hasUuid_ = !!value_;
+}
+@synthesize uuid;
+- (BOOL) hasLBillId {
+  return !!hasLBillId_;
+}
+- (void) setHasLBillId:(BOOL) value_ {
+  hasLBillId_ = !!value_;
+}
+@synthesize lBillId;
+- (BOOL) hasLHandId {
+  return !!hasLHandId_;
+}
+- (void) setHasLHandId:(BOOL) value_ {
+  hasLHandId_ = !!value_;
+}
+@synthesize lHandId;
+- (id) init {
+  if ((self = [super init])) {
+    self.uuid = 0L;
+    self.lBillId = 0L;
+    self.lHandId = 0L;
+  }
+  return self;
+}
+static CSGetPokerBullHandResultByHandID* defaultCSGetPokerBullHandResultByHandIDInstance = nil;
++ (void) initialize {
+  if (self == [CSGetPokerBullHandResultByHandID class]) {
+    defaultCSGetPokerBullHandResultByHandIDInstance = [[CSGetPokerBullHandResultByHandID alloc] init];
+  }
+}
++ (CSGetPokerBullHandResultByHandID*) defaultInstance {
+  return defaultCSGetPokerBullHandResultByHandIDInstance;
+}
+- (CSGetPokerBullHandResultByHandID*) defaultInstance {
+  return defaultCSGetPokerBullHandResultByHandIDInstance;
+}
+- (BOOL) isInitialized {
+  if (!self.hasUuid) {
+    return NO;
+  }
+  if (!self.hasLBillId) {
+    return NO;
+  }
+  if (!self.hasLHandId) {
+    return NO;
+  }
+  return YES;
+}
+- (void) writeToCodedOutputStream:(PBCodedOutputStream*) output {
+  if (self.hasUuid) {
+    [output writeInt64:1 value:self.uuid];
+  }
+  if (self.hasLBillId) {
+    [output writeInt64:2 value:self.lBillId];
+  }
+  if (self.hasLHandId) {
+    [output writeInt64:3 value:self.lHandId];
+  }
+  [self.unknownFields writeToCodedOutputStream:output];
+}
+- (SInt32) serializedSize {
+  __block SInt32 size_ = memoizedSerializedSize;
+  if (size_ != -1) {
+    return size_;
+  }
+
+  size_ = 0;
+  if (self.hasUuid) {
+    size_ += computeInt64Size(1, self.uuid);
+  }
+  if (self.hasLBillId) {
+    size_ += computeInt64Size(2, self.lBillId);
+  }
+  if (self.hasLHandId) {
+    size_ += computeInt64Size(3, self.lHandId);
+  }
+  size_ += self.unknownFields.serializedSize;
+  memoizedSerializedSize = size_;
+  return size_;
+}
++ (CSGetPokerBullHandResultByHandID*) parseFromData:(NSData*) data {
+  return (CSGetPokerBullHandResultByHandID*)[[[CSGetPokerBullHandResultByHandID builder] mergeFromData:data] build];
+}
++ (CSGetPokerBullHandResultByHandID*) parseFromData:(NSData*) data extensionRegistry:(PBExtensionRegistry*) extensionRegistry {
+  return (CSGetPokerBullHandResultByHandID*)[[[CSGetPokerBullHandResultByHandID builder] mergeFromData:data extensionRegistry:extensionRegistry] build];
+}
++ (CSGetPokerBullHandResultByHandID*) parseFromInputStream:(NSInputStream*) input {
+  return (CSGetPokerBullHandResultByHandID*)[[[CSGetPokerBullHandResultByHandID builder] mergeFromInputStream:input] build];
+}
++ (CSGetPokerBullHandResultByHandID*) parseFromInputStream:(NSInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry {
+  return (CSGetPokerBullHandResultByHandID*)[[[CSGetPokerBullHandResultByHandID builder] mergeFromInputStream:input extensionRegistry:extensionRegistry] build];
+}
++ (CSGetPokerBullHandResultByHandID*) parseFromCodedInputStream:(PBCodedInputStream*) input {
+  return (CSGetPokerBullHandResultByHandID*)[[[CSGetPokerBullHandResultByHandID builder] mergeFromCodedInputStream:input] build];
+}
++ (CSGetPokerBullHandResultByHandID*) parseFromCodedInputStream:(PBCodedInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry {
+  return (CSGetPokerBullHandResultByHandID*)[[[CSGetPokerBullHandResultByHandID builder] mergeFromCodedInputStream:input extensionRegistry:extensionRegistry] build];
+}
++ (CSGetPokerBullHandResultByHandIDBuilder*) builder {
+  return [[CSGetPokerBullHandResultByHandIDBuilder alloc] init];
+}
++ (CSGetPokerBullHandResultByHandIDBuilder*) builderWithPrototype:(CSGetPokerBullHandResultByHandID*) prototype {
+  return [[CSGetPokerBullHandResultByHandID builder] mergeFrom:prototype];
+}
+- (CSGetPokerBullHandResultByHandIDBuilder*) builder {
+  return [CSGetPokerBullHandResultByHandID builder];
+}
+- (CSGetPokerBullHandResultByHandIDBuilder*) toBuilder {
+  return [CSGetPokerBullHandResultByHandID builderWithPrototype:self];
+}
+- (void) writeDescriptionTo:(NSMutableString*) output withIndent:(NSString*) indent {
+  if (self.hasUuid) {
+    [output appendFormat:@"%@%@: %@\n", indent, @"uuid", [NSNumber numberWithLongLong:self.uuid]];
+  }
+  if (self.hasLBillId) {
+    [output appendFormat:@"%@%@: %@\n", indent, @"lBillId", [NSNumber numberWithLongLong:self.lBillId]];
+  }
+  if (self.hasLHandId) {
+    [output appendFormat:@"%@%@: %@\n", indent, @"lHandId", [NSNumber numberWithLongLong:self.lHandId]];
+  }
+  [self.unknownFields writeDescriptionTo:output withIndent:indent];
+}
+- (BOOL) isEqual:(id)other {
+  if (other == self) {
+    return YES;
+  }
+  if (![other isKindOfClass:[CSGetPokerBullHandResultByHandID class]]) {
+    return NO;
+  }
+  CSGetPokerBullHandResultByHandID *otherMessage = other;
+  return
+      self.hasUuid == otherMessage.hasUuid &&
+      (!self.hasUuid || self.uuid == otherMessage.uuid) &&
+      self.hasLBillId == otherMessage.hasLBillId &&
+      (!self.hasLBillId || self.lBillId == otherMessage.lBillId) &&
+      self.hasLHandId == otherMessage.hasLHandId &&
+      (!self.hasLHandId || self.lHandId == otherMessage.lHandId) &&
+      (self.unknownFields == otherMessage.unknownFields || (self.unknownFields != nil && [self.unknownFields isEqual:otherMessage.unknownFields]));
+}
+- (NSUInteger) hash {
+  __block NSUInteger hashCode = 7;
+  if (self.hasUuid) {
+    hashCode = hashCode * 31 + [[NSNumber numberWithLongLong:self.uuid] hash];
+  }
+  if (self.hasLBillId) {
+    hashCode = hashCode * 31 + [[NSNumber numberWithLongLong:self.lBillId] hash];
+  }
+  if (self.hasLHandId) {
+    hashCode = hashCode * 31 + [[NSNumber numberWithLongLong:self.lHandId] hash];
+  }
+  hashCode = hashCode * 31 + [self.unknownFields hash];
+  return hashCode;
+}
+@end
+
+@interface CSGetPokerBullHandResultByHandIDBuilder()
+@property (strong) CSGetPokerBullHandResultByHandID* result;
+@end
+
+@implementation CSGetPokerBullHandResultByHandIDBuilder
+@synthesize result;
+- (id) init {
+  if ((self = [super init])) {
+    self.result = [[CSGetPokerBullHandResultByHandID alloc] init];
+  }
+  return self;
+}
+- (PBGeneratedMessage*) internalGetResult {
+  return result;
+}
+- (CSGetPokerBullHandResultByHandIDBuilder*) clear {
+  self.result = [[CSGetPokerBullHandResultByHandID alloc] init];
+  return self;
+}
+- (CSGetPokerBullHandResultByHandIDBuilder*) clone {
+  return [CSGetPokerBullHandResultByHandID builderWithPrototype:result];
+}
+- (CSGetPokerBullHandResultByHandID*) defaultInstance {
+  return [CSGetPokerBullHandResultByHandID defaultInstance];
+}
+- (CSGetPokerBullHandResultByHandID*) build {
+  [self checkInitialized];
+  return [self buildPartial];
+}
+- (CSGetPokerBullHandResultByHandID*) buildPartial {
+  CSGetPokerBullHandResultByHandID* returnMe = result;
+  self.result = nil;
+  return returnMe;
+}
+- (CSGetPokerBullHandResultByHandIDBuilder*) mergeFrom:(CSGetPokerBullHandResultByHandID*) other {
+  if (other == [CSGetPokerBullHandResultByHandID defaultInstance]) {
+    return self;
+  }
+  if (other.hasUuid) {
+    [self setUuid:other.uuid];
+  }
+  if (other.hasLBillId) {
+    [self setLBillId:other.lBillId];
+  }
+  if (other.hasLHandId) {
+    [self setLHandId:other.lHandId];
+  }
+  [self mergeUnknownFields:other.unknownFields];
+  return self;
+}
+- (CSGetPokerBullHandResultByHandIDBuilder*) mergeFromCodedInputStream:(PBCodedInputStream*) input {
+  return [self mergeFromCodedInputStream:input extensionRegistry:[PBExtensionRegistry emptyRegistry]];
+}
+- (CSGetPokerBullHandResultByHandIDBuilder*) mergeFromCodedInputStream:(PBCodedInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry {
+  PBUnknownFieldSetBuilder* unknownFields = [PBUnknownFieldSet builderWithUnknownFields:self.unknownFields];
+  while (YES) {
+    SInt32 tag = [input readTag];
+    switch (tag) {
+      case 0:
+        [self setUnknownFields:[unknownFields build]];
+        return self;
+      default: {
+        if (![self parseUnknownField:input unknownFields:unknownFields extensionRegistry:extensionRegistry tag:tag]) {
+          [self setUnknownFields:[unknownFields build]];
+          return self;
+        }
+        break;
+      }
+      case 8: {
+        [self setUuid:[input readInt64]];
+        break;
+      }
+      case 16: {
+        [self setLBillId:[input readInt64]];
+        break;
+      }
+      case 24: {
+        [self setLHandId:[input readInt64]];
+        break;
+      }
+    }
+  }
+}
+- (BOOL) hasUuid {
+  return result.hasUuid;
+}
+- (SInt64) uuid {
+  return result.uuid;
+}
+- (CSGetPokerBullHandResultByHandIDBuilder*) setUuid:(SInt64) value {
+  result.hasUuid = YES;
+  result.uuid = value;
+  return self;
+}
+- (CSGetPokerBullHandResultByHandIDBuilder*) clearUuid {
+  result.hasUuid = NO;
+  result.uuid = 0L;
+  return self;
+}
+- (BOOL) hasLBillId {
+  return result.hasLBillId;
+}
+- (SInt64) lBillId {
+  return result.lBillId;
+}
+- (CSGetPokerBullHandResultByHandIDBuilder*) setLBillId:(SInt64) value {
+  result.hasLBillId = YES;
+  result.lBillId = value;
+  return self;
+}
+- (CSGetPokerBullHandResultByHandIDBuilder*) clearLBillId {
+  result.hasLBillId = NO;
+  result.lBillId = 0L;
+  return self;
+}
+- (BOOL) hasLHandId {
+  return result.hasLHandId;
+}
+- (SInt64) lHandId {
+  return result.lHandId;
+}
+- (CSGetPokerBullHandResultByHandIDBuilder*) setLHandId:(SInt64) value {
+  result.hasLHandId = YES;
+  result.lHandId = value;
+  return self;
+}
+- (CSGetPokerBullHandResultByHandIDBuilder*) clearLHandId {
+  result.hasLHandId = NO;
+  result.lHandId = 0L;
+  return self;
+}
+@end
+
+@interface SCGetPokerBullHandResultByHandIDRsp ()
+@property ERROR_CODE_TYPE eErrCode;
+@property SInt64 lBillId;
+@property (strong) PokerBullHandResult* stPokerBullHandResult;
+@end
+
+@implementation SCGetPokerBullHandResultByHandIDRsp
+
+- (BOOL) hasEErrCode {
+  return !!hasEErrCode_;
+}
+- (void) setHasEErrCode:(BOOL) value_ {
+  hasEErrCode_ = !!value_;
+}
+@synthesize eErrCode;
+- (BOOL) hasLBillId {
+  return !!hasLBillId_;
+}
+- (void) setHasLBillId:(BOOL) value_ {
+  hasLBillId_ = !!value_;
+}
+@synthesize lBillId;
+- (BOOL) hasStPokerBullHandResult {
+  return !!hasStPokerBullHandResult_;
+}
+- (void) setHasStPokerBullHandResult:(BOOL) value_ {
+  hasStPokerBullHandResult_ = !!value_;
+}
+@synthesize stPokerBullHandResult;
+- (id) init {
+  if ((self = [super init])) {
+    self.eErrCode = ERROR_CODE_TYPEErrorCodeTypeSuccess;
+    self.lBillId = 0L;
+    self.stPokerBullHandResult = [PokerBullHandResult defaultInstance];
+  }
+  return self;
+}
+static SCGetPokerBullHandResultByHandIDRsp* defaultSCGetPokerBullHandResultByHandIDRspInstance = nil;
++ (void) initialize {
+  if (self == [SCGetPokerBullHandResultByHandIDRsp class]) {
+    defaultSCGetPokerBullHandResultByHandIDRspInstance = [[SCGetPokerBullHandResultByHandIDRsp alloc] init];
+  }
+}
++ (SCGetPokerBullHandResultByHandIDRsp*) defaultInstance {
+  return defaultSCGetPokerBullHandResultByHandIDRspInstance;
+}
+- (SCGetPokerBullHandResultByHandIDRsp*) defaultInstance {
+  return defaultSCGetPokerBullHandResultByHandIDRspInstance;
+}
+- (BOOL) isInitialized {
+  if (!self.hasEErrCode) {
+    return NO;
+  }
+  if (!self.hasLBillId) {
+    return NO;
+  }
+  return YES;
+}
+- (void) writeToCodedOutputStream:(PBCodedOutputStream*) output {
+  if (self.hasEErrCode) {
+    [output writeEnum:1 value:self.eErrCode];
+  }
+  if (self.hasLBillId) {
+    [output writeInt64:2 value:self.lBillId];
+  }
+  if (self.hasStPokerBullHandResult) {
+    [output writeMessage:3 value:self.stPokerBullHandResult];
+  }
+  [self.unknownFields writeToCodedOutputStream:output];
+}
+- (SInt32) serializedSize {
+  __block SInt32 size_ = memoizedSerializedSize;
+  if (size_ != -1) {
+    return size_;
+  }
+
+  size_ = 0;
+  if (self.hasEErrCode) {
+    size_ += computeEnumSize(1, self.eErrCode);
+  }
+  if (self.hasLBillId) {
+    size_ += computeInt64Size(2, self.lBillId);
+  }
+  if (self.hasStPokerBullHandResult) {
+    size_ += computeMessageSize(3, self.stPokerBullHandResult);
+  }
+  size_ += self.unknownFields.serializedSize;
+  memoizedSerializedSize = size_;
+  return size_;
+}
++ (SCGetPokerBullHandResultByHandIDRsp*) parseFromData:(NSData*) data {
+  return (SCGetPokerBullHandResultByHandIDRsp*)[[[SCGetPokerBullHandResultByHandIDRsp builder] mergeFromData:data] build];
+}
++ (SCGetPokerBullHandResultByHandIDRsp*) parseFromData:(NSData*) data extensionRegistry:(PBExtensionRegistry*) extensionRegistry {
+  return (SCGetPokerBullHandResultByHandIDRsp*)[[[SCGetPokerBullHandResultByHandIDRsp builder] mergeFromData:data extensionRegistry:extensionRegistry] build];
+}
++ (SCGetPokerBullHandResultByHandIDRsp*) parseFromInputStream:(NSInputStream*) input {
+  return (SCGetPokerBullHandResultByHandIDRsp*)[[[SCGetPokerBullHandResultByHandIDRsp builder] mergeFromInputStream:input] build];
+}
++ (SCGetPokerBullHandResultByHandIDRsp*) parseFromInputStream:(NSInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry {
+  return (SCGetPokerBullHandResultByHandIDRsp*)[[[SCGetPokerBullHandResultByHandIDRsp builder] mergeFromInputStream:input extensionRegistry:extensionRegistry] build];
+}
++ (SCGetPokerBullHandResultByHandIDRsp*) parseFromCodedInputStream:(PBCodedInputStream*) input {
+  return (SCGetPokerBullHandResultByHandIDRsp*)[[[SCGetPokerBullHandResultByHandIDRsp builder] mergeFromCodedInputStream:input] build];
+}
++ (SCGetPokerBullHandResultByHandIDRsp*) parseFromCodedInputStream:(PBCodedInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry {
+  return (SCGetPokerBullHandResultByHandIDRsp*)[[[SCGetPokerBullHandResultByHandIDRsp builder] mergeFromCodedInputStream:input extensionRegistry:extensionRegistry] build];
+}
++ (SCGetPokerBullHandResultByHandIDRspBuilder*) builder {
+  return [[SCGetPokerBullHandResultByHandIDRspBuilder alloc] init];
+}
++ (SCGetPokerBullHandResultByHandIDRspBuilder*) builderWithPrototype:(SCGetPokerBullHandResultByHandIDRsp*) prototype {
+  return [[SCGetPokerBullHandResultByHandIDRsp builder] mergeFrom:prototype];
+}
+- (SCGetPokerBullHandResultByHandIDRspBuilder*) builder {
+  return [SCGetPokerBullHandResultByHandIDRsp builder];
+}
+- (SCGetPokerBullHandResultByHandIDRspBuilder*) toBuilder {
+  return [SCGetPokerBullHandResultByHandIDRsp builderWithPrototype:self];
+}
+- (void) writeDescriptionTo:(NSMutableString*) output withIndent:(NSString*) indent {
+  if (self.hasEErrCode) {
+    [output appendFormat:@"%@%@: %d\n", indent, @"eErrCode", self.eErrCode];
+  }
+  if (self.hasLBillId) {
+    [output appendFormat:@"%@%@: %@\n", indent, @"lBillId", [NSNumber numberWithLongLong:self.lBillId]];
+  }
+  if (self.hasStPokerBullHandResult) {
+    [output appendFormat:@"%@%@ {\n", indent, @"stPokerBullHandResult"];
+    [self.stPokerBullHandResult writeDescriptionTo:output
+                         withIndent:[NSString stringWithFormat:@"%@  ", indent]];
+    [output appendFormat:@"%@}\n", indent];
+  }
+  [self.unknownFields writeDescriptionTo:output withIndent:indent];
+}
+- (BOOL) isEqual:(id)other {
+  if (other == self) {
+    return YES;
+  }
+  if (![other isKindOfClass:[SCGetPokerBullHandResultByHandIDRsp class]]) {
+    return NO;
+  }
+  SCGetPokerBullHandResultByHandIDRsp *otherMessage = other;
+  return
+      self.hasEErrCode == otherMessage.hasEErrCode &&
+      (!self.hasEErrCode || self.eErrCode == otherMessage.eErrCode) &&
+      self.hasLBillId == otherMessage.hasLBillId &&
+      (!self.hasLBillId || self.lBillId == otherMessage.lBillId) &&
+      self.hasStPokerBullHandResult == otherMessage.hasStPokerBullHandResult &&
+      (!self.hasStPokerBullHandResult || [self.stPokerBullHandResult isEqual:otherMessage.stPokerBullHandResult]) &&
+      (self.unknownFields == otherMessage.unknownFields || (self.unknownFields != nil && [self.unknownFields isEqual:otherMessage.unknownFields]));
+}
+- (NSUInteger) hash {
+  __block NSUInteger hashCode = 7;
+  if (self.hasEErrCode) {
+    hashCode = hashCode * 31 + self.eErrCode;
+  }
+  if (self.hasLBillId) {
+    hashCode = hashCode * 31 + [[NSNumber numberWithLongLong:self.lBillId] hash];
+  }
+  if (self.hasStPokerBullHandResult) {
+    hashCode = hashCode * 31 + [self.stPokerBullHandResult hash];
+  }
+  hashCode = hashCode * 31 + [self.unknownFields hash];
+  return hashCode;
+}
+@end
+
+@interface SCGetPokerBullHandResultByHandIDRspBuilder()
+@property (strong) SCGetPokerBullHandResultByHandIDRsp* result;
+@end
+
+@implementation SCGetPokerBullHandResultByHandIDRspBuilder
+@synthesize result;
+- (id) init {
+  if ((self = [super init])) {
+    self.result = [[SCGetPokerBullHandResultByHandIDRsp alloc] init];
+  }
+  return self;
+}
+- (PBGeneratedMessage*) internalGetResult {
+  return result;
+}
+- (SCGetPokerBullHandResultByHandIDRspBuilder*) clear {
+  self.result = [[SCGetPokerBullHandResultByHandIDRsp alloc] init];
+  return self;
+}
+- (SCGetPokerBullHandResultByHandIDRspBuilder*) clone {
+  return [SCGetPokerBullHandResultByHandIDRsp builderWithPrototype:result];
+}
+- (SCGetPokerBullHandResultByHandIDRsp*) defaultInstance {
+  return [SCGetPokerBullHandResultByHandIDRsp defaultInstance];
+}
+- (SCGetPokerBullHandResultByHandIDRsp*) build {
+  [self checkInitialized];
+  return [self buildPartial];
+}
+- (SCGetPokerBullHandResultByHandIDRsp*) buildPartial {
+  SCGetPokerBullHandResultByHandIDRsp* returnMe = result;
+  self.result = nil;
+  return returnMe;
+}
+- (SCGetPokerBullHandResultByHandIDRspBuilder*) mergeFrom:(SCGetPokerBullHandResultByHandIDRsp*) other {
+  if (other == [SCGetPokerBullHandResultByHandIDRsp defaultInstance]) {
+    return self;
+  }
+  if (other.hasEErrCode) {
+    [self setEErrCode:other.eErrCode];
+  }
+  if (other.hasLBillId) {
+    [self setLBillId:other.lBillId];
+  }
+  if (other.hasStPokerBullHandResult) {
+    [self mergeStPokerBullHandResult:other.stPokerBullHandResult];
+  }
+  [self mergeUnknownFields:other.unknownFields];
+  return self;
+}
+- (SCGetPokerBullHandResultByHandIDRspBuilder*) mergeFromCodedInputStream:(PBCodedInputStream*) input {
+  return [self mergeFromCodedInputStream:input extensionRegistry:[PBExtensionRegistry emptyRegistry]];
+}
+- (SCGetPokerBullHandResultByHandIDRspBuilder*) mergeFromCodedInputStream:(PBCodedInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry {
+  PBUnknownFieldSetBuilder* unknownFields = [PBUnknownFieldSet builderWithUnknownFields:self.unknownFields];
+  while (YES) {
+    SInt32 tag = [input readTag];
+    switch (tag) {
+      case 0:
+        [self setUnknownFields:[unknownFields build]];
+        return self;
+      default: {
+        if (![self parseUnknownField:input unknownFields:unknownFields extensionRegistry:extensionRegistry tag:tag]) {
+          [self setUnknownFields:[unknownFields build]];
+          return self;
+        }
+        break;
+      }
+      case 8: {
+        ERROR_CODE_TYPE value = (ERROR_CODE_TYPE)[input readEnum];
+        if (ERROR_CODE_TYPEIsValidValue(value)) {
+          [self setEErrCode:value];
+        } else {
+          [unknownFields mergeVarintField:1 value:value];
+        }
+        break;
+      }
+      case 16: {
+        [self setLBillId:[input readInt64]];
+        break;
+      }
+      case 26: {
+        PokerBullHandResultBuilder* subBuilder = [PokerBullHandResult builder];
+        if (self.hasStPokerBullHandResult) {
+          [subBuilder mergeFrom:self.stPokerBullHandResult];
+        }
+        [input readMessage:subBuilder extensionRegistry:extensionRegistry];
+        [self setStPokerBullHandResult:[subBuilder buildPartial]];
+        break;
+      }
+    }
+  }
+}
+- (BOOL) hasEErrCode {
+  return result.hasEErrCode;
+}
+- (ERROR_CODE_TYPE) eErrCode {
+  return result.eErrCode;
+}
+- (SCGetPokerBullHandResultByHandIDRspBuilder*) setEErrCode:(ERROR_CODE_TYPE) value {
+  result.hasEErrCode = YES;
+  result.eErrCode = value;
+  return self;
+}
+- (SCGetPokerBullHandResultByHandIDRspBuilder*) clearEErrCode {
+  result.hasEErrCode = NO;
+  result.eErrCode = ERROR_CODE_TYPEErrorCodeTypeSuccess;
+  return self;
+}
+- (BOOL) hasLBillId {
+  return result.hasLBillId;
+}
+- (SInt64) lBillId {
+  return result.lBillId;
+}
+- (SCGetPokerBullHandResultByHandIDRspBuilder*) setLBillId:(SInt64) value {
+  result.hasLBillId = YES;
+  result.lBillId = value;
+  return self;
+}
+- (SCGetPokerBullHandResultByHandIDRspBuilder*) clearLBillId {
+  result.hasLBillId = NO;
+  result.lBillId = 0L;
+  return self;
+}
+- (BOOL) hasStPokerBullHandResult {
+  return result.hasStPokerBullHandResult;
+}
+- (PokerBullHandResult*) stPokerBullHandResult {
+  return result.stPokerBullHandResult;
+}
+- (SCGetPokerBullHandResultByHandIDRspBuilder*) setStPokerBullHandResult:(PokerBullHandResult*) value {
+  result.hasStPokerBullHandResult = YES;
+  result.stPokerBullHandResult = value;
+  return self;
+}
+- (SCGetPokerBullHandResultByHandIDRspBuilder*) setStPokerBullHandResultBuilder:(PokerBullHandResultBuilder*) builderForValue {
+  return [self setStPokerBullHandResult:[builderForValue build]];
+}
+- (SCGetPokerBullHandResultByHandIDRspBuilder*) mergeStPokerBullHandResult:(PokerBullHandResult*) value {
+  if (result.hasStPokerBullHandResult &&
+      result.stPokerBullHandResult != [PokerBullHandResult defaultInstance]) {
+    result.stPokerBullHandResult =
+      [[[PokerBullHandResult builderWithPrototype:result.stPokerBullHandResult] mergeFrom:value] buildPartial];
+  } else {
+    result.stPokerBullHandResult = value;
+  }
+  result.hasStPokerBullHandResult = YES;
+  return self;
+}
+- (SCGetPokerBullHandResultByHandIDRspBuilder*) clearStPokerBullHandResult {
+  result.hasStPokerBullHandResult = NO;
+  result.stPokerBullHandResult = [PokerBullHandResult defaultInstance];
   return self;
 }
 @end
