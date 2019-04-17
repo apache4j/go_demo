@@ -1349,7 +1349,7 @@ message SystemUpdateUserCreditRequest{
     optional int64 lOperateID =3;                                       //操作人id
     optional string sOperateName = 4;                                   //操作人姓名
     optional double dChangeDcredit = 5;                                 //余额增减
-    optional double dChangeFrozen = 6                                   //冻结增减
+    optional double dChangeFrozen = 6;                                  //冻结增减
 }
 
 
