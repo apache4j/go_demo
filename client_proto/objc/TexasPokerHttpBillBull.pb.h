@@ -4,7 +4,7 @@
 
 #import "TexasPokerCommon.pb.h"
 #import "TexasPokerHttpUser.pb.h"
-#import "TexaspokerBull.pb.h"
+#import "TexasPokerBull.pb.h"
 // @@protoc_insertion_point(imports)
 
 @class AchievementInfoNet;
@@ -43,8 +43,6 @@
 @class CSAddChatRoomUserBuilder;
 @class CSBullBuyBuyIn;
 @class CSBullBuyBuyInBuilder;
-@class CSBullBuyinAction;
-@class CSBullBuyinActionBuilder;
 @class CSBullChangeCard;
 @class CSBullChangeCardBuilder;
 @class CSBullForceStandup;
@@ -53,8 +51,6 @@
 @class CSBullGameActionBuilder;
 @class CSBullGameRoomStateChangeRsp;
 @class CSBullGameRoomStateChangeRspBuilder;
-@class CSBullUseDelayItem;
-@class CSBullUseDelayItemBuilder;
 @class CSBuyBuyInV2;
 @class CSBuyBuyInV2Builder;
 @class CSBuyInsurance;
@@ -69,8 +65,6 @@
 @class CSBuyinControlMsgRspBuilder;
 @class CSCancelBullGame;
 @class CSCancelBullGameBuilder;
-@class CSCancelDelegateBullGameRoom;
-@class CSCancelDelegateBullGameRoomBuilder;
 @class CSCancelGame;
 @class CSCancelGameBuilder;
 @class CSCheckNicknameStatus;
@@ -81,8 +75,6 @@
 @class CSCreateChatRoomBuilder;
 @class CSCreateGameRoom;
 @class CSCreateGameRoomBuilder;
-@class CSCreateQuickBullGameRoom;
-@class CSCreateQuickBullGameRoomBuilder;
 @class CSCreateQuickGameRoom;
 @class CSCreateQuickGameRoomBuilder;
 @class CSCreateQuickSNGGameRoom;
@@ -93,8 +85,6 @@
 @class CSCreatorInsuranceSettingBuilder;
 @class CSDeleteUserCover;
 @class CSDeleteUserCoverBuilder;
-@class CSEndUpBullGame;
-@class CSEndUpBullGameBuilder;
 @class CSEnterBullGameRoom;
 @class CSEnterBullGameRoomBuilder;
 @class CSEnterGameRoom;
@@ -123,8 +113,6 @@
 @class CSGetBullBillInfoByRoomIDBuilder;
 @class CSGetBullBillInfos;
 @class CSGetBullBillInfosBuilder;
-@class CSGetBullGameRoomBaseInfo;
-@class CSGetBullGameRoomBaseInfoBuilder;
 @class CSGetBullGameRoomInfoByRoomId;
 @class CSGetBullGameRoomInfoByRoomIdBuilder;
 @class CSGetBullGameRoomLeagueClubs;
@@ -555,8 +543,6 @@
 @class SCAddChatRoomUserRspBuilder;
 @class SCBullBuyBuyInRsp;
 @class SCBullBuyBuyInRspBuilder;
-@class SCBullBuyinActionRsp;
-@class SCBullBuyinActionRspBuilder;
 @class SCBullChangeCardRsp;
 @class SCBullChangeCardRspBuilder;
 @class SCBullForceStandupRsp;
@@ -565,8 +551,6 @@
 @class SCBullGameActionRspBuilder;
 @class SCBullGameRoomStateChange;
 @class SCBullGameRoomStateChangeBuilder;
-@class SCBullUseDelayItemRsp;
-@class SCBullUseDelayItemRspBuilder;
 @class SCBuyBuyInV2Rsp;
 @class SCBuyBuyInV2RspBuilder;
 @class SCBuyInsuranceDelayRsp;
@@ -581,8 +565,6 @@
 @class SCBuyinControlMsgBuilder;
 @class SCCancelBullGameRsp;
 @class SCCancelBullGameRspBuilder;
-@class SCCancelDelegateBullGameRoomRsp;
-@class SCCancelDelegateBullGameRoomRspBuilder;
 @class SCCancelGameRsp;
 @class SCCancelGameRspBuilder;
 @class SCCheckNicknameStatusRsp;
@@ -593,8 +575,6 @@
 @class SCCreateChatRoomRspBuilder;
 @class SCCreateGameRoomRsp;
 @class SCCreateGameRoomRspBuilder;
-@class SCCreateQuickBullGameRoomRsp;
-@class SCCreateQuickBullGameRoomRspBuilder;
 @class SCCreateQuickGameRoomRsp;
 @class SCCreateQuickGameRoomRspBuilder;
 @class SCCreateQuickSNGGameRoomRsp;
@@ -605,8 +585,6 @@
 @class SCCreatorInsuranceSettingRspBuilder;
 @class SCDeleteUserCoverRsp;
 @class SCDeleteUserCoverRspBuilder;
-@class SCEndUpBullGameRsp;
-@class SCEndUpBullGameRspBuilder;
 @class SCEnterBullGameRoomRsp;
 @class SCEnterBullGameRoomRspBuilder;
 @class SCEnterGameRoomRsp;
@@ -637,8 +615,6 @@
 @class SCGetBullBillInfoByRoomIDRspBuilder;
 @class SCGetBullBillInfosRsp;
 @class SCGetBullBillInfosRspBuilder;
-@class SCGetBullGameRoomBaseInfoRsp;
-@class SCGetBullGameRoomBaseInfoRspBuilder;
 @class SCGetBullGameRoomInfoByRoomIdRsp;
 @class SCGetBullGameRoomInfoByRoomIdRspBuilder;
 @class SCGetBullGameRoomLeagueClubsRsp;

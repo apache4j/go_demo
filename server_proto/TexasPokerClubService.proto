@@ -1000,6 +1000,7 @@ message InsuranceDispatchResponse{
      required int32 iErrorCode = 1;                                    //成功码 0成功
      optional double dClubInsurceBonus= 2;                             //俱乐部保险再分配（回包时携带）
      optional double dAgentBonus= 3;                                   //代理反水（回包时携带）     
+     optional int64  lAgentID=4;                                       //代理id    
 }
 
 message UpdateCreditClubFrozenRequest{
@@ -1263,6 +1264,8 @@ message SetLeagueDrawTypeResponse{
 
 
 //---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+
 //调试接口
 message GetClubInfoDebugRequest
 {
@@ -1340,6 +1343,24 @@ message RemoveCreditLeagueInfoMemoryDebugResponse
 
 
 
+//系统修改玩家授信 会写消息
+message SystemUpdateUserCreditRequest{
+    required int64 uuid= 1;
+    optional int64 lClubID= 2; 
+    optional int64 lOperateID =3;                                       //操作人id
+    optional string sOperateName = 4;                                   //操作人姓名
+    optional double dChangeDcredit = 5;                                 //余额增减
+    optional double dChangeFrozen = 6;                                  //冻结增减
+}
+
+
+message SystemUpdateUserCreditResponse{
+    required int32 iErrorCode = 1;                                      //成功码
+    optional ClubUserCrditInfo stClubUserCrditInfo= 2;                
+}
+
+
+
 //设置玩家为代理玩家
 message setAgentUserRequest
 {
@@ -1386,6 +1407,15 @@ message getCreditLeagueInfoResponse{
     optional LeagueInfo stLeagueInfo=2;                               //获取的联盟信息
 };
 
+
+message DebugGetCreditLeagueInfoRequest{
+    required int64 lLeagueID =1;
+};
+
+message DebugGetCreditLeagueInfoResponse{
+    required int32 iErrorCode = 1;                                   // 0 失败  1 成功
+    optional LeagueInfo stLeagueInfo=2;                               //获取的联盟信息
+};
 
 service ClubService {
     //俱乐部相关接口
@@ -1505,6 +1535,9 @@ service ClubService {
     rpc removeLeagueInfoMemoryDebug(RemoveLeagueInfoMemoryDebugRequest) returns (RemoveLeagueInfoMemoryDebugResponse);
     rpc removeCreditClubInfoMemoryDebug(RemoveCreditClubInfoMemoryDebugRequest) returns(RemoveCreditClubInfoMemoryDebugResponse);
     rpc removeCreditLeagueInfoMemoryDebug(RemoveCreditLeagueInfoMemoryDebugRequest) returns(RemoveCreditLeagueInfoMemoryDebugResponse);
+
+    rpc debugGetCreditLeagueInfo(DebugGetCreditLeagueInfoRequest) returns(DebugGetCreditLeagueInfoResponse);
+    rpc systemUpdateUserCredit(SystemUpdateUserCreditRequest) returns(SystemUpdateUserCreditResponse);
 };
 
 option java_generic_services = true;

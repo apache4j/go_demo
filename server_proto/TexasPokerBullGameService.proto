@@ -1,6 +1,6 @@
 // See README.txt for information and build instructions.
 
-import "client_proto/TexasPoker.proto";
+//import "client_proto/TexasPoker.proto";
 import "client_proto/TexasPokerCommon.proto";
 import "client_proto/TexasPokerBull.proto";
 
@@ -17,47 +17,47 @@ message BullUserResultInfo {
 };
 
 // 创建快速房间
-message CreateQuickBullGameRoomRequest {
-    required int64 uuid = 1;
-    required BullGameRoomBaseInfo stBullGameRoomBaseInfo = 2;       // 待创建房间基本属性
-};
+//message CreateQuickBullGameRoomRequest {
+//    required int64 uuid = 1;
+//    required BullGameRoomBaseInfo stBullGameRoomBaseInfo = 2;       // 待创建房间基本属性
+//};
 
-message CreateQuickBullGameRoomResponse {
-    required ERROR_CODE_TYPE eErrCode = 1;
-    optional BullQuickGameRoomInfo stBullQuickGameRoomInfo = 2;
-};
+//message CreateQuickBullGameRoomResponse {
+//    required ERROR_CODE_TYPE eErrCode = 1;
+//    optional BullQuickGameRoomInfo stBullQuickGameRoomInfo = 2;
+//};
 
 // 进入快速房间
-message EnterQuickBullGameRoomRequest {
-    required int64 uuid = 1;
-    required string sCryptCode = 2;                                 // 牌局快速码
-};
+//message EnterQuickBullGameRoomRequest {
+//    required int64 uuid = 1;
+//    required string sCryptCode = 2;                                 // 牌局快速码
+//};
 
-message EnterQuickBullGameRoomResponse {
-    required ERROR_CODE_TYPE eErrCode = 1;                          // 命令是否成功 0 成功 1 不成功
-    optional BullQuickGameRoomInfo stBullQuickGameRoomInfo = 2;     // 进入的牌局信息
-};
+//message EnterQuickBullGameRoomResponse {
+//    required ERROR_CODE_TYPE eErrCode = 1;                          // 命令是否成功 0 成功 1 不成功
+//    optional BullQuickGameRoomInfo stBullQuickGameRoomInfo = 2;     // 进入的牌局信息
+//};
 
 // 开启快速房间
-message StartQuickBullGameRoomRequest {
-    required int64 uuid = 1;
-    required int64 lBullGameRoomId = 2;                             // 牌局的id
-};
+//message StartQuickBullGameRoomRequest {
+//    required int64 uuid = 1;
+//    required int64 lBullGameRoomId = 2;                             // 牌局的id
+//};
 
-message StartQuickBullGameRoomResponse {
-    required ERROR_CODE_TYPE eErrCode = 1;                          // 命令是否成功 0 成功 1 不成功
-    optional BullGameRoomBaseInfo stBullGameRoomBaseInfo = 2;       // 开启的牌局信息
-};
+//message StartQuickBullGameRoomResponse {
+//    required ERROR_CODE_TYPE eErrCode = 1;                          // 命令是否成功 0 成功 1 不成功
+//    optional BullGameRoomBaseInfo stBullGameRoomBaseInfo = 2;       // 开启的牌局信息
+//};
 
 // 离开快速房间
-message QuitQuickBullGameRoomRequest {
-    required int64 uuid = 1;
-    required int64 lBullGameRoomId = 2;                             // 牌局的id
-};
+//message QuitQuickBullGameRoomRequest {
+//    required int64 uuid = 1;
+//    required int64 lBullGameRoomId = 2;                             // 牌局的id
+//};
 
-message QuitQuickBullGameRoomResponse {
-    required ERROR_CODE_TYPE eErrCode = 1;                          // 命令是否成功 0 成功 1 不成功
-};
+//message QuitQuickBullGameRoomResponse {
+//    required ERROR_CODE_TYPE eErrCode = 1;                          // 命令是否成功 0 成功 1 不成功
+//};
 
 // 创建房间
 message CreateBullGameRoomRequest {
@@ -97,15 +97,15 @@ message SitDownBullGameRoomResponse {
 };
 
 // 取消托管
-message CancelDelegateBullGameRoomRequest {
-    required int64 uuid = 1;
-    required int64 lBullGameRoomId = 2;                             // 房间 ID
-};
+//message CancelDelegateBullGameRoomRequest {
+//    required int64 uuid = 1;
+//    required int64 lBullGameRoomId = 2;                             // 房间 ID
+//};
 
-message CancelDelegateBullGameRoomResponse {
-    required ERROR_CODE_TYPE eErrCode = 1;
-    required int64 lBullGameRoomId = 2;                             // 房间 ID
-};
+//message CancelDelegateBullGameRoomResponse {
+//    required ERROR_CODE_TYPE eErrCode = 1;
+//    required int64 lBullGameRoomId = 2;                             // 房间 ID
+//};
 
 // 带入房间
 message BullBuyBuyInRequest {
@@ -144,55 +144,55 @@ message LeaveBullGameRoomResponse {
 };
 
 // 控制带入是否被允许
-message BullBuyinActionRequest {
-    required int64 uuid = 1;                                        // 进行控制带入的用户，即房主
-    required int64 lBuyinActionId = 2;                              // 控制带入相关 ID
-    required int64 lGameRoomId = 3;                                 // 进行控制带入的房间
-    required int64 lActionUuid = 4;                                 // 带入请求的用户
-    required BUYIN_CONTROL_TYPE eBuyinControlMessageType = 5;       // 控制带入处理类型
-};
+//message BullBuyinActionRequest {
+//    required int64 uuid = 1;                                        // 进行控制带入的用户，即房主
+//    required int64 lBuyinActionId = 2;                              // 控制带入相关 ID
+//    required int64 lGameRoomId = 3;                                 // 进行控制带入的房间
+//    required int64 lActionUuid = 4;                                 // 带入请求的用户
+//    required BUYIN_CONTROL_TYPE eBuyinControlMessageType = 5;       // 控制带入处理类型
+//};
 
-message BullBuyinActionResponse {
-    required ERROR_CODE_TYPE eErrCode = 1;
-};
+//message BullBuyinActionResponse {
+//    required ERROR_CODE_TYPE eErrCode = 1;
+//};
 
 // 设置房间买入控制
-message SetBullBuyinControlStateRequest {
-    required int64 uuid = 1;                                        // 房主玩家 ID
-    required int64 lBullGameRoomId = 2;                             // 房间 ID
-    optional int32 bBuyinControl = 3;                               // 是否开启买入控制
-};
+//message SetBullBuyinControlStateRequest {
+//    required int64 uuid = 1;                                        // 房主玩家 ID
+//    required int64 lBullGameRoomId = 2;                             // 房间 ID
+//    optional int32 bBuyinControl = 3;                               // 是否开启买入控制
+//};
 
-message SetBullBuyinControlStateResponse {
-    required ERROR_CODE_TYPE eErrCode = 1;
-    optional BullGameRoomBaseInfo stBullGameRoomBaseInfo = 2;       // 牌局的详细信息
-    optional int64 lBullGameRoomId = 3;                             // 房间 ID
-};
+//message SetBullBuyinControlStateResponse {
+//    required ERROR_CODE_TYPE eErrCode = 1;
+//    optional BullGameRoomBaseInfo stBullGameRoomBaseInfo = 2;       // 牌局的详细信息
+//    optional int64 lBullGameRoomId = 3;                             // 房间 ID
+//};
 
 // 开启房间游戏
-message StartBullGameRequest {
-    required int64 uuid = 1;                                        // 房主玩家 ID
-    required int64 lBullGameRoomId = 2;                             // 房间 ID
-};
+//message StartBullGameRequest {
+//    required int64 uuid = 1;                                        // 房主玩家 ID
+//    required int64 lBullGameRoomId = 2;                             // 房间 ID
+//};
 
-message StartBullGameResponse {
-    required ERROR_CODE_TYPE eErrCode = 1;
-    optional int64 lBullGameRoomId = 2;                             // 房间 ID
-    optional int64 lStartTime = 3;                                  // 开启时间
-};
+//message StartBullGameResponse {
+//    required ERROR_CODE_TYPE eErrCode = 1;
+//    optional int64 lBullGameRoomId = 2;                             // 房间 ID
+//    optional int64 lStartTime = 3;                                  // 开启时间
+//};
 
 // 暂停房间游戏
-message PauseBullGameRequest {
-    required int64 uuid = 1;                                        // 房主玩家 ID
-    required int64 lBullGameRoomId = 2;                             // 房间 ID
-    required int32 bPauseGame = 3;                                  // 是否暂停，否则继续游戏
-};
+//message PauseBullGameRequest {
+//    required int64 uuid = 1;                                        // 房主玩家 ID
+//    required int64 lBullGameRoomId = 2;                             // 房间 ID
+//    required int32 bPauseGame = 3;                                  // 是否暂停，否则继续游戏
+//};
 
-message PauseBullGameResponse {
-    required ERROR_CODE_TYPE eErrCode = 1;
-    optional BullGameRoomBaseInfo stBullGameRoomBaseInfo = 2;       // 房间基本属性
-    optional int64 lBullGameRoomId = 3;                             // 房间 ID
-};
+//message PauseBullGameResponse {
+//    required ERROR_CODE_TYPE eErrCode = 1;
+//    optional BullGameRoomBaseInfo stBullGameRoomBaseInfo = 2;       // 房间基本属性
+//    optional int64 lBullGameRoomId = 3;                             // 房间 ID
+//};
 
 // 游戏动作
 message BullGameActionRequest {
@@ -227,15 +227,15 @@ message BullChangeCardResponse {
 };
 
 // 获取快速房间信息
-message GetBullQuickGameRoomInfoRequest {
-    required int64 uuid = 1;
-    required int64 lBullGameRoomId = 2;
-};
+//message GetBullQuickGameRoomInfoRequest {
+//    required int64 uuid = 1;
+//    required int64 lBullGameRoomId = 2;
+//};
 
-message GetBullQuickGameRoomInfoResponse {
-    required ERROR_CODE_TYPE eErrCode = 1;
-    optional BullQuickGameRoomInfo stBullQuickGameRoomInfo = 2;
-};
+//message GetBullQuickGameRoomInfoResponse {
+//    required ERROR_CODE_TYPE eErrCode = 1;
+//    optional BullQuickGameRoomInfo stBullQuickGameRoomInfo = 2;
+//};
 
 // 获取房间进行状态
 message GetBullGameRoomInfoRequest {
@@ -281,14 +281,14 @@ message HelloGameResponse {
 };
 
 // 获取用户的快速局
-message GetUserBullQuickGameRoomInfosRequest {
-    required int64 uuid = 1;
-};
+//message GetUserBullQuickGameRoomInfosRequest {
+//    required int64 uuid = 1;
+//};
 
-message GetUserBullQuickGameRoomInfosResponse {
-    required ERROR_CODE_TYPE eErrCode = 1;
-    repeated int64 vQuickRoomIds = 2;
-};
+//message GetUserBullQuickGameRoomInfosResponse {
+//    required ERROR_CODE_TYPE eErrCode = 1;
+//    repeated int64 vQuickRoomIds = 2;
+//};
 
 // 强制站起
 message ForceBullStandupRequest {
@@ -347,15 +347,15 @@ message UseDelayItemResponse{
 };
 
 // 不足最低分玩家放弃补充记分牌
-message DismissAddonBuyinRequest {
-    required int64 uuid = 1;
-    required int64 lGameRoomId = 2;
-};
+//message DismissAddonBuyinRequest {
+//    required int64 uuid = 1;
+//    required int64 lGameRoomId = 2;
+//};
 
-message DismissAddonBuyinResponse {
-    required ERROR_CODE_TYPE eErrCode = 1;
-    optional int64 lGameRoomId = 2;
-};
+//message DismissAddonBuyinResponse {
+//    required ERROR_CODE_TYPE eErrCode = 1;
+//    optional int64 lGameRoomId = 2;
+//};
 
 // 拉取房间基本信息（BaseInfo）
 message GetBullGameRoomBaseInfosRequest{
@@ -370,27 +370,27 @@ message GetBullGameRoomBaseInfosResponse{
 } 
 
 service BullGameService {
-    rpc createQuickBullGameRoom(CreateQuickBullGameRoomRequest) returns (CreateQuickBullGameRoomResponse);
-    rpc enterQuickBullGameRoom(EnterQuickBullGameRoomRequest) returns (EnterQuickBullGameRoomResponse);
-    rpc startQuickBullGameRoom(StartQuickBullGameRoomRequest) returns (StartQuickBullGameRoomResponse);
-    rpc quitQuickBullGameRoom(QuitQuickBullGameRoomRequest) returns (QuitQuickBullGameRoomResponse);
+//    rpc createQuickBullGameRoom(CreateQuickBullGameRoomRequest) returns (CreateQuickBullGameRoomResponse);
+//    rpc enterQuickBullGameRoom(EnterQuickBullGameRoomRequest) returns (EnterQuickBullGameRoomResponse);
+//    rpc startQuickBullGameRoom(StartQuickBullGameRoomRequest) returns (StartQuickBullGameRoomResponse);
+//    rpc quitQuickBullGameRoom(QuitQuickBullGameRoomRequest) returns (QuitQuickBullGameRoomResponse);
 
     rpc createBullGameRoom(CreateBullGameRoomRequest) returns (CreateBullGameRoomResponse);
     rpc enterBullGameRoom(EnterBullGameRoomRequest) returns (EnterBullGameRoomResponse);
     rpc sitDownBullGameRoom(SitDownBullGameRoomRequest) returns (SitDownBullGameRoomResponse);
-    rpc cancelDelegateBullGameRoom(CancelDelegateBullGameRoomRequest) returns (CancelDelegateBullGameRoomResponse);
+//    rpc cancelDelegateBullGameRoom(CancelDelegateBullGameRoomRequest) returns (CancelDelegateBullGameRoomResponse);
     rpc buyBuyIn(BullBuyBuyInRequest) returns (BullBuyBuyInResponse);
-    rpc buyinAction(BullBuyinActionRequest) returns (BullBuyinActionResponse);
+//    rpc buyinAction(BullBuyinActionRequest) returns (BullBuyinActionResponse);
     rpc standUpBullGameRoom(StandUpBullGameRoomRequest) returns (StandUpBullGameRoomResponse);
     rpc leaveBullGameRoom(LeaveBullGameRoomRequest) returns (LeaveBullGameRoomResponse);
-    rpc setBullBuyinControlState(SetBullBuyinControlStateRequest) returns (SetBullBuyinControlStateResponse);
-    rpc startBullGame(StartBullGameRequest) returns (StartBullGameResponse);
-    rpc pauseBullGame(PauseBullGameRequest) returns (PauseBullGameResponse);
+//    rpc setBullBuyinControlState(SetBullBuyinControlStateRequest) returns (SetBullBuyinControlStateResponse);
+//    rpc startBullGame(StartBullGameRequest) returns (StartBullGameResponse);
+//    rpc pauseBullGame(PauseBullGameRequest) returns (PauseBullGameResponse);
 
     rpc bullGameAction(BullGameActionRequest) returns (BullGameActionResponse);
     rpc bullChangeCard(BullChangeCardRequest) returns (BullChangeCardResponse);
 
-    rpc getBullQuickGameRoomInfo(GetBullQuickGameRoomInfoRequest) returns (GetBullQuickGameRoomInfoResponse);
+//    rpc getBullQuickGameRoomInfo(GetBullQuickGameRoomInfoRequest) returns (GetBullQuickGameRoomInfoResponse);
     rpc getBullGameRoomInfo(GetBullGameRoomInfoRequest) returns (GetBullGameRoomInfoResponse);
     rpc getBullGameRoomBaseInfo(GetBullGameRoomBaseInfoRequest) returns (GetBullGameRoomBaseInfoResponse);
     rpc getBullStandByUuids(GetBullStandByUuidsRequest) returns (GetBullStandByUuidsResponse);
@@ -398,9 +398,9 @@ service BullGameService {
 
     rpc forceBullStandup(ForceBullStandupRequest) returns (ForceBullStandupResponse);
     rpc cancelBullGame(CancelBullGameRequest) returns (CancelBullGameResponse);
-    rpc dismissAddonBuyin(DismissAddonBuyinRequest) returns (DismissAddonBuyinResponse);
+//    rpc dismissAddonBuyin(DismissAddonBuyinRequest) returns (DismissAddonBuyinResponse);
 
-    rpc getUserBullQuickGameRoomInfos(GetUserBullQuickGameRoomInfosRequest) returns (GetUserBullQuickGameRoomInfosResponse);
+//    rpc getUserBullQuickGameRoomInfos(GetUserBullQuickGameRoomInfosRequest) returns (GetUserBullQuickGameRoomInfosResponse);
 
     rpc useItem(UseItemRequest) returns (UseItemResponse);
     rpc useDelayItem(UseDelayItemRequest) returns (UseDelayItemResponse);
