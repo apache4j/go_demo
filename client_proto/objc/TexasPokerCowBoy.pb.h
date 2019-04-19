@@ -1579,11 +1579,14 @@ BOOL WIN_STATEIsValidValue(WIN_STATE value);
   BOOL hasLBuyinClubId_:1;
   BOOL hasLBuyinTime_:1;
   BOOL hasLCurrentHandWinChip_:1;
+  BOOL hasLTotalBets_:1;
   BOOL hasBBuyin_:1;
   BOOL hasBWaitingBuyinConfirmation_:1;
   BOOL hasIHandsSinceLastBet_:1;
   BOOL hasIIsOnTable_:1;
   BOOL hasIBetTimes_:1;
+  BOOL hasIWinTimes_:1;
+  BOOL hasIWinCombo_:1;
   BOOL hasStUserBaseInfoNet_:1;
   BOOL hasStCowBoyBetInfos_:1;
   SInt64 lRoomId;
@@ -1592,11 +1595,14 @@ BOOL WIN_STATEIsValidValue(WIN_STATE value);
   SInt64 lBuyinClubId;
   SInt64 lBuyinTime;
   SInt64 lCurrentHandWinChip;
+  SInt64 lTotalBets;
   SInt32 bBuyin;
   SInt32 bWaitingBuyinConfirmation;
   SInt32 iHandsSinceLastBet;
   SInt32 iIsOnTable;
   SInt32 iBetTimes;
+  SInt32 iWinTimes;
+  SInt32 iWinCombo;
   UserBaseInfoNet* stUserBaseInfoNet;
   CowBoyBetInfos* stCowBoyBetInfos;
 }
@@ -1613,6 +1619,9 @@ BOOL WIN_STATEIsValidValue(WIN_STATE value);
 - (BOOL) hasIHandsSinceLastBet;
 - (BOOL) hasIIsOnTable;
 - (BOOL) hasIBetTimes;
+- (BOOL) hasIWinTimes;
+- (BOOL) hasLTotalBets;
+- (BOOL) hasIWinCombo;
 @property (readonly, strong) UserBaseInfoNet* stUserBaseInfoNet;
 @property (readonly) SInt64 lRoomId;
 @property (readonly) SInt64 lRemainChip;
@@ -1626,6 +1635,9 @@ BOOL WIN_STATEIsValidValue(WIN_STATE value);
 @property (readonly) SInt32 iHandsSinceLastBet;
 @property (readonly) SInt32 iIsOnTable;
 @property (readonly) SInt32 iBetTimes;
+@property (readonly) SInt32 iWinTimes;
+@property (readonly) SInt64 lTotalBets;
+@property (readonly) SInt32 iWinCombo;
 
 + (CowBoyUserGameInfoNet*) defaultInstance;
 - (CowBoyUserGameInfoNet*) defaultInstance;
@@ -1730,6 +1742,21 @@ BOOL WIN_STATEIsValidValue(WIN_STATE value);
 - (SInt32) iBetTimes;
 - (CowBoyUserGameInfoNetBuilder*) setIBetTimes:(SInt32) value;
 - (CowBoyUserGameInfoNetBuilder*) clearIBetTimes;
+
+- (BOOL) hasIWinTimes;
+- (SInt32) iWinTimes;
+- (CowBoyUserGameInfoNetBuilder*) setIWinTimes:(SInt32) value;
+- (CowBoyUserGameInfoNetBuilder*) clearIWinTimes;
+
+- (BOOL) hasLTotalBets;
+- (SInt64) lTotalBets;
+- (CowBoyUserGameInfoNetBuilder*) setLTotalBets:(SInt64) value;
+- (CowBoyUserGameInfoNetBuilder*) clearLTotalBets;
+
+- (BOOL) hasIWinCombo;
+- (SInt32) iWinCombo;
+- (CowBoyUserGameInfoNetBuilder*) setIWinCombo:(SInt32) value;
+- (CowBoyUserGameInfoNetBuilder*) clearIWinCombo;
 @end
 
 @interface CowBoyBetInfos : PBGeneratedMessage {

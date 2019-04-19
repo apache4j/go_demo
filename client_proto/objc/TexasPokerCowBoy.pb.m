@@ -3082,6 +3082,9 @@ static CowBoyHandResultInfo* defaultCowBoyHandResultInfoInstance = nil;
 @property SInt32 iHandsSinceLastBet;
 @property SInt32 iIsOnTable;
 @property SInt32 iBetTimes;
+@property SInt32 iWinTimes;
+@property SInt64 lTotalBets;
+@property SInt32 iWinCombo;
 @end
 
 @implementation CowBoyUserGameInfoNet
@@ -3177,6 +3180,27 @@ static CowBoyHandResultInfo* defaultCowBoyHandResultInfoInstance = nil;
   hasIBetTimes_ = !!value_;
 }
 @synthesize iBetTimes;
+- (BOOL) hasIWinTimes {
+  return !!hasIWinTimes_;
+}
+- (void) setHasIWinTimes:(BOOL) value_ {
+  hasIWinTimes_ = !!value_;
+}
+@synthesize iWinTimes;
+- (BOOL) hasLTotalBets {
+  return !!hasLTotalBets_;
+}
+- (void) setHasLTotalBets:(BOOL) value_ {
+  hasLTotalBets_ = !!value_;
+}
+@synthesize lTotalBets;
+- (BOOL) hasIWinCombo {
+  return !!hasIWinCombo_;
+}
+- (void) setHasIWinCombo:(BOOL) value_ {
+  hasIWinCombo_ = !!value_;
+}
+@synthesize iWinCombo;
 - (id) init {
   if ((self = [super init])) {
     self.stUserBaseInfoNet = [UserBaseInfoNet defaultInstance];
@@ -3192,6 +3216,9 @@ static CowBoyHandResultInfo* defaultCowBoyHandResultInfoInstance = nil;
     self.iHandsSinceLastBet = 0;
     self.iIsOnTable = 0;
     self.iBetTimes = 0;
+    self.iWinTimes = 0;
+    self.lTotalBets = 0L;
+    self.iWinCombo = 0;
   }
   return self;
 }
@@ -3264,6 +3291,15 @@ static CowBoyUserGameInfoNet* defaultCowBoyUserGameInfoNetInstance = nil;
   if (self.hasIBetTimes) {
     [output writeInt32:14 value:self.iBetTimes];
   }
+  if (self.hasIWinTimes) {
+    [output writeInt32:15 value:self.iWinTimes];
+  }
+  if (self.hasLTotalBets) {
+    [output writeInt64:16 value:self.lTotalBets];
+  }
+  if (self.hasIWinCombo) {
+    [output writeInt32:17 value:self.iWinCombo];
+  }
   [self.unknownFields writeToCodedOutputStream:output];
 }
 - (SInt32) serializedSize {
@@ -3311,6 +3347,15 @@ static CowBoyUserGameInfoNet* defaultCowBoyUserGameInfoNetInstance = nil;
   }
   if (self.hasIBetTimes) {
     size_ += computeInt32Size(14, self.iBetTimes);
+  }
+  if (self.hasIWinTimes) {
+    size_ += computeInt32Size(15, self.iWinTimes);
+  }
+  if (self.hasLTotalBets) {
+    size_ += computeInt64Size(16, self.lTotalBets);
+  }
+  if (self.hasIWinCombo) {
+    size_ += computeInt32Size(17, self.iWinCombo);
   }
   size_ += self.unknownFields.serializedSize;
   memoizedSerializedSize = size_;
@@ -3392,6 +3437,15 @@ static CowBoyUserGameInfoNet* defaultCowBoyUserGameInfoNetInstance = nil;
   if (self.hasIBetTimes) {
     [output appendFormat:@"%@%@: %@\n", indent, @"iBetTimes", [NSNumber numberWithInteger:self.iBetTimes]];
   }
+  if (self.hasIWinTimes) {
+    [output appendFormat:@"%@%@: %@\n", indent, @"iWinTimes", [NSNumber numberWithInteger:self.iWinTimes]];
+  }
+  if (self.hasLTotalBets) {
+    [output appendFormat:@"%@%@: %@\n", indent, @"lTotalBets", [NSNumber numberWithLongLong:self.lTotalBets]];
+  }
+  if (self.hasIWinCombo) {
+    [output appendFormat:@"%@%@: %@\n", indent, @"iWinCombo", [NSNumber numberWithInteger:self.iWinCombo]];
+  }
   [self.unknownFields writeDescriptionTo:output withIndent:indent];
 }
 - (BOOL) isEqual:(id)other {
@@ -3429,6 +3483,12 @@ static CowBoyUserGameInfoNet* defaultCowBoyUserGameInfoNetInstance = nil;
       (!self.hasIIsOnTable || self.iIsOnTable == otherMessage.iIsOnTable) &&
       self.hasIBetTimes == otherMessage.hasIBetTimes &&
       (!self.hasIBetTimes || self.iBetTimes == otherMessage.iBetTimes) &&
+      self.hasIWinTimes == otherMessage.hasIWinTimes &&
+      (!self.hasIWinTimes || self.iWinTimes == otherMessage.iWinTimes) &&
+      self.hasLTotalBets == otherMessage.hasLTotalBets &&
+      (!self.hasLTotalBets || self.lTotalBets == otherMessage.lTotalBets) &&
+      self.hasIWinCombo == otherMessage.hasIWinCombo &&
+      (!self.hasIWinCombo || self.iWinCombo == otherMessage.iWinCombo) &&
       (self.unknownFields == otherMessage.unknownFields || (self.unknownFields != nil && [self.unknownFields isEqual:otherMessage.unknownFields]));
 }
 - (NSUInteger) hash {
@@ -3471,6 +3531,15 @@ static CowBoyUserGameInfoNet* defaultCowBoyUserGameInfoNetInstance = nil;
   }
   if (self.hasIBetTimes) {
     hashCode = hashCode * 31 + [[NSNumber numberWithInteger:self.iBetTimes] hash];
+  }
+  if (self.hasIWinTimes) {
+    hashCode = hashCode * 31 + [[NSNumber numberWithInteger:self.iWinTimes] hash];
+  }
+  if (self.hasLTotalBets) {
+    hashCode = hashCode * 31 + [[NSNumber numberWithLongLong:self.lTotalBets] hash];
+  }
+  if (self.hasIWinCombo) {
+    hashCode = hashCode * 31 + [[NSNumber numberWithInteger:self.iWinCombo] hash];
   }
   hashCode = hashCode * 31 + [self.unknownFields hash];
   return hashCode;
@@ -3554,6 +3623,15 @@ static CowBoyUserGameInfoNet* defaultCowBoyUserGameInfoNetInstance = nil;
   if (other.hasIBetTimes) {
     [self setIBetTimes:other.iBetTimes];
   }
+  if (other.hasIWinTimes) {
+    [self setIWinTimes:other.iWinTimes];
+  }
+  if (other.hasLTotalBets) {
+    [self setLTotalBets:other.lTotalBets];
+  }
+  if (other.hasIWinCombo) {
+    [self setIWinCombo:other.iWinCombo];
+  }
   [self mergeUnknownFields:other.unknownFields];
   return self;
 }
@@ -3635,6 +3713,18 @@ static CowBoyUserGameInfoNet* defaultCowBoyUserGameInfoNetInstance = nil;
       }
       case 112: {
         [self setIBetTimes:[input readInt32]];
+        break;
+      }
+      case 120: {
+        [self setIWinTimes:[input readInt32]];
+        break;
+      }
+      case 128: {
+        [self setLTotalBets:[input readInt64]];
+        break;
+      }
+      case 136: {
+        [self setIWinCombo:[input readInt32]];
         break;
       }
     }
@@ -3874,6 +3964,54 @@ static CowBoyUserGameInfoNet* defaultCowBoyUserGameInfoNetInstance = nil;
 - (CowBoyUserGameInfoNetBuilder*) clearIBetTimes {
   result.hasIBetTimes = NO;
   result.iBetTimes = 0;
+  return self;
+}
+- (BOOL) hasIWinTimes {
+  return result.hasIWinTimes;
+}
+- (SInt32) iWinTimes {
+  return result.iWinTimes;
+}
+- (CowBoyUserGameInfoNetBuilder*) setIWinTimes:(SInt32) value {
+  result.hasIWinTimes = YES;
+  result.iWinTimes = value;
+  return self;
+}
+- (CowBoyUserGameInfoNetBuilder*) clearIWinTimes {
+  result.hasIWinTimes = NO;
+  result.iWinTimes = 0;
+  return self;
+}
+- (BOOL) hasLTotalBets {
+  return result.hasLTotalBets;
+}
+- (SInt64) lTotalBets {
+  return result.lTotalBets;
+}
+- (CowBoyUserGameInfoNetBuilder*) setLTotalBets:(SInt64) value {
+  result.hasLTotalBets = YES;
+  result.lTotalBets = value;
+  return self;
+}
+- (CowBoyUserGameInfoNetBuilder*) clearLTotalBets {
+  result.hasLTotalBets = NO;
+  result.lTotalBets = 0L;
+  return self;
+}
+- (BOOL) hasIWinCombo {
+  return result.hasIWinCombo;
+}
+- (SInt32) iWinCombo {
+  return result.iWinCombo;
+}
+- (CowBoyUserGameInfoNetBuilder*) setIWinCombo:(SInt32) value {
+  result.hasIWinCombo = YES;
+  result.iWinCombo = value;
+  return self;
+}
+- (CowBoyUserGameInfoNetBuilder*) clearIWinCombo {
+  result.hasIWinCombo = NO;
+  result.iWinCombo = 0;
   return self;
 }
 @end
