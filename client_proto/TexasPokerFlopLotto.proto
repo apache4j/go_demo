@@ -13,7 +13,7 @@ enum FLOP_PATTERN_TYPE {
     FLOP_PATTERN_TYPE_FLUSH = 4; // 同花，即全红或全黑
     FLOP_PATTERN_TYPE_STRAIGHT = 5; // 顺子
     FLOP_PATTERN_TYPE_ABB = 6; // ABB，即一对带一散牌
-    FLOP_PATTERN_TYPE_TEN_HIGH = 7; // 过河，即三张均在 [T,J,Q,K,A] 中
+    FLOP_PATTERN_TYPE_AXX = 7; // 有A，即三张至少有一张是A
     FLOP_PATTERN_TYPE_THREE_OF_A_KIND = 8; // 豹子，即三张牌面大小相同
     FLOP_PATTERN_TYPE_QKA = 9; // 天皇家，即同花色的 [Q,K,A]
 }
@@ -52,7 +52,7 @@ message FlopLottoRoundHistory {
     required int64 lRoomId = 1;
     required int64 lHandId = 2; // 对应房间手数
     required int64 lTimestamp = 3; // Flop 时间戳
-    required FLOP_PATTERN_TYPE eFlopPatternType = 4;
+    repeated FLOP_PATTERN_TYPE eFlopPatternType = 4;
     repeated int32 vFlopCards = 5; // Flop 牌面
 }
 
