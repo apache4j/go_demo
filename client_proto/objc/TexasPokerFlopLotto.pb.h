@@ -154,7 +154,7 @@ typedef enum {
   FLOP_PATTERN_TYPEFlopPatternTypeFlush = 4,
   FLOP_PATTERN_TYPEFlopPatternTypeStraight = 5,
   FLOP_PATTERN_TYPEFlopPatternTypeAbb = 6,
-  FLOP_PATTERN_TYPEFlopPatternTypeTenHigh = 7,
+  FLOP_PATTERN_TYPEFlopPatternTypeAxx = 7,
   FLOP_PATTERN_TYPEFlopPatternTypeThreeOfAKind = 8,
   FLOP_PATTERN_TYPEFlopPatternTypeQka = 9,
 } FLOP_PATTERN_TYPE;
@@ -335,22 +335,21 @@ BOOL FLOP_LOTTO_BET_CURRENCYIsValidValue(FLOP_LOTTO_BET_CURRENCY value);
   BOOL hasLRoomId_:1;
   BOOL hasLHandId_:1;
   BOOL hasLTimestamp_:1;
-  BOOL hasEFlopPatternType_:1;
   SInt64 lRoomId;
   SInt64 lHandId;
   SInt64 lTimestamp;
-  FLOP_PATTERN_TYPE eFlopPatternType;
   PBAppendableArray * vFlopCardsArray;
+  PBAppendableArray * eFlopPatternTypeArray;
 }
 - (BOOL) hasLRoomId;
 - (BOOL) hasLHandId;
 - (BOOL) hasLTimestamp;
-- (BOOL) hasEFlopPatternType;
 @property (readonly) SInt64 lRoomId;
 @property (readonly) SInt64 lHandId;
 @property (readonly) SInt64 lTimestamp;
-@property (readonly) FLOP_PATTERN_TYPE eFlopPatternType;
+@property (readonly, strong) PBArray * eFlopPatternType;
 @property (readonly, strong) PBArray * vFlopCards;
+- (FLOP_PATTERN_TYPE)eFlopPatternTypeAtIndex:(NSUInteger)index;
 - (SInt32)vFlopCardsAtIndex:(NSUInteger)index;
 
 + (FlopLottoRoundHistory*) defaultInstance;
@@ -403,10 +402,12 @@ BOOL FLOP_LOTTO_BET_CURRENCYIsValidValue(FLOP_LOTTO_BET_CURRENCY value);
 - (FlopLottoRoundHistoryBuilder*) setLTimestamp:(SInt64) value;
 - (FlopLottoRoundHistoryBuilder*) clearLTimestamp;
 
-- (BOOL) hasEFlopPatternType;
-- (FLOP_PATTERN_TYPE) eFlopPatternType;
-- (FlopLottoRoundHistoryBuilder*) setEFlopPatternType:(FLOP_PATTERN_TYPE) value;
-- (FlopLottoRoundHistoryBuilder*) clearEFlopPatternType;
+- (PBAppendableArray *)eFlopPatternType;
+- (FLOP_PATTERN_TYPE)eFlopPatternTypeAtIndex:(NSUInteger)index;
+- (FlopLottoRoundHistoryBuilder *)addEFlopPatternType:(FLOP_PATTERN_TYPE)value;
+- (FlopLottoRoundHistoryBuilder *)setEFlopPatternTypeArray:(NSArray *)array;
+- (FlopLottoRoundHistoryBuilder *)setEFlopPatternTypeValues:(const FLOP_PATTERN_TYPE *)values count:(NSUInteger)count;
+- (FlopLottoRoundHistoryBuilder *)clearEFlopPatternType;
 
 - (PBAppendableArray *)vFlopCards;
 - (SInt32)vFlopCardsAtIndex:(NSUInteger)index;

@@ -66,13 +66,13 @@ public final class TexasPokerFlopLotto {
      */
     FLOP_PATTERN_TYPE_ABB(5, 6),
     /**
-     * <code>FLOP_PATTERN_TYPE_TEN_HIGH = 7;</code>
+     * <code>FLOP_PATTERN_TYPE_AXX = 7;</code>
      *
      * <pre>
-     * 过河，即三张均在 [T,J,Q,K,A] 中
+     * 有A，即三张至少有一张是A
      * </pre>
      */
-    FLOP_PATTERN_TYPE_TEN_HIGH(6, 7),
+    FLOP_PATTERN_TYPE_AXX(6, 7),
     /**
      * <code>FLOP_PATTERN_TYPE_THREE_OF_A_KIND = 8;</code>
      *
@@ -140,13 +140,13 @@ public final class TexasPokerFlopLotto {
      */
     public static final int FLOP_PATTERN_TYPE_ABB_VALUE = 6;
     /**
-     * <code>FLOP_PATTERN_TYPE_TEN_HIGH = 7;</code>
+     * <code>FLOP_PATTERN_TYPE_AXX = 7;</code>
      *
      * <pre>
-     * 过河，即三张均在 [T,J,Q,K,A] 中
+     * 有A，即三张至少有一张是A
      * </pre>
      */
-    public static final int FLOP_PATTERN_TYPE_TEN_HIGH_VALUE = 7;
+    public static final int FLOP_PATTERN_TYPE_AXX_VALUE = 7;
     /**
      * <code>FLOP_PATTERN_TYPE_THREE_OF_A_KIND = 8;</code>
      *
@@ -175,7 +175,7 @@ public final class TexasPokerFlopLotto {
         case 4: return FLOP_PATTERN_TYPE_FLUSH;
         case 5: return FLOP_PATTERN_TYPE_STRAIGHT;
         case 6: return FLOP_PATTERN_TYPE_ABB;
-        case 7: return FLOP_PATTERN_TYPE_TEN_HIGH;
+        case 7: return FLOP_PATTERN_TYPE_AXX;
         case 8: return FLOP_PATTERN_TYPE_THREE_OF_A_KIND;
         case 9: return FLOP_PATTERN_TYPE_QKA;
         default: return null;
@@ -2523,13 +2523,17 @@ public final class TexasPokerFlopLotto {
     long getLTimestamp();
 
     /**
-     * <code>required .texaspoker.FLOP_PATTERN_TYPE eFlopPatternType = 4;</code>
+     * <code>repeated .texaspoker.FLOP_PATTERN_TYPE eFlopPatternType = 4;</code>
      */
-    boolean hasEFlopPatternType();
+    java.util.List<com.texaspoker.moment.TexasPokerFlopLotto.FLOP_PATTERN_TYPE> getEFlopPatternTypeList();
     /**
-     * <code>required .texaspoker.FLOP_PATTERN_TYPE eFlopPatternType = 4;</code>
+     * <code>repeated .texaspoker.FLOP_PATTERN_TYPE eFlopPatternType = 4;</code>
      */
-    com.texaspoker.moment.TexasPokerFlopLotto.FLOP_PATTERN_TYPE getEFlopPatternType();
+    int getEFlopPatternTypeCount();
+    /**
+     * <code>repeated .texaspoker.FLOP_PATTERN_TYPE eFlopPatternType = 4;</code>
+     */
+    com.texaspoker.moment.TexasPokerFlopLotto.FLOP_PATTERN_TYPE getEFlopPatternType(int index);
 
     /**
      * <code>repeated int32 vFlopCards = 5;</code>
@@ -2632,10 +2636,32 @@ public final class TexasPokerFlopLotto {
               com.texaspoker.moment.TexasPokerFlopLotto.FLOP_PATTERN_TYPE value = com.texaspoker.moment.TexasPokerFlopLotto.FLOP_PATTERN_TYPE.valueOf(rawValue);
               if (value == null) {
                 unknownFields.mergeVarintField(4, rawValue);
-              } else {
-                bitField0_ |= 0x00000008;
-                eFlopPatternType_ = value;
+                } else {
+                if (!((mutable_bitField0_ & 0x00000008) == 0x00000008)) {
+                  eFlopPatternType_ = new java.util.ArrayList<com.texaspoker.moment.TexasPokerFlopLotto.FLOP_PATTERN_TYPE>();
+                  mutable_bitField0_ |= 0x00000008;
+                }
+                eFlopPatternType_.add(value);
               }
+              break;
+            }
+            case 34: {
+              int length = input.readRawVarint32();
+              int oldLimit = input.pushLimit(length);
+              while(input.getBytesUntilLimit() > 0) {
+                int rawValue = input.readEnum();
+                com.texaspoker.moment.TexasPokerFlopLotto.FLOP_PATTERN_TYPE value = com.texaspoker.moment.TexasPokerFlopLotto.FLOP_PATTERN_TYPE.valueOf(rawValue);
+                if (value == null) {
+                  unknownFields.mergeVarintField(4, rawValue);
+                  } else {
+                  if (!((mutable_bitField0_ & 0x00000008) == 0x00000008)) {
+                    eFlopPatternType_ = new java.util.ArrayList<com.texaspoker.moment.TexasPokerFlopLotto.FLOP_PATTERN_TYPE>();
+                    mutable_bitField0_ |= 0x00000008;
+                  }
+                  eFlopPatternType_.add(value);
+                }
+              }
+              input.popLimit(oldLimit);
               break;
             }
             case 40: {
@@ -2667,6 +2693,9 @@ public final class TexasPokerFlopLotto {
         throw new com.google.protobuf.InvalidProtocolBufferException(
             e.getMessage()).setUnfinishedMessage(this);
       } finally {
+        if (((mutable_bitField0_ & 0x00000008) == 0x00000008)) {
+          eFlopPatternType_ = java.util.Collections.unmodifiableList(eFlopPatternType_);
+        }
         if (((mutable_bitField0_ & 0x00000010) == 0x00000010)) {
           vFlopCards_ = java.util.Collections.unmodifiableList(vFlopCards_);
         }
@@ -2764,18 +2793,24 @@ public final class TexasPokerFlopLotto {
     }
 
     public static final int EFLOPPATTERNTYPE_FIELD_NUMBER = 4;
-    private com.texaspoker.moment.TexasPokerFlopLotto.FLOP_PATTERN_TYPE eFlopPatternType_;
+    private java.util.List<com.texaspoker.moment.TexasPokerFlopLotto.FLOP_PATTERN_TYPE> eFlopPatternType_;
     /**
-     * <code>required .texaspoker.FLOP_PATTERN_TYPE eFlopPatternType = 4;</code>
+     * <code>repeated .texaspoker.FLOP_PATTERN_TYPE eFlopPatternType = 4;</code>
      */
-    public boolean hasEFlopPatternType() {
-      return ((bitField0_ & 0x00000008) == 0x00000008);
+    public java.util.List<com.texaspoker.moment.TexasPokerFlopLotto.FLOP_PATTERN_TYPE> getEFlopPatternTypeList() {
+      return eFlopPatternType_;
     }
     /**
-     * <code>required .texaspoker.FLOP_PATTERN_TYPE eFlopPatternType = 4;</code>
+     * <code>repeated .texaspoker.FLOP_PATTERN_TYPE eFlopPatternType = 4;</code>
      */
-    public com.texaspoker.moment.TexasPokerFlopLotto.FLOP_PATTERN_TYPE getEFlopPatternType() {
-      return eFlopPatternType_;
+    public int getEFlopPatternTypeCount() {
+      return eFlopPatternType_.size();
+    }
+    /**
+     * <code>repeated .texaspoker.FLOP_PATTERN_TYPE eFlopPatternType = 4;</code>
+     */
+    public com.texaspoker.moment.TexasPokerFlopLotto.FLOP_PATTERN_TYPE getEFlopPatternType(int index) {
+      return eFlopPatternType_.get(index);
     }
 
     public static final int VFLOPCARDS_FIELD_NUMBER = 5;
@@ -2816,7 +2851,7 @@ public final class TexasPokerFlopLotto {
       lRoomId_ = 0L;
       lHandId_ = 0L;
       lTimestamp_ = 0L;
-      eFlopPatternType_ = com.texaspoker.moment.TexasPokerFlopLotto.FLOP_PATTERN_TYPE.FLOP_PATTERN_TYPE_HIGH_CARD;
+      eFlopPatternType_ = java.util.Collections.emptyList();
       vFlopCards_ = java.util.Collections.emptyList();
     }
     private byte memoizedIsInitialized = -1;
@@ -2837,10 +2872,6 @@ public final class TexasPokerFlopLotto {
         memoizedIsInitialized = 0;
         return false;
       }
-      if (!hasEFlopPatternType()) {
-        memoizedIsInitialized = 0;
-        return false;
-      }
       memoizedIsInitialized = 1;
       return true;
     }
@@ -2857,8 +2888,8 @@ public final class TexasPokerFlopLotto {
       if (((bitField0_ & 0x00000004) == 0x00000004)) {
         output.writeInt64(3, lTimestamp_);
       }
-      if (((bitField0_ & 0x00000008) == 0x00000008)) {
-        output.writeEnum(4, eFlopPatternType_.getNumber());
+      for (int i = 0; i < eFlopPatternType_.size(); i++) {
+        output.writeEnum(4, eFlopPatternType_.get(i).getNumber());
       }
       for (int i = 0; i < vFlopCards_.size(); i++) {
         output.writeInt32(5, vFlopCards_.get(i));
@@ -2884,9 +2915,14 @@ public final class TexasPokerFlopLotto {
         size += com.google.protobuf.CodedOutputStream
           .computeInt64Size(3, lTimestamp_);
       }
-      if (((bitField0_ & 0x00000008) == 0x00000008)) {
-        size += com.google.protobuf.CodedOutputStream
-          .computeEnumSize(4, eFlopPatternType_.getNumber());
+      {
+        int dataSize = 0;
+        for (int i = 0; i < eFlopPatternType_.size(); i++) {
+          dataSize += com.google.protobuf.CodedOutputStream
+            .computeEnumSizeNoTag(eFlopPatternType_.get(i).getNumber());
+        }
+        size += dataSize;
+        size += 1 * eFlopPatternType_.size();
       }
       {
         int dataSize = 0;
@@ -3024,7 +3060,7 @@ public final class TexasPokerFlopLotto {
         bitField0_ = (bitField0_ & ~0x00000002);
         lTimestamp_ = 0L;
         bitField0_ = (bitField0_ & ~0x00000004);
-        eFlopPatternType_ = com.texaspoker.moment.TexasPokerFlopLotto.FLOP_PATTERN_TYPE.FLOP_PATTERN_TYPE_HIGH_CARD;
+        eFlopPatternType_ = java.util.Collections.emptyList();
         bitField0_ = (bitField0_ & ~0x00000008);
         vFlopCards_ = java.util.Collections.emptyList();
         bitField0_ = (bitField0_ & ~0x00000010);
@@ -3068,8 +3104,9 @@ public final class TexasPokerFlopLotto {
           to_bitField0_ |= 0x00000004;
         }
         result.lTimestamp_ = lTimestamp_;
-        if (((from_bitField0_ & 0x00000008) == 0x00000008)) {
-          to_bitField0_ |= 0x00000008;
+        if (((bitField0_ & 0x00000008) == 0x00000008)) {
+          eFlopPatternType_ = java.util.Collections.unmodifiableList(eFlopPatternType_);
+          bitField0_ = (bitField0_ & ~0x00000008);
         }
         result.eFlopPatternType_ = eFlopPatternType_;
         if (((bitField0_ & 0x00000010) == 0x00000010)) {
@@ -3102,8 +3139,15 @@ public final class TexasPokerFlopLotto {
         if (other.hasLTimestamp()) {
           setLTimestamp(other.getLTimestamp());
         }
-        if (other.hasEFlopPatternType()) {
-          setEFlopPatternType(other.getEFlopPatternType());
+        if (!other.eFlopPatternType_.isEmpty()) {
+          if (eFlopPatternType_.isEmpty()) {
+            eFlopPatternType_ = other.eFlopPatternType_;
+            bitField0_ = (bitField0_ & ~0x00000008);
+          } else {
+            ensureEFlopPatternTypeIsMutable();
+            eFlopPatternType_.addAll(other.eFlopPatternType_);
+          }
+          onChanged();
         }
         if (!other.vFlopCards_.isEmpty()) {
           if (vFlopCards_.isEmpty()) {
@@ -3129,10 +3173,6 @@ public final class TexasPokerFlopLotto {
           return false;
         }
         if (!hasLTimestamp()) {
-          
-          return false;
-        }
-        if (!hasEFlopPatternType()) {
           
           return false;
         }
@@ -3286,37 +3326,74 @@ public final class TexasPokerFlopLotto {
         return this;
       }
 
-      private com.texaspoker.moment.TexasPokerFlopLotto.FLOP_PATTERN_TYPE eFlopPatternType_ = com.texaspoker.moment.TexasPokerFlopLotto.FLOP_PATTERN_TYPE.FLOP_PATTERN_TYPE_HIGH_CARD;
-      /**
-       * <code>required .texaspoker.FLOP_PATTERN_TYPE eFlopPatternType = 4;</code>
-       */
-      public boolean hasEFlopPatternType() {
-        return ((bitField0_ & 0x00000008) == 0x00000008);
+      private java.util.List<com.texaspoker.moment.TexasPokerFlopLotto.FLOP_PATTERN_TYPE> eFlopPatternType_ =
+        java.util.Collections.emptyList();
+      private void ensureEFlopPatternTypeIsMutable() {
+        if (!((bitField0_ & 0x00000008) == 0x00000008)) {
+          eFlopPatternType_ = new java.util.ArrayList<com.texaspoker.moment.TexasPokerFlopLotto.FLOP_PATTERN_TYPE>(eFlopPatternType_);
+          bitField0_ |= 0x00000008;
+        }
       }
       /**
-       * <code>required .texaspoker.FLOP_PATTERN_TYPE eFlopPatternType = 4;</code>
+       * <code>repeated .texaspoker.FLOP_PATTERN_TYPE eFlopPatternType = 4;</code>
        */
-      public com.texaspoker.moment.TexasPokerFlopLotto.FLOP_PATTERN_TYPE getEFlopPatternType() {
-        return eFlopPatternType_;
+      public java.util.List<com.texaspoker.moment.TexasPokerFlopLotto.FLOP_PATTERN_TYPE> getEFlopPatternTypeList() {
+        return java.util.Collections.unmodifiableList(eFlopPatternType_);
       }
       /**
-       * <code>required .texaspoker.FLOP_PATTERN_TYPE eFlopPatternType = 4;</code>
+       * <code>repeated .texaspoker.FLOP_PATTERN_TYPE eFlopPatternType = 4;</code>
        */
-      public Builder setEFlopPatternType(com.texaspoker.moment.TexasPokerFlopLotto.FLOP_PATTERN_TYPE value) {
+      public int getEFlopPatternTypeCount() {
+        return eFlopPatternType_.size();
+      }
+      /**
+       * <code>repeated .texaspoker.FLOP_PATTERN_TYPE eFlopPatternType = 4;</code>
+       */
+      public com.texaspoker.moment.TexasPokerFlopLotto.FLOP_PATTERN_TYPE getEFlopPatternType(int index) {
+        return eFlopPatternType_.get(index);
+      }
+      /**
+       * <code>repeated .texaspoker.FLOP_PATTERN_TYPE eFlopPatternType = 4;</code>
+       */
+      public Builder setEFlopPatternType(
+          int index, com.texaspoker.moment.TexasPokerFlopLotto.FLOP_PATTERN_TYPE value) {
         if (value == null) {
           throw new NullPointerException();
         }
-        bitField0_ |= 0x00000008;
-        eFlopPatternType_ = value;
+        ensureEFlopPatternTypeIsMutable();
+        eFlopPatternType_.set(index, value);
         onChanged();
         return this;
       }
       /**
-       * <code>required .texaspoker.FLOP_PATTERN_TYPE eFlopPatternType = 4;</code>
+       * <code>repeated .texaspoker.FLOP_PATTERN_TYPE eFlopPatternType = 4;</code>
+       */
+      public Builder addEFlopPatternType(com.texaspoker.moment.TexasPokerFlopLotto.FLOP_PATTERN_TYPE value) {
+        if (value == null) {
+          throw new NullPointerException();
+        }
+        ensureEFlopPatternTypeIsMutable();
+        eFlopPatternType_.add(value);
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>repeated .texaspoker.FLOP_PATTERN_TYPE eFlopPatternType = 4;</code>
+       */
+      public Builder addAllEFlopPatternType(
+          java.lang.Iterable<? extends com.texaspoker.moment.TexasPokerFlopLotto.FLOP_PATTERN_TYPE> values) {
+        ensureEFlopPatternTypeIsMutable();
+        com.google.protobuf.AbstractMessageLite.Builder.addAll(
+            values, eFlopPatternType_);
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>repeated .texaspoker.FLOP_PATTERN_TYPE eFlopPatternType = 4;</code>
        */
       public Builder clearEFlopPatternType() {
+        eFlopPatternType_ = java.util.Collections.emptyList();
         bitField0_ = (bitField0_ & ~0x00000008);
-        eFlopPatternType_ = com.texaspoker.moment.TexasPokerFlopLotto.FLOP_PATTERN_TYPE.FLOP_PATTERN_TYPE_HIGH_CARD;
         onChanged();
         return this;
       }
@@ -17856,7 +17933,7 @@ public final class TexasPokerFlopLotto {
       "lopPatternTypes\030\003 \003(\0162\035.texaspoker.FLOP_" +
       "PATTERN_TYPE\"\232\001\n\025FlopLottoRoundHistory\022\017" +
       "\n\007lRoomId\030\001 \002(\003\022\017\n\007lHandId\030\002 \002(\003\022\022\n\nlTim" +
-      "estamp\030\003 \002(\003\0227\n\020eFlopPatternType\030\004 \002(\0162\035" +
+      "estamp\030\003 \002(\003\0227\n\020eFlopPatternType\030\004 \003(\0162\035" +
       ".texaspoker.FLOP_PATTERN_TYPE\022\022\n\nvFlopCa" +
       "rds\030\005 \003(\005\"\202\001\n\025FlopLottoHighStakeWin\022\021\n\ts" +
       "Nickname\030\001 \002(\t\022\017\n\007lHandId\030\002 \002(\003\022\014\n\004lWin\030" +
@@ -17919,22 +17996,22 @@ public final class TexasPokerFlopLotto {
       "HelloFlopLotto\022\r\n\005lUuid\030\001 \002(\003\022\017\n\007lRoomId" +
       "\030\002 \002(\003\"J\n\023SCHelloFlopLottoRsp\0223\n\016eErrorC" +
       "odeType\030\001 \002(\0162\033.texaspoker.ERROR_CODE_TY" +
-      "PE*\260\002\n\021FLOP_PATTERN_TYPE\022\037\n\033FLOP_PATTERN" +
+      "PE*\253\002\n\021FLOP_PATTERN_TYPE\022\037\n\033FLOP_PATTERN" +
       "_TYPE_HIGH_CARD\020\001\022\036\n\032FLOP_PATTERN_TYPE_R" +
       "ED_SUIT\020\002\022 \n\034FLOP_PATTERN_TYPE_BLACK_SUI" +
       "T\020\003\022\033\n\027FLOP_PATTERN_TYPE_FLUSH\020\004\022\036\n\032FLOP",
       "_PATTERN_TYPE_STRAIGHT\020\005\022\031\n\025FLOP_PATTERN" +
-      "_TYPE_ABB\020\006\022\036\n\032FLOP_PATTERN_TYPE_TEN_HIG" +
-      "H\020\007\022%\n!FLOP_PATTERN_TYPE_THREE_OF_A_KIND" +
-      "\020\010\022\031\n\025FLOP_PATTERN_TYPE_QKA\020\t*\234\001\n\025FLOP_L" +
-      "OTTO_GAME_STATE\022!\n\035FLOP_LOTTO_GAME_STATE" +
-      "_PENDING\020\001\022\037\n\033FLOP_LOTTO_GAME_STATE_STAR" +
-      "T\020\002\022\035\n\031FLOP_LOTTO_GAME_STATE_BET\020\003\022 \n\034FL" +
-      "OP_LOTTO_GAME_STATE_RESULT\020\004*f\n\027FLOP_LOT" +
-      "TO_BET_CURRENCY\022 \n\034FLOP_LOTTO_BET_CURREN" +
-      "CY_COIN\020\001\022)\n%FLOP_LOTTO_BET_CURRENCY_LEA",
-      "GUE_CREDIT\020\002B,\n\025com.texaspoker.momentB\023T" +
-      "exasPokerFlopLotto"
+      "_TYPE_ABB\020\006\022\031\n\025FLOP_PATTERN_TYPE_AXX\020\007\022%" +
+      "\n!FLOP_PATTERN_TYPE_THREE_OF_A_KIND\020\010\022\031\n" +
+      "\025FLOP_PATTERN_TYPE_QKA\020\t*\234\001\n\025FLOP_LOTTO_" +
+      "GAME_STATE\022!\n\035FLOP_LOTTO_GAME_STATE_PEND" +
+      "ING\020\001\022\037\n\033FLOP_LOTTO_GAME_STATE_START\020\002\022\035" +
+      "\n\031FLOP_LOTTO_GAME_STATE_BET\020\003\022 \n\034FLOP_LO" +
+      "TTO_GAME_STATE_RESULT\020\004*f\n\027FLOP_LOTTO_BE" +
+      "T_CURRENCY\022 \n\034FLOP_LOTTO_BET_CURRENCY_CO" +
+      "IN\020\001\022)\n%FLOP_LOTTO_BET_CURRENCY_LEAGUE_C",
+      "REDIT\020\002B,\n\025com.texaspoker.momentB\023TexasP" +
+      "okerFlopLotto"
     };
     com.google.protobuf.Descriptors.FileDescriptor.InternalDescriptorAssigner assigner =
         new com.google.protobuf.Descriptors.FileDescriptor.    InternalDescriptorAssigner() {

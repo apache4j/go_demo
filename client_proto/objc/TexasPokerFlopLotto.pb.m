@@ -29,7 +29,7 @@ BOOL FLOP_PATTERN_TYPEIsValidValue(FLOP_PATTERN_TYPE value) {
     case FLOP_PATTERN_TYPEFlopPatternTypeFlush:
     case FLOP_PATTERN_TYPEFlopPatternTypeStraight:
     case FLOP_PATTERN_TYPEFlopPatternTypeAbb:
-    case FLOP_PATTERN_TYPEFlopPatternTypeTenHigh:
+    case FLOP_PATTERN_TYPEFlopPatternTypeAxx:
     case FLOP_PATTERN_TYPEFlopPatternTypeThreeOfAKind:
     case FLOP_PATTERN_TYPEFlopPatternTypeQka:
       return YES;
@@ -780,7 +780,7 @@ static FlopLottoGameInfoLive* defaultFlopLottoGameInfoLiveInstance = nil;
 @property SInt64 lRoomId;
 @property SInt64 lHandId;
 @property SInt64 lTimestamp;
-@property FLOP_PATTERN_TYPE eFlopPatternType;
+@property (strong) PBAppendableArray * eFlopPatternTypeArray;
 @property (strong) PBAppendableArray * vFlopCardsArray;
 @end
 
@@ -807,13 +807,8 @@ static FlopLottoGameInfoLive* defaultFlopLottoGameInfoLiveInstance = nil;
   hasLTimestamp_ = !!value_;
 }
 @synthesize lTimestamp;
-- (BOOL) hasEFlopPatternType {
-  return !!hasEFlopPatternType_;
-}
-- (void) setHasEFlopPatternType:(BOOL) value_ {
-  hasEFlopPatternType_ = !!value_;
-}
-@synthesize eFlopPatternType;
+@synthesize eFlopPatternTypeArray;
+@dynamic eFlopPatternType;
 @synthesize vFlopCardsArray;
 @dynamic vFlopCards;
 - (id) init {
@@ -821,7 +816,6 @@ static FlopLottoGameInfoLive* defaultFlopLottoGameInfoLiveInstance = nil;
     self.lRoomId = 0L;
     self.lHandId = 0L;
     self.lTimestamp = 0L;
-    self.eFlopPatternType = FLOP_PATTERN_TYPEFlopPatternTypeHighCard;
   }
   return self;
 }
@@ -836,6 +830,12 @@ static FlopLottoRoundHistory* defaultFlopLottoRoundHistoryInstance = nil;
 }
 - (FlopLottoRoundHistory*) defaultInstance {
   return defaultFlopLottoRoundHistoryInstance;
+}
+- (PBArray *)eFlopPatternType {
+  return eFlopPatternTypeArray;
+}
+- (FLOP_PATTERN_TYPE)eFlopPatternTypeAtIndex:(NSUInteger)index {
+  return (FLOP_PATTERN_TYPE)[eFlopPatternTypeArray enumAtIndex:index];
 }
 - (PBArray *)vFlopCards {
   return vFlopCardsArray;
@@ -853,9 +853,6 @@ static FlopLottoRoundHistory* defaultFlopLottoRoundHistoryInstance = nil;
   if (!self.hasLTimestamp) {
     return NO;
   }
-  if (!self.hasEFlopPatternType) {
-    return NO;
-  }
   return YES;
 }
 - (void) writeToCodedOutputStream:(PBCodedOutputStream*) output {
@@ -868,8 +865,10 @@ static FlopLottoRoundHistory* defaultFlopLottoRoundHistoryInstance = nil;
   if (self.hasLTimestamp) {
     [output writeInt64:3 value:self.lTimestamp];
   }
-  if (self.hasEFlopPatternType) {
-    [output writeEnum:4 value:self.eFlopPatternType];
+  const NSUInteger eFlopPatternTypeArrayCount = self.eFlopPatternTypeArray.count;
+  const FLOP_PATTERN_TYPE *eFlopPatternTypeArrayValues = (const FLOP_PATTERN_TYPE *)self.eFlopPatternTypeArray.data;
+  for (NSUInteger i = 0; i < eFlopPatternTypeArrayCount; ++i) {
+    [output writeEnum:4 value:eFlopPatternTypeArrayValues[i]];
   }
   const NSUInteger vFlopCardsArrayCount = self.vFlopCardsArray.count;
   if (vFlopCardsArrayCount > 0) {
@@ -896,8 +895,15 @@ static FlopLottoRoundHistory* defaultFlopLottoRoundHistoryInstance = nil;
   if (self.hasLTimestamp) {
     size_ += computeInt64Size(3, self.lTimestamp);
   }
-  if (self.hasEFlopPatternType) {
-    size_ += computeEnumSize(4, self.eFlopPatternType);
+  {
+    SInt32 dataSize = 0;
+    const NSUInteger count = self.eFlopPatternTypeArray.count;
+    const FLOP_PATTERN_TYPE *values = (const FLOP_PATTERN_TYPE *)self.eFlopPatternTypeArray.data;
+    for (NSUInteger i = 0; i < count; ++i) {
+      dataSize += computeEnumSizeNoTag(values[i]);
+    }
+    size_ += dataSize;
+    size_ += (SInt32)(1 * count);
   }
   {
     __block SInt32 dataSize = 0;
@@ -953,9 +959,9 @@ static FlopLottoRoundHistory* defaultFlopLottoRoundHistoryInstance = nil;
   if (self.hasLTimestamp) {
     [output appendFormat:@"%@%@: %@\n", indent, @"lTimestamp", [NSNumber numberWithLongLong:self.lTimestamp]];
   }
-  if (self.hasEFlopPatternType) {
-    [output appendFormat:@"%@%@: %d\n", indent, @"eFlopPatternType", self.eFlopPatternType];
-  }
+  [self.eFlopPatternTypeArray enumerateObjectsUsingBlock:^(id element, NSUInteger idx, BOOL *stop) {
+    [output appendFormat:@"%@%@: %@\n", indent, @"eFlopPatternType", element];
+  }];
   [self.vFlopCardsArray enumerateObjectsUsingBlock:^(id obj, NSUInteger idx, BOOL *stop) {
     [output appendFormat:@"%@%@: %@\n", indent, @"vFlopCards", obj];
   }];
@@ -976,8 +982,7 @@ static FlopLottoRoundHistory* defaultFlopLottoRoundHistoryInstance = nil;
       (!self.hasLHandId || self.lHandId == otherMessage.lHandId) &&
       self.hasLTimestamp == otherMessage.hasLTimestamp &&
       (!self.hasLTimestamp || self.lTimestamp == otherMessage.lTimestamp) &&
-      self.hasEFlopPatternType == otherMessage.hasEFlopPatternType &&
-      (!self.hasEFlopPatternType || self.eFlopPatternType == otherMessage.eFlopPatternType) &&
+      [self.eFlopPatternTypeArray isEqualToArray:otherMessage.eFlopPatternTypeArray] &&
       [self.vFlopCardsArray isEqualToArray:otherMessage.vFlopCardsArray] &&
       (self.unknownFields == otherMessage.unknownFields || (self.unknownFields != nil && [self.unknownFields isEqual:otherMessage.unknownFields]));
 }
@@ -992,9 +997,9 @@ static FlopLottoRoundHistory* defaultFlopLottoRoundHistoryInstance = nil;
   if (self.hasLTimestamp) {
     hashCode = hashCode * 31 + [[NSNumber numberWithLongLong:self.lTimestamp] hash];
   }
-  if (self.hasEFlopPatternType) {
-    hashCode = hashCode * 31 + self.eFlopPatternType;
-  }
+  [self.eFlopPatternTypeArray enumerateObjectsUsingBlock:^(NSNumber* element, NSUInteger idx, BOOL *stop) {
+    hashCode = hashCode * 31 + element.longValue;
+  }];
   [self.vFlopCardsArray enumerateObjectsUsingBlock:^(id obj, NSUInteger idx, BOOL *stop) {
     hashCode = hashCode * 31 + [obj longValue];
   }];
@@ -1050,8 +1055,12 @@ static FlopLottoRoundHistory* defaultFlopLottoRoundHistoryInstance = nil;
   if (other.hasLTimestamp) {
     [self setLTimestamp:other.lTimestamp];
   }
-  if (other.hasEFlopPatternType) {
-    [self setEFlopPatternType:other.eFlopPatternType];
+  if (other.eFlopPatternTypeArray.count > 0) {
+    if (result.eFlopPatternTypeArray == nil) {
+      result.eFlopPatternTypeArray = [other.eFlopPatternTypeArray copy];
+    } else {
+      [result.eFlopPatternTypeArray appendArray:other.eFlopPatternTypeArray];
+    }
   }
   if (other.vFlopCardsArray.count > 0) {
     if (result.vFlopCardsArray == nil) {
@@ -1096,7 +1105,7 @@ static FlopLottoRoundHistory* defaultFlopLottoRoundHistoryInstance = nil;
       case 32: {
         FLOP_PATTERN_TYPE value = (FLOP_PATTERN_TYPE)[input readEnum];
         if (FLOP_PATTERN_TYPEIsValidValue(value)) {
-          [self setEFlopPatternType:value];
+          [self addEFlopPatternType:value];
         } else {
           [unknownFields mergeVarintField:4 value:value];
         }
@@ -1157,20 +1166,29 @@ static FlopLottoRoundHistory* defaultFlopLottoRoundHistoryInstance = nil;
   result.lTimestamp = 0L;
   return self;
 }
-- (BOOL) hasEFlopPatternType {
-  return result.hasEFlopPatternType;
+- (PBAppendableArray *)eFlopPatternType {
+  return result.eFlopPatternTypeArray;
 }
-- (FLOP_PATTERN_TYPE) eFlopPatternType {
-  return result.eFlopPatternType;
+- (FLOP_PATTERN_TYPE)eFlopPatternTypeAtIndex:(NSUInteger)index {
+  return [result eFlopPatternTypeAtIndex:index];
 }
-- (FlopLottoRoundHistoryBuilder*) setEFlopPatternType:(FLOP_PATTERN_TYPE) value {
-  result.hasEFlopPatternType = YES;
-  result.eFlopPatternType = value;
+- (FlopLottoRoundHistoryBuilder *)addEFlopPatternType:(FLOP_PATTERN_TYPE)value {
+  if (result.eFlopPatternTypeArray == nil) {
+    result.eFlopPatternTypeArray = [PBAppendableArray arrayWithValueType:PBArrayValueTypeInt32];
+  }
+  [result.eFlopPatternTypeArray addEnum:value];
   return self;
 }
-- (FlopLottoRoundHistoryBuilder*) clearEFlopPatternType {
-  result.hasEFlopPatternType = NO;
-  result.eFlopPatternType = FLOP_PATTERN_TYPEFlopPatternTypeHighCard;
+- (FlopLottoRoundHistoryBuilder *)setEFlopPatternTypeArray:(NSArray *)array {
+  result.eFlopPatternTypeArray = [PBAppendableArray arrayWithArray:array valueType:PBArrayValueTypeInt32];
+  return self;
+}
+- (FlopLottoRoundHistoryBuilder *)setEFlopPatternTypeValues:(const FLOP_PATTERN_TYPE *)values count:(NSUInteger)count {
+  result.eFlopPatternTypeArray = [PBAppendableArray arrayWithValues:values count:count valueType:PBArrayValueTypeInt32];
+  return self;
+}
+- (FlopLottoRoundHistoryBuilder *)clearEFlopPatternType {
+  result.eFlopPatternTypeArray = nil;
   return self;
 }
 - (PBAppendableArray *)vFlopCards {
