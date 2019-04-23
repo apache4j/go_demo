@@ -116,3 +116,17 @@ message HelloFlopLottoRequest{
 message HelloFlopLottoResponse{
     required ERROR_CODE_TYPE eErrorCodeType = 1;
 }
+
+service FlopLottoGameService {
+    rpc createFlopLotto(CreateFlopLottoRequest) returns (CreateFlopLottoResponse);
+    rpc pushFlopLottoCards(PushFlopLottoCardsRequest) returns (PushFlopLottoCardsResponse);
+    rpc overFlopLotto(OverFlopLottoRequest) returns (OverFlopLottoResponse);
+    rpc betFlopLotto(BetFlopLottoRequest) returns (BetFlopLottoResponse);
+    rpc getFlopLottoGameInfo(GetFlopLottoGameInfoRequest) returns (GetFlopLottoGameInfoResponse);
+    rpc getFlopLottoGameInfoLive(GetFlopLottoGameInfoLiveRequest) returns(GetFlopLottoGameInfoLiveResponse);
+    rpc getFlopLottoHistoryGames(GetFlopLottoHistoryGamesRequest) returns(GetFlopLottoHistoryGamesResponse);
+    rpc helloGame(HelloGameRequest) returns(HelloGameResponse);
+    rpc helloFlopLotto(HelloFlopLottoRequest) returns(HelloFlopLottoResponse);
+}
+
+option java_generic_services = true;
