@@ -94,12 +94,14 @@ message CSBetFlopLotto {
     required int64 lRoomId = 2;
     required int64 lRoundId = 3;
     required FlopLottoBetAction stFlopLottoBetAction = 4;
+    optional int64 lBuyinClubId = 5; //玩家下注俱乐部 授信局使用
 }
 
 message SCBetFlopLottoRsp {
     required int64 lCoinBalance = 1; // 游戏币最新余额
     required int64 lCreditBalance = 2; // 联盟币最新余额
     required ERROR_CODE_TYPE eErrorCodeType = 3;
+    optional int64 lBuyinClubId = 4; //玩家下注俱乐部 授信局使用
 }
 
 // 拉取游戏信息
@@ -187,5 +189,15 @@ message CSHelloFlopLotto {
 }
 
 message SCHelloFlopLottoRsp {
+    required ERROR_CODE_TYPE eErrorCodeType = 1;
+}
+
+// HelloGame检测
+message CSHelloGame{
+    required int64 lUuid = 1;
+    required int64 lRoomId = 2;
+}
+
+message SCHelloGameRsp{
     required ERROR_CODE_TYPE eErrorCodeType = 1;
 }

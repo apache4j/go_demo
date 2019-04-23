@@ -1,0 +1,119 @@
+// See README.txt for information and build instructions.
+
+import "client_proto/TexasPoker.proto";
+import "client_proto/TexasPokerCommon.proto";
+import "client_proto/TexasPokerFlopLotto.proto";
+
+package texaspoker;
+
+option java_package = "com.texaspoker.moment";
+option java_outer_classname = "TexasPokerFlopLottoService";
+
+// 创建野保险 游戏服使用
+message CreateFlopLottoRequest{
+    required int64 lRoomId = 1; //对应房间 ID
+    optional int64 lLeagueID = 2; //所属联盟ID
+    optional int32 bCredit=3; //默认为0,非授信牌局 1授信牌局
+    optional int32 bLeagueCurrencyPattern=4; //是否开启野保险联盟币模式 0不开启 1开启
+    optional int32 bGameCurrencyPattern=5; //是否开启野保险游戏币模式 0不开启 1开启 默认开启
+};
+
+message CreateFlopLottoResponse{
+    required ERROR_CODE_TYPE eErrCode = 1; //命令是否成功 0 成功 1 不成功
+};
+
+// 下发flop3张牌 游戏服使用
+message PushFlopLottoCardsRequest{
+    required int64 lRoomId = 1; //对应房间 ID
+    repeated int32 vCards = 2; //flop3张牌
+    required int64 lTime = 3; //发牌时间
+    optional int64 lGameHandID = 4; //游戏手数
+};
+
+message PushFlopLottoCardsResponse{
+    required ERROR_CODE_TYPE eErrCode = 1; //命令是否成功 0 成功 1 不成功
+};
+
+// 结束野保险 游戏服使用
+message OverFlopLottoRequest{
+    required int64 lRoomId = 1; //对应房间 ID
+};
+
+message OverFlopLottoResponse{
+    required ERROR_CODE_TYPE eErrCode = 1; //命令是否成功 0 成功 1 不成功
+};
+
+// 野保险下注
+message BetFlopLottoRequest{
+    required int64 lUuid = 1;
+    required int64 lRoomId = 2;
+    required int64 lRoundId = 3;
+    required FlopLottoBetAction stFlopLottoBetAction = 4;
+    optional int64 lBuyinClubId = 5; //玩家下注俱乐部 授信局使用
+    required int64 lTime = 6; //下注时间戳
+}
+
+message BetFlopLottoResponse{
+    required int64 lUuid = 1;
+    required int64 lRoomId = 2;
+    required int64 lRoundId = 3;
+    required int64 lCoinBalance = 4; // 游戏币最新余额
+    required int64 lCreditBalance = 5; // 联盟币最新余额
+    required ERROR_CODE_TYPE eErrorCodeType = 6;
+    optional int64 lBuyinClubId = 7; //玩家下注俱乐部 授信局使用
+}
+
+// 拉取野保险信息
+message GetFlopLottoGameInfoRequest{
+    required int64 lUuid = 1;
+    required int64 lRoomId = 2;
+}
+
+message GetFlopLottoGameInfoResponse{
+    optional FlopLottoGameInfo stFlopLottoGameInfo = 1;
+    required ERROR_CODE_TYPE eErrorCodeType = 2;
+}
+
+// 拉取野保险实时信息
+message GetFlopLottoGameInfoLiveRequest{
+    required int64 lUuid = 1;
+    required int64 lRoomId = 2;
+}
+
+message GetFlopLottoGameInfoLiveResponse{
+    optional FlopLottoGameInfoLive stFlopLottoGameInfoLive = 1;
+    optional FlopLottoRoundHistory stLastFlopLottoRoundHistory = 2; // 上一轮游戏历史
+    required ERROR_CODE_TYPE eErrorCodeType = 3;
+}
+
+// 拉取历史数据  不分页
+message GetFlopLottoHistoryGamesRequest{
+    required int64 lUuid = 1;
+    required int64 lRoomId = 2;
+}
+
+message GetFlopLottoHistoryGamesResponse{
+    repeated FlopLottoRoundHistory vFlopLottoRoundHistories = 1;
+    repeated int32 iPatternMissingTimes = 2; // 牌型未出现次数，索引为 FLOP_PATTERN_TYPE.ordinal()
+    required ERROR_CODE_TYPE eErrorCodeType = 3;
+}
+
+// HelloGame检测
+message HelloGameRequest{
+    required int64 lUuid = 1;
+    required int64 lRoomId = 2;
+}
+
+message HelloGameResponse{
+    required ERROR_CODE_TYPE eErrorCodeType = 1;
+}
+
+// HelloFlopLotto检测
+message HelloFlopLottoRequest{
+    required int64 lUuid = 1;
+    required int64 lRoomId = 2;
+}
+
+message HelloFlopLottoResponse{
+    required ERROR_CODE_TYPE eErrorCodeType = 1;
+}

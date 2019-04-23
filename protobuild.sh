@@ -73,6 +73,7 @@ protoc  --java_out=./server_proto ./server_proto/TexasPokerBusTranService.proto
 protoc  --java_out=./server_proto ./server_proto/TexasPokerBullBillService.proto
 protoc  --java_out=./server_proto ./server_proto/TexasPokerBullGameService.proto
 protoc  --java_out=./server_proto ./server_proto/TexasPokerBullHistoryService.proto
+protoc  --java_out=./server_proto ./server_proto/TexasPokerFlopLottoService.proto
 
 #dubbo相关协议
 protoc  --java_out=./dubbo_server_proto ./dubbo_server_proto/TexasPokerUserServiceDubbo.proto
