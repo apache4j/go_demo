@@ -690,20 +690,24 @@ BOOL FLOP_LOTTO_BET_CURRENCYIsValidValue(FLOP_LOTTO_BET_CURRENCY value);
   BOOL hasLUuid_:1;
   BOOL hasLRoomId_:1;
   BOOL hasLRoundId_:1;
+  BOOL hasLBuyinClubId_:1;
   BOOL hasStFlopLottoBetAction_:1;
   SInt64 lUuid;
   SInt64 lRoomId;
   SInt64 lRoundId;
+  SInt64 lBuyinClubId;
   FlopLottoBetAction* stFlopLottoBetAction;
 }
 - (BOOL) hasLUuid;
 - (BOOL) hasLRoomId;
 - (BOOL) hasLRoundId;
 - (BOOL) hasStFlopLottoBetAction;
+- (BOOL) hasLBuyinClubId;
 @property (readonly) SInt64 lUuid;
 @property (readonly) SInt64 lRoomId;
 @property (readonly) SInt64 lRoundId;
 @property (readonly, strong) FlopLottoBetAction* stFlopLottoBetAction;
+@property (readonly) SInt64 lBuyinClubId;
 
 + (CSBetFlopLotto*) defaultInstance;
 - (CSBetFlopLotto*) defaultInstance;
@@ -761,23 +765,32 @@ BOOL FLOP_LOTTO_BET_CURRENCYIsValidValue(FLOP_LOTTO_BET_CURRENCY value);
 - (CSBetFlopLottoBuilder*) setStFlopLottoBetActionBuilder:(FlopLottoBetActionBuilder*) builderForValue;
 - (CSBetFlopLottoBuilder*) mergeStFlopLottoBetAction:(FlopLottoBetAction*) value;
 - (CSBetFlopLottoBuilder*) clearStFlopLottoBetAction;
+
+- (BOOL) hasLBuyinClubId;
+- (SInt64) lBuyinClubId;
+- (CSBetFlopLottoBuilder*) setLBuyinClubId:(SInt64) value;
+- (CSBetFlopLottoBuilder*) clearLBuyinClubId;
 @end
 
 @interface SCBetFlopLottoRsp : PBGeneratedMessage {
 @private
   BOOL hasLCoinBalance_:1;
   BOOL hasLCreditBalance_:1;
+  BOOL hasLBuyinClubId_:1;
   BOOL hasEErrorCodeType_:1;
   SInt64 lCoinBalance;
   SInt64 lCreditBalance;
+  SInt64 lBuyinClubId;
   ERROR_CODE_TYPE eErrorCodeType;
 }
 - (BOOL) hasLCoinBalance;
 - (BOOL) hasLCreditBalance;
 - (BOOL) hasEErrorCodeType;
+- (BOOL) hasLBuyinClubId;
 @property (readonly) SInt64 lCoinBalance;
 @property (readonly) SInt64 lCreditBalance;
 @property (readonly) ERROR_CODE_TYPE eErrorCodeType;
+@property (readonly) SInt64 lBuyinClubId;
 
 + (SCBetFlopLottoRsp*) defaultInstance;
 - (SCBetFlopLottoRsp*) defaultInstance;
@@ -828,6 +841,11 @@ BOOL FLOP_LOTTO_BET_CURRENCYIsValidValue(FLOP_LOTTO_BET_CURRENCY value);
 - (ERROR_CODE_TYPE) eErrorCodeType;
 - (SCBetFlopLottoRspBuilder*) setEErrorCodeType:(ERROR_CODE_TYPE) value;
 - (SCBetFlopLottoRspBuilder*) clearEErrorCodeType;
+
+- (BOOL) hasLBuyinClubId;
+- (SInt64) lBuyinClubId;
+- (SCBetFlopLottoRspBuilder*) setLBuyinClubId:(SInt64) value;
+- (SCBetFlopLottoRspBuilder*) clearLBuyinClubId;
 @end
 
 @interface CSGetFlopLottoGameInfo : PBGeneratedMessage {

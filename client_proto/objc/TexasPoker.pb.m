@@ -30147,6 +30147,8 @@ static SCSetChatInfoSettingRsp* defaultSCSetChatInfoSettingRspInstance = nil;
 @property SInt32 bChangeByNum;
 @property SInt32 bPotDrawCredit;
 @property SInt32 bLookCardTurn;
+@property SInt32 bLeagueCurrencyPattern;
+@property SInt32 bGameCurrencyPattern;
 @end
 
 @implementation GameRoomBaseInfo
@@ -30543,6 +30545,20 @@ static SCSetChatInfoSettingRsp* defaultSCSetChatInfoSettingRspInstance = nil;
   hasBLookCardTurn_ = !!value_;
 }
 @synthesize bLookCardTurn;
+- (BOOL) hasBLeagueCurrencyPattern {
+  return !!hasBLeagueCurrencyPattern_;
+}
+- (void) setHasBLeagueCurrencyPattern:(BOOL) value_ {
+  hasBLeagueCurrencyPattern_ = !!value_;
+}
+@synthesize bLeagueCurrencyPattern;
+- (BOOL) hasBGameCurrencyPattern {
+  return !!hasBGameCurrencyPattern_;
+}
+- (void) setHasBGameCurrencyPattern:(BOOL) value_ {
+  hasBGameCurrencyPattern_ = !!value_;
+}
+@synthesize bGameCurrencyPattern;
 - (id) init {
   if ((self = [super init])) {
     self.lGameRoomId = 0L;
@@ -30601,6 +30617,8 @@ static SCSetChatInfoSettingRsp* defaultSCSetChatInfoSettingRspInstance = nil;
     self.bChangeByNum = 0;
     self.bPotDrawCredit = 0;
     self.bLookCardTurn = 0;
+    self.bLeagueCurrencyPattern = 0;
+    self.bGameCurrencyPattern = 0;
   }
   return self;
 }
@@ -30821,6 +30839,12 @@ static GameRoomBaseInfo* defaultGameRoomBaseInfoInstance = nil;
   if (self.hasBLookCardTurn) {
     [output writeInt32:56 value:self.bLookCardTurn];
   }
+  if (self.hasBLeagueCurrencyPattern) {
+    [output writeInt32:57 value:self.bLeagueCurrencyPattern];
+  }
+  if (self.hasBGameCurrencyPattern) {
+    [output writeInt32:58 value:self.bGameCurrencyPattern];
+  }
   [self.unknownFields writeToCodedOutputStream:output];
 }
 - (SInt32) serializedSize {
@@ -30997,6 +31021,12 @@ static GameRoomBaseInfo* defaultGameRoomBaseInfoInstance = nil;
   }
   if (self.hasBLookCardTurn) {
     size_ += computeInt32Size(56, self.bLookCardTurn);
+  }
+  if (self.hasBLeagueCurrencyPattern) {
+    size_ += computeInt32Size(57, self.bLeagueCurrencyPattern);
+  }
+  if (self.hasBGameCurrencyPattern) {
+    size_ += computeInt32Size(58, self.bGameCurrencyPattern);
   }
   size_ += self.unknownFields.serializedSize;
   memoizedSerializedSize = size_;
@@ -31204,6 +31234,12 @@ static GameRoomBaseInfo* defaultGameRoomBaseInfoInstance = nil;
   if (self.hasBLookCardTurn) {
     [output appendFormat:@"%@%@: %@\n", indent, @"bLookCardTurn", [NSNumber numberWithInteger:self.bLookCardTurn]];
   }
+  if (self.hasBLeagueCurrencyPattern) {
+    [output appendFormat:@"%@%@: %@\n", indent, @"bLeagueCurrencyPattern", [NSNumber numberWithInteger:self.bLeagueCurrencyPattern]];
+  }
+  if (self.hasBGameCurrencyPattern) {
+    [output appendFormat:@"%@%@: %@\n", indent, @"bGameCurrencyPattern", [NSNumber numberWithInteger:self.bGameCurrencyPattern]];
+  }
   [self.unknownFields writeDescriptionTo:output withIndent:indent];
 }
 - (BOOL) isEqual:(id)other {
@@ -31327,6 +31363,10 @@ static GameRoomBaseInfo* defaultGameRoomBaseInfoInstance = nil;
       (!self.hasBPotDrawCredit || self.bPotDrawCredit == otherMessage.bPotDrawCredit) &&
       self.hasBLookCardTurn == otherMessage.hasBLookCardTurn &&
       (!self.hasBLookCardTurn || self.bLookCardTurn == otherMessage.bLookCardTurn) &&
+      self.hasBLeagueCurrencyPattern == otherMessage.hasBLeagueCurrencyPattern &&
+      (!self.hasBLeagueCurrencyPattern || self.bLeagueCurrencyPattern == otherMessage.bLeagueCurrencyPattern) &&
+      self.hasBGameCurrencyPattern == otherMessage.hasBGameCurrencyPattern &&
+      (!self.hasBGameCurrencyPattern || self.bGameCurrencyPattern == otherMessage.bGameCurrencyPattern) &&
       (self.unknownFields == otherMessage.unknownFields || (self.unknownFields != nil && [self.unknownFields isEqual:otherMessage.unknownFields]));
 }
 - (NSUInteger) hash {
@@ -31498,6 +31538,12 @@ static GameRoomBaseInfo* defaultGameRoomBaseInfoInstance = nil;
   }
   if (self.hasBLookCardTurn) {
     hashCode = hashCode * 31 + [[NSNumber numberWithInteger:self.bLookCardTurn] hash];
+  }
+  if (self.hasBLeagueCurrencyPattern) {
+    hashCode = hashCode * 31 + [[NSNumber numberWithInteger:self.bLeagueCurrencyPattern] hash];
+  }
+  if (self.hasBGameCurrencyPattern) {
+    hashCode = hashCode * 31 + [[NSNumber numberWithInteger:self.bGameCurrencyPattern] hash];
   }
   hashCode = hashCode * 31 + [self.unknownFields hash];
   return hashCode;
@@ -31709,6 +31755,12 @@ static GameRoomBaseInfo* defaultGameRoomBaseInfoInstance = nil;
   }
   if (other.hasBLookCardTurn) {
     [self setBLookCardTurn:other.bLookCardTurn];
+  }
+  if (other.hasBLeagueCurrencyPattern) {
+    [self setBLeagueCurrencyPattern:other.bLeagueCurrencyPattern];
+  }
+  if (other.hasBGameCurrencyPattern) {
+    [self setBGameCurrencyPattern:other.bGameCurrencyPattern];
   }
   [self mergeUnknownFields:other.unknownFields];
   return self;
@@ -31973,6 +32025,14 @@ static GameRoomBaseInfo* defaultGameRoomBaseInfoInstance = nil;
       }
       case 448: {
         [self setBLookCardTurn:[input readInt32]];
+        break;
+      }
+      case 456: {
+        [self setBLeagueCurrencyPattern:[input readInt32]];
+        break;
+      }
+      case 464: {
+        [self setBGameCurrencyPattern:[input readInt32]];
         break;
       }
     }
@@ -32886,6 +32946,38 @@ static GameRoomBaseInfo* defaultGameRoomBaseInfoInstance = nil;
 - (GameRoomBaseInfoBuilder*) clearBLookCardTurn {
   result.hasBLookCardTurn = NO;
   result.bLookCardTurn = 0;
+  return self;
+}
+- (BOOL) hasBLeagueCurrencyPattern {
+  return result.hasBLeagueCurrencyPattern;
+}
+- (SInt32) bLeagueCurrencyPattern {
+  return result.bLeagueCurrencyPattern;
+}
+- (GameRoomBaseInfoBuilder*) setBLeagueCurrencyPattern:(SInt32) value {
+  result.hasBLeagueCurrencyPattern = YES;
+  result.bLeagueCurrencyPattern = value;
+  return self;
+}
+- (GameRoomBaseInfoBuilder*) clearBLeagueCurrencyPattern {
+  result.hasBLeagueCurrencyPattern = NO;
+  result.bLeagueCurrencyPattern = 0;
+  return self;
+}
+- (BOOL) hasBGameCurrencyPattern {
+  return result.hasBGameCurrencyPattern;
+}
+- (SInt32) bGameCurrencyPattern {
+  return result.bGameCurrencyPattern;
+}
+- (GameRoomBaseInfoBuilder*) setBGameCurrencyPattern:(SInt32) value {
+  result.hasBGameCurrencyPattern = YES;
+  result.bGameCurrencyPattern = value;
+  return self;
+}
+- (GameRoomBaseInfoBuilder*) clearBGameCurrencyPattern {
+  result.hasBGameCurrencyPattern = NO;
+  result.bGameCurrencyPattern = 0;
   return self;
 }
 @end
