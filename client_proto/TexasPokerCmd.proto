@@ -828,7 +828,7 @@ enum TEXAS_CMD{
     Cmd_SCGetFlopLottoGameInfoLiveRsp = 10422;
     Cmd_SCGetFlopLottoHistoryGamesRsp = 10423;
     Cmd_SCPushFlopLottoHighStakeWinRsp = 10424;                   // 下发高额赢取数据
-    Cmd_SCPushFlopLottoResultInfoRsp = 10425;                     // 下发本轮游戏结果
+    Cmd_SCPushFlopLottoGameStateRsp = 10425;                      // 下发游戏轮转信息
     Cmd_SCPushFlopLottoLiveInfoRsp = 10426;                       // 下注动作下发，适于在桌且开启弹窗时
     Cmd_SCPushFlopLottoLiveInfoLiteRsp = 10427;                   // 精简信息下发，适于在桌且关闭弹窗时
     Cmd_SCHelloFlopLottoRsp = 10428;

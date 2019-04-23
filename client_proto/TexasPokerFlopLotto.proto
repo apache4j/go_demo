@@ -125,6 +125,7 @@ message SCGetFlopLottoGameInfoLiveRsp {
     optional FlopLottoGameInfoLive stFlopLottoGameInfoLive = 1;
     optional FlopLottoRoundHistory stLastFlopLottoRoundHistory = 2; // 上一轮游戏历史
     required ERROR_CODE_TYPE eErrorCodeType = 3;
+    optional int64 LBuyinClubId = 4; // 玩家买入俱乐部
 }
 
 // 拉取历史数据，不分页
@@ -149,15 +150,14 @@ message CSPushFlopLottoHighStakeWinRsp {
     required ERROR_CODE_TYPE eErrorCodeType = 1;
 }
 
-// 下发本轮游戏结果
-message SCPushFlopLottoResultInfo {
+// 下发游戏状态
+message SCPushFlopLottoGameState {
     required int64 lRoomId = 1;
-    required int64 lHandId = 2;
-    required int64 lRoundId = 3;
+    required FlopLottoGameInfo stFlopLottoGameInfo = 2;
     repeated FlopLottoUserResult vFlopLottoUserResults = 4;
 }
 
-message CSPushFlopLottoResultInfoRsp {
+message CSPushFlopLottoGameStateRsp {
     required ERROR_CODE_TYPE eErrorCodeType = 1;
 }
 
@@ -175,7 +175,8 @@ message CSPushFlopLottoLiveInfoRsp {
 message SCPushFlopLottoLiveInfoLite {
     required int64 lRoomId = 1;
     required int32 lJoinedCount = 2; // 参与玩家数
-    required int64 lPot = 3; // 总下注
+    required int64 lCoinBalance = 3; // 游戏币总下注
+    required int64 lCreditBalance = 4; // 联盟币总下注
 }
 
 message CSPushFlopLottoLiteLiveInfoRsp {
@@ -191,4 +192,5 @@ message CSHelloFlopLotto {
 message SCHelloFlopLottoRsp {
     required ERROR_CODE_TYPE eErrorCodeType = 1;
 }
+
 
