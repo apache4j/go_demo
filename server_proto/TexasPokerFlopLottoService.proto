@@ -1,6 +1,5 @@
 // See README.txt for information and build instructions.
 
-import "client_proto/TexasPoker.proto";
 import "client_proto/TexasPokerCommon.proto";
 import "client_proto/TexasPokerFlopLotto.proto";
 
