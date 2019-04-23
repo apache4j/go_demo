@@ -192,12 +192,3 @@ message SCHelloFlopLottoRsp {
     required ERROR_CODE_TYPE eErrorCodeType = 1;
 }
 
-// HelloGame检测
-message CSHelloGame{
-    required int64 lUuid = 1;
-    required int64 lRoomId = 2;
-}
-
-message SCHelloGameRsp{
-    required ERROR_CODE_TYPE eErrorCodeType = 1;
-}
