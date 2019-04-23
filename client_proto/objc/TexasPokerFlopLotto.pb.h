@@ -23,14 +23,14 @@
 @class CSGetFlopLottoHistoryGamesBuilder;
 @class CSHelloFlopLotto;
 @class CSHelloFlopLottoBuilder;
+@class CSPushFlopLottoGameStateRsp;
+@class CSPushFlopLottoGameStateRspBuilder;
 @class CSPushFlopLottoHighStakeWinRsp;
 @class CSPushFlopLottoHighStakeWinRspBuilder;
 @class CSPushFlopLottoLiteLiveInfoRsp;
 @class CSPushFlopLottoLiteLiveInfoRspBuilder;
 @class CSPushFlopLottoLiveInfoRsp;
 @class CSPushFlopLottoLiveInfoRspBuilder;
-@class CSPushFlopLottoResultInfoRsp;
-@class CSPushFlopLottoResultInfoRspBuilder;
 @class ClubBaseInfo;
 @class ClubBaseInfoBuilder;
 @class ClubMessagePushInfo;
@@ -115,14 +115,14 @@
 @class SCGetFlopLottoHistoryGamesRspBuilder;
 @class SCHelloFlopLottoRsp;
 @class SCHelloFlopLottoRspBuilder;
+@class SCPushFlopLottoGameState;
+@class SCPushFlopLottoGameStateBuilder;
 @class SCPushFlopLottoHighStakeWin;
 @class SCPushFlopLottoHighStakeWinBuilder;
 @class SCPushFlopLottoLiveInfo;
 @class SCPushFlopLottoLiveInfoBuilder;
 @class SCPushFlopLottoLiveInfoLite;
 @class SCPushFlopLottoLiveInfoLiteBuilder;
-@class SCPushFlopLottoResultInfo;
-@class SCPushFlopLottoResultInfoBuilder;
 @class SharePokerHistoryInfo;
 @class SharePokerHistoryInfoBuilder;
 @class ShowPlayer;
@@ -1026,9 +1026,11 @@ BOOL FLOP_LOTTO_BET_CURRENCYIsValidValue(FLOP_LOTTO_BET_CURRENCY value);
 
 @interface SCGetFlopLottoGameInfoLiveRsp : PBGeneratedMessage {
 @private
+  BOOL hasLbuyinClubId_:1;
   BOOL hasStFlopLottoGameInfoLive_:1;
   BOOL hasStLastFlopLottoRoundHistory_:1;
   BOOL hasEErrorCodeType_:1;
+  SInt64 lbuyinClubId;
   FlopLottoGameInfoLive* stFlopLottoGameInfoLive;
   FlopLottoRoundHistory* stLastFlopLottoRoundHistory;
   ERROR_CODE_TYPE eErrorCodeType;
@@ -1036,9 +1038,11 @@ BOOL FLOP_LOTTO_BET_CURRENCYIsValidValue(FLOP_LOTTO_BET_CURRENCY value);
 - (BOOL) hasStFlopLottoGameInfoLive;
 - (BOOL) hasStLastFlopLottoRoundHistory;
 - (BOOL) hasEErrorCodeType;
+- (BOOL) hasLbuyinClubId;
 @property (readonly, strong) FlopLottoGameInfoLive* stFlopLottoGameInfoLive;
 @property (readonly, strong) FlopLottoRoundHistory* stLastFlopLottoRoundHistory;
 @property (readonly) ERROR_CODE_TYPE eErrorCodeType;
+@property (readonly) SInt64 lbuyinClubId;
 
 + (SCGetFlopLottoGameInfoLiveRsp*) defaultInstance;
 - (SCGetFlopLottoGameInfoLiveRsp*) defaultInstance;
@@ -1093,6 +1097,11 @@ BOOL FLOP_LOTTO_BET_CURRENCYIsValidValue(FLOP_LOTTO_BET_CURRENCY value);
 - (ERROR_CODE_TYPE) eErrorCodeType;
 - (SCGetFlopLottoGameInfoLiveRspBuilder*) setEErrorCodeType:(ERROR_CODE_TYPE) value;
 - (SCGetFlopLottoGameInfoLiveRspBuilder*) clearEErrorCodeType;
+
+- (BOOL) hasLbuyinClubId;
+- (SInt64) lbuyinClubId;
+- (SCGetFlopLottoGameInfoLiveRspBuilder*) setLbuyinClubId:(SInt64) value;
+- (SCGetFlopLottoGameInfoLiveRspBuilder*) clearLbuyinClubId;
 @end
 
 @interface CSGetFlopLottoHistoryGames : PBGeneratedMessage {
@@ -1328,83 +1337,76 @@ BOOL FLOP_LOTTO_BET_CURRENCYIsValidValue(FLOP_LOTTO_BET_CURRENCY value);
 - (CSPushFlopLottoHighStakeWinRspBuilder*) clearEErrorCodeType;
 @end
 
-@interface SCPushFlopLottoResultInfo : PBGeneratedMessage {
+@interface SCPushFlopLottoGameState : PBGeneratedMessage {
 @private
   BOOL hasLRoomId_:1;
-  BOOL hasLHandId_:1;
-  BOOL hasLRoundId_:1;
+  BOOL hasStFlopLottoGameInfo_:1;
   SInt64 lRoomId;
-  SInt64 lHandId;
-  SInt64 lRoundId;
+  FlopLottoGameInfo* stFlopLottoGameInfo;
   NSMutableArray * vFlopLottoUserResultsArray;
 }
 - (BOOL) hasLRoomId;
-- (BOOL) hasLHandId;
-- (BOOL) hasLRoundId;
+- (BOOL) hasStFlopLottoGameInfo;
 @property (readonly) SInt64 lRoomId;
-@property (readonly) SInt64 lHandId;
-@property (readonly) SInt64 lRoundId;
+@property (readonly, strong) FlopLottoGameInfo* stFlopLottoGameInfo;
 @property (readonly, strong) NSArray * vFlopLottoUserResults;
 - (FlopLottoUserResult*)vFlopLottoUserResultsAtIndex:(NSUInteger)index;
 
-+ (SCPushFlopLottoResultInfo*) defaultInstance;
-- (SCPushFlopLottoResultInfo*) defaultInstance;
++ (SCPushFlopLottoGameState*) defaultInstance;
+- (SCPushFlopLottoGameState*) defaultInstance;
 
 - (BOOL) isInitialized;
 - (void) writeToCodedOutputStream:(PBCodedOutputStream*) output;
-- (SCPushFlopLottoResultInfoBuilder*) builder;
-+ (SCPushFlopLottoResultInfoBuilder*) builder;
-+ (SCPushFlopLottoResultInfoBuilder*) builderWithPrototype:(SCPushFlopLottoResultInfo*) prototype;
-- (SCPushFlopLottoResultInfoBuilder*) toBuilder;
+- (SCPushFlopLottoGameStateBuilder*) builder;
++ (SCPushFlopLottoGameStateBuilder*) builder;
++ (SCPushFlopLottoGameStateBuilder*) builderWithPrototype:(SCPushFlopLottoGameState*) prototype;
+- (SCPushFlopLottoGameStateBuilder*) toBuilder;
 
-+ (SCPushFlopLottoResultInfo*) parseFromData:(NSData*) data;
-+ (SCPushFlopLottoResultInfo*) parseFromData:(NSData*) data extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
-+ (SCPushFlopLottoResultInfo*) parseFromInputStream:(NSInputStream*) input;
-+ (SCPushFlopLottoResultInfo*) parseFromInputStream:(NSInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
-+ (SCPushFlopLottoResultInfo*) parseFromCodedInputStream:(PBCodedInputStream*) input;
-+ (SCPushFlopLottoResultInfo*) parseFromCodedInputStream:(PBCodedInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
++ (SCPushFlopLottoGameState*) parseFromData:(NSData*) data;
++ (SCPushFlopLottoGameState*) parseFromData:(NSData*) data extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
++ (SCPushFlopLottoGameState*) parseFromInputStream:(NSInputStream*) input;
++ (SCPushFlopLottoGameState*) parseFromInputStream:(NSInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
++ (SCPushFlopLottoGameState*) parseFromCodedInputStream:(PBCodedInputStream*) input;
++ (SCPushFlopLottoGameState*) parseFromCodedInputStream:(PBCodedInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
 @end
 
-@interface SCPushFlopLottoResultInfoBuilder : PBGeneratedMessageBuilder {
+@interface SCPushFlopLottoGameStateBuilder : PBGeneratedMessageBuilder {
 @private
-  SCPushFlopLottoResultInfo* result;
+  SCPushFlopLottoGameState* result;
 }
 
-- (SCPushFlopLottoResultInfo*) defaultInstance;
+- (SCPushFlopLottoGameState*) defaultInstance;
 
-- (SCPushFlopLottoResultInfoBuilder*) clear;
-- (SCPushFlopLottoResultInfoBuilder*) clone;
+- (SCPushFlopLottoGameStateBuilder*) clear;
+- (SCPushFlopLottoGameStateBuilder*) clone;
 
-- (SCPushFlopLottoResultInfo*) build;
-- (SCPushFlopLottoResultInfo*) buildPartial;
+- (SCPushFlopLottoGameState*) build;
+- (SCPushFlopLottoGameState*) buildPartial;
 
-- (SCPushFlopLottoResultInfoBuilder*) mergeFrom:(SCPushFlopLottoResultInfo*) other;
-- (SCPushFlopLottoResultInfoBuilder*) mergeFromCodedInputStream:(PBCodedInputStream*) input;
-- (SCPushFlopLottoResultInfoBuilder*) mergeFromCodedInputStream:(PBCodedInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
+- (SCPushFlopLottoGameStateBuilder*) mergeFrom:(SCPushFlopLottoGameState*) other;
+- (SCPushFlopLottoGameStateBuilder*) mergeFromCodedInputStream:(PBCodedInputStream*) input;
+- (SCPushFlopLottoGameStateBuilder*) mergeFromCodedInputStream:(PBCodedInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
 
 - (BOOL) hasLRoomId;
 - (SInt64) lRoomId;
-- (SCPushFlopLottoResultInfoBuilder*) setLRoomId:(SInt64) value;
-- (SCPushFlopLottoResultInfoBuilder*) clearLRoomId;
+- (SCPushFlopLottoGameStateBuilder*) setLRoomId:(SInt64) value;
+- (SCPushFlopLottoGameStateBuilder*) clearLRoomId;
 
-- (BOOL) hasLHandId;
-- (SInt64) lHandId;
-- (SCPushFlopLottoResultInfoBuilder*) setLHandId:(SInt64) value;
-- (SCPushFlopLottoResultInfoBuilder*) clearLHandId;
-
-- (BOOL) hasLRoundId;
-- (SInt64) lRoundId;
-- (SCPushFlopLottoResultInfoBuilder*) setLRoundId:(SInt64) value;
-- (SCPushFlopLottoResultInfoBuilder*) clearLRoundId;
+- (BOOL) hasStFlopLottoGameInfo;
+- (FlopLottoGameInfo*) stFlopLottoGameInfo;
+- (SCPushFlopLottoGameStateBuilder*) setStFlopLottoGameInfo:(FlopLottoGameInfo*) value;
+- (SCPushFlopLottoGameStateBuilder*) setStFlopLottoGameInfoBuilder:(FlopLottoGameInfoBuilder*) builderForValue;
+- (SCPushFlopLottoGameStateBuilder*) mergeStFlopLottoGameInfo:(FlopLottoGameInfo*) value;
+- (SCPushFlopLottoGameStateBuilder*) clearStFlopLottoGameInfo;
 
 - (NSMutableArray *)vFlopLottoUserResults;
 - (FlopLottoUserResult*)vFlopLottoUserResultsAtIndex:(NSUInteger)index;
-- (SCPushFlopLottoResultInfoBuilder *)addVFlopLottoUserResults:(FlopLottoUserResult*)value;
-- (SCPushFlopLottoResultInfoBuilder *)setVFlopLottoUserResultsArray:(NSArray *)array;
-- (SCPushFlopLottoResultInfoBuilder *)clearVFlopLottoUserResults;
+- (SCPushFlopLottoGameStateBuilder *)addVFlopLottoUserResults:(FlopLottoUserResult*)value;
+- (SCPushFlopLottoGameStateBuilder *)setVFlopLottoUserResultsArray:(NSArray *)array;
+- (SCPushFlopLottoGameStateBuilder *)clearVFlopLottoUserResults;
 @end
 
-@interface CSPushFlopLottoResultInfoRsp : PBGeneratedMessage {
+@interface CSPushFlopLottoGameStateRsp : PBGeneratedMessage {
 @private
   BOOL hasEErrorCodeType_:1;
   ERROR_CODE_TYPE eErrorCodeType;
@@ -1412,45 +1414,45 @@ BOOL FLOP_LOTTO_BET_CURRENCYIsValidValue(FLOP_LOTTO_BET_CURRENCY value);
 - (BOOL) hasEErrorCodeType;
 @property (readonly) ERROR_CODE_TYPE eErrorCodeType;
 
-+ (CSPushFlopLottoResultInfoRsp*) defaultInstance;
-- (CSPushFlopLottoResultInfoRsp*) defaultInstance;
++ (CSPushFlopLottoGameStateRsp*) defaultInstance;
+- (CSPushFlopLottoGameStateRsp*) defaultInstance;
 
 - (BOOL) isInitialized;
 - (void) writeToCodedOutputStream:(PBCodedOutputStream*) output;
-- (CSPushFlopLottoResultInfoRspBuilder*) builder;
-+ (CSPushFlopLottoResultInfoRspBuilder*) builder;
-+ (CSPushFlopLottoResultInfoRspBuilder*) builderWithPrototype:(CSPushFlopLottoResultInfoRsp*) prototype;
-- (CSPushFlopLottoResultInfoRspBuilder*) toBuilder;
+- (CSPushFlopLottoGameStateRspBuilder*) builder;
++ (CSPushFlopLottoGameStateRspBuilder*) builder;
++ (CSPushFlopLottoGameStateRspBuilder*) builderWithPrototype:(CSPushFlopLottoGameStateRsp*) prototype;
+- (CSPushFlopLottoGameStateRspBuilder*) toBuilder;
 
-+ (CSPushFlopLottoResultInfoRsp*) parseFromData:(NSData*) data;
-+ (CSPushFlopLottoResultInfoRsp*) parseFromData:(NSData*) data extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
-+ (CSPushFlopLottoResultInfoRsp*) parseFromInputStream:(NSInputStream*) input;
-+ (CSPushFlopLottoResultInfoRsp*) parseFromInputStream:(NSInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
-+ (CSPushFlopLottoResultInfoRsp*) parseFromCodedInputStream:(PBCodedInputStream*) input;
-+ (CSPushFlopLottoResultInfoRsp*) parseFromCodedInputStream:(PBCodedInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
++ (CSPushFlopLottoGameStateRsp*) parseFromData:(NSData*) data;
++ (CSPushFlopLottoGameStateRsp*) parseFromData:(NSData*) data extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
++ (CSPushFlopLottoGameStateRsp*) parseFromInputStream:(NSInputStream*) input;
++ (CSPushFlopLottoGameStateRsp*) parseFromInputStream:(NSInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
++ (CSPushFlopLottoGameStateRsp*) parseFromCodedInputStream:(PBCodedInputStream*) input;
++ (CSPushFlopLottoGameStateRsp*) parseFromCodedInputStream:(PBCodedInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
 @end
 
-@interface CSPushFlopLottoResultInfoRspBuilder : PBGeneratedMessageBuilder {
+@interface CSPushFlopLottoGameStateRspBuilder : PBGeneratedMessageBuilder {
 @private
-  CSPushFlopLottoResultInfoRsp* result;
+  CSPushFlopLottoGameStateRsp* result;
 }
 
-- (CSPushFlopLottoResultInfoRsp*) defaultInstance;
+- (CSPushFlopLottoGameStateRsp*) defaultInstance;
 
-- (CSPushFlopLottoResultInfoRspBuilder*) clear;
-- (CSPushFlopLottoResultInfoRspBuilder*) clone;
+- (CSPushFlopLottoGameStateRspBuilder*) clear;
+- (CSPushFlopLottoGameStateRspBuilder*) clone;
 
-- (CSPushFlopLottoResultInfoRsp*) build;
-- (CSPushFlopLottoResultInfoRsp*) buildPartial;
+- (CSPushFlopLottoGameStateRsp*) build;
+- (CSPushFlopLottoGameStateRsp*) buildPartial;
 
-- (CSPushFlopLottoResultInfoRspBuilder*) mergeFrom:(CSPushFlopLottoResultInfoRsp*) other;
-- (CSPushFlopLottoResultInfoRspBuilder*) mergeFromCodedInputStream:(PBCodedInputStream*) input;
-- (CSPushFlopLottoResultInfoRspBuilder*) mergeFromCodedInputStream:(PBCodedInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
+- (CSPushFlopLottoGameStateRspBuilder*) mergeFrom:(CSPushFlopLottoGameStateRsp*) other;
+- (CSPushFlopLottoGameStateRspBuilder*) mergeFromCodedInputStream:(PBCodedInputStream*) input;
+- (CSPushFlopLottoGameStateRspBuilder*) mergeFromCodedInputStream:(PBCodedInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
 
 - (BOOL) hasEErrorCodeType;
 - (ERROR_CODE_TYPE) eErrorCodeType;
-- (CSPushFlopLottoResultInfoRspBuilder*) setEErrorCodeType:(ERROR_CODE_TYPE) value;
-- (CSPushFlopLottoResultInfoRspBuilder*) clearEErrorCodeType;
+- (CSPushFlopLottoGameStateRspBuilder*) setEErrorCodeType:(ERROR_CODE_TYPE) value;
+- (CSPushFlopLottoGameStateRspBuilder*) clearEErrorCodeType;
 @end
 
 @interface SCPushFlopLottoLiveInfo : PBGeneratedMessage {
@@ -1563,18 +1565,22 @@ BOOL FLOP_LOTTO_BET_CURRENCYIsValidValue(FLOP_LOTTO_BET_CURRENCY value);
 @interface SCPushFlopLottoLiveInfoLite : PBGeneratedMessage {
 @private
   BOOL hasLRoomId_:1;
-  BOOL hasLPot_:1;
+  BOOL hasLCoinBalance_:1;
+  BOOL hasLCreditBalance_:1;
   BOOL hasLJoinedCount_:1;
   SInt64 lRoomId;
-  SInt64 lPot;
+  SInt64 lCoinBalance;
+  SInt64 lCreditBalance;
   SInt32 lJoinedCount;
 }
 - (BOOL) hasLRoomId;
 - (BOOL) hasLJoinedCount;
-- (BOOL) hasLPot;
+- (BOOL) hasLCoinBalance;
+- (BOOL) hasLCreditBalance;
 @property (readonly) SInt64 lRoomId;
 @property (readonly) SInt32 lJoinedCount;
-@property (readonly) SInt64 lPot;
+@property (readonly) SInt64 lCoinBalance;
+@property (readonly) SInt64 lCreditBalance;
 
 + (SCPushFlopLottoLiveInfoLite*) defaultInstance;
 - (SCPushFlopLottoLiveInfoLite*) defaultInstance;
@@ -1621,10 +1627,15 @@ BOOL FLOP_LOTTO_BET_CURRENCYIsValidValue(FLOP_LOTTO_BET_CURRENCY value);
 - (SCPushFlopLottoLiveInfoLiteBuilder*) setLJoinedCount:(SInt32) value;
 - (SCPushFlopLottoLiveInfoLiteBuilder*) clearLJoinedCount;
 
-- (BOOL) hasLPot;
-- (SInt64) lPot;
-- (SCPushFlopLottoLiveInfoLiteBuilder*) setLPot:(SInt64) value;
-- (SCPushFlopLottoLiveInfoLiteBuilder*) clearLPot;
+- (BOOL) hasLCoinBalance;
+- (SInt64) lCoinBalance;
+- (SCPushFlopLottoLiveInfoLiteBuilder*) setLCoinBalance:(SInt64) value;
+- (SCPushFlopLottoLiveInfoLiteBuilder*) clearLCoinBalance;
+
+- (BOOL) hasLCreditBalance;
+- (SInt64) lCreditBalance;
+- (SCPushFlopLottoLiveInfoLiteBuilder*) setLCreditBalance:(SInt64) value;
+- (SCPushFlopLottoLiveInfoLiteBuilder*) clearLCreditBalance;
 @end
 
 @interface CSPushFlopLottoLiteLiveInfoRsp : PBGeneratedMessage {

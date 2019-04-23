@@ -831,7 +831,7 @@ BOOL TEXAS_CMDIsValidValue(TEXAS_CMD value) {
     case TEXAS_CMDCmdScgetFlopLottoGameInfoLiveRsp:
     case TEXAS_CMDCmdScgetFlopLottoHistoryGamesRsp:
     case TEXAS_CMDCmdScpushFlopLottoHighStakeWinRsp:
-    case TEXAS_CMDCmdScpushFlopLottoResultInfoRsp:
+    case TEXAS_CMDCmdScpushFlopLottoGameStateRsp:
     case TEXAS_CMDCmdScpushFlopLottoLiveInfoRsp:
     case TEXAS_CMDCmdScpushFlopLottoLiveInfoLiteRsp:
     case TEXAS_CMDCmdSchelloFlopLottoRsp:

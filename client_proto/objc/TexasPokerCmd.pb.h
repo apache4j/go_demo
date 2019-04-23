@@ -826,7 +826,7 @@ typedef enum {
   TEXAS_CMDCmdScgetFlopLottoGameInfoLiveRsp = 10422,
   TEXAS_CMDCmdScgetFlopLottoHistoryGamesRsp = 10423,
   TEXAS_CMDCmdScpushFlopLottoHighStakeWinRsp = 10424,
-  TEXAS_CMDCmdScpushFlopLottoResultInfoRsp = 10425,
+  TEXAS_CMDCmdScpushFlopLottoGameStateRsp = 10425,
   TEXAS_CMDCmdScpushFlopLottoLiveInfoRsp = 10426,
   TEXAS_CMDCmdScpushFlopLottoLiveInfoLiteRsp = 10427,
   TEXAS_CMDCmdSchelloFlopLottoRsp = 10428,
