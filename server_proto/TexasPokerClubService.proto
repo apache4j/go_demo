@@ -1210,6 +1210,17 @@ message GetCreditLeagueChargeResponse{
      repeated CreditLeagueChargeDetail vDetail=3;         
 }
 
+message RemoveCreditLeagueChargeRequest{
+     required int64 lLeagueID= 1;
+     optional int32 iType = 2;                                      //0战绩抽水  1 底池抽水 
+}
+
+message RemoveCreditLeagueChargeResponse{
+     required int32 iErrorCode = 1;                                 //错误码  
+     optional int64 lLeagueID = 2;
+}
+
+
 //拉取代理信息
 message GetClubAgentInfoRequest{
     required int64 lAgentId= 1;
@@ -1514,6 +1525,9 @@ service ClubService {
     rpc setAgentRatio(SetAgentRatioRequest) returns(SetAgentRatioResponse);
     rpc setCreditLeagueCharge(SetCreditLeagueChargeRequest) returns(SetCreditLeagueChargeResponse);
     rpc getCreditLeagueCharge(GetCreditLeagueChargeRequest) returns(GetCreditLeagueChargeResponse);
+    rpc removeCreditLeagueCharge(RemoveCreditLeagueChargeRequest) returns(RemoveCreditLeagueChargeResponse);
+
+
     rpc getClubAgentInfoRequest(GetClubAgentInfoRequest) returns(GetClubAgentInfoResponse);
     rpc systemInsuranceCharge(SystemInsuranceChargeRequest) returns(SystemInsuranceChargeResponse);
 

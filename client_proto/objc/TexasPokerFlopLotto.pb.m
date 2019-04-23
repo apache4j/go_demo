@@ -2462,6 +2462,7 @@ static FlopLottoPatternWin* defaultFlopLottoPatternWinInstance = nil;
 @property SInt64 lRoomId;
 @property SInt64 lRoundId;
 @property (strong) FlopLottoBetAction* stFlopLottoBetAction;
+@property SInt64 lBuyinClubId;
 @end
 
 @implementation CSBetFlopLotto
@@ -2494,12 +2495,20 @@ static FlopLottoPatternWin* defaultFlopLottoPatternWinInstance = nil;
   hasStFlopLottoBetAction_ = !!value_;
 }
 @synthesize stFlopLottoBetAction;
+- (BOOL) hasLBuyinClubId {
+  return !!hasLBuyinClubId_;
+}
+- (void) setHasLBuyinClubId:(BOOL) value_ {
+  hasLBuyinClubId_ = !!value_;
+}
+@synthesize lBuyinClubId;
 - (id) init {
   if ((self = [super init])) {
     self.lUuid = 0L;
     self.lRoomId = 0L;
     self.lRoundId = 0L;
     self.stFlopLottoBetAction = [FlopLottoBetAction defaultInstance];
+    self.lBuyinClubId = 0L;
   }
   return self;
 }
@@ -2546,6 +2555,9 @@ static CSBetFlopLotto* defaultCSBetFlopLottoInstance = nil;
   if (self.hasStFlopLottoBetAction) {
     [output writeMessage:4 value:self.stFlopLottoBetAction];
   }
+  if (self.hasLBuyinClubId) {
+    [output writeInt64:5 value:self.lBuyinClubId];
+  }
   [self.unknownFields writeToCodedOutputStream:output];
 }
 - (SInt32) serializedSize {
@@ -2566,6 +2578,9 @@ static CSBetFlopLotto* defaultCSBetFlopLottoInstance = nil;
   }
   if (self.hasStFlopLottoBetAction) {
     size_ += computeMessageSize(4, self.stFlopLottoBetAction);
+  }
+  if (self.hasLBuyinClubId) {
+    size_ += computeInt64Size(5, self.lBuyinClubId);
   }
   size_ += self.unknownFields.serializedSize;
   memoizedSerializedSize = size_;
@@ -2617,6 +2632,9 @@ static CSBetFlopLotto* defaultCSBetFlopLottoInstance = nil;
                          withIndent:[NSString stringWithFormat:@"%@  ", indent]];
     [output appendFormat:@"%@}\n", indent];
   }
+  if (self.hasLBuyinClubId) {
+    [output appendFormat:@"%@%@: %@\n", indent, @"lBuyinClubId", [NSNumber numberWithLongLong:self.lBuyinClubId]];
+  }
   [self.unknownFields writeDescriptionTo:output withIndent:indent];
 }
 - (BOOL) isEqual:(id)other {
@@ -2636,6 +2654,8 @@ static CSBetFlopLotto* defaultCSBetFlopLottoInstance = nil;
       (!self.hasLRoundId || self.lRoundId == otherMessage.lRoundId) &&
       self.hasStFlopLottoBetAction == otherMessage.hasStFlopLottoBetAction &&
       (!self.hasStFlopLottoBetAction || [self.stFlopLottoBetAction isEqual:otherMessage.stFlopLottoBetAction]) &&
+      self.hasLBuyinClubId == otherMessage.hasLBuyinClubId &&
+      (!self.hasLBuyinClubId || self.lBuyinClubId == otherMessage.lBuyinClubId) &&
       (self.unknownFields == otherMessage.unknownFields || (self.unknownFields != nil && [self.unknownFields isEqual:otherMessage.unknownFields]));
 }
 - (NSUInteger) hash {
@@ -2651,6 +2671,9 @@ static CSBetFlopLotto* defaultCSBetFlopLottoInstance = nil;
   }
   if (self.hasStFlopLottoBetAction) {
     hashCode = hashCode * 31 + [self.stFlopLottoBetAction hash];
+  }
+  if (self.hasLBuyinClubId) {
+    hashCode = hashCode * 31 + [[NSNumber numberWithLongLong:self.lBuyinClubId] hash];
   }
   hashCode = hashCode * 31 + [self.unknownFields hash];
   return hashCode;
@@ -2707,6 +2730,9 @@ static CSBetFlopLotto* defaultCSBetFlopLottoInstance = nil;
   if (other.hasStFlopLottoBetAction) {
     [self mergeStFlopLottoBetAction:other.stFlopLottoBetAction];
   }
+  if (other.hasLBuyinClubId) {
+    [self setLBuyinClubId:other.lBuyinClubId];
+  }
   [self mergeUnknownFields:other.unknownFields];
   return self;
 }
@@ -2747,6 +2773,10 @@ static CSBetFlopLotto* defaultCSBetFlopLottoInstance = nil;
         }
         [input readMessage:subBuilder extensionRegistry:extensionRegistry];
         [self setStFlopLottoBetAction:[subBuilder buildPartial]];
+        break;
+      }
+      case 40: {
+        [self setLBuyinClubId:[input readInt64]];
         break;
       }
     }
@@ -2830,12 +2860,29 @@ static CSBetFlopLotto* defaultCSBetFlopLottoInstance = nil;
   result.stFlopLottoBetAction = [FlopLottoBetAction defaultInstance];
   return self;
 }
+- (BOOL) hasLBuyinClubId {
+  return result.hasLBuyinClubId;
+}
+- (SInt64) lBuyinClubId {
+  return result.lBuyinClubId;
+}
+- (CSBetFlopLottoBuilder*) setLBuyinClubId:(SInt64) value {
+  result.hasLBuyinClubId = YES;
+  result.lBuyinClubId = value;
+  return self;
+}
+- (CSBetFlopLottoBuilder*) clearLBuyinClubId {
+  result.hasLBuyinClubId = NO;
+  result.lBuyinClubId = 0L;
+  return self;
+}
 @end
 
 @interface SCBetFlopLottoRsp ()
 @property SInt64 lCoinBalance;
 @property SInt64 lCreditBalance;
 @property ERROR_CODE_TYPE eErrorCodeType;
+@property SInt64 lBuyinClubId;
 @end
 
 @implementation SCBetFlopLottoRsp
@@ -2861,11 +2908,19 @@ static CSBetFlopLotto* defaultCSBetFlopLottoInstance = nil;
   hasEErrorCodeType_ = !!value_;
 }
 @synthesize eErrorCodeType;
+- (BOOL) hasLBuyinClubId {
+  return !!hasLBuyinClubId_;
+}
+- (void) setHasLBuyinClubId:(BOOL) value_ {
+  hasLBuyinClubId_ = !!value_;
+}
+@synthesize lBuyinClubId;
 - (id) init {
   if ((self = [super init])) {
     self.lCoinBalance = 0L;
     self.lCreditBalance = 0L;
     self.eErrorCodeType = ERROR_CODE_TYPEErrorCodeTypeSuccess;
+    self.lBuyinClubId = 0L;
   }
   return self;
 }
@@ -2903,6 +2958,9 @@ static SCBetFlopLottoRsp* defaultSCBetFlopLottoRspInstance = nil;
   if (self.hasEErrorCodeType) {
     [output writeEnum:3 value:self.eErrorCodeType];
   }
+  if (self.hasLBuyinClubId) {
+    [output writeInt64:4 value:self.lBuyinClubId];
+  }
   [self.unknownFields writeToCodedOutputStream:output];
 }
 - (SInt32) serializedSize {
@@ -2920,6 +2978,9 @@ static SCBetFlopLottoRsp* defaultSCBetFlopLottoRspInstance = nil;
   }
   if (self.hasEErrorCodeType) {
     size_ += computeEnumSize(3, self.eErrorCodeType);
+  }
+  if (self.hasLBuyinClubId) {
+    size_ += computeInt64Size(4, self.lBuyinClubId);
   }
   size_ += self.unknownFields.serializedSize;
   memoizedSerializedSize = size_;
@@ -2965,6 +3026,9 @@ static SCBetFlopLottoRsp* defaultSCBetFlopLottoRspInstance = nil;
   if (self.hasEErrorCodeType) {
     [output appendFormat:@"%@%@: %d\n", indent, @"eErrorCodeType", self.eErrorCodeType];
   }
+  if (self.hasLBuyinClubId) {
+    [output appendFormat:@"%@%@: %@\n", indent, @"lBuyinClubId", [NSNumber numberWithLongLong:self.lBuyinClubId]];
+  }
   [self.unknownFields writeDescriptionTo:output withIndent:indent];
 }
 - (BOOL) isEqual:(id)other {
@@ -2982,6 +3046,8 @@ static SCBetFlopLottoRsp* defaultSCBetFlopLottoRspInstance = nil;
       (!self.hasLCreditBalance || self.lCreditBalance == otherMessage.lCreditBalance) &&
       self.hasEErrorCodeType == otherMessage.hasEErrorCodeType &&
       (!self.hasEErrorCodeType || self.eErrorCodeType == otherMessage.eErrorCodeType) &&
+      self.hasLBuyinClubId == otherMessage.hasLBuyinClubId &&
+      (!self.hasLBuyinClubId || self.lBuyinClubId == otherMessage.lBuyinClubId) &&
       (self.unknownFields == otherMessage.unknownFields || (self.unknownFields != nil && [self.unknownFields isEqual:otherMessage.unknownFields]));
 }
 - (NSUInteger) hash {
@@ -2994,6 +3060,9 @@ static SCBetFlopLottoRsp* defaultSCBetFlopLottoRspInstance = nil;
   }
   if (self.hasEErrorCodeType) {
     hashCode = hashCode * 31 + self.eErrorCodeType;
+  }
+  if (self.hasLBuyinClubId) {
+    hashCode = hashCode * 31 + [[NSNumber numberWithLongLong:self.lBuyinClubId] hash];
   }
   hashCode = hashCode * 31 + [self.unknownFields hash];
   return hashCode;
@@ -3047,6 +3116,9 @@ static SCBetFlopLottoRsp* defaultSCBetFlopLottoRspInstance = nil;
   if (other.hasEErrorCodeType) {
     [self setEErrorCodeType:other.eErrorCodeType];
   }
+  if (other.hasLBuyinClubId) {
+    [self setLBuyinClubId:other.lBuyinClubId];
+  }
   [self mergeUnknownFields:other.unknownFields];
   return self;
 }
@@ -3083,6 +3155,10 @@ static SCBetFlopLottoRsp* defaultSCBetFlopLottoRspInstance = nil;
         } else {
           [unknownFields mergeVarintField:3 value:value];
         }
+        break;
+      }
+      case 32: {
+        [self setLBuyinClubId:[input readInt64]];
         break;
       }
     }
@@ -3134,6 +3210,22 @@ static SCBetFlopLottoRsp* defaultSCBetFlopLottoRspInstance = nil;
 - (SCBetFlopLottoRspBuilder*) clearEErrorCodeType {
   result.hasEErrorCodeType = NO;
   result.eErrorCodeType = ERROR_CODE_TYPEErrorCodeTypeSuccess;
+  return self;
+}
+- (BOOL) hasLBuyinClubId {
+  return result.hasLBuyinClubId;
+}
+- (SInt64) lBuyinClubId {
+  return result.lBuyinClubId;
+}
+- (SCBetFlopLottoRspBuilder*) setLBuyinClubId:(SInt64) value {
+  result.hasLBuyinClubId = YES;
+  result.lBuyinClubId = value;
+  return self;
+}
+- (SCBetFlopLottoRspBuilder*) clearLBuyinClubId {
+  result.hasLBuyinClubId = NO;
+  result.lBuyinClubId = 0L;
   return self;
 }
 @end
