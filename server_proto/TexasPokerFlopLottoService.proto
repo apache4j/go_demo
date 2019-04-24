@@ -14,7 +14,7 @@ message CreateFlopLottoRequest{
     optional int64 lLeagueID = 2; //所属联盟ID
     optional int32 bCredit=3; //默认为0,非授信牌局 1授信牌局
     optional int32 bLeagueCurrencyPattern=4; //是否开启野保险联盟币模式 0不开启 1开启
-    optional int32 bGameCurrencyPattern=5; //是否开启野保险游戏币模式 0不开启 1开启 默认开启
+    optional int64 lBlinds = 5; //盲注
 };
 
 message CreateFlopLottoResponse{

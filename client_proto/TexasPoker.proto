@@ -934,7 +934,6 @@ message GameRoomBaseInfo{
     optional int32 bPotDrawCredit=55;                               //默认为0战绩抽水 1底池抽水
     optional int32 bLookCardTurn=56;                                //依次看牌开关 0不开启 1开启
     optional int32 bLeagueCurrencyPattern=57;                       //是否开启野保险联盟币模式 0不开启 1开启
-    optional int32 bGameCurrencyPattern=58;                         //是否开启野保险游戏币模式 0不开启 1开启 默认开启
 };
 
 
