@@ -1,6 +1,6 @@
 import "client_proto/TexasPokerCommon.proto";
 import "client_proto/TexasPokerHttpUser.proto";
-import "client_proto/texasPokerBull.proto";
+import "client_proto/TexasPokerBull.proto";
 
 package texaspoker;
 
