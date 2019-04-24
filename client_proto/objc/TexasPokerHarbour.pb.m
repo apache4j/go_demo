@@ -32,25 +32,25 @@ static PBExtensionRegistry* extensionRegistry = nil;
 - (BOOL) hasUuid {
   return !!hasUuid_;
 }
-- (void) setHasUuid:(BOOL) value_ {
-  hasUuid_ = !!value_;
+- (void) setHasUuid:(BOOL) _value_ {
+  hasUuid_ = !!_value_;
 }
 @synthesize uuid;
 - (BOOL) hasLLat {
   return !!hasLLat_;
 }
-- (void) setHasLLat:(BOOL) value_ {
-  hasLLat_ = !!value_;
+- (void) setHasLLat:(BOOL) _value_ {
+  hasLLat_ = !!_value_;
 }
 @synthesize lLat;
 - (BOOL) hasLLon {
   return !!hasLLon_;
 }
-- (void) setHasLLon:(BOOL) value_ {
-  hasLLon_ = !!value_;
+- (void) setHasLLon:(BOOL) _value_ {
+  hasLLon_ = !!_value_;
 }
 @synthesize lLon;
-- (id) init {
+- (instancetype) init {
   if ((self = [super init])) {
     self.uuid = 0L;
     self.lLat = 0L;
@@ -64,10 +64,10 @@ static CSReportLocationInfo* defaultCSReportLocationInfoInstance = nil;
     defaultCSReportLocationInfoInstance = [[CSReportLocationInfo alloc] init];
   }
 }
-+ (CSReportLocationInfo*) defaultInstance {
++ (instancetype) defaultInstance {
   return defaultCSReportLocationInfoInstance;
 }
-- (CSReportLocationInfo*) defaultInstance {
+- (instancetype) defaultInstance {
   return defaultCSReportLocationInfoInstance;
 }
 - (BOOL) isInitialized {
@@ -156,6 +156,18 @@ static CSReportLocationInfo* defaultCSReportLocationInfoInstance = nil;
   }
   [self.unknownFields writeDescriptionTo:output withIndent:indent];
 }
+- (void) storeInDictionary:(NSMutableDictionary *)dictionary {
+  if (self.hasUuid) {
+    [dictionary setObject: [NSNumber numberWithLongLong:self.uuid] forKey: @"uuid"];
+  }
+  if (self.hasLLat) {
+    [dictionary setObject: [NSNumber numberWithLongLong:self.lLat] forKey: @"lLat"];
+  }
+  if (self.hasLLon) {
+    [dictionary setObject: [NSNumber numberWithLongLong:self.lLon] forKey: @"lLon"];
+  }
+  [self.unknownFields storeInDictionary:dictionary];
+}
 - (BOOL) isEqual:(id)other {
   if (other == self) {
     return YES;
@@ -190,26 +202,26 @@ static CSReportLocationInfo* defaultCSReportLocationInfoInstance = nil;
 @end
 
 @interface CSReportLocationInfoBuilder()
-@property (strong) CSReportLocationInfo* result;
+@property (strong) CSReportLocationInfo* resultCsreportLocationInfo;
 @end
 
 @implementation CSReportLocationInfoBuilder
-@synthesize result;
-- (id) init {
+@synthesize resultCsreportLocationInfo;
+- (instancetype) init {
   if ((self = [super init])) {
-    self.result = [[CSReportLocationInfo alloc] init];
+    self.resultCsreportLocationInfo = [[CSReportLocationInfo alloc] init];
   }
   return self;
 }
 - (PBGeneratedMessage*) internalGetResult {
-  return result;
+  return resultCsreportLocationInfo;
 }
 - (CSReportLocationInfoBuilder*) clear {
-  self.result = [[CSReportLocationInfo alloc] init];
+  self.resultCsreportLocationInfo = [[CSReportLocationInfo alloc] init];
   return self;
 }
 - (CSReportLocationInfoBuilder*) clone {
-  return [CSReportLocationInfo builderWithPrototype:result];
+  return [CSReportLocationInfo builderWithPrototype:resultCsreportLocationInfo];
 }
 - (CSReportLocationInfo*) defaultInstance {
   return [CSReportLocationInfo defaultInstance];
@@ -219,8 +231,8 @@ static CSReportLocationInfo* defaultCSReportLocationInfoInstance = nil;
   return [self buildPartial];
 }
 - (CSReportLocationInfo*) buildPartial {
-  CSReportLocationInfo* returnMe = result;
-  self.result = nil;
+  CSReportLocationInfo* returnMe = resultCsreportLocationInfo;
+  self.resultCsreportLocationInfo = nil;
   return returnMe;
 }
 - (CSReportLocationInfoBuilder*) mergeFrom:(CSReportLocationInfo*) other {
@@ -273,51 +285,51 @@ static CSReportLocationInfo* defaultCSReportLocationInfoInstance = nil;
   }
 }
 - (BOOL) hasUuid {
-  return result.hasUuid;
+  return resultCsreportLocationInfo.hasUuid;
 }
 - (SInt64) uuid {
-  return result.uuid;
+  return resultCsreportLocationInfo.uuid;
 }
 - (CSReportLocationInfoBuilder*) setUuid:(SInt64) value {
-  result.hasUuid = YES;
-  result.uuid = value;
+  resultCsreportLocationInfo.hasUuid = YES;
+  resultCsreportLocationInfo.uuid = value;
   return self;
 }
 - (CSReportLocationInfoBuilder*) clearUuid {
-  result.hasUuid = NO;
-  result.uuid = 0L;
+  resultCsreportLocationInfo.hasUuid = NO;
+  resultCsreportLocationInfo.uuid = 0L;
   return self;
 }
 - (BOOL) hasLLat {
-  return result.hasLLat;
+  return resultCsreportLocationInfo.hasLLat;
 }
 - (SInt64) lLat {
-  return result.lLat;
+  return resultCsreportLocationInfo.lLat;
 }
 - (CSReportLocationInfoBuilder*) setLLat:(SInt64) value {
-  result.hasLLat = YES;
-  result.lLat = value;
+  resultCsreportLocationInfo.hasLLat = YES;
+  resultCsreportLocationInfo.lLat = value;
   return self;
 }
 - (CSReportLocationInfoBuilder*) clearLLat {
-  result.hasLLat = NO;
-  result.lLat = 0L;
+  resultCsreportLocationInfo.hasLLat = NO;
+  resultCsreportLocationInfo.lLat = 0L;
   return self;
 }
 - (BOOL) hasLLon {
-  return result.hasLLon;
+  return resultCsreportLocationInfo.hasLLon;
 }
 - (SInt64) lLon {
-  return result.lLon;
+  return resultCsreportLocationInfo.lLon;
 }
 - (CSReportLocationInfoBuilder*) setLLon:(SInt64) value {
-  result.hasLLon = YES;
-  result.lLon = value;
+  resultCsreportLocationInfo.hasLLon = YES;
+  resultCsreportLocationInfo.lLon = value;
   return self;
 }
 - (CSReportLocationInfoBuilder*) clearLLon {
-  result.hasLLon = NO;
-  result.lLon = 0L;
+  resultCsreportLocationInfo.hasLLon = NO;
+  resultCsreportLocationInfo.lLon = 0L;
   return self;
 }
 @end
@@ -332,18 +344,18 @@ static CSReportLocationInfo* defaultCSReportLocationInfoInstance = nil;
 - (BOOL) hasEErrCode {
   return !!hasEErrCode_;
 }
-- (void) setHasEErrCode:(BOOL) value_ {
-  hasEErrCode_ = !!value_;
+- (void) setHasEErrCode:(BOOL) _value_ {
+  hasEErrCode_ = !!_value_;
 }
 @synthesize eErrCode;
 - (BOOL) hasUuid {
   return !!hasUuid_;
 }
-- (void) setHasUuid:(BOOL) value_ {
-  hasUuid_ = !!value_;
+- (void) setHasUuid:(BOOL) _value_ {
+  hasUuid_ = !!_value_;
 }
 @synthesize uuid;
-- (id) init {
+- (instancetype) init {
   if ((self = [super init])) {
     self.eErrCode = ERROR_CODE_TYPEErrorCodeTypeSuccess;
     self.uuid = 0L;
@@ -356,10 +368,10 @@ static SCReportLocationInfoRsp* defaultSCReportLocationInfoRspInstance = nil;
     defaultSCReportLocationInfoRspInstance = [[SCReportLocationInfoRsp alloc] init];
   }
 }
-+ (SCReportLocationInfoRsp*) defaultInstance {
++ (instancetype) defaultInstance {
   return defaultSCReportLocationInfoRspInstance;
 }
-- (SCReportLocationInfoRsp*) defaultInstance {
+- (instancetype) defaultInstance {
   return defaultSCReportLocationInfoRspInstance;
 }
 - (BOOL) isInitialized {
@@ -429,12 +441,21 @@ static SCReportLocationInfoRsp* defaultSCReportLocationInfoRspInstance = nil;
 }
 - (void) writeDescriptionTo:(NSMutableString*) output withIndent:(NSString*) indent {
   if (self.hasEErrCode) {
-    [output appendFormat:@"%@%@: %d\n", indent, @"eErrCode", self.eErrCode];
+    [output appendFormat:@"%@%@: %@\n", indent, @"eErrCode", NSStringFromERROR_CODE_TYPE(self.eErrCode)];
   }
   if (self.hasUuid) {
     [output appendFormat:@"%@%@: %@\n", indent, @"uuid", [NSNumber numberWithLongLong:self.uuid]];
   }
   [self.unknownFields writeDescriptionTo:output withIndent:indent];
+}
+- (void) storeInDictionary:(NSMutableDictionary *)dictionary {
+  if (self.hasEErrCode) {
+    [dictionary setObject: @(self.eErrCode) forKey: @"eErrCode"];
+  }
+  if (self.hasUuid) {
+    [dictionary setObject: [NSNumber numberWithLongLong:self.uuid] forKey: @"uuid"];
+  }
+  [self.unknownFields storeInDictionary:dictionary];
 }
 - (BOOL) isEqual:(id)other {
   if (other == self) {
@@ -465,26 +486,26 @@ static SCReportLocationInfoRsp* defaultSCReportLocationInfoRspInstance = nil;
 @end
 
 @interface SCReportLocationInfoRspBuilder()
-@property (strong) SCReportLocationInfoRsp* result;
+@property (strong) SCReportLocationInfoRsp* resultScreportLocationInfoRsp;
 @end
 
 @implementation SCReportLocationInfoRspBuilder
-@synthesize result;
-- (id) init {
+@synthesize resultScreportLocationInfoRsp;
+- (instancetype) init {
   if ((self = [super init])) {
-    self.result = [[SCReportLocationInfoRsp alloc] init];
+    self.resultScreportLocationInfoRsp = [[SCReportLocationInfoRsp alloc] init];
   }
   return self;
 }
 - (PBGeneratedMessage*) internalGetResult {
-  return result;
+  return resultScreportLocationInfoRsp;
 }
 - (SCReportLocationInfoRspBuilder*) clear {
-  self.result = [[SCReportLocationInfoRsp alloc] init];
+  self.resultScreportLocationInfoRsp = [[SCReportLocationInfoRsp alloc] init];
   return self;
 }
 - (SCReportLocationInfoRspBuilder*) clone {
-  return [SCReportLocationInfoRsp builderWithPrototype:result];
+  return [SCReportLocationInfoRsp builderWithPrototype:resultScreportLocationInfoRsp];
 }
 - (SCReportLocationInfoRsp*) defaultInstance {
   return [SCReportLocationInfoRsp defaultInstance];
@@ -494,8 +515,8 @@ static SCReportLocationInfoRsp* defaultSCReportLocationInfoRspInstance = nil;
   return [self buildPartial];
 }
 - (SCReportLocationInfoRsp*) buildPartial {
-  SCReportLocationInfoRsp* returnMe = result;
-  self.result = nil;
+  SCReportLocationInfoRsp* returnMe = resultScreportLocationInfoRsp;
+  self.resultScreportLocationInfoRsp = nil;
   return returnMe;
 }
 - (SCReportLocationInfoRspBuilder*) mergeFrom:(SCReportLocationInfoRsp*) other {
@@ -546,35 +567,35 @@ static SCReportLocationInfoRsp* defaultSCReportLocationInfoRspInstance = nil;
   }
 }
 - (BOOL) hasEErrCode {
-  return result.hasEErrCode;
+  return resultScreportLocationInfoRsp.hasEErrCode;
 }
 - (ERROR_CODE_TYPE) eErrCode {
-  return result.eErrCode;
+  return resultScreportLocationInfoRsp.eErrCode;
 }
 - (SCReportLocationInfoRspBuilder*) setEErrCode:(ERROR_CODE_TYPE) value {
-  result.hasEErrCode = YES;
-  result.eErrCode = value;
+  resultScreportLocationInfoRsp.hasEErrCode = YES;
+  resultScreportLocationInfoRsp.eErrCode = value;
   return self;
 }
 - (SCReportLocationInfoRspBuilder*) clearEErrCode {
-  result.hasEErrCode = NO;
-  result.eErrCode = ERROR_CODE_TYPEErrorCodeTypeSuccess;
+  resultScreportLocationInfoRsp.hasEErrCode = NO;
+  resultScreportLocationInfoRsp.eErrCode = ERROR_CODE_TYPEErrorCodeTypeSuccess;
   return self;
 }
 - (BOOL) hasUuid {
-  return result.hasUuid;
+  return resultScreportLocationInfoRsp.hasUuid;
 }
 - (SInt64) uuid {
-  return result.uuid;
+  return resultScreportLocationInfoRsp.uuid;
 }
 - (SCReportLocationInfoRspBuilder*) setUuid:(SInt64) value {
-  result.hasUuid = YES;
-  result.uuid = value;
+  resultScreportLocationInfoRsp.hasUuid = YES;
+  resultScreportLocationInfoRsp.uuid = value;
   return self;
 }
 - (SCReportLocationInfoRspBuilder*) clearUuid {
-  result.hasUuid = NO;
-  result.uuid = 0L;
+  resultScreportLocationInfoRsp.hasUuid = NO;
+  resultScreportLocationInfoRsp.uuid = 0L;
   return self;
 }
 @end
