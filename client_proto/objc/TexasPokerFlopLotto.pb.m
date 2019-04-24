@@ -2881,8 +2881,9 @@ static CSBetFlopLotto* defaultCSBetFlopLottoInstance = nil;
 @interface SCBetFlopLottoRsp ()
 @property SInt64 lCoinBalance;
 @property SInt64 lCreditBalance;
-@property ERROR_CODE_TYPE eErrorCodeType;
+@property ERROR_CODE_TYPE eErrCode;
 @property SInt64 lBuyinClubId;
+@property SInt64 lRoomId;
 @end
 
 @implementation SCBetFlopLottoRsp
@@ -2901,13 +2902,13 @@ static CSBetFlopLotto* defaultCSBetFlopLottoInstance = nil;
   hasLCreditBalance_ = !!value_;
 }
 @synthesize lCreditBalance;
-- (BOOL) hasEErrorCodeType {
-  return !!hasEErrorCodeType_;
+- (BOOL) hasEErrCode {
+  return !!hasEErrCode_;
 }
-- (void) setHasEErrorCodeType:(BOOL) value_ {
-  hasEErrorCodeType_ = !!value_;
+- (void) setHasEErrCode:(BOOL) value_ {
+  hasEErrCode_ = !!value_;
 }
-@synthesize eErrorCodeType;
+@synthesize eErrCode;
 - (BOOL) hasLBuyinClubId {
   return !!hasLBuyinClubId_;
 }
@@ -2915,12 +2916,20 @@ static CSBetFlopLotto* defaultCSBetFlopLottoInstance = nil;
   hasLBuyinClubId_ = !!value_;
 }
 @synthesize lBuyinClubId;
+- (BOOL) hasLRoomId {
+  return !!hasLRoomId_;
+}
+- (void) setHasLRoomId:(BOOL) value_ {
+  hasLRoomId_ = !!value_;
+}
+@synthesize lRoomId;
 - (id) init {
   if ((self = [super init])) {
     self.lCoinBalance = 0L;
     self.lCreditBalance = 0L;
-    self.eErrorCodeType = ERROR_CODE_TYPEErrorCodeTypeSuccess;
+    self.eErrCode = ERROR_CODE_TYPEErrorCodeTypeSuccess;
     self.lBuyinClubId = 0L;
+    self.lRoomId = 0L;
   }
   return self;
 }
@@ -2943,7 +2952,10 @@ static SCBetFlopLottoRsp* defaultSCBetFlopLottoRspInstance = nil;
   if (!self.hasLCreditBalance) {
     return NO;
   }
-  if (!self.hasEErrorCodeType) {
+  if (!self.hasEErrCode) {
+    return NO;
+  }
+  if (!self.hasLRoomId) {
     return NO;
   }
   return YES;
@@ -2955,11 +2967,14 @@ static SCBetFlopLottoRsp* defaultSCBetFlopLottoRspInstance = nil;
   if (self.hasLCreditBalance) {
     [output writeInt64:2 value:self.lCreditBalance];
   }
-  if (self.hasEErrorCodeType) {
-    [output writeEnum:3 value:self.eErrorCodeType];
+  if (self.hasEErrCode) {
+    [output writeEnum:3 value:self.eErrCode];
   }
   if (self.hasLBuyinClubId) {
     [output writeInt64:4 value:self.lBuyinClubId];
+  }
+  if (self.hasLRoomId) {
+    [output writeInt64:5 value:self.lRoomId];
   }
   [self.unknownFields writeToCodedOutputStream:output];
 }
@@ -2976,11 +2991,14 @@ static SCBetFlopLottoRsp* defaultSCBetFlopLottoRspInstance = nil;
   if (self.hasLCreditBalance) {
     size_ += computeInt64Size(2, self.lCreditBalance);
   }
-  if (self.hasEErrorCodeType) {
-    size_ += computeEnumSize(3, self.eErrorCodeType);
+  if (self.hasEErrCode) {
+    size_ += computeEnumSize(3, self.eErrCode);
   }
   if (self.hasLBuyinClubId) {
     size_ += computeInt64Size(4, self.lBuyinClubId);
+  }
+  if (self.hasLRoomId) {
+    size_ += computeInt64Size(5, self.lRoomId);
   }
   size_ += self.unknownFields.serializedSize;
   memoizedSerializedSize = size_;
@@ -3023,11 +3041,14 @@ static SCBetFlopLottoRsp* defaultSCBetFlopLottoRspInstance = nil;
   if (self.hasLCreditBalance) {
     [output appendFormat:@"%@%@: %@\n", indent, @"lCreditBalance", [NSNumber numberWithLongLong:self.lCreditBalance]];
   }
-  if (self.hasEErrorCodeType) {
-    [output appendFormat:@"%@%@: %d\n", indent, @"eErrorCodeType", self.eErrorCodeType];
+  if (self.hasEErrCode) {
+    [output appendFormat:@"%@%@: %d\n", indent, @"eErrCode", self.eErrCode];
   }
   if (self.hasLBuyinClubId) {
     [output appendFormat:@"%@%@: %@\n", indent, @"lBuyinClubId", [NSNumber numberWithLongLong:self.lBuyinClubId]];
+  }
+  if (self.hasLRoomId) {
+    [output appendFormat:@"%@%@: %@\n", indent, @"lRoomId", [NSNumber numberWithLongLong:self.lRoomId]];
   }
   [self.unknownFields writeDescriptionTo:output withIndent:indent];
 }
@@ -3044,10 +3065,12 @@ static SCBetFlopLottoRsp* defaultSCBetFlopLottoRspInstance = nil;
       (!self.hasLCoinBalance || self.lCoinBalance == otherMessage.lCoinBalance) &&
       self.hasLCreditBalance == otherMessage.hasLCreditBalance &&
       (!self.hasLCreditBalance || self.lCreditBalance == otherMessage.lCreditBalance) &&
-      self.hasEErrorCodeType == otherMessage.hasEErrorCodeType &&
-      (!self.hasEErrorCodeType || self.eErrorCodeType == otherMessage.eErrorCodeType) &&
+      self.hasEErrCode == otherMessage.hasEErrCode &&
+      (!self.hasEErrCode || self.eErrCode == otherMessage.eErrCode) &&
       self.hasLBuyinClubId == otherMessage.hasLBuyinClubId &&
       (!self.hasLBuyinClubId || self.lBuyinClubId == otherMessage.lBuyinClubId) &&
+      self.hasLRoomId == otherMessage.hasLRoomId &&
+      (!self.hasLRoomId || self.lRoomId == otherMessage.lRoomId) &&
       (self.unknownFields == otherMessage.unknownFields || (self.unknownFields != nil && [self.unknownFields isEqual:otherMessage.unknownFields]));
 }
 - (NSUInteger) hash {
@@ -3058,11 +3081,14 @@ static SCBetFlopLottoRsp* defaultSCBetFlopLottoRspInstance = nil;
   if (self.hasLCreditBalance) {
     hashCode = hashCode * 31 + [[NSNumber numberWithLongLong:self.lCreditBalance] hash];
   }
-  if (self.hasEErrorCodeType) {
-    hashCode = hashCode * 31 + self.eErrorCodeType;
+  if (self.hasEErrCode) {
+    hashCode = hashCode * 31 + self.eErrCode;
   }
   if (self.hasLBuyinClubId) {
     hashCode = hashCode * 31 + [[NSNumber numberWithLongLong:self.lBuyinClubId] hash];
+  }
+  if (self.hasLRoomId) {
+    hashCode = hashCode * 31 + [[NSNumber numberWithLongLong:self.lRoomId] hash];
   }
   hashCode = hashCode * 31 + [self.unknownFields hash];
   return hashCode;
@@ -3113,11 +3139,14 @@ static SCBetFlopLottoRsp* defaultSCBetFlopLottoRspInstance = nil;
   if (other.hasLCreditBalance) {
     [self setLCreditBalance:other.lCreditBalance];
   }
-  if (other.hasEErrorCodeType) {
-    [self setEErrorCodeType:other.eErrorCodeType];
+  if (other.hasEErrCode) {
+    [self setEErrCode:other.eErrCode];
   }
   if (other.hasLBuyinClubId) {
     [self setLBuyinClubId:other.lBuyinClubId];
+  }
+  if (other.hasLRoomId) {
+    [self setLRoomId:other.lRoomId];
   }
   [self mergeUnknownFields:other.unknownFields];
   return self;
@@ -3151,7 +3180,7 @@ static SCBetFlopLottoRsp* defaultSCBetFlopLottoRspInstance = nil;
       case 24: {
         ERROR_CODE_TYPE value = (ERROR_CODE_TYPE)[input readEnum];
         if (ERROR_CODE_TYPEIsValidValue(value)) {
-          [self setEErrorCodeType:value];
+          [self setEErrCode:value];
         } else {
           [unknownFields mergeVarintField:3 value:value];
         }
@@ -3159,6 +3188,10 @@ static SCBetFlopLottoRsp* defaultSCBetFlopLottoRspInstance = nil;
       }
       case 32: {
         [self setLBuyinClubId:[input readInt64]];
+        break;
+      }
+      case 40: {
+        [self setLRoomId:[input readInt64]];
         break;
       }
     }
@@ -3196,20 +3229,20 @@ static SCBetFlopLottoRsp* defaultSCBetFlopLottoRspInstance = nil;
   result.lCreditBalance = 0L;
   return self;
 }
-- (BOOL) hasEErrorCodeType {
-  return result.hasEErrorCodeType;
+- (BOOL) hasEErrCode {
+  return result.hasEErrCode;
 }
-- (ERROR_CODE_TYPE) eErrorCodeType {
-  return result.eErrorCodeType;
+- (ERROR_CODE_TYPE) eErrCode {
+  return result.eErrCode;
 }
-- (SCBetFlopLottoRspBuilder*) setEErrorCodeType:(ERROR_CODE_TYPE) value {
-  result.hasEErrorCodeType = YES;
-  result.eErrorCodeType = value;
+- (SCBetFlopLottoRspBuilder*) setEErrCode:(ERROR_CODE_TYPE) value {
+  result.hasEErrCode = YES;
+  result.eErrCode = value;
   return self;
 }
-- (SCBetFlopLottoRspBuilder*) clearEErrorCodeType {
-  result.hasEErrorCodeType = NO;
-  result.eErrorCodeType = ERROR_CODE_TYPEErrorCodeTypeSuccess;
+- (SCBetFlopLottoRspBuilder*) clearEErrCode {
+  result.hasEErrCode = NO;
+  result.eErrCode = ERROR_CODE_TYPEErrorCodeTypeSuccess;
   return self;
 }
 - (BOOL) hasLBuyinClubId {
@@ -3226,6 +3259,22 @@ static SCBetFlopLottoRsp* defaultSCBetFlopLottoRspInstance = nil;
 - (SCBetFlopLottoRspBuilder*) clearLBuyinClubId {
   result.hasLBuyinClubId = NO;
   result.lBuyinClubId = 0L;
+  return self;
+}
+- (BOOL) hasLRoomId {
+  return result.hasLRoomId;
+}
+- (SInt64) lRoomId {
+  return result.lRoomId;
+}
+- (SCBetFlopLottoRspBuilder*) setLRoomId:(SInt64) value {
+  result.hasLRoomId = YES;
+  result.lRoomId = value;
+  return self;
+}
+- (SCBetFlopLottoRspBuilder*) clearLRoomId {
+  result.hasLRoomId = NO;
+  result.lRoomId = 0L;
   return self;
 }
 @end
@@ -3484,7 +3533,8 @@ static CSGetFlopLottoGameInfo* defaultCSGetFlopLottoGameInfoInstance = nil;
 
 @interface SCGetFlopLottoGameInfoRsp ()
 @property (strong) FlopLottoGameInfo* stFlopLottoGameInfo;
-@property ERROR_CODE_TYPE eErrorCodeType;
+@property ERROR_CODE_TYPE eErrCode;
+@property SInt64 lRoomId;
 @end
 
 @implementation SCGetFlopLottoGameInfoRsp
@@ -3496,17 +3546,25 @@ static CSGetFlopLottoGameInfo* defaultCSGetFlopLottoGameInfoInstance = nil;
   hasStFlopLottoGameInfo_ = !!value_;
 }
 @synthesize stFlopLottoGameInfo;
-- (BOOL) hasEErrorCodeType {
-  return !!hasEErrorCodeType_;
+- (BOOL) hasEErrCode {
+  return !!hasEErrCode_;
 }
-- (void) setHasEErrorCodeType:(BOOL) value_ {
-  hasEErrorCodeType_ = !!value_;
+- (void) setHasEErrCode:(BOOL) value_ {
+  hasEErrCode_ = !!value_;
 }
-@synthesize eErrorCodeType;
+@synthesize eErrCode;
+- (BOOL) hasLRoomId {
+  return !!hasLRoomId_;
+}
+- (void) setHasLRoomId:(BOOL) value_ {
+  hasLRoomId_ = !!value_;
+}
+@synthesize lRoomId;
 - (id) init {
   if ((self = [super init])) {
     self.stFlopLottoGameInfo = [FlopLottoGameInfo defaultInstance];
-    self.eErrorCodeType = ERROR_CODE_TYPEErrorCodeTypeSuccess;
+    self.eErrCode = ERROR_CODE_TYPEErrorCodeTypeSuccess;
+    self.lRoomId = 0L;
   }
   return self;
 }
@@ -3523,7 +3581,10 @@ static SCGetFlopLottoGameInfoRsp* defaultSCGetFlopLottoGameInfoRspInstance = nil
   return defaultSCGetFlopLottoGameInfoRspInstance;
 }
 - (BOOL) isInitialized {
-  if (!self.hasEErrorCodeType) {
+  if (!self.hasEErrCode) {
+    return NO;
+  }
+  if (!self.hasLRoomId) {
     return NO;
   }
   if (self.hasStFlopLottoGameInfo) {
@@ -3537,8 +3598,11 @@ static SCGetFlopLottoGameInfoRsp* defaultSCGetFlopLottoGameInfoRspInstance = nil
   if (self.hasStFlopLottoGameInfo) {
     [output writeMessage:1 value:self.stFlopLottoGameInfo];
   }
-  if (self.hasEErrorCodeType) {
-    [output writeEnum:2 value:self.eErrorCodeType];
+  if (self.hasEErrCode) {
+    [output writeEnum:2 value:self.eErrCode];
+  }
+  if (self.hasLRoomId) {
+    [output writeInt64:3 value:self.lRoomId];
   }
   [self.unknownFields writeToCodedOutputStream:output];
 }
@@ -3552,8 +3616,11 @@ static SCGetFlopLottoGameInfoRsp* defaultSCGetFlopLottoGameInfoRspInstance = nil
   if (self.hasStFlopLottoGameInfo) {
     size_ += computeMessageSize(1, self.stFlopLottoGameInfo);
   }
-  if (self.hasEErrorCodeType) {
-    size_ += computeEnumSize(2, self.eErrorCodeType);
+  if (self.hasEErrCode) {
+    size_ += computeEnumSize(2, self.eErrCode);
+  }
+  if (self.hasLRoomId) {
+    size_ += computeInt64Size(3, self.lRoomId);
   }
   size_ += self.unknownFields.serializedSize;
   memoizedSerializedSize = size_;
@@ -3596,8 +3663,11 @@ static SCGetFlopLottoGameInfoRsp* defaultSCGetFlopLottoGameInfoRspInstance = nil
                          withIndent:[NSString stringWithFormat:@"%@  ", indent]];
     [output appendFormat:@"%@}\n", indent];
   }
-  if (self.hasEErrorCodeType) {
-    [output appendFormat:@"%@%@: %d\n", indent, @"eErrorCodeType", self.eErrorCodeType];
+  if (self.hasEErrCode) {
+    [output appendFormat:@"%@%@: %d\n", indent, @"eErrCode", self.eErrCode];
+  }
+  if (self.hasLRoomId) {
+    [output appendFormat:@"%@%@: %@\n", indent, @"lRoomId", [NSNumber numberWithLongLong:self.lRoomId]];
   }
   [self.unknownFields writeDescriptionTo:output withIndent:indent];
 }
@@ -3612,8 +3682,10 @@ static SCGetFlopLottoGameInfoRsp* defaultSCGetFlopLottoGameInfoRspInstance = nil
   return
       self.hasStFlopLottoGameInfo == otherMessage.hasStFlopLottoGameInfo &&
       (!self.hasStFlopLottoGameInfo || [self.stFlopLottoGameInfo isEqual:otherMessage.stFlopLottoGameInfo]) &&
-      self.hasEErrorCodeType == otherMessage.hasEErrorCodeType &&
-      (!self.hasEErrorCodeType || self.eErrorCodeType == otherMessage.eErrorCodeType) &&
+      self.hasEErrCode == otherMessage.hasEErrCode &&
+      (!self.hasEErrCode || self.eErrCode == otherMessage.eErrCode) &&
+      self.hasLRoomId == otherMessage.hasLRoomId &&
+      (!self.hasLRoomId || self.lRoomId == otherMessage.lRoomId) &&
       (self.unknownFields == otherMessage.unknownFields || (self.unknownFields != nil && [self.unknownFields isEqual:otherMessage.unknownFields]));
 }
 - (NSUInteger) hash {
@@ -3621,8 +3693,11 @@ static SCGetFlopLottoGameInfoRsp* defaultSCGetFlopLottoGameInfoRspInstance = nil
   if (self.hasStFlopLottoGameInfo) {
     hashCode = hashCode * 31 + [self.stFlopLottoGameInfo hash];
   }
-  if (self.hasEErrorCodeType) {
-    hashCode = hashCode * 31 + self.eErrorCodeType;
+  if (self.hasEErrCode) {
+    hashCode = hashCode * 31 + self.eErrCode;
+  }
+  if (self.hasLRoomId) {
+    hashCode = hashCode * 31 + [[NSNumber numberWithLongLong:self.lRoomId] hash];
   }
   hashCode = hashCode * 31 + [self.unknownFields hash];
   return hashCode;
@@ -3670,8 +3745,11 @@ static SCGetFlopLottoGameInfoRsp* defaultSCGetFlopLottoGameInfoRspInstance = nil
   if (other.hasStFlopLottoGameInfo) {
     [self mergeStFlopLottoGameInfo:other.stFlopLottoGameInfo];
   }
-  if (other.hasEErrorCodeType) {
-    [self setEErrorCodeType:other.eErrorCodeType];
+  if (other.hasEErrCode) {
+    [self setEErrCode:other.eErrCode];
+  }
+  if (other.hasLRoomId) {
+    [self setLRoomId:other.lRoomId];
   }
   [self mergeUnknownFields:other.unknownFields];
   return self;
@@ -3706,10 +3784,14 @@ static SCGetFlopLottoGameInfoRsp* defaultSCGetFlopLottoGameInfoRspInstance = nil
       case 16: {
         ERROR_CODE_TYPE value = (ERROR_CODE_TYPE)[input readEnum];
         if (ERROR_CODE_TYPEIsValidValue(value)) {
-          [self setEErrorCodeType:value];
+          [self setEErrCode:value];
         } else {
           [unknownFields mergeVarintField:2 value:value];
         }
+        break;
+      }
+      case 24: {
+        [self setLRoomId:[input readInt64]];
         break;
       }
     }
@@ -3745,20 +3827,36 @@ static SCGetFlopLottoGameInfoRsp* defaultSCGetFlopLottoGameInfoRspInstance = nil
   result.stFlopLottoGameInfo = [FlopLottoGameInfo defaultInstance];
   return self;
 }
-- (BOOL) hasEErrorCodeType {
-  return result.hasEErrorCodeType;
+- (BOOL) hasEErrCode {
+  return result.hasEErrCode;
 }
-- (ERROR_CODE_TYPE) eErrorCodeType {
-  return result.eErrorCodeType;
+- (ERROR_CODE_TYPE) eErrCode {
+  return result.eErrCode;
 }
-- (SCGetFlopLottoGameInfoRspBuilder*) setEErrorCodeType:(ERROR_CODE_TYPE) value {
-  result.hasEErrorCodeType = YES;
-  result.eErrorCodeType = value;
+- (SCGetFlopLottoGameInfoRspBuilder*) setEErrCode:(ERROR_CODE_TYPE) value {
+  result.hasEErrCode = YES;
+  result.eErrCode = value;
   return self;
 }
-- (SCGetFlopLottoGameInfoRspBuilder*) clearEErrorCodeType {
-  result.hasEErrorCodeType = NO;
-  result.eErrorCodeType = ERROR_CODE_TYPEErrorCodeTypeSuccess;
+- (SCGetFlopLottoGameInfoRspBuilder*) clearEErrCode {
+  result.hasEErrCode = NO;
+  result.eErrCode = ERROR_CODE_TYPEErrorCodeTypeSuccess;
+  return self;
+}
+- (BOOL) hasLRoomId {
+  return result.hasLRoomId;
+}
+- (SInt64) lRoomId {
+  return result.lRoomId;
+}
+- (SCGetFlopLottoGameInfoRspBuilder*) setLRoomId:(SInt64) value {
+  result.hasLRoomId = YES;
+  result.lRoomId = value;
+  return self;
+}
+- (SCGetFlopLottoGameInfoRspBuilder*) clearLRoomId {
+  result.hasLRoomId = NO;
+  result.lRoomId = 0L;
   return self;
 }
 @end
@@ -4018,8 +4116,9 @@ static CSGetFlopLottoGameInfoLive* defaultCSGetFlopLottoGameInfoLiveInstance = n
 @interface SCGetFlopLottoGameInfoLiveRsp ()
 @property (strong) FlopLottoGameInfoLive* stFlopLottoGameInfoLive;
 @property (strong) FlopLottoRoundHistory* stLastFlopLottoRoundHistory;
-@property ERROR_CODE_TYPE eErrorCodeType;
+@property ERROR_CODE_TYPE eErrCode;
 @property SInt64 lbuyinClubId;
+@property SInt64 lRoomId;
 @end
 
 @implementation SCGetFlopLottoGameInfoLiveRsp
@@ -4038,13 +4137,13 @@ static CSGetFlopLottoGameInfoLive* defaultCSGetFlopLottoGameInfoLiveInstance = n
   hasStLastFlopLottoRoundHistory_ = !!value_;
 }
 @synthesize stLastFlopLottoRoundHistory;
-- (BOOL) hasEErrorCodeType {
-  return !!hasEErrorCodeType_;
+- (BOOL) hasEErrCode {
+  return !!hasEErrCode_;
 }
-- (void) setHasEErrorCodeType:(BOOL) value_ {
-  hasEErrorCodeType_ = !!value_;
+- (void) setHasEErrCode:(BOOL) value_ {
+  hasEErrCode_ = !!value_;
 }
-@synthesize eErrorCodeType;
+@synthesize eErrCode;
 - (BOOL) hasLbuyinClubId {
   return !!hasLbuyinClubId_;
 }
@@ -4052,12 +4151,20 @@ static CSGetFlopLottoGameInfoLive* defaultCSGetFlopLottoGameInfoLiveInstance = n
   hasLbuyinClubId_ = !!value_;
 }
 @synthesize lbuyinClubId;
+- (BOOL) hasLRoomId {
+  return !!hasLRoomId_;
+}
+- (void) setHasLRoomId:(BOOL) value_ {
+  hasLRoomId_ = !!value_;
+}
+@synthesize lRoomId;
 - (id) init {
   if ((self = [super init])) {
     self.stFlopLottoGameInfoLive = [FlopLottoGameInfoLive defaultInstance];
     self.stLastFlopLottoRoundHistory = [FlopLottoRoundHistory defaultInstance];
-    self.eErrorCodeType = ERROR_CODE_TYPEErrorCodeTypeSuccess;
+    self.eErrCode = ERROR_CODE_TYPEErrorCodeTypeSuccess;
     self.lbuyinClubId = 0L;
+    self.lRoomId = 0L;
   }
   return self;
 }
@@ -4074,7 +4181,10 @@ static SCGetFlopLottoGameInfoLiveRsp* defaultSCGetFlopLottoGameInfoLiveRspInstan
   return defaultSCGetFlopLottoGameInfoLiveRspInstance;
 }
 - (BOOL) isInitialized {
-  if (!self.hasEErrorCodeType) {
+  if (!self.hasEErrCode) {
+    return NO;
+  }
+  if (!self.hasLRoomId) {
     return NO;
   }
   if (self.hasStFlopLottoGameInfoLive) {
@@ -4096,11 +4206,14 @@ static SCGetFlopLottoGameInfoLiveRsp* defaultSCGetFlopLottoGameInfoLiveRspInstan
   if (self.hasStLastFlopLottoRoundHistory) {
     [output writeMessage:2 value:self.stLastFlopLottoRoundHistory];
   }
-  if (self.hasEErrorCodeType) {
-    [output writeEnum:3 value:self.eErrorCodeType];
+  if (self.hasEErrCode) {
+    [output writeEnum:3 value:self.eErrCode];
   }
   if (self.hasLbuyinClubId) {
     [output writeInt64:4 value:self.lbuyinClubId];
+  }
+  if (self.hasLRoomId) {
+    [output writeInt64:5 value:self.lRoomId];
   }
   [self.unknownFields writeToCodedOutputStream:output];
 }
@@ -4117,11 +4230,14 @@ static SCGetFlopLottoGameInfoLiveRsp* defaultSCGetFlopLottoGameInfoLiveRspInstan
   if (self.hasStLastFlopLottoRoundHistory) {
     size_ += computeMessageSize(2, self.stLastFlopLottoRoundHistory);
   }
-  if (self.hasEErrorCodeType) {
-    size_ += computeEnumSize(3, self.eErrorCodeType);
+  if (self.hasEErrCode) {
+    size_ += computeEnumSize(3, self.eErrCode);
   }
   if (self.hasLbuyinClubId) {
     size_ += computeInt64Size(4, self.lbuyinClubId);
+  }
+  if (self.hasLRoomId) {
+    size_ += computeInt64Size(5, self.lRoomId);
   }
   size_ += self.unknownFields.serializedSize;
   memoizedSerializedSize = size_;
@@ -4170,11 +4286,14 @@ static SCGetFlopLottoGameInfoLiveRsp* defaultSCGetFlopLottoGameInfoLiveRspInstan
                          withIndent:[NSString stringWithFormat:@"%@  ", indent]];
     [output appendFormat:@"%@}\n", indent];
   }
-  if (self.hasEErrorCodeType) {
-    [output appendFormat:@"%@%@: %d\n", indent, @"eErrorCodeType", self.eErrorCodeType];
+  if (self.hasEErrCode) {
+    [output appendFormat:@"%@%@: %d\n", indent, @"eErrCode", self.eErrCode];
   }
   if (self.hasLbuyinClubId) {
     [output appendFormat:@"%@%@: %@\n", indent, @"lbuyinClubId", [NSNumber numberWithLongLong:self.lbuyinClubId]];
+  }
+  if (self.hasLRoomId) {
+    [output appendFormat:@"%@%@: %@\n", indent, @"lRoomId", [NSNumber numberWithLongLong:self.lRoomId]];
   }
   [self.unknownFields writeDescriptionTo:output withIndent:indent];
 }
@@ -4191,10 +4310,12 @@ static SCGetFlopLottoGameInfoLiveRsp* defaultSCGetFlopLottoGameInfoLiveRspInstan
       (!self.hasStFlopLottoGameInfoLive || [self.stFlopLottoGameInfoLive isEqual:otherMessage.stFlopLottoGameInfoLive]) &&
       self.hasStLastFlopLottoRoundHistory == otherMessage.hasStLastFlopLottoRoundHistory &&
       (!self.hasStLastFlopLottoRoundHistory || [self.stLastFlopLottoRoundHistory isEqual:otherMessage.stLastFlopLottoRoundHistory]) &&
-      self.hasEErrorCodeType == otherMessage.hasEErrorCodeType &&
-      (!self.hasEErrorCodeType || self.eErrorCodeType == otherMessage.eErrorCodeType) &&
+      self.hasEErrCode == otherMessage.hasEErrCode &&
+      (!self.hasEErrCode || self.eErrCode == otherMessage.eErrCode) &&
       self.hasLbuyinClubId == otherMessage.hasLbuyinClubId &&
       (!self.hasLbuyinClubId || self.lbuyinClubId == otherMessage.lbuyinClubId) &&
+      self.hasLRoomId == otherMessage.hasLRoomId &&
+      (!self.hasLRoomId || self.lRoomId == otherMessage.lRoomId) &&
       (self.unknownFields == otherMessage.unknownFields || (self.unknownFields != nil && [self.unknownFields isEqual:otherMessage.unknownFields]));
 }
 - (NSUInteger) hash {
@@ -4205,11 +4326,14 @@ static SCGetFlopLottoGameInfoLiveRsp* defaultSCGetFlopLottoGameInfoLiveRspInstan
   if (self.hasStLastFlopLottoRoundHistory) {
     hashCode = hashCode * 31 + [self.stLastFlopLottoRoundHistory hash];
   }
-  if (self.hasEErrorCodeType) {
-    hashCode = hashCode * 31 + self.eErrorCodeType;
+  if (self.hasEErrCode) {
+    hashCode = hashCode * 31 + self.eErrCode;
   }
   if (self.hasLbuyinClubId) {
     hashCode = hashCode * 31 + [[NSNumber numberWithLongLong:self.lbuyinClubId] hash];
+  }
+  if (self.hasLRoomId) {
+    hashCode = hashCode * 31 + [[NSNumber numberWithLongLong:self.lRoomId] hash];
   }
   hashCode = hashCode * 31 + [self.unknownFields hash];
   return hashCode;
@@ -4260,11 +4384,14 @@ static SCGetFlopLottoGameInfoLiveRsp* defaultSCGetFlopLottoGameInfoLiveRspInstan
   if (other.hasStLastFlopLottoRoundHistory) {
     [self mergeStLastFlopLottoRoundHistory:other.stLastFlopLottoRoundHistory];
   }
-  if (other.hasEErrorCodeType) {
-    [self setEErrorCodeType:other.eErrorCodeType];
+  if (other.hasEErrCode) {
+    [self setEErrCode:other.eErrCode];
   }
   if (other.hasLbuyinClubId) {
     [self setLbuyinClubId:other.lbuyinClubId];
+  }
+  if (other.hasLRoomId) {
+    [self setLRoomId:other.lRoomId];
   }
   [self mergeUnknownFields:other.unknownFields];
   return self;
@@ -4308,7 +4435,7 @@ static SCGetFlopLottoGameInfoLiveRsp* defaultSCGetFlopLottoGameInfoLiveRspInstan
       case 24: {
         ERROR_CODE_TYPE value = (ERROR_CODE_TYPE)[input readEnum];
         if (ERROR_CODE_TYPEIsValidValue(value)) {
-          [self setEErrorCodeType:value];
+          [self setEErrCode:value];
         } else {
           [unknownFields mergeVarintField:3 value:value];
         }
@@ -4316,6 +4443,10 @@ static SCGetFlopLottoGameInfoLiveRsp* defaultSCGetFlopLottoGameInfoLiveRspInstan
       }
       case 32: {
         [self setLbuyinClubId:[input readInt64]];
+        break;
+      }
+      case 40: {
+        [self setLRoomId:[input readInt64]];
         break;
       }
     }
@@ -4381,20 +4512,20 @@ static SCGetFlopLottoGameInfoLiveRsp* defaultSCGetFlopLottoGameInfoLiveRspInstan
   result.stLastFlopLottoRoundHistory = [FlopLottoRoundHistory defaultInstance];
   return self;
 }
-- (BOOL) hasEErrorCodeType {
-  return result.hasEErrorCodeType;
+- (BOOL) hasEErrCode {
+  return result.hasEErrCode;
 }
-- (ERROR_CODE_TYPE) eErrorCodeType {
-  return result.eErrorCodeType;
+- (ERROR_CODE_TYPE) eErrCode {
+  return result.eErrCode;
 }
-- (SCGetFlopLottoGameInfoLiveRspBuilder*) setEErrorCodeType:(ERROR_CODE_TYPE) value {
-  result.hasEErrorCodeType = YES;
-  result.eErrorCodeType = value;
+- (SCGetFlopLottoGameInfoLiveRspBuilder*) setEErrCode:(ERROR_CODE_TYPE) value {
+  result.hasEErrCode = YES;
+  result.eErrCode = value;
   return self;
 }
-- (SCGetFlopLottoGameInfoLiveRspBuilder*) clearEErrorCodeType {
-  result.hasEErrorCodeType = NO;
-  result.eErrorCodeType = ERROR_CODE_TYPEErrorCodeTypeSuccess;
+- (SCGetFlopLottoGameInfoLiveRspBuilder*) clearEErrCode {
+  result.hasEErrCode = NO;
+  result.eErrCode = ERROR_CODE_TYPEErrorCodeTypeSuccess;
   return self;
 }
 - (BOOL) hasLbuyinClubId {
@@ -4411,6 +4542,22 @@ static SCGetFlopLottoGameInfoLiveRsp* defaultSCGetFlopLottoGameInfoLiveRspInstan
 - (SCGetFlopLottoGameInfoLiveRspBuilder*) clearLbuyinClubId {
   result.hasLbuyinClubId = NO;
   result.lbuyinClubId = 0L;
+  return self;
+}
+- (BOOL) hasLRoomId {
+  return result.hasLRoomId;
+}
+- (SInt64) lRoomId {
+  return result.lRoomId;
+}
+- (SCGetFlopLottoGameInfoLiveRspBuilder*) setLRoomId:(SInt64) value {
+  result.hasLRoomId = YES;
+  result.lRoomId = value;
+  return self;
+}
+- (SCGetFlopLottoGameInfoLiveRspBuilder*) clearLRoomId {
+  result.hasLRoomId = NO;
+  result.lRoomId = 0L;
   return self;
 }
 @end
@@ -4670,7 +4817,8 @@ static CSGetFlopLottoHistoryGames* defaultCSGetFlopLottoHistoryGamesInstance = n
 @interface SCGetFlopLottoHistoryGamesRsp ()
 @property (strong) NSMutableArray * vFlopLottoRoundHistoriesArray;
 @property (strong) PBAppendableArray * iPatternMissingTimesArray;
-@property ERROR_CODE_TYPE eErrorCodeType;
+@property ERROR_CODE_TYPE eErrCode;
+@property SInt64 lRoomId;
 @end
 
 @implementation SCGetFlopLottoHistoryGamesRsp
@@ -4679,16 +4827,24 @@ static CSGetFlopLottoHistoryGames* defaultCSGetFlopLottoHistoryGamesInstance = n
 @dynamic vFlopLottoRoundHistories;
 @synthesize iPatternMissingTimesArray;
 @dynamic iPatternMissingTimes;
-- (BOOL) hasEErrorCodeType {
-  return !!hasEErrorCodeType_;
+- (BOOL) hasEErrCode {
+  return !!hasEErrCode_;
 }
-- (void) setHasEErrorCodeType:(BOOL) value_ {
-  hasEErrorCodeType_ = !!value_;
+- (void) setHasEErrCode:(BOOL) value_ {
+  hasEErrCode_ = !!value_;
 }
-@synthesize eErrorCodeType;
+@synthesize eErrCode;
+- (BOOL) hasLRoomId {
+  return !!hasLRoomId_;
+}
+- (void) setHasLRoomId:(BOOL) value_ {
+  hasLRoomId_ = !!value_;
+}
+@synthesize lRoomId;
 - (id) init {
   if ((self = [super init])) {
-    self.eErrorCodeType = ERROR_CODE_TYPEErrorCodeTypeSuccess;
+    self.eErrCode = ERROR_CODE_TYPEErrorCodeTypeSuccess;
+    self.lRoomId = 0L;
   }
   return self;
 }
@@ -4717,7 +4873,10 @@ static SCGetFlopLottoHistoryGamesRsp* defaultSCGetFlopLottoHistoryGamesRspInstan
   return [iPatternMissingTimesArray int32AtIndex:index];
 }
 - (BOOL) isInitialized {
-  if (!self.hasEErrorCodeType) {
+  if (!self.hasEErrCode) {
+    return NO;
+  }
+  if (!self.hasLRoomId) {
     return NO;
   }
   __block BOOL isInitvFlopLottoRoundHistories = YES;
@@ -4741,8 +4900,11 @@ static SCGetFlopLottoHistoryGamesRsp* defaultSCGetFlopLottoHistoryGamesRspInstan
       [output writeInt32:2 value:values[i]];
     }
   }
-  if (self.hasEErrorCodeType) {
-    [output writeEnum:3 value:self.eErrorCodeType];
+  if (self.hasEErrCode) {
+    [output writeEnum:3 value:self.eErrCode];
+  }
+  if (self.hasLRoomId) {
+    [output writeInt64:4 value:self.lRoomId];
   }
   [self.unknownFields writeToCodedOutputStream:output];
 }
@@ -4766,8 +4928,11 @@ static SCGetFlopLottoHistoryGamesRsp* defaultSCGetFlopLottoHistoryGamesRspInstan
     size_ += dataSize;
     size_ += (SInt32)(1 * count);
   }
-  if (self.hasEErrorCodeType) {
-    size_ += computeEnumSize(3, self.eErrorCodeType);
+  if (self.hasEErrCode) {
+    size_ += computeEnumSize(3, self.eErrCode);
+  }
+  if (self.hasLRoomId) {
+    size_ += computeInt64Size(4, self.lRoomId);
   }
   size_ += self.unknownFields.serializedSize;
   memoizedSerializedSize = size_;
@@ -4813,8 +4978,11 @@ static SCGetFlopLottoHistoryGamesRsp* defaultSCGetFlopLottoHistoryGamesRspInstan
   [self.iPatternMissingTimesArray enumerateObjectsUsingBlock:^(id obj, NSUInteger idx, BOOL *stop) {
     [output appendFormat:@"%@%@: %@\n", indent, @"iPatternMissingTimes", obj];
   }];
-  if (self.hasEErrorCodeType) {
-    [output appendFormat:@"%@%@: %d\n", indent, @"eErrorCodeType", self.eErrorCodeType];
+  if (self.hasEErrCode) {
+    [output appendFormat:@"%@%@: %d\n", indent, @"eErrCode", self.eErrCode];
+  }
+  if (self.hasLRoomId) {
+    [output appendFormat:@"%@%@: %@\n", indent, @"lRoomId", [NSNumber numberWithLongLong:self.lRoomId]];
   }
   [self.unknownFields writeDescriptionTo:output withIndent:indent];
 }
@@ -4829,8 +4997,10 @@ static SCGetFlopLottoHistoryGamesRsp* defaultSCGetFlopLottoHistoryGamesRspInstan
   return
       [self.vFlopLottoRoundHistoriesArray isEqualToArray:otherMessage.vFlopLottoRoundHistoriesArray] &&
       [self.iPatternMissingTimesArray isEqualToArray:otherMessage.iPatternMissingTimesArray] &&
-      self.hasEErrorCodeType == otherMessage.hasEErrorCodeType &&
-      (!self.hasEErrorCodeType || self.eErrorCodeType == otherMessage.eErrorCodeType) &&
+      self.hasEErrCode == otherMessage.hasEErrCode &&
+      (!self.hasEErrCode || self.eErrCode == otherMessage.eErrCode) &&
+      self.hasLRoomId == otherMessage.hasLRoomId &&
+      (!self.hasLRoomId || self.lRoomId == otherMessage.lRoomId) &&
       (self.unknownFields == otherMessage.unknownFields || (self.unknownFields != nil && [self.unknownFields isEqual:otherMessage.unknownFields]));
 }
 - (NSUInteger) hash {
@@ -4841,8 +5011,11 @@ static SCGetFlopLottoHistoryGamesRsp* defaultSCGetFlopLottoHistoryGamesRspInstan
   [self.iPatternMissingTimesArray enumerateObjectsUsingBlock:^(id obj, NSUInteger idx, BOOL *stop) {
     hashCode = hashCode * 31 + [obj longValue];
   }];
-  if (self.hasEErrorCodeType) {
-    hashCode = hashCode * 31 + self.eErrorCodeType;
+  if (self.hasEErrCode) {
+    hashCode = hashCode * 31 + self.eErrCode;
+  }
+  if (self.hasLRoomId) {
+    hashCode = hashCode * 31 + [[NSNumber numberWithLongLong:self.lRoomId] hash];
   }
   hashCode = hashCode * 31 + [self.unknownFields hash];
   return hashCode;
@@ -4901,8 +5074,11 @@ static SCGetFlopLottoHistoryGamesRsp* defaultSCGetFlopLottoHistoryGamesRspInstan
       [result.iPatternMissingTimesArray appendArray:other.iPatternMissingTimesArray];
     }
   }
-  if (other.hasEErrorCodeType) {
-    [self setEErrorCodeType:other.eErrorCodeType];
+  if (other.hasEErrCode) {
+    [self setEErrCode:other.eErrCode];
+  }
+  if (other.hasLRoomId) {
+    [self setLRoomId:other.lRoomId];
   }
   [self mergeUnknownFields:other.unknownFields];
   return self;
@@ -4938,10 +5114,14 @@ static SCGetFlopLottoHistoryGamesRsp* defaultSCGetFlopLottoHistoryGamesRspInstan
       case 24: {
         ERROR_CODE_TYPE value = (ERROR_CODE_TYPE)[input readEnum];
         if (ERROR_CODE_TYPEIsValidValue(value)) {
-          [self setEErrorCodeType:value];
+          [self setEErrCode:value];
         } else {
           [unknownFields mergeVarintField:3 value:value];
         }
+        break;
+      }
+      case 32: {
+        [self setLRoomId:[input readInt64]];
         break;
       }
     }
@@ -4993,20 +5173,36 @@ static SCGetFlopLottoHistoryGamesRsp* defaultSCGetFlopLottoHistoryGamesRspInstan
   result.iPatternMissingTimesArray = nil;
   return self;
 }
-- (BOOL) hasEErrorCodeType {
-  return result.hasEErrorCodeType;
+- (BOOL) hasEErrCode {
+  return result.hasEErrCode;
 }
-- (ERROR_CODE_TYPE) eErrorCodeType {
-  return result.eErrorCodeType;
+- (ERROR_CODE_TYPE) eErrCode {
+  return result.eErrCode;
 }
-- (SCGetFlopLottoHistoryGamesRspBuilder*) setEErrorCodeType:(ERROR_CODE_TYPE) value {
-  result.hasEErrorCodeType = YES;
-  result.eErrorCodeType = value;
+- (SCGetFlopLottoHistoryGamesRspBuilder*) setEErrCode:(ERROR_CODE_TYPE) value {
+  result.hasEErrCode = YES;
+  result.eErrCode = value;
   return self;
 }
-- (SCGetFlopLottoHistoryGamesRspBuilder*) clearEErrorCodeType {
-  result.hasEErrorCodeType = NO;
-  result.eErrorCodeType = ERROR_CODE_TYPEErrorCodeTypeSuccess;
+- (SCGetFlopLottoHistoryGamesRspBuilder*) clearEErrCode {
+  result.hasEErrCode = NO;
+  result.eErrCode = ERROR_CODE_TYPEErrorCodeTypeSuccess;
+  return self;
+}
+- (BOOL) hasLRoomId {
+  return result.hasLRoomId;
+}
+- (SInt64) lRoomId {
+  return result.lRoomId;
+}
+- (SCGetFlopLottoHistoryGamesRspBuilder*) setLRoomId:(SInt64) value {
+  result.hasLRoomId = YES;
+  result.lRoomId = value;
+  return self;
+}
+- (SCGetFlopLottoHistoryGamesRspBuilder*) clearLRoomId {
+  result.hasLRoomId = NO;
+  result.lRoomId = 0L;
   return self;
 }
 @end
@@ -5282,21 +5478,21 @@ static SCPushFlopLottoHighStakeWin* defaultSCPushFlopLottoHighStakeWinInstance =
 @end
 
 @interface CSPushFlopLottoHighStakeWinRsp ()
-@property ERROR_CODE_TYPE eErrorCodeType;
+@property ERROR_CODE_TYPE eErrCode;
 @end
 
 @implementation CSPushFlopLottoHighStakeWinRsp
 
-- (BOOL) hasEErrorCodeType {
-  return !!hasEErrorCodeType_;
+- (BOOL) hasEErrCode {
+  return !!hasEErrCode_;
 }
-- (void) setHasEErrorCodeType:(BOOL) value_ {
-  hasEErrorCodeType_ = !!value_;
+- (void) setHasEErrCode:(BOOL) value_ {
+  hasEErrCode_ = !!value_;
 }
-@synthesize eErrorCodeType;
+@synthesize eErrCode;
 - (id) init {
   if ((self = [super init])) {
-    self.eErrorCodeType = ERROR_CODE_TYPEErrorCodeTypeSuccess;
+    self.eErrCode = ERROR_CODE_TYPEErrorCodeTypeSuccess;
   }
   return self;
 }
@@ -5313,14 +5509,14 @@ static CSPushFlopLottoHighStakeWinRsp* defaultCSPushFlopLottoHighStakeWinRspInst
   return defaultCSPushFlopLottoHighStakeWinRspInstance;
 }
 - (BOOL) isInitialized {
-  if (!self.hasEErrorCodeType) {
+  if (!self.hasEErrCode) {
     return NO;
   }
   return YES;
 }
 - (void) writeToCodedOutputStream:(PBCodedOutputStream*) output {
-  if (self.hasEErrorCodeType) {
-    [output writeEnum:1 value:self.eErrorCodeType];
+  if (self.hasEErrCode) {
+    [output writeEnum:1 value:self.eErrCode];
   }
   [self.unknownFields writeToCodedOutputStream:output];
 }
@@ -5331,8 +5527,8 @@ static CSPushFlopLottoHighStakeWinRsp* defaultCSPushFlopLottoHighStakeWinRspInst
   }
 
   size_ = 0;
-  if (self.hasEErrorCodeType) {
-    size_ += computeEnumSize(1, self.eErrorCodeType);
+  if (self.hasEErrCode) {
+    size_ += computeEnumSize(1, self.eErrCode);
   }
   size_ += self.unknownFields.serializedSize;
   memoizedSerializedSize = size_;
@@ -5369,8 +5565,8 @@ static CSPushFlopLottoHighStakeWinRsp* defaultCSPushFlopLottoHighStakeWinRspInst
   return [CSPushFlopLottoHighStakeWinRsp builderWithPrototype:self];
 }
 - (void) writeDescriptionTo:(NSMutableString*) output withIndent:(NSString*) indent {
-  if (self.hasEErrorCodeType) {
-    [output appendFormat:@"%@%@: %d\n", indent, @"eErrorCodeType", self.eErrorCodeType];
+  if (self.hasEErrCode) {
+    [output appendFormat:@"%@%@: %d\n", indent, @"eErrCode", self.eErrCode];
   }
   [self.unknownFields writeDescriptionTo:output withIndent:indent];
 }
@@ -5383,14 +5579,14 @@ static CSPushFlopLottoHighStakeWinRsp* defaultCSPushFlopLottoHighStakeWinRspInst
   }
   CSPushFlopLottoHighStakeWinRsp *otherMessage = other;
   return
-      self.hasEErrorCodeType == otherMessage.hasEErrorCodeType &&
-      (!self.hasEErrorCodeType || self.eErrorCodeType == otherMessage.eErrorCodeType) &&
+      self.hasEErrCode == otherMessage.hasEErrCode &&
+      (!self.hasEErrCode || self.eErrCode == otherMessage.eErrCode) &&
       (self.unknownFields == otherMessage.unknownFields || (self.unknownFields != nil && [self.unknownFields isEqual:otherMessage.unknownFields]));
 }
 - (NSUInteger) hash {
   __block NSUInteger hashCode = 7;
-  if (self.hasEErrorCodeType) {
-    hashCode = hashCode * 31 + self.eErrorCodeType;
+  if (self.hasEErrCode) {
+    hashCode = hashCode * 31 + self.eErrCode;
   }
   hashCode = hashCode * 31 + [self.unknownFields hash];
   return hashCode;
@@ -5435,8 +5631,8 @@ static CSPushFlopLottoHighStakeWinRsp* defaultCSPushFlopLottoHighStakeWinRspInst
   if (other == [CSPushFlopLottoHighStakeWinRsp defaultInstance]) {
     return self;
   }
-  if (other.hasEErrorCodeType) {
-    [self setEErrorCodeType:other.eErrorCodeType];
+  if (other.hasEErrCode) {
+    [self setEErrCode:other.eErrCode];
   }
   [self mergeUnknownFields:other.unknownFields];
   return self;
@@ -5462,7 +5658,7 @@ static CSPushFlopLottoHighStakeWinRsp* defaultCSPushFlopLottoHighStakeWinRspInst
       case 8: {
         ERROR_CODE_TYPE value = (ERROR_CODE_TYPE)[input readEnum];
         if (ERROR_CODE_TYPEIsValidValue(value)) {
-          [self setEErrorCodeType:value];
+          [self setEErrCode:value];
         } else {
           [unknownFields mergeVarintField:1 value:value];
         }
@@ -5471,20 +5667,20 @@ static CSPushFlopLottoHighStakeWinRsp* defaultCSPushFlopLottoHighStakeWinRspInst
     }
   }
 }
-- (BOOL) hasEErrorCodeType {
-  return result.hasEErrorCodeType;
+- (BOOL) hasEErrCode {
+  return result.hasEErrCode;
 }
-- (ERROR_CODE_TYPE) eErrorCodeType {
-  return result.eErrorCodeType;
+- (ERROR_CODE_TYPE) eErrCode {
+  return result.eErrCode;
 }
-- (CSPushFlopLottoHighStakeWinRspBuilder*) setEErrorCodeType:(ERROR_CODE_TYPE) value {
-  result.hasEErrorCodeType = YES;
-  result.eErrorCodeType = value;
+- (CSPushFlopLottoHighStakeWinRspBuilder*) setEErrCode:(ERROR_CODE_TYPE) value {
+  result.hasEErrCode = YES;
+  result.eErrCode = value;
   return self;
 }
-- (CSPushFlopLottoHighStakeWinRspBuilder*) clearEErrorCodeType {
-  result.hasEErrorCodeType = NO;
-  result.eErrorCodeType = ERROR_CODE_TYPEErrorCodeTypeSuccess;
+- (CSPushFlopLottoHighStakeWinRspBuilder*) clearEErrCode {
+  result.hasEErrCode = NO;
+  result.eErrCode = ERROR_CODE_TYPEErrorCodeTypeSuccess;
   return self;
 }
 @end
@@ -5493,6 +5689,7 @@ static CSPushFlopLottoHighStakeWinRsp* defaultCSPushFlopLottoHighStakeWinRspInst
 @property SInt64 lRoomId;
 @property (strong) FlopLottoGameInfo* stFlopLottoGameInfo;
 @property (strong) NSMutableArray * vFlopLottoUserResultsArray;
+@property (strong) PBAppendableArray * vWinFlopPatternTypeArray;
 @end
 
 @implementation SCPushFlopLottoGameState
@@ -5513,6 +5710,8 @@ static CSPushFlopLottoHighStakeWinRsp* defaultCSPushFlopLottoHighStakeWinRspInst
 @synthesize stFlopLottoGameInfo;
 @synthesize vFlopLottoUserResultsArray;
 @dynamic vFlopLottoUserResults;
+@synthesize vWinFlopPatternTypeArray;
+@dynamic vWinFlopPatternType;
 - (id) init {
   if ((self = [super init])) {
     self.lRoomId = 0L;
@@ -5537,6 +5736,12 @@ static SCPushFlopLottoGameState* defaultSCPushFlopLottoGameStateInstance = nil;
 }
 - (FlopLottoUserResult*)vFlopLottoUserResultsAtIndex:(NSUInteger)index {
   return [vFlopLottoUserResultsArray objectAtIndex:index];
+}
+- (PBArray *)vWinFlopPatternType {
+  return vWinFlopPatternTypeArray;
+}
+- (FLOP_PATTERN_TYPE)vWinFlopPatternTypeAtIndex:(NSUInteger)index {
+  return (FLOP_PATTERN_TYPE)[vWinFlopPatternTypeArray enumAtIndex:index];
 }
 - (BOOL) isInitialized {
   if (!self.hasLRoomId) {
@@ -5566,8 +5771,13 @@ static SCPushFlopLottoGameState* defaultSCPushFlopLottoGameStateInstance = nil;
     [output writeMessage:2 value:self.stFlopLottoGameInfo];
   }
   [self.vFlopLottoUserResultsArray enumerateObjectsUsingBlock:^(FlopLottoUserResult *element, NSUInteger idx, BOOL *stop) {
-    [output writeMessage:4 value:element];
+    [output writeMessage:3 value:element];
   }];
+  const NSUInteger vWinFlopPatternTypeArrayCount = self.vWinFlopPatternTypeArray.count;
+  const FLOP_PATTERN_TYPE *vWinFlopPatternTypeArrayValues = (const FLOP_PATTERN_TYPE *)self.vWinFlopPatternTypeArray.data;
+  for (NSUInteger i = 0; i < vWinFlopPatternTypeArrayCount; ++i) {
+    [output writeEnum:4 value:vWinFlopPatternTypeArrayValues[i]];
+  }
   [self.unknownFields writeToCodedOutputStream:output];
 }
 - (SInt32) serializedSize {
@@ -5584,8 +5794,18 @@ static SCPushFlopLottoGameState* defaultSCPushFlopLottoGameStateInstance = nil;
     size_ += computeMessageSize(2, self.stFlopLottoGameInfo);
   }
   [self.vFlopLottoUserResultsArray enumerateObjectsUsingBlock:^(FlopLottoUserResult *element, NSUInteger idx, BOOL *stop) {
-    size_ += computeMessageSize(4, element);
+    size_ += computeMessageSize(3, element);
   }];
+  {
+    SInt32 dataSize = 0;
+    const NSUInteger count = self.vWinFlopPatternTypeArray.count;
+    const FLOP_PATTERN_TYPE *values = (const FLOP_PATTERN_TYPE *)self.vWinFlopPatternTypeArray.data;
+    for (NSUInteger i = 0; i < count; ++i) {
+      dataSize += computeEnumSizeNoTag(values[i]);
+    }
+    size_ += dataSize;
+    size_ += (SInt32)(1 * count);
+  }
   size_ += self.unknownFields.serializedSize;
   memoizedSerializedSize = size_;
   return size_;
@@ -5636,6 +5856,9 @@ static SCPushFlopLottoGameState* defaultSCPushFlopLottoGameStateInstance = nil;
                      withIndent:[NSString stringWithFormat:@"%@  ", indent]];
     [output appendFormat:@"%@}\n", indent];
   }];
+  [self.vWinFlopPatternTypeArray enumerateObjectsUsingBlock:^(id element, NSUInteger idx, BOOL *stop) {
+    [output appendFormat:@"%@%@: %@\n", indent, @"vWinFlopPatternType", element];
+  }];
   [self.unknownFields writeDescriptionTo:output withIndent:indent];
 }
 - (BOOL) isEqual:(id)other {
@@ -5652,6 +5875,7 @@ static SCPushFlopLottoGameState* defaultSCPushFlopLottoGameStateInstance = nil;
       self.hasStFlopLottoGameInfo == otherMessage.hasStFlopLottoGameInfo &&
       (!self.hasStFlopLottoGameInfo || [self.stFlopLottoGameInfo isEqual:otherMessage.stFlopLottoGameInfo]) &&
       [self.vFlopLottoUserResultsArray isEqualToArray:otherMessage.vFlopLottoUserResultsArray] &&
+      [self.vWinFlopPatternTypeArray isEqualToArray:otherMessage.vWinFlopPatternTypeArray] &&
       (self.unknownFields == otherMessage.unknownFields || (self.unknownFields != nil && [self.unknownFields isEqual:otherMessage.unknownFields]));
 }
 - (NSUInteger) hash {
@@ -5664,6 +5888,9 @@ static SCPushFlopLottoGameState* defaultSCPushFlopLottoGameStateInstance = nil;
   }
   [self.vFlopLottoUserResultsArray enumerateObjectsUsingBlock:^(FlopLottoUserResult *element, NSUInteger idx, BOOL *stop) {
     hashCode = hashCode * 31 + [element hash];
+  }];
+  [self.vWinFlopPatternTypeArray enumerateObjectsUsingBlock:^(NSNumber* element, NSUInteger idx, BOOL *stop) {
+    hashCode = hashCode * 31 + element.longValue;
   }];
   hashCode = hashCode * 31 + [self.unknownFields hash];
   return hashCode;
@@ -5721,6 +5948,13 @@ static SCPushFlopLottoGameState* defaultSCPushFlopLottoGameStateInstance = nil;
       [result.vFlopLottoUserResultsArray addObjectsFromArray:other.vFlopLottoUserResultsArray];
     }
   }
+  if (other.vWinFlopPatternTypeArray.count > 0) {
+    if (result.vWinFlopPatternTypeArray == nil) {
+      result.vWinFlopPatternTypeArray = [other.vWinFlopPatternTypeArray copy];
+    } else {
+      [result.vWinFlopPatternTypeArray appendArray:other.vWinFlopPatternTypeArray];
+    }
+  }
   [self mergeUnknownFields:other.unknownFields];
   return self;
 }
@@ -5755,10 +5989,19 @@ static SCPushFlopLottoGameState* defaultSCPushFlopLottoGameStateInstance = nil;
         [self setStFlopLottoGameInfo:[subBuilder buildPartial]];
         break;
       }
-      case 34: {
+      case 26: {
         FlopLottoUserResultBuilder* subBuilder = [FlopLottoUserResult builder];
         [input readMessage:subBuilder extensionRegistry:extensionRegistry];
         [self addVFlopLottoUserResults:[subBuilder buildPartial]];
+        break;
+      }
+      case 32: {
+        FLOP_PATTERN_TYPE value = (FLOP_PATTERN_TYPE)[input readEnum];
+        if (FLOP_PATTERN_TYPEIsValidValue(value)) {
+          [self addVWinFlopPatternType:value];
+        } else {
+          [unknownFields mergeVarintField:4 value:value];
+        }
         break;
       }
     }
@@ -5831,24 +6074,49 @@ static SCPushFlopLottoGameState* defaultSCPushFlopLottoGameStateInstance = nil;
   result.vFlopLottoUserResultsArray = nil;
   return self;
 }
+- (PBAppendableArray *)vWinFlopPatternType {
+  return result.vWinFlopPatternTypeArray;
+}
+- (FLOP_PATTERN_TYPE)vWinFlopPatternTypeAtIndex:(NSUInteger)index {
+  return [result vWinFlopPatternTypeAtIndex:index];
+}
+- (SCPushFlopLottoGameStateBuilder *)addVWinFlopPatternType:(FLOP_PATTERN_TYPE)value {
+  if (result.vWinFlopPatternTypeArray == nil) {
+    result.vWinFlopPatternTypeArray = [PBAppendableArray arrayWithValueType:PBArrayValueTypeInt32];
+  }
+  [result.vWinFlopPatternTypeArray addEnum:value];
+  return self;
+}
+- (SCPushFlopLottoGameStateBuilder *)setVWinFlopPatternTypeArray:(NSArray *)array {
+  result.vWinFlopPatternTypeArray = [PBAppendableArray arrayWithArray:array valueType:PBArrayValueTypeInt32];
+  return self;
+}
+- (SCPushFlopLottoGameStateBuilder *)setVWinFlopPatternTypeValues:(const FLOP_PATTERN_TYPE *)values count:(NSUInteger)count {
+  result.vWinFlopPatternTypeArray = [PBAppendableArray arrayWithValues:values count:count valueType:PBArrayValueTypeInt32];
+  return self;
+}
+- (SCPushFlopLottoGameStateBuilder *)clearVWinFlopPatternType {
+  result.vWinFlopPatternTypeArray = nil;
+  return self;
+}
 @end
 
 @interface CSPushFlopLottoGameStateRsp ()
-@property ERROR_CODE_TYPE eErrorCodeType;
+@property ERROR_CODE_TYPE eErrCode;
 @end
 
 @implementation CSPushFlopLottoGameStateRsp
 
-- (BOOL) hasEErrorCodeType {
-  return !!hasEErrorCodeType_;
+- (BOOL) hasEErrCode {
+  return !!hasEErrCode_;
 }
-- (void) setHasEErrorCodeType:(BOOL) value_ {
-  hasEErrorCodeType_ = !!value_;
+- (void) setHasEErrCode:(BOOL) value_ {
+  hasEErrCode_ = !!value_;
 }
-@synthesize eErrorCodeType;
+@synthesize eErrCode;
 - (id) init {
   if ((self = [super init])) {
-    self.eErrorCodeType = ERROR_CODE_TYPEErrorCodeTypeSuccess;
+    self.eErrCode = ERROR_CODE_TYPEErrorCodeTypeSuccess;
   }
   return self;
 }
@@ -5865,14 +6133,14 @@ static CSPushFlopLottoGameStateRsp* defaultCSPushFlopLottoGameStateRspInstance =
   return defaultCSPushFlopLottoGameStateRspInstance;
 }
 - (BOOL) isInitialized {
-  if (!self.hasEErrorCodeType) {
+  if (!self.hasEErrCode) {
     return NO;
   }
   return YES;
 }
 - (void) writeToCodedOutputStream:(PBCodedOutputStream*) output {
-  if (self.hasEErrorCodeType) {
-    [output writeEnum:1 value:self.eErrorCodeType];
+  if (self.hasEErrCode) {
+    [output writeEnum:1 value:self.eErrCode];
   }
   [self.unknownFields writeToCodedOutputStream:output];
 }
@@ -5883,8 +6151,8 @@ static CSPushFlopLottoGameStateRsp* defaultCSPushFlopLottoGameStateRspInstance =
   }
 
   size_ = 0;
-  if (self.hasEErrorCodeType) {
-    size_ += computeEnumSize(1, self.eErrorCodeType);
+  if (self.hasEErrCode) {
+    size_ += computeEnumSize(1, self.eErrCode);
   }
   size_ += self.unknownFields.serializedSize;
   memoizedSerializedSize = size_;
@@ -5921,8 +6189,8 @@ static CSPushFlopLottoGameStateRsp* defaultCSPushFlopLottoGameStateRspInstance =
   return [CSPushFlopLottoGameStateRsp builderWithPrototype:self];
 }
 - (void) writeDescriptionTo:(NSMutableString*) output withIndent:(NSString*) indent {
-  if (self.hasEErrorCodeType) {
-    [output appendFormat:@"%@%@: %d\n", indent, @"eErrorCodeType", self.eErrorCodeType];
+  if (self.hasEErrCode) {
+    [output appendFormat:@"%@%@: %d\n", indent, @"eErrCode", self.eErrCode];
   }
   [self.unknownFields writeDescriptionTo:output withIndent:indent];
 }
@@ -5935,14 +6203,14 @@ static CSPushFlopLottoGameStateRsp* defaultCSPushFlopLottoGameStateRspInstance =
   }
   CSPushFlopLottoGameStateRsp *otherMessage = other;
   return
-      self.hasEErrorCodeType == otherMessage.hasEErrorCodeType &&
-      (!self.hasEErrorCodeType || self.eErrorCodeType == otherMessage.eErrorCodeType) &&
+      self.hasEErrCode == otherMessage.hasEErrCode &&
+      (!self.hasEErrCode || self.eErrCode == otherMessage.eErrCode) &&
       (self.unknownFields == otherMessage.unknownFields || (self.unknownFields != nil && [self.unknownFields isEqual:otherMessage.unknownFields]));
 }
 - (NSUInteger) hash {
   __block NSUInteger hashCode = 7;
-  if (self.hasEErrorCodeType) {
-    hashCode = hashCode * 31 + self.eErrorCodeType;
+  if (self.hasEErrCode) {
+    hashCode = hashCode * 31 + self.eErrCode;
   }
   hashCode = hashCode * 31 + [self.unknownFields hash];
   return hashCode;
@@ -5987,8 +6255,8 @@ static CSPushFlopLottoGameStateRsp* defaultCSPushFlopLottoGameStateRspInstance =
   if (other == [CSPushFlopLottoGameStateRsp defaultInstance]) {
     return self;
   }
-  if (other.hasEErrorCodeType) {
-    [self setEErrorCodeType:other.eErrorCodeType];
+  if (other.hasEErrCode) {
+    [self setEErrCode:other.eErrCode];
   }
   [self mergeUnknownFields:other.unknownFields];
   return self;
@@ -6014,7 +6282,7 @@ static CSPushFlopLottoGameStateRsp* defaultCSPushFlopLottoGameStateRspInstance =
       case 8: {
         ERROR_CODE_TYPE value = (ERROR_CODE_TYPE)[input readEnum];
         if (ERROR_CODE_TYPEIsValidValue(value)) {
-          [self setEErrorCodeType:value];
+          [self setEErrCode:value];
         } else {
           [unknownFields mergeVarintField:1 value:value];
         }
@@ -6023,20 +6291,20 @@ static CSPushFlopLottoGameStateRsp* defaultCSPushFlopLottoGameStateRspInstance =
     }
   }
 }
-- (BOOL) hasEErrorCodeType {
-  return result.hasEErrorCodeType;
+- (BOOL) hasEErrCode {
+  return result.hasEErrCode;
 }
-- (ERROR_CODE_TYPE) eErrorCodeType {
-  return result.eErrorCodeType;
+- (ERROR_CODE_TYPE) eErrCode {
+  return result.eErrCode;
 }
-- (CSPushFlopLottoGameStateRspBuilder*) setEErrorCodeType:(ERROR_CODE_TYPE) value {
-  result.hasEErrorCodeType = YES;
-  result.eErrorCodeType = value;
+- (CSPushFlopLottoGameStateRspBuilder*) setEErrCode:(ERROR_CODE_TYPE) value {
+  result.hasEErrCode = YES;
+  result.eErrCode = value;
   return self;
 }
-- (CSPushFlopLottoGameStateRspBuilder*) clearEErrorCodeType {
-  result.hasEErrorCodeType = NO;
-  result.eErrorCodeType = ERROR_CODE_TYPEErrorCodeTypeSuccess;
+- (CSPushFlopLottoGameStateRspBuilder*) clearEErrCode {
+  result.hasEErrCode = NO;
+  result.eErrCode = ERROR_CODE_TYPEErrorCodeTypeSuccess;
   return self;
 }
 @end
@@ -6044,6 +6312,7 @@ static CSPushFlopLottoGameStateRsp* defaultCSPushFlopLottoGameStateRspInstance =
 @interface SCPushFlopLottoLiveInfo ()
 @property SInt64 lRoomId;
 @property (strong) NSMutableArray * vFlopLottoBetInfosArray;
+@property SInt64 lUuid;
 @end
 
 @implementation SCPushFlopLottoLiveInfo
@@ -6057,9 +6326,17 @@ static CSPushFlopLottoGameStateRsp* defaultCSPushFlopLottoGameStateRspInstance =
 @synthesize lRoomId;
 @synthesize vFlopLottoBetInfosArray;
 @dynamic vFlopLottoBetInfos;
+- (BOOL) hasLUuid {
+  return !!hasLUuid_;
+}
+- (void) setHasLUuid:(BOOL) value_ {
+  hasLUuid_ = !!value_;
+}
+@synthesize lUuid;
 - (id) init {
   if ((self = [super init])) {
     self.lRoomId = 0L;
+    self.lUuid = 0L;
   }
   return self;
 }
@@ -6085,6 +6362,9 @@ static SCPushFlopLottoLiveInfo* defaultSCPushFlopLottoLiveInfoInstance = nil;
   if (!self.hasLRoomId) {
     return NO;
   }
+  if (!self.hasLUuid) {
+    return NO;
+  }
   __block BOOL isInitvFlopLottoBetInfos = YES;
    [self.vFlopLottoBetInfos enumerateObjectsUsingBlock:^(FlopLottoBetAction *element, NSUInteger idx, BOOL *stop) {
     if (!element.isInitialized) {
@@ -6102,6 +6382,9 @@ static SCPushFlopLottoLiveInfo* defaultSCPushFlopLottoLiveInfoInstance = nil;
   [self.vFlopLottoBetInfosArray enumerateObjectsUsingBlock:^(FlopLottoBetAction *element, NSUInteger idx, BOOL *stop) {
     [output writeMessage:2 value:element];
   }];
+  if (self.hasLUuid) {
+    [output writeInt64:3 value:self.lUuid];
+  }
   [self.unknownFields writeToCodedOutputStream:output];
 }
 - (SInt32) serializedSize {
@@ -6117,6 +6400,9 @@ static SCPushFlopLottoLiveInfo* defaultSCPushFlopLottoLiveInfoInstance = nil;
   [self.vFlopLottoBetInfosArray enumerateObjectsUsingBlock:^(FlopLottoBetAction *element, NSUInteger idx, BOOL *stop) {
     size_ += computeMessageSize(2, element);
   }];
+  if (self.hasLUuid) {
+    size_ += computeInt64Size(3, self.lUuid);
+  }
   size_ += self.unknownFields.serializedSize;
   memoizedSerializedSize = size_;
   return size_;
@@ -6161,6 +6447,9 @@ static SCPushFlopLottoLiveInfo* defaultSCPushFlopLottoLiveInfoInstance = nil;
                      withIndent:[NSString stringWithFormat:@"%@  ", indent]];
     [output appendFormat:@"%@}\n", indent];
   }];
+  if (self.hasLUuid) {
+    [output appendFormat:@"%@%@: %@\n", indent, @"lUuid", [NSNumber numberWithLongLong:self.lUuid]];
+  }
   [self.unknownFields writeDescriptionTo:output withIndent:indent];
 }
 - (BOOL) isEqual:(id)other {
@@ -6175,6 +6464,8 @@ static SCPushFlopLottoLiveInfo* defaultSCPushFlopLottoLiveInfoInstance = nil;
       self.hasLRoomId == otherMessage.hasLRoomId &&
       (!self.hasLRoomId || self.lRoomId == otherMessage.lRoomId) &&
       [self.vFlopLottoBetInfosArray isEqualToArray:otherMessage.vFlopLottoBetInfosArray] &&
+      self.hasLUuid == otherMessage.hasLUuid &&
+      (!self.hasLUuid || self.lUuid == otherMessage.lUuid) &&
       (self.unknownFields == otherMessage.unknownFields || (self.unknownFields != nil && [self.unknownFields isEqual:otherMessage.unknownFields]));
 }
 - (NSUInteger) hash {
@@ -6185,6 +6476,9 @@ static SCPushFlopLottoLiveInfo* defaultSCPushFlopLottoLiveInfoInstance = nil;
   [self.vFlopLottoBetInfosArray enumerateObjectsUsingBlock:^(FlopLottoBetAction *element, NSUInteger idx, BOOL *stop) {
     hashCode = hashCode * 31 + [element hash];
   }];
+  if (self.hasLUuid) {
+    hashCode = hashCode * 31 + [[NSNumber numberWithLongLong:self.lUuid] hash];
+  }
   hashCode = hashCode * 31 + [self.unknownFields hash];
   return hashCode;
 }
@@ -6238,6 +6532,9 @@ static SCPushFlopLottoLiveInfo* defaultSCPushFlopLottoLiveInfoInstance = nil;
       [result.vFlopLottoBetInfosArray addObjectsFromArray:other.vFlopLottoBetInfosArray];
     }
   }
+  if (other.hasLUuid) {
+    [self setLUuid:other.lUuid];
+  }
   [self mergeUnknownFields:other.unknownFields];
   return self;
 }
@@ -6267,6 +6564,10 @@ static SCPushFlopLottoLiveInfo* defaultSCPushFlopLottoLiveInfoInstance = nil;
         FlopLottoBetActionBuilder* subBuilder = [FlopLottoBetAction builder];
         [input readMessage:subBuilder extensionRegistry:extensionRegistry];
         [self addVFlopLottoBetInfos:[subBuilder buildPartial]];
+        break;
+      }
+      case 24: {
+        [self setLUuid:[input readInt64]];
         break;
       }
     }
@@ -6309,24 +6610,40 @@ static SCPushFlopLottoLiveInfo* defaultSCPushFlopLottoLiveInfoInstance = nil;
   result.vFlopLottoBetInfosArray = nil;
   return self;
 }
+- (BOOL) hasLUuid {
+  return result.hasLUuid;
+}
+- (SInt64) lUuid {
+  return result.lUuid;
+}
+- (SCPushFlopLottoLiveInfoBuilder*) setLUuid:(SInt64) value {
+  result.hasLUuid = YES;
+  result.lUuid = value;
+  return self;
+}
+- (SCPushFlopLottoLiveInfoBuilder*) clearLUuid {
+  result.hasLUuid = NO;
+  result.lUuid = 0L;
+  return self;
+}
 @end
 
 @interface CSPushFlopLottoLiveInfoRsp ()
-@property ERROR_CODE_TYPE eErrorCodeType;
+@property ERROR_CODE_TYPE eErrCode;
 @end
 
 @implementation CSPushFlopLottoLiveInfoRsp
 
-- (BOOL) hasEErrorCodeType {
-  return !!hasEErrorCodeType_;
+- (BOOL) hasEErrCode {
+  return !!hasEErrCode_;
 }
-- (void) setHasEErrorCodeType:(BOOL) value_ {
-  hasEErrorCodeType_ = !!value_;
+- (void) setHasEErrCode:(BOOL) value_ {
+  hasEErrCode_ = !!value_;
 }
-@synthesize eErrorCodeType;
+@synthesize eErrCode;
 - (id) init {
   if ((self = [super init])) {
-    self.eErrorCodeType = ERROR_CODE_TYPEErrorCodeTypeSuccess;
+    self.eErrCode = ERROR_CODE_TYPEErrorCodeTypeSuccess;
   }
   return self;
 }
@@ -6343,14 +6660,14 @@ static CSPushFlopLottoLiveInfoRsp* defaultCSPushFlopLottoLiveInfoRspInstance = n
   return defaultCSPushFlopLottoLiveInfoRspInstance;
 }
 - (BOOL) isInitialized {
-  if (!self.hasEErrorCodeType) {
+  if (!self.hasEErrCode) {
     return NO;
   }
   return YES;
 }
 - (void) writeToCodedOutputStream:(PBCodedOutputStream*) output {
-  if (self.hasEErrorCodeType) {
-    [output writeEnum:1 value:self.eErrorCodeType];
+  if (self.hasEErrCode) {
+    [output writeEnum:1 value:self.eErrCode];
   }
   [self.unknownFields writeToCodedOutputStream:output];
 }
@@ -6361,8 +6678,8 @@ static CSPushFlopLottoLiveInfoRsp* defaultCSPushFlopLottoLiveInfoRspInstance = n
   }
 
   size_ = 0;
-  if (self.hasEErrorCodeType) {
-    size_ += computeEnumSize(1, self.eErrorCodeType);
+  if (self.hasEErrCode) {
+    size_ += computeEnumSize(1, self.eErrCode);
   }
   size_ += self.unknownFields.serializedSize;
   memoizedSerializedSize = size_;
@@ -6399,8 +6716,8 @@ static CSPushFlopLottoLiveInfoRsp* defaultCSPushFlopLottoLiveInfoRspInstance = n
   return [CSPushFlopLottoLiveInfoRsp builderWithPrototype:self];
 }
 - (void) writeDescriptionTo:(NSMutableString*) output withIndent:(NSString*) indent {
-  if (self.hasEErrorCodeType) {
-    [output appendFormat:@"%@%@: %d\n", indent, @"eErrorCodeType", self.eErrorCodeType];
+  if (self.hasEErrCode) {
+    [output appendFormat:@"%@%@: %d\n", indent, @"eErrCode", self.eErrCode];
   }
   [self.unknownFields writeDescriptionTo:output withIndent:indent];
 }
@@ -6413,14 +6730,14 @@ static CSPushFlopLottoLiveInfoRsp* defaultCSPushFlopLottoLiveInfoRspInstance = n
   }
   CSPushFlopLottoLiveInfoRsp *otherMessage = other;
   return
-      self.hasEErrorCodeType == otherMessage.hasEErrorCodeType &&
-      (!self.hasEErrorCodeType || self.eErrorCodeType == otherMessage.eErrorCodeType) &&
+      self.hasEErrCode == otherMessage.hasEErrCode &&
+      (!self.hasEErrCode || self.eErrCode == otherMessage.eErrCode) &&
       (self.unknownFields == otherMessage.unknownFields || (self.unknownFields != nil && [self.unknownFields isEqual:otherMessage.unknownFields]));
 }
 - (NSUInteger) hash {
   __block NSUInteger hashCode = 7;
-  if (self.hasEErrorCodeType) {
-    hashCode = hashCode * 31 + self.eErrorCodeType;
+  if (self.hasEErrCode) {
+    hashCode = hashCode * 31 + self.eErrCode;
   }
   hashCode = hashCode * 31 + [self.unknownFields hash];
   return hashCode;
@@ -6465,8 +6782,8 @@ static CSPushFlopLottoLiveInfoRsp* defaultCSPushFlopLottoLiveInfoRspInstance = n
   if (other == [CSPushFlopLottoLiveInfoRsp defaultInstance]) {
     return self;
   }
-  if (other.hasEErrorCodeType) {
-    [self setEErrorCodeType:other.eErrorCodeType];
+  if (other.hasEErrCode) {
+    [self setEErrCode:other.eErrCode];
   }
   [self mergeUnknownFields:other.unknownFields];
   return self;
@@ -6492,7 +6809,7 @@ static CSPushFlopLottoLiveInfoRsp* defaultCSPushFlopLottoLiveInfoRspInstance = n
       case 8: {
         ERROR_CODE_TYPE value = (ERROR_CODE_TYPE)[input readEnum];
         if (ERROR_CODE_TYPEIsValidValue(value)) {
-          [self setEErrorCodeType:value];
+          [self setEErrCode:value];
         } else {
           [unknownFields mergeVarintField:1 value:value];
         }
@@ -6501,20 +6818,20 @@ static CSPushFlopLottoLiveInfoRsp* defaultCSPushFlopLottoLiveInfoRspInstance = n
     }
   }
 }
-- (BOOL) hasEErrorCodeType {
-  return result.hasEErrorCodeType;
+- (BOOL) hasEErrCode {
+  return result.hasEErrCode;
 }
-- (ERROR_CODE_TYPE) eErrorCodeType {
-  return result.eErrorCodeType;
+- (ERROR_CODE_TYPE) eErrCode {
+  return result.eErrCode;
 }
-- (CSPushFlopLottoLiveInfoRspBuilder*) setEErrorCodeType:(ERROR_CODE_TYPE) value {
-  result.hasEErrorCodeType = YES;
-  result.eErrorCodeType = value;
+- (CSPushFlopLottoLiveInfoRspBuilder*) setEErrCode:(ERROR_CODE_TYPE) value {
+  result.hasEErrCode = YES;
+  result.eErrCode = value;
   return self;
 }
-- (CSPushFlopLottoLiveInfoRspBuilder*) clearEErrorCodeType {
-  result.hasEErrorCodeType = NO;
-  result.eErrorCodeType = ERROR_CODE_TYPEErrorCodeTypeSuccess;
+- (CSPushFlopLottoLiveInfoRspBuilder*) clearEErrCode {
+  result.hasEErrCode = NO;
+  result.eErrCode = ERROR_CODE_TYPEErrorCodeTypeSuccess;
   return self;
 }
 @end
@@ -6870,21 +7187,21 @@ static SCPushFlopLottoLiveInfoLite* defaultSCPushFlopLottoLiveInfoLiteInstance =
 @end
 
 @interface CSPushFlopLottoLiteLiveInfoRsp ()
-@property ERROR_CODE_TYPE eErrorCodeType;
+@property ERROR_CODE_TYPE eErrCode;
 @end
 
 @implementation CSPushFlopLottoLiteLiveInfoRsp
 
-- (BOOL) hasEErrorCodeType {
-  return !!hasEErrorCodeType_;
+- (BOOL) hasEErrCode {
+  return !!hasEErrCode_;
 }
-- (void) setHasEErrorCodeType:(BOOL) value_ {
-  hasEErrorCodeType_ = !!value_;
+- (void) setHasEErrCode:(BOOL) value_ {
+  hasEErrCode_ = !!value_;
 }
-@synthesize eErrorCodeType;
+@synthesize eErrCode;
 - (id) init {
   if ((self = [super init])) {
-    self.eErrorCodeType = ERROR_CODE_TYPEErrorCodeTypeSuccess;
+    self.eErrCode = ERROR_CODE_TYPEErrorCodeTypeSuccess;
   }
   return self;
 }
@@ -6901,14 +7218,14 @@ static CSPushFlopLottoLiteLiveInfoRsp* defaultCSPushFlopLottoLiteLiveInfoRspInst
   return defaultCSPushFlopLottoLiteLiveInfoRspInstance;
 }
 - (BOOL) isInitialized {
-  if (!self.hasEErrorCodeType) {
+  if (!self.hasEErrCode) {
     return NO;
   }
   return YES;
 }
 - (void) writeToCodedOutputStream:(PBCodedOutputStream*) output {
-  if (self.hasEErrorCodeType) {
-    [output writeEnum:1 value:self.eErrorCodeType];
+  if (self.hasEErrCode) {
+    [output writeEnum:1 value:self.eErrCode];
   }
   [self.unknownFields writeToCodedOutputStream:output];
 }
@@ -6919,8 +7236,8 @@ static CSPushFlopLottoLiteLiveInfoRsp* defaultCSPushFlopLottoLiteLiveInfoRspInst
   }
 
   size_ = 0;
-  if (self.hasEErrorCodeType) {
-    size_ += computeEnumSize(1, self.eErrorCodeType);
+  if (self.hasEErrCode) {
+    size_ += computeEnumSize(1, self.eErrCode);
   }
   size_ += self.unknownFields.serializedSize;
   memoizedSerializedSize = size_;
@@ -6957,8 +7274,8 @@ static CSPushFlopLottoLiteLiveInfoRsp* defaultCSPushFlopLottoLiteLiveInfoRspInst
   return [CSPushFlopLottoLiteLiveInfoRsp builderWithPrototype:self];
 }
 - (void) writeDescriptionTo:(NSMutableString*) output withIndent:(NSString*) indent {
-  if (self.hasEErrorCodeType) {
-    [output appendFormat:@"%@%@: %d\n", indent, @"eErrorCodeType", self.eErrorCodeType];
+  if (self.hasEErrCode) {
+    [output appendFormat:@"%@%@: %d\n", indent, @"eErrCode", self.eErrCode];
   }
   [self.unknownFields writeDescriptionTo:output withIndent:indent];
 }
@@ -6971,14 +7288,14 @@ static CSPushFlopLottoLiteLiveInfoRsp* defaultCSPushFlopLottoLiteLiveInfoRspInst
   }
   CSPushFlopLottoLiteLiveInfoRsp *otherMessage = other;
   return
-      self.hasEErrorCodeType == otherMessage.hasEErrorCodeType &&
-      (!self.hasEErrorCodeType || self.eErrorCodeType == otherMessage.eErrorCodeType) &&
+      self.hasEErrCode == otherMessage.hasEErrCode &&
+      (!self.hasEErrCode || self.eErrCode == otherMessage.eErrCode) &&
       (self.unknownFields == otherMessage.unknownFields || (self.unknownFields != nil && [self.unknownFields isEqual:otherMessage.unknownFields]));
 }
 - (NSUInteger) hash {
   __block NSUInteger hashCode = 7;
-  if (self.hasEErrorCodeType) {
-    hashCode = hashCode * 31 + self.eErrorCodeType;
+  if (self.hasEErrCode) {
+    hashCode = hashCode * 31 + self.eErrCode;
   }
   hashCode = hashCode * 31 + [self.unknownFields hash];
   return hashCode;
@@ -7023,8 +7340,8 @@ static CSPushFlopLottoLiteLiveInfoRsp* defaultCSPushFlopLottoLiteLiveInfoRspInst
   if (other == [CSPushFlopLottoLiteLiveInfoRsp defaultInstance]) {
     return self;
   }
-  if (other.hasEErrorCodeType) {
-    [self setEErrorCodeType:other.eErrorCodeType];
+  if (other.hasEErrCode) {
+    [self setEErrCode:other.eErrCode];
   }
   [self mergeUnknownFields:other.unknownFields];
   return self;
@@ -7050,7 +7367,7 @@ static CSPushFlopLottoLiteLiveInfoRsp* defaultCSPushFlopLottoLiteLiveInfoRspInst
       case 8: {
         ERROR_CODE_TYPE value = (ERROR_CODE_TYPE)[input readEnum];
         if (ERROR_CODE_TYPEIsValidValue(value)) {
-          [self setEErrorCodeType:value];
+          [self setEErrCode:value];
         } else {
           [unknownFields mergeVarintField:1 value:value];
         }
@@ -7059,20 +7376,20 @@ static CSPushFlopLottoLiteLiveInfoRsp* defaultCSPushFlopLottoLiteLiveInfoRspInst
     }
   }
 }
-- (BOOL) hasEErrorCodeType {
-  return result.hasEErrorCodeType;
+- (BOOL) hasEErrCode {
+  return result.hasEErrCode;
 }
-- (ERROR_CODE_TYPE) eErrorCodeType {
-  return result.eErrorCodeType;
+- (ERROR_CODE_TYPE) eErrCode {
+  return result.eErrCode;
 }
-- (CSPushFlopLottoLiteLiveInfoRspBuilder*) setEErrorCodeType:(ERROR_CODE_TYPE) value {
-  result.hasEErrorCodeType = YES;
-  result.eErrorCodeType = value;
+- (CSPushFlopLottoLiteLiveInfoRspBuilder*) setEErrCode:(ERROR_CODE_TYPE) value {
+  result.hasEErrCode = YES;
+  result.eErrCode = value;
   return self;
 }
-- (CSPushFlopLottoLiteLiveInfoRspBuilder*) clearEErrorCodeType {
-  result.hasEErrorCodeType = NO;
-  result.eErrorCodeType = ERROR_CODE_TYPEErrorCodeTypeSuccess;
+- (CSPushFlopLottoLiteLiveInfoRspBuilder*) clearEErrCode {
+  result.hasEErrCode = NO;
+  result.eErrCode = ERROR_CODE_TYPEErrorCodeTypeSuccess;
   return self;
 }
 @end
@@ -7330,21 +7647,30 @@ static CSHelloFlopLotto* defaultCSHelloFlopLottoInstance = nil;
 @end
 
 @interface SCHelloFlopLottoRsp ()
-@property ERROR_CODE_TYPE eErrorCodeType;
+@property ERROR_CODE_TYPE eErrCode;
+@property SInt64 lRoomId;
 @end
 
 @implementation SCHelloFlopLottoRsp
 
-- (BOOL) hasEErrorCodeType {
-  return !!hasEErrorCodeType_;
+- (BOOL) hasEErrCode {
+  return !!hasEErrCode_;
 }
-- (void) setHasEErrorCodeType:(BOOL) value_ {
-  hasEErrorCodeType_ = !!value_;
+- (void) setHasEErrCode:(BOOL) value_ {
+  hasEErrCode_ = !!value_;
 }
-@synthesize eErrorCodeType;
+@synthesize eErrCode;
+- (BOOL) hasLRoomId {
+  return !!hasLRoomId_;
+}
+- (void) setHasLRoomId:(BOOL) value_ {
+  hasLRoomId_ = !!value_;
+}
+@synthesize lRoomId;
 - (id) init {
   if ((self = [super init])) {
-    self.eErrorCodeType = ERROR_CODE_TYPEErrorCodeTypeSuccess;
+    self.eErrCode = ERROR_CODE_TYPEErrorCodeTypeSuccess;
+    self.lRoomId = 0L;
   }
   return self;
 }
@@ -7361,14 +7687,20 @@ static SCHelloFlopLottoRsp* defaultSCHelloFlopLottoRspInstance = nil;
   return defaultSCHelloFlopLottoRspInstance;
 }
 - (BOOL) isInitialized {
-  if (!self.hasEErrorCodeType) {
+  if (!self.hasEErrCode) {
+    return NO;
+  }
+  if (!self.hasLRoomId) {
     return NO;
   }
   return YES;
 }
 - (void) writeToCodedOutputStream:(PBCodedOutputStream*) output {
-  if (self.hasEErrorCodeType) {
-    [output writeEnum:1 value:self.eErrorCodeType];
+  if (self.hasEErrCode) {
+    [output writeEnum:1 value:self.eErrCode];
+  }
+  if (self.hasLRoomId) {
+    [output writeInt64:2 value:self.lRoomId];
   }
   [self.unknownFields writeToCodedOutputStream:output];
 }
@@ -7379,8 +7711,11 @@ static SCHelloFlopLottoRsp* defaultSCHelloFlopLottoRspInstance = nil;
   }
 
   size_ = 0;
-  if (self.hasEErrorCodeType) {
-    size_ += computeEnumSize(1, self.eErrorCodeType);
+  if (self.hasEErrCode) {
+    size_ += computeEnumSize(1, self.eErrCode);
+  }
+  if (self.hasLRoomId) {
+    size_ += computeInt64Size(2, self.lRoomId);
   }
   size_ += self.unknownFields.serializedSize;
   memoizedSerializedSize = size_;
@@ -7417,8 +7752,11 @@ static SCHelloFlopLottoRsp* defaultSCHelloFlopLottoRspInstance = nil;
   return [SCHelloFlopLottoRsp builderWithPrototype:self];
 }
 - (void) writeDescriptionTo:(NSMutableString*) output withIndent:(NSString*) indent {
-  if (self.hasEErrorCodeType) {
-    [output appendFormat:@"%@%@: %d\n", indent, @"eErrorCodeType", self.eErrorCodeType];
+  if (self.hasEErrCode) {
+    [output appendFormat:@"%@%@: %d\n", indent, @"eErrCode", self.eErrCode];
+  }
+  if (self.hasLRoomId) {
+    [output appendFormat:@"%@%@: %@\n", indent, @"lRoomId", [NSNumber numberWithLongLong:self.lRoomId]];
   }
   [self.unknownFields writeDescriptionTo:output withIndent:indent];
 }
@@ -7431,14 +7769,19 @@ static SCHelloFlopLottoRsp* defaultSCHelloFlopLottoRspInstance = nil;
   }
   SCHelloFlopLottoRsp *otherMessage = other;
   return
-      self.hasEErrorCodeType == otherMessage.hasEErrorCodeType &&
-      (!self.hasEErrorCodeType || self.eErrorCodeType == otherMessage.eErrorCodeType) &&
+      self.hasEErrCode == otherMessage.hasEErrCode &&
+      (!self.hasEErrCode || self.eErrCode == otherMessage.eErrCode) &&
+      self.hasLRoomId == otherMessage.hasLRoomId &&
+      (!self.hasLRoomId || self.lRoomId == otherMessage.lRoomId) &&
       (self.unknownFields == otherMessage.unknownFields || (self.unknownFields != nil && [self.unknownFields isEqual:otherMessage.unknownFields]));
 }
 - (NSUInteger) hash {
   __block NSUInteger hashCode = 7;
-  if (self.hasEErrorCodeType) {
-    hashCode = hashCode * 31 + self.eErrorCodeType;
+  if (self.hasEErrCode) {
+    hashCode = hashCode * 31 + self.eErrCode;
+  }
+  if (self.hasLRoomId) {
+    hashCode = hashCode * 31 + [[NSNumber numberWithLongLong:self.lRoomId] hash];
   }
   hashCode = hashCode * 31 + [self.unknownFields hash];
   return hashCode;
@@ -7483,8 +7826,11 @@ static SCHelloFlopLottoRsp* defaultSCHelloFlopLottoRspInstance = nil;
   if (other == [SCHelloFlopLottoRsp defaultInstance]) {
     return self;
   }
-  if (other.hasEErrorCodeType) {
-    [self setEErrorCodeType:other.eErrorCodeType];
+  if (other.hasEErrCode) {
+    [self setEErrCode:other.eErrCode];
+  }
+  if (other.hasLRoomId) {
+    [self setLRoomId:other.lRoomId];
   }
   [self mergeUnknownFields:other.unknownFields];
   return self;
@@ -7510,29 +7856,49 @@ static SCHelloFlopLottoRsp* defaultSCHelloFlopLottoRspInstance = nil;
       case 8: {
         ERROR_CODE_TYPE value = (ERROR_CODE_TYPE)[input readEnum];
         if (ERROR_CODE_TYPEIsValidValue(value)) {
-          [self setEErrorCodeType:value];
+          [self setEErrCode:value];
         } else {
           [unknownFields mergeVarintField:1 value:value];
         }
         break;
       }
+      case 16: {
+        [self setLRoomId:[input readInt64]];
+        break;
+      }
     }
   }
 }
-- (BOOL) hasEErrorCodeType {
-  return result.hasEErrorCodeType;
+- (BOOL) hasEErrCode {
+  return result.hasEErrCode;
 }
-- (ERROR_CODE_TYPE) eErrorCodeType {
-  return result.eErrorCodeType;
+- (ERROR_CODE_TYPE) eErrCode {
+  return result.eErrCode;
 }
-- (SCHelloFlopLottoRspBuilder*) setEErrorCodeType:(ERROR_CODE_TYPE) value {
-  result.hasEErrorCodeType = YES;
-  result.eErrorCodeType = value;
+- (SCHelloFlopLottoRspBuilder*) setEErrCode:(ERROR_CODE_TYPE) value {
+  result.hasEErrCode = YES;
+  result.eErrCode = value;
   return self;
 }
-- (SCHelloFlopLottoRspBuilder*) clearEErrorCodeType {
-  result.hasEErrorCodeType = NO;
-  result.eErrorCodeType = ERROR_CODE_TYPEErrorCodeTypeSuccess;
+- (SCHelloFlopLottoRspBuilder*) clearEErrCode {
+  result.hasEErrCode = NO;
+  result.eErrCode = ERROR_CODE_TYPEErrorCodeTypeSuccess;
+  return self;
+}
+- (BOOL) hasLRoomId {
+  return result.hasLRoomId;
+}
+- (SInt64) lRoomId {
+  return result.lRoomId;
+}
+- (SCHelloFlopLottoRspBuilder*) setLRoomId:(SInt64) value {
+  result.hasLRoomId = YES;
+  result.lRoomId = value;
+  return self;
+}
+- (SCHelloFlopLottoRspBuilder*) clearLRoomId {
+  result.hasLRoomId = NO;
+  result.lRoomId = 0L;
   return self;
 }
 @end

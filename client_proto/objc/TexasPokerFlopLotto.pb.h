@@ -777,20 +777,24 @@ BOOL FLOP_LOTTO_BET_CURRENCYIsValidValue(FLOP_LOTTO_BET_CURRENCY value);
   BOOL hasLCoinBalance_:1;
   BOOL hasLCreditBalance_:1;
   BOOL hasLBuyinClubId_:1;
-  BOOL hasEErrorCodeType_:1;
+  BOOL hasLRoomId_:1;
+  BOOL hasEErrCode_:1;
   SInt64 lCoinBalance;
   SInt64 lCreditBalance;
   SInt64 lBuyinClubId;
-  ERROR_CODE_TYPE eErrorCodeType;
+  SInt64 lRoomId;
+  ERROR_CODE_TYPE eErrCode;
 }
 - (BOOL) hasLCoinBalance;
 - (BOOL) hasLCreditBalance;
-- (BOOL) hasEErrorCodeType;
+- (BOOL) hasEErrCode;
 - (BOOL) hasLBuyinClubId;
+- (BOOL) hasLRoomId;
 @property (readonly) SInt64 lCoinBalance;
 @property (readonly) SInt64 lCreditBalance;
-@property (readonly) ERROR_CODE_TYPE eErrorCodeType;
+@property (readonly) ERROR_CODE_TYPE eErrCode;
 @property (readonly) SInt64 lBuyinClubId;
+@property (readonly) SInt64 lRoomId;
 
 + (SCBetFlopLottoRsp*) defaultInstance;
 - (SCBetFlopLottoRsp*) defaultInstance;
@@ -837,15 +841,20 @@ BOOL FLOP_LOTTO_BET_CURRENCYIsValidValue(FLOP_LOTTO_BET_CURRENCY value);
 - (SCBetFlopLottoRspBuilder*) setLCreditBalance:(SInt64) value;
 - (SCBetFlopLottoRspBuilder*) clearLCreditBalance;
 
-- (BOOL) hasEErrorCodeType;
-- (ERROR_CODE_TYPE) eErrorCodeType;
-- (SCBetFlopLottoRspBuilder*) setEErrorCodeType:(ERROR_CODE_TYPE) value;
-- (SCBetFlopLottoRspBuilder*) clearEErrorCodeType;
+- (BOOL) hasEErrCode;
+- (ERROR_CODE_TYPE) eErrCode;
+- (SCBetFlopLottoRspBuilder*) setEErrCode:(ERROR_CODE_TYPE) value;
+- (SCBetFlopLottoRspBuilder*) clearEErrCode;
 
 - (BOOL) hasLBuyinClubId;
 - (SInt64) lBuyinClubId;
 - (SCBetFlopLottoRspBuilder*) setLBuyinClubId:(SInt64) value;
 - (SCBetFlopLottoRspBuilder*) clearLBuyinClubId;
+
+- (BOOL) hasLRoomId;
+- (SInt64) lRoomId;
+- (SCBetFlopLottoRspBuilder*) setLRoomId:(SInt64) value;
+- (SCBetFlopLottoRspBuilder*) clearLRoomId;
 @end
 
 @interface CSGetFlopLottoGameInfo : PBGeneratedMessage {
@@ -908,15 +917,19 @@ BOOL FLOP_LOTTO_BET_CURRENCYIsValidValue(FLOP_LOTTO_BET_CURRENCY value);
 
 @interface SCGetFlopLottoGameInfoRsp : PBGeneratedMessage {
 @private
+  BOOL hasLRoomId_:1;
   BOOL hasStFlopLottoGameInfo_:1;
-  BOOL hasEErrorCodeType_:1;
+  BOOL hasEErrCode_:1;
+  SInt64 lRoomId;
   FlopLottoGameInfo* stFlopLottoGameInfo;
-  ERROR_CODE_TYPE eErrorCodeType;
+  ERROR_CODE_TYPE eErrCode;
 }
 - (BOOL) hasStFlopLottoGameInfo;
-- (BOOL) hasEErrorCodeType;
+- (BOOL) hasEErrCode;
+- (BOOL) hasLRoomId;
 @property (readonly, strong) FlopLottoGameInfo* stFlopLottoGameInfo;
-@property (readonly) ERROR_CODE_TYPE eErrorCodeType;
+@property (readonly) ERROR_CODE_TYPE eErrCode;
+@property (readonly) SInt64 lRoomId;
 
 + (SCGetFlopLottoGameInfoRsp*) defaultInstance;
 - (SCGetFlopLottoGameInfoRsp*) defaultInstance;
@@ -960,10 +973,15 @@ BOOL FLOP_LOTTO_BET_CURRENCYIsValidValue(FLOP_LOTTO_BET_CURRENCY value);
 - (SCGetFlopLottoGameInfoRspBuilder*) mergeStFlopLottoGameInfo:(FlopLottoGameInfo*) value;
 - (SCGetFlopLottoGameInfoRspBuilder*) clearStFlopLottoGameInfo;
 
-- (BOOL) hasEErrorCodeType;
-- (ERROR_CODE_TYPE) eErrorCodeType;
-- (SCGetFlopLottoGameInfoRspBuilder*) setEErrorCodeType:(ERROR_CODE_TYPE) value;
-- (SCGetFlopLottoGameInfoRspBuilder*) clearEErrorCodeType;
+- (BOOL) hasEErrCode;
+- (ERROR_CODE_TYPE) eErrCode;
+- (SCGetFlopLottoGameInfoRspBuilder*) setEErrCode:(ERROR_CODE_TYPE) value;
+- (SCGetFlopLottoGameInfoRspBuilder*) clearEErrCode;
+
+- (BOOL) hasLRoomId;
+- (SInt64) lRoomId;
+- (SCGetFlopLottoGameInfoRspBuilder*) setLRoomId:(SInt64) value;
+- (SCGetFlopLottoGameInfoRspBuilder*) clearLRoomId;
 @end
 
 @interface CSGetFlopLottoGameInfoLive : PBGeneratedMessage {
@@ -1027,22 +1045,26 @@ BOOL FLOP_LOTTO_BET_CURRENCYIsValidValue(FLOP_LOTTO_BET_CURRENCY value);
 @interface SCGetFlopLottoGameInfoLiveRsp : PBGeneratedMessage {
 @private
   BOOL hasLbuyinClubId_:1;
+  BOOL hasLRoomId_:1;
   BOOL hasStFlopLottoGameInfoLive_:1;
   BOOL hasStLastFlopLottoRoundHistory_:1;
-  BOOL hasEErrorCodeType_:1;
+  BOOL hasEErrCode_:1;
   SInt64 lbuyinClubId;
+  SInt64 lRoomId;
   FlopLottoGameInfoLive* stFlopLottoGameInfoLive;
   FlopLottoRoundHistory* stLastFlopLottoRoundHistory;
-  ERROR_CODE_TYPE eErrorCodeType;
+  ERROR_CODE_TYPE eErrCode;
 }
 - (BOOL) hasStFlopLottoGameInfoLive;
 - (BOOL) hasStLastFlopLottoRoundHistory;
-- (BOOL) hasEErrorCodeType;
+- (BOOL) hasEErrCode;
 - (BOOL) hasLbuyinClubId;
+- (BOOL) hasLRoomId;
 @property (readonly, strong) FlopLottoGameInfoLive* stFlopLottoGameInfoLive;
 @property (readonly, strong) FlopLottoRoundHistory* stLastFlopLottoRoundHistory;
-@property (readonly) ERROR_CODE_TYPE eErrorCodeType;
+@property (readonly) ERROR_CODE_TYPE eErrCode;
 @property (readonly) SInt64 lbuyinClubId;
+@property (readonly) SInt64 lRoomId;
 
 + (SCGetFlopLottoGameInfoLiveRsp*) defaultInstance;
 - (SCGetFlopLottoGameInfoLiveRsp*) defaultInstance;
@@ -1093,15 +1115,20 @@ BOOL FLOP_LOTTO_BET_CURRENCYIsValidValue(FLOP_LOTTO_BET_CURRENCY value);
 - (SCGetFlopLottoGameInfoLiveRspBuilder*) mergeStLastFlopLottoRoundHistory:(FlopLottoRoundHistory*) value;
 - (SCGetFlopLottoGameInfoLiveRspBuilder*) clearStLastFlopLottoRoundHistory;
 
-- (BOOL) hasEErrorCodeType;
-- (ERROR_CODE_TYPE) eErrorCodeType;
-- (SCGetFlopLottoGameInfoLiveRspBuilder*) setEErrorCodeType:(ERROR_CODE_TYPE) value;
-- (SCGetFlopLottoGameInfoLiveRspBuilder*) clearEErrorCodeType;
+- (BOOL) hasEErrCode;
+- (ERROR_CODE_TYPE) eErrCode;
+- (SCGetFlopLottoGameInfoLiveRspBuilder*) setEErrCode:(ERROR_CODE_TYPE) value;
+- (SCGetFlopLottoGameInfoLiveRspBuilder*) clearEErrCode;
 
 - (BOOL) hasLbuyinClubId;
 - (SInt64) lbuyinClubId;
 - (SCGetFlopLottoGameInfoLiveRspBuilder*) setLbuyinClubId:(SInt64) value;
 - (SCGetFlopLottoGameInfoLiveRspBuilder*) clearLbuyinClubId;
+
+- (BOOL) hasLRoomId;
+- (SInt64) lRoomId;
+- (SCGetFlopLottoGameInfoLiveRspBuilder*) setLRoomId:(SInt64) value;
+- (SCGetFlopLottoGameInfoLiveRspBuilder*) clearLRoomId;
 @end
 
 @interface CSGetFlopLottoHistoryGames : PBGeneratedMessage {
@@ -1164,15 +1191,19 @@ BOOL FLOP_LOTTO_BET_CURRENCYIsValidValue(FLOP_LOTTO_BET_CURRENCY value);
 
 @interface SCGetFlopLottoHistoryGamesRsp : PBGeneratedMessage {
 @private
-  BOOL hasEErrorCodeType_:1;
-  ERROR_CODE_TYPE eErrorCodeType;
+  BOOL hasLRoomId_:1;
+  BOOL hasEErrCode_:1;
+  SInt64 lRoomId;
+  ERROR_CODE_TYPE eErrCode;
   PBAppendableArray * iPatternMissingTimesArray;
   NSMutableArray * vFlopLottoRoundHistoriesArray;
 }
-- (BOOL) hasEErrorCodeType;
+- (BOOL) hasEErrCode;
+- (BOOL) hasLRoomId;
 @property (readonly, strong) NSArray * vFlopLottoRoundHistories;
 @property (readonly, strong) PBArray * iPatternMissingTimes;
-@property (readonly) ERROR_CODE_TYPE eErrorCodeType;
+@property (readonly) ERROR_CODE_TYPE eErrCode;
+@property (readonly) SInt64 lRoomId;
 - (FlopLottoRoundHistory*)vFlopLottoRoundHistoriesAtIndex:(NSUInteger)index;
 - (SInt32)iPatternMissingTimesAtIndex:(NSUInteger)index;
 
@@ -1224,10 +1255,15 @@ BOOL FLOP_LOTTO_BET_CURRENCYIsValidValue(FLOP_LOTTO_BET_CURRENCY value);
 - (SCGetFlopLottoHistoryGamesRspBuilder *)setIPatternMissingTimesValues:(const SInt32 *)values count:(NSUInteger)count;
 - (SCGetFlopLottoHistoryGamesRspBuilder *)clearIPatternMissingTimes;
 
-- (BOOL) hasEErrorCodeType;
-- (ERROR_CODE_TYPE) eErrorCodeType;
-- (SCGetFlopLottoHistoryGamesRspBuilder*) setEErrorCodeType:(ERROR_CODE_TYPE) value;
-- (SCGetFlopLottoHistoryGamesRspBuilder*) clearEErrorCodeType;
+- (BOOL) hasEErrCode;
+- (ERROR_CODE_TYPE) eErrCode;
+- (SCGetFlopLottoHistoryGamesRspBuilder*) setEErrCode:(ERROR_CODE_TYPE) value;
+- (SCGetFlopLottoHistoryGamesRspBuilder*) clearEErrCode;
+
+- (BOOL) hasLRoomId;
+- (SInt64) lRoomId;
+- (SCGetFlopLottoHistoryGamesRspBuilder*) setLRoomId:(SInt64) value;
+- (SCGetFlopLottoHistoryGamesRspBuilder*) clearLRoomId;
 @end
 
 @interface SCPushFlopLottoHighStakeWin : PBGeneratedMessage {
@@ -1290,11 +1326,11 @@ BOOL FLOP_LOTTO_BET_CURRENCYIsValidValue(FLOP_LOTTO_BET_CURRENCY value);
 
 @interface CSPushFlopLottoHighStakeWinRsp : PBGeneratedMessage {
 @private
-  BOOL hasEErrorCodeType_:1;
-  ERROR_CODE_TYPE eErrorCodeType;
+  BOOL hasEErrCode_:1;
+  ERROR_CODE_TYPE eErrCode;
 }
-- (BOOL) hasEErrorCodeType;
-@property (readonly) ERROR_CODE_TYPE eErrorCodeType;
+- (BOOL) hasEErrCode;
+@property (readonly) ERROR_CODE_TYPE eErrCode;
 
 + (CSPushFlopLottoHighStakeWinRsp*) defaultInstance;
 - (CSPushFlopLottoHighStakeWinRsp*) defaultInstance;
@@ -1331,10 +1367,10 @@ BOOL FLOP_LOTTO_BET_CURRENCYIsValidValue(FLOP_LOTTO_BET_CURRENCY value);
 - (CSPushFlopLottoHighStakeWinRspBuilder*) mergeFromCodedInputStream:(PBCodedInputStream*) input;
 - (CSPushFlopLottoHighStakeWinRspBuilder*) mergeFromCodedInputStream:(PBCodedInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
 
-- (BOOL) hasEErrorCodeType;
-- (ERROR_CODE_TYPE) eErrorCodeType;
-- (CSPushFlopLottoHighStakeWinRspBuilder*) setEErrorCodeType:(ERROR_CODE_TYPE) value;
-- (CSPushFlopLottoHighStakeWinRspBuilder*) clearEErrorCodeType;
+- (BOOL) hasEErrCode;
+- (ERROR_CODE_TYPE) eErrCode;
+- (CSPushFlopLottoHighStakeWinRspBuilder*) setEErrCode:(ERROR_CODE_TYPE) value;
+- (CSPushFlopLottoHighStakeWinRspBuilder*) clearEErrCode;
 @end
 
 @interface SCPushFlopLottoGameState : PBGeneratedMessage {
@@ -1344,13 +1380,16 @@ BOOL FLOP_LOTTO_BET_CURRENCYIsValidValue(FLOP_LOTTO_BET_CURRENCY value);
   SInt64 lRoomId;
   FlopLottoGameInfo* stFlopLottoGameInfo;
   NSMutableArray * vFlopLottoUserResultsArray;
+  PBAppendableArray * vWinFlopPatternTypeArray;
 }
 - (BOOL) hasLRoomId;
 - (BOOL) hasStFlopLottoGameInfo;
 @property (readonly) SInt64 lRoomId;
 @property (readonly, strong) FlopLottoGameInfo* stFlopLottoGameInfo;
 @property (readonly, strong) NSArray * vFlopLottoUserResults;
+@property (readonly, strong) PBArray * vWinFlopPatternType;
 - (FlopLottoUserResult*)vFlopLottoUserResultsAtIndex:(NSUInteger)index;
+- (FLOP_PATTERN_TYPE)vWinFlopPatternTypeAtIndex:(NSUInteger)index;
 
 + (SCPushFlopLottoGameState*) defaultInstance;
 - (SCPushFlopLottoGameState*) defaultInstance;
@@ -1404,15 +1443,22 @@ BOOL FLOP_LOTTO_BET_CURRENCYIsValidValue(FLOP_LOTTO_BET_CURRENCY value);
 - (SCPushFlopLottoGameStateBuilder *)addVFlopLottoUserResults:(FlopLottoUserResult*)value;
 - (SCPushFlopLottoGameStateBuilder *)setVFlopLottoUserResultsArray:(NSArray *)array;
 - (SCPushFlopLottoGameStateBuilder *)clearVFlopLottoUserResults;
+
+- (PBAppendableArray *)vWinFlopPatternType;
+- (FLOP_PATTERN_TYPE)vWinFlopPatternTypeAtIndex:(NSUInteger)index;
+- (SCPushFlopLottoGameStateBuilder *)addVWinFlopPatternType:(FLOP_PATTERN_TYPE)value;
+- (SCPushFlopLottoGameStateBuilder *)setVWinFlopPatternTypeArray:(NSArray *)array;
+- (SCPushFlopLottoGameStateBuilder *)setVWinFlopPatternTypeValues:(const FLOP_PATTERN_TYPE *)values count:(NSUInteger)count;
+- (SCPushFlopLottoGameStateBuilder *)clearVWinFlopPatternType;
 @end
 
 @interface CSPushFlopLottoGameStateRsp : PBGeneratedMessage {
 @private
-  BOOL hasEErrorCodeType_:1;
-  ERROR_CODE_TYPE eErrorCodeType;
+  BOOL hasEErrCode_:1;
+  ERROR_CODE_TYPE eErrCode;
 }
-- (BOOL) hasEErrorCodeType;
-@property (readonly) ERROR_CODE_TYPE eErrorCodeType;
+- (BOOL) hasEErrCode;
+@property (readonly) ERROR_CODE_TYPE eErrCode;
 
 + (CSPushFlopLottoGameStateRsp*) defaultInstance;
 - (CSPushFlopLottoGameStateRsp*) defaultInstance;
@@ -1449,21 +1495,25 @@ BOOL FLOP_LOTTO_BET_CURRENCYIsValidValue(FLOP_LOTTO_BET_CURRENCY value);
 - (CSPushFlopLottoGameStateRspBuilder*) mergeFromCodedInputStream:(PBCodedInputStream*) input;
 - (CSPushFlopLottoGameStateRspBuilder*) mergeFromCodedInputStream:(PBCodedInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
 
-- (BOOL) hasEErrorCodeType;
-- (ERROR_CODE_TYPE) eErrorCodeType;
-- (CSPushFlopLottoGameStateRspBuilder*) setEErrorCodeType:(ERROR_CODE_TYPE) value;
-- (CSPushFlopLottoGameStateRspBuilder*) clearEErrorCodeType;
+- (BOOL) hasEErrCode;
+- (ERROR_CODE_TYPE) eErrCode;
+- (CSPushFlopLottoGameStateRspBuilder*) setEErrCode:(ERROR_CODE_TYPE) value;
+- (CSPushFlopLottoGameStateRspBuilder*) clearEErrCode;
 @end
 
 @interface SCPushFlopLottoLiveInfo : PBGeneratedMessage {
 @private
   BOOL hasLRoomId_:1;
+  BOOL hasLUuid_:1;
   SInt64 lRoomId;
+  SInt64 lUuid;
   NSMutableArray * vFlopLottoBetInfosArray;
 }
 - (BOOL) hasLRoomId;
+- (BOOL) hasLUuid;
 @property (readonly) SInt64 lRoomId;
 @property (readonly, strong) NSArray * vFlopLottoBetInfos;
+@property (readonly) SInt64 lUuid;
 - (FlopLottoBetAction*)vFlopLottoBetInfosAtIndex:(NSUInteger)index;
 
 + (SCPushFlopLottoLiveInfo*) defaultInstance;
@@ -1511,15 +1561,20 @@ BOOL FLOP_LOTTO_BET_CURRENCYIsValidValue(FLOP_LOTTO_BET_CURRENCY value);
 - (SCPushFlopLottoLiveInfoBuilder *)addVFlopLottoBetInfos:(FlopLottoBetAction*)value;
 - (SCPushFlopLottoLiveInfoBuilder *)setVFlopLottoBetInfosArray:(NSArray *)array;
 - (SCPushFlopLottoLiveInfoBuilder *)clearVFlopLottoBetInfos;
+
+- (BOOL) hasLUuid;
+- (SInt64) lUuid;
+- (SCPushFlopLottoLiveInfoBuilder*) setLUuid:(SInt64) value;
+- (SCPushFlopLottoLiveInfoBuilder*) clearLUuid;
 @end
 
 @interface CSPushFlopLottoLiveInfoRsp : PBGeneratedMessage {
 @private
-  BOOL hasEErrorCodeType_:1;
-  ERROR_CODE_TYPE eErrorCodeType;
+  BOOL hasEErrCode_:1;
+  ERROR_CODE_TYPE eErrCode;
 }
-- (BOOL) hasEErrorCodeType;
-@property (readonly) ERROR_CODE_TYPE eErrorCodeType;
+- (BOOL) hasEErrCode;
+@property (readonly) ERROR_CODE_TYPE eErrCode;
 
 + (CSPushFlopLottoLiveInfoRsp*) defaultInstance;
 - (CSPushFlopLottoLiveInfoRsp*) defaultInstance;
@@ -1556,10 +1611,10 @@ BOOL FLOP_LOTTO_BET_CURRENCYIsValidValue(FLOP_LOTTO_BET_CURRENCY value);
 - (CSPushFlopLottoLiveInfoRspBuilder*) mergeFromCodedInputStream:(PBCodedInputStream*) input;
 - (CSPushFlopLottoLiveInfoRspBuilder*) mergeFromCodedInputStream:(PBCodedInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
 
-- (BOOL) hasEErrorCodeType;
-- (ERROR_CODE_TYPE) eErrorCodeType;
-- (CSPushFlopLottoLiveInfoRspBuilder*) setEErrorCodeType:(ERROR_CODE_TYPE) value;
-- (CSPushFlopLottoLiveInfoRspBuilder*) clearEErrorCodeType;
+- (BOOL) hasEErrCode;
+- (ERROR_CODE_TYPE) eErrCode;
+- (CSPushFlopLottoLiveInfoRspBuilder*) setEErrCode:(ERROR_CODE_TYPE) value;
+- (CSPushFlopLottoLiveInfoRspBuilder*) clearEErrCode;
 @end
 
 @interface SCPushFlopLottoLiveInfoLite : PBGeneratedMessage {
@@ -1640,11 +1695,11 @@ BOOL FLOP_LOTTO_BET_CURRENCYIsValidValue(FLOP_LOTTO_BET_CURRENCY value);
 
 @interface CSPushFlopLottoLiteLiveInfoRsp : PBGeneratedMessage {
 @private
-  BOOL hasEErrorCodeType_:1;
-  ERROR_CODE_TYPE eErrorCodeType;
+  BOOL hasEErrCode_:1;
+  ERROR_CODE_TYPE eErrCode;
 }
-- (BOOL) hasEErrorCodeType;
-@property (readonly) ERROR_CODE_TYPE eErrorCodeType;
+- (BOOL) hasEErrCode;
+@property (readonly) ERROR_CODE_TYPE eErrCode;
 
 + (CSPushFlopLottoLiteLiveInfoRsp*) defaultInstance;
 - (CSPushFlopLottoLiteLiveInfoRsp*) defaultInstance;
@@ -1681,10 +1736,10 @@ BOOL FLOP_LOTTO_BET_CURRENCYIsValidValue(FLOP_LOTTO_BET_CURRENCY value);
 - (CSPushFlopLottoLiteLiveInfoRspBuilder*) mergeFromCodedInputStream:(PBCodedInputStream*) input;
 - (CSPushFlopLottoLiteLiveInfoRspBuilder*) mergeFromCodedInputStream:(PBCodedInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
 
-- (BOOL) hasEErrorCodeType;
-- (ERROR_CODE_TYPE) eErrorCodeType;
-- (CSPushFlopLottoLiteLiveInfoRspBuilder*) setEErrorCodeType:(ERROR_CODE_TYPE) value;
-- (CSPushFlopLottoLiteLiveInfoRspBuilder*) clearEErrorCodeType;
+- (BOOL) hasEErrCode;
+- (ERROR_CODE_TYPE) eErrCode;
+- (CSPushFlopLottoLiteLiveInfoRspBuilder*) setEErrCode:(ERROR_CODE_TYPE) value;
+- (CSPushFlopLottoLiteLiveInfoRspBuilder*) clearEErrCode;
 @end
 
 @interface CSHelloFlopLotto : PBGeneratedMessage {
@@ -1747,11 +1802,15 @@ BOOL FLOP_LOTTO_BET_CURRENCYIsValidValue(FLOP_LOTTO_BET_CURRENCY value);
 
 @interface SCHelloFlopLottoRsp : PBGeneratedMessage {
 @private
-  BOOL hasEErrorCodeType_:1;
-  ERROR_CODE_TYPE eErrorCodeType;
+  BOOL hasLRoomId_:1;
+  BOOL hasEErrCode_:1;
+  SInt64 lRoomId;
+  ERROR_CODE_TYPE eErrCode;
 }
-- (BOOL) hasEErrorCodeType;
-@property (readonly) ERROR_CODE_TYPE eErrorCodeType;
+- (BOOL) hasEErrCode;
+- (BOOL) hasLRoomId;
+@property (readonly) ERROR_CODE_TYPE eErrCode;
+@property (readonly) SInt64 lRoomId;
 
 + (SCHelloFlopLottoRsp*) defaultInstance;
 - (SCHelloFlopLottoRsp*) defaultInstance;
@@ -1788,10 +1847,15 @@ BOOL FLOP_LOTTO_BET_CURRENCYIsValidValue(FLOP_LOTTO_BET_CURRENCY value);
 - (SCHelloFlopLottoRspBuilder*) mergeFromCodedInputStream:(PBCodedInputStream*) input;
 - (SCHelloFlopLottoRspBuilder*) mergeFromCodedInputStream:(PBCodedInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
 
-- (BOOL) hasEErrorCodeType;
-- (ERROR_CODE_TYPE) eErrorCodeType;
-- (SCHelloFlopLottoRspBuilder*) setEErrorCodeType:(ERROR_CODE_TYPE) value;
-- (SCHelloFlopLottoRspBuilder*) clearEErrorCodeType;
+- (BOOL) hasEErrCode;
+- (ERROR_CODE_TYPE) eErrCode;
+- (SCHelloFlopLottoRspBuilder*) setEErrCode:(ERROR_CODE_TYPE) value;
+- (SCHelloFlopLottoRspBuilder*) clearEErrCode;
+
+- (BOOL) hasLRoomId;
+- (SInt64) lRoomId;
+- (SCHelloFlopLottoRspBuilder*) setLRoomId:(SInt64) value;
+- (SCHelloFlopLottoRspBuilder*) clearLRoomId;
 @end
 
 
