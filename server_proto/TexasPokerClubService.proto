@@ -956,6 +956,7 @@ message CrbDispathInfo{
     optional int64 lLeagueBonus = 7;                                  //联盟分配    回包携带
     optional int64 lAgentUuid = 8;                                    //代理id     回包携带
     optional int64 lAgentBonus = 9;                                   //代理返水值
+    optional int64 dDrawCredit = 10;                                  //玩家抽水值  牛牛传入(牛牛只进行再分配)
 }
 
 //加勒比再分配
@@ -963,11 +964,11 @@ message CrbDispatchRequest{
     optional int64 lLeagueID= 1;
     optional int64 lRoomID= 2;
     optional string sRoomName = 3;
-    repeated CrbDispathInfo stCrbInfos = 4;
+    repeated CrbDispathInfo stDrawInfos = 4;
 }
 message CrbDispatchResponse{
     required int32 iErrorCode = 1;                                    //成功码 0成功
-    repeated CrbDispathInfo stCrbInfos = 2;
+    repeated CrbDispathInfo stDrawInfos = 2;
 }
 
 //牛仔再分配
