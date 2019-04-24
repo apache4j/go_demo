@@ -100,8 +100,9 @@ message CSBetFlopLotto {
 message SCBetFlopLottoRsp {
     required int64 lCoinBalance = 1; // 游戏币最新余额
     required int64 lCreditBalance = 2; // 联盟币最新余额
-    required ERROR_CODE_TYPE eErrorCodeType = 3;
+    required ERROR_CODE_TYPE eErrCode = 3;
     optional int64 lBuyinClubId = 4; //玩家下注俱乐部 授信局使用
+    required int64 lRoomId = 5;
 }
 
 // 拉取游戏信息
@@ -112,7 +113,8 @@ message CSGetFlopLottoGameInfo {
 
 message SCGetFlopLottoGameInfoRsp {
     optional FlopLottoGameInfo stFlopLottoGameInfo = 1;
-    required ERROR_CODE_TYPE eErrorCodeType = 2;
+    required ERROR_CODE_TYPE eErrCode = 2;
+    required int64 lRoomId = 3;
 }
 
 // 拉取游戏实时信息
@@ -124,8 +126,9 @@ message CSGetFlopLottoGameInfoLive {
 message SCGetFlopLottoGameInfoLiveRsp {
     optional FlopLottoGameInfoLive stFlopLottoGameInfoLive = 1;
     optional FlopLottoRoundHistory stLastFlopLottoRoundHistory = 2; // 上一轮游戏历史
-    required ERROR_CODE_TYPE eErrorCodeType = 3;
+    required ERROR_CODE_TYPE eErrCode = 3;
     optional int64 LBuyinClubId = 4; // 玩家买入俱乐部
+    required int64 lRoomId = 5;
 }
 
 // 拉取历史数据，不分页
@@ -137,7 +140,8 @@ message CSGetFlopLottoHistoryGames {
 message SCGetFlopLottoHistoryGamesRsp {
     repeated FlopLottoRoundHistory vFlopLottoRoundHistories = 1;
     repeated int32 iPatternMissingTimes = 2; // 牌型未出现次数，索引为 FLOP_PATTERN_TYPE.ordinal()
-    required ERROR_CODE_TYPE eErrorCodeType = 3;
+    required ERROR_CODE_TYPE eErrCode = 3;
+    required int64 lRoomId = 4;
 }
 
 // 下发高额赢取数据
@@ -147,28 +151,30 @@ message SCPushFlopLottoHighStakeWin {
 }
 
 message CSPushFlopLottoHighStakeWinRsp {
-    required ERROR_CODE_TYPE eErrorCodeType = 1;
+    required ERROR_CODE_TYPE eErrCode = 1;
 }
 
 // 下发游戏状态
 message SCPushFlopLottoGameState {
     required int64 lRoomId = 1;
     required FlopLottoGameInfo stFlopLottoGameInfo = 2;
-    repeated FlopLottoUserResult vFlopLottoUserResults = 4;
+    repeated FlopLottoUserResult vFlopLottoUserResults = 3;
+    repeated FLOP_PATTERN_TYPE vWinFlopPatternType = 4; //获胜区域
 }
 
 message CSPushFlopLottoGameStateRsp {
-    required ERROR_CODE_TYPE eErrorCodeType = 1;
+    required ERROR_CODE_TYPE eErrCode = 1;
 }
 
 // 下注动作下发，适于在桌且开启弹窗时
 message SCPushFlopLottoLiveInfo {
     required int64 lRoomId = 1;
     repeated FlopLottoBetAction vFlopLottoBetInfos = 2; // 默认单条
+    required int64 lUuid = 3;
 }
 
 message CSPushFlopLottoLiveInfoRsp {
-    required ERROR_CODE_TYPE eErrorCodeType = 1;
+    required ERROR_CODE_TYPE eErrCode = 1;
 }
 
 // 精简信息下发，适于在桌且关闭弹窗时
@@ -180,7 +186,7 @@ message SCPushFlopLottoLiveInfoLite {
 }
 
 message CSPushFlopLottoLiteLiveInfoRsp {
-    required ERROR_CODE_TYPE eErrorCodeType = 1;
+    required ERROR_CODE_TYPE eErrCode = 1;
 }
 
 // 开启弹窗后，前端应定时发送心跳包
@@ -190,7 +196,8 @@ message CSHelloFlopLotto {
 }
 
 message SCHelloFlopLottoRsp {
-    required ERROR_CODE_TYPE eErrorCodeType = 1;
+    required ERROR_CODE_TYPE eErrCode = 1;
+    required int64 lRoomId = 2;
 }
 
 
