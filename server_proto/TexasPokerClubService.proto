@@ -949,7 +949,7 @@ message SetLeagueInsHandsResponse{
 message CrbDispathInfo{
     required int64 uuid = 1;
     required int64 lClubID= 2;
-    optional int32 bDealer = 3 ;                                      //是否庄家  0 不是  1是
+    optional int32 bDealer = 3 ;                                      //是否庄家  0 不是  1是  (加勒比 牛仔 存在大庄家)
     optional double dBonusCredit = 4;                                 //玩家盈亏
     optional double dRemainStacks = 5;                                //玩家剩余筹码，返币用
     optional int64 lClubBonus = 6;                                    //俱乐部分配  回包携带
@@ -978,6 +978,17 @@ message CowBoyDispatchRequest{
     repeated CrbDispathInfo stCrbInfos = 4;
 }
 message CowBoyDispatchResponse{
+    required int32 iErrorCode = 1;                                    //成功码 0成功
+    repeated CrbDispathInfo stCrbInfos = 2;
+}
+
+message BullDispatchRequest{
+    optional int64 lLeagueID= 1;
+    optional int64 lRoomID= 2;
+    optional string sRoomName = 3;
+    repeated CrbDispathInfo stCrbInfos = 4;
+}
+message BullDispatchResponse{
     required int32 iErrorCode = 1;                                    //成功码 0成功
     repeated CrbDispathInfo stCrbInfos = 2;
 }
@@ -1541,6 +1552,9 @@ service ClubService {
     rpc setCowBoyProportion(SetCowBoyProportionRequest) returns(SetCowBoyProportionResponse);
     rpc cowBoyDispatch(CowBoyDispatchRequest) returns(CowBoyDispatchResponse);
     rpc isCreditUserFrozen(IsCreditUserFrozenRequest)returns(IsCreditUserFrozenResponse);
+
+    //牛牛
+    rpc bullDispatch(BullDispatchRequest) returns(BullDispatchResponse);
 
     //调试接口
     rpc getClubInfoDebug(GetClubInfoDebugRequest) returns (GetClubInfoDebugResponse);
