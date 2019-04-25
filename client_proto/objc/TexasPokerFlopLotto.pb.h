@@ -148,15 +148,14 @@
 #endif
 
 typedef enum {
-  FLOP_PATTERN_TYPEFlopPatternTypeHighCard = 1,
-  FLOP_PATTERN_TYPEFlopPatternTypeRedSuit = 2,
-  FLOP_PATTERN_TYPEFlopPatternTypeBlackSuit = 3,
-  FLOP_PATTERN_TYPEFlopPatternTypeFlush = 4,
-  FLOP_PATTERN_TYPEFlopPatternTypeStraight = 5,
-  FLOP_PATTERN_TYPEFlopPatternTypeAbb = 6,
-  FLOP_PATTERN_TYPEFlopPatternTypeAxx = 7,
-  FLOP_PATTERN_TYPEFlopPatternTypeThreeOfAKind = 8,
-  FLOP_PATTERN_TYPEFlopPatternTypeQka = 9,
+  FLOP_PATTERN_TYPEFlopPatternTypeRedSuit = 1,
+  FLOP_PATTERN_TYPEFlopPatternTypeBlackSuit = 2,
+  FLOP_PATTERN_TYPEFlopPatternTypeAxx = 3,
+  FLOP_PATTERN_TYPEFlopPatternTypeAbb = 4,
+  FLOP_PATTERN_TYPEFlopPatternTypeFlush = 5,
+  FLOP_PATTERN_TYPEFlopPatternTypeStraight = 6,
+  FLOP_PATTERN_TYPEFlopPatternTypeThreeOfAKind = 7,
+  FLOP_PATTERN_TYPEFlopPatternTypeQka = 8,
 } FLOP_PATTERN_TYPE;
 
 BOOL FLOP_PATTERN_TYPEIsValidValue(FLOP_PATTERN_TYPE value);

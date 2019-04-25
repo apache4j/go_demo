@@ -18,166 +18,149 @@ public final class TexasPokerFlopLotto {
   public enum FLOP_PATTERN_TYPE
       implements com.google.protobuf.ProtocolMessageEnum {
     /**
-     * <code>FLOP_PATTERN_TYPE_HIGH_CARD = 1;</code>
-     *
-     * <pre>
-     * 高牌
-     * </pre>
-     */
-    FLOP_PATTERN_TYPE_HIGH_CARD(0, 1),
-    /**
-     * <code>FLOP_PATTERN_TYPE_RED_SUIT = 2;</code>
+     * <code>FLOP_PATTERN_TYPE_RED_SUIT = 1;</code>
      *
      * <pre>
      * 全红
      * </pre>
      */
-    FLOP_PATTERN_TYPE_RED_SUIT(1, 2),
+    FLOP_PATTERN_TYPE_RED_SUIT(0, 1),
     /**
-     * <code>FLOP_PATTERN_TYPE_BLACK_SUIT = 3;</code>
+     * <code>FLOP_PATTERN_TYPE_BLACK_SUIT = 2;</code>
      *
      * <pre>
      * 全黑
      * </pre>
      */
-    FLOP_PATTERN_TYPE_BLACK_SUIT(2, 3),
+    FLOP_PATTERN_TYPE_BLACK_SUIT(1, 2),
     /**
-     * <code>FLOP_PATTERN_TYPE_FLUSH = 4;</code>
-     *
-     * <pre>
-     * 同花，即全红或全黑
-     * </pre>
-     */
-    FLOP_PATTERN_TYPE_FLUSH(3, 4),
-    /**
-     * <code>FLOP_PATTERN_TYPE_STRAIGHT = 5;</code>
-     *
-     * <pre>
-     * 顺子
-     * </pre>
-     */
-    FLOP_PATTERN_TYPE_STRAIGHT(4, 5),
-    /**
-     * <code>FLOP_PATTERN_TYPE_ABB = 6;</code>
-     *
-     * <pre>
-     * ABB，即一对带一散牌
-     * </pre>
-     */
-    FLOP_PATTERN_TYPE_ABB(5, 6),
-    /**
-     * <code>FLOP_PATTERN_TYPE_AXX = 7;</code>
+     * <code>FLOP_PATTERN_TYPE_AXX = 3;</code>
      *
      * <pre>
      * 有A，即三张至少有一张是A
      * </pre>
      */
-    FLOP_PATTERN_TYPE_AXX(6, 7),
+    FLOP_PATTERN_TYPE_AXX(2, 3),
     /**
-     * <code>FLOP_PATTERN_TYPE_THREE_OF_A_KIND = 8;</code>
+     * <code>FLOP_PATTERN_TYPE_ABB = 4;</code>
+     *
+     * <pre>
+     * ABB，即一对带一散牌
+     * </pre>
+     */
+    FLOP_PATTERN_TYPE_ABB(3, 4),
+    /**
+     * <code>FLOP_PATTERN_TYPE_FLUSH = 5;</code>
+     *
+     * <pre>
+     * 同花，即全红或全黑
+     * </pre>
+     */
+    FLOP_PATTERN_TYPE_FLUSH(4, 5),
+    /**
+     * <code>FLOP_PATTERN_TYPE_STRAIGHT = 6;</code>
+     *
+     * <pre>
+     * 顺子
+     * </pre>
+     */
+    FLOP_PATTERN_TYPE_STRAIGHT(5, 6),
+    /**
+     * <code>FLOP_PATTERN_TYPE_THREE_OF_A_KIND = 7;</code>
      *
      * <pre>
      * 豹子，即三张牌面大小相同
      * </pre>
      */
-    FLOP_PATTERN_TYPE_THREE_OF_A_KIND(7, 8),
+    FLOP_PATTERN_TYPE_THREE_OF_A_KIND(6, 7),
     /**
-     * <code>FLOP_PATTERN_TYPE_QKA = 9;</code>
+     * <code>FLOP_PATTERN_TYPE_QKA = 8;</code>
      *
      * <pre>
      * 天皇家，即同花色的 [Q,K,A]
      * </pre>
      */
-    FLOP_PATTERN_TYPE_QKA(8, 9),
+    FLOP_PATTERN_TYPE_QKA(7, 8),
     ;
 
     /**
-     * <code>FLOP_PATTERN_TYPE_HIGH_CARD = 1;</code>
-     *
-     * <pre>
-     * 高牌
-     * </pre>
-     */
-    public static final int FLOP_PATTERN_TYPE_HIGH_CARD_VALUE = 1;
-    /**
-     * <code>FLOP_PATTERN_TYPE_RED_SUIT = 2;</code>
+     * <code>FLOP_PATTERN_TYPE_RED_SUIT = 1;</code>
      *
      * <pre>
      * 全红
      * </pre>
      */
-    public static final int FLOP_PATTERN_TYPE_RED_SUIT_VALUE = 2;
+    public static final int FLOP_PATTERN_TYPE_RED_SUIT_VALUE = 1;
     /**
-     * <code>FLOP_PATTERN_TYPE_BLACK_SUIT = 3;</code>
+     * <code>FLOP_PATTERN_TYPE_BLACK_SUIT = 2;</code>
      *
      * <pre>
      * 全黑
      * </pre>
      */
-    public static final int FLOP_PATTERN_TYPE_BLACK_SUIT_VALUE = 3;
+    public static final int FLOP_PATTERN_TYPE_BLACK_SUIT_VALUE = 2;
     /**
-     * <code>FLOP_PATTERN_TYPE_FLUSH = 4;</code>
-     *
-     * <pre>
-     * 同花，即全红或全黑
-     * </pre>
-     */
-    public static final int FLOP_PATTERN_TYPE_FLUSH_VALUE = 4;
-    /**
-     * <code>FLOP_PATTERN_TYPE_STRAIGHT = 5;</code>
-     *
-     * <pre>
-     * 顺子
-     * </pre>
-     */
-    public static final int FLOP_PATTERN_TYPE_STRAIGHT_VALUE = 5;
-    /**
-     * <code>FLOP_PATTERN_TYPE_ABB = 6;</code>
-     *
-     * <pre>
-     * ABB，即一对带一散牌
-     * </pre>
-     */
-    public static final int FLOP_PATTERN_TYPE_ABB_VALUE = 6;
-    /**
-     * <code>FLOP_PATTERN_TYPE_AXX = 7;</code>
+     * <code>FLOP_PATTERN_TYPE_AXX = 3;</code>
      *
      * <pre>
      * 有A，即三张至少有一张是A
      * </pre>
      */
-    public static final int FLOP_PATTERN_TYPE_AXX_VALUE = 7;
+    public static final int FLOP_PATTERN_TYPE_AXX_VALUE = 3;
     /**
-     * <code>FLOP_PATTERN_TYPE_THREE_OF_A_KIND = 8;</code>
+     * <code>FLOP_PATTERN_TYPE_ABB = 4;</code>
+     *
+     * <pre>
+     * ABB，即一对带一散牌
+     * </pre>
+     */
+    public static final int FLOP_PATTERN_TYPE_ABB_VALUE = 4;
+    /**
+     * <code>FLOP_PATTERN_TYPE_FLUSH = 5;</code>
+     *
+     * <pre>
+     * 同花，即全红或全黑
+     * </pre>
+     */
+    public static final int FLOP_PATTERN_TYPE_FLUSH_VALUE = 5;
+    /**
+     * <code>FLOP_PATTERN_TYPE_STRAIGHT = 6;</code>
+     *
+     * <pre>
+     * 顺子
+     * </pre>
+     */
+    public static final int FLOP_PATTERN_TYPE_STRAIGHT_VALUE = 6;
+    /**
+     * <code>FLOP_PATTERN_TYPE_THREE_OF_A_KIND = 7;</code>
      *
      * <pre>
      * 豹子，即三张牌面大小相同
      * </pre>
      */
-    public static final int FLOP_PATTERN_TYPE_THREE_OF_A_KIND_VALUE = 8;
+    public static final int FLOP_PATTERN_TYPE_THREE_OF_A_KIND_VALUE = 7;
     /**
-     * <code>FLOP_PATTERN_TYPE_QKA = 9;</code>
+     * <code>FLOP_PATTERN_TYPE_QKA = 8;</code>
      *
      * <pre>
      * 天皇家，即同花色的 [Q,K,A]
      * </pre>
      */
-    public static final int FLOP_PATTERN_TYPE_QKA_VALUE = 9;
+    public static final int FLOP_PATTERN_TYPE_QKA_VALUE = 8;
 
 
     public final int getNumber() { return value; }
 
     public static FLOP_PATTERN_TYPE valueOf(int value) {
       switch (value) {
-        case 1: return FLOP_PATTERN_TYPE_HIGH_CARD;
-        case 2: return FLOP_PATTERN_TYPE_RED_SUIT;
-        case 3: return FLOP_PATTERN_TYPE_BLACK_SUIT;
-        case 4: return FLOP_PATTERN_TYPE_FLUSH;
-        case 5: return FLOP_PATTERN_TYPE_STRAIGHT;
-        case 6: return FLOP_PATTERN_TYPE_ABB;
-        case 7: return FLOP_PATTERN_TYPE_AXX;
-        case 8: return FLOP_PATTERN_TYPE_THREE_OF_A_KIND;
-        case 9: return FLOP_PATTERN_TYPE_QKA;
+        case 1: return FLOP_PATTERN_TYPE_RED_SUIT;
+        case 2: return FLOP_PATTERN_TYPE_BLACK_SUIT;
+        case 3: return FLOP_PATTERN_TYPE_AXX;
+        case 4: return FLOP_PATTERN_TYPE_ABB;
+        case 5: return FLOP_PATTERN_TYPE_FLUSH;
+        case 6: return FLOP_PATTERN_TYPE_STRAIGHT;
+        case 7: return FLOP_PATTERN_TYPE_THREE_OF_A_KIND;
+        case 8: return FLOP_PATTERN_TYPE_QKA;
         default: return null;
       }
     }
@@ -3778,7 +3761,7 @@ public final class TexasPokerFlopLotto {
       sNickname_ = "";
       lHandId_ = 0L;
       lWin_ = 0L;
-      eFlopPatternType_ = com.texaspoker.moment.TexasPokerFlopLotto.FLOP_PATTERN_TYPE.FLOP_PATTERN_TYPE_HIGH_CARD;
+      eFlopPatternType_ = com.texaspoker.moment.TexasPokerFlopLotto.FLOP_PATTERN_TYPE.FLOP_PATTERN_TYPE_RED_SUIT;
     }
     private byte memoizedIsInitialized = -1;
     public final boolean isInitialized() {
@@ -3973,7 +3956,7 @@ public final class TexasPokerFlopLotto {
         bitField0_ = (bitField0_ & ~0x00000002);
         lWin_ = 0L;
         bitField0_ = (bitField0_ & ~0x00000004);
-        eFlopPatternType_ = com.texaspoker.moment.TexasPokerFlopLotto.FLOP_PATTERN_TYPE.FLOP_PATTERN_TYPE_HIGH_CARD;
+        eFlopPatternType_ = com.texaspoker.moment.TexasPokerFlopLotto.FLOP_PATTERN_TYPE.FLOP_PATTERN_TYPE_RED_SUIT;
         bitField0_ = (bitField0_ & ~0x00000008);
         return this;
       }
@@ -4248,7 +4231,7 @@ public final class TexasPokerFlopLotto {
         return this;
       }
 
-      private com.texaspoker.moment.TexasPokerFlopLotto.FLOP_PATTERN_TYPE eFlopPatternType_ = com.texaspoker.moment.TexasPokerFlopLotto.FLOP_PATTERN_TYPE.FLOP_PATTERN_TYPE_HIGH_CARD;
+      private com.texaspoker.moment.TexasPokerFlopLotto.FLOP_PATTERN_TYPE eFlopPatternType_ = com.texaspoker.moment.TexasPokerFlopLotto.FLOP_PATTERN_TYPE.FLOP_PATTERN_TYPE_RED_SUIT;
       /**
        * <code>required .texaspoker.FLOP_PATTERN_TYPE eFlopPatternType = 4;</code>
        */
@@ -4278,7 +4261,7 @@ public final class TexasPokerFlopLotto {
        */
       public Builder clearEFlopPatternType() {
         bitField0_ = (bitField0_ & ~0x00000008);
-        eFlopPatternType_ = com.texaspoker.moment.TexasPokerFlopLotto.FLOP_PATTERN_TYPE.FLOP_PATTERN_TYPE_HIGH_CARD;
+        eFlopPatternType_ = com.texaspoker.moment.TexasPokerFlopLotto.FLOP_PATTERN_TYPE.FLOP_PATTERN_TYPE_RED_SUIT;
         onChanged();
         return this;
       }
@@ -4557,7 +4540,7 @@ public final class TexasPokerFlopLotto {
     private void initFields() {
       lBetUnit_ = 0L;
       lBetCount_ = 0L;
-      eFlopPatternType_ = com.texaspoker.moment.TexasPokerFlopLotto.FLOP_PATTERN_TYPE.FLOP_PATTERN_TYPE_HIGH_CARD;
+      eFlopPatternType_ = com.texaspoker.moment.TexasPokerFlopLotto.FLOP_PATTERN_TYPE.FLOP_PATTERN_TYPE_RED_SUIT;
       eFlopLottoBetCurrency_ = com.texaspoker.moment.TexasPokerFlopLotto.FLOP_LOTTO_BET_CURRENCY.FLOP_LOTTO_BET_CURRENCY_COIN;
     }
     private byte memoizedIsInitialized = -1;
@@ -4747,7 +4730,7 @@ public final class TexasPokerFlopLotto {
         bitField0_ = (bitField0_ & ~0x00000001);
         lBetCount_ = 0L;
         bitField0_ = (bitField0_ & ~0x00000002);
-        eFlopPatternType_ = com.texaspoker.moment.TexasPokerFlopLotto.FLOP_PATTERN_TYPE.FLOP_PATTERN_TYPE_HIGH_CARD;
+        eFlopPatternType_ = com.texaspoker.moment.TexasPokerFlopLotto.FLOP_PATTERN_TYPE.FLOP_PATTERN_TYPE_RED_SUIT;
         bitField0_ = (bitField0_ & ~0x00000004);
         eFlopLottoBetCurrency_ = com.texaspoker.moment.TexasPokerFlopLotto.FLOP_LOTTO_BET_CURRENCY.FLOP_LOTTO_BET_CURRENCY_COIN;
         bitField0_ = (bitField0_ & ~0x00000008);
@@ -4958,7 +4941,7 @@ public final class TexasPokerFlopLotto {
         return this;
       }
 
-      private com.texaspoker.moment.TexasPokerFlopLotto.FLOP_PATTERN_TYPE eFlopPatternType_ = com.texaspoker.moment.TexasPokerFlopLotto.FLOP_PATTERN_TYPE.FLOP_PATTERN_TYPE_HIGH_CARD;
+      private com.texaspoker.moment.TexasPokerFlopLotto.FLOP_PATTERN_TYPE eFlopPatternType_ = com.texaspoker.moment.TexasPokerFlopLotto.FLOP_PATTERN_TYPE.FLOP_PATTERN_TYPE_RED_SUIT;
       /**
        * <code>required .texaspoker.FLOP_PATTERN_TYPE eFlopPatternType = 3;</code>
        */
@@ -4988,7 +4971,7 @@ public final class TexasPokerFlopLotto {
        */
       public Builder clearEFlopPatternType() {
         bitField0_ = (bitField0_ & ~0x00000004);
-        eFlopPatternType_ = com.texaspoker.moment.TexasPokerFlopLotto.FLOP_PATTERN_TYPE.FLOP_PATTERN_TYPE_HIGH_CARD;
+        eFlopPatternType_ = com.texaspoker.moment.TexasPokerFlopLotto.FLOP_PATTERN_TYPE.FLOP_PATTERN_TYPE_RED_SUIT;
         onChanged();
         return this;
       }
@@ -6134,7 +6117,7 @@ public final class TexasPokerFlopLotto {
 
     private void initFields() {
       lPatternWin_ = 0L;
-      eHitFlopPatternType_ = com.texaspoker.moment.TexasPokerFlopLotto.FLOP_PATTERN_TYPE.FLOP_PATTERN_TYPE_HIGH_CARD;
+      eHitFlopPatternType_ = com.texaspoker.moment.TexasPokerFlopLotto.FLOP_PATTERN_TYPE.FLOP_PATTERN_TYPE_RED_SUIT;
     }
     private byte memoizedIsInitialized = -1;
     public final boolean isInitialized() {
@@ -6303,7 +6286,7 @@ public final class TexasPokerFlopLotto {
         super.clear();
         lPatternWin_ = 0L;
         bitField0_ = (bitField0_ & ~0x00000001);
-        eHitFlopPatternType_ = com.texaspoker.moment.TexasPokerFlopLotto.FLOP_PATTERN_TYPE.FLOP_PATTERN_TYPE_HIGH_CARD;
+        eHitFlopPatternType_ = com.texaspoker.moment.TexasPokerFlopLotto.FLOP_PATTERN_TYPE.FLOP_PATTERN_TYPE_RED_SUIT;
         bitField0_ = (bitField0_ & ~0x00000002);
         return this;
       }
@@ -6446,7 +6429,7 @@ public final class TexasPokerFlopLotto {
         return this;
       }
 
-      private com.texaspoker.moment.TexasPokerFlopLotto.FLOP_PATTERN_TYPE eHitFlopPatternType_ = com.texaspoker.moment.TexasPokerFlopLotto.FLOP_PATTERN_TYPE.FLOP_PATTERN_TYPE_HIGH_CARD;
+      private com.texaspoker.moment.TexasPokerFlopLotto.FLOP_PATTERN_TYPE eHitFlopPatternType_ = com.texaspoker.moment.TexasPokerFlopLotto.FLOP_PATTERN_TYPE.FLOP_PATTERN_TYPE_RED_SUIT;
       /**
        * <code>required .texaspoker.FLOP_PATTERN_TYPE eHitFlopPatternType = 2;</code>
        *
@@ -6492,7 +6475,7 @@ public final class TexasPokerFlopLotto {
        */
       public Builder clearEHitFlopPatternType() {
         bitField0_ = (bitField0_ & ~0x00000002);
-        eHitFlopPatternType_ = com.texaspoker.moment.TexasPokerFlopLotto.FLOP_PATTERN_TYPE.FLOP_PATTERN_TYPE_HIGH_CARD;
+        eHitFlopPatternType_ = com.texaspoker.moment.TexasPokerFlopLotto.FLOP_PATTERN_TYPE.FLOP_PATTERN_TYPE_RED_SUIT;
         onChanged();
         return this;
       }
@@ -19222,23 +19205,22 @@ public final class TexasPokerFlopLotto {
       "R_CODE_TYPE\"2\n\020CSHelloFlopLotto\022\r\n\005lUuid" +
       "\030\001 \002(\003\022\017\n\007lRoomId\030\002 \002(\003\"U\n\023SCHelloFlopLo",
       "ttoRsp\022-\n\010eErrCode\030\001 \002(\0162\033.texaspoker.ER" +
-      "ROR_CODE_TYPE\022\017\n\007lRoomId\030\002 \002(\003*\253\002\n\021FLOP_" +
-      "PATTERN_TYPE\022\037\n\033FLOP_PATTERN_TYPE_HIGH_C" +
-      "ARD\020\001\022\036\n\032FLOP_PATTERN_TYPE_RED_SUIT\020\002\022 \n" +
-      "\034FLOP_PATTERN_TYPE_BLACK_SUIT\020\003\022\033\n\027FLOP_" +
-      "PATTERN_TYPE_FLUSH\020\004\022\036\n\032FLOP_PATTERN_TYP" +
-      "E_STRAIGHT\020\005\022\031\n\025FLOP_PATTERN_TYPE_ABB\020\006\022" +
-      "\031\n\025FLOP_PATTERN_TYPE_AXX\020\007\022%\n!FLOP_PATTE" +
-      "RN_TYPE_THREE_OF_A_KIND\020\010\022\031\n\025FLOP_PATTER" +
-      "N_TYPE_QKA\020\t*\234\001\n\025FLOP_LOTTO_GAME_STATE\022!",
-      "\n\035FLOP_LOTTO_GAME_STATE_PENDING\020\001\022\037\n\033FLO" +
-      "P_LOTTO_GAME_STATE_START\020\002\022\035\n\031FLOP_LOTTO" +
-      "_GAME_STATE_BET\020\003\022 \n\034FLOP_LOTTO_GAME_STA" +
-      "TE_RESULT\020\004*f\n\027FLOP_LOTTO_BET_CURRENCY\022 " +
-      "\n\034FLOP_LOTTO_BET_CURRENCY_COIN\020\001\022)\n%FLOP" +
-      "_LOTTO_BET_CURRENCY_LEAGUE_CREDIT\020\002B,\n\025c" +
-      "om.texaspoker.momentB\023TexasPokerFlopLott" +
-      "o"
+      "ROR_CODE_TYPE\022\017\n\007lRoomId\030\002 \002(\003*\212\002\n\021FLOP_" +
+      "PATTERN_TYPE\022\036\n\032FLOP_PATTERN_TYPE_RED_SU" +
+      "IT\020\001\022 \n\034FLOP_PATTERN_TYPE_BLACK_SUIT\020\002\022\031" +
+      "\n\025FLOP_PATTERN_TYPE_AXX\020\003\022\031\n\025FLOP_PATTER" +
+      "N_TYPE_ABB\020\004\022\033\n\027FLOP_PATTERN_TYPE_FLUSH\020" +
+      "\005\022\036\n\032FLOP_PATTERN_TYPE_STRAIGHT\020\006\022%\n!FLO" +
+      "P_PATTERN_TYPE_THREE_OF_A_KIND\020\007\022\031\n\025FLOP" +
+      "_PATTERN_TYPE_QKA\020\010*\234\001\n\025FLOP_LOTTO_GAME_" +
+      "STATE\022!\n\035FLOP_LOTTO_GAME_STATE_PENDING\020\001",
+      "\022\037\n\033FLOP_LOTTO_GAME_STATE_START\020\002\022\035\n\031FLO" +
+      "P_LOTTO_GAME_STATE_BET\020\003\022 \n\034FLOP_LOTTO_G" +
+      "AME_STATE_RESULT\020\004*f\n\027FLOP_LOTTO_BET_CUR" +
+      "RENCY\022 \n\034FLOP_LOTTO_BET_CURRENCY_COIN\020\001\022" +
+      ")\n%FLOP_LOTTO_BET_CURRENCY_LEAGUE_CREDIT" +
+      "\020\002B,\n\025com.texaspoker.momentB\023TexasPokerF" +
+      "lopLotto"
     };
     com.google.protobuf.Descriptors.FileDescriptor.InternalDescriptorAssigner assigner =
         new com.google.protobuf.Descriptors.FileDescriptor.    InternalDescriptorAssigner() {

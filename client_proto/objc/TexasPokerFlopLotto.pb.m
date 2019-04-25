@@ -23,13 +23,12 @@ static PBExtensionRegistry* extensionRegistry = nil;
 
 BOOL FLOP_PATTERN_TYPEIsValidValue(FLOP_PATTERN_TYPE value) {
   switch (value) {
-    case FLOP_PATTERN_TYPEFlopPatternTypeHighCard:
     case FLOP_PATTERN_TYPEFlopPatternTypeRedSuit:
     case FLOP_PATTERN_TYPEFlopPatternTypeBlackSuit:
+    case FLOP_PATTERN_TYPEFlopPatternTypeAxx:
+    case FLOP_PATTERN_TYPEFlopPatternTypeAbb:
     case FLOP_PATTERN_TYPEFlopPatternTypeFlush:
     case FLOP_PATTERN_TYPEFlopPatternTypeStraight:
-    case FLOP_PATTERN_TYPEFlopPatternTypeAbb:
-    case FLOP_PATTERN_TYPEFlopPatternTypeAxx:
     case FLOP_PATTERN_TYPEFlopPatternTypeThreeOfAKind:
     case FLOP_PATTERN_TYPEFlopPatternTypeQka:
       return YES;
@@ -1260,7 +1259,7 @@ static FlopLottoRoundHistory* defaultFlopLottoRoundHistoryInstance = nil;
     self.sNickname = @"";
     self.lHandId = 0L;
     self.lWin = 0L;
-    self.eFlopPatternType = FLOP_PATTERN_TYPEFlopPatternTypeHighCard;
+    self.eFlopPatternType = FLOP_PATTERN_TYPEFlopPatternTypeRedSuit;
   }
   return self;
 }
@@ -1568,7 +1567,7 @@ static FlopLottoHighStakeWin* defaultFlopLottoHighStakeWinInstance = nil;
 }
 - (FlopLottoHighStakeWinBuilder*) clearEFlopPatternType {
   result.hasEFlopPatternType = NO;
-  result.eFlopPatternType = FLOP_PATTERN_TYPEFlopPatternTypeHighCard;
+  result.eFlopPatternType = FLOP_PATTERN_TYPEFlopPatternTypeRedSuit;
   return self;
 }
 @end
@@ -1614,7 +1613,7 @@ static FlopLottoHighStakeWin* defaultFlopLottoHighStakeWinInstance = nil;
   if ((self = [super init])) {
     self.lBetUnit = 0L;
     self.lBetCount = 0L;
-    self.eFlopPatternType = FLOP_PATTERN_TYPEFlopPatternTypeHighCard;
+    self.eFlopPatternType = FLOP_PATTERN_TYPEFlopPatternTypeRedSuit;
     self.eFlopLottoBetCurrency = FLOP_LOTTO_BET_CURRENCYFlopLottoBetCurrencyCoin;
   }
   return self;
@@ -1909,7 +1908,7 @@ static FlopLottoBetAction* defaultFlopLottoBetActionInstance = nil;
 }
 - (FlopLottoBetActionBuilder*) clearEFlopPatternType {
   result.hasEFlopPatternType = NO;
-  result.eFlopPatternType = FLOP_PATTERN_TYPEFlopPatternTypeHighCard;
+  result.eFlopPatternType = FLOP_PATTERN_TYPEFlopPatternTypeRedSuit;
   return self;
 }
 - (BOOL) hasEFlopLottoBetCurrency {
@@ -2224,7 +2223,7 @@ static FlopLottoUserResult* defaultFlopLottoUserResultInstance = nil;
 - (id) init {
   if ((self = [super init])) {
     self.lPatternWin = 0L;
-    self.eHitFlopPatternType = FLOP_PATTERN_TYPEFlopPatternTypeHighCard;
+    self.eHitFlopPatternType = FLOP_PATTERN_TYPEFlopPatternTypeRedSuit;
   }
   return self;
 }
@@ -2452,7 +2451,7 @@ static FlopLottoPatternWin* defaultFlopLottoPatternWinInstance = nil;
 }
 - (FlopLottoPatternWinBuilder*) clearEHitFlopPatternType {
   result.hasEHitFlopPatternType = NO;
-  result.eHitFlopPatternType = FLOP_PATTERN_TYPEFlopPatternTypeHighCard;
+  result.eHitFlopPatternType = FLOP_PATTERN_TYPEFlopPatternTypeRedSuit;
   return self;
 }
 @end
