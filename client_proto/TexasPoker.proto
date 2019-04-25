@@ -934,6 +934,7 @@ message GameRoomBaseInfo{
     optional int32 bPotDrawCredit=55;                               //默认为0战绩抽水 1底池抽水
     optional int32 bLookCardTurn=56;                                //依次看牌开关 0不开启 1开启
     optional int32 bLeagueCurrencyPattern=57;                       //是否开启野保险联盟币模式 0不开启 1开启
+    optional int32 bHiddenDecimal=58;                               //是否隐藏小数，默认是 传1。0表示不隐藏小数
 };
 
 
@@ -1045,6 +1046,7 @@ message CSCreateGameRoom{
     optional int32 bChangeByNum=37;                                         //底池抽水是否随人数变化。默认0，不随人数变化
     optional int32 bPotDrawCredit=38;                                       //默认为0战绩抽水 1底池抽水
     optional int32 bLookCardTurn=39;                                        //依次看牌开关 0不开启 1开启
+    optional int32 bHiddenDecimal=40;                                       //是否隐藏小数，默认是 传1。0表示不隐藏小数
 };
 
 message SCCreateGameRoomRsp{

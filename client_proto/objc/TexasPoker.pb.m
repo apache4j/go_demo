@@ -30148,6 +30148,7 @@ static SCSetChatInfoSettingRsp* defaultSCSetChatInfoSettingRspInstance = nil;
 @property SInt32 bPotDrawCredit;
 @property SInt32 bLookCardTurn;
 @property SInt32 bLeagueCurrencyPattern;
+@property SInt32 bHiddenDecimal;
 @end
 
 @implementation GameRoomBaseInfo
@@ -30551,6 +30552,13 @@ static SCSetChatInfoSettingRsp* defaultSCSetChatInfoSettingRspInstance = nil;
   hasBLeagueCurrencyPattern_ = !!value_;
 }
 @synthesize bLeagueCurrencyPattern;
+- (BOOL) hasBHiddenDecimal {
+  return !!hasBHiddenDecimal_;
+}
+- (void) setHasBHiddenDecimal:(BOOL) value_ {
+  hasBHiddenDecimal_ = !!value_;
+}
+@synthesize bHiddenDecimal;
 - (id) init {
   if ((self = [super init])) {
     self.lGameRoomId = 0L;
@@ -30610,6 +30618,7 @@ static SCSetChatInfoSettingRsp* defaultSCSetChatInfoSettingRspInstance = nil;
     self.bPotDrawCredit = 0;
     self.bLookCardTurn = 0;
     self.bLeagueCurrencyPattern = 0;
+    self.bHiddenDecimal = 0;
   }
   return self;
 }
@@ -30833,6 +30842,9 @@ static GameRoomBaseInfo* defaultGameRoomBaseInfoInstance = nil;
   if (self.hasBLeagueCurrencyPattern) {
     [output writeInt32:57 value:self.bLeagueCurrencyPattern];
   }
+  if (self.hasBHiddenDecimal) {
+    [output writeInt32:58 value:self.bHiddenDecimal];
+  }
   [self.unknownFields writeToCodedOutputStream:output];
 }
 - (SInt32) serializedSize {
@@ -31012,6 +31024,9 @@ static GameRoomBaseInfo* defaultGameRoomBaseInfoInstance = nil;
   }
   if (self.hasBLeagueCurrencyPattern) {
     size_ += computeInt32Size(57, self.bLeagueCurrencyPattern);
+  }
+  if (self.hasBHiddenDecimal) {
+    size_ += computeInt32Size(58, self.bHiddenDecimal);
   }
   size_ += self.unknownFields.serializedSize;
   memoizedSerializedSize = size_;
@@ -31222,6 +31237,9 @@ static GameRoomBaseInfo* defaultGameRoomBaseInfoInstance = nil;
   if (self.hasBLeagueCurrencyPattern) {
     [output appendFormat:@"%@%@: %@\n", indent, @"bLeagueCurrencyPattern", [NSNumber numberWithInteger:self.bLeagueCurrencyPattern]];
   }
+  if (self.hasBHiddenDecimal) {
+    [output appendFormat:@"%@%@: %@\n", indent, @"bHiddenDecimal", [NSNumber numberWithInteger:self.bHiddenDecimal]];
+  }
   [self.unknownFields writeDescriptionTo:output withIndent:indent];
 }
 - (BOOL) isEqual:(id)other {
@@ -31347,6 +31365,8 @@ static GameRoomBaseInfo* defaultGameRoomBaseInfoInstance = nil;
       (!self.hasBLookCardTurn || self.bLookCardTurn == otherMessage.bLookCardTurn) &&
       self.hasBLeagueCurrencyPattern == otherMessage.hasBLeagueCurrencyPattern &&
       (!self.hasBLeagueCurrencyPattern || self.bLeagueCurrencyPattern == otherMessage.bLeagueCurrencyPattern) &&
+      self.hasBHiddenDecimal == otherMessage.hasBHiddenDecimal &&
+      (!self.hasBHiddenDecimal || self.bHiddenDecimal == otherMessage.bHiddenDecimal) &&
       (self.unknownFields == otherMessage.unknownFields || (self.unknownFields != nil && [self.unknownFields isEqual:otherMessage.unknownFields]));
 }
 - (NSUInteger) hash {
@@ -31521,6 +31541,9 @@ static GameRoomBaseInfo* defaultGameRoomBaseInfoInstance = nil;
   }
   if (self.hasBLeagueCurrencyPattern) {
     hashCode = hashCode * 31 + [[NSNumber numberWithInteger:self.bLeagueCurrencyPattern] hash];
+  }
+  if (self.hasBHiddenDecimal) {
+    hashCode = hashCode * 31 + [[NSNumber numberWithInteger:self.bHiddenDecimal] hash];
   }
   hashCode = hashCode * 31 + [self.unknownFields hash];
   return hashCode;
@@ -31735,6 +31758,9 @@ static GameRoomBaseInfo* defaultGameRoomBaseInfoInstance = nil;
   }
   if (other.hasBLeagueCurrencyPattern) {
     [self setBLeagueCurrencyPattern:other.bLeagueCurrencyPattern];
+  }
+  if (other.hasBHiddenDecimal) {
+    [self setBHiddenDecimal:other.bHiddenDecimal];
   }
   [self mergeUnknownFields:other.unknownFields];
   return self;
@@ -32003,6 +32029,10 @@ static GameRoomBaseInfo* defaultGameRoomBaseInfoInstance = nil;
       }
       case 456: {
         [self setBLeagueCurrencyPattern:[input readInt32]];
+        break;
+      }
+      case 464: {
+        [self setBHiddenDecimal:[input readInt32]];
         break;
       }
     }
@@ -32932,6 +32962,22 @@ static GameRoomBaseInfo* defaultGameRoomBaseInfoInstance = nil;
 - (GameRoomBaseInfoBuilder*) clearBLeagueCurrencyPattern {
   result.hasBLeagueCurrencyPattern = NO;
   result.bLeagueCurrencyPattern = 0;
+  return self;
+}
+- (BOOL) hasBHiddenDecimal {
+  return result.hasBHiddenDecimal;
+}
+- (SInt32) bHiddenDecimal {
+  return result.bHiddenDecimal;
+}
+- (GameRoomBaseInfoBuilder*) setBHiddenDecimal:(SInt32) value {
+  result.hasBHiddenDecimal = YES;
+  result.bHiddenDecimal = value;
+  return self;
+}
+- (GameRoomBaseInfoBuilder*) clearBHiddenDecimal {
+  result.hasBHiddenDecimal = NO;
+  result.bHiddenDecimal = 0;
   return self;
 }
 @end
@@ -36347,6 +36393,7 @@ static GameRoomInfo* defaultGameRoomInfoInstance = nil;
 @property SInt32 bChangeByNum;
 @property SInt32 bPotDrawCredit;
 @property SInt32 bLookCardTurn;
+@property SInt32 bHiddenDecimal;
 @end
 
 @implementation CSCreateGameRoom
@@ -36619,6 +36666,13 @@ static GameRoomInfo* defaultGameRoomInfoInstance = nil;
   hasBLookCardTurn_ = !!value_;
 }
 @synthesize bLookCardTurn;
+- (BOOL) hasBHiddenDecimal {
+  return !!hasBHiddenDecimal_;
+}
+- (void) setHasBHiddenDecimal:(BOOL) value_ {
+  hasBHiddenDecimal_ = !!value_;
+}
+@synthesize bHiddenDecimal;
 - (id) init {
   if ((self = [super init])) {
     self.uuid = 0L;
@@ -36659,6 +36713,7 @@ static GameRoomInfo* defaultGameRoomInfoInstance = nil;
     self.bChangeByNum = 0;
     self.bPotDrawCredit = 0;
     self.bLookCardTurn = 0;
+    self.bHiddenDecimal = 0;
   }
   return self;
 }
@@ -36836,6 +36891,9 @@ static CSCreateGameRoom* defaultCSCreateGameRoomInstance = nil;
   if (self.hasBLookCardTurn) {
     [output writeInt32:39 value:self.bLookCardTurn];
   }
+  if (self.hasBHiddenDecimal) {
+    [output writeInt32:40 value:self.bHiddenDecimal];
+  }
   [self.unknownFields writeToCodedOutputStream:output];
 }
 - (SInt32) serializedSize {
@@ -36961,6 +37019,9 @@ static CSCreateGameRoom* defaultCSCreateGameRoomInstance = nil;
   }
   if (self.hasBLookCardTurn) {
     size_ += computeInt32Size(39, self.bLookCardTurn);
+  }
+  if (self.hasBHiddenDecimal) {
+    size_ += computeInt32Size(40, self.bHiddenDecimal);
   }
   size_ += self.unknownFields.serializedSize;
   memoizedSerializedSize = size_;
@@ -37117,6 +37178,9 @@ static CSCreateGameRoom* defaultCSCreateGameRoomInstance = nil;
   if (self.hasBLookCardTurn) {
     [output appendFormat:@"%@%@: %@\n", indent, @"bLookCardTurn", [NSNumber numberWithInteger:self.bLookCardTurn]];
   }
+  if (self.hasBHiddenDecimal) {
+    [output appendFormat:@"%@%@: %@\n", indent, @"bHiddenDecimal", [NSNumber numberWithInteger:self.bHiddenDecimal]];
+  }
   [self.unknownFields writeDescriptionTo:output withIndent:indent];
 }
 - (BOOL) isEqual:(id)other {
@@ -37205,6 +37269,8 @@ static CSCreateGameRoom* defaultCSCreateGameRoomInstance = nil;
       (!self.hasBPotDrawCredit || self.bPotDrawCredit == otherMessage.bPotDrawCredit) &&
       self.hasBLookCardTurn == otherMessage.hasBLookCardTurn &&
       (!self.hasBLookCardTurn || self.bLookCardTurn == otherMessage.bLookCardTurn) &&
+      self.hasBHiddenDecimal == otherMessage.hasBHiddenDecimal &&
+      (!self.hasBHiddenDecimal || self.bHiddenDecimal == otherMessage.bHiddenDecimal) &&
       (self.unknownFields == otherMessage.unknownFields || (self.unknownFields != nil && [self.unknownFields isEqual:otherMessage.unknownFields]));
 }
 - (NSUInteger) hash {
@@ -37325,6 +37391,9 @@ static CSCreateGameRoom* defaultCSCreateGameRoomInstance = nil;
   }
   if (self.hasBLookCardTurn) {
     hashCode = hashCode * 31 + [[NSNumber numberWithInteger:self.bLookCardTurn] hash];
+  }
+  if (self.hasBHiddenDecimal) {
+    hashCode = hashCode * 31 + [[NSNumber numberWithInteger:self.bHiddenDecimal] hash];
   }
   hashCode = hashCode * 31 + [self.unknownFields hash];
   return hashCode;
@@ -37489,6 +37558,9 @@ static CSCreateGameRoom* defaultCSCreateGameRoomInstance = nil;
   }
   if (other.hasBLookCardTurn) {
     [self setBLookCardTurn:other.bLookCardTurn];
+  }
+  if (other.hasBHiddenDecimal) {
+    [self setBHiddenDecimal:other.bHiddenDecimal];
   }
   [self mergeUnknownFields:other.unknownFields];
   return self;
@@ -37682,6 +37754,10 @@ static CSCreateGameRoom* defaultCSCreateGameRoomInstance = nil;
       }
       case 312: {
         [self setBLookCardTurn:[input readInt32]];
+        break;
+      }
+      case 320: {
+        [self setBHiddenDecimal:[input readInt32]];
         break;
       }
     }
@@ -38314,6 +38390,22 @@ static CSCreateGameRoom* defaultCSCreateGameRoomInstance = nil;
 - (CSCreateGameRoomBuilder*) clearBLookCardTurn {
   result.hasBLookCardTurn = NO;
   result.bLookCardTurn = 0;
+  return self;
+}
+- (BOOL) hasBHiddenDecimal {
+  return result.hasBHiddenDecimal;
+}
+- (SInt32) bHiddenDecimal {
+  return result.bHiddenDecimal;
+}
+- (CSCreateGameRoomBuilder*) setBHiddenDecimal:(SInt32) value {
+  result.hasBHiddenDecimal = YES;
+  result.bHiddenDecimal = value;
+  return self;
+}
+- (CSCreateGameRoomBuilder*) clearBHiddenDecimal {
+  result.hasBHiddenDecimal = NO;
+  result.bHiddenDecimal = 0;
   return self;
 }
 @end

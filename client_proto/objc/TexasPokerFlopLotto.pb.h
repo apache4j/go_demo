@@ -639,13 +639,17 @@ BOOL FLOP_LOTTO_BET_CURRENCYIsValidValue(FLOP_LOTTO_BET_CURRENCY value);
 @private
   BOOL hasLPatternWin_:1;
   BOOL hasEHitFlopPatternType_:1;
+  BOOL hasEFlopLottoBetCurrency_:1;
   SInt64 lPatternWin;
   FLOP_PATTERN_TYPE eHitFlopPatternType;
+  FLOP_LOTTO_BET_CURRENCY eFlopLottoBetCurrency;
 }
 - (BOOL) hasLPatternWin;
 - (BOOL) hasEHitFlopPatternType;
+- (BOOL) hasEFlopLottoBetCurrency;
 @property (readonly) SInt64 lPatternWin;
 @property (readonly) FLOP_PATTERN_TYPE eHitFlopPatternType;
+@property (readonly) FLOP_LOTTO_BET_CURRENCY eFlopLottoBetCurrency;
 
 + (FlopLottoPatternWin*) defaultInstance;
 - (FlopLottoPatternWin*) defaultInstance;
@@ -691,6 +695,11 @@ BOOL FLOP_LOTTO_BET_CURRENCYIsValidValue(FLOP_LOTTO_BET_CURRENCY value);
 - (FLOP_PATTERN_TYPE) eHitFlopPatternType;
 - (FlopLottoPatternWinBuilder*) setEHitFlopPatternType:(FLOP_PATTERN_TYPE) value;
 - (FlopLottoPatternWinBuilder*) clearEHitFlopPatternType;
+
+- (BOOL) hasEFlopLottoBetCurrency;
+- (FLOP_LOTTO_BET_CURRENCY) eFlopLottoBetCurrency;
+- (FlopLottoPatternWinBuilder*) setEFlopLottoBetCurrency:(FLOP_LOTTO_BET_CURRENCY) value;
+- (FlopLottoPatternWinBuilder*) clearEFlopLottoBetCurrency;
 @end
 
 @interface CSBetFlopLotto : PBGeneratedMessage {

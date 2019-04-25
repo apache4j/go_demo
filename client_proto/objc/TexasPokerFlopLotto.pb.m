@@ -2269,6 +2269,7 @@ static FlopLottoUserResult* defaultFlopLottoUserResultInstance = nil;
 @interface FlopLottoPatternWin ()
 @property SInt64 lPatternWin;
 @property FLOP_PATTERN_TYPE eHitFlopPatternType;
+@property FLOP_LOTTO_BET_CURRENCY eFlopLottoBetCurrency;
 @end
 
 @implementation FlopLottoPatternWin
@@ -2287,10 +2288,18 @@ static FlopLottoUserResult* defaultFlopLottoUserResultInstance = nil;
   hasEHitFlopPatternType_ = !!value_;
 }
 @synthesize eHitFlopPatternType;
+- (BOOL) hasEFlopLottoBetCurrency {
+  return !!hasEFlopLottoBetCurrency_;
+}
+- (void) setHasEFlopLottoBetCurrency:(BOOL) value_ {
+  hasEFlopLottoBetCurrency_ = !!value_;
+}
+@synthesize eFlopLottoBetCurrency;
 - (id) init {
   if ((self = [super init])) {
     self.lPatternWin = 0L;
     self.eHitFlopPatternType = FLOP_PATTERN_TYPEFlopPatternTypeRedSuit;
+    self.eFlopLottoBetCurrency = FLOP_LOTTO_BET_CURRENCYFlopLottoBetCurrencyCoin;
   }
   return self;
 }
@@ -2313,6 +2322,9 @@ static FlopLottoPatternWin* defaultFlopLottoPatternWinInstance = nil;
   if (!self.hasEHitFlopPatternType) {
     return NO;
   }
+  if (!self.hasEFlopLottoBetCurrency) {
+    return NO;
+  }
   return YES;
 }
 - (void) writeToCodedOutputStream:(PBCodedOutputStream*) output {
@@ -2321,6 +2333,9 @@ static FlopLottoPatternWin* defaultFlopLottoPatternWinInstance = nil;
   }
   if (self.hasEHitFlopPatternType) {
     [output writeEnum:2 value:self.eHitFlopPatternType];
+  }
+  if (self.hasEFlopLottoBetCurrency) {
+    [output writeEnum:3 value:self.eFlopLottoBetCurrency];
   }
   [self.unknownFields writeToCodedOutputStream:output];
 }
@@ -2336,6 +2351,9 @@ static FlopLottoPatternWin* defaultFlopLottoPatternWinInstance = nil;
   }
   if (self.hasEHitFlopPatternType) {
     size_ += computeEnumSize(2, self.eHitFlopPatternType);
+  }
+  if (self.hasEFlopLottoBetCurrency) {
+    size_ += computeEnumSize(3, self.eFlopLottoBetCurrency);
   }
   size_ += self.unknownFields.serializedSize;
   memoizedSerializedSize = size_;
@@ -2378,6 +2396,9 @@ static FlopLottoPatternWin* defaultFlopLottoPatternWinInstance = nil;
   if (self.hasEHitFlopPatternType) {
     [output appendFormat:@"%@%@: %d\n", indent, @"eHitFlopPatternType", self.eHitFlopPatternType];
   }
+  if (self.hasEFlopLottoBetCurrency) {
+    [output appendFormat:@"%@%@: %d\n", indent, @"eFlopLottoBetCurrency", self.eFlopLottoBetCurrency];
+  }
   [self.unknownFields writeDescriptionTo:output withIndent:indent];
 }
 - (BOOL) isEqual:(id)other {
@@ -2393,6 +2414,8 @@ static FlopLottoPatternWin* defaultFlopLottoPatternWinInstance = nil;
       (!self.hasLPatternWin || self.lPatternWin == otherMessage.lPatternWin) &&
       self.hasEHitFlopPatternType == otherMessage.hasEHitFlopPatternType &&
       (!self.hasEHitFlopPatternType || self.eHitFlopPatternType == otherMessage.eHitFlopPatternType) &&
+      self.hasEFlopLottoBetCurrency == otherMessage.hasEFlopLottoBetCurrency &&
+      (!self.hasEFlopLottoBetCurrency || self.eFlopLottoBetCurrency == otherMessage.eFlopLottoBetCurrency) &&
       (self.unknownFields == otherMessage.unknownFields || (self.unknownFields != nil && [self.unknownFields isEqual:otherMessage.unknownFields]));
 }
 - (NSUInteger) hash {
@@ -2402,6 +2425,9 @@ static FlopLottoPatternWin* defaultFlopLottoPatternWinInstance = nil;
   }
   if (self.hasEHitFlopPatternType) {
     hashCode = hashCode * 31 + self.eHitFlopPatternType;
+  }
+  if (self.hasEFlopLottoBetCurrency) {
+    hashCode = hashCode * 31 + self.eFlopLottoBetCurrency;
   }
   hashCode = hashCode * 31 + [self.unknownFields hash];
   return hashCode;
@@ -2452,6 +2478,9 @@ static FlopLottoPatternWin* defaultFlopLottoPatternWinInstance = nil;
   if (other.hasEHitFlopPatternType) {
     [self setEHitFlopPatternType:other.eHitFlopPatternType];
   }
+  if (other.hasEFlopLottoBetCurrency) {
+    [self setEFlopLottoBetCurrency:other.eFlopLottoBetCurrency];
+  }
   [self mergeUnknownFields:other.unknownFields];
   return self;
 }
@@ -2483,6 +2512,15 @@ static FlopLottoPatternWin* defaultFlopLottoPatternWinInstance = nil;
           [self setEHitFlopPatternType:value];
         } else {
           [unknownFields mergeVarintField:2 value:value];
+        }
+        break;
+      }
+      case 24: {
+        FLOP_LOTTO_BET_CURRENCY value = (FLOP_LOTTO_BET_CURRENCY)[input readEnum];
+        if (FLOP_LOTTO_BET_CURRENCYIsValidValue(value)) {
+          [self setEFlopLottoBetCurrency:value];
+        } else {
+          [unknownFields mergeVarintField:3 value:value];
         }
         break;
       }
@@ -2519,6 +2557,22 @@ static FlopLottoPatternWin* defaultFlopLottoPatternWinInstance = nil;
 - (FlopLottoPatternWinBuilder*) clearEHitFlopPatternType {
   result.hasEHitFlopPatternType = NO;
   result.eHitFlopPatternType = FLOP_PATTERN_TYPEFlopPatternTypeRedSuit;
+  return self;
+}
+- (BOOL) hasEFlopLottoBetCurrency {
+  return result.hasEFlopLottoBetCurrency;
+}
+- (FLOP_LOTTO_BET_CURRENCY) eFlopLottoBetCurrency {
+  return result.eFlopLottoBetCurrency;
+}
+- (FlopLottoPatternWinBuilder*) setEFlopLottoBetCurrency:(FLOP_LOTTO_BET_CURRENCY) value {
+  result.hasEFlopLottoBetCurrency = YES;
+  result.eFlopLottoBetCurrency = value;
+  return self;
+}
+- (FlopLottoPatternWinBuilder*) clearEFlopLottoBetCurrency {
+  result.hasEFlopLottoBetCurrency = NO;
+  result.eFlopLottoBetCurrency = FLOP_LOTTO_BET_CURRENCYFlopLottoBetCurrencyCoin;
   return self;
 }
 @end
