@@ -1285,6 +1285,19 @@ message SetLeagueDrawTypeResponse{
 }
 
 
+//撑桌号
+message updateLeaguePositionUserRequest{
+    optional int64  uuid=1;
+    required int64 lLeagueID =2;
+    optional int64  lOperatorID=3;
+    optional string sOperatorName=4;                
+    optional int32  iType=5;                                        // 1 添加 2移除          
+}
+
+message updateLeaguePositionUserResponse{
+    required int32 iErrorCode = 1;                                    //成功码 0成功                  
+}
+
 
 //---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
 
@@ -1548,6 +1561,11 @@ service ClubService {
     rpc setLeaguePotDispatch(SetLeaguePotDispatchRequest) returns(SetLeaguePotDispatchResponse);
     rpc setLeagueDrawTypeRequest(SetLeagueDrawTypeRequest) returns(SetLeagueDrawTypeResponse);
     rpc potDrawCredit(PotDrawCreditRequest) returns(PotDrawCreditResponse);
+
+
+    rpc updateLeaguePositionUser(updateLeaguePositionUserRequest) returns(updateLeaguePositionUserResponse)
+
+   
 
     //牛仔
     rpc setCowBoyProportion(SetCowBoyProportionRequest) returns(SetCowBoyProportionResponse);
