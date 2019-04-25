@@ -1563,7 +1563,7 @@ service ClubService {
     rpc potDrawCredit(PotDrawCreditRequest) returns(PotDrawCreditResponse);
 
 
-    rpc updateLeaguePositionUser(updateLeaguePositionUserRequest) returns(updateLeaguePositionUserResponse)
+    rpc updateLeaguePositionUser(updateLeaguePositionUserRequest) returns(updateLeaguePositionUserResponse);
 
    
 
