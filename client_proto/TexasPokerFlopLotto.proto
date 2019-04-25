@@ -44,6 +44,7 @@ message FlopLottoGameInfoLive {
     required FlopLottoGameInfo stFlopLottoGameInfo = 1;
     repeated FlopLottoBetAction vFlopLottoBetActions = 2; // 按玩家、牌型索引下发本轮全部下注数据
     repeated FLOP_PATTERN_TYPE vLimitedFlopPatternTypes = 3; // 本轮已限红牌型，仅针对联盟币
+    repeated FlopLottoBetAction vFlopLottoBetActionSelfs = 4; // 本玩家下注
 }
 
 // 游戏历史数据
