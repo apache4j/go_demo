@@ -412,6 +412,7 @@ static FlopLottoGameInfo* defaultFlopLottoGameInfoInstance = nil;
 @property (strong) FlopLottoGameInfo* stFlopLottoGameInfo;
 @property (strong) NSMutableArray * vFlopLottoBetActionsArray;
 @property (strong) PBAppendableArray * vLimitedFlopPatternTypesArray;
+@property (strong) NSMutableArray * vFlopLottoBetActionSelfsArray;
 @end
 
 @implementation FlopLottoGameInfoLive
@@ -427,6 +428,8 @@ static FlopLottoGameInfo* defaultFlopLottoGameInfoInstance = nil;
 @dynamic vFlopLottoBetActions;
 @synthesize vLimitedFlopPatternTypesArray;
 @dynamic vLimitedFlopPatternTypes;
+@synthesize vFlopLottoBetActionSelfsArray;
+@dynamic vFlopLottoBetActionSelfs;
 - (id) init {
   if ((self = [super init])) {
     self.stFlopLottoGameInfo = [FlopLottoGameInfo defaultInstance];
@@ -457,6 +460,12 @@ static FlopLottoGameInfoLive* defaultFlopLottoGameInfoLiveInstance = nil;
 - (FLOP_PATTERN_TYPE)vLimitedFlopPatternTypesAtIndex:(NSUInteger)index {
   return (FLOP_PATTERN_TYPE)[vLimitedFlopPatternTypesArray enumAtIndex:index];
 }
+- (NSArray *)vFlopLottoBetActionSelfs {
+  return vFlopLottoBetActionSelfsArray;
+}
+- (FlopLottoBetAction*)vFlopLottoBetActionSelfsAtIndex:(NSUInteger)index {
+  return [vFlopLottoBetActionSelfsArray objectAtIndex:index];
+}
 - (BOOL) isInitialized {
   if (!self.hasStFlopLottoGameInfo) {
     return NO;
@@ -472,6 +481,14 @@ static FlopLottoGameInfoLive* defaultFlopLottoGameInfoLiveInstance = nil;
     }
   }];
   if (!isInitvFlopLottoBetActions) return isInitvFlopLottoBetActions;
+  __block BOOL isInitvFlopLottoBetActionSelfs = YES;
+   [self.vFlopLottoBetActionSelfs enumerateObjectsUsingBlock:^(FlopLottoBetAction *element, NSUInteger idx, BOOL *stop) {
+    if (!element.isInitialized) {
+      isInitvFlopLottoBetActionSelfs = NO;
+      *stop = YES;
+    }
+  }];
+  if (!isInitvFlopLottoBetActionSelfs) return isInitvFlopLottoBetActionSelfs;
   return YES;
 }
 - (void) writeToCodedOutputStream:(PBCodedOutputStream*) output {
@@ -486,6 +503,9 @@ static FlopLottoGameInfoLive* defaultFlopLottoGameInfoLiveInstance = nil;
   for (NSUInteger i = 0; i < vLimitedFlopPatternTypesArrayCount; ++i) {
     [output writeEnum:3 value:vLimitedFlopPatternTypesArrayValues[i]];
   }
+  [self.vFlopLottoBetActionSelfsArray enumerateObjectsUsingBlock:^(FlopLottoBetAction *element, NSUInteger idx, BOOL *stop) {
+    [output writeMessage:4 value:element];
+  }];
   [self.unknownFields writeToCodedOutputStream:output];
 }
 - (SInt32) serializedSize {
@@ -511,6 +531,9 @@ static FlopLottoGameInfoLive* defaultFlopLottoGameInfoLiveInstance = nil;
     size_ += dataSize;
     size_ += (SInt32)(1 * count);
   }
+  [self.vFlopLottoBetActionSelfsArray enumerateObjectsUsingBlock:^(FlopLottoBetAction *element, NSUInteger idx, BOOL *stop) {
+    size_ += computeMessageSize(4, element);
+  }];
   size_ += self.unknownFields.serializedSize;
   memoizedSerializedSize = size_;
   return size_;
@@ -561,6 +584,12 @@ static FlopLottoGameInfoLive* defaultFlopLottoGameInfoLiveInstance = nil;
   [self.vLimitedFlopPatternTypesArray enumerateObjectsUsingBlock:^(id element, NSUInteger idx, BOOL *stop) {
     [output appendFormat:@"%@%@: %@\n", indent, @"vLimitedFlopPatternTypes", element];
   }];
+  [self.vFlopLottoBetActionSelfsArray enumerateObjectsUsingBlock:^(FlopLottoBetAction *element, NSUInteger idx, BOOL *stop) {
+    [output appendFormat:@"%@%@ {\n", indent, @"vFlopLottoBetActionSelfs"];
+    [element writeDescriptionTo:output
+                     withIndent:[NSString stringWithFormat:@"%@  ", indent]];
+    [output appendFormat:@"%@}\n", indent];
+  }];
   [self.unknownFields writeDescriptionTo:output withIndent:indent];
 }
 - (BOOL) isEqual:(id)other {
@@ -576,6 +605,7 @@ static FlopLottoGameInfoLive* defaultFlopLottoGameInfoLiveInstance = nil;
       (!self.hasStFlopLottoGameInfo || [self.stFlopLottoGameInfo isEqual:otherMessage.stFlopLottoGameInfo]) &&
       [self.vFlopLottoBetActionsArray isEqualToArray:otherMessage.vFlopLottoBetActionsArray] &&
       [self.vLimitedFlopPatternTypesArray isEqualToArray:otherMessage.vLimitedFlopPatternTypesArray] &&
+      [self.vFlopLottoBetActionSelfsArray isEqualToArray:otherMessage.vFlopLottoBetActionSelfsArray] &&
       (self.unknownFields == otherMessage.unknownFields || (self.unknownFields != nil && [self.unknownFields isEqual:otherMessage.unknownFields]));
 }
 - (NSUInteger) hash {
@@ -588,6 +618,9 @@ static FlopLottoGameInfoLive* defaultFlopLottoGameInfoLiveInstance = nil;
   }];
   [self.vLimitedFlopPatternTypesArray enumerateObjectsUsingBlock:^(NSNumber* element, NSUInteger idx, BOOL *stop) {
     hashCode = hashCode * 31 + element.longValue;
+  }];
+  [self.vFlopLottoBetActionSelfsArray enumerateObjectsUsingBlock:^(FlopLottoBetAction *element, NSUInteger idx, BOOL *stop) {
+    hashCode = hashCode * 31 + [element hash];
   }];
   hashCode = hashCode * 31 + [self.unknownFields hash];
   return hashCode;
@@ -649,6 +682,13 @@ static FlopLottoGameInfoLive* defaultFlopLottoGameInfoLiveInstance = nil;
       [result.vLimitedFlopPatternTypesArray appendArray:other.vLimitedFlopPatternTypesArray];
     }
   }
+  if (other.vFlopLottoBetActionSelfsArray.count > 0) {
+    if (result.vFlopLottoBetActionSelfsArray == nil) {
+      result.vFlopLottoBetActionSelfsArray = [[NSMutableArray alloc] initWithArray:other.vFlopLottoBetActionSelfsArray];
+    } else {
+      [result.vFlopLottoBetActionSelfsArray addObjectsFromArray:other.vFlopLottoBetActionSelfsArray];
+    }
+  }
   [self mergeUnknownFields:other.unknownFields];
   return self;
 }
@@ -692,6 +732,12 @@ static FlopLottoGameInfoLive* defaultFlopLottoGameInfoLiveInstance = nil;
         } else {
           [unknownFields mergeVarintField:3 value:value];
         }
+        break;
+      }
+      case 34: {
+        FlopLottoBetActionBuilder* subBuilder = [FlopLottoBetAction builder];
+        [input readMessage:subBuilder extensionRegistry:extensionRegistry];
+        [self addVFlopLottoBetActionSelfs:[subBuilder buildPartial]];
         break;
       }
     }
@@ -771,6 +817,27 @@ static FlopLottoGameInfoLive* defaultFlopLottoGameInfoLiveInstance = nil;
 }
 - (FlopLottoGameInfoLiveBuilder *)clearVLimitedFlopPatternTypes {
   result.vLimitedFlopPatternTypesArray = nil;
+  return self;
+}
+- (NSMutableArray *)vFlopLottoBetActionSelfs {
+  return result.vFlopLottoBetActionSelfsArray;
+}
+- (FlopLottoBetAction*)vFlopLottoBetActionSelfsAtIndex:(NSUInteger)index {
+  return [result vFlopLottoBetActionSelfsAtIndex:index];
+}
+- (FlopLottoGameInfoLiveBuilder *)addVFlopLottoBetActionSelfs:(FlopLottoBetAction*)value {
+  if (result.vFlopLottoBetActionSelfsArray == nil) {
+    result.vFlopLottoBetActionSelfsArray = [[NSMutableArray alloc]init];
+  }
+  [result.vFlopLottoBetActionSelfsArray addObject:value];
+  return self;
+}
+- (FlopLottoGameInfoLiveBuilder *)setVFlopLottoBetActionSelfsArray:(NSArray *)array {
+  result.vFlopLottoBetActionSelfsArray = [[NSMutableArray alloc]initWithArray:array];
+  return self;
+}
+- (FlopLottoGameInfoLiveBuilder *)clearVFlopLottoBetActionSelfs {
+  result.vFlopLottoBetActionSelfsArray = nil;
   return self;
 }
 @end

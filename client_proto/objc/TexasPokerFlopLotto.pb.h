@@ -264,14 +264,17 @@ BOOL FLOP_LOTTO_BET_CURRENCYIsValidValue(FLOP_LOTTO_BET_CURRENCY value);
   BOOL hasStFlopLottoGameInfo_:1;
   FlopLottoGameInfo* stFlopLottoGameInfo;
   NSMutableArray * vFlopLottoBetActionsArray;
+  NSMutableArray * vFlopLottoBetActionSelfsArray;
   PBAppendableArray * vLimitedFlopPatternTypesArray;
 }
 - (BOOL) hasStFlopLottoGameInfo;
 @property (readonly, strong) FlopLottoGameInfo* stFlopLottoGameInfo;
 @property (readonly, strong) NSArray * vFlopLottoBetActions;
 @property (readonly, strong) PBArray * vLimitedFlopPatternTypes;
+@property (readonly, strong) NSArray * vFlopLottoBetActionSelfs;
 - (FlopLottoBetAction*)vFlopLottoBetActionsAtIndex:(NSUInteger)index;
 - (FLOP_PATTERN_TYPE)vLimitedFlopPatternTypesAtIndex:(NSUInteger)index;
+- (FlopLottoBetAction*)vFlopLottoBetActionSelfsAtIndex:(NSUInteger)index;
 
 + (FlopLottoGameInfoLive*) defaultInstance;
 - (FlopLottoGameInfoLive*) defaultInstance;
@@ -327,6 +330,12 @@ BOOL FLOP_LOTTO_BET_CURRENCYIsValidValue(FLOP_LOTTO_BET_CURRENCY value);
 - (FlopLottoGameInfoLiveBuilder *)setVLimitedFlopPatternTypesArray:(NSArray *)array;
 - (FlopLottoGameInfoLiveBuilder *)setVLimitedFlopPatternTypesValues:(const FLOP_PATTERN_TYPE *)values count:(NSUInteger)count;
 - (FlopLottoGameInfoLiveBuilder *)clearVLimitedFlopPatternTypes;
+
+- (NSMutableArray *)vFlopLottoBetActionSelfs;
+- (FlopLottoBetAction*)vFlopLottoBetActionSelfsAtIndex:(NSUInteger)index;
+- (FlopLottoGameInfoLiveBuilder *)addVFlopLottoBetActionSelfs:(FlopLottoBetAction*)value;
+- (FlopLottoGameInfoLiveBuilder *)setVFlopLottoBetActionSelfsArray:(NSArray *)array;
+- (FlopLottoGameInfoLiveBuilder *)clearVFlopLottoBetActionSelfs;
 @end
 
 @interface FlopLottoRoundHistory : PBGeneratedMessage {
