@@ -7,15 +7,14 @@ option java_outer_classname = "TexasPokerFlopLotto";
 
 // 翻牌圈构成牌型
 enum FLOP_PATTERN_TYPE {
-    FLOP_PATTERN_TYPE_HIGH_CARD = 1; // 高牌
-    FLOP_PATTERN_TYPE_RED_SUIT = 2; // 全红
-    FLOP_PATTERN_TYPE_BLACK_SUIT = 3; // 全黑
-    FLOP_PATTERN_TYPE_FLUSH = 4; // 同花，即全红或全黑
-    FLOP_PATTERN_TYPE_STRAIGHT = 5; // 顺子
-    FLOP_PATTERN_TYPE_ABB = 6; // ABB，即一对带一散牌
-    FLOP_PATTERN_TYPE_AXX = 7; // 有A，即三张至少有一张是A
-    FLOP_PATTERN_TYPE_THREE_OF_A_KIND = 8; // 豹子，即三张牌面大小相同
-    FLOP_PATTERN_TYPE_QKA = 9; // 天皇家，即同花色的 [Q,K,A]
+    FLOP_PATTERN_TYPE_RED_SUIT = 1; // 全红
+    FLOP_PATTERN_TYPE_BLACK_SUIT = 2; // 全黑
+    FLOP_PATTERN_TYPE_AXX = 3; // 有A，即三张至少有一张是A
+    FLOP_PATTERN_TYPE_ABB = 4; // ABB，即一对带一散牌
+    FLOP_PATTERN_TYPE_FLUSH = 5; // 同花，即全红或全黑
+    FLOP_PATTERN_TYPE_STRAIGHT = 6; // 顺子
+    FLOP_PATTERN_TYPE_THREE_OF_A_KIND = 7; // 豹子，即三张牌面大小相同
+    FLOP_PATTERN_TYPE_QKA = 8; // 天皇家，即同花色的 [Q,K,A]
 }
 
 // 游戏状态
