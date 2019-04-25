@@ -82,6 +82,7 @@ message FlopLottoUserResult {
 message FlopLottoPatternWin {
     required int64 lPatternWin = 1; // 盈利
     required FLOP_PATTERN_TYPE eHitFlopPatternType = 2; // 命中牌型
+    required FLOP_LOTTO_BET_CURRENCY eFlopLottoBetCurrency = 3;
 }
 
 ///////////////////////////////////////////////////////////////////////////
