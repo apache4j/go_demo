@@ -538,6 +538,7 @@ message ClubBaseInfo{
     optional int64 lCrbClubShareNum=35;                                 //加勒比俱乐部分成，带小数
     optional int64 lCrbLeagueShareNum=36;                               //加勒比联盟分成，带小数
     optional int32 iCreditStatus=37;                                    //加勒比授信状态，1表示授信被封
+    optional int64 lPotBackRate=38;                                     //底池抽水模式 俱乐部设置比例
 }
 
 

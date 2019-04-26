@@ -1263,15 +1263,30 @@ message PotDrawCreditResponse{
     repeated DrawUserCreditInfo vDrawUserCreditInfos= 2;
 }
 
-//设置底池抽水比例
+//设置底池抽水联盟总比例(默认比例)
 message SetLeaguePotDispatchRequest{
     required int64 lLeagueID =1; 
-    optional double dClubBackNum =2;                                    //
+    optional double dClubBackNum =2;                                    
 }
 message SetLeaguePotDispatchResponse{
     required int32 iErrorCode = 1;                                    //成功码 0成功          
     optional LeagueBaseInfo stLeagueBaseInfo=2;                                     
 }
+
+//设置底池抽水 俱乐部比例
+message SetLeaguePotDispatchByClubRequest{
+    required int64 lLeagueID =1; 
+    optional int64 lClubID = 2;
+    optional double dClubBackNum =3;
+    optional int32  iType = 4;                                        //0单独设置  1随联盟默认设置  (默认值 99999999900)                                  
+}
+message SetLeaguePotDispatchByClubResponse{
+    required int32 iErrorCode = 1;                                    //成功码 0成功          
+    optional LeagueBaseInfo stLeagueBaseInfo=2;                                     
+}
+
+
+
 
 //设置联盟抽水类型
 message SetLeagueDrawTypeRequest{
@@ -1564,7 +1579,7 @@ service ClubService {
 
 
     rpc updateLeaguePositionUser(updateLeaguePositionUserRequest) returns(updateLeaguePositionUserResponse);
-
+    rpc setLeaguePotDispatchByClub(setLeaguePotDispatchByClubRequest) returns(SetLeaguePotDispatchByClubResponse)
    
 
     //牛仔
