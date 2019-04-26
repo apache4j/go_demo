@@ -414,7 +414,16 @@ enum TEXAS_CMD{
     Cmd_CSUpdateClubUserStatus = 417;                      // 冻结和解冻超级联盟下俱乐部成员
     Cmd_CSBullChangeCard = 418;                            // 牛牛换牌
     Cmd_SCSystemUserMsg = 419;                             // 下发玩家信息，刷新联盟币和钻石
-    Cmd_CSGetPokerBullHandResultByRoomId = 420;            // 查询某个房间全部的牌谱信息
+    Cmd_CSBetFlopLotto = 420;                              // 野保险下注
+    Cmd_CSGetFlopLottoGameInfo = 421;                      // 拉取游戏信息
+    Cmd_CSGetFlopLottoGameInfoLive = 422;                  // 拉取游戏实时信息
+    Cmd_CSGetFlopLottoHistoryGames = 423;                  // 拉取历史数据不分页
+    Cmd_CSHelloFlopLotto = 424;                            // 开启弹窗后，前端应定时发送心跳包
+    Cmd_SCPushFlopLottoHighStakeWin = 425;                 // 下发高额赢取数据
+    Cmd_SCPushFlopLottoGameState = 426;                    // 下发游戏状态
+    Cmd_SCPushFlopLottoLiveInfo = 427;                     // 下注动作下发，适于在桌且开启弹窗时
+    Cmd_SCPushFlopLottoLiveInfoLite = 428;                 // 精简信息下发，适于在桌且关闭弹窗时
+    Cmd_CSGetPokerBullHandResultByRoomId = 429;            // 查询某个房间全部的牌谱信息
 
     Cmd_SCRegisterRsp = 1001;			                //用户注册返回包
     Cmd_SCUploadPhoneNumberRsp = 1002;         			//用户登录返回包
@@ -818,8 +827,18 @@ enum TEXAS_CMD{
     Cmd_SCUpdateClubUserStatusRsp = 10417;                     // 冻结和解冻超级联盟下俱乐部成员
     Cmd_SCBullChangeCardRsp = 10418;
     Cmd_CSSystemUserMsgRsp = 10419;                            // 下发玩家信息，刷新联盟币和钻石
-    Cmd_SCGetPokerBullHandResultByRoomIdRsp = 10420;           // 查询某个房间全部的牌谱信息
+    Cmd_SCBetFlopLottoRsp = 10420;
+    Cmd_SCGetFlopLottoGameInfoRsp = 10421;
+    Cmd_SCGetFlopLottoGameInfoLiveRsp = 10422;
+    Cmd_SCGetFlopLottoHistoryGamesRsp = 10423;
+    Cmd_SCHelloFlopLottoRsp = 10424;
+    Cmd_CSPushFlopLottoHighStakeWinRsp = 10425;                 // 下发高额赢取数据
+    Cmd_CSPushFlopLottoGameStateRsp = 10426;                    // 下发游戏状态
+    Cmd_CSPushFlopLottoLiveInfoRsp = 10427;                     // 下注动作下发，适于在桌且开启弹窗时
+    Cmd_CSPushFlopLottoLiveInfoLiteRsp = 10428;                 // 精简信息下发，适于在桌且关闭弹窗时
+    Cmd_SCGetPokerBullHandResultByRoomIdRsp = 10429;           // 查询某个房间全部的牌谱信息
     
+
 
     //小游戏
     Cmd_CSMiniGameStart = 9000;           //游戏开始命令，请求5张牌

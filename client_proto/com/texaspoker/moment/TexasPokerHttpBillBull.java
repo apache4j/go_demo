@@ -15878,7 +15878,7 @@ public final class TexasPokerHttpBillBull {
       "\n)client_proto/TexasPokerHttpBillBull.pr" +
       "oto\022\ntexaspoker\032#client_proto/TexasPoker" +
       "Common.proto\032%client_proto/TexasPokerHtt" +
-      "pUser.proto\032!client_proto/texasPokerBull" +
+      "pUser.proto\032!client_proto/TexasPokerBull" +
       ".proto\"\224\004\n\017BullBillInfoNet\022\017\n\007lBillID\030\001 " +
       "\002(\003\022\025\n\rbOwnerDeleted\030\002 \001(\005\022\021\n\tsRoomName\030" +
       "\003 \001(\t\0229\n\024stCreateUserBaseInfo\030\004 \001(\0132\033.te" +

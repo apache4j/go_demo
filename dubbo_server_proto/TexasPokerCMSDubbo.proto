@@ -1267,6 +1267,19 @@ message createCMSNormlRoomResponse{
 }
 
 
+
+
+//设置底池抽水 俱乐部比例
+message SetCMSLeaguePotDispatchByClubRequest{
+    required int64 lLeagueID =1; 
+    optional int64 lClubID = 2;
+    optional double dClubBackNum =3;
+    optional int32  iType = 4;                                        //0单独设置  1随联盟默认设置  (默认值 99999999900)                                  
+}
+message SetCMSLeaguePotDispatchByClubResponse{
+    required int32 iErrorCode = 1;                                    //成功码 0成功                                         
+}
+
 service CMSService {
     rpc removeClubUser(RemoveClubUserRequest) returns (RemoveClubUserResponse);
     rpc setClubFund(SetClubFundRequest) returns (SetClubFundResponse);
@@ -1338,6 +1351,7 @@ service CMSService {
     rpc setCMSLeagueInsHands(SetCMSLeagueInsHandsRequest) returns(SetCMSLeagueInsHandsResponse);
     rpc setCMSLeaguePotDispatch(SetCMSLeaguePotDispatchRequest) returns(SetCMSLeaguePotDispatchResponse);
     rpc createCMSNormlRoom(createCMSNormlRoomRequest) returns(createCMSNormlRoomResponse);
+    rpc setCMSLeaguePotDispatchByClub(SetCMSLeaguePotDispatchByClubRequest) returns(SetCMSLeaguePotDispatchByClubResponse);
 }
 
 option java_generic_services = true;

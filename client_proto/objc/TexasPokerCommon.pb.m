@@ -13461,6 +13461,7 @@ static Header* defaultHeaderInstance = nil;
 @property SInt64 lCrbClubShareNum;
 @property SInt64 lCrbLeagueShareNum;
 @property SInt32 iCreditStatus;
+@property SInt64 lPotBackRate;
 @end
 
 @implementation ClubBaseInfo
@@ -13714,6 +13715,13 @@ static Header* defaultHeaderInstance = nil;
   hasICreditStatus_ = !!value_;
 }
 @synthesize iCreditStatus;
+- (BOOL) hasLPotBackRate {
+  return !!hasLPotBackRate_;
+}
+- (void) setHasLPotBackRate:(BOOL) value_ {
+  hasLPotBackRate_ = !!value_;
+}
+@synthesize lPotBackRate;
 - (id) init {
   if ((self = [super init])) {
     self.lClubId = 0L;
@@ -13751,6 +13759,7 @@ static Header* defaultHeaderInstance = nil;
     self.lCrbClubShareNum = 0L;
     self.lCrbLeagueShareNum = 0L;
     self.iCreditStatus = 0;
+    self.lPotBackRate = 0L;
   }
   return self;
 }
@@ -13908,6 +13917,9 @@ static ClubBaseInfo* defaultClubBaseInfoInstance = nil;
   if (self.hasICreditStatus) {
     [output writeInt32:37 value:self.iCreditStatus];
   }
+  if (self.hasLPotBackRate) {
+    [output writeInt64:38 value:self.lPotBackRate];
+  }
   [self.unknownFields writeToCodedOutputStream:output];
 }
 - (SInt32) serializedSize {
@@ -14039,6 +14051,9 @@ static ClubBaseInfo* defaultClubBaseInfoInstance = nil;
   }
   if (self.hasICreditStatus) {
     size_ += computeInt32Size(37, self.iCreditStatus);
+  }
+  if (self.hasLPotBackRate) {
+    size_ += computeInt64Size(38, self.lPotBackRate);
   }
   size_ += self.unknownFields.serializedSize;
   memoizedSerializedSize = size_;
@@ -14189,6 +14204,9 @@ static ClubBaseInfo* defaultClubBaseInfoInstance = nil;
   if (self.hasICreditStatus) {
     [output appendFormat:@"%@%@: %@\n", indent, @"iCreditStatus", [NSNumber numberWithInteger:self.iCreditStatus]];
   }
+  if (self.hasLPotBackRate) {
+    [output appendFormat:@"%@%@: %@\n", indent, @"lPotBackRate", [NSNumber numberWithLongLong:self.lPotBackRate]];
+  }
   [self.unknownFields writeDescriptionTo:output withIndent:indent];
 }
 - (BOOL) isEqual:(id)other {
@@ -14272,6 +14290,8 @@ static ClubBaseInfo* defaultClubBaseInfoInstance = nil;
       (!self.hasLCrbLeagueShareNum || self.lCrbLeagueShareNum == otherMessage.lCrbLeagueShareNum) &&
       self.hasICreditStatus == otherMessage.hasICreditStatus &&
       (!self.hasICreditStatus || self.iCreditStatus == otherMessage.iCreditStatus) &&
+      self.hasLPotBackRate == otherMessage.hasLPotBackRate &&
+      (!self.hasLPotBackRate || self.lPotBackRate == otherMessage.lPotBackRate) &&
       (self.unknownFields == otherMessage.unknownFields || (self.unknownFields != nil && [self.unknownFields isEqual:otherMessage.unknownFields]));
 }
 - (NSUInteger) hash {
@@ -14386,6 +14406,9 @@ static ClubBaseInfo* defaultClubBaseInfoInstance = nil;
   }
   if (self.hasICreditStatus) {
     hashCode = hashCode * 31 + [[NSNumber numberWithInteger:self.iCreditStatus] hash];
+  }
+  if (self.hasLPotBackRate) {
+    hashCode = hashCode * 31 + [[NSNumber numberWithLongLong:self.lPotBackRate] hash];
   }
   hashCode = hashCode * 31 + [self.unknownFields hash];
   return hashCode;
@@ -14548,6 +14571,9 @@ static ClubBaseInfo* defaultClubBaseInfoInstance = nil;
   }
   if (other.hasICreditStatus) {
     [self setICreditStatus:other.iCreditStatus];
+  }
+  if (other.hasLPotBackRate) {
+    [self setLPotBackRate:other.lPotBackRate];
   }
   [self mergeUnknownFields:other.unknownFields];
   return self;
@@ -14721,6 +14747,10 @@ static ClubBaseInfo* defaultClubBaseInfoInstance = nil;
       }
       case 296: {
         [self setICreditStatus:[input readInt32]];
+        break;
+      }
+      case 304: {
+        [self setLPotBackRate:[input readInt64]];
         break;
       }
     }
@@ -15340,6 +15370,22 @@ static ClubBaseInfo* defaultClubBaseInfoInstance = nil;
 - (ClubBaseInfoBuilder*) clearICreditStatus {
   result.hasICreditStatus = NO;
   result.iCreditStatus = 0;
+  return self;
+}
+- (BOOL) hasLPotBackRate {
+  return result.hasLPotBackRate;
+}
+- (SInt64) lPotBackRate {
+  return result.lPotBackRate;
+}
+- (ClubBaseInfoBuilder*) setLPotBackRate:(SInt64) value {
+  result.hasLPotBackRate = YES;
+  result.lPotBackRate = value;
+  return self;
+}
+- (ClubBaseInfoBuilder*) clearLPotBackRate {
+  result.hasLPotBackRate = NO;
+  result.lPotBackRate = 0L;
   return self;
 }
 @end

@@ -9,6 +9,8 @@ import "client_proto/TexasPokerOFC.proto";
 import "client_proto/TexasPokerCRB.proto";
 import "client_proto/TexasPokerCowBoy.proto";
 import "client_proto/TexasPokerBull.proto";
+import "client_proto/TexasPokerFlopLotto.proto";
+
 
 package texaspoker;
 
@@ -400,6 +402,48 @@ message CreateGameRoomByCmsResponse{
     optional UserBaseInfoNet stUserBaseInfoNet = 4;               //返回最新数据信息
 }
 
+message PushFlopLottoHighStakeWinRequest{
+    required int64 lRoomId = 1;
+    required int64 uuid = 2;
+    repeated FlopLottoHighStakeWin vFlopLottoHighStakeWins = 3;               
+}
+message PushFlopLottoHighStakeWinResponse{
+    required ERROR_CODE_TYPE eErrCode = 1;          
+}
+
+message PushFlopLottoGameStateRequest{
+    required int64 lRoomId = 1;
+    required int64 uuid=2;   
+    required FlopLottoGameInfo stFlopLottoGameInfo = 3;
+    repeated FlopLottoUserResult vFlopLottoUserResults = 4; //玩家结算后结果
+    repeated FLOP_PATTERN_TYPE vWinFlopPatternType = 5; //获胜区域
+    repeated FlopLottoUserResult vFlopLottoUserResultsBet = 6; //玩家下注结果
+}
+message PushFlopLottoGameStateResponse{
+    required ERROR_CODE_TYPE eErrCode = 1;
+}
+
+message PushFlopLottoLiveInfoRequest{
+    required int64 lRoomId = 1;
+    required int64 uuid=2;
+    repeated FlopLottoBetAction vFlopLottoBetInfos = 3; // 默认单条
+    required int64 lUuid = 4;
+}
+message PushFlopLottoLiveInfoResponse{
+    required ERROR_CODE_TYPE eErrCode = 1;
+}
+
+message PushFlopLottoLiveInfoLiteRequest{
+    required int64 lRoomId = 1;
+    required int64 uuid=2;
+    required int32 lJoinedCount = 3; // 参与玩家数
+    required int64 lCoinBalance = 4; // 游戏币总下注
+    required int64 lCreditBalance = 5; // 联盟币总下注
+}
+message PushFlopLottoLiveInfoLiteResponse{
+    required ERROR_CODE_TYPE eErrCode = 1;
+}
+
 service MsgService {
     rpc pushFriendMsg(FriendMsgRequest) returns (FriendMsgResponse);
     rpc pushClubMsg(ClubMsgRequest) returns (ClubMsgResponse);
@@ -454,6 +498,12 @@ service MsgService {
     rpc pushUserMsg(PushUserMsgRequest) returns (PushUserMsgResponse);
     // 让玩家自动买入的命令，授信申请联盟币，同意后主动下发
     rpc buyInCreditRoom(BuyInCreditRoomRequest) returns (BuyInCreditRoomResponse);
+
+    //野保险
+    rpc pushFlopLottoHighStakeWin(PushFlopLottoHighStakeWinRequest) returns (PushFlopLottoHighStakeWinResponse);//下发高额赢取数据
+    rpc pushFlopLottoGameState(PushFlopLottoGameStateRequest) returns (PushFlopLottoGameStateResponse);// 下发游戏状态
+    rpc pushFlopLottoLiveInfo(PushFlopLottoLiveInfoRequest) returns (PushFlopLottoLiveInfoResponse);//下注动作下发，适于在桌且开启弹窗时
+    rpc pushFlopLottoLiveInfoLite(PushFlopLottoLiveInfoLiteRequest) returns (PushFlopLottoLiveInfoLiteResponse);// 精简信息下发，适于在桌且关闭弹窗时
 };
 
 option java_generic_services = true;

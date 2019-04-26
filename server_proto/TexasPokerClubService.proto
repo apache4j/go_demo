@@ -949,13 +949,14 @@ message SetLeagueInsHandsResponse{
 message CrbDispathInfo{
     required int64 uuid = 1;
     required int64 lClubID= 2;
-    optional int32 bDealer = 3 ;                                      //是否庄家  0 不是  1是
+    optional int32 bDealer = 3 ;                                      //是否庄家  0 不是  1是  (加勒比 牛仔 存在大庄家)
     optional double dBonusCredit = 4;                                 //玩家盈亏
     optional double dRemainStacks = 5;                                //玩家剩余筹码，返币用
     optional int64 lClubBonus = 6;                                    //俱乐部分配  回包携带
     optional int64 lLeagueBonus = 7;                                  //联盟分配    回包携带
     optional int64 lAgentUuid = 8;                                    //代理id     回包携带
     optional int64 lAgentBonus = 9;                                   //代理返水值
+    optional int64 dDrawCredit = 10;                                  //玩家抽水值  牛牛传入(牛牛只进行再分配)
 }
 
 //加勒比再分配
@@ -963,11 +964,11 @@ message CrbDispatchRequest{
     optional int64 lLeagueID= 1;
     optional int64 lRoomID= 2;
     optional string sRoomName = 3;
-    repeated CrbDispathInfo stCrbInfos = 4;
+    repeated CrbDispathInfo stDrawInfos = 4;
 }
 message CrbDispatchResponse{
     required int32 iErrorCode = 1;                                    //成功码 0成功
-    repeated CrbDispathInfo stCrbInfos = 2;
+    repeated CrbDispathInfo stDrawInfos = 2;
 }
 
 //牛仔再分配
@@ -978,6 +979,17 @@ message CowBoyDispatchRequest{
     repeated CrbDispathInfo stCrbInfos = 4;
 }
 message CowBoyDispatchResponse{
+    required int32 iErrorCode = 1;                                    //成功码 0成功
+    repeated CrbDispathInfo stCrbInfos = 2;
+}
+
+message BullDispatchRequest{
+    optional int64 lLeagueID= 1;
+    optional int64 lRoomID= 2;
+    optional string sRoomName = 3;
+    repeated CrbDispathInfo stCrbInfos = 4;
+}
+message BullDispatchResponse{
     required int32 iErrorCode = 1;                                    //成功码 0成功
     repeated CrbDispathInfo stCrbInfos = 2;
 }
@@ -1210,6 +1222,17 @@ message GetCreditLeagueChargeResponse{
      repeated CreditLeagueChargeDetail vDetail=3;         
 }
 
+message RemoveCreditLeagueChargeRequest{
+     required int64 lLeagueID= 1;
+     optional int32 iType = 2;                                      //0战绩抽水  1 底池抽水 
+}
+
+message RemoveCreditLeagueChargeResponse{
+     required int32 iErrorCode = 1;                                 //错误码  
+     optional int64 lLeagueID = 2;
+}
+
+
 //拉取代理信息
 message GetClubAgentInfoRequest{
     required int64 lAgentId= 1;
@@ -1240,15 +1263,30 @@ message PotDrawCreditResponse{
     repeated DrawUserCreditInfo vDrawUserCreditInfos= 2;
 }
 
-//设置底池抽水比例
+//设置底池抽水联盟总比例(默认比例)
 message SetLeaguePotDispatchRequest{
     required int64 lLeagueID =1; 
-    optional double dClubBackNum =2;                                    //
+    optional double dClubBackNum =2;                                    
 }
 message SetLeaguePotDispatchResponse{
     required int32 iErrorCode = 1;                                    //成功码 0成功          
     optional LeagueBaseInfo stLeagueBaseInfo=2;                                     
 }
+
+//设置底池抽水 俱乐部比例
+message SetLeaguePotDispatchByClubRequest{
+    required int64 lLeagueID =1; 
+    optional int64 lClubID = 2;
+    optional double dClubBackNum =3;
+    optional int32  iType = 4;                                        //0单独设置  1随联盟默认设置  (默认值 99999999900)                                  
+}
+message SetLeaguePotDispatchByClubResponse{
+    required int32 iErrorCode = 1;                                    //成功码 0成功          
+    optional LeagueBaseInfo stLeagueBaseInfo=2;                                     
+}
+
+
+
 
 //设置联盟抽水类型
 message SetLeagueDrawTypeRequest{
@@ -1261,6 +1299,19 @@ message SetLeagueDrawTypeResponse{
     optional LeagueBaseInfo stLeagueBaseInfo=2;                                                                     
 }
 
+
+//撑桌号
+message updateLeaguePositionUserRequest{
+    optional int64  uuid=1;
+    required int64 lLeagueID =2;
+    optional int64  lOperatorID=3;
+    optional string sOperatorName=4;                
+    optional int32  iType=5;                                        // 1 添加 2移除          
+}
+
+message updateLeaguePositionUserResponse{
+    required int32 iErrorCode = 1;                                    //成功码 0成功                  
+}
 
 
 //---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
@@ -1514,6 +1565,9 @@ service ClubService {
     rpc setAgentRatio(SetAgentRatioRequest) returns(SetAgentRatioResponse);
     rpc setCreditLeagueCharge(SetCreditLeagueChargeRequest) returns(SetCreditLeagueChargeResponse);
     rpc getCreditLeagueCharge(GetCreditLeagueChargeRequest) returns(GetCreditLeagueChargeResponse);
+    rpc removeCreditLeagueCharge(RemoveCreditLeagueChargeRequest) returns(RemoveCreditLeagueChargeResponse);
+
+
     rpc getClubAgentInfoRequest(GetClubAgentInfoRequest) returns(GetClubAgentInfoResponse);
     rpc systemInsuranceCharge(SystemInsuranceChargeRequest) returns(SystemInsuranceChargeResponse);
 
@@ -1523,10 +1577,18 @@ service ClubService {
     rpc setLeagueDrawTypeRequest(SetLeagueDrawTypeRequest) returns(SetLeagueDrawTypeResponse);
     rpc potDrawCredit(PotDrawCreditRequest) returns(PotDrawCreditResponse);
 
+
+    rpc updateLeaguePositionUser(updateLeaguePositionUserRequest) returns(updateLeaguePositionUserResponse);
+    rpc setLeaguePotDispatchByClub(SetLeaguePotDispatchByClubRequest) returns(SetLeaguePotDispatchByClubResponse);
+   
+
     //牛仔
     rpc setCowBoyProportion(SetCowBoyProportionRequest) returns(SetCowBoyProportionResponse);
     rpc cowBoyDispatch(CowBoyDispatchRequest) returns(CowBoyDispatchResponse);
     rpc isCreditUserFrozen(IsCreditUserFrozenRequest)returns(IsCreditUserFrozenResponse);
+
+    //牛牛
+    rpc bullDispatch(BullDispatchRequest) returns(BullDispatchResponse);
 
     //调试接口
     rpc getClubInfoDebug(GetClubInfoDebugRequest) returns (GetClubInfoDebugResponse);

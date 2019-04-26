@@ -422,6 +422,11 @@ BOOL TEXAS_CMDIsValidValue(TEXAS_CMD value) {
     case TEXAS_CMDCmdCsupdateClubUserStatus:
     case TEXAS_CMDCmdCsbullChangeCard:
     case TEXAS_CMDCmdScsystemUserMsg:
+    case TEXAS_CMDCmdCsbetFlopLotto:
+    case TEXAS_CMDCmdCsgetFlopLottoGameInfo:
+    case TEXAS_CMDCmdCsgetFlopLottoGameInfoLive:
+    case TEXAS_CMDCmdCsgetFlopLottoHistoryGames:
+    case TEXAS_CMDCmdCshelloFlopLotto:
     case TEXAS_CMDCmdScregisterRsp:
     case TEXAS_CMDCmdScuploadPhoneNumberRsp:
     case TEXAS_CMDCmdScuploadVerifyCodeRsp:
@@ -821,6 +826,15 @@ BOOL TEXAS_CMDIsValidValue(TEXAS_CMD value) {
     case TEXAS_CMDCmdScupdateClubUserStatusRsp:
     case TEXAS_CMDCmdScbullChangeCardRsp:
     case TEXAS_CMDCmdCssystemUserMsgRsp:
+    case TEXAS_CMDCmdScbetFlopLottoRsp:
+    case TEXAS_CMDCmdScgetFlopLottoGameInfoRsp:
+    case TEXAS_CMDCmdScgetFlopLottoGameInfoLiveRsp:
+    case TEXAS_CMDCmdScgetFlopLottoHistoryGamesRsp:
+    case TEXAS_CMDCmdScpushFlopLottoHighStakeWinRsp:
+    case TEXAS_CMDCmdScpushFlopLottoGameStateRsp:
+    case TEXAS_CMDCmdScpushFlopLottoLiveInfoRsp:
+    case TEXAS_CMDCmdScpushFlopLottoLiveInfoLiteRsp:
+    case TEXAS_CMDCmdSchelloFlopLottoRsp:
     case TEXAS_CMDCmdCsminiGameStart:
     case TEXAS_CMDCmdCsminiGameChange:
     case TEXAS_CMDCmdCsminiGameDouble:
