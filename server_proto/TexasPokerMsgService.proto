@@ -9,6 +9,8 @@ import "client_proto/TexasPokerOFC.proto";
 import "client_proto/TexasPokerCRB.proto";
 import "client_proto/TexasPokerCowBoy.proto";
 import "client_proto/TexasPokerBull.proto";
+import "client_proto/TexasPokerFlopLotto.proto";
+
 
 package texaspoker;
 
