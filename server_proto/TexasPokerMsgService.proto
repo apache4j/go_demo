@@ -404,7 +404,8 @@ message CreateGameRoomByCmsResponse{
 
 message PushFlopLottoHighStakeWinRequest{
     required int64 lRoomId = 1;
-    repeated FlopLottoHighStakeWin vFlopLottoHighStakeWins = 2;               
+    required int64 uuid = 2;
+    repeated FlopLottoHighStakeWin vFlopLottoHighStakeWins = 3;               
 }
 message PushFlopLottoHighStakeWinResponse{
     required ERROR_CODE_TYPE eErrCode = 1;          
@@ -412,10 +413,11 @@ message PushFlopLottoHighStakeWinResponse{
 
 message PushFlopLottoGameStateRequest{
     required int64 lRoomId = 1;
-    required FlopLottoGameInfo stFlopLottoGameInfo = 2;
-    repeated FlopLottoUserResult vFlopLottoUserResults = 3; //玩家结算后结果
-    repeated FLOP_PATTERN_TYPE vWinFlopPatternType = 4; //获胜区域
-    repeated FlopLottoUserResult vFlopLottoUserResultsBet = 5; //玩家下注结果
+    required int64 uuid=2;   
+    required FlopLottoGameInfo stFlopLottoGameInfo = 3;
+    repeated FlopLottoUserResult vFlopLottoUserResults = 4; //玩家结算后结果
+    repeated FLOP_PATTERN_TYPE vWinFlopPatternType = 5; //获胜区域
+    repeated FlopLottoUserResult vFlopLottoUserResultsBet = 6; //玩家下注结果
 }
 message PushFlopLottoGameStateResponse{
     required ERROR_CODE_TYPE eErrCode = 1;
@@ -423,8 +425,9 @@ message PushFlopLottoGameStateResponse{
 
 message PushFlopLottoLiveInfoRequest{
     required int64 lRoomId = 1;
-    repeated FlopLottoBetAction vFlopLottoBetInfos = 2; // 默认单条
-    required int64 lUuid = 3;
+    required int64 uuid=2;
+    repeated FlopLottoBetAction vFlopLottoBetInfos = 3; // 默认单条
+    required int64 lUuid = 4;
 }
 message PushFlopLottoLiveInfoResponse{
     required ERROR_CODE_TYPE eErrCode = 1;
@@ -432,9 +435,10 @@ message PushFlopLottoLiveInfoResponse{
 
 message PushFlopLottoLiveInfoLiteRequest{
     required int64 lRoomId = 1;
-    required int32 lJoinedCount = 2; // 参与玩家数
-    required int64 lCoinBalance = 3; // 游戏币总下注
-    required int64 lCreditBalance = 4; // 联盟币总下注
+    required int64 uuid=2;
+    required int32 lJoinedCount = 3; // 参与玩家数
+    required int64 lCoinBalance = 4; // 游戏币总下注
+    required int64 lCreditBalance = 5; // 联盟币总下注
 }
 message PushFlopLottoLiveInfoLiteResponse{
     required ERROR_CODE_TYPE eErrCode = 1;
