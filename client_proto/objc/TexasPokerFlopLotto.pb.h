@@ -27,8 +27,8 @@
 @class CSPushFlopLottoGameStateRspBuilder;
 @class CSPushFlopLottoHighStakeWinRsp;
 @class CSPushFlopLottoHighStakeWinRspBuilder;
-@class CSPushFlopLottoLiteLiveInfoRsp;
-@class CSPushFlopLottoLiteLiveInfoRspBuilder;
+@class CSPushFlopLottoLiveInfoLiteRsp;
+@class CSPushFlopLottoLiveInfoLiteRspBuilder;
 @class CSPushFlopLottoLiveInfoRsp;
 @class CSPushFlopLottoLiveInfoRspBuilder;
 @class ClubBaseInfo;
@@ -1719,7 +1719,7 @@ BOOL FLOP_LOTTO_BET_CURRENCYIsValidValue(FLOP_LOTTO_BET_CURRENCY value);
 - (SCPushFlopLottoLiveInfoLiteBuilder*) clearLCreditBalance;
 @end
 
-@interface CSPushFlopLottoLiteLiveInfoRsp : PBGeneratedMessage {
+@interface CSPushFlopLottoLiveInfoLiteRsp : PBGeneratedMessage {
 @private
   BOOL hasEErrCode_:1;
   ERROR_CODE_TYPE eErrCode;
@@ -1727,45 +1727,45 @@ BOOL FLOP_LOTTO_BET_CURRENCYIsValidValue(FLOP_LOTTO_BET_CURRENCY value);
 - (BOOL) hasEErrCode;
 @property (readonly) ERROR_CODE_TYPE eErrCode;
 
-+ (CSPushFlopLottoLiteLiveInfoRsp*) defaultInstance;
-- (CSPushFlopLottoLiteLiveInfoRsp*) defaultInstance;
++ (CSPushFlopLottoLiveInfoLiteRsp*) defaultInstance;
+- (CSPushFlopLottoLiveInfoLiteRsp*) defaultInstance;
 
 - (BOOL) isInitialized;
 - (void) writeToCodedOutputStream:(PBCodedOutputStream*) output;
-- (CSPushFlopLottoLiteLiveInfoRspBuilder*) builder;
-+ (CSPushFlopLottoLiteLiveInfoRspBuilder*) builder;
-+ (CSPushFlopLottoLiteLiveInfoRspBuilder*) builderWithPrototype:(CSPushFlopLottoLiteLiveInfoRsp*) prototype;
-- (CSPushFlopLottoLiteLiveInfoRspBuilder*) toBuilder;
+- (CSPushFlopLottoLiveInfoLiteRspBuilder*) builder;
++ (CSPushFlopLottoLiveInfoLiteRspBuilder*) builder;
++ (CSPushFlopLottoLiveInfoLiteRspBuilder*) builderWithPrototype:(CSPushFlopLottoLiveInfoLiteRsp*) prototype;
+- (CSPushFlopLottoLiveInfoLiteRspBuilder*) toBuilder;
 
-+ (CSPushFlopLottoLiteLiveInfoRsp*) parseFromData:(NSData*) data;
-+ (CSPushFlopLottoLiteLiveInfoRsp*) parseFromData:(NSData*) data extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
-+ (CSPushFlopLottoLiteLiveInfoRsp*) parseFromInputStream:(NSInputStream*) input;
-+ (CSPushFlopLottoLiteLiveInfoRsp*) parseFromInputStream:(NSInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
-+ (CSPushFlopLottoLiteLiveInfoRsp*) parseFromCodedInputStream:(PBCodedInputStream*) input;
-+ (CSPushFlopLottoLiteLiveInfoRsp*) parseFromCodedInputStream:(PBCodedInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
++ (CSPushFlopLottoLiveInfoLiteRsp*) parseFromData:(NSData*) data;
++ (CSPushFlopLottoLiveInfoLiteRsp*) parseFromData:(NSData*) data extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
++ (CSPushFlopLottoLiveInfoLiteRsp*) parseFromInputStream:(NSInputStream*) input;
++ (CSPushFlopLottoLiveInfoLiteRsp*) parseFromInputStream:(NSInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
++ (CSPushFlopLottoLiveInfoLiteRsp*) parseFromCodedInputStream:(PBCodedInputStream*) input;
++ (CSPushFlopLottoLiveInfoLiteRsp*) parseFromCodedInputStream:(PBCodedInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
 @end
 
-@interface CSPushFlopLottoLiteLiveInfoRspBuilder : PBGeneratedMessageBuilder {
+@interface CSPushFlopLottoLiveInfoLiteRspBuilder : PBGeneratedMessageBuilder {
 @private
-  CSPushFlopLottoLiteLiveInfoRsp* result;
+  CSPushFlopLottoLiveInfoLiteRsp* result;
 }
 
-- (CSPushFlopLottoLiteLiveInfoRsp*) defaultInstance;
+- (CSPushFlopLottoLiveInfoLiteRsp*) defaultInstance;
 
-- (CSPushFlopLottoLiteLiveInfoRspBuilder*) clear;
-- (CSPushFlopLottoLiteLiveInfoRspBuilder*) clone;
+- (CSPushFlopLottoLiveInfoLiteRspBuilder*) clear;
+- (CSPushFlopLottoLiveInfoLiteRspBuilder*) clone;
 
-- (CSPushFlopLottoLiteLiveInfoRsp*) build;
-- (CSPushFlopLottoLiteLiveInfoRsp*) buildPartial;
+- (CSPushFlopLottoLiveInfoLiteRsp*) build;
+- (CSPushFlopLottoLiveInfoLiteRsp*) buildPartial;
 
-- (CSPushFlopLottoLiteLiveInfoRspBuilder*) mergeFrom:(CSPushFlopLottoLiteLiveInfoRsp*) other;
-- (CSPushFlopLottoLiteLiveInfoRspBuilder*) mergeFromCodedInputStream:(PBCodedInputStream*) input;
-- (CSPushFlopLottoLiteLiveInfoRspBuilder*) mergeFromCodedInputStream:(PBCodedInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
+- (CSPushFlopLottoLiveInfoLiteRspBuilder*) mergeFrom:(CSPushFlopLottoLiveInfoLiteRsp*) other;
+- (CSPushFlopLottoLiveInfoLiteRspBuilder*) mergeFromCodedInputStream:(PBCodedInputStream*) input;
+- (CSPushFlopLottoLiveInfoLiteRspBuilder*) mergeFromCodedInputStream:(PBCodedInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
 
 - (BOOL) hasEErrCode;
 - (ERROR_CODE_TYPE) eErrCode;
-- (CSPushFlopLottoLiteLiveInfoRspBuilder*) setEErrCode:(ERROR_CODE_TYPE) value;
-- (CSPushFlopLottoLiteLiveInfoRspBuilder*) clearEErrCode;
+- (CSPushFlopLottoLiveInfoLiteRspBuilder*) setEErrCode:(ERROR_CODE_TYPE) value;
+- (CSPushFlopLottoLiveInfoLiteRspBuilder*) clearEErrCode;
 @end
 
 @interface CSHelloFlopLotto : PBGeneratedMessage {

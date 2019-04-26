@@ -7373,11 +7373,11 @@ static SCPushFlopLottoLiveInfoLite* defaultSCPushFlopLottoLiveInfoLiteInstance =
 }
 @end
 
-@interface CSPushFlopLottoLiteLiveInfoRsp ()
+@interface CSPushFlopLottoLiveInfoLiteRsp ()
 @property ERROR_CODE_TYPE eErrCode;
 @end
 
-@implementation CSPushFlopLottoLiteLiveInfoRsp
+@implementation CSPushFlopLottoLiveInfoLiteRsp
 
 - (BOOL) hasEErrCode {
   return !!hasEErrCode_;
@@ -7392,17 +7392,17 @@ static SCPushFlopLottoLiveInfoLite* defaultSCPushFlopLottoLiveInfoLiteInstance =
   }
   return self;
 }
-static CSPushFlopLottoLiteLiveInfoRsp* defaultCSPushFlopLottoLiteLiveInfoRspInstance = nil;
+static CSPushFlopLottoLiveInfoLiteRsp* defaultCSPushFlopLottoLiveInfoLiteRspInstance = nil;
 + (void) initialize {
-  if (self == [CSPushFlopLottoLiteLiveInfoRsp class]) {
-    defaultCSPushFlopLottoLiteLiveInfoRspInstance = [[CSPushFlopLottoLiteLiveInfoRsp alloc] init];
+  if (self == [CSPushFlopLottoLiveInfoLiteRsp class]) {
+    defaultCSPushFlopLottoLiveInfoLiteRspInstance = [[CSPushFlopLottoLiveInfoLiteRsp alloc] init];
   }
 }
-+ (CSPushFlopLottoLiteLiveInfoRsp*) defaultInstance {
-  return defaultCSPushFlopLottoLiteLiveInfoRspInstance;
++ (CSPushFlopLottoLiveInfoLiteRsp*) defaultInstance {
+  return defaultCSPushFlopLottoLiveInfoLiteRspInstance;
 }
-- (CSPushFlopLottoLiteLiveInfoRsp*) defaultInstance {
-  return defaultCSPushFlopLottoLiteLiveInfoRspInstance;
+- (CSPushFlopLottoLiveInfoLiteRsp*) defaultInstance {
+  return defaultCSPushFlopLottoLiveInfoLiteRspInstance;
 }
 - (BOOL) isInitialized {
   if (!self.hasEErrCode) {
@@ -7430,35 +7430,35 @@ static CSPushFlopLottoLiteLiveInfoRsp* defaultCSPushFlopLottoLiteLiveInfoRspInst
   memoizedSerializedSize = size_;
   return size_;
 }
-+ (CSPushFlopLottoLiteLiveInfoRsp*) parseFromData:(NSData*) data {
-  return (CSPushFlopLottoLiteLiveInfoRsp*)[[[CSPushFlopLottoLiteLiveInfoRsp builder] mergeFromData:data] build];
++ (CSPushFlopLottoLiveInfoLiteRsp*) parseFromData:(NSData*) data {
+  return (CSPushFlopLottoLiveInfoLiteRsp*)[[[CSPushFlopLottoLiveInfoLiteRsp builder] mergeFromData:data] build];
 }
-+ (CSPushFlopLottoLiteLiveInfoRsp*) parseFromData:(NSData*) data extensionRegistry:(PBExtensionRegistry*) extensionRegistry {
-  return (CSPushFlopLottoLiteLiveInfoRsp*)[[[CSPushFlopLottoLiteLiveInfoRsp builder] mergeFromData:data extensionRegistry:extensionRegistry] build];
++ (CSPushFlopLottoLiveInfoLiteRsp*) parseFromData:(NSData*) data extensionRegistry:(PBExtensionRegistry*) extensionRegistry {
+  return (CSPushFlopLottoLiveInfoLiteRsp*)[[[CSPushFlopLottoLiveInfoLiteRsp builder] mergeFromData:data extensionRegistry:extensionRegistry] build];
 }
-+ (CSPushFlopLottoLiteLiveInfoRsp*) parseFromInputStream:(NSInputStream*) input {
-  return (CSPushFlopLottoLiteLiveInfoRsp*)[[[CSPushFlopLottoLiteLiveInfoRsp builder] mergeFromInputStream:input] build];
++ (CSPushFlopLottoLiveInfoLiteRsp*) parseFromInputStream:(NSInputStream*) input {
+  return (CSPushFlopLottoLiveInfoLiteRsp*)[[[CSPushFlopLottoLiveInfoLiteRsp builder] mergeFromInputStream:input] build];
 }
-+ (CSPushFlopLottoLiteLiveInfoRsp*) parseFromInputStream:(NSInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry {
-  return (CSPushFlopLottoLiteLiveInfoRsp*)[[[CSPushFlopLottoLiteLiveInfoRsp builder] mergeFromInputStream:input extensionRegistry:extensionRegistry] build];
++ (CSPushFlopLottoLiveInfoLiteRsp*) parseFromInputStream:(NSInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry {
+  return (CSPushFlopLottoLiveInfoLiteRsp*)[[[CSPushFlopLottoLiveInfoLiteRsp builder] mergeFromInputStream:input extensionRegistry:extensionRegistry] build];
 }
-+ (CSPushFlopLottoLiteLiveInfoRsp*) parseFromCodedInputStream:(PBCodedInputStream*) input {
-  return (CSPushFlopLottoLiteLiveInfoRsp*)[[[CSPushFlopLottoLiteLiveInfoRsp builder] mergeFromCodedInputStream:input] build];
++ (CSPushFlopLottoLiveInfoLiteRsp*) parseFromCodedInputStream:(PBCodedInputStream*) input {
+  return (CSPushFlopLottoLiveInfoLiteRsp*)[[[CSPushFlopLottoLiveInfoLiteRsp builder] mergeFromCodedInputStream:input] build];
 }
-+ (CSPushFlopLottoLiteLiveInfoRsp*) parseFromCodedInputStream:(PBCodedInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry {
-  return (CSPushFlopLottoLiteLiveInfoRsp*)[[[CSPushFlopLottoLiteLiveInfoRsp builder] mergeFromCodedInputStream:input extensionRegistry:extensionRegistry] build];
++ (CSPushFlopLottoLiveInfoLiteRsp*) parseFromCodedInputStream:(PBCodedInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry {
+  return (CSPushFlopLottoLiveInfoLiteRsp*)[[[CSPushFlopLottoLiveInfoLiteRsp builder] mergeFromCodedInputStream:input extensionRegistry:extensionRegistry] build];
 }
-+ (CSPushFlopLottoLiteLiveInfoRspBuilder*) builder {
-  return [[CSPushFlopLottoLiteLiveInfoRspBuilder alloc] init];
++ (CSPushFlopLottoLiveInfoLiteRspBuilder*) builder {
+  return [[CSPushFlopLottoLiveInfoLiteRspBuilder alloc] init];
 }
-+ (CSPushFlopLottoLiteLiveInfoRspBuilder*) builderWithPrototype:(CSPushFlopLottoLiteLiveInfoRsp*) prototype {
-  return [[CSPushFlopLottoLiteLiveInfoRsp builder] mergeFrom:prototype];
++ (CSPushFlopLottoLiveInfoLiteRspBuilder*) builderWithPrototype:(CSPushFlopLottoLiveInfoLiteRsp*) prototype {
+  return [[CSPushFlopLottoLiveInfoLiteRsp builder] mergeFrom:prototype];
 }
-- (CSPushFlopLottoLiteLiveInfoRspBuilder*) builder {
-  return [CSPushFlopLottoLiteLiveInfoRsp builder];
+- (CSPushFlopLottoLiveInfoLiteRspBuilder*) builder {
+  return [CSPushFlopLottoLiveInfoLiteRsp builder];
 }
-- (CSPushFlopLottoLiteLiveInfoRspBuilder*) toBuilder {
-  return [CSPushFlopLottoLiteLiveInfoRsp builderWithPrototype:self];
+- (CSPushFlopLottoLiveInfoLiteRspBuilder*) toBuilder {
+  return [CSPushFlopLottoLiveInfoLiteRsp builderWithPrototype:self];
 }
 - (void) writeDescriptionTo:(NSMutableString*) output withIndent:(NSString*) indent {
   if (self.hasEErrCode) {
@@ -7470,10 +7470,10 @@ static CSPushFlopLottoLiteLiveInfoRsp* defaultCSPushFlopLottoLiteLiveInfoRspInst
   if (other == self) {
     return YES;
   }
-  if (![other isKindOfClass:[CSPushFlopLottoLiteLiveInfoRsp class]]) {
+  if (![other isKindOfClass:[CSPushFlopLottoLiveInfoLiteRsp class]]) {
     return NO;
   }
-  CSPushFlopLottoLiteLiveInfoRsp *otherMessage = other;
+  CSPushFlopLottoLiveInfoLiteRsp *otherMessage = other;
   return
       self.hasEErrCode == otherMessage.hasEErrCode &&
       (!self.hasEErrCode || self.eErrCode == otherMessage.eErrCode) &&
@@ -7489,42 +7489,42 @@ static CSPushFlopLottoLiteLiveInfoRsp* defaultCSPushFlopLottoLiteLiveInfoRspInst
 }
 @end
 
-@interface CSPushFlopLottoLiteLiveInfoRspBuilder()
-@property (strong) CSPushFlopLottoLiteLiveInfoRsp* result;
+@interface CSPushFlopLottoLiveInfoLiteRspBuilder()
+@property (strong) CSPushFlopLottoLiveInfoLiteRsp* result;
 @end
 
-@implementation CSPushFlopLottoLiteLiveInfoRspBuilder
+@implementation CSPushFlopLottoLiveInfoLiteRspBuilder
 @synthesize result;
 - (id) init {
   if ((self = [super init])) {
-    self.result = [[CSPushFlopLottoLiteLiveInfoRsp alloc] init];
+    self.result = [[CSPushFlopLottoLiveInfoLiteRsp alloc] init];
   }
   return self;
 }
 - (PBGeneratedMessage*) internalGetResult {
   return result;
 }
-- (CSPushFlopLottoLiteLiveInfoRspBuilder*) clear {
-  self.result = [[CSPushFlopLottoLiteLiveInfoRsp alloc] init];
+- (CSPushFlopLottoLiveInfoLiteRspBuilder*) clear {
+  self.result = [[CSPushFlopLottoLiveInfoLiteRsp alloc] init];
   return self;
 }
-- (CSPushFlopLottoLiteLiveInfoRspBuilder*) clone {
-  return [CSPushFlopLottoLiteLiveInfoRsp builderWithPrototype:result];
+- (CSPushFlopLottoLiveInfoLiteRspBuilder*) clone {
+  return [CSPushFlopLottoLiveInfoLiteRsp builderWithPrototype:result];
 }
-- (CSPushFlopLottoLiteLiveInfoRsp*) defaultInstance {
-  return [CSPushFlopLottoLiteLiveInfoRsp defaultInstance];
+- (CSPushFlopLottoLiveInfoLiteRsp*) defaultInstance {
+  return [CSPushFlopLottoLiveInfoLiteRsp defaultInstance];
 }
-- (CSPushFlopLottoLiteLiveInfoRsp*) build {
+- (CSPushFlopLottoLiveInfoLiteRsp*) build {
   [self checkInitialized];
   return [self buildPartial];
 }
-- (CSPushFlopLottoLiteLiveInfoRsp*) buildPartial {
-  CSPushFlopLottoLiteLiveInfoRsp* returnMe = result;
+- (CSPushFlopLottoLiveInfoLiteRsp*) buildPartial {
+  CSPushFlopLottoLiveInfoLiteRsp* returnMe = result;
   self.result = nil;
   return returnMe;
 }
-- (CSPushFlopLottoLiteLiveInfoRspBuilder*) mergeFrom:(CSPushFlopLottoLiteLiveInfoRsp*) other {
-  if (other == [CSPushFlopLottoLiteLiveInfoRsp defaultInstance]) {
+- (CSPushFlopLottoLiveInfoLiteRspBuilder*) mergeFrom:(CSPushFlopLottoLiveInfoLiteRsp*) other {
+  if (other == [CSPushFlopLottoLiveInfoLiteRsp defaultInstance]) {
     return self;
   }
   if (other.hasEErrCode) {
@@ -7533,10 +7533,10 @@ static CSPushFlopLottoLiteLiveInfoRsp* defaultCSPushFlopLottoLiteLiveInfoRspInst
   [self mergeUnknownFields:other.unknownFields];
   return self;
 }
-- (CSPushFlopLottoLiteLiveInfoRspBuilder*) mergeFromCodedInputStream:(PBCodedInputStream*) input {
+- (CSPushFlopLottoLiveInfoLiteRspBuilder*) mergeFromCodedInputStream:(PBCodedInputStream*) input {
   return [self mergeFromCodedInputStream:input extensionRegistry:[PBExtensionRegistry emptyRegistry]];
 }
-- (CSPushFlopLottoLiteLiveInfoRspBuilder*) mergeFromCodedInputStream:(PBCodedInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry {
+- (CSPushFlopLottoLiveInfoLiteRspBuilder*) mergeFromCodedInputStream:(PBCodedInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry {
   PBUnknownFieldSetBuilder* unknownFields = [PBUnknownFieldSet builderWithUnknownFields:self.unknownFields];
   while (YES) {
     SInt32 tag = [input readTag];
@@ -7569,12 +7569,12 @@ static CSPushFlopLottoLiteLiveInfoRsp* defaultCSPushFlopLottoLiteLiveInfoRspInst
 - (ERROR_CODE_TYPE) eErrCode {
   return result.eErrCode;
 }
-- (CSPushFlopLottoLiteLiveInfoRspBuilder*) setEErrCode:(ERROR_CODE_TYPE) value {
+- (CSPushFlopLottoLiveInfoLiteRspBuilder*) setEErrCode:(ERROR_CODE_TYPE) value {
   result.hasEErrCode = YES;
   result.eErrCode = value;
   return self;
 }
-- (CSPushFlopLottoLiteLiveInfoRspBuilder*) clearEErrCode {
+- (CSPushFlopLottoLiveInfoLiteRspBuilder*) clearEErrCode {
   result.hasEErrCode = NO;
   result.eErrCode = ERROR_CODE_TYPEErrorCodeTypeSuccess;
   return self;

@@ -18752,8 +18752,8 @@ public final class TexasPokerFlopLotto {
     // @@protoc_insertion_point(class_scope:texaspoker.SCPushFlopLottoLiveInfoLite)
   }
 
-  public interface CSPushFlopLottoLiteLiveInfoRspOrBuilder extends
-      // @@protoc_insertion_point(interface_extends:texaspoker.CSPushFlopLottoLiteLiveInfoRsp)
+  public interface CSPushFlopLottoLiveInfoLiteRspOrBuilder extends
+      // @@protoc_insertion_point(interface_extends:texaspoker.CSPushFlopLottoLiveInfoLiteRsp)
       com.google.protobuf.MessageOrBuilder {
 
     /**
@@ -18766,25 +18766,25 @@ public final class TexasPokerFlopLotto {
     com.texaspoker.moment.TexasPokerCommon.ERROR_CODE_TYPE getEErrCode();
   }
   /**
-   * Protobuf type {@code texaspoker.CSPushFlopLottoLiteLiveInfoRsp}
+   * Protobuf type {@code texaspoker.CSPushFlopLottoLiveInfoLiteRsp}
    */
-  public static final class CSPushFlopLottoLiteLiveInfoRsp extends
+  public static final class CSPushFlopLottoLiveInfoLiteRsp extends
       com.google.protobuf.GeneratedMessage implements
-      // @@protoc_insertion_point(message_implements:texaspoker.CSPushFlopLottoLiteLiveInfoRsp)
-      CSPushFlopLottoLiteLiveInfoRspOrBuilder {
-    // Use CSPushFlopLottoLiteLiveInfoRsp.newBuilder() to construct.
-    private CSPushFlopLottoLiteLiveInfoRsp(com.google.protobuf.GeneratedMessage.Builder<?> builder) {
+      // @@protoc_insertion_point(message_implements:texaspoker.CSPushFlopLottoLiveInfoLiteRsp)
+      CSPushFlopLottoLiveInfoLiteRspOrBuilder {
+    // Use CSPushFlopLottoLiveInfoLiteRsp.newBuilder() to construct.
+    private CSPushFlopLottoLiveInfoLiteRsp(com.google.protobuf.GeneratedMessage.Builder<?> builder) {
       super(builder);
       this.unknownFields = builder.getUnknownFields();
     }
-    private CSPushFlopLottoLiteLiveInfoRsp(boolean noInit) { this.unknownFields = com.google.protobuf.UnknownFieldSet.getDefaultInstance(); }
+    private CSPushFlopLottoLiveInfoLiteRsp(boolean noInit) { this.unknownFields = com.google.protobuf.UnknownFieldSet.getDefaultInstance(); }
 
-    private static final CSPushFlopLottoLiteLiveInfoRsp defaultInstance;
-    public static CSPushFlopLottoLiteLiveInfoRsp getDefaultInstance() {
+    private static final CSPushFlopLottoLiveInfoLiteRsp defaultInstance;
+    public static CSPushFlopLottoLiveInfoLiteRsp getDefaultInstance() {
       return defaultInstance;
     }
 
-    public CSPushFlopLottoLiteLiveInfoRsp getDefaultInstanceForType() {
+    public CSPushFlopLottoLiveInfoLiteRsp getDefaultInstanceForType() {
       return defaultInstance;
     }
 
@@ -18794,7 +18794,7 @@ public final class TexasPokerFlopLotto {
         getUnknownFields() {
       return this.unknownFields;
     }
-    private CSPushFlopLottoLiteLiveInfoRsp(
+    private CSPushFlopLottoLiveInfoLiteRsp(
         com.google.protobuf.CodedInputStream input,
         com.google.protobuf.ExtensionRegistryLite extensionRegistry)
         throws com.google.protobuf.InvalidProtocolBufferException {
@@ -18842,28 +18842,28 @@ public final class TexasPokerFlopLotto {
     }
     public static final com.google.protobuf.Descriptors.Descriptor
         getDescriptor() {
-      return com.texaspoker.moment.TexasPokerFlopLotto.internal_static_texaspoker_CSPushFlopLottoLiteLiveInfoRsp_descriptor;
+      return com.texaspoker.moment.TexasPokerFlopLotto.internal_static_texaspoker_CSPushFlopLottoLiveInfoLiteRsp_descriptor;
     }
 
     protected com.google.protobuf.GeneratedMessage.FieldAccessorTable
         internalGetFieldAccessorTable() {
-      return com.texaspoker.moment.TexasPokerFlopLotto.internal_static_texaspoker_CSPushFlopLottoLiteLiveInfoRsp_fieldAccessorTable
+      return com.texaspoker.moment.TexasPokerFlopLotto.internal_static_texaspoker_CSPushFlopLottoLiveInfoLiteRsp_fieldAccessorTable
           .ensureFieldAccessorsInitialized(
-              com.texaspoker.moment.TexasPokerFlopLotto.CSPushFlopLottoLiteLiveInfoRsp.class, com.texaspoker.moment.TexasPokerFlopLotto.CSPushFlopLottoLiteLiveInfoRsp.Builder.class);
+              com.texaspoker.moment.TexasPokerFlopLotto.CSPushFlopLottoLiveInfoLiteRsp.class, com.texaspoker.moment.TexasPokerFlopLotto.CSPushFlopLottoLiveInfoLiteRsp.Builder.class);
     }
 
-    public static com.google.protobuf.Parser<CSPushFlopLottoLiteLiveInfoRsp> PARSER =
-        new com.google.protobuf.AbstractParser<CSPushFlopLottoLiteLiveInfoRsp>() {
-      public CSPushFlopLottoLiteLiveInfoRsp parsePartialFrom(
+    public static com.google.protobuf.Parser<CSPushFlopLottoLiveInfoLiteRsp> PARSER =
+        new com.google.protobuf.AbstractParser<CSPushFlopLottoLiveInfoLiteRsp>() {
+      public CSPushFlopLottoLiveInfoLiteRsp parsePartialFrom(
           com.google.protobuf.CodedInputStream input,
           com.google.protobuf.ExtensionRegistryLite extensionRegistry)
           throws com.google.protobuf.InvalidProtocolBufferException {
-        return new CSPushFlopLottoLiteLiveInfoRsp(input, extensionRegistry);
+        return new CSPushFlopLottoLiveInfoLiteRsp(input, extensionRegistry);
       }
     };
 
     @java.lang.Override
-    public com.google.protobuf.Parser<CSPushFlopLottoLiteLiveInfoRsp> getParserForType() {
+    public com.google.protobuf.Parser<CSPushFlopLottoLiveInfoLiteRsp> getParserForType() {
       return PARSER;
     }
 
@@ -18931,53 +18931,53 @@ public final class TexasPokerFlopLotto {
       return super.writeReplace();
     }
 
-    public static com.texaspoker.moment.TexasPokerFlopLotto.CSPushFlopLottoLiteLiveInfoRsp parseFrom(
+    public static com.texaspoker.moment.TexasPokerFlopLotto.CSPushFlopLottoLiveInfoLiteRsp parseFrom(
         com.google.protobuf.ByteString data)
         throws com.google.protobuf.InvalidProtocolBufferException {
       return PARSER.parseFrom(data);
     }
-    public static com.texaspoker.moment.TexasPokerFlopLotto.CSPushFlopLottoLiteLiveInfoRsp parseFrom(
+    public static com.texaspoker.moment.TexasPokerFlopLotto.CSPushFlopLottoLiveInfoLiteRsp parseFrom(
         com.google.protobuf.ByteString data,
         com.google.protobuf.ExtensionRegistryLite extensionRegistry)
         throws com.google.protobuf.InvalidProtocolBufferException {
       return PARSER.parseFrom(data, extensionRegistry);
     }
-    public static com.texaspoker.moment.TexasPokerFlopLotto.CSPushFlopLottoLiteLiveInfoRsp parseFrom(byte[] data)
+    public static com.texaspoker.moment.TexasPokerFlopLotto.CSPushFlopLottoLiveInfoLiteRsp parseFrom(byte[] data)
         throws com.google.protobuf.InvalidProtocolBufferException {
       return PARSER.parseFrom(data);
     }
-    public static com.texaspoker.moment.TexasPokerFlopLotto.CSPushFlopLottoLiteLiveInfoRsp parseFrom(
+    public static com.texaspoker.moment.TexasPokerFlopLotto.CSPushFlopLottoLiveInfoLiteRsp parseFrom(
         byte[] data,
         com.google.protobuf.ExtensionRegistryLite extensionRegistry)
         throws com.google.protobuf.InvalidProtocolBufferException {
       return PARSER.parseFrom(data, extensionRegistry);
     }
-    public static com.texaspoker.moment.TexasPokerFlopLotto.CSPushFlopLottoLiteLiveInfoRsp parseFrom(java.io.InputStream input)
+    public static com.texaspoker.moment.TexasPokerFlopLotto.CSPushFlopLottoLiveInfoLiteRsp parseFrom(java.io.InputStream input)
         throws java.io.IOException {
       return PARSER.parseFrom(input);
     }
-    public static com.texaspoker.moment.TexasPokerFlopLotto.CSPushFlopLottoLiteLiveInfoRsp parseFrom(
+    public static com.texaspoker.moment.TexasPokerFlopLotto.CSPushFlopLottoLiveInfoLiteRsp parseFrom(
         java.io.InputStream input,
         com.google.protobuf.ExtensionRegistryLite extensionRegistry)
         throws java.io.IOException {
       return PARSER.parseFrom(input, extensionRegistry);
     }
-    public static com.texaspoker.moment.TexasPokerFlopLotto.CSPushFlopLottoLiteLiveInfoRsp parseDelimitedFrom(java.io.InputStream input)
+    public static com.texaspoker.moment.TexasPokerFlopLotto.CSPushFlopLottoLiveInfoLiteRsp parseDelimitedFrom(java.io.InputStream input)
         throws java.io.IOException {
       return PARSER.parseDelimitedFrom(input);
     }
-    public static com.texaspoker.moment.TexasPokerFlopLotto.CSPushFlopLottoLiteLiveInfoRsp parseDelimitedFrom(
+    public static com.texaspoker.moment.TexasPokerFlopLotto.CSPushFlopLottoLiveInfoLiteRsp parseDelimitedFrom(
         java.io.InputStream input,
         com.google.protobuf.ExtensionRegistryLite extensionRegistry)
         throws java.io.IOException {
       return PARSER.parseDelimitedFrom(input, extensionRegistry);
     }
-    public static com.texaspoker.moment.TexasPokerFlopLotto.CSPushFlopLottoLiteLiveInfoRsp parseFrom(
+    public static com.texaspoker.moment.TexasPokerFlopLotto.CSPushFlopLottoLiveInfoLiteRsp parseFrom(
         com.google.protobuf.CodedInputStream input)
         throws java.io.IOException {
       return PARSER.parseFrom(input);
     }
-    public static com.texaspoker.moment.TexasPokerFlopLotto.CSPushFlopLottoLiteLiveInfoRsp parseFrom(
+    public static com.texaspoker.moment.TexasPokerFlopLotto.CSPushFlopLottoLiveInfoLiteRsp parseFrom(
         com.google.protobuf.CodedInputStream input,
         com.google.protobuf.ExtensionRegistryLite extensionRegistry)
         throws java.io.IOException {
@@ -18986,7 +18986,7 @@ public final class TexasPokerFlopLotto {
 
     public static Builder newBuilder() { return Builder.create(); }
     public Builder newBuilderForType() { return newBuilder(); }
-    public static Builder newBuilder(com.texaspoker.moment.TexasPokerFlopLotto.CSPushFlopLottoLiteLiveInfoRsp prototype) {
+    public static Builder newBuilder(com.texaspoker.moment.TexasPokerFlopLotto.CSPushFlopLottoLiveInfoLiteRsp prototype) {
       return newBuilder().mergeFrom(prototype);
     }
     public Builder toBuilder() { return newBuilder(this); }
@@ -18998,25 +18998,25 @@ public final class TexasPokerFlopLotto {
       return builder;
     }
     /**
-     * Protobuf type {@code texaspoker.CSPushFlopLottoLiteLiveInfoRsp}
+     * Protobuf type {@code texaspoker.CSPushFlopLottoLiveInfoLiteRsp}
      */
     public static final class Builder extends
         com.google.protobuf.GeneratedMessage.Builder<Builder> implements
-        // @@protoc_insertion_point(builder_implements:texaspoker.CSPushFlopLottoLiteLiveInfoRsp)
-        com.texaspoker.moment.TexasPokerFlopLotto.CSPushFlopLottoLiteLiveInfoRspOrBuilder {
+        // @@protoc_insertion_point(builder_implements:texaspoker.CSPushFlopLottoLiveInfoLiteRsp)
+        com.texaspoker.moment.TexasPokerFlopLotto.CSPushFlopLottoLiveInfoLiteRspOrBuilder {
       public static final com.google.protobuf.Descriptors.Descriptor
           getDescriptor() {
-        return com.texaspoker.moment.TexasPokerFlopLotto.internal_static_texaspoker_CSPushFlopLottoLiteLiveInfoRsp_descriptor;
+        return com.texaspoker.moment.TexasPokerFlopLotto.internal_static_texaspoker_CSPushFlopLottoLiveInfoLiteRsp_descriptor;
       }
 
       protected com.google.protobuf.GeneratedMessage.FieldAccessorTable
           internalGetFieldAccessorTable() {
-        return com.texaspoker.moment.TexasPokerFlopLotto.internal_static_texaspoker_CSPushFlopLottoLiteLiveInfoRsp_fieldAccessorTable
+        return com.texaspoker.moment.TexasPokerFlopLotto.internal_static_texaspoker_CSPushFlopLottoLiveInfoLiteRsp_fieldAccessorTable
             .ensureFieldAccessorsInitialized(
-                com.texaspoker.moment.TexasPokerFlopLotto.CSPushFlopLottoLiteLiveInfoRsp.class, com.texaspoker.moment.TexasPokerFlopLotto.CSPushFlopLottoLiteLiveInfoRsp.Builder.class);
+                com.texaspoker.moment.TexasPokerFlopLotto.CSPushFlopLottoLiveInfoLiteRsp.class, com.texaspoker.moment.TexasPokerFlopLotto.CSPushFlopLottoLiveInfoLiteRsp.Builder.class);
       }
 
-      // Construct using com.texaspoker.moment.TexasPokerFlopLotto.CSPushFlopLottoLiteLiveInfoRsp.newBuilder()
+      // Construct using com.texaspoker.moment.TexasPokerFlopLotto.CSPushFlopLottoLiveInfoLiteRsp.newBuilder()
       private Builder() {
         maybeForceBuilderInitialization();
       }
@@ -19047,23 +19047,23 @@ public final class TexasPokerFlopLotto {
 
       public com.google.protobuf.Descriptors.Descriptor
           getDescriptorForType() {
-        return com.texaspoker.moment.TexasPokerFlopLotto.internal_static_texaspoker_CSPushFlopLottoLiteLiveInfoRsp_descriptor;
+        return com.texaspoker.moment.TexasPokerFlopLotto.internal_static_texaspoker_CSPushFlopLottoLiveInfoLiteRsp_descriptor;
       }
 
-      public com.texaspoker.moment.TexasPokerFlopLotto.CSPushFlopLottoLiteLiveInfoRsp getDefaultInstanceForType() {
-        return com.texaspoker.moment.TexasPokerFlopLotto.CSPushFlopLottoLiteLiveInfoRsp.getDefaultInstance();
+      public com.texaspoker.moment.TexasPokerFlopLotto.CSPushFlopLottoLiveInfoLiteRsp getDefaultInstanceForType() {
+        return com.texaspoker.moment.TexasPokerFlopLotto.CSPushFlopLottoLiveInfoLiteRsp.getDefaultInstance();
       }
 
-      public com.texaspoker.moment.TexasPokerFlopLotto.CSPushFlopLottoLiteLiveInfoRsp build() {
-        com.texaspoker.moment.TexasPokerFlopLotto.CSPushFlopLottoLiteLiveInfoRsp result = buildPartial();
+      public com.texaspoker.moment.TexasPokerFlopLotto.CSPushFlopLottoLiveInfoLiteRsp build() {
+        com.texaspoker.moment.TexasPokerFlopLotto.CSPushFlopLottoLiveInfoLiteRsp result = buildPartial();
         if (!result.isInitialized()) {
           throw newUninitializedMessageException(result);
         }
         return result;
       }
 
-      public com.texaspoker.moment.TexasPokerFlopLotto.CSPushFlopLottoLiteLiveInfoRsp buildPartial() {
-        com.texaspoker.moment.TexasPokerFlopLotto.CSPushFlopLottoLiteLiveInfoRsp result = new com.texaspoker.moment.TexasPokerFlopLotto.CSPushFlopLottoLiteLiveInfoRsp(this);
+      public com.texaspoker.moment.TexasPokerFlopLotto.CSPushFlopLottoLiveInfoLiteRsp buildPartial() {
+        com.texaspoker.moment.TexasPokerFlopLotto.CSPushFlopLottoLiveInfoLiteRsp result = new com.texaspoker.moment.TexasPokerFlopLotto.CSPushFlopLottoLiveInfoLiteRsp(this);
         int from_bitField0_ = bitField0_;
         int to_bitField0_ = 0;
         if (((from_bitField0_ & 0x00000001) == 0x00000001)) {
@@ -19076,16 +19076,16 @@ public final class TexasPokerFlopLotto {
       }
 
       public Builder mergeFrom(com.google.protobuf.Message other) {
-        if (other instanceof com.texaspoker.moment.TexasPokerFlopLotto.CSPushFlopLottoLiteLiveInfoRsp) {
-          return mergeFrom((com.texaspoker.moment.TexasPokerFlopLotto.CSPushFlopLottoLiteLiveInfoRsp)other);
+        if (other instanceof com.texaspoker.moment.TexasPokerFlopLotto.CSPushFlopLottoLiveInfoLiteRsp) {
+          return mergeFrom((com.texaspoker.moment.TexasPokerFlopLotto.CSPushFlopLottoLiveInfoLiteRsp)other);
         } else {
           super.mergeFrom(other);
           return this;
         }
       }
 
-      public Builder mergeFrom(com.texaspoker.moment.TexasPokerFlopLotto.CSPushFlopLottoLiteLiveInfoRsp other) {
-        if (other == com.texaspoker.moment.TexasPokerFlopLotto.CSPushFlopLottoLiteLiveInfoRsp.getDefaultInstance()) return this;
+      public Builder mergeFrom(com.texaspoker.moment.TexasPokerFlopLotto.CSPushFlopLottoLiveInfoLiteRsp other) {
+        if (other == com.texaspoker.moment.TexasPokerFlopLotto.CSPushFlopLottoLiveInfoLiteRsp.getDefaultInstance()) return this;
         if (other.hasEErrCode()) {
           setEErrCode(other.getEErrCode());
         }
@@ -19105,11 +19105,11 @@ public final class TexasPokerFlopLotto {
           com.google.protobuf.CodedInputStream input,
           com.google.protobuf.ExtensionRegistryLite extensionRegistry)
           throws java.io.IOException {
-        com.texaspoker.moment.TexasPokerFlopLotto.CSPushFlopLottoLiteLiveInfoRsp parsedMessage = null;
+        com.texaspoker.moment.TexasPokerFlopLotto.CSPushFlopLottoLiveInfoLiteRsp parsedMessage = null;
         try {
           parsedMessage = PARSER.parsePartialFrom(input, extensionRegistry);
         } catch (com.google.protobuf.InvalidProtocolBufferException e) {
-          parsedMessage = (com.texaspoker.moment.TexasPokerFlopLotto.CSPushFlopLottoLiteLiveInfoRsp) e.getUnfinishedMessage();
+          parsedMessage = (com.texaspoker.moment.TexasPokerFlopLotto.CSPushFlopLottoLiveInfoLiteRsp) e.getUnfinishedMessage();
           throw e;
         } finally {
           if (parsedMessage != null) {
@@ -19155,15 +19155,15 @@ public final class TexasPokerFlopLotto {
         return this;
       }
 
-      // @@protoc_insertion_point(builder_scope:texaspoker.CSPushFlopLottoLiteLiveInfoRsp)
+      // @@protoc_insertion_point(builder_scope:texaspoker.CSPushFlopLottoLiveInfoLiteRsp)
     }
 
     static {
-      defaultInstance = new CSPushFlopLottoLiteLiveInfoRsp(true);
+      defaultInstance = new CSPushFlopLottoLiveInfoLiteRsp(true);
       defaultInstance.initFields();
     }
 
-    // @@protoc_insertion_point(class_scope:texaspoker.CSPushFlopLottoLiteLiveInfoRsp)
+    // @@protoc_insertion_point(class_scope:texaspoker.CSPushFlopLottoLiveInfoLiteRsp)
   }
 
   public interface CSHelloFlopLottoOrBuilder extends
@@ -20276,10 +20276,10 @@ public final class TexasPokerFlopLotto {
     com.google.protobuf.GeneratedMessage.FieldAccessorTable
       internal_static_texaspoker_SCPushFlopLottoLiveInfoLite_fieldAccessorTable;
   private static final com.google.protobuf.Descriptors.Descriptor
-    internal_static_texaspoker_CSPushFlopLottoLiteLiveInfoRsp_descriptor;
+    internal_static_texaspoker_CSPushFlopLottoLiveInfoLiteRsp_descriptor;
   private static
     com.google.protobuf.GeneratedMessage.FieldAccessorTable
-      internal_static_texaspoker_CSPushFlopLottoLiteLiveInfoRsp_fieldAccessorTable;
+      internal_static_texaspoker_CSPushFlopLottoLiveInfoLiteRsp_fieldAccessorTable;
   private static final com.google.protobuf.Descriptors.Descriptor
     internal_static_texaspoker_CSHelloFlopLotto_descriptor;
   private static
@@ -20380,8 +20380,8 @@ public final class TexasPokerFlopLotto {
       ".ERROR_CODE_TYPE\"r\n\033SCPushFlopLottoLiveI" +
       "nfoLite\022\017\n\007lRoomId\030\001 \002(\003\022\024\n\014lJoinedCount",
       "\030\002 \002(\005\022\024\n\014lCoinBalance\030\003 \002(\003\022\026\n\016lCreditB" +
-      "alance\030\004 \002(\003\"O\n\036CSPushFlopLottoLiteLiveI" +
-      "nfoRsp\022-\n\010eErrCode\030\001 \002(\0162\033.texaspoker.ER" +
+      "alance\030\004 \002(\003\"O\n\036CSPushFlopLottoLiveInfoL" +
+      "iteRsp\022-\n\010eErrCode\030\001 \002(\0162\033.texaspoker.ER" +
       "ROR_CODE_TYPE\"2\n\020CSHelloFlopLotto\022\r\n\005lUu" +
       "id\030\001 \002(\003\022\017\n\007lRoomId\030\002 \002(\003\"U\n\023SCHelloFlop" +
       "LottoRsp\022-\n\010eErrCode\030\001 \002(\0162\033.texaspoker." +
@@ -20547,11 +20547,11 @@ public final class TexasPokerFlopLotto {
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_texaspoker_SCPushFlopLottoLiveInfoLite_descriptor,
         new java.lang.String[] { "LRoomId", "LJoinedCount", "LCoinBalance", "LCreditBalance", });
-    internal_static_texaspoker_CSPushFlopLottoLiteLiveInfoRsp_descriptor =
+    internal_static_texaspoker_CSPushFlopLottoLiveInfoLiteRsp_descriptor =
       getDescriptor().getMessageTypes().get(22);
-    internal_static_texaspoker_CSPushFlopLottoLiteLiveInfoRsp_fieldAccessorTable = new
+    internal_static_texaspoker_CSPushFlopLottoLiveInfoLiteRsp_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
-        internal_static_texaspoker_CSPushFlopLottoLiteLiveInfoRsp_descriptor,
+        internal_static_texaspoker_CSPushFlopLottoLiveInfoLiteRsp_descriptor,
         new java.lang.String[] { "EErrCode", });
     internal_static_texaspoker_CSHelloFlopLotto_descriptor =
       getDescriptor().getMessageTypes().get(23);
