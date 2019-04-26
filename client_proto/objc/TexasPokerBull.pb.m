@@ -2514,6 +2514,7 @@ static FavoritePokerBullHistoryInfo* defaultFavoritePokerBullHistoryInfoInstance
 @property (strong) PBAppendableArray * vCardsArray;
 @property SInt32 iDealer;
 @property SInt32 lMultiple;
+@property BULL_PATTERN_TYPE eBullPatternType;
 @end
 
 @implementation PokerBullResultUserInfo
@@ -2555,6 +2556,13 @@ static FavoritePokerBullHistoryInfo* defaultFavoritePokerBullHistoryInfoInstance
   hasLMultiple_ = !!value_;
 }
 @synthesize lMultiple;
+- (BOOL) hasEBullPatternType {
+  return !!hasEBullPatternType_;
+}
+- (void) setHasEBullPatternType:(BOOL) value_ {
+  hasEBullPatternType_ = !!value_;
+}
+@synthesize eBullPatternType;
 - (id) init {
   if ((self = [super init])) {
     self.lUuid = 0L;
@@ -2562,6 +2570,7 @@ static FavoritePokerBullHistoryInfo* defaultFavoritePokerBullHistoryInfoInstance
     self.iWin = 0;
     self.iDealer = 0;
     self.lMultiple = 0;
+    self.eBullPatternType = BULL_PATTERN_TYPEPatternTypeNoBull;
   }
   return self;
 }
@@ -2609,6 +2618,9 @@ static PokerBullResultUserInfo* defaultPokerBullResultUserInfoInstance = nil;
   if (self.hasLMultiple) {
     [output writeInt32:6 value:self.lMultiple];
   }
+  if (self.hasEBullPatternType) {
+    [output writeEnum:7 value:self.eBullPatternType];
+  }
   [self.unknownFields writeToCodedOutputStream:output];
 }
 - (SInt32) serializedSize {
@@ -2642,6 +2654,9 @@ static PokerBullResultUserInfo* defaultPokerBullResultUserInfoInstance = nil;
   }
   if (self.hasLMultiple) {
     size_ += computeInt32Size(6, self.lMultiple);
+  }
+  if (self.hasEBullPatternType) {
+    size_ += computeEnumSize(7, self.eBullPatternType);
   }
   size_ += self.unknownFields.serializedSize;
   memoizedSerializedSize = size_;
@@ -2696,6 +2711,9 @@ static PokerBullResultUserInfo* defaultPokerBullResultUserInfoInstance = nil;
   if (self.hasLMultiple) {
     [output appendFormat:@"%@%@: %@\n", indent, @"lMultiple", [NSNumber numberWithInteger:self.lMultiple]];
   }
+  if (self.hasEBullPatternType) {
+    [output appendFormat:@"%@%@: %d\n", indent, @"eBullPatternType", self.eBullPatternType];
+  }
   [self.unknownFields writeDescriptionTo:output withIndent:indent];
 }
 - (BOOL) isEqual:(id)other {
@@ -2718,6 +2736,8 @@ static PokerBullResultUserInfo* defaultPokerBullResultUserInfoInstance = nil;
       (!self.hasIDealer || self.iDealer == otherMessage.iDealer) &&
       self.hasLMultiple == otherMessage.hasLMultiple &&
       (!self.hasLMultiple || self.lMultiple == otherMessage.lMultiple) &&
+      self.hasEBullPatternType == otherMessage.hasEBullPatternType &&
+      (!self.hasEBullPatternType || self.eBullPatternType == otherMessage.eBullPatternType) &&
       (self.unknownFields == otherMessage.unknownFields || (self.unknownFields != nil && [self.unknownFields isEqual:otherMessage.unknownFields]));
 }
 - (NSUInteger) hash {
@@ -2739,6 +2759,9 @@ static PokerBullResultUserInfo* defaultPokerBullResultUserInfoInstance = nil;
   }
   if (self.hasLMultiple) {
     hashCode = hashCode * 31 + [[NSNumber numberWithInteger:self.lMultiple] hash];
+  }
+  if (self.hasEBullPatternType) {
+    hashCode = hashCode * 31 + self.eBullPatternType;
   }
   hashCode = hashCode * 31 + [self.unknownFields hash];
   return hashCode;
@@ -2805,6 +2828,9 @@ static PokerBullResultUserInfo* defaultPokerBullResultUserInfoInstance = nil;
   if (other.hasLMultiple) {
     [self setLMultiple:other.lMultiple];
   }
+  if (other.hasEBullPatternType) {
+    [self setEBullPatternType:other.eBullPatternType];
+  }
   [self mergeUnknownFields:other.unknownFields];
   return self;
 }
@@ -2848,6 +2874,15 @@ static PokerBullResultUserInfo* defaultPokerBullResultUserInfoInstance = nil;
       }
       case 48: {
         [self setLMultiple:[input readInt32]];
+        break;
+      }
+      case 56: {
+        BULL_PATTERN_TYPE value = (BULL_PATTERN_TYPE)[input readEnum];
+        if (BULL_PATTERN_TYPEIsValidValue(value)) {
+          [self setEBullPatternType:value];
+        } else {
+          [unknownFields mergeVarintField:7 value:value];
+        }
         break;
       }
     }
@@ -2956,6 +2991,22 @@ static PokerBullResultUserInfo* defaultPokerBullResultUserInfoInstance = nil;
 - (PokerBullResultUserInfoBuilder*) clearLMultiple {
   result.hasLMultiple = NO;
   result.lMultiple = 0;
+  return self;
+}
+- (BOOL) hasEBullPatternType {
+  return result.hasEBullPatternType;
+}
+- (BULL_PATTERN_TYPE) eBullPatternType {
+  return result.eBullPatternType;
+}
+- (PokerBullResultUserInfoBuilder*) setEBullPatternType:(BULL_PATTERN_TYPE) value {
+  result.hasEBullPatternType = YES;
+  result.eBullPatternType = value;
+  return self;
+}
+- (PokerBullResultUserInfoBuilder*) clearEBullPatternType {
+  result.hasEBullPatternType = NO;
+  result.eBullPatternType = BULL_PATTERN_TYPEPatternTypeNoBull;
   return self;
 }
 @end

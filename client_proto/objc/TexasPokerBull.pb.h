@@ -1509,11 +1509,13 @@ BOOL BULL_GAME_ACT_TYPEIsValidValue(BULL_GAME_ACT_TYPE value);
   BOOL hasIWin_:1;
   BOOL hasIDealer_:1;
   BOOL hasLMultiple_:1;
+  BOOL hasEBullPatternType_:1;
   SInt64 lUuid;
   SInt32 iScore;
   SInt32 iWin;
   SInt32 iDealer;
   SInt32 lMultiple;
+  BULL_PATTERN_TYPE eBullPatternType;
   PBAppendableArray * vCardsArray;
 }
 - (BOOL) hasLUuid;
@@ -1521,12 +1523,14 @@ BOOL BULL_GAME_ACT_TYPEIsValidValue(BULL_GAME_ACT_TYPE value);
 - (BOOL) hasIWin;
 - (BOOL) hasIDealer;
 - (BOOL) hasLMultiple;
+- (BOOL) hasEBullPatternType;
 @property (readonly) SInt64 lUuid;
 @property (readonly) SInt32 iScore;
 @property (readonly) SInt32 iWin;
 @property (readonly, strong) PBArray * vCards;
 @property (readonly) SInt32 iDealer;
 @property (readonly) SInt32 lMultiple;
+@property (readonly) BULL_PATTERN_TYPE eBullPatternType;
 - (SInt32)vCardsAtIndex:(NSUInteger)index;
 
 + (PokerBullResultUserInfo*) defaultInstance;
@@ -1595,6 +1599,11 @@ BOOL BULL_GAME_ACT_TYPEIsValidValue(BULL_GAME_ACT_TYPE value);
 - (SInt32) lMultiple;
 - (PokerBullResultUserInfoBuilder*) setLMultiple:(SInt32) value;
 - (PokerBullResultUserInfoBuilder*) clearLMultiple;
+
+- (BOOL) hasEBullPatternType;
+- (BULL_PATTERN_TYPE) eBullPatternType;
+- (PokerBullResultUserInfoBuilder*) setEBullPatternType:(BULL_PATTERN_TYPE) value;
+- (PokerBullResultUserInfoBuilder*) clearEBullPatternType;
 @end
 
 @interface PokerBullHandResult : PBGeneratedMessage {

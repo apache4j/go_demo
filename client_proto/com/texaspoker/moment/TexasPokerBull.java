@@ -7436,6 +7436,23 @@ public final class TexasPokerBull {
      * </pre>
      */
     int getLMultiple();
+
+    /**
+     * <code>optional .texaspoker.BULL_PATTERN_TYPE eBullPatternType = 7;</code>
+     *
+     * <pre>
+     *玩家牌型
+     * </pre>
+     */
+    boolean hasEBullPatternType();
+    /**
+     * <code>optional .texaspoker.BULL_PATTERN_TYPE eBullPatternType = 7;</code>
+     *
+     * <pre>
+     *玩家牌型
+     * </pre>
+     */
+    com.texaspoker.moment.TexasPokerBull.BULL_PATTERN_TYPE getEBullPatternType();
   }
   /**
    * Protobuf type {@code texaspoker.PokerBullResultUserInfo}
@@ -7537,6 +7554,17 @@ public final class TexasPokerBull {
             case 48: {
               bitField0_ |= 0x00000010;
               lMultiple_ = input.readInt32();
+              break;
+            }
+            case 56: {
+              int rawValue = input.readEnum();
+              com.texaspoker.moment.TexasPokerBull.BULL_PATTERN_TYPE value = com.texaspoker.moment.TexasPokerBull.BULL_PATTERN_TYPE.valueOf(rawValue);
+              if (value == null) {
+                unknownFields.mergeVarintField(7, rawValue);
+              } else {
+                bitField0_ |= 0x00000020;
+                eBullPatternType_ = value;
+              }
               break;
             }
           }
@@ -7731,6 +7759,29 @@ public final class TexasPokerBull {
       return lMultiple_;
     }
 
+    public static final int EBULLPATTERNTYPE_FIELD_NUMBER = 7;
+    private com.texaspoker.moment.TexasPokerBull.BULL_PATTERN_TYPE eBullPatternType_;
+    /**
+     * <code>optional .texaspoker.BULL_PATTERN_TYPE eBullPatternType = 7;</code>
+     *
+     * <pre>
+     *玩家牌型
+     * </pre>
+     */
+    public boolean hasEBullPatternType() {
+      return ((bitField0_ & 0x00000020) == 0x00000020);
+    }
+    /**
+     * <code>optional .texaspoker.BULL_PATTERN_TYPE eBullPatternType = 7;</code>
+     *
+     * <pre>
+     *玩家牌型
+     * </pre>
+     */
+    public com.texaspoker.moment.TexasPokerBull.BULL_PATTERN_TYPE getEBullPatternType() {
+      return eBullPatternType_;
+    }
+
     private void initFields() {
       lUuid_ = 0L;
       iScore_ = 0;
@@ -7738,6 +7789,7 @@ public final class TexasPokerBull {
       vCards_ = java.util.Collections.emptyList();
       iDealer_ = 0;
       lMultiple_ = 0;
+      eBullPatternType_ = com.texaspoker.moment.TexasPokerBull.BULL_PATTERN_TYPE.PATTERN_TYPE_NO_BULL;
     }
     private byte memoizedIsInitialized = -1;
     public final boolean isInitialized() {
@@ -7769,6 +7821,9 @@ public final class TexasPokerBull {
       }
       if (((bitField0_ & 0x00000010) == 0x00000010)) {
         output.writeInt32(6, lMultiple_);
+      }
+      if (((bitField0_ & 0x00000020) == 0x00000020)) {
+        output.writeEnum(7, eBullPatternType_.getNumber());
       }
       getUnknownFields().writeTo(output);
     }
@@ -7807,6 +7862,10 @@ public final class TexasPokerBull {
       if (((bitField0_ & 0x00000010) == 0x00000010)) {
         size += com.google.protobuf.CodedOutputStream
           .computeInt32Size(6, lMultiple_);
+      }
+      if (((bitField0_ & 0x00000020) == 0x00000020)) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeEnumSize(7, eBullPatternType_.getNumber());
       }
       size += getUnknownFields().getSerializedSize();
       memoizedSerializedSize = size;
@@ -7941,6 +8000,8 @@ public final class TexasPokerBull {
         bitField0_ = (bitField0_ & ~0x00000010);
         lMultiple_ = 0;
         bitField0_ = (bitField0_ & ~0x00000020);
+        eBullPatternType_ = com.texaspoker.moment.TexasPokerBull.BULL_PATTERN_TYPE.PATTERN_TYPE_NO_BULL;
+        bitField0_ = (bitField0_ & ~0x00000040);
         return this;
       }
 
@@ -7994,6 +8055,10 @@ public final class TexasPokerBull {
           to_bitField0_ |= 0x00000010;
         }
         result.lMultiple_ = lMultiple_;
+        if (((from_bitField0_ & 0x00000040) == 0x00000040)) {
+          to_bitField0_ |= 0x00000020;
+        }
+        result.eBullPatternType_ = eBullPatternType_;
         result.bitField0_ = to_bitField0_;
         onBuilt();
         return result;
@@ -8034,6 +8099,9 @@ public final class TexasPokerBull {
         }
         if (other.hasLMultiple()) {
           setLMultiple(other.getLMultiple());
+        }
+        if (other.hasEBullPatternType()) {
+          setEBullPatternType(other.getEBullPatternType());
         }
         this.mergeUnknownFields(other.getUnknownFields());
         return this;
@@ -8392,6 +8460,57 @@ public final class TexasPokerBull {
       public Builder clearLMultiple() {
         bitField0_ = (bitField0_ & ~0x00000020);
         lMultiple_ = 0;
+        onChanged();
+        return this;
+      }
+
+      private com.texaspoker.moment.TexasPokerBull.BULL_PATTERN_TYPE eBullPatternType_ = com.texaspoker.moment.TexasPokerBull.BULL_PATTERN_TYPE.PATTERN_TYPE_NO_BULL;
+      /**
+       * <code>optional .texaspoker.BULL_PATTERN_TYPE eBullPatternType = 7;</code>
+       *
+       * <pre>
+       *玩家牌型
+       * </pre>
+       */
+      public boolean hasEBullPatternType() {
+        return ((bitField0_ & 0x00000040) == 0x00000040);
+      }
+      /**
+       * <code>optional .texaspoker.BULL_PATTERN_TYPE eBullPatternType = 7;</code>
+       *
+       * <pre>
+       *玩家牌型
+       * </pre>
+       */
+      public com.texaspoker.moment.TexasPokerBull.BULL_PATTERN_TYPE getEBullPatternType() {
+        return eBullPatternType_;
+      }
+      /**
+       * <code>optional .texaspoker.BULL_PATTERN_TYPE eBullPatternType = 7;</code>
+       *
+       * <pre>
+       *玩家牌型
+       * </pre>
+       */
+      public Builder setEBullPatternType(com.texaspoker.moment.TexasPokerBull.BULL_PATTERN_TYPE value) {
+        if (value == null) {
+          throw new NullPointerException();
+        }
+        bitField0_ |= 0x00000040;
+        eBullPatternType_ = value;
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>optional .texaspoker.BULL_PATTERN_TYPE eBullPatternType = 7;</code>
+       *
+       * <pre>
+       *玩家牌型
+       * </pre>
+       */
+      public Builder clearEBullPatternType() {
+        bitField0_ = (bitField0_ & ~0x00000040);
+        eBullPatternType_ = com.texaspoker.moment.TexasPokerBull.BULL_PATTERN_TYPE.PATTERN_TYPE_NO_BULL;
         onChanged();
         return this;
       }
@@ -45523,188 +45642,189 @@ public final class TexasPokerBull {
       "\030\001 \002(\003\022\025\n\rsFavoriteName\030\002 \002(\t\022@\n\026stPoker" +
       "BullHistoryInfo\030\003 \002(\0132 .texaspoker.Poker" +
       "BullHistoryInfo\022\031\n\021lFavoriteSaveTime\030\004 \001" +
-      "(\003\"z\n\027PokerBullResultUserInfo\022\r\n\005lUuid\030\001" +
-      " \001(\003\022\016\n\006iScore\030\002 \001(\005\022\014\n\004iWin\030\003 \001(\005\022\016\n\006vC",
-      "ards\030\004 \003(\005\022\017\n\007iDealer\030\005 \001(\005\022\021\n\tlMultiple" +
-      "\030\006 \001(\005\"~\n\023PokerBullHandResult\022\017\n\007lRoomId" +
-      "\030\001 \001(\003\022\017\n\007lHandId\030\002 \001(\003\022E\n\030vPokerBullRes" +
-      "ultUserInfo\030\003 \003(\0132#.texaspoker.PokerBull" +
-      "ResultUserInfo\"\303\001\n\025PokerBullHandSaveInfo" +
-      "\0222\n\010baseInfo\030\001 \001(\0132 .texaspoker.PokerBul" +
-      "lHistoryInfo\022E\n\030vPokerBullResultUserInfo" +
-      "\030\002 \003(\0132#.texaspoker.PokerBullResultUserI" +
-      "nfo\022/\n\007aliases\030\003 \003(\0132\036.texaspoker.PokerH" +
-      "andAliasInfo\"\230\006\n\023BullUserGameInfoNet\022/\n\n",
-      "stUserInfo\030\001 \002(\0132\033.texaspoker.UserBaseIn" +
-      "foNet\022\016\n\006vCards\030\002 \003(\005\0222\n\017stBullScoreInfo" +
-      "\030\003 \001(\0132\031.texaspoker.BullScoreInfo\022<\n\022eBu" +
-      "llUserGameState\030\004 \002(\0162 .texaspoker.BULL_" +
-      "USER_GAME_STATE\022\027\n\017bGameRoleDealer\030\005 \002(\005" +
-      "\022\017\n\007lRoomId\030\006 \002(\003\022\025\n\rlRemainStacks\030\007 \001(\003" +
-      "\022\016\n\006bBuyin\030\010 \001(\005\022\022\n\nlBettingId\030\t \001(\003\022\024\n\014" +
-      "lBuyinStacks\030\n \001(\005\022\024\n\014lBuyinClubId\030\013 \001(\003" +
-      "\022\023\n\013iUserHandId\030\014 \001(\005\022\027\n\017lStateEnterTime" +
-      "\030\r \001(\003\022\027\n\017vInPlacingCards\030\016 \003(\005\022!\n\031bWait",
-      "ingBuyinConfirmation\030\017 \001(\005\022\022\n\nlBuyinTime" +
-      "\030\020 \001(\003\022\023\n\013bLeaveTable\030\021 \001(\005\022\034\n\024lLeaveTab" +
-      "leEnterTime\030\022 \001(\003\022\023\n\013bInDelegate\030\023 \001(\005\022\026" +
-      "\n\016iDelayDuration\030\024 \001(\003\022\022\n\niDelayCost\030\025 \001" +
-      "(\005\022\026\n\016iDelayTimeUnit\030\026 \001(\005\022\030\n\020iDelayTota" +
-      "lTimes\030\027 \001(\005\022\027\n\017lActionMultiple\030\030 \001(\003\022\023\n" +
-      "\013bLastPlayer\030\031 \001(\005\022\024\n\014bLastVictory\030\032 \001(\005" +
-      "\022\024\n\014bLastPushBet\030\033 \001(\005\022\034\n\024bLastVictoryMu" +
-      "ltiple\030\034 \001(\003\022!\n\031bCurrentHighestDealerFai" +
-      "l\030\035 \001(\005\"A\n\030CSStartQuickBullGameRoom\022\014\n\004u",
-      "uid\030\001 \002(\003\022\027\n\017lBullGameRoomId\030\002 \002(\003\"\220\001\n\033S" +
-      "CStartQuickBullGameRoomRsp\022-\n\010eErrCode\030\001" +
-      " \002(\0162\033.texaspoker.ERROR_CODE_TYPE\022B\n\027stB" +
-      "ullQuickGameRoomInfo\030\002 \001(\0132!.texaspoker." +
-      "BullQuickGameRoomInfo\"(\n\030CSGetMyQuickBul" +
-      "lGameRoom\022\014\n\004uuid\030\001 \002(\003\"\220\001\n\033SCGetMyQuick" +
+      "(\003\"\263\001\n\027PokerBullResultUserInfo\022\r\n\005lUuid\030" +
+      "\001 \001(\003\022\016\n\006iScore\030\002 \001(\005\022\014\n\004iWin\030\003 \001(\005\022\016\n\006v",
+      "Cards\030\004 \003(\005\022\017\n\007iDealer\030\005 \001(\005\022\021\n\tlMultipl" +
+      "e\030\006 \001(\005\0227\n\020eBullPatternType\030\007 \001(\0162\035.texa" +
+      "spoker.BULL_PATTERN_TYPE\"~\n\023PokerBullHan" +
+      "dResult\022\017\n\007lRoomId\030\001 \001(\003\022\017\n\007lHandId\030\002 \001(" +
+      "\003\022E\n\030vPokerBullResultUserInfo\030\003 \003(\0132#.te" +
+      "xaspoker.PokerBullResultUserInfo\"\303\001\n\025Pok" +
+      "erBullHandSaveInfo\0222\n\010baseInfo\030\001 \001(\0132 .t" +
+      "exaspoker.PokerBullHistoryInfo\022E\n\030vPoker" +
+      "BullResultUserInfo\030\002 \003(\0132#.texaspoker.Po" +
+      "kerBullResultUserInfo\022/\n\007aliases\030\003 \003(\0132\036",
+      ".texaspoker.PokerHandAliasInfo\"\230\006\n\023BullU" +
+      "serGameInfoNet\022/\n\nstUserInfo\030\001 \002(\0132\033.tex" +
+      "aspoker.UserBaseInfoNet\022\016\n\006vCards\030\002 \003(\005\022" +
+      "2\n\017stBullScoreInfo\030\003 \001(\0132\031.texaspoker.Bu" +
+      "llScoreInfo\022<\n\022eBullUserGameState\030\004 \002(\0162" +
+      " .texaspoker.BULL_USER_GAME_STATE\022\027\n\017bGa" +
+      "meRoleDealer\030\005 \002(\005\022\017\n\007lRoomId\030\006 \002(\003\022\025\n\rl" +
+      "RemainStacks\030\007 \001(\003\022\016\n\006bBuyin\030\010 \001(\005\022\022\n\nlB" +
+      "ettingId\030\t \001(\003\022\024\n\014lBuyinStacks\030\n \001(\005\022\024\n\014" +
+      "lBuyinClubId\030\013 \001(\003\022\023\n\013iUserHandId\030\014 \001(\005\022",
+      "\027\n\017lStateEnterTime\030\r \001(\003\022\027\n\017vInPlacingCa" +
+      "rds\030\016 \003(\005\022!\n\031bWaitingBuyinConfirmation\030\017" +
+      " \001(\005\022\022\n\nlBuyinTime\030\020 \001(\003\022\023\n\013bLeaveTable\030" +
+      "\021 \001(\005\022\034\n\024lLeaveTableEnterTime\030\022 \001(\003\022\023\n\013b" +
+      "InDelegate\030\023 \001(\005\022\026\n\016iDelayDuration\030\024 \001(\003" +
+      "\022\022\n\niDelayCost\030\025 \001(\005\022\026\n\016iDelayTimeUnit\030\026" +
+      " \001(\005\022\030\n\020iDelayTotalTimes\030\027 \001(\005\022\027\n\017lActio" +
+      "nMultiple\030\030 \001(\003\022\023\n\013bLastPlayer\030\031 \001(\005\022\024\n\014" +
+      "bLastVictory\030\032 \001(\005\022\024\n\014bLastPushBet\030\033 \001(\005" +
+      "\022\034\n\024bLastVictoryMultiple\030\034 \001(\003\022!\n\031bCurre",
+      "ntHighestDealerFail\030\035 \001(\005\"A\n\030CSStartQuic" +
+      "kBullGameRoom\022\014\n\004uuid\030\001 \002(\003\022\027\n\017lBullGame" +
+      "RoomId\030\002 \002(\003\"\220\001\n\033SCStartQuickBullGameRoo" +
+      "mRsp\022-\n\010eErrCode\030\001 \002(\0162\033.texaspoker.ERRO" +
+      "R_CODE_TYPE\022B\n\027stBullQuickGameRoomInfo\030\002" +
+      " \001(\0132!.texaspoker.BullQuickGameRoomInfo\"" +
+      "(\n\030CSGetMyQuickBullGameRoom\022\014\n\004uuid\030\001 \002(" +
+      "\003\"\220\001\n\033SCGetMyQuickBullGameRoomRsp\022-\n\010eEr" +
+      "rCode\030\001 \002(\0162\033.texaspoker.ERROR_CODE_TYPE" +
+      "\022B\n\027vBullQuickGameRoomInfos\030\002 \003(\0132!.texa",
+      "spoker.BullQuickGameRoomInfo\"\204\004\n\024CSCreat" +
+      "eBullGameRoom\022\014\n\004uuid\030\001 \002(\003\022\021\n\tsRoomName" +
+      "\030\002 \002(\t\022\023\n\013lChatRoomId\030\003 \001(\003\022\016\n\006lPoint\030\004 " +
+      "\001(\003\022\026\n\016lBuyInMultiple\030\005 \001(\003\022?\n\024eBullProg" +
+      "ressiveMode\030\006 \001(\0162!.texaspoker.BULL_PROG" +
+      "RESSIVE_MODE\022\030\n\020bAllowChangeCard\030\007 \001(\005\022\026" +
+      "\n\016lRoomTimeLimit\030\010 \001(\003\022\022\n\niRoomSeats\030\t \001" +
+      "(\005\022\036\n\026iPlacingTimeUpperLimit\030\n \001(\005\022!\n\031iC" +
+      "allDealerTimeUpperLimit\030\013 \001(\005\022\036\n\026iBettin" +
+      "gTimeUpperLimit\030\014 \001(\005\022\025\n\rbBuyinControl\030\r",
+      " \001(\005\022\020\n\010bIpLimit\030\016 \001(\005\022\021\n\tbGpsLimit\030\017 \001(" +
+      "\005\022\027\n\017lSyncedLeagueId\030\020 \001(\003\0225\n\017eCreateRoo" +
+      "mType\030\021 \001(\0162\034.texaspoker.CREATE_ROOM_TYP" +
+      "E\022\030\n\020iPushBetMultiple\030\022 \001(\005\"\302\001\n\027SCCreate" +
       "BullGameRoomRsp\022-\n\010eErrCode\030\001 \002(\0162\033.texa" +
-      "spoker.ERROR_CODE_TYPE\022B\n\027vBullQuickGame" +
-      "RoomInfos\030\002 \003(\0132!.texaspoker.BullQuickGa" +
-      "meRoomInfo\"\204\004\n\024CSCreateBullGameRoom\022\014\n\004u",
-      "uid\030\001 \002(\003\022\021\n\tsRoomName\030\002 \002(\t\022\023\n\013lChatRoo" +
-      "mId\030\003 \001(\003\022\016\n\006lPoint\030\004 \001(\003\022\026\n\016lBuyInMulti" +
-      "ple\030\005 \001(\003\022?\n\024eBullProgressiveMode\030\006 \001(\0162" +
-      "!.texaspoker.BULL_PROGRESSIVE_MODE\022\030\n\020bA" +
-      "llowChangeCard\030\007 \001(\005\022\026\n\016lRoomTimeLimit\030\010" +
-      " \001(\003\022\022\n\niRoomSeats\030\t \001(\005\022\036\n\026iPlacingTime" +
-      "UpperLimit\030\n \001(\005\022!\n\031iCallDealerTimeUpper" +
-      "Limit\030\013 \001(\005\022\036\n\026iBettingTimeUpperLimit\030\014 " +
-      "\001(\005\022\025\n\rbBuyinControl\030\r \001(\005\022\020\n\010bIpLimit\030\016" +
-      " \001(\005\022\021\n\tbGpsLimit\030\017 \001(\005\022\027\n\017lSyncedLeague",
-      "Id\030\020 \001(\003\0225\n\017eCreateRoomType\030\021 \001(\0162\034.texa" +
-      "spoker.CREATE_ROOM_TYPE\022\030\n\020iPushBetMulti" +
-      "ple\030\022 \001(\005\"\302\001\n\027SCCreateBullGameRoomRsp\022-\n" +
-      "\010eErrCode\030\001 \002(\0162\033.texaspoker.ERROR_CODE_" +
-      "TYPE\022@\n\026stBullGameRoomBaseInfo\030\002 \001(\0132 .t" +
-      "exaspoker.BullGameRoomBaseInfo\0226\n\021stUser" +
-      "BaseInfoNet\030\003 \001(\0132\033.texaspoker.UserBaseI" +
-      "nfoNet\"`\n\023CSEnterBullGameRoom\022\014\n\004uuid\030\001 " +
-      "\002(\003\022\027\n\017lBullGameRoomId\030\002 \001(\003\022\017\n\007lClubId\030" +
-      "\003 \001(\003\022\021\n\tsClubName\030\004 \001(\t\"\271\001\n\026SCEnterBull",
-      "GameRoomRsp\022-\n\010eErrCode\030\001 \002(\0162\033.texaspok" +
-      "er.ERROR_CODE_TYPE\0228\n\022stBullGameRoomInfo" +
-      "\030\002 \001(\0132\034.texaspoker.BullGameRoomInfo\022\017\n\007" +
-      "lClubId\030\003 \001(\003\022\021\n\tsClubName\030\004 \001(\t\022\022\n\nsCry" +
-      "ptCode\030\005 \001(\t\"M\n\025CSSitDownBullGameRoom\022\014\n" +
-      "\004uuid\030\001 \002(\003\022\027\n\017lBullGameRoomId\030\002 \002(\003\022\r\n\005" +
-      "iSeat\030\003 \002(\005\"\203\001\n\030SCSitDownBullGameRoomRsp" +
+      "spoker.ERROR_CODE_TYPE\022@\n\026stBullGameRoom" +
+      "BaseInfo\030\002 \001(\0132 .texaspoker.BullGameRoom" +
+      "BaseInfo\0226\n\021stUserBaseInfoNet\030\003 \001(\0132\033.te" +
+      "xaspoker.UserBaseInfoNet\"`\n\023CSEnterBullG" +
+      "ameRoom\022\014\n\004uuid\030\001 \002(\003\022\027\n\017lBullGameRoomId",
+      "\030\002 \001(\003\022\017\n\007lClubId\030\003 \001(\003\022\021\n\tsClubName\030\004 \001" +
+      "(\t\"\271\001\n\026SCEnterBullGameRoomRsp\022-\n\010eErrCod" +
+      "e\030\001 \002(\0162\033.texaspoker.ERROR_CODE_TYPE\0228\n\022" +
+      "stBullGameRoomInfo\030\002 \001(\0132\034.texaspoker.Bu" +
+      "llGameRoomInfo\022\017\n\007lClubId\030\003 \001(\003\022\021\n\tsClub" +
+      "Name\030\004 \001(\t\022\022\n\nsCryptCode\030\005 \001(\t\"M\n\025CSSitD" +
+      "ownBullGameRoom\022\014\n\004uuid\030\001 \002(\003\022\027\n\017lBullGa" +
+      "meRoomId\030\002 \002(\003\022\r\n\005iSeat\030\003 \002(\005\"\203\001\n\030SCSitD" +
+      "ownBullGameRoomRsp\022-\n\010eErrCode\030\001 \002(\0162\033.t" +
+      "exaspoker.ERROR_CODE_TYPE\0228\n\022stBullGameR",
+      "oomInfo\030\002 \001(\0132\034.texaspoker.BullGameRoomI" +
+      "nfo\"U\n\016CSBullBuyBuyIn\022\014\n\004uuid\030\001 \002(\003\022\023\n\013l" +
+      "GameRoomId\030\002 \002(\003\022\017\n\007lPoints\030\003 \001(\003\022\017\n\007lCl" +
+      "ubId\030\004 \001(\003\"\200\002\n\021SCBullBuyBuyInRsp\022-\n\010eErr" +
+      "Code\030\001 \002(\0162\033.texaspoker.ERROR_CODE_TYPE\022" +
+      "8\n\022stBullGameRoomInfo\030\002 \001(\0132\034.texaspoker" +
+      ".BullGameRoomInfo\0226\n\021stUserBaseInfoNet\030\003" +
+      " \001(\0132\033.texaspoker.UserBaseInfoNet\022!\n\031bWa" +
+      "itingBuyinConfirmation\030\004 \001(\005\022\022\n\nlBuyinTi" +
+      "me\030\005 \001(\003\022\023\n\013lGameRoomId\030\006 \001(\003\"V\n\032CSSetBu",
+      "llBuyinControlState\022\014\n\004uuid\030\001 \002(\003\022\023\n\013lGa" +
+      "meRoomId\030\002 \002(\003\022\025\n\rbBuyinControl\030\003 \001(\005\"\245\001" +
+      "\n\035SCSetBullBuyinControlStateRsp\022-\n\010eErrC" +
+      "ode\030\001 \002(\0162\033.texaspoker.ERROR_CODE_TYPE\022@" +
+      "\n\026stBullGameRoomBaseInfo\030\002 \001(\0132 .texaspo" +
+      "ker.BullGameRoomBaseInfo\022\023\n\013lGameRoomId\030" +
+      "\003 \001(\003\"H\n\017CSPauseBullGame\022\014\n\004uuid\030\001 \002(\003\022\023" +
+      "\n\013lGameRoomId\030\002 \002(\003\022\022\n\nbPauseGame\030\003 \002(\005\"" +
+      "\232\001\n\022SCPauseBullGameRsp\022-\n\010eErrCode\030\001 \002(\016" +
+      "2\033.texaspoker.ERROR_CODE_TYPE\022@\n\026stBullG",
+      "ameRoomBaseInfo\030\002 \001(\0132 .texaspoker.BullG" +
+      "ameRoomBaseInfo\022\023\n\013lGameRoomId\030\003 \001(\003\"\304\001\n" +
+      "\020CSBullGameAction\022\014\n\004uuid\030\001 \002(\003\0224\n\014eGame" +
+      "ActType\030\002 \002(\0162\036.texaspoker.BULL_GAME_ACT" +
+      "_TYPE\022\016\n\006vCards\030\003 \003(\005\022\017\n\007lRoomId\030\004 \002(\003\022\022" +
+      "\n\nlBettingId\030\005 \001(\003\022\021\n\tlMultiple\030\006 \001(\005\022\020\n" +
+      "\010bPushBet\030\007 \001(\005\022\022\n\nbDoubleBet\030\010 \001(\005\"i\n\023S" +
+      "CBullGameActionRsp\022-\n\010eErrCode\030\001 \002(\0162\033.t" +
+      "exaspoker.ERROR_CODE_TYPE\022\017\n\007lRoomId\030\002 \001" +
+      "(\003\022\022\n\nlBettingId\030\003 \001(\003\"E\n\020CSBullChangeCa",
+      "rd\022\014\n\004uuid\030\001 \002(\003\022\017\n\007lRoomId\030\002 \002(\003\022\022\n\nlBe" +
+      "ttingId\030\003 \001(\003\"x\n\023SCBullChangeCardRsp\022-\n\010" +
+      "eErrCode\030\001 \002(\0162\033.texaspoker.ERROR_CODE_T" +
+      "YPE\022\017\n\007lRoomId\030\002 \001(\003\022\022\n\nlBettingId\030\003 \001(\003" +
+      "\022\r\n\005iCard\030\004 \001(\005\"B\n\035CSGetBullGameRoomInfo" +
+      "ByRoomId\022\014\n\004uuid\030\001 \002(\003\022\023\n\013lGameRoomId\030\002 " +
+      "\002(\003\"\240\001\n SCGetBullGameRoomInfoByRoomIdRsp" +
       "\022-\n\010eErrCode\030\001 \002(\0162\033.texaspoker.ERROR_CO" +
       "DE_TYPE\0228\n\022stBullGameRoomInfo\030\002 \001(\0132\034.te" +
-      "xaspoker.BullGameRoomInfo\"U\n\016CSBullBuyBu",
-      "yIn\022\014\n\004uuid\030\001 \002(\003\022\023\n\013lGameRoomId\030\002 \002(\003\022\017" +
-      "\n\007lPoints\030\003 \001(\003\022\017\n\007lClubId\030\004 \001(\003\"\200\002\n\021SCB" +
-      "ullBuyBuyInRsp\022-\n\010eErrCode\030\001 \002(\0162\033.texas" +
-      "poker.ERROR_CODE_TYPE\0228\n\022stBullGameRoomI" +
-      "nfo\030\002 \001(\0132\034.texaspoker.BullGameRoomInfo\022" +
-      "6\n\021stUserBaseInfoNet\030\003 \001(\0132\033.texaspoker." +
-      "UserBaseInfoNet\022!\n\031bWaitingBuyinConfirma" +
-      "tion\030\004 \001(\005\022\022\n\nlBuyinTime\030\005 \001(\003\022\023\n\013lGameR" +
-      "oomId\030\006 \001(\003\"V\n\032CSSetBullBuyinControlStat" +
-      "e\022\014\n\004uuid\030\001 \002(\003\022\023\n\013lGameRoomId\030\002 \002(\003\022\025\n\r",
-      "bBuyinControl\030\003 \001(\005\"\245\001\n\035SCSetBullBuyinCo" +
-      "ntrolStateRsp\022-\n\010eErrCode\030\001 \002(\0162\033.texasp" +
-      "oker.ERROR_CODE_TYPE\022@\n\026stBullGameRoomBa" +
-      "seInfo\030\002 \001(\0132 .texaspoker.BullGameRoomBa" +
-      "seInfo\022\023\n\013lGameRoomId\030\003 \001(\003\"H\n\017CSPauseBu" +
-      "llGame\022\014\n\004uuid\030\001 \002(\003\022\023\n\013lGameRoomId\030\002 \002(" +
-      "\003\022\022\n\nbPauseGame\030\003 \002(\005\"\232\001\n\022SCPauseBullGam" +
+      "xaspoker.BullGameRoomInfo\022\023\n\013lGameRoomId",
+      "\030\003 \001(\003\",\n\025CSGetBullStandByUuids\022\023\n\013lGame" +
+      "RoomId\030\001 \002(\003\"z\n\030SCGetBullStandByUuidsRsp" +
+      "\022-\n\010eErrCode\030\001 \002(\0162\033.texaspoker.ERROR_CO" +
+      "DE_TYPE\022\030\n\020vStandingByUuids\030\002 \003(\003\022\025\n\rvSt" +
+      "andByUuids\030\003 \003(\003\"5\n\024CSGetBullStandByList" +
+      "\022\014\n\004uuid\030\001 \002(\003\022\017\n\007lRoomID\030\002 \001(\003\"\363\001\n\027SCGe" +
+      "tBullStandByListRsp\022-\n\010eErrCode\030\001 \002(\0162\033." +
+      "texaspoker.ERROR_CODE_TYPE\022\017\n\007lRoomID\030\002 " +
+      "\001(\003\022+\n\006vPlays\030\003 \003(\0132\033.texaspoker.UserBas" +
+      "eInfoNet\0224\n\017vStandBysOnline\030\004 \003(\0132\033.texa",
+      "spoker.UserBaseInfoNet\0225\n\020vStandBysOffli" +
+      "ne\030\005 \003(\0132\033.texaspoker.UserBaseInfoNet\"\302\002" +
+      "\n\023BullGameRoomPushMsg\022\016\n\006lMsgId\030\001 \002(\003\022<\n" +
+      "\020eGameMessageType\030\002 \002(\0162\".texaspoker.GAM" +
+      "E_ROOM_MESSAGE_TYPE\0223\n\nstFromUser\030\003 \001(\0132" +
+      "\037.texaspoker.BullUserGameInfoNet\022\014\n\004sMsg" +
+      "\030\004 \002(\t\022\023\n\013lCreateTime\030\005 \002(\003\0228\n\022stBullGam" +
+      "eRoomInfo\030\006 \001(\0132\034.texaspoker.BullGameRoo" +
+      "mInfo\022\014\n\004iPos\030\007 \001(\005\022\031\n\021iThinkingInterval" +
+      "\030\010 \001(\005\022\017\n\007lClubId\030\t \001(\003\022\021\n\tsClubName\030\n \001",
+      "(\t\"I\n\027SCSystemBullGameRoomMsg\022.\n\005vMsgs\030\001" +
+      " \003(\0132\037.texaspoker.BullGameRoomPushMsg\";\n" +
+      "\032CSSystemBullGameRoomMsgRsp\022\014\n\004uuid\030\001 \002(" +
+      "\003\022\017\n\007vMsgIds\030\002 \003(\003\"4\n\023CSLeaveBullGameRoo" +
+      "m\022\014\n\004uuid\030\001 \002(\003\022\017\n\007lRoomID\030\002 \002(\003\"X\n\026SCLe" +
+      "aveBullGameRoomRsp\022-\n\010eErrCode\030\001 \002(\0162\033.t" +
+      "exaspoker.ERROR_CODE_TYPE\022\017\n\007lRoomID\030\002 \001" +
+      "(\003\"R\n\022CSBullForceStandup\022\014\n\004uuid\030\001 \002(\003\022\023" +
+      "\n\013lGameRoomId\030\002 \002(\003\022\031\n\021lForceStandUpUuid" +
+      "\030\003 \002(\005\"v\n\025SCBullForceStandupRsp\022-\n\010eErrC",
+      "ode\030\001 \002(\0162\033.texaspoker.ERROR_CODE_TYPE\022\023" +
+      "\n\013lGameRoomId\030\002 \001(\003\022\031\n\021lForceStandUpUuid" +
+      "\030\003 \001(\003\"5\n\020CSCancelBullGame\022\014\n\004uuid\030\001 \002(\003" +
+      "\022\023\n\013lGameRoomID\030\002 \002(\003\"Y\n\023SCCancelBullGam" +
       "eRsp\022-\n\010eErrCode\030\001 \002(\0162\033.texaspoker.ERRO" +
-      "R_CODE_TYPE\022@\n\026stBullGameRoomBaseInfo\030\002 " +
-      "\001(\0132 .texaspoker.BullGameRoomBaseInfo\022\023\n",
-      "\013lGameRoomId\030\003 \001(\003\"\304\001\n\020CSBullGameAction\022" +
-      "\014\n\004uuid\030\001 \002(\003\0224\n\014eGameActType\030\002 \002(\0162\036.te" +
-      "xaspoker.BULL_GAME_ACT_TYPE\022\016\n\006vCards\030\003 " +
-      "\003(\005\022\017\n\007lRoomId\030\004 \002(\003\022\022\n\nlBettingId\030\005 \001(\003" +
-      "\022\021\n\tlMultiple\030\006 \001(\005\022\020\n\010bPushBet\030\007 \001(\005\022\022\n" +
-      "\nbDoubleBet\030\010 \001(\005\"i\n\023SCBullGameActionRsp" +
-      "\022-\n\010eErrCode\030\001 \002(\0162\033.texaspoker.ERROR_CO" +
-      "DE_TYPE\022\017\n\007lRoomId\030\002 \001(\003\022\022\n\nlBettingId\030\003" +
-      " \001(\003\"E\n\020CSBullChangeCard\022\014\n\004uuid\030\001 \002(\003\022\017" +
-      "\n\007lRoomId\030\002 \002(\003\022\022\n\nlBettingId\030\003 \001(\003\"x\n\023S",
-      "CBullChangeCardRsp\022-\n\010eErrCode\030\001 \002(\0162\033.t" +
-      "exaspoker.ERROR_CODE_TYPE\022\017\n\007lRoomId\030\002 \001" +
-      "(\003\022\022\n\nlBettingId\030\003 \001(\003\022\r\n\005iCard\030\004 \001(\005\"B\n" +
-      "\035CSGetBullGameRoomInfoByRoomId\022\014\n\004uuid\030\001" +
-      " \002(\003\022\023\n\013lGameRoomId\030\002 \002(\003\"\240\001\n SCGetBullG" +
-      "ameRoomInfoByRoomIdRsp\022-\n\010eErrCode\030\001 \002(\016" +
-      "2\033.texaspoker.ERROR_CODE_TYPE\0228\n\022stBullG" +
-      "ameRoomInfo\030\002 \001(\0132\034.texaspoker.BullGameR" +
-      "oomInfo\022\023\n\013lGameRoomId\030\003 \001(\003\",\n\025CSGetBul" +
-      "lStandByUuids\022\023\n\013lGameRoomId\030\001 \002(\003\"z\n\030SC",
-      "GetBullStandByUuidsRsp\022-\n\010eErrCode\030\001 \002(\016" +
-      "2\033.texaspoker.ERROR_CODE_TYPE\022\030\n\020vStandi" +
-      "ngByUuids\030\002 \003(\003\022\025\n\rvStandByUuids\030\003 \003(\003\"5" +
-      "\n\024CSGetBullStandByList\022\014\n\004uuid\030\001 \002(\003\022\017\n\007" +
-      "lRoomID\030\002 \001(\003\"\363\001\n\027SCGetBullStandByListRs" +
-      "p\022-\n\010eErrCode\030\001 \002(\0162\033.texaspoker.ERROR_C" +
-      "ODE_TYPE\022\017\n\007lRoomID\030\002 \001(\003\022+\n\006vPlays\030\003 \003(" +
-      "\0132\033.texaspoker.UserBaseInfoNet\0224\n\017vStand" +
-      "BysOnline\030\004 \003(\0132\033.texaspoker.UserBaseInf" +
-      "oNet\0225\n\020vStandBysOffline\030\005 \003(\0132\033.texaspo",
-      "ker.UserBaseInfoNet\"\302\002\n\023BullGameRoomPush" +
-      "Msg\022\016\n\006lMsgId\030\001 \002(\003\022<\n\020eGameMessageType\030" +
-      "\002 \002(\0162\".texaspoker.GAME_ROOM_MESSAGE_TYP" +
-      "E\0223\n\nstFromUser\030\003 \001(\0132\037.texaspoker.BullU" +
-      "serGameInfoNet\022\014\n\004sMsg\030\004 \002(\t\022\023\n\013lCreateT" +
-      "ime\030\005 \002(\003\0228\n\022stBullGameRoomInfo\030\006 \001(\0132\034." +
-      "texaspoker.BullGameRoomInfo\022\014\n\004iPos\030\007 \001(" +
-      "\005\022\031\n\021iThinkingInterval\030\010 \001(\005\022\017\n\007lClubId\030" +
-      "\t \001(\003\022\021\n\tsClubName\030\n \001(\t\"I\n\027SCSystemBull" +
-      "GameRoomMsg\022.\n\005vMsgs\030\001 \003(\0132\037.texaspoker.",
-      "BullGameRoomPushMsg\";\n\032CSSystemBullGameR" +
-      "oomMsgRsp\022\014\n\004uuid\030\001 \002(\003\022\017\n\007vMsgIds\030\002 \003(\003" +
-      "\"4\n\023CSLeaveBullGameRoom\022\014\n\004uuid\030\001 \002(\003\022\017\n" +
-      "\007lRoomID\030\002 \002(\003\"X\n\026SCLeaveBullGameRoomRsp" +
-      "\022-\n\010eErrCode\030\001 \002(\0162\033.texaspoker.ERROR_CO" +
-      "DE_TYPE\022\017\n\007lRoomID\030\002 \001(\003\"R\n\022CSBullForceS" +
-      "tandup\022\014\n\004uuid\030\001 \002(\003\022\023\n\013lGameRoomId\030\002 \002(" +
-      "\003\022\031\n\021lForceStandUpUuid\030\003 \002(\005\"v\n\025SCBullFo" +
-      "rceStandupRsp\022-\n\010eErrCode\030\001 \002(\0162\033.texasp" +
-      "oker.ERROR_CODE_TYPE\022\023\n\013lGameRoomId\030\002 \001(",
-      "\003\022\031\n\021lForceStandUpUuid\030\003 \001(\003\"5\n\020CSCancel" +
-      "BullGame\022\014\n\004uuid\030\001 \002(\003\022\023\n\013lGameRoomID\030\002 " +
-      "\002(\003\"Y\n\023SCCancelBullGameRsp\022-\n\010eErrCode\030\001" +
-      " \002(\0162\033.texaspoker.ERROR_CODE_TYPE\022\023\n\013lGa" +
-      "meRoomID\030\002 \001(\003\"A\n\034CSGetBullGameRoomLeagu" +
-      "eClubs\022\014\n\004uuid\030\001 \002(\003\022\023\n\013lGameRoomID\030\002 \002(" +
-      "\003\"\227\001\n\037SCGetBullGameRoomLeagueClubsRsp\022-\n" +
-      "\010eErrCode\030\001 \002(\0162\033.texaspoker.ERROR_CODE_" +
-      "TYPE\022\023\n\013lGameRoomID\030\002 \001(\003\0220\n\016vClubBaseIn" +
-      "fos\030\003 \003(\0132\030.texaspoker.ClubBaseInfo*\231\002\n\024",
-      "BULL_ROOM_GAME_STATE\022\"\n\036BULL_ROOM_GAME_S" +
-      "TATE_GAME_WAIT\020\001\022#\n\037BULL_ROOM_GAME_STATE" +
-      "_GAME_START\020\002\022%\n!BULL_ROOM_GAME_STATE_RO" +
-      "UND_DEALER\020\003\022\"\n\036BULL_ROOM_GAME_STATE_ROU" +
-      "ND_BET\020\004\022#\n\037BULL_ROOM_GAME_STATE_ROUND_C" +
-      "ARD\020\005\022$\n BULL_ROOM_GAME_STATE_GAME_RESUL" +
-      "T\020\006\022\"\n\036BULL_ROOM_GAME_STATE_GAME_OVER\020\007*" +
-      "\266\004\n\021BULL_PATTERN_TYPE\022\030\n\024PATTERN_TYPE_NO" +
-      "_BULL\020\001\022\031\n\025PATTERN_TYPE_BULL_ONE\020\002\022\031\n\025PA" +
-      "TTERN_TYPE_BULL_TWO\020\003\022\033\n\027PATTERN_TYPE_BU",
-      "LL_THREE\020\004\022\032\n\026PATTERN_TYPE_BULL_FOUR\020\005\022\032" +
-      "\n\026PATTERN_TYPE_BULL_FIVE\020\006\022\031\n\025PATTERN_TY" +
-      "PE_BULL_SIX\020\007\022\033\n\027PATTERN_TYPE_BULL_SEVEN" +
-      "\020\010\022\033\n\027PATTERN_TYPE_BULL_EIGHT\020\t\022\032\n\026PATTE" +
-      "RN_TYPE_BULL_NINE\020\n\022\032\n\026PATTERN_TYPE_BULL" +
-      "_BULL\020\013\022\036\n\032PATTERN_TYPE_BULL_STRAIGHT\020\014\022" +
-      "$\n PATTERN_TYPE_BULL_FIVE_BIG_POKER\020\r\022\033\n" +
-      "\027PATTERN_TYPE_BULL_FLUSH\020\016\022\033\n\027PATTERN_TY" +
-      "PE_BULL_HOUSE\020\017\022$\n PATTERN_TYPE_BULL_FOU" +
-      "R_OF_A_KIND\020\020\022&\n\"PATTERN_TYPE_BULL_FIVE_",
-      "SMALL_POKER\020\021\022!\n\035PATTERN_TYPE_BULL_ROYAL" +
-      "_FLUSH\020\022*\240\001\n\024BULL_USER_GAME_STATE\022 \n\034BUL" +
-      "L_USER_GAME_STATE_STANDBY\020\001\022\035\n\031BULL_USER" +
-      "_GAME_STATE_WAIT\020\002\022#\n\037BULL_USER_GAME_STA" +
-      "TE_REFLECTING\020\003\022\"\n\036BULL_USER_GAME_STATE_" +
-      "REFLECTED\020\004*o\n\022BULL_GAME_ACT_TYPE\022\035\n\031BUL" +
-      "L_GAME_ACT_TYPE_DEALER\020\001\022\032\n\026BULL_GAME_AC" +
-      "T_TYPE_BET\020\002\022\036\n\032BULL_GAME_ACT_TYPE_PLACI" +
-      "NG\020\003B\'\n\025com.texaspoker.momentB\016TexasPoke" +
-      "rBull"
+      "R_CODE_TYPE\022\023\n\013lGameRoomID\030\002 \001(\003\"A\n\034CSGe" +
+      "tBullGameRoomLeagueClubs\022\014\n\004uuid\030\001 \002(\003\022\023" +
+      "\n\013lGameRoomID\030\002 \002(\003\"\227\001\n\037SCGetBullGameRoo" +
+      "mLeagueClubsRsp\022-\n\010eErrCode\030\001 \002(\0162\033.texa" +
+      "spoker.ERROR_CODE_TYPE\022\023\n\013lGameRoomID\030\002 ",
+      "\001(\003\0220\n\016vClubBaseInfos\030\003 \003(\0132\030.texaspoker" +
+      ".ClubBaseInfo*\231\002\n\024BULL_ROOM_GAME_STATE\022\"" +
+      "\n\036BULL_ROOM_GAME_STATE_GAME_WAIT\020\001\022#\n\037BU" +
+      "LL_ROOM_GAME_STATE_GAME_START\020\002\022%\n!BULL_" +
+      "ROOM_GAME_STATE_ROUND_DEALER\020\003\022\"\n\036BULL_R" +
+      "OOM_GAME_STATE_ROUND_BET\020\004\022#\n\037BULL_ROOM_" +
+      "GAME_STATE_ROUND_CARD\020\005\022$\n BULL_ROOM_GAM" +
+      "E_STATE_GAME_RESULT\020\006\022\"\n\036BULL_ROOM_GAME_" +
+      "STATE_GAME_OVER\020\007*\266\004\n\021BULL_PATTERN_TYPE\022" +
+      "\030\n\024PATTERN_TYPE_NO_BULL\020\001\022\031\n\025PATTERN_TYP",
+      "E_BULL_ONE\020\002\022\031\n\025PATTERN_TYPE_BULL_TWO\020\003\022" +
+      "\033\n\027PATTERN_TYPE_BULL_THREE\020\004\022\032\n\026PATTERN_" +
+      "TYPE_BULL_FOUR\020\005\022\032\n\026PATTERN_TYPE_BULL_FI" +
+      "VE\020\006\022\031\n\025PATTERN_TYPE_BULL_SIX\020\007\022\033\n\027PATTE" +
+      "RN_TYPE_BULL_SEVEN\020\010\022\033\n\027PATTERN_TYPE_BUL" +
+      "L_EIGHT\020\t\022\032\n\026PATTERN_TYPE_BULL_NINE\020\n\022\032\n" +
+      "\026PATTERN_TYPE_BULL_BULL\020\013\022\036\n\032PATTERN_TYP" +
+      "E_BULL_STRAIGHT\020\014\022$\n PATTERN_TYPE_BULL_F" +
+      "IVE_BIG_POKER\020\r\022\033\n\027PATTERN_TYPE_BULL_FLU" +
+      "SH\020\016\022\033\n\027PATTERN_TYPE_BULL_HOUSE\020\017\022$\n PAT",
+      "TERN_TYPE_BULL_FOUR_OF_A_KIND\020\020\022&\n\"PATTE" +
+      "RN_TYPE_BULL_FIVE_SMALL_POKER\020\021\022!\n\035PATTE" +
+      "RN_TYPE_BULL_ROYAL_FLUSH\020\022*\240\001\n\024BULL_USER" +
+      "_GAME_STATE\022 \n\034BULL_USER_GAME_STATE_STAN" +
+      "DBY\020\001\022\035\n\031BULL_USER_GAME_STATE_WAIT\020\002\022#\n\037" +
+      "BULL_USER_GAME_STATE_REFLECTING\020\003\022\"\n\036BUL" +
+      "L_USER_GAME_STATE_REFLECTED\020\004*o\n\022BULL_GA" +
+      "ME_ACT_TYPE\022\035\n\031BULL_GAME_ACT_TYPE_DEALER" +
+      "\020\001\022\032\n\026BULL_GAME_ACT_TYPE_BET\020\002\022\036\n\032BULL_G" +
+      "AME_ACT_TYPE_PLACING\020\003B\'\n\025com.texaspoker",
+      ".momentB\016TexasPokerBull"
     };
     com.google.protobuf.Descriptors.FileDescriptor.InternalDescriptorAssigner assigner =
         new com.google.protobuf.Descriptors.FileDescriptor.    InternalDescriptorAssigner() {
@@ -45761,7 +45881,7 @@ public final class TexasPokerBull {
     internal_static_texaspoker_PokerBullResultUserInfo_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_texaspoker_PokerBullResultUserInfo_descriptor,
-        new java.lang.String[] { "LUuid", "IScore", "IWin", "VCards", "IDealer", "LMultiple", });
+        new java.lang.String[] { "LUuid", "IScore", "IWin", "VCards", "IDealer", "LMultiple", "EBullPatternType", });
     internal_static_texaspoker_PokerBullHandResult_descriptor =
       getDescriptor().getMessageTypes().get(7);
     internal_static_texaspoker_PokerBullHandResult_fieldAccessorTable = new
