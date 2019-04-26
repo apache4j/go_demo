@@ -414,6 +414,7 @@ enum TEXAS_CMD{
     Cmd_CSUpdateClubUserStatus = 417;                      // 冻结和解冻超级联盟下俱乐部成员
     Cmd_CSBullChangeCard = 418;                            // 牛牛换牌
     Cmd_SCSystemUserMsg = 419;                             // 下发玩家信息，刷新联盟币和钻石
+    Cmd_CSGetPokerBullHandResultByRoomId = 420;            // 查询某个房间全部的牌谱信息
 
     Cmd_SCRegisterRsp = 1001;			                //用户注册返回包
     Cmd_SCUploadPhoneNumberRsp = 1002;         			//用户登录返回包
@@ -817,6 +818,7 @@ enum TEXAS_CMD{
     Cmd_SCUpdateClubUserStatusRsp = 10417;                     // 冻结和解冻超级联盟下俱乐部成员
     Cmd_SCBullChangeCardRsp = 10418;
     Cmd_CSSystemUserMsgRsp = 10419;                            // 下发玩家信息，刷新联盟币和钻石
+    Cmd_SCGetPokerBullHandResultByRoomIdRsp = 10420;           // 查询某个房间全部的牌谱信息
     
 
     //小游戏
