@@ -187,7 +187,7 @@ message SCPushFlopLottoLiveInfoLite {
     required int64 lCreditBalance = 4; // 联盟币总下注
 }
 
-message CSPushFlopLottoLiteLiveInfoRsp {
+message CSPushFlopLottoLiveInfoLiteRsp {
     required ERROR_CODE_TYPE eErrCode = 1;
 }
 

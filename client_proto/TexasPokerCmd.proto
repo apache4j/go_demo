@@ -419,6 +419,10 @@ enum TEXAS_CMD{
     Cmd_CSGetFlopLottoGameInfoLive = 422;                  // 拉取游戏实时信息
     Cmd_CSGetFlopLottoHistoryGames = 423;                  // 拉取历史数据不分页
     Cmd_CSHelloFlopLotto = 424;                            // 开启弹窗后，前端应定时发送心跳包
+    Cmd_SCPushFlopLottoHighStakeWin = 425;                 // 下发高额赢取数据
+    Cmd_SCPushFlopLottoGameState = 426;                    // 下发游戏状态
+    Cmd_SCPushFlopLottoLiveInfo = 427;                     // 下注动作下发，适于在桌且开启弹窗时
+    Cmd_SCPushFlopLottoLiveInfoLite = 428;                 // 精简信息下发，适于在桌且关闭弹窗时
 
 
     Cmd_SCRegisterRsp = 1001;			                //用户注册返回包
@@ -827,11 +831,12 @@ enum TEXAS_CMD{
     Cmd_SCGetFlopLottoGameInfoRsp = 10421;
     Cmd_SCGetFlopLottoGameInfoLiveRsp = 10422;
     Cmd_SCGetFlopLottoHistoryGamesRsp = 10423;
-    Cmd_SCPushFlopLottoHighStakeWinRsp = 10424;                   // 下发高额赢取数据
-    Cmd_SCPushFlopLottoGameStateRsp = 10425;                      // 下发游戏轮转信息
-    Cmd_SCPushFlopLottoLiveInfoRsp = 10426;                       // 下注动作下发，适于在桌且开启弹窗时
-    Cmd_SCPushFlopLottoLiveInfoLiteRsp = 10427;                   // 精简信息下发，适于在桌且关闭弹窗时
-    Cmd_SCHelloFlopLottoRsp = 10428;
+    Cmd_SCHelloFlopLottoRsp = 10424;
+    Cmd_CSPushFlopLottoHighStakeWinRsp = 10425;                 // 下发高额赢取数据
+    Cmd_CSPushFlopLottoGameStateRsp = 10426;                    // 下发游戏状态
+    Cmd_CSPushFlopLottoLiveInfoRsp = 10427;                     // 下注动作下发，适于在桌且开启弹窗时
+    Cmd_CSPushFlopLottoLiveInfoLiteRsp = 10428;                 // 精简信息下发，适于在桌且关闭弹窗时
+    
 
 
     //小游戏

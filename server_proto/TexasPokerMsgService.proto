@@ -444,15 +444,6 @@ message PushFlopLottoLiveInfoLiteResponse{
     required ERROR_CODE_TYPE eErrCode = 1;
 }
 
-message HelloFlopLottoRequest{
-    required int64 lUuid = 1;
-    required int64 lRoomId = 2;
-}
-message HelloFlopLottoResponse{
-    required ERROR_CODE_TYPE eErrCode = 1;
-    required int64 lRoomId = 2;
-}
-
 service MsgService {
     rpc pushFriendMsg(FriendMsgRequest) returns (FriendMsgResponse);
     rpc pushClubMsg(ClubMsgRequest) returns (ClubMsgResponse);
@@ -513,7 +504,6 @@ service MsgService {
     rpc pushFlopLottoGameState(PushFlopLottoGameStateRequest) returns (PushFlopLottoGameStateResponse);// 下发游戏状态
     rpc pushFlopLottoLiveInfo(PushFlopLottoLiveInfoRequest) returns (PushFlopLottoLiveInfoResponse);//下注动作下发，适于在桌且开启弹窗时
     rpc pushFlopLottoLiveInfoLite(PushFlopLottoLiveInfoLiteRequest) returns (PushFlopLottoLiveInfoLiteResponse);// 精简信息下发，适于在桌且关闭弹窗时
-    rpc HelloFlopLotto(HelloFlopLottoRequest) returns (HelloFlopLottoResponse);// 开启弹窗后，前端应定时发送心跳包
 };
 
 option java_generic_services = true;
