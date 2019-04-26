@@ -83,6 +83,7 @@ message GetFlopLottoGameInfoLiveResponse{
     optional FlopLottoGameInfoLive stFlopLottoGameInfoLive = 1;
     optional FlopLottoRoundHistory stLastFlopLottoRoundHistory = 2; // 上一轮游戏历史
     required ERROR_CODE_TYPE eErrorCodeType = 3;
+    optional int64 LBuyinClubId = 4; // 玩家买入俱乐部
 }
 
 // 拉取历史数据  不分页
