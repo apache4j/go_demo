@@ -1579,7 +1579,7 @@ service ClubService {
 
 
     rpc updateLeaguePositionUser(updateLeaguePositionUserRequest) returns(updateLeaguePositionUserResponse);
-    rpc setLeaguePotDispatchByClub(setLeaguePotDispatchByClubRequest) returns(SetLeaguePotDispatchByClubResponse)
+    rpc setLeaguePotDispatchByClub(setLeaguePotDispatchByClubRequest) returns(SetLeaguePotDispatchByClubResponse);
    
 
     //牛仔
