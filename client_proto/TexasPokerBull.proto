@@ -101,6 +101,7 @@ message PokerBullResultUserInfo{
     repeated int32 vCards=4;                                //玩家牌面
     optional int32 iDealer=5;                               //是否庄位 0：否 1：是
     optional int32 lMultiple =6;                            //抢庄或下注的倍数
+    optional BULL_PATTERN_TYPE eBullPatternType=7;          //玩家牌型
 };
 //上局回顾结构体
 message PokerBullHandResult{
