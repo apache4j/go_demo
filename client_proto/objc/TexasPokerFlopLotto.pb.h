@@ -431,19 +431,23 @@ BOOL FLOP_LOTTO_BET_CURRENCYIsValidValue(FLOP_LOTTO_BET_CURRENCY value);
   BOOL hasLWin_:1;
   BOOL hasSNickname_:1;
   BOOL hasEFlopPatternType_:1;
+  BOOL hasEFlopLottoBetCurrency_:1;
   SInt64 lHandId;
   SInt64 lWin;
   NSString* sNickname;
   FLOP_PATTERN_TYPE eFlopPatternType;
+  FLOP_LOTTO_BET_CURRENCY eFlopLottoBetCurrency;
 }
 - (BOOL) hasSNickname;
 - (BOOL) hasLHandId;
 - (BOOL) hasLWin;
 - (BOOL) hasEFlopPatternType;
+- (BOOL) hasEFlopLottoBetCurrency;
 @property (readonly, strong) NSString* sNickname;
 @property (readonly) SInt64 lHandId;
 @property (readonly) SInt64 lWin;
 @property (readonly) FLOP_PATTERN_TYPE eFlopPatternType;
+@property (readonly) FLOP_LOTTO_BET_CURRENCY eFlopLottoBetCurrency;
 
 + (FlopLottoHighStakeWin*) defaultInstance;
 - (FlopLottoHighStakeWin*) defaultInstance;
@@ -499,6 +503,11 @@ BOOL FLOP_LOTTO_BET_CURRENCYIsValidValue(FLOP_LOTTO_BET_CURRENCY value);
 - (FLOP_PATTERN_TYPE) eFlopPatternType;
 - (FlopLottoHighStakeWinBuilder*) setEFlopPatternType:(FLOP_PATTERN_TYPE) value;
 - (FlopLottoHighStakeWinBuilder*) clearEFlopPatternType;
+
+- (BOOL) hasEFlopLottoBetCurrency;
+- (FLOP_LOTTO_BET_CURRENCY) eFlopLottoBetCurrency;
+- (FlopLottoHighStakeWinBuilder*) setEFlopLottoBetCurrency:(FLOP_LOTTO_BET_CURRENCY) value;
+- (FlopLottoHighStakeWinBuilder*) clearEFlopLottoBetCurrency;
 @end
 
 @interface FlopLottoBetAction : PBGeneratedMessage {
@@ -1394,22 +1403,24 @@ BOOL FLOP_LOTTO_BET_CURRENCYIsValidValue(FLOP_LOTTO_BET_CURRENCY value);
 @private
   BOOL hasLRoomId_:1;
   BOOL hasStFlopLottoGameInfo_:1;
+  BOOL hasVFlopLottoUserResults_:1;
+  BOOL hasVFlopLottoUserResultsBet_:1;
   SInt64 lRoomId;
   FlopLottoGameInfo* stFlopLottoGameInfo;
-  NSMutableArray * vFlopLottoUserResultsArray;
-  NSMutableArray * vFlopLottoUserResultsBetArray;
+  FlopLottoUserResult* vFlopLottoUserResults;
+  FlopLottoUserResult* vFlopLottoUserResultsBet;
   PBAppendableArray * vWinFlopPatternTypeArray;
 }
 - (BOOL) hasLRoomId;
 - (BOOL) hasStFlopLottoGameInfo;
+- (BOOL) hasVFlopLottoUserResults;
+- (BOOL) hasVFlopLottoUserResultsBet;
 @property (readonly) SInt64 lRoomId;
 @property (readonly, strong) FlopLottoGameInfo* stFlopLottoGameInfo;
-@property (readonly, strong) NSArray * vFlopLottoUserResults;
+@property (readonly, strong) FlopLottoUserResult* vFlopLottoUserResults;
 @property (readonly, strong) PBArray * vWinFlopPatternType;
-@property (readonly, strong) NSArray * vFlopLottoUserResultsBet;
-- (FlopLottoUserResult*)vFlopLottoUserResultsAtIndex:(NSUInteger)index;
+@property (readonly, strong) FlopLottoUserResult* vFlopLottoUserResultsBet;
 - (FLOP_PATTERN_TYPE)vWinFlopPatternTypeAtIndex:(NSUInteger)index;
-- (FlopLottoUserResult*)vFlopLottoUserResultsBetAtIndex:(NSUInteger)index;
 
 + (SCPushFlopLottoGameState*) defaultInstance;
 - (SCPushFlopLottoGameState*) defaultInstance;
@@ -1458,11 +1469,12 @@ BOOL FLOP_LOTTO_BET_CURRENCYIsValidValue(FLOP_LOTTO_BET_CURRENCY value);
 - (SCPushFlopLottoGameStateBuilder*) mergeStFlopLottoGameInfo:(FlopLottoGameInfo*) value;
 - (SCPushFlopLottoGameStateBuilder*) clearStFlopLottoGameInfo;
 
-- (NSMutableArray *)vFlopLottoUserResults;
-- (FlopLottoUserResult*)vFlopLottoUserResultsAtIndex:(NSUInteger)index;
-- (SCPushFlopLottoGameStateBuilder *)addVFlopLottoUserResults:(FlopLottoUserResult*)value;
-- (SCPushFlopLottoGameStateBuilder *)setVFlopLottoUserResultsArray:(NSArray *)array;
-- (SCPushFlopLottoGameStateBuilder *)clearVFlopLottoUserResults;
+- (BOOL) hasVFlopLottoUserResults;
+- (FlopLottoUserResult*) vFlopLottoUserResults;
+- (SCPushFlopLottoGameStateBuilder*) setVFlopLottoUserResults:(FlopLottoUserResult*) value;
+- (SCPushFlopLottoGameStateBuilder*) setVFlopLottoUserResultsBuilder:(FlopLottoUserResultBuilder*) builderForValue;
+- (SCPushFlopLottoGameStateBuilder*) mergeVFlopLottoUserResults:(FlopLottoUserResult*) value;
+- (SCPushFlopLottoGameStateBuilder*) clearVFlopLottoUserResults;
 
 - (PBAppendableArray *)vWinFlopPatternType;
 - (FLOP_PATTERN_TYPE)vWinFlopPatternTypeAtIndex:(NSUInteger)index;
@@ -1471,11 +1483,12 @@ BOOL FLOP_LOTTO_BET_CURRENCYIsValidValue(FLOP_LOTTO_BET_CURRENCY value);
 - (SCPushFlopLottoGameStateBuilder *)setVWinFlopPatternTypeValues:(const FLOP_PATTERN_TYPE *)values count:(NSUInteger)count;
 - (SCPushFlopLottoGameStateBuilder *)clearVWinFlopPatternType;
 
-- (NSMutableArray *)vFlopLottoUserResultsBet;
-- (FlopLottoUserResult*)vFlopLottoUserResultsBetAtIndex:(NSUInteger)index;
-- (SCPushFlopLottoGameStateBuilder *)addVFlopLottoUserResultsBet:(FlopLottoUserResult*)value;
-- (SCPushFlopLottoGameStateBuilder *)setVFlopLottoUserResultsBetArray:(NSArray *)array;
-- (SCPushFlopLottoGameStateBuilder *)clearVFlopLottoUserResultsBet;
+- (BOOL) hasVFlopLottoUserResultsBet;
+- (FlopLottoUserResult*) vFlopLottoUserResultsBet;
+- (SCPushFlopLottoGameStateBuilder*) setVFlopLottoUserResultsBet:(FlopLottoUserResult*) value;
+- (SCPushFlopLottoGameStateBuilder*) setVFlopLottoUserResultsBetBuilder:(FlopLottoUserResultBuilder*) builderForValue;
+- (SCPushFlopLottoGameStateBuilder*) mergeVFlopLottoUserResultsBet:(FlopLottoUserResult*) value;
+- (SCPushFlopLottoGameStateBuilder*) clearVFlopLottoUserResultsBet;
 @end
 
 @interface CSPushFlopLottoGameStateRsp : PBGeneratedMessage {
