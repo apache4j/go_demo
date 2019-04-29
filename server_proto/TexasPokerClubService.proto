@@ -1310,8 +1310,23 @@ message updateLeaguePositionUserRequest{
 }
 
 message updateLeaguePositionUserResponse{
-    required int32 iErrorCode = 1;                                    //成功码 0成功                  
+    required int32 iErrorCode = 1;                                    //成功码 0成功     1失败             
 }
+
+
+//老板号
+message SetCreditClubBossUserRequest{
+    optional int64  uuid=1;                                             // 传-1 为取消设置
+    optional int64  lLeagueID =2;
+    optional int64  lClubID = 3;
+    optional int64  lOperatorID=4;                  
+}
+
+message SetCreditClubBossUserResponse{
+    required int32 iErrorCode = 1;                                    //成功码 0成功   1失败          
+}
+
+
 
 
 //---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
@@ -1581,6 +1596,9 @@ service ClubService {
     rpc updateLeaguePositionUser(updateLeaguePositionUserRequest) returns(updateLeaguePositionUserResponse);
     rpc setLeaguePotDispatchByClub(SetLeaguePotDispatchByClubRequest) returns(SetLeaguePotDispatchByClubResponse);
    
+    rpc setCreditClubBossUser(SetCreditClubBossUserRequest) returns (SetCreditClubBossUserResponse);
+
+
 
     //牛仔
     rpc setCowBoyProportion(SetCowBoyProportionRequest) returns(SetCowBoyProportionResponse);

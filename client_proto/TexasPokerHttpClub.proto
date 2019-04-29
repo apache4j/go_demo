@@ -63,6 +63,7 @@ message ClubUserCrditInfo{
     optional int64 lAgentUuid = 7;                                      //上级代理UUID
     repeated AgentRationDetail eAgentRationDetail=8;                    //代理比例设置
     optional int32 bFrozen = 9;                                         //是否冻结  0未冻结   1冻结
+    optional int32 bBoss = 10;                                          //0 不是 1是老板号
 }
 
 //俱乐部信息新版
@@ -720,7 +721,7 @@ enum CREDIT_MSG_TYPE
     CREDIT_MSG_TYPE_COUNT = 1;                      //牌局结算
     CREDIT_MSG_TYPE_DRAW = 2;                       //牌局抽水 
     CREDIT_MSG_TYPE_LEAGUE_DISPATCH = 3;            //联盟再分配
-    CREDIT_MSG_TYPE_PROXY = 4;                      //代理反水
+    CREDIT_MSG_TYPE_PROXY = 4;                      //代理反水              
     CREDIT_MSG_TYPE_INSURANCE = 5;                  //保险
     CREDIT_MSG_TYPE_LEAGUE_UPDATE_CLUB = 6;         //联盟管理员修改俱乐部授信
     CREDIT_MSG_TYPE_LEAGUE_KICK_CLUB= 7;            //联盟踢出俱乐部
@@ -765,14 +766,14 @@ message CreditMsgData
     optional int64 lUserID = 14;                    //用户UUID
     optional string sOperateUserName = 15;          //操作人名字
     optional int64 lOperateUserID = 16;             //操作人UUID，-1表示系统
-    optional int32 iChannel = 17;                   //1 oms 2 cms 3 app
+    optional int32 iChannel = 17;                   //1 oms 2 cms 3 app  || 消息类型为代理系列时  0代表普通用户 1代表老板号
     optional int32 iMsgType = 18;                   //消息类型，客户端用，枚举类型兼容性差
     optional int32 iGameRoomType = 19;              //游戏类型，和common协议中GAME_ROOM_TYPE枚举对应
     optional string sUserShowid = 20;               //用户showid
     optional string sOperateUserShowid = 21;        //操作用户showid
     optional int64 lBeforeNum = 22;                 //前值
-    
-    optional int64 lExtraUserID = 23;
+
+    optional int64 lExtraUserID = 23;           
     optional int64 lExtraUserShowID = 24;
     optional int64 lExtraUserName = 25;             
 }
