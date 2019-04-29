@@ -1282,6 +1282,18 @@ message SetCMSLeaguePotDispatchByClubResponse{
     required int32 iErrorCode = 1;                                    //成功码 0成功                                         
 }
 
+//设置老版接水号
+message SetCMSCreditClubBossUserRequest{
+    optional int64  uuid=1;                                             // 传-1 为取消设置
+    optional int64  lLeagueID =2;
+    optional int64  lClubID = 3;
+    optional int64  lOperatorID=4;                  
+}
+
+message SetCMSCreditClubBossUserResponse{
+    required int32 iErrorCode = 1;                                    //成功码 0成功   1失败          
+}
+
 service CMSService {
     rpc removeClubUser(RemoveClubUserRequest) returns (RemoveClubUserResponse);
     rpc setClubFund(SetClubFundRequest) returns (SetClubFundResponse);
@@ -1354,6 +1366,7 @@ service CMSService {
     rpc setCMSLeaguePotDispatch(SetCMSLeaguePotDispatchRequest) returns(SetCMSLeaguePotDispatchResponse);
     rpc createCMSNormlRoom(createCMSNormlRoomRequest) returns(createCMSNormlRoomResponse);
     rpc setCMSLeaguePotDispatchByClub(SetCMSLeaguePotDispatchByClubRequest) returns(SetCMSLeaguePotDispatchByClubResponse);
+    rpc setCMSCreditClubBossUser(SetCMSCreditClubBossUserRequest) returns(SetCMSCreditClubBossUserResponse);
 }
 
 option java_generic_services = true;
