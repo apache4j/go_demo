@@ -1205,6 +1205,7 @@ static AgentRationDetail* defaultAgentRationDetailInstance = nil;
 @property SInt64 lAgentUuid;
 @property (strong) NSMutableArray * eAgentRationDetailArray;
 @property SInt32 bFrozen;
+@property SInt32 bBoss;
 @end
 
 @implementation ClubUserCrditInfo
@@ -1267,6 +1268,13 @@ static AgentRationDetail* defaultAgentRationDetailInstance = nil;
   hasBFrozen_ = !!value_;
 }
 @synthesize bFrozen;
+- (BOOL) hasBBoss {
+  return !!hasBBoss_;
+}
+- (void) setHasBBoss:(BOOL) value_ {
+  hasBBoss_ = !!value_;
+}
+@synthesize bBoss;
 - (id) init {
   if ((self = [super init])) {
     self.uuid = 0L;
@@ -1277,6 +1285,7 @@ static AgentRationDetail* defaultAgentRationDetailInstance = nil;
     self.bAgent = 0;
     self.lAgentUuid = 0L;
     self.bFrozen = 0;
+    self.bBoss = 0;
   }
   return self;
 }
@@ -1329,6 +1338,9 @@ static ClubUserCrditInfo* defaultClubUserCrditInfoInstance = nil;
   if (self.hasBFrozen) {
     [output writeInt32:9 value:self.bFrozen];
   }
+  if (self.hasBBoss) {
+    [output writeInt32:10 value:self.bBoss];
+  }
   [self.unknownFields writeToCodedOutputStream:output];
 }
 - (SInt32) serializedSize {
@@ -1364,6 +1376,9 @@ static ClubUserCrditInfo* defaultClubUserCrditInfoInstance = nil;
   }];
   if (self.hasBFrozen) {
     size_ += computeInt32Size(9, self.bFrozen);
+  }
+  if (self.hasBBoss) {
+    size_ += computeInt32Size(10, self.bBoss);
   }
   size_ += self.unknownFields.serializedSize;
   memoizedSerializedSize = size_;
@@ -1430,6 +1445,9 @@ static ClubUserCrditInfo* defaultClubUserCrditInfoInstance = nil;
   if (self.hasBFrozen) {
     [output appendFormat:@"%@%@: %@\n", indent, @"bFrozen", [NSNumber numberWithInteger:self.bFrozen]];
   }
+  if (self.hasBBoss) {
+    [output appendFormat:@"%@%@: %@\n", indent, @"bBoss", [NSNumber numberWithInteger:self.bBoss]];
+  }
   [self.unknownFields writeDescriptionTo:output withIndent:indent];
 }
 - (BOOL) isEqual:(id)other {
@@ -1458,6 +1476,8 @@ static ClubUserCrditInfo* defaultClubUserCrditInfoInstance = nil;
       [self.eAgentRationDetailArray isEqualToArray:otherMessage.eAgentRationDetailArray] &&
       self.hasBFrozen == otherMessage.hasBFrozen &&
       (!self.hasBFrozen || self.bFrozen == otherMessage.bFrozen) &&
+      self.hasBBoss == otherMessage.hasBBoss &&
+      (!self.hasBBoss || self.bBoss == otherMessage.bBoss) &&
       (self.unknownFields == otherMessage.unknownFields || (self.unknownFields != nil && [self.unknownFields isEqual:otherMessage.unknownFields]));
 }
 - (NSUInteger) hash {
@@ -1488,6 +1508,9 @@ static ClubUserCrditInfo* defaultClubUserCrditInfoInstance = nil;
   }];
   if (self.hasBFrozen) {
     hashCode = hashCode * 31 + [[NSNumber numberWithInteger:self.bFrozen] hash];
+  }
+  if (self.hasBBoss) {
+    hashCode = hashCode * 31 + [[NSNumber numberWithInteger:self.bBoss] hash];
   }
   hashCode = hashCode * 31 + [self.unknownFields hash];
   return hashCode;
@@ -1563,6 +1586,9 @@ static ClubUserCrditInfo* defaultClubUserCrditInfoInstance = nil;
   if (other.hasBFrozen) {
     [self setBFrozen:other.bFrozen];
   }
+  if (other.hasBBoss) {
+    [self setBBoss:other.bBoss];
+  }
   [self mergeUnknownFields:other.unknownFields];
   return self;
 }
@@ -1620,6 +1646,10 @@ static ClubUserCrditInfo* defaultClubUserCrditInfoInstance = nil;
       }
       case 72: {
         [self setBFrozen:[input readInt32]];
+        break;
+      }
+      case 80: {
+        [self setBBoss:[input readInt32]];
         break;
       }
     }
@@ -1772,6 +1802,22 @@ static ClubUserCrditInfo* defaultClubUserCrditInfoInstance = nil;
 - (ClubUserCrditInfoBuilder*) clearBFrozen {
   result.hasBFrozen = NO;
   result.bFrozen = 0;
+  return self;
+}
+- (BOOL) hasBBoss {
+  return result.hasBBoss;
+}
+- (SInt32) bBoss {
+  return result.bBoss;
+}
+- (ClubUserCrditInfoBuilder*) setBBoss:(SInt32) value {
+  result.hasBBoss = YES;
+  result.bBoss = value;
+  return self;
+}
+- (ClubUserCrditInfoBuilder*) clearBBoss {
+  result.hasBBoss = NO;
+  result.bBoss = 0;
   return self;
 }
 @end
@@ -31049,6 +31095,9 @@ static SCSetCreditCoinToLeagueMemberRsp* defaultSCSetCreditCoinToLeagueMemberRsp
 @property (strong) NSString* sUserShowid;
 @property (strong) NSString* sOperateUserShowid;
 @property SInt64 lBeforeNum;
+@property SInt64 lExtraUserId;
+@property SInt64 lExtraUserShowId;
+@property SInt64 lExtraUserName;
 @end
 
 @implementation CreditMsgData
@@ -31207,6 +31256,27 @@ static SCSetCreditCoinToLeagueMemberRsp* defaultSCSetCreditCoinToLeagueMemberRsp
   hasLBeforeNum_ = !!value_;
 }
 @synthesize lBeforeNum;
+- (BOOL) hasLExtraUserId {
+  return !!hasLExtraUserId_;
+}
+- (void) setHasLExtraUserId:(BOOL) value_ {
+  hasLExtraUserId_ = !!value_;
+}
+@synthesize lExtraUserId;
+- (BOOL) hasLExtraUserShowId {
+  return !!hasLExtraUserShowId_;
+}
+- (void) setHasLExtraUserShowId:(BOOL) value_ {
+  hasLExtraUserShowId_ = !!value_;
+}
+@synthesize lExtraUserShowId;
+- (BOOL) hasLExtraUserName {
+  return !!hasLExtraUserName_;
+}
+- (void) setHasLExtraUserName:(BOOL) value_ {
+  hasLExtraUserName_ = !!value_;
+}
+@synthesize lExtraUserName;
 - (id) init {
   if ((self = [super init])) {
     self.iType = 0;
@@ -31231,6 +31301,9 @@ static SCSetCreditCoinToLeagueMemberRsp* defaultSCSetCreditCoinToLeagueMemberRsp
     self.sUserShowid = @"";
     self.sOperateUserShowid = @"";
     self.lBeforeNum = 0L;
+    self.lExtraUserId = 0L;
+    self.lExtraUserShowId = 0L;
+    self.lExtraUserName = 0L;
   }
   return self;
 }
@@ -31316,6 +31389,15 @@ static CreditMsgData* defaultCreditMsgDataInstance = nil;
   if (self.hasLBeforeNum) {
     [output writeInt64:22 value:self.lBeforeNum];
   }
+  if (self.hasLExtraUserId) {
+    [output writeInt64:23 value:self.lExtraUserId];
+  }
+  if (self.hasLExtraUserShowId) {
+    [output writeInt64:24 value:self.lExtraUserShowId];
+  }
+  if (self.hasLExtraUserName) {
+    [output writeInt64:25 value:self.lExtraUserName];
+  }
   [self.unknownFields writeToCodedOutputStream:output];
 }
 - (SInt32) serializedSize {
@@ -31390,6 +31472,15 @@ static CreditMsgData* defaultCreditMsgDataInstance = nil;
   }
   if (self.hasLBeforeNum) {
     size_ += computeInt64Size(22, self.lBeforeNum);
+  }
+  if (self.hasLExtraUserId) {
+    size_ += computeInt64Size(23, self.lExtraUserId);
+  }
+  if (self.hasLExtraUserShowId) {
+    size_ += computeInt64Size(24, self.lExtraUserShowId);
+  }
+  if (self.hasLExtraUserName) {
+    size_ += computeInt64Size(25, self.lExtraUserName);
   }
   size_ += self.unknownFields.serializedSize;
   memoizedSerializedSize = size_;
@@ -31492,6 +31583,15 @@ static CreditMsgData* defaultCreditMsgDataInstance = nil;
   if (self.hasLBeforeNum) {
     [output appendFormat:@"%@%@: %@\n", indent, @"lBeforeNum", [NSNumber numberWithLongLong:self.lBeforeNum]];
   }
+  if (self.hasLExtraUserId) {
+    [output appendFormat:@"%@%@: %@\n", indent, @"lExtraUserId", [NSNumber numberWithLongLong:self.lExtraUserId]];
+  }
+  if (self.hasLExtraUserShowId) {
+    [output appendFormat:@"%@%@: %@\n", indent, @"lExtraUserShowId", [NSNumber numberWithLongLong:self.lExtraUserShowId]];
+  }
+  if (self.hasLExtraUserName) {
+    [output appendFormat:@"%@%@: %@\n", indent, @"lExtraUserName", [NSNumber numberWithLongLong:self.lExtraUserName]];
+  }
   [self.unknownFields writeDescriptionTo:output withIndent:indent];
 }
 - (BOOL) isEqual:(id)other {
@@ -31547,6 +31647,12 @@ static CreditMsgData* defaultCreditMsgDataInstance = nil;
       (!self.hasSOperateUserShowid || [self.sOperateUserShowid isEqual:otherMessage.sOperateUserShowid]) &&
       self.hasLBeforeNum == otherMessage.hasLBeforeNum &&
       (!self.hasLBeforeNum || self.lBeforeNum == otherMessage.lBeforeNum) &&
+      self.hasLExtraUserId == otherMessage.hasLExtraUserId &&
+      (!self.hasLExtraUserId || self.lExtraUserId == otherMessage.lExtraUserId) &&
+      self.hasLExtraUserShowId == otherMessage.hasLExtraUserShowId &&
+      (!self.hasLExtraUserShowId || self.lExtraUserShowId == otherMessage.lExtraUserShowId) &&
+      self.hasLExtraUserName == otherMessage.hasLExtraUserName &&
+      (!self.hasLExtraUserName || self.lExtraUserName == otherMessage.lExtraUserName) &&
       (self.unknownFields == otherMessage.unknownFields || (self.unknownFields != nil && [self.unknownFields isEqual:otherMessage.unknownFields]));
 }
 - (NSUInteger) hash {
@@ -31616,6 +31722,15 @@ static CreditMsgData* defaultCreditMsgDataInstance = nil;
   }
   if (self.hasLBeforeNum) {
     hashCode = hashCode * 31 + [[NSNumber numberWithLongLong:self.lBeforeNum] hash];
+  }
+  if (self.hasLExtraUserId) {
+    hashCode = hashCode * 31 + [[NSNumber numberWithLongLong:self.lExtraUserId] hash];
+  }
+  if (self.hasLExtraUserShowId) {
+    hashCode = hashCode * 31 + [[NSNumber numberWithLongLong:self.lExtraUserShowId] hash];
+  }
+  if (self.hasLExtraUserName) {
+    hashCode = hashCode * 31 + [[NSNumber numberWithLongLong:self.lExtraUserName] hash];
   }
   hashCode = hashCode * 31 + [self.unknownFields hash];
   return hashCode;
@@ -31725,6 +31840,15 @@ static CreditMsgData* defaultCreditMsgDataInstance = nil;
   }
   if (other.hasLBeforeNum) {
     [self setLBeforeNum:other.lBeforeNum];
+  }
+  if (other.hasLExtraUserId) {
+    [self setLExtraUserId:other.lExtraUserId];
+  }
+  if (other.hasLExtraUserShowId) {
+    [self setLExtraUserShowId:other.lExtraUserShowId];
+  }
+  if (other.hasLExtraUserName) {
+    [self setLExtraUserName:other.lExtraUserName];
   }
   [self mergeUnknownFields:other.unknownFields];
   return self;
@@ -31838,6 +31962,18 @@ static CreditMsgData* defaultCreditMsgDataInstance = nil;
       }
       case 176: {
         [self setLBeforeNum:[input readInt64]];
+        break;
+      }
+      case 184: {
+        [self setLExtraUserId:[input readInt64]];
+        break;
+      }
+      case 192: {
+        [self setLExtraUserShowId:[input readInt64]];
+        break;
+      }
+      case 200: {
+        [self setLExtraUserName:[input readInt64]];
         break;
       }
     }
@@ -32193,6 +32329,54 @@ static CreditMsgData* defaultCreditMsgDataInstance = nil;
 - (CreditMsgDataBuilder*) clearLBeforeNum {
   result.hasLBeforeNum = NO;
   result.lBeforeNum = 0L;
+  return self;
+}
+- (BOOL) hasLExtraUserId {
+  return result.hasLExtraUserId;
+}
+- (SInt64) lExtraUserId {
+  return result.lExtraUserId;
+}
+- (CreditMsgDataBuilder*) setLExtraUserId:(SInt64) value {
+  result.hasLExtraUserId = YES;
+  result.lExtraUserId = value;
+  return self;
+}
+- (CreditMsgDataBuilder*) clearLExtraUserId {
+  result.hasLExtraUserId = NO;
+  result.lExtraUserId = 0L;
+  return self;
+}
+- (BOOL) hasLExtraUserShowId {
+  return result.hasLExtraUserShowId;
+}
+- (SInt64) lExtraUserShowId {
+  return result.lExtraUserShowId;
+}
+- (CreditMsgDataBuilder*) setLExtraUserShowId:(SInt64) value {
+  result.hasLExtraUserShowId = YES;
+  result.lExtraUserShowId = value;
+  return self;
+}
+- (CreditMsgDataBuilder*) clearLExtraUserShowId {
+  result.hasLExtraUserShowId = NO;
+  result.lExtraUserShowId = 0L;
+  return self;
+}
+- (BOOL) hasLExtraUserName {
+  return result.hasLExtraUserName;
+}
+- (SInt64) lExtraUserName {
+  return result.lExtraUserName;
+}
+- (CreditMsgDataBuilder*) setLExtraUserName:(SInt64) value {
+  result.hasLExtraUserName = YES;
+  result.lExtraUserName = value;
+  return self;
+}
+- (CreditMsgDataBuilder*) clearLExtraUserName {
+  result.hasLExtraUserName = NO;
+  result.lExtraUserName = 0L;
   return self;
 }
 @end
