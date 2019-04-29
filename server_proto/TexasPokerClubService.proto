@@ -1327,6 +1327,16 @@ message SetCreditClubBossUserResponse{
 }
 
 
+message SetRetainLimitLoseRequest{
+    optional int64  lLeagueID =1;
+    optional int64  lClubID = 2;
+    optional int64  lReferLimitLose=3;                                //参照值
+}
+message SetRetainLimitLoseResponse{
+    required int32 iErrorCode = 1;                                    //成功码 0成功     1失败     
+}
+
+
 
 
 //---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
@@ -1597,7 +1607,7 @@ service ClubService {
     rpc setLeaguePotDispatchByClub(SetLeaguePotDispatchByClubRequest) returns(SetLeaguePotDispatchByClubResponse);
    
     rpc setCreditClubBossUser(SetCreditClubBossUserRequest) returns (SetCreditClubBossUserResponse);
-
+    rpc setRetainLimitLose(SetRetainLimitLoseRequest) returns(SetRetainLimitLoseResponse);
 
 
     //牛仔
