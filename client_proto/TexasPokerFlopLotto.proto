@@ -62,6 +62,8 @@ message FlopLottoHighStakeWin {
     required int64 lHandId = 2;
     required int64 lWin = 3; // 盈利
     required FLOP_PATTERN_TYPE eFlopPatternType = 4;
+    required FLOP_LOTTO_BET_CURRENCY eFlopLottoBetCurrency = 5;
+
 }
 
 // 玩家下注信息
