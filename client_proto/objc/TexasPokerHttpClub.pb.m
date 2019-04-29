@@ -31096,8 +31096,8 @@ static SCSetCreditCoinToLeagueMemberRsp* defaultSCSetCreditCoinToLeagueMemberRsp
 @property (strong) NSString* sOperateUserShowid;
 @property SInt64 lBeforeNum;
 @property SInt64 lExtraUserId;
-@property SInt64 lExtraUserShowId;
-@property SInt64 lExtraUserName;
+@property (strong) NSString* lExtraUserShowId;
+@property (strong) NSString* lExtraUserName;
 @end
 
 @implementation CreditMsgData
@@ -31302,8 +31302,8 @@ static SCSetCreditCoinToLeagueMemberRsp* defaultSCSetCreditCoinToLeagueMemberRsp
     self.sOperateUserShowid = @"";
     self.lBeforeNum = 0L;
     self.lExtraUserId = 0L;
-    self.lExtraUserShowId = 0L;
-    self.lExtraUserName = 0L;
+    self.lExtraUserShowId = @"";
+    self.lExtraUserName = @"";
   }
   return self;
 }
@@ -31393,10 +31393,10 @@ static CreditMsgData* defaultCreditMsgDataInstance = nil;
     [output writeInt64:23 value:self.lExtraUserId];
   }
   if (self.hasLExtraUserShowId) {
-    [output writeInt64:24 value:self.lExtraUserShowId];
+    [output writeString:24 value:self.lExtraUserShowId];
   }
   if (self.hasLExtraUserName) {
-    [output writeInt64:25 value:self.lExtraUserName];
+    [output writeString:25 value:self.lExtraUserName];
   }
   [self.unknownFields writeToCodedOutputStream:output];
 }
@@ -31477,10 +31477,10 @@ static CreditMsgData* defaultCreditMsgDataInstance = nil;
     size_ += computeInt64Size(23, self.lExtraUserId);
   }
   if (self.hasLExtraUserShowId) {
-    size_ += computeInt64Size(24, self.lExtraUserShowId);
+    size_ += computeStringSize(24, self.lExtraUserShowId);
   }
   if (self.hasLExtraUserName) {
-    size_ += computeInt64Size(25, self.lExtraUserName);
+    size_ += computeStringSize(25, self.lExtraUserName);
   }
   size_ += self.unknownFields.serializedSize;
   memoizedSerializedSize = size_;
@@ -31587,10 +31587,10 @@ static CreditMsgData* defaultCreditMsgDataInstance = nil;
     [output appendFormat:@"%@%@: %@\n", indent, @"lExtraUserId", [NSNumber numberWithLongLong:self.lExtraUserId]];
   }
   if (self.hasLExtraUserShowId) {
-    [output appendFormat:@"%@%@: %@\n", indent, @"lExtraUserShowId", [NSNumber numberWithLongLong:self.lExtraUserShowId]];
+    [output appendFormat:@"%@%@: %@\n", indent, @"lExtraUserShowId", self.lExtraUserShowId];
   }
   if (self.hasLExtraUserName) {
-    [output appendFormat:@"%@%@: %@\n", indent, @"lExtraUserName", [NSNumber numberWithLongLong:self.lExtraUserName]];
+    [output appendFormat:@"%@%@: %@\n", indent, @"lExtraUserName", self.lExtraUserName];
   }
   [self.unknownFields writeDescriptionTo:output withIndent:indent];
 }
@@ -31650,9 +31650,9 @@ static CreditMsgData* defaultCreditMsgDataInstance = nil;
       self.hasLExtraUserId == otherMessage.hasLExtraUserId &&
       (!self.hasLExtraUserId || self.lExtraUserId == otherMessage.lExtraUserId) &&
       self.hasLExtraUserShowId == otherMessage.hasLExtraUserShowId &&
-      (!self.hasLExtraUserShowId || self.lExtraUserShowId == otherMessage.lExtraUserShowId) &&
+      (!self.hasLExtraUserShowId || [self.lExtraUserShowId isEqual:otherMessage.lExtraUserShowId]) &&
       self.hasLExtraUserName == otherMessage.hasLExtraUserName &&
-      (!self.hasLExtraUserName || self.lExtraUserName == otherMessage.lExtraUserName) &&
+      (!self.hasLExtraUserName || [self.lExtraUserName isEqual:otherMessage.lExtraUserName]) &&
       (self.unknownFields == otherMessage.unknownFields || (self.unknownFields != nil && [self.unknownFields isEqual:otherMessage.unknownFields]));
 }
 - (NSUInteger) hash {
@@ -31727,10 +31727,10 @@ static CreditMsgData* defaultCreditMsgDataInstance = nil;
     hashCode = hashCode * 31 + [[NSNumber numberWithLongLong:self.lExtraUserId] hash];
   }
   if (self.hasLExtraUserShowId) {
-    hashCode = hashCode * 31 + [[NSNumber numberWithLongLong:self.lExtraUserShowId] hash];
+    hashCode = hashCode * 31 + [self.lExtraUserShowId hash];
   }
   if (self.hasLExtraUserName) {
-    hashCode = hashCode * 31 + [[NSNumber numberWithLongLong:self.lExtraUserName] hash];
+    hashCode = hashCode * 31 + [self.lExtraUserName hash];
   }
   hashCode = hashCode * 31 + [self.unknownFields hash];
   return hashCode;
@@ -31968,12 +31968,12 @@ static CreditMsgData* defaultCreditMsgDataInstance = nil;
         [self setLExtraUserId:[input readInt64]];
         break;
       }
-      case 192: {
-        [self setLExtraUserShowId:[input readInt64]];
+      case 194: {
+        [self setLExtraUserShowId:[input readString]];
         break;
       }
-      case 200: {
-        [self setLExtraUserName:[input readInt64]];
+      case 202: {
+        [self setLExtraUserName:[input readString]];
         break;
       }
     }
@@ -32350,33 +32350,33 @@ static CreditMsgData* defaultCreditMsgDataInstance = nil;
 - (BOOL) hasLExtraUserShowId {
   return result.hasLExtraUserShowId;
 }
-- (SInt64) lExtraUserShowId {
+- (NSString*) lExtraUserShowId {
   return result.lExtraUserShowId;
 }
-- (CreditMsgDataBuilder*) setLExtraUserShowId:(SInt64) value {
+- (CreditMsgDataBuilder*) setLExtraUserShowId:(NSString*) value {
   result.hasLExtraUserShowId = YES;
   result.lExtraUserShowId = value;
   return self;
 }
 - (CreditMsgDataBuilder*) clearLExtraUserShowId {
   result.hasLExtraUserShowId = NO;
-  result.lExtraUserShowId = 0L;
+  result.lExtraUserShowId = @"";
   return self;
 }
 - (BOOL) hasLExtraUserName {
   return result.hasLExtraUserName;
 }
-- (SInt64) lExtraUserName {
+- (NSString*) lExtraUserName {
   return result.lExtraUserName;
 }
-- (CreditMsgDataBuilder*) setLExtraUserName:(SInt64) value {
+- (CreditMsgDataBuilder*) setLExtraUserName:(NSString*) value {
   result.hasLExtraUserName = YES;
   result.lExtraUserName = value;
   return self;
 }
 - (CreditMsgDataBuilder*) clearLExtraUserName {
   result.hasLExtraUserName = NO;
-  result.lExtraUserName = 0L;
+  result.lExtraUserName = @"";
   return self;
 }
 @end

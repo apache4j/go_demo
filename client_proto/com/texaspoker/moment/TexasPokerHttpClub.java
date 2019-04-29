@@ -81998,22 +81998,32 @@ public final class TexasPokerHttpClub {
     long getLExtraUserID();
 
     /**
-     * <code>optional int64 lExtraUserShowID = 24;</code>
+     * <code>optional string lExtraUserShowID = 24;</code>
      */
     boolean hasLExtraUserShowID();
     /**
-     * <code>optional int64 lExtraUserShowID = 24;</code>
+     * <code>optional string lExtraUserShowID = 24;</code>
      */
-    long getLExtraUserShowID();
+    java.lang.String getLExtraUserShowID();
+    /**
+     * <code>optional string lExtraUserShowID = 24;</code>
+     */
+    com.google.protobuf.ByteString
+        getLExtraUserShowIDBytes();
 
     /**
-     * <code>optional int64 lExtraUserName = 25;</code>
+     * <code>optional string lExtraUserName = 25;</code>
      */
     boolean hasLExtraUserName();
     /**
-     * <code>optional int64 lExtraUserName = 25;</code>
+     * <code>optional string lExtraUserName = 25;</code>
      */
-    long getLExtraUserName();
+    java.lang.String getLExtraUserName();
+    /**
+     * <code>optional string lExtraUserName = 25;</code>
+     */
+    com.google.protobuf.ByteString
+        getLExtraUserNameBytes();
   }
   /**
    * Protobuf type {@code texaspoker.CreditMsgData}
@@ -82199,14 +82209,16 @@ public final class TexasPokerHttpClub {
               lExtraUserID_ = input.readInt64();
               break;
             }
-            case 192: {
+            case 194: {
+              com.google.protobuf.ByteString bs = input.readBytes();
               bitField0_ |= 0x00800000;
-              lExtraUserShowID_ = input.readInt64();
+              lExtraUserShowID_ = bs;
               break;
             }
-            case 200: {
+            case 202: {
+              com.google.protobuf.ByteString bs = input.readBytes();
               bitField0_ |= 0x01000000;
-              lExtraUserName_ = input.readInt64();
+              lExtraUserName_ = bs;
               break;
             }
           }
@@ -82988,33 +83000,87 @@ public final class TexasPokerHttpClub {
     }
 
     public static final int LEXTRAUSERSHOWID_FIELD_NUMBER = 24;
-    private long lExtraUserShowID_;
+    private java.lang.Object lExtraUserShowID_;
     /**
-     * <code>optional int64 lExtraUserShowID = 24;</code>
+     * <code>optional string lExtraUserShowID = 24;</code>
      */
     public boolean hasLExtraUserShowID() {
       return ((bitField0_ & 0x00800000) == 0x00800000);
     }
     /**
-     * <code>optional int64 lExtraUserShowID = 24;</code>
+     * <code>optional string lExtraUserShowID = 24;</code>
      */
-    public long getLExtraUserShowID() {
-      return lExtraUserShowID_;
+    public java.lang.String getLExtraUserShowID() {
+      java.lang.Object ref = lExtraUserShowID_;
+      if (ref instanceof java.lang.String) {
+        return (java.lang.String) ref;
+      } else {
+        com.google.protobuf.ByteString bs = 
+            (com.google.protobuf.ByteString) ref;
+        java.lang.String s = bs.toStringUtf8();
+        if (bs.isValidUtf8()) {
+          lExtraUserShowID_ = s;
+        }
+        return s;
+      }
+    }
+    /**
+     * <code>optional string lExtraUserShowID = 24;</code>
+     */
+    public com.google.protobuf.ByteString
+        getLExtraUserShowIDBytes() {
+      java.lang.Object ref = lExtraUserShowID_;
+      if (ref instanceof java.lang.String) {
+        com.google.protobuf.ByteString b = 
+            com.google.protobuf.ByteString.copyFromUtf8(
+                (java.lang.String) ref);
+        lExtraUserShowID_ = b;
+        return b;
+      } else {
+        return (com.google.protobuf.ByteString) ref;
+      }
     }
 
     public static final int LEXTRAUSERNAME_FIELD_NUMBER = 25;
-    private long lExtraUserName_;
+    private java.lang.Object lExtraUserName_;
     /**
-     * <code>optional int64 lExtraUserName = 25;</code>
+     * <code>optional string lExtraUserName = 25;</code>
      */
     public boolean hasLExtraUserName() {
       return ((bitField0_ & 0x01000000) == 0x01000000);
     }
     /**
-     * <code>optional int64 lExtraUserName = 25;</code>
+     * <code>optional string lExtraUserName = 25;</code>
      */
-    public long getLExtraUserName() {
-      return lExtraUserName_;
+    public java.lang.String getLExtraUserName() {
+      java.lang.Object ref = lExtraUserName_;
+      if (ref instanceof java.lang.String) {
+        return (java.lang.String) ref;
+      } else {
+        com.google.protobuf.ByteString bs = 
+            (com.google.protobuf.ByteString) ref;
+        java.lang.String s = bs.toStringUtf8();
+        if (bs.isValidUtf8()) {
+          lExtraUserName_ = s;
+        }
+        return s;
+      }
+    }
+    /**
+     * <code>optional string lExtraUserName = 25;</code>
+     */
+    public com.google.protobuf.ByteString
+        getLExtraUserNameBytes() {
+      java.lang.Object ref = lExtraUserName_;
+      if (ref instanceof java.lang.String) {
+        com.google.protobuf.ByteString b = 
+            com.google.protobuf.ByteString.copyFromUtf8(
+                (java.lang.String) ref);
+        lExtraUserName_ = b;
+        return b;
+      } else {
+        return (com.google.protobuf.ByteString) ref;
+      }
     }
 
     private void initFields() {
@@ -83041,8 +83107,8 @@ public final class TexasPokerHttpClub {
       sOperateUserShowid_ = "";
       lBeforeNum_ = 0L;
       lExtraUserID_ = 0L;
-      lExtraUserShowID_ = 0L;
-      lExtraUserName_ = 0L;
+      lExtraUserShowID_ = "";
+      lExtraUserName_ = "";
     }
     private byte memoizedIsInitialized = -1;
     public final boolean isInitialized() {
@@ -83127,10 +83193,10 @@ public final class TexasPokerHttpClub {
         output.writeInt64(23, lExtraUserID_);
       }
       if (((bitField0_ & 0x00800000) == 0x00800000)) {
-        output.writeInt64(24, lExtraUserShowID_);
+        output.writeBytes(24, getLExtraUserShowIDBytes());
       }
       if (((bitField0_ & 0x01000000) == 0x01000000)) {
-        output.writeInt64(25, lExtraUserName_);
+        output.writeBytes(25, getLExtraUserNameBytes());
       }
       getUnknownFields().writeTo(output);
     }
@@ -83235,11 +83301,11 @@ public final class TexasPokerHttpClub {
       }
       if (((bitField0_ & 0x00800000) == 0x00800000)) {
         size += com.google.protobuf.CodedOutputStream
-          .computeInt64Size(24, lExtraUserShowID_);
+          .computeBytesSize(24, getLExtraUserShowIDBytes());
       }
       if (((bitField0_ & 0x01000000) == 0x01000000)) {
         size += com.google.protobuf.CodedOutputStream
-          .computeInt64Size(25, lExtraUserName_);
+          .computeBytesSize(25, getLExtraUserNameBytes());
       }
       size += getUnknownFields().getSerializedSize();
       memoizedSerializedSize = size;
@@ -83408,9 +83474,9 @@ public final class TexasPokerHttpClub {
         bitField0_ = (bitField0_ & ~0x00200000);
         lExtraUserID_ = 0L;
         bitField0_ = (bitField0_ & ~0x00400000);
-        lExtraUserShowID_ = 0L;
+        lExtraUserShowID_ = "";
         bitField0_ = (bitField0_ & ~0x00800000);
-        lExtraUserName_ = 0L;
+        lExtraUserName_ = "";
         bitField0_ = (bitField0_ & ~0x01000000);
         return this;
       }
@@ -83640,10 +83706,14 @@ public final class TexasPokerHttpClub {
           setLExtraUserID(other.getLExtraUserID());
         }
         if (other.hasLExtraUserShowID()) {
-          setLExtraUserShowID(other.getLExtraUserShowID());
+          bitField0_ |= 0x00800000;
+          lExtraUserShowID_ = other.lExtraUserShowID_;
+          onChanged();
         }
         if (other.hasLExtraUserName()) {
-          setLExtraUserName(other.getLExtraUserName());
+          bitField0_ |= 0x01000000;
+          lExtraUserName_ = other.lExtraUserName_;
+          onChanged();
         }
         this.mergeUnknownFields(other.getUnknownFields());
         return this;
@@ -85127,66 +85197,154 @@ public final class TexasPokerHttpClub {
         return this;
       }
 
-      private long lExtraUserShowID_ ;
+      private java.lang.Object lExtraUserShowID_ = "";
       /**
-       * <code>optional int64 lExtraUserShowID = 24;</code>
+       * <code>optional string lExtraUserShowID = 24;</code>
        */
       public boolean hasLExtraUserShowID() {
         return ((bitField0_ & 0x00800000) == 0x00800000);
       }
       /**
-       * <code>optional int64 lExtraUserShowID = 24;</code>
+       * <code>optional string lExtraUserShowID = 24;</code>
        */
-      public long getLExtraUserShowID() {
-        return lExtraUserShowID_;
+      public java.lang.String getLExtraUserShowID() {
+        java.lang.Object ref = lExtraUserShowID_;
+        if (!(ref instanceof java.lang.String)) {
+          com.google.protobuf.ByteString bs =
+              (com.google.protobuf.ByteString) ref;
+          java.lang.String s = bs.toStringUtf8();
+          if (bs.isValidUtf8()) {
+            lExtraUserShowID_ = s;
+          }
+          return s;
+        } else {
+          return (java.lang.String) ref;
+        }
       }
       /**
-       * <code>optional int64 lExtraUserShowID = 24;</code>
+       * <code>optional string lExtraUserShowID = 24;</code>
        */
-      public Builder setLExtraUserShowID(long value) {
-        bitField0_ |= 0x00800000;
+      public com.google.protobuf.ByteString
+          getLExtraUserShowIDBytes() {
+        java.lang.Object ref = lExtraUserShowID_;
+        if (ref instanceof String) {
+          com.google.protobuf.ByteString b = 
+              com.google.protobuf.ByteString.copyFromUtf8(
+                  (java.lang.String) ref);
+          lExtraUserShowID_ = b;
+          return b;
+        } else {
+          return (com.google.protobuf.ByteString) ref;
+        }
+      }
+      /**
+       * <code>optional string lExtraUserShowID = 24;</code>
+       */
+      public Builder setLExtraUserShowID(
+          java.lang.String value) {
+        if (value == null) {
+    throw new NullPointerException();
+  }
+  bitField0_ |= 0x00800000;
         lExtraUserShowID_ = value;
         onChanged();
         return this;
       }
       /**
-       * <code>optional int64 lExtraUserShowID = 24;</code>
+       * <code>optional string lExtraUserShowID = 24;</code>
        */
       public Builder clearLExtraUserShowID() {
         bitField0_ = (bitField0_ & ~0x00800000);
-        lExtraUserShowID_ = 0L;
+        lExtraUserShowID_ = getDefaultInstance().getLExtraUserShowID();
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>optional string lExtraUserShowID = 24;</code>
+       */
+      public Builder setLExtraUserShowIDBytes(
+          com.google.protobuf.ByteString value) {
+        if (value == null) {
+    throw new NullPointerException();
+  }
+  bitField0_ |= 0x00800000;
+        lExtraUserShowID_ = value;
         onChanged();
         return this;
       }
 
-      private long lExtraUserName_ ;
+      private java.lang.Object lExtraUserName_ = "";
       /**
-       * <code>optional int64 lExtraUserName = 25;</code>
+       * <code>optional string lExtraUserName = 25;</code>
        */
       public boolean hasLExtraUserName() {
         return ((bitField0_ & 0x01000000) == 0x01000000);
       }
       /**
-       * <code>optional int64 lExtraUserName = 25;</code>
+       * <code>optional string lExtraUserName = 25;</code>
        */
-      public long getLExtraUserName() {
-        return lExtraUserName_;
+      public java.lang.String getLExtraUserName() {
+        java.lang.Object ref = lExtraUserName_;
+        if (!(ref instanceof java.lang.String)) {
+          com.google.protobuf.ByteString bs =
+              (com.google.protobuf.ByteString) ref;
+          java.lang.String s = bs.toStringUtf8();
+          if (bs.isValidUtf8()) {
+            lExtraUserName_ = s;
+          }
+          return s;
+        } else {
+          return (java.lang.String) ref;
+        }
       }
       /**
-       * <code>optional int64 lExtraUserName = 25;</code>
+       * <code>optional string lExtraUserName = 25;</code>
        */
-      public Builder setLExtraUserName(long value) {
-        bitField0_ |= 0x01000000;
+      public com.google.protobuf.ByteString
+          getLExtraUserNameBytes() {
+        java.lang.Object ref = lExtraUserName_;
+        if (ref instanceof String) {
+          com.google.protobuf.ByteString b = 
+              com.google.protobuf.ByteString.copyFromUtf8(
+                  (java.lang.String) ref);
+          lExtraUserName_ = b;
+          return b;
+        } else {
+          return (com.google.protobuf.ByteString) ref;
+        }
+      }
+      /**
+       * <code>optional string lExtraUserName = 25;</code>
+       */
+      public Builder setLExtraUserName(
+          java.lang.String value) {
+        if (value == null) {
+    throw new NullPointerException();
+  }
+  bitField0_ |= 0x01000000;
         lExtraUserName_ = value;
         onChanged();
         return this;
       }
       /**
-       * <code>optional int64 lExtraUserName = 25;</code>
+       * <code>optional string lExtraUserName = 25;</code>
        */
       public Builder clearLExtraUserName() {
         bitField0_ = (bitField0_ & ~0x01000000);
-        lExtraUserName_ = 0L;
+        lExtraUserName_ = getDefaultInstance().getLExtraUserName();
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>optional string lExtraUserName = 25;</code>
+       */
+      public Builder setLExtraUserNameBytes(
+          com.google.protobuf.ByteString value) {
+        if (value == null) {
+    throw new NullPointerException();
+  }
+  bitField0_ |= 0x01000000;
+        lExtraUserName_ = value;
         onChanged();
         return this;
       }
@@ -91582,8 +91740,8 @@ public final class TexasPokerHttpClub {
       "MsgType\030\022 \001(\005\022\025\n\riGameRoomType\030\023 \001(\005\022\023\n\013" +
       "sUserShowid\030\024 \001(\t\022\032\n\022sOperateUserShowid\030" +
       "\025 \001(\t\022\022\n\nlBeforeNum\030\026 \001(\003\022\024\n\014lExtraUserI" +
-      "D\030\027 \001(\003\022\030\n\020lExtraUserShowID\030\030 \001(\003\022\026\n\016lEx" +
-      "traUserName\030\031 \001(\003\":\n\031CSGetUserCreditCoin" +
+      "D\030\027 \001(\003\022\030\n\020lExtraUserShowID\030\030 \001(\t\022\026\n\016lEx" +
+      "traUserName\030\031 \001(\t\":\n\031CSGetUserCreditCoin" +
       "Detail\022\014\n\004uuid\030\001 \002(\003\022\017\n\007lClubID\030\002 \002(\003\"\212\002" +
       "\n\034SCGetUserCreditCoinDetailRsp\022-\n\010eErrCo" +
       "de\030\001 \002(\0162\033.texaspoker.ERROR_CODE_TYPE\0222\n" +

@@ -7826,8 +7826,6 @@ BOOL CREDIT_MSG_TYPEIsValidValue(CREDIT_MSG_TYPE value);
   BOOL hasLOperateUserId_:1;
   BOOL hasLBeforeNum_:1;
   BOOL hasLExtraUserId_:1;
-  BOOL hasLExtraUserShowId_:1;
-  BOOL hasLExtraUserName_:1;
   BOOL hasIType_:1;
   BOOL hasIChannel_:1;
   BOOL hasIMsgType_:1;
@@ -7839,6 +7837,8 @@ BOOL CREDIT_MSG_TYPEIsValidValue(CREDIT_MSG_TYPE value);
   BOOL hasSOperateUserName_:1;
   BOOL hasSUserShowid_:1;
   BOOL hasSOperateUserShowid_:1;
+  BOOL hasLExtraUserShowId_:1;
+  BOOL hasLExtraUserName_:1;
   BOOL hasEMsgType_:1;
   SInt64 lTime;
   SInt64 lChangeNum;
@@ -7851,8 +7851,6 @@ BOOL CREDIT_MSG_TYPEIsValidValue(CREDIT_MSG_TYPE value);
   SInt64 lOperateUserId;
   SInt64 lBeforeNum;
   SInt64 lExtraUserId;
-  SInt64 lExtraUserShowId;
-  SInt64 lExtraUserName;
   SInt32 iType;
   SInt32 iChannel;
   SInt32 iMsgType;
@@ -7864,6 +7862,8 @@ BOOL CREDIT_MSG_TYPEIsValidValue(CREDIT_MSG_TYPE value);
   NSString* sOperateUserName;
   NSString* sUserShowid;
   NSString* sOperateUserShowid;
+  NSString* lExtraUserShowId;
+  NSString* lExtraUserName;
   CREDIT_MSG_TYPE eMsgType;
 }
 - (BOOL) hasIType;
@@ -7914,8 +7914,8 @@ BOOL CREDIT_MSG_TYPEIsValidValue(CREDIT_MSG_TYPE value);
 @property (readonly, strong) NSString* sOperateUserShowid;
 @property (readonly) SInt64 lBeforeNum;
 @property (readonly) SInt64 lExtraUserId;
-@property (readonly) SInt64 lExtraUserShowId;
-@property (readonly) SInt64 lExtraUserName;
+@property (readonly, strong) NSString* lExtraUserShowId;
+@property (readonly, strong) NSString* lExtraUserName;
 
 + (CreditMsgData*) defaultInstance;
 - (CreditMsgData*) defaultInstance;
@@ -8068,13 +8068,13 @@ BOOL CREDIT_MSG_TYPEIsValidValue(CREDIT_MSG_TYPE value);
 - (CreditMsgDataBuilder*) clearLExtraUserId;
 
 - (BOOL) hasLExtraUserShowId;
-- (SInt64) lExtraUserShowId;
-- (CreditMsgDataBuilder*) setLExtraUserShowId:(SInt64) value;
+- (NSString*) lExtraUserShowId;
+- (CreditMsgDataBuilder*) setLExtraUserShowId:(NSString*) value;
 - (CreditMsgDataBuilder*) clearLExtraUserShowId;
 
 - (BOOL) hasLExtraUserName;
-- (SInt64) lExtraUserName;
-- (CreditMsgDataBuilder*) setLExtraUserName:(SInt64) value;
+- (NSString*) lExtraUserName;
+- (CreditMsgDataBuilder*) setLExtraUserName:(NSString*) value;
 - (CreditMsgDataBuilder*) clearLExtraUserName;
 @end
 
