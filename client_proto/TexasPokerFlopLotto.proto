@@ -49,9 +49,9 @@ message FlopLottoGameInfoLive {
 
 // 游戏历史数据
 message FlopLottoRoundHistory {
-    required int64 lRoomId = 1;
-    required int64 lHandId = 2; // 对应房间手数
-    required int64 lTimestamp = 3; // Flop 时间戳
+    optional int64 lRoomId = 1;
+    optional int64 lHandId = 2; // 对应房间手数
+    optional int64 lTimestamp = 3; // Flop 时间戳
     repeated FLOP_PATTERN_TYPE eFlopPatternType = 4;
     repeated int32 vFlopCards = 5; // Flop 牌面
 }
