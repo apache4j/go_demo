@@ -775,7 +775,7 @@ message CreditMsgData
 
     optional int64 lExtraUserID = 23;           
     optional string lExtraUserShowID = 24;
-    optional int64 lExtraUserName = 25;             
+    optional string lExtraUserName = 25;             
 }
 
 //玩家拉取联盟币详情页
