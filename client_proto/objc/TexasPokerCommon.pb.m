@@ -13462,6 +13462,7 @@ static Header* defaultHeaderInstance = nil;
 @property SInt64 lCrbLeagueShareNum;
 @property SInt32 iCreditStatus;
 @property SInt64 lPotBackRate;
+@property SInt64 lReferLimitLose;
 @end
 
 @implementation ClubBaseInfo
@@ -13722,6 +13723,13 @@ static Header* defaultHeaderInstance = nil;
   hasLPotBackRate_ = !!value_;
 }
 @synthesize lPotBackRate;
+- (BOOL) hasLReferLimitLose {
+  return !!hasLReferLimitLose_;
+}
+- (void) setHasLReferLimitLose:(BOOL) value_ {
+  hasLReferLimitLose_ = !!value_;
+}
+@synthesize lReferLimitLose;
 - (id) init {
   if ((self = [super init])) {
     self.lClubId = 0L;
@@ -13760,6 +13768,7 @@ static Header* defaultHeaderInstance = nil;
     self.lCrbLeagueShareNum = 0L;
     self.iCreditStatus = 0;
     self.lPotBackRate = 0L;
+    self.lReferLimitLose = 0L;
   }
   return self;
 }
@@ -13920,6 +13929,9 @@ static ClubBaseInfo* defaultClubBaseInfoInstance = nil;
   if (self.hasLPotBackRate) {
     [output writeInt64:38 value:self.lPotBackRate];
   }
+  if (self.hasLReferLimitLose) {
+    [output writeInt64:39 value:self.lReferLimitLose];
+  }
   [self.unknownFields writeToCodedOutputStream:output];
 }
 - (SInt32) serializedSize {
@@ -14054,6 +14066,9 @@ static ClubBaseInfo* defaultClubBaseInfoInstance = nil;
   }
   if (self.hasLPotBackRate) {
     size_ += computeInt64Size(38, self.lPotBackRate);
+  }
+  if (self.hasLReferLimitLose) {
+    size_ += computeInt64Size(39, self.lReferLimitLose);
   }
   size_ += self.unknownFields.serializedSize;
   memoizedSerializedSize = size_;
@@ -14207,6 +14222,9 @@ static ClubBaseInfo* defaultClubBaseInfoInstance = nil;
   if (self.hasLPotBackRate) {
     [output appendFormat:@"%@%@: %@\n", indent, @"lPotBackRate", [NSNumber numberWithLongLong:self.lPotBackRate]];
   }
+  if (self.hasLReferLimitLose) {
+    [output appendFormat:@"%@%@: %@\n", indent, @"lReferLimitLose", [NSNumber numberWithLongLong:self.lReferLimitLose]];
+  }
   [self.unknownFields writeDescriptionTo:output withIndent:indent];
 }
 - (BOOL) isEqual:(id)other {
@@ -14292,6 +14310,8 @@ static ClubBaseInfo* defaultClubBaseInfoInstance = nil;
       (!self.hasICreditStatus || self.iCreditStatus == otherMessage.iCreditStatus) &&
       self.hasLPotBackRate == otherMessage.hasLPotBackRate &&
       (!self.hasLPotBackRate || self.lPotBackRate == otherMessage.lPotBackRate) &&
+      self.hasLReferLimitLose == otherMessage.hasLReferLimitLose &&
+      (!self.hasLReferLimitLose || self.lReferLimitLose == otherMessage.lReferLimitLose) &&
       (self.unknownFields == otherMessage.unknownFields || (self.unknownFields != nil && [self.unknownFields isEqual:otherMessage.unknownFields]));
 }
 - (NSUInteger) hash {
@@ -14409,6 +14429,9 @@ static ClubBaseInfo* defaultClubBaseInfoInstance = nil;
   }
   if (self.hasLPotBackRate) {
     hashCode = hashCode * 31 + [[NSNumber numberWithLongLong:self.lPotBackRate] hash];
+  }
+  if (self.hasLReferLimitLose) {
+    hashCode = hashCode * 31 + [[NSNumber numberWithLongLong:self.lReferLimitLose] hash];
   }
   hashCode = hashCode * 31 + [self.unknownFields hash];
   return hashCode;
@@ -14574,6 +14597,9 @@ static ClubBaseInfo* defaultClubBaseInfoInstance = nil;
   }
   if (other.hasLPotBackRate) {
     [self setLPotBackRate:other.lPotBackRate];
+  }
+  if (other.hasLReferLimitLose) {
+    [self setLReferLimitLose:other.lReferLimitLose];
   }
   [self mergeUnknownFields:other.unknownFields];
   return self;
@@ -14751,6 +14777,10 @@ static ClubBaseInfo* defaultClubBaseInfoInstance = nil;
       }
       case 304: {
         [self setLPotBackRate:[input readInt64]];
+        break;
+      }
+      case 312: {
+        [self setLReferLimitLose:[input readInt64]];
         break;
       }
     }
@@ -15386,6 +15416,22 @@ static ClubBaseInfo* defaultClubBaseInfoInstance = nil;
 - (ClubBaseInfoBuilder*) clearLPotBackRate {
   result.hasLPotBackRate = NO;
   result.lPotBackRate = 0L;
+  return self;
+}
+- (BOOL) hasLReferLimitLose {
+  return result.hasLReferLimitLose;
+}
+- (SInt64) lReferLimitLose {
+  return result.lReferLimitLose;
+}
+- (ClubBaseInfoBuilder*) setLReferLimitLose:(SInt64) value {
+  result.hasLReferLimitLose = YES;
+  result.lReferLimitLose = value;
+  return self;
+}
+- (ClubBaseInfoBuilder*) clearLReferLimitLose {
+  result.hasLReferLimitLose = NO;
+  result.lReferLimitLose = 0L;
   return self;
 }
 @end

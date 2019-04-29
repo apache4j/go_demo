@@ -7521,12 +7521,6 @@ public final class TexasPokerFlopLottoService {
           return false;
         }
       }
-      if (hasStLastFlopLottoRoundHistory()) {
-        if (!getStLastFlopLottoRoundHistory().isInitialized()) {
-          memoizedIsInitialized = 0;
-          return false;
-        }
-      }
       memoizedIsInitialized = 1;
       return true;
     }
@@ -7797,12 +7791,6 @@ public final class TexasPokerFlopLottoService {
         }
         if (hasStFlopLottoGameInfoLive()) {
           if (!getStFlopLottoGameInfoLive().isInitialized()) {
-            
-            return false;
-          }
-        }
-        if (hasStLastFlopLottoRoundHistory()) {
-          if (!getStLastFlopLottoRoundHistory().isInitialized()) {
             
             return false;
           }
@@ -8989,12 +8977,6 @@ public final class TexasPokerFlopLottoService {
         memoizedIsInitialized = 0;
         return false;
       }
-      for (int i = 0; i < getVFlopLottoRoundHistoriesCount(); i++) {
-        if (!getVFlopLottoRoundHistories(i).isInitialized()) {
-          memoizedIsInitialized = 0;
-          return false;
-        }
-      }
       memoizedIsInitialized = 1;
       return true;
     }
@@ -9274,12 +9256,6 @@ public final class TexasPokerFlopLottoService {
         if (!hasEErrorCodeType()) {
           
           return false;
-        }
-        for (int i = 0; i < getVFlopLottoRoundHistoriesCount(); i++) {
-          if (!getVFlopLottoRoundHistories(i).isInitialized()) {
-            
-            return false;
-          }
         }
         return true;
       }

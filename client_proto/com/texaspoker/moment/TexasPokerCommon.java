@@ -44655,7 +44655,7 @@ public final class TexasPokerCommon {
      * <code>optional int64 lLimitLose = 34;</code>
      *
      * <pre>
-     *允许亏损值，此处乘以100倍
+     *变化的允许亏损值，此处乘以100倍
      * </pre>
      */
     boolean hasLLimitLose();
@@ -44663,7 +44663,7 @@ public final class TexasPokerCommon {
      * <code>optional int64 lLimitLose = 34;</code>
      *
      * <pre>
-     *允许亏损值，此处乘以100倍
+     *变化的允许亏损值，此处乘以100倍
      * </pre>
      */
     long getLLimitLose();
@@ -44735,6 +44735,23 @@ public final class TexasPokerCommon {
      * </pre>
      */
     long getLPotBackRate();
+
+    /**
+     * <code>optional int64 lReferLimitLose = 39;</code>
+     *
+     * <pre>
+     *设置参考的当前允许亏损值
+     * </pre>
+     */
+    boolean hasLReferLimitLose();
+    /**
+     * <code>optional int64 lReferLimitLose = 39;</code>
+     *
+     * <pre>
+     *设置参考的当前允许亏损值
+     * </pre>
+     */
+    long getLReferLimitLose();
   }
   /**
    * Protobuf type {@code texaspoker.ClubBaseInfo}
@@ -45002,6 +45019,11 @@ public final class TexasPokerCommon {
             case 304: {
               bitField1_ |= 0x00000008;
               lPotBackRate_ = input.readInt64();
+              break;
+            }
+            case 312: {
+              bitField1_ |= 0x00000010;
+              lReferLimitLose_ = input.readInt64();
               break;
             }
           }
@@ -46025,7 +46047,7 @@ public final class TexasPokerCommon {
      * <code>optional int64 lLimitLose = 34;</code>
      *
      * <pre>
-     *允许亏损值，此处乘以100倍
+     *变化的允许亏损值，此处乘以100倍
      * </pre>
      */
     public boolean hasLLimitLose() {
@@ -46035,7 +46057,7 @@ public final class TexasPokerCommon {
      * <code>optional int64 lLimitLose = 34;</code>
      *
      * <pre>
-     *允许亏损值，此处乘以100倍
+     *变化的允许亏损值，此处乘以100倍
      * </pre>
      */
     public long getLLimitLose() {
@@ -46134,6 +46156,29 @@ public final class TexasPokerCommon {
       return lPotBackRate_;
     }
 
+    public static final int LREFERLIMITLOSE_FIELD_NUMBER = 39;
+    private long lReferLimitLose_;
+    /**
+     * <code>optional int64 lReferLimitLose = 39;</code>
+     *
+     * <pre>
+     *设置参考的当前允许亏损值
+     * </pre>
+     */
+    public boolean hasLReferLimitLose() {
+      return ((bitField1_ & 0x00000010) == 0x00000010);
+    }
+    /**
+     * <code>optional int64 lReferLimitLose = 39;</code>
+     *
+     * <pre>
+     *设置参考的当前允许亏损值
+     * </pre>
+     */
+    public long getLReferLimitLose() {
+      return lReferLimitLose_;
+    }
+
     private void initFields() {
       lClubID_ = 0L;
       stCreateUserBaseInfo_ = com.texaspoker.moment.TexasPokerCommon.UserBaseInfoNet.getDefaultInstance();
@@ -46173,6 +46218,7 @@ public final class TexasPokerCommon {
       lCrbLeagueShareNum_ = 0L;
       iCreditStatus_ = 0;
       lPotBackRate_ = 0L;
+      lReferLimitLose_ = 0L;
     }
     private byte memoizedIsInitialized = -1;
     public final boolean isInitialized() {
@@ -46320,6 +46366,9 @@ public final class TexasPokerCommon {
       }
       if (((bitField1_ & 0x00000008) == 0x00000008)) {
         output.writeInt64(38, lPotBackRate_);
+      }
+      if (((bitField1_ & 0x00000010) == 0x00000010)) {
+        output.writeInt64(39, lReferLimitLose_);
       }
       getUnknownFields().writeTo(output);
     }
@@ -46491,6 +46540,10 @@ public final class TexasPokerCommon {
       if (((bitField1_ & 0x00000008) == 0x00000008)) {
         size += com.google.protobuf.CodedOutputStream
           .computeInt64Size(38, lPotBackRate_);
+      }
+      if (((bitField1_ & 0x00000010) == 0x00000010)) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeInt64Size(39, lReferLimitLose_);
       }
       size += getUnknownFields().getSerializedSize();
       memoizedSerializedSize = size;
@@ -46694,6 +46747,8 @@ public final class TexasPokerCommon {
         bitField1_ = (bitField1_ & ~0x00000010);
         lPotBackRate_ = 0L;
         bitField1_ = (bitField1_ & ~0x00000020);
+        lReferLimitLose_ = 0L;
+        bitField1_ = (bitField1_ & ~0x00000040);
         return this;
       }
 
@@ -46882,6 +46937,10 @@ public final class TexasPokerCommon {
           to_bitField1_ |= 0x00000008;
         }
         result.lPotBackRate_ = lPotBackRate_;
+        if (((from_bitField1_ & 0x00000040) == 0x00000040)) {
+          to_bitField1_ |= 0x00000010;
+        }
+        result.lReferLimitLose_ = lReferLimitLose_;
         result.bitField0_ = to_bitField0_;
         result.bitField1_ = to_bitField1_;
         onBuilt();
@@ -47036,6 +47095,9 @@ public final class TexasPokerCommon {
         }
         if (other.hasLPotBackRate()) {
           setLPotBackRate(other.getLPotBackRate());
+        }
+        if (other.hasLReferLimitLose()) {
+          setLReferLimitLose(other.getLReferLimitLose());
         }
         this.mergeUnknownFields(other.getUnknownFields());
         return this;
@@ -49200,7 +49262,7 @@ public final class TexasPokerCommon {
        * <code>optional int64 lLimitLose = 34;</code>
        *
        * <pre>
-       *允许亏损值，此处乘以100倍
+       *变化的允许亏损值，此处乘以100倍
        * </pre>
        */
       public boolean hasLLimitLose() {
@@ -49210,7 +49272,7 @@ public final class TexasPokerCommon {
        * <code>optional int64 lLimitLose = 34;</code>
        *
        * <pre>
-       *允许亏损值，此处乘以100倍
+       *变化的允许亏损值，此处乘以100倍
        * </pre>
        */
       public long getLLimitLose() {
@@ -49220,7 +49282,7 @@ public final class TexasPokerCommon {
        * <code>optional int64 lLimitLose = 34;</code>
        *
        * <pre>
-       *允许亏损值，此处乘以100倍
+       *变化的允许亏损值，此处乘以100倍
        * </pre>
        */
       public Builder setLLimitLose(long value) {
@@ -49233,7 +49295,7 @@ public final class TexasPokerCommon {
        * <code>optional int64 lLimitLose = 34;</code>
        *
        * <pre>
-       *允许亏损值，此处乘以100倍
+       *变化的允许亏损值，此处乘以100倍
        * </pre>
        */
       public Builder clearLLimitLose() {
@@ -49431,6 +49493,54 @@ public final class TexasPokerCommon {
       public Builder clearLPotBackRate() {
         bitField1_ = (bitField1_ & ~0x00000020);
         lPotBackRate_ = 0L;
+        onChanged();
+        return this;
+      }
+
+      private long lReferLimitLose_ ;
+      /**
+       * <code>optional int64 lReferLimitLose = 39;</code>
+       *
+       * <pre>
+       *设置参考的当前允许亏损值
+       * </pre>
+       */
+      public boolean hasLReferLimitLose() {
+        return ((bitField1_ & 0x00000040) == 0x00000040);
+      }
+      /**
+       * <code>optional int64 lReferLimitLose = 39;</code>
+       *
+       * <pre>
+       *设置参考的当前允许亏损值
+       * </pre>
+       */
+      public long getLReferLimitLose() {
+        return lReferLimitLose_;
+      }
+      /**
+       * <code>optional int64 lReferLimitLose = 39;</code>
+       *
+       * <pre>
+       *设置参考的当前允许亏损值
+       * </pre>
+       */
+      public Builder setLReferLimitLose(long value) {
+        bitField1_ |= 0x00000040;
+        lReferLimitLose_ = value;
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>optional int64 lReferLimitLose = 39;</code>
+       *
+       * <pre>
+       *设置参考的当前允许亏损值
+       * </pre>
+       */
+      public Builder clearLReferLimitLose() {
+        bitField1_ = (bitField1_ & ~0x00000040);
+        lReferLimitLose_ = 0L;
         onChanged();
         return this;
       }
@@ -88357,7 +88467,7 @@ public final class TexasPokerCommon {
       "\tlCurrTime\030\002 \002(\003\022/\n\nstUserInfo\030\003 \002(\0132\033.t" +
       "exaspoker.UserBaseInfoNet\022\'\n\010stResult\030\004 " +
       "\001(\0132\025.texaspoker.CmdResult\022\024\n\014sAccessTok" +
-      "en\030\005 \001(\t\"\356\006\n\014ClubBaseInfo\022\017\n\007lClubID\030\001 \002" +
+      "en\030\005 \001(\t\"\207\007\n\014ClubBaseInfo\022\017\n\007lClubID\030\001 \002" +
       "(\003\0229\n\024stCreateUserBaseInfo\030\002 \002(\0132\033.texas" +
       "poker.UserBaseInfoNet\022\021\n\tsClubName\030\003 \002(\t" +
       "\022\025\n\rsClubLocation\030\004 \002(\t\022\024\n\014sSmallAlbums\030" +
@@ -88379,405 +88489,406 @@ public final class TexasPokerCommon {
       "uyIn\030! \001(\003\022\022\n\nlLimitLose\030\" \001(\003\022\030\n\020lCrbCl" +
       "ubShareNum\030# \001(\003\022\032\n\022lCrbLeagueShareNum\030$" +
       " \001(\003\022\025\n\riCreditStatus\030% \001(\005\022\024\n\014lPotBackR" +
-      "ate\030& \001(\003\"\264\006\n\023MTTGameRoomBaseInfo\022\026\n\016lMT" +
-      "TGameRoomID\030\001 \002(\003\022\021\n\tsMTTTitle\030\002 \002(\t\022\024\n\014" +
-      "eMTTBGImgUrl\030\003 \001(\t\022\023\n\013lCreateTime\030\004 \002(\003\022" +
-      "\022\n\nlStartTime\030\005 \002(\003\022\030\n\020lRegistrationFee\030" +
-      "\006 \002(\003\022\023\n\013lServiceFee\030\007 \002(\003\022\020\n\010bReentry\030\010",
-      " \001(\005\022\022\n\nbSatellite\030\t \001(\005\022\031\n\021iCurrentSigu" +
-      "pNums\030\n \001(\005\022\024\n\014iPlayingNums\030\013 \001(\005\022\025\n\riMi" +
-      "nSigupNums\030\014 \001(\005\022\025\n\riMaxSigupNums\030\r \001(\005\022" +
-      "\017\n\007bInGame\030\016 \001(\005\0223\n\016eMTTGameStatus\030\017 \001(\016" +
-      "2\033.texaspoker.MTT_GAME_STATUS\022\023\n\013iDelayL" +
-      "evel\030\020 \002(\005\022\032\n\022iCurrentBlindLevel\030\021 \001(\005\022/" +
-      "\n\014eMTTGameType\030\022 \002(\0162\031.texaspoker.MTT_GA" +
-      "ME_TYPE\0227\n\016eSignUpFeeType\030\023 \002(\0162\037.texasp" +
-      "oker.MTT_SIGNUP_FEE_TYPE\022&\n\010eMTTType\030\024 \002" +
-      "(\0162\024.texaspoker.MTT_TYPE\022\027\n\017iReentryable",
-      "Num\030\025 \002(\005\022\030\n\020iReentryMinLevel\030\026 \002(\005\022\030\n\020i" +
-      "ReentryMaxLevel\030\027 \002(\005\022\032\n\022iCurrentReentry" +
-      "Num\030\030 \002(\005\022\022\n\nlDelayTime\030\031 \002(\003\022\023\n\013iElimin" +
-      "ated\030\032 \001(\005\022\024\n\014bSyncShuffle\030\033 \001(\005\022\017\n\007lClu" +
-      "bID\030\034 \001(\003\022\021\n\tlLeagueID\030\035 \001(\003\022\023\n\013sLeagueN" +
-      "ame\030\036 \001(\t\022\025\n\rlSignUpClubID\030\037 \001(\003\"\204\010\n\023Ofc" +
-      "GameRoomBaseInfo\022\026\n\016lOfcGameRoomId\030\001 \002(\003" +
-      "\022\023\n\013lCreateTime\030\002 \002(\003\022\022\n\nlStartTime\030\003 \002(" +
-      "\003\022\021\n\tsRoomName\030\004 \002(\t\022\023\n\013lChatRoomId\030\005 \001(" +
-      "\003\022=\n\023eOfcProgressiveMode\030\006 \001(\0162 .texaspo",
-      "ker.OFC_PROGRESSIVE_MODE\022\016\n\006lPoint\030\007 \001(\003" +
-      "\022\026\n\016lBuyInMultiple\030\010 \001(\003\022\032\n\022lMinimumToCo" +
-      "ntinue\030\t \001(\003\022\026\n\016lRoomTimeLimit\030\n \001(\003\022\022\n\n" +
-      "iRoomSeats\030\013 \001(\005\022\036\n\026iPlacingTimeUpperLim" +
-      "it\030\014 \001(\005\022\"\n\032iThreeOfATypeInProgressive\030\r" +
-      " \001(\005\022:\n\021eOfcDealCardsType\030\016 \001(\0162\037.texasp" +
-      "oker.OFC_DEAL_CARDS_TYPE\022\024\n\014bEnableJoker" +
-      "\030\017 \001(\005\022\025\n\rbBuyinControl\030\020 \001(\005\022\020\n\010bIpLimi" +
-      "t\030\021 \001(\005\022\021\n\tbGpsLimit\030\022 \001(\005\022\025\n\rbLeagueSyn" +
-      "ced\030\023 \001(\005\022\027\n\017lSyncedLeagueId\030\024 \001(\003\0225\n\017eC",
-      "reateRoomType\030\025 \001(\0162\034.texaspoker.CREATE_" +
-      "ROOM_TYPE\022\031\n\021sSyncedLeagueName\030\026 \001(\t\022\025\n\r" +
-      "sFromClubName\030\027 \001(\t\022\024\n\014sFromClubUrl\030\030 \001(" +
-      "\t\022\034\n\024sFromClubCreatorName\030\031 \001(\t\022\032\n\022sFrom" +
-      "ClubCreatorId\030\032 \001(\003\022\023\n\013bJoinedGame\030\033 \001(\005" +
-      "\022\024\n\014bStartedGame\030\034 \001(\005\022\023\n\013bPausedGame\030\035 " +
-      "\001(\005\022\034\n\024lPauseBeginTimeStamp\030\036 \001(\003\0229\n\024stC" +
-      "reateUserBaseInfo\030\037 \001(\0132\033.texaspoker.Use" +
-      "rBaseInfoNet\022\020\n\010sFromMsg\030  \001(\t\022\027\n\017iPlaye" +
-      "rTakeSeat\030! \001(\005\022\023\n\013bClosedGame\030\" \001(\005\022\021\n\t",
-      "lMaxPoint\030# \001(\003\022\032\n\022bEnableExitAnytime\030$ " +
-      "\001(\005\022\022\n\nbPaidStart\030% \001(\005\"\252\007\n\024BullGameRoom" +
-      "BaseInfo\022\027\n\017lBullGameRoomId\030\001 \002(\003\022\023\n\013lCr" +
-      "eateTime\030\002 \002(\003\022\022\n\nlStartTime\030\003 \002(\003\022\021\n\tsR" +
-      "oomName\030\004 \002(\t\022\023\n\013lChatRoomId\030\005 \001(\003\022\016\n\006lP" +
-      "oint\030\006 \001(\003\022\026\n\016lBuyInMultiple\030\007 \001(\003\022?\n\024eB" +
-      "ullProgressiveMode\030\010 \001(\0162!.texaspoker.BU" +
-      "LL_PROGRESSIVE_MODE\022\030\n\020bAllowChangeCard\030" +
-      "\t \001(\005\022\030\n\020iPushBetMultiple\030\n \001(\005\022\026\n\016lRoom" +
-      "TimeLimit\030\013 \001(\003\022\022\n\niRoomSeats\030\014 \001(\005\022\036\n\026i",
-      "PlacingTimeUpperLimit\030\r \001(\005\022!\n\031iCallDeal" +
-      "erTimeUpperLimit\030\016 \001(\005\022\036\n\026iBettingTimeUp" +
-      "perLimit\030\017 \001(\005\022\025\n\rbBuyinControl\030\020 \001(\005\022\020\n" +
-      "\010bIpLimit\030\021 \001(\005\022\021\n\tbGpsLimit\030\022 \001(\005\022\025\n\rbL" +
-      "eagueSynced\030\023 \001(\005\022\027\n\017lSyncedLeagueId\030\024 \001" +
-      "(\003\0225\n\017eCreateRoomType\030\025 \001(\0162\034.texaspoker" +
-      ".CREATE_ROOM_TYPE\022\031\n\021sSyncedLeagueName\030\026" +
-      " \001(\t\022\025\n\rsFromClubName\030\027 \001(\t\022\024\n\014sFromClub" +
-      "Url\030\030 \001(\t\022\034\n\024sFromClubCreatorName\030\031 \001(\t\022" +
-      "\032\n\022sFromClubCreatorId\030\032 \001(\003\022\023\n\013bJoinedGa",
-      "me\030\033 \001(\005\022\024\n\014bStartedGame\030\034 \001(\005\022\023\n\013bPause" +
-      "dGame\030\035 \001(\005\022\034\n\024lPauseBeginTimeStamp\030\036 \001(" +
-      "\003\0229\n\024stCreateUserBaseInfo\030\037 \001(\0132\033.texasp" +
-      "oker.UserBaseInfoNet\022\020\n\010sFromMsg\030  \001(\t\022\027" +
-      "\n\017iPlayerTakeSeat\030! \001(\005\022\023\n\013bClosedGame\030\"" +
-      " \001(\005\"\236\002\n\nTicketInfo\022\021\n\tsTicketID\030\001 \002(\t\022\027" +
-      "\n\017sTicketTypeName\030\002 \002(\t\022\025\n\riTicketTypeID" +
-      "\030\003 \002(\005\022\023\n\013sTicketName\030\004 \002(\t\022\023\n\013sTicketLo" +
-      "go\030\005 \002(\t\022\023\n\013lCreateTime\030\006 \002(\003\022\027\n\017lExpira" +
-      "tionTime\030\007 \002(\003\022\023\n\013sRedeemCode\030\010 \001(\t\022\030\n\020i",
-      "CirculationNums\030\t \001(\005\022\034\n\024iCirculationUse" +
-      "dNums\030\n \001(\005\022\023\n\013lBelongUuid\030\013 \001(\003\022\023\n\013sTic" +
-      "ketDesc\030\014 \001(\t\"j\n\023ClubMessagePushInfo\022\023\n\013" +
-      "iTemplateID\030\001 \002(\005\022\014\n\004uuid\030\002 \002(\003\022\017\n\007lClub" +
-      "ID\030\003 \002(\003\022\020\n\010sContent\030\004 \002(\t\022\r\n\005sTile\030\005 \001(" +
-      "\t\"l\n\014MiniGameInfo\022\021\n\tiGameCode\030\001 \002(\005\022\020\n\010" +
-      "sGameUrl\030\002 \002(\t\022\017\n\007sImgUrl\030\003 \002(\t\022\020\n\010iSort" +
-      "Num\030\004 \002(\005\022\024\n\014iCrossScreen\030\005 \001(\005\"\352\007\n\023CrbG" +
-      "ameRoomBaseInfo\022\026\n\016lCrbGameRoomId\030\001 \002(\003\022" +
-      "\021\n\tsRoomName\030\002 \002(\t\022\017\n\007lMinBet\030\003 \002(\003\022\017\n\007l",
-      "MaxBet\030\004 \002(\003\022\022\n\nlBaseBuyin\030\005 \002(\003\022\031\n\021iMin" +
-      "BuyInMultiple\030\006 \002(\005\022\031\n\021iMaxBuyInMultiple" +
-      "\030\007 \002(\005\022\032\n\022lMinDealerMinBuyin\030\010 \002(\003\022\032\n\022lM" +
-      "axDealerMinBuyin\030\t \002(\003\022\023\n\013bClosedGame\030\n " +
-      "\001(\005\022\023\n\013lChatRoomId\030\013 \001(\003\022\025\n\rbLeagueSynce" +
-      "d\030\014 \001(\005\022\027\n\017lSyncedLeagueId\030\r \001(\003\022\023\n\013lCre" +
-      "ateTime\030\016 \001(\003\022\021\n\tlDuration\030\017 \001(\003\0229\n\024stCr" +
-      "eateUserBaseInfo\030\020 \001(\0132\033.texaspoker.User" +
-      "BaseInfoNet\022\031\n\021sSyncedLeagueName\030\021 \001(\t\022\025" +
-      "\n\rsFromClubName\030\022 \001(\t\022\024\n\014sFromClubUrl\030\023 ",
-      "\001(\t\022\034\n\024sFromClubCreatorName\030\024 \001(\t\022\032\n\022sFr" +
-      "omClubCreatorId\030\025 \001(\003\022\023\n\013bJoinedGame\030\026 \001" +
-      "(\005\022\024\n\014bStartedGame\030\027 \001(\005\022\023\n\013bPausedGame\030" +
-      "\030 \001(\005\022\034\n\024lPauseBeginTimeStamp\030\031 \001(\003\022\020\n\010s" +
-      "FromMsg\030\032 \001(\t\022\027\n\017iPlayerTakeSeat\030\033 \001(\005\022\031" +
-      "\n\021iThinkingInterval\030\034 \001(\005\022\021\n\tIRoomSeat\030\035" +
-      " \001(\005\022\025\n\rbBuyinControl\030\036 \001(\005\022\020\n\010bIPLimit\030" +
-      "\037 \001(\005\022\021\n\tbGPSLimit\030  \001(\005\022\022\n\nlStartTime\030!" +
-      " \001(\003\022\026\n\016lRoomTimeLimit\030\" \001(\003\0225\n\017eCreateR" +
-      "oomType\030# \001(\0162\034.texaspoker.CREATE_ROOM_T",
-      "YPE\022\034\n\024iForcedBuyInInterval\030$ \001(\005\022\026\n\016iBu" +
-      "yInInterval\030% \001(\005\022\022\n\nbPaidStart\030& \001(\005\022\017\n" +
-      "\007bCredit\030\' \001(\005\022\024\n\014iSeatFeeRate\030( \001(\005\"\233\007\n" +
-      "\026CowBoyGameRoomBaseInfo\022\023\n\013lGameRoomId\030\001" +
-      " \002(\003\022\025\n\rsGameRoomName\030\002 \001(\t\0229\n\024stCreater" +
-      "BaseInfoNet\030\003 \001(\0132\033.texaspoker.UserBaseI" +
-      "nfoNet\022\023\n\013lCreateTime\030\004 \001(\003\022\022\n\nlStartTim" +
-      "e\030\005 \001(\003\022\020\n\010lEndTime\030\006 \001(\003\022\021\n\tlDuration\030\007" +
-      " \001(\003\022\025\n\rbBuyinControl\030\010 \001(\005\022\023\n\013iMinBetRa" +
-      "te\030\t \001(\005\022\030\n\020iMaxPlayerNumber\030\n \001(\005\022*\n\neR",
-      "oomState\030\013 \001(\0162\026.texaspoker.ROOM_STATE\022F" +
-      "\n\031stCowBoyOddsAndLimitInfos\030\014 \001(\0132#.texa" +
-      "spoker.CowBoyOddsAndLimitInfos\022\024\n\014lBetDu" +
-      "ration\030\r \001(\003\022\025\n\rlRoomDuration\030\016 \001(\003\0225\n\017e" +
-      "CreateRoomType\030\017 \001(\0162\034.texaspoker.CREATE" +
-      "_ROOM_TYPE\022\021\n\tlLeagueID\030\020 \001(\003\022\017\n\007lClubID" +
-      "\030\021 \001(\003\0221\n\reGameRoomType\030\022 \001(\0162\032.texaspok" +
-      "er.GAME_ROOM_TYPE\022\036\n\026iAutoStartPlayerNum" +
-      "ber\030\023 \001(\005\022\026\n\016lMinBuyinChips\030\024 \001(\003\022\026\n\016lMa" +
-      "xBuyinChips\030\025 \001(\003\022\025\n\rlMinBankChips\030\026 \001(\003",
-      "\022\021\n\tlLimitRed\030\027 \001(\003\022\025\n\rsFromClubName\030\030 \001" +
-      "(\t\022\024\n\014sFromClubUrl\030\031 \001(\t\022\034\n\024sFromClubCre" +
-      "atorName\030\032 \001(\t\022\032\n\022sFromClubCreatorId\030\033 \001" +
-      "(\003\022\020\n\010sFromMsg\030\034 \001(\t\022\033\n\023iJoinedPlayerNum" +
-      "ber\030\035 \001(\005\022\024\n\014bJoiningGame\030\036 \001(\005\022\033\n\023iCrea" +
-      "torBankPercent\030\037 \001(\005\022\024\n\014iSeatFeeRate\030  \001" +
-      "(\005\"x\n\027CowBoyOddsAndLimitInfos\022C\n\027vCowBoy" +
-      "OddsAndLimitInfo\030\001 \003(\0132\".texaspoker.CowB" +
-      "oyOddsAndLimitInfo\022\030\n\020lTotalChipsLimit\030\002" +
-      " \001(\003\"n\n\026CowBoyOddsAndLimitInfo\022.\n\014eBetPo",
-      "sition\030\001 \002(\0162\030.texaspoker.BET_POSITION\022\014" +
-      "\n\004iOdd\030\002 \002(\005\022\026\n\016iBetUpperLimit\030\003 \002(\005\"p\n\025" +
-      "CowBoyLimitRedSetting\022\021\n\tlLimitRed\030\001 \002(\003" +
-      "\022\022\n\nlLeagueFee\030\002 \001(\003\022\027\n\017lPlayerMinBuyin\030" +
-      "\003 \001(\003\022\027\n\017lBankerMinBuyin\030\004 \001(\003\"\203\001\n\025CowBo" +
-      "yGameRoomSetting\022\022\n\nvDurations\030\001 \003(\003\022\022\n\n" +
-      "vLimitReds\030\002 \003(\003\022B\n\027vCowBoyLimitRedSetti" +
-      "ngs\030\003 \003(\0132!.texaspoker.CowBoyLimitRedSet" +
-      "ting\"{\n\010PoolInfo\022\014\n\004uuid\030\001 \002(\003\022\020\n\010iPotTy" +
-      "pe\030\002 \002(\005\022\017\n\007lPotNum\030\003 \002(\003\022\020\n\010lPotAnte\030\004 ",
-      "\002(\003\022,\n\014stPoolWinner\030\005 \003(\0132\026.texaspoker.P" +
-      "oolWinner\"\222\002\n\nPoolWinner\022\014\n\004uuid\030\001 \001(\003\022\r" +
-      "\n\005lTime\030\002 \001(\003\022\021\n\tsNickName\030\003 \001(\t\022\022\n\nsTab" +
-      "leName\030\004 \001(\t\022\017\n\007lGameId\030\005 \001(\003\022\017\n\007lClubId" +
-      "\030\006 \001(\003\022\020\n\010iPotType\030\007 \001(\005\0229\n\021ePokerPatter" +
-      "nType\030\010 \001(\0162\036.texaspoker.POKER_PATTERN_T" +
-      "YPE\022\026\n\016lCurrentPotNum\030\t \001(\003\022\017\n\007lWinNum\030\n" +
-      " \001(\003\022\027\n\017lCurrentPotAnte\030\013 \001(\003\022\017\n\007lOweNum" +
-      "\030\014 \001(\003\"z\n\rCrbFeeSetting\022\017\n\007lMinBet\030\001 \002(\003" +
-      "\022\022\n\nlLeagueFee\030\002 \001(\003\022\030\n\020iPlayerBuyinRate",
-      "\030\003 \001(\005\022\030\n\020iDealerBuyinRate\030\004 \001(\005\022\020\n\010vMax" +
-      "Bets\030\005 \003(\003\"\361\001\n\022CrbGameRoomSetting\022\022\n\nvDu" +
-      "rations\030\001 \003(\003\022\020\n\010vMinBets\030\002 \003(\003\022\023\n\013vBase" +
-      "Buyins\030\003 \003(\003\022\026\n\016vBuyInMultiple\030\004 \003(\005\022\037\n\027" +
-      "iMinDealerBuyinMultiple\030\005 \001(\005\022\037\n\027iMaxDea" +
-      "lerBuyinMultiple\030\006 \001(\005\022\022\n\nvRoomSeats\030\007 \003" +
-      "(\005\0222\n\017vCrbFeeSettings\030\010 \003(\0132\031.texaspoker" +
-      ".CrbFeeSetting*\202\001\n\007ID_TYPE\022\025\n\021ID_TYPE_SI" +
-      "NAWEIBO\020\001\022\023\n\017ID_TYPE_QQWEIBO\020\002\022\022\n\016ID_TYP" +
-      "E_RENREN\020\003\022\021\n\rID_TYPE_PHONE\020\004\022\016\n\nID_TYPE",
-      "_NA\020\005\022\024\n\020ID_TYPE_FACEBOOK\020\006*K\n\010VIP_TYPE\022" +
-      "\r\n\tBLUE_CARD\020\001\022\r\n\tGOLD_CARD\020\002\022\021\n\rPLATINU" +
-      "M_CARD\020\003\022\016\n\nBLACK_CARD\020\004*P\n\013DEVICE_TYPE\022" +
-      "\023\n\017DEVICE_TYPE_All\020\000\022\023\n\017DEVICE_TYPE_IOS\020" +
-      "\001\022\027\n\023DEVICE_TYPE_ANDROID\020\002*w\n\rLANGUAGE_T" +
-      "YPE\022$\n LANGUAGE_TYPE_SIMPLIFIED_CHINESE\020" +
-      "\001\022\031\n\025LANGUAGE_TYPE_ENGLISH\020\002\022%\n!LANGUAGE" +
-      "_TYPE_TRADITIONAL_CHINESE\020\003*\3353\n\017ERROR_CO" +
-      "DE_TYPE\022\033\n\027ERROR_CODE_TYPE_SUCCESS\020\000\022\033\n\027" +
-      "ERROR_CODE_TYPE_NO_USER\020\001\022\037\n\033ERROR_CODE_",
-      "TYPE_NO_CHATROOM\020\002\022\'\n#ERROR_CODE_TYPE_RE" +
-      "GISTER_USER_EXIST\020\003\022%\n!ERROR_CODE_TYPE_V" +
-      "ERIFY_CODE_ERROR\020\004\022 \n\034ERROR_CODE_TYPE_ID" +
-      "_PWD_ERROR\020\005\022$\n ERROR_CODE_TYPE_FRIEND_N" +
-      "OT_EXIST\020\006\022\037\n\033ERROR_CODE_TYPE_NOT_INVITE" +
-      "D\020\007\022%\n!ERROR_CODE_TYPE_CHATROOM_OVERFLOW" +
-      "\020\010\022%\n!ERROR_CODE_TYPE_GAMEROOM_OVERFLOW\020" +
-      "\t\022 \n\034ERROR_CODE_TYPE_SERVER_ERROR\020\n\022 \n\034E" +
-      "RROR_CODE_TYPE_NO_GAME_ROOM\020\013\022\"\n\036ERROR_C" +
-      "ODE_TYPE_GAME_ROOM_FULL\020\014\022)\n%ERROR_CODE_",
-      "TYPE_NOT_ENOUGH_POPULARITY\020\r\022\036\n\032ERROR_CO" +
-      "DE_TYPE_NOT_FRIEND\020\016\022 \n\034ERROR_CODE_TYPE_" +
-      "SHARE_ENOUGH\020\017\022!\n\035ERROR_CODE_TYPE_MORE_R" +
-      "EWARDED\020\020\022\033\n\027ERROR_CODE_TYPE_NO_BILL\020\021\022\037" +
-      "\n\033ERROR_CODE_TYPE_NO_FAVORITE\020\022\022\'\n#ERROR" +
-      "_CODE_TYPE_FAVORITE_DATA_ERROR\020\023\022#\n\037ERRO" +
-      "R_CODE_TYPE_NO_SELLING_ITEM\020\024\022#\n\037ERROR_C" +
-      "ODE_TYPE_NOT_ENOUGH_COIN\020\025\022+\n\'ERROR_CODE" +
-      "_TYPE_NO_AUTH_REMOVE_CHATROOM\020\026\0220\n,ERROR" +
-      "_CODE_TYPE_NO_AUTH_REMOVE_CHATROOM_USER\020",
-      "\027\022+\n\'ERROR_CODE_TYPE_NO_AUTH_MODIFY_CHAT" +
-      "ROOM\020\030\0220\n,ERROR_CODE_TYPE_NO_AUTH_MODIFY" +
-      "_CHATROOM_USER\020\031\022\'\n#ERROR_CODE_TYPE_NO_U" +
-      "SER_IN_CHATROOM\020\032\022\'\n#ERROR_CODE_TYPE_LOG" +
-      "IN_KICKOFF_ERROR\020\033\022\033\n\027ERROR_CODE_TYPE_UN" +
-      "KNOWN\020\034\022!\n\035ERROR_CODE_TYPE_NO_USER_INPOS" +
-      "\020\035\022\037\n\033ERROR_CODE_TYPE_BUY_LOW_VIP\020\036\022*\n&E" +
-      "RROR_CODE_TYPE_NO_AUTH_START_GAMEROOM\020\037\022" +
-      "\"\n\036ERROR_CODE_TYPE_FRIEND_ALREADY\020 \022\'\n#E" +
-      "RROR_CODE_TYPE_OFFLINE_GAME_OVERED\020!\022!\n\035",
-      "ERROR_CODE_TYPE_CLUB_OVERFLOW\020\"\022\033\n\027ERROR" +
-      "_CODE_TYPE_NO_CLUB\020#\022 \n\034ERROR_CODE_TYPE_" +
-      "NO_CLUB_AUTH\020$\022 \n\034ERROR_CODE_TYPE_CLUB_N" +
-      "O_USER\020%\0221\n-ERROR_CODE_TYPE_CREATE_QUICK" +
-      "_GAMEROOM_ALREADY\020&\022%\n!ERROR_CODE_TYPE_N" +
-      "O_QUICK_GAMEROOM\020\'\0220\n,ERROR_CODE_TYPE_QU" +
-      "ICK_GAMEROOM_ALREADY_START\020(\022%\n!ERROR_CO" +
-      "DE_TYPE_NO_USER_GET_MONEY\020)\022-\n)ERROR_COD" +
-      "E_TYPE_NO_USER_IN_QUICK_GAMEROOM\020*\022$\n ER" +
-      "ROR_CODE_TYPE_NO_TRANSACTIONID\020+\022(\n$ERRO",
-      "R_CODE_TYPE_TRANSACTIONID_REPEAT\020,\022\'\n#ER" +
-      "ROR_CODE_TYPE_TRANSACTIONID_ERROR\020-\022$\n E" +
-      "RROR_CODE_TYPE_BUYIN_MAX_STACKS\020.\022&\n\"ERR" +
-      "OR_CODE_TYPE_GET_BENFIT_ALREADY\020/\022)\n%ERR" +
-      "OR_CODE_TYPE_CLUB_MAX_MEMBER_LIMIT\0200\022\'\n#" +
-      "ERROR_CODE_TYPE_CLUB_NO_AUTH_MANAGE\0201\022$\n" +
-      " ERROR_CODE_TYPE_CLUB_NO_MORE_MAX\0202\022*\n&E" +
-      "RROR_CODE_TYPE_NICKNAME_NOT_AVAILABLE\0203\022" +
-      "\'\n#ERROR_CODE_TYPE_NO_SENIOR_GAME_ROOM\0204" +
-      "\022\'\n#ERROR_CODE_TYPE_NOT_GAME_ROOM_OWNER\020",
-      "5\022!\n\035ERROR_CODE_TYPE_NO_HANDRESULT\0206\022\"\n\036" +
-      "ERROR_CODE_TYPE_NO_BEFORE_GAME\0207\022#\n\037ERRO" +
-      "R_CODE_TYPE_NO_POKERHISTORY\0208\022(\n$ERROR_C" +
-      "ODE_TYPE_ALREADY_INVITE_BUYIN\0209\022#\n\037ERROR" +
-      "_CODE_TYPE_NO_USER_IN_GAME\020:\022#\n\037ERROR_CO" +
-      "DE_TYPE_NO_INVITE_BUYIN\020;\022\'\n#ERROR_CODE_" +
-      "TYPE_NO_AUTH_BUYINACTION\020<\022\032\n\026ERROR_CODE" +
-      "_TYPE_PAUSED\020=\022\'\n#ERROR_CODE_TYPE_ERROR_" +
-      "PAUSE_COMMAND\020>\022\035\n\031ERROR_CODE_TYPE_NOT_S" +
-      "TART\020?\022\035\n\031ERROR_CODE_TYPE_NOT_OWNER\020@\022#\n",
-      "\037ERROR_CODE_TYPE_USER_ALREADY_IN\020A\022%\n!ER" +
-      "ROR_CODE_TYPE_FAVORITE_OVERFLOW\020B\022.\n*ERR" +
-      "OR_CODE_TYPE_SNG_GAMEROOM_ALREADY_START\020" +
-      "C\022)\n%ERROR_CODE_TYPE_SNG_BUYINCONTROL_WA" +
-      "IT\020D\022)\n%ERROR_CODE_TYPE_BUYINCONTROL_NO_" +
-      "MONEY\020E\022)\n%ERROR_CODE_TYPE_SERVER_MAINTE" +
-      "NANCEING\020F\022!\n\035ERROR_CODE_TYPE_SET_INSURA" +
-      "NCE\020G\022%\n!ERROR_CODE_TYPE_NOT_ALLOW_STAND" +
-      "UP\020H\022!\n\035ERROR_CODE_TYPE_TOKEN_EXPIRED\020I\022" +
-      "\033\n\027ERROR_CODE_TYPE_BLACKED\020J\022\"\n\036ERROR_CO",
-      "DE_TYPE_IP_CHECK_ERROR\020K\022#\n\037ERROR_CODE_T" +
-      "YPE_GPS_CHECK_ERROR\020L\022)\n%ERROR_CODE_TYPE" +
-      "_IP_CHECK_NOT_ENTIRELY\020M\022*\n&ERROR_CODE_T" +
-      "YPE_GPS_CHECK_NOT_ENTIRELY\020N\022\036\n\032ERROR_CO" +
-      "DE_TYPE_NOT_SITTED\020O\022)\n%ERROR_CODE_TYPE_" +
-      "BUYIN_LBS_CHECK_ERROR\020P\022#\n\037ERROR_CODE_TY" +
-      "PE_LEAGUE_OVERFLOW\020Q\022)\n%ERROR_CODE_TYPE_" +
-      "LEAGUE_NO_AUTH_MANAGE\020R\022*\n&ERROR_CODE_TY" +
-      "PE_CREATE_LEAGUE_OVERFLOW\020S\022&\n\"ERROR_COD" +
-      "E_TYPE_IN_LEAGUE_OVERFLOW\020T\022)\n%ERROR_COD",
-      "E_TYPE_LEAGUE_NO_AUTH_CREATE\020U\022\035\n\031ERROR_" +
-      "CODE_TYPE_NO_LEAGUE\020V\022&\n\"ERROR_CODE_TYPE" +
-      "_LEAGUE_NO_AUTH_GET\020W\022.\n*ERROR_CODE_TYPE" +
-      "_LEAGUE_BUYIN_NOT_SAME_CLUB\020X\022\037\n\033ERROR_C" +
-      "ODE_TYPE_LEAGUE_MUTE\020Y\022%\n!ERROR_CODE_TYP" +
-      "E_IN_LEAGUE_ALREADY\020Z\022!\n\035ERROR_CODE_TYPE" +
-      "_NOT_IN_LEAGUE\020[\022*\n&ERROR_CODE_TYPE_INVI" +
-      "TED_LEAGUE_ALREADY\020\\\022$\n ERROR_CODE_TYPE_" +
-      "LEAGUE_SAME_NAME\020]\022%\n!ERROR_CODE_TYPE_CL" +
-      "UB_MANAGER_FULL\020^\022(\n$ERROR_CODE_TYPE_CLU",
-      "B_LEAGUE_OVERFLOW\020_\022&\n\"ERROR_CODE_TYPE_I" +
-      "NVITE_FRIEND_MUTE\020`\022*\n&ERROR_CODE_TYPE_C" +
-      "LUB_NOT_REMOVE_LEAGUE\020a\022+\n\'ERROR_CODE_TY" +
-      "PE_LEAGUE_NOT_IN_WHITELIST\020b\022\"\n\036ERROR_CO" +
-      "DE_TYPE_NO_TICKET_TYPE\020c\022%\n!ERROR_CODE_T" +
-      "YPE_NOT_ENOUGH_TICKET\020d\022+\n\'ERROR_CODE_TY" +
-      "PE_REDEEMCODE_DATE_EXPIRED\020e\022#\n\037ERROR_CO" +
-      "DE_TYPE_REDEEMCODE_USED\020f\022\'\n#ERROR_CODE_" +
-      "TYPE_REDEEMCODE_NOT_EXIT\020g\022\"\n\036ERROR_CODE" +
-      "_TYPE_SIGNUP_ALREADY\020h\022%\n!ERROR_CODE_TYP",
-      "E_SIGNUP_OVER_LIMIT\020i\022)\n%ERROR_CODE_TYPE" +
-      "_SIGNUP_NO_DELAY_LEVEL\020j\022!\n\035ERROR_CODE_T" +
-      "YPE_SIGNUP_NO_FEE\020k\022\'\n#ERROR_CODE_TYPE_S" +
-      "IGNUP_CANCEL_START\020l\022*\n&ERROR_CODE_TYPE_" +
-      "REENTRY_NO_DELAY_LEVEL\020m\022&\n\"ERROR_CODE_T" +
-      "YPE_REENTRY_OVER_LIMIT\020n\022\"\n\036ERROR_CODE_T" +
-      "YPE_REENTRY_NO_FEE\020o\022!\n\035ERROR_CODE_TYPE_" +
-      "MTT_USER_QUIT\020p\022 \n\034ERROR_CODE_TYPE_MTT_N" +
-      "O_TABLE\020q\022\035\n\031ERROR_CODE_TYPE_MTT_CLOSE\020r" +
-      "\022$\n ERROR_CODE_TYPE_SIGNUP_NO_TICKET\020s\022%",
-      "\n!ERROR_CODE_TYPE_SIGNUP_CANCEL_MTT\020t\022%\n" +
-      "!ERROR_CODE_TYPE_REENTRY_NO_TICKET\020u\022&\n\"" +
-      "ERROR_CODE_TYPE_HAS_SENSITIVE_WORD\020v\022\"\n\036" +
-      "ERROR_CODE_TYPE_MTT_WATCH_QUIT\020w\022.\n*ERRO" +
-      "R_CODE_TYPE_OFFER_REWARDS_NOT_ACCESSED\020x" +
-      "\022\'\n#ERROR_CODE_TYPE_CAN_NOT_DEL_MANAGER\020" +
-      "y\022.\n*ERROR_CODE_TYPE_CLUB_NOT_REMOVE_ALL" +
-      "_MEMBER\020z\0222\n.ERROR_CODE_TYPE_TEMPORARILY" +
-      "_LEAVE_NOT_IN_TABLE\020{\022+\n\'ERROR_CODE_TYPE" +
-      "_TEMPORARILY_LEAVE_LATER\020|\022*\n&ERROR_CODE",
-      "_TYPE_HAND_HAS_UNLOAD_STACKS\020}\022,\n(ERROR_" +
-      "CODE_TYPE_UNLOAD_STACKS_NOT_ENOUGH\020~\022\'\n#" +
-      "ERROR_CODE_TYPE_UNLOAD_STACKS_FAILD\020\177\022(\n" +
-      "#ERROR_CODE_TYPE_GAMEROOM_OVER_LIMIT\020\200\001\022" +
-      ")\n$ERROR_CODE_TYPE_CLUB_HAS_BEAN_FROZEN\020" +
-      "\201\001\022/\n*ERROR_CODE_TYPE_CAN_NOT_DEL_ONTABL" +
-      "E_PLAYER\020\202\001\022-\n(ERROR_CODE_TYPE_LEAGUE_CR" +
-      "EDIT_NOT_ENOUGH\020\203\001\022$\n\037ERROR_CODE_TYPE_WA" +
-      "IT_LAST_APPLY\020\204\001\0224\n/ERROR_CODE_TYPE_LEAG" +
-      "UE_CREDIT_NOT_ENOUGH_CREATE\020\205\001\0223\n.ERROR_",
-      "CODE_TYPE_LEAGUE_CREDIT_NOT_ENOUGH_BUYIN" +
-      "\020\206\001\022*\n%ERROR_CODE_TYPE_CLUB_LOSE_LIMIT_B" +
-      "UYIN\020\207\001\022+\n&ERROR_CODE_TYPE_CLUB_BUYIN_LI" +
-      "MIT_BUYIN\020\210\001\0220\n+ERROR_CODE_TYPE_CAN_NOT_" +
-      "QUIT_ONTABLE_PLAYER\020\211\001\022.\n)ERROR_CODE_TYP" +
-      "E_CAN_NOT_DEAL_ONTABLE_CLUB\020\212\001\022.\n)ERROR_" +
-      "CODE_TYPE_CAN_NOT_QUIT_ONTABLE_CLUB\020\213\001\0224" +
-      "\n/ERROR_CODE_TYPE_CAN_ONLY_JOIN_ONE_CRED" +
-      "IT_LEAGUE\020\214\001\022/\n*ERROR_CODE_TYPE_CAN_NOT_" +
-      "JOIN_COMMON_LEAGUE\020\215\001\0227\n2ERROR_CODE_TYPE",
-      "_QUIT_COMMON_LEAGUE_FIRST_TO_CREDIT\020\216\001\022)" +
-      "\n$ERROR_CODE_TYPE_USER_HAS_BEAN_FROZEN\020\217" +
-      "\001\0221\n,ERROR_CODE_TYPE_ONLY_LEAGUE_MANAGER" +
-      "_UNFROZEN\020\220\001\022-\n(ERROR_CODE_TYPE_VPIP_LIM" +
-      "IT_CAN_NOT_BUYIN\020\221\001\022+\n&ERROR_CODE_TYPE_M" +
-      "INI_GAME_INVALID_USER\020\251F\022\'\n\"ERROR_CODE_T" +
-      "YPE_MINI_GAME_NO_MONEY\020\252F\022*\n%ERROR_CODE_" +
-      "TYPE_MINI_GAME_INVALID_CMD\020\253F\022&\n!ERROR_C" +
-      "ODE_TYPE_MINI_GAME_TIMEOUT\020\254F\022,\n\'ERROR_C" +
-      "ODE_TYPE_CARIBBEAN_STUD_NO_MONEY\020\256F\022/\n*E",
-      "RROR_CODE_TYPE_CARIBBEAN_STUD_INVALID_CM" +
-      "D\020\257F\022+\n&ERROR_CODE_TYPE_CARIBBEAN_STUD_T" +
-      "IMEOUT\020\260F\022)\n$ERROR_CODE_TYPE_CARIBBEAN_S" +
-      "TUD_ERROR\020\261F\0220\n+ERROR_CODE_TYPE_CARIBBEA" +
-      "N_STUD_INVALID_USER\020\262F\022)\n$ERROR_CODE_TYP" +
-      "E_RedAndBlack_NO_MONEY\020\264F\022,\n\'ERROR_CODE_" +
-      "TYPE_RedAndBlack_INVALID_CMD\020\265F\022&\n!ERROR" +
-      "_CODE_TYPE_RedAndBlack_ERROR\020\266F\022-\n(ERROR" +
-      "_CODE_TYPE_RedAndBlack_INVALID_USER\020\267F\022," +
-      "\n\'ERROR_CODE_TYPE_RedAndBlack_INVALID_BE",
-      "T\020\270F\022*\n%ERROR_CODE_TYPE_RedAndBlack_ROOM" +
-      "_FULL\020\271F\022&\n!ERROR_CODE_TYPE_MINIGAME_NO_" +
-      "MONEY\020\272F\022)\n$ERROR_CODE_TYPE_MINIGAME_LIN" +
-      "K_BROKEN\020\273F*E\n\020CREATE_ROOM_TYPE\022\r\n\tCAHT_" +
-      "ROOM\020\001\022\r\n\tCLUB_ROOM\020\002\022\023\n\017QUICK_GAME_ROOM" +
-      "\020\003*\327\002\n\016GAME_ROOM_TYPE\022\024\n\020GAME_ROOM_NORMA" +
-      "L\020\001\022\021\n\rGAME_ROOM_SNG\020\002\022\036\n\032GAME_ROOM_NORM" +
-      "AL_INSURANCE\020\003\022\021\n\rGAME_ROOM_SIX\020\004\022\023\n\017GAM" +
-      "E_ROOM_OMAHA\020\005\022\035\n\031GAME_ROOM_OMAHA_INSURA" +
-      "NCE\020\006\022\023\n\017GAME_ROOM_MIXED\020\007\022\021\n\rGAME_ROOM_",
-      "MTT\020\010\022\021\n\rGAME_ROOM_OFC\020\t\022\030\n\024GAME_ROOM_SH" +
-      "ORT_DECK\020\n\022\"\n\036GAME_ROOM_SHORT_DECK_INSUR" +
-      "ANCE\020\013\022\021\n\rGAME_ROOM_CRB\020\014\022\025\n\021GAME_ROOM_C" +
-      "OW_BOY\020\r\022\022\n\016GAME_ROOM_BULL\020\016*J\n\rSNG_ROOM" +
-      "_TYPE\022\r\n\tQUICK_SNG\020\001\022\016\n\nNORMAL_SNG\020\002\022\014\n\010" +
-      "LONG_SNG\020\003\022\014\n\010DEEP_SNG\020\004*Q\n\rMTT_GAME_TYP" +
-      "E\022\021\n\rMTT_GAME_COIN\020\001\022\024\n\020MTT_GAME_OBJECTS" +
-      "\020\002\022\027\n\023MTT_GAME_POPULARITY\020\003*M\n\023MTT_GAME_" +
-      "BONUS_TYPE\022\031\n\025MTT_GAME_BONUS_STATIC\020\001\022\033\n" +
-      "\027MTT_GAME_BONUS_DYNAMICS\020\002*O\n\023MTT_SIGNUP",
-      "_FEE_TYPE\022\035\n\031MTT_SIGNUP_FEE_POPULARITY\020\001" +
-      "\022\031\n\025MTT_SIGNUP_FEE_TICKET\020\002*L\n\010MTT_TYPE\022" +
-      "\023\n\017MTT_TYPE_NORMAL\020\001\022\022\n\016MTT_TYPE_TURBO\020\002" +
-      "\022\027\n\023MTT_TYPE_HYPERTURBO\020\003*R\n\017MTT_GAME_ST" +
-      "ATUS\022\026\n\022MTT_GAME_NOT_START\020\001\022\022\n\016MTT_GAME" +
-      "_START\020\002\022\023\n\017MTT_GAME_FINISH\020\003*g\n\025BULL_PR" +
-      "OGRESSIVE_MODE\022$\n BULL_PROGRESSIVE_MODE_" +
-      "OPENDEALER\020\001\022(\n$BULL_PROGRESSIVE_MODE_GE" +
-      "NGRALCOMPARE\020\002*y\n\024OFC_PROGRESSIVE_MODE\022\035" +
-      "\n\031OFC_PROGRESSIVE_MODE_NONE\020\001\022\037\n\033OFC_PRO",
-      "GRESSIVE_MODE_SINGLE\020\002\022!\n\035OFC_PROGRESSIV" +
-      "E_MODE_MULTIPLE\020\003*W\n\023OFC_DEAL_CARDS_TYPE" +
-      "\022\037\n\033OFC_DEAL_CARDS_TYPE_IN_SYNC\020\001\022\037\n\033OFC" +
-      "_DEAL_CARDS_TYPE_BY_TURN\020\002*\216\001\n\032CLUB_MESS" +
-      "AGE_PUSH_ACT_TYPE\022\"\n\036CLUB_MESSAGE_PUSH_A" +
-      "CT_TYPE_ADD\020\001\022%\n!CLUB_MESSAGE_PUSH_ACT_T" +
-      "YPE_DELETE\020\002\022%\n!CLUB_MESSAGE_PUSH_ACT_TY" +
-      "PE_UPDATE\020\003*L\n\nROOM_STATE\022\023\n\017ROOM_STATE_" +
-      "WAIT\020\001\022\024\n\020ROOM_STATE_START\020\002\022\023\n\017ROOM_STA" +
-      "TE_OVER\020\003*\271\004\n\014BET_POSITION\022!\n\035BET_POSITI",
-      "ON_WIN_STAT_BOY_WIN\020\001\022\037\n\033BET_POSITION_WI" +
-      "N_STAT_DEUCE\020\002\022!\n\035BET_POSITION_WIN_STAT_" +
-      "COW_WIN\020\003\022 \n\034BET_POSITION_HAND_CARD_FLUS" +
-      "H\020\013\022#\n\037BET_POSITION_HAND_CARD_STRAIGHT\020\014" +
-      "\022#\n\037BET_POSITION_HAND_CARD_ONE_PAIR\020\r\022)\n" +
-      "%BET_POSITION_HAND_CARD_FLUSH_STRAIGHT\020\016" +
-      "\022%\n!BET_POSITION_HAND_CARD_DOUBLE_ACE\020\017\022" +
-      "/\n+BET_POSITION_WIN_CARD_HIGH_CARD_OR_ON" +
-      "E_PAIR\020\025\022\"\n\036BET_POSITION_WIN_CARD_TWO_PA" +
-      "IR\020\026\022$\n BET_POSITION_WIN_CARD_FULL_HOUSE",
-      "\020\027\022>\n:BET_POSITION_WIN_CARD_THREE_OF_A_K" +
-      "IND_OR_STRAIGHT_OR_FLUSH\020\030\022I\nEBET_POSITI" +
-      "ON_WIN_CARD_FOUR_OF_A_KIND_OR_STRAIGHT_F" +
-      "LUSH_OR_ROYAL_FLUSH\020\031*\364\002\n\022POKER_PATTERN_" +
-      "TYPE\022 \n\034POKER_PATTERN_TYPE_HIGH_CARD\020\001\022\037" +
-      "\n\033POKER_PATTERN_TYPE_ONE_PAIR\020\002\022\037\n\033POKER" +
-      "_PATTERN_TYPE_TWO_PAIR\020\003\022&\n\"POKER_PATTER" +
-      "N_TYPE_THREE_OF_A_KIND\020\004\022\037\n\033POKER_PATTER" +
-      "N_TYPE_STRAIGHT\020\005\022\034\n\030POKER_PATTERN_TYPE_" +
-      "FLUSH\020\006\022!\n\035POKER_PATTERN_TYPE_FULL_HOUSE",
-      "\020\007\022%\n!POKER_PATTERN_TYPE_FOUR_OF_A_KIND\020" +
-      "\010\022%\n!POKER_PATTERN_TYPE_STRAIGHT_FLUSH\020\t" +
-      "\022\"\n\036POKER_PATTERN_TYPE_ROYAL_FLUSH\020\nB)\n\025" +
-      "com.texaspoker.momentB\020TexasPokerCommon"
+      "ate\030& \001(\003\022\027\n\017lReferLimitLose\030\' \001(\003\"\264\006\n\023M" +
+      "TTGameRoomBaseInfo\022\026\n\016lMTTGameRoomID\030\001 \002" +
+      "(\003\022\021\n\tsMTTTitle\030\002 \002(\t\022\024\n\014eMTTBGImgUrl\030\003 " +
+      "\001(\t\022\023\n\013lCreateTime\030\004 \002(\003\022\022\n\nlStartTime\030\005" +
+      " \002(\003\022\030\n\020lRegistrationFee\030\006 \002(\003\022\023\n\013lServi",
+      "ceFee\030\007 \002(\003\022\020\n\010bReentry\030\010 \001(\005\022\022\n\nbSatell" +
+      "ite\030\t \001(\005\022\031\n\021iCurrentSigupNums\030\n \001(\005\022\024\n\014" +
+      "iPlayingNums\030\013 \001(\005\022\025\n\riMinSigupNums\030\014 \001(" +
+      "\005\022\025\n\riMaxSigupNums\030\r \001(\005\022\017\n\007bInGame\030\016 \001(" +
+      "\005\0223\n\016eMTTGameStatus\030\017 \001(\0162\033.texaspoker.M" +
+      "TT_GAME_STATUS\022\023\n\013iDelayLevel\030\020 \002(\005\022\032\n\022i" +
+      "CurrentBlindLevel\030\021 \001(\005\022/\n\014eMTTGameType\030" +
+      "\022 \002(\0162\031.texaspoker.MTT_GAME_TYPE\0227\n\016eSig" +
+      "nUpFeeType\030\023 \002(\0162\037.texaspoker.MTT_SIGNUP" +
+      "_FEE_TYPE\022&\n\010eMTTType\030\024 \002(\0162\024.texaspoker",
+      ".MTT_TYPE\022\027\n\017iReentryableNum\030\025 \002(\005\022\030\n\020iR" +
+      "eentryMinLevel\030\026 \002(\005\022\030\n\020iReentryMaxLevel" +
+      "\030\027 \002(\005\022\032\n\022iCurrentReentryNum\030\030 \002(\005\022\022\n\nlD" +
+      "elayTime\030\031 \002(\003\022\023\n\013iEliminated\030\032 \001(\005\022\024\n\014b" +
+      "SyncShuffle\030\033 \001(\005\022\017\n\007lClubID\030\034 \001(\003\022\021\n\tlL" +
+      "eagueID\030\035 \001(\003\022\023\n\013sLeagueName\030\036 \001(\t\022\025\n\rlS" +
+      "ignUpClubID\030\037 \001(\003\"\204\010\n\023OfcGameRoomBaseInf" +
+      "o\022\026\n\016lOfcGameRoomId\030\001 \002(\003\022\023\n\013lCreateTime" +
+      "\030\002 \002(\003\022\022\n\nlStartTime\030\003 \002(\003\022\021\n\tsRoomName\030" +
+      "\004 \002(\t\022\023\n\013lChatRoomId\030\005 \001(\003\022=\n\023eOfcProgre",
+      "ssiveMode\030\006 \001(\0162 .texaspoker.OFC_PROGRES" +
+      "SIVE_MODE\022\016\n\006lPoint\030\007 \001(\003\022\026\n\016lBuyInMulti" +
+      "ple\030\010 \001(\003\022\032\n\022lMinimumToContinue\030\t \001(\003\022\026\n" +
+      "\016lRoomTimeLimit\030\n \001(\003\022\022\n\niRoomSeats\030\013 \001(" +
+      "\005\022\036\n\026iPlacingTimeUpperLimit\030\014 \001(\005\022\"\n\032iTh" +
+      "reeOfATypeInProgressive\030\r \001(\005\022:\n\021eOfcDea" +
+      "lCardsType\030\016 \001(\0162\037.texaspoker.OFC_DEAL_C" +
+      "ARDS_TYPE\022\024\n\014bEnableJoker\030\017 \001(\005\022\025\n\rbBuyi" +
+      "nControl\030\020 \001(\005\022\020\n\010bIpLimit\030\021 \001(\005\022\021\n\tbGps" +
+      "Limit\030\022 \001(\005\022\025\n\rbLeagueSynced\030\023 \001(\005\022\027\n\017lS",
+      "yncedLeagueId\030\024 \001(\003\0225\n\017eCreateRoomType\030\025" +
+      " \001(\0162\034.texaspoker.CREATE_ROOM_TYPE\022\031\n\021sS" +
+      "yncedLeagueName\030\026 \001(\t\022\025\n\rsFromClubName\030\027" +
+      " \001(\t\022\024\n\014sFromClubUrl\030\030 \001(\t\022\034\n\024sFromClubC" +
+      "reatorName\030\031 \001(\t\022\032\n\022sFromClubCreatorId\030\032" +
+      " \001(\003\022\023\n\013bJoinedGame\030\033 \001(\005\022\024\n\014bStartedGam" +
+      "e\030\034 \001(\005\022\023\n\013bPausedGame\030\035 \001(\005\022\034\n\024lPauseBe" +
+      "ginTimeStamp\030\036 \001(\003\0229\n\024stCreateUserBaseIn" +
+      "fo\030\037 \001(\0132\033.texaspoker.UserBaseInfoNet\022\020\n" +
+      "\010sFromMsg\030  \001(\t\022\027\n\017iPlayerTakeSeat\030! \001(\005",
+      "\022\023\n\013bClosedGame\030\" \001(\005\022\021\n\tlMaxPoint\030# \001(\003" +
+      "\022\032\n\022bEnableExitAnytime\030$ \001(\005\022\022\n\nbPaidSta" +
+      "rt\030% \001(\005\"\252\007\n\024BullGameRoomBaseInfo\022\027\n\017lBu" +
+      "llGameRoomId\030\001 \002(\003\022\023\n\013lCreateTime\030\002 \002(\003\022" +
+      "\022\n\nlStartTime\030\003 \002(\003\022\021\n\tsRoomName\030\004 \002(\t\022\023" +
+      "\n\013lChatRoomId\030\005 \001(\003\022\016\n\006lPoint\030\006 \001(\003\022\026\n\016l" +
+      "BuyInMultiple\030\007 \001(\003\022?\n\024eBullProgressiveM" +
+      "ode\030\010 \001(\0162!.texaspoker.BULL_PROGRESSIVE_" +
+      "MODE\022\030\n\020bAllowChangeCard\030\t \001(\005\022\030\n\020iPushB" +
+      "etMultiple\030\n \001(\005\022\026\n\016lRoomTimeLimit\030\013 \001(\003",
+      "\022\022\n\niRoomSeats\030\014 \001(\005\022\036\n\026iPlacingTimeUppe" +
+      "rLimit\030\r \001(\005\022!\n\031iCallDealerTimeUpperLimi" +
+      "t\030\016 \001(\005\022\036\n\026iBettingTimeUpperLimit\030\017 \001(\005\022" +
+      "\025\n\rbBuyinControl\030\020 \001(\005\022\020\n\010bIpLimit\030\021 \001(\005" +
+      "\022\021\n\tbGpsLimit\030\022 \001(\005\022\025\n\rbLeagueSynced\030\023 \001" +
+      "(\005\022\027\n\017lSyncedLeagueId\030\024 \001(\003\0225\n\017eCreateRo" +
+      "omType\030\025 \001(\0162\034.texaspoker.CREATE_ROOM_TY" +
+      "PE\022\031\n\021sSyncedLeagueName\030\026 \001(\t\022\025\n\rsFromCl" +
+      "ubName\030\027 \001(\t\022\024\n\014sFromClubUrl\030\030 \001(\t\022\034\n\024sF" +
+      "romClubCreatorName\030\031 \001(\t\022\032\n\022sFromClubCre",
+      "atorId\030\032 \001(\003\022\023\n\013bJoinedGame\030\033 \001(\005\022\024\n\014bSt" +
+      "artedGame\030\034 \001(\005\022\023\n\013bPausedGame\030\035 \001(\005\022\034\n\024" +
+      "lPauseBeginTimeStamp\030\036 \001(\003\0229\n\024stCreateUs" +
+      "erBaseInfo\030\037 \001(\0132\033.texaspoker.UserBaseIn" +
+      "foNet\022\020\n\010sFromMsg\030  \001(\t\022\027\n\017iPlayerTakeSe" +
+      "at\030! \001(\005\022\023\n\013bClosedGame\030\" \001(\005\"\236\002\n\nTicket" +
+      "Info\022\021\n\tsTicketID\030\001 \002(\t\022\027\n\017sTicketTypeNa" +
+      "me\030\002 \002(\t\022\025\n\riTicketTypeID\030\003 \002(\005\022\023\n\013sTick" +
+      "etName\030\004 \002(\t\022\023\n\013sTicketLogo\030\005 \002(\t\022\023\n\013lCr" +
+      "eateTime\030\006 \002(\003\022\027\n\017lExpirationTime\030\007 \002(\003\022",
+      "\023\n\013sRedeemCode\030\010 \001(\t\022\030\n\020iCirculationNums" +
+      "\030\t \001(\005\022\034\n\024iCirculationUsedNums\030\n \001(\005\022\023\n\013" +
+      "lBelongUuid\030\013 \001(\003\022\023\n\013sTicketDesc\030\014 \001(\t\"j" +
+      "\n\023ClubMessagePushInfo\022\023\n\013iTemplateID\030\001 \002" +
+      "(\005\022\014\n\004uuid\030\002 \002(\003\022\017\n\007lClubID\030\003 \002(\003\022\020\n\010sCo" +
+      "ntent\030\004 \002(\t\022\r\n\005sTile\030\005 \001(\t\"l\n\014MiniGameIn" +
+      "fo\022\021\n\tiGameCode\030\001 \002(\005\022\020\n\010sGameUrl\030\002 \002(\t\022" +
+      "\017\n\007sImgUrl\030\003 \002(\t\022\020\n\010iSortNum\030\004 \002(\005\022\024\n\014iC" +
+      "rossScreen\030\005 \001(\005\"\352\007\n\023CrbGameRoomBaseInfo" +
+      "\022\026\n\016lCrbGameRoomId\030\001 \002(\003\022\021\n\tsRoomName\030\002 ",
+      "\002(\t\022\017\n\007lMinBet\030\003 \002(\003\022\017\n\007lMaxBet\030\004 \002(\003\022\022\n" +
+      "\nlBaseBuyin\030\005 \002(\003\022\031\n\021iMinBuyInMultiple\030\006" +
+      " \002(\005\022\031\n\021iMaxBuyInMultiple\030\007 \002(\005\022\032\n\022lMinD" +
+      "ealerMinBuyin\030\010 \002(\003\022\032\n\022lMaxDealerMinBuyi" +
+      "n\030\t \002(\003\022\023\n\013bClosedGame\030\n \001(\005\022\023\n\013lChatRoo" +
+      "mId\030\013 \001(\003\022\025\n\rbLeagueSynced\030\014 \001(\005\022\027\n\017lSyn" +
+      "cedLeagueId\030\r \001(\003\022\023\n\013lCreateTime\030\016 \001(\003\022\021" +
+      "\n\tlDuration\030\017 \001(\003\0229\n\024stCreateUserBaseInf" +
+      "o\030\020 \001(\0132\033.texaspoker.UserBaseInfoNet\022\031\n\021" +
+      "sSyncedLeagueName\030\021 \001(\t\022\025\n\rsFromClubName",
+      "\030\022 \001(\t\022\024\n\014sFromClubUrl\030\023 \001(\t\022\034\n\024sFromClu" +
+      "bCreatorName\030\024 \001(\t\022\032\n\022sFromClubCreatorId" +
+      "\030\025 \001(\003\022\023\n\013bJoinedGame\030\026 \001(\005\022\024\n\014bStartedG" +
+      "ame\030\027 \001(\005\022\023\n\013bPausedGame\030\030 \001(\005\022\034\n\024lPause" +
+      "BeginTimeStamp\030\031 \001(\003\022\020\n\010sFromMsg\030\032 \001(\t\022\027" +
+      "\n\017iPlayerTakeSeat\030\033 \001(\005\022\031\n\021iThinkingInte" +
+      "rval\030\034 \001(\005\022\021\n\tIRoomSeat\030\035 \001(\005\022\025\n\rbBuyinC" +
+      "ontrol\030\036 \001(\005\022\020\n\010bIPLimit\030\037 \001(\005\022\021\n\tbGPSLi" +
+      "mit\030  \001(\005\022\022\n\nlStartTime\030! \001(\003\022\026\n\016lRoomTi" +
+      "meLimit\030\" \001(\003\0225\n\017eCreateRoomType\030# \001(\0162\034",
+      ".texaspoker.CREATE_ROOM_TYPE\022\034\n\024iForcedB" +
+      "uyInInterval\030$ \001(\005\022\026\n\016iBuyInInterval\030% \001" +
+      "(\005\022\022\n\nbPaidStart\030& \001(\005\022\017\n\007bCredit\030\' \001(\005\022" +
+      "\024\n\014iSeatFeeRate\030( \001(\005\"\233\007\n\026CowBoyGameRoom" +
+      "BaseInfo\022\023\n\013lGameRoomId\030\001 \002(\003\022\025\n\rsGameRo" +
+      "omName\030\002 \001(\t\0229\n\024stCreaterBaseInfoNet\030\003 \001" +
+      "(\0132\033.texaspoker.UserBaseInfoNet\022\023\n\013lCrea" +
+      "teTime\030\004 \001(\003\022\022\n\nlStartTime\030\005 \001(\003\022\020\n\010lEnd" +
+      "Time\030\006 \001(\003\022\021\n\tlDuration\030\007 \001(\003\022\025\n\rbBuyinC" +
+      "ontrol\030\010 \001(\005\022\023\n\013iMinBetRate\030\t \001(\005\022\030\n\020iMa",
+      "xPlayerNumber\030\n \001(\005\022*\n\neRoomState\030\013 \001(\0162" +
+      "\026.texaspoker.ROOM_STATE\022F\n\031stCowBoyOddsA" +
+      "ndLimitInfos\030\014 \001(\0132#.texaspoker.CowBoyOd" +
+      "dsAndLimitInfos\022\024\n\014lBetDuration\030\r \001(\003\022\025\n" +
+      "\rlRoomDuration\030\016 \001(\003\0225\n\017eCreateRoomType\030" +
+      "\017 \001(\0162\034.texaspoker.CREATE_ROOM_TYPE\022\021\n\tl" +
+      "LeagueID\030\020 \001(\003\022\017\n\007lClubID\030\021 \001(\003\0221\n\reGame" +
+      "RoomType\030\022 \001(\0162\032.texaspoker.GAME_ROOM_TY" +
+      "PE\022\036\n\026iAutoStartPlayerNumber\030\023 \001(\005\022\026\n\016lM" +
+      "inBuyinChips\030\024 \001(\003\022\026\n\016lMaxBuyinChips\030\025 \001",
+      "(\003\022\025\n\rlMinBankChips\030\026 \001(\003\022\021\n\tlLimitRed\030\027" +
+      " \001(\003\022\025\n\rsFromClubName\030\030 \001(\t\022\024\n\014sFromClub" +
+      "Url\030\031 \001(\t\022\034\n\024sFromClubCreatorName\030\032 \001(\t\022" +
+      "\032\n\022sFromClubCreatorId\030\033 \001(\003\022\020\n\010sFromMsg\030" +
+      "\034 \001(\t\022\033\n\023iJoinedPlayerNumber\030\035 \001(\005\022\024\n\014bJ" +
+      "oiningGame\030\036 \001(\005\022\033\n\023iCreatorBankPercent\030" +
+      "\037 \001(\005\022\024\n\014iSeatFeeRate\030  \001(\005\"x\n\027CowBoyOdd" +
+      "sAndLimitInfos\022C\n\027vCowBoyOddsAndLimitInf" +
+      "o\030\001 \003(\0132\".texaspoker.CowBoyOddsAndLimitI" +
+      "nfo\022\030\n\020lTotalChipsLimit\030\002 \001(\003\"n\n\026CowBoyO",
+      "ddsAndLimitInfo\022.\n\014eBetPosition\030\001 \002(\0162\030." +
+      "texaspoker.BET_POSITION\022\014\n\004iOdd\030\002 \002(\005\022\026\n" +
+      "\016iBetUpperLimit\030\003 \002(\005\"p\n\025CowBoyLimitRedS" +
+      "etting\022\021\n\tlLimitRed\030\001 \002(\003\022\022\n\nlLeagueFee\030" +
+      "\002 \001(\003\022\027\n\017lPlayerMinBuyin\030\003 \001(\003\022\027\n\017lBanke" +
+      "rMinBuyin\030\004 \001(\003\"\203\001\n\025CowBoyGameRoomSettin" +
+      "g\022\022\n\nvDurations\030\001 \003(\003\022\022\n\nvLimitReds\030\002 \003(" +
+      "\003\022B\n\027vCowBoyLimitRedSettings\030\003 \003(\0132!.tex" +
+      "aspoker.CowBoyLimitRedSetting\"{\n\010PoolInf" +
+      "o\022\014\n\004uuid\030\001 \002(\003\022\020\n\010iPotType\030\002 \002(\005\022\017\n\007lPo",
+      "tNum\030\003 \002(\003\022\020\n\010lPotAnte\030\004 \002(\003\022,\n\014stPoolWi" +
+      "nner\030\005 \003(\0132\026.texaspoker.PoolWinner\"\222\002\n\nP" +
+      "oolWinner\022\014\n\004uuid\030\001 \001(\003\022\r\n\005lTime\030\002 \001(\003\022\021" +
+      "\n\tsNickName\030\003 \001(\t\022\022\n\nsTableName\030\004 \001(\t\022\017\n" +
+      "\007lGameId\030\005 \001(\003\022\017\n\007lClubId\030\006 \001(\003\022\020\n\010iPotT" +
+      "ype\030\007 \001(\005\0229\n\021ePokerPatternType\030\010 \001(\0162\036.t" +
+      "exaspoker.POKER_PATTERN_TYPE\022\026\n\016lCurrent" +
+      "PotNum\030\t \001(\003\022\017\n\007lWinNum\030\n \001(\003\022\027\n\017lCurren" +
+      "tPotAnte\030\013 \001(\003\022\017\n\007lOweNum\030\014 \001(\003\"z\n\rCrbFe" +
+      "eSetting\022\017\n\007lMinBet\030\001 \002(\003\022\022\n\nlLeagueFee\030",
+      "\002 \001(\003\022\030\n\020iPlayerBuyinRate\030\003 \001(\005\022\030\n\020iDeal" +
+      "erBuyinRate\030\004 \001(\005\022\020\n\010vMaxBets\030\005 \003(\003\"\361\001\n\022" +
+      "CrbGameRoomSetting\022\022\n\nvDurations\030\001 \003(\003\022\020" +
+      "\n\010vMinBets\030\002 \003(\003\022\023\n\013vBaseBuyins\030\003 \003(\003\022\026\n" +
+      "\016vBuyInMultiple\030\004 \003(\005\022\037\n\027iMinDealerBuyin" +
+      "Multiple\030\005 \001(\005\022\037\n\027iMaxDealerBuyinMultipl" +
+      "e\030\006 \001(\005\022\022\n\nvRoomSeats\030\007 \003(\005\0222\n\017vCrbFeeSe" +
+      "ttings\030\010 \003(\0132\031.texaspoker.CrbFeeSetting*" +
+      "\202\001\n\007ID_TYPE\022\025\n\021ID_TYPE_SINAWEIBO\020\001\022\023\n\017ID" +
+      "_TYPE_QQWEIBO\020\002\022\022\n\016ID_TYPE_RENREN\020\003\022\021\n\rI",
+      "D_TYPE_PHONE\020\004\022\016\n\nID_TYPE_NA\020\005\022\024\n\020ID_TYP" +
+      "E_FACEBOOK\020\006*K\n\010VIP_TYPE\022\r\n\tBLUE_CARD\020\001\022" +
+      "\r\n\tGOLD_CARD\020\002\022\021\n\rPLATINUM_CARD\020\003\022\016\n\nBLA" +
+      "CK_CARD\020\004*P\n\013DEVICE_TYPE\022\023\n\017DEVICE_TYPE_" +
+      "All\020\000\022\023\n\017DEVICE_TYPE_IOS\020\001\022\027\n\023DEVICE_TYP" +
+      "E_ANDROID\020\002*w\n\rLANGUAGE_TYPE\022$\n LANGUAGE" +
+      "_TYPE_SIMPLIFIED_CHINESE\020\001\022\031\n\025LANGUAGE_T" +
+      "YPE_ENGLISH\020\002\022%\n!LANGUAGE_TYPE_TRADITION" +
+      "AL_CHINESE\020\003*\3353\n\017ERROR_CODE_TYPE\022\033\n\027ERRO" +
+      "R_CODE_TYPE_SUCCESS\020\000\022\033\n\027ERROR_CODE_TYPE",
+      "_NO_USER\020\001\022\037\n\033ERROR_CODE_TYPE_NO_CHATROO" +
+      "M\020\002\022\'\n#ERROR_CODE_TYPE_REGISTER_USER_EXI" +
+      "ST\020\003\022%\n!ERROR_CODE_TYPE_VERIFY_CODE_ERRO" +
+      "R\020\004\022 \n\034ERROR_CODE_TYPE_ID_PWD_ERROR\020\005\022$\n" +
+      " ERROR_CODE_TYPE_FRIEND_NOT_EXIST\020\006\022\037\n\033E" +
+      "RROR_CODE_TYPE_NOT_INVITED\020\007\022%\n!ERROR_CO" +
+      "DE_TYPE_CHATROOM_OVERFLOW\020\010\022%\n!ERROR_COD" +
+      "E_TYPE_GAMEROOM_OVERFLOW\020\t\022 \n\034ERROR_CODE" +
+      "_TYPE_SERVER_ERROR\020\n\022 \n\034ERROR_CODE_TYPE_" +
+      "NO_GAME_ROOM\020\013\022\"\n\036ERROR_CODE_TYPE_GAME_R",
+      "OOM_FULL\020\014\022)\n%ERROR_CODE_TYPE_NOT_ENOUGH" +
+      "_POPULARITY\020\r\022\036\n\032ERROR_CODE_TYPE_NOT_FRI" +
+      "END\020\016\022 \n\034ERROR_CODE_TYPE_SHARE_ENOUGH\020\017\022" +
+      "!\n\035ERROR_CODE_TYPE_MORE_REWARDED\020\020\022\033\n\027ER" +
+      "ROR_CODE_TYPE_NO_BILL\020\021\022\037\n\033ERROR_CODE_TY" +
+      "PE_NO_FAVORITE\020\022\022\'\n#ERROR_CODE_TYPE_FAVO" +
+      "RITE_DATA_ERROR\020\023\022#\n\037ERROR_CODE_TYPE_NO_" +
+      "SELLING_ITEM\020\024\022#\n\037ERROR_CODE_TYPE_NOT_EN" +
+      "OUGH_COIN\020\025\022+\n\'ERROR_CODE_TYPE_NO_AUTH_R" +
+      "EMOVE_CHATROOM\020\026\0220\n,ERROR_CODE_TYPE_NO_A",
+      "UTH_REMOVE_CHATROOM_USER\020\027\022+\n\'ERROR_CODE" +
+      "_TYPE_NO_AUTH_MODIFY_CHATROOM\020\030\0220\n,ERROR" +
+      "_CODE_TYPE_NO_AUTH_MODIFY_CHATROOM_USER\020" +
+      "\031\022\'\n#ERROR_CODE_TYPE_NO_USER_IN_CHATROOM" +
+      "\020\032\022\'\n#ERROR_CODE_TYPE_LOGIN_KICKOFF_ERRO" +
+      "R\020\033\022\033\n\027ERROR_CODE_TYPE_UNKNOWN\020\034\022!\n\035ERRO" +
+      "R_CODE_TYPE_NO_USER_INPOS\020\035\022\037\n\033ERROR_COD" +
+      "E_TYPE_BUY_LOW_VIP\020\036\022*\n&ERROR_CODE_TYPE_" +
+      "NO_AUTH_START_GAMEROOM\020\037\022\"\n\036ERROR_CODE_T" +
+      "YPE_FRIEND_ALREADY\020 \022\'\n#ERROR_CODE_TYPE_",
+      "OFFLINE_GAME_OVERED\020!\022!\n\035ERROR_CODE_TYPE" +
+      "_CLUB_OVERFLOW\020\"\022\033\n\027ERROR_CODE_TYPE_NO_C" +
+      "LUB\020#\022 \n\034ERROR_CODE_TYPE_NO_CLUB_AUTH\020$\022" +
+      " \n\034ERROR_CODE_TYPE_CLUB_NO_USER\020%\0221\n-ERR" +
+      "OR_CODE_TYPE_CREATE_QUICK_GAMEROOM_ALREA" +
+      "DY\020&\022%\n!ERROR_CODE_TYPE_NO_QUICK_GAMEROO" +
+      "M\020\'\0220\n,ERROR_CODE_TYPE_QUICK_GAMEROOM_AL" +
+      "READY_START\020(\022%\n!ERROR_CODE_TYPE_NO_USER" +
+      "_GET_MONEY\020)\022-\n)ERROR_CODE_TYPE_NO_USER_" +
+      "IN_QUICK_GAMEROOM\020*\022$\n ERROR_CODE_TYPE_N",
+      "O_TRANSACTIONID\020+\022(\n$ERROR_CODE_TYPE_TRA" +
+      "NSACTIONID_REPEAT\020,\022\'\n#ERROR_CODE_TYPE_T" +
+      "RANSACTIONID_ERROR\020-\022$\n ERROR_CODE_TYPE_" +
+      "BUYIN_MAX_STACKS\020.\022&\n\"ERROR_CODE_TYPE_GE" +
+      "T_BENFIT_ALREADY\020/\022)\n%ERROR_CODE_TYPE_CL" +
+      "UB_MAX_MEMBER_LIMIT\0200\022\'\n#ERROR_CODE_TYPE" +
+      "_CLUB_NO_AUTH_MANAGE\0201\022$\n ERROR_CODE_TYP" +
+      "E_CLUB_NO_MORE_MAX\0202\022*\n&ERROR_CODE_TYPE_" +
+      "NICKNAME_NOT_AVAILABLE\0203\022\'\n#ERROR_CODE_T" +
+      "YPE_NO_SENIOR_GAME_ROOM\0204\022\'\n#ERROR_CODE_",
+      "TYPE_NOT_GAME_ROOM_OWNER\0205\022!\n\035ERROR_CODE" +
+      "_TYPE_NO_HANDRESULT\0206\022\"\n\036ERROR_CODE_TYPE" +
+      "_NO_BEFORE_GAME\0207\022#\n\037ERROR_CODE_TYPE_NO_" +
+      "POKERHISTORY\0208\022(\n$ERROR_CODE_TYPE_ALREAD" +
+      "Y_INVITE_BUYIN\0209\022#\n\037ERROR_CODE_TYPE_NO_U" +
+      "SER_IN_GAME\020:\022#\n\037ERROR_CODE_TYPE_NO_INVI" +
+      "TE_BUYIN\020;\022\'\n#ERROR_CODE_TYPE_NO_AUTH_BU" +
+      "YINACTION\020<\022\032\n\026ERROR_CODE_TYPE_PAUSED\020=\022" +
+      "\'\n#ERROR_CODE_TYPE_ERROR_PAUSE_COMMAND\020>" +
+      "\022\035\n\031ERROR_CODE_TYPE_NOT_START\020?\022\035\n\031ERROR",
+      "_CODE_TYPE_NOT_OWNER\020@\022#\n\037ERROR_CODE_TYP" +
+      "E_USER_ALREADY_IN\020A\022%\n!ERROR_CODE_TYPE_F" +
+      "AVORITE_OVERFLOW\020B\022.\n*ERROR_CODE_TYPE_SN" +
+      "G_GAMEROOM_ALREADY_START\020C\022)\n%ERROR_CODE" +
+      "_TYPE_SNG_BUYINCONTROL_WAIT\020D\022)\n%ERROR_C" +
+      "ODE_TYPE_BUYINCONTROL_NO_MONEY\020E\022)\n%ERRO" +
+      "R_CODE_TYPE_SERVER_MAINTENANCEING\020F\022!\n\035E" +
+      "RROR_CODE_TYPE_SET_INSURANCE\020G\022%\n!ERROR_" +
+      "CODE_TYPE_NOT_ALLOW_STANDUP\020H\022!\n\035ERROR_C" +
+      "ODE_TYPE_TOKEN_EXPIRED\020I\022\033\n\027ERROR_CODE_T",
+      "YPE_BLACKED\020J\022\"\n\036ERROR_CODE_TYPE_IP_CHEC" +
+      "K_ERROR\020K\022#\n\037ERROR_CODE_TYPE_GPS_CHECK_E" +
+      "RROR\020L\022)\n%ERROR_CODE_TYPE_IP_CHECK_NOT_E" +
+      "NTIRELY\020M\022*\n&ERROR_CODE_TYPE_GPS_CHECK_N" +
+      "OT_ENTIRELY\020N\022\036\n\032ERROR_CODE_TYPE_NOT_SIT" +
+      "TED\020O\022)\n%ERROR_CODE_TYPE_BUYIN_LBS_CHECK" +
+      "_ERROR\020P\022#\n\037ERROR_CODE_TYPE_LEAGUE_OVERF" +
+      "LOW\020Q\022)\n%ERROR_CODE_TYPE_LEAGUE_NO_AUTH_" +
+      "MANAGE\020R\022*\n&ERROR_CODE_TYPE_CREATE_LEAGU" +
+      "E_OVERFLOW\020S\022&\n\"ERROR_CODE_TYPE_IN_LEAGU",
+      "E_OVERFLOW\020T\022)\n%ERROR_CODE_TYPE_LEAGUE_N" +
+      "O_AUTH_CREATE\020U\022\035\n\031ERROR_CODE_TYPE_NO_LE" +
+      "AGUE\020V\022&\n\"ERROR_CODE_TYPE_LEAGUE_NO_AUTH" +
+      "_GET\020W\022.\n*ERROR_CODE_TYPE_LEAGUE_BUYIN_N" +
+      "OT_SAME_CLUB\020X\022\037\n\033ERROR_CODE_TYPE_LEAGUE" +
+      "_MUTE\020Y\022%\n!ERROR_CODE_TYPE_IN_LEAGUE_ALR" +
+      "EADY\020Z\022!\n\035ERROR_CODE_TYPE_NOT_IN_LEAGUE\020" +
+      "[\022*\n&ERROR_CODE_TYPE_INVITED_LEAGUE_ALRE" +
+      "ADY\020\\\022$\n ERROR_CODE_TYPE_LEAGUE_SAME_NAM" +
+      "E\020]\022%\n!ERROR_CODE_TYPE_CLUB_MANAGER_FULL",
+      "\020^\022(\n$ERROR_CODE_TYPE_CLUB_LEAGUE_OVERFL" +
+      "OW\020_\022&\n\"ERROR_CODE_TYPE_INVITE_FRIEND_MU" +
+      "TE\020`\022*\n&ERROR_CODE_TYPE_CLUB_NOT_REMOVE_" +
+      "LEAGUE\020a\022+\n\'ERROR_CODE_TYPE_LEAGUE_NOT_I" +
+      "N_WHITELIST\020b\022\"\n\036ERROR_CODE_TYPE_NO_TICK" +
+      "ET_TYPE\020c\022%\n!ERROR_CODE_TYPE_NOT_ENOUGH_" +
+      "TICKET\020d\022+\n\'ERROR_CODE_TYPE_REDEEMCODE_D" +
+      "ATE_EXPIRED\020e\022#\n\037ERROR_CODE_TYPE_REDEEMC" +
+      "ODE_USED\020f\022\'\n#ERROR_CODE_TYPE_REDEEMCODE" +
+      "_NOT_EXIT\020g\022\"\n\036ERROR_CODE_TYPE_SIGNUP_AL",
+      "READY\020h\022%\n!ERROR_CODE_TYPE_SIGNUP_OVER_L" +
+      "IMIT\020i\022)\n%ERROR_CODE_TYPE_SIGNUP_NO_DELA" +
+      "Y_LEVEL\020j\022!\n\035ERROR_CODE_TYPE_SIGNUP_NO_F" +
+      "EE\020k\022\'\n#ERROR_CODE_TYPE_SIGNUP_CANCEL_ST" +
+      "ART\020l\022*\n&ERROR_CODE_TYPE_REENTRY_NO_DELA" +
+      "Y_LEVEL\020m\022&\n\"ERROR_CODE_TYPE_REENTRY_OVE" +
+      "R_LIMIT\020n\022\"\n\036ERROR_CODE_TYPE_REENTRY_NO_" +
+      "FEE\020o\022!\n\035ERROR_CODE_TYPE_MTT_USER_QUIT\020p" +
+      "\022 \n\034ERROR_CODE_TYPE_MTT_NO_TABLE\020q\022\035\n\031ER" +
+      "ROR_CODE_TYPE_MTT_CLOSE\020r\022$\n ERROR_CODE_",
+      "TYPE_SIGNUP_NO_TICKET\020s\022%\n!ERROR_CODE_TY" +
+      "PE_SIGNUP_CANCEL_MTT\020t\022%\n!ERROR_CODE_TYP" +
+      "E_REENTRY_NO_TICKET\020u\022&\n\"ERROR_CODE_TYPE" +
+      "_HAS_SENSITIVE_WORD\020v\022\"\n\036ERROR_CODE_TYPE" +
+      "_MTT_WATCH_QUIT\020w\022.\n*ERROR_CODE_TYPE_OFF" +
+      "ER_REWARDS_NOT_ACCESSED\020x\022\'\n#ERROR_CODE_" +
+      "TYPE_CAN_NOT_DEL_MANAGER\020y\022.\n*ERROR_CODE" +
+      "_TYPE_CLUB_NOT_REMOVE_ALL_MEMBER\020z\0222\n.ER" +
+      "ROR_CODE_TYPE_TEMPORARILY_LEAVE_NOT_IN_T" +
+      "ABLE\020{\022+\n\'ERROR_CODE_TYPE_TEMPORARILY_LE",
+      "AVE_LATER\020|\022*\n&ERROR_CODE_TYPE_HAND_HAS_" +
+      "UNLOAD_STACKS\020}\022,\n(ERROR_CODE_TYPE_UNLOA" +
+      "D_STACKS_NOT_ENOUGH\020~\022\'\n#ERROR_CODE_TYPE" +
+      "_UNLOAD_STACKS_FAILD\020\177\022(\n#ERROR_CODE_TYP" +
+      "E_GAMEROOM_OVER_LIMIT\020\200\001\022)\n$ERROR_CODE_T" +
+      "YPE_CLUB_HAS_BEAN_FROZEN\020\201\001\022/\n*ERROR_COD" +
+      "E_TYPE_CAN_NOT_DEL_ONTABLE_PLAYER\020\202\001\022-\n(" +
+      "ERROR_CODE_TYPE_LEAGUE_CREDIT_NOT_ENOUGH" +
+      "\020\203\001\022$\n\037ERROR_CODE_TYPE_WAIT_LAST_APPLY\020\204" +
+      "\001\0224\n/ERROR_CODE_TYPE_LEAGUE_CREDIT_NOT_E",
+      "NOUGH_CREATE\020\205\001\0223\n.ERROR_CODE_TYPE_LEAGU" +
+      "E_CREDIT_NOT_ENOUGH_BUYIN\020\206\001\022*\n%ERROR_CO" +
+      "DE_TYPE_CLUB_LOSE_LIMIT_BUYIN\020\207\001\022+\n&ERRO" +
+      "R_CODE_TYPE_CLUB_BUYIN_LIMIT_BUYIN\020\210\001\0220\n" +
+      "+ERROR_CODE_TYPE_CAN_NOT_QUIT_ONTABLE_PL" +
+      "AYER\020\211\001\022.\n)ERROR_CODE_TYPE_CAN_NOT_DEAL_" +
+      "ONTABLE_CLUB\020\212\001\022.\n)ERROR_CODE_TYPE_CAN_N" +
+      "OT_QUIT_ONTABLE_CLUB\020\213\001\0224\n/ERROR_CODE_TY" +
+      "PE_CAN_ONLY_JOIN_ONE_CREDIT_LEAGUE\020\214\001\022/\n" +
+      "*ERROR_CODE_TYPE_CAN_NOT_JOIN_COMMON_LEA",
+      "GUE\020\215\001\0227\n2ERROR_CODE_TYPE_QUIT_COMMON_LE" +
+      "AGUE_FIRST_TO_CREDIT\020\216\001\022)\n$ERROR_CODE_TY" +
+      "PE_USER_HAS_BEAN_FROZEN\020\217\001\0221\n,ERROR_CODE" +
+      "_TYPE_ONLY_LEAGUE_MANAGER_UNFROZEN\020\220\001\022-\n" +
+      "(ERROR_CODE_TYPE_VPIP_LIMIT_CAN_NOT_BUYI" +
+      "N\020\221\001\022+\n&ERROR_CODE_TYPE_MINI_GAME_INVALI" +
+      "D_USER\020\251F\022\'\n\"ERROR_CODE_TYPE_MINI_GAME_N" +
+      "O_MONEY\020\252F\022*\n%ERROR_CODE_TYPE_MINI_GAME_" +
+      "INVALID_CMD\020\253F\022&\n!ERROR_CODE_TYPE_MINI_G" +
+      "AME_TIMEOUT\020\254F\022,\n\'ERROR_CODE_TYPE_CARIBB",
+      "EAN_STUD_NO_MONEY\020\256F\022/\n*ERROR_CODE_TYPE_" +
+      "CARIBBEAN_STUD_INVALID_CMD\020\257F\022+\n&ERROR_C" +
+      "ODE_TYPE_CARIBBEAN_STUD_TIMEOUT\020\260F\022)\n$ER" +
+      "ROR_CODE_TYPE_CARIBBEAN_STUD_ERROR\020\261F\0220\n" +
+      "+ERROR_CODE_TYPE_CARIBBEAN_STUD_INVALID_" +
+      "USER\020\262F\022)\n$ERROR_CODE_TYPE_RedAndBlack_N" +
+      "O_MONEY\020\264F\022,\n\'ERROR_CODE_TYPE_RedAndBlac" +
+      "k_INVALID_CMD\020\265F\022&\n!ERROR_CODE_TYPE_RedA" +
+      "ndBlack_ERROR\020\266F\022-\n(ERROR_CODE_TYPE_RedA" +
+      "ndBlack_INVALID_USER\020\267F\022,\n\'ERROR_CODE_TY",
+      "PE_RedAndBlack_INVALID_BET\020\270F\022*\n%ERROR_C" +
+      "ODE_TYPE_RedAndBlack_ROOM_FULL\020\271F\022&\n!ERR" +
+      "OR_CODE_TYPE_MINIGAME_NO_MONEY\020\272F\022)\n$ERR" +
+      "OR_CODE_TYPE_MINIGAME_LINK_BROKEN\020\273F*E\n\020" +
+      "CREATE_ROOM_TYPE\022\r\n\tCAHT_ROOM\020\001\022\r\n\tCLUB_" +
+      "ROOM\020\002\022\023\n\017QUICK_GAME_ROOM\020\003*\327\002\n\016GAME_ROO" +
+      "M_TYPE\022\024\n\020GAME_ROOM_NORMAL\020\001\022\021\n\rGAME_ROO" +
+      "M_SNG\020\002\022\036\n\032GAME_ROOM_NORMAL_INSURANCE\020\003\022" +
+      "\021\n\rGAME_ROOM_SIX\020\004\022\023\n\017GAME_ROOM_OMAHA\020\005\022" +
+      "\035\n\031GAME_ROOM_OMAHA_INSURANCE\020\006\022\023\n\017GAME_R",
+      "OOM_MIXED\020\007\022\021\n\rGAME_ROOM_MTT\020\010\022\021\n\rGAME_R" +
+      "OOM_OFC\020\t\022\030\n\024GAME_ROOM_SHORT_DECK\020\n\022\"\n\036G" +
+      "AME_ROOM_SHORT_DECK_INSURANCE\020\013\022\021\n\rGAME_" +
+      "ROOM_CRB\020\014\022\025\n\021GAME_ROOM_COW_BOY\020\r\022\022\n\016GAM" +
+      "E_ROOM_BULL\020\016*J\n\rSNG_ROOM_TYPE\022\r\n\tQUICK_" +
+      "SNG\020\001\022\016\n\nNORMAL_SNG\020\002\022\014\n\010LONG_SNG\020\003\022\014\n\010D" +
+      "EEP_SNG\020\004*Q\n\rMTT_GAME_TYPE\022\021\n\rMTT_GAME_C" +
+      "OIN\020\001\022\024\n\020MTT_GAME_OBJECTS\020\002\022\027\n\023MTT_GAME_" +
+      "POPULARITY\020\003*M\n\023MTT_GAME_BONUS_TYPE\022\031\n\025M" +
+      "TT_GAME_BONUS_STATIC\020\001\022\033\n\027MTT_GAME_BONUS",
+      "_DYNAMICS\020\002*O\n\023MTT_SIGNUP_FEE_TYPE\022\035\n\031MT" +
+      "T_SIGNUP_FEE_POPULARITY\020\001\022\031\n\025MTT_SIGNUP_" +
+      "FEE_TICKET\020\002*L\n\010MTT_TYPE\022\023\n\017MTT_TYPE_NOR" +
+      "MAL\020\001\022\022\n\016MTT_TYPE_TURBO\020\002\022\027\n\023MTT_TYPE_HY" +
+      "PERTURBO\020\003*R\n\017MTT_GAME_STATUS\022\026\n\022MTT_GAM" +
+      "E_NOT_START\020\001\022\022\n\016MTT_GAME_START\020\002\022\023\n\017MTT" +
+      "_GAME_FINISH\020\003*g\n\025BULL_PROGRESSIVE_MODE\022" +
+      "$\n BULL_PROGRESSIVE_MODE_OPENDEALER\020\001\022(\n" +
+      "$BULL_PROGRESSIVE_MODE_GENGRALCOMPARE\020\002*" +
+      "y\n\024OFC_PROGRESSIVE_MODE\022\035\n\031OFC_PROGRESSI",
+      "VE_MODE_NONE\020\001\022\037\n\033OFC_PROGRESSIVE_MODE_S" +
+      "INGLE\020\002\022!\n\035OFC_PROGRESSIVE_MODE_MULTIPLE" +
+      "\020\003*W\n\023OFC_DEAL_CARDS_TYPE\022\037\n\033OFC_DEAL_CA" +
+      "RDS_TYPE_IN_SYNC\020\001\022\037\n\033OFC_DEAL_CARDS_TYP" +
+      "E_BY_TURN\020\002*\216\001\n\032CLUB_MESSAGE_PUSH_ACT_TY" +
+      "PE\022\"\n\036CLUB_MESSAGE_PUSH_ACT_TYPE_ADD\020\001\022%" +
+      "\n!CLUB_MESSAGE_PUSH_ACT_TYPE_DELETE\020\002\022%\n" +
+      "!CLUB_MESSAGE_PUSH_ACT_TYPE_UPDATE\020\003*L\n\n" +
+      "ROOM_STATE\022\023\n\017ROOM_STATE_WAIT\020\001\022\024\n\020ROOM_" +
+      "STATE_START\020\002\022\023\n\017ROOM_STATE_OVER\020\003*\271\004\n\014B",
+      "ET_POSITION\022!\n\035BET_POSITION_WIN_STAT_BOY" +
+      "_WIN\020\001\022\037\n\033BET_POSITION_WIN_STAT_DEUCE\020\002\022" +
+      "!\n\035BET_POSITION_WIN_STAT_COW_WIN\020\003\022 \n\034BE" +
+      "T_POSITION_HAND_CARD_FLUSH\020\013\022#\n\037BET_POSI" +
+      "TION_HAND_CARD_STRAIGHT\020\014\022#\n\037BET_POSITIO" +
+      "N_HAND_CARD_ONE_PAIR\020\r\022)\n%BET_POSITION_H" +
+      "AND_CARD_FLUSH_STRAIGHT\020\016\022%\n!BET_POSITIO" +
+      "N_HAND_CARD_DOUBLE_ACE\020\017\022/\n+BET_POSITION" +
+      "_WIN_CARD_HIGH_CARD_OR_ONE_PAIR\020\025\022\"\n\036BET" +
+      "_POSITION_WIN_CARD_TWO_PAIR\020\026\022$\n BET_POS",
+      "ITION_WIN_CARD_FULL_HOUSE\020\027\022>\n:BET_POSIT" +
+      "ION_WIN_CARD_THREE_OF_A_KIND_OR_STRAIGHT" +
+      "_OR_FLUSH\020\030\022I\nEBET_POSITION_WIN_CARD_FOU" +
+      "R_OF_A_KIND_OR_STRAIGHT_FLUSH_OR_ROYAL_F" +
+      "LUSH\020\031*\364\002\n\022POKER_PATTERN_TYPE\022 \n\034POKER_P" +
+      "ATTERN_TYPE_HIGH_CARD\020\001\022\037\n\033POKER_PATTERN" +
+      "_TYPE_ONE_PAIR\020\002\022\037\n\033POKER_PATTERN_TYPE_T" +
+      "WO_PAIR\020\003\022&\n\"POKER_PATTERN_TYPE_THREE_OF" +
+      "_A_KIND\020\004\022\037\n\033POKER_PATTERN_TYPE_STRAIGHT" +
+      "\020\005\022\034\n\030POKER_PATTERN_TYPE_FLUSH\020\006\022!\n\035POKE",
+      "R_PATTERN_TYPE_FULL_HOUSE\020\007\022%\n!POKER_PAT" +
+      "TERN_TYPE_FOUR_OF_A_KIND\020\010\022%\n!POKER_PATT" +
+      "ERN_TYPE_STRAIGHT_FLUSH\020\t\022\"\n\036POKER_PATTE" +
+      "RN_TYPE_ROYAL_FLUSH\020\nB)\n\025com.texaspoker." +
+      "momentB\020TexasPokerCommon"
     };
     com.google.protobuf.Descriptors.FileDescriptor.InternalDescriptorAssigner assigner =
         new com.google.protobuf.Descriptors.FileDescriptor.    InternalDescriptorAssigner() {
@@ -88935,7 +89046,7 @@ public final class TexasPokerCommon {
     internal_static_texaspoker_ClubBaseInfo_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_texaspoker_ClubBaseInfo_descriptor,
-        new java.lang.String[] { "LClubID", "StCreateUserBaseInfo", "SClubName", "SClubLocation", "SSmallAlbums", "SBigAlbums", "LFund", "SSmallIcon", "SBigIcon", "SDesc", "BClubMsgMute", "BClubMsgVibrate", "BVerify", "IClubLevel", "IClubExperience", "LCreateTime", "IMaxMembers", "ICurMembers", "LClubScore", "IManagerCreate", "IMaxManageMembers", "IClubIsOpen", "IClubBuyLevel", "LBuyLevelLimitTime", "IClubChangeExp", "IStatus", "LDiamond", "BOpenCrbFlag", "LCreditLeagueID", "LCreditBalance", "LCreditIssued", "LInsuranceShareNum", "LLimitBuyIn", "LLimitLose", "LCrbClubShareNum", "LCrbLeagueShareNum", "ICreditStatus", "LPotBackRate", });
+        new java.lang.String[] { "LClubID", "StCreateUserBaseInfo", "SClubName", "SClubLocation", "SSmallAlbums", "SBigAlbums", "LFund", "SSmallIcon", "SBigIcon", "SDesc", "BClubMsgMute", "BClubMsgVibrate", "BVerify", "IClubLevel", "IClubExperience", "LCreateTime", "IMaxMembers", "ICurMembers", "LClubScore", "IManagerCreate", "IMaxManageMembers", "IClubIsOpen", "IClubBuyLevel", "LBuyLevelLimitTime", "IClubChangeExp", "IStatus", "LDiamond", "BOpenCrbFlag", "LCreditLeagueID", "LCreditBalance", "LCreditIssued", "LInsuranceShareNum", "LLimitBuyIn", "LLimitLose", "LCrbClubShareNum", "LCrbLeagueShareNum", "ICreditStatus", "LPotBackRate", "LReferLimitLose", });
     internal_static_texaspoker_MTTGameRoomBaseInfo_descriptor =
       getDescriptor().getMessageTypes().get(24);
     internal_static_texaspoker_MTTGameRoomBaseInfo_fieldAccessorTable = new

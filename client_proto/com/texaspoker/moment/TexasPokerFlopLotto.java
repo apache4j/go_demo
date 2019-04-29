@@ -2947,16 +2947,16 @@ public final class TexasPokerFlopLotto {
       com.google.protobuf.MessageOrBuilder {
 
     /**
-     * <code>required int64 lRoomId = 1;</code>
+     * <code>optional int64 lRoomId = 1;</code>
      */
     boolean hasLRoomId();
     /**
-     * <code>required int64 lRoomId = 1;</code>
+     * <code>optional int64 lRoomId = 1;</code>
      */
     long getLRoomId();
 
     /**
-     * <code>required int64 lHandId = 2;</code>
+     * <code>optional int64 lHandId = 2;</code>
      *
      * <pre>
      * 对应房间手数
@@ -2964,7 +2964,7 @@ public final class TexasPokerFlopLotto {
      */
     boolean hasLHandId();
     /**
-     * <code>required int64 lHandId = 2;</code>
+     * <code>optional int64 lHandId = 2;</code>
      *
      * <pre>
      * 对应房间手数
@@ -2973,7 +2973,7 @@ public final class TexasPokerFlopLotto {
     long getLHandId();
 
     /**
-     * <code>required int64 lTimestamp = 3;</code>
+     * <code>optional int64 lTimestamp = 3;</code>
      *
      * <pre>
      * Flop 时间戳
@@ -2981,7 +2981,7 @@ public final class TexasPokerFlopLotto {
      */
     boolean hasLTimestamp();
     /**
-     * <code>required int64 lTimestamp = 3;</code>
+     * <code>optional int64 lTimestamp = 3;</code>
      *
      * <pre>
      * Flop 时间戳
@@ -3201,13 +3201,13 @@ public final class TexasPokerFlopLotto {
     public static final int LROOMID_FIELD_NUMBER = 1;
     private long lRoomId_;
     /**
-     * <code>required int64 lRoomId = 1;</code>
+     * <code>optional int64 lRoomId = 1;</code>
      */
     public boolean hasLRoomId() {
       return ((bitField0_ & 0x00000001) == 0x00000001);
     }
     /**
-     * <code>required int64 lRoomId = 1;</code>
+     * <code>optional int64 lRoomId = 1;</code>
      */
     public long getLRoomId() {
       return lRoomId_;
@@ -3216,7 +3216,7 @@ public final class TexasPokerFlopLotto {
     public static final int LHANDID_FIELD_NUMBER = 2;
     private long lHandId_;
     /**
-     * <code>required int64 lHandId = 2;</code>
+     * <code>optional int64 lHandId = 2;</code>
      *
      * <pre>
      * 对应房间手数
@@ -3226,7 +3226,7 @@ public final class TexasPokerFlopLotto {
       return ((bitField0_ & 0x00000002) == 0x00000002);
     }
     /**
-     * <code>required int64 lHandId = 2;</code>
+     * <code>optional int64 lHandId = 2;</code>
      *
      * <pre>
      * 对应房间手数
@@ -3239,7 +3239,7 @@ public final class TexasPokerFlopLotto {
     public static final int LTIMESTAMP_FIELD_NUMBER = 3;
     private long lTimestamp_;
     /**
-     * <code>required int64 lTimestamp = 3;</code>
+     * <code>optional int64 lTimestamp = 3;</code>
      *
      * <pre>
      * Flop 时间戳
@@ -3249,7 +3249,7 @@ public final class TexasPokerFlopLotto {
       return ((bitField0_ & 0x00000004) == 0x00000004);
     }
     /**
-     * <code>required int64 lTimestamp = 3;</code>
+     * <code>optional int64 lTimestamp = 3;</code>
      *
      * <pre>
      * Flop 时间戳
@@ -3327,18 +3327,6 @@ public final class TexasPokerFlopLotto {
       if (isInitialized == 1) return true;
       if (isInitialized == 0) return false;
 
-      if (!hasLRoomId()) {
-        memoizedIsInitialized = 0;
-        return false;
-      }
-      if (!hasLHandId()) {
-        memoizedIsInitialized = 0;
-        return false;
-      }
-      if (!hasLTimestamp()) {
-        memoizedIsInitialized = 0;
-        return false;
-      }
       memoizedIsInitialized = 1;
       return true;
     }
@@ -3631,18 +3619,6 @@ public final class TexasPokerFlopLotto {
       }
 
       public final boolean isInitialized() {
-        if (!hasLRoomId()) {
-          
-          return false;
-        }
-        if (!hasLHandId()) {
-          
-          return false;
-        }
-        if (!hasLTimestamp()) {
-          
-          return false;
-        }
         return true;
       }
 
@@ -3667,19 +3643,19 @@ public final class TexasPokerFlopLotto {
 
       private long lRoomId_ ;
       /**
-       * <code>required int64 lRoomId = 1;</code>
+       * <code>optional int64 lRoomId = 1;</code>
        */
       public boolean hasLRoomId() {
         return ((bitField0_ & 0x00000001) == 0x00000001);
       }
       /**
-       * <code>required int64 lRoomId = 1;</code>
+       * <code>optional int64 lRoomId = 1;</code>
        */
       public long getLRoomId() {
         return lRoomId_;
       }
       /**
-       * <code>required int64 lRoomId = 1;</code>
+       * <code>optional int64 lRoomId = 1;</code>
        */
       public Builder setLRoomId(long value) {
         bitField0_ |= 0x00000001;
@@ -3688,7 +3664,7 @@ public final class TexasPokerFlopLotto {
         return this;
       }
       /**
-       * <code>required int64 lRoomId = 1;</code>
+       * <code>optional int64 lRoomId = 1;</code>
        */
       public Builder clearLRoomId() {
         bitField0_ = (bitField0_ & ~0x00000001);
@@ -3699,7 +3675,7 @@ public final class TexasPokerFlopLotto {
 
       private long lHandId_ ;
       /**
-       * <code>required int64 lHandId = 2;</code>
+       * <code>optional int64 lHandId = 2;</code>
        *
        * <pre>
        * 对应房间手数
@@ -3709,7 +3685,7 @@ public final class TexasPokerFlopLotto {
         return ((bitField0_ & 0x00000002) == 0x00000002);
       }
       /**
-       * <code>required int64 lHandId = 2;</code>
+       * <code>optional int64 lHandId = 2;</code>
        *
        * <pre>
        * 对应房间手数
@@ -3719,7 +3695,7 @@ public final class TexasPokerFlopLotto {
         return lHandId_;
       }
       /**
-       * <code>required int64 lHandId = 2;</code>
+       * <code>optional int64 lHandId = 2;</code>
        *
        * <pre>
        * 对应房间手数
@@ -3732,7 +3708,7 @@ public final class TexasPokerFlopLotto {
         return this;
       }
       /**
-       * <code>required int64 lHandId = 2;</code>
+       * <code>optional int64 lHandId = 2;</code>
        *
        * <pre>
        * 对应房间手数
@@ -3747,7 +3723,7 @@ public final class TexasPokerFlopLotto {
 
       private long lTimestamp_ ;
       /**
-       * <code>required int64 lTimestamp = 3;</code>
+       * <code>optional int64 lTimestamp = 3;</code>
        *
        * <pre>
        * Flop 时间戳
@@ -3757,7 +3733,7 @@ public final class TexasPokerFlopLotto {
         return ((bitField0_ & 0x00000004) == 0x00000004);
       }
       /**
-       * <code>required int64 lTimestamp = 3;</code>
+       * <code>optional int64 lTimestamp = 3;</code>
        *
        * <pre>
        * Flop 时间戳
@@ -3767,7 +3743,7 @@ public final class TexasPokerFlopLotto {
         return lTimestamp_;
       }
       /**
-       * <code>required int64 lTimestamp = 3;</code>
+       * <code>optional int64 lTimestamp = 3;</code>
        *
        * <pre>
        * Flop 时间戳
@@ -3780,7 +3756,7 @@ public final class TexasPokerFlopLotto {
         return this;
       }
       /**
-       * <code>required int64 lTimestamp = 3;</code>
+       * <code>optional int64 lTimestamp = 3;</code>
        *
        * <pre>
        * Flop 时间戳
@@ -10960,12 +10936,6 @@ public final class TexasPokerFlopLotto {
           return false;
         }
       }
-      if (hasStLastFlopLottoRoundHistory()) {
-        if (!getStLastFlopLottoRoundHistory().isInitialized()) {
-          memoizedIsInitialized = 0;
-          return false;
-        }
-      }
       memoizedIsInitialized = 1;
       return true;
     }
@@ -11256,12 +11226,6 @@ public final class TexasPokerFlopLotto {
         }
         if (hasStFlopLottoGameInfoLive()) {
           if (!getStFlopLottoGameInfoLive().isInitialized()) {
-            
-            return false;
-          }
-        }
-        if (hasStLastFlopLottoRoundHistory()) {
-          if (!getStLastFlopLottoRoundHistory().isInitialized()) {
             
             return false;
           }
@@ -12514,12 +12478,6 @@ public final class TexasPokerFlopLotto {
         memoizedIsInitialized = 0;
         return false;
       }
-      for (int i = 0; i < getVFlopLottoRoundHistoriesCount(); i++) {
-        if (!getVFlopLottoRoundHistories(i).isInitialized()) {
-          memoizedIsInitialized = 0;
-          return false;
-        }
-      }
       memoizedIsInitialized = 1;
       return true;
     }
@@ -12819,12 +12777,6 @@ public final class TexasPokerFlopLotto {
         if (!hasLRoomId()) {
           
           return false;
-        }
-        for (int i = 0; i < getVFlopLottoRoundHistoriesCount(); i++) {
-          if (!getVFlopLottoRoundHistories(i).isInitialized()) {
-            
-            return false;
-          }
         }
         return true;
       }
@@ -19961,8 +19913,8 @@ public final class TexasPokerFlopLotto {
       "lopPatternTypes\030\003 \003(\0162\035.texaspoker.FLOP_" +
       "PATTERN_TYPE\022@\n\030vFlopLottoBetActionSelfs" +
       "\030\004 \003(\0132\036.texaspoker.FlopLottoBetAction\"\232" +
-      "\001\n\025FlopLottoRoundHistory\022\017\n\007lRoomId\030\001 \002(" +
-      "\003\022\017\n\007lHandId\030\002 \002(\003\022\022\n\nlTimestamp\030\003 \002(\003\0227" +
+      "\001\n\025FlopLottoRoundHistory\022\017\n\007lRoomId\030\001 \001(" +
+      "\003\022\017\n\007lHandId\030\002 \001(\003\022\022\n\nlTimestamp\030\003 \001(\003\0227" +
       "\n\020eFlopPatternType\030\004 \003(\0162\035.texaspoker.FL" +
       "OP_PATTERN_TYPE\022\022\n\nvFlopCards\030\005 \003(\005\"\306\001\n\025" +
       "FlopLottoHighStakeWin\022\021\n\tsNickname\030\001 \002(\t" +
