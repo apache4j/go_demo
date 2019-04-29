@@ -910,15 +910,6 @@ static FlopLottoRoundHistory* defaultFlopLottoRoundHistoryInstance = nil;
   return [vFlopCardsArray int32AtIndex:index];
 }
 - (BOOL) isInitialized {
-  if (!self.hasLRoomId) {
-    return NO;
-  }
-  if (!self.hasLHandId) {
-    return NO;
-  }
-  if (!self.hasLTimestamp) {
-    return NO;
-  }
   return YES;
 }
 - (void) writeToCodedOutputStream:(PBCodedOutputStream*) output {
@@ -4366,11 +4357,6 @@ static SCGetFlopLottoGameInfoLiveRsp* defaultSCGetFlopLottoGameInfoLiveRspInstan
       return NO;
     }
   }
-  if (self.hasStLastFlopLottoRoundHistory) {
-    if (!self.stLastFlopLottoRoundHistory.isInitialized) {
-      return NO;
-    }
-  }
   return YES;
 }
 - (void) writeToCodedOutputStream:(PBCodedOutputStream*) output {
@@ -5053,14 +5039,6 @@ static SCGetFlopLottoHistoryGamesRsp* defaultSCGetFlopLottoHistoryGamesRspInstan
   if (!self.hasLRoomId) {
     return NO;
   }
-  __block BOOL isInitvFlopLottoRoundHistories = YES;
-   [self.vFlopLottoRoundHistories enumerateObjectsUsingBlock:^(FlopLottoRoundHistory *element, NSUInteger idx, BOOL *stop) {
-    if (!element.isInitialized) {
-      isInitvFlopLottoRoundHistories = NO;
-      *stop = YES;
-    }
-  }];
-  if (!isInitvFlopLottoRoundHistories) return isInitvFlopLottoRoundHistories;
   return YES;
 }
 - (void) writeToCodedOutputStream:(PBCodedOutputStream*) output {
