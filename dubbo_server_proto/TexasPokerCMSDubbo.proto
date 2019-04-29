@@ -1294,6 +1294,16 @@ message SetCMSCreditClubBossUserResponse{
     required int32 iErrorCode = 1;                                    //成功码 0成功   1失败          
 }
 
+//设置保留值
+message SetCMSRetainLimitLoseRequest{
+    optional int64  lLeagueID =1;
+    optional int64  lClubID = 2;
+    optional int64  lReferLimitLose=3;                                //参照值
+}
+message SetCMSRetainLimitLoseResponse{
+    required int32 iErrorCode = 1;                                    //成功码 0成功     1失败     
+}
+
 service CMSService {
     rpc removeClubUser(RemoveClubUserRequest) returns (RemoveClubUserResponse);
     rpc setClubFund(SetClubFundRequest) returns (SetClubFundResponse);
@@ -1367,6 +1377,7 @@ service CMSService {
     rpc createCMSNormlRoom(createCMSNormlRoomRequest) returns(createCMSNormlRoomResponse);
     rpc setCMSLeaguePotDispatchByClub(SetCMSLeaguePotDispatchByClubRequest) returns(SetCMSLeaguePotDispatchByClubResponse);
     rpc setCMSCreditClubBossUser(SetCMSCreditClubBossUserRequest) returns(SetCMSCreditClubBossUserResponse);
+    rpc setCMSRetainLimitLose(setCMSRetainLimitLoseRequest) returns(SetCMSRetainLimitLoseResponse);
 }
 
 option java_generic_services = true;
