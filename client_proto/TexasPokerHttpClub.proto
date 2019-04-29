@@ -774,7 +774,7 @@ message CreditMsgData
     optional int64 lBeforeNum = 22;                 //前值
 
     optional int64 lExtraUserID = 23;           
-    optional int64 lExtraUserShowID = 24;
+    optional string lExtraUserShowID = 24;
     optional int64 lExtraUserName = 25;             
 }
 
