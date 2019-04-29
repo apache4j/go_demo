@@ -415,9 +415,9 @@ message PushFlopLottoGameStateRequest{
     required int64 lRoomId = 1;
     required int64 uuid=2;   
     required FlopLottoGameInfo stFlopLottoGameInfo = 3;
-    repeated FlopLottoUserResult vFlopLottoUserResults = 4; //玩家结算后结果
+    optional FlopLottoUserResult vFlopLottoUserResults = 4; //玩家结算后结果
     repeated FLOP_PATTERN_TYPE vWinFlopPatternType = 5; //获胜区域
-    repeated FlopLottoUserResult vFlopLottoUserResultsBet = 6; //玩家下注结果
+    optional FlopLottoUserResult vFlopLottoUserResultsBet = 6; //玩家下注结果
 }
 message PushFlopLottoGameStateResponse{
     required ERROR_CODE_TYPE eErrCode = 1;
@@ -427,7 +427,6 @@ message PushFlopLottoLiveInfoRequest{
     required int64 lRoomId = 1;
     required int64 uuid=2;
     repeated FlopLottoBetAction vFlopLottoBetInfos = 3; // 默认单条
-    required int64 lUuid = 4;
 }
 message PushFlopLottoLiveInfoResponse{
     required ERROR_CODE_TYPE eErrCode = 1;

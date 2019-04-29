@@ -159,9 +159,9 @@ message CSPushFlopLottoHighStakeWinRsp {
 message SCPushFlopLottoGameState {
     required int64 lRoomId = 1;
     required FlopLottoGameInfo stFlopLottoGameInfo = 2;
-    repeated FlopLottoUserResult vFlopLottoUserResults = 3; //玩家结算后结果
+    optional FlopLottoUserResult vFlopLottoUserResults = 3; //玩家结算后结果
     repeated FLOP_PATTERN_TYPE vWinFlopPatternType = 4; //获胜区域
-    repeated FlopLottoUserResult vFlopLottoUserResultsBet = 5; //玩家下注结果
+    optional FlopLottoUserResult vFlopLottoUserResultsBet = 5; //玩家下注结果
 }
 
 message CSPushFlopLottoGameStateRsp {
