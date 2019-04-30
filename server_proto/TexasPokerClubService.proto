@@ -1341,12 +1341,13 @@ message FlopLottoDispatherRequest{
     optional int64 lLeagueID= 1;
     optional int64 lRoomID= 2;
     optional string sRoomName = 3;
-    repeated LottoDispathInfo stLottoDispathInfo = 2;
+    optional int64  lHandID = 4;
+    repeated LottoDispathInfo stLottoDispathInfos = 5;
 }
 
 message FlopLottoDispatherResponse{
     required int32 iErrorCode = 1;                                    //成功码 0成功
-    repeated LottoDispathInfo stLottoDispathInfo = 2;
+    repeated LottoDispathInfo stLottoDispathInfos = 2;
 }
 
 //庄闲游戏共用此结构体
@@ -1636,7 +1637,7 @@ service ClubService {
 
     //野保险
     rpc flopLottoDispather(FlopLottoDispatherRequest) returns (FlopLottoDispatherResponse);
-    
+
     //牛仔
     rpc setCowBoyProportion(SetCowBoyProportionRequest) returns(SetCowBoyProportionResponse);
     rpc cowBoyDispatch(CowBoyDispatchRequest) returns(CowBoyDispatchResponse);
