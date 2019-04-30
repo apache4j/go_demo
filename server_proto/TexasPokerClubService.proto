@@ -1056,7 +1056,7 @@ message UpdateUserCreditInGameRequest{
     optional int64 lRoomid = 6;                                        //游戏服调用时 需传入
     optional int64 lHandid = 7;                                        //游戏服调用时 需传入
     optional GAME_ROOM_TYPE eGameRoomType = 8;                         //游戏类型
-    optional int64 iType=9;                                            //操作类型预留字段  1买入 2站起 3坐下 4卸码  5结算 6俱乐部修改 7代理反水
+    optional int64 iType=9;                                            //操作类型预留字段  1买入 2站起 3坐下 4卸码  5结算 6俱乐部修改 7野保险下注 8野保险盈利 
     optional string sRoomName=10;                                      //房间名
 
     optional int32 bForceBuyin=11;                                     //是否强制买入(玩家币可扣为负) 0关闭 1开启
@@ -1337,6 +1337,31 @@ message SetRetainLimitLoseResponse{
 }
 
 
+message FlopLottoDispatherRequest{
+    optional int64 lLeagueID= 1;
+    optional int64 lRoomID= 2;
+    optional string sRoomName = 3;
+    repeated LottoDispathInfo stLottoDispathInfo = 2;
+}
+
+message FlopLottoDispatherResponse{
+    required int32 iErrorCode = 1;                                    //成功码 0成功
+    repeated LottoDispathInfo stLottoDispathInfo = 2;
+}
+
+//庄闲游戏共用此结构体
+message LottoDispathInfo{
+    required int64 uuid = 1;
+    required int64 lClubID= 2;
+    optional int32 iType = 3;                                         //0 正常  1失效(失效退币)
+    optional double dWinCredit = 4;                                   //玩家盈亏
+    optional double dBetCredit = 5;                                   //玩家下注筹码
+    optional int64 lClubBonus = 6;                                    //俱乐部分配  回包携带
+    optional int64 lLeagueBonus = 7;                                  //联盟分配    回包携带
+    optional int64 lAgentUuid = 8;                                    //代理id     回包携带
+    optional int64 lAgentBonus = 9;                                   //代理分配    回包携带
+}
+
 
 
 //---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
@@ -1609,7 +1634,9 @@ service ClubService {
     rpc setCreditClubBossUser(SetCreditClubBossUserRequest) returns (SetCreditClubBossUserResponse);
     rpc setRetainLimitLose(SetRetainLimitLoseRequest) returns(SetRetainLimitLoseResponse);
 
-
+    //野保险
+    rpc flopLottoDispather(FlopLottoDispatherRequest) returns (FlopLottoDispatherResponse);
+    
     //牛仔
     rpc setCowBoyProportion(SetCowBoyProportionRequest) returns(SetCowBoyProportionResponse);
     rpc cowBoyDispatch(CowBoyDispatchRequest) returns(CowBoyDispatchResponse);
