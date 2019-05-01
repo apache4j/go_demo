@@ -1350,13 +1350,13 @@ message FlopLottoDispatchResponse{
     repeated LottoDispathInfo stLottoDispathInfos = 2;
 }
 
-//庄闲游戏共用此结构体
+//无买入游戏共用此结构体
 message LottoDispathInfo{
     required int64 uuid = 1;
     required int64 lClubID= 2;
     optional int32 iType = 3;                                         //0 正常  1失效(失效退币)
-    optional double dWinCredit = 4;                                   //玩家盈亏
-    optional double dBetCredit = 5;                                   //玩家下注筹码
+    optional int64 lWinCredit = 4;                                    //玩家盈亏
+    optional int64 lBetCredit = 5;                                    //玩家下注筹码
     optional int64 lClubBonus = 6;                                    //俱乐部分配  回包携带
     optional int64 lLeagueBonus = 7;                                  //联盟分配    回包携带
     optional int64 lAgentUuid = 8;                                    //代理id     回包携带
