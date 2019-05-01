@@ -1342,7 +1342,8 @@ message FlopLottoDispatchRequest{
     optional int64 lRoomID= 2;
     optional string sRoomName = 3;
     optional int64  lHandID = 4;
-    repeated LottoDispathInfo stLottoDispathInfos = 5;
+    optional int32 iGameRoomType = 5;                               //游戏类型，和common协议中GAME_ROOM_TYPE枚举对应
+    repeated LottoDispathInfo stLottoDispathInfos = 6;
 }
 
 message FlopLottoDispatchResponse{
