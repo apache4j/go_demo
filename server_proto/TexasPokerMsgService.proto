@@ -419,6 +419,7 @@ message PushFlopLottoGameStateRequest{
     repeated FLOP_PATTERN_TYPE vWinFlopPatternType = 5; //获胜区域
     optional FlopLottoUserResult vFlopLottoUserResultsBet = 6; //玩家下注结果
     optional FlopLottoRoundHistory stLastFlopLottoRoundHistory = 7; // Flop 牌面
+    optional int32 bEffective = 8; //本轮下注是否有效 默认0 有效  1无效
 }
 message PushFlopLottoGameStateResponse{
     required ERROR_CODE_TYPE eErrCode = 1;

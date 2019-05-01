@@ -15,6 +15,7 @@ enum FLOP_PATTERN_TYPE {
     FLOP_PATTERN_TYPE_STRAIGHT = 6; // 顺子
     FLOP_PATTERN_TYPE_THREE_OF_A_KIND = 7; // 豹子，即三张牌面大小相同
     FLOP_PATTERN_TYPE_QKA = 8; // 天皇家，即同花色的 [Q,K,A]
+    FLOP_PATTERN_TYPE_VAR = 9; // 杂色,即任何区域都未命中
 }
 
 // 游戏状态
@@ -165,6 +166,7 @@ message SCPushFlopLottoGameState {
     repeated FLOP_PATTERN_TYPE vWinFlopPatternType = 4; //获胜区域
     optional FlopLottoUserResult vFlopLottoUserResultsBet = 5; //玩家下注结果
     optional FlopLottoRoundHistory stLastFlopLottoRoundHistory = 6; // Flop 牌面
+    optional int32 bEffective = 7; //本轮下注是否有效 默认0 有效  1无效
 }
 
 message CSPushFlopLottoGameStateRsp {
