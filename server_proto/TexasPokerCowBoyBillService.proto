@@ -171,11 +171,11 @@ message DropBankPlayerResponse{
     required int32 iErrorCode = 1;                    //内部唯一标识，未注册填0
 }
 
-message DispatchBankPyalyerRequest{
+message DispatchBankPlayerRequest{
     required int64 lBillID = 1;
 }
 
-message DispatchBankPyalyerResponse{
+message DispatchBankPlayerResponse{
     required int32 iErrorCode = 1;                    //内部唯一标识，未注册填0
     optional int64 bankCurrentChips = 2;              //庄家再分配后筹码
 }
@@ -209,7 +209,7 @@ service CowBoyBillService {
     rpc setBankDetailInfo(SetBankDetailInfoRequest) returns (SetBankDetailInfoResponse);    //抢庄庄家列表更换
 
     rpc dropBankPlayer(DropBankPlayerRequest) returns (DropBankPlayerResponse);             //玩家下庄
-    rpc dispatchBankPyalyer(DispatchBankPyalyerRequest) returns (DispatchBankPyalyerResponse);  //庄家再分配，12小时自动
+    rpc dispatchBankPlayer(DispatchBankPlayerRequest) returns (DispatchBankPlayerResponse);  //庄家再分配，12小时自动
 };
 
 option java_generic_services = true;
