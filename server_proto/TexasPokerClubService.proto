@@ -1337,7 +1337,7 @@ message SetRetainLimitLoseResponse{
 }
 
 
-message FlopLottoDispatherRequest{
+message FlopLottoDispatchRequest{
     optional int64 lLeagueID= 1;
     optional int64 lRoomID= 2;
     optional string sRoomName = 3;
@@ -1345,7 +1345,7 @@ message FlopLottoDispatherRequest{
     repeated LottoDispathInfo stLottoDispathInfos = 5;
 }
 
-message FlopLottoDispatherResponse{
+message FlopLottoDispatchResponse{
     required int32 iErrorCode = 1;                                    //成功码 0成功
     repeated LottoDispathInfo stLottoDispathInfos = 2;
 }
@@ -1636,7 +1636,7 @@ service ClubService {
     rpc setRetainLimitLose(SetRetainLimitLoseRequest) returns(SetRetainLimitLoseResponse);
 
     //野保险
-    rpc flopLottoDispather(FlopLottoDispatherRequest) returns (FlopLottoDispatherResponse);
+    rpc flopLottoDispatch(FlopLottoDispatchRequest) returns (FlopLottoDispatchResponse);
 
     //牛仔
     rpc setCowBoyProportion(SetCowBoyProportionRequest) returns(SetCowBoyProportionResponse);
