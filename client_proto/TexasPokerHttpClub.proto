@@ -742,10 +742,7 @@ enum CREDIT_MSG_TYPE
     CREDIT_MSG_TYPE_USER_BET = 22;                  //下注
     CREDIT_MSG_TYPE_USER_WIN = 23;                  //赔付
     CREDIT_MSG_TYPE_USER_BACK_CREDIT = 24;          //用户反水
-
-
-
-
+    CREDIT_MSG_TYPE_FLOPLOTTO = 25;                 //野保险牌局
 };
 //联盟币变化记录
 message CreditMsgData 
