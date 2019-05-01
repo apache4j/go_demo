@@ -15,6 +15,7 @@ message CreateFlopLottoRequest{
     optional int32 bCredit=3; //默认为0,非授信牌局 1授信牌局
     optional int32 bLeagueCurrencyPattern=4; //是否开启野保险联盟币模式 0不开启 1开启
     optional int64 lBlinds = 5; //盲注
+    optional String strRoomName = 6; //房间名称
 };
 
 message CreateFlopLottoResponse{
