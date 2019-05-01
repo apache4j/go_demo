@@ -164,7 +164,7 @@ message SCPushFlopLottoGameState {
     optional FlopLottoUserResult vFlopLottoUserResults = 3; //玩家结算后结果
     repeated FLOP_PATTERN_TYPE vWinFlopPatternType = 4; //获胜区域
     optional FlopLottoUserResult vFlopLottoUserResultsBet = 5; //玩家下注结果
-    repeated int32 vFlopCards = 6; // Flop 牌面
+    optional FlopLottoRoundHistory stLastFlopLottoRoundHistory = 6; // Flop 牌面
 }
 
 message CSPushFlopLottoGameStateRsp {

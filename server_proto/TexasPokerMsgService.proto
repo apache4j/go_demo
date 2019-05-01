@@ -418,7 +418,7 @@ message PushFlopLottoGameStateRequest{
     optional FlopLottoUserResult vFlopLottoUserResults = 4; //玩家结算后结果
     repeated FLOP_PATTERN_TYPE vWinFlopPatternType = 5; //获胜区域
     optional FlopLottoUserResult vFlopLottoUserResultsBet = 6; //玩家下注结果
-    repeated int32 vFlopCards = 7; // Flop 牌面
+    optional FlopLottoRoundHistory stLastFlopLottoRoundHistory = 7; // Flop 牌面
 }
 message PushFlopLottoGameStateResponse{
     required ERROR_CODE_TYPE eErrCode = 1;
