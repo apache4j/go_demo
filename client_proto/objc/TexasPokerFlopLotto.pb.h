@@ -156,6 +156,7 @@ typedef enum {
   FLOP_PATTERN_TYPEFlopPatternTypeStraight = 6,
   FLOP_PATTERN_TYPEFlopPatternTypeThreeOfAKind = 7,
   FLOP_PATTERN_TYPEFlopPatternTypeQka = 8,
+  FLOP_PATTERN_TYPEFlopPatternTypeVar = 9,
 } FLOP_PATTERN_TYPE;
 
 BOOL FLOP_PATTERN_TYPEIsValidValue(FLOP_PATTERN_TYPE value);
@@ -1402,24 +1403,32 @@ BOOL FLOP_LOTTO_BET_CURRENCYIsValidValue(FLOP_LOTTO_BET_CURRENCY value);
 @interface SCPushFlopLottoGameState : PBGeneratedMessage {
 @private
   BOOL hasLRoomId_:1;
+  BOOL hasBEffective_:1;
   BOOL hasStFlopLottoGameInfo_:1;
   BOOL hasVFlopLottoUserResults_:1;
   BOOL hasVFlopLottoUserResultsBet_:1;
+  BOOL hasStLastFlopLottoRoundHistory_:1;
   SInt64 lRoomId;
+  SInt32 bEffective;
   FlopLottoGameInfo* stFlopLottoGameInfo;
   FlopLottoUserResult* vFlopLottoUserResults;
   FlopLottoUserResult* vFlopLottoUserResultsBet;
+  FlopLottoRoundHistory* stLastFlopLottoRoundHistory;
   PBAppendableArray * vWinFlopPatternTypeArray;
 }
 - (BOOL) hasLRoomId;
 - (BOOL) hasStFlopLottoGameInfo;
 - (BOOL) hasVFlopLottoUserResults;
 - (BOOL) hasVFlopLottoUserResultsBet;
+- (BOOL) hasStLastFlopLottoRoundHistory;
+- (BOOL) hasBEffective;
 @property (readonly) SInt64 lRoomId;
 @property (readonly, strong) FlopLottoGameInfo* stFlopLottoGameInfo;
 @property (readonly, strong) FlopLottoUserResult* vFlopLottoUserResults;
 @property (readonly, strong) PBArray * vWinFlopPatternType;
 @property (readonly, strong) FlopLottoUserResult* vFlopLottoUserResultsBet;
+@property (readonly, strong) FlopLottoRoundHistory* stLastFlopLottoRoundHistory;
+@property (readonly) SInt32 bEffective;
 - (FLOP_PATTERN_TYPE)vWinFlopPatternTypeAtIndex:(NSUInteger)index;
 
 + (SCPushFlopLottoGameState*) defaultInstance;
@@ -1489,6 +1498,18 @@ BOOL FLOP_LOTTO_BET_CURRENCYIsValidValue(FLOP_LOTTO_BET_CURRENCY value);
 - (SCPushFlopLottoGameStateBuilder*) setVFlopLottoUserResultsBetBuilder:(FlopLottoUserResultBuilder*) builderForValue;
 - (SCPushFlopLottoGameStateBuilder*) mergeVFlopLottoUserResultsBet:(FlopLottoUserResult*) value;
 - (SCPushFlopLottoGameStateBuilder*) clearVFlopLottoUserResultsBet;
+
+- (BOOL) hasStLastFlopLottoRoundHistory;
+- (FlopLottoRoundHistory*) stLastFlopLottoRoundHistory;
+- (SCPushFlopLottoGameStateBuilder*) setStLastFlopLottoRoundHistory:(FlopLottoRoundHistory*) value;
+- (SCPushFlopLottoGameStateBuilder*) setStLastFlopLottoRoundHistoryBuilder:(FlopLottoRoundHistoryBuilder*) builderForValue;
+- (SCPushFlopLottoGameStateBuilder*) mergeStLastFlopLottoRoundHistory:(FlopLottoRoundHistory*) value;
+- (SCPushFlopLottoGameStateBuilder*) clearStLastFlopLottoRoundHistory;
+
+- (BOOL) hasBEffective;
+- (SInt32) bEffective;
+- (SCPushFlopLottoGameStateBuilder*) setBEffective:(SInt32) value;
+- (SCPushFlopLottoGameStateBuilder*) clearBEffective;
 @end
 
 @interface CSPushFlopLottoGameStateRsp : PBGeneratedMessage {
@@ -1544,15 +1565,19 @@ BOOL FLOP_LOTTO_BET_CURRENCYIsValidValue(FLOP_LOTTO_BET_CURRENCY value);
 @private
   BOOL hasLRoomId_:1;
   BOOL hasLUuid_:1;
+  BOOL hasLRound_:1;
   SInt64 lRoomId;
   SInt64 lUuid;
+  SInt64 lRound;
   NSMutableArray * vFlopLottoBetInfosArray;
 }
 - (BOOL) hasLRoomId;
 - (BOOL) hasLUuid;
+- (BOOL) hasLRound;
 @property (readonly) SInt64 lRoomId;
 @property (readonly, strong) NSArray * vFlopLottoBetInfos;
 @property (readonly) SInt64 lUuid;
+@property (readonly) SInt64 lRound;
 - (FlopLottoBetAction*)vFlopLottoBetInfosAtIndex:(NSUInteger)index;
 
 + (SCPushFlopLottoLiveInfo*) defaultInstance;
@@ -1605,6 +1630,11 @@ BOOL FLOP_LOTTO_BET_CURRENCYIsValidValue(FLOP_LOTTO_BET_CURRENCY value);
 - (SInt64) lUuid;
 - (SCPushFlopLottoLiveInfoBuilder*) setLUuid:(SInt64) value;
 - (SCPushFlopLottoLiveInfoBuilder*) clearLUuid;
+
+- (BOOL) hasLRound;
+- (SInt64) lRound;
+- (SCPushFlopLottoLiveInfoBuilder*) setLRound:(SInt64) value;
+- (SCPushFlopLottoLiveInfoBuilder*) clearLRound;
 @end
 
 @interface CSPushFlopLottoLiveInfoRsp : PBGeneratedMessage {

@@ -55764,6 +55764,31 @@ public final class TexasPokerOFC {
      */
     com.texaspoker.moment.TexasPokerCommon.ClubBaseInfoOrBuilder getVClubBaseInfosOrBuilder(
         int index);
+
+    /**
+     * <code>repeated int64 lClubId = 4;</code>
+     *
+     * <pre>
+     *玩家所有归属俱乐部中，具有管理员权限的俱乐部 ID 列表，可供前端刷新或标记来判断房间管理权限
+     * </pre>
+     */
+    java.util.List<java.lang.Long> getLClubIdList();
+    /**
+     * <code>repeated int64 lClubId = 4;</code>
+     *
+     * <pre>
+     *玩家所有归属俱乐部中，具有管理员权限的俱乐部 ID 列表，可供前端刷新或标记来判断房间管理权限
+     * </pre>
+     */
+    int getLClubIdCount();
+    /**
+     * <code>repeated int64 lClubId = 4;</code>
+     *
+     * <pre>
+     *玩家所有归属俱乐部中，具有管理员权限的俱乐部 ID 列表，可供前端刷新或标记来判断房间管理权限
+     * </pre>
+     */
+    long getLClubId(int index);
   }
   /**
    * Protobuf type {@code texaspoker.SCGetOfcGameRoomLeagueClubsRsp}
@@ -55841,6 +55866,27 @@ public final class TexasPokerOFC {
               vClubBaseInfos_.add(input.readMessage(com.texaspoker.moment.TexasPokerCommon.ClubBaseInfo.PARSER, extensionRegistry));
               break;
             }
+            case 32: {
+              if (!((mutable_bitField0_ & 0x00000008) == 0x00000008)) {
+                lClubId_ = new java.util.ArrayList<java.lang.Long>();
+                mutable_bitField0_ |= 0x00000008;
+              }
+              lClubId_.add(input.readInt64());
+              break;
+            }
+            case 34: {
+              int length = input.readRawVarint32();
+              int limit = input.pushLimit(length);
+              if (!((mutable_bitField0_ & 0x00000008) == 0x00000008) && input.getBytesUntilLimit() > 0) {
+                lClubId_ = new java.util.ArrayList<java.lang.Long>();
+                mutable_bitField0_ |= 0x00000008;
+              }
+              while (input.getBytesUntilLimit() > 0) {
+                lClubId_.add(input.readInt64());
+              }
+              input.popLimit(limit);
+              break;
+            }
           }
         }
       } catch (com.google.protobuf.InvalidProtocolBufferException e) {
@@ -55851,6 +55897,9 @@ public final class TexasPokerOFC {
       } finally {
         if (((mutable_bitField0_ & 0x00000004) == 0x00000004)) {
           vClubBaseInfos_ = java.util.Collections.unmodifiableList(vClubBaseInfos_);
+        }
+        if (((mutable_bitField0_ & 0x00000008) == 0x00000008)) {
+          lClubId_ = java.util.Collections.unmodifiableList(lClubId_);
         }
         this.unknownFields = unknownFields.build();
         makeExtensionsImmutable();
@@ -55977,10 +56026,45 @@ public final class TexasPokerOFC {
       return vClubBaseInfos_.get(index);
     }
 
+    public static final int LCLUBID_FIELD_NUMBER = 4;
+    private java.util.List<java.lang.Long> lClubId_;
+    /**
+     * <code>repeated int64 lClubId = 4;</code>
+     *
+     * <pre>
+     *玩家所有归属俱乐部中，具有管理员权限的俱乐部 ID 列表，可供前端刷新或标记来判断房间管理权限
+     * </pre>
+     */
+    public java.util.List<java.lang.Long>
+        getLClubIdList() {
+      return lClubId_;
+    }
+    /**
+     * <code>repeated int64 lClubId = 4;</code>
+     *
+     * <pre>
+     *玩家所有归属俱乐部中，具有管理员权限的俱乐部 ID 列表，可供前端刷新或标记来判断房间管理权限
+     * </pre>
+     */
+    public int getLClubIdCount() {
+      return lClubId_.size();
+    }
+    /**
+     * <code>repeated int64 lClubId = 4;</code>
+     *
+     * <pre>
+     *玩家所有归属俱乐部中，具有管理员权限的俱乐部 ID 列表，可供前端刷新或标记来判断房间管理权限
+     * </pre>
+     */
+    public long getLClubId(int index) {
+      return lClubId_.get(index);
+    }
+
     private void initFields() {
       eErrCode_ = com.texaspoker.moment.TexasPokerCommon.ERROR_CODE_TYPE.ERROR_CODE_TYPE_SUCCESS;
       lGameRoomID_ = 0L;
       vClubBaseInfos_ = java.util.Collections.emptyList();
+      lClubId_ = java.util.Collections.emptyList();
     }
     private byte memoizedIsInitialized = -1;
     public final boolean isInitialized() {
@@ -56014,6 +56098,9 @@ public final class TexasPokerOFC {
       for (int i = 0; i < vClubBaseInfos_.size(); i++) {
         output.writeMessage(3, vClubBaseInfos_.get(i));
       }
+      for (int i = 0; i < lClubId_.size(); i++) {
+        output.writeInt64(4, lClubId_.get(i));
+      }
       getUnknownFields().writeTo(output);
     }
 
@@ -56034,6 +56121,15 @@ public final class TexasPokerOFC {
       for (int i = 0; i < vClubBaseInfos_.size(); i++) {
         size += com.google.protobuf.CodedOutputStream
           .computeMessageSize(3, vClubBaseInfos_.get(i));
+      }
+      {
+        int dataSize = 0;
+        for (int i = 0; i < lClubId_.size(); i++) {
+          dataSize += com.google.protobuf.CodedOutputStream
+            .computeInt64SizeNoTag(lClubId_.get(i));
+        }
+        size += dataSize;
+        size += 1 * getLClubIdList().size();
       }
       size += getUnknownFields().getSerializedSize();
       memoizedSerializedSize = size;
@@ -56163,6 +56259,8 @@ public final class TexasPokerOFC {
         } else {
           vClubBaseInfosBuilder_.clear();
         }
+        lClubId_ = java.util.Collections.emptyList();
+        bitField0_ = (bitField0_ & ~0x00000008);
         return this;
       }
 
@@ -56208,6 +56306,11 @@ public final class TexasPokerOFC {
         } else {
           result.vClubBaseInfos_ = vClubBaseInfosBuilder_.build();
         }
+        if (((bitField0_ & 0x00000008) == 0x00000008)) {
+          lClubId_ = java.util.Collections.unmodifiableList(lClubId_);
+          bitField0_ = (bitField0_ & ~0x00000008);
+        }
+        result.lClubId_ = lClubId_;
         result.bitField0_ = to_bitField0_;
         onBuilt();
         return result;
@@ -56255,6 +56358,16 @@ public final class TexasPokerOFC {
               vClubBaseInfosBuilder_.addAllMessages(other.vClubBaseInfos_);
             }
           }
+        }
+        if (!other.lClubId_.isEmpty()) {
+          if (lClubId_.isEmpty()) {
+            lClubId_ = other.lClubId_;
+            bitField0_ = (bitField0_ & ~0x00000008);
+          } else {
+            ensureLClubIdIsMutable();
+            lClubId_.addAll(other.lClubId_);
+          }
+          onChanged();
         }
         this.mergeUnknownFields(other.getUnknownFields());
         return this;
@@ -56686,6 +56799,100 @@ public final class TexasPokerOFC {
           vClubBaseInfos_ = null;
         }
         return vClubBaseInfosBuilder_;
+      }
+
+      private java.util.List<java.lang.Long> lClubId_ = java.util.Collections.emptyList();
+      private void ensureLClubIdIsMutable() {
+        if (!((bitField0_ & 0x00000008) == 0x00000008)) {
+          lClubId_ = new java.util.ArrayList<java.lang.Long>(lClubId_);
+          bitField0_ |= 0x00000008;
+         }
+      }
+      /**
+       * <code>repeated int64 lClubId = 4;</code>
+       *
+       * <pre>
+       *玩家所有归属俱乐部中，具有管理员权限的俱乐部 ID 列表，可供前端刷新或标记来判断房间管理权限
+       * </pre>
+       */
+      public java.util.List<java.lang.Long>
+          getLClubIdList() {
+        return java.util.Collections.unmodifiableList(lClubId_);
+      }
+      /**
+       * <code>repeated int64 lClubId = 4;</code>
+       *
+       * <pre>
+       *玩家所有归属俱乐部中，具有管理员权限的俱乐部 ID 列表，可供前端刷新或标记来判断房间管理权限
+       * </pre>
+       */
+      public int getLClubIdCount() {
+        return lClubId_.size();
+      }
+      /**
+       * <code>repeated int64 lClubId = 4;</code>
+       *
+       * <pre>
+       *玩家所有归属俱乐部中，具有管理员权限的俱乐部 ID 列表，可供前端刷新或标记来判断房间管理权限
+       * </pre>
+       */
+      public long getLClubId(int index) {
+        return lClubId_.get(index);
+      }
+      /**
+       * <code>repeated int64 lClubId = 4;</code>
+       *
+       * <pre>
+       *玩家所有归属俱乐部中，具有管理员权限的俱乐部 ID 列表，可供前端刷新或标记来判断房间管理权限
+       * </pre>
+       */
+      public Builder setLClubId(
+          int index, long value) {
+        ensureLClubIdIsMutable();
+        lClubId_.set(index, value);
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>repeated int64 lClubId = 4;</code>
+       *
+       * <pre>
+       *玩家所有归属俱乐部中，具有管理员权限的俱乐部 ID 列表，可供前端刷新或标记来判断房间管理权限
+       * </pre>
+       */
+      public Builder addLClubId(long value) {
+        ensureLClubIdIsMutable();
+        lClubId_.add(value);
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>repeated int64 lClubId = 4;</code>
+       *
+       * <pre>
+       *玩家所有归属俱乐部中，具有管理员权限的俱乐部 ID 列表，可供前端刷新或标记来判断房间管理权限
+       * </pre>
+       */
+      public Builder addAllLClubId(
+          java.lang.Iterable<? extends java.lang.Long> values) {
+        ensureLClubIdIsMutable();
+        com.google.protobuf.AbstractMessageLite.Builder.addAll(
+            values, lClubId_);
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>repeated int64 lClubId = 4;</code>
+       *
+       * <pre>
+       *玩家所有归属俱乐部中，具有管理员权限的俱乐部 ID 列表，可供前端刷新或标记来判断房间管理权限
+       * </pre>
+       */
+      public Builder clearLClubId() {
+        lClubId_ = java.util.Collections.emptyList();
+        bitField0_ = (bitField0_ & ~0x00000008);
+        onChanged();
+        return this;
       }
 
       // @@protoc_insertion_point(builder_scope:texaspoker.SCGetOfcGameRoomLeagueClubsRsp)
@@ -58226,40 +58433,40 @@ public final class TexasPokerOFC {
       "\n\010lActTime\030\006 \001(\003\022\022\n\niDelayLong\030\007 \001(\003\022\022\n\n" +
       "iDelayCost\030\010 \001(\005\022\030\n\020iDelaySingleTime\030\t \001" +
       "(\005\"@\n\033CSGetOfcGameRoomLeagueClubs\022\014\n\004uui" +
-      "d\030\001 \002(\003\022\023\n\013lGameRoomID\030\002 \002(\003\"\226\001\n\036SCGetOf" +
+      "d\030\001 \002(\003\022\023\n\013lGameRoomID\030\002 \002(\003\"\247\001\n\036SCGetOf" +
       "cGameRoomLeagueClubsRsp\022-\n\010eErrCode\030\001 \002(" +
       "\0162\033.texaspoker.ERROR_CODE_TYPE\022\023\n\013lGameR",
       "oomID\030\002 \001(\003\0220\n\016vClubBaseInfos\030\003 \003(\0132\030.te" +
-      "xaspoker.ClubBaseInfo\"8\n\023CSDismissAddonB" +
-      "uyin\022\014\n\004uuid\030\001 \002(\003\022\023\n\013lGameRoomId\030\002 \002(\003\"" +
-      "\\\n\026SCDismissAddonBuyinRsp\022-\n\010eErrCode\030\001 " +
-      "\002(\0162\033.texaspoker.ERROR_CODE_TYPE\022\023\n\013lGam" +
-      "eRoomId\030\002 \001(\003*\327\002\n\023OFC_ROOM_GAME_STATE\022!\n" +
-      "\035OFC_ROOM_GAME_STATE_GAME_WAIT\020\001\022\"\n\036OFC_" +
-      "ROOM_GAME_STATE_GAME_START\020\002\022!\n\035OFC_ROOM" +
-      "_GAME_STATE_ROUND_ONE\020\003\022!\n\035OFC_ROOM_GAME" +
-      "_STATE_ROUND_TWO\020\004\022#\n\037OFC_ROOM_GAME_STAT",
-      "E_ROUND_THREE\020\005\022\"\n\036OFC_ROOM_GAME_STATE_R" +
-      "OUND_FOUR\020\006\022\"\n\036OFC_ROOM_GAME_STATE_ROUND" +
-      "_FIVE\020\007\022#\n\037OFC_ROOM_GAME_STATE_GAME_RESU" +
-      "LT\020\010\022!\n\035OFC_ROOM_GAME_STATE_GAME_OVER\020\t*" +
-      "\262\002\n\014PATTERN_TYPE\022\032\n\026PATTERN_TYPE_HIGH_CA" +
-      "RD\020\001\022\031\n\025PATTERN_TYPE_ONE_PAIR\020\002\022\031\n\025PATTE" +
-      "RN_TYPE_TWO_PAIR\020\003\022 \n\034PATTERN_TYPE_THREE" +
-      "_OF_A_KIND\020\004\022\031\n\025PATTERN_TYPE_STRAIGHT\020\005\022" +
-      "\026\n\022PATTERN_TYPE_FLUSH\020\006\022\033\n\027PATTERN_TYPE_" +
-      "FULL_HOUSE\020\007\022\037\n\033PATTERN_TYPE_FOUR_OF_A_K",
-      "IND\020\010\022\037\n\033PATTERN_TYPE_STRAIGHT_FLUSH\020\t\022\034" +
-      "\n\030PATTERN_TYPE_ROYAL_FLUSH\020\n*r\n\014OFC_ROW_" +
-      "TYPE\022\024\n\020OFC_ROW_TYPE_TOP\020\001\022\027\n\023OFC_ROW_TY" +
-      "PE_MIDDLE\020\002\022\027\n\023OFC_ROW_TYPE_BOTTOM\020\003\022\032\n\026" +
-      "OFC_ROW_TYPE_DISCARDED\020\004*\272\001\n\023OFC_USER_GA" +
-      "ME_STATE\022\037\n\033OFC_USER_GAME_STATE_STANDBY\020" +
-      "\001\022\034\n\030OFC_USER_GAME_STATE_WAIT\020\002\022\037\n\033OFC_U" +
-      "SER_GAME_STATE_PLACING\020\003\022\036\n\032OFC_USER_GAM" +
-      "E_STATE_PLACED\020\004\022#\n\037OFC_USER_GAME_STATE_" +
-      "PRE_PLACING\020\005B&\n\025com.texaspoker.momentB\r",
-      "TexasPokerOFC"
+      "xaspoker.ClubBaseInfo\022\017\n\007lClubId\030\004 \003(\003\"8" +
+      "\n\023CSDismissAddonBuyin\022\014\n\004uuid\030\001 \002(\003\022\023\n\013l" +
+      "GameRoomId\030\002 \002(\003\"\\\n\026SCDismissAddonBuyinR" +
+      "sp\022-\n\010eErrCode\030\001 \002(\0162\033.texaspoker.ERROR_" +
+      "CODE_TYPE\022\023\n\013lGameRoomId\030\002 \001(\003*\327\002\n\023OFC_R" +
+      "OOM_GAME_STATE\022!\n\035OFC_ROOM_GAME_STATE_GA" +
+      "ME_WAIT\020\001\022\"\n\036OFC_ROOM_GAME_STATE_GAME_ST" +
+      "ART\020\002\022!\n\035OFC_ROOM_GAME_STATE_ROUND_ONE\020\003" +
+      "\022!\n\035OFC_ROOM_GAME_STATE_ROUND_TWO\020\004\022#\n\037O",
+      "FC_ROOM_GAME_STATE_ROUND_THREE\020\005\022\"\n\036OFC_" +
+      "ROOM_GAME_STATE_ROUND_FOUR\020\006\022\"\n\036OFC_ROOM" +
+      "_GAME_STATE_ROUND_FIVE\020\007\022#\n\037OFC_ROOM_GAM" +
+      "E_STATE_GAME_RESULT\020\010\022!\n\035OFC_ROOM_GAME_S" +
+      "TATE_GAME_OVER\020\t*\262\002\n\014PATTERN_TYPE\022\032\n\026PAT" +
+      "TERN_TYPE_HIGH_CARD\020\001\022\031\n\025PATTERN_TYPE_ON" +
+      "E_PAIR\020\002\022\031\n\025PATTERN_TYPE_TWO_PAIR\020\003\022 \n\034P" +
+      "ATTERN_TYPE_THREE_OF_A_KIND\020\004\022\031\n\025PATTERN" +
+      "_TYPE_STRAIGHT\020\005\022\026\n\022PATTERN_TYPE_FLUSH\020\006" +
+      "\022\033\n\027PATTERN_TYPE_FULL_HOUSE\020\007\022\037\n\033PATTERN",
+      "_TYPE_FOUR_OF_A_KIND\020\010\022\037\n\033PATTERN_TYPE_S" +
+      "TRAIGHT_FLUSH\020\t\022\034\n\030PATTERN_TYPE_ROYAL_FL" +
+      "USH\020\n*r\n\014OFC_ROW_TYPE\022\024\n\020OFC_ROW_TYPE_TO" +
+      "P\020\001\022\027\n\023OFC_ROW_TYPE_MIDDLE\020\002\022\027\n\023OFC_ROW_" +
+      "TYPE_BOTTOM\020\003\022\032\n\026OFC_ROW_TYPE_DISCARDED\020" +
+      "\004*\272\001\n\023OFC_USER_GAME_STATE\022\037\n\033OFC_USER_GA" +
+      "ME_STATE_STANDBY\020\001\022\034\n\030OFC_USER_GAME_STAT" +
+      "E_WAIT\020\002\022\037\n\033OFC_USER_GAME_STATE_PLACING\020" +
+      "\003\022\036\n\032OFC_USER_GAME_STATE_PLACED\020\004\022#\n\037OFC" +
+      "_USER_GAME_STATE_PRE_PLACING\020\005B&\n\025com.te",
+      "xaspoker.momentB\rTexasPokerOFC"
     };
     com.google.protobuf.Descriptors.FileDescriptor.InternalDescriptorAssigner assigner =
         new com.google.protobuf.Descriptors.FileDescriptor.    InternalDescriptorAssigner() {
@@ -58622,7 +58829,7 @@ public final class TexasPokerOFC {
     internal_static_texaspoker_SCGetOfcGameRoomLeagueClubsRsp_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_texaspoker_SCGetOfcGameRoomLeagueClubsRsp_descriptor,
-        new java.lang.String[] { "EErrCode", "LGameRoomID", "VClubBaseInfos", });
+        new java.lang.String[] { "EErrCode", "LGameRoomID", "VClubBaseInfos", "LClubId", });
     internal_static_texaspoker_CSDismissAddonBuyin_descriptor =
       getDescriptor().getMessageTypes().get(58);
     internal_static_texaspoker_CSDismissAddonBuyin_fieldAccessorTable = new

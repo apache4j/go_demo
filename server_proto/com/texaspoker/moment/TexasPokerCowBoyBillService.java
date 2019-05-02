@@ -18810,8 +18810,8 @@ public final class TexasPokerCowBoyBillService {
     // @@protoc_insertion_point(class_scope:texaspoker.DropBankPlayerResponse)
   }
 
-  public interface DispatchBankPyalyerRequestOrBuilder extends
-      // @@protoc_insertion_point(interface_extends:texaspoker.DispatchBankPyalyerRequest)
+  public interface DispatchBankPlayerRequestOrBuilder extends
+      // @@protoc_insertion_point(interface_extends:texaspoker.DispatchBankPlayerRequest)
       com.google.protobuf.MessageOrBuilder {
 
     /**
@@ -18824,25 +18824,25 @@ public final class TexasPokerCowBoyBillService {
     long getLBillID();
   }
   /**
-   * Protobuf type {@code texaspoker.DispatchBankPyalyerRequest}
+   * Protobuf type {@code texaspoker.DispatchBankPlayerRequest}
    */
-  public static final class DispatchBankPyalyerRequest extends
+  public static final class DispatchBankPlayerRequest extends
       com.google.protobuf.GeneratedMessage implements
-      // @@protoc_insertion_point(message_implements:texaspoker.DispatchBankPyalyerRequest)
-      DispatchBankPyalyerRequestOrBuilder {
-    // Use DispatchBankPyalyerRequest.newBuilder() to construct.
-    private DispatchBankPyalyerRequest(com.google.protobuf.GeneratedMessage.Builder<?> builder) {
+      // @@protoc_insertion_point(message_implements:texaspoker.DispatchBankPlayerRequest)
+      DispatchBankPlayerRequestOrBuilder {
+    // Use DispatchBankPlayerRequest.newBuilder() to construct.
+    private DispatchBankPlayerRequest(com.google.protobuf.GeneratedMessage.Builder<?> builder) {
       super(builder);
       this.unknownFields = builder.getUnknownFields();
     }
-    private DispatchBankPyalyerRequest(boolean noInit) { this.unknownFields = com.google.protobuf.UnknownFieldSet.getDefaultInstance(); }
+    private DispatchBankPlayerRequest(boolean noInit) { this.unknownFields = com.google.protobuf.UnknownFieldSet.getDefaultInstance(); }
 
-    private static final DispatchBankPyalyerRequest defaultInstance;
-    public static DispatchBankPyalyerRequest getDefaultInstance() {
+    private static final DispatchBankPlayerRequest defaultInstance;
+    public static DispatchBankPlayerRequest getDefaultInstance() {
       return defaultInstance;
     }
 
-    public DispatchBankPyalyerRequest getDefaultInstanceForType() {
+    public DispatchBankPlayerRequest getDefaultInstanceForType() {
       return defaultInstance;
     }
 
@@ -18852,7 +18852,7 @@ public final class TexasPokerCowBoyBillService {
         getUnknownFields() {
       return this.unknownFields;
     }
-    private DispatchBankPyalyerRequest(
+    private DispatchBankPlayerRequest(
         com.google.protobuf.CodedInputStream input,
         com.google.protobuf.ExtensionRegistryLite extensionRegistry)
         throws com.google.protobuf.InvalidProtocolBufferException {
@@ -18894,28 +18894,28 @@ public final class TexasPokerCowBoyBillService {
     }
     public static final com.google.protobuf.Descriptors.Descriptor
         getDescriptor() {
-      return com.texaspoker.moment.TexasPokerCowBoyBillService.internal_static_texaspoker_DispatchBankPyalyerRequest_descriptor;
+      return com.texaspoker.moment.TexasPokerCowBoyBillService.internal_static_texaspoker_DispatchBankPlayerRequest_descriptor;
     }
 
     protected com.google.protobuf.GeneratedMessage.FieldAccessorTable
         internalGetFieldAccessorTable() {
-      return com.texaspoker.moment.TexasPokerCowBoyBillService.internal_static_texaspoker_DispatchBankPyalyerRequest_fieldAccessorTable
+      return com.texaspoker.moment.TexasPokerCowBoyBillService.internal_static_texaspoker_DispatchBankPlayerRequest_fieldAccessorTable
           .ensureFieldAccessorsInitialized(
-              com.texaspoker.moment.TexasPokerCowBoyBillService.DispatchBankPyalyerRequest.class, com.texaspoker.moment.TexasPokerCowBoyBillService.DispatchBankPyalyerRequest.Builder.class);
+              com.texaspoker.moment.TexasPokerCowBoyBillService.DispatchBankPlayerRequest.class, com.texaspoker.moment.TexasPokerCowBoyBillService.DispatchBankPlayerRequest.Builder.class);
     }
 
-    public static com.google.protobuf.Parser<DispatchBankPyalyerRequest> PARSER =
-        new com.google.protobuf.AbstractParser<DispatchBankPyalyerRequest>() {
-      public DispatchBankPyalyerRequest parsePartialFrom(
+    public static com.google.protobuf.Parser<DispatchBankPlayerRequest> PARSER =
+        new com.google.protobuf.AbstractParser<DispatchBankPlayerRequest>() {
+      public DispatchBankPlayerRequest parsePartialFrom(
           com.google.protobuf.CodedInputStream input,
           com.google.protobuf.ExtensionRegistryLite extensionRegistry)
           throws com.google.protobuf.InvalidProtocolBufferException {
-        return new DispatchBankPyalyerRequest(input, extensionRegistry);
+        return new DispatchBankPlayerRequest(input, extensionRegistry);
       }
     };
 
     @java.lang.Override
-    public com.google.protobuf.Parser<DispatchBankPyalyerRequest> getParserForType() {
+    public com.google.protobuf.Parser<DispatchBankPlayerRequest> getParserForType() {
       return PARSER;
     }
 
@@ -18983,53 +18983,53 @@ public final class TexasPokerCowBoyBillService {
       return super.writeReplace();
     }
 
-    public static com.texaspoker.moment.TexasPokerCowBoyBillService.DispatchBankPyalyerRequest parseFrom(
+    public static com.texaspoker.moment.TexasPokerCowBoyBillService.DispatchBankPlayerRequest parseFrom(
         com.google.protobuf.ByteString data)
         throws com.google.protobuf.InvalidProtocolBufferException {
       return PARSER.parseFrom(data);
     }
-    public static com.texaspoker.moment.TexasPokerCowBoyBillService.DispatchBankPyalyerRequest parseFrom(
+    public static com.texaspoker.moment.TexasPokerCowBoyBillService.DispatchBankPlayerRequest parseFrom(
         com.google.protobuf.ByteString data,
         com.google.protobuf.ExtensionRegistryLite extensionRegistry)
         throws com.google.protobuf.InvalidProtocolBufferException {
       return PARSER.parseFrom(data, extensionRegistry);
     }
-    public static com.texaspoker.moment.TexasPokerCowBoyBillService.DispatchBankPyalyerRequest parseFrom(byte[] data)
+    public static com.texaspoker.moment.TexasPokerCowBoyBillService.DispatchBankPlayerRequest parseFrom(byte[] data)
         throws com.google.protobuf.InvalidProtocolBufferException {
       return PARSER.parseFrom(data);
     }
-    public static com.texaspoker.moment.TexasPokerCowBoyBillService.DispatchBankPyalyerRequest parseFrom(
+    public static com.texaspoker.moment.TexasPokerCowBoyBillService.DispatchBankPlayerRequest parseFrom(
         byte[] data,
         com.google.protobuf.ExtensionRegistryLite extensionRegistry)
         throws com.google.protobuf.InvalidProtocolBufferException {
       return PARSER.parseFrom(data, extensionRegistry);
     }
-    public static com.texaspoker.moment.TexasPokerCowBoyBillService.DispatchBankPyalyerRequest parseFrom(java.io.InputStream input)
+    public static com.texaspoker.moment.TexasPokerCowBoyBillService.DispatchBankPlayerRequest parseFrom(java.io.InputStream input)
         throws java.io.IOException {
       return PARSER.parseFrom(input);
     }
-    public static com.texaspoker.moment.TexasPokerCowBoyBillService.DispatchBankPyalyerRequest parseFrom(
+    public static com.texaspoker.moment.TexasPokerCowBoyBillService.DispatchBankPlayerRequest parseFrom(
         java.io.InputStream input,
         com.google.protobuf.ExtensionRegistryLite extensionRegistry)
         throws java.io.IOException {
       return PARSER.parseFrom(input, extensionRegistry);
     }
-    public static com.texaspoker.moment.TexasPokerCowBoyBillService.DispatchBankPyalyerRequest parseDelimitedFrom(java.io.InputStream input)
+    public static com.texaspoker.moment.TexasPokerCowBoyBillService.DispatchBankPlayerRequest parseDelimitedFrom(java.io.InputStream input)
         throws java.io.IOException {
       return PARSER.parseDelimitedFrom(input);
     }
-    public static com.texaspoker.moment.TexasPokerCowBoyBillService.DispatchBankPyalyerRequest parseDelimitedFrom(
+    public static com.texaspoker.moment.TexasPokerCowBoyBillService.DispatchBankPlayerRequest parseDelimitedFrom(
         java.io.InputStream input,
         com.google.protobuf.ExtensionRegistryLite extensionRegistry)
         throws java.io.IOException {
       return PARSER.parseDelimitedFrom(input, extensionRegistry);
     }
-    public static com.texaspoker.moment.TexasPokerCowBoyBillService.DispatchBankPyalyerRequest parseFrom(
+    public static com.texaspoker.moment.TexasPokerCowBoyBillService.DispatchBankPlayerRequest parseFrom(
         com.google.protobuf.CodedInputStream input)
         throws java.io.IOException {
       return PARSER.parseFrom(input);
     }
-    public static com.texaspoker.moment.TexasPokerCowBoyBillService.DispatchBankPyalyerRequest parseFrom(
+    public static com.texaspoker.moment.TexasPokerCowBoyBillService.DispatchBankPlayerRequest parseFrom(
         com.google.protobuf.CodedInputStream input,
         com.google.protobuf.ExtensionRegistryLite extensionRegistry)
         throws java.io.IOException {
@@ -19038,7 +19038,7 @@ public final class TexasPokerCowBoyBillService {
 
     public static Builder newBuilder() { return Builder.create(); }
     public Builder newBuilderForType() { return newBuilder(); }
-    public static Builder newBuilder(com.texaspoker.moment.TexasPokerCowBoyBillService.DispatchBankPyalyerRequest prototype) {
+    public static Builder newBuilder(com.texaspoker.moment.TexasPokerCowBoyBillService.DispatchBankPlayerRequest prototype) {
       return newBuilder().mergeFrom(prototype);
     }
     public Builder toBuilder() { return newBuilder(this); }
@@ -19050,25 +19050,25 @@ public final class TexasPokerCowBoyBillService {
       return builder;
     }
     /**
-     * Protobuf type {@code texaspoker.DispatchBankPyalyerRequest}
+     * Protobuf type {@code texaspoker.DispatchBankPlayerRequest}
      */
     public static final class Builder extends
         com.google.protobuf.GeneratedMessage.Builder<Builder> implements
-        // @@protoc_insertion_point(builder_implements:texaspoker.DispatchBankPyalyerRequest)
-        com.texaspoker.moment.TexasPokerCowBoyBillService.DispatchBankPyalyerRequestOrBuilder {
+        // @@protoc_insertion_point(builder_implements:texaspoker.DispatchBankPlayerRequest)
+        com.texaspoker.moment.TexasPokerCowBoyBillService.DispatchBankPlayerRequestOrBuilder {
       public static final com.google.protobuf.Descriptors.Descriptor
           getDescriptor() {
-        return com.texaspoker.moment.TexasPokerCowBoyBillService.internal_static_texaspoker_DispatchBankPyalyerRequest_descriptor;
+        return com.texaspoker.moment.TexasPokerCowBoyBillService.internal_static_texaspoker_DispatchBankPlayerRequest_descriptor;
       }
 
       protected com.google.protobuf.GeneratedMessage.FieldAccessorTable
           internalGetFieldAccessorTable() {
-        return com.texaspoker.moment.TexasPokerCowBoyBillService.internal_static_texaspoker_DispatchBankPyalyerRequest_fieldAccessorTable
+        return com.texaspoker.moment.TexasPokerCowBoyBillService.internal_static_texaspoker_DispatchBankPlayerRequest_fieldAccessorTable
             .ensureFieldAccessorsInitialized(
-                com.texaspoker.moment.TexasPokerCowBoyBillService.DispatchBankPyalyerRequest.class, com.texaspoker.moment.TexasPokerCowBoyBillService.DispatchBankPyalyerRequest.Builder.class);
+                com.texaspoker.moment.TexasPokerCowBoyBillService.DispatchBankPlayerRequest.class, com.texaspoker.moment.TexasPokerCowBoyBillService.DispatchBankPlayerRequest.Builder.class);
       }
 
-      // Construct using com.texaspoker.moment.TexasPokerCowBoyBillService.DispatchBankPyalyerRequest.newBuilder()
+      // Construct using com.texaspoker.moment.TexasPokerCowBoyBillService.DispatchBankPlayerRequest.newBuilder()
       private Builder() {
         maybeForceBuilderInitialization();
       }
@@ -19099,23 +19099,23 @@ public final class TexasPokerCowBoyBillService {
 
       public com.google.protobuf.Descriptors.Descriptor
           getDescriptorForType() {
-        return com.texaspoker.moment.TexasPokerCowBoyBillService.internal_static_texaspoker_DispatchBankPyalyerRequest_descriptor;
+        return com.texaspoker.moment.TexasPokerCowBoyBillService.internal_static_texaspoker_DispatchBankPlayerRequest_descriptor;
       }
 
-      public com.texaspoker.moment.TexasPokerCowBoyBillService.DispatchBankPyalyerRequest getDefaultInstanceForType() {
-        return com.texaspoker.moment.TexasPokerCowBoyBillService.DispatchBankPyalyerRequest.getDefaultInstance();
+      public com.texaspoker.moment.TexasPokerCowBoyBillService.DispatchBankPlayerRequest getDefaultInstanceForType() {
+        return com.texaspoker.moment.TexasPokerCowBoyBillService.DispatchBankPlayerRequest.getDefaultInstance();
       }
 
-      public com.texaspoker.moment.TexasPokerCowBoyBillService.DispatchBankPyalyerRequest build() {
-        com.texaspoker.moment.TexasPokerCowBoyBillService.DispatchBankPyalyerRequest result = buildPartial();
+      public com.texaspoker.moment.TexasPokerCowBoyBillService.DispatchBankPlayerRequest build() {
+        com.texaspoker.moment.TexasPokerCowBoyBillService.DispatchBankPlayerRequest result = buildPartial();
         if (!result.isInitialized()) {
           throw newUninitializedMessageException(result);
         }
         return result;
       }
 
-      public com.texaspoker.moment.TexasPokerCowBoyBillService.DispatchBankPyalyerRequest buildPartial() {
-        com.texaspoker.moment.TexasPokerCowBoyBillService.DispatchBankPyalyerRequest result = new com.texaspoker.moment.TexasPokerCowBoyBillService.DispatchBankPyalyerRequest(this);
+      public com.texaspoker.moment.TexasPokerCowBoyBillService.DispatchBankPlayerRequest buildPartial() {
+        com.texaspoker.moment.TexasPokerCowBoyBillService.DispatchBankPlayerRequest result = new com.texaspoker.moment.TexasPokerCowBoyBillService.DispatchBankPlayerRequest(this);
         int from_bitField0_ = bitField0_;
         int to_bitField0_ = 0;
         if (((from_bitField0_ & 0x00000001) == 0x00000001)) {
@@ -19128,16 +19128,16 @@ public final class TexasPokerCowBoyBillService {
       }
 
       public Builder mergeFrom(com.google.protobuf.Message other) {
-        if (other instanceof com.texaspoker.moment.TexasPokerCowBoyBillService.DispatchBankPyalyerRequest) {
-          return mergeFrom((com.texaspoker.moment.TexasPokerCowBoyBillService.DispatchBankPyalyerRequest)other);
+        if (other instanceof com.texaspoker.moment.TexasPokerCowBoyBillService.DispatchBankPlayerRequest) {
+          return mergeFrom((com.texaspoker.moment.TexasPokerCowBoyBillService.DispatchBankPlayerRequest)other);
         } else {
           super.mergeFrom(other);
           return this;
         }
       }
 
-      public Builder mergeFrom(com.texaspoker.moment.TexasPokerCowBoyBillService.DispatchBankPyalyerRequest other) {
-        if (other == com.texaspoker.moment.TexasPokerCowBoyBillService.DispatchBankPyalyerRequest.getDefaultInstance()) return this;
+      public Builder mergeFrom(com.texaspoker.moment.TexasPokerCowBoyBillService.DispatchBankPlayerRequest other) {
+        if (other == com.texaspoker.moment.TexasPokerCowBoyBillService.DispatchBankPlayerRequest.getDefaultInstance()) return this;
         if (other.hasLBillID()) {
           setLBillID(other.getLBillID());
         }
@@ -19157,11 +19157,11 @@ public final class TexasPokerCowBoyBillService {
           com.google.protobuf.CodedInputStream input,
           com.google.protobuf.ExtensionRegistryLite extensionRegistry)
           throws java.io.IOException {
-        com.texaspoker.moment.TexasPokerCowBoyBillService.DispatchBankPyalyerRequest parsedMessage = null;
+        com.texaspoker.moment.TexasPokerCowBoyBillService.DispatchBankPlayerRequest parsedMessage = null;
         try {
           parsedMessage = PARSER.parsePartialFrom(input, extensionRegistry);
         } catch (com.google.protobuf.InvalidProtocolBufferException e) {
-          parsedMessage = (com.texaspoker.moment.TexasPokerCowBoyBillService.DispatchBankPyalyerRequest) e.getUnfinishedMessage();
+          parsedMessage = (com.texaspoker.moment.TexasPokerCowBoyBillService.DispatchBankPlayerRequest) e.getUnfinishedMessage();
           throw e;
         } finally {
           if (parsedMessage != null) {
@@ -19204,19 +19204,19 @@ public final class TexasPokerCowBoyBillService {
         return this;
       }
 
-      // @@protoc_insertion_point(builder_scope:texaspoker.DispatchBankPyalyerRequest)
+      // @@protoc_insertion_point(builder_scope:texaspoker.DispatchBankPlayerRequest)
     }
 
     static {
-      defaultInstance = new DispatchBankPyalyerRequest(true);
+      defaultInstance = new DispatchBankPlayerRequest(true);
       defaultInstance.initFields();
     }
 
-    // @@protoc_insertion_point(class_scope:texaspoker.DispatchBankPyalyerRequest)
+    // @@protoc_insertion_point(class_scope:texaspoker.DispatchBankPlayerRequest)
   }
 
-  public interface DispatchBankPyalyerResponseOrBuilder extends
-      // @@protoc_insertion_point(interface_extends:texaspoker.DispatchBankPyalyerResponse)
+  public interface DispatchBankPlayerResponseOrBuilder extends
+      // @@protoc_insertion_point(interface_extends:texaspoker.DispatchBankPlayerResponse)
       com.google.protobuf.MessageOrBuilder {
 
     /**
@@ -19254,25 +19254,25 @@ public final class TexasPokerCowBoyBillService {
     long getBankCurrentChips();
   }
   /**
-   * Protobuf type {@code texaspoker.DispatchBankPyalyerResponse}
+   * Protobuf type {@code texaspoker.DispatchBankPlayerResponse}
    */
-  public static final class DispatchBankPyalyerResponse extends
+  public static final class DispatchBankPlayerResponse extends
       com.google.protobuf.GeneratedMessage implements
-      // @@protoc_insertion_point(message_implements:texaspoker.DispatchBankPyalyerResponse)
-      DispatchBankPyalyerResponseOrBuilder {
-    // Use DispatchBankPyalyerResponse.newBuilder() to construct.
-    private DispatchBankPyalyerResponse(com.google.protobuf.GeneratedMessage.Builder<?> builder) {
+      // @@protoc_insertion_point(message_implements:texaspoker.DispatchBankPlayerResponse)
+      DispatchBankPlayerResponseOrBuilder {
+    // Use DispatchBankPlayerResponse.newBuilder() to construct.
+    private DispatchBankPlayerResponse(com.google.protobuf.GeneratedMessage.Builder<?> builder) {
       super(builder);
       this.unknownFields = builder.getUnknownFields();
     }
-    private DispatchBankPyalyerResponse(boolean noInit) { this.unknownFields = com.google.protobuf.UnknownFieldSet.getDefaultInstance(); }
+    private DispatchBankPlayerResponse(boolean noInit) { this.unknownFields = com.google.protobuf.UnknownFieldSet.getDefaultInstance(); }
 
-    private static final DispatchBankPyalyerResponse defaultInstance;
-    public static DispatchBankPyalyerResponse getDefaultInstance() {
+    private static final DispatchBankPlayerResponse defaultInstance;
+    public static DispatchBankPlayerResponse getDefaultInstance() {
       return defaultInstance;
     }
 
-    public DispatchBankPyalyerResponse getDefaultInstanceForType() {
+    public DispatchBankPlayerResponse getDefaultInstanceForType() {
       return defaultInstance;
     }
 
@@ -19282,7 +19282,7 @@ public final class TexasPokerCowBoyBillService {
         getUnknownFields() {
       return this.unknownFields;
     }
-    private DispatchBankPyalyerResponse(
+    private DispatchBankPlayerResponse(
         com.google.protobuf.CodedInputStream input,
         com.google.protobuf.ExtensionRegistryLite extensionRegistry)
         throws com.google.protobuf.InvalidProtocolBufferException {
@@ -19329,28 +19329,28 @@ public final class TexasPokerCowBoyBillService {
     }
     public static final com.google.protobuf.Descriptors.Descriptor
         getDescriptor() {
-      return com.texaspoker.moment.TexasPokerCowBoyBillService.internal_static_texaspoker_DispatchBankPyalyerResponse_descriptor;
+      return com.texaspoker.moment.TexasPokerCowBoyBillService.internal_static_texaspoker_DispatchBankPlayerResponse_descriptor;
     }
 
     protected com.google.protobuf.GeneratedMessage.FieldAccessorTable
         internalGetFieldAccessorTable() {
-      return com.texaspoker.moment.TexasPokerCowBoyBillService.internal_static_texaspoker_DispatchBankPyalyerResponse_fieldAccessorTable
+      return com.texaspoker.moment.TexasPokerCowBoyBillService.internal_static_texaspoker_DispatchBankPlayerResponse_fieldAccessorTable
           .ensureFieldAccessorsInitialized(
-              com.texaspoker.moment.TexasPokerCowBoyBillService.DispatchBankPyalyerResponse.class, com.texaspoker.moment.TexasPokerCowBoyBillService.DispatchBankPyalyerResponse.Builder.class);
+              com.texaspoker.moment.TexasPokerCowBoyBillService.DispatchBankPlayerResponse.class, com.texaspoker.moment.TexasPokerCowBoyBillService.DispatchBankPlayerResponse.Builder.class);
     }
 
-    public static com.google.protobuf.Parser<DispatchBankPyalyerResponse> PARSER =
-        new com.google.protobuf.AbstractParser<DispatchBankPyalyerResponse>() {
-      public DispatchBankPyalyerResponse parsePartialFrom(
+    public static com.google.protobuf.Parser<DispatchBankPlayerResponse> PARSER =
+        new com.google.protobuf.AbstractParser<DispatchBankPlayerResponse>() {
+      public DispatchBankPlayerResponse parsePartialFrom(
           com.google.protobuf.CodedInputStream input,
           com.google.protobuf.ExtensionRegistryLite extensionRegistry)
           throws com.google.protobuf.InvalidProtocolBufferException {
-        return new DispatchBankPyalyerResponse(input, extensionRegistry);
+        return new DispatchBankPlayerResponse(input, extensionRegistry);
       }
     };
 
     @java.lang.Override
-    public com.google.protobuf.Parser<DispatchBankPyalyerResponse> getParserForType() {
+    public com.google.protobuf.Parser<DispatchBankPlayerResponse> getParserForType() {
       return PARSER;
     }
 
@@ -19457,53 +19457,53 @@ public final class TexasPokerCowBoyBillService {
       return super.writeReplace();
     }
 
-    public static com.texaspoker.moment.TexasPokerCowBoyBillService.DispatchBankPyalyerResponse parseFrom(
+    public static com.texaspoker.moment.TexasPokerCowBoyBillService.DispatchBankPlayerResponse parseFrom(
         com.google.protobuf.ByteString data)
         throws com.google.protobuf.InvalidProtocolBufferException {
       return PARSER.parseFrom(data);
     }
-    public static com.texaspoker.moment.TexasPokerCowBoyBillService.DispatchBankPyalyerResponse parseFrom(
+    public static com.texaspoker.moment.TexasPokerCowBoyBillService.DispatchBankPlayerResponse parseFrom(
         com.google.protobuf.ByteString data,
         com.google.protobuf.ExtensionRegistryLite extensionRegistry)
         throws com.google.protobuf.InvalidProtocolBufferException {
       return PARSER.parseFrom(data, extensionRegistry);
     }
-    public static com.texaspoker.moment.TexasPokerCowBoyBillService.DispatchBankPyalyerResponse parseFrom(byte[] data)
+    public static com.texaspoker.moment.TexasPokerCowBoyBillService.DispatchBankPlayerResponse parseFrom(byte[] data)
         throws com.google.protobuf.InvalidProtocolBufferException {
       return PARSER.parseFrom(data);
     }
-    public static com.texaspoker.moment.TexasPokerCowBoyBillService.DispatchBankPyalyerResponse parseFrom(
+    public static com.texaspoker.moment.TexasPokerCowBoyBillService.DispatchBankPlayerResponse parseFrom(
         byte[] data,
         com.google.protobuf.ExtensionRegistryLite extensionRegistry)
         throws com.google.protobuf.InvalidProtocolBufferException {
       return PARSER.parseFrom(data, extensionRegistry);
     }
-    public static com.texaspoker.moment.TexasPokerCowBoyBillService.DispatchBankPyalyerResponse parseFrom(java.io.InputStream input)
+    public static com.texaspoker.moment.TexasPokerCowBoyBillService.DispatchBankPlayerResponse parseFrom(java.io.InputStream input)
         throws java.io.IOException {
       return PARSER.parseFrom(input);
     }
-    public static com.texaspoker.moment.TexasPokerCowBoyBillService.DispatchBankPyalyerResponse parseFrom(
+    public static com.texaspoker.moment.TexasPokerCowBoyBillService.DispatchBankPlayerResponse parseFrom(
         java.io.InputStream input,
         com.google.protobuf.ExtensionRegistryLite extensionRegistry)
         throws java.io.IOException {
       return PARSER.parseFrom(input, extensionRegistry);
     }
-    public static com.texaspoker.moment.TexasPokerCowBoyBillService.DispatchBankPyalyerResponse parseDelimitedFrom(java.io.InputStream input)
+    public static com.texaspoker.moment.TexasPokerCowBoyBillService.DispatchBankPlayerResponse parseDelimitedFrom(java.io.InputStream input)
         throws java.io.IOException {
       return PARSER.parseDelimitedFrom(input);
     }
-    public static com.texaspoker.moment.TexasPokerCowBoyBillService.DispatchBankPyalyerResponse parseDelimitedFrom(
+    public static com.texaspoker.moment.TexasPokerCowBoyBillService.DispatchBankPlayerResponse parseDelimitedFrom(
         java.io.InputStream input,
         com.google.protobuf.ExtensionRegistryLite extensionRegistry)
         throws java.io.IOException {
       return PARSER.parseDelimitedFrom(input, extensionRegistry);
     }
-    public static com.texaspoker.moment.TexasPokerCowBoyBillService.DispatchBankPyalyerResponse parseFrom(
+    public static com.texaspoker.moment.TexasPokerCowBoyBillService.DispatchBankPlayerResponse parseFrom(
         com.google.protobuf.CodedInputStream input)
         throws java.io.IOException {
       return PARSER.parseFrom(input);
     }
-    public static com.texaspoker.moment.TexasPokerCowBoyBillService.DispatchBankPyalyerResponse parseFrom(
+    public static com.texaspoker.moment.TexasPokerCowBoyBillService.DispatchBankPlayerResponse parseFrom(
         com.google.protobuf.CodedInputStream input,
         com.google.protobuf.ExtensionRegistryLite extensionRegistry)
         throws java.io.IOException {
@@ -19512,7 +19512,7 @@ public final class TexasPokerCowBoyBillService {
 
     public static Builder newBuilder() { return Builder.create(); }
     public Builder newBuilderForType() { return newBuilder(); }
-    public static Builder newBuilder(com.texaspoker.moment.TexasPokerCowBoyBillService.DispatchBankPyalyerResponse prototype) {
+    public static Builder newBuilder(com.texaspoker.moment.TexasPokerCowBoyBillService.DispatchBankPlayerResponse prototype) {
       return newBuilder().mergeFrom(prototype);
     }
     public Builder toBuilder() { return newBuilder(this); }
@@ -19524,25 +19524,25 @@ public final class TexasPokerCowBoyBillService {
       return builder;
     }
     /**
-     * Protobuf type {@code texaspoker.DispatchBankPyalyerResponse}
+     * Protobuf type {@code texaspoker.DispatchBankPlayerResponse}
      */
     public static final class Builder extends
         com.google.protobuf.GeneratedMessage.Builder<Builder> implements
-        // @@protoc_insertion_point(builder_implements:texaspoker.DispatchBankPyalyerResponse)
-        com.texaspoker.moment.TexasPokerCowBoyBillService.DispatchBankPyalyerResponseOrBuilder {
+        // @@protoc_insertion_point(builder_implements:texaspoker.DispatchBankPlayerResponse)
+        com.texaspoker.moment.TexasPokerCowBoyBillService.DispatchBankPlayerResponseOrBuilder {
       public static final com.google.protobuf.Descriptors.Descriptor
           getDescriptor() {
-        return com.texaspoker.moment.TexasPokerCowBoyBillService.internal_static_texaspoker_DispatchBankPyalyerResponse_descriptor;
+        return com.texaspoker.moment.TexasPokerCowBoyBillService.internal_static_texaspoker_DispatchBankPlayerResponse_descriptor;
       }
 
       protected com.google.protobuf.GeneratedMessage.FieldAccessorTable
           internalGetFieldAccessorTable() {
-        return com.texaspoker.moment.TexasPokerCowBoyBillService.internal_static_texaspoker_DispatchBankPyalyerResponse_fieldAccessorTable
+        return com.texaspoker.moment.TexasPokerCowBoyBillService.internal_static_texaspoker_DispatchBankPlayerResponse_fieldAccessorTable
             .ensureFieldAccessorsInitialized(
-                com.texaspoker.moment.TexasPokerCowBoyBillService.DispatchBankPyalyerResponse.class, com.texaspoker.moment.TexasPokerCowBoyBillService.DispatchBankPyalyerResponse.Builder.class);
+                com.texaspoker.moment.TexasPokerCowBoyBillService.DispatchBankPlayerResponse.class, com.texaspoker.moment.TexasPokerCowBoyBillService.DispatchBankPlayerResponse.Builder.class);
       }
 
-      // Construct using com.texaspoker.moment.TexasPokerCowBoyBillService.DispatchBankPyalyerResponse.newBuilder()
+      // Construct using com.texaspoker.moment.TexasPokerCowBoyBillService.DispatchBankPlayerResponse.newBuilder()
       private Builder() {
         maybeForceBuilderInitialization();
       }
@@ -19575,23 +19575,23 @@ public final class TexasPokerCowBoyBillService {
 
       public com.google.protobuf.Descriptors.Descriptor
           getDescriptorForType() {
-        return com.texaspoker.moment.TexasPokerCowBoyBillService.internal_static_texaspoker_DispatchBankPyalyerResponse_descriptor;
+        return com.texaspoker.moment.TexasPokerCowBoyBillService.internal_static_texaspoker_DispatchBankPlayerResponse_descriptor;
       }
 
-      public com.texaspoker.moment.TexasPokerCowBoyBillService.DispatchBankPyalyerResponse getDefaultInstanceForType() {
-        return com.texaspoker.moment.TexasPokerCowBoyBillService.DispatchBankPyalyerResponse.getDefaultInstance();
+      public com.texaspoker.moment.TexasPokerCowBoyBillService.DispatchBankPlayerResponse getDefaultInstanceForType() {
+        return com.texaspoker.moment.TexasPokerCowBoyBillService.DispatchBankPlayerResponse.getDefaultInstance();
       }
 
-      public com.texaspoker.moment.TexasPokerCowBoyBillService.DispatchBankPyalyerResponse build() {
-        com.texaspoker.moment.TexasPokerCowBoyBillService.DispatchBankPyalyerResponse result = buildPartial();
+      public com.texaspoker.moment.TexasPokerCowBoyBillService.DispatchBankPlayerResponse build() {
+        com.texaspoker.moment.TexasPokerCowBoyBillService.DispatchBankPlayerResponse result = buildPartial();
         if (!result.isInitialized()) {
           throw newUninitializedMessageException(result);
         }
         return result;
       }
 
-      public com.texaspoker.moment.TexasPokerCowBoyBillService.DispatchBankPyalyerResponse buildPartial() {
-        com.texaspoker.moment.TexasPokerCowBoyBillService.DispatchBankPyalyerResponse result = new com.texaspoker.moment.TexasPokerCowBoyBillService.DispatchBankPyalyerResponse(this);
+      public com.texaspoker.moment.TexasPokerCowBoyBillService.DispatchBankPlayerResponse buildPartial() {
+        com.texaspoker.moment.TexasPokerCowBoyBillService.DispatchBankPlayerResponse result = new com.texaspoker.moment.TexasPokerCowBoyBillService.DispatchBankPlayerResponse(this);
         int from_bitField0_ = bitField0_;
         int to_bitField0_ = 0;
         if (((from_bitField0_ & 0x00000001) == 0x00000001)) {
@@ -19608,16 +19608,16 @@ public final class TexasPokerCowBoyBillService {
       }
 
       public Builder mergeFrom(com.google.protobuf.Message other) {
-        if (other instanceof com.texaspoker.moment.TexasPokerCowBoyBillService.DispatchBankPyalyerResponse) {
-          return mergeFrom((com.texaspoker.moment.TexasPokerCowBoyBillService.DispatchBankPyalyerResponse)other);
+        if (other instanceof com.texaspoker.moment.TexasPokerCowBoyBillService.DispatchBankPlayerResponse) {
+          return mergeFrom((com.texaspoker.moment.TexasPokerCowBoyBillService.DispatchBankPlayerResponse)other);
         } else {
           super.mergeFrom(other);
           return this;
         }
       }
 
-      public Builder mergeFrom(com.texaspoker.moment.TexasPokerCowBoyBillService.DispatchBankPyalyerResponse other) {
-        if (other == com.texaspoker.moment.TexasPokerCowBoyBillService.DispatchBankPyalyerResponse.getDefaultInstance()) return this;
+      public Builder mergeFrom(com.texaspoker.moment.TexasPokerCowBoyBillService.DispatchBankPlayerResponse other) {
+        if (other == com.texaspoker.moment.TexasPokerCowBoyBillService.DispatchBankPlayerResponse.getDefaultInstance()) return this;
         if (other.hasIErrorCode()) {
           setIErrorCode(other.getIErrorCode());
         }
@@ -19640,11 +19640,11 @@ public final class TexasPokerCowBoyBillService {
           com.google.protobuf.CodedInputStream input,
           com.google.protobuf.ExtensionRegistryLite extensionRegistry)
           throws java.io.IOException {
-        com.texaspoker.moment.TexasPokerCowBoyBillService.DispatchBankPyalyerResponse parsedMessage = null;
+        com.texaspoker.moment.TexasPokerCowBoyBillService.DispatchBankPlayerResponse parsedMessage = null;
         try {
           parsedMessage = PARSER.parsePartialFrom(input, extensionRegistry);
         } catch (com.google.protobuf.InvalidProtocolBufferException e) {
-          parsedMessage = (com.texaspoker.moment.TexasPokerCowBoyBillService.DispatchBankPyalyerResponse) e.getUnfinishedMessage();
+          parsedMessage = (com.texaspoker.moment.TexasPokerCowBoyBillService.DispatchBankPlayerResponse) e.getUnfinishedMessage();
           throw e;
         } finally {
           if (parsedMessage != null) {
@@ -19751,15 +19751,15 @@ public final class TexasPokerCowBoyBillService {
         return this;
       }
 
-      // @@protoc_insertion_point(builder_scope:texaspoker.DispatchBankPyalyerResponse)
+      // @@protoc_insertion_point(builder_scope:texaspoker.DispatchBankPlayerResponse)
     }
 
     static {
-      defaultInstance = new DispatchBankPyalyerResponse(true);
+      defaultInstance = new DispatchBankPlayerResponse(true);
       defaultInstance.initFields();
     }
 
-    // @@protoc_insertion_point(class_scope:texaspoker.DispatchBankPyalyerResponse)
+    // @@protoc_insertion_point(class_scope:texaspoker.DispatchBankPlayerResponse)
   }
 
   /**
@@ -19935,16 +19935,16 @@ public final class TexasPokerCowBoyBillService {
           com.google.protobuf.RpcCallback<com.texaspoker.moment.TexasPokerCowBoyBillService.DropBankPlayerResponse> done);
 
       /**
-       * <code>rpc dispatchBankPyalyer(.texaspoker.DispatchBankPyalyerRequest) returns (.texaspoker.DispatchBankPyalyerResponse);</code>
+       * <code>rpc dispatchBankPlayer(.texaspoker.DispatchBankPlayerRequest) returns (.texaspoker.DispatchBankPlayerResponse);</code>
        *
        * <pre>
        *庄家再分配，12小时自动
        * </pre>
        */
-      public abstract void dispatchBankPyalyer(
+      public abstract void dispatchBankPlayer(
           com.google.protobuf.RpcController controller,
-          com.texaspoker.moment.TexasPokerCowBoyBillService.DispatchBankPyalyerRequest request,
-          com.google.protobuf.RpcCallback<com.texaspoker.moment.TexasPokerCowBoyBillService.DispatchBankPyalyerResponse> done);
+          com.texaspoker.moment.TexasPokerCowBoyBillService.DispatchBankPlayerRequest request,
+          com.google.protobuf.RpcCallback<com.texaspoker.moment.TexasPokerCowBoyBillService.DispatchBankPlayerResponse> done);
 
     }
 
@@ -20080,11 +20080,11 @@ public final class TexasPokerCowBoyBillService {
         }
 
         @java.lang.Override
-        public  void dispatchBankPyalyer(
+        public  void dispatchBankPlayer(
             com.google.protobuf.RpcController controller,
-            com.texaspoker.moment.TexasPokerCowBoyBillService.DispatchBankPyalyerRequest request,
-            com.google.protobuf.RpcCallback<com.texaspoker.moment.TexasPokerCowBoyBillService.DispatchBankPyalyerResponse> done) {
-          impl.dispatchBankPyalyer(controller, request, done);
+            com.texaspoker.moment.TexasPokerCowBoyBillService.DispatchBankPlayerRequest request,
+            com.google.protobuf.RpcCallback<com.texaspoker.moment.TexasPokerCowBoyBillService.DispatchBankPlayerResponse> done) {
+          impl.dispatchBankPlayer(controller, request, done);
         }
 
       };
@@ -20142,7 +20142,7 @@ public final class TexasPokerCowBoyBillService {
             case 15:
               return impl.dropBankPlayer(controller, (com.texaspoker.moment.TexasPokerCowBoyBillService.DropBankPlayerRequest)request);
             case 16:
-              return impl.dispatchBankPyalyer(controller, (com.texaspoker.moment.TexasPokerCowBoyBillService.DispatchBankPyalyerRequest)request);
+              return impl.dispatchBankPlayer(controller, (com.texaspoker.moment.TexasPokerCowBoyBillService.DispatchBankPlayerRequest)request);
             default:
               throw new java.lang.AssertionError("Can't get here.");
           }
@@ -20190,7 +20190,7 @@ public final class TexasPokerCowBoyBillService {
             case 15:
               return com.texaspoker.moment.TexasPokerCowBoyBillService.DropBankPlayerRequest.getDefaultInstance();
             case 16:
-              return com.texaspoker.moment.TexasPokerCowBoyBillService.DispatchBankPyalyerRequest.getDefaultInstance();
+              return com.texaspoker.moment.TexasPokerCowBoyBillService.DispatchBankPlayerRequest.getDefaultInstance();
             default:
               throw new java.lang.AssertionError("Can't get here.");
           }
@@ -20238,7 +20238,7 @@ public final class TexasPokerCowBoyBillService {
             case 15:
               return com.texaspoker.moment.TexasPokerCowBoyBillService.DropBankPlayerResponse.getDefaultInstance();
             case 16:
-              return com.texaspoker.moment.TexasPokerCowBoyBillService.DispatchBankPyalyerResponse.getDefaultInstance();
+              return com.texaspoker.moment.TexasPokerCowBoyBillService.DispatchBankPlayerResponse.getDefaultInstance();
             default:
               throw new java.lang.AssertionError("Can't get here.");
           }
@@ -20412,16 +20412,16 @@ public final class TexasPokerCowBoyBillService {
         com.google.protobuf.RpcCallback<com.texaspoker.moment.TexasPokerCowBoyBillService.DropBankPlayerResponse> done);
 
     /**
-     * <code>rpc dispatchBankPyalyer(.texaspoker.DispatchBankPyalyerRequest) returns (.texaspoker.DispatchBankPyalyerResponse);</code>
+     * <code>rpc dispatchBankPlayer(.texaspoker.DispatchBankPlayerRequest) returns (.texaspoker.DispatchBankPlayerResponse);</code>
      *
      * <pre>
      *庄家再分配，12小时自动
      * </pre>
      */
-    public abstract void dispatchBankPyalyer(
+    public abstract void dispatchBankPlayer(
         com.google.protobuf.RpcController controller,
-        com.texaspoker.moment.TexasPokerCowBoyBillService.DispatchBankPyalyerRequest request,
-        com.google.protobuf.RpcCallback<com.texaspoker.moment.TexasPokerCowBoyBillService.DispatchBankPyalyerResponse> done);
+        com.texaspoker.moment.TexasPokerCowBoyBillService.DispatchBankPlayerRequest request,
+        com.google.protobuf.RpcCallback<com.texaspoker.moment.TexasPokerCowBoyBillService.DispatchBankPlayerResponse> done);
 
     public static final
         com.google.protobuf.Descriptors.ServiceDescriptor
@@ -20526,8 +20526,8 @@ public final class TexasPokerCowBoyBillService {
               done));
           return;
         case 16:
-          this.dispatchBankPyalyer(controller, (com.texaspoker.moment.TexasPokerCowBoyBillService.DispatchBankPyalyerRequest)request,
-            com.google.protobuf.RpcUtil.<com.texaspoker.moment.TexasPokerCowBoyBillService.DispatchBankPyalyerResponse>specializeCallback(
+          this.dispatchBankPlayer(controller, (com.texaspoker.moment.TexasPokerCowBoyBillService.DispatchBankPlayerRequest)request,
+            com.google.protobuf.RpcUtil.<com.texaspoker.moment.TexasPokerCowBoyBillService.DispatchBankPlayerResponse>specializeCallback(
               done));
           return;
         default:
@@ -20577,7 +20577,7 @@ public final class TexasPokerCowBoyBillService {
         case 15:
           return com.texaspoker.moment.TexasPokerCowBoyBillService.DropBankPlayerRequest.getDefaultInstance();
         case 16:
-          return com.texaspoker.moment.TexasPokerCowBoyBillService.DispatchBankPyalyerRequest.getDefaultInstance();
+          return com.texaspoker.moment.TexasPokerCowBoyBillService.DispatchBankPlayerRequest.getDefaultInstance();
         default:
           throw new java.lang.AssertionError("Can't get here.");
       }
@@ -20625,7 +20625,7 @@ public final class TexasPokerCowBoyBillService {
         case 15:
           return com.texaspoker.moment.TexasPokerCowBoyBillService.DropBankPlayerResponse.getDefaultInstance();
         case 16:
-          return com.texaspoker.moment.TexasPokerCowBoyBillService.DispatchBankPyalyerResponse.getDefaultInstance();
+          return com.texaspoker.moment.TexasPokerCowBoyBillService.DispatchBankPlayerResponse.getDefaultInstance();
         default:
           throw new java.lang.AssertionError("Can't get here.");
       }
@@ -20887,19 +20887,19 @@ public final class TexasPokerCowBoyBillService {
             com.texaspoker.moment.TexasPokerCowBoyBillService.DropBankPlayerResponse.getDefaultInstance()));
       }
 
-      public  void dispatchBankPyalyer(
+      public  void dispatchBankPlayer(
           com.google.protobuf.RpcController controller,
-          com.texaspoker.moment.TexasPokerCowBoyBillService.DispatchBankPyalyerRequest request,
-          com.google.protobuf.RpcCallback<com.texaspoker.moment.TexasPokerCowBoyBillService.DispatchBankPyalyerResponse> done) {
+          com.texaspoker.moment.TexasPokerCowBoyBillService.DispatchBankPlayerRequest request,
+          com.google.protobuf.RpcCallback<com.texaspoker.moment.TexasPokerCowBoyBillService.DispatchBankPlayerResponse> done) {
         channel.callMethod(
           getDescriptor().getMethods().get(16),
           controller,
           request,
-          com.texaspoker.moment.TexasPokerCowBoyBillService.DispatchBankPyalyerResponse.getDefaultInstance(),
+          com.texaspoker.moment.TexasPokerCowBoyBillService.DispatchBankPlayerResponse.getDefaultInstance(),
           com.google.protobuf.RpcUtil.generalizeCallback(
             done,
-            com.texaspoker.moment.TexasPokerCowBoyBillService.DispatchBankPyalyerResponse.class,
-            com.texaspoker.moment.TexasPokerCowBoyBillService.DispatchBankPyalyerResponse.getDefaultInstance()));
+            com.texaspoker.moment.TexasPokerCowBoyBillService.DispatchBankPlayerResponse.class,
+            com.texaspoker.moment.TexasPokerCowBoyBillService.DispatchBankPlayerResponse.getDefaultInstance()));
       }
     }
 
@@ -20989,9 +20989,9 @@ public final class TexasPokerCowBoyBillService {
           com.texaspoker.moment.TexasPokerCowBoyBillService.DropBankPlayerRequest request)
           throws com.google.protobuf.ServiceException;
 
-      public com.texaspoker.moment.TexasPokerCowBoyBillService.DispatchBankPyalyerResponse dispatchBankPyalyer(
+      public com.texaspoker.moment.TexasPokerCowBoyBillService.DispatchBankPlayerResponse dispatchBankPlayer(
           com.google.protobuf.RpcController controller,
-          com.texaspoker.moment.TexasPokerCowBoyBillService.DispatchBankPyalyerRequest request)
+          com.texaspoker.moment.TexasPokerCowBoyBillService.DispatchBankPlayerRequest request)
           throws com.google.protobuf.ServiceException;
     }
 
@@ -21194,15 +21194,15 @@ public final class TexasPokerCowBoyBillService {
       }
 
 
-      public com.texaspoker.moment.TexasPokerCowBoyBillService.DispatchBankPyalyerResponse dispatchBankPyalyer(
+      public com.texaspoker.moment.TexasPokerCowBoyBillService.DispatchBankPlayerResponse dispatchBankPlayer(
           com.google.protobuf.RpcController controller,
-          com.texaspoker.moment.TexasPokerCowBoyBillService.DispatchBankPyalyerRequest request)
+          com.texaspoker.moment.TexasPokerCowBoyBillService.DispatchBankPlayerRequest request)
           throws com.google.protobuf.ServiceException {
-        return (com.texaspoker.moment.TexasPokerCowBoyBillService.DispatchBankPyalyerResponse) channel.callBlockingMethod(
+        return (com.texaspoker.moment.TexasPokerCowBoyBillService.DispatchBankPlayerResponse) channel.callBlockingMethod(
           getDescriptor().getMethods().get(16),
           controller,
           request,
-          com.texaspoker.moment.TexasPokerCowBoyBillService.DispatchBankPyalyerResponse.getDefaultInstance());
+          com.texaspoker.moment.TexasPokerCowBoyBillService.DispatchBankPlayerResponse.getDefaultInstance());
       }
 
     }
@@ -21371,15 +21371,15 @@ public final class TexasPokerCowBoyBillService {
     com.google.protobuf.GeneratedMessage.FieldAccessorTable
       internal_static_texaspoker_DropBankPlayerResponse_fieldAccessorTable;
   private static final com.google.protobuf.Descriptors.Descriptor
-    internal_static_texaspoker_DispatchBankPyalyerRequest_descriptor;
+    internal_static_texaspoker_DispatchBankPlayerRequest_descriptor;
   private static
     com.google.protobuf.GeneratedMessage.FieldAccessorTable
-      internal_static_texaspoker_DispatchBankPyalyerRequest_fieldAccessorTable;
+      internal_static_texaspoker_DispatchBankPlayerRequest_fieldAccessorTable;
   private static final com.google.protobuf.Descriptors.Descriptor
-    internal_static_texaspoker_DispatchBankPyalyerResponse_descriptor;
+    internal_static_texaspoker_DispatchBankPlayerResponse_descriptor;
   private static
     com.google.protobuf.GeneratedMessage.FieldAccessorTable
-      internal_static_texaspoker_DispatchBankPyalyerResponse_fieldAccessorTable;
+      internal_static_texaspoker_DispatchBankPlayerResponse_fieldAccessorTable;
 
   public static com.google.protobuf.Descriptors.FileDescriptor
       getDescriptor() {
@@ -21458,58 +21458,58 @@ public final class TexasPokerCowBoyBillService {
       "ponse\022\022\n\niErrorCode\030\001 \002(\005\":\n\025DropBankPla" +
       "yerRequest\022\017\n\007lBillID\030\001 \002(\003\022\020\n\010bankUuid\030" +
       "\002 \001(\003\",\n\026DropBankPlayerResponse\022\022\n\niErro" +
-      "rCode\030\001 \002(\005\"-\n\032DispatchBankPyalyerReques",
-      "t\022\017\n\007lBillID\030\001 \002(\003\"K\n\033DispatchBankPyalye" +
-      "rResponse\022\022\n\niErrorCode\030\001 \002(\005\022\030\n\020bankCur" +
-      "rentChips\030\002 \001(\0032\302\016\n\021CowBoyBillService\022`\n" +
-      "\021getCowBoyRoomInfo\022$.texaspoker.GetCowBo" +
-      "yRoomInfoRequest\032%.texaspoker.GetCowBoyR" +
-      "oomInfoResponse\022`\n\021getCowBoyBillInfo\022$.t" +
-      "exaspoker.GetCowBoyBillInfoRequest\032%.tex" +
-      "aspoker.GetCowBoyBillInfoResponse\022i\n\024cre" +
-      "ateCowBoyBillInfo\022\'.texaspoker.CreateCow" +
-      "BoyBillInfoRequest\032(.texaspoker.CreateCo",
-      "wBoyBillInfoResponse\022i\n\024removeCowBoyBill" +
-      "Info\022\'.texaspoker.RemoveCowBoyBillInfoRe" +
-      "quest\032(.texaspoker.RemoveCowBoyBillInfoR" +
-      "esponse\022i\n\024buyStackInCowBoyRoom\022\'.texasp" +
-      "oker.BuyStackInCowBoyRoomRequest\032(.texas" +
-      "poker.BuyStackInCowBoyRoomResponse\022\234\001\n%s" +
-      "etCurrentStacksAndHandIdInCowBoyRoom\0228.t" +
-      "exaspoker.SetCurrentStacksAndHandIdInCow" +
-      "BoyRoomRequest\0329.texaspoker.SetCurrentSt" +
-      "acksAndHandIdInCowBoyRoomResponse\022`\n\021loa",
-      "dBillIDsByUuid\022$.texaspoker.LoadBillIDsB" +
-      "yUuidRequest\032%.texaspoker.LoadBillIDsByU" +
-      "uidResponse\022x\n\031getAllPlayerUuidsByRoomId" +
-      "\022,.texaspoker.GetAllPlayerUuidsByRoomIdR" +
-      "equest\032-.texaspoker.GetAllPlayerUuidsByR" +
-      "oomIdResponse\022\204\001\n\035finishCowBoyGameRoomAn" +
-      "dReturn\0220.texaspoker.FinishCowBoyGameRoo" +
-      "mAndReturnRequest\0321.texaspoker.FinishCow" +
-      "BoyGameRoomAndReturnResponse\022x\n\031getCowBo" +
-      "yRoomBillBaseInfo\022,.texaspoker.GetCowBoy",
-      "RoomBillBaseInfoRequest\032-.texaspoker.Get" +
-      "CowBoyRoomBillBaseInfoResponse\022~\n\033getCow" +
-      "BoyGameRoomDetailInfo\022..texaspoker.GetCo" +
-      "wBoyGameRoomDetailInfoRequest\032/.texaspok" +
-      "er.GetCowBoyGameRoomDetailInfoResponse\022T" +
-      "\n\rstandUpToBill\022 .texaspoker.StandUpToBi" +
-      "llRequest\032!.texaspoker.StandUpToBillResp" +
-      "onse\022T\n\rsitDownToBill\022 .texaspoker.SitDo" +
-      "wnToBillRequest\032!.texaspoker.SitDownToBi" +
-      "llResponse\022]\n\020changeBankPlayer\022#.texaspo",
-      "ker.ChangeBankPlayerRequest\032$.texaspoker" +
-      ".ChangeBankPlayerResponse\022`\n\021setBankDeta" +
-      "ilInfo\022$.texaspoker.SetBankDetailInfoReq" +
-      "uest\032%.texaspoker.SetBankDetailInfoRespo" +
-      "nse\022W\n\016dropBankPlayer\022!.texaspoker.DropB" +
-      "ankPlayerRequest\032\".texaspoker.DropBankPl" +
-      "ayerResponse\022f\n\023dispatchBankPyalyer\022&.te" +
-      "xaspoker.DispatchBankPyalyerRequest\032\'.te" +
-      "xaspoker.DispatchBankPyalyerResponseB7\n\025" +
-      "com.texaspoker.momentB\033TexasPokerCowBoyB",
-      "illService\210\001\001"
+      "rCode\030\001 \002(\005\",\n\031DispatchBankPlayerRequest",
+      "\022\017\n\007lBillID\030\001 \002(\003\"J\n\032DispatchBankPlayerR" +
+      "esponse\022\022\n\niErrorCode\030\001 \002(\005\022\030\n\020bankCurre" +
+      "ntChips\030\002 \001(\0032\277\016\n\021CowBoyBillService\022`\n\021g" +
+      "etCowBoyRoomInfo\022$.texaspoker.GetCowBoyR" +
+      "oomInfoRequest\032%.texaspoker.GetCowBoyRoo" +
+      "mInfoResponse\022`\n\021getCowBoyBillInfo\022$.tex" +
+      "aspoker.GetCowBoyBillInfoRequest\032%.texas" +
+      "poker.GetCowBoyBillInfoResponse\022i\n\024creat" +
+      "eCowBoyBillInfo\022\'.texaspoker.CreateCowBo" +
+      "yBillInfoRequest\032(.texaspoker.CreateCowB",
+      "oyBillInfoResponse\022i\n\024removeCowBoyBillIn" +
+      "fo\022\'.texaspoker.RemoveCowBoyBillInfoRequ" +
+      "est\032(.texaspoker.RemoveCowBoyBillInfoRes" +
+      "ponse\022i\n\024buyStackInCowBoyRoom\022\'.texaspok" +
+      "er.BuyStackInCowBoyRoomRequest\032(.texaspo" +
+      "ker.BuyStackInCowBoyRoomResponse\022\234\001\n%set" +
+      "CurrentStacksAndHandIdInCowBoyRoom\0228.tex" +
+      "aspoker.SetCurrentStacksAndHandIdInCowBo" +
+      "yRoomRequest\0329.texaspoker.SetCurrentStac" +
+      "ksAndHandIdInCowBoyRoomResponse\022`\n\021loadB",
+      "illIDsByUuid\022$.texaspoker.LoadBillIDsByU" +
+      "uidRequest\032%.texaspoker.LoadBillIDsByUui" +
+      "dResponse\022x\n\031getAllPlayerUuidsByRoomId\022," +
+      ".texaspoker.GetAllPlayerUuidsByRoomIdReq" +
+      "uest\032-.texaspoker.GetAllPlayerUuidsByRoo" +
+      "mIdResponse\022\204\001\n\035finishCowBoyGameRoomAndR" +
+      "eturn\0220.texaspoker.FinishCowBoyGameRoomA" +
+      "ndReturnRequest\0321.texaspoker.FinishCowBo" +
+      "yGameRoomAndReturnResponse\022x\n\031getCowBoyR" +
+      "oomBillBaseInfo\022,.texaspoker.GetCowBoyRo",
+      "omBillBaseInfoRequest\032-.texaspoker.GetCo" +
+      "wBoyRoomBillBaseInfoResponse\022~\n\033getCowBo" +
+      "yGameRoomDetailInfo\022..texaspoker.GetCowB" +
+      "oyGameRoomDetailInfoRequest\032/.texaspoker" +
+      ".GetCowBoyGameRoomDetailInfoResponse\022T\n\r" +
+      "standUpToBill\022 .texaspoker.StandUpToBill" +
+      "Request\032!.texaspoker.StandUpToBillRespon" +
+      "se\022T\n\rsitDownToBill\022 .texaspoker.SitDown" +
+      "ToBillRequest\032!.texaspoker.SitDownToBill" +
+      "Response\022]\n\020changeBankPlayer\022#.texaspoke",
+      "r.ChangeBankPlayerRequest\032$.texaspoker.C" +
+      "hangeBankPlayerResponse\022`\n\021setBankDetail" +
+      "Info\022$.texaspoker.SetBankDetailInfoReque" +
+      "st\032%.texaspoker.SetBankDetailInfoRespons" +
+      "e\022W\n\016dropBankPlayer\022!.texaspoker.DropBan" +
+      "kPlayerRequest\032\".texaspoker.DropBankPlay" +
+      "erResponse\022c\n\022dispatchBankPlayer\022%.texas" +
+      "poker.DispatchBankPlayerRequest\032&.texasp" +
+      "oker.DispatchBankPlayerResponseB7\n\025com.t" +
+      "exaspoker.momentB\033TexasPokerCowBoyBillSe",
+      "rvice\210\001\001"
     };
     com.google.protobuf.Descriptors.FileDescriptor.InternalDescriptorAssigner assigner =
         new com.google.protobuf.Descriptors.FileDescriptor.    InternalDescriptorAssigner() {
@@ -21718,17 +21718,17 @@ public final class TexasPokerCowBoyBillService {
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_texaspoker_DropBankPlayerResponse_descriptor,
         new java.lang.String[] { "IErrorCode", });
-    internal_static_texaspoker_DispatchBankPyalyerRequest_descriptor =
+    internal_static_texaspoker_DispatchBankPlayerRequest_descriptor =
       getDescriptor().getMessageTypes().get(32);
-    internal_static_texaspoker_DispatchBankPyalyerRequest_fieldAccessorTable = new
+    internal_static_texaspoker_DispatchBankPlayerRequest_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
-        internal_static_texaspoker_DispatchBankPyalyerRequest_descriptor,
+        internal_static_texaspoker_DispatchBankPlayerRequest_descriptor,
         new java.lang.String[] { "LBillID", });
-    internal_static_texaspoker_DispatchBankPyalyerResponse_descriptor =
+    internal_static_texaspoker_DispatchBankPlayerResponse_descriptor =
       getDescriptor().getMessageTypes().get(33);
-    internal_static_texaspoker_DispatchBankPyalyerResponse_fieldAccessorTable = new
+    internal_static_texaspoker_DispatchBankPlayerResponse_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
-        internal_static_texaspoker_DispatchBankPyalyerResponse_descriptor,
+        internal_static_texaspoker_DispatchBankPlayerResponse_descriptor,
         new java.lang.String[] { "IErrorCode", "BankCurrentChips", });
     com.texaspoker.moment.TexasPokerHttpBillCowBoy.getDescriptor();
     com.texaspoker.moment.TexasPokerCommon.getDescriptor();

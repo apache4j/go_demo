@@ -1169,6 +1169,8 @@ typedef enum {
   CREDIT_MSG_TYPECreditMsgTypeUserBet = 22,
   CREDIT_MSG_TYPECreditMsgTypeUserWin = 23,
   CREDIT_MSG_TYPECreditMsgTypeUserBackCredit = 24,
+  CREDIT_MSG_TYPECreditMsgTypeUserFloplotto = 25,
+  CREDIT_MSG_TYPECreditMsgTypeFloplottoDispatch = 26,
 } CREDIT_MSG_TYPE;
 
 BOOL CREDIT_MSG_TYPEIsValidValue(CREDIT_MSG_TYPE value);
@@ -7826,6 +7828,7 @@ BOOL CREDIT_MSG_TYPEIsValidValue(CREDIT_MSG_TYPE value);
   BOOL hasLOperateUserId_:1;
   BOOL hasLBeforeNum_:1;
   BOOL hasLExtraUserId_:1;
+  BOOL hasLHandId_:1;
   BOOL hasIType_:1;
   BOOL hasIChannel_:1;
   BOOL hasIMsgType_:1;
@@ -7851,6 +7854,7 @@ BOOL CREDIT_MSG_TYPEIsValidValue(CREDIT_MSG_TYPE value);
   SInt64 lOperateUserId;
   SInt64 lBeforeNum;
   SInt64 lExtraUserId;
+  SInt64 lHandId;
   SInt32 iType;
   SInt32 iChannel;
   SInt32 iMsgType;
@@ -7891,6 +7895,7 @@ BOOL CREDIT_MSG_TYPEIsValidValue(CREDIT_MSG_TYPE value);
 - (BOOL) hasLExtraUserId;
 - (BOOL) hasLExtraUserShowId;
 - (BOOL) hasLExtraUserName;
+- (BOOL) hasLHandId;
 @property (readonly) SInt32 iType;
 @property (readonly) CREDIT_MSG_TYPE eMsgType;
 @property (readonly) SInt64 lTime;
@@ -7916,6 +7921,7 @@ BOOL CREDIT_MSG_TYPEIsValidValue(CREDIT_MSG_TYPE value);
 @property (readonly) SInt64 lExtraUserId;
 @property (readonly, strong) NSString* lExtraUserShowId;
 @property (readonly, strong) NSString* lExtraUserName;
+@property (readonly) SInt64 lHandId;
 
 + (CreditMsgData*) defaultInstance;
 - (CreditMsgData*) defaultInstance;
@@ -8076,6 +8082,11 @@ BOOL CREDIT_MSG_TYPEIsValidValue(CREDIT_MSG_TYPE value);
 - (NSString*) lExtraUserName;
 - (CreditMsgDataBuilder*) setLExtraUserName:(NSString*) value;
 - (CreditMsgDataBuilder*) clearLExtraUserName;
+
+- (BOOL) hasLHandId;
+- (SInt64) lHandId;
+- (CreditMsgDataBuilder*) setLHandId:(SInt64) value;
+- (CreditMsgDataBuilder*) clearLHandId;
 @end
 
 @interface CSGetUserCreditCoinDetail : PBGeneratedMessage {

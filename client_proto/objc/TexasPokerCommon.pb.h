@@ -280,6 +280,7 @@ typedef enum {
   ERROR_CODE_TYPEErrorCodeTypeUserHasBeanFrozen = 143,
   ERROR_CODE_TYPEErrorCodeTypeOnlyLeagueManagerUnfrozen = 144,
   ERROR_CODE_TYPEErrorCodeTypeVpipLimitCanNotBuyin = 145,
+  ERROR_CODE_TYPEErrorCodeTypeBetLimit = 146,
   ERROR_CODE_TYPEErrorCodeTypeMiniGameInvalidUser = 9001,
   ERROR_CODE_TYPEErrorCodeTypeMiniGameNoMoney = 9002,
   ERROR_CODE_TYPEErrorCodeTypeMiniGameInvalidCmd = 9003,

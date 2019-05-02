@@ -5647,6 +5647,7 @@ BOOL OFC_USER_GAME_STATEIsValidValue(OFC_USER_GAME_STATE value);
   BOOL hasEErrCode_:1;
   SInt64 lGameRoomId;
   ERROR_CODE_TYPE eErrCode;
+  PBAppendableArray * lClubIdArray;
   NSMutableArray * vClubBaseInfosArray;
 }
 - (BOOL) hasEErrCode;
@@ -5654,7 +5655,9 @@ BOOL OFC_USER_GAME_STATEIsValidValue(OFC_USER_GAME_STATE value);
 @property (readonly) ERROR_CODE_TYPE eErrCode;
 @property (readonly) SInt64 lGameRoomId;
 @property (readonly, strong) NSArray * vClubBaseInfos;
+@property (readonly, strong) PBArray * lClubId;
 - (ClubBaseInfo*)vClubBaseInfosAtIndex:(NSUInteger)index;
+- (SInt64)lClubIdAtIndex:(NSUInteger)index;
 
 + (SCGetOfcGameRoomLeagueClubsRsp*) defaultInstance;
 - (SCGetOfcGameRoomLeagueClubsRsp*) defaultInstance;
@@ -5706,6 +5709,13 @@ BOOL OFC_USER_GAME_STATEIsValidValue(OFC_USER_GAME_STATE value);
 - (SCGetOfcGameRoomLeagueClubsRspBuilder *)addVClubBaseInfos:(ClubBaseInfo*)value;
 - (SCGetOfcGameRoomLeagueClubsRspBuilder *)setVClubBaseInfosArray:(NSArray *)array;
 - (SCGetOfcGameRoomLeagueClubsRspBuilder *)clearVClubBaseInfos;
+
+- (PBAppendableArray *)lClubId;
+- (SInt64)lClubIdAtIndex:(NSUInteger)index;
+- (SCGetOfcGameRoomLeagueClubsRspBuilder *)addLClubId:(SInt64)value;
+- (SCGetOfcGameRoomLeagueClubsRspBuilder *)setLClubIdArray:(NSArray *)array;
+- (SCGetOfcGameRoomLeagueClubsRspBuilder *)setLClubIdValues:(const SInt64 *)values count:(NSUInteger)count;
+- (SCGetOfcGameRoomLeagueClubsRspBuilder *)clearLClubId;
 @end
 
 @interface CSDismissAddonBuyin : PBGeneratedMessage {
