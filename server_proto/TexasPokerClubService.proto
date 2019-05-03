@@ -911,6 +911,22 @@ message SetCowBoyProportionResponse{
     optional ClubBaseInfo stClubBaseInfo = 2;                           //俱乐部信息  
 }
 
+//设置野保险分成比例
+message SetCommonProportionRequest{
+    required int64 lClubID =1;
+    optional int64 lLeagueID =2; 
+    optional double dLeagueRate =3;
+    optional double dClubRate =4;
+    optional int32 iType=5 ;                                           //1 野保险  2 牛牛 
+    
+}
+message SetCommonProportionResponse{
+    required int32 iErrorCode = 1;                                      //成功码 0成功
+    optional ClubBaseInfo stClubBaseInfo = 2;                           //俱乐部信息  
+}
+
+
+
 
 //联盟设置俱乐部抽水比例
 message SetClubDrawRateRequest{
@@ -1342,8 +1358,7 @@ message FlopLottoDispatchRequest{
     optional int64 lRoomID= 2;
     optional string sRoomName = 3;
     optional int64  lHandID = 4;
-    optional int32 iGameRoomType = 5;                               //游戏类型，和common协议中GAME_ROOM_TYPE枚举对应
-    repeated LottoDispathInfo stLottoDispathInfos = 6;
+    repeated LottoDispathInfo stLottoDispathInfos = 5;
 }
 
 message FlopLottoDispatchResponse{
@@ -1351,13 +1366,13 @@ message FlopLottoDispatchResponse{
     repeated LottoDispathInfo stLottoDispathInfos = 2;
 }
 
-//无买入游戏共用此结构体
+//野保险
 message LottoDispathInfo{
     required int64 uuid = 1;
     required int64 lClubID= 2;
     optional int32 iType = 3;                                         //0 正常  1失效(失效退币)
-    optional int64 lWinCredit = 4;                                    //玩家盈亏
-    optional int64 lBetCredit = 5;                                    //玩家下注筹码
+    optional double dWinCredit = 4;                                   //玩家盈亏
+    optional double dBetCredit = 5;                                   //玩家下注筹码
     optional int64 lClubBonus = 6;                                    //俱乐部分配  回包携带
     optional int64 lLeagueBonus = 7;                                  //联盟分配    回包携带
     optional int64 lAgentUuid = 8;                                    //代理id     回包携带
@@ -1638,6 +1653,8 @@ service ClubService {
 
     //野保险
     rpc flopLottoDispatch(FlopLottoDispatchRequest) returns (FlopLottoDispatchResponse);
+
+    rpc setCommonProportion(SetCommonProportionRequest) returns(setCommonProportionResponse);
 
     //牛仔
     rpc setCowBoyProportion(SetCowBoyProportionRequest) returns(SetCowBoyProportionResponse);
