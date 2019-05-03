@@ -1654,7 +1654,7 @@ service ClubService {
     //野保险
     rpc flopLottoDispatch(FlopLottoDispatchRequest) returns (FlopLottoDispatchResponse);
 
-    rpc setCommonProportion(SetCommonProportionRequest) returns(setCommonProportionResponse);
+    rpc setCommonProportion(SetCommonProportionRequest) returns(SetCommonProportionResponse);
 
     //牛仔
     rpc setCowBoyProportion(SetCowBoyProportionRequest) returns(SetCowBoyProportionResponse);
