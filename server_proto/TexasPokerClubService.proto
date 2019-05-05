@@ -1072,7 +1072,7 @@ message UpdateUserCreditInGameRequest{
     optional int64 lRoomid = 6;                                        //游戏服调用时 需传入
     optional int64 lHandid = 7;                                        //游戏服调用时 需传入
     optional GAME_ROOM_TYPE eGameRoomType = 8;                         //游戏类型
-    optional int64 iType=9;                                            //操作类型预留字段  1买入 2站起 3坐下 4卸码  5结算 6俱乐部修改 7野保险下注 8野保险盈利 
+    optional int64 iType=9;                                            //操作类型预留字段  1买入 2站起 3坐下 4卸码  5结算 6俱乐部修改 7野保险下注 8野保险盈利 9牛仔上庄 10牛仔下庄 
     optional string sRoomName=10;                                      //房间名
 
     optional int32 bForceBuyin=11;                                     //是否强制买入(玩家币可扣为负) 0关闭 1开启
