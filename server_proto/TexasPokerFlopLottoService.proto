@@ -16,6 +16,7 @@ message CreateFlopLottoRequest{
     optional int32 bLeagueCurrencyPattern=4; //是否开启野保险联盟币模式 0不开启 1开启
     optional int64 lBlinds = 5; //盲注
     optional string strRoomName = 6; //房间名称
+    optional int32 iType = 7; //1快速局 2俱乐部局 3联盟局
 };
 
 message CreateFlopLottoResponse{
