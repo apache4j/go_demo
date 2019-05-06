@@ -55,11 +55,11 @@ message BetFlopLottoRequest{
 }
 
 message BetFlopLottoResponse{
-    required int64 lUuid = 1;
-    required int64 lRoomId = 2;
-    required int64 lRoundId = 3;
-    required int64 lCoinBalance = 4; // 游戏币最新余额
-    required int64 lCreditBalance = 5; // 联盟币最新余额
+    optional int64 lUuid = 1;
+    optional int64 lRoomId = 2;
+    optional int64 lRoundId = 3;
+    optional int64 lCoinBalance = 4; // 游戏币最新余额
+    optional int64 lCreditBalance = 5; // 联盟币最新余额
     required ERROR_CODE_TYPE eErrorCodeType = 6;
     optional int64 lBuyinClubId = 7; //玩家下注俱乐部 授信局使用
 }
