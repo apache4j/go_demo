@@ -1479,6 +1479,20 @@ message SystemUpdateUserCreditResponse{
 }
 
 
+message SystemUpdateLeagueCreditRequest{
+    optional int64 lLeagueID = 1;                                       //联盟id                               
+    optional int64 lOperateID =2;                                       //操作人id
+    optional string sOperateName = 3;                                   //操作人姓名
+    optional double dChangeDcredit = 4;                                 //余额增减
+}
+
+message SystemUpdateLeagueCreditResponse{
+    required int32 iErrorCode = 1;                                      //成功码
+    optional LeagueBaseInfo stLeagueBaseInfo=2;                  
+}
+
+
+
 
 //设置玩家为代理玩家
 message setAgentUserRequest
@@ -1675,6 +1689,7 @@ service ClubService {
 
     rpc debugGetCreditLeagueInfo(DebugGetCreditLeagueInfoRequest) returns(DebugGetCreditLeagueInfoResponse);
     rpc systemUpdateUserCredit(SystemUpdateUserCreditRequest) returns(SystemUpdateUserCreditResponse);
+    rpc systemUpdateLeagueCredit(SystemUpdateLeagueCreditRequest) returns(SystemUpdateLeagueCreditResponse);
 };
 
 option java_generic_services = true;
