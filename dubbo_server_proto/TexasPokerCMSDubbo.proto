@@ -1018,6 +1018,7 @@ message SetCreditClubMaxValueRequest {
     required int64 lClubID=3;                        //俱乐部ID
     optional int32 iMaxType=4;                       //最大值类型  1 允许亏损值   2 最大买入
     optional int64 lMaxNum=5;                        //最大值
+    optional int64 lReferLimitLose=6;                //设置参考的亏损总值
 }
 
 message SetCreditClubMaxValueResponse {
