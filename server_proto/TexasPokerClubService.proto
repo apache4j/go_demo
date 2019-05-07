@@ -864,8 +864,8 @@ message UpddateCreditClubFrozenResponse{
 message SetLoseThresholdRequest{
     required int64 lClubID = 1;
     required int64 lLeagueID =2; 
-    optional int64 lAllowloseNum = 3;                                   //当前值为默认值时 lAllowloseNum为要设置为改置  当前不为默认值 lAllowloseNum 为增量操作。  
-    
+    optional int64 lAllowloseNum = 3;                                   //亏损固定值 默认值0
+    optional int64 lTotalLoseNum = 4;                                   //亏损总值  默认值0
 }
 message SetLoseThresholdResponse{
      required int32 iErrorCode = 1;                                      //成功码 0成功
