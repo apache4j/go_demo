@@ -5846,6 +5846,7 @@ static CSPushFlopLottoHighStakeWinRsp* defaultCSPushFlopLottoHighStakeWinRspInst
 @property (strong) FlopLottoUserResult* vFlopLottoUserResultsBet;
 @property (strong) FlopLottoRoundHistory* stLastFlopLottoRoundHistory;
 @property SInt32 bEffective;
+@property SInt64 lHandId;
 @end
 
 @implementation SCPushFlopLottoGameState
@@ -5894,6 +5895,13 @@ static CSPushFlopLottoHighStakeWinRsp* defaultCSPushFlopLottoHighStakeWinRspInst
   hasBEffective_ = !!value_;
 }
 @synthesize bEffective;
+- (BOOL) hasLHandId {
+  return !!hasLHandId_;
+}
+- (void) setHasLHandId:(BOOL) value_ {
+  hasLHandId_ = !!value_;
+}
+@synthesize lHandId;
 - (id) init {
   if ((self = [super init])) {
     self.lRoomId = 0L;
@@ -5902,6 +5910,7 @@ static CSPushFlopLottoHighStakeWinRsp* defaultCSPushFlopLottoHighStakeWinRspInst
     self.vFlopLottoUserResultsBet = [FlopLottoUserResult defaultInstance];
     self.stLastFlopLottoRoundHistory = [FlopLottoRoundHistory defaultInstance];
     self.bEffective = 0;
+    self.lHandId = 0L;
   }
   return self;
 }
@@ -5969,6 +5978,9 @@ static SCPushFlopLottoGameState* defaultSCPushFlopLottoGameStateInstance = nil;
   if (self.hasBEffective) {
     [output writeInt32:7 value:self.bEffective];
   }
+  if (self.hasLHandId) {
+    [output writeInt64:8 value:self.lHandId];
+  }
   [self.unknownFields writeToCodedOutputStream:output];
 }
 - (SInt32) serializedSize {
@@ -6005,6 +6017,9 @@ static SCPushFlopLottoGameState* defaultSCPushFlopLottoGameStateInstance = nil;
   }
   if (self.hasBEffective) {
     size_ += computeInt32Size(7, self.bEffective);
+  }
+  if (self.hasLHandId) {
+    size_ += computeInt64Size(8, self.lHandId);
   }
   size_ += self.unknownFields.serializedSize;
   memoizedSerializedSize = size_;
@@ -6074,6 +6089,9 @@ static SCPushFlopLottoGameState* defaultSCPushFlopLottoGameStateInstance = nil;
   if (self.hasBEffective) {
     [output appendFormat:@"%@%@: %@\n", indent, @"bEffective", [NSNumber numberWithInteger:self.bEffective]];
   }
+  if (self.hasLHandId) {
+    [output appendFormat:@"%@%@: %@\n", indent, @"lHandId", [NSNumber numberWithLongLong:self.lHandId]];
+  }
   [self.unknownFields writeDescriptionTo:output withIndent:indent];
 }
 - (BOOL) isEqual:(id)other {
@@ -6098,6 +6116,8 @@ static SCPushFlopLottoGameState* defaultSCPushFlopLottoGameStateInstance = nil;
       (!self.hasStLastFlopLottoRoundHistory || [self.stLastFlopLottoRoundHistory isEqual:otherMessage.stLastFlopLottoRoundHistory]) &&
       self.hasBEffective == otherMessage.hasBEffective &&
       (!self.hasBEffective || self.bEffective == otherMessage.bEffective) &&
+      self.hasLHandId == otherMessage.hasLHandId &&
+      (!self.hasLHandId || self.lHandId == otherMessage.lHandId) &&
       (self.unknownFields == otherMessage.unknownFields || (self.unknownFields != nil && [self.unknownFields isEqual:otherMessage.unknownFields]));
 }
 - (NSUInteger) hash {
@@ -6122,6 +6142,9 @@ static SCPushFlopLottoGameState* defaultSCPushFlopLottoGameStateInstance = nil;
   }
   if (self.hasBEffective) {
     hashCode = hashCode * 31 + [[NSNumber numberWithInteger:self.bEffective] hash];
+  }
+  if (self.hasLHandId) {
+    hashCode = hashCode * 31 + [[NSNumber numberWithLongLong:self.lHandId] hash];
   }
   hashCode = hashCode * 31 + [self.unknownFields hash];
   return hashCode;
@@ -6190,6 +6213,9 @@ static SCPushFlopLottoGameState* defaultSCPushFlopLottoGameStateInstance = nil;
   }
   if (other.hasBEffective) {
     [self setBEffective:other.bEffective];
+  }
+  if (other.hasLHandId) {
+    [self setLHandId:other.lHandId];
   }
   [self mergeUnknownFields:other.unknownFields];
   return self;
@@ -6263,6 +6289,10 @@ static SCPushFlopLottoGameState* defaultSCPushFlopLottoGameStateInstance = nil;
       }
       case 56: {
         [self setBEffective:[input readInt32]];
+        break;
+      }
+      case 64: {
+        [self setLHandId:[input readInt64]];
         break;
       }
     }
@@ -6443,6 +6473,22 @@ static SCPushFlopLottoGameState* defaultSCPushFlopLottoGameStateInstance = nil;
 - (SCPushFlopLottoGameStateBuilder*) clearBEffective {
   result.hasBEffective = NO;
   result.bEffective = 0;
+  return self;
+}
+- (BOOL) hasLHandId {
+  return result.hasLHandId;
+}
+- (SInt64) lHandId {
+  return result.lHandId;
+}
+- (SCPushFlopLottoGameStateBuilder*) setLHandId:(SInt64) value {
+  result.hasLHandId = YES;
+  result.lHandId = value;
+  return self;
+}
+- (SCPushFlopLottoGameStateBuilder*) clearLHandId {
+  result.hasLHandId = NO;
+  result.lHandId = 0L;
   return self;
 }
 @end
@@ -6660,6 +6706,7 @@ static CSPushFlopLottoGameStateRsp* defaultCSPushFlopLottoGameStateRspInstance =
 @property (strong) NSMutableArray * vFlopLottoBetInfosArray;
 @property SInt64 lUuid;
 @property SInt64 lRound;
+@property (strong) UserBaseInfoNet* stUserInfo;
 @end
 
 @implementation SCPushFlopLottoLiveInfo
@@ -6687,11 +6734,19 @@ static CSPushFlopLottoGameStateRsp* defaultCSPushFlopLottoGameStateRspInstance =
   hasLRound_ = !!value_;
 }
 @synthesize lRound;
+- (BOOL) hasStUserInfo {
+  return !!hasStUserInfo_;
+}
+- (void) setHasStUserInfo:(BOOL) value_ {
+  hasStUserInfo_ = !!value_;
+}
+@synthesize stUserInfo;
 - (id) init {
   if ((self = [super init])) {
     self.lRoomId = 0L;
     self.lUuid = 0L;
     self.lRound = 0L;
+    self.stUserInfo = [UserBaseInfoNet defaultInstance];
   }
   return self;
 }
@@ -6728,6 +6783,11 @@ static SCPushFlopLottoLiveInfo* defaultSCPushFlopLottoLiveInfoInstance = nil;
     }
   }];
   if (!isInitvFlopLottoBetInfos) return isInitvFlopLottoBetInfos;
+  if (self.hasStUserInfo) {
+    if (!self.stUserInfo.isInitialized) {
+      return NO;
+    }
+  }
   return YES;
 }
 - (void) writeToCodedOutputStream:(PBCodedOutputStream*) output {
@@ -6742,6 +6802,9 @@ static SCPushFlopLottoLiveInfo* defaultSCPushFlopLottoLiveInfoInstance = nil;
   }
   if (self.hasLRound) {
     [output writeInt64:4 value:self.lRound];
+  }
+  if (self.hasStUserInfo) {
+    [output writeMessage:5 value:self.stUserInfo];
   }
   [self.unknownFields writeToCodedOutputStream:output];
 }
@@ -6763,6 +6826,9 @@ static SCPushFlopLottoLiveInfo* defaultSCPushFlopLottoLiveInfoInstance = nil;
   }
   if (self.hasLRound) {
     size_ += computeInt64Size(4, self.lRound);
+  }
+  if (self.hasStUserInfo) {
+    size_ += computeMessageSize(5, self.stUserInfo);
   }
   size_ += self.unknownFields.serializedSize;
   memoizedSerializedSize = size_;
@@ -6814,6 +6880,12 @@ static SCPushFlopLottoLiveInfo* defaultSCPushFlopLottoLiveInfoInstance = nil;
   if (self.hasLRound) {
     [output appendFormat:@"%@%@: %@\n", indent, @"lRound", [NSNumber numberWithLongLong:self.lRound]];
   }
+  if (self.hasStUserInfo) {
+    [output appendFormat:@"%@%@ {\n", indent, @"stUserInfo"];
+    [self.stUserInfo writeDescriptionTo:output
+                         withIndent:[NSString stringWithFormat:@"%@  ", indent]];
+    [output appendFormat:@"%@}\n", indent];
+  }
   [self.unknownFields writeDescriptionTo:output withIndent:indent];
 }
 - (BOOL) isEqual:(id)other {
@@ -6832,6 +6904,8 @@ static SCPushFlopLottoLiveInfo* defaultSCPushFlopLottoLiveInfoInstance = nil;
       (!self.hasLUuid || self.lUuid == otherMessage.lUuid) &&
       self.hasLRound == otherMessage.hasLRound &&
       (!self.hasLRound || self.lRound == otherMessage.lRound) &&
+      self.hasStUserInfo == otherMessage.hasStUserInfo &&
+      (!self.hasStUserInfo || [self.stUserInfo isEqual:otherMessage.stUserInfo]) &&
       (self.unknownFields == otherMessage.unknownFields || (self.unknownFields != nil && [self.unknownFields isEqual:otherMessage.unknownFields]));
 }
 - (NSUInteger) hash {
@@ -6847,6 +6921,9 @@ static SCPushFlopLottoLiveInfo* defaultSCPushFlopLottoLiveInfoInstance = nil;
   }
   if (self.hasLRound) {
     hashCode = hashCode * 31 + [[NSNumber numberWithLongLong:self.lRound] hash];
+  }
+  if (self.hasStUserInfo) {
+    hashCode = hashCode * 31 + [self.stUserInfo hash];
   }
   hashCode = hashCode * 31 + [self.unknownFields hash];
   return hashCode;
@@ -6907,6 +6984,9 @@ static SCPushFlopLottoLiveInfo* defaultSCPushFlopLottoLiveInfoInstance = nil;
   if (other.hasLRound) {
     [self setLRound:other.lRound];
   }
+  if (other.hasStUserInfo) {
+    [self mergeStUserInfo:other.stUserInfo];
+  }
   [self mergeUnknownFields:other.unknownFields];
   return self;
 }
@@ -6944,6 +7024,15 @@ static SCPushFlopLottoLiveInfo* defaultSCPushFlopLottoLiveInfoInstance = nil;
       }
       case 32: {
         [self setLRound:[input readInt64]];
+        break;
+      }
+      case 42: {
+        UserBaseInfoNetBuilder* subBuilder = [UserBaseInfoNet builder];
+        if (self.hasStUserInfo) {
+          [subBuilder mergeFrom:self.stUserInfo];
+        }
+        [input readMessage:subBuilder extensionRegistry:extensionRegistry];
+        [self setStUserInfo:[subBuilder buildPartial]];
         break;
       }
     }
@@ -7016,6 +7105,36 @@ static SCPushFlopLottoLiveInfo* defaultSCPushFlopLottoLiveInfoInstance = nil;
 - (SCPushFlopLottoLiveInfoBuilder*) clearLRound {
   result.hasLRound = NO;
   result.lRound = 0L;
+  return self;
+}
+- (BOOL) hasStUserInfo {
+  return result.hasStUserInfo;
+}
+- (UserBaseInfoNet*) stUserInfo {
+  return result.stUserInfo;
+}
+- (SCPushFlopLottoLiveInfoBuilder*) setStUserInfo:(UserBaseInfoNet*) value {
+  result.hasStUserInfo = YES;
+  result.stUserInfo = value;
+  return self;
+}
+- (SCPushFlopLottoLiveInfoBuilder*) setStUserInfoBuilder:(UserBaseInfoNetBuilder*) builderForValue {
+  return [self setStUserInfo:[builderForValue build]];
+}
+- (SCPushFlopLottoLiveInfoBuilder*) mergeStUserInfo:(UserBaseInfoNet*) value {
+  if (result.hasStUserInfo &&
+      result.stUserInfo != [UserBaseInfoNet defaultInstance]) {
+    result.stUserInfo =
+      [[[UserBaseInfoNet builderWithPrototype:result.stUserInfo] mergeFrom:value] buildPartial];
+  } else {
+    result.stUserInfo = value;
+  }
+  result.hasStUserInfo = YES;
+  return self;
+}
+- (SCPushFlopLottoLiveInfoBuilder*) clearStUserInfo {
+  result.hasStUserInfo = NO;
+  result.stUserInfo = [UserBaseInfoNet defaultInstance];
   return self;
 }
 @end

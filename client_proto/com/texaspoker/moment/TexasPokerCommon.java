@@ -44757,7 +44757,7 @@ public final class TexasPokerCommon {
      * <code>optional int64 lReferLimitLose = 39;</code>
      *
      * <pre>
-     *设置参考的当前允许亏损值
+     *设置参考的亏损总值
      * </pre>
      */
     boolean hasLReferLimitLose();
@@ -44765,7 +44765,7 @@ public final class TexasPokerCommon {
      * <code>optional int64 lReferLimitLose = 39;</code>
      *
      * <pre>
-     *设置参考的当前允许亏损值
+     *设置参考的亏损总值
      * </pre>
      */
     long getLReferLimitLose();
@@ -46179,7 +46179,7 @@ public final class TexasPokerCommon {
      * <code>optional int64 lReferLimitLose = 39;</code>
      *
      * <pre>
-     *设置参考的当前允许亏损值
+     *设置参考的亏损总值
      * </pre>
      */
     public boolean hasLReferLimitLose() {
@@ -46189,7 +46189,7 @@ public final class TexasPokerCommon {
      * <code>optional int64 lReferLimitLose = 39;</code>
      *
      * <pre>
-     *设置参考的当前允许亏损值
+     *设置参考的亏损总值
      * </pre>
      */
     public long getLReferLimitLose() {
@@ -49519,7 +49519,7 @@ public final class TexasPokerCommon {
        * <code>optional int64 lReferLimitLose = 39;</code>
        *
        * <pre>
-       *设置参考的当前允许亏损值
+       *设置参考的亏损总值
        * </pre>
        */
       public boolean hasLReferLimitLose() {
@@ -49529,7 +49529,7 @@ public final class TexasPokerCommon {
        * <code>optional int64 lReferLimitLose = 39;</code>
        *
        * <pre>
-       *设置参考的当前允许亏损值
+       *设置参考的亏损总值
        * </pre>
        */
       public long getLReferLimitLose() {
@@ -49539,7 +49539,7 @@ public final class TexasPokerCommon {
        * <code>optional int64 lReferLimitLose = 39;</code>
        *
        * <pre>
-       *设置参考的当前允许亏损值
+       *设置参考的亏损总值
        * </pre>
        */
       public Builder setLReferLimitLose(long value) {
@@ -49552,7 +49552,7 @@ public final class TexasPokerCommon {
        * <code>optional int64 lReferLimitLose = 39;</code>
        *
        * <pre>
-       *设置参考的当前允许亏损值
+       *设置参考的亏损总值
        * </pre>
        */
       public Builder clearLReferLimitLose() {
