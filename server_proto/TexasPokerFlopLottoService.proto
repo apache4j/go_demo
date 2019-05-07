@@ -120,6 +120,26 @@ message HelloFlopLottoResponse{
     required ERROR_CODE_TYPE eErrorCodeType = 1;
 }
 
+// 玩家入座心跳发送
+message HelloSitDownRequest{
+    required int64 lUuid = 1;
+    required int64 lRoomId = 2;
+}
+
+message HelloSitDownResponse{
+    required ERROR_CODE_TYPE eErrorCodeType = 1;
+}
+
+// 玩家站起心跳发送
+message HelloStandUpRequest{
+    required int64 lUuid = 1;
+    required int64 lRoomId = 2;
+}
+
+message HelloStandUpResponse{
+    required ERROR_CODE_TYPE eErrorCodeType = 1;
+}
+
 service FlopLottoGameService {
     rpc createFlopLotto(CreateFlopLottoRequest) returns (CreateFlopLottoResponse);
     rpc pushFlopLottoCards(PushFlopLottoCardsRequest) returns (PushFlopLottoCardsResponse);
@@ -130,6 +150,8 @@ service FlopLottoGameService {
     rpc getFlopLottoHistoryGames(GetFlopLottoHistoryGamesRequest) returns(GetFlopLottoHistoryGamesResponse);
     rpc helloGame(HelloGameRequest) returns(HelloGameResponse);
     rpc helloFlopLotto(HelloFlopLottoRequest) returns(HelloFlopLottoResponse);
+    rpc helloSitDown(HelloSitDownRequest) returns(HelloSitDownResponse);
+    rpc helloStandUp(HelloStandUpRequest) returns(HelloStandUpResponse);
 }
 
 option java_generic_services = true;
