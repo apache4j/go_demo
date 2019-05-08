@@ -944,6 +944,7 @@ message SetLeagueDispatchRequest{
     required int64 lLeagueID =1; 
     optional double dWinBackNum =2;                                    //-1 为不修改
     optional double dLoseBackNum =3;                                   //-1 为不修改
+    optional double iType =4 ;                                         //0 德州系上下比例 1 大菠萝上下比例
 }
 message SetLeagueDispatchResponse{
     required int32 iErrorCode = 1;                                    //成功码 0成功          
