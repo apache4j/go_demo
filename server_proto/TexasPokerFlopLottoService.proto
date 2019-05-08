@@ -140,6 +140,15 @@ message HelloStandUpResponse{
     required ERROR_CODE_TYPE eErrorCodeType = 1;
 }
 
+// 刷新下注超时重新计时  游戏服在每次start状态时调用
+message RefreshBetTimeOutRequest{
+    required int64 lRoomId = 1;
+}
+
+message RefreshBetTimeOutResponse{
+    required ERROR_CODE_TYPE eErrorCodeType = 1;
+}
+
 service FlopLottoGameService {
     rpc createFlopLotto(CreateFlopLottoRequest) returns (CreateFlopLottoResponse);
     rpc pushFlopLottoCards(PushFlopLottoCardsRequest) returns (PushFlopLottoCardsResponse);
@@ -152,6 +161,7 @@ service FlopLottoGameService {
     rpc helloFlopLotto(HelloFlopLottoRequest) returns(HelloFlopLottoResponse);
     rpc helloSitDown(HelloSitDownRequest) returns(HelloSitDownResponse);
     rpc helloStandUp(HelloStandUpRequest) returns(HelloStandUpResponse);
+    rpc refreshBetTimeOut(RefreshBetTimeOutRequest) returns(RefreshBetTimeOutResponse);
 }
 
 option java_generic_services = true;
