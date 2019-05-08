@@ -22,6 +22,7 @@ enum CMS_GAME_ROOM_TYPE
     CMS_GAME_ROOM_SIX = 4;                           //6+牌局
     CMS_GAME_ROOM_OMAHA = 5;                         //奥马哈牌局
     CMS_GAME_ROOM_OMAHA_INSURANCE=6;                 //奥马哈保险局
+    CMS_GAME_ROOM_MIXED = 7;                          //混合所有牌局类型，用于某些不应区分具体牌局类型的情况
     CMS_GAME_ROOM_OFC = 9;                           //大菠萝(OFC)牌局
     CMS_GAME_ROOM_SHORT_DECK = 10;                   //短牌
     CMS_GAME_ROOM_SHORT_DECK_INSURANCE = 11;         //短牌保险
