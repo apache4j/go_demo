@@ -22,6 +22,7 @@ enum CMS_GAME_ROOM_TYPE
     CMS_GAME_ROOM_SIX = 4;                           //6+牌局
     CMS_GAME_ROOM_OMAHA = 5;                         //奥马哈牌局
     CMS_GAME_ROOM_OMAHA_INSURANCE=6;                 //奥马哈保险局
+    CMS_GAME_ROOM_MIXED = 7;                          //混合所有牌局类型，用于某些不应区分具体牌局类型的情况
     CMS_GAME_ROOM_OFC = 9;                           //大菠萝(OFC)牌局
     CMS_GAME_ROOM_SHORT_DECK = 10;                   //短牌
     CMS_GAME_ROOM_SHORT_DECK_INSURANCE = 11;         //短牌保险
@@ -1305,6 +1306,21 @@ message SetCMSRetainLimitLoseResponse{
     required int32 iErrorCode = 1;                                    //成功码 0成功     1失败     
 }
 
+
+//设置野保险分成比例
+message SetCMSCommonProportionRequest{
+    required int64 lClubID =1;
+    optional int64 lLeagueID =2; 
+    optional double dLeagueRate =3;
+    optional double dClubRate =4;
+    optional int32 iType=5 ;                                           //1 野保险  2 牛牛 
+    
+}
+message SetCMSCommonProportionResponse{
+    required int32 iErrorCode = 1;                                      //成功码 0成功
+    optional CMSClubInfo stClubBaseInfo = 2;                           //俱乐部信息  
+}
+
 service CMSService {
     rpc removeClubUser(RemoveClubUserRequest) returns (RemoveClubUserResponse);
     rpc setClubFund(SetClubFundRequest) returns (SetClubFundResponse);
@@ -1379,6 +1395,7 @@ service CMSService {
     rpc setCMSLeaguePotDispatchByClub(SetCMSLeaguePotDispatchByClubRequest) returns(SetCMSLeaguePotDispatchByClubResponse);
     rpc setCMSCreditClubBossUser(SetCMSCreditClubBossUserRequest) returns(SetCMSCreditClubBossUserResponse);
     rpc setCMSRetainLimitLose(SetCMSRetainLimitLoseRequest) returns(SetCMSRetainLimitLoseResponse);
+    rpc setCMSCommonProportion(SetCMSCommonProportionRequest) returns(SetCMSCommonProportionResponse);
 }
 
 option java_generic_services = true;
