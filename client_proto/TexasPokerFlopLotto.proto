@@ -181,7 +181,6 @@ message SCPushFlopLottoLiveInfo {
     required int64 lUuid = 3;
     optional int64 lRound = 4;                      //当前轮次
     optional UserBaseInfoNet stUserInfo = 5;        //用户基本信息
-    optional betUuid = 6;                           //下注玩家的uuid
 }
 
 message CSPushFlopLottoLiveInfoRsp {

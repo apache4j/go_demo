@@ -432,7 +432,7 @@ message PushFlopLottoLiveInfoRequest{
     repeated FlopLottoBetAction vFlopLottoBetInfos = 3; // 默认单条
     optional int64 lRound = 4;                      //当前轮次
     optional UserBaseInfoNet stUserInfo = 5;        //用户基本信息
-    optional betUuid = 6;                           //下注玩家的uuid
+    optional int64 betUuid = 6;                           //下注玩家的uuid
 }
 message PushFlopLottoLiveInfoResponse{
     required ERROR_CODE_TYPE eErrCode = 1;
