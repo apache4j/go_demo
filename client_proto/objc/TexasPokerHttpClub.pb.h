@@ -7829,6 +7829,7 @@ BOOL CREDIT_MSG_TYPEIsValidValue(CREDIT_MSG_TYPE value);
   BOOL hasLBeforeNum_:1;
   BOOL hasLExtraUserId_:1;
   BOOL hasLHandId_:1;
+  BOOL hasId_:1;
   BOOL hasIType_:1;
   BOOL hasIChannel_:1;
   BOOL hasIMsgType_:1;
@@ -7855,6 +7856,7 @@ BOOL CREDIT_MSG_TYPEIsValidValue(CREDIT_MSG_TYPE value);
   SInt64 lBeforeNum;
   SInt64 lExtraUserId;
   SInt64 lHandId;
+  SInt64 id;
   SInt32 iType;
   SInt32 iChannel;
   SInt32 iMsgType;
@@ -7896,6 +7898,7 @@ BOOL CREDIT_MSG_TYPEIsValidValue(CREDIT_MSG_TYPE value);
 - (BOOL) hasLExtraUserShowId;
 - (BOOL) hasLExtraUserName;
 - (BOOL) hasLHandId;
+- (BOOL) hasId;
 @property (readonly) SInt32 iType;
 @property (readonly) CREDIT_MSG_TYPE eMsgType;
 @property (readonly) SInt64 lTime;
@@ -7922,6 +7925,7 @@ BOOL CREDIT_MSG_TYPEIsValidValue(CREDIT_MSG_TYPE value);
 @property (readonly, strong) NSString* lExtraUserShowId;
 @property (readonly, strong) NSString* lExtraUserName;
 @property (readonly) SInt64 lHandId;
+@property (readonly) SInt64 id;
 
 + (CreditMsgData*) defaultInstance;
 - (CreditMsgData*) defaultInstance;
@@ -8087,6 +8091,11 @@ BOOL CREDIT_MSG_TYPEIsValidValue(CREDIT_MSG_TYPE value);
 - (SInt64) lHandId;
 - (CreditMsgDataBuilder*) setLHandId:(SInt64) value;
 - (CreditMsgDataBuilder*) clearLHandId;
+
+- (BOOL) hasId;
+- (SInt64) id;
+- (CreditMsgDataBuilder*) setId:(SInt64) value;
+- (CreditMsgDataBuilder*) clearId;
 @end
 
 @interface CSGetUserCreditCoinDetail : PBGeneratedMessage {
