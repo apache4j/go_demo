@@ -119,6 +119,7 @@ message SCGetFlopLottoGameInfoRsp {
     optional FlopLottoGameInfo stFlopLottoGameInfo = 1;
     required ERROR_CODE_TYPE eErrCode = 2;
     required int64 lRoomId = 3;
+    optional int64 LBuyinClubId = 4; // 玩家买入俱乐部
 }
 
 // 拉取游戏实时信息
@@ -208,6 +209,19 @@ message CSHelloFlopLotto {
 message SCHelloFlopLottoRsp {
     required ERROR_CODE_TYPE eErrCode = 1;
     required int64 lRoomId = 2;
+}
+
+// 设置玩家买入俱乐部
+message CSSetUserLBuyinClubId {
+    required int64 lUuid = 1;
+    required int64 lRoomId = 2;
+    required int64 LBuyinClubId = 3; // 玩家买入俱乐部
+}
+
+message SCSetUserLBuyinClubIdRsp {
+    required ERROR_CODE_TYPE eErrCode = 1;
+    required int64 lRoomId = 2;
+    required int64 LBuyinClubId = 3; // 玩家买入俱乐部
 }
 
 

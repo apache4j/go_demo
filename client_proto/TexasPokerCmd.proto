@@ -424,6 +424,7 @@ enum TEXAS_CMD{
     Cmd_SCPushFlopLottoLiveInfo = 427;                     // 下注动作下发，适于在桌且开启弹窗时
     Cmd_SCPushFlopLottoLiveInfoLite = 428;                 // 精简信息下发，适于在桌且关闭弹窗时
     Cmd_CSGetPokerBullHandResultByRoomId = 429;            // 查询某个房间全部的牌谱信息
+    Cmd_CSSetUserLBuyinClubId = 430;                       // 野保险设置玩家买入俱乐部
 
     Cmd_SCRegisterRsp = 1001;			                //用户注册返回包
     Cmd_SCUploadPhoneNumberRsp = 1002;         			//用户登录返回包
@@ -837,6 +838,7 @@ enum TEXAS_CMD{
     Cmd_CSPushFlopLottoLiveInfoRsp = 10427;                     // 下注动作下发，适于在桌且开启弹窗时
     Cmd_CSPushFlopLottoLiveInfoLiteRsp = 10428;                 // 精简信息下发，适于在桌且关闭弹窗时
     Cmd_SCGetPokerBullHandResultByRoomIdRsp = 10429;           // 查询某个房间全部的牌谱信息
+    Cmd_SCSetUserLBuyinClubIdRsp = 10430;                       // 野保险设置玩家买入俱乐部
     
 
 

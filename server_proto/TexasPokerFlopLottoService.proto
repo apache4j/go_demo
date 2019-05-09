@@ -149,6 +149,19 @@ message RefreshBetTimeOutResponse{
     required ERROR_CODE_TYPE eErrorCodeType = 1;
 }
 
+// 设置玩家买入俱乐部
+message SetUserLBuyinClubIdRequest{
+    required int64 lUuid = 1;
+    required int64 lRoomId = 2;
+    required int64 LBuyinClubId = 3; // 玩家买入俱乐部
+}
+
+message SetUserLBuyinClubIdResponse{
+    required ERROR_CODE_TYPE eErrCode = 1;
+    required int64 lRoomId = 2;
+    required int64 LBuyinClubId = 3; // 玩家买入俱乐部
+}
+
 service FlopLottoGameService {
     rpc createFlopLotto(CreateFlopLottoRequest) returns (CreateFlopLottoResponse);
     rpc pushFlopLottoCards(PushFlopLottoCardsRequest) returns (PushFlopLottoCardsResponse);
@@ -162,6 +175,7 @@ service FlopLottoGameService {
     rpc helloSitDown(HelloSitDownRequest) returns(HelloSitDownResponse);
     rpc helloStandUp(HelloStandUpRequest) returns(HelloStandUpResponse);
     rpc refreshBetTimeOut(RefreshBetTimeOutRequest) returns(RefreshBetTimeOutResponse);
+    rpc setUserLBuyinClubId(SetUserLBuyinClubIdRequest) returns(SetUserLBuyinClubIdResponse);
 }
 
 option java_generic_services = true;
