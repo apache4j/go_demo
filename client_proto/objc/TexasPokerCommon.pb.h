@@ -424,6 +424,7 @@ typedef enum {
   BET_POSITIONBetPositionHandCardOnePair = 13,
   BET_POSITIONBetPositionHandCardFlushStraight = 14,
   BET_POSITIONBetPositionHandCardDoubleAce = 15,
+  BET_POSITIONBetPositionHandCardFlushOrStraightOrFlushStraight = 16,
   BET_POSITIONBetPositionWinCardHighCardOrOnePair = 21,
   BET_POSITIONBetPositionWinCardTwoPair = 22,
   BET_POSITIONBetPositionWinCardFullHouse = 23,
