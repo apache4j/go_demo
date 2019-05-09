@@ -7834,6 +7834,7 @@ BOOL CREDIT_MSG_TYPEIsValidValue(CREDIT_MSG_TYPE value);
   BOOL hasIChannel_:1;
   BOOL hasIMsgType_:1;
   BOOL hasIGameRoomType_:1;
+  BOOL hasIDataType_:1;
   BOOL hasSLeagueName_:1;
   BOOL hasSClubName_:1;
   BOOL hasSRoomName_:1;
@@ -7861,6 +7862,7 @@ BOOL CREDIT_MSG_TYPEIsValidValue(CREDIT_MSG_TYPE value);
   SInt32 iChannel;
   SInt32 iMsgType;
   SInt32 iGameRoomType;
+  SInt32 iDataType;
   NSString* sLeagueName;
   NSString* sClubName;
   NSString* sRoomName;
@@ -7899,6 +7901,7 @@ BOOL CREDIT_MSG_TYPEIsValidValue(CREDIT_MSG_TYPE value);
 - (BOOL) hasLExtraUserName;
 - (BOOL) hasLHandId;
 - (BOOL) hasId;
+- (BOOL) hasIDataType;
 @property (readonly) SInt32 iType;
 @property (readonly) CREDIT_MSG_TYPE eMsgType;
 @property (readonly) SInt64 lTime;
@@ -7926,6 +7929,7 @@ BOOL CREDIT_MSG_TYPEIsValidValue(CREDIT_MSG_TYPE value);
 @property (readonly, strong) NSString* lExtraUserName;
 @property (readonly) SInt64 lHandId;
 @property (readonly) SInt64 id;
+@property (readonly) SInt32 iDataType;
 
 + (CreditMsgData*) defaultInstance;
 - (CreditMsgData*) defaultInstance;
@@ -8096,6 +8100,11 @@ BOOL CREDIT_MSG_TYPEIsValidValue(CREDIT_MSG_TYPE value);
 - (SInt64) id;
 - (CreditMsgDataBuilder*) setId:(SInt64) value;
 - (CreditMsgDataBuilder*) clearId;
+
+- (BOOL) hasIDataType;
+- (SInt32) iDataType;
+- (CreditMsgDataBuilder*) setIDataType:(SInt32) value;
+- (CreditMsgDataBuilder*) clearIDataType;
 @end
 
 @interface CSGetUserCreditCoinDetail : PBGeneratedMessage {
