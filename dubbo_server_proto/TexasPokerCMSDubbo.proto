@@ -28,6 +28,8 @@ enum CMS_GAME_ROOM_TYPE
     CMS_GAME_ROOM_SHORT_DECK_INSURANCE = 11;         //短牌保险
     CMS_GAME_ROOM_CRB = 12;                          //加勒比局
     CMS_GAME_ROOM_COW_BOY = 13;                      //德州牛仔
+    CMS_GAME_ROOM_BULL = 14;                          //牛牛(BULL)牌局
+
    
 };
 
@@ -1321,6 +1323,19 @@ message SetCMSCommonProportionResponse{
     optional CMSClubInfo stClubBaseInfo = 2;                           //俱乐部信息  
 }
 
+//联盟查询扣费
+message GetPlayerLoginInfomationRequest{
+      required int64 lUuid=1;                         //操作用户UUID
+      required int64 lClubid=2                        //俱乐部
+      optional int32 iNum=3                           //个数
+}
+
+
+//联盟查询扣费
+message GetPlayerLoginInfomationResponse{
+      required int32 iErrCode = 1;
+}
+
 service CMSService {
     rpc removeClubUser(RemoveClubUserRequest) returns (RemoveClubUserResponse);
     rpc setClubFund(SetClubFundRequest) returns (SetClubFundResponse);
@@ -1396,6 +1411,7 @@ service CMSService {
     rpc setCMSCreditClubBossUser(SetCMSCreditClubBossUserRequest) returns(SetCMSCreditClubBossUserResponse);
     rpc setCMSRetainLimitLose(SetCMSRetainLimitLoseRequest) returns(SetCMSRetainLimitLoseResponse);
     rpc setCMSCommonProportion(SetCMSCommonProportionRequest) returns(SetCMSCommonProportionResponse);
+    rpc getPlayerLoginInfomation(GetPlayerLoginInfomationRequest) returns(GetPlayerLoginInfomationResponse);
 }
 
 option java_generic_services = true;
