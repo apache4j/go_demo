@@ -16,6 +16,8 @@ message CreateFlopLottoRequest{
     optional int32 bLeagueCurrencyPattern=4; //是否开启野保险联盟币模式 0不开启 1开启
     optional int64 lBlinds = 5; //盲注
     optional string strRoomName = 6; //房间名称
+    optional int32 iType = 7; //1快速局 2俱乐部局 3联盟局
+    optional int32 iGameType = 8; //游戏类型 1 德州奥马哈 2 短牌
 };
 
 message CreateFlopLottoResponse{
@@ -54,11 +56,11 @@ message BetFlopLottoRequest{
 }
 
 message BetFlopLottoResponse{
-    required int64 lUuid = 1;
-    required int64 lRoomId = 2;
-    required int64 lRoundId = 3;
-    required int64 lCoinBalance = 4; // 游戏币最新余额
-    required int64 lCreditBalance = 5; // 联盟币最新余额
+    optional int64 lUuid = 1;
+    optional int64 lRoomId = 2;
+    optional int64 lRoundId = 3;
+    optional int64 lCoinBalance = 4; // 游戏币最新余额
+    optional int64 lCreditBalance = 5; // 联盟币最新余额
     required ERROR_CODE_TYPE eErrorCodeType = 6;
     optional int64 lBuyinClubId = 7; //玩家下注俱乐部 授信局使用
 }
@@ -72,6 +74,7 @@ message GetFlopLottoGameInfoRequest{
 message GetFlopLottoGameInfoResponse{
     optional FlopLottoGameInfo stFlopLottoGameInfo = 1;
     required ERROR_CODE_TYPE eErrorCodeType = 2;
+    optional int64 LBuyinClubId = 3; // 玩家买入俱乐部
 }
 
 // 拉取野保险实时信息
@@ -119,6 +122,48 @@ message HelloFlopLottoResponse{
     required ERROR_CODE_TYPE eErrorCodeType = 1;
 }
 
+// 玩家入座心跳发送
+message HelloSitDownRequest{
+    required int64 lUuid = 1;
+    required int64 lRoomId = 2;
+}
+
+message HelloSitDownResponse{
+    required ERROR_CODE_TYPE eErrorCodeType = 1;
+}
+
+// 玩家站起心跳发送
+message HelloStandUpRequest{
+    required int64 lUuid = 1;
+    required int64 lRoomId = 2;
+}
+
+message HelloStandUpResponse{
+    required ERROR_CODE_TYPE eErrorCodeType = 1;
+}
+
+// 刷新下注超时重新计时  游戏服在每次start状态时调用
+message RefreshBetTimeOutRequest{
+    required int64 lRoomId = 1;
+}
+
+message RefreshBetTimeOutResponse{
+    required ERROR_CODE_TYPE eErrorCodeType = 1;
+}
+
+// 设置玩家买入俱乐部
+message SetUserLBuyinClubIdRequest{
+    required int64 lUuid = 1;
+    required int64 lRoomId = 2;
+    required int64 LBuyinClubId = 3; // 玩家买入俱乐部
+}
+
+message SetUserLBuyinClubIdResponse{
+    required ERROR_CODE_TYPE eErrCode = 1;
+    required int64 lRoomId = 2;
+    required int64 LBuyinClubId = 3; // 玩家买入俱乐部
+}
+
 service FlopLottoGameService {
     rpc createFlopLotto(CreateFlopLottoRequest) returns (CreateFlopLottoResponse);
     rpc pushFlopLottoCards(PushFlopLottoCardsRequest) returns (PushFlopLottoCardsResponse);
@@ -129,6 +174,10 @@ service FlopLottoGameService {
     rpc getFlopLottoHistoryGames(GetFlopLottoHistoryGamesRequest) returns(GetFlopLottoHistoryGamesResponse);
     rpc helloGame(HelloGameRequest) returns(HelloGameResponse);
     rpc helloFlopLotto(HelloFlopLottoRequest) returns(HelloFlopLottoResponse);
+    rpc helloSitDown(HelloSitDownRequest) returns(HelloSitDownResponse);
+    rpc helloStandUp(HelloStandUpRequest) returns(HelloStandUpResponse);
+    rpc refreshBetTimeOut(RefreshBetTimeOutRequest) returns(RefreshBetTimeOutResponse);
+    rpc setUserLBuyinClubId(SetUserLBuyinClubIdRequest) returns(SetUserLBuyinClubIdResponse);
 }
 
 option java_generic_services = true;

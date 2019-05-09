@@ -119,6 +119,7 @@ message SCGetFlopLottoGameInfoRsp {
     optional FlopLottoGameInfo stFlopLottoGameInfo = 1;
     required ERROR_CODE_TYPE eErrCode = 2;
     required int64 lRoomId = 3;
+    optional int64 LBuyinClubId = 4; // 玩家买入俱乐部
 }
 
 // 拉取游戏实时信息
@@ -162,11 +163,12 @@ message CSPushFlopLottoHighStakeWinRsp {
 message SCPushFlopLottoGameState {
     required int64 lRoomId = 1;
     required FlopLottoGameInfo stFlopLottoGameInfo = 2;
-    optional FlopLottoUserResult vFlopLottoUserResults = 3; //玩家结算后结果
+    repeated FlopLottoUserResult vFlopLottoUserResults = 3; //所有玩家结算后结果
     repeated FLOP_PATTERN_TYPE vWinFlopPatternType = 4; //获胜区域
-    optional FlopLottoUserResult vFlopLottoUserResultsBet = 5; //玩家下注结果
+    repeated FlopLottoUserResult vFlopLottoUserResultsBet = 5; //所有玩家下注结果
     optional FlopLottoRoundHistory stLastFlopLottoRoundHistory = 6; // Flop 牌面
     optional int32 bEffective = 7; //本轮下注是否有效 默认0 有效  1无效
+    optional int64 lHandId = 8; //手数
 }
 
 message CSPushFlopLottoGameStateRsp {
@@ -179,6 +181,7 @@ message SCPushFlopLottoLiveInfo {
     repeated FlopLottoBetAction vFlopLottoBetInfos = 2; // 默认单条
     required int64 lUuid = 3;
     optional int64 lRound = 4;                      //当前轮次
+    optional UserBaseInfoNet stUserInfo = 5;        //用户基本信息
 }
 
 message CSPushFlopLottoLiveInfoRsp {
@@ -206,6 +209,19 @@ message CSHelloFlopLotto {
 message SCHelloFlopLottoRsp {
     required ERROR_CODE_TYPE eErrCode = 1;
     required int64 lRoomId = 2;
+}
+
+// 设置玩家买入俱乐部
+message CSSetUserLBuyinClubId {
+    required int64 lUuid = 1;
+    required int64 lRoomId = 2;
+    required int64 LBuyinClubId = 3; // 玩家买入俱乐部
+}
+
+message SCSetUserLBuyinClubIdRsp {
+    required ERROR_CODE_TYPE eErrCode = 1;
+    required int64 lRoomId = 2;
+    required int64 LBuyinClubId = 3; // 玩家买入俱乐部
 }
 
 

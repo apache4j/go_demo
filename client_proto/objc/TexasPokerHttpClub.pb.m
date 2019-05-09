@@ -120,6 +120,8 @@ BOOL CREDIT_MSG_TYPEIsValidValue(CREDIT_MSG_TYPE value) {
     case CREDIT_MSG_TYPECreditMsgTypeUserBackCredit:
     case CREDIT_MSG_TYPECreditMsgTypeUserFloplotto:
     case CREDIT_MSG_TYPECreditMsgTypeFloplottoDispatch:
+    case CREDIT_MSG_TYPECreditMsgTypeOfcDispatch:
+    case CREDIT_MSG_TYPECreditMsgTypeLeagueOfcDraw:
       return YES;
     default:
       return NO;
@@ -31101,6 +31103,8 @@ static SCSetCreditCoinToLeagueMemberRsp* defaultSCSetCreditCoinToLeagueMemberRsp
 @property (strong) NSString* lExtraUserShowId;
 @property (strong) NSString* lExtraUserName;
 @property SInt64 lHandId;
+@property SInt64 id;
+@property SInt32 iDataType;
 @end
 
 @implementation CreditMsgData
@@ -31287,6 +31291,20 @@ static SCSetCreditCoinToLeagueMemberRsp* defaultSCSetCreditCoinToLeagueMemberRsp
   hasLHandId_ = !!value_;
 }
 @synthesize lHandId;
+- (BOOL) hasId {
+  return !!hasId_;
+}
+- (void) setHasId:(BOOL) value_ {
+  hasId_ = !!value_;
+}
+@synthesize id;
+- (BOOL) hasIDataType {
+  return !!hasIDataType_;
+}
+- (void) setHasIDataType:(BOOL) value_ {
+  hasIDataType_ = !!value_;
+}
+@synthesize iDataType;
 - (id) init {
   if ((self = [super init])) {
     self.iType = 0;
@@ -31315,6 +31333,8 @@ static SCSetCreditCoinToLeagueMemberRsp* defaultSCSetCreditCoinToLeagueMemberRsp
     self.lExtraUserShowId = @"";
     self.lExtraUserName = @"";
     self.lHandId = 0L;
+    self.id = 0L;
+    self.iDataType = 0;
   }
   return self;
 }
@@ -31412,6 +31432,12 @@ static CreditMsgData* defaultCreditMsgDataInstance = nil;
   if (self.hasLHandId) {
     [output writeInt64:26 value:self.lHandId];
   }
+  if (self.hasId) {
+    [output writeInt64:27 value:self.id];
+  }
+  if (self.hasIDataType) {
+    [output writeInt32:28 value:self.iDataType];
+  }
   [self.unknownFields writeToCodedOutputStream:output];
 }
 - (SInt32) serializedSize {
@@ -31498,6 +31524,12 @@ static CreditMsgData* defaultCreditMsgDataInstance = nil;
   }
   if (self.hasLHandId) {
     size_ += computeInt64Size(26, self.lHandId);
+  }
+  if (self.hasId) {
+    size_ += computeInt64Size(27, self.id);
+  }
+  if (self.hasIDataType) {
+    size_ += computeInt32Size(28, self.iDataType);
   }
   size_ += self.unknownFields.serializedSize;
   memoizedSerializedSize = size_;
@@ -31612,6 +31644,12 @@ static CreditMsgData* defaultCreditMsgDataInstance = nil;
   if (self.hasLHandId) {
     [output appendFormat:@"%@%@: %@\n", indent, @"lHandId", [NSNumber numberWithLongLong:self.lHandId]];
   }
+  if (self.hasId) {
+    [output appendFormat:@"%@%@: %@\n", indent, @"id", [NSNumber numberWithLongLong:self.id]];
+  }
+  if (self.hasIDataType) {
+    [output appendFormat:@"%@%@: %@\n", indent, @"iDataType", [NSNumber numberWithInteger:self.iDataType]];
+  }
   [self.unknownFields writeDescriptionTo:output withIndent:indent];
 }
 - (BOOL) isEqual:(id)other {
@@ -31675,6 +31713,10 @@ static CreditMsgData* defaultCreditMsgDataInstance = nil;
       (!self.hasLExtraUserName || [self.lExtraUserName isEqual:otherMessage.lExtraUserName]) &&
       self.hasLHandId == otherMessage.hasLHandId &&
       (!self.hasLHandId || self.lHandId == otherMessage.lHandId) &&
+      self.hasId == otherMessage.hasId &&
+      (!self.hasId || self.id == otherMessage.id) &&
+      self.hasIDataType == otherMessage.hasIDataType &&
+      (!self.hasIDataType || self.iDataType == otherMessage.iDataType) &&
       (self.unknownFields == otherMessage.unknownFields || (self.unknownFields != nil && [self.unknownFields isEqual:otherMessage.unknownFields]));
 }
 - (NSUInteger) hash {
@@ -31756,6 +31798,12 @@ static CreditMsgData* defaultCreditMsgDataInstance = nil;
   }
   if (self.hasLHandId) {
     hashCode = hashCode * 31 + [[NSNumber numberWithLongLong:self.lHandId] hash];
+  }
+  if (self.hasId) {
+    hashCode = hashCode * 31 + [[NSNumber numberWithLongLong:self.id] hash];
+  }
+  if (self.hasIDataType) {
+    hashCode = hashCode * 31 + [[NSNumber numberWithInteger:self.iDataType] hash];
   }
   hashCode = hashCode * 31 + [self.unknownFields hash];
   return hashCode;
@@ -31877,6 +31925,12 @@ static CreditMsgData* defaultCreditMsgDataInstance = nil;
   }
   if (other.hasLHandId) {
     [self setLHandId:other.lHandId];
+  }
+  if (other.hasId) {
+    [self setId:other.id];
+  }
+  if (other.hasIDataType) {
+    [self setIDataType:other.iDataType];
   }
   [self mergeUnknownFields:other.unknownFields];
   return self;
@@ -32006,6 +32060,14 @@ static CreditMsgData* defaultCreditMsgDataInstance = nil;
       }
       case 208: {
         [self setLHandId:[input readInt64]];
+        break;
+      }
+      case 216: {
+        [self setId:[input readInt64]];
+        break;
+      }
+      case 224: {
+        [self setIDataType:[input readInt32]];
         break;
       }
     }
@@ -32425,6 +32487,38 @@ static CreditMsgData* defaultCreditMsgDataInstance = nil;
 - (CreditMsgDataBuilder*) clearLHandId {
   result.hasLHandId = NO;
   result.lHandId = 0L;
+  return self;
+}
+- (BOOL) hasId {
+  return result.hasId;
+}
+- (SInt64) id {
+  return result.id;
+}
+- (CreditMsgDataBuilder*) setId:(SInt64) value {
+  result.hasId = YES;
+  result.id = value;
+  return self;
+}
+- (CreditMsgDataBuilder*) clearId {
+  result.hasId = NO;
+  result.id = 0L;
+  return self;
+}
+- (BOOL) hasIDataType {
+  return result.hasIDataType;
+}
+- (SInt32) iDataType {
+  return result.iDataType;
+}
+- (CreditMsgDataBuilder*) setIDataType:(SInt32) value {
+  result.hasIDataType = YES;
+  result.iDataType = value;
+  return self;
+}
+- (CreditMsgDataBuilder*) clearIDataType {
+  result.hasIDataType = NO;
+  result.iDataType = 0;
   return self;
 }
 @end

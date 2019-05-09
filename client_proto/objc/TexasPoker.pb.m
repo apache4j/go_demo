@@ -30149,6 +30149,7 @@ static SCSetChatInfoSettingRsp* defaultSCSetChatInfoSettingRspInstance = nil;
 @property SInt32 bLookCardTurn;
 @property SInt32 bLeagueCurrencyPattern;
 @property SInt32 bHiddenDecimal;
+@property SInt32 bFiveCardsOmaha;
 @end
 
 @implementation GameRoomBaseInfo
@@ -30559,6 +30560,13 @@ static SCSetChatInfoSettingRsp* defaultSCSetChatInfoSettingRspInstance = nil;
   hasBHiddenDecimal_ = !!value_;
 }
 @synthesize bHiddenDecimal;
+- (BOOL) hasBFiveCardsOmaha {
+  return !!hasBFiveCardsOmaha_;
+}
+- (void) setHasBFiveCardsOmaha:(BOOL) value_ {
+  hasBFiveCardsOmaha_ = !!value_;
+}
+@synthesize bFiveCardsOmaha;
 - (id) init {
   if ((self = [super init])) {
     self.lGameRoomId = 0L;
@@ -30619,6 +30627,7 @@ static SCSetChatInfoSettingRsp* defaultSCSetChatInfoSettingRspInstance = nil;
     self.bLookCardTurn = 0;
     self.bLeagueCurrencyPattern = 0;
     self.bHiddenDecimal = 0;
+    self.bFiveCardsOmaha = 0;
   }
   return self;
 }
@@ -30845,6 +30854,9 @@ static GameRoomBaseInfo* defaultGameRoomBaseInfoInstance = nil;
   if (self.hasBHiddenDecimal) {
     [output writeInt32:58 value:self.bHiddenDecimal];
   }
+  if (self.hasBFiveCardsOmaha) {
+    [output writeInt32:59 value:self.bFiveCardsOmaha];
+  }
   [self.unknownFields writeToCodedOutputStream:output];
 }
 - (SInt32) serializedSize {
@@ -31027,6 +31039,9 @@ static GameRoomBaseInfo* defaultGameRoomBaseInfoInstance = nil;
   }
   if (self.hasBHiddenDecimal) {
     size_ += computeInt32Size(58, self.bHiddenDecimal);
+  }
+  if (self.hasBFiveCardsOmaha) {
+    size_ += computeInt32Size(59, self.bFiveCardsOmaha);
   }
   size_ += self.unknownFields.serializedSize;
   memoizedSerializedSize = size_;
@@ -31240,6 +31255,9 @@ static GameRoomBaseInfo* defaultGameRoomBaseInfoInstance = nil;
   if (self.hasBHiddenDecimal) {
     [output appendFormat:@"%@%@: %@\n", indent, @"bHiddenDecimal", [NSNumber numberWithInteger:self.bHiddenDecimal]];
   }
+  if (self.hasBFiveCardsOmaha) {
+    [output appendFormat:@"%@%@: %@\n", indent, @"bFiveCardsOmaha", [NSNumber numberWithInteger:self.bFiveCardsOmaha]];
+  }
   [self.unknownFields writeDescriptionTo:output withIndent:indent];
 }
 - (BOOL) isEqual:(id)other {
@@ -31367,6 +31385,8 @@ static GameRoomBaseInfo* defaultGameRoomBaseInfoInstance = nil;
       (!self.hasBLeagueCurrencyPattern || self.bLeagueCurrencyPattern == otherMessage.bLeagueCurrencyPattern) &&
       self.hasBHiddenDecimal == otherMessage.hasBHiddenDecimal &&
       (!self.hasBHiddenDecimal || self.bHiddenDecimal == otherMessage.bHiddenDecimal) &&
+      self.hasBFiveCardsOmaha == otherMessage.hasBFiveCardsOmaha &&
+      (!self.hasBFiveCardsOmaha || self.bFiveCardsOmaha == otherMessage.bFiveCardsOmaha) &&
       (self.unknownFields == otherMessage.unknownFields || (self.unknownFields != nil && [self.unknownFields isEqual:otherMessage.unknownFields]));
 }
 - (NSUInteger) hash {
@@ -31544,6 +31564,9 @@ static GameRoomBaseInfo* defaultGameRoomBaseInfoInstance = nil;
   }
   if (self.hasBHiddenDecimal) {
     hashCode = hashCode * 31 + [[NSNumber numberWithInteger:self.bHiddenDecimal] hash];
+  }
+  if (self.hasBFiveCardsOmaha) {
+    hashCode = hashCode * 31 + [[NSNumber numberWithInteger:self.bFiveCardsOmaha] hash];
   }
   hashCode = hashCode * 31 + [self.unknownFields hash];
   return hashCode;
@@ -31761,6 +31784,9 @@ static GameRoomBaseInfo* defaultGameRoomBaseInfoInstance = nil;
   }
   if (other.hasBHiddenDecimal) {
     [self setBHiddenDecimal:other.bHiddenDecimal];
+  }
+  if (other.hasBFiveCardsOmaha) {
+    [self setBFiveCardsOmaha:other.bFiveCardsOmaha];
   }
   [self mergeUnknownFields:other.unknownFields];
   return self;
@@ -32033,6 +32059,10 @@ static GameRoomBaseInfo* defaultGameRoomBaseInfoInstance = nil;
       }
       case 464: {
         [self setBHiddenDecimal:[input readInt32]];
+        break;
+      }
+      case 472: {
+        [self setBFiveCardsOmaha:[input readInt32]];
         break;
       }
     }
@@ -32978,6 +33008,22 @@ static GameRoomBaseInfo* defaultGameRoomBaseInfoInstance = nil;
 - (GameRoomBaseInfoBuilder*) clearBHiddenDecimal {
   result.hasBHiddenDecimal = NO;
   result.bHiddenDecimal = 0;
+  return self;
+}
+- (BOOL) hasBFiveCardsOmaha {
+  return result.hasBFiveCardsOmaha;
+}
+- (SInt32) bFiveCardsOmaha {
+  return result.bFiveCardsOmaha;
+}
+- (GameRoomBaseInfoBuilder*) setBFiveCardsOmaha:(SInt32) value {
+  result.hasBFiveCardsOmaha = YES;
+  result.bFiveCardsOmaha = value;
+  return self;
+}
+- (GameRoomBaseInfoBuilder*) clearBFiveCardsOmaha {
+  result.hasBFiveCardsOmaha = NO;
+  result.bFiveCardsOmaha = 0;
   return self;
 }
 @end
@@ -36394,6 +36440,7 @@ static GameRoomInfo* defaultGameRoomInfoInstance = nil;
 @property SInt32 bPotDrawCredit;
 @property SInt32 bLookCardTurn;
 @property SInt32 bHiddenDecimal;
+@property SInt32 bFiveCardsOmaha;
 @end
 
 @implementation CSCreateGameRoom
@@ -36673,6 +36720,13 @@ static GameRoomInfo* defaultGameRoomInfoInstance = nil;
   hasBHiddenDecimal_ = !!value_;
 }
 @synthesize bHiddenDecimal;
+- (BOOL) hasBFiveCardsOmaha {
+  return !!hasBFiveCardsOmaha_;
+}
+- (void) setHasBFiveCardsOmaha:(BOOL) value_ {
+  hasBFiveCardsOmaha_ = !!value_;
+}
+@synthesize bFiveCardsOmaha;
 - (id) init {
   if ((self = [super init])) {
     self.uuid = 0L;
@@ -36714,6 +36768,7 @@ static GameRoomInfo* defaultGameRoomInfoInstance = nil;
     self.bPotDrawCredit = 0;
     self.bLookCardTurn = 0;
     self.bHiddenDecimal = 0;
+    self.bFiveCardsOmaha = 0;
   }
   return self;
 }
@@ -36894,6 +36949,9 @@ static CSCreateGameRoom* defaultCSCreateGameRoomInstance = nil;
   if (self.hasBHiddenDecimal) {
     [output writeInt32:40 value:self.bHiddenDecimal];
   }
+  if (self.hasBFiveCardsOmaha) {
+    [output writeInt32:41 value:self.bFiveCardsOmaha];
+  }
   [self.unknownFields writeToCodedOutputStream:output];
 }
 - (SInt32) serializedSize {
@@ -37022,6 +37080,9 @@ static CSCreateGameRoom* defaultCSCreateGameRoomInstance = nil;
   }
   if (self.hasBHiddenDecimal) {
     size_ += computeInt32Size(40, self.bHiddenDecimal);
+  }
+  if (self.hasBFiveCardsOmaha) {
+    size_ += computeInt32Size(41, self.bFiveCardsOmaha);
   }
   size_ += self.unknownFields.serializedSize;
   memoizedSerializedSize = size_;
@@ -37181,6 +37242,9 @@ static CSCreateGameRoom* defaultCSCreateGameRoomInstance = nil;
   if (self.hasBHiddenDecimal) {
     [output appendFormat:@"%@%@: %@\n", indent, @"bHiddenDecimal", [NSNumber numberWithInteger:self.bHiddenDecimal]];
   }
+  if (self.hasBFiveCardsOmaha) {
+    [output appendFormat:@"%@%@: %@\n", indent, @"bFiveCardsOmaha", [NSNumber numberWithInteger:self.bFiveCardsOmaha]];
+  }
   [self.unknownFields writeDescriptionTo:output withIndent:indent];
 }
 - (BOOL) isEqual:(id)other {
@@ -37271,6 +37335,8 @@ static CSCreateGameRoom* defaultCSCreateGameRoomInstance = nil;
       (!self.hasBLookCardTurn || self.bLookCardTurn == otherMessage.bLookCardTurn) &&
       self.hasBHiddenDecimal == otherMessage.hasBHiddenDecimal &&
       (!self.hasBHiddenDecimal || self.bHiddenDecimal == otherMessage.bHiddenDecimal) &&
+      self.hasBFiveCardsOmaha == otherMessage.hasBFiveCardsOmaha &&
+      (!self.hasBFiveCardsOmaha || self.bFiveCardsOmaha == otherMessage.bFiveCardsOmaha) &&
       (self.unknownFields == otherMessage.unknownFields || (self.unknownFields != nil && [self.unknownFields isEqual:otherMessage.unknownFields]));
 }
 - (NSUInteger) hash {
@@ -37394,6 +37460,9 @@ static CSCreateGameRoom* defaultCSCreateGameRoomInstance = nil;
   }
   if (self.hasBHiddenDecimal) {
     hashCode = hashCode * 31 + [[NSNumber numberWithInteger:self.bHiddenDecimal] hash];
+  }
+  if (self.hasBFiveCardsOmaha) {
+    hashCode = hashCode * 31 + [[NSNumber numberWithInteger:self.bFiveCardsOmaha] hash];
   }
   hashCode = hashCode * 31 + [self.unknownFields hash];
   return hashCode;
@@ -37561,6 +37630,9 @@ static CSCreateGameRoom* defaultCSCreateGameRoomInstance = nil;
   }
   if (other.hasBHiddenDecimal) {
     [self setBHiddenDecimal:other.bHiddenDecimal];
+  }
+  if (other.hasBFiveCardsOmaha) {
+    [self setBFiveCardsOmaha:other.bFiveCardsOmaha];
   }
   [self mergeUnknownFields:other.unknownFields];
   return self;
@@ -37758,6 +37830,10 @@ static CSCreateGameRoom* defaultCSCreateGameRoomInstance = nil;
       }
       case 320: {
         [self setBHiddenDecimal:[input readInt32]];
+        break;
+      }
+      case 328: {
+        [self setBFiveCardsOmaha:[input readInt32]];
         break;
       }
     }
@@ -38406,6 +38482,22 @@ static CSCreateGameRoom* defaultCSCreateGameRoomInstance = nil;
 - (CSCreateGameRoomBuilder*) clearBHiddenDecimal {
   result.hasBHiddenDecimal = NO;
   result.bHiddenDecimal = 0;
+  return self;
+}
+- (BOOL) hasBFiveCardsOmaha {
+  return result.hasBFiveCardsOmaha;
+}
+- (SInt32) bFiveCardsOmaha {
+  return result.bFiveCardsOmaha;
+}
+- (CSCreateGameRoomBuilder*) setBFiveCardsOmaha:(SInt32) value {
+  result.hasBFiveCardsOmaha = YES;
+  result.bFiveCardsOmaha = value;
+  return self;
+}
+- (CSCreateGameRoomBuilder*) clearBFiveCardsOmaha {
+  result.hasBFiveCardsOmaha = NO;
+  result.bFiveCardsOmaha = 0;
   return self;
 }
 @end
@@ -58662,6 +58754,7 @@ static QuickGameRoomInfo* defaultQuickGameRoomInfoInstance = nil;
 @property SInt32 bFullAllIn;
 @property SInt32 iVpiplimit;
 @property SInt32 bLookCardTurn;
+@property SInt32 bFiveCardsOmaha;
 @end
 
 @implementation CSCreateQuickGameRoom
@@ -58876,6 +58969,13 @@ static QuickGameRoomInfo* defaultQuickGameRoomInfoInstance = nil;
   hasBLookCardTurn_ = !!value_;
 }
 @synthesize bLookCardTurn;
+- (BOOL) hasBFiveCardsOmaha {
+  return !!hasBFiveCardsOmaha_;
+}
+- (void) setHasBFiveCardsOmaha:(BOOL) value_ {
+  hasBFiveCardsOmaha_ = !!value_;
+}
+@synthesize bFiveCardsOmaha;
 - (id) init {
   if ((self = [super init])) {
     self.uuid = 0L;
@@ -58908,6 +59008,7 @@ static QuickGameRoomInfo* defaultQuickGameRoomInfoInstance = nil;
     self.bFullAllIn = 0;
     self.iVpiplimit = 0;
     self.bLookCardTurn = 0;
+    self.bFiveCardsOmaha = 0;
   }
   return self;
 }
@@ -59038,6 +59139,9 @@ static CSCreateQuickGameRoom* defaultCSCreateQuickGameRoomInstance = nil;
   if (self.hasBLookCardTurn) {
     [output writeInt32:30 value:self.bLookCardTurn];
   }
+  if (self.hasBFiveCardsOmaha) {
+    [output writeInt32:31 value:self.bFiveCardsOmaha];
+  }
   [self.unknownFields writeToCodedOutputStream:output];
 }
 - (SInt32) serializedSize {
@@ -59136,6 +59240,9 @@ static CSCreateQuickGameRoom* defaultCSCreateQuickGameRoomInstance = nil;
   }
   if (self.hasBLookCardTurn) {
     size_ += computeInt32Size(30, self.bLookCardTurn);
+  }
+  if (self.hasBFiveCardsOmaha) {
+    size_ += computeInt32Size(31, self.bFiveCardsOmaha);
   }
   size_ += self.unknownFields.serializedSize;
   memoizedSerializedSize = size_;
@@ -59262,6 +59369,9 @@ static CSCreateQuickGameRoom* defaultCSCreateQuickGameRoomInstance = nil;
   if (self.hasBLookCardTurn) {
     [output appendFormat:@"%@%@: %@\n", indent, @"bLookCardTurn", [NSNumber numberWithInteger:self.bLookCardTurn]];
   }
+  if (self.hasBFiveCardsOmaha) {
+    [output appendFormat:@"%@%@: %@\n", indent, @"bFiveCardsOmaha", [NSNumber numberWithInteger:self.bFiveCardsOmaha]];
+  }
   [self.unknownFields writeDescriptionTo:output withIndent:indent];
 }
 - (BOOL) isEqual:(id)other {
@@ -59333,6 +59443,8 @@ static CSCreateQuickGameRoom* defaultCSCreateQuickGameRoomInstance = nil;
       (!self.hasIVpiplimit || self.iVpiplimit == otherMessage.iVpiplimit) &&
       self.hasBLookCardTurn == otherMessage.hasBLookCardTurn &&
       (!self.hasBLookCardTurn || self.bLookCardTurn == otherMessage.bLookCardTurn) &&
+      self.hasBFiveCardsOmaha == otherMessage.hasBFiveCardsOmaha &&
+      (!self.hasBFiveCardsOmaha || self.bFiveCardsOmaha == otherMessage.bFiveCardsOmaha) &&
       (self.unknownFields == otherMessage.unknownFields || (self.unknownFields != nil && [self.unknownFields isEqual:otherMessage.unknownFields]));
 }
 - (NSUInteger) hash {
@@ -59426,6 +59538,9 @@ static CSCreateQuickGameRoom* defaultCSCreateQuickGameRoomInstance = nil;
   }
   if (self.hasBLookCardTurn) {
     hashCode = hashCode * 31 + [[NSNumber numberWithInteger:self.bLookCardTurn] hash];
+  }
+  if (self.hasBFiveCardsOmaha) {
+    hashCode = hashCode * 31 + [[NSNumber numberWithInteger:self.bFiveCardsOmaha] hash];
   }
   hashCode = hashCode * 31 + [self.unknownFields hash];
   return hashCode;
@@ -59559,6 +59674,9 @@ static CSCreateQuickGameRoom* defaultCSCreateQuickGameRoomInstance = nil;
   }
   if (other.hasBLookCardTurn) {
     [self setBLookCardTurn:other.bLookCardTurn];
+  }
+  if (other.hasBFiveCardsOmaha) {
+    [self setBFiveCardsOmaha:other.bFiveCardsOmaha];
   }
   [self mergeUnknownFields:other.unknownFields];
   return self;
@@ -59709,6 +59827,10 @@ static CSCreateQuickGameRoom* defaultCSCreateQuickGameRoomInstance = nil;
       }
       case 240: {
         [self setBLookCardTurn:[input readInt32]];
+        break;
+      }
+      case 248: {
+        [self setBFiveCardsOmaha:[input readInt32]];
         break;
       }
     }
@@ -60192,6 +60314,22 @@ static CSCreateQuickGameRoom* defaultCSCreateQuickGameRoomInstance = nil;
 - (CSCreateQuickGameRoomBuilder*) clearBLookCardTurn {
   result.hasBLookCardTurn = NO;
   result.bLookCardTurn = 0;
+  return self;
+}
+- (BOOL) hasBFiveCardsOmaha {
+  return result.hasBFiveCardsOmaha;
+}
+- (SInt32) bFiveCardsOmaha {
+  return result.bFiveCardsOmaha;
+}
+- (CSCreateQuickGameRoomBuilder*) setBFiveCardsOmaha:(SInt32) value {
+  result.hasBFiveCardsOmaha = YES;
+  result.bFiveCardsOmaha = value;
+  return self;
+}
+- (CSCreateQuickGameRoomBuilder*) clearBFiveCardsOmaha {
+  result.hasBFiveCardsOmaha = NO;
+  result.bFiveCardsOmaha = 0;
   return self;
 }
 @end

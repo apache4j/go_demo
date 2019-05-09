@@ -864,8 +864,8 @@ message UpddateCreditClubFrozenResponse{
 message SetLoseThresholdRequest{
     required int64 lClubID = 1;
     required int64 lLeagueID =2; 
-    optional int64 lAllowloseNum = 3;                                   //当前值为默认值时 lAllowloseNum为要设置为改置  当前不为默认值 lAllowloseNum 为增量操作。  
-    
+    optional int64 lAllowloseNum = 3;                                   //亏损固定值 默认值0
+    optional int64 lTotalLoseNum = 4;                                   //亏损总值  默认值0
 }
 message SetLoseThresholdResponse{
      required int32 iErrorCode = 1;                                      //成功码 0成功
@@ -944,6 +944,7 @@ message SetLeagueDispatchRequest{
     required int64 lLeagueID =1; 
     optional double dWinBackNum =2;                                    //-1 为不修改
     optional double dLoseBackNum =3;                                   //-1 为不修改
+    optional int32  iType =4 ;                                         //0 德州系上下比例 1 大菠萝上下比例
 }
 message SetLeagueDispatchResponse{
     required int32 iErrorCode = 1;                                    //成功码 0成功          
@@ -1072,7 +1073,7 @@ message UpdateUserCreditInGameRequest{
     optional int64 lRoomid = 6;                                        //游戏服调用时 需传入
     optional int64 lHandid = 7;                                        //游戏服调用时 需传入
     optional GAME_ROOM_TYPE eGameRoomType = 8;                         //游戏类型
-    optional int64 iType=9;                                            //操作类型预留字段  1买入 2站起 3坐下 4卸码  5结算 6俱乐部修改 7野保险下注 8野保险盈利 9牛仔上庄 10牛仔下庄 
+    optional int64 iType=9;                                            //操作类型预留字段  1买入 2站起 3坐下 4卸码  5结算 6俱乐部修改 7野保险下注 8野保险失效 9 野保险赢取  10牛仔上庄 11牛仔下庄 
     optional string sRoomName=10;                                      //房间名
 
     optional int32 bForceBuyin=11;                                     //是否强制买入(玩家币可扣为负) 0关闭 1开启
@@ -1479,6 +1480,20 @@ message SystemUpdateUserCreditResponse{
 }
 
 
+message SystemUpdateLeagueCreditRequest{
+    optional int64 lLeagueID = 1;                                       //联盟id                               
+    optional int64 lOperateID =2;                                       //操作人id
+    optional string sOperateName = 3;                                   //操作人姓名
+    optional double dChangeDcredit = 4;                                 //余额增减
+}
+
+message SystemUpdateLeagueCreditResponse{
+    required int32 iErrorCode = 1;                                      //成功码
+    optional LeagueBaseInfo stLeagueBaseInfo=2;                  
+}
+
+
+
 
 //设置玩家为代理玩家
 message setAgentUserRequest
@@ -1675,6 +1690,7 @@ service ClubService {
 
     rpc debugGetCreditLeagueInfo(DebugGetCreditLeagueInfoRequest) returns(DebugGetCreditLeagueInfoResponse);
     rpc systemUpdateUserCredit(SystemUpdateUserCreditRequest) returns(SystemUpdateUserCreditResponse);
+    rpc systemUpdateLeagueCredit(SystemUpdateLeagueCreditRequest) returns(SystemUpdateLeagueCreditResponse);
 };
 
 option java_generic_services = true;

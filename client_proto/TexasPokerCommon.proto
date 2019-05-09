@@ -441,7 +441,8 @@ enum ERROR_CODE_TYPE{
     ERROR_CODE_TYPE_USER_HAS_BEAN_FROZEN =143;              //您已被冻结，请联系管理员
     ERROR_CODE_TYPE_ONLY_LEAGUE_MANAGER_UNFROZEN =144;      //只有联盟管理员能解冻
     ERROR_CODE_TYPE_VPIP_LIMIT_CAN_NOT_BUYIN =145;          //不能入桌 本桌入池率不得低于x%
-    ERROR_CODE_TYPE_BET_LIMIT =146;                         //此区域下注限红,无法下注 野保险使用
+    ERROR_CODE_TYPE_BET_LIMIT =146;                         //此区域下注限红,无法下注 
+    ERROR_CODE_TYPE_CAN_NOT_SPEAK_NO_LEAGUECOIN =147;       //您在本联盟没有联盟币，请补充联盟币后发言
 
 
     ERROR_CODE_TYPE_MINI_GAME_INVALID_USER = 9001;          //非法用户
@@ -540,7 +541,7 @@ message ClubBaseInfo{
     optional int64 lCrbLeagueShareNum=36;                               //加勒比联盟分成，带小数
     optional int32 iCreditStatus=37;                                    //加勒比授信状态，1表示授信被封
     optional int64 lPotBackRate=38;                                     //底池抽水模式 俱乐部设置比例
-    optional int64 lReferLimitLose=39;                                  //设置参考的当前允许亏损值
+    optional int64 lReferLimitLose=39;                                  //设置参考的亏损总值
 }
 
 
