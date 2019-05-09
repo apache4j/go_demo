@@ -905,6 +905,7 @@ enum BET_POSITION{
     BET_POSITION_HAND_CARD_ONE_PAIR = 13;                                // 一对
     BET_POSITION_HAND_CARD_FLUSH_STRAIGHT = 14;                          // 连牌同花
     BET_POSITION_HAND_CARD_DOUBLE_ACE = 15;                              // 对A
+    BET_POSITION_HAND_CARD_FLUSH_OR_STRAIGHT_OR_FLUSH_STRAIGHT = 16;     // 同花、连牌、连牌同花
     // 获胜者牌型
     BET_POSITION_WIN_CARD_HIGH_CARD_OR_ONE_PAIR = 21;                    // 高牌一对
     BET_POSITION_WIN_CARD_TWO_PAIR = 22;                                 // 两对
