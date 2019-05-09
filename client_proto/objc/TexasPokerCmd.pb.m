@@ -432,6 +432,7 @@ BOOL TEXAS_CMDIsValidValue(TEXAS_CMD value) {
     case TEXAS_CMDCmdScpushFlopLottoLiveInfo:
     case TEXAS_CMDCmdScpushFlopLottoLiveInfoLite:
     case TEXAS_CMDCmdCsgetPokerBullHandResultByRoomId:
+    case TEXAS_CMDCmdCssetUserLbuyinClubId:
     case TEXAS_CMDCmdScregisterRsp:
     case TEXAS_CMDCmdScuploadPhoneNumberRsp:
     case TEXAS_CMDCmdScuploadVerifyCodeRsp:
@@ -841,6 +842,7 @@ BOOL TEXAS_CMDIsValidValue(TEXAS_CMD value) {
     case TEXAS_CMDCmdCspushFlopLottoLiveInfoRsp:
     case TEXAS_CMDCmdCspushFlopLottoLiveInfoLiteRsp:
     case TEXAS_CMDCmdScgetPokerBullHandResultByRoomIdRsp:
+    case TEXAS_CMDCmdScsetUserLbuyinClubIdRsp:
     case TEXAS_CMDCmdCsminiGameStart:
     case TEXAS_CMDCmdCsminiGameChange:
     case TEXAS_CMDCmdCsminiGameDouble:

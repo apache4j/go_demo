@@ -743,7 +743,9 @@ enum CREDIT_MSG_TYPE
     CREDIT_MSG_TYPE_USER_WIN = 23;                  //赔付
     CREDIT_MSG_TYPE_USER_BACK_CREDIT = 24;          //用户反水
     CREDIT_MSG_TYPE_USER_FLOPLOTTO = 25;            //用户野保险牌局   channel 1下注 2赢取 3失效
-    CREDIT_MSG_TYPE_FLOPLOTTO_DISPATCH =26;         //野保险再分配     channel 0 普通 1 老板号
+    CREDIT_MSG_TYPE_FLOPLOTTO_DISPATCH =26;         //野保险再分配     
+    CREDIT_MSG_TYPE_OFC_DISPATCH =27;               //大菠萝再分配 
+    CREDIT_MSG_TYPE_LEAGUE_OFC_DRAW =28;            //大菠萝联盟抽水 
 };
 //联盟币变化记录
 message CreditMsgData 
@@ -774,6 +776,8 @@ message CreditMsgData
     optional string lExtraUserShowID = 24;
     optional string lExtraUserName = 25;          
     optional int64 lHandID = 26;                    //手数id
+    optional int64 id = 27;                         //数据库记录id
+    optional int32 iDataType = 28;                  //数据统计字段  1 为老板号
 }
 
 //玩家拉取联盟币详情页

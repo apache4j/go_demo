@@ -88,6 +88,13 @@ message FlopLottoPatternWin {
     required FLOP_LOTTO_BET_CURRENCY eFlopLottoBetCurrency = 3;
 }
 
+// 玩家每手盈利
+message FlopLottoUserHandResult{
+    required int64 lHandId = 1; //手数
+    required int64 lCoinBalance = 3; // 游戏币盈利
+    required int64 lCreditBalance = 4; // 联盟币盈利
+}
+
 ///////////////////////////////////////////////////////////////////////////
 // 动作命令交互
 ///////////////////////////////////////////////////////////////////////////
@@ -119,6 +126,7 @@ message SCGetFlopLottoGameInfoRsp {
     optional FlopLottoGameInfo stFlopLottoGameInfo = 1;
     required ERROR_CODE_TYPE eErrCode = 2;
     required int64 lRoomId = 3;
+    optional int64 LBuyinClubId = 4; // 玩家买入俱乐部
 }
 
 // 拉取游戏实时信息
@@ -146,6 +154,7 @@ message SCGetFlopLottoHistoryGamesRsp {
     repeated int32 iPatternMissingTimes = 2; // 牌型未出现次数，索引为 FLOP_PATTERN_TYPE.ordinal()
     required ERROR_CODE_TYPE eErrCode = 3;
     required int64 lRoomId = 4;
+    repeated FlopLottoUserHandResult vFlopLottoUserHandResult = 5; //当前玩家每手盈利
 }
 
 // 下发高额赢取数据
@@ -162,9 +171,9 @@ message CSPushFlopLottoHighStakeWinRsp {
 message SCPushFlopLottoGameState {
     required int64 lRoomId = 1;
     required FlopLottoGameInfo stFlopLottoGameInfo = 2;
-    optional FlopLottoUserResult vFlopLottoUserResults = 3; //玩家结算后结果
+    repeated FlopLottoUserResult vFlopLottoUserResults = 3; //所有玩家结算后结果
     repeated FLOP_PATTERN_TYPE vWinFlopPatternType = 4; //获胜区域
-    optional FlopLottoUserResult vFlopLottoUserResultsBet = 5; //玩家下注结果
+    repeated FlopLottoUserResult vFlopLottoUserResultsBet = 5; //所有玩家下注结果
     optional FlopLottoRoundHistory stLastFlopLottoRoundHistory = 6; // Flop 牌面
     optional int32 bEffective = 7; //本轮下注是否有效 默认0 有效  1无效
     optional int64 lHandId = 8; //手数
@@ -208,6 +217,19 @@ message CSHelloFlopLotto {
 message SCHelloFlopLottoRsp {
     required ERROR_CODE_TYPE eErrCode = 1;
     required int64 lRoomId = 2;
+}
+
+// 设置玩家买入俱乐部
+message CSSetUserLBuyinClubId {
+    required int64 lUuid = 1;
+    required int64 lRoomId = 2;
+    required int64 LBuyinClubId = 3; // 玩家买入俱乐部
+}
+
+message SCSetUserLBuyinClubIdRsp {
+    required ERROR_CODE_TYPE eErrCode = 1;
+    required int64 lRoomId = 2;
+    required int64 LBuyinClubId = 3; // 玩家买入俱乐部
 }
 
 

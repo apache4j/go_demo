@@ -415,9 +415,9 @@ message PushFlopLottoGameStateRequest{
     required int64 lRoomId = 1;
     required int64 uuid=2;   
     required FlopLottoGameInfo stFlopLottoGameInfo = 3;
-    optional FlopLottoUserResult vFlopLottoUserResults = 4; //玩家结算后结果
+    repeated FlopLottoUserResult vFlopLottoUserResults = 4; //所有玩家结算后结果
     repeated FLOP_PATTERN_TYPE vWinFlopPatternType = 5; //获胜区域
-    optional FlopLottoUserResult vFlopLottoUserResultsBet = 6; //玩家下注结果
+    repeated FlopLottoUserResult vFlopLottoUserResultsBet = 6; //所有玩家下注结果
     optional FlopLottoRoundHistory stLastFlopLottoRoundHistory = 7; // Flop 牌面
     optional int32 bEffective = 8; //本轮下注是否有效 默认0 有效  1无效
     optional int64 lHandId = 9; //手数

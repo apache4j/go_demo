@@ -17,6 +17,7 @@ message CreateFlopLottoRequest{
     optional int64 lBlinds = 5; //盲注
     optional string strRoomName = 6; //房间名称
     optional int32 iType = 7; //1快速局 2俱乐部局 3联盟局
+    optional int32 iGameType = 8; //游戏类型 1 德州奥马哈 2 短牌
 };
 
 message CreateFlopLottoResponse{
@@ -73,6 +74,7 @@ message GetFlopLottoGameInfoRequest{
 message GetFlopLottoGameInfoResponse{
     optional FlopLottoGameInfo stFlopLottoGameInfo = 1;
     required ERROR_CODE_TYPE eErrorCodeType = 2;
+    optional int64 LBuyinClubId = 3; // 玩家买入俱乐部
 }
 
 // 拉取野保险实时信息
@@ -98,6 +100,7 @@ message GetFlopLottoHistoryGamesResponse{
     repeated FlopLottoRoundHistory vFlopLottoRoundHistories = 1;
     repeated int32 iPatternMissingTimes = 2; // 牌型未出现次数，索引为 FLOP_PATTERN_TYPE.ordinal()
     required ERROR_CODE_TYPE eErrorCodeType = 3;
+    repeated FlopLottoUserHandResult vFlopLottoUserHandResult = 4; //当前玩家每手盈利
 }
 
 // HelloGame检测
@@ -140,6 +143,28 @@ message HelloStandUpResponse{
     required ERROR_CODE_TYPE eErrorCodeType = 1;
 }
 
+// 刷新下注超时重新计时  游戏服在每次start状态时调用
+message RefreshBetTimeOutRequest{
+    required int64 lRoomId = 1;
+}
+
+message RefreshBetTimeOutResponse{
+    required ERROR_CODE_TYPE eErrorCodeType = 1;
+}
+
+// 设置玩家买入俱乐部
+message SetUserLBuyinClubIdRequest{
+    required int64 lUuid = 1;
+    required int64 lRoomId = 2;
+    required int64 LBuyinClubId = 3; // 玩家买入俱乐部
+}
+
+message SetUserLBuyinClubIdResponse{
+    required ERROR_CODE_TYPE eErrCode = 1;
+    required int64 lRoomId = 2;
+    required int64 LBuyinClubId = 3; // 玩家买入俱乐部
+}
+
 service FlopLottoGameService {
     rpc createFlopLotto(CreateFlopLottoRequest) returns (CreateFlopLottoResponse);
     rpc pushFlopLottoCards(PushFlopLottoCardsRequest) returns (PushFlopLottoCardsResponse);
@@ -152,6 +177,8 @@ service FlopLottoGameService {
     rpc helloFlopLotto(HelloFlopLottoRequest) returns(HelloFlopLottoResponse);
     rpc helloSitDown(HelloSitDownRequest) returns(HelloSitDownResponse);
     rpc helloStandUp(HelloStandUpRequest) returns(HelloStandUpResponse);
+    rpc refreshBetTimeOut(RefreshBetTimeOutRequest) returns(RefreshBetTimeOutResponse);
+    rpc setUserLBuyinClubId(SetUserLBuyinClubIdRequest) returns(SetUserLBuyinClubIdResponse);
 }
 
 option java_generic_services = true;

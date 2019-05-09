@@ -9437,6 +9437,23 @@ public final class TexasPokerFlopLotto {
      * <code>required int64 lRoomId = 3;</code>
      */
     long getLRoomId();
+
+    /**
+     * <code>optional int64 LBuyinClubId = 4;</code>
+     *
+     * <pre>
+     * 玩家买入俱乐部
+     * </pre>
+     */
+    boolean hasLBuyinClubId();
+    /**
+     * <code>optional int64 LBuyinClubId = 4;</code>
+     *
+     * <pre>
+     * 玩家买入俱乐部
+     * </pre>
+     */
+    long getLBuyinClubId();
   }
   /**
    * Protobuf type {@code texaspoker.SCGetFlopLottoGameInfoRsp}
@@ -9517,6 +9534,11 @@ public final class TexasPokerFlopLotto {
             case 24: {
               bitField0_ |= 0x00000004;
               lRoomId_ = input.readInt64();
+              break;
+            }
+            case 32: {
+              bitField0_ |= 0x00000008;
+              lBuyinClubId_ = input.readInt64();
               break;
             }
           }
@@ -9610,10 +9632,34 @@ public final class TexasPokerFlopLotto {
       return lRoomId_;
     }
 
+    public static final int LBUYINCLUBID_FIELD_NUMBER = 4;
+    private long lBuyinClubId_;
+    /**
+     * <code>optional int64 LBuyinClubId = 4;</code>
+     *
+     * <pre>
+     * 玩家买入俱乐部
+     * </pre>
+     */
+    public boolean hasLBuyinClubId() {
+      return ((bitField0_ & 0x00000008) == 0x00000008);
+    }
+    /**
+     * <code>optional int64 LBuyinClubId = 4;</code>
+     *
+     * <pre>
+     * 玩家买入俱乐部
+     * </pre>
+     */
+    public long getLBuyinClubId() {
+      return lBuyinClubId_;
+    }
+
     private void initFields() {
       stFlopLottoGameInfo_ = com.texaspoker.moment.TexasPokerFlopLotto.FlopLottoGameInfo.getDefaultInstance();
       eErrCode_ = com.texaspoker.moment.TexasPokerCommon.ERROR_CODE_TYPE.ERROR_CODE_TYPE_SUCCESS;
       lRoomId_ = 0L;
+      lBuyinClubId_ = 0L;
     }
     private byte memoizedIsInitialized = -1;
     public final boolean isInitialized() {
@@ -9651,6 +9697,9 @@ public final class TexasPokerFlopLotto {
       if (((bitField0_ & 0x00000004) == 0x00000004)) {
         output.writeInt64(3, lRoomId_);
       }
+      if (((bitField0_ & 0x00000008) == 0x00000008)) {
+        output.writeInt64(4, lBuyinClubId_);
+      }
       getUnknownFields().writeTo(output);
     }
 
@@ -9671,6 +9720,10 @@ public final class TexasPokerFlopLotto {
       if (((bitField0_ & 0x00000004) == 0x00000004)) {
         size += com.google.protobuf.CodedOutputStream
           .computeInt64Size(3, lRoomId_);
+      }
+      if (((bitField0_ & 0x00000008) == 0x00000008)) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeInt64Size(4, lBuyinClubId_);
       }
       size += getUnknownFields().getSerializedSize();
       memoizedSerializedSize = size;
@@ -9800,6 +9853,8 @@ public final class TexasPokerFlopLotto {
         bitField0_ = (bitField0_ & ~0x00000002);
         lRoomId_ = 0L;
         bitField0_ = (bitField0_ & ~0x00000004);
+        lBuyinClubId_ = 0L;
+        bitField0_ = (bitField0_ & ~0x00000008);
         return this;
       }
 
@@ -9844,6 +9899,10 @@ public final class TexasPokerFlopLotto {
           to_bitField0_ |= 0x00000004;
         }
         result.lRoomId_ = lRoomId_;
+        if (((from_bitField0_ & 0x00000008) == 0x00000008)) {
+          to_bitField0_ |= 0x00000008;
+        }
+        result.lBuyinClubId_ = lBuyinClubId_;
         result.bitField0_ = to_bitField0_;
         onBuilt();
         return result;
@@ -9868,6 +9927,9 @@ public final class TexasPokerFlopLotto {
         }
         if (other.hasLRoomId()) {
           setLRoomId(other.getLRoomId());
+        }
+        if (other.hasLBuyinClubId()) {
+          setLBuyinClubId(other.getLBuyinClubId());
         }
         this.mergeUnknownFields(other.getUnknownFields());
         return this;
@@ -10089,6 +10151,54 @@ public final class TexasPokerFlopLotto {
       public Builder clearLRoomId() {
         bitField0_ = (bitField0_ & ~0x00000004);
         lRoomId_ = 0L;
+        onChanged();
+        return this;
+      }
+
+      private long lBuyinClubId_ ;
+      /**
+       * <code>optional int64 LBuyinClubId = 4;</code>
+       *
+       * <pre>
+       * 玩家买入俱乐部
+       * </pre>
+       */
+      public boolean hasLBuyinClubId() {
+        return ((bitField0_ & 0x00000008) == 0x00000008);
+      }
+      /**
+       * <code>optional int64 LBuyinClubId = 4;</code>
+       *
+       * <pre>
+       * 玩家买入俱乐部
+       * </pre>
+       */
+      public long getLBuyinClubId() {
+        return lBuyinClubId_;
+      }
+      /**
+       * <code>optional int64 LBuyinClubId = 4;</code>
+       *
+       * <pre>
+       * 玩家买入俱乐部
+       * </pre>
+       */
+      public Builder setLBuyinClubId(long value) {
+        bitField0_ |= 0x00000008;
+        lBuyinClubId_ = value;
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>optional int64 LBuyinClubId = 4;</code>
+       *
+       * <pre>
+       * 玩家买入俱乐部
+       * </pre>
+       */
+      public Builder clearLBuyinClubId() {
+        bitField0_ = (bitField0_ & ~0x00000008);
+        lBuyinClubId_ = 0L;
         onChanged();
         return this;
       }
@@ -14455,29 +14565,48 @@ public final class TexasPokerFlopLotto {
     com.texaspoker.moment.TexasPokerFlopLotto.FlopLottoGameInfoOrBuilder getStFlopLottoGameInfoOrBuilder();
 
     /**
-     * <code>optional .texaspoker.FlopLottoUserResult vFlopLottoUserResults = 3;</code>
+     * <code>repeated .texaspoker.FlopLottoUserResult vFlopLottoUserResults = 3;</code>
      *
      * <pre>
-     *玩家结算后结果
+     *所有玩家结算后结果
      * </pre>
      */
-    boolean hasVFlopLottoUserResults();
+    java.util.List<com.texaspoker.moment.TexasPokerFlopLotto.FlopLottoUserResult> 
+        getVFlopLottoUserResultsList();
     /**
-     * <code>optional .texaspoker.FlopLottoUserResult vFlopLottoUserResults = 3;</code>
+     * <code>repeated .texaspoker.FlopLottoUserResult vFlopLottoUserResults = 3;</code>
      *
      * <pre>
-     *玩家结算后结果
+     *所有玩家结算后结果
      * </pre>
      */
-    com.texaspoker.moment.TexasPokerFlopLotto.FlopLottoUserResult getVFlopLottoUserResults();
+    com.texaspoker.moment.TexasPokerFlopLotto.FlopLottoUserResult getVFlopLottoUserResults(int index);
     /**
-     * <code>optional .texaspoker.FlopLottoUserResult vFlopLottoUserResults = 3;</code>
+     * <code>repeated .texaspoker.FlopLottoUserResult vFlopLottoUserResults = 3;</code>
      *
      * <pre>
-     *玩家结算后结果
+     *所有玩家结算后结果
      * </pre>
      */
-    com.texaspoker.moment.TexasPokerFlopLotto.FlopLottoUserResultOrBuilder getVFlopLottoUserResultsOrBuilder();
+    int getVFlopLottoUserResultsCount();
+    /**
+     * <code>repeated .texaspoker.FlopLottoUserResult vFlopLottoUserResults = 3;</code>
+     *
+     * <pre>
+     *所有玩家结算后结果
+     * </pre>
+     */
+    java.util.List<? extends com.texaspoker.moment.TexasPokerFlopLotto.FlopLottoUserResultOrBuilder> 
+        getVFlopLottoUserResultsOrBuilderList();
+    /**
+     * <code>repeated .texaspoker.FlopLottoUserResult vFlopLottoUserResults = 3;</code>
+     *
+     * <pre>
+     *所有玩家结算后结果
+     * </pre>
+     */
+    com.texaspoker.moment.TexasPokerFlopLotto.FlopLottoUserResultOrBuilder getVFlopLottoUserResultsOrBuilder(
+        int index);
 
     /**
      * <code>repeated .texaspoker.FLOP_PATTERN_TYPE vWinFlopPatternType = 4;</code>
@@ -14505,29 +14634,48 @@ public final class TexasPokerFlopLotto {
     com.texaspoker.moment.TexasPokerFlopLotto.FLOP_PATTERN_TYPE getVWinFlopPatternType(int index);
 
     /**
-     * <code>optional .texaspoker.FlopLottoUserResult vFlopLottoUserResultsBet = 5;</code>
+     * <code>repeated .texaspoker.FlopLottoUserResult vFlopLottoUserResultsBet = 5;</code>
      *
      * <pre>
-     *玩家下注结果
+     *所有玩家下注结果
      * </pre>
      */
-    boolean hasVFlopLottoUserResultsBet();
+    java.util.List<com.texaspoker.moment.TexasPokerFlopLotto.FlopLottoUserResult> 
+        getVFlopLottoUserResultsBetList();
     /**
-     * <code>optional .texaspoker.FlopLottoUserResult vFlopLottoUserResultsBet = 5;</code>
+     * <code>repeated .texaspoker.FlopLottoUserResult vFlopLottoUserResultsBet = 5;</code>
      *
      * <pre>
-     *玩家下注结果
+     *所有玩家下注结果
      * </pre>
      */
-    com.texaspoker.moment.TexasPokerFlopLotto.FlopLottoUserResult getVFlopLottoUserResultsBet();
+    com.texaspoker.moment.TexasPokerFlopLotto.FlopLottoUserResult getVFlopLottoUserResultsBet(int index);
     /**
-     * <code>optional .texaspoker.FlopLottoUserResult vFlopLottoUserResultsBet = 5;</code>
+     * <code>repeated .texaspoker.FlopLottoUserResult vFlopLottoUserResultsBet = 5;</code>
      *
      * <pre>
-     *玩家下注结果
+     *所有玩家下注结果
      * </pre>
      */
-    com.texaspoker.moment.TexasPokerFlopLotto.FlopLottoUserResultOrBuilder getVFlopLottoUserResultsBetOrBuilder();
+    int getVFlopLottoUserResultsBetCount();
+    /**
+     * <code>repeated .texaspoker.FlopLottoUserResult vFlopLottoUserResultsBet = 5;</code>
+     *
+     * <pre>
+     *所有玩家下注结果
+     * </pre>
+     */
+    java.util.List<? extends com.texaspoker.moment.TexasPokerFlopLotto.FlopLottoUserResultOrBuilder> 
+        getVFlopLottoUserResultsBetOrBuilderList();
+    /**
+     * <code>repeated .texaspoker.FlopLottoUserResult vFlopLottoUserResultsBet = 5;</code>
+     *
+     * <pre>
+     *所有玩家下注结果
+     * </pre>
+     */
+    com.texaspoker.moment.TexasPokerFlopLotto.FlopLottoUserResultOrBuilder getVFlopLottoUserResultsBetOrBuilder(
+        int index);
 
     /**
      * <code>optional .texaspoker.FlopLottoRoundHistory stLastFlopLottoRoundHistory = 6;</code>
@@ -14663,16 +14811,11 @@ public final class TexasPokerFlopLotto {
               break;
             }
             case 26: {
-              com.texaspoker.moment.TexasPokerFlopLotto.FlopLottoUserResult.Builder subBuilder = null;
-              if (((bitField0_ & 0x00000004) == 0x00000004)) {
-                subBuilder = vFlopLottoUserResults_.toBuilder();
+              if (!((mutable_bitField0_ & 0x00000004) == 0x00000004)) {
+                vFlopLottoUserResults_ = new java.util.ArrayList<com.texaspoker.moment.TexasPokerFlopLotto.FlopLottoUserResult>();
+                mutable_bitField0_ |= 0x00000004;
               }
-              vFlopLottoUserResults_ = input.readMessage(com.texaspoker.moment.TexasPokerFlopLotto.FlopLottoUserResult.PARSER, extensionRegistry);
-              if (subBuilder != null) {
-                subBuilder.mergeFrom(vFlopLottoUserResults_);
-                vFlopLottoUserResults_ = subBuilder.buildPartial();
-              }
-              bitField0_ |= 0x00000004;
+              vFlopLottoUserResults_.add(input.readMessage(com.texaspoker.moment.TexasPokerFlopLotto.FlopLottoUserResult.PARSER, extensionRegistry));
               break;
             }
             case 32: {
@@ -14709,21 +14852,16 @@ public final class TexasPokerFlopLotto {
               break;
             }
             case 42: {
-              com.texaspoker.moment.TexasPokerFlopLotto.FlopLottoUserResult.Builder subBuilder = null;
-              if (((bitField0_ & 0x00000008) == 0x00000008)) {
-                subBuilder = vFlopLottoUserResultsBet_.toBuilder();
+              if (!((mutable_bitField0_ & 0x00000010) == 0x00000010)) {
+                vFlopLottoUserResultsBet_ = new java.util.ArrayList<com.texaspoker.moment.TexasPokerFlopLotto.FlopLottoUserResult>();
+                mutable_bitField0_ |= 0x00000010;
               }
-              vFlopLottoUserResultsBet_ = input.readMessage(com.texaspoker.moment.TexasPokerFlopLotto.FlopLottoUserResult.PARSER, extensionRegistry);
-              if (subBuilder != null) {
-                subBuilder.mergeFrom(vFlopLottoUserResultsBet_);
-                vFlopLottoUserResultsBet_ = subBuilder.buildPartial();
-              }
-              bitField0_ |= 0x00000008;
+              vFlopLottoUserResultsBet_.add(input.readMessage(com.texaspoker.moment.TexasPokerFlopLotto.FlopLottoUserResult.PARSER, extensionRegistry));
               break;
             }
             case 50: {
               com.texaspoker.moment.TexasPokerFlopLotto.FlopLottoRoundHistory.Builder subBuilder = null;
-              if (((bitField0_ & 0x00000010) == 0x00000010)) {
+              if (((bitField0_ & 0x00000004) == 0x00000004)) {
                 subBuilder = stLastFlopLottoRoundHistory_.toBuilder();
               }
               stLastFlopLottoRoundHistory_ = input.readMessage(com.texaspoker.moment.TexasPokerFlopLotto.FlopLottoRoundHistory.PARSER, extensionRegistry);
@@ -14731,16 +14869,16 @@ public final class TexasPokerFlopLotto {
                 subBuilder.mergeFrom(stLastFlopLottoRoundHistory_);
                 stLastFlopLottoRoundHistory_ = subBuilder.buildPartial();
               }
-              bitField0_ |= 0x00000010;
+              bitField0_ |= 0x00000004;
               break;
             }
             case 56: {
-              bitField0_ |= 0x00000020;
+              bitField0_ |= 0x00000008;
               bEffective_ = input.readInt32();
               break;
             }
             case 64: {
-              bitField0_ |= 0x00000040;
+              bitField0_ |= 0x00000010;
               lHandId_ = input.readInt64();
               break;
             }
@@ -14752,8 +14890,14 @@ public final class TexasPokerFlopLotto {
         throw new com.google.protobuf.InvalidProtocolBufferException(
             e.getMessage()).setUnfinishedMessage(this);
       } finally {
+        if (((mutable_bitField0_ & 0x00000004) == 0x00000004)) {
+          vFlopLottoUserResults_ = java.util.Collections.unmodifiableList(vFlopLottoUserResults_);
+        }
         if (((mutable_bitField0_ & 0x00000008) == 0x00000008)) {
           vWinFlopPatternType_ = java.util.Collections.unmodifiableList(vWinFlopPatternType_);
+        }
+        if (((mutable_bitField0_ & 0x00000010) == 0x00000010)) {
+          vFlopLottoUserResultsBet_ = java.util.Collections.unmodifiableList(vFlopLottoUserResultsBet_);
         }
         this.unknownFields = unknownFields.build();
         makeExtensionsImmutable();
@@ -14824,36 +14968,58 @@ public final class TexasPokerFlopLotto {
     }
 
     public static final int VFLOPLOTTOUSERRESULTS_FIELD_NUMBER = 3;
-    private com.texaspoker.moment.TexasPokerFlopLotto.FlopLottoUserResult vFlopLottoUserResults_;
+    private java.util.List<com.texaspoker.moment.TexasPokerFlopLotto.FlopLottoUserResult> vFlopLottoUserResults_;
     /**
-     * <code>optional .texaspoker.FlopLottoUserResult vFlopLottoUserResults = 3;</code>
+     * <code>repeated .texaspoker.FlopLottoUserResult vFlopLottoUserResults = 3;</code>
      *
      * <pre>
-     *玩家结算后结果
+     *所有玩家结算后结果
      * </pre>
      */
-    public boolean hasVFlopLottoUserResults() {
-      return ((bitField0_ & 0x00000004) == 0x00000004);
-    }
-    /**
-     * <code>optional .texaspoker.FlopLottoUserResult vFlopLottoUserResults = 3;</code>
-     *
-     * <pre>
-     *玩家结算后结果
-     * </pre>
-     */
-    public com.texaspoker.moment.TexasPokerFlopLotto.FlopLottoUserResult getVFlopLottoUserResults() {
+    public java.util.List<com.texaspoker.moment.TexasPokerFlopLotto.FlopLottoUserResult> getVFlopLottoUserResultsList() {
       return vFlopLottoUserResults_;
     }
     /**
-     * <code>optional .texaspoker.FlopLottoUserResult vFlopLottoUserResults = 3;</code>
+     * <code>repeated .texaspoker.FlopLottoUserResult vFlopLottoUserResults = 3;</code>
      *
      * <pre>
-     *玩家结算后结果
+     *所有玩家结算后结果
      * </pre>
      */
-    public com.texaspoker.moment.TexasPokerFlopLotto.FlopLottoUserResultOrBuilder getVFlopLottoUserResultsOrBuilder() {
+    public java.util.List<? extends com.texaspoker.moment.TexasPokerFlopLotto.FlopLottoUserResultOrBuilder> 
+        getVFlopLottoUserResultsOrBuilderList() {
       return vFlopLottoUserResults_;
+    }
+    /**
+     * <code>repeated .texaspoker.FlopLottoUserResult vFlopLottoUserResults = 3;</code>
+     *
+     * <pre>
+     *所有玩家结算后结果
+     * </pre>
+     */
+    public int getVFlopLottoUserResultsCount() {
+      return vFlopLottoUserResults_.size();
+    }
+    /**
+     * <code>repeated .texaspoker.FlopLottoUserResult vFlopLottoUserResults = 3;</code>
+     *
+     * <pre>
+     *所有玩家结算后结果
+     * </pre>
+     */
+    public com.texaspoker.moment.TexasPokerFlopLotto.FlopLottoUserResult getVFlopLottoUserResults(int index) {
+      return vFlopLottoUserResults_.get(index);
+    }
+    /**
+     * <code>repeated .texaspoker.FlopLottoUserResult vFlopLottoUserResults = 3;</code>
+     *
+     * <pre>
+     *所有玩家结算后结果
+     * </pre>
+     */
+    public com.texaspoker.moment.TexasPokerFlopLotto.FlopLottoUserResultOrBuilder getVFlopLottoUserResultsOrBuilder(
+        int index) {
+      return vFlopLottoUserResults_.get(index);
     }
 
     public static final int VWINFLOPPATTERNTYPE_FIELD_NUMBER = 4;
@@ -14890,36 +15056,58 @@ public final class TexasPokerFlopLotto {
     }
 
     public static final int VFLOPLOTTOUSERRESULTSBET_FIELD_NUMBER = 5;
-    private com.texaspoker.moment.TexasPokerFlopLotto.FlopLottoUserResult vFlopLottoUserResultsBet_;
+    private java.util.List<com.texaspoker.moment.TexasPokerFlopLotto.FlopLottoUserResult> vFlopLottoUserResultsBet_;
     /**
-     * <code>optional .texaspoker.FlopLottoUserResult vFlopLottoUserResultsBet = 5;</code>
+     * <code>repeated .texaspoker.FlopLottoUserResult vFlopLottoUserResultsBet = 5;</code>
      *
      * <pre>
-     *玩家下注结果
+     *所有玩家下注结果
      * </pre>
      */
-    public boolean hasVFlopLottoUserResultsBet() {
-      return ((bitField0_ & 0x00000008) == 0x00000008);
-    }
-    /**
-     * <code>optional .texaspoker.FlopLottoUserResult vFlopLottoUserResultsBet = 5;</code>
-     *
-     * <pre>
-     *玩家下注结果
-     * </pre>
-     */
-    public com.texaspoker.moment.TexasPokerFlopLotto.FlopLottoUserResult getVFlopLottoUserResultsBet() {
+    public java.util.List<com.texaspoker.moment.TexasPokerFlopLotto.FlopLottoUserResult> getVFlopLottoUserResultsBetList() {
       return vFlopLottoUserResultsBet_;
     }
     /**
-     * <code>optional .texaspoker.FlopLottoUserResult vFlopLottoUserResultsBet = 5;</code>
+     * <code>repeated .texaspoker.FlopLottoUserResult vFlopLottoUserResultsBet = 5;</code>
      *
      * <pre>
-     *玩家下注结果
+     *所有玩家下注结果
      * </pre>
      */
-    public com.texaspoker.moment.TexasPokerFlopLotto.FlopLottoUserResultOrBuilder getVFlopLottoUserResultsBetOrBuilder() {
+    public java.util.List<? extends com.texaspoker.moment.TexasPokerFlopLotto.FlopLottoUserResultOrBuilder> 
+        getVFlopLottoUserResultsBetOrBuilderList() {
       return vFlopLottoUserResultsBet_;
+    }
+    /**
+     * <code>repeated .texaspoker.FlopLottoUserResult vFlopLottoUserResultsBet = 5;</code>
+     *
+     * <pre>
+     *所有玩家下注结果
+     * </pre>
+     */
+    public int getVFlopLottoUserResultsBetCount() {
+      return vFlopLottoUserResultsBet_.size();
+    }
+    /**
+     * <code>repeated .texaspoker.FlopLottoUserResult vFlopLottoUserResultsBet = 5;</code>
+     *
+     * <pre>
+     *所有玩家下注结果
+     * </pre>
+     */
+    public com.texaspoker.moment.TexasPokerFlopLotto.FlopLottoUserResult getVFlopLottoUserResultsBet(int index) {
+      return vFlopLottoUserResultsBet_.get(index);
+    }
+    /**
+     * <code>repeated .texaspoker.FlopLottoUserResult vFlopLottoUserResultsBet = 5;</code>
+     *
+     * <pre>
+     *所有玩家下注结果
+     * </pre>
+     */
+    public com.texaspoker.moment.TexasPokerFlopLotto.FlopLottoUserResultOrBuilder getVFlopLottoUserResultsBetOrBuilder(
+        int index) {
+      return vFlopLottoUserResultsBet_.get(index);
     }
 
     public static final int STLASTFLOPLOTTOROUNDHISTORY_FIELD_NUMBER = 6;
@@ -14932,7 +15120,7 @@ public final class TexasPokerFlopLotto {
      * </pre>
      */
     public boolean hasStLastFlopLottoRoundHistory() {
-      return ((bitField0_ & 0x00000010) == 0x00000010);
+      return ((bitField0_ & 0x00000004) == 0x00000004);
     }
     /**
      * <code>optional .texaspoker.FlopLottoRoundHistory stLastFlopLottoRoundHistory = 6;</code>
@@ -14965,7 +15153,7 @@ public final class TexasPokerFlopLotto {
      * </pre>
      */
     public boolean hasBEffective() {
-      return ((bitField0_ & 0x00000020) == 0x00000020);
+      return ((bitField0_ & 0x00000008) == 0x00000008);
     }
     /**
      * <code>optional int32 bEffective = 7;</code>
@@ -14988,7 +15176,7 @@ public final class TexasPokerFlopLotto {
      * </pre>
      */
     public boolean hasLHandId() {
-      return ((bitField0_ & 0x00000040) == 0x00000040);
+      return ((bitField0_ & 0x00000010) == 0x00000010);
     }
     /**
      * <code>optional int64 lHandId = 8;</code>
@@ -15004,9 +15192,9 @@ public final class TexasPokerFlopLotto {
     private void initFields() {
       lRoomId_ = 0L;
       stFlopLottoGameInfo_ = com.texaspoker.moment.TexasPokerFlopLotto.FlopLottoGameInfo.getDefaultInstance();
-      vFlopLottoUserResults_ = com.texaspoker.moment.TexasPokerFlopLotto.FlopLottoUserResult.getDefaultInstance();
+      vFlopLottoUserResults_ = java.util.Collections.emptyList();
       vWinFlopPatternType_ = java.util.Collections.emptyList();
-      vFlopLottoUserResultsBet_ = com.texaspoker.moment.TexasPokerFlopLotto.FlopLottoUserResult.getDefaultInstance();
+      vFlopLottoUserResultsBet_ = java.util.Collections.emptyList();
       stLastFlopLottoRoundHistory_ = com.texaspoker.moment.TexasPokerFlopLotto.FlopLottoRoundHistory.getDefaultInstance();
       bEffective_ = 0;
       lHandId_ = 0L;
@@ -15029,14 +15217,14 @@ public final class TexasPokerFlopLotto {
         memoizedIsInitialized = 0;
         return false;
       }
-      if (hasVFlopLottoUserResults()) {
-        if (!getVFlopLottoUserResults().isInitialized()) {
+      for (int i = 0; i < getVFlopLottoUserResultsCount(); i++) {
+        if (!getVFlopLottoUserResults(i).isInitialized()) {
           memoizedIsInitialized = 0;
           return false;
         }
       }
-      if (hasVFlopLottoUserResultsBet()) {
-        if (!getVFlopLottoUserResultsBet().isInitialized()) {
+      for (int i = 0; i < getVFlopLottoUserResultsBetCount(); i++) {
+        if (!getVFlopLottoUserResultsBet(i).isInitialized()) {
           memoizedIsInitialized = 0;
           return false;
         }
@@ -15054,22 +15242,22 @@ public final class TexasPokerFlopLotto {
       if (((bitField0_ & 0x00000002) == 0x00000002)) {
         output.writeMessage(2, stFlopLottoGameInfo_);
       }
-      if (((bitField0_ & 0x00000004) == 0x00000004)) {
-        output.writeMessage(3, vFlopLottoUserResults_);
+      for (int i = 0; i < vFlopLottoUserResults_.size(); i++) {
+        output.writeMessage(3, vFlopLottoUserResults_.get(i));
       }
       for (int i = 0; i < vWinFlopPatternType_.size(); i++) {
         output.writeEnum(4, vWinFlopPatternType_.get(i).getNumber());
       }
-      if (((bitField0_ & 0x00000008) == 0x00000008)) {
-        output.writeMessage(5, vFlopLottoUserResultsBet_);
+      for (int i = 0; i < vFlopLottoUserResultsBet_.size(); i++) {
+        output.writeMessage(5, vFlopLottoUserResultsBet_.get(i));
       }
-      if (((bitField0_ & 0x00000010) == 0x00000010)) {
+      if (((bitField0_ & 0x00000004) == 0x00000004)) {
         output.writeMessage(6, stLastFlopLottoRoundHistory_);
       }
-      if (((bitField0_ & 0x00000020) == 0x00000020)) {
+      if (((bitField0_ & 0x00000008) == 0x00000008)) {
         output.writeInt32(7, bEffective_);
       }
-      if (((bitField0_ & 0x00000040) == 0x00000040)) {
+      if (((bitField0_ & 0x00000010) == 0x00000010)) {
         output.writeInt64(8, lHandId_);
       }
       getUnknownFields().writeTo(output);
@@ -15089,9 +15277,9 @@ public final class TexasPokerFlopLotto {
         size += com.google.protobuf.CodedOutputStream
           .computeMessageSize(2, stFlopLottoGameInfo_);
       }
-      if (((bitField0_ & 0x00000004) == 0x00000004)) {
+      for (int i = 0; i < vFlopLottoUserResults_.size(); i++) {
         size += com.google.protobuf.CodedOutputStream
-          .computeMessageSize(3, vFlopLottoUserResults_);
+          .computeMessageSize(3, vFlopLottoUserResults_.get(i));
       }
       {
         int dataSize = 0;
@@ -15102,19 +15290,19 @@ public final class TexasPokerFlopLotto {
         size += dataSize;
         size += 1 * vWinFlopPatternType_.size();
       }
-      if (((bitField0_ & 0x00000008) == 0x00000008)) {
+      for (int i = 0; i < vFlopLottoUserResultsBet_.size(); i++) {
         size += com.google.protobuf.CodedOutputStream
-          .computeMessageSize(5, vFlopLottoUserResultsBet_);
+          .computeMessageSize(5, vFlopLottoUserResultsBet_.get(i));
       }
-      if (((bitField0_ & 0x00000010) == 0x00000010)) {
+      if (((bitField0_ & 0x00000004) == 0x00000004)) {
         size += com.google.protobuf.CodedOutputStream
           .computeMessageSize(6, stLastFlopLottoRoundHistory_);
       }
-      if (((bitField0_ & 0x00000020) == 0x00000020)) {
+      if (((bitField0_ & 0x00000008) == 0x00000008)) {
         size += com.google.protobuf.CodedOutputStream
           .computeInt32Size(7, bEffective_);
       }
-      if (((bitField0_ & 0x00000040) == 0x00000040)) {
+      if (((bitField0_ & 0x00000010) == 0x00000010)) {
         size += com.google.protobuf.CodedOutputStream
           .computeInt64Size(8, lHandId_);
       }
@@ -15252,19 +15440,19 @@ public final class TexasPokerFlopLotto {
         }
         bitField0_ = (bitField0_ & ~0x00000002);
         if (vFlopLottoUserResultsBuilder_ == null) {
-          vFlopLottoUserResults_ = com.texaspoker.moment.TexasPokerFlopLotto.FlopLottoUserResult.getDefaultInstance();
+          vFlopLottoUserResults_ = java.util.Collections.emptyList();
+          bitField0_ = (bitField0_ & ~0x00000004);
         } else {
           vFlopLottoUserResultsBuilder_.clear();
         }
-        bitField0_ = (bitField0_ & ~0x00000004);
         vWinFlopPatternType_ = java.util.Collections.emptyList();
         bitField0_ = (bitField0_ & ~0x00000008);
         if (vFlopLottoUserResultsBetBuilder_ == null) {
-          vFlopLottoUserResultsBet_ = com.texaspoker.moment.TexasPokerFlopLotto.FlopLottoUserResult.getDefaultInstance();
+          vFlopLottoUserResultsBet_ = java.util.Collections.emptyList();
+          bitField0_ = (bitField0_ & ~0x00000010);
         } else {
           vFlopLottoUserResultsBetBuilder_.clear();
         }
-        bitField0_ = (bitField0_ & ~0x00000010);
         if (stLastFlopLottoRoundHistoryBuilder_ == null) {
           stLastFlopLottoRoundHistory_ = com.texaspoker.moment.TexasPokerFlopLotto.FlopLottoRoundHistory.getDefaultInstance();
         } else {
@@ -15315,10 +15503,11 @@ public final class TexasPokerFlopLotto {
         } else {
           result.stFlopLottoGameInfo_ = stFlopLottoGameInfoBuilder_.build();
         }
-        if (((from_bitField0_ & 0x00000004) == 0x00000004)) {
-          to_bitField0_ |= 0x00000004;
-        }
         if (vFlopLottoUserResultsBuilder_ == null) {
+          if (((bitField0_ & 0x00000004) == 0x00000004)) {
+            vFlopLottoUserResults_ = java.util.Collections.unmodifiableList(vFlopLottoUserResults_);
+            bitField0_ = (bitField0_ & ~0x00000004);
+          }
           result.vFlopLottoUserResults_ = vFlopLottoUserResults_;
         } else {
           result.vFlopLottoUserResults_ = vFlopLottoUserResultsBuilder_.build();
@@ -15328,16 +15517,17 @@ public final class TexasPokerFlopLotto {
           bitField0_ = (bitField0_ & ~0x00000008);
         }
         result.vWinFlopPatternType_ = vWinFlopPatternType_;
-        if (((from_bitField0_ & 0x00000010) == 0x00000010)) {
-          to_bitField0_ |= 0x00000008;
-        }
         if (vFlopLottoUserResultsBetBuilder_ == null) {
+          if (((bitField0_ & 0x00000010) == 0x00000010)) {
+            vFlopLottoUserResultsBet_ = java.util.Collections.unmodifiableList(vFlopLottoUserResultsBet_);
+            bitField0_ = (bitField0_ & ~0x00000010);
+          }
           result.vFlopLottoUserResultsBet_ = vFlopLottoUserResultsBet_;
         } else {
           result.vFlopLottoUserResultsBet_ = vFlopLottoUserResultsBetBuilder_.build();
         }
         if (((from_bitField0_ & 0x00000020) == 0x00000020)) {
-          to_bitField0_ |= 0x00000010;
+          to_bitField0_ |= 0x00000004;
         }
         if (stLastFlopLottoRoundHistoryBuilder_ == null) {
           result.stLastFlopLottoRoundHistory_ = stLastFlopLottoRoundHistory_;
@@ -15345,11 +15535,11 @@ public final class TexasPokerFlopLotto {
           result.stLastFlopLottoRoundHistory_ = stLastFlopLottoRoundHistoryBuilder_.build();
         }
         if (((from_bitField0_ & 0x00000040) == 0x00000040)) {
-          to_bitField0_ |= 0x00000020;
+          to_bitField0_ |= 0x00000008;
         }
         result.bEffective_ = bEffective_;
         if (((from_bitField0_ & 0x00000080) == 0x00000080)) {
-          to_bitField0_ |= 0x00000040;
+          to_bitField0_ |= 0x00000010;
         }
         result.lHandId_ = lHandId_;
         result.bitField0_ = to_bitField0_;
@@ -15374,8 +15564,31 @@ public final class TexasPokerFlopLotto {
         if (other.hasStFlopLottoGameInfo()) {
           mergeStFlopLottoGameInfo(other.getStFlopLottoGameInfo());
         }
-        if (other.hasVFlopLottoUserResults()) {
-          mergeVFlopLottoUserResults(other.getVFlopLottoUserResults());
+        if (vFlopLottoUserResultsBuilder_ == null) {
+          if (!other.vFlopLottoUserResults_.isEmpty()) {
+            if (vFlopLottoUserResults_.isEmpty()) {
+              vFlopLottoUserResults_ = other.vFlopLottoUserResults_;
+              bitField0_ = (bitField0_ & ~0x00000004);
+            } else {
+              ensureVFlopLottoUserResultsIsMutable();
+              vFlopLottoUserResults_.addAll(other.vFlopLottoUserResults_);
+            }
+            onChanged();
+          }
+        } else {
+          if (!other.vFlopLottoUserResults_.isEmpty()) {
+            if (vFlopLottoUserResultsBuilder_.isEmpty()) {
+              vFlopLottoUserResultsBuilder_.dispose();
+              vFlopLottoUserResultsBuilder_ = null;
+              vFlopLottoUserResults_ = other.vFlopLottoUserResults_;
+              bitField0_ = (bitField0_ & ~0x00000004);
+              vFlopLottoUserResultsBuilder_ = 
+                com.google.protobuf.GeneratedMessage.alwaysUseFieldBuilders ?
+                   getVFlopLottoUserResultsFieldBuilder() : null;
+            } else {
+              vFlopLottoUserResultsBuilder_.addAllMessages(other.vFlopLottoUserResults_);
+            }
+          }
         }
         if (!other.vWinFlopPatternType_.isEmpty()) {
           if (vWinFlopPatternType_.isEmpty()) {
@@ -15387,8 +15600,31 @@ public final class TexasPokerFlopLotto {
           }
           onChanged();
         }
-        if (other.hasVFlopLottoUserResultsBet()) {
-          mergeVFlopLottoUserResultsBet(other.getVFlopLottoUserResultsBet());
+        if (vFlopLottoUserResultsBetBuilder_ == null) {
+          if (!other.vFlopLottoUserResultsBet_.isEmpty()) {
+            if (vFlopLottoUserResultsBet_.isEmpty()) {
+              vFlopLottoUserResultsBet_ = other.vFlopLottoUserResultsBet_;
+              bitField0_ = (bitField0_ & ~0x00000010);
+            } else {
+              ensureVFlopLottoUserResultsBetIsMutable();
+              vFlopLottoUserResultsBet_.addAll(other.vFlopLottoUserResultsBet_);
+            }
+            onChanged();
+          }
+        } else {
+          if (!other.vFlopLottoUserResultsBet_.isEmpty()) {
+            if (vFlopLottoUserResultsBetBuilder_.isEmpty()) {
+              vFlopLottoUserResultsBetBuilder_.dispose();
+              vFlopLottoUserResultsBetBuilder_ = null;
+              vFlopLottoUserResultsBet_ = other.vFlopLottoUserResultsBet_;
+              bitField0_ = (bitField0_ & ~0x00000010);
+              vFlopLottoUserResultsBetBuilder_ = 
+                com.google.protobuf.GeneratedMessage.alwaysUseFieldBuilders ?
+                   getVFlopLottoUserResultsBetFieldBuilder() : null;
+            } else {
+              vFlopLottoUserResultsBetBuilder_.addAllMessages(other.vFlopLottoUserResultsBet_);
+            }
+          }
         }
         if (other.hasStLastFlopLottoRoundHistory()) {
           mergeStLastFlopLottoRoundHistory(other.getStLastFlopLottoRoundHistory());
@@ -15416,14 +15652,14 @@ public final class TexasPokerFlopLotto {
           
           return false;
         }
-        if (hasVFlopLottoUserResults()) {
-          if (!getVFlopLottoUserResults().isInitialized()) {
+        for (int i = 0; i < getVFlopLottoUserResultsCount(); i++) {
+          if (!getVFlopLottoUserResults(i).isInitialized()) {
             
             return false;
           }
         }
-        if (hasVFlopLottoUserResultsBet()) {
-          if (!getVFlopLottoUserResultsBet().isInitialized()) {
+        for (int i = 0; i < getVFlopLottoUserResultsBetCount(); i++) {
+          if (!getVFlopLottoUserResultsBet(i).isInitialized()) {
             
             return false;
           }
@@ -15598,151 +15834,311 @@ public final class TexasPokerFlopLotto {
         return stFlopLottoGameInfoBuilder_;
       }
 
-      private com.texaspoker.moment.TexasPokerFlopLotto.FlopLottoUserResult vFlopLottoUserResults_ = com.texaspoker.moment.TexasPokerFlopLotto.FlopLottoUserResult.getDefaultInstance();
-      private com.google.protobuf.SingleFieldBuilder<
-          com.texaspoker.moment.TexasPokerFlopLotto.FlopLottoUserResult, com.texaspoker.moment.TexasPokerFlopLotto.FlopLottoUserResult.Builder, com.texaspoker.moment.TexasPokerFlopLotto.FlopLottoUserResultOrBuilder> vFlopLottoUserResultsBuilder_;
-      /**
-       * <code>optional .texaspoker.FlopLottoUserResult vFlopLottoUserResults = 3;</code>
-       *
-       * <pre>
-       *玩家结算后结果
-       * </pre>
-       */
-      public boolean hasVFlopLottoUserResults() {
-        return ((bitField0_ & 0x00000004) == 0x00000004);
+      private java.util.List<com.texaspoker.moment.TexasPokerFlopLotto.FlopLottoUserResult> vFlopLottoUserResults_ =
+        java.util.Collections.emptyList();
+      private void ensureVFlopLottoUserResultsIsMutable() {
+        if (!((bitField0_ & 0x00000004) == 0x00000004)) {
+          vFlopLottoUserResults_ = new java.util.ArrayList<com.texaspoker.moment.TexasPokerFlopLotto.FlopLottoUserResult>(vFlopLottoUserResults_);
+          bitField0_ |= 0x00000004;
+         }
       }
+
+      private com.google.protobuf.RepeatedFieldBuilder<
+          com.texaspoker.moment.TexasPokerFlopLotto.FlopLottoUserResult, com.texaspoker.moment.TexasPokerFlopLotto.FlopLottoUserResult.Builder, com.texaspoker.moment.TexasPokerFlopLotto.FlopLottoUserResultOrBuilder> vFlopLottoUserResultsBuilder_;
+
       /**
-       * <code>optional .texaspoker.FlopLottoUserResult vFlopLottoUserResults = 3;</code>
+       * <code>repeated .texaspoker.FlopLottoUserResult vFlopLottoUserResults = 3;</code>
        *
        * <pre>
-       *玩家结算后结果
+       *所有玩家结算后结果
        * </pre>
        */
-      public com.texaspoker.moment.TexasPokerFlopLotto.FlopLottoUserResult getVFlopLottoUserResults() {
+      public java.util.List<com.texaspoker.moment.TexasPokerFlopLotto.FlopLottoUserResult> getVFlopLottoUserResultsList() {
         if (vFlopLottoUserResultsBuilder_ == null) {
-          return vFlopLottoUserResults_;
+          return java.util.Collections.unmodifiableList(vFlopLottoUserResults_);
         } else {
-          return vFlopLottoUserResultsBuilder_.getMessage();
+          return vFlopLottoUserResultsBuilder_.getMessageList();
         }
       }
       /**
-       * <code>optional .texaspoker.FlopLottoUserResult vFlopLottoUserResults = 3;</code>
+       * <code>repeated .texaspoker.FlopLottoUserResult vFlopLottoUserResults = 3;</code>
        *
        * <pre>
-       *玩家结算后结果
+       *所有玩家结算后结果
        * </pre>
        */
-      public Builder setVFlopLottoUserResults(com.texaspoker.moment.TexasPokerFlopLotto.FlopLottoUserResult value) {
+      public int getVFlopLottoUserResultsCount() {
+        if (vFlopLottoUserResultsBuilder_ == null) {
+          return vFlopLottoUserResults_.size();
+        } else {
+          return vFlopLottoUserResultsBuilder_.getCount();
+        }
+      }
+      /**
+       * <code>repeated .texaspoker.FlopLottoUserResult vFlopLottoUserResults = 3;</code>
+       *
+       * <pre>
+       *所有玩家结算后结果
+       * </pre>
+       */
+      public com.texaspoker.moment.TexasPokerFlopLotto.FlopLottoUserResult getVFlopLottoUserResults(int index) {
+        if (vFlopLottoUserResultsBuilder_ == null) {
+          return vFlopLottoUserResults_.get(index);
+        } else {
+          return vFlopLottoUserResultsBuilder_.getMessage(index);
+        }
+      }
+      /**
+       * <code>repeated .texaspoker.FlopLottoUserResult vFlopLottoUserResults = 3;</code>
+       *
+       * <pre>
+       *所有玩家结算后结果
+       * </pre>
+       */
+      public Builder setVFlopLottoUserResults(
+          int index, com.texaspoker.moment.TexasPokerFlopLotto.FlopLottoUserResult value) {
         if (vFlopLottoUserResultsBuilder_ == null) {
           if (value == null) {
             throw new NullPointerException();
           }
-          vFlopLottoUserResults_ = value;
+          ensureVFlopLottoUserResultsIsMutable();
+          vFlopLottoUserResults_.set(index, value);
           onChanged();
         } else {
-          vFlopLottoUserResultsBuilder_.setMessage(value);
+          vFlopLottoUserResultsBuilder_.setMessage(index, value);
         }
-        bitField0_ |= 0x00000004;
         return this;
       }
       /**
-       * <code>optional .texaspoker.FlopLottoUserResult vFlopLottoUserResults = 3;</code>
+       * <code>repeated .texaspoker.FlopLottoUserResult vFlopLottoUserResults = 3;</code>
        *
        * <pre>
-       *玩家结算后结果
+       *所有玩家结算后结果
        * </pre>
        */
       public Builder setVFlopLottoUserResults(
-          com.texaspoker.moment.TexasPokerFlopLotto.FlopLottoUserResult.Builder builderForValue) {
+          int index, com.texaspoker.moment.TexasPokerFlopLotto.FlopLottoUserResult.Builder builderForValue) {
         if (vFlopLottoUserResultsBuilder_ == null) {
-          vFlopLottoUserResults_ = builderForValue.build();
+          ensureVFlopLottoUserResultsIsMutable();
+          vFlopLottoUserResults_.set(index, builderForValue.build());
           onChanged();
         } else {
-          vFlopLottoUserResultsBuilder_.setMessage(builderForValue.build());
+          vFlopLottoUserResultsBuilder_.setMessage(index, builderForValue.build());
         }
-        bitField0_ |= 0x00000004;
         return this;
       }
       /**
-       * <code>optional .texaspoker.FlopLottoUserResult vFlopLottoUserResults = 3;</code>
+       * <code>repeated .texaspoker.FlopLottoUserResult vFlopLottoUserResults = 3;</code>
        *
        * <pre>
-       *玩家结算后结果
+       *所有玩家结算后结果
        * </pre>
        */
-      public Builder mergeVFlopLottoUserResults(com.texaspoker.moment.TexasPokerFlopLotto.FlopLottoUserResult value) {
+      public Builder addVFlopLottoUserResults(com.texaspoker.moment.TexasPokerFlopLotto.FlopLottoUserResult value) {
         if (vFlopLottoUserResultsBuilder_ == null) {
-          if (((bitField0_ & 0x00000004) == 0x00000004) &&
-              vFlopLottoUserResults_ != com.texaspoker.moment.TexasPokerFlopLotto.FlopLottoUserResult.getDefaultInstance()) {
-            vFlopLottoUserResults_ =
-              com.texaspoker.moment.TexasPokerFlopLotto.FlopLottoUserResult.newBuilder(vFlopLottoUserResults_).mergeFrom(value).buildPartial();
-          } else {
-            vFlopLottoUserResults_ = value;
+          if (value == null) {
+            throw new NullPointerException();
           }
+          ensureVFlopLottoUserResultsIsMutable();
+          vFlopLottoUserResults_.add(value);
           onChanged();
         } else {
-          vFlopLottoUserResultsBuilder_.mergeFrom(value);
+          vFlopLottoUserResultsBuilder_.addMessage(value);
         }
-        bitField0_ |= 0x00000004;
         return this;
       }
       /**
-       * <code>optional .texaspoker.FlopLottoUserResult vFlopLottoUserResults = 3;</code>
+       * <code>repeated .texaspoker.FlopLottoUserResult vFlopLottoUserResults = 3;</code>
        *
        * <pre>
-       *玩家结算后结果
+       *所有玩家结算后结果
+       * </pre>
+       */
+      public Builder addVFlopLottoUserResults(
+          int index, com.texaspoker.moment.TexasPokerFlopLotto.FlopLottoUserResult value) {
+        if (vFlopLottoUserResultsBuilder_ == null) {
+          if (value == null) {
+            throw new NullPointerException();
+          }
+          ensureVFlopLottoUserResultsIsMutable();
+          vFlopLottoUserResults_.add(index, value);
+          onChanged();
+        } else {
+          vFlopLottoUserResultsBuilder_.addMessage(index, value);
+        }
+        return this;
+      }
+      /**
+       * <code>repeated .texaspoker.FlopLottoUserResult vFlopLottoUserResults = 3;</code>
+       *
+       * <pre>
+       *所有玩家结算后结果
+       * </pre>
+       */
+      public Builder addVFlopLottoUserResults(
+          com.texaspoker.moment.TexasPokerFlopLotto.FlopLottoUserResult.Builder builderForValue) {
+        if (vFlopLottoUserResultsBuilder_ == null) {
+          ensureVFlopLottoUserResultsIsMutable();
+          vFlopLottoUserResults_.add(builderForValue.build());
+          onChanged();
+        } else {
+          vFlopLottoUserResultsBuilder_.addMessage(builderForValue.build());
+        }
+        return this;
+      }
+      /**
+       * <code>repeated .texaspoker.FlopLottoUserResult vFlopLottoUserResults = 3;</code>
+       *
+       * <pre>
+       *所有玩家结算后结果
+       * </pre>
+       */
+      public Builder addVFlopLottoUserResults(
+          int index, com.texaspoker.moment.TexasPokerFlopLotto.FlopLottoUserResult.Builder builderForValue) {
+        if (vFlopLottoUserResultsBuilder_ == null) {
+          ensureVFlopLottoUserResultsIsMutable();
+          vFlopLottoUserResults_.add(index, builderForValue.build());
+          onChanged();
+        } else {
+          vFlopLottoUserResultsBuilder_.addMessage(index, builderForValue.build());
+        }
+        return this;
+      }
+      /**
+       * <code>repeated .texaspoker.FlopLottoUserResult vFlopLottoUserResults = 3;</code>
+       *
+       * <pre>
+       *所有玩家结算后结果
+       * </pre>
+       */
+      public Builder addAllVFlopLottoUserResults(
+          java.lang.Iterable<? extends com.texaspoker.moment.TexasPokerFlopLotto.FlopLottoUserResult> values) {
+        if (vFlopLottoUserResultsBuilder_ == null) {
+          ensureVFlopLottoUserResultsIsMutable();
+          com.google.protobuf.AbstractMessageLite.Builder.addAll(
+              values, vFlopLottoUserResults_);
+          onChanged();
+        } else {
+          vFlopLottoUserResultsBuilder_.addAllMessages(values);
+        }
+        return this;
+      }
+      /**
+       * <code>repeated .texaspoker.FlopLottoUserResult vFlopLottoUserResults = 3;</code>
+       *
+       * <pre>
+       *所有玩家结算后结果
        * </pre>
        */
       public Builder clearVFlopLottoUserResults() {
         if (vFlopLottoUserResultsBuilder_ == null) {
-          vFlopLottoUserResults_ = com.texaspoker.moment.TexasPokerFlopLotto.FlopLottoUserResult.getDefaultInstance();
+          vFlopLottoUserResults_ = java.util.Collections.emptyList();
+          bitField0_ = (bitField0_ & ~0x00000004);
           onChanged();
         } else {
           vFlopLottoUserResultsBuilder_.clear();
         }
-        bitField0_ = (bitField0_ & ~0x00000004);
         return this;
       }
       /**
-       * <code>optional .texaspoker.FlopLottoUserResult vFlopLottoUserResults = 3;</code>
+       * <code>repeated .texaspoker.FlopLottoUserResult vFlopLottoUserResults = 3;</code>
        *
        * <pre>
-       *玩家结算后结果
+       *所有玩家结算后结果
        * </pre>
        */
-      public com.texaspoker.moment.TexasPokerFlopLotto.FlopLottoUserResult.Builder getVFlopLottoUserResultsBuilder() {
-        bitField0_ |= 0x00000004;
-        onChanged();
-        return getVFlopLottoUserResultsFieldBuilder().getBuilder();
+      public Builder removeVFlopLottoUserResults(int index) {
+        if (vFlopLottoUserResultsBuilder_ == null) {
+          ensureVFlopLottoUserResultsIsMutable();
+          vFlopLottoUserResults_.remove(index);
+          onChanged();
+        } else {
+          vFlopLottoUserResultsBuilder_.remove(index);
+        }
+        return this;
       }
       /**
-       * <code>optional .texaspoker.FlopLottoUserResult vFlopLottoUserResults = 3;</code>
+       * <code>repeated .texaspoker.FlopLottoUserResult vFlopLottoUserResults = 3;</code>
        *
        * <pre>
-       *玩家结算后结果
+       *所有玩家结算后结果
        * </pre>
        */
-      public com.texaspoker.moment.TexasPokerFlopLotto.FlopLottoUserResultOrBuilder getVFlopLottoUserResultsOrBuilder() {
-        if (vFlopLottoUserResultsBuilder_ != null) {
-          return vFlopLottoUserResultsBuilder_.getMessageOrBuilder();
-        } else {
-          return vFlopLottoUserResults_;
+      public com.texaspoker.moment.TexasPokerFlopLotto.FlopLottoUserResult.Builder getVFlopLottoUserResultsBuilder(
+          int index) {
+        return getVFlopLottoUserResultsFieldBuilder().getBuilder(index);
+      }
+      /**
+       * <code>repeated .texaspoker.FlopLottoUserResult vFlopLottoUserResults = 3;</code>
+       *
+       * <pre>
+       *所有玩家结算后结果
+       * </pre>
+       */
+      public com.texaspoker.moment.TexasPokerFlopLotto.FlopLottoUserResultOrBuilder getVFlopLottoUserResultsOrBuilder(
+          int index) {
+        if (vFlopLottoUserResultsBuilder_ == null) {
+          return vFlopLottoUserResults_.get(index);  } else {
+          return vFlopLottoUserResultsBuilder_.getMessageOrBuilder(index);
         }
       }
       /**
-       * <code>optional .texaspoker.FlopLottoUserResult vFlopLottoUserResults = 3;</code>
+       * <code>repeated .texaspoker.FlopLottoUserResult vFlopLottoUserResults = 3;</code>
        *
        * <pre>
-       *玩家结算后结果
+       *所有玩家结算后结果
        * </pre>
        */
-      private com.google.protobuf.SingleFieldBuilder<
+      public java.util.List<? extends com.texaspoker.moment.TexasPokerFlopLotto.FlopLottoUserResultOrBuilder> 
+           getVFlopLottoUserResultsOrBuilderList() {
+        if (vFlopLottoUserResultsBuilder_ != null) {
+          return vFlopLottoUserResultsBuilder_.getMessageOrBuilderList();
+        } else {
+          return java.util.Collections.unmodifiableList(vFlopLottoUserResults_);
+        }
+      }
+      /**
+       * <code>repeated .texaspoker.FlopLottoUserResult vFlopLottoUserResults = 3;</code>
+       *
+       * <pre>
+       *所有玩家结算后结果
+       * </pre>
+       */
+      public com.texaspoker.moment.TexasPokerFlopLotto.FlopLottoUserResult.Builder addVFlopLottoUserResultsBuilder() {
+        return getVFlopLottoUserResultsFieldBuilder().addBuilder(
+            com.texaspoker.moment.TexasPokerFlopLotto.FlopLottoUserResult.getDefaultInstance());
+      }
+      /**
+       * <code>repeated .texaspoker.FlopLottoUserResult vFlopLottoUserResults = 3;</code>
+       *
+       * <pre>
+       *所有玩家结算后结果
+       * </pre>
+       */
+      public com.texaspoker.moment.TexasPokerFlopLotto.FlopLottoUserResult.Builder addVFlopLottoUserResultsBuilder(
+          int index) {
+        return getVFlopLottoUserResultsFieldBuilder().addBuilder(
+            index, com.texaspoker.moment.TexasPokerFlopLotto.FlopLottoUserResult.getDefaultInstance());
+      }
+      /**
+       * <code>repeated .texaspoker.FlopLottoUserResult vFlopLottoUserResults = 3;</code>
+       *
+       * <pre>
+       *所有玩家结算后结果
+       * </pre>
+       */
+      public java.util.List<com.texaspoker.moment.TexasPokerFlopLotto.FlopLottoUserResult.Builder> 
+           getVFlopLottoUserResultsBuilderList() {
+        return getVFlopLottoUserResultsFieldBuilder().getBuilderList();
+      }
+      private com.google.protobuf.RepeatedFieldBuilder<
           com.texaspoker.moment.TexasPokerFlopLotto.FlopLottoUserResult, com.texaspoker.moment.TexasPokerFlopLotto.FlopLottoUserResult.Builder, com.texaspoker.moment.TexasPokerFlopLotto.FlopLottoUserResultOrBuilder> 
           getVFlopLottoUserResultsFieldBuilder() {
         if (vFlopLottoUserResultsBuilder_ == null) {
-          vFlopLottoUserResultsBuilder_ = new com.google.protobuf.SingleFieldBuilder<
+          vFlopLottoUserResultsBuilder_ = new com.google.protobuf.RepeatedFieldBuilder<
               com.texaspoker.moment.TexasPokerFlopLotto.FlopLottoUserResult, com.texaspoker.moment.TexasPokerFlopLotto.FlopLottoUserResult.Builder, com.texaspoker.moment.TexasPokerFlopLotto.FlopLottoUserResultOrBuilder>(
-                  getVFlopLottoUserResults(),
+                  vFlopLottoUserResults_,
+                  ((bitField0_ & 0x00000004) == 0x00000004),
                   getParentForChildren(),
                   isClean());
           vFlopLottoUserResults_ = null;
@@ -15850,151 +16246,311 @@ public final class TexasPokerFlopLotto {
         return this;
       }
 
-      private com.texaspoker.moment.TexasPokerFlopLotto.FlopLottoUserResult vFlopLottoUserResultsBet_ = com.texaspoker.moment.TexasPokerFlopLotto.FlopLottoUserResult.getDefaultInstance();
-      private com.google.protobuf.SingleFieldBuilder<
-          com.texaspoker.moment.TexasPokerFlopLotto.FlopLottoUserResult, com.texaspoker.moment.TexasPokerFlopLotto.FlopLottoUserResult.Builder, com.texaspoker.moment.TexasPokerFlopLotto.FlopLottoUserResultOrBuilder> vFlopLottoUserResultsBetBuilder_;
-      /**
-       * <code>optional .texaspoker.FlopLottoUserResult vFlopLottoUserResultsBet = 5;</code>
-       *
-       * <pre>
-       *玩家下注结果
-       * </pre>
-       */
-      public boolean hasVFlopLottoUserResultsBet() {
-        return ((bitField0_ & 0x00000010) == 0x00000010);
+      private java.util.List<com.texaspoker.moment.TexasPokerFlopLotto.FlopLottoUserResult> vFlopLottoUserResultsBet_ =
+        java.util.Collections.emptyList();
+      private void ensureVFlopLottoUserResultsBetIsMutable() {
+        if (!((bitField0_ & 0x00000010) == 0x00000010)) {
+          vFlopLottoUserResultsBet_ = new java.util.ArrayList<com.texaspoker.moment.TexasPokerFlopLotto.FlopLottoUserResult>(vFlopLottoUserResultsBet_);
+          bitField0_ |= 0x00000010;
+         }
       }
+
+      private com.google.protobuf.RepeatedFieldBuilder<
+          com.texaspoker.moment.TexasPokerFlopLotto.FlopLottoUserResult, com.texaspoker.moment.TexasPokerFlopLotto.FlopLottoUserResult.Builder, com.texaspoker.moment.TexasPokerFlopLotto.FlopLottoUserResultOrBuilder> vFlopLottoUserResultsBetBuilder_;
+
       /**
-       * <code>optional .texaspoker.FlopLottoUserResult vFlopLottoUserResultsBet = 5;</code>
+       * <code>repeated .texaspoker.FlopLottoUserResult vFlopLottoUserResultsBet = 5;</code>
        *
        * <pre>
-       *玩家下注结果
+       *所有玩家下注结果
        * </pre>
        */
-      public com.texaspoker.moment.TexasPokerFlopLotto.FlopLottoUserResult getVFlopLottoUserResultsBet() {
+      public java.util.List<com.texaspoker.moment.TexasPokerFlopLotto.FlopLottoUserResult> getVFlopLottoUserResultsBetList() {
         if (vFlopLottoUserResultsBetBuilder_ == null) {
-          return vFlopLottoUserResultsBet_;
+          return java.util.Collections.unmodifiableList(vFlopLottoUserResultsBet_);
         } else {
-          return vFlopLottoUserResultsBetBuilder_.getMessage();
+          return vFlopLottoUserResultsBetBuilder_.getMessageList();
         }
       }
       /**
-       * <code>optional .texaspoker.FlopLottoUserResult vFlopLottoUserResultsBet = 5;</code>
+       * <code>repeated .texaspoker.FlopLottoUserResult vFlopLottoUserResultsBet = 5;</code>
        *
        * <pre>
-       *玩家下注结果
+       *所有玩家下注结果
        * </pre>
        */
-      public Builder setVFlopLottoUserResultsBet(com.texaspoker.moment.TexasPokerFlopLotto.FlopLottoUserResult value) {
+      public int getVFlopLottoUserResultsBetCount() {
+        if (vFlopLottoUserResultsBetBuilder_ == null) {
+          return vFlopLottoUserResultsBet_.size();
+        } else {
+          return vFlopLottoUserResultsBetBuilder_.getCount();
+        }
+      }
+      /**
+       * <code>repeated .texaspoker.FlopLottoUserResult vFlopLottoUserResultsBet = 5;</code>
+       *
+       * <pre>
+       *所有玩家下注结果
+       * </pre>
+       */
+      public com.texaspoker.moment.TexasPokerFlopLotto.FlopLottoUserResult getVFlopLottoUserResultsBet(int index) {
+        if (vFlopLottoUserResultsBetBuilder_ == null) {
+          return vFlopLottoUserResultsBet_.get(index);
+        } else {
+          return vFlopLottoUserResultsBetBuilder_.getMessage(index);
+        }
+      }
+      /**
+       * <code>repeated .texaspoker.FlopLottoUserResult vFlopLottoUserResultsBet = 5;</code>
+       *
+       * <pre>
+       *所有玩家下注结果
+       * </pre>
+       */
+      public Builder setVFlopLottoUserResultsBet(
+          int index, com.texaspoker.moment.TexasPokerFlopLotto.FlopLottoUserResult value) {
         if (vFlopLottoUserResultsBetBuilder_ == null) {
           if (value == null) {
             throw new NullPointerException();
           }
-          vFlopLottoUserResultsBet_ = value;
+          ensureVFlopLottoUserResultsBetIsMutable();
+          vFlopLottoUserResultsBet_.set(index, value);
           onChanged();
         } else {
-          vFlopLottoUserResultsBetBuilder_.setMessage(value);
+          vFlopLottoUserResultsBetBuilder_.setMessage(index, value);
         }
-        bitField0_ |= 0x00000010;
         return this;
       }
       /**
-       * <code>optional .texaspoker.FlopLottoUserResult vFlopLottoUserResultsBet = 5;</code>
+       * <code>repeated .texaspoker.FlopLottoUserResult vFlopLottoUserResultsBet = 5;</code>
        *
        * <pre>
-       *玩家下注结果
+       *所有玩家下注结果
        * </pre>
        */
       public Builder setVFlopLottoUserResultsBet(
-          com.texaspoker.moment.TexasPokerFlopLotto.FlopLottoUserResult.Builder builderForValue) {
+          int index, com.texaspoker.moment.TexasPokerFlopLotto.FlopLottoUserResult.Builder builderForValue) {
         if (vFlopLottoUserResultsBetBuilder_ == null) {
-          vFlopLottoUserResultsBet_ = builderForValue.build();
+          ensureVFlopLottoUserResultsBetIsMutable();
+          vFlopLottoUserResultsBet_.set(index, builderForValue.build());
           onChanged();
         } else {
-          vFlopLottoUserResultsBetBuilder_.setMessage(builderForValue.build());
+          vFlopLottoUserResultsBetBuilder_.setMessage(index, builderForValue.build());
         }
-        bitField0_ |= 0x00000010;
         return this;
       }
       /**
-       * <code>optional .texaspoker.FlopLottoUserResult vFlopLottoUserResultsBet = 5;</code>
+       * <code>repeated .texaspoker.FlopLottoUserResult vFlopLottoUserResultsBet = 5;</code>
        *
        * <pre>
-       *玩家下注结果
+       *所有玩家下注结果
        * </pre>
        */
-      public Builder mergeVFlopLottoUserResultsBet(com.texaspoker.moment.TexasPokerFlopLotto.FlopLottoUserResult value) {
+      public Builder addVFlopLottoUserResultsBet(com.texaspoker.moment.TexasPokerFlopLotto.FlopLottoUserResult value) {
         if (vFlopLottoUserResultsBetBuilder_ == null) {
-          if (((bitField0_ & 0x00000010) == 0x00000010) &&
-              vFlopLottoUserResultsBet_ != com.texaspoker.moment.TexasPokerFlopLotto.FlopLottoUserResult.getDefaultInstance()) {
-            vFlopLottoUserResultsBet_ =
-              com.texaspoker.moment.TexasPokerFlopLotto.FlopLottoUserResult.newBuilder(vFlopLottoUserResultsBet_).mergeFrom(value).buildPartial();
-          } else {
-            vFlopLottoUserResultsBet_ = value;
+          if (value == null) {
+            throw new NullPointerException();
           }
+          ensureVFlopLottoUserResultsBetIsMutable();
+          vFlopLottoUserResultsBet_.add(value);
           onChanged();
         } else {
-          vFlopLottoUserResultsBetBuilder_.mergeFrom(value);
+          vFlopLottoUserResultsBetBuilder_.addMessage(value);
         }
-        bitField0_ |= 0x00000010;
         return this;
       }
       /**
-       * <code>optional .texaspoker.FlopLottoUserResult vFlopLottoUserResultsBet = 5;</code>
+       * <code>repeated .texaspoker.FlopLottoUserResult vFlopLottoUserResultsBet = 5;</code>
        *
        * <pre>
-       *玩家下注结果
+       *所有玩家下注结果
+       * </pre>
+       */
+      public Builder addVFlopLottoUserResultsBet(
+          int index, com.texaspoker.moment.TexasPokerFlopLotto.FlopLottoUserResult value) {
+        if (vFlopLottoUserResultsBetBuilder_ == null) {
+          if (value == null) {
+            throw new NullPointerException();
+          }
+          ensureVFlopLottoUserResultsBetIsMutable();
+          vFlopLottoUserResultsBet_.add(index, value);
+          onChanged();
+        } else {
+          vFlopLottoUserResultsBetBuilder_.addMessage(index, value);
+        }
+        return this;
+      }
+      /**
+       * <code>repeated .texaspoker.FlopLottoUserResult vFlopLottoUserResultsBet = 5;</code>
+       *
+       * <pre>
+       *所有玩家下注结果
+       * </pre>
+       */
+      public Builder addVFlopLottoUserResultsBet(
+          com.texaspoker.moment.TexasPokerFlopLotto.FlopLottoUserResult.Builder builderForValue) {
+        if (vFlopLottoUserResultsBetBuilder_ == null) {
+          ensureVFlopLottoUserResultsBetIsMutable();
+          vFlopLottoUserResultsBet_.add(builderForValue.build());
+          onChanged();
+        } else {
+          vFlopLottoUserResultsBetBuilder_.addMessage(builderForValue.build());
+        }
+        return this;
+      }
+      /**
+       * <code>repeated .texaspoker.FlopLottoUserResult vFlopLottoUserResultsBet = 5;</code>
+       *
+       * <pre>
+       *所有玩家下注结果
+       * </pre>
+       */
+      public Builder addVFlopLottoUserResultsBet(
+          int index, com.texaspoker.moment.TexasPokerFlopLotto.FlopLottoUserResult.Builder builderForValue) {
+        if (vFlopLottoUserResultsBetBuilder_ == null) {
+          ensureVFlopLottoUserResultsBetIsMutable();
+          vFlopLottoUserResultsBet_.add(index, builderForValue.build());
+          onChanged();
+        } else {
+          vFlopLottoUserResultsBetBuilder_.addMessage(index, builderForValue.build());
+        }
+        return this;
+      }
+      /**
+       * <code>repeated .texaspoker.FlopLottoUserResult vFlopLottoUserResultsBet = 5;</code>
+       *
+       * <pre>
+       *所有玩家下注结果
+       * </pre>
+       */
+      public Builder addAllVFlopLottoUserResultsBet(
+          java.lang.Iterable<? extends com.texaspoker.moment.TexasPokerFlopLotto.FlopLottoUserResult> values) {
+        if (vFlopLottoUserResultsBetBuilder_ == null) {
+          ensureVFlopLottoUserResultsBetIsMutable();
+          com.google.protobuf.AbstractMessageLite.Builder.addAll(
+              values, vFlopLottoUserResultsBet_);
+          onChanged();
+        } else {
+          vFlopLottoUserResultsBetBuilder_.addAllMessages(values);
+        }
+        return this;
+      }
+      /**
+       * <code>repeated .texaspoker.FlopLottoUserResult vFlopLottoUserResultsBet = 5;</code>
+       *
+       * <pre>
+       *所有玩家下注结果
        * </pre>
        */
       public Builder clearVFlopLottoUserResultsBet() {
         if (vFlopLottoUserResultsBetBuilder_ == null) {
-          vFlopLottoUserResultsBet_ = com.texaspoker.moment.TexasPokerFlopLotto.FlopLottoUserResult.getDefaultInstance();
+          vFlopLottoUserResultsBet_ = java.util.Collections.emptyList();
+          bitField0_ = (bitField0_ & ~0x00000010);
           onChanged();
         } else {
           vFlopLottoUserResultsBetBuilder_.clear();
         }
-        bitField0_ = (bitField0_ & ~0x00000010);
         return this;
       }
       /**
-       * <code>optional .texaspoker.FlopLottoUserResult vFlopLottoUserResultsBet = 5;</code>
+       * <code>repeated .texaspoker.FlopLottoUserResult vFlopLottoUserResultsBet = 5;</code>
        *
        * <pre>
-       *玩家下注结果
+       *所有玩家下注结果
        * </pre>
        */
-      public com.texaspoker.moment.TexasPokerFlopLotto.FlopLottoUserResult.Builder getVFlopLottoUserResultsBetBuilder() {
-        bitField0_ |= 0x00000010;
-        onChanged();
-        return getVFlopLottoUserResultsBetFieldBuilder().getBuilder();
+      public Builder removeVFlopLottoUserResultsBet(int index) {
+        if (vFlopLottoUserResultsBetBuilder_ == null) {
+          ensureVFlopLottoUserResultsBetIsMutable();
+          vFlopLottoUserResultsBet_.remove(index);
+          onChanged();
+        } else {
+          vFlopLottoUserResultsBetBuilder_.remove(index);
+        }
+        return this;
       }
       /**
-       * <code>optional .texaspoker.FlopLottoUserResult vFlopLottoUserResultsBet = 5;</code>
+       * <code>repeated .texaspoker.FlopLottoUserResult vFlopLottoUserResultsBet = 5;</code>
        *
        * <pre>
-       *玩家下注结果
+       *所有玩家下注结果
        * </pre>
        */
-      public com.texaspoker.moment.TexasPokerFlopLotto.FlopLottoUserResultOrBuilder getVFlopLottoUserResultsBetOrBuilder() {
-        if (vFlopLottoUserResultsBetBuilder_ != null) {
-          return vFlopLottoUserResultsBetBuilder_.getMessageOrBuilder();
-        } else {
-          return vFlopLottoUserResultsBet_;
+      public com.texaspoker.moment.TexasPokerFlopLotto.FlopLottoUserResult.Builder getVFlopLottoUserResultsBetBuilder(
+          int index) {
+        return getVFlopLottoUserResultsBetFieldBuilder().getBuilder(index);
+      }
+      /**
+       * <code>repeated .texaspoker.FlopLottoUserResult vFlopLottoUserResultsBet = 5;</code>
+       *
+       * <pre>
+       *所有玩家下注结果
+       * </pre>
+       */
+      public com.texaspoker.moment.TexasPokerFlopLotto.FlopLottoUserResultOrBuilder getVFlopLottoUserResultsBetOrBuilder(
+          int index) {
+        if (vFlopLottoUserResultsBetBuilder_ == null) {
+          return vFlopLottoUserResultsBet_.get(index);  } else {
+          return vFlopLottoUserResultsBetBuilder_.getMessageOrBuilder(index);
         }
       }
       /**
-       * <code>optional .texaspoker.FlopLottoUserResult vFlopLottoUserResultsBet = 5;</code>
+       * <code>repeated .texaspoker.FlopLottoUserResult vFlopLottoUserResultsBet = 5;</code>
        *
        * <pre>
-       *玩家下注结果
+       *所有玩家下注结果
        * </pre>
        */
-      private com.google.protobuf.SingleFieldBuilder<
+      public java.util.List<? extends com.texaspoker.moment.TexasPokerFlopLotto.FlopLottoUserResultOrBuilder> 
+           getVFlopLottoUserResultsBetOrBuilderList() {
+        if (vFlopLottoUserResultsBetBuilder_ != null) {
+          return vFlopLottoUserResultsBetBuilder_.getMessageOrBuilderList();
+        } else {
+          return java.util.Collections.unmodifiableList(vFlopLottoUserResultsBet_);
+        }
+      }
+      /**
+       * <code>repeated .texaspoker.FlopLottoUserResult vFlopLottoUserResultsBet = 5;</code>
+       *
+       * <pre>
+       *所有玩家下注结果
+       * </pre>
+       */
+      public com.texaspoker.moment.TexasPokerFlopLotto.FlopLottoUserResult.Builder addVFlopLottoUserResultsBetBuilder() {
+        return getVFlopLottoUserResultsBetFieldBuilder().addBuilder(
+            com.texaspoker.moment.TexasPokerFlopLotto.FlopLottoUserResult.getDefaultInstance());
+      }
+      /**
+       * <code>repeated .texaspoker.FlopLottoUserResult vFlopLottoUserResultsBet = 5;</code>
+       *
+       * <pre>
+       *所有玩家下注结果
+       * </pre>
+       */
+      public com.texaspoker.moment.TexasPokerFlopLotto.FlopLottoUserResult.Builder addVFlopLottoUserResultsBetBuilder(
+          int index) {
+        return getVFlopLottoUserResultsBetFieldBuilder().addBuilder(
+            index, com.texaspoker.moment.TexasPokerFlopLotto.FlopLottoUserResult.getDefaultInstance());
+      }
+      /**
+       * <code>repeated .texaspoker.FlopLottoUserResult vFlopLottoUserResultsBet = 5;</code>
+       *
+       * <pre>
+       *所有玩家下注结果
+       * </pre>
+       */
+      public java.util.List<com.texaspoker.moment.TexasPokerFlopLotto.FlopLottoUserResult.Builder> 
+           getVFlopLottoUserResultsBetBuilderList() {
+        return getVFlopLottoUserResultsBetFieldBuilder().getBuilderList();
+      }
+      private com.google.protobuf.RepeatedFieldBuilder<
           com.texaspoker.moment.TexasPokerFlopLotto.FlopLottoUserResult, com.texaspoker.moment.TexasPokerFlopLotto.FlopLottoUserResult.Builder, com.texaspoker.moment.TexasPokerFlopLotto.FlopLottoUserResultOrBuilder> 
           getVFlopLottoUserResultsBetFieldBuilder() {
         if (vFlopLottoUserResultsBetBuilder_ == null) {
-          vFlopLottoUserResultsBetBuilder_ = new com.google.protobuf.SingleFieldBuilder<
+          vFlopLottoUserResultsBetBuilder_ = new com.google.protobuf.RepeatedFieldBuilder<
               com.texaspoker.moment.TexasPokerFlopLotto.FlopLottoUserResult, com.texaspoker.moment.TexasPokerFlopLotto.FlopLottoUserResult.Builder, com.texaspoker.moment.TexasPokerFlopLotto.FlopLottoUserResultOrBuilder>(
-                  getVFlopLottoUserResultsBet(),
+                  vFlopLottoUserResultsBet_,
+                  ((bitField0_ & 0x00000010) == 0x00000010),
                   getParentForChildren(),
                   isClean());
           vFlopLottoUserResultsBet_ = null;
@@ -20623,6 +21179,1241 @@ public final class TexasPokerFlopLotto {
     // @@protoc_insertion_point(class_scope:texaspoker.SCHelloFlopLottoRsp)
   }
 
+  public interface CSSetUserLBuyinClubIdOrBuilder extends
+      // @@protoc_insertion_point(interface_extends:texaspoker.CSSetUserLBuyinClubId)
+      com.google.protobuf.MessageOrBuilder {
+
+    /**
+     * <code>required int64 lUuid = 1;</code>
+     */
+    boolean hasLUuid();
+    /**
+     * <code>required int64 lUuid = 1;</code>
+     */
+    long getLUuid();
+
+    /**
+     * <code>required int64 lRoomId = 2;</code>
+     */
+    boolean hasLRoomId();
+    /**
+     * <code>required int64 lRoomId = 2;</code>
+     */
+    long getLRoomId();
+
+    /**
+     * <code>required int64 LBuyinClubId = 3;</code>
+     *
+     * <pre>
+     * 玩家买入俱乐部
+     * </pre>
+     */
+    boolean hasLBuyinClubId();
+    /**
+     * <code>required int64 LBuyinClubId = 3;</code>
+     *
+     * <pre>
+     * 玩家买入俱乐部
+     * </pre>
+     */
+    long getLBuyinClubId();
+  }
+  /**
+   * Protobuf type {@code texaspoker.CSSetUserLBuyinClubId}
+   *
+   * <pre>
+   * 设置玩家买入俱乐部
+   * </pre>
+   */
+  public static final class CSSetUserLBuyinClubId extends
+      com.google.protobuf.GeneratedMessage implements
+      // @@protoc_insertion_point(message_implements:texaspoker.CSSetUserLBuyinClubId)
+      CSSetUserLBuyinClubIdOrBuilder {
+    // Use CSSetUserLBuyinClubId.newBuilder() to construct.
+    private CSSetUserLBuyinClubId(com.google.protobuf.GeneratedMessage.Builder<?> builder) {
+      super(builder);
+      this.unknownFields = builder.getUnknownFields();
+    }
+    private CSSetUserLBuyinClubId(boolean noInit) { this.unknownFields = com.google.protobuf.UnknownFieldSet.getDefaultInstance(); }
+
+    private static final CSSetUserLBuyinClubId defaultInstance;
+    public static CSSetUserLBuyinClubId getDefaultInstance() {
+      return defaultInstance;
+    }
+
+    public CSSetUserLBuyinClubId getDefaultInstanceForType() {
+      return defaultInstance;
+    }
+
+    private final com.google.protobuf.UnknownFieldSet unknownFields;
+    @java.lang.Override
+    public final com.google.protobuf.UnknownFieldSet
+        getUnknownFields() {
+      return this.unknownFields;
+    }
+    private CSSetUserLBuyinClubId(
+        com.google.protobuf.CodedInputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      initFields();
+      int mutable_bitField0_ = 0;
+      com.google.protobuf.UnknownFieldSet.Builder unknownFields =
+          com.google.protobuf.UnknownFieldSet.newBuilder();
+      try {
+        boolean done = false;
+        while (!done) {
+          int tag = input.readTag();
+          switch (tag) {
+            case 0:
+              done = true;
+              break;
+            default: {
+              if (!parseUnknownField(input, unknownFields,
+                                     extensionRegistry, tag)) {
+                done = true;
+              }
+              break;
+            }
+            case 8: {
+              bitField0_ |= 0x00000001;
+              lUuid_ = input.readInt64();
+              break;
+            }
+            case 16: {
+              bitField0_ |= 0x00000002;
+              lRoomId_ = input.readInt64();
+              break;
+            }
+            case 24: {
+              bitField0_ |= 0x00000004;
+              lBuyinClubId_ = input.readInt64();
+              break;
+            }
+          }
+        }
+      } catch (com.google.protobuf.InvalidProtocolBufferException e) {
+        throw e.setUnfinishedMessage(this);
+      } catch (java.io.IOException e) {
+        throw new com.google.protobuf.InvalidProtocolBufferException(
+            e.getMessage()).setUnfinishedMessage(this);
+      } finally {
+        this.unknownFields = unknownFields.build();
+        makeExtensionsImmutable();
+      }
+    }
+    public static final com.google.protobuf.Descriptors.Descriptor
+        getDescriptor() {
+      return com.texaspoker.moment.TexasPokerFlopLotto.internal_static_texaspoker_CSSetUserLBuyinClubId_descriptor;
+    }
+
+    protected com.google.protobuf.GeneratedMessage.FieldAccessorTable
+        internalGetFieldAccessorTable() {
+      return com.texaspoker.moment.TexasPokerFlopLotto.internal_static_texaspoker_CSSetUserLBuyinClubId_fieldAccessorTable
+          .ensureFieldAccessorsInitialized(
+              com.texaspoker.moment.TexasPokerFlopLotto.CSSetUserLBuyinClubId.class, com.texaspoker.moment.TexasPokerFlopLotto.CSSetUserLBuyinClubId.Builder.class);
+    }
+
+    public static com.google.protobuf.Parser<CSSetUserLBuyinClubId> PARSER =
+        new com.google.protobuf.AbstractParser<CSSetUserLBuyinClubId>() {
+      public CSSetUserLBuyinClubId parsePartialFrom(
+          com.google.protobuf.CodedInputStream input,
+          com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+          throws com.google.protobuf.InvalidProtocolBufferException {
+        return new CSSetUserLBuyinClubId(input, extensionRegistry);
+      }
+    };
+
+    @java.lang.Override
+    public com.google.protobuf.Parser<CSSetUserLBuyinClubId> getParserForType() {
+      return PARSER;
+    }
+
+    private int bitField0_;
+    public static final int LUUID_FIELD_NUMBER = 1;
+    private long lUuid_;
+    /**
+     * <code>required int64 lUuid = 1;</code>
+     */
+    public boolean hasLUuid() {
+      return ((bitField0_ & 0x00000001) == 0x00000001);
+    }
+    /**
+     * <code>required int64 lUuid = 1;</code>
+     */
+    public long getLUuid() {
+      return lUuid_;
+    }
+
+    public static final int LROOMID_FIELD_NUMBER = 2;
+    private long lRoomId_;
+    /**
+     * <code>required int64 lRoomId = 2;</code>
+     */
+    public boolean hasLRoomId() {
+      return ((bitField0_ & 0x00000002) == 0x00000002);
+    }
+    /**
+     * <code>required int64 lRoomId = 2;</code>
+     */
+    public long getLRoomId() {
+      return lRoomId_;
+    }
+
+    public static final int LBUYINCLUBID_FIELD_NUMBER = 3;
+    private long lBuyinClubId_;
+    /**
+     * <code>required int64 LBuyinClubId = 3;</code>
+     *
+     * <pre>
+     * 玩家买入俱乐部
+     * </pre>
+     */
+    public boolean hasLBuyinClubId() {
+      return ((bitField0_ & 0x00000004) == 0x00000004);
+    }
+    /**
+     * <code>required int64 LBuyinClubId = 3;</code>
+     *
+     * <pre>
+     * 玩家买入俱乐部
+     * </pre>
+     */
+    public long getLBuyinClubId() {
+      return lBuyinClubId_;
+    }
+
+    private void initFields() {
+      lUuid_ = 0L;
+      lRoomId_ = 0L;
+      lBuyinClubId_ = 0L;
+    }
+    private byte memoizedIsInitialized = -1;
+    public final boolean isInitialized() {
+      byte isInitialized = memoizedIsInitialized;
+      if (isInitialized == 1) return true;
+      if (isInitialized == 0) return false;
+
+      if (!hasLUuid()) {
+        memoizedIsInitialized = 0;
+        return false;
+      }
+      if (!hasLRoomId()) {
+        memoizedIsInitialized = 0;
+        return false;
+      }
+      if (!hasLBuyinClubId()) {
+        memoizedIsInitialized = 0;
+        return false;
+      }
+      memoizedIsInitialized = 1;
+      return true;
+    }
+
+    public void writeTo(com.google.protobuf.CodedOutputStream output)
+                        throws java.io.IOException {
+      getSerializedSize();
+      if (((bitField0_ & 0x00000001) == 0x00000001)) {
+        output.writeInt64(1, lUuid_);
+      }
+      if (((bitField0_ & 0x00000002) == 0x00000002)) {
+        output.writeInt64(2, lRoomId_);
+      }
+      if (((bitField0_ & 0x00000004) == 0x00000004)) {
+        output.writeInt64(3, lBuyinClubId_);
+      }
+      getUnknownFields().writeTo(output);
+    }
+
+    private int memoizedSerializedSize = -1;
+    public int getSerializedSize() {
+      int size = memoizedSerializedSize;
+      if (size != -1) return size;
+
+      size = 0;
+      if (((bitField0_ & 0x00000001) == 0x00000001)) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeInt64Size(1, lUuid_);
+      }
+      if (((bitField0_ & 0x00000002) == 0x00000002)) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeInt64Size(2, lRoomId_);
+      }
+      if (((bitField0_ & 0x00000004) == 0x00000004)) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeInt64Size(3, lBuyinClubId_);
+      }
+      size += getUnknownFields().getSerializedSize();
+      memoizedSerializedSize = size;
+      return size;
+    }
+
+    private static final long serialVersionUID = 0L;
+    @java.lang.Override
+    protected java.lang.Object writeReplace()
+        throws java.io.ObjectStreamException {
+      return super.writeReplace();
+    }
+
+    public static com.texaspoker.moment.TexasPokerFlopLotto.CSSetUserLBuyinClubId parseFrom(
+        com.google.protobuf.ByteString data)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data);
+    }
+    public static com.texaspoker.moment.TexasPokerFlopLotto.CSSetUserLBuyinClubId parseFrom(
+        com.google.protobuf.ByteString data,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data, extensionRegistry);
+    }
+    public static com.texaspoker.moment.TexasPokerFlopLotto.CSSetUserLBuyinClubId parseFrom(byte[] data)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data);
+    }
+    public static com.texaspoker.moment.TexasPokerFlopLotto.CSSetUserLBuyinClubId parseFrom(
+        byte[] data,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data, extensionRegistry);
+    }
+    public static com.texaspoker.moment.TexasPokerFlopLotto.CSSetUserLBuyinClubId parseFrom(java.io.InputStream input)
+        throws java.io.IOException {
+      return PARSER.parseFrom(input);
+    }
+    public static com.texaspoker.moment.TexasPokerFlopLotto.CSSetUserLBuyinClubId parseFrom(
+        java.io.InputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws java.io.IOException {
+      return PARSER.parseFrom(input, extensionRegistry);
+    }
+    public static com.texaspoker.moment.TexasPokerFlopLotto.CSSetUserLBuyinClubId parseDelimitedFrom(java.io.InputStream input)
+        throws java.io.IOException {
+      return PARSER.parseDelimitedFrom(input);
+    }
+    public static com.texaspoker.moment.TexasPokerFlopLotto.CSSetUserLBuyinClubId parseDelimitedFrom(
+        java.io.InputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws java.io.IOException {
+      return PARSER.parseDelimitedFrom(input, extensionRegistry);
+    }
+    public static com.texaspoker.moment.TexasPokerFlopLotto.CSSetUserLBuyinClubId parseFrom(
+        com.google.protobuf.CodedInputStream input)
+        throws java.io.IOException {
+      return PARSER.parseFrom(input);
+    }
+    public static com.texaspoker.moment.TexasPokerFlopLotto.CSSetUserLBuyinClubId parseFrom(
+        com.google.protobuf.CodedInputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws java.io.IOException {
+      return PARSER.parseFrom(input, extensionRegistry);
+    }
+
+    public static Builder newBuilder() { return Builder.create(); }
+    public Builder newBuilderForType() { return newBuilder(); }
+    public static Builder newBuilder(com.texaspoker.moment.TexasPokerFlopLotto.CSSetUserLBuyinClubId prototype) {
+      return newBuilder().mergeFrom(prototype);
+    }
+    public Builder toBuilder() { return newBuilder(this); }
+
+    @java.lang.Override
+    protected Builder newBuilderForType(
+        com.google.protobuf.GeneratedMessage.BuilderParent parent) {
+      Builder builder = new Builder(parent);
+      return builder;
+    }
+    /**
+     * Protobuf type {@code texaspoker.CSSetUserLBuyinClubId}
+     *
+     * <pre>
+     * 设置玩家买入俱乐部
+     * </pre>
+     */
+    public static final class Builder extends
+        com.google.protobuf.GeneratedMessage.Builder<Builder> implements
+        // @@protoc_insertion_point(builder_implements:texaspoker.CSSetUserLBuyinClubId)
+        com.texaspoker.moment.TexasPokerFlopLotto.CSSetUserLBuyinClubIdOrBuilder {
+      public static final com.google.protobuf.Descriptors.Descriptor
+          getDescriptor() {
+        return com.texaspoker.moment.TexasPokerFlopLotto.internal_static_texaspoker_CSSetUserLBuyinClubId_descriptor;
+      }
+
+      protected com.google.protobuf.GeneratedMessage.FieldAccessorTable
+          internalGetFieldAccessorTable() {
+        return com.texaspoker.moment.TexasPokerFlopLotto.internal_static_texaspoker_CSSetUserLBuyinClubId_fieldAccessorTable
+            .ensureFieldAccessorsInitialized(
+                com.texaspoker.moment.TexasPokerFlopLotto.CSSetUserLBuyinClubId.class, com.texaspoker.moment.TexasPokerFlopLotto.CSSetUserLBuyinClubId.Builder.class);
+      }
+
+      // Construct using com.texaspoker.moment.TexasPokerFlopLotto.CSSetUserLBuyinClubId.newBuilder()
+      private Builder() {
+        maybeForceBuilderInitialization();
+      }
+
+      private Builder(
+          com.google.protobuf.GeneratedMessage.BuilderParent parent) {
+        super(parent);
+        maybeForceBuilderInitialization();
+      }
+      private void maybeForceBuilderInitialization() {
+        if (com.google.protobuf.GeneratedMessage.alwaysUseFieldBuilders) {
+        }
+      }
+      private static Builder create() {
+        return new Builder();
+      }
+
+      public Builder clear() {
+        super.clear();
+        lUuid_ = 0L;
+        bitField0_ = (bitField0_ & ~0x00000001);
+        lRoomId_ = 0L;
+        bitField0_ = (bitField0_ & ~0x00000002);
+        lBuyinClubId_ = 0L;
+        bitField0_ = (bitField0_ & ~0x00000004);
+        return this;
+      }
+
+      public Builder clone() {
+        return create().mergeFrom(buildPartial());
+      }
+
+      public com.google.protobuf.Descriptors.Descriptor
+          getDescriptorForType() {
+        return com.texaspoker.moment.TexasPokerFlopLotto.internal_static_texaspoker_CSSetUserLBuyinClubId_descriptor;
+      }
+
+      public com.texaspoker.moment.TexasPokerFlopLotto.CSSetUserLBuyinClubId getDefaultInstanceForType() {
+        return com.texaspoker.moment.TexasPokerFlopLotto.CSSetUserLBuyinClubId.getDefaultInstance();
+      }
+
+      public com.texaspoker.moment.TexasPokerFlopLotto.CSSetUserLBuyinClubId build() {
+        com.texaspoker.moment.TexasPokerFlopLotto.CSSetUserLBuyinClubId result = buildPartial();
+        if (!result.isInitialized()) {
+          throw newUninitializedMessageException(result);
+        }
+        return result;
+      }
+
+      public com.texaspoker.moment.TexasPokerFlopLotto.CSSetUserLBuyinClubId buildPartial() {
+        com.texaspoker.moment.TexasPokerFlopLotto.CSSetUserLBuyinClubId result = new com.texaspoker.moment.TexasPokerFlopLotto.CSSetUserLBuyinClubId(this);
+        int from_bitField0_ = bitField0_;
+        int to_bitField0_ = 0;
+        if (((from_bitField0_ & 0x00000001) == 0x00000001)) {
+          to_bitField0_ |= 0x00000001;
+        }
+        result.lUuid_ = lUuid_;
+        if (((from_bitField0_ & 0x00000002) == 0x00000002)) {
+          to_bitField0_ |= 0x00000002;
+        }
+        result.lRoomId_ = lRoomId_;
+        if (((from_bitField0_ & 0x00000004) == 0x00000004)) {
+          to_bitField0_ |= 0x00000004;
+        }
+        result.lBuyinClubId_ = lBuyinClubId_;
+        result.bitField0_ = to_bitField0_;
+        onBuilt();
+        return result;
+      }
+
+      public Builder mergeFrom(com.google.protobuf.Message other) {
+        if (other instanceof com.texaspoker.moment.TexasPokerFlopLotto.CSSetUserLBuyinClubId) {
+          return mergeFrom((com.texaspoker.moment.TexasPokerFlopLotto.CSSetUserLBuyinClubId)other);
+        } else {
+          super.mergeFrom(other);
+          return this;
+        }
+      }
+
+      public Builder mergeFrom(com.texaspoker.moment.TexasPokerFlopLotto.CSSetUserLBuyinClubId other) {
+        if (other == com.texaspoker.moment.TexasPokerFlopLotto.CSSetUserLBuyinClubId.getDefaultInstance()) return this;
+        if (other.hasLUuid()) {
+          setLUuid(other.getLUuid());
+        }
+        if (other.hasLRoomId()) {
+          setLRoomId(other.getLRoomId());
+        }
+        if (other.hasLBuyinClubId()) {
+          setLBuyinClubId(other.getLBuyinClubId());
+        }
+        this.mergeUnknownFields(other.getUnknownFields());
+        return this;
+      }
+
+      public final boolean isInitialized() {
+        if (!hasLUuid()) {
+          
+          return false;
+        }
+        if (!hasLRoomId()) {
+          
+          return false;
+        }
+        if (!hasLBuyinClubId()) {
+          
+          return false;
+        }
+        return true;
+      }
+
+      public Builder mergeFrom(
+          com.google.protobuf.CodedInputStream input,
+          com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+          throws java.io.IOException {
+        com.texaspoker.moment.TexasPokerFlopLotto.CSSetUserLBuyinClubId parsedMessage = null;
+        try {
+          parsedMessage = PARSER.parsePartialFrom(input, extensionRegistry);
+        } catch (com.google.protobuf.InvalidProtocolBufferException e) {
+          parsedMessage = (com.texaspoker.moment.TexasPokerFlopLotto.CSSetUserLBuyinClubId) e.getUnfinishedMessage();
+          throw e;
+        } finally {
+          if (parsedMessage != null) {
+            mergeFrom(parsedMessage);
+          }
+        }
+        return this;
+      }
+      private int bitField0_;
+
+      private long lUuid_ ;
+      /**
+       * <code>required int64 lUuid = 1;</code>
+       */
+      public boolean hasLUuid() {
+        return ((bitField0_ & 0x00000001) == 0x00000001);
+      }
+      /**
+       * <code>required int64 lUuid = 1;</code>
+       */
+      public long getLUuid() {
+        return lUuid_;
+      }
+      /**
+       * <code>required int64 lUuid = 1;</code>
+       */
+      public Builder setLUuid(long value) {
+        bitField0_ |= 0x00000001;
+        lUuid_ = value;
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>required int64 lUuid = 1;</code>
+       */
+      public Builder clearLUuid() {
+        bitField0_ = (bitField0_ & ~0x00000001);
+        lUuid_ = 0L;
+        onChanged();
+        return this;
+      }
+
+      private long lRoomId_ ;
+      /**
+       * <code>required int64 lRoomId = 2;</code>
+       */
+      public boolean hasLRoomId() {
+        return ((bitField0_ & 0x00000002) == 0x00000002);
+      }
+      /**
+       * <code>required int64 lRoomId = 2;</code>
+       */
+      public long getLRoomId() {
+        return lRoomId_;
+      }
+      /**
+       * <code>required int64 lRoomId = 2;</code>
+       */
+      public Builder setLRoomId(long value) {
+        bitField0_ |= 0x00000002;
+        lRoomId_ = value;
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>required int64 lRoomId = 2;</code>
+       */
+      public Builder clearLRoomId() {
+        bitField0_ = (bitField0_ & ~0x00000002);
+        lRoomId_ = 0L;
+        onChanged();
+        return this;
+      }
+
+      private long lBuyinClubId_ ;
+      /**
+       * <code>required int64 LBuyinClubId = 3;</code>
+       *
+       * <pre>
+       * 玩家买入俱乐部
+       * </pre>
+       */
+      public boolean hasLBuyinClubId() {
+        return ((bitField0_ & 0x00000004) == 0x00000004);
+      }
+      /**
+       * <code>required int64 LBuyinClubId = 3;</code>
+       *
+       * <pre>
+       * 玩家买入俱乐部
+       * </pre>
+       */
+      public long getLBuyinClubId() {
+        return lBuyinClubId_;
+      }
+      /**
+       * <code>required int64 LBuyinClubId = 3;</code>
+       *
+       * <pre>
+       * 玩家买入俱乐部
+       * </pre>
+       */
+      public Builder setLBuyinClubId(long value) {
+        bitField0_ |= 0x00000004;
+        lBuyinClubId_ = value;
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>required int64 LBuyinClubId = 3;</code>
+       *
+       * <pre>
+       * 玩家买入俱乐部
+       * </pre>
+       */
+      public Builder clearLBuyinClubId() {
+        bitField0_ = (bitField0_ & ~0x00000004);
+        lBuyinClubId_ = 0L;
+        onChanged();
+        return this;
+      }
+
+      // @@protoc_insertion_point(builder_scope:texaspoker.CSSetUserLBuyinClubId)
+    }
+
+    static {
+      defaultInstance = new CSSetUserLBuyinClubId(true);
+      defaultInstance.initFields();
+    }
+
+    // @@protoc_insertion_point(class_scope:texaspoker.CSSetUserLBuyinClubId)
+  }
+
+  public interface SCSetUserLBuyinClubIdRspOrBuilder extends
+      // @@protoc_insertion_point(interface_extends:texaspoker.SCSetUserLBuyinClubIdRsp)
+      com.google.protobuf.MessageOrBuilder {
+
+    /**
+     * <code>required .texaspoker.ERROR_CODE_TYPE eErrCode = 1;</code>
+     */
+    boolean hasEErrCode();
+    /**
+     * <code>required .texaspoker.ERROR_CODE_TYPE eErrCode = 1;</code>
+     */
+    com.texaspoker.moment.TexasPokerCommon.ERROR_CODE_TYPE getEErrCode();
+
+    /**
+     * <code>required int64 lRoomId = 2;</code>
+     */
+    boolean hasLRoomId();
+    /**
+     * <code>required int64 lRoomId = 2;</code>
+     */
+    long getLRoomId();
+
+    /**
+     * <code>required int64 LBuyinClubId = 3;</code>
+     *
+     * <pre>
+     * 玩家买入俱乐部
+     * </pre>
+     */
+    boolean hasLBuyinClubId();
+    /**
+     * <code>required int64 LBuyinClubId = 3;</code>
+     *
+     * <pre>
+     * 玩家买入俱乐部
+     * </pre>
+     */
+    long getLBuyinClubId();
+  }
+  /**
+   * Protobuf type {@code texaspoker.SCSetUserLBuyinClubIdRsp}
+   */
+  public static final class SCSetUserLBuyinClubIdRsp extends
+      com.google.protobuf.GeneratedMessage implements
+      // @@protoc_insertion_point(message_implements:texaspoker.SCSetUserLBuyinClubIdRsp)
+      SCSetUserLBuyinClubIdRspOrBuilder {
+    // Use SCSetUserLBuyinClubIdRsp.newBuilder() to construct.
+    private SCSetUserLBuyinClubIdRsp(com.google.protobuf.GeneratedMessage.Builder<?> builder) {
+      super(builder);
+      this.unknownFields = builder.getUnknownFields();
+    }
+    private SCSetUserLBuyinClubIdRsp(boolean noInit) { this.unknownFields = com.google.protobuf.UnknownFieldSet.getDefaultInstance(); }
+
+    private static final SCSetUserLBuyinClubIdRsp defaultInstance;
+    public static SCSetUserLBuyinClubIdRsp getDefaultInstance() {
+      return defaultInstance;
+    }
+
+    public SCSetUserLBuyinClubIdRsp getDefaultInstanceForType() {
+      return defaultInstance;
+    }
+
+    private final com.google.protobuf.UnknownFieldSet unknownFields;
+    @java.lang.Override
+    public final com.google.protobuf.UnknownFieldSet
+        getUnknownFields() {
+      return this.unknownFields;
+    }
+    private SCSetUserLBuyinClubIdRsp(
+        com.google.protobuf.CodedInputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      initFields();
+      int mutable_bitField0_ = 0;
+      com.google.protobuf.UnknownFieldSet.Builder unknownFields =
+          com.google.protobuf.UnknownFieldSet.newBuilder();
+      try {
+        boolean done = false;
+        while (!done) {
+          int tag = input.readTag();
+          switch (tag) {
+            case 0:
+              done = true;
+              break;
+            default: {
+              if (!parseUnknownField(input, unknownFields,
+                                     extensionRegistry, tag)) {
+                done = true;
+              }
+              break;
+            }
+            case 8: {
+              int rawValue = input.readEnum();
+              com.texaspoker.moment.TexasPokerCommon.ERROR_CODE_TYPE value = com.texaspoker.moment.TexasPokerCommon.ERROR_CODE_TYPE.valueOf(rawValue);
+              if (value == null) {
+                unknownFields.mergeVarintField(1, rawValue);
+              } else {
+                bitField0_ |= 0x00000001;
+                eErrCode_ = value;
+              }
+              break;
+            }
+            case 16: {
+              bitField0_ |= 0x00000002;
+              lRoomId_ = input.readInt64();
+              break;
+            }
+            case 24: {
+              bitField0_ |= 0x00000004;
+              lBuyinClubId_ = input.readInt64();
+              break;
+            }
+          }
+        }
+      } catch (com.google.protobuf.InvalidProtocolBufferException e) {
+        throw e.setUnfinishedMessage(this);
+      } catch (java.io.IOException e) {
+        throw new com.google.protobuf.InvalidProtocolBufferException(
+            e.getMessage()).setUnfinishedMessage(this);
+      } finally {
+        this.unknownFields = unknownFields.build();
+        makeExtensionsImmutable();
+      }
+    }
+    public static final com.google.protobuf.Descriptors.Descriptor
+        getDescriptor() {
+      return com.texaspoker.moment.TexasPokerFlopLotto.internal_static_texaspoker_SCSetUserLBuyinClubIdRsp_descriptor;
+    }
+
+    protected com.google.protobuf.GeneratedMessage.FieldAccessorTable
+        internalGetFieldAccessorTable() {
+      return com.texaspoker.moment.TexasPokerFlopLotto.internal_static_texaspoker_SCSetUserLBuyinClubIdRsp_fieldAccessorTable
+          .ensureFieldAccessorsInitialized(
+              com.texaspoker.moment.TexasPokerFlopLotto.SCSetUserLBuyinClubIdRsp.class, com.texaspoker.moment.TexasPokerFlopLotto.SCSetUserLBuyinClubIdRsp.Builder.class);
+    }
+
+    public static com.google.protobuf.Parser<SCSetUserLBuyinClubIdRsp> PARSER =
+        new com.google.protobuf.AbstractParser<SCSetUserLBuyinClubIdRsp>() {
+      public SCSetUserLBuyinClubIdRsp parsePartialFrom(
+          com.google.protobuf.CodedInputStream input,
+          com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+          throws com.google.protobuf.InvalidProtocolBufferException {
+        return new SCSetUserLBuyinClubIdRsp(input, extensionRegistry);
+      }
+    };
+
+    @java.lang.Override
+    public com.google.protobuf.Parser<SCSetUserLBuyinClubIdRsp> getParserForType() {
+      return PARSER;
+    }
+
+    private int bitField0_;
+    public static final int EERRCODE_FIELD_NUMBER = 1;
+    private com.texaspoker.moment.TexasPokerCommon.ERROR_CODE_TYPE eErrCode_;
+    /**
+     * <code>required .texaspoker.ERROR_CODE_TYPE eErrCode = 1;</code>
+     */
+    public boolean hasEErrCode() {
+      return ((bitField0_ & 0x00000001) == 0x00000001);
+    }
+    /**
+     * <code>required .texaspoker.ERROR_CODE_TYPE eErrCode = 1;</code>
+     */
+    public com.texaspoker.moment.TexasPokerCommon.ERROR_CODE_TYPE getEErrCode() {
+      return eErrCode_;
+    }
+
+    public static final int LROOMID_FIELD_NUMBER = 2;
+    private long lRoomId_;
+    /**
+     * <code>required int64 lRoomId = 2;</code>
+     */
+    public boolean hasLRoomId() {
+      return ((bitField0_ & 0x00000002) == 0x00000002);
+    }
+    /**
+     * <code>required int64 lRoomId = 2;</code>
+     */
+    public long getLRoomId() {
+      return lRoomId_;
+    }
+
+    public static final int LBUYINCLUBID_FIELD_NUMBER = 3;
+    private long lBuyinClubId_;
+    /**
+     * <code>required int64 LBuyinClubId = 3;</code>
+     *
+     * <pre>
+     * 玩家买入俱乐部
+     * </pre>
+     */
+    public boolean hasLBuyinClubId() {
+      return ((bitField0_ & 0x00000004) == 0x00000004);
+    }
+    /**
+     * <code>required int64 LBuyinClubId = 3;</code>
+     *
+     * <pre>
+     * 玩家买入俱乐部
+     * </pre>
+     */
+    public long getLBuyinClubId() {
+      return lBuyinClubId_;
+    }
+
+    private void initFields() {
+      eErrCode_ = com.texaspoker.moment.TexasPokerCommon.ERROR_CODE_TYPE.ERROR_CODE_TYPE_SUCCESS;
+      lRoomId_ = 0L;
+      lBuyinClubId_ = 0L;
+    }
+    private byte memoizedIsInitialized = -1;
+    public final boolean isInitialized() {
+      byte isInitialized = memoizedIsInitialized;
+      if (isInitialized == 1) return true;
+      if (isInitialized == 0) return false;
+
+      if (!hasEErrCode()) {
+        memoizedIsInitialized = 0;
+        return false;
+      }
+      if (!hasLRoomId()) {
+        memoizedIsInitialized = 0;
+        return false;
+      }
+      if (!hasLBuyinClubId()) {
+        memoizedIsInitialized = 0;
+        return false;
+      }
+      memoizedIsInitialized = 1;
+      return true;
+    }
+
+    public void writeTo(com.google.protobuf.CodedOutputStream output)
+                        throws java.io.IOException {
+      getSerializedSize();
+      if (((bitField0_ & 0x00000001) == 0x00000001)) {
+        output.writeEnum(1, eErrCode_.getNumber());
+      }
+      if (((bitField0_ & 0x00000002) == 0x00000002)) {
+        output.writeInt64(2, lRoomId_);
+      }
+      if (((bitField0_ & 0x00000004) == 0x00000004)) {
+        output.writeInt64(3, lBuyinClubId_);
+      }
+      getUnknownFields().writeTo(output);
+    }
+
+    private int memoizedSerializedSize = -1;
+    public int getSerializedSize() {
+      int size = memoizedSerializedSize;
+      if (size != -1) return size;
+
+      size = 0;
+      if (((bitField0_ & 0x00000001) == 0x00000001)) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeEnumSize(1, eErrCode_.getNumber());
+      }
+      if (((bitField0_ & 0x00000002) == 0x00000002)) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeInt64Size(2, lRoomId_);
+      }
+      if (((bitField0_ & 0x00000004) == 0x00000004)) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeInt64Size(3, lBuyinClubId_);
+      }
+      size += getUnknownFields().getSerializedSize();
+      memoizedSerializedSize = size;
+      return size;
+    }
+
+    private static final long serialVersionUID = 0L;
+    @java.lang.Override
+    protected java.lang.Object writeReplace()
+        throws java.io.ObjectStreamException {
+      return super.writeReplace();
+    }
+
+    public static com.texaspoker.moment.TexasPokerFlopLotto.SCSetUserLBuyinClubIdRsp parseFrom(
+        com.google.protobuf.ByteString data)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data);
+    }
+    public static com.texaspoker.moment.TexasPokerFlopLotto.SCSetUserLBuyinClubIdRsp parseFrom(
+        com.google.protobuf.ByteString data,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data, extensionRegistry);
+    }
+    public static com.texaspoker.moment.TexasPokerFlopLotto.SCSetUserLBuyinClubIdRsp parseFrom(byte[] data)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data);
+    }
+    public static com.texaspoker.moment.TexasPokerFlopLotto.SCSetUserLBuyinClubIdRsp parseFrom(
+        byte[] data,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data, extensionRegistry);
+    }
+    public static com.texaspoker.moment.TexasPokerFlopLotto.SCSetUserLBuyinClubIdRsp parseFrom(java.io.InputStream input)
+        throws java.io.IOException {
+      return PARSER.parseFrom(input);
+    }
+    public static com.texaspoker.moment.TexasPokerFlopLotto.SCSetUserLBuyinClubIdRsp parseFrom(
+        java.io.InputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws java.io.IOException {
+      return PARSER.parseFrom(input, extensionRegistry);
+    }
+    public static com.texaspoker.moment.TexasPokerFlopLotto.SCSetUserLBuyinClubIdRsp parseDelimitedFrom(java.io.InputStream input)
+        throws java.io.IOException {
+      return PARSER.parseDelimitedFrom(input);
+    }
+    public static com.texaspoker.moment.TexasPokerFlopLotto.SCSetUserLBuyinClubIdRsp parseDelimitedFrom(
+        java.io.InputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws java.io.IOException {
+      return PARSER.parseDelimitedFrom(input, extensionRegistry);
+    }
+    public static com.texaspoker.moment.TexasPokerFlopLotto.SCSetUserLBuyinClubIdRsp parseFrom(
+        com.google.protobuf.CodedInputStream input)
+        throws java.io.IOException {
+      return PARSER.parseFrom(input);
+    }
+    public static com.texaspoker.moment.TexasPokerFlopLotto.SCSetUserLBuyinClubIdRsp parseFrom(
+        com.google.protobuf.CodedInputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws java.io.IOException {
+      return PARSER.parseFrom(input, extensionRegistry);
+    }
+
+    public static Builder newBuilder() { return Builder.create(); }
+    public Builder newBuilderForType() { return newBuilder(); }
+    public static Builder newBuilder(com.texaspoker.moment.TexasPokerFlopLotto.SCSetUserLBuyinClubIdRsp prototype) {
+      return newBuilder().mergeFrom(prototype);
+    }
+    public Builder toBuilder() { return newBuilder(this); }
+
+    @java.lang.Override
+    protected Builder newBuilderForType(
+        com.google.protobuf.GeneratedMessage.BuilderParent parent) {
+      Builder builder = new Builder(parent);
+      return builder;
+    }
+    /**
+     * Protobuf type {@code texaspoker.SCSetUserLBuyinClubIdRsp}
+     */
+    public static final class Builder extends
+        com.google.protobuf.GeneratedMessage.Builder<Builder> implements
+        // @@protoc_insertion_point(builder_implements:texaspoker.SCSetUserLBuyinClubIdRsp)
+        com.texaspoker.moment.TexasPokerFlopLotto.SCSetUserLBuyinClubIdRspOrBuilder {
+      public static final com.google.protobuf.Descriptors.Descriptor
+          getDescriptor() {
+        return com.texaspoker.moment.TexasPokerFlopLotto.internal_static_texaspoker_SCSetUserLBuyinClubIdRsp_descriptor;
+      }
+
+      protected com.google.protobuf.GeneratedMessage.FieldAccessorTable
+          internalGetFieldAccessorTable() {
+        return com.texaspoker.moment.TexasPokerFlopLotto.internal_static_texaspoker_SCSetUserLBuyinClubIdRsp_fieldAccessorTable
+            .ensureFieldAccessorsInitialized(
+                com.texaspoker.moment.TexasPokerFlopLotto.SCSetUserLBuyinClubIdRsp.class, com.texaspoker.moment.TexasPokerFlopLotto.SCSetUserLBuyinClubIdRsp.Builder.class);
+      }
+
+      // Construct using com.texaspoker.moment.TexasPokerFlopLotto.SCSetUserLBuyinClubIdRsp.newBuilder()
+      private Builder() {
+        maybeForceBuilderInitialization();
+      }
+
+      private Builder(
+          com.google.protobuf.GeneratedMessage.BuilderParent parent) {
+        super(parent);
+        maybeForceBuilderInitialization();
+      }
+      private void maybeForceBuilderInitialization() {
+        if (com.google.protobuf.GeneratedMessage.alwaysUseFieldBuilders) {
+        }
+      }
+      private static Builder create() {
+        return new Builder();
+      }
+
+      public Builder clear() {
+        super.clear();
+        eErrCode_ = com.texaspoker.moment.TexasPokerCommon.ERROR_CODE_TYPE.ERROR_CODE_TYPE_SUCCESS;
+        bitField0_ = (bitField0_ & ~0x00000001);
+        lRoomId_ = 0L;
+        bitField0_ = (bitField0_ & ~0x00000002);
+        lBuyinClubId_ = 0L;
+        bitField0_ = (bitField0_ & ~0x00000004);
+        return this;
+      }
+
+      public Builder clone() {
+        return create().mergeFrom(buildPartial());
+      }
+
+      public com.google.protobuf.Descriptors.Descriptor
+          getDescriptorForType() {
+        return com.texaspoker.moment.TexasPokerFlopLotto.internal_static_texaspoker_SCSetUserLBuyinClubIdRsp_descriptor;
+      }
+
+      public com.texaspoker.moment.TexasPokerFlopLotto.SCSetUserLBuyinClubIdRsp getDefaultInstanceForType() {
+        return com.texaspoker.moment.TexasPokerFlopLotto.SCSetUserLBuyinClubIdRsp.getDefaultInstance();
+      }
+
+      public com.texaspoker.moment.TexasPokerFlopLotto.SCSetUserLBuyinClubIdRsp build() {
+        com.texaspoker.moment.TexasPokerFlopLotto.SCSetUserLBuyinClubIdRsp result = buildPartial();
+        if (!result.isInitialized()) {
+          throw newUninitializedMessageException(result);
+        }
+        return result;
+      }
+
+      public com.texaspoker.moment.TexasPokerFlopLotto.SCSetUserLBuyinClubIdRsp buildPartial() {
+        com.texaspoker.moment.TexasPokerFlopLotto.SCSetUserLBuyinClubIdRsp result = new com.texaspoker.moment.TexasPokerFlopLotto.SCSetUserLBuyinClubIdRsp(this);
+        int from_bitField0_ = bitField0_;
+        int to_bitField0_ = 0;
+        if (((from_bitField0_ & 0x00000001) == 0x00000001)) {
+          to_bitField0_ |= 0x00000001;
+        }
+        result.eErrCode_ = eErrCode_;
+        if (((from_bitField0_ & 0x00000002) == 0x00000002)) {
+          to_bitField0_ |= 0x00000002;
+        }
+        result.lRoomId_ = lRoomId_;
+        if (((from_bitField0_ & 0x00000004) == 0x00000004)) {
+          to_bitField0_ |= 0x00000004;
+        }
+        result.lBuyinClubId_ = lBuyinClubId_;
+        result.bitField0_ = to_bitField0_;
+        onBuilt();
+        return result;
+      }
+
+      public Builder mergeFrom(com.google.protobuf.Message other) {
+        if (other instanceof com.texaspoker.moment.TexasPokerFlopLotto.SCSetUserLBuyinClubIdRsp) {
+          return mergeFrom((com.texaspoker.moment.TexasPokerFlopLotto.SCSetUserLBuyinClubIdRsp)other);
+        } else {
+          super.mergeFrom(other);
+          return this;
+        }
+      }
+
+      public Builder mergeFrom(com.texaspoker.moment.TexasPokerFlopLotto.SCSetUserLBuyinClubIdRsp other) {
+        if (other == com.texaspoker.moment.TexasPokerFlopLotto.SCSetUserLBuyinClubIdRsp.getDefaultInstance()) return this;
+        if (other.hasEErrCode()) {
+          setEErrCode(other.getEErrCode());
+        }
+        if (other.hasLRoomId()) {
+          setLRoomId(other.getLRoomId());
+        }
+        if (other.hasLBuyinClubId()) {
+          setLBuyinClubId(other.getLBuyinClubId());
+        }
+        this.mergeUnknownFields(other.getUnknownFields());
+        return this;
+      }
+
+      public final boolean isInitialized() {
+        if (!hasEErrCode()) {
+          
+          return false;
+        }
+        if (!hasLRoomId()) {
+          
+          return false;
+        }
+        if (!hasLBuyinClubId()) {
+          
+          return false;
+        }
+        return true;
+      }
+
+      public Builder mergeFrom(
+          com.google.protobuf.CodedInputStream input,
+          com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+          throws java.io.IOException {
+        com.texaspoker.moment.TexasPokerFlopLotto.SCSetUserLBuyinClubIdRsp parsedMessage = null;
+        try {
+          parsedMessage = PARSER.parsePartialFrom(input, extensionRegistry);
+        } catch (com.google.protobuf.InvalidProtocolBufferException e) {
+          parsedMessage = (com.texaspoker.moment.TexasPokerFlopLotto.SCSetUserLBuyinClubIdRsp) e.getUnfinishedMessage();
+          throw e;
+        } finally {
+          if (parsedMessage != null) {
+            mergeFrom(parsedMessage);
+          }
+        }
+        return this;
+      }
+      private int bitField0_;
+
+      private com.texaspoker.moment.TexasPokerCommon.ERROR_CODE_TYPE eErrCode_ = com.texaspoker.moment.TexasPokerCommon.ERROR_CODE_TYPE.ERROR_CODE_TYPE_SUCCESS;
+      /**
+       * <code>required .texaspoker.ERROR_CODE_TYPE eErrCode = 1;</code>
+       */
+      public boolean hasEErrCode() {
+        return ((bitField0_ & 0x00000001) == 0x00000001);
+      }
+      /**
+       * <code>required .texaspoker.ERROR_CODE_TYPE eErrCode = 1;</code>
+       */
+      public com.texaspoker.moment.TexasPokerCommon.ERROR_CODE_TYPE getEErrCode() {
+        return eErrCode_;
+      }
+      /**
+       * <code>required .texaspoker.ERROR_CODE_TYPE eErrCode = 1;</code>
+       */
+      public Builder setEErrCode(com.texaspoker.moment.TexasPokerCommon.ERROR_CODE_TYPE value) {
+        if (value == null) {
+          throw new NullPointerException();
+        }
+        bitField0_ |= 0x00000001;
+        eErrCode_ = value;
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>required .texaspoker.ERROR_CODE_TYPE eErrCode = 1;</code>
+       */
+      public Builder clearEErrCode() {
+        bitField0_ = (bitField0_ & ~0x00000001);
+        eErrCode_ = com.texaspoker.moment.TexasPokerCommon.ERROR_CODE_TYPE.ERROR_CODE_TYPE_SUCCESS;
+        onChanged();
+        return this;
+      }
+
+      private long lRoomId_ ;
+      /**
+       * <code>required int64 lRoomId = 2;</code>
+       */
+      public boolean hasLRoomId() {
+        return ((bitField0_ & 0x00000002) == 0x00000002);
+      }
+      /**
+       * <code>required int64 lRoomId = 2;</code>
+       */
+      public long getLRoomId() {
+        return lRoomId_;
+      }
+      /**
+       * <code>required int64 lRoomId = 2;</code>
+       */
+      public Builder setLRoomId(long value) {
+        bitField0_ |= 0x00000002;
+        lRoomId_ = value;
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>required int64 lRoomId = 2;</code>
+       */
+      public Builder clearLRoomId() {
+        bitField0_ = (bitField0_ & ~0x00000002);
+        lRoomId_ = 0L;
+        onChanged();
+        return this;
+      }
+
+      private long lBuyinClubId_ ;
+      /**
+       * <code>required int64 LBuyinClubId = 3;</code>
+       *
+       * <pre>
+       * 玩家买入俱乐部
+       * </pre>
+       */
+      public boolean hasLBuyinClubId() {
+        return ((bitField0_ & 0x00000004) == 0x00000004);
+      }
+      /**
+       * <code>required int64 LBuyinClubId = 3;</code>
+       *
+       * <pre>
+       * 玩家买入俱乐部
+       * </pre>
+       */
+      public long getLBuyinClubId() {
+        return lBuyinClubId_;
+      }
+      /**
+       * <code>required int64 LBuyinClubId = 3;</code>
+       *
+       * <pre>
+       * 玩家买入俱乐部
+       * </pre>
+       */
+      public Builder setLBuyinClubId(long value) {
+        bitField0_ |= 0x00000004;
+        lBuyinClubId_ = value;
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>required int64 LBuyinClubId = 3;</code>
+       *
+       * <pre>
+       * 玩家买入俱乐部
+       * </pre>
+       */
+      public Builder clearLBuyinClubId() {
+        bitField0_ = (bitField0_ & ~0x00000004);
+        lBuyinClubId_ = 0L;
+        onChanged();
+        return this;
+      }
+
+      // @@protoc_insertion_point(builder_scope:texaspoker.SCSetUserLBuyinClubIdRsp)
+    }
+
+    static {
+      defaultInstance = new SCSetUserLBuyinClubIdRsp(true);
+      defaultInstance.initFields();
+    }
+
+    // @@protoc_insertion_point(class_scope:texaspoker.SCSetUserLBuyinClubIdRsp)
+  }
+
   private static final com.google.protobuf.Descriptors.Descriptor
     internal_static_texaspoker_FlopLottoGameInfo_descriptor;
   private static
@@ -20748,6 +22539,16 @@ public final class TexasPokerFlopLotto {
   private static
     com.google.protobuf.GeneratedMessage.FieldAccessorTable
       internal_static_texaspoker_SCHelloFlopLottoRsp_fieldAccessorTable;
+  private static final com.google.protobuf.Descriptors.Descriptor
+    internal_static_texaspoker_CSSetUserLBuyinClubId_descriptor;
+  private static
+    com.google.protobuf.GeneratedMessage.FieldAccessorTable
+      internal_static_texaspoker_CSSetUserLBuyinClubId_fieldAccessorTable;
+  private static final com.google.protobuf.Descriptors.Descriptor
+    internal_static_texaspoker_SCSetUserLBuyinClubIdRsp_descriptor;
+  private static
+    com.google.protobuf.GeneratedMessage.FieldAccessorTable
+      internal_static_texaspoker_SCSetUserLBuyinClubIdRsp_fieldAccessorTable;
 
   public static com.google.protobuf.Descriptors.FileDescriptor
       getDescriptor() {
@@ -20799,72 +22600,78 @@ public final class TexasPokerFlopLotto {
       "\010eErrCode\030\003 \002(\0162\033.texaspoker.ERROR_CODE_",
       "TYPE\022\024\n\014lBuyinClubId\030\004 \001(\003\022\017\n\007lRoomId\030\005 " +
       "\002(\003\"8\n\026CSGetFlopLottoGameInfo\022\r\n\005lUuid\030\001" +
-      " \002(\003\022\017\n\007lRoomId\030\002 \002(\003\"\227\001\n\031SCGetFlopLotto" +
+      " \002(\003\022\017\n\007lRoomId\030\002 \002(\003\"\255\001\n\031SCGetFlopLotto" +
       "GameInfoRsp\022:\n\023stFlopLottoGameInfo\030\001 \001(\013" +
       "2\035.texaspoker.FlopLottoGameInfo\022-\n\010eErrC" +
       "ode\030\002 \002(\0162\033.texaspoker.ERROR_CODE_TYPE\022\017" +
-      "\n\007lRoomId\030\003 \002(\003\"<\n\032CSGetFlopLottoGameInf" +
-      "oLive\022\r\n\005lUuid\030\001 \002(\003\022\017\n\007lRoomId\030\002 \002(\003\"\201\002" +
-      "\n\035SCGetFlopLottoGameInfoLiveRsp\022B\n\027stFlo" +
-      "pLottoGameInfoLive\030\001 \001(\0132!.texaspoker.Fl",
-      "opLottoGameInfoLive\022F\n\033stLastFlopLottoRo" +
-      "undHistory\030\002 \001(\0132!.texaspoker.FlopLottoR" +
-      "oundHistory\022-\n\010eErrCode\030\003 \002(\0162\033.texaspok" +
-      "er.ERROR_CODE_TYPE\022\024\n\014LBuyinClubId\030\004 \001(\003" +
-      "\022\017\n\007lRoomId\030\005 \002(\003\"<\n\032CSGetFlopLottoHisto" +
-      "ryGames\022\r\n\005lUuid\030\001 \002(\003\022\017\n\007lRoomId\030\002 \002(\003\"" +
-      "\302\001\n\035SCGetFlopLottoHistoryGamesRsp\022C\n\030vFl" +
-      "opLottoRoundHistories\030\001 \003(\0132!.texaspoker" +
-      ".FlopLottoRoundHistory\022\034\n\024iPatternMissin" +
-      "gTimes\030\002 \003(\005\022-\n\010eErrCode\030\003 \002(\0162\033.texaspo",
-      "ker.ERROR_CODE_TYPE\022\017\n\007lRoomId\030\004 \002(\003\"r\n\033" +
-      "SCPushFlopLottoHighStakeWin\022\017\n\007lRoomId\030\001" +
-      " \002(\003\022B\n\027vFlopLottoHighStakeWins\030\002 \003(\0132!." +
-      "texaspoker.FlopLottoHighStakeWin\"O\n\036CSPu" +
-      "shFlopLottoHighStakeWinRsp\022-\n\010eErrCode\030\001" +
-      " \002(\0162\033.texaspoker.ERROR_CODE_TYPE\"\223\003\n\030SC" +
-      "PushFlopLottoGameState\022\017\n\007lRoomId\030\001 \002(\003\022" +
-      ":\n\023stFlopLottoGameInfo\030\002 \002(\0132\035.texaspoke" +
-      "r.FlopLottoGameInfo\022>\n\025vFlopLottoUserRes" +
-      "ults\030\003 \001(\0132\037.texaspoker.FlopLottoUserRes",
-      "ult\022:\n\023vWinFlopPatternType\030\004 \003(\0162\035.texas" +
-      "poker.FLOP_PATTERN_TYPE\022A\n\030vFlopLottoUse" +
-      "rResultsBet\030\005 \001(\0132\037.texaspoker.FlopLotto" +
-      "UserResult\022F\n\033stLastFlopLottoRoundHistor" +
-      "y\030\006 \001(\0132!.texaspoker.FlopLottoRoundHisto" +
-      "ry\022\022\n\nbEffective\030\007 \001(\005\022\017\n\007lHandId\030\010 \001(\003\"" +
-      "L\n\033CSPushFlopLottoGameStateRsp\022-\n\010eErrCo" +
-      "de\030\001 \002(\0162\033.texaspoker.ERROR_CODE_TYPE\"\266\001" +
-      "\n\027SCPushFlopLottoLiveInfo\022\017\n\007lRoomId\030\001 \002" +
-      "(\003\022:\n\022vFlopLottoBetInfos\030\002 \003(\0132\036.texaspo",
-      "ker.FlopLottoBetAction\022\r\n\005lUuid\030\003 \002(\003\022\016\n" +
-      "\006lRound\030\004 \001(\003\022/\n\nstUserInfo\030\005 \001(\0132\033.texa" +
-      "spoker.UserBaseInfoNet\"K\n\032CSPushFlopLott" +
-      "oLiveInfoRsp\022-\n\010eErrCode\030\001 \002(\0162\033.texaspo" +
-      "ker.ERROR_CODE_TYPE\"r\n\033SCPushFlopLottoLi" +
-      "veInfoLite\022\017\n\007lRoomId\030\001 \002(\003\022\024\n\014lJoinedCo" +
-      "unt\030\002 \002(\005\022\024\n\014lCoinBalance\030\003 \002(\003\022\026\n\016lCred" +
-      "itBalance\030\004 \002(\003\"O\n\036CSPushFlopLottoLiveIn" +
-      "foLiteRsp\022-\n\010eErrCode\030\001 \002(\0162\033.texaspoker" +
-      ".ERROR_CODE_TYPE\"2\n\020CSHelloFlopLotto\022\r\n\005",
-      "lUuid\030\001 \002(\003\022\017\n\007lRoomId\030\002 \002(\003\"U\n\023SCHelloF" +
-      "lopLottoRsp\022-\n\010eErrCode\030\001 \002(\0162\033.texaspok" +
-      "er.ERROR_CODE_TYPE\022\017\n\007lRoomId\030\002 \002(\003*\245\002\n\021" +
-      "FLOP_PATTERN_TYPE\022\036\n\032FLOP_PATTERN_TYPE_R" +
-      "ED_SUIT\020\001\022 \n\034FLOP_PATTERN_TYPE_BLACK_SUI" +
-      "T\020\002\022\031\n\025FLOP_PATTERN_TYPE_AXX\020\003\022\031\n\025FLOP_P" +
-      "ATTERN_TYPE_ABB\020\004\022\033\n\027FLOP_PATTERN_TYPE_F" +
-      "LUSH\020\005\022\036\n\032FLOP_PATTERN_TYPE_STRAIGHT\020\006\022%" +
-      "\n!FLOP_PATTERN_TYPE_THREE_OF_A_KIND\020\007\022\031\n" +
-      "\025FLOP_PATTERN_TYPE_QKA\020\010\022\031\n\025FLOP_PATTERN",
-      "_TYPE_VAR\020\t*\234\001\n\025FLOP_LOTTO_GAME_STATE\022!\n" +
-      "\035FLOP_LOTTO_GAME_STATE_PENDING\020\001\022\037\n\033FLOP" +
-      "_LOTTO_GAME_STATE_START\020\002\022\035\n\031FLOP_LOTTO_" +
-      "GAME_STATE_BET\020\003\022 \n\034FLOP_LOTTO_GAME_STAT" +
-      "E_RESULT\020\004*f\n\027FLOP_LOTTO_BET_CURRENCY\022 \n" +
-      "\034FLOP_LOTTO_BET_CURRENCY_COIN\020\001\022)\n%FLOP_" +
-      "LOTTO_BET_CURRENCY_LEAGUE_CREDIT\020\002B,\n\025co" +
-      "m.texaspoker.momentB\023TexasPokerFlopLotto"
+      "\n\007lRoomId\030\003 \002(\003\022\024\n\014LBuyinClubId\030\004 \001(\003\"<\n" +
+      "\032CSGetFlopLottoGameInfoLive\022\r\n\005lUuid\030\001 \002" +
+      "(\003\022\017\n\007lRoomId\030\002 \002(\003\"\201\002\n\035SCGetFlopLottoGa" +
+      "meInfoLiveRsp\022B\n\027stFlopLottoGameInfoLive",
+      "\030\001 \001(\0132!.texaspoker.FlopLottoGameInfoLiv" +
+      "e\022F\n\033stLastFlopLottoRoundHistory\030\002 \001(\0132!" +
+      ".texaspoker.FlopLottoRoundHistory\022-\n\010eEr" +
+      "rCode\030\003 \002(\0162\033.texaspoker.ERROR_CODE_TYPE" +
+      "\022\024\n\014LBuyinClubId\030\004 \001(\003\022\017\n\007lRoomId\030\005 \002(\003\"" +
+      "<\n\032CSGetFlopLottoHistoryGames\022\r\n\005lUuid\030\001" +
+      " \002(\003\022\017\n\007lRoomId\030\002 \002(\003\"\302\001\n\035SCGetFlopLotto" +
+      "HistoryGamesRsp\022C\n\030vFlopLottoRoundHistor" +
+      "ies\030\001 \003(\0132!.texaspoker.FlopLottoRoundHis" +
+      "tory\022\034\n\024iPatternMissingTimes\030\002 \003(\005\022-\n\010eE",
+      "rrCode\030\003 \002(\0162\033.texaspoker.ERROR_CODE_TYP" +
+      "E\022\017\n\007lRoomId\030\004 \002(\003\"r\n\033SCPushFlopLottoHig" +
+      "hStakeWin\022\017\n\007lRoomId\030\001 \002(\003\022B\n\027vFlopLotto" +
+      "HighStakeWins\030\002 \003(\0132!.texaspoker.FlopLot" +
+      "toHighStakeWin\"O\n\036CSPushFlopLottoHighSta" +
+      "keWinRsp\022-\n\010eErrCode\030\001 \002(\0162\033.texaspoker." +
+      "ERROR_CODE_TYPE\"\223\003\n\030SCPushFlopLottoGameS" +
+      "tate\022\017\n\007lRoomId\030\001 \002(\003\022:\n\023stFlopLottoGame" +
+      "Info\030\002 \002(\0132\035.texaspoker.FlopLottoGameInf" +
+      "o\022>\n\025vFlopLottoUserResults\030\003 \003(\0132\037.texas",
+      "poker.FlopLottoUserResult\022:\n\023vWinFlopPat" +
+      "ternType\030\004 \003(\0162\035.texaspoker.FLOP_PATTERN" +
+      "_TYPE\022A\n\030vFlopLottoUserResultsBet\030\005 \003(\0132" +
+      "\037.texaspoker.FlopLottoUserResult\022F\n\033stLa" +
+      "stFlopLottoRoundHistory\030\006 \001(\0132!.texaspok" +
+      "er.FlopLottoRoundHistory\022\022\n\nbEffective\030\007" +
+      " \001(\005\022\017\n\007lHandId\030\010 \001(\003\"L\n\033CSPushFlopLotto" +
+      "GameStateRsp\022-\n\010eErrCode\030\001 \002(\0162\033.texaspo" +
+      "ker.ERROR_CODE_TYPE\"\266\001\n\027SCPushFlopLottoL" +
+      "iveInfo\022\017\n\007lRoomId\030\001 \002(\003\022:\n\022vFlopLottoBe",
+      "tInfos\030\002 \003(\0132\036.texaspoker.FlopLottoBetAc" +
+      "tion\022\r\n\005lUuid\030\003 \002(\003\022\016\n\006lRound\030\004 \001(\003\022/\n\ns" +
+      "tUserInfo\030\005 \001(\0132\033.texaspoker.UserBaseInf" +
+      "oNet\"K\n\032CSPushFlopLottoLiveInfoRsp\022-\n\010eE" +
+      "rrCode\030\001 \002(\0162\033.texaspoker.ERROR_CODE_TYP" +
+      "E\"r\n\033SCPushFlopLottoLiveInfoLite\022\017\n\007lRoo" +
+      "mId\030\001 \002(\003\022\024\n\014lJoinedCount\030\002 \002(\005\022\024\n\014lCoin" +
+      "Balance\030\003 \002(\003\022\026\n\016lCreditBalance\030\004 \002(\003\"O\n" +
+      "\036CSPushFlopLottoLiveInfoLiteRsp\022-\n\010eErrC" +
+      "ode\030\001 \002(\0162\033.texaspoker.ERROR_CODE_TYPE\"2",
+      "\n\020CSHelloFlopLotto\022\r\n\005lUuid\030\001 \002(\003\022\017\n\007lRo" +
+      "omId\030\002 \002(\003\"U\n\023SCHelloFlopLottoRsp\022-\n\010eEr" +
+      "rCode\030\001 \002(\0162\033.texaspoker.ERROR_CODE_TYPE" +
+      "\022\017\n\007lRoomId\030\002 \002(\003\"M\n\025CSSetUserLBuyinClub" +
+      "Id\022\r\n\005lUuid\030\001 \002(\003\022\017\n\007lRoomId\030\002 \002(\003\022\024\n\014LB" +
+      "uyinClubId\030\003 \002(\003\"p\n\030SCSetUserLBuyinClubI" +
+      "dRsp\022-\n\010eErrCode\030\001 \002(\0162\033.texaspoker.ERRO" +
+      "R_CODE_TYPE\022\017\n\007lRoomId\030\002 \002(\003\022\024\n\014LBuyinCl" +
+      "ubId\030\003 \002(\003*\245\002\n\021FLOP_PATTERN_TYPE\022\036\n\032FLOP" +
+      "_PATTERN_TYPE_RED_SUIT\020\001\022 \n\034FLOP_PATTERN",
+      "_TYPE_BLACK_SUIT\020\002\022\031\n\025FLOP_PATTERN_TYPE_" +
+      "AXX\020\003\022\031\n\025FLOP_PATTERN_TYPE_ABB\020\004\022\033\n\027FLOP" +
+      "_PATTERN_TYPE_FLUSH\020\005\022\036\n\032FLOP_PATTERN_TY" +
+      "PE_STRAIGHT\020\006\022%\n!FLOP_PATTERN_TYPE_THREE" +
+      "_OF_A_KIND\020\007\022\031\n\025FLOP_PATTERN_TYPE_QKA\020\010\022" +
+      "\031\n\025FLOP_PATTERN_TYPE_VAR\020\t*\234\001\n\025FLOP_LOTT" +
+      "O_GAME_STATE\022!\n\035FLOP_LOTTO_GAME_STATE_PE" +
+      "NDING\020\001\022\037\n\033FLOP_LOTTO_GAME_STATE_START\020\002" +
+      "\022\035\n\031FLOP_LOTTO_GAME_STATE_BET\020\003\022 \n\034FLOP_" +
+      "LOTTO_GAME_STATE_RESULT\020\004*f\n\027FLOP_LOTTO_",
+      "BET_CURRENCY\022 \n\034FLOP_LOTTO_BET_CURRENCY_" +
+      "COIN\020\001\022)\n%FLOP_LOTTO_BET_CURRENCY_LEAGUE" +
+      "_CREDIT\020\002B,\n\025com.texaspoker.momentB\023Texa" +
+      "sPokerFlopLotto"
     };
     com.google.protobuf.Descriptors.FileDescriptor.InternalDescriptorAssigner assigner =
         new com.google.protobuf.Descriptors.FileDescriptor.    InternalDescriptorAssigner() {
@@ -20944,7 +22751,7 @@ public final class TexasPokerFlopLotto {
     internal_static_texaspoker_SCGetFlopLottoGameInfoRsp_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_texaspoker_SCGetFlopLottoGameInfoRsp_descriptor,
-        new java.lang.String[] { "StFlopLottoGameInfo", "EErrCode", "LRoomId", });
+        new java.lang.String[] { "StFlopLottoGameInfo", "EErrCode", "LRoomId", "LBuyinClubId", });
     internal_static_texaspoker_CSGetFlopLottoGameInfoLive_descriptor =
       getDescriptor().getMessageTypes().get(11);
     internal_static_texaspoker_CSGetFlopLottoGameInfoLive_fieldAccessorTable = new
@@ -21029,6 +22836,18 @@ public final class TexasPokerFlopLotto {
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_texaspoker_SCHelloFlopLottoRsp_descriptor,
         new java.lang.String[] { "EErrCode", "LRoomId", });
+    internal_static_texaspoker_CSSetUserLBuyinClubId_descriptor =
+      getDescriptor().getMessageTypes().get(25);
+    internal_static_texaspoker_CSSetUserLBuyinClubId_fieldAccessorTable = new
+      com.google.protobuf.GeneratedMessage.FieldAccessorTable(
+        internal_static_texaspoker_CSSetUserLBuyinClubId_descriptor,
+        new java.lang.String[] { "LUuid", "LRoomId", "LBuyinClubId", });
+    internal_static_texaspoker_SCSetUserLBuyinClubIdRsp_descriptor =
+      getDescriptor().getMessageTypes().get(26);
+    internal_static_texaspoker_SCSetUserLBuyinClubIdRsp_fieldAccessorTable = new
+      com.google.protobuf.GeneratedMessage.FieldAccessorTable(
+        internal_static_texaspoker_SCSetUserLBuyinClubIdRsp_descriptor,
+        new java.lang.String[] { "EErrCode", "LRoomId", "LBuyinClubId", });
     com.texaspoker.moment.TexasPokerCommon.getDescriptor();
   }
 
