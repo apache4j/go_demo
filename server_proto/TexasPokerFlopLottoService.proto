@@ -100,6 +100,7 @@ message GetFlopLottoHistoryGamesResponse{
     repeated FlopLottoRoundHistory vFlopLottoRoundHistories = 1;
     repeated int32 iPatternMissingTimes = 2; // 牌型未出现次数，索引为 FLOP_PATTERN_TYPE.ordinal()
     required ERROR_CODE_TYPE eErrorCodeType = 3;
+    repeated FlopLottoUserHandResult vFlopLottoUserHandResult = 4; //当前玩家每手盈利
 }
 
 // HelloGame检测

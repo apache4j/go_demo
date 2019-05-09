@@ -88,6 +88,13 @@ message FlopLottoPatternWin {
     required FLOP_LOTTO_BET_CURRENCY eFlopLottoBetCurrency = 3;
 }
 
+// 玩家每手盈利
+message FlopLottoUserHandResult{
+    required int64 lHandId = 1; //手数
+    required int64 lCoinBalance = 3; // 游戏币盈利
+    required int64 lCreditBalance = 4; // 联盟币盈利
+}
+
 ///////////////////////////////////////////////////////////////////////////
 // 动作命令交互
 ///////////////////////////////////////////////////////////////////////////
@@ -147,6 +154,7 @@ message SCGetFlopLottoHistoryGamesRsp {
     repeated int32 iPatternMissingTimes = 2; // 牌型未出现次数，索引为 FLOP_PATTERN_TYPE.ordinal()
     required ERROR_CODE_TYPE eErrCode = 3;
     required int64 lRoomId = 4;
+    repeated FlopLottoUserHandResult vFlopLottoUserHandResult = 5; //当前玩家每手盈利
 }
 
 // 下发高额赢取数据
