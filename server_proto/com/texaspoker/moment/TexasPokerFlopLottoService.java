@@ -139,6 +139,23 @@ public final class TexasPokerFlopLottoService {
      * </pre>
      */
     int getIType();
+
+    /**
+     * <code>optional int32 iGameType = 8;</code>
+     *
+     * <pre>
+     *游戏类型 1 德州奥马哈 2 短牌
+     * </pre>
+     */
+    boolean hasIGameType();
+    /**
+     * <code>optional int32 iGameType = 8;</code>
+     *
+     * <pre>
+     *游戏类型 1 德州奥马哈 2 短牌
+     * </pre>
+     */
+    int getIGameType();
   }
   /**
    * Protobuf type {@code texaspoker.CreateFlopLottoRequest}
@@ -230,6 +247,11 @@ public final class TexasPokerFlopLottoService {
             case 56: {
               bitField0_ |= 0x00000040;
               iType_ = input.readInt32();
+              break;
+            }
+            case 64: {
+              bitField0_ |= 0x00000080;
+              iGameType_ = input.readInt32();
               break;
             }
           }
@@ -464,6 +486,29 @@ public final class TexasPokerFlopLottoService {
       return iType_;
     }
 
+    public static final int IGAMETYPE_FIELD_NUMBER = 8;
+    private int iGameType_;
+    /**
+     * <code>optional int32 iGameType = 8;</code>
+     *
+     * <pre>
+     *游戏类型 1 德州奥马哈 2 短牌
+     * </pre>
+     */
+    public boolean hasIGameType() {
+      return ((bitField0_ & 0x00000080) == 0x00000080);
+    }
+    /**
+     * <code>optional int32 iGameType = 8;</code>
+     *
+     * <pre>
+     *游戏类型 1 德州奥马哈 2 短牌
+     * </pre>
+     */
+    public int getIGameType() {
+      return iGameType_;
+    }
+
     private void initFields() {
       lRoomId_ = 0L;
       lLeagueID_ = 0L;
@@ -472,6 +517,7 @@ public final class TexasPokerFlopLottoService {
       lBlinds_ = 0L;
       strRoomName_ = "";
       iType_ = 0;
+      iGameType_ = 0;
     }
     private byte memoizedIsInitialized = -1;
     public final boolean isInitialized() {
@@ -511,6 +557,9 @@ public final class TexasPokerFlopLottoService {
       if (((bitField0_ & 0x00000040) == 0x00000040)) {
         output.writeInt32(7, iType_);
       }
+      if (((bitField0_ & 0x00000080) == 0x00000080)) {
+        output.writeInt32(8, iGameType_);
+      }
       getUnknownFields().writeTo(output);
     }
 
@@ -547,6 +596,10 @@ public final class TexasPokerFlopLottoService {
       if (((bitField0_ & 0x00000040) == 0x00000040)) {
         size += com.google.protobuf.CodedOutputStream
           .computeInt32Size(7, iType_);
+      }
+      if (((bitField0_ & 0x00000080) == 0x00000080)) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeInt32Size(8, iGameType_);
       }
       size += getUnknownFields().getSerializedSize();
       memoizedSerializedSize = size;
@@ -683,6 +736,8 @@ public final class TexasPokerFlopLottoService {
         bitField0_ = (bitField0_ & ~0x00000020);
         iType_ = 0;
         bitField0_ = (bitField0_ & ~0x00000040);
+        iGameType_ = 0;
+        bitField0_ = (bitField0_ & ~0x00000080);
         return this;
       }
 
@@ -739,6 +794,10 @@ public final class TexasPokerFlopLottoService {
           to_bitField0_ |= 0x00000040;
         }
         result.iType_ = iType_;
+        if (((from_bitField0_ & 0x00000080) == 0x00000080)) {
+          to_bitField0_ |= 0x00000080;
+        }
+        result.iGameType_ = iGameType_;
         result.bitField0_ = to_bitField0_;
         onBuilt();
         return result;
@@ -777,6 +836,9 @@ public final class TexasPokerFlopLottoService {
         }
         if (other.hasIType()) {
           setIType(other.getIType());
+        }
+        if (other.hasIGameType()) {
+          setIGameType(other.getIGameType());
         }
         this.mergeUnknownFields(other.getUnknownFields());
         return this;
@@ -1193,6 +1255,54 @@ public final class TexasPokerFlopLottoService {
       public Builder clearIType() {
         bitField0_ = (bitField0_ & ~0x00000040);
         iType_ = 0;
+        onChanged();
+        return this;
+      }
+
+      private int iGameType_ ;
+      /**
+       * <code>optional int32 iGameType = 8;</code>
+       *
+       * <pre>
+       *游戏类型 1 德州奥马哈 2 短牌
+       * </pre>
+       */
+      public boolean hasIGameType() {
+        return ((bitField0_ & 0x00000080) == 0x00000080);
+      }
+      /**
+       * <code>optional int32 iGameType = 8;</code>
+       *
+       * <pre>
+       *游戏类型 1 德州奥马哈 2 短牌
+       * </pre>
+       */
+      public int getIGameType() {
+        return iGameType_;
+      }
+      /**
+       * <code>optional int32 iGameType = 8;</code>
+       *
+       * <pre>
+       *游戏类型 1 德州奥马哈 2 短牌
+       * </pre>
+       */
+      public Builder setIGameType(int value) {
+        bitField0_ |= 0x00000080;
+        iGameType_ = value;
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>optional int32 iGameType = 8;</code>
+       *
+       * <pre>
+       *游戏类型 1 德州奥马哈 2 短牌
+       * </pre>
+       */
+      public Builder clearIGameType() {
+        bitField0_ = (bitField0_ & ~0x00000080);
+        iGameType_ = 0;
         onChanged();
         return this;
       }
@@ -6391,6 +6501,23 @@ public final class TexasPokerFlopLottoService {
      * <code>required .texaspoker.ERROR_CODE_TYPE eErrorCodeType = 2;</code>
      */
     com.texaspoker.moment.TexasPokerCommon.ERROR_CODE_TYPE getEErrorCodeType();
+
+    /**
+     * <code>optional int64 LBuyinClubId = 3;</code>
+     *
+     * <pre>
+     * 玩家买入俱乐部
+     * </pre>
+     */
+    boolean hasLBuyinClubId();
+    /**
+     * <code>optional int64 LBuyinClubId = 3;</code>
+     *
+     * <pre>
+     * 玩家买入俱乐部
+     * </pre>
+     */
+    long getLBuyinClubId();
   }
   /**
    * Protobuf type {@code texaspoker.GetFlopLottoGameInfoResponse}
@@ -6466,6 +6593,11 @@ public final class TexasPokerFlopLottoService {
                 bitField0_ |= 0x00000002;
                 eErrorCodeType_ = value;
               }
+              break;
+            }
+            case 24: {
+              bitField0_ |= 0x00000004;
+              lBuyinClubId_ = input.readInt64();
               break;
             }
           }
@@ -6544,9 +6676,33 @@ public final class TexasPokerFlopLottoService {
       return eErrorCodeType_;
     }
 
+    public static final int LBUYINCLUBID_FIELD_NUMBER = 3;
+    private long lBuyinClubId_;
+    /**
+     * <code>optional int64 LBuyinClubId = 3;</code>
+     *
+     * <pre>
+     * 玩家买入俱乐部
+     * </pre>
+     */
+    public boolean hasLBuyinClubId() {
+      return ((bitField0_ & 0x00000004) == 0x00000004);
+    }
+    /**
+     * <code>optional int64 LBuyinClubId = 3;</code>
+     *
+     * <pre>
+     * 玩家买入俱乐部
+     * </pre>
+     */
+    public long getLBuyinClubId() {
+      return lBuyinClubId_;
+    }
+
     private void initFields() {
       stFlopLottoGameInfo_ = com.texaspoker.moment.TexasPokerFlopLotto.FlopLottoGameInfo.getDefaultInstance();
       eErrorCodeType_ = com.texaspoker.moment.TexasPokerCommon.ERROR_CODE_TYPE.ERROR_CODE_TYPE_SUCCESS;
+      lBuyinClubId_ = 0L;
     }
     private byte memoizedIsInitialized = -1;
     public final boolean isInitialized() {
@@ -6577,6 +6733,9 @@ public final class TexasPokerFlopLottoService {
       if (((bitField0_ & 0x00000002) == 0x00000002)) {
         output.writeEnum(2, eErrorCodeType_.getNumber());
       }
+      if (((bitField0_ & 0x00000004) == 0x00000004)) {
+        output.writeInt64(3, lBuyinClubId_);
+      }
       getUnknownFields().writeTo(output);
     }
 
@@ -6593,6 +6752,10 @@ public final class TexasPokerFlopLottoService {
       if (((bitField0_ & 0x00000002) == 0x00000002)) {
         size += com.google.protobuf.CodedOutputStream
           .computeEnumSize(2, eErrorCodeType_.getNumber());
+      }
+      if (((bitField0_ & 0x00000004) == 0x00000004)) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeInt64Size(3, lBuyinClubId_);
       }
       size += getUnknownFields().getSerializedSize();
       memoizedSerializedSize = size;
@@ -6720,6 +6883,8 @@ public final class TexasPokerFlopLottoService {
         bitField0_ = (bitField0_ & ~0x00000001);
         eErrorCodeType_ = com.texaspoker.moment.TexasPokerCommon.ERROR_CODE_TYPE.ERROR_CODE_TYPE_SUCCESS;
         bitField0_ = (bitField0_ & ~0x00000002);
+        lBuyinClubId_ = 0L;
+        bitField0_ = (bitField0_ & ~0x00000004);
         return this;
       }
 
@@ -6760,6 +6925,10 @@ public final class TexasPokerFlopLottoService {
           to_bitField0_ |= 0x00000002;
         }
         result.eErrorCodeType_ = eErrorCodeType_;
+        if (((from_bitField0_ & 0x00000004) == 0x00000004)) {
+          to_bitField0_ |= 0x00000004;
+        }
+        result.lBuyinClubId_ = lBuyinClubId_;
         result.bitField0_ = to_bitField0_;
         onBuilt();
         return result;
@@ -6781,6 +6950,9 @@ public final class TexasPokerFlopLottoService {
         }
         if (other.hasEErrorCodeType()) {
           setEErrorCodeType(other.getEErrorCodeType());
+        }
+        if (other.hasLBuyinClubId()) {
+          setLBuyinClubId(other.getLBuyinClubId());
         }
         this.mergeUnknownFields(other.getUnknownFields());
         return this;
@@ -6966,6 +7138,54 @@ public final class TexasPokerFlopLottoService {
       public Builder clearEErrorCodeType() {
         bitField0_ = (bitField0_ & ~0x00000002);
         eErrorCodeType_ = com.texaspoker.moment.TexasPokerCommon.ERROR_CODE_TYPE.ERROR_CODE_TYPE_SUCCESS;
+        onChanged();
+        return this;
+      }
+
+      private long lBuyinClubId_ ;
+      /**
+       * <code>optional int64 LBuyinClubId = 3;</code>
+       *
+       * <pre>
+       * 玩家买入俱乐部
+       * </pre>
+       */
+      public boolean hasLBuyinClubId() {
+        return ((bitField0_ & 0x00000004) == 0x00000004);
+      }
+      /**
+       * <code>optional int64 LBuyinClubId = 3;</code>
+       *
+       * <pre>
+       * 玩家买入俱乐部
+       * </pre>
+       */
+      public long getLBuyinClubId() {
+        return lBuyinClubId_;
+      }
+      /**
+       * <code>optional int64 LBuyinClubId = 3;</code>
+       *
+       * <pre>
+       * 玩家买入俱乐部
+       * </pre>
+       */
+      public Builder setLBuyinClubId(long value) {
+        bitField0_ |= 0x00000004;
+        lBuyinClubId_ = value;
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>optional int64 LBuyinClubId = 3;</code>
+       *
+       * <pre>
+       * 玩家买入俱乐部
+       * </pre>
+       */
+      public Builder clearLBuyinClubId() {
+        bitField0_ = (bitField0_ & ~0x00000004);
+        lBuyinClubId_ = 0L;
         onChanged();
         return this;
       }
@@ -16874,103 +17094,104 @@ public final class TexasPokerFlopLottoService {
       "\n-server_proto/TexasPokerFlopLottoServic" +
       "e.proto\022\ntexaspoker\032#client_proto/TexasP" +
       "okerCommon.proto\032&client_proto/TexasPoke" +
-      "rFlopLotto.proto\"\242\001\n\026CreateFlopLottoRequ" +
+      "rFlopLotto.proto\"\265\001\n\026CreateFlopLottoRequ" +
       "est\022\017\n\007lRoomId\030\001 \002(\003\022\021\n\tlLeagueID\030\002 \001(\003\022" +
       "\017\n\007bCredit\030\003 \001(\005\022\036\n\026bLeagueCurrencyPatte" +
       "rn\030\004 \001(\005\022\017\n\007lBlinds\030\005 \001(\003\022\023\n\013strRoomName" +
-      "\030\006 \001(\t\022\r\n\005iType\030\007 \001(\005\"H\n\027CreateFlopLotto" +
-      "Response\022-\n\010eErrCode\030\001 \002(\0162\033.texaspoker." +
-      "ERROR_CODE_TYPE\"`\n\031PushFlopLottoCardsReq",
-      "uest\022\017\n\007lRoomId\030\001 \002(\003\022\016\n\006vCards\030\002 \003(\005\022\r\n" +
-      "\005lTime\030\003 \002(\003\022\023\n\013lGameHandID\030\004 \001(\003\"K\n\032Pus" +
-      "hFlopLottoCardsResponse\022-\n\010eErrCode\030\001 \002(" +
-      "\0162\033.texaspoker.ERROR_CODE_TYPE\"\'\n\024OverFl" +
-      "opLottoRequest\022\017\n\007lRoomId\030\001 \002(\003\"F\n\025OverF" +
-      "lopLottoResponse\022-\n\010eErrCode\030\001 \002(\0162\033.tex" +
-      "aspoker.ERROR_CODE_TYPE\"\252\001\n\023BetFlopLotto" +
-      "Request\022\r\n\005lUuid\030\001 \002(\003\022\017\n\007lRoomId\030\002 \002(\003\022" +
-      "\020\n\010lRoundId\030\003 \002(\003\022<\n\024stFlopLottoBetActio" +
-      "n\030\004 \002(\0132\036.texaspoker.FlopLottoBetAction\022",
-      "\024\n\014lBuyinClubId\030\005 \001(\003\022\r\n\005lTime\030\006 \002(\003\"\301\001\n" +
-      "\024BetFlopLottoResponse\022\r\n\005lUuid\030\001 \001(\003\022\017\n\007" +
-      "lRoomId\030\002 \001(\003\022\020\n\010lRoundId\030\003 \001(\003\022\024\n\014lCoin" +
-      "Balance\030\004 \001(\003\022\026\n\016lCreditBalance\030\005 \001(\003\0223\n" +
-      "\016eErrorCodeType\030\006 \002(\0162\033.texaspoker.ERROR" +
-      "_CODE_TYPE\022\024\n\014lBuyinClubId\030\007 \001(\003\"=\n\033GetF" +
-      "lopLottoGameInfoRequest\022\r\n\005lUuid\030\001 \002(\003\022\017" +
-      "\n\007lRoomId\030\002 \002(\003\"\217\001\n\034GetFlopLottoGameInfo" +
-      "Response\022:\n\023stFlopLottoGameInfo\030\001 \001(\0132\035." +
-      "texaspoker.FlopLottoGameInfo\0223\n\016eErrorCo",
-      "deType\030\002 \002(\0162\033.texaspoker.ERROR_CODE_TYP" +
-      "E\"A\n\037GetFlopLottoGameInfoLiveRequest\022\r\n\005" +
-      "lUuid\030\001 \002(\003\022\017\n\007lRoomId\030\002 \002(\003\"\371\001\n GetFlop" +
-      "LottoGameInfoLiveResponse\022B\n\027stFlopLotto" +
-      "GameInfoLive\030\001 \001(\0132!.texaspoker.FlopLott" +
-      "oGameInfoLive\022F\n\033stLastFlopLottoRoundHis" +
-      "tory\030\002 \001(\0132!.texaspoker.FlopLottoRoundHi" +
-      "story\0223\n\016eErrorCodeType\030\003 \002(\0162\033.texaspok" +
-      "er.ERROR_CODE_TYPE\022\024\n\014LBuyinClubId\030\004 \001(\003" +
-      "\"A\n\037GetFlopLottoHistoryGamesRequest\022\r\n\005l",
-      "Uuid\030\001 \002(\003\022\017\n\007lRoomId\030\002 \002(\003\"\272\001\n GetFlopL" +
-      "ottoHistoryGamesResponse\022C\n\030vFlopLottoRo" +
-      "undHistories\030\001 \003(\0132!.texaspoker.FlopLott" +
-      "oRoundHistory\022\034\n\024iPatternMissingTimes\030\002 " +
-      "\003(\005\0223\n\016eErrorCodeType\030\003 \002(\0162\033.texaspoker" +
-      ".ERROR_CODE_TYPE\"2\n\020HelloGameRequest\022\r\n\005" +
-      "lUuid\030\001 \002(\003\022\017\n\007lRoomId\030\002 \002(\003\"H\n\021HelloGam" +
-      "eResponse\0223\n\016eErrorCodeType\030\001 \002(\0162\033.texa" +
-      "spoker.ERROR_CODE_TYPE\"7\n\025HelloFlopLotto" +
-      "Request\022\r\n\005lUuid\030\001 \002(\003\022\017\n\007lRoomId\030\002 \002(\003\"",
-      "M\n\026HelloFlopLottoResponse\0223\n\016eErrorCodeT" +
-      "ype\030\001 \002(\0162\033.texaspoker.ERROR_CODE_TYPE\"5" +
-      "\n\023HelloSitDownRequest\022\r\n\005lUuid\030\001 \002(\003\022\017\n\007" +
-      "lRoomId\030\002 \002(\003\"K\n\024HelloSitDownResponse\0223\n" +
-      "\016eErrorCodeType\030\001 \002(\0162\033.texaspoker.ERROR" +
-      "_CODE_TYPE\"5\n\023HelloStandUpRequest\022\r\n\005lUu" +
-      "id\030\001 \002(\003\022\017\n\007lRoomId\030\002 \002(\003\"K\n\024HelloStandU" +
-      "pResponse\0223\n\016eErrorCodeType\030\001 \002(\0162\033.texa" +
-      "spoker.ERROR_CODE_TYPE\"+\n\030RefreshBetTime" +
-      "OutRequest\022\017\n\007lRoomId\030\001 \002(\003\"P\n\031RefreshBe",
-      "tTimeOutResponse\0223\n\016eErrorCodeType\030\001 \002(\016" +
-      "2\033.texaspoker.ERROR_CODE_TYPE\"R\n\032SetUser" +
-      "LBuyinClubIdRequest\022\r\n\005lUuid\030\001 \002(\003\022\017\n\007lR" +
-      "oomId\030\002 \002(\003\022\024\n\014LBuyinClubId\030\003 \002(\003\"s\n\033Set" +
-      "UserLBuyinClubIdResponse\022-\n\010eErrCode\030\001 \002" +
-      "(\0162\033.texaspoker.ERROR_CODE_TYPE\022\017\n\007lRoom" +
-      "Id\030\002 \002(\003\022\024\n\014LBuyinClubId\030\003 \002(\0032\354\t\n\024FlopL" +
-      "ottoGameService\022Z\n\017createFlopLotto\022\".tex" +
-      "aspoker.CreateFlopLottoRequest\032#.texaspo" +
-      "ker.CreateFlopLottoResponse\022c\n\022pushFlopL",
-      "ottoCards\022%.texaspoker.PushFlopLottoCard" +
-      "sRequest\032&.texaspoker.PushFlopLottoCards" +
-      "Response\022T\n\roverFlopLotto\022 .texaspoker.O" +
-      "verFlopLottoRequest\032!.texaspoker.OverFlo" +
-      "pLottoResponse\022Q\n\014betFlopLotto\022\037.texaspo" +
-      "ker.BetFlopLottoRequest\032 .texaspoker.Bet" +
-      "FlopLottoResponse\022i\n\024getFlopLottoGameInf" +
-      "o\022\'.texaspoker.GetFlopLottoGameInfoReque" +
-      "st\032(.texaspoker.GetFlopLottoGameInfoResp" +
-      "onse\022u\n\030getFlopLottoGameInfoLive\022+.texas",
-      "poker.GetFlopLottoGameInfoLiveRequest\032,." +
-      "texaspoker.GetFlopLottoGameInfoLiveRespo" +
-      "nse\022u\n\030getFlopLottoHistoryGames\022+.texasp" +
-      "oker.GetFlopLottoHistoryGamesRequest\032,.t" +
-      "exaspoker.GetFlopLottoHistoryGamesRespon" +
-      "se\022H\n\thelloGame\022\034.texaspoker.HelloGameRe" +
-      "quest\032\035.texaspoker.HelloGameResponse\022W\n\016" +
-      "helloFlopLotto\022!.texaspoker.HelloFlopLot" +
-      "toRequest\032\".texaspoker.HelloFlopLottoRes" +
-      "ponse\022Q\n\014helloSitDown\022\037.texaspoker.Hello",
-      "SitDownRequest\032 .texaspoker.HelloSitDown" +
-      "Response\022Q\n\014helloStandUp\022\037.texaspoker.He" +
-      "lloStandUpRequest\032 .texaspoker.HelloStan" +
-      "dUpResponse\022`\n\021refreshBetTimeOut\022$.texas" +
-      "poker.RefreshBetTimeOutRequest\032%.texaspo" +
-      "ker.RefreshBetTimeOutResponse\022f\n\023setUser" +
-      "LBuyinClubId\022&.texaspoker.SetUserLBuyinC" +
-      "lubIdRequest\032\'.texaspoker.SetUserLBuyinC" +
-      "lubIdResponseB6\n\025com.texaspoker.momentB\032" +
-      "TexasPokerFlopLottoService\210\001\001"
+      "\030\006 \001(\t\022\r\n\005iType\030\007 \001(\005\022\021\n\tiGameType\030\010 \001(\005" +
+      "\"H\n\027CreateFlopLottoResponse\022-\n\010eErrCode\030" +
+      "\001 \002(\0162\033.texaspoker.ERROR_CODE_TYPE\"`\n\031Pu",
+      "shFlopLottoCardsRequest\022\017\n\007lRoomId\030\001 \002(\003" +
+      "\022\016\n\006vCards\030\002 \003(\005\022\r\n\005lTime\030\003 \002(\003\022\023\n\013lGame" +
+      "HandID\030\004 \001(\003\"K\n\032PushFlopLottoCardsRespon" +
+      "se\022-\n\010eErrCode\030\001 \002(\0162\033.texaspoker.ERROR_" +
+      "CODE_TYPE\"\'\n\024OverFlopLottoRequest\022\017\n\007lRo" +
+      "omId\030\001 \002(\003\"F\n\025OverFlopLottoResponse\022-\n\010e" +
+      "ErrCode\030\001 \002(\0162\033.texaspoker.ERROR_CODE_TY" +
+      "PE\"\252\001\n\023BetFlopLottoRequest\022\r\n\005lUuid\030\001 \002(" +
+      "\003\022\017\n\007lRoomId\030\002 \002(\003\022\020\n\010lRoundId\030\003 \002(\003\022<\n\024" +
+      "stFlopLottoBetAction\030\004 \002(\0132\036.texaspoker.",
+      "FlopLottoBetAction\022\024\n\014lBuyinClubId\030\005 \001(\003" +
+      "\022\r\n\005lTime\030\006 \002(\003\"\301\001\n\024BetFlopLottoResponse" +
+      "\022\r\n\005lUuid\030\001 \001(\003\022\017\n\007lRoomId\030\002 \001(\003\022\020\n\010lRou" +
+      "ndId\030\003 \001(\003\022\024\n\014lCoinBalance\030\004 \001(\003\022\026\n\016lCre" +
+      "ditBalance\030\005 \001(\003\0223\n\016eErrorCodeType\030\006 \002(\016" +
+      "2\033.texaspoker.ERROR_CODE_TYPE\022\024\n\014lBuyinC" +
+      "lubId\030\007 \001(\003\"=\n\033GetFlopLottoGameInfoReque" +
+      "st\022\r\n\005lUuid\030\001 \002(\003\022\017\n\007lRoomId\030\002 \002(\003\"\245\001\n\034G" +
+      "etFlopLottoGameInfoResponse\022:\n\023stFlopLot" +
+      "toGameInfo\030\001 \001(\0132\035.texaspoker.FlopLottoG",
+      "ameInfo\0223\n\016eErrorCodeType\030\002 \002(\0162\033.texasp" +
+      "oker.ERROR_CODE_TYPE\022\024\n\014LBuyinClubId\030\003 \001" +
+      "(\003\"A\n\037GetFlopLottoGameInfoLiveRequest\022\r\n" +
+      "\005lUuid\030\001 \002(\003\022\017\n\007lRoomId\030\002 \002(\003\"\371\001\n GetFlo" +
+      "pLottoGameInfoLiveResponse\022B\n\027stFlopLott" +
+      "oGameInfoLive\030\001 \001(\0132!.texaspoker.FlopLot" +
+      "toGameInfoLive\022F\n\033stLastFlopLottoRoundHi" +
+      "story\030\002 \001(\0132!.texaspoker.FlopLottoRoundH" +
+      "istory\0223\n\016eErrorCodeType\030\003 \002(\0162\033.texaspo" +
+      "ker.ERROR_CODE_TYPE\022\024\n\014LBuyinClubId\030\004 \001(",
+      "\003\"A\n\037GetFlopLottoHistoryGamesRequest\022\r\n\005" +
+      "lUuid\030\001 \002(\003\022\017\n\007lRoomId\030\002 \002(\003\"\272\001\n GetFlop" +
+      "LottoHistoryGamesResponse\022C\n\030vFlopLottoR" +
+      "oundHistories\030\001 \003(\0132!.texaspoker.FlopLot" +
+      "toRoundHistory\022\034\n\024iPatternMissingTimes\030\002" +
+      " \003(\005\0223\n\016eErrorCodeType\030\003 \002(\0162\033.texaspoke" +
+      "r.ERROR_CODE_TYPE\"2\n\020HelloGameRequest\022\r\n" +
+      "\005lUuid\030\001 \002(\003\022\017\n\007lRoomId\030\002 \002(\003\"H\n\021HelloGa" +
+      "meResponse\0223\n\016eErrorCodeType\030\001 \002(\0162\033.tex" +
+      "aspoker.ERROR_CODE_TYPE\"7\n\025HelloFlopLott",
+      "oRequest\022\r\n\005lUuid\030\001 \002(\003\022\017\n\007lRoomId\030\002 \002(\003" +
+      "\"M\n\026HelloFlopLottoResponse\0223\n\016eErrorCode" +
+      "Type\030\001 \002(\0162\033.texaspoker.ERROR_CODE_TYPE\"" +
+      "5\n\023HelloSitDownRequest\022\r\n\005lUuid\030\001 \002(\003\022\017\n" +
+      "\007lRoomId\030\002 \002(\003\"K\n\024HelloSitDownResponse\0223" +
+      "\n\016eErrorCodeType\030\001 \002(\0162\033.texaspoker.ERRO" +
+      "R_CODE_TYPE\"5\n\023HelloStandUpRequest\022\r\n\005lU" +
+      "uid\030\001 \002(\003\022\017\n\007lRoomId\030\002 \002(\003\"K\n\024HelloStand" +
+      "UpResponse\0223\n\016eErrorCodeType\030\001 \002(\0162\033.tex" +
+      "aspoker.ERROR_CODE_TYPE\"+\n\030RefreshBetTim",
+      "eOutRequest\022\017\n\007lRoomId\030\001 \002(\003\"P\n\031RefreshB" +
+      "etTimeOutResponse\0223\n\016eErrorCodeType\030\001 \002(" +
+      "\0162\033.texaspoker.ERROR_CODE_TYPE\"R\n\032SetUse" +
+      "rLBuyinClubIdRequest\022\r\n\005lUuid\030\001 \002(\003\022\017\n\007l" +
+      "RoomId\030\002 \002(\003\022\024\n\014LBuyinClubId\030\003 \002(\003\"s\n\033Se" +
+      "tUserLBuyinClubIdResponse\022-\n\010eErrCode\030\001 " +
+      "\002(\0162\033.texaspoker.ERROR_CODE_TYPE\022\017\n\007lRoo" +
+      "mId\030\002 \002(\003\022\024\n\014LBuyinClubId\030\003 \002(\0032\354\t\n\024Flop" +
+      "LottoGameService\022Z\n\017createFlopLotto\022\".te" +
+      "xaspoker.CreateFlopLottoRequest\032#.texasp",
+      "oker.CreateFlopLottoResponse\022c\n\022pushFlop" +
+      "LottoCards\022%.texaspoker.PushFlopLottoCar" +
+      "dsRequest\032&.texaspoker.PushFlopLottoCard" +
+      "sResponse\022T\n\roverFlopLotto\022 .texaspoker." +
+      "OverFlopLottoRequest\032!.texaspoker.OverFl" +
+      "opLottoResponse\022Q\n\014betFlopLotto\022\037.texasp" +
+      "oker.BetFlopLottoRequest\032 .texaspoker.Be" +
+      "tFlopLottoResponse\022i\n\024getFlopLottoGameIn" +
+      "fo\022\'.texaspoker.GetFlopLottoGameInfoRequ" +
+      "est\032(.texaspoker.GetFlopLottoGameInfoRes",
+      "ponse\022u\n\030getFlopLottoGameInfoLive\022+.texa" +
+      "spoker.GetFlopLottoGameInfoLiveRequest\032," +
+      ".texaspoker.GetFlopLottoGameInfoLiveResp" +
+      "onse\022u\n\030getFlopLottoHistoryGames\022+.texas" +
+      "poker.GetFlopLottoHistoryGamesRequest\032,." +
+      "texaspoker.GetFlopLottoHistoryGamesRespo" +
+      "nse\022H\n\thelloGame\022\034.texaspoker.HelloGameR" +
+      "equest\032\035.texaspoker.HelloGameResponse\022W\n" +
+      "\016helloFlopLotto\022!.texaspoker.HelloFlopLo" +
+      "ttoRequest\032\".texaspoker.HelloFlopLottoRe",
+      "sponse\022Q\n\014helloSitDown\022\037.texaspoker.Hell" +
+      "oSitDownRequest\032 .texaspoker.HelloSitDow" +
+      "nResponse\022Q\n\014helloStandUp\022\037.texaspoker.H" +
+      "elloStandUpRequest\032 .texaspoker.HelloSta" +
+      "ndUpResponse\022`\n\021refreshBetTimeOut\022$.texa" +
+      "spoker.RefreshBetTimeOutRequest\032%.texasp" +
+      "oker.RefreshBetTimeOutResponse\022f\n\023setUse" +
+      "rLBuyinClubId\022&.texaspoker.SetUserLBuyin" +
+      "ClubIdRequest\032\'.texaspoker.SetUserLBuyin" +
+      "ClubIdResponseB6\n\025com.texaspoker.momentB",
+      "\032TexasPokerFlopLottoService\210\001\001"
     };
     com.google.protobuf.Descriptors.FileDescriptor.InternalDescriptorAssigner assigner =
         new com.google.protobuf.Descriptors.FileDescriptor.    InternalDescriptorAssigner() {
@@ -16991,7 +17212,7 @@ public final class TexasPokerFlopLottoService {
     internal_static_texaspoker_CreateFlopLottoRequest_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_texaspoker_CreateFlopLottoRequest_descriptor,
-        new java.lang.String[] { "LRoomId", "LLeagueID", "BCredit", "BLeagueCurrencyPattern", "LBlinds", "StrRoomName", "IType", });
+        new java.lang.String[] { "LRoomId", "LLeagueID", "BCredit", "BLeagueCurrencyPattern", "LBlinds", "StrRoomName", "IType", "IGameType", });
     internal_static_texaspoker_CreateFlopLottoResponse_descriptor =
       getDescriptor().getMessageTypes().get(1);
     internal_static_texaspoker_CreateFlopLottoResponse_fieldAccessorTable = new
@@ -17045,7 +17266,7 @@ public final class TexasPokerFlopLottoService {
     internal_static_texaspoker_GetFlopLottoGameInfoResponse_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_texaspoker_GetFlopLottoGameInfoResponse_descriptor,
-        new java.lang.String[] { "StFlopLottoGameInfo", "EErrorCodeType", });
+        new java.lang.String[] { "StFlopLottoGameInfo", "EErrorCodeType", "LBuyinClubId", });
     internal_static_texaspoker_GetFlopLottoGameInfoLiveRequest_descriptor =
       getDescriptor().getMessageTypes().get(10);
     internal_static_texaspoker_GetFlopLottoGameInfoLiveRequest_fieldAccessorTable = new

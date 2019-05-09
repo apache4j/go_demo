@@ -120,6 +120,8 @@ BOOL CREDIT_MSG_TYPEIsValidValue(CREDIT_MSG_TYPE value) {
     case CREDIT_MSG_TYPECreditMsgTypeUserBackCredit:
     case CREDIT_MSG_TYPECreditMsgTypeUserFloplotto:
     case CREDIT_MSG_TYPECreditMsgTypeFloplottoDispatch:
+    case CREDIT_MSG_TYPECreditMsgTypeOfcDispatch:
+    case CREDIT_MSG_TYPECreditMsgTypeLeagueOfcDraw:
       return YES;
     default:
       return NO;

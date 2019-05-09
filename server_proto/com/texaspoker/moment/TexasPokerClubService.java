@@ -90309,7 +90309,7 @@ public final class TexasPokerClubService {
     double getDLoseBackNum();
 
     /**
-     * <code>optional double iType = 4;</code>
+     * <code>optional int32 iType = 4;</code>
      *
      * <pre>
      *0 德州系上下比例 1 大菠萝上下比例
@@ -90317,13 +90317,13 @@ public final class TexasPokerClubService {
      */
     boolean hasIType();
     /**
-     * <code>optional double iType = 4;</code>
+     * <code>optional int32 iType = 4;</code>
      *
      * <pre>
      *0 德州系上下比例 1 大菠萝上下比例
      * </pre>
      */
-    double getIType();
+    int getIType();
   }
   /**
    * Protobuf type {@code texaspoker.SetLeagueDispatchRequest}
@@ -90396,9 +90396,9 @@ public final class TexasPokerClubService {
               dLoseBackNum_ = input.readDouble();
               break;
             }
-            case 33: {
+            case 32: {
               bitField0_ |= 0x00000008;
-              iType_ = input.readDouble();
+              iType_ = input.readInt32();
               break;
             }
           }
@@ -90503,9 +90503,9 @@ public final class TexasPokerClubService {
     }
 
     public static final int ITYPE_FIELD_NUMBER = 4;
-    private double iType_;
+    private int iType_;
     /**
-     * <code>optional double iType = 4;</code>
+     * <code>optional int32 iType = 4;</code>
      *
      * <pre>
      *0 德州系上下比例 1 大菠萝上下比例
@@ -90515,13 +90515,13 @@ public final class TexasPokerClubService {
       return ((bitField0_ & 0x00000008) == 0x00000008);
     }
     /**
-     * <code>optional double iType = 4;</code>
+     * <code>optional int32 iType = 4;</code>
      *
      * <pre>
      *0 德州系上下比例 1 大菠萝上下比例
      * </pre>
      */
-    public double getIType() {
+    public int getIType() {
       return iType_;
     }
 
@@ -90529,7 +90529,7 @@ public final class TexasPokerClubService {
       lLeagueID_ = 0L;
       dWinBackNum_ = 0D;
       dLoseBackNum_ = 0D;
-      iType_ = 0D;
+      iType_ = 0;
     }
     private byte memoizedIsInitialized = -1;
     public final boolean isInitialized() {
@@ -90558,7 +90558,7 @@ public final class TexasPokerClubService {
         output.writeDouble(3, dLoseBackNum_);
       }
       if (((bitField0_ & 0x00000008) == 0x00000008)) {
-        output.writeDouble(4, iType_);
+        output.writeInt32(4, iType_);
       }
       getUnknownFields().writeTo(output);
     }
@@ -90583,7 +90583,7 @@ public final class TexasPokerClubService {
       }
       if (((bitField0_ & 0x00000008) == 0x00000008)) {
         size += com.google.protobuf.CodedOutputStream
-          .computeDoubleSize(4, iType_);
+          .computeInt32Size(4, iType_);
       }
       size += getUnknownFields().getSerializedSize();
       memoizedSerializedSize = size;
@@ -90712,7 +90712,7 @@ public final class TexasPokerClubService {
         bitField0_ = (bitField0_ & ~0x00000002);
         dLoseBackNum_ = 0D;
         bitField0_ = (bitField0_ & ~0x00000004);
-        iType_ = 0D;
+        iType_ = 0;
         bitField0_ = (bitField0_ & ~0x00000008);
         return this;
       }
@@ -90945,9 +90945,9 @@ public final class TexasPokerClubService {
         return this;
       }
 
-      private double iType_ ;
+      private int iType_ ;
       /**
-       * <code>optional double iType = 4;</code>
+       * <code>optional int32 iType = 4;</code>
        *
        * <pre>
        *0 德州系上下比例 1 大菠萝上下比例
@@ -90957,30 +90957,30 @@ public final class TexasPokerClubService {
         return ((bitField0_ & 0x00000008) == 0x00000008);
       }
       /**
-       * <code>optional double iType = 4;</code>
+       * <code>optional int32 iType = 4;</code>
        *
        * <pre>
        *0 德州系上下比例 1 大菠萝上下比例
        * </pre>
        */
-      public double getIType() {
+      public int getIType() {
         return iType_;
       }
       /**
-       * <code>optional double iType = 4;</code>
+       * <code>optional int32 iType = 4;</code>
        *
        * <pre>
        *0 德州系上下比例 1 大菠萝上下比例
        * </pre>
        */
-      public Builder setIType(double value) {
+      public Builder setIType(int value) {
         bitField0_ |= 0x00000008;
         iType_ = value;
         onChanged();
         return this;
       }
       /**
-       * <code>optional double iType = 4;</code>
+       * <code>optional int32 iType = 4;</code>
        *
        * <pre>
        *0 德州系上下比例 1 大菠萝上下比例
@@ -90988,7 +90988,7 @@ public final class TexasPokerClubService {
        */
       public Builder clearIType() {
         bitField0_ = (bitField0_ & ~0x00000008);
-        iType_ = 0D;
+        iType_ = 0;
         onChanged();
         return this;
       }
@@ -104587,7 +104587,7 @@ public final class TexasPokerClubService {
      * <code>optional int64 iType = 9;</code>
      *
      * <pre>
-     *操作类型预留字段  1买入 2站起 3坐下 4卸码  5结算 6俱乐部修改 7野保险下注 8野保险盈利 9牛仔上庄 10牛仔下庄 
+     *操作类型预留字段  1买入 2站起 3坐下 4卸码  5结算 6俱乐部修改 7野保险下注 8野保险失效 9 野保险赢取  10牛仔上庄 11牛仔下庄 
      * </pre>
      */
     boolean hasIType();
@@ -104595,7 +104595,7 @@ public final class TexasPokerClubService {
      * <code>optional int64 iType = 9;</code>
      *
      * <pre>
-     *操作类型预留字段  1买入 2站起 3坐下 4卸码  5结算 6俱乐部修改 7野保险下注 8野保险盈利 9牛仔上庄 10牛仔下庄 
+     *操作类型预留字段  1买入 2站起 3坐下 4卸码  5结算 6俱乐部修改 7野保险下注 8野保险失效 9 野保险赢取  10牛仔上庄 11牛仔下庄 
      * </pre>
      */
     long getIType();
@@ -104967,7 +104967,7 @@ public final class TexasPokerClubService {
      * <code>optional int64 iType = 9;</code>
      *
      * <pre>
-     *操作类型预留字段  1买入 2站起 3坐下 4卸码  5结算 6俱乐部修改 7野保险下注 8野保险盈利 9牛仔上庄 10牛仔下庄 
+     *操作类型预留字段  1买入 2站起 3坐下 4卸码  5结算 6俱乐部修改 7野保险下注 8野保险失效 9 野保险赢取  10牛仔上庄 11牛仔下庄 
      * </pre>
      */
     public boolean hasIType() {
@@ -104977,7 +104977,7 @@ public final class TexasPokerClubService {
      * <code>optional int64 iType = 9;</code>
      *
      * <pre>
-     *操作类型预留字段  1买入 2站起 3坐下 4卸码  5结算 6俱乐部修改 7野保险下注 8野保险盈利 9牛仔上庄 10牛仔下庄 
+     *操作类型预留字段  1买入 2站起 3坐下 4卸码  5结算 6俱乐部修改 7野保险下注 8野保险失效 9 野保险赢取  10牛仔上庄 11牛仔下庄 
      * </pre>
      */
     public long getIType() {
@@ -105818,7 +105818,7 @@ public final class TexasPokerClubService {
        * <code>optional int64 iType = 9;</code>
        *
        * <pre>
-       *操作类型预留字段  1买入 2站起 3坐下 4卸码  5结算 6俱乐部修改 7野保险下注 8野保险盈利 9牛仔上庄 10牛仔下庄 
+       *操作类型预留字段  1买入 2站起 3坐下 4卸码  5结算 6俱乐部修改 7野保险下注 8野保险失效 9 野保险赢取  10牛仔上庄 11牛仔下庄 
        * </pre>
        */
       public boolean hasIType() {
@@ -105828,7 +105828,7 @@ public final class TexasPokerClubService {
        * <code>optional int64 iType = 9;</code>
        *
        * <pre>
-       *操作类型预留字段  1买入 2站起 3坐下 4卸码  5结算 6俱乐部修改 7野保险下注 8野保险盈利 9牛仔上庄 10牛仔下庄 
+       *操作类型预留字段  1买入 2站起 3坐下 4卸码  5结算 6俱乐部修改 7野保险下注 8野保险失效 9 野保险赢取  10牛仔上庄 11牛仔下庄 
        * </pre>
        */
       public long getIType() {
@@ -105838,7 +105838,7 @@ public final class TexasPokerClubService {
        * <code>optional int64 iType = 9;</code>
        *
        * <pre>
-       *操作类型预留字段  1买入 2站起 3坐下 4卸码  5结算 6俱乐部修改 7野保险下注 8野保险盈利 9牛仔上庄 10牛仔下庄 
+       *操作类型预留字段  1买入 2站起 3坐下 4卸码  5结算 6俱乐部修改 7野保险下注 8野保险失效 9 野保险赢取  10牛仔上庄 11牛仔下庄 
        * </pre>
        */
       public Builder setIType(long value) {
@@ -105851,7 +105851,7 @@ public final class TexasPokerClubService {
        * <code>optional int64 iType = 9;</code>
        *
        * <pre>
-       *操作类型预留字段  1买入 2站起 3坐下 4卸码  5结算 6俱乐部修改 7野保险下注 8野保险盈利 9牛仔上庄 10牛仔下庄 
+       *操作类型预留字段  1买入 2站起 3坐下 4卸码  5结算 6俱乐部修改 7野保险下注 8野保险失效 9 野保险赢取  10牛仔上庄 11牛仔下庄 
        * </pre>
        */
       public Builder clearIType() {
@@ -162512,7 +162512,7 @@ public final class TexasPokerClubService {
       "tClubBaseInfo\030\002 \001(\0132\032.texaspoker.LeagueB" +
       "aseInfo\"g\n\030SetLeagueDispatchRequest\022\021\n\tl" +
       "LeagueID\030\001 \002(\003\022\023\n\013dWinBackNum\030\002 \001(\001\022\024\n\014d" +
-      "LoseBackNum\030\003 \001(\001\022\r\n\005iType\030\004 \001(\001\"e\n\031SetL" +
+      "LoseBackNum\030\003 \001(\001\022\r\n\005iType\030\004 \001(\005\"e\n\031SetL" +
       "eagueDispatchResponse\022\022\n\niErrorCode\030\001 \002(" +
       "\005\0224\n\020stLeagueBaseInfo\030\002 \001(\0132\032.texaspoker" +
       ".LeagueBaseInfo\"C\n\030SetLeagueInsHandsRequ" +
