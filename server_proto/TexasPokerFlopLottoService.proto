@@ -73,6 +73,7 @@ message GetFlopLottoGameInfoRequest{
 message GetFlopLottoGameInfoResponse{
     optional FlopLottoGameInfo stFlopLottoGameInfo = 1;
     required ERROR_CODE_TYPE eErrorCodeType = 2;
+    optional int64 LBuyinClubId = 3; // 玩家买入俱乐部
 }
 
 // 拉取野保险实时信息
