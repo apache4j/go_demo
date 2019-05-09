@@ -745,7 +745,7 @@ enum CREDIT_MSG_TYPE
     CREDIT_MSG_TYPE_USER_FLOPLOTTO = 25;            //用户野保险牌局   channel 1下注 2赢取 3失效
     CREDIT_MSG_TYPE_FLOPLOTTO_DISPATCH =26;         //野保险再分配     
     CREDIT_MSG_TYPE_OFC_DISPATCH =27;               //大菠萝再分配 
-    CREDIT_MSG_TYPE_LEAGUE_OFC_DRAW =27;            //大菠萝联盟抽水 
+    CREDIT_MSG_TYPE_LEAGUE_OFC_DRAW =28;            //大菠萝联盟抽水 
 };
 //联盟币变化记录
 message CreditMsgData 
