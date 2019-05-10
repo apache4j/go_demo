@@ -1326,8 +1326,8 @@ message SetCMSCommonProportionResponse{
 //联盟查询扣费
 message GetPlayerLoginInfomationRequest{
       required int64 lUuid=1;                         //操作用户UUID
-      required int64 lClubid=2                        //俱乐部
-      optional int32 iNum=3                           //个数
+      required int64 lClubid=2;                       //俱乐部
+      optional int32 iNum=3;                           //个数
 }
 
 
