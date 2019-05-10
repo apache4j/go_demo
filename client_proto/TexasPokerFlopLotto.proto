@@ -183,6 +183,8 @@ message SCPushFlopLottoGameState {
     optional FlopLottoRoundHistory stLastFlopLottoRoundHistory = 6; // Flop 牌面
     optional int32 bEffective = 7; //本轮下注是否有效 默认0 有效  1无效
     optional int64 lHandId = 8; //手数
+    optional int64 lCoinBalance = 9; // 游戏币余额
+    optional int64 lCreditBalance = 10; // 联盟币余额
 }
 
 message CSPushFlopLottoGameStateRsp {
