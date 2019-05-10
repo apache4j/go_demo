@@ -1383,6 +1383,33 @@ message LottoDispathInfo{
 
 
 
+
+//野保险牌局开始
+message setLottoRoomStartRequest{
+     required int64 lRoomID = 1;                                     // 要获取的账单ID
+     optional int64 uuid = 2;                                        // 开局玩家uuid
+     optional int64 lStartTime = 3;                                  // 开局时间
+
+}
+message setLottoRoomStartResponse{
+    required int32 iErrorCode = 1;                                  // 内部唯一标识，未注册填0
+}
+
+
+//结束牌局 设置标志
+message setLottoOverRequest{
+    required int64 lRoomID =  1;                                    // 账单Id
+    optional int64 lTotalgamenum = 4;                               // 总手数
+};
+
+message setLottoOverResponse{
+    required int32 iErrorCode = 1;                                  // 内部唯一标识，未注册填0
+};
+
+
+
+
+
 //---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
 
 
@@ -1550,6 +1577,22 @@ message DebugGetCreditLeagueInfoResponse{
     required int32 iErrorCode = 1;                                   // 0 失败  1 成功
     optional LeagueInfo stLeagueInfo=2;                               //获取的联盟信息
 };
+
+
+message setCrbRoomStartRequest{
+     required int64 lBillID = 1;                                     // 要获取的账单ID
+     optional int64 uuid = 2;                                        // 开局玩家uuid
+     optional int64 lStartTime = 3;                                  // 开局时间
+
+}
+
+message setCrbRoomStartResponse{
+    required int32 iErrorCode = 1;                                  // 内部唯一标识，未注册填0
+}
+
+
+
+
 
 service ClubService {
     //俱乐部相关接口
