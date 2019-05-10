@@ -69,6 +69,10 @@
 @class FlopLottoPatternWinBuilder;
 @class FlopLottoRoundHistory;
 @class FlopLottoRoundHistoryBuilder;
+@class FlopLottoUserHandCoinResult;
+@class FlopLottoUserHandCoinResultBuilder;
+@class FlopLottoUserHandCreditResult;
+@class FlopLottoUserHandCreditResultBuilder;
 @class FlopLottoUserResult;
 @class FlopLottoUserResultBuilder;
 @class GameItemInfo;
@@ -716,6 +720,122 @@ BOOL FLOP_LOTTO_BET_CURRENCYIsValidValue(FLOP_LOTTO_BET_CURRENCY value);
 - (FlopLottoPatternWinBuilder*) clearEFlopLottoBetCurrency;
 @end
 
+@interface FlopLottoUserHandCoinResult : PBGeneratedMessage {
+@private
+  BOOL hasLHandId_:1;
+  BOOL hasLCoinBalance_:1;
+  SInt64 lHandId;
+  SInt64 lCoinBalance;
+}
+- (BOOL) hasLHandId;
+- (BOOL) hasLCoinBalance;
+@property (readonly) SInt64 lHandId;
+@property (readonly) SInt64 lCoinBalance;
+
++ (FlopLottoUserHandCoinResult*) defaultInstance;
+- (FlopLottoUserHandCoinResult*) defaultInstance;
+
+- (BOOL) isInitialized;
+- (void) writeToCodedOutputStream:(PBCodedOutputStream*) output;
+- (FlopLottoUserHandCoinResultBuilder*) builder;
++ (FlopLottoUserHandCoinResultBuilder*) builder;
++ (FlopLottoUserHandCoinResultBuilder*) builderWithPrototype:(FlopLottoUserHandCoinResult*) prototype;
+- (FlopLottoUserHandCoinResultBuilder*) toBuilder;
+
++ (FlopLottoUserHandCoinResult*) parseFromData:(NSData*) data;
++ (FlopLottoUserHandCoinResult*) parseFromData:(NSData*) data extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
++ (FlopLottoUserHandCoinResult*) parseFromInputStream:(NSInputStream*) input;
++ (FlopLottoUserHandCoinResult*) parseFromInputStream:(NSInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
++ (FlopLottoUserHandCoinResult*) parseFromCodedInputStream:(PBCodedInputStream*) input;
++ (FlopLottoUserHandCoinResult*) parseFromCodedInputStream:(PBCodedInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
+@end
+
+@interface FlopLottoUserHandCoinResultBuilder : PBGeneratedMessageBuilder {
+@private
+  FlopLottoUserHandCoinResult* result;
+}
+
+- (FlopLottoUserHandCoinResult*) defaultInstance;
+
+- (FlopLottoUserHandCoinResultBuilder*) clear;
+- (FlopLottoUserHandCoinResultBuilder*) clone;
+
+- (FlopLottoUserHandCoinResult*) build;
+- (FlopLottoUserHandCoinResult*) buildPartial;
+
+- (FlopLottoUserHandCoinResultBuilder*) mergeFrom:(FlopLottoUserHandCoinResult*) other;
+- (FlopLottoUserHandCoinResultBuilder*) mergeFromCodedInputStream:(PBCodedInputStream*) input;
+- (FlopLottoUserHandCoinResultBuilder*) mergeFromCodedInputStream:(PBCodedInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
+
+- (BOOL) hasLHandId;
+- (SInt64) lHandId;
+- (FlopLottoUserHandCoinResultBuilder*) setLHandId:(SInt64) value;
+- (FlopLottoUserHandCoinResultBuilder*) clearLHandId;
+
+- (BOOL) hasLCoinBalance;
+- (SInt64) lCoinBalance;
+- (FlopLottoUserHandCoinResultBuilder*) setLCoinBalance:(SInt64) value;
+- (FlopLottoUserHandCoinResultBuilder*) clearLCoinBalance;
+@end
+
+@interface FlopLottoUserHandCreditResult : PBGeneratedMessage {
+@private
+  BOOL hasLHandId_:1;
+  BOOL hasLCreditBalance_:1;
+  SInt64 lHandId;
+  SInt64 lCreditBalance;
+}
+- (BOOL) hasLHandId;
+- (BOOL) hasLCreditBalance;
+@property (readonly) SInt64 lHandId;
+@property (readonly) SInt64 lCreditBalance;
+
++ (FlopLottoUserHandCreditResult*) defaultInstance;
+- (FlopLottoUserHandCreditResult*) defaultInstance;
+
+- (BOOL) isInitialized;
+- (void) writeToCodedOutputStream:(PBCodedOutputStream*) output;
+- (FlopLottoUserHandCreditResultBuilder*) builder;
++ (FlopLottoUserHandCreditResultBuilder*) builder;
++ (FlopLottoUserHandCreditResultBuilder*) builderWithPrototype:(FlopLottoUserHandCreditResult*) prototype;
+- (FlopLottoUserHandCreditResultBuilder*) toBuilder;
+
++ (FlopLottoUserHandCreditResult*) parseFromData:(NSData*) data;
++ (FlopLottoUserHandCreditResult*) parseFromData:(NSData*) data extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
++ (FlopLottoUserHandCreditResult*) parseFromInputStream:(NSInputStream*) input;
++ (FlopLottoUserHandCreditResult*) parseFromInputStream:(NSInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
++ (FlopLottoUserHandCreditResult*) parseFromCodedInputStream:(PBCodedInputStream*) input;
++ (FlopLottoUserHandCreditResult*) parseFromCodedInputStream:(PBCodedInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
+@end
+
+@interface FlopLottoUserHandCreditResultBuilder : PBGeneratedMessageBuilder {
+@private
+  FlopLottoUserHandCreditResult* result;
+}
+
+- (FlopLottoUserHandCreditResult*) defaultInstance;
+
+- (FlopLottoUserHandCreditResultBuilder*) clear;
+- (FlopLottoUserHandCreditResultBuilder*) clone;
+
+- (FlopLottoUserHandCreditResult*) build;
+- (FlopLottoUserHandCreditResult*) buildPartial;
+
+- (FlopLottoUserHandCreditResultBuilder*) mergeFrom:(FlopLottoUserHandCreditResult*) other;
+- (FlopLottoUserHandCreditResultBuilder*) mergeFromCodedInputStream:(PBCodedInputStream*) input;
+- (FlopLottoUserHandCreditResultBuilder*) mergeFromCodedInputStream:(PBCodedInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
+
+- (BOOL) hasLHandId;
+- (SInt64) lHandId;
+- (FlopLottoUserHandCreditResultBuilder*) setLHandId:(SInt64) value;
+- (FlopLottoUserHandCreditResultBuilder*) clearLHandId;
+
+- (BOOL) hasLCreditBalance;
+- (SInt64) lCreditBalance;
+- (FlopLottoUserHandCreditResultBuilder*) setLCreditBalance:(SInt64) value;
+- (FlopLottoUserHandCreditResultBuilder*) clearLCreditBalance;
+@end
+
 @interface CSBetFlopLotto : PBGeneratedMessage {
 @private
   BOOL hasLUuid_:1;
@@ -1237,6 +1357,8 @@ BOOL FLOP_LOTTO_BET_CURRENCYIsValidValue(FLOP_LOTTO_BET_CURRENCY value);
   ERROR_CODE_TYPE eErrCode;
   PBAppendableArray * iPatternMissingTimesArray;
   NSMutableArray * vFlopLottoRoundHistoriesArray;
+  NSMutableArray * vFlopLottoUserHandCoinResultArray;
+  NSMutableArray * vFlopLottoUserHandCreditResultArray;
 }
 - (BOOL) hasEErrCode;
 - (BOOL) hasLRoomId;
@@ -1244,8 +1366,12 @@ BOOL FLOP_LOTTO_BET_CURRENCYIsValidValue(FLOP_LOTTO_BET_CURRENCY value);
 @property (readonly, strong) PBArray * iPatternMissingTimes;
 @property (readonly) ERROR_CODE_TYPE eErrCode;
 @property (readonly) SInt64 lRoomId;
+@property (readonly, strong) NSArray * vFlopLottoUserHandCoinResult;
+@property (readonly, strong) NSArray * vFlopLottoUserHandCreditResult;
 - (FlopLottoRoundHistory*)vFlopLottoRoundHistoriesAtIndex:(NSUInteger)index;
 - (SInt32)iPatternMissingTimesAtIndex:(NSUInteger)index;
+- (FlopLottoUserHandCoinResult*)vFlopLottoUserHandCoinResultAtIndex:(NSUInteger)index;
+- (FlopLottoUserHandCreditResult*)vFlopLottoUserHandCreditResultAtIndex:(NSUInteger)index;
 
 + (SCGetFlopLottoHistoryGamesRsp*) defaultInstance;
 - (SCGetFlopLottoHistoryGamesRsp*) defaultInstance;
@@ -1304,6 +1430,18 @@ BOOL FLOP_LOTTO_BET_CURRENCYIsValidValue(FLOP_LOTTO_BET_CURRENCY value);
 - (SInt64) lRoomId;
 - (SCGetFlopLottoHistoryGamesRspBuilder*) setLRoomId:(SInt64) value;
 - (SCGetFlopLottoHistoryGamesRspBuilder*) clearLRoomId;
+
+- (NSMutableArray *)vFlopLottoUserHandCoinResult;
+- (FlopLottoUserHandCoinResult*)vFlopLottoUserHandCoinResultAtIndex:(NSUInteger)index;
+- (SCGetFlopLottoHistoryGamesRspBuilder *)addVFlopLottoUserHandCoinResult:(FlopLottoUserHandCoinResult*)value;
+- (SCGetFlopLottoHistoryGamesRspBuilder *)setVFlopLottoUserHandCoinResultArray:(NSArray *)array;
+- (SCGetFlopLottoHistoryGamesRspBuilder *)clearVFlopLottoUserHandCoinResult;
+
+- (NSMutableArray *)vFlopLottoUserHandCreditResult;
+- (FlopLottoUserHandCreditResult*)vFlopLottoUserHandCreditResultAtIndex:(NSUInteger)index;
+- (SCGetFlopLottoHistoryGamesRspBuilder *)addVFlopLottoUserHandCreditResult:(FlopLottoUserHandCreditResult*)value;
+- (SCGetFlopLottoHistoryGamesRspBuilder *)setVFlopLottoUserHandCreditResultArray:(NSArray *)array;
+- (SCGetFlopLottoHistoryGamesRspBuilder *)clearVFlopLottoUserHandCreditResult;
 @end
 
 @interface SCPushFlopLottoHighStakeWin : PBGeneratedMessage {

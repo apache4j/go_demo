@@ -2623,6 +2623,510 @@ static FlopLottoPatternWin* defaultFlopLottoPatternWinInstance = nil;
 }
 @end
 
+@interface FlopLottoUserHandCoinResult ()
+@property SInt64 lHandId;
+@property SInt64 lCoinBalance;
+@end
+
+@implementation FlopLottoUserHandCoinResult
+
+- (BOOL) hasLHandId {
+  return !!hasLHandId_;
+}
+- (void) setHasLHandId:(BOOL) value_ {
+  hasLHandId_ = !!value_;
+}
+@synthesize lHandId;
+- (BOOL) hasLCoinBalance {
+  return !!hasLCoinBalance_;
+}
+- (void) setHasLCoinBalance:(BOOL) value_ {
+  hasLCoinBalance_ = !!value_;
+}
+@synthesize lCoinBalance;
+- (id) init {
+  if ((self = [super init])) {
+    self.lHandId = 0L;
+    self.lCoinBalance = 0L;
+  }
+  return self;
+}
+static FlopLottoUserHandCoinResult* defaultFlopLottoUserHandCoinResultInstance = nil;
++ (void) initialize {
+  if (self == [FlopLottoUserHandCoinResult class]) {
+    defaultFlopLottoUserHandCoinResultInstance = [[FlopLottoUserHandCoinResult alloc] init];
+  }
+}
++ (FlopLottoUserHandCoinResult*) defaultInstance {
+  return defaultFlopLottoUserHandCoinResultInstance;
+}
+- (FlopLottoUserHandCoinResult*) defaultInstance {
+  return defaultFlopLottoUserHandCoinResultInstance;
+}
+- (BOOL) isInitialized {
+  if (!self.hasLHandId) {
+    return NO;
+  }
+  if (!self.hasLCoinBalance) {
+    return NO;
+  }
+  return YES;
+}
+- (void) writeToCodedOutputStream:(PBCodedOutputStream*) output {
+  if (self.hasLHandId) {
+    [output writeInt64:1 value:self.lHandId];
+  }
+  if (self.hasLCoinBalance) {
+    [output writeInt64:2 value:self.lCoinBalance];
+  }
+  [self.unknownFields writeToCodedOutputStream:output];
+}
+- (SInt32) serializedSize {
+  __block SInt32 size_ = memoizedSerializedSize;
+  if (size_ != -1) {
+    return size_;
+  }
+
+  size_ = 0;
+  if (self.hasLHandId) {
+    size_ += computeInt64Size(1, self.lHandId);
+  }
+  if (self.hasLCoinBalance) {
+    size_ += computeInt64Size(2, self.lCoinBalance);
+  }
+  size_ += self.unknownFields.serializedSize;
+  memoizedSerializedSize = size_;
+  return size_;
+}
++ (FlopLottoUserHandCoinResult*) parseFromData:(NSData*) data {
+  return (FlopLottoUserHandCoinResult*)[[[FlopLottoUserHandCoinResult builder] mergeFromData:data] build];
+}
++ (FlopLottoUserHandCoinResult*) parseFromData:(NSData*) data extensionRegistry:(PBExtensionRegistry*) extensionRegistry {
+  return (FlopLottoUserHandCoinResult*)[[[FlopLottoUserHandCoinResult builder] mergeFromData:data extensionRegistry:extensionRegistry] build];
+}
++ (FlopLottoUserHandCoinResult*) parseFromInputStream:(NSInputStream*) input {
+  return (FlopLottoUserHandCoinResult*)[[[FlopLottoUserHandCoinResult builder] mergeFromInputStream:input] build];
+}
++ (FlopLottoUserHandCoinResult*) parseFromInputStream:(NSInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry {
+  return (FlopLottoUserHandCoinResult*)[[[FlopLottoUserHandCoinResult builder] mergeFromInputStream:input extensionRegistry:extensionRegistry] build];
+}
++ (FlopLottoUserHandCoinResult*) parseFromCodedInputStream:(PBCodedInputStream*) input {
+  return (FlopLottoUserHandCoinResult*)[[[FlopLottoUserHandCoinResult builder] mergeFromCodedInputStream:input] build];
+}
++ (FlopLottoUserHandCoinResult*) parseFromCodedInputStream:(PBCodedInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry {
+  return (FlopLottoUserHandCoinResult*)[[[FlopLottoUserHandCoinResult builder] mergeFromCodedInputStream:input extensionRegistry:extensionRegistry] build];
+}
++ (FlopLottoUserHandCoinResultBuilder*) builder {
+  return [[FlopLottoUserHandCoinResultBuilder alloc] init];
+}
++ (FlopLottoUserHandCoinResultBuilder*) builderWithPrototype:(FlopLottoUserHandCoinResult*) prototype {
+  return [[FlopLottoUserHandCoinResult builder] mergeFrom:prototype];
+}
+- (FlopLottoUserHandCoinResultBuilder*) builder {
+  return [FlopLottoUserHandCoinResult builder];
+}
+- (FlopLottoUserHandCoinResultBuilder*) toBuilder {
+  return [FlopLottoUserHandCoinResult builderWithPrototype:self];
+}
+- (void) writeDescriptionTo:(NSMutableString*) output withIndent:(NSString*) indent {
+  if (self.hasLHandId) {
+    [output appendFormat:@"%@%@: %@\n", indent, @"lHandId", [NSNumber numberWithLongLong:self.lHandId]];
+  }
+  if (self.hasLCoinBalance) {
+    [output appendFormat:@"%@%@: %@\n", indent, @"lCoinBalance", [NSNumber numberWithLongLong:self.lCoinBalance]];
+  }
+  [self.unknownFields writeDescriptionTo:output withIndent:indent];
+}
+- (BOOL) isEqual:(id)other {
+  if (other == self) {
+    return YES;
+  }
+  if (![other isKindOfClass:[FlopLottoUserHandCoinResult class]]) {
+    return NO;
+  }
+  FlopLottoUserHandCoinResult *otherMessage = other;
+  return
+      self.hasLHandId == otherMessage.hasLHandId &&
+      (!self.hasLHandId || self.lHandId == otherMessage.lHandId) &&
+      self.hasLCoinBalance == otherMessage.hasLCoinBalance &&
+      (!self.hasLCoinBalance || self.lCoinBalance == otherMessage.lCoinBalance) &&
+      (self.unknownFields == otherMessage.unknownFields || (self.unknownFields != nil && [self.unknownFields isEqual:otherMessage.unknownFields]));
+}
+- (NSUInteger) hash {
+  __block NSUInteger hashCode = 7;
+  if (self.hasLHandId) {
+    hashCode = hashCode * 31 + [[NSNumber numberWithLongLong:self.lHandId] hash];
+  }
+  if (self.hasLCoinBalance) {
+    hashCode = hashCode * 31 + [[NSNumber numberWithLongLong:self.lCoinBalance] hash];
+  }
+  hashCode = hashCode * 31 + [self.unknownFields hash];
+  return hashCode;
+}
+@end
+
+@interface FlopLottoUserHandCoinResultBuilder()
+@property (strong) FlopLottoUserHandCoinResult* result;
+@end
+
+@implementation FlopLottoUserHandCoinResultBuilder
+@synthesize result;
+- (id) init {
+  if ((self = [super init])) {
+    self.result = [[FlopLottoUserHandCoinResult alloc] init];
+  }
+  return self;
+}
+- (PBGeneratedMessage*) internalGetResult {
+  return result;
+}
+- (FlopLottoUserHandCoinResultBuilder*) clear {
+  self.result = [[FlopLottoUserHandCoinResult alloc] init];
+  return self;
+}
+- (FlopLottoUserHandCoinResultBuilder*) clone {
+  return [FlopLottoUserHandCoinResult builderWithPrototype:result];
+}
+- (FlopLottoUserHandCoinResult*) defaultInstance {
+  return [FlopLottoUserHandCoinResult defaultInstance];
+}
+- (FlopLottoUserHandCoinResult*) build {
+  [self checkInitialized];
+  return [self buildPartial];
+}
+- (FlopLottoUserHandCoinResult*) buildPartial {
+  FlopLottoUserHandCoinResult* returnMe = result;
+  self.result = nil;
+  return returnMe;
+}
+- (FlopLottoUserHandCoinResultBuilder*) mergeFrom:(FlopLottoUserHandCoinResult*) other {
+  if (other == [FlopLottoUserHandCoinResult defaultInstance]) {
+    return self;
+  }
+  if (other.hasLHandId) {
+    [self setLHandId:other.lHandId];
+  }
+  if (other.hasLCoinBalance) {
+    [self setLCoinBalance:other.lCoinBalance];
+  }
+  [self mergeUnknownFields:other.unknownFields];
+  return self;
+}
+- (FlopLottoUserHandCoinResultBuilder*) mergeFromCodedInputStream:(PBCodedInputStream*) input {
+  return [self mergeFromCodedInputStream:input extensionRegistry:[PBExtensionRegistry emptyRegistry]];
+}
+- (FlopLottoUserHandCoinResultBuilder*) mergeFromCodedInputStream:(PBCodedInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry {
+  PBUnknownFieldSetBuilder* unknownFields = [PBUnknownFieldSet builderWithUnknownFields:self.unknownFields];
+  while (YES) {
+    SInt32 tag = [input readTag];
+    switch (tag) {
+      case 0:
+        [self setUnknownFields:[unknownFields build]];
+        return self;
+      default: {
+        if (![self parseUnknownField:input unknownFields:unknownFields extensionRegistry:extensionRegistry tag:tag]) {
+          [self setUnknownFields:[unknownFields build]];
+          return self;
+        }
+        break;
+      }
+      case 8: {
+        [self setLHandId:[input readInt64]];
+        break;
+      }
+      case 16: {
+        [self setLCoinBalance:[input readInt64]];
+        break;
+      }
+    }
+  }
+}
+- (BOOL) hasLHandId {
+  return result.hasLHandId;
+}
+- (SInt64) lHandId {
+  return result.lHandId;
+}
+- (FlopLottoUserHandCoinResultBuilder*) setLHandId:(SInt64) value {
+  result.hasLHandId = YES;
+  result.lHandId = value;
+  return self;
+}
+- (FlopLottoUserHandCoinResultBuilder*) clearLHandId {
+  result.hasLHandId = NO;
+  result.lHandId = 0L;
+  return self;
+}
+- (BOOL) hasLCoinBalance {
+  return result.hasLCoinBalance;
+}
+- (SInt64) lCoinBalance {
+  return result.lCoinBalance;
+}
+- (FlopLottoUserHandCoinResultBuilder*) setLCoinBalance:(SInt64) value {
+  result.hasLCoinBalance = YES;
+  result.lCoinBalance = value;
+  return self;
+}
+- (FlopLottoUserHandCoinResultBuilder*) clearLCoinBalance {
+  result.hasLCoinBalance = NO;
+  result.lCoinBalance = 0L;
+  return self;
+}
+@end
+
+@interface FlopLottoUserHandCreditResult ()
+@property SInt64 lHandId;
+@property SInt64 lCreditBalance;
+@end
+
+@implementation FlopLottoUserHandCreditResult
+
+- (BOOL) hasLHandId {
+  return !!hasLHandId_;
+}
+- (void) setHasLHandId:(BOOL) value_ {
+  hasLHandId_ = !!value_;
+}
+@synthesize lHandId;
+- (BOOL) hasLCreditBalance {
+  return !!hasLCreditBalance_;
+}
+- (void) setHasLCreditBalance:(BOOL) value_ {
+  hasLCreditBalance_ = !!value_;
+}
+@synthesize lCreditBalance;
+- (id) init {
+  if ((self = [super init])) {
+    self.lHandId = 0L;
+    self.lCreditBalance = 0L;
+  }
+  return self;
+}
+static FlopLottoUserHandCreditResult* defaultFlopLottoUserHandCreditResultInstance = nil;
++ (void) initialize {
+  if (self == [FlopLottoUserHandCreditResult class]) {
+    defaultFlopLottoUserHandCreditResultInstance = [[FlopLottoUserHandCreditResult alloc] init];
+  }
+}
++ (FlopLottoUserHandCreditResult*) defaultInstance {
+  return defaultFlopLottoUserHandCreditResultInstance;
+}
+- (FlopLottoUserHandCreditResult*) defaultInstance {
+  return defaultFlopLottoUserHandCreditResultInstance;
+}
+- (BOOL) isInitialized {
+  if (!self.hasLHandId) {
+    return NO;
+  }
+  if (!self.hasLCreditBalance) {
+    return NO;
+  }
+  return YES;
+}
+- (void) writeToCodedOutputStream:(PBCodedOutputStream*) output {
+  if (self.hasLHandId) {
+    [output writeInt64:1 value:self.lHandId];
+  }
+  if (self.hasLCreditBalance) {
+    [output writeInt64:2 value:self.lCreditBalance];
+  }
+  [self.unknownFields writeToCodedOutputStream:output];
+}
+- (SInt32) serializedSize {
+  __block SInt32 size_ = memoizedSerializedSize;
+  if (size_ != -1) {
+    return size_;
+  }
+
+  size_ = 0;
+  if (self.hasLHandId) {
+    size_ += computeInt64Size(1, self.lHandId);
+  }
+  if (self.hasLCreditBalance) {
+    size_ += computeInt64Size(2, self.lCreditBalance);
+  }
+  size_ += self.unknownFields.serializedSize;
+  memoizedSerializedSize = size_;
+  return size_;
+}
++ (FlopLottoUserHandCreditResult*) parseFromData:(NSData*) data {
+  return (FlopLottoUserHandCreditResult*)[[[FlopLottoUserHandCreditResult builder] mergeFromData:data] build];
+}
++ (FlopLottoUserHandCreditResult*) parseFromData:(NSData*) data extensionRegistry:(PBExtensionRegistry*) extensionRegistry {
+  return (FlopLottoUserHandCreditResult*)[[[FlopLottoUserHandCreditResult builder] mergeFromData:data extensionRegistry:extensionRegistry] build];
+}
++ (FlopLottoUserHandCreditResult*) parseFromInputStream:(NSInputStream*) input {
+  return (FlopLottoUserHandCreditResult*)[[[FlopLottoUserHandCreditResult builder] mergeFromInputStream:input] build];
+}
++ (FlopLottoUserHandCreditResult*) parseFromInputStream:(NSInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry {
+  return (FlopLottoUserHandCreditResult*)[[[FlopLottoUserHandCreditResult builder] mergeFromInputStream:input extensionRegistry:extensionRegistry] build];
+}
++ (FlopLottoUserHandCreditResult*) parseFromCodedInputStream:(PBCodedInputStream*) input {
+  return (FlopLottoUserHandCreditResult*)[[[FlopLottoUserHandCreditResult builder] mergeFromCodedInputStream:input] build];
+}
++ (FlopLottoUserHandCreditResult*) parseFromCodedInputStream:(PBCodedInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry {
+  return (FlopLottoUserHandCreditResult*)[[[FlopLottoUserHandCreditResult builder] mergeFromCodedInputStream:input extensionRegistry:extensionRegistry] build];
+}
++ (FlopLottoUserHandCreditResultBuilder*) builder {
+  return [[FlopLottoUserHandCreditResultBuilder alloc] init];
+}
++ (FlopLottoUserHandCreditResultBuilder*) builderWithPrototype:(FlopLottoUserHandCreditResult*) prototype {
+  return [[FlopLottoUserHandCreditResult builder] mergeFrom:prototype];
+}
+- (FlopLottoUserHandCreditResultBuilder*) builder {
+  return [FlopLottoUserHandCreditResult builder];
+}
+- (FlopLottoUserHandCreditResultBuilder*) toBuilder {
+  return [FlopLottoUserHandCreditResult builderWithPrototype:self];
+}
+- (void) writeDescriptionTo:(NSMutableString*) output withIndent:(NSString*) indent {
+  if (self.hasLHandId) {
+    [output appendFormat:@"%@%@: %@\n", indent, @"lHandId", [NSNumber numberWithLongLong:self.lHandId]];
+  }
+  if (self.hasLCreditBalance) {
+    [output appendFormat:@"%@%@: %@\n", indent, @"lCreditBalance", [NSNumber numberWithLongLong:self.lCreditBalance]];
+  }
+  [self.unknownFields writeDescriptionTo:output withIndent:indent];
+}
+- (BOOL) isEqual:(id)other {
+  if (other == self) {
+    return YES;
+  }
+  if (![other isKindOfClass:[FlopLottoUserHandCreditResult class]]) {
+    return NO;
+  }
+  FlopLottoUserHandCreditResult *otherMessage = other;
+  return
+      self.hasLHandId == otherMessage.hasLHandId &&
+      (!self.hasLHandId || self.lHandId == otherMessage.lHandId) &&
+      self.hasLCreditBalance == otherMessage.hasLCreditBalance &&
+      (!self.hasLCreditBalance || self.lCreditBalance == otherMessage.lCreditBalance) &&
+      (self.unknownFields == otherMessage.unknownFields || (self.unknownFields != nil && [self.unknownFields isEqual:otherMessage.unknownFields]));
+}
+- (NSUInteger) hash {
+  __block NSUInteger hashCode = 7;
+  if (self.hasLHandId) {
+    hashCode = hashCode * 31 + [[NSNumber numberWithLongLong:self.lHandId] hash];
+  }
+  if (self.hasLCreditBalance) {
+    hashCode = hashCode * 31 + [[NSNumber numberWithLongLong:self.lCreditBalance] hash];
+  }
+  hashCode = hashCode * 31 + [self.unknownFields hash];
+  return hashCode;
+}
+@end
+
+@interface FlopLottoUserHandCreditResultBuilder()
+@property (strong) FlopLottoUserHandCreditResult* result;
+@end
+
+@implementation FlopLottoUserHandCreditResultBuilder
+@synthesize result;
+- (id) init {
+  if ((self = [super init])) {
+    self.result = [[FlopLottoUserHandCreditResult alloc] init];
+  }
+  return self;
+}
+- (PBGeneratedMessage*) internalGetResult {
+  return result;
+}
+- (FlopLottoUserHandCreditResultBuilder*) clear {
+  self.result = [[FlopLottoUserHandCreditResult alloc] init];
+  return self;
+}
+- (FlopLottoUserHandCreditResultBuilder*) clone {
+  return [FlopLottoUserHandCreditResult builderWithPrototype:result];
+}
+- (FlopLottoUserHandCreditResult*) defaultInstance {
+  return [FlopLottoUserHandCreditResult defaultInstance];
+}
+- (FlopLottoUserHandCreditResult*) build {
+  [self checkInitialized];
+  return [self buildPartial];
+}
+- (FlopLottoUserHandCreditResult*) buildPartial {
+  FlopLottoUserHandCreditResult* returnMe = result;
+  self.result = nil;
+  return returnMe;
+}
+- (FlopLottoUserHandCreditResultBuilder*) mergeFrom:(FlopLottoUserHandCreditResult*) other {
+  if (other == [FlopLottoUserHandCreditResult defaultInstance]) {
+    return self;
+  }
+  if (other.hasLHandId) {
+    [self setLHandId:other.lHandId];
+  }
+  if (other.hasLCreditBalance) {
+    [self setLCreditBalance:other.lCreditBalance];
+  }
+  [self mergeUnknownFields:other.unknownFields];
+  return self;
+}
+- (FlopLottoUserHandCreditResultBuilder*) mergeFromCodedInputStream:(PBCodedInputStream*) input {
+  return [self mergeFromCodedInputStream:input extensionRegistry:[PBExtensionRegistry emptyRegistry]];
+}
+- (FlopLottoUserHandCreditResultBuilder*) mergeFromCodedInputStream:(PBCodedInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry {
+  PBUnknownFieldSetBuilder* unknownFields = [PBUnknownFieldSet builderWithUnknownFields:self.unknownFields];
+  while (YES) {
+    SInt32 tag = [input readTag];
+    switch (tag) {
+      case 0:
+        [self setUnknownFields:[unknownFields build]];
+        return self;
+      default: {
+        if (![self parseUnknownField:input unknownFields:unknownFields extensionRegistry:extensionRegistry tag:tag]) {
+          [self setUnknownFields:[unknownFields build]];
+          return self;
+        }
+        break;
+      }
+      case 8: {
+        [self setLHandId:[input readInt64]];
+        break;
+      }
+      case 16: {
+        [self setLCreditBalance:[input readInt64]];
+        break;
+      }
+    }
+  }
+}
+- (BOOL) hasLHandId {
+  return result.hasLHandId;
+}
+- (SInt64) lHandId {
+  return result.lHandId;
+}
+- (FlopLottoUserHandCreditResultBuilder*) setLHandId:(SInt64) value {
+  result.hasLHandId = YES;
+  result.lHandId = value;
+  return self;
+}
+- (FlopLottoUserHandCreditResultBuilder*) clearLHandId {
+  result.hasLHandId = NO;
+  result.lHandId = 0L;
+  return self;
+}
+- (BOOL) hasLCreditBalance {
+  return result.hasLCreditBalance;
+}
+- (SInt64) lCreditBalance {
+  return result.lCreditBalance;
+}
+- (FlopLottoUserHandCreditResultBuilder*) setLCreditBalance:(SInt64) value {
+  result.hasLCreditBalance = YES;
+  result.lCreditBalance = value;
+  return self;
+}
+- (FlopLottoUserHandCreditResultBuilder*) clearLCreditBalance {
+  result.hasLCreditBalance = NO;
+  result.lCreditBalance = 0L;
+  return self;
+}
+@end
+
 @interface CSBetFlopLotto ()
 @property SInt64 lUuid;
 @property SInt64 lRoomId;
@@ -5026,6 +5530,8 @@ static CSGetFlopLottoHistoryGames* defaultCSGetFlopLottoHistoryGamesInstance = n
 @property (strong) PBAppendableArray * iPatternMissingTimesArray;
 @property ERROR_CODE_TYPE eErrCode;
 @property SInt64 lRoomId;
+@property (strong) NSMutableArray * vFlopLottoUserHandCoinResultArray;
+@property (strong) NSMutableArray * vFlopLottoUserHandCreditResultArray;
 @end
 
 @implementation SCGetFlopLottoHistoryGamesRsp
@@ -5048,6 +5554,10 @@ static CSGetFlopLottoHistoryGames* defaultCSGetFlopLottoHistoryGamesInstance = n
   hasLRoomId_ = !!value_;
 }
 @synthesize lRoomId;
+@synthesize vFlopLottoUserHandCoinResultArray;
+@dynamic vFlopLottoUserHandCoinResult;
+@synthesize vFlopLottoUserHandCreditResultArray;
+@dynamic vFlopLottoUserHandCreditResult;
 - (id) init {
   if ((self = [super init])) {
     self.eErrCode = ERROR_CODE_TYPEErrorCodeTypeSuccess;
@@ -5079,6 +5589,18 @@ static SCGetFlopLottoHistoryGamesRsp* defaultSCGetFlopLottoHistoryGamesRspInstan
 - (SInt32)iPatternMissingTimesAtIndex:(NSUInteger)index {
   return [iPatternMissingTimesArray int32AtIndex:index];
 }
+- (NSArray *)vFlopLottoUserHandCoinResult {
+  return vFlopLottoUserHandCoinResultArray;
+}
+- (FlopLottoUserHandCoinResult*)vFlopLottoUserHandCoinResultAtIndex:(NSUInteger)index {
+  return [vFlopLottoUserHandCoinResultArray objectAtIndex:index];
+}
+- (NSArray *)vFlopLottoUserHandCreditResult {
+  return vFlopLottoUserHandCreditResultArray;
+}
+- (FlopLottoUserHandCreditResult*)vFlopLottoUserHandCreditResultAtIndex:(NSUInteger)index {
+  return [vFlopLottoUserHandCreditResultArray objectAtIndex:index];
+}
 - (BOOL) isInitialized {
   if (!self.hasEErrCode) {
     return NO;
@@ -5086,6 +5608,22 @@ static SCGetFlopLottoHistoryGamesRsp* defaultSCGetFlopLottoHistoryGamesRspInstan
   if (!self.hasLRoomId) {
     return NO;
   }
+  __block BOOL isInitvFlopLottoUserHandCoinResult = YES;
+   [self.vFlopLottoUserHandCoinResult enumerateObjectsUsingBlock:^(FlopLottoUserHandCoinResult *element, NSUInteger idx, BOOL *stop) {
+    if (!element.isInitialized) {
+      isInitvFlopLottoUserHandCoinResult = NO;
+      *stop = YES;
+    }
+  }];
+  if (!isInitvFlopLottoUserHandCoinResult) return isInitvFlopLottoUserHandCoinResult;
+  __block BOOL isInitvFlopLottoUserHandCreditResult = YES;
+   [self.vFlopLottoUserHandCreditResult enumerateObjectsUsingBlock:^(FlopLottoUserHandCreditResult *element, NSUInteger idx, BOOL *stop) {
+    if (!element.isInitialized) {
+      isInitvFlopLottoUserHandCreditResult = NO;
+      *stop = YES;
+    }
+  }];
+  if (!isInitvFlopLottoUserHandCreditResult) return isInitvFlopLottoUserHandCreditResult;
   return YES;
 }
 - (void) writeToCodedOutputStream:(PBCodedOutputStream*) output {
@@ -5105,6 +5643,12 @@ static SCGetFlopLottoHistoryGamesRsp* defaultSCGetFlopLottoHistoryGamesRspInstan
   if (self.hasLRoomId) {
     [output writeInt64:4 value:self.lRoomId];
   }
+  [self.vFlopLottoUserHandCoinResultArray enumerateObjectsUsingBlock:^(FlopLottoUserHandCoinResult *element, NSUInteger idx, BOOL *stop) {
+    [output writeMessage:5 value:element];
+  }];
+  [self.vFlopLottoUserHandCreditResultArray enumerateObjectsUsingBlock:^(FlopLottoUserHandCreditResult *element, NSUInteger idx, BOOL *stop) {
+    [output writeMessage:6 value:element];
+  }];
   [self.unknownFields writeToCodedOutputStream:output];
 }
 - (SInt32) serializedSize {
@@ -5133,6 +5677,12 @@ static SCGetFlopLottoHistoryGamesRsp* defaultSCGetFlopLottoHistoryGamesRspInstan
   if (self.hasLRoomId) {
     size_ += computeInt64Size(4, self.lRoomId);
   }
+  [self.vFlopLottoUserHandCoinResultArray enumerateObjectsUsingBlock:^(FlopLottoUserHandCoinResult *element, NSUInteger idx, BOOL *stop) {
+    size_ += computeMessageSize(5, element);
+  }];
+  [self.vFlopLottoUserHandCreditResultArray enumerateObjectsUsingBlock:^(FlopLottoUserHandCreditResult *element, NSUInteger idx, BOOL *stop) {
+    size_ += computeMessageSize(6, element);
+  }];
   size_ += self.unknownFields.serializedSize;
   memoizedSerializedSize = size_;
   return size_;
@@ -5183,6 +5733,18 @@ static SCGetFlopLottoHistoryGamesRsp* defaultSCGetFlopLottoHistoryGamesRspInstan
   if (self.hasLRoomId) {
     [output appendFormat:@"%@%@: %@\n", indent, @"lRoomId", [NSNumber numberWithLongLong:self.lRoomId]];
   }
+  [self.vFlopLottoUserHandCoinResultArray enumerateObjectsUsingBlock:^(FlopLottoUserHandCoinResult *element, NSUInteger idx, BOOL *stop) {
+    [output appendFormat:@"%@%@ {\n", indent, @"vFlopLottoUserHandCoinResult"];
+    [element writeDescriptionTo:output
+                     withIndent:[NSString stringWithFormat:@"%@  ", indent]];
+    [output appendFormat:@"%@}\n", indent];
+  }];
+  [self.vFlopLottoUserHandCreditResultArray enumerateObjectsUsingBlock:^(FlopLottoUserHandCreditResult *element, NSUInteger idx, BOOL *stop) {
+    [output appendFormat:@"%@%@ {\n", indent, @"vFlopLottoUserHandCreditResult"];
+    [element writeDescriptionTo:output
+                     withIndent:[NSString stringWithFormat:@"%@  ", indent]];
+    [output appendFormat:@"%@}\n", indent];
+  }];
   [self.unknownFields writeDescriptionTo:output withIndent:indent];
 }
 - (BOOL) isEqual:(id)other {
@@ -5200,6 +5762,8 @@ static SCGetFlopLottoHistoryGamesRsp* defaultSCGetFlopLottoHistoryGamesRspInstan
       (!self.hasEErrCode || self.eErrCode == otherMessage.eErrCode) &&
       self.hasLRoomId == otherMessage.hasLRoomId &&
       (!self.hasLRoomId || self.lRoomId == otherMessage.lRoomId) &&
+      [self.vFlopLottoUserHandCoinResultArray isEqualToArray:otherMessage.vFlopLottoUserHandCoinResultArray] &&
+      [self.vFlopLottoUserHandCreditResultArray isEqualToArray:otherMessage.vFlopLottoUserHandCreditResultArray] &&
       (self.unknownFields == otherMessage.unknownFields || (self.unknownFields != nil && [self.unknownFields isEqual:otherMessage.unknownFields]));
 }
 - (NSUInteger) hash {
@@ -5216,6 +5780,12 @@ static SCGetFlopLottoHistoryGamesRsp* defaultSCGetFlopLottoHistoryGamesRspInstan
   if (self.hasLRoomId) {
     hashCode = hashCode * 31 + [[NSNumber numberWithLongLong:self.lRoomId] hash];
   }
+  [self.vFlopLottoUserHandCoinResultArray enumerateObjectsUsingBlock:^(FlopLottoUserHandCoinResult *element, NSUInteger idx, BOOL *stop) {
+    hashCode = hashCode * 31 + [element hash];
+  }];
+  [self.vFlopLottoUserHandCreditResultArray enumerateObjectsUsingBlock:^(FlopLottoUserHandCreditResult *element, NSUInteger idx, BOOL *stop) {
+    hashCode = hashCode * 31 + [element hash];
+  }];
   hashCode = hashCode * 31 + [self.unknownFields hash];
   return hashCode;
 }
@@ -5279,6 +5849,20 @@ static SCGetFlopLottoHistoryGamesRsp* defaultSCGetFlopLottoHistoryGamesRspInstan
   if (other.hasLRoomId) {
     [self setLRoomId:other.lRoomId];
   }
+  if (other.vFlopLottoUserHandCoinResultArray.count > 0) {
+    if (result.vFlopLottoUserHandCoinResultArray == nil) {
+      result.vFlopLottoUserHandCoinResultArray = [[NSMutableArray alloc] initWithArray:other.vFlopLottoUserHandCoinResultArray];
+    } else {
+      [result.vFlopLottoUserHandCoinResultArray addObjectsFromArray:other.vFlopLottoUserHandCoinResultArray];
+    }
+  }
+  if (other.vFlopLottoUserHandCreditResultArray.count > 0) {
+    if (result.vFlopLottoUserHandCreditResultArray == nil) {
+      result.vFlopLottoUserHandCreditResultArray = [[NSMutableArray alloc] initWithArray:other.vFlopLottoUserHandCreditResultArray];
+    } else {
+      [result.vFlopLottoUserHandCreditResultArray addObjectsFromArray:other.vFlopLottoUserHandCreditResultArray];
+    }
+  }
   [self mergeUnknownFields:other.unknownFields];
   return self;
 }
@@ -5321,6 +5905,18 @@ static SCGetFlopLottoHistoryGamesRsp* defaultSCGetFlopLottoHistoryGamesRspInstan
       }
       case 32: {
         [self setLRoomId:[input readInt64]];
+        break;
+      }
+      case 42: {
+        FlopLottoUserHandCoinResultBuilder* subBuilder = [FlopLottoUserHandCoinResult builder];
+        [input readMessage:subBuilder extensionRegistry:extensionRegistry];
+        [self addVFlopLottoUserHandCoinResult:[subBuilder buildPartial]];
+        break;
+      }
+      case 50: {
+        FlopLottoUserHandCreditResultBuilder* subBuilder = [FlopLottoUserHandCreditResult builder];
+        [input readMessage:subBuilder extensionRegistry:extensionRegistry];
+        [self addVFlopLottoUserHandCreditResult:[subBuilder buildPartial]];
         break;
       }
     }
@@ -5402,6 +5998,48 @@ static SCGetFlopLottoHistoryGamesRsp* defaultSCGetFlopLottoHistoryGamesRspInstan
 - (SCGetFlopLottoHistoryGamesRspBuilder*) clearLRoomId {
   result.hasLRoomId = NO;
   result.lRoomId = 0L;
+  return self;
+}
+- (NSMutableArray *)vFlopLottoUserHandCoinResult {
+  return result.vFlopLottoUserHandCoinResultArray;
+}
+- (FlopLottoUserHandCoinResult*)vFlopLottoUserHandCoinResultAtIndex:(NSUInteger)index {
+  return [result vFlopLottoUserHandCoinResultAtIndex:index];
+}
+- (SCGetFlopLottoHistoryGamesRspBuilder *)addVFlopLottoUserHandCoinResult:(FlopLottoUserHandCoinResult*)value {
+  if (result.vFlopLottoUserHandCoinResultArray == nil) {
+    result.vFlopLottoUserHandCoinResultArray = [[NSMutableArray alloc]init];
+  }
+  [result.vFlopLottoUserHandCoinResultArray addObject:value];
+  return self;
+}
+- (SCGetFlopLottoHistoryGamesRspBuilder *)setVFlopLottoUserHandCoinResultArray:(NSArray *)array {
+  result.vFlopLottoUserHandCoinResultArray = [[NSMutableArray alloc]initWithArray:array];
+  return self;
+}
+- (SCGetFlopLottoHistoryGamesRspBuilder *)clearVFlopLottoUserHandCoinResult {
+  result.vFlopLottoUserHandCoinResultArray = nil;
+  return self;
+}
+- (NSMutableArray *)vFlopLottoUserHandCreditResult {
+  return result.vFlopLottoUserHandCreditResultArray;
+}
+- (FlopLottoUserHandCreditResult*)vFlopLottoUserHandCreditResultAtIndex:(NSUInteger)index {
+  return [result vFlopLottoUserHandCreditResultAtIndex:index];
+}
+- (SCGetFlopLottoHistoryGamesRspBuilder *)addVFlopLottoUserHandCreditResult:(FlopLottoUserHandCreditResult*)value {
+  if (result.vFlopLottoUserHandCreditResultArray == nil) {
+    result.vFlopLottoUserHandCreditResultArray = [[NSMutableArray alloc]init];
+  }
+  [result.vFlopLottoUserHandCreditResultArray addObject:value];
+  return self;
+}
+- (SCGetFlopLottoHistoryGamesRspBuilder *)setVFlopLottoUserHandCreditResultArray:(NSArray *)array {
+  result.vFlopLottoUserHandCreditResultArray = [[NSMutableArray alloc]initWithArray:array];
+  return self;
+}
+- (SCGetFlopLottoHistoryGamesRspBuilder *)clearVFlopLottoUserHandCreditResult {
+  result.vFlopLottoUserHandCreditResultArray = nil;
   return self;
 }
 @end
