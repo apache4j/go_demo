@@ -1384,25 +1384,14 @@ message LottoDispathInfo{
 
 
 
-//野保险牌局开始
-message setLottoRoomStartRequest{
-     required int64 lRoomID = 1;                                     // 要获取的账单ID
-     optional int64 uuid = 2;                                        // 开局玩家uuid
-     optional int64 lStartTime = 3;                                  // 开局时间
-
-}
-message setLottoRoomStartResponse{
-    required int32 iErrorCode = 1;                                  // 内部唯一标识，未注册填0
-}
-
 
 //结束牌局 设置标志
-message setLottoOverRequest{
+message SetLottoOverRequest{
     required int64 lRoomID =  1;                                    // 账单Id
-    optional int64 lTotalgamenum = 4;                               // 总手数
+    optional int64 lTotalgamenum = 2;                               // 总手数
 };
 
-message setLottoOverResponse{
+message SetLottoOverResponse{
     required int32 iErrorCode = 1;                                  // 内部唯一标识，未注册填0
 };
 
@@ -1712,7 +1701,7 @@ service ClubService {
 
     //野保险
     rpc flopLottoDispatch(FlopLottoDispatchRequest) returns (FlopLottoDispatchResponse);
-
+    rpc setLottoOver(SetLottoOverRequest) returns(SetLottoOverResponse);
     rpc setCommonProportion(SetCommonProportionRequest) returns(SetCommonProportionResponse);
 
     //牛仔
