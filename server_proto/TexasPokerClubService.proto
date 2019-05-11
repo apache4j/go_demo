@@ -1387,9 +1387,10 @@ message LottoDispathInfo{
 
 //结束牌局 设置标志
 message SetLottoOverRequest{
-    required int64 lRoomID =  1;                                    // 账单Id
+    required int64 lRoomID =  1;                                    
     optional string sRoomName = 2                                   
-    optional int64 lTotalgamenum = 3;                               // 总手数
+    optional int64  lLeagueID = 3                                   
+    optional int64 lTotalgamenum = 4;                               // 总手数
 };
 
 message SetLottoOverResponse{
