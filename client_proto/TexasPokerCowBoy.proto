@@ -153,6 +153,18 @@ message CowBoyBetInfo{
    repeated int64 vBets = 3;                                            // 具体的下注数 lBet = sum(vBets), 服务器不使用本字段仅作留存
 }
 
+// 牛仔的下注位置统计
+message CowBoyBetPositionStatistics{
+    repeated CowBoyBetPositionStatisticsRecord stCowBoyBetPositionStatisticsRecord = 1; //具体的单个区域和他的命中次数
+    optional int32 iHandCount = 2;                                      // 总手数
+}
+
+// 具体的单个区域和他的命中次数
+message CowBoyBetPositionStatisticsRecord{
+    required BET_POSITION eBetPosition = 1;                             // 下注位置
+    optional int32 iHitCount = 2;                                       // 命中次数
+}
+
 // 创建牛仔俱乐部局
 message CSCreateCowBoyGameRoom {
     required int64 uuid = 1;                                            // 创建人uuid
