@@ -255,6 +255,31 @@ message CancelAllGameRoomResponse{
 
 }
 
+// 拉取某个房间的最后N手历史胜负情况
+message GetLastNCowBoyGameRoomHandHistoryRequest{
+    required int64 lGameRoomId = 1;                                 // 要查询的房间ID
+    optional int32 iLength = 2;                                     // 查询最近多少手
+}
+
+message GetLastNCowBoyGameRoomHandHistoryResponse{
+    required ERROR_CODE_TYPE eErrCode = 1;                          // 错误码
+    required int64 lGameRoomId = 2;                                 // 要查询的房间ID
+    repeated CowBoyHandResultInfo vCowBoyHandResultInfo = 3;        // 每手胜负
+}
+
+// 路图
+message GetCowBoyRoadMapRequest{
+    required int64 lGameRoomId = 1;                                 // 要查询的房间ID
+    optional int32 iLength = 2;                                     // 查询最近多少手
+}
+
+message GetCowBoyRoadMapResponse{
+    required ERROR_CODE_TYPE eErrCode = 1;                          // 错误码
+    required int64 lGameRoomId = 2;                                 // 要查询的房间ID
+    repeated CowBoyHandResultInfo vCowBoyHandResultInfo = 3;        // 每手胜负
+    optional CowBoyBetPositionStatistics stCowBoyBetPositionStatistics = 4;//命中区域统计
+}
+
 service CowBoyGameService {
     // 创建房间
     rpc createCowBoyGameRoom(CreateCowBoyGameRoomRequest) returns (CreateCowBoyGameRoomResponse);
@@ -294,7 +319,10 @@ service CowBoyGameService {
     rpc disbandGameRoom(DisbandGameRoomRequest) returns (DisbandGameRoomResponse);
     // 结束全部房间
     rpc cancelAllGameRoom(CancelAllGameRoomRequest) returns (CancelAllGameRoomResponse);
-    // 
+    // 拉取最后N手牛仔牌局
+    rpc getLastNCowBoyGameRoomHandHistory(GetLastNCowBoyGameRoomHandHistoryRequest) returns (GetLastNCowBoyGameRoomHandHistoryResponse); 
+    // 获取路图
+    rpc getCowBoyRoadMap(GetCowBoyRoadMapRequest) returns (GetCowBoyRoadMapResponse);
 };
 
 option java_generic_services = true;
