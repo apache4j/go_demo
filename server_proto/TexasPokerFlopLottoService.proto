@@ -18,6 +18,7 @@ message CreateFlopLottoRequest{
     optional string strRoomName = 6; //房间名称
     optional int32 iType = 7; //1快速局 2俱乐部局 3联盟局
     optional int32 iGameType = 8; //游戏类型 1 德州奥马哈 2 短牌
+    optional GAME_ROOM_TYPE eGameRoomType = 9; //来源游戏类型
 };
 
 message CreateFlopLottoResponse{
