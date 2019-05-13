@@ -135,6 +135,7 @@ message StandUpToBillResponse{
 message SitDownToBillRequest {
     required int64 uuid = 1;
     required int64 lBillID = 2;
+    optional int64 sitDownDiff = 3;                   // 本次坐下和上次站起之间的差额
 }
 
 message SitDownToBillResponse{
