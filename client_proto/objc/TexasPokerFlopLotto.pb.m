@@ -6531,6 +6531,8 @@ static CSPushFlopLottoHighStakeWinRsp* defaultCSPushFlopLottoHighStakeWinRspInst
 @property (strong) FlopLottoRoundHistory* stLastFlopLottoRoundHistory;
 @property SInt32 bEffective;
 @property SInt64 lHandId;
+@property SInt64 lCoinBalance;
+@property SInt64 lCreditBalance;
 @end
 
 @implementation SCPushFlopLottoGameState
@@ -6576,6 +6578,20 @@ static CSPushFlopLottoHighStakeWinRsp* defaultCSPushFlopLottoHighStakeWinRspInst
   hasLHandId_ = !!value_;
 }
 @synthesize lHandId;
+- (BOOL) hasLCoinBalance {
+  return !!hasLCoinBalance_;
+}
+- (void) setHasLCoinBalance:(BOOL) value_ {
+  hasLCoinBalance_ = !!value_;
+}
+@synthesize lCoinBalance;
+- (BOOL) hasLCreditBalance {
+  return !!hasLCreditBalance_;
+}
+- (void) setHasLCreditBalance:(BOOL) value_ {
+  hasLCreditBalance_ = !!value_;
+}
+@synthesize lCreditBalance;
 - (id) init {
   if ((self = [super init])) {
     self.lRoomId = 0L;
@@ -6583,6 +6599,8 @@ static CSPushFlopLottoHighStakeWinRsp* defaultCSPushFlopLottoHighStakeWinRspInst
     self.stLastFlopLottoRoundHistory = [FlopLottoRoundHistory defaultInstance];
     self.bEffective = 0;
     self.lHandId = 0L;
+    self.lCoinBalance = 0L;
+    self.lCreditBalance = 0L;
   }
   return self;
 }
@@ -6671,6 +6689,12 @@ static SCPushFlopLottoGameState* defaultSCPushFlopLottoGameStateInstance = nil;
   if (self.hasLHandId) {
     [output writeInt64:8 value:self.lHandId];
   }
+  if (self.hasLCoinBalance) {
+    [output writeInt64:9 value:self.lCoinBalance];
+  }
+  if (self.hasLCreditBalance) {
+    [output writeInt64:10 value:self.lCreditBalance];
+  }
   [self.unknownFields writeToCodedOutputStream:output];
 }
 - (SInt32) serializedSize {
@@ -6710,6 +6734,12 @@ static SCPushFlopLottoGameState* defaultSCPushFlopLottoGameStateInstance = nil;
   }
   if (self.hasLHandId) {
     size_ += computeInt64Size(8, self.lHandId);
+  }
+  if (self.hasLCoinBalance) {
+    size_ += computeInt64Size(9, self.lCoinBalance);
+  }
+  if (self.hasLCreditBalance) {
+    size_ += computeInt64Size(10, self.lCreditBalance);
   }
   size_ += self.unknownFields.serializedSize;
   memoizedSerializedSize = size_;
@@ -6782,6 +6812,12 @@ static SCPushFlopLottoGameState* defaultSCPushFlopLottoGameStateInstance = nil;
   if (self.hasLHandId) {
     [output appendFormat:@"%@%@: %@\n", indent, @"lHandId", [NSNumber numberWithLongLong:self.lHandId]];
   }
+  if (self.hasLCoinBalance) {
+    [output appendFormat:@"%@%@: %@\n", indent, @"lCoinBalance", [NSNumber numberWithLongLong:self.lCoinBalance]];
+  }
+  if (self.hasLCreditBalance) {
+    [output appendFormat:@"%@%@: %@\n", indent, @"lCreditBalance", [NSNumber numberWithLongLong:self.lCreditBalance]];
+  }
   [self.unknownFields writeDescriptionTo:output withIndent:indent];
 }
 - (BOOL) isEqual:(id)other {
@@ -6806,6 +6842,10 @@ static SCPushFlopLottoGameState* defaultSCPushFlopLottoGameStateInstance = nil;
       (!self.hasBEffective || self.bEffective == otherMessage.bEffective) &&
       self.hasLHandId == otherMessage.hasLHandId &&
       (!self.hasLHandId || self.lHandId == otherMessage.lHandId) &&
+      self.hasLCoinBalance == otherMessage.hasLCoinBalance &&
+      (!self.hasLCoinBalance || self.lCoinBalance == otherMessage.lCoinBalance) &&
+      self.hasLCreditBalance == otherMessage.hasLCreditBalance &&
+      (!self.hasLCreditBalance || self.lCreditBalance == otherMessage.lCreditBalance) &&
       (self.unknownFields == otherMessage.unknownFields || (self.unknownFields != nil && [self.unknownFields isEqual:otherMessage.unknownFields]));
 }
 - (NSUInteger) hash {
@@ -6833,6 +6873,12 @@ static SCPushFlopLottoGameState* defaultSCPushFlopLottoGameStateInstance = nil;
   }
   if (self.hasLHandId) {
     hashCode = hashCode * 31 + [[NSNumber numberWithLongLong:self.lHandId] hash];
+  }
+  if (self.hasLCoinBalance) {
+    hashCode = hashCode * 31 + [[NSNumber numberWithLongLong:self.lCoinBalance] hash];
+  }
+  if (self.hasLCreditBalance) {
+    hashCode = hashCode * 31 + [[NSNumber numberWithLongLong:self.lCreditBalance] hash];
   }
   hashCode = hashCode * 31 + [self.unknownFields hash];
   return hashCode;
@@ -6913,6 +6959,12 @@ static SCPushFlopLottoGameState* defaultSCPushFlopLottoGameStateInstance = nil;
   if (other.hasLHandId) {
     [self setLHandId:other.lHandId];
   }
+  if (other.hasLCoinBalance) {
+    [self setLCoinBalance:other.lCoinBalance];
+  }
+  if (other.hasLCreditBalance) {
+    [self setLCreditBalance:other.lCreditBalance];
+  }
   [self mergeUnknownFields:other.unknownFields];
   return self;
 }
@@ -6983,6 +7035,14 @@ static SCPushFlopLottoGameState* defaultSCPushFlopLottoGameStateInstance = nil;
       }
       case 64: {
         [self setLHandId:[input readInt64]];
+        break;
+      }
+      case 72: {
+        [self setLCoinBalance:[input readInt64]];
+        break;
+      }
+      case 80: {
+        [self setLCreditBalance:[input readInt64]];
         break;
       }
     }
@@ -7161,6 +7221,38 @@ static SCPushFlopLottoGameState* defaultSCPushFlopLottoGameStateInstance = nil;
 - (SCPushFlopLottoGameStateBuilder*) clearLHandId {
   result.hasLHandId = NO;
   result.lHandId = 0L;
+  return self;
+}
+- (BOOL) hasLCoinBalance {
+  return result.hasLCoinBalance;
+}
+- (SInt64) lCoinBalance {
+  return result.lCoinBalance;
+}
+- (SCPushFlopLottoGameStateBuilder*) setLCoinBalance:(SInt64) value {
+  result.hasLCoinBalance = YES;
+  result.lCoinBalance = value;
+  return self;
+}
+- (SCPushFlopLottoGameStateBuilder*) clearLCoinBalance {
+  result.hasLCoinBalance = NO;
+  result.lCoinBalance = 0L;
+  return self;
+}
+- (BOOL) hasLCreditBalance {
+  return result.hasLCreditBalance;
+}
+- (SInt64) lCreditBalance {
+  return result.lCreditBalance;
+}
+- (SCPushFlopLottoGameStateBuilder*) setLCreditBalance:(SInt64) value {
+  result.hasLCreditBalance = YES;
+  result.lCreditBalance = value;
+  return self;
+}
+- (SCPushFlopLottoGameStateBuilder*) clearLCreditBalance {
+  result.hasLCreditBalance = NO;
+  result.lCreditBalance = 0L;
   return self;
 }
 @end

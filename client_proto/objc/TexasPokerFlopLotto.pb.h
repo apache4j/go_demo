@@ -1555,11 +1555,15 @@ BOOL FLOP_LOTTO_BET_CURRENCYIsValidValue(FLOP_LOTTO_BET_CURRENCY value);
 @private
   BOOL hasLRoomId_:1;
   BOOL hasLHandId_:1;
+  BOOL hasLCoinBalance_:1;
+  BOOL hasLCreditBalance_:1;
   BOOL hasBEffective_:1;
   BOOL hasStFlopLottoGameInfo_:1;
   BOOL hasStLastFlopLottoRoundHistory_:1;
   SInt64 lRoomId;
   SInt64 lHandId;
+  SInt64 lCoinBalance;
+  SInt64 lCreditBalance;
   SInt32 bEffective;
   FlopLottoGameInfo* stFlopLottoGameInfo;
   FlopLottoRoundHistory* stLastFlopLottoRoundHistory;
@@ -1572,6 +1576,8 @@ BOOL FLOP_LOTTO_BET_CURRENCYIsValidValue(FLOP_LOTTO_BET_CURRENCY value);
 - (BOOL) hasStLastFlopLottoRoundHistory;
 - (BOOL) hasBEffective;
 - (BOOL) hasLHandId;
+- (BOOL) hasLCoinBalance;
+- (BOOL) hasLCreditBalance;
 @property (readonly) SInt64 lRoomId;
 @property (readonly, strong) FlopLottoGameInfo* stFlopLottoGameInfo;
 @property (readonly, strong) NSArray * vFlopLottoUserResults;
@@ -1580,6 +1586,8 @@ BOOL FLOP_LOTTO_BET_CURRENCYIsValidValue(FLOP_LOTTO_BET_CURRENCY value);
 @property (readonly, strong) FlopLottoRoundHistory* stLastFlopLottoRoundHistory;
 @property (readonly) SInt32 bEffective;
 @property (readonly) SInt64 lHandId;
+@property (readonly) SInt64 lCoinBalance;
+@property (readonly) SInt64 lCreditBalance;
 - (FlopLottoUserResult*)vFlopLottoUserResultsAtIndex:(NSUInteger)index;
 - (FLOP_PATTERN_TYPE)vWinFlopPatternTypeAtIndex:(NSUInteger)index;
 - (FlopLottoUserResult*)vFlopLottoUserResultsBetAtIndex:(NSUInteger)index;
@@ -1666,6 +1674,16 @@ BOOL FLOP_LOTTO_BET_CURRENCYIsValidValue(FLOP_LOTTO_BET_CURRENCY value);
 - (SInt64) lHandId;
 - (SCPushFlopLottoGameStateBuilder*) setLHandId:(SInt64) value;
 - (SCPushFlopLottoGameStateBuilder*) clearLHandId;
+
+- (BOOL) hasLCoinBalance;
+- (SInt64) lCoinBalance;
+- (SCPushFlopLottoGameStateBuilder*) setLCoinBalance:(SInt64) value;
+- (SCPushFlopLottoGameStateBuilder*) clearLCoinBalance;
+
+- (BOOL) hasLCreditBalance;
+- (SInt64) lCreditBalance;
+- (SCPushFlopLottoGameStateBuilder*) setLCreditBalance:(SInt64) value;
+- (SCPushFlopLottoGameStateBuilder*) clearLCreditBalance;
 @end
 
 @interface CSPushFlopLottoGameStateRsp : PBGeneratedMessage {
