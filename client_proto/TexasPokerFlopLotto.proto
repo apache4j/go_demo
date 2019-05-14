@@ -5,7 +5,7 @@ package texaspoker;
 option java_package = "com.texaspoker.moment";
 option java_outer_classname = "TexasPokerFlopLotto";
 
-// 翻牌圈构成牌型
+// 翻牌圈构成牌型 - 测试
 enum FLOP_PATTERN_TYPE {
     FLOP_PATTERN_TYPE_RED_SUIT = 1; // 全红
     FLOP_PATTERN_TYPE_BLACK_SUIT = 2; // 全黑
