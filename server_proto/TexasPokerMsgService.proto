@@ -452,7 +452,7 @@ message PushFlopLottoLiveInfoLiteResponse{
 }
 
 message PushFlopLottoBarrageRequest{
-    required required int64 lMsgID=1;   //消息id，用以确定消息唯一性 暂定时间戳
+    required int64 lMsgID=1;   //消息id，用以确定消息唯一性 暂定时间戳
     required int64 lRoomId = 2;
     repeated string vMsgs = 3;      //消息集合
     repeated int64 vUuids = 4;      //接收消息的玩家uuid集合
