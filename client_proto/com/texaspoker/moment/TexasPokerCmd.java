@@ -4086,21 +4086,21 @@ public final class TexasPokerCmd {
      */
     Cmd_SCSetUserLBuyinClubIdRsp(822, 10430),
     /**
-     * <code>Cmd_SCGetCowBoyRoadMap = 10431;</code>
+     * <code>Cmd_SCGetCowBoyRoadMapRsp = 10431;</code>
      *
      * <pre>
      * 查询牛仔路图
      * </pre>
      */
-    Cmd_SCGetCowBoyRoadMap(823, 10431),
+    Cmd_SCGetCowBoyRoadMapRsp(823, 10431),
     /**
-     * <code>Cmd_SCGetCowBoyLastNHandResult = 10432;</code>
+     * <code>Cmd_SCGetCowBoyLastNHandResultRsp = 10432;</code>
      *
      * <pre>
      * 查询牛仔最后N手手牌
      * </pre>
      */
-    Cmd_SCGetCowBoyLastNHandResult(824, 10432),
+    Cmd_SCGetCowBoyLastNHandResultRsp(824, 10432),
     /**
      * <code>Cmd_CSMiniGameStart = 9000;</code>
      *
@@ -8464,21 +8464,21 @@ public final class TexasPokerCmd {
      */
     public static final int Cmd_SCSetUserLBuyinClubIdRsp_VALUE = 10430;
     /**
-     * <code>Cmd_SCGetCowBoyRoadMap = 10431;</code>
+     * <code>Cmd_SCGetCowBoyRoadMapRsp = 10431;</code>
      *
      * <pre>
      * 查询牛仔路图
      * </pre>
      */
-    public static final int Cmd_SCGetCowBoyRoadMap_VALUE = 10431;
+    public static final int Cmd_SCGetCowBoyRoadMapRsp_VALUE = 10431;
     /**
-     * <code>Cmd_SCGetCowBoyLastNHandResult = 10432;</code>
+     * <code>Cmd_SCGetCowBoyLastNHandResultRsp = 10432;</code>
      *
      * <pre>
      * 查询牛仔最后N手手牌
      * </pre>
      */
-    public static final int Cmd_SCGetCowBoyLastNHandResult_VALUE = 10432;
+    public static final int Cmd_SCGetCowBoyLastNHandResultRsp_VALUE = 10432;
     /**
      * <code>Cmd_CSMiniGameStart = 9000;</code>
      *
@@ -9596,8 +9596,8 @@ public final class TexasPokerCmd {
         case 10428: return Cmd_CSPushFlopLottoLiveInfoLiteRsp;
         case 10429: return Cmd_SCGetPokerBullHandResultByRoomIdRsp;
         case 10430: return Cmd_SCSetUserLBuyinClubIdRsp;
-        case 10431: return Cmd_SCGetCowBoyRoadMap;
-        case 10432: return Cmd_SCGetCowBoyLastNHandResult;
+        case 10431: return Cmd_SCGetCowBoyRoadMapRsp;
+        case 10432: return Cmd_SCGetCowBoyLastNHandResultRsp;
         case 9000: return Cmd_CSMiniGameStart;
         case 9001: return Cmd_CSMiniGameChange;
         case 9002: return Cmd_CSMiniGameDouble;
@@ -9695,7 +9695,7 @@ public final class TexasPokerCmd {
   static {
     java.lang.String[] descriptorData = {
       "\n client_proto/TexasPokerCmd.proto\022\ntexa" +
-      "spoker*\215\321\001\n\tTEXAS_CMD\022\022\n\016Cmd_CSRegister\020" +
+      "spoker*\223\321\001\n\tTEXAS_CMD\022\022\n\016Cmd_CSRegister\020" +
       "\001\022\033\n\027Cmd_CSUploadPhoneNumber\020\002\022\032\n\026Cmd_CS" +
       "UploadVerifyCode\020\003\022\024\n\020Cmd_CSLoginWeibo\020\004" +
       "\022\017\n\013Cmd_CSLogin\020\005\022\025\n\021Cmd_CSGetGameInfo\020\007" +
@@ -10334,38 +10334,38 @@ public final class TexasPokerCmd {
       "\022\'\n\"Cmd_CSPushFlopLottoLiveInfoLiteRsp\020\274" +
       "Q\022,\n\'Cmd_SCGetPokerBullHandResultByRoomI" +
       "dRsp\020\275Q\022!\n\034Cmd_SCSetUserLBuyinClubIdRsp\020",
-      "\276Q\022\033\n\026Cmd_SCGetCowBoyRoadMap\020\277Q\022#\n\036Cmd_S" +
-      "CGetCowBoyLastNHandResult\020\300Q\022\030\n\023Cmd_CSMi" +
-      "niGameStart\020\250F\022\031\n\024Cmd_CSMiniGameChange\020\251" +
-      "F\022\031\n\024Cmd_CSMiniGameDouble\020\252F\022\030\n\023Cmd_CSMi" +
-      "niGameCheck\020\253F\022\027\n\022Cmd_CSMiniGameExit\020\254F\022" +
-      "\026\n\021Cmd_CSMiniGameIni\020\255F\022\034\n\026Cmd_SCMiniGam" +
-      "eStartRsp\020\270\224\001\022\035\n\027Cmd_SCMiniGameChangeRsp" +
-      "\020\271\224\001\022\035\n\027Cmd_SCMiniGameDoubleRsp\020\272\224\001\022\034\n\026C" +
-      "md_SCMiniGameCheckRsp\020\273\224\001\022\033\n\025Cmd_SCMiniG" +
-      "ameExitRsp\020\274\224\001\022\032\n\024Cmd_SCMiniGameIniRsp\020\275",
-      "\224\001\022\033\n\026Cmd_CSCaribbeanStudIni\020\256F\022\035\n\030Cmd_C" +
-      "SCaribbeanStudStart\020\257F\022\035\n\030Cmd_CSCaribbea" +
-      "nStudCheck\020\260F\022\037\n\032Cmd_CSCaribbeanStudRefr" +
-      "esh\020\261F\022\037\n\031Cmd_SCCaribbeanStudIniRsp\020\276\224\001\022" +
-      "!\n\033Cmd_SCCaribbeanStudStartRsp\020\277\224\001\022!\n\033Cm" +
-      "d_SCCaribbeanStudCheckRsp\020\300\224\001\022#\n\035Cmd_SCC" +
-      "aribbeanStudRefreshRsp\020\301\224\001\022\037\n\032Cmd_CSRedA" +
-      "ndBlackEnterRoom\020\262F\022!\n\034Cmd_CSRedAndBlack" +
-      "ChangeTable\020\263F\022\031\n\024Cmd_CSRedAndBlackBet\020\264" +
-      "F\022\032\n\025Cmd_CSRedAndBlackExit\020\265F\022!\n\034Cmd_CSR",
-      "edAndBlackRefreshRoom\020\266F\022#\n\035Cmd_SCRedAnd" +
-      "BlackEnterRoomRsp\020\302\224\001\022%\n\037Cmd_SCRedAndBla" +
-      "ckChangeTableRsp\020\303\224\001\022\035\n\027Cmd_SCRedAndBlac" +
-      "kBetRsp\020\304\224\001\022\036\n\030Cmd_SCRedAndBlackExitRsp\020" +
-      "\305\224\001\022%\n\037Cmd_SCRedAndBlackRefreshRoomRsp\020\314" +
-      "\224\001\022 \n\032Cmd_SCRedAndBlackGameStart\020\306\224\001\022\037\n\031" +
-      "Cmd_SCRedAndBlackShowDown\020\307\224\001\022%\n\037Cmd_SCR" +
-      "edAndBlackTablePlayerBet\020\310\224\001\022\"\n\034Cmd_SCRe" +
-      "dAndBlackPlayerLeave\020\311\224\001\022\"\n\034Cmd_SCRedAnd" +
-      "BlackPushBetZone\020\312\224\001\022!\n\033Cmd_SCRedAndBlac",
-      "kLinkBroken\020\313\224\001B&\n\025com.texaspoker.moment" +
-      "B\rTexasPokerCmd"
+      "\276Q\022\036\n\031Cmd_SCGetCowBoyRoadMapRsp\020\277Q\022&\n!Cm" +
+      "d_SCGetCowBoyLastNHandResultRsp\020\300Q\022\030\n\023Cm" +
+      "d_CSMiniGameStart\020\250F\022\031\n\024Cmd_CSMiniGameCh" +
+      "ange\020\251F\022\031\n\024Cmd_CSMiniGameDouble\020\252F\022\030\n\023Cm" +
+      "d_CSMiniGameCheck\020\253F\022\027\n\022Cmd_CSMiniGameEx" +
+      "it\020\254F\022\026\n\021Cmd_CSMiniGameIni\020\255F\022\034\n\026Cmd_SCM" +
+      "iniGameStartRsp\020\270\224\001\022\035\n\027Cmd_SCMiniGameCha" +
+      "ngeRsp\020\271\224\001\022\035\n\027Cmd_SCMiniGameDoubleRsp\020\272\224" +
+      "\001\022\034\n\026Cmd_SCMiniGameCheckRsp\020\273\224\001\022\033\n\025Cmd_S" +
+      "CMiniGameExitRsp\020\274\224\001\022\032\n\024Cmd_SCMiniGameIn",
+      "iRsp\020\275\224\001\022\033\n\026Cmd_CSCaribbeanStudIni\020\256F\022\035\n" +
+      "\030Cmd_CSCaribbeanStudStart\020\257F\022\035\n\030Cmd_CSCa" +
+      "ribbeanStudCheck\020\260F\022\037\n\032Cmd_CSCaribbeanSt" +
+      "udRefresh\020\261F\022\037\n\031Cmd_SCCaribbeanStudIniRs" +
+      "p\020\276\224\001\022!\n\033Cmd_SCCaribbeanStudStartRsp\020\277\224\001" +
+      "\022!\n\033Cmd_SCCaribbeanStudCheckRsp\020\300\224\001\022#\n\035C" +
+      "md_SCCaribbeanStudRefreshRsp\020\301\224\001\022\037\n\032Cmd_" +
+      "CSRedAndBlackEnterRoom\020\262F\022!\n\034Cmd_CSRedAn" +
+      "dBlackChangeTable\020\263F\022\031\n\024Cmd_CSRedAndBlac" +
+      "kBet\020\264F\022\032\n\025Cmd_CSRedAndBlackExit\020\265F\022!\n\034C",
+      "md_CSRedAndBlackRefreshRoom\020\266F\022#\n\035Cmd_SC" +
+      "RedAndBlackEnterRoomRsp\020\302\224\001\022%\n\037Cmd_SCRed" +
+      "AndBlackChangeTableRsp\020\303\224\001\022\035\n\027Cmd_SCRedA" +
+      "ndBlackBetRsp\020\304\224\001\022\036\n\030Cmd_SCRedAndBlackEx" +
+      "itRsp\020\305\224\001\022%\n\037Cmd_SCRedAndBlackRefreshRoo" +
+      "mRsp\020\314\224\001\022 \n\032Cmd_SCRedAndBlackGameStart\020\306" +
+      "\224\001\022\037\n\031Cmd_SCRedAndBlackShowDown\020\307\224\001\022%\n\037C" +
+      "md_SCRedAndBlackTablePlayerBet\020\310\224\001\022\"\n\034Cm" +
+      "d_SCRedAndBlackPlayerLeave\020\311\224\001\022\"\n\034Cmd_SC" +
+      "RedAndBlackPushBetZone\020\312\224\001\022!\n\033Cmd_SCRedA",
+      "ndBlackLinkBroken\020\313\224\001B&\n\025com.texaspoker." +
+      "momentB\rTexasPokerCmd"
     };
     com.google.protobuf.Descriptors.FileDescriptor.InternalDescriptorAssigner assigner =
         new com.google.protobuf.Descriptors.FileDescriptor.    InternalDescriptorAssigner() {
