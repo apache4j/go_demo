@@ -1524,6 +1524,7 @@ BOOL WIN_STATEIsValidValue(WIN_STATE value);
   SInt64 lhandId;
   WIN_STATE eWinState;
   CARD_TYPE eWinCardType;
+  PBAppendableArray * eHandCardTypeArray;
 }
 - (BOOL) hasLhandId;
 - (BOOL) hasEWinState;
@@ -1531,6 +1532,8 @@ BOOL WIN_STATEIsValidValue(WIN_STATE value);
 @property (readonly) SInt64 lhandId;
 @property (readonly) WIN_STATE eWinState;
 @property (readonly) CARD_TYPE eWinCardType;
+@property (readonly, strong) PBArray * eHandCardType;
+- (HAND_CARD_TYPE)eHandCardTypeAtIndex:(NSUInteger)index;
 
 + (CowBoyHandResultInfo*) defaultInstance;
 - (CowBoyHandResultInfo*) defaultInstance;
@@ -1581,6 +1584,13 @@ BOOL WIN_STATEIsValidValue(WIN_STATE value);
 - (CARD_TYPE) eWinCardType;
 - (CowBoyHandResultInfoBuilder*) setEWinCardType:(CARD_TYPE) value;
 - (CowBoyHandResultInfoBuilder*) clearEWinCardType;
+
+- (PBAppendableArray *)eHandCardType;
+- (HAND_CARD_TYPE)eHandCardTypeAtIndex:(NSUInteger)index;
+- (CowBoyHandResultInfoBuilder *)addEHandCardType:(HAND_CARD_TYPE)value;
+- (CowBoyHandResultInfoBuilder *)setEHandCardTypeArray:(NSArray *)array;
+- (CowBoyHandResultInfoBuilder *)setEHandCardTypeValues:(const HAND_CARD_TYPE *)values count:(NSUInteger)count;
+- (CowBoyHandResultInfoBuilder *)clearEHandCardType;
 @end
 
 @interface CowBoyUserGameInfoNet : PBGeneratedMessage {

@@ -2764,6 +2764,7 @@ static CowBoyGameRoomBankInfos* defaultCowBoyGameRoomBankInfosInstance = nil;
 @property SInt64 lhandId;
 @property WIN_STATE eWinState;
 @property CARD_TYPE eWinCardType;
+@property (strong) PBAppendableArray * eHandCardTypeArray;
 @end
 
 @implementation CowBoyHandResultInfo
@@ -2789,6 +2790,8 @@ static CowBoyGameRoomBankInfos* defaultCowBoyGameRoomBankInfosInstance = nil;
   hasEWinCardType_ = !!value_;
 }
 @synthesize eWinCardType;
+@synthesize eHandCardTypeArray;
+@dynamic eHandCardType;
 - (id) init {
   if ((self = [super init])) {
     self.lhandId = 0L;
@@ -2809,6 +2812,12 @@ static CowBoyHandResultInfo* defaultCowBoyHandResultInfoInstance = nil;
 - (CowBoyHandResultInfo*) defaultInstance {
   return defaultCowBoyHandResultInfoInstance;
 }
+- (PBArray *)eHandCardType {
+  return eHandCardTypeArray;
+}
+- (HAND_CARD_TYPE)eHandCardTypeAtIndex:(NSUInteger)index {
+  return (HAND_CARD_TYPE)[eHandCardTypeArray enumAtIndex:index];
+}
 - (BOOL) isInitialized {
   if (!self.hasEWinState) {
     return NO;
@@ -2828,6 +2837,11 @@ static CowBoyHandResultInfo* defaultCowBoyHandResultInfoInstance = nil;
   if (self.hasEWinCardType) {
     [output writeEnum:3 value:self.eWinCardType];
   }
+  const NSUInteger eHandCardTypeArrayCount = self.eHandCardTypeArray.count;
+  const HAND_CARD_TYPE *eHandCardTypeArrayValues = (const HAND_CARD_TYPE *)self.eHandCardTypeArray.data;
+  for (NSUInteger i = 0; i < eHandCardTypeArrayCount; ++i) {
+    [output writeEnum:4 value:eHandCardTypeArrayValues[i]];
+  }
   [self.unknownFields writeToCodedOutputStream:output];
 }
 - (SInt32) serializedSize {
@@ -2845,6 +2859,16 @@ static CowBoyHandResultInfo* defaultCowBoyHandResultInfoInstance = nil;
   }
   if (self.hasEWinCardType) {
     size_ += computeEnumSize(3, self.eWinCardType);
+  }
+  {
+    SInt32 dataSize = 0;
+    const NSUInteger count = self.eHandCardTypeArray.count;
+    const HAND_CARD_TYPE *values = (const HAND_CARD_TYPE *)self.eHandCardTypeArray.data;
+    for (NSUInteger i = 0; i < count; ++i) {
+      dataSize += computeEnumSizeNoTag(values[i]);
+    }
+    size_ += dataSize;
+    size_ += (SInt32)(1 * count);
   }
   size_ += self.unknownFields.serializedSize;
   memoizedSerializedSize = size_;
@@ -2890,6 +2914,9 @@ static CowBoyHandResultInfo* defaultCowBoyHandResultInfoInstance = nil;
   if (self.hasEWinCardType) {
     [output appendFormat:@"%@%@: %d\n", indent, @"eWinCardType", self.eWinCardType];
   }
+  [self.eHandCardTypeArray enumerateObjectsUsingBlock:^(id element, NSUInteger idx, BOOL *stop) {
+    [output appendFormat:@"%@%@: %@\n", indent, @"eHandCardType", element];
+  }];
   [self.unknownFields writeDescriptionTo:output withIndent:indent];
 }
 - (BOOL) isEqual:(id)other {
@@ -2907,6 +2934,7 @@ static CowBoyHandResultInfo* defaultCowBoyHandResultInfoInstance = nil;
       (!self.hasEWinState || self.eWinState == otherMessage.eWinState) &&
       self.hasEWinCardType == otherMessage.hasEWinCardType &&
       (!self.hasEWinCardType || self.eWinCardType == otherMessage.eWinCardType) &&
+      [self.eHandCardTypeArray isEqualToArray:otherMessage.eHandCardTypeArray] &&
       (self.unknownFields == otherMessage.unknownFields || (self.unknownFields != nil && [self.unknownFields isEqual:otherMessage.unknownFields]));
 }
 - (NSUInteger) hash {
@@ -2920,6 +2948,9 @@ static CowBoyHandResultInfo* defaultCowBoyHandResultInfoInstance = nil;
   if (self.hasEWinCardType) {
     hashCode = hashCode * 31 + self.eWinCardType;
   }
+  [self.eHandCardTypeArray enumerateObjectsUsingBlock:^(NSNumber* element, NSUInteger idx, BOOL *stop) {
+    hashCode = hashCode * 31 + element.longValue;
+  }];
   hashCode = hashCode * 31 + [self.unknownFields hash];
   return hashCode;
 }
@@ -2972,6 +3003,13 @@ static CowBoyHandResultInfo* defaultCowBoyHandResultInfoInstance = nil;
   if (other.hasEWinCardType) {
     [self setEWinCardType:other.eWinCardType];
   }
+  if (other.eHandCardTypeArray.count > 0) {
+    if (result.eHandCardTypeArray == nil) {
+      result.eHandCardTypeArray = [other.eHandCardTypeArray copy];
+    } else {
+      [result.eHandCardTypeArray appendArray:other.eHandCardTypeArray];
+    }
+  }
   [self mergeUnknownFields:other.unknownFields];
   return self;
 }
@@ -3012,6 +3050,15 @@ static CowBoyHandResultInfo* defaultCowBoyHandResultInfoInstance = nil;
           [self setEWinCardType:value];
         } else {
           [unknownFields mergeVarintField:3 value:value];
+        }
+        break;
+      }
+      case 32: {
+        HAND_CARD_TYPE value = (HAND_CARD_TYPE)[input readEnum];
+        if (HAND_CARD_TYPEIsValidValue(value)) {
+          [self addEHandCardType:value];
+        } else {
+          [unknownFields mergeVarintField:4 value:value];
         }
         break;
       }
@@ -3064,6 +3111,31 @@ static CowBoyHandResultInfo* defaultCowBoyHandResultInfoInstance = nil;
 - (CowBoyHandResultInfoBuilder*) clearEWinCardType {
   result.hasEWinCardType = NO;
   result.eWinCardType = CARD_TYPECardTypeHighCard;
+  return self;
+}
+- (PBAppendableArray *)eHandCardType {
+  return result.eHandCardTypeArray;
+}
+- (HAND_CARD_TYPE)eHandCardTypeAtIndex:(NSUInteger)index {
+  return [result eHandCardTypeAtIndex:index];
+}
+- (CowBoyHandResultInfoBuilder *)addEHandCardType:(HAND_CARD_TYPE)value {
+  if (result.eHandCardTypeArray == nil) {
+    result.eHandCardTypeArray = [PBAppendableArray arrayWithValueType:PBArrayValueTypeInt32];
+  }
+  [result.eHandCardTypeArray addEnum:value];
+  return self;
+}
+- (CowBoyHandResultInfoBuilder *)setEHandCardTypeArray:(NSArray *)array {
+  result.eHandCardTypeArray = [PBAppendableArray arrayWithArray:array valueType:PBArrayValueTypeInt32];
+  return self;
+}
+- (CowBoyHandResultInfoBuilder *)setEHandCardTypeValues:(const HAND_CARD_TYPE *)values count:(NSUInteger)count {
+  result.eHandCardTypeArray = [PBAppendableArray arrayWithValues:values count:count valueType:PBArrayValueTypeInt32];
+  return self;
+}
+- (CowBoyHandResultInfoBuilder *)clearEHandCardType {
+  result.eHandCardTypeArray = nil;
   return self;
 }
 @end
