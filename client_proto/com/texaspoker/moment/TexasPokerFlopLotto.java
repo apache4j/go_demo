@@ -12,7 +12,7 @@ public final class TexasPokerFlopLotto {
    * Protobuf enum {@code texaspoker.FLOP_PATTERN_TYPE}
    *
    * <pre>
-   * 翻牌圈构成牌型
+   * 翻牌圈构成牌型 - 测试
    * </pre>
    */
   public enum FLOP_PATTERN_TYPE
