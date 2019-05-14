@@ -112,6 +112,10 @@
 @class CSGetCowBoyGameRoomInfoByRoomIDBuilder;
 @class CSGetCowBoyGameRoomLeagueClubs;
 @class CSGetCowBoyGameRoomLeagueClubsBuilder;
+@class CSGetCowBoyLastNHandResult;
+@class CSGetCowBoyLastNHandResultBuilder;
+@class CSGetCowBoyRoadMap;
+@class CSGetCowBoyRoadMapBuilder;
 @class CSGetCowBoyStandByList;
 @class CSGetCowBoyStandByListBuilder;
 @class CSGetCrbBillInfoByBillID;
@@ -380,6 +384,10 @@
 @class CowBoyBetInfoBuilder;
 @class CowBoyBetInfos;
 @class CowBoyBetInfosBuilder;
+@class CowBoyBetPositionStatistics;
+@class CowBoyBetPositionStatisticsBuilder;
+@class CowBoyBetPositionStatisticsRecord;
+@class CowBoyBetPositionStatisticsRecordBuilder;
 @class CowBoyGameRoomBankInfos;
 @class CowBoyGameRoomBankInfosBuilder;
 @class CowBoyGameRoomBaseInfo;
@@ -612,6 +620,10 @@
 @class SCGetCowBoyGameRoomInfoByRoomIDRspBuilder;
 @class SCGetCowBoyGameRoomLeagueClubsRsp;
 @class SCGetCowBoyGameRoomLeagueClubsRspBuilder;
+@class SCGetCowBoyLastNHandResultRsp;
+@class SCGetCowBoyLastNHandResultRspBuilder;
+@class SCGetCowBoyRoadMapRsp;
+@class SCGetCowBoyRoadMapRspBuilder;
 @class SCGetCowBoyStandByListRsp;
 @class SCGetCowBoyStandByListRspBuilder;
 @class SCGetCrbBillInfoByBillIDRsp;
@@ -1874,6 +1886,122 @@ BOOL WIN_STATEIsValidValue(WIN_STATE value);
 - (CowBoyBetInfoBuilder *)setVBetsArray:(NSArray *)array;
 - (CowBoyBetInfoBuilder *)setVBetsValues:(const SInt64 *)values count:(NSUInteger)count;
 - (CowBoyBetInfoBuilder *)clearVBets;
+@end
+
+@interface CowBoyBetPositionStatistics : PBGeneratedMessage {
+@private
+  BOOL hasIHandCount_:1;
+  SInt32 iHandCount;
+  NSMutableArray * stCowBoyBetPositionStatisticsRecordArray;
+}
+- (BOOL) hasIHandCount;
+@property (readonly, strong) NSArray * stCowBoyBetPositionStatisticsRecord;
+@property (readonly) SInt32 iHandCount;
+- (CowBoyBetPositionStatisticsRecord*)stCowBoyBetPositionStatisticsRecordAtIndex:(NSUInteger)index;
+
++ (CowBoyBetPositionStatistics*) defaultInstance;
+- (CowBoyBetPositionStatistics*) defaultInstance;
+
+- (BOOL) isInitialized;
+- (void) writeToCodedOutputStream:(PBCodedOutputStream*) output;
+- (CowBoyBetPositionStatisticsBuilder*) builder;
++ (CowBoyBetPositionStatisticsBuilder*) builder;
++ (CowBoyBetPositionStatisticsBuilder*) builderWithPrototype:(CowBoyBetPositionStatistics*) prototype;
+- (CowBoyBetPositionStatisticsBuilder*) toBuilder;
+
++ (CowBoyBetPositionStatistics*) parseFromData:(NSData*) data;
++ (CowBoyBetPositionStatistics*) parseFromData:(NSData*) data extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
++ (CowBoyBetPositionStatistics*) parseFromInputStream:(NSInputStream*) input;
++ (CowBoyBetPositionStatistics*) parseFromInputStream:(NSInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
++ (CowBoyBetPositionStatistics*) parseFromCodedInputStream:(PBCodedInputStream*) input;
++ (CowBoyBetPositionStatistics*) parseFromCodedInputStream:(PBCodedInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
+@end
+
+@interface CowBoyBetPositionStatisticsBuilder : PBGeneratedMessageBuilder {
+@private
+  CowBoyBetPositionStatistics* result;
+}
+
+- (CowBoyBetPositionStatistics*) defaultInstance;
+
+- (CowBoyBetPositionStatisticsBuilder*) clear;
+- (CowBoyBetPositionStatisticsBuilder*) clone;
+
+- (CowBoyBetPositionStatistics*) build;
+- (CowBoyBetPositionStatistics*) buildPartial;
+
+- (CowBoyBetPositionStatisticsBuilder*) mergeFrom:(CowBoyBetPositionStatistics*) other;
+- (CowBoyBetPositionStatisticsBuilder*) mergeFromCodedInputStream:(PBCodedInputStream*) input;
+- (CowBoyBetPositionStatisticsBuilder*) mergeFromCodedInputStream:(PBCodedInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
+
+- (NSMutableArray *)stCowBoyBetPositionStatisticsRecord;
+- (CowBoyBetPositionStatisticsRecord*)stCowBoyBetPositionStatisticsRecordAtIndex:(NSUInteger)index;
+- (CowBoyBetPositionStatisticsBuilder *)addStCowBoyBetPositionStatisticsRecord:(CowBoyBetPositionStatisticsRecord*)value;
+- (CowBoyBetPositionStatisticsBuilder *)setStCowBoyBetPositionStatisticsRecordArray:(NSArray *)array;
+- (CowBoyBetPositionStatisticsBuilder *)clearStCowBoyBetPositionStatisticsRecord;
+
+- (BOOL) hasIHandCount;
+- (SInt32) iHandCount;
+- (CowBoyBetPositionStatisticsBuilder*) setIHandCount:(SInt32) value;
+- (CowBoyBetPositionStatisticsBuilder*) clearIHandCount;
+@end
+
+@interface CowBoyBetPositionStatisticsRecord : PBGeneratedMessage {
+@private
+  BOOL hasIHitCount_:1;
+  BOOL hasEBetPosition_:1;
+  SInt32 iHitCount;
+  BET_POSITION eBetPosition;
+}
+- (BOOL) hasEBetPosition;
+- (BOOL) hasIHitCount;
+@property (readonly) BET_POSITION eBetPosition;
+@property (readonly) SInt32 iHitCount;
+
++ (CowBoyBetPositionStatisticsRecord*) defaultInstance;
+- (CowBoyBetPositionStatisticsRecord*) defaultInstance;
+
+- (BOOL) isInitialized;
+- (void) writeToCodedOutputStream:(PBCodedOutputStream*) output;
+- (CowBoyBetPositionStatisticsRecordBuilder*) builder;
++ (CowBoyBetPositionStatisticsRecordBuilder*) builder;
++ (CowBoyBetPositionStatisticsRecordBuilder*) builderWithPrototype:(CowBoyBetPositionStatisticsRecord*) prototype;
+- (CowBoyBetPositionStatisticsRecordBuilder*) toBuilder;
+
++ (CowBoyBetPositionStatisticsRecord*) parseFromData:(NSData*) data;
++ (CowBoyBetPositionStatisticsRecord*) parseFromData:(NSData*) data extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
++ (CowBoyBetPositionStatisticsRecord*) parseFromInputStream:(NSInputStream*) input;
++ (CowBoyBetPositionStatisticsRecord*) parseFromInputStream:(NSInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
++ (CowBoyBetPositionStatisticsRecord*) parseFromCodedInputStream:(PBCodedInputStream*) input;
++ (CowBoyBetPositionStatisticsRecord*) parseFromCodedInputStream:(PBCodedInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
+@end
+
+@interface CowBoyBetPositionStatisticsRecordBuilder : PBGeneratedMessageBuilder {
+@private
+  CowBoyBetPositionStatisticsRecord* result;
+}
+
+- (CowBoyBetPositionStatisticsRecord*) defaultInstance;
+
+- (CowBoyBetPositionStatisticsRecordBuilder*) clear;
+- (CowBoyBetPositionStatisticsRecordBuilder*) clone;
+
+- (CowBoyBetPositionStatisticsRecord*) build;
+- (CowBoyBetPositionStatisticsRecord*) buildPartial;
+
+- (CowBoyBetPositionStatisticsRecordBuilder*) mergeFrom:(CowBoyBetPositionStatisticsRecord*) other;
+- (CowBoyBetPositionStatisticsRecordBuilder*) mergeFromCodedInputStream:(PBCodedInputStream*) input;
+- (CowBoyBetPositionStatisticsRecordBuilder*) mergeFromCodedInputStream:(PBCodedInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
+
+- (BOOL) hasEBetPosition;
+- (BET_POSITION) eBetPosition;
+- (CowBoyBetPositionStatisticsRecordBuilder*) setEBetPosition:(BET_POSITION) value;
+- (CowBoyBetPositionStatisticsRecordBuilder*) clearEBetPosition;
+
+- (BOOL) hasIHitCount;
+- (SInt32) iHitCount;
+- (CowBoyBetPositionStatisticsRecordBuilder*) setIHitCount:(SInt32) value;
+- (CowBoyBetPositionStatisticsRecordBuilder*) clearIHitCount;
 @end
 
 @interface CSCreateCowBoyGameRoom : PBGeneratedMessage {
@@ -4260,6 +4388,303 @@ BOOL WIN_STATEIsValidValue(WIN_STATE value);
 - (SCCallBankRspBuilder*) setStSelfCowBoyUserGameInfoNetBuilder:(CowBoyUserGameInfoNetBuilder*) builderForValue;
 - (SCCallBankRspBuilder*) mergeStSelfCowBoyUserGameInfoNet:(CowBoyUserGameInfoNet*) value;
 - (SCCallBankRspBuilder*) clearStSelfCowBoyUserGameInfoNet;
+@end
+
+@interface CSGetCowBoyRoadMap : PBGeneratedMessage {
+@private
+  BOOL hasLGameRoomId_:1;
+  BOOL hasUuid_:1;
+  BOOL hasIHandCount_:1;
+  SInt64 lGameRoomId;
+  SInt64 uuid;
+  SInt32 iHandCount;
+}
+- (BOOL) hasLGameRoomId;
+- (BOOL) hasUuid;
+- (BOOL) hasIHandCount;
+@property (readonly) SInt64 lGameRoomId;
+@property (readonly) SInt64 uuid;
+@property (readonly) SInt32 iHandCount;
+
++ (CSGetCowBoyRoadMap*) defaultInstance;
+- (CSGetCowBoyRoadMap*) defaultInstance;
+
+- (BOOL) isInitialized;
+- (void) writeToCodedOutputStream:(PBCodedOutputStream*) output;
+- (CSGetCowBoyRoadMapBuilder*) builder;
++ (CSGetCowBoyRoadMapBuilder*) builder;
++ (CSGetCowBoyRoadMapBuilder*) builderWithPrototype:(CSGetCowBoyRoadMap*) prototype;
+- (CSGetCowBoyRoadMapBuilder*) toBuilder;
+
++ (CSGetCowBoyRoadMap*) parseFromData:(NSData*) data;
++ (CSGetCowBoyRoadMap*) parseFromData:(NSData*) data extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
++ (CSGetCowBoyRoadMap*) parseFromInputStream:(NSInputStream*) input;
++ (CSGetCowBoyRoadMap*) parseFromInputStream:(NSInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
++ (CSGetCowBoyRoadMap*) parseFromCodedInputStream:(PBCodedInputStream*) input;
++ (CSGetCowBoyRoadMap*) parseFromCodedInputStream:(PBCodedInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
+@end
+
+@interface CSGetCowBoyRoadMapBuilder : PBGeneratedMessageBuilder {
+@private
+  CSGetCowBoyRoadMap* result;
+}
+
+- (CSGetCowBoyRoadMap*) defaultInstance;
+
+- (CSGetCowBoyRoadMapBuilder*) clear;
+- (CSGetCowBoyRoadMapBuilder*) clone;
+
+- (CSGetCowBoyRoadMap*) build;
+- (CSGetCowBoyRoadMap*) buildPartial;
+
+- (CSGetCowBoyRoadMapBuilder*) mergeFrom:(CSGetCowBoyRoadMap*) other;
+- (CSGetCowBoyRoadMapBuilder*) mergeFromCodedInputStream:(PBCodedInputStream*) input;
+- (CSGetCowBoyRoadMapBuilder*) mergeFromCodedInputStream:(PBCodedInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
+
+- (BOOL) hasLGameRoomId;
+- (SInt64) lGameRoomId;
+- (CSGetCowBoyRoadMapBuilder*) setLGameRoomId:(SInt64) value;
+- (CSGetCowBoyRoadMapBuilder*) clearLGameRoomId;
+
+- (BOOL) hasUuid;
+- (SInt64) uuid;
+- (CSGetCowBoyRoadMapBuilder*) setUuid:(SInt64) value;
+- (CSGetCowBoyRoadMapBuilder*) clearUuid;
+
+- (BOOL) hasIHandCount;
+- (SInt32) iHandCount;
+- (CSGetCowBoyRoadMapBuilder*) setIHandCount:(SInt32) value;
+- (CSGetCowBoyRoadMapBuilder*) clearIHandCount;
+@end
+
+@interface SCGetCowBoyRoadMapRsp : PBGeneratedMessage {
+@private
+  BOOL hasLGameRoomId_:1;
+  BOOL hasUuid_:1;
+  BOOL hasStCowBoyBetPositionStatistics_:1;
+  BOOL hasEErrCode_:1;
+  SInt64 lGameRoomId;
+  SInt64 uuid;
+  CowBoyBetPositionStatistics* stCowBoyBetPositionStatistics;
+  ERROR_CODE_TYPE eErrCode;
+  NSMutableArray * vCowBoyHandResultInfoArray;
+}
+- (BOOL) hasEErrCode;
+- (BOOL) hasLGameRoomId;
+- (BOOL) hasUuid;
+- (BOOL) hasStCowBoyBetPositionStatistics;
+@property (readonly) ERROR_CODE_TYPE eErrCode;
+@property (readonly) SInt64 lGameRoomId;
+@property (readonly) SInt64 uuid;
+@property (readonly, strong) NSArray * vCowBoyHandResultInfo;
+@property (readonly, strong) CowBoyBetPositionStatistics* stCowBoyBetPositionStatistics;
+- (CowBoyHandResultInfo*)vCowBoyHandResultInfoAtIndex:(NSUInteger)index;
+
++ (SCGetCowBoyRoadMapRsp*) defaultInstance;
+- (SCGetCowBoyRoadMapRsp*) defaultInstance;
+
+- (BOOL) isInitialized;
+- (void) writeToCodedOutputStream:(PBCodedOutputStream*) output;
+- (SCGetCowBoyRoadMapRspBuilder*) builder;
++ (SCGetCowBoyRoadMapRspBuilder*) builder;
++ (SCGetCowBoyRoadMapRspBuilder*) builderWithPrototype:(SCGetCowBoyRoadMapRsp*) prototype;
+- (SCGetCowBoyRoadMapRspBuilder*) toBuilder;
+
++ (SCGetCowBoyRoadMapRsp*) parseFromData:(NSData*) data;
++ (SCGetCowBoyRoadMapRsp*) parseFromData:(NSData*) data extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
++ (SCGetCowBoyRoadMapRsp*) parseFromInputStream:(NSInputStream*) input;
++ (SCGetCowBoyRoadMapRsp*) parseFromInputStream:(NSInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
++ (SCGetCowBoyRoadMapRsp*) parseFromCodedInputStream:(PBCodedInputStream*) input;
++ (SCGetCowBoyRoadMapRsp*) parseFromCodedInputStream:(PBCodedInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
+@end
+
+@interface SCGetCowBoyRoadMapRspBuilder : PBGeneratedMessageBuilder {
+@private
+  SCGetCowBoyRoadMapRsp* result;
+}
+
+- (SCGetCowBoyRoadMapRsp*) defaultInstance;
+
+- (SCGetCowBoyRoadMapRspBuilder*) clear;
+- (SCGetCowBoyRoadMapRspBuilder*) clone;
+
+- (SCGetCowBoyRoadMapRsp*) build;
+- (SCGetCowBoyRoadMapRsp*) buildPartial;
+
+- (SCGetCowBoyRoadMapRspBuilder*) mergeFrom:(SCGetCowBoyRoadMapRsp*) other;
+- (SCGetCowBoyRoadMapRspBuilder*) mergeFromCodedInputStream:(PBCodedInputStream*) input;
+- (SCGetCowBoyRoadMapRspBuilder*) mergeFromCodedInputStream:(PBCodedInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
+
+- (BOOL) hasEErrCode;
+- (ERROR_CODE_TYPE) eErrCode;
+- (SCGetCowBoyRoadMapRspBuilder*) setEErrCode:(ERROR_CODE_TYPE) value;
+- (SCGetCowBoyRoadMapRspBuilder*) clearEErrCode;
+
+- (BOOL) hasLGameRoomId;
+- (SInt64) lGameRoomId;
+- (SCGetCowBoyRoadMapRspBuilder*) setLGameRoomId:(SInt64) value;
+- (SCGetCowBoyRoadMapRspBuilder*) clearLGameRoomId;
+
+- (BOOL) hasUuid;
+- (SInt64) uuid;
+- (SCGetCowBoyRoadMapRspBuilder*) setUuid:(SInt64) value;
+- (SCGetCowBoyRoadMapRspBuilder*) clearUuid;
+
+- (NSMutableArray *)vCowBoyHandResultInfo;
+- (CowBoyHandResultInfo*)vCowBoyHandResultInfoAtIndex:(NSUInteger)index;
+- (SCGetCowBoyRoadMapRspBuilder *)addVCowBoyHandResultInfo:(CowBoyHandResultInfo*)value;
+- (SCGetCowBoyRoadMapRspBuilder *)setVCowBoyHandResultInfoArray:(NSArray *)array;
+- (SCGetCowBoyRoadMapRspBuilder *)clearVCowBoyHandResultInfo;
+
+- (BOOL) hasStCowBoyBetPositionStatistics;
+- (CowBoyBetPositionStatistics*) stCowBoyBetPositionStatistics;
+- (SCGetCowBoyRoadMapRspBuilder*) setStCowBoyBetPositionStatistics:(CowBoyBetPositionStatistics*) value;
+- (SCGetCowBoyRoadMapRspBuilder*) setStCowBoyBetPositionStatisticsBuilder:(CowBoyBetPositionStatisticsBuilder*) builderForValue;
+- (SCGetCowBoyRoadMapRspBuilder*) mergeStCowBoyBetPositionStatistics:(CowBoyBetPositionStatistics*) value;
+- (SCGetCowBoyRoadMapRspBuilder*) clearStCowBoyBetPositionStatistics;
+@end
+
+@interface CSGetCowBoyLastNHandResult : PBGeneratedMessage {
+@private
+  BOOL hasLGameRoomId_:1;
+  BOOL hasUuid_:1;
+  BOOL hasIHandCount_:1;
+  SInt64 lGameRoomId;
+  SInt64 uuid;
+  SInt32 iHandCount;
+}
+- (BOOL) hasLGameRoomId;
+- (BOOL) hasUuid;
+- (BOOL) hasIHandCount;
+@property (readonly) SInt64 lGameRoomId;
+@property (readonly) SInt64 uuid;
+@property (readonly) SInt32 iHandCount;
+
++ (CSGetCowBoyLastNHandResult*) defaultInstance;
+- (CSGetCowBoyLastNHandResult*) defaultInstance;
+
+- (BOOL) isInitialized;
+- (void) writeToCodedOutputStream:(PBCodedOutputStream*) output;
+- (CSGetCowBoyLastNHandResultBuilder*) builder;
++ (CSGetCowBoyLastNHandResultBuilder*) builder;
++ (CSGetCowBoyLastNHandResultBuilder*) builderWithPrototype:(CSGetCowBoyLastNHandResult*) prototype;
+- (CSGetCowBoyLastNHandResultBuilder*) toBuilder;
+
++ (CSGetCowBoyLastNHandResult*) parseFromData:(NSData*) data;
++ (CSGetCowBoyLastNHandResult*) parseFromData:(NSData*) data extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
++ (CSGetCowBoyLastNHandResult*) parseFromInputStream:(NSInputStream*) input;
++ (CSGetCowBoyLastNHandResult*) parseFromInputStream:(NSInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
++ (CSGetCowBoyLastNHandResult*) parseFromCodedInputStream:(PBCodedInputStream*) input;
++ (CSGetCowBoyLastNHandResult*) parseFromCodedInputStream:(PBCodedInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
+@end
+
+@interface CSGetCowBoyLastNHandResultBuilder : PBGeneratedMessageBuilder {
+@private
+  CSGetCowBoyLastNHandResult* result;
+}
+
+- (CSGetCowBoyLastNHandResult*) defaultInstance;
+
+- (CSGetCowBoyLastNHandResultBuilder*) clear;
+- (CSGetCowBoyLastNHandResultBuilder*) clone;
+
+- (CSGetCowBoyLastNHandResult*) build;
+- (CSGetCowBoyLastNHandResult*) buildPartial;
+
+- (CSGetCowBoyLastNHandResultBuilder*) mergeFrom:(CSGetCowBoyLastNHandResult*) other;
+- (CSGetCowBoyLastNHandResultBuilder*) mergeFromCodedInputStream:(PBCodedInputStream*) input;
+- (CSGetCowBoyLastNHandResultBuilder*) mergeFromCodedInputStream:(PBCodedInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
+
+- (BOOL) hasLGameRoomId;
+- (SInt64) lGameRoomId;
+- (CSGetCowBoyLastNHandResultBuilder*) setLGameRoomId:(SInt64) value;
+- (CSGetCowBoyLastNHandResultBuilder*) clearLGameRoomId;
+
+- (BOOL) hasUuid;
+- (SInt64) uuid;
+- (CSGetCowBoyLastNHandResultBuilder*) setUuid:(SInt64) value;
+- (CSGetCowBoyLastNHandResultBuilder*) clearUuid;
+
+- (BOOL) hasIHandCount;
+- (SInt32) iHandCount;
+- (CSGetCowBoyLastNHandResultBuilder*) setIHandCount:(SInt32) value;
+- (CSGetCowBoyLastNHandResultBuilder*) clearIHandCount;
+@end
+
+@interface SCGetCowBoyLastNHandResultRsp : PBGeneratedMessage {
+@private
+  BOOL hasLGameRoomId_:1;
+  BOOL hasUuid_:1;
+  BOOL hasEErrCode_:1;
+  SInt64 lGameRoomId;
+  SInt64 uuid;
+  ERROR_CODE_TYPE eErrCode;
+  NSMutableArray * vCowBoyHandResultInfoArray;
+}
+- (BOOL) hasEErrCode;
+- (BOOL) hasLGameRoomId;
+- (BOOL) hasUuid;
+@property (readonly) ERROR_CODE_TYPE eErrCode;
+@property (readonly) SInt64 lGameRoomId;
+@property (readonly) SInt64 uuid;
+@property (readonly, strong) NSArray * vCowBoyHandResultInfo;
+- (CowBoyHandResultInfo*)vCowBoyHandResultInfoAtIndex:(NSUInteger)index;
+
++ (SCGetCowBoyLastNHandResultRsp*) defaultInstance;
+- (SCGetCowBoyLastNHandResultRsp*) defaultInstance;
+
+- (BOOL) isInitialized;
+- (void) writeToCodedOutputStream:(PBCodedOutputStream*) output;
+- (SCGetCowBoyLastNHandResultRspBuilder*) builder;
++ (SCGetCowBoyLastNHandResultRspBuilder*) builder;
++ (SCGetCowBoyLastNHandResultRspBuilder*) builderWithPrototype:(SCGetCowBoyLastNHandResultRsp*) prototype;
+- (SCGetCowBoyLastNHandResultRspBuilder*) toBuilder;
+
++ (SCGetCowBoyLastNHandResultRsp*) parseFromData:(NSData*) data;
++ (SCGetCowBoyLastNHandResultRsp*) parseFromData:(NSData*) data extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
++ (SCGetCowBoyLastNHandResultRsp*) parseFromInputStream:(NSInputStream*) input;
++ (SCGetCowBoyLastNHandResultRsp*) parseFromInputStream:(NSInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
++ (SCGetCowBoyLastNHandResultRsp*) parseFromCodedInputStream:(PBCodedInputStream*) input;
++ (SCGetCowBoyLastNHandResultRsp*) parseFromCodedInputStream:(PBCodedInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
+@end
+
+@interface SCGetCowBoyLastNHandResultRspBuilder : PBGeneratedMessageBuilder {
+@private
+  SCGetCowBoyLastNHandResultRsp* result;
+}
+
+- (SCGetCowBoyLastNHandResultRsp*) defaultInstance;
+
+- (SCGetCowBoyLastNHandResultRspBuilder*) clear;
+- (SCGetCowBoyLastNHandResultRspBuilder*) clone;
+
+- (SCGetCowBoyLastNHandResultRsp*) build;
+- (SCGetCowBoyLastNHandResultRsp*) buildPartial;
+
+- (SCGetCowBoyLastNHandResultRspBuilder*) mergeFrom:(SCGetCowBoyLastNHandResultRsp*) other;
+- (SCGetCowBoyLastNHandResultRspBuilder*) mergeFromCodedInputStream:(PBCodedInputStream*) input;
+- (SCGetCowBoyLastNHandResultRspBuilder*) mergeFromCodedInputStream:(PBCodedInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
+
+- (BOOL) hasEErrCode;
+- (ERROR_CODE_TYPE) eErrCode;
+- (SCGetCowBoyLastNHandResultRspBuilder*) setEErrCode:(ERROR_CODE_TYPE) value;
+- (SCGetCowBoyLastNHandResultRspBuilder*) clearEErrCode;
+
+- (BOOL) hasLGameRoomId;
+- (SInt64) lGameRoomId;
+- (SCGetCowBoyLastNHandResultRspBuilder*) setLGameRoomId:(SInt64) value;
+- (SCGetCowBoyLastNHandResultRspBuilder*) clearLGameRoomId;
+
+- (BOOL) hasUuid;
+- (SInt64) uuid;
+- (SCGetCowBoyLastNHandResultRspBuilder*) setUuid:(SInt64) value;
+- (SCGetCowBoyLastNHandResultRspBuilder*) clearUuid;
+
+- (NSMutableArray *)vCowBoyHandResultInfo;
+- (CowBoyHandResultInfo*)vCowBoyHandResultInfoAtIndex:(NSUInteger)index;
+- (SCGetCowBoyLastNHandResultRspBuilder *)addVCowBoyHandResultInfo:(CowBoyHandResultInfo*)value;
+- (SCGetCowBoyLastNHandResultRspBuilder *)setVCowBoyHandResultInfoArray:(NSArray *)array;
+- (SCGetCowBoyLastNHandResultRspBuilder *)clearVCowBoyHandResultInfo;
 @end
 
 @interface CSCancelCallBank : PBGeneratedMessage {

@@ -4563,6 +4563,527 @@ static CowBoyBetInfo* defaultCowBoyBetInfoInstance = nil;
 }
 @end
 
+@interface CowBoyBetPositionStatistics ()
+@property (strong) NSMutableArray * stCowBoyBetPositionStatisticsRecordArray;
+@property SInt32 iHandCount;
+@end
+
+@implementation CowBoyBetPositionStatistics
+
+@synthesize stCowBoyBetPositionStatisticsRecordArray;
+@dynamic stCowBoyBetPositionStatisticsRecord;
+- (BOOL) hasIHandCount {
+  return !!hasIHandCount_;
+}
+- (void) setHasIHandCount:(BOOL) value_ {
+  hasIHandCount_ = !!value_;
+}
+@synthesize iHandCount;
+- (id) init {
+  if ((self = [super init])) {
+    self.iHandCount = 0;
+  }
+  return self;
+}
+static CowBoyBetPositionStatistics* defaultCowBoyBetPositionStatisticsInstance = nil;
++ (void) initialize {
+  if (self == [CowBoyBetPositionStatistics class]) {
+    defaultCowBoyBetPositionStatisticsInstance = [[CowBoyBetPositionStatistics alloc] init];
+  }
+}
++ (CowBoyBetPositionStatistics*) defaultInstance {
+  return defaultCowBoyBetPositionStatisticsInstance;
+}
+- (CowBoyBetPositionStatistics*) defaultInstance {
+  return defaultCowBoyBetPositionStatisticsInstance;
+}
+- (NSArray *)stCowBoyBetPositionStatisticsRecord {
+  return stCowBoyBetPositionStatisticsRecordArray;
+}
+- (CowBoyBetPositionStatisticsRecord*)stCowBoyBetPositionStatisticsRecordAtIndex:(NSUInteger)index {
+  return [stCowBoyBetPositionStatisticsRecordArray objectAtIndex:index];
+}
+- (BOOL) isInitialized {
+  __block BOOL isInitstCowBoyBetPositionStatisticsRecord = YES;
+   [self.stCowBoyBetPositionStatisticsRecord enumerateObjectsUsingBlock:^(CowBoyBetPositionStatisticsRecord *element, NSUInteger idx, BOOL *stop) {
+    if (!element.isInitialized) {
+      isInitstCowBoyBetPositionStatisticsRecord = NO;
+      *stop = YES;
+    }
+  }];
+  if (!isInitstCowBoyBetPositionStatisticsRecord) return isInitstCowBoyBetPositionStatisticsRecord;
+  return YES;
+}
+- (void) writeToCodedOutputStream:(PBCodedOutputStream*) output {
+  [self.stCowBoyBetPositionStatisticsRecordArray enumerateObjectsUsingBlock:^(CowBoyBetPositionStatisticsRecord *element, NSUInteger idx, BOOL *stop) {
+    [output writeMessage:1 value:element];
+  }];
+  if (self.hasIHandCount) {
+    [output writeInt32:2 value:self.iHandCount];
+  }
+  [self.unknownFields writeToCodedOutputStream:output];
+}
+- (SInt32) serializedSize {
+  __block SInt32 size_ = memoizedSerializedSize;
+  if (size_ != -1) {
+    return size_;
+  }
+
+  size_ = 0;
+  [self.stCowBoyBetPositionStatisticsRecordArray enumerateObjectsUsingBlock:^(CowBoyBetPositionStatisticsRecord *element, NSUInteger idx, BOOL *stop) {
+    size_ += computeMessageSize(1, element);
+  }];
+  if (self.hasIHandCount) {
+    size_ += computeInt32Size(2, self.iHandCount);
+  }
+  size_ += self.unknownFields.serializedSize;
+  memoizedSerializedSize = size_;
+  return size_;
+}
++ (CowBoyBetPositionStatistics*) parseFromData:(NSData*) data {
+  return (CowBoyBetPositionStatistics*)[[[CowBoyBetPositionStatistics builder] mergeFromData:data] build];
+}
++ (CowBoyBetPositionStatistics*) parseFromData:(NSData*) data extensionRegistry:(PBExtensionRegistry*) extensionRegistry {
+  return (CowBoyBetPositionStatistics*)[[[CowBoyBetPositionStatistics builder] mergeFromData:data extensionRegistry:extensionRegistry] build];
+}
++ (CowBoyBetPositionStatistics*) parseFromInputStream:(NSInputStream*) input {
+  return (CowBoyBetPositionStatistics*)[[[CowBoyBetPositionStatistics builder] mergeFromInputStream:input] build];
+}
++ (CowBoyBetPositionStatistics*) parseFromInputStream:(NSInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry {
+  return (CowBoyBetPositionStatistics*)[[[CowBoyBetPositionStatistics builder] mergeFromInputStream:input extensionRegistry:extensionRegistry] build];
+}
++ (CowBoyBetPositionStatistics*) parseFromCodedInputStream:(PBCodedInputStream*) input {
+  return (CowBoyBetPositionStatistics*)[[[CowBoyBetPositionStatistics builder] mergeFromCodedInputStream:input] build];
+}
++ (CowBoyBetPositionStatistics*) parseFromCodedInputStream:(PBCodedInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry {
+  return (CowBoyBetPositionStatistics*)[[[CowBoyBetPositionStatistics builder] mergeFromCodedInputStream:input extensionRegistry:extensionRegistry] build];
+}
++ (CowBoyBetPositionStatisticsBuilder*) builder {
+  return [[CowBoyBetPositionStatisticsBuilder alloc] init];
+}
++ (CowBoyBetPositionStatisticsBuilder*) builderWithPrototype:(CowBoyBetPositionStatistics*) prototype {
+  return [[CowBoyBetPositionStatistics builder] mergeFrom:prototype];
+}
+- (CowBoyBetPositionStatisticsBuilder*) builder {
+  return [CowBoyBetPositionStatistics builder];
+}
+- (CowBoyBetPositionStatisticsBuilder*) toBuilder {
+  return [CowBoyBetPositionStatistics builderWithPrototype:self];
+}
+- (void) writeDescriptionTo:(NSMutableString*) output withIndent:(NSString*) indent {
+  [self.stCowBoyBetPositionStatisticsRecordArray enumerateObjectsUsingBlock:^(CowBoyBetPositionStatisticsRecord *element, NSUInteger idx, BOOL *stop) {
+    [output appendFormat:@"%@%@ {\n", indent, @"stCowBoyBetPositionStatisticsRecord"];
+    [element writeDescriptionTo:output
+                     withIndent:[NSString stringWithFormat:@"%@  ", indent]];
+    [output appendFormat:@"%@}\n", indent];
+  }];
+  if (self.hasIHandCount) {
+    [output appendFormat:@"%@%@: %@\n", indent, @"iHandCount", [NSNumber numberWithInteger:self.iHandCount]];
+  }
+  [self.unknownFields writeDescriptionTo:output withIndent:indent];
+}
+- (BOOL) isEqual:(id)other {
+  if (other == self) {
+    return YES;
+  }
+  if (![other isKindOfClass:[CowBoyBetPositionStatistics class]]) {
+    return NO;
+  }
+  CowBoyBetPositionStatistics *otherMessage = other;
+  return
+      [self.stCowBoyBetPositionStatisticsRecordArray isEqualToArray:otherMessage.stCowBoyBetPositionStatisticsRecordArray] &&
+      self.hasIHandCount == otherMessage.hasIHandCount &&
+      (!self.hasIHandCount || self.iHandCount == otherMessage.iHandCount) &&
+      (self.unknownFields == otherMessage.unknownFields || (self.unknownFields != nil && [self.unknownFields isEqual:otherMessage.unknownFields]));
+}
+- (NSUInteger) hash {
+  __block NSUInteger hashCode = 7;
+  [self.stCowBoyBetPositionStatisticsRecordArray enumerateObjectsUsingBlock:^(CowBoyBetPositionStatisticsRecord *element, NSUInteger idx, BOOL *stop) {
+    hashCode = hashCode * 31 + [element hash];
+  }];
+  if (self.hasIHandCount) {
+    hashCode = hashCode * 31 + [[NSNumber numberWithInteger:self.iHandCount] hash];
+  }
+  hashCode = hashCode * 31 + [self.unknownFields hash];
+  return hashCode;
+}
+@end
+
+@interface CowBoyBetPositionStatisticsBuilder()
+@property (strong) CowBoyBetPositionStatistics* result;
+@end
+
+@implementation CowBoyBetPositionStatisticsBuilder
+@synthesize result;
+- (id) init {
+  if ((self = [super init])) {
+    self.result = [[CowBoyBetPositionStatistics alloc] init];
+  }
+  return self;
+}
+- (PBGeneratedMessage*) internalGetResult {
+  return result;
+}
+- (CowBoyBetPositionStatisticsBuilder*) clear {
+  self.result = [[CowBoyBetPositionStatistics alloc] init];
+  return self;
+}
+- (CowBoyBetPositionStatisticsBuilder*) clone {
+  return [CowBoyBetPositionStatistics builderWithPrototype:result];
+}
+- (CowBoyBetPositionStatistics*) defaultInstance {
+  return [CowBoyBetPositionStatistics defaultInstance];
+}
+- (CowBoyBetPositionStatistics*) build {
+  [self checkInitialized];
+  return [self buildPartial];
+}
+- (CowBoyBetPositionStatistics*) buildPartial {
+  CowBoyBetPositionStatistics* returnMe = result;
+  self.result = nil;
+  return returnMe;
+}
+- (CowBoyBetPositionStatisticsBuilder*) mergeFrom:(CowBoyBetPositionStatistics*) other {
+  if (other == [CowBoyBetPositionStatistics defaultInstance]) {
+    return self;
+  }
+  if (other.stCowBoyBetPositionStatisticsRecordArray.count > 0) {
+    if (result.stCowBoyBetPositionStatisticsRecordArray == nil) {
+      result.stCowBoyBetPositionStatisticsRecordArray = [[NSMutableArray alloc] initWithArray:other.stCowBoyBetPositionStatisticsRecordArray];
+    } else {
+      [result.stCowBoyBetPositionStatisticsRecordArray addObjectsFromArray:other.stCowBoyBetPositionStatisticsRecordArray];
+    }
+  }
+  if (other.hasIHandCount) {
+    [self setIHandCount:other.iHandCount];
+  }
+  [self mergeUnknownFields:other.unknownFields];
+  return self;
+}
+- (CowBoyBetPositionStatisticsBuilder*) mergeFromCodedInputStream:(PBCodedInputStream*) input {
+  return [self mergeFromCodedInputStream:input extensionRegistry:[PBExtensionRegistry emptyRegistry]];
+}
+- (CowBoyBetPositionStatisticsBuilder*) mergeFromCodedInputStream:(PBCodedInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry {
+  PBUnknownFieldSetBuilder* unknownFields = [PBUnknownFieldSet builderWithUnknownFields:self.unknownFields];
+  while (YES) {
+    SInt32 tag = [input readTag];
+    switch (tag) {
+      case 0:
+        [self setUnknownFields:[unknownFields build]];
+        return self;
+      default: {
+        if (![self parseUnknownField:input unknownFields:unknownFields extensionRegistry:extensionRegistry tag:tag]) {
+          [self setUnknownFields:[unknownFields build]];
+          return self;
+        }
+        break;
+      }
+      case 10: {
+        CowBoyBetPositionStatisticsRecordBuilder* subBuilder = [CowBoyBetPositionStatisticsRecord builder];
+        [input readMessage:subBuilder extensionRegistry:extensionRegistry];
+        [self addStCowBoyBetPositionStatisticsRecord:[subBuilder buildPartial]];
+        break;
+      }
+      case 16: {
+        [self setIHandCount:[input readInt32]];
+        break;
+      }
+    }
+  }
+}
+- (NSMutableArray *)stCowBoyBetPositionStatisticsRecord {
+  return result.stCowBoyBetPositionStatisticsRecordArray;
+}
+- (CowBoyBetPositionStatisticsRecord*)stCowBoyBetPositionStatisticsRecordAtIndex:(NSUInteger)index {
+  return [result stCowBoyBetPositionStatisticsRecordAtIndex:index];
+}
+- (CowBoyBetPositionStatisticsBuilder *)addStCowBoyBetPositionStatisticsRecord:(CowBoyBetPositionStatisticsRecord*)value {
+  if (result.stCowBoyBetPositionStatisticsRecordArray == nil) {
+    result.stCowBoyBetPositionStatisticsRecordArray = [[NSMutableArray alloc]init];
+  }
+  [result.stCowBoyBetPositionStatisticsRecordArray addObject:value];
+  return self;
+}
+- (CowBoyBetPositionStatisticsBuilder *)setStCowBoyBetPositionStatisticsRecordArray:(NSArray *)array {
+  result.stCowBoyBetPositionStatisticsRecordArray = [[NSMutableArray alloc]initWithArray:array];
+  return self;
+}
+- (CowBoyBetPositionStatisticsBuilder *)clearStCowBoyBetPositionStatisticsRecord {
+  result.stCowBoyBetPositionStatisticsRecordArray = nil;
+  return self;
+}
+- (BOOL) hasIHandCount {
+  return result.hasIHandCount;
+}
+- (SInt32) iHandCount {
+  return result.iHandCount;
+}
+- (CowBoyBetPositionStatisticsBuilder*) setIHandCount:(SInt32) value {
+  result.hasIHandCount = YES;
+  result.iHandCount = value;
+  return self;
+}
+- (CowBoyBetPositionStatisticsBuilder*) clearIHandCount {
+  result.hasIHandCount = NO;
+  result.iHandCount = 0;
+  return self;
+}
+@end
+
+@interface CowBoyBetPositionStatisticsRecord ()
+@property BET_POSITION eBetPosition;
+@property SInt32 iHitCount;
+@end
+
+@implementation CowBoyBetPositionStatisticsRecord
+
+- (BOOL) hasEBetPosition {
+  return !!hasEBetPosition_;
+}
+- (void) setHasEBetPosition:(BOOL) value_ {
+  hasEBetPosition_ = !!value_;
+}
+@synthesize eBetPosition;
+- (BOOL) hasIHitCount {
+  return !!hasIHitCount_;
+}
+- (void) setHasIHitCount:(BOOL) value_ {
+  hasIHitCount_ = !!value_;
+}
+@synthesize iHitCount;
+- (id) init {
+  if ((self = [super init])) {
+    self.eBetPosition = BET_POSITIONBetPositionWinStatBoyWin;
+    self.iHitCount = 0;
+  }
+  return self;
+}
+static CowBoyBetPositionStatisticsRecord* defaultCowBoyBetPositionStatisticsRecordInstance = nil;
++ (void) initialize {
+  if (self == [CowBoyBetPositionStatisticsRecord class]) {
+    defaultCowBoyBetPositionStatisticsRecordInstance = [[CowBoyBetPositionStatisticsRecord alloc] init];
+  }
+}
++ (CowBoyBetPositionStatisticsRecord*) defaultInstance {
+  return defaultCowBoyBetPositionStatisticsRecordInstance;
+}
+- (CowBoyBetPositionStatisticsRecord*) defaultInstance {
+  return defaultCowBoyBetPositionStatisticsRecordInstance;
+}
+- (BOOL) isInitialized {
+  if (!self.hasEBetPosition) {
+    return NO;
+  }
+  return YES;
+}
+- (void) writeToCodedOutputStream:(PBCodedOutputStream*) output {
+  if (self.hasEBetPosition) {
+    [output writeEnum:1 value:self.eBetPosition];
+  }
+  if (self.hasIHitCount) {
+    [output writeInt32:2 value:self.iHitCount];
+  }
+  [self.unknownFields writeToCodedOutputStream:output];
+}
+- (SInt32) serializedSize {
+  __block SInt32 size_ = memoizedSerializedSize;
+  if (size_ != -1) {
+    return size_;
+  }
+
+  size_ = 0;
+  if (self.hasEBetPosition) {
+    size_ += computeEnumSize(1, self.eBetPosition);
+  }
+  if (self.hasIHitCount) {
+    size_ += computeInt32Size(2, self.iHitCount);
+  }
+  size_ += self.unknownFields.serializedSize;
+  memoizedSerializedSize = size_;
+  return size_;
+}
++ (CowBoyBetPositionStatisticsRecord*) parseFromData:(NSData*) data {
+  return (CowBoyBetPositionStatisticsRecord*)[[[CowBoyBetPositionStatisticsRecord builder] mergeFromData:data] build];
+}
++ (CowBoyBetPositionStatisticsRecord*) parseFromData:(NSData*) data extensionRegistry:(PBExtensionRegistry*) extensionRegistry {
+  return (CowBoyBetPositionStatisticsRecord*)[[[CowBoyBetPositionStatisticsRecord builder] mergeFromData:data extensionRegistry:extensionRegistry] build];
+}
++ (CowBoyBetPositionStatisticsRecord*) parseFromInputStream:(NSInputStream*) input {
+  return (CowBoyBetPositionStatisticsRecord*)[[[CowBoyBetPositionStatisticsRecord builder] mergeFromInputStream:input] build];
+}
++ (CowBoyBetPositionStatisticsRecord*) parseFromInputStream:(NSInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry {
+  return (CowBoyBetPositionStatisticsRecord*)[[[CowBoyBetPositionStatisticsRecord builder] mergeFromInputStream:input extensionRegistry:extensionRegistry] build];
+}
++ (CowBoyBetPositionStatisticsRecord*) parseFromCodedInputStream:(PBCodedInputStream*) input {
+  return (CowBoyBetPositionStatisticsRecord*)[[[CowBoyBetPositionStatisticsRecord builder] mergeFromCodedInputStream:input] build];
+}
++ (CowBoyBetPositionStatisticsRecord*) parseFromCodedInputStream:(PBCodedInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry {
+  return (CowBoyBetPositionStatisticsRecord*)[[[CowBoyBetPositionStatisticsRecord builder] mergeFromCodedInputStream:input extensionRegistry:extensionRegistry] build];
+}
++ (CowBoyBetPositionStatisticsRecordBuilder*) builder {
+  return [[CowBoyBetPositionStatisticsRecordBuilder alloc] init];
+}
++ (CowBoyBetPositionStatisticsRecordBuilder*) builderWithPrototype:(CowBoyBetPositionStatisticsRecord*) prototype {
+  return [[CowBoyBetPositionStatisticsRecord builder] mergeFrom:prototype];
+}
+- (CowBoyBetPositionStatisticsRecordBuilder*) builder {
+  return [CowBoyBetPositionStatisticsRecord builder];
+}
+- (CowBoyBetPositionStatisticsRecordBuilder*) toBuilder {
+  return [CowBoyBetPositionStatisticsRecord builderWithPrototype:self];
+}
+- (void) writeDescriptionTo:(NSMutableString*) output withIndent:(NSString*) indent {
+  if (self.hasEBetPosition) {
+    [output appendFormat:@"%@%@: %d\n", indent, @"eBetPosition", self.eBetPosition];
+  }
+  if (self.hasIHitCount) {
+    [output appendFormat:@"%@%@: %@\n", indent, @"iHitCount", [NSNumber numberWithInteger:self.iHitCount]];
+  }
+  [self.unknownFields writeDescriptionTo:output withIndent:indent];
+}
+- (BOOL) isEqual:(id)other {
+  if (other == self) {
+    return YES;
+  }
+  if (![other isKindOfClass:[CowBoyBetPositionStatisticsRecord class]]) {
+    return NO;
+  }
+  CowBoyBetPositionStatisticsRecord *otherMessage = other;
+  return
+      self.hasEBetPosition == otherMessage.hasEBetPosition &&
+      (!self.hasEBetPosition || self.eBetPosition == otherMessage.eBetPosition) &&
+      self.hasIHitCount == otherMessage.hasIHitCount &&
+      (!self.hasIHitCount || self.iHitCount == otherMessage.iHitCount) &&
+      (self.unknownFields == otherMessage.unknownFields || (self.unknownFields != nil && [self.unknownFields isEqual:otherMessage.unknownFields]));
+}
+- (NSUInteger) hash {
+  __block NSUInteger hashCode = 7;
+  if (self.hasEBetPosition) {
+    hashCode = hashCode * 31 + self.eBetPosition;
+  }
+  if (self.hasIHitCount) {
+    hashCode = hashCode * 31 + [[NSNumber numberWithInteger:self.iHitCount] hash];
+  }
+  hashCode = hashCode * 31 + [self.unknownFields hash];
+  return hashCode;
+}
+@end
+
+@interface CowBoyBetPositionStatisticsRecordBuilder()
+@property (strong) CowBoyBetPositionStatisticsRecord* result;
+@end
+
+@implementation CowBoyBetPositionStatisticsRecordBuilder
+@synthesize result;
+- (id) init {
+  if ((self = [super init])) {
+    self.result = [[CowBoyBetPositionStatisticsRecord alloc] init];
+  }
+  return self;
+}
+- (PBGeneratedMessage*) internalGetResult {
+  return result;
+}
+- (CowBoyBetPositionStatisticsRecordBuilder*) clear {
+  self.result = [[CowBoyBetPositionStatisticsRecord alloc] init];
+  return self;
+}
+- (CowBoyBetPositionStatisticsRecordBuilder*) clone {
+  return [CowBoyBetPositionStatisticsRecord builderWithPrototype:result];
+}
+- (CowBoyBetPositionStatisticsRecord*) defaultInstance {
+  return [CowBoyBetPositionStatisticsRecord defaultInstance];
+}
+- (CowBoyBetPositionStatisticsRecord*) build {
+  [self checkInitialized];
+  return [self buildPartial];
+}
+- (CowBoyBetPositionStatisticsRecord*) buildPartial {
+  CowBoyBetPositionStatisticsRecord* returnMe = result;
+  self.result = nil;
+  return returnMe;
+}
+- (CowBoyBetPositionStatisticsRecordBuilder*) mergeFrom:(CowBoyBetPositionStatisticsRecord*) other {
+  if (other == [CowBoyBetPositionStatisticsRecord defaultInstance]) {
+    return self;
+  }
+  if (other.hasEBetPosition) {
+    [self setEBetPosition:other.eBetPosition];
+  }
+  if (other.hasIHitCount) {
+    [self setIHitCount:other.iHitCount];
+  }
+  [self mergeUnknownFields:other.unknownFields];
+  return self;
+}
+- (CowBoyBetPositionStatisticsRecordBuilder*) mergeFromCodedInputStream:(PBCodedInputStream*) input {
+  return [self mergeFromCodedInputStream:input extensionRegistry:[PBExtensionRegistry emptyRegistry]];
+}
+- (CowBoyBetPositionStatisticsRecordBuilder*) mergeFromCodedInputStream:(PBCodedInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry {
+  PBUnknownFieldSetBuilder* unknownFields = [PBUnknownFieldSet builderWithUnknownFields:self.unknownFields];
+  while (YES) {
+    SInt32 tag = [input readTag];
+    switch (tag) {
+      case 0:
+        [self setUnknownFields:[unknownFields build]];
+        return self;
+      default: {
+        if (![self parseUnknownField:input unknownFields:unknownFields extensionRegistry:extensionRegistry tag:tag]) {
+          [self setUnknownFields:[unknownFields build]];
+          return self;
+        }
+        break;
+      }
+      case 8: {
+        BET_POSITION value = (BET_POSITION)[input readEnum];
+        if (BET_POSITIONIsValidValue(value)) {
+          [self setEBetPosition:value];
+        } else {
+          [unknownFields mergeVarintField:1 value:value];
+        }
+        break;
+      }
+      case 16: {
+        [self setIHitCount:[input readInt32]];
+        break;
+      }
+    }
+  }
+}
+- (BOOL) hasEBetPosition {
+  return result.hasEBetPosition;
+}
+- (BET_POSITION) eBetPosition {
+  return result.eBetPosition;
+}
+- (CowBoyBetPositionStatisticsRecordBuilder*) setEBetPosition:(BET_POSITION) value {
+  result.hasEBetPosition = YES;
+  result.eBetPosition = value;
+  return self;
+}
+- (CowBoyBetPositionStatisticsRecordBuilder*) clearEBetPosition {
+  result.hasEBetPosition = NO;
+  result.eBetPosition = BET_POSITIONBetPositionWinStatBoyWin;
+  return self;
+}
+- (BOOL) hasIHitCount {
+  return result.hasIHitCount;
+}
+- (SInt32) iHitCount {
+  return result.iHitCount;
+}
+- (CowBoyBetPositionStatisticsRecordBuilder*) setIHitCount:(SInt32) value {
+  result.hasIHitCount = YES;
+  result.iHitCount = value;
+  return self;
+}
+- (CowBoyBetPositionStatisticsRecordBuilder*) clearIHitCount {
+  result.hasIHitCount = NO;
+  result.iHitCount = 0;
+  return self;
+}
+@end
+
 @interface CSCreateCowBoyGameRoom ()
 @property SInt64 uuid;
 @property (strong) NSString* sRoomName;
@@ -15774,6 +16295,1409 @@ static SCCallBankRsp* defaultSCCallBankRspInstance = nil;
 - (SCCallBankRspBuilder*) clearStSelfCowBoyUserGameInfoNet {
   result.hasStSelfCowBoyUserGameInfoNet = NO;
   result.stSelfCowBoyUserGameInfoNet = [CowBoyUserGameInfoNet defaultInstance];
+  return self;
+}
+@end
+
+@interface CSGetCowBoyRoadMap ()
+@property SInt64 lGameRoomId;
+@property SInt64 uuid;
+@property SInt32 iHandCount;
+@end
+
+@implementation CSGetCowBoyRoadMap
+
+- (BOOL) hasLGameRoomId {
+  return !!hasLGameRoomId_;
+}
+- (void) setHasLGameRoomId:(BOOL) value_ {
+  hasLGameRoomId_ = !!value_;
+}
+@synthesize lGameRoomId;
+- (BOOL) hasUuid {
+  return !!hasUuid_;
+}
+- (void) setHasUuid:(BOOL) value_ {
+  hasUuid_ = !!value_;
+}
+@synthesize uuid;
+- (BOOL) hasIHandCount {
+  return !!hasIHandCount_;
+}
+- (void) setHasIHandCount:(BOOL) value_ {
+  hasIHandCount_ = !!value_;
+}
+@synthesize iHandCount;
+- (id) init {
+  if ((self = [super init])) {
+    self.lGameRoomId = 0L;
+    self.uuid = 0L;
+    self.iHandCount = 0;
+  }
+  return self;
+}
+static CSGetCowBoyRoadMap* defaultCSGetCowBoyRoadMapInstance = nil;
++ (void) initialize {
+  if (self == [CSGetCowBoyRoadMap class]) {
+    defaultCSGetCowBoyRoadMapInstance = [[CSGetCowBoyRoadMap alloc] init];
+  }
+}
++ (CSGetCowBoyRoadMap*) defaultInstance {
+  return defaultCSGetCowBoyRoadMapInstance;
+}
+- (CSGetCowBoyRoadMap*) defaultInstance {
+  return defaultCSGetCowBoyRoadMapInstance;
+}
+- (BOOL) isInitialized {
+  if (!self.hasLGameRoomId) {
+    return NO;
+  }
+  return YES;
+}
+- (void) writeToCodedOutputStream:(PBCodedOutputStream*) output {
+  if (self.hasLGameRoomId) {
+    [output writeInt64:1 value:self.lGameRoomId];
+  }
+  if (self.hasUuid) {
+    [output writeInt64:2 value:self.uuid];
+  }
+  if (self.hasIHandCount) {
+    [output writeInt32:3 value:self.iHandCount];
+  }
+  [self.unknownFields writeToCodedOutputStream:output];
+}
+- (SInt32) serializedSize {
+  __block SInt32 size_ = memoizedSerializedSize;
+  if (size_ != -1) {
+    return size_;
+  }
+
+  size_ = 0;
+  if (self.hasLGameRoomId) {
+    size_ += computeInt64Size(1, self.lGameRoomId);
+  }
+  if (self.hasUuid) {
+    size_ += computeInt64Size(2, self.uuid);
+  }
+  if (self.hasIHandCount) {
+    size_ += computeInt32Size(3, self.iHandCount);
+  }
+  size_ += self.unknownFields.serializedSize;
+  memoizedSerializedSize = size_;
+  return size_;
+}
++ (CSGetCowBoyRoadMap*) parseFromData:(NSData*) data {
+  return (CSGetCowBoyRoadMap*)[[[CSGetCowBoyRoadMap builder] mergeFromData:data] build];
+}
++ (CSGetCowBoyRoadMap*) parseFromData:(NSData*) data extensionRegistry:(PBExtensionRegistry*) extensionRegistry {
+  return (CSGetCowBoyRoadMap*)[[[CSGetCowBoyRoadMap builder] mergeFromData:data extensionRegistry:extensionRegistry] build];
+}
++ (CSGetCowBoyRoadMap*) parseFromInputStream:(NSInputStream*) input {
+  return (CSGetCowBoyRoadMap*)[[[CSGetCowBoyRoadMap builder] mergeFromInputStream:input] build];
+}
++ (CSGetCowBoyRoadMap*) parseFromInputStream:(NSInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry {
+  return (CSGetCowBoyRoadMap*)[[[CSGetCowBoyRoadMap builder] mergeFromInputStream:input extensionRegistry:extensionRegistry] build];
+}
++ (CSGetCowBoyRoadMap*) parseFromCodedInputStream:(PBCodedInputStream*) input {
+  return (CSGetCowBoyRoadMap*)[[[CSGetCowBoyRoadMap builder] mergeFromCodedInputStream:input] build];
+}
++ (CSGetCowBoyRoadMap*) parseFromCodedInputStream:(PBCodedInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry {
+  return (CSGetCowBoyRoadMap*)[[[CSGetCowBoyRoadMap builder] mergeFromCodedInputStream:input extensionRegistry:extensionRegistry] build];
+}
++ (CSGetCowBoyRoadMapBuilder*) builder {
+  return [[CSGetCowBoyRoadMapBuilder alloc] init];
+}
++ (CSGetCowBoyRoadMapBuilder*) builderWithPrototype:(CSGetCowBoyRoadMap*) prototype {
+  return [[CSGetCowBoyRoadMap builder] mergeFrom:prototype];
+}
+- (CSGetCowBoyRoadMapBuilder*) builder {
+  return [CSGetCowBoyRoadMap builder];
+}
+- (CSGetCowBoyRoadMapBuilder*) toBuilder {
+  return [CSGetCowBoyRoadMap builderWithPrototype:self];
+}
+- (void) writeDescriptionTo:(NSMutableString*) output withIndent:(NSString*) indent {
+  if (self.hasLGameRoomId) {
+    [output appendFormat:@"%@%@: %@\n", indent, @"lGameRoomId", [NSNumber numberWithLongLong:self.lGameRoomId]];
+  }
+  if (self.hasUuid) {
+    [output appendFormat:@"%@%@: %@\n", indent, @"uuid", [NSNumber numberWithLongLong:self.uuid]];
+  }
+  if (self.hasIHandCount) {
+    [output appendFormat:@"%@%@: %@\n", indent, @"iHandCount", [NSNumber numberWithInteger:self.iHandCount]];
+  }
+  [self.unknownFields writeDescriptionTo:output withIndent:indent];
+}
+- (BOOL) isEqual:(id)other {
+  if (other == self) {
+    return YES;
+  }
+  if (![other isKindOfClass:[CSGetCowBoyRoadMap class]]) {
+    return NO;
+  }
+  CSGetCowBoyRoadMap *otherMessage = other;
+  return
+      self.hasLGameRoomId == otherMessage.hasLGameRoomId &&
+      (!self.hasLGameRoomId || self.lGameRoomId == otherMessage.lGameRoomId) &&
+      self.hasUuid == otherMessage.hasUuid &&
+      (!self.hasUuid || self.uuid == otherMessage.uuid) &&
+      self.hasIHandCount == otherMessage.hasIHandCount &&
+      (!self.hasIHandCount || self.iHandCount == otherMessage.iHandCount) &&
+      (self.unknownFields == otherMessage.unknownFields || (self.unknownFields != nil && [self.unknownFields isEqual:otherMessage.unknownFields]));
+}
+- (NSUInteger) hash {
+  __block NSUInteger hashCode = 7;
+  if (self.hasLGameRoomId) {
+    hashCode = hashCode * 31 + [[NSNumber numberWithLongLong:self.lGameRoomId] hash];
+  }
+  if (self.hasUuid) {
+    hashCode = hashCode * 31 + [[NSNumber numberWithLongLong:self.uuid] hash];
+  }
+  if (self.hasIHandCount) {
+    hashCode = hashCode * 31 + [[NSNumber numberWithInteger:self.iHandCount] hash];
+  }
+  hashCode = hashCode * 31 + [self.unknownFields hash];
+  return hashCode;
+}
+@end
+
+@interface CSGetCowBoyRoadMapBuilder()
+@property (strong) CSGetCowBoyRoadMap* result;
+@end
+
+@implementation CSGetCowBoyRoadMapBuilder
+@synthesize result;
+- (id) init {
+  if ((self = [super init])) {
+    self.result = [[CSGetCowBoyRoadMap alloc] init];
+  }
+  return self;
+}
+- (PBGeneratedMessage*) internalGetResult {
+  return result;
+}
+- (CSGetCowBoyRoadMapBuilder*) clear {
+  self.result = [[CSGetCowBoyRoadMap alloc] init];
+  return self;
+}
+- (CSGetCowBoyRoadMapBuilder*) clone {
+  return [CSGetCowBoyRoadMap builderWithPrototype:result];
+}
+- (CSGetCowBoyRoadMap*) defaultInstance {
+  return [CSGetCowBoyRoadMap defaultInstance];
+}
+- (CSGetCowBoyRoadMap*) build {
+  [self checkInitialized];
+  return [self buildPartial];
+}
+- (CSGetCowBoyRoadMap*) buildPartial {
+  CSGetCowBoyRoadMap* returnMe = result;
+  self.result = nil;
+  return returnMe;
+}
+- (CSGetCowBoyRoadMapBuilder*) mergeFrom:(CSGetCowBoyRoadMap*) other {
+  if (other == [CSGetCowBoyRoadMap defaultInstance]) {
+    return self;
+  }
+  if (other.hasLGameRoomId) {
+    [self setLGameRoomId:other.lGameRoomId];
+  }
+  if (other.hasUuid) {
+    [self setUuid:other.uuid];
+  }
+  if (other.hasIHandCount) {
+    [self setIHandCount:other.iHandCount];
+  }
+  [self mergeUnknownFields:other.unknownFields];
+  return self;
+}
+- (CSGetCowBoyRoadMapBuilder*) mergeFromCodedInputStream:(PBCodedInputStream*) input {
+  return [self mergeFromCodedInputStream:input extensionRegistry:[PBExtensionRegistry emptyRegistry]];
+}
+- (CSGetCowBoyRoadMapBuilder*) mergeFromCodedInputStream:(PBCodedInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry {
+  PBUnknownFieldSetBuilder* unknownFields = [PBUnknownFieldSet builderWithUnknownFields:self.unknownFields];
+  while (YES) {
+    SInt32 tag = [input readTag];
+    switch (tag) {
+      case 0:
+        [self setUnknownFields:[unknownFields build]];
+        return self;
+      default: {
+        if (![self parseUnknownField:input unknownFields:unknownFields extensionRegistry:extensionRegistry tag:tag]) {
+          [self setUnknownFields:[unknownFields build]];
+          return self;
+        }
+        break;
+      }
+      case 8: {
+        [self setLGameRoomId:[input readInt64]];
+        break;
+      }
+      case 16: {
+        [self setUuid:[input readInt64]];
+        break;
+      }
+      case 24: {
+        [self setIHandCount:[input readInt32]];
+        break;
+      }
+    }
+  }
+}
+- (BOOL) hasLGameRoomId {
+  return result.hasLGameRoomId;
+}
+- (SInt64) lGameRoomId {
+  return result.lGameRoomId;
+}
+- (CSGetCowBoyRoadMapBuilder*) setLGameRoomId:(SInt64) value {
+  result.hasLGameRoomId = YES;
+  result.lGameRoomId = value;
+  return self;
+}
+- (CSGetCowBoyRoadMapBuilder*) clearLGameRoomId {
+  result.hasLGameRoomId = NO;
+  result.lGameRoomId = 0L;
+  return self;
+}
+- (BOOL) hasUuid {
+  return result.hasUuid;
+}
+- (SInt64) uuid {
+  return result.uuid;
+}
+- (CSGetCowBoyRoadMapBuilder*) setUuid:(SInt64) value {
+  result.hasUuid = YES;
+  result.uuid = value;
+  return self;
+}
+- (CSGetCowBoyRoadMapBuilder*) clearUuid {
+  result.hasUuid = NO;
+  result.uuid = 0L;
+  return self;
+}
+- (BOOL) hasIHandCount {
+  return result.hasIHandCount;
+}
+- (SInt32) iHandCount {
+  return result.iHandCount;
+}
+- (CSGetCowBoyRoadMapBuilder*) setIHandCount:(SInt32) value {
+  result.hasIHandCount = YES;
+  result.iHandCount = value;
+  return self;
+}
+- (CSGetCowBoyRoadMapBuilder*) clearIHandCount {
+  result.hasIHandCount = NO;
+  result.iHandCount = 0;
+  return self;
+}
+@end
+
+@interface SCGetCowBoyRoadMapRsp ()
+@property ERROR_CODE_TYPE eErrCode;
+@property SInt64 lGameRoomId;
+@property SInt64 uuid;
+@property (strong) NSMutableArray * vCowBoyHandResultInfoArray;
+@property (strong) CowBoyBetPositionStatistics* stCowBoyBetPositionStatistics;
+@end
+
+@implementation SCGetCowBoyRoadMapRsp
+
+- (BOOL) hasEErrCode {
+  return !!hasEErrCode_;
+}
+- (void) setHasEErrCode:(BOOL) value_ {
+  hasEErrCode_ = !!value_;
+}
+@synthesize eErrCode;
+- (BOOL) hasLGameRoomId {
+  return !!hasLGameRoomId_;
+}
+- (void) setHasLGameRoomId:(BOOL) value_ {
+  hasLGameRoomId_ = !!value_;
+}
+@synthesize lGameRoomId;
+- (BOOL) hasUuid {
+  return !!hasUuid_;
+}
+- (void) setHasUuid:(BOOL) value_ {
+  hasUuid_ = !!value_;
+}
+@synthesize uuid;
+@synthesize vCowBoyHandResultInfoArray;
+@dynamic vCowBoyHandResultInfo;
+- (BOOL) hasStCowBoyBetPositionStatistics {
+  return !!hasStCowBoyBetPositionStatistics_;
+}
+- (void) setHasStCowBoyBetPositionStatistics:(BOOL) value_ {
+  hasStCowBoyBetPositionStatistics_ = !!value_;
+}
+@synthesize stCowBoyBetPositionStatistics;
+- (id) init {
+  if ((self = [super init])) {
+    self.eErrCode = ERROR_CODE_TYPEErrorCodeTypeSuccess;
+    self.lGameRoomId = 0L;
+    self.uuid = 0L;
+    self.stCowBoyBetPositionStatistics = [CowBoyBetPositionStatistics defaultInstance];
+  }
+  return self;
+}
+static SCGetCowBoyRoadMapRsp* defaultSCGetCowBoyRoadMapRspInstance = nil;
++ (void) initialize {
+  if (self == [SCGetCowBoyRoadMapRsp class]) {
+    defaultSCGetCowBoyRoadMapRspInstance = [[SCGetCowBoyRoadMapRsp alloc] init];
+  }
+}
++ (SCGetCowBoyRoadMapRsp*) defaultInstance {
+  return defaultSCGetCowBoyRoadMapRspInstance;
+}
+- (SCGetCowBoyRoadMapRsp*) defaultInstance {
+  return defaultSCGetCowBoyRoadMapRspInstance;
+}
+- (NSArray *)vCowBoyHandResultInfo {
+  return vCowBoyHandResultInfoArray;
+}
+- (CowBoyHandResultInfo*)vCowBoyHandResultInfoAtIndex:(NSUInteger)index {
+  return [vCowBoyHandResultInfoArray objectAtIndex:index];
+}
+- (BOOL) isInitialized {
+  if (!self.hasEErrCode) {
+    return NO;
+  }
+  if (!self.hasLGameRoomId) {
+    return NO;
+  }
+  __block BOOL isInitvCowBoyHandResultInfo = YES;
+   [self.vCowBoyHandResultInfo enumerateObjectsUsingBlock:^(CowBoyHandResultInfo *element, NSUInteger idx, BOOL *stop) {
+    if (!element.isInitialized) {
+      isInitvCowBoyHandResultInfo = NO;
+      *stop = YES;
+    }
+  }];
+  if (!isInitvCowBoyHandResultInfo) return isInitvCowBoyHandResultInfo;
+  if (self.hasStCowBoyBetPositionStatistics) {
+    if (!self.stCowBoyBetPositionStatistics.isInitialized) {
+      return NO;
+    }
+  }
+  return YES;
+}
+- (void) writeToCodedOutputStream:(PBCodedOutputStream*) output {
+  if (self.hasEErrCode) {
+    [output writeEnum:1 value:self.eErrCode];
+  }
+  if (self.hasLGameRoomId) {
+    [output writeInt64:2 value:self.lGameRoomId];
+  }
+  if (self.hasUuid) {
+    [output writeInt64:3 value:self.uuid];
+  }
+  [self.vCowBoyHandResultInfoArray enumerateObjectsUsingBlock:^(CowBoyHandResultInfo *element, NSUInteger idx, BOOL *stop) {
+    [output writeMessage:4 value:element];
+  }];
+  if (self.hasStCowBoyBetPositionStatistics) {
+    [output writeMessage:5 value:self.stCowBoyBetPositionStatistics];
+  }
+  [self.unknownFields writeToCodedOutputStream:output];
+}
+- (SInt32) serializedSize {
+  __block SInt32 size_ = memoizedSerializedSize;
+  if (size_ != -1) {
+    return size_;
+  }
+
+  size_ = 0;
+  if (self.hasEErrCode) {
+    size_ += computeEnumSize(1, self.eErrCode);
+  }
+  if (self.hasLGameRoomId) {
+    size_ += computeInt64Size(2, self.lGameRoomId);
+  }
+  if (self.hasUuid) {
+    size_ += computeInt64Size(3, self.uuid);
+  }
+  [self.vCowBoyHandResultInfoArray enumerateObjectsUsingBlock:^(CowBoyHandResultInfo *element, NSUInteger idx, BOOL *stop) {
+    size_ += computeMessageSize(4, element);
+  }];
+  if (self.hasStCowBoyBetPositionStatistics) {
+    size_ += computeMessageSize(5, self.stCowBoyBetPositionStatistics);
+  }
+  size_ += self.unknownFields.serializedSize;
+  memoizedSerializedSize = size_;
+  return size_;
+}
++ (SCGetCowBoyRoadMapRsp*) parseFromData:(NSData*) data {
+  return (SCGetCowBoyRoadMapRsp*)[[[SCGetCowBoyRoadMapRsp builder] mergeFromData:data] build];
+}
++ (SCGetCowBoyRoadMapRsp*) parseFromData:(NSData*) data extensionRegistry:(PBExtensionRegistry*) extensionRegistry {
+  return (SCGetCowBoyRoadMapRsp*)[[[SCGetCowBoyRoadMapRsp builder] mergeFromData:data extensionRegistry:extensionRegistry] build];
+}
++ (SCGetCowBoyRoadMapRsp*) parseFromInputStream:(NSInputStream*) input {
+  return (SCGetCowBoyRoadMapRsp*)[[[SCGetCowBoyRoadMapRsp builder] mergeFromInputStream:input] build];
+}
++ (SCGetCowBoyRoadMapRsp*) parseFromInputStream:(NSInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry {
+  return (SCGetCowBoyRoadMapRsp*)[[[SCGetCowBoyRoadMapRsp builder] mergeFromInputStream:input extensionRegistry:extensionRegistry] build];
+}
++ (SCGetCowBoyRoadMapRsp*) parseFromCodedInputStream:(PBCodedInputStream*) input {
+  return (SCGetCowBoyRoadMapRsp*)[[[SCGetCowBoyRoadMapRsp builder] mergeFromCodedInputStream:input] build];
+}
++ (SCGetCowBoyRoadMapRsp*) parseFromCodedInputStream:(PBCodedInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry {
+  return (SCGetCowBoyRoadMapRsp*)[[[SCGetCowBoyRoadMapRsp builder] mergeFromCodedInputStream:input extensionRegistry:extensionRegistry] build];
+}
++ (SCGetCowBoyRoadMapRspBuilder*) builder {
+  return [[SCGetCowBoyRoadMapRspBuilder alloc] init];
+}
++ (SCGetCowBoyRoadMapRspBuilder*) builderWithPrototype:(SCGetCowBoyRoadMapRsp*) prototype {
+  return [[SCGetCowBoyRoadMapRsp builder] mergeFrom:prototype];
+}
+- (SCGetCowBoyRoadMapRspBuilder*) builder {
+  return [SCGetCowBoyRoadMapRsp builder];
+}
+- (SCGetCowBoyRoadMapRspBuilder*) toBuilder {
+  return [SCGetCowBoyRoadMapRsp builderWithPrototype:self];
+}
+- (void) writeDescriptionTo:(NSMutableString*) output withIndent:(NSString*) indent {
+  if (self.hasEErrCode) {
+    [output appendFormat:@"%@%@: %d\n", indent, @"eErrCode", self.eErrCode];
+  }
+  if (self.hasLGameRoomId) {
+    [output appendFormat:@"%@%@: %@\n", indent, @"lGameRoomId", [NSNumber numberWithLongLong:self.lGameRoomId]];
+  }
+  if (self.hasUuid) {
+    [output appendFormat:@"%@%@: %@\n", indent, @"uuid", [NSNumber numberWithLongLong:self.uuid]];
+  }
+  [self.vCowBoyHandResultInfoArray enumerateObjectsUsingBlock:^(CowBoyHandResultInfo *element, NSUInteger idx, BOOL *stop) {
+    [output appendFormat:@"%@%@ {\n", indent, @"vCowBoyHandResultInfo"];
+    [element writeDescriptionTo:output
+                     withIndent:[NSString stringWithFormat:@"%@  ", indent]];
+    [output appendFormat:@"%@}\n", indent];
+  }];
+  if (self.hasStCowBoyBetPositionStatistics) {
+    [output appendFormat:@"%@%@ {\n", indent, @"stCowBoyBetPositionStatistics"];
+    [self.stCowBoyBetPositionStatistics writeDescriptionTo:output
+                         withIndent:[NSString stringWithFormat:@"%@  ", indent]];
+    [output appendFormat:@"%@}\n", indent];
+  }
+  [self.unknownFields writeDescriptionTo:output withIndent:indent];
+}
+- (BOOL) isEqual:(id)other {
+  if (other == self) {
+    return YES;
+  }
+  if (![other isKindOfClass:[SCGetCowBoyRoadMapRsp class]]) {
+    return NO;
+  }
+  SCGetCowBoyRoadMapRsp *otherMessage = other;
+  return
+      self.hasEErrCode == otherMessage.hasEErrCode &&
+      (!self.hasEErrCode || self.eErrCode == otherMessage.eErrCode) &&
+      self.hasLGameRoomId == otherMessage.hasLGameRoomId &&
+      (!self.hasLGameRoomId || self.lGameRoomId == otherMessage.lGameRoomId) &&
+      self.hasUuid == otherMessage.hasUuid &&
+      (!self.hasUuid || self.uuid == otherMessage.uuid) &&
+      [self.vCowBoyHandResultInfoArray isEqualToArray:otherMessage.vCowBoyHandResultInfoArray] &&
+      self.hasStCowBoyBetPositionStatistics == otherMessage.hasStCowBoyBetPositionStatistics &&
+      (!self.hasStCowBoyBetPositionStatistics || [self.stCowBoyBetPositionStatistics isEqual:otherMessage.stCowBoyBetPositionStatistics]) &&
+      (self.unknownFields == otherMessage.unknownFields || (self.unknownFields != nil && [self.unknownFields isEqual:otherMessage.unknownFields]));
+}
+- (NSUInteger) hash {
+  __block NSUInteger hashCode = 7;
+  if (self.hasEErrCode) {
+    hashCode = hashCode * 31 + self.eErrCode;
+  }
+  if (self.hasLGameRoomId) {
+    hashCode = hashCode * 31 + [[NSNumber numberWithLongLong:self.lGameRoomId] hash];
+  }
+  if (self.hasUuid) {
+    hashCode = hashCode * 31 + [[NSNumber numberWithLongLong:self.uuid] hash];
+  }
+  [self.vCowBoyHandResultInfoArray enumerateObjectsUsingBlock:^(CowBoyHandResultInfo *element, NSUInteger idx, BOOL *stop) {
+    hashCode = hashCode * 31 + [element hash];
+  }];
+  if (self.hasStCowBoyBetPositionStatistics) {
+    hashCode = hashCode * 31 + [self.stCowBoyBetPositionStatistics hash];
+  }
+  hashCode = hashCode * 31 + [self.unknownFields hash];
+  return hashCode;
+}
+@end
+
+@interface SCGetCowBoyRoadMapRspBuilder()
+@property (strong) SCGetCowBoyRoadMapRsp* result;
+@end
+
+@implementation SCGetCowBoyRoadMapRspBuilder
+@synthesize result;
+- (id) init {
+  if ((self = [super init])) {
+    self.result = [[SCGetCowBoyRoadMapRsp alloc] init];
+  }
+  return self;
+}
+- (PBGeneratedMessage*) internalGetResult {
+  return result;
+}
+- (SCGetCowBoyRoadMapRspBuilder*) clear {
+  self.result = [[SCGetCowBoyRoadMapRsp alloc] init];
+  return self;
+}
+- (SCGetCowBoyRoadMapRspBuilder*) clone {
+  return [SCGetCowBoyRoadMapRsp builderWithPrototype:result];
+}
+- (SCGetCowBoyRoadMapRsp*) defaultInstance {
+  return [SCGetCowBoyRoadMapRsp defaultInstance];
+}
+- (SCGetCowBoyRoadMapRsp*) build {
+  [self checkInitialized];
+  return [self buildPartial];
+}
+- (SCGetCowBoyRoadMapRsp*) buildPartial {
+  SCGetCowBoyRoadMapRsp* returnMe = result;
+  self.result = nil;
+  return returnMe;
+}
+- (SCGetCowBoyRoadMapRspBuilder*) mergeFrom:(SCGetCowBoyRoadMapRsp*) other {
+  if (other == [SCGetCowBoyRoadMapRsp defaultInstance]) {
+    return self;
+  }
+  if (other.hasEErrCode) {
+    [self setEErrCode:other.eErrCode];
+  }
+  if (other.hasLGameRoomId) {
+    [self setLGameRoomId:other.lGameRoomId];
+  }
+  if (other.hasUuid) {
+    [self setUuid:other.uuid];
+  }
+  if (other.vCowBoyHandResultInfoArray.count > 0) {
+    if (result.vCowBoyHandResultInfoArray == nil) {
+      result.vCowBoyHandResultInfoArray = [[NSMutableArray alloc] initWithArray:other.vCowBoyHandResultInfoArray];
+    } else {
+      [result.vCowBoyHandResultInfoArray addObjectsFromArray:other.vCowBoyHandResultInfoArray];
+    }
+  }
+  if (other.hasStCowBoyBetPositionStatistics) {
+    [self mergeStCowBoyBetPositionStatistics:other.stCowBoyBetPositionStatistics];
+  }
+  [self mergeUnknownFields:other.unknownFields];
+  return self;
+}
+- (SCGetCowBoyRoadMapRspBuilder*) mergeFromCodedInputStream:(PBCodedInputStream*) input {
+  return [self mergeFromCodedInputStream:input extensionRegistry:[PBExtensionRegistry emptyRegistry]];
+}
+- (SCGetCowBoyRoadMapRspBuilder*) mergeFromCodedInputStream:(PBCodedInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry {
+  PBUnknownFieldSetBuilder* unknownFields = [PBUnknownFieldSet builderWithUnknownFields:self.unknownFields];
+  while (YES) {
+    SInt32 tag = [input readTag];
+    switch (tag) {
+      case 0:
+        [self setUnknownFields:[unknownFields build]];
+        return self;
+      default: {
+        if (![self parseUnknownField:input unknownFields:unknownFields extensionRegistry:extensionRegistry tag:tag]) {
+          [self setUnknownFields:[unknownFields build]];
+          return self;
+        }
+        break;
+      }
+      case 8: {
+        ERROR_CODE_TYPE value = (ERROR_CODE_TYPE)[input readEnum];
+        if (ERROR_CODE_TYPEIsValidValue(value)) {
+          [self setEErrCode:value];
+        } else {
+          [unknownFields mergeVarintField:1 value:value];
+        }
+        break;
+      }
+      case 16: {
+        [self setLGameRoomId:[input readInt64]];
+        break;
+      }
+      case 24: {
+        [self setUuid:[input readInt64]];
+        break;
+      }
+      case 34: {
+        CowBoyHandResultInfoBuilder* subBuilder = [CowBoyHandResultInfo builder];
+        [input readMessage:subBuilder extensionRegistry:extensionRegistry];
+        [self addVCowBoyHandResultInfo:[subBuilder buildPartial]];
+        break;
+      }
+      case 42: {
+        CowBoyBetPositionStatisticsBuilder* subBuilder = [CowBoyBetPositionStatistics builder];
+        if (self.hasStCowBoyBetPositionStatistics) {
+          [subBuilder mergeFrom:self.stCowBoyBetPositionStatistics];
+        }
+        [input readMessage:subBuilder extensionRegistry:extensionRegistry];
+        [self setStCowBoyBetPositionStatistics:[subBuilder buildPartial]];
+        break;
+      }
+    }
+  }
+}
+- (BOOL) hasEErrCode {
+  return result.hasEErrCode;
+}
+- (ERROR_CODE_TYPE) eErrCode {
+  return result.eErrCode;
+}
+- (SCGetCowBoyRoadMapRspBuilder*) setEErrCode:(ERROR_CODE_TYPE) value {
+  result.hasEErrCode = YES;
+  result.eErrCode = value;
+  return self;
+}
+- (SCGetCowBoyRoadMapRspBuilder*) clearEErrCode {
+  result.hasEErrCode = NO;
+  result.eErrCode = ERROR_CODE_TYPEErrorCodeTypeSuccess;
+  return self;
+}
+- (BOOL) hasLGameRoomId {
+  return result.hasLGameRoomId;
+}
+- (SInt64) lGameRoomId {
+  return result.lGameRoomId;
+}
+- (SCGetCowBoyRoadMapRspBuilder*) setLGameRoomId:(SInt64) value {
+  result.hasLGameRoomId = YES;
+  result.lGameRoomId = value;
+  return self;
+}
+- (SCGetCowBoyRoadMapRspBuilder*) clearLGameRoomId {
+  result.hasLGameRoomId = NO;
+  result.lGameRoomId = 0L;
+  return self;
+}
+- (BOOL) hasUuid {
+  return result.hasUuid;
+}
+- (SInt64) uuid {
+  return result.uuid;
+}
+- (SCGetCowBoyRoadMapRspBuilder*) setUuid:(SInt64) value {
+  result.hasUuid = YES;
+  result.uuid = value;
+  return self;
+}
+- (SCGetCowBoyRoadMapRspBuilder*) clearUuid {
+  result.hasUuid = NO;
+  result.uuid = 0L;
+  return self;
+}
+- (NSMutableArray *)vCowBoyHandResultInfo {
+  return result.vCowBoyHandResultInfoArray;
+}
+- (CowBoyHandResultInfo*)vCowBoyHandResultInfoAtIndex:(NSUInteger)index {
+  return [result vCowBoyHandResultInfoAtIndex:index];
+}
+- (SCGetCowBoyRoadMapRspBuilder *)addVCowBoyHandResultInfo:(CowBoyHandResultInfo*)value {
+  if (result.vCowBoyHandResultInfoArray == nil) {
+    result.vCowBoyHandResultInfoArray = [[NSMutableArray alloc]init];
+  }
+  [result.vCowBoyHandResultInfoArray addObject:value];
+  return self;
+}
+- (SCGetCowBoyRoadMapRspBuilder *)setVCowBoyHandResultInfoArray:(NSArray *)array {
+  result.vCowBoyHandResultInfoArray = [[NSMutableArray alloc]initWithArray:array];
+  return self;
+}
+- (SCGetCowBoyRoadMapRspBuilder *)clearVCowBoyHandResultInfo {
+  result.vCowBoyHandResultInfoArray = nil;
+  return self;
+}
+- (BOOL) hasStCowBoyBetPositionStatistics {
+  return result.hasStCowBoyBetPositionStatistics;
+}
+- (CowBoyBetPositionStatistics*) stCowBoyBetPositionStatistics {
+  return result.stCowBoyBetPositionStatistics;
+}
+- (SCGetCowBoyRoadMapRspBuilder*) setStCowBoyBetPositionStatistics:(CowBoyBetPositionStatistics*) value {
+  result.hasStCowBoyBetPositionStatistics = YES;
+  result.stCowBoyBetPositionStatistics = value;
+  return self;
+}
+- (SCGetCowBoyRoadMapRspBuilder*) setStCowBoyBetPositionStatisticsBuilder:(CowBoyBetPositionStatisticsBuilder*) builderForValue {
+  return [self setStCowBoyBetPositionStatistics:[builderForValue build]];
+}
+- (SCGetCowBoyRoadMapRspBuilder*) mergeStCowBoyBetPositionStatistics:(CowBoyBetPositionStatistics*) value {
+  if (result.hasStCowBoyBetPositionStatistics &&
+      result.stCowBoyBetPositionStatistics != [CowBoyBetPositionStatistics defaultInstance]) {
+    result.stCowBoyBetPositionStatistics =
+      [[[CowBoyBetPositionStatistics builderWithPrototype:result.stCowBoyBetPositionStatistics] mergeFrom:value] buildPartial];
+  } else {
+    result.stCowBoyBetPositionStatistics = value;
+  }
+  result.hasStCowBoyBetPositionStatistics = YES;
+  return self;
+}
+- (SCGetCowBoyRoadMapRspBuilder*) clearStCowBoyBetPositionStatistics {
+  result.hasStCowBoyBetPositionStatistics = NO;
+  result.stCowBoyBetPositionStatistics = [CowBoyBetPositionStatistics defaultInstance];
+  return self;
+}
+@end
+
+@interface CSGetCowBoyLastNHandResult ()
+@property SInt64 lGameRoomId;
+@property SInt64 uuid;
+@property SInt32 iHandCount;
+@end
+
+@implementation CSGetCowBoyLastNHandResult
+
+- (BOOL) hasLGameRoomId {
+  return !!hasLGameRoomId_;
+}
+- (void) setHasLGameRoomId:(BOOL) value_ {
+  hasLGameRoomId_ = !!value_;
+}
+@synthesize lGameRoomId;
+- (BOOL) hasUuid {
+  return !!hasUuid_;
+}
+- (void) setHasUuid:(BOOL) value_ {
+  hasUuid_ = !!value_;
+}
+@synthesize uuid;
+- (BOOL) hasIHandCount {
+  return !!hasIHandCount_;
+}
+- (void) setHasIHandCount:(BOOL) value_ {
+  hasIHandCount_ = !!value_;
+}
+@synthesize iHandCount;
+- (id) init {
+  if ((self = [super init])) {
+    self.lGameRoomId = 0L;
+    self.uuid = 0L;
+    self.iHandCount = 0;
+  }
+  return self;
+}
+static CSGetCowBoyLastNHandResult* defaultCSGetCowBoyLastNHandResultInstance = nil;
++ (void) initialize {
+  if (self == [CSGetCowBoyLastNHandResult class]) {
+    defaultCSGetCowBoyLastNHandResultInstance = [[CSGetCowBoyLastNHandResult alloc] init];
+  }
+}
++ (CSGetCowBoyLastNHandResult*) defaultInstance {
+  return defaultCSGetCowBoyLastNHandResultInstance;
+}
+- (CSGetCowBoyLastNHandResult*) defaultInstance {
+  return defaultCSGetCowBoyLastNHandResultInstance;
+}
+- (BOOL) isInitialized {
+  if (!self.hasLGameRoomId) {
+    return NO;
+  }
+  return YES;
+}
+- (void) writeToCodedOutputStream:(PBCodedOutputStream*) output {
+  if (self.hasLGameRoomId) {
+    [output writeInt64:1 value:self.lGameRoomId];
+  }
+  if (self.hasUuid) {
+    [output writeInt64:2 value:self.uuid];
+  }
+  if (self.hasIHandCount) {
+    [output writeInt32:3 value:self.iHandCount];
+  }
+  [self.unknownFields writeToCodedOutputStream:output];
+}
+- (SInt32) serializedSize {
+  __block SInt32 size_ = memoizedSerializedSize;
+  if (size_ != -1) {
+    return size_;
+  }
+
+  size_ = 0;
+  if (self.hasLGameRoomId) {
+    size_ += computeInt64Size(1, self.lGameRoomId);
+  }
+  if (self.hasUuid) {
+    size_ += computeInt64Size(2, self.uuid);
+  }
+  if (self.hasIHandCount) {
+    size_ += computeInt32Size(3, self.iHandCount);
+  }
+  size_ += self.unknownFields.serializedSize;
+  memoizedSerializedSize = size_;
+  return size_;
+}
++ (CSGetCowBoyLastNHandResult*) parseFromData:(NSData*) data {
+  return (CSGetCowBoyLastNHandResult*)[[[CSGetCowBoyLastNHandResult builder] mergeFromData:data] build];
+}
++ (CSGetCowBoyLastNHandResult*) parseFromData:(NSData*) data extensionRegistry:(PBExtensionRegistry*) extensionRegistry {
+  return (CSGetCowBoyLastNHandResult*)[[[CSGetCowBoyLastNHandResult builder] mergeFromData:data extensionRegistry:extensionRegistry] build];
+}
++ (CSGetCowBoyLastNHandResult*) parseFromInputStream:(NSInputStream*) input {
+  return (CSGetCowBoyLastNHandResult*)[[[CSGetCowBoyLastNHandResult builder] mergeFromInputStream:input] build];
+}
++ (CSGetCowBoyLastNHandResult*) parseFromInputStream:(NSInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry {
+  return (CSGetCowBoyLastNHandResult*)[[[CSGetCowBoyLastNHandResult builder] mergeFromInputStream:input extensionRegistry:extensionRegistry] build];
+}
++ (CSGetCowBoyLastNHandResult*) parseFromCodedInputStream:(PBCodedInputStream*) input {
+  return (CSGetCowBoyLastNHandResult*)[[[CSGetCowBoyLastNHandResult builder] mergeFromCodedInputStream:input] build];
+}
++ (CSGetCowBoyLastNHandResult*) parseFromCodedInputStream:(PBCodedInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry {
+  return (CSGetCowBoyLastNHandResult*)[[[CSGetCowBoyLastNHandResult builder] mergeFromCodedInputStream:input extensionRegistry:extensionRegistry] build];
+}
++ (CSGetCowBoyLastNHandResultBuilder*) builder {
+  return [[CSGetCowBoyLastNHandResultBuilder alloc] init];
+}
++ (CSGetCowBoyLastNHandResultBuilder*) builderWithPrototype:(CSGetCowBoyLastNHandResult*) prototype {
+  return [[CSGetCowBoyLastNHandResult builder] mergeFrom:prototype];
+}
+- (CSGetCowBoyLastNHandResultBuilder*) builder {
+  return [CSGetCowBoyLastNHandResult builder];
+}
+- (CSGetCowBoyLastNHandResultBuilder*) toBuilder {
+  return [CSGetCowBoyLastNHandResult builderWithPrototype:self];
+}
+- (void) writeDescriptionTo:(NSMutableString*) output withIndent:(NSString*) indent {
+  if (self.hasLGameRoomId) {
+    [output appendFormat:@"%@%@: %@\n", indent, @"lGameRoomId", [NSNumber numberWithLongLong:self.lGameRoomId]];
+  }
+  if (self.hasUuid) {
+    [output appendFormat:@"%@%@: %@\n", indent, @"uuid", [NSNumber numberWithLongLong:self.uuid]];
+  }
+  if (self.hasIHandCount) {
+    [output appendFormat:@"%@%@: %@\n", indent, @"iHandCount", [NSNumber numberWithInteger:self.iHandCount]];
+  }
+  [self.unknownFields writeDescriptionTo:output withIndent:indent];
+}
+- (BOOL) isEqual:(id)other {
+  if (other == self) {
+    return YES;
+  }
+  if (![other isKindOfClass:[CSGetCowBoyLastNHandResult class]]) {
+    return NO;
+  }
+  CSGetCowBoyLastNHandResult *otherMessage = other;
+  return
+      self.hasLGameRoomId == otherMessage.hasLGameRoomId &&
+      (!self.hasLGameRoomId || self.lGameRoomId == otherMessage.lGameRoomId) &&
+      self.hasUuid == otherMessage.hasUuid &&
+      (!self.hasUuid || self.uuid == otherMessage.uuid) &&
+      self.hasIHandCount == otherMessage.hasIHandCount &&
+      (!self.hasIHandCount || self.iHandCount == otherMessage.iHandCount) &&
+      (self.unknownFields == otherMessage.unknownFields || (self.unknownFields != nil && [self.unknownFields isEqual:otherMessage.unknownFields]));
+}
+- (NSUInteger) hash {
+  __block NSUInteger hashCode = 7;
+  if (self.hasLGameRoomId) {
+    hashCode = hashCode * 31 + [[NSNumber numberWithLongLong:self.lGameRoomId] hash];
+  }
+  if (self.hasUuid) {
+    hashCode = hashCode * 31 + [[NSNumber numberWithLongLong:self.uuid] hash];
+  }
+  if (self.hasIHandCount) {
+    hashCode = hashCode * 31 + [[NSNumber numberWithInteger:self.iHandCount] hash];
+  }
+  hashCode = hashCode * 31 + [self.unknownFields hash];
+  return hashCode;
+}
+@end
+
+@interface CSGetCowBoyLastNHandResultBuilder()
+@property (strong) CSGetCowBoyLastNHandResult* result;
+@end
+
+@implementation CSGetCowBoyLastNHandResultBuilder
+@synthesize result;
+- (id) init {
+  if ((self = [super init])) {
+    self.result = [[CSGetCowBoyLastNHandResult alloc] init];
+  }
+  return self;
+}
+- (PBGeneratedMessage*) internalGetResult {
+  return result;
+}
+- (CSGetCowBoyLastNHandResultBuilder*) clear {
+  self.result = [[CSGetCowBoyLastNHandResult alloc] init];
+  return self;
+}
+- (CSGetCowBoyLastNHandResultBuilder*) clone {
+  return [CSGetCowBoyLastNHandResult builderWithPrototype:result];
+}
+- (CSGetCowBoyLastNHandResult*) defaultInstance {
+  return [CSGetCowBoyLastNHandResult defaultInstance];
+}
+- (CSGetCowBoyLastNHandResult*) build {
+  [self checkInitialized];
+  return [self buildPartial];
+}
+- (CSGetCowBoyLastNHandResult*) buildPartial {
+  CSGetCowBoyLastNHandResult* returnMe = result;
+  self.result = nil;
+  return returnMe;
+}
+- (CSGetCowBoyLastNHandResultBuilder*) mergeFrom:(CSGetCowBoyLastNHandResult*) other {
+  if (other == [CSGetCowBoyLastNHandResult defaultInstance]) {
+    return self;
+  }
+  if (other.hasLGameRoomId) {
+    [self setLGameRoomId:other.lGameRoomId];
+  }
+  if (other.hasUuid) {
+    [self setUuid:other.uuid];
+  }
+  if (other.hasIHandCount) {
+    [self setIHandCount:other.iHandCount];
+  }
+  [self mergeUnknownFields:other.unknownFields];
+  return self;
+}
+- (CSGetCowBoyLastNHandResultBuilder*) mergeFromCodedInputStream:(PBCodedInputStream*) input {
+  return [self mergeFromCodedInputStream:input extensionRegistry:[PBExtensionRegistry emptyRegistry]];
+}
+- (CSGetCowBoyLastNHandResultBuilder*) mergeFromCodedInputStream:(PBCodedInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry {
+  PBUnknownFieldSetBuilder* unknownFields = [PBUnknownFieldSet builderWithUnknownFields:self.unknownFields];
+  while (YES) {
+    SInt32 tag = [input readTag];
+    switch (tag) {
+      case 0:
+        [self setUnknownFields:[unknownFields build]];
+        return self;
+      default: {
+        if (![self parseUnknownField:input unknownFields:unknownFields extensionRegistry:extensionRegistry tag:tag]) {
+          [self setUnknownFields:[unknownFields build]];
+          return self;
+        }
+        break;
+      }
+      case 8: {
+        [self setLGameRoomId:[input readInt64]];
+        break;
+      }
+      case 16: {
+        [self setUuid:[input readInt64]];
+        break;
+      }
+      case 24: {
+        [self setIHandCount:[input readInt32]];
+        break;
+      }
+    }
+  }
+}
+- (BOOL) hasLGameRoomId {
+  return result.hasLGameRoomId;
+}
+- (SInt64) lGameRoomId {
+  return result.lGameRoomId;
+}
+- (CSGetCowBoyLastNHandResultBuilder*) setLGameRoomId:(SInt64) value {
+  result.hasLGameRoomId = YES;
+  result.lGameRoomId = value;
+  return self;
+}
+- (CSGetCowBoyLastNHandResultBuilder*) clearLGameRoomId {
+  result.hasLGameRoomId = NO;
+  result.lGameRoomId = 0L;
+  return self;
+}
+- (BOOL) hasUuid {
+  return result.hasUuid;
+}
+- (SInt64) uuid {
+  return result.uuid;
+}
+- (CSGetCowBoyLastNHandResultBuilder*) setUuid:(SInt64) value {
+  result.hasUuid = YES;
+  result.uuid = value;
+  return self;
+}
+- (CSGetCowBoyLastNHandResultBuilder*) clearUuid {
+  result.hasUuid = NO;
+  result.uuid = 0L;
+  return self;
+}
+- (BOOL) hasIHandCount {
+  return result.hasIHandCount;
+}
+- (SInt32) iHandCount {
+  return result.iHandCount;
+}
+- (CSGetCowBoyLastNHandResultBuilder*) setIHandCount:(SInt32) value {
+  result.hasIHandCount = YES;
+  result.iHandCount = value;
+  return self;
+}
+- (CSGetCowBoyLastNHandResultBuilder*) clearIHandCount {
+  result.hasIHandCount = NO;
+  result.iHandCount = 0;
+  return self;
+}
+@end
+
+@interface SCGetCowBoyLastNHandResultRsp ()
+@property ERROR_CODE_TYPE eErrCode;
+@property SInt64 lGameRoomId;
+@property SInt64 uuid;
+@property (strong) NSMutableArray * vCowBoyHandResultInfoArray;
+@end
+
+@implementation SCGetCowBoyLastNHandResultRsp
+
+- (BOOL) hasEErrCode {
+  return !!hasEErrCode_;
+}
+- (void) setHasEErrCode:(BOOL) value_ {
+  hasEErrCode_ = !!value_;
+}
+@synthesize eErrCode;
+- (BOOL) hasLGameRoomId {
+  return !!hasLGameRoomId_;
+}
+- (void) setHasLGameRoomId:(BOOL) value_ {
+  hasLGameRoomId_ = !!value_;
+}
+@synthesize lGameRoomId;
+- (BOOL) hasUuid {
+  return !!hasUuid_;
+}
+- (void) setHasUuid:(BOOL) value_ {
+  hasUuid_ = !!value_;
+}
+@synthesize uuid;
+@synthesize vCowBoyHandResultInfoArray;
+@dynamic vCowBoyHandResultInfo;
+- (id) init {
+  if ((self = [super init])) {
+    self.eErrCode = ERROR_CODE_TYPEErrorCodeTypeSuccess;
+    self.lGameRoomId = 0L;
+    self.uuid = 0L;
+  }
+  return self;
+}
+static SCGetCowBoyLastNHandResultRsp* defaultSCGetCowBoyLastNHandResultRspInstance = nil;
++ (void) initialize {
+  if (self == [SCGetCowBoyLastNHandResultRsp class]) {
+    defaultSCGetCowBoyLastNHandResultRspInstance = [[SCGetCowBoyLastNHandResultRsp alloc] init];
+  }
+}
++ (SCGetCowBoyLastNHandResultRsp*) defaultInstance {
+  return defaultSCGetCowBoyLastNHandResultRspInstance;
+}
+- (SCGetCowBoyLastNHandResultRsp*) defaultInstance {
+  return defaultSCGetCowBoyLastNHandResultRspInstance;
+}
+- (NSArray *)vCowBoyHandResultInfo {
+  return vCowBoyHandResultInfoArray;
+}
+- (CowBoyHandResultInfo*)vCowBoyHandResultInfoAtIndex:(NSUInteger)index {
+  return [vCowBoyHandResultInfoArray objectAtIndex:index];
+}
+- (BOOL) isInitialized {
+  if (!self.hasEErrCode) {
+    return NO;
+  }
+  if (!self.hasLGameRoomId) {
+    return NO;
+  }
+  __block BOOL isInitvCowBoyHandResultInfo = YES;
+   [self.vCowBoyHandResultInfo enumerateObjectsUsingBlock:^(CowBoyHandResultInfo *element, NSUInteger idx, BOOL *stop) {
+    if (!element.isInitialized) {
+      isInitvCowBoyHandResultInfo = NO;
+      *stop = YES;
+    }
+  }];
+  if (!isInitvCowBoyHandResultInfo) return isInitvCowBoyHandResultInfo;
+  return YES;
+}
+- (void) writeToCodedOutputStream:(PBCodedOutputStream*) output {
+  if (self.hasEErrCode) {
+    [output writeEnum:1 value:self.eErrCode];
+  }
+  if (self.hasLGameRoomId) {
+    [output writeInt64:2 value:self.lGameRoomId];
+  }
+  if (self.hasUuid) {
+    [output writeInt64:3 value:self.uuid];
+  }
+  [self.vCowBoyHandResultInfoArray enumerateObjectsUsingBlock:^(CowBoyHandResultInfo *element, NSUInteger idx, BOOL *stop) {
+    [output writeMessage:4 value:element];
+  }];
+  [self.unknownFields writeToCodedOutputStream:output];
+}
+- (SInt32) serializedSize {
+  __block SInt32 size_ = memoizedSerializedSize;
+  if (size_ != -1) {
+    return size_;
+  }
+
+  size_ = 0;
+  if (self.hasEErrCode) {
+    size_ += computeEnumSize(1, self.eErrCode);
+  }
+  if (self.hasLGameRoomId) {
+    size_ += computeInt64Size(2, self.lGameRoomId);
+  }
+  if (self.hasUuid) {
+    size_ += computeInt64Size(3, self.uuid);
+  }
+  [self.vCowBoyHandResultInfoArray enumerateObjectsUsingBlock:^(CowBoyHandResultInfo *element, NSUInteger idx, BOOL *stop) {
+    size_ += computeMessageSize(4, element);
+  }];
+  size_ += self.unknownFields.serializedSize;
+  memoizedSerializedSize = size_;
+  return size_;
+}
++ (SCGetCowBoyLastNHandResultRsp*) parseFromData:(NSData*) data {
+  return (SCGetCowBoyLastNHandResultRsp*)[[[SCGetCowBoyLastNHandResultRsp builder] mergeFromData:data] build];
+}
++ (SCGetCowBoyLastNHandResultRsp*) parseFromData:(NSData*) data extensionRegistry:(PBExtensionRegistry*) extensionRegistry {
+  return (SCGetCowBoyLastNHandResultRsp*)[[[SCGetCowBoyLastNHandResultRsp builder] mergeFromData:data extensionRegistry:extensionRegistry] build];
+}
++ (SCGetCowBoyLastNHandResultRsp*) parseFromInputStream:(NSInputStream*) input {
+  return (SCGetCowBoyLastNHandResultRsp*)[[[SCGetCowBoyLastNHandResultRsp builder] mergeFromInputStream:input] build];
+}
++ (SCGetCowBoyLastNHandResultRsp*) parseFromInputStream:(NSInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry {
+  return (SCGetCowBoyLastNHandResultRsp*)[[[SCGetCowBoyLastNHandResultRsp builder] mergeFromInputStream:input extensionRegistry:extensionRegistry] build];
+}
++ (SCGetCowBoyLastNHandResultRsp*) parseFromCodedInputStream:(PBCodedInputStream*) input {
+  return (SCGetCowBoyLastNHandResultRsp*)[[[SCGetCowBoyLastNHandResultRsp builder] mergeFromCodedInputStream:input] build];
+}
++ (SCGetCowBoyLastNHandResultRsp*) parseFromCodedInputStream:(PBCodedInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry {
+  return (SCGetCowBoyLastNHandResultRsp*)[[[SCGetCowBoyLastNHandResultRsp builder] mergeFromCodedInputStream:input extensionRegistry:extensionRegistry] build];
+}
++ (SCGetCowBoyLastNHandResultRspBuilder*) builder {
+  return [[SCGetCowBoyLastNHandResultRspBuilder alloc] init];
+}
++ (SCGetCowBoyLastNHandResultRspBuilder*) builderWithPrototype:(SCGetCowBoyLastNHandResultRsp*) prototype {
+  return [[SCGetCowBoyLastNHandResultRsp builder] mergeFrom:prototype];
+}
+- (SCGetCowBoyLastNHandResultRspBuilder*) builder {
+  return [SCGetCowBoyLastNHandResultRsp builder];
+}
+- (SCGetCowBoyLastNHandResultRspBuilder*) toBuilder {
+  return [SCGetCowBoyLastNHandResultRsp builderWithPrototype:self];
+}
+- (void) writeDescriptionTo:(NSMutableString*) output withIndent:(NSString*) indent {
+  if (self.hasEErrCode) {
+    [output appendFormat:@"%@%@: %d\n", indent, @"eErrCode", self.eErrCode];
+  }
+  if (self.hasLGameRoomId) {
+    [output appendFormat:@"%@%@: %@\n", indent, @"lGameRoomId", [NSNumber numberWithLongLong:self.lGameRoomId]];
+  }
+  if (self.hasUuid) {
+    [output appendFormat:@"%@%@: %@\n", indent, @"uuid", [NSNumber numberWithLongLong:self.uuid]];
+  }
+  [self.vCowBoyHandResultInfoArray enumerateObjectsUsingBlock:^(CowBoyHandResultInfo *element, NSUInteger idx, BOOL *stop) {
+    [output appendFormat:@"%@%@ {\n", indent, @"vCowBoyHandResultInfo"];
+    [element writeDescriptionTo:output
+                     withIndent:[NSString stringWithFormat:@"%@  ", indent]];
+    [output appendFormat:@"%@}\n", indent];
+  }];
+  [self.unknownFields writeDescriptionTo:output withIndent:indent];
+}
+- (BOOL) isEqual:(id)other {
+  if (other == self) {
+    return YES;
+  }
+  if (![other isKindOfClass:[SCGetCowBoyLastNHandResultRsp class]]) {
+    return NO;
+  }
+  SCGetCowBoyLastNHandResultRsp *otherMessage = other;
+  return
+      self.hasEErrCode == otherMessage.hasEErrCode &&
+      (!self.hasEErrCode || self.eErrCode == otherMessage.eErrCode) &&
+      self.hasLGameRoomId == otherMessage.hasLGameRoomId &&
+      (!self.hasLGameRoomId || self.lGameRoomId == otherMessage.lGameRoomId) &&
+      self.hasUuid == otherMessage.hasUuid &&
+      (!self.hasUuid || self.uuid == otherMessage.uuid) &&
+      [self.vCowBoyHandResultInfoArray isEqualToArray:otherMessage.vCowBoyHandResultInfoArray] &&
+      (self.unknownFields == otherMessage.unknownFields || (self.unknownFields != nil && [self.unknownFields isEqual:otherMessage.unknownFields]));
+}
+- (NSUInteger) hash {
+  __block NSUInteger hashCode = 7;
+  if (self.hasEErrCode) {
+    hashCode = hashCode * 31 + self.eErrCode;
+  }
+  if (self.hasLGameRoomId) {
+    hashCode = hashCode * 31 + [[NSNumber numberWithLongLong:self.lGameRoomId] hash];
+  }
+  if (self.hasUuid) {
+    hashCode = hashCode * 31 + [[NSNumber numberWithLongLong:self.uuid] hash];
+  }
+  [self.vCowBoyHandResultInfoArray enumerateObjectsUsingBlock:^(CowBoyHandResultInfo *element, NSUInteger idx, BOOL *stop) {
+    hashCode = hashCode * 31 + [element hash];
+  }];
+  hashCode = hashCode * 31 + [self.unknownFields hash];
+  return hashCode;
+}
+@end
+
+@interface SCGetCowBoyLastNHandResultRspBuilder()
+@property (strong) SCGetCowBoyLastNHandResultRsp* result;
+@end
+
+@implementation SCGetCowBoyLastNHandResultRspBuilder
+@synthesize result;
+- (id) init {
+  if ((self = [super init])) {
+    self.result = [[SCGetCowBoyLastNHandResultRsp alloc] init];
+  }
+  return self;
+}
+- (PBGeneratedMessage*) internalGetResult {
+  return result;
+}
+- (SCGetCowBoyLastNHandResultRspBuilder*) clear {
+  self.result = [[SCGetCowBoyLastNHandResultRsp alloc] init];
+  return self;
+}
+- (SCGetCowBoyLastNHandResultRspBuilder*) clone {
+  return [SCGetCowBoyLastNHandResultRsp builderWithPrototype:result];
+}
+- (SCGetCowBoyLastNHandResultRsp*) defaultInstance {
+  return [SCGetCowBoyLastNHandResultRsp defaultInstance];
+}
+- (SCGetCowBoyLastNHandResultRsp*) build {
+  [self checkInitialized];
+  return [self buildPartial];
+}
+- (SCGetCowBoyLastNHandResultRsp*) buildPartial {
+  SCGetCowBoyLastNHandResultRsp* returnMe = result;
+  self.result = nil;
+  return returnMe;
+}
+- (SCGetCowBoyLastNHandResultRspBuilder*) mergeFrom:(SCGetCowBoyLastNHandResultRsp*) other {
+  if (other == [SCGetCowBoyLastNHandResultRsp defaultInstance]) {
+    return self;
+  }
+  if (other.hasEErrCode) {
+    [self setEErrCode:other.eErrCode];
+  }
+  if (other.hasLGameRoomId) {
+    [self setLGameRoomId:other.lGameRoomId];
+  }
+  if (other.hasUuid) {
+    [self setUuid:other.uuid];
+  }
+  if (other.vCowBoyHandResultInfoArray.count > 0) {
+    if (result.vCowBoyHandResultInfoArray == nil) {
+      result.vCowBoyHandResultInfoArray = [[NSMutableArray alloc] initWithArray:other.vCowBoyHandResultInfoArray];
+    } else {
+      [result.vCowBoyHandResultInfoArray addObjectsFromArray:other.vCowBoyHandResultInfoArray];
+    }
+  }
+  [self mergeUnknownFields:other.unknownFields];
+  return self;
+}
+- (SCGetCowBoyLastNHandResultRspBuilder*) mergeFromCodedInputStream:(PBCodedInputStream*) input {
+  return [self mergeFromCodedInputStream:input extensionRegistry:[PBExtensionRegistry emptyRegistry]];
+}
+- (SCGetCowBoyLastNHandResultRspBuilder*) mergeFromCodedInputStream:(PBCodedInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry {
+  PBUnknownFieldSetBuilder* unknownFields = [PBUnknownFieldSet builderWithUnknownFields:self.unknownFields];
+  while (YES) {
+    SInt32 tag = [input readTag];
+    switch (tag) {
+      case 0:
+        [self setUnknownFields:[unknownFields build]];
+        return self;
+      default: {
+        if (![self parseUnknownField:input unknownFields:unknownFields extensionRegistry:extensionRegistry tag:tag]) {
+          [self setUnknownFields:[unknownFields build]];
+          return self;
+        }
+        break;
+      }
+      case 8: {
+        ERROR_CODE_TYPE value = (ERROR_CODE_TYPE)[input readEnum];
+        if (ERROR_CODE_TYPEIsValidValue(value)) {
+          [self setEErrCode:value];
+        } else {
+          [unknownFields mergeVarintField:1 value:value];
+        }
+        break;
+      }
+      case 16: {
+        [self setLGameRoomId:[input readInt64]];
+        break;
+      }
+      case 24: {
+        [self setUuid:[input readInt64]];
+        break;
+      }
+      case 34: {
+        CowBoyHandResultInfoBuilder* subBuilder = [CowBoyHandResultInfo builder];
+        [input readMessage:subBuilder extensionRegistry:extensionRegistry];
+        [self addVCowBoyHandResultInfo:[subBuilder buildPartial]];
+        break;
+      }
+    }
+  }
+}
+- (BOOL) hasEErrCode {
+  return result.hasEErrCode;
+}
+- (ERROR_CODE_TYPE) eErrCode {
+  return result.eErrCode;
+}
+- (SCGetCowBoyLastNHandResultRspBuilder*) setEErrCode:(ERROR_CODE_TYPE) value {
+  result.hasEErrCode = YES;
+  result.eErrCode = value;
+  return self;
+}
+- (SCGetCowBoyLastNHandResultRspBuilder*) clearEErrCode {
+  result.hasEErrCode = NO;
+  result.eErrCode = ERROR_CODE_TYPEErrorCodeTypeSuccess;
+  return self;
+}
+- (BOOL) hasLGameRoomId {
+  return result.hasLGameRoomId;
+}
+- (SInt64) lGameRoomId {
+  return result.lGameRoomId;
+}
+- (SCGetCowBoyLastNHandResultRspBuilder*) setLGameRoomId:(SInt64) value {
+  result.hasLGameRoomId = YES;
+  result.lGameRoomId = value;
+  return self;
+}
+- (SCGetCowBoyLastNHandResultRspBuilder*) clearLGameRoomId {
+  result.hasLGameRoomId = NO;
+  result.lGameRoomId = 0L;
+  return self;
+}
+- (BOOL) hasUuid {
+  return result.hasUuid;
+}
+- (SInt64) uuid {
+  return result.uuid;
+}
+- (SCGetCowBoyLastNHandResultRspBuilder*) setUuid:(SInt64) value {
+  result.hasUuid = YES;
+  result.uuid = value;
+  return self;
+}
+- (SCGetCowBoyLastNHandResultRspBuilder*) clearUuid {
+  result.hasUuid = NO;
+  result.uuid = 0L;
+  return self;
+}
+- (NSMutableArray *)vCowBoyHandResultInfo {
+  return result.vCowBoyHandResultInfoArray;
+}
+- (CowBoyHandResultInfo*)vCowBoyHandResultInfoAtIndex:(NSUInteger)index {
+  return [result vCowBoyHandResultInfoAtIndex:index];
+}
+- (SCGetCowBoyLastNHandResultRspBuilder *)addVCowBoyHandResultInfo:(CowBoyHandResultInfo*)value {
+  if (result.vCowBoyHandResultInfoArray == nil) {
+    result.vCowBoyHandResultInfoArray = [[NSMutableArray alloc]init];
+  }
+  [result.vCowBoyHandResultInfoArray addObject:value];
+  return self;
+}
+- (SCGetCowBoyLastNHandResultRspBuilder *)setVCowBoyHandResultInfoArray:(NSArray *)array {
+  result.vCowBoyHandResultInfoArray = [[NSMutableArray alloc]initWithArray:array];
+  return self;
+}
+- (SCGetCowBoyLastNHandResultRspBuilder *)clearVCowBoyHandResultInfo {
+  result.vCowBoyHandResultInfoArray = nil;
   return self;
 }
 @end
