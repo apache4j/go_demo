@@ -89,6 +89,8 @@ message GetFlopLottoGameInfoLiveResponse{
     optional FlopLottoRoundHistory stLastFlopLottoRoundHistory = 2; // 上一轮游戏历史
     required ERROR_CODE_TYPE eErrorCodeType = 3;
     optional int64 LBuyinClubId = 4; // 玩家买入俱乐部
+    optional int64 lCoinBalance = 5; // 游戏币余额
+    optional int64 lCreditBalance = 6; // 联盟币余额
 }
 
 // 拉取历史数据  不分页
