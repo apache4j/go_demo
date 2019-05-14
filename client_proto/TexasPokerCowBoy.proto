@@ -118,6 +118,7 @@ message CowBoyHandResultInfo{
     optional int64 lhandId = 1;                                         // 手数ID
     required WIN_STATE eWinState = 2;                                   // 胜负状态
     required CARD_TYPE eWinCardType = 3;                                // 胜利者牌型
+    repeated HAND_CARD_TYPE eHandCardType = 4;                          // 手牌类型  
 }
 
 // 牛仔(CowBoy)玩家数据
