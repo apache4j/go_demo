@@ -398,6 +398,35 @@ message SCCallBankRsp{
     optional CowBoyUserGameInfoNet stSelfCowBoyUserGameInfoNet = 5; // 玩家本人的信息
 }
 
+// 查询牛仔路图
+message CSGetCowBoyRoadMap{
+    required int64 lGameRoomId = 1;                                 // 牌局ID
+    optional int64 uuid = 2;                                        // 执行操作的玩家的uuid
+    optional int32 iHandCount = 3;                                  // 需要最后N手的手牌信息
+}
+
+message SCGetCowBoyRoadMapRsp{
+    required ERROR_CODE_TYPE eErrCode = 1;                          // 错误码
+    required int64 lGameRoomId = 2;                                 // 牌局ID
+    optional int64 uuid = 3;                                        // 执行操作的玩家的uuid
+    repeated CowBoyHandResultInfo vCowBoyHandResultInfo = 4;        // 每手胜负
+    optional CowBoyBetPositionStatistics stCowBoyBetPositionStatistics = 5;//命中区域统计
+}
+
+// 查询最后N手手牌
+message CSGetCowBoyLastNHandResult{
+    required int64 lGameRoomId = 1;                                 // 牌局ID
+    optional int64 uuid = 2;                                        // 执行操作的玩家的uuid
+    optional int32 iHandCount = 3;                                  // 需要最后N手的手牌信息
+}
+
+message SCGetCowBoyLastNHandResultRsp{
+    required ERROR_CODE_TYPE eErrCode = 1;                          // 错误码
+    required int64 lGameRoomId = 2;                                 // 牌局ID
+    optional int64 uuid = 3;                                        // 执行操作的玩家的uuid
+    repeated CowBoyHandResultInfo vCowBoyHandResultInfo = 4;        // 每手胜负
+}
+
 // 取消上庄排队
 message CSCancelCallBank{
     required int64 uuid = 1;                                        // 申请取消排队上庄的玩家uuid

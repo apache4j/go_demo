@@ -426,6 +426,9 @@ enum TEXAS_CMD{
     Cmd_CSGetPokerBullHandResultByRoomId = 429;            // 查询某个房间全部的牌谱信息
     Cmd_CSSetUserLBuyinClubId = 430;                       // 野保险设置玩家买入俱乐部
 
+    Cmd_CSGetCowBoyRoadMap = 431;                          // 查询牛仔路图
+    Cmd_CSGetCowBoyLastNHandResult = 432;                  // 查询牛仔最后N手手牌
+
     Cmd_SCRegisterRsp = 1001;			                //用户注册返回包
     Cmd_SCUploadPhoneNumberRsp = 1002;         			//用户登录返回包
     Cmd_SCUploadVerifyCodeRsp = 1003;        		    //获取大厅信息返回包
@@ -840,7 +843,8 @@ enum TEXAS_CMD{
     Cmd_SCGetPokerBullHandResultByRoomIdRsp = 10429;           // 查询某个房间全部的牌谱信息
     Cmd_SCSetUserLBuyinClubIdRsp = 10430;                       // 野保险设置玩家买入俱乐部
     
-
+    Cmd_SCGetCowBoyRoadMap = 10431;                          // 查询牛仔路图
+    Cmd_SCGetCowBoyLastNHandResult = 10432;                  // 查询牛仔最后N手手牌
 
     //小游戏
     Cmd_CSMiniGameStart = 9000;           //游戏开始命令，请求5张牌
