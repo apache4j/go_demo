@@ -435,6 +435,7 @@ message PushFlopLottoLiveInfoRequest{
     optional int64 lRound = 4;                      //当前轮次
     optional UserBaseInfoNet stUserInfo = 5;        //用户基本信息
     optional int64 betUuid = 6;                           //下注玩家的uuid
+    repeated FLOP_PATTERN_TYPE vLimitedFlopPatternTypes = 7; // 本轮已限红牌型，仅针对联盟币
 }
 message PushFlopLottoLiveInfoResponse{
     required ERROR_CODE_TYPE eErrCode = 1;
