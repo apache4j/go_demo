@@ -1764,6 +1764,7 @@ BOOL FLOP_LOTTO_BET_CURRENCYIsValidValue(FLOP_LOTTO_BET_CURRENCY value);
   SInt64 lRound;
   UserBaseInfoNet* stUserInfo;
   NSMutableArray * vFlopLottoBetInfosArray;
+  PBAppendableArray * vLimitedFlopPatternTypesArray;
 }
 - (BOOL) hasLRoomId;
 - (BOOL) hasLUuid;
@@ -1774,7 +1775,9 @@ BOOL FLOP_LOTTO_BET_CURRENCYIsValidValue(FLOP_LOTTO_BET_CURRENCY value);
 @property (readonly) SInt64 lUuid;
 @property (readonly) SInt64 lRound;
 @property (readonly, strong) UserBaseInfoNet* stUserInfo;
+@property (readonly, strong) PBArray * vLimitedFlopPatternTypes;
 - (FlopLottoBetAction*)vFlopLottoBetInfosAtIndex:(NSUInteger)index;
+- (FLOP_PATTERN_TYPE)vLimitedFlopPatternTypesAtIndex:(NSUInteger)index;
 
 + (SCPushFlopLottoLiveInfo*) defaultInstance;
 - (SCPushFlopLottoLiveInfo*) defaultInstance;
@@ -1838,6 +1841,13 @@ BOOL FLOP_LOTTO_BET_CURRENCYIsValidValue(FLOP_LOTTO_BET_CURRENCY value);
 - (SCPushFlopLottoLiveInfoBuilder*) setStUserInfoBuilder:(UserBaseInfoNetBuilder*) builderForValue;
 - (SCPushFlopLottoLiveInfoBuilder*) mergeStUserInfo:(UserBaseInfoNet*) value;
 - (SCPushFlopLottoLiveInfoBuilder*) clearStUserInfo;
+
+- (PBAppendableArray *)vLimitedFlopPatternTypes;
+- (FLOP_PATTERN_TYPE)vLimitedFlopPatternTypesAtIndex:(NSUInteger)index;
+- (SCPushFlopLottoLiveInfoBuilder *)addVLimitedFlopPatternTypes:(FLOP_PATTERN_TYPE)value;
+- (SCPushFlopLottoLiveInfoBuilder *)setVLimitedFlopPatternTypesArray:(NSArray *)array;
+- (SCPushFlopLottoLiveInfoBuilder *)setVLimitedFlopPatternTypesValues:(const FLOP_PATTERN_TYPE *)values count:(NSUInteger)count;
+- (SCPushFlopLottoLiveInfoBuilder *)clearVLimitedFlopPatternTypes;
 @end
 
 @interface CSPushFlopLottoLiveInfoRsp : PBGeneratedMessage {
