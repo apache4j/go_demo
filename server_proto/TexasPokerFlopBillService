@@ -45,7 +45,7 @@ message ClearFlopRoomResponse{
 };
 
 
-service CrbBillService {
+service FlopBillService {
     rpc betInFlopGame(BetInFlopGameRequest) returns (BetInFlopGameResponse);                                 // 在房间中买入
     rpc setFlopGameOverTag(SetFlopGameOverTagRequest) returns (SetFlopGameOverTagResponse);                                 // 设置已经结束标示, 并入库最大分值、总手数
     // 维护接口
