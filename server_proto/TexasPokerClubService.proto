@@ -1466,6 +1466,15 @@ message RemoveCreditClubInfoMemoryDebugResponse
     optional int64 lClubID = 2;                                         //clubid
 }
 
+
+message SetDebugActionRequest{
+    optional int32  bOpen=1;                                    // 1打开 0关闭
+    optional int32  iType = 2;                                  //1 联盟加俱乐部是否清除俱乐部内存  
+}
+message SetDebugActionResponse{
+    required int32 iErrorCode = 1;                                      //成功码
+}
+
 //授信debug
 message RemoveCreditLeagueInfoMemoryDebugRequest
 {
@@ -1725,6 +1734,7 @@ service ClubService {
     rpc debugGetCreditLeagueInfo(DebugGetCreditLeagueInfoRequest) returns(DebugGetCreditLeagueInfoResponse);
     rpc systemUpdateUserCredit(SystemUpdateUserCreditRequest) returns(SystemUpdateUserCreditResponse);
     rpc systemUpdateLeagueCredit(SystemUpdateLeagueCreditRequest) returns(SystemUpdateLeagueCreditResponse);
+    rpc setDebugAction(SetDebugActionRequest)returns(SetDebugActionResponse);
 };
 
 option java_generic_services = true;
