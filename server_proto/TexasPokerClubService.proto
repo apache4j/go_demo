@@ -1396,6 +1396,7 @@ message SetLottoOverRequest{
 
 message SetLottoOverResponse{
     required int32 iErrorCode = 1;                                  // 内部唯一标识，未注册填0
+    repeated LottoDispathInfo stLottoDispathInfos = 5 ;             // 玩家账单信息
 };
 
 
