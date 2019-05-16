@@ -1391,6 +1391,7 @@ message SetLottoOverRequest{
     optional string sRoomName = 2;                                  
     optional int64  lLeagueID = 3 ;                                 
     optional int64 lTotalgamenum = 4;                               // 总手数
+    repeated LottoDispathInfo stLottoDispathInfos = 5 ;             // 玩家账单信息
 };
 
 message SetLottoOverResponse{
