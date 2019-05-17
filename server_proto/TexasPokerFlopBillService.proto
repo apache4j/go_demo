@@ -1,0 +1,74 @@
+import "client_proto/TexasPokerCommon.proto";
+
+import "server_proto/TexasPokerClubService.proto";
+package texaspoker;
+
+option java_package = "com.texaspoker.moment";
+option java_outer_classname = "TexasPokerFlopBillService";
+
+
+
+
+
+message BetInFlopGameRequest{
+    required int64 uuid= 1;
+    optional int64 lLeagueID= 2;
+    optional int64 lClubID= 3;
+    optional int64 lDcredit = 4;                                       //下注值                                 
+    optional int64 lRoomID = 6;                                        //房间id
+    optional int64 lHandID = 7;                                        //手术id
+    optional GAME_ROOM_TYPE eGameRoomType = 8;                         //游戏类型
+    optional string sRoomName=10;                                      //房间id
+}
+message BetInFlopGameResponse{
+     required ERROR_CODE_TYPE eErrorCode = 1;                            //错误码  是否冻结
+}
+
+message SetFlopGameOverTagRequest{
+    required int64 lRoomID =  1;                                    
+    optional string sRoomName = 2;                                  
+    optional int64  lLeagueID = 3 ;                                 
+    optional int64 lTotalgamenum = 4;                               // 总手数
+}
+message SetFlopGameOverTagResponse{
+    required int32 iErrorCode = 1;                                  // 内部唯一标识，未注册填0
+}
+
+
+message FlopBillDispatchRequest{
+    optional int64 lLeagueID= 1;
+    optional int64 lRoomID= 2;
+    optional string sRoomName = 3;
+    optional int64  lHandID = 4;
+    optional int32  iGameRoomType=5;    
+    repeated LottoDispathInfo stLottoDispathInfos = 6;
+}
+message FlopBillDispatchResponse{
+    required int32 iErrorCode = 1;                                    //成功码 0成功
+    repeated LottoDispathInfo stLottoDispathInfos = 2;
+}
+
+
+
+
+//维护接口
+message ClearFlopRoomRequest{
+    repeated int64 vBillIDs = 1;                                     // 只清理结束内存
+};
+
+message ClearFlopRoomResponse{
+    required int32 iErrorCode = 1;                                   // 内部唯一标识，未注册填0
+};
+
+
+service FlopBillService {
+    rpc betInFlopGame(BetInFlopGameRequest) returns (BetInFlopGameResponse);                                 // 在房间中买入
+    rpc setFlopGameOverTag(SetFlopGameOverTagRequest) returns (SetFlopGameOverTagResponse);                  // 设置已经结束标示, 并入库最大分值、总手数
+    rpc flopBillDispatch(FlopBillDispatchRequest) returns(FlopBillDispatchResponse);
+    // 维护接口
+    rpc clearFlopRoom(ClearFlopRoomRequest) returns (ClearFlopRoomResponse);
+};
+
+
+
+option java_generic_services = true;

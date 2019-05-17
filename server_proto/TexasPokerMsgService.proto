@@ -435,6 +435,7 @@ message PushFlopLottoLiveInfoRequest{
     optional int64 lRound = 4;                      //当前轮次
     optional UserBaseInfoNet stUserInfo = 5;        //用户基本信息
     optional int64 betUuid = 6;                           //下注玩家的uuid
+    repeated FLOP_PATTERN_TYPE vLimitedFlopPatternTypes = 7; // 本轮已限红牌型，仅针对联盟币
 }
 message PushFlopLottoLiveInfoResponse{
     required ERROR_CODE_TYPE eErrCode = 1;
@@ -448,6 +449,17 @@ message PushFlopLottoLiveInfoLiteRequest{
     required int64 lCreditBalance = 5; // 联盟币总下注
 }
 message PushFlopLottoLiveInfoLiteResponse{
+    required ERROR_CODE_TYPE eErrCode = 1;
+}
+
+message PushFlopLottoBarrageRequest{
+    required int64 lMsgID=1;   //消息id，用以确定消息唯一性 暂定时间戳
+    required int64 lRoomId = 2;
+    repeated string vMsgs = 3;      //消息集合
+    repeated int64 vUuids = 4;      //接收消息的玩家uuid集合
+}
+
+message PushFlopLottoBarrageResponse{
     required ERROR_CODE_TYPE eErrCode = 1;
 }
 
@@ -511,6 +523,7 @@ service MsgService {
     rpc pushFlopLottoGameState(PushFlopLottoGameStateRequest) returns (PushFlopLottoGameStateResponse);// 下发游戏状态
     rpc pushFlopLottoLiveInfo(PushFlopLottoLiveInfoRequest) returns (PushFlopLottoLiveInfoResponse);//下注动作下发，适于在桌且开启弹窗时
     rpc pushFlopLottoLiveInfoLite(PushFlopLottoLiveInfoLiteRequest) returns (PushFlopLottoLiveInfoLiteResponse);// 精简信息下发，适于在桌且关闭弹窗时
+    rpc pushFlopLottoBarrage(PushFlopLottoBarrageRequest) returns (PushFlopLottoBarrageResponse);//牌局弹幕下发
 };
 
 option java_generic_services = true;

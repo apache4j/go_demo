@@ -1206,11 +1206,15 @@ BOOL FLOP_LOTTO_BET_CURRENCYIsValidValue(FLOP_LOTTO_BET_CURRENCY value);
 @private
   BOOL hasLbuyinClubId_:1;
   BOOL hasLRoomId_:1;
+  BOOL hasLCoinBalance_:1;
+  BOOL hasLCreditBalance_:1;
   BOOL hasStFlopLottoGameInfoLive_:1;
   BOOL hasStLastFlopLottoRoundHistory_:1;
   BOOL hasEErrCode_:1;
   SInt64 lbuyinClubId;
   SInt64 lRoomId;
+  SInt64 lCoinBalance;
+  SInt64 lCreditBalance;
   FlopLottoGameInfoLive* stFlopLottoGameInfoLive;
   FlopLottoRoundHistory* stLastFlopLottoRoundHistory;
   ERROR_CODE_TYPE eErrCode;
@@ -1220,11 +1224,15 @@ BOOL FLOP_LOTTO_BET_CURRENCYIsValidValue(FLOP_LOTTO_BET_CURRENCY value);
 - (BOOL) hasEErrCode;
 - (BOOL) hasLbuyinClubId;
 - (BOOL) hasLRoomId;
+- (BOOL) hasLCoinBalance;
+- (BOOL) hasLCreditBalance;
 @property (readonly, strong) FlopLottoGameInfoLive* stFlopLottoGameInfoLive;
 @property (readonly, strong) FlopLottoRoundHistory* stLastFlopLottoRoundHistory;
 @property (readonly) ERROR_CODE_TYPE eErrCode;
 @property (readonly) SInt64 lbuyinClubId;
 @property (readonly) SInt64 lRoomId;
+@property (readonly) SInt64 lCoinBalance;
+@property (readonly) SInt64 lCreditBalance;
 
 + (SCGetFlopLottoGameInfoLiveRsp*) defaultInstance;
 - (SCGetFlopLottoGameInfoLiveRsp*) defaultInstance;
@@ -1289,6 +1297,16 @@ BOOL FLOP_LOTTO_BET_CURRENCYIsValidValue(FLOP_LOTTO_BET_CURRENCY value);
 - (SInt64) lRoomId;
 - (SCGetFlopLottoGameInfoLiveRspBuilder*) setLRoomId:(SInt64) value;
 - (SCGetFlopLottoGameInfoLiveRspBuilder*) clearLRoomId;
+
+- (BOOL) hasLCoinBalance;
+- (SInt64) lCoinBalance;
+- (SCGetFlopLottoGameInfoLiveRspBuilder*) setLCoinBalance:(SInt64) value;
+- (SCGetFlopLottoGameInfoLiveRspBuilder*) clearLCoinBalance;
+
+- (BOOL) hasLCreditBalance;
+- (SInt64) lCreditBalance;
+- (SCGetFlopLottoGameInfoLiveRspBuilder*) setLCreditBalance:(SInt64) value;
+- (SCGetFlopLottoGameInfoLiveRspBuilder*) clearLCreditBalance;
 @end
 
 @interface CSGetFlopLottoHistoryGames : PBGeneratedMessage {
@@ -1746,6 +1764,7 @@ BOOL FLOP_LOTTO_BET_CURRENCYIsValidValue(FLOP_LOTTO_BET_CURRENCY value);
   SInt64 lRound;
   UserBaseInfoNet* stUserInfo;
   NSMutableArray * vFlopLottoBetInfosArray;
+  PBAppendableArray * vLimitedFlopPatternTypesArray;
 }
 - (BOOL) hasLRoomId;
 - (BOOL) hasLUuid;
@@ -1756,7 +1775,9 @@ BOOL FLOP_LOTTO_BET_CURRENCYIsValidValue(FLOP_LOTTO_BET_CURRENCY value);
 @property (readonly) SInt64 lUuid;
 @property (readonly) SInt64 lRound;
 @property (readonly, strong) UserBaseInfoNet* stUserInfo;
+@property (readonly, strong) PBArray * vLimitedFlopPatternTypes;
 - (FlopLottoBetAction*)vFlopLottoBetInfosAtIndex:(NSUInteger)index;
+- (FLOP_PATTERN_TYPE)vLimitedFlopPatternTypesAtIndex:(NSUInteger)index;
 
 + (SCPushFlopLottoLiveInfo*) defaultInstance;
 - (SCPushFlopLottoLiveInfo*) defaultInstance;
@@ -1820,6 +1841,13 @@ BOOL FLOP_LOTTO_BET_CURRENCYIsValidValue(FLOP_LOTTO_BET_CURRENCY value);
 - (SCPushFlopLottoLiveInfoBuilder*) setStUserInfoBuilder:(UserBaseInfoNetBuilder*) builderForValue;
 - (SCPushFlopLottoLiveInfoBuilder*) mergeStUserInfo:(UserBaseInfoNet*) value;
 - (SCPushFlopLottoLiveInfoBuilder*) clearStUserInfo;
+
+- (PBAppendableArray *)vLimitedFlopPatternTypes;
+- (FLOP_PATTERN_TYPE)vLimitedFlopPatternTypesAtIndex:(NSUInteger)index;
+- (SCPushFlopLottoLiveInfoBuilder *)addVLimitedFlopPatternTypes:(FLOP_PATTERN_TYPE)value;
+- (SCPushFlopLottoLiveInfoBuilder *)setVLimitedFlopPatternTypesArray:(NSArray *)array;
+- (SCPushFlopLottoLiveInfoBuilder *)setVLimitedFlopPatternTypesValues:(const FLOP_PATTERN_TYPE *)values count:(NSUInteger)count;
+- (SCPushFlopLottoLiveInfoBuilder *)clearVLimitedFlopPatternTypes;
 @end
 
 @interface CSPushFlopLottoLiveInfoRsp : PBGeneratedMessage {

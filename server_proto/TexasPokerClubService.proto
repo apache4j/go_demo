@@ -1391,10 +1391,12 @@ message SetLottoOverRequest{
     optional string sRoomName = 2;                                  
     optional int64  lLeagueID = 3 ;                                 
     optional int64 lTotalgamenum = 4;                               // 总手数
+    repeated LottoDispathInfo stLottoDispathInfos = 5 ;             // 玩家账单信息
 };
 
 message SetLottoOverResponse{
     required int32 iErrorCode = 1;                                  // 内部唯一标识，未注册填0
+    repeated LottoDispathInfo stLottoDispathInfos = 5 ;             // 玩家账单信息
 };
 
 
@@ -1464,6 +1466,15 @@ message RemoveCreditClubInfoMemoryDebugResponse
 {
     required int32 iErrorCode = 1;                                      //成功码
     optional int64 lClubID = 2;                                         //clubid
+}
+
+
+message SetDebugActionRequest{
+    optional int32  bOpen=1;                                    // 1打开 0关闭
+    optional int32  iType = 2;                                  //1 联盟加俱乐部是否清除俱乐部内存  
+}
+message SetDebugActionResponse{
+    required int32 iErrorCode = 1;                                      //成功码
 }
 
 //授信debug
@@ -1725,6 +1736,7 @@ service ClubService {
     rpc debugGetCreditLeagueInfo(DebugGetCreditLeagueInfoRequest) returns(DebugGetCreditLeagueInfoResponse);
     rpc systemUpdateUserCredit(SystemUpdateUserCreditRequest) returns(SystemUpdateUserCreditResponse);
     rpc systemUpdateLeagueCredit(SystemUpdateLeagueCreditRequest) returns(SystemUpdateLeagueCreditResponse);
+    rpc setDebugAction(SetDebugActionRequest)returns(SetDebugActionResponse);
 };
 
 option java_generic_services = true;

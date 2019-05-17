@@ -4835,6 +4835,8 @@ static CSGetFlopLottoGameInfoLive* defaultCSGetFlopLottoGameInfoLiveInstance = n
 @property ERROR_CODE_TYPE eErrCode;
 @property SInt64 lbuyinClubId;
 @property SInt64 lRoomId;
+@property SInt64 lCoinBalance;
+@property SInt64 lCreditBalance;
 @end
 
 @implementation SCGetFlopLottoGameInfoLiveRsp
@@ -4874,6 +4876,20 @@ static CSGetFlopLottoGameInfoLive* defaultCSGetFlopLottoGameInfoLiveInstance = n
   hasLRoomId_ = !!value_;
 }
 @synthesize lRoomId;
+- (BOOL) hasLCoinBalance {
+  return !!hasLCoinBalance_;
+}
+- (void) setHasLCoinBalance:(BOOL) value_ {
+  hasLCoinBalance_ = !!value_;
+}
+@synthesize lCoinBalance;
+- (BOOL) hasLCreditBalance {
+  return !!hasLCreditBalance_;
+}
+- (void) setHasLCreditBalance:(BOOL) value_ {
+  hasLCreditBalance_ = !!value_;
+}
+@synthesize lCreditBalance;
 - (id) init {
   if ((self = [super init])) {
     self.stFlopLottoGameInfoLive = [FlopLottoGameInfoLive defaultInstance];
@@ -4881,6 +4897,8 @@ static CSGetFlopLottoGameInfoLive* defaultCSGetFlopLottoGameInfoLiveInstance = n
     self.eErrCode = ERROR_CODE_TYPEErrorCodeTypeSuccess;
     self.lbuyinClubId = 0L;
     self.lRoomId = 0L;
+    self.lCoinBalance = 0L;
+    self.lCreditBalance = 0L;
   }
   return self;
 }
@@ -4926,6 +4944,12 @@ static SCGetFlopLottoGameInfoLiveRsp* defaultSCGetFlopLottoGameInfoLiveRspInstan
   if (self.hasLRoomId) {
     [output writeInt64:5 value:self.lRoomId];
   }
+  if (self.hasLCoinBalance) {
+    [output writeInt64:6 value:self.lCoinBalance];
+  }
+  if (self.hasLCreditBalance) {
+    [output writeInt64:7 value:self.lCreditBalance];
+  }
   [self.unknownFields writeToCodedOutputStream:output];
 }
 - (SInt32) serializedSize {
@@ -4949,6 +4973,12 @@ static SCGetFlopLottoGameInfoLiveRsp* defaultSCGetFlopLottoGameInfoLiveRspInstan
   }
   if (self.hasLRoomId) {
     size_ += computeInt64Size(5, self.lRoomId);
+  }
+  if (self.hasLCoinBalance) {
+    size_ += computeInt64Size(6, self.lCoinBalance);
+  }
+  if (self.hasLCreditBalance) {
+    size_ += computeInt64Size(7, self.lCreditBalance);
   }
   size_ += self.unknownFields.serializedSize;
   memoizedSerializedSize = size_;
@@ -5006,6 +5036,12 @@ static SCGetFlopLottoGameInfoLiveRsp* defaultSCGetFlopLottoGameInfoLiveRspInstan
   if (self.hasLRoomId) {
     [output appendFormat:@"%@%@: %@\n", indent, @"lRoomId", [NSNumber numberWithLongLong:self.lRoomId]];
   }
+  if (self.hasLCoinBalance) {
+    [output appendFormat:@"%@%@: %@\n", indent, @"lCoinBalance", [NSNumber numberWithLongLong:self.lCoinBalance]];
+  }
+  if (self.hasLCreditBalance) {
+    [output appendFormat:@"%@%@: %@\n", indent, @"lCreditBalance", [NSNumber numberWithLongLong:self.lCreditBalance]];
+  }
   [self.unknownFields writeDescriptionTo:output withIndent:indent];
 }
 - (BOOL) isEqual:(id)other {
@@ -5027,6 +5063,10 @@ static SCGetFlopLottoGameInfoLiveRsp* defaultSCGetFlopLottoGameInfoLiveRspInstan
       (!self.hasLbuyinClubId || self.lbuyinClubId == otherMessage.lbuyinClubId) &&
       self.hasLRoomId == otherMessage.hasLRoomId &&
       (!self.hasLRoomId || self.lRoomId == otherMessage.lRoomId) &&
+      self.hasLCoinBalance == otherMessage.hasLCoinBalance &&
+      (!self.hasLCoinBalance || self.lCoinBalance == otherMessage.lCoinBalance) &&
+      self.hasLCreditBalance == otherMessage.hasLCreditBalance &&
+      (!self.hasLCreditBalance || self.lCreditBalance == otherMessage.lCreditBalance) &&
       (self.unknownFields == otherMessage.unknownFields || (self.unknownFields != nil && [self.unknownFields isEqual:otherMessage.unknownFields]));
 }
 - (NSUInteger) hash {
@@ -5045,6 +5085,12 @@ static SCGetFlopLottoGameInfoLiveRsp* defaultSCGetFlopLottoGameInfoLiveRspInstan
   }
   if (self.hasLRoomId) {
     hashCode = hashCode * 31 + [[NSNumber numberWithLongLong:self.lRoomId] hash];
+  }
+  if (self.hasLCoinBalance) {
+    hashCode = hashCode * 31 + [[NSNumber numberWithLongLong:self.lCoinBalance] hash];
+  }
+  if (self.hasLCreditBalance) {
+    hashCode = hashCode * 31 + [[NSNumber numberWithLongLong:self.lCreditBalance] hash];
   }
   hashCode = hashCode * 31 + [self.unknownFields hash];
   return hashCode;
@@ -5104,6 +5150,12 @@ static SCGetFlopLottoGameInfoLiveRsp* defaultSCGetFlopLottoGameInfoLiveRspInstan
   if (other.hasLRoomId) {
     [self setLRoomId:other.lRoomId];
   }
+  if (other.hasLCoinBalance) {
+    [self setLCoinBalance:other.lCoinBalance];
+  }
+  if (other.hasLCreditBalance) {
+    [self setLCreditBalance:other.lCreditBalance];
+  }
   [self mergeUnknownFields:other.unknownFields];
   return self;
 }
@@ -5158,6 +5210,14 @@ static SCGetFlopLottoGameInfoLiveRsp* defaultSCGetFlopLottoGameInfoLiveRspInstan
       }
       case 40: {
         [self setLRoomId:[input readInt64]];
+        break;
+      }
+      case 48: {
+        [self setLCoinBalance:[input readInt64]];
+        break;
+      }
+      case 56: {
+        [self setLCreditBalance:[input readInt64]];
         break;
       }
     }
@@ -5269,6 +5329,38 @@ static SCGetFlopLottoGameInfoLiveRsp* defaultSCGetFlopLottoGameInfoLiveRspInstan
 - (SCGetFlopLottoGameInfoLiveRspBuilder*) clearLRoomId {
   result.hasLRoomId = NO;
   result.lRoomId = 0L;
+  return self;
+}
+- (BOOL) hasLCoinBalance {
+  return result.hasLCoinBalance;
+}
+- (SInt64) lCoinBalance {
+  return result.lCoinBalance;
+}
+- (SCGetFlopLottoGameInfoLiveRspBuilder*) setLCoinBalance:(SInt64) value {
+  result.hasLCoinBalance = YES;
+  result.lCoinBalance = value;
+  return self;
+}
+- (SCGetFlopLottoGameInfoLiveRspBuilder*) clearLCoinBalance {
+  result.hasLCoinBalance = NO;
+  result.lCoinBalance = 0L;
+  return self;
+}
+- (BOOL) hasLCreditBalance {
+  return result.hasLCreditBalance;
+}
+- (SInt64) lCreditBalance {
+  return result.lCreditBalance;
+}
+- (SCGetFlopLottoGameInfoLiveRspBuilder*) setLCreditBalance:(SInt64) value {
+  result.hasLCreditBalance = YES;
+  result.lCreditBalance = value;
+  return self;
+}
+- (SCGetFlopLottoGameInfoLiveRspBuilder*) clearLCreditBalance {
+  result.hasLCreditBalance = NO;
+  result.lCreditBalance = 0L;
   return self;
 }
 @end
@@ -7471,6 +7563,7 @@ static CSPushFlopLottoGameStateRsp* defaultCSPushFlopLottoGameStateRspInstance =
 @property SInt64 lUuid;
 @property SInt64 lRound;
 @property (strong) UserBaseInfoNet* stUserInfo;
+@property (strong) PBAppendableArray * vLimitedFlopPatternTypesArray;
 @end
 
 @implementation SCPushFlopLottoLiveInfo
@@ -7505,6 +7598,8 @@ static CSPushFlopLottoGameStateRsp* defaultCSPushFlopLottoGameStateRspInstance =
   hasStUserInfo_ = !!value_;
 }
 @synthesize stUserInfo;
+@synthesize vLimitedFlopPatternTypesArray;
+@dynamic vLimitedFlopPatternTypes;
 - (id) init {
   if ((self = [super init])) {
     self.lRoomId = 0L;
@@ -7531,6 +7626,12 @@ static SCPushFlopLottoLiveInfo* defaultSCPushFlopLottoLiveInfoInstance = nil;
 }
 - (FlopLottoBetAction*)vFlopLottoBetInfosAtIndex:(NSUInteger)index {
   return [vFlopLottoBetInfosArray objectAtIndex:index];
+}
+- (PBArray *)vLimitedFlopPatternTypes {
+  return vLimitedFlopPatternTypesArray;
+}
+- (FLOP_PATTERN_TYPE)vLimitedFlopPatternTypesAtIndex:(NSUInteger)index {
+  return (FLOP_PATTERN_TYPE)[vLimitedFlopPatternTypesArray enumAtIndex:index];
 }
 - (BOOL) isInitialized {
   if (!self.hasLRoomId) {
@@ -7570,6 +7671,11 @@ static SCPushFlopLottoLiveInfo* defaultSCPushFlopLottoLiveInfoInstance = nil;
   if (self.hasStUserInfo) {
     [output writeMessage:5 value:self.stUserInfo];
   }
+  const NSUInteger vLimitedFlopPatternTypesArrayCount = self.vLimitedFlopPatternTypesArray.count;
+  const FLOP_PATTERN_TYPE *vLimitedFlopPatternTypesArrayValues = (const FLOP_PATTERN_TYPE *)self.vLimitedFlopPatternTypesArray.data;
+  for (NSUInteger i = 0; i < vLimitedFlopPatternTypesArrayCount; ++i) {
+    [output writeEnum:6 value:vLimitedFlopPatternTypesArrayValues[i]];
+  }
   [self.unknownFields writeToCodedOutputStream:output];
 }
 - (SInt32) serializedSize {
@@ -7593,6 +7699,16 @@ static SCPushFlopLottoLiveInfo* defaultSCPushFlopLottoLiveInfoInstance = nil;
   }
   if (self.hasStUserInfo) {
     size_ += computeMessageSize(5, self.stUserInfo);
+  }
+  {
+    SInt32 dataSize = 0;
+    const NSUInteger count = self.vLimitedFlopPatternTypesArray.count;
+    const FLOP_PATTERN_TYPE *values = (const FLOP_PATTERN_TYPE *)self.vLimitedFlopPatternTypesArray.data;
+    for (NSUInteger i = 0; i < count; ++i) {
+      dataSize += computeEnumSizeNoTag(values[i]);
+    }
+    size_ += dataSize;
+    size_ += (SInt32)(1 * count);
   }
   size_ += self.unknownFields.serializedSize;
   memoizedSerializedSize = size_;
@@ -7650,6 +7766,9 @@ static SCPushFlopLottoLiveInfo* defaultSCPushFlopLottoLiveInfoInstance = nil;
                          withIndent:[NSString stringWithFormat:@"%@  ", indent]];
     [output appendFormat:@"%@}\n", indent];
   }
+  [self.vLimitedFlopPatternTypesArray enumerateObjectsUsingBlock:^(id element, NSUInteger idx, BOOL *stop) {
+    [output appendFormat:@"%@%@: %@\n", indent, @"vLimitedFlopPatternTypes", element];
+  }];
   [self.unknownFields writeDescriptionTo:output withIndent:indent];
 }
 - (BOOL) isEqual:(id)other {
@@ -7670,6 +7789,7 @@ static SCPushFlopLottoLiveInfo* defaultSCPushFlopLottoLiveInfoInstance = nil;
       (!self.hasLRound || self.lRound == otherMessage.lRound) &&
       self.hasStUserInfo == otherMessage.hasStUserInfo &&
       (!self.hasStUserInfo || [self.stUserInfo isEqual:otherMessage.stUserInfo]) &&
+      [self.vLimitedFlopPatternTypesArray isEqualToArray:otherMessage.vLimitedFlopPatternTypesArray] &&
       (self.unknownFields == otherMessage.unknownFields || (self.unknownFields != nil && [self.unknownFields isEqual:otherMessage.unknownFields]));
 }
 - (NSUInteger) hash {
@@ -7689,6 +7809,9 @@ static SCPushFlopLottoLiveInfo* defaultSCPushFlopLottoLiveInfoInstance = nil;
   if (self.hasStUserInfo) {
     hashCode = hashCode * 31 + [self.stUserInfo hash];
   }
+  [self.vLimitedFlopPatternTypesArray enumerateObjectsUsingBlock:^(NSNumber* element, NSUInteger idx, BOOL *stop) {
+    hashCode = hashCode * 31 + element.longValue;
+  }];
   hashCode = hashCode * 31 + [self.unknownFields hash];
   return hashCode;
 }
@@ -7751,6 +7874,13 @@ static SCPushFlopLottoLiveInfo* defaultSCPushFlopLottoLiveInfoInstance = nil;
   if (other.hasStUserInfo) {
     [self mergeStUserInfo:other.stUserInfo];
   }
+  if (other.vLimitedFlopPatternTypesArray.count > 0) {
+    if (result.vLimitedFlopPatternTypesArray == nil) {
+      result.vLimitedFlopPatternTypesArray = [other.vLimitedFlopPatternTypesArray copy];
+    } else {
+      [result.vLimitedFlopPatternTypesArray appendArray:other.vLimitedFlopPatternTypesArray];
+    }
+  }
   [self mergeUnknownFields:other.unknownFields];
   return self;
 }
@@ -7797,6 +7927,15 @@ static SCPushFlopLottoLiveInfo* defaultSCPushFlopLottoLiveInfoInstance = nil;
         }
         [input readMessage:subBuilder extensionRegistry:extensionRegistry];
         [self setStUserInfo:[subBuilder buildPartial]];
+        break;
+      }
+      case 48: {
+        FLOP_PATTERN_TYPE value = (FLOP_PATTERN_TYPE)[input readEnum];
+        if (FLOP_PATTERN_TYPEIsValidValue(value)) {
+          [self addVLimitedFlopPatternTypes:value];
+        } else {
+          [unknownFields mergeVarintField:6 value:value];
+        }
         break;
       }
     }
@@ -7899,6 +8038,31 @@ static SCPushFlopLottoLiveInfo* defaultSCPushFlopLottoLiveInfoInstance = nil;
 - (SCPushFlopLottoLiveInfoBuilder*) clearStUserInfo {
   result.hasStUserInfo = NO;
   result.stUserInfo = [UserBaseInfoNet defaultInstance];
+  return self;
+}
+- (PBAppendableArray *)vLimitedFlopPatternTypes {
+  return result.vLimitedFlopPatternTypesArray;
+}
+- (FLOP_PATTERN_TYPE)vLimitedFlopPatternTypesAtIndex:(NSUInteger)index {
+  return [result vLimitedFlopPatternTypesAtIndex:index];
+}
+- (SCPushFlopLottoLiveInfoBuilder *)addVLimitedFlopPatternTypes:(FLOP_PATTERN_TYPE)value {
+  if (result.vLimitedFlopPatternTypesArray == nil) {
+    result.vLimitedFlopPatternTypesArray = [PBAppendableArray arrayWithValueType:PBArrayValueTypeInt32];
+  }
+  [result.vLimitedFlopPatternTypesArray addEnum:value];
+  return self;
+}
+- (SCPushFlopLottoLiveInfoBuilder *)setVLimitedFlopPatternTypesArray:(NSArray *)array {
+  result.vLimitedFlopPatternTypesArray = [PBAppendableArray arrayWithArray:array valueType:PBArrayValueTypeInt32];
+  return self;
+}
+- (SCPushFlopLottoLiveInfoBuilder *)setVLimitedFlopPatternTypesValues:(const FLOP_PATTERN_TYPE *)values count:(NSUInteger)count {
+  result.vLimitedFlopPatternTypesArray = [PBAppendableArray arrayWithValues:values count:count valueType:PBArrayValueTypeInt32];
+  return self;
+}
+- (SCPushFlopLottoLiveInfoBuilder *)clearVLimitedFlopPatternTypes {
+  result.vLimitedFlopPatternTypesArray = nil;
   return self;
 }
 @end
