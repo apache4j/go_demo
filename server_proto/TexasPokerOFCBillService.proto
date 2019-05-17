@@ -131,6 +131,38 @@ message GetAllPlayerUuidsByRoomIdResponse{
     repeated int64 vUuids = 2;                                      // 玩家UUID
 }
 
+
+//站起锁水，玩家站起时调用，游戏服仅仅调用
+message StandUpToOfcBillRequest{
+    required int64 uuid = 1;
+    required int64 lGameRoomID= 2;
+    optional int64 lBetStacks=3;                         //该手玩家下注值
+    optional int64 lHandId=4;                            //房间当前手术id
+};
+message StandUpToOfcBillResponse{
+    required int32 iErrorCode = 1;
+};
+
+//坐下返水，玩家坐下时调用，游戏服仅仅调用
+message SitDownToOfcBillRequest{
+    required int64 uuid = 1;
+    required int64 lGameRoomID= 2;
+    optional int64 lHandId = 3;
+};
+message SitDownToOfcBillResponse{
+    required ERROR_CODE_TYPE eErrorCode = 1;             //错误码
+};
+
+//牌局结束调用
+message DrawOfcBillRequest{
+    required int64 uuid = 1;
+    required int64 lGameRoomID= 2;
+};
+message DrawOfcBillResponse{
+    required int32 iErrorCode = 1;                                           
+};
+
+
 service OfcBillService {
     rpc getOfcRoomInfo(GetOfcRoomInfoRequest) returns (GetOfcRoomInfoResponse);                                          // 拉取进行中的牌局信息 不包含来源俱乐部相关信息
     rpc getOfcRoomBaseInfo(GetOfcRoomBaseInfoRequest) returns (GetOfcRoomBaseInfoResponse);                              // 拉取进行中的牌局信息 完整信息
@@ -148,6 +180,10 @@ service OfcBillService {
 
     rpc loadBillIDsByUuid(LoadOfcBillIDsByUuidRequest) returns (LoadOfcBillIDsByUuidResponse);
     rpc getAllPlayerUuidsByRoomId (GetAllPlayerUuidsByRoomIdRequest) returns (GetAllPlayerUuidsByRoomIdResponse);        // 获取房间内 所有参与过牌局的玩家的uuid
+
+    rpc drawOfcBill(DrawOfcBillRequest) returns (DrawOfcBillResponse);
+    rpc standUpToOfcBill(StandUpToOfcBillRequest) returns (StandUpToOfcBillResponse);
+    rpc sitDownToOfcBill(SitDownToOfcBillRequest) returns (SitDownToOfcBillResponse);
 };
 
 option java_generic_services = true;
