@@ -1943,18 +1943,22 @@
 @interface SCGetBullBillInfoByBillIDRsp : PBGeneratedMessage {
 @private
   BOOL hasIShareFlag_:1;
+  BOOL hasSHandHistroyUrl_:1;
   BOOL hasStBullBillBaseInfoNet_:1;
   BOOL hasEErrCode_:1;
   SInt32 iShareFlag;
+  NSString* sHandHistroyUrl;
   BullBillBaseInfoNet* stBullBillBaseInfoNet;
   ERROR_CODE_TYPE eErrCode;
 }
 - (BOOL) hasEErrCode;
 - (BOOL) hasStBullBillBaseInfoNet;
 - (BOOL) hasIShareFlag;
+- (BOOL) hasSHandHistroyUrl;
 @property (readonly) ERROR_CODE_TYPE eErrCode;
 @property (readonly, strong) BullBillBaseInfoNet* stBullBillBaseInfoNet;
 @property (readonly) SInt32 iShareFlag;
+@property (readonly, strong) NSString* sHandHistroyUrl;
 
 + (SCGetBullBillInfoByBillIDRsp*) defaultInstance;
 - (SCGetBullBillInfoByBillIDRsp*) defaultInstance;
@@ -2007,6 +2011,11 @@
 - (SInt32) iShareFlag;
 - (SCGetBullBillInfoByBillIDRspBuilder*) setIShareFlag:(SInt32) value;
 - (SCGetBullBillInfoByBillIDRspBuilder*) clearIShareFlag;
+
+- (BOOL) hasSHandHistroyUrl;
+- (NSString*) sHandHistroyUrl;
+- (SCGetBullBillInfoByBillIDRspBuilder*) setSHandHistroyUrl:(NSString*) value;
+- (SCGetBullBillInfoByBillIDRspBuilder*) clearSHandHistroyUrl;
 @end
 
 @interface CSGetPokerBullHandResultByHandID : PBGeneratedMessage {

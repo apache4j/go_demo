@@ -4680,6 +4680,7 @@ static CSGetBullBillInfoByBillID* defaultCSGetBullBillInfoByBillIDInstance = nil
 @property ERROR_CODE_TYPE eErrCode;
 @property (strong) BullBillBaseInfoNet* stBullBillBaseInfoNet;
 @property SInt32 iShareFlag;
+@property (strong) NSString* sHandHistroyUrl;
 @end
 
 @implementation SCGetBullBillInfoByBillIDRsp
@@ -4705,11 +4706,19 @@ static CSGetBullBillInfoByBillID* defaultCSGetBullBillInfoByBillIDInstance = nil
   hasIShareFlag_ = !!value_;
 }
 @synthesize iShareFlag;
+- (BOOL) hasSHandHistroyUrl {
+  return !!hasSHandHistroyUrl_;
+}
+- (void) setHasSHandHistroyUrl:(BOOL) value_ {
+  hasSHandHistroyUrl_ = !!value_;
+}
+@synthesize sHandHistroyUrl;
 - (id) init {
   if ((self = [super init])) {
     self.eErrCode = ERROR_CODE_TYPEErrorCodeTypeSuccess;
     self.stBullBillBaseInfoNet = [BullBillBaseInfoNet defaultInstance];
     self.iShareFlag = 0;
+    self.sHandHistroyUrl = @"";
   }
   return self;
 }
@@ -4746,6 +4755,9 @@ static SCGetBullBillInfoByBillIDRsp* defaultSCGetBullBillInfoByBillIDRspInstance
   if (self.hasIShareFlag) {
     [output writeInt32:3 value:self.iShareFlag];
   }
+  if (self.hasSHandHistroyUrl) {
+    [output writeString:4 value:self.sHandHistroyUrl];
+  }
   [self.unknownFields writeToCodedOutputStream:output];
 }
 - (SInt32) serializedSize {
@@ -4763,6 +4775,9 @@ static SCGetBullBillInfoByBillIDRsp* defaultSCGetBullBillInfoByBillIDRspInstance
   }
   if (self.hasIShareFlag) {
     size_ += computeInt32Size(3, self.iShareFlag);
+  }
+  if (self.hasSHandHistroyUrl) {
+    size_ += computeStringSize(4, self.sHandHistroyUrl);
   }
   size_ += self.unknownFields.serializedSize;
   memoizedSerializedSize = size_;
@@ -4811,6 +4826,9 @@ static SCGetBullBillInfoByBillIDRsp* defaultSCGetBullBillInfoByBillIDRspInstance
   if (self.hasIShareFlag) {
     [output appendFormat:@"%@%@: %@\n", indent, @"iShareFlag", [NSNumber numberWithInteger:self.iShareFlag]];
   }
+  if (self.hasSHandHistroyUrl) {
+    [output appendFormat:@"%@%@: %@\n", indent, @"sHandHistroyUrl", self.sHandHistroyUrl];
+  }
   [self.unknownFields writeDescriptionTo:output withIndent:indent];
 }
 - (BOOL) isEqual:(id)other {
@@ -4828,6 +4846,8 @@ static SCGetBullBillInfoByBillIDRsp* defaultSCGetBullBillInfoByBillIDRspInstance
       (!self.hasStBullBillBaseInfoNet || [self.stBullBillBaseInfoNet isEqual:otherMessage.stBullBillBaseInfoNet]) &&
       self.hasIShareFlag == otherMessage.hasIShareFlag &&
       (!self.hasIShareFlag || self.iShareFlag == otherMessage.iShareFlag) &&
+      self.hasSHandHistroyUrl == otherMessage.hasSHandHistroyUrl &&
+      (!self.hasSHandHistroyUrl || [self.sHandHistroyUrl isEqual:otherMessage.sHandHistroyUrl]) &&
       (self.unknownFields == otherMessage.unknownFields || (self.unknownFields != nil && [self.unknownFields isEqual:otherMessage.unknownFields]));
 }
 - (NSUInteger) hash {
@@ -4840,6 +4860,9 @@ static SCGetBullBillInfoByBillIDRsp* defaultSCGetBullBillInfoByBillIDRspInstance
   }
   if (self.hasIShareFlag) {
     hashCode = hashCode * 31 + [[NSNumber numberWithInteger:self.iShareFlag] hash];
+  }
+  if (self.hasSHandHistroyUrl) {
+    hashCode = hashCode * 31 + [self.sHandHistroyUrl hash];
   }
   hashCode = hashCode * 31 + [self.unknownFields hash];
   return hashCode;
@@ -4893,6 +4916,9 @@ static SCGetBullBillInfoByBillIDRsp* defaultSCGetBullBillInfoByBillIDRspInstance
   if (other.hasIShareFlag) {
     [self setIShareFlag:other.iShareFlag];
   }
+  if (other.hasSHandHistroyUrl) {
+    [self setSHandHistroyUrl:other.sHandHistroyUrl];
+  }
   [self mergeUnknownFields:other.unknownFields];
   return self;
 }
@@ -4934,6 +4960,10 @@ static SCGetBullBillInfoByBillIDRsp* defaultSCGetBullBillInfoByBillIDRspInstance
       }
       case 24: {
         [self setIShareFlag:[input readInt32]];
+        break;
+      }
+      case 34: {
+        [self setSHandHistroyUrl:[input readString]];
         break;
       }
     }
@@ -4999,6 +5029,22 @@ static SCGetBullBillInfoByBillIDRsp* defaultSCGetBullBillInfoByBillIDRspInstance
 - (SCGetBullBillInfoByBillIDRspBuilder*) clearIShareFlag {
   result.hasIShareFlag = NO;
   result.iShareFlag = 0;
+  return self;
+}
+- (BOOL) hasSHandHistroyUrl {
+  return result.hasSHandHistroyUrl;
+}
+- (NSString*) sHandHistroyUrl {
+  return result.sHandHistroyUrl;
+}
+- (SCGetBullBillInfoByBillIDRspBuilder*) setSHandHistroyUrl:(NSString*) value {
+  result.hasSHandHistroyUrl = YES;
+  result.sHandHistroyUrl = value;
+  return self;
+}
+- (SCGetBullBillInfoByBillIDRspBuilder*) clearSHandHistroyUrl {
+  result.hasSHandHistroyUrl = NO;
+  result.sHandHistroyUrl = @"";
   return self;
 }
 @end

@@ -13651,6 +13651,32 @@ public final class TexasPokerHttpBillBull {
      * </pre>
      */
     int getIShareFlag();
+
+    /**
+     * <code>optional string sHandHistroyUrl = 4;</code>
+     *
+     * <pre>
+     * 牌谱URL
+     * </pre>
+     */
+    boolean hasSHandHistroyUrl();
+    /**
+     * <code>optional string sHandHistroyUrl = 4;</code>
+     *
+     * <pre>
+     * 牌谱URL
+     * </pre>
+     */
+    java.lang.String getSHandHistroyUrl();
+    /**
+     * <code>optional string sHandHistroyUrl = 4;</code>
+     *
+     * <pre>
+     * 牌谱URL
+     * </pre>
+     */
+    com.google.protobuf.ByteString
+        getSHandHistroyUrlBytes();
   }
   /**
    * Protobuf type {@code texaspoker.SCGetBullBillInfoByBillIDRsp}
@@ -13731,6 +13757,12 @@ public final class TexasPokerHttpBillBull {
             case 24: {
               bitField0_ |= 0x00000004;
               iShareFlag_ = input.readInt32();
+              break;
+            }
+            case 34: {
+              com.google.protobuf.ByteString bs = input.readBytes();
+              bitField0_ |= 0x00000008;
+              sHandHistroyUrl_ = bs;
               break;
             }
           }
@@ -13832,10 +13864,65 @@ public final class TexasPokerHttpBillBull {
       return iShareFlag_;
     }
 
+    public static final int SHANDHISTROYURL_FIELD_NUMBER = 4;
+    private java.lang.Object sHandHistroyUrl_;
+    /**
+     * <code>optional string sHandHistroyUrl = 4;</code>
+     *
+     * <pre>
+     * 牌谱URL
+     * </pre>
+     */
+    public boolean hasSHandHistroyUrl() {
+      return ((bitField0_ & 0x00000008) == 0x00000008);
+    }
+    /**
+     * <code>optional string sHandHistroyUrl = 4;</code>
+     *
+     * <pre>
+     * 牌谱URL
+     * </pre>
+     */
+    public java.lang.String getSHandHistroyUrl() {
+      java.lang.Object ref = sHandHistroyUrl_;
+      if (ref instanceof java.lang.String) {
+        return (java.lang.String) ref;
+      } else {
+        com.google.protobuf.ByteString bs = 
+            (com.google.protobuf.ByteString) ref;
+        java.lang.String s = bs.toStringUtf8();
+        if (bs.isValidUtf8()) {
+          sHandHistroyUrl_ = s;
+        }
+        return s;
+      }
+    }
+    /**
+     * <code>optional string sHandHistroyUrl = 4;</code>
+     *
+     * <pre>
+     * 牌谱URL
+     * </pre>
+     */
+    public com.google.protobuf.ByteString
+        getSHandHistroyUrlBytes() {
+      java.lang.Object ref = sHandHistroyUrl_;
+      if (ref instanceof java.lang.String) {
+        com.google.protobuf.ByteString b = 
+            com.google.protobuf.ByteString.copyFromUtf8(
+                (java.lang.String) ref);
+        sHandHistroyUrl_ = b;
+        return b;
+      } else {
+        return (com.google.protobuf.ByteString) ref;
+      }
+    }
+
     private void initFields() {
       eErrCode_ = com.texaspoker.moment.TexasPokerCommon.ERROR_CODE_TYPE.ERROR_CODE_TYPE_SUCCESS;
       stBullBillBaseInfoNet_ = com.texaspoker.moment.TexasPokerHttpBillBull.BullBillBaseInfoNet.getDefaultInstance();
       iShareFlag_ = 0;
+      sHandHistroyUrl_ = "";
     }
     private byte memoizedIsInitialized = -1;
     public final boolean isInitialized() {
@@ -13869,6 +13956,9 @@ public final class TexasPokerHttpBillBull {
       if (((bitField0_ & 0x00000004) == 0x00000004)) {
         output.writeInt32(3, iShareFlag_);
       }
+      if (((bitField0_ & 0x00000008) == 0x00000008)) {
+        output.writeBytes(4, getSHandHistroyUrlBytes());
+      }
       getUnknownFields().writeTo(output);
     }
 
@@ -13889,6 +13979,10 @@ public final class TexasPokerHttpBillBull {
       if (((bitField0_ & 0x00000004) == 0x00000004)) {
         size += com.google.protobuf.CodedOutputStream
           .computeInt32Size(3, iShareFlag_);
+      }
+      if (((bitField0_ & 0x00000008) == 0x00000008)) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeBytesSize(4, getSHandHistroyUrlBytes());
       }
       size += getUnknownFields().getSerializedSize();
       memoizedSerializedSize = size;
@@ -14018,6 +14112,8 @@ public final class TexasPokerHttpBillBull {
         bitField0_ = (bitField0_ & ~0x00000002);
         iShareFlag_ = 0;
         bitField0_ = (bitField0_ & ~0x00000004);
+        sHandHistroyUrl_ = "";
+        bitField0_ = (bitField0_ & ~0x00000008);
         return this;
       }
 
@@ -14062,6 +14158,10 @@ public final class TexasPokerHttpBillBull {
           to_bitField0_ |= 0x00000004;
         }
         result.iShareFlag_ = iShareFlag_;
+        if (((from_bitField0_ & 0x00000008) == 0x00000008)) {
+          to_bitField0_ |= 0x00000008;
+        }
+        result.sHandHistroyUrl_ = sHandHistroyUrl_;
         result.bitField0_ = to_bitField0_;
         onBuilt();
         return result;
@@ -14086,6 +14186,11 @@ public final class TexasPokerHttpBillBull {
         }
         if (other.hasIShareFlag()) {
           setIShareFlag(other.getIShareFlag());
+        }
+        if (other.hasSHandHistroyUrl()) {
+          bitField0_ |= 0x00000008;
+          sHandHistroyUrl_ = other.sHandHistroyUrl_;
+          onChanged();
         }
         this.mergeUnknownFields(other.getUnknownFields());
         return this;
@@ -14319,6 +14424,106 @@ public final class TexasPokerHttpBillBull {
       public Builder clearIShareFlag() {
         bitField0_ = (bitField0_ & ~0x00000004);
         iShareFlag_ = 0;
+        onChanged();
+        return this;
+      }
+
+      private java.lang.Object sHandHistroyUrl_ = "";
+      /**
+       * <code>optional string sHandHistroyUrl = 4;</code>
+       *
+       * <pre>
+       * 牌谱URL
+       * </pre>
+       */
+      public boolean hasSHandHistroyUrl() {
+        return ((bitField0_ & 0x00000008) == 0x00000008);
+      }
+      /**
+       * <code>optional string sHandHistroyUrl = 4;</code>
+       *
+       * <pre>
+       * 牌谱URL
+       * </pre>
+       */
+      public java.lang.String getSHandHistroyUrl() {
+        java.lang.Object ref = sHandHistroyUrl_;
+        if (!(ref instanceof java.lang.String)) {
+          com.google.protobuf.ByteString bs =
+              (com.google.protobuf.ByteString) ref;
+          java.lang.String s = bs.toStringUtf8();
+          if (bs.isValidUtf8()) {
+            sHandHistroyUrl_ = s;
+          }
+          return s;
+        } else {
+          return (java.lang.String) ref;
+        }
+      }
+      /**
+       * <code>optional string sHandHistroyUrl = 4;</code>
+       *
+       * <pre>
+       * 牌谱URL
+       * </pre>
+       */
+      public com.google.protobuf.ByteString
+          getSHandHistroyUrlBytes() {
+        java.lang.Object ref = sHandHistroyUrl_;
+        if (ref instanceof String) {
+          com.google.protobuf.ByteString b = 
+              com.google.protobuf.ByteString.copyFromUtf8(
+                  (java.lang.String) ref);
+          sHandHistroyUrl_ = b;
+          return b;
+        } else {
+          return (com.google.protobuf.ByteString) ref;
+        }
+      }
+      /**
+       * <code>optional string sHandHistroyUrl = 4;</code>
+       *
+       * <pre>
+       * 牌谱URL
+       * </pre>
+       */
+      public Builder setSHandHistroyUrl(
+          java.lang.String value) {
+        if (value == null) {
+    throw new NullPointerException();
+  }
+  bitField0_ |= 0x00000008;
+        sHandHistroyUrl_ = value;
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>optional string sHandHistroyUrl = 4;</code>
+       *
+       * <pre>
+       * 牌谱URL
+       * </pre>
+       */
+      public Builder clearSHandHistroyUrl() {
+        bitField0_ = (bitField0_ & ~0x00000008);
+        sHandHistroyUrl_ = getDefaultInstance().getSHandHistroyUrl();
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>optional string sHandHistroyUrl = 4;</code>
+       *
+       * <pre>
+       * 牌谱URL
+       * </pre>
+       */
+      public Builder setSHandHistroyUrlBytes(
+          com.google.protobuf.ByteString value) {
+        if (value == null) {
+    throw new NullPointerException();
+  }
+  bitField0_ |= 0x00000008;
+        sHandHistroyUrl_ = value;
         onChanged();
         return this;
       }
@@ -15927,19 +16132,20 @@ public final class TexasPokerHttpBillBull {
       "\n\033stUserStatisticsInfoNetBull\030\006 \003(\0132%.te",
       "xaspoker.UserStatisticsInfoNetBull\"N\n\031CS" +
       "GetBullBillInfoByBillID\022\014\n\004uuid\030\001 \002(\003\022\017\n" +
-      "\007lBillID\030\002 \002(\003\022\022\n\niShareFlag\030\003 \001(\005\"\241\001\n\034S" +
+      "\007lBillID\030\002 \002(\003\022\022\n\niShareFlag\030\003 \001(\005\"\272\001\n\034S" +
       "CGetBullBillInfoByBillIDRsp\022-\n\010eErrCode\030" +
       "\001 \002(\0162\033.texaspoker.ERROR_CODE_TYPE\022>\n\025st" +
       "BullBillBaseInfoNet\030\002 \001(\0132\037.texaspoker.B" +
-      "ullBillBaseInfoNet\022\022\n\niShareFlag\030\003 \001(\005\"R" +
-      "\n CSGetPokerBullHandResultByHandID\022\014\n\004uu" +
-      "id\030\001 \002(\003\022\017\n\007lBillID\030\002 \002(\003\022\017\n\007lHandID\030\003 \002" +
-      "(\003\"\245\001\n#SCGetPokerBullHandResultByHandIDR",
-      "sp\022-\n\010eErrCode\030\001 \002(\0162\033.texaspoker.ERROR_" +
-      "CODE_TYPE\022\017\n\007lBillID\030\002 \002(\003\022>\n\025stPokerBul" +
-      "lHandResult\030\003 \001(\0132\037.texaspoker.PokerBull" +
-      "HandResultB/\n\025com.texaspoker.momentB\026Tex" +
-      "asPokerHttpBillBull"
+      "ullBillBaseInfoNet\022\022\n\niShareFlag\030\003 \001(\005\022\027" +
+      "\n\017sHandHistroyUrl\030\004 \001(\t\"R\n CSGetPokerBul" +
+      "lHandResultByHandID\022\014\n\004uuid\030\001 \002(\003\022\017\n\007lBi" +
+      "llID\030\002 \002(\003\022\017\n\007lHandID\030\003 \002(\003\"\245\001\n#SCGetPok",
+      "erBullHandResultByHandIDRsp\022-\n\010eErrCode\030" +
+      "\001 \002(\0162\033.texaspoker.ERROR_CODE_TYPE\022\017\n\007lB" +
+      "illID\030\002 \002(\003\022>\n\025stPokerBullHandResult\030\003 \001" +
+      "(\0132\037.texaspoker.PokerBullHandResultB/\n\025c" +
+      "om.texaspoker.momentB\026TexasPokerHttpBill" +
+      "Bull"
     };
     com.google.protobuf.Descriptors.FileDescriptor.InternalDescriptorAssigner assigner =
         new com.google.protobuf.Descriptors.FileDescriptor.    InternalDescriptorAssigner() {
@@ -16027,7 +16233,7 @@ public final class TexasPokerHttpBillBull {
     internal_static_texaspoker_SCGetBullBillInfoByBillIDRsp_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_texaspoker_SCGetBullBillInfoByBillIDRsp_descriptor,
-        new java.lang.String[] { "EErrCode", "StBullBillBaseInfoNet", "IShareFlag", });
+        new java.lang.String[] { "EErrCode", "StBullBillBaseInfoNet", "IShareFlag", "SHandHistroyUrl", });
     internal_static_texaspoker_CSGetPokerBullHandResultByHandID_descriptor =
       getDescriptor().getMessageTypes().get(12);
     internal_static_texaspoker_CSGetPokerBullHandResultByHandID_fieldAccessorTable = new
