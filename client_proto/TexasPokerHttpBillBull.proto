@@ -106,6 +106,7 @@ message SCGetBullBillInfoByBillIDRsp {
     required ERROR_CODE_TYPE eErrCode = 1;
     optional BullBillBaseInfoNet stBullBillBaseInfoNet = 2;
     optional int32 iShareFlag = 3;                                                          // 是否分享
+    optional string sHandHistroyUrl = 4;                                                    // 牌谱URL
 };
 
 // 上局回顾 / 查询指定牌局某手数据
