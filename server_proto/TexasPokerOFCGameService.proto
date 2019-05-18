@@ -381,7 +381,7 @@ message DebugOfcGameRoomInfoRequest{
 message DebugOfcGameRoomInfoResponse{
     required ERROR_CODE_TYPE eErrCode = 1;
     optional OfcGameRoomInfo stOfcGameRoomInfo = 2;
-    repeated int64 vCards = 3; //当前手系统牌面
+    repeated int32 vCards = 3; //当前手系统牌面
 };
 
 service OfcGameService {
