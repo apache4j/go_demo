@@ -39222,15 +39222,15 @@ public final class TexasPokerOFCGameService {
     com.texaspoker.moment.TexasPokerOFC.OfcGameRoomInfoOrBuilder getStOfcGameRoomInfoOrBuilder();
 
     /**
-     * <code>repeated int64 vCards = 3;</code>
+     * <code>repeated int32 vCards = 3;</code>
      *
      * <pre>
      *当前手系统牌面
      * </pre>
      */
-    java.util.List<java.lang.Long> getVCardsList();
+    java.util.List<java.lang.Integer> getVCardsList();
     /**
-     * <code>repeated int64 vCards = 3;</code>
+     * <code>repeated int32 vCards = 3;</code>
      *
      * <pre>
      *当前手系统牌面
@@ -39238,13 +39238,13 @@ public final class TexasPokerOFCGameService {
      */
     int getVCardsCount();
     /**
-     * <code>repeated int64 vCards = 3;</code>
+     * <code>repeated int32 vCards = 3;</code>
      *
      * <pre>
      *当前手系统牌面
      * </pre>
      */
-    long getVCards(int index);
+    int getVCards(int index);
   }
   /**
    * Protobuf type {@code texaspoker.DebugOfcGameRoomInfoResponse}
@@ -39324,21 +39324,21 @@ public final class TexasPokerOFCGameService {
             }
             case 24: {
               if (!((mutable_bitField0_ & 0x00000004) == 0x00000004)) {
-                vCards_ = new java.util.ArrayList<java.lang.Long>();
+                vCards_ = new java.util.ArrayList<java.lang.Integer>();
                 mutable_bitField0_ |= 0x00000004;
               }
-              vCards_.add(input.readInt64());
+              vCards_.add(input.readInt32());
               break;
             }
             case 26: {
               int length = input.readRawVarint32();
               int limit = input.pushLimit(length);
               if (!((mutable_bitField0_ & 0x00000004) == 0x00000004) && input.getBytesUntilLimit() > 0) {
-                vCards_ = new java.util.ArrayList<java.lang.Long>();
+                vCards_ = new java.util.ArrayList<java.lang.Integer>();
                 mutable_bitField0_ |= 0x00000004;
               }
               while (input.getBytesUntilLimit() > 0) {
-                vCards_.add(input.readInt64());
+                vCards_.add(input.readInt32());
               }
               input.popLimit(limit);
               break;
@@ -39423,20 +39423,20 @@ public final class TexasPokerOFCGameService {
     }
 
     public static final int VCARDS_FIELD_NUMBER = 3;
-    private java.util.List<java.lang.Long> vCards_;
+    private java.util.List<java.lang.Integer> vCards_;
     /**
-     * <code>repeated int64 vCards = 3;</code>
+     * <code>repeated int32 vCards = 3;</code>
      *
      * <pre>
      *当前手系统牌面
      * </pre>
      */
-    public java.util.List<java.lang.Long>
+    public java.util.List<java.lang.Integer>
         getVCardsList() {
       return vCards_;
     }
     /**
-     * <code>repeated int64 vCards = 3;</code>
+     * <code>repeated int32 vCards = 3;</code>
      *
      * <pre>
      *当前手系统牌面
@@ -39446,13 +39446,13 @@ public final class TexasPokerOFCGameService {
       return vCards_.size();
     }
     /**
-     * <code>repeated int64 vCards = 3;</code>
+     * <code>repeated int32 vCards = 3;</code>
      *
      * <pre>
      *当前手系统牌面
      * </pre>
      */
-    public long getVCards(int index) {
+    public int getVCards(int index) {
       return vCards_.get(index);
     }
 
@@ -39491,7 +39491,7 @@ public final class TexasPokerOFCGameService {
         output.writeMessage(2, stOfcGameRoomInfo_);
       }
       for (int i = 0; i < vCards_.size(); i++) {
-        output.writeInt64(3, vCards_.get(i));
+        output.writeInt32(3, vCards_.get(i));
       }
       getUnknownFields().writeTo(output);
     }
@@ -39514,7 +39514,7 @@ public final class TexasPokerOFCGameService {
         int dataSize = 0;
         for (int i = 0; i < vCards_.size(); i++) {
           dataSize += com.google.protobuf.CodedOutputStream
-            .computeInt64SizeNoTag(vCards_.get(i));
+            .computeInt32SizeNoTag(vCards_.get(i));
         }
         size += dataSize;
         size += 1 * getVCardsList().size();
@@ -39912,26 +39912,26 @@ public final class TexasPokerOFCGameService {
         return stOfcGameRoomInfoBuilder_;
       }
 
-      private java.util.List<java.lang.Long> vCards_ = java.util.Collections.emptyList();
+      private java.util.List<java.lang.Integer> vCards_ = java.util.Collections.emptyList();
       private void ensureVCardsIsMutable() {
         if (!((bitField0_ & 0x00000004) == 0x00000004)) {
-          vCards_ = new java.util.ArrayList<java.lang.Long>(vCards_);
+          vCards_ = new java.util.ArrayList<java.lang.Integer>(vCards_);
           bitField0_ |= 0x00000004;
          }
       }
       /**
-       * <code>repeated int64 vCards = 3;</code>
+       * <code>repeated int32 vCards = 3;</code>
        *
        * <pre>
        *当前手系统牌面
        * </pre>
        */
-      public java.util.List<java.lang.Long>
+      public java.util.List<java.lang.Integer>
           getVCardsList() {
         return java.util.Collections.unmodifiableList(vCards_);
       }
       /**
-       * <code>repeated int64 vCards = 3;</code>
+       * <code>repeated int32 vCards = 3;</code>
        *
        * <pre>
        *当前手系统牌面
@@ -39941,51 +39941,51 @@ public final class TexasPokerOFCGameService {
         return vCards_.size();
       }
       /**
-       * <code>repeated int64 vCards = 3;</code>
+       * <code>repeated int32 vCards = 3;</code>
        *
        * <pre>
        *当前手系统牌面
        * </pre>
        */
-      public long getVCards(int index) {
+      public int getVCards(int index) {
         return vCards_.get(index);
       }
       /**
-       * <code>repeated int64 vCards = 3;</code>
+       * <code>repeated int32 vCards = 3;</code>
        *
        * <pre>
        *当前手系统牌面
        * </pre>
        */
       public Builder setVCards(
-          int index, long value) {
+          int index, int value) {
         ensureVCardsIsMutable();
         vCards_.set(index, value);
         onChanged();
         return this;
       }
       /**
-       * <code>repeated int64 vCards = 3;</code>
+       * <code>repeated int32 vCards = 3;</code>
        *
        * <pre>
        *当前手系统牌面
        * </pre>
        */
-      public Builder addVCards(long value) {
+      public Builder addVCards(int value) {
         ensureVCardsIsMutable();
         vCards_.add(value);
         onChanged();
         return this;
       }
       /**
-       * <code>repeated int64 vCards = 3;</code>
+       * <code>repeated int32 vCards = 3;</code>
        *
        * <pre>
        *当前手系统牌面
        * </pre>
        */
       public Builder addAllVCards(
-          java.lang.Iterable<? extends java.lang.Long> values) {
+          java.lang.Iterable<? extends java.lang.Integer> values) {
         ensureVCardsIsMutable();
         com.google.protobuf.AbstractMessageLite.Builder.addAll(
             values, vCards_);
@@ -39993,7 +39993,7 @@ public final class TexasPokerOFCGameService {
         return this;
       }
       /**
-       * <code>repeated int64 vCards = 3;</code>
+       * <code>repeated int32 vCards = 3;</code>
        *
        * <pre>
        *当前手系统牌面
@@ -42790,7 +42790,7 @@ public final class TexasPokerOFCGameService {
       "oomInfoResponse\022-\n\010eErrCode\030\001 \002(\0162\033.texa" +
       "spoker.ERROR_CODE_TYPE\0226\n\021stOfcGameRoomI" +
       "nfo\030\002 \001(\0132\033.texaspoker.OfcGameRoomInfo\022\016" +
-      "\n\006vCards\030\003 \003(\003*\242\001\n\027P_MODE_ENTRANCE_PATTE" +
+      "\n\006vCards\030\003 \003(\005*\242\001\n\027P_MODE_ENTRANCE_PATTE" +
       "RN\022 \n\034P_MODE_ENTRANCE_PATTERN_BI_Q\020\001\022 \n\034",
       "P_MODE_ENTRANCE_PATTERN_BI_K\020\002\022 \n\034P_MODE" +
       "_ENTRANCE_PATTERN_BI_A\020\003\022!\n\035P_MODE_ENTRA" +
