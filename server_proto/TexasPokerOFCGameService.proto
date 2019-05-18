@@ -373,6 +373,17 @@ message DismissAddonBuyinResponse {
     optional int64 lGameRoomId = 2;
 };
 
+// debug大菠萝牌桌信息
+message DebugOfcGameRoomInfoRequest{
+    required int64 lGameRoomId = 1;
+};
+
+message DebugOfcGameRoomInfoResponse{
+    required ERROR_CODE_TYPE eErrCode = 1;
+    optional OfcGameRoomInfo stOfcGameRoomInfo = 2;
+    repeated int64 vCards = 3; //当前手系统牌面
+};
+
 service OfcGameService {
     rpc createQuickOfcGameRoom(CreateQuickOfcGameRoomRequest) returns (CreateQuickOfcGameRoomResponse);
     rpc enterQuickOfcGameRoom(EnterQuickOfcGameRoomRequest) returns (EnterQuickOfcGameRoomResponse);
@@ -409,6 +420,8 @@ service OfcGameService {
 
     rpc useItem(UseItemRequest) returns (UseItemResponse);
     rpc useDelayItem(UseDelayItemRequest) returns (UseDelayItemResponse);
+
+    rpc debugOfcGameRoomInfo(DebugOfcGameRoomInfoRequest) returns (DebugOfcGameRoomInfoResponse);
 };
 
 option java_generic_services = true;
