@@ -28,6 +28,7 @@ message OfcBillInfoNet {
     optional string sSyncedLeagueName = 18;                                                 // 已同步的联盟名称
     optional int64 lProfitStacks = 19;                                                      // 用户盈利筹码
     optional int64 lMaxPoint = 20;                                                          // 单局最大分值
+    optional int32 bCredit=21;                                                              // 默认为0,非授信牌局账单 1授信牌局账单
 };                      
 
 // 大菠萝账单外层结构体 主要是联盟相关内容                       
