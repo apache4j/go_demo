@@ -91,6 +91,7 @@ message PokerOfcHistoryInfo{
     optional string sPokerHistoryName=10;                   //牌谱名称
     optional string sPokerHistoryUrl=11;                    //牌谱内部查看链接
     optional string sPokerHistoryShareUrl=12;               //牌谱分享链接
+    optional int32 iCreditType=13;                          //0:非联盟币局1:联盟币局
 };
 
 //收藏大菠萝牌谱的信息

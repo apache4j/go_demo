@@ -689,6 +689,7 @@ message OfcGameRoomBaseInfo {
     optional int64 lMaxPoint = 35;                              // 房间最大分值
     optional int32 bEnableExitAnytime = 36;                     // 是否开启提前退出功能
     optional int32 bPaidStart = 37;                             // 是否付费开局，默认0是不付费，1付费
+    optional int32 bCredit=38;                                  // 默认为0,非授信牌局 1授信牌局
 };
 
 // BULL房间基本属性
