@@ -35,6 +35,9 @@ message LeagueBaseInfo{
     optional int64 lInsHandsNum=15;                                         //保险交接，带小数
     optional int32 bPotDrawCredit=16;                                       //默认为0战绩抽水 1底池抽水
     optional int64 lClubBackNum=17;                                         //底池抽水再分配比例，带小数
+    optional int64 lOfcDrawNum=18;                                          //ofc抽水比例，带小数
+    optional int64 lOfcWinBackNum=19;                                       //ofc水上反水，带小数
+    optional int64 lOfcLoseBackNum=20;                                      //ofc水下反水，带小数
 };
 
 //联盟信息
