@@ -1726,6 +1726,7 @@ static OfcRowScoreInfo* defaultOfcRowScoreInfoInstance = nil;
 @property (strong) NSString* sPokerHistoryName;
 @property (strong) NSString* sPokerHistoryUrl;
 @property (strong) NSString* sPokerHistoryShareUrl;
+@property SInt32 iCreditType;
 @end
 
 @implementation PokerOfcHistoryInfo
@@ -1814,6 +1815,13 @@ static OfcRowScoreInfo* defaultOfcRowScoreInfoInstance = nil;
   hasSPokerHistoryShareUrl_ = !!value_;
 }
 @synthesize sPokerHistoryShareUrl;
+- (BOOL) hasICreditType {
+  return !!hasICreditType_;
+}
+- (void) setHasICreditType:(BOOL) value_ {
+  hasICreditType_ = !!value_;
+}
+@synthesize iCreditType;
 - (id) init {
   if ((self = [super init])) {
     self.lSaveUuid = 0L;
@@ -1828,6 +1836,7 @@ static OfcRowScoreInfo* defaultOfcRowScoreInfoInstance = nil;
     self.sPokerHistoryName = @"";
     self.sPokerHistoryUrl = @"";
     self.sPokerHistoryShareUrl = @"";
+    self.iCreditType = 0;
   }
   return self;
 }
@@ -1883,6 +1892,9 @@ static PokerOfcHistoryInfo* defaultPokerOfcHistoryInfoInstance = nil;
   if (self.hasSPokerHistoryShareUrl) {
     [output writeString:12 value:self.sPokerHistoryShareUrl];
   }
+  if (self.hasICreditType) {
+    [output writeInt32:13 value:self.iCreditType];
+  }
   [self.unknownFields writeToCodedOutputStream:output];
 }
 - (SInt32) serializedSize {
@@ -1927,6 +1939,9 @@ static PokerOfcHistoryInfo* defaultPokerOfcHistoryInfoInstance = nil;
   }
   if (self.hasSPokerHistoryShareUrl) {
     size_ += computeStringSize(12, self.sPokerHistoryShareUrl);
+  }
+  if (self.hasICreditType) {
+    size_ += computeInt32Size(13, self.iCreditType);
   }
   size_ += self.unknownFields.serializedSize;
   memoizedSerializedSize = size_;
@@ -1999,6 +2014,9 @@ static PokerOfcHistoryInfo* defaultPokerOfcHistoryInfoInstance = nil;
   if (self.hasSPokerHistoryShareUrl) {
     [output appendFormat:@"%@%@: %@\n", indent, @"sPokerHistoryShareUrl", self.sPokerHistoryShareUrl];
   }
+  if (self.hasICreditType) {
+    [output appendFormat:@"%@%@: %@\n", indent, @"iCreditType", [NSNumber numberWithInteger:self.iCreditType]];
+  }
   [self.unknownFields writeDescriptionTo:output withIndent:indent];
 }
 - (BOOL) isEqual:(id)other {
@@ -2034,6 +2052,8 @@ static PokerOfcHistoryInfo* defaultPokerOfcHistoryInfoInstance = nil;
       (!self.hasSPokerHistoryUrl || [self.sPokerHistoryUrl isEqual:otherMessage.sPokerHistoryUrl]) &&
       self.hasSPokerHistoryShareUrl == otherMessage.hasSPokerHistoryShareUrl &&
       (!self.hasSPokerHistoryShareUrl || [self.sPokerHistoryShareUrl isEqual:otherMessage.sPokerHistoryShareUrl]) &&
+      self.hasICreditType == otherMessage.hasICreditType &&
+      (!self.hasICreditType || self.iCreditType == otherMessage.iCreditType) &&
       (self.unknownFields == otherMessage.unknownFields || (self.unknownFields != nil && [self.unknownFields isEqual:otherMessage.unknownFields]));
 }
 - (NSUInteger) hash {
@@ -2073,6 +2093,9 @@ static PokerOfcHistoryInfo* defaultPokerOfcHistoryInfoInstance = nil;
   }
   if (self.hasSPokerHistoryShareUrl) {
     hashCode = hashCode * 31 + [self.sPokerHistoryShareUrl hash];
+  }
+  if (self.hasICreditType) {
+    hashCode = hashCode * 31 + [[NSNumber numberWithInteger:self.iCreditType] hash];
   }
   hashCode = hashCode * 31 + [self.unknownFields hash];
   return hashCode;
@@ -2153,6 +2176,9 @@ static PokerOfcHistoryInfo* defaultPokerOfcHistoryInfoInstance = nil;
   if (other.hasSPokerHistoryShareUrl) {
     [self setSPokerHistoryShareUrl:other.sPokerHistoryShareUrl];
   }
+  if (other.hasICreditType) {
+    [self setICreditType:other.iCreditType];
+  }
   [self mergeUnknownFields:other.unknownFields];
   return self;
 }
@@ -2220,6 +2246,10 @@ static PokerOfcHistoryInfo* defaultPokerOfcHistoryInfoInstance = nil;
       }
       case 98: {
         [self setSPokerHistoryShareUrl:[input readString]];
+        break;
+      }
+      case 104: {
+        [self setICreditType:[input readInt32]];
         break;
       }
     }
@@ -2415,6 +2445,22 @@ static PokerOfcHistoryInfo* defaultPokerOfcHistoryInfoInstance = nil;
 - (PokerOfcHistoryInfoBuilder*) clearSPokerHistoryShareUrl {
   result.hasSPokerHistoryShareUrl = NO;
   result.sPokerHistoryShareUrl = @"";
+  return self;
+}
+- (BOOL) hasICreditType {
+  return result.hasICreditType;
+}
+- (SInt32) iCreditType {
+  return result.iCreditType;
+}
+- (PokerOfcHistoryInfoBuilder*) setICreditType:(SInt32) value {
+  result.hasICreditType = YES;
+  result.iCreditType = value;
+  return self;
+}
+- (PokerOfcHistoryInfoBuilder*) clearICreditType {
+  result.hasICreditType = NO;
+  result.iCreditType = 0;
   return self;
 }
 @end

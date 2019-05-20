@@ -1368,6 +1368,7 @@ BOOL OFC_USER_GAME_STATEIsValidValue(OFC_USER_GAME_STATE value);
   BOOL hasLMaxPot_:1;
   BOOL hasIGameType_:1;
   BOOL hasIScore_:1;
+  BOOL hasICreditType_:1;
   BOOL hasSPokerHistoryName_:1;
   BOOL hasSPokerHistoryUrl_:1;
   BOOL hasSPokerHistoryShareUrl_:1;
@@ -1380,6 +1381,7 @@ BOOL OFC_USER_GAME_STATEIsValidValue(OFC_USER_GAME_STATE value);
   SInt64 lMaxPot;
   SInt32 iGameType;
   SInt32 iScore;
+  SInt32 iCreditType;
   NSString* sPokerHistoryName;
   NSString* sPokerHistoryUrl;
   NSString* sPokerHistoryShareUrl;
@@ -1396,6 +1398,7 @@ BOOL OFC_USER_GAME_STATEIsValidValue(OFC_USER_GAME_STATE value);
 - (BOOL) hasSPokerHistoryName;
 - (BOOL) hasSPokerHistoryUrl;
 - (BOOL) hasSPokerHistoryShareUrl;
+- (BOOL) hasICreditType;
 @property (readonly) SInt64 lSaveUuid;
 @property (readonly) SInt64 lGroupId;
 @property (readonly) SInt64 lRoomId;
@@ -1408,6 +1411,7 @@ BOOL OFC_USER_GAME_STATEIsValidValue(OFC_USER_GAME_STATE value);
 @property (readonly, strong) NSString* sPokerHistoryName;
 @property (readonly, strong) NSString* sPokerHistoryUrl;
 @property (readonly, strong) NSString* sPokerHistoryShareUrl;
+@property (readonly) SInt32 iCreditType;
 
 + (PokerOfcHistoryInfo*) defaultInstance;
 - (PokerOfcHistoryInfo*) defaultInstance;
@@ -1503,6 +1507,11 @@ BOOL OFC_USER_GAME_STATEIsValidValue(OFC_USER_GAME_STATE value);
 - (NSString*) sPokerHistoryShareUrl;
 - (PokerOfcHistoryInfoBuilder*) setSPokerHistoryShareUrl:(NSString*) value;
 - (PokerOfcHistoryInfoBuilder*) clearSPokerHistoryShareUrl;
+
+- (BOOL) hasICreditType;
+- (SInt32) iCreditType;
+- (PokerOfcHistoryInfoBuilder*) setICreditType:(SInt32) value;
+- (PokerOfcHistoryInfoBuilder*) clearICreditType;
 @end
 
 @interface FavoritePokerOfcHistoryInfo : PBGeneratedMessage {

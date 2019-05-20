@@ -17122,6 +17122,7 @@ static MTTGameRoomBaseInfo* defaultMTTGameRoomBaseInfoInstance = nil;
 @property SInt64 lMaxPoint;
 @property SInt32 bEnableExitAnytime;
 @property SInt32 bPaidStart;
+@property SInt32 bCredit;
 @end
 
 @implementation OfcGameRoomBaseInfo
@@ -17385,6 +17386,13 @@ static MTTGameRoomBaseInfo* defaultMTTGameRoomBaseInfoInstance = nil;
   hasBPaidStart_ = !!value_;
 }
 @synthesize bPaidStart;
+- (BOOL) hasBCredit {
+  return !!hasBCredit_;
+}
+- (void) setHasBCredit:(BOOL) value_ {
+  hasBCredit_ = !!value_;
+}
+@synthesize bCredit;
 - (id) init {
   if ((self = [super init])) {
     self.lOfcGameRoomId = 0L;
@@ -17424,6 +17432,7 @@ static MTTGameRoomBaseInfo* defaultMTTGameRoomBaseInfoInstance = nil;
     self.lMaxPoint = 0L;
     self.bEnableExitAnytime = 0;
     self.bPaidStart = 0;
+    self.bCredit = 0;
   }
   return self;
 }
@@ -17571,6 +17580,9 @@ static OfcGameRoomBaseInfo* defaultOfcGameRoomBaseInfoInstance = nil;
   if (self.hasBPaidStart) {
     [output writeInt32:37 value:self.bPaidStart];
   }
+  if (self.hasBCredit) {
+    [output writeInt32:38 value:self.bCredit];
+  }
   [self.unknownFields writeToCodedOutputStream:output];
 }
 - (SInt32) serializedSize {
@@ -17690,6 +17702,9 @@ static OfcGameRoomBaseInfo* defaultOfcGameRoomBaseInfoInstance = nil;
   }
   if (self.hasBPaidStart) {
     size_ += computeInt32Size(37, self.bPaidStart);
+  }
+  if (self.hasBCredit) {
+    size_ += computeInt32Size(38, self.bCredit);
   }
   size_ += self.unknownFields.serializedSize;
   memoizedSerializedSize = size_;
@@ -17840,6 +17855,9 @@ static OfcGameRoomBaseInfo* defaultOfcGameRoomBaseInfoInstance = nil;
   if (self.hasBPaidStart) {
     [output appendFormat:@"%@%@: %@\n", indent, @"bPaidStart", [NSNumber numberWithInteger:self.bPaidStart]];
   }
+  if (self.hasBCredit) {
+    [output appendFormat:@"%@%@: %@\n", indent, @"bCredit", [NSNumber numberWithInteger:self.bCredit]];
+  }
   [self.unknownFields writeDescriptionTo:output withIndent:indent];
 }
 - (BOOL) isEqual:(id)other {
@@ -17925,6 +17943,8 @@ static OfcGameRoomBaseInfo* defaultOfcGameRoomBaseInfoInstance = nil;
       (!self.hasBEnableExitAnytime || self.bEnableExitAnytime == otherMessage.bEnableExitAnytime) &&
       self.hasBPaidStart == otherMessage.hasBPaidStart &&
       (!self.hasBPaidStart || self.bPaidStart == otherMessage.bPaidStart) &&
+      self.hasBCredit == otherMessage.hasBCredit &&
+      (!self.hasBCredit || self.bCredit == otherMessage.bCredit) &&
       (self.unknownFields == otherMessage.unknownFields || (self.unknownFields != nil && [self.unknownFields isEqual:otherMessage.unknownFields]));
 }
 - (NSUInteger) hash {
@@ -18039,6 +18059,9 @@ static OfcGameRoomBaseInfo* defaultOfcGameRoomBaseInfoInstance = nil;
   }
   if (self.hasBPaidStart) {
     hashCode = hashCode * 31 + [[NSNumber numberWithInteger:self.bPaidStart] hash];
+  }
+  if (self.hasBCredit) {
+    hashCode = hashCode * 31 + [[NSNumber numberWithInteger:self.bCredit] hash];
   }
   hashCode = hashCode * 31 + [self.unknownFields hash];
   return hashCode;
@@ -18193,6 +18216,9 @@ static OfcGameRoomBaseInfo* defaultOfcGameRoomBaseInfoInstance = nil;
   }
   if (other.hasBPaidStart) {
     [self setBPaidStart:other.bPaidStart];
+  }
+  if (other.hasBCredit) {
+    [self setBCredit:other.bCredit];
   }
   [self mergeUnknownFields:other.unknownFields];
   return self;
@@ -18381,6 +18407,10 @@ static OfcGameRoomBaseInfo* defaultOfcGameRoomBaseInfoInstance = nil;
       }
       case 296: {
         [self setBPaidStart:[input readInt32]];
+        break;
+      }
+      case 304: {
+        [self setBCredit:[input readInt32]];
         break;
       }
     }
@@ -18990,6 +19020,22 @@ static OfcGameRoomBaseInfo* defaultOfcGameRoomBaseInfoInstance = nil;
 - (OfcGameRoomBaseInfoBuilder*) clearBPaidStart {
   result.hasBPaidStart = NO;
   result.bPaidStart = 0;
+  return self;
+}
+- (BOOL) hasBCredit {
+  return result.hasBCredit;
+}
+- (SInt32) bCredit {
+  return result.bCredit;
+}
+- (OfcGameRoomBaseInfoBuilder*) setBCredit:(SInt32) value {
+  result.hasBCredit = YES;
+  result.bCredit = value;
+  return self;
+}
+- (OfcGameRoomBaseInfoBuilder*) clearBCredit {
+  result.hasBCredit = NO;
+  result.bCredit = 0;
   return self;
 }
 @end
