@@ -928,10 +928,11 @@ message SetCommonProportionResponse{
 
 
 
-//联盟设置俱乐部抽水比例
+//联盟设置俱乐部玩家抽水比例
 message SetClubDrawRateRequest{
     optional int64 lLeagueID =1; 
     optional double dDrawNum =2;                                        //-1 为不修改
+    optional int32 iType = 3;                                           //0 德州系 1 大菠萝
 }
 
 message SetClubDrawRateResponse{
@@ -1170,6 +1171,20 @@ message DrawCreditResponse{
     repeated DrawUserCreditInfo vDrawUserCreditInfos=2;
 }
 
+//大菠萝抽水接口
+message DrawOfcCreditRequest{
+    optional int64 lLeagueID= 1;
+    optional int64 lRoomID= 2;
+    optional string sRoomName = 3;
+    repeated DrawUserCreditInfo vDrawUserCreditInfos= 4;
+    optional int32 iGameRoomType = 5;                               //游戏类型，和common协议中GAME_ROOM_TYPE枚举对应
+}
+
+message DrawOfcCreditResponse{
+    required ERROR_CODE_TYPE eErrorCode = 1;                           //错误码
+    repeated DrawUserCreditInfo vDrawUserCreditInfos=2;
+}
+
 //拉取授信俱乐部玩家信息 (仅仅为授信俱乐部调用) 
 message GetClubUserCreditInfoRequest{
     required int64 uuid= 1;
@@ -1398,6 +1413,9 @@ message SetLottoOverResponse{
     required int32 iErrorCode = 1;                                  // 内部唯一标识，未注册填0
     repeated LottoDispathInfo stLottoDispathInfos = 5 ;             // 玩家账单信息
 };
+
+
+
 
 
 
@@ -1721,6 +1739,10 @@ service ClubService {
     rpc setCowBoyProportion(SetCowBoyProportionRequest) returns(SetCowBoyProportionResponse);
     rpc cowBoyDispatch(CowBoyDispatchRequest) returns(CowBoyDispatchResponse);
     rpc isCreditUserFrozen(IsCreditUserFrozenRequest)returns(IsCreditUserFrozenResponse);
+
+    //大菠萝
+    rpc drawOfcCredit(DrawOfcCreditRequest) returns(DrawOfcCreditResponse);
+
 
     //牛牛
     rpc bullDispatch(BullDispatchRequest) returns(BullDispatchResponse);
