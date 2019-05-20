@@ -191,6 +191,9 @@ BOOL LEAGUE_MESSAGE_TYPEIsValidValue(LEAGUE_MESSAGE_TYPE value);
   BOOL hasLLoseBackNum_:1;
   BOOL hasLInsHandsNum_:1;
   BOOL hasLClubBackNum_:1;
+  BOOL hasLOfcDrawNum_:1;
+  BOOL hasLOfcWinBackNum_:1;
+  BOOL hasLOfcLoseBackNum_:1;
   BOOL hasBLeagueMute_:1;
   BOOL hasIMaxMembers_:1;
   BOOL hasIStatus_:1;
@@ -208,6 +211,9 @@ BOOL LEAGUE_MESSAGE_TYPEIsValidValue(LEAGUE_MESSAGE_TYPE value);
   SInt64 lLoseBackNum;
   SInt64 lInsHandsNum;
   SInt64 lClubBackNum;
+  SInt64 lOfcDrawNum;
+  SInt64 lOfcWinBackNum;
+  SInt64 lOfcLoseBackNum;
   SInt32 bLeagueMute;
   SInt32 iMaxMembers;
   SInt32 iStatus;
@@ -233,6 +239,9 @@ BOOL LEAGUE_MESSAGE_TYPEIsValidValue(LEAGUE_MESSAGE_TYPE value);
 - (BOOL) hasLInsHandsNum;
 - (BOOL) hasBPotDrawCredit;
 - (BOOL) hasLClubBackNum;
+- (BOOL) hasLOfcDrawNum;
+- (BOOL) hasLOfcWinBackNum;
+- (BOOL) hasLOfcLoseBackNum;
 @property (readonly) SInt64 lLeagueId;
 @property (readonly) SInt64 stLeagueCreator;
 @property (readonly, strong) NSString* sLeagueName;
@@ -250,6 +259,9 @@ BOOL LEAGUE_MESSAGE_TYPEIsValidValue(LEAGUE_MESSAGE_TYPE value);
 @property (readonly) SInt64 lInsHandsNum;
 @property (readonly) SInt32 bPotDrawCredit;
 @property (readonly) SInt64 lClubBackNum;
+@property (readonly) SInt64 lOfcDrawNum;
+@property (readonly) SInt64 lOfcWinBackNum;
+@property (readonly) SInt64 lOfcLoseBackNum;
 
 + (LeagueBaseInfo*) defaultInstance;
 - (LeagueBaseInfo*) defaultInstance;
@@ -370,6 +382,21 @@ BOOL LEAGUE_MESSAGE_TYPEIsValidValue(LEAGUE_MESSAGE_TYPE value);
 - (SInt64) lClubBackNum;
 - (LeagueBaseInfoBuilder*) setLClubBackNum:(SInt64) value;
 - (LeagueBaseInfoBuilder*) clearLClubBackNum;
+
+- (BOOL) hasLOfcDrawNum;
+- (SInt64) lOfcDrawNum;
+- (LeagueBaseInfoBuilder*) setLOfcDrawNum:(SInt64) value;
+- (LeagueBaseInfoBuilder*) clearLOfcDrawNum;
+
+- (BOOL) hasLOfcWinBackNum;
+- (SInt64) lOfcWinBackNum;
+- (LeagueBaseInfoBuilder*) setLOfcWinBackNum:(SInt64) value;
+- (LeagueBaseInfoBuilder*) clearLOfcWinBackNum;
+
+- (BOOL) hasLOfcLoseBackNum;
+- (SInt64) lOfcLoseBackNum;
+- (LeagueBaseInfoBuilder*) setLOfcLoseBackNum:(SInt64) value;
+- (LeagueBaseInfoBuilder*) clearLOfcLoseBackNum;
 @end
 
 @interface LeagueInfo : PBGeneratedMessage {

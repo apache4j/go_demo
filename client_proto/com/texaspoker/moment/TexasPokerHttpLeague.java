@@ -692,6 +692,57 @@ public final class TexasPokerHttpLeague {
      * </pre>
      */
     long getLClubBackNum();
+
+    /**
+     * <code>optional int64 lOfcDrawNum = 18;</code>
+     *
+     * <pre>
+     *ofc抽水比例，带小数
+     * </pre>
+     */
+    boolean hasLOfcDrawNum();
+    /**
+     * <code>optional int64 lOfcDrawNum = 18;</code>
+     *
+     * <pre>
+     *ofc抽水比例，带小数
+     * </pre>
+     */
+    long getLOfcDrawNum();
+
+    /**
+     * <code>optional int64 lOfcWinBackNum = 19;</code>
+     *
+     * <pre>
+     *ofc水上反水，带小数
+     * </pre>
+     */
+    boolean hasLOfcWinBackNum();
+    /**
+     * <code>optional int64 lOfcWinBackNum = 19;</code>
+     *
+     * <pre>
+     *ofc水上反水，带小数
+     * </pre>
+     */
+    long getLOfcWinBackNum();
+
+    /**
+     * <code>optional int64 lOfcLoseBackNum = 20;</code>
+     *
+     * <pre>
+     *ofc水下反水，带小数
+     * </pre>
+     */
+    boolean hasLOfcLoseBackNum();
+    /**
+     * <code>optional int64 lOfcLoseBackNum = 20;</code>
+     *
+     * <pre>
+     *ofc水下反水，带小数
+     * </pre>
+     */
+    long getLOfcLoseBackNum();
   }
   /**
    * Protobuf type {@code texaspoker.LeagueBaseInfo}
@@ -834,6 +885,21 @@ public final class TexasPokerHttpLeague {
             case 136: {
               bitField0_ |= 0x00010000;
               lClubBackNum_ = input.readInt64();
+              break;
+            }
+            case 144: {
+              bitField0_ |= 0x00020000;
+              lOfcDrawNum_ = input.readInt64();
+              break;
+            }
+            case 152: {
+              bitField0_ |= 0x00040000;
+              lOfcWinBackNum_ = input.readInt64();
+              break;
+            }
+            case 160: {
+              bitField0_ |= 0x00080000;
+              lOfcLoseBackNum_ = input.readInt64();
               break;
             }
           }
@@ -1329,6 +1395,75 @@ public final class TexasPokerHttpLeague {
       return lClubBackNum_;
     }
 
+    public static final int LOFCDRAWNUM_FIELD_NUMBER = 18;
+    private long lOfcDrawNum_;
+    /**
+     * <code>optional int64 lOfcDrawNum = 18;</code>
+     *
+     * <pre>
+     *ofc抽水比例，带小数
+     * </pre>
+     */
+    public boolean hasLOfcDrawNum() {
+      return ((bitField0_ & 0x00020000) == 0x00020000);
+    }
+    /**
+     * <code>optional int64 lOfcDrawNum = 18;</code>
+     *
+     * <pre>
+     *ofc抽水比例，带小数
+     * </pre>
+     */
+    public long getLOfcDrawNum() {
+      return lOfcDrawNum_;
+    }
+
+    public static final int LOFCWINBACKNUM_FIELD_NUMBER = 19;
+    private long lOfcWinBackNum_;
+    /**
+     * <code>optional int64 lOfcWinBackNum = 19;</code>
+     *
+     * <pre>
+     *ofc水上反水，带小数
+     * </pre>
+     */
+    public boolean hasLOfcWinBackNum() {
+      return ((bitField0_ & 0x00040000) == 0x00040000);
+    }
+    /**
+     * <code>optional int64 lOfcWinBackNum = 19;</code>
+     *
+     * <pre>
+     *ofc水上反水，带小数
+     * </pre>
+     */
+    public long getLOfcWinBackNum() {
+      return lOfcWinBackNum_;
+    }
+
+    public static final int LOFCLOSEBACKNUM_FIELD_NUMBER = 20;
+    private long lOfcLoseBackNum_;
+    /**
+     * <code>optional int64 lOfcLoseBackNum = 20;</code>
+     *
+     * <pre>
+     *ofc水下反水，带小数
+     * </pre>
+     */
+    public boolean hasLOfcLoseBackNum() {
+      return ((bitField0_ & 0x00080000) == 0x00080000);
+    }
+    /**
+     * <code>optional int64 lOfcLoseBackNum = 20;</code>
+     *
+     * <pre>
+     *ofc水下反水，带小数
+     * </pre>
+     */
+    public long getLOfcLoseBackNum() {
+      return lOfcLoseBackNum_;
+    }
+
     private void initFields() {
       lLeagueID_ = 0L;
       stLeagueCreator_ = 0L;
@@ -1347,6 +1482,9 @@ public final class TexasPokerHttpLeague {
       lInsHandsNum_ = 0L;
       bPotDrawCredit_ = 0;
       lClubBackNum_ = 0L;
+      lOfcDrawNum_ = 0L;
+      lOfcWinBackNum_ = 0L;
+      lOfcLoseBackNum_ = 0L;
     }
     private byte memoizedIsInitialized = -1;
     public final boolean isInitialized() {
@@ -1424,6 +1562,15 @@ public final class TexasPokerHttpLeague {
       if (((bitField0_ & 0x00010000) == 0x00010000)) {
         output.writeInt64(17, lClubBackNum_);
       }
+      if (((bitField0_ & 0x00020000) == 0x00020000)) {
+        output.writeInt64(18, lOfcDrawNum_);
+      }
+      if (((bitField0_ & 0x00040000) == 0x00040000)) {
+        output.writeInt64(19, lOfcWinBackNum_);
+      }
+      if (((bitField0_ & 0x00080000) == 0x00080000)) {
+        output.writeInt64(20, lOfcLoseBackNum_);
+      }
       getUnknownFields().writeTo(output);
     }
 
@@ -1500,6 +1647,18 @@ public final class TexasPokerHttpLeague {
       if (((bitField0_ & 0x00010000) == 0x00010000)) {
         size += com.google.protobuf.CodedOutputStream
           .computeInt64Size(17, lClubBackNum_);
+      }
+      if (((bitField0_ & 0x00020000) == 0x00020000)) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeInt64Size(18, lOfcDrawNum_);
+      }
+      if (((bitField0_ & 0x00040000) == 0x00040000)) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeInt64Size(19, lOfcWinBackNum_);
+      }
+      if (((bitField0_ & 0x00080000) == 0x00080000)) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeInt64Size(20, lOfcLoseBackNum_);
       }
       size += getUnknownFields().getSerializedSize();
       memoizedSerializedSize = size;
@@ -1656,6 +1815,12 @@ public final class TexasPokerHttpLeague {
         bitField0_ = (bitField0_ & ~0x00008000);
         lClubBackNum_ = 0L;
         bitField0_ = (bitField0_ & ~0x00010000);
+        lOfcDrawNum_ = 0L;
+        bitField0_ = (bitField0_ & ~0x00020000);
+        lOfcWinBackNum_ = 0L;
+        bitField0_ = (bitField0_ & ~0x00040000);
+        lOfcLoseBackNum_ = 0L;
+        bitField0_ = (bitField0_ & ~0x00080000);
         return this;
       }
 
@@ -1752,6 +1917,18 @@ public final class TexasPokerHttpLeague {
           to_bitField0_ |= 0x00010000;
         }
         result.lClubBackNum_ = lClubBackNum_;
+        if (((from_bitField0_ & 0x00020000) == 0x00020000)) {
+          to_bitField0_ |= 0x00020000;
+        }
+        result.lOfcDrawNum_ = lOfcDrawNum_;
+        if (((from_bitField0_ & 0x00040000) == 0x00040000)) {
+          to_bitField0_ |= 0x00040000;
+        }
+        result.lOfcWinBackNum_ = lOfcWinBackNum_;
+        if (((from_bitField0_ & 0x00080000) == 0x00080000)) {
+          to_bitField0_ |= 0x00080000;
+        }
+        result.lOfcLoseBackNum_ = lOfcLoseBackNum_;
         result.bitField0_ = to_bitField0_;
         onBuilt();
         return result;
@@ -1822,6 +1999,15 @@ public final class TexasPokerHttpLeague {
         }
         if (other.hasLClubBackNum()) {
           setLClubBackNum(other.getLClubBackNum());
+        }
+        if (other.hasLOfcDrawNum()) {
+          setLOfcDrawNum(other.getLOfcDrawNum());
+        }
+        if (other.hasLOfcWinBackNum()) {
+          setLOfcWinBackNum(other.getLOfcWinBackNum());
+        }
+        if (other.hasLOfcLoseBackNum()) {
+          setLOfcLoseBackNum(other.getLOfcLoseBackNum());
         }
         this.mergeUnknownFields(other.getUnknownFields());
         return this;
@@ -2778,6 +2964,150 @@ public final class TexasPokerHttpLeague {
       public Builder clearLClubBackNum() {
         bitField0_ = (bitField0_ & ~0x00010000);
         lClubBackNum_ = 0L;
+        onChanged();
+        return this;
+      }
+
+      private long lOfcDrawNum_ ;
+      /**
+       * <code>optional int64 lOfcDrawNum = 18;</code>
+       *
+       * <pre>
+       *ofc抽水比例，带小数
+       * </pre>
+       */
+      public boolean hasLOfcDrawNum() {
+        return ((bitField0_ & 0x00020000) == 0x00020000);
+      }
+      /**
+       * <code>optional int64 lOfcDrawNum = 18;</code>
+       *
+       * <pre>
+       *ofc抽水比例，带小数
+       * </pre>
+       */
+      public long getLOfcDrawNum() {
+        return lOfcDrawNum_;
+      }
+      /**
+       * <code>optional int64 lOfcDrawNum = 18;</code>
+       *
+       * <pre>
+       *ofc抽水比例，带小数
+       * </pre>
+       */
+      public Builder setLOfcDrawNum(long value) {
+        bitField0_ |= 0x00020000;
+        lOfcDrawNum_ = value;
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>optional int64 lOfcDrawNum = 18;</code>
+       *
+       * <pre>
+       *ofc抽水比例，带小数
+       * </pre>
+       */
+      public Builder clearLOfcDrawNum() {
+        bitField0_ = (bitField0_ & ~0x00020000);
+        lOfcDrawNum_ = 0L;
+        onChanged();
+        return this;
+      }
+
+      private long lOfcWinBackNum_ ;
+      /**
+       * <code>optional int64 lOfcWinBackNum = 19;</code>
+       *
+       * <pre>
+       *ofc水上反水，带小数
+       * </pre>
+       */
+      public boolean hasLOfcWinBackNum() {
+        return ((bitField0_ & 0x00040000) == 0x00040000);
+      }
+      /**
+       * <code>optional int64 lOfcWinBackNum = 19;</code>
+       *
+       * <pre>
+       *ofc水上反水，带小数
+       * </pre>
+       */
+      public long getLOfcWinBackNum() {
+        return lOfcWinBackNum_;
+      }
+      /**
+       * <code>optional int64 lOfcWinBackNum = 19;</code>
+       *
+       * <pre>
+       *ofc水上反水，带小数
+       * </pre>
+       */
+      public Builder setLOfcWinBackNum(long value) {
+        bitField0_ |= 0x00040000;
+        lOfcWinBackNum_ = value;
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>optional int64 lOfcWinBackNum = 19;</code>
+       *
+       * <pre>
+       *ofc水上反水，带小数
+       * </pre>
+       */
+      public Builder clearLOfcWinBackNum() {
+        bitField0_ = (bitField0_ & ~0x00040000);
+        lOfcWinBackNum_ = 0L;
+        onChanged();
+        return this;
+      }
+
+      private long lOfcLoseBackNum_ ;
+      /**
+       * <code>optional int64 lOfcLoseBackNum = 20;</code>
+       *
+       * <pre>
+       *ofc水下反水，带小数
+       * </pre>
+       */
+      public boolean hasLOfcLoseBackNum() {
+        return ((bitField0_ & 0x00080000) == 0x00080000);
+      }
+      /**
+       * <code>optional int64 lOfcLoseBackNum = 20;</code>
+       *
+       * <pre>
+       *ofc水下反水，带小数
+       * </pre>
+       */
+      public long getLOfcLoseBackNum() {
+        return lOfcLoseBackNum_;
+      }
+      /**
+       * <code>optional int64 lOfcLoseBackNum = 20;</code>
+       *
+       * <pre>
+       *ofc水下反水，带小数
+       * </pre>
+       */
+      public Builder setLOfcLoseBackNum(long value) {
+        bitField0_ |= 0x00080000;
+        lOfcLoseBackNum_ = value;
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>optional int64 lOfcLoseBackNum = 20;</code>
+       *
+       * <pre>
+       *ofc水下反水，带小数
+       * </pre>
+       */
+      public Builder clearLOfcLoseBackNum() {
+        bitField0_ = (bitField0_ & ~0x00080000);
+        lOfcLoseBackNum_ = 0L;
         onChanged();
         return this;
       }
@@ -21849,7 +22179,7 @@ public final class TexasPokerHttpLeague {
     java.lang.String[] descriptorData = {
       "\n\'client_proto/TexasPokerHttpLeague.prot" +
       "o\022\ntexaspoker\032#client_proto/TexasPokerCo" +
-      "mmon.proto\"\375\002\n\016LeagueBaseInfo\022\021\n\tlLeague" +
+      "mmon.proto\"\303\003\n\016LeagueBaseInfo\022\021\n\tlLeague" +
       "ID\030\001 \002(\003\022\027\n\017stLeagueCreator\030\002 \002(\003\022\023\n\013sLe" +
       "agueName\030\003 \002(\t\022\023\n\013bLeagueMute\030\004 \001(\005\022\023\n\013i" +
       "MaxMembers\030\005 \001(\005\022\023\n\013lCreateTime\030\006 \001(\003\022\017\n" +
@@ -21858,82 +22188,83 @@ public final class TexasPokerHttpLeague {
       "\n\021sLeagueCreditName\030\013 \001(\t\022\020\n\010lDrawNum\030\014 " +
       "\001(\003\022\023\n\013lWinBackNum\030\r \001(\003\022\024\n\014lLoseBackNum",
       "\030\016 \001(\003\022\024\n\014lInsHandsNum\030\017 \001(\003\022\026\n\016bPotDraw" +
-      "Credit\030\020 \001(\005\022\024\n\014lClubBackNum\030\021 \001(\003\"t\n\nLe" +
-      "agueInfo\0224\n\020stLeagueBaseInfo\030\001 \002(\0132\032.tex" +
-      "aspoker.LeagueBaseInfo\0220\n\016vClubBaseInfos" +
-      "\030\002 \003(\0132\030.texaspoker.ClubBaseInfo\"D\n\016CSCr" +
-      "eateLeague\022\014\n\004uuid\030\001 \002(\003\022\017\n\007lClubID\030\002 \002(" +
-      "\003\022\023\n\013sLeagueName\030\003 \002(\t\"p\n\021SCCreateLeague" +
-      "Rsp\022-\n\010eErrCode\030\001 \002(\0162\033.texaspoker.ERROR" +
-      "_CODE_TYPE\022,\n\014stLeagueInfo\030\002 \001(\0132\026.texas" +
-      "poker.LeagueInfo\"P\n\rCSEnterLeague\022\014\n\004uui",
+      "Credit\030\020 \001(\005\022\024\n\014lClubBackNum\030\021 \001(\003\022\023\n\013lO" +
+      "fcDrawNum\030\022 \001(\003\022\026\n\016lOfcWinBackNum\030\023 \001(\003\022" +
+      "\027\n\017lOfcLoseBackNum\030\024 \001(\003\"t\n\nLeagueInfo\0224" +
+      "\n\020stLeagueBaseInfo\030\001 \002(\0132\032.texaspoker.Le" +
+      "agueBaseInfo\0220\n\016vClubBaseInfos\030\002 \003(\0132\030.t" +
+      "exaspoker.ClubBaseInfo\"D\n\016CSCreateLeague" +
+      "\022\014\n\004uuid\030\001 \002(\003\022\017\n\007lClubID\030\002 \002(\003\022\023\n\013sLeag" +
+      "ueName\030\003 \002(\t\"p\n\021SCCreateLeagueRsp\022-\n\010eEr" +
+      "rCode\030\001 \002(\0162\033.texaspoker.ERROR_CODE_TYPE",
+      "\022,\n\014stLeagueInfo\030\002 \001(\0132\026.texaspoker.Leag" +
+      "ueInfo\"P\n\rCSEnterLeague\022\014\n\004uuid\030\001 \002(\003\022\017\n" +
+      "\007lClubID\030\002 \002(\003\022\021\n\tlLeagueID\030\003 \002(\003\022\r\n\005sHi" +
+      "nt\030\004 \001(\t\"T\n\020SCEnterLeagueRsp\022-\n\010eErrCode" +
+      "\030\001 \002(\0162\033.texaspoker.ERROR_CODE_TYPE\022\021\n\tl" +
+      "LeagueID\030\002 \001(\003\"\227\001\n\016CSLeagueAction\022\014\n\004uui" +
       "d\030\001 \002(\003\022\017\n\007lClubID\030\002 \002(\003\022\021\n\tlLeagueID\030\003 " +
-      "\002(\003\022\r\n\005sHint\030\004 \001(\t\"T\n\020SCEnterLeagueRsp\022-" +
+      "\002(\003\022\030\n\020lActionedClubdID\030\004 \002(\003\022*\n\neLeague" +
+      "Act\030\005 \002(\0162\026.texaspoker.LEAGUE_ACT\022\r\n\005sHi" +
+      "nt\030\006 \001(\t\"\266\001\n\021SCLeagueActionRsp\022-\n\010eErrCo",
+      "de\030\001 \002(\0162\033.texaspoker.ERROR_CODE_TYPE\022,\n" +
+      "\014stLeagueInfo\030\002 \001(\0132\026.texaspoker.LeagueI" +
+      "nfo\022*\n\neLeagueAct\030\003 \001(\0162\026.texaspoker.LEA" +
+      "GUE_ACT\022\030\n\020lActionedClubdID\030\004 \001(\003\"z\n\016CSS" +
+      "earchLeague\022\014\n\004uuid\030\001 \002(\003\022\017\n\007lClubID\030\002 \002" +
+      "(\003\022\020\n\010sKeyWord\030\003 \002(\t\0227\n\017eClubSearchType\030" +
+      "\004 \001(\0162\036.texaspoker.LEAGUE_SEARCH_TYPE\"p\n" +
+      "\021SCSearchLeagueRsp\022-\n\010eErrCode\030\001 \002(\0162\033.t" +
+      "exaspoker.ERROR_CODE_TYPE\022,\n\014stLeagueInf" +
+      "o\030\002 \001(\0132\026.texaspoker.LeagueInfo\"J\n\022CSSet",
+      "LeagueSetting\022\014\n\004uuid\030\001 \002(\003\022\021\n\tlLeagueID" +
+      "\030\002 \002(\003\022\023\n\013bLeagueMute\030\003 \001(\005\"|\n\025SCSetLeag" +
+      "ueSettingRsp\022-\n\010eErrCode\030\001 \002(\0162\033.texaspo" +
+      "ker.ERROR_CODE_TYPE\0224\n\020stLeagueBaseInfo\030" +
+      "\002 \001(\0132\032.texaspoker.LeagueBaseInfo\"@\n\014CSQ" +
+      "uitLeague\022\014\n\004uuid\030\001 \002(\003\022\017\n\007lClubID\030\002 \002(\003" +
+      "\022\021\n\tlLeagueID\030\003 \002(\003\"d\n\017SCQuitLeagueRsp\022-" +
       "\n\010eErrCode\030\001 \002(\0162\033.texaspoker.ERROR_CODE" +
-      "_TYPE\022\021\n\tlLeagueID\030\002 \001(\003\"\227\001\n\016CSLeagueAct" +
-      "ion\022\014\n\004uuid\030\001 \002(\003\022\017\n\007lClubID\030\002 \002(\003\022\021\n\tlL" +
-      "eagueID\030\003 \002(\003\022\030\n\020lActionedClubdID\030\004 \002(\003\022" +
-      "*\n\neLeagueAct\030\005 \002(\0162\026.texaspoker.LEAGUE_" +
-      "ACT\022\r\n\005sHint\030\006 \001(\t\"\266\001\n\021SCLeagueActionRsp" +
-      "\022-\n\010eErrCode\030\001 \002(\0162\033.texaspoker.ERROR_CO" +
-      "DE_TYPE\022,\n\014stLeagueInfo\030\002 \001(\0132\026.texaspok",
-      "er.LeagueInfo\022*\n\neLeagueAct\030\003 \001(\0162\026.texa" +
-      "spoker.LEAGUE_ACT\022\030\n\020lActionedClubdID\030\004 " +
-      "\001(\003\"z\n\016CSSearchLeague\022\014\n\004uuid\030\001 \002(\003\022\017\n\007l" +
-      "ClubID\030\002 \002(\003\022\020\n\010sKeyWord\030\003 \002(\t\0227\n\017eClubS" +
-      "earchType\030\004 \001(\0162\036.texaspoker.LEAGUE_SEAR" +
-      "CH_TYPE\"p\n\021SCSearchLeagueRsp\022-\n\010eErrCode" +
-      "\030\001 \002(\0162\033.texaspoker.ERROR_CODE_TYPE\022,\n\014s" +
-      "tLeagueInfo\030\002 \001(\0132\026.texaspoker.LeagueInf" +
-      "o\"J\n\022CSSetLeagueSetting\022\014\n\004uuid\030\001 \002(\003\022\021\n" +
-      "\tlLeagueID\030\002 \002(\003\022\023\n\013bLeagueMute\030\003 \001(\005\"|\n",
-      "\025SCSetLeagueSettingRsp\022-\n\010eErrCode\030\001 \002(\016" +
-      "2\033.texaspoker.ERROR_CODE_TYPE\0224\n\020stLeagu" +
-      "eBaseInfo\030\002 \001(\0132\032.texaspoker.LeagueBaseI" +
-      "nfo\"@\n\014CSQuitLeague\022\014\n\004uuid\030\001 \002(\003\022\017\n\007lCl" +
-      "ubID\030\002 \002(\003\022\021\n\tlLeagueID\030\003 \002(\003\"d\n\017SCQuitL" +
-      "eagueRsp\022-\n\010eErrCode\030\001 \002(\0162\033.texaspoker." +
-      "ERROR_CODE_TYPE\022\017\n\007lClubID\030\002 \001(\003\022\021\n\tlLea" +
-      "gueID\030\003 \001(\003\"@\n\035CSGetLeagueBaseInfoByLeag" +
-      "ueID\022\014\n\004uuid\030\001 \002(\003\022\021\n\tlLeagueID\030\002 \002(\003\"\207\001" +
-      "\n SCGetLeagueBaseInfoByLeagueIDRsp\022-\n\010eE",
-      "rrCode\030\001 \002(\0162\033.texaspoker.ERROR_CODE_TYP" +
-      "E\0224\n\020stLeagueBaseInfo\030\002 \001(\0132\032.texaspoker" +
-      ".LeagueBaseInfo\"8\n\025CSGetLeagueByLeagueID" +
-      "\022\014\n\004uuid\030\001 \002(\003\022\021\n\tlLeagueID\030\002 \002(\003\"w\n\030SCG" +
-      "etLeagueByLeagueIDRsp\022-\n\010eErrCode\030\001 \002(\0162" +
-      "\033.texaspoker.ERROR_CODE_TYPE\022,\n\014stLeague" +
-      "Info\030\002 \001(\0132\026.texaspoker.LeagueInfo\"8\n\027CS" +
-      "GetLeagueInfoByClubID\022\014\n\004uuid\030\001 \002(\003\022\017\n\007l" +
-      "ClubID\030\002 \002(\003\"\212\001\n\032SCGetLeagueInfoByClubID" +
-      "Rsp\022-\n\010eErrCode\030\001 \002(\0162\033.texaspoker.ERROR",
-      "_CODE_TYPE\022\017\n\007lClubID\030\002 \001(\003\022,\n\014vLeagueIn" +
-      "fos\030\003 \003(\0132\026.texaspoker.LeagueInfo\"V\n\024CSA" +
-      "ddLeagueMaxMember\022\014\n\004uuid\030\001 \002(\003\022\017\n\007lClub" +
-      "ID\030\002 \002(\003\022\021\n\tlLeagueID\030\003 \002(\003\022\014\n\004iNum\030\004 \002(" +
-      "\005\"n\n\027SCAddLeagueMaxMemberRsp\022-\n\010eErrCode" +
-      "\030\001 \002(\0162\033.texaspoker.ERROR_CODE_TYPE\022\017\n\007l" +
-      "ClubID\030\002 \001(\003\022\023\n\013iMaxMembers\030\003 \001(\005\"\240\002\n\rLe" +
-      "aguePushMsg\022\016\n\006lMsgID\030\001 \002(\003\022;\n\022eLeagueMe" +
-      "ssageType\030\002 \002(\0162\037.texaspoker.LEAGUE_MESS" +
-      "AGE_TYPE\022,\n\nstFromClub\030\003 \001(\0132\030.texaspoke",
-      "r.ClubBaseInfo\022*\n\010stToClub\030\004 \001(\0132\030.texas" +
-      "poker.ClubBaseInfo\0224\n\020stLeagueBaseInfo\030\005" +
-      " \001(\0132\032.texaspoker.LeagueBaseInfo\022\014\n\004sMsg" +
-      "\030\006 \001(\t\022\021\n\tlFromUuid\030\007 \001(\003\022\021\n\tsFromNick\030\010" +
-      " \001(\t\"=\n\021SCSystemLeagueMsg\022(\n\005vMsgs\030\001 \003(\013" +
-      "2\031.texaspoker.LeaguePushMsg\"5\n\024CSSystemL" +
-      "eagueMsgRsp\022\014\n\004uuid\030\001 \002(\003\022\017\n\007vMsgIds\030\002 \003" +
-      "(\003*X\n\nLEAGUE_ACT\022\030\n\024LEAGUE_ACCEPT_INVITE" +
-      "\020\001\022\026\n\022LEAGUE_DENY_INVITE\020\002\022\030\n\024LEAGUE_REM" +
-      "OVE_INVITE\020\003**\n\022LEAGUE_SEARCH_TYPE\022\024\n\020LE",
-      "AGUE_ID_SEARCH\020\001*\261\001\n\023LEAGUE_MESSAGE_TYPE" +
-      "\022\030\n\024LEAGUE_MESSAGE_APPLY\020\001\022\031\n\025LEAGUE_MES" +
-      "SAGE_ACCEPT\020\002\022\027\n\023LEAGUE_MESSAGE_DENY\020\003\022\031" +
-      "\n\025LEAGUE_MESSAGE_REMOVE\020\004\022\027\n\023LEAGUE_MESS" +
-      "AGE_QUIT\020\005\022\030\n\024LEAGUE_MESSAGE_ENTER\020\006B-\n\025" +
-      "com.texaspoker.momentB\024TexasPokerHttpLea" +
-      "gue"
+      "_TYPE\022\017\n\007lClubID\030\002 \001(\003\022\021\n\tlLeagueID\030\003 \001(" +
+      "\003\"@\n\035CSGetLeagueBaseInfoByLeagueID\022\014\n\004uu",
+      "id\030\001 \002(\003\022\021\n\tlLeagueID\030\002 \002(\003\"\207\001\n SCGetLea" +
+      "gueBaseInfoByLeagueIDRsp\022-\n\010eErrCode\030\001 \002" +
+      "(\0162\033.texaspoker.ERROR_CODE_TYPE\0224\n\020stLea" +
+      "gueBaseInfo\030\002 \001(\0132\032.texaspoker.LeagueBas" +
+      "eInfo\"8\n\025CSGetLeagueByLeagueID\022\014\n\004uuid\030\001" +
+      " \002(\003\022\021\n\tlLeagueID\030\002 \002(\003\"w\n\030SCGetLeagueBy" +
+      "LeagueIDRsp\022-\n\010eErrCode\030\001 \002(\0162\033.texaspok" +
+      "er.ERROR_CODE_TYPE\022,\n\014stLeagueInfo\030\002 \001(\013" +
+      "2\026.texaspoker.LeagueInfo\"8\n\027CSGetLeagueI" +
+      "nfoByClubID\022\014\n\004uuid\030\001 \002(\003\022\017\n\007lClubID\030\002 \002",
+      "(\003\"\212\001\n\032SCGetLeagueInfoByClubIDRsp\022-\n\010eEr" +
+      "rCode\030\001 \002(\0162\033.texaspoker.ERROR_CODE_TYPE" +
+      "\022\017\n\007lClubID\030\002 \001(\003\022,\n\014vLeagueInfos\030\003 \003(\0132" +
+      "\026.texaspoker.LeagueInfo\"V\n\024CSAddLeagueMa" +
+      "xMember\022\014\n\004uuid\030\001 \002(\003\022\017\n\007lClubID\030\002 \002(\003\022\021" +
+      "\n\tlLeagueID\030\003 \002(\003\022\014\n\004iNum\030\004 \002(\005\"n\n\027SCAdd" +
+      "LeagueMaxMemberRsp\022-\n\010eErrCode\030\001 \002(\0162\033.t" +
+      "exaspoker.ERROR_CODE_TYPE\022\017\n\007lClubID\030\002 \001" +
+      "(\003\022\023\n\013iMaxMembers\030\003 \001(\005\"\240\002\n\rLeaguePushMs" +
+      "g\022\016\n\006lMsgID\030\001 \002(\003\022;\n\022eLeagueMessageType\030",
+      "\002 \002(\0162\037.texaspoker.LEAGUE_MESSAGE_TYPE\022," +
+      "\n\nstFromClub\030\003 \001(\0132\030.texaspoker.ClubBase" +
+      "Info\022*\n\010stToClub\030\004 \001(\0132\030.texaspoker.Club" +
+      "BaseInfo\0224\n\020stLeagueBaseInfo\030\005 \001(\0132\032.tex" +
+      "aspoker.LeagueBaseInfo\022\014\n\004sMsg\030\006 \001(\t\022\021\n\t" +
+      "lFromUuid\030\007 \001(\003\022\021\n\tsFromNick\030\010 \001(\t\"=\n\021SC" +
+      "SystemLeagueMsg\022(\n\005vMsgs\030\001 \003(\0132\031.texaspo" +
+      "ker.LeaguePushMsg\"5\n\024CSSystemLeagueMsgRs" +
+      "p\022\014\n\004uuid\030\001 \002(\003\022\017\n\007vMsgIds\030\002 \003(\003*X\n\nLEAG" +
+      "UE_ACT\022\030\n\024LEAGUE_ACCEPT_INVITE\020\001\022\026\n\022LEAG",
+      "UE_DENY_INVITE\020\002\022\030\n\024LEAGUE_REMOVE_INVITE" +
+      "\020\003**\n\022LEAGUE_SEARCH_TYPE\022\024\n\020LEAGUE_ID_SE" +
+      "ARCH\020\001*\261\001\n\023LEAGUE_MESSAGE_TYPE\022\030\n\024LEAGUE" +
+      "_MESSAGE_APPLY\020\001\022\031\n\025LEAGUE_MESSAGE_ACCEP" +
+      "T\020\002\022\027\n\023LEAGUE_MESSAGE_DENY\020\003\022\031\n\025LEAGUE_M" +
+      "ESSAGE_REMOVE\020\004\022\027\n\023LEAGUE_MESSAGE_QUIT\020\005" +
+      "\022\030\n\024LEAGUE_MESSAGE_ENTER\020\006B-\n\025com.texasp" +
+      "oker.momentB\024TexasPokerHttpLeague"
     };
     com.google.protobuf.Descriptors.FileDescriptor.InternalDescriptorAssigner assigner =
         new com.google.protobuf.Descriptors.FileDescriptor.    InternalDescriptorAssigner() {
@@ -21953,7 +22284,7 @@ public final class TexasPokerHttpLeague {
     internal_static_texaspoker_LeagueBaseInfo_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_texaspoker_LeagueBaseInfo_descriptor,
-        new java.lang.String[] { "LLeagueID", "StLeagueCreator", "SLeagueName", "BLeagueMute", "IMaxMembers", "LCreateTime", "IStatus", "BCredit", "LCreditBalance", "LCreditIssued", "SLeagueCreditName", "LDrawNum", "LWinBackNum", "LLoseBackNum", "LInsHandsNum", "BPotDrawCredit", "LClubBackNum", });
+        new java.lang.String[] { "LLeagueID", "StLeagueCreator", "SLeagueName", "BLeagueMute", "IMaxMembers", "LCreateTime", "IStatus", "BCredit", "LCreditBalance", "LCreditIssued", "SLeagueCreditName", "LDrawNum", "LWinBackNum", "LLoseBackNum", "LInsHandsNum", "BPotDrawCredit", "LClubBackNum", "LOfcDrawNum", "LOfcWinBackNum", "LOfcLoseBackNum", });
     internal_static_texaspoker_LeagueInfo_descriptor =
       getDescriptor().getMessageTypes().get(1);
     internal_static_texaspoker_LeagueInfo_fieldAccessorTable = new
