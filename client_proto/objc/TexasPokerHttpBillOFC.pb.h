@@ -298,6 +298,7 @@
   BOOL hasLMaxPoint_:1;
   BOOL hasBOwnerDeleted_:1;
   BOOL hasIRoomSeats_:1;
+  BOOL hasBCredit_:1;
   BOOL hasSRoomName_:1;
   BOOL hasSFromText_:1;
   BOOL hasSSyncedLeagueName_:1;
@@ -317,6 +318,7 @@
   SInt64 lMaxPoint;
   SInt32 bOwnerDeleted;
   SInt32 iRoomSeats;
+  SInt32 bCredit;
   NSString* sRoomName;
   NSString* sFromText;
   NSString* sSyncedLeagueName;
@@ -344,6 +346,7 @@
 - (BOOL) hasSSyncedLeagueName;
 - (BOOL) hasLProfitStacks;
 - (BOOL) hasLMaxPoint;
+- (BOOL) hasBCredit;
 @property (readonly) SInt64 lBillId;
 @property (readonly) SInt32 bOwnerDeleted;
 @property (readonly, strong) NSString* sRoomName;
@@ -364,6 +367,7 @@
 @property (readonly, strong) NSString* sSyncedLeagueName;
 @property (readonly) SInt64 lProfitStacks;
 @property (readonly) SInt64 lMaxPoint;
+@property (readonly) SInt32 bCredit;
 - (UserOfcBillInfoNet*)vUserOfcBillInfoNetAtIndex:(NSUInteger)index;
 
 + (OfcBillInfoNet*) defaultInstance;
@@ -503,6 +507,11 @@
 - (SInt64) lMaxPoint;
 - (OfcBillInfoNetBuilder*) setLMaxPoint:(SInt64) value;
 - (OfcBillInfoNetBuilder*) clearLMaxPoint;
+
+- (BOOL) hasBCredit;
+- (SInt32) bCredit;
+- (OfcBillInfoNetBuilder*) setBCredit:(SInt32) value;
+- (OfcBillInfoNetBuilder*) clearBCredit;
 @end
 
 @interface OfcBillBaseInfoNet : PBGeneratedMessage {

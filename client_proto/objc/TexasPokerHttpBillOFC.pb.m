@@ -43,6 +43,7 @@ static PBExtensionRegistry* extensionRegistry = nil;
 @property (strong) NSString* sSyncedLeagueName;
 @property SInt64 lProfitStacks;
 @property SInt64 lMaxPoint;
+@property SInt32 bCredit;
 @end
 
 @implementation OfcBillInfoNet
@@ -182,6 +183,13 @@ static PBExtensionRegistry* extensionRegistry = nil;
   hasLMaxPoint_ = !!value_;
 }
 @synthesize lMaxPoint;
+- (BOOL) hasBCredit {
+  return !!hasBCredit_;
+}
+- (void) setHasBCredit:(BOOL) value_ {
+  hasBCredit_ = !!value_;
+}
+@synthesize bCredit;
 - (id) init {
   if ((self = [super init])) {
     self.lBillId = 0L;
@@ -203,6 +211,7 @@ static PBExtensionRegistry* extensionRegistry = nil;
     self.sSyncedLeagueName = @"";
     self.lProfitStacks = 0L;
     self.lMaxPoint = 0L;
+    self.bCredit = 0;
   }
   return self;
 }
@@ -304,6 +313,9 @@ static OfcBillInfoNet* defaultOfcBillInfoNetInstance = nil;
   if (self.hasLMaxPoint) {
     [output writeInt64:20 value:self.lMaxPoint];
   }
+  if (self.hasBCredit) {
+    [output writeInt32:21 value:self.bCredit];
+  }
   [self.unknownFields writeToCodedOutputStream:output];
 }
 - (SInt32) serializedSize {
@@ -372,6 +384,9 @@ static OfcBillInfoNet* defaultOfcBillInfoNetInstance = nil;
   }
   if (self.hasLMaxPoint) {
     size_ += computeInt64Size(20, self.lMaxPoint);
+  }
+  if (self.hasBCredit) {
+    size_ += computeInt32Size(21, self.bCredit);
   }
   size_ += self.unknownFields.serializedSize;
   memoizedSerializedSize = size_;
@@ -474,6 +489,9 @@ static OfcBillInfoNet* defaultOfcBillInfoNetInstance = nil;
   if (self.hasLMaxPoint) {
     [output appendFormat:@"%@%@: %@\n", indent, @"lMaxPoint", [NSNumber numberWithLongLong:self.lMaxPoint]];
   }
+  if (self.hasBCredit) {
+    [output appendFormat:@"%@%@: %@\n", indent, @"bCredit", [NSNumber numberWithInteger:self.bCredit]];
+  }
   [self.unknownFields writeDescriptionTo:output withIndent:indent];
 }
 - (BOOL) isEqual:(id)other {
@@ -524,6 +542,8 @@ static OfcBillInfoNet* defaultOfcBillInfoNetInstance = nil;
       (!self.hasLProfitStacks || self.lProfitStacks == otherMessage.lProfitStacks) &&
       self.hasLMaxPoint == otherMessage.hasLMaxPoint &&
       (!self.hasLMaxPoint || self.lMaxPoint == otherMessage.lMaxPoint) &&
+      self.hasBCredit == otherMessage.hasBCredit &&
+      (!self.hasBCredit || self.bCredit == otherMessage.bCredit) &&
       (self.unknownFields == otherMessage.unknownFields || (self.unknownFields != nil && [self.unknownFields isEqual:otherMessage.unknownFields]));
 }
 - (NSUInteger) hash {
@@ -587,6 +607,9 @@ static OfcBillInfoNet* defaultOfcBillInfoNetInstance = nil;
   }
   if (self.hasLMaxPoint) {
     hashCode = hashCode * 31 + [[NSNumber numberWithLongLong:self.lMaxPoint] hash];
+  }
+  if (self.hasBCredit) {
+    hashCode = hashCode * 31 + [[NSNumber numberWithInteger:self.bCredit] hash];
   }
   hashCode = hashCode * 31 + [self.unknownFields hash];
   return hashCode;
@@ -694,6 +717,9 @@ static OfcBillInfoNet* defaultOfcBillInfoNetInstance = nil;
   }
   if (other.hasLMaxPoint) {
     [self setLMaxPoint:other.lMaxPoint];
+  }
+  if (other.hasBCredit) {
+    [self setBCredit:other.bCredit];
   }
   [self mergeUnknownFields:other.unknownFields];
   return self;
@@ -811,6 +837,10 @@ static OfcBillInfoNet* defaultOfcBillInfoNetInstance = nil;
       }
       case 160: {
         [self setLMaxPoint:[input readInt64]];
+        break;
+      }
+      case 168: {
+        [self setBCredit:[input readInt32]];
         break;
       }
     }
@@ -1153,6 +1183,22 @@ static OfcBillInfoNet* defaultOfcBillInfoNetInstance = nil;
 - (OfcBillInfoNetBuilder*) clearLMaxPoint {
   result.hasLMaxPoint = NO;
   result.lMaxPoint = 0L;
+  return self;
+}
+- (BOOL) hasBCredit {
+  return result.hasBCredit;
+}
+- (SInt32) bCredit {
+  return result.bCredit;
+}
+- (OfcBillInfoNetBuilder*) setBCredit:(SInt32) value {
+  result.hasBCredit = YES;
+  result.bCredit = value;
+  return self;
+}
+- (OfcBillInfoNetBuilder*) clearBCredit {
+  result.hasBCredit = NO;
+  result.bCredit = 0;
   return self;
 }
 @end
