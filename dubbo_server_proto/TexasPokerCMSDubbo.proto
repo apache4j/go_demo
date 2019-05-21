@@ -898,6 +898,7 @@ message SetCreditLeagueReDistriRequest {
     required int64 lLeagueID=2;                   //授信联盟id
     required double dUpRatio=3;                   //水上俱乐部分配比例
     required double dDownRatio=4;                 //水下俱乐部分配比例
+    optional int32 iType = 5;                     //0 德州系  1 大菠萝
 }
 
 
@@ -913,6 +914,7 @@ message SetCreditClubDrawRatioRequest {
     required int64 lUuid=1;                        //用户UUID
     required int64 lLeagueID=2;                    //授信联盟ID
     required double dDrawRatio=3;                  //抽水比例
+    optional int32 iType = 4;                      // 0 德州系列 1 大菠萝系
 }
 
 message SetCreditClubDrawRatioResponse {
