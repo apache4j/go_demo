@@ -3837,6 +3837,7 @@ BOOL POKER_PATTERN_TYPEIsValidValue(POKER_PATTERN_TYPE value);
   BOOL hasBEnableExitAnytime_:1;
   BOOL hasBPaidStart_:1;
   BOOL hasBCredit_:1;
+  BOOL hasISeatFeeRate_:1;
   BOOL hasSSyncedLeagueName_:1;
   BOOL hasSFromClubName_:1;
   BOOL hasSFromClubUrl_:1;
@@ -3875,6 +3876,7 @@ BOOL POKER_PATTERN_TYPEIsValidValue(POKER_PATTERN_TYPE value);
   SInt32 bEnableExitAnytime;
   SInt32 bPaidStart;
   SInt32 bCredit;
+  SInt32 iSeatFeeRate;
   NSString* sSyncedLeagueName;
   NSString* sFromClubName;
   NSString* sFromClubUrl;
@@ -3924,6 +3926,7 @@ BOOL POKER_PATTERN_TYPEIsValidValue(POKER_PATTERN_TYPE value);
 - (BOOL) hasBEnableExitAnytime;
 - (BOOL) hasBPaidStart;
 - (BOOL) hasBCredit;
+- (BOOL) hasISeatFeeRate;
 @property (readonly) SInt64 lOfcGameRoomId;
 @property (readonly) SInt64 lCreateTime;
 @property (readonly) SInt64 lStartTime;
@@ -3962,6 +3965,7 @@ BOOL POKER_PATTERN_TYPEIsValidValue(POKER_PATTERN_TYPE value);
 @property (readonly) SInt32 bEnableExitAnytime;
 @property (readonly) SInt32 bPaidStart;
 @property (readonly) SInt32 bCredit;
+@property (readonly) SInt32 iSeatFeeRate;
 
 + (OfcGameRoomBaseInfo*) defaultInstance;
 - (OfcGameRoomBaseInfo*) defaultInstance;
@@ -4189,6 +4193,11 @@ BOOL POKER_PATTERN_TYPEIsValidValue(POKER_PATTERN_TYPE value);
 - (SInt32) bCredit;
 - (OfcGameRoomBaseInfoBuilder*) setBCredit:(SInt32) value;
 - (OfcGameRoomBaseInfoBuilder*) clearBCredit;
+
+- (BOOL) hasISeatFeeRate;
+- (SInt32) iSeatFeeRate;
+- (OfcGameRoomBaseInfoBuilder*) setISeatFeeRate:(SInt32) value;
+- (OfcGameRoomBaseInfoBuilder*) clearISeatFeeRate;
 @end
 
 @interface BullGameRoomBaseInfo : PBGeneratedMessage {

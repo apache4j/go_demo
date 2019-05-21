@@ -17123,6 +17123,7 @@ static MTTGameRoomBaseInfo* defaultMTTGameRoomBaseInfoInstance = nil;
 @property SInt32 bEnableExitAnytime;
 @property SInt32 bPaidStart;
 @property SInt32 bCredit;
+@property SInt32 iSeatFeeRate;
 @end
 
 @implementation OfcGameRoomBaseInfo
@@ -17393,6 +17394,13 @@ static MTTGameRoomBaseInfo* defaultMTTGameRoomBaseInfoInstance = nil;
   hasBCredit_ = !!value_;
 }
 @synthesize bCredit;
+- (BOOL) hasISeatFeeRate {
+  return !!hasISeatFeeRate_;
+}
+- (void) setHasISeatFeeRate:(BOOL) value_ {
+  hasISeatFeeRate_ = !!value_;
+}
+@synthesize iSeatFeeRate;
 - (id) init {
   if ((self = [super init])) {
     self.lOfcGameRoomId = 0L;
@@ -17433,6 +17441,7 @@ static MTTGameRoomBaseInfo* defaultMTTGameRoomBaseInfoInstance = nil;
     self.bEnableExitAnytime = 0;
     self.bPaidStart = 0;
     self.bCredit = 0;
+    self.iSeatFeeRate = 0;
   }
   return self;
 }
@@ -17583,6 +17592,9 @@ static OfcGameRoomBaseInfo* defaultOfcGameRoomBaseInfoInstance = nil;
   if (self.hasBCredit) {
     [output writeInt32:38 value:self.bCredit];
   }
+  if (self.hasISeatFeeRate) {
+    [output writeInt32:39 value:self.iSeatFeeRate];
+  }
   [self.unknownFields writeToCodedOutputStream:output];
 }
 - (SInt32) serializedSize {
@@ -17705,6 +17717,9 @@ static OfcGameRoomBaseInfo* defaultOfcGameRoomBaseInfoInstance = nil;
   }
   if (self.hasBCredit) {
     size_ += computeInt32Size(38, self.bCredit);
+  }
+  if (self.hasISeatFeeRate) {
+    size_ += computeInt32Size(39, self.iSeatFeeRate);
   }
   size_ += self.unknownFields.serializedSize;
   memoizedSerializedSize = size_;
@@ -17858,6 +17873,9 @@ static OfcGameRoomBaseInfo* defaultOfcGameRoomBaseInfoInstance = nil;
   if (self.hasBCredit) {
     [output appendFormat:@"%@%@: %@\n", indent, @"bCredit", [NSNumber numberWithInteger:self.bCredit]];
   }
+  if (self.hasISeatFeeRate) {
+    [output appendFormat:@"%@%@: %@\n", indent, @"iSeatFeeRate", [NSNumber numberWithInteger:self.iSeatFeeRate]];
+  }
   [self.unknownFields writeDescriptionTo:output withIndent:indent];
 }
 - (BOOL) isEqual:(id)other {
@@ -17945,6 +17963,8 @@ static OfcGameRoomBaseInfo* defaultOfcGameRoomBaseInfoInstance = nil;
       (!self.hasBPaidStart || self.bPaidStart == otherMessage.bPaidStart) &&
       self.hasBCredit == otherMessage.hasBCredit &&
       (!self.hasBCredit || self.bCredit == otherMessage.bCredit) &&
+      self.hasISeatFeeRate == otherMessage.hasISeatFeeRate &&
+      (!self.hasISeatFeeRate || self.iSeatFeeRate == otherMessage.iSeatFeeRate) &&
       (self.unknownFields == otherMessage.unknownFields || (self.unknownFields != nil && [self.unknownFields isEqual:otherMessage.unknownFields]));
 }
 - (NSUInteger) hash {
@@ -18062,6 +18082,9 @@ static OfcGameRoomBaseInfo* defaultOfcGameRoomBaseInfoInstance = nil;
   }
   if (self.hasBCredit) {
     hashCode = hashCode * 31 + [[NSNumber numberWithInteger:self.bCredit] hash];
+  }
+  if (self.hasISeatFeeRate) {
+    hashCode = hashCode * 31 + [[NSNumber numberWithInteger:self.iSeatFeeRate] hash];
   }
   hashCode = hashCode * 31 + [self.unknownFields hash];
   return hashCode;
@@ -18219,6 +18242,9 @@ static OfcGameRoomBaseInfo* defaultOfcGameRoomBaseInfoInstance = nil;
   }
   if (other.hasBCredit) {
     [self setBCredit:other.bCredit];
+  }
+  if (other.hasISeatFeeRate) {
+    [self setISeatFeeRate:other.iSeatFeeRate];
   }
   [self mergeUnknownFields:other.unknownFields];
   return self;
@@ -18411,6 +18437,10 @@ static OfcGameRoomBaseInfo* defaultOfcGameRoomBaseInfoInstance = nil;
       }
       case 304: {
         [self setBCredit:[input readInt32]];
+        break;
+      }
+      case 312: {
+        [self setISeatFeeRate:[input readInt32]];
         break;
       }
     }
@@ -19036,6 +19066,22 @@ static OfcGameRoomBaseInfo* defaultOfcGameRoomBaseInfoInstance = nil;
 - (OfcGameRoomBaseInfoBuilder*) clearBCredit {
   result.hasBCredit = NO;
   result.bCredit = 0;
+  return self;
+}
+- (BOOL) hasISeatFeeRate {
+  return result.hasISeatFeeRate;
+}
+- (SInt32) iSeatFeeRate {
+  return result.iSeatFeeRate;
+}
+- (OfcGameRoomBaseInfoBuilder*) setISeatFeeRate:(SInt32) value {
+  result.hasISeatFeeRate = YES;
+  result.iSeatFeeRate = value;
+  return self;
+}
+- (OfcGameRoomBaseInfoBuilder*) clearISeatFeeRate {
+  result.hasISeatFeeRate = NO;
+  result.iSeatFeeRate = 0;
   return self;
 }
 @end
