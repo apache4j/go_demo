@@ -754,6 +754,9 @@ message LeagueInfoResult{
     optional double dInsHandskNum=17;                                                     //保险交接，带小数
     optional int32 bPotDrawCredit=18;                                                     //默认为0战绩抽水 1底池抽水
     optional int64 lClubBackNum=19;                                                       //底池抽水再分配比例，带小数
+    optional int64 lOfcDrawNum=20;                                          //ofc抽水比例，带小数
+    optional int64 lOfcWinBackNum=21;                                       //ofc水上反水，带小数
+    optional int64 lOfcLoseBackNum=22;                                      //ofc水下反水，带小数
 };
 
 message GetLeagueInfoResponse{
