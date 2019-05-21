@@ -690,6 +690,7 @@ message OfcGameRoomBaseInfo {
     optional int32 bEnableExitAnytime = 36;                     // 是否开启提前退出功能
     optional int32 bPaidStart = 37;                             // 是否付费开局，默认0是不付费，1付费
     optional int32 bCredit=38;                                  // 默认为0,非授信牌局 1授信牌局
+    optional int32 iSeatFeeRate=39;                             // 座位消耗 10000倍,收10%手续费，则传值1000
 };
 
 // BULL房间基本属性
