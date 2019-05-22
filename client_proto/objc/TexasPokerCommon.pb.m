@@ -215,6 +215,7 @@ BOOL ERROR_CODE_TYPEIsValidValue(ERROR_CODE_TYPE value) {
     case ERROR_CODE_TYPEErrorCodeTypeVpipLimitCanNotBuyin:
     case ERROR_CODE_TYPEErrorCodeTypeBetLimit:
     case ERROR_CODE_TYPEErrorCodeTypeCanNotSpeakNoLeaguecoin:
+    case ERROR_CODE_TYPEErrorCodeTypeNoFloplottoRoom:
     case ERROR_CODE_TYPEErrorCodeTypeMiniGameInvalidUser:
     case ERROR_CODE_TYPEErrorCodeTypeMiniGameNoMoney:
     case ERROR_CODE_TYPEErrorCodeTypeMiniGameInvalidCmd:

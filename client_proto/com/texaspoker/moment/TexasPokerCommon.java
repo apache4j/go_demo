@@ -1698,13 +1698,21 @@ public final class TexasPokerCommon {
      */
     ERROR_CODE_TYPE_CAN_NOT_SPEAK_NO_LEAGUECOIN(147, 147),
     /**
+     * <code>ERROR_CODE_TYPE_NO_FLOPLOTTO_ROOM = 148;</code>
+     *
+     * <pre>
+     *野保险房间不存在
+     * </pre>
+     */
+    ERROR_CODE_TYPE_NO_FLOPLOTTO_ROOM(148, 148),
+    /**
      * <code>ERROR_CODE_TYPE_MINI_GAME_INVALID_USER = 9001;</code>
      *
      * <pre>
      *非法用户
      * </pre>
      */
-    ERROR_CODE_TYPE_MINI_GAME_INVALID_USER(148, 9001),
+    ERROR_CODE_TYPE_MINI_GAME_INVALID_USER(149, 9001),
     /**
      * <code>ERROR_CODE_TYPE_MINI_GAME_NO_MONEY = 9002;</code>
      *
@@ -1712,7 +1720,7 @@ public final class TexasPokerCommon {
      *余额不足
      * </pre>
      */
-    ERROR_CODE_TYPE_MINI_GAME_NO_MONEY(149, 9002),
+    ERROR_CODE_TYPE_MINI_GAME_NO_MONEY(150, 9002),
     /**
      * <code>ERROR_CODE_TYPE_MINI_GAME_INVALID_CMD = 9003;</code>
      *
@@ -1720,7 +1728,7 @@ public final class TexasPokerCommon {
      *非法命令
      * </pre>
      */
-    ERROR_CODE_TYPE_MINI_GAME_INVALID_CMD(150, 9003),
+    ERROR_CODE_TYPE_MINI_GAME_INVALID_CMD(151, 9003),
     /**
      * <code>ERROR_CODE_TYPE_MINI_GAME_TIMEOUT = 9004;</code>
      *
@@ -1728,7 +1736,7 @@ public final class TexasPokerCommon {
      *超时，session失效
      * </pre>
      */
-    ERROR_CODE_TYPE_MINI_GAME_TIMEOUT(151, 9004),
+    ERROR_CODE_TYPE_MINI_GAME_TIMEOUT(152, 9004),
     /**
      * <code>ERROR_CODE_TYPE_CARIBBEAN_STUD_NO_MONEY = 9006;</code>
      *
@@ -1736,7 +1744,7 @@ public final class TexasPokerCommon {
      *余额不足
      * </pre>
      */
-    ERROR_CODE_TYPE_CARIBBEAN_STUD_NO_MONEY(152, 9006),
+    ERROR_CODE_TYPE_CARIBBEAN_STUD_NO_MONEY(153, 9006),
     /**
      * <code>ERROR_CODE_TYPE_CARIBBEAN_STUD_INVALID_CMD = 9007;</code>
      *
@@ -1744,7 +1752,7 @@ public final class TexasPokerCommon {
      *非法命令
      * </pre>
      */
-    ERROR_CODE_TYPE_CARIBBEAN_STUD_INVALID_CMD(153, 9007),
+    ERROR_CODE_TYPE_CARIBBEAN_STUD_INVALID_CMD(154, 9007),
     /**
      * <code>ERROR_CODE_TYPE_CARIBBEAN_STUD_TIMEOUT = 9008;</code>
      *
@@ -1752,7 +1760,7 @@ public final class TexasPokerCommon {
      *超时，session失效
      * </pre>
      */
-    ERROR_CODE_TYPE_CARIBBEAN_STUD_TIMEOUT(154, 9008),
+    ERROR_CODE_TYPE_CARIBBEAN_STUD_TIMEOUT(155, 9008),
     /**
      * <code>ERROR_CODE_TYPE_CARIBBEAN_STUD_ERROR = 9009;</code>
      *
@@ -1760,7 +1768,7 @@ public final class TexasPokerCommon {
      *内部异常
      * </pre>
      */
-    ERROR_CODE_TYPE_CARIBBEAN_STUD_ERROR(155, 9009),
+    ERROR_CODE_TYPE_CARIBBEAN_STUD_ERROR(156, 9009),
     /**
      * <code>ERROR_CODE_TYPE_CARIBBEAN_STUD_INVALID_USER = 9010;</code>
      *
@@ -1768,7 +1776,7 @@ public final class TexasPokerCommon {
      *非法用户
      * </pre>
      */
-    ERROR_CODE_TYPE_CARIBBEAN_STUD_INVALID_USER(156, 9010),
+    ERROR_CODE_TYPE_CARIBBEAN_STUD_INVALID_USER(157, 9010),
     /**
      * <code>ERROR_CODE_TYPE_RedAndBlack_NO_MONEY = 9012;</code>
      *
@@ -1776,7 +1784,7 @@ public final class TexasPokerCommon {
      *余额不足
      * </pre>
      */
-    ERROR_CODE_TYPE_RedAndBlack_NO_MONEY(157, 9012),
+    ERROR_CODE_TYPE_RedAndBlack_NO_MONEY(158, 9012),
     /**
      * <code>ERROR_CODE_TYPE_RedAndBlack_INVALID_CMD = 9013;</code>
      *
@@ -1784,7 +1792,7 @@ public final class TexasPokerCommon {
      *非法命令
      * </pre>
      */
-    ERROR_CODE_TYPE_RedAndBlack_INVALID_CMD(158, 9013),
+    ERROR_CODE_TYPE_RedAndBlack_INVALID_CMD(159, 9013),
     /**
      * <code>ERROR_CODE_TYPE_RedAndBlack_ERROR = 9014;</code>
      *
@@ -1792,7 +1800,7 @@ public final class TexasPokerCommon {
      *内部异常
      * </pre>
      */
-    ERROR_CODE_TYPE_RedAndBlack_ERROR(159, 9014),
+    ERROR_CODE_TYPE_RedAndBlack_ERROR(160, 9014),
     /**
      * <code>ERROR_CODE_TYPE_RedAndBlack_INVALID_USER = 9015;</code>
      *
@@ -1800,7 +1808,7 @@ public final class TexasPokerCommon {
      *非法用户
      * </pre>
      */
-    ERROR_CODE_TYPE_RedAndBlack_INVALID_USER(160, 9015),
+    ERROR_CODE_TYPE_RedAndBlack_INVALID_USER(161, 9015),
     /**
      * <code>ERROR_CODE_TYPE_RedAndBlack_INVALID_BET = 9016;</code>
      *
@@ -1808,7 +1816,7 @@ public final class TexasPokerCommon {
      *无效下注
      * </pre>
      */
-    ERROR_CODE_TYPE_RedAndBlack_INVALID_BET(161, 9016),
+    ERROR_CODE_TYPE_RedAndBlack_INVALID_BET(162, 9016),
     /**
      * <code>ERROR_CODE_TYPE_RedAndBlack_ROOM_FULL = 9017;</code>
      *
@@ -1816,7 +1824,7 @@ public final class TexasPokerCommon {
      *房间已满
      * </pre>
      */
-    ERROR_CODE_TYPE_RedAndBlack_ROOM_FULL(162, 9017),
+    ERROR_CODE_TYPE_RedAndBlack_ROOM_FULL(163, 9017),
     /**
      * <code>ERROR_CODE_TYPE_MINIGAME_NO_MONEY = 9018;</code>
      *
@@ -1824,7 +1832,7 @@ public final class TexasPokerCommon {
      *余额不足	
      * </pre>
      */
-    ERROR_CODE_TYPE_MINIGAME_NO_MONEY(163, 9018),
+    ERROR_CODE_TYPE_MINIGAME_NO_MONEY(164, 9018),
     /**
      * <code>ERROR_CODE_TYPE_MINIGAME_LINK_BROKEN = 9019;</code>
      *
@@ -1832,7 +1840,7 @@ public final class TexasPokerCommon {
      *链接断开  	
      * </pre>
      */
-    ERROR_CODE_TYPE_MINIGAME_LINK_BROKEN(164, 9019),
+    ERROR_CODE_TYPE_MINIGAME_LINK_BROKEN(165, 9019),
     ;
 
     /**
@@ -3020,6 +3028,14 @@ public final class TexasPokerCommon {
      */
     public static final int ERROR_CODE_TYPE_CAN_NOT_SPEAK_NO_LEAGUECOIN_VALUE = 147;
     /**
+     * <code>ERROR_CODE_TYPE_NO_FLOPLOTTO_ROOM = 148;</code>
+     *
+     * <pre>
+     *野保险房间不存在
+     * </pre>
+     */
+    public static final int ERROR_CODE_TYPE_NO_FLOPLOTTO_ROOM_VALUE = 148;
+    /**
      * <code>ERROR_CODE_TYPE_MINI_GAME_INVALID_USER = 9001;</code>
      *
      * <pre>
@@ -3309,6 +3325,7 @@ public final class TexasPokerCommon {
         case 145: return ERROR_CODE_TYPE_VPIP_LIMIT_CAN_NOT_BUYIN;
         case 146: return ERROR_CODE_TYPE_BET_LIMIT;
         case 147: return ERROR_CODE_TYPE_CAN_NOT_SPEAK_NO_LEAGUECOIN;
+        case 148: return ERROR_CODE_TYPE_NO_FLOPLOTTO_ROOM;
         case 9001: return ERROR_CODE_TYPE_MINI_GAME_INVALID_USER;
         case 9002: return ERROR_CODE_TYPE_MINI_GAME_NO_MONEY;
         case 9003: return ERROR_CODE_TYPE_MINI_GAME_INVALID_CMD;
@@ -88934,7 +88951,7 @@ public final class TexasPokerCommon {
       "_ANDROID\020\002*w\n\rLANGUAGE_TYPE\022$\n LANGUAGE_" +
       "TYPE_SIMPLIFIED_CHINESE\020\001\022\031\n\025LANGUAGE_TY" +
       "PE_ENGLISH\020\002\022%\n!LANGUAGE_TYPE_TRADITIONA" +
-      "L_CHINESE\020\003*\2574\n\017ERROR_CODE_TYPE\022\033\n\027ERROR",
+      "L_CHINESE\020\003*\3274\n\017ERROR_CODE_TYPE\022\033\n\027ERROR",
       "_CODE_TYPE_SUCCESS\020\000\022\033\n\027ERROR_CODE_TYPE_" +
       "NO_USER\020\001\022\037\n\033ERROR_CODE_TYPE_NO_CHATROOM" +
       "\020\002\022\'\n#ERROR_CODE_TYPE_REGISTER_USER_EXIS" +
@@ -89083,8 +89100,9 @@ public final class TexasPokerCommon {
       "ERROR_CODE_TYPE_VPIP_LIMIT_CAN_NOT_BUYIN" +
       "\020\221\001\022\036\n\031ERROR_CODE_TYPE_BET_LIMIT\020\222\001\0220\n+E" +
       "RROR_CODE_TYPE_CAN_NOT_SPEAK_NO_LEAGUECO" +
-      "IN\020\223\001\022+\n&ERROR_CODE_TYPE_MINI_GAME_INVAL" +
-      "ID_USER\020\251F\022\'\n\"ERROR_CODE_TYPE_MINI_GAME_",
+      "IN\020\223\001\022&\n!ERROR_CODE_TYPE_NO_FLOPLOTTO_RO" +
+      "OM\020\224\001\022+\n&ERROR_CODE_TYPE_MINI_GAME_INVAL",
+      "ID_USER\020\251F\022\'\n\"ERROR_CODE_TYPE_MINI_GAME_" +
       "NO_MONEY\020\252F\022*\n%ERROR_CODE_TYPE_MINI_GAME" +
       "_INVALID_CMD\020\253F\022&\n!ERROR_CODE_TYPE_MINI_" +
       "GAME_TIMEOUT\020\254F\022,\n\'ERROR_CODE_TYPE_CARIB" +
@@ -89093,8 +89111,8 @@ public final class TexasPokerCommon {
       "CODE_TYPE_CARIBBEAN_STUD_TIMEOUT\020\260F\022)\n$E" +
       "RROR_CODE_TYPE_CARIBBEAN_STUD_ERROR\020\261F\0220" +
       "\n+ERROR_CODE_TYPE_CARIBBEAN_STUD_INVALID" +
-      "_USER\020\262F\022)\n$ERROR_CODE_TYPE_RedAndBlack_" +
-      "NO_MONEY\020\264F\022,\n\'ERROR_CODE_TYPE_RedAndBla",
+      "_USER\020\262F\022)\n$ERROR_CODE_TYPE_RedAndBlack_",
+      "NO_MONEY\020\264F\022,\n\'ERROR_CODE_TYPE_RedAndBla" +
       "ck_INVALID_CMD\020\265F\022&\n!ERROR_CODE_TYPE_Red" +
       "AndBlack_ERROR\020\266F\022-\n(ERROR_CODE_TYPE_Red" +
       "AndBlack_INVALID_USER\020\267F\022,\n\'ERROR_CODE_T" +
@@ -89103,8 +89121,8 @@ public final class TexasPokerCommon {
       "ROR_CODE_TYPE_MINIGAME_NO_MONEY\020\272F\022)\n$ER" +
       "ROR_CODE_TYPE_MINIGAME_LINK_BROKEN\020\273F*E\n" +
       "\020CREATE_ROOM_TYPE\022\r\n\tCAHT_ROOM\020\001\022\r\n\tCLUB" +
-      "_ROOM\020\002\022\023\n\017QUICK_GAME_ROOM\020\003*\327\002\n\016GAME_RO" +
-      "OM_TYPE\022\024\n\020GAME_ROOM_NORMAL\020\001\022\021\n\rGAME_RO",
+      "_ROOM\020\002\022\023\n\017QUICK_GAME_ROOM\020\003*\327\002\n\016GAME_RO",
+      "OM_TYPE\022\024\n\020GAME_ROOM_NORMAL\020\001\022\021\n\rGAME_RO" +
       "OM_SNG\020\002\022\036\n\032GAME_ROOM_NORMAL_INSURANCE\020\003" +
       "\022\021\n\rGAME_ROOM_SIX\020\004\022\023\n\017GAME_ROOM_OMAHA\020\005" +
       "\022\035\n\031GAME_ROOM_OMAHA_INSURANCE\020\006\022\023\n\017GAME_" +
@@ -89113,8 +89131,8 @@ public final class TexasPokerCommon {
       "GAME_ROOM_SHORT_DECK_INSURANCE\020\013\022\021\n\rGAME" +
       "_ROOM_CRB\020\014\022\025\n\021GAME_ROOM_COW_BOY\020\r\022\022\n\016GA" +
       "ME_ROOM_BULL\020\016*J\n\rSNG_ROOM_TYPE\022\r\n\tQUICK" +
-      "_SNG\020\001\022\016\n\nNORMAL_SNG\020\002\022\014\n\010LONG_SNG\020\003\022\014\n\010" +
-      "DEEP_SNG\020\004*Q\n\rMTT_GAME_TYPE\022\021\n\rMTT_GAME_",
+      "_SNG\020\001\022\016\n\nNORMAL_SNG\020\002\022\014\n\010LONG_SNG\020\003\022\014\n\010",
+      "DEEP_SNG\020\004*Q\n\rMTT_GAME_TYPE\022\021\n\rMTT_GAME_" +
       "COIN\020\001\022\024\n\020MTT_GAME_OBJECTS\020\002\022\027\n\023MTT_GAME" +
       "_POPULARITY\020\003*M\n\023MTT_GAME_BONUS_TYPE\022\031\n\025" +
       "MTT_GAME_BONUS_STATIC\020\001\022\033\n\027MTT_GAME_BONU" +
@@ -89123,8 +89141,8 @@ public final class TexasPokerCommon {
       "_FEE_TICKET\020\002*L\n\010MTT_TYPE\022\023\n\017MTT_TYPE_NO" +
       "RMAL\020\001\022\022\n\016MTT_TYPE_TURBO\020\002\022\027\n\023MTT_TYPE_H" +
       "YPERTURBO\020\003*R\n\017MTT_GAME_STATUS\022\026\n\022MTT_GA" +
-      "ME_NOT_START\020\001\022\022\n\016MTT_GAME_START\020\002\022\023\n\017MT" +
-      "T_GAME_FINISH\020\003*g\n\025BULL_PROGRESSIVE_MODE",
+      "ME_NOT_START\020\001\022\022\n\016MTT_GAME_START\020\002\022\023\n\017MT",
+      "T_GAME_FINISH\020\003*g\n\025BULL_PROGRESSIVE_MODE" +
       "\022$\n BULL_PROGRESSIVE_MODE_OPENDEALER\020\001\022(" +
       "\n$BULL_PROGRESSIVE_MODE_GENGRALCOMPARE\020\002" +
       "*y\n\024OFC_PROGRESSIVE_MODE\022\035\n\031OFC_PROGRESS" +
@@ -89133,8 +89151,8 @@ public final class TexasPokerCommon {
       "E\020\003*W\n\023OFC_DEAL_CARDS_TYPE\022\037\n\033OFC_DEAL_C" +
       "ARDS_TYPE_IN_SYNC\020\001\022\037\n\033OFC_DEAL_CARDS_TY" +
       "PE_BY_TURN\020\002*\216\001\n\032CLUB_MESSAGE_PUSH_ACT_T" +
-      "YPE\022\"\n\036CLUB_MESSAGE_PUSH_ACT_TYPE_ADD\020\001\022" +
-      "%\n!CLUB_MESSAGE_PUSH_ACT_TYPE_DELETE\020\002\022%",
+      "YPE\022\"\n\036CLUB_MESSAGE_PUSH_ACT_TYPE_ADD\020\001\022",
+      "%\n!CLUB_MESSAGE_PUSH_ACT_TYPE_DELETE\020\002\022%" +
       "\n!CLUB_MESSAGE_PUSH_ACT_TYPE_UPDATE\020\003*L\n" +
       "\nROOM_STATE\022\023\n\017ROOM_STATE_WAIT\020\001\022\024\n\020ROOM" +
       "_STATE_START\020\002\022\023\n\017ROOM_STATE_OVER\020\003*\371\004\n\014" +
@@ -89143,8 +89161,8 @@ public final class TexasPokerCommon {
       "\022!\n\035BET_POSITION_WIN_STAT_COW_WIN\020\003\022 \n\034B" +
       "ET_POSITION_HAND_CARD_FLUSH\020\013\022#\n\037BET_POS" +
       "ITION_HAND_CARD_STRAIGHT\020\014\022#\n\037BET_POSITI" +
-      "ON_HAND_CARD_ONE_PAIR\020\r\022)\n%BET_POSITION_" +
-      "HAND_CARD_FLUSH_STRAIGHT\020\016\022%\n!BET_POSITI",
+      "ON_HAND_CARD_ONE_PAIR\020\r\022)\n%BET_POSITION_",
+      "HAND_CARD_FLUSH_STRAIGHT\020\016\022%\n!BET_POSITI" +
       "ON_HAND_CARD_DOUBLE_ACE\020\017\022>\n:BET_POSITIO" +
       "N_HAND_CARD_FLUSH_OR_STRAIGHT_OR_FLUSH_S" +
       "TRAIGHT\020\020\022/\n+BET_POSITION_WIN_CARD_HIGH_" +
@@ -89153,8 +89171,8 @@ public final class TexasPokerCommon {
       "FULL_HOUSE\020\027\022>\n:BET_POSITION_WIN_CARD_TH" +
       "REE_OF_A_KIND_OR_STRAIGHT_OR_FLUSH\020\030\022I\nE" +
       "BET_POSITION_WIN_CARD_FOUR_OF_A_KIND_OR_" +
-      "STRAIGHT_FLUSH_OR_ROYAL_FLUSH\020\031*\364\002\n\022POKE" +
-      "R_PATTERN_TYPE\022 \n\034POKER_PATTERN_TYPE_HIG",
+      "STRAIGHT_FLUSH_OR_ROYAL_FLUSH\020\031*\364\002\n\022POKE",
+      "R_PATTERN_TYPE\022 \n\034POKER_PATTERN_TYPE_HIG" +
       "H_CARD\020\001\022\037\n\033POKER_PATTERN_TYPE_ONE_PAIR\020" +
       "\002\022\037\n\033POKER_PATTERN_TYPE_TWO_PAIR\020\003\022&\n\"PO" +
       "KER_PATTERN_TYPE_THREE_OF_A_KIND\020\004\022\037\n\033PO" +
@@ -89163,7 +89181,7 @@ public final class TexasPokerCommon {
       "FULL_HOUSE\020\007\022%\n!POKER_PATTERN_TYPE_FOUR_" +
       "OF_A_KIND\020\010\022%\n!POKER_PATTERN_TYPE_STRAIG" +
       "HT_FLUSH\020\t\022\"\n\036POKER_PATTERN_TYPE_ROYAL_F" +
-      "LUSH\020\nB)\n\025com.texaspoker.momentB\020TexasPo" +
+      "LUSH\020\nB)\n\025com.texaspoker.momentB\020TexasPo",
       "kerCommon"
     };
     com.google.protobuf.Descriptors.FileDescriptor.InternalDescriptorAssigner assigner =
