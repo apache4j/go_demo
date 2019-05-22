@@ -139,6 +139,7 @@ message CowBoyUserGameInfoNet {
     optional int32 iWinTimes = 15;                                      // 胜利次数
     optional int64 lTotalBets = 16;                                     // 总下注额
     optional int32 iWinCombo = 17;                                      // 连续胜利次数
+    optional int64 iSitDownDiff = 18;                                   // 买入坐下差额
 }
 
 // 牛仔游戏房间中押注结构体 
