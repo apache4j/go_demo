@@ -1415,12 +1415,12 @@ message SetLottoOverResponse{
 };
 
 
-messgae GetCreditLeagueUserInfoRequest{
+message GetCreditLeagueUserInfoRequest{
     optional int64  lLeagueID = 1 ;                                 
     optional int64   uuid = 2;   
 }
 
-messgae GetCreditLeagueUserInfoResponse{
+message GetCreditLeagueUserInfoResponse{
     required int32 iErrorCode = 1;                                  //
     repeated ClubUserCrditInfo stClubUserCrditInfos = 2;                 
 }
