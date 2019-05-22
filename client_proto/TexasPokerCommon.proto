@@ -443,6 +443,7 @@ enum ERROR_CODE_TYPE{
     ERROR_CODE_TYPE_VPIP_LIMIT_CAN_NOT_BUYIN =145;          //不能入桌 本桌入池率不得低于x%
     ERROR_CODE_TYPE_BET_LIMIT =146;                         //此区域下注限红,无法下注 
     ERROR_CODE_TYPE_CAN_NOT_SPEAK_NO_LEAGUECOIN =147;       //您在本联盟没有联盟币，请补充联盟币后发言
+    ERROR_CODE_TYPE_NO_FLOPLOTTO_ROOM = 148;                //野保险房间不存在
 
 
     ERROR_CODE_TYPE_MINI_GAME_INVALID_USER = 9001;          //非法用户
