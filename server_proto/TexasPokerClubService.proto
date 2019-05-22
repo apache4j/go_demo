@@ -1069,7 +1069,7 @@ message UpdateUserCreditInGameRequest{
     optional int64 lLeagueID= 2;
     optional int64 lClubID= 3;
     optional int64 lDcredit = 4;                                       //买入,坐下(非抽水牌局) 为正值     结桌返币,站起(非抽水牌局) 为负值 
-    optional int64 lBuyInStacks = 5;                                   //玩家买入筹码值 (玩家离桌再次坐下时需要传入)   
+    optional int64 lBuyInStacks = 5;                                   //玩家买入筹码值 (玩家离桌再次坐下时需要传入 账单服)   
 
     optional int64 lRoomid = 6;                                        //游戏服调用时 需传入
     optional int64 lHandid = 7;                                        //游戏服调用时 需传入
@@ -1415,6 +1415,15 @@ message SetLottoOverResponse{
 };
 
 
+messgae GetCreditLeagueUserInfoRequest{
+    optional int64  lLeagueID = 1 ;                                 
+    optional int64   uuid = 2;   
+}
+
+messgae GetCreditLeagueUserInfoResponse{
+    required int32 iErrorCode = 1;                                  //
+    repeated ClubUserCrditInfo stClubUserCrditInfos = 2;                 
+}
 
 
 
@@ -1729,6 +1738,9 @@ service ClubService {
    
     rpc setCreditClubBossUser(SetCreditClubBossUserRequest) returns (SetCreditClubBossUserResponse);
     rpc setRetainLimitLose(SetRetainLimitLoseRequest) returns(SetRetainLimitLoseResponse);
+
+
+    rpc getCreditLeagueUserInfo(GetCreditLeagueUserInfoRequest) returns(GetCreditLeagueUserInfoResponse);
 
     //野保险
     rpc flopLottoDispatch(FlopLottoDispatchRequest) returns (FlopLottoDispatchResponse);
