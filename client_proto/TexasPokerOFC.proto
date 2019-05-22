@@ -519,6 +519,7 @@ message SCGetOfcGameRoomLeagueClubsRsp{
     optional int64 lGameRoomID = 2;                                                             //需要看牌的牌局
     repeated ClubBaseInfo vClubBaseInfos = 3;                                                   //和联盟牌局相关的俱乐部基本信息
     repeated int64 lClubId = 4;                                                                 //玩家所有归属俱乐部中，具有管理员权限的俱乐部 ID 列表，可供前端刷新或标记来判断房间管理权限
+    repeated UserClubCreditCoin vUserClubCreditCoins = 5;                                       //玩家所在俱乐部的联盟币数量
 };
 
 // 不足最低分玩家放弃补充记分牌
