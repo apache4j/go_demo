@@ -57,6 +57,14 @@ BOOL FLOP_LOTTO_BET_CURRENCYIsValidValue(FLOP_LOTTO_BET_CURRENCY value) {
       return NO;
   }
 }
+BOOL FLOP_LOTTO_BARRAGE_TYPEIsValidValue(FLOP_LOTTO_BARRAGE_TYPE value) {
+  switch (value) {
+    case FLOP_LOTTO_BARRAGE_TYPEBarrageTypeHighAmount:
+      return YES;
+    default:
+      return NO;
+  }
+}
 @interface FlopLottoGameInfo ()
 @property SInt64 lRoomId;
 @property SInt64 lRoundId;
@@ -3123,6 +3131,271 @@ static FlopLottoUserHandCreditResult* defaultFlopLottoUserHandCreditResultInstan
 - (FlopLottoUserHandCreditResultBuilder*) clearLCreditBalance {
   result.hasLCreditBalance = NO;
   result.lCreditBalance = 0L;
+  return self;
+}
+@end
+
+@interface FlopLottoBarrageMsg ()
+@property FLOP_LOTTO_BARRAGE_TYPE eFlopLottoBarrageType;
+@property (strong) NSMutableArray * vMsgsArray;
+@end
+
+@implementation FlopLottoBarrageMsg
+
+- (BOOL) hasEFlopLottoBarrageType {
+  return !!hasEFlopLottoBarrageType_;
+}
+- (void) setHasEFlopLottoBarrageType:(BOOL) value_ {
+  hasEFlopLottoBarrageType_ = !!value_;
+}
+@synthesize eFlopLottoBarrageType;
+@synthesize vMsgsArray;
+@dynamic vMsgs;
+- (id) init {
+  if ((self = [super init])) {
+    self.eFlopLottoBarrageType = FLOP_LOTTO_BARRAGE_TYPEBarrageTypeHighAmount;
+  }
+  return self;
+}
+static FlopLottoBarrageMsg* defaultFlopLottoBarrageMsgInstance = nil;
++ (void) initialize {
+  if (self == [FlopLottoBarrageMsg class]) {
+    defaultFlopLottoBarrageMsgInstance = [[FlopLottoBarrageMsg alloc] init];
+  }
+}
++ (FlopLottoBarrageMsg*) defaultInstance {
+  return defaultFlopLottoBarrageMsgInstance;
+}
+- (FlopLottoBarrageMsg*) defaultInstance {
+  return defaultFlopLottoBarrageMsgInstance;
+}
+- (NSArray *)vMsgs {
+  return vMsgsArray;
+}
+- (NSString*)vMsgsAtIndex:(NSUInteger)index {
+  return [vMsgsArray objectAtIndex:index];
+}
+- (BOOL) isInitialized {
+  return YES;
+}
+- (void) writeToCodedOutputStream:(PBCodedOutputStream*) output {
+  if (self.hasEFlopLottoBarrageType) {
+    [output writeEnum:1 value:self.eFlopLottoBarrageType];
+  }
+  [self.vMsgsArray enumerateObjectsUsingBlock:^(NSString *element, NSUInteger idx, BOOL *stop) {
+    [output writeString:2 value:element];
+  }];
+  [self.unknownFields writeToCodedOutputStream:output];
+}
+- (SInt32) serializedSize {
+  __block SInt32 size_ = memoizedSerializedSize;
+  if (size_ != -1) {
+    return size_;
+  }
+
+  size_ = 0;
+  if (self.hasEFlopLottoBarrageType) {
+    size_ += computeEnumSize(1, self.eFlopLottoBarrageType);
+  }
+  {
+    __block SInt32 dataSize = 0;
+    const NSUInteger count = self.vMsgsArray.count;
+    [self.vMsgsArray enumerateObjectsUsingBlock:^(NSString *element, NSUInteger idx, BOOL *stop) {
+      dataSize += computeStringSizeNoTag(element);
+    }];
+    size_ += dataSize;
+    size_ += (SInt32)(1 * count);
+  }
+  size_ += self.unknownFields.serializedSize;
+  memoizedSerializedSize = size_;
+  return size_;
+}
++ (FlopLottoBarrageMsg*) parseFromData:(NSData*) data {
+  return (FlopLottoBarrageMsg*)[[[FlopLottoBarrageMsg builder] mergeFromData:data] build];
+}
++ (FlopLottoBarrageMsg*) parseFromData:(NSData*) data extensionRegistry:(PBExtensionRegistry*) extensionRegistry {
+  return (FlopLottoBarrageMsg*)[[[FlopLottoBarrageMsg builder] mergeFromData:data extensionRegistry:extensionRegistry] build];
+}
++ (FlopLottoBarrageMsg*) parseFromInputStream:(NSInputStream*) input {
+  return (FlopLottoBarrageMsg*)[[[FlopLottoBarrageMsg builder] mergeFromInputStream:input] build];
+}
++ (FlopLottoBarrageMsg*) parseFromInputStream:(NSInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry {
+  return (FlopLottoBarrageMsg*)[[[FlopLottoBarrageMsg builder] mergeFromInputStream:input extensionRegistry:extensionRegistry] build];
+}
++ (FlopLottoBarrageMsg*) parseFromCodedInputStream:(PBCodedInputStream*) input {
+  return (FlopLottoBarrageMsg*)[[[FlopLottoBarrageMsg builder] mergeFromCodedInputStream:input] build];
+}
++ (FlopLottoBarrageMsg*) parseFromCodedInputStream:(PBCodedInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry {
+  return (FlopLottoBarrageMsg*)[[[FlopLottoBarrageMsg builder] mergeFromCodedInputStream:input extensionRegistry:extensionRegistry] build];
+}
++ (FlopLottoBarrageMsgBuilder*) builder {
+  return [[FlopLottoBarrageMsgBuilder alloc] init];
+}
++ (FlopLottoBarrageMsgBuilder*) builderWithPrototype:(FlopLottoBarrageMsg*) prototype {
+  return [[FlopLottoBarrageMsg builder] mergeFrom:prototype];
+}
+- (FlopLottoBarrageMsgBuilder*) builder {
+  return [FlopLottoBarrageMsg builder];
+}
+- (FlopLottoBarrageMsgBuilder*) toBuilder {
+  return [FlopLottoBarrageMsg builderWithPrototype:self];
+}
+- (void) writeDescriptionTo:(NSMutableString*) output withIndent:(NSString*) indent {
+  if (self.hasEFlopLottoBarrageType) {
+    [output appendFormat:@"%@%@: %d\n", indent, @"eFlopLottoBarrageType", self.eFlopLottoBarrageType];
+  }
+  [self.vMsgsArray enumerateObjectsUsingBlock:^(id obj, NSUInteger idx, BOOL *stop) {
+    [output appendFormat:@"%@%@: %@\n", indent, @"vMsgs", obj];
+  }];
+  [self.unknownFields writeDescriptionTo:output withIndent:indent];
+}
+- (BOOL) isEqual:(id)other {
+  if (other == self) {
+    return YES;
+  }
+  if (![other isKindOfClass:[FlopLottoBarrageMsg class]]) {
+    return NO;
+  }
+  FlopLottoBarrageMsg *otherMessage = other;
+  return
+      self.hasEFlopLottoBarrageType == otherMessage.hasEFlopLottoBarrageType &&
+      (!self.hasEFlopLottoBarrageType || self.eFlopLottoBarrageType == otherMessage.eFlopLottoBarrageType) &&
+      [self.vMsgsArray isEqualToArray:otherMessage.vMsgsArray] &&
+      (self.unknownFields == otherMessage.unknownFields || (self.unknownFields != nil && [self.unknownFields isEqual:otherMessage.unknownFields]));
+}
+- (NSUInteger) hash {
+  __block NSUInteger hashCode = 7;
+  if (self.hasEFlopLottoBarrageType) {
+    hashCode = hashCode * 31 + self.eFlopLottoBarrageType;
+  }
+  [self.vMsgsArray enumerateObjectsUsingBlock:^(id element, NSUInteger idx, BOOL *stop) {
+    hashCode = hashCode * 31 + [element hash];
+  }];
+  hashCode = hashCode * 31 + [self.unknownFields hash];
+  return hashCode;
+}
+@end
+
+@interface FlopLottoBarrageMsgBuilder()
+@property (strong) FlopLottoBarrageMsg* result;
+@end
+
+@implementation FlopLottoBarrageMsgBuilder
+@synthesize result;
+- (id) init {
+  if ((self = [super init])) {
+    self.result = [[FlopLottoBarrageMsg alloc] init];
+  }
+  return self;
+}
+- (PBGeneratedMessage*) internalGetResult {
+  return result;
+}
+- (FlopLottoBarrageMsgBuilder*) clear {
+  self.result = [[FlopLottoBarrageMsg alloc] init];
+  return self;
+}
+- (FlopLottoBarrageMsgBuilder*) clone {
+  return [FlopLottoBarrageMsg builderWithPrototype:result];
+}
+- (FlopLottoBarrageMsg*) defaultInstance {
+  return [FlopLottoBarrageMsg defaultInstance];
+}
+- (FlopLottoBarrageMsg*) build {
+  [self checkInitialized];
+  return [self buildPartial];
+}
+- (FlopLottoBarrageMsg*) buildPartial {
+  FlopLottoBarrageMsg* returnMe = result;
+  self.result = nil;
+  return returnMe;
+}
+- (FlopLottoBarrageMsgBuilder*) mergeFrom:(FlopLottoBarrageMsg*) other {
+  if (other == [FlopLottoBarrageMsg defaultInstance]) {
+    return self;
+  }
+  if (other.hasEFlopLottoBarrageType) {
+    [self setEFlopLottoBarrageType:other.eFlopLottoBarrageType];
+  }
+  if (other.vMsgsArray.count > 0) {
+    if (result.vMsgsArray == nil) {
+      result.vMsgsArray = [[NSMutableArray alloc] initWithArray:other.vMsgsArray];
+    } else {
+      [result.vMsgsArray addObjectsFromArray:other.vMsgsArray];
+    }
+  }
+  [self mergeUnknownFields:other.unknownFields];
+  return self;
+}
+- (FlopLottoBarrageMsgBuilder*) mergeFromCodedInputStream:(PBCodedInputStream*) input {
+  return [self mergeFromCodedInputStream:input extensionRegistry:[PBExtensionRegistry emptyRegistry]];
+}
+- (FlopLottoBarrageMsgBuilder*) mergeFromCodedInputStream:(PBCodedInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry {
+  PBUnknownFieldSetBuilder* unknownFields = [PBUnknownFieldSet builderWithUnknownFields:self.unknownFields];
+  while (YES) {
+    SInt32 tag = [input readTag];
+    switch (tag) {
+      case 0:
+        [self setUnknownFields:[unknownFields build]];
+        return self;
+      default: {
+        if (![self parseUnknownField:input unknownFields:unknownFields extensionRegistry:extensionRegistry tag:tag]) {
+          [self setUnknownFields:[unknownFields build]];
+          return self;
+        }
+        break;
+      }
+      case 8: {
+        FLOP_LOTTO_BARRAGE_TYPE value = (FLOP_LOTTO_BARRAGE_TYPE)[input readEnum];
+        if (FLOP_LOTTO_BARRAGE_TYPEIsValidValue(value)) {
+          [self setEFlopLottoBarrageType:value];
+        } else {
+          [unknownFields mergeVarintField:1 value:value];
+        }
+        break;
+      }
+      case 18: {
+        [self addVMsgs:[input readString]];
+        break;
+      }
+    }
+  }
+}
+- (BOOL) hasEFlopLottoBarrageType {
+  return result.hasEFlopLottoBarrageType;
+}
+- (FLOP_LOTTO_BARRAGE_TYPE) eFlopLottoBarrageType {
+  return result.eFlopLottoBarrageType;
+}
+- (FlopLottoBarrageMsgBuilder*) setEFlopLottoBarrageType:(FLOP_LOTTO_BARRAGE_TYPE) value {
+  result.hasEFlopLottoBarrageType = YES;
+  result.eFlopLottoBarrageType = value;
+  return self;
+}
+- (FlopLottoBarrageMsgBuilder*) clearEFlopLottoBarrageType {
+  result.hasEFlopLottoBarrageType = NO;
+  result.eFlopLottoBarrageType = FLOP_LOTTO_BARRAGE_TYPEBarrageTypeHighAmount;
+  return self;
+}
+- (NSMutableArray *)vMsgs {
+  return result.vMsgsArray;
+}
+- (NSString*)vMsgsAtIndex:(NSUInteger)index {
+  return [result vMsgsAtIndex:index];
+}
+- (FlopLottoBarrageMsgBuilder *)addVMsgs:(NSString*)value {
+  if (result.vMsgsArray == nil) {
+    result.vMsgsArray = [[NSMutableArray alloc]init];
+  }
+  [result.vMsgsArray addObject:value];
+  return self;
+}
+- (FlopLottoBarrageMsgBuilder *)setVMsgsArray:(NSArray *)array {
+  result.vMsgsArray = [[NSMutableArray alloc] initWithArray:array];
+  return self;
+}
+- (FlopLottoBarrageMsgBuilder *)clearVMsgs {
+  result.vMsgsArray = nil;
   return self;
 }
 @end

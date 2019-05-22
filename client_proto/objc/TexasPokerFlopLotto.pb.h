@@ -57,6 +57,8 @@
 @class CrbGameRoomSettingBuilder;
 @class FavoritePokerHistoryInfo;
 @class FavoritePokerHistoryInfoBuilder;
+@class FlopLottoBarrageMsg;
+@class FlopLottoBarrageMsgBuilder;
 @class FlopLottoBetAction;
 @class FlopLottoBetActionBuilder;
 @class FlopLottoGameInfo;
@@ -184,6 +186,12 @@ typedef enum {
 } FLOP_LOTTO_BET_CURRENCY;
 
 BOOL FLOP_LOTTO_BET_CURRENCYIsValidValue(FLOP_LOTTO_BET_CURRENCY value);
+
+typedef enum {
+  FLOP_LOTTO_BARRAGE_TYPEBarrageTypeHighAmount = 1,
+} FLOP_LOTTO_BARRAGE_TYPE;
+
+BOOL FLOP_LOTTO_BARRAGE_TYPEIsValidValue(FLOP_LOTTO_BARRAGE_TYPE value);
 
 
 @interface TexasPokerFlopLottoRoot : NSObject {
@@ -834,6 +842,64 @@ BOOL FLOP_LOTTO_BET_CURRENCYIsValidValue(FLOP_LOTTO_BET_CURRENCY value);
 - (SInt64) lCreditBalance;
 - (FlopLottoUserHandCreditResultBuilder*) setLCreditBalance:(SInt64) value;
 - (FlopLottoUserHandCreditResultBuilder*) clearLCreditBalance;
+@end
+
+@interface FlopLottoBarrageMsg : PBGeneratedMessage {
+@private
+  BOOL hasEFlopLottoBarrageType_:1;
+  FLOP_LOTTO_BARRAGE_TYPE eFlopLottoBarrageType;
+  NSMutableArray * vMsgsArray;
+}
+- (BOOL) hasEFlopLottoBarrageType;
+@property (readonly) FLOP_LOTTO_BARRAGE_TYPE eFlopLottoBarrageType;
+@property (readonly, strong) PBArray * vMsgs;
+- (NSString*)vMsgsAtIndex:(NSUInteger)index;
+
++ (FlopLottoBarrageMsg*) defaultInstance;
+- (FlopLottoBarrageMsg*) defaultInstance;
+
+- (BOOL) isInitialized;
+- (void) writeToCodedOutputStream:(PBCodedOutputStream*) output;
+- (FlopLottoBarrageMsgBuilder*) builder;
++ (FlopLottoBarrageMsgBuilder*) builder;
++ (FlopLottoBarrageMsgBuilder*) builderWithPrototype:(FlopLottoBarrageMsg*) prototype;
+- (FlopLottoBarrageMsgBuilder*) toBuilder;
+
++ (FlopLottoBarrageMsg*) parseFromData:(NSData*) data;
++ (FlopLottoBarrageMsg*) parseFromData:(NSData*) data extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
++ (FlopLottoBarrageMsg*) parseFromInputStream:(NSInputStream*) input;
++ (FlopLottoBarrageMsg*) parseFromInputStream:(NSInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
++ (FlopLottoBarrageMsg*) parseFromCodedInputStream:(PBCodedInputStream*) input;
++ (FlopLottoBarrageMsg*) parseFromCodedInputStream:(PBCodedInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
+@end
+
+@interface FlopLottoBarrageMsgBuilder : PBGeneratedMessageBuilder {
+@private
+  FlopLottoBarrageMsg* result;
+}
+
+- (FlopLottoBarrageMsg*) defaultInstance;
+
+- (FlopLottoBarrageMsgBuilder*) clear;
+- (FlopLottoBarrageMsgBuilder*) clone;
+
+- (FlopLottoBarrageMsg*) build;
+- (FlopLottoBarrageMsg*) buildPartial;
+
+- (FlopLottoBarrageMsgBuilder*) mergeFrom:(FlopLottoBarrageMsg*) other;
+- (FlopLottoBarrageMsgBuilder*) mergeFromCodedInputStream:(PBCodedInputStream*) input;
+- (FlopLottoBarrageMsgBuilder*) mergeFromCodedInputStream:(PBCodedInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
+
+- (BOOL) hasEFlopLottoBarrageType;
+- (FLOP_LOTTO_BARRAGE_TYPE) eFlopLottoBarrageType;
+- (FlopLottoBarrageMsgBuilder*) setEFlopLottoBarrageType:(FLOP_LOTTO_BARRAGE_TYPE) value;
+- (FlopLottoBarrageMsgBuilder*) clearEFlopLottoBarrageType;
+
+- (NSMutableArray *)vMsgs;
+- (NSString*)vMsgsAtIndex:(NSUInteger)index;
+- (FlopLottoBarrageMsgBuilder *)addVMsgs:(NSString*)value;
+- (FlopLottoBarrageMsgBuilder *)setVMsgsArray:(NSArray *)array;
+- (FlopLottoBarrageMsgBuilder *)clearVMsgs;
 @end
 
 @interface CSBetFlopLotto : PBGeneratedMessage {
