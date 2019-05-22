@@ -8,11 +8,6 @@ package texaspoker;
 option java_package = "com.texaspoker.moment";
 option java_outer_classname = "TexasPokerFlopLottoService";
 
-message FlopLottoBarrageMsg{
-    optional FLOP_LOTTO_BARRAGE_TYPE eFlopLottoBarrageType = 1;     //弹幕类型
-    repeated string vMsgs = 2;                                      //数据字段
-}
-
 // 创建野保险 游戏服使用
 message CreateFlopLottoRequest{
     required int64 lRoomId = 1; //对应房间 ID

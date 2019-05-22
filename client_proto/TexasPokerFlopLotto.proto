@@ -100,6 +100,16 @@ message FlopLottoUserHandCreditResult{
     required int64 lCreditBalance = 2; // 联盟币盈利
 }
 
+
+enum FLOP_LOTTO_BARRAGE_TYPE{
+    BARRAGE_TYPE_HIGH_AMOUNT = 1;       //高额赢取
+}
+
+message FlopLottoBarrageMsg{
+    optional FLOP_LOTTO_BARRAGE_TYPE eFlopLottoBarrageType = 1;     //弹幕类型
+    repeated string vMsgs = 2;                                      //数据字段
+}
+
 ///////////////////////////////////////////////////////////////////////////
 // 动作命令交互
 ///////////////////////////////////////////////////////////////////////////
