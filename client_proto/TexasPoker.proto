@@ -481,7 +481,7 @@ message CSLogin
     optional string sExtra = 11;
     optional int32 iLanguageType = 12;                      //用户使用的语言包
     optional int32 iAppType = 13;
-    optional string strPhoneType = 14;                      //系统版本
+    optional string strPhoneSystemType = 14;                //系统版本
     optional string strPhoneLanguage = 15;                  //系统语言                               
 };
 
@@ -510,7 +510,7 @@ message CSLoginThirdParty{
     optional string sExtra = 13;
     optional int32 iLanguageType = 14;                      //用户使用的语言包
     optional int32 iAppType = 15;
-    optional string strPhoneType = 16;                      //系统版本
+    optional string strPhoneSystemType = 16;                //系统版本
     optional string strPhoneLanguage = 17;                  //系统语言                        
 }
 
@@ -537,7 +537,7 @@ message CSQuickLogin
     optional string sExtra = 9;
     optional int32 iLanguageType = 10;                      //用户使用的语言包
     optional int32 iAppType = 11;
-    optional string strPhoneType = 12;                      //系统版本
+    optional string strPhoneSystemType = 12;                //系统版本
     optional string strPhoneLanguage = 13;                  //系统语言                               
 };
 
@@ -562,7 +562,7 @@ message CSReconnect{
     optional string sExtra = 10;
     optional int32 iLanguageType = 11;                      //用户使用的语言包
     optional int32 iAppType = 12;
-    optional string strPhoneType = 13;                      //系统版本
+    optional string strPhoneSystemType = 13;                //系统版本
     optional string strPhoneLanguage = 14;                  //系统语言                                       
 };
 
