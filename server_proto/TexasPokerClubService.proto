@@ -1078,6 +1078,7 @@ message UpdateUserCreditInGameRequest{
     optional string sRoomName=10;                                      //房间名
 
     optional int32 bForceBuyin=11;                                     //是否强制买入(玩家币可扣为负) 0关闭 1开启
+    optional string msgKey = 12 ;                                      //消息id 时间戳+roomid+uuid
 }
 message UpdateUserCreditInGameResponse{
     required ERROR_CODE_TYPE eErrorCode = 1;                            //错误码  是否冻结
