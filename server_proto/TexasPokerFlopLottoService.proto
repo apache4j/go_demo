@@ -169,6 +169,24 @@ message SetUserLBuyinClubIdResponse{
     required int64 LBuyinClubId = 3; // 玩家买入俱乐部
 }
 
+// 清理全服所有野保险牌局(本次下注无效归还给玩家)
+message DebugClearAllFlopLotoRequest{
+    optional int64 lUuid = 1;
+}
+
+message DebugClearAllFlopLotoResponse{
+    required ERROR_CODE_TYPE eErrCode = 1;
+}
+
+// 清理单个牌桌野保险牌局(本次下注无效归还给玩家)
+message DebugClearFlopLottoRequest{
+    required int64 lRoomId = 1;
+}
+
+message DebugClearFlopLottoResponse{
+    required ERROR_CODE_TYPE eErrCode = 1;
+}
+
 service FlopLottoGameService {
     rpc createFlopLotto(CreateFlopLottoRequest) returns (CreateFlopLottoResponse);
     rpc pushFlopLottoCards(PushFlopLottoCardsRequest) returns (PushFlopLottoCardsResponse);
@@ -183,6 +201,8 @@ service FlopLottoGameService {
     rpc helloStandUp(HelloStandUpRequest) returns(HelloStandUpResponse);
     rpc refreshBetTimeOut(RefreshBetTimeOutRequest) returns(RefreshBetTimeOutResponse);
     rpc setUserLBuyinClubId(SetUserLBuyinClubIdRequest) returns(SetUserLBuyinClubIdResponse);
+    rpc debugClearAllFlopLoto(DebugClearAllFlopLotoRequest) returns(DebugClearAllFlopLotoResponse);
+    rpc debugClearFlopLotto(DebugClearFlopLottoRequest) returns(DebugClearFlopLottoResponse);
 }
 
 option java_generic_services = true;
