@@ -150,6 +150,7 @@ message StandUpToCrbBillRequest{
     optional int64 lBetStacks=3;                         //该手玩家下注值
     optional int64 lHandId = 4;
     optional string sRoomName=5;
+    optional string msgKey = 6 ;                         //消息id 游戏服传入
 };
 message StandUpToCrbBillResponse{
     required int32 iErrorCode = 1;
@@ -161,6 +162,7 @@ message SitDownToCrbBillRequest{
     required int64 lGameRoomID= 2;
     optional int64 lHandId = 3;
     optional string sRoomName=4;
+    optional string msgKey = 5 ;                         //消息id 游戏服传入
 };
 message SitDownToCrbBillResponse{
     required ERROR_CODE_TYPE eErrorCode = 1;             //错误码
