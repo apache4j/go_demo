@@ -430,14 +430,14 @@ message SCGetCowBoyLastNHandResultRsp{
 }
 
 // 依据房间ID 查询房间基本信息
-message CSGetCowBoyRoomBaseInfosByRoomIds{
+message CSGetCowBoyRoomTotalReturnsByRoomIds{
     repeated int64 lGameRoomId = 1;                                 // 要查询的房间ID
 }
 
-message SCGetCowBoyRoomBaseInfosByRoomIdsRsp{
+message SCGetCowBoyRoomTotalReturnsByRoomIdsRsp{
     required ERROR_CODE_TYPE eErrCode = 1;                          // 错误码
-    repeated int64 lGameRoomId = 2;                                 // 要查询的房间ID
-    repeated CowBoyGameRoomBaseInfo vCowBoyGameRoomBaseInfos = 3;   // 房间信息
+    repeated int64 vGameRoomId = 2;                                 // 要查询的房间ID
+    repeated int64 vTotalReturns = 3;                               // 对应的赔付额
 }
 
 // 取消上庄排队
