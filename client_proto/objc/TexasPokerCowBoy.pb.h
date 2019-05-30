@@ -1079,6 +1079,7 @@ BOOL WIN_STATEIsValidValue(WIN_STATE value);
 @interface CowBoyGameRoomInfo : PBGeneratedMessage {
 @private
   BOOL hasLBetStartTime_:1;
+  BOOL hasLTotalReturn_:1;
   BOOL hasIHandId_:1;
   BOOL hasIsRoomStateChange_:1;
   BOOL hasIsBoom_:1;
@@ -1088,6 +1089,7 @@ BOOL WIN_STATEIsValidValue(WIN_STATE value);
   BOOL hasStSelfCowBoyUserGameInfoNet_:1;
   BOOL hasEGameState_:1;
   SInt64 lBetStartTime;
+  SInt64 lTotalReturn;
   SInt32 iHandId;
   SInt32 isRoomStateChange;
   SInt32 isBoom;
@@ -1113,6 +1115,7 @@ BOOL WIN_STATEIsValidValue(WIN_STATE value);
 - (BOOL) hasIsRoomStateChange;
 - (BOOL) hasIsBoom;
 - (BOOL) hasStSelfCowBoyUserGameInfoNet;
+- (BOOL) hasLTotalReturn;
 @property (readonly, strong) CowBoyGameRoomBaseInfo* stCowBoyGameRoomBaseInfo;
 @property (readonly, strong) NSArray * vCowBoyUserGameInfoNet;
 @property (readonly, strong) PBArray * vStandByUuid;
@@ -1129,6 +1132,7 @@ BOOL WIN_STATEIsValidValue(WIN_STATE value);
 @property (readonly) SInt32 isBoom;
 @property (readonly, strong) CowBoyUserGameInfoNet* stSelfCowBoyUserGameInfoNet;
 @property (readonly, strong) NSArray * vLastTenCowBoyHandResultInfo;
+@property (readonly) SInt64 lTotalReturn;
 - (CowBoyUserGameInfoNet*)vCowBoyUserGameInfoNetAtIndex:(NSUInteger)index;
 - (SInt64)vStandByUuidAtIndex:(NSUInteger)index;
 - (SInt32)vTableCardsAtIndex:(NSUInteger)index;
@@ -1271,6 +1275,11 @@ BOOL WIN_STATEIsValidValue(WIN_STATE value);
 - (CowBoyGameRoomInfoBuilder *)addVLastTenCowBoyHandResultInfo:(CowBoyHandResultInfo*)value;
 - (CowBoyGameRoomInfoBuilder *)setVLastTenCowBoyHandResultInfoArray:(NSArray *)array;
 - (CowBoyGameRoomInfoBuilder *)clearVLastTenCowBoyHandResultInfo;
+
+- (BOOL) hasLTotalReturn;
+- (SInt64) lTotalReturn;
+- (CowBoyGameRoomInfoBuilder*) setLTotalReturn:(SInt64) value;
+- (CowBoyGameRoomInfoBuilder*) clearLTotalReturn;
 @end
 
 @interface CowBoyBankInfo : PBGeneratedMessage {

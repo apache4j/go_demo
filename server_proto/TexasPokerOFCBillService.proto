@@ -138,6 +138,7 @@ message StandUpToOfcBillRequest{
     required int64 lGameRoomID= 2;
     optional int64 lBetStacks=3;                         //该手玩家下注值
     optional int64 lHandId=4;                            //房间当前手术id
+    optional string sMsgKey=5;                           //消息id 游戏服传入
 };
 message StandUpToOfcBillResponse{
     required int32 iErrorCode = 1;
@@ -148,9 +149,15 @@ message SitDownToOfcBillRequest{
     required int64 uuid = 1;
     required int64 lGameRoomID= 2;
     optional int64 lHandId = 3;
+    optional string sMsgKey=4;                           //消息id 游戏服传入
 };
 message SitDownToOfcBillResponse{
     required ERROR_CODE_TYPE eErrorCode = 1;             //错误码
+};
+
+message UserRemainStackAfterOfcDraw{
+    required int64 uuid = 1;                          //玩家uuid
+    required int64 lRemainstacks = 2;                 //玩家剩余筹码
 };
 
 //牌局结束调用
@@ -159,7 +166,8 @@ message DrawOfcBillRequest{
     required int64 lGameRoomID= 2;
 };
 message DrawOfcBillResponse{
-    required int32 iErrorCode = 1;                                           
+    required int32 iErrorCode = 1;
+    repeated UserRemainStackAfterOfcDraw vUserRemainStackAfterOfcDraws=2;                                           
 };
 
 

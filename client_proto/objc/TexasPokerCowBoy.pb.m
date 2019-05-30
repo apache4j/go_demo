@@ -428,6 +428,7 @@ static CowBoyQuickGameRoomInfo* defaultCowBoyQuickGameRoomInfoInstance = nil;
 @property SInt32 isBoom;
 @property (strong) CowBoyUserGameInfoNet* stSelfCowBoyUserGameInfoNet;
 @property (strong) NSMutableArray * vLastTenCowBoyHandResultInfoArray;
+@property SInt64 lTotalReturn;
 @end
 
 @implementation CowBoyGameRoomInfo
@@ -509,6 +510,13 @@ static CowBoyQuickGameRoomInfo* defaultCowBoyQuickGameRoomInfoInstance = nil;
 @synthesize stSelfCowBoyUserGameInfoNet;
 @synthesize vLastTenCowBoyHandResultInfoArray;
 @dynamic vLastTenCowBoyHandResultInfo;
+- (BOOL) hasLTotalReturn {
+  return !!hasLTotalReturn_;
+}
+- (void) setHasLTotalReturn:(BOOL) value_ {
+  hasLTotalReturn_ = !!value_;
+}
+@synthesize lTotalReturn;
 - (id) init {
   if ((self = [super init])) {
     self.stCowBoyGameRoomBaseInfo = [CowBoyGameRoomBaseInfo defaultInstance];
@@ -520,6 +528,7 @@ static CowBoyQuickGameRoomInfo* defaultCowBoyQuickGameRoomInfoInstance = nil;
     self.isRoomStateChange = 0;
     self.isBoom = 0;
     self.stSelfCowBoyUserGameInfoNet = [CowBoyUserGameInfoNet defaultInstance];
+    self.lTotalReturn = 0L;
   }
   return self;
 }
@@ -683,6 +692,9 @@ static CowBoyGameRoomInfo* defaultCowBoyGameRoomInfoInstance = nil;
   [self.vLastTenCowBoyHandResultInfoArray enumerateObjectsUsingBlock:^(CowBoyHandResultInfo *element, NSUInteger idx, BOOL *stop) {
     [output writeMessage:16 value:element];
   }];
+  if (self.hasLTotalReturn) {
+    [output writeInt64:17 value:self.lTotalReturn];
+  }
   [self.unknownFields writeToCodedOutputStream:output];
 }
 - (SInt32) serializedSize {
@@ -775,6 +787,9 @@ static CowBoyGameRoomInfo* defaultCowBoyGameRoomInfoInstance = nil;
   [self.vLastTenCowBoyHandResultInfoArray enumerateObjectsUsingBlock:^(CowBoyHandResultInfo *element, NSUInteger idx, BOOL *stop) {
     size_ += computeMessageSize(16, element);
   }];
+  if (self.hasLTotalReturn) {
+    size_ += computeInt64Size(17, self.lTotalReturn);
+  }
   size_ += self.unknownFields.serializedSize;
   memoizedSerializedSize = size_;
   return size_;
@@ -876,6 +891,9 @@ static CowBoyGameRoomInfo* defaultCowBoyGameRoomInfoInstance = nil;
                      withIndent:[NSString stringWithFormat:@"%@  ", indent]];
     [output appendFormat:@"%@}\n", indent];
   }];
+  if (self.hasLTotalReturn) {
+    [output appendFormat:@"%@%@: %@\n", indent, @"lTotalReturn", [NSNumber numberWithLongLong:self.lTotalReturn]];
+  }
   [self.unknownFields writeDescriptionTo:output withIndent:indent];
 }
 - (BOOL) isEqual:(id)other {
@@ -912,6 +930,8 @@ static CowBoyGameRoomInfo* defaultCowBoyGameRoomInfoInstance = nil;
       self.hasStSelfCowBoyUserGameInfoNet == otherMessage.hasStSelfCowBoyUserGameInfoNet &&
       (!self.hasStSelfCowBoyUserGameInfoNet || [self.stSelfCowBoyUserGameInfoNet isEqual:otherMessage.stSelfCowBoyUserGameInfoNet]) &&
       [self.vLastTenCowBoyHandResultInfoArray isEqualToArray:otherMessage.vLastTenCowBoyHandResultInfoArray] &&
+      self.hasLTotalReturn == otherMessage.hasLTotalReturn &&
+      (!self.hasLTotalReturn || self.lTotalReturn == otherMessage.lTotalReturn) &&
       (self.unknownFields == otherMessage.unknownFields || (self.unknownFields != nil && [self.unknownFields isEqual:otherMessage.unknownFields]));
 }
 - (NSUInteger) hash {
@@ -964,6 +984,9 @@ static CowBoyGameRoomInfo* defaultCowBoyGameRoomInfoInstance = nil;
   [self.vLastTenCowBoyHandResultInfoArray enumerateObjectsUsingBlock:^(CowBoyHandResultInfo *element, NSUInteger idx, BOOL *stop) {
     hashCode = hashCode * 31 + [element hash];
   }];
+  if (self.hasLTotalReturn) {
+    hashCode = hashCode * 31 + [[NSNumber numberWithLongLong:self.lTotalReturn] hash];
+  }
   hashCode = hashCode * 31 + [self.unknownFields hash];
   return hashCode;
 }
@@ -1083,6 +1106,9 @@ static CowBoyGameRoomInfo* defaultCowBoyGameRoomInfoInstance = nil;
       [result.vLastTenCowBoyHandResultInfoArray addObjectsFromArray:other.vLastTenCowBoyHandResultInfoArray];
     }
   }
+  if (other.hasLTotalReturn) {
+    [self setLTotalReturn:other.lTotalReturn];
+  }
   [self mergeUnknownFields:other.unknownFields];
   return self;
 }
@@ -1200,6 +1226,10 @@ static CowBoyGameRoomInfo* defaultCowBoyGameRoomInfoInstance = nil;
         CowBoyHandResultInfoBuilder* subBuilder = [CowBoyHandResultInfo builder];
         [input readMessage:subBuilder extensionRegistry:extensionRegistry];
         [self addVLastTenCowBoyHandResultInfo:[subBuilder buildPartial]];
+        break;
+      }
+      case 136: {
+        [self setLTotalReturn:[input readInt64]];
         break;
       }
     }
@@ -1570,6 +1600,22 @@ static CowBoyGameRoomInfo* defaultCowBoyGameRoomInfoInstance = nil;
 }
 - (CowBoyGameRoomInfoBuilder *)clearVLastTenCowBoyHandResultInfo {
   result.vLastTenCowBoyHandResultInfoArray = nil;
+  return self;
+}
+- (BOOL) hasLTotalReturn {
+  return result.hasLTotalReturn;
+}
+- (SInt64) lTotalReturn {
+  return result.lTotalReturn;
+}
+- (CowBoyGameRoomInfoBuilder*) setLTotalReturn:(SInt64) value {
+  result.hasLTotalReturn = YES;
+  result.lTotalReturn = value;
+  return self;
+}
+- (CowBoyGameRoomInfoBuilder*) clearLTotalReturn {
+  result.hasLTotalReturn = NO;
+  result.lTotalReturn = 0L;
   return self;
 }
 @end
