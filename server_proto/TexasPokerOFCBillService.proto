@@ -155,13 +155,19 @@ message SitDownToOfcBillResponse{
     required ERROR_CODE_TYPE eErrorCode = 1;             //错误码
 };
 
+message UserRemainStackAfterOfcDraw{
+    required int64 uuid = 1;                          //玩家uuid
+    required int64 lRemainstacks = 2;                 //玩家剩余筹码
+};
+
 //牌局结束调用
 message DrawOfcBillRequest{
     required int64 uuid = 1;
     required int64 lGameRoomID= 2;
 };
 message DrawOfcBillResponse{
-    required int32 iErrorCode = 1;                                           
+    required int32 iErrorCode = 1;
+    repeated UserRemainStackAfterOfcDraw vUserRemainStackAfterOfcDraws=2;                                           
 };
 
 
