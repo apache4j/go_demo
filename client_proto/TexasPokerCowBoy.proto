@@ -429,6 +429,17 @@ message SCGetCowBoyLastNHandResultRsp{
     repeated CowBoyHandResultInfo vCowBoyHandResultInfo = 4;        // 每手胜负
 }
 
+// 依据房间ID 查询房间基本信息
+message CSGetCowBoyRoomBaseInfosByRoomIds{
+    repeated int64 lGameRoomId = 1;                                 // 要查询的房间ID
+}
+
+message SCGetCowBoyRoomBaseInfosByRoomIdsRsp{
+    required ERROR_CODE_TYPE eErrCode = 1;                          // 错误码
+    repeated int64 lGameRoomId = 2;                                 // 要查询的房间ID
+    repeated CowBoyGameRoomBaseInfo vCowBoyGameRoomBaseInfos = 3;   // 房间信息
+}
+
 // 取消上庄排队
 message CSCancelCallBank{
     required int64 uuid = 1;                                        // 申请取消排队上庄的玩家uuid
