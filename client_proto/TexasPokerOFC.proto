@@ -283,6 +283,10 @@ message CSSitDownOfcGameRoom {
 message SCSitDownOfcGameRoomRsp {
     required ERROR_CODE_TYPE eErrCode = 1;
     optional OfcGameRoomInfo stOfcGameRoomInfo = 2;                 // 离开的牌局信息
+    optional int64 lGameRoomID=3;                                   //牌局的id
+    optional UserBaseInfoNet stUserBaseInfoNet = 4;                 //返回最新数据信息
+    optional int64 lCreditCoin=5;                                   //玩家联盟币余额
+    optional int64 lClubID=6;                                       //买入俱乐部ID
 };
 
 // 取消托管大菠萝房间
@@ -311,6 +315,8 @@ message SCOfcBuyBuyInRsp {
     optional int32 bWaitingBuyinConfirmation = 4;
     optional int64 lBuyinTime = 5;                                  // 带入发起时间
     optional int64 lGameRoomId = 6;                                 // 房间 ID
+    optional int64 lCreditCoin=7;                                   // 玩家联盟币余额
+    optional int64 lClubID=8;                                       // 买入俱乐部ID
 };
 
 // 设置大菠萝房间带入控制
