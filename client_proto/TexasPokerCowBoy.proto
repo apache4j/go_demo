@@ -86,7 +86,6 @@ message CowBoyGameRoomInfo{
     optional int32 isBoom = 14;                                         // 是否爆庄 0没爆 1爆了
     optional CowBoyUserGameInfoNet stSelfCowBoyUserGameInfoNet = 15;    // 当前玩家的游戏信息
     repeated CowBoyHandResultInfo vLastTenCowBoyHandResultInfo = 16;    // 最近 10手牌的胜负
-    optional int64 lTotalReturn = 17;                                   // 房间内总赔付
 }
 
 // 庄家信息

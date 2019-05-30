@@ -874,6 +874,7 @@ message CowBoyGameRoomBaseInfo{
     optional int32 bJoiningGame = 30;                                   // 是否处于加入中状态
     optional int32 iCreatorBankPercent = 31;                            // 房主拥有股份
     optional int32 iSeatFeeRate=32;                                     // 座位消耗 10000倍,收10%手续费，则传值1000
+    optional int64 lTotalReturn = 33;                                   // 牌局中庄家一共返回了多少筹码
 }
 
 // 德州牛仔房间状态
