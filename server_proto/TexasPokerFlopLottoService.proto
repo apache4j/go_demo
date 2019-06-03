@@ -101,7 +101,7 @@ message GetFlopLottoHistoryGamesRequest{
 
 message GetFlopLottoHistoryGamesResponse{
     repeated FlopLottoRoundHistory vFlopLottoRoundHistories = 1;
-    repeated int32 iPatternMissingTimes = 2; // 牌型未出现次数，索引为 FLOP_PATTERN_TYPE.ordinal()
+    repeated PatternMissingTotal vPatternMissingTotal = 2; // 牌型未出现次数统计
     required ERROR_CODE_TYPE eErrorCodeType = 3;
     repeated FlopLottoUserHandCoinResult vFlopLottoUserHandCoinResult = 4; //当前玩家每手游戏币盈利
     repeated FlopLottoUserHandCreditResult vFlopLottoUserHandCreditResult = 5; //当前玩家每手联盟币盈利

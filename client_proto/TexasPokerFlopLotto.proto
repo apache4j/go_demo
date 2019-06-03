@@ -16,6 +16,8 @@ enum FLOP_PATTERN_TYPE {
     FLOP_PATTERN_TYPE_THREE_OF_A_KIND = 7; // 豹子，即三张牌面大小相同
     FLOP_PATTERN_TYPE_QKA = 8; // 天皇家，即同花色的 [Q,K,A]
     FLOP_PATTERN_TYPE_VAR = 9; // 杂色,即任何区域都未命中
+    FLOP_PATTERN_TYPE_RAINBOW = 10; // 彩虹,即3张牌花色皆不相同
+    FLOP_PATTERN_TYPE_THREE_OR_FLUSHSTRAIGHT = 11; // 豹子或同花顺
 }
 
 // 游戏状态
@@ -110,6 +112,12 @@ message FlopLottoBarrageMsg{
     repeated string vMsgs = 2;                                      //数据字段
 }
 
+// 牌型未命中次数统计
+message PatternMissingTotal{
+    required FLOP_PATTERN_TYPE eFlopPatternType = 1; // 牌型
+    required int32 iPatternMissingTimes = 2; // 未命中次数
+}
+
 ///////////////////////////////////////////////////////////////////////////
 // 动作命令交互
 ///////////////////////////////////////////////////////////////////////////
@@ -168,7 +176,7 @@ message CSGetFlopLottoHistoryGames {
 
 message SCGetFlopLottoHistoryGamesRsp {
     repeated FlopLottoRoundHistory vFlopLottoRoundHistories = 1;
-    repeated int32 iPatternMissingTimes = 2; // 牌型未出现次数，索引为 FLOP_PATTERN_TYPE.ordinal()
+    repeated PatternMissingTotal vPatternMissingTotal = 2; // 牌型未出现次数统计
     required ERROR_CODE_TYPE eErrCode = 3;
     required int64 lRoomId = 4;
     repeated FlopLottoUserHandCoinResult vFlopLottoUserHandCoinResult = 5; //当前玩家每手游戏币盈利
