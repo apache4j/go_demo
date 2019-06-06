@@ -423,6 +423,7 @@ BOOL INSURANCE_STATUSIsValidValue(INSURANCE_STATUS value) {
 @property SInt64 lTemporarilyLeaveTime;
 @property SInt32 bUnloadingStacks;
 @property SInt64 lUnloadStacks;
+@property SInt32 bShowCardFive;
 @end
 
 @implementation UserGameInfoNet
@@ -662,6 +663,13 @@ BOOL INSURANCE_STATUSIsValidValue(INSURANCE_STATUS value) {
   hasLUnloadStacks_ = !!value_;
 }
 @synthesize lUnloadStacks;
+- (BOOL) hasBShowCardFive {
+  return !!hasBShowCardFive_;
+}
+- (void) setHasBShowCardFive:(BOOL) value_ {
+  hasBShowCardFive_ = !!value_;
+}
+@synthesize bShowCardFive;
 - (id) init {
   if ((self = [super init])) {
     self.stUserInfo = [UserBaseInfoNet defaultInstance];
@@ -697,6 +705,7 @@ BOOL INSURANCE_STATUSIsValidValue(INSURANCE_STATUS value) {
     self.lTemporarilyLeaveTime = 0L;
     self.bUnloadingStacks = 0;
     self.lUnloadStacks = 0L;
+    self.bShowCardFive = 0;
   }
   return self;
 }
@@ -856,6 +865,9 @@ static UserGameInfoNet* defaultUserGameInfoNetInstance = nil;
   if (self.hasLUnloadStacks) {
     [output writeInt64:35 value:self.lUnloadStacks];
   }
+  if (self.hasBShowCardFive) {
+    [output writeInt32:36 value:self.bShowCardFive];
+  }
   [self.unknownFields writeToCodedOutputStream:output];
 }
 - (SInt32) serializedSize {
@@ -983,6 +995,9 @@ static UserGameInfoNet* defaultUserGameInfoNetInstance = nil;
   }
   if (self.hasLUnloadStacks) {
     size_ += computeInt64Size(35, self.lUnloadStacks);
+  }
+  if (self.hasBShowCardFive) {
+    size_ += computeInt32Size(36, self.bShowCardFive);
   }
   size_ += self.unknownFields.serializedSize;
   memoizedSerializedSize = size_;
@@ -1127,6 +1142,9 @@ static UserGameInfoNet* defaultUserGameInfoNetInstance = nil;
   if (self.hasLUnloadStacks) {
     [output appendFormat:@"%@%@: %@\n", indent, @"lUnloadStacks", [NSNumber numberWithLongLong:self.lUnloadStacks]];
   }
+  if (self.hasBShowCardFive) {
+    [output appendFormat:@"%@%@: %@\n", indent, @"bShowCardFive", [NSNumber numberWithInteger:self.bShowCardFive]];
+  }
   [self.unknownFields writeDescriptionTo:output withIndent:indent];
 }
 - (BOOL) isEqual:(id)other {
@@ -1206,6 +1224,8 @@ static UserGameInfoNet* defaultUserGameInfoNetInstance = nil;
       (!self.hasBUnloadingStacks || self.bUnloadingStacks == otherMessage.bUnloadingStacks) &&
       self.hasLUnloadStacks == otherMessage.hasLUnloadStacks &&
       (!self.hasLUnloadStacks || self.lUnloadStacks == otherMessage.lUnloadStacks) &&
+      self.hasBShowCardFive == otherMessage.hasBShowCardFive &&
+      (!self.hasBShowCardFive || self.bShowCardFive == otherMessage.bShowCardFive) &&
       (self.unknownFields == otherMessage.unknownFields || (self.unknownFields != nil && [self.unknownFields isEqual:otherMessage.unknownFields]));
 }
 - (NSUInteger) hash {
@@ -1314,6 +1334,9 @@ static UserGameInfoNet* defaultUserGameInfoNetInstance = nil;
   }
   if (self.hasLUnloadStacks) {
     hashCode = hashCode * 31 + [[NSNumber numberWithLongLong:self.lUnloadStacks] hash];
+  }
+  if (self.hasBShowCardFive) {
+    hashCode = hashCode * 31 + [[NSNumber numberWithInteger:self.bShowCardFive] hash];
   }
   hashCode = hashCode * 31 + [self.unknownFields hash];
   return hashCode;
@@ -1470,6 +1493,9 @@ static UserGameInfoNet* defaultUserGameInfoNetInstance = nil;
   }
   if (other.hasLUnloadStacks) {
     [self setLUnloadStacks:other.lUnloadStacks];
+  }
+  if (other.hasBShowCardFive) {
+    [self setBShowCardFive:other.bShowCardFive];
   }
   [self mergeUnknownFields:other.unknownFields];
   return self;
@@ -1650,6 +1676,10 @@ static UserGameInfoNet* defaultUserGameInfoNetInstance = nil;
       }
       case 280: {
         [self setLUnloadStacks:[input readInt64]];
+        break;
+      }
+      case 288: {
+        [self setBShowCardFive:[input readInt32]];
         break;
       }
     }
@@ -2245,6 +2275,22 @@ static UserGameInfoNet* defaultUserGameInfoNetInstance = nil;
 - (UserGameInfoNetBuilder*) clearLUnloadStacks {
   result.hasLUnloadStacks = NO;
   result.lUnloadStacks = 0L;
+  return self;
+}
+- (BOOL) hasBShowCardFive {
+  return result.hasBShowCardFive;
+}
+- (SInt32) bShowCardFive {
+  return result.bShowCardFive;
+}
+- (UserGameInfoNetBuilder*) setBShowCardFive:(SInt32) value {
+  result.hasBShowCardFive = YES;
+  result.bShowCardFive = value;
+  return self;
+}
+- (UserGameInfoNetBuilder*) clearBShowCardFive {
+  result.hasBShowCardFive = NO;
+  result.bShowCardFive = 0;
   return self;
 }
 @end
@@ -57584,6 +57630,7 @@ static SCLeaveGameRoomRsp* defaultSCLeaveGameRoomRspInstance = nil;
 @property SInt32 bShowCardTwo;
 @property SInt32 bShowCardThree;
 @property SInt32 bShowCardFour;
+@property SInt32 bShowCardFive;
 @end
 
 @implementation CSShowCard
@@ -57637,6 +57684,13 @@ static SCLeaveGameRoomRsp* defaultSCLeaveGameRoomRspInstance = nil;
   hasBShowCardFour_ = !!value_;
 }
 @synthesize bShowCardFour;
+- (BOOL) hasBShowCardFive {
+  return !!hasBShowCardFive_;
+}
+- (void) setHasBShowCardFive:(BOOL) value_ {
+  hasBShowCardFive_ = !!value_;
+}
+@synthesize bShowCardFive;
 - (id) init {
   if ((self = [super init])) {
     self.uuid = 0L;
@@ -57646,6 +57700,7 @@ static SCLeaveGameRoomRsp* defaultSCLeaveGameRoomRspInstance = nil;
     self.bShowCardTwo = 0;
     self.bShowCardThree = 0;
     self.bShowCardFour = 0;
+    self.bShowCardFive = 0;
   }
   return self;
 }
@@ -57692,6 +57747,9 @@ static CSShowCard* defaultCSShowCardInstance = nil;
   if (self.hasBShowCardFour) {
     [output writeInt32:7 value:self.bShowCardFour];
   }
+  if (self.hasBShowCardFive) {
+    [output writeInt32:8 value:self.bShowCardFive];
+  }
   [self.unknownFields writeToCodedOutputStream:output];
 }
 - (SInt32) serializedSize {
@@ -57721,6 +57779,9 @@ static CSShowCard* defaultCSShowCardInstance = nil;
   }
   if (self.hasBShowCardFour) {
     size_ += computeInt32Size(7, self.bShowCardFour);
+  }
+  if (self.hasBShowCardFive) {
+    size_ += computeInt32Size(8, self.bShowCardFive);
   }
   size_ += self.unknownFields.serializedSize;
   memoizedSerializedSize = size_;
@@ -57778,6 +57839,9 @@ static CSShowCard* defaultCSShowCardInstance = nil;
   if (self.hasBShowCardFour) {
     [output appendFormat:@"%@%@: %@\n", indent, @"bShowCardFour", [NSNumber numberWithInteger:self.bShowCardFour]];
   }
+  if (self.hasBShowCardFive) {
+    [output appendFormat:@"%@%@: %@\n", indent, @"bShowCardFive", [NSNumber numberWithInteger:self.bShowCardFive]];
+  }
   [self.unknownFields writeDescriptionTo:output withIndent:indent];
 }
 - (BOOL) isEqual:(id)other {
@@ -57803,6 +57867,8 @@ static CSShowCard* defaultCSShowCardInstance = nil;
       (!self.hasBShowCardThree || self.bShowCardThree == otherMessage.bShowCardThree) &&
       self.hasBShowCardFour == otherMessage.hasBShowCardFour &&
       (!self.hasBShowCardFour || self.bShowCardFour == otherMessage.bShowCardFour) &&
+      self.hasBShowCardFive == otherMessage.hasBShowCardFive &&
+      (!self.hasBShowCardFive || self.bShowCardFive == otherMessage.bShowCardFive) &&
       (self.unknownFields == otherMessage.unknownFields || (self.unknownFields != nil && [self.unknownFields isEqual:otherMessage.unknownFields]));
 }
 - (NSUInteger) hash {
@@ -57827,6 +57893,9 @@ static CSShowCard* defaultCSShowCardInstance = nil;
   }
   if (self.hasBShowCardFour) {
     hashCode = hashCode * 31 + [[NSNumber numberWithInteger:self.bShowCardFour] hash];
+  }
+  if (self.hasBShowCardFive) {
+    hashCode = hashCode * 31 + [[NSNumber numberWithInteger:self.bShowCardFive] hash];
   }
   hashCode = hashCode * 31 + [self.unknownFields hash];
   return hashCode;
@@ -57892,6 +57961,9 @@ static CSShowCard* defaultCSShowCardInstance = nil;
   if (other.hasBShowCardFour) {
     [self setBShowCardFour:other.bShowCardFour];
   }
+  if (other.hasBShowCardFive) {
+    [self setBShowCardFive:other.bShowCardFive];
+  }
   [self mergeUnknownFields:other.unknownFields];
   return self;
 }
@@ -57939,6 +58011,10 @@ static CSShowCard* defaultCSShowCardInstance = nil;
       }
       case 56: {
         [self setBShowCardFour:[input readInt32]];
+        break;
+      }
+      case 64: {
+        [self setBShowCardFive:[input readInt32]];
         break;
       }
     }
@@ -58054,6 +58130,22 @@ static CSShowCard* defaultCSShowCardInstance = nil;
 - (CSShowCardBuilder*) clearBShowCardFour {
   result.hasBShowCardFour = NO;
   result.bShowCardFour = 0;
+  return self;
+}
+- (BOOL) hasBShowCardFive {
+  return result.hasBShowCardFive;
+}
+- (SInt32) bShowCardFive {
+  return result.bShowCardFive;
+}
+- (CSShowCardBuilder*) setBShowCardFive:(SInt32) value {
+  result.hasBShowCardFive = YES;
+  result.bShowCardFive = value;
+  return self;
+}
+- (CSShowCardBuilder*) clearBShowCardFive {
+  result.hasBShowCardFive = NO;
+  result.bShowCardFive = 0;
   return self;
 }
 @end

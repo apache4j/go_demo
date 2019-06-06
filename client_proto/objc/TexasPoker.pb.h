@@ -1181,7 +1181,7 @@ BOOL INSURANCE_STATUSIsValidValue(INSURANCE_STATUS value);
   BOOL hasBShowCardOne_:1;
   BOOL hasBShowCardTwo_:1;
   BOOL hasLBuyinStacks_:1;
-  BOOL hasBWaitingBuyinConfirmation_:1;
+  BOOL hasBShowCardFive_:1;
   BOOL hasBBuyin_:1;
   BOOL hasISngrank_:1;
   BOOL hasBDelegate_:1;
@@ -1193,6 +1193,7 @@ BOOL INSURANCE_STATUSIsValidValue(INSURANCE_STATUS value);
   BOOL hasIUserHandId_:1;
   BOOL hasBTemporarilyLeave_:1;
   BOOL hasBUnloadingStacks_:1;
+  BOOL hasBWaitingBuyinConfirmation_:1;
   BOOL hasStUserInfo_:1;
   BOOL hasEGameRole_:1;
   BOOL hasEPreAction_:1;
@@ -1214,7 +1215,7 @@ BOOL INSURANCE_STATUSIsValidValue(INSURANCE_STATUS value);
   SInt32 bShowCardOne;
   SInt32 bShowCardTwo;
   SInt32 lBuyinStacks;
-  SInt32 bWaitingBuyinConfirmation;
+  SInt32 bShowCardFive;
   SInt32 bBuyin;
   SInt32 iSngrank;
   SInt32 bDelegate;
@@ -1226,6 +1227,7 @@ BOOL INSURANCE_STATUSIsValidValue(INSURANCE_STATUS value);
   SInt32 iUserHandId;
   SInt32 bTemporarilyLeave;
   SInt32 bUnloadingStacks;
+  SInt32 bWaitingBuyinConfirmation;
   UserBaseInfoNet* stUserInfo;
   USER_GAME_ROLE eGameRole;
   USER_GAME_STATE ePreAction;
@@ -1266,6 +1268,7 @@ BOOL INSURANCE_STATUSIsValidValue(INSURANCE_STATUS value);
 - (BOOL) hasLTemporarilyLeaveTime;
 - (BOOL) hasBUnloadingStacks;
 - (BOOL) hasLUnloadStacks;
+- (BOOL) hasBShowCardFive;
 @property (readonly, strong) UserBaseInfoNet* stUserInfo;
 @property (readonly) USER_GAME_STATE eGameState;
 @property (readonly) USER_GAME_ROLE eGameRole;
@@ -1301,6 +1304,7 @@ BOOL INSURANCE_STATUSIsValidValue(INSURANCE_STATUS value);
 @property (readonly) SInt64 lTemporarilyLeaveTime;
 @property (readonly) SInt32 bUnloadingStacks;
 @property (readonly) SInt64 lUnloadStacks;
+@property (readonly) SInt32 bShowCardFive;
 - (SInt32)vCurrentHandsAtIndex:(NSUInteger)index;
 - (SInt32)vPayTableCardsAtIndex:(NSUInteger)index;
 
@@ -1519,6 +1523,11 @@ BOOL INSURANCE_STATUSIsValidValue(INSURANCE_STATUS value);
 - (SInt64) lUnloadStacks;
 - (UserGameInfoNetBuilder*) setLUnloadStacks:(SInt64) value;
 - (UserGameInfoNetBuilder*) clearLUnloadStacks;
+
+- (BOOL) hasBShowCardFive;
+- (SInt32) bShowCardFive;
+- (UserGameInfoNetBuilder*) setBShowCardFive:(SInt32) value;
+- (UserGameInfoNetBuilder*) clearBShowCardFive;
 @end
 
 @interface SNGBlindsStructure : PBGeneratedMessage {
@@ -13076,6 +13085,7 @@ BOOL INSURANCE_STATUSIsValidValue(INSURANCE_STATUS value);
   BOOL hasBShowCardTwo_:1;
   BOOL hasBShowCardThree_:1;
   BOOL hasBShowCardFour_:1;
+  BOOL hasBShowCardFive_:1;
   SInt64 uuid;
   SInt64 lGameRoomId;
   SInt64 lGameId;
@@ -13083,6 +13093,7 @@ BOOL INSURANCE_STATUSIsValidValue(INSURANCE_STATUS value);
   SInt32 bShowCardTwo;
   SInt32 bShowCardThree;
   SInt32 bShowCardFour;
+  SInt32 bShowCardFive;
 }
 - (BOOL) hasUuid;
 - (BOOL) hasLGameRoomId;
@@ -13091,6 +13102,7 @@ BOOL INSURANCE_STATUSIsValidValue(INSURANCE_STATUS value);
 - (BOOL) hasBShowCardTwo;
 - (BOOL) hasBShowCardThree;
 - (BOOL) hasBShowCardFour;
+- (BOOL) hasBShowCardFive;
 @property (readonly) SInt64 uuid;
 @property (readonly) SInt64 lGameRoomId;
 @property (readonly) SInt64 lGameId;
@@ -13098,6 +13110,7 @@ BOOL INSURANCE_STATUSIsValidValue(INSURANCE_STATUS value);
 @property (readonly) SInt32 bShowCardTwo;
 @property (readonly) SInt32 bShowCardThree;
 @property (readonly) SInt32 bShowCardFour;
+@property (readonly) SInt32 bShowCardFive;
 
 + (CSShowCard*) defaultInstance;
 - (CSShowCard*) defaultInstance;
@@ -13168,6 +13181,11 @@ BOOL INSURANCE_STATUSIsValidValue(INSURANCE_STATUS value);
 - (SInt32) bShowCardFour;
 - (CSShowCardBuilder*) setBShowCardFour:(SInt32) value;
 - (CSShowCardBuilder*) clearBShowCardFour;
+
+- (BOOL) hasBShowCardFive;
+- (SInt32) bShowCardFive;
+- (CSShowCardBuilder*) setBShowCardFive:(SInt32) value;
+- (CSShowCardBuilder*) clearBShowCardFive;
 @end
 
 @interface SCShowCardRsp : PBGeneratedMessage {
