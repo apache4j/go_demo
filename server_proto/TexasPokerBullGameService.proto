@@ -369,6 +369,16 @@ message GetBullGameRoomBaseInfosResponse{
     repeated BullGameRoomBaseInfo vBullGameRoomBaseInfos = 3;   // 对应的房间基本信息
 } 
 
+message SetCurrentBetMultipleRequest{                             //自动下注加倍
+    required int64 lGameRoomId = 1; 
+    required int64 uuid = 2;
+    optional int32 multiple = 3;                                //当前下注倍数，1倍为1，2倍为2
+}
+
+message SetCurrentBetDoubleResponse{
+    required ERROR_CODE_TYPE eErrCode = 1;                          // 错误码
+}
+
 service BullGameService {
 //    rpc createQuickBullGameRoom(CreateQuickBullGameRoomRequest) returns (CreateQuickBullGameRoomResponse);
 //    rpc enterQuickBullGameRoom(EnterQuickBullGameRoomRequest) returns (EnterQuickBullGameRoomResponse);
@@ -406,6 +416,7 @@ service BullGameService {
     rpc useDelayItem(UseDelayItemRequest) returns (UseDelayItemResponse);
 
     rpc getBullGameRoomBaseInfos(GetBullGameRoomBaseInfosRequest) returns (GetBullGameRoomBaseInfosResponse);
+    rpc setCurrentBetMultiple(SetCurrentBetMultipleRequest) returns (SetCurrentBetDoubleResponse);
 };
 
 option java_generic_services = true;
