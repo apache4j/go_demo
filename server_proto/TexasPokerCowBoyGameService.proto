@@ -291,6 +291,16 @@ message GetTotalReturnsByRoomIdsResponse{
     repeated int64 vTotalReturns = 3;                               // 赔付总值
 }
 
+// 依据牌局ID删除牌局
+message RemoveCowBoyGameRoomInfosRequest{
+    required int64 uuid = 1;                                        // 申请操作的玩家uuid
+    required int64 lGameRoomId = 2;                                 // 要移除的牌局ID
+}
+
+message RemoveCowBoyGameRoomInfosResponse{
+    required ERROR_CODE_TYPE eErrCode = 1;                          // 错误码
+}
+
 service CowBoyGameService {
     // 创建房间
     rpc createCowBoyGameRoom(CreateCowBoyGameRoomRequest) returns (CreateCowBoyGameRoomResponse);
@@ -340,8 +350,8 @@ service CowBoyGameService {
 
 
     // 暂时没啥用
-    rpc removeCowBoyGameRoomInfosDebug() returns ();
-    rpc getCowBoyGameRoomInfosDebug() returns ();
+    rpc removeCowBoyGameRoomInfosDebug(RemoveCowBoyGameRoomInfosRequest) returns (RemoveCowBoyGameRoomInfosResponse);
+    rpc getCowBoyGameRoomInfosDebug(GetCowBoyGameRoomInfosRequest) returns (GetCowBoyGameRoomInfosResponse);
 };
 
 option java_generic_services = true;
