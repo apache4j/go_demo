@@ -280,6 +280,17 @@ message GetCowBoyRoadMapResponse{
     optional CowBoyBetPositionStatistics stCowBoyBetPositionStatistics = 4;//命中区域统计
 }
 
+// 依据牌局ID查询牌局赔付总额
+message GetTotalReturnsByRoomIdsRequest{
+    repeated int64 vGameRoomIds = 1;                                // 房间ID
+}
+
+message GetTotalReturnsByRoomIdsResponse{
+    required ERROR_CODE_TYPE eErrCode = 1;                          // 错误码
+    repeated int64 vGameRoomIds = 2;                                // 房间ID
+    repeated int64 vTotalReturns = 3;                               // 赔付总值
+}
+
 service CowBoyGameService {
     // 创建房间
     rpc createCowBoyGameRoom(CreateCowBoyGameRoomRequest) returns (CreateCowBoyGameRoomResponse);
@@ -323,6 +334,14 @@ service CowBoyGameService {
     rpc getLastNCowBoyGameRoomHandHistory(GetLastNCowBoyGameRoomHandHistoryRequest) returns (GetLastNCowBoyGameRoomHandHistoryResponse); 
     // 获取路图
     rpc getCowBoyRoadMap(GetCowBoyRoadMapRequest) returns (GetCowBoyRoadMapResponse);
+    // 依据牌局ID查询牌局赔付总额
+    rpc getTotalReturnsByRoomIds(GetTotalReturnsByRoomIdsRequest) returns (GetTotalReturnsByRoomIdsResponse);
+
+
+
+    // 暂时没啥用
+    rpc removeCowBoyGameRoomInfosDebug() returns ();
+    rpc getCowBoyGameRoomInfosDebug() returns ();
 };
 
 option java_generic_services = true;
