@@ -428,3 +428,12 @@ message SCGetBullGameRoomLeagueClubsRsp{
     repeated ClubBaseInfo vClubBaseInfos = 3;                                                   //和联盟牌局相关的俱乐部基本信息
 };
 
+message CSSetCurrentBetMultiple{                                //自动下注加倍
+    equired int64 lGameRoomId = 1; 
+    required int64 uuid = 2;
+    optional int32 multiple = 3;                                //当前下注倍数，1倍为1，2倍为2
+}
+
+message SCSetCurrentBetDoubleRsp{
+    required ERROR_CODE_TYPE eErrCode = 1;                          // 错误码
+}
