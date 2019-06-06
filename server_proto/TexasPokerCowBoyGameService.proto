@@ -2,7 +2,7 @@
 // For all Integer represented booleans, zero mean false, any no-zero means true
 // Message here was used and only used by backend
 
-// import "client_proto/TexasPokerCowBoy.proto";
+import "client_proto/TexasPokerCowBoy.proto";
 import "client_proto/TexasPokerCommon.proto";
 
 package texaspoker;
