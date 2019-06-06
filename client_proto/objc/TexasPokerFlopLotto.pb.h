@@ -93,6 +93,8 @@
 @class OfcGameRoomBaseInfoBuilder;
 @class Package;
 @class PackageBuilder;
+@class PatternMissingTotal;
+@class PatternMissingTotalBuilder;
 @class PokerHandAliasInfo;
 @class PokerHandAliasInfoBuilder;
 @class PokerHandResult;
@@ -167,6 +169,8 @@ typedef enum {
   FLOP_PATTERN_TYPEFlopPatternTypeThreeOfAKind = 7,
   FLOP_PATTERN_TYPEFlopPatternTypeQka = 8,
   FLOP_PATTERN_TYPEFlopPatternTypeVar = 9,
+  FLOP_PATTERN_TYPEFlopPatternTypeRainbow = 10,
+  FLOP_PATTERN_TYPEFlopPatternTypeThreeOrFlushstraight = 11,
 } FLOP_PATTERN_TYPE;
 
 BOOL FLOP_PATTERN_TYPEIsValidValue(FLOP_PATTERN_TYPE value);
@@ -902,6 +906,64 @@ BOOL FLOP_LOTTO_BARRAGE_TYPEIsValidValue(FLOP_LOTTO_BARRAGE_TYPE value);
 - (FlopLottoBarrageMsgBuilder *)clearVMsgs;
 @end
 
+@interface PatternMissingTotal : PBGeneratedMessage {
+@private
+  BOOL hasIPatternMissingTimes_:1;
+  BOOL hasEFlopPatternType_:1;
+  SInt32 iPatternMissingTimes;
+  FLOP_PATTERN_TYPE eFlopPatternType;
+}
+- (BOOL) hasEFlopPatternType;
+- (BOOL) hasIPatternMissingTimes;
+@property (readonly) FLOP_PATTERN_TYPE eFlopPatternType;
+@property (readonly) SInt32 iPatternMissingTimes;
+
++ (PatternMissingTotal*) defaultInstance;
+- (PatternMissingTotal*) defaultInstance;
+
+- (BOOL) isInitialized;
+- (void) writeToCodedOutputStream:(PBCodedOutputStream*) output;
+- (PatternMissingTotalBuilder*) builder;
++ (PatternMissingTotalBuilder*) builder;
++ (PatternMissingTotalBuilder*) builderWithPrototype:(PatternMissingTotal*) prototype;
+- (PatternMissingTotalBuilder*) toBuilder;
+
++ (PatternMissingTotal*) parseFromData:(NSData*) data;
++ (PatternMissingTotal*) parseFromData:(NSData*) data extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
++ (PatternMissingTotal*) parseFromInputStream:(NSInputStream*) input;
++ (PatternMissingTotal*) parseFromInputStream:(NSInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
++ (PatternMissingTotal*) parseFromCodedInputStream:(PBCodedInputStream*) input;
++ (PatternMissingTotal*) parseFromCodedInputStream:(PBCodedInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
+@end
+
+@interface PatternMissingTotalBuilder : PBGeneratedMessageBuilder {
+@private
+  PatternMissingTotal* result;
+}
+
+- (PatternMissingTotal*) defaultInstance;
+
+- (PatternMissingTotalBuilder*) clear;
+- (PatternMissingTotalBuilder*) clone;
+
+- (PatternMissingTotal*) build;
+- (PatternMissingTotal*) buildPartial;
+
+- (PatternMissingTotalBuilder*) mergeFrom:(PatternMissingTotal*) other;
+- (PatternMissingTotalBuilder*) mergeFromCodedInputStream:(PBCodedInputStream*) input;
+- (PatternMissingTotalBuilder*) mergeFromCodedInputStream:(PBCodedInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
+
+- (BOOL) hasEFlopPatternType;
+- (FLOP_PATTERN_TYPE) eFlopPatternType;
+- (PatternMissingTotalBuilder*) setEFlopPatternType:(FLOP_PATTERN_TYPE) value;
+- (PatternMissingTotalBuilder*) clearEFlopPatternType;
+
+- (BOOL) hasIPatternMissingTimes;
+- (SInt32) iPatternMissingTimes;
+- (PatternMissingTotalBuilder*) setIPatternMissingTimes:(SInt32) value;
+- (PatternMissingTotalBuilder*) clearIPatternMissingTimes;
+@end
+
 @interface CSBetFlopLotto : PBGeneratedMessage {
 @private
   BOOL hasLUuid_:1;
@@ -1439,21 +1501,21 @@ BOOL FLOP_LOTTO_BARRAGE_TYPEIsValidValue(FLOP_LOTTO_BARRAGE_TYPE value);
   BOOL hasEErrCode_:1;
   SInt64 lRoomId;
   ERROR_CODE_TYPE eErrCode;
-  PBAppendableArray * iPatternMissingTimesArray;
   NSMutableArray * vFlopLottoRoundHistoriesArray;
+  NSMutableArray * vPatternMissingTotalArray;
   NSMutableArray * vFlopLottoUserHandCoinResultArray;
   NSMutableArray * vFlopLottoUserHandCreditResultArray;
 }
 - (BOOL) hasEErrCode;
 - (BOOL) hasLRoomId;
 @property (readonly, strong) NSArray * vFlopLottoRoundHistories;
-@property (readonly, strong) PBArray * iPatternMissingTimes;
+@property (readonly, strong) NSArray * vPatternMissingTotal;
 @property (readonly) ERROR_CODE_TYPE eErrCode;
 @property (readonly) SInt64 lRoomId;
 @property (readonly, strong) NSArray * vFlopLottoUserHandCoinResult;
 @property (readonly, strong) NSArray * vFlopLottoUserHandCreditResult;
 - (FlopLottoRoundHistory*)vFlopLottoRoundHistoriesAtIndex:(NSUInteger)index;
-- (SInt32)iPatternMissingTimesAtIndex:(NSUInteger)index;
+- (PatternMissingTotal*)vPatternMissingTotalAtIndex:(NSUInteger)index;
 - (FlopLottoUserHandCoinResult*)vFlopLottoUserHandCoinResultAtIndex:(NSUInteger)index;
 - (FlopLottoUserHandCreditResult*)vFlopLottoUserHandCreditResultAtIndex:(NSUInteger)index;
 
@@ -1498,12 +1560,11 @@ BOOL FLOP_LOTTO_BARRAGE_TYPEIsValidValue(FLOP_LOTTO_BARRAGE_TYPE value);
 - (SCGetFlopLottoHistoryGamesRspBuilder *)setVFlopLottoRoundHistoriesArray:(NSArray *)array;
 - (SCGetFlopLottoHistoryGamesRspBuilder *)clearVFlopLottoRoundHistories;
 
-- (PBAppendableArray *)iPatternMissingTimes;
-- (SInt32)iPatternMissingTimesAtIndex:(NSUInteger)index;
-- (SCGetFlopLottoHistoryGamesRspBuilder *)addIPatternMissingTimes:(SInt32)value;
-- (SCGetFlopLottoHistoryGamesRspBuilder *)setIPatternMissingTimesArray:(NSArray *)array;
-- (SCGetFlopLottoHistoryGamesRspBuilder *)setIPatternMissingTimesValues:(const SInt32 *)values count:(NSUInteger)count;
-- (SCGetFlopLottoHistoryGamesRspBuilder *)clearIPatternMissingTimes;
+- (NSMutableArray *)vPatternMissingTotal;
+- (PatternMissingTotal*)vPatternMissingTotalAtIndex:(NSUInteger)index;
+- (SCGetFlopLottoHistoryGamesRspBuilder *)addVPatternMissingTotal:(PatternMissingTotal*)value;
+- (SCGetFlopLottoHistoryGamesRspBuilder *)setVPatternMissingTotalArray:(NSArray *)array;
+- (SCGetFlopLottoHistoryGamesRspBuilder *)clearVPatternMissingTotal;
 
 - (BOOL) hasEErrCode;
 - (ERROR_CODE_TYPE) eErrCode;

@@ -89,6 +89,22 @@ public final class TexasPokerFlopLotto {
      * </pre>
      */
     FLOP_PATTERN_TYPE_VAR(8, 9),
+    /**
+     * <code>FLOP_PATTERN_TYPE_RAINBOW = 10;</code>
+     *
+     * <pre>
+     * 彩虹,即3张牌花色皆不相同
+     * </pre>
+     */
+    FLOP_PATTERN_TYPE_RAINBOW(9, 10),
+    /**
+     * <code>FLOP_PATTERN_TYPE_THREE_OR_FLUSHSTRAIGHT = 11;</code>
+     *
+     * <pre>
+     * 豹子或同花顺
+     * </pre>
+     */
+    FLOP_PATTERN_TYPE_THREE_OR_FLUSHSTRAIGHT(10, 11),
     ;
 
     /**
@@ -163,6 +179,22 @@ public final class TexasPokerFlopLotto {
      * </pre>
      */
     public static final int FLOP_PATTERN_TYPE_VAR_VALUE = 9;
+    /**
+     * <code>FLOP_PATTERN_TYPE_RAINBOW = 10;</code>
+     *
+     * <pre>
+     * 彩虹,即3张牌花色皆不相同
+     * </pre>
+     */
+    public static final int FLOP_PATTERN_TYPE_RAINBOW_VALUE = 10;
+    /**
+     * <code>FLOP_PATTERN_TYPE_THREE_OR_FLUSHSTRAIGHT = 11;</code>
+     *
+     * <pre>
+     * 豹子或同花顺
+     * </pre>
+     */
+    public static final int FLOP_PATTERN_TYPE_THREE_OR_FLUSHSTRAIGHT_VALUE = 11;
 
 
     public final int getNumber() { return value; }
@@ -178,6 +210,8 @@ public final class TexasPokerFlopLotto {
         case 7: return FLOP_PATTERN_TYPE_THREE_OF_A_KIND;
         case 8: return FLOP_PATTERN_TYPE_QKA;
         case 9: return FLOP_PATTERN_TYPE_VAR;
+        case 10: return FLOP_PATTERN_TYPE_RAINBOW;
+        case 11: return FLOP_PATTERN_TYPE_THREE_OR_FLUSHSTRAIGHT;
         default: return null;
       }
     }
@@ -9054,6 +9088,578 @@ public final class TexasPokerFlopLotto {
     // @@protoc_insertion_point(class_scope:texaspoker.FlopLottoBarrageMsg)
   }
 
+  public interface PatternMissingTotalOrBuilder extends
+      // @@protoc_insertion_point(interface_extends:texaspoker.PatternMissingTotal)
+      com.google.protobuf.MessageOrBuilder {
+
+    /**
+     * <code>required .texaspoker.FLOP_PATTERN_TYPE eFlopPatternType = 1;</code>
+     *
+     * <pre>
+     * 牌型
+     * </pre>
+     */
+    boolean hasEFlopPatternType();
+    /**
+     * <code>required .texaspoker.FLOP_PATTERN_TYPE eFlopPatternType = 1;</code>
+     *
+     * <pre>
+     * 牌型
+     * </pre>
+     */
+    com.texaspoker.moment.TexasPokerFlopLotto.FLOP_PATTERN_TYPE getEFlopPatternType();
+
+    /**
+     * <code>required int32 iPatternMissingTimes = 2;</code>
+     *
+     * <pre>
+     * 未命中次数
+     * </pre>
+     */
+    boolean hasIPatternMissingTimes();
+    /**
+     * <code>required int32 iPatternMissingTimes = 2;</code>
+     *
+     * <pre>
+     * 未命中次数
+     * </pre>
+     */
+    int getIPatternMissingTimes();
+  }
+  /**
+   * Protobuf type {@code texaspoker.PatternMissingTotal}
+   *
+   * <pre>
+   * 牌型未命中次数统计
+   * </pre>
+   */
+  public static final class PatternMissingTotal extends
+      com.google.protobuf.GeneratedMessage implements
+      // @@protoc_insertion_point(message_implements:texaspoker.PatternMissingTotal)
+      PatternMissingTotalOrBuilder {
+    // Use PatternMissingTotal.newBuilder() to construct.
+    private PatternMissingTotal(com.google.protobuf.GeneratedMessage.Builder<?> builder) {
+      super(builder);
+      this.unknownFields = builder.getUnknownFields();
+    }
+    private PatternMissingTotal(boolean noInit) { this.unknownFields = com.google.protobuf.UnknownFieldSet.getDefaultInstance(); }
+
+    private static final PatternMissingTotal defaultInstance;
+    public static PatternMissingTotal getDefaultInstance() {
+      return defaultInstance;
+    }
+
+    public PatternMissingTotal getDefaultInstanceForType() {
+      return defaultInstance;
+    }
+
+    private final com.google.protobuf.UnknownFieldSet unknownFields;
+    @java.lang.Override
+    public final com.google.protobuf.UnknownFieldSet
+        getUnknownFields() {
+      return this.unknownFields;
+    }
+    private PatternMissingTotal(
+        com.google.protobuf.CodedInputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      initFields();
+      int mutable_bitField0_ = 0;
+      com.google.protobuf.UnknownFieldSet.Builder unknownFields =
+          com.google.protobuf.UnknownFieldSet.newBuilder();
+      try {
+        boolean done = false;
+        while (!done) {
+          int tag = input.readTag();
+          switch (tag) {
+            case 0:
+              done = true;
+              break;
+            default: {
+              if (!parseUnknownField(input, unknownFields,
+                                     extensionRegistry, tag)) {
+                done = true;
+              }
+              break;
+            }
+            case 8: {
+              int rawValue = input.readEnum();
+              com.texaspoker.moment.TexasPokerFlopLotto.FLOP_PATTERN_TYPE value = com.texaspoker.moment.TexasPokerFlopLotto.FLOP_PATTERN_TYPE.valueOf(rawValue);
+              if (value == null) {
+                unknownFields.mergeVarintField(1, rawValue);
+              } else {
+                bitField0_ |= 0x00000001;
+                eFlopPatternType_ = value;
+              }
+              break;
+            }
+            case 16: {
+              bitField0_ |= 0x00000002;
+              iPatternMissingTimes_ = input.readInt32();
+              break;
+            }
+          }
+        }
+      } catch (com.google.protobuf.InvalidProtocolBufferException e) {
+        throw e.setUnfinishedMessage(this);
+      } catch (java.io.IOException e) {
+        throw new com.google.protobuf.InvalidProtocolBufferException(
+            e.getMessage()).setUnfinishedMessage(this);
+      } finally {
+        this.unknownFields = unknownFields.build();
+        makeExtensionsImmutable();
+      }
+    }
+    public static final com.google.protobuf.Descriptors.Descriptor
+        getDescriptor() {
+      return com.texaspoker.moment.TexasPokerFlopLotto.internal_static_texaspoker_PatternMissingTotal_descriptor;
+    }
+
+    protected com.google.protobuf.GeneratedMessage.FieldAccessorTable
+        internalGetFieldAccessorTable() {
+      return com.texaspoker.moment.TexasPokerFlopLotto.internal_static_texaspoker_PatternMissingTotal_fieldAccessorTable
+          .ensureFieldAccessorsInitialized(
+              com.texaspoker.moment.TexasPokerFlopLotto.PatternMissingTotal.class, com.texaspoker.moment.TexasPokerFlopLotto.PatternMissingTotal.Builder.class);
+    }
+
+    public static com.google.protobuf.Parser<PatternMissingTotal> PARSER =
+        new com.google.protobuf.AbstractParser<PatternMissingTotal>() {
+      public PatternMissingTotal parsePartialFrom(
+          com.google.protobuf.CodedInputStream input,
+          com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+          throws com.google.protobuf.InvalidProtocolBufferException {
+        return new PatternMissingTotal(input, extensionRegistry);
+      }
+    };
+
+    @java.lang.Override
+    public com.google.protobuf.Parser<PatternMissingTotal> getParserForType() {
+      return PARSER;
+    }
+
+    private int bitField0_;
+    public static final int EFLOPPATTERNTYPE_FIELD_NUMBER = 1;
+    private com.texaspoker.moment.TexasPokerFlopLotto.FLOP_PATTERN_TYPE eFlopPatternType_;
+    /**
+     * <code>required .texaspoker.FLOP_PATTERN_TYPE eFlopPatternType = 1;</code>
+     *
+     * <pre>
+     * 牌型
+     * </pre>
+     */
+    public boolean hasEFlopPatternType() {
+      return ((bitField0_ & 0x00000001) == 0x00000001);
+    }
+    /**
+     * <code>required .texaspoker.FLOP_PATTERN_TYPE eFlopPatternType = 1;</code>
+     *
+     * <pre>
+     * 牌型
+     * </pre>
+     */
+    public com.texaspoker.moment.TexasPokerFlopLotto.FLOP_PATTERN_TYPE getEFlopPatternType() {
+      return eFlopPatternType_;
+    }
+
+    public static final int IPATTERNMISSINGTIMES_FIELD_NUMBER = 2;
+    private int iPatternMissingTimes_;
+    /**
+     * <code>required int32 iPatternMissingTimes = 2;</code>
+     *
+     * <pre>
+     * 未命中次数
+     * </pre>
+     */
+    public boolean hasIPatternMissingTimes() {
+      return ((bitField0_ & 0x00000002) == 0x00000002);
+    }
+    /**
+     * <code>required int32 iPatternMissingTimes = 2;</code>
+     *
+     * <pre>
+     * 未命中次数
+     * </pre>
+     */
+    public int getIPatternMissingTimes() {
+      return iPatternMissingTimes_;
+    }
+
+    private void initFields() {
+      eFlopPatternType_ = com.texaspoker.moment.TexasPokerFlopLotto.FLOP_PATTERN_TYPE.FLOP_PATTERN_TYPE_RED_SUIT;
+      iPatternMissingTimes_ = 0;
+    }
+    private byte memoizedIsInitialized = -1;
+    public final boolean isInitialized() {
+      byte isInitialized = memoizedIsInitialized;
+      if (isInitialized == 1) return true;
+      if (isInitialized == 0) return false;
+
+      if (!hasEFlopPatternType()) {
+        memoizedIsInitialized = 0;
+        return false;
+      }
+      if (!hasIPatternMissingTimes()) {
+        memoizedIsInitialized = 0;
+        return false;
+      }
+      memoizedIsInitialized = 1;
+      return true;
+    }
+
+    public void writeTo(com.google.protobuf.CodedOutputStream output)
+                        throws java.io.IOException {
+      getSerializedSize();
+      if (((bitField0_ & 0x00000001) == 0x00000001)) {
+        output.writeEnum(1, eFlopPatternType_.getNumber());
+      }
+      if (((bitField0_ & 0x00000002) == 0x00000002)) {
+        output.writeInt32(2, iPatternMissingTimes_);
+      }
+      getUnknownFields().writeTo(output);
+    }
+
+    private int memoizedSerializedSize = -1;
+    public int getSerializedSize() {
+      int size = memoizedSerializedSize;
+      if (size != -1) return size;
+
+      size = 0;
+      if (((bitField0_ & 0x00000001) == 0x00000001)) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeEnumSize(1, eFlopPatternType_.getNumber());
+      }
+      if (((bitField0_ & 0x00000002) == 0x00000002)) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeInt32Size(2, iPatternMissingTimes_);
+      }
+      size += getUnknownFields().getSerializedSize();
+      memoizedSerializedSize = size;
+      return size;
+    }
+
+    private static final long serialVersionUID = 0L;
+    @java.lang.Override
+    protected java.lang.Object writeReplace()
+        throws java.io.ObjectStreamException {
+      return super.writeReplace();
+    }
+
+    public static com.texaspoker.moment.TexasPokerFlopLotto.PatternMissingTotal parseFrom(
+        com.google.protobuf.ByteString data)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data);
+    }
+    public static com.texaspoker.moment.TexasPokerFlopLotto.PatternMissingTotal parseFrom(
+        com.google.protobuf.ByteString data,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data, extensionRegistry);
+    }
+    public static com.texaspoker.moment.TexasPokerFlopLotto.PatternMissingTotal parseFrom(byte[] data)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data);
+    }
+    public static com.texaspoker.moment.TexasPokerFlopLotto.PatternMissingTotal parseFrom(
+        byte[] data,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data, extensionRegistry);
+    }
+    public static com.texaspoker.moment.TexasPokerFlopLotto.PatternMissingTotal parseFrom(java.io.InputStream input)
+        throws java.io.IOException {
+      return PARSER.parseFrom(input);
+    }
+    public static com.texaspoker.moment.TexasPokerFlopLotto.PatternMissingTotal parseFrom(
+        java.io.InputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws java.io.IOException {
+      return PARSER.parseFrom(input, extensionRegistry);
+    }
+    public static com.texaspoker.moment.TexasPokerFlopLotto.PatternMissingTotal parseDelimitedFrom(java.io.InputStream input)
+        throws java.io.IOException {
+      return PARSER.parseDelimitedFrom(input);
+    }
+    public static com.texaspoker.moment.TexasPokerFlopLotto.PatternMissingTotal parseDelimitedFrom(
+        java.io.InputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws java.io.IOException {
+      return PARSER.parseDelimitedFrom(input, extensionRegistry);
+    }
+    public static com.texaspoker.moment.TexasPokerFlopLotto.PatternMissingTotal parseFrom(
+        com.google.protobuf.CodedInputStream input)
+        throws java.io.IOException {
+      return PARSER.parseFrom(input);
+    }
+    public static com.texaspoker.moment.TexasPokerFlopLotto.PatternMissingTotal parseFrom(
+        com.google.protobuf.CodedInputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws java.io.IOException {
+      return PARSER.parseFrom(input, extensionRegistry);
+    }
+
+    public static Builder newBuilder() { return Builder.create(); }
+    public Builder newBuilderForType() { return newBuilder(); }
+    public static Builder newBuilder(com.texaspoker.moment.TexasPokerFlopLotto.PatternMissingTotal prototype) {
+      return newBuilder().mergeFrom(prototype);
+    }
+    public Builder toBuilder() { return newBuilder(this); }
+
+    @java.lang.Override
+    protected Builder newBuilderForType(
+        com.google.protobuf.GeneratedMessage.BuilderParent parent) {
+      Builder builder = new Builder(parent);
+      return builder;
+    }
+    /**
+     * Protobuf type {@code texaspoker.PatternMissingTotal}
+     *
+     * <pre>
+     * 牌型未命中次数统计
+     * </pre>
+     */
+    public static final class Builder extends
+        com.google.protobuf.GeneratedMessage.Builder<Builder> implements
+        // @@protoc_insertion_point(builder_implements:texaspoker.PatternMissingTotal)
+        com.texaspoker.moment.TexasPokerFlopLotto.PatternMissingTotalOrBuilder {
+      public static final com.google.protobuf.Descriptors.Descriptor
+          getDescriptor() {
+        return com.texaspoker.moment.TexasPokerFlopLotto.internal_static_texaspoker_PatternMissingTotal_descriptor;
+      }
+
+      protected com.google.protobuf.GeneratedMessage.FieldAccessorTable
+          internalGetFieldAccessorTable() {
+        return com.texaspoker.moment.TexasPokerFlopLotto.internal_static_texaspoker_PatternMissingTotal_fieldAccessorTable
+            .ensureFieldAccessorsInitialized(
+                com.texaspoker.moment.TexasPokerFlopLotto.PatternMissingTotal.class, com.texaspoker.moment.TexasPokerFlopLotto.PatternMissingTotal.Builder.class);
+      }
+
+      // Construct using com.texaspoker.moment.TexasPokerFlopLotto.PatternMissingTotal.newBuilder()
+      private Builder() {
+        maybeForceBuilderInitialization();
+      }
+
+      private Builder(
+          com.google.protobuf.GeneratedMessage.BuilderParent parent) {
+        super(parent);
+        maybeForceBuilderInitialization();
+      }
+      private void maybeForceBuilderInitialization() {
+        if (com.google.protobuf.GeneratedMessage.alwaysUseFieldBuilders) {
+        }
+      }
+      private static Builder create() {
+        return new Builder();
+      }
+
+      public Builder clear() {
+        super.clear();
+        eFlopPatternType_ = com.texaspoker.moment.TexasPokerFlopLotto.FLOP_PATTERN_TYPE.FLOP_PATTERN_TYPE_RED_SUIT;
+        bitField0_ = (bitField0_ & ~0x00000001);
+        iPatternMissingTimes_ = 0;
+        bitField0_ = (bitField0_ & ~0x00000002);
+        return this;
+      }
+
+      public Builder clone() {
+        return create().mergeFrom(buildPartial());
+      }
+
+      public com.google.protobuf.Descriptors.Descriptor
+          getDescriptorForType() {
+        return com.texaspoker.moment.TexasPokerFlopLotto.internal_static_texaspoker_PatternMissingTotal_descriptor;
+      }
+
+      public com.texaspoker.moment.TexasPokerFlopLotto.PatternMissingTotal getDefaultInstanceForType() {
+        return com.texaspoker.moment.TexasPokerFlopLotto.PatternMissingTotal.getDefaultInstance();
+      }
+
+      public com.texaspoker.moment.TexasPokerFlopLotto.PatternMissingTotal build() {
+        com.texaspoker.moment.TexasPokerFlopLotto.PatternMissingTotal result = buildPartial();
+        if (!result.isInitialized()) {
+          throw newUninitializedMessageException(result);
+        }
+        return result;
+      }
+
+      public com.texaspoker.moment.TexasPokerFlopLotto.PatternMissingTotal buildPartial() {
+        com.texaspoker.moment.TexasPokerFlopLotto.PatternMissingTotal result = new com.texaspoker.moment.TexasPokerFlopLotto.PatternMissingTotal(this);
+        int from_bitField0_ = bitField0_;
+        int to_bitField0_ = 0;
+        if (((from_bitField0_ & 0x00000001) == 0x00000001)) {
+          to_bitField0_ |= 0x00000001;
+        }
+        result.eFlopPatternType_ = eFlopPatternType_;
+        if (((from_bitField0_ & 0x00000002) == 0x00000002)) {
+          to_bitField0_ |= 0x00000002;
+        }
+        result.iPatternMissingTimes_ = iPatternMissingTimes_;
+        result.bitField0_ = to_bitField0_;
+        onBuilt();
+        return result;
+      }
+
+      public Builder mergeFrom(com.google.protobuf.Message other) {
+        if (other instanceof com.texaspoker.moment.TexasPokerFlopLotto.PatternMissingTotal) {
+          return mergeFrom((com.texaspoker.moment.TexasPokerFlopLotto.PatternMissingTotal)other);
+        } else {
+          super.mergeFrom(other);
+          return this;
+        }
+      }
+
+      public Builder mergeFrom(com.texaspoker.moment.TexasPokerFlopLotto.PatternMissingTotal other) {
+        if (other == com.texaspoker.moment.TexasPokerFlopLotto.PatternMissingTotal.getDefaultInstance()) return this;
+        if (other.hasEFlopPatternType()) {
+          setEFlopPatternType(other.getEFlopPatternType());
+        }
+        if (other.hasIPatternMissingTimes()) {
+          setIPatternMissingTimes(other.getIPatternMissingTimes());
+        }
+        this.mergeUnknownFields(other.getUnknownFields());
+        return this;
+      }
+
+      public final boolean isInitialized() {
+        if (!hasEFlopPatternType()) {
+          
+          return false;
+        }
+        if (!hasIPatternMissingTimes()) {
+          
+          return false;
+        }
+        return true;
+      }
+
+      public Builder mergeFrom(
+          com.google.protobuf.CodedInputStream input,
+          com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+          throws java.io.IOException {
+        com.texaspoker.moment.TexasPokerFlopLotto.PatternMissingTotal parsedMessage = null;
+        try {
+          parsedMessage = PARSER.parsePartialFrom(input, extensionRegistry);
+        } catch (com.google.protobuf.InvalidProtocolBufferException e) {
+          parsedMessage = (com.texaspoker.moment.TexasPokerFlopLotto.PatternMissingTotal) e.getUnfinishedMessage();
+          throw e;
+        } finally {
+          if (parsedMessage != null) {
+            mergeFrom(parsedMessage);
+          }
+        }
+        return this;
+      }
+      private int bitField0_;
+
+      private com.texaspoker.moment.TexasPokerFlopLotto.FLOP_PATTERN_TYPE eFlopPatternType_ = com.texaspoker.moment.TexasPokerFlopLotto.FLOP_PATTERN_TYPE.FLOP_PATTERN_TYPE_RED_SUIT;
+      /**
+       * <code>required .texaspoker.FLOP_PATTERN_TYPE eFlopPatternType = 1;</code>
+       *
+       * <pre>
+       * 牌型
+       * </pre>
+       */
+      public boolean hasEFlopPatternType() {
+        return ((bitField0_ & 0x00000001) == 0x00000001);
+      }
+      /**
+       * <code>required .texaspoker.FLOP_PATTERN_TYPE eFlopPatternType = 1;</code>
+       *
+       * <pre>
+       * 牌型
+       * </pre>
+       */
+      public com.texaspoker.moment.TexasPokerFlopLotto.FLOP_PATTERN_TYPE getEFlopPatternType() {
+        return eFlopPatternType_;
+      }
+      /**
+       * <code>required .texaspoker.FLOP_PATTERN_TYPE eFlopPatternType = 1;</code>
+       *
+       * <pre>
+       * 牌型
+       * </pre>
+       */
+      public Builder setEFlopPatternType(com.texaspoker.moment.TexasPokerFlopLotto.FLOP_PATTERN_TYPE value) {
+        if (value == null) {
+          throw new NullPointerException();
+        }
+        bitField0_ |= 0x00000001;
+        eFlopPatternType_ = value;
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>required .texaspoker.FLOP_PATTERN_TYPE eFlopPatternType = 1;</code>
+       *
+       * <pre>
+       * 牌型
+       * </pre>
+       */
+      public Builder clearEFlopPatternType() {
+        bitField0_ = (bitField0_ & ~0x00000001);
+        eFlopPatternType_ = com.texaspoker.moment.TexasPokerFlopLotto.FLOP_PATTERN_TYPE.FLOP_PATTERN_TYPE_RED_SUIT;
+        onChanged();
+        return this;
+      }
+
+      private int iPatternMissingTimes_ ;
+      /**
+       * <code>required int32 iPatternMissingTimes = 2;</code>
+       *
+       * <pre>
+       * 未命中次数
+       * </pre>
+       */
+      public boolean hasIPatternMissingTimes() {
+        return ((bitField0_ & 0x00000002) == 0x00000002);
+      }
+      /**
+       * <code>required int32 iPatternMissingTimes = 2;</code>
+       *
+       * <pre>
+       * 未命中次数
+       * </pre>
+       */
+      public int getIPatternMissingTimes() {
+        return iPatternMissingTimes_;
+      }
+      /**
+       * <code>required int32 iPatternMissingTimes = 2;</code>
+       *
+       * <pre>
+       * 未命中次数
+       * </pre>
+       */
+      public Builder setIPatternMissingTimes(int value) {
+        bitField0_ |= 0x00000002;
+        iPatternMissingTimes_ = value;
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>required int32 iPatternMissingTimes = 2;</code>
+       *
+       * <pre>
+       * 未命中次数
+       * </pre>
+       */
+      public Builder clearIPatternMissingTimes() {
+        bitField0_ = (bitField0_ & ~0x00000002);
+        iPatternMissingTimes_ = 0;
+        onChanged();
+        return this;
+      }
+
+      // @@protoc_insertion_point(builder_scope:texaspoker.PatternMissingTotal)
+    }
+
+    static {
+      defaultInstance = new PatternMissingTotal(true);
+      defaultInstance.initFields();
+    }
+
+    // @@protoc_insertion_point(class_scope:texaspoker.PatternMissingTotal)
+  }
+
   public interface CSBetFlopLottoOrBuilder extends
       // @@protoc_insertion_point(interface_extends:texaspoker.CSBetFlopLotto)
       com.google.protobuf.MessageOrBuilder {
@@ -14417,29 +15023,48 @@ public final class TexasPokerFlopLotto {
         int index);
 
     /**
-     * <code>repeated int32 iPatternMissingTimes = 2;</code>
+     * <code>repeated .texaspoker.PatternMissingTotal vPatternMissingTotal = 2;</code>
      *
      * <pre>
-     * 牌型未出现次数，索引为 FLOP_PATTERN_TYPE.ordinal()
+     * 牌型未出现次数统计
      * </pre>
      */
-    java.util.List<java.lang.Integer> getIPatternMissingTimesList();
+    java.util.List<com.texaspoker.moment.TexasPokerFlopLotto.PatternMissingTotal> 
+        getVPatternMissingTotalList();
     /**
-     * <code>repeated int32 iPatternMissingTimes = 2;</code>
+     * <code>repeated .texaspoker.PatternMissingTotal vPatternMissingTotal = 2;</code>
      *
      * <pre>
-     * 牌型未出现次数，索引为 FLOP_PATTERN_TYPE.ordinal()
+     * 牌型未出现次数统计
      * </pre>
      */
-    int getIPatternMissingTimesCount();
+    com.texaspoker.moment.TexasPokerFlopLotto.PatternMissingTotal getVPatternMissingTotal(int index);
     /**
-     * <code>repeated int32 iPatternMissingTimes = 2;</code>
+     * <code>repeated .texaspoker.PatternMissingTotal vPatternMissingTotal = 2;</code>
      *
      * <pre>
-     * 牌型未出现次数，索引为 FLOP_PATTERN_TYPE.ordinal()
+     * 牌型未出现次数统计
      * </pre>
      */
-    int getIPatternMissingTimes(int index);
+    int getVPatternMissingTotalCount();
+    /**
+     * <code>repeated .texaspoker.PatternMissingTotal vPatternMissingTotal = 2;</code>
+     *
+     * <pre>
+     * 牌型未出现次数统计
+     * </pre>
+     */
+    java.util.List<? extends com.texaspoker.moment.TexasPokerFlopLotto.PatternMissingTotalOrBuilder> 
+        getVPatternMissingTotalOrBuilderList();
+    /**
+     * <code>repeated .texaspoker.PatternMissingTotal vPatternMissingTotal = 2;</code>
+     *
+     * <pre>
+     * 牌型未出现次数统计
+     * </pre>
+     */
+    com.texaspoker.moment.TexasPokerFlopLotto.PatternMissingTotalOrBuilder getVPatternMissingTotalOrBuilder(
+        int index);
 
     /**
      * <code>required .texaspoker.ERROR_CODE_TYPE eErrCode = 3;</code>
@@ -14607,25 +15232,12 @@ public final class TexasPokerFlopLotto {
               vFlopLottoRoundHistories_.add(input.readMessage(com.texaspoker.moment.TexasPokerFlopLotto.FlopLottoRoundHistory.PARSER, extensionRegistry));
               break;
             }
-            case 16: {
-              if (!((mutable_bitField0_ & 0x00000002) == 0x00000002)) {
-                iPatternMissingTimes_ = new java.util.ArrayList<java.lang.Integer>();
-                mutable_bitField0_ |= 0x00000002;
-              }
-              iPatternMissingTimes_.add(input.readInt32());
-              break;
-            }
             case 18: {
-              int length = input.readRawVarint32();
-              int limit = input.pushLimit(length);
-              if (!((mutable_bitField0_ & 0x00000002) == 0x00000002) && input.getBytesUntilLimit() > 0) {
-                iPatternMissingTimes_ = new java.util.ArrayList<java.lang.Integer>();
+              if (!((mutable_bitField0_ & 0x00000002) == 0x00000002)) {
+                vPatternMissingTotal_ = new java.util.ArrayList<com.texaspoker.moment.TexasPokerFlopLotto.PatternMissingTotal>();
                 mutable_bitField0_ |= 0x00000002;
               }
-              while (input.getBytesUntilLimit() > 0) {
-                iPatternMissingTimes_.add(input.readInt32());
-              }
-              input.popLimit(limit);
+              vPatternMissingTotal_.add(input.readMessage(com.texaspoker.moment.TexasPokerFlopLotto.PatternMissingTotal.PARSER, extensionRegistry));
               break;
             }
             case 24: {
@@ -14672,7 +15284,7 @@ public final class TexasPokerFlopLotto {
           vFlopLottoRoundHistories_ = java.util.Collections.unmodifiableList(vFlopLottoRoundHistories_);
         }
         if (((mutable_bitField0_ & 0x00000002) == 0x00000002)) {
-          iPatternMissingTimes_ = java.util.Collections.unmodifiableList(iPatternMissingTimes_);
+          vPatternMissingTotal_ = java.util.Collections.unmodifiableList(vPatternMissingTotal_);
         }
         if (((mutable_bitField0_ & 0x00000010) == 0x00000010)) {
           vFlopLottoUserHandCoinResult_ = java.util.Collections.unmodifiableList(vFlopLottoUserHandCoinResult_);
@@ -14747,38 +15359,59 @@ public final class TexasPokerFlopLotto {
       return vFlopLottoRoundHistories_.get(index);
     }
 
-    public static final int IPATTERNMISSINGTIMES_FIELD_NUMBER = 2;
-    private java.util.List<java.lang.Integer> iPatternMissingTimes_;
+    public static final int VPATTERNMISSINGTOTAL_FIELD_NUMBER = 2;
+    private java.util.List<com.texaspoker.moment.TexasPokerFlopLotto.PatternMissingTotal> vPatternMissingTotal_;
     /**
-     * <code>repeated int32 iPatternMissingTimes = 2;</code>
+     * <code>repeated .texaspoker.PatternMissingTotal vPatternMissingTotal = 2;</code>
      *
      * <pre>
-     * 牌型未出现次数，索引为 FLOP_PATTERN_TYPE.ordinal()
+     * 牌型未出现次数统计
      * </pre>
      */
-    public java.util.List<java.lang.Integer>
-        getIPatternMissingTimesList() {
-      return iPatternMissingTimes_;
+    public java.util.List<com.texaspoker.moment.TexasPokerFlopLotto.PatternMissingTotal> getVPatternMissingTotalList() {
+      return vPatternMissingTotal_;
     }
     /**
-     * <code>repeated int32 iPatternMissingTimes = 2;</code>
+     * <code>repeated .texaspoker.PatternMissingTotal vPatternMissingTotal = 2;</code>
      *
      * <pre>
-     * 牌型未出现次数，索引为 FLOP_PATTERN_TYPE.ordinal()
+     * 牌型未出现次数统计
      * </pre>
      */
-    public int getIPatternMissingTimesCount() {
-      return iPatternMissingTimes_.size();
+    public java.util.List<? extends com.texaspoker.moment.TexasPokerFlopLotto.PatternMissingTotalOrBuilder> 
+        getVPatternMissingTotalOrBuilderList() {
+      return vPatternMissingTotal_;
     }
     /**
-     * <code>repeated int32 iPatternMissingTimes = 2;</code>
+     * <code>repeated .texaspoker.PatternMissingTotal vPatternMissingTotal = 2;</code>
      *
      * <pre>
-     * 牌型未出现次数，索引为 FLOP_PATTERN_TYPE.ordinal()
+     * 牌型未出现次数统计
      * </pre>
      */
-    public int getIPatternMissingTimes(int index) {
-      return iPatternMissingTimes_.get(index);
+    public int getVPatternMissingTotalCount() {
+      return vPatternMissingTotal_.size();
+    }
+    /**
+     * <code>repeated .texaspoker.PatternMissingTotal vPatternMissingTotal = 2;</code>
+     *
+     * <pre>
+     * 牌型未出现次数统计
+     * </pre>
+     */
+    public com.texaspoker.moment.TexasPokerFlopLotto.PatternMissingTotal getVPatternMissingTotal(int index) {
+      return vPatternMissingTotal_.get(index);
+    }
+    /**
+     * <code>repeated .texaspoker.PatternMissingTotal vPatternMissingTotal = 2;</code>
+     *
+     * <pre>
+     * 牌型未出现次数统计
+     * </pre>
+     */
+    public com.texaspoker.moment.TexasPokerFlopLotto.PatternMissingTotalOrBuilder getVPatternMissingTotalOrBuilder(
+        int index) {
+      return vPatternMissingTotal_.get(index);
     }
 
     public static final int EERRCODE_FIELD_NUMBER = 3;
@@ -14923,7 +15556,7 @@ public final class TexasPokerFlopLotto {
 
     private void initFields() {
       vFlopLottoRoundHistories_ = java.util.Collections.emptyList();
-      iPatternMissingTimes_ = java.util.Collections.emptyList();
+      vPatternMissingTotal_ = java.util.Collections.emptyList();
       eErrCode_ = com.texaspoker.moment.TexasPokerCommon.ERROR_CODE_TYPE.ERROR_CODE_TYPE_SUCCESS;
       lRoomId_ = 0L;
       vFlopLottoUserHandCoinResult_ = java.util.Collections.emptyList();
@@ -14942,6 +15575,12 @@ public final class TexasPokerFlopLotto {
       if (!hasLRoomId()) {
         memoizedIsInitialized = 0;
         return false;
+      }
+      for (int i = 0; i < getVPatternMissingTotalCount(); i++) {
+        if (!getVPatternMissingTotal(i).isInitialized()) {
+          memoizedIsInitialized = 0;
+          return false;
+        }
       }
       for (int i = 0; i < getVFlopLottoUserHandCoinResultCount(); i++) {
         if (!getVFlopLottoUserHandCoinResult(i).isInitialized()) {
@@ -14965,8 +15604,8 @@ public final class TexasPokerFlopLotto {
       for (int i = 0; i < vFlopLottoRoundHistories_.size(); i++) {
         output.writeMessage(1, vFlopLottoRoundHistories_.get(i));
       }
-      for (int i = 0; i < iPatternMissingTimes_.size(); i++) {
-        output.writeInt32(2, iPatternMissingTimes_.get(i));
+      for (int i = 0; i < vPatternMissingTotal_.size(); i++) {
+        output.writeMessage(2, vPatternMissingTotal_.get(i));
       }
       if (((bitField0_ & 0x00000001) == 0x00000001)) {
         output.writeEnum(3, eErrCode_.getNumber());
@@ -14993,14 +15632,9 @@ public final class TexasPokerFlopLotto {
         size += com.google.protobuf.CodedOutputStream
           .computeMessageSize(1, vFlopLottoRoundHistories_.get(i));
       }
-      {
-        int dataSize = 0;
-        for (int i = 0; i < iPatternMissingTimes_.size(); i++) {
-          dataSize += com.google.protobuf.CodedOutputStream
-            .computeInt32SizeNoTag(iPatternMissingTimes_.get(i));
-        }
-        size += dataSize;
-        size += 1 * getIPatternMissingTimesList().size();
+      for (int i = 0; i < vPatternMissingTotal_.size(); i++) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeMessageSize(2, vPatternMissingTotal_.get(i));
       }
       if (((bitField0_ & 0x00000001) == 0x00000001)) {
         size += com.google.protobuf.CodedOutputStream
@@ -15128,6 +15762,7 @@ public final class TexasPokerFlopLotto {
       private void maybeForceBuilderInitialization() {
         if (com.google.protobuf.GeneratedMessage.alwaysUseFieldBuilders) {
           getVFlopLottoRoundHistoriesFieldBuilder();
+          getVPatternMissingTotalFieldBuilder();
           getVFlopLottoUserHandCoinResultFieldBuilder();
           getVFlopLottoUserHandCreditResultFieldBuilder();
         }
@@ -15144,8 +15779,12 @@ public final class TexasPokerFlopLotto {
         } else {
           vFlopLottoRoundHistoriesBuilder_.clear();
         }
-        iPatternMissingTimes_ = java.util.Collections.emptyList();
-        bitField0_ = (bitField0_ & ~0x00000002);
+        if (vPatternMissingTotalBuilder_ == null) {
+          vPatternMissingTotal_ = java.util.Collections.emptyList();
+          bitField0_ = (bitField0_ & ~0x00000002);
+        } else {
+          vPatternMissingTotalBuilder_.clear();
+        }
         eErrCode_ = com.texaspoker.moment.TexasPokerCommon.ERROR_CODE_TYPE.ERROR_CODE_TYPE_SUCCESS;
         bitField0_ = (bitField0_ & ~0x00000004);
         lRoomId_ = 0L;
@@ -15199,11 +15838,15 @@ public final class TexasPokerFlopLotto {
         } else {
           result.vFlopLottoRoundHistories_ = vFlopLottoRoundHistoriesBuilder_.build();
         }
-        if (((bitField0_ & 0x00000002) == 0x00000002)) {
-          iPatternMissingTimes_ = java.util.Collections.unmodifiableList(iPatternMissingTimes_);
-          bitField0_ = (bitField0_ & ~0x00000002);
+        if (vPatternMissingTotalBuilder_ == null) {
+          if (((bitField0_ & 0x00000002) == 0x00000002)) {
+            vPatternMissingTotal_ = java.util.Collections.unmodifiableList(vPatternMissingTotal_);
+            bitField0_ = (bitField0_ & ~0x00000002);
+          }
+          result.vPatternMissingTotal_ = vPatternMissingTotal_;
+        } else {
+          result.vPatternMissingTotal_ = vPatternMissingTotalBuilder_.build();
         }
-        result.iPatternMissingTimes_ = iPatternMissingTimes_;
         if (((from_bitField0_ & 0x00000004) == 0x00000004)) {
           to_bitField0_ |= 0x00000001;
         }
@@ -15272,15 +15915,31 @@ public final class TexasPokerFlopLotto {
             }
           }
         }
-        if (!other.iPatternMissingTimes_.isEmpty()) {
-          if (iPatternMissingTimes_.isEmpty()) {
-            iPatternMissingTimes_ = other.iPatternMissingTimes_;
-            bitField0_ = (bitField0_ & ~0x00000002);
-          } else {
-            ensureIPatternMissingTimesIsMutable();
-            iPatternMissingTimes_.addAll(other.iPatternMissingTimes_);
+        if (vPatternMissingTotalBuilder_ == null) {
+          if (!other.vPatternMissingTotal_.isEmpty()) {
+            if (vPatternMissingTotal_.isEmpty()) {
+              vPatternMissingTotal_ = other.vPatternMissingTotal_;
+              bitField0_ = (bitField0_ & ~0x00000002);
+            } else {
+              ensureVPatternMissingTotalIsMutable();
+              vPatternMissingTotal_.addAll(other.vPatternMissingTotal_);
+            }
+            onChanged();
           }
-          onChanged();
+        } else {
+          if (!other.vPatternMissingTotal_.isEmpty()) {
+            if (vPatternMissingTotalBuilder_.isEmpty()) {
+              vPatternMissingTotalBuilder_.dispose();
+              vPatternMissingTotalBuilder_ = null;
+              vPatternMissingTotal_ = other.vPatternMissingTotal_;
+              bitField0_ = (bitField0_ & ~0x00000002);
+              vPatternMissingTotalBuilder_ = 
+                com.google.protobuf.GeneratedMessage.alwaysUseFieldBuilders ?
+                   getVPatternMissingTotalFieldBuilder() : null;
+            } else {
+              vPatternMissingTotalBuilder_.addAllMessages(other.vPatternMissingTotal_);
+            }
+          }
         }
         if (other.hasEErrCode()) {
           setEErrCode(other.getEErrCode());
@@ -15352,6 +16011,12 @@ public final class TexasPokerFlopLotto {
         if (!hasLRoomId()) {
           
           return false;
+        }
+        for (int i = 0; i < getVPatternMissingTotalCount(); i++) {
+          if (!getVPatternMissingTotal(i).isInitialized()) {
+            
+            return false;
+          }
         }
         for (int i = 0; i < getVFlopLottoUserHandCoinResultCount(); i++) {
           if (!getVFlopLottoUserHandCoinResult(i).isInitialized()) {
@@ -15627,98 +16292,316 @@ public final class TexasPokerFlopLotto {
         return vFlopLottoRoundHistoriesBuilder_;
       }
 
-      private java.util.List<java.lang.Integer> iPatternMissingTimes_ = java.util.Collections.emptyList();
-      private void ensureIPatternMissingTimesIsMutable() {
+      private java.util.List<com.texaspoker.moment.TexasPokerFlopLotto.PatternMissingTotal> vPatternMissingTotal_ =
+        java.util.Collections.emptyList();
+      private void ensureVPatternMissingTotalIsMutable() {
         if (!((bitField0_ & 0x00000002) == 0x00000002)) {
-          iPatternMissingTimes_ = new java.util.ArrayList<java.lang.Integer>(iPatternMissingTimes_);
+          vPatternMissingTotal_ = new java.util.ArrayList<com.texaspoker.moment.TexasPokerFlopLotto.PatternMissingTotal>(vPatternMissingTotal_);
           bitField0_ |= 0x00000002;
          }
       }
+
+      private com.google.protobuf.RepeatedFieldBuilder<
+          com.texaspoker.moment.TexasPokerFlopLotto.PatternMissingTotal, com.texaspoker.moment.TexasPokerFlopLotto.PatternMissingTotal.Builder, com.texaspoker.moment.TexasPokerFlopLotto.PatternMissingTotalOrBuilder> vPatternMissingTotalBuilder_;
+
       /**
-       * <code>repeated int32 iPatternMissingTimes = 2;</code>
+       * <code>repeated .texaspoker.PatternMissingTotal vPatternMissingTotal = 2;</code>
        *
        * <pre>
-       * 牌型未出现次数，索引为 FLOP_PATTERN_TYPE.ordinal()
+       * 牌型未出现次数统计
        * </pre>
        */
-      public java.util.List<java.lang.Integer>
-          getIPatternMissingTimesList() {
-        return java.util.Collections.unmodifiableList(iPatternMissingTimes_);
+      public java.util.List<com.texaspoker.moment.TexasPokerFlopLotto.PatternMissingTotal> getVPatternMissingTotalList() {
+        if (vPatternMissingTotalBuilder_ == null) {
+          return java.util.Collections.unmodifiableList(vPatternMissingTotal_);
+        } else {
+          return vPatternMissingTotalBuilder_.getMessageList();
+        }
       }
       /**
-       * <code>repeated int32 iPatternMissingTimes = 2;</code>
+       * <code>repeated .texaspoker.PatternMissingTotal vPatternMissingTotal = 2;</code>
        *
        * <pre>
-       * 牌型未出现次数，索引为 FLOP_PATTERN_TYPE.ordinal()
+       * 牌型未出现次数统计
        * </pre>
        */
-      public int getIPatternMissingTimesCount() {
-        return iPatternMissingTimes_.size();
+      public int getVPatternMissingTotalCount() {
+        if (vPatternMissingTotalBuilder_ == null) {
+          return vPatternMissingTotal_.size();
+        } else {
+          return vPatternMissingTotalBuilder_.getCount();
+        }
       }
       /**
-       * <code>repeated int32 iPatternMissingTimes = 2;</code>
+       * <code>repeated .texaspoker.PatternMissingTotal vPatternMissingTotal = 2;</code>
        *
        * <pre>
-       * 牌型未出现次数，索引为 FLOP_PATTERN_TYPE.ordinal()
+       * 牌型未出现次数统计
        * </pre>
        */
-      public int getIPatternMissingTimes(int index) {
-        return iPatternMissingTimes_.get(index);
+      public com.texaspoker.moment.TexasPokerFlopLotto.PatternMissingTotal getVPatternMissingTotal(int index) {
+        if (vPatternMissingTotalBuilder_ == null) {
+          return vPatternMissingTotal_.get(index);
+        } else {
+          return vPatternMissingTotalBuilder_.getMessage(index);
+        }
       }
       /**
-       * <code>repeated int32 iPatternMissingTimes = 2;</code>
+       * <code>repeated .texaspoker.PatternMissingTotal vPatternMissingTotal = 2;</code>
        *
        * <pre>
-       * 牌型未出现次数，索引为 FLOP_PATTERN_TYPE.ordinal()
+       * 牌型未出现次数统计
        * </pre>
        */
-      public Builder setIPatternMissingTimes(
-          int index, int value) {
-        ensureIPatternMissingTimesIsMutable();
-        iPatternMissingTimes_.set(index, value);
-        onChanged();
+      public Builder setVPatternMissingTotal(
+          int index, com.texaspoker.moment.TexasPokerFlopLotto.PatternMissingTotal value) {
+        if (vPatternMissingTotalBuilder_ == null) {
+          if (value == null) {
+            throw new NullPointerException();
+          }
+          ensureVPatternMissingTotalIsMutable();
+          vPatternMissingTotal_.set(index, value);
+          onChanged();
+        } else {
+          vPatternMissingTotalBuilder_.setMessage(index, value);
+        }
         return this;
       }
       /**
-       * <code>repeated int32 iPatternMissingTimes = 2;</code>
+       * <code>repeated .texaspoker.PatternMissingTotal vPatternMissingTotal = 2;</code>
        *
        * <pre>
-       * 牌型未出现次数，索引为 FLOP_PATTERN_TYPE.ordinal()
+       * 牌型未出现次数统计
        * </pre>
        */
-      public Builder addIPatternMissingTimes(int value) {
-        ensureIPatternMissingTimesIsMutable();
-        iPatternMissingTimes_.add(value);
-        onChanged();
+      public Builder setVPatternMissingTotal(
+          int index, com.texaspoker.moment.TexasPokerFlopLotto.PatternMissingTotal.Builder builderForValue) {
+        if (vPatternMissingTotalBuilder_ == null) {
+          ensureVPatternMissingTotalIsMutable();
+          vPatternMissingTotal_.set(index, builderForValue.build());
+          onChanged();
+        } else {
+          vPatternMissingTotalBuilder_.setMessage(index, builderForValue.build());
+        }
         return this;
       }
       /**
-       * <code>repeated int32 iPatternMissingTimes = 2;</code>
+       * <code>repeated .texaspoker.PatternMissingTotal vPatternMissingTotal = 2;</code>
        *
        * <pre>
-       * 牌型未出现次数，索引为 FLOP_PATTERN_TYPE.ordinal()
+       * 牌型未出现次数统计
        * </pre>
        */
-      public Builder addAllIPatternMissingTimes(
-          java.lang.Iterable<? extends java.lang.Integer> values) {
-        ensureIPatternMissingTimesIsMutable();
-        com.google.protobuf.AbstractMessageLite.Builder.addAll(
-            values, iPatternMissingTimes_);
-        onChanged();
+      public Builder addVPatternMissingTotal(com.texaspoker.moment.TexasPokerFlopLotto.PatternMissingTotal value) {
+        if (vPatternMissingTotalBuilder_ == null) {
+          if (value == null) {
+            throw new NullPointerException();
+          }
+          ensureVPatternMissingTotalIsMutable();
+          vPatternMissingTotal_.add(value);
+          onChanged();
+        } else {
+          vPatternMissingTotalBuilder_.addMessage(value);
+        }
         return this;
       }
       /**
-       * <code>repeated int32 iPatternMissingTimes = 2;</code>
+       * <code>repeated .texaspoker.PatternMissingTotal vPatternMissingTotal = 2;</code>
        *
        * <pre>
-       * 牌型未出现次数，索引为 FLOP_PATTERN_TYPE.ordinal()
+       * 牌型未出现次数统计
        * </pre>
        */
-      public Builder clearIPatternMissingTimes() {
-        iPatternMissingTimes_ = java.util.Collections.emptyList();
-        bitField0_ = (bitField0_ & ~0x00000002);
-        onChanged();
+      public Builder addVPatternMissingTotal(
+          int index, com.texaspoker.moment.TexasPokerFlopLotto.PatternMissingTotal value) {
+        if (vPatternMissingTotalBuilder_ == null) {
+          if (value == null) {
+            throw new NullPointerException();
+          }
+          ensureVPatternMissingTotalIsMutable();
+          vPatternMissingTotal_.add(index, value);
+          onChanged();
+        } else {
+          vPatternMissingTotalBuilder_.addMessage(index, value);
+        }
         return this;
+      }
+      /**
+       * <code>repeated .texaspoker.PatternMissingTotal vPatternMissingTotal = 2;</code>
+       *
+       * <pre>
+       * 牌型未出现次数统计
+       * </pre>
+       */
+      public Builder addVPatternMissingTotal(
+          com.texaspoker.moment.TexasPokerFlopLotto.PatternMissingTotal.Builder builderForValue) {
+        if (vPatternMissingTotalBuilder_ == null) {
+          ensureVPatternMissingTotalIsMutable();
+          vPatternMissingTotal_.add(builderForValue.build());
+          onChanged();
+        } else {
+          vPatternMissingTotalBuilder_.addMessage(builderForValue.build());
+        }
+        return this;
+      }
+      /**
+       * <code>repeated .texaspoker.PatternMissingTotal vPatternMissingTotal = 2;</code>
+       *
+       * <pre>
+       * 牌型未出现次数统计
+       * </pre>
+       */
+      public Builder addVPatternMissingTotal(
+          int index, com.texaspoker.moment.TexasPokerFlopLotto.PatternMissingTotal.Builder builderForValue) {
+        if (vPatternMissingTotalBuilder_ == null) {
+          ensureVPatternMissingTotalIsMutable();
+          vPatternMissingTotal_.add(index, builderForValue.build());
+          onChanged();
+        } else {
+          vPatternMissingTotalBuilder_.addMessage(index, builderForValue.build());
+        }
+        return this;
+      }
+      /**
+       * <code>repeated .texaspoker.PatternMissingTotal vPatternMissingTotal = 2;</code>
+       *
+       * <pre>
+       * 牌型未出现次数统计
+       * </pre>
+       */
+      public Builder addAllVPatternMissingTotal(
+          java.lang.Iterable<? extends com.texaspoker.moment.TexasPokerFlopLotto.PatternMissingTotal> values) {
+        if (vPatternMissingTotalBuilder_ == null) {
+          ensureVPatternMissingTotalIsMutable();
+          com.google.protobuf.AbstractMessageLite.Builder.addAll(
+              values, vPatternMissingTotal_);
+          onChanged();
+        } else {
+          vPatternMissingTotalBuilder_.addAllMessages(values);
+        }
+        return this;
+      }
+      /**
+       * <code>repeated .texaspoker.PatternMissingTotal vPatternMissingTotal = 2;</code>
+       *
+       * <pre>
+       * 牌型未出现次数统计
+       * </pre>
+       */
+      public Builder clearVPatternMissingTotal() {
+        if (vPatternMissingTotalBuilder_ == null) {
+          vPatternMissingTotal_ = java.util.Collections.emptyList();
+          bitField0_ = (bitField0_ & ~0x00000002);
+          onChanged();
+        } else {
+          vPatternMissingTotalBuilder_.clear();
+        }
+        return this;
+      }
+      /**
+       * <code>repeated .texaspoker.PatternMissingTotal vPatternMissingTotal = 2;</code>
+       *
+       * <pre>
+       * 牌型未出现次数统计
+       * </pre>
+       */
+      public Builder removeVPatternMissingTotal(int index) {
+        if (vPatternMissingTotalBuilder_ == null) {
+          ensureVPatternMissingTotalIsMutable();
+          vPatternMissingTotal_.remove(index);
+          onChanged();
+        } else {
+          vPatternMissingTotalBuilder_.remove(index);
+        }
+        return this;
+      }
+      /**
+       * <code>repeated .texaspoker.PatternMissingTotal vPatternMissingTotal = 2;</code>
+       *
+       * <pre>
+       * 牌型未出现次数统计
+       * </pre>
+       */
+      public com.texaspoker.moment.TexasPokerFlopLotto.PatternMissingTotal.Builder getVPatternMissingTotalBuilder(
+          int index) {
+        return getVPatternMissingTotalFieldBuilder().getBuilder(index);
+      }
+      /**
+       * <code>repeated .texaspoker.PatternMissingTotal vPatternMissingTotal = 2;</code>
+       *
+       * <pre>
+       * 牌型未出现次数统计
+       * </pre>
+       */
+      public com.texaspoker.moment.TexasPokerFlopLotto.PatternMissingTotalOrBuilder getVPatternMissingTotalOrBuilder(
+          int index) {
+        if (vPatternMissingTotalBuilder_ == null) {
+          return vPatternMissingTotal_.get(index);  } else {
+          return vPatternMissingTotalBuilder_.getMessageOrBuilder(index);
+        }
+      }
+      /**
+       * <code>repeated .texaspoker.PatternMissingTotal vPatternMissingTotal = 2;</code>
+       *
+       * <pre>
+       * 牌型未出现次数统计
+       * </pre>
+       */
+      public java.util.List<? extends com.texaspoker.moment.TexasPokerFlopLotto.PatternMissingTotalOrBuilder> 
+           getVPatternMissingTotalOrBuilderList() {
+        if (vPatternMissingTotalBuilder_ != null) {
+          return vPatternMissingTotalBuilder_.getMessageOrBuilderList();
+        } else {
+          return java.util.Collections.unmodifiableList(vPatternMissingTotal_);
+        }
+      }
+      /**
+       * <code>repeated .texaspoker.PatternMissingTotal vPatternMissingTotal = 2;</code>
+       *
+       * <pre>
+       * 牌型未出现次数统计
+       * </pre>
+       */
+      public com.texaspoker.moment.TexasPokerFlopLotto.PatternMissingTotal.Builder addVPatternMissingTotalBuilder() {
+        return getVPatternMissingTotalFieldBuilder().addBuilder(
+            com.texaspoker.moment.TexasPokerFlopLotto.PatternMissingTotal.getDefaultInstance());
+      }
+      /**
+       * <code>repeated .texaspoker.PatternMissingTotal vPatternMissingTotal = 2;</code>
+       *
+       * <pre>
+       * 牌型未出现次数统计
+       * </pre>
+       */
+      public com.texaspoker.moment.TexasPokerFlopLotto.PatternMissingTotal.Builder addVPatternMissingTotalBuilder(
+          int index) {
+        return getVPatternMissingTotalFieldBuilder().addBuilder(
+            index, com.texaspoker.moment.TexasPokerFlopLotto.PatternMissingTotal.getDefaultInstance());
+      }
+      /**
+       * <code>repeated .texaspoker.PatternMissingTotal vPatternMissingTotal = 2;</code>
+       *
+       * <pre>
+       * 牌型未出现次数统计
+       * </pre>
+       */
+      public java.util.List<com.texaspoker.moment.TexasPokerFlopLotto.PatternMissingTotal.Builder> 
+           getVPatternMissingTotalBuilderList() {
+        return getVPatternMissingTotalFieldBuilder().getBuilderList();
+      }
+      private com.google.protobuf.RepeatedFieldBuilder<
+          com.texaspoker.moment.TexasPokerFlopLotto.PatternMissingTotal, com.texaspoker.moment.TexasPokerFlopLotto.PatternMissingTotal.Builder, com.texaspoker.moment.TexasPokerFlopLotto.PatternMissingTotalOrBuilder> 
+          getVPatternMissingTotalFieldBuilder() {
+        if (vPatternMissingTotalBuilder_ == null) {
+          vPatternMissingTotalBuilder_ = new com.google.protobuf.RepeatedFieldBuilder<
+              com.texaspoker.moment.TexasPokerFlopLotto.PatternMissingTotal, com.texaspoker.moment.TexasPokerFlopLotto.PatternMissingTotal.Builder, com.texaspoker.moment.TexasPokerFlopLotto.PatternMissingTotalOrBuilder>(
+                  vPatternMissingTotal_,
+                  ((bitField0_ & 0x00000002) == 0x00000002),
+                  getParentForChildren(),
+                  isClean());
+          vPatternMissingTotal_ = null;
+        }
+        return vPatternMissingTotalBuilder_;
       }
 
       private com.texaspoker.moment.TexasPokerCommon.ERROR_CODE_TYPE eErrCode_ = com.texaspoker.moment.TexasPokerCommon.ERROR_CODE_TYPE.ERROR_CODE_TYPE_SUCCESS;
@@ -25993,6 +26876,11 @@ public final class TexasPokerFlopLotto {
     com.google.protobuf.GeneratedMessage.FieldAccessorTable
       internal_static_texaspoker_FlopLottoBarrageMsg_fieldAccessorTable;
   private static final com.google.protobuf.Descriptors.Descriptor
+    internal_static_texaspoker_PatternMissingTotal_descriptor;
+  private static
+    com.google.protobuf.GeneratedMessage.FieldAccessorTable
+      internal_static_texaspoker_PatternMissingTotal_fieldAccessorTable;
+  private static final com.google.protobuf.Descriptors.Descriptor
     internal_static_texaspoker_CSBetFlopLotto_descriptor;
   private static
     com.google.protobuf.GeneratedMessage.FieldAccessorTable
@@ -26140,97 +27028,102 @@ public final class TexasPokerFlopLotto {
       "\017\n\007lHandId\030\001 \002(\003\022\026\n\016lCreditBalance\030\002 \002(\003" +
       "\"h\n\023FlopLottoBarrageMsg\022B\n\025eFlopLottoBar" +
       "rageType\030\001 \001(\0162#.texaspoker.FLOP_LOTTO_B" +
-      "ARRAGE_TYPE\022\r\n\005vMsgs\030\002 \003(\t\"\226\001\n\016CSBetFlop",
-      "Lotto\022\r\n\005lUuid\030\001 \002(\003\022\017\n\007lRoomId\030\002 \002(\003\022\020\n" +
-      "\010lRoundId\030\003 \002(\003\022<\n\024stFlopLottoBetAction\030" +
-      "\004 \002(\0132\036.texaspoker.FlopLottoBetAction\022\024\n" +
-      "\014lBuyinClubId\030\005 \001(\003\"\227\001\n\021SCBetFlopLottoRs" +
-      "p\022\024\n\014lCoinBalance\030\001 \002(\003\022\026\n\016lCreditBalanc" +
-      "e\030\002 \002(\003\022-\n\010eErrCode\030\003 \002(\0162\033.texaspoker.E" +
-      "RROR_CODE_TYPE\022\024\n\014lBuyinClubId\030\004 \001(\003\022\017\n\007" +
-      "lRoomId\030\005 \002(\003\"8\n\026CSGetFlopLottoGameInfo\022" +
-      "\r\n\005lUuid\030\001 \002(\003\022\017\n\007lRoomId\030\002 \002(\003\"\255\001\n\031SCGe" +
-      "tFlopLottoGameInfoRsp\022:\n\023stFlopLottoGame",
-      "Info\030\001 \001(\0132\035.texaspoker.FlopLottoGameInf" +
-      "o\022-\n\010eErrCode\030\002 \002(\0162\033.texaspoker.ERROR_C" +
-      "ODE_TYPE\022\017\n\007lRoomId\030\003 \002(\003\022\024\n\014LBuyinClubI" +
-      "d\030\004 \001(\003\"<\n\032CSGetFlopLottoGameInfoLive\022\r\n" +
-      "\005lUuid\030\001 \002(\003\022\017\n\007lRoomId\030\002 \002(\003\"\257\002\n\035SCGetF" +
-      "lopLottoGameInfoLiveRsp\022B\n\027stFlopLottoGa" +
-      "meInfoLive\030\001 \001(\0132!.texaspoker.FlopLottoG" +
-      "ameInfoLive\022F\n\033stLastFlopLottoRoundHisto" +
-      "ry\030\002 \001(\0132!.texaspoker.FlopLottoRoundHist" +
-      "ory\022-\n\010eErrCode\030\003 \002(\0162\033.texaspoker.ERROR",
-      "_CODE_TYPE\022\024\n\014LBuyinClubId\030\004 \001(\003\022\017\n\007lRoo" +
-      "mId\030\005 \002(\003\022\024\n\014lCoinBalance\030\006 \001(\003\022\026\n\016lCred" +
-      "itBalance\030\007 \001(\003\"<\n\032CSGetFlopLottoHistory" +
-      "Games\022\r\n\005lUuid\030\001 \002(\003\022\017\n\007lRoomId\030\002 \002(\003\"\344\002" +
-      "\n\035SCGetFlopLottoHistoryGamesRsp\022C\n\030vFlop" +
-      "LottoRoundHistories\030\001 \003(\0132!.texaspoker.F" +
-      "lopLottoRoundHistory\022\034\n\024iPatternMissingT" +
-      "imes\030\002 \003(\005\022-\n\010eErrCode\030\003 \002(\0162\033.texaspoke" +
-      "r.ERROR_CODE_TYPE\022\017\n\007lRoomId\030\004 \002(\003\022M\n\034vF" +
-      "lopLottoUserHandCoinResult\030\005 \003(\0132\'.texas",
-      "poker.FlopLottoUserHandCoinResult\022Q\n\036vFl" +
-      "opLottoUserHandCreditResult\030\006 \003(\0132).texa" +
-      "spoker.FlopLottoUserHandCreditResult\"r\n\033" +
-      "SCPushFlopLottoHighStakeWin\022\017\n\007lRoomId\030\001" +
-      " \002(\003\022B\n\027vFlopLottoHighStakeWins\030\002 \003(\0132!." +
-      "texaspoker.FlopLottoHighStakeWin\"O\n\036CSPu" +
-      "shFlopLottoHighStakeWinRsp\022-\n\010eErrCode\030\001" +
-      " \002(\0162\033.texaspoker.ERROR_CODE_TYPE\"\301\003\n\030SC" +
-      "PushFlopLottoGameState\022\017\n\007lRoomId\030\001 \002(\003\022" +
-      ":\n\023stFlopLottoGameInfo\030\002 \002(\0132\035.texaspoke",
-      "r.FlopLottoGameInfo\022>\n\025vFlopLottoUserRes" +
-      "ults\030\003 \003(\0132\037.texaspoker.FlopLottoUserRes" +
-      "ult\022:\n\023vWinFlopPatternType\030\004 \003(\0162\035.texas" +
-      "poker.FLOP_PATTERN_TYPE\022A\n\030vFlopLottoUse" +
-      "rResultsBet\030\005 \003(\0132\037.texaspoker.FlopLotto" +
-      "UserResult\022F\n\033stLastFlopLottoRoundHistor" +
-      "y\030\006 \001(\0132!.texaspoker.FlopLottoRoundHisto" +
-      "ry\022\022\n\nbEffective\030\007 \001(\005\022\017\n\007lHandId\030\010 \001(\003\022" +
-      "\024\n\014lCoinBalance\030\t \001(\003\022\026\n\016lCreditBalance\030" +
-      "\n \001(\003\"L\n\033CSPushFlopLottoGameStateRsp\022-\n\010",
+      "ARRAGE_TYPE\022\r\n\005vMsgs\030\002 \003(\t\"l\n\023PatternMis",
+      "singTotal\0227\n\020eFlopPatternType\030\001 \002(\0162\035.te" +
+      "xaspoker.FLOP_PATTERN_TYPE\022\034\n\024iPatternMi" +
+      "ssingTimes\030\002 \002(\005\"\226\001\n\016CSBetFlopLotto\022\r\n\005l" +
+      "Uuid\030\001 \002(\003\022\017\n\007lRoomId\030\002 \002(\003\022\020\n\010lRoundId\030" +
+      "\003 \002(\003\022<\n\024stFlopLottoBetAction\030\004 \002(\0132\036.te" +
+      "xaspoker.FlopLottoBetAction\022\024\n\014lBuyinClu" +
+      "bId\030\005 \001(\003\"\227\001\n\021SCBetFlopLottoRsp\022\024\n\014lCoin" +
+      "Balance\030\001 \002(\003\022\026\n\016lCreditBalance\030\002 \002(\003\022-\n" +
+      "\010eErrCode\030\003 \002(\0162\033.texaspoker.ERROR_CODE_" +
+      "TYPE\022\024\n\014lBuyinClubId\030\004 \001(\003\022\017\n\007lRoomId\030\005 ",
+      "\002(\003\"8\n\026CSGetFlopLottoGameInfo\022\r\n\005lUuid\030\001" +
+      " \002(\003\022\017\n\007lRoomId\030\002 \002(\003\"\255\001\n\031SCGetFlopLotto" +
+      "GameInfoRsp\022:\n\023stFlopLottoGameInfo\030\001 \001(\013" +
+      "2\035.texaspoker.FlopLottoGameInfo\022-\n\010eErrC" +
+      "ode\030\002 \002(\0162\033.texaspoker.ERROR_CODE_TYPE\022\017" +
+      "\n\007lRoomId\030\003 \002(\003\022\024\n\014LBuyinClubId\030\004 \001(\003\"<\n" +
+      "\032CSGetFlopLottoGameInfoLive\022\r\n\005lUuid\030\001 \002" +
+      "(\003\022\017\n\007lRoomId\030\002 \002(\003\"\257\002\n\035SCGetFlopLottoGa" +
+      "meInfoLiveRsp\022B\n\027stFlopLottoGameInfoLive" +
+      "\030\001 \001(\0132!.texaspoker.FlopLottoGameInfoLiv",
+      "e\022F\n\033stLastFlopLottoRoundHistory\030\002 \001(\0132!" +
+      ".texaspoker.FlopLottoRoundHistory\022-\n\010eEr" +
+      "rCode\030\003 \002(\0162\033.texaspoker.ERROR_CODE_TYPE" +
+      "\022\024\n\014LBuyinClubId\030\004 \001(\003\022\017\n\007lRoomId\030\005 \002(\003\022" +
+      "\024\n\014lCoinBalance\030\006 \001(\003\022\026\n\016lCreditBalance\030" +
+      "\007 \001(\003\"<\n\032CSGetFlopLottoHistoryGames\022\r\n\005l" +
+      "Uuid\030\001 \002(\003\022\017\n\007lRoomId\030\002 \002(\003\"\205\003\n\035SCGetFlo" +
+      "pLottoHistoryGamesRsp\022C\n\030vFlopLottoRound" +
+      "Histories\030\001 \003(\0132!.texaspoker.FlopLottoRo" +
+      "undHistory\022=\n\024vPatternMissingTotal\030\002 \003(\013",
+      "2\037.texaspoker.PatternMissingTotal\022-\n\010eEr" +
+      "rCode\030\003 \002(\0162\033.texaspoker.ERROR_CODE_TYPE" +
+      "\022\017\n\007lRoomId\030\004 \002(\003\022M\n\034vFlopLottoUserHandC" +
+      "oinResult\030\005 \003(\0132\'.texaspoker.FlopLottoUs" +
+      "erHandCoinResult\022Q\n\036vFlopLottoUserHandCr" +
+      "editResult\030\006 \003(\0132).texaspoker.FlopLottoU" +
+      "serHandCreditResult\"r\n\033SCPushFlopLottoHi" +
+      "ghStakeWin\022\017\n\007lRoomId\030\001 \002(\003\022B\n\027vFlopLott" +
+      "oHighStakeWins\030\002 \003(\0132!.texaspoker.FlopLo" +
+      "ttoHighStakeWin\"O\n\036CSPushFlopLottoHighSt",
+      "akeWinRsp\022-\n\010eErrCode\030\001 \002(\0162\033.texaspoker" +
+      ".ERROR_CODE_TYPE\"\301\003\n\030SCPushFlopLottoGame" +
+      "State\022\017\n\007lRoomId\030\001 \002(\003\022:\n\023stFlopLottoGam" +
+      "eInfo\030\002 \002(\0132\035.texaspoker.FlopLottoGameIn" +
+      "fo\022>\n\025vFlopLottoUserResults\030\003 \003(\0132\037.texa" +
+      "spoker.FlopLottoUserResult\022:\n\023vWinFlopPa" +
+      "tternType\030\004 \003(\0162\035.texaspoker.FLOP_PATTER" +
+      "N_TYPE\022A\n\030vFlopLottoUserResultsBet\030\005 \003(\013" +
+      "2\037.texaspoker.FlopLottoUserResult\022F\n\033stL" +
+      "astFlopLottoRoundHistory\030\006 \001(\0132!.texaspo",
+      "ker.FlopLottoRoundHistory\022\022\n\nbEffective\030" +
+      "\007 \001(\005\022\017\n\007lHandId\030\010 \001(\003\022\024\n\014lCoinBalance\030\t" +
+      " \001(\003\022\026\n\016lCreditBalance\030\n \001(\003\"L\n\033CSPushFl" +
+      "opLottoGameStateRsp\022-\n\010eErrCode\030\001 \002(\0162\033." +
+      "texaspoker.ERROR_CODE_TYPE\"\367\001\n\027SCPushFlo" +
+      "pLottoLiveInfo\022\017\n\007lRoomId\030\001 \002(\003\022:\n\022vFlop" +
+      "LottoBetInfos\030\002 \003(\0132\036.texaspoker.FlopLot" +
+      "toBetAction\022\r\n\005lUuid\030\003 \002(\003\022\016\n\006lRound\030\004 \001" +
+      "(\003\022/\n\nstUserInfo\030\005 \001(\0132\033.texaspoker.User" +
+      "BaseInfoNet\022?\n\030vLimitedFlopPatternTypes\030",
+      "\006 \003(\0162\035.texaspoker.FLOP_PATTERN_TYPE\"K\n\032" +
+      "CSPushFlopLottoLiveInfoRsp\022-\n\010eErrCode\030\001" +
+      " \002(\0162\033.texaspoker.ERROR_CODE_TYPE\"r\n\033SCP" +
+      "ushFlopLottoLiveInfoLite\022\017\n\007lRoomId\030\001 \002(" +
+      "\003\022\024\n\014lJoinedCount\030\002 \002(\005\022\024\n\014lCoinBalance\030" +
+      "\003 \002(\003\022\026\n\016lCreditBalance\030\004 \002(\003\"O\n\036CSPushF" +
+      "lopLottoLiveInfoLiteRsp\022-\n\010eErrCode\030\001 \002(" +
+      "\0162\033.texaspoker.ERROR_CODE_TYPE\"2\n\020CSHell" +
+      "oFlopLotto\022\r\n\005lUuid\030\001 \002(\003\022\017\n\007lRoomId\030\002 \002" +
+      "(\003\"U\n\023SCHelloFlopLottoRsp\022-\n\010eErrCode\030\001 ",
+      "\002(\0162\033.texaspoker.ERROR_CODE_TYPE\022\017\n\007lRoo" +
+      "mId\030\002 \002(\003\"M\n\025CSSetUserLBuyinClubId\022\r\n\005lU" +
+      "uid\030\001 \002(\003\022\017\n\007lRoomId\030\002 \002(\003\022\024\n\014LBuyinClub" +
+      "Id\030\003 \002(\003\"p\n\030SCSetUserLBuyinClubIdRsp\022-\n\010" +
       "eErrCode\030\001 \002(\0162\033.texaspoker.ERROR_CODE_T" +
-      "YPE\"\367\001\n\027SCPushFlopLottoLiveInfo\022\017\n\007lRoom" +
-      "Id\030\001 \002(\003\022:\n\022vFlopLottoBetInfos\030\002 \003(\0132\036.t" +
-      "exaspoker.FlopLottoBetAction\022\r\n\005lUuid\030\003 " +
-      "\002(\003\022\016\n\006lRound\030\004 \001(\003\022/\n\nstUserInfo\030\005 \001(\0132" +
-      "\033.texaspoker.UserBaseInfoNet\022?\n\030vLimited" +
-      "FlopPatternTypes\030\006 \003(\0162\035.texaspoker.FLOP" +
-      "_PATTERN_TYPE\"K\n\032CSPushFlopLottoLiveInfo" +
-      "Rsp\022-\n\010eErrCode\030\001 \002(\0162\033.texaspoker.ERROR" +
-      "_CODE_TYPE\"r\n\033SCPushFlopLottoLiveInfoLit",
-      "e\022\017\n\007lRoomId\030\001 \002(\003\022\024\n\014lJoinedCount\030\002 \002(\005" +
-      "\022\024\n\014lCoinBalance\030\003 \002(\003\022\026\n\016lCreditBalance" +
-      "\030\004 \002(\003\"O\n\036CSPushFlopLottoLiveInfoLiteRsp" +
-      "\022-\n\010eErrCode\030\001 \002(\0162\033.texaspoker.ERROR_CO" +
-      "DE_TYPE\"2\n\020CSHelloFlopLotto\022\r\n\005lUuid\030\001 \002" +
-      "(\003\022\017\n\007lRoomId\030\002 \002(\003\"U\n\023SCHelloFlopLottoR" +
-      "sp\022-\n\010eErrCode\030\001 \002(\0162\033.texaspoker.ERROR_" +
-      "CODE_TYPE\022\017\n\007lRoomId\030\002 \002(\003\"M\n\025CSSetUserL" +
-      "BuyinClubId\022\r\n\005lUuid\030\001 \002(\003\022\017\n\007lRoomId\030\002 " +
-      "\002(\003\022\024\n\014LBuyinClubId\030\003 \002(\003\"p\n\030SCSetUserLB",
-      "uyinClubIdRsp\022-\n\010eErrCode\030\001 \002(\0162\033.texasp" +
-      "oker.ERROR_CODE_TYPE\022\017\n\007lRoomId\030\002 \002(\003\022\024\n" +
-      "\014LBuyinClubId\030\003 \002(\003*\245\002\n\021FLOP_PATTERN_TYP" +
-      "E\022\036\n\032FLOP_PATTERN_TYPE_RED_SUIT\020\001\022 \n\034FLO" +
-      "P_PATTERN_TYPE_BLACK_SUIT\020\002\022\031\n\025FLOP_PATT" +
-      "ERN_TYPE_AXX\020\003\022\031\n\025FLOP_PATTERN_TYPE_ABB\020" +
-      "\004\022\033\n\027FLOP_PATTERN_TYPE_FLUSH\020\005\022\036\n\032FLOP_P" +
-      "ATTERN_TYPE_STRAIGHT\020\006\022%\n!FLOP_PATTERN_T" +
-      "YPE_THREE_OF_A_KIND\020\007\022\031\n\025FLOP_PATTERN_TY" +
-      "PE_QKA\020\010\022\031\n\025FLOP_PATTERN_TYPE_VAR\020\t*\234\001\n\025",
-      "FLOP_LOTTO_GAME_STATE\022!\n\035FLOP_LOTTO_GAME" +
-      "_STATE_PENDING\020\001\022\037\n\033FLOP_LOTTO_GAME_STAT" +
-      "E_START\020\002\022\035\n\031FLOP_LOTTO_GAME_STATE_BET\020\003" +
-      "\022 \n\034FLOP_LOTTO_GAME_STATE_RESULT\020\004*f\n\027FL" +
-      "OP_LOTTO_BET_CURRENCY\022 \n\034FLOP_LOTTO_BET_" +
-      "CURRENCY_COIN\020\001\022)\n%FLOP_LOTTO_BET_CURREN" +
-      "CY_LEAGUE_CREDIT\020\002*7\n\027FLOP_LOTTO_BARRAGE" +
-      "_TYPE\022\034\n\030BARRAGE_TYPE_HIGH_AMOUNT\020\001B,\n\025c" +
-      "om.texaspoker.momentB\023TexasPokerFlopLott" +
-      "o"
+      "YPE\022\017\n\007lRoomId\030\002 \002(\003\022\024\n\014LBuyinClubId\030\003 \002" +
+      "(\003*\362\002\n\021FLOP_PATTERN_TYPE\022\036\n\032FLOP_PATTERN" +
+      "_TYPE_RED_SUIT\020\001\022 \n\034FLOP_PATTERN_TYPE_BL" +
+      "ACK_SUIT\020\002\022\031\n\025FLOP_PATTERN_TYPE_AXX\020\003\022\031\n" +
+      "\025FLOP_PATTERN_TYPE_ABB\020\004\022\033\n\027FLOP_PATTERN",
+      "_TYPE_FLUSH\020\005\022\036\n\032FLOP_PATTERN_TYPE_STRAI" +
+      "GHT\020\006\022%\n!FLOP_PATTERN_TYPE_THREE_OF_A_KI" +
+      "ND\020\007\022\031\n\025FLOP_PATTERN_TYPE_QKA\020\010\022\031\n\025FLOP_" +
+      "PATTERN_TYPE_VAR\020\t\022\035\n\031FLOP_PATTERN_TYPE_" +
+      "RAINBOW\020\n\022,\n(FLOP_PATTERN_TYPE_THREE_OR_" +
+      "FLUSHSTRAIGHT\020\013*\234\001\n\025FLOP_LOTTO_GAME_STAT" +
+      "E\022!\n\035FLOP_LOTTO_GAME_STATE_PENDING\020\001\022\037\n\033" +
+      "FLOP_LOTTO_GAME_STATE_START\020\002\022\035\n\031FLOP_LO" +
+      "TTO_GAME_STATE_BET\020\003\022 \n\034FLOP_LOTTO_GAME_" +
+      "STATE_RESULT\020\004*f\n\027FLOP_LOTTO_BET_CURRENC",
+      "Y\022 \n\034FLOP_LOTTO_BET_CURRENCY_COIN\020\001\022)\n%F" +
+      "LOP_LOTTO_BET_CURRENCY_LEAGUE_CREDIT\020\002*7" +
+      "\n\027FLOP_LOTTO_BARRAGE_TYPE\022\034\n\030BARRAGE_TYP" +
+      "E_HIGH_AMOUNT\020\001B,\n\025com.texaspoker.moment" +
+      "B\023TexasPokerFlopLotto"
     };
     com.google.protobuf.Descriptors.FileDescriptor.InternalDescriptorAssigner assigner =
         new com.google.protobuf.Descriptors.FileDescriptor.    InternalDescriptorAssigner() {
@@ -26305,122 +27198,128 @@ public final class TexasPokerFlopLotto {
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_texaspoker_FlopLottoBarrageMsg_descriptor,
         new java.lang.String[] { "EFlopLottoBarrageType", "VMsgs", });
-    internal_static_texaspoker_CSBetFlopLotto_descriptor =
+    internal_static_texaspoker_PatternMissingTotal_descriptor =
       getDescriptor().getMessageTypes().get(10);
+    internal_static_texaspoker_PatternMissingTotal_fieldAccessorTable = new
+      com.google.protobuf.GeneratedMessage.FieldAccessorTable(
+        internal_static_texaspoker_PatternMissingTotal_descriptor,
+        new java.lang.String[] { "EFlopPatternType", "IPatternMissingTimes", });
+    internal_static_texaspoker_CSBetFlopLotto_descriptor =
+      getDescriptor().getMessageTypes().get(11);
     internal_static_texaspoker_CSBetFlopLotto_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_texaspoker_CSBetFlopLotto_descriptor,
         new java.lang.String[] { "LUuid", "LRoomId", "LRoundId", "StFlopLottoBetAction", "LBuyinClubId", });
     internal_static_texaspoker_SCBetFlopLottoRsp_descriptor =
-      getDescriptor().getMessageTypes().get(11);
+      getDescriptor().getMessageTypes().get(12);
     internal_static_texaspoker_SCBetFlopLottoRsp_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_texaspoker_SCBetFlopLottoRsp_descriptor,
         new java.lang.String[] { "LCoinBalance", "LCreditBalance", "EErrCode", "LBuyinClubId", "LRoomId", });
     internal_static_texaspoker_CSGetFlopLottoGameInfo_descriptor =
-      getDescriptor().getMessageTypes().get(12);
+      getDescriptor().getMessageTypes().get(13);
     internal_static_texaspoker_CSGetFlopLottoGameInfo_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_texaspoker_CSGetFlopLottoGameInfo_descriptor,
         new java.lang.String[] { "LUuid", "LRoomId", });
     internal_static_texaspoker_SCGetFlopLottoGameInfoRsp_descriptor =
-      getDescriptor().getMessageTypes().get(13);
+      getDescriptor().getMessageTypes().get(14);
     internal_static_texaspoker_SCGetFlopLottoGameInfoRsp_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_texaspoker_SCGetFlopLottoGameInfoRsp_descriptor,
         new java.lang.String[] { "StFlopLottoGameInfo", "EErrCode", "LRoomId", "LBuyinClubId", });
     internal_static_texaspoker_CSGetFlopLottoGameInfoLive_descriptor =
-      getDescriptor().getMessageTypes().get(14);
+      getDescriptor().getMessageTypes().get(15);
     internal_static_texaspoker_CSGetFlopLottoGameInfoLive_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_texaspoker_CSGetFlopLottoGameInfoLive_descriptor,
         new java.lang.String[] { "LUuid", "LRoomId", });
     internal_static_texaspoker_SCGetFlopLottoGameInfoLiveRsp_descriptor =
-      getDescriptor().getMessageTypes().get(15);
+      getDescriptor().getMessageTypes().get(16);
     internal_static_texaspoker_SCGetFlopLottoGameInfoLiveRsp_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_texaspoker_SCGetFlopLottoGameInfoLiveRsp_descriptor,
         new java.lang.String[] { "StFlopLottoGameInfoLive", "StLastFlopLottoRoundHistory", "EErrCode", "LBuyinClubId", "LRoomId", "LCoinBalance", "LCreditBalance", });
     internal_static_texaspoker_CSGetFlopLottoHistoryGames_descriptor =
-      getDescriptor().getMessageTypes().get(16);
+      getDescriptor().getMessageTypes().get(17);
     internal_static_texaspoker_CSGetFlopLottoHistoryGames_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_texaspoker_CSGetFlopLottoHistoryGames_descriptor,
         new java.lang.String[] { "LUuid", "LRoomId", });
     internal_static_texaspoker_SCGetFlopLottoHistoryGamesRsp_descriptor =
-      getDescriptor().getMessageTypes().get(17);
+      getDescriptor().getMessageTypes().get(18);
     internal_static_texaspoker_SCGetFlopLottoHistoryGamesRsp_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_texaspoker_SCGetFlopLottoHistoryGamesRsp_descriptor,
-        new java.lang.String[] { "VFlopLottoRoundHistories", "IPatternMissingTimes", "EErrCode", "LRoomId", "VFlopLottoUserHandCoinResult", "VFlopLottoUserHandCreditResult", });
+        new java.lang.String[] { "VFlopLottoRoundHistories", "VPatternMissingTotal", "EErrCode", "LRoomId", "VFlopLottoUserHandCoinResult", "VFlopLottoUserHandCreditResult", });
     internal_static_texaspoker_SCPushFlopLottoHighStakeWin_descriptor =
-      getDescriptor().getMessageTypes().get(18);
+      getDescriptor().getMessageTypes().get(19);
     internal_static_texaspoker_SCPushFlopLottoHighStakeWin_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_texaspoker_SCPushFlopLottoHighStakeWin_descriptor,
         new java.lang.String[] { "LRoomId", "VFlopLottoHighStakeWins", });
     internal_static_texaspoker_CSPushFlopLottoHighStakeWinRsp_descriptor =
-      getDescriptor().getMessageTypes().get(19);
+      getDescriptor().getMessageTypes().get(20);
     internal_static_texaspoker_CSPushFlopLottoHighStakeWinRsp_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_texaspoker_CSPushFlopLottoHighStakeWinRsp_descriptor,
         new java.lang.String[] { "EErrCode", });
     internal_static_texaspoker_SCPushFlopLottoGameState_descriptor =
-      getDescriptor().getMessageTypes().get(20);
+      getDescriptor().getMessageTypes().get(21);
     internal_static_texaspoker_SCPushFlopLottoGameState_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_texaspoker_SCPushFlopLottoGameState_descriptor,
         new java.lang.String[] { "LRoomId", "StFlopLottoGameInfo", "VFlopLottoUserResults", "VWinFlopPatternType", "VFlopLottoUserResultsBet", "StLastFlopLottoRoundHistory", "BEffective", "LHandId", "LCoinBalance", "LCreditBalance", });
     internal_static_texaspoker_CSPushFlopLottoGameStateRsp_descriptor =
-      getDescriptor().getMessageTypes().get(21);
+      getDescriptor().getMessageTypes().get(22);
     internal_static_texaspoker_CSPushFlopLottoGameStateRsp_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_texaspoker_CSPushFlopLottoGameStateRsp_descriptor,
         new java.lang.String[] { "EErrCode", });
     internal_static_texaspoker_SCPushFlopLottoLiveInfo_descriptor =
-      getDescriptor().getMessageTypes().get(22);
+      getDescriptor().getMessageTypes().get(23);
     internal_static_texaspoker_SCPushFlopLottoLiveInfo_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_texaspoker_SCPushFlopLottoLiveInfo_descriptor,
         new java.lang.String[] { "LRoomId", "VFlopLottoBetInfos", "LUuid", "LRound", "StUserInfo", "VLimitedFlopPatternTypes", });
     internal_static_texaspoker_CSPushFlopLottoLiveInfoRsp_descriptor =
-      getDescriptor().getMessageTypes().get(23);
+      getDescriptor().getMessageTypes().get(24);
     internal_static_texaspoker_CSPushFlopLottoLiveInfoRsp_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_texaspoker_CSPushFlopLottoLiveInfoRsp_descriptor,
         new java.lang.String[] { "EErrCode", });
     internal_static_texaspoker_SCPushFlopLottoLiveInfoLite_descriptor =
-      getDescriptor().getMessageTypes().get(24);
+      getDescriptor().getMessageTypes().get(25);
     internal_static_texaspoker_SCPushFlopLottoLiveInfoLite_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_texaspoker_SCPushFlopLottoLiveInfoLite_descriptor,
         new java.lang.String[] { "LRoomId", "LJoinedCount", "LCoinBalance", "LCreditBalance", });
     internal_static_texaspoker_CSPushFlopLottoLiveInfoLiteRsp_descriptor =
-      getDescriptor().getMessageTypes().get(25);
+      getDescriptor().getMessageTypes().get(26);
     internal_static_texaspoker_CSPushFlopLottoLiveInfoLiteRsp_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_texaspoker_CSPushFlopLottoLiveInfoLiteRsp_descriptor,
         new java.lang.String[] { "EErrCode", });
     internal_static_texaspoker_CSHelloFlopLotto_descriptor =
-      getDescriptor().getMessageTypes().get(26);
+      getDescriptor().getMessageTypes().get(27);
     internal_static_texaspoker_CSHelloFlopLotto_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_texaspoker_CSHelloFlopLotto_descriptor,
         new java.lang.String[] { "LUuid", "LRoomId", });
     internal_static_texaspoker_SCHelloFlopLottoRsp_descriptor =
-      getDescriptor().getMessageTypes().get(27);
+      getDescriptor().getMessageTypes().get(28);
     internal_static_texaspoker_SCHelloFlopLottoRsp_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_texaspoker_SCHelloFlopLottoRsp_descriptor,
         new java.lang.String[] { "EErrCode", "LRoomId", });
     internal_static_texaspoker_CSSetUserLBuyinClubId_descriptor =
-      getDescriptor().getMessageTypes().get(28);
+      getDescriptor().getMessageTypes().get(29);
     internal_static_texaspoker_CSSetUserLBuyinClubId_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_texaspoker_CSSetUserLBuyinClubId_descriptor,
         new java.lang.String[] { "LUuid", "LRoomId", "LBuyinClubId", });
     internal_static_texaspoker_SCSetUserLBuyinClubIdRsp_descriptor =
-      getDescriptor().getMessageTypes().get(29);
+      getDescriptor().getMessageTypes().get(30);
     internal_static_texaspoker_SCSetUserLBuyinClubIdRsp_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_texaspoker_SCSetUserLBuyinClubIdRsp_descriptor,

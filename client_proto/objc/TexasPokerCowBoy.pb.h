@@ -116,8 +116,8 @@
 @class CSGetCowBoyLastNHandResultBuilder;
 @class CSGetCowBoyRoadMap;
 @class CSGetCowBoyRoadMapBuilder;
-@class CSGetCowBoyRoomBaseInfosByRoomIds;
-@class CSGetCowBoyRoomBaseInfosByRoomIdsBuilder;
+@class CSGetCowBoyRoomTotalReturnsByRoomIds;
+@class CSGetCowBoyRoomTotalReturnsByRoomIdsBuilder;
 @class CSGetCowBoyStandByList;
 @class CSGetCowBoyStandByListBuilder;
 @class CSGetCrbBillInfoByBillID;
@@ -626,8 +626,8 @@
 @class SCGetCowBoyLastNHandResultRspBuilder;
 @class SCGetCowBoyRoadMapRsp;
 @class SCGetCowBoyRoadMapRspBuilder;
-@class SCGetCowBoyRoomBaseInfosByRoomIdsRsp;
-@class SCGetCowBoyRoomBaseInfosByRoomIdsRspBuilder;
+@class SCGetCowBoyRoomTotalReturnsByRoomIdsRsp;
+@class SCGetCowBoyRoomTotalReturnsByRoomIdsRspBuilder;
 @class SCGetCowBoyStandByListRsp;
 @class SCGetCowBoyStandByListRspBuilder;
 @class SCGetCrbBillInfoByBillIDRsp;
@@ -4710,122 +4710,123 @@ BOOL WIN_STATEIsValidValue(WIN_STATE value);
 - (SCGetCowBoyLastNHandResultRspBuilder *)clearVCowBoyHandResultInfo;
 @end
 
-@interface CSGetCowBoyRoomBaseInfosByRoomIds : PBGeneratedMessage {
+@interface CSGetCowBoyRoomTotalReturnsByRoomIds : PBGeneratedMessage {
 @private
   PBAppendableArray * lGameRoomIdArray;
 }
 @property (readonly, strong) PBArray * lGameRoomId;
 - (SInt64)lGameRoomIdAtIndex:(NSUInteger)index;
 
-+ (CSGetCowBoyRoomBaseInfosByRoomIds*) defaultInstance;
-- (CSGetCowBoyRoomBaseInfosByRoomIds*) defaultInstance;
++ (CSGetCowBoyRoomTotalReturnsByRoomIds*) defaultInstance;
+- (CSGetCowBoyRoomTotalReturnsByRoomIds*) defaultInstance;
 
 - (BOOL) isInitialized;
 - (void) writeToCodedOutputStream:(PBCodedOutputStream*) output;
-- (CSGetCowBoyRoomBaseInfosByRoomIdsBuilder*) builder;
-+ (CSGetCowBoyRoomBaseInfosByRoomIdsBuilder*) builder;
-+ (CSGetCowBoyRoomBaseInfosByRoomIdsBuilder*) builderWithPrototype:(CSGetCowBoyRoomBaseInfosByRoomIds*) prototype;
-- (CSGetCowBoyRoomBaseInfosByRoomIdsBuilder*) toBuilder;
+- (CSGetCowBoyRoomTotalReturnsByRoomIdsBuilder*) builder;
++ (CSGetCowBoyRoomTotalReturnsByRoomIdsBuilder*) builder;
++ (CSGetCowBoyRoomTotalReturnsByRoomIdsBuilder*) builderWithPrototype:(CSGetCowBoyRoomTotalReturnsByRoomIds*) prototype;
+- (CSGetCowBoyRoomTotalReturnsByRoomIdsBuilder*) toBuilder;
 
-+ (CSGetCowBoyRoomBaseInfosByRoomIds*) parseFromData:(NSData*) data;
-+ (CSGetCowBoyRoomBaseInfosByRoomIds*) parseFromData:(NSData*) data extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
-+ (CSGetCowBoyRoomBaseInfosByRoomIds*) parseFromInputStream:(NSInputStream*) input;
-+ (CSGetCowBoyRoomBaseInfosByRoomIds*) parseFromInputStream:(NSInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
-+ (CSGetCowBoyRoomBaseInfosByRoomIds*) parseFromCodedInputStream:(PBCodedInputStream*) input;
-+ (CSGetCowBoyRoomBaseInfosByRoomIds*) parseFromCodedInputStream:(PBCodedInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
++ (CSGetCowBoyRoomTotalReturnsByRoomIds*) parseFromData:(NSData*) data;
++ (CSGetCowBoyRoomTotalReturnsByRoomIds*) parseFromData:(NSData*) data extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
++ (CSGetCowBoyRoomTotalReturnsByRoomIds*) parseFromInputStream:(NSInputStream*) input;
++ (CSGetCowBoyRoomTotalReturnsByRoomIds*) parseFromInputStream:(NSInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
++ (CSGetCowBoyRoomTotalReturnsByRoomIds*) parseFromCodedInputStream:(PBCodedInputStream*) input;
++ (CSGetCowBoyRoomTotalReturnsByRoomIds*) parseFromCodedInputStream:(PBCodedInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
 @end
 
-@interface CSGetCowBoyRoomBaseInfosByRoomIdsBuilder : PBGeneratedMessageBuilder {
+@interface CSGetCowBoyRoomTotalReturnsByRoomIdsBuilder : PBGeneratedMessageBuilder {
 @private
-  CSGetCowBoyRoomBaseInfosByRoomIds* result;
+  CSGetCowBoyRoomTotalReturnsByRoomIds* result;
 }
 
-- (CSGetCowBoyRoomBaseInfosByRoomIds*) defaultInstance;
+- (CSGetCowBoyRoomTotalReturnsByRoomIds*) defaultInstance;
 
-- (CSGetCowBoyRoomBaseInfosByRoomIdsBuilder*) clear;
-- (CSGetCowBoyRoomBaseInfosByRoomIdsBuilder*) clone;
+- (CSGetCowBoyRoomTotalReturnsByRoomIdsBuilder*) clear;
+- (CSGetCowBoyRoomTotalReturnsByRoomIdsBuilder*) clone;
 
-- (CSGetCowBoyRoomBaseInfosByRoomIds*) build;
-- (CSGetCowBoyRoomBaseInfosByRoomIds*) buildPartial;
+- (CSGetCowBoyRoomTotalReturnsByRoomIds*) build;
+- (CSGetCowBoyRoomTotalReturnsByRoomIds*) buildPartial;
 
-- (CSGetCowBoyRoomBaseInfosByRoomIdsBuilder*) mergeFrom:(CSGetCowBoyRoomBaseInfosByRoomIds*) other;
-- (CSGetCowBoyRoomBaseInfosByRoomIdsBuilder*) mergeFromCodedInputStream:(PBCodedInputStream*) input;
-- (CSGetCowBoyRoomBaseInfosByRoomIdsBuilder*) mergeFromCodedInputStream:(PBCodedInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
+- (CSGetCowBoyRoomTotalReturnsByRoomIdsBuilder*) mergeFrom:(CSGetCowBoyRoomTotalReturnsByRoomIds*) other;
+- (CSGetCowBoyRoomTotalReturnsByRoomIdsBuilder*) mergeFromCodedInputStream:(PBCodedInputStream*) input;
+- (CSGetCowBoyRoomTotalReturnsByRoomIdsBuilder*) mergeFromCodedInputStream:(PBCodedInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
 
 - (PBAppendableArray *)lGameRoomId;
 - (SInt64)lGameRoomIdAtIndex:(NSUInteger)index;
-- (CSGetCowBoyRoomBaseInfosByRoomIdsBuilder *)addLGameRoomId:(SInt64)value;
-- (CSGetCowBoyRoomBaseInfosByRoomIdsBuilder *)setLGameRoomIdArray:(NSArray *)array;
-- (CSGetCowBoyRoomBaseInfosByRoomIdsBuilder *)setLGameRoomIdValues:(const SInt64 *)values count:(NSUInteger)count;
-- (CSGetCowBoyRoomBaseInfosByRoomIdsBuilder *)clearLGameRoomId;
+- (CSGetCowBoyRoomTotalReturnsByRoomIdsBuilder *)addLGameRoomId:(SInt64)value;
+- (CSGetCowBoyRoomTotalReturnsByRoomIdsBuilder *)setLGameRoomIdArray:(NSArray *)array;
+- (CSGetCowBoyRoomTotalReturnsByRoomIdsBuilder *)setLGameRoomIdValues:(const SInt64 *)values count:(NSUInteger)count;
+- (CSGetCowBoyRoomTotalReturnsByRoomIdsBuilder *)clearLGameRoomId;
 @end
 
-@interface SCGetCowBoyRoomBaseInfosByRoomIdsRsp : PBGeneratedMessage {
+@interface SCGetCowBoyRoomTotalReturnsByRoomIdsRsp : PBGeneratedMessage {
 @private
   BOOL hasEErrCode_:1;
   ERROR_CODE_TYPE eErrCode;
-  PBAppendableArray * lGameRoomIdArray;
-  NSMutableArray * vCowBoyGameRoomBaseInfosArray;
+  PBAppendableArray * vGameRoomIdArray;
+  PBAppendableArray * vTotalReturnsArray;
 }
 - (BOOL) hasEErrCode;
 @property (readonly) ERROR_CODE_TYPE eErrCode;
-@property (readonly, strong) PBArray * lGameRoomId;
-@property (readonly, strong) NSArray * vCowBoyGameRoomBaseInfos;
-- (SInt64)lGameRoomIdAtIndex:(NSUInteger)index;
-- (CowBoyGameRoomBaseInfo*)vCowBoyGameRoomBaseInfosAtIndex:(NSUInteger)index;
+@property (readonly, strong) PBArray * vGameRoomId;
+@property (readonly, strong) PBArray * vTotalReturns;
+- (SInt64)vGameRoomIdAtIndex:(NSUInteger)index;
+- (SInt64)vTotalReturnsAtIndex:(NSUInteger)index;
 
-+ (SCGetCowBoyRoomBaseInfosByRoomIdsRsp*) defaultInstance;
-- (SCGetCowBoyRoomBaseInfosByRoomIdsRsp*) defaultInstance;
++ (SCGetCowBoyRoomTotalReturnsByRoomIdsRsp*) defaultInstance;
+- (SCGetCowBoyRoomTotalReturnsByRoomIdsRsp*) defaultInstance;
 
 - (BOOL) isInitialized;
 - (void) writeToCodedOutputStream:(PBCodedOutputStream*) output;
-- (SCGetCowBoyRoomBaseInfosByRoomIdsRspBuilder*) builder;
-+ (SCGetCowBoyRoomBaseInfosByRoomIdsRspBuilder*) builder;
-+ (SCGetCowBoyRoomBaseInfosByRoomIdsRspBuilder*) builderWithPrototype:(SCGetCowBoyRoomBaseInfosByRoomIdsRsp*) prototype;
-- (SCGetCowBoyRoomBaseInfosByRoomIdsRspBuilder*) toBuilder;
+- (SCGetCowBoyRoomTotalReturnsByRoomIdsRspBuilder*) builder;
++ (SCGetCowBoyRoomTotalReturnsByRoomIdsRspBuilder*) builder;
++ (SCGetCowBoyRoomTotalReturnsByRoomIdsRspBuilder*) builderWithPrototype:(SCGetCowBoyRoomTotalReturnsByRoomIdsRsp*) prototype;
+- (SCGetCowBoyRoomTotalReturnsByRoomIdsRspBuilder*) toBuilder;
 
-+ (SCGetCowBoyRoomBaseInfosByRoomIdsRsp*) parseFromData:(NSData*) data;
-+ (SCGetCowBoyRoomBaseInfosByRoomIdsRsp*) parseFromData:(NSData*) data extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
-+ (SCGetCowBoyRoomBaseInfosByRoomIdsRsp*) parseFromInputStream:(NSInputStream*) input;
-+ (SCGetCowBoyRoomBaseInfosByRoomIdsRsp*) parseFromInputStream:(NSInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
-+ (SCGetCowBoyRoomBaseInfosByRoomIdsRsp*) parseFromCodedInputStream:(PBCodedInputStream*) input;
-+ (SCGetCowBoyRoomBaseInfosByRoomIdsRsp*) parseFromCodedInputStream:(PBCodedInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
++ (SCGetCowBoyRoomTotalReturnsByRoomIdsRsp*) parseFromData:(NSData*) data;
++ (SCGetCowBoyRoomTotalReturnsByRoomIdsRsp*) parseFromData:(NSData*) data extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
++ (SCGetCowBoyRoomTotalReturnsByRoomIdsRsp*) parseFromInputStream:(NSInputStream*) input;
++ (SCGetCowBoyRoomTotalReturnsByRoomIdsRsp*) parseFromInputStream:(NSInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
++ (SCGetCowBoyRoomTotalReturnsByRoomIdsRsp*) parseFromCodedInputStream:(PBCodedInputStream*) input;
++ (SCGetCowBoyRoomTotalReturnsByRoomIdsRsp*) parseFromCodedInputStream:(PBCodedInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
 @end
 
-@interface SCGetCowBoyRoomBaseInfosByRoomIdsRspBuilder : PBGeneratedMessageBuilder {
+@interface SCGetCowBoyRoomTotalReturnsByRoomIdsRspBuilder : PBGeneratedMessageBuilder {
 @private
-  SCGetCowBoyRoomBaseInfosByRoomIdsRsp* result;
+  SCGetCowBoyRoomTotalReturnsByRoomIdsRsp* result;
 }
 
-- (SCGetCowBoyRoomBaseInfosByRoomIdsRsp*) defaultInstance;
+- (SCGetCowBoyRoomTotalReturnsByRoomIdsRsp*) defaultInstance;
 
-- (SCGetCowBoyRoomBaseInfosByRoomIdsRspBuilder*) clear;
-- (SCGetCowBoyRoomBaseInfosByRoomIdsRspBuilder*) clone;
+- (SCGetCowBoyRoomTotalReturnsByRoomIdsRspBuilder*) clear;
+- (SCGetCowBoyRoomTotalReturnsByRoomIdsRspBuilder*) clone;
 
-- (SCGetCowBoyRoomBaseInfosByRoomIdsRsp*) build;
-- (SCGetCowBoyRoomBaseInfosByRoomIdsRsp*) buildPartial;
+- (SCGetCowBoyRoomTotalReturnsByRoomIdsRsp*) build;
+- (SCGetCowBoyRoomTotalReturnsByRoomIdsRsp*) buildPartial;
 
-- (SCGetCowBoyRoomBaseInfosByRoomIdsRspBuilder*) mergeFrom:(SCGetCowBoyRoomBaseInfosByRoomIdsRsp*) other;
-- (SCGetCowBoyRoomBaseInfosByRoomIdsRspBuilder*) mergeFromCodedInputStream:(PBCodedInputStream*) input;
-- (SCGetCowBoyRoomBaseInfosByRoomIdsRspBuilder*) mergeFromCodedInputStream:(PBCodedInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
+- (SCGetCowBoyRoomTotalReturnsByRoomIdsRspBuilder*) mergeFrom:(SCGetCowBoyRoomTotalReturnsByRoomIdsRsp*) other;
+- (SCGetCowBoyRoomTotalReturnsByRoomIdsRspBuilder*) mergeFromCodedInputStream:(PBCodedInputStream*) input;
+- (SCGetCowBoyRoomTotalReturnsByRoomIdsRspBuilder*) mergeFromCodedInputStream:(PBCodedInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
 
 - (BOOL) hasEErrCode;
 - (ERROR_CODE_TYPE) eErrCode;
-- (SCGetCowBoyRoomBaseInfosByRoomIdsRspBuilder*) setEErrCode:(ERROR_CODE_TYPE) value;
-- (SCGetCowBoyRoomBaseInfosByRoomIdsRspBuilder*) clearEErrCode;
+- (SCGetCowBoyRoomTotalReturnsByRoomIdsRspBuilder*) setEErrCode:(ERROR_CODE_TYPE) value;
+- (SCGetCowBoyRoomTotalReturnsByRoomIdsRspBuilder*) clearEErrCode;
 
-- (PBAppendableArray *)lGameRoomId;
-- (SInt64)lGameRoomIdAtIndex:(NSUInteger)index;
-- (SCGetCowBoyRoomBaseInfosByRoomIdsRspBuilder *)addLGameRoomId:(SInt64)value;
-- (SCGetCowBoyRoomBaseInfosByRoomIdsRspBuilder *)setLGameRoomIdArray:(NSArray *)array;
-- (SCGetCowBoyRoomBaseInfosByRoomIdsRspBuilder *)setLGameRoomIdValues:(const SInt64 *)values count:(NSUInteger)count;
-- (SCGetCowBoyRoomBaseInfosByRoomIdsRspBuilder *)clearLGameRoomId;
+- (PBAppendableArray *)vGameRoomId;
+- (SInt64)vGameRoomIdAtIndex:(NSUInteger)index;
+- (SCGetCowBoyRoomTotalReturnsByRoomIdsRspBuilder *)addVGameRoomId:(SInt64)value;
+- (SCGetCowBoyRoomTotalReturnsByRoomIdsRspBuilder *)setVGameRoomIdArray:(NSArray *)array;
+- (SCGetCowBoyRoomTotalReturnsByRoomIdsRspBuilder *)setVGameRoomIdValues:(const SInt64 *)values count:(NSUInteger)count;
+- (SCGetCowBoyRoomTotalReturnsByRoomIdsRspBuilder *)clearVGameRoomId;
 
-- (NSMutableArray *)vCowBoyGameRoomBaseInfos;
-- (CowBoyGameRoomBaseInfo*)vCowBoyGameRoomBaseInfosAtIndex:(NSUInteger)index;
-- (SCGetCowBoyRoomBaseInfosByRoomIdsRspBuilder *)addVCowBoyGameRoomBaseInfos:(CowBoyGameRoomBaseInfo*)value;
-- (SCGetCowBoyRoomBaseInfosByRoomIdsRspBuilder *)setVCowBoyGameRoomBaseInfosArray:(NSArray *)array;
-- (SCGetCowBoyRoomBaseInfosByRoomIdsRspBuilder *)clearVCowBoyGameRoomBaseInfos;
+- (PBAppendableArray *)vTotalReturns;
+- (SInt64)vTotalReturnsAtIndex:(NSUInteger)index;
+- (SCGetCowBoyRoomTotalReturnsByRoomIdsRspBuilder *)addVTotalReturns:(SInt64)value;
+- (SCGetCowBoyRoomTotalReturnsByRoomIdsRspBuilder *)setVTotalReturnsArray:(NSArray *)array;
+- (SCGetCowBoyRoomTotalReturnsByRoomIdsRspBuilder *)setVTotalReturnsValues:(const SInt64 *)values count:(NSUInteger)count;
+- (SCGetCowBoyRoomTotalReturnsByRoomIdsRspBuilder *)clearVTotalReturns;
 @end
 
 @interface CSCancelCallBank : PBGeneratedMessage {

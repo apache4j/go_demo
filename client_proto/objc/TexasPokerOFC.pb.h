@@ -3239,15 +3239,31 @@ BOOL OFC_USER_GAME_STATEIsValidValue(OFC_USER_GAME_STATE value);
 
 @interface SCSitDownOfcGameRoomRsp : PBGeneratedMessage {
 @private
+  BOOL hasLGameRoomId_:1;
+  BOOL hasLCreditCoin_:1;
+  BOOL hasLClubId_:1;
   BOOL hasStOfcGameRoomInfo_:1;
+  BOOL hasStUserBaseInfoNet_:1;
   BOOL hasEErrCode_:1;
+  SInt64 lGameRoomId;
+  SInt64 lCreditCoin;
+  SInt64 lClubId;
   OfcGameRoomInfo* stOfcGameRoomInfo;
+  UserBaseInfoNet* stUserBaseInfoNet;
   ERROR_CODE_TYPE eErrCode;
 }
 - (BOOL) hasEErrCode;
 - (BOOL) hasStOfcGameRoomInfo;
+- (BOOL) hasLGameRoomId;
+- (BOOL) hasStUserBaseInfoNet;
+- (BOOL) hasLCreditCoin;
+- (BOOL) hasLClubId;
 @property (readonly) ERROR_CODE_TYPE eErrCode;
 @property (readonly, strong) OfcGameRoomInfo* stOfcGameRoomInfo;
+@property (readonly) SInt64 lGameRoomId;
+@property (readonly, strong) UserBaseInfoNet* stUserBaseInfoNet;
+@property (readonly) SInt64 lCreditCoin;
+@property (readonly) SInt64 lClubId;
 
 + (SCSitDownOfcGameRoomRsp*) defaultInstance;
 - (SCSitDownOfcGameRoomRsp*) defaultInstance;
@@ -3295,6 +3311,28 @@ BOOL OFC_USER_GAME_STATEIsValidValue(OFC_USER_GAME_STATE value);
 - (SCSitDownOfcGameRoomRspBuilder*) setStOfcGameRoomInfoBuilder:(OfcGameRoomInfoBuilder*) builderForValue;
 - (SCSitDownOfcGameRoomRspBuilder*) mergeStOfcGameRoomInfo:(OfcGameRoomInfo*) value;
 - (SCSitDownOfcGameRoomRspBuilder*) clearStOfcGameRoomInfo;
+
+- (BOOL) hasLGameRoomId;
+- (SInt64) lGameRoomId;
+- (SCSitDownOfcGameRoomRspBuilder*) setLGameRoomId:(SInt64) value;
+- (SCSitDownOfcGameRoomRspBuilder*) clearLGameRoomId;
+
+- (BOOL) hasStUserBaseInfoNet;
+- (UserBaseInfoNet*) stUserBaseInfoNet;
+- (SCSitDownOfcGameRoomRspBuilder*) setStUserBaseInfoNet:(UserBaseInfoNet*) value;
+- (SCSitDownOfcGameRoomRspBuilder*) setStUserBaseInfoNetBuilder:(UserBaseInfoNetBuilder*) builderForValue;
+- (SCSitDownOfcGameRoomRspBuilder*) mergeStUserBaseInfoNet:(UserBaseInfoNet*) value;
+- (SCSitDownOfcGameRoomRspBuilder*) clearStUserBaseInfoNet;
+
+- (BOOL) hasLCreditCoin;
+- (SInt64) lCreditCoin;
+- (SCSitDownOfcGameRoomRspBuilder*) setLCreditCoin:(SInt64) value;
+- (SCSitDownOfcGameRoomRspBuilder*) clearLCreditCoin;
+
+- (BOOL) hasLClubId;
+- (SInt64) lClubId;
+- (SCSitDownOfcGameRoomRspBuilder*) setLClubId:(SInt64) value;
+- (SCSitDownOfcGameRoomRspBuilder*) clearLClubId;
 @end
 
 @interface CSCancelDelegateOfcGameRoom : PBGeneratedMessage {
@@ -3493,12 +3531,16 @@ BOOL OFC_USER_GAME_STATEIsValidValue(OFC_USER_GAME_STATE value);
 @private
   BOOL hasLBuyinTime_:1;
   BOOL hasLGameRoomId_:1;
+  BOOL hasLCreditCoin_:1;
+  BOOL hasLClubId_:1;
   BOOL hasBWaitingBuyinConfirmation_:1;
   BOOL hasStOfcGameRoomInfo_:1;
   BOOL hasStUserBaseInfoNet_:1;
   BOOL hasEErrCode_:1;
   SInt64 lBuyinTime;
   SInt64 lGameRoomId;
+  SInt64 lCreditCoin;
+  SInt64 lClubId;
   SInt32 bWaitingBuyinConfirmation;
   OfcGameRoomInfo* stOfcGameRoomInfo;
   UserBaseInfoNet* stUserBaseInfoNet;
@@ -3510,12 +3552,16 @@ BOOL OFC_USER_GAME_STATEIsValidValue(OFC_USER_GAME_STATE value);
 - (BOOL) hasBWaitingBuyinConfirmation;
 - (BOOL) hasLBuyinTime;
 - (BOOL) hasLGameRoomId;
+- (BOOL) hasLCreditCoin;
+- (BOOL) hasLClubId;
 @property (readonly) ERROR_CODE_TYPE eErrCode;
 @property (readonly, strong) OfcGameRoomInfo* stOfcGameRoomInfo;
 @property (readonly, strong) UserBaseInfoNet* stUserBaseInfoNet;
 @property (readonly) SInt32 bWaitingBuyinConfirmation;
 @property (readonly) SInt64 lBuyinTime;
 @property (readonly) SInt64 lGameRoomId;
+@property (readonly) SInt64 lCreditCoin;
+@property (readonly) SInt64 lClubId;
 
 + (SCOfcBuyBuyInRsp*) defaultInstance;
 - (SCOfcBuyBuyInRsp*) defaultInstance;
@@ -3585,6 +3631,16 @@ BOOL OFC_USER_GAME_STATEIsValidValue(OFC_USER_GAME_STATE value);
 - (SInt64) lGameRoomId;
 - (SCOfcBuyBuyInRspBuilder*) setLGameRoomId:(SInt64) value;
 - (SCOfcBuyBuyInRspBuilder*) clearLGameRoomId;
+
+- (BOOL) hasLCreditCoin;
+- (SInt64) lCreditCoin;
+- (SCOfcBuyBuyInRspBuilder*) setLCreditCoin:(SInt64) value;
+- (SCOfcBuyBuyInRspBuilder*) clearLCreditCoin;
+
+- (BOOL) hasLClubId;
+- (SInt64) lClubId;
+- (SCOfcBuyBuyInRspBuilder*) setLClubId:(SInt64) value;
+- (SCOfcBuyBuyInRspBuilder*) clearLClubId;
 @end
 
 @interface CSSetOfcBuyinControlState : PBGeneratedMessage {
