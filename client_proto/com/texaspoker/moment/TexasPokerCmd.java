@@ -2078,13 +2078,21 @@ public final class TexasPokerCmd {
      */
     Cmd_CSGetCowBoyRoomTotalReturnsByRoomIds(413, 433),
     /**
+     * <code>Cmd_CSSetCurrentBetMultiple = 434;</code>
+     *
+     * <pre>
+     * 查询牛仔最后N手手牌
+     * </pre>
+     */
+    Cmd_CSSetCurrentBetMultiple(414, 434),
+    /**
      * <code>Cmd_SCRegisterRsp = 1001;</code>
      *
      * <pre>
      *用户注册返回包
      * </pre>
      */
-    Cmd_SCRegisterRsp(414, 1001),
+    Cmd_SCRegisterRsp(415, 1001),
     /**
      * <code>Cmd_SCUploadPhoneNumberRsp = 1002;</code>
      *
@@ -2092,7 +2100,7 @@ public final class TexasPokerCmd {
      *用户登录返回包
      * </pre>
      */
-    Cmd_SCUploadPhoneNumberRsp(415, 1002),
+    Cmd_SCUploadPhoneNumberRsp(416, 1002),
     /**
      * <code>Cmd_SCUploadVerifyCodeRsp = 1003;</code>
      *
@@ -2100,7 +2108,7 @@ public final class TexasPokerCmd {
      *获取大厅信息返回包
      * </pre>
      */
-    Cmd_SCUploadVerifyCodeRsp(416, 1003),
+    Cmd_SCUploadVerifyCodeRsp(417, 1003),
     /**
      * <code>Cmd_SCLoginWeiboRsp = 1004;</code>
      *
@@ -2108,7 +2116,7 @@ public final class TexasPokerCmd {
      *进入房间返回包
      * </pre>
      */
-    Cmd_SCLoginWeiboRsp(417, 1004),
+    Cmd_SCLoginWeiboRsp(418, 1004),
     /**
      * <code>Cmd_SCLoginRsp = 1005;</code>
      *
@@ -2116,7 +2124,7 @@ public final class TexasPokerCmd {
      *房间返回包
      * </pre>
      */
-    Cmd_SCLoginRsp(418, 1005),
+    Cmd_SCLoginRsp(419, 1005),
     /**
      * <code>Cmd_SCGetGameInfoRsp = 1007;</code>
      *
@@ -2124,7 +2132,7 @@ public final class TexasPokerCmd {
      *版本更新
      * </pre>
      */
-    Cmd_SCGetGameInfoRsp(419, 1007),
+    Cmd_SCGetGameInfoRsp(420, 1007),
     /**
      * <code>Cmd_SCUploadFriendRelationRsp = 1008;</code>
      *
@@ -2132,7 +2140,7 @@ public final class TexasPokerCmd {
      *游戏开始的握手
      * </pre>
      */
-    Cmd_SCUploadFriendRelationRsp(420, 1008),
+    Cmd_SCUploadFriendRelationRsp(421, 1008),
     /**
      * <code>Cmd_SCGetFriendStatusRsp = 1009;</code>
      *
@@ -2140,7 +2148,7 @@ public final class TexasPokerCmd {
      *创建游戏房间回包
      * </pre>
      */
-    Cmd_SCGetFriendStatusRsp(421, 1009),
+    Cmd_SCGetFriendStatusRsp(422, 1009),
     /**
      * <code>Cmd_SCInviteActionRsp = 1010;</code>
      *
@@ -2148,7 +2156,7 @@ public final class TexasPokerCmd {
      *开始玩游戏回包
      * </pre>
      */
-    Cmd_SCInviteActionRsp(422, 1010),
+    Cmd_SCInviteActionRsp(423, 1010),
     /**
      * <code>Cmd_SCHelloRsp = 1011;</code>
      *
@@ -2156,407 +2164,407 @@ public final class TexasPokerCmd {
      *hello包回包，用于网络状态的检测
      * </pre>
      */
-    Cmd_SCHelloRsp(423, 1011),
+    Cmd_SCHelloRsp(424, 1011),
     /**
      * <code>Cmd_SCUpdateRsp = 1012;</code>
      */
-    Cmd_SCUpdateRsp(424, 1012),
+    Cmd_SCUpdateRsp(425, 1012),
     /**
      * <code>Cmd_SCQuickLoginRsp = 1013;</code>
      */
-    Cmd_SCQuickLoginRsp(425, 1013),
+    Cmd_SCQuickLoginRsp(426, 1013),
     /**
      * <code>Cmd_SCUploadPhoneBookRsp = 1014;</code>
      */
-    Cmd_SCUploadPhoneBookRsp(426, 1014),
+    Cmd_SCUploadPhoneBookRsp(427, 1014),
     /**
      * <code>Cmd_SCCreateChatRoomRsp = 1015;</code>
      */
-    Cmd_SCCreateChatRoomRsp(427, 1015),
+    Cmd_SCCreateChatRoomRsp(428, 1015),
     /**
      * <code>Cmd_SCCreateGameRoomRsp = 1016;</code>
      */
-    Cmd_SCCreateGameRoomRsp(428, 1016),
+    Cmd_SCCreateGameRoomRsp(429, 1016),
     /**
      * <code>Cmd_SCGetFrontPageInfoRsp = 1017;</code>
      */
-    Cmd_SCGetFrontPageInfoRsp(429, 1017),
+    Cmd_SCGetFrontPageInfoRsp(430, 1017),
     /**
      * <code>Cmd_SCGetChatRoomInfoByRoomIDRsp = 1018;</code>
      */
-    Cmd_SCGetChatRoomInfoByRoomIDRsp(430, 1018),
+    Cmd_SCGetChatRoomInfoByRoomIDRsp(431, 1018),
     /**
      * <code>Cmd_SCGetChatRoomInfosByUuidRsp = 1019;</code>
      */
-    Cmd_SCGetChatRoomInfosByUuidRsp(431, 1019),
+    Cmd_SCGetChatRoomInfosByUuidRsp(432, 1019),
     /**
      * <code>Cmd_SCSendMsgRsp = 1021;</code>
      */
-    Cmd_SCSendMsgRsp(432, 1021),
+    Cmd_SCSendMsgRsp(433, 1021),
     /**
      * <code>Cmd_CSPushMsgRsp = 1022;</code>
      */
-    Cmd_CSPushMsgRsp(433, 1022),
+    Cmd_CSPushMsgRsp(434, 1022),
     /**
      * <code>Cmd_CSSystemFriendMsgRsp = 1023;</code>
      */
-    Cmd_CSSystemFriendMsgRsp(434, 1023),
+    Cmd_CSSystemFriendMsgRsp(435, 1023),
     /**
      * <code>Cmd_CSSystemChatRoomMsgRsp = 1024;</code>
      */
-    Cmd_CSSystemChatRoomMsgRsp(435, 1024),
+    Cmd_CSSystemChatRoomMsgRsp(436, 1024),
     /**
      * <code>Cmd_CSSystemGameRoomMsgRsp = 1025;</code>
      */
-    Cmd_CSSystemGameRoomMsgRsp(436, 1025),
+    Cmd_CSSystemGameRoomMsgRsp(437, 1025),
     /**
      * <code>Cmd_SCReconnectRsp = 1026;</code>
      */
-    Cmd_SCReconnectRsp(437, 1026),
+    Cmd_SCReconnectRsp(438, 1026),
     /**
      * <code>Cmd_SCEnterGameRoomRsp = 1027;</code>
      */
-    Cmd_SCEnterGameRoomRsp(438, 1027),
+    Cmd_SCEnterGameRoomRsp(439, 1027),
     /**
      * <code>Cmd_SCRemoveFriendRsp = 1028;</code>
      */
-    Cmd_SCRemoveFriendRsp(439, 1028),
+    Cmd_SCRemoveFriendRsp(440, 1028),
     /**
      * <code>Cmd_SCSearchFriendRsp = 1029;</code>
      */
-    Cmd_SCSearchFriendRsp(440, 1029),
+    Cmd_SCSearchFriendRsp(441, 1029),
     /**
      * <code>Cmd_SCFeedbackRsp = 1030;</code>
      */
-    Cmd_SCFeedbackRsp(441, 1030),
+    Cmd_SCFeedbackRsp(442, 1030),
     /**
      * <code>Cmd_SCSetChatRoomUserRsp = 1031;</code>
      */
-    Cmd_SCSetChatRoomUserRsp(442, 1031),
+    Cmd_SCSetChatRoomUserRsp(443, 1031),
     /**
      * <code>Cmd_SCAddChatRoomUserRsp = 1032;</code>
      */
-    Cmd_SCAddChatRoomUserRsp(443, 1032),
+    Cmd_SCAddChatRoomUserRsp(444, 1032),
     /**
      * <code>Cmd_SCRemoveChatRoomUserRsp = 1033;</code>
      */
-    Cmd_SCRemoveChatRoomUserRsp(444, 1033),
+    Cmd_SCRemoveChatRoomUserRsp(445, 1033),
     /**
      * <code>Cmd_SCSetChatRoomInfoRsp = 1034;</code>
      */
-    Cmd_SCSetChatRoomInfoRsp(445, 1034),
+    Cmd_SCSetChatRoomInfoRsp(446, 1034),
     /**
      * <code>Cmd_SCUploadIconRsp = 1035;</code>
      */
-    Cmd_SCUploadIconRsp(446, 1035),
+    Cmd_SCUploadIconRsp(447, 1035),
     /**
      * <code>Cmd_SCSetUserInfoRsp = 1036;</code>
      */
-    Cmd_SCSetUserInfoRsp(447, 1036),
+    Cmd_SCSetUserInfoRsp(448, 1036),
     /**
      * <code>Cmd_SCGameActionRsp = 1037;</code>
      */
-    Cmd_SCGameActionRsp(448, 1037),
+    Cmd_SCGameActionRsp(449, 1037),
     /**
      * <code>Cmd_CSGameRoomStateChangeRsp = 1038;</code>
      */
-    Cmd_CSGameRoomStateChangeRsp(449, 1038),
+    Cmd_CSGameRoomStateChangeRsp(450, 1038),
     /**
      * <code>Cmd_SCLeaveChatRoomRsp = 1039;</code>
      */
-    Cmd_SCLeaveChatRoomRsp(450, 1039),
+    Cmd_SCLeaveChatRoomRsp(451, 1039),
     /**
      * <code>Cmd_SCLeaveGameRoomRsp = 1040;</code>
      */
-    Cmd_SCLeaveGameRoomRsp(451, 1040),
+    Cmd_SCLeaveGameRoomRsp(452, 1040),
     /**
      * <code>Cmd_SCKickUserGameRoomRsp = 1041;</code>
      */
-    Cmd_SCKickUserGameRoomRsp(452, 1041),
+    Cmd_SCKickUserGameRoomRsp(453, 1041),
     /**
      * <code>Cmd_SCRemoveChatRoomRsp = 1042;</code>
      */
-    Cmd_SCRemoveChatRoomRsp(453, 1042),
+    Cmd_SCRemoveChatRoomRsp(454, 1042),
     /**
      * <code>Cmd_SCGetCoinStoreListRsp = 1043;</code>
      */
-    Cmd_SCGetCoinStoreListRsp(454, 1043),
+    Cmd_SCGetCoinStoreListRsp(455, 1043),
     /**
      * <code>Cmd_SCBuyCoinRsp = 1044;</code>
      */
-    Cmd_SCBuyCoinRsp(455, 1044),
+    Cmd_SCBuyCoinRsp(456, 1044),
     /**
      * <code>Cmd_SCGetSellingItemListRsp = 1045;</code>
      */
-    Cmd_SCGetSellingItemListRsp(456, 1045),
+    Cmd_SCGetSellingItemListRsp(457, 1045),
     /**
      * <code>Cmd_SCBuySellingItemRsp = 1046;</code>
      */
-    Cmd_SCBuySellingItemRsp(457, 1046),
+    Cmd_SCBuySellingItemRsp(458, 1046),
     /**
      * <code>Cmd_SCGetItemListRsp = 1047;</code>
      */
-    Cmd_SCGetItemListRsp(458, 1047),
+    Cmd_SCGetItemListRsp(459, 1047),
     /**
      * <code>Cmd_SCGetDefaultSettingRsp = 1048;</code>
      */
-    Cmd_SCGetDefaultSettingRsp(459, 1048),
+    Cmd_SCGetDefaultSettingRsp(460, 1048),
     /**
      * <code>Cmd_SCSitDownRsp = 1049;</code>
      */
-    Cmd_SCSitDownRsp(460, 1049),
+    Cmd_SCSitDownRsp(461, 1049),
     /**
      * <code>Cmd_SCStandUpRsp = 1050;</code>
      */
-    Cmd_SCStandUpRsp(461, 1050),
+    Cmd_SCStandUpRsp(462, 1050),
     /**
      * <code>Cmd_SCSaveFavoriteRsp = 1053;</code>
      */
-    Cmd_SCSaveFavoriteRsp(462, 1053),
+    Cmd_SCSaveFavoriteRsp(463, 1053),
     /**
      * <code>Cmd_SCGetFavoriteListRsp = 1054;</code>
      */
-    Cmd_SCGetFavoriteListRsp(463, 1054),
+    Cmd_SCGetFavoriteListRsp(464, 1054),
     /**
      * <code>Cmd_CSSystemMsgRsp = 1055;</code>
      */
-    Cmd_CSSystemMsgRsp(464, 1055),
+    Cmd_CSSystemMsgRsp(465, 1055),
     /**
      * <code>Cmd_SCRemoveBillRsp = 1056;</code>
      */
-    Cmd_SCRemoveBillRsp(465, 1056),
+    Cmd_SCRemoveBillRsp(466, 1056),
     /**
      * <code>Cmd_SCRemoveFavoriteRsp = 1057;</code>
      */
-    Cmd_SCRemoveFavoriteRsp(466, 1057),
+    Cmd_SCRemoveFavoriteRsp(467, 1057),
     /**
      * <code>Cmd_SCLoginRewardRsp = 1058;</code>
      */
-    Cmd_SCLoginRewardRsp(467, 1058),
+    Cmd_SCLoginRewardRsp(468, 1058),
     /**
      * <code>Cmd_SCGetLoginRewardRsp = 1059;</code>
      */
-    Cmd_SCGetLoginRewardRsp(468, 1059),
+    Cmd_SCGetLoginRewardRsp(469, 1059),
     /**
      * <code>Cmd_SCShareOutRsp = 1060;</code>
      */
-    Cmd_SCShareOutRsp(469, 1060),
+    Cmd_SCShareOutRsp(470, 1060),
     /**
      * <code>Cmd_SCStartGameRsp = 1062;</code>
      */
-    Cmd_SCStartGameRsp(470, 1062),
+    Cmd_SCStartGameRsp(471, 1062),
     /**
      * <code>Cmd_SCLogoutRsp = 1063;</code>
      */
-    Cmd_SCLogoutRsp(471, 1063),
+    Cmd_SCLogoutRsp(472, 1063),
     /**
      * <code>Cmd_SCResetPwdUploadPhonenumberRsp = 1065;</code>
      */
-    Cmd_SCResetPwdUploadPhonenumberRsp(472, 1065),
+    Cmd_SCResetPwdUploadPhonenumberRsp(473, 1065),
     /**
      * <code>Cmd_SCResetPwdVerifyCodeRsp = 1066;</code>
      */
-    Cmd_SCResetPwdVerifyCodeRsp(473, 1066),
+    Cmd_SCResetPwdVerifyCodeRsp(474, 1066),
     /**
      * <code>Cmd_SCGetGameRoomInfoByRoomIDRsp = 1067;</code>
      */
-    Cmd_SCGetGameRoomInfoByRoomIDRsp(474, 1067),
+    Cmd_SCGetGameRoomInfoByRoomIDRsp(475, 1067),
     /**
      * <code>Cmd_SCSaveFavoriteUrlRsp = 1068;</code>
      */
-    Cmd_SCSaveFavoriteUrlRsp(475, 1068),
+    Cmd_SCSaveFavoriteUrlRsp(476, 1068),
     /**
      * <code>Cmd_SCRegetVerifyCodeRsp = 1069;</code>
      */
-    Cmd_SCRegetVerifyCodeRsp(476, 1069),
+    Cmd_SCRegetVerifyCodeRsp(477, 1069),
     /**
      * <code>Cmd_SCSetChatInfoSettingRsp = 1070;</code>
      */
-    Cmd_SCSetChatInfoSettingRsp(477, 1070),
+    Cmd_SCSetChatInfoSettingRsp(478, 1070),
     /**
      * <code>Cmd_SCSetUserInfoSettingRsp = 1071;</code>
      */
-    Cmd_SCSetUserInfoSettingRsp(478, 1071),
+    Cmd_SCSetUserInfoSettingRsp(479, 1071),
     /**
      * <code>Cmd_SCSendMsgToAllRsp = 1072;</code>
      */
-    Cmd_SCSendMsgToAllRsp(479, 1072),
+    Cmd_SCSendMsgToAllRsp(480, 1072),
     /**
      * <code>Cmd_SCAddFriendRsp = 1073;</code>
      */
-    Cmd_SCAddFriendRsp(480, 1073),
+    Cmd_SCAddFriendRsp(481, 1073),
     /**
      * <code>Cmd_SCUploadChatRoomIconRsp = 1074;</code>
      */
-    Cmd_SCUploadChatRoomIconRsp(481, 1074),
+    Cmd_SCUploadChatRoomIconRsp(482, 1074),
     /**
      * <code>Cmd_SCGetBillInfoByRoomIDRsp = 1075;</code>
      */
-    Cmd_SCGetBillInfoByRoomIDRsp(482, 1075),
+    Cmd_SCGetBillInfoByRoomIDRsp(483, 1075),
     /**
      * <code>Cmd_SCCreateOfflineGameRsp = 1076;</code>
      */
-    Cmd_SCCreateOfflineGameRsp(483, 1076),
+    Cmd_SCCreateOfflineGameRsp(484, 1076),
     /**
      * <code>Cmd_CSSystemOfflineGameRoomMsgRsp = 1077;</code>
      */
-    Cmd_CSSystemOfflineGameRoomMsgRsp(484, 1077),
+    Cmd_CSSystemOfflineGameRoomMsgRsp(485, 1077),
     /**
      * <code>Cmd_SCJoinOfflineGameRoomRsp = 1078;</code>
      */
-    Cmd_SCJoinOfflineGameRoomRsp(485, 1078),
+    Cmd_SCJoinOfflineGameRoomRsp(486, 1078),
     /**
      * <code>Cmd_SCUnJoinOfflineGameRoomRsp = 1079;</code>
      */
-    Cmd_SCUnJoinOfflineGameRoomRsp(486, 1079),
+    Cmd_SCUnJoinOfflineGameRoomRsp(487, 1079),
     /**
      * <code>Cmd_SCOverOfflineGameRoomRsp = 1080;</code>
      */
-    Cmd_SCOverOfflineGameRoomRsp(487, 1080),
+    Cmd_SCOverOfflineGameRoomRsp(488, 1080),
     /**
      * <code>Cmd_SCCancelOfflineGameRoomRsp = 1081;</code>
      */
-    Cmd_SCCancelOfflineGameRoomRsp(488, 1081),
+    Cmd_SCCancelOfflineGameRoomRsp(489, 1081),
     /**
      * <code>Cmd_SCChangeOfflineGameRoomRsp = 1082;</code>
      */
-    Cmd_SCChangeOfflineGameRoomRsp(489, 1082),
+    Cmd_SCChangeOfflineGameRoomRsp(490, 1082),
     /**
      * <code>Cmd_SCGetOfflineOverGameInfoRsp = 1083;</code>
      */
-    Cmd_SCGetOfflineOverGameInfoRsp(490, 1083),
+    Cmd_SCGetOfflineOverGameInfoRsp(491, 1083),
     /**
      * <code>Cmd_SCUseItemRsp = 1084;</code>
      */
-    Cmd_SCUseItemRsp(491, 1084),
+    Cmd_SCUseItemRsp(492, 1084),
     /**
      * <code>Cmd_CSUseItemPushMsgRsp = 1085;</code>
      */
-    Cmd_CSUseItemPushMsgRsp(492, 1085),
+    Cmd_CSUseItemPushMsgRsp(493, 1085),
     /**
      * <code>Cmd_SCAdminAddCoinRsp = 10086;</code>
      */
-    Cmd_SCAdminAddCoinRsp(493, 10086),
+    Cmd_SCAdminAddCoinRsp(494, 10086),
     /**
      * <code>Cmd_SCCreateClubRsp = 10087;</code>
      */
-    Cmd_SCCreateClubRsp(494, 10087),
+    Cmd_SCCreateClubRsp(495, 10087),
     /**
      * <code>Cmd_SCEnterClubRsp = 10088;</code>
      */
-    Cmd_SCEnterClubRsp(495, 10088),
+    Cmd_SCEnterClubRsp(496, 10088),
     /**
      * <code>Cmd_SCClubActionRsp = 10089;</code>
      */
-    Cmd_SCClubActionRsp(496, 10089),
+    Cmd_SCClubActionRsp(497, 10089),
     /**
      * <code>Cmd_CSSystemClubMsgRsp = 10090;</code>
      */
-    Cmd_CSSystemClubMsgRsp(497, 10090),
+    Cmd_CSSystemClubMsgRsp(498, 10090),
     /**
      * <code>Cmd_SCSearchClubRsp = 10091;</code>
      */
-    Cmd_SCSearchClubRsp(498, 10091),
+    Cmd_SCSearchClubRsp(499, 10091),
     /**
      * <code>Cmd_SCGetClubsByLocationRsp = 10092;</code>
      */
-    Cmd_SCGetClubsByLocationRsp(499, 10092),
+    Cmd_SCGetClubsByLocationRsp(500, 10092),
     /**
      * <code>Cmd_SCGetHotClubsRsp = 10093;</code>
      */
-    Cmd_SCGetHotClubsRsp(500, 10093),
+    Cmd_SCGetHotClubsRsp(501, 10093),
     /**
      * <code>Cmd_SCSetClubInfoRsp = 10094;</code>
      */
-    Cmd_SCSetClubInfoRsp(501, 10094),
+    Cmd_SCSetClubInfoRsp(502, 10094),
     /**
      * <code>Cmd_SCSetClubUserLevelRsp = 10095;</code>
      */
-    Cmd_SCSetClubUserLevelRsp(502, 10095),
+    Cmd_SCSetClubUserLevelRsp(503, 10095),
     /**
      * <code>Cmd_SCUploadClubIConRsp = 10096;</code>
      */
-    Cmd_SCUploadClubIConRsp(503, 10096),
+    Cmd_SCUploadClubIConRsp(504, 10096),
     /**
      * <code>Cmd_SCUploadClubCoverRsp = 10097;</code>
      */
-    Cmd_SCUploadClubCoverRsp(504, 10097),
+    Cmd_SCUploadClubCoverRsp(505, 10097),
     /**
      * <code>Cmd_SCGetMyClubsRsp = 10098;</code>
      */
-    Cmd_SCGetMyClubsRsp(505, 10098),
+    Cmd_SCGetMyClubsRsp(506, 10098),
     /**
      * <code>Cmd_SCSetClubSettingRsp = 10099;</code>
      */
-    Cmd_SCSetClubSettingRsp(506, 10099),
+    Cmd_SCSetClubSettingRsp(507, 10099),
     /**
      * <code>Cmd_SCQuitClubRsp = 10100;</code>
      */
-    Cmd_SCQuitClubRsp(507, 10100),
+    Cmd_SCQuitClubRsp(508, 10100),
     /**
      * <code>Cmd_SCSetClubFundRsp = 10101;</code>
      */
-    Cmd_SCSetClubFundRsp(508, 10101),
+    Cmd_SCSetClubFundRsp(509, 10101),
     /**
      * <code>Cmd_SCGetClubByClubIDRsp = 10102;</code>
      */
-    Cmd_SCGetClubByClubIDRsp(509, 10102),
+    Cmd_SCGetClubByClubIDRsp(510, 10102),
     /**
      * <code>Cmd_SCGetFundBillInfosRsp = 10103;</code>
      */
-    Cmd_SCGetFundBillInfosRsp(510, 10103),
+    Cmd_SCGetFundBillInfosRsp(511, 10103),
     /**
      * <code>Cmd_SCUploadSGScoreRsp = 10104;</code>
      */
-    Cmd_SCUploadSGScoreRsp(511, 10104),
+    Cmd_SCUploadSGScoreRsp(512, 10104),
     /**
      * <code>Cmd_SCDeleteClubCoverRsp = 10105;</code>
      */
-    Cmd_SCDeleteClubCoverRsp(512, 10105),
+    Cmd_SCDeleteClubCoverRsp(513, 10105),
     /**
      * <code>Cmd_SCGetClubInfoByUuidRsp = 10106;</code>
      */
-    Cmd_SCGetClubInfoByUuidRsp(513, 10106),
+    Cmd_SCGetClubInfoByUuidRsp(514, 10106),
     /**
      * <code>Cmd_SCUploadUserCoverRsp = 10107;</code>
      */
-    Cmd_SCUploadUserCoverRsp(514, 10107),
+    Cmd_SCUploadUserCoverRsp(515, 10107),
     /**
      * <code>Cmd_SCDeleteUserCoverRsp = 10108;</code>
      */
-    Cmd_SCDeleteUserCoverRsp(515, 10108),
+    Cmd_SCDeleteUserCoverRsp(516, 10108),
     /**
      * <code>Cmd_SCGetChatRoomUsersByRoomIDRsp = 10109;</code>
      */
-    Cmd_SCGetChatRoomUsersByRoomIDRsp(516, 10109),
+    Cmd_SCGetChatRoomUsersByRoomIDRsp(517, 10109),
     /**
      * <code>Cmd_SCGetChatRoomGamesByRoomIDRsp = 10110;</code>
      */
-    Cmd_SCGetChatRoomGamesByRoomIDRsp(517, 10110),
+    Cmd_SCGetChatRoomGamesByRoomIDRsp(518, 10110),
     /**
      * <code>Cmd_SCGetClubUsersByClubIDRsp = 10111;</code>
      */
-    Cmd_SCGetClubUsersByClubIDRsp(518, 10111),
+    Cmd_SCGetClubUsersByClubIDRsp(519, 10111),
     /**
      * <code>Cmd_SCGetClubGamesByClubIDRsp = 10112;</code>
      */
-    Cmd_SCGetClubGamesByClubIDRsp(519, 10112),
+    Cmd_SCGetClubGamesByClubIDRsp(520, 10112),
     /**
      * <code>Cmd_SCGetClubBaseInfoByClubIDRsp = 10113;</code>
      */
-    Cmd_SCGetClubBaseInfoByClubIDRsp(520, 10113),
+    Cmd_SCGetClubBaseInfoByClubIDRsp(521, 10113),
     /**
      * <code>Cmd_SCGetFrontPageInfoV2Rsp = 10114;</code>
      */
-    Cmd_SCGetFrontPageInfoV2Rsp(521, 10114),
+    Cmd_SCGetFrontPageInfoV2Rsp(522, 10114),
     /**
      * <code>Cmd_SCGetRecommendClubsRsp = 10115;</code>
      */
-    Cmd_SCGetRecommendClubsRsp(522, 10115),
+    Cmd_SCGetRecommendClubsRsp(523, 10115),
     /**
      * <code>Cmd_SCUseDelayItemRsp = 10116;</code>
      */
-    Cmd_SCUseDelayItemRsp(523, 10116),
+    Cmd_SCUseDelayItemRsp(524, 10116),
     /**
      * <code>Cmd_SCGetAllBannerInfoRsp = 10117;</code>
      *
@@ -2564,7 +2572,7 @@ public final class TexasPokerCmd {
      *获取所有的宣传信息回包
      * </pre>
      */
-    Cmd_SCGetAllBannerInfoRsp(524, 10117),
+    Cmd_SCGetAllBannerInfoRsp(525, 10117),
     /**
      * <code>Cmd_SCSetBannerInfoRsp = 10118;</code>
      *
@@ -2572,7 +2580,7 @@ public final class TexasPokerCmd {
      *设置宣传信息回包
      * </pre>
      */
-    Cmd_SCSetBannerInfoRsp(525, 10118),
+    Cmd_SCSetBannerInfoRsp(526, 10118),
     /**
      * <code>Cmd_SCGetAllRecommendUserInfoRsp = 10119;</code>
      *
@@ -2580,7 +2588,7 @@ public final class TexasPokerCmd {
      *获取所有推荐用户回包
      * </pre>
      */
-    Cmd_SCGetAllRecommendUserInfoRsp(526, 10119),
+    Cmd_SCGetAllRecommendUserInfoRsp(527, 10119),
     /**
      * <code>Cmd_SCSetRecommendUserRsp = 10120;</code>
      *
@@ -2588,7 +2596,7 @@ public final class TexasPokerCmd {
      *设置推荐用户回包
      * </pre>
      */
-    Cmd_SCSetRecommendUserRsp(527, 10120),
+    Cmd_SCSetRecommendUserRsp(528, 10120),
     /**
      * <code>Cmd_SCSearchUserRsp = 10121;</code>
      *
@@ -2596,623 +2604,623 @@ public final class TexasPokerCmd {
      *搜索用户回包
      * </pre>
      */
-    Cmd_SCSearchUserRsp(528, 10121),
+    Cmd_SCSearchUserRsp(529, 10121),
     /**
      * <code>Cmd_SCShowCardRsp = 10122;</code>
      */
-    Cmd_SCShowCardRsp(529, 10122),
+    Cmd_SCShowCardRsp(530, 10122),
     /**
      * <code>Cmd_SCGameActionV3Rsp = 10123;</code>
      */
-    Cmd_SCGameActionV3Rsp(530, 10123),
+    Cmd_SCGameActionV3Rsp(531, 10123),
     /**
      * <code>Cmd_SCCreateQuickGameRoomRsp = 10124;</code>
      */
-    Cmd_SCCreateQuickGameRoomRsp(531, 10124),
+    Cmd_SCCreateQuickGameRoomRsp(532, 10124),
     /**
      * <code>Cmd_SCEnterQuickGameRoomRsp = 10125;</code>
      */
-    Cmd_SCEnterQuickGameRoomRsp(532, 10125),
+    Cmd_SCEnterQuickGameRoomRsp(533, 10125),
     /**
      * <code>Cmd_SCStandUpV3Rsp = 10126;</code>
      */
-    Cmd_SCStandUpV3Rsp(533, 10126),
+    Cmd_SCStandUpV3Rsp(534, 10126),
     /**
      * <code>Cmd_SCStartQuickRoomGameRsp = 10127;</code>
      */
-    Cmd_SCStartQuickRoomGameRsp(534, 10127),
+    Cmd_SCStartQuickRoomGameRsp(535, 10127),
     /**
      * <code>Cmd_SCGetQuickGameRoomRsp = 10128;</code>
      */
-    Cmd_SCGetQuickGameRoomRsp(535, 10128),
+    Cmd_SCGetQuickGameRoomRsp(536, 10128),
     /**
      * <code>Cmd_SCGiveMoneyRsp = 10129;</code>
      */
-    Cmd_SCGiveMoneyRsp(536, 10129),
+    Cmd_SCGiveMoneyRsp(537, 10129),
     /**
      * <code>Cmd_CSGiveMoneyPushMsgRsp = 10130;</code>
      */
-    Cmd_CSGiveMoneyPushMsgRsp(537, 10130),
+    Cmd_CSGiveMoneyPushMsgRsp(538, 10130),
     /**
      * <code>Cmd_SCQuitQuickGameRoomRsp = 10131;</code>
      */
-    Cmd_SCQuitQuickGameRoomRsp(538, 10131),
+    Cmd_SCQuitQuickGameRoomRsp(539, 10131),
     /**
      * <code>Cmd_CSSystemQuickGameRoomMsgRsp = 10132;</code>
      */
-    Cmd_CSSystemQuickGameRoomMsgRsp(539, 10132),
+    Cmd_CSSystemQuickGameRoomMsgRsp(540, 10132),
     /**
      * <code>Cmd_SCGetFrontPageInfoV3Rsp = 10133;</code>
      */
-    Cmd_SCGetFrontPageInfoV3Rsp(540, 10133),
+    Cmd_SCGetFrontPageInfoV3Rsp(541, 10133),
     /**
      * <code>Cmd_SCGetBannerInfosRsp = 10134;</code>
      */
-    Cmd_SCGetBannerInfosRsp(541, 10134),
+    Cmd_SCGetBannerInfosRsp(542, 10134),
     /**
      * <code>Cmd_SCAdminAddClubFundRsp = 10135;</code>
      */
-    Cmd_SCAdminAddClubFundRsp(542, 10135),
+    Cmd_SCAdminAddClubFundRsp(543, 10135),
     /**
      * <code>Cmd_SCGetUserInfoV3Rsp = 10137;</code>
      */
-    Cmd_SCGetUserInfoV3Rsp(543, 10137),
+    Cmd_SCGetUserInfoV3Rsp(544, 10137),
     /**
      * <code>Cmd_SCGetSystemMsgsRsp = 10138;</code>
      */
-    Cmd_SCGetSystemMsgsRsp(544, 10138),
+    Cmd_SCGetSystemMsgsRsp(545, 10138),
     /**
      * <code>Cmd_SCGetSystemMsgByIDRsp = 10139;</code>
      */
-    Cmd_SCGetSystemMsgByIDRsp(545, 10139),
+    Cmd_SCGetSystemMsgByIDRsp(546, 10139),
     /**
      * <code>Cmd_SCGetBenefitsRsp = 10140;</code>
      */
-    Cmd_SCGetBenefitsRsp(546, 10140),
+    Cmd_SCGetBenefitsRsp(547, 10140),
     /**
      * <code>Cmd_SCGetSystemMsgsByTypeCMSRsp = 10141;</code>
      */
-    Cmd_SCGetSystemMsgsByTypeCMSRsp(547, 10141),
+    Cmd_SCGetSystemMsgsByTypeCMSRsp(548, 10141),
     /**
      * <code>Cmd_SCGetSystemMsgByIDCMSRsp = 10142;</code>
      */
-    Cmd_SCGetSystemMsgByIDCMSRsp(548, 10142),
+    Cmd_SCGetSystemMsgByIDCMSRsp(549, 10142),
     /**
      * <code>Cmd_SCSendSystemMsgCMSRsp = 10143;</code>
      */
-    Cmd_SCSendSystemMsgCMSRsp(549, 10143),
+    Cmd_SCSendSystemMsgCMSRsp(550, 10143),
     /**
      * <code>Cmd_SCAddClubMaxMemberRsp = 10144;</code>
      */
-    Cmd_SCAddClubMaxMemberRsp(550, 10144),
+    Cmd_SCAddClubMaxMemberRsp(551, 10144),
     /**
      * <code>Cmd_SCAddClubFundRsp = 10145;</code>
      */
-    Cmd_SCAddClubFundRsp(551, 10145),
+    Cmd_SCAddClubFundRsp(552, 10145),
     /**
      * <code>Cmd_SCGetClubSellingItemsRsp = 10146;</code>
      */
-    Cmd_SCGetClubSellingItemsRsp(552, 10146),
+    Cmd_SCGetClubSellingItemsRsp(553, 10146),
     /**
      * <code>Cmd_SCBuyNicknameRsp = 10147;</code>
      */
-    Cmd_SCBuyNicknameRsp(553, 10147),
+    Cmd_SCBuyNicknameRsp(554, 10147),
     /**
      * <code>Cmd_SCCheckNicknameStatusRsp = 10148;</code>
      */
-    Cmd_SCCheckNicknameStatusRsp(554, 10148),
+    Cmd_SCCheckNicknameStatusRsp(555, 10148),
     /**
      * <code>Cmd_SCResetBuyinRatioRsp = 10149;</code>
      */
-    Cmd_SCResetBuyinRatioRsp(555, 10149),
+    Cmd_SCResetBuyinRatioRsp(556, 10149),
     /**
      * <code>Cmd_SCGetUserBaseInfoRsp = 10150;</code>
      */
-    Cmd_SCGetUserBaseInfoRsp(556, 10150),
+    Cmd_SCGetUserBaseInfoRsp(557, 10150),
     /**
      * <code>Cmd_SCSaveFavoriteV2Rsp = 10151;</code>
      */
-    Cmd_SCSaveFavoriteV2Rsp(557, 10151),
+    Cmd_SCSaveFavoriteV2Rsp(558, 10151),
     /**
      * <code>Cmd_SCGetFavoriteListV2Rsp = 10152;</code>
      */
-    Cmd_SCGetFavoriteListV2Rsp(558, 10152),
+    Cmd_SCGetFavoriteListV2Rsp(559, 10152),
     /**
      * <code>Cmd_SCGetLastPokerHandResultRsp = 10153;</code>
      */
-    Cmd_SCGetLastPokerHandResultRsp(559, 10153),
+    Cmd_SCGetLastPokerHandResultRsp(560, 10153),
     /**
      * <code>Cmd_SCGetAllPokerHistoryRsp = 10154;</code>
      */
-    Cmd_SCGetAllPokerHistoryRsp(560, 10154),
+    Cmd_SCGetAllPokerHistoryRsp(561, 10154),
     /**
      * <code>Cmd_SCRemoveFavoriteV2Rsp = 10155;</code>
      */
-    Cmd_SCRemoveFavoriteV2Rsp(561, 10155),
+    Cmd_SCRemoveFavoriteV2Rsp(562, 10155),
     /**
      * <code>Cmd_SCRenameFavoriteRsp = 10156;</code>
      */
-    Cmd_SCRenameFavoriteRsp(562, 10156),
+    Cmd_SCRenameFavoriteRsp(563, 10156),
     /**
      * <code>Cmd_CSBuyinControlMsgRsp = 10157;</code>
      */
-    Cmd_CSBuyinControlMsgRsp(563, 10157),
+    Cmd_CSBuyinControlMsgRsp(564, 10157),
     /**
      * <code>Cmd_SCBuyinActionRsp = 10158;</code>
      */
-    Cmd_SCBuyinActionRsp(564, 10158),
+    Cmd_SCBuyinActionRsp(565, 10158),
     /**
      * <code>Cmd_SCSetBuyinControlStateRsp = 10159;</code>
      */
-    Cmd_SCSetBuyinControlStateRsp(565, 10159),
+    Cmd_SCSetBuyinControlStateRsp(566, 10159),
     /**
      * <code>Cmd_SCPauseGameRsp = 10160;</code>
      */
-    Cmd_SCPauseGameRsp(566, 10160),
+    Cmd_SCPauseGameRsp(567, 10160),
     /**
      * <code>Cmd_SCGetAllBuyinControlsRsp = 10162;</code>
      */
-    Cmd_SCGetAllBuyinControlsRsp(567, 10162),
+    Cmd_SCGetAllBuyinControlsRsp(568, 10162),
     /**
      * <code>Cmd_SCRenameFPokerHistoryRsp = 10163;</code>
      */
-    Cmd_SCRenameFPokerHistoryRsp(568, 10163),
+    Cmd_SCRenameFPokerHistoryRsp(569, 10163),
     /**
      * <code>Cmd_SCCreateSNGGameRoomRsp = 10164;</code>
      */
-    Cmd_SCCreateSNGGameRoomRsp(569, 10164),
+    Cmd_SCCreateSNGGameRoomRsp(570, 10164),
     /**
      * <code>Cmd_SCSignUpSNGGameRoomRsp = 10165;</code>
      */
-    Cmd_SCSignUpSNGGameRoomRsp(570, 10165),
+    Cmd_SCSignUpSNGGameRoomRsp(571, 10165),
     /**
      * <code>Cmd_SCWatchSNGGameRoomRsp = 10166;</code>
      */
-    Cmd_SCWatchSNGGameRoomRsp(571, 10166),
+    Cmd_SCWatchSNGGameRoomRsp(572, 10166),
     /**
      * <code>Cmd_SCLeaveSNGGameRoomRsp = 10167;</code>
      */
-    Cmd_SCLeaveSNGGameRoomRsp(572, 10167),
+    Cmd_SCLeaveSNGGameRoomRsp(573, 10167),
     /**
      * <code>Cmd_SCCreateQuickSNGGameRoomRsp = 10168;</code>
      */
-    Cmd_SCCreateQuickSNGGameRoomRsp(573, 10168),
+    Cmd_SCCreateQuickSNGGameRoomRsp(574, 10168),
     /**
      * <code>Cmd_SCPreBuyCoinAndroidRsp = 10169;</code>
      */
-    Cmd_SCPreBuyCoinAndroidRsp(574, 10169),
+    Cmd_SCPreBuyCoinAndroidRsp(575, 10169),
     /**
      * <code>Cmd_SCBuyCoinAndroidRsp = 10170;</code>
      */
-    Cmd_SCBuyCoinAndroidRsp(575, 10170),
+    Cmd_SCBuyCoinAndroidRsp(576, 10170),
     /**
      * <code>Cmd_SCReturnGameRsp = 10171;</code>
      */
-    Cmd_SCReturnGameRsp(576, 10171),
+    Cmd_SCReturnGameRsp(577, 10171),
     /**
      * <code>Cmd_SCStopSNGGameRsp = 10172;</code>
      */
-    Cmd_SCStopSNGGameRsp(577, 10172),
+    Cmd_SCStopSNGGameRsp(578, 10172),
     /**
      * <code>Cmd_SCLoginThirdPartyRsp = 10173;</code>
      */
-    Cmd_SCLoginThirdPartyRsp(578, 10173),
+    Cmd_SCLoginThirdPartyRsp(579, 10173),
     /**
      * <code>Cmd_SCHelloGameRsp = 10174;</code>
      */
-    Cmd_SCHelloGameRsp(579, 10174),
+    Cmd_SCHelloGameRsp(580, 10174),
     /**
      * <code>Cmd_SCBuyInsuranceRsp = 10175;</code>
      */
-    Cmd_SCBuyInsuranceRsp(580, 10175),
+    Cmd_SCBuyInsuranceRsp(581, 10175),
     /**
      * <code>Cmd_SCCreatorInsuranceSettingRsp = 10176;</code>
      */
-    Cmd_SCCreatorInsuranceSettingRsp(581, 10176),
+    Cmd_SCCreatorInsuranceSettingRsp(582, 10176),
     /**
      * <code>Cmd_SCUserInsuranceSettingRsp = 10177;</code>
      */
-    Cmd_SCUserInsuranceSettingRsp(582, 10177),
+    Cmd_SCUserInsuranceSettingRsp(583, 10177),
     /**
      * <code>Cmd_SCBuyInsuranceDelayRsp = 10178;</code>
      */
-    Cmd_SCBuyInsuranceDelayRsp(583, 10178),
+    Cmd_SCBuyInsuranceDelayRsp(584, 10178),
     /**
      * <code>Cmd_SCForceBBRsp = 10179;</code>
      */
-    Cmd_SCForceBBRsp(584, 10179),
+    Cmd_SCForceBBRsp(585, 10179),
     /**
      * <code>Cmd_SCGetGameSettingRsp = 10180;</code>
      */
-    Cmd_SCGetGameSettingRsp(585, 10180),
+    Cmd_SCGetGameSettingRsp(586, 10180),
     /**
      * <code>Cmd_SCSetUserInfoNewRsp = 10181;</code>
      */
-    Cmd_SCSetUserInfoNewRsp(586, 10181),
+    Cmd_SCSetUserInfoNewRsp(587, 10181),
     /**
      * <code>Cmd_SCRemarkUserNickNameRsp = 10182;</code>
      */
-    Cmd_SCRemarkUserNickNameRsp(587, 10182),
+    Cmd_SCRemarkUserNickNameRsp(588, 10182),
     /**
      * <code>Cmd_SCGetPokerHandResultByHandIDRsp = 10183;</code>
      */
-    Cmd_SCGetPokerHandResultByHandIDRsp(588, 10183),
+    Cmd_SCGetPokerHandResultByHandIDRsp(589, 10183),
     /**
      * <code>Cmd_SCShareFavoriteRsp = 10184;</code>
      */
-    Cmd_SCShareFavoriteRsp(589, 10184),
+    Cmd_SCShareFavoriteRsp(590, 10184),
     /**
      * <code>Cmd_SCUserDelegateRsp = 10185;</code>
      */
-    Cmd_SCUserDelegateRsp(590, 10185),
+    Cmd_SCUserDelegateRsp(591, 10185),
     /**
      * <code>Cmd_SCKickUserInGameRsp = 10186;</code>
      */
-    Cmd_SCKickUserInGameRsp(591, 10186),
+    Cmd_SCKickUserInGameRsp(592, 10186),
     /**
      * <code>Cmd_SCUploadAPNTokenRsp = 10187;</code>
      */
-    Cmd_SCUploadAPNTokenRsp(592, 10187),
+    Cmd_SCUploadAPNTokenRsp(593, 10187),
     /**
      * <code>Cmd_SCCancelGameRsp = 10188;</code>
      */
-    Cmd_SCCancelGameRsp(593, 10188),
+    Cmd_SCCancelGameRsp(594, 10188),
     /**
      * <code>Cmd_SCShowTableCardsRsp = 10189;</code>
      */
-    Cmd_SCShowTableCardsRsp(594, 10189),
+    Cmd_SCShowTableCardsRsp(595, 10189),
     /**
      * <code>Cmd_SCReportLocationInfoRsp = 10190;</code>
      */
-    Cmd_SCReportLocationInfoRsp(595, 10190),
+    Cmd_SCReportLocationInfoRsp(596, 10190),
     /**
      * <code>Cmd_SCCreateLeagueRsp = 10191;</code>
      */
-    Cmd_SCCreateLeagueRsp(596, 10191),
+    Cmd_SCCreateLeagueRsp(597, 10191),
     /**
      * <code>Cmd_SCEnterLeagueRsp = 10192;</code>
      */
-    Cmd_SCEnterLeagueRsp(597, 10192),
+    Cmd_SCEnterLeagueRsp(598, 10192),
     /**
      * <code>Cmd_SCLeagueActionRsp = 10193;</code>
      */
-    Cmd_SCLeagueActionRsp(598, 10193),
+    Cmd_SCLeagueActionRsp(599, 10193),
     /**
      * <code>Cmd_SCSearchLeagueRsp = 10194;</code>
      */
-    Cmd_SCSearchLeagueRsp(599, 10194),
+    Cmd_SCSearchLeagueRsp(600, 10194),
     /**
      * <code>Cmd_SCSetLeagueSettingRsp = 10195;</code>
      */
-    Cmd_SCSetLeagueSettingRsp(600, 10195),
+    Cmd_SCSetLeagueSettingRsp(601, 10195),
     /**
      * <code>Cmd_SCQuitLeagueRsp = 10196;</code>
      */
-    Cmd_SCQuitLeagueRsp(601, 10196),
+    Cmd_SCQuitLeagueRsp(602, 10196),
     /**
      * <code>Cmd_SCGetLeagueBaseInfoByLeagueIDRsp = 10197;</code>
      */
-    Cmd_SCGetLeagueBaseInfoByLeagueIDRsp(602, 10197),
+    Cmd_SCGetLeagueBaseInfoByLeagueIDRsp(603, 10197),
     /**
      * <code>Cmd_SCGetLeagueByLeagueIDRsp = 10198;</code>
      */
-    Cmd_SCGetLeagueByLeagueIDRsp(603, 10198),
+    Cmd_SCGetLeagueByLeagueIDRsp(604, 10198),
     /**
      * <code>Cmd_SCGetLeagueInfoByClubIDRsp = 10199;</code>
      */
-    Cmd_SCGetLeagueInfoByClubIDRsp(604, 10199),
+    Cmd_SCGetLeagueInfoByClubIDRsp(605, 10199),
     /**
      * <code>Cmd_SCAddLeagueMaxMemberRsp = 10200;</code>
      */
-    Cmd_SCAddLeagueMaxMemberRsp(605, 10200),
+    Cmd_SCAddLeagueMaxMemberRsp(606, 10200),
     /**
      * <code>Cmd_CSSystemLeagueMsgRsp = 10201;</code>
      */
-    Cmd_CSSystemLeagueMsgRsp(606, 10201),
+    Cmd_CSSystemLeagueMsgRsp(607, 10201),
     /**
      * <code>Cmd_SCGetMyClubsV2Rsp = 10202;</code>
      */
-    Cmd_SCGetMyClubsV2Rsp(607, 10202),
+    Cmd_SCGetMyClubsV2Rsp(608, 10202),
     /**
      * <code>Cmd_SCGetGameRoomLeagueClubsRsp = 10203;</code>
      */
-    Cmd_SCGetGameRoomLeagueClubsRsp(608, 10203),
+    Cmd_SCGetGameRoomLeagueClubsRsp(609, 10203),
     /**
      * <code>Cmd_SCBuyBuyInV2Rsp = 10204;</code>
      */
-    Cmd_SCBuyBuyInV2Rsp(609, 10204),
+    Cmd_SCBuyBuyInV2Rsp(610, 10204),
     /**
      * <code>Cmd_SCGetFlashPageInfosRsp = 10205;</code>
      */
-    Cmd_SCGetFlashPageInfosRsp(610, 10205),
+    Cmd_SCGetFlashPageInfosRsp(611, 10205),
     /**
      * <code>Cmd_SCGetFrontPageInfoV4Rsp = 10206;</code>
      */
-    Cmd_SCGetFrontPageInfoV4Rsp(611, 10206),
+    Cmd_SCGetFrontPageInfoV4Rsp(612, 10206),
     /**
      * <code>Cmd_SCGetBillInfosV2Rsp = 10207;</code>
      */
-    Cmd_SCGetBillInfosV2Rsp(612, 10207),
+    Cmd_SCGetBillInfosV2Rsp(613, 10207),
     /**
      * <code>Cmd_SCSetGameThinkingIntervalRsp = 10208;</code>
      */
-    Cmd_SCSetGameThinkingIntervalRsp(613, 10208),
+    Cmd_SCSetGameThinkingIntervalRsp(614, 10208),
     /**
      * <code>Cmd_SCForceStandupRsp = 10209;</code>
      */
-    Cmd_SCForceStandupRsp(614, 10209),
+    Cmd_SCForceStandupRsp(615, 10209),
     /**
      * <code>Cmd_SCSetStraddleRsp = 10210;</code>
      */
-    Cmd_SCSetStraddleRsp(615, 10210),
+    Cmd_SCSetStraddleRsp(616, 10210),
     /**
      * <code>Cmd_SCGetFestivalModeRsp = 10211;</code>
      */
-    Cmd_SCGetFestivalModeRsp(616, 10211),
+    Cmd_SCGetFestivalModeRsp(617, 10211),
     /**
      * <code>Cmd_SCSetPreActionRsp = 10212;</code>
      */
-    Cmd_SCSetPreActionRsp(617, 10212),
+    Cmd_SCSetPreActionRsp(618, 10212),
     /**
      * <code>Cmd_SCGetStandbyInfosRsp = 10213;</code>
      */
-    Cmd_SCGetStandbyInfosRsp(618, 10213),
+    Cmd_SCGetStandbyInfosRsp(619, 10213),
     /**
      * <code>Cmd_SCGetMTTBonusInfoByRoomIDRsp = 10215;</code>
      */
-    Cmd_SCGetMTTBonusInfoByRoomIDRsp(619, 10215),
+    Cmd_SCGetMTTBonusInfoByRoomIDRsp(620, 10215),
     /**
      * <code>Cmd_SCGetMTTTableInfosByRoomIDRsp = 10216;</code>
      */
-    Cmd_SCGetMTTTableInfosByRoomIDRsp(620, 10216),
+    Cmd_SCGetMTTTableInfosByRoomIDRsp(621, 10216),
     /**
      * <code>Cmd_SCGetMTTUserInfosByRoomIDRsp = 10217;</code>
      */
-    Cmd_SCGetMTTUserInfosByRoomIDRsp(621, 10217),
+    Cmd_SCGetMTTUserInfosByRoomIDRsp(622, 10217),
     /**
      * <code>Cmd_SCGetMTTBlindInfoByRoomIDRsp = 10218;</code>
      */
-    Cmd_SCGetMTTBlindInfoByRoomIDRsp(622, 10218),
+    Cmd_SCGetMTTBlindInfoByRoomIDRsp(623, 10218),
     /**
      * <code>Cmd_SCSignUpMTTGameRoomRsp = 10219;</code>
      */
-    Cmd_SCSignUpMTTGameRoomRsp(623, 10219),
+    Cmd_SCSignUpMTTGameRoomRsp(624, 10219),
     /**
      * <code>Cmd_SCCancelMTTGameRoomRsp = 10220;</code>
      */
-    Cmd_SCCancelMTTGameRoomRsp(624, 10220),
+    Cmd_SCCancelMTTGameRoomRsp(625, 10220),
     /**
      * <code>Cmd_SCEnterMTTGameRoomRsp = 10221;</code>
      */
-    Cmd_SCEnterMTTGameRoomRsp(625, 10221),
+    Cmd_SCEnterMTTGameRoomRsp(626, 10221),
     /**
      * <code>Cmd_SCWatchMTTGameRoomByRoomIDRsp = 10222;</code>
      */
-    Cmd_SCWatchMTTGameRoomByRoomIDRsp(626, 10222),
+    Cmd_SCWatchMTTGameRoomByRoomIDRsp(627, 10222),
     /**
      * <code>Cmd_SCWatchMTTGameRoomByUuidRsp = 10223;</code>
      */
-    Cmd_SCWatchMTTGameRoomByUuidRsp(627, 10223),
+    Cmd_SCWatchMTTGameRoomByUuidRsp(628, 10223),
     /**
      * <code>Cmd_SCGetMTTGameRoomBaseInfosRsp = 10224;</code>
      */
-    Cmd_SCGetMTTGameRoomBaseInfosRsp(628, 10224),
+    Cmd_SCGetMTTGameRoomBaseInfosRsp(629, 10224),
     /**
      * <code>Cmd_SCLeaveMTTGameRoom = 10225;</code>
      */
-    Cmd_SCLeaveMTTGameRoom(629, 10225),
+    Cmd_SCLeaveMTTGameRoom(630, 10225),
     /**
      * <code>Cmd_SCGetBillInfosV3Rsp = 10226;</code>
      */
-    Cmd_SCGetBillInfosV3Rsp(630, 10226),
+    Cmd_SCGetBillInfosV3Rsp(631, 10226),
     /**
      * <code>Cmd_SCGetUserInfoV4Rsp = 10227;</code>
      */
-    Cmd_SCGetUserInfoV4Rsp(631, 10227),
+    Cmd_SCGetUserInfoV4Rsp(632, 10227),
     /**
      * <code>Cmd_SCGetMTTBillInfoByRoomIDRsp = 10228;</code>
      */
-    Cmd_SCGetMTTBillInfoByRoomIDRsp(632, 10228),
+    Cmd_SCGetMTTBillInfoByRoomIDRsp(633, 10228),
     /**
      * <code>Cmd_SCGetMTTBillInfosRsp = 10229;</code>
      */
-    Cmd_SCGetMTTBillInfosRsp(633, 10229),
+    Cmd_SCGetMTTBillInfosRsp(634, 10229),
     /**
      * <code>Cmd_SCRemoveMTTBillRsp = 10230;</code>
      */
-    Cmd_SCRemoveMTTBillRsp(634, 10230),
+    Cmd_SCRemoveMTTBillRsp(635, 10230),
     /**
      * <code>Cmd_SCReentryMTTGameRoomRsp = 10231;</code>
      */
-    Cmd_SCReentryMTTGameRoomRsp(635, 10231),
+    Cmd_SCReentryMTTGameRoomRsp(636, 10231),
     /**
      * <code>Cmd_SCGetMTTGameRoomRealtimeInfoByRoomIDRsp = 10232;</code>
      */
-    Cmd_SCGetMTTGameRoomRealtimeInfoByRoomIDRsp(636, 10232),
+    Cmd_SCGetMTTGameRoomRealtimeInfoByRoomIDRsp(637, 10232),
     /**
      * <code>Cmd_SCGetTicketShopRsp = 10233;</code>
      */
-    Cmd_SCGetTicketShopRsp(637, 10233),
+    Cmd_SCGetTicketShopRsp(638, 10233),
     /**
      * <code>Cmd_SCBuyTicketRspRsp = 10234;</code>
      */
-    Cmd_SCBuyTicketRspRsp(638, 10234),
+    Cmd_SCBuyTicketRspRsp(639, 10234),
     /**
      * <code>Cmd_SCGetItemPackageRsp = 10235;</code>
      */
-    Cmd_SCGetItemPackageRsp(639, 10235),
+    Cmd_SCGetItemPackageRsp(640, 10235),
     /**
      * <code>Cmd_CSSystemMTTGameRoomMsgRsp = 10236;</code>
      */
-    Cmd_CSSystemMTTGameRoomMsgRsp(640, 10236),
+    Cmd_CSSystemMTTGameRoomMsgRsp(641, 10236),
     /**
      * <code>Cmd_SCGetMTTGameRoomBaseInfoByRoomIDRsp = 10237;</code>
      */
-    Cmd_SCGetMTTGameRoomBaseInfoByRoomIDRsp(641, 10237),
+    Cmd_SCGetMTTGameRoomBaseInfoByRoomIDRsp(642, 10237),
     /**
      * <code>Cmd_SCReturnMTTGameRoomRsp = 10238;</code>
      */
-    Cmd_SCReturnMTTGameRoomRsp(642, 10238),
+    Cmd_SCReturnMTTGameRoomRsp(643, 10238),
     /**
      * <code>Cmd_SCOfferRewardsRsp = 10239;</code>
      */
-    Cmd_SCOfferRewardsRsp(643, 10239),
+    Cmd_SCOfferRewardsRsp(644, 10239),
     /**
      * <code>Cmd_SCPresentItemRsp = 10240;</code>
      */
-    Cmd_SCPresentItemRsp(644, 10240),
+    Cmd_SCPresentItemRsp(645, 10240),
     /**
      * <code>Cmd_SCUploadUserAddressInfoRsp = 10241;</code>
      */
-    Cmd_SCUploadUserAddressInfoRsp(645, 10241),
+    Cmd_SCUploadUserAddressInfoRsp(646, 10241),
     /**
      * <code>Cmd_SCGetOfferRewardsHistoryRsp = 10242;</code>
      */
-    Cmd_SCGetOfferRewardsHistoryRsp(646, 10242),
+    Cmd_SCGetOfferRewardsHistoryRsp(647, 10242),
     /**
      * <code>Cmd_SCGetTicketHistoryRsp = 10243;</code>
      */
-    Cmd_SCGetTicketHistoryRsp(647, 10243),
+    Cmd_SCGetTicketHistoryRsp(648, 10243),
     /**
      * <code>Cmd_SCGCancelReentryRsp = 10244;</code>
      */
-    Cmd_SCGCancelReentryRsp(648, 10244),
+    Cmd_SCGCancelReentryRsp(649, 10244),
     /**
      * <code>Cmd_SCAutoReentryRsp = 10245;</code>
      */
-    Cmd_SCAutoReentryRsp(649, 10245),
+    Cmd_SCAutoReentryRsp(650, 10245),
     /**
      * <code>Cmd_SCGetMTTSettingRsp = 10246;</code>
      */
-    Cmd_SCGetMTTSettingRsp(650, 10246),
+    Cmd_SCGetMTTSettingRsp(651, 10246),
     /**
      * <code>Cmd_SCGetUserBaseInfoByShowIDRsp = 10247;</code>
      */
-    Cmd_SCGetUserBaseInfoByShowIDRsp(651, 10247),
+    Cmd_SCGetUserBaseInfoByShowIDRsp(652, 10247),
     /**
      * <code>Cmd_SCExchangeTicketRsp = 10248;</code>
      */
-    Cmd_SCExchangeTicketRsp(652, 10248),
+    Cmd_SCExchangeTicketRsp(653, 10248),
     /**
      * <code>Cmd_SCGetMTTTableIndexRsp = 10249;</code>
      */
-    Cmd_SCGetMTTTableIndexRsp(653, 10249),
+    Cmd_SCGetMTTTableIndexRsp(654, 10249),
     /**
      * <code>Cmd_SCGetGlobalDefaultSettingRsp = 10250;</code>
      */
-    Cmd_SCGetGlobalDefaultSettingRsp(654, 10250),
+    Cmd_SCGetGlobalDefaultSettingRsp(655, 10250),
     /**
      * <code>Cmd_SCGetAllMyAliasDataRsp = 10252;</code>
      */
-    Cmd_SCGetAllMyAliasDataRsp(655, 10252),
+    Cmd_SCGetAllMyAliasDataRsp(656, 10252),
     /**
      * <code>Cmd_SCSetFourColorDeckSettingsRsp = 10253;</code>
      */
-    Cmd_SCSetFourColorDeckSettingsRsp(656, 10253),
+    Cmd_SCSetFourColorDeckSettingsRsp(657, 10253),
     /**
      * <code>Cmd_SCGetLastPokerTextHandResultRsp = 10254;</code>
      */
-    Cmd_SCGetLastPokerTextHandResultRsp(657, 10254),
+    Cmd_SCGetLastPokerTextHandResultRsp(658, 10254),
     /**
      * <code>Cmd_SCGetPokerTextHandResultByHandIDRsp = 10255;</code>
      */
-    Cmd_SCGetPokerTextHandResultByHandIDRsp(658, 10255),
+    Cmd_SCGetPokerTextHandResultByHandIDRsp(659, 10255),
     /**
      * <code>Cmd_SCGetBillInfoByBillIDV3Rsp = 10256;</code>
      */
-    Cmd_SCGetBillInfoByBillIDV3Rsp(659, 10256),
+    Cmd_SCGetBillInfoByBillIDV3Rsp(660, 10256),
     /**
      * <code>Cmd_SCSetGamingMuteRsp = 10257;</code>
      */
-    Cmd_SCSetGamingMuteRsp(660, 10257),
+    Cmd_SCSetGamingMuteRsp(661, 10257),
     /**
      * <code>Cmd_SCSetChattingMuteRsp = 10258;</code>
      */
-    Cmd_SCSetChattingMuteRsp(661, 10258),
+    Cmd_SCSetChattingMuteRsp(662, 10258),
     /**
      * <code>Cmd_SCSetRaiseAssistantRsp = 10259;</code>
      */
-    Cmd_SCSetRaiseAssistantRsp(662, 10259),
+    Cmd_SCSetRaiseAssistantRsp(663, 10259),
     /**
      * <code>Cmd_SCSetRaiseShortcutsRsp = 10260;</code>
      */
-    Cmd_SCSetRaiseShortcutsRsp(663, 10260),
+    Cmd_SCSetRaiseShortcutsRsp(664, 10260),
     /**
      * <code>Cmd_SCSetTableThemeRsp = 10261;</code>
      */
-    Cmd_SCSetTableThemeRsp(664, 10261),
+    Cmd_SCSetTableThemeRsp(665, 10261),
     /**
      * <code>Cmd_SCGetClubMemberRsp = 10262;</code>
      */
-    Cmd_SCGetClubMemberRsp(665, 10262),
+    Cmd_SCGetClubMemberRsp(666, 10262),
     /**
      * <code>Cmd_SCGetHistoryBuyinControlsRsp = 10263;</code>
      */
-    Cmd_SCGetHistoryBuyinControlsRsp(666, 10263),
+    Cmd_SCGetHistoryBuyinControlsRsp(667, 10263),
     /**
      * <code>Cmd_SCGetClubMessagePushTemplateRsp = 10264;</code>
      */
-    Cmd_SCGetClubMessagePushTemplateRsp(667, 10264),
+    Cmd_SCGetClubMessagePushTemplateRsp(668, 10264),
     /**
      * <code>Cmd_SCSetClubMessagePushTemplateRsp = 10265;</code>
      */
-    Cmd_SCSetClubMessagePushTemplateRsp(668, 10265),
+    Cmd_SCSetClubMessagePushTemplateRsp(669, 10265),
     /**
      * <code>Cmd_SCPushClubMessageRsp = 10266;</code>
      */
-    Cmd_SCPushClubMessageRsp(669, 10266),
+    Cmd_SCPushClubMessageRsp(670, 10266),
     /**
      * <code>Cmd_SCGetManageClubBaseInfosRsp = 10267;</code>
      */
-    Cmd_SCGetManageClubBaseInfosRsp(670, 10267),
+    Cmd_SCGetManageClubBaseInfosRsp(671, 10267),
     /**
      * <code>Cmd_SCTemporarilyLeaveRsp = 10268;</code>
      */
-    Cmd_SCTemporarilyLeaveRsp(671, 10268),
+    Cmd_SCTemporarilyLeaveRsp(672, 10268),
     /**
      * <code>Cmd_SCReturnTemporarilyLeaveRsp = 10269;</code>
      */
-    Cmd_SCReturnTemporarilyLeaveRsp(672, 10269),
+    Cmd_SCReturnTemporarilyLeaveRsp(673, 10269),
     /**
      * <code>Cmd_SCSetClubNameRsp = 10270;</code>
      */
-    Cmd_SCSetClubNameRsp(673, 10270),
+    Cmd_SCSetClubNameRsp(674, 10270),
     /**
      * <code>Cmd_SCSetClubDescRsp = 10271;</code>
      */
-    Cmd_SCSetClubDescRsp(674, 10271),
+    Cmd_SCSetClubDescRsp(675, 10271),
     /**
      * <code>Cmd_SCSetClubLocationRsp = 10272;</code>
      */
-    Cmd_SCSetClubLocationRsp(675, 10272),
+    Cmd_SCSetClubLocationRsp(676, 10272),
     /**
      * <code>Cmd_SCCheckClubNameStatusRsp = 10273;</code>
      */
-    Cmd_SCCheckClubNameStatusRsp(676, 10273),
+    Cmd_SCCheckClubNameStatusRsp(677, 10273),
     /**
      * <code>Cmd_SCSetClubIsOpenRsp = 10274;</code>
      */
-    Cmd_SCSetClubIsOpenRsp(677, 10274),
+    Cmd_SCSetClubIsOpenRsp(678, 10274),
     /**
      * <code>Cmd_SCGetMTTGameNumsRsp = 10275;</code>
      */
-    Cmd_SCGetMTTGameNumsRsp(678, 10275),
+    Cmd_SCGetMTTGameNumsRsp(679, 10275),
     /**
      * <code>Cmd_SCGetAllH5MiniGamesRsp = 10276;</code>
      */
-    Cmd_SCGetAllH5MiniGamesRsp(679, 10276),
+    Cmd_SCGetAllH5MiniGamesRsp(680, 10276),
     /**
      * <code>Cmd_SCGetMiniGameTokenRsp = 10277;</code>
      */
-    Cmd_SCGetMiniGameTokenRsp(680, 10277),
+    Cmd_SCGetMiniGameTokenRsp(681, 10277),
     /**
      * <code>Cmd_SCUserUnloadStacksRsp = 10278;</code>
      */
-    Cmd_SCUserUnloadStacksRsp(681, 10278),
+    Cmd_SCUserUnloadStacksRsp(682, 10278),
     /**
      * <code>Cmd_SCPreBuyCoinAndroidV2Rsp = 10279;</code>
      */
-    Cmd_SCPreBuyCoinAndroidV2Rsp(682, 10279),
+    Cmd_SCPreBuyCoinAndroidV2Rsp(683, 10279),
     /**
      * <code>Cmd_SCGetMarkListRsp = 10280;</code>
      *
@@ -3220,7 +3228,7 @@ public final class TexasPokerCmd {
      * 拉取备注列表
      * </pre>
      */
-    Cmd_SCGetMarkListRsp(683, 10280),
+    Cmd_SCGetMarkListRsp(684, 10280),
     /**
      * <code>Cmd_SCDeleteMarkRsp = 10281;</code>
      *
@@ -3228,7 +3236,7 @@ public final class TexasPokerCmd {
      * 删除备注
      * </pre>
      */
-    Cmd_SCDeleteMarkRsp(684, 10281),
+    Cmd_SCDeleteMarkRsp(685, 10281),
     /**
      * <code>Cmd_SCGetClubLevelCostListResp = 10283;</code>
      *
@@ -3236,7 +3244,7 @@ public final class TexasPokerCmd {
      * 拉取购买俱乐部等级花费
      * </pre>
      */
-    Cmd_SCGetClubLevelCostListResp(685, 10283),
+    Cmd_SCGetClubLevelCostListResp(686, 10283),
     /**
      * <code>Cmd_SCBuyClubLevelAppleResp = 10284;</code>
      *
@@ -3244,7 +3252,7 @@ public final class TexasPokerCmd {
      * 苹果购买俱乐部等级
      * </pre>
      */
-    Cmd_SCBuyClubLevelAppleResp(686, 10284),
+    Cmd_SCBuyClubLevelAppleResp(687, 10284),
     /**
      * <code>Cmd_SCBuyClubLevelAndroidResp = 10285;</code>
      *
@@ -3252,7 +3260,7 @@ public final class TexasPokerCmd {
      * 安卓购买俱乐部等级
      * </pre>
      */
-    Cmd_SCBuyClubLevelAndroidResp(687, 10285),
+    Cmd_SCBuyClubLevelAndroidResp(688, 10285),
     /**
      * <code>Cmd_SCSetUserGenderRsp = 10286;</code>
      *
@@ -3260,7 +3268,7 @@ public final class TexasPokerCmd {
      * 设置玩家性别
      * </pre>
      */
-    Cmd_SCSetUserGenderRsp(688, 10286),
+    Cmd_SCSetUserGenderRsp(689, 10286),
     /**
      * <code>Cmd_SCSetUserDescRsp = 10287;</code>
      *
@@ -3268,71 +3276,71 @@ public final class TexasPokerCmd {
      * 设置玩家签名 SCGetShareUrlRsp
      * </pre>
      */
-    Cmd_SCSetUserDescRsp(689, 10287),
+    Cmd_SCSetUserDescRsp(690, 10287),
     /**
      * <code>Cmd_SCGetShareUrlRsp = 10288;</code>
      */
-    Cmd_SCGetShareUrlRsp(690, 10288),
+    Cmd_SCGetShareUrlRsp(691, 10288),
     /**
      * <code>Cmd_SCCreateQuickOfcGameRoomRsp = 10289;</code>
      */
-    Cmd_SCCreateQuickOfcGameRoomRsp(691, 10289),
+    Cmd_SCCreateQuickOfcGameRoomRsp(692, 10289),
     /**
      * <code>Cmd_SCStartQuickOfcGameRoomRsp = 10291;</code>
      */
-    Cmd_SCStartQuickOfcGameRoomRsp(692, 10291),
+    Cmd_SCStartQuickOfcGameRoomRsp(693, 10291),
     /**
      * <code>Cmd_SCCreateOfcGameRoomRsp = 10293;</code>
      */
-    Cmd_SCCreateOfcGameRoomRsp(693, 10293),
+    Cmd_SCCreateOfcGameRoomRsp(694, 10293),
     /**
      * <code>Cmd_SCEnterOfcGameRoomRsp = 10294;</code>
      */
-    Cmd_SCEnterOfcGameRoomRsp(694, 10294),
+    Cmd_SCEnterOfcGameRoomRsp(695, 10294),
     /**
      * <code>Cmd_SCSitDownOfcGameRoomRsp = 10295;</code>
      */
-    Cmd_SCSitDownOfcGameRoomRsp(695, 10295),
+    Cmd_SCSitDownOfcGameRoomRsp(696, 10295),
     /**
      * <code>Cmd_SCOfcBuyBuyInRsp = 10296;</code>
      */
-    Cmd_SCOfcBuyBuyInRsp(696, 10296),
+    Cmd_SCOfcBuyBuyInRsp(697, 10296),
     /**
      * <code>Cmd_SCSetOfcBuyinControlStateRsp = 10298;</code>
      */
-    Cmd_SCSetOfcBuyinControlStateRsp(697, 10298),
+    Cmd_SCSetOfcBuyinControlStateRsp(698, 10298),
     /**
      * <code>Cmd_SCPauseOfcGameRsp = 10299;</code>
      */
-    Cmd_SCPauseOfcGameRsp(698, 10299),
+    Cmd_SCPauseOfcGameRsp(699, 10299),
     /**
      * <code>Cmd_SCEndUpOfcGameRsp = 10300;</code>
      */
-    Cmd_SCEndUpOfcGameRsp(699, 10300),
+    Cmd_SCEndUpOfcGameRsp(700, 10300),
     /**
      * <code>Cmd_SCPlaceCardsRsp = 10301;</code>
      */
-    Cmd_SCPlaceCardsRsp(700, 10301),
+    Cmd_SCPlaceCardsRsp(701, 10301),
     /**
      * <code>Cmd_SCGetOfcGameRoomInfoByRoomIdRsp = 10302;</code>
      */
-    Cmd_SCGetOfcGameRoomInfoByRoomIdRsp(701, 10302),
+    Cmd_SCGetOfcGameRoomInfoByRoomIdRsp(702, 10302),
     /**
      * <code>Cmd_SCGetOfcGameRoomBaseInfoRsp = 10303;</code>
      */
-    Cmd_SCGetOfcGameRoomBaseInfoRsp(702, 10303),
+    Cmd_SCGetOfcGameRoomBaseInfoRsp(703, 10303),
     /**
      * <code>Cmd_SCGetStandByUuidsRsp = 10304;</code>
      */
-    Cmd_SCGetStandByUuidsRsp(703, 10304),
+    Cmd_SCGetStandByUuidsRsp(704, 10304),
     /**
      * <code>Cmd_CSOfcGameRoomStateChangeRsp = 10305;</code>
      */
-    Cmd_CSOfcGameRoomStateChangeRsp(704, 10305),
+    Cmd_CSOfcGameRoomStateChangeRsp(705, 10305),
     /**
      * <code>Cmd_CSSystemOfcGameRoomMsgRsp = 10306;</code>
      */
-    Cmd_CSSystemOfcGameRoomMsgRsp(705, 10306),
+    Cmd_CSSystemOfcGameRoomMsgRsp(706, 10306),
     /**
      * <code>Cmd_SCGetOfcBillInfosRsp = 10307;</code>
      *
@@ -3340,7 +3348,7 @@ public final class TexasPokerCmd {
      * 拉取大菠萝的战绩列表
      * </pre>
      */
-    Cmd_SCGetOfcBillInfosRsp(706, 10307),
+    Cmd_SCGetOfcBillInfosRsp(707, 10307),
     /**
      * <code>Cmd_SCGetOfcBillInfoByRoomIDRsp = 10308;</code>
      *
@@ -3348,7 +3356,7 @@ public final class TexasPokerCmd {
      * 拉取一个结束的 大菠萝账单
      * </pre>
      */
-    Cmd_SCGetOfcBillInfoByRoomIDRsp(707, 10308),
+    Cmd_SCGetOfcBillInfoByRoomIDRsp(708, 10308),
     /**
      * <code>Cmd_SCGetOfcBillInfoByBillIDRsp = 10309;</code>
      *
@@ -3356,7 +3364,7 @@ public final class TexasPokerCmd {
      * 拉取一个正在进行中的 大菠萝账单
      * </pre>
      */
-    Cmd_SCGetOfcBillInfoByBillIDRsp(708, 10309),
+    Cmd_SCGetOfcBillInfoByBillIDRsp(709, 10309),
     /**
      * <code>Cmd_SCSaveOfcFavoriteRsp = 10310;</code>
      *
@@ -3364,7 +3372,7 @@ public final class TexasPokerCmd {
      * 收藏大菠萝牌谱
      * </pre>
      */
-    Cmd_SCSaveOfcFavoriteRsp(709, 10310),
+    Cmd_SCSaveOfcFavoriteRsp(710, 10310),
     /**
      * <code>Cmd_SCShareOfcFavoriteRsp = 10311;</code>
      *
@@ -3372,7 +3380,7 @@ public final class TexasPokerCmd {
      * 分享大菠萝牌谱
      * </pre>
      */
-    Cmd_SCShareOfcFavoriteRsp(710, 10311),
+    Cmd_SCShareOfcFavoriteRsp(711, 10311),
     /**
      * <code>Cmd_SCRenameOfcFavoriteRsp = 10312;</code>
      *
@@ -3380,7 +3388,7 @@ public final class TexasPokerCmd {
      * 牌谱重命名
      * </pre>
      */
-    Cmd_SCRenameOfcFavoriteRsp(711, 10312),
+    Cmd_SCRenameOfcFavoriteRsp(712, 10312),
     /**
      * <code>Cmd_SCGetPokerOfcHandResultByHandIDRsp = 10313;</code>
      *
@@ -3388,7 +3396,7 @@ public final class TexasPokerCmd {
      * 根据牌谱Id获取牌局回顾信息
      * </pre>
      */
-    Cmd_SCGetPokerOfcHandResultByHandIDRsp(712, 10313),
+    Cmd_SCGetPokerOfcHandResultByHandIDRsp(713, 10313),
     /**
      * <code>Cmd_SCRemoveOfcFavoriteRsp = 10314;</code>
      *
@@ -3396,7 +3404,7 @@ public final class TexasPokerCmd {
      * 移除大菠萝收藏
      * </pre>
      */
-    Cmd_SCRemoveOfcFavoriteRsp(713, 10314),
+    Cmd_SCRemoveOfcFavoriteRsp(714, 10314),
     /**
      * <code>Cmd_SCGetOfcStandByInfoListRsp = 10315;</code>
      *
@@ -3404,7 +3412,7 @@ public final class TexasPokerCmd {
      * 查询大菠萝旁观玩家信息
      * </pre>
      */
-    Cmd_SCGetOfcStandByInfoListRsp(714, 10315),
+    Cmd_SCGetOfcStandByInfoListRsp(715, 10315),
     /**
      * <code>Cmd_SCLeaveOfcGameRoomRsp = 10316;</code>
      *
@@ -3412,7 +3420,7 @@ public final class TexasPokerCmd {
      * 离开大菠萝房间
      * </pre>
      */
-    Cmd_SCLeaveOfcGameRoomRsp(715, 10316),
+    Cmd_SCLeaveOfcGameRoomRsp(716, 10316),
     /**
      * <code>Cmd_SCOfcBuyinActionRsp = 10317;</code>
      *
@@ -3420,7 +3428,7 @@ public final class TexasPokerCmd {
      * 大菠萝买入申请的同意跟拒绝
      * </pre>
      */
-    Cmd_SCOfcBuyinActionRsp(716, 10317),
+    Cmd_SCOfcBuyinActionRsp(717, 10317),
     /**
      * <code>Cmd_SCOfcForceStandupRsp = 10318;</code>
      *
@@ -3428,7 +3436,7 @@ public final class TexasPokerCmd {
      * 大菠萝强制站起
      * </pre>
      */
-    Cmd_SCOfcForceStandupRsp(717, 10318),
+    Cmd_SCOfcForceStandupRsp(718, 10318),
     /**
      * <code>Cmd_SCCancelOfcGame = 10319;</code>
      *
@@ -3436,7 +3444,7 @@ public final class TexasPokerCmd {
      * 大菠萝解散房间
      * </pre>
      */
-    Cmd_SCCancelOfcGame(718, 10319),
+    Cmd_SCCancelOfcGame(719, 10319),
     /**
      * <code>Cmd_SCOfcUseDelayItemRsp = 10320;</code>
      *
@@ -3444,7 +3452,7 @@ public final class TexasPokerCmd {
      * 使用延时道具
      * </pre>
      */
-    Cmd_SCOfcUseDelayItemRsp(719, 10320),
+    Cmd_SCOfcUseDelayItemRsp(720, 10320),
     /**
      * <code>Cmd_SCCancelDelegateOfcGameRoomRsp = 10321;</code>
      *
@@ -3452,7 +3460,7 @@ public final class TexasPokerCmd {
      * 大菠萝取消托管
      * </pre>
      */
-    Cmd_SCCancelDelegateOfcGameRoomRsp(720, 10321),
+    Cmd_SCCancelDelegateOfcGameRoomRsp(721, 10321),
     /**
      * <code>Cmd_SCGetOfcGameRoomLeagueClubsRsp = 10322;</code>
      *
@@ -3460,7 +3468,7 @@ public final class TexasPokerCmd {
      * 获取大菠萝房间联盟的俱乐部
      * </pre>
      */
-    Cmd_SCGetOfcGameRoomLeagueClubsRsp(721, 10322),
+    Cmd_SCGetOfcGameRoomLeagueClubsRsp(722, 10322),
     /**
      * <code>Cmd_SCDismissAddonBuyinRsp = 10323;</code>
      *
@@ -3468,7 +3476,7 @@ public final class TexasPokerCmd {
      * 不足最低分玩家放弃补充记分牌
      * </pre>
      */
-    Cmd_SCDismissAddonBuyinRsp(722, 10323),
+    Cmd_SCDismissAddonBuyinRsp(723, 10323),
     /**
      * <code>Cmd_SCCreateCrbGameRoomRsp = 10324;</code>
      *
@@ -3476,83 +3484,83 @@ public final class TexasPokerCmd {
      * 创建加勒比房间回包
      * </pre>
      */
-    Cmd_SCCreateCrbGameRoomRsp(723, 10324),
+    Cmd_SCCreateCrbGameRoomRsp(724, 10324),
     /**
      * <code>Cmd_SCEnterCrbGameRoomRsp = 10325;</code>
      */
-    Cmd_SCEnterCrbGameRoomRsp(724, 10325),
+    Cmd_SCEnterCrbGameRoomRsp(725, 10325),
     /**
      * <code>Cmd_SCSitDownCrbGameRoomRsp = 10326;</code>
      */
-    Cmd_SCSitDownCrbGameRoomRsp(725, 10326),
+    Cmd_SCSitDownCrbGameRoomRsp(726, 10326),
     /**
      * <code>Cmd_SCGetCrbGameRoomLeagueClubsRsp = 10327;</code>
      */
-    Cmd_SCGetCrbGameRoomLeagueClubsRsp(726, 10327),
+    Cmd_SCGetCrbGameRoomLeagueClubsRsp(727, 10327),
     /**
      * <code>Cmd_SCCrbBuyBuyInRsp = 10328;</code>
      */
-    Cmd_SCCrbBuyBuyInRsp(727, 10328),
+    Cmd_SCCrbBuyBuyInRsp(728, 10328),
     /**
      * <code>Cmd_SCCrbGameActionRsp = 10329;</code>
      */
-    Cmd_SCCrbGameActionRsp(728, 10329),
+    Cmd_SCCrbGameActionRsp(729, 10329),
     /**
      * <code>Cmd_CSCrbGameRoomStateChangeRsp = 10330;</code>
      */
-    Cmd_CSCrbGameRoomStateChangeRsp(729, 10330),
+    Cmd_CSCrbGameRoomStateChangeRsp(730, 10330),
     /**
      * <code>Cmd_CSSystemCrbGameRoomMsgRsp = 10331;</code>
      */
-    Cmd_CSSystemCrbGameRoomMsgRsp(730, 10331),
+    Cmd_CSSystemCrbGameRoomMsgRsp(731, 10331),
     /**
      * <code>Cmd_SCPauseCrbGameRsp = 10332;</code>
      */
-    Cmd_SCPauseCrbGameRsp(731, 10332),
+    Cmd_SCPauseCrbGameRsp(732, 10332),
     /**
      * <code>Cmd_SCCrbCancelGameRsp = 10333;</code>
      */
-    Cmd_SCCrbCancelGameRsp(732, 10333),
+    Cmd_SCCrbCancelGameRsp(733, 10333),
     /**
      * <code>Cmd_SCGetCrbGameRoomInfoByRoomIdRsp = 10334;</code>
      */
-    Cmd_SCGetCrbGameRoomInfoByRoomIdRsp(733, 10334),
+    Cmd_SCGetCrbGameRoomInfoByRoomIdRsp(734, 10334),
     /**
      * <code>Cmd_SCGetCrbGameRoomBaseInfoRsp = 10335;</code>
      */
-    Cmd_SCGetCrbGameRoomBaseInfoRsp(734, 10335),
+    Cmd_SCGetCrbGameRoomBaseInfoRsp(735, 10335),
     /**
      * <code>Cmd_SCCrbForceStandupRsp = 10336;</code>
      */
-    Cmd_SCCrbForceStandupRsp(735, 10336),
+    Cmd_SCCrbForceStandupRsp(736, 10336),
     /**
      * <code>Cmd_SCSetCrbBuyinControlStateRsp = 10337;</code>
      */
-    Cmd_SCSetCrbBuyinControlStateRsp(736, 10337),
+    Cmd_SCSetCrbBuyinControlStateRsp(737, 10337),
     /**
      * <code>Cmd_SCCrbBuyinActionRsp = 10338;</code>
      */
-    Cmd_SCCrbBuyinActionRsp(737, 10338),
+    Cmd_SCCrbBuyinActionRsp(738, 10338),
     /**
      * <code>Cmd_SCCrbStandupRsp = 10339;</code>
      */
-    Cmd_SCCrbStandupRsp(738, 10339),
+    Cmd_SCCrbStandupRsp(739, 10339),
     /**
      * <code>Cmd_SCRegisterV2Rsp = 10340;</code>
      */
-    Cmd_SCRegisterV2Rsp(739, 10340),
+    Cmd_SCRegisterV2Rsp(740, 10340),
     /**
      * <code>Cmd_SCGetCaptchaRsp = 10341;</code>
      */
-    Cmd_SCGetCaptchaRsp(740, 10341),
+    Cmd_SCGetCaptchaRsp(741, 10341),
     /**
      * <code>Cmd_SCRegetVerifyCodeV2Rsp = 10342;</code>
      */
-    Cmd_SCRegetVerifyCodeV2Rsp(741, 10342),
+    Cmd_SCRegetVerifyCodeV2Rsp(742, 10342),
     /**
      * <code>Cmd_SCResetPwdUploadPhonenumberV2Rsp = 10343;</code>
      */
-    Cmd_SCResetPwdUploadPhonenumberV2Rsp(742, 10343),
+    Cmd_SCResetPwdUploadPhonenumberV2Rsp(743, 10343),
     /**
      * <code>Cmd_SCGetCrbStandByListRsp = 10344;</code>
      *
@@ -3560,7 +3568,7 @@ public final class TexasPokerCmd {
      *获取加勒比旁观列表
      * </pre>
      */
-    Cmd_SCGetCrbStandByListRsp(743, 10344),
+    Cmd_SCGetCrbStandByListRsp(744, 10344),
     /**
      * <code>Cmd_SCGetCrbBillInfoByRoomIDRsp = 10345;</code>
      *
@@ -3568,7 +3576,7 @@ public final class TexasPokerCmd {
      *获取加勒比实时战绩
      * </pre>
      */
-    Cmd_SCGetCrbBillInfoByRoomIDRsp(744, 10345),
+    Cmd_SCGetCrbBillInfoByRoomIDRsp(745, 10345),
     /**
      * <code>Cmd_SCGetCrbBillInfosRsp = 10346;</code>
      *
@@ -3576,7 +3584,7 @@ public final class TexasPokerCmd {
      *获取加勒比战绩列表
      * </pre>
      */
-    Cmd_SCGetCrbBillInfosRsp(745, 10346),
+    Cmd_SCGetCrbBillInfosRsp(746, 10346),
     /**
      * <code>Cmd_SCGetPokerCrbHandResultByHandIDRsp = 10347;</code>
      *
@@ -3584,7 +3592,7 @@ public final class TexasPokerCmd {
      *获取加勒比上局回顾
      * </pre>
      */
-    Cmd_SCGetPokerCrbHandResultByHandIDRsp(746, 10347),
+    Cmd_SCGetPokerCrbHandResultByHandIDRsp(747, 10347),
     /**
      * <code>Cmd_SCSaveCrbFavoriteRsp = 10348;</code>
      *
@@ -3592,7 +3600,7 @@ public final class TexasPokerCmd {
      *收藏加勒比牌谱
      * </pre>
      */
-    Cmd_SCSaveCrbFavoriteRsp(747, 10348),
+    Cmd_SCSaveCrbFavoriteRsp(748, 10348),
     /**
      * <code>Cmd_SCRenameCrbFavoriteRsp = 10349;</code>
      *
@@ -3600,7 +3608,7 @@ public final class TexasPokerCmd {
      *重命名加勒比牌谱
      * </pre>
      */
-    Cmd_SCRenameCrbFavoriteRsp(748, 10349),
+    Cmd_SCRenameCrbFavoriteRsp(749, 10349),
     /**
      * <code>Cmd_SCShareCrbFavoriteRsp = 10350;</code>
      *
@@ -3608,7 +3616,7 @@ public final class TexasPokerCmd {
      *分享加勒比牌谱
      * </pre>
      */
-    Cmd_SCShareCrbFavoriteRsp(749, 10350),
+    Cmd_SCShareCrbFavoriteRsp(750, 10350),
     /**
      * <code>Cmd_SCRemoveCrbFavoriteRsp = 10351;</code>
      *
@@ -3616,7 +3624,7 @@ public final class TexasPokerCmd {
      *删除加勒比收藏
      * </pre>
      */
-    Cmd_SCRemoveCrbFavoriteRsp(750, 10351),
+    Cmd_SCRemoveCrbFavoriteRsp(751, 10351),
     /**
      * <code>Cmd_SCGetCrbBillInfoByBillIDRsp = 10352;</code>
      *
@@ -3624,7 +3632,7 @@ public final class TexasPokerCmd {
      *获取加勒比结束战绩
      * </pre>
      */
-    Cmd_SCGetCrbBillInfoByBillIDRsp(751, 10352),
+    Cmd_SCGetCrbBillInfoByBillIDRsp(752, 10352),
     /**
      * <code>Cmd_SCUpdatePoolInfoRsp = 10353;</code>
      *
@@ -3632,7 +3640,7 @@ public final class TexasPokerCmd {
      *更新彩池
      * </pre>
      */
-    Cmd_SCUpdatePoolInfoRsp(752, 10353),
+    Cmd_SCUpdatePoolInfoRsp(753, 10353),
     /**
      * <code>Cmd_SCGetPoolBaseInfoRsp = 10354;</code>
      *
@@ -3640,7 +3648,7 @@ public final class TexasPokerCmd {
      *获取彩池
      * </pre>
      */
-    Cmd_SCGetPoolBaseInfoRsp(753, 10354),
+    Cmd_SCGetPoolBaseInfoRsp(754, 10354),
     /**
      * <code>Cmd_SCGetUserLeagueCreditInfoRsp = 10355;</code>
      *
@@ -3648,7 +3656,7 @@ public final class TexasPokerCmd {
      *拉取玩家联盟币信息
      * </pre>
      */
-    Cmd_SCGetUserLeagueCreditInfoRsp(754, 10355),
+    Cmd_SCGetUserLeagueCreditInfoRsp(755, 10355),
     /**
      * <code>Cmd_SCUserApplyLeagueCreditCoinRsp = 10356;</code>
      *
@@ -3656,7 +3664,7 @@ public final class TexasPokerCmd {
      *玩家申请联盟币
      * </pre>
      */
-    Cmd_SCUserApplyLeagueCreditCoinRsp(755, 10356),
+    Cmd_SCUserApplyLeagueCreditCoinRsp(756, 10356),
     /**
      * <code>Cmd_SCGetAllApplyCreditMsgRsp = 10357;</code>
      *
@@ -3664,7 +3672,7 @@ public final class TexasPokerCmd {
      *拉取玩家申请联盟币消息
      * </pre>
      */
-    Cmd_SCGetAllApplyCreditMsgRsp(756, 10357),
+    Cmd_SCGetAllApplyCreditMsgRsp(757, 10357),
     /**
      * <code>Cmd_SCCreditCoinApplyActionRsp = 10358;</code>
      *
@@ -3672,7 +3680,7 @@ public final class TexasPokerCmd {
      *处理玩家联盟币申请请求
      * </pre>
      */
-    Cmd_SCCreditCoinApplyActionRsp(757, 10358),
+    Cmd_SCCreditCoinApplyActionRsp(758, 10358),
     /**
      * <code>Cmd_SCSetCreditCoinToClubMemberRsp = 10359;</code>
      *
@@ -3680,7 +3688,7 @@ public final class TexasPokerCmd {
      *俱乐部给玩家发放联盟币
      * </pre>
      */
-    Cmd_SCSetCreditCoinToClubMemberRsp(758, 10359),
+    Cmd_SCSetCreditCoinToClubMemberRsp(759, 10359),
     /**
      * <code>Cmd_SCSetCreditCoinToLeagueMemberRsp = 10360;</code>
      *
@@ -3688,7 +3696,7 @@ public final class TexasPokerCmd {
      *联盟给俱乐部发放联盟币
      * </pre>
      */
-    Cmd_SCSetCreditCoinToLeagueMemberRsp(759, 10360),
+    Cmd_SCSetCreditCoinToLeagueMemberRsp(760, 10360),
     /**
      * <code>Cmd_SCGetUserCreditCoinDetailRsp = 10361;</code>
      *
@@ -3696,7 +3704,7 @@ public final class TexasPokerCmd {
      *玩家拉取联盟币详情页
      * </pre>
      */
-    Cmd_SCGetUserCreditCoinDetailRsp(760, 10361),
+    Cmd_SCGetUserCreditCoinDetailRsp(761, 10361),
     /**
      * <code>Cmd_SCGetClubCreditCoinDetailRsp = 10362;</code>
      *
@@ -3704,7 +3712,7 @@ public final class TexasPokerCmd {
      *俱乐部拉取联盟币详情页
      * </pre>
      */
-    Cmd_SCGetClubCreditCoinDetailRsp(761, 10362),
+    Cmd_SCGetClubCreditCoinDetailRsp(762, 10362),
     /**
      * <code>Cmd_SCCreateCowBoyQuickGameRoomRsp = 10363;</code>
      *
@@ -3712,7 +3720,7 @@ public final class TexasPokerCmd {
      *创建牛仔快速局
      * </pre>
      */
-    Cmd_SCCreateCowBoyQuickGameRoomRsp(762, 10363),
+    Cmd_SCCreateCowBoyQuickGameRoomRsp(763, 10363),
     /**
      * <code>Cmd_SCCreateCowBoyGameRoomRsp = 10364;</code>
      *
@@ -3720,7 +3728,7 @@ public final class TexasPokerCmd {
      *创建牛仔普通局
      * </pre>
      */
-    Cmd_SCCreateCowBoyGameRoomRsp(763, 10364),
+    Cmd_SCCreateCowBoyGameRoomRsp(764, 10364),
     /**
      * <code>Cmd_SCStartCowBoyGameRoomRsp = 10365;</code>
      *
@@ -3728,7 +3736,7 @@ public final class TexasPokerCmd {
      *开始牛仔游戏房间
      * </pre>
      */
-    Cmd_SCStartCowBoyGameRoomRsp(764, 10365),
+    Cmd_SCStartCowBoyGameRoomRsp(765, 10365),
     /**
      * <code>Cmd_SCEnterCowBoyGameRoomRsp = 10366;</code>
      *
@@ -3736,7 +3744,7 @@ public final class TexasPokerCmd {
      *进入牛仔游戏房间
      * </pre>
      */
-    Cmd_SCEnterCowBoyGameRoomRsp(765, 10366),
+    Cmd_SCEnterCowBoyGameRoomRsp(766, 10366),
     /**
      * <code>Cmd_SCBuyChipsInCowBoyGameRoomRsp = 10367;</code>
      *
@@ -3744,7 +3752,7 @@ public final class TexasPokerCmd {
      *在牛仔房间内买入筹码
      * </pre>
      */
-    Cmd_SCBuyChipsInCowBoyGameRoomRsp(766, 10367),
+    Cmd_SCBuyChipsInCowBoyGameRoomRsp(767, 10367),
     /**
      * <code>Cmd_SCJoinCowBoyGameRsp = 10368;</code>
      *
@@ -3752,7 +3760,7 @@ public final class TexasPokerCmd {
      *手动加入牛仔游戏，玩家只有处于有足够筹码且处于加入状态中才可以下注
      * </pre>
      */
-    Cmd_SCJoinCowBoyGameRsp(767, 10368),
+    Cmd_SCJoinCowBoyGameRsp(768, 10368),
     /**
      * <code>Cmd_CSCowBoyGameRoomStateChangeRsp = 10369;</code>
      *
@@ -3760,7 +3768,7 @@ public final class TexasPokerCmd {
      *牛仔游戏房间最新状态
      * </pre>
      */
-    Cmd_CSCowBoyGameRoomStateChangeRsp(768, 10369),
+    Cmd_CSCowBoyGameRoomStateChangeRsp(769, 10369),
     /**
      * <code>Cmd_CSSystemCowBoyGameRoomMsgRsp = 10370;</code>
      *
@@ -3768,7 +3776,7 @@ public final class TexasPokerCmd {
      *牛仔游戏方向信息
      * </pre>
      */
-    Cmd_CSSystemCowBoyGameRoomMsgRsp(769, 10370),
+    Cmd_CSSystemCowBoyGameRoomMsgRsp(770, 10370),
     /**
      * <code>Cmd_SCBetInCowBoyGameRoomRsp = 10371;</code>
      *
@@ -3776,7 +3784,7 @@ public final class TexasPokerCmd {
      *牛仔下注
      * </pre>
      */
-    Cmd_SCBetInCowBoyGameRoomRsp(770, 10371),
+    Cmd_SCBetInCowBoyGameRoomRsp(771, 10371),
     /**
      * <code>Cmd_SCGetAllCowBoyGameRoomHandHistoryRsp = 10372;</code>
      *
@@ -3784,7 +3792,7 @@ public final class TexasPokerCmd {
      *拉取牛仔房间全部历史手的胜负
      * </pre>
      */
-    Cmd_SCGetAllCowBoyGameRoomHandHistoryRsp(771, 10372),
+    Cmd_SCGetAllCowBoyGameRoomHandHistoryRsp(772, 10372),
     /**
      * <code>Cmd_SCStandUpCowBoyGameRoomRsp = 10373;</code>
      *
@@ -3792,7 +3800,7 @@ public final class TexasPokerCmd {
      *牛仔站起
      * </pre>
      */
-    Cmd_SCStandUpCowBoyGameRoomRsp(772, 10373),
+    Cmd_SCStandUpCowBoyGameRoomRsp(773, 10373),
     /**
      * <code>Cmd_SCGetCowBoyGameRoomInfoByRoomIDRsp = 10374;</code>
      *
@@ -3800,7 +3808,7 @@ public final class TexasPokerCmd {
      *获取牛仔房间信息
      * </pre>
      */
-    Cmd_SCGetCowBoyGameRoomInfoByRoomIDRsp(773, 10374),
+    Cmd_SCGetCowBoyGameRoomInfoByRoomIDRsp(774, 10374),
     /**
      * <code>Cmd_SCLeaveCowBoyRoomRsp = 10375;</code>
      *
@@ -3808,7 +3816,7 @@ public final class TexasPokerCmd {
      *离开牛仔房间信息
      * </pre>
      */
-    Cmd_SCLeaveCowBoyRoomRsp(774, 10375),
+    Cmd_SCLeaveCowBoyRoomRsp(775, 10375),
     /**
      * <code>Cmd_SCGetCowBoyStandByListRsp = 10376;</code>
      *
@@ -3816,7 +3824,7 @@ public final class TexasPokerCmd {
      *获取旁观列表
      * </pre>
      */
-    Cmd_SCGetCowBoyStandByListRsp(775, 10376),
+    Cmd_SCGetCowBoyStandByListRsp(776, 10376),
     /**
      * <code>Cmd_SCGetCowBoyGameRoomLeagueClubsRsp = 10377;</code>
      *
@@ -3824,7 +3832,7 @@ public final class TexasPokerCmd {
      *获取玩家在指定联盟的club列表
      * </pre>
      */
-    Cmd_SCGetCowBoyGameRoomLeagueClubsRsp(776, 10377),
+    Cmd_SCGetCowBoyGameRoomLeagueClubsRsp(777, 10377),
     /**
      * <code>Cmd_SCCancelCowBoyGameRsp = 10378;</code>
      *
@@ -3832,7 +3840,7 @@ public final class TexasPokerCmd {
      *解散牛仔房间
      * </pre>
      */
-    Cmd_SCCancelCowBoyGameRsp(777, 10378),
+    Cmd_SCCancelCowBoyGameRsp(778, 10378),
     /**
      * <code>Cmd_SCGetCowBoyBillInfoByRoomIDRsp = 10379;</code>
      *
@@ -3840,7 +3848,7 @@ public final class TexasPokerCmd {
      *拉取牛仔实时战绩
      * </pre>
      */
-    Cmd_SCGetCowBoyBillInfoByRoomIDRsp(778, 10379),
+    Cmd_SCGetCowBoyBillInfoByRoomIDRsp(779, 10379),
     /**
      * <code>Cmd_SCGetCowBoyBillInfosRsp = 10380;</code>
      *
@@ -3848,7 +3856,7 @@ public final class TexasPokerCmd {
      *拉取牛仔战绩列表
      * </pre>
      */
-    Cmd_SCGetCowBoyBillInfosRsp(779, 10380),
+    Cmd_SCGetCowBoyBillInfosRsp(780, 10380),
     /**
      * <code>Cmd_SCGetBankInfosByRoomIdRsp = 10381;</code>
      *
@@ -3856,7 +3864,7 @@ public final class TexasPokerCmd {
      *查询房间中庄家的信息
      * </pre>
      */
-    Cmd_SCGetBankInfosByRoomIdRsp(780, 10381),
+    Cmd_SCGetBankInfosByRoomIdRsp(781, 10381),
     /**
      * <code>Cmd_SCCallBankRsp = 10382;</code>
      *
@@ -3864,7 +3872,7 @@ public final class TexasPokerCmd {
      *申请上庄,进入上庄队列
      * </pre>
      */
-    Cmd_SCCallBankRsp(781, 10382),
+    Cmd_SCCallBankRsp(782, 10382),
     /**
      * <code>Cmd_SCCancelCallBankRsp = 10383;</code>
      *
@@ -3872,7 +3880,7 @@ public final class TexasPokerCmd {
      *取消上庄排队
      * </pre>
      */
-    Cmd_SCCancelCallBankRsp(782, 10383),
+    Cmd_SCCancelCallBankRsp(783, 10383),
     /**
      * <code>Cmd_SCBullBuyBuyInRsp = 10384;</code>
      *
@@ -3880,91 +3888,91 @@ public final class TexasPokerCmd {
      * 牛牛相关协议
      * </pre>
      */
-    Cmd_SCBullBuyBuyInRsp(783, 10384),
+    Cmd_SCBullBuyBuyInRsp(784, 10384),
     /**
      * <code>Cmd_SCBullForceStandupRsp = 10386;</code>
      */
-    Cmd_SCBullForceStandupRsp(784, 10386),
+    Cmd_SCBullForceStandupRsp(785, 10386),
     /**
      * <code>Cmd_SCBullGameActionRsp = 10387;</code>
      */
-    Cmd_SCBullGameActionRsp(785, 10387),
+    Cmd_SCBullGameActionRsp(786, 10387),
     /**
      * <code>Cmd_SCCancelBullGameRsp = 10389;</code>
      */
-    Cmd_SCCancelBullGameRsp(786, 10389),
+    Cmd_SCCancelBullGameRsp(787, 10389),
     /**
      * <code>Cmd_SCCreateBullGameRoomRsp = 10391;</code>
      */
-    Cmd_SCCreateBullGameRoomRsp(787, 10391),
+    Cmd_SCCreateBullGameRoomRsp(788, 10391),
     /**
      * <code>Cmd_SCEnterBullGameRoomRsp = 10394;</code>
      */
-    Cmd_SCEnterBullGameRoomRsp(788, 10394),
+    Cmd_SCEnterBullGameRoomRsp(789, 10394),
     /**
      * <code>Cmd_SCGetBullBillInfoByBillIDRsp = 10395;</code>
      */
-    Cmd_SCGetBullBillInfoByBillIDRsp(789, 10395),
+    Cmd_SCGetBullBillInfoByBillIDRsp(790, 10395),
     /**
      * <code>Cmd_SCGetBullBillInfoByRoomIDRsp = 10396;</code>
      */
-    Cmd_SCGetBullBillInfoByRoomIDRsp(790, 10396),
+    Cmd_SCGetBullBillInfoByRoomIDRsp(791, 10396),
     /**
      * <code>Cmd_SCGetBullBillInfosRsp = 10397;</code>
      */
-    Cmd_SCGetBullBillInfosRsp(791, 10397),
+    Cmd_SCGetBullBillInfosRsp(792, 10397),
     /**
      * <code>Cmd_SCGetBullGameRoomInfoByRoomIdRsp = 10399;</code>
      */
-    Cmd_SCGetBullGameRoomInfoByRoomIdRsp(792, 10399),
+    Cmd_SCGetBullGameRoomInfoByRoomIdRsp(793, 10399),
     /**
      * <code>Cmd_SCGetBullGameRoomLeagueClubsRsp = 10400;</code>
      */
-    Cmd_SCGetBullGameRoomLeagueClubsRsp(793, 10400),
+    Cmd_SCGetBullGameRoomLeagueClubsRsp(794, 10400),
     /**
      * <code>Cmd_SCGetBullStandByListRsp = 10401;</code>
      */
-    Cmd_SCGetBullStandByListRsp(794, 10401),
+    Cmd_SCGetBullStandByListRsp(795, 10401),
     /**
      * <code>Cmd_SCGetBullStandByUuidsRsp = 10402;</code>
      */
-    Cmd_SCGetBullStandByUuidsRsp(795, 10402),
+    Cmd_SCGetBullStandByUuidsRsp(796, 10402),
     /**
      * <code>Cmd_SCGetMyQuickBullGameRoomRsp = 10403;</code>
      */
-    Cmd_SCGetMyQuickBullGameRoomRsp(796, 10403),
+    Cmd_SCGetMyQuickBullGameRoomRsp(797, 10403),
     /**
      * <code>Cmd_SCLeaveBullGameRoomRsp = 10404;</code>
      */
-    Cmd_SCLeaveBullGameRoomRsp(797, 10404),
+    Cmd_SCLeaveBullGameRoomRsp(798, 10404),
     /**
      * <code>Cmd_SCPauseBullGameRsp = 10405;</code>
      */
-    Cmd_SCPauseBullGameRsp(798, 10405),
+    Cmd_SCPauseBullGameRsp(799, 10405),
     /**
      * <code>Cmd_SCRemoveBullBillRsp = 10406;</code>
      */
-    Cmd_SCRemoveBullBillRsp(799, 10406),
+    Cmd_SCRemoveBullBillRsp(800, 10406),
     /**
      * <code>Cmd_SCSetBullBuyinControlStateRsp = 10407;</code>
      */
-    Cmd_SCSetBullBuyinControlStateRsp(800, 10407),
+    Cmd_SCSetBullBuyinControlStateRsp(801, 10407),
     /**
      * <code>Cmd_SCSitDownBullGameRoomRsp = 10408;</code>
      */
-    Cmd_SCSitDownBullGameRoomRsp(801, 10408),
+    Cmd_SCSitDownBullGameRoomRsp(802, 10408),
     /**
      * <code>Cmd_SCStartQuickBullGameRoomRsp = 10409;</code>
      */
-    Cmd_SCStartQuickBullGameRoomRsp(802, 10409),
+    Cmd_SCStartQuickBullGameRoomRsp(803, 10409),
     /**
      * <code>Cmd_CSBullGameRoomStateChangeRsp = 10410;</code>
      */
-    Cmd_CSBullGameRoomStateChangeRsp(803, 10410),
+    Cmd_CSBullGameRoomStateChangeRsp(804, 10410),
     /**
      * <code>Cmd_CSSystemBullGameRoomMsgRsp = 10411;</code>
      */
-    Cmd_CSSystemBullGameRoomMsgRsp(804, 10411),
+    Cmd_CSSystemBullGameRoomMsgRsp(805, 10411),
     /**
      * <code>Cmd_SCSaveBullFavoriteRsp = 10412;</code>
      *
@@ -3972,7 +3980,7 @@ public final class TexasPokerCmd {
      * 收藏Bull牌谱
      * </pre>
      */
-    Cmd_SCSaveBullFavoriteRsp(805, 10412),
+    Cmd_SCSaveBullFavoriteRsp(806, 10412),
     /**
      * <code>Cmd_SCShareBullFavoriteRsp = 10413;</code>
      *
@@ -3980,7 +3988,7 @@ public final class TexasPokerCmd {
      * 分享Bull牌谱
      * </pre>
      */
-    Cmd_SCShareBullFavoriteRsp(806, 10413),
+    Cmd_SCShareBullFavoriteRsp(807, 10413),
     /**
      * <code>Cmd_SCRenameBullFavoriteRsp = 10414;</code>
      *
@@ -3988,7 +3996,7 @@ public final class TexasPokerCmd {
      * 牌谱重命名
      * </pre>
      */
-    Cmd_SCRenameBullFavoriteRsp(807, 10414),
+    Cmd_SCRenameBullFavoriteRsp(808, 10414),
     /**
      * <code>Cmd_SCGetPokerBullHandResultByHandIDRsp = 10415;</code>
      *
@@ -3996,7 +4004,7 @@ public final class TexasPokerCmd {
      * 根据牌谱Id获取牌局回顾信息
      * </pre>
      */
-    Cmd_SCGetPokerBullHandResultByHandIDRsp(808, 10415),
+    Cmd_SCGetPokerBullHandResultByHandIDRsp(809, 10415),
     /**
      * <code>Cmd_SCRemoveBullFavoriteRsp = 10416;</code>
      *
@@ -4004,7 +4012,7 @@ public final class TexasPokerCmd {
      * 移除Bull收藏
      * </pre>
      */
-    Cmd_SCRemoveBullFavoriteRsp(809, 10416),
+    Cmd_SCRemoveBullFavoriteRsp(810, 10416),
     /**
      * <code>Cmd_SCUpdateClubUserStatusRsp = 10417;</code>
      *
@@ -4012,11 +4020,11 @@ public final class TexasPokerCmd {
      * 冻结和解冻超级联盟下俱乐部成员
      * </pre>
      */
-    Cmd_SCUpdateClubUserStatusRsp(810, 10417),
+    Cmd_SCUpdateClubUserStatusRsp(811, 10417),
     /**
      * <code>Cmd_SCBullChangeCardRsp = 10418;</code>
      */
-    Cmd_SCBullChangeCardRsp(811, 10418),
+    Cmd_SCBullChangeCardRsp(812, 10418),
     /**
      * <code>Cmd_CSSystemUserMsgRsp = 10419;</code>
      *
@@ -4024,27 +4032,27 @@ public final class TexasPokerCmd {
      * 下发玩家信息，刷新联盟币和钻石
      * </pre>
      */
-    Cmd_CSSystemUserMsgRsp(812, 10419),
+    Cmd_CSSystemUserMsgRsp(813, 10419),
     /**
      * <code>Cmd_SCBetFlopLottoRsp = 10420;</code>
      */
-    Cmd_SCBetFlopLottoRsp(813, 10420),
+    Cmd_SCBetFlopLottoRsp(814, 10420),
     /**
      * <code>Cmd_SCGetFlopLottoGameInfoRsp = 10421;</code>
      */
-    Cmd_SCGetFlopLottoGameInfoRsp(814, 10421),
+    Cmd_SCGetFlopLottoGameInfoRsp(815, 10421),
     /**
      * <code>Cmd_SCGetFlopLottoGameInfoLiveRsp = 10422;</code>
      */
-    Cmd_SCGetFlopLottoGameInfoLiveRsp(815, 10422),
+    Cmd_SCGetFlopLottoGameInfoLiveRsp(816, 10422),
     /**
      * <code>Cmd_SCGetFlopLottoHistoryGamesRsp = 10423;</code>
      */
-    Cmd_SCGetFlopLottoHistoryGamesRsp(816, 10423),
+    Cmd_SCGetFlopLottoHistoryGamesRsp(817, 10423),
     /**
      * <code>Cmd_SCHelloFlopLottoRsp = 10424;</code>
      */
-    Cmd_SCHelloFlopLottoRsp(817, 10424),
+    Cmd_SCHelloFlopLottoRsp(818, 10424),
     /**
      * <code>Cmd_CSPushFlopLottoHighStakeWinRsp = 10425;</code>
      *
@@ -4052,7 +4060,7 @@ public final class TexasPokerCmd {
      * 下发高额赢取数据
      * </pre>
      */
-    Cmd_CSPushFlopLottoHighStakeWinRsp(818, 10425),
+    Cmd_CSPushFlopLottoHighStakeWinRsp(819, 10425),
     /**
      * <code>Cmd_CSPushFlopLottoGameStateRsp = 10426;</code>
      *
@@ -4060,7 +4068,7 @@ public final class TexasPokerCmd {
      * 下发游戏状态
      * </pre>
      */
-    Cmd_CSPushFlopLottoGameStateRsp(819, 10426),
+    Cmd_CSPushFlopLottoGameStateRsp(820, 10426),
     /**
      * <code>Cmd_CSPushFlopLottoLiveInfoRsp = 10427;</code>
      *
@@ -4068,7 +4076,7 @@ public final class TexasPokerCmd {
      * 下注动作下发，适于在桌且开启弹窗时
      * </pre>
      */
-    Cmd_CSPushFlopLottoLiveInfoRsp(820, 10427),
+    Cmd_CSPushFlopLottoLiveInfoRsp(821, 10427),
     /**
      * <code>Cmd_CSPushFlopLottoLiveInfoLiteRsp = 10428;</code>
      *
@@ -4076,7 +4084,7 @@ public final class TexasPokerCmd {
      * 精简信息下发，适于在桌且关闭弹窗时
      * </pre>
      */
-    Cmd_CSPushFlopLottoLiveInfoLiteRsp(821, 10428),
+    Cmd_CSPushFlopLottoLiveInfoLiteRsp(822, 10428),
     /**
      * <code>Cmd_SCGetPokerBullHandResultByRoomIdRsp = 10429;</code>
      *
@@ -4084,7 +4092,7 @@ public final class TexasPokerCmd {
      * 查询某个房间全部的牌谱信息
      * </pre>
      */
-    Cmd_SCGetPokerBullHandResultByRoomIdRsp(822, 10429),
+    Cmd_SCGetPokerBullHandResultByRoomIdRsp(823, 10429),
     /**
      * <code>Cmd_SCSetUserLBuyinClubIdRsp = 10430;</code>
      *
@@ -4092,7 +4100,7 @@ public final class TexasPokerCmd {
      * 野保险设置玩家买入俱乐部
      * </pre>
      */
-    Cmd_SCSetUserLBuyinClubIdRsp(823, 10430),
+    Cmd_SCSetUserLBuyinClubIdRsp(824, 10430),
     /**
      * <code>Cmd_SCGetCowBoyRoadMapRsp = 10431;</code>
      *
@@ -4100,7 +4108,7 @@ public final class TexasPokerCmd {
      * 查询牛仔路图
      * </pre>
      */
-    Cmd_SCGetCowBoyRoadMapRsp(824, 10431),
+    Cmd_SCGetCowBoyRoadMapRsp(825, 10431),
     /**
      * <code>Cmd_SCGetCowBoyLastNHandResultRsp = 10432;</code>
      *
@@ -4108,7 +4116,7 @@ public final class TexasPokerCmd {
      * 查询牛仔最后N手手牌
      * </pre>
      */
-    Cmd_SCGetCowBoyLastNHandResultRsp(825, 10432),
+    Cmd_SCGetCowBoyLastNHandResultRsp(826, 10432),
     /**
      * <code>Cmd_SCGetCowBoyRoomTotalReturnsByRoomIdsRsp = 10433;</code>
      *
@@ -4116,7 +4124,15 @@ public final class TexasPokerCmd {
      * 依据牛仔牌局ID查询牛仔房间基本信息 
      * </pre>
      */
-    Cmd_SCGetCowBoyRoomTotalReturnsByRoomIdsRsp(826, 10433),
+    Cmd_SCGetCowBoyRoomTotalReturnsByRoomIdsRsp(827, 10433),
+    /**
+     * <code>Cmd_SCSetCurrentBetMultipleRsp = 10434;</code>
+     *
+     * <pre>
+     * 查询牛仔最后N手手牌
+     * </pre>
+     */
+    Cmd_SCSetCurrentBetMultipleRsp(828, 10434),
     /**
      * <code>Cmd_CSMiniGameStart = 9000;</code>
      *
@@ -4124,7 +4140,7 @@ public final class TexasPokerCmd {
      *小游戏
      * </pre>
      */
-    Cmd_CSMiniGameStart(827, 9000),
+    Cmd_CSMiniGameStart(829, 9000),
     /**
      * <code>Cmd_CSMiniGameChange = 9001;</code>
      *
@@ -4132,7 +4148,7 @@ public final class TexasPokerCmd {
      *请求换牌，返回换的牌，牌型，输赢结果
      * </pre>
      */
-    Cmd_CSMiniGameChange(828, 9001),
+    Cmd_CSMiniGameChange(830, 9001),
     /**
      * <code>Cmd_CSMiniGameDouble = 9002;</code>
      *
@@ -4140,7 +4156,7 @@ public final class TexasPokerCmd {
      *翻倍请求，返回第一张牌
      * </pre>
      */
-    Cmd_CSMiniGameDouble(829, 9002),
+    Cmd_CSMiniGameDouble(831, 9002),
     /**
      * <code>Cmd_CSMiniGameCheck = 9003;</code>
      *
@@ -4148,7 +4164,7 @@ public final class TexasPokerCmd {
      *选牌比大小请求，返回4张牌（包含选中的牌），输赢结果
      * </pre>
      */
-    Cmd_CSMiniGameCheck(830, 9003),
+    Cmd_CSMiniGameCheck(832, 9003),
     /**
      * <code>Cmd_CSMiniGameExit = 9004;</code>
      *
@@ -4156,7 +4172,7 @@ public final class TexasPokerCmd {
      *退出游戏，服务端做收尾处理
      * </pre>
      */
-    Cmd_CSMiniGameExit(831, 9004),
+    Cmd_CSMiniGameExit(833, 9004),
     /**
      * <code>Cmd_CSMiniGameIni = 9005;</code>
      *
@@ -4164,7 +4180,7 @@ public final class TexasPokerCmd {
      *游戏初始化，处理未结账情况
      * </pre>
      */
-    Cmd_CSMiniGameIni(832, 9005),
+    Cmd_CSMiniGameIni(834, 9005),
     /**
      * <code>Cmd_SCMiniGameStartRsp = 19000;</code>
      *
@@ -4172,7 +4188,7 @@ public final class TexasPokerCmd {
      *游戏开始命令，请求5张牌
      * </pre>
      */
-    Cmd_SCMiniGameStartRsp(833, 19000),
+    Cmd_SCMiniGameStartRsp(835, 19000),
     /**
      * <code>Cmd_SCMiniGameChangeRsp = 19001;</code>
      *
@@ -4180,7 +4196,7 @@ public final class TexasPokerCmd {
      *请求换牌，返回换的牌，牌型，输赢结果
      * </pre>
      */
-    Cmd_SCMiniGameChangeRsp(834, 19001),
+    Cmd_SCMiniGameChangeRsp(836, 19001),
     /**
      * <code>Cmd_SCMiniGameDoubleRsp = 19002;</code>
      *
@@ -4188,7 +4204,7 @@ public final class TexasPokerCmd {
      *翻倍请求，返回第一张牌
      * </pre>
      */
-    Cmd_SCMiniGameDoubleRsp(835, 19002),
+    Cmd_SCMiniGameDoubleRsp(837, 19002),
     /**
      * <code>Cmd_SCMiniGameCheckRsp = 19003;</code>
      *
@@ -4196,7 +4212,7 @@ public final class TexasPokerCmd {
      *选牌比大小请求，返回4张牌（包含选中的牌），输赢结果
      * </pre>
      */
-    Cmd_SCMiniGameCheckRsp(836, 19003),
+    Cmd_SCMiniGameCheckRsp(838, 19003),
     /**
      * <code>Cmd_SCMiniGameExitRsp = 19004;</code>
      *
@@ -4204,7 +4220,7 @@ public final class TexasPokerCmd {
      *退出游戏，服务端做收尾处理
      * </pre>
      */
-    Cmd_SCMiniGameExitRsp(837, 19004),
+    Cmd_SCMiniGameExitRsp(839, 19004),
     /**
      * <code>Cmd_SCMiniGameIniRsp = 19005;</code>
      *
@@ -4212,7 +4228,7 @@ public final class TexasPokerCmd {
      *初始化游戏，处理未结账情况
      * </pre>
      */
-    Cmd_SCMiniGameIniRsp(838, 19005),
+    Cmd_SCMiniGameIniRsp(840, 19005),
     /**
      * <code>Cmd_CSCaribbeanStudIni = 9006;</code>
      *
@@ -4220,7 +4236,7 @@ public final class TexasPokerCmd {
      *加勒比海小游戏
      * </pre>
      */
-    Cmd_CSCaribbeanStudIni(839, 9006),
+    Cmd_CSCaribbeanStudIni(841, 9006),
     /**
      * <code>Cmd_CSCaribbeanStudStart = 9007;</code>
      *
@@ -4228,7 +4244,7 @@ public final class TexasPokerCmd {
      *加勒比海游戏开始命令
      * </pre>
      */
-    Cmd_CSCaribbeanStudStart(840, 9007),
+    Cmd_CSCaribbeanStudStart(842, 9007),
     /**
      * <code>Cmd_CSCaribbeanStudCheck = 9008;</code>
      *
@@ -4236,7 +4252,7 @@ public final class TexasPokerCmd {
      *加勒比海游戏玩家动作命令
      * </pre>
      */
-    Cmd_CSCaribbeanStudCheck(841, 9008),
+    Cmd_CSCaribbeanStudCheck(843, 9008),
     /**
      * <code>Cmd_CSCaribbeanStudRefresh = 9009;</code>
      *
@@ -4244,7 +4260,7 @@ public final class TexasPokerCmd {
      *加勒比海游戏刷新彩池命令
      * </pre>
      */
-    Cmd_CSCaribbeanStudRefresh(842, 9009),
+    Cmd_CSCaribbeanStudRefresh(844, 9009),
     /**
      * <code>Cmd_SCCaribbeanStudIniRsp = 19006;</code>
      *
@@ -4252,7 +4268,7 @@ public final class TexasPokerCmd {
      *加勒比海游戏初始化，保持游戏状态
      * </pre>
      */
-    Cmd_SCCaribbeanStudIniRsp(843, 19006),
+    Cmd_SCCaribbeanStudIniRsp(845, 19006),
     /**
      * <code>Cmd_SCCaribbeanStudStartRsp = 19007;</code>
      *
@@ -4260,7 +4276,7 @@ public final class TexasPokerCmd {
      *加勒比海游戏开始命令
      * </pre>
      */
-    Cmd_SCCaribbeanStudStartRsp(844, 19007),
+    Cmd_SCCaribbeanStudStartRsp(846, 19007),
     /**
      * <code>Cmd_SCCaribbeanStudCheckRsp = 19008;</code>
      *
@@ -4268,7 +4284,7 @@ public final class TexasPokerCmd {
      *加勒比海游戏玩家动作命令
      * </pre>
      */
-    Cmd_SCCaribbeanStudCheckRsp(845, 19008),
+    Cmd_SCCaribbeanStudCheckRsp(847, 19008),
     /**
      * <code>Cmd_SCCaribbeanStudRefreshRsp = 19009;</code>
      *
@@ -4276,7 +4292,7 @@ public final class TexasPokerCmd {
      *加勒比海游戏刷新彩池命令
      * </pre>
      */
-    Cmd_SCCaribbeanStudRefreshRsp(846, 19009),
+    Cmd_SCCaribbeanStudRefreshRsp(848, 19009),
     /**
      * <code>Cmd_CSRedAndBlackEnterRoom = 9010;</code>
      *
@@ -4284,7 +4300,7 @@ public final class TexasPokerCmd {
      *红黑大战小游戏
      * </pre>
      */
-    Cmd_CSRedAndBlackEnterRoom(847, 9010),
+    Cmd_CSRedAndBlackEnterRoom(849, 9010),
     /**
      * <code>Cmd_CSRedAndBlackChangeTable = 9011;</code>
      *
@@ -4292,7 +4308,7 @@ public final class TexasPokerCmd {
      *玩家更换牌桌命令
      * </pre>
      */
-    Cmd_CSRedAndBlackChangeTable(848, 9011),
+    Cmd_CSRedAndBlackChangeTable(850, 9011),
     /**
      * <code>Cmd_CSRedAndBlackBet = 9012;</code>
      *
@@ -4300,7 +4316,7 @@ public final class TexasPokerCmd {
      *玩家下注命令
      * </pre>
      */
-    Cmd_CSRedAndBlackBet(849, 9012),
+    Cmd_CSRedAndBlackBet(851, 9012),
     /**
      * <code>Cmd_CSRedAndBlackExit = 9013;</code>
      *
@@ -4308,7 +4324,7 @@ public final class TexasPokerCmd {
      *玩家退出命令
      * </pre>
      */
-    Cmd_CSRedAndBlackExit(850, 9013),
+    Cmd_CSRedAndBlackExit(852, 9013),
     /**
      * <code>Cmd_CSRedAndBlackRefreshRoom = 9014;</code>
      *
@@ -4316,7 +4332,7 @@ public final class TexasPokerCmd {
      *玩家刷新房间命令
      * </pre>
      */
-    Cmd_CSRedAndBlackRefreshRoom(851, 9014),
+    Cmd_CSRedAndBlackRefreshRoom(853, 9014),
     /**
      * <code>Cmd_SCRedAndBlackEnterRoomRsp = 19010;</code>
      *
@@ -4324,7 +4340,7 @@ public final class TexasPokerCmd {
      *玩家进入房间命令回包
      * </pre>
      */
-    Cmd_SCRedAndBlackEnterRoomRsp(852, 19010),
+    Cmd_SCRedAndBlackEnterRoomRsp(854, 19010),
     /**
      * <code>Cmd_SCRedAndBlackChangeTableRsp = 19011;</code>
      *
@@ -4332,7 +4348,7 @@ public final class TexasPokerCmd {
      *玩家更换牌桌命令回包
      * </pre>
      */
-    Cmd_SCRedAndBlackChangeTableRsp(853, 19011),
+    Cmd_SCRedAndBlackChangeTableRsp(855, 19011),
     /**
      * <code>Cmd_SCRedAndBlackBetRsp = 19012;</code>
      *
@@ -4340,7 +4356,7 @@ public final class TexasPokerCmd {
      *玩家下注命令回包
      * </pre>
      */
-    Cmd_SCRedAndBlackBetRsp(854, 19012),
+    Cmd_SCRedAndBlackBetRsp(856, 19012),
     /**
      * <code>Cmd_SCRedAndBlackExitRsp = 19013;</code>
      *
@@ -4348,7 +4364,7 @@ public final class TexasPokerCmd {
      *玩家退出命令回包
      * </pre>
      */
-    Cmd_SCRedAndBlackExitRsp(855, 19013),
+    Cmd_SCRedAndBlackExitRsp(857, 19013),
     /**
      * <code>Cmd_SCRedAndBlackRefreshRoomRsp = 19020;</code>
      *
@@ -4356,7 +4372,7 @@ public final class TexasPokerCmd {
      *玩家刷新房间命令回包
      * </pre>
      */
-    Cmd_SCRedAndBlackRefreshRoomRsp(856, 19020),
+    Cmd_SCRedAndBlackRefreshRoomRsp(858, 19020),
     /**
      * <code>Cmd_SCRedAndBlackGameStart = 19014;</code>
      *
@@ -4364,7 +4380,7 @@ public final class TexasPokerCmd {
      *牌局开始消息，下注倒计时开始
      * </pre>
      */
-    Cmd_SCRedAndBlackGameStart(857, 19014),
+    Cmd_SCRedAndBlackGameStart(859, 19014),
     /**
      * <code>Cmd_SCRedAndBlackShowDown = 19015;</code>
      *
@@ -4372,7 +4388,7 @@ public final class TexasPokerCmd {
      *比牌结果，包括6张牌，输赢等信息
      * </pre>
      */
-    Cmd_SCRedAndBlackShowDown(858, 19015),
+    Cmd_SCRedAndBlackShowDown(860, 19015),
     /**
      * <code>Cmd_SCRedAndBlackTablePlayerBet = 19016;</code>
      *
@@ -4380,7 +4396,7 @@ public final class TexasPokerCmd {
      *在桌可见玩家下注消息
      * </pre>
      */
-    Cmd_SCRedAndBlackTablePlayerBet(859, 19016),
+    Cmd_SCRedAndBlackTablePlayerBet(861, 19016),
     /**
      * <code>Cmd_SCRedAndBlackPlayerLeave = 19017;</code>
      *
@@ -4388,7 +4404,7 @@ public final class TexasPokerCmd {
      *在桌可见玩家离开此桌
      * </pre>
      */
-    Cmd_SCRedAndBlackPlayerLeave(860, 19017),
+    Cmd_SCRedAndBlackPlayerLeave(862, 19017),
     /**
      * <code>Cmd_SCRedAndBlackPushBetZone = 19018;</code>
      *
@@ -4396,7 +4412,7 @@ public final class TexasPokerCmd {
      *牌桌各个下注区筹码息
      * </pre>
      */
-    Cmd_SCRedAndBlackPushBetZone(861, 19018),
+    Cmd_SCRedAndBlackPushBetZone(863, 19018),
     /**
      * <code>Cmd_SCRedAndBlackLinkBroken = 19019;</code>
      *
@@ -4404,7 +4420,7 @@ public final class TexasPokerCmd {
      *超时断开通知
      * </pre>
      */
-    Cmd_SCRedAndBlackLinkBroken(862, 19019),
+    Cmd_SCRedAndBlackLinkBroken(864, 19019),
     ;
 
     /**
@@ -6472,6 +6488,14 @@ public final class TexasPokerCmd {
      */
     public static final int Cmd_CSGetCowBoyRoomTotalReturnsByRoomIds_VALUE = 433;
     /**
+     * <code>Cmd_CSSetCurrentBetMultiple = 434;</code>
+     *
+     * <pre>
+     * 查询牛仔最后N手手牌
+     * </pre>
+     */
+    public static final int Cmd_CSSetCurrentBetMultiple_VALUE = 434;
+    /**
      * <code>Cmd_SCRegisterRsp = 1001;</code>
      *
      * <pre>
@@ -8512,6 +8536,14 @@ public final class TexasPokerCmd {
      */
     public static final int Cmd_SCGetCowBoyRoomTotalReturnsByRoomIdsRsp_VALUE = 10433;
     /**
+     * <code>Cmd_SCSetCurrentBetMultipleRsp = 10434;</code>
+     *
+     * <pre>
+     * 查询牛仔最后N手手牌
+     * </pre>
+     */
+    public static final int Cmd_SCSetCurrentBetMultipleRsp_VALUE = 10434;
+    /**
      * <code>Cmd_CSMiniGameStart = 9000;</code>
      *
      * <pre>
@@ -9219,6 +9251,7 @@ public final class TexasPokerCmd {
         case 431: return Cmd_CSGetCowBoyRoadMap;
         case 432: return Cmd_CSGetCowBoyLastNHandResult;
         case 433: return Cmd_CSGetCowBoyRoomTotalReturnsByRoomIds;
+        case 434: return Cmd_CSSetCurrentBetMultiple;
         case 1001: return Cmd_SCRegisterRsp;
         case 1002: return Cmd_SCUploadPhoneNumberRsp;
         case 1003: return Cmd_SCUploadVerifyCodeRsp;
@@ -9632,6 +9665,7 @@ public final class TexasPokerCmd {
         case 10431: return Cmd_SCGetCowBoyRoadMapRsp;
         case 10432: return Cmd_SCGetCowBoyLastNHandResultRsp;
         case 10433: return Cmd_SCGetCowBoyRoomTotalReturnsByRoomIdsRsp;
+        case 10434: return Cmd_SCSetCurrentBetMultipleRsp;
         case 9000: return Cmd_CSMiniGameStart;
         case 9001: return Cmd_CSMiniGameChange;
         case 9002: return Cmd_CSMiniGameDouble;
@@ -9729,7 +9763,7 @@ public final class TexasPokerCmd {
   static {
     java.lang.String[] descriptorData = {
       "\n client_proto/TexasPokerCmd.proto\022\ntexa" +
-      "spoker*\364\321\001\n\tTEXAS_CMD\022\022\n\016Cmd_CSRegister\020" +
+      "spoker*\273\322\001\n\tTEXAS_CMD\022\022\n\016Cmd_CSRegister\020" +
       "\001\022\033\n\027Cmd_CSUploadPhoneNumber\020\002\022\032\n\026Cmd_CS" +
       "UploadVerifyCode\020\003\022\024\n\020Cmd_CSLoginWeibo\020\004" +
       "\022\017\n\013Cmd_CSLogin\020\005\022\025\n\021Cmd_CSGetGameInfo\020\007" +
@@ -10034,374 +10068,376 @@ public final class TexasPokerCmd {
       "LBuyinClubId\020\256\003\022\033\n\026Cmd_CSGetCowBoyRoadMa" +
       "p\020\257\003\022#\n\036Cmd_CSGetCowBoyLastNHandResult\020\260" +
       "\003\022-\n(Cmd_CSGetCowBoyRoomTotalReturnsByRo" +
-      "omIds\020\261\003\022\026\n\021Cmd_SCRegisterRsp\020\351\007\022\037\n\032Cmd_" +
-      "SCUploadPhoneNumberRsp\020\352\007\022\036\n\031Cmd_SCUploa" +
-      "dVerifyCodeRsp\020\353\007\022\030\n\023Cmd_SCLoginWeiboRsp" +
-      "\020\354\007\022\023\n\016Cmd_SCLoginRsp\020\355\007\022\031\n\024Cmd_SCGetGam",
-      "eInfoRsp\020\357\007\022\"\n\035Cmd_SCUploadFriendRelatio" +
-      "nRsp\020\360\007\022\035\n\030Cmd_SCGetFriendStatusRsp\020\361\007\022\032" +
-      "\n\025Cmd_SCInviteActionRsp\020\362\007\022\023\n\016Cmd_SCHell" +
-      "oRsp\020\363\007\022\024\n\017Cmd_SCUpdateRsp\020\364\007\022\030\n\023Cmd_SCQ" +
-      "uickLoginRsp\020\365\007\022\035\n\030Cmd_SCUploadPhoneBook" +
-      "Rsp\020\366\007\022\034\n\027Cmd_SCCreateChatRoomRsp\020\367\007\022\034\n\027" +
-      "Cmd_SCCreateGameRoomRsp\020\370\007\022\036\n\031Cmd_SCGetF" +
-      "rontPageInfoRsp\020\371\007\022%\n Cmd_SCGetChatRoomI" +
-      "nfoByRoomIDRsp\020\372\007\022$\n\037Cmd_SCGetChatRoomIn" +
-      "fosByUuidRsp\020\373\007\022\025\n\020Cmd_SCSendMsgRsp\020\375\007\022\025",
-      "\n\020Cmd_CSPushMsgRsp\020\376\007\022\035\n\030Cmd_CSSystemFri" +
-      "endMsgRsp\020\377\007\022\037\n\032Cmd_CSSystemChatRoomMsgR" +
-      "sp\020\200\010\022\037\n\032Cmd_CSSystemGameRoomMsgRsp\020\201\010\022\027" +
-      "\n\022Cmd_SCReconnectRsp\020\202\010\022\033\n\026Cmd_SCEnterGa" +
-      "meRoomRsp\020\203\010\022\032\n\025Cmd_SCRemoveFriendRsp\020\204\010" +
-      "\022\032\n\025Cmd_SCSearchFriendRsp\020\205\010\022\026\n\021Cmd_SCFe" +
-      "edbackRsp\020\206\010\022\035\n\030Cmd_SCSetChatRoomUserRsp" +
-      "\020\207\010\022\035\n\030Cmd_SCAddChatRoomUserRsp\020\210\010\022 \n\033Cm" +
-      "d_SCRemoveChatRoomUserRsp\020\211\010\022\035\n\030Cmd_SCSe" +
-      "tChatRoomInfoRsp\020\212\010\022\030\n\023Cmd_SCUploadIconR",
-      "sp\020\213\010\022\031\n\024Cmd_SCSetUserInfoRsp\020\214\010\022\030\n\023Cmd_" +
-      "SCGameActionRsp\020\215\010\022!\n\034Cmd_CSGameRoomStat" +
-      "eChangeRsp\020\216\010\022\033\n\026Cmd_SCLeaveChatRoomRsp\020" +
-      "\217\010\022\033\n\026Cmd_SCLeaveGameRoomRsp\020\220\010\022\036\n\031Cmd_S" +
-      "CKickUserGameRoomRsp\020\221\010\022\034\n\027Cmd_SCRemoveC" +
-      "hatRoomRsp\020\222\010\022\036\n\031Cmd_SCGetCoinStoreListR" +
-      "sp\020\223\010\022\025\n\020Cmd_SCBuyCoinRsp\020\224\010\022 \n\033Cmd_SCGe" +
-      "tSellingItemListRsp\020\225\010\022\034\n\027Cmd_SCBuySelli" +
-      "ngItemRsp\020\226\010\022\031\n\024Cmd_SCGetItemListRsp\020\227\010\022" +
-      "\037\n\032Cmd_SCGetDefaultSettingRsp\020\230\010\022\025\n\020Cmd_",
-      "SCSitDownRsp\020\231\010\022\025\n\020Cmd_SCStandUpRsp\020\232\010\022\032" +
-      "\n\025Cmd_SCSaveFavoriteRsp\020\235\010\022\035\n\030Cmd_SCGetF" +
-      "avoriteListRsp\020\236\010\022\027\n\022Cmd_CSSystemMsgRsp\020" +
-      "\237\010\022\030\n\023Cmd_SCRemoveBillRsp\020\240\010\022\034\n\027Cmd_SCRe" +
-      "moveFavoriteRsp\020\241\010\022\031\n\024Cmd_SCLoginRewardR" +
-      "sp\020\242\010\022\034\n\027Cmd_SCGetLoginRewardRsp\020\243\010\022\026\n\021C" +
-      "md_SCShareOutRsp\020\244\010\022\027\n\022Cmd_SCStartGameRs" +
-      "p\020\246\010\022\024\n\017Cmd_SCLogoutRsp\020\247\010\022\'\n\"Cmd_SCRese" +
-      "tPwdUploadPhonenumberRsp\020\251\010\022 \n\033Cmd_SCRes" +
-      "etPwdVerifyCodeRsp\020\252\010\022%\n Cmd_SCGetGameRo",
-      "omInfoByRoomIDRsp\020\253\010\022\035\n\030Cmd_SCSaveFavori" +
-      "teUrlRsp\020\254\010\022\035\n\030Cmd_SCRegetVerifyCodeRsp\020" +
-      "\255\010\022 \n\033Cmd_SCSetChatInfoSettingRsp\020\256\010\022 \n\033" +
-      "Cmd_SCSetUserInfoSettingRsp\020\257\010\022\032\n\025Cmd_SC" +
-      "SendMsgToAllRsp\020\260\010\022\027\n\022Cmd_SCAddFriendRsp" +
-      "\020\261\010\022 \n\033Cmd_SCUploadChatRoomIconRsp\020\262\010\022!\n" +
-      "\034Cmd_SCGetBillInfoByRoomIDRsp\020\263\010\022\037\n\032Cmd_" +
-      "SCCreateOfflineGameRsp\020\264\010\022&\n!Cmd_CSSyste" +
-      "mOfflineGameRoomMsgRsp\020\265\010\022!\n\034Cmd_SCJoinO" +
-      "fflineGameRoomRsp\020\266\010\022#\n\036Cmd_SCUnJoinOffl",
-      "ineGameRoomRsp\020\267\010\022!\n\034Cmd_SCOverOfflineGa" +
-      "meRoomRsp\020\270\010\022#\n\036Cmd_SCCancelOfflineGameR" +
-      "oomRsp\020\271\010\022#\n\036Cmd_SCChangeOfflineGameRoom" +
-      "Rsp\020\272\010\022$\n\037Cmd_SCGetOfflineOverGameInfoRs" +
-      "p\020\273\010\022\025\n\020Cmd_SCUseItemRsp\020\274\010\022\034\n\027Cmd_CSUse" +
-      "ItemPushMsgRsp\020\275\010\022\032\n\025Cmd_SCAdminAddCoinR" +
-      "sp\020\346N\022\030\n\023Cmd_SCCreateClubRsp\020\347N\022\027\n\022Cmd_S" +
-      "CEnterClubRsp\020\350N\022\030\n\023Cmd_SCClubActionRsp\020" +
-      "\351N\022\033\n\026Cmd_CSSystemClubMsgRsp\020\352N\022\030\n\023Cmd_S" +
-      "CSearchClubRsp\020\353N\022 \n\033Cmd_SCGetClubsByLoc",
-      "ationRsp\020\354N\022\031\n\024Cmd_SCGetHotClubsRsp\020\355N\022\031" +
-      "\n\024Cmd_SCSetClubInfoRsp\020\356N\022\036\n\031Cmd_SCSetCl" +
-      "ubUserLevelRsp\020\357N\022\034\n\027Cmd_SCUploadClubICo" +
-      "nRsp\020\360N\022\035\n\030Cmd_SCUploadClubCoverRsp\020\361N\022\030" +
-      "\n\023Cmd_SCGetMyClubsRsp\020\362N\022\034\n\027Cmd_SCSetClu" +
-      "bSettingRsp\020\363N\022\026\n\021Cmd_SCQuitClubRsp\020\364N\022\031" +
-      "\n\024Cmd_SCSetClubFundRsp\020\365N\022\035\n\030Cmd_SCGetCl" +
-      "ubByClubIDRsp\020\366N\022\036\n\031Cmd_SCGetFundBillInf" +
-      "osRsp\020\367N\022\033\n\026Cmd_SCUploadSGScoreRsp\020\370N\022\035\n" +
-      "\030Cmd_SCDeleteClubCoverRsp\020\371N\022\037\n\032Cmd_SCGe",
-      "tClubInfoByUuidRsp\020\372N\022\035\n\030Cmd_SCUploadUse" +
-      "rCoverRsp\020\373N\022\035\n\030Cmd_SCDeleteUserCoverRsp" +
-      "\020\374N\022&\n!Cmd_SCGetChatRoomUsersByRoomIDRsp" +
-      "\020\375N\022&\n!Cmd_SCGetChatRoomGamesByRoomIDRsp" +
-      "\020\376N\022\"\n\035Cmd_SCGetClubUsersByClubIDRsp\020\377N\022" +
-      "\"\n\035Cmd_SCGetClubGamesByClubIDRsp\020\200O\022%\n C" +
-      "md_SCGetClubBaseInfoByClubIDRsp\020\201O\022 \n\033Cm" +
-      "d_SCGetFrontPageInfoV2Rsp\020\202O\022\037\n\032Cmd_SCGe" +
-      "tRecommendClubsRsp\020\203O\022\032\n\025Cmd_SCUseDelayI" +
-      "temRsp\020\204O\022\036\n\031Cmd_SCGetAllBannerInfoRsp\020\205",
-      "O\022\033\n\026Cmd_SCSetBannerInfoRsp\020\206O\022%\n Cmd_SC" +
-      "GetAllRecommendUserInfoRsp\020\207O\022\036\n\031Cmd_SCS" +
-      "etRecommendUserRsp\020\210O\022\030\n\023Cmd_SCSearchUse" +
-      "rRsp\020\211O\022\026\n\021Cmd_SCShowCardRsp\020\212O\022\032\n\025Cmd_S" +
-      "CGameActionV3Rsp\020\213O\022!\n\034Cmd_SCCreateQuick" +
-      "GameRoomRsp\020\214O\022 \n\033Cmd_SCEnterQuickGameRo" +
-      "omRsp\020\215O\022\027\n\022Cmd_SCStandUpV3Rsp\020\216O\022 \n\033Cmd" +
-      "_SCStartQuickRoomGameRsp\020\217O\022\036\n\031Cmd_SCGet" +
-      "QuickGameRoomRsp\020\220O\022\027\n\022Cmd_SCGiveMoneyRs" +
-      "p\020\221O\022\036\n\031Cmd_CSGiveMoneyPushMsgRsp\020\222O\022\037\n\032",
-      "Cmd_SCQuitQuickGameRoomRsp\020\223O\022$\n\037Cmd_CSS" +
-      "ystemQuickGameRoomMsgRsp\020\224O\022 \n\033Cmd_SCGet" +
-      "FrontPageInfoV3Rsp\020\225O\022\034\n\027Cmd_SCGetBanner" +
-      "InfosRsp\020\226O\022\036\n\031Cmd_SCAdminAddClubFundRsp" +
-      "\020\227O\022\033\n\026Cmd_SCGetUserInfoV3Rsp\020\231O\022\033\n\026Cmd_" +
-      "SCGetSystemMsgsRsp\020\232O\022\036\n\031Cmd_SCGetSystem" +
-      "MsgByIDRsp\020\233O\022\031\n\024Cmd_SCGetBenefitsRsp\020\234O" +
-      "\022$\n\037Cmd_SCGetSystemMsgsByTypeCMSRsp\020\235O\022!" +
-      "\n\034Cmd_SCGetSystemMsgByIDCMSRsp\020\236O\022\036\n\031Cmd" +
-      "_SCSendSystemMsgCMSRsp\020\237O\022\036\n\031Cmd_SCAddCl",
-      "ubMaxMemberRsp\020\240O\022\031\n\024Cmd_SCAddClubFundRs" +
-      "p\020\241O\022!\n\034Cmd_SCGetClubSellingItemsRsp\020\242O\022" +
-      "\031\n\024Cmd_SCBuyNicknameRsp\020\243O\022!\n\034Cmd_SCChec" +
-      "kNicknameStatusRsp\020\244O\022\035\n\030Cmd_SCResetBuyi" +
-      "nRatioRsp\020\245O\022\035\n\030Cmd_SCGetUserBaseInfoRsp" +
-      "\020\246O\022\034\n\027Cmd_SCSaveFavoriteV2Rsp\020\247O\022\037\n\032Cmd" +
-      "_SCGetFavoriteListV2Rsp\020\250O\022$\n\037Cmd_SCGetL" +
-      "astPokerHandResultRsp\020\251O\022 \n\033Cmd_SCGetAll" +
-      "PokerHistoryRsp\020\252O\022\036\n\031Cmd_SCRemoveFavori" +
-      "teV2Rsp\020\253O\022\034\n\027Cmd_SCRenameFavoriteRsp\020\254O",
-      "\022\035\n\030Cmd_CSBuyinControlMsgRsp\020\255O\022\031\n\024Cmd_S" +
-      "CBuyinActionRsp\020\256O\022\"\n\035Cmd_SCSetBuyinCont" +
-      "rolStateRsp\020\257O\022\027\n\022Cmd_SCPauseGameRsp\020\260O\022" +
-      "!\n\034Cmd_SCGetAllBuyinControlsRsp\020\262O\022!\n\034Cm" +
-      "d_SCRenameFPokerHistoryRsp\020\263O\022\037\n\032Cmd_SCC" +
-      "reateSNGGameRoomRsp\020\264O\022\037\n\032Cmd_SCSignUpSN" +
-      "GGameRoomRsp\020\265O\022\036\n\031Cmd_SCWatchSNGGameRoo" +
-      "mRsp\020\266O\022\036\n\031Cmd_SCLeaveSNGGameRoomRsp\020\267O\022" +
-      "$\n\037Cmd_SCCreateQuickSNGGameRoomRsp\020\270O\022\037\n" +
-      "\032Cmd_SCPreBuyCoinAndroidRsp\020\271O\022\034\n\027Cmd_SC",
-      "BuyCoinAndroidRsp\020\272O\022\030\n\023Cmd_SCReturnGame" +
-      "Rsp\020\273O\022\031\n\024Cmd_SCStopSNGGameRsp\020\274O\022\035\n\030Cmd" +
-      "_SCLoginThirdPartyRsp\020\275O\022\027\n\022Cmd_SCHelloG" +
-      "ameRsp\020\276O\022\032\n\025Cmd_SCBuyInsuranceRsp\020\277O\022%\n" +
-      " Cmd_SCCreatorInsuranceSettingRsp\020\300O\022\"\n\035" +
-      "Cmd_SCUserInsuranceSettingRsp\020\301O\022\037\n\032Cmd_" +
-      "SCBuyInsuranceDelayRsp\020\302O\022\025\n\020Cmd_SCForce" +
-      "BBRsp\020\303O\022\034\n\027Cmd_SCGetGameSettingRsp\020\304O\022\034" +
-      "\n\027Cmd_SCSetUserInfoNewRsp\020\305O\022 \n\033Cmd_SCRe" +
-      "markUserNickNameRsp\020\306O\022(\n#Cmd_SCGetPoker",
-      "HandResultByHandIDRsp\020\307O\022\033\n\026Cmd_SCShareF" +
-      "avoriteRsp\020\310O\022\032\n\025Cmd_SCUserDelegateRsp\020\311" +
-      "O\022\034\n\027Cmd_SCKickUserInGameRsp\020\312O\022\034\n\027Cmd_S" +
-      "CUploadAPNTokenRsp\020\313O\022\030\n\023Cmd_SCCancelGam" +
-      "eRsp\020\314O\022\034\n\027Cmd_SCShowTableCardsRsp\020\315O\022 \n" +
-      "\033Cmd_SCReportLocationInfoRsp\020\316O\022\032\n\025Cmd_S" +
-      "CCreateLeagueRsp\020\317O\022\031\n\024Cmd_SCEnterLeague" +
-      "Rsp\020\320O\022\032\n\025Cmd_SCLeagueActionRsp\020\321O\022\032\n\025Cm" +
-      "d_SCSearchLeagueRsp\020\322O\022\036\n\031Cmd_SCSetLeagu" +
-      "eSettingRsp\020\323O\022\030\n\023Cmd_SCQuitLeagueRsp\020\324O",
-      "\022)\n$Cmd_SCGetLeagueBaseInfoByLeagueIDRsp" +
-      "\020\325O\022!\n\034Cmd_SCGetLeagueByLeagueIDRsp\020\326O\022#" +
-      "\n\036Cmd_SCGetLeagueInfoByClubIDRsp\020\327O\022 \n\033C" +
-      "md_SCAddLeagueMaxMemberRsp\020\330O\022\035\n\030Cmd_CSS" +
-      "ystemLeagueMsgRsp\020\331O\022\032\n\025Cmd_SCGetMyClubs" +
-      "V2Rsp\020\332O\022$\n\037Cmd_SCGetGameRoomLeagueClubs" +
-      "Rsp\020\333O\022\030\n\023Cmd_SCBuyBuyInV2Rsp\020\334O\022\037\n\032Cmd_" +
-      "SCGetFlashPageInfosRsp\020\335O\022 \n\033Cmd_SCGetFr" +
-      "ontPageInfoV4Rsp\020\336O\022\034\n\027Cmd_SCGetBillInfo" +
-      "sV2Rsp\020\337O\022%\n Cmd_SCSetGameThinkingInterv",
-      "alRsp\020\340O\022\032\n\025Cmd_SCForceStandupRsp\020\341O\022\031\n\024" +
-      "Cmd_SCSetStraddleRsp\020\342O\022\035\n\030Cmd_SCGetFest" +
-      "ivalModeRsp\020\343O\022\032\n\025Cmd_SCSetPreActionRsp\020" +
-      "\344O\022\035\n\030Cmd_SCGetStandbyInfosRsp\020\345O\022%\n Cmd" +
-      "_SCGetMTTBonusInfoByRoomIDRsp\020\347O\022&\n!Cmd_" +
-      "SCGetMTTTableInfosByRoomIDRsp\020\350O\022%\n Cmd_" +
-      "SCGetMTTUserInfosByRoomIDRsp\020\351O\022%\n Cmd_S" +
-      "CGetMTTBlindInfoByRoomIDRsp\020\352O\022\037\n\032Cmd_SC" +
-      "SignUpMTTGameRoomRsp\020\353O\022\037\n\032Cmd_SCCancelM" +
-      "TTGameRoomRsp\020\354O\022\036\n\031Cmd_SCEnterMTTGameRo",
-      "omRsp\020\355O\022&\n!Cmd_SCWatchMTTGameRoomByRoom" +
-      "IDRsp\020\356O\022$\n\037Cmd_SCWatchMTTGameRoomByUuid" +
-      "Rsp\020\357O\022%\n Cmd_SCGetMTTGameRoomBaseInfosR" +
-      "sp\020\360O\022\033\n\026Cmd_SCLeaveMTTGameRoom\020\361O\022\034\n\027Cm" +
-      "d_SCGetBillInfosV3Rsp\020\362O\022\033\n\026Cmd_SCGetUse" +
-      "rInfoV4Rsp\020\363O\022$\n\037Cmd_SCGetMTTBillInfoByR" +
-      "oomIDRsp\020\364O\022\035\n\030Cmd_SCGetMTTBillInfosRsp\020" +
-      "\365O\022\033\n\026Cmd_SCRemoveMTTBillRsp\020\366O\022 \n\033Cmd_S" +
-      "CReentryMTTGameRoomRsp\020\367O\0220\n+Cmd_SCGetMT" +
-      "TGameRoomRealtimeInfoByRoomIDRsp\020\370O\022\033\n\026C",
-      "md_SCGetTicketShopRsp\020\371O\022\032\n\025Cmd_SCBuyTic" +
-      "ketRspRsp\020\372O\022\034\n\027Cmd_SCGetItemPackageRsp\020" +
-      "\373O\022\"\n\035Cmd_CSSystemMTTGameRoomMsgRsp\020\374O\022," +
-      "\n\'Cmd_SCGetMTTGameRoomBaseInfoByRoomIDRs" +
-      "p\020\375O\022\037\n\032Cmd_SCReturnMTTGameRoomRsp\020\376O\022\032\n" +
-      "\025Cmd_SCOfferRewardsRsp\020\377O\022\031\n\024Cmd_SCPrese" +
-      "ntItemRsp\020\200P\022#\n\036Cmd_SCUploadUserAddressI" +
-      "nfoRsp\020\201P\022$\n\037Cmd_SCGetOfferRewardsHistor" +
-      "yRsp\020\202P\022\036\n\031Cmd_SCGetTicketHistoryRsp\020\203P\022" +
-      "\034\n\027Cmd_SCGCancelReentryRsp\020\204P\022\031\n\024Cmd_SCA",
-      "utoReentryRsp\020\205P\022\033\n\026Cmd_SCGetMTTSettingR" +
-      "sp\020\206P\022%\n Cmd_SCGetUserBaseInfoByShowIDRs" +
-      "p\020\207P\022\034\n\027Cmd_SCExchangeTicketRsp\020\210P\022\036\n\031Cm" +
-      "d_SCGetMTTTableIndexRsp\020\211P\022%\n Cmd_SCGetG" +
-      "lobalDefaultSettingRsp\020\212P\022\037\n\032Cmd_SCGetAl" +
-      "lMyAliasDataRsp\020\214P\022&\n!Cmd_SCSetFourColor" +
-      "DeckSettingsRsp\020\215P\022(\n#Cmd_SCGetLastPoker" +
-      "TextHandResultRsp\020\216P\022,\n\'Cmd_SCGetPokerTe" +
-      "xtHandResultByHandIDRsp\020\217P\022#\n\036Cmd_SCGetB" +
-      "illInfoByBillIDV3Rsp\020\220P\022\033\n\026Cmd_SCSetGami",
-      "ngMuteRsp\020\221P\022\035\n\030Cmd_SCSetChattingMuteRsp" +
-      "\020\222P\022\037\n\032Cmd_SCSetRaiseAssistantRsp\020\223P\022\037\n\032" +
-      "Cmd_SCSetRaiseShortcutsRsp\020\224P\022\033\n\026Cmd_SCS" +
-      "etTableThemeRsp\020\225P\022\033\n\026Cmd_SCGetClubMembe" +
-      "rRsp\020\226P\022%\n Cmd_SCGetHistoryBuyinControls" +
-      "Rsp\020\227P\022(\n#Cmd_SCGetClubMessagePushTempla" +
-      "teRsp\020\230P\022(\n#Cmd_SCSetClubMessagePushTemp" +
-      "lateRsp\020\231P\022\035\n\030Cmd_SCPushClubMessageRsp\020\232" +
-      "P\022$\n\037Cmd_SCGetManageClubBaseInfosRsp\020\233P\022" +
-      "\036\n\031Cmd_SCTemporarilyLeaveRsp\020\234P\022$\n\037Cmd_S",
-      "CReturnTemporarilyLeaveRsp\020\235P\022\031\n\024Cmd_SCS" +
-      "etClubNameRsp\020\236P\022\031\n\024Cmd_SCSetClubDescRsp" +
-      "\020\237P\022\035\n\030Cmd_SCSetClubLocationRsp\020\240P\022!\n\034Cm" +
-      "d_SCCheckClubNameStatusRsp\020\241P\022\033\n\026Cmd_SCS" +
-      "etClubIsOpenRsp\020\242P\022\034\n\027Cmd_SCGetMTTGameNu" +
-      "msRsp\020\243P\022\037\n\032Cmd_SCGetAllH5MiniGamesRsp\020\244" +
-      "P\022\036\n\031Cmd_SCGetMiniGameTokenRsp\020\245P\022\036\n\031Cmd" +
-      "_SCUserUnloadStacksRsp\020\246P\022!\n\034Cmd_SCPreBu" +
-      "yCoinAndroidV2Rsp\020\247P\022\031\n\024Cmd_SCGetMarkLis" +
-      "tRsp\020\250P\022\030\n\023Cmd_SCDeleteMarkRsp\020\251P\022#\n\036Cmd",
-      "_SCGetClubLevelCostListResp\020\253P\022 \n\033Cmd_SC" +
-      "BuyClubLevelAppleResp\020\254P\022\"\n\035Cmd_SCBuyClu" +
-      "bLevelAndroidResp\020\255P\022\033\n\026Cmd_SCSetUserGen" +
-      "derRsp\020\256P\022\031\n\024Cmd_SCSetUserDescRsp\020\257P\022\031\n\024" +
-      "Cmd_SCGetShareUrlRsp\020\260P\022$\n\037Cmd_SCCreateQ" +
-      "uickOfcGameRoomRsp\020\261P\022#\n\036Cmd_SCStartQuic" +
-      "kOfcGameRoomRsp\020\263P\022\037\n\032Cmd_SCCreateOfcGam" +
-      "eRoomRsp\020\265P\022\036\n\031Cmd_SCEnterOfcGameRoomRsp" +
-      "\020\266P\022 \n\033Cmd_SCSitDownOfcGameRoomRsp\020\267P\022\031\n" +
-      "\024Cmd_SCOfcBuyBuyInRsp\020\270P\022%\n Cmd_SCSetOfc",
-      "BuyinControlStateRsp\020\272P\022\032\n\025Cmd_SCPauseOf" +
-      "cGameRsp\020\273P\022\032\n\025Cmd_SCEndUpOfcGameRsp\020\274P\022" +
-      "\030\n\023Cmd_SCPlaceCardsRsp\020\275P\022(\n#Cmd_SCGetOf" +
-      "cGameRoomInfoByRoomIdRsp\020\276P\022$\n\037Cmd_SCGet" +
-      "OfcGameRoomBaseInfoRsp\020\277P\022\035\n\030Cmd_SCGetSt" +
-      "andByUuidsRsp\020\300P\022$\n\037Cmd_CSOfcGameRoomSta" +
-      "teChangeRsp\020\301P\022\"\n\035Cmd_CSSystemOfcGameRoo" +
-      "mMsgRsp\020\302P\022\035\n\030Cmd_SCGetOfcBillInfosRsp\020\303" +
-      "P\022$\n\037Cmd_SCGetOfcBillInfoByRoomIDRsp\020\304P\022" +
-      "$\n\037Cmd_SCGetOfcBillInfoByBillIDRsp\020\305P\022\035\n",
-      "\030Cmd_SCSaveOfcFavoriteRsp\020\306P\022\036\n\031Cmd_SCSh" +
-      "areOfcFavoriteRsp\020\307P\022\037\n\032Cmd_SCRenameOfcF" +
-      "avoriteRsp\020\310P\022+\n&Cmd_SCGetPokerOfcHandRe" +
-      "sultByHandIDRsp\020\311P\022\037\n\032Cmd_SCRemoveOfcFav" +
-      "oriteRsp\020\312P\022#\n\036Cmd_SCGetOfcStandByInfoLi" +
-      "stRsp\020\313P\022\036\n\031Cmd_SCLeaveOfcGameRoomRsp\020\314P" +
-      "\022\034\n\027Cmd_SCOfcBuyinActionRsp\020\315P\022\035\n\030Cmd_SC" +
-      "OfcForceStandupRsp\020\316P\022\030\n\023Cmd_SCCancelOfc" +
-      "Game\020\317P\022\035\n\030Cmd_SCOfcUseDelayItemRsp\020\320P\022\'" +
-      "\n\"Cmd_SCCancelDelegateOfcGameRoomRsp\020\321P\022",
-      "\'\n\"Cmd_SCGetOfcGameRoomLeagueClubsRsp\020\322P" +
-      "\022\037\n\032Cmd_SCDismissAddonBuyinRsp\020\323P\022\037\n\032Cmd" +
-      "_SCCreateCrbGameRoomRsp\020\324P\022\036\n\031Cmd_SCEnte" +
-      "rCrbGameRoomRsp\020\325P\022 \n\033Cmd_SCSitDownCrbGa" +
-      "meRoomRsp\020\326P\022\'\n\"Cmd_SCGetCrbGameRoomLeag" +
-      "ueClubsRsp\020\327P\022\031\n\024Cmd_SCCrbBuyBuyInRsp\020\330P" +
-      "\022\033\n\026Cmd_SCCrbGameActionRsp\020\331P\022$\n\037Cmd_CSC" +
-      "rbGameRoomStateChangeRsp\020\332P\022\"\n\035Cmd_CSSys" +
-      "temCrbGameRoomMsgRsp\020\333P\022\032\n\025Cmd_SCPauseCr" +
-      "bGameRsp\020\334P\022\033\n\026Cmd_SCCrbCancelGameRsp\020\335P",
-      "\022(\n#Cmd_SCGetCrbGameRoomInfoByRoomIdRsp\020" +
-      "\336P\022$\n\037Cmd_SCGetCrbGameRoomBaseInfoRsp\020\337P" +
-      "\022\035\n\030Cmd_SCCrbForceStandupRsp\020\340P\022%\n Cmd_S" +
-      "CSetCrbBuyinControlStateRsp\020\341P\022\034\n\027Cmd_SC" +
-      "CrbBuyinActionRsp\020\342P\022\030\n\023Cmd_SCCrbStandup" +
-      "Rsp\020\343P\022\030\n\023Cmd_SCRegisterV2Rsp\020\344P\022\030\n\023Cmd_" +
-      "SCGetCaptchaRsp\020\345P\022\037\n\032Cmd_SCRegetVerifyC" +
-      "odeV2Rsp\020\346P\022)\n$Cmd_SCResetPwdUploadPhone" +
-      "numberV2Rsp\020\347P\022\037\n\032Cmd_SCGetCrbStandByLis" +
-      "tRsp\020\350P\022$\n\037Cmd_SCGetCrbBillInfoByRoomIDR",
-      "sp\020\351P\022\035\n\030Cmd_SCGetCrbBillInfosRsp\020\352P\022+\n&" +
-      "Cmd_SCGetPokerCrbHandResultByHandIDRsp\020\353" +
-      "P\022\035\n\030Cmd_SCSaveCrbFavoriteRsp\020\354P\022\037\n\032Cmd_" +
-      "SCRenameCrbFavoriteRsp\020\355P\022\036\n\031Cmd_SCShare" +
-      "CrbFavoriteRsp\020\356P\022\037\n\032Cmd_SCRemoveCrbFavo" +
-      "riteRsp\020\357P\022$\n\037Cmd_SCGetCrbBillInfoByBill" +
-      "IDRsp\020\360P\022\034\n\027Cmd_SCUpdatePoolInfoRsp\020\361P\022\035" +
-      "\n\030Cmd_SCGetPoolBaseInfoRsp\020\362P\022%\n Cmd_SCG" +
-      "etUserLeagueCreditInfoRsp\020\363P\022\'\n\"Cmd_SCUs" +
-      "erApplyLeagueCreditCoinRsp\020\364P\022\"\n\035Cmd_SCG",
-      "etAllApplyCreditMsgRsp\020\365P\022#\n\036Cmd_SCCredi" +
-      "tCoinApplyActionRsp\020\366P\022\'\n\"Cmd_SCSetCredi" +
-      "tCoinToClubMemberRsp\020\367P\022)\n$Cmd_SCSetCred" +
-      "itCoinToLeagueMemberRsp\020\370P\022%\n Cmd_SCGetU" +
-      "serCreditCoinDetailRsp\020\371P\022%\n Cmd_SCGetCl" +
-      "ubCreditCoinDetailRsp\020\372P\022\'\n\"Cmd_SCCreate" +
-      "CowBoyQuickGameRoomRsp\020\373P\022\"\n\035Cmd_SCCreat" +
-      "eCowBoyGameRoomRsp\020\374P\022!\n\034Cmd_SCStartCowB" +
-      "oyGameRoomRsp\020\375P\022!\n\034Cmd_SCEnterCowBoyGam" +
-      "eRoomRsp\020\376P\022&\n!Cmd_SCBuyChipsInCowBoyGam",
-      "eRoomRsp\020\377P\022\034\n\027Cmd_SCJoinCowBoyGameRsp\020\200" +
-      "Q\022\'\n\"Cmd_CSCowBoyGameRoomStateChangeRsp\020" +
-      "\201Q\022%\n Cmd_CSSystemCowBoyGameRoomMsgRsp\020\202" +
-      "Q\022!\n\034Cmd_SCBetInCowBoyGameRoomRsp\020\203Q\022-\n(" +
-      "Cmd_SCGetAllCowBoyGameRoomHandHistoryRsp" +
-      "\020\204Q\022#\n\036Cmd_SCStandUpCowBoyGameRoomRsp\020\205Q" +
-      "\022+\n&Cmd_SCGetCowBoyGameRoomInfoByRoomIDR" +
-      "sp\020\206Q\022\035\n\030Cmd_SCLeaveCowBoyRoomRsp\020\207Q\022\"\n\035" +
-      "Cmd_SCGetCowBoyStandByListRsp\020\210Q\022*\n%Cmd_" +
-      "SCGetCowBoyGameRoomLeagueClubsRsp\020\211Q\022\036\n\031",
-      "Cmd_SCCancelCowBoyGameRsp\020\212Q\022\'\n\"Cmd_SCGe" +
-      "tCowBoyBillInfoByRoomIDRsp\020\213Q\022 \n\033Cmd_SCG" +
-      "etCowBoyBillInfosRsp\020\214Q\022\"\n\035Cmd_SCGetBank" +
-      "InfosByRoomIdRsp\020\215Q\022\026\n\021Cmd_SCCallBankRsp" +
-      "\020\216Q\022\034\n\027Cmd_SCCancelCallBankRsp\020\217Q\022\032\n\025Cmd" +
-      "_SCBullBuyBuyInRsp\020\220Q\022\036\n\031Cmd_SCBullForce" +
-      "StandupRsp\020\222Q\022\034\n\027Cmd_SCBullGameActionRsp" +
-      "\020\223Q\022\034\n\027Cmd_SCCancelBullGameRsp\020\225Q\022 \n\033Cmd" +
-      "_SCCreateBullGameRoomRsp\020\227Q\022\037\n\032Cmd_SCEnt" +
-      "erBullGameRoomRsp\020\232Q\022%\n Cmd_SCGetBullBil",
-      "lInfoByBillIDRsp\020\233Q\022%\n Cmd_SCGetBullBill" +
-      "InfoByRoomIDRsp\020\234Q\022\036\n\031Cmd_SCGetBullBillI" +
-      "nfosRsp\020\235Q\022)\n$Cmd_SCGetBullGameRoomInfoB" +
-      "yRoomIdRsp\020\237Q\022(\n#Cmd_SCGetBullGameRoomLe" +
-      "agueClubsRsp\020\240Q\022 \n\033Cmd_SCGetBullStandByL" +
-      "istRsp\020\241Q\022!\n\034Cmd_SCGetBullStandByUuidsRs" +
-      "p\020\242Q\022$\n\037Cmd_SCGetMyQuickBullGameRoomRsp\020" +
-      "\243Q\022\037\n\032Cmd_SCLeaveBullGameRoomRsp\020\244Q\022\033\n\026C" +
-      "md_SCPauseBullGameRsp\020\245Q\022\034\n\027Cmd_SCRemove" +
-      "BullBillRsp\020\246Q\022&\n!Cmd_SCSetBullBuyinCont",
-      "rolStateRsp\020\247Q\022!\n\034Cmd_SCSitDownBullGameR" +
-      "oomRsp\020\250Q\022$\n\037Cmd_SCStartQuickBullGameRoo" +
-      "mRsp\020\251Q\022%\n Cmd_CSBullGameRoomStateChange" +
-      "Rsp\020\252Q\022#\n\036Cmd_CSSystemBullGameRoomMsgRsp" +
-      "\020\253Q\022\036\n\031Cmd_SCSaveBullFavoriteRsp\020\254Q\022\037\n\032C" +
-      "md_SCShareBullFavoriteRsp\020\255Q\022 \n\033Cmd_SCRe" +
-      "nameBullFavoriteRsp\020\256Q\022,\n\'Cmd_SCGetPoker" +
-      "BullHandResultByHandIDRsp\020\257Q\022 \n\033Cmd_SCRe" +
-      "moveBullFavoriteRsp\020\260Q\022\"\n\035Cmd_SCUpdateCl" +
-      "ubUserStatusRsp\020\261Q\022\034\n\027Cmd_SCBullChangeCa",
-      "rdRsp\020\262Q\022\033\n\026Cmd_CSSystemUserMsgRsp\020\263Q\022\032\n" +
-      "\025Cmd_SCBetFlopLottoRsp\020\264Q\022\"\n\035Cmd_SCGetFl" +
-      "opLottoGameInfoRsp\020\265Q\022&\n!Cmd_SCGetFlopLo" +
-      "ttoGameInfoLiveRsp\020\266Q\022&\n!Cmd_SCGetFlopLo" +
-      "ttoHistoryGamesRsp\020\267Q\022\034\n\027Cmd_SCHelloFlop" +
-      "LottoRsp\020\270Q\022\'\n\"Cmd_CSPushFlopLottoHighSt" +
-      "akeWinRsp\020\271Q\022$\n\037Cmd_CSPushFlopLottoGameS" +
-      "tateRsp\020\272Q\022#\n\036Cmd_CSPushFlopLottoLiveInf" +
-      "oRsp\020\273Q\022\'\n\"Cmd_CSPushFlopLottoLiveInfoLi" +
-      "teRsp\020\274Q\022,\n\'Cmd_SCGetPokerBullHandResult",
-      "ByRoomIdRsp\020\275Q\022!\n\034Cmd_SCSetUserLBuyinClu" +
-      "bIdRsp\020\276Q\022\036\n\031Cmd_SCGetCowBoyRoadMapRsp\020\277" +
-      "Q\022&\n!Cmd_SCGetCowBoyLastNHandResultRsp\020\300" +
-      "Q\0220\n+Cmd_SCGetCowBoyRoomTotalReturnsByRo" +
-      "omIdsRsp\020\301Q\022\030\n\023Cmd_CSMiniGameStart\020\250F\022\031\n" +
-      "\024Cmd_CSMiniGameChange\020\251F\022\031\n\024Cmd_CSMiniGa" +
-      "meDouble\020\252F\022\030\n\023Cmd_CSMiniGameCheck\020\253F\022\027\n" +
-      "\022Cmd_CSMiniGameExit\020\254F\022\026\n\021Cmd_CSMiniGame" +
-      "Ini\020\255F\022\034\n\026Cmd_SCMiniGameStartRsp\020\270\224\001\022\035\n\027" +
-      "Cmd_SCMiniGameChangeRsp\020\271\224\001\022\035\n\027Cmd_SCMin",
-      "iGameDoubleRsp\020\272\224\001\022\034\n\026Cmd_SCMiniGameChec" +
-      "kRsp\020\273\224\001\022\033\n\025Cmd_SCMiniGameExitRsp\020\274\224\001\022\032\n" +
-      "\024Cmd_SCMiniGameIniRsp\020\275\224\001\022\033\n\026Cmd_CSCarib" +
-      "beanStudIni\020\256F\022\035\n\030Cmd_CSCaribbeanStudSta" +
-      "rt\020\257F\022\035\n\030Cmd_CSCaribbeanStudCheck\020\260F\022\037\n\032" +
-      "Cmd_CSCaribbeanStudRefresh\020\261F\022\037\n\031Cmd_SCC" +
-      "aribbeanStudIniRsp\020\276\224\001\022!\n\033Cmd_SCCaribbea" +
-      "nStudStartRsp\020\277\224\001\022!\n\033Cmd_SCCaribbeanStud" +
-      "CheckRsp\020\300\224\001\022#\n\035Cmd_SCCaribbeanStudRefre" +
-      "shRsp\020\301\224\001\022\037\n\032Cmd_CSRedAndBlackEnterRoom\020",
-      "\262F\022!\n\034Cmd_CSRedAndBlackChangeTable\020\263F\022\031\n" +
-      "\024Cmd_CSRedAndBlackBet\020\264F\022\032\n\025Cmd_CSRedAnd" +
-      "BlackExit\020\265F\022!\n\034Cmd_CSRedAndBlackRefresh" +
-      "Room\020\266F\022#\n\035Cmd_SCRedAndBlackEnterRoomRsp" +
-      "\020\302\224\001\022%\n\037Cmd_SCRedAndBlackChangeTableRsp\020" +
-      "\303\224\001\022\035\n\027Cmd_SCRedAndBlackBetRsp\020\304\224\001\022\036\n\030Cm" +
-      "d_SCRedAndBlackExitRsp\020\305\224\001\022%\n\037Cmd_SCRedA" +
-      "ndBlackRefreshRoomRsp\020\314\224\001\022 \n\032Cmd_SCRedAn" +
-      "dBlackGameStart\020\306\224\001\022\037\n\031Cmd_SCRedAndBlack" +
-      "ShowDown\020\307\224\001\022%\n\037Cmd_SCRedAndBlackTablePl",
-      "ayerBet\020\310\224\001\022\"\n\034Cmd_SCRedAndBlackPlayerLe" +
-      "ave\020\311\224\001\022\"\n\034Cmd_SCRedAndBlackPushBetZone\020" +
-      "\312\224\001\022!\n\033Cmd_SCRedAndBlackLinkBroken\020\313\224\001B&" +
-      "\n\025com.texaspoker.momentB\rTexasPokerCmd"
+      "omIds\020\261\003\022 \n\033Cmd_CSSetCurrentBetMultiple\020" +
+      "\262\003\022\026\n\021Cmd_SCRegisterRsp\020\351\007\022\037\n\032Cmd_SCUplo" +
+      "adPhoneNumberRsp\020\352\007\022\036\n\031Cmd_SCUploadVerif" +
+      "yCodeRsp\020\353\007\022\030\n\023Cmd_SCLoginWeiboRsp\020\354\007\022\023\n",
+      "\016Cmd_SCLoginRsp\020\355\007\022\031\n\024Cmd_SCGetGameInfoR" +
+      "sp\020\357\007\022\"\n\035Cmd_SCUploadFriendRelationRsp\020\360" +
+      "\007\022\035\n\030Cmd_SCGetFriendStatusRsp\020\361\007\022\032\n\025Cmd_" +
+      "SCInviteActionRsp\020\362\007\022\023\n\016Cmd_SCHelloRsp\020\363" +
+      "\007\022\024\n\017Cmd_SCUpdateRsp\020\364\007\022\030\n\023Cmd_SCQuickLo" +
+      "ginRsp\020\365\007\022\035\n\030Cmd_SCUploadPhoneBookRsp\020\366\007" +
+      "\022\034\n\027Cmd_SCCreateChatRoomRsp\020\367\007\022\034\n\027Cmd_SC" +
+      "CreateGameRoomRsp\020\370\007\022\036\n\031Cmd_SCGetFrontPa" +
+      "geInfoRsp\020\371\007\022%\n Cmd_SCGetChatRoomInfoByR" +
+      "oomIDRsp\020\372\007\022$\n\037Cmd_SCGetChatRoomInfosByU",
+      "uidRsp\020\373\007\022\025\n\020Cmd_SCSendMsgRsp\020\375\007\022\025\n\020Cmd_" +
+      "CSPushMsgRsp\020\376\007\022\035\n\030Cmd_CSSystemFriendMsg" +
+      "Rsp\020\377\007\022\037\n\032Cmd_CSSystemChatRoomMsgRsp\020\200\010\022" +
+      "\037\n\032Cmd_CSSystemGameRoomMsgRsp\020\201\010\022\027\n\022Cmd_" +
+      "SCReconnectRsp\020\202\010\022\033\n\026Cmd_SCEnterGameRoom" +
+      "Rsp\020\203\010\022\032\n\025Cmd_SCRemoveFriendRsp\020\204\010\022\032\n\025Cm" +
+      "d_SCSearchFriendRsp\020\205\010\022\026\n\021Cmd_SCFeedback" +
+      "Rsp\020\206\010\022\035\n\030Cmd_SCSetChatRoomUserRsp\020\207\010\022\035\n" +
+      "\030Cmd_SCAddChatRoomUserRsp\020\210\010\022 \n\033Cmd_SCRe" +
+      "moveChatRoomUserRsp\020\211\010\022\035\n\030Cmd_SCSetChatR",
+      "oomInfoRsp\020\212\010\022\030\n\023Cmd_SCUploadIconRsp\020\213\010\022" +
+      "\031\n\024Cmd_SCSetUserInfoRsp\020\214\010\022\030\n\023Cmd_SCGame" +
+      "ActionRsp\020\215\010\022!\n\034Cmd_CSGameRoomStateChang" +
+      "eRsp\020\216\010\022\033\n\026Cmd_SCLeaveChatRoomRsp\020\217\010\022\033\n\026" +
+      "Cmd_SCLeaveGameRoomRsp\020\220\010\022\036\n\031Cmd_SCKickU" +
+      "serGameRoomRsp\020\221\010\022\034\n\027Cmd_SCRemoveChatRoo" +
+      "mRsp\020\222\010\022\036\n\031Cmd_SCGetCoinStoreListRsp\020\223\010\022" +
+      "\025\n\020Cmd_SCBuyCoinRsp\020\224\010\022 \n\033Cmd_SCGetSelli" +
+      "ngItemListRsp\020\225\010\022\034\n\027Cmd_SCBuySellingItem" +
+      "Rsp\020\226\010\022\031\n\024Cmd_SCGetItemListRsp\020\227\010\022\037\n\032Cmd",
+      "_SCGetDefaultSettingRsp\020\230\010\022\025\n\020Cmd_SCSitD" +
+      "ownRsp\020\231\010\022\025\n\020Cmd_SCStandUpRsp\020\232\010\022\032\n\025Cmd_" +
+      "SCSaveFavoriteRsp\020\235\010\022\035\n\030Cmd_SCGetFavorit" +
+      "eListRsp\020\236\010\022\027\n\022Cmd_CSSystemMsgRsp\020\237\010\022\030\n\023" +
+      "Cmd_SCRemoveBillRsp\020\240\010\022\034\n\027Cmd_SCRemoveFa" +
+      "voriteRsp\020\241\010\022\031\n\024Cmd_SCLoginRewardRsp\020\242\010\022" +
+      "\034\n\027Cmd_SCGetLoginRewardRsp\020\243\010\022\026\n\021Cmd_SCS" +
+      "hareOutRsp\020\244\010\022\027\n\022Cmd_SCStartGameRsp\020\246\010\022\024" +
+      "\n\017Cmd_SCLogoutRsp\020\247\010\022\'\n\"Cmd_SCResetPwdUp" +
+      "loadPhonenumberRsp\020\251\010\022 \n\033Cmd_SCResetPwdV",
+      "erifyCodeRsp\020\252\010\022%\n Cmd_SCGetGameRoomInfo" +
+      "ByRoomIDRsp\020\253\010\022\035\n\030Cmd_SCSaveFavoriteUrlR" +
+      "sp\020\254\010\022\035\n\030Cmd_SCRegetVerifyCodeRsp\020\255\010\022 \n\033" +
+      "Cmd_SCSetChatInfoSettingRsp\020\256\010\022 \n\033Cmd_SC" +
+      "SetUserInfoSettingRsp\020\257\010\022\032\n\025Cmd_SCSendMs" +
+      "gToAllRsp\020\260\010\022\027\n\022Cmd_SCAddFriendRsp\020\261\010\022 \n" +
+      "\033Cmd_SCUploadChatRoomIconRsp\020\262\010\022!\n\034Cmd_S" +
+      "CGetBillInfoByRoomIDRsp\020\263\010\022\037\n\032Cmd_SCCrea" +
+      "teOfflineGameRsp\020\264\010\022&\n!Cmd_CSSystemOffli" +
+      "neGameRoomMsgRsp\020\265\010\022!\n\034Cmd_SCJoinOffline",
+      "GameRoomRsp\020\266\010\022#\n\036Cmd_SCUnJoinOfflineGam" +
+      "eRoomRsp\020\267\010\022!\n\034Cmd_SCOverOfflineGameRoom" +
+      "Rsp\020\270\010\022#\n\036Cmd_SCCancelOfflineGameRoomRsp" +
+      "\020\271\010\022#\n\036Cmd_SCChangeOfflineGameRoomRsp\020\272\010" +
+      "\022$\n\037Cmd_SCGetOfflineOverGameInfoRsp\020\273\010\022\025" +
+      "\n\020Cmd_SCUseItemRsp\020\274\010\022\034\n\027Cmd_CSUseItemPu" +
+      "shMsgRsp\020\275\010\022\032\n\025Cmd_SCAdminAddCoinRsp\020\346N\022" +
+      "\030\n\023Cmd_SCCreateClubRsp\020\347N\022\027\n\022Cmd_SCEnter" +
+      "ClubRsp\020\350N\022\030\n\023Cmd_SCClubActionRsp\020\351N\022\033\n\026" +
+      "Cmd_CSSystemClubMsgRsp\020\352N\022\030\n\023Cmd_SCSearc",
+      "hClubRsp\020\353N\022 \n\033Cmd_SCGetClubsByLocationR" +
+      "sp\020\354N\022\031\n\024Cmd_SCGetHotClubsRsp\020\355N\022\031\n\024Cmd_" +
+      "SCSetClubInfoRsp\020\356N\022\036\n\031Cmd_SCSetClubUser" +
+      "LevelRsp\020\357N\022\034\n\027Cmd_SCUploadClubIConRsp\020\360" +
+      "N\022\035\n\030Cmd_SCUploadClubCoverRsp\020\361N\022\030\n\023Cmd_" +
+      "SCGetMyClubsRsp\020\362N\022\034\n\027Cmd_SCSetClubSetti" +
+      "ngRsp\020\363N\022\026\n\021Cmd_SCQuitClubRsp\020\364N\022\031\n\024Cmd_" +
+      "SCSetClubFundRsp\020\365N\022\035\n\030Cmd_SCGetClubByCl" +
+      "ubIDRsp\020\366N\022\036\n\031Cmd_SCGetFundBillInfosRsp\020" +
+      "\367N\022\033\n\026Cmd_SCUploadSGScoreRsp\020\370N\022\035\n\030Cmd_S",
+      "CDeleteClubCoverRsp\020\371N\022\037\n\032Cmd_SCGetClubI" +
+      "nfoByUuidRsp\020\372N\022\035\n\030Cmd_SCUploadUserCover" +
+      "Rsp\020\373N\022\035\n\030Cmd_SCDeleteUserCoverRsp\020\374N\022&\n" +
+      "!Cmd_SCGetChatRoomUsersByRoomIDRsp\020\375N\022&\n" +
+      "!Cmd_SCGetChatRoomGamesByRoomIDRsp\020\376N\022\"\n" +
+      "\035Cmd_SCGetClubUsersByClubIDRsp\020\377N\022\"\n\035Cmd" +
+      "_SCGetClubGamesByClubIDRsp\020\200O\022%\n Cmd_SCG" +
+      "etClubBaseInfoByClubIDRsp\020\201O\022 \n\033Cmd_SCGe" +
+      "tFrontPageInfoV2Rsp\020\202O\022\037\n\032Cmd_SCGetRecom" +
+      "mendClubsRsp\020\203O\022\032\n\025Cmd_SCUseDelayItemRsp",
+      "\020\204O\022\036\n\031Cmd_SCGetAllBannerInfoRsp\020\205O\022\033\n\026C" +
+      "md_SCSetBannerInfoRsp\020\206O\022%\n Cmd_SCGetAll" +
+      "RecommendUserInfoRsp\020\207O\022\036\n\031Cmd_SCSetReco" +
+      "mmendUserRsp\020\210O\022\030\n\023Cmd_SCSearchUserRsp\020\211" +
+      "O\022\026\n\021Cmd_SCShowCardRsp\020\212O\022\032\n\025Cmd_SCGameA" +
+      "ctionV3Rsp\020\213O\022!\n\034Cmd_SCCreateQuickGameRo" +
+      "omRsp\020\214O\022 \n\033Cmd_SCEnterQuickGameRoomRsp\020" +
+      "\215O\022\027\n\022Cmd_SCStandUpV3Rsp\020\216O\022 \n\033Cmd_SCSta" +
+      "rtQuickRoomGameRsp\020\217O\022\036\n\031Cmd_SCGetQuickG" +
+      "ameRoomRsp\020\220O\022\027\n\022Cmd_SCGiveMoneyRsp\020\221O\022\036",
+      "\n\031Cmd_CSGiveMoneyPushMsgRsp\020\222O\022\037\n\032Cmd_SC" +
+      "QuitQuickGameRoomRsp\020\223O\022$\n\037Cmd_CSSystemQ" +
+      "uickGameRoomMsgRsp\020\224O\022 \n\033Cmd_SCGetFrontP" +
+      "ageInfoV3Rsp\020\225O\022\034\n\027Cmd_SCGetBannerInfosR" +
+      "sp\020\226O\022\036\n\031Cmd_SCAdminAddClubFundRsp\020\227O\022\033\n" +
+      "\026Cmd_SCGetUserInfoV3Rsp\020\231O\022\033\n\026Cmd_SCGetS" +
+      "ystemMsgsRsp\020\232O\022\036\n\031Cmd_SCGetSystemMsgByI" +
+      "DRsp\020\233O\022\031\n\024Cmd_SCGetBenefitsRsp\020\234O\022$\n\037Cm" +
+      "d_SCGetSystemMsgsByTypeCMSRsp\020\235O\022!\n\034Cmd_" +
+      "SCGetSystemMsgByIDCMSRsp\020\236O\022\036\n\031Cmd_SCSen",
+      "dSystemMsgCMSRsp\020\237O\022\036\n\031Cmd_SCAddClubMaxM" +
+      "emberRsp\020\240O\022\031\n\024Cmd_SCAddClubFundRsp\020\241O\022!" +
+      "\n\034Cmd_SCGetClubSellingItemsRsp\020\242O\022\031\n\024Cmd" +
+      "_SCBuyNicknameRsp\020\243O\022!\n\034Cmd_SCCheckNickn" +
+      "ameStatusRsp\020\244O\022\035\n\030Cmd_SCResetBuyinRatio" +
+      "Rsp\020\245O\022\035\n\030Cmd_SCGetUserBaseInfoRsp\020\246O\022\034\n" +
+      "\027Cmd_SCSaveFavoriteV2Rsp\020\247O\022\037\n\032Cmd_SCGet" +
+      "FavoriteListV2Rsp\020\250O\022$\n\037Cmd_SCGetLastPok" +
+      "erHandResultRsp\020\251O\022 \n\033Cmd_SCGetAllPokerH" +
+      "istoryRsp\020\252O\022\036\n\031Cmd_SCRemoveFavoriteV2Rs",
+      "p\020\253O\022\034\n\027Cmd_SCRenameFavoriteRsp\020\254O\022\035\n\030Cm" +
+      "d_CSBuyinControlMsgRsp\020\255O\022\031\n\024Cmd_SCBuyin" +
+      "ActionRsp\020\256O\022\"\n\035Cmd_SCSetBuyinControlSta" +
+      "teRsp\020\257O\022\027\n\022Cmd_SCPauseGameRsp\020\260O\022!\n\034Cmd" +
+      "_SCGetAllBuyinControlsRsp\020\262O\022!\n\034Cmd_SCRe" +
+      "nameFPokerHistoryRsp\020\263O\022\037\n\032Cmd_SCCreateS" +
+      "NGGameRoomRsp\020\264O\022\037\n\032Cmd_SCSignUpSNGGameR" +
+      "oomRsp\020\265O\022\036\n\031Cmd_SCWatchSNGGameRoomRsp\020\266" +
+      "O\022\036\n\031Cmd_SCLeaveSNGGameRoomRsp\020\267O\022$\n\037Cmd" +
+      "_SCCreateQuickSNGGameRoomRsp\020\270O\022\037\n\032Cmd_S",
+      "CPreBuyCoinAndroidRsp\020\271O\022\034\n\027Cmd_SCBuyCoi" +
+      "nAndroidRsp\020\272O\022\030\n\023Cmd_SCReturnGameRsp\020\273O" +
+      "\022\031\n\024Cmd_SCStopSNGGameRsp\020\274O\022\035\n\030Cmd_SCLog" +
+      "inThirdPartyRsp\020\275O\022\027\n\022Cmd_SCHelloGameRsp" +
+      "\020\276O\022\032\n\025Cmd_SCBuyInsuranceRsp\020\277O\022%\n Cmd_S" +
+      "CCreatorInsuranceSettingRsp\020\300O\022\"\n\035Cmd_SC" +
+      "UserInsuranceSettingRsp\020\301O\022\037\n\032Cmd_SCBuyI" +
+      "nsuranceDelayRsp\020\302O\022\025\n\020Cmd_SCForceBBRsp\020" +
+      "\303O\022\034\n\027Cmd_SCGetGameSettingRsp\020\304O\022\034\n\027Cmd_" +
+      "SCSetUserInfoNewRsp\020\305O\022 \n\033Cmd_SCRemarkUs",
+      "erNickNameRsp\020\306O\022(\n#Cmd_SCGetPokerHandRe" +
+      "sultByHandIDRsp\020\307O\022\033\n\026Cmd_SCShareFavorit" +
+      "eRsp\020\310O\022\032\n\025Cmd_SCUserDelegateRsp\020\311O\022\034\n\027C" +
+      "md_SCKickUserInGameRsp\020\312O\022\034\n\027Cmd_SCUploa" +
+      "dAPNTokenRsp\020\313O\022\030\n\023Cmd_SCCancelGameRsp\020\314" +
+      "O\022\034\n\027Cmd_SCShowTableCardsRsp\020\315O\022 \n\033Cmd_S" +
+      "CReportLocationInfoRsp\020\316O\022\032\n\025Cmd_SCCreat" +
+      "eLeagueRsp\020\317O\022\031\n\024Cmd_SCEnterLeagueRsp\020\320O" +
+      "\022\032\n\025Cmd_SCLeagueActionRsp\020\321O\022\032\n\025Cmd_SCSe" +
+      "archLeagueRsp\020\322O\022\036\n\031Cmd_SCSetLeagueSetti",
+      "ngRsp\020\323O\022\030\n\023Cmd_SCQuitLeagueRsp\020\324O\022)\n$Cm" +
+      "d_SCGetLeagueBaseInfoByLeagueIDRsp\020\325O\022!\n" +
+      "\034Cmd_SCGetLeagueByLeagueIDRsp\020\326O\022#\n\036Cmd_" +
+      "SCGetLeagueInfoByClubIDRsp\020\327O\022 \n\033Cmd_SCA" +
+      "ddLeagueMaxMemberRsp\020\330O\022\035\n\030Cmd_CSSystemL" +
+      "eagueMsgRsp\020\331O\022\032\n\025Cmd_SCGetMyClubsV2Rsp\020" +
+      "\332O\022$\n\037Cmd_SCGetGameRoomLeagueClubsRsp\020\333O" +
+      "\022\030\n\023Cmd_SCBuyBuyInV2Rsp\020\334O\022\037\n\032Cmd_SCGetF" +
+      "lashPageInfosRsp\020\335O\022 \n\033Cmd_SCGetFrontPag" +
+      "eInfoV4Rsp\020\336O\022\034\n\027Cmd_SCGetBillInfosV2Rsp",
+      "\020\337O\022%\n Cmd_SCSetGameThinkingIntervalRsp\020" +
+      "\340O\022\032\n\025Cmd_SCForceStandupRsp\020\341O\022\031\n\024Cmd_SC" +
+      "SetStraddleRsp\020\342O\022\035\n\030Cmd_SCGetFestivalMo" +
+      "deRsp\020\343O\022\032\n\025Cmd_SCSetPreActionRsp\020\344O\022\035\n\030" +
+      "Cmd_SCGetStandbyInfosRsp\020\345O\022%\n Cmd_SCGet" +
+      "MTTBonusInfoByRoomIDRsp\020\347O\022&\n!Cmd_SCGetM" +
+      "TTTableInfosByRoomIDRsp\020\350O\022%\n Cmd_SCGetM" +
+      "TTUserInfosByRoomIDRsp\020\351O\022%\n Cmd_SCGetMT" +
+      "TBlindInfoByRoomIDRsp\020\352O\022\037\n\032Cmd_SCSignUp" +
+      "MTTGameRoomRsp\020\353O\022\037\n\032Cmd_SCCancelMTTGame",
+      "RoomRsp\020\354O\022\036\n\031Cmd_SCEnterMTTGameRoomRsp\020" +
+      "\355O\022&\n!Cmd_SCWatchMTTGameRoomByRoomIDRsp\020" +
+      "\356O\022$\n\037Cmd_SCWatchMTTGameRoomByUuidRsp\020\357O" +
+      "\022%\n Cmd_SCGetMTTGameRoomBaseInfosRsp\020\360O\022" +
+      "\033\n\026Cmd_SCLeaveMTTGameRoom\020\361O\022\034\n\027Cmd_SCGe" +
+      "tBillInfosV3Rsp\020\362O\022\033\n\026Cmd_SCGetUserInfoV" +
+      "4Rsp\020\363O\022$\n\037Cmd_SCGetMTTBillInfoByRoomIDR" +
+      "sp\020\364O\022\035\n\030Cmd_SCGetMTTBillInfosRsp\020\365O\022\033\n\026" +
+      "Cmd_SCRemoveMTTBillRsp\020\366O\022 \n\033Cmd_SCReent" +
+      "ryMTTGameRoomRsp\020\367O\0220\n+Cmd_SCGetMTTGameR",
+      "oomRealtimeInfoByRoomIDRsp\020\370O\022\033\n\026Cmd_SCG" +
+      "etTicketShopRsp\020\371O\022\032\n\025Cmd_SCBuyTicketRsp" +
+      "Rsp\020\372O\022\034\n\027Cmd_SCGetItemPackageRsp\020\373O\022\"\n\035" +
+      "Cmd_CSSystemMTTGameRoomMsgRsp\020\374O\022,\n\'Cmd_" +
+      "SCGetMTTGameRoomBaseInfoByRoomIDRsp\020\375O\022\037" +
+      "\n\032Cmd_SCReturnMTTGameRoomRsp\020\376O\022\032\n\025Cmd_S" +
+      "COfferRewardsRsp\020\377O\022\031\n\024Cmd_SCPresentItem" +
+      "Rsp\020\200P\022#\n\036Cmd_SCUploadUserAddressInfoRsp" +
+      "\020\201P\022$\n\037Cmd_SCGetOfferRewardsHistoryRsp\020\202" +
+      "P\022\036\n\031Cmd_SCGetTicketHistoryRsp\020\203P\022\034\n\027Cmd",
+      "_SCGCancelReentryRsp\020\204P\022\031\n\024Cmd_SCAutoRee" +
+      "ntryRsp\020\205P\022\033\n\026Cmd_SCGetMTTSettingRsp\020\206P\022" +
+      "%\n Cmd_SCGetUserBaseInfoByShowIDRsp\020\207P\022\034" +
+      "\n\027Cmd_SCExchangeTicketRsp\020\210P\022\036\n\031Cmd_SCGe" +
+      "tMTTTableIndexRsp\020\211P\022%\n Cmd_SCGetGlobalD" +
+      "efaultSettingRsp\020\212P\022\037\n\032Cmd_SCGetAllMyAli" +
+      "asDataRsp\020\214P\022&\n!Cmd_SCSetFourColorDeckSe" +
+      "ttingsRsp\020\215P\022(\n#Cmd_SCGetLastPokerTextHa" +
+      "ndResultRsp\020\216P\022,\n\'Cmd_SCGetPokerTextHand" +
+      "ResultByHandIDRsp\020\217P\022#\n\036Cmd_SCGetBillInf",
+      "oByBillIDV3Rsp\020\220P\022\033\n\026Cmd_SCSetGamingMute" +
+      "Rsp\020\221P\022\035\n\030Cmd_SCSetChattingMuteRsp\020\222P\022\037\n" +
+      "\032Cmd_SCSetRaiseAssistantRsp\020\223P\022\037\n\032Cmd_SC" +
+      "SetRaiseShortcutsRsp\020\224P\022\033\n\026Cmd_SCSetTabl" +
+      "eThemeRsp\020\225P\022\033\n\026Cmd_SCGetClubMemberRsp\020\226" +
+      "P\022%\n Cmd_SCGetHistoryBuyinControlsRsp\020\227P" +
+      "\022(\n#Cmd_SCGetClubMessagePushTemplateRsp\020" +
+      "\230P\022(\n#Cmd_SCSetClubMessagePushTemplateRs" +
+      "p\020\231P\022\035\n\030Cmd_SCPushClubMessageRsp\020\232P\022$\n\037C" +
+      "md_SCGetManageClubBaseInfosRsp\020\233P\022\036\n\031Cmd",
+      "_SCTemporarilyLeaveRsp\020\234P\022$\n\037Cmd_SCRetur" +
+      "nTemporarilyLeaveRsp\020\235P\022\031\n\024Cmd_SCSetClub" +
+      "NameRsp\020\236P\022\031\n\024Cmd_SCSetClubDescRsp\020\237P\022\035\n" +
+      "\030Cmd_SCSetClubLocationRsp\020\240P\022!\n\034Cmd_SCCh" +
+      "eckClubNameStatusRsp\020\241P\022\033\n\026Cmd_SCSetClub" +
+      "IsOpenRsp\020\242P\022\034\n\027Cmd_SCGetMTTGameNumsRsp\020" +
+      "\243P\022\037\n\032Cmd_SCGetAllH5MiniGamesRsp\020\244P\022\036\n\031C" +
+      "md_SCGetMiniGameTokenRsp\020\245P\022\036\n\031Cmd_SCUse" +
+      "rUnloadStacksRsp\020\246P\022!\n\034Cmd_SCPreBuyCoinA" +
+      "ndroidV2Rsp\020\247P\022\031\n\024Cmd_SCGetMarkListRsp\020\250",
+      "P\022\030\n\023Cmd_SCDeleteMarkRsp\020\251P\022#\n\036Cmd_SCGet" +
+      "ClubLevelCostListResp\020\253P\022 \n\033Cmd_SCBuyClu" +
+      "bLevelAppleResp\020\254P\022\"\n\035Cmd_SCBuyClubLevel" +
+      "AndroidResp\020\255P\022\033\n\026Cmd_SCSetUserGenderRsp" +
+      "\020\256P\022\031\n\024Cmd_SCSetUserDescRsp\020\257P\022\031\n\024Cmd_SC" +
+      "GetShareUrlRsp\020\260P\022$\n\037Cmd_SCCreateQuickOf" +
+      "cGameRoomRsp\020\261P\022#\n\036Cmd_SCStartQuickOfcGa" +
+      "meRoomRsp\020\263P\022\037\n\032Cmd_SCCreateOfcGameRoomR" +
+      "sp\020\265P\022\036\n\031Cmd_SCEnterOfcGameRoomRsp\020\266P\022 \n" +
+      "\033Cmd_SCSitDownOfcGameRoomRsp\020\267P\022\031\n\024Cmd_S",
+      "COfcBuyBuyInRsp\020\270P\022%\n Cmd_SCSetOfcBuyinC" +
+      "ontrolStateRsp\020\272P\022\032\n\025Cmd_SCPauseOfcGameR" +
+      "sp\020\273P\022\032\n\025Cmd_SCEndUpOfcGameRsp\020\274P\022\030\n\023Cmd" +
+      "_SCPlaceCardsRsp\020\275P\022(\n#Cmd_SCGetOfcGameR" +
+      "oomInfoByRoomIdRsp\020\276P\022$\n\037Cmd_SCGetOfcGam" +
+      "eRoomBaseInfoRsp\020\277P\022\035\n\030Cmd_SCGetStandByU" +
+      "uidsRsp\020\300P\022$\n\037Cmd_CSOfcGameRoomStateChan" +
+      "geRsp\020\301P\022\"\n\035Cmd_CSSystemOfcGameRoomMsgRs" +
+      "p\020\302P\022\035\n\030Cmd_SCGetOfcBillInfosRsp\020\303P\022$\n\037C" +
+      "md_SCGetOfcBillInfoByRoomIDRsp\020\304P\022$\n\037Cmd",
+      "_SCGetOfcBillInfoByBillIDRsp\020\305P\022\035\n\030Cmd_S" +
+      "CSaveOfcFavoriteRsp\020\306P\022\036\n\031Cmd_SCShareOfc" +
+      "FavoriteRsp\020\307P\022\037\n\032Cmd_SCRenameOfcFavorit" +
+      "eRsp\020\310P\022+\n&Cmd_SCGetPokerOfcHandResultBy" +
+      "HandIDRsp\020\311P\022\037\n\032Cmd_SCRemoveOfcFavoriteR" +
+      "sp\020\312P\022#\n\036Cmd_SCGetOfcStandByInfoListRsp\020" +
+      "\313P\022\036\n\031Cmd_SCLeaveOfcGameRoomRsp\020\314P\022\034\n\027Cm" +
+      "d_SCOfcBuyinActionRsp\020\315P\022\035\n\030Cmd_SCOfcFor" +
+      "ceStandupRsp\020\316P\022\030\n\023Cmd_SCCancelOfcGame\020\317" +
+      "P\022\035\n\030Cmd_SCOfcUseDelayItemRsp\020\320P\022\'\n\"Cmd_",
+      "SCCancelDelegateOfcGameRoomRsp\020\321P\022\'\n\"Cmd" +
+      "_SCGetOfcGameRoomLeagueClubsRsp\020\322P\022\037\n\032Cm" +
+      "d_SCDismissAddonBuyinRsp\020\323P\022\037\n\032Cmd_SCCre" +
+      "ateCrbGameRoomRsp\020\324P\022\036\n\031Cmd_SCEnterCrbGa" +
+      "meRoomRsp\020\325P\022 \n\033Cmd_SCSitDownCrbGameRoom" +
+      "Rsp\020\326P\022\'\n\"Cmd_SCGetCrbGameRoomLeagueClub" +
+      "sRsp\020\327P\022\031\n\024Cmd_SCCrbBuyBuyInRsp\020\330P\022\033\n\026Cm" +
+      "d_SCCrbGameActionRsp\020\331P\022$\n\037Cmd_CSCrbGame" +
+      "RoomStateChangeRsp\020\332P\022\"\n\035Cmd_CSSystemCrb" +
+      "GameRoomMsgRsp\020\333P\022\032\n\025Cmd_SCPauseCrbGameR",
+      "sp\020\334P\022\033\n\026Cmd_SCCrbCancelGameRsp\020\335P\022(\n#Cm" +
+      "d_SCGetCrbGameRoomInfoByRoomIdRsp\020\336P\022$\n\037" +
+      "Cmd_SCGetCrbGameRoomBaseInfoRsp\020\337P\022\035\n\030Cm" +
+      "d_SCCrbForceStandupRsp\020\340P\022%\n Cmd_SCSetCr" +
+      "bBuyinControlStateRsp\020\341P\022\034\n\027Cmd_SCCrbBuy" +
+      "inActionRsp\020\342P\022\030\n\023Cmd_SCCrbStandupRsp\020\343P" +
+      "\022\030\n\023Cmd_SCRegisterV2Rsp\020\344P\022\030\n\023Cmd_SCGetC" +
+      "aptchaRsp\020\345P\022\037\n\032Cmd_SCRegetVerifyCodeV2R" +
+      "sp\020\346P\022)\n$Cmd_SCResetPwdUploadPhonenumber" +
+      "V2Rsp\020\347P\022\037\n\032Cmd_SCGetCrbStandByListRsp\020\350",
+      "P\022$\n\037Cmd_SCGetCrbBillInfoByRoomIDRsp\020\351P\022" +
+      "\035\n\030Cmd_SCGetCrbBillInfosRsp\020\352P\022+\n&Cmd_SC" +
+      "GetPokerCrbHandResultByHandIDRsp\020\353P\022\035\n\030C" +
+      "md_SCSaveCrbFavoriteRsp\020\354P\022\037\n\032Cmd_SCRena" +
+      "meCrbFavoriteRsp\020\355P\022\036\n\031Cmd_SCShareCrbFav" +
+      "oriteRsp\020\356P\022\037\n\032Cmd_SCRemoveCrbFavoriteRs" +
+      "p\020\357P\022$\n\037Cmd_SCGetCrbBillInfoByBillIDRsp\020" +
+      "\360P\022\034\n\027Cmd_SCUpdatePoolInfoRsp\020\361P\022\035\n\030Cmd_" +
+      "SCGetPoolBaseInfoRsp\020\362P\022%\n Cmd_SCGetUser" +
+      "LeagueCreditInfoRsp\020\363P\022\'\n\"Cmd_SCUserAppl",
+      "yLeagueCreditCoinRsp\020\364P\022\"\n\035Cmd_SCGetAllA" +
+      "pplyCreditMsgRsp\020\365P\022#\n\036Cmd_SCCreditCoinA" +
+      "pplyActionRsp\020\366P\022\'\n\"Cmd_SCSetCreditCoinT" +
+      "oClubMemberRsp\020\367P\022)\n$Cmd_SCSetCreditCoin" +
+      "ToLeagueMemberRsp\020\370P\022%\n Cmd_SCGetUserCre" +
+      "ditCoinDetailRsp\020\371P\022%\n Cmd_SCGetClubCred" +
+      "itCoinDetailRsp\020\372P\022\'\n\"Cmd_SCCreateCowBoy" +
+      "QuickGameRoomRsp\020\373P\022\"\n\035Cmd_SCCreateCowBo" +
+      "yGameRoomRsp\020\374P\022!\n\034Cmd_SCStartCowBoyGame" +
+      "RoomRsp\020\375P\022!\n\034Cmd_SCEnterCowBoyGameRoomR",
+      "sp\020\376P\022&\n!Cmd_SCBuyChipsInCowBoyGameRoomR" +
+      "sp\020\377P\022\034\n\027Cmd_SCJoinCowBoyGameRsp\020\200Q\022\'\n\"C" +
+      "md_CSCowBoyGameRoomStateChangeRsp\020\201Q\022%\n " +
+      "Cmd_CSSystemCowBoyGameRoomMsgRsp\020\202Q\022!\n\034C" +
+      "md_SCBetInCowBoyGameRoomRsp\020\203Q\022-\n(Cmd_SC" +
+      "GetAllCowBoyGameRoomHandHistoryRsp\020\204Q\022#\n" +
+      "\036Cmd_SCStandUpCowBoyGameRoomRsp\020\205Q\022+\n&Cm" +
+      "d_SCGetCowBoyGameRoomInfoByRoomIDRsp\020\206Q\022" +
+      "\035\n\030Cmd_SCLeaveCowBoyRoomRsp\020\207Q\022\"\n\035Cmd_SC" +
+      "GetCowBoyStandByListRsp\020\210Q\022*\n%Cmd_SCGetC",
+      "owBoyGameRoomLeagueClubsRsp\020\211Q\022\036\n\031Cmd_SC" +
+      "CancelCowBoyGameRsp\020\212Q\022\'\n\"Cmd_SCGetCowBo" +
+      "yBillInfoByRoomIDRsp\020\213Q\022 \n\033Cmd_SCGetCowB" +
+      "oyBillInfosRsp\020\214Q\022\"\n\035Cmd_SCGetBankInfosB" +
+      "yRoomIdRsp\020\215Q\022\026\n\021Cmd_SCCallBankRsp\020\216Q\022\034\n" +
+      "\027Cmd_SCCancelCallBankRsp\020\217Q\022\032\n\025Cmd_SCBul" +
+      "lBuyBuyInRsp\020\220Q\022\036\n\031Cmd_SCBullForceStandu" +
+      "pRsp\020\222Q\022\034\n\027Cmd_SCBullGameActionRsp\020\223Q\022\034\n" +
+      "\027Cmd_SCCancelBullGameRsp\020\225Q\022 \n\033Cmd_SCCre" +
+      "ateBullGameRoomRsp\020\227Q\022\037\n\032Cmd_SCEnterBull",
+      "GameRoomRsp\020\232Q\022%\n Cmd_SCGetBullBillInfoB" +
+      "yBillIDRsp\020\233Q\022%\n Cmd_SCGetBullBillInfoBy" +
+      "RoomIDRsp\020\234Q\022\036\n\031Cmd_SCGetBullBillInfosRs" +
+      "p\020\235Q\022)\n$Cmd_SCGetBullGameRoomInfoByRoomI" +
+      "dRsp\020\237Q\022(\n#Cmd_SCGetBullGameRoomLeagueCl" +
+      "ubsRsp\020\240Q\022 \n\033Cmd_SCGetBullStandByListRsp" +
+      "\020\241Q\022!\n\034Cmd_SCGetBullStandByUuidsRsp\020\242Q\022$" +
+      "\n\037Cmd_SCGetMyQuickBullGameRoomRsp\020\243Q\022\037\n\032" +
+      "Cmd_SCLeaveBullGameRoomRsp\020\244Q\022\033\n\026Cmd_SCP" +
+      "auseBullGameRsp\020\245Q\022\034\n\027Cmd_SCRemoveBullBi",
+      "llRsp\020\246Q\022&\n!Cmd_SCSetBullBuyinControlSta" +
+      "teRsp\020\247Q\022!\n\034Cmd_SCSitDownBullGameRoomRsp" +
+      "\020\250Q\022$\n\037Cmd_SCStartQuickBullGameRoomRsp\020\251" +
+      "Q\022%\n Cmd_CSBullGameRoomStateChangeRsp\020\252Q" +
+      "\022#\n\036Cmd_CSSystemBullGameRoomMsgRsp\020\253Q\022\036\n" +
+      "\031Cmd_SCSaveBullFavoriteRsp\020\254Q\022\037\n\032Cmd_SCS" +
+      "hareBullFavoriteRsp\020\255Q\022 \n\033Cmd_SCRenameBu" +
+      "llFavoriteRsp\020\256Q\022,\n\'Cmd_SCGetPokerBullHa" +
+      "ndResultByHandIDRsp\020\257Q\022 \n\033Cmd_SCRemoveBu" +
+      "llFavoriteRsp\020\260Q\022\"\n\035Cmd_SCUpdateClubUser",
+      "StatusRsp\020\261Q\022\034\n\027Cmd_SCBullChangeCardRsp\020" +
+      "\262Q\022\033\n\026Cmd_CSSystemUserMsgRsp\020\263Q\022\032\n\025Cmd_S" +
+      "CBetFlopLottoRsp\020\264Q\022\"\n\035Cmd_SCGetFlopLott" +
+      "oGameInfoRsp\020\265Q\022&\n!Cmd_SCGetFlopLottoGam" +
+      "eInfoLiveRsp\020\266Q\022&\n!Cmd_SCGetFlopLottoHis" +
+      "toryGamesRsp\020\267Q\022\034\n\027Cmd_SCHelloFlopLottoR" +
+      "sp\020\270Q\022\'\n\"Cmd_CSPushFlopLottoHighStakeWin" +
+      "Rsp\020\271Q\022$\n\037Cmd_CSPushFlopLottoGameStateRs" +
+      "p\020\272Q\022#\n\036Cmd_CSPushFlopLottoLiveInfoRsp\020\273" +
+      "Q\022\'\n\"Cmd_CSPushFlopLottoLiveInfoLiteRsp\020",
+      "\274Q\022,\n\'Cmd_SCGetPokerBullHandResultByRoom" +
+      "IdRsp\020\275Q\022!\n\034Cmd_SCSetUserLBuyinClubIdRsp" +
+      "\020\276Q\022\036\n\031Cmd_SCGetCowBoyRoadMapRsp\020\277Q\022&\n!C" +
+      "md_SCGetCowBoyLastNHandResultRsp\020\300Q\0220\n+C" +
+      "md_SCGetCowBoyRoomTotalReturnsByRoomIdsR" +
+      "sp\020\301Q\022#\n\036Cmd_SCSetCurrentBetMultipleRsp\020" +
+      "\302Q\022\030\n\023Cmd_CSMiniGameStart\020\250F\022\031\n\024Cmd_CSMi" +
+      "niGameChange\020\251F\022\031\n\024Cmd_CSMiniGameDouble\020" +
+      "\252F\022\030\n\023Cmd_CSMiniGameCheck\020\253F\022\027\n\022Cmd_CSMi" +
+      "niGameExit\020\254F\022\026\n\021Cmd_CSMiniGameIni\020\255F\022\034\n",
+      "\026Cmd_SCMiniGameStartRsp\020\270\224\001\022\035\n\027Cmd_SCMin" +
+      "iGameChangeRsp\020\271\224\001\022\035\n\027Cmd_SCMiniGameDoub" +
+      "leRsp\020\272\224\001\022\034\n\026Cmd_SCMiniGameCheckRsp\020\273\224\001\022" +
+      "\033\n\025Cmd_SCMiniGameExitRsp\020\274\224\001\022\032\n\024Cmd_SCMi" +
+      "niGameIniRsp\020\275\224\001\022\033\n\026Cmd_CSCaribbeanStudI" +
+      "ni\020\256F\022\035\n\030Cmd_CSCaribbeanStudStart\020\257F\022\035\n\030" +
+      "Cmd_CSCaribbeanStudCheck\020\260F\022\037\n\032Cmd_CSCar" +
+      "ibbeanStudRefresh\020\261F\022\037\n\031Cmd_SCCaribbeanS" +
+      "tudIniRsp\020\276\224\001\022!\n\033Cmd_SCCaribbeanStudStar" +
+      "tRsp\020\277\224\001\022!\n\033Cmd_SCCaribbeanStudCheckRsp\020",
+      "\300\224\001\022#\n\035Cmd_SCCaribbeanStudRefreshRsp\020\301\224\001" +
+      "\022\037\n\032Cmd_CSRedAndBlackEnterRoom\020\262F\022!\n\034Cmd" +
+      "_CSRedAndBlackChangeTable\020\263F\022\031\n\024Cmd_CSRe" +
+      "dAndBlackBet\020\264F\022\032\n\025Cmd_CSRedAndBlackExit" +
+      "\020\265F\022!\n\034Cmd_CSRedAndBlackRefreshRoom\020\266F\022#" +
+      "\n\035Cmd_SCRedAndBlackEnterRoomRsp\020\302\224\001\022%\n\037C" +
+      "md_SCRedAndBlackChangeTableRsp\020\303\224\001\022\035\n\027Cm" +
+      "d_SCRedAndBlackBetRsp\020\304\224\001\022\036\n\030Cmd_SCRedAn" +
+      "dBlackExitRsp\020\305\224\001\022%\n\037Cmd_SCRedAndBlackRe" +
+      "freshRoomRsp\020\314\224\001\022 \n\032Cmd_SCRedAndBlackGam",
+      "eStart\020\306\224\001\022\037\n\031Cmd_SCRedAndBlackShowDown\020" +
+      "\307\224\001\022%\n\037Cmd_SCRedAndBlackTablePlayerBet\020\310" +
+      "\224\001\022\"\n\034Cmd_SCRedAndBlackPlayerLeave\020\311\224\001\022\"" +
+      "\n\034Cmd_SCRedAndBlackPushBetZone\020\312\224\001\022!\n\033Cm" +
+      "d_SCRedAndBlackLinkBroken\020\313\224\001B&\n\025com.tex" +
+      "aspoker.momentB\rTexasPokerCmd"
     };
     com.google.protobuf.Descriptors.FileDescriptor.InternalDescriptorAssigner assigner =
         new com.google.protobuf.Descriptors.FileDescriptor.    InternalDescriptorAssigner() {
