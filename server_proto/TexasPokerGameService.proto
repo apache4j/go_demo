@@ -107,6 +107,8 @@ message ShowCardRequest{
     optional int64 lHandID = 5;
     optional int32 bShowCardThree = 6;
     optional int32 bShowCardFour = 7;
+    optional int32 bShowCardFive = 8;
+
 };
 
 message ShowCardResponse{
