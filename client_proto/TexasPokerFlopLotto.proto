@@ -181,6 +181,7 @@ message SCGetFlopLottoHistoryGamesRsp {
     required int64 lRoomId = 4;
     repeated FlopLottoUserHandCoinResult vFlopLottoUserHandCoinResult = 5; //当前玩家每手游戏币盈利
     repeated FlopLottoUserHandCreditResult vFlopLottoUserHandCreditResult = 6; //当前玩家每手联盟币盈利
+    repeated int32 iPatternMissingTimes = 7; // 牌型未出现次数，索引为 FLOP_PATTERN_TYPE.ordinal()老客户端使用
 }
 
 // 下发高额赢取数据

@@ -1501,6 +1501,7 @@ BOOL FLOP_LOTTO_BARRAGE_TYPEIsValidValue(FLOP_LOTTO_BARRAGE_TYPE value);
   BOOL hasEErrCode_:1;
   SInt64 lRoomId;
   ERROR_CODE_TYPE eErrCode;
+  PBAppendableArray * iPatternMissingTimesArray;
   NSMutableArray * vFlopLottoRoundHistoriesArray;
   NSMutableArray * vPatternMissingTotalArray;
   NSMutableArray * vFlopLottoUserHandCoinResultArray;
@@ -1514,10 +1515,12 @@ BOOL FLOP_LOTTO_BARRAGE_TYPEIsValidValue(FLOP_LOTTO_BARRAGE_TYPE value);
 @property (readonly) SInt64 lRoomId;
 @property (readonly, strong) NSArray * vFlopLottoUserHandCoinResult;
 @property (readonly, strong) NSArray * vFlopLottoUserHandCreditResult;
+@property (readonly, strong) PBArray * iPatternMissingTimes;
 - (FlopLottoRoundHistory*)vFlopLottoRoundHistoriesAtIndex:(NSUInteger)index;
 - (PatternMissingTotal*)vPatternMissingTotalAtIndex:(NSUInteger)index;
 - (FlopLottoUserHandCoinResult*)vFlopLottoUserHandCoinResultAtIndex:(NSUInteger)index;
 - (FlopLottoUserHandCreditResult*)vFlopLottoUserHandCreditResultAtIndex:(NSUInteger)index;
+- (SInt32)iPatternMissingTimesAtIndex:(NSUInteger)index;
 
 + (SCGetFlopLottoHistoryGamesRsp*) defaultInstance;
 - (SCGetFlopLottoHistoryGamesRsp*) defaultInstance;
@@ -1587,6 +1590,13 @@ BOOL FLOP_LOTTO_BARRAGE_TYPEIsValidValue(FLOP_LOTTO_BARRAGE_TYPE value);
 - (SCGetFlopLottoHistoryGamesRspBuilder *)addVFlopLottoUserHandCreditResult:(FlopLottoUserHandCreditResult*)value;
 - (SCGetFlopLottoHistoryGamesRspBuilder *)setVFlopLottoUserHandCreditResultArray:(NSArray *)array;
 - (SCGetFlopLottoHistoryGamesRspBuilder *)clearVFlopLottoUserHandCreditResult;
+
+- (PBAppendableArray *)iPatternMissingTimes;
+- (SInt32)iPatternMissingTimesAtIndex:(NSUInteger)index;
+- (SCGetFlopLottoHistoryGamesRspBuilder *)addIPatternMissingTimes:(SInt32)value;
+- (SCGetFlopLottoHistoryGamesRspBuilder *)setIPatternMissingTimesArray:(NSArray *)array;
+- (SCGetFlopLottoHistoryGamesRspBuilder *)setIPatternMissingTimesValues:(const SInt32 *)values count:(NSUInteger)count;
+- (SCGetFlopLottoHistoryGamesRspBuilder *)clearIPatternMissingTimes;
 @end
 
 @interface SCPushFlopLottoHighStakeWin : PBGeneratedMessage {

@@ -11,5 +11,6 @@ enum SERVICE_LANGUAGE_TYPE
     SERVICE_LANGUAGE_TYPE_ENGLISH= 2;                           //英文
     SERVICE_LANGUAGE_TYPE_TRADITIONAL_CHINESE= 3;               //繁体中文
     SERVICE_LANGUAGE_TYPE_JAPANESE= 4;                          //日文
+//    SERVICE_LANGUAGE_TYPE_PORTUGUESE= 5;                          //葡萄牙文
 };
 

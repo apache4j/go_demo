@@ -105,6 +105,7 @@ message GetFlopLottoHistoryGamesResponse{
     required ERROR_CODE_TYPE eErrorCodeType = 3;
     repeated FlopLottoUserHandCoinResult vFlopLottoUserHandCoinResult = 4; //当前玩家每手游戏币盈利
     repeated FlopLottoUserHandCreditResult vFlopLottoUserHandCreditResult = 5; //当前玩家每手联盟币盈利
+    repeated int32 iPatternMissingTimes = 6; // 牌型未出现次数，索引为 FLOP_PATTERN_TYPE.ordinal()老客户端使用
 }
 
 // HelloGame检测
