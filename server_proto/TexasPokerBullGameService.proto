@@ -377,6 +377,7 @@ message SetCurrentBetMultipleRequest{                             //自动下注
 
 message SetCurrentBetDoubleResponse{
     required ERROR_CODE_TYPE eErrCode = 1;                          // 错误码
+    required int64 lGameRoomId = 2; 
 }
 
 service BullGameService {
