@@ -24727,6 +24727,15 @@ public final class TexasPokerBullGameService {
      * </pre>
      */
     com.texaspoker.moment.TexasPokerCommon.ERROR_CODE_TYPE getEErrCode();
+
+    /**
+     * <code>required int64 lGameRoomId = 2;</code>
+     */
+    boolean hasLGameRoomId();
+    /**
+     * <code>required int64 lGameRoomId = 2;</code>
+     */
+    long getLGameRoomId();
   }
   /**
    * Protobuf type {@code texaspoker.SetCurrentBetDoubleResponse}
@@ -24789,6 +24798,11 @@ public final class TexasPokerBullGameService {
                 bitField0_ |= 0x00000001;
                 eErrCode_ = value;
               }
+              break;
+            }
+            case 16: {
+              bitField0_ |= 0x00000002;
+              lGameRoomId_ = input.readInt64();
               break;
             }
           }
@@ -24854,8 +24868,24 @@ public final class TexasPokerBullGameService {
       return eErrCode_;
     }
 
+    public static final int LGAMEROOMID_FIELD_NUMBER = 2;
+    private long lGameRoomId_;
+    /**
+     * <code>required int64 lGameRoomId = 2;</code>
+     */
+    public boolean hasLGameRoomId() {
+      return ((bitField0_ & 0x00000002) == 0x00000002);
+    }
+    /**
+     * <code>required int64 lGameRoomId = 2;</code>
+     */
+    public long getLGameRoomId() {
+      return lGameRoomId_;
+    }
+
     private void initFields() {
       eErrCode_ = com.texaspoker.moment.TexasPokerCommon.ERROR_CODE_TYPE.ERROR_CODE_TYPE_SUCCESS;
+      lGameRoomId_ = 0L;
     }
     private byte memoizedIsInitialized = -1;
     public final boolean isInitialized() {
@@ -24864,6 +24894,10 @@ public final class TexasPokerBullGameService {
       if (isInitialized == 0) return false;
 
       if (!hasEErrCode()) {
+        memoizedIsInitialized = 0;
+        return false;
+      }
+      if (!hasLGameRoomId()) {
         memoizedIsInitialized = 0;
         return false;
       }
@@ -24877,6 +24911,9 @@ public final class TexasPokerBullGameService {
       if (((bitField0_ & 0x00000001) == 0x00000001)) {
         output.writeEnum(1, eErrCode_.getNumber());
       }
+      if (((bitField0_ & 0x00000002) == 0x00000002)) {
+        output.writeInt64(2, lGameRoomId_);
+      }
       getUnknownFields().writeTo(output);
     }
 
@@ -24889,6 +24926,10 @@ public final class TexasPokerBullGameService {
       if (((bitField0_ & 0x00000001) == 0x00000001)) {
         size += com.google.protobuf.CodedOutputStream
           .computeEnumSize(1, eErrCode_.getNumber());
+      }
+      if (((bitField0_ & 0x00000002) == 0x00000002)) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeInt64Size(2, lGameRoomId_);
       }
       size += getUnknownFields().getSerializedSize();
       memoizedSerializedSize = size;
@@ -25009,6 +25050,8 @@ public final class TexasPokerBullGameService {
         super.clear();
         eErrCode_ = com.texaspoker.moment.TexasPokerCommon.ERROR_CODE_TYPE.ERROR_CODE_TYPE_SUCCESS;
         bitField0_ = (bitField0_ & ~0x00000001);
+        lGameRoomId_ = 0L;
+        bitField0_ = (bitField0_ & ~0x00000002);
         return this;
       }
 
@@ -25041,6 +25084,10 @@ public final class TexasPokerBullGameService {
           to_bitField0_ |= 0x00000001;
         }
         result.eErrCode_ = eErrCode_;
+        if (((from_bitField0_ & 0x00000002) == 0x00000002)) {
+          to_bitField0_ |= 0x00000002;
+        }
+        result.lGameRoomId_ = lGameRoomId_;
         result.bitField0_ = to_bitField0_;
         onBuilt();
         return result;
@@ -25060,12 +25107,19 @@ public final class TexasPokerBullGameService {
         if (other.hasEErrCode()) {
           setEErrCode(other.getEErrCode());
         }
+        if (other.hasLGameRoomId()) {
+          setLGameRoomId(other.getLGameRoomId());
+        }
         this.mergeUnknownFields(other.getUnknownFields());
         return this;
       }
 
       public final boolean isInitialized() {
         if (!hasEErrCode()) {
+          
+          return false;
+        }
+        if (!hasLGameRoomId()) {
           
           return false;
         }
@@ -25138,6 +25192,38 @@ public final class TexasPokerBullGameService {
       public Builder clearEErrCode() {
         bitField0_ = (bitField0_ & ~0x00000001);
         eErrCode_ = com.texaspoker.moment.TexasPokerCommon.ERROR_CODE_TYPE.ERROR_CODE_TYPE_SUCCESS;
+        onChanged();
+        return this;
+      }
+
+      private long lGameRoomId_ ;
+      /**
+       * <code>required int64 lGameRoomId = 2;</code>
+       */
+      public boolean hasLGameRoomId() {
+        return ((bitField0_ & 0x00000002) == 0x00000002);
+      }
+      /**
+       * <code>required int64 lGameRoomId = 2;</code>
+       */
+      public long getLGameRoomId() {
+        return lGameRoomId_;
+      }
+      /**
+       * <code>required int64 lGameRoomId = 2;</code>
+       */
+      public Builder setLGameRoomId(long value) {
+        bitField0_ |= 0x00000002;
+        lGameRoomId_ = value;
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>required int64 lGameRoomId = 2;</code>
+       */
+      public Builder clearLGameRoomId() {
+        bitField0_ = (bitField0_ & ~0x00000002);
+        lGameRoomId_ = 0L;
         onChanged();
         return this;
       }
@@ -26940,54 +27026,54 @@ public final class TexasPokerBullGameService {
       "RoomBaseInfos\030\003 \003(\0132 .texaspoker.BullGam" +
       "eRoomBaseInfo\"S\n\034SetCurrentBetMultipleRe" +
       "quest\022\023\n\013lGameRoomId\030\001 \002(\003\022\014\n\004uuid\030\002 \002(\003" +
-      "\022\020\n\010multiple\030\003 \001(\005\"L\n\033SetCurrentBetDoubl" +
+      "\022\020\n\010multiple\030\003 \001(\005\"a\n\033SetCurrentBetDoubl" +
       "eResponse\022-\n\010eErrCode\030\001 \002(\0162\033.texaspoker" +
-      ".ERROR_CODE_TYPE2\313\r\n\017BullGameService\022c\n\022" +
-      "createBullGameRoom\022%.texaspoker.CreateBu" +
-      "llGameRoomRequest\032&.texaspoker.CreateBul" +
-      "lGameRoomResponse\022`\n\021enterBullGameRoom\022$" +
-      ".texaspoker.EnterBullGameRoomRequest\032%.t",
-      "exaspoker.EnterBullGameRoomResponse\022f\n\023s" +
-      "itDownBullGameRoom\022&.texaspoker.SitDownB" +
-      "ullGameRoomRequest\032\'.texaspoker.SitDownB" +
-      "ullGameRoomResponse\022M\n\010buyBuyIn\022\037.texasp" +
-      "oker.BullBuyBuyInRequest\032 .texaspoker.Bu" +
-      "llBuyBuyInResponse\022f\n\023standUpBullGameRoo" +
-      "m\022&.texaspoker.StandUpBullGameRoomReques" +
-      "t\032\'.texaspoker.StandUpBullGameRoomRespon" +
-      "se\022`\n\021leaveBullGameRoom\022$.texaspoker.Lea" +
-      "veBullGameRoomRequest\032%.texaspoker.Leave",
-      "BullGameRoomResponse\022W\n\016bullGameAction\022!" +
-      ".texaspoker.BullGameActionRequest\032\".texa" +
-      "spoker.BullGameActionResponse\022W\n\016bullCha" +
-      "ngeCard\022!.texaspoker.BullChangeCardReque" +
-      "st\032\".texaspoker.BullChangeCardResponse\022f" +
-      "\n\023getBullGameRoomInfo\022&.texaspoker.GetBu" +
-      "llGameRoomInfoRequest\032\'.texaspoker.GetBu" +
-      "llGameRoomInfoResponse\022r\n\027getBullGameRoo" +
-      "mBaseInfo\022*.texaspoker.GetBullGameRoomBa" +
-      "seInfoRequest\032+.texaspoker.GetBullGameRo",
-      "omBaseInfoResponse\022f\n\023getBullStandByUuid" +
-      "s\022&.texaspoker.GetBullStandByUuidsReques" +
-      "t\032\'.texaspoker.GetBullStandByUuidsRespon" +
-      "se\022H\n\thelloGame\022\034.texaspoker.HelloGameRe" +
-      "quest\032\035.texaspoker.HelloGameResponse\022]\n\020" +
-      "forceBullStandup\022#.texaspoker.ForceBullS" +
-      "tandupRequest\032$.texaspoker.ForceBullStan" +
-      "dupResponse\022W\n\016cancelBullGame\022!.texaspok" +
-      "er.CancelBullGameRequest\032\".texaspoker.Ca" +
-      "ncelBullGameResponse\022B\n\007useItem\022\032.texasp",
-      "oker.UseItemRequest\032\033.texaspoker.UseItem" +
-      "Response\022Q\n\014useDelayItem\022\037.texaspoker.Us" +
-      "eDelayItemRequest\032 .texaspoker.UseDelayI" +
-      "temResponse\022u\n\030getBullGameRoomBaseInfos\022" +
-      "+.texaspoker.GetBullGameRoomBaseInfosReq" +
-      "uest\032,.texaspoker.GetBullGameRoomBaseInf" +
-      "osResponse\022j\n\025setCurrentBetMultiple\022(.te" +
-      "xaspoker.SetCurrentBetMultipleRequest\032\'." +
-      "texaspoker.SetCurrentBetDoubleResponseB5" +
-      "\n\025com.texaspoker.momentB\031TexasPokerBullG",
-      "ameService\210\001\001"
+      ".ERROR_CODE_TYPE\022\023\n\013lGameRoomId\030\002 \002(\0032\313\r" +
+      "\n\017BullGameService\022c\n\022createBullGameRoom\022" +
+      "%.texaspoker.CreateBullGameRoomRequest\032&" +
+      ".texaspoker.CreateBullGameRoomResponse\022`" +
+      "\n\021enterBullGameRoom\022$.texaspoker.EnterBu",
+      "llGameRoomRequest\032%.texaspoker.EnterBull" +
+      "GameRoomResponse\022f\n\023sitDownBullGameRoom\022" +
+      "&.texaspoker.SitDownBullGameRoomRequest\032" +
+      "\'.texaspoker.SitDownBullGameRoomResponse" +
+      "\022M\n\010buyBuyIn\022\037.texaspoker.BullBuyBuyInRe" +
+      "quest\032 .texaspoker.BullBuyBuyInResponse\022" +
+      "f\n\023standUpBullGameRoom\022&.texaspoker.Stan" +
+      "dUpBullGameRoomRequest\032\'.texaspoker.Stan" +
+      "dUpBullGameRoomResponse\022`\n\021leaveBullGame" +
+      "Room\022$.texaspoker.LeaveBullGameRoomReque",
+      "st\032%.texaspoker.LeaveBullGameRoomRespons" +
+      "e\022W\n\016bullGameAction\022!.texaspoker.BullGam" +
+      "eActionRequest\032\".texaspoker.BullGameActi" +
+      "onResponse\022W\n\016bullChangeCard\022!.texaspoke" +
+      "r.BullChangeCardRequest\032\".texaspoker.Bul" +
+      "lChangeCardResponse\022f\n\023getBullGameRoomIn" +
+      "fo\022&.texaspoker.GetBullGameRoomInfoReque" +
+      "st\032\'.texaspoker.GetBullGameRoomInfoRespo" +
+      "nse\022r\n\027getBullGameRoomBaseInfo\022*.texaspo" +
+      "ker.GetBullGameRoomBaseInfoRequest\032+.tex",
+      "aspoker.GetBullGameRoomBaseInfoResponse\022" +
+      "f\n\023getBullStandByUuids\022&.texaspoker.GetB" +
+      "ullStandByUuidsRequest\032\'.texaspoker.GetB" +
+      "ullStandByUuidsResponse\022H\n\thelloGame\022\034.t" +
+      "exaspoker.HelloGameRequest\032\035.texaspoker." +
+      "HelloGameResponse\022]\n\020forceBullStandup\022#." +
+      "texaspoker.ForceBullStandupRequest\032$.tex" +
+      "aspoker.ForceBullStandupResponse\022W\n\016canc" +
+      "elBullGame\022!.texaspoker.CancelBullGameRe" +
+      "quest\032\".texaspoker.CancelBullGameRespons",
+      "e\022B\n\007useItem\022\032.texaspoker.UseItemRequest" +
+      "\032\033.texaspoker.UseItemResponse\022Q\n\014useDela" +
+      "yItem\022\037.texaspoker.UseDelayItemRequest\032 " +
+      ".texaspoker.UseDelayItemResponse\022u\n\030getB" +
+      "ullGameRoomBaseInfos\022+.texaspoker.GetBul" +
+      "lGameRoomBaseInfosRequest\032,.texaspoker.G" +
+      "etBullGameRoomBaseInfosResponse\022j\n\025setCu" +
+      "rrentBetMultiple\022(.texaspoker.SetCurrent" +
+      "BetMultipleRequest\032\'.texaspoker.SetCurre" +
+      "ntBetDoubleResponseB5\n\025com.texaspoker.mo",
+      "mentB\031TexasPokerBullGameService\210\001\001"
     };
     com.google.protobuf.Descriptors.FileDescriptor.InternalDescriptorAssigner assigner =
         new com.google.protobuf.Descriptors.FileDescriptor.    InternalDescriptorAssigner() {
@@ -27224,7 +27310,7 @@ public final class TexasPokerBullGameService {
     internal_static_texaspoker_SetCurrentBetDoubleResponse_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_texaspoker_SetCurrentBetDoubleResponse_descriptor,
-        new java.lang.String[] { "EErrCode", });
+        new java.lang.String[] { "EErrCode", "LGameRoomId", });
     com.texaspoker.moment.TexasPokerCommon.getDescriptor();
     com.texaspoker.moment.TexasPokerBull.getDescriptor();
   }

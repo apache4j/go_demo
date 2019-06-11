@@ -45999,6 +45999,15 @@ public final class TexasPokerBull {
      * </pre>
      */
     com.texaspoker.moment.TexasPokerCommon.ERROR_CODE_TYPE getEErrCode();
+
+    /**
+     * <code>required int64 lGameRoomId = 2;</code>
+     */
+    boolean hasLGameRoomId();
+    /**
+     * <code>required int64 lGameRoomId = 2;</code>
+     */
+    long getLGameRoomId();
   }
   /**
    * Protobuf type {@code texaspoker.SCSetCurrentBetDoubleRsp}
@@ -46061,6 +46070,11 @@ public final class TexasPokerBull {
                 bitField0_ |= 0x00000001;
                 eErrCode_ = value;
               }
+              break;
+            }
+            case 16: {
+              bitField0_ |= 0x00000002;
+              lGameRoomId_ = input.readInt64();
               break;
             }
           }
@@ -46126,8 +46140,24 @@ public final class TexasPokerBull {
       return eErrCode_;
     }
 
+    public static final int LGAMEROOMID_FIELD_NUMBER = 2;
+    private long lGameRoomId_;
+    /**
+     * <code>required int64 lGameRoomId = 2;</code>
+     */
+    public boolean hasLGameRoomId() {
+      return ((bitField0_ & 0x00000002) == 0x00000002);
+    }
+    /**
+     * <code>required int64 lGameRoomId = 2;</code>
+     */
+    public long getLGameRoomId() {
+      return lGameRoomId_;
+    }
+
     private void initFields() {
       eErrCode_ = com.texaspoker.moment.TexasPokerCommon.ERROR_CODE_TYPE.ERROR_CODE_TYPE_SUCCESS;
+      lGameRoomId_ = 0L;
     }
     private byte memoizedIsInitialized = -1;
     public final boolean isInitialized() {
@@ -46136,6 +46166,10 @@ public final class TexasPokerBull {
       if (isInitialized == 0) return false;
 
       if (!hasEErrCode()) {
+        memoizedIsInitialized = 0;
+        return false;
+      }
+      if (!hasLGameRoomId()) {
         memoizedIsInitialized = 0;
         return false;
       }
@@ -46149,6 +46183,9 @@ public final class TexasPokerBull {
       if (((bitField0_ & 0x00000001) == 0x00000001)) {
         output.writeEnum(1, eErrCode_.getNumber());
       }
+      if (((bitField0_ & 0x00000002) == 0x00000002)) {
+        output.writeInt64(2, lGameRoomId_);
+      }
       getUnknownFields().writeTo(output);
     }
 
@@ -46161,6 +46198,10 @@ public final class TexasPokerBull {
       if (((bitField0_ & 0x00000001) == 0x00000001)) {
         size += com.google.protobuf.CodedOutputStream
           .computeEnumSize(1, eErrCode_.getNumber());
+      }
+      if (((bitField0_ & 0x00000002) == 0x00000002)) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeInt64Size(2, lGameRoomId_);
       }
       size += getUnknownFields().getSerializedSize();
       memoizedSerializedSize = size;
@@ -46281,6 +46322,8 @@ public final class TexasPokerBull {
         super.clear();
         eErrCode_ = com.texaspoker.moment.TexasPokerCommon.ERROR_CODE_TYPE.ERROR_CODE_TYPE_SUCCESS;
         bitField0_ = (bitField0_ & ~0x00000001);
+        lGameRoomId_ = 0L;
+        bitField0_ = (bitField0_ & ~0x00000002);
         return this;
       }
 
@@ -46313,6 +46356,10 @@ public final class TexasPokerBull {
           to_bitField0_ |= 0x00000001;
         }
         result.eErrCode_ = eErrCode_;
+        if (((from_bitField0_ & 0x00000002) == 0x00000002)) {
+          to_bitField0_ |= 0x00000002;
+        }
+        result.lGameRoomId_ = lGameRoomId_;
         result.bitField0_ = to_bitField0_;
         onBuilt();
         return result;
@@ -46332,12 +46379,19 @@ public final class TexasPokerBull {
         if (other.hasEErrCode()) {
           setEErrCode(other.getEErrCode());
         }
+        if (other.hasLGameRoomId()) {
+          setLGameRoomId(other.getLGameRoomId());
+        }
         this.mergeUnknownFields(other.getUnknownFields());
         return this;
       }
 
       public final boolean isInitialized() {
         if (!hasEErrCode()) {
+          
+          return false;
+        }
+        if (!hasLGameRoomId()) {
           
           return false;
         }
@@ -46410,6 +46464,38 @@ public final class TexasPokerBull {
       public Builder clearEErrCode() {
         bitField0_ = (bitField0_ & ~0x00000001);
         eErrCode_ = com.texaspoker.moment.TexasPokerCommon.ERROR_CODE_TYPE.ERROR_CODE_TYPE_SUCCESS;
+        onChanged();
+        return this;
+      }
+
+      private long lGameRoomId_ ;
+      /**
+       * <code>required int64 lGameRoomId = 2;</code>
+       */
+      public boolean hasLGameRoomId() {
+        return ((bitField0_ & 0x00000002) == 0x00000002);
+      }
+      /**
+       * <code>required int64 lGameRoomId = 2;</code>
+       */
+      public long getLGameRoomId() {
+        return lGameRoomId_;
+      }
+      /**
+       * <code>required int64 lGameRoomId = 2;</code>
+       */
+      public Builder setLGameRoomId(long value) {
+        bitField0_ |= 0x00000002;
+        lGameRoomId_ = value;
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>required int64 lGameRoomId = 2;</code>
+       */
+      public Builder clearLGameRoomId() {
+        bitField0_ = (bitField0_ & ~0x00000002);
+        lGameRoomId_ = 0L;
         onChanged();
         return this;
       }
@@ -46862,38 +46948,38 @@ public final class TexasPokerBull {
       "\001(\003\0220\n\016vClubBaseInfos\030\003 \003(\0132\030.texaspoker" +
       ".ClubBaseInfo\"N\n\027CSSetCurrentBetMultiple" +
       "\022\023\n\013lGameRoomId\030\001 \002(\003\022\014\n\004uuid\030\002 \002(\003\022\020\n\010m" +
-      "ultiple\030\003 \001(\005\"I\n\030SCSetCurrentBetDoubleRs" +
+      "ultiple\030\003 \001(\005\"^\n\030SCSetCurrentBetDoubleRs" +
       "p\022-\n\010eErrCode\030\001 \002(\0162\033.texaspoker.ERROR_C" +
-      "ODE_TYPE*\231\002\n\024BULL_ROOM_GAME_STATE\022\"\n\036BUL" +
-      "L_ROOM_GAME_STATE_GAME_WAIT\020\001\022#\n\037BULL_RO" +
-      "OM_GAME_STATE_GAME_START\020\002\022%\n!BULL_ROOM_" +
-      "GAME_STATE_ROUND_DEALER\020\003\022\"\n\036BULL_ROOM_G" +
-      "AME_STATE_ROUND_BET\020\004\022#\n\037BULL_ROOM_GAME_",
-      "STATE_ROUND_CARD\020\005\022$\n BULL_ROOM_GAME_STA" +
-      "TE_GAME_RESULT\020\006\022\"\n\036BULL_ROOM_GAME_STATE" +
-      "_GAME_OVER\020\007*\266\004\n\021BULL_PATTERN_TYPE\022\030\n\024PA" +
-      "TTERN_TYPE_NO_BULL\020\001\022\031\n\025PATTERN_TYPE_BUL" +
-      "L_ONE\020\002\022\031\n\025PATTERN_TYPE_BULL_TWO\020\003\022\033\n\027PA" +
-      "TTERN_TYPE_BULL_THREE\020\004\022\032\n\026PATTERN_TYPE_" +
-      "BULL_FOUR\020\005\022\032\n\026PATTERN_TYPE_BULL_FIVE\020\006\022" +
-      "\031\n\025PATTERN_TYPE_BULL_SIX\020\007\022\033\n\027PATTERN_TY" +
-      "PE_BULL_SEVEN\020\010\022\033\n\027PATTERN_TYPE_BULL_EIG" +
-      "HT\020\t\022\032\n\026PATTERN_TYPE_BULL_NINE\020\n\022\032\n\026PATT",
-      "ERN_TYPE_BULL_BULL\020\013\022\036\n\032PATTERN_TYPE_BUL" +
-      "L_STRAIGHT\020\014\022$\n PATTERN_TYPE_BULL_FIVE_B" +
-      "IG_POKER\020\r\022\033\n\027PATTERN_TYPE_BULL_FLUSH\020\016\022" +
-      "\033\n\027PATTERN_TYPE_BULL_HOUSE\020\017\022$\n PATTERN_" +
-      "TYPE_BULL_FOUR_OF_A_KIND\020\020\022&\n\"PATTERN_TY" +
-      "PE_BULL_FIVE_SMALL_POKER\020\021\022!\n\035PATTERN_TY" +
-      "PE_BULL_ROYAL_FLUSH\020\022*\240\001\n\024BULL_USER_GAME" +
-      "_STATE\022 \n\034BULL_USER_GAME_STATE_STANDBY\020\001" +
-      "\022\035\n\031BULL_USER_GAME_STATE_WAIT\020\002\022#\n\037BULL_" +
-      "USER_GAME_STATE_REFLECTING\020\003\022\"\n\036BULL_USE",
-      "R_GAME_STATE_REFLECTED\020\004*o\n\022BULL_GAME_AC" +
-      "T_TYPE\022\035\n\031BULL_GAME_ACT_TYPE_DEALER\020\001\022\032\n" +
-      "\026BULL_GAME_ACT_TYPE_BET\020\002\022\036\n\032BULL_GAME_A" +
-      "CT_TYPE_PLACING\020\003B\'\n\025com.texaspoker.mome" +
-      "ntB\016TexasPokerBull"
+      "ODE_TYPE\022\023\n\013lGameRoomId\030\002 \002(\003*\231\002\n\024BULL_R" +
+      "OOM_GAME_STATE\022\"\n\036BULL_ROOM_GAME_STATE_G" +
+      "AME_WAIT\020\001\022#\n\037BULL_ROOM_GAME_STATE_GAME_" +
+      "START\020\002\022%\n!BULL_ROOM_GAME_STATE_ROUND_DE" +
+      "ALER\020\003\022\"\n\036BULL_ROOM_GAME_STATE_ROUND_BET",
+      "\020\004\022#\n\037BULL_ROOM_GAME_STATE_ROUND_CARD\020\005\022" +
+      "$\n BULL_ROOM_GAME_STATE_GAME_RESULT\020\006\022\"\n" +
+      "\036BULL_ROOM_GAME_STATE_GAME_OVER\020\007*\266\004\n\021BU" +
+      "LL_PATTERN_TYPE\022\030\n\024PATTERN_TYPE_NO_BULL\020" +
+      "\001\022\031\n\025PATTERN_TYPE_BULL_ONE\020\002\022\031\n\025PATTERN_" +
+      "TYPE_BULL_TWO\020\003\022\033\n\027PATTERN_TYPE_BULL_THR" +
+      "EE\020\004\022\032\n\026PATTERN_TYPE_BULL_FOUR\020\005\022\032\n\026PATT" +
+      "ERN_TYPE_BULL_FIVE\020\006\022\031\n\025PATTERN_TYPE_BUL" +
+      "L_SIX\020\007\022\033\n\027PATTERN_TYPE_BULL_SEVEN\020\010\022\033\n\027" +
+      "PATTERN_TYPE_BULL_EIGHT\020\t\022\032\n\026PATTERN_TYP",
+      "E_BULL_NINE\020\n\022\032\n\026PATTERN_TYPE_BULL_BULL\020" +
+      "\013\022\036\n\032PATTERN_TYPE_BULL_STRAIGHT\020\014\022$\n PAT" +
+      "TERN_TYPE_BULL_FIVE_BIG_POKER\020\r\022\033\n\027PATTE" +
+      "RN_TYPE_BULL_FLUSH\020\016\022\033\n\027PATTERN_TYPE_BUL" +
+      "L_HOUSE\020\017\022$\n PATTERN_TYPE_BULL_FOUR_OF_A" +
+      "_KIND\020\020\022&\n\"PATTERN_TYPE_BULL_FIVE_SMALL_" +
+      "POKER\020\021\022!\n\035PATTERN_TYPE_BULL_ROYAL_FLUSH" +
+      "\020\022*\240\001\n\024BULL_USER_GAME_STATE\022 \n\034BULL_USER" +
+      "_GAME_STATE_STANDBY\020\001\022\035\n\031BULL_USER_GAME_" +
+      "STATE_WAIT\020\002\022#\n\037BULL_USER_GAME_STATE_REF",
+      "LECTING\020\003\022\"\n\036BULL_USER_GAME_STATE_REFLEC" +
+      "TED\020\004*o\n\022BULL_GAME_ACT_TYPE\022\035\n\031BULL_GAME" +
+      "_ACT_TYPE_DEALER\020\001\022\032\n\026BULL_GAME_ACT_TYPE" +
+      "_BET\020\002\022\036\n\032BULL_GAME_ACT_TYPE_PLACING\020\003B\'" +
+      "\n\025com.texaspoker.momentB\016TexasPokerBull"
     };
     com.google.protobuf.Descriptors.FileDescriptor.InternalDescriptorAssigner assigner =
         new com.google.protobuf.Descriptors.FileDescriptor.    InternalDescriptorAssigner() {
@@ -47202,7 +47288,7 @@ public final class TexasPokerBull {
     internal_static_texaspoker_SCSetCurrentBetDoubleRsp_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_texaspoker_SCSetCurrentBetDoubleRsp_descriptor,
-        new java.lang.String[] { "EErrCode", });
+        new java.lang.String[] { "EErrCode", "LGameRoomId", });
     com.texaspoker.moment.TexasPokerCommon.getDescriptor();
     com.texaspoker.moment.TexasPoker.getDescriptor();
   }

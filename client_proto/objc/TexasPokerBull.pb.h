@@ -4800,11 +4800,15 @@ BOOL BULL_GAME_ACT_TYPEIsValidValue(BULL_GAME_ACT_TYPE value);
 
 @interface SCSetCurrentBetDoubleRsp : PBGeneratedMessage {
 @private
+  BOOL hasLGameRoomId_:1;
   BOOL hasEErrCode_:1;
+  SInt64 lGameRoomId;
   ERROR_CODE_TYPE eErrCode;
 }
 - (BOOL) hasEErrCode;
+- (BOOL) hasLGameRoomId;
 @property (readonly) ERROR_CODE_TYPE eErrCode;
+@property (readonly) SInt64 lGameRoomId;
 
 + (SCSetCurrentBetDoubleRsp*) defaultInstance;
 - (SCSetCurrentBetDoubleRsp*) defaultInstance;
@@ -4845,6 +4849,11 @@ BOOL BULL_GAME_ACT_TYPEIsValidValue(BULL_GAME_ACT_TYPE value);
 - (ERROR_CODE_TYPE) eErrCode;
 - (SCSetCurrentBetDoubleRspBuilder*) setEErrCode:(ERROR_CODE_TYPE) value;
 - (SCSetCurrentBetDoubleRspBuilder*) clearEErrCode;
+
+- (BOOL) hasLGameRoomId;
+- (SInt64) lGameRoomId;
+- (SCSetCurrentBetDoubleRspBuilder*) setLGameRoomId:(SInt64) value;
+- (SCSetCurrentBetDoubleRspBuilder*) clearLGameRoomId;
 @end
 
 

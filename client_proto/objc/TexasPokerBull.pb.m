@@ -18055,6 +18055,7 @@ static CSSetCurrentBetMultiple* defaultCSSetCurrentBetMultipleInstance = nil;
 
 @interface SCSetCurrentBetDoubleRsp ()
 @property ERROR_CODE_TYPE eErrCode;
+@property SInt64 lGameRoomId;
 @end
 
 @implementation SCSetCurrentBetDoubleRsp
@@ -18066,9 +18067,17 @@ static CSSetCurrentBetMultiple* defaultCSSetCurrentBetMultipleInstance = nil;
   hasEErrCode_ = !!value_;
 }
 @synthesize eErrCode;
+- (BOOL) hasLGameRoomId {
+  return !!hasLGameRoomId_;
+}
+- (void) setHasLGameRoomId:(BOOL) value_ {
+  hasLGameRoomId_ = !!value_;
+}
+@synthesize lGameRoomId;
 - (id) init {
   if ((self = [super init])) {
     self.eErrCode = ERROR_CODE_TYPEErrorCodeTypeSuccess;
+    self.lGameRoomId = 0L;
   }
   return self;
 }
@@ -18088,11 +18097,17 @@ static SCSetCurrentBetDoubleRsp* defaultSCSetCurrentBetDoubleRspInstance = nil;
   if (!self.hasEErrCode) {
     return NO;
   }
+  if (!self.hasLGameRoomId) {
+    return NO;
+  }
   return YES;
 }
 - (void) writeToCodedOutputStream:(PBCodedOutputStream*) output {
   if (self.hasEErrCode) {
     [output writeEnum:1 value:self.eErrCode];
+  }
+  if (self.hasLGameRoomId) {
+    [output writeInt64:2 value:self.lGameRoomId];
   }
   [self.unknownFields writeToCodedOutputStream:output];
 }
@@ -18105,6 +18120,9 @@ static SCSetCurrentBetDoubleRsp* defaultSCSetCurrentBetDoubleRspInstance = nil;
   size_ = 0;
   if (self.hasEErrCode) {
     size_ += computeEnumSize(1, self.eErrCode);
+  }
+  if (self.hasLGameRoomId) {
+    size_ += computeInt64Size(2, self.lGameRoomId);
   }
   size_ += self.unknownFields.serializedSize;
   memoizedSerializedSize = size_;
@@ -18144,6 +18162,9 @@ static SCSetCurrentBetDoubleRsp* defaultSCSetCurrentBetDoubleRspInstance = nil;
   if (self.hasEErrCode) {
     [output appendFormat:@"%@%@: %d\n", indent, @"eErrCode", self.eErrCode];
   }
+  if (self.hasLGameRoomId) {
+    [output appendFormat:@"%@%@: %@\n", indent, @"lGameRoomId", [NSNumber numberWithLongLong:self.lGameRoomId]];
+  }
   [self.unknownFields writeDescriptionTo:output withIndent:indent];
 }
 - (BOOL) isEqual:(id)other {
@@ -18157,12 +18178,17 @@ static SCSetCurrentBetDoubleRsp* defaultSCSetCurrentBetDoubleRspInstance = nil;
   return
       self.hasEErrCode == otherMessage.hasEErrCode &&
       (!self.hasEErrCode || self.eErrCode == otherMessage.eErrCode) &&
+      self.hasLGameRoomId == otherMessage.hasLGameRoomId &&
+      (!self.hasLGameRoomId || self.lGameRoomId == otherMessage.lGameRoomId) &&
       (self.unknownFields == otherMessage.unknownFields || (self.unknownFields != nil && [self.unknownFields isEqual:otherMessage.unknownFields]));
 }
 - (NSUInteger) hash {
   __block NSUInteger hashCode = 7;
   if (self.hasEErrCode) {
     hashCode = hashCode * 31 + self.eErrCode;
+  }
+  if (self.hasLGameRoomId) {
+    hashCode = hashCode * 31 + [[NSNumber numberWithLongLong:self.lGameRoomId] hash];
   }
   hashCode = hashCode * 31 + [self.unknownFields hash];
   return hashCode;
@@ -18210,6 +18236,9 @@ static SCSetCurrentBetDoubleRsp* defaultSCSetCurrentBetDoubleRspInstance = nil;
   if (other.hasEErrCode) {
     [self setEErrCode:other.eErrCode];
   }
+  if (other.hasLGameRoomId) {
+    [self setLGameRoomId:other.lGameRoomId];
+  }
   [self mergeUnknownFields:other.unknownFields];
   return self;
 }
@@ -18240,6 +18269,10 @@ static SCSetCurrentBetDoubleRsp* defaultSCSetCurrentBetDoubleRspInstance = nil;
         }
         break;
       }
+      case 16: {
+        [self setLGameRoomId:[input readInt64]];
+        break;
+      }
     }
   }
 }
@@ -18257,6 +18290,22 @@ static SCSetCurrentBetDoubleRsp* defaultSCSetCurrentBetDoubleRspInstance = nil;
 - (SCSetCurrentBetDoubleRspBuilder*) clearEErrCode {
   result.hasEErrCode = NO;
   result.eErrCode = ERROR_CODE_TYPEErrorCodeTypeSuccess;
+  return self;
+}
+- (BOOL) hasLGameRoomId {
+  return result.hasLGameRoomId;
+}
+- (SInt64) lGameRoomId {
+  return result.lGameRoomId;
+}
+- (SCSetCurrentBetDoubleRspBuilder*) setLGameRoomId:(SInt64) value {
+  result.hasLGameRoomId = YES;
+  result.lGameRoomId = value;
+  return self;
+}
+- (SCSetCurrentBetDoubleRspBuilder*) clearLGameRoomId {
+  result.hasLGameRoomId = NO;
+  result.lGameRoomId = 0L;
   return self;
 }
 @end
