@@ -1503,24 +1503,24 @@ BOOL FLOP_LOTTO_BARRAGE_TYPEIsValidValue(FLOP_LOTTO_BARRAGE_TYPE value);
   ERROR_CODE_TYPE eErrCode;
   PBAppendableArray * iPatternMissingTimesArray;
   NSMutableArray * vFlopLottoRoundHistoriesArray;
-  NSMutableArray * vPatternMissingTotalArray;
   NSMutableArray * vFlopLottoUserHandCoinResultArray;
   NSMutableArray * vFlopLottoUserHandCreditResultArray;
+  NSMutableArray * vPatternMissingTotalArray;
 }
 - (BOOL) hasEErrCode;
 - (BOOL) hasLRoomId;
 @property (readonly, strong) NSArray * vFlopLottoRoundHistories;
-@property (readonly, strong) NSArray * vPatternMissingTotal;
+@property (readonly, strong) PBArray * iPatternMissingTimes;
 @property (readonly) ERROR_CODE_TYPE eErrCode;
 @property (readonly) SInt64 lRoomId;
 @property (readonly, strong) NSArray * vFlopLottoUserHandCoinResult;
 @property (readonly, strong) NSArray * vFlopLottoUserHandCreditResult;
-@property (readonly, strong) PBArray * iPatternMissingTimes;
+@property (readonly, strong) NSArray * vPatternMissingTotal;
 - (FlopLottoRoundHistory*)vFlopLottoRoundHistoriesAtIndex:(NSUInteger)index;
-- (PatternMissingTotal*)vPatternMissingTotalAtIndex:(NSUInteger)index;
+- (SInt32)iPatternMissingTimesAtIndex:(NSUInteger)index;
 - (FlopLottoUserHandCoinResult*)vFlopLottoUserHandCoinResultAtIndex:(NSUInteger)index;
 - (FlopLottoUserHandCreditResult*)vFlopLottoUserHandCreditResultAtIndex:(NSUInteger)index;
-- (SInt32)iPatternMissingTimesAtIndex:(NSUInteger)index;
+- (PatternMissingTotal*)vPatternMissingTotalAtIndex:(NSUInteger)index;
 
 + (SCGetFlopLottoHistoryGamesRsp*) defaultInstance;
 - (SCGetFlopLottoHistoryGamesRsp*) defaultInstance;
@@ -1563,11 +1563,12 @@ BOOL FLOP_LOTTO_BARRAGE_TYPEIsValidValue(FLOP_LOTTO_BARRAGE_TYPE value);
 - (SCGetFlopLottoHistoryGamesRspBuilder *)setVFlopLottoRoundHistoriesArray:(NSArray *)array;
 - (SCGetFlopLottoHistoryGamesRspBuilder *)clearVFlopLottoRoundHistories;
 
-- (NSMutableArray *)vPatternMissingTotal;
-- (PatternMissingTotal*)vPatternMissingTotalAtIndex:(NSUInteger)index;
-- (SCGetFlopLottoHistoryGamesRspBuilder *)addVPatternMissingTotal:(PatternMissingTotal*)value;
-- (SCGetFlopLottoHistoryGamesRspBuilder *)setVPatternMissingTotalArray:(NSArray *)array;
-- (SCGetFlopLottoHistoryGamesRspBuilder *)clearVPatternMissingTotal;
+- (PBAppendableArray *)iPatternMissingTimes;
+- (SInt32)iPatternMissingTimesAtIndex:(NSUInteger)index;
+- (SCGetFlopLottoHistoryGamesRspBuilder *)addIPatternMissingTimes:(SInt32)value;
+- (SCGetFlopLottoHistoryGamesRspBuilder *)setIPatternMissingTimesArray:(NSArray *)array;
+- (SCGetFlopLottoHistoryGamesRspBuilder *)setIPatternMissingTimesValues:(const SInt32 *)values count:(NSUInteger)count;
+- (SCGetFlopLottoHistoryGamesRspBuilder *)clearIPatternMissingTimes;
 
 - (BOOL) hasEErrCode;
 - (ERROR_CODE_TYPE) eErrCode;
@@ -1591,12 +1592,11 @@ BOOL FLOP_LOTTO_BARRAGE_TYPEIsValidValue(FLOP_LOTTO_BARRAGE_TYPE value);
 - (SCGetFlopLottoHistoryGamesRspBuilder *)setVFlopLottoUserHandCreditResultArray:(NSArray *)array;
 - (SCGetFlopLottoHistoryGamesRspBuilder *)clearVFlopLottoUserHandCreditResult;
 
-- (PBAppendableArray *)iPatternMissingTimes;
-- (SInt32)iPatternMissingTimesAtIndex:(NSUInteger)index;
-- (SCGetFlopLottoHistoryGamesRspBuilder *)addIPatternMissingTimes:(SInt32)value;
-- (SCGetFlopLottoHistoryGamesRspBuilder *)setIPatternMissingTimesArray:(NSArray *)array;
-- (SCGetFlopLottoHistoryGamesRspBuilder *)setIPatternMissingTimesValues:(const SInt32 *)values count:(NSUInteger)count;
-- (SCGetFlopLottoHistoryGamesRspBuilder *)clearIPatternMissingTimes;
+- (NSMutableArray *)vPatternMissingTotal;
+- (PatternMissingTotal*)vPatternMissingTotalAtIndex:(NSUInteger)index;
+- (SCGetFlopLottoHistoryGamesRspBuilder *)addVPatternMissingTotal:(PatternMissingTotal*)value;
+- (SCGetFlopLottoHistoryGamesRspBuilder *)setVPatternMissingTotalArray:(NSArray *)array;
+- (SCGetFlopLottoHistoryGamesRspBuilder *)clearVPatternMissingTotal;
 @end
 
 @interface SCPushFlopLottoHighStakeWin : PBGeneratedMessage {

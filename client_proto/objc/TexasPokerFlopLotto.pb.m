@@ -6151,20 +6151,20 @@ static CSGetFlopLottoHistoryGames* defaultCSGetFlopLottoHistoryGamesInstance = n
 
 @interface SCGetFlopLottoHistoryGamesRsp ()
 @property (strong) NSMutableArray * vFlopLottoRoundHistoriesArray;
-@property (strong) NSMutableArray * vPatternMissingTotalArray;
+@property (strong) PBAppendableArray * iPatternMissingTimesArray;
 @property ERROR_CODE_TYPE eErrCode;
 @property SInt64 lRoomId;
 @property (strong) NSMutableArray * vFlopLottoUserHandCoinResultArray;
 @property (strong) NSMutableArray * vFlopLottoUserHandCreditResultArray;
-@property (strong) PBAppendableArray * iPatternMissingTimesArray;
+@property (strong) NSMutableArray * vPatternMissingTotalArray;
 @end
 
 @implementation SCGetFlopLottoHistoryGamesRsp
 
 @synthesize vFlopLottoRoundHistoriesArray;
 @dynamic vFlopLottoRoundHistories;
-@synthesize vPatternMissingTotalArray;
-@dynamic vPatternMissingTotal;
+@synthesize iPatternMissingTimesArray;
+@dynamic iPatternMissingTimes;
 - (BOOL) hasEErrCode {
   return !!hasEErrCode_;
 }
@@ -6183,8 +6183,8 @@ static CSGetFlopLottoHistoryGames* defaultCSGetFlopLottoHistoryGamesInstance = n
 @dynamic vFlopLottoUserHandCoinResult;
 @synthesize vFlopLottoUserHandCreditResultArray;
 @dynamic vFlopLottoUserHandCreditResult;
-@synthesize iPatternMissingTimesArray;
-@dynamic iPatternMissingTimes;
+@synthesize vPatternMissingTotalArray;
+@dynamic vPatternMissingTotal;
 - (id) init {
   if ((self = [super init])) {
     self.eErrCode = ERROR_CODE_TYPEErrorCodeTypeSuccess;
@@ -6210,11 +6210,11 @@ static SCGetFlopLottoHistoryGamesRsp* defaultSCGetFlopLottoHistoryGamesRspInstan
 - (FlopLottoRoundHistory*)vFlopLottoRoundHistoriesAtIndex:(NSUInteger)index {
   return [vFlopLottoRoundHistoriesArray objectAtIndex:index];
 }
-- (NSArray *)vPatternMissingTotal {
-  return vPatternMissingTotalArray;
+- (PBArray *)iPatternMissingTimes {
+  return iPatternMissingTimesArray;
 }
-- (PatternMissingTotal*)vPatternMissingTotalAtIndex:(NSUInteger)index {
-  return [vPatternMissingTotalArray objectAtIndex:index];
+- (SInt32)iPatternMissingTimesAtIndex:(NSUInteger)index {
+  return [iPatternMissingTimesArray int32AtIndex:index];
 }
 - (NSArray *)vFlopLottoUserHandCoinResult {
   return vFlopLottoUserHandCoinResultArray;
@@ -6228,11 +6228,11 @@ static SCGetFlopLottoHistoryGamesRsp* defaultSCGetFlopLottoHistoryGamesRspInstan
 - (FlopLottoUserHandCreditResult*)vFlopLottoUserHandCreditResultAtIndex:(NSUInteger)index {
   return [vFlopLottoUserHandCreditResultArray objectAtIndex:index];
 }
-- (PBArray *)iPatternMissingTimes {
-  return iPatternMissingTimesArray;
+- (NSArray *)vPatternMissingTotal {
+  return vPatternMissingTotalArray;
 }
-- (SInt32)iPatternMissingTimesAtIndex:(NSUInteger)index {
-  return [iPatternMissingTimesArray int32AtIndex:index];
+- (PatternMissingTotal*)vPatternMissingTotalAtIndex:(NSUInteger)index {
+  return [vPatternMissingTotalArray objectAtIndex:index];
 }
 - (BOOL) isInitialized {
   if (!self.hasEErrCode) {
@@ -6241,14 +6241,6 @@ static SCGetFlopLottoHistoryGamesRsp* defaultSCGetFlopLottoHistoryGamesRspInstan
   if (!self.hasLRoomId) {
     return NO;
   }
-  __block BOOL isInitvPatternMissingTotal = YES;
-   [self.vPatternMissingTotal enumerateObjectsUsingBlock:^(PatternMissingTotal *element, NSUInteger idx, BOOL *stop) {
-    if (!element.isInitialized) {
-      isInitvPatternMissingTotal = NO;
-      *stop = YES;
-    }
-  }];
-  if (!isInitvPatternMissingTotal) return isInitvPatternMissingTotal;
   __block BOOL isInitvFlopLottoUserHandCoinResult = YES;
    [self.vFlopLottoUserHandCoinResult enumerateObjectsUsingBlock:^(FlopLottoUserHandCoinResult *element, NSUInteger idx, BOOL *stop) {
     if (!element.isInitialized) {
@@ -6265,15 +6257,27 @@ static SCGetFlopLottoHistoryGamesRsp* defaultSCGetFlopLottoHistoryGamesRspInstan
     }
   }];
   if (!isInitvFlopLottoUserHandCreditResult) return isInitvFlopLottoUserHandCreditResult;
+  __block BOOL isInitvPatternMissingTotal = YES;
+   [self.vPatternMissingTotal enumerateObjectsUsingBlock:^(PatternMissingTotal *element, NSUInteger idx, BOOL *stop) {
+    if (!element.isInitialized) {
+      isInitvPatternMissingTotal = NO;
+      *stop = YES;
+    }
+  }];
+  if (!isInitvPatternMissingTotal) return isInitvPatternMissingTotal;
   return YES;
 }
 - (void) writeToCodedOutputStream:(PBCodedOutputStream*) output {
   [self.vFlopLottoRoundHistoriesArray enumerateObjectsUsingBlock:^(FlopLottoRoundHistory *element, NSUInteger idx, BOOL *stop) {
     [output writeMessage:1 value:element];
   }];
-  [self.vPatternMissingTotalArray enumerateObjectsUsingBlock:^(PatternMissingTotal *element, NSUInteger idx, BOOL *stop) {
-    [output writeMessage:2 value:element];
-  }];
+  const NSUInteger iPatternMissingTimesArrayCount = self.iPatternMissingTimesArray.count;
+  if (iPatternMissingTimesArrayCount > 0) {
+    const SInt32 *values = (const SInt32 *)self.iPatternMissingTimesArray.data;
+    for (NSUInteger i = 0; i < iPatternMissingTimesArrayCount; ++i) {
+      [output writeInt32:2 value:values[i]];
+    }
+  }
   if (self.hasEErrCode) {
     [output writeEnum:3 value:self.eErrCode];
   }
@@ -6286,13 +6290,9 @@ static SCGetFlopLottoHistoryGamesRsp* defaultSCGetFlopLottoHistoryGamesRspInstan
   [self.vFlopLottoUserHandCreditResultArray enumerateObjectsUsingBlock:^(FlopLottoUserHandCreditResult *element, NSUInteger idx, BOOL *stop) {
     [output writeMessage:6 value:element];
   }];
-  const NSUInteger iPatternMissingTimesArrayCount = self.iPatternMissingTimesArray.count;
-  if (iPatternMissingTimesArrayCount > 0) {
-    const SInt32 *values = (const SInt32 *)self.iPatternMissingTimesArray.data;
-    for (NSUInteger i = 0; i < iPatternMissingTimesArrayCount; ++i) {
-      [output writeInt32:7 value:values[i]];
-    }
-  }
+  [self.vPatternMissingTotalArray enumerateObjectsUsingBlock:^(PatternMissingTotal *element, NSUInteger idx, BOOL *stop) {
+    [output writeMessage:7 value:element];
+  }];
   [self.unknownFields writeToCodedOutputStream:output];
 }
 - (SInt32) serializedSize {
@@ -6305,9 +6305,16 @@ static SCGetFlopLottoHistoryGamesRsp* defaultSCGetFlopLottoHistoryGamesRspInstan
   [self.vFlopLottoRoundHistoriesArray enumerateObjectsUsingBlock:^(FlopLottoRoundHistory *element, NSUInteger idx, BOOL *stop) {
     size_ += computeMessageSize(1, element);
   }];
-  [self.vPatternMissingTotalArray enumerateObjectsUsingBlock:^(PatternMissingTotal *element, NSUInteger idx, BOOL *stop) {
-    size_ += computeMessageSize(2, element);
-  }];
+  {
+    __block SInt32 dataSize = 0;
+    const NSUInteger count = self.iPatternMissingTimesArray.count;
+    const SInt32 *values = (const SInt32 *)self.iPatternMissingTimesArray.data;
+    for (NSUInteger i = 0; i < count; ++i) {
+      dataSize += computeInt32SizeNoTag(values[i]);
+    }
+    size_ += dataSize;
+    size_ += (SInt32)(1 * count);
+  }
   if (self.hasEErrCode) {
     size_ += computeEnumSize(3, self.eErrCode);
   }
@@ -6320,16 +6327,9 @@ static SCGetFlopLottoHistoryGamesRsp* defaultSCGetFlopLottoHistoryGamesRspInstan
   [self.vFlopLottoUserHandCreditResultArray enumerateObjectsUsingBlock:^(FlopLottoUserHandCreditResult *element, NSUInteger idx, BOOL *stop) {
     size_ += computeMessageSize(6, element);
   }];
-  {
-    __block SInt32 dataSize = 0;
-    const NSUInteger count = self.iPatternMissingTimesArray.count;
-    const SInt32 *values = (const SInt32 *)self.iPatternMissingTimesArray.data;
-    for (NSUInteger i = 0; i < count; ++i) {
-      dataSize += computeInt32SizeNoTag(values[i]);
-    }
-    size_ += dataSize;
-    size_ += (SInt32)(1 * count);
-  }
+  [self.vPatternMissingTotalArray enumerateObjectsUsingBlock:^(PatternMissingTotal *element, NSUInteger idx, BOOL *stop) {
+    size_ += computeMessageSize(7, element);
+  }];
   size_ += self.unknownFields.serializedSize;
   memoizedSerializedSize = size_;
   return size_;
@@ -6371,11 +6371,8 @@ static SCGetFlopLottoHistoryGamesRsp* defaultSCGetFlopLottoHistoryGamesRspInstan
                      withIndent:[NSString stringWithFormat:@"%@  ", indent]];
     [output appendFormat:@"%@}\n", indent];
   }];
-  [self.vPatternMissingTotalArray enumerateObjectsUsingBlock:^(PatternMissingTotal *element, NSUInteger idx, BOOL *stop) {
-    [output appendFormat:@"%@%@ {\n", indent, @"vPatternMissingTotal"];
-    [element writeDescriptionTo:output
-                     withIndent:[NSString stringWithFormat:@"%@  ", indent]];
-    [output appendFormat:@"%@}\n", indent];
+  [self.iPatternMissingTimesArray enumerateObjectsUsingBlock:^(id obj, NSUInteger idx, BOOL *stop) {
+    [output appendFormat:@"%@%@: %@\n", indent, @"iPatternMissingTimes", obj];
   }];
   if (self.hasEErrCode) {
     [output appendFormat:@"%@%@: %d\n", indent, @"eErrCode", self.eErrCode];
@@ -6395,8 +6392,11 @@ static SCGetFlopLottoHistoryGamesRsp* defaultSCGetFlopLottoHistoryGamesRspInstan
                      withIndent:[NSString stringWithFormat:@"%@  ", indent]];
     [output appendFormat:@"%@}\n", indent];
   }];
-  [self.iPatternMissingTimesArray enumerateObjectsUsingBlock:^(id obj, NSUInteger idx, BOOL *stop) {
-    [output appendFormat:@"%@%@: %@\n", indent, @"iPatternMissingTimes", obj];
+  [self.vPatternMissingTotalArray enumerateObjectsUsingBlock:^(PatternMissingTotal *element, NSUInteger idx, BOOL *stop) {
+    [output appendFormat:@"%@%@ {\n", indent, @"vPatternMissingTotal"];
+    [element writeDescriptionTo:output
+                     withIndent:[NSString stringWithFormat:@"%@  ", indent]];
+    [output appendFormat:@"%@}\n", indent];
   }];
   [self.unknownFields writeDescriptionTo:output withIndent:indent];
 }
@@ -6410,14 +6410,14 @@ static SCGetFlopLottoHistoryGamesRsp* defaultSCGetFlopLottoHistoryGamesRspInstan
   SCGetFlopLottoHistoryGamesRsp *otherMessage = other;
   return
       [self.vFlopLottoRoundHistoriesArray isEqualToArray:otherMessage.vFlopLottoRoundHistoriesArray] &&
-      [self.vPatternMissingTotalArray isEqualToArray:otherMessage.vPatternMissingTotalArray] &&
+      [self.iPatternMissingTimesArray isEqualToArray:otherMessage.iPatternMissingTimesArray] &&
       self.hasEErrCode == otherMessage.hasEErrCode &&
       (!self.hasEErrCode || self.eErrCode == otherMessage.eErrCode) &&
       self.hasLRoomId == otherMessage.hasLRoomId &&
       (!self.hasLRoomId || self.lRoomId == otherMessage.lRoomId) &&
       [self.vFlopLottoUserHandCoinResultArray isEqualToArray:otherMessage.vFlopLottoUserHandCoinResultArray] &&
       [self.vFlopLottoUserHandCreditResultArray isEqualToArray:otherMessage.vFlopLottoUserHandCreditResultArray] &&
-      [self.iPatternMissingTimesArray isEqualToArray:otherMessage.iPatternMissingTimesArray] &&
+      [self.vPatternMissingTotalArray isEqualToArray:otherMessage.vPatternMissingTotalArray] &&
       (self.unknownFields == otherMessage.unknownFields || (self.unknownFields != nil && [self.unknownFields isEqual:otherMessage.unknownFields]));
 }
 - (NSUInteger) hash {
@@ -6425,8 +6425,8 @@ static SCGetFlopLottoHistoryGamesRsp* defaultSCGetFlopLottoHistoryGamesRspInstan
   [self.vFlopLottoRoundHistoriesArray enumerateObjectsUsingBlock:^(FlopLottoRoundHistory *element, NSUInteger idx, BOOL *stop) {
     hashCode = hashCode * 31 + [element hash];
   }];
-  [self.vPatternMissingTotalArray enumerateObjectsUsingBlock:^(PatternMissingTotal *element, NSUInteger idx, BOOL *stop) {
-    hashCode = hashCode * 31 + [element hash];
+  [self.iPatternMissingTimesArray enumerateObjectsUsingBlock:^(id obj, NSUInteger idx, BOOL *stop) {
+    hashCode = hashCode * 31 + [obj longValue];
   }];
   if (self.hasEErrCode) {
     hashCode = hashCode * 31 + self.eErrCode;
@@ -6440,8 +6440,8 @@ static SCGetFlopLottoHistoryGamesRsp* defaultSCGetFlopLottoHistoryGamesRspInstan
   [self.vFlopLottoUserHandCreditResultArray enumerateObjectsUsingBlock:^(FlopLottoUserHandCreditResult *element, NSUInteger idx, BOOL *stop) {
     hashCode = hashCode * 31 + [element hash];
   }];
-  [self.iPatternMissingTimesArray enumerateObjectsUsingBlock:^(id obj, NSUInteger idx, BOOL *stop) {
-    hashCode = hashCode * 31 + [obj longValue];
+  [self.vPatternMissingTotalArray enumerateObjectsUsingBlock:^(PatternMissingTotal *element, NSUInteger idx, BOOL *stop) {
+    hashCode = hashCode * 31 + [element hash];
   }];
   hashCode = hashCode * 31 + [self.unknownFields hash];
   return hashCode;
@@ -6493,11 +6493,11 @@ static SCGetFlopLottoHistoryGamesRsp* defaultSCGetFlopLottoHistoryGamesRspInstan
       [result.vFlopLottoRoundHistoriesArray addObjectsFromArray:other.vFlopLottoRoundHistoriesArray];
     }
   }
-  if (other.vPatternMissingTotalArray.count > 0) {
-    if (result.vPatternMissingTotalArray == nil) {
-      result.vPatternMissingTotalArray = [[NSMutableArray alloc] initWithArray:other.vPatternMissingTotalArray];
+  if (other.iPatternMissingTimesArray.count > 0) {
+    if (result.iPatternMissingTimesArray == nil) {
+      result.iPatternMissingTimesArray = [other.iPatternMissingTimesArray copy];
     } else {
-      [result.vPatternMissingTotalArray addObjectsFromArray:other.vPatternMissingTotalArray];
+      [result.iPatternMissingTimesArray appendArray:other.iPatternMissingTimesArray];
     }
   }
   if (other.hasEErrCode) {
@@ -6520,11 +6520,11 @@ static SCGetFlopLottoHistoryGamesRsp* defaultSCGetFlopLottoHistoryGamesRspInstan
       [result.vFlopLottoUserHandCreditResultArray addObjectsFromArray:other.vFlopLottoUserHandCreditResultArray];
     }
   }
-  if (other.iPatternMissingTimesArray.count > 0) {
-    if (result.iPatternMissingTimesArray == nil) {
-      result.iPatternMissingTimesArray = [other.iPatternMissingTimesArray copy];
+  if (other.vPatternMissingTotalArray.count > 0) {
+    if (result.vPatternMissingTotalArray == nil) {
+      result.vPatternMissingTotalArray = [[NSMutableArray alloc] initWithArray:other.vPatternMissingTotalArray];
     } else {
-      [result.iPatternMissingTimesArray appendArray:other.iPatternMissingTimesArray];
+      [result.vPatternMissingTotalArray addObjectsFromArray:other.vPatternMissingTotalArray];
     }
   }
   [self mergeUnknownFields:other.unknownFields];
@@ -6554,10 +6554,8 @@ static SCGetFlopLottoHistoryGamesRsp* defaultSCGetFlopLottoHistoryGamesRspInstan
         [self addVFlopLottoRoundHistories:[subBuilder buildPartial]];
         break;
       }
-      case 18: {
-        PatternMissingTotalBuilder* subBuilder = [PatternMissingTotal builder];
-        [input readMessage:subBuilder extensionRegistry:extensionRegistry];
-        [self addVPatternMissingTotal:[subBuilder buildPartial]];
+      case 16: {
+        [self addIPatternMissingTimes:[input readInt32]];
         break;
       }
       case 24: {
@@ -6585,8 +6583,10 @@ static SCGetFlopLottoHistoryGamesRsp* defaultSCGetFlopLottoHistoryGamesRspInstan
         [self addVFlopLottoUserHandCreditResult:[subBuilder buildPartial]];
         break;
       }
-      case 56: {
-        [self addIPatternMissingTimes:[input readInt32]];
+      case 58: {
+        PatternMissingTotalBuilder* subBuilder = [PatternMissingTotal builder];
+        [input readMessage:subBuilder extensionRegistry:extensionRegistry];
+        [self addVPatternMissingTotal:[subBuilder buildPartial]];
         break;
       }
     }
@@ -6613,25 +6613,29 @@ static SCGetFlopLottoHistoryGamesRsp* defaultSCGetFlopLottoHistoryGamesRspInstan
   result.vFlopLottoRoundHistoriesArray = nil;
   return self;
 }
-- (NSMutableArray *)vPatternMissingTotal {
-  return result.vPatternMissingTotalArray;
+- (PBAppendableArray *)iPatternMissingTimes {
+  return result.iPatternMissingTimesArray;
 }
-- (PatternMissingTotal*)vPatternMissingTotalAtIndex:(NSUInteger)index {
-  return [result vPatternMissingTotalAtIndex:index];
+- (SInt32)iPatternMissingTimesAtIndex:(NSUInteger)index {
+  return [result iPatternMissingTimesAtIndex:index];
 }
-- (SCGetFlopLottoHistoryGamesRspBuilder *)addVPatternMissingTotal:(PatternMissingTotal*)value {
-  if (result.vPatternMissingTotalArray == nil) {
-    result.vPatternMissingTotalArray = [[NSMutableArray alloc]init];
+- (SCGetFlopLottoHistoryGamesRspBuilder *)addIPatternMissingTimes:(SInt32)value {
+  if (result.iPatternMissingTimesArray == nil) {
+    result.iPatternMissingTimesArray = [PBAppendableArray arrayWithValueType:PBArrayValueTypeInt32];
   }
-  [result.vPatternMissingTotalArray addObject:value];
+  [result.iPatternMissingTimesArray addInt32:value];
   return self;
 }
-- (SCGetFlopLottoHistoryGamesRspBuilder *)setVPatternMissingTotalArray:(NSArray *)array {
-  result.vPatternMissingTotalArray = [[NSMutableArray alloc]initWithArray:array];
+- (SCGetFlopLottoHistoryGamesRspBuilder *)setIPatternMissingTimesArray:(NSArray *)array {
+  result.iPatternMissingTimesArray = [PBAppendableArray arrayWithArray:array valueType:PBArrayValueTypeInt32];
   return self;
 }
-- (SCGetFlopLottoHistoryGamesRspBuilder *)clearVPatternMissingTotal {
-  result.vPatternMissingTotalArray = nil;
+- (SCGetFlopLottoHistoryGamesRspBuilder *)setIPatternMissingTimesValues:(const SInt32 *)values count:(NSUInteger)count {
+  result.iPatternMissingTimesArray = [PBAppendableArray arrayWithValues:values count:count valueType:PBArrayValueTypeInt32];
+  return self;
+}
+- (SCGetFlopLottoHistoryGamesRspBuilder *)clearIPatternMissingTimes {
+  result.iPatternMissingTimesArray = nil;
   return self;
 }
 - (BOOL) hasEErrCode {
@@ -6708,29 +6712,25 @@ static SCGetFlopLottoHistoryGamesRsp* defaultSCGetFlopLottoHistoryGamesRspInstan
   result.vFlopLottoUserHandCreditResultArray = nil;
   return self;
 }
-- (PBAppendableArray *)iPatternMissingTimes {
-  return result.iPatternMissingTimesArray;
+- (NSMutableArray *)vPatternMissingTotal {
+  return result.vPatternMissingTotalArray;
 }
-- (SInt32)iPatternMissingTimesAtIndex:(NSUInteger)index {
-  return [result iPatternMissingTimesAtIndex:index];
+- (PatternMissingTotal*)vPatternMissingTotalAtIndex:(NSUInteger)index {
+  return [result vPatternMissingTotalAtIndex:index];
 }
-- (SCGetFlopLottoHistoryGamesRspBuilder *)addIPatternMissingTimes:(SInt32)value {
-  if (result.iPatternMissingTimesArray == nil) {
-    result.iPatternMissingTimesArray = [PBAppendableArray arrayWithValueType:PBArrayValueTypeInt32];
+- (SCGetFlopLottoHistoryGamesRspBuilder *)addVPatternMissingTotal:(PatternMissingTotal*)value {
+  if (result.vPatternMissingTotalArray == nil) {
+    result.vPatternMissingTotalArray = [[NSMutableArray alloc]init];
   }
-  [result.iPatternMissingTimesArray addInt32:value];
+  [result.vPatternMissingTotalArray addObject:value];
   return self;
 }
-- (SCGetFlopLottoHistoryGamesRspBuilder *)setIPatternMissingTimesArray:(NSArray *)array {
-  result.iPatternMissingTimesArray = [PBAppendableArray arrayWithArray:array valueType:PBArrayValueTypeInt32];
+- (SCGetFlopLottoHistoryGamesRspBuilder *)setVPatternMissingTotalArray:(NSArray *)array {
+  result.vPatternMissingTotalArray = [[NSMutableArray alloc]initWithArray:array];
   return self;
 }
-- (SCGetFlopLottoHistoryGamesRspBuilder *)setIPatternMissingTimesValues:(const SInt32 *)values count:(NSUInteger)count {
-  result.iPatternMissingTimesArray = [PBAppendableArray arrayWithValues:values count:count valueType:PBArrayValueTypeInt32];
-  return self;
-}
-- (SCGetFlopLottoHistoryGamesRspBuilder *)clearIPatternMissingTimes {
-  result.iPatternMissingTimesArray = nil;
+- (SCGetFlopLottoHistoryGamesRspBuilder *)clearVPatternMissingTotal {
+  result.vPatternMissingTotalArray = nil;
   return self;
 }
 @end
