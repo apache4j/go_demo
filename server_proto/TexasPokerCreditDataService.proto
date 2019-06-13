@@ -37,10 +37,21 @@ message	GetCreditMsgDetailDataResponse{
 	repeated CreditMsgData datas = 2;                                     //成功码 0成功 1失败
 }
 
+
+//主数据服掉用只读 同步过期数据
+message SyncExpireDataRequest{
+    repeated  int64 lDataID=1;
+}
+message SyncExpireDataResponse{
+    required int32 iErrorCode = 1;                      
+}
+
+
+
 service CreditDataService {
   rpc pushCreditMsgData(PushCreditMsgDataRequest) returns(PushCreditMsgDataResponse);
-  rpc getCreditMsgData(GetCreditMsgDataRequest) returns(GetCreditMsgDataResponse);
-
+  rpc getCreditMsgData(GetCreditMsgDataRequest) returns(GetCreditMsgDataResponse
+  rpc syncExpireData(SyncExpireDataRequest) returns(SyncExpireDataResponse);   
   rpc getCreditMsgDetailData(GetCreditMsgDetailDataRequest) returns(GetCreditMsgDetailDataResponse);
 }
 

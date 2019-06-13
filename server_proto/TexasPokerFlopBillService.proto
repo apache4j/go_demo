@@ -49,13 +49,6 @@ message FlopBillDispatchResponse{
 }
 
 
-//主数据服掉用只读 同步过期数据
-message SyncExpireDataRequest{
-    repeated  int64 lDataID=1;
-}
-message SyncExpireDataResponse{
-    required int32 iErrorCode = 1;                      
-}
 
 
 
@@ -74,7 +67,7 @@ service FlopBillService {
     rpc betInFlopGame(BetInFlopGameRequest) returns (BetInFlopGameResponse);                                 // 在房间中买入
     rpc setFlopGameOverTag(SetFlopGameOverTagRequest) returns (SetFlopGameOverTagResponse);                  // 设置已经结束标示, 并入库最大分值、总手数
     rpc flopBillDispatch(FlopBillDispatchRequest) returns(FlopBillDispatchResponse);
-    rpc syncExpireData(SyncExpireDataRequest) returns(SyncExpireDataResponse);   
+
 
     // 维护接口
     rpc clearFlopRoom(ClearFlopRoomRequest) returns (ClearFlopRoomResponse);
