@@ -50,7 +50,7 @@ message SyncExpireDataResponse{
 
 service CreditDataService {
   rpc pushCreditMsgData(PushCreditMsgDataRequest) returns(PushCreditMsgDataResponse);
-  rpc getCreditMsgData(GetCreditMsgDataRequest) returns(GetCreditMsgDataResponse
+  rpc getCreditMsgData(GetCreditMsgDataRequest) returns(GetCreditMsgDataResponse);
   rpc syncExpireData(SyncExpireDataRequest) returns(SyncExpireDataResponse);   
   rpc getCreditMsgDetailData(GetCreditMsgDetailDataRequest) returns(GetCreditMsgDetailDataResponse);
 }
