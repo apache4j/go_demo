@@ -4825,890 +4825,6 @@ public final class TexasPokerFlopBillService {
     // @@protoc_insertion_point(class_scope:texaspoker.FlopBillDispatchResponse)
   }
 
-  public interface SyncExpireDataRequestOrBuilder extends
-      // @@protoc_insertion_point(interface_extends:texaspoker.SyncExpireDataRequest)
-      com.google.protobuf.MessageOrBuilder {
-
-    /**
-     * <code>repeated int64 lDataID = 1;</code>
-     */
-    java.util.List<java.lang.Long> getLDataIDList();
-    /**
-     * <code>repeated int64 lDataID = 1;</code>
-     */
-    int getLDataIDCount();
-    /**
-     * <code>repeated int64 lDataID = 1;</code>
-     */
-    long getLDataID(int index);
-  }
-  /**
-   * Protobuf type {@code texaspoker.SyncExpireDataRequest}
-   *
-   * <pre>
-   *主数据服掉用只读 同步过期数据
-   * </pre>
-   */
-  public static final class SyncExpireDataRequest extends
-      com.google.protobuf.GeneratedMessage implements
-      // @@protoc_insertion_point(message_implements:texaspoker.SyncExpireDataRequest)
-      SyncExpireDataRequestOrBuilder {
-    // Use SyncExpireDataRequest.newBuilder() to construct.
-    private SyncExpireDataRequest(com.google.protobuf.GeneratedMessage.Builder<?> builder) {
-      super(builder);
-      this.unknownFields = builder.getUnknownFields();
-    }
-    private SyncExpireDataRequest(boolean noInit) { this.unknownFields = com.google.protobuf.UnknownFieldSet.getDefaultInstance(); }
-
-    private static final SyncExpireDataRequest defaultInstance;
-    public static SyncExpireDataRequest getDefaultInstance() {
-      return defaultInstance;
-    }
-
-    public SyncExpireDataRequest getDefaultInstanceForType() {
-      return defaultInstance;
-    }
-
-    private final com.google.protobuf.UnknownFieldSet unknownFields;
-    @java.lang.Override
-    public final com.google.protobuf.UnknownFieldSet
-        getUnknownFields() {
-      return this.unknownFields;
-    }
-    private SyncExpireDataRequest(
-        com.google.protobuf.CodedInputStream input,
-        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
-        throws com.google.protobuf.InvalidProtocolBufferException {
-      initFields();
-      int mutable_bitField0_ = 0;
-      com.google.protobuf.UnknownFieldSet.Builder unknownFields =
-          com.google.protobuf.UnknownFieldSet.newBuilder();
-      try {
-        boolean done = false;
-        while (!done) {
-          int tag = input.readTag();
-          switch (tag) {
-            case 0:
-              done = true;
-              break;
-            default: {
-              if (!parseUnknownField(input, unknownFields,
-                                     extensionRegistry, tag)) {
-                done = true;
-              }
-              break;
-            }
-            case 8: {
-              if (!((mutable_bitField0_ & 0x00000001) == 0x00000001)) {
-                lDataID_ = new java.util.ArrayList<java.lang.Long>();
-                mutable_bitField0_ |= 0x00000001;
-              }
-              lDataID_.add(input.readInt64());
-              break;
-            }
-            case 10: {
-              int length = input.readRawVarint32();
-              int limit = input.pushLimit(length);
-              if (!((mutable_bitField0_ & 0x00000001) == 0x00000001) && input.getBytesUntilLimit() > 0) {
-                lDataID_ = new java.util.ArrayList<java.lang.Long>();
-                mutable_bitField0_ |= 0x00000001;
-              }
-              while (input.getBytesUntilLimit() > 0) {
-                lDataID_.add(input.readInt64());
-              }
-              input.popLimit(limit);
-              break;
-            }
-          }
-        }
-      } catch (com.google.protobuf.InvalidProtocolBufferException e) {
-        throw e.setUnfinishedMessage(this);
-      } catch (java.io.IOException e) {
-        throw new com.google.protobuf.InvalidProtocolBufferException(
-            e.getMessage()).setUnfinishedMessage(this);
-      } finally {
-        if (((mutable_bitField0_ & 0x00000001) == 0x00000001)) {
-          lDataID_ = java.util.Collections.unmodifiableList(lDataID_);
-        }
-        this.unknownFields = unknownFields.build();
-        makeExtensionsImmutable();
-      }
-    }
-    public static final com.google.protobuf.Descriptors.Descriptor
-        getDescriptor() {
-      return com.texaspoker.moment.TexasPokerFlopBillService.internal_static_texaspoker_SyncExpireDataRequest_descriptor;
-    }
-
-    protected com.google.protobuf.GeneratedMessage.FieldAccessorTable
-        internalGetFieldAccessorTable() {
-      return com.texaspoker.moment.TexasPokerFlopBillService.internal_static_texaspoker_SyncExpireDataRequest_fieldAccessorTable
-          .ensureFieldAccessorsInitialized(
-              com.texaspoker.moment.TexasPokerFlopBillService.SyncExpireDataRequest.class, com.texaspoker.moment.TexasPokerFlopBillService.SyncExpireDataRequest.Builder.class);
-    }
-
-    public static com.google.protobuf.Parser<SyncExpireDataRequest> PARSER =
-        new com.google.protobuf.AbstractParser<SyncExpireDataRequest>() {
-      public SyncExpireDataRequest parsePartialFrom(
-          com.google.protobuf.CodedInputStream input,
-          com.google.protobuf.ExtensionRegistryLite extensionRegistry)
-          throws com.google.protobuf.InvalidProtocolBufferException {
-        return new SyncExpireDataRequest(input, extensionRegistry);
-      }
-    };
-
-    @java.lang.Override
-    public com.google.protobuf.Parser<SyncExpireDataRequest> getParserForType() {
-      return PARSER;
-    }
-
-    public static final int LDATAID_FIELD_NUMBER = 1;
-    private java.util.List<java.lang.Long> lDataID_;
-    /**
-     * <code>repeated int64 lDataID = 1;</code>
-     */
-    public java.util.List<java.lang.Long>
-        getLDataIDList() {
-      return lDataID_;
-    }
-    /**
-     * <code>repeated int64 lDataID = 1;</code>
-     */
-    public int getLDataIDCount() {
-      return lDataID_.size();
-    }
-    /**
-     * <code>repeated int64 lDataID = 1;</code>
-     */
-    public long getLDataID(int index) {
-      return lDataID_.get(index);
-    }
-
-    private void initFields() {
-      lDataID_ = java.util.Collections.emptyList();
-    }
-    private byte memoizedIsInitialized = -1;
-    public final boolean isInitialized() {
-      byte isInitialized = memoizedIsInitialized;
-      if (isInitialized == 1) return true;
-      if (isInitialized == 0) return false;
-
-      memoizedIsInitialized = 1;
-      return true;
-    }
-
-    public void writeTo(com.google.protobuf.CodedOutputStream output)
-                        throws java.io.IOException {
-      getSerializedSize();
-      for (int i = 0; i < lDataID_.size(); i++) {
-        output.writeInt64(1, lDataID_.get(i));
-      }
-      getUnknownFields().writeTo(output);
-    }
-
-    private int memoizedSerializedSize = -1;
-    public int getSerializedSize() {
-      int size = memoizedSerializedSize;
-      if (size != -1) return size;
-
-      size = 0;
-      {
-        int dataSize = 0;
-        for (int i = 0; i < lDataID_.size(); i++) {
-          dataSize += com.google.protobuf.CodedOutputStream
-            .computeInt64SizeNoTag(lDataID_.get(i));
-        }
-        size += dataSize;
-        size += 1 * getLDataIDList().size();
-      }
-      size += getUnknownFields().getSerializedSize();
-      memoizedSerializedSize = size;
-      return size;
-    }
-
-    private static final long serialVersionUID = 0L;
-    @java.lang.Override
-    protected java.lang.Object writeReplace()
-        throws java.io.ObjectStreamException {
-      return super.writeReplace();
-    }
-
-    public static com.texaspoker.moment.TexasPokerFlopBillService.SyncExpireDataRequest parseFrom(
-        com.google.protobuf.ByteString data)
-        throws com.google.protobuf.InvalidProtocolBufferException {
-      return PARSER.parseFrom(data);
-    }
-    public static com.texaspoker.moment.TexasPokerFlopBillService.SyncExpireDataRequest parseFrom(
-        com.google.protobuf.ByteString data,
-        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
-        throws com.google.protobuf.InvalidProtocolBufferException {
-      return PARSER.parseFrom(data, extensionRegistry);
-    }
-    public static com.texaspoker.moment.TexasPokerFlopBillService.SyncExpireDataRequest parseFrom(byte[] data)
-        throws com.google.protobuf.InvalidProtocolBufferException {
-      return PARSER.parseFrom(data);
-    }
-    public static com.texaspoker.moment.TexasPokerFlopBillService.SyncExpireDataRequest parseFrom(
-        byte[] data,
-        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
-        throws com.google.protobuf.InvalidProtocolBufferException {
-      return PARSER.parseFrom(data, extensionRegistry);
-    }
-    public static com.texaspoker.moment.TexasPokerFlopBillService.SyncExpireDataRequest parseFrom(java.io.InputStream input)
-        throws java.io.IOException {
-      return PARSER.parseFrom(input);
-    }
-    public static com.texaspoker.moment.TexasPokerFlopBillService.SyncExpireDataRequest parseFrom(
-        java.io.InputStream input,
-        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
-        throws java.io.IOException {
-      return PARSER.parseFrom(input, extensionRegistry);
-    }
-    public static com.texaspoker.moment.TexasPokerFlopBillService.SyncExpireDataRequest parseDelimitedFrom(java.io.InputStream input)
-        throws java.io.IOException {
-      return PARSER.parseDelimitedFrom(input);
-    }
-    public static com.texaspoker.moment.TexasPokerFlopBillService.SyncExpireDataRequest parseDelimitedFrom(
-        java.io.InputStream input,
-        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
-        throws java.io.IOException {
-      return PARSER.parseDelimitedFrom(input, extensionRegistry);
-    }
-    public static com.texaspoker.moment.TexasPokerFlopBillService.SyncExpireDataRequest parseFrom(
-        com.google.protobuf.CodedInputStream input)
-        throws java.io.IOException {
-      return PARSER.parseFrom(input);
-    }
-    public static com.texaspoker.moment.TexasPokerFlopBillService.SyncExpireDataRequest parseFrom(
-        com.google.protobuf.CodedInputStream input,
-        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
-        throws java.io.IOException {
-      return PARSER.parseFrom(input, extensionRegistry);
-    }
-
-    public static Builder newBuilder() { return Builder.create(); }
-    public Builder newBuilderForType() { return newBuilder(); }
-    public static Builder newBuilder(com.texaspoker.moment.TexasPokerFlopBillService.SyncExpireDataRequest prototype) {
-      return newBuilder().mergeFrom(prototype);
-    }
-    public Builder toBuilder() { return newBuilder(this); }
-
-    @java.lang.Override
-    protected Builder newBuilderForType(
-        com.google.protobuf.GeneratedMessage.BuilderParent parent) {
-      Builder builder = new Builder(parent);
-      return builder;
-    }
-    /**
-     * Protobuf type {@code texaspoker.SyncExpireDataRequest}
-     *
-     * <pre>
-     *主数据服掉用只读 同步过期数据
-     * </pre>
-     */
-    public static final class Builder extends
-        com.google.protobuf.GeneratedMessage.Builder<Builder> implements
-        // @@protoc_insertion_point(builder_implements:texaspoker.SyncExpireDataRequest)
-        com.texaspoker.moment.TexasPokerFlopBillService.SyncExpireDataRequestOrBuilder {
-      public static final com.google.protobuf.Descriptors.Descriptor
-          getDescriptor() {
-        return com.texaspoker.moment.TexasPokerFlopBillService.internal_static_texaspoker_SyncExpireDataRequest_descriptor;
-      }
-
-      protected com.google.protobuf.GeneratedMessage.FieldAccessorTable
-          internalGetFieldAccessorTable() {
-        return com.texaspoker.moment.TexasPokerFlopBillService.internal_static_texaspoker_SyncExpireDataRequest_fieldAccessorTable
-            .ensureFieldAccessorsInitialized(
-                com.texaspoker.moment.TexasPokerFlopBillService.SyncExpireDataRequest.class, com.texaspoker.moment.TexasPokerFlopBillService.SyncExpireDataRequest.Builder.class);
-      }
-
-      // Construct using com.texaspoker.moment.TexasPokerFlopBillService.SyncExpireDataRequest.newBuilder()
-      private Builder() {
-        maybeForceBuilderInitialization();
-      }
-
-      private Builder(
-          com.google.protobuf.GeneratedMessage.BuilderParent parent) {
-        super(parent);
-        maybeForceBuilderInitialization();
-      }
-      private void maybeForceBuilderInitialization() {
-        if (com.google.protobuf.GeneratedMessage.alwaysUseFieldBuilders) {
-        }
-      }
-      private static Builder create() {
-        return new Builder();
-      }
-
-      public Builder clear() {
-        super.clear();
-        lDataID_ = java.util.Collections.emptyList();
-        bitField0_ = (bitField0_ & ~0x00000001);
-        return this;
-      }
-
-      public Builder clone() {
-        return create().mergeFrom(buildPartial());
-      }
-
-      public com.google.protobuf.Descriptors.Descriptor
-          getDescriptorForType() {
-        return com.texaspoker.moment.TexasPokerFlopBillService.internal_static_texaspoker_SyncExpireDataRequest_descriptor;
-      }
-
-      public com.texaspoker.moment.TexasPokerFlopBillService.SyncExpireDataRequest getDefaultInstanceForType() {
-        return com.texaspoker.moment.TexasPokerFlopBillService.SyncExpireDataRequest.getDefaultInstance();
-      }
-
-      public com.texaspoker.moment.TexasPokerFlopBillService.SyncExpireDataRequest build() {
-        com.texaspoker.moment.TexasPokerFlopBillService.SyncExpireDataRequest result = buildPartial();
-        if (!result.isInitialized()) {
-          throw newUninitializedMessageException(result);
-        }
-        return result;
-      }
-
-      public com.texaspoker.moment.TexasPokerFlopBillService.SyncExpireDataRequest buildPartial() {
-        com.texaspoker.moment.TexasPokerFlopBillService.SyncExpireDataRequest result = new com.texaspoker.moment.TexasPokerFlopBillService.SyncExpireDataRequest(this);
-        int from_bitField0_ = bitField0_;
-        if (((bitField0_ & 0x00000001) == 0x00000001)) {
-          lDataID_ = java.util.Collections.unmodifiableList(lDataID_);
-          bitField0_ = (bitField0_ & ~0x00000001);
-        }
-        result.lDataID_ = lDataID_;
-        onBuilt();
-        return result;
-      }
-
-      public Builder mergeFrom(com.google.protobuf.Message other) {
-        if (other instanceof com.texaspoker.moment.TexasPokerFlopBillService.SyncExpireDataRequest) {
-          return mergeFrom((com.texaspoker.moment.TexasPokerFlopBillService.SyncExpireDataRequest)other);
-        } else {
-          super.mergeFrom(other);
-          return this;
-        }
-      }
-
-      public Builder mergeFrom(com.texaspoker.moment.TexasPokerFlopBillService.SyncExpireDataRequest other) {
-        if (other == com.texaspoker.moment.TexasPokerFlopBillService.SyncExpireDataRequest.getDefaultInstance()) return this;
-        if (!other.lDataID_.isEmpty()) {
-          if (lDataID_.isEmpty()) {
-            lDataID_ = other.lDataID_;
-            bitField0_ = (bitField0_ & ~0x00000001);
-          } else {
-            ensureLDataIDIsMutable();
-            lDataID_.addAll(other.lDataID_);
-          }
-          onChanged();
-        }
-        this.mergeUnknownFields(other.getUnknownFields());
-        return this;
-      }
-
-      public final boolean isInitialized() {
-        return true;
-      }
-
-      public Builder mergeFrom(
-          com.google.protobuf.CodedInputStream input,
-          com.google.protobuf.ExtensionRegistryLite extensionRegistry)
-          throws java.io.IOException {
-        com.texaspoker.moment.TexasPokerFlopBillService.SyncExpireDataRequest parsedMessage = null;
-        try {
-          parsedMessage = PARSER.parsePartialFrom(input, extensionRegistry);
-        } catch (com.google.protobuf.InvalidProtocolBufferException e) {
-          parsedMessage = (com.texaspoker.moment.TexasPokerFlopBillService.SyncExpireDataRequest) e.getUnfinishedMessage();
-          throw e;
-        } finally {
-          if (parsedMessage != null) {
-            mergeFrom(parsedMessage);
-          }
-        }
-        return this;
-      }
-      private int bitField0_;
-
-      private java.util.List<java.lang.Long> lDataID_ = java.util.Collections.emptyList();
-      private void ensureLDataIDIsMutable() {
-        if (!((bitField0_ & 0x00000001) == 0x00000001)) {
-          lDataID_ = new java.util.ArrayList<java.lang.Long>(lDataID_);
-          bitField0_ |= 0x00000001;
-         }
-      }
-      /**
-       * <code>repeated int64 lDataID = 1;</code>
-       */
-      public java.util.List<java.lang.Long>
-          getLDataIDList() {
-        return java.util.Collections.unmodifiableList(lDataID_);
-      }
-      /**
-       * <code>repeated int64 lDataID = 1;</code>
-       */
-      public int getLDataIDCount() {
-        return lDataID_.size();
-      }
-      /**
-       * <code>repeated int64 lDataID = 1;</code>
-       */
-      public long getLDataID(int index) {
-        return lDataID_.get(index);
-      }
-      /**
-       * <code>repeated int64 lDataID = 1;</code>
-       */
-      public Builder setLDataID(
-          int index, long value) {
-        ensureLDataIDIsMutable();
-        lDataID_.set(index, value);
-        onChanged();
-        return this;
-      }
-      /**
-       * <code>repeated int64 lDataID = 1;</code>
-       */
-      public Builder addLDataID(long value) {
-        ensureLDataIDIsMutable();
-        lDataID_.add(value);
-        onChanged();
-        return this;
-      }
-      /**
-       * <code>repeated int64 lDataID = 1;</code>
-       */
-      public Builder addAllLDataID(
-          java.lang.Iterable<? extends java.lang.Long> values) {
-        ensureLDataIDIsMutable();
-        com.google.protobuf.AbstractMessageLite.Builder.addAll(
-            values, lDataID_);
-        onChanged();
-        return this;
-      }
-      /**
-       * <code>repeated int64 lDataID = 1;</code>
-       */
-      public Builder clearLDataID() {
-        lDataID_ = java.util.Collections.emptyList();
-        bitField0_ = (bitField0_ & ~0x00000001);
-        onChanged();
-        return this;
-      }
-
-      // @@protoc_insertion_point(builder_scope:texaspoker.SyncExpireDataRequest)
-    }
-
-    static {
-      defaultInstance = new SyncExpireDataRequest(true);
-      defaultInstance.initFields();
-    }
-
-    // @@protoc_insertion_point(class_scope:texaspoker.SyncExpireDataRequest)
-  }
-
-  public interface SyncExpireDataResponseOrBuilder extends
-      // @@protoc_insertion_point(interface_extends:texaspoker.SyncExpireDataResponse)
-      com.google.protobuf.MessageOrBuilder {
-
-    /**
-     * <code>required int32 iErrorCode = 1;</code>
-     */
-    boolean hasIErrorCode();
-    /**
-     * <code>required int32 iErrorCode = 1;</code>
-     */
-    int getIErrorCode();
-  }
-  /**
-   * Protobuf type {@code texaspoker.SyncExpireDataResponse}
-   */
-  public static final class SyncExpireDataResponse extends
-      com.google.protobuf.GeneratedMessage implements
-      // @@protoc_insertion_point(message_implements:texaspoker.SyncExpireDataResponse)
-      SyncExpireDataResponseOrBuilder {
-    // Use SyncExpireDataResponse.newBuilder() to construct.
-    private SyncExpireDataResponse(com.google.protobuf.GeneratedMessage.Builder<?> builder) {
-      super(builder);
-      this.unknownFields = builder.getUnknownFields();
-    }
-    private SyncExpireDataResponse(boolean noInit) { this.unknownFields = com.google.protobuf.UnknownFieldSet.getDefaultInstance(); }
-
-    private static final SyncExpireDataResponse defaultInstance;
-    public static SyncExpireDataResponse getDefaultInstance() {
-      return defaultInstance;
-    }
-
-    public SyncExpireDataResponse getDefaultInstanceForType() {
-      return defaultInstance;
-    }
-
-    private final com.google.protobuf.UnknownFieldSet unknownFields;
-    @java.lang.Override
-    public final com.google.protobuf.UnknownFieldSet
-        getUnknownFields() {
-      return this.unknownFields;
-    }
-    private SyncExpireDataResponse(
-        com.google.protobuf.CodedInputStream input,
-        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
-        throws com.google.protobuf.InvalidProtocolBufferException {
-      initFields();
-      int mutable_bitField0_ = 0;
-      com.google.protobuf.UnknownFieldSet.Builder unknownFields =
-          com.google.protobuf.UnknownFieldSet.newBuilder();
-      try {
-        boolean done = false;
-        while (!done) {
-          int tag = input.readTag();
-          switch (tag) {
-            case 0:
-              done = true;
-              break;
-            default: {
-              if (!parseUnknownField(input, unknownFields,
-                                     extensionRegistry, tag)) {
-                done = true;
-              }
-              break;
-            }
-            case 8: {
-              bitField0_ |= 0x00000001;
-              iErrorCode_ = input.readInt32();
-              break;
-            }
-          }
-        }
-      } catch (com.google.protobuf.InvalidProtocolBufferException e) {
-        throw e.setUnfinishedMessage(this);
-      } catch (java.io.IOException e) {
-        throw new com.google.protobuf.InvalidProtocolBufferException(
-            e.getMessage()).setUnfinishedMessage(this);
-      } finally {
-        this.unknownFields = unknownFields.build();
-        makeExtensionsImmutable();
-      }
-    }
-    public static final com.google.protobuf.Descriptors.Descriptor
-        getDescriptor() {
-      return com.texaspoker.moment.TexasPokerFlopBillService.internal_static_texaspoker_SyncExpireDataResponse_descriptor;
-    }
-
-    protected com.google.protobuf.GeneratedMessage.FieldAccessorTable
-        internalGetFieldAccessorTable() {
-      return com.texaspoker.moment.TexasPokerFlopBillService.internal_static_texaspoker_SyncExpireDataResponse_fieldAccessorTable
-          .ensureFieldAccessorsInitialized(
-              com.texaspoker.moment.TexasPokerFlopBillService.SyncExpireDataResponse.class, com.texaspoker.moment.TexasPokerFlopBillService.SyncExpireDataResponse.Builder.class);
-    }
-
-    public static com.google.protobuf.Parser<SyncExpireDataResponse> PARSER =
-        new com.google.protobuf.AbstractParser<SyncExpireDataResponse>() {
-      public SyncExpireDataResponse parsePartialFrom(
-          com.google.protobuf.CodedInputStream input,
-          com.google.protobuf.ExtensionRegistryLite extensionRegistry)
-          throws com.google.protobuf.InvalidProtocolBufferException {
-        return new SyncExpireDataResponse(input, extensionRegistry);
-      }
-    };
-
-    @java.lang.Override
-    public com.google.protobuf.Parser<SyncExpireDataResponse> getParserForType() {
-      return PARSER;
-    }
-
-    private int bitField0_;
-    public static final int IERRORCODE_FIELD_NUMBER = 1;
-    private int iErrorCode_;
-    /**
-     * <code>required int32 iErrorCode = 1;</code>
-     */
-    public boolean hasIErrorCode() {
-      return ((bitField0_ & 0x00000001) == 0x00000001);
-    }
-    /**
-     * <code>required int32 iErrorCode = 1;</code>
-     */
-    public int getIErrorCode() {
-      return iErrorCode_;
-    }
-
-    private void initFields() {
-      iErrorCode_ = 0;
-    }
-    private byte memoizedIsInitialized = -1;
-    public final boolean isInitialized() {
-      byte isInitialized = memoizedIsInitialized;
-      if (isInitialized == 1) return true;
-      if (isInitialized == 0) return false;
-
-      if (!hasIErrorCode()) {
-        memoizedIsInitialized = 0;
-        return false;
-      }
-      memoizedIsInitialized = 1;
-      return true;
-    }
-
-    public void writeTo(com.google.protobuf.CodedOutputStream output)
-                        throws java.io.IOException {
-      getSerializedSize();
-      if (((bitField0_ & 0x00000001) == 0x00000001)) {
-        output.writeInt32(1, iErrorCode_);
-      }
-      getUnknownFields().writeTo(output);
-    }
-
-    private int memoizedSerializedSize = -1;
-    public int getSerializedSize() {
-      int size = memoizedSerializedSize;
-      if (size != -1) return size;
-
-      size = 0;
-      if (((bitField0_ & 0x00000001) == 0x00000001)) {
-        size += com.google.protobuf.CodedOutputStream
-          .computeInt32Size(1, iErrorCode_);
-      }
-      size += getUnknownFields().getSerializedSize();
-      memoizedSerializedSize = size;
-      return size;
-    }
-
-    private static final long serialVersionUID = 0L;
-    @java.lang.Override
-    protected java.lang.Object writeReplace()
-        throws java.io.ObjectStreamException {
-      return super.writeReplace();
-    }
-
-    public static com.texaspoker.moment.TexasPokerFlopBillService.SyncExpireDataResponse parseFrom(
-        com.google.protobuf.ByteString data)
-        throws com.google.protobuf.InvalidProtocolBufferException {
-      return PARSER.parseFrom(data);
-    }
-    public static com.texaspoker.moment.TexasPokerFlopBillService.SyncExpireDataResponse parseFrom(
-        com.google.protobuf.ByteString data,
-        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
-        throws com.google.protobuf.InvalidProtocolBufferException {
-      return PARSER.parseFrom(data, extensionRegistry);
-    }
-    public static com.texaspoker.moment.TexasPokerFlopBillService.SyncExpireDataResponse parseFrom(byte[] data)
-        throws com.google.protobuf.InvalidProtocolBufferException {
-      return PARSER.parseFrom(data);
-    }
-    public static com.texaspoker.moment.TexasPokerFlopBillService.SyncExpireDataResponse parseFrom(
-        byte[] data,
-        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
-        throws com.google.protobuf.InvalidProtocolBufferException {
-      return PARSER.parseFrom(data, extensionRegistry);
-    }
-    public static com.texaspoker.moment.TexasPokerFlopBillService.SyncExpireDataResponse parseFrom(java.io.InputStream input)
-        throws java.io.IOException {
-      return PARSER.parseFrom(input);
-    }
-    public static com.texaspoker.moment.TexasPokerFlopBillService.SyncExpireDataResponse parseFrom(
-        java.io.InputStream input,
-        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
-        throws java.io.IOException {
-      return PARSER.parseFrom(input, extensionRegistry);
-    }
-    public static com.texaspoker.moment.TexasPokerFlopBillService.SyncExpireDataResponse parseDelimitedFrom(java.io.InputStream input)
-        throws java.io.IOException {
-      return PARSER.parseDelimitedFrom(input);
-    }
-    public static com.texaspoker.moment.TexasPokerFlopBillService.SyncExpireDataResponse parseDelimitedFrom(
-        java.io.InputStream input,
-        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
-        throws java.io.IOException {
-      return PARSER.parseDelimitedFrom(input, extensionRegistry);
-    }
-    public static com.texaspoker.moment.TexasPokerFlopBillService.SyncExpireDataResponse parseFrom(
-        com.google.protobuf.CodedInputStream input)
-        throws java.io.IOException {
-      return PARSER.parseFrom(input);
-    }
-    public static com.texaspoker.moment.TexasPokerFlopBillService.SyncExpireDataResponse parseFrom(
-        com.google.protobuf.CodedInputStream input,
-        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
-        throws java.io.IOException {
-      return PARSER.parseFrom(input, extensionRegistry);
-    }
-
-    public static Builder newBuilder() { return Builder.create(); }
-    public Builder newBuilderForType() { return newBuilder(); }
-    public static Builder newBuilder(com.texaspoker.moment.TexasPokerFlopBillService.SyncExpireDataResponse prototype) {
-      return newBuilder().mergeFrom(prototype);
-    }
-    public Builder toBuilder() { return newBuilder(this); }
-
-    @java.lang.Override
-    protected Builder newBuilderForType(
-        com.google.protobuf.GeneratedMessage.BuilderParent parent) {
-      Builder builder = new Builder(parent);
-      return builder;
-    }
-    /**
-     * Protobuf type {@code texaspoker.SyncExpireDataResponse}
-     */
-    public static final class Builder extends
-        com.google.protobuf.GeneratedMessage.Builder<Builder> implements
-        // @@protoc_insertion_point(builder_implements:texaspoker.SyncExpireDataResponse)
-        com.texaspoker.moment.TexasPokerFlopBillService.SyncExpireDataResponseOrBuilder {
-      public static final com.google.protobuf.Descriptors.Descriptor
-          getDescriptor() {
-        return com.texaspoker.moment.TexasPokerFlopBillService.internal_static_texaspoker_SyncExpireDataResponse_descriptor;
-      }
-
-      protected com.google.protobuf.GeneratedMessage.FieldAccessorTable
-          internalGetFieldAccessorTable() {
-        return com.texaspoker.moment.TexasPokerFlopBillService.internal_static_texaspoker_SyncExpireDataResponse_fieldAccessorTable
-            .ensureFieldAccessorsInitialized(
-                com.texaspoker.moment.TexasPokerFlopBillService.SyncExpireDataResponse.class, com.texaspoker.moment.TexasPokerFlopBillService.SyncExpireDataResponse.Builder.class);
-      }
-
-      // Construct using com.texaspoker.moment.TexasPokerFlopBillService.SyncExpireDataResponse.newBuilder()
-      private Builder() {
-        maybeForceBuilderInitialization();
-      }
-
-      private Builder(
-          com.google.protobuf.GeneratedMessage.BuilderParent parent) {
-        super(parent);
-        maybeForceBuilderInitialization();
-      }
-      private void maybeForceBuilderInitialization() {
-        if (com.google.protobuf.GeneratedMessage.alwaysUseFieldBuilders) {
-        }
-      }
-      private static Builder create() {
-        return new Builder();
-      }
-
-      public Builder clear() {
-        super.clear();
-        iErrorCode_ = 0;
-        bitField0_ = (bitField0_ & ~0x00000001);
-        return this;
-      }
-
-      public Builder clone() {
-        return create().mergeFrom(buildPartial());
-      }
-
-      public com.google.protobuf.Descriptors.Descriptor
-          getDescriptorForType() {
-        return com.texaspoker.moment.TexasPokerFlopBillService.internal_static_texaspoker_SyncExpireDataResponse_descriptor;
-      }
-
-      public com.texaspoker.moment.TexasPokerFlopBillService.SyncExpireDataResponse getDefaultInstanceForType() {
-        return com.texaspoker.moment.TexasPokerFlopBillService.SyncExpireDataResponse.getDefaultInstance();
-      }
-
-      public com.texaspoker.moment.TexasPokerFlopBillService.SyncExpireDataResponse build() {
-        com.texaspoker.moment.TexasPokerFlopBillService.SyncExpireDataResponse result = buildPartial();
-        if (!result.isInitialized()) {
-          throw newUninitializedMessageException(result);
-        }
-        return result;
-      }
-
-      public com.texaspoker.moment.TexasPokerFlopBillService.SyncExpireDataResponse buildPartial() {
-        com.texaspoker.moment.TexasPokerFlopBillService.SyncExpireDataResponse result = new com.texaspoker.moment.TexasPokerFlopBillService.SyncExpireDataResponse(this);
-        int from_bitField0_ = bitField0_;
-        int to_bitField0_ = 0;
-        if (((from_bitField0_ & 0x00000001) == 0x00000001)) {
-          to_bitField0_ |= 0x00000001;
-        }
-        result.iErrorCode_ = iErrorCode_;
-        result.bitField0_ = to_bitField0_;
-        onBuilt();
-        return result;
-      }
-
-      public Builder mergeFrom(com.google.protobuf.Message other) {
-        if (other instanceof com.texaspoker.moment.TexasPokerFlopBillService.SyncExpireDataResponse) {
-          return mergeFrom((com.texaspoker.moment.TexasPokerFlopBillService.SyncExpireDataResponse)other);
-        } else {
-          super.mergeFrom(other);
-          return this;
-        }
-      }
-
-      public Builder mergeFrom(com.texaspoker.moment.TexasPokerFlopBillService.SyncExpireDataResponse other) {
-        if (other == com.texaspoker.moment.TexasPokerFlopBillService.SyncExpireDataResponse.getDefaultInstance()) return this;
-        if (other.hasIErrorCode()) {
-          setIErrorCode(other.getIErrorCode());
-        }
-        this.mergeUnknownFields(other.getUnknownFields());
-        return this;
-      }
-
-      public final boolean isInitialized() {
-        if (!hasIErrorCode()) {
-          
-          return false;
-        }
-        return true;
-      }
-
-      public Builder mergeFrom(
-          com.google.protobuf.CodedInputStream input,
-          com.google.protobuf.ExtensionRegistryLite extensionRegistry)
-          throws java.io.IOException {
-        com.texaspoker.moment.TexasPokerFlopBillService.SyncExpireDataResponse parsedMessage = null;
-        try {
-          parsedMessage = PARSER.parsePartialFrom(input, extensionRegistry);
-        } catch (com.google.protobuf.InvalidProtocolBufferException e) {
-          parsedMessage = (com.texaspoker.moment.TexasPokerFlopBillService.SyncExpireDataResponse) e.getUnfinishedMessage();
-          throw e;
-        } finally {
-          if (parsedMessage != null) {
-            mergeFrom(parsedMessage);
-          }
-        }
-        return this;
-      }
-      private int bitField0_;
-
-      private int iErrorCode_ ;
-      /**
-       * <code>required int32 iErrorCode = 1;</code>
-       */
-      public boolean hasIErrorCode() {
-        return ((bitField0_ & 0x00000001) == 0x00000001);
-      }
-      /**
-       * <code>required int32 iErrorCode = 1;</code>
-       */
-      public int getIErrorCode() {
-        return iErrorCode_;
-      }
-      /**
-       * <code>required int32 iErrorCode = 1;</code>
-       */
-      public Builder setIErrorCode(int value) {
-        bitField0_ |= 0x00000001;
-        iErrorCode_ = value;
-        onChanged();
-        return this;
-      }
-      /**
-       * <code>required int32 iErrorCode = 1;</code>
-       */
-      public Builder clearIErrorCode() {
-        bitField0_ = (bitField0_ & ~0x00000001);
-        iErrorCode_ = 0;
-        onChanged();
-        return this;
-      }
-
-      // @@protoc_insertion_point(builder_scope:texaspoker.SyncExpireDataResponse)
-    }
-
-    static {
-      defaultInstance = new SyncExpireDataResponse(true);
-      defaultInstance.initFields();
-    }
-
-    // @@protoc_insertion_point(class_scope:texaspoker.SyncExpireDataResponse)
-  }
-
   public interface ClearFlopRoomRequestOrBuilder extends
       // @@protoc_insertion_point(interface_extends:texaspoker.ClearFlopRoomRequest)
       com.google.protobuf.MessageOrBuilder {
@@ -6718,14 +5834,6 @@ public final class TexasPokerFlopBillService {
           com.google.protobuf.RpcCallback<com.texaspoker.moment.TexasPokerFlopBillService.FlopBillDispatchResponse> done);
 
       /**
-       * <code>rpc syncExpireData(.texaspoker.SyncExpireDataRequest) returns (.texaspoker.SyncExpireDataResponse);</code>
-       */
-      public abstract void syncExpireData(
-          com.google.protobuf.RpcController controller,
-          com.texaspoker.moment.TexasPokerFlopBillService.SyncExpireDataRequest request,
-          com.google.protobuf.RpcCallback<com.texaspoker.moment.TexasPokerFlopBillService.SyncExpireDataResponse> done);
-
-      /**
        * <code>rpc clearFlopRoom(.texaspoker.ClearFlopRoomRequest) returns (.texaspoker.ClearFlopRoomResponse);</code>
        *
        * <pre>
@@ -6767,14 +5875,6 @@ public final class TexasPokerFlopBillService {
         }
 
         @java.lang.Override
-        public  void syncExpireData(
-            com.google.protobuf.RpcController controller,
-            com.texaspoker.moment.TexasPokerFlopBillService.SyncExpireDataRequest request,
-            com.google.protobuf.RpcCallback<com.texaspoker.moment.TexasPokerFlopBillService.SyncExpireDataResponse> done) {
-          impl.syncExpireData(controller, request, done);
-        }
-
-        @java.lang.Override
         public  void clearFlopRoom(
             com.google.protobuf.RpcController controller,
             com.texaspoker.moment.TexasPokerFlopBillService.ClearFlopRoomRequest request,
@@ -6811,8 +5911,6 @@ public final class TexasPokerFlopBillService {
             case 2:
               return impl.flopBillDispatch(controller, (com.texaspoker.moment.TexasPokerFlopBillService.FlopBillDispatchRequest)request);
             case 3:
-              return impl.syncExpireData(controller, (com.texaspoker.moment.TexasPokerFlopBillService.SyncExpireDataRequest)request);
-            case 4:
               return impl.clearFlopRoom(controller, (com.texaspoker.moment.TexasPokerFlopBillService.ClearFlopRoomRequest)request);
             default:
               throw new java.lang.AssertionError("Can't get here.");
@@ -6835,8 +5933,6 @@ public final class TexasPokerFlopBillService {
             case 2:
               return com.texaspoker.moment.TexasPokerFlopBillService.FlopBillDispatchRequest.getDefaultInstance();
             case 3:
-              return com.texaspoker.moment.TexasPokerFlopBillService.SyncExpireDataRequest.getDefaultInstance();
-            case 4:
               return com.texaspoker.moment.TexasPokerFlopBillService.ClearFlopRoomRequest.getDefaultInstance();
             default:
               throw new java.lang.AssertionError("Can't get here.");
@@ -6859,8 +5955,6 @@ public final class TexasPokerFlopBillService {
             case 2:
               return com.texaspoker.moment.TexasPokerFlopBillService.FlopBillDispatchResponse.getDefaultInstance();
             case 3:
-              return com.texaspoker.moment.TexasPokerFlopBillService.SyncExpireDataResponse.getDefaultInstance();
-            case 4:
               return com.texaspoker.moment.TexasPokerFlopBillService.ClearFlopRoomResponse.getDefaultInstance();
             default:
               throw new java.lang.AssertionError("Can't get here.");
@@ -6901,14 +5995,6 @@ public final class TexasPokerFlopBillService {
         com.google.protobuf.RpcController controller,
         com.texaspoker.moment.TexasPokerFlopBillService.FlopBillDispatchRequest request,
         com.google.protobuf.RpcCallback<com.texaspoker.moment.TexasPokerFlopBillService.FlopBillDispatchResponse> done);
-
-    /**
-     * <code>rpc syncExpireData(.texaspoker.SyncExpireDataRequest) returns (.texaspoker.SyncExpireDataResponse);</code>
-     */
-    public abstract void syncExpireData(
-        com.google.protobuf.RpcController controller,
-        com.texaspoker.moment.TexasPokerFlopBillService.SyncExpireDataRequest request,
-        com.google.protobuf.RpcCallback<com.texaspoker.moment.TexasPokerFlopBillService.SyncExpireDataResponse> done);
 
     /**
      * <code>rpc clearFlopRoom(.texaspoker.ClearFlopRoomRequest) returns (.texaspoker.ClearFlopRoomResponse);</code>
@@ -6960,11 +6046,6 @@ public final class TexasPokerFlopBillService {
               done));
           return;
         case 3:
-          this.syncExpireData(controller, (com.texaspoker.moment.TexasPokerFlopBillService.SyncExpireDataRequest)request,
-            com.google.protobuf.RpcUtil.<com.texaspoker.moment.TexasPokerFlopBillService.SyncExpireDataResponse>specializeCallback(
-              done));
-          return;
-        case 4:
           this.clearFlopRoom(controller, (com.texaspoker.moment.TexasPokerFlopBillService.ClearFlopRoomRequest)request,
             com.google.protobuf.RpcUtil.<com.texaspoker.moment.TexasPokerFlopBillService.ClearFlopRoomResponse>specializeCallback(
               done));
@@ -6990,8 +6071,6 @@ public final class TexasPokerFlopBillService {
         case 2:
           return com.texaspoker.moment.TexasPokerFlopBillService.FlopBillDispatchRequest.getDefaultInstance();
         case 3:
-          return com.texaspoker.moment.TexasPokerFlopBillService.SyncExpireDataRequest.getDefaultInstance();
-        case 4:
           return com.texaspoker.moment.TexasPokerFlopBillService.ClearFlopRoomRequest.getDefaultInstance();
         default:
           throw new java.lang.AssertionError("Can't get here.");
@@ -7014,8 +6093,6 @@ public final class TexasPokerFlopBillService {
         case 2:
           return com.texaspoker.moment.TexasPokerFlopBillService.FlopBillDispatchResponse.getDefaultInstance();
         case 3:
-          return com.texaspoker.moment.TexasPokerFlopBillService.SyncExpireDataResponse.getDefaultInstance();
-        case 4:
           return com.texaspoker.moment.TexasPokerFlopBillService.ClearFlopRoomResponse.getDefaultInstance();
         default:
           throw new java.lang.AssertionError("Can't get here.");
@@ -7083,27 +6160,12 @@ public final class TexasPokerFlopBillService {
             com.texaspoker.moment.TexasPokerFlopBillService.FlopBillDispatchResponse.getDefaultInstance()));
       }
 
-      public  void syncExpireData(
-          com.google.protobuf.RpcController controller,
-          com.texaspoker.moment.TexasPokerFlopBillService.SyncExpireDataRequest request,
-          com.google.protobuf.RpcCallback<com.texaspoker.moment.TexasPokerFlopBillService.SyncExpireDataResponse> done) {
-        channel.callMethod(
-          getDescriptor().getMethods().get(3),
-          controller,
-          request,
-          com.texaspoker.moment.TexasPokerFlopBillService.SyncExpireDataResponse.getDefaultInstance(),
-          com.google.protobuf.RpcUtil.generalizeCallback(
-            done,
-            com.texaspoker.moment.TexasPokerFlopBillService.SyncExpireDataResponse.class,
-            com.texaspoker.moment.TexasPokerFlopBillService.SyncExpireDataResponse.getDefaultInstance()));
-      }
-
       public  void clearFlopRoom(
           com.google.protobuf.RpcController controller,
           com.texaspoker.moment.TexasPokerFlopBillService.ClearFlopRoomRequest request,
           com.google.protobuf.RpcCallback<com.texaspoker.moment.TexasPokerFlopBillService.ClearFlopRoomResponse> done) {
         channel.callMethod(
-          getDescriptor().getMethods().get(4),
+          getDescriptor().getMethods().get(3),
           controller,
           request,
           com.texaspoker.moment.TexasPokerFlopBillService.ClearFlopRoomResponse.getDefaultInstance(),
@@ -7133,11 +6195,6 @@ public final class TexasPokerFlopBillService {
       public com.texaspoker.moment.TexasPokerFlopBillService.FlopBillDispatchResponse flopBillDispatch(
           com.google.protobuf.RpcController controller,
           com.texaspoker.moment.TexasPokerFlopBillService.FlopBillDispatchRequest request)
-          throws com.google.protobuf.ServiceException;
-
-      public com.texaspoker.moment.TexasPokerFlopBillService.SyncExpireDataResponse syncExpireData(
-          com.google.protobuf.RpcController controller,
-          com.texaspoker.moment.TexasPokerFlopBillService.SyncExpireDataRequest request)
           throws com.google.protobuf.ServiceException;
 
       public com.texaspoker.moment.TexasPokerFlopBillService.ClearFlopRoomResponse clearFlopRoom(
@@ -7189,24 +6246,12 @@ public final class TexasPokerFlopBillService {
       }
 
 
-      public com.texaspoker.moment.TexasPokerFlopBillService.SyncExpireDataResponse syncExpireData(
-          com.google.protobuf.RpcController controller,
-          com.texaspoker.moment.TexasPokerFlopBillService.SyncExpireDataRequest request)
-          throws com.google.protobuf.ServiceException {
-        return (com.texaspoker.moment.TexasPokerFlopBillService.SyncExpireDataResponse) channel.callBlockingMethod(
-          getDescriptor().getMethods().get(3),
-          controller,
-          request,
-          com.texaspoker.moment.TexasPokerFlopBillService.SyncExpireDataResponse.getDefaultInstance());
-      }
-
-
       public com.texaspoker.moment.TexasPokerFlopBillService.ClearFlopRoomResponse clearFlopRoom(
           com.google.protobuf.RpcController controller,
           com.texaspoker.moment.TexasPokerFlopBillService.ClearFlopRoomRequest request)
           throws com.google.protobuf.ServiceException {
         return (com.texaspoker.moment.TexasPokerFlopBillService.ClearFlopRoomResponse) channel.callBlockingMethod(
-          getDescriptor().getMethods().get(4),
+          getDescriptor().getMethods().get(3),
           controller,
           request,
           com.texaspoker.moment.TexasPokerFlopBillService.ClearFlopRoomResponse.getDefaultInstance());
@@ -7248,16 +6293,6 @@ public final class TexasPokerFlopBillService {
     com.google.protobuf.GeneratedMessage.FieldAccessorTable
       internal_static_texaspoker_FlopBillDispatchResponse_fieldAccessorTable;
   private static final com.google.protobuf.Descriptors.Descriptor
-    internal_static_texaspoker_SyncExpireDataRequest_descriptor;
-  private static
-    com.google.protobuf.GeneratedMessage.FieldAccessorTable
-      internal_static_texaspoker_SyncExpireDataRequest_fieldAccessorTable;
-  private static final com.google.protobuf.Descriptors.Descriptor
-    internal_static_texaspoker_SyncExpireDataResponse_descriptor;
-  private static
-    com.google.protobuf.GeneratedMessage.FieldAccessorTable
-      internal_static_texaspoker_SyncExpireDataResponse_fieldAccessorTable;
-  private static final com.google.protobuf.Descriptors.Descriptor
     internal_static_texaspoker_ClearFlopRoomRequest_descriptor;
   private static
     com.google.protobuf.GeneratedMessage.FieldAccessorTable
@@ -7297,25 +6332,20 @@ public final class TexasPokerFlopBillService {
       "texaspoker.LottoDispathInfo\"i\n\030FlopBillD" +
       "ispatchResponse\022\022\n\niErrorCode\030\001 \002(\005\0229\n\023s",
       "tLottoDispathInfos\030\002 \003(\0132\034.texaspoker.Lo" +
-      "ttoDispathInfo\"(\n\025SyncExpireDataRequest\022" +
-      "\017\n\007lDataID\030\001 \003(\003\",\n\026SyncExpireDataRespon" +
-      "se\022\022\n\niErrorCode\030\001 \002(\005\"(\n\024ClearFlopRoomR" +
-      "equest\022\020\n\010vBillIDs\030\001 \003(\003\"+\n\025ClearFlopRoo" +
-      "mResponse\022\022\n\niErrorCode\030\001 \002(\0052\332\003\n\017FlopBi" +
-      "llService\022T\n\rbetInFlopGame\022 .texaspoker." +
-      "BetInFlopGameRequest\032!.texaspoker.BetInF" +
-      "lopGameResponse\022c\n\022setFlopGameOverTag\022%." +
-      "texaspoker.SetFlopGameOverTagRequest\032&.t",
-      "exaspoker.SetFlopGameOverTagResponse\022]\n\020" +
-      "flopBillDispatch\022#.texaspoker.FlopBillDi" +
-      "spatchRequest\032$.texaspoker.FlopBillDispa" +
-      "tchResponse\022W\n\016syncExpireData\022!.texaspok" +
-      "er.SyncExpireDataRequest\032\".texaspoker.Sy" +
-      "ncExpireDataResponse\022T\n\rclearFlopRoom\022 ." +
-      "texaspoker.ClearFlopRoomRequest\032!.texasp" +
-      "oker.ClearFlopRoomResponseB5\n\025com.texasp" +
-      "oker.momentB\031TexasPokerFlopBillService\210\001" +
-      "\001"
+      "ttoDispathInfo\"(\n\024ClearFlopRoomRequest\022\020" +
+      "\n\010vBillIDs\030\001 \003(\003\"+\n\025ClearFlopRoomRespons" +
+      "e\022\022\n\niErrorCode\030\001 \002(\0052\201\003\n\017FlopBillServic" +
+      "e\022T\n\rbetInFlopGame\022 .texaspoker.BetInFlo" +
+      "pGameRequest\032!.texaspoker.BetInFlopGameR" +
+      "esponse\022c\n\022setFlopGameOverTag\022%.texaspok" +
+      "er.SetFlopGameOverTagRequest\032&.texaspoke" +
+      "r.SetFlopGameOverTagResponse\022]\n\020flopBill" +
+      "Dispatch\022#.texaspoker.FlopBillDispatchRe",
+      "quest\032$.texaspoker.FlopBillDispatchRespo" +
+      "nse\022T\n\rclearFlopRoom\022 .texaspoker.ClearF" +
+      "lopRoomRequest\032!.texaspoker.ClearFlopRoo" +
+      "mResponseB5\n\025com.texaspoker.momentB\031Texa" +
+      "sPokerFlopBillService\210\001\001"
     };
     com.google.protobuf.Descriptors.FileDescriptor.InternalDescriptorAssigner assigner =
         new com.google.protobuf.Descriptors.FileDescriptor.    InternalDescriptorAssigner() {
@@ -7367,26 +6397,14 @@ public final class TexasPokerFlopBillService {
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_texaspoker_FlopBillDispatchResponse_descriptor,
         new java.lang.String[] { "IErrorCode", "StLottoDispathInfos", });
-    internal_static_texaspoker_SyncExpireDataRequest_descriptor =
-      getDescriptor().getMessageTypes().get(6);
-    internal_static_texaspoker_SyncExpireDataRequest_fieldAccessorTable = new
-      com.google.protobuf.GeneratedMessage.FieldAccessorTable(
-        internal_static_texaspoker_SyncExpireDataRequest_descriptor,
-        new java.lang.String[] { "LDataID", });
-    internal_static_texaspoker_SyncExpireDataResponse_descriptor =
-      getDescriptor().getMessageTypes().get(7);
-    internal_static_texaspoker_SyncExpireDataResponse_fieldAccessorTable = new
-      com.google.protobuf.GeneratedMessage.FieldAccessorTable(
-        internal_static_texaspoker_SyncExpireDataResponse_descriptor,
-        new java.lang.String[] { "IErrorCode", });
     internal_static_texaspoker_ClearFlopRoomRequest_descriptor =
-      getDescriptor().getMessageTypes().get(8);
+      getDescriptor().getMessageTypes().get(6);
     internal_static_texaspoker_ClearFlopRoomRequest_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_texaspoker_ClearFlopRoomRequest_descriptor,
         new java.lang.String[] { "VBillIDs", });
     internal_static_texaspoker_ClearFlopRoomResponse_descriptor =
-      getDescriptor().getMessageTypes().get(9);
+      getDescriptor().getMessageTypes().get(7);
     internal_static_texaspoker_ClearFlopRoomResponse_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_texaspoker_ClearFlopRoomResponse_descriptor,
