@@ -1635,8 +1635,13 @@ message setCrbRoomStartResponse{
     required int32 iErrorCode = 1;                                  // 内部唯一标识，未注册填0
 }
 
+message UpdateUserCreditInGameAckRequest{
+     optional string msgkey= 1;                                     //消息id
+}
 
-
+message UpdateUserCreditInGameAckResponse{
+      required int32 iErrorCode = 1;                                   // 0 失败  1 成功
+}
 
 
 service ClubService {
@@ -1757,6 +1762,7 @@ service ClubService {
 
 
     rpc getCreditLeagueUserInfo(GetCreditLeagueUserInfoRequest) returns(GetCreditLeagueUserInfoResponse);
+    rpc updateUserCreditInGameAck(UpdateUserCreditInGameAckRequest) returns(UpdateUserCreditInGameAckResponse);
 
     //野保险
     rpc flopLottoDispatch(FlopLottoDispatchRequest) returns (FlopLottoDispatchResponse);
