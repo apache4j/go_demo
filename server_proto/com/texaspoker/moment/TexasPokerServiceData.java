@@ -45,6 +45,14 @@ public final class TexasPokerServiceData {
      * </pre>
      */
     SERVICE_LANGUAGE_TYPE_JAPANESE(3, 4),
+    /**
+     * <code>SERVICE_LANGUAGE_TYPE_PORTUGUESE = 5;</code>
+     *
+     * <pre>
+     *葡萄牙文
+     * </pre>
+     */
+    SERVICE_LANGUAGE_TYPE_PORTUGUESE(4, 5),
     ;
 
     /**
@@ -79,6 +87,14 @@ public final class TexasPokerServiceData {
      * </pre>
      */
     public static final int SERVICE_LANGUAGE_TYPE_JAPANESE_VALUE = 4;
+    /**
+     * <code>SERVICE_LANGUAGE_TYPE_PORTUGUESE = 5;</code>
+     *
+     * <pre>
+     *葡萄牙文
+     * </pre>
+     */
+    public static final int SERVICE_LANGUAGE_TYPE_PORTUGUESE_VALUE = 5;
 
 
     public final int getNumber() { return value; }
@@ -89,6 +105,7 @@ public final class TexasPokerServiceData {
         case 2: return SERVICE_LANGUAGE_TYPE_ENGLISH;
         case 3: return SERVICE_LANGUAGE_TYPE_TRADITIONAL_CHINESE;
         case 4: return SERVICE_LANGUAGE_TYPE_JAPANESE;
+        case 5: return SERVICE_LANGUAGE_TYPE_PORTUGUESE;
         default: return null;
       }
     }
@@ -150,13 +167,14 @@ public final class TexasPokerServiceData {
   static {
     java.lang.String[] descriptorData = {
       "\n(server_proto/TexasPokerServiceData.pro" +
-      "to\022\ntexaspoker*\273\001\n\025SERVICE_LANGUAGE_TYPE" +
+      "to\022\ntexaspoker*\341\001\n\025SERVICE_LANGUAGE_TYPE" +
       "\022,\n(SERVICE_LANGUAGE_TYPE_SIMPLIFIED_CHI" +
       "NESE\020\001\022!\n\035SERVICE_LANGUAGE_TYPE_ENGLISH\020" +
       "\002\022-\n)SERVICE_LANGUAGE_TYPE_TRADITIONAL_C" +
       "HINESE\020\003\022\"\n\036SERVICE_LANGUAGE_TYPE_JAPANE" +
-      "SE\020\004B.\n\025com.texaspoker.momentB\025TexasPoke" +
-      "rServiceData"
+      "SE\020\004\022$\n SERVICE_LANGUAGE_TYPE_PORTUGUESE" +
+      "\020\005B.\n\025com.texaspoker.momentB\025TexasPokerS" +
+      "erviceData"
     };
     com.google.protobuf.Descriptors.FileDescriptor.InternalDescriptorAssigner assigner =
         new com.google.protobuf.Descriptors.FileDescriptor.    InternalDescriptorAssigner() {
