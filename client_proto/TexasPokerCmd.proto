@@ -431,6 +431,8 @@ enum TEXAS_CMD{
     Cmd_CSGetCowBoyRoomTotalReturnsByRoomIds = 433;        // 依据牛仔牌局ID查询牛仔房间基本信息 
     Cmd_CSSetCurrentBetMultiple = 434;                     // 查询牛仔最后N手手牌
 
+    Cmd_CSAddCreditLeagueCoinRequest = 435;                // 授信联盟使用钻石充值授信币
+
 
     Cmd_SCRegisterRsp = 1001;			                //用户注册返回包
     Cmd_SCUploadPhoneNumberRsp = 1002;         			//用户登录返回包
@@ -850,6 +852,8 @@ enum TEXAS_CMD{
     Cmd_SCGetCowBoyLastNHandResultRsp = 10432;                  // 查询牛仔最后N手手牌
     Cmd_SCGetCowBoyRoomTotalReturnsByRoomIdsRsp = 10433;           // 依据牛仔牌局ID查询牛仔房间基本信息 
     Cmd_SCSetCurrentBetMultipleRsp = 10434;                     // 查询牛仔最后N手手牌
+
+    Cmd_SCAddCreditLeagueCoinResponse = 10435;                  //授信联盟使用钻石充值授信币
 
 
     //小游戏

@@ -357,12 +357,13 @@ message DefaultSettingInfoNet
 
 message GlobalDefaultSettingInfoNet
 {
-    required int32 iFavoriteNum = 1;                           //最大可收藏牌局数量
+    required int32 iFavoriteNum = 1;                          //最大可收藏牌局数量
     required int32 bInsurance = 2;                            //是否显示保险0不显示1显示
     required int32 bMTT=3;                                    //是否有MTT比赛
     required int32 iBillNumsPerpage=4;                        //每页战绩获取的数量
     required int32 bHasSG=5;                                  //是否开启小游戏
     repeated int32 vOnSaleCasualGameList = 6;                 //用于控制前端小游戏开关，初始定义为ID 1～5代表五款小游戏，规则为：本数组中包含的ID即为全部开放中的小游戏ID
+    optional int64 lCoinToCreditBaseNum = 7;                  //钻石买授信币基础比例  (1w授信币需要钻石的数目) 12500
 };
 
 

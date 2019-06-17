@@ -819,3 +819,21 @@ message SCUpdateClubUserStatusRsp {
     required ERROR_CODE_TYPE eErrCode = 1;                   // 错误码
     optional ClubUserCrditInfo stClubUserCrditInfo= 2;       // 玩家联盟币信息,包含玩家是否被冻结的状态
 }
+
+
+message CSAddCreditLeagueCoinRequest {
+    required int64 lUuid=1;                         //操作用户UUID
+    required int64 lLeaguID=2;                      //授信联盟ID
+    required int64 lClubID=3;                       //俱乐部ID
+    required double dBaseNum=4;                     //份数 (每份的数量从CSGetGlobalDefaultSetting里获取)
+}
+
+message SCAddCreditLeagueCoinResponse {
+    required ERROR_CODE_TYPE eErrCode = 1;                   // 错误码
+    optional int64 lLeagueID=2;                   
+    optional int64 lClubID=3;                  
+    optional int64 lUuid=4;                  
+    optional double dCredit=5;                     //增加后联盟币余额
+    optional int64  lDiamonds=6;                   //增加后用户钻石余额
+}
+
