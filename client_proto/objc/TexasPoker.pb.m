@@ -6020,6 +6020,7 @@ static DefaultSettingInfoNet* defaultDefaultSettingInfoNetInstance = nil;
 @property SInt32 iBillNumsPerpage;
 @property SInt32 bHasSg;
 @property (strong) PBAppendableArray * vOnSaleCasualGameListArray;
+@property SInt64 lCoinToCreditBaseNum;
 @end
 
 @implementation GlobalDefaultSettingInfoNet
@@ -6061,6 +6062,13 @@ static DefaultSettingInfoNet* defaultDefaultSettingInfoNetInstance = nil;
 @synthesize bHasSg;
 @synthesize vOnSaleCasualGameListArray;
 @dynamic vOnSaleCasualGameList;
+- (BOOL) hasLCoinToCreditBaseNum {
+  return !!hasLCoinToCreditBaseNum_;
+}
+- (void) setHasLCoinToCreditBaseNum:(BOOL) value_ {
+  hasLCoinToCreditBaseNum_ = !!value_;
+}
+@synthesize lCoinToCreditBaseNum;
 - (id) init {
   if ((self = [super init])) {
     self.iFavoriteNum = 0;
@@ -6068,6 +6076,7 @@ static DefaultSettingInfoNet* defaultDefaultSettingInfoNetInstance = nil;
     self.bMtt = 0;
     self.iBillNumsPerpage = 0;
     self.bHasSg = 0;
+    self.lCoinToCreditBaseNum = 0L;
   }
   return self;
 }
@@ -6130,6 +6139,9 @@ static GlobalDefaultSettingInfoNet* defaultGlobalDefaultSettingInfoNetInstance =
       [output writeInt32:6 value:values[i]];
     }
   }
+  if (self.hasLCoinToCreditBaseNum) {
+    [output writeInt64:7 value:self.lCoinToCreditBaseNum];
+  }
   [self.unknownFields writeToCodedOutputStream:output];
 }
 - (SInt32) serializedSize {
@@ -6163,6 +6175,9 @@ static GlobalDefaultSettingInfoNet* defaultGlobalDefaultSettingInfoNetInstance =
     }
     size_ += dataSize;
     size_ += (SInt32)(1 * count);
+  }
+  if (self.hasLCoinToCreditBaseNum) {
+    size_ += computeInt64Size(7, self.lCoinToCreditBaseNum);
   }
   size_ += self.unknownFields.serializedSize;
   memoizedSerializedSize = size_;
@@ -6217,6 +6232,9 @@ static GlobalDefaultSettingInfoNet* defaultGlobalDefaultSettingInfoNetInstance =
   [self.vOnSaleCasualGameListArray enumerateObjectsUsingBlock:^(id obj, NSUInteger idx, BOOL *stop) {
     [output appendFormat:@"%@%@: %@\n", indent, @"vOnSaleCasualGameList", obj];
   }];
+  if (self.hasLCoinToCreditBaseNum) {
+    [output appendFormat:@"%@%@: %@\n", indent, @"lCoinToCreditBaseNum", [NSNumber numberWithLongLong:self.lCoinToCreditBaseNum]];
+  }
   [self.unknownFields writeDescriptionTo:output withIndent:indent];
 }
 - (BOOL) isEqual:(id)other {
@@ -6239,6 +6257,8 @@ static GlobalDefaultSettingInfoNet* defaultGlobalDefaultSettingInfoNetInstance =
       self.hasBHasSg == otherMessage.hasBHasSg &&
       (!self.hasBHasSg || self.bHasSg == otherMessage.bHasSg) &&
       [self.vOnSaleCasualGameListArray isEqualToArray:otherMessage.vOnSaleCasualGameListArray] &&
+      self.hasLCoinToCreditBaseNum == otherMessage.hasLCoinToCreditBaseNum &&
+      (!self.hasLCoinToCreditBaseNum || self.lCoinToCreditBaseNum == otherMessage.lCoinToCreditBaseNum) &&
       (self.unknownFields == otherMessage.unknownFields || (self.unknownFields != nil && [self.unknownFields isEqual:otherMessage.unknownFields]));
 }
 - (NSUInteger) hash {
@@ -6261,6 +6281,9 @@ static GlobalDefaultSettingInfoNet* defaultGlobalDefaultSettingInfoNetInstance =
   [self.vOnSaleCasualGameListArray enumerateObjectsUsingBlock:^(id obj, NSUInteger idx, BOOL *stop) {
     hashCode = hashCode * 31 + [obj longValue];
   }];
+  if (self.hasLCoinToCreditBaseNum) {
+    hashCode = hashCode * 31 + [[NSNumber numberWithLongLong:self.lCoinToCreditBaseNum] hash];
+  }
   hashCode = hashCode * 31 + [self.unknownFields hash];
   return hashCode;
 }
@@ -6326,6 +6349,9 @@ static GlobalDefaultSettingInfoNet* defaultGlobalDefaultSettingInfoNetInstance =
       [result.vOnSaleCasualGameListArray appendArray:other.vOnSaleCasualGameListArray];
     }
   }
+  if (other.hasLCoinToCreditBaseNum) {
+    [self setLCoinToCreditBaseNum:other.lCoinToCreditBaseNum];
+  }
   [self mergeUnknownFields:other.unknownFields];
   return self;
 }
@@ -6369,6 +6395,10 @@ static GlobalDefaultSettingInfoNet* defaultGlobalDefaultSettingInfoNetInstance =
       }
       case 48: {
         [self addVOnSaleCasualGameList:[input readInt32]];
+        break;
+      }
+      case 56: {
+        [self setLCoinToCreditBaseNum:[input readInt64]];
         break;
       }
     }
@@ -6477,6 +6507,22 @@ static GlobalDefaultSettingInfoNet* defaultGlobalDefaultSettingInfoNetInstance =
 }
 - (GlobalDefaultSettingInfoNetBuilder *)clearVOnSaleCasualGameList {
   result.vOnSaleCasualGameListArray = nil;
+  return self;
+}
+- (BOOL) hasLCoinToCreditBaseNum {
+  return result.hasLCoinToCreditBaseNum;
+}
+- (SInt64) lCoinToCreditBaseNum {
+  return result.lCoinToCreditBaseNum;
+}
+- (GlobalDefaultSettingInfoNetBuilder*) setLCoinToCreditBaseNum:(SInt64) value {
+  result.hasLCoinToCreditBaseNum = YES;
+  result.lCoinToCreditBaseNum = value;
+  return self;
+}
+- (GlobalDefaultSettingInfoNetBuilder*) clearLCoinToCreditBaseNum {
+  result.hasLCoinToCreditBaseNum = NO;
+  result.lCoinToCreditBaseNum = 0L;
   return self;
 }
 @end

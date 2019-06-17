@@ -437,6 +437,7 @@ BOOL TEXAS_CMDIsValidValue(TEXAS_CMD value) {
     case TEXAS_CMDCmdCsgetCowBoyLastNhandResult:
     case TEXAS_CMDCmdCsgetCowBoyRoomTotalReturnsByRoomIds:
     case TEXAS_CMDCmdCssetCurrentBetMultiple:
+    case TEXAS_CMDCmdCsaddCreditLeagueCoinRequest:
     case TEXAS_CMDCmdScregisterRsp:
     case TEXAS_CMDCmdScuploadPhoneNumberRsp:
     case TEXAS_CMDCmdScuploadVerifyCodeRsp:
@@ -851,6 +852,7 @@ BOOL TEXAS_CMDIsValidValue(TEXAS_CMD value) {
     case TEXAS_CMDCmdScgetCowBoyLastNhandResultRsp:
     case TEXAS_CMDCmdScgetCowBoyRoomTotalReturnsByRoomIdsRsp:
     case TEXAS_CMDCmdScsetCurrentBetMultipleRsp:
+    case TEXAS_CMDCmdScaddCreditLeagueCoinResponse:
     case TEXAS_CMDCmdCsminiGameStart:
     case TEXAS_CMDCmdCsminiGameChange:
     case TEXAS_CMDCmdCsminiGameDouble:

@@ -34490,5 +34490,793 @@ static SCUpdateClubUserStatusRsp* defaultSCUpdateClubUserStatusRspInstance = nil
 }
 @end
 
+@interface CSAddCreditLeagueCoinRequest ()
+@property SInt64 lUuid;
+@property SInt64 lLeaguId;
+@property SInt64 lClubId;
+@property Float64 dBaseNum;
+@end
+
+@implementation CSAddCreditLeagueCoinRequest
+
+- (BOOL) hasLUuid {
+  return !!hasLUuid_;
+}
+- (void) setHasLUuid:(BOOL) value_ {
+  hasLUuid_ = !!value_;
+}
+@synthesize lUuid;
+- (BOOL) hasLLeaguId {
+  return !!hasLLeaguId_;
+}
+- (void) setHasLLeaguId:(BOOL) value_ {
+  hasLLeaguId_ = !!value_;
+}
+@synthesize lLeaguId;
+- (BOOL) hasLClubId {
+  return !!hasLClubId_;
+}
+- (void) setHasLClubId:(BOOL) value_ {
+  hasLClubId_ = !!value_;
+}
+@synthesize lClubId;
+- (BOOL) hasDBaseNum {
+  return !!hasDBaseNum_;
+}
+- (void) setHasDBaseNum:(BOOL) value_ {
+  hasDBaseNum_ = !!value_;
+}
+@synthesize dBaseNum;
+- (id) init {
+  if ((self = [super init])) {
+    self.lUuid = 0L;
+    self.lLeaguId = 0L;
+    self.lClubId = 0L;
+    self.dBaseNum = 0;
+  }
+  return self;
+}
+static CSAddCreditLeagueCoinRequest* defaultCSAddCreditLeagueCoinRequestInstance = nil;
++ (void) initialize {
+  if (self == [CSAddCreditLeagueCoinRequest class]) {
+    defaultCSAddCreditLeagueCoinRequestInstance = [[CSAddCreditLeagueCoinRequest alloc] init];
+  }
+}
++ (CSAddCreditLeagueCoinRequest*) defaultInstance {
+  return defaultCSAddCreditLeagueCoinRequestInstance;
+}
+- (CSAddCreditLeagueCoinRequest*) defaultInstance {
+  return defaultCSAddCreditLeagueCoinRequestInstance;
+}
+- (BOOL) isInitialized {
+  if (!self.hasLUuid) {
+    return NO;
+  }
+  if (!self.hasLLeaguId) {
+    return NO;
+  }
+  if (!self.hasLClubId) {
+    return NO;
+  }
+  if (!self.hasDBaseNum) {
+    return NO;
+  }
+  return YES;
+}
+- (void) writeToCodedOutputStream:(PBCodedOutputStream*) output {
+  if (self.hasLUuid) {
+    [output writeInt64:1 value:self.lUuid];
+  }
+  if (self.hasLLeaguId) {
+    [output writeInt64:2 value:self.lLeaguId];
+  }
+  if (self.hasLClubId) {
+    [output writeInt64:3 value:self.lClubId];
+  }
+  if (self.hasDBaseNum) {
+    [output writeDouble:4 value:self.dBaseNum];
+  }
+  [self.unknownFields writeToCodedOutputStream:output];
+}
+- (SInt32) serializedSize {
+  __block SInt32 size_ = memoizedSerializedSize;
+  if (size_ != -1) {
+    return size_;
+  }
+
+  size_ = 0;
+  if (self.hasLUuid) {
+    size_ += computeInt64Size(1, self.lUuid);
+  }
+  if (self.hasLLeaguId) {
+    size_ += computeInt64Size(2, self.lLeaguId);
+  }
+  if (self.hasLClubId) {
+    size_ += computeInt64Size(3, self.lClubId);
+  }
+  if (self.hasDBaseNum) {
+    size_ += computeDoubleSize(4, self.dBaseNum);
+  }
+  size_ += self.unknownFields.serializedSize;
+  memoizedSerializedSize = size_;
+  return size_;
+}
++ (CSAddCreditLeagueCoinRequest*) parseFromData:(NSData*) data {
+  return (CSAddCreditLeagueCoinRequest*)[[[CSAddCreditLeagueCoinRequest builder] mergeFromData:data] build];
+}
++ (CSAddCreditLeagueCoinRequest*) parseFromData:(NSData*) data extensionRegistry:(PBExtensionRegistry*) extensionRegistry {
+  return (CSAddCreditLeagueCoinRequest*)[[[CSAddCreditLeagueCoinRequest builder] mergeFromData:data extensionRegistry:extensionRegistry] build];
+}
++ (CSAddCreditLeagueCoinRequest*) parseFromInputStream:(NSInputStream*) input {
+  return (CSAddCreditLeagueCoinRequest*)[[[CSAddCreditLeagueCoinRequest builder] mergeFromInputStream:input] build];
+}
++ (CSAddCreditLeagueCoinRequest*) parseFromInputStream:(NSInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry {
+  return (CSAddCreditLeagueCoinRequest*)[[[CSAddCreditLeagueCoinRequest builder] mergeFromInputStream:input extensionRegistry:extensionRegistry] build];
+}
++ (CSAddCreditLeagueCoinRequest*) parseFromCodedInputStream:(PBCodedInputStream*) input {
+  return (CSAddCreditLeagueCoinRequest*)[[[CSAddCreditLeagueCoinRequest builder] mergeFromCodedInputStream:input] build];
+}
++ (CSAddCreditLeagueCoinRequest*) parseFromCodedInputStream:(PBCodedInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry {
+  return (CSAddCreditLeagueCoinRequest*)[[[CSAddCreditLeagueCoinRequest builder] mergeFromCodedInputStream:input extensionRegistry:extensionRegistry] build];
+}
++ (CSAddCreditLeagueCoinRequestBuilder*) builder {
+  return [[CSAddCreditLeagueCoinRequestBuilder alloc] init];
+}
++ (CSAddCreditLeagueCoinRequestBuilder*) builderWithPrototype:(CSAddCreditLeagueCoinRequest*) prototype {
+  return [[CSAddCreditLeagueCoinRequest builder] mergeFrom:prototype];
+}
+- (CSAddCreditLeagueCoinRequestBuilder*) builder {
+  return [CSAddCreditLeagueCoinRequest builder];
+}
+- (CSAddCreditLeagueCoinRequestBuilder*) toBuilder {
+  return [CSAddCreditLeagueCoinRequest builderWithPrototype:self];
+}
+- (void) writeDescriptionTo:(NSMutableString*) output withIndent:(NSString*) indent {
+  if (self.hasLUuid) {
+    [output appendFormat:@"%@%@: %@\n", indent, @"lUuid", [NSNumber numberWithLongLong:self.lUuid]];
+  }
+  if (self.hasLLeaguId) {
+    [output appendFormat:@"%@%@: %@\n", indent, @"lLeaguId", [NSNumber numberWithLongLong:self.lLeaguId]];
+  }
+  if (self.hasLClubId) {
+    [output appendFormat:@"%@%@: %@\n", indent, @"lClubId", [NSNumber numberWithLongLong:self.lClubId]];
+  }
+  if (self.hasDBaseNum) {
+    [output appendFormat:@"%@%@: %@\n", indent, @"dBaseNum", [NSNumber numberWithDouble:self.dBaseNum]];
+  }
+  [self.unknownFields writeDescriptionTo:output withIndent:indent];
+}
+- (BOOL) isEqual:(id)other {
+  if (other == self) {
+    return YES;
+  }
+  if (![other isKindOfClass:[CSAddCreditLeagueCoinRequest class]]) {
+    return NO;
+  }
+  CSAddCreditLeagueCoinRequest *otherMessage = other;
+  return
+      self.hasLUuid == otherMessage.hasLUuid &&
+      (!self.hasLUuid || self.lUuid == otherMessage.lUuid) &&
+      self.hasLLeaguId == otherMessage.hasLLeaguId &&
+      (!self.hasLLeaguId || self.lLeaguId == otherMessage.lLeaguId) &&
+      self.hasLClubId == otherMessage.hasLClubId &&
+      (!self.hasLClubId || self.lClubId == otherMessage.lClubId) &&
+      self.hasDBaseNum == otherMessage.hasDBaseNum &&
+      (!self.hasDBaseNum || self.dBaseNum == otherMessage.dBaseNum) &&
+      (self.unknownFields == otherMessage.unknownFields || (self.unknownFields != nil && [self.unknownFields isEqual:otherMessage.unknownFields]));
+}
+- (NSUInteger) hash {
+  __block NSUInteger hashCode = 7;
+  if (self.hasLUuid) {
+    hashCode = hashCode * 31 + [[NSNumber numberWithLongLong:self.lUuid] hash];
+  }
+  if (self.hasLLeaguId) {
+    hashCode = hashCode * 31 + [[NSNumber numberWithLongLong:self.lLeaguId] hash];
+  }
+  if (self.hasLClubId) {
+    hashCode = hashCode * 31 + [[NSNumber numberWithLongLong:self.lClubId] hash];
+  }
+  if (self.hasDBaseNum) {
+    hashCode = hashCode * 31 + [[NSNumber numberWithDouble:self.dBaseNum] hash];
+  }
+  hashCode = hashCode * 31 + [self.unknownFields hash];
+  return hashCode;
+}
+@end
+
+@interface CSAddCreditLeagueCoinRequestBuilder()
+@property (strong) CSAddCreditLeagueCoinRequest* result;
+@end
+
+@implementation CSAddCreditLeagueCoinRequestBuilder
+@synthesize result;
+- (id) init {
+  if ((self = [super init])) {
+    self.result = [[CSAddCreditLeagueCoinRequest alloc] init];
+  }
+  return self;
+}
+- (PBGeneratedMessage*) internalGetResult {
+  return result;
+}
+- (CSAddCreditLeagueCoinRequestBuilder*) clear {
+  self.result = [[CSAddCreditLeagueCoinRequest alloc] init];
+  return self;
+}
+- (CSAddCreditLeagueCoinRequestBuilder*) clone {
+  return [CSAddCreditLeagueCoinRequest builderWithPrototype:result];
+}
+- (CSAddCreditLeagueCoinRequest*) defaultInstance {
+  return [CSAddCreditLeagueCoinRequest defaultInstance];
+}
+- (CSAddCreditLeagueCoinRequest*) build {
+  [self checkInitialized];
+  return [self buildPartial];
+}
+- (CSAddCreditLeagueCoinRequest*) buildPartial {
+  CSAddCreditLeagueCoinRequest* returnMe = result;
+  self.result = nil;
+  return returnMe;
+}
+- (CSAddCreditLeagueCoinRequestBuilder*) mergeFrom:(CSAddCreditLeagueCoinRequest*) other {
+  if (other == [CSAddCreditLeagueCoinRequest defaultInstance]) {
+    return self;
+  }
+  if (other.hasLUuid) {
+    [self setLUuid:other.lUuid];
+  }
+  if (other.hasLLeaguId) {
+    [self setLLeaguId:other.lLeaguId];
+  }
+  if (other.hasLClubId) {
+    [self setLClubId:other.lClubId];
+  }
+  if (other.hasDBaseNum) {
+    [self setDBaseNum:other.dBaseNum];
+  }
+  [self mergeUnknownFields:other.unknownFields];
+  return self;
+}
+- (CSAddCreditLeagueCoinRequestBuilder*) mergeFromCodedInputStream:(PBCodedInputStream*) input {
+  return [self mergeFromCodedInputStream:input extensionRegistry:[PBExtensionRegistry emptyRegistry]];
+}
+- (CSAddCreditLeagueCoinRequestBuilder*) mergeFromCodedInputStream:(PBCodedInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry {
+  PBUnknownFieldSetBuilder* unknownFields = [PBUnknownFieldSet builderWithUnknownFields:self.unknownFields];
+  while (YES) {
+    SInt32 tag = [input readTag];
+    switch (tag) {
+      case 0:
+        [self setUnknownFields:[unknownFields build]];
+        return self;
+      default: {
+        if (![self parseUnknownField:input unknownFields:unknownFields extensionRegistry:extensionRegistry tag:tag]) {
+          [self setUnknownFields:[unknownFields build]];
+          return self;
+        }
+        break;
+      }
+      case 8: {
+        [self setLUuid:[input readInt64]];
+        break;
+      }
+      case 16: {
+        [self setLLeaguId:[input readInt64]];
+        break;
+      }
+      case 24: {
+        [self setLClubId:[input readInt64]];
+        break;
+      }
+      case 33: {
+        [self setDBaseNum:[input readDouble]];
+        break;
+      }
+    }
+  }
+}
+- (BOOL) hasLUuid {
+  return result.hasLUuid;
+}
+- (SInt64) lUuid {
+  return result.lUuid;
+}
+- (CSAddCreditLeagueCoinRequestBuilder*) setLUuid:(SInt64) value {
+  result.hasLUuid = YES;
+  result.lUuid = value;
+  return self;
+}
+- (CSAddCreditLeagueCoinRequestBuilder*) clearLUuid {
+  result.hasLUuid = NO;
+  result.lUuid = 0L;
+  return self;
+}
+- (BOOL) hasLLeaguId {
+  return result.hasLLeaguId;
+}
+- (SInt64) lLeaguId {
+  return result.lLeaguId;
+}
+- (CSAddCreditLeagueCoinRequestBuilder*) setLLeaguId:(SInt64) value {
+  result.hasLLeaguId = YES;
+  result.lLeaguId = value;
+  return self;
+}
+- (CSAddCreditLeagueCoinRequestBuilder*) clearLLeaguId {
+  result.hasLLeaguId = NO;
+  result.lLeaguId = 0L;
+  return self;
+}
+- (BOOL) hasLClubId {
+  return result.hasLClubId;
+}
+- (SInt64) lClubId {
+  return result.lClubId;
+}
+- (CSAddCreditLeagueCoinRequestBuilder*) setLClubId:(SInt64) value {
+  result.hasLClubId = YES;
+  result.lClubId = value;
+  return self;
+}
+- (CSAddCreditLeagueCoinRequestBuilder*) clearLClubId {
+  result.hasLClubId = NO;
+  result.lClubId = 0L;
+  return self;
+}
+- (BOOL) hasDBaseNum {
+  return result.hasDBaseNum;
+}
+- (Float64) dBaseNum {
+  return result.dBaseNum;
+}
+- (CSAddCreditLeagueCoinRequestBuilder*) setDBaseNum:(Float64) value {
+  result.hasDBaseNum = YES;
+  result.dBaseNum = value;
+  return self;
+}
+- (CSAddCreditLeagueCoinRequestBuilder*) clearDBaseNum {
+  result.hasDBaseNum = NO;
+  result.dBaseNum = 0;
+  return self;
+}
+@end
+
+@interface SCAddCreditLeagueCoinResponse ()
+@property ERROR_CODE_TYPE eErrCode;
+@property SInt64 lLeagueId;
+@property SInt64 lClubId;
+@property SInt64 lUuid;
+@property Float64 dCredit;
+@property SInt64 lDiamonds;
+@end
+
+@implementation SCAddCreditLeagueCoinResponse
+
+- (BOOL) hasEErrCode {
+  return !!hasEErrCode_;
+}
+- (void) setHasEErrCode:(BOOL) value_ {
+  hasEErrCode_ = !!value_;
+}
+@synthesize eErrCode;
+- (BOOL) hasLLeagueId {
+  return !!hasLLeagueId_;
+}
+- (void) setHasLLeagueId:(BOOL) value_ {
+  hasLLeagueId_ = !!value_;
+}
+@synthesize lLeagueId;
+- (BOOL) hasLClubId {
+  return !!hasLClubId_;
+}
+- (void) setHasLClubId:(BOOL) value_ {
+  hasLClubId_ = !!value_;
+}
+@synthesize lClubId;
+- (BOOL) hasLUuid {
+  return !!hasLUuid_;
+}
+- (void) setHasLUuid:(BOOL) value_ {
+  hasLUuid_ = !!value_;
+}
+@synthesize lUuid;
+- (BOOL) hasDCredit {
+  return !!hasDCredit_;
+}
+- (void) setHasDCredit:(BOOL) value_ {
+  hasDCredit_ = !!value_;
+}
+@synthesize dCredit;
+- (BOOL) hasLDiamonds {
+  return !!hasLDiamonds_;
+}
+- (void) setHasLDiamonds:(BOOL) value_ {
+  hasLDiamonds_ = !!value_;
+}
+@synthesize lDiamonds;
+- (id) init {
+  if ((self = [super init])) {
+    self.eErrCode = ERROR_CODE_TYPEErrorCodeTypeSuccess;
+    self.lLeagueId = 0L;
+    self.lClubId = 0L;
+    self.lUuid = 0L;
+    self.dCredit = 0;
+    self.lDiamonds = 0L;
+  }
+  return self;
+}
+static SCAddCreditLeagueCoinResponse* defaultSCAddCreditLeagueCoinResponseInstance = nil;
++ (void) initialize {
+  if (self == [SCAddCreditLeagueCoinResponse class]) {
+    defaultSCAddCreditLeagueCoinResponseInstance = [[SCAddCreditLeagueCoinResponse alloc] init];
+  }
+}
++ (SCAddCreditLeagueCoinResponse*) defaultInstance {
+  return defaultSCAddCreditLeagueCoinResponseInstance;
+}
+- (SCAddCreditLeagueCoinResponse*) defaultInstance {
+  return defaultSCAddCreditLeagueCoinResponseInstance;
+}
+- (BOOL) isInitialized {
+  if (!self.hasEErrCode) {
+    return NO;
+  }
+  return YES;
+}
+- (void) writeToCodedOutputStream:(PBCodedOutputStream*) output {
+  if (self.hasEErrCode) {
+    [output writeEnum:1 value:self.eErrCode];
+  }
+  if (self.hasLLeagueId) {
+    [output writeInt64:2 value:self.lLeagueId];
+  }
+  if (self.hasLClubId) {
+    [output writeInt64:3 value:self.lClubId];
+  }
+  if (self.hasLUuid) {
+    [output writeInt64:4 value:self.lUuid];
+  }
+  if (self.hasDCredit) {
+    [output writeDouble:5 value:self.dCredit];
+  }
+  if (self.hasLDiamonds) {
+    [output writeInt64:6 value:self.lDiamonds];
+  }
+  [self.unknownFields writeToCodedOutputStream:output];
+}
+- (SInt32) serializedSize {
+  __block SInt32 size_ = memoizedSerializedSize;
+  if (size_ != -1) {
+    return size_;
+  }
+
+  size_ = 0;
+  if (self.hasEErrCode) {
+    size_ += computeEnumSize(1, self.eErrCode);
+  }
+  if (self.hasLLeagueId) {
+    size_ += computeInt64Size(2, self.lLeagueId);
+  }
+  if (self.hasLClubId) {
+    size_ += computeInt64Size(3, self.lClubId);
+  }
+  if (self.hasLUuid) {
+    size_ += computeInt64Size(4, self.lUuid);
+  }
+  if (self.hasDCredit) {
+    size_ += computeDoubleSize(5, self.dCredit);
+  }
+  if (self.hasLDiamonds) {
+    size_ += computeInt64Size(6, self.lDiamonds);
+  }
+  size_ += self.unknownFields.serializedSize;
+  memoizedSerializedSize = size_;
+  return size_;
+}
++ (SCAddCreditLeagueCoinResponse*) parseFromData:(NSData*) data {
+  return (SCAddCreditLeagueCoinResponse*)[[[SCAddCreditLeagueCoinResponse builder] mergeFromData:data] build];
+}
++ (SCAddCreditLeagueCoinResponse*) parseFromData:(NSData*) data extensionRegistry:(PBExtensionRegistry*) extensionRegistry {
+  return (SCAddCreditLeagueCoinResponse*)[[[SCAddCreditLeagueCoinResponse builder] mergeFromData:data extensionRegistry:extensionRegistry] build];
+}
++ (SCAddCreditLeagueCoinResponse*) parseFromInputStream:(NSInputStream*) input {
+  return (SCAddCreditLeagueCoinResponse*)[[[SCAddCreditLeagueCoinResponse builder] mergeFromInputStream:input] build];
+}
++ (SCAddCreditLeagueCoinResponse*) parseFromInputStream:(NSInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry {
+  return (SCAddCreditLeagueCoinResponse*)[[[SCAddCreditLeagueCoinResponse builder] mergeFromInputStream:input extensionRegistry:extensionRegistry] build];
+}
++ (SCAddCreditLeagueCoinResponse*) parseFromCodedInputStream:(PBCodedInputStream*) input {
+  return (SCAddCreditLeagueCoinResponse*)[[[SCAddCreditLeagueCoinResponse builder] mergeFromCodedInputStream:input] build];
+}
++ (SCAddCreditLeagueCoinResponse*) parseFromCodedInputStream:(PBCodedInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry {
+  return (SCAddCreditLeagueCoinResponse*)[[[SCAddCreditLeagueCoinResponse builder] mergeFromCodedInputStream:input extensionRegistry:extensionRegistry] build];
+}
++ (SCAddCreditLeagueCoinResponseBuilder*) builder {
+  return [[SCAddCreditLeagueCoinResponseBuilder alloc] init];
+}
++ (SCAddCreditLeagueCoinResponseBuilder*) builderWithPrototype:(SCAddCreditLeagueCoinResponse*) prototype {
+  return [[SCAddCreditLeagueCoinResponse builder] mergeFrom:prototype];
+}
+- (SCAddCreditLeagueCoinResponseBuilder*) builder {
+  return [SCAddCreditLeagueCoinResponse builder];
+}
+- (SCAddCreditLeagueCoinResponseBuilder*) toBuilder {
+  return [SCAddCreditLeagueCoinResponse builderWithPrototype:self];
+}
+- (void) writeDescriptionTo:(NSMutableString*) output withIndent:(NSString*) indent {
+  if (self.hasEErrCode) {
+    [output appendFormat:@"%@%@: %d\n", indent, @"eErrCode", self.eErrCode];
+  }
+  if (self.hasLLeagueId) {
+    [output appendFormat:@"%@%@: %@\n", indent, @"lLeagueId", [NSNumber numberWithLongLong:self.lLeagueId]];
+  }
+  if (self.hasLClubId) {
+    [output appendFormat:@"%@%@: %@\n", indent, @"lClubId", [NSNumber numberWithLongLong:self.lClubId]];
+  }
+  if (self.hasLUuid) {
+    [output appendFormat:@"%@%@: %@\n", indent, @"lUuid", [NSNumber numberWithLongLong:self.lUuid]];
+  }
+  if (self.hasDCredit) {
+    [output appendFormat:@"%@%@: %@\n", indent, @"dCredit", [NSNumber numberWithDouble:self.dCredit]];
+  }
+  if (self.hasLDiamonds) {
+    [output appendFormat:@"%@%@: %@\n", indent, @"lDiamonds", [NSNumber numberWithLongLong:self.lDiamonds]];
+  }
+  [self.unknownFields writeDescriptionTo:output withIndent:indent];
+}
+- (BOOL) isEqual:(id)other {
+  if (other == self) {
+    return YES;
+  }
+  if (![other isKindOfClass:[SCAddCreditLeagueCoinResponse class]]) {
+    return NO;
+  }
+  SCAddCreditLeagueCoinResponse *otherMessage = other;
+  return
+      self.hasEErrCode == otherMessage.hasEErrCode &&
+      (!self.hasEErrCode || self.eErrCode == otherMessage.eErrCode) &&
+      self.hasLLeagueId == otherMessage.hasLLeagueId &&
+      (!self.hasLLeagueId || self.lLeagueId == otherMessage.lLeagueId) &&
+      self.hasLClubId == otherMessage.hasLClubId &&
+      (!self.hasLClubId || self.lClubId == otherMessage.lClubId) &&
+      self.hasLUuid == otherMessage.hasLUuid &&
+      (!self.hasLUuid || self.lUuid == otherMessage.lUuid) &&
+      self.hasDCredit == otherMessage.hasDCredit &&
+      (!self.hasDCredit || self.dCredit == otherMessage.dCredit) &&
+      self.hasLDiamonds == otherMessage.hasLDiamonds &&
+      (!self.hasLDiamonds || self.lDiamonds == otherMessage.lDiamonds) &&
+      (self.unknownFields == otherMessage.unknownFields || (self.unknownFields != nil && [self.unknownFields isEqual:otherMessage.unknownFields]));
+}
+- (NSUInteger) hash {
+  __block NSUInteger hashCode = 7;
+  if (self.hasEErrCode) {
+    hashCode = hashCode * 31 + self.eErrCode;
+  }
+  if (self.hasLLeagueId) {
+    hashCode = hashCode * 31 + [[NSNumber numberWithLongLong:self.lLeagueId] hash];
+  }
+  if (self.hasLClubId) {
+    hashCode = hashCode * 31 + [[NSNumber numberWithLongLong:self.lClubId] hash];
+  }
+  if (self.hasLUuid) {
+    hashCode = hashCode * 31 + [[NSNumber numberWithLongLong:self.lUuid] hash];
+  }
+  if (self.hasDCredit) {
+    hashCode = hashCode * 31 + [[NSNumber numberWithDouble:self.dCredit] hash];
+  }
+  if (self.hasLDiamonds) {
+    hashCode = hashCode * 31 + [[NSNumber numberWithLongLong:self.lDiamonds] hash];
+  }
+  hashCode = hashCode * 31 + [self.unknownFields hash];
+  return hashCode;
+}
+@end
+
+@interface SCAddCreditLeagueCoinResponseBuilder()
+@property (strong) SCAddCreditLeagueCoinResponse* result;
+@end
+
+@implementation SCAddCreditLeagueCoinResponseBuilder
+@synthesize result;
+- (id) init {
+  if ((self = [super init])) {
+    self.result = [[SCAddCreditLeagueCoinResponse alloc] init];
+  }
+  return self;
+}
+- (PBGeneratedMessage*) internalGetResult {
+  return result;
+}
+- (SCAddCreditLeagueCoinResponseBuilder*) clear {
+  self.result = [[SCAddCreditLeagueCoinResponse alloc] init];
+  return self;
+}
+- (SCAddCreditLeagueCoinResponseBuilder*) clone {
+  return [SCAddCreditLeagueCoinResponse builderWithPrototype:result];
+}
+- (SCAddCreditLeagueCoinResponse*) defaultInstance {
+  return [SCAddCreditLeagueCoinResponse defaultInstance];
+}
+- (SCAddCreditLeagueCoinResponse*) build {
+  [self checkInitialized];
+  return [self buildPartial];
+}
+- (SCAddCreditLeagueCoinResponse*) buildPartial {
+  SCAddCreditLeagueCoinResponse* returnMe = result;
+  self.result = nil;
+  return returnMe;
+}
+- (SCAddCreditLeagueCoinResponseBuilder*) mergeFrom:(SCAddCreditLeagueCoinResponse*) other {
+  if (other == [SCAddCreditLeagueCoinResponse defaultInstance]) {
+    return self;
+  }
+  if (other.hasEErrCode) {
+    [self setEErrCode:other.eErrCode];
+  }
+  if (other.hasLLeagueId) {
+    [self setLLeagueId:other.lLeagueId];
+  }
+  if (other.hasLClubId) {
+    [self setLClubId:other.lClubId];
+  }
+  if (other.hasLUuid) {
+    [self setLUuid:other.lUuid];
+  }
+  if (other.hasDCredit) {
+    [self setDCredit:other.dCredit];
+  }
+  if (other.hasLDiamonds) {
+    [self setLDiamonds:other.lDiamonds];
+  }
+  [self mergeUnknownFields:other.unknownFields];
+  return self;
+}
+- (SCAddCreditLeagueCoinResponseBuilder*) mergeFromCodedInputStream:(PBCodedInputStream*) input {
+  return [self mergeFromCodedInputStream:input extensionRegistry:[PBExtensionRegistry emptyRegistry]];
+}
+- (SCAddCreditLeagueCoinResponseBuilder*) mergeFromCodedInputStream:(PBCodedInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry {
+  PBUnknownFieldSetBuilder* unknownFields = [PBUnknownFieldSet builderWithUnknownFields:self.unknownFields];
+  while (YES) {
+    SInt32 tag = [input readTag];
+    switch (tag) {
+      case 0:
+        [self setUnknownFields:[unknownFields build]];
+        return self;
+      default: {
+        if (![self parseUnknownField:input unknownFields:unknownFields extensionRegistry:extensionRegistry tag:tag]) {
+          [self setUnknownFields:[unknownFields build]];
+          return self;
+        }
+        break;
+      }
+      case 8: {
+        ERROR_CODE_TYPE value = (ERROR_CODE_TYPE)[input readEnum];
+        if (ERROR_CODE_TYPEIsValidValue(value)) {
+          [self setEErrCode:value];
+        } else {
+          [unknownFields mergeVarintField:1 value:value];
+        }
+        break;
+      }
+      case 16: {
+        [self setLLeagueId:[input readInt64]];
+        break;
+      }
+      case 24: {
+        [self setLClubId:[input readInt64]];
+        break;
+      }
+      case 32: {
+        [self setLUuid:[input readInt64]];
+        break;
+      }
+      case 41: {
+        [self setDCredit:[input readDouble]];
+        break;
+      }
+      case 48: {
+        [self setLDiamonds:[input readInt64]];
+        break;
+      }
+    }
+  }
+}
+- (BOOL) hasEErrCode {
+  return result.hasEErrCode;
+}
+- (ERROR_CODE_TYPE) eErrCode {
+  return result.eErrCode;
+}
+- (SCAddCreditLeagueCoinResponseBuilder*) setEErrCode:(ERROR_CODE_TYPE) value {
+  result.hasEErrCode = YES;
+  result.eErrCode = value;
+  return self;
+}
+- (SCAddCreditLeagueCoinResponseBuilder*) clearEErrCode {
+  result.hasEErrCode = NO;
+  result.eErrCode = ERROR_CODE_TYPEErrorCodeTypeSuccess;
+  return self;
+}
+- (BOOL) hasLLeagueId {
+  return result.hasLLeagueId;
+}
+- (SInt64) lLeagueId {
+  return result.lLeagueId;
+}
+- (SCAddCreditLeagueCoinResponseBuilder*) setLLeagueId:(SInt64) value {
+  result.hasLLeagueId = YES;
+  result.lLeagueId = value;
+  return self;
+}
+- (SCAddCreditLeagueCoinResponseBuilder*) clearLLeagueId {
+  result.hasLLeagueId = NO;
+  result.lLeagueId = 0L;
+  return self;
+}
+- (BOOL) hasLClubId {
+  return result.hasLClubId;
+}
+- (SInt64) lClubId {
+  return result.lClubId;
+}
+- (SCAddCreditLeagueCoinResponseBuilder*) setLClubId:(SInt64) value {
+  result.hasLClubId = YES;
+  result.lClubId = value;
+  return self;
+}
+- (SCAddCreditLeagueCoinResponseBuilder*) clearLClubId {
+  result.hasLClubId = NO;
+  result.lClubId = 0L;
+  return self;
+}
+- (BOOL) hasLUuid {
+  return result.hasLUuid;
+}
+- (SInt64) lUuid {
+  return result.lUuid;
+}
+- (SCAddCreditLeagueCoinResponseBuilder*) setLUuid:(SInt64) value {
+  result.hasLUuid = YES;
+  result.lUuid = value;
+  return self;
+}
+- (SCAddCreditLeagueCoinResponseBuilder*) clearLUuid {
+  result.hasLUuid = NO;
+  result.lUuid = 0L;
+  return self;
+}
+- (BOOL) hasDCredit {
+  return result.hasDCredit;
+}
+- (Float64) dCredit {
+  return result.dCredit;
+}
+- (SCAddCreditLeagueCoinResponseBuilder*) setDCredit:(Float64) value {
+  result.hasDCredit = YES;
+  result.dCredit = value;
+  return self;
+}
+- (SCAddCreditLeagueCoinResponseBuilder*) clearDCredit {
+  result.hasDCredit = NO;
+  result.dCredit = 0;
+  return self;
+}
+- (BOOL) hasLDiamonds {
+  return result.hasLDiamonds;
+}
+- (SInt64) lDiamonds {
+  return result.lDiamonds;
+}
+- (SCAddCreditLeagueCoinResponseBuilder*) setLDiamonds:(SInt64) value {
+  result.hasLDiamonds = YES;
+  result.lDiamonds = value;
+  return self;
+}
+- (SCAddCreditLeagueCoinResponseBuilder*) clearLDiamonds {
+  result.hasLDiamonds = NO;
+  result.lDiamonds = 0L;
+  return self;
+}
+@end
+
 
 // @@protoc_insertion_point(global_scope)

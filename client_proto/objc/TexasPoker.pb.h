@@ -2265,11 +2265,13 @@ BOOL INSURANCE_STATUSIsValidValue(INSURANCE_STATUS value);
 
 @interface GlobalDefaultSettingInfoNet : PBGeneratedMessage {
 @private
+  BOOL hasLCoinToCreditBaseNum_:1;
   BOOL hasIFavoriteNum_:1;
   BOOL hasBInsurance_:1;
   BOOL hasBMtt_:1;
   BOOL hasIBillNumsPerpage_:1;
   BOOL hasBHasSg_:1;
+  SInt64 lCoinToCreditBaseNum;
   SInt32 iFavoriteNum;
   SInt32 bInsurance;
   SInt32 bMtt;
@@ -2282,12 +2284,14 @@ BOOL INSURANCE_STATUSIsValidValue(INSURANCE_STATUS value);
 - (BOOL) hasBMtt;
 - (BOOL) hasIBillNumsPerpage;
 - (BOOL) hasBHasSg;
+- (BOOL) hasLCoinToCreditBaseNum;
 @property (readonly) SInt32 iFavoriteNum;
 @property (readonly) SInt32 bInsurance;
 @property (readonly) SInt32 bMtt;
 @property (readonly) SInt32 iBillNumsPerpage;
 @property (readonly) SInt32 bHasSg;
 @property (readonly, strong) PBArray * vOnSaleCasualGameList;
+@property (readonly) SInt64 lCoinToCreditBaseNum;
 - (SInt32)vOnSaleCasualGameListAtIndex:(NSUInteger)index;
 
 + (GlobalDefaultSettingInfoNet*) defaultInstance;
@@ -2356,6 +2360,11 @@ BOOL INSURANCE_STATUSIsValidValue(INSURANCE_STATUS value);
 - (GlobalDefaultSettingInfoNetBuilder *)setVOnSaleCasualGameListArray:(NSArray *)array;
 - (GlobalDefaultSettingInfoNetBuilder *)setVOnSaleCasualGameListValues:(const SInt32 *)values count:(NSUInteger)count;
 - (GlobalDefaultSettingInfoNetBuilder *)clearVOnSaleCasualGameList;
+
+- (BOOL) hasLCoinToCreditBaseNum;
+- (SInt64) lCoinToCreditBaseNum;
+- (GlobalDefaultSettingInfoNetBuilder*) setLCoinToCreditBaseNum:(SInt64) value;
+- (GlobalDefaultSettingInfoNetBuilder*) clearLCoinToCreditBaseNum;
 @end
 
 @interface CSRegister : PBGeneratedMessage {

@@ -40,6 +40,8 @@
 @class CSAddClubFundBuilder;
 @class CSAddClubMaxMember;
 @class CSAddClubMaxMemberBuilder;
+@class CSAddCreditLeagueCoinRequest;
+@class CSAddCreditLeagueCoinRequestBuilder;
 @class CSAddLeagueMaxMember;
 @class CSAddLeagueMaxMemberBuilder;
 @class CSBuyBuyInV2;
@@ -614,6 +616,8 @@
 @class SCAddClubFundRspBuilder;
 @class SCAddClubMaxMemberRsp;
 @class SCAddClubMaxMemberRspBuilder;
+@class SCAddCreditLeagueCoinResponse;
+@class SCAddCreditLeagueCoinResponseBuilder;
 @class SCAddLeagueMaxMemberRsp;
 @class SCAddLeagueMaxMemberRspBuilder;
 @class SCBuyBuyInV2Rsp;
@@ -8526,6 +8530,176 @@ BOOL CREDIT_MSG_TYPEIsValidValue(CREDIT_MSG_TYPE value);
 - (SCUpdateClubUserStatusRspBuilder*) setStClubUserCrditInfoBuilder:(ClubUserCrditInfoBuilder*) builderForValue;
 - (SCUpdateClubUserStatusRspBuilder*) mergeStClubUserCrditInfo:(ClubUserCrditInfo*) value;
 - (SCUpdateClubUserStatusRspBuilder*) clearStClubUserCrditInfo;
+@end
+
+@interface CSAddCreditLeagueCoinRequest : PBGeneratedMessage {
+@private
+  BOOL hasDBaseNum_:1;
+  BOOL hasLUuid_:1;
+  BOOL hasLLeaguId_:1;
+  BOOL hasLClubId_:1;
+  Float64 dBaseNum;
+  SInt64 lUuid;
+  SInt64 lLeaguId;
+  SInt64 lClubId;
+}
+- (BOOL) hasLUuid;
+- (BOOL) hasLLeaguId;
+- (BOOL) hasLClubId;
+- (BOOL) hasDBaseNum;
+@property (readonly) SInt64 lUuid;
+@property (readonly) SInt64 lLeaguId;
+@property (readonly) SInt64 lClubId;
+@property (readonly) Float64 dBaseNum;
+
++ (CSAddCreditLeagueCoinRequest*) defaultInstance;
+- (CSAddCreditLeagueCoinRequest*) defaultInstance;
+
+- (BOOL) isInitialized;
+- (void) writeToCodedOutputStream:(PBCodedOutputStream*) output;
+- (CSAddCreditLeagueCoinRequestBuilder*) builder;
++ (CSAddCreditLeagueCoinRequestBuilder*) builder;
++ (CSAddCreditLeagueCoinRequestBuilder*) builderWithPrototype:(CSAddCreditLeagueCoinRequest*) prototype;
+- (CSAddCreditLeagueCoinRequestBuilder*) toBuilder;
+
++ (CSAddCreditLeagueCoinRequest*) parseFromData:(NSData*) data;
++ (CSAddCreditLeagueCoinRequest*) parseFromData:(NSData*) data extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
++ (CSAddCreditLeagueCoinRequest*) parseFromInputStream:(NSInputStream*) input;
++ (CSAddCreditLeagueCoinRequest*) parseFromInputStream:(NSInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
++ (CSAddCreditLeagueCoinRequest*) parseFromCodedInputStream:(PBCodedInputStream*) input;
++ (CSAddCreditLeagueCoinRequest*) parseFromCodedInputStream:(PBCodedInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
+@end
+
+@interface CSAddCreditLeagueCoinRequestBuilder : PBGeneratedMessageBuilder {
+@private
+  CSAddCreditLeagueCoinRequest* result;
+}
+
+- (CSAddCreditLeagueCoinRequest*) defaultInstance;
+
+- (CSAddCreditLeagueCoinRequestBuilder*) clear;
+- (CSAddCreditLeagueCoinRequestBuilder*) clone;
+
+- (CSAddCreditLeagueCoinRequest*) build;
+- (CSAddCreditLeagueCoinRequest*) buildPartial;
+
+- (CSAddCreditLeagueCoinRequestBuilder*) mergeFrom:(CSAddCreditLeagueCoinRequest*) other;
+- (CSAddCreditLeagueCoinRequestBuilder*) mergeFromCodedInputStream:(PBCodedInputStream*) input;
+- (CSAddCreditLeagueCoinRequestBuilder*) mergeFromCodedInputStream:(PBCodedInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
+
+- (BOOL) hasLUuid;
+- (SInt64) lUuid;
+- (CSAddCreditLeagueCoinRequestBuilder*) setLUuid:(SInt64) value;
+- (CSAddCreditLeagueCoinRequestBuilder*) clearLUuid;
+
+- (BOOL) hasLLeaguId;
+- (SInt64) lLeaguId;
+- (CSAddCreditLeagueCoinRequestBuilder*) setLLeaguId:(SInt64) value;
+- (CSAddCreditLeagueCoinRequestBuilder*) clearLLeaguId;
+
+- (BOOL) hasLClubId;
+- (SInt64) lClubId;
+- (CSAddCreditLeagueCoinRequestBuilder*) setLClubId:(SInt64) value;
+- (CSAddCreditLeagueCoinRequestBuilder*) clearLClubId;
+
+- (BOOL) hasDBaseNum;
+- (Float64) dBaseNum;
+- (CSAddCreditLeagueCoinRequestBuilder*) setDBaseNum:(Float64) value;
+- (CSAddCreditLeagueCoinRequestBuilder*) clearDBaseNum;
+@end
+
+@interface SCAddCreditLeagueCoinResponse : PBGeneratedMessage {
+@private
+  BOOL hasDCredit_:1;
+  BOOL hasLLeagueId_:1;
+  BOOL hasLClubId_:1;
+  BOOL hasLUuid_:1;
+  BOOL hasLDiamonds_:1;
+  BOOL hasEErrCode_:1;
+  Float64 dCredit;
+  SInt64 lLeagueId;
+  SInt64 lClubId;
+  SInt64 lUuid;
+  SInt64 lDiamonds;
+  ERROR_CODE_TYPE eErrCode;
+}
+- (BOOL) hasEErrCode;
+- (BOOL) hasLLeagueId;
+- (BOOL) hasLClubId;
+- (BOOL) hasLUuid;
+- (BOOL) hasDCredit;
+- (BOOL) hasLDiamonds;
+@property (readonly) ERROR_CODE_TYPE eErrCode;
+@property (readonly) SInt64 lLeagueId;
+@property (readonly) SInt64 lClubId;
+@property (readonly) SInt64 lUuid;
+@property (readonly) Float64 dCredit;
+@property (readonly) SInt64 lDiamonds;
+
++ (SCAddCreditLeagueCoinResponse*) defaultInstance;
+- (SCAddCreditLeagueCoinResponse*) defaultInstance;
+
+- (BOOL) isInitialized;
+- (void) writeToCodedOutputStream:(PBCodedOutputStream*) output;
+- (SCAddCreditLeagueCoinResponseBuilder*) builder;
++ (SCAddCreditLeagueCoinResponseBuilder*) builder;
++ (SCAddCreditLeagueCoinResponseBuilder*) builderWithPrototype:(SCAddCreditLeagueCoinResponse*) prototype;
+- (SCAddCreditLeagueCoinResponseBuilder*) toBuilder;
+
++ (SCAddCreditLeagueCoinResponse*) parseFromData:(NSData*) data;
++ (SCAddCreditLeagueCoinResponse*) parseFromData:(NSData*) data extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
++ (SCAddCreditLeagueCoinResponse*) parseFromInputStream:(NSInputStream*) input;
++ (SCAddCreditLeagueCoinResponse*) parseFromInputStream:(NSInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
++ (SCAddCreditLeagueCoinResponse*) parseFromCodedInputStream:(PBCodedInputStream*) input;
++ (SCAddCreditLeagueCoinResponse*) parseFromCodedInputStream:(PBCodedInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
+@end
+
+@interface SCAddCreditLeagueCoinResponseBuilder : PBGeneratedMessageBuilder {
+@private
+  SCAddCreditLeagueCoinResponse* result;
+}
+
+- (SCAddCreditLeagueCoinResponse*) defaultInstance;
+
+- (SCAddCreditLeagueCoinResponseBuilder*) clear;
+- (SCAddCreditLeagueCoinResponseBuilder*) clone;
+
+- (SCAddCreditLeagueCoinResponse*) build;
+- (SCAddCreditLeagueCoinResponse*) buildPartial;
+
+- (SCAddCreditLeagueCoinResponseBuilder*) mergeFrom:(SCAddCreditLeagueCoinResponse*) other;
+- (SCAddCreditLeagueCoinResponseBuilder*) mergeFromCodedInputStream:(PBCodedInputStream*) input;
+- (SCAddCreditLeagueCoinResponseBuilder*) mergeFromCodedInputStream:(PBCodedInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
+
+- (BOOL) hasEErrCode;
+- (ERROR_CODE_TYPE) eErrCode;
+- (SCAddCreditLeagueCoinResponseBuilder*) setEErrCode:(ERROR_CODE_TYPE) value;
+- (SCAddCreditLeagueCoinResponseBuilder*) clearEErrCode;
+
+- (BOOL) hasLLeagueId;
+- (SInt64) lLeagueId;
+- (SCAddCreditLeagueCoinResponseBuilder*) setLLeagueId:(SInt64) value;
+- (SCAddCreditLeagueCoinResponseBuilder*) clearLLeagueId;
+
+- (BOOL) hasLClubId;
+- (SInt64) lClubId;
+- (SCAddCreditLeagueCoinResponseBuilder*) setLClubId:(SInt64) value;
+- (SCAddCreditLeagueCoinResponseBuilder*) clearLClubId;
+
+- (BOOL) hasLUuid;
+- (SInt64) lUuid;
+- (SCAddCreditLeagueCoinResponseBuilder*) setLUuid:(SInt64) value;
+- (SCAddCreditLeagueCoinResponseBuilder*) clearLUuid;
+
+- (BOOL) hasDCredit;
+- (Float64) dCredit;
+- (SCAddCreditLeagueCoinResponseBuilder*) setDCredit:(Float64) value;
+- (SCAddCreditLeagueCoinResponseBuilder*) clearDCredit;
+
+- (BOOL) hasLDiamonds;
+- (SInt64) lDiamonds;
+- (SCAddCreditLeagueCoinResponseBuilder*) setLDiamonds:(SInt64) value;
+- (SCAddCreditLeagueCoinResponseBuilder*) clearLDiamonds;
 @end
 
 
