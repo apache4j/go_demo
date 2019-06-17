@@ -1637,6 +1637,7 @@ message setCrbRoomStartResponse{
 
 message UpdateUserCreditInGameAckRequest{
      optional string msgkey= 1;                                     //消息id
+     optional int64 lClubID= 2;                                     //club
 }
 
 message UpdateUserCreditInGameAckResponse{
