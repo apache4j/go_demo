@@ -384,6 +384,15 @@ message DebugOfcGameRoomInfoResponse{
     repeated int32 vCards = 3; //当前手系统牌面
 };
 
+// 结束全部房间
+message CancelAllGameRoomRequest{
+    optional int64 now = 1;                                         //
+}
+
+message CancelAllGameRoomResponse{
+
+}
+
 service OfcGameService {
     rpc createQuickOfcGameRoom(CreateQuickOfcGameRoomRequest) returns (CreateQuickOfcGameRoomResponse);
     rpc enterQuickOfcGameRoom(EnterQuickOfcGameRoomRequest) returns (EnterQuickOfcGameRoomResponse);
@@ -422,6 +431,7 @@ service OfcGameService {
     rpc useDelayItem(UseDelayItemRequest) returns (UseDelayItemResponse);
 
     rpc debugOfcGameRoomInfo(DebugOfcGameRoomInfoRequest) returns (DebugOfcGameRoomInfoResponse);
+    rpc cancelAllGameRoom(CancelAllGameRoomRequest) returns (CancelAllGameRoomResponse);
 };
 
 option java_generic_services = true;
