@@ -390,7 +390,7 @@ message CancelAllGameRoomRequest{
 }
 
 message CancelAllGameRoomResponse{
-
+    required ERROR_CODE_TYPE eErrCode = 1;
 }
 
 service OfcGameService {
