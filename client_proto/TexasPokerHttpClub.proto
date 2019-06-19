@@ -766,7 +766,7 @@ message CreditMsgData
     optional int64 lUserID = 14;                    //用户UUID
     optional string sOperateUserName = 15;          //操作人名字
     optional int64 lOperateUserID = 16;             //操作人UUID，-1表示系统
-    optional int32 iChannel = 17;                   //1 oms 2 cms 3 app    ||消息类型为代理系列时(4,18)  0代表普通用户 1代表老板号 ||消息类型为系统消耗时(16) 5战绩消耗 6保险消耗
+    optional int32 iChannel = 17;                   //1 app 2 cms 3 oms    ||消息类型为代理系列时(4,18)  0代表普通用户 1代表老板号 ||消息类型为系统消耗时(16) 5战绩消耗 6保险消耗
     optional int32 iMsgType = 18;                   //消息类型，客户端用，枚举类型兼容性差
     optional int32 iGameRoomType = 19;              //游戏类型，和common协议中GAME_ROOM_TYPE枚举对应
     optional string sUserShowid = 20;               //用户showid

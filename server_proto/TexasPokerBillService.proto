@@ -301,7 +301,7 @@ message UserPotDrawInfo{
     required int64 uuid= 1;
     required int64 lGameRoomID= 2;
     optional int64 lDrawNum=3;                                 //抽水值
-    optional int64 lPotContribution=4;                         //玩家底池抽水贡献值
+    optional int64 lPotContribution=4;                         //玩家底池抽水贡献值(合计 计算原始战记用)
 }
 message SetPotDrawCreditRequest{
     optional int64 lGameRoomID= 1;
