@@ -93072,21 +93072,21 @@ public final class TexasPokerClubService {
     long getDDrawCredit();
 
     /**
-     * <code>optional int64 lBetNum = 11;</code>
+     * <code>optional double dBetNum = 11;</code>
      *
      * <pre>
      *玩家下注量  (牛仔下注量分配模式)
      * </pre>
      */
-    boolean hasLBetNum();
+    boolean hasDBetNum();
     /**
-     * <code>optional int64 lBetNum = 11;</code>
+     * <code>optional double dBetNum = 11;</code>
      *
      * <pre>
      *玩家下注量  (牛仔下注量分配模式)
      * </pre>
      */
-    long getLBetNum();
+    double getDBetNum();
   }
   /**
    * Protobuf type {@code texaspoker.CrbDispathInfo}
@@ -93194,9 +93194,9 @@ public final class TexasPokerClubService {
               dDrawCredit_ = input.readInt64();
               break;
             }
-            case 88: {
+            case 89: {
               bitField0_ |= 0x00000400;
-              lBetNum_ = input.readInt64();
+              dBetNum_ = input.readDouble();
               break;
             }
           }
@@ -93453,27 +93453,27 @@ public final class TexasPokerClubService {
       return dDrawCredit_;
     }
 
-    public static final int LBETNUM_FIELD_NUMBER = 11;
-    private long lBetNum_;
+    public static final int DBETNUM_FIELD_NUMBER = 11;
+    private double dBetNum_;
     /**
-     * <code>optional int64 lBetNum = 11;</code>
+     * <code>optional double dBetNum = 11;</code>
      *
      * <pre>
      *玩家下注量  (牛仔下注量分配模式)
      * </pre>
      */
-    public boolean hasLBetNum() {
+    public boolean hasDBetNum() {
       return ((bitField0_ & 0x00000400) == 0x00000400);
     }
     /**
-     * <code>optional int64 lBetNum = 11;</code>
+     * <code>optional double dBetNum = 11;</code>
      *
      * <pre>
      *玩家下注量  (牛仔下注量分配模式)
      * </pre>
      */
-    public long getLBetNum() {
-      return lBetNum_;
+    public double getDBetNum() {
+      return dBetNum_;
     }
 
     private void initFields() {
@@ -93487,7 +93487,7 @@ public final class TexasPokerClubService {
       lAgentUuid_ = 0L;
       lAgentBonus_ = 0L;
       dDrawCredit_ = 0L;
-      lBetNum_ = 0L;
+      dBetNum_ = 0D;
     }
     private byte memoizedIsInitialized = -1;
     public final boolean isInitialized() {
@@ -93541,7 +93541,7 @@ public final class TexasPokerClubService {
         output.writeInt64(10, dDrawCredit_);
       }
       if (((bitField0_ & 0x00000400) == 0x00000400)) {
-        output.writeInt64(11, lBetNum_);
+        output.writeDouble(11, dBetNum_);
       }
       getUnknownFields().writeTo(output);
     }
@@ -93594,7 +93594,7 @@ public final class TexasPokerClubService {
       }
       if (((bitField0_ & 0x00000400) == 0x00000400)) {
         size += com.google.protobuf.CodedOutputStream
-          .computeInt64Size(11, lBetNum_);
+          .computeDoubleSize(11, dBetNum_);
       }
       size += getUnknownFields().getSerializedSize();
       memoizedSerializedSize = size;
@@ -93737,7 +93737,7 @@ public final class TexasPokerClubService {
         bitField0_ = (bitField0_ & ~0x00000100);
         dDrawCredit_ = 0L;
         bitField0_ = (bitField0_ & ~0x00000200);
-        lBetNum_ = 0L;
+        dBetNum_ = 0D;
         bitField0_ = (bitField0_ & ~0x00000400);
         return this;
       }
@@ -93810,7 +93810,7 @@ public final class TexasPokerClubService {
         if (((from_bitField0_ & 0x00000400) == 0x00000400)) {
           to_bitField0_ |= 0x00000400;
         }
-        result.lBetNum_ = lBetNum_;
+        result.dBetNum_ = dBetNum_;
         result.bitField0_ = to_bitField0_;
         onBuilt();
         return result;
@@ -93857,8 +93857,8 @@ public final class TexasPokerClubService {
         if (other.hasDDrawCredit()) {
           setDDrawCredit(other.getDDrawCredit());
         }
-        if (other.hasLBetNum()) {
-          setLBetNum(other.getLBetNum());
+        if (other.hasDBetNum()) {
+          setDBetNum(other.getDBetNum());
         }
         this.mergeUnknownFields(other.getUnknownFields());
         return this;
@@ -94343,50 +94343,50 @@ public final class TexasPokerClubService {
         return this;
       }
 
-      private long lBetNum_ ;
+      private double dBetNum_ ;
       /**
-       * <code>optional int64 lBetNum = 11;</code>
+       * <code>optional double dBetNum = 11;</code>
        *
        * <pre>
        *玩家下注量  (牛仔下注量分配模式)
        * </pre>
        */
-      public boolean hasLBetNum() {
+      public boolean hasDBetNum() {
         return ((bitField0_ & 0x00000400) == 0x00000400);
       }
       /**
-       * <code>optional int64 lBetNum = 11;</code>
+       * <code>optional double dBetNum = 11;</code>
        *
        * <pre>
        *玩家下注量  (牛仔下注量分配模式)
        * </pre>
        */
-      public long getLBetNum() {
-        return lBetNum_;
+      public double getDBetNum() {
+        return dBetNum_;
       }
       /**
-       * <code>optional int64 lBetNum = 11;</code>
+       * <code>optional double dBetNum = 11;</code>
        *
        * <pre>
        *玩家下注量  (牛仔下注量分配模式)
        * </pre>
        */
-      public Builder setLBetNum(long value) {
+      public Builder setDBetNum(double value) {
         bitField0_ |= 0x00000400;
-        lBetNum_ = value;
+        dBetNum_ = value;
         onChanged();
         return this;
       }
       /**
-       * <code>optional int64 lBetNum = 11;</code>
+       * <code>optional double dBetNum = 11;</code>
        *
        * <pre>
        *玩家下注量  (牛仔下注量分配模式)
        * </pre>
        */
-      public Builder clearLBetNum() {
+      public Builder clearDBetNum() {
         bitField0_ = (bitField0_ & ~0x00000400);
-        lBetNum_ = 0L;
+        dBetNum_ = 0D;
         onChanged();
         return this;
       }
@@ -173847,7 +173847,7 @@ public final class TexasPokerClubService {
       "redit\030\004 \001(\001\022\025\n\rdRemainStacks\030\005 \001(\001\022\022\n\nlC" +
       "lubBonus\030\006 \001(\003\022\024\n\014lLeagueBonus\030\007 \001(\003\022\022\n\n" +
       "lAgentUuid\030\010 \001(\003\022\023\n\013lAgentBonus\030\t \001(\003\022\023\n" +
-      "\013dDrawCredit\030\n \001(\003\022\017\n\007lBetNum\030\013 \001(\003\"|\n\022C" +
+      "\013dDrawCredit\030\n \001(\003\022\017\n\007dBetNum\030\013 \001(\001\"|\n\022C" +
       "rbDispatchRequest\022\021\n\tlLeagueID\030\001 \001(\003\022\017\n\007" +
       "lRoomID\030\002 \001(\003\022\021\n\tsRoomName\030\003 \001(\t\022/\n\013stDr",
       "awInfos\030\004 \003(\0132\032.texaspoker.CrbDispathInf" +
@@ -175306,7 +175306,7 @@ public final class TexasPokerClubService {
     internal_static_texaspoker_CrbDispathInfo_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_texaspoker_CrbDispathInfo_descriptor,
-        new java.lang.String[] { "Uuid", "LClubID", "BDealer", "DBonusCredit", "DRemainStacks", "LClubBonus", "LLeagueBonus", "LAgentUuid", "LAgentBonus", "DDrawCredit", "LBetNum", });
+        new java.lang.String[] { "Uuid", "LClubID", "BDealer", "DBonusCredit", "DRemainStacks", "LClubBonus", "LLeagueBonus", "LAgentUuid", "LAgentBonus", "DDrawCredit", "DBetNum", });
     internal_static_texaspoker_CrbDispatchRequest_descriptor =
       getDescriptor().getMessageTypes().get(149);
     internal_static_texaspoker_CrbDispatchRequest_fieldAccessorTable = new
