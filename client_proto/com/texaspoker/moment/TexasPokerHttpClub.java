@@ -81940,7 +81940,7 @@ public final class TexasPokerHttpClub {
      * <code>optional int32 iChannel = 17;</code>
      *
      * <pre>
-     *1 oms 2 cms 3 app    ||消息类型为代理系列时(4,18)  0代表普通用户 1代表老板号 ||消息类型为系统消耗时(16) 5战绩消耗 6保险消耗
+     *1 app 2 cms 3 oms    ||消息类型为代理系列时(4,18)  0代表普通用户 1代表老板号 ||消息类型为系统消耗时(16) 5战绩消耗 6保险消耗
      * </pre>
      */
     boolean hasIChannel();
@@ -81948,7 +81948,7 @@ public final class TexasPokerHttpClub {
      * <code>optional int32 iChannel = 17;</code>
      *
      * <pre>
-     *1 oms 2 cms 3 app    ||消息类型为代理系列时(4,18)  0代表普通用户 1代表老板号 ||消息类型为系统消耗时(16) 5战绩消耗 6保险消耗
+     *1 app 2 cms 3 oms    ||消息类型为代理系列时(4,18)  0代表普通用户 1代表老板号 ||消息类型为系统消耗时(16) 5战绩消耗 6保险消耗
      * </pre>
      */
     int getIChannel();
@@ -82924,7 +82924,7 @@ public final class TexasPokerHttpClub {
      * <code>optional int32 iChannel = 17;</code>
      *
      * <pre>
-     *1 oms 2 cms 3 app    ||消息类型为代理系列时(4,18)  0代表普通用户 1代表老板号 ||消息类型为系统消耗时(16) 5战绩消耗 6保险消耗
+     *1 app 2 cms 3 oms    ||消息类型为代理系列时(4,18)  0代表普通用户 1代表老板号 ||消息类型为系统消耗时(16) 5战绩消耗 6保险消耗
      * </pre>
      */
     public boolean hasIChannel() {
@@ -82934,7 +82934,7 @@ public final class TexasPokerHttpClub {
      * <code>optional int32 iChannel = 17;</code>
      *
      * <pre>
-     *1 oms 2 cms 3 app    ||消息类型为代理系列时(4,18)  0代表普通用户 1代表老板号 ||消息类型为系统消耗时(16) 5战绩消耗 6保险消耗
+     *1 app 2 cms 3 oms    ||消息类型为代理系列时(4,18)  0代表普通用户 1代表老板号 ||消息类型为系统消耗时(16) 5战绩消耗 6保险消耗
      * </pre>
      */
     public int getIChannel() {
@@ -85032,7 +85032,7 @@ public final class TexasPokerHttpClub {
        * <code>optional int32 iChannel = 17;</code>
        *
        * <pre>
-       *1 oms 2 cms 3 app    ||消息类型为代理系列时(4,18)  0代表普通用户 1代表老板号 ||消息类型为系统消耗时(16) 5战绩消耗 6保险消耗
+       *1 app 2 cms 3 oms    ||消息类型为代理系列时(4,18)  0代表普通用户 1代表老板号 ||消息类型为系统消耗时(16) 5战绩消耗 6保险消耗
        * </pre>
        */
       public boolean hasIChannel() {
@@ -85042,7 +85042,7 @@ public final class TexasPokerHttpClub {
        * <code>optional int32 iChannel = 17;</code>
        *
        * <pre>
-       *1 oms 2 cms 3 app    ||消息类型为代理系列时(4,18)  0代表普通用户 1代表老板号 ||消息类型为系统消耗时(16) 5战绩消耗 6保险消耗
+       *1 app 2 cms 3 oms    ||消息类型为代理系列时(4,18)  0代表普通用户 1代表老板号 ||消息类型为系统消耗时(16) 5战绩消耗 6保险消耗
        * </pre>
        */
       public int getIChannel() {
@@ -85052,7 +85052,7 @@ public final class TexasPokerHttpClub {
        * <code>optional int32 iChannel = 17;</code>
        *
        * <pre>
-       *1 oms 2 cms 3 app    ||消息类型为代理系列时(4,18)  0代表普通用户 1代表老板号 ||消息类型为系统消耗时(16) 5战绩消耗 6保险消耗
+       *1 app 2 cms 3 oms    ||消息类型为代理系列时(4,18)  0代表普通用户 1代表老板号 ||消息类型为系统消耗时(16) 5战绩消耗 6保险消耗
        * </pre>
        */
       public Builder setIChannel(int value) {
@@ -85065,7 +85065,7 @@ public final class TexasPokerHttpClub {
        * <code>optional int32 iChannel = 17;</code>
        *
        * <pre>
-       *1 oms 2 cms 3 app    ||消息类型为代理系列时(4,18)  0代表普通用户 1代表老板号 ||消息类型为系统消耗时(16) 5战绩消耗 6保险消耗
+       *1 app 2 cms 3 oms    ||消息类型为代理系列时(4,18)  0代表普通用户 1代表老板号 ||消息类型为系统消耗时(16) 5战绩消耗 6保险消耗
        * </pre>
        */
       public Builder clearIChannel() {

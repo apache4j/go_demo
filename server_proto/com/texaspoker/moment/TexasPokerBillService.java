@@ -29033,7 +29033,7 @@ public final class TexasPokerBillService {
      * <code>optional int64 lPotContribution = 4;</code>
      *
      * <pre>
-     *玩家底池抽水贡献值
+     *玩家底池抽水贡献值(合计 计算原始战记用)
      * </pre>
      */
     boolean hasLPotContribution();
@@ -29041,7 +29041,7 @@ public final class TexasPokerBillService {
      * <code>optional int64 lPotContribution = 4;</code>
      *
      * <pre>
-     *玩家底池抽水贡献值
+     *玩家底池抽水贡献值(合计 计算原始战记用)
      * </pre>
      */
     long getLPotContribution();
@@ -29222,7 +29222,7 @@ public final class TexasPokerBillService {
      * <code>optional int64 lPotContribution = 4;</code>
      *
      * <pre>
-     *玩家底池抽水贡献值
+     *玩家底池抽水贡献值(合计 计算原始战记用)
      * </pre>
      */
     public boolean hasLPotContribution() {
@@ -29232,7 +29232,7 @@ public final class TexasPokerBillService {
      * <code>optional int64 lPotContribution = 4;</code>
      *
      * <pre>
-     *玩家底池抽水贡献值
+     *玩家底池抽水贡献值(合计 计算原始战记用)
      * </pre>
      */
     public long getLPotContribution() {
@@ -29657,7 +29657,7 @@ public final class TexasPokerBillService {
        * <code>optional int64 lPotContribution = 4;</code>
        *
        * <pre>
-       *玩家底池抽水贡献值
+       *玩家底池抽水贡献值(合计 计算原始战记用)
        * </pre>
        */
       public boolean hasLPotContribution() {
@@ -29667,7 +29667,7 @@ public final class TexasPokerBillService {
        * <code>optional int64 lPotContribution = 4;</code>
        *
        * <pre>
-       *玩家底池抽水贡献值
+       *玩家底池抽水贡献值(合计 计算原始战记用)
        * </pre>
        */
       public long getLPotContribution() {
@@ -29677,7 +29677,7 @@ public final class TexasPokerBillService {
        * <code>optional int64 lPotContribution = 4;</code>
        *
        * <pre>
-       *玩家底池抽水贡献值
+       *玩家底池抽水贡献值(合计 计算原始战记用)
        * </pre>
        */
       public Builder setLPotContribution(long value) {
@@ -29690,7 +29690,7 @@ public final class TexasPokerBillService {
        * <code>optional int64 lPotContribution = 4;</code>
        *
        * <pre>
-       *玩家底池抽水贡献值
+       *玩家底池抽水贡献值(合计 计算原始战记用)
        * </pre>
        */
       public Builder clearLPotContribution() {
