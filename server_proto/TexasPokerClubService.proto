@@ -974,8 +974,8 @@ message CrbDispathInfo{
     optional int64 lLeagueBonus = 7;                                  //联盟分配    回包携带
     optional int64 lAgentUuid = 8;                                    //代理id     回包携带
     optional int64 lAgentBonus = 9;                                   //代理返水值
-    optional int64 dDrawCredit = 10;                                  //玩家抽水值  牛牛传入(牛牛只进行再分配)
-    optional int64 lBetNum = 11;                                      //玩家下注量  (牛仔下注量分配模式)
+    optional int64  dDrawCredit = 10;                                  //玩家抽水值  牛牛传入(牛牛只进行再分配)
+    optional double dBetNum = 11;                                      //玩家下注量  (牛仔下注量分配模式)
 }
 
 //加勒比再分配
