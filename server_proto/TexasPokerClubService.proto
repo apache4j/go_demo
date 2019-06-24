@@ -904,6 +904,8 @@ message SetCowBoyProportionRequest{
     optional int64 lLeagueID =2; 
     optional double dLeagueRate =3;
     optional double dClubRate =4;
+    optional int32  iType = 5;                                          //0战绩分配  1下注量分配
+    optional double dbetBackRate = 6;                                   //下注量比例    
     
 }
 message SetCowBoyProportionResponse{
