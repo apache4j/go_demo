@@ -1216,14 +1216,18 @@ BOOL BULL_GAME_ACT_TYPEIsValidValue(BULL_GAME_ACT_TYPE value);
 @interface BullScoreInfo : PBGeneratedMessage {
 @private
   BOOL hasLRowScores_:1;
+  BOOL hasLHandBet_:1;
   BOOL hasEPatternType_:1;
   SInt64 lRowScores;
+  SInt64 lHandBet;
   BULL_PATTERN_TYPE ePatternType;
 }
 - (BOOL) hasLRowScores;
 - (BOOL) hasEPatternType;
+- (BOOL) hasLHandBet;
 @property (readonly) SInt64 lRowScores;
 @property (readonly) BULL_PATTERN_TYPE ePatternType;
+@property (readonly) SInt64 lHandBet;
 
 + (BullScoreInfo*) defaultInstance;
 - (BullScoreInfo*) defaultInstance;
@@ -1269,6 +1273,11 @@ BOOL BULL_GAME_ACT_TYPEIsValidValue(BULL_GAME_ACT_TYPE value);
 - (BULL_PATTERN_TYPE) ePatternType;
 - (BullScoreInfoBuilder*) setEPatternType:(BULL_PATTERN_TYPE) value;
 - (BullScoreInfoBuilder*) clearEPatternType;
+
+- (BOOL) hasLHandBet;
+- (SInt64) lHandBet;
+- (BullScoreInfoBuilder*) setLHandBet:(SInt64) value;
+- (BullScoreInfoBuilder*) clearLHandBet;
 @end
 
 @interface PokerBullHistoryInfo : PBGeneratedMessage {

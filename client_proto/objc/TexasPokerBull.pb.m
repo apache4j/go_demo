@@ -1138,6 +1138,7 @@ static CSBullGameRoomStateChangeRsp* defaultCSBullGameRoomStateChangeRspInstance
 @interface BullScoreInfo ()
 @property SInt64 lRowScores;
 @property BULL_PATTERN_TYPE ePatternType;
+@property SInt64 lHandBet;
 @end
 
 @implementation BullScoreInfo
@@ -1156,10 +1157,18 @@ static CSBullGameRoomStateChangeRsp* defaultCSBullGameRoomStateChangeRspInstance
   hasEPatternType_ = !!value_;
 }
 @synthesize ePatternType;
+- (BOOL) hasLHandBet {
+  return !!hasLHandBet_;
+}
+- (void) setHasLHandBet:(BOOL) value_ {
+  hasLHandBet_ = !!value_;
+}
+@synthesize lHandBet;
 - (id) init {
   if ((self = [super init])) {
     self.lRowScores = 0L;
     self.ePatternType = BULL_PATTERN_TYPEPatternTypeNoBull;
+    self.lHandBet = 0L;
   }
   return self;
 }
@@ -1185,6 +1194,9 @@ static BullScoreInfo* defaultBullScoreInfoInstance = nil;
   if (self.hasEPatternType) {
     [output writeEnum:2 value:self.ePatternType];
   }
+  if (self.hasLHandBet) {
+    [output writeInt64:3 value:self.lHandBet];
+  }
   [self.unknownFields writeToCodedOutputStream:output];
 }
 - (SInt32) serializedSize {
@@ -1199,6 +1211,9 @@ static BullScoreInfo* defaultBullScoreInfoInstance = nil;
   }
   if (self.hasEPatternType) {
     size_ += computeEnumSize(2, self.ePatternType);
+  }
+  if (self.hasLHandBet) {
+    size_ += computeInt64Size(3, self.lHandBet);
   }
   size_ += self.unknownFields.serializedSize;
   memoizedSerializedSize = size_;
@@ -1241,6 +1256,9 @@ static BullScoreInfo* defaultBullScoreInfoInstance = nil;
   if (self.hasEPatternType) {
     [output appendFormat:@"%@%@: %d\n", indent, @"ePatternType", self.ePatternType];
   }
+  if (self.hasLHandBet) {
+    [output appendFormat:@"%@%@: %@\n", indent, @"lHandBet", [NSNumber numberWithLongLong:self.lHandBet]];
+  }
   [self.unknownFields writeDescriptionTo:output withIndent:indent];
 }
 - (BOOL) isEqual:(id)other {
@@ -1256,6 +1274,8 @@ static BullScoreInfo* defaultBullScoreInfoInstance = nil;
       (!self.hasLRowScores || self.lRowScores == otherMessage.lRowScores) &&
       self.hasEPatternType == otherMessage.hasEPatternType &&
       (!self.hasEPatternType || self.ePatternType == otherMessage.ePatternType) &&
+      self.hasLHandBet == otherMessage.hasLHandBet &&
+      (!self.hasLHandBet || self.lHandBet == otherMessage.lHandBet) &&
       (self.unknownFields == otherMessage.unknownFields || (self.unknownFields != nil && [self.unknownFields isEqual:otherMessage.unknownFields]));
 }
 - (NSUInteger) hash {
@@ -1265,6 +1285,9 @@ static BullScoreInfo* defaultBullScoreInfoInstance = nil;
   }
   if (self.hasEPatternType) {
     hashCode = hashCode * 31 + self.ePatternType;
+  }
+  if (self.hasLHandBet) {
+    hashCode = hashCode * 31 + [[NSNumber numberWithLongLong:self.lHandBet] hash];
   }
   hashCode = hashCode * 31 + [self.unknownFields hash];
   return hashCode;
@@ -1315,6 +1338,9 @@ static BullScoreInfo* defaultBullScoreInfoInstance = nil;
   if (other.hasEPatternType) {
     [self setEPatternType:other.ePatternType];
   }
+  if (other.hasLHandBet) {
+    [self setLHandBet:other.lHandBet];
+  }
   [self mergeUnknownFields:other.unknownFields];
   return self;
 }
@@ -1347,6 +1373,10 @@ static BullScoreInfo* defaultBullScoreInfoInstance = nil;
         } else {
           [unknownFields mergeVarintField:2 value:value];
         }
+        break;
+      }
+      case 24: {
+        [self setLHandBet:[input readInt64]];
         break;
       }
     }
@@ -1382,6 +1412,22 @@ static BullScoreInfo* defaultBullScoreInfoInstance = nil;
 - (BullScoreInfoBuilder*) clearEPatternType {
   result.hasEPatternType = NO;
   result.ePatternType = BULL_PATTERN_TYPEPatternTypeNoBull;
+  return self;
+}
+- (BOOL) hasLHandBet {
+  return result.hasLHandBet;
+}
+- (SInt64) lHandBet {
+  return result.lHandBet;
+}
+- (BullScoreInfoBuilder*) setLHandBet:(SInt64) value {
+  result.hasLHandBet = YES;
+  result.lHandBet = value;
+  return self;
+}
+- (BullScoreInfoBuilder*) clearLHandBet {
+  result.hasLHandBet = NO;
+  result.lHandBet = 0L;
   return self;
 }
 @end
