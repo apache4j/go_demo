@@ -44,6 +44,7 @@ message CSBullGameRoomStateChangeRsp {
 message BullScoreInfo {
     optional int64 lRowScores = 1;                  // 总比分
     optional BULL_PATTERN_TYPE ePatternType = 2;    // 牌型
+    optional int64 lHandBet = 3;                    // 当前手赔付
 };
 
 // BULL每手牌牌型
