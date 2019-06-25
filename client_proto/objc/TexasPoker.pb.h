@@ -194,6 +194,8 @@
 @class CSRegetVerifyCodeV2Builder;
 @class CSRegister;
 @class CSRegisterBuilder;
+@class CSRegisterByEmail;
+@class CSRegisterByEmailBuilder;
 @class CSRegisterV2;
 @class CSRegisterV2Builder;
 @class CSRemarkUserNickName;
@@ -638,6 +640,8 @@
 @class SCRegetVerifyCodeRspBuilder;
 @class SCRegetVerifyCodeV2Rsp;
 @class SCRegetVerifyCodeV2RspBuilder;
+@class SCRegisterByEmailRsp;
+@class SCRegisterByEmailRspBuilder;
 @class SCRegisterRsp;
 @class SCRegisterRspBuilder;
 @class SCRegisterV2Rsp;
@@ -2621,6 +2625,151 @@ BOOL INSURANCE_STATUSIsValidValue(INSURANCE_STATUS value);
 - (SCRegisterV2RspBuilder*) clearEErrCode;
 @end
 
+@interface CSRegisterByEmail : PBGeneratedMessage {
+@private
+  BOOL hasIAppType_:1;
+  BOOL hasPwd_:1;
+  BOOL hasSEmail_:1;
+  BOOL hasSTicket_:1;
+  BOOL hasSRandstr_:1;
+  BOOL hasStUserBaseInfo_:1;
+  SInt32 iAppType;
+  NSString* pwd;
+  NSString* sEmail;
+  NSString* sTicket;
+  NSString* sRandstr;
+  UserBaseInfoNet* stUserBaseInfo;
+}
+- (BOOL) hasStUserBaseInfo;
+- (BOOL) hasPwd;
+- (BOOL) hasSEmail;
+- (BOOL) hasIAppType;
+- (BOOL) hasSTicket;
+- (BOOL) hasSRandstr;
+@property (readonly, strong) UserBaseInfoNet* stUserBaseInfo;
+@property (readonly, strong) NSString* pwd;
+@property (readonly, strong) NSString* sEmail;
+@property (readonly) SInt32 iAppType;
+@property (readonly, strong) NSString* sTicket;
+@property (readonly, strong) NSString* sRandstr;
+
++ (CSRegisterByEmail*) defaultInstance;
+- (CSRegisterByEmail*) defaultInstance;
+
+- (BOOL) isInitialized;
+- (void) writeToCodedOutputStream:(PBCodedOutputStream*) output;
+- (CSRegisterByEmailBuilder*) builder;
++ (CSRegisterByEmailBuilder*) builder;
++ (CSRegisterByEmailBuilder*) builderWithPrototype:(CSRegisterByEmail*) prototype;
+- (CSRegisterByEmailBuilder*) toBuilder;
+
++ (CSRegisterByEmail*) parseFromData:(NSData*) data;
++ (CSRegisterByEmail*) parseFromData:(NSData*) data extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
++ (CSRegisterByEmail*) parseFromInputStream:(NSInputStream*) input;
++ (CSRegisterByEmail*) parseFromInputStream:(NSInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
++ (CSRegisterByEmail*) parseFromCodedInputStream:(PBCodedInputStream*) input;
++ (CSRegisterByEmail*) parseFromCodedInputStream:(PBCodedInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
+@end
+
+@interface CSRegisterByEmailBuilder : PBGeneratedMessageBuilder {
+@private
+  CSRegisterByEmail* result;
+}
+
+- (CSRegisterByEmail*) defaultInstance;
+
+- (CSRegisterByEmailBuilder*) clear;
+- (CSRegisterByEmailBuilder*) clone;
+
+- (CSRegisterByEmail*) build;
+- (CSRegisterByEmail*) buildPartial;
+
+- (CSRegisterByEmailBuilder*) mergeFrom:(CSRegisterByEmail*) other;
+- (CSRegisterByEmailBuilder*) mergeFromCodedInputStream:(PBCodedInputStream*) input;
+- (CSRegisterByEmailBuilder*) mergeFromCodedInputStream:(PBCodedInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
+
+- (BOOL) hasStUserBaseInfo;
+- (UserBaseInfoNet*) stUserBaseInfo;
+- (CSRegisterByEmailBuilder*) setStUserBaseInfo:(UserBaseInfoNet*) value;
+- (CSRegisterByEmailBuilder*) setStUserBaseInfoBuilder:(UserBaseInfoNetBuilder*) builderForValue;
+- (CSRegisterByEmailBuilder*) mergeStUserBaseInfo:(UserBaseInfoNet*) value;
+- (CSRegisterByEmailBuilder*) clearStUserBaseInfo;
+
+- (BOOL) hasPwd;
+- (NSString*) pwd;
+- (CSRegisterByEmailBuilder*) setPwd:(NSString*) value;
+- (CSRegisterByEmailBuilder*) clearPwd;
+
+- (BOOL) hasSEmail;
+- (NSString*) sEmail;
+- (CSRegisterByEmailBuilder*) setSEmail:(NSString*) value;
+- (CSRegisterByEmailBuilder*) clearSEmail;
+
+- (BOOL) hasIAppType;
+- (SInt32) iAppType;
+- (CSRegisterByEmailBuilder*) setIAppType:(SInt32) value;
+- (CSRegisterByEmailBuilder*) clearIAppType;
+
+- (BOOL) hasSTicket;
+- (NSString*) sTicket;
+- (CSRegisterByEmailBuilder*) setSTicket:(NSString*) value;
+- (CSRegisterByEmailBuilder*) clearSTicket;
+
+- (BOOL) hasSRandstr;
+- (NSString*) sRandstr;
+- (CSRegisterByEmailBuilder*) setSRandstr:(NSString*) value;
+- (CSRegisterByEmailBuilder*) clearSRandstr;
+@end
+
+@interface SCRegisterByEmailRsp : PBGeneratedMessage {
+@private
+  BOOL hasEErrCode_:1;
+  ERROR_CODE_TYPE eErrCode;
+}
+- (BOOL) hasEErrCode;
+@property (readonly) ERROR_CODE_TYPE eErrCode;
+
++ (SCRegisterByEmailRsp*) defaultInstance;
+- (SCRegisterByEmailRsp*) defaultInstance;
+
+- (BOOL) isInitialized;
+- (void) writeToCodedOutputStream:(PBCodedOutputStream*) output;
+- (SCRegisterByEmailRspBuilder*) builder;
++ (SCRegisterByEmailRspBuilder*) builder;
++ (SCRegisterByEmailRspBuilder*) builderWithPrototype:(SCRegisterByEmailRsp*) prototype;
+- (SCRegisterByEmailRspBuilder*) toBuilder;
+
++ (SCRegisterByEmailRsp*) parseFromData:(NSData*) data;
++ (SCRegisterByEmailRsp*) parseFromData:(NSData*) data extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
++ (SCRegisterByEmailRsp*) parseFromInputStream:(NSInputStream*) input;
++ (SCRegisterByEmailRsp*) parseFromInputStream:(NSInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
++ (SCRegisterByEmailRsp*) parseFromCodedInputStream:(PBCodedInputStream*) input;
++ (SCRegisterByEmailRsp*) parseFromCodedInputStream:(PBCodedInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
+@end
+
+@interface SCRegisterByEmailRspBuilder : PBGeneratedMessageBuilder {
+@private
+  SCRegisterByEmailRsp* result;
+}
+
+- (SCRegisterByEmailRsp*) defaultInstance;
+
+- (SCRegisterByEmailRspBuilder*) clear;
+- (SCRegisterByEmailRspBuilder*) clone;
+
+- (SCRegisterByEmailRsp*) build;
+- (SCRegisterByEmailRsp*) buildPartial;
+
+- (SCRegisterByEmailRspBuilder*) mergeFrom:(SCRegisterByEmailRsp*) other;
+- (SCRegisterByEmailRspBuilder*) mergeFromCodedInputStream:(PBCodedInputStream*) input;
+- (SCRegisterByEmailRspBuilder*) mergeFromCodedInputStream:(PBCodedInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
+
+- (BOOL) hasEErrCode;
+- (ERROR_CODE_TYPE) eErrCode;
+- (SCRegisterByEmailRspBuilder*) setEErrCode:(ERROR_CODE_TYPE) value;
+- (SCRegisterByEmailRspBuilder*) clearEErrCode;
+@end
+
 @interface CSGetCaptcha : PBGeneratedMessage {
 @private
   BOOL hasIAppType_:1;
@@ -2877,6 +3026,7 @@ BOOL INSURANCE_STATUSIsValidValue(INSURANCE_STATUS value);
 @private
   BOOL hasBRegister_:1;
   BOOL hasILanguageType_:1;
+  BOOL hasIVerifyCodeType_:1;
   BOOL hasSVeryifyCode_:1;
   BOOL hasStrIosToken_:1;
   BOOL hasStrSsotoken_:1;
@@ -2886,6 +3036,7 @@ BOOL INSURANCE_STATUSIsValidValue(INSURANCE_STATUS value);
   BOOL hasELanguageType_:1;
   SInt32 bRegister;
   SInt32 iLanguageType;
+  SInt32 iVerifyCodeType;
   NSString* sVeryifyCode;
   NSString* strIosToken;
   NSString* strSsotoken;
@@ -2903,6 +3054,7 @@ BOOL INSURANCE_STATUSIsValidValue(INSURANCE_STATUS value);
 - (BOOL) hasBRegister;
 - (BOOL) hasSExtra;
 - (BOOL) hasILanguageType;
+- (BOOL) hasIVerifyCodeType;
 @property (readonly, strong) UserBaseInfoNet* stUserBaseInfo;
 @property (readonly, strong) NSString* sVeryifyCode;
 @property (readonly, strong) NSString* strIosToken;
@@ -2912,6 +3064,7 @@ BOOL INSURANCE_STATUSIsValidValue(INSURANCE_STATUS value);
 @property (readonly) SInt32 bRegister;
 @property (readonly, strong) NSString* sExtra;
 @property (readonly) SInt32 iLanguageType;
+@property (readonly) SInt32 iVerifyCodeType;
 
 + (CSUploadVerifyCode*) defaultInstance;
 - (CSUploadVerifyCode*) defaultInstance;
@@ -2994,6 +3147,11 @@ BOOL INSURANCE_STATUSIsValidValue(INSURANCE_STATUS value);
 - (SInt32) iLanguageType;
 - (CSUploadVerifyCodeBuilder*) setILanguageType:(SInt32) value;
 - (CSUploadVerifyCodeBuilder*) clearILanguageType;
+
+- (BOOL) hasIVerifyCodeType;
+- (SInt32) iVerifyCodeType;
+- (CSUploadVerifyCodeBuilder*) setIVerifyCodeType:(SInt32) value;
+- (CSUploadVerifyCodeBuilder*) clearIVerifyCodeType;
 @end
 
 @interface SCUploadVerifyCodeRsp : PBGeneratedMessage {
@@ -3394,6 +3552,7 @@ BOOL INSURANCE_STATUSIsValidValue(INSURANCE_STATUS value);
   BOOL hasSCountryCode_:1;
   BOOL hasSExtra_:1;
   BOOL hasStrPhoneLanguage_:1;
+  BOOL hasSEmail_:1;
   BOOL hasEDeviceType_:1;
   BOOL hasELanguageType_:1;
   SInt32 iLanguageType;
@@ -3408,6 +3567,7 @@ BOOL INSURANCE_STATUSIsValidValue(INSURANCE_STATUS value);
   NSString* sCountryCode;
   NSString* sExtra;
   NSString* strPhoneLanguage;
+  NSString* sEmail;
   DEVICE_TYPE eDeviceType;
   LANGUAGE_TYPE eLanguageType;
 }
@@ -3425,6 +3585,7 @@ BOOL INSURANCE_STATUSIsValidValue(INSURANCE_STATUS value);
 - (BOOL) hasILanguageType;
 - (BOOL) hasIAppType;
 - (BOOL) hasStrPhoneLanguage;
+- (BOOL) hasSEmail;
 @property (readonly, strong) NSString* strId;
 @property (readonly, strong) NSString* strPwd;
 @property (readonly, strong) NSString* strIosToken;
@@ -3439,6 +3600,7 @@ BOOL INSURANCE_STATUSIsValidValue(INSURANCE_STATUS value);
 @property (readonly) SInt32 iLanguageType;
 @property (readonly) SInt32 iAppType;
 @property (readonly, strong) NSString* strPhoneLanguage;
+@property (readonly, strong) NSString* sEmail;
 
 + (CSLogin*) defaultInstance;
 - (CSLogin*) defaultInstance;
@@ -3544,6 +3706,11 @@ BOOL INSURANCE_STATUSIsValidValue(INSURANCE_STATUS value);
 - (NSString*) strPhoneLanguage;
 - (CSLoginBuilder*) setStrPhoneLanguage:(NSString*) value;
 - (CSLoginBuilder*) clearStrPhoneLanguage;
+
+- (BOOL) hasSEmail;
+- (NSString*) sEmail;
+- (CSLoginBuilder*) setSEmail:(NSString*) value;
+- (CSLoginBuilder*) clearSEmail;
 @end
 
 @interface SCLoginRsp : PBGeneratedMessage {

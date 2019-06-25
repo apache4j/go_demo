@@ -582,6 +582,7 @@ BOOL POKER_PATTERN_TYPEIsValidValue(POKER_PATTERN_TYPE value);
   BOOL hasSCountryCode_:1;
   BOOL hasSRemark_:1;
   BOOL hasSShowId_:1;
+  BOOL hasSEmail_:1;
   BOOL hasEVipType_:1;
   BOOL hasEType_:1;
   BOOL hasEDeviceType_:1;
@@ -612,6 +613,7 @@ BOOL POKER_PATTERN_TYPEIsValidValue(POKER_PATTERN_TYPE value);
   NSString* sCountryCode;
   NSString* sRemark;
   NSString* sShowId;
+  NSString* sEmail;
   VIP_TYPE eVipType;
   ID_TYPE eType;
   DEVICE_TYPE eDeviceType;
@@ -649,6 +651,7 @@ BOOL POKER_PATTERN_TYPEIsValidValue(POKER_PATTERN_TYPE value);
 - (BOOL) hasIAppType;
 - (BOOL) hasICurrentVersion;
 - (BOOL) hasICreateGameLimit;
+- (BOOL) hasSEmail;
 @property (readonly) SInt64 uuid;
 @property (readonly) ID_TYPE eType;
 @property (readonly, strong) NSString* strId;
@@ -681,6 +684,7 @@ BOOL POKER_PATTERN_TYPEIsValidValue(POKER_PATTERN_TYPE value);
 @property (readonly) SInt32 iAppType;
 @property (readonly) SInt32 iCurrentVersion;
 @property (readonly) SInt32 iCreateGameLimit;
+@property (readonly, strong) NSString* sEmail;
 - (NSString*)sSmallAlbumsAtIndex:(NSUInteger)index;
 - (NSString*)sBigAlbumsAtIndex:(NSUInteger)index;
 
@@ -880,6 +884,11 @@ BOOL POKER_PATTERN_TYPEIsValidValue(POKER_PATTERN_TYPE value);
 - (SInt32) iCreateGameLimit;
 - (UserBaseInfoNetBuilder*) setICreateGameLimit:(SInt32) value;
 - (UserBaseInfoNetBuilder*) clearICreateGameLimit;
+
+- (BOOL) hasSEmail;
+- (NSString*) sEmail;
+- (UserBaseInfoNetBuilder*) setSEmail:(NSString*) value;
+- (UserBaseInfoNetBuilder*) clearSEmail;
 @end
 
 @interface UserTokenInfoNet : PBGeneratedMessage {

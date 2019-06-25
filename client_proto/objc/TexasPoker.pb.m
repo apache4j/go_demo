@@ -7681,6 +7681,678 @@ static SCRegisterV2Rsp* defaultSCRegisterV2RspInstance = nil;
 }
 @end
 
+@interface CSRegisterByEmail ()
+@property (strong) UserBaseInfoNet* stUserBaseInfo;
+@property (strong) NSString* pwd;
+@property (strong) NSString* sEmail;
+@property SInt32 iAppType;
+@property (strong) NSString* sTicket;
+@property (strong) NSString* sRandstr;
+@end
+
+@implementation CSRegisterByEmail
+
+- (BOOL) hasStUserBaseInfo {
+  return !!hasStUserBaseInfo_;
+}
+- (void) setHasStUserBaseInfo:(BOOL) value_ {
+  hasStUserBaseInfo_ = !!value_;
+}
+@synthesize stUserBaseInfo;
+- (BOOL) hasPwd {
+  return !!hasPwd_;
+}
+- (void) setHasPwd:(BOOL) value_ {
+  hasPwd_ = !!value_;
+}
+@synthesize pwd;
+- (BOOL) hasSEmail {
+  return !!hasSEmail_;
+}
+- (void) setHasSEmail:(BOOL) value_ {
+  hasSEmail_ = !!value_;
+}
+@synthesize sEmail;
+- (BOOL) hasIAppType {
+  return !!hasIAppType_;
+}
+- (void) setHasIAppType:(BOOL) value_ {
+  hasIAppType_ = !!value_;
+}
+@synthesize iAppType;
+- (BOOL) hasSTicket {
+  return !!hasSTicket_;
+}
+- (void) setHasSTicket:(BOOL) value_ {
+  hasSTicket_ = !!value_;
+}
+@synthesize sTicket;
+- (BOOL) hasSRandstr {
+  return !!hasSRandstr_;
+}
+- (void) setHasSRandstr:(BOOL) value_ {
+  hasSRandstr_ = !!value_;
+}
+@synthesize sRandstr;
+- (id) init {
+  if ((self = [super init])) {
+    self.stUserBaseInfo = [UserBaseInfoNet defaultInstance];
+    self.pwd = @"";
+    self.sEmail = @"";
+    self.iAppType = 0;
+    self.sTicket = @"";
+    self.sRandstr = @"";
+  }
+  return self;
+}
+static CSRegisterByEmail* defaultCSRegisterByEmailInstance = nil;
++ (void) initialize {
+  if (self == [CSRegisterByEmail class]) {
+    defaultCSRegisterByEmailInstance = [[CSRegisterByEmail alloc] init];
+  }
+}
++ (CSRegisterByEmail*) defaultInstance {
+  return defaultCSRegisterByEmailInstance;
+}
+- (CSRegisterByEmail*) defaultInstance {
+  return defaultCSRegisterByEmailInstance;
+}
+- (BOOL) isInitialized {
+  if (!self.hasStUserBaseInfo) {
+    return NO;
+  }
+  if (!self.hasPwd) {
+    return NO;
+  }
+  if (!self.hasSEmail) {
+    return NO;
+  }
+  if (!self.stUserBaseInfo.isInitialized) {
+    return NO;
+  }
+  return YES;
+}
+- (void) writeToCodedOutputStream:(PBCodedOutputStream*) output {
+  if (self.hasStUserBaseInfo) {
+    [output writeMessage:1 value:self.stUserBaseInfo];
+  }
+  if (self.hasPwd) {
+    [output writeString:2 value:self.pwd];
+  }
+  if (self.hasSEmail) {
+    [output writeString:3 value:self.sEmail];
+  }
+  if (self.hasIAppType) {
+    [output writeInt32:4 value:self.iAppType];
+  }
+  if (self.hasSTicket) {
+    [output writeString:5 value:self.sTicket];
+  }
+  if (self.hasSRandstr) {
+    [output writeString:6 value:self.sRandstr];
+  }
+  [self.unknownFields writeToCodedOutputStream:output];
+}
+- (SInt32) serializedSize {
+  __block SInt32 size_ = memoizedSerializedSize;
+  if (size_ != -1) {
+    return size_;
+  }
+
+  size_ = 0;
+  if (self.hasStUserBaseInfo) {
+    size_ += computeMessageSize(1, self.stUserBaseInfo);
+  }
+  if (self.hasPwd) {
+    size_ += computeStringSize(2, self.pwd);
+  }
+  if (self.hasSEmail) {
+    size_ += computeStringSize(3, self.sEmail);
+  }
+  if (self.hasIAppType) {
+    size_ += computeInt32Size(4, self.iAppType);
+  }
+  if (self.hasSTicket) {
+    size_ += computeStringSize(5, self.sTicket);
+  }
+  if (self.hasSRandstr) {
+    size_ += computeStringSize(6, self.sRandstr);
+  }
+  size_ += self.unknownFields.serializedSize;
+  memoizedSerializedSize = size_;
+  return size_;
+}
++ (CSRegisterByEmail*) parseFromData:(NSData*) data {
+  return (CSRegisterByEmail*)[[[CSRegisterByEmail builder] mergeFromData:data] build];
+}
++ (CSRegisterByEmail*) parseFromData:(NSData*) data extensionRegistry:(PBExtensionRegistry*) extensionRegistry {
+  return (CSRegisterByEmail*)[[[CSRegisterByEmail builder] mergeFromData:data extensionRegistry:extensionRegistry] build];
+}
++ (CSRegisterByEmail*) parseFromInputStream:(NSInputStream*) input {
+  return (CSRegisterByEmail*)[[[CSRegisterByEmail builder] mergeFromInputStream:input] build];
+}
++ (CSRegisterByEmail*) parseFromInputStream:(NSInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry {
+  return (CSRegisterByEmail*)[[[CSRegisterByEmail builder] mergeFromInputStream:input extensionRegistry:extensionRegistry] build];
+}
++ (CSRegisterByEmail*) parseFromCodedInputStream:(PBCodedInputStream*) input {
+  return (CSRegisterByEmail*)[[[CSRegisterByEmail builder] mergeFromCodedInputStream:input] build];
+}
++ (CSRegisterByEmail*) parseFromCodedInputStream:(PBCodedInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry {
+  return (CSRegisterByEmail*)[[[CSRegisterByEmail builder] mergeFromCodedInputStream:input extensionRegistry:extensionRegistry] build];
+}
++ (CSRegisterByEmailBuilder*) builder {
+  return [[CSRegisterByEmailBuilder alloc] init];
+}
++ (CSRegisterByEmailBuilder*) builderWithPrototype:(CSRegisterByEmail*) prototype {
+  return [[CSRegisterByEmail builder] mergeFrom:prototype];
+}
+- (CSRegisterByEmailBuilder*) builder {
+  return [CSRegisterByEmail builder];
+}
+- (CSRegisterByEmailBuilder*) toBuilder {
+  return [CSRegisterByEmail builderWithPrototype:self];
+}
+- (void) writeDescriptionTo:(NSMutableString*) output withIndent:(NSString*) indent {
+  if (self.hasStUserBaseInfo) {
+    [output appendFormat:@"%@%@ {\n", indent, @"stUserBaseInfo"];
+    [self.stUserBaseInfo writeDescriptionTo:output
+                         withIndent:[NSString stringWithFormat:@"%@  ", indent]];
+    [output appendFormat:@"%@}\n", indent];
+  }
+  if (self.hasPwd) {
+    [output appendFormat:@"%@%@: %@\n", indent, @"pwd", self.pwd];
+  }
+  if (self.hasSEmail) {
+    [output appendFormat:@"%@%@: %@\n", indent, @"sEmail", self.sEmail];
+  }
+  if (self.hasIAppType) {
+    [output appendFormat:@"%@%@: %@\n", indent, @"iAppType", [NSNumber numberWithInteger:self.iAppType]];
+  }
+  if (self.hasSTicket) {
+    [output appendFormat:@"%@%@: %@\n", indent, @"sTicket", self.sTicket];
+  }
+  if (self.hasSRandstr) {
+    [output appendFormat:@"%@%@: %@\n", indent, @"sRandstr", self.sRandstr];
+  }
+  [self.unknownFields writeDescriptionTo:output withIndent:indent];
+}
+- (BOOL) isEqual:(id)other {
+  if (other == self) {
+    return YES;
+  }
+  if (![other isKindOfClass:[CSRegisterByEmail class]]) {
+    return NO;
+  }
+  CSRegisterByEmail *otherMessage = other;
+  return
+      self.hasStUserBaseInfo == otherMessage.hasStUserBaseInfo &&
+      (!self.hasStUserBaseInfo || [self.stUserBaseInfo isEqual:otherMessage.stUserBaseInfo]) &&
+      self.hasPwd == otherMessage.hasPwd &&
+      (!self.hasPwd || [self.pwd isEqual:otherMessage.pwd]) &&
+      self.hasSEmail == otherMessage.hasSEmail &&
+      (!self.hasSEmail || [self.sEmail isEqual:otherMessage.sEmail]) &&
+      self.hasIAppType == otherMessage.hasIAppType &&
+      (!self.hasIAppType || self.iAppType == otherMessage.iAppType) &&
+      self.hasSTicket == otherMessage.hasSTicket &&
+      (!self.hasSTicket || [self.sTicket isEqual:otherMessage.sTicket]) &&
+      self.hasSRandstr == otherMessage.hasSRandstr &&
+      (!self.hasSRandstr || [self.sRandstr isEqual:otherMessage.sRandstr]) &&
+      (self.unknownFields == otherMessage.unknownFields || (self.unknownFields != nil && [self.unknownFields isEqual:otherMessage.unknownFields]));
+}
+- (NSUInteger) hash {
+  __block NSUInteger hashCode = 7;
+  if (self.hasStUserBaseInfo) {
+    hashCode = hashCode * 31 + [self.stUserBaseInfo hash];
+  }
+  if (self.hasPwd) {
+    hashCode = hashCode * 31 + [self.pwd hash];
+  }
+  if (self.hasSEmail) {
+    hashCode = hashCode * 31 + [self.sEmail hash];
+  }
+  if (self.hasIAppType) {
+    hashCode = hashCode * 31 + [[NSNumber numberWithInteger:self.iAppType] hash];
+  }
+  if (self.hasSTicket) {
+    hashCode = hashCode * 31 + [self.sTicket hash];
+  }
+  if (self.hasSRandstr) {
+    hashCode = hashCode * 31 + [self.sRandstr hash];
+  }
+  hashCode = hashCode * 31 + [self.unknownFields hash];
+  return hashCode;
+}
+@end
+
+@interface CSRegisterByEmailBuilder()
+@property (strong) CSRegisterByEmail* result;
+@end
+
+@implementation CSRegisterByEmailBuilder
+@synthesize result;
+- (id) init {
+  if ((self = [super init])) {
+    self.result = [[CSRegisterByEmail alloc] init];
+  }
+  return self;
+}
+- (PBGeneratedMessage*) internalGetResult {
+  return result;
+}
+- (CSRegisterByEmailBuilder*) clear {
+  self.result = [[CSRegisterByEmail alloc] init];
+  return self;
+}
+- (CSRegisterByEmailBuilder*) clone {
+  return [CSRegisterByEmail builderWithPrototype:result];
+}
+- (CSRegisterByEmail*) defaultInstance {
+  return [CSRegisterByEmail defaultInstance];
+}
+- (CSRegisterByEmail*) build {
+  [self checkInitialized];
+  return [self buildPartial];
+}
+- (CSRegisterByEmail*) buildPartial {
+  CSRegisterByEmail* returnMe = result;
+  self.result = nil;
+  return returnMe;
+}
+- (CSRegisterByEmailBuilder*) mergeFrom:(CSRegisterByEmail*) other {
+  if (other == [CSRegisterByEmail defaultInstance]) {
+    return self;
+  }
+  if (other.hasStUserBaseInfo) {
+    [self mergeStUserBaseInfo:other.stUserBaseInfo];
+  }
+  if (other.hasPwd) {
+    [self setPwd:other.pwd];
+  }
+  if (other.hasSEmail) {
+    [self setSEmail:other.sEmail];
+  }
+  if (other.hasIAppType) {
+    [self setIAppType:other.iAppType];
+  }
+  if (other.hasSTicket) {
+    [self setSTicket:other.sTicket];
+  }
+  if (other.hasSRandstr) {
+    [self setSRandstr:other.sRandstr];
+  }
+  [self mergeUnknownFields:other.unknownFields];
+  return self;
+}
+- (CSRegisterByEmailBuilder*) mergeFromCodedInputStream:(PBCodedInputStream*) input {
+  return [self mergeFromCodedInputStream:input extensionRegistry:[PBExtensionRegistry emptyRegistry]];
+}
+- (CSRegisterByEmailBuilder*) mergeFromCodedInputStream:(PBCodedInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry {
+  PBUnknownFieldSetBuilder* unknownFields = [PBUnknownFieldSet builderWithUnknownFields:self.unknownFields];
+  while (YES) {
+    SInt32 tag = [input readTag];
+    switch (tag) {
+      case 0:
+        [self setUnknownFields:[unknownFields build]];
+        return self;
+      default: {
+        if (![self parseUnknownField:input unknownFields:unknownFields extensionRegistry:extensionRegistry tag:tag]) {
+          [self setUnknownFields:[unknownFields build]];
+          return self;
+        }
+        break;
+      }
+      case 10: {
+        UserBaseInfoNetBuilder* subBuilder = [UserBaseInfoNet builder];
+        if (self.hasStUserBaseInfo) {
+          [subBuilder mergeFrom:self.stUserBaseInfo];
+        }
+        [input readMessage:subBuilder extensionRegistry:extensionRegistry];
+        [self setStUserBaseInfo:[subBuilder buildPartial]];
+        break;
+      }
+      case 18: {
+        [self setPwd:[input readString]];
+        break;
+      }
+      case 26: {
+        [self setSEmail:[input readString]];
+        break;
+      }
+      case 32: {
+        [self setIAppType:[input readInt32]];
+        break;
+      }
+      case 42: {
+        [self setSTicket:[input readString]];
+        break;
+      }
+      case 50: {
+        [self setSRandstr:[input readString]];
+        break;
+      }
+    }
+  }
+}
+- (BOOL) hasStUserBaseInfo {
+  return result.hasStUserBaseInfo;
+}
+- (UserBaseInfoNet*) stUserBaseInfo {
+  return result.stUserBaseInfo;
+}
+- (CSRegisterByEmailBuilder*) setStUserBaseInfo:(UserBaseInfoNet*) value {
+  result.hasStUserBaseInfo = YES;
+  result.stUserBaseInfo = value;
+  return self;
+}
+- (CSRegisterByEmailBuilder*) setStUserBaseInfoBuilder:(UserBaseInfoNetBuilder*) builderForValue {
+  return [self setStUserBaseInfo:[builderForValue build]];
+}
+- (CSRegisterByEmailBuilder*) mergeStUserBaseInfo:(UserBaseInfoNet*) value {
+  if (result.hasStUserBaseInfo &&
+      result.stUserBaseInfo != [UserBaseInfoNet defaultInstance]) {
+    result.stUserBaseInfo =
+      [[[UserBaseInfoNet builderWithPrototype:result.stUserBaseInfo] mergeFrom:value] buildPartial];
+  } else {
+    result.stUserBaseInfo = value;
+  }
+  result.hasStUserBaseInfo = YES;
+  return self;
+}
+- (CSRegisterByEmailBuilder*) clearStUserBaseInfo {
+  result.hasStUserBaseInfo = NO;
+  result.stUserBaseInfo = [UserBaseInfoNet defaultInstance];
+  return self;
+}
+- (BOOL) hasPwd {
+  return result.hasPwd;
+}
+- (NSString*) pwd {
+  return result.pwd;
+}
+- (CSRegisterByEmailBuilder*) setPwd:(NSString*) value {
+  result.hasPwd = YES;
+  result.pwd = value;
+  return self;
+}
+- (CSRegisterByEmailBuilder*) clearPwd {
+  result.hasPwd = NO;
+  result.pwd = @"";
+  return self;
+}
+- (BOOL) hasSEmail {
+  return result.hasSEmail;
+}
+- (NSString*) sEmail {
+  return result.sEmail;
+}
+- (CSRegisterByEmailBuilder*) setSEmail:(NSString*) value {
+  result.hasSEmail = YES;
+  result.sEmail = value;
+  return self;
+}
+- (CSRegisterByEmailBuilder*) clearSEmail {
+  result.hasSEmail = NO;
+  result.sEmail = @"";
+  return self;
+}
+- (BOOL) hasIAppType {
+  return result.hasIAppType;
+}
+- (SInt32) iAppType {
+  return result.iAppType;
+}
+- (CSRegisterByEmailBuilder*) setIAppType:(SInt32) value {
+  result.hasIAppType = YES;
+  result.iAppType = value;
+  return self;
+}
+- (CSRegisterByEmailBuilder*) clearIAppType {
+  result.hasIAppType = NO;
+  result.iAppType = 0;
+  return self;
+}
+- (BOOL) hasSTicket {
+  return result.hasSTicket;
+}
+- (NSString*) sTicket {
+  return result.sTicket;
+}
+- (CSRegisterByEmailBuilder*) setSTicket:(NSString*) value {
+  result.hasSTicket = YES;
+  result.sTicket = value;
+  return self;
+}
+- (CSRegisterByEmailBuilder*) clearSTicket {
+  result.hasSTicket = NO;
+  result.sTicket = @"";
+  return self;
+}
+- (BOOL) hasSRandstr {
+  return result.hasSRandstr;
+}
+- (NSString*) sRandstr {
+  return result.sRandstr;
+}
+- (CSRegisterByEmailBuilder*) setSRandstr:(NSString*) value {
+  result.hasSRandstr = YES;
+  result.sRandstr = value;
+  return self;
+}
+- (CSRegisterByEmailBuilder*) clearSRandstr {
+  result.hasSRandstr = NO;
+  result.sRandstr = @"";
+  return self;
+}
+@end
+
+@interface SCRegisterByEmailRsp ()
+@property ERROR_CODE_TYPE eErrCode;
+@end
+
+@implementation SCRegisterByEmailRsp
+
+- (BOOL) hasEErrCode {
+  return !!hasEErrCode_;
+}
+- (void) setHasEErrCode:(BOOL) value_ {
+  hasEErrCode_ = !!value_;
+}
+@synthesize eErrCode;
+- (id) init {
+  if ((self = [super init])) {
+    self.eErrCode = ERROR_CODE_TYPEErrorCodeTypeSuccess;
+  }
+  return self;
+}
+static SCRegisterByEmailRsp* defaultSCRegisterByEmailRspInstance = nil;
++ (void) initialize {
+  if (self == [SCRegisterByEmailRsp class]) {
+    defaultSCRegisterByEmailRspInstance = [[SCRegisterByEmailRsp alloc] init];
+  }
+}
++ (SCRegisterByEmailRsp*) defaultInstance {
+  return defaultSCRegisterByEmailRspInstance;
+}
+- (SCRegisterByEmailRsp*) defaultInstance {
+  return defaultSCRegisterByEmailRspInstance;
+}
+- (BOOL) isInitialized {
+  if (!self.hasEErrCode) {
+    return NO;
+  }
+  return YES;
+}
+- (void) writeToCodedOutputStream:(PBCodedOutputStream*) output {
+  if (self.hasEErrCode) {
+    [output writeEnum:1 value:self.eErrCode];
+  }
+  [self.unknownFields writeToCodedOutputStream:output];
+}
+- (SInt32) serializedSize {
+  __block SInt32 size_ = memoizedSerializedSize;
+  if (size_ != -1) {
+    return size_;
+  }
+
+  size_ = 0;
+  if (self.hasEErrCode) {
+    size_ += computeEnumSize(1, self.eErrCode);
+  }
+  size_ += self.unknownFields.serializedSize;
+  memoizedSerializedSize = size_;
+  return size_;
+}
++ (SCRegisterByEmailRsp*) parseFromData:(NSData*) data {
+  return (SCRegisterByEmailRsp*)[[[SCRegisterByEmailRsp builder] mergeFromData:data] build];
+}
++ (SCRegisterByEmailRsp*) parseFromData:(NSData*) data extensionRegistry:(PBExtensionRegistry*) extensionRegistry {
+  return (SCRegisterByEmailRsp*)[[[SCRegisterByEmailRsp builder] mergeFromData:data extensionRegistry:extensionRegistry] build];
+}
++ (SCRegisterByEmailRsp*) parseFromInputStream:(NSInputStream*) input {
+  return (SCRegisterByEmailRsp*)[[[SCRegisterByEmailRsp builder] mergeFromInputStream:input] build];
+}
++ (SCRegisterByEmailRsp*) parseFromInputStream:(NSInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry {
+  return (SCRegisterByEmailRsp*)[[[SCRegisterByEmailRsp builder] mergeFromInputStream:input extensionRegistry:extensionRegistry] build];
+}
++ (SCRegisterByEmailRsp*) parseFromCodedInputStream:(PBCodedInputStream*) input {
+  return (SCRegisterByEmailRsp*)[[[SCRegisterByEmailRsp builder] mergeFromCodedInputStream:input] build];
+}
++ (SCRegisterByEmailRsp*) parseFromCodedInputStream:(PBCodedInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry {
+  return (SCRegisterByEmailRsp*)[[[SCRegisterByEmailRsp builder] mergeFromCodedInputStream:input extensionRegistry:extensionRegistry] build];
+}
++ (SCRegisterByEmailRspBuilder*) builder {
+  return [[SCRegisterByEmailRspBuilder alloc] init];
+}
++ (SCRegisterByEmailRspBuilder*) builderWithPrototype:(SCRegisterByEmailRsp*) prototype {
+  return [[SCRegisterByEmailRsp builder] mergeFrom:prototype];
+}
+- (SCRegisterByEmailRspBuilder*) builder {
+  return [SCRegisterByEmailRsp builder];
+}
+- (SCRegisterByEmailRspBuilder*) toBuilder {
+  return [SCRegisterByEmailRsp builderWithPrototype:self];
+}
+- (void) writeDescriptionTo:(NSMutableString*) output withIndent:(NSString*) indent {
+  if (self.hasEErrCode) {
+    [output appendFormat:@"%@%@: %d\n", indent, @"eErrCode", self.eErrCode];
+  }
+  [self.unknownFields writeDescriptionTo:output withIndent:indent];
+}
+- (BOOL) isEqual:(id)other {
+  if (other == self) {
+    return YES;
+  }
+  if (![other isKindOfClass:[SCRegisterByEmailRsp class]]) {
+    return NO;
+  }
+  SCRegisterByEmailRsp *otherMessage = other;
+  return
+      self.hasEErrCode == otherMessage.hasEErrCode &&
+      (!self.hasEErrCode || self.eErrCode == otherMessage.eErrCode) &&
+      (self.unknownFields == otherMessage.unknownFields || (self.unknownFields != nil && [self.unknownFields isEqual:otherMessage.unknownFields]));
+}
+- (NSUInteger) hash {
+  __block NSUInteger hashCode = 7;
+  if (self.hasEErrCode) {
+    hashCode = hashCode * 31 + self.eErrCode;
+  }
+  hashCode = hashCode * 31 + [self.unknownFields hash];
+  return hashCode;
+}
+@end
+
+@interface SCRegisterByEmailRspBuilder()
+@property (strong) SCRegisterByEmailRsp* result;
+@end
+
+@implementation SCRegisterByEmailRspBuilder
+@synthesize result;
+- (id) init {
+  if ((self = [super init])) {
+    self.result = [[SCRegisterByEmailRsp alloc] init];
+  }
+  return self;
+}
+- (PBGeneratedMessage*) internalGetResult {
+  return result;
+}
+- (SCRegisterByEmailRspBuilder*) clear {
+  self.result = [[SCRegisterByEmailRsp alloc] init];
+  return self;
+}
+- (SCRegisterByEmailRspBuilder*) clone {
+  return [SCRegisterByEmailRsp builderWithPrototype:result];
+}
+- (SCRegisterByEmailRsp*) defaultInstance {
+  return [SCRegisterByEmailRsp defaultInstance];
+}
+- (SCRegisterByEmailRsp*) build {
+  [self checkInitialized];
+  return [self buildPartial];
+}
+- (SCRegisterByEmailRsp*) buildPartial {
+  SCRegisterByEmailRsp* returnMe = result;
+  self.result = nil;
+  return returnMe;
+}
+- (SCRegisterByEmailRspBuilder*) mergeFrom:(SCRegisterByEmailRsp*) other {
+  if (other == [SCRegisterByEmailRsp defaultInstance]) {
+    return self;
+  }
+  if (other.hasEErrCode) {
+    [self setEErrCode:other.eErrCode];
+  }
+  [self mergeUnknownFields:other.unknownFields];
+  return self;
+}
+- (SCRegisterByEmailRspBuilder*) mergeFromCodedInputStream:(PBCodedInputStream*) input {
+  return [self mergeFromCodedInputStream:input extensionRegistry:[PBExtensionRegistry emptyRegistry]];
+}
+- (SCRegisterByEmailRspBuilder*) mergeFromCodedInputStream:(PBCodedInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry {
+  PBUnknownFieldSetBuilder* unknownFields = [PBUnknownFieldSet builderWithUnknownFields:self.unknownFields];
+  while (YES) {
+    SInt32 tag = [input readTag];
+    switch (tag) {
+      case 0:
+        [self setUnknownFields:[unknownFields build]];
+        return self;
+      default: {
+        if (![self parseUnknownField:input unknownFields:unknownFields extensionRegistry:extensionRegistry tag:tag]) {
+          [self setUnknownFields:[unknownFields build]];
+          return self;
+        }
+        break;
+      }
+      case 8: {
+        ERROR_CODE_TYPE value = (ERROR_CODE_TYPE)[input readEnum];
+        if (ERROR_CODE_TYPEIsValidValue(value)) {
+          [self setEErrCode:value];
+        } else {
+          [unknownFields mergeVarintField:1 value:value];
+        }
+        break;
+      }
+    }
+  }
+}
+- (BOOL) hasEErrCode {
+  return result.hasEErrCode;
+}
+- (ERROR_CODE_TYPE) eErrCode {
+  return result.eErrCode;
+}
+- (SCRegisterByEmailRspBuilder*) setEErrCode:(ERROR_CODE_TYPE) value {
+  result.hasEErrCode = YES;
+  result.eErrCode = value;
+  return self;
+}
+- (SCRegisterByEmailRspBuilder*) clearEErrCode {
+  result.hasEErrCode = NO;
+  result.eErrCode = ERROR_CODE_TYPEErrorCodeTypeSuccess;
+  return self;
+}
+@end
+
 @interface CSGetCaptcha ()
 @property SInt32 iAppType;
 @property SInt32 iRequestType;
@@ -8814,6 +9486,7 @@ static SCUploadPhoneNumberRsp* defaultSCUploadPhoneNumberRspInstance = nil;
 @property SInt32 bRegister;
 @property (strong) NSString* sExtra;
 @property SInt32 iLanguageType;
+@property SInt32 iVerifyCodeType;
 @end
 
 @implementation CSUploadVerifyCode
@@ -8881,6 +9554,13 @@ static SCUploadPhoneNumberRsp* defaultSCUploadPhoneNumberRspInstance = nil;
   hasILanguageType_ = !!value_;
 }
 @synthesize iLanguageType;
+- (BOOL) hasIVerifyCodeType {
+  return !!hasIVerifyCodeType_;
+}
+- (void) setHasIVerifyCodeType:(BOOL) value_ {
+  hasIVerifyCodeType_ = !!value_;
+}
+@synthesize iVerifyCodeType;
 - (id) init {
   if ((self = [super init])) {
     self.stUserBaseInfo = [UserBaseInfoNet defaultInstance];
@@ -8892,6 +9572,7 @@ static SCUploadPhoneNumberRsp* defaultSCUploadPhoneNumberRspInstance = nil;
     self.bRegister = 0;
     self.sExtra = @"";
     self.iLanguageType = 0;
+    self.iVerifyCodeType = 0;
   }
   return self;
 }
@@ -8947,6 +9628,9 @@ static CSUploadVerifyCode* defaultCSUploadVerifyCodeInstance = nil;
   if (self.hasILanguageType) {
     [output writeInt32:9 value:self.iLanguageType];
   }
+  if (self.hasIVerifyCodeType) {
+    [output writeInt32:10 value:self.iVerifyCodeType];
+  }
   [self.unknownFields writeToCodedOutputStream:output];
 }
 - (SInt32) serializedSize {
@@ -8982,6 +9666,9 @@ static CSUploadVerifyCode* defaultCSUploadVerifyCodeInstance = nil;
   }
   if (self.hasILanguageType) {
     size_ += computeInt32Size(9, self.iLanguageType);
+  }
+  if (self.hasIVerifyCodeType) {
+    size_ += computeInt32Size(10, self.iVerifyCodeType);
   }
   size_ += self.unknownFields.serializedSize;
   memoizedSerializedSize = size_;
@@ -9048,6 +9735,9 @@ static CSUploadVerifyCode* defaultCSUploadVerifyCodeInstance = nil;
   if (self.hasILanguageType) {
     [output appendFormat:@"%@%@: %@\n", indent, @"iLanguageType", [NSNumber numberWithInteger:self.iLanguageType]];
   }
+  if (self.hasIVerifyCodeType) {
+    [output appendFormat:@"%@%@: %@\n", indent, @"iVerifyCodeType", [NSNumber numberWithInteger:self.iVerifyCodeType]];
+  }
   [self.unknownFields writeDescriptionTo:output withIndent:indent];
 }
 - (BOOL) isEqual:(id)other {
@@ -9077,6 +9767,8 @@ static CSUploadVerifyCode* defaultCSUploadVerifyCodeInstance = nil;
       (!self.hasSExtra || [self.sExtra isEqual:otherMessage.sExtra]) &&
       self.hasILanguageType == otherMessage.hasILanguageType &&
       (!self.hasILanguageType || self.iLanguageType == otherMessage.iLanguageType) &&
+      self.hasIVerifyCodeType == otherMessage.hasIVerifyCodeType &&
+      (!self.hasIVerifyCodeType || self.iVerifyCodeType == otherMessage.iVerifyCodeType) &&
       (self.unknownFields == otherMessage.unknownFields || (self.unknownFields != nil && [self.unknownFields isEqual:otherMessage.unknownFields]));
 }
 - (NSUInteger) hash {
@@ -9107,6 +9799,9 @@ static CSUploadVerifyCode* defaultCSUploadVerifyCodeInstance = nil;
   }
   if (self.hasILanguageType) {
     hashCode = hashCode * 31 + [[NSNumber numberWithInteger:self.iLanguageType] hash];
+  }
+  if (self.hasIVerifyCodeType) {
+    hashCode = hashCode * 31 + [[NSNumber numberWithInteger:self.iVerifyCodeType] hash];
   }
   hashCode = hashCode * 31 + [self.unknownFields hash];
   return hashCode;
@@ -9178,6 +9873,9 @@ static CSUploadVerifyCode* defaultCSUploadVerifyCodeInstance = nil;
   if (other.hasILanguageType) {
     [self setILanguageType:other.iLanguageType];
   }
+  if (other.hasIVerifyCodeType) {
+    [self setIVerifyCodeType:other.iVerifyCodeType];
+  }
   [self mergeUnknownFields:other.unknownFields];
   return self;
 }
@@ -9248,6 +9946,10 @@ static CSUploadVerifyCode* defaultCSUploadVerifyCodeInstance = nil;
       }
       case 72: {
         [self setILanguageType:[input readInt32]];
+        break;
+      }
+      case 80: {
+        [self setIVerifyCodeType:[input readInt32]];
         break;
       }
     }
@@ -9409,6 +10111,22 @@ static CSUploadVerifyCode* defaultCSUploadVerifyCodeInstance = nil;
 - (CSUploadVerifyCodeBuilder*) clearILanguageType {
   result.hasILanguageType = NO;
   result.iLanguageType = 0;
+  return self;
+}
+- (BOOL) hasIVerifyCodeType {
+  return result.hasIVerifyCodeType;
+}
+- (SInt32) iVerifyCodeType {
+  return result.iVerifyCodeType;
+}
+- (CSUploadVerifyCodeBuilder*) setIVerifyCodeType:(SInt32) value {
+  result.hasIVerifyCodeType = YES;
+  result.iVerifyCodeType = value;
+  return self;
+}
+- (CSUploadVerifyCodeBuilder*) clearIVerifyCodeType {
+  result.hasIVerifyCodeType = NO;
+  result.iVerifyCodeType = 0;
   return self;
 }
 @end
@@ -11212,6 +11930,7 @@ static SCRegetVerifyCodeV2Rsp* defaultSCRegetVerifyCodeV2RspInstance = nil;
 @property SInt32 iLanguageType;
 @property SInt32 iAppType;
 @property (strong) NSString* strPhoneLanguage;
+@property (strong) NSString* sEmail;
 @end
 
 @implementation CSLogin
@@ -11314,6 +12033,13 @@ static SCRegetVerifyCodeV2Rsp* defaultSCRegetVerifyCodeV2RspInstance = nil;
   hasStrPhoneLanguage_ = !!value_;
 }
 @synthesize strPhoneLanguage;
+- (BOOL) hasSEmail {
+  return !!hasSEmail_;
+}
+- (void) setHasSEmail:(BOOL) value_ {
+  hasSEmail_ = !!value_;
+}
+@synthesize sEmail;
 - (id) init {
   if ((self = [super init])) {
     self.strId = @"";
@@ -11330,6 +12056,7 @@ static SCRegetVerifyCodeV2Rsp* defaultSCRegetVerifyCodeV2RspInstance = nil;
     self.iLanguageType = 0;
     self.iAppType = 0;
     self.strPhoneLanguage = @"";
+    self.sEmail = @"";
   }
   return self;
 }
@@ -11400,6 +12127,9 @@ static CSLogin* defaultCSLoginInstance = nil;
   if (self.hasStrPhoneLanguage) {
     [output writeString:14 value:self.strPhoneLanguage];
   }
+  if (self.hasSEmail) {
+    [output writeString:15 value:self.sEmail];
+  }
   [self.unknownFields writeToCodedOutputStream:output];
 }
 - (SInt32) serializedSize {
@@ -11450,6 +12180,9 @@ static CSLogin* defaultCSLoginInstance = nil;
   }
   if (self.hasStrPhoneLanguage) {
     size_ += computeStringSize(14, self.strPhoneLanguage);
+  }
+  if (self.hasSEmail) {
+    size_ += computeStringSize(15, self.sEmail);
   }
   size_ += self.unknownFields.serializedSize;
   memoizedSerializedSize = size_;
@@ -11528,6 +12261,9 @@ static CSLogin* defaultCSLoginInstance = nil;
   if (self.hasStrPhoneLanguage) {
     [output appendFormat:@"%@%@: %@\n", indent, @"strPhoneLanguage", self.strPhoneLanguage];
   }
+  if (self.hasSEmail) {
+    [output appendFormat:@"%@%@: %@\n", indent, @"sEmail", self.sEmail];
+  }
   [self.unknownFields writeDescriptionTo:output withIndent:indent];
 }
 - (BOOL) isEqual:(id)other {
@@ -11567,6 +12303,8 @@ static CSLogin* defaultCSLoginInstance = nil;
       (!self.hasIAppType || self.iAppType == otherMessage.iAppType) &&
       self.hasStrPhoneLanguage == otherMessage.hasStrPhoneLanguage &&
       (!self.hasStrPhoneLanguage || [self.strPhoneLanguage isEqual:otherMessage.strPhoneLanguage]) &&
+      self.hasSEmail == otherMessage.hasSEmail &&
+      (!self.hasSEmail || [self.sEmail isEqual:otherMessage.sEmail]) &&
       (self.unknownFields == otherMessage.unknownFields || (self.unknownFields != nil && [self.unknownFields isEqual:otherMessage.unknownFields]));
 }
 - (NSUInteger) hash {
@@ -11612,6 +12350,9 @@ static CSLogin* defaultCSLoginInstance = nil;
   }
   if (self.hasStrPhoneLanguage) {
     hashCode = hashCode * 31 + [self.strPhoneLanguage hash];
+  }
+  if (self.hasSEmail) {
+    hashCode = hashCode * 31 + [self.sEmail hash];
   }
   hashCode = hashCode * 31 + [self.unknownFields hash];
   return hashCode;
@@ -11698,6 +12439,9 @@ static CSLogin* defaultCSLoginInstance = nil;
   if (other.hasStrPhoneLanguage) {
     [self setStrPhoneLanguage:other.strPhoneLanguage];
   }
+  if (other.hasSEmail) {
+    [self setSEmail:other.sEmail];
+  }
   [self mergeUnknownFields:other.unknownFields];
   return self;
 }
@@ -11783,6 +12527,10 @@ static CSLogin* defaultCSLoginInstance = nil;
       }
       case 114: {
         [self setStrPhoneLanguage:[input readString]];
+        break;
+      }
+      case 122: {
+        [self setSEmail:[input readString]];
         break;
       }
     }
@@ -12010,6 +12758,22 @@ static CSLogin* defaultCSLoginInstance = nil;
 - (CSLoginBuilder*) clearStrPhoneLanguage {
   result.hasStrPhoneLanguage = NO;
   result.strPhoneLanguage = @"";
+  return self;
+}
+- (BOOL) hasSEmail {
+  return result.hasSEmail;
+}
+- (NSString*) sEmail {
+  return result.sEmail;
+}
+- (CSLoginBuilder*) setSEmail:(NSString*) value {
+  result.hasSEmail = YES;
+  result.sEmail = value;
+  return self;
+}
+- (CSLoginBuilder*) clearSEmail {
+  result.hasSEmail = NO;
+  result.sEmail = @"";
   return self;
 }
 @end

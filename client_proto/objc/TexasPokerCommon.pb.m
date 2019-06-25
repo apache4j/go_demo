@@ -886,6 +886,7 @@ static BannerInfo* defaultBannerInfoInstance = nil;
 @property SInt32 iAppType;
 @property SInt32 iCurrentVersion;
 @property SInt32 iCreateGameLimit;
+@property (strong) NSString* sEmail;
 @end
 
 @implementation UserBaseInfoNet
@@ -1104,6 +1105,13 @@ static BannerInfo* defaultBannerInfoInstance = nil;
   hasICreateGameLimit_ = !!value_;
 }
 @synthesize iCreateGameLimit;
+- (BOOL) hasSEmail {
+  return !!hasSEmail_;
+}
+- (void) setHasSEmail:(BOOL) value_ {
+  hasSEmail_ = !!value_;
+}
+@synthesize sEmail;
 - (id) init {
   if ((self = [super init])) {
     self.uuid = 0L;
@@ -1136,6 +1144,7 @@ static BannerInfo* defaultBannerInfoInstance = nil;
     self.iAppType = 0;
     self.iCurrentVersion = 0;
     self.iCreateGameLimit = 0;
+    self.sEmail = @"";
   }
   return self;
 }
@@ -1275,6 +1284,9 @@ static UserBaseInfoNet* defaultUserBaseInfoNetInstance = nil;
   if (self.hasICreateGameLimit) {
     [output writeInt32:32 value:self.iCreateGameLimit];
   }
+  if (self.hasSEmail) {
+    [output writeString:33 value:self.sEmail];
+  }
   [self.unknownFields writeToCodedOutputStream:output];
 }
 - (SInt32) serializedSize {
@@ -1391,6 +1403,9 @@ static UserBaseInfoNet* defaultUserBaseInfoNetInstance = nil;
   }
   if (self.hasICreateGameLimit) {
     size_ += computeInt32Size(32, self.iCreateGameLimit);
+  }
+  if (self.hasSEmail) {
+    size_ += computeStringSize(33, self.sEmail);
   }
   size_ += self.unknownFields.serializedSize;
   memoizedSerializedSize = size_;
@@ -1523,6 +1538,9 @@ static UserBaseInfoNet* defaultUserBaseInfoNetInstance = nil;
   if (self.hasICreateGameLimit) {
     [output appendFormat:@"%@%@: %@\n", indent, @"iCreateGameLimit", [NSNumber numberWithInteger:self.iCreateGameLimit]];
   }
+  if (self.hasSEmail) {
+    [output appendFormat:@"%@%@: %@\n", indent, @"sEmail", self.sEmail];
+  }
   [self.unknownFields writeDescriptionTo:output withIndent:indent];
 }
 - (BOOL) isEqual:(id)other {
@@ -1596,6 +1614,8 @@ static UserBaseInfoNet* defaultUserBaseInfoNetInstance = nil;
       (!self.hasICurrentVersion || self.iCurrentVersion == otherMessage.iCurrentVersion) &&
       self.hasICreateGameLimit == otherMessage.hasICreateGameLimit &&
       (!self.hasICreateGameLimit || self.iCreateGameLimit == otherMessage.iCreateGameLimit) &&
+      self.hasSEmail == otherMessage.hasSEmail &&
+      (!self.hasSEmail || [self.sEmail isEqual:otherMessage.sEmail]) &&
       (self.unknownFields == otherMessage.unknownFields || (self.unknownFields != nil && [self.unknownFields isEqual:otherMessage.unknownFields]));
 }
 - (NSUInteger) hash {
@@ -1695,6 +1715,9 @@ static UserBaseInfoNet* defaultUserBaseInfoNetInstance = nil;
   }
   if (self.hasICreateGameLimit) {
     hashCode = hashCode * 31 + [[NSNumber numberWithInteger:self.iCreateGameLimit] hash];
+  }
+  if (self.hasSEmail) {
+    hashCode = hashCode * 31 + [self.sEmail hash];
   }
   hashCode = hashCode * 31 + [self.unknownFields hash];
   return hashCode;
@@ -1842,6 +1865,9 @@ static UserBaseInfoNet* defaultUserBaseInfoNetInstance = nil;
   }
   if (other.hasICreateGameLimit) {
     [self setICreateGameLimit:other.iCreateGameLimit];
+  }
+  if (other.hasSEmail) {
+    [self setSEmail:other.sEmail];
   }
   [self mergeUnknownFields:other.unknownFields];
   return self;
@@ -2010,6 +2036,10 @@ static UserBaseInfoNet* defaultUserBaseInfoNetInstance = nil;
       }
       case 256: {
         [self setICreateGameLimit:[input readInt32]];
+        break;
+      }
+      case 266: {
+        [self setSEmail:[input readString]];
         break;
       }
     }
@@ -2535,6 +2565,22 @@ static UserBaseInfoNet* defaultUserBaseInfoNetInstance = nil;
 - (UserBaseInfoNetBuilder*) clearICreateGameLimit {
   result.hasICreateGameLimit = NO;
   result.iCreateGameLimit = 0;
+  return self;
+}
+- (BOOL) hasSEmail {
+  return result.hasSEmail;
+}
+- (NSString*) sEmail {
+  return result.sEmail;
+}
+- (UserBaseInfoNetBuilder*) setSEmail:(NSString*) value {
+  result.hasSEmail = YES;
+  result.sEmail = value;
+  return self;
+}
+- (UserBaseInfoNetBuilder*) clearSEmail {
+  result.hasSEmail = NO;
+  result.sEmail = @"";
   return self;
 }
 @end

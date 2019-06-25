@@ -228,6 +228,8 @@
 @class CSRegetVerifyCodeV2Builder;
 @class CSRegister;
 @class CSRegisterBuilder;
+@class CSRegisterByEmail;
+@class CSRegisterByEmailBuilder;
 @class CSRegisterV2;
 @class CSRegisterV2Builder;
 @class CSRemarkUserNickName;
@@ -722,6 +724,8 @@
 @class SCRegetVerifyCodeRspBuilder;
 @class SCRegetVerifyCodeV2Rsp;
 @class SCRegetVerifyCodeV2RspBuilder;
+@class SCRegisterByEmailRsp;
+@class SCRegisterByEmailRspBuilder;
 @class SCRegisterRsp;
 @class SCRegisterRspBuilder;
 @class SCRegisterV2Rsp;
