@@ -444,6 +444,9 @@ enum ERROR_CODE_TYPE{
     ERROR_CODE_TYPE_BET_LIMIT =146;                         //此区域下注限红,无法下注 
     ERROR_CODE_TYPE_CAN_NOT_SPEAK_NO_LEAGUECOIN =147;       //您在本联盟没有联盟币，请补充联盟币后发言
     ERROR_CODE_TYPE_NO_FLOPLOTTO_ROOM = 148;                //野保险房间不存在
+    ERROR_CODE_TYPE_LEAGUE_HANDS_NOT_ENOUGH =149;           //您在本联盟游玩手数不足,不能上桌
+    ERROR_CODE_TYPE_CLUB_HANDS_NOT_ENOUGH =150;             //您在本俱乐部游玩手数不足,不能上桌
+    ERROR_CODE_TYPE_DRIVE_NON_CONFORMITY =151;              //您的设备不符合本局要求,不能上桌
 
 
     ERROR_CODE_TYPE_MINI_GAME_INVALID_USER = 9001;          //非法用户
