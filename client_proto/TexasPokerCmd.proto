@@ -436,6 +436,9 @@ enum TEXAS_CMD{
     Cmd_CSRegetVerifyCodeByEmail = 437;             // 邮箱验证码再次获取
     Cmd_CSUploadVerifyCodeEmail = 438 ;             // 上传邮箱验证码
 
+    Cmd_CSResetPwdUploadEmail = 439;                   //重设密码
+    Cmd_CSResetPwdVerifyCodeEmail = 440;                  //重设密码发送验证码
+
 
     Cmd_SCRegisterRsp = 1001;			                //用户注册返回包
     Cmd_SCUploadPhoneNumberRsp = 1002;         			//用户登录返回包
@@ -864,6 +867,8 @@ enum TEXAS_CMD{
 
     Cmd_SCUploadVerifyCodeEmailRsp = 10438;                 //上传邮箱验证码
 
+    Cmd_SCResetPwdUploadEmailRsp = 10439;                   //重设密码
+    Cmd_SCResetPwdVerifyCodeEmailRsp = 10440;                  //重设密码发送验证吗
 
     //小游戏
     Cmd_CSMiniGameStart = 9000;           //游戏开始命令，请求5张牌

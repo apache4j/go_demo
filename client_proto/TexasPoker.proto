@@ -669,6 +669,35 @@ message SCResetPwdVerifyCodeRsp{
     optional string sNewPassword = 2;
 };
 
+
+message CSResetPwdUploadEmail{
+    required string sEmail=1;
+    optional string sCountryCode=2;                                 //用户的国家码
+    optional LANGUAGE_TYPE eLanguageType = 3;                       //用户使用的语言包
+    optional int32 iLanguageType = 4;                               //用户使用的语言包
+    optional int32 iAppType = 5;  
+    optional string sTicket = 6;                                    //验证码票据信息
+    optional string sRandstr = 7;                                   //验证码客户端验证回调的随机串                                    
+};
+
+message SCResetPwdUploadEmailRsp{
+    required ERROR_CODE_TYPE eErrCode=1;                          //0重练成功，1重练失败 2后台维护登录失败
+};
+
+
+
+message CSResetPwdVerifyCodeEmail{
+    required string sEmail=1;
+    required string sVeryifyCode = 2;
+    required string sNewPassword = 3;
+    optional string sCountryCode = 4;                        //用户的国家码
+};
+
+message SCResetPwdVerifyCodeEmailRsp{
+    required ERROR_CODE_TYPE eErrCode=1;                          //0重练成功，1重练失败 2后台维护登录失败
+    optional string sNewPassword = 2;
+};
+
 //////////////////////////////////////////////////////////////////////////////
 //其他功能性命令
 //////////////////////////////////////////////////////////////////////////////
