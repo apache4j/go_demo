@@ -441,6 +441,8 @@ BOOL TEXAS_CMDIsValidValue(TEXAS_CMD value) {
     case TEXAS_CMDCmdCsregisterByEmail:
     case TEXAS_CMDCmdCsregetVerifyCodeByEmail:
     case TEXAS_CMDCmdCsuploadVerifyCodeEmail:
+    case TEXAS_CMDCmdCsresetPwdUploadEmail:
+    case TEXAS_CMDCmdCsresetPwdVerifyCodeEmail:
     case TEXAS_CMDCmdScregisterRsp:
     case TEXAS_CMDCmdScuploadPhoneNumberRsp:
     case TEXAS_CMDCmdScuploadVerifyCodeRsp:
@@ -859,6 +861,8 @@ BOOL TEXAS_CMDIsValidValue(TEXAS_CMD value) {
     case TEXAS_CMDCmdScregisterByEmailRsp:
     case TEXAS_CMDCmdScregetVerifyCodeByEmailRsp:
     case TEXAS_CMDCmdScuploadVerifyCodeEmailRsp:
+    case TEXAS_CMDCmdScresetPwdUploadEmailRsp:
+    case TEXAS_CMDCmdScresetPwdVerifyCodeEmailRsp:
     case TEXAS_CMDCmdCsminiGameStart:
     case TEXAS_CMDCmdCsminiGameChange:
     case TEXAS_CMDCmdCsminiGameDouble:

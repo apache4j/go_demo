@@ -218,12 +218,16 @@
 @class CSRemoveOfcBillBuilder;
 @class CSResetBuyinRatio;
 @class CSResetBuyinRatioBuilder;
+@class CSResetPwdUploadEmail;
+@class CSResetPwdUploadEmailBuilder;
 @class CSResetPwdUploadPhonenumber;
 @class CSResetPwdUploadPhonenumberBuilder;
 @class CSResetPwdUploadPhonenumberV2;
 @class CSResetPwdUploadPhonenumberV2Builder;
 @class CSResetPwdVerifyCode;
 @class CSResetPwdVerifyCodeBuilder;
+@class CSResetPwdVerifyCodeEmail;
+@class CSResetPwdVerifyCodeEmailBuilder;
 @class CSReturnGame;
 @class CSReturnGameBuilder;
 @class CSSearchFriend;
@@ -670,10 +674,14 @@
 @class SCRemoveOfcBillRspBuilder;
 @class SCResetBuyinRatioRsp;
 @class SCResetBuyinRatioRspBuilder;
+@class SCResetPwdUploadEmailRsp;
+@class SCResetPwdUploadEmailRspBuilder;
 @class SCResetPwdUploadPhonenumberRsp;
 @class SCResetPwdUploadPhonenumberRspBuilder;
 @class SCResetPwdUploadPhonenumberV2Rsp;
 @class SCResetPwdUploadPhonenumberV2RspBuilder;
+@class SCResetPwdVerifyCodeEmailRsp;
+@class SCResetPwdVerifyCodeEmailRspBuilder;
 @class SCResetPwdVerifyCodeRsp;
 @class SCResetPwdVerifyCodeRspBuilder;
 @class SCReturnGameRsp;
@@ -3771,27 +3779,27 @@ BOOL INSURANCE_STATUSIsValidValue(INSURANCE_STATUS value);
 @private
   BOOL hasILanguageType_:1;
   BOOL hasIAppType_:1;
-  BOOL hasSPhoneNumber_:1;
+  BOOL hasSEmail_:1;
   BOOL hasSCountryCode_:1;
   BOOL hasSTicket_:1;
   BOOL hasSRandstr_:1;
   BOOL hasELanguageType_:1;
   SInt32 iLanguageType;
   SInt32 iAppType;
-  NSString* sPhoneNumber;
+  NSString* sEmail;
   NSString* sCountryCode;
   NSString* sTicket;
   NSString* sRandstr;
   LANGUAGE_TYPE eLanguageType;
 }
-- (BOOL) hasSPhoneNumber;
+- (BOOL) hasSEmail;
 - (BOOL) hasSCountryCode;
 - (BOOL) hasELanguageType;
 - (BOOL) hasILanguageType;
 - (BOOL) hasIAppType;
 - (BOOL) hasSTicket;
 - (BOOL) hasSRandstr;
-@property (readonly, strong) NSString* sPhoneNumber;
+@property (readonly, strong) NSString* sEmail;
 @property (readonly, strong) NSString* sCountryCode;
 @property (readonly) LANGUAGE_TYPE eLanguageType;
 @property (readonly) SInt32 iLanguageType;
@@ -3834,10 +3842,10 @@ BOOL INSURANCE_STATUSIsValidValue(INSURANCE_STATUS value);
 - (CSRegetVerifyCodeByEmailBuilder*) mergeFromCodedInputStream:(PBCodedInputStream*) input;
 - (CSRegetVerifyCodeByEmailBuilder*) mergeFromCodedInputStream:(PBCodedInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
 
-- (BOOL) hasSPhoneNumber;
-- (NSString*) sPhoneNumber;
-- (CSRegetVerifyCodeByEmailBuilder*) setSPhoneNumber:(NSString*) value;
-- (CSRegetVerifyCodeByEmailBuilder*) clearSPhoneNumber;
+- (BOOL) hasSEmail;
+- (NSString*) sEmail;
+- (CSRegetVerifyCodeByEmailBuilder*) setSEmail:(NSString*) value;
+- (CSRegetVerifyCodeByEmailBuilder*) clearSEmail;
 
 - (BOOL) hasSCountryCode;
 - (NSString*) sCountryCode;
@@ -5335,6 +5343,292 @@ BOOL INSURANCE_STATUSIsValidValue(INSURANCE_STATUS value);
 - (NSString*) sNewPassword;
 - (SCResetPwdVerifyCodeRspBuilder*) setSNewPassword:(NSString*) value;
 - (SCResetPwdVerifyCodeRspBuilder*) clearSNewPassword;
+@end
+
+@interface CSResetPwdUploadEmail : PBGeneratedMessage {
+@private
+  BOOL hasILanguageType_:1;
+  BOOL hasIAppType_:1;
+  BOOL hasSEmail_:1;
+  BOOL hasSCountryCode_:1;
+  BOOL hasSTicket_:1;
+  BOOL hasSRandstr_:1;
+  BOOL hasELanguageType_:1;
+  SInt32 iLanguageType;
+  SInt32 iAppType;
+  NSString* sEmail;
+  NSString* sCountryCode;
+  NSString* sTicket;
+  NSString* sRandstr;
+  LANGUAGE_TYPE eLanguageType;
+}
+- (BOOL) hasSEmail;
+- (BOOL) hasSCountryCode;
+- (BOOL) hasELanguageType;
+- (BOOL) hasILanguageType;
+- (BOOL) hasIAppType;
+- (BOOL) hasSTicket;
+- (BOOL) hasSRandstr;
+@property (readonly, strong) NSString* sEmail;
+@property (readonly, strong) NSString* sCountryCode;
+@property (readonly) LANGUAGE_TYPE eLanguageType;
+@property (readonly) SInt32 iLanguageType;
+@property (readonly) SInt32 iAppType;
+@property (readonly, strong) NSString* sTicket;
+@property (readonly, strong) NSString* sRandstr;
+
++ (CSResetPwdUploadEmail*) defaultInstance;
+- (CSResetPwdUploadEmail*) defaultInstance;
+
+- (BOOL) isInitialized;
+- (void) writeToCodedOutputStream:(PBCodedOutputStream*) output;
+- (CSResetPwdUploadEmailBuilder*) builder;
++ (CSResetPwdUploadEmailBuilder*) builder;
++ (CSResetPwdUploadEmailBuilder*) builderWithPrototype:(CSResetPwdUploadEmail*) prototype;
+- (CSResetPwdUploadEmailBuilder*) toBuilder;
+
++ (CSResetPwdUploadEmail*) parseFromData:(NSData*) data;
++ (CSResetPwdUploadEmail*) parseFromData:(NSData*) data extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
++ (CSResetPwdUploadEmail*) parseFromInputStream:(NSInputStream*) input;
++ (CSResetPwdUploadEmail*) parseFromInputStream:(NSInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
++ (CSResetPwdUploadEmail*) parseFromCodedInputStream:(PBCodedInputStream*) input;
++ (CSResetPwdUploadEmail*) parseFromCodedInputStream:(PBCodedInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
+@end
+
+@interface CSResetPwdUploadEmailBuilder : PBGeneratedMessageBuilder {
+@private
+  CSResetPwdUploadEmail* result;
+}
+
+- (CSResetPwdUploadEmail*) defaultInstance;
+
+- (CSResetPwdUploadEmailBuilder*) clear;
+- (CSResetPwdUploadEmailBuilder*) clone;
+
+- (CSResetPwdUploadEmail*) build;
+- (CSResetPwdUploadEmail*) buildPartial;
+
+- (CSResetPwdUploadEmailBuilder*) mergeFrom:(CSResetPwdUploadEmail*) other;
+- (CSResetPwdUploadEmailBuilder*) mergeFromCodedInputStream:(PBCodedInputStream*) input;
+- (CSResetPwdUploadEmailBuilder*) mergeFromCodedInputStream:(PBCodedInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
+
+- (BOOL) hasSEmail;
+- (NSString*) sEmail;
+- (CSResetPwdUploadEmailBuilder*) setSEmail:(NSString*) value;
+- (CSResetPwdUploadEmailBuilder*) clearSEmail;
+
+- (BOOL) hasSCountryCode;
+- (NSString*) sCountryCode;
+- (CSResetPwdUploadEmailBuilder*) setSCountryCode:(NSString*) value;
+- (CSResetPwdUploadEmailBuilder*) clearSCountryCode;
+
+- (BOOL) hasELanguageType;
+- (LANGUAGE_TYPE) eLanguageType;
+- (CSResetPwdUploadEmailBuilder*) setELanguageType:(LANGUAGE_TYPE) value;
+- (CSResetPwdUploadEmailBuilder*) clearELanguageType;
+
+- (BOOL) hasILanguageType;
+- (SInt32) iLanguageType;
+- (CSResetPwdUploadEmailBuilder*) setILanguageType:(SInt32) value;
+- (CSResetPwdUploadEmailBuilder*) clearILanguageType;
+
+- (BOOL) hasIAppType;
+- (SInt32) iAppType;
+- (CSResetPwdUploadEmailBuilder*) setIAppType:(SInt32) value;
+- (CSResetPwdUploadEmailBuilder*) clearIAppType;
+
+- (BOOL) hasSTicket;
+- (NSString*) sTicket;
+- (CSResetPwdUploadEmailBuilder*) setSTicket:(NSString*) value;
+- (CSResetPwdUploadEmailBuilder*) clearSTicket;
+
+- (BOOL) hasSRandstr;
+- (NSString*) sRandstr;
+- (CSResetPwdUploadEmailBuilder*) setSRandstr:(NSString*) value;
+- (CSResetPwdUploadEmailBuilder*) clearSRandstr;
+@end
+
+@interface SCResetPwdUploadEmailRsp : PBGeneratedMessage {
+@private
+  BOOL hasEErrCode_:1;
+  ERROR_CODE_TYPE eErrCode;
+}
+- (BOOL) hasEErrCode;
+@property (readonly) ERROR_CODE_TYPE eErrCode;
+
++ (SCResetPwdUploadEmailRsp*) defaultInstance;
+- (SCResetPwdUploadEmailRsp*) defaultInstance;
+
+- (BOOL) isInitialized;
+- (void) writeToCodedOutputStream:(PBCodedOutputStream*) output;
+- (SCResetPwdUploadEmailRspBuilder*) builder;
++ (SCResetPwdUploadEmailRspBuilder*) builder;
++ (SCResetPwdUploadEmailRspBuilder*) builderWithPrototype:(SCResetPwdUploadEmailRsp*) prototype;
+- (SCResetPwdUploadEmailRspBuilder*) toBuilder;
+
++ (SCResetPwdUploadEmailRsp*) parseFromData:(NSData*) data;
++ (SCResetPwdUploadEmailRsp*) parseFromData:(NSData*) data extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
++ (SCResetPwdUploadEmailRsp*) parseFromInputStream:(NSInputStream*) input;
++ (SCResetPwdUploadEmailRsp*) parseFromInputStream:(NSInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
++ (SCResetPwdUploadEmailRsp*) parseFromCodedInputStream:(PBCodedInputStream*) input;
++ (SCResetPwdUploadEmailRsp*) parseFromCodedInputStream:(PBCodedInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
+@end
+
+@interface SCResetPwdUploadEmailRspBuilder : PBGeneratedMessageBuilder {
+@private
+  SCResetPwdUploadEmailRsp* result;
+}
+
+- (SCResetPwdUploadEmailRsp*) defaultInstance;
+
+- (SCResetPwdUploadEmailRspBuilder*) clear;
+- (SCResetPwdUploadEmailRspBuilder*) clone;
+
+- (SCResetPwdUploadEmailRsp*) build;
+- (SCResetPwdUploadEmailRsp*) buildPartial;
+
+- (SCResetPwdUploadEmailRspBuilder*) mergeFrom:(SCResetPwdUploadEmailRsp*) other;
+- (SCResetPwdUploadEmailRspBuilder*) mergeFromCodedInputStream:(PBCodedInputStream*) input;
+- (SCResetPwdUploadEmailRspBuilder*) mergeFromCodedInputStream:(PBCodedInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
+
+- (BOOL) hasEErrCode;
+- (ERROR_CODE_TYPE) eErrCode;
+- (SCResetPwdUploadEmailRspBuilder*) setEErrCode:(ERROR_CODE_TYPE) value;
+- (SCResetPwdUploadEmailRspBuilder*) clearEErrCode;
+@end
+
+@interface CSResetPwdVerifyCodeEmail : PBGeneratedMessage {
+@private
+  BOOL hasSEmail_:1;
+  BOOL hasSVeryifyCode_:1;
+  BOOL hasSNewPassword_:1;
+  BOOL hasSCountryCode_:1;
+  NSString* sEmail;
+  NSString* sVeryifyCode;
+  NSString* sNewPassword;
+  NSString* sCountryCode;
+}
+- (BOOL) hasSEmail;
+- (BOOL) hasSVeryifyCode;
+- (BOOL) hasSNewPassword;
+- (BOOL) hasSCountryCode;
+@property (readonly, strong) NSString* sEmail;
+@property (readonly, strong) NSString* sVeryifyCode;
+@property (readonly, strong) NSString* sNewPassword;
+@property (readonly, strong) NSString* sCountryCode;
+
++ (CSResetPwdVerifyCodeEmail*) defaultInstance;
+- (CSResetPwdVerifyCodeEmail*) defaultInstance;
+
+- (BOOL) isInitialized;
+- (void) writeToCodedOutputStream:(PBCodedOutputStream*) output;
+- (CSResetPwdVerifyCodeEmailBuilder*) builder;
++ (CSResetPwdVerifyCodeEmailBuilder*) builder;
++ (CSResetPwdVerifyCodeEmailBuilder*) builderWithPrototype:(CSResetPwdVerifyCodeEmail*) prototype;
+- (CSResetPwdVerifyCodeEmailBuilder*) toBuilder;
+
++ (CSResetPwdVerifyCodeEmail*) parseFromData:(NSData*) data;
++ (CSResetPwdVerifyCodeEmail*) parseFromData:(NSData*) data extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
++ (CSResetPwdVerifyCodeEmail*) parseFromInputStream:(NSInputStream*) input;
++ (CSResetPwdVerifyCodeEmail*) parseFromInputStream:(NSInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
++ (CSResetPwdVerifyCodeEmail*) parseFromCodedInputStream:(PBCodedInputStream*) input;
++ (CSResetPwdVerifyCodeEmail*) parseFromCodedInputStream:(PBCodedInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
+@end
+
+@interface CSResetPwdVerifyCodeEmailBuilder : PBGeneratedMessageBuilder {
+@private
+  CSResetPwdVerifyCodeEmail* result;
+}
+
+- (CSResetPwdVerifyCodeEmail*) defaultInstance;
+
+- (CSResetPwdVerifyCodeEmailBuilder*) clear;
+- (CSResetPwdVerifyCodeEmailBuilder*) clone;
+
+- (CSResetPwdVerifyCodeEmail*) build;
+- (CSResetPwdVerifyCodeEmail*) buildPartial;
+
+- (CSResetPwdVerifyCodeEmailBuilder*) mergeFrom:(CSResetPwdVerifyCodeEmail*) other;
+- (CSResetPwdVerifyCodeEmailBuilder*) mergeFromCodedInputStream:(PBCodedInputStream*) input;
+- (CSResetPwdVerifyCodeEmailBuilder*) mergeFromCodedInputStream:(PBCodedInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
+
+- (BOOL) hasSEmail;
+- (NSString*) sEmail;
+- (CSResetPwdVerifyCodeEmailBuilder*) setSEmail:(NSString*) value;
+- (CSResetPwdVerifyCodeEmailBuilder*) clearSEmail;
+
+- (BOOL) hasSVeryifyCode;
+- (NSString*) sVeryifyCode;
+- (CSResetPwdVerifyCodeEmailBuilder*) setSVeryifyCode:(NSString*) value;
+- (CSResetPwdVerifyCodeEmailBuilder*) clearSVeryifyCode;
+
+- (BOOL) hasSNewPassword;
+- (NSString*) sNewPassword;
+- (CSResetPwdVerifyCodeEmailBuilder*) setSNewPassword:(NSString*) value;
+- (CSResetPwdVerifyCodeEmailBuilder*) clearSNewPassword;
+
+- (BOOL) hasSCountryCode;
+- (NSString*) sCountryCode;
+- (CSResetPwdVerifyCodeEmailBuilder*) setSCountryCode:(NSString*) value;
+- (CSResetPwdVerifyCodeEmailBuilder*) clearSCountryCode;
+@end
+
+@interface SCResetPwdVerifyCodeEmailRsp : PBGeneratedMessage {
+@private
+  BOOL hasSNewPassword_:1;
+  BOOL hasEErrCode_:1;
+  NSString* sNewPassword;
+  ERROR_CODE_TYPE eErrCode;
+}
+- (BOOL) hasEErrCode;
+- (BOOL) hasSNewPassword;
+@property (readonly) ERROR_CODE_TYPE eErrCode;
+@property (readonly, strong) NSString* sNewPassword;
+
++ (SCResetPwdVerifyCodeEmailRsp*) defaultInstance;
+- (SCResetPwdVerifyCodeEmailRsp*) defaultInstance;
+
+- (BOOL) isInitialized;
+- (void) writeToCodedOutputStream:(PBCodedOutputStream*) output;
+- (SCResetPwdVerifyCodeEmailRspBuilder*) builder;
++ (SCResetPwdVerifyCodeEmailRspBuilder*) builder;
++ (SCResetPwdVerifyCodeEmailRspBuilder*) builderWithPrototype:(SCResetPwdVerifyCodeEmailRsp*) prototype;
+- (SCResetPwdVerifyCodeEmailRspBuilder*) toBuilder;
+
++ (SCResetPwdVerifyCodeEmailRsp*) parseFromData:(NSData*) data;
++ (SCResetPwdVerifyCodeEmailRsp*) parseFromData:(NSData*) data extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
++ (SCResetPwdVerifyCodeEmailRsp*) parseFromInputStream:(NSInputStream*) input;
++ (SCResetPwdVerifyCodeEmailRsp*) parseFromInputStream:(NSInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
++ (SCResetPwdVerifyCodeEmailRsp*) parseFromCodedInputStream:(PBCodedInputStream*) input;
++ (SCResetPwdVerifyCodeEmailRsp*) parseFromCodedInputStream:(PBCodedInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
+@end
+
+@interface SCResetPwdVerifyCodeEmailRspBuilder : PBGeneratedMessageBuilder {
+@private
+  SCResetPwdVerifyCodeEmailRsp* result;
+}
+
+- (SCResetPwdVerifyCodeEmailRsp*) defaultInstance;
+
+- (SCResetPwdVerifyCodeEmailRspBuilder*) clear;
+- (SCResetPwdVerifyCodeEmailRspBuilder*) clone;
+
+- (SCResetPwdVerifyCodeEmailRsp*) build;
+- (SCResetPwdVerifyCodeEmailRsp*) buildPartial;
+
+- (SCResetPwdVerifyCodeEmailRspBuilder*) mergeFrom:(SCResetPwdVerifyCodeEmailRsp*) other;
+- (SCResetPwdVerifyCodeEmailRspBuilder*) mergeFromCodedInputStream:(PBCodedInputStream*) input;
+- (SCResetPwdVerifyCodeEmailRspBuilder*) mergeFromCodedInputStream:(PBCodedInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
+
+- (BOOL) hasEErrCode;
+- (ERROR_CODE_TYPE) eErrCode;
+- (SCResetPwdVerifyCodeEmailRspBuilder*) setEErrCode:(ERROR_CODE_TYPE) value;
+- (SCResetPwdVerifyCodeEmailRspBuilder*) clearEErrCode;
+
+- (BOOL) hasSNewPassword;
+- (NSString*) sNewPassword;
+- (SCResetPwdVerifyCodeEmailRspBuilder*) setSNewPassword:(NSString*) value;
+- (SCResetPwdVerifyCodeEmailRspBuilder*) clearSNewPassword;
 @end
 
 @interface CSHello : PBGeneratedMessage {
