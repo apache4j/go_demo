@@ -856,7 +856,7 @@ enum TEXAS_CMD{
 
     Cmd_SCAddCreditLeagueCoinRsp = 10435;                  //授信联盟使用钻石充值授信币
 
-    Cmd_CSRegisterByEmailRsp = 10436;                        //邮箱注册
+    Cmd_SCRegisterByEmailRsp = 10436;                        //邮箱注册
 
 
     //小游戏
