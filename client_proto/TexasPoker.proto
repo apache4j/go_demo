@@ -444,7 +444,7 @@ message CSUploadVerifyCode{
     optional int32 bRegister = 7;                           //代表是否为登陆命令收到的验证码
     optional string sExtra = 8;
     optional int32 iLanguageType = 9;                      //用户使用的语言包
-    optional int32 iVerifyCodeType = 10;                   //0(默认)手机 1邮箱
+    optional int32 iVerifyCodeType = 10;                   //0(默认)手机 1邮箱(邮箱写入 UserBaseInfoNet里)
 };
 
 message SCUploadVerifyCodeRsp{
@@ -455,6 +455,29 @@ message SCUploadVerifyCodeRsp{
     optional string sEncryptKey = 5;                                //加密密钥
     optional int32 bRegister = 6;                                   //代表是否为登陆命令收到的验证码
 };
+
+//邮箱上传验证码协议
+message CSUploadVerifyCodeEmail{
+    required UserBaseInfoNet stUserBaseInfo = 1;
+    required string sVeryifyCode = 2;
+    optional string strIosToken = 3;
+    optional string strSSOToken = 4;
+    optional DEVICE_TYPE eDeviceType = 5;
+    optional LANGUAGE_TYPE eLanguageType = 6;               //用户使用的语言包
+    optional int32 bRegister = 7;                           //代表是否为登陆命令收到的验证码
+    optional string sExtra = 8;
+    optional int32 iLanguageType = 9;                      //用户使用的语言包
+};
+
+message SCUploadVerifyCodeEmailRsp{
+    required ERROR_CODE_TYPE eErrCode = 1;                          //0登录成功，1登录失败 2后台维护登录失败
+    optional UserBaseInfoNet stUserBaseInfo = 2;                    //返回用户基本信息，用于客户端保存
+    optional DefaultSettingInfoNet stDefaultSettingInfo=3;          //用户对应权限所具有的默认设置
+    optional string sAccessToken = 4;                               //用户的Token
+    optional string sEncryptKey = 5;                                //加密密钥
+    optional int32 bRegister = 6;                                   //代表是否为登陆命令收到的验证码
+};
+
 
 message CSRegetVerifyCode{
     required string sPhoneNumber = 1;
@@ -481,6 +504,23 @@ message CSRegetVerifyCodeV2{
 message SCRegetVerifyCodeV2Rsp{
     required ERROR_CODE_TYPE eErrCode = 1;			//0登录成功，1登录失败 2后台维护登录失败
 };
+
+
+//获取邮箱验证码
+message CSRegetVerifyCodeByEmail{
+    required string sPhoneNumber = 1;
+    optional string sCountryCode = 2;                               //用户的国家码
+    optional LANGUAGE_TYPE eLanguageType = 3;                       //用户使用的语言包
+    optional int32 iLanguageType = 4;                               //用户使用的语言包
+    optional int32 iAppType = 5;                                    //使用的App类型
+    optional string sTicket = 6;                                    //验证码票据信息 
+    optional string sRandstr = 7;                                   //验证码客户端验证回调的随机串    
+};
+
+message SCRegetVerifyCodeByEmailRsp{
+    required ERROR_CODE_TYPE eErrCode = 1;                          //0登录成功，1登录失败 2后台维护登录失败
+};
+
 
 //使用开放平台认证并进行登录，有可能是新用户，也有可能是老用户
 //登陆

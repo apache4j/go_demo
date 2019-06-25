@@ -433,6 +433,8 @@ enum TEXAS_CMD{
 
     Cmd_CSAddCreditLeagueCoin = 435;                // 授信联盟使用钻石充值授信币
     Cmd_CSRegisterByEmail = 436 ;                   // 邮箱注册
+    Cmd_CSRegetVerifyCodeByEmail = 437;             // 邮箱验证码再次获取
+    Cmd_CSUploadVerifyCodeEmail = 438 ;             // 上传邮箱验证码
 
 
     Cmd_SCRegisterRsp = 1001;			                //用户注册返回包
@@ -857,6 +859,10 @@ enum TEXAS_CMD{
     Cmd_SCAddCreditLeagueCoinRsp = 10435;                  //授信联盟使用钻石充值授信币
 
     Cmd_SCRegisterByEmailRsp = 10436;                        //邮箱注册
+
+    Cmd_SCRegetVerifyCodeByEmailRsp = 10437;                //再次获取邮箱验证码
+
+    Cmd_SCUploadVerifyCodeEmailRsp = 10438;                 //上传邮箱验证码
 
 
     //小游戏
