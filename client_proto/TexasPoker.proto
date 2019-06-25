@@ -1057,6 +1057,8 @@ message CSCreateGameRoom{
     optional int32 bLookCardTurn=39;                                        //依次看牌开关 0不开启 1开启
     optional int32 bHiddenDecimal=40;                                       //是否隐藏小数，默认是 传1。0表示不隐藏小数
     optional int32 bFiveCardsOmaha=41;                                      //是否是五张奥马哈，默认是传0。0表示非五张奥马哈
+    optional int32 iHandsLimit=42;                                          //总手数限制,0不限制,50表示总手数低于50不能入座
+    optional int32 bIosLimit=43;                                            //是否仅支持苹果手机,默认0不开启
 };
 
 message SCCreateGameRoomRsp{
@@ -1573,6 +1575,8 @@ message CSCreateQuickGameRoom{
     optional int32 iVPIPlimit=29;                               //入池率限制。0是不限制，30表示30%入池率限制
     optional int32 bLookCardTurn=30;                            //依次看牌开关 0不开启 1开启
     optional int32 bFiveCardsOmaha=31;                          //是否是五张奥马哈，默认是传0。0表示非五张奥马哈
+    optional int32 iHandsLimit=32;                              //总手数限制,0不限制,50表示总手数低于50不能入座
+    optional int32 bIosLimit=33;                                //是否仅支持苹果手机,默认0不开启
 };
 
 message SCCreateQuickGameRoomRsp{
