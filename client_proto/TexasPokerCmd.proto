@@ -432,6 +432,7 @@ enum TEXAS_CMD{
     Cmd_CSSetCurrentBetMultiple = 434;                     // 查询牛仔最后N手手牌
 
     Cmd_CSAddCreditLeagueCoin = 435;                // 授信联盟使用钻石充值授信币
+    Cmd_CSRegisterByEmail = 436 ;                   // 邮箱注册
 
 
     Cmd_SCRegisterRsp = 1001;			                //用户注册返回包
@@ -854,6 +855,8 @@ enum TEXAS_CMD{
     Cmd_SCSetCurrentBetMultipleRsp = 10434;                     // 查询牛仔最后N手手牌
 
     Cmd_SCAddCreditLeagueCoinRsp = 10435;                  //授信联盟使用钻石充值授信币
+
+    Cmd_CSRegisterByEmailRsp = 10436;                        //邮箱注册
 
 
     //小游戏
