@@ -394,6 +394,21 @@ message SCRegisterV2Rsp{
     required ERROR_CODE_TYPE eErrCode = 1;			//0登录成功，1登录失败 2后台维护登录失败
 };
 
+//增加邮箱注册流程  
+message CSRegisterByEmail{
+    required UserBaseInfoNet stUserBaseInfo = 1;
+    required string pwd = 2;
+    required string sEmail = 3;
+    optional int32  iAppType = 4;
+    optional string sTicket = 5;                                //验证码票据信息
+    optional string sRandstr = 6;                               //验证码客户端验证回调的随机串     
+}
+message SCRegisterByEmailRsp{
+    required ERROR_CODE_TYPE eErrCode = 1;          //0 成功   邮箱格式不正确   邮箱已经注册 
+}
+
+
+
 //获取验证码协议
 message CSGetCaptcha{
     optional int32 iAppType = 1;
@@ -429,6 +444,7 @@ message CSUploadVerifyCode{
     optional int32 bRegister = 7;                           //代表是否为登陆命令收到的验证码
     optional string sExtra = 8;
     optional int32 iLanguageType = 9;                      //用户使用的语言包
+    optional int32 iVerifyCodeType = 10;                   //0(默认)手机 1邮箱
 };
 
 message SCUploadVerifyCodeRsp{
@@ -483,7 +499,8 @@ message CSLogin
     optional string sExtra = 11;
     optional int32 iLanguageType = 12;                      //用户使用的语言包
     optional int32 iAppType = 13;
-    optional string strPhoneLanguage = 14;                  //系统语言                               
+    optional string strPhoneLanguage = 14;                  //系统语言
+    optional string sEmail =15;                             //字段赋值为使用邮箱登录                               
 };
 
 message SCLoginRsp

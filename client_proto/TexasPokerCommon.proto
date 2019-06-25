@@ -58,7 +58,7 @@ message UserBaseInfoNet
     required int64 uuid = 1;                    //内部唯一标识，未注册填0
     required ID_TYPE eType = 2;                 //ID类型，详见ID_TYPE
     required string strID = 3;                 	//ID值
-    required string strCover = 4;               //邮箱
+    required string strCover = 4;               //邮箱(实际用作头像)
     optional string strNick = 5;              	//昵称或者备注
     optional string strPhoneNumber = 6;         //手机号信息
     optional VIP_TYPE eVipType = 7;             //获取VIP信息
@@ -86,7 +86,8 @@ message UserBaseInfoNet
     optional int32 iLanguageType = 29;          //用户的语言类型
     optional int32 iAppType = 30;                
     optional int32 iCurrentVersion = 31;        //用户当前使用的版本 
-    optional int32 iCreateGameLimit = 32;       //0没有限制，1限制   
+    optional int32 iCreateGameLimit = 32;       //0没有限制，1限制  
+    optional string sEmail = 33;                //邮箱 
 }
 
 // [玩家基本信息]
