@@ -1005,7 +1005,7 @@ message SetCreditClubPercentRequest {
     required int64 lUuid=1;                         //用户UUID
     required int64 lLeagueID=2;                     //授信联盟ID
     required int64 lClubID=3;                       //俱乐部ID
-    optional int32 iPercentType=4;                  //分成类型   1.俱乐部保险分成  2加勒比分成   3.德州牛仔分成
+    optional int32 iPercentType=4;                  //分成类型   1.俱乐部保险分成  2加勒比分成   3.德州牛仔分成   4.德州牛仔下注量分成
     optional double dInsuranceNum=5;                //保险分成比例
     optional double dLeagueCrbNum=6;                //加勒比联盟分成
     optional double dClubCrbNum=7;                  //加勒比俱乐部分成    
@@ -1268,6 +1268,10 @@ message createCMSNormlRoomRequest{
     optional int32 bPotDrawCredit=38;                                       //默认为0战绩抽水 1底池抽水
     optional int32 bLookCardTurn=39;                                        //依次看牌开关 0不开启 1开启
     optional int32 bHiddenDecimal=40;                                       //是否隐藏小数，默认是 传1。0表示不隐藏小数
+    optional int32 bFiveCardsOmaha=41;                                      //是否是五张奥马哈，默认是传0。0表示非五张奥马哈
+    optional int32 iHandsLimit=42;                                          //总手数限制,0不限制,50表示总手数低于50不能入座
+    optional int32 bIosLimit=43;                                            //是否仅支持苹果手机,默认0不开启
+
 
 }
 
