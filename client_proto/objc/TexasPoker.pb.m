@@ -30426,6 +30426,8 @@ static SCSetChatInfoSettingRsp* defaultSCSetChatInfoSettingRspInstance = nil;
 @property SInt32 bLeagueCurrencyPattern;
 @property SInt32 bHiddenDecimal;
 @property SInt32 bFiveCardsOmaha;
+@property SInt32 iHandsLimit;
+@property SInt32 bIosLimit;
 @end
 
 @implementation GameRoomBaseInfo
@@ -30843,6 +30845,20 @@ static SCSetChatInfoSettingRsp* defaultSCSetChatInfoSettingRspInstance = nil;
   hasBFiveCardsOmaha_ = !!value_;
 }
 @synthesize bFiveCardsOmaha;
+- (BOOL) hasIHandsLimit {
+  return !!hasIHandsLimit_;
+}
+- (void) setHasIHandsLimit:(BOOL) value_ {
+  hasIHandsLimit_ = !!value_;
+}
+@synthesize iHandsLimit;
+- (BOOL) hasBIosLimit {
+  return !!hasBIosLimit_;
+}
+- (void) setHasBIosLimit:(BOOL) value_ {
+  hasBIosLimit_ = !!value_;
+}
+@synthesize bIosLimit;
 - (id) init {
   if ((self = [super init])) {
     self.lGameRoomId = 0L;
@@ -30904,6 +30920,8 @@ static SCSetChatInfoSettingRsp* defaultSCSetChatInfoSettingRspInstance = nil;
     self.bLeagueCurrencyPattern = 0;
     self.bHiddenDecimal = 0;
     self.bFiveCardsOmaha = 0;
+    self.iHandsLimit = 0;
+    self.bIosLimit = 0;
   }
   return self;
 }
@@ -31133,6 +31151,12 @@ static GameRoomBaseInfo* defaultGameRoomBaseInfoInstance = nil;
   if (self.hasBFiveCardsOmaha) {
     [output writeInt32:59 value:self.bFiveCardsOmaha];
   }
+  if (self.hasIHandsLimit) {
+    [output writeInt32:60 value:self.iHandsLimit];
+  }
+  if (self.hasBIosLimit) {
+    [output writeInt32:61 value:self.bIosLimit];
+  }
   [self.unknownFields writeToCodedOutputStream:output];
 }
 - (SInt32) serializedSize {
@@ -31318,6 +31342,12 @@ static GameRoomBaseInfo* defaultGameRoomBaseInfoInstance = nil;
   }
   if (self.hasBFiveCardsOmaha) {
     size_ += computeInt32Size(59, self.bFiveCardsOmaha);
+  }
+  if (self.hasIHandsLimit) {
+    size_ += computeInt32Size(60, self.iHandsLimit);
+  }
+  if (self.hasBIosLimit) {
+    size_ += computeInt32Size(61, self.bIosLimit);
   }
   size_ += self.unknownFields.serializedSize;
   memoizedSerializedSize = size_;
@@ -31534,6 +31564,12 @@ static GameRoomBaseInfo* defaultGameRoomBaseInfoInstance = nil;
   if (self.hasBFiveCardsOmaha) {
     [output appendFormat:@"%@%@: %@\n", indent, @"bFiveCardsOmaha", [NSNumber numberWithInteger:self.bFiveCardsOmaha]];
   }
+  if (self.hasIHandsLimit) {
+    [output appendFormat:@"%@%@: %@\n", indent, @"iHandsLimit", [NSNumber numberWithInteger:self.iHandsLimit]];
+  }
+  if (self.hasBIosLimit) {
+    [output appendFormat:@"%@%@: %@\n", indent, @"bIosLimit", [NSNumber numberWithInteger:self.bIosLimit]];
+  }
   [self.unknownFields writeDescriptionTo:output withIndent:indent];
 }
 - (BOOL) isEqual:(id)other {
@@ -31663,6 +31699,10 @@ static GameRoomBaseInfo* defaultGameRoomBaseInfoInstance = nil;
       (!self.hasBHiddenDecimal || self.bHiddenDecimal == otherMessage.bHiddenDecimal) &&
       self.hasBFiveCardsOmaha == otherMessage.hasBFiveCardsOmaha &&
       (!self.hasBFiveCardsOmaha || self.bFiveCardsOmaha == otherMessage.bFiveCardsOmaha) &&
+      self.hasIHandsLimit == otherMessage.hasIHandsLimit &&
+      (!self.hasIHandsLimit || self.iHandsLimit == otherMessage.iHandsLimit) &&
+      self.hasBIosLimit == otherMessage.hasBIosLimit &&
+      (!self.hasBIosLimit || self.bIosLimit == otherMessage.bIosLimit) &&
       (self.unknownFields == otherMessage.unknownFields || (self.unknownFields != nil && [self.unknownFields isEqual:otherMessage.unknownFields]));
 }
 - (NSUInteger) hash {
@@ -31843,6 +31883,12 @@ static GameRoomBaseInfo* defaultGameRoomBaseInfoInstance = nil;
   }
   if (self.hasBFiveCardsOmaha) {
     hashCode = hashCode * 31 + [[NSNumber numberWithInteger:self.bFiveCardsOmaha] hash];
+  }
+  if (self.hasIHandsLimit) {
+    hashCode = hashCode * 31 + [[NSNumber numberWithInteger:self.iHandsLimit] hash];
+  }
+  if (self.hasBIosLimit) {
+    hashCode = hashCode * 31 + [[NSNumber numberWithInteger:self.bIosLimit] hash];
   }
   hashCode = hashCode * 31 + [self.unknownFields hash];
   return hashCode;
@@ -32063,6 +32109,12 @@ static GameRoomBaseInfo* defaultGameRoomBaseInfoInstance = nil;
   }
   if (other.hasBFiveCardsOmaha) {
     [self setBFiveCardsOmaha:other.bFiveCardsOmaha];
+  }
+  if (other.hasIHandsLimit) {
+    [self setIHandsLimit:other.iHandsLimit];
+  }
+  if (other.hasBIosLimit) {
+    [self setBIosLimit:other.bIosLimit];
   }
   [self mergeUnknownFields:other.unknownFields];
   return self;
@@ -32339,6 +32391,14 @@ static GameRoomBaseInfo* defaultGameRoomBaseInfoInstance = nil;
       }
       case 472: {
         [self setBFiveCardsOmaha:[input readInt32]];
+        break;
+      }
+      case 480: {
+        [self setIHandsLimit:[input readInt32]];
+        break;
+      }
+      case 488: {
+        [self setBIosLimit:[input readInt32]];
         break;
       }
     }
@@ -33300,6 +33360,38 @@ static GameRoomBaseInfo* defaultGameRoomBaseInfoInstance = nil;
 - (GameRoomBaseInfoBuilder*) clearBFiveCardsOmaha {
   result.hasBFiveCardsOmaha = NO;
   result.bFiveCardsOmaha = 0;
+  return self;
+}
+- (BOOL) hasIHandsLimit {
+  return result.hasIHandsLimit;
+}
+- (SInt32) iHandsLimit {
+  return result.iHandsLimit;
+}
+- (GameRoomBaseInfoBuilder*) setIHandsLimit:(SInt32) value {
+  result.hasIHandsLimit = YES;
+  result.iHandsLimit = value;
+  return self;
+}
+- (GameRoomBaseInfoBuilder*) clearIHandsLimit {
+  result.hasIHandsLimit = NO;
+  result.iHandsLimit = 0;
+  return self;
+}
+- (BOOL) hasBIosLimit {
+  return result.hasBIosLimit;
+}
+- (SInt32) bIosLimit {
+  return result.bIosLimit;
+}
+- (GameRoomBaseInfoBuilder*) setBIosLimit:(SInt32) value {
+  result.hasBIosLimit = YES;
+  result.bIosLimit = value;
+  return self;
+}
+- (GameRoomBaseInfoBuilder*) clearBIosLimit {
+  result.hasBIosLimit = NO;
+  result.bIosLimit = 0;
   return self;
 }
 @end
