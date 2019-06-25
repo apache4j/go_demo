@@ -508,7 +508,7 @@ message SCRegetVerifyCodeV2Rsp{
 
 //获取邮箱验证码
 message CSRegetVerifyCodeByEmail{
-    required string sPhoneNumber = 1;
+    required string sEmail = 1;
     optional string sCountryCode = 2;                               //用户的国家码
     optional LANGUAGE_TYPE eLanguageType = 3;                       //用户使用的语言包
     optional int32 iLanguageType = 4;                               //用户使用的语言包
