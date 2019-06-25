@@ -190,6 +190,8 @@
 @class CSReconnectBuilder;
 @class CSRegetVerifyCode;
 @class CSRegetVerifyCodeBuilder;
+@class CSRegetVerifyCodeByEmail;
+@class CSRegetVerifyCodeByEmailBuilder;
 @class CSRegetVerifyCodeV2;
 @class CSRegetVerifyCodeV2Builder;
 @class CSRegister;
@@ -316,6 +318,8 @@
 @class CSUploadUserCoverBuilder;
 @class CSUploadVerifyCode;
 @class CSUploadVerifyCodeBuilder;
+@class CSUploadVerifyCodeEmail;
+@class CSUploadVerifyCodeEmailBuilder;
 @class CSUseDelayItem;
 @class CSUseDelayItemBuilder;
 @class CSUseItem;
@@ -636,6 +640,8 @@
 @class SCQuitQuickGameRoomRspBuilder;
 @class SCReconnectRsp;
 @class SCReconnectRspBuilder;
+@class SCRegetVerifyCodeByEmailRsp;
+@class SCRegetVerifyCodeByEmailRspBuilder;
 @class SCRegetVerifyCodeRsp;
 @class SCRegetVerifyCodeRspBuilder;
 @class SCRegetVerifyCodeV2Rsp;
@@ -762,6 +768,8 @@
 @class SCUploadSGScoreRspBuilder;
 @class SCUploadUserCoverRsp;
 @class SCUploadUserCoverRspBuilder;
+@class SCUploadVerifyCodeEmailRsp;
+@class SCUploadVerifyCodeEmailRspBuilder;
 @class SCUploadVerifyCodeRsp;
 @class SCUploadVerifyCodeRspBuilder;
 @class SCUseDelayItemRsp;
@@ -3252,6 +3260,227 @@ BOOL INSURANCE_STATUSIsValidValue(INSURANCE_STATUS value);
 - (SCUploadVerifyCodeRspBuilder*) clearBRegister;
 @end
 
+@interface CSUploadVerifyCodeEmail : PBGeneratedMessage {
+@private
+  BOOL hasBRegister_:1;
+  BOOL hasILanguageType_:1;
+  BOOL hasSVeryifyCode_:1;
+  BOOL hasStrIosToken_:1;
+  BOOL hasStrSsotoken_:1;
+  BOOL hasSExtra_:1;
+  BOOL hasStUserBaseInfo_:1;
+  BOOL hasEDeviceType_:1;
+  BOOL hasELanguageType_:1;
+  SInt32 bRegister;
+  SInt32 iLanguageType;
+  NSString* sVeryifyCode;
+  NSString* strIosToken;
+  NSString* strSsotoken;
+  NSString* sExtra;
+  UserBaseInfoNet* stUserBaseInfo;
+  DEVICE_TYPE eDeviceType;
+  LANGUAGE_TYPE eLanguageType;
+}
+- (BOOL) hasStUserBaseInfo;
+- (BOOL) hasSVeryifyCode;
+- (BOOL) hasStrIosToken;
+- (BOOL) hasStrSsotoken;
+- (BOOL) hasEDeviceType;
+- (BOOL) hasELanguageType;
+- (BOOL) hasBRegister;
+- (BOOL) hasSExtra;
+- (BOOL) hasILanguageType;
+@property (readonly, strong) UserBaseInfoNet* stUserBaseInfo;
+@property (readonly, strong) NSString* sVeryifyCode;
+@property (readonly, strong) NSString* strIosToken;
+@property (readonly, strong) NSString* strSsotoken;
+@property (readonly) DEVICE_TYPE eDeviceType;
+@property (readonly) LANGUAGE_TYPE eLanguageType;
+@property (readonly) SInt32 bRegister;
+@property (readonly, strong) NSString* sExtra;
+@property (readonly) SInt32 iLanguageType;
+
++ (CSUploadVerifyCodeEmail*) defaultInstance;
+- (CSUploadVerifyCodeEmail*) defaultInstance;
+
+- (BOOL) isInitialized;
+- (void) writeToCodedOutputStream:(PBCodedOutputStream*) output;
+- (CSUploadVerifyCodeEmailBuilder*) builder;
++ (CSUploadVerifyCodeEmailBuilder*) builder;
++ (CSUploadVerifyCodeEmailBuilder*) builderWithPrototype:(CSUploadVerifyCodeEmail*) prototype;
+- (CSUploadVerifyCodeEmailBuilder*) toBuilder;
+
++ (CSUploadVerifyCodeEmail*) parseFromData:(NSData*) data;
++ (CSUploadVerifyCodeEmail*) parseFromData:(NSData*) data extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
++ (CSUploadVerifyCodeEmail*) parseFromInputStream:(NSInputStream*) input;
++ (CSUploadVerifyCodeEmail*) parseFromInputStream:(NSInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
++ (CSUploadVerifyCodeEmail*) parseFromCodedInputStream:(PBCodedInputStream*) input;
++ (CSUploadVerifyCodeEmail*) parseFromCodedInputStream:(PBCodedInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
+@end
+
+@interface CSUploadVerifyCodeEmailBuilder : PBGeneratedMessageBuilder {
+@private
+  CSUploadVerifyCodeEmail* result;
+}
+
+- (CSUploadVerifyCodeEmail*) defaultInstance;
+
+- (CSUploadVerifyCodeEmailBuilder*) clear;
+- (CSUploadVerifyCodeEmailBuilder*) clone;
+
+- (CSUploadVerifyCodeEmail*) build;
+- (CSUploadVerifyCodeEmail*) buildPartial;
+
+- (CSUploadVerifyCodeEmailBuilder*) mergeFrom:(CSUploadVerifyCodeEmail*) other;
+- (CSUploadVerifyCodeEmailBuilder*) mergeFromCodedInputStream:(PBCodedInputStream*) input;
+- (CSUploadVerifyCodeEmailBuilder*) mergeFromCodedInputStream:(PBCodedInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
+
+- (BOOL) hasStUserBaseInfo;
+- (UserBaseInfoNet*) stUserBaseInfo;
+- (CSUploadVerifyCodeEmailBuilder*) setStUserBaseInfo:(UserBaseInfoNet*) value;
+- (CSUploadVerifyCodeEmailBuilder*) setStUserBaseInfoBuilder:(UserBaseInfoNetBuilder*) builderForValue;
+- (CSUploadVerifyCodeEmailBuilder*) mergeStUserBaseInfo:(UserBaseInfoNet*) value;
+- (CSUploadVerifyCodeEmailBuilder*) clearStUserBaseInfo;
+
+- (BOOL) hasSVeryifyCode;
+- (NSString*) sVeryifyCode;
+- (CSUploadVerifyCodeEmailBuilder*) setSVeryifyCode:(NSString*) value;
+- (CSUploadVerifyCodeEmailBuilder*) clearSVeryifyCode;
+
+- (BOOL) hasStrIosToken;
+- (NSString*) strIosToken;
+- (CSUploadVerifyCodeEmailBuilder*) setStrIosToken:(NSString*) value;
+- (CSUploadVerifyCodeEmailBuilder*) clearStrIosToken;
+
+- (BOOL) hasStrSsotoken;
+- (NSString*) strSsotoken;
+- (CSUploadVerifyCodeEmailBuilder*) setStrSsotoken:(NSString*) value;
+- (CSUploadVerifyCodeEmailBuilder*) clearStrSsotoken;
+
+- (BOOL) hasEDeviceType;
+- (DEVICE_TYPE) eDeviceType;
+- (CSUploadVerifyCodeEmailBuilder*) setEDeviceType:(DEVICE_TYPE) value;
+- (CSUploadVerifyCodeEmailBuilder*) clearEDeviceType;
+
+- (BOOL) hasELanguageType;
+- (LANGUAGE_TYPE) eLanguageType;
+- (CSUploadVerifyCodeEmailBuilder*) setELanguageType:(LANGUAGE_TYPE) value;
+- (CSUploadVerifyCodeEmailBuilder*) clearELanguageType;
+
+- (BOOL) hasBRegister;
+- (SInt32) bRegister;
+- (CSUploadVerifyCodeEmailBuilder*) setBRegister:(SInt32) value;
+- (CSUploadVerifyCodeEmailBuilder*) clearBRegister;
+
+- (BOOL) hasSExtra;
+- (NSString*) sExtra;
+- (CSUploadVerifyCodeEmailBuilder*) setSExtra:(NSString*) value;
+- (CSUploadVerifyCodeEmailBuilder*) clearSExtra;
+
+- (BOOL) hasILanguageType;
+- (SInt32) iLanguageType;
+- (CSUploadVerifyCodeEmailBuilder*) setILanguageType:(SInt32) value;
+- (CSUploadVerifyCodeEmailBuilder*) clearILanguageType;
+@end
+
+@interface SCUploadVerifyCodeEmailRsp : PBGeneratedMessage {
+@private
+  BOOL hasBRegister_:1;
+  BOOL hasSAccessToken_:1;
+  BOOL hasSEncryptKey_:1;
+  BOOL hasStUserBaseInfo_:1;
+  BOOL hasStDefaultSettingInfo_:1;
+  BOOL hasEErrCode_:1;
+  SInt32 bRegister;
+  NSString* sAccessToken;
+  NSString* sEncryptKey;
+  UserBaseInfoNet* stUserBaseInfo;
+  DefaultSettingInfoNet* stDefaultSettingInfo;
+  ERROR_CODE_TYPE eErrCode;
+}
+- (BOOL) hasEErrCode;
+- (BOOL) hasStUserBaseInfo;
+- (BOOL) hasStDefaultSettingInfo;
+- (BOOL) hasSAccessToken;
+- (BOOL) hasSEncryptKey;
+- (BOOL) hasBRegister;
+@property (readonly) ERROR_CODE_TYPE eErrCode;
+@property (readonly, strong) UserBaseInfoNet* stUserBaseInfo;
+@property (readonly, strong) DefaultSettingInfoNet* stDefaultSettingInfo;
+@property (readonly, strong) NSString* sAccessToken;
+@property (readonly, strong) NSString* sEncryptKey;
+@property (readonly) SInt32 bRegister;
+
++ (SCUploadVerifyCodeEmailRsp*) defaultInstance;
+- (SCUploadVerifyCodeEmailRsp*) defaultInstance;
+
+- (BOOL) isInitialized;
+- (void) writeToCodedOutputStream:(PBCodedOutputStream*) output;
+- (SCUploadVerifyCodeEmailRspBuilder*) builder;
++ (SCUploadVerifyCodeEmailRspBuilder*) builder;
++ (SCUploadVerifyCodeEmailRspBuilder*) builderWithPrototype:(SCUploadVerifyCodeEmailRsp*) prototype;
+- (SCUploadVerifyCodeEmailRspBuilder*) toBuilder;
+
++ (SCUploadVerifyCodeEmailRsp*) parseFromData:(NSData*) data;
++ (SCUploadVerifyCodeEmailRsp*) parseFromData:(NSData*) data extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
++ (SCUploadVerifyCodeEmailRsp*) parseFromInputStream:(NSInputStream*) input;
++ (SCUploadVerifyCodeEmailRsp*) parseFromInputStream:(NSInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
++ (SCUploadVerifyCodeEmailRsp*) parseFromCodedInputStream:(PBCodedInputStream*) input;
++ (SCUploadVerifyCodeEmailRsp*) parseFromCodedInputStream:(PBCodedInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
+@end
+
+@interface SCUploadVerifyCodeEmailRspBuilder : PBGeneratedMessageBuilder {
+@private
+  SCUploadVerifyCodeEmailRsp* result;
+}
+
+- (SCUploadVerifyCodeEmailRsp*) defaultInstance;
+
+- (SCUploadVerifyCodeEmailRspBuilder*) clear;
+- (SCUploadVerifyCodeEmailRspBuilder*) clone;
+
+- (SCUploadVerifyCodeEmailRsp*) build;
+- (SCUploadVerifyCodeEmailRsp*) buildPartial;
+
+- (SCUploadVerifyCodeEmailRspBuilder*) mergeFrom:(SCUploadVerifyCodeEmailRsp*) other;
+- (SCUploadVerifyCodeEmailRspBuilder*) mergeFromCodedInputStream:(PBCodedInputStream*) input;
+- (SCUploadVerifyCodeEmailRspBuilder*) mergeFromCodedInputStream:(PBCodedInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
+
+- (BOOL) hasEErrCode;
+- (ERROR_CODE_TYPE) eErrCode;
+- (SCUploadVerifyCodeEmailRspBuilder*) setEErrCode:(ERROR_CODE_TYPE) value;
+- (SCUploadVerifyCodeEmailRspBuilder*) clearEErrCode;
+
+- (BOOL) hasStUserBaseInfo;
+- (UserBaseInfoNet*) stUserBaseInfo;
+- (SCUploadVerifyCodeEmailRspBuilder*) setStUserBaseInfo:(UserBaseInfoNet*) value;
+- (SCUploadVerifyCodeEmailRspBuilder*) setStUserBaseInfoBuilder:(UserBaseInfoNetBuilder*) builderForValue;
+- (SCUploadVerifyCodeEmailRspBuilder*) mergeStUserBaseInfo:(UserBaseInfoNet*) value;
+- (SCUploadVerifyCodeEmailRspBuilder*) clearStUserBaseInfo;
+
+- (BOOL) hasStDefaultSettingInfo;
+- (DefaultSettingInfoNet*) stDefaultSettingInfo;
+- (SCUploadVerifyCodeEmailRspBuilder*) setStDefaultSettingInfo:(DefaultSettingInfoNet*) value;
+- (SCUploadVerifyCodeEmailRspBuilder*) setStDefaultSettingInfoBuilder:(DefaultSettingInfoNetBuilder*) builderForValue;
+- (SCUploadVerifyCodeEmailRspBuilder*) mergeStDefaultSettingInfo:(DefaultSettingInfoNet*) value;
+- (SCUploadVerifyCodeEmailRspBuilder*) clearStDefaultSettingInfo;
+
+- (BOOL) hasSAccessToken;
+- (NSString*) sAccessToken;
+- (SCUploadVerifyCodeEmailRspBuilder*) setSAccessToken:(NSString*) value;
+- (SCUploadVerifyCodeEmailRspBuilder*) clearSAccessToken;
+
+- (BOOL) hasSEncryptKey;
+- (NSString*) sEncryptKey;
+- (SCUploadVerifyCodeEmailRspBuilder*) setSEncryptKey:(NSString*) value;
+- (SCUploadVerifyCodeEmailRspBuilder*) clearSEncryptKey;
+
+- (BOOL) hasBRegister;
+- (SInt32) bRegister;
+- (SCUploadVerifyCodeEmailRspBuilder*) setBRegister:(SInt32) value;
+- (SCUploadVerifyCodeEmailRspBuilder*) clearBRegister;
+@end
+
 @interface CSRegetVerifyCode : PBGeneratedMessage {
 @private
   BOOL hasILanguageType_:1;
@@ -3536,6 +3765,158 @@ BOOL INSURANCE_STATUSIsValidValue(INSURANCE_STATUS value);
 - (ERROR_CODE_TYPE) eErrCode;
 - (SCRegetVerifyCodeV2RspBuilder*) setEErrCode:(ERROR_CODE_TYPE) value;
 - (SCRegetVerifyCodeV2RspBuilder*) clearEErrCode;
+@end
+
+@interface CSRegetVerifyCodeByEmail : PBGeneratedMessage {
+@private
+  BOOL hasILanguageType_:1;
+  BOOL hasIAppType_:1;
+  BOOL hasSPhoneNumber_:1;
+  BOOL hasSCountryCode_:1;
+  BOOL hasSTicket_:1;
+  BOOL hasSRandstr_:1;
+  BOOL hasELanguageType_:1;
+  SInt32 iLanguageType;
+  SInt32 iAppType;
+  NSString* sPhoneNumber;
+  NSString* sCountryCode;
+  NSString* sTicket;
+  NSString* sRandstr;
+  LANGUAGE_TYPE eLanguageType;
+}
+- (BOOL) hasSPhoneNumber;
+- (BOOL) hasSCountryCode;
+- (BOOL) hasELanguageType;
+- (BOOL) hasILanguageType;
+- (BOOL) hasIAppType;
+- (BOOL) hasSTicket;
+- (BOOL) hasSRandstr;
+@property (readonly, strong) NSString* sPhoneNumber;
+@property (readonly, strong) NSString* sCountryCode;
+@property (readonly) LANGUAGE_TYPE eLanguageType;
+@property (readonly) SInt32 iLanguageType;
+@property (readonly) SInt32 iAppType;
+@property (readonly, strong) NSString* sTicket;
+@property (readonly, strong) NSString* sRandstr;
+
++ (CSRegetVerifyCodeByEmail*) defaultInstance;
+- (CSRegetVerifyCodeByEmail*) defaultInstance;
+
+- (BOOL) isInitialized;
+- (void) writeToCodedOutputStream:(PBCodedOutputStream*) output;
+- (CSRegetVerifyCodeByEmailBuilder*) builder;
++ (CSRegetVerifyCodeByEmailBuilder*) builder;
++ (CSRegetVerifyCodeByEmailBuilder*) builderWithPrototype:(CSRegetVerifyCodeByEmail*) prototype;
+- (CSRegetVerifyCodeByEmailBuilder*) toBuilder;
+
++ (CSRegetVerifyCodeByEmail*) parseFromData:(NSData*) data;
++ (CSRegetVerifyCodeByEmail*) parseFromData:(NSData*) data extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
++ (CSRegetVerifyCodeByEmail*) parseFromInputStream:(NSInputStream*) input;
++ (CSRegetVerifyCodeByEmail*) parseFromInputStream:(NSInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
++ (CSRegetVerifyCodeByEmail*) parseFromCodedInputStream:(PBCodedInputStream*) input;
++ (CSRegetVerifyCodeByEmail*) parseFromCodedInputStream:(PBCodedInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
+@end
+
+@interface CSRegetVerifyCodeByEmailBuilder : PBGeneratedMessageBuilder {
+@private
+  CSRegetVerifyCodeByEmail* result;
+}
+
+- (CSRegetVerifyCodeByEmail*) defaultInstance;
+
+- (CSRegetVerifyCodeByEmailBuilder*) clear;
+- (CSRegetVerifyCodeByEmailBuilder*) clone;
+
+- (CSRegetVerifyCodeByEmail*) build;
+- (CSRegetVerifyCodeByEmail*) buildPartial;
+
+- (CSRegetVerifyCodeByEmailBuilder*) mergeFrom:(CSRegetVerifyCodeByEmail*) other;
+- (CSRegetVerifyCodeByEmailBuilder*) mergeFromCodedInputStream:(PBCodedInputStream*) input;
+- (CSRegetVerifyCodeByEmailBuilder*) mergeFromCodedInputStream:(PBCodedInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
+
+- (BOOL) hasSPhoneNumber;
+- (NSString*) sPhoneNumber;
+- (CSRegetVerifyCodeByEmailBuilder*) setSPhoneNumber:(NSString*) value;
+- (CSRegetVerifyCodeByEmailBuilder*) clearSPhoneNumber;
+
+- (BOOL) hasSCountryCode;
+- (NSString*) sCountryCode;
+- (CSRegetVerifyCodeByEmailBuilder*) setSCountryCode:(NSString*) value;
+- (CSRegetVerifyCodeByEmailBuilder*) clearSCountryCode;
+
+- (BOOL) hasELanguageType;
+- (LANGUAGE_TYPE) eLanguageType;
+- (CSRegetVerifyCodeByEmailBuilder*) setELanguageType:(LANGUAGE_TYPE) value;
+- (CSRegetVerifyCodeByEmailBuilder*) clearELanguageType;
+
+- (BOOL) hasILanguageType;
+- (SInt32) iLanguageType;
+- (CSRegetVerifyCodeByEmailBuilder*) setILanguageType:(SInt32) value;
+- (CSRegetVerifyCodeByEmailBuilder*) clearILanguageType;
+
+- (BOOL) hasIAppType;
+- (SInt32) iAppType;
+- (CSRegetVerifyCodeByEmailBuilder*) setIAppType:(SInt32) value;
+- (CSRegetVerifyCodeByEmailBuilder*) clearIAppType;
+
+- (BOOL) hasSTicket;
+- (NSString*) sTicket;
+- (CSRegetVerifyCodeByEmailBuilder*) setSTicket:(NSString*) value;
+- (CSRegetVerifyCodeByEmailBuilder*) clearSTicket;
+
+- (BOOL) hasSRandstr;
+- (NSString*) sRandstr;
+- (CSRegetVerifyCodeByEmailBuilder*) setSRandstr:(NSString*) value;
+- (CSRegetVerifyCodeByEmailBuilder*) clearSRandstr;
+@end
+
+@interface SCRegetVerifyCodeByEmailRsp : PBGeneratedMessage {
+@private
+  BOOL hasEErrCode_:1;
+  ERROR_CODE_TYPE eErrCode;
+}
+- (BOOL) hasEErrCode;
+@property (readonly) ERROR_CODE_TYPE eErrCode;
+
++ (SCRegetVerifyCodeByEmailRsp*) defaultInstance;
+- (SCRegetVerifyCodeByEmailRsp*) defaultInstance;
+
+- (BOOL) isInitialized;
+- (void) writeToCodedOutputStream:(PBCodedOutputStream*) output;
+- (SCRegetVerifyCodeByEmailRspBuilder*) builder;
++ (SCRegetVerifyCodeByEmailRspBuilder*) builder;
++ (SCRegetVerifyCodeByEmailRspBuilder*) builderWithPrototype:(SCRegetVerifyCodeByEmailRsp*) prototype;
+- (SCRegetVerifyCodeByEmailRspBuilder*) toBuilder;
+
++ (SCRegetVerifyCodeByEmailRsp*) parseFromData:(NSData*) data;
++ (SCRegetVerifyCodeByEmailRsp*) parseFromData:(NSData*) data extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
++ (SCRegetVerifyCodeByEmailRsp*) parseFromInputStream:(NSInputStream*) input;
++ (SCRegetVerifyCodeByEmailRsp*) parseFromInputStream:(NSInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
++ (SCRegetVerifyCodeByEmailRsp*) parseFromCodedInputStream:(PBCodedInputStream*) input;
++ (SCRegetVerifyCodeByEmailRsp*) parseFromCodedInputStream:(PBCodedInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
+@end
+
+@interface SCRegetVerifyCodeByEmailRspBuilder : PBGeneratedMessageBuilder {
+@private
+  SCRegetVerifyCodeByEmailRsp* result;
+}
+
+- (SCRegetVerifyCodeByEmailRsp*) defaultInstance;
+
+- (SCRegetVerifyCodeByEmailRspBuilder*) clear;
+- (SCRegetVerifyCodeByEmailRspBuilder*) clone;
+
+- (SCRegetVerifyCodeByEmailRsp*) build;
+- (SCRegetVerifyCodeByEmailRsp*) buildPartial;
+
+- (SCRegetVerifyCodeByEmailRspBuilder*) mergeFrom:(SCRegetVerifyCodeByEmailRsp*) other;
+- (SCRegetVerifyCodeByEmailRspBuilder*) mergeFromCodedInputStream:(PBCodedInputStream*) input;
+- (SCRegetVerifyCodeByEmailRspBuilder*) mergeFromCodedInputStream:(PBCodedInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
+
+- (BOOL) hasEErrCode;
+- (ERROR_CODE_TYPE) eErrCode;
+- (SCRegetVerifyCodeByEmailRspBuilder*) setEErrCode:(ERROR_CODE_TYPE) value;
+- (SCRegetVerifyCodeByEmailRspBuilder*) clearEErrCode;
 @end
 
 @interface CSLogin : PBGeneratedMessage {

@@ -220,6 +220,8 @@
 @class CSReentryMTTGameRoomBuilder;
 @class CSRegetVerifyCode;
 @class CSRegetVerifyCodeBuilder;
+@class CSRegetVerifyCodeByEmail;
+@class CSRegetVerifyCodeByEmailBuilder;
 @class CSRegetVerifyCodeV2;
 @class CSRegetVerifyCodeV2Builder;
 @class CSRegister;
@@ -352,6 +354,8 @@
 @class CSUploadUserCoverBuilder;
 @class CSUploadVerifyCode;
 @class CSUploadVerifyCodeBuilder;
+@class CSUploadVerifyCodeEmail;
+@class CSUploadVerifyCodeEmailBuilder;
 @class CSUseDelayItem;
 @class CSUseDelayItemBuilder;
 @class CSUseItem;
@@ -728,6 +732,8 @@
 @class SCReconnectRspBuilder;
 @class SCReentryMTTGameRoomRsp;
 @class SCReentryMTTGameRoomRspBuilder;
+@class SCRegetVerifyCodeByEmailRsp;
+@class SCRegetVerifyCodeByEmailRspBuilder;
 @class SCRegetVerifyCodeRsp;
 @class SCRegetVerifyCodeRspBuilder;
 @class SCRegetVerifyCodeV2Rsp;
@@ -860,6 +866,8 @@
 @class SCUploadSGScoreRspBuilder;
 @class SCUploadUserCoverRsp;
 @class SCUploadUserCoverRspBuilder;
+@class SCUploadVerifyCodeEmailRsp;
+@class SCUploadVerifyCodeEmailRspBuilder;
 @class SCUploadVerifyCodeRsp;
 @class SCUploadVerifyCodeRspBuilder;
 @class SCUseDelayItemRsp;

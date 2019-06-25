@@ -10623,6 +10623,1107 @@ static SCUploadVerifyCodeRsp* defaultSCUploadVerifyCodeRspInstance = nil;
 }
 @end
 
+@interface CSUploadVerifyCodeEmail ()
+@property (strong) UserBaseInfoNet* stUserBaseInfo;
+@property (strong) NSString* sVeryifyCode;
+@property (strong) NSString* strIosToken;
+@property (strong) NSString* strSsotoken;
+@property DEVICE_TYPE eDeviceType;
+@property LANGUAGE_TYPE eLanguageType;
+@property SInt32 bRegister;
+@property (strong) NSString* sExtra;
+@property SInt32 iLanguageType;
+@end
+
+@implementation CSUploadVerifyCodeEmail
+
+- (BOOL) hasStUserBaseInfo {
+  return !!hasStUserBaseInfo_;
+}
+- (void) setHasStUserBaseInfo:(BOOL) value_ {
+  hasStUserBaseInfo_ = !!value_;
+}
+@synthesize stUserBaseInfo;
+- (BOOL) hasSVeryifyCode {
+  return !!hasSVeryifyCode_;
+}
+- (void) setHasSVeryifyCode:(BOOL) value_ {
+  hasSVeryifyCode_ = !!value_;
+}
+@synthesize sVeryifyCode;
+- (BOOL) hasStrIosToken {
+  return !!hasStrIosToken_;
+}
+- (void) setHasStrIosToken:(BOOL) value_ {
+  hasStrIosToken_ = !!value_;
+}
+@synthesize strIosToken;
+- (BOOL) hasStrSsotoken {
+  return !!hasStrSsotoken_;
+}
+- (void) setHasStrSsotoken:(BOOL) value_ {
+  hasStrSsotoken_ = !!value_;
+}
+@synthesize strSsotoken;
+- (BOOL) hasEDeviceType {
+  return !!hasEDeviceType_;
+}
+- (void) setHasEDeviceType:(BOOL) value_ {
+  hasEDeviceType_ = !!value_;
+}
+@synthesize eDeviceType;
+- (BOOL) hasELanguageType {
+  return !!hasELanguageType_;
+}
+- (void) setHasELanguageType:(BOOL) value_ {
+  hasELanguageType_ = !!value_;
+}
+@synthesize eLanguageType;
+- (BOOL) hasBRegister {
+  return !!hasBRegister_;
+}
+- (void) setHasBRegister:(BOOL) value_ {
+  hasBRegister_ = !!value_;
+}
+@synthesize bRegister;
+- (BOOL) hasSExtra {
+  return !!hasSExtra_;
+}
+- (void) setHasSExtra:(BOOL) value_ {
+  hasSExtra_ = !!value_;
+}
+@synthesize sExtra;
+- (BOOL) hasILanguageType {
+  return !!hasILanguageType_;
+}
+- (void) setHasILanguageType:(BOOL) value_ {
+  hasILanguageType_ = !!value_;
+}
+@synthesize iLanguageType;
+- (id) init {
+  if ((self = [super init])) {
+    self.stUserBaseInfo = [UserBaseInfoNet defaultInstance];
+    self.sVeryifyCode = @"";
+    self.strIosToken = @"";
+    self.strSsotoken = @"";
+    self.eDeviceType = DEVICE_TYPEDeviceTypeAll;
+    self.eLanguageType = LANGUAGE_TYPELanguageTypeSimplifiedChinese;
+    self.bRegister = 0;
+    self.sExtra = @"";
+    self.iLanguageType = 0;
+  }
+  return self;
+}
+static CSUploadVerifyCodeEmail* defaultCSUploadVerifyCodeEmailInstance = nil;
++ (void) initialize {
+  if (self == [CSUploadVerifyCodeEmail class]) {
+    defaultCSUploadVerifyCodeEmailInstance = [[CSUploadVerifyCodeEmail alloc] init];
+  }
+}
++ (CSUploadVerifyCodeEmail*) defaultInstance {
+  return defaultCSUploadVerifyCodeEmailInstance;
+}
+- (CSUploadVerifyCodeEmail*) defaultInstance {
+  return defaultCSUploadVerifyCodeEmailInstance;
+}
+- (BOOL) isInitialized {
+  if (!self.hasStUserBaseInfo) {
+    return NO;
+  }
+  if (!self.hasSVeryifyCode) {
+    return NO;
+  }
+  if (!self.stUserBaseInfo.isInitialized) {
+    return NO;
+  }
+  return YES;
+}
+- (void) writeToCodedOutputStream:(PBCodedOutputStream*) output {
+  if (self.hasStUserBaseInfo) {
+    [output writeMessage:1 value:self.stUserBaseInfo];
+  }
+  if (self.hasSVeryifyCode) {
+    [output writeString:2 value:self.sVeryifyCode];
+  }
+  if (self.hasStrIosToken) {
+    [output writeString:3 value:self.strIosToken];
+  }
+  if (self.hasStrSsotoken) {
+    [output writeString:4 value:self.strSsotoken];
+  }
+  if (self.hasEDeviceType) {
+    [output writeEnum:5 value:self.eDeviceType];
+  }
+  if (self.hasELanguageType) {
+    [output writeEnum:6 value:self.eLanguageType];
+  }
+  if (self.hasBRegister) {
+    [output writeInt32:7 value:self.bRegister];
+  }
+  if (self.hasSExtra) {
+    [output writeString:8 value:self.sExtra];
+  }
+  if (self.hasILanguageType) {
+    [output writeInt32:9 value:self.iLanguageType];
+  }
+  [self.unknownFields writeToCodedOutputStream:output];
+}
+- (SInt32) serializedSize {
+  __block SInt32 size_ = memoizedSerializedSize;
+  if (size_ != -1) {
+    return size_;
+  }
+
+  size_ = 0;
+  if (self.hasStUserBaseInfo) {
+    size_ += computeMessageSize(1, self.stUserBaseInfo);
+  }
+  if (self.hasSVeryifyCode) {
+    size_ += computeStringSize(2, self.sVeryifyCode);
+  }
+  if (self.hasStrIosToken) {
+    size_ += computeStringSize(3, self.strIosToken);
+  }
+  if (self.hasStrSsotoken) {
+    size_ += computeStringSize(4, self.strSsotoken);
+  }
+  if (self.hasEDeviceType) {
+    size_ += computeEnumSize(5, self.eDeviceType);
+  }
+  if (self.hasELanguageType) {
+    size_ += computeEnumSize(6, self.eLanguageType);
+  }
+  if (self.hasBRegister) {
+    size_ += computeInt32Size(7, self.bRegister);
+  }
+  if (self.hasSExtra) {
+    size_ += computeStringSize(8, self.sExtra);
+  }
+  if (self.hasILanguageType) {
+    size_ += computeInt32Size(9, self.iLanguageType);
+  }
+  size_ += self.unknownFields.serializedSize;
+  memoizedSerializedSize = size_;
+  return size_;
+}
++ (CSUploadVerifyCodeEmail*) parseFromData:(NSData*) data {
+  return (CSUploadVerifyCodeEmail*)[[[CSUploadVerifyCodeEmail builder] mergeFromData:data] build];
+}
++ (CSUploadVerifyCodeEmail*) parseFromData:(NSData*) data extensionRegistry:(PBExtensionRegistry*) extensionRegistry {
+  return (CSUploadVerifyCodeEmail*)[[[CSUploadVerifyCodeEmail builder] mergeFromData:data extensionRegistry:extensionRegistry] build];
+}
++ (CSUploadVerifyCodeEmail*) parseFromInputStream:(NSInputStream*) input {
+  return (CSUploadVerifyCodeEmail*)[[[CSUploadVerifyCodeEmail builder] mergeFromInputStream:input] build];
+}
++ (CSUploadVerifyCodeEmail*) parseFromInputStream:(NSInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry {
+  return (CSUploadVerifyCodeEmail*)[[[CSUploadVerifyCodeEmail builder] mergeFromInputStream:input extensionRegistry:extensionRegistry] build];
+}
++ (CSUploadVerifyCodeEmail*) parseFromCodedInputStream:(PBCodedInputStream*) input {
+  return (CSUploadVerifyCodeEmail*)[[[CSUploadVerifyCodeEmail builder] mergeFromCodedInputStream:input] build];
+}
++ (CSUploadVerifyCodeEmail*) parseFromCodedInputStream:(PBCodedInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry {
+  return (CSUploadVerifyCodeEmail*)[[[CSUploadVerifyCodeEmail builder] mergeFromCodedInputStream:input extensionRegistry:extensionRegistry] build];
+}
++ (CSUploadVerifyCodeEmailBuilder*) builder {
+  return [[CSUploadVerifyCodeEmailBuilder alloc] init];
+}
++ (CSUploadVerifyCodeEmailBuilder*) builderWithPrototype:(CSUploadVerifyCodeEmail*) prototype {
+  return [[CSUploadVerifyCodeEmail builder] mergeFrom:prototype];
+}
+- (CSUploadVerifyCodeEmailBuilder*) builder {
+  return [CSUploadVerifyCodeEmail builder];
+}
+- (CSUploadVerifyCodeEmailBuilder*) toBuilder {
+  return [CSUploadVerifyCodeEmail builderWithPrototype:self];
+}
+- (void) writeDescriptionTo:(NSMutableString*) output withIndent:(NSString*) indent {
+  if (self.hasStUserBaseInfo) {
+    [output appendFormat:@"%@%@ {\n", indent, @"stUserBaseInfo"];
+    [self.stUserBaseInfo writeDescriptionTo:output
+                         withIndent:[NSString stringWithFormat:@"%@  ", indent]];
+    [output appendFormat:@"%@}\n", indent];
+  }
+  if (self.hasSVeryifyCode) {
+    [output appendFormat:@"%@%@: %@\n", indent, @"sVeryifyCode", self.sVeryifyCode];
+  }
+  if (self.hasStrIosToken) {
+    [output appendFormat:@"%@%@: %@\n", indent, @"strIosToken", self.strIosToken];
+  }
+  if (self.hasStrSsotoken) {
+    [output appendFormat:@"%@%@: %@\n", indent, @"strSsotoken", self.strSsotoken];
+  }
+  if (self.hasEDeviceType) {
+    [output appendFormat:@"%@%@: %d\n", indent, @"eDeviceType", self.eDeviceType];
+  }
+  if (self.hasELanguageType) {
+    [output appendFormat:@"%@%@: %d\n", indent, @"eLanguageType", self.eLanguageType];
+  }
+  if (self.hasBRegister) {
+    [output appendFormat:@"%@%@: %@\n", indent, @"bRegister", [NSNumber numberWithInteger:self.bRegister]];
+  }
+  if (self.hasSExtra) {
+    [output appendFormat:@"%@%@: %@\n", indent, @"sExtra", self.sExtra];
+  }
+  if (self.hasILanguageType) {
+    [output appendFormat:@"%@%@: %@\n", indent, @"iLanguageType", [NSNumber numberWithInteger:self.iLanguageType]];
+  }
+  [self.unknownFields writeDescriptionTo:output withIndent:indent];
+}
+- (BOOL) isEqual:(id)other {
+  if (other == self) {
+    return YES;
+  }
+  if (![other isKindOfClass:[CSUploadVerifyCodeEmail class]]) {
+    return NO;
+  }
+  CSUploadVerifyCodeEmail *otherMessage = other;
+  return
+      self.hasStUserBaseInfo == otherMessage.hasStUserBaseInfo &&
+      (!self.hasStUserBaseInfo || [self.stUserBaseInfo isEqual:otherMessage.stUserBaseInfo]) &&
+      self.hasSVeryifyCode == otherMessage.hasSVeryifyCode &&
+      (!self.hasSVeryifyCode || [self.sVeryifyCode isEqual:otherMessage.sVeryifyCode]) &&
+      self.hasStrIosToken == otherMessage.hasStrIosToken &&
+      (!self.hasStrIosToken || [self.strIosToken isEqual:otherMessage.strIosToken]) &&
+      self.hasStrSsotoken == otherMessage.hasStrSsotoken &&
+      (!self.hasStrSsotoken || [self.strSsotoken isEqual:otherMessage.strSsotoken]) &&
+      self.hasEDeviceType == otherMessage.hasEDeviceType &&
+      (!self.hasEDeviceType || self.eDeviceType == otherMessage.eDeviceType) &&
+      self.hasELanguageType == otherMessage.hasELanguageType &&
+      (!self.hasELanguageType || self.eLanguageType == otherMessage.eLanguageType) &&
+      self.hasBRegister == otherMessage.hasBRegister &&
+      (!self.hasBRegister || self.bRegister == otherMessage.bRegister) &&
+      self.hasSExtra == otherMessage.hasSExtra &&
+      (!self.hasSExtra || [self.sExtra isEqual:otherMessage.sExtra]) &&
+      self.hasILanguageType == otherMessage.hasILanguageType &&
+      (!self.hasILanguageType || self.iLanguageType == otherMessage.iLanguageType) &&
+      (self.unknownFields == otherMessage.unknownFields || (self.unknownFields != nil && [self.unknownFields isEqual:otherMessage.unknownFields]));
+}
+- (NSUInteger) hash {
+  __block NSUInteger hashCode = 7;
+  if (self.hasStUserBaseInfo) {
+    hashCode = hashCode * 31 + [self.stUserBaseInfo hash];
+  }
+  if (self.hasSVeryifyCode) {
+    hashCode = hashCode * 31 + [self.sVeryifyCode hash];
+  }
+  if (self.hasStrIosToken) {
+    hashCode = hashCode * 31 + [self.strIosToken hash];
+  }
+  if (self.hasStrSsotoken) {
+    hashCode = hashCode * 31 + [self.strSsotoken hash];
+  }
+  if (self.hasEDeviceType) {
+    hashCode = hashCode * 31 + self.eDeviceType;
+  }
+  if (self.hasELanguageType) {
+    hashCode = hashCode * 31 + self.eLanguageType;
+  }
+  if (self.hasBRegister) {
+    hashCode = hashCode * 31 + [[NSNumber numberWithInteger:self.bRegister] hash];
+  }
+  if (self.hasSExtra) {
+    hashCode = hashCode * 31 + [self.sExtra hash];
+  }
+  if (self.hasILanguageType) {
+    hashCode = hashCode * 31 + [[NSNumber numberWithInteger:self.iLanguageType] hash];
+  }
+  hashCode = hashCode * 31 + [self.unknownFields hash];
+  return hashCode;
+}
+@end
+
+@interface CSUploadVerifyCodeEmailBuilder()
+@property (strong) CSUploadVerifyCodeEmail* result;
+@end
+
+@implementation CSUploadVerifyCodeEmailBuilder
+@synthesize result;
+- (id) init {
+  if ((self = [super init])) {
+    self.result = [[CSUploadVerifyCodeEmail alloc] init];
+  }
+  return self;
+}
+- (PBGeneratedMessage*) internalGetResult {
+  return result;
+}
+- (CSUploadVerifyCodeEmailBuilder*) clear {
+  self.result = [[CSUploadVerifyCodeEmail alloc] init];
+  return self;
+}
+- (CSUploadVerifyCodeEmailBuilder*) clone {
+  return [CSUploadVerifyCodeEmail builderWithPrototype:result];
+}
+- (CSUploadVerifyCodeEmail*) defaultInstance {
+  return [CSUploadVerifyCodeEmail defaultInstance];
+}
+- (CSUploadVerifyCodeEmail*) build {
+  [self checkInitialized];
+  return [self buildPartial];
+}
+- (CSUploadVerifyCodeEmail*) buildPartial {
+  CSUploadVerifyCodeEmail* returnMe = result;
+  self.result = nil;
+  return returnMe;
+}
+- (CSUploadVerifyCodeEmailBuilder*) mergeFrom:(CSUploadVerifyCodeEmail*) other {
+  if (other == [CSUploadVerifyCodeEmail defaultInstance]) {
+    return self;
+  }
+  if (other.hasStUserBaseInfo) {
+    [self mergeStUserBaseInfo:other.stUserBaseInfo];
+  }
+  if (other.hasSVeryifyCode) {
+    [self setSVeryifyCode:other.sVeryifyCode];
+  }
+  if (other.hasStrIosToken) {
+    [self setStrIosToken:other.strIosToken];
+  }
+  if (other.hasStrSsotoken) {
+    [self setStrSsotoken:other.strSsotoken];
+  }
+  if (other.hasEDeviceType) {
+    [self setEDeviceType:other.eDeviceType];
+  }
+  if (other.hasELanguageType) {
+    [self setELanguageType:other.eLanguageType];
+  }
+  if (other.hasBRegister) {
+    [self setBRegister:other.bRegister];
+  }
+  if (other.hasSExtra) {
+    [self setSExtra:other.sExtra];
+  }
+  if (other.hasILanguageType) {
+    [self setILanguageType:other.iLanguageType];
+  }
+  [self mergeUnknownFields:other.unknownFields];
+  return self;
+}
+- (CSUploadVerifyCodeEmailBuilder*) mergeFromCodedInputStream:(PBCodedInputStream*) input {
+  return [self mergeFromCodedInputStream:input extensionRegistry:[PBExtensionRegistry emptyRegistry]];
+}
+- (CSUploadVerifyCodeEmailBuilder*) mergeFromCodedInputStream:(PBCodedInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry {
+  PBUnknownFieldSetBuilder* unknownFields = [PBUnknownFieldSet builderWithUnknownFields:self.unknownFields];
+  while (YES) {
+    SInt32 tag = [input readTag];
+    switch (tag) {
+      case 0:
+        [self setUnknownFields:[unknownFields build]];
+        return self;
+      default: {
+        if (![self parseUnknownField:input unknownFields:unknownFields extensionRegistry:extensionRegistry tag:tag]) {
+          [self setUnknownFields:[unknownFields build]];
+          return self;
+        }
+        break;
+      }
+      case 10: {
+        UserBaseInfoNetBuilder* subBuilder = [UserBaseInfoNet builder];
+        if (self.hasStUserBaseInfo) {
+          [subBuilder mergeFrom:self.stUserBaseInfo];
+        }
+        [input readMessage:subBuilder extensionRegistry:extensionRegistry];
+        [self setStUserBaseInfo:[subBuilder buildPartial]];
+        break;
+      }
+      case 18: {
+        [self setSVeryifyCode:[input readString]];
+        break;
+      }
+      case 26: {
+        [self setStrIosToken:[input readString]];
+        break;
+      }
+      case 34: {
+        [self setStrSsotoken:[input readString]];
+        break;
+      }
+      case 40: {
+        DEVICE_TYPE value = (DEVICE_TYPE)[input readEnum];
+        if (DEVICE_TYPEIsValidValue(value)) {
+          [self setEDeviceType:value];
+        } else {
+          [unknownFields mergeVarintField:5 value:value];
+        }
+        break;
+      }
+      case 48: {
+        LANGUAGE_TYPE value = (LANGUAGE_TYPE)[input readEnum];
+        if (LANGUAGE_TYPEIsValidValue(value)) {
+          [self setELanguageType:value];
+        } else {
+          [unknownFields mergeVarintField:6 value:value];
+        }
+        break;
+      }
+      case 56: {
+        [self setBRegister:[input readInt32]];
+        break;
+      }
+      case 66: {
+        [self setSExtra:[input readString]];
+        break;
+      }
+      case 72: {
+        [self setILanguageType:[input readInt32]];
+        break;
+      }
+    }
+  }
+}
+- (BOOL) hasStUserBaseInfo {
+  return result.hasStUserBaseInfo;
+}
+- (UserBaseInfoNet*) stUserBaseInfo {
+  return result.stUserBaseInfo;
+}
+- (CSUploadVerifyCodeEmailBuilder*) setStUserBaseInfo:(UserBaseInfoNet*) value {
+  result.hasStUserBaseInfo = YES;
+  result.stUserBaseInfo = value;
+  return self;
+}
+- (CSUploadVerifyCodeEmailBuilder*) setStUserBaseInfoBuilder:(UserBaseInfoNetBuilder*) builderForValue {
+  return [self setStUserBaseInfo:[builderForValue build]];
+}
+- (CSUploadVerifyCodeEmailBuilder*) mergeStUserBaseInfo:(UserBaseInfoNet*) value {
+  if (result.hasStUserBaseInfo &&
+      result.stUserBaseInfo != [UserBaseInfoNet defaultInstance]) {
+    result.stUserBaseInfo =
+      [[[UserBaseInfoNet builderWithPrototype:result.stUserBaseInfo] mergeFrom:value] buildPartial];
+  } else {
+    result.stUserBaseInfo = value;
+  }
+  result.hasStUserBaseInfo = YES;
+  return self;
+}
+- (CSUploadVerifyCodeEmailBuilder*) clearStUserBaseInfo {
+  result.hasStUserBaseInfo = NO;
+  result.stUserBaseInfo = [UserBaseInfoNet defaultInstance];
+  return self;
+}
+- (BOOL) hasSVeryifyCode {
+  return result.hasSVeryifyCode;
+}
+- (NSString*) sVeryifyCode {
+  return result.sVeryifyCode;
+}
+- (CSUploadVerifyCodeEmailBuilder*) setSVeryifyCode:(NSString*) value {
+  result.hasSVeryifyCode = YES;
+  result.sVeryifyCode = value;
+  return self;
+}
+- (CSUploadVerifyCodeEmailBuilder*) clearSVeryifyCode {
+  result.hasSVeryifyCode = NO;
+  result.sVeryifyCode = @"";
+  return self;
+}
+- (BOOL) hasStrIosToken {
+  return result.hasStrIosToken;
+}
+- (NSString*) strIosToken {
+  return result.strIosToken;
+}
+- (CSUploadVerifyCodeEmailBuilder*) setStrIosToken:(NSString*) value {
+  result.hasStrIosToken = YES;
+  result.strIosToken = value;
+  return self;
+}
+- (CSUploadVerifyCodeEmailBuilder*) clearStrIosToken {
+  result.hasStrIosToken = NO;
+  result.strIosToken = @"";
+  return self;
+}
+- (BOOL) hasStrSsotoken {
+  return result.hasStrSsotoken;
+}
+- (NSString*) strSsotoken {
+  return result.strSsotoken;
+}
+- (CSUploadVerifyCodeEmailBuilder*) setStrSsotoken:(NSString*) value {
+  result.hasStrSsotoken = YES;
+  result.strSsotoken = value;
+  return self;
+}
+- (CSUploadVerifyCodeEmailBuilder*) clearStrSsotoken {
+  result.hasStrSsotoken = NO;
+  result.strSsotoken = @"";
+  return self;
+}
+- (BOOL) hasEDeviceType {
+  return result.hasEDeviceType;
+}
+- (DEVICE_TYPE) eDeviceType {
+  return result.eDeviceType;
+}
+- (CSUploadVerifyCodeEmailBuilder*) setEDeviceType:(DEVICE_TYPE) value {
+  result.hasEDeviceType = YES;
+  result.eDeviceType = value;
+  return self;
+}
+- (CSUploadVerifyCodeEmailBuilder*) clearEDeviceType {
+  result.hasEDeviceType = NO;
+  result.eDeviceType = DEVICE_TYPEDeviceTypeAll;
+  return self;
+}
+- (BOOL) hasELanguageType {
+  return result.hasELanguageType;
+}
+- (LANGUAGE_TYPE) eLanguageType {
+  return result.eLanguageType;
+}
+- (CSUploadVerifyCodeEmailBuilder*) setELanguageType:(LANGUAGE_TYPE) value {
+  result.hasELanguageType = YES;
+  result.eLanguageType = value;
+  return self;
+}
+- (CSUploadVerifyCodeEmailBuilder*) clearELanguageType {
+  result.hasELanguageType = NO;
+  result.eLanguageType = LANGUAGE_TYPELanguageTypeSimplifiedChinese;
+  return self;
+}
+- (BOOL) hasBRegister {
+  return result.hasBRegister;
+}
+- (SInt32) bRegister {
+  return result.bRegister;
+}
+- (CSUploadVerifyCodeEmailBuilder*) setBRegister:(SInt32) value {
+  result.hasBRegister = YES;
+  result.bRegister = value;
+  return self;
+}
+- (CSUploadVerifyCodeEmailBuilder*) clearBRegister {
+  result.hasBRegister = NO;
+  result.bRegister = 0;
+  return self;
+}
+- (BOOL) hasSExtra {
+  return result.hasSExtra;
+}
+- (NSString*) sExtra {
+  return result.sExtra;
+}
+- (CSUploadVerifyCodeEmailBuilder*) setSExtra:(NSString*) value {
+  result.hasSExtra = YES;
+  result.sExtra = value;
+  return self;
+}
+- (CSUploadVerifyCodeEmailBuilder*) clearSExtra {
+  result.hasSExtra = NO;
+  result.sExtra = @"";
+  return self;
+}
+- (BOOL) hasILanguageType {
+  return result.hasILanguageType;
+}
+- (SInt32) iLanguageType {
+  return result.iLanguageType;
+}
+- (CSUploadVerifyCodeEmailBuilder*) setILanguageType:(SInt32) value {
+  result.hasILanguageType = YES;
+  result.iLanguageType = value;
+  return self;
+}
+- (CSUploadVerifyCodeEmailBuilder*) clearILanguageType {
+  result.hasILanguageType = NO;
+  result.iLanguageType = 0;
+  return self;
+}
+@end
+
+@interface SCUploadVerifyCodeEmailRsp ()
+@property ERROR_CODE_TYPE eErrCode;
+@property (strong) UserBaseInfoNet* stUserBaseInfo;
+@property (strong) DefaultSettingInfoNet* stDefaultSettingInfo;
+@property (strong) NSString* sAccessToken;
+@property (strong) NSString* sEncryptKey;
+@property SInt32 bRegister;
+@end
+
+@implementation SCUploadVerifyCodeEmailRsp
+
+- (BOOL) hasEErrCode {
+  return !!hasEErrCode_;
+}
+- (void) setHasEErrCode:(BOOL) value_ {
+  hasEErrCode_ = !!value_;
+}
+@synthesize eErrCode;
+- (BOOL) hasStUserBaseInfo {
+  return !!hasStUserBaseInfo_;
+}
+- (void) setHasStUserBaseInfo:(BOOL) value_ {
+  hasStUserBaseInfo_ = !!value_;
+}
+@synthesize stUserBaseInfo;
+- (BOOL) hasStDefaultSettingInfo {
+  return !!hasStDefaultSettingInfo_;
+}
+- (void) setHasStDefaultSettingInfo:(BOOL) value_ {
+  hasStDefaultSettingInfo_ = !!value_;
+}
+@synthesize stDefaultSettingInfo;
+- (BOOL) hasSAccessToken {
+  return !!hasSAccessToken_;
+}
+- (void) setHasSAccessToken:(BOOL) value_ {
+  hasSAccessToken_ = !!value_;
+}
+@synthesize sAccessToken;
+- (BOOL) hasSEncryptKey {
+  return !!hasSEncryptKey_;
+}
+- (void) setHasSEncryptKey:(BOOL) value_ {
+  hasSEncryptKey_ = !!value_;
+}
+@synthesize sEncryptKey;
+- (BOOL) hasBRegister {
+  return !!hasBRegister_;
+}
+- (void) setHasBRegister:(BOOL) value_ {
+  hasBRegister_ = !!value_;
+}
+@synthesize bRegister;
+- (id) init {
+  if ((self = [super init])) {
+    self.eErrCode = ERROR_CODE_TYPEErrorCodeTypeSuccess;
+    self.stUserBaseInfo = [UserBaseInfoNet defaultInstance];
+    self.stDefaultSettingInfo = [DefaultSettingInfoNet defaultInstance];
+    self.sAccessToken = @"";
+    self.sEncryptKey = @"";
+    self.bRegister = 0;
+  }
+  return self;
+}
+static SCUploadVerifyCodeEmailRsp* defaultSCUploadVerifyCodeEmailRspInstance = nil;
++ (void) initialize {
+  if (self == [SCUploadVerifyCodeEmailRsp class]) {
+    defaultSCUploadVerifyCodeEmailRspInstance = [[SCUploadVerifyCodeEmailRsp alloc] init];
+  }
+}
++ (SCUploadVerifyCodeEmailRsp*) defaultInstance {
+  return defaultSCUploadVerifyCodeEmailRspInstance;
+}
+- (SCUploadVerifyCodeEmailRsp*) defaultInstance {
+  return defaultSCUploadVerifyCodeEmailRspInstance;
+}
+- (BOOL) isInitialized {
+  if (!self.hasEErrCode) {
+    return NO;
+  }
+  if (self.hasStUserBaseInfo) {
+    if (!self.stUserBaseInfo.isInitialized) {
+      return NO;
+    }
+  }
+  if (self.hasStDefaultSettingInfo) {
+    if (!self.stDefaultSettingInfo.isInitialized) {
+      return NO;
+    }
+  }
+  return YES;
+}
+- (void) writeToCodedOutputStream:(PBCodedOutputStream*) output {
+  if (self.hasEErrCode) {
+    [output writeEnum:1 value:self.eErrCode];
+  }
+  if (self.hasStUserBaseInfo) {
+    [output writeMessage:2 value:self.stUserBaseInfo];
+  }
+  if (self.hasStDefaultSettingInfo) {
+    [output writeMessage:3 value:self.stDefaultSettingInfo];
+  }
+  if (self.hasSAccessToken) {
+    [output writeString:4 value:self.sAccessToken];
+  }
+  if (self.hasSEncryptKey) {
+    [output writeString:5 value:self.sEncryptKey];
+  }
+  if (self.hasBRegister) {
+    [output writeInt32:6 value:self.bRegister];
+  }
+  [self.unknownFields writeToCodedOutputStream:output];
+}
+- (SInt32) serializedSize {
+  __block SInt32 size_ = memoizedSerializedSize;
+  if (size_ != -1) {
+    return size_;
+  }
+
+  size_ = 0;
+  if (self.hasEErrCode) {
+    size_ += computeEnumSize(1, self.eErrCode);
+  }
+  if (self.hasStUserBaseInfo) {
+    size_ += computeMessageSize(2, self.stUserBaseInfo);
+  }
+  if (self.hasStDefaultSettingInfo) {
+    size_ += computeMessageSize(3, self.stDefaultSettingInfo);
+  }
+  if (self.hasSAccessToken) {
+    size_ += computeStringSize(4, self.sAccessToken);
+  }
+  if (self.hasSEncryptKey) {
+    size_ += computeStringSize(5, self.sEncryptKey);
+  }
+  if (self.hasBRegister) {
+    size_ += computeInt32Size(6, self.bRegister);
+  }
+  size_ += self.unknownFields.serializedSize;
+  memoizedSerializedSize = size_;
+  return size_;
+}
++ (SCUploadVerifyCodeEmailRsp*) parseFromData:(NSData*) data {
+  return (SCUploadVerifyCodeEmailRsp*)[[[SCUploadVerifyCodeEmailRsp builder] mergeFromData:data] build];
+}
++ (SCUploadVerifyCodeEmailRsp*) parseFromData:(NSData*) data extensionRegistry:(PBExtensionRegistry*) extensionRegistry {
+  return (SCUploadVerifyCodeEmailRsp*)[[[SCUploadVerifyCodeEmailRsp builder] mergeFromData:data extensionRegistry:extensionRegistry] build];
+}
++ (SCUploadVerifyCodeEmailRsp*) parseFromInputStream:(NSInputStream*) input {
+  return (SCUploadVerifyCodeEmailRsp*)[[[SCUploadVerifyCodeEmailRsp builder] mergeFromInputStream:input] build];
+}
++ (SCUploadVerifyCodeEmailRsp*) parseFromInputStream:(NSInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry {
+  return (SCUploadVerifyCodeEmailRsp*)[[[SCUploadVerifyCodeEmailRsp builder] mergeFromInputStream:input extensionRegistry:extensionRegistry] build];
+}
++ (SCUploadVerifyCodeEmailRsp*) parseFromCodedInputStream:(PBCodedInputStream*) input {
+  return (SCUploadVerifyCodeEmailRsp*)[[[SCUploadVerifyCodeEmailRsp builder] mergeFromCodedInputStream:input] build];
+}
++ (SCUploadVerifyCodeEmailRsp*) parseFromCodedInputStream:(PBCodedInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry {
+  return (SCUploadVerifyCodeEmailRsp*)[[[SCUploadVerifyCodeEmailRsp builder] mergeFromCodedInputStream:input extensionRegistry:extensionRegistry] build];
+}
++ (SCUploadVerifyCodeEmailRspBuilder*) builder {
+  return [[SCUploadVerifyCodeEmailRspBuilder alloc] init];
+}
++ (SCUploadVerifyCodeEmailRspBuilder*) builderWithPrototype:(SCUploadVerifyCodeEmailRsp*) prototype {
+  return [[SCUploadVerifyCodeEmailRsp builder] mergeFrom:prototype];
+}
+- (SCUploadVerifyCodeEmailRspBuilder*) builder {
+  return [SCUploadVerifyCodeEmailRsp builder];
+}
+- (SCUploadVerifyCodeEmailRspBuilder*) toBuilder {
+  return [SCUploadVerifyCodeEmailRsp builderWithPrototype:self];
+}
+- (void) writeDescriptionTo:(NSMutableString*) output withIndent:(NSString*) indent {
+  if (self.hasEErrCode) {
+    [output appendFormat:@"%@%@: %d\n", indent, @"eErrCode", self.eErrCode];
+  }
+  if (self.hasStUserBaseInfo) {
+    [output appendFormat:@"%@%@ {\n", indent, @"stUserBaseInfo"];
+    [self.stUserBaseInfo writeDescriptionTo:output
+                         withIndent:[NSString stringWithFormat:@"%@  ", indent]];
+    [output appendFormat:@"%@}\n", indent];
+  }
+  if (self.hasStDefaultSettingInfo) {
+    [output appendFormat:@"%@%@ {\n", indent, @"stDefaultSettingInfo"];
+    [self.stDefaultSettingInfo writeDescriptionTo:output
+                         withIndent:[NSString stringWithFormat:@"%@  ", indent]];
+    [output appendFormat:@"%@}\n", indent];
+  }
+  if (self.hasSAccessToken) {
+    [output appendFormat:@"%@%@: %@\n", indent, @"sAccessToken", self.sAccessToken];
+  }
+  if (self.hasSEncryptKey) {
+    [output appendFormat:@"%@%@: %@\n", indent, @"sEncryptKey", self.sEncryptKey];
+  }
+  if (self.hasBRegister) {
+    [output appendFormat:@"%@%@: %@\n", indent, @"bRegister", [NSNumber numberWithInteger:self.bRegister]];
+  }
+  [self.unknownFields writeDescriptionTo:output withIndent:indent];
+}
+- (BOOL) isEqual:(id)other {
+  if (other == self) {
+    return YES;
+  }
+  if (![other isKindOfClass:[SCUploadVerifyCodeEmailRsp class]]) {
+    return NO;
+  }
+  SCUploadVerifyCodeEmailRsp *otherMessage = other;
+  return
+      self.hasEErrCode == otherMessage.hasEErrCode &&
+      (!self.hasEErrCode || self.eErrCode == otherMessage.eErrCode) &&
+      self.hasStUserBaseInfo == otherMessage.hasStUserBaseInfo &&
+      (!self.hasStUserBaseInfo || [self.stUserBaseInfo isEqual:otherMessage.stUserBaseInfo]) &&
+      self.hasStDefaultSettingInfo == otherMessage.hasStDefaultSettingInfo &&
+      (!self.hasStDefaultSettingInfo || [self.stDefaultSettingInfo isEqual:otherMessage.stDefaultSettingInfo]) &&
+      self.hasSAccessToken == otherMessage.hasSAccessToken &&
+      (!self.hasSAccessToken || [self.sAccessToken isEqual:otherMessage.sAccessToken]) &&
+      self.hasSEncryptKey == otherMessage.hasSEncryptKey &&
+      (!self.hasSEncryptKey || [self.sEncryptKey isEqual:otherMessage.sEncryptKey]) &&
+      self.hasBRegister == otherMessage.hasBRegister &&
+      (!self.hasBRegister || self.bRegister == otherMessage.bRegister) &&
+      (self.unknownFields == otherMessage.unknownFields || (self.unknownFields != nil && [self.unknownFields isEqual:otherMessage.unknownFields]));
+}
+- (NSUInteger) hash {
+  __block NSUInteger hashCode = 7;
+  if (self.hasEErrCode) {
+    hashCode = hashCode * 31 + self.eErrCode;
+  }
+  if (self.hasStUserBaseInfo) {
+    hashCode = hashCode * 31 + [self.stUserBaseInfo hash];
+  }
+  if (self.hasStDefaultSettingInfo) {
+    hashCode = hashCode * 31 + [self.stDefaultSettingInfo hash];
+  }
+  if (self.hasSAccessToken) {
+    hashCode = hashCode * 31 + [self.sAccessToken hash];
+  }
+  if (self.hasSEncryptKey) {
+    hashCode = hashCode * 31 + [self.sEncryptKey hash];
+  }
+  if (self.hasBRegister) {
+    hashCode = hashCode * 31 + [[NSNumber numberWithInteger:self.bRegister] hash];
+  }
+  hashCode = hashCode * 31 + [self.unknownFields hash];
+  return hashCode;
+}
+@end
+
+@interface SCUploadVerifyCodeEmailRspBuilder()
+@property (strong) SCUploadVerifyCodeEmailRsp* result;
+@end
+
+@implementation SCUploadVerifyCodeEmailRspBuilder
+@synthesize result;
+- (id) init {
+  if ((self = [super init])) {
+    self.result = [[SCUploadVerifyCodeEmailRsp alloc] init];
+  }
+  return self;
+}
+- (PBGeneratedMessage*) internalGetResult {
+  return result;
+}
+- (SCUploadVerifyCodeEmailRspBuilder*) clear {
+  self.result = [[SCUploadVerifyCodeEmailRsp alloc] init];
+  return self;
+}
+- (SCUploadVerifyCodeEmailRspBuilder*) clone {
+  return [SCUploadVerifyCodeEmailRsp builderWithPrototype:result];
+}
+- (SCUploadVerifyCodeEmailRsp*) defaultInstance {
+  return [SCUploadVerifyCodeEmailRsp defaultInstance];
+}
+- (SCUploadVerifyCodeEmailRsp*) build {
+  [self checkInitialized];
+  return [self buildPartial];
+}
+- (SCUploadVerifyCodeEmailRsp*) buildPartial {
+  SCUploadVerifyCodeEmailRsp* returnMe = result;
+  self.result = nil;
+  return returnMe;
+}
+- (SCUploadVerifyCodeEmailRspBuilder*) mergeFrom:(SCUploadVerifyCodeEmailRsp*) other {
+  if (other == [SCUploadVerifyCodeEmailRsp defaultInstance]) {
+    return self;
+  }
+  if (other.hasEErrCode) {
+    [self setEErrCode:other.eErrCode];
+  }
+  if (other.hasStUserBaseInfo) {
+    [self mergeStUserBaseInfo:other.stUserBaseInfo];
+  }
+  if (other.hasStDefaultSettingInfo) {
+    [self mergeStDefaultSettingInfo:other.stDefaultSettingInfo];
+  }
+  if (other.hasSAccessToken) {
+    [self setSAccessToken:other.sAccessToken];
+  }
+  if (other.hasSEncryptKey) {
+    [self setSEncryptKey:other.sEncryptKey];
+  }
+  if (other.hasBRegister) {
+    [self setBRegister:other.bRegister];
+  }
+  [self mergeUnknownFields:other.unknownFields];
+  return self;
+}
+- (SCUploadVerifyCodeEmailRspBuilder*) mergeFromCodedInputStream:(PBCodedInputStream*) input {
+  return [self mergeFromCodedInputStream:input extensionRegistry:[PBExtensionRegistry emptyRegistry]];
+}
+- (SCUploadVerifyCodeEmailRspBuilder*) mergeFromCodedInputStream:(PBCodedInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry {
+  PBUnknownFieldSetBuilder* unknownFields = [PBUnknownFieldSet builderWithUnknownFields:self.unknownFields];
+  while (YES) {
+    SInt32 tag = [input readTag];
+    switch (tag) {
+      case 0:
+        [self setUnknownFields:[unknownFields build]];
+        return self;
+      default: {
+        if (![self parseUnknownField:input unknownFields:unknownFields extensionRegistry:extensionRegistry tag:tag]) {
+          [self setUnknownFields:[unknownFields build]];
+          return self;
+        }
+        break;
+      }
+      case 8: {
+        ERROR_CODE_TYPE value = (ERROR_CODE_TYPE)[input readEnum];
+        if (ERROR_CODE_TYPEIsValidValue(value)) {
+          [self setEErrCode:value];
+        } else {
+          [unknownFields mergeVarintField:1 value:value];
+        }
+        break;
+      }
+      case 18: {
+        UserBaseInfoNetBuilder* subBuilder = [UserBaseInfoNet builder];
+        if (self.hasStUserBaseInfo) {
+          [subBuilder mergeFrom:self.stUserBaseInfo];
+        }
+        [input readMessage:subBuilder extensionRegistry:extensionRegistry];
+        [self setStUserBaseInfo:[subBuilder buildPartial]];
+        break;
+      }
+      case 26: {
+        DefaultSettingInfoNetBuilder* subBuilder = [DefaultSettingInfoNet builder];
+        if (self.hasStDefaultSettingInfo) {
+          [subBuilder mergeFrom:self.stDefaultSettingInfo];
+        }
+        [input readMessage:subBuilder extensionRegistry:extensionRegistry];
+        [self setStDefaultSettingInfo:[subBuilder buildPartial]];
+        break;
+      }
+      case 34: {
+        [self setSAccessToken:[input readString]];
+        break;
+      }
+      case 42: {
+        [self setSEncryptKey:[input readString]];
+        break;
+      }
+      case 48: {
+        [self setBRegister:[input readInt32]];
+        break;
+      }
+    }
+  }
+}
+- (BOOL) hasEErrCode {
+  return result.hasEErrCode;
+}
+- (ERROR_CODE_TYPE) eErrCode {
+  return result.eErrCode;
+}
+- (SCUploadVerifyCodeEmailRspBuilder*) setEErrCode:(ERROR_CODE_TYPE) value {
+  result.hasEErrCode = YES;
+  result.eErrCode = value;
+  return self;
+}
+- (SCUploadVerifyCodeEmailRspBuilder*) clearEErrCode {
+  result.hasEErrCode = NO;
+  result.eErrCode = ERROR_CODE_TYPEErrorCodeTypeSuccess;
+  return self;
+}
+- (BOOL) hasStUserBaseInfo {
+  return result.hasStUserBaseInfo;
+}
+- (UserBaseInfoNet*) stUserBaseInfo {
+  return result.stUserBaseInfo;
+}
+- (SCUploadVerifyCodeEmailRspBuilder*) setStUserBaseInfo:(UserBaseInfoNet*) value {
+  result.hasStUserBaseInfo = YES;
+  result.stUserBaseInfo = value;
+  return self;
+}
+- (SCUploadVerifyCodeEmailRspBuilder*) setStUserBaseInfoBuilder:(UserBaseInfoNetBuilder*) builderForValue {
+  return [self setStUserBaseInfo:[builderForValue build]];
+}
+- (SCUploadVerifyCodeEmailRspBuilder*) mergeStUserBaseInfo:(UserBaseInfoNet*) value {
+  if (result.hasStUserBaseInfo &&
+      result.stUserBaseInfo != [UserBaseInfoNet defaultInstance]) {
+    result.stUserBaseInfo =
+      [[[UserBaseInfoNet builderWithPrototype:result.stUserBaseInfo] mergeFrom:value] buildPartial];
+  } else {
+    result.stUserBaseInfo = value;
+  }
+  result.hasStUserBaseInfo = YES;
+  return self;
+}
+- (SCUploadVerifyCodeEmailRspBuilder*) clearStUserBaseInfo {
+  result.hasStUserBaseInfo = NO;
+  result.stUserBaseInfo = [UserBaseInfoNet defaultInstance];
+  return self;
+}
+- (BOOL) hasStDefaultSettingInfo {
+  return result.hasStDefaultSettingInfo;
+}
+- (DefaultSettingInfoNet*) stDefaultSettingInfo {
+  return result.stDefaultSettingInfo;
+}
+- (SCUploadVerifyCodeEmailRspBuilder*) setStDefaultSettingInfo:(DefaultSettingInfoNet*) value {
+  result.hasStDefaultSettingInfo = YES;
+  result.stDefaultSettingInfo = value;
+  return self;
+}
+- (SCUploadVerifyCodeEmailRspBuilder*) setStDefaultSettingInfoBuilder:(DefaultSettingInfoNetBuilder*) builderForValue {
+  return [self setStDefaultSettingInfo:[builderForValue build]];
+}
+- (SCUploadVerifyCodeEmailRspBuilder*) mergeStDefaultSettingInfo:(DefaultSettingInfoNet*) value {
+  if (result.hasStDefaultSettingInfo &&
+      result.stDefaultSettingInfo != [DefaultSettingInfoNet defaultInstance]) {
+    result.stDefaultSettingInfo =
+      [[[DefaultSettingInfoNet builderWithPrototype:result.stDefaultSettingInfo] mergeFrom:value] buildPartial];
+  } else {
+    result.stDefaultSettingInfo = value;
+  }
+  result.hasStDefaultSettingInfo = YES;
+  return self;
+}
+- (SCUploadVerifyCodeEmailRspBuilder*) clearStDefaultSettingInfo {
+  result.hasStDefaultSettingInfo = NO;
+  result.stDefaultSettingInfo = [DefaultSettingInfoNet defaultInstance];
+  return self;
+}
+- (BOOL) hasSAccessToken {
+  return result.hasSAccessToken;
+}
+- (NSString*) sAccessToken {
+  return result.sAccessToken;
+}
+- (SCUploadVerifyCodeEmailRspBuilder*) setSAccessToken:(NSString*) value {
+  result.hasSAccessToken = YES;
+  result.sAccessToken = value;
+  return self;
+}
+- (SCUploadVerifyCodeEmailRspBuilder*) clearSAccessToken {
+  result.hasSAccessToken = NO;
+  result.sAccessToken = @"";
+  return self;
+}
+- (BOOL) hasSEncryptKey {
+  return result.hasSEncryptKey;
+}
+- (NSString*) sEncryptKey {
+  return result.sEncryptKey;
+}
+- (SCUploadVerifyCodeEmailRspBuilder*) setSEncryptKey:(NSString*) value {
+  result.hasSEncryptKey = YES;
+  result.sEncryptKey = value;
+  return self;
+}
+- (SCUploadVerifyCodeEmailRspBuilder*) clearSEncryptKey {
+  result.hasSEncryptKey = NO;
+  result.sEncryptKey = @"";
+  return self;
+}
+- (BOOL) hasBRegister {
+  return result.hasBRegister;
+}
+- (SInt32) bRegister {
+  return result.bRegister;
+}
+- (SCUploadVerifyCodeEmailRspBuilder*) setBRegister:(SInt32) value {
+  result.hasBRegister = YES;
+  result.bRegister = value;
+  return self;
+}
+- (SCUploadVerifyCodeEmailRspBuilder*) clearBRegister {
+  result.hasBRegister = NO;
+  result.bRegister = 0;
+  return self;
+}
+@end
+
 @interface CSRegetVerifyCode ()
 @property (strong) NSString* sPhoneNumber;
 @property (strong) NSString* sCountryCode;
@@ -11909,6 +13010,698 @@ static SCRegetVerifyCodeV2Rsp* defaultSCRegetVerifyCodeV2RspInstance = nil;
   return self;
 }
 - (SCRegetVerifyCodeV2RspBuilder*) clearEErrCode {
+  result.hasEErrCode = NO;
+  result.eErrCode = ERROR_CODE_TYPEErrorCodeTypeSuccess;
+  return self;
+}
+@end
+
+@interface CSRegetVerifyCodeByEmail ()
+@property (strong) NSString* sPhoneNumber;
+@property (strong) NSString* sCountryCode;
+@property LANGUAGE_TYPE eLanguageType;
+@property SInt32 iLanguageType;
+@property SInt32 iAppType;
+@property (strong) NSString* sTicket;
+@property (strong) NSString* sRandstr;
+@end
+
+@implementation CSRegetVerifyCodeByEmail
+
+- (BOOL) hasSPhoneNumber {
+  return !!hasSPhoneNumber_;
+}
+- (void) setHasSPhoneNumber:(BOOL) value_ {
+  hasSPhoneNumber_ = !!value_;
+}
+@synthesize sPhoneNumber;
+- (BOOL) hasSCountryCode {
+  return !!hasSCountryCode_;
+}
+- (void) setHasSCountryCode:(BOOL) value_ {
+  hasSCountryCode_ = !!value_;
+}
+@synthesize sCountryCode;
+- (BOOL) hasELanguageType {
+  return !!hasELanguageType_;
+}
+- (void) setHasELanguageType:(BOOL) value_ {
+  hasELanguageType_ = !!value_;
+}
+@synthesize eLanguageType;
+- (BOOL) hasILanguageType {
+  return !!hasILanguageType_;
+}
+- (void) setHasILanguageType:(BOOL) value_ {
+  hasILanguageType_ = !!value_;
+}
+@synthesize iLanguageType;
+- (BOOL) hasIAppType {
+  return !!hasIAppType_;
+}
+- (void) setHasIAppType:(BOOL) value_ {
+  hasIAppType_ = !!value_;
+}
+@synthesize iAppType;
+- (BOOL) hasSTicket {
+  return !!hasSTicket_;
+}
+- (void) setHasSTicket:(BOOL) value_ {
+  hasSTicket_ = !!value_;
+}
+@synthesize sTicket;
+- (BOOL) hasSRandstr {
+  return !!hasSRandstr_;
+}
+- (void) setHasSRandstr:(BOOL) value_ {
+  hasSRandstr_ = !!value_;
+}
+@synthesize sRandstr;
+- (id) init {
+  if ((self = [super init])) {
+    self.sPhoneNumber = @"";
+    self.sCountryCode = @"";
+    self.eLanguageType = LANGUAGE_TYPELanguageTypeSimplifiedChinese;
+    self.iLanguageType = 0;
+    self.iAppType = 0;
+    self.sTicket = @"";
+    self.sRandstr = @"";
+  }
+  return self;
+}
+static CSRegetVerifyCodeByEmail* defaultCSRegetVerifyCodeByEmailInstance = nil;
++ (void) initialize {
+  if (self == [CSRegetVerifyCodeByEmail class]) {
+    defaultCSRegetVerifyCodeByEmailInstance = [[CSRegetVerifyCodeByEmail alloc] init];
+  }
+}
++ (CSRegetVerifyCodeByEmail*) defaultInstance {
+  return defaultCSRegetVerifyCodeByEmailInstance;
+}
+- (CSRegetVerifyCodeByEmail*) defaultInstance {
+  return defaultCSRegetVerifyCodeByEmailInstance;
+}
+- (BOOL) isInitialized {
+  if (!self.hasSPhoneNumber) {
+    return NO;
+  }
+  return YES;
+}
+- (void) writeToCodedOutputStream:(PBCodedOutputStream*) output {
+  if (self.hasSPhoneNumber) {
+    [output writeString:1 value:self.sPhoneNumber];
+  }
+  if (self.hasSCountryCode) {
+    [output writeString:2 value:self.sCountryCode];
+  }
+  if (self.hasELanguageType) {
+    [output writeEnum:3 value:self.eLanguageType];
+  }
+  if (self.hasILanguageType) {
+    [output writeInt32:4 value:self.iLanguageType];
+  }
+  if (self.hasIAppType) {
+    [output writeInt32:5 value:self.iAppType];
+  }
+  if (self.hasSTicket) {
+    [output writeString:6 value:self.sTicket];
+  }
+  if (self.hasSRandstr) {
+    [output writeString:7 value:self.sRandstr];
+  }
+  [self.unknownFields writeToCodedOutputStream:output];
+}
+- (SInt32) serializedSize {
+  __block SInt32 size_ = memoizedSerializedSize;
+  if (size_ != -1) {
+    return size_;
+  }
+
+  size_ = 0;
+  if (self.hasSPhoneNumber) {
+    size_ += computeStringSize(1, self.sPhoneNumber);
+  }
+  if (self.hasSCountryCode) {
+    size_ += computeStringSize(2, self.sCountryCode);
+  }
+  if (self.hasELanguageType) {
+    size_ += computeEnumSize(3, self.eLanguageType);
+  }
+  if (self.hasILanguageType) {
+    size_ += computeInt32Size(4, self.iLanguageType);
+  }
+  if (self.hasIAppType) {
+    size_ += computeInt32Size(5, self.iAppType);
+  }
+  if (self.hasSTicket) {
+    size_ += computeStringSize(6, self.sTicket);
+  }
+  if (self.hasSRandstr) {
+    size_ += computeStringSize(7, self.sRandstr);
+  }
+  size_ += self.unknownFields.serializedSize;
+  memoizedSerializedSize = size_;
+  return size_;
+}
++ (CSRegetVerifyCodeByEmail*) parseFromData:(NSData*) data {
+  return (CSRegetVerifyCodeByEmail*)[[[CSRegetVerifyCodeByEmail builder] mergeFromData:data] build];
+}
++ (CSRegetVerifyCodeByEmail*) parseFromData:(NSData*) data extensionRegistry:(PBExtensionRegistry*) extensionRegistry {
+  return (CSRegetVerifyCodeByEmail*)[[[CSRegetVerifyCodeByEmail builder] mergeFromData:data extensionRegistry:extensionRegistry] build];
+}
++ (CSRegetVerifyCodeByEmail*) parseFromInputStream:(NSInputStream*) input {
+  return (CSRegetVerifyCodeByEmail*)[[[CSRegetVerifyCodeByEmail builder] mergeFromInputStream:input] build];
+}
++ (CSRegetVerifyCodeByEmail*) parseFromInputStream:(NSInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry {
+  return (CSRegetVerifyCodeByEmail*)[[[CSRegetVerifyCodeByEmail builder] mergeFromInputStream:input extensionRegistry:extensionRegistry] build];
+}
++ (CSRegetVerifyCodeByEmail*) parseFromCodedInputStream:(PBCodedInputStream*) input {
+  return (CSRegetVerifyCodeByEmail*)[[[CSRegetVerifyCodeByEmail builder] mergeFromCodedInputStream:input] build];
+}
++ (CSRegetVerifyCodeByEmail*) parseFromCodedInputStream:(PBCodedInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry {
+  return (CSRegetVerifyCodeByEmail*)[[[CSRegetVerifyCodeByEmail builder] mergeFromCodedInputStream:input extensionRegistry:extensionRegistry] build];
+}
++ (CSRegetVerifyCodeByEmailBuilder*) builder {
+  return [[CSRegetVerifyCodeByEmailBuilder alloc] init];
+}
++ (CSRegetVerifyCodeByEmailBuilder*) builderWithPrototype:(CSRegetVerifyCodeByEmail*) prototype {
+  return [[CSRegetVerifyCodeByEmail builder] mergeFrom:prototype];
+}
+- (CSRegetVerifyCodeByEmailBuilder*) builder {
+  return [CSRegetVerifyCodeByEmail builder];
+}
+- (CSRegetVerifyCodeByEmailBuilder*) toBuilder {
+  return [CSRegetVerifyCodeByEmail builderWithPrototype:self];
+}
+- (void) writeDescriptionTo:(NSMutableString*) output withIndent:(NSString*) indent {
+  if (self.hasSPhoneNumber) {
+    [output appendFormat:@"%@%@: %@\n", indent, @"sPhoneNumber", self.sPhoneNumber];
+  }
+  if (self.hasSCountryCode) {
+    [output appendFormat:@"%@%@: %@\n", indent, @"sCountryCode", self.sCountryCode];
+  }
+  if (self.hasELanguageType) {
+    [output appendFormat:@"%@%@: %d\n", indent, @"eLanguageType", self.eLanguageType];
+  }
+  if (self.hasILanguageType) {
+    [output appendFormat:@"%@%@: %@\n", indent, @"iLanguageType", [NSNumber numberWithInteger:self.iLanguageType]];
+  }
+  if (self.hasIAppType) {
+    [output appendFormat:@"%@%@: %@\n", indent, @"iAppType", [NSNumber numberWithInteger:self.iAppType]];
+  }
+  if (self.hasSTicket) {
+    [output appendFormat:@"%@%@: %@\n", indent, @"sTicket", self.sTicket];
+  }
+  if (self.hasSRandstr) {
+    [output appendFormat:@"%@%@: %@\n", indent, @"sRandstr", self.sRandstr];
+  }
+  [self.unknownFields writeDescriptionTo:output withIndent:indent];
+}
+- (BOOL) isEqual:(id)other {
+  if (other == self) {
+    return YES;
+  }
+  if (![other isKindOfClass:[CSRegetVerifyCodeByEmail class]]) {
+    return NO;
+  }
+  CSRegetVerifyCodeByEmail *otherMessage = other;
+  return
+      self.hasSPhoneNumber == otherMessage.hasSPhoneNumber &&
+      (!self.hasSPhoneNumber || [self.sPhoneNumber isEqual:otherMessage.sPhoneNumber]) &&
+      self.hasSCountryCode == otherMessage.hasSCountryCode &&
+      (!self.hasSCountryCode || [self.sCountryCode isEqual:otherMessage.sCountryCode]) &&
+      self.hasELanguageType == otherMessage.hasELanguageType &&
+      (!self.hasELanguageType || self.eLanguageType == otherMessage.eLanguageType) &&
+      self.hasILanguageType == otherMessage.hasILanguageType &&
+      (!self.hasILanguageType || self.iLanguageType == otherMessage.iLanguageType) &&
+      self.hasIAppType == otherMessage.hasIAppType &&
+      (!self.hasIAppType || self.iAppType == otherMessage.iAppType) &&
+      self.hasSTicket == otherMessage.hasSTicket &&
+      (!self.hasSTicket || [self.sTicket isEqual:otherMessage.sTicket]) &&
+      self.hasSRandstr == otherMessage.hasSRandstr &&
+      (!self.hasSRandstr || [self.sRandstr isEqual:otherMessage.sRandstr]) &&
+      (self.unknownFields == otherMessage.unknownFields || (self.unknownFields != nil && [self.unknownFields isEqual:otherMessage.unknownFields]));
+}
+- (NSUInteger) hash {
+  __block NSUInteger hashCode = 7;
+  if (self.hasSPhoneNumber) {
+    hashCode = hashCode * 31 + [self.sPhoneNumber hash];
+  }
+  if (self.hasSCountryCode) {
+    hashCode = hashCode * 31 + [self.sCountryCode hash];
+  }
+  if (self.hasELanguageType) {
+    hashCode = hashCode * 31 + self.eLanguageType;
+  }
+  if (self.hasILanguageType) {
+    hashCode = hashCode * 31 + [[NSNumber numberWithInteger:self.iLanguageType] hash];
+  }
+  if (self.hasIAppType) {
+    hashCode = hashCode * 31 + [[NSNumber numberWithInteger:self.iAppType] hash];
+  }
+  if (self.hasSTicket) {
+    hashCode = hashCode * 31 + [self.sTicket hash];
+  }
+  if (self.hasSRandstr) {
+    hashCode = hashCode * 31 + [self.sRandstr hash];
+  }
+  hashCode = hashCode * 31 + [self.unknownFields hash];
+  return hashCode;
+}
+@end
+
+@interface CSRegetVerifyCodeByEmailBuilder()
+@property (strong) CSRegetVerifyCodeByEmail* result;
+@end
+
+@implementation CSRegetVerifyCodeByEmailBuilder
+@synthesize result;
+- (id) init {
+  if ((self = [super init])) {
+    self.result = [[CSRegetVerifyCodeByEmail alloc] init];
+  }
+  return self;
+}
+- (PBGeneratedMessage*) internalGetResult {
+  return result;
+}
+- (CSRegetVerifyCodeByEmailBuilder*) clear {
+  self.result = [[CSRegetVerifyCodeByEmail alloc] init];
+  return self;
+}
+- (CSRegetVerifyCodeByEmailBuilder*) clone {
+  return [CSRegetVerifyCodeByEmail builderWithPrototype:result];
+}
+- (CSRegetVerifyCodeByEmail*) defaultInstance {
+  return [CSRegetVerifyCodeByEmail defaultInstance];
+}
+- (CSRegetVerifyCodeByEmail*) build {
+  [self checkInitialized];
+  return [self buildPartial];
+}
+- (CSRegetVerifyCodeByEmail*) buildPartial {
+  CSRegetVerifyCodeByEmail* returnMe = result;
+  self.result = nil;
+  return returnMe;
+}
+- (CSRegetVerifyCodeByEmailBuilder*) mergeFrom:(CSRegetVerifyCodeByEmail*) other {
+  if (other == [CSRegetVerifyCodeByEmail defaultInstance]) {
+    return self;
+  }
+  if (other.hasSPhoneNumber) {
+    [self setSPhoneNumber:other.sPhoneNumber];
+  }
+  if (other.hasSCountryCode) {
+    [self setSCountryCode:other.sCountryCode];
+  }
+  if (other.hasELanguageType) {
+    [self setELanguageType:other.eLanguageType];
+  }
+  if (other.hasILanguageType) {
+    [self setILanguageType:other.iLanguageType];
+  }
+  if (other.hasIAppType) {
+    [self setIAppType:other.iAppType];
+  }
+  if (other.hasSTicket) {
+    [self setSTicket:other.sTicket];
+  }
+  if (other.hasSRandstr) {
+    [self setSRandstr:other.sRandstr];
+  }
+  [self mergeUnknownFields:other.unknownFields];
+  return self;
+}
+- (CSRegetVerifyCodeByEmailBuilder*) mergeFromCodedInputStream:(PBCodedInputStream*) input {
+  return [self mergeFromCodedInputStream:input extensionRegistry:[PBExtensionRegistry emptyRegistry]];
+}
+- (CSRegetVerifyCodeByEmailBuilder*) mergeFromCodedInputStream:(PBCodedInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry {
+  PBUnknownFieldSetBuilder* unknownFields = [PBUnknownFieldSet builderWithUnknownFields:self.unknownFields];
+  while (YES) {
+    SInt32 tag = [input readTag];
+    switch (tag) {
+      case 0:
+        [self setUnknownFields:[unknownFields build]];
+        return self;
+      default: {
+        if (![self parseUnknownField:input unknownFields:unknownFields extensionRegistry:extensionRegistry tag:tag]) {
+          [self setUnknownFields:[unknownFields build]];
+          return self;
+        }
+        break;
+      }
+      case 10: {
+        [self setSPhoneNumber:[input readString]];
+        break;
+      }
+      case 18: {
+        [self setSCountryCode:[input readString]];
+        break;
+      }
+      case 24: {
+        LANGUAGE_TYPE value = (LANGUAGE_TYPE)[input readEnum];
+        if (LANGUAGE_TYPEIsValidValue(value)) {
+          [self setELanguageType:value];
+        } else {
+          [unknownFields mergeVarintField:3 value:value];
+        }
+        break;
+      }
+      case 32: {
+        [self setILanguageType:[input readInt32]];
+        break;
+      }
+      case 40: {
+        [self setIAppType:[input readInt32]];
+        break;
+      }
+      case 50: {
+        [self setSTicket:[input readString]];
+        break;
+      }
+      case 58: {
+        [self setSRandstr:[input readString]];
+        break;
+      }
+    }
+  }
+}
+- (BOOL) hasSPhoneNumber {
+  return result.hasSPhoneNumber;
+}
+- (NSString*) sPhoneNumber {
+  return result.sPhoneNumber;
+}
+- (CSRegetVerifyCodeByEmailBuilder*) setSPhoneNumber:(NSString*) value {
+  result.hasSPhoneNumber = YES;
+  result.sPhoneNumber = value;
+  return self;
+}
+- (CSRegetVerifyCodeByEmailBuilder*) clearSPhoneNumber {
+  result.hasSPhoneNumber = NO;
+  result.sPhoneNumber = @"";
+  return self;
+}
+- (BOOL) hasSCountryCode {
+  return result.hasSCountryCode;
+}
+- (NSString*) sCountryCode {
+  return result.sCountryCode;
+}
+- (CSRegetVerifyCodeByEmailBuilder*) setSCountryCode:(NSString*) value {
+  result.hasSCountryCode = YES;
+  result.sCountryCode = value;
+  return self;
+}
+- (CSRegetVerifyCodeByEmailBuilder*) clearSCountryCode {
+  result.hasSCountryCode = NO;
+  result.sCountryCode = @"";
+  return self;
+}
+- (BOOL) hasELanguageType {
+  return result.hasELanguageType;
+}
+- (LANGUAGE_TYPE) eLanguageType {
+  return result.eLanguageType;
+}
+- (CSRegetVerifyCodeByEmailBuilder*) setELanguageType:(LANGUAGE_TYPE) value {
+  result.hasELanguageType = YES;
+  result.eLanguageType = value;
+  return self;
+}
+- (CSRegetVerifyCodeByEmailBuilder*) clearELanguageType {
+  result.hasELanguageType = NO;
+  result.eLanguageType = LANGUAGE_TYPELanguageTypeSimplifiedChinese;
+  return self;
+}
+- (BOOL) hasILanguageType {
+  return result.hasILanguageType;
+}
+- (SInt32) iLanguageType {
+  return result.iLanguageType;
+}
+- (CSRegetVerifyCodeByEmailBuilder*) setILanguageType:(SInt32) value {
+  result.hasILanguageType = YES;
+  result.iLanguageType = value;
+  return self;
+}
+- (CSRegetVerifyCodeByEmailBuilder*) clearILanguageType {
+  result.hasILanguageType = NO;
+  result.iLanguageType = 0;
+  return self;
+}
+- (BOOL) hasIAppType {
+  return result.hasIAppType;
+}
+- (SInt32) iAppType {
+  return result.iAppType;
+}
+- (CSRegetVerifyCodeByEmailBuilder*) setIAppType:(SInt32) value {
+  result.hasIAppType = YES;
+  result.iAppType = value;
+  return self;
+}
+- (CSRegetVerifyCodeByEmailBuilder*) clearIAppType {
+  result.hasIAppType = NO;
+  result.iAppType = 0;
+  return self;
+}
+- (BOOL) hasSTicket {
+  return result.hasSTicket;
+}
+- (NSString*) sTicket {
+  return result.sTicket;
+}
+- (CSRegetVerifyCodeByEmailBuilder*) setSTicket:(NSString*) value {
+  result.hasSTicket = YES;
+  result.sTicket = value;
+  return self;
+}
+- (CSRegetVerifyCodeByEmailBuilder*) clearSTicket {
+  result.hasSTicket = NO;
+  result.sTicket = @"";
+  return self;
+}
+- (BOOL) hasSRandstr {
+  return result.hasSRandstr;
+}
+- (NSString*) sRandstr {
+  return result.sRandstr;
+}
+- (CSRegetVerifyCodeByEmailBuilder*) setSRandstr:(NSString*) value {
+  result.hasSRandstr = YES;
+  result.sRandstr = value;
+  return self;
+}
+- (CSRegetVerifyCodeByEmailBuilder*) clearSRandstr {
+  result.hasSRandstr = NO;
+  result.sRandstr = @"";
+  return self;
+}
+@end
+
+@interface SCRegetVerifyCodeByEmailRsp ()
+@property ERROR_CODE_TYPE eErrCode;
+@end
+
+@implementation SCRegetVerifyCodeByEmailRsp
+
+- (BOOL) hasEErrCode {
+  return !!hasEErrCode_;
+}
+- (void) setHasEErrCode:(BOOL) value_ {
+  hasEErrCode_ = !!value_;
+}
+@synthesize eErrCode;
+- (id) init {
+  if ((self = [super init])) {
+    self.eErrCode = ERROR_CODE_TYPEErrorCodeTypeSuccess;
+  }
+  return self;
+}
+static SCRegetVerifyCodeByEmailRsp* defaultSCRegetVerifyCodeByEmailRspInstance = nil;
++ (void) initialize {
+  if (self == [SCRegetVerifyCodeByEmailRsp class]) {
+    defaultSCRegetVerifyCodeByEmailRspInstance = [[SCRegetVerifyCodeByEmailRsp alloc] init];
+  }
+}
++ (SCRegetVerifyCodeByEmailRsp*) defaultInstance {
+  return defaultSCRegetVerifyCodeByEmailRspInstance;
+}
+- (SCRegetVerifyCodeByEmailRsp*) defaultInstance {
+  return defaultSCRegetVerifyCodeByEmailRspInstance;
+}
+- (BOOL) isInitialized {
+  if (!self.hasEErrCode) {
+    return NO;
+  }
+  return YES;
+}
+- (void) writeToCodedOutputStream:(PBCodedOutputStream*) output {
+  if (self.hasEErrCode) {
+    [output writeEnum:1 value:self.eErrCode];
+  }
+  [self.unknownFields writeToCodedOutputStream:output];
+}
+- (SInt32) serializedSize {
+  __block SInt32 size_ = memoizedSerializedSize;
+  if (size_ != -1) {
+    return size_;
+  }
+
+  size_ = 0;
+  if (self.hasEErrCode) {
+    size_ += computeEnumSize(1, self.eErrCode);
+  }
+  size_ += self.unknownFields.serializedSize;
+  memoizedSerializedSize = size_;
+  return size_;
+}
++ (SCRegetVerifyCodeByEmailRsp*) parseFromData:(NSData*) data {
+  return (SCRegetVerifyCodeByEmailRsp*)[[[SCRegetVerifyCodeByEmailRsp builder] mergeFromData:data] build];
+}
++ (SCRegetVerifyCodeByEmailRsp*) parseFromData:(NSData*) data extensionRegistry:(PBExtensionRegistry*) extensionRegistry {
+  return (SCRegetVerifyCodeByEmailRsp*)[[[SCRegetVerifyCodeByEmailRsp builder] mergeFromData:data extensionRegistry:extensionRegistry] build];
+}
++ (SCRegetVerifyCodeByEmailRsp*) parseFromInputStream:(NSInputStream*) input {
+  return (SCRegetVerifyCodeByEmailRsp*)[[[SCRegetVerifyCodeByEmailRsp builder] mergeFromInputStream:input] build];
+}
++ (SCRegetVerifyCodeByEmailRsp*) parseFromInputStream:(NSInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry {
+  return (SCRegetVerifyCodeByEmailRsp*)[[[SCRegetVerifyCodeByEmailRsp builder] mergeFromInputStream:input extensionRegistry:extensionRegistry] build];
+}
++ (SCRegetVerifyCodeByEmailRsp*) parseFromCodedInputStream:(PBCodedInputStream*) input {
+  return (SCRegetVerifyCodeByEmailRsp*)[[[SCRegetVerifyCodeByEmailRsp builder] mergeFromCodedInputStream:input] build];
+}
++ (SCRegetVerifyCodeByEmailRsp*) parseFromCodedInputStream:(PBCodedInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry {
+  return (SCRegetVerifyCodeByEmailRsp*)[[[SCRegetVerifyCodeByEmailRsp builder] mergeFromCodedInputStream:input extensionRegistry:extensionRegistry] build];
+}
++ (SCRegetVerifyCodeByEmailRspBuilder*) builder {
+  return [[SCRegetVerifyCodeByEmailRspBuilder alloc] init];
+}
++ (SCRegetVerifyCodeByEmailRspBuilder*) builderWithPrototype:(SCRegetVerifyCodeByEmailRsp*) prototype {
+  return [[SCRegetVerifyCodeByEmailRsp builder] mergeFrom:prototype];
+}
+- (SCRegetVerifyCodeByEmailRspBuilder*) builder {
+  return [SCRegetVerifyCodeByEmailRsp builder];
+}
+- (SCRegetVerifyCodeByEmailRspBuilder*) toBuilder {
+  return [SCRegetVerifyCodeByEmailRsp builderWithPrototype:self];
+}
+- (void) writeDescriptionTo:(NSMutableString*) output withIndent:(NSString*) indent {
+  if (self.hasEErrCode) {
+    [output appendFormat:@"%@%@: %d\n", indent, @"eErrCode", self.eErrCode];
+  }
+  [self.unknownFields writeDescriptionTo:output withIndent:indent];
+}
+- (BOOL) isEqual:(id)other {
+  if (other == self) {
+    return YES;
+  }
+  if (![other isKindOfClass:[SCRegetVerifyCodeByEmailRsp class]]) {
+    return NO;
+  }
+  SCRegetVerifyCodeByEmailRsp *otherMessage = other;
+  return
+      self.hasEErrCode == otherMessage.hasEErrCode &&
+      (!self.hasEErrCode || self.eErrCode == otherMessage.eErrCode) &&
+      (self.unknownFields == otherMessage.unknownFields || (self.unknownFields != nil && [self.unknownFields isEqual:otherMessage.unknownFields]));
+}
+- (NSUInteger) hash {
+  __block NSUInteger hashCode = 7;
+  if (self.hasEErrCode) {
+    hashCode = hashCode * 31 + self.eErrCode;
+  }
+  hashCode = hashCode * 31 + [self.unknownFields hash];
+  return hashCode;
+}
+@end
+
+@interface SCRegetVerifyCodeByEmailRspBuilder()
+@property (strong) SCRegetVerifyCodeByEmailRsp* result;
+@end
+
+@implementation SCRegetVerifyCodeByEmailRspBuilder
+@synthesize result;
+- (id) init {
+  if ((self = [super init])) {
+    self.result = [[SCRegetVerifyCodeByEmailRsp alloc] init];
+  }
+  return self;
+}
+- (PBGeneratedMessage*) internalGetResult {
+  return result;
+}
+- (SCRegetVerifyCodeByEmailRspBuilder*) clear {
+  self.result = [[SCRegetVerifyCodeByEmailRsp alloc] init];
+  return self;
+}
+- (SCRegetVerifyCodeByEmailRspBuilder*) clone {
+  return [SCRegetVerifyCodeByEmailRsp builderWithPrototype:result];
+}
+- (SCRegetVerifyCodeByEmailRsp*) defaultInstance {
+  return [SCRegetVerifyCodeByEmailRsp defaultInstance];
+}
+- (SCRegetVerifyCodeByEmailRsp*) build {
+  [self checkInitialized];
+  return [self buildPartial];
+}
+- (SCRegetVerifyCodeByEmailRsp*) buildPartial {
+  SCRegetVerifyCodeByEmailRsp* returnMe = result;
+  self.result = nil;
+  return returnMe;
+}
+- (SCRegetVerifyCodeByEmailRspBuilder*) mergeFrom:(SCRegetVerifyCodeByEmailRsp*) other {
+  if (other == [SCRegetVerifyCodeByEmailRsp defaultInstance]) {
+    return self;
+  }
+  if (other.hasEErrCode) {
+    [self setEErrCode:other.eErrCode];
+  }
+  [self mergeUnknownFields:other.unknownFields];
+  return self;
+}
+- (SCRegetVerifyCodeByEmailRspBuilder*) mergeFromCodedInputStream:(PBCodedInputStream*) input {
+  return [self mergeFromCodedInputStream:input extensionRegistry:[PBExtensionRegistry emptyRegistry]];
+}
+- (SCRegetVerifyCodeByEmailRspBuilder*) mergeFromCodedInputStream:(PBCodedInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry {
+  PBUnknownFieldSetBuilder* unknownFields = [PBUnknownFieldSet builderWithUnknownFields:self.unknownFields];
+  while (YES) {
+    SInt32 tag = [input readTag];
+    switch (tag) {
+      case 0:
+        [self setUnknownFields:[unknownFields build]];
+        return self;
+      default: {
+        if (![self parseUnknownField:input unknownFields:unknownFields extensionRegistry:extensionRegistry tag:tag]) {
+          [self setUnknownFields:[unknownFields build]];
+          return self;
+        }
+        break;
+      }
+      case 8: {
+        ERROR_CODE_TYPE value = (ERROR_CODE_TYPE)[input readEnum];
+        if (ERROR_CODE_TYPEIsValidValue(value)) {
+          [self setEErrCode:value];
+        } else {
+          [unknownFields mergeVarintField:1 value:value];
+        }
+        break;
+      }
+    }
+  }
+}
+- (BOOL) hasEErrCode {
+  return result.hasEErrCode;
+}
+- (ERROR_CODE_TYPE) eErrCode {
+  return result.eErrCode;
+}
+- (SCRegetVerifyCodeByEmailRspBuilder*) setEErrCode:(ERROR_CODE_TYPE) value {
+  result.hasEErrCode = YES;
+  result.eErrCode = value;
+  return self;
+}
+- (SCRegetVerifyCodeByEmailRspBuilder*) clearEErrCode {
   result.hasEErrCode = NO;
   result.eErrCode = ERROR_CODE_TYPEErrorCodeTypeSuccess;
   return self;
