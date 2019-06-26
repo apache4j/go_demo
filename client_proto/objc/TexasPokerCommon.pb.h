@@ -286,6 +286,8 @@ typedef enum {
   ERROR_CODE_TYPEErrorCodeTypeLeagueHandsNotEnough = 149,
   ERROR_CODE_TYPEErrorCodeTypeClubHandsNotEnough = 150,
   ERROR_CODE_TYPEErrorCodeTypeDriveNonConformity = 151,
+  ERROR_CODE_TYPEErrorCodeTypeRegisterEmailExist = 152,
+  ERROR_CODE_TYPEErrorCodeTypeIllegalEmail = 153,
   ERROR_CODE_TYPEErrorCodeTypeMiniGameInvalidUser = 9001,
   ERROR_CODE_TYPEErrorCodeTypeMiniGameNoMoney = 9002,
   ERROR_CODE_TYPEErrorCodeTypeMiniGameInvalidCmd = 9003,
