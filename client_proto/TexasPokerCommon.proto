@@ -448,6 +448,8 @@ enum ERROR_CODE_TYPE{
     ERROR_CODE_TYPE_LEAGUE_HANDS_NOT_ENOUGH =149;           //您在本联盟游玩手数不足,不能上桌
     ERROR_CODE_TYPE_CLUB_HANDS_NOT_ENOUGH =150;             //您在本俱乐部游玩手数不足,不能上桌
     ERROR_CODE_TYPE_DRIVE_NON_CONFORMITY =151;              //您的设备不符合本局要求,不能上桌
+    ERROR_CODE_TYPE_REGISTER_EMAIL_EXIST =152;              //邮箱已经被注册
+    ERROR_CODE_TYPE_ILLEGAL_EMAIL = 153;                    //错误邮箱格式
 
 
     ERROR_CODE_TYPE_MINI_GAME_INVALID_USER = 9001;          //非法用户
