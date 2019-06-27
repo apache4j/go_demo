@@ -450,6 +450,8 @@ enum ERROR_CODE_TYPE{
     ERROR_CODE_TYPE_DRIVE_NON_CONFORMITY =151;              //您的设备不符合本局要求,不能上桌
     ERROR_CODE_TYPE_REGISTER_EMAIL_EXIST =152;              //邮箱已经被注册
     ERROR_CODE_TYPE_ILLEGAL_EMAIL = 153;                    //错误邮箱格式
+    ERROR_CODE_TYPE_VERSION_TOO_LOW = 154;                  //版本过低,请使用新版本
+    ERROR_CODE_TYPE_UNKNOWN_ERROR = 155;                    //未知错误,请联系俱乐部管理员
 
 
     ERROR_CODE_TYPE_MINI_GAME_INVALID_USER = 9001;          //非法用户
