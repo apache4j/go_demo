@@ -221,6 +221,8 @@ BOOL ERROR_CODE_TYPEIsValidValue(ERROR_CODE_TYPE value) {
     case ERROR_CODE_TYPEErrorCodeTypeDriveNonConformity:
     case ERROR_CODE_TYPEErrorCodeTypeRegisterEmailExist:
     case ERROR_CODE_TYPEErrorCodeTypeIllegalEmail:
+    case ERROR_CODE_TYPEErrorCodeTypeVersionTooLow:
+    case ERROR_CODE_TYPEErrorCodeTypeUnknownError:
     case ERROR_CODE_TYPEErrorCodeTypeMiniGameInvalidUser:
     case ERROR_CODE_TYPEErrorCodeTypeMiniGameNoMoney:
     case ERROR_CODE_TYPEErrorCodeTypeMiniGameInvalidCmd:
