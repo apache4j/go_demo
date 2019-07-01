@@ -3779,6 +3779,7 @@ BOOL INSURANCE_STATUSIsValidValue(INSURANCE_STATUS value);
 @private
   BOOL hasILanguageType_:1;
   BOOL hasIAppType_:1;
+  BOOL hasIType_:1;
   BOOL hasSEmail_:1;
   BOOL hasSCountryCode_:1;
   BOOL hasSTicket_:1;
@@ -3786,6 +3787,7 @@ BOOL INSURANCE_STATUSIsValidValue(INSURANCE_STATUS value);
   BOOL hasELanguageType_:1;
   SInt32 iLanguageType;
   SInt32 iAppType;
+  SInt32 iType;
   NSString* sEmail;
   NSString* sCountryCode;
   NSString* sTicket;
@@ -3799,6 +3801,7 @@ BOOL INSURANCE_STATUSIsValidValue(INSURANCE_STATUS value);
 - (BOOL) hasIAppType;
 - (BOOL) hasSTicket;
 - (BOOL) hasSRandstr;
+- (BOOL) hasIType;
 @property (readonly, strong) NSString* sEmail;
 @property (readonly, strong) NSString* sCountryCode;
 @property (readonly) LANGUAGE_TYPE eLanguageType;
@@ -3806,6 +3809,7 @@ BOOL INSURANCE_STATUSIsValidValue(INSURANCE_STATUS value);
 @property (readonly) SInt32 iAppType;
 @property (readonly, strong) NSString* sTicket;
 @property (readonly, strong) NSString* sRandstr;
+@property (readonly) SInt32 iType;
 
 + (CSRegetVerifyCodeByEmail*) defaultInstance;
 - (CSRegetVerifyCodeByEmail*) defaultInstance;
@@ -3876,6 +3880,11 @@ BOOL INSURANCE_STATUSIsValidValue(INSURANCE_STATUS value);
 - (NSString*) sRandstr;
 - (CSRegetVerifyCodeByEmailBuilder*) setSRandstr:(NSString*) value;
 - (CSRegetVerifyCodeByEmailBuilder*) clearSRandstr;
+
+- (BOOL) hasIType;
+- (SInt32) iType;
+- (CSRegetVerifyCodeByEmailBuilder*) setIType:(SInt32) value;
+- (CSRegetVerifyCodeByEmailBuilder*) clearIType;
 @end
 
 @interface SCRegetVerifyCodeByEmailRsp : PBGeneratedMessage {

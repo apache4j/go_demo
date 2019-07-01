@@ -13024,6 +13024,7 @@ static SCRegetVerifyCodeV2Rsp* defaultSCRegetVerifyCodeV2RspInstance = nil;
 @property SInt32 iAppType;
 @property (strong) NSString* sTicket;
 @property (strong) NSString* sRandstr;
+@property SInt32 iType;
 @end
 
 @implementation CSRegetVerifyCodeByEmail
@@ -13077,6 +13078,13 @@ static SCRegetVerifyCodeV2Rsp* defaultSCRegetVerifyCodeV2RspInstance = nil;
   hasSRandstr_ = !!value_;
 }
 @synthesize sRandstr;
+- (BOOL) hasIType {
+  return !!hasIType_;
+}
+- (void) setHasIType:(BOOL) value_ {
+  hasIType_ = !!value_;
+}
+@synthesize iType;
 - (id) init {
   if ((self = [super init])) {
     self.sEmail = @"";
@@ -13086,6 +13094,7 @@ static SCRegetVerifyCodeV2Rsp* defaultSCRegetVerifyCodeV2RspInstance = nil;
     self.iAppType = 0;
     self.sTicket = @"";
     self.sRandstr = @"";
+    self.iType = 0;
   }
   return self;
 }
@@ -13129,6 +13138,9 @@ static CSRegetVerifyCodeByEmail* defaultCSRegetVerifyCodeByEmailInstance = nil;
   if (self.hasSRandstr) {
     [output writeString:7 value:self.sRandstr];
   }
+  if (self.hasIType) {
+    [output writeInt32:8 value:self.iType];
+  }
   [self.unknownFields writeToCodedOutputStream:output];
 }
 - (SInt32) serializedSize {
@@ -13158,6 +13170,9 @@ static CSRegetVerifyCodeByEmail* defaultCSRegetVerifyCodeByEmailInstance = nil;
   }
   if (self.hasSRandstr) {
     size_ += computeStringSize(7, self.sRandstr);
+  }
+  if (self.hasIType) {
+    size_ += computeInt32Size(8, self.iType);
   }
   size_ += self.unknownFields.serializedSize;
   memoizedSerializedSize = size_;
@@ -13215,6 +13230,9 @@ static CSRegetVerifyCodeByEmail* defaultCSRegetVerifyCodeByEmailInstance = nil;
   if (self.hasSRandstr) {
     [output appendFormat:@"%@%@: %@\n", indent, @"sRandstr", self.sRandstr];
   }
+  if (self.hasIType) {
+    [output appendFormat:@"%@%@: %@\n", indent, @"iType", [NSNumber numberWithInteger:self.iType]];
+  }
   [self.unknownFields writeDescriptionTo:output withIndent:indent];
 }
 - (BOOL) isEqual:(id)other {
@@ -13240,6 +13258,8 @@ static CSRegetVerifyCodeByEmail* defaultCSRegetVerifyCodeByEmailInstance = nil;
       (!self.hasSTicket || [self.sTicket isEqual:otherMessage.sTicket]) &&
       self.hasSRandstr == otherMessage.hasSRandstr &&
       (!self.hasSRandstr || [self.sRandstr isEqual:otherMessage.sRandstr]) &&
+      self.hasIType == otherMessage.hasIType &&
+      (!self.hasIType || self.iType == otherMessage.iType) &&
       (self.unknownFields == otherMessage.unknownFields || (self.unknownFields != nil && [self.unknownFields isEqual:otherMessage.unknownFields]));
 }
 - (NSUInteger) hash {
@@ -13264,6 +13284,9 @@ static CSRegetVerifyCodeByEmail* defaultCSRegetVerifyCodeByEmailInstance = nil;
   }
   if (self.hasSRandstr) {
     hashCode = hashCode * 31 + [self.sRandstr hash];
+  }
+  if (self.hasIType) {
+    hashCode = hashCode * 31 + [[NSNumber numberWithInteger:self.iType] hash];
   }
   hashCode = hashCode * 31 + [self.unknownFields hash];
   return hashCode;
@@ -13329,6 +13352,9 @@ static CSRegetVerifyCodeByEmail* defaultCSRegetVerifyCodeByEmailInstance = nil;
   if (other.hasSRandstr) {
     [self setSRandstr:other.sRandstr];
   }
+  if (other.hasIType) {
+    [self setIType:other.iType];
+  }
   [self mergeUnknownFields:other.unknownFields];
   return self;
 }
@@ -13381,6 +13407,10 @@ static CSRegetVerifyCodeByEmail* defaultCSRegetVerifyCodeByEmailInstance = nil;
       }
       case 58: {
         [self setSRandstr:[input readString]];
+        break;
+      }
+      case 64: {
+        [self setIType:[input readInt32]];
         break;
       }
     }
@@ -13496,6 +13526,22 @@ static CSRegetVerifyCodeByEmail* defaultCSRegetVerifyCodeByEmailInstance = nil;
 - (CSRegetVerifyCodeByEmailBuilder*) clearSRandstr {
   result.hasSRandstr = NO;
   result.sRandstr = @"";
+  return self;
+}
+- (BOOL) hasIType {
+  return result.hasIType;
+}
+- (SInt32) iType {
+  return result.iType;
+}
+- (CSRegetVerifyCodeByEmailBuilder*) setIType:(SInt32) value {
+  result.hasIType = YES;
+  result.iType = value;
+  return self;
+}
+- (CSRegetVerifyCodeByEmailBuilder*) clearIType {
+  result.hasIType = NO;
+  result.iType = 0;
   return self;
 }
 @end
