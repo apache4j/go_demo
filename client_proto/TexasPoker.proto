@@ -515,6 +515,7 @@ message CSRegetVerifyCodeByEmail{
     optional int32 iAppType = 5;                                    //使用的App类型
     optional string sTicket = 6;                                    //验证码票据信息 
     optional string sRandstr = 7;                                   //验证码客户端验证回调的随机串    
+    optional int32  iType  = 8 ;                                    //0 重新获取注册验证码 1 重新获取重置密码验证码
 };
 
 message SCRegetVerifyCodeByEmailRsp{
