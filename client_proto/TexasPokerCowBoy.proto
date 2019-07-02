@@ -463,3 +463,17 @@ message SCCancelCowBoyGameRsp{
     required ERROR_CODE_TYPE eErrCode=1;
     optional int64 lGameRoomID = 2;                                                             //用户要解散的牌局
 };
+
+message CSCowboyHorizontalScreenLog {
+    required int64 uuid = 1;
+    optional DEVICE_TYPE eDeviceType = 2;                               //用户设备类型
+    optional string strSysVersion = 3;                                  //用户版本号
+    optional string strPhoneLanguage = 4;                               //系统语言
+    optional int32 iLanguageType = 5;                                   //用户使用的语言包
+    optional int32 iAppType = 6;
+    optional int32 isHorizontal = 7;                                    //是否横屏 0：横屏 1：竖屏
+}
+
+message SCCowboyHorizontalScreenLogRsp {
+    required ERROR_CODE_TYPE eErrCode = 1;                              
+}
