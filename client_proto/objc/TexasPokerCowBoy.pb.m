@@ -19547,5 +19547,697 @@ static SCCancelCowBoyGameRsp* defaultSCCancelCowBoyGameRspInstance = nil;
 }
 @end
 
+@interface CSCowboyHorizontalScreenLog ()
+@property SInt64 uuid;
+@property DEVICE_TYPE eDeviceType;
+@property (strong) NSString* strSysVersion;
+@property (strong) NSString* strPhoneLanguage;
+@property SInt32 iLanguageType;
+@property SInt32 iAppType;
+@property SInt32 isHorizontal;
+@end
+
+@implementation CSCowboyHorizontalScreenLog
+
+- (BOOL) hasUuid {
+  return !!hasUuid_;
+}
+- (void) setHasUuid:(BOOL) value_ {
+  hasUuid_ = !!value_;
+}
+@synthesize uuid;
+- (BOOL) hasEDeviceType {
+  return !!hasEDeviceType_;
+}
+- (void) setHasEDeviceType:(BOOL) value_ {
+  hasEDeviceType_ = !!value_;
+}
+@synthesize eDeviceType;
+- (BOOL) hasStrSysVersion {
+  return !!hasStrSysVersion_;
+}
+- (void) setHasStrSysVersion:(BOOL) value_ {
+  hasStrSysVersion_ = !!value_;
+}
+@synthesize strSysVersion;
+- (BOOL) hasStrPhoneLanguage {
+  return !!hasStrPhoneLanguage_;
+}
+- (void) setHasStrPhoneLanguage:(BOOL) value_ {
+  hasStrPhoneLanguage_ = !!value_;
+}
+@synthesize strPhoneLanguage;
+- (BOOL) hasILanguageType {
+  return !!hasILanguageType_;
+}
+- (void) setHasILanguageType:(BOOL) value_ {
+  hasILanguageType_ = !!value_;
+}
+@synthesize iLanguageType;
+- (BOOL) hasIAppType {
+  return !!hasIAppType_;
+}
+- (void) setHasIAppType:(BOOL) value_ {
+  hasIAppType_ = !!value_;
+}
+@synthesize iAppType;
+- (BOOL) hasIsHorizontal {
+  return !!hasIsHorizontal_;
+}
+- (void) setHasIsHorizontal:(BOOL) value_ {
+  hasIsHorizontal_ = !!value_;
+}
+@synthesize isHorizontal;
+- (id) init {
+  if ((self = [super init])) {
+    self.uuid = 0L;
+    self.eDeviceType = DEVICE_TYPEDeviceTypeAll;
+    self.strSysVersion = @"";
+    self.strPhoneLanguage = @"";
+    self.iLanguageType = 0;
+    self.iAppType = 0;
+    self.isHorizontal = 0;
+  }
+  return self;
+}
+static CSCowboyHorizontalScreenLog* defaultCSCowboyHorizontalScreenLogInstance = nil;
++ (void) initialize {
+  if (self == [CSCowboyHorizontalScreenLog class]) {
+    defaultCSCowboyHorizontalScreenLogInstance = [[CSCowboyHorizontalScreenLog alloc] init];
+  }
+}
++ (CSCowboyHorizontalScreenLog*) defaultInstance {
+  return defaultCSCowboyHorizontalScreenLogInstance;
+}
+- (CSCowboyHorizontalScreenLog*) defaultInstance {
+  return defaultCSCowboyHorizontalScreenLogInstance;
+}
+- (BOOL) isInitialized {
+  if (!self.hasUuid) {
+    return NO;
+  }
+  return YES;
+}
+- (void) writeToCodedOutputStream:(PBCodedOutputStream*) output {
+  if (self.hasUuid) {
+    [output writeInt64:1 value:self.uuid];
+  }
+  if (self.hasEDeviceType) {
+    [output writeEnum:2 value:self.eDeviceType];
+  }
+  if (self.hasStrSysVersion) {
+    [output writeString:3 value:self.strSysVersion];
+  }
+  if (self.hasStrPhoneLanguage) {
+    [output writeString:4 value:self.strPhoneLanguage];
+  }
+  if (self.hasILanguageType) {
+    [output writeInt32:5 value:self.iLanguageType];
+  }
+  if (self.hasIAppType) {
+    [output writeInt32:6 value:self.iAppType];
+  }
+  if (self.hasIsHorizontal) {
+    [output writeInt32:7 value:self.isHorizontal];
+  }
+  [self.unknownFields writeToCodedOutputStream:output];
+}
+- (SInt32) serializedSize {
+  __block SInt32 size_ = memoizedSerializedSize;
+  if (size_ != -1) {
+    return size_;
+  }
+
+  size_ = 0;
+  if (self.hasUuid) {
+    size_ += computeInt64Size(1, self.uuid);
+  }
+  if (self.hasEDeviceType) {
+    size_ += computeEnumSize(2, self.eDeviceType);
+  }
+  if (self.hasStrSysVersion) {
+    size_ += computeStringSize(3, self.strSysVersion);
+  }
+  if (self.hasStrPhoneLanguage) {
+    size_ += computeStringSize(4, self.strPhoneLanguage);
+  }
+  if (self.hasILanguageType) {
+    size_ += computeInt32Size(5, self.iLanguageType);
+  }
+  if (self.hasIAppType) {
+    size_ += computeInt32Size(6, self.iAppType);
+  }
+  if (self.hasIsHorizontal) {
+    size_ += computeInt32Size(7, self.isHorizontal);
+  }
+  size_ += self.unknownFields.serializedSize;
+  memoizedSerializedSize = size_;
+  return size_;
+}
++ (CSCowboyHorizontalScreenLog*) parseFromData:(NSData*) data {
+  return (CSCowboyHorizontalScreenLog*)[[[CSCowboyHorizontalScreenLog builder] mergeFromData:data] build];
+}
++ (CSCowboyHorizontalScreenLog*) parseFromData:(NSData*) data extensionRegistry:(PBExtensionRegistry*) extensionRegistry {
+  return (CSCowboyHorizontalScreenLog*)[[[CSCowboyHorizontalScreenLog builder] mergeFromData:data extensionRegistry:extensionRegistry] build];
+}
++ (CSCowboyHorizontalScreenLog*) parseFromInputStream:(NSInputStream*) input {
+  return (CSCowboyHorizontalScreenLog*)[[[CSCowboyHorizontalScreenLog builder] mergeFromInputStream:input] build];
+}
++ (CSCowboyHorizontalScreenLog*) parseFromInputStream:(NSInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry {
+  return (CSCowboyHorizontalScreenLog*)[[[CSCowboyHorizontalScreenLog builder] mergeFromInputStream:input extensionRegistry:extensionRegistry] build];
+}
++ (CSCowboyHorizontalScreenLog*) parseFromCodedInputStream:(PBCodedInputStream*) input {
+  return (CSCowboyHorizontalScreenLog*)[[[CSCowboyHorizontalScreenLog builder] mergeFromCodedInputStream:input] build];
+}
++ (CSCowboyHorizontalScreenLog*) parseFromCodedInputStream:(PBCodedInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry {
+  return (CSCowboyHorizontalScreenLog*)[[[CSCowboyHorizontalScreenLog builder] mergeFromCodedInputStream:input extensionRegistry:extensionRegistry] build];
+}
++ (CSCowboyHorizontalScreenLogBuilder*) builder {
+  return [[CSCowboyHorizontalScreenLogBuilder alloc] init];
+}
++ (CSCowboyHorizontalScreenLogBuilder*) builderWithPrototype:(CSCowboyHorizontalScreenLog*) prototype {
+  return [[CSCowboyHorizontalScreenLog builder] mergeFrom:prototype];
+}
+- (CSCowboyHorizontalScreenLogBuilder*) builder {
+  return [CSCowboyHorizontalScreenLog builder];
+}
+- (CSCowboyHorizontalScreenLogBuilder*) toBuilder {
+  return [CSCowboyHorizontalScreenLog builderWithPrototype:self];
+}
+- (void) writeDescriptionTo:(NSMutableString*) output withIndent:(NSString*) indent {
+  if (self.hasUuid) {
+    [output appendFormat:@"%@%@: %@\n", indent, @"uuid", [NSNumber numberWithLongLong:self.uuid]];
+  }
+  if (self.hasEDeviceType) {
+    [output appendFormat:@"%@%@: %d\n", indent, @"eDeviceType", self.eDeviceType];
+  }
+  if (self.hasStrSysVersion) {
+    [output appendFormat:@"%@%@: %@\n", indent, @"strSysVersion", self.strSysVersion];
+  }
+  if (self.hasStrPhoneLanguage) {
+    [output appendFormat:@"%@%@: %@\n", indent, @"strPhoneLanguage", self.strPhoneLanguage];
+  }
+  if (self.hasILanguageType) {
+    [output appendFormat:@"%@%@: %@\n", indent, @"iLanguageType", [NSNumber numberWithInteger:self.iLanguageType]];
+  }
+  if (self.hasIAppType) {
+    [output appendFormat:@"%@%@: %@\n", indent, @"iAppType", [NSNumber numberWithInteger:self.iAppType]];
+  }
+  if (self.hasIsHorizontal) {
+    [output appendFormat:@"%@%@: %@\n", indent, @"isHorizontal", [NSNumber numberWithInteger:self.isHorizontal]];
+  }
+  [self.unknownFields writeDescriptionTo:output withIndent:indent];
+}
+- (BOOL) isEqual:(id)other {
+  if (other == self) {
+    return YES;
+  }
+  if (![other isKindOfClass:[CSCowboyHorizontalScreenLog class]]) {
+    return NO;
+  }
+  CSCowboyHorizontalScreenLog *otherMessage = other;
+  return
+      self.hasUuid == otherMessage.hasUuid &&
+      (!self.hasUuid || self.uuid == otherMessage.uuid) &&
+      self.hasEDeviceType == otherMessage.hasEDeviceType &&
+      (!self.hasEDeviceType || self.eDeviceType == otherMessage.eDeviceType) &&
+      self.hasStrSysVersion == otherMessage.hasStrSysVersion &&
+      (!self.hasStrSysVersion || [self.strSysVersion isEqual:otherMessage.strSysVersion]) &&
+      self.hasStrPhoneLanguage == otherMessage.hasStrPhoneLanguage &&
+      (!self.hasStrPhoneLanguage || [self.strPhoneLanguage isEqual:otherMessage.strPhoneLanguage]) &&
+      self.hasILanguageType == otherMessage.hasILanguageType &&
+      (!self.hasILanguageType || self.iLanguageType == otherMessage.iLanguageType) &&
+      self.hasIAppType == otherMessage.hasIAppType &&
+      (!self.hasIAppType || self.iAppType == otherMessage.iAppType) &&
+      self.hasIsHorizontal == otherMessage.hasIsHorizontal &&
+      (!self.hasIsHorizontal || self.isHorizontal == otherMessage.isHorizontal) &&
+      (self.unknownFields == otherMessage.unknownFields || (self.unknownFields != nil && [self.unknownFields isEqual:otherMessage.unknownFields]));
+}
+- (NSUInteger) hash {
+  __block NSUInteger hashCode = 7;
+  if (self.hasUuid) {
+    hashCode = hashCode * 31 + [[NSNumber numberWithLongLong:self.uuid] hash];
+  }
+  if (self.hasEDeviceType) {
+    hashCode = hashCode * 31 + self.eDeviceType;
+  }
+  if (self.hasStrSysVersion) {
+    hashCode = hashCode * 31 + [self.strSysVersion hash];
+  }
+  if (self.hasStrPhoneLanguage) {
+    hashCode = hashCode * 31 + [self.strPhoneLanguage hash];
+  }
+  if (self.hasILanguageType) {
+    hashCode = hashCode * 31 + [[NSNumber numberWithInteger:self.iLanguageType] hash];
+  }
+  if (self.hasIAppType) {
+    hashCode = hashCode * 31 + [[NSNumber numberWithInteger:self.iAppType] hash];
+  }
+  if (self.hasIsHorizontal) {
+    hashCode = hashCode * 31 + [[NSNumber numberWithInteger:self.isHorizontal] hash];
+  }
+  hashCode = hashCode * 31 + [self.unknownFields hash];
+  return hashCode;
+}
+@end
+
+@interface CSCowboyHorizontalScreenLogBuilder()
+@property (strong) CSCowboyHorizontalScreenLog* result;
+@end
+
+@implementation CSCowboyHorizontalScreenLogBuilder
+@synthesize result;
+- (id) init {
+  if ((self = [super init])) {
+    self.result = [[CSCowboyHorizontalScreenLog alloc] init];
+  }
+  return self;
+}
+- (PBGeneratedMessage*) internalGetResult {
+  return result;
+}
+- (CSCowboyHorizontalScreenLogBuilder*) clear {
+  self.result = [[CSCowboyHorizontalScreenLog alloc] init];
+  return self;
+}
+- (CSCowboyHorizontalScreenLogBuilder*) clone {
+  return [CSCowboyHorizontalScreenLog builderWithPrototype:result];
+}
+- (CSCowboyHorizontalScreenLog*) defaultInstance {
+  return [CSCowboyHorizontalScreenLog defaultInstance];
+}
+- (CSCowboyHorizontalScreenLog*) build {
+  [self checkInitialized];
+  return [self buildPartial];
+}
+- (CSCowboyHorizontalScreenLog*) buildPartial {
+  CSCowboyHorizontalScreenLog* returnMe = result;
+  self.result = nil;
+  return returnMe;
+}
+- (CSCowboyHorizontalScreenLogBuilder*) mergeFrom:(CSCowboyHorizontalScreenLog*) other {
+  if (other == [CSCowboyHorizontalScreenLog defaultInstance]) {
+    return self;
+  }
+  if (other.hasUuid) {
+    [self setUuid:other.uuid];
+  }
+  if (other.hasEDeviceType) {
+    [self setEDeviceType:other.eDeviceType];
+  }
+  if (other.hasStrSysVersion) {
+    [self setStrSysVersion:other.strSysVersion];
+  }
+  if (other.hasStrPhoneLanguage) {
+    [self setStrPhoneLanguage:other.strPhoneLanguage];
+  }
+  if (other.hasILanguageType) {
+    [self setILanguageType:other.iLanguageType];
+  }
+  if (other.hasIAppType) {
+    [self setIAppType:other.iAppType];
+  }
+  if (other.hasIsHorizontal) {
+    [self setIsHorizontal:other.isHorizontal];
+  }
+  [self mergeUnknownFields:other.unknownFields];
+  return self;
+}
+- (CSCowboyHorizontalScreenLogBuilder*) mergeFromCodedInputStream:(PBCodedInputStream*) input {
+  return [self mergeFromCodedInputStream:input extensionRegistry:[PBExtensionRegistry emptyRegistry]];
+}
+- (CSCowboyHorizontalScreenLogBuilder*) mergeFromCodedInputStream:(PBCodedInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry {
+  PBUnknownFieldSetBuilder* unknownFields = [PBUnknownFieldSet builderWithUnknownFields:self.unknownFields];
+  while (YES) {
+    SInt32 tag = [input readTag];
+    switch (tag) {
+      case 0:
+        [self setUnknownFields:[unknownFields build]];
+        return self;
+      default: {
+        if (![self parseUnknownField:input unknownFields:unknownFields extensionRegistry:extensionRegistry tag:tag]) {
+          [self setUnknownFields:[unknownFields build]];
+          return self;
+        }
+        break;
+      }
+      case 8: {
+        [self setUuid:[input readInt64]];
+        break;
+      }
+      case 16: {
+        DEVICE_TYPE value = (DEVICE_TYPE)[input readEnum];
+        if (DEVICE_TYPEIsValidValue(value)) {
+          [self setEDeviceType:value];
+        } else {
+          [unknownFields mergeVarintField:2 value:value];
+        }
+        break;
+      }
+      case 26: {
+        [self setStrSysVersion:[input readString]];
+        break;
+      }
+      case 34: {
+        [self setStrPhoneLanguage:[input readString]];
+        break;
+      }
+      case 40: {
+        [self setILanguageType:[input readInt32]];
+        break;
+      }
+      case 48: {
+        [self setIAppType:[input readInt32]];
+        break;
+      }
+      case 56: {
+        [self setIsHorizontal:[input readInt32]];
+        break;
+      }
+    }
+  }
+}
+- (BOOL) hasUuid {
+  return result.hasUuid;
+}
+- (SInt64) uuid {
+  return result.uuid;
+}
+- (CSCowboyHorizontalScreenLogBuilder*) setUuid:(SInt64) value {
+  result.hasUuid = YES;
+  result.uuid = value;
+  return self;
+}
+- (CSCowboyHorizontalScreenLogBuilder*) clearUuid {
+  result.hasUuid = NO;
+  result.uuid = 0L;
+  return self;
+}
+- (BOOL) hasEDeviceType {
+  return result.hasEDeviceType;
+}
+- (DEVICE_TYPE) eDeviceType {
+  return result.eDeviceType;
+}
+- (CSCowboyHorizontalScreenLogBuilder*) setEDeviceType:(DEVICE_TYPE) value {
+  result.hasEDeviceType = YES;
+  result.eDeviceType = value;
+  return self;
+}
+- (CSCowboyHorizontalScreenLogBuilder*) clearEDeviceType {
+  result.hasEDeviceType = NO;
+  result.eDeviceType = DEVICE_TYPEDeviceTypeAll;
+  return self;
+}
+- (BOOL) hasStrSysVersion {
+  return result.hasStrSysVersion;
+}
+- (NSString*) strSysVersion {
+  return result.strSysVersion;
+}
+- (CSCowboyHorizontalScreenLogBuilder*) setStrSysVersion:(NSString*) value {
+  result.hasStrSysVersion = YES;
+  result.strSysVersion = value;
+  return self;
+}
+- (CSCowboyHorizontalScreenLogBuilder*) clearStrSysVersion {
+  result.hasStrSysVersion = NO;
+  result.strSysVersion = @"";
+  return self;
+}
+- (BOOL) hasStrPhoneLanguage {
+  return result.hasStrPhoneLanguage;
+}
+- (NSString*) strPhoneLanguage {
+  return result.strPhoneLanguage;
+}
+- (CSCowboyHorizontalScreenLogBuilder*) setStrPhoneLanguage:(NSString*) value {
+  result.hasStrPhoneLanguage = YES;
+  result.strPhoneLanguage = value;
+  return self;
+}
+- (CSCowboyHorizontalScreenLogBuilder*) clearStrPhoneLanguage {
+  result.hasStrPhoneLanguage = NO;
+  result.strPhoneLanguage = @"";
+  return self;
+}
+- (BOOL) hasILanguageType {
+  return result.hasILanguageType;
+}
+- (SInt32) iLanguageType {
+  return result.iLanguageType;
+}
+- (CSCowboyHorizontalScreenLogBuilder*) setILanguageType:(SInt32) value {
+  result.hasILanguageType = YES;
+  result.iLanguageType = value;
+  return self;
+}
+- (CSCowboyHorizontalScreenLogBuilder*) clearILanguageType {
+  result.hasILanguageType = NO;
+  result.iLanguageType = 0;
+  return self;
+}
+- (BOOL) hasIAppType {
+  return result.hasIAppType;
+}
+- (SInt32) iAppType {
+  return result.iAppType;
+}
+- (CSCowboyHorizontalScreenLogBuilder*) setIAppType:(SInt32) value {
+  result.hasIAppType = YES;
+  result.iAppType = value;
+  return self;
+}
+- (CSCowboyHorizontalScreenLogBuilder*) clearIAppType {
+  result.hasIAppType = NO;
+  result.iAppType = 0;
+  return self;
+}
+- (BOOL) hasIsHorizontal {
+  return result.hasIsHorizontal;
+}
+- (SInt32) isHorizontal {
+  return result.isHorizontal;
+}
+- (CSCowboyHorizontalScreenLogBuilder*) setIsHorizontal:(SInt32) value {
+  result.hasIsHorizontal = YES;
+  result.isHorizontal = value;
+  return self;
+}
+- (CSCowboyHorizontalScreenLogBuilder*) clearIsHorizontal {
+  result.hasIsHorizontal = NO;
+  result.isHorizontal = 0;
+  return self;
+}
+@end
+
+@interface SCCowboyHorizontalScreenLogRsp ()
+@property ERROR_CODE_TYPE eErrCode;
+@end
+
+@implementation SCCowboyHorizontalScreenLogRsp
+
+- (BOOL) hasEErrCode {
+  return !!hasEErrCode_;
+}
+- (void) setHasEErrCode:(BOOL) value_ {
+  hasEErrCode_ = !!value_;
+}
+@synthesize eErrCode;
+- (id) init {
+  if ((self = [super init])) {
+    self.eErrCode = ERROR_CODE_TYPEErrorCodeTypeSuccess;
+  }
+  return self;
+}
+static SCCowboyHorizontalScreenLogRsp* defaultSCCowboyHorizontalScreenLogRspInstance = nil;
++ (void) initialize {
+  if (self == [SCCowboyHorizontalScreenLogRsp class]) {
+    defaultSCCowboyHorizontalScreenLogRspInstance = [[SCCowboyHorizontalScreenLogRsp alloc] init];
+  }
+}
++ (SCCowboyHorizontalScreenLogRsp*) defaultInstance {
+  return defaultSCCowboyHorizontalScreenLogRspInstance;
+}
+- (SCCowboyHorizontalScreenLogRsp*) defaultInstance {
+  return defaultSCCowboyHorizontalScreenLogRspInstance;
+}
+- (BOOL) isInitialized {
+  if (!self.hasEErrCode) {
+    return NO;
+  }
+  return YES;
+}
+- (void) writeToCodedOutputStream:(PBCodedOutputStream*) output {
+  if (self.hasEErrCode) {
+    [output writeEnum:1 value:self.eErrCode];
+  }
+  [self.unknownFields writeToCodedOutputStream:output];
+}
+- (SInt32) serializedSize {
+  __block SInt32 size_ = memoizedSerializedSize;
+  if (size_ != -1) {
+    return size_;
+  }
+
+  size_ = 0;
+  if (self.hasEErrCode) {
+    size_ += computeEnumSize(1, self.eErrCode);
+  }
+  size_ += self.unknownFields.serializedSize;
+  memoizedSerializedSize = size_;
+  return size_;
+}
++ (SCCowboyHorizontalScreenLogRsp*) parseFromData:(NSData*) data {
+  return (SCCowboyHorizontalScreenLogRsp*)[[[SCCowboyHorizontalScreenLogRsp builder] mergeFromData:data] build];
+}
++ (SCCowboyHorizontalScreenLogRsp*) parseFromData:(NSData*) data extensionRegistry:(PBExtensionRegistry*) extensionRegistry {
+  return (SCCowboyHorizontalScreenLogRsp*)[[[SCCowboyHorizontalScreenLogRsp builder] mergeFromData:data extensionRegistry:extensionRegistry] build];
+}
++ (SCCowboyHorizontalScreenLogRsp*) parseFromInputStream:(NSInputStream*) input {
+  return (SCCowboyHorizontalScreenLogRsp*)[[[SCCowboyHorizontalScreenLogRsp builder] mergeFromInputStream:input] build];
+}
++ (SCCowboyHorizontalScreenLogRsp*) parseFromInputStream:(NSInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry {
+  return (SCCowboyHorizontalScreenLogRsp*)[[[SCCowboyHorizontalScreenLogRsp builder] mergeFromInputStream:input extensionRegistry:extensionRegistry] build];
+}
++ (SCCowboyHorizontalScreenLogRsp*) parseFromCodedInputStream:(PBCodedInputStream*) input {
+  return (SCCowboyHorizontalScreenLogRsp*)[[[SCCowboyHorizontalScreenLogRsp builder] mergeFromCodedInputStream:input] build];
+}
++ (SCCowboyHorizontalScreenLogRsp*) parseFromCodedInputStream:(PBCodedInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry {
+  return (SCCowboyHorizontalScreenLogRsp*)[[[SCCowboyHorizontalScreenLogRsp builder] mergeFromCodedInputStream:input extensionRegistry:extensionRegistry] build];
+}
++ (SCCowboyHorizontalScreenLogRspBuilder*) builder {
+  return [[SCCowboyHorizontalScreenLogRspBuilder alloc] init];
+}
++ (SCCowboyHorizontalScreenLogRspBuilder*) builderWithPrototype:(SCCowboyHorizontalScreenLogRsp*) prototype {
+  return [[SCCowboyHorizontalScreenLogRsp builder] mergeFrom:prototype];
+}
+- (SCCowboyHorizontalScreenLogRspBuilder*) builder {
+  return [SCCowboyHorizontalScreenLogRsp builder];
+}
+- (SCCowboyHorizontalScreenLogRspBuilder*) toBuilder {
+  return [SCCowboyHorizontalScreenLogRsp builderWithPrototype:self];
+}
+- (void) writeDescriptionTo:(NSMutableString*) output withIndent:(NSString*) indent {
+  if (self.hasEErrCode) {
+    [output appendFormat:@"%@%@: %d\n", indent, @"eErrCode", self.eErrCode];
+  }
+  [self.unknownFields writeDescriptionTo:output withIndent:indent];
+}
+- (BOOL) isEqual:(id)other {
+  if (other == self) {
+    return YES;
+  }
+  if (![other isKindOfClass:[SCCowboyHorizontalScreenLogRsp class]]) {
+    return NO;
+  }
+  SCCowboyHorizontalScreenLogRsp *otherMessage = other;
+  return
+      self.hasEErrCode == otherMessage.hasEErrCode &&
+      (!self.hasEErrCode || self.eErrCode == otherMessage.eErrCode) &&
+      (self.unknownFields == otherMessage.unknownFields || (self.unknownFields != nil && [self.unknownFields isEqual:otherMessage.unknownFields]));
+}
+- (NSUInteger) hash {
+  __block NSUInteger hashCode = 7;
+  if (self.hasEErrCode) {
+    hashCode = hashCode * 31 + self.eErrCode;
+  }
+  hashCode = hashCode * 31 + [self.unknownFields hash];
+  return hashCode;
+}
+@end
+
+@interface SCCowboyHorizontalScreenLogRspBuilder()
+@property (strong) SCCowboyHorizontalScreenLogRsp* result;
+@end
+
+@implementation SCCowboyHorizontalScreenLogRspBuilder
+@synthesize result;
+- (id) init {
+  if ((self = [super init])) {
+    self.result = [[SCCowboyHorizontalScreenLogRsp alloc] init];
+  }
+  return self;
+}
+- (PBGeneratedMessage*) internalGetResult {
+  return result;
+}
+- (SCCowboyHorizontalScreenLogRspBuilder*) clear {
+  self.result = [[SCCowboyHorizontalScreenLogRsp alloc] init];
+  return self;
+}
+- (SCCowboyHorizontalScreenLogRspBuilder*) clone {
+  return [SCCowboyHorizontalScreenLogRsp builderWithPrototype:result];
+}
+- (SCCowboyHorizontalScreenLogRsp*) defaultInstance {
+  return [SCCowboyHorizontalScreenLogRsp defaultInstance];
+}
+- (SCCowboyHorizontalScreenLogRsp*) build {
+  [self checkInitialized];
+  return [self buildPartial];
+}
+- (SCCowboyHorizontalScreenLogRsp*) buildPartial {
+  SCCowboyHorizontalScreenLogRsp* returnMe = result;
+  self.result = nil;
+  return returnMe;
+}
+- (SCCowboyHorizontalScreenLogRspBuilder*) mergeFrom:(SCCowboyHorizontalScreenLogRsp*) other {
+  if (other == [SCCowboyHorizontalScreenLogRsp defaultInstance]) {
+    return self;
+  }
+  if (other.hasEErrCode) {
+    [self setEErrCode:other.eErrCode];
+  }
+  [self mergeUnknownFields:other.unknownFields];
+  return self;
+}
+- (SCCowboyHorizontalScreenLogRspBuilder*) mergeFromCodedInputStream:(PBCodedInputStream*) input {
+  return [self mergeFromCodedInputStream:input extensionRegistry:[PBExtensionRegistry emptyRegistry]];
+}
+- (SCCowboyHorizontalScreenLogRspBuilder*) mergeFromCodedInputStream:(PBCodedInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry {
+  PBUnknownFieldSetBuilder* unknownFields = [PBUnknownFieldSet builderWithUnknownFields:self.unknownFields];
+  while (YES) {
+    SInt32 tag = [input readTag];
+    switch (tag) {
+      case 0:
+        [self setUnknownFields:[unknownFields build]];
+        return self;
+      default: {
+        if (![self parseUnknownField:input unknownFields:unknownFields extensionRegistry:extensionRegistry tag:tag]) {
+          [self setUnknownFields:[unknownFields build]];
+          return self;
+        }
+        break;
+      }
+      case 8: {
+        ERROR_CODE_TYPE value = (ERROR_CODE_TYPE)[input readEnum];
+        if (ERROR_CODE_TYPEIsValidValue(value)) {
+          [self setEErrCode:value];
+        } else {
+          [unknownFields mergeVarintField:1 value:value];
+        }
+        break;
+      }
+    }
+  }
+}
+- (BOOL) hasEErrCode {
+  return result.hasEErrCode;
+}
+- (ERROR_CODE_TYPE) eErrCode {
+  return result.eErrCode;
+}
+- (SCCowboyHorizontalScreenLogRspBuilder*) setEErrCode:(ERROR_CODE_TYPE) value {
+  result.hasEErrCode = YES;
+  result.eErrCode = value;
+  return self;
+}
+- (SCCowboyHorizontalScreenLogRspBuilder*) clearEErrCode {
+  result.hasEErrCode = NO;
+  result.eErrCode = ERROR_CODE_TYPEErrorCodeTypeSuccess;
+  return self;
+}
+@end
+
 
 // @@protoc_insertion_point(global_scope)

@@ -443,6 +443,7 @@ BOOL TEXAS_CMDIsValidValue(TEXAS_CMD value) {
     case TEXAS_CMDCmdCsuploadVerifyCodeEmail:
     case TEXAS_CMDCmdCsresetPwdUploadEmail:
     case TEXAS_CMDCmdCsresetPwdVerifyCodeEmail:
+    case TEXAS_CMDCmdCscowboyHorizontalScreenLog:
     case TEXAS_CMDCmdScregisterRsp:
     case TEXAS_CMDCmdScuploadPhoneNumberRsp:
     case TEXAS_CMDCmdScuploadVerifyCodeRsp:
@@ -863,6 +864,7 @@ BOOL TEXAS_CMDIsValidValue(TEXAS_CMD value) {
     case TEXAS_CMDCmdScuploadVerifyCodeEmailRsp:
     case TEXAS_CMDCmdScresetPwdUploadEmailRsp:
     case TEXAS_CMDCmdScresetPwdVerifyCodeEmailRsp:
+    case TEXAS_CMDCmdSccowboyHorizontalScreenLogRsp:
     case TEXAS_CMDCmdCsminiGameStart:
     case TEXAS_CMDCmdCsminiGameChange:
     case TEXAS_CMDCmdCsminiGameDouble:

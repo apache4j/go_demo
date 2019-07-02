@@ -56,6 +56,8 @@
 @class CSCheckNicknameStatusBuilder;
 @class CSCowGameRoomStateChangeRsp;
 @class CSCowGameRoomStateChangeRspBuilder;
+@class CSCowboyHorizontalScreenLog;
+@class CSCowboyHorizontalScreenLogBuilder;
 @class CSCreateChatRoom;
 @class CSCreateChatRoomBuilder;
 @class CSCreateCowBoyGameRoom;
@@ -574,6 +576,8 @@
 @class SCCheckNicknameStatusRspBuilder;
 @class SCCowBoyGameRoomStateChange;
 @class SCCowBoyGameRoomStateChangeBuilder;
+@class SCCowboyHorizontalScreenLogRsp;
+@class SCCowboyHorizontalScreenLogRspBuilder;
 @class SCCreateChatRoomRsp;
 @class SCCreateChatRoomRspBuilder;
 @class SCCreateCowBoyGameRoomRsp;
@@ -5101,6 +5105,158 @@ BOOL WIN_STATEIsValidValue(WIN_STATE value);
 - (SInt64) lGameRoomId;
 - (SCCancelCowBoyGameRspBuilder*) setLGameRoomId:(SInt64) value;
 - (SCCancelCowBoyGameRspBuilder*) clearLGameRoomId;
+@end
+
+@interface CSCowboyHorizontalScreenLog : PBGeneratedMessage {
+@private
+  BOOL hasUuid_:1;
+  BOOL hasILanguageType_:1;
+  BOOL hasIAppType_:1;
+  BOOL hasIsHorizontal_:1;
+  BOOL hasStrSysVersion_:1;
+  BOOL hasStrPhoneLanguage_:1;
+  BOOL hasEDeviceType_:1;
+  SInt64 uuid;
+  SInt32 iLanguageType;
+  SInt32 iAppType;
+  SInt32 isHorizontal;
+  NSString* strSysVersion;
+  NSString* strPhoneLanguage;
+  DEVICE_TYPE eDeviceType;
+}
+- (BOOL) hasUuid;
+- (BOOL) hasEDeviceType;
+- (BOOL) hasStrSysVersion;
+- (BOOL) hasStrPhoneLanguage;
+- (BOOL) hasILanguageType;
+- (BOOL) hasIAppType;
+- (BOOL) hasIsHorizontal;
+@property (readonly) SInt64 uuid;
+@property (readonly) DEVICE_TYPE eDeviceType;
+@property (readonly, strong) NSString* strSysVersion;
+@property (readonly, strong) NSString* strPhoneLanguage;
+@property (readonly) SInt32 iLanguageType;
+@property (readonly) SInt32 iAppType;
+@property (readonly) SInt32 isHorizontal;
+
++ (CSCowboyHorizontalScreenLog*) defaultInstance;
+- (CSCowboyHorizontalScreenLog*) defaultInstance;
+
+- (BOOL) isInitialized;
+- (void) writeToCodedOutputStream:(PBCodedOutputStream*) output;
+- (CSCowboyHorizontalScreenLogBuilder*) builder;
++ (CSCowboyHorizontalScreenLogBuilder*) builder;
++ (CSCowboyHorizontalScreenLogBuilder*) builderWithPrototype:(CSCowboyHorizontalScreenLog*) prototype;
+- (CSCowboyHorizontalScreenLogBuilder*) toBuilder;
+
++ (CSCowboyHorizontalScreenLog*) parseFromData:(NSData*) data;
++ (CSCowboyHorizontalScreenLog*) parseFromData:(NSData*) data extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
++ (CSCowboyHorizontalScreenLog*) parseFromInputStream:(NSInputStream*) input;
++ (CSCowboyHorizontalScreenLog*) parseFromInputStream:(NSInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
++ (CSCowboyHorizontalScreenLog*) parseFromCodedInputStream:(PBCodedInputStream*) input;
++ (CSCowboyHorizontalScreenLog*) parseFromCodedInputStream:(PBCodedInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
+@end
+
+@interface CSCowboyHorizontalScreenLogBuilder : PBGeneratedMessageBuilder {
+@private
+  CSCowboyHorizontalScreenLog* result;
+}
+
+- (CSCowboyHorizontalScreenLog*) defaultInstance;
+
+- (CSCowboyHorizontalScreenLogBuilder*) clear;
+- (CSCowboyHorizontalScreenLogBuilder*) clone;
+
+- (CSCowboyHorizontalScreenLog*) build;
+- (CSCowboyHorizontalScreenLog*) buildPartial;
+
+- (CSCowboyHorizontalScreenLogBuilder*) mergeFrom:(CSCowboyHorizontalScreenLog*) other;
+- (CSCowboyHorizontalScreenLogBuilder*) mergeFromCodedInputStream:(PBCodedInputStream*) input;
+- (CSCowboyHorizontalScreenLogBuilder*) mergeFromCodedInputStream:(PBCodedInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
+
+- (BOOL) hasUuid;
+- (SInt64) uuid;
+- (CSCowboyHorizontalScreenLogBuilder*) setUuid:(SInt64) value;
+- (CSCowboyHorizontalScreenLogBuilder*) clearUuid;
+
+- (BOOL) hasEDeviceType;
+- (DEVICE_TYPE) eDeviceType;
+- (CSCowboyHorizontalScreenLogBuilder*) setEDeviceType:(DEVICE_TYPE) value;
+- (CSCowboyHorizontalScreenLogBuilder*) clearEDeviceType;
+
+- (BOOL) hasStrSysVersion;
+- (NSString*) strSysVersion;
+- (CSCowboyHorizontalScreenLogBuilder*) setStrSysVersion:(NSString*) value;
+- (CSCowboyHorizontalScreenLogBuilder*) clearStrSysVersion;
+
+- (BOOL) hasStrPhoneLanguage;
+- (NSString*) strPhoneLanguage;
+- (CSCowboyHorizontalScreenLogBuilder*) setStrPhoneLanguage:(NSString*) value;
+- (CSCowboyHorizontalScreenLogBuilder*) clearStrPhoneLanguage;
+
+- (BOOL) hasILanguageType;
+- (SInt32) iLanguageType;
+- (CSCowboyHorizontalScreenLogBuilder*) setILanguageType:(SInt32) value;
+- (CSCowboyHorizontalScreenLogBuilder*) clearILanguageType;
+
+- (BOOL) hasIAppType;
+- (SInt32) iAppType;
+- (CSCowboyHorizontalScreenLogBuilder*) setIAppType:(SInt32) value;
+- (CSCowboyHorizontalScreenLogBuilder*) clearIAppType;
+
+- (BOOL) hasIsHorizontal;
+- (SInt32) isHorizontal;
+- (CSCowboyHorizontalScreenLogBuilder*) setIsHorizontal:(SInt32) value;
+- (CSCowboyHorizontalScreenLogBuilder*) clearIsHorizontal;
+@end
+
+@interface SCCowboyHorizontalScreenLogRsp : PBGeneratedMessage {
+@private
+  BOOL hasEErrCode_:1;
+  ERROR_CODE_TYPE eErrCode;
+}
+- (BOOL) hasEErrCode;
+@property (readonly) ERROR_CODE_TYPE eErrCode;
+
++ (SCCowboyHorizontalScreenLogRsp*) defaultInstance;
+- (SCCowboyHorizontalScreenLogRsp*) defaultInstance;
+
+- (BOOL) isInitialized;
+- (void) writeToCodedOutputStream:(PBCodedOutputStream*) output;
+- (SCCowboyHorizontalScreenLogRspBuilder*) builder;
++ (SCCowboyHorizontalScreenLogRspBuilder*) builder;
++ (SCCowboyHorizontalScreenLogRspBuilder*) builderWithPrototype:(SCCowboyHorizontalScreenLogRsp*) prototype;
+- (SCCowboyHorizontalScreenLogRspBuilder*) toBuilder;
+
++ (SCCowboyHorizontalScreenLogRsp*) parseFromData:(NSData*) data;
++ (SCCowboyHorizontalScreenLogRsp*) parseFromData:(NSData*) data extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
++ (SCCowboyHorizontalScreenLogRsp*) parseFromInputStream:(NSInputStream*) input;
++ (SCCowboyHorizontalScreenLogRsp*) parseFromInputStream:(NSInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
++ (SCCowboyHorizontalScreenLogRsp*) parseFromCodedInputStream:(PBCodedInputStream*) input;
++ (SCCowboyHorizontalScreenLogRsp*) parseFromCodedInputStream:(PBCodedInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
+@end
+
+@interface SCCowboyHorizontalScreenLogRspBuilder : PBGeneratedMessageBuilder {
+@private
+  SCCowboyHorizontalScreenLogRsp* result;
+}
+
+- (SCCowboyHorizontalScreenLogRsp*) defaultInstance;
+
+- (SCCowboyHorizontalScreenLogRspBuilder*) clear;
+- (SCCowboyHorizontalScreenLogRspBuilder*) clone;
+
+- (SCCowboyHorizontalScreenLogRsp*) build;
+- (SCCowboyHorizontalScreenLogRsp*) buildPartial;
+
+- (SCCowboyHorizontalScreenLogRspBuilder*) mergeFrom:(SCCowboyHorizontalScreenLogRsp*) other;
+- (SCCowboyHorizontalScreenLogRspBuilder*) mergeFromCodedInputStream:(PBCodedInputStream*) input;
+- (SCCowboyHorizontalScreenLogRspBuilder*) mergeFromCodedInputStream:(PBCodedInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
+
+- (BOOL) hasEErrCode;
+- (ERROR_CODE_TYPE) eErrCode;
+- (SCCowboyHorizontalScreenLogRspBuilder*) setEErrCode:(ERROR_CODE_TYPE) value;
+- (SCCowboyHorizontalScreenLogRspBuilder*) clearEErrCode;
 @end
 
 

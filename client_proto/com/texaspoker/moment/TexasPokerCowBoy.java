@@ -52948,6 +52948,1652 @@ public final class TexasPokerCowBoy {
     // @@protoc_insertion_point(class_scope:texaspoker.SCCancelCowBoyGameRsp)
   }
 
+  public interface CSCowboyHorizontalScreenLogOrBuilder extends
+      // @@protoc_insertion_point(interface_extends:texaspoker.CSCowboyHorizontalScreenLog)
+      com.google.protobuf.MessageOrBuilder {
+
+    /**
+     * <code>required int64 uuid = 1;</code>
+     */
+    boolean hasUuid();
+    /**
+     * <code>required int64 uuid = 1;</code>
+     */
+    long getUuid();
+
+    /**
+     * <code>optional .texaspoker.DEVICE_TYPE eDeviceType = 2;</code>
+     *
+     * <pre>
+     *用户设备类型
+     * </pre>
+     */
+    boolean hasEDeviceType();
+    /**
+     * <code>optional .texaspoker.DEVICE_TYPE eDeviceType = 2;</code>
+     *
+     * <pre>
+     *用户设备类型
+     * </pre>
+     */
+    com.texaspoker.moment.TexasPokerCommon.DEVICE_TYPE getEDeviceType();
+
+    /**
+     * <code>optional string strSysVersion = 3;</code>
+     *
+     * <pre>
+     *用户版本号
+     * </pre>
+     */
+    boolean hasStrSysVersion();
+    /**
+     * <code>optional string strSysVersion = 3;</code>
+     *
+     * <pre>
+     *用户版本号
+     * </pre>
+     */
+    java.lang.String getStrSysVersion();
+    /**
+     * <code>optional string strSysVersion = 3;</code>
+     *
+     * <pre>
+     *用户版本号
+     * </pre>
+     */
+    com.google.protobuf.ByteString
+        getStrSysVersionBytes();
+
+    /**
+     * <code>optional string strPhoneLanguage = 4;</code>
+     *
+     * <pre>
+     *系统语言
+     * </pre>
+     */
+    boolean hasStrPhoneLanguage();
+    /**
+     * <code>optional string strPhoneLanguage = 4;</code>
+     *
+     * <pre>
+     *系统语言
+     * </pre>
+     */
+    java.lang.String getStrPhoneLanguage();
+    /**
+     * <code>optional string strPhoneLanguage = 4;</code>
+     *
+     * <pre>
+     *系统语言
+     * </pre>
+     */
+    com.google.protobuf.ByteString
+        getStrPhoneLanguageBytes();
+
+    /**
+     * <code>optional int32 iLanguageType = 5;</code>
+     *
+     * <pre>
+     *用户使用的语言包
+     * </pre>
+     */
+    boolean hasILanguageType();
+    /**
+     * <code>optional int32 iLanguageType = 5;</code>
+     *
+     * <pre>
+     *用户使用的语言包
+     * </pre>
+     */
+    int getILanguageType();
+
+    /**
+     * <code>optional int32 iAppType = 6;</code>
+     */
+    boolean hasIAppType();
+    /**
+     * <code>optional int32 iAppType = 6;</code>
+     */
+    int getIAppType();
+
+    /**
+     * <code>optional int32 isHorizontal = 7;</code>
+     *
+     * <pre>
+     *是否横屏 0：横屏 1：竖屏
+     * </pre>
+     */
+    boolean hasIsHorizontal();
+    /**
+     * <code>optional int32 isHorizontal = 7;</code>
+     *
+     * <pre>
+     *是否横屏 0：横屏 1：竖屏
+     * </pre>
+     */
+    int getIsHorizontal();
+  }
+  /**
+   * Protobuf type {@code texaspoker.CSCowboyHorizontalScreenLog}
+   */
+  public static final class CSCowboyHorizontalScreenLog extends
+      com.google.protobuf.GeneratedMessage implements
+      // @@protoc_insertion_point(message_implements:texaspoker.CSCowboyHorizontalScreenLog)
+      CSCowboyHorizontalScreenLogOrBuilder {
+    // Use CSCowboyHorizontalScreenLog.newBuilder() to construct.
+    private CSCowboyHorizontalScreenLog(com.google.protobuf.GeneratedMessage.Builder<?> builder) {
+      super(builder);
+      this.unknownFields = builder.getUnknownFields();
+    }
+    private CSCowboyHorizontalScreenLog(boolean noInit) { this.unknownFields = com.google.protobuf.UnknownFieldSet.getDefaultInstance(); }
+
+    private static final CSCowboyHorizontalScreenLog defaultInstance;
+    public static CSCowboyHorizontalScreenLog getDefaultInstance() {
+      return defaultInstance;
+    }
+
+    public CSCowboyHorizontalScreenLog getDefaultInstanceForType() {
+      return defaultInstance;
+    }
+
+    private final com.google.protobuf.UnknownFieldSet unknownFields;
+    @java.lang.Override
+    public final com.google.protobuf.UnknownFieldSet
+        getUnknownFields() {
+      return this.unknownFields;
+    }
+    private CSCowboyHorizontalScreenLog(
+        com.google.protobuf.CodedInputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      initFields();
+      int mutable_bitField0_ = 0;
+      com.google.protobuf.UnknownFieldSet.Builder unknownFields =
+          com.google.protobuf.UnknownFieldSet.newBuilder();
+      try {
+        boolean done = false;
+        while (!done) {
+          int tag = input.readTag();
+          switch (tag) {
+            case 0:
+              done = true;
+              break;
+            default: {
+              if (!parseUnknownField(input, unknownFields,
+                                     extensionRegistry, tag)) {
+                done = true;
+              }
+              break;
+            }
+            case 8: {
+              bitField0_ |= 0x00000001;
+              uuid_ = input.readInt64();
+              break;
+            }
+            case 16: {
+              int rawValue = input.readEnum();
+              com.texaspoker.moment.TexasPokerCommon.DEVICE_TYPE value = com.texaspoker.moment.TexasPokerCommon.DEVICE_TYPE.valueOf(rawValue);
+              if (value == null) {
+                unknownFields.mergeVarintField(2, rawValue);
+              } else {
+                bitField0_ |= 0x00000002;
+                eDeviceType_ = value;
+              }
+              break;
+            }
+            case 26: {
+              com.google.protobuf.ByteString bs = input.readBytes();
+              bitField0_ |= 0x00000004;
+              strSysVersion_ = bs;
+              break;
+            }
+            case 34: {
+              com.google.protobuf.ByteString bs = input.readBytes();
+              bitField0_ |= 0x00000008;
+              strPhoneLanguage_ = bs;
+              break;
+            }
+            case 40: {
+              bitField0_ |= 0x00000010;
+              iLanguageType_ = input.readInt32();
+              break;
+            }
+            case 48: {
+              bitField0_ |= 0x00000020;
+              iAppType_ = input.readInt32();
+              break;
+            }
+            case 56: {
+              bitField0_ |= 0x00000040;
+              isHorizontal_ = input.readInt32();
+              break;
+            }
+          }
+        }
+      } catch (com.google.protobuf.InvalidProtocolBufferException e) {
+        throw e.setUnfinishedMessage(this);
+      } catch (java.io.IOException e) {
+        throw new com.google.protobuf.InvalidProtocolBufferException(
+            e.getMessage()).setUnfinishedMessage(this);
+      } finally {
+        this.unknownFields = unknownFields.build();
+        makeExtensionsImmutable();
+      }
+    }
+    public static final com.google.protobuf.Descriptors.Descriptor
+        getDescriptor() {
+      return com.texaspoker.moment.TexasPokerCowBoy.internal_static_texaspoker_CSCowboyHorizontalScreenLog_descriptor;
+    }
+
+    protected com.google.protobuf.GeneratedMessage.FieldAccessorTable
+        internalGetFieldAccessorTable() {
+      return com.texaspoker.moment.TexasPokerCowBoy.internal_static_texaspoker_CSCowboyHorizontalScreenLog_fieldAccessorTable
+          .ensureFieldAccessorsInitialized(
+              com.texaspoker.moment.TexasPokerCowBoy.CSCowboyHorizontalScreenLog.class, com.texaspoker.moment.TexasPokerCowBoy.CSCowboyHorizontalScreenLog.Builder.class);
+    }
+
+    public static com.google.protobuf.Parser<CSCowboyHorizontalScreenLog> PARSER =
+        new com.google.protobuf.AbstractParser<CSCowboyHorizontalScreenLog>() {
+      public CSCowboyHorizontalScreenLog parsePartialFrom(
+          com.google.protobuf.CodedInputStream input,
+          com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+          throws com.google.protobuf.InvalidProtocolBufferException {
+        return new CSCowboyHorizontalScreenLog(input, extensionRegistry);
+      }
+    };
+
+    @java.lang.Override
+    public com.google.protobuf.Parser<CSCowboyHorizontalScreenLog> getParserForType() {
+      return PARSER;
+    }
+
+    private int bitField0_;
+    public static final int UUID_FIELD_NUMBER = 1;
+    private long uuid_;
+    /**
+     * <code>required int64 uuid = 1;</code>
+     */
+    public boolean hasUuid() {
+      return ((bitField0_ & 0x00000001) == 0x00000001);
+    }
+    /**
+     * <code>required int64 uuid = 1;</code>
+     */
+    public long getUuid() {
+      return uuid_;
+    }
+
+    public static final int EDEVICETYPE_FIELD_NUMBER = 2;
+    private com.texaspoker.moment.TexasPokerCommon.DEVICE_TYPE eDeviceType_;
+    /**
+     * <code>optional .texaspoker.DEVICE_TYPE eDeviceType = 2;</code>
+     *
+     * <pre>
+     *用户设备类型
+     * </pre>
+     */
+    public boolean hasEDeviceType() {
+      return ((bitField0_ & 0x00000002) == 0x00000002);
+    }
+    /**
+     * <code>optional .texaspoker.DEVICE_TYPE eDeviceType = 2;</code>
+     *
+     * <pre>
+     *用户设备类型
+     * </pre>
+     */
+    public com.texaspoker.moment.TexasPokerCommon.DEVICE_TYPE getEDeviceType() {
+      return eDeviceType_;
+    }
+
+    public static final int STRSYSVERSION_FIELD_NUMBER = 3;
+    private java.lang.Object strSysVersion_;
+    /**
+     * <code>optional string strSysVersion = 3;</code>
+     *
+     * <pre>
+     *用户版本号
+     * </pre>
+     */
+    public boolean hasStrSysVersion() {
+      return ((bitField0_ & 0x00000004) == 0x00000004);
+    }
+    /**
+     * <code>optional string strSysVersion = 3;</code>
+     *
+     * <pre>
+     *用户版本号
+     * </pre>
+     */
+    public java.lang.String getStrSysVersion() {
+      java.lang.Object ref = strSysVersion_;
+      if (ref instanceof java.lang.String) {
+        return (java.lang.String) ref;
+      } else {
+        com.google.protobuf.ByteString bs = 
+            (com.google.protobuf.ByteString) ref;
+        java.lang.String s = bs.toStringUtf8();
+        if (bs.isValidUtf8()) {
+          strSysVersion_ = s;
+        }
+        return s;
+      }
+    }
+    /**
+     * <code>optional string strSysVersion = 3;</code>
+     *
+     * <pre>
+     *用户版本号
+     * </pre>
+     */
+    public com.google.protobuf.ByteString
+        getStrSysVersionBytes() {
+      java.lang.Object ref = strSysVersion_;
+      if (ref instanceof java.lang.String) {
+        com.google.protobuf.ByteString b = 
+            com.google.protobuf.ByteString.copyFromUtf8(
+                (java.lang.String) ref);
+        strSysVersion_ = b;
+        return b;
+      } else {
+        return (com.google.protobuf.ByteString) ref;
+      }
+    }
+
+    public static final int STRPHONELANGUAGE_FIELD_NUMBER = 4;
+    private java.lang.Object strPhoneLanguage_;
+    /**
+     * <code>optional string strPhoneLanguage = 4;</code>
+     *
+     * <pre>
+     *系统语言
+     * </pre>
+     */
+    public boolean hasStrPhoneLanguage() {
+      return ((bitField0_ & 0x00000008) == 0x00000008);
+    }
+    /**
+     * <code>optional string strPhoneLanguage = 4;</code>
+     *
+     * <pre>
+     *系统语言
+     * </pre>
+     */
+    public java.lang.String getStrPhoneLanguage() {
+      java.lang.Object ref = strPhoneLanguage_;
+      if (ref instanceof java.lang.String) {
+        return (java.lang.String) ref;
+      } else {
+        com.google.protobuf.ByteString bs = 
+            (com.google.protobuf.ByteString) ref;
+        java.lang.String s = bs.toStringUtf8();
+        if (bs.isValidUtf8()) {
+          strPhoneLanguage_ = s;
+        }
+        return s;
+      }
+    }
+    /**
+     * <code>optional string strPhoneLanguage = 4;</code>
+     *
+     * <pre>
+     *系统语言
+     * </pre>
+     */
+    public com.google.protobuf.ByteString
+        getStrPhoneLanguageBytes() {
+      java.lang.Object ref = strPhoneLanguage_;
+      if (ref instanceof java.lang.String) {
+        com.google.protobuf.ByteString b = 
+            com.google.protobuf.ByteString.copyFromUtf8(
+                (java.lang.String) ref);
+        strPhoneLanguage_ = b;
+        return b;
+      } else {
+        return (com.google.protobuf.ByteString) ref;
+      }
+    }
+
+    public static final int ILANGUAGETYPE_FIELD_NUMBER = 5;
+    private int iLanguageType_;
+    /**
+     * <code>optional int32 iLanguageType = 5;</code>
+     *
+     * <pre>
+     *用户使用的语言包
+     * </pre>
+     */
+    public boolean hasILanguageType() {
+      return ((bitField0_ & 0x00000010) == 0x00000010);
+    }
+    /**
+     * <code>optional int32 iLanguageType = 5;</code>
+     *
+     * <pre>
+     *用户使用的语言包
+     * </pre>
+     */
+    public int getILanguageType() {
+      return iLanguageType_;
+    }
+
+    public static final int IAPPTYPE_FIELD_NUMBER = 6;
+    private int iAppType_;
+    /**
+     * <code>optional int32 iAppType = 6;</code>
+     */
+    public boolean hasIAppType() {
+      return ((bitField0_ & 0x00000020) == 0x00000020);
+    }
+    /**
+     * <code>optional int32 iAppType = 6;</code>
+     */
+    public int getIAppType() {
+      return iAppType_;
+    }
+
+    public static final int ISHORIZONTAL_FIELD_NUMBER = 7;
+    private int isHorizontal_;
+    /**
+     * <code>optional int32 isHorizontal = 7;</code>
+     *
+     * <pre>
+     *是否横屏 0：横屏 1：竖屏
+     * </pre>
+     */
+    public boolean hasIsHorizontal() {
+      return ((bitField0_ & 0x00000040) == 0x00000040);
+    }
+    /**
+     * <code>optional int32 isHorizontal = 7;</code>
+     *
+     * <pre>
+     *是否横屏 0：横屏 1：竖屏
+     * </pre>
+     */
+    public int getIsHorizontal() {
+      return isHorizontal_;
+    }
+
+    private void initFields() {
+      uuid_ = 0L;
+      eDeviceType_ = com.texaspoker.moment.TexasPokerCommon.DEVICE_TYPE.DEVICE_TYPE_All;
+      strSysVersion_ = "";
+      strPhoneLanguage_ = "";
+      iLanguageType_ = 0;
+      iAppType_ = 0;
+      isHorizontal_ = 0;
+    }
+    private byte memoizedIsInitialized = -1;
+    public final boolean isInitialized() {
+      byte isInitialized = memoizedIsInitialized;
+      if (isInitialized == 1) return true;
+      if (isInitialized == 0) return false;
+
+      if (!hasUuid()) {
+        memoizedIsInitialized = 0;
+        return false;
+      }
+      memoizedIsInitialized = 1;
+      return true;
+    }
+
+    public void writeTo(com.google.protobuf.CodedOutputStream output)
+                        throws java.io.IOException {
+      getSerializedSize();
+      if (((bitField0_ & 0x00000001) == 0x00000001)) {
+        output.writeInt64(1, uuid_);
+      }
+      if (((bitField0_ & 0x00000002) == 0x00000002)) {
+        output.writeEnum(2, eDeviceType_.getNumber());
+      }
+      if (((bitField0_ & 0x00000004) == 0x00000004)) {
+        output.writeBytes(3, getStrSysVersionBytes());
+      }
+      if (((bitField0_ & 0x00000008) == 0x00000008)) {
+        output.writeBytes(4, getStrPhoneLanguageBytes());
+      }
+      if (((bitField0_ & 0x00000010) == 0x00000010)) {
+        output.writeInt32(5, iLanguageType_);
+      }
+      if (((bitField0_ & 0x00000020) == 0x00000020)) {
+        output.writeInt32(6, iAppType_);
+      }
+      if (((bitField0_ & 0x00000040) == 0x00000040)) {
+        output.writeInt32(7, isHorizontal_);
+      }
+      getUnknownFields().writeTo(output);
+    }
+
+    private int memoizedSerializedSize = -1;
+    public int getSerializedSize() {
+      int size = memoizedSerializedSize;
+      if (size != -1) return size;
+
+      size = 0;
+      if (((bitField0_ & 0x00000001) == 0x00000001)) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeInt64Size(1, uuid_);
+      }
+      if (((bitField0_ & 0x00000002) == 0x00000002)) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeEnumSize(2, eDeviceType_.getNumber());
+      }
+      if (((bitField0_ & 0x00000004) == 0x00000004)) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeBytesSize(3, getStrSysVersionBytes());
+      }
+      if (((bitField0_ & 0x00000008) == 0x00000008)) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeBytesSize(4, getStrPhoneLanguageBytes());
+      }
+      if (((bitField0_ & 0x00000010) == 0x00000010)) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeInt32Size(5, iLanguageType_);
+      }
+      if (((bitField0_ & 0x00000020) == 0x00000020)) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeInt32Size(6, iAppType_);
+      }
+      if (((bitField0_ & 0x00000040) == 0x00000040)) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeInt32Size(7, isHorizontal_);
+      }
+      size += getUnknownFields().getSerializedSize();
+      memoizedSerializedSize = size;
+      return size;
+    }
+
+    private static final long serialVersionUID = 0L;
+    @java.lang.Override
+    protected java.lang.Object writeReplace()
+        throws java.io.ObjectStreamException {
+      return super.writeReplace();
+    }
+
+    public static com.texaspoker.moment.TexasPokerCowBoy.CSCowboyHorizontalScreenLog parseFrom(
+        com.google.protobuf.ByteString data)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data);
+    }
+    public static com.texaspoker.moment.TexasPokerCowBoy.CSCowboyHorizontalScreenLog parseFrom(
+        com.google.protobuf.ByteString data,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data, extensionRegistry);
+    }
+    public static com.texaspoker.moment.TexasPokerCowBoy.CSCowboyHorizontalScreenLog parseFrom(byte[] data)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data);
+    }
+    public static com.texaspoker.moment.TexasPokerCowBoy.CSCowboyHorizontalScreenLog parseFrom(
+        byte[] data,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data, extensionRegistry);
+    }
+    public static com.texaspoker.moment.TexasPokerCowBoy.CSCowboyHorizontalScreenLog parseFrom(java.io.InputStream input)
+        throws java.io.IOException {
+      return PARSER.parseFrom(input);
+    }
+    public static com.texaspoker.moment.TexasPokerCowBoy.CSCowboyHorizontalScreenLog parseFrom(
+        java.io.InputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws java.io.IOException {
+      return PARSER.parseFrom(input, extensionRegistry);
+    }
+    public static com.texaspoker.moment.TexasPokerCowBoy.CSCowboyHorizontalScreenLog parseDelimitedFrom(java.io.InputStream input)
+        throws java.io.IOException {
+      return PARSER.parseDelimitedFrom(input);
+    }
+    public static com.texaspoker.moment.TexasPokerCowBoy.CSCowboyHorizontalScreenLog parseDelimitedFrom(
+        java.io.InputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws java.io.IOException {
+      return PARSER.parseDelimitedFrom(input, extensionRegistry);
+    }
+    public static com.texaspoker.moment.TexasPokerCowBoy.CSCowboyHorizontalScreenLog parseFrom(
+        com.google.protobuf.CodedInputStream input)
+        throws java.io.IOException {
+      return PARSER.parseFrom(input);
+    }
+    public static com.texaspoker.moment.TexasPokerCowBoy.CSCowboyHorizontalScreenLog parseFrom(
+        com.google.protobuf.CodedInputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws java.io.IOException {
+      return PARSER.parseFrom(input, extensionRegistry);
+    }
+
+    public static Builder newBuilder() { return Builder.create(); }
+    public Builder newBuilderForType() { return newBuilder(); }
+    public static Builder newBuilder(com.texaspoker.moment.TexasPokerCowBoy.CSCowboyHorizontalScreenLog prototype) {
+      return newBuilder().mergeFrom(prototype);
+    }
+    public Builder toBuilder() { return newBuilder(this); }
+
+    @java.lang.Override
+    protected Builder newBuilderForType(
+        com.google.protobuf.GeneratedMessage.BuilderParent parent) {
+      Builder builder = new Builder(parent);
+      return builder;
+    }
+    /**
+     * Protobuf type {@code texaspoker.CSCowboyHorizontalScreenLog}
+     */
+    public static final class Builder extends
+        com.google.protobuf.GeneratedMessage.Builder<Builder> implements
+        // @@protoc_insertion_point(builder_implements:texaspoker.CSCowboyHorizontalScreenLog)
+        com.texaspoker.moment.TexasPokerCowBoy.CSCowboyHorizontalScreenLogOrBuilder {
+      public static final com.google.protobuf.Descriptors.Descriptor
+          getDescriptor() {
+        return com.texaspoker.moment.TexasPokerCowBoy.internal_static_texaspoker_CSCowboyHorizontalScreenLog_descriptor;
+      }
+
+      protected com.google.protobuf.GeneratedMessage.FieldAccessorTable
+          internalGetFieldAccessorTable() {
+        return com.texaspoker.moment.TexasPokerCowBoy.internal_static_texaspoker_CSCowboyHorizontalScreenLog_fieldAccessorTable
+            .ensureFieldAccessorsInitialized(
+                com.texaspoker.moment.TexasPokerCowBoy.CSCowboyHorizontalScreenLog.class, com.texaspoker.moment.TexasPokerCowBoy.CSCowboyHorizontalScreenLog.Builder.class);
+      }
+
+      // Construct using com.texaspoker.moment.TexasPokerCowBoy.CSCowboyHorizontalScreenLog.newBuilder()
+      private Builder() {
+        maybeForceBuilderInitialization();
+      }
+
+      private Builder(
+          com.google.protobuf.GeneratedMessage.BuilderParent parent) {
+        super(parent);
+        maybeForceBuilderInitialization();
+      }
+      private void maybeForceBuilderInitialization() {
+        if (com.google.protobuf.GeneratedMessage.alwaysUseFieldBuilders) {
+        }
+      }
+      private static Builder create() {
+        return new Builder();
+      }
+
+      public Builder clear() {
+        super.clear();
+        uuid_ = 0L;
+        bitField0_ = (bitField0_ & ~0x00000001);
+        eDeviceType_ = com.texaspoker.moment.TexasPokerCommon.DEVICE_TYPE.DEVICE_TYPE_All;
+        bitField0_ = (bitField0_ & ~0x00000002);
+        strSysVersion_ = "";
+        bitField0_ = (bitField0_ & ~0x00000004);
+        strPhoneLanguage_ = "";
+        bitField0_ = (bitField0_ & ~0x00000008);
+        iLanguageType_ = 0;
+        bitField0_ = (bitField0_ & ~0x00000010);
+        iAppType_ = 0;
+        bitField0_ = (bitField0_ & ~0x00000020);
+        isHorizontal_ = 0;
+        bitField0_ = (bitField0_ & ~0x00000040);
+        return this;
+      }
+
+      public Builder clone() {
+        return create().mergeFrom(buildPartial());
+      }
+
+      public com.google.protobuf.Descriptors.Descriptor
+          getDescriptorForType() {
+        return com.texaspoker.moment.TexasPokerCowBoy.internal_static_texaspoker_CSCowboyHorizontalScreenLog_descriptor;
+      }
+
+      public com.texaspoker.moment.TexasPokerCowBoy.CSCowboyHorizontalScreenLog getDefaultInstanceForType() {
+        return com.texaspoker.moment.TexasPokerCowBoy.CSCowboyHorizontalScreenLog.getDefaultInstance();
+      }
+
+      public com.texaspoker.moment.TexasPokerCowBoy.CSCowboyHorizontalScreenLog build() {
+        com.texaspoker.moment.TexasPokerCowBoy.CSCowboyHorizontalScreenLog result = buildPartial();
+        if (!result.isInitialized()) {
+          throw newUninitializedMessageException(result);
+        }
+        return result;
+      }
+
+      public com.texaspoker.moment.TexasPokerCowBoy.CSCowboyHorizontalScreenLog buildPartial() {
+        com.texaspoker.moment.TexasPokerCowBoy.CSCowboyHorizontalScreenLog result = new com.texaspoker.moment.TexasPokerCowBoy.CSCowboyHorizontalScreenLog(this);
+        int from_bitField0_ = bitField0_;
+        int to_bitField0_ = 0;
+        if (((from_bitField0_ & 0x00000001) == 0x00000001)) {
+          to_bitField0_ |= 0x00000001;
+        }
+        result.uuid_ = uuid_;
+        if (((from_bitField0_ & 0x00000002) == 0x00000002)) {
+          to_bitField0_ |= 0x00000002;
+        }
+        result.eDeviceType_ = eDeviceType_;
+        if (((from_bitField0_ & 0x00000004) == 0x00000004)) {
+          to_bitField0_ |= 0x00000004;
+        }
+        result.strSysVersion_ = strSysVersion_;
+        if (((from_bitField0_ & 0x00000008) == 0x00000008)) {
+          to_bitField0_ |= 0x00000008;
+        }
+        result.strPhoneLanguage_ = strPhoneLanguage_;
+        if (((from_bitField0_ & 0x00000010) == 0x00000010)) {
+          to_bitField0_ |= 0x00000010;
+        }
+        result.iLanguageType_ = iLanguageType_;
+        if (((from_bitField0_ & 0x00000020) == 0x00000020)) {
+          to_bitField0_ |= 0x00000020;
+        }
+        result.iAppType_ = iAppType_;
+        if (((from_bitField0_ & 0x00000040) == 0x00000040)) {
+          to_bitField0_ |= 0x00000040;
+        }
+        result.isHorizontal_ = isHorizontal_;
+        result.bitField0_ = to_bitField0_;
+        onBuilt();
+        return result;
+      }
+
+      public Builder mergeFrom(com.google.protobuf.Message other) {
+        if (other instanceof com.texaspoker.moment.TexasPokerCowBoy.CSCowboyHorizontalScreenLog) {
+          return mergeFrom((com.texaspoker.moment.TexasPokerCowBoy.CSCowboyHorizontalScreenLog)other);
+        } else {
+          super.mergeFrom(other);
+          return this;
+        }
+      }
+
+      public Builder mergeFrom(com.texaspoker.moment.TexasPokerCowBoy.CSCowboyHorizontalScreenLog other) {
+        if (other == com.texaspoker.moment.TexasPokerCowBoy.CSCowboyHorizontalScreenLog.getDefaultInstance()) return this;
+        if (other.hasUuid()) {
+          setUuid(other.getUuid());
+        }
+        if (other.hasEDeviceType()) {
+          setEDeviceType(other.getEDeviceType());
+        }
+        if (other.hasStrSysVersion()) {
+          bitField0_ |= 0x00000004;
+          strSysVersion_ = other.strSysVersion_;
+          onChanged();
+        }
+        if (other.hasStrPhoneLanguage()) {
+          bitField0_ |= 0x00000008;
+          strPhoneLanguage_ = other.strPhoneLanguage_;
+          onChanged();
+        }
+        if (other.hasILanguageType()) {
+          setILanguageType(other.getILanguageType());
+        }
+        if (other.hasIAppType()) {
+          setIAppType(other.getIAppType());
+        }
+        if (other.hasIsHorizontal()) {
+          setIsHorizontal(other.getIsHorizontal());
+        }
+        this.mergeUnknownFields(other.getUnknownFields());
+        return this;
+      }
+
+      public final boolean isInitialized() {
+        if (!hasUuid()) {
+          
+          return false;
+        }
+        return true;
+      }
+
+      public Builder mergeFrom(
+          com.google.protobuf.CodedInputStream input,
+          com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+          throws java.io.IOException {
+        com.texaspoker.moment.TexasPokerCowBoy.CSCowboyHorizontalScreenLog parsedMessage = null;
+        try {
+          parsedMessage = PARSER.parsePartialFrom(input, extensionRegistry);
+        } catch (com.google.protobuf.InvalidProtocolBufferException e) {
+          parsedMessage = (com.texaspoker.moment.TexasPokerCowBoy.CSCowboyHorizontalScreenLog) e.getUnfinishedMessage();
+          throw e;
+        } finally {
+          if (parsedMessage != null) {
+            mergeFrom(parsedMessage);
+          }
+        }
+        return this;
+      }
+      private int bitField0_;
+
+      private long uuid_ ;
+      /**
+       * <code>required int64 uuid = 1;</code>
+       */
+      public boolean hasUuid() {
+        return ((bitField0_ & 0x00000001) == 0x00000001);
+      }
+      /**
+       * <code>required int64 uuid = 1;</code>
+       */
+      public long getUuid() {
+        return uuid_;
+      }
+      /**
+       * <code>required int64 uuid = 1;</code>
+       */
+      public Builder setUuid(long value) {
+        bitField0_ |= 0x00000001;
+        uuid_ = value;
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>required int64 uuid = 1;</code>
+       */
+      public Builder clearUuid() {
+        bitField0_ = (bitField0_ & ~0x00000001);
+        uuid_ = 0L;
+        onChanged();
+        return this;
+      }
+
+      private com.texaspoker.moment.TexasPokerCommon.DEVICE_TYPE eDeviceType_ = com.texaspoker.moment.TexasPokerCommon.DEVICE_TYPE.DEVICE_TYPE_All;
+      /**
+       * <code>optional .texaspoker.DEVICE_TYPE eDeviceType = 2;</code>
+       *
+       * <pre>
+       *用户设备类型
+       * </pre>
+       */
+      public boolean hasEDeviceType() {
+        return ((bitField0_ & 0x00000002) == 0x00000002);
+      }
+      /**
+       * <code>optional .texaspoker.DEVICE_TYPE eDeviceType = 2;</code>
+       *
+       * <pre>
+       *用户设备类型
+       * </pre>
+       */
+      public com.texaspoker.moment.TexasPokerCommon.DEVICE_TYPE getEDeviceType() {
+        return eDeviceType_;
+      }
+      /**
+       * <code>optional .texaspoker.DEVICE_TYPE eDeviceType = 2;</code>
+       *
+       * <pre>
+       *用户设备类型
+       * </pre>
+       */
+      public Builder setEDeviceType(com.texaspoker.moment.TexasPokerCommon.DEVICE_TYPE value) {
+        if (value == null) {
+          throw new NullPointerException();
+        }
+        bitField0_ |= 0x00000002;
+        eDeviceType_ = value;
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>optional .texaspoker.DEVICE_TYPE eDeviceType = 2;</code>
+       *
+       * <pre>
+       *用户设备类型
+       * </pre>
+       */
+      public Builder clearEDeviceType() {
+        bitField0_ = (bitField0_ & ~0x00000002);
+        eDeviceType_ = com.texaspoker.moment.TexasPokerCommon.DEVICE_TYPE.DEVICE_TYPE_All;
+        onChanged();
+        return this;
+      }
+
+      private java.lang.Object strSysVersion_ = "";
+      /**
+       * <code>optional string strSysVersion = 3;</code>
+       *
+       * <pre>
+       *用户版本号
+       * </pre>
+       */
+      public boolean hasStrSysVersion() {
+        return ((bitField0_ & 0x00000004) == 0x00000004);
+      }
+      /**
+       * <code>optional string strSysVersion = 3;</code>
+       *
+       * <pre>
+       *用户版本号
+       * </pre>
+       */
+      public java.lang.String getStrSysVersion() {
+        java.lang.Object ref = strSysVersion_;
+        if (!(ref instanceof java.lang.String)) {
+          com.google.protobuf.ByteString bs =
+              (com.google.protobuf.ByteString) ref;
+          java.lang.String s = bs.toStringUtf8();
+          if (bs.isValidUtf8()) {
+            strSysVersion_ = s;
+          }
+          return s;
+        } else {
+          return (java.lang.String) ref;
+        }
+      }
+      /**
+       * <code>optional string strSysVersion = 3;</code>
+       *
+       * <pre>
+       *用户版本号
+       * </pre>
+       */
+      public com.google.protobuf.ByteString
+          getStrSysVersionBytes() {
+        java.lang.Object ref = strSysVersion_;
+        if (ref instanceof String) {
+          com.google.protobuf.ByteString b = 
+              com.google.protobuf.ByteString.copyFromUtf8(
+                  (java.lang.String) ref);
+          strSysVersion_ = b;
+          return b;
+        } else {
+          return (com.google.protobuf.ByteString) ref;
+        }
+      }
+      /**
+       * <code>optional string strSysVersion = 3;</code>
+       *
+       * <pre>
+       *用户版本号
+       * </pre>
+       */
+      public Builder setStrSysVersion(
+          java.lang.String value) {
+        if (value == null) {
+    throw new NullPointerException();
+  }
+  bitField0_ |= 0x00000004;
+        strSysVersion_ = value;
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>optional string strSysVersion = 3;</code>
+       *
+       * <pre>
+       *用户版本号
+       * </pre>
+       */
+      public Builder clearStrSysVersion() {
+        bitField0_ = (bitField0_ & ~0x00000004);
+        strSysVersion_ = getDefaultInstance().getStrSysVersion();
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>optional string strSysVersion = 3;</code>
+       *
+       * <pre>
+       *用户版本号
+       * </pre>
+       */
+      public Builder setStrSysVersionBytes(
+          com.google.protobuf.ByteString value) {
+        if (value == null) {
+    throw new NullPointerException();
+  }
+  bitField0_ |= 0x00000004;
+        strSysVersion_ = value;
+        onChanged();
+        return this;
+      }
+
+      private java.lang.Object strPhoneLanguage_ = "";
+      /**
+       * <code>optional string strPhoneLanguage = 4;</code>
+       *
+       * <pre>
+       *系统语言
+       * </pre>
+       */
+      public boolean hasStrPhoneLanguage() {
+        return ((bitField0_ & 0x00000008) == 0x00000008);
+      }
+      /**
+       * <code>optional string strPhoneLanguage = 4;</code>
+       *
+       * <pre>
+       *系统语言
+       * </pre>
+       */
+      public java.lang.String getStrPhoneLanguage() {
+        java.lang.Object ref = strPhoneLanguage_;
+        if (!(ref instanceof java.lang.String)) {
+          com.google.protobuf.ByteString bs =
+              (com.google.protobuf.ByteString) ref;
+          java.lang.String s = bs.toStringUtf8();
+          if (bs.isValidUtf8()) {
+            strPhoneLanguage_ = s;
+          }
+          return s;
+        } else {
+          return (java.lang.String) ref;
+        }
+      }
+      /**
+       * <code>optional string strPhoneLanguage = 4;</code>
+       *
+       * <pre>
+       *系统语言
+       * </pre>
+       */
+      public com.google.protobuf.ByteString
+          getStrPhoneLanguageBytes() {
+        java.lang.Object ref = strPhoneLanguage_;
+        if (ref instanceof String) {
+          com.google.protobuf.ByteString b = 
+              com.google.protobuf.ByteString.copyFromUtf8(
+                  (java.lang.String) ref);
+          strPhoneLanguage_ = b;
+          return b;
+        } else {
+          return (com.google.protobuf.ByteString) ref;
+        }
+      }
+      /**
+       * <code>optional string strPhoneLanguage = 4;</code>
+       *
+       * <pre>
+       *系统语言
+       * </pre>
+       */
+      public Builder setStrPhoneLanguage(
+          java.lang.String value) {
+        if (value == null) {
+    throw new NullPointerException();
+  }
+  bitField0_ |= 0x00000008;
+        strPhoneLanguage_ = value;
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>optional string strPhoneLanguage = 4;</code>
+       *
+       * <pre>
+       *系统语言
+       * </pre>
+       */
+      public Builder clearStrPhoneLanguage() {
+        bitField0_ = (bitField0_ & ~0x00000008);
+        strPhoneLanguage_ = getDefaultInstance().getStrPhoneLanguage();
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>optional string strPhoneLanguage = 4;</code>
+       *
+       * <pre>
+       *系统语言
+       * </pre>
+       */
+      public Builder setStrPhoneLanguageBytes(
+          com.google.protobuf.ByteString value) {
+        if (value == null) {
+    throw new NullPointerException();
+  }
+  bitField0_ |= 0x00000008;
+        strPhoneLanguage_ = value;
+        onChanged();
+        return this;
+      }
+
+      private int iLanguageType_ ;
+      /**
+       * <code>optional int32 iLanguageType = 5;</code>
+       *
+       * <pre>
+       *用户使用的语言包
+       * </pre>
+       */
+      public boolean hasILanguageType() {
+        return ((bitField0_ & 0x00000010) == 0x00000010);
+      }
+      /**
+       * <code>optional int32 iLanguageType = 5;</code>
+       *
+       * <pre>
+       *用户使用的语言包
+       * </pre>
+       */
+      public int getILanguageType() {
+        return iLanguageType_;
+      }
+      /**
+       * <code>optional int32 iLanguageType = 5;</code>
+       *
+       * <pre>
+       *用户使用的语言包
+       * </pre>
+       */
+      public Builder setILanguageType(int value) {
+        bitField0_ |= 0x00000010;
+        iLanguageType_ = value;
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>optional int32 iLanguageType = 5;</code>
+       *
+       * <pre>
+       *用户使用的语言包
+       * </pre>
+       */
+      public Builder clearILanguageType() {
+        bitField0_ = (bitField0_ & ~0x00000010);
+        iLanguageType_ = 0;
+        onChanged();
+        return this;
+      }
+
+      private int iAppType_ ;
+      /**
+       * <code>optional int32 iAppType = 6;</code>
+       */
+      public boolean hasIAppType() {
+        return ((bitField0_ & 0x00000020) == 0x00000020);
+      }
+      /**
+       * <code>optional int32 iAppType = 6;</code>
+       */
+      public int getIAppType() {
+        return iAppType_;
+      }
+      /**
+       * <code>optional int32 iAppType = 6;</code>
+       */
+      public Builder setIAppType(int value) {
+        bitField0_ |= 0x00000020;
+        iAppType_ = value;
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>optional int32 iAppType = 6;</code>
+       */
+      public Builder clearIAppType() {
+        bitField0_ = (bitField0_ & ~0x00000020);
+        iAppType_ = 0;
+        onChanged();
+        return this;
+      }
+
+      private int isHorizontal_ ;
+      /**
+       * <code>optional int32 isHorizontal = 7;</code>
+       *
+       * <pre>
+       *是否横屏 0：横屏 1：竖屏
+       * </pre>
+       */
+      public boolean hasIsHorizontal() {
+        return ((bitField0_ & 0x00000040) == 0x00000040);
+      }
+      /**
+       * <code>optional int32 isHorizontal = 7;</code>
+       *
+       * <pre>
+       *是否横屏 0：横屏 1：竖屏
+       * </pre>
+       */
+      public int getIsHorizontal() {
+        return isHorizontal_;
+      }
+      /**
+       * <code>optional int32 isHorizontal = 7;</code>
+       *
+       * <pre>
+       *是否横屏 0：横屏 1：竖屏
+       * </pre>
+       */
+      public Builder setIsHorizontal(int value) {
+        bitField0_ |= 0x00000040;
+        isHorizontal_ = value;
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>optional int32 isHorizontal = 7;</code>
+       *
+       * <pre>
+       *是否横屏 0：横屏 1：竖屏
+       * </pre>
+       */
+      public Builder clearIsHorizontal() {
+        bitField0_ = (bitField0_ & ~0x00000040);
+        isHorizontal_ = 0;
+        onChanged();
+        return this;
+      }
+
+      // @@protoc_insertion_point(builder_scope:texaspoker.CSCowboyHorizontalScreenLog)
+    }
+
+    static {
+      defaultInstance = new CSCowboyHorizontalScreenLog(true);
+      defaultInstance.initFields();
+    }
+
+    // @@protoc_insertion_point(class_scope:texaspoker.CSCowboyHorizontalScreenLog)
+  }
+
+  public interface SCCowboyHorizontalScreenLogRspOrBuilder extends
+      // @@protoc_insertion_point(interface_extends:texaspoker.SCCowboyHorizontalScreenLogRsp)
+      com.google.protobuf.MessageOrBuilder {
+
+    /**
+     * <code>required .texaspoker.ERROR_CODE_TYPE eErrCode = 1;</code>
+     */
+    boolean hasEErrCode();
+    /**
+     * <code>required .texaspoker.ERROR_CODE_TYPE eErrCode = 1;</code>
+     */
+    com.texaspoker.moment.TexasPokerCommon.ERROR_CODE_TYPE getEErrCode();
+  }
+  /**
+   * Protobuf type {@code texaspoker.SCCowboyHorizontalScreenLogRsp}
+   */
+  public static final class SCCowboyHorizontalScreenLogRsp extends
+      com.google.protobuf.GeneratedMessage implements
+      // @@protoc_insertion_point(message_implements:texaspoker.SCCowboyHorizontalScreenLogRsp)
+      SCCowboyHorizontalScreenLogRspOrBuilder {
+    // Use SCCowboyHorizontalScreenLogRsp.newBuilder() to construct.
+    private SCCowboyHorizontalScreenLogRsp(com.google.protobuf.GeneratedMessage.Builder<?> builder) {
+      super(builder);
+      this.unknownFields = builder.getUnknownFields();
+    }
+    private SCCowboyHorizontalScreenLogRsp(boolean noInit) { this.unknownFields = com.google.protobuf.UnknownFieldSet.getDefaultInstance(); }
+
+    private static final SCCowboyHorizontalScreenLogRsp defaultInstance;
+    public static SCCowboyHorizontalScreenLogRsp getDefaultInstance() {
+      return defaultInstance;
+    }
+
+    public SCCowboyHorizontalScreenLogRsp getDefaultInstanceForType() {
+      return defaultInstance;
+    }
+
+    private final com.google.protobuf.UnknownFieldSet unknownFields;
+    @java.lang.Override
+    public final com.google.protobuf.UnknownFieldSet
+        getUnknownFields() {
+      return this.unknownFields;
+    }
+    private SCCowboyHorizontalScreenLogRsp(
+        com.google.protobuf.CodedInputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      initFields();
+      int mutable_bitField0_ = 0;
+      com.google.protobuf.UnknownFieldSet.Builder unknownFields =
+          com.google.protobuf.UnknownFieldSet.newBuilder();
+      try {
+        boolean done = false;
+        while (!done) {
+          int tag = input.readTag();
+          switch (tag) {
+            case 0:
+              done = true;
+              break;
+            default: {
+              if (!parseUnknownField(input, unknownFields,
+                                     extensionRegistry, tag)) {
+                done = true;
+              }
+              break;
+            }
+            case 8: {
+              int rawValue = input.readEnum();
+              com.texaspoker.moment.TexasPokerCommon.ERROR_CODE_TYPE value = com.texaspoker.moment.TexasPokerCommon.ERROR_CODE_TYPE.valueOf(rawValue);
+              if (value == null) {
+                unknownFields.mergeVarintField(1, rawValue);
+              } else {
+                bitField0_ |= 0x00000001;
+                eErrCode_ = value;
+              }
+              break;
+            }
+          }
+        }
+      } catch (com.google.protobuf.InvalidProtocolBufferException e) {
+        throw e.setUnfinishedMessage(this);
+      } catch (java.io.IOException e) {
+        throw new com.google.protobuf.InvalidProtocolBufferException(
+            e.getMessage()).setUnfinishedMessage(this);
+      } finally {
+        this.unknownFields = unknownFields.build();
+        makeExtensionsImmutable();
+      }
+    }
+    public static final com.google.protobuf.Descriptors.Descriptor
+        getDescriptor() {
+      return com.texaspoker.moment.TexasPokerCowBoy.internal_static_texaspoker_SCCowboyHorizontalScreenLogRsp_descriptor;
+    }
+
+    protected com.google.protobuf.GeneratedMessage.FieldAccessorTable
+        internalGetFieldAccessorTable() {
+      return com.texaspoker.moment.TexasPokerCowBoy.internal_static_texaspoker_SCCowboyHorizontalScreenLogRsp_fieldAccessorTable
+          .ensureFieldAccessorsInitialized(
+              com.texaspoker.moment.TexasPokerCowBoy.SCCowboyHorizontalScreenLogRsp.class, com.texaspoker.moment.TexasPokerCowBoy.SCCowboyHorizontalScreenLogRsp.Builder.class);
+    }
+
+    public static com.google.protobuf.Parser<SCCowboyHorizontalScreenLogRsp> PARSER =
+        new com.google.protobuf.AbstractParser<SCCowboyHorizontalScreenLogRsp>() {
+      public SCCowboyHorizontalScreenLogRsp parsePartialFrom(
+          com.google.protobuf.CodedInputStream input,
+          com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+          throws com.google.protobuf.InvalidProtocolBufferException {
+        return new SCCowboyHorizontalScreenLogRsp(input, extensionRegistry);
+      }
+    };
+
+    @java.lang.Override
+    public com.google.protobuf.Parser<SCCowboyHorizontalScreenLogRsp> getParserForType() {
+      return PARSER;
+    }
+
+    private int bitField0_;
+    public static final int EERRCODE_FIELD_NUMBER = 1;
+    private com.texaspoker.moment.TexasPokerCommon.ERROR_CODE_TYPE eErrCode_;
+    /**
+     * <code>required .texaspoker.ERROR_CODE_TYPE eErrCode = 1;</code>
+     */
+    public boolean hasEErrCode() {
+      return ((bitField0_ & 0x00000001) == 0x00000001);
+    }
+    /**
+     * <code>required .texaspoker.ERROR_CODE_TYPE eErrCode = 1;</code>
+     */
+    public com.texaspoker.moment.TexasPokerCommon.ERROR_CODE_TYPE getEErrCode() {
+      return eErrCode_;
+    }
+
+    private void initFields() {
+      eErrCode_ = com.texaspoker.moment.TexasPokerCommon.ERROR_CODE_TYPE.ERROR_CODE_TYPE_SUCCESS;
+    }
+    private byte memoizedIsInitialized = -1;
+    public final boolean isInitialized() {
+      byte isInitialized = memoizedIsInitialized;
+      if (isInitialized == 1) return true;
+      if (isInitialized == 0) return false;
+
+      if (!hasEErrCode()) {
+        memoizedIsInitialized = 0;
+        return false;
+      }
+      memoizedIsInitialized = 1;
+      return true;
+    }
+
+    public void writeTo(com.google.protobuf.CodedOutputStream output)
+                        throws java.io.IOException {
+      getSerializedSize();
+      if (((bitField0_ & 0x00000001) == 0x00000001)) {
+        output.writeEnum(1, eErrCode_.getNumber());
+      }
+      getUnknownFields().writeTo(output);
+    }
+
+    private int memoizedSerializedSize = -1;
+    public int getSerializedSize() {
+      int size = memoizedSerializedSize;
+      if (size != -1) return size;
+
+      size = 0;
+      if (((bitField0_ & 0x00000001) == 0x00000001)) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeEnumSize(1, eErrCode_.getNumber());
+      }
+      size += getUnknownFields().getSerializedSize();
+      memoizedSerializedSize = size;
+      return size;
+    }
+
+    private static final long serialVersionUID = 0L;
+    @java.lang.Override
+    protected java.lang.Object writeReplace()
+        throws java.io.ObjectStreamException {
+      return super.writeReplace();
+    }
+
+    public static com.texaspoker.moment.TexasPokerCowBoy.SCCowboyHorizontalScreenLogRsp parseFrom(
+        com.google.protobuf.ByteString data)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data);
+    }
+    public static com.texaspoker.moment.TexasPokerCowBoy.SCCowboyHorizontalScreenLogRsp parseFrom(
+        com.google.protobuf.ByteString data,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data, extensionRegistry);
+    }
+    public static com.texaspoker.moment.TexasPokerCowBoy.SCCowboyHorizontalScreenLogRsp parseFrom(byte[] data)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data);
+    }
+    public static com.texaspoker.moment.TexasPokerCowBoy.SCCowboyHorizontalScreenLogRsp parseFrom(
+        byte[] data,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data, extensionRegistry);
+    }
+    public static com.texaspoker.moment.TexasPokerCowBoy.SCCowboyHorizontalScreenLogRsp parseFrom(java.io.InputStream input)
+        throws java.io.IOException {
+      return PARSER.parseFrom(input);
+    }
+    public static com.texaspoker.moment.TexasPokerCowBoy.SCCowboyHorizontalScreenLogRsp parseFrom(
+        java.io.InputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws java.io.IOException {
+      return PARSER.parseFrom(input, extensionRegistry);
+    }
+    public static com.texaspoker.moment.TexasPokerCowBoy.SCCowboyHorizontalScreenLogRsp parseDelimitedFrom(java.io.InputStream input)
+        throws java.io.IOException {
+      return PARSER.parseDelimitedFrom(input);
+    }
+    public static com.texaspoker.moment.TexasPokerCowBoy.SCCowboyHorizontalScreenLogRsp parseDelimitedFrom(
+        java.io.InputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws java.io.IOException {
+      return PARSER.parseDelimitedFrom(input, extensionRegistry);
+    }
+    public static com.texaspoker.moment.TexasPokerCowBoy.SCCowboyHorizontalScreenLogRsp parseFrom(
+        com.google.protobuf.CodedInputStream input)
+        throws java.io.IOException {
+      return PARSER.parseFrom(input);
+    }
+    public static com.texaspoker.moment.TexasPokerCowBoy.SCCowboyHorizontalScreenLogRsp parseFrom(
+        com.google.protobuf.CodedInputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws java.io.IOException {
+      return PARSER.parseFrom(input, extensionRegistry);
+    }
+
+    public static Builder newBuilder() { return Builder.create(); }
+    public Builder newBuilderForType() { return newBuilder(); }
+    public static Builder newBuilder(com.texaspoker.moment.TexasPokerCowBoy.SCCowboyHorizontalScreenLogRsp prototype) {
+      return newBuilder().mergeFrom(prototype);
+    }
+    public Builder toBuilder() { return newBuilder(this); }
+
+    @java.lang.Override
+    protected Builder newBuilderForType(
+        com.google.protobuf.GeneratedMessage.BuilderParent parent) {
+      Builder builder = new Builder(parent);
+      return builder;
+    }
+    /**
+     * Protobuf type {@code texaspoker.SCCowboyHorizontalScreenLogRsp}
+     */
+    public static final class Builder extends
+        com.google.protobuf.GeneratedMessage.Builder<Builder> implements
+        // @@protoc_insertion_point(builder_implements:texaspoker.SCCowboyHorizontalScreenLogRsp)
+        com.texaspoker.moment.TexasPokerCowBoy.SCCowboyHorizontalScreenLogRspOrBuilder {
+      public static final com.google.protobuf.Descriptors.Descriptor
+          getDescriptor() {
+        return com.texaspoker.moment.TexasPokerCowBoy.internal_static_texaspoker_SCCowboyHorizontalScreenLogRsp_descriptor;
+      }
+
+      protected com.google.protobuf.GeneratedMessage.FieldAccessorTable
+          internalGetFieldAccessorTable() {
+        return com.texaspoker.moment.TexasPokerCowBoy.internal_static_texaspoker_SCCowboyHorizontalScreenLogRsp_fieldAccessorTable
+            .ensureFieldAccessorsInitialized(
+                com.texaspoker.moment.TexasPokerCowBoy.SCCowboyHorizontalScreenLogRsp.class, com.texaspoker.moment.TexasPokerCowBoy.SCCowboyHorizontalScreenLogRsp.Builder.class);
+      }
+
+      // Construct using com.texaspoker.moment.TexasPokerCowBoy.SCCowboyHorizontalScreenLogRsp.newBuilder()
+      private Builder() {
+        maybeForceBuilderInitialization();
+      }
+
+      private Builder(
+          com.google.protobuf.GeneratedMessage.BuilderParent parent) {
+        super(parent);
+        maybeForceBuilderInitialization();
+      }
+      private void maybeForceBuilderInitialization() {
+        if (com.google.protobuf.GeneratedMessage.alwaysUseFieldBuilders) {
+        }
+      }
+      private static Builder create() {
+        return new Builder();
+      }
+
+      public Builder clear() {
+        super.clear();
+        eErrCode_ = com.texaspoker.moment.TexasPokerCommon.ERROR_CODE_TYPE.ERROR_CODE_TYPE_SUCCESS;
+        bitField0_ = (bitField0_ & ~0x00000001);
+        return this;
+      }
+
+      public Builder clone() {
+        return create().mergeFrom(buildPartial());
+      }
+
+      public com.google.protobuf.Descriptors.Descriptor
+          getDescriptorForType() {
+        return com.texaspoker.moment.TexasPokerCowBoy.internal_static_texaspoker_SCCowboyHorizontalScreenLogRsp_descriptor;
+      }
+
+      public com.texaspoker.moment.TexasPokerCowBoy.SCCowboyHorizontalScreenLogRsp getDefaultInstanceForType() {
+        return com.texaspoker.moment.TexasPokerCowBoy.SCCowboyHorizontalScreenLogRsp.getDefaultInstance();
+      }
+
+      public com.texaspoker.moment.TexasPokerCowBoy.SCCowboyHorizontalScreenLogRsp build() {
+        com.texaspoker.moment.TexasPokerCowBoy.SCCowboyHorizontalScreenLogRsp result = buildPartial();
+        if (!result.isInitialized()) {
+          throw newUninitializedMessageException(result);
+        }
+        return result;
+      }
+
+      public com.texaspoker.moment.TexasPokerCowBoy.SCCowboyHorizontalScreenLogRsp buildPartial() {
+        com.texaspoker.moment.TexasPokerCowBoy.SCCowboyHorizontalScreenLogRsp result = new com.texaspoker.moment.TexasPokerCowBoy.SCCowboyHorizontalScreenLogRsp(this);
+        int from_bitField0_ = bitField0_;
+        int to_bitField0_ = 0;
+        if (((from_bitField0_ & 0x00000001) == 0x00000001)) {
+          to_bitField0_ |= 0x00000001;
+        }
+        result.eErrCode_ = eErrCode_;
+        result.bitField0_ = to_bitField0_;
+        onBuilt();
+        return result;
+      }
+
+      public Builder mergeFrom(com.google.protobuf.Message other) {
+        if (other instanceof com.texaspoker.moment.TexasPokerCowBoy.SCCowboyHorizontalScreenLogRsp) {
+          return mergeFrom((com.texaspoker.moment.TexasPokerCowBoy.SCCowboyHorizontalScreenLogRsp)other);
+        } else {
+          super.mergeFrom(other);
+          return this;
+        }
+      }
+
+      public Builder mergeFrom(com.texaspoker.moment.TexasPokerCowBoy.SCCowboyHorizontalScreenLogRsp other) {
+        if (other == com.texaspoker.moment.TexasPokerCowBoy.SCCowboyHorizontalScreenLogRsp.getDefaultInstance()) return this;
+        if (other.hasEErrCode()) {
+          setEErrCode(other.getEErrCode());
+        }
+        this.mergeUnknownFields(other.getUnknownFields());
+        return this;
+      }
+
+      public final boolean isInitialized() {
+        if (!hasEErrCode()) {
+          
+          return false;
+        }
+        return true;
+      }
+
+      public Builder mergeFrom(
+          com.google.protobuf.CodedInputStream input,
+          com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+          throws java.io.IOException {
+        com.texaspoker.moment.TexasPokerCowBoy.SCCowboyHorizontalScreenLogRsp parsedMessage = null;
+        try {
+          parsedMessage = PARSER.parsePartialFrom(input, extensionRegistry);
+        } catch (com.google.protobuf.InvalidProtocolBufferException e) {
+          parsedMessage = (com.texaspoker.moment.TexasPokerCowBoy.SCCowboyHorizontalScreenLogRsp) e.getUnfinishedMessage();
+          throw e;
+        } finally {
+          if (parsedMessage != null) {
+            mergeFrom(parsedMessage);
+          }
+        }
+        return this;
+      }
+      private int bitField0_;
+
+      private com.texaspoker.moment.TexasPokerCommon.ERROR_CODE_TYPE eErrCode_ = com.texaspoker.moment.TexasPokerCommon.ERROR_CODE_TYPE.ERROR_CODE_TYPE_SUCCESS;
+      /**
+       * <code>required .texaspoker.ERROR_CODE_TYPE eErrCode = 1;</code>
+       */
+      public boolean hasEErrCode() {
+        return ((bitField0_ & 0x00000001) == 0x00000001);
+      }
+      /**
+       * <code>required .texaspoker.ERROR_CODE_TYPE eErrCode = 1;</code>
+       */
+      public com.texaspoker.moment.TexasPokerCommon.ERROR_CODE_TYPE getEErrCode() {
+        return eErrCode_;
+      }
+      /**
+       * <code>required .texaspoker.ERROR_CODE_TYPE eErrCode = 1;</code>
+       */
+      public Builder setEErrCode(com.texaspoker.moment.TexasPokerCommon.ERROR_CODE_TYPE value) {
+        if (value == null) {
+          throw new NullPointerException();
+        }
+        bitField0_ |= 0x00000001;
+        eErrCode_ = value;
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>required .texaspoker.ERROR_CODE_TYPE eErrCode = 1;</code>
+       */
+      public Builder clearEErrCode() {
+        bitField0_ = (bitField0_ & ~0x00000001);
+        eErrCode_ = com.texaspoker.moment.TexasPokerCommon.ERROR_CODE_TYPE.ERROR_CODE_TYPE_SUCCESS;
+        onChanged();
+        return this;
+      }
+
+      // @@protoc_insertion_point(builder_scope:texaspoker.SCCowboyHorizontalScreenLogRsp)
+    }
+
+    static {
+      defaultInstance = new SCCowboyHorizontalScreenLogRsp(true);
+      defaultInstance.initFields();
+    }
+
+    // @@protoc_insertion_point(class_scope:texaspoker.SCCowboyHorizontalScreenLogRsp)
+  }
+
   private static final com.google.protobuf.Descriptors.Descriptor
     internal_static_texaspoker_CowBoyQuickGameRoomInfo_descriptor;
   private static
@@ -53218,6 +54864,16 @@ public final class TexasPokerCowBoy {
   private static
     com.google.protobuf.GeneratedMessage.FieldAccessorTable
       internal_static_texaspoker_SCCancelCowBoyGameRsp_fieldAccessorTable;
+  private static final com.google.protobuf.Descriptors.Descriptor
+    internal_static_texaspoker_CSCowboyHorizontalScreenLog_descriptor;
+  private static
+    com.google.protobuf.GeneratedMessage.FieldAccessorTable
+      internal_static_texaspoker_CSCowboyHorizontalScreenLog_fieldAccessorTable;
+  private static final com.google.protobuf.Descriptors.Descriptor
+    internal_static_texaspoker_SCCowboyHorizontalScreenLogRsp_descriptor;
+  private static
+    com.google.protobuf.GeneratedMessage.FieldAccessorTable
+      internal_static_texaspoker_SCCowboyHorizontalScreenLogRsp_fieldAccessorTable;
 
   public static com.google.protobuf.Descriptors.FileDescriptor
       getDescriptor() {
@@ -53435,31 +55091,39 @@ public final class TexasPokerCowBoy {
       "e\022\014\n\004uuid\030\001 \002(\003\022\023\n\013lGameRoomID\030\002 \002(\003\"[\n\025" +
       "SCCancelCowBoyGameRsp\022-\n\010eErrCode\030\001 \002(\0162" +
       "\033.texaspoker.ERROR_CODE_TYPE\022\023\n\013lGameRoo" +
-      "mID\030\002 \001(\003*\221\002\n\tCARD_TYPE\022\027\n\023CARD_TYPE_HIG" +
-      "H_CARD\020\001\022\026\n\022CARD_TYPE_ONE_PAIR\020\002\022\026\n\022CARD",
-      "_TYPE_TWO_PAIR\020\003\022\035\n\031CARD_TYPE_THREE_OF_A" +
-      "_KIND\020\004\022\026\n\022CARD_TYPE_STRAIGHT\020\005\022\023\n\017CARD_" +
-      "TYPE_FLUSH\020\006\022\030\n\024CARD_TYPE_FULL_HOUSE\020\007\022\034" +
-      "\n\030CARD_TYPE_FOUR_OF_A_KIND\020\010\022\034\n\030CARD_TYP" +
-      "E_STRAIGHT_FLUSH\020\t\022\031\n\025CARD_TYPE_ROYAL_FL" +
-      "USH\020\n*\240\001\n\016HAND_CARD_TYPE\022\030\n\024HAND_CARD_TY" +
-      "PE_FLUSH\020\001\022\033\n\027HAND_CARD_TYPE_STRAIGHT\020\002\022" +
-      "\027\n\023HAND_CARD_TYPE_PAIR\020\003\022!\n\035HAND_CARD_TY" +
-      "PE_FLUSH_STRAIGHT\020\004\022\033\n\027HAND_CARD_TYPE_PA" +
-      "IR_ACE\020\005*\304\003\n\nGAME_STATE\022\023\n\017GAME_STATE_WA",
-      "IT\020\001\022\030\n\024GAME_STATE_GAMESTART\020\002\022\026\n\022GAME_S" +
-      "TATE_PREFLOP\020\003\022\023\n\017GAME_STATE_FLOP\020\004\022\023\n\017G" +
-      "AME_STATE_TURN\020\005\022\024\n\020GAME_STATE_RIVER\020\006\022\025" +
-      "\n\021GAME_STATE_RESULT\020\007\022\027\n\023GAME_STATE_SHOW" +
-      "CARD\020\010\022\023\n\017GAME_STATE_OVER\020\t\022\032\n\026GAME_STAT" +
-      "E_GAMEPREPARE\020\n\022\023\n\017GAME_STATE_ANTE\020\013\022\027\n\023" +
-      "GAME_STATE_FLOP_ONE\020\014\022\027\n\023GAME_STATE_FLOP" +
-      "_TWO\020\r\022\031\n\025GAME_STATE_FLOP_THREE\020\016\022\030\n\024GAM" +
-      "E_STATE_CALL_BANK\020\017\022\030\n\024GAME_STATE_BANK_W" +
-      "AIT\020\020\022\026\n\022GAME_STATE_BETTING\020\021\022 \n\034GAME_ST",
-      "ATE_BANK_REFILL_CHIPS\020\022*4\n\tWIN_STATE\022\t\n\005" +
-      "DEUCE\020\001\022\017\n\013COW_BOY_WIN\020\002\022\013\n\007COW_WIN\020\003B)\n" +
-      "\025com.texaspoker.momentB\020TexasPokerCowBoy"
+      "mID\030\002 \001(\003\"\311\001\n\033CSCowboyHorizontalScreenLo" +
+      "g\022\014\n\004uuid\030\001 \002(\003\022,\n\013eDeviceType\030\002 \001(\0162\027.t",
+      "exaspoker.DEVICE_TYPE\022\025\n\rstrSysVersion\030\003" +
+      " \001(\t\022\030\n\020strPhoneLanguage\030\004 \001(\t\022\025\n\riLangu" +
+      "ageType\030\005 \001(\005\022\020\n\010iAppType\030\006 \001(\005\022\024\n\014isHor" +
+      "izontal\030\007 \001(\005\"O\n\036SCCowboyHorizontalScree" +
+      "nLogRsp\022-\n\010eErrCode\030\001 \002(\0162\033.texaspoker.E" +
+      "RROR_CODE_TYPE*\221\002\n\tCARD_TYPE\022\027\n\023CARD_TYP" +
+      "E_HIGH_CARD\020\001\022\026\n\022CARD_TYPE_ONE_PAIR\020\002\022\026\n" +
+      "\022CARD_TYPE_TWO_PAIR\020\003\022\035\n\031CARD_TYPE_THREE" +
+      "_OF_A_KIND\020\004\022\026\n\022CARD_TYPE_STRAIGHT\020\005\022\023\n\017" +
+      "CARD_TYPE_FLUSH\020\006\022\030\n\024CARD_TYPE_FULL_HOUS",
+      "E\020\007\022\034\n\030CARD_TYPE_FOUR_OF_A_KIND\020\010\022\034\n\030CAR" +
+      "D_TYPE_STRAIGHT_FLUSH\020\t\022\031\n\025CARD_TYPE_ROY" +
+      "AL_FLUSH\020\n*\240\001\n\016HAND_CARD_TYPE\022\030\n\024HAND_CA" +
+      "RD_TYPE_FLUSH\020\001\022\033\n\027HAND_CARD_TYPE_STRAIG" +
+      "HT\020\002\022\027\n\023HAND_CARD_TYPE_PAIR\020\003\022!\n\035HAND_CA" +
+      "RD_TYPE_FLUSH_STRAIGHT\020\004\022\033\n\027HAND_CARD_TY" +
+      "PE_PAIR_ACE\020\005*\304\003\n\nGAME_STATE\022\023\n\017GAME_STA" +
+      "TE_WAIT\020\001\022\030\n\024GAME_STATE_GAMESTART\020\002\022\026\n\022G" +
+      "AME_STATE_PREFLOP\020\003\022\023\n\017GAME_STATE_FLOP\020\004" +
+      "\022\023\n\017GAME_STATE_TURN\020\005\022\024\n\020GAME_STATE_RIVE",
+      "R\020\006\022\025\n\021GAME_STATE_RESULT\020\007\022\027\n\023GAME_STATE" +
+      "_SHOWCARD\020\010\022\023\n\017GAME_STATE_OVER\020\t\022\032\n\026GAME" +
+      "_STATE_GAMEPREPARE\020\n\022\023\n\017GAME_STATE_ANTE\020" +
+      "\013\022\027\n\023GAME_STATE_FLOP_ONE\020\014\022\027\n\023GAME_STATE" +
+      "_FLOP_TWO\020\r\022\031\n\025GAME_STATE_FLOP_THREE\020\016\022\030" +
+      "\n\024GAME_STATE_CALL_BANK\020\017\022\030\n\024GAME_STATE_B" +
+      "ANK_WAIT\020\020\022\026\n\022GAME_STATE_BETTING\020\021\022 \n\034GA" +
+      "ME_STATE_BANK_REFILL_CHIPS\020\022*4\n\tWIN_STAT" +
+      "E\022\t\n\005DEUCE\020\001\022\017\n\013COW_BOY_WIN\020\002\022\013\n\007COW_WIN" +
+      "\020\003B)\n\025com.texaspoker.momentB\020TexasPokerC",
+      "owBoy"
     };
     com.google.protobuf.Descriptors.FileDescriptor.InternalDescriptorAssigner assigner =
         new com.google.protobuf.Descriptors.FileDescriptor.    InternalDescriptorAssigner() {
@@ -53799,6 +55463,18 @@ public final class TexasPokerCowBoy {
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_texaspoker_SCCancelCowBoyGameRsp_descriptor,
         new java.lang.String[] { "EErrCode", "LGameRoomID", });
+    internal_static_texaspoker_CSCowboyHorizontalScreenLog_descriptor =
+      getDescriptor().getMessageTypes().get(54);
+    internal_static_texaspoker_CSCowboyHorizontalScreenLog_fieldAccessorTable = new
+      com.google.protobuf.GeneratedMessage.FieldAccessorTable(
+        internal_static_texaspoker_CSCowboyHorizontalScreenLog_descriptor,
+        new java.lang.String[] { "Uuid", "EDeviceType", "StrSysVersion", "StrPhoneLanguage", "ILanguageType", "IAppType", "IsHorizontal", });
+    internal_static_texaspoker_SCCowboyHorizontalScreenLogRsp_descriptor =
+      getDescriptor().getMessageTypes().get(55);
+    internal_static_texaspoker_SCCowboyHorizontalScreenLogRsp_fieldAccessorTable = new
+      com.google.protobuf.GeneratedMessage.FieldAccessorTable(
+        internal_static_texaspoker_SCCowboyHorizontalScreenLogRsp_descriptor,
+        new java.lang.String[] { "EErrCode", });
     com.texaspoker.moment.TexasPokerCommon.getDescriptor();
     com.texaspoker.moment.TexasPoker.getDescriptor();
   }
