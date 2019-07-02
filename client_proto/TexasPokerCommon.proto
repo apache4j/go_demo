@@ -152,6 +152,7 @@ message PokerHistoryInfo{
 	optional string sPokerHistoryAnonymousName=22;           //匿名情况下牌局名称
     optional int32 iCreditType=23;                           //0:非联盟币局1:联盟币局
     optional int32 bForceShowCards=24;                       //强制亮牌
+    optional int32 bOmaFive = 25 ;                           //是否奥马哈5张模式 0不是 1 是
 };
 
 //收藏牌谱的信息
