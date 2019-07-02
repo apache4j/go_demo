@@ -4195,6 +4195,7 @@ static PokerProcessInfo* defaultPokerProcessInfoInstance = nil;
 @property (strong) NSString* sPokerHistoryAnonymousName;
 @property SInt32 iCreditType;
 @property SInt32 bForceShowCards;
+@property SInt32 bOmaFive;
 @end
 
 @implementation PokerHistoryInfo
@@ -4362,6 +4363,13 @@ static PokerProcessInfo* defaultPokerProcessInfoInstance = nil;
   hasBForceShowCards_ = !!value_;
 }
 @synthesize bForceShowCards;
+- (BOOL) hasBOmaFive {
+  return !!hasBOmaFive_;
+}
+- (void) setHasBOmaFive:(BOOL) value_ {
+  hasBOmaFive_ = !!value_;
+}
+@synthesize bOmaFive;
 - (id) init {
   if ((self = [super init])) {
     self.lSaveUuid = 0L;
@@ -4387,6 +4395,7 @@ static PokerProcessInfo* defaultPokerProcessInfoInstance = nil;
     self.sPokerHistoryAnonymousName = @"";
     self.iCreditType = 0;
     self.bForceShowCards = 0;
+    self.bOmaFive = 0;
   }
   return self;
 }
@@ -4512,6 +4521,9 @@ static PokerHistoryInfo* defaultPokerHistoryInfoInstance = nil;
   if (self.hasBForceShowCards) {
     [output writeInt32:24 value:self.bForceShowCards];
   }
+  if (self.hasBOmaFive) {
+    [output writeInt32:25 value:self.bOmaFive];
+  }
   [self.unknownFields writeToCodedOutputStream:output];
 }
 - (SInt32) serializedSize {
@@ -4599,6 +4611,9 @@ static PokerHistoryInfo* defaultPokerHistoryInfoInstance = nil;
   }
   if (self.hasBForceShowCards) {
     size_ += computeInt32Size(24, self.bForceShowCards);
+  }
+  if (self.hasBOmaFive) {
+    size_ += computeInt32Size(25, self.bOmaFive);
   }
   size_ += self.unknownFields.serializedSize;
   memoizedSerializedSize = size_;
@@ -4707,6 +4722,9 @@ static PokerHistoryInfo* defaultPokerHistoryInfoInstance = nil;
   if (self.hasBForceShowCards) {
     [output appendFormat:@"%@%@: %@\n", indent, @"bForceShowCards", [NSNumber numberWithInteger:self.bForceShowCards]];
   }
+  if (self.hasBOmaFive) {
+    [output appendFormat:@"%@%@: %@\n", indent, @"bOmaFive", [NSNumber numberWithInteger:self.bOmaFive]];
+  }
   [self.unknownFields writeDescriptionTo:output withIndent:indent];
 }
 - (BOOL) isEqual:(id)other {
@@ -4765,6 +4783,8 @@ static PokerHistoryInfo* defaultPokerHistoryInfoInstance = nil;
       (!self.hasICreditType || self.iCreditType == otherMessage.iCreditType) &&
       self.hasBForceShowCards == otherMessage.hasBForceShowCards &&
       (!self.hasBForceShowCards || self.bForceShowCards == otherMessage.bForceShowCards) &&
+      self.hasBOmaFive == otherMessage.hasBOmaFive &&
+      (!self.hasBOmaFive || self.bOmaFive == otherMessage.bOmaFive) &&
       (self.unknownFields == otherMessage.unknownFields || (self.unknownFields != nil && [self.unknownFields isEqual:otherMessage.unknownFields]));
 }
 - (NSUInteger) hash {
@@ -4840,6 +4860,9 @@ static PokerHistoryInfo* defaultPokerHistoryInfoInstance = nil;
   }
   if (self.hasBForceShowCards) {
     hashCode = hashCode * 31 + [[NSNumber numberWithInteger:self.bForceShowCards] hash];
+  }
+  if (self.hasBOmaFive) {
+    hashCode = hashCode * 31 + [[NSNumber numberWithInteger:self.bOmaFive] hash];
   }
   hashCode = hashCode * 31 + [self.unknownFields hash];
   return hashCode;
@@ -4960,6 +4983,9 @@ static PokerHistoryInfo* defaultPokerHistoryInfoInstance = nil;
   if (other.hasBForceShowCards) {
     [self setBForceShowCards:other.bForceShowCards];
   }
+  if (other.hasBOmaFive) {
+    [self setBOmaFive:other.bOmaFive];
+  }
   [self mergeUnknownFields:other.unknownFields];
   return self;
 }
@@ -5075,6 +5101,10 @@ static PokerHistoryInfo* defaultPokerHistoryInfoInstance = nil;
       }
       case 192: {
         [self setBForceShowCards:[input readInt32]];
+        break;
+      }
+      case 200: {
+        [self setBOmaFive:[input readInt32]];
         break;
       }
     }
@@ -5471,6 +5501,22 @@ static PokerHistoryInfo* defaultPokerHistoryInfoInstance = nil;
 - (PokerHistoryInfoBuilder*) clearBForceShowCards {
   result.hasBForceShowCards = NO;
   result.bForceShowCards = 0;
+  return self;
+}
+- (BOOL) hasBOmaFive {
+  return result.hasBOmaFive;
+}
+- (SInt32) bOmaFive {
+  return result.bOmaFive;
+}
+- (PokerHistoryInfoBuilder*) setBOmaFive:(SInt32) value {
+  result.hasBOmaFive = YES;
+  result.bOmaFive = value;
+  return self;
+}
+- (PokerHistoryInfoBuilder*) clearBOmaFive {
+  result.hasBOmaFive = NO;
+  result.bOmaFive = 0;
   return self;
 }
 @end
