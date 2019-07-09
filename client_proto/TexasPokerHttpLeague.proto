@@ -51,6 +51,7 @@ message CSCreateLeague{
     required int64 uuid=1;                                      //创建者uuid
     required int64 lClubID=2;                                   //创建者所属俱乐部
     required string sLeagueName=3;                              //联盟名称
+    optional int32 iType = 4;                                   //0 普通联盟 1授信联盟
 };
 
 message SCCreateLeagueRsp{

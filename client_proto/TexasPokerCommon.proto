@@ -1000,7 +1000,17 @@ message CrbGameRoomSetting {
     optional int32 iMinDealerBuyinMultiple = 5 ;                // 庄家最小带入倍数，庄家最小带入为该倍数乘以玩家一倍计分牌
     optional int32 iMaxDealerBuyinMultiple = 6 ;                // 庄家最大带入倍数，庄家最大带入为该倍数乘以玩家一倍计分牌
     repeated int32 vRoomSeats = 7;                              // 牌桌人数列表，该字段暂时不用
-    repeated CrbFeeSetting vCrbFeeSettings = 8;                 // 收费标准，及最大下注列表                
+    repeated CrbFeeSetting vCrbFeeSettings = 8;                 // 收费标准，及最大下注列表 
+
+    repeated  CrbNewSetting vCrbNewSetting = 9;                 //新版加勒比设置 三个档位
+}
+
+
+message CrbNewSetting{
+    optional int64 lMinBets = 1;                 //区间 最小下注
+    optional int64 lMaxBets = 2;                 //区间 最大下注 
+    optional int32 iMinDealerBuyin = 4;          //庄家最小带入 
+    optional int32 iMinPlayerBuyin = 4;          //玩家最小带入      
 }
 
 
