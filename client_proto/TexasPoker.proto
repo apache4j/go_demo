@@ -370,7 +370,7 @@ message GlobalDefaultSettingInfoNet
 
 message LeagueLevelSetting{
     optional int32 iLevel=1;                                //等级
-    optional long64 lCoin=2;                                //钻石
+    optional int64 lCoin=2;                                //钻石
 }
 
 
