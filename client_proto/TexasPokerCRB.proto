@@ -58,7 +58,7 @@ message CrbUserGameInfoNet {
     optional int64 lTotalBetStacks = 38;                    // 玩家下注总数量,记录到账单
     optional int64 lTotalRaiseStacks= 39;                   // 玩家加注总数量,记录到账单
     optional int64 lLastBet = 40;                           // 玩家上手下注值 新版使用
-    optional int3  bClosePot = 41;                          // 是否关闭彩池默认下注 新版使用
+    optional int32 bClosePot = 41;                          // 是否关闭彩池默认下注 新版使用
 
 };
 
