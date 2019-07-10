@@ -57,6 +57,9 @@ message CrbUserGameInfoNet {
     optional int32 bInPreBuyIn = 37;                        // 闲是否处于不足最低入局分而补分的状态  闲家买入不需要等待时间
     optional int64 lTotalBetStacks = 38;                    // 玩家下注总数量,记录到账单
     optional int64 lTotalRaiseStacks= 39;                   // 玩家加注总数量,记录到账单
+    optional int64 lLastBet = 40;                           // 玩家上手下注值 新版使用
+    optional int3  bClosePot = 41;                          // 是否关闭彩池默认下注 新版使用
+
 };
 
 
@@ -90,6 +93,7 @@ enum CRB_GAME_ACT_TYPE{
     CRB_GAME_ACT_TYPE_RAISE = 3;    //加注
     CRB_GAME_ACT_TYPE_NEW_BET =4;    //新版下注
     CRB_GAME_ACT_TYPE_NEW_BET_CONFIRM=5; //新版下注确认
+    CRB_GAME_ACT_TYPE_NEW_SET_POT = 6;   //新版彩池开关 默认开
 };
 
 
