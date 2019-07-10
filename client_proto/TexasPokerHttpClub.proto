@@ -837,3 +837,24 @@ message SCAddCreditLeagueCoinResponse {
     optional int64  lDiamonds=6;                   //增加后用户钻石余额
 }
 
+
+
+message CSUpdateLeagueLevel{
+    required int64 lLeagueID = 1;            //联盟id
+    required int64 lUuid=2;              
+    optional int32 iLevel = 3;               //升到几级         
+}
+
+message SCUpdateLeagueLevelRsp{
+    required ERROR_CODE_TYPE eErrCode = 1;                   // 错误码
+    optional int64 lLeagueID = 1;                           //联盟id
+    optional int64 lUuid=2;                             
+    optional int32 iLevel = 3;                              //升到几级   
+}
+
+
+
+
+
+
+
