@@ -88,6 +88,8 @@ enum CRB_GAME_ACT_TYPE{
     CRB_GAME_ACT_TYPE_BET = 1;      //下注
     CRB_GAME_ACT_TYPE_FOLD = 2;     //弃牌
     CRB_GAME_ACT_TYPE_RAISE = 3;    //加注
+    CRB_GAME_ACT_TYPE_NEW_BET =4;    //新版下注
+    CRB_GAME_ACT_TYPE_NEW_BET_CONFIRM=5; //新版下注确认
 };
 
 

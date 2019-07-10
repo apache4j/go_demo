@@ -848,6 +848,8 @@ message CrbGameRoomBaseInfo {
     optional int32 bPaidStart = 38;                             // 是否付费开局，默认0是不付费，1付费
     optional int32 bCredit=39;                                  // 默认为0,非授信牌局 1授信牌局
     optional int32 iSeatFeeRate=40;                             // 座位消耗 10000倍,收10%手续费，则传值1000
+
+    optional int64 lDealerBuyin = 41;                            //加勒比新版 创建房间时 庄家买入上传
 }
 
 // 牛仔的房间基本信息，该结构体内的信息创建后基本不会改变或只会改一次
