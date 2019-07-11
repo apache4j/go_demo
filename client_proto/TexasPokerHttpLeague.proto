@@ -200,12 +200,13 @@ message SCUpdateLeagueLevelRsp{
 
 message CSGetLeagueLevel{
     required int64 uuid=1;                                        //要增加的用户的uuid
-    required int64 lLeagueID=3;                                   //要增加上限的联盟ID
+    required int64 lLeagueID=2;                                   //要增加上限的联盟ID
 }
 
 message SCGetLeagueLevelRsp{
     required ERROR_CODE_TYPE eErrCode=1;
     optional int64 lLevel = 2;                                   //联盟的等级
+    optional int64 lLeagueID=3;    
 }
 
 
