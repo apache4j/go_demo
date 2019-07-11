@@ -2412,14 +2412,18 @@ BOOL INSURANCE_STATUSIsValidValue(INSURANCE_STATUS value);
 @interface LeagueLevelSetting : PBGeneratedMessage {
 @private
   BOOL hasLCoin_:1;
+  BOOL hasLMemberNum_:1;
   BOOL hasILevel_:1;
   SInt64 lCoin;
+  SInt64 lMemberNum;
   SInt32 iLevel;
 }
 - (BOOL) hasILevel;
 - (BOOL) hasLCoin;
+- (BOOL) hasLMemberNum;
 @property (readonly) SInt32 iLevel;
 @property (readonly) SInt64 lCoin;
+@property (readonly) SInt64 lMemberNum;
 
 + (LeagueLevelSetting*) defaultInstance;
 - (LeagueLevelSetting*) defaultInstance;
@@ -2465,6 +2469,11 @@ BOOL INSURANCE_STATUSIsValidValue(INSURANCE_STATUS value);
 - (SInt64) lCoin;
 - (LeagueLevelSettingBuilder*) setLCoin:(SInt64) value;
 - (LeagueLevelSettingBuilder*) clearLCoin;
+
+- (BOOL) hasLMemberNum;
+- (SInt64) lMemberNum;
+- (LeagueLevelSettingBuilder*) setLMemberNum:(SInt64) value;
+- (LeagueLevelSettingBuilder*) clearLMemberNum;
 @end
 
 @interface CSRegister : PBGeneratedMessage {

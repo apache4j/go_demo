@@ -988,6 +988,7 @@ typedef enum {
   CRB_GAME_ACT_TYPECrbGameActTypeNewBet = 4,
   CRB_GAME_ACT_TYPECrbGameActTypeNewBetConfirm = 5,
   CRB_GAME_ACT_TYPECrbGameActTypeNewSetPot = 6,
+  CRB_GAME_ACT_TYPECrbGameActTypeNewRebet = 7,
 } CRB_GAME_ACT_TYPE;
 
 BOOL CRB_GAME_ACT_TYPEIsValidValue(CRB_GAME_ACT_TYPE value);

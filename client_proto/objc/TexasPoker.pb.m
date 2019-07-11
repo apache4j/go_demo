@@ -6648,6 +6648,7 @@ static GlobalDefaultSettingInfoNet* defaultGlobalDefaultSettingInfoNetInstance =
 @interface LeagueLevelSetting ()
 @property SInt32 iLevel;
 @property SInt64 lCoin;
+@property SInt64 lMemberNum;
 @end
 
 @implementation LeagueLevelSetting
@@ -6666,10 +6667,18 @@ static GlobalDefaultSettingInfoNet* defaultGlobalDefaultSettingInfoNetInstance =
   hasLCoin_ = !!value_;
 }
 @synthesize lCoin;
+- (BOOL) hasLMemberNum {
+  return !!hasLMemberNum_;
+}
+- (void) setHasLMemberNum:(BOOL) value_ {
+  hasLMemberNum_ = !!value_;
+}
+@synthesize lMemberNum;
 - (id) init {
   if ((self = [super init])) {
     self.iLevel = 0;
     self.lCoin = 0L;
+    self.lMemberNum = 0L;
   }
   return self;
 }
@@ -6695,6 +6704,9 @@ static LeagueLevelSetting* defaultLeagueLevelSettingInstance = nil;
   if (self.hasLCoin) {
     [output writeInt64:2 value:self.lCoin];
   }
+  if (self.hasLMemberNum) {
+    [output writeInt64:3 value:self.lMemberNum];
+  }
   [self.unknownFields writeToCodedOutputStream:output];
 }
 - (SInt32) serializedSize {
@@ -6709,6 +6721,9 @@ static LeagueLevelSetting* defaultLeagueLevelSettingInstance = nil;
   }
   if (self.hasLCoin) {
     size_ += computeInt64Size(2, self.lCoin);
+  }
+  if (self.hasLMemberNum) {
+    size_ += computeInt64Size(3, self.lMemberNum);
   }
   size_ += self.unknownFields.serializedSize;
   memoizedSerializedSize = size_;
@@ -6751,6 +6766,9 @@ static LeagueLevelSetting* defaultLeagueLevelSettingInstance = nil;
   if (self.hasLCoin) {
     [output appendFormat:@"%@%@: %@\n", indent, @"lCoin", [NSNumber numberWithLongLong:self.lCoin]];
   }
+  if (self.hasLMemberNum) {
+    [output appendFormat:@"%@%@: %@\n", indent, @"lMemberNum", [NSNumber numberWithLongLong:self.lMemberNum]];
+  }
   [self.unknownFields writeDescriptionTo:output withIndent:indent];
 }
 - (BOOL) isEqual:(id)other {
@@ -6766,6 +6784,8 @@ static LeagueLevelSetting* defaultLeagueLevelSettingInstance = nil;
       (!self.hasILevel || self.iLevel == otherMessage.iLevel) &&
       self.hasLCoin == otherMessage.hasLCoin &&
       (!self.hasLCoin || self.lCoin == otherMessage.lCoin) &&
+      self.hasLMemberNum == otherMessage.hasLMemberNum &&
+      (!self.hasLMemberNum || self.lMemberNum == otherMessage.lMemberNum) &&
       (self.unknownFields == otherMessage.unknownFields || (self.unknownFields != nil && [self.unknownFields isEqual:otherMessage.unknownFields]));
 }
 - (NSUInteger) hash {
@@ -6775,6 +6795,9 @@ static LeagueLevelSetting* defaultLeagueLevelSettingInstance = nil;
   }
   if (self.hasLCoin) {
     hashCode = hashCode * 31 + [[NSNumber numberWithLongLong:self.lCoin] hash];
+  }
+  if (self.hasLMemberNum) {
+    hashCode = hashCode * 31 + [[NSNumber numberWithLongLong:self.lMemberNum] hash];
   }
   hashCode = hashCode * 31 + [self.unknownFields hash];
   return hashCode;
@@ -6825,6 +6848,9 @@ static LeagueLevelSetting* defaultLeagueLevelSettingInstance = nil;
   if (other.hasLCoin) {
     [self setLCoin:other.lCoin];
   }
+  if (other.hasLMemberNum) {
+    [self setLMemberNum:other.lMemberNum];
+  }
   [self mergeUnknownFields:other.unknownFields];
   return self;
 }
@@ -6852,6 +6878,10 @@ static LeagueLevelSetting* defaultLeagueLevelSettingInstance = nil;
       }
       case 16: {
         [self setLCoin:[input readInt64]];
+        break;
+      }
+      case 24: {
+        [self setLMemberNum:[input readInt64]];
         break;
       }
     }
@@ -6887,6 +6917,22 @@ static LeagueLevelSetting* defaultLeagueLevelSettingInstance = nil;
 - (LeagueLevelSettingBuilder*) clearLCoin {
   result.hasLCoin = NO;
   result.lCoin = 0L;
+  return self;
+}
+- (BOOL) hasLMemberNum {
+  return result.hasLMemberNum;
+}
+- (SInt64) lMemberNum {
+  return result.lMemberNum;
+}
+- (LeagueLevelSettingBuilder*) setLMemberNum:(SInt64) value {
+  result.hasLMemberNum = YES;
+  result.lMemberNum = value;
+  return self;
+}
+- (LeagueLevelSettingBuilder*) clearLMemberNum {
+  result.hasLMemberNum = NO;
+  result.lMemberNum = 0L;
   return self;
 }
 @end

@@ -7589,6 +7589,1251 @@ static SCAddLeagueMaxMemberRsp* defaultSCAddLeagueMaxMemberRspInstance = nil;
 }
 @end
 
+@interface CSUpdateLeagueLevel ()
+@property SInt64 lLeagueId;
+@property SInt64 lUuid;
+@property SInt64 lClubId;
+@property SInt32 iLevel;
+@end
+
+@implementation CSUpdateLeagueLevel
+
+- (BOOL) hasLLeagueId {
+  return !!hasLLeagueId_;
+}
+- (void) setHasLLeagueId:(BOOL) value_ {
+  hasLLeagueId_ = !!value_;
+}
+@synthesize lLeagueId;
+- (BOOL) hasLUuid {
+  return !!hasLUuid_;
+}
+- (void) setHasLUuid:(BOOL) value_ {
+  hasLUuid_ = !!value_;
+}
+@synthesize lUuid;
+- (BOOL) hasLClubId {
+  return !!hasLClubId_;
+}
+- (void) setHasLClubId:(BOOL) value_ {
+  hasLClubId_ = !!value_;
+}
+@synthesize lClubId;
+- (BOOL) hasILevel {
+  return !!hasILevel_;
+}
+- (void) setHasILevel:(BOOL) value_ {
+  hasILevel_ = !!value_;
+}
+@synthesize iLevel;
+- (id) init {
+  if ((self = [super init])) {
+    self.lLeagueId = 0L;
+    self.lUuid = 0L;
+    self.lClubId = 0L;
+    self.iLevel = 0;
+  }
+  return self;
+}
+static CSUpdateLeagueLevel* defaultCSUpdateLeagueLevelInstance = nil;
++ (void) initialize {
+  if (self == [CSUpdateLeagueLevel class]) {
+    defaultCSUpdateLeagueLevelInstance = [[CSUpdateLeagueLevel alloc] init];
+  }
+}
++ (CSUpdateLeagueLevel*) defaultInstance {
+  return defaultCSUpdateLeagueLevelInstance;
+}
+- (CSUpdateLeagueLevel*) defaultInstance {
+  return defaultCSUpdateLeagueLevelInstance;
+}
+- (BOOL) isInitialized {
+  if (!self.hasLLeagueId) {
+    return NO;
+  }
+  if (!self.hasLUuid) {
+    return NO;
+  }
+  if (!self.hasLClubId) {
+    return NO;
+  }
+  return YES;
+}
+- (void) writeToCodedOutputStream:(PBCodedOutputStream*) output {
+  if (self.hasLLeagueId) {
+    [output writeInt64:1 value:self.lLeagueId];
+  }
+  if (self.hasLUuid) {
+    [output writeInt64:2 value:self.lUuid];
+  }
+  if (self.hasLClubId) {
+    [output writeInt64:3 value:self.lClubId];
+  }
+  if (self.hasILevel) {
+    [output writeInt32:4 value:self.iLevel];
+  }
+  [self.unknownFields writeToCodedOutputStream:output];
+}
+- (SInt32) serializedSize {
+  __block SInt32 size_ = memoizedSerializedSize;
+  if (size_ != -1) {
+    return size_;
+  }
+
+  size_ = 0;
+  if (self.hasLLeagueId) {
+    size_ += computeInt64Size(1, self.lLeagueId);
+  }
+  if (self.hasLUuid) {
+    size_ += computeInt64Size(2, self.lUuid);
+  }
+  if (self.hasLClubId) {
+    size_ += computeInt64Size(3, self.lClubId);
+  }
+  if (self.hasILevel) {
+    size_ += computeInt32Size(4, self.iLevel);
+  }
+  size_ += self.unknownFields.serializedSize;
+  memoizedSerializedSize = size_;
+  return size_;
+}
++ (CSUpdateLeagueLevel*) parseFromData:(NSData*) data {
+  return (CSUpdateLeagueLevel*)[[[CSUpdateLeagueLevel builder] mergeFromData:data] build];
+}
++ (CSUpdateLeagueLevel*) parseFromData:(NSData*) data extensionRegistry:(PBExtensionRegistry*) extensionRegistry {
+  return (CSUpdateLeagueLevel*)[[[CSUpdateLeagueLevel builder] mergeFromData:data extensionRegistry:extensionRegistry] build];
+}
++ (CSUpdateLeagueLevel*) parseFromInputStream:(NSInputStream*) input {
+  return (CSUpdateLeagueLevel*)[[[CSUpdateLeagueLevel builder] mergeFromInputStream:input] build];
+}
++ (CSUpdateLeagueLevel*) parseFromInputStream:(NSInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry {
+  return (CSUpdateLeagueLevel*)[[[CSUpdateLeagueLevel builder] mergeFromInputStream:input extensionRegistry:extensionRegistry] build];
+}
++ (CSUpdateLeagueLevel*) parseFromCodedInputStream:(PBCodedInputStream*) input {
+  return (CSUpdateLeagueLevel*)[[[CSUpdateLeagueLevel builder] mergeFromCodedInputStream:input] build];
+}
++ (CSUpdateLeagueLevel*) parseFromCodedInputStream:(PBCodedInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry {
+  return (CSUpdateLeagueLevel*)[[[CSUpdateLeagueLevel builder] mergeFromCodedInputStream:input extensionRegistry:extensionRegistry] build];
+}
++ (CSUpdateLeagueLevelBuilder*) builder {
+  return [[CSUpdateLeagueLevelBuilder alloc] init];
+}
++ (CSUpdateLeagueLevelBuilder*) builderWithPrototype:(CSUpdateLeagueLevel*) prototype {
+  return [[CSUpdateLeagueLevel builder] mergeFrom:prototype];
+}
+- (CSUpdateLeagueLevelBuilder*) builder {
+  return [CSUpdateLeagueLevel builder];
+}
+- (CSUpdateLeagueLevelBuilder*) toBuilder {
+  return [CSUpdateLeagueLevel builderWithPrototype:self];
+}
+- (void) writeDescriptionTo:(NSMutableString*) output withIndent:(NSString*) indent {
+  if (self.hasLLeagueId) {
+    [output appendFormat:@"%@%@: %@\n", indent, @"lLeagueId", [NSNumber numberWithLongLong:self.lLeagueId]];
+  }
+  if (self.hasLUuid) {
+    [output appendFormat:@"%@%@: %@\n", indent, @"lUuid", [NSNumber numberWithLongLong:self.lUuid]];
+  }
+  if (self.hasLClubId) {
+    [output appendFormat:@"%@%@: %@\n", indent, @"lClubId", [NSNumber numberWithLongLong:self.lClubId]];
+  }
+  if (self.hasILevel) {
+    [output appendFormat:@"%@%@: %@\n", indent, @"iLevel", [NSNumber numberWithInteger:self.iLevel]];
+  }
+  [self.unknownFields writeDescriptionTo:output withIndent:indent];
+}
+- (BOOL) isEqual:(id)other {
+  if (other == self) {
+    return YES;
+  }
+  if (![other isKindOfClass:[CSUpdateLeagueLevel class]]) {
+    return NO;
+  }
+  CSUpdateLeagueLevel *otherMessage = other;
+  return
+      self.hasLLeagueId == otherMessage.hasLLeagueId &&
+      (!self.hasLLeagueId || self.lLeagueId == otherMessage.lLeagueId) &&
+      self.hasLUuid == otherMessage.hasLUuid &&
+      (!self.hasLUuid || self.lUuid == otherMessage.lUuid) &&
+      self.hasLClubId == otherMessage.hasLClubId &&
+      (!self.hasLClubId || self.lClubId == otherMessage.lClubId) &&
+      self.hasILevel == otherMessage.hasILevel &&
+      (!self.hasILevel || self.iLevel == otherMessage.iLevel) &&
+      (self.unknownFields == otherMessage.unknownFields || (self.unknownFields != nil && [self.unknownFields isEqual:otherMessage.unknownFields]));
+}
+- (NSUInteger) hash {
+  __block NSUInteger hashCode = 7;
+  if (self.hasLLeagueId) {
+    hashCode = hashCode * 31 + [[NSNumber numberWithLongLong:self.lLeagueId] hash];
+  }
+  if (self.hasLUuid) {
+    hashCode = hashCode * 31 + [[NSNumber numberWithLongLong:self.lUuid] hash];
+  }
+  if (self.hasLClubId) {
+    hashCode = hashCode * 31 + [[NSNumber numberWithLongLong:self.lClubId] hash];
+  }
+  if (self.hasILevel) {
+    hashCode = hashCode * 31 + [[NSNumber numberWithInteger:self.iLevel] hash];
+  }
+  hashCode = hashCode * 31 + [self.unknownFields hash];
+  return hashCode;
+}
+@end
+
+@interface CSUpdateLeagueLevelBuilder()
+@property (strong) CSUpdateLeagueLevel* result;
+@end
+
+@implementation CSUpdateLeagueLevelBuilder
+@synthesize result;
+- (id) init {
+  if ((self = [super init])) {
+    self.result = [[CSUpdateLeagueLevel alloc] init];
+  }
+  return self;
+}
+- (PBGeneratedMessage*) internalGetResult {
+  return result;
+}
+- (CSUpdateLeagueLevelBuilder*) clear {
+  self.result = [[CSUpdateLeagueLevel alloc] init];
+  return self;
+}
+- (CSUpdateLeagueLevelBuilder*) clone {
+  return [CSUpdateLeagueLevel builderWithPrototype:result];
+}
+- (CSUpdateLeagueLevel*) defaultInstance {
+  return [CSUpdateLeagueLevel defaultInstance];
+}
+- (CSUpdateLeagueLevel*) build {
+  [self checkInitialized];
+  return [self buildPartial];
+}
+- (CSUpdateLeagueLevel*) buildPartial {
+  CSUpdateLeagueLevel* returnMe = result;
+  self.result = nil;
+  return returnMe;
+}
+- (CSUpdateLeagueLevelBuilder*) mergeFrom:(CSUpdateLeagueLevel*) other {
+  if (other == [CSUpdateLeagueLevel defaultInstance]) {
+    return self;
+  }
+  if (other.hasLLeagueId) {
+    [self setLLeagueId:other.lLeagueId];
+  }
+  if (other.hasLUuid) {
+    [self setLUuid:other.lUuid];
+  }
+  if (other.hasLClubId) {
+    [self setLClubId:other.lClubId];
+  }
+  if (other.hasILevel) {
+    [self setILevel:other.iLevel];
+  }
+  [self mergeUnknownFields:other.unknownFields];
+  return self;
+}
+- (CSUpdateLeagueLevelBuilder*) mergeFromCodedInputStream:(PBCodedInputStream*) input {
+  return [self mergeFromCodedInputStream:input extensionRegistry:[PBExtensionRegistry emptyRegistry]];
+}
+- (CSUpdateLeagueLevelBuilder*) mergeFromCodedInputStream:(PBCodedInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry {
+  PBUnknownFieldSetBuilder* unknownFields = [PBUnknownFieldSet builderWithUnknownFields:self.unknownFields];
+  while (YES) {
+    SInt32 tag = [input readTag];
+    switch (tag) {
+      case 0:
+        [self setUnknownFields:[unknownFields build]];
+        return self;
+      default: {
+        if (![self parseUnknownField:input unknownFields:unknownFields extensionRegistry:extensionRegistry tag:tag]) {
+          [self setUnknownFields:[unknownFields build]];
+          return self;
+        }
+        break;
+      }
+      case 8: {
+        [self setLLeagueId:[input readInt64]];
+        break;
+      }
+      case 16: {
+        [self setLUuid:[input readInt64]];
+        break;
+      }
+      case 24: {
+        [self setLClubId:[input readInt64]];
+        break;
+      }
+      case 32: {
+        [self setILevel:[input readInt32]];
+        break;
+      }
+    }
+  }
+}
+- (BOOL) hasLLeagueId {
+  return result.hasLLeagueId;
+}
+- (SInt64) lLeagueId {
+  return result.lLeagueId;
+}
+- (CSUpdateLeagueLevelBuilder*) setLLeagueId:(SInt64) value {
+  result.hasLLeagueId = YES;
+  result.lLeagueId = value;
+  return self;
+}
+- (CSUpdateLeagueLevelBuilder*) clearLLeagueId {
+  result.hasLLeagueId = NO;
+  result.lLeagueId = 0L;
+  return self;
+}
+- (BOOL) hasLUuid {
+  return result.hasLUuid;
+}
+- (SInt64) lUuid {
+  return result.lUuid;
+}
+- (CSUpdateLeagueLevelBuilder*) setLUuid:(SInt64) value {
+  result.hasLUuid = YES;
+  result.lUuid = value;
+  return self;
+}
+- (CSUpdateLeagueLevelBuilder*) clearLUuid {
+  result.hasLUuid = NO;
+  result.lUuid = 0L;
+  return self;
+}
+- (BOOL) hasLClubId {
+  return result.hasLClubId;
+}
+- (SInt64) lClubId {
+  return result.lClubId;
+}
+- (CSUpdateLeagueLevelBuilder*) setLClubId:(SInt64) value {
+  result.hasLClubId = YES;
+  result.lClubId = value;
+  return self;
+}
+- (CSUpdateLeagueLevelBuilder*) clearLClubId {
+  result.hasLClubId = NO;
+  result.lClubId = 0L;
+  return self;
+}
+- (BOOL) hasILevel {
+  return result.hasILevel;
+}
+- (SInt32) iLevel {
+  return result.iLevel;
+}
+- (CSUpdateLeagueLevelBuilder*) setILevel:(SInt32) value {
+  result.hasILevel = YES;
+  result.iLevel = value;
+  return self;
+}
+- (CSUpdateLeagueLevelBuilder*) clearILevel {
+  result.hasILevel = NO;
+  result.iLevel = 0;
+  return self;
+}
+@end
+
+@interface SCUpdateLeagueLevelRsp ()
+@property ERROR_CODE_TYPE eErrCode;
+@property SInt64 lLeagueId;
+@property SInt64 lUuid;
+@property SInt64 lClubId;
+@property SInt32 iLevel;
+@end
+
+@implementation SCUpdateLeagueLevelRsp
+
+- (BOOL) hasEErrCode {
+  return !!hasEErrCode_;
+}
+- (void) setHasEErrCode:(BOOL) value_ {
+  hasEErrCode_ = !!value_;
+}
+@synthesize eErrCode;
+- (BOOL) hasLLeagueId {
+  return !!hasLLeagueId_;
+}
+- (void) setHasLLeagueId:(BOOL) value_ {
+  hasLLeagueId_ = !!value_;
+}
+@synthesize lLeagueId;
+- (BOOL) hasLUuid {
+  return !!hasLUuid_;
+}
+- (void) setHasLUuid:(BOOL) value_ {
+  hasLUuid_ = !!value_;
+}
+@synthesize lUuid;
+- (BOOL) hasLClubId {
+  return !!hasLClubId_;
+}
+- (void) setHasLClubId:(BOOL) value_ {
+  hasLClubId_ = !!value_;
+}
+@synthesize lClubId;
+- (BOOL) hasILevel {
+  return !!hasILevel_;
+}
+- (void) setHasILevel:(BOOL) value_ {
+  hasILevel_ = !!value_;
+}
+@synthesize iLevel;
+- (id) init {
+  if ((self = [super init])) {
+    self.eErrCode = ERROR_CODE_TYPEErrorCodeTypeSuccess;
+    self.lLeagueId = 0L;
+    self.lUuid = 0L;
+    self.lClubId = 0L;
+    self.iLevel = 0;
+  }
+  return self;
+}
+static SCUpdateLeagueLevelRsp* defaultSCUpdateLeagueLevelRspInstance = nil;
++ (void) initialize {
+  if (self == [SCUpdateLeagueLevelRsp class]) {
+    defaultSCUpdateLeagueLevelRspInstance = [[SCUpdateLeagueLevelRsp alloc] init];
+  }
+}
++ (SCUpdateLeagueLevelRsp*) defaultInstance {
+  return defaultSCUpdateLeagueLevelRspInstance;
+}
+- (SCUpdateLeagueLevelRsp*) defaultInstance {
+  return defaultSCUpdateLeagueLevelRspInstance;
+}
+- (BOOL) isInitialized {
+  if (!self.hasEErrCode) {
+    return NO;
+  }
+  return YES;
+}
+- (void) writeToCodedOutputStream:(PBCodedOutputStream*) output {
+  if (self.hasEErrCode) {
+    [output writeEnum:1 value:self.eErrCode];
+  }
+  if (self.hasLLeagueId) {
+    [output writeInt64:2 value:self.lLeagueId];
+  }
+  if (self.hasLUuid) {
+    [output writeInt64:3 value:self.lUuid];
+  }
+  if (self.hasLClubId) {
+    [output writeInt64:4 value:self.lClubId];
+  }
+  if (self.hasILevel) {
+    [output writeInt32:5 value:self.iLevel];
+  }
+  [self.unknownFields writeToCodedOutputStream:output];
+}
+- (SInt32) serializedSize {
+  __block SInt32 size_ = memoizedSerializedSize;
+  if (size_ != -1) {
+    return size_;
+  }
+
+  size_ = 0;
+  if (self.hasEErrCode) {
+    size_ += computeEnumSize(1, self.eErrCode);
+  }
+  if (self.hasLLeagueId) {
+    size_ += computeInt64Size(2, self.lLeagueId);
+  }
+  if (self.hasLUuid) {
+    size_ += computeInt64Size(3, self.lUuid);
+  }
+  if (self.hasLClubId) {
+    size_ += computeInt64Size(4, self.lClubId);
+  }
+  if (self.hasILevel) {
+    size_ += computeInt32Size(5, self.iLevel);
+  }
+  size_ += self.unknownFields.serializedSize;
+  memoizedSerializedSize = size_;
+  return size_;
+}
++ (SCUpdateLeagueLevelRsp*) parseFromData:(NSData*) data {
+  return (SCUpdateLeagueLevelRsp*)[[[SCUpdateLeagueLevelRsp builder] mergeFromData:data] build];
+}
++ (SCUpdateLeagueLevelRsp*) parseFromData:(NSData*) data extensionRegistry:(PBExtensionRegistry*) extensionRegistry {
+  return (SCUpdateLeagueLevelRsp*)[[[SCUpdateLeagueLevelRsp builder] mergeFromData:data extensionRegistry:extensionRegistry] build];
+}
++ (SCUpdateLeagueLevelRsp*) parseFromInputStream:(NSInputStream*) input {
+  return (SCUpdateLeagueLevelRsp*)[[[SCUpdateLeagueLevelRsp builder] mergeFromInputStream:input] build];
+}
++ (SCUpdateLeagueLevelRsp*) parseFromInputStream:(NSInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry {
+  return (SCUpdateLeagueLevelRsp*)[[[SCUpdateLeagueLevelRsp builder] mergeFromInputStream:input extensionRegistry:extensionRegistry] build];
+}
++ (SCUpdateLeagueLevelRsp*) parseFromCodedInputStream:(PBCodedInputStream*) input {
+  return (SCUpdateLeagueLevelRsp*)[[[SCUpdateLeagueLevelRsp builder] mergeFromCodedInputStream:input] build];
+}
++ (SCUpdateLeagueLevelRsp*) parseFromCodedInputStream:(PBCodedInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry {
+  return (SCUpdateLeagueLevelRsp*)[[[SCUpdateLeagueLevelRsp builder] mergeFromCodedInputStream:input extensionRegistry:extensionRegistry] build];
+}
++ (SCUpdateLeagueLevelRspBuilder*) builder {
+  return [[SCUpdateLeagueLevelRspBuilder alloc] init];
+}
++ (SCUpdateLeagueLevelRspBuilder*) builderWithPrototype:(SCUpdateLeagueLevelRsp*) prototype {
+  return [[SCUpdateLeagueLevelRsp builder] mergeFrom:prototype];
+}
+- (SCUpdateLeagueLevelRspBuilder*) builder {
+  return [SCUpdateLeagueLevelRsp builder];
+}
+- (SCUpdateLeagueLevelRspBuilder*) toBuilder {
+  return [SCUpdateLeagueLevelRsp builderWithPrototype:self];
+}
+- (void) writeDescriptionTo:(NSMutableString*) output withIndent:(NSString*) indent {
+  if (self.hasEErrCode) {
+    [output appendFormat:@"%@%@: %d\n", indent, @"eErrCode", self.eErrCode];
+  }
+  if (self.hasLLeagueId) {
+    [output appendFormat:@"%@%@: %@\n", indent, @"lLeagueId", [NSNumber numberWithLongLong:self.lLeagueId]];
+  }
+  if (self.hasLUuid) {
+    [output appendFormat:@"%@%@: %@\n", indent, @"lUuid", [NSNumber numberWithLongLong:self.lUuid]];
+  }
+  if (self.hasLClubId) {
+    [output appendFormat:@"%@%@: %@\n", indent, @"lClubId", [NSNumber numberWithLongLong:self.lClubId]];
+  }
+  if (self.hasILevel) {
+    [output appendFormat:@"%@%@: %@\n", indent, @"iLevel", [NSNumber numberWithInteger:self.iLevel]];
+  }
+  [self.unknownFields writeDescriptionTo:output withIndent:indent];
+}
+- (BOOL) isEqual:(id)other {
+  if (other == self) {
+    return YES;
+  }
+  if (![other isKindOfClass:[SCUpdateLeagueLevelRsp class]]) {
+    return NO;
+  }
+  SCUpdateLeagueLevelRsp *otherMessage = other;
+  return
+      self.hasEErrCode == otherMessage.hasEErrCode &&
+      (!self.hasEErrCode || self.eErrCode == otherMessage.eErrCode) &&
+      self.hasLLeagueId == otherMessage.hasLLeagueId &&
+      (!self.hasLLeagueId || self.lLeagueId == otherMessage.lLeagueId) &&
+      self.hasLUuid == otherMessage.hasLUuid &&
+      (!self.hasLUuid || self.lUuid == otherMessage.lUuid) &&
+      self.hasLClubId == otherMessage.hasLClubId &&
+      (!self.hasLClubId || self.lClubId == otherMessage.lClubId) &&
+      self.hasILevel == otherMessage.hasILevel &&
+      (!self.hasILevel || self.iLevel == otherMessage.iLevel) &&
+      (self.unknownFields == otherMessage.unknownFields || (self.unknownFields != nil && [self.unknownFields isEqual:otherMessage.unknownFields]));
+}
+- (NSUInteger) hash {
+  __block NSUInteger hashCode = 7;
+  if (self.hasEErrCode) {
+    hashCode = hashCode * 31 + self.eErrCode;
+  }
+  if (self.hasLLeagueId) {
+    hashCode = hashCode * 31 + [[NSNumber numberWithLongLong:self.lLeagueId] hash];
+  }
+  if (self.hasLUuid) {
+    hashCode = hashCode * 31 + [[NSNumber numberWithLongLong:self.lUuid] hash];
+  }
+  if (self.hasLClubId) {
+    hashCode = hashCode * 31 + [[NSNumber numberWithLongLong:self.lClubId] hash];
+  }
+  if (self.hasILevel) {
+    hashCode = hashCode * 31 + [[NSNumber numberWithInteger:self.iLevel] hash];
+  }
+  hashCode = hashCode * 31 + [self.unknownFields hash];
+  return hashCode;
+}
+@end
+
+@interface SCUpdateLeagueLevelRspBuilder()
+@property (strong) SCUpdateLeagueLevelRsp* result;
+@end
+
+@implementation SCUpdateLeagueLevelRspBuilder
+@synthesize result;
+- (id) init {
+  if ((self = [super init])) {
+    self.result = [[SCUpdateLeagueLevelRsp alloc] init];
+  }
+  return self;
+}
+- (PBGeneratedMessage*) internalGetResult {
+  return result;
+}
+- (SCUpdateLeagueLevelRspBuilder*) clear {
+  self.result = [[SCUpdateLeagueLevelRsp alloc] init];
+  return self;
+}
+- (SCUpdateLeagueLevelRspBuilder*) clone {
+  return [SCUpdateLeagueLevelRsp builderWithPrototype:result];
+}
+- (SCUpdateLeagueLevelRsp*) defaultInstance {
+  return [SCUpdateLeagueLevelRsp defaultInstance];
+}
+- (SCUpdateLeagueLevelRsp*) build {
+  [self checkInitialized];
+  return [self buildPartial];
+}
+- (SCUpdateLeagueLevelRsp*) buildPartial {
+  SCUpdateLeagueLevelRsp* returnMe = result;
+  self.result = nil;
+  return returnMe;
+}
+- (SCUpdateLeagueLevelRspBuilder*) mergeFrom:(SCUpdateLeagueLevelRsp*) other {
+  if (other == [SCUpdateLeagueLevelRsp defaultInstance]) {
+    return self;
+  }
+  if (other.hasEErrCode) {
+    [self setEErrCode:other.eErrCode];
+  }
+  if (other.hasLLeagueId) {
+    [self setLLeagueId:other.lLeagueId];
+  }
+  if (other.hasLUuid) {
+    [self setLUuid:other.lUuid];
+  }
+  if (other.hasLClubId) {
+    [self setLClubId:other.lClubId];
+  }
+  if (other.hasILevel) {
+    [self setILevel:other.iLevel];
+  }
+  [self mergeUnknownFields:other.unknownFields];
+  return self;
+}
+- (SCUpdateLeagueLevelRspBuilder*) mergeFromCodedInputStream:(PBCodedInputStream*) input {
+  return [self mergeFromCodedInputStream:input extensionRegistry:[PBExtensionRegistry emptyRegistry]];
+}
+- (SCUpdateLeagueLevelRspBuilder*) mergeFromCodedInputStream:(PBCodedInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry {
+  PBUnknownFieldSetBuilder* unknownFields = [PBUnknownFieldSet builderWithUnknownFields:self.unknownFields];
+  while (YES) {
+    SInt32 tag = [input readTag];
+    switch (tag) {
+      case 0:
+        [self setUnknownFields:[unknownFields build]];
+        return self;
+      default: {
+        if (![self parseUnknownField:input unknownFields:unknownFields extensionRegistry:extensionRegistry tag:tag]) {
+          [self setUnknownFields:[unknownFields build]];
+          return self;
+        }
+        break;
+      }
+      case 8: {
+        ERROR_CODE_TYPE value = (ERROR_CODE_TYPE)[input readEnum];
+        if (ERROR_CODE_TYPEIsValidValue(value)) {
+          [self setEErrCode:value];
+        } else {
+          [unknownFields mergeVarintField:1 value:value];
+        }
+        break;
+      }
+      case 16: {
+        [self setLLeagueId:[input readInt64]];
+        break;
+      }
+      case 24: {
+        [self setLUuid:[input readInt64]];
+        break;
+      }
+      case 32: {
+        [self setLClubId:[input readInt64]];
+        break;
+      }
+      case 40: {
+        [self setILevel:[input readInt32]];
+        break;
+      }
+    }
+  }
+}
+- (BOOL) hasEErrCode {
+  return result.hasEErrCode;
+}
+- (ERROR_CODE_TYPE) eErrCode {
+  return result.eErrCode;
+}
+- (SCUpdateLeagueLevelRspBuilder*) setEErrCode:(ERROR_CODE_TYPE) value {
+  result.hasEErrCode = YES;
+  result.eErrCode = value;
+  return self;
+}
+- (SCUpdateLeagueLevelRspBuilder*) clearEErrCode {
+  result.hasEErrCode = NO;
+  result.eErrCode = ERROR_CODE_TYPEErrorCodeTypeSuccess;
+  return self;
+}
+- (BOOL) hasLLeagueId {
+  return result.hasLLeagueId;
+}
+- (SInt64) lLeagueId {
+  return result.lLeagueId;
+}
+- (SCUpdateLeagueLevelRspBuilder*) setLLeagueId:(SInt64) value {
+  result.hasLLeagueId = YES;
+  result.lLeagueId = value;
+  return self;
+}
+- (SCUpdateLeagueLevelRspBuilder*) clearLLeagueId {
+  result.hasLLeagueId = NO;
+  result.lLeagueId = 0L;
+  return self;
+}
+- (BOOL) hasLUuid {
+  return result.hasLUuid;
+}
+- (SInt64) lUuid {
+  return result.lUuid;
+}
+- (SCUpdateLeagueLevelRspBuilder*) setLUuid:(SInt64) value {
+  result.hasLUuid = YES;
+  result.lUuid = value;
+  return self;
+}
+- (SCUpdateLeagueLevelRspBuilder*) clearLUuid {
+  result.hasLUuid = NO;
+  result.lUuid = 0L;
+  return self;
+}
+- (BOOL) hasLClubId {
+  return result.hasLClubId;
+}
+- (SInt64) lClubId {
+  return result.lClubId;
+}
+- (SCUpdateLeagueLevelRspBuilder*) setLClubId:(SInt64) value {
+  result.hasLClubId = YES;
+  result.lClubId = value;
+  return self;
+}
+- (SCUpdateLeagueLevelRspBuilder*) clearLClubId {
+  result.hasLClubId = NO;
+  result.lClubId = 0L;
+  return self;
+}
+- (BOOL) hasILevel {
+  return result.hasILevel;
+}
+- (SInt32) iLevel {
+  return result.iLevel;
+}
+- (SCUpdateLeagueLevelRspBuilder*) setILevel:(SInt32) value {
+  result.hasILevel = YES;
+  result.iLevel = value;
+  return self;
+}
+- (SCUpdateLeagueLevelRspBuilder*) clearILevel {
+  result.hasILevel = NO;
+  result.iLevel = 0;
+  return self;
+}
+@end
+
+@interface CSGetLeagueLevel ()
+@property SInt64 uuid;
+@property SInt64 lLeagueId;
+@end
+
+@implementation CSGetLeagueLevel
+
+- (BOOL) hasUuid {
+  return !!hasUuid_;
+}
+- (void) setHasUuid:(BOOL) value_ {
+  hasUuid_ = !!value_;
+}
+@synthesize uuid;
+- (BOOL) hasLLeagueId {
+  return !!hasLLeagueId_;
+}
+- (void) setHasLLeagueId:(BOOL) value_ {
+  hasLLeagueId_ = !!value_;
+}
+@synthesize lLeagueId;
+- (id) init {
+  if ((self = [super init])) {
+    self.uuid = 0L;
+    self.lLeagueId = 0L;
+  }
+  return self;
+}
+static CSGetLeagueLevel* defaultCSGetLeagueLevelInstance = nil;
++ (void) initialize {
+  if (self == [CSGetLeagueLevel class]) {
+    defaultCSGetLeagueLevelInstance = [[CSGetLeagueLevel alloc] init];
+  }
+}
++ (CSGetLeagueLevel*) defaultInstance {
+  return defaultCSGetLeagueLevelInstance;
+}
+- (CSGetLeagueLevel*) defaultInstance {
+  return defaultCSGetLeagueLevelInstance;
+}
+- (BOOL) isInitialized {
+  if (!self.hasUuid) {
+    return NO;
+  }
+  if (!self.hasLLeagueId) {
+    return NO;
+  }
+  return YES;
+}
+- (void) writeToCodedOutputStream:(PBCodedOutputStream*) output {
+  if (self.hasUuid) {
+    [output writeInt64:1 value:self.uuid];
+  }
+  if (self.hasLLeagueId) {
+    [output writeInt64:3 value:self.lLeagueId];
+  }
+  [self.unknownFields writeToCodedOutputStream:output];
+}
+- (SInt32) serializedSize {
+  __block SInt32 size_ = memoizedSerializedSize;
+  if (size_ != -1) {
+    return size_;
+  }
+
+  size_ = 0;
+  if (self.hasUuid) {
+    size_ += computeInt64Size(1, self.uuid);
+  }
+  if (self.hasLLeagueId) {
+    size_ += computeInt64Size(3, self.lLeagueId);
+  }
+  size_ += self.unknownFields.serializedSize;
+  memoizedSerializedSize = size_;
+  return size_;
+}
++ (CSGetLeagueLevel*) parseFromData:(NSData*) data {
+  return (CSGetLeagueLevel*)[[[CSGetLeagueLevel builder] mergeFromData:data] build];
+}
++ (CSGetLeagueLevel*) parseFromData:(NSData*) data extensionRegistry:(PBExtensionRegistry*) extensionRegistry {
+  return (CSGetLeagueLevel*)[[[CSGetLeagueLevel builder] mergeFromData:data extensionRegistry:extensionRegistry] build];
+}
++ (CSGetLeagueLevel*) parseFromInputStream:(NSInputStream*) input {
+  return (CSGetLeagueLevel*)[[[CSGetLeagueLevel builder] mergeFromInputStream:input] build];
+}
++ (CSGetLeagueLevel*) parseFromInputStream:(NSInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry {
+  return (CSGetLeagueLevel*)[[[CSGetLeagueLevel builder] mergeFromInputStream:input extensionRegistry:extensionRegistry] build];
+}
++ (CSGetLeagueLevel*) parseFromCodedInputStream:(PBCodedInputStream*) input {
+  return (CSGetLeagueLevel*)[[[CSGetLeagueLevel builder] mergeFromCodedInputStream:input] build];
+}
++ (CSGetLeagueLevel*) parseFromCodedInputStream:(PBCodedInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry {
+  return (CSGetLeagueLevel*)[[[CSGetLeagueLevel builder] mergeFromCodedInputStream:input extensionRegistry:extensionRegistry] build];
+}
++ (CSGetLeagueLevelBuilder*) builder {
+  return [[CSGetLeagueLevelBuilder alloc] init];
+}
++ (CSGetLeagueLevelBuilder*) builderWithPrototype:(CSGetLeagueLevel*) prototype {
+  return [[CSGetLeagueLevel builder] mergeFrom:prototype];
+}
+- (CSGetLeagueLevelBuilder*) builder {
+  return [CSGetLeagueLevel builder];
+}
+- (CSGetLeagueLevelBuilder*) toBuilder {
+  return [CSGetLeagueLevel builderWithPrototype:self];
+}
+- (void) writeDescriptionTo:(NSMutableString*) output withIndent:(NSString*) indent {
+  if (self.hasUuid) {
+    [output appendFormat:@"%@%@: %@\n", indent, @"uuid", [NSNumber numberWithLongLong:self.uuid]];
+  }
+  if (self.hasLLeagueId) {
+    [output appendFormat:@"%@%@: %@\n", indent, @"lLeagueId", [NSNumber numberWithLongLong:self.lLeagueId]];
+  }
+  [self.unknownFields writeDescriptionTo:output withIndent:indent];
+}
+- (BOOL) isEqual:(id)other {
+  if (other == self) {
+    return YES;
+  }
+  if (![other isKindOfClass:[CSGetLeagueLevel class]]) {
+    return NO;
+  }
+  CSGetLeagueLevel *otherMessage = other;
+  return
+      self.hasUuid == otherMessage.hasUuid &&
+      (!self.hasUuid || self.uuid == otherMessage.uuid) &&
+      self.hasLLeagueId == otherMessage.hasLLeagueId &&
+      (!self.hasLLeagueId || self.lLeagueId == otherMessage.lLeagueId) &&
+      (self.unknownFields == otherMessage.unknownFields || (self.unknownFields != nil && [self.unknownFields isEqual:otherMessage.unknownFields]));
+}
+- (NSUInteger) hash {
+  __block NSUInteger hashCode = 7;
+  if (self.hasUuid) {
+    hashCode = hashCode * 31 + [[NSNumber numberWithLongLong:self.uuid] hash];
+  }
+  if (self.hasLLeagueId) {
+    hashCode = hashCode * 31 + [[NSNumber numberWithLongLong:self.lLeagueId] hash];
+  }
+  hashCode = hashCode * 31 + [self.unknownFields hash];
+  return hashCode;
+}
+@end
+
+@interface CSGetLeagueLevelBuilder()
+@property (strong) CSGetLeagueLevel* result;
+@end
+
+@implementation CSGetLeagueLevelBuilder
+@synthesize result;
+- (id) init {
+  if ((self = [super init])) {
+    self.result = [[CSGetLeagueLevel alloc] init];
+  }
+  return self;
+}
+- (PBGeneratedMessage*) internalGetResult {
+  return result;
+}
+- (CSGetLeagueLevelBuilder*) clear {
+  self.result = [[CSGetLeagueLevel alloc] init];
+  return self;
+}
+- (CSGetLeagueLevelBuilder*) clone {
+  return [CSGetLeagueLevel builderWithPrototype:result];
+}
+- (CSGetLeagueLevel*) defaultInstance {
+  return [CSGetLeagueLevel defaultInstance];
+}
+- (CSGetLeagueLevel*) build {
+  [self checkInitialized];
+  return [self buildPartial];
+}
+- (CSGetLeagueLevel*) buildPartial {
+  CSGetLeagueLevel* returnMe = result;
+  self.result = nil;
+  return returnMe;
+}
+- (CSGetLeagueLevelBuilder*) mergeFrom:(CSGetLeagueLevel*) other {
+  if (other == [CSGetLeagueLevel defaultInstance]) {
+    return self;
+  }
+  if (other.hasUuid) {
+    [self setUuid:other.uuid];
+  }
+  if (other.hasLLeagueId) {
+    [self setLLeagueId:other.lLeagueId];
+  }
+  [self mergeUnknownFields:other.unknownFields];
+  return self;
+}
+- (CSGetLeagueLevelBuilder*) mergeFromCodedInputStream:(PBCodedInputStream*) input {
+  return [self mergeFromCodedInputStream:input extensionRegistry:[PBExtensionRegistry emptyRegistry]];
+}
+- (CSGetLeagueLevelBuilder*) mergeFromCodedInputStream:(PBCodedInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry {
+  PBUnknownFieldSetBuilder* unknownFields = [PBUnknownFieldSet builderWithUnknownFields:self.unknownFields];
+  while (YES) {
+    SInt32 tag = [input readTag];
+    switch (tag) {
+      case 0:
+        [self setUnknownFields:[unknownFields build]];
+        return self;
+      default: {
+        if (![self parseUnknownField:input unknownFields:unknownFields extensionRegistry:extensionRegistry tag:tag]) {
+          [self setUnknownFields:[unknownFields build]];
+          return self;
+        }
+        break;
+      }
+      case 8: {
+        [self setUuid:[input readInt64]];
+        break;
+      }
+      case 24: {
+        [self setLLeagueId:[input readInt64]];
+        break;
+      }
+    }
+  }
+}
+- (BOOL) hasUuid {
+  return result.hasUuid;
+}
+- (SInt64) uuid {
+  return result.uuid;
+}
+- (CSGetLeagueLevelBuilder*) setUuid:(SInt64) value {
+  result.hasUuid = YES;
+  result.uuid = value;
+  return self;
+}
+- (CSGetLeagueLevelBuilder*) clearUuid {
+  result.hasUuid = NO;
+  result.uuid = 0L;
+  return self;
+}
+- (BOOL) hasLLeagueId {
+  return result.hasLLeagueId;
+}
+- (SInt64) lLeagueId {
+  return result.lLeagueId;
+}
+- (CSGetLeagueLevelBuilder*) setLLeagueId:(SInt64) value {
+  result.hasLLeagueId = YES;
+  result.lLeagueId = value;
+  return self;
+}
+- (CSGetLeagueLevelBuilder*) clearLLeagueId {
+  result.hasLLeagueId = NO;
+  result.lLeagueId = 0L;
+  return self;
+}
+@end
+
+@interface SCGetLeagueLevelRsp ()
+@property ERROR_CODE_TYPE eErrCode;
+@property SInt64 lLevel;
+@end
+
+@implementation SCGetLeagueLevelRsp
+
+- (BOOL) hasEErrCode {
+  return !!hasEErrCode_;
+}
+- (void) setHasEErrCode:(BOOL) value_ {
+  hasEErrCode_ = !!value_;
+}
+@synthesize eErrCode;
+- (BOOL) hasLLevel {
+  return !!hasLLevel_;
+}
+- (void) setHasLLevel:(BOOL) value_ {
+  hasLLevel_ = !!value_;
+}
+@synthesize lLevel;
+- (id) init {
+  if ((self = [super init])) {
+    self.eErrCode = ERROR_CODE_TYPEErrorCodeTypeSuccess;
+    self.lLevel = 0L;
+  }
+  return self;
+}
+static SCGetLeagueLevelRsp* defaultSCGetLeagueLevelRspInstance = nil;
++ (void) initialize {
+  if (self == [SCGetLeagueLevelRsp class]) {
+    defaultSCGetLeagueLevelRspInstance = [[SCGetLeagueLevelRsp alloc] init];
+  }
+}
++ (SCGetLeagueLevelRsp*) defaultInstance {
+  return defaultSCGetLeagueLevelRspInstance;
+}
+- (SCGetLeagueLevelRsp*) defaultInstance {
+  return defaultSCGetLeagueLevelRspInstance;
+}
+- (BOOL) isInitialized {
+  if (!self.hasEErrCode) {
+    return NO;
+  }
+  return YES;
+}
+- (void) writeToCodedOutputStream:(PBCodedOutputStream*) output {
+  if (self.hasEErrCode) {
+    [output writeEnum:1 value:self.eErrCode];
+  }
+  if (self.hasLLevel) {
+    [output writeInt64:2 value:self.lLevel];
+  }
+  [self.unknownFields writeToCodedOutputStream:output];
+}
+- (SInt32) serializedSize {
+  __block SInt32 size_ = memoizedSerializedSize;
+  if (size_ != -1) {
+    return size_;
+  }
+
+  size_ = 0;
+  if (self.hasEErrCode) {
+    size_ += computeEnumSize(1, self.eErrCode);
+  }
+  if (self.hasLLevel) {
+    size_ += computeInt64Size(2, self.lLevel);
+  }
+  size_ += self.unknownFields.serializedSize;
+  memoizedSerializedSize = size_;
+  return size_;
+}
++ (SCGetLeagueLevelRsp*) parseFromData:(NSData*) data {
+  return (SCGetLeagueLevelRsp*)[[[SCGetLeagueLevelRsp builder] mergeFromData:data] build];
+}
++ (SCGetLeagueLevelRsp*) parseFromData:(NSData*) data extensionRegistry:(PBExtensionRegistry*) extensionRegistry {
+  return (SCGetLeagueLevelRsp*)[[[SCGetLeagueLevelRsp builder] mergeFromData:data extensionRegistry:extensionRegistry] build];
+}
++ (SCGetLeagueLevelRsp*) parseFromInputStream:(NSInputStream*) input {
+  return (SCGetLeagueLevelRsp*)[[[SCGetLeagueLevelRsp builder] mergeFromInputStream:input] build];
+}
++ (SCGetLeagueLevelRsp*) parseFromInputStream:(NSInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry {
+  return (SCGetLeagueLevelRsp*)[[[SCGetLeagueLevelRsp builder] mergeFromInputStream:input extensionRegistry:extensionRegistry] build];
+}
++ (SCGetLeagueLevelRsp*) parseFromCodedInputStream:(PBCodedInputStream*) input {
+  return (SCGetLeagueLevelRsp*)[[[SCGetLeagueLevelRsp builder] mergeFromCodedInputStream:input] build];
+}
++ (SCGetLeagueLevelRsp*) parseFromCodedInputStream:(PBCodedInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry {
+  return (SCGetLeagueLevelRsp*)[[[SCGetLeagueLevelRsp builder] mergeFromCodedInputStream:input extensionRegistry:extensionRegistry] build];
+}
++ (SCGetLeagueLevelRspBuilder*) builder {
+  return [[SCGetLeagueLevelRspBuilder alloc] init];
+}
++ (SCGetLeagueLevelRspBuilder*) builderWithPrototype:(SCGetLeagueLevelRsp*) prototype {
+  return [[SCGetLeagueLevelRsp builder] mergeFrom:prototype];
+}
+- (SCGetLeagueLevelRspBuilder*) builder {
+  return [SCGetLeagueLevelRsp builder];
+}
+- (SCGetLeagueLevelRspBuilder*) toBuilder {
+  return [SCGetLeagueLevelRsp builderWithPrototype:self];
+}
+- (void) writeDescriptionTo:(NSMutableString*) output withIndent:(NSString*) indent {
+  if (self.hasEErrCode) {
+    [output appendFormat:@"%@%@: %d\n", indent, @"eErrCode", self.eErrCode];
+  }
+  if (self.hasLLevel) {
+    [output appendFormat:@"%@%@: %@\n", indent, @"lLevel", [NSNumber numberWithLongLong:self.lLevel]];
+  }
+  [self.unknownFields writeDescriptionTo:output withIndent:indent];
+}
+- (BOOL) isEqual:(id)other {
+  if (other == self) {
+    return YES;
+  }
+  if (![other isKindOfClass:[SCGetLeagueLevelRsp class]]) {
+    return NO;
+  }
+  SCGetLeagueLevelRsp *otherMessage = other;
+  return
+      self.hasEErrCode == otherMessage.hasEErrCode &&
+      (!self.hasEErrCode || self.eErrCode == otherMessage.eErrCode) &&
+      self.hasLLevel == otherMessage.hasLLevel &&
+      (!self.hasLLevel || self.lLevel == otherMessage.lLevel) &&
+      (self.unknownFields == otherMessage.unknownFields || (self.unknownFields != nil && [self.unknownFields isEqual:otherMessage.unknownFields]));
+}
+- (NSUInteger) hash {
+  __block NSUInteger hashCode = 7;
+  if (self.hasEErrCode) {
+    hashCode = hashCode * 31 + self.eErrCode;
+  }
+  if (self.hasLLevel) {
+    hashCode = hashCode * 31 + [[NSNumber numberWithLongLong:self.lLevel] hash];
+  }
+  hashCode = hashCode * 31 + [self.unknownFields hash];
+  return hashCode;
+}
+@end
+
+@interface SCGetLeagueLevelRspBuilder()
+@property (strong) SCGetLeagueLevelRsp* result;
+@end
+
+@implementation SCGetLeagueLevelRspBuilder
+@synthesize result;
+- (id) init {
+  if ((self = [super init])) {
+    self.result = [[SCGetLeagueLevelRsp alloc] init];
+  }
+  return self;
+}
+- (PBGeneratedMessage*) internalGetResult {
+  return result;
+}
+- (SCGetLeagueLevelRspBuilder*) clear {
+  self.result = [[SCGetLeagueLevelRsp alloc] init];
+  return self;
+}
+- (SCGetLeagueLevelRspBuilder*) clone {
+  return [SCGetLeagueLevelRsp builderWithPrototype:result];
+}
+- (SCGetLeagueLevelRsp*) defaultInstance {
+  return [SCGetLeagueLevelRsp defaultInstance];
+}
+- (SCGetLeagueLevelRsp*) build {
+  [self checkInitialized];
+  return [self buildPartial];
+}
+- (SCGetLeagueLevelRsp*) buildPartial {
+  SCGetLeagueLevelRsp* returnMe = result;
+  self.result = nil;
+  return returnMe;
+}
+- (SCGetLeagueLevelRspBuilder*) mergeFrom:(SCGetLeagueLevelRsp*) other {
+  if (other == [SCGetLeagueLevelRsp defaultInstance]) {
+    return self;
+  }
+  if (other.hasEErrCode) {
+    [self setEErrCode:other.eErrCode];
+  }
+  if (other.hasLLevel) {
+    [self setLLevel:other.lLevel];
+  }
+  [self mergeUnknownFields:other.unknownFields];
+  return self;
+}
+- (SCGetLeagueLevelRspBuilder*) mergeFromCodedInputStream:(PBCodedInputStream*) input {
+  return [self mergeFromCodedInputStream:input extensionRegistry:[PBExtensionRegistry emptyRegistry]];
+}
+- (SCGetLeagueLevelRspBuilder*) mergeFromCodedInputStream:(PBCodedInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry {
+  PBUnknownFieldSetBuilder* unknownFields = [PBUnknownFieldSet builderWithUnknownFields:self.unknownFields];
+  while (YES) {
+    SInt32 tag = [input readTag];
+    switch (tag) {
+      case 0:
+        [self setUnknownFields:[unknownFields build]];
+        return self;
+      default: {
+        if (![self parseUnknownField:input unknownFields:unknownFields extensionRegistry:extensionRegistry tag:tag]) {
+          [self setUnknownFields:[unknownFields build]];
+          return self;
+        }
+        break;
+      }
+      case 8: {
+        ERROR_CODE_TYPE value = (ERROR_CODE_TYPE)[input readEnum];
+        if (ERROR_CODE_TYPEIsValidValue(value)) {
+          [self setEErrCode:value];
+        } else {
+          [unknownFields mergeVarintField:1 value:value];
+        }
+        break;
+      }
+      case 16: {
+        [self setLLevel:[input readInt64]];
+        break;
+      }
+    }
+  }
+}
+- (BOOL) hasEErrCode {
+  return result.hasEErrCode;
+}
+- (ERROR_CODE_TYPE) eErrCode {
+  return result.eErrCode;
+}
+- (SCGetLeagueLevelRspBuilder*) setEErrCode:(ERROR_CODE_TYPE) value {
+  result.hasEErrCode = YES;
+  result.eErrCode = value;
+  return self;
+}
+- (SCGetLeagueLevelRspBuilder*) clearEErrCode {
+  result.hasEErrCode = NO;
+  result.eErrCode = ERROR_CODE_TYPEErrorCodeTypeSuccess;
+  return self;
+}
+- (BOOL) hasLLevel {
+  return result.hasLLevel;
+}
+- (SInt64) lLevel {
+  return result.lLevel;
+}
+- (SCGetLeagueLevelRspBuilder*) setLLevel:(SInt64) value {
+  result.hasLLevel = YES;
+  result.lLevel = value;
+  return self;
+}
+- (SCGetLeagueLevelRspBuilder*) clearLLevel {
+  result.hasLLevel = NO;
+  result.lLevel = 0L;
+  return self;
+}
+@end
+
 @interface LeaguePushMsg ()
 @property SInt64 lMsgId;
 @property LEAGUE_MESSAGE_TYPE eLeagueMessageType;

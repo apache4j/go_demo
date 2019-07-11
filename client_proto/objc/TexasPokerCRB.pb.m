@@ -59,6 +59,7 @@ BOOL CRB_GAME_ACT_TYPEIsValidValue(CRB_GAME_ACT_TYPE value) {
     case CRB_GAME_ACT_TYPECrbGameActTypeNewBet:
     case CRB_GAME_ACT_TYPECrbGameActTypeNewBetConfirm:
     case CRB_GAME_ACT_TYPECrbGameActTypeNewSetPot:
+    case CRB_GAME_ACT_TYPECrbGameActTypeNewRebet:
       return YES;
     default:
       return NO;

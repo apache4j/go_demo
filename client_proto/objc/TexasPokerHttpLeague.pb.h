@@ -25,6 +25,8 @@
 @class CSGetLeagueByLeagueIDBuilder;
 @class CSGetLeagueInfoByClubID;
 @class CSGetLeagueInfoByClubIDBuilder;
+@class CSGetLeagueLevel;
+@class CSGetLeagueLevelBuilder;
 @class CSLeagueAction;
 @class CSLeagueActionBuilder;
 @class CSQuitLeague;
@@ -35,6 +37,8 @@
 @class CSSetLeagueSettingBuilder;
 @class CSSystemLeagueMsgRsp;
 @class CSSystemLeagueMsgRspBuilder;
+@class CSUpdateLeagueLevel;
+@class CSUpdateLeagueLevelBuilder;
 @class ClubBaseInfo;
 @class ClubBaseInfoBuilder;
 @class ClubMessagePushInfo;
@@ -115,6 +119,8 @@
 @class SCGetLeagueByLeagueIDRspBuilder;
 @class SCGetLeagueInfoByClubIDRsp;
 @class SCGetLeagueInfoByClubIDRspBuilder;
+@class SCGetLeagueLevelRsp;
+@class SCGetLeagueLevelRspBuilder;
 @class SCLeagueActionRsp;
 @class SCLeagueActionRspBuilder;
 @class SCQuitLeagueRsp;
@@ -125,6 +131,8 @@
 @class SCSetLeagueSettingRspBuilder;
 @class SCSystemLeagueMsg;
 @class SCSystemLeagueMsgBuilder;
+@class SCUpdateLeagueLevelRsp;
+@class SCUpdateLeagueLevelRspBuilder;
 @class SharePokerHistoryInfo;
 @class SharePokerHistoryInfoBuilder;
 @class ShowPlayer;
@@ -1802,6 +1810,283 @@ BOOL LEAGUE_MESSAGE_TYPEIsValidValue(LEAGUE_MESSAGE_TYPE value);
 - (SInt32) iMaxMembers;
 - (SCAddLeagueMaxMemberRspBuilder*) setIMaxMembers:(SInt32) value;
 - (SCAddLeagueMaxMemberRspBuilder*) clearIMaxMembers;
+@end
+
+@interface CSUpdateLeagueLevel : PBGeneratedMessage {
+@private
+  BOOL hasLLeagueId_:1;
+  BOOL hasLUuid_:1;
+  BOOL hasLClubId_:1;
+  BOOL hasILevel_:1;
+  SInt64 lLeagueId;
+  SInt64 lUuid;
+  SInt64 lClubId;
+  SInt32 iLevel;
+}
+- (BOOL) hasLLeagueId;
+- (BOOL) hasLUuid;
+- (BOOL) hasLClubId;
+- (BOOL) hasILevel;
+@property (readonly) SInt64 lLeagueId;
+@property (readonly) SInt64 lUuid;
+@property (readonly) SInt64 lClubId;
+@property (readonly) SInt32 iLevel;
+
++ (CSUpdateLeagueLevel*) defaultInstance;
+- (CSUpdateLeagueLevel*) defaultInstance;
+
+- (BOOL) isInitialized;
+- (void) writeToCodedOutputStream:(PBCodedOutputStream*) output;
+- (CSUpdateLeagueLevelBuilder*) builder;
++ (CSUpdateLeagueLevelBuilder*) builder;
++ (CSUpdateLeagueLevelBuilder*) builderWithPrototype:(CSUpdateLeagueLevel*) prototype;
+- (CSUpdateLeagueLevelBuilder*) toBuilder;
+
++ (CSUpdateLeagueLevel*) parseFromData:(NSData*) data;
++ (CSUpdateLeagueLevel*) parseFromData:(NSData*) data extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
++ (CSUpdateLeagueLevel*) parseFromInputStream:(NSInputStream*) input;
++ (CSUpdateLeagueLevel*) parseFromInputStream:(NSInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
++ (CSUpdateLeagueLevel*) parseFromCodedInputStream:(PBCodedInputStream*) input;
++ (CSUpdateLeagueLevel*) parseFromCodedInputStream:(PBCodedInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
+@end
+
+@interface CSUpdateLeagueLevelBuilder : PBGeneratedMessageBuilder {
+@private
+  CSUpdateLeagueLevel* result;
+}
+
+- (CSUpdateLeagueLevel*) defaultInstance;
+
+- (CSUpdateLeagueLevelBuilder*) clear;
+- (CSUpdateLeagueLevelBuilder*) clone;
+
+- (CSUpdateLeagueLevel*) build;
+- (CSUpdateLeagueLevel*) buildPartial;
+
+- (CSUpdateLeagueLevelBuilder*) mergeFrom:(CSUpdateLeagueLevel*) other;
+- (CSUpdateLeagueLevelBuilder*) mergeFromCodedInputStream:(PBCodedInputStream*) input;
+- (CSUpdateLeagueLevelBuilder*) mergeFromCodedInputStream:(PBCodedInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
+
+- (BOOL) hasLLeagueId;
+- (SInt64) lLeagueId;
+- (CSUpdateLeagueLevelBuilder*) setLLeagueId:(SInt64) value;
+- (CSUpdateLeagueLevelBuilder*) clearLLeagueId;
+
+- (BOOL) hasLUuid;
+- (SInt64) lUuid;
+- (CSUpdateLeagueLevelBuilder*) setLUuid:(SInt64) value;
+- (CSUpdateLeagueLevelBuilder*) clearLUuid;
+
+- (BOOL) hasLClubId;
+- (SInt64) lClubId;
+- (CSUpdateLeagueLevelBuilder*) setLClubId:(SInt64) value;
+- (CSUpdateLeagueLevelBuilder*) clearLClubId;
+
+- (BOOL) hasILevel;
+- (SInt32) iLevel;
+- (CSUpdateLeagueLevelBuilder*) setILevel:(SInt32) value;
+- (CSUpdateLeagueLevelBuilder*) clearILevel;
+@end
+
+@interface SCUpdateLeagueLevelRsp : PBGeneratedMessage {
+@private
+  BOOL hasLLeagueId_:1;
+  BOOL hasLUuid_:1;
+  BOOL hasLClubId_:1;
+  BOOL hasILevel_:1;
+  BOOL hasEErrCode_:1;
+  SInt64 lLeagueId;
+  SInt64 lUuid;
+  SInt64 lClubId;
+  SInt32 iLevel;
+  ERROR_CODE_TYPE eErrCode;
+}
+- (BOOL) hasEErrCode;
+- (BOOL) hasLLeagueId;
+- (BOOL) hasLUuid;
+- (BOOL) hasLClubId;
+- (BOOL) hasILevel;
+@property (readonly) ERROR_CODE_TYPE eErrCode;
+@property (readonly) SInt64 lLeagueId;
+@property (readonly) SInt64 lUuid;
+@property (readonly) SInt64 lClubId;
+@property (readonly) SInt32 iLevel;
+
++ (SCUpdateLeagueLevelRsp*) defaultInstance;
+- (SCUpdateLeagueLevelRsp*) defaultInstance;
+
+- (BOOL) isInitialized;
+- (void) writeToCodedOutputStream:(PBCodedOutputStream*) output;
+- (SCUpdateLeagueLevelRspBuilder*) builder;
++ (SCUpdateLeagueLevelRspBuilder*) builder;
++ (SCUpdateLeagueLevelRspBuilder*) builderWithPrototype:(SCUpdateLeagueLevelRsp*) prototype;
+- (SCUpdateLeagueLevelRspBuilder*) toBuilder;
+
++ (SCUpdateLeagueLevelRsp*) parseFromData:(NSData*) data;
++ (SCUpdateLeagueLevelRsp*) parseFromData:(NSData*) data extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
++ (SCUpdateLeagueLevelRsp*) parseFromInputStream:(NSInputStream*) input;
++ (SCUpdateLeagueLevelRsp*) parseFromInputStream:(NSInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
++ (SCUpdateLeagueLevelRsp*) parseFromCodedInputStream:(PBCodedInputStream*) input;
++ (SCUpdateLeagueLevelRsp*) parseFromCodedInputStream:(PBCodedInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
+@end
+
+@interface SCUpdateLeagueLevelRspBuilder : PBGeneratedMessageBuilder {
+@private
+  SCUpdateLeagueLevelRsp* result;
+}
+
+- (SCUpdateLeagueLevelRsp*) defaultInstance;
+
+- (SCUpdateLeagueLevelRspBuilder*) clear;
+- (SCUpdateLeagueLevelRspBuilder*) clone;
+
+- (SCUpdateLeagueLevelRsp*) build;
+- (SCUpdateLeagueLevelRsp*) buildPartial;
+
+- (SCUpdateLeagueLevelRspBuilder*) mergeFrom:(SCUpdateLeagueLevelRsp*) other;
+- (SCUpdateLeagueLevelRspBuilder*) mergeFromCodedInputStream:(PBCodedInputStream*) input;
+- (SCUpdateLeagueLevelRspBuilder*) mergeFromCodedInputStream:(PBCodedInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
+
+- (BOOL) hasEErrCode;
+- (ERROR_CODE_TYPE) eErrCode;
+- (SCUpdateLeagueLevelRspBuilder*) setEErrCode:(ERROR_CODE_TYPE) value;
+- (SCUpdateLeagueLevelRspBuilder*) clearEErrCode;
+
+- (BOOL) hasLLeagueId;
+- (SInt64) lLeagueId;
+- (SCUpdateLeagueLevelRspBuilder*) setLLeagueId:(SInt64) value;
+- (SCUpdateLeagueLevelRspBuilder*) clearLLeagueId;
+
+- (BOOL) hasLUuid;
+- (SInt64) lUuid;
+- (SCUpdateLeagueLevelRspBuilder*) setLUuid:(SInt64) value;
+- (SCUpdateLeagueLevelRspBuilder*) clearLUuid;
+
+- (BOOL) hasLClubId;
+- (SInt64) lClubId;
+- (SCUpdateLeagueLevelRspBuilder*) setLClubId:(SInt64) value;
+- (SCUpdateLeagueLevelRspBuilder*) clearLClubId;
+
+- (BOOL) hasILevel;
+- (SInt32) iLevel;
+- (SCUpdateLeagueLevelRspBuilder*) setILevel:(SInt32) value;
+- (SCUpdateLeagueLevelRspBuilder*) clearILevel;
+@end
+
+@interface CSGetLeagueLevel : PBGeneratedMessage {
+@private
+  BOOL hasUuid_:1;
+  BOOL hasLLeagueId_:1;
+  SInt64 uuid;
+  SInt64 lLeagueId;
+}
+- (BOOL) hasUuid;
+- (BOOL) hasLLeagueId;
+@property (readonly) SInt64 uuid;
+@property (readonly) SInt64 lLeagueId;
+
++ (CSGetLeagueLevel*) defaultInstance;
+- (CSGetLeagueLevel*) defaultInstance;
+
+- (BOOL) isInitialized;
+- (void) writeToCodedOutputStream:(PBCodedOutputStream*) output;
+- (CSGetLeagueLevelBuilder*) builder;
++ (CSGetLeagueLevelBuilder*) builder;
++ (CSGetLeagueLevelBuilder*) builderWithPrototype:(CSGetLeagueLevel*) prototype;
+- (CSGetLeagueLevelBuilder*) toBuilder;
+
++ (CSGetLeagueLevel*) parseFromData:(NSData*) data;
++ (CSGetLeagueLevel*) parseFromData:(NSData*) data extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
++ (CSGetLeagueLevel*) parseFromInputStream:(NSInputStream*) input;
++ (CSGetLeagueLevel*) parseFromInputStream:(NSInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
++ (CSGetLeagueLevel*) parseFromCodedInputStream:(PBCodedInputStream*) input;
++ (CSGetLeagueLevel*) parseFromCodedInputStream:(PBCodedInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
+@end
+
+@interface CSGetLeagueLevelBuilder : PBGeneratedMessageBuilder {
+@private
+  CSGetLeagueLevel* result;
+}
+
+- (CSGetLeagueLevel*) defaultInstance;
+
+- (CSGetLeagueLevelBuilder*) clear;
+- (CSGetLeagueLevelBuilder*) clone;
+
+- (CSGetLeagueLevel*) build;
+- (CSGetLeagueLevel*) buildPartial;
+
+- (CSGetLeagueLevelBuilder*) mergeFrom:(CSGetLeagueLevel*) other;
+- (CSGetLeagueLevelBuilder*) mergeFromCodedInputStream:(PBCodedInputStream*) input;
+- (CSGetLeagueLevelBuilder*) mergeFromCodedInputStream:(PBCodedInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
+
+- (BOOL) hasUuid;
+- (SInt64) uuid;
+- (CSGetLeagueLevelBuilder*) setUuid:(SInt64) value;
+- (CSGetLeagueLevelBuilder*) clearUuid;
+
+- (BOOL) hasLLeagueId;
+- (SInt64) lLeagueId;
+- (CSGetLeagueLevelBuilder*) setLLeagueId:(SInt64) value;
+- (CSGetLeagueLevelBuilder*) clearLLeagueId;
+@end
+
+@interface SCGetLeagueLevelRsp : PBGeneratedMessage {
+@private
+  BOOL hasLLevel_:1;
+  BOOL hasEErrCode_:1;
+  SInt64 lLevel;
+  ERROR_CODE_TYPE eErrCode;
+}
+- (BOOL) hasEErrCode;
+- (BOOL) hasLLevel;
+@property (readonly) ERROR_CODE_TYPE eErrCode;
+@property (readonly) SInt64 lLevel;
+
++ (SCGetLeagueLevelRsp*) defaultInstance;
+- (SCGetLeagueLevelRsp*) defaultInstance;
+
+- (BOOL) isInitialized;
+- (void) writeToCodedOutputStream:(PBCodedOutputStream*) output;
+- (SCGetLeagueLevelRspBuilder*) builder;
++ (SCGetLeagueLevelRspBuilder*) builder;
++ (SCGetLeagueLevelRspBuilder*) builderWithPrototype:(SCGetLeagueLevelRsp*) prototype;
+- (SCGetLeagueLevelRspBuilder*) toBuilder;
+
++ (SCGetLeagueLevelRsp*) parseFromData:(NSData*) data;
++ (SCGetLeagueLevelRsp*) parseFromData:(NSData*) data extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
++ (SCGetLeagueLevelRsp*) parseFromInputStream:(NSInputStream*) input;
++ (SCGetLeagueLevelRsp*) parseFromInputStream:(NSInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
++ (SCGetLeagueLevelRsp*) parseFromCodedInputStream:(PBCodedInputStream*) input;
++ (SCGetLeagueLevelRsp*) parseFromCodedInputStream:(PBCodedInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
+@end
+
+@interface SCGetLeagueLevelRspBuilder : PBGeneratedMessageBuilder {
+@private
+  SCGetLeagueLevelRsp* result;
+}
+
+- (SCGetLeagueLevelRsp*) defaultInstance;
+
+- (SCGetLeagueLevelRspBuilder*) clear;
+- (SCGetLeagueLevelRspBuilder*) clone;
+
+- (SCGetLeagueLevelRsp*) build;
+- (SCGetLeagueLevelRsp*) buildPartial;
+
+- (SCGetLeagueLevelRspBuilder*) mergeFrom:(SCGetLeagueLevelRsp*) other;
+- (SCGetLeagueLevelRspBuilder*) mergeFromCodedInputStream:(PBCodedInputStream*) input;
+- (SCGetLeagueLevelRspBuilder*) mergeFromCodedInputStream:(PBCodedInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
+
+- (BOOL) hasEErrCode;
+- (ERROR_CODE_TYPE) eErrCode;
+- (SCGetLeagueLevelRspBuilder*) setEErrCode:(ERROR_CODE_TYPE) value;
+- (SCGetLeagueLevelRspBuilder*) clearEErrCode;
+
+- (BOOL) hasLLevel;
+- (SInt64) lLevel;
+- (SCGetLeagueLevelRspBuilder*) setLLevel:(SInt64) value;
+- (SCGetLeagueLevelRspBuilder*) clearLLevel;
 @end
 
 @interface LeaguePushMsg : PBGeneratedMessage {

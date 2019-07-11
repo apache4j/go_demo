@@ -452,6 +452,14 @@ public final class TexasPokerCRB {
      * </pre>
      */
     CRB_GAME_ACT_TYPE_NEW_SET_POT(5, 6),
+    /**
+     * <code>CRB_GAME_ACT_TYPE_NEW_REBET = 7;</code>
+     *
+     * <pre>
+     *新版重新下注
+     * </pre>
+     */
+    CRB_GAME_ACT_TYPE_NEW_REBET(6, 7),
     ;
 
     /**
@@ -502,6 +510,14 @@ public final class TexasPokerCRB {
      * </pre>
      */
     public static final int CRB_GAME_ACT_TYPE_NEW_SET_POT_VALUE = 6;
+    /**
+     * <code>CRB_GAME_ACT_TYPE_NEW_REBET = 7;</code>
+     *
+     * <pre>
+     *新版重新下注
+     * </pre>
+     */
+    public static final int CRB_GAME_ACT_TYPE_NEW_REBET_VALUE = 7;
 
 
     public final int getNumber() { return value; }
@@ -514,6 +530,7 @@ public final class TexasPokerCRB {
         case 4: return CRB_GAME_ACT_TYPE_NEW_BET;
         case 5: return CRB_GAME_ACT_TYPE_NEW_BET_CONFIRM;
         case 6: return CRB_GAME_ACT_TYPE_NEW_SET_POT;
+        case 7: return CRB_GAME_ACT_TYPE_NEW_REBET;
         default: return null;
       }
     }
@@ -49851,14 +49868,14 @@ public final class TexasPokerCRB {
       "GAME_START\020\002\022 \n\034CRB_ROOM_GAME_STATE_GAME" +
       "_BET\020\003\022\"\n\036CRB_ROOM_GAME_STATE_GAME_CHECK",
       "\020\004\022#\n\037CRB_ROOM_GAME_STATE_GAME_RESULT\020\005\022" +
-      "!\n\035CRB_ROOM_GAME_STATE_GAME_OVER\020\006*\320\001\n\021C" +
+      "!\n\035CRB_ROOM_GAME_STATE_GAME_OVER\020\006*\361\001\n\021C" +
       "RB_GAME_ACT_TYPE\022\031\n\025CRB_GAME_ACT_TYPE_BE" +
       "T\020\001\022\032\n\026CRB_GAME_ACT_TYPE_FOLD\020\002\022\033\n\027CRB_G" +
       "AME_ACT_TYPE_RAISE\020\003\022\035\n\031CRB_GAME_ACT_TYP" +
       "E_NEW_BET\020\004\022%\n!CRB_GAME_ACT_TYPE_NEW_BET" +
       "_CONFIRM\020\005\022!\n\035CRB_GAME_ACT_TYPE_NEW_SET_" +
-      "POT\020\006B&\n\025com.texaspoker.momentB\rTexasPok" +
-      "erCRB"
+      "POT\020\006\022\037\n\033CRB_GAME_ACT_TYPE_NEW_REBET\020\007B&" +
+      "\n\025com.texaspoker.momentB\rTexasPokerCRB"
     };
     com.google.protobuf.Descriptors.FileDescriptor.InternalDescriptorAssigner assigner =
         new com.google.protobuf.Descriptors.FileDescriptor.    InternalDescriptorAssigner() {
