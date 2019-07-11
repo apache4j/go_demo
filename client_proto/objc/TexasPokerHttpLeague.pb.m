@@ -8382,7 +8382,7 @@ static CSGetLeagueLevel* defaultCSGetLeagueLevelInstance = nil;
     [output writeInt64:1 value:self.uuid];
   }
   if (self.hasLLeagueId) {
-    [output writeInt64:3 value:self.lLeagueId];
+    [output writeInt64:2 value:self.lLeagueId];
   }
   [self.unknownFields writeToCodedOutputStream:output];
 }
@@ -8397,7 +8397,7 @@ static CSGetLeagueLevel* defaultCSGetLeagueLevelInstance = nil;
     size_ += computeInt64Size(1, self.uuid);
   }
   if (self.hasLLeagueId) {
-    size_ += computeInt64Size(3, self.lLeagueId);
+    size_ += computeInt64Size(2, self.lLeagueId);
   }
   size_ += self.unknownFields.serializedSize;
   memoizedSerializedSize = size_;
@@ -8539,7 +8539,7 @@ static CSGetLeagueLevel* defaultCSGetLeagueLevelInstance = nil;
         [self setUuid:[input readInt64]];
         break;
       }
-      case 24: {
+      case 16: {
         [self setLLeagueId:[input readInt64]];
         break;
       }
@@ -8583,6 +8583,7 @@ static CSGetLeagueLevel* defaultCSGetLeagueLevelInstance = nil;
 @interface SCGetLeagueLevelRsp ()
 @property ERROR_CODE_TYPE eErrCode;
 @property SInt64 lLevel;
+@property SInt64 lLeagueId;
 @end
 
 @implementation SCGetLeagueLevelRsp
@@ -8601,10 +8602,18 @@ static CSGetLeagueLevel* defaultCSGetLeagueLevelInstance = nil;
   hasLLevel_ = !!value_;
 }
 @synthesize lLevel;
+- (BOOL) hasLLeagueId {
+  return !!hasLLeagueId_;
+}
+- (void) setHasLLeagueId:(BOOL) value_ {
+  hasLLeagueId_ = !!value_;
+}
+@synthesize lLeagueId;
 - (id) init {
   if ((self = [super init])) {
     self.eErrCode = ERROR_CODE_TYPEErrorCodeTypeSuccess;
     self.lLevel = 0L;
+    self.lLeagueId = 0L;
   }
   return self;
 }
@@ -8633,6 +8642,9 @@ static SCGetLeagueLevelRsp* defaultSCGetLeagueLevelRspInstance = nil;
   if (self.hasLLevel) {
     [output writeInt64:2 value:self.lLevel];
   }
+  if (self.hasLLeagueId) {
+    [output writeInt64:3 value:self.lLeagueId];
+  }
   [self.unknownFields writeToCodedOutputStream:output];
 }
 - (SInt32) serializedSize {
@@ -8647,6 +8659,9 @@ static SCGetLeagueLevelRsp* defaultSCGetLeagueLevelRspInstance = nil;
   }
   if (self.hasLLevel) {
     size_ += computeInt64Size(2, self.lLevel);
+  }
+  if (self.hasLLeagueId) {
+    size_ += computeInt64Size(3, self.lLeagueId);
   }
   size_ += self.unknownFields.serializedSize;
   memoizedSerializedSize = size_;
@@ -8689,6 +8704,9 @@ static SCGetLeagueLevelRsp* defaultSCGetLeagueLevelRspInstance = nil;
   if (self.hasLLevel) {
     [output appendFormat:@"%@%@: %@\n", indent, @"lLevel", [NSNumber numberWithLongLong:self.lLevel]];
   }
+  if (self.hasLLeagueId) {
+    [output appendFormat:@"%@%@: %@\n", indent, @"lLeagueId", [NSNumber numberWithLongLong:self.lLeagueId]];
+  }
   [self.unknownFields writeDescriptionTo:output withIndent:indent];
 }
 - (BOOL) isEqual:(id)other {
@@ -8704,6 +8722,8 @@ static SCGetLeagueLevelRsp* defaultSCGetLeagueLevelRspInstance = nil;
       (!self.hasEErrCode || self.eErrCode == otherMessage.eErrCode) &&
       self.hasLLevel == otherMessage.hasLLevel &&
       (!self.hasLLevel || self.lLevel == otherMessage.lLevel) &&
+      self.hasLLeagueId == otherMessage.hasLLeagueId &&
+      (!self.hasLLeagueId || self.lLeagueId == otherMessage.lLeagueId) &&
       (self.unknownFields == otherMessage.unknownFields || (self.unknownFields != nil && [self.unknownFields isEqual:otherMessage.unknownFields]));
 }
 - (NSUInteger) hash {
@@ -8713,6 +8733,9 @@ static SCGetLeagueLevelRsp* defaultSCGetLeagueLevelRspInstance = nil;
   }
   if (self.hasLLevel) {
     hashCode = hashCode * 31 + [[NSNumber numberWithLongLong:self.lLevel] hash];
+  }
+  if (self.hasLLeagueId) {
+    hashCode = hashCode * 31 + [[NSNumber numberWithLongLong:self.lLeagueId] hash];
   }
   hashCode = hashCode * 31 + [self.unknownFields hash];
   return hashCode;
@@ -8763,6 +8786,9 @@ static SCGetLeagueLevelRsp* defaultSCGetLeagueLevelRspInstance = nil;
   if (other.hasLLevel) {
     [self setLLevel:other.lLevel];
   }
+  if (other.hasLLeagueId) {
+    [self setLLeagueId:other.lLeagueId];
+  }
   [self mergeUnknownFields:other.unknownFields];
   return self;
 }
@@ -8795,6 +8821,10 @@ static SCGetLeagueLevelRsp* defaultSCGetLeagueLevelRspInstance = nil;
       }
       case 16: {
         [self setLLevel:[input readInt64]];
+        break;
+      }
+      case 24: {
+        [self setLLeagueId:[input readInt64]];
         break;
       }
     }
@@ -8830,6 +8860,22 @@ static SCGetLeagueLevelRsp* defaultSCGetLeagueLevelRspInstance = nil;
 - (SCGetLeagueLevelRspBuilder*) clearLLevel {
   result.hasLLevel = NO;
   result.lLevel = 0L;
+  return self;
+}
+- (BOOL) hasLLeagueId {
+  return result.hasLLeagueId;
+}
+- (SInt64) lLeagueId {
+  return result.lLeagueId;
+}
+- (SCGetLeagueLevelRspBuilder*) setLLeagueId:(SInt64) value {
+  result.hasLLeagueId = YES;
+  result.lLeagueId = value;
+  return self;
+}
+- (SCGetLeagueLevelRspBuilder*) clearLLeagueId {
+  result.hasLLeagueId = NO;
+  result.lLeagueId = 0L;
   return self;
 }
 @end

@@ -2034,14 +2034,18 @@ BOOL LEAGUE_MESSAGE_TYPEIsValidValue(LEAGUE_MESSAGE_TYPE value);
 @interface SCGetLeagueLevelRsp : PBGeneratedMessage {
 @private
   BOOL hasLLevel_:1;
+  BOOL hasLLeagueId_:1;
   BOOL hasEErrCode_:1;
   SInt64 lLevel;
+  SInt64 lLeagueId;
   ERROR_CODE_TYPE eErrCode;
 }
 - (BOOL) hasEErrCode;
 - (BOOL) hasLLevel;
+- (BOOL) hasLLeagueId;
 @property (readonly) ERROR_CODE_TYPE eErrCode;
 @property (readonly) SInt64 lLevel;
+@property (readonly) SInt64 lLeagueId;
 
 + (SCGetLeagueLevelRsp*) defaultInstance;
 - (SCGetLeagueLevelRsp*) defaultInstance;
@@ -2087,6 +2091,11 @@ BOOL LEAGUE_MESSAGE_TYPEIsValidValue(LEAGUE_MESSAGE_TYPE value);
 - (SInt64) lLevel;
 - (SCGetLeagueLevelRspBuilder*) setLLevel:(SInt64) value;
 - (SCGetLeagueLevelRspBuilder*) clearLLevel;
+
+- (BOOL) hasLLeagueId;
+- (SInt64) lLeagueId;
+- (SCGetLeagueLevelRspBuilder*) setLLeagueId:(SInt64) value;
+- (SCGetLeagueLevelRspBuilder*) clearLLeagueId;
 @end
 
 @interface LeaguePushMsg : PBGeneratedMessage {

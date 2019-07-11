@@ -20577,7 +20577,7 @@ public final class TexasPokerHttpLeague {
     long getUuid();
 
     /**
-     * <code>required int64 lLeagueID = 3;</code>
+     * <code>required int64 lLeagueID = 2;</code>
      *
      * <pre>
      *要增加上限的联盟ID
@@ -20585,7 +20585,7 @@ public final class TexasPokerHttpLeague {
      */
     boolean hasLLeagueID();
     /**
-     * <code>required int64 lLeagueID = 3;</code>
+     * <code>required int64 lLeagueID = 2;</code>
      *
      * <pre>
      *要增加上限的联盟ID
@@ -20650,7 +20650,7 @@ public final class TexasPokerHttpLeague {
               uuid_ = input.readInt64();
               break;
             }
-            case 24: {
+            case 16: {
               bitField0_ |= 0x00000002;
               lLeagueID_ = input.readInt64();
               break;
@@ -20718,10 +20718,10 @@ public final class TexasPokerHttpLeague {
       return uuid_;
     }
 
-    public static final int LLEAGUEID_FIELD_NUMBER = 3;
+    public static final int LLEAGUEID_FIELD_NUMBER = 2;
     private long lLeagueID_;
     /**
-     * <code>required int64 lLeagueID = 3;</code>
+     * <code>required int64 lLeagueID = 2;</code>
      *
      * <pre>
      *要增加上限的联盟ID
@@ -20731,7 +20731,7 @@ public final class TexasPokerHttpLeague {
       return ((bitField0_ & 0x00000002) == 0x00000002);
     }
     /**
-     * <code>required int64 lLeagueID = 3;</code>
+     * <code>required int64 lLeagueID = 2;</code>
      *
      * <pre>
      *要增加上限的联盟ID
@@ -20770,7 +20770,7 @@ public final class TexasPokerHttpLeague {
         output.writeInt64(1, uuid_);
       }
       if (((bitField0_ & 0x00000002) == 0x00000002)) {
-        output.writeInt64(3, lLeagueID_);
+        output.writeInt64(2, lLeagueID_);
       }
       getUnknownFields().writeTo(output);
     }
@@ -20787,7 +20787,7 @@ public final class TexasPokerHttpLeague {
       }
       if (((bitField0_ & 0x00000002) == 0x00000002)) {
         size += com.google.protobuf.CodedOutputStream
-          .computeInt64Size(3, lLeagueID_);
+          .computeInt64Size(2, lLeagueID_);
       }
       size += getUnknownFields().getSerializedSize();
       memoizedSerializedSize = size;
@@ -21053,7 +21053,7 @@ public final class TexasPokerHttpLeague {
 
       private long lLeagueID_ ;
       /**
-       * <code>required int64 lLeagueID = 3;</code>
+       * <code>required int64 lLeagueID = 2;</code>
        *
        * <pre>
        *要增加上限的联盟ID
@@ -21063,7 +21063,7 @@ public final class TexasPokerHttpLeague {
         return ((bitField0_ & 0x00000002) == 0x00000002);
       }
       /**
-       * <code>required int64 lLeagueID = 3;</code>
+       * <code>required int64 lLeagueID = 2;</code>
        *
        * <pre>
        *要增加上限的联盟ID
@@ -21073,7 +21073,7 @@ public final class TexasPokerHttpLeague {
         return lLeagueID_;
       }
       /**
-       * <code>required int64 lLeagueID = 3;</code>
+       * <code>required int64 lLeagueID = 2;</code>
        *
        * <pre>
        *要增加上限的联盟ID
@@ -21086,7 +21086,7 @@ public final class TexasPokerHttpLeague {
         return this;
       }
       /**
-       * <code>required int64 lLeagueID = 3;</code>
+       * <code>required int64 lLeagueID = 2;</code>
        *
        * <pre>
        *要增加上限的联盟ID
@@ -21139,6 +21139,15 @@ public final class TexasPokerHttpLeague {
      * </pre>
      */
     long getLLevel();
+
+    /**
+     * <code>optional int64 lLeagueID = 3;</code>
+     */
+    boolean hasLLeagueID();
+    /**
+     * <code>optional int64 lLeagueID = 3;</code>
+     */
+    long getLLeagueID();
   }
   /**
    * Protobuf type {@code texaspoker.SCGetLeagueLevelRsp}
@@ -21206,6 +21215,11 @@ public final class TexasPokerHttpLeague {
             case 16: {
               bitField0_ |= 0x00000002;
               lLevel_ = input.readInt64();
+              break;
+            }
+            case 24: {
+              bitField0_ |= 0x00000004;
+              lLeagueID_ = input.readInt64();
               break;
             }
           }
@@ -21286,9 +21300,25 @@ public final class TexasPokerHttpLeague {
       return lLevel_;
     }
 
+    public static final int LLEAGUEID_FIELD_NUMBER = 3;
+    private long lLeagueID_;
+    /**
+     * <code>optional int64 lLeagueID = 3;</code>
+     */
+    public boolean hasLLeagueID() {
+      return ((bitField0_ & 0x00000004) == 0x00000004);
+    }
+    /**
+     * <code>optional int64 lLeagueID = 3;</code>
+     */
+    public long getLLeagueID() {
+      return lLeagueID_;
+    }
+
     private void initFields() {
       eErrCode_ = com.texaspoker.moment.TexasPokerCommon.ERROR_CODE_TYPE.ERROR_CODE_TYPE_SUCCESS;
       lLevel_ = 0L;
+      lLeagueID_ = 0L;
     }
     private byte memoizedIsInitialized = -1;
     public final boolean isInitialized() {
@@ -21313,6 +21343,9 @@ public final class TexasPokerHttpLeague {
       if (((bitField0_ & 0x00000002) == 0x00000002)) {
         output.writeInt64(2, lLevel_);
       }
+      if (((bitField0_ & 0x00000004) == 0x00000004)) {
+        output.writeInt64(3, lLeagueID_);
+      }
       getUnknownFields().writeTo(output);
     }
 
@@ -21329,6 +21362,10 @@ public final class TexasPokerHttpLeague {
       if (((bitField0_ & 0x00000002) == 0x00000002)) {
         size += com.google.protobuf.CodedOutputStream
           .computeInt64Size(2, lLevel_);
+      }
+      if (((bitField0_ & 0x00000004) == 0x00000004)) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeInt64Size(3, lLeagueID_);
       }
       size += getUnknownFields().getSerializedSize();
       memoizedSerializedSize = size;
@@ -21451,6 +21488,8 @@ public final class TexasPokerHttpLeague {
         bitField0_ = (bitField0_ & ~0x00000001);
         lLevel_ = 0L;
         bitField0_ = (bitField0_ & ~0x00000002);
+        lLeagueID_ = 0L;
+        bitField0_ = (bitField0_ & ~0x00000004);
         return this;
       }
 
@@ -21487,6 +21526,10 @@ public final class TexasPokerHttpLeague {
           to_bitField0_ |= 0x00000002;
         }
         result.lLevel_ = lLevel_;
+        if (((from_bitField0_ & 0x00000004) == 0x00000004)) {
+          to_bitField0_ |= 0x00000004;
+        }
+        result.lLeagueID_ = lLeagueID_;
         result.bitField0_ = to_bitField0_;
         onBuilt();
         return result;
@@ -21508,6 +21551,9 @@ public final class TexasPokerHttpLeague {
         }
         if (other.hasLLevel()) {
           setLLevel(other.getLLevel());
+        }
+        if (other.hasLLeagueID()) {
+          setLLeagueID(other.getLLeagueID());
         }
         this.mergeUnknownFields(other.getUnknownFields());
         return this;
@@ -21619,6 +21665,38 @@ public final class TexasPokerHttpLeague {
       public Builder clearLLevel() {
         bitField0_ = (bitField0_ & ~0x00000002);
         lLevel_ = 0L;
+        onChanged();
+        return this;
+      }
+
+      private long lLeagueID_ ;
+      /**
+       * <code>optional int64 lLeagueID = 3;</code>
+       */
+      public boolean hasLLeagueID() {
+        return ((bitField0_ & 0x00000004) == 0x00000004);
+      }
+      /**
+       * <code>optional int64 lLeagueID = 3;</code>
+       */
+      public long getLLeagueID() {
+        return lLeagueID_;
+      }
+      /**
+       * <code>optional int64 lLeagueID = 3;</code>
+       */
+      public Builder setLLeagueID(long value) {
+        bitField0_ |= 0x00000004;
+        lLeagueID_ = value;
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>optional int64 lLeagueID = 3;</code>
+       */
+      public Builder clearLLeagueID() {
+        bitField0_ = (bitField0_ & ~0x00000004);
+        lLeagueID_ = 0L;
         onChanged();
         return this;
       }
@@ -25002,29 +25080,29 @@ public final class TexasPokerHttpLeague {
       "ErrCode\030\001 \002(\0162\033.texaspoker.ERROR_CODE_TY" +
       "PE\022\021\n\tlLeagueID\030\002 \001(\003\022\r\n\005lUuid\030\003 \001(\003\022\017\n\007" +
       "lClubID\030\004 \001(\003\022\016\n\006iLevel\030\005 \001(\005\"3\n\020CSGetLe" +
-      "agueLevel\022\014\n\004uuid\030\001 \002(\003\022\021\n\tlLeagueID\030\003 \002" +
-      "(\003\"T\n\023SCGetLeagueLevelRsp\022-\n\010eErrCode\030\001 " +
+      "agueLevel\022\014\n\004uuid\030\001 \002(\003\022\021\n\tlLeagueID\030\002 \002" +
+      "(\003\"g\n\023SCGetLeagueLevelRsp\022-\n\010eErrCode\030\001 " +
       "\002(\0162\033.texaspoker.ERROR_CODE_TYPE\022\016\n\006lLev" +
-      "el\030\002 \001(\003\"\240\002\n\rLeaguePushMsg\022\016\n\006lMsgID\030\001 \002" +
-      "(\003\022;\n\022eLeagueMessageType\030\002 \002(\0162\037.texaspo",
-      "ker.LEAGUE_MESSAGE_TYPE\022,\n\nstFromClub\030\003 " +
-      "\001(\0132\030.texaspoker.ClubBaseInfo\022*\n\010stToClu" +
-      "b\030\004 \001(\0132\030.texaspoker.ClubBaseInfo\0224\n\020stL" +
-      "eagueBaseInfo\030\005 \001(\0132\032.texaspoker.LeagueB" +
-      "aseInfo\022\014\n\004sMsg\030\006 \001(\t\022\021\n\tlFromUuid\030\007 \001(\003" +
-      "\022\021\n\tsFromNick\030\010 \001(\t\"=\n\021SCSystemLeagueMsg" +
-      "\022(\n\005vMsgs\030\001 \003(\0132\031.texaspoker.LeaguePushM" +
-      "sg\"5\n\024CSSystemLeagueMsgRsp\022\014\n\004uuid\030\001 \002(\003" +
-      "\022\017\n\007vMsgIds\030\002 \003(\003*X\n\nLEAGUE_ACT\022\030\n\024LEAGU" +
-      "E_ACCEPT_INVITE\020\001\022\026\n\022LEAGUE_DENY_INVITE\020",
-      "\002\022\030\n\024LEAGUE_REMOVE_INVITE\020\003**\n\022LEAGUE_SE" +
-      "ARCH_TYPE\022\024\n\020LEAGUE_ID_SEARCH\020\001*\261\001\n\023LEAG" +
-      "UE_MESSAGE_TYPE\022\030\n\024LEAGUE_MESSAGE_APPLY\020" +
-      "\001\022\031\n\025LEAGUE_MESSAGE_ACCEPT\020\002\022\027\n\023LEAGUE_M" +
-      "ESSAGE_DENY\020\003\022\031\n\025LEAGUE_MESSAGE_REMOVE\020\004" +
-      "\022\027\n\023LEAGUE_MESSAGE_QUIT\020\005\022\030\n\024LEAGUE_MESS" +
-      "AGE_ENTER\020\006B-\n\025com.texaspoker.momentB\024Te" +
-      "xasPokerHttpLeague"
+      "el\030\002 \001(\003\022\021\n\tlLeagueID\030\003 \001(\003\"\240\002\n\rLeaguePu" +
+      "shMsg\022\016\n\006lMsgID\030\001 \002(\003\022;\n\022eLeagueMessageT",
+      "ype\030\002 \002(\0162\037.texaspoker.LEAGUE_MESSAGE_TY" +
+      "PE\022,\n\nstFromClub\030\003 \001(\0132\030.texaspoker.Club" +
+      "BaseInfo\022*\n\010stToClub\030\004 \001(\0132\030.texaspoker." +
+      "ClubBaseInfo\0224\n\020stLeagueBaseInfo\030\005 \001(\0132\032" +
+      ".texaspoker.LeagueBaseInfo\022\014\n\004sMsg\030\006 \001(\t" +
+      "\022\021\n\tlFromUuid\030\007 \001(\003\022\021\n\tsFromNick\030\010 \001(\t\"=" +
+      "\n\021SCSystemLeagueMsg\022(\n\005vMsgs\030\001 \003(\0132\031.tex" +
+      "aspoker.LeaguePushMsg\"5\n\024CSSystemLeagueM" +
+      "sgRsp\022\014\n\004uuid\030\001 \002(\003\022\017\n\007vMsgIds\030\002 \003(\003*X\n\n" +
+      "LEAGUE_ACT\022\030\n\024LEAGUE_ACCEPT_INVITE\020\001\022\026\n\022",
+      "LEAGUE_DENY_INVITE\020\002\022\030\n\024LEAGUE_REMOVE_IN" +
+      "VITE\020\003**\n\022LEAGUE_SEARCH_TYPE\022\024\n\020LEAGUE_I" +
+      "D_SEARCH\020\001*\261\001\n\023LEAGUE_MESSAGE_TYPE\022\030\n\024LE" +
+      "AGUE_MESSAGE_APPLY\020\001\022\031\n\025LEAGUE_MESSAGE_A" +
+      "CCEPT\020\002\022\027\n\023LEAGUE_MESSAGE_DENY\020\003\022\031\n\025LEAG" +
+      "UE_MESSAGE_REMOVE\020\004\022\027\n\023LEAGUE_MESSAGE_QU" +
+      "IT\020\005\022\030\n\024LEAGUE_MESSAGE_ENTER\020\006B-\n\025com.te" +
+      "xaspoker.momentB\024TexasPokerHttpLeague"
     };
     com.google.protobuf.Descriptors.FileDescriptor.InternalDescriptorAssigner assigner =
         new com.google.protobuf.Descriptors.FileDescriptor.    InternalDescriptorAssigner() {
@@ -25194,7 +25272,7 @@ public final class TexasPokerHttpLeague {
     internal_static_texaspoker_SCGetLeagueLevelRsp_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_texaspoker_SCGetLeagueLevelRsp_descriptor,
-        new java.lang.String[] { "EErrCode", "LLevel", });
+        new java.lang.String[] { "EErrCode", "LLevel", "LLeagueID", });
     internal_static_texaspoker_LeaguePushMsg_descriptor =
       getDescriptor().getMessageTypes().get(26);
     internal_static_texaspoker_LeaguePushMsg_fieldAccessorTable = new
