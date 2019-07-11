@@ -182,6 +182,32 @@ message SCAddLeagueMaxMemberRsp{
     optional int32 iMaxMembers = 3;                               //增加后的最大俱乐部数
 };
 
+message CSUpdateLeagueLevel{
+    required int64 lLeagueID = 1;            //联盟id
+    required int64 lUuid=2;              
+    required int64 lClubID = 3;  
+    optional int32 iLevel = 4;               //升到几级         
+}
+
+message SCUpdateLeagueLevelRsp{
+    required ERROR_CODE_TYPE eErrCode = 1;                   // 错误码
+    optional int64 lLeagueID = 2;                             // 联盟id
+    optional int64 lUuid=3;                             
+    optional int64 lClubID = 4;  
+    optional int32 iLevel = 5;                                  //升到几级   
+}
+
+
+message CSGetLeagueLevel{
+    required int64 uuid=1;                                        //要增加的用户的uuid
+    required int64 lLeagueID=3;                                   //要增加上限的联盟ID
+}
+
+message SCGetLeagueLevelRsp{
+    required ERROR_CODE_TYPE eErrCode=1;
+    optional int64 lLevel = 2;                                   //联盟的等级
+}
+
 
 //[联盟系统消息类型]
 enum LEAGUE_MESSAGE_TYPE{
