@@ -308,7 +308,7 @@ message SetCMSClubLimitRedRequest{
 }
 message SetCMSClubLimitRedResponse{
     required ERROR_CODE_TYPE eErrCode = 1;                          // 错误码
-    required int64 lClubId = 1;                                     // 设置的俱乐部ID
+    required int64 lClubId = 2;                                     // 设置的俱乐部ID
 }
 
 // 查询俱乐部级别限红
