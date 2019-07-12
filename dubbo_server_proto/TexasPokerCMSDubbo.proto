@@ -1354,7 +1354,7 @@ message SetClubLimitRedCMSRequest{
     required int64 lLimitRed = 2;                                   // 限定的下注值
     required int64 lUuid = 3;                                       //操作用户ID
 }
-message SetCMSClubLimitRedCMSResponse{
+message SetClubLimitRedCMSResponse{
     required int32 iErrCode = 1;                                    // 错误码
 }
 
@@ -1478,7 +1478,7 @@ service CMSService {
 
     //牛仔限红设置
     rpc setClubLimitRedCMS(SetClubLimitRedCMSRequest) returns(SetClubLimitRedCMSResponse);
-    rpc getClubLimitRedCMS(GetClubLimitCMSRedRequest) returns(GetClubLimitCMSRedResponse);
+    rpc getClubLimitRedCMS(GetClubLimitRedCMSRequest) returns(GetClubLimitRedCMSResponse);
     rpc setClubUserLimitRedCMS(SetClubUserLimitRedCMSRequest) returns(SetClubUserLimitRedCMSResponse);
     rpc getClubUserLimitRedCMS(GetClubUserLimitRedCMSRequest) returns(GetClubUserLimitRedCMSResponse);
 }
