@@ -1478,8 +1478,11 @@ service CMSService {
 
     //牛仔限红设置
     rpc setClubLimitRedCMS(SetClubLimitRedCMSRequest) returns(SetClubLimitRedCMSResponse);
+    
     rpc getClubLimitRedCMS(GetClubLimitRedCMSRequest) returns(GetClubLimitRedCMSResponse);
+    
     rpc setClubUserLimitRedCMS(SetClubUserLimitRedCMSRequest) returns(SetClubUserLimitRedCMSResponse);
+
     rpc getClubUserLimitRedCMS(GetClubUserLimitRedCMSRequest) returns(GetClubUserLimitRedCMSResponse);
 }
 
