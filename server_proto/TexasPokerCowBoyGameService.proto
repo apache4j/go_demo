@@ -334,11 +334,11 @@ message SetCMSClubUserLimitRedResponse{
 }
 
 // 查询俱乐部玩家限红
-message SetCMSClubUserLimitRedRequest{
+message GetCMSClubUserLimitRedRequest{
     required int64 lClubId = 1;                                     // 设置的俱乐部ID
     required int64 uuid = 2;                                        // 设置的玩家uuid
 }
-message SetCMSClubUserLimitRedResponse{
+message GetCMSClubUserLimitRedResponse{
     required ERROR_CODE_TYPE eErrCode = 1;                          // 错误码
     required int64 lClubId = 2;                                     // 设置的俱乐部ID
     required int64 uuid = 3;                                        // 设置的玩家uuid
