@@ -1393,7 +1393,24 @@ message GetClubUserLimitRedCMSResponse{
     optional int64 lLimitRed = 4;                                   // 限定的下注值
 }
 
+// 删除俱乐部的特定限红
+message RemoveClubLimitRedCMSRequest{
+    required int64 lClubId = 1;                                     // 俱乐部ID
+    optional int64 operator = 2;                                    // 操作人
+}
+message RemoveClubLimitRedCMSResponse{
+    required int32 iErrCode = 1;                          // 错误码
+}
 
+// 删除俱乐部的特定限红
+message RemoveClubUserLimitRedCMSRequest{
+    required int64 lClubId = 1;                                     // 俱乐部ID
+    optional int64 uuid = 2;                                        // 删除的玩家
+    optional int64 operator = 3;                                    // 操作人
+}
+message RemoveClubUserLimitRedCMSResponse{
+    required int32 iErrCode = 1;                          // 错误码
+}
 
 
 
@@ -1484,6 +1501,10 @@ service CMSService {
     rpc setClubUserLimitRedCMS(SetClubUserLimitRedCMSRequest) returns(SetClubUserLimitRedCMSResponse);
 
     rpc getClubUserLimitRedCMS(GetClubUserLimitRedCMSRequest) returns(GetClubUserLimitRedCMSResponse);
+
+    rpc removeClubLimitRedCMS(RemoveClubLimitRedCMSRequest) returns(RemoveClubLimitRedCMSResponse);
+
+    rpc removeClubUserLimitRedCMS(RemoveClubUserLimitRedCMSRequest) returns(RemoveClubUserLimitRedCMSResponse);
 }
 
 option java_generic_services = true;
