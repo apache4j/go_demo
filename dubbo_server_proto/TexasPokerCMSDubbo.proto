@@ -1360,7 +1360,7 @@ message SetClubLimitRedCMSResponse{
 
 // 查询俱乐部级别限红
 message GetClubLimitRedCMSRequest{
-    required int32 lClubId = 1;                                     //用户ID
+    required int64 lUuid = 1;                                       //用户ID
     required int64 lClubId = 2;                                     // 设置的俱乐部ID
 }
 message GetClubLimitRedCMSResponse{
