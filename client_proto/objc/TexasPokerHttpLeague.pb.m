@@ -73,6 +73,7 @@ BOOL LEAGUE_MESSAGE_TYPEIsValidValue(LEAGUE_MESSAGE_TYPE value) {
 @property SInt64 lOfcDrawNum;
 @property SInt64 lOfcWinBackNum;
 @property SInt64 lOfcLoseBackNum;
+@property SInt32 iLevel;
 @end
 
 @implementation LeagueBaseInfo
@@ -217,6 +218,13 @@ BOOL LEAGUE_MESSAGE_TYPEIsValidValue(LEAGUE_MESSAGE_TYPE value) {
   hasLOfcLoseBackNum_ = !!value_;
 }
 @synthesize lOfcLoseBackNum;
+- (BOOL) hasILevel {
+  return !!hasILevel_;
+}
+- (void) setHasILevel:(BOOL) value_ {
+  hasILevel_ = !!value_;
+}
+@synthesize iLevel;
 - (id) init {
   if ((self = [super init])) {
     self.lLeagueId = 0L;
@@ -239,6 +247,7 @@ BOOL LEAGUE_MESSAGE_TYPEIsValidValue(LEAGUE_MESSAGE_TYPE value) {
     self.lOfcDrawNum = 0L;
     self.lOfcWinBackNum = 0L;
     self.lOfcLoseBackNum = 0L;
+    self.iLevel = 0;
   }
   return self;
 }
@@ -327,6 +336,9 @@ static LeagueBaseInfo* defaultLeagueBaseInfoInstance = nil;
   if (self.hasLOfcLoseBackNum) {
     [output writeInt64:20 value:self.lOfcLoseBackNum];
   }
+  if (self.hasILevel) {
+    [output writeInt32:21 value:self.iLevel];
+  }
   [self.unknownFields writeToCodedOutputStream:output];
 }
 - (SInt32) serializedSize {
@@ -395,6 +407,9 @@ static LeagueBaseInfo* defaultLeagueBaseInfoInstance = nil;
   }
   if (self.hasLOfcLoseBackNum) {
     size_ += computeInt64Size(20, self.lOfcLoseBackNum);
+  }
+  if (self.hasILevel) {
+    size_ += computeInt32Size(21, self.iLevel);
   }
   size_ += self.unknownFields.serializedSize;
   memoizedSerializedSize = size_;
@@ -491,6 +506,9 @@ static LeagueBaseInfo* defaultLeagueBaseInfoInstance = nil;
   if (self.hasLOfcLoseBackNum) {
     [output appendFormat:@"%@%@: %@\n", indent, @"lOfcLoseBackNum", [NSNumber numberWithLongLong:self.lOfcLoseBackNum]];
   }
+  if (self.hasILevel) {
+    [output appendFormat:@"%@%@: %@\n", indent, @"iLevel", [NSNumber numberWithInteger:self.iLevel]];
+  }
   [self.unknownFields writeDescriptionTo:output withIndent:indent];
 }
 - (BOOL) isEqual:(id)other {
@@ -542,6 +560,8 @@ static LeagueBaseInfo* defaultLeagueBaseInfoInstance = nil;
       (!self.hasLOfcWinBackNum || self.lOfcWinBackNum == otherMessage.lOfcWinBackNum) &&
       self.hasLOfcLoseBackNum == otherMessage.hasLOfcLoseBackNum &&
       (!self.hasLOfcLoseBackNum || self.lOfcLoseBackNum == otherMessage.lOfcLoseBackNum) &&
+      self.hasILevel == otherMessage.hasILevel &&
+      (!self.hasILevel || self.iLevel == otherMessage.iLevel) &&
       (self.unknownFields == otherMessage.unknownFields || (self.unknownFields != nil && [self.unknownFields isEqual:otherMessage.unknownFields]));
 }
 - (NSUInteger) hash {
@@ -605,6 +625,9 @@ static LeagueBaseInfo* defaultLeagueBaseInfoInstance = nil;
   }
   if (self.hasLOfcLoseBackNum) {
     hashCode = hashCode * 31 + [[NSNumber numberWithLongLong:self.lOfcLoseBackNum] hash];
+  }
+  if (self.hasILevel) {
+    hashCode = hashCode * 31 + [[NSNumber numberWithInteger:self.iLevel] hash];
   }
   hashCode = hashCode * 31 + [self.unknownFields hash];
   return hashCode;
@@ -709,6 +732,9 @@ static LeagueBaseInfo* defaultLeagueBaseInfoInstance = nil;
   if (other.hasLOfcLoseBackNum) {
     [self setLOfcLoseBackNum:other.lOfcLoseBackNum];
   }
+  if (other.hasILevel) {
+    [self setILevel:other.iLevel];
+  }
   [self mergeUnknownFields:other.unknownFields];
   return self;
 }
@@ -808,6 +834,10 @@ static LeagueBaseInfo* defaultLeagueBaseInfoInstance = nil;
       }
       case 160: {
         [self setLOfcLoseBackNum:[input readInt64]];
+        break;
+      }
+      case 168: {
+        [self setILevel:[input readInt32]];
         break;
       }
     }
@@ -1131,6 +1161,22 @@ static LeagueBaseInfo* defaultLeagueBaseInfoInstance = nil;
 - (LeagueBaseInfoBuilder*) clearLOfcLoseBackNum {
   result.hasLOfcLoseBackNum = NO;
   result.lOfcLoseBackNum = 0L;
+  return self;
+}
+- (BOOL) hasILevel {
+  return result.hasILevel;
+}
+- (SInt32) iLevel {
+  return result.iLevel;
+}
+- (LeagueBaseInfoBuilder*) setILevel:(SInt32) value {
+  result.hasILevel = YES;
+  result.iLevel = value;
+  return self;
+}
+- (LeagueBaseInfoBuilder*) clearILevel {
+  result.hasILevel = NO;
+  result.iLevel = 0;
   return self;
 }
 @end

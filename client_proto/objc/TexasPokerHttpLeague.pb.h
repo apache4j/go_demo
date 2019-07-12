@@ -209,6 +209,7 @@ BOOL LEAGUE_MESSAGE_TYPEIsValidValue(LEAGUE_MESSAGE_TYPE value);
   BOOL hasIStatus_:1;
   BOOL hasBCredit_:1;
   BOOL hasBPotDrawCredit_:1;
+  BOOL hasILevel_:1;
   BOOL hasSLeagueName_:1;
   BOOL hasSLeagueCreditName_:1;
   SInt64 lLeagueId;
@@ -229,6 +230,7 @@ BOOL LEAGUE_MESSAGE_TYPEIsValidValue(LEAGUE_MESSAGE_TYPE value);
   SInt32 iStatus;
   SInt32 bCredit;
   SInt32 bPotDrawCredit;
+  SInt32 iLevel;
   NSString* sLeagueName;
   NSString* sLeagueCreditName;
 }
@@ -252,6 +254,7 @@ BOOL LEAGUE_MESSAGE_TYPEIsValidValue(LEAGUE_MESSAGE_TYPE value);
 - (BOOL) hasLOfcDrawNum;
 - (BOOL) hasLOfcWinBackNum;
 - (BOOL) hasLOfcLoseBackNum;
+- (BOOL) hasILevel;
 @property (readonly) SInt64 lLeagueId;
 @property (readonly) SInt64 stLeagueCreator;
 @property (readonly, strong) NSString* sLeagueName;
@@ -272,6 +275,7 @@ BOOL LEAGUE_MESSAGE_TYPEIsValidValue(LEAGUE_MESSAGE_TYPE value);
 @property (readonly) SInt64 lOfcDrawNum;
 @property (readonly) SInt64 lOfcWinBackNum;
 @property (readonly) SInt64 lOfcLoseBackNum;
+@property (readonly) SInt32 iLevel;
 
 + (LeagueBaseInfo*) defaultInstance;
 - (LeagueBaseInfo*) defaultInstance;
@@ -407,6 +411,11 @@ BOOL LEAGUE_MESSAGE_TYPEIsValidValue(LEAGUE_MESSAGE_TYPE value);
 - (SInt64) lOfcLoseBackNum;
 - (LeagueBaseInfoBuilder*) setLOfcLoseBackNum:(SInt64) value;
 - (LeagueBaseInfoBuilder*) clearLOfcLoseBackNum;
+
+- (BOOL) hasILevel;
+- (SInt32) iLevel;
+- (LeagueBaseInfoBuilder*) setILevel:(SInt32) value;
+- (LeagueBaseInfoBuilder*) clearILevel;
 @end
 
 @interface LeagueInfo : PBGeneratedMessage {
