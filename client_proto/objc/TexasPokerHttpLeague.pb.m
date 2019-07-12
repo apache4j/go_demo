@@ -7942,6 +7942,7 @@ static CSUpdateLeagueLevel* defaultCSUpdateLeagueLevelInstance = nil;
 @property SInt64 lUuid;
 @property SInt64 lClubId;
 @property SInt32 iLevel;
+@property SInt64 lReaminCoins;
 @end
 
 @implementation SCUpdateLeagueLevelRsp
@@ -7981,6 +7982,13 @@ static CSUpdateLeagueLevel* defaultCSUpdateLeagueLevelInstance = nil;
   hasILevel_ = !!value_;
 }
 @synthesize iLevel;
+- (BOOL) hasLReaminCoins {
+  return !!hasLReaminCoins_;
+}
+- (void) setHasLReaminCoins:(BOOL) value_ {
+  hasLReaminCoins_ = !!value_;
+}
+@synthesize lReaminCoins;
 - (id) init {
   if ((self = [super init])) {
     self.eErrCode = ERROR_CODE_TYPEErrorCodeTypeSuccess;
@@ -7988,6 +7996,7 @@ static CSUpdateLeagueLevel* defaultCSUpdateLeagueLevelInstance = nil;
     self.lUuid = 0L;
     self.lClubId = 0L;
     self.iLevel = 0;
+    self.lReaminCoins = 0L;
   }
   return self;
 }
@@ -8025,6 +8034,9 @@ static SCUpdateLeagueLevelRsp* defaultSCUpdateLeagueLevelRspInstance = nil;
   if (self.hasILevel) {
     [output writeInt32:5 value:self.iLevel];
   }
+  if (self.hasLReaminCoins) {
+    [output writeInt64:6 value:self.lReaminCoins];
+  }
   [self.unknownFields writeToCodedOutputStream:output];
 }
 - (SInt32) serializedSize {
@@ -8048,6 +8060,9 @@ static SCUpdateLeagueLevelRsp* defaultSCUpdateLeagueLevelRspInstance = nil;
   }
   if (self.hasILevel) {
     size_ += computeInt32Size(5, self.iLevel);
+  }
+  if (self.hasLReaminCoins) {
+    size_ += computeInt64Size(6, self.lReaminCoins);
   }
   size_ += self.unknownFields.serializedSize;
   memoizedSerializedSize = size_;
@@ -8099,6 +8114,9 @@ static SCUpdateLeagueLevelRsp* defaultSCUpdateLeagueLevelRspInstance = nil;
   if (self.hasILevel) {
     [output appendFormat:@"%@%@: %@\n", indent, @"iLevel", [NSNumber numberWithInteger:self.iLevel]];
   }
+  if (self.hasLReaminCoins) {
+    [output appendFormat:@"%@%@: %@\n", indent, @"lReaminCoins", [NSNumber numberWithLongLong:self.lReaminCoins]];
+  }
   [self.unknownFields writeDescriptionTo:output withIndent:indent];
 }
 - (BOOL) isEqual:(id)other {
@@ -8120,6 +8138,8 @@ static SCUpdateLeagueLevelRsp* defaultSCUpdateLeagueLevelRspInstance = nil;
       (!self.hasLClubId || self.lClubId == otherMessage.lClubId) &&
       self.hasILevel == otherMessage.hasILevel &&
       (!self.hasILevel || self.iLevel == otherMessage.iLevel) &&
+      self.hasLReaminCoins == otherMessage.hasLReaminCoins &&
+      (!self.hasLReaminCoins || self.lReaminCoins == otherMessage.lReaminCoins) &&
       (self.unknownFields == otherMessage.unknownFields || (self.unknownFields != nil && [self.unknownFields isEqual:otherMessage.unknownFields]));
 }
 - (NSUInteger) hash {
@@ -8138,6 +8158,9 @@ static SCUpdateLeagueLevelRsp* defaultSCUpdateLeagueLevelRspInstance = nil;
   }
   if (self.hasILevel) {
     hashCode = hashCode * 31 + [[NSNumber numberWithInteger:self.iLevel] hash];
+  }
+  if (self.hasLReaminCoins) {
+    hashCode = hashCode * 31 + [[NSNumber numberWithLongLong:self.lReaminCoins] hash];
   }
   hashCode = hashCode * 31 + [self.unknownFields hash];
   return hashCode;
@@ -8197,6 +8220,9 @@ static SCUpdateLeagueLevelRsp* defaultSCUpdateLeagueLevelRspInstance = nil;
   if (other.hasILevel) {
     [self setILevel:other.iLevel];
   }
+  if (other.hasLReaminCoins) {
+    [self setLReaminCoins:other.lReaminCoins];
+  }
   [self mergeUnknownFields:other.unknownFields];
   return self;
 }
@@ -8241,6 +8267,10 @@ static SCUpdateLeagueLevelRsp* defaultSCUpdateLeagueLevelRspInstance = nil;
       }
       case 40: {
         [self setILevel:[input readInt32]];
+        break;
+      }
+      case 48: {
+        [self setLReaminCoins:[input readInt64]];
         break;
       }
     }
@@ -8324,6 +8354,22 @@ static SCUpdateLeagueLevelRsp* defaultSCUpdateLeagueLevelRspInstance = nil;
 - (SCUpdateLeagueLevelRspBuilder*) clearILevel {
   result.hasILevel = NO;
   result.iLevel = 0;
+  return self;
+}
+- (BOOL) hasLReaminCoins {
+  return result.hasLReaminCoins;
+}
+- (SInt64) lReaminCoins {
+  return result.lReaminCoins;
+}
+- (SCUpdateLeagueLevelRspBuilder*) setLReaminCoins:(SInt64) value {
+  result.hasLReaminCoins = YES;
+  result.lReaminCoins = value;
+  return self;
+}
+- (SCUpdateLeagueLevelRspBuilder*) clearLReaminCoins {
+  result.hasLReaminCoins = NO;
+  result.lReaminCoins = 0L;
   return self;
 }
 @end
