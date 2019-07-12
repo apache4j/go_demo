@@ -301,6 +301,50 @@ message RemoveCowBoyGameRoomInfosResponse{
     required ERROR_CODE_TYPE eErrCode = 1;                          // 错误码
 }
 
+// 设置俱乐部级别限红
+message SetCMSClubLimitRedRequest{
+    required int64 lClubId = 1;                                     // 设置的俱乐部ID
+    required int64 lLimitRed = 2;                                   // 限定的下注值
+}
+message SetCMSClubLimitRedResponse{
+    required ERROR_CODE_TYPE eErrCode = 1;                          // 错误码
+    required int64 lClubId = 1;                                     // 设置的俱乐部ID
+}
+
+// 查询俱乐部级别限红
+message GetCMSClubLimitRedRequest{
+    required int64 lClubId = 1;                                     // 设置的俱乐部ID
+}
+message GetCMSClubLimitRedResponse{
+    required ERROR_CODE_TYPE eErrCode = 1;                          // 错误码
+    required int64 lClubId = 2;                                     // 设置的俱乐部ID
+    required int64 lLimitRed = 3;                                   // 限定的下注值
+}
+
+// 设置俱乐部玩家限红
+message SetCMSClubUserLimitRedRequest{
+    required int64 lClubId = 1;                                     // 设置的俱乐部ID
+    required int64 uuid = 2;                                        // 设置的玩家uuid
+    required int64 lLimitRed = 3;                                   // 限定的下注值
+}
+message SetCMSClubUserLimitRedResponse{
+    required ERROR_CODE_TYPE eErrCode = 1;                          // 错误码
+    required int64 lClubId = 2;                                     // 设置的俱乐部ID
+    required int64 uuid = 3;                                        // 设置的玩家uuid
+}
+
+// 查询俱乐部玩家限红
+message SetCMSClubUserLimitRedRequest{
+    required int64 lClubId = 1;                                     // 设置的俱乐部ID
+    required int64 uuid = 2;                                        // 设置的玩家uuid
+}
+message SetCMSClubUserLimitRedResponse{
+    required ERROR_CODE_TYPE eErrCode = 1;                          // 错误码
+    required int64 lClubId = 2;                                     // 设置的俱乐部ID
+    required int64 uuid = 3;                                        // 设置的玩家uuid
+    required int64 lLimitRed = 4;                                   // 限定的下注值
+}
+
 service CowBoyGameService {
     // 创建房间
     rpc createCowBoyGameRoom(CreateCowBoyGameRoomRequest) returns (CreateCowBoyGameRoomResponse);
@@ -347,6 +391,15 @@ service CowBoyGameService {
     // 依据牌局ID查询牌局赔付总额
     rpc getTotalReturnsByRoomIds(GetTotalReturnsByRoomIdsRequest) returns (GetTotalReturnsByRoomIdsResponse);
 
+
+    // CMS设置俱乐部特定限红
+    rpc setCMSClubLimitRed(SetCMSClubLimitRedRequest) returns (SetCMSClubLimitRedResponse);
+    // CMS设置俱乐部特定限红
+    rpc getCMSClubLimitRed(GetCMSClubLimitRedRequest) returns (GetCMSClubLimitRedResponse);
+    // CMS设置俱乐部玩家特定限红
+    rpc setCMSClubUserLimitRed(SetCMSClubUserLimitRedRequest) returns (SetCMSClubUserLimitRedResponse);
+    // CMS设置俱乐部玩家特定限红
+    rpc getCMSClubUserLimitRed(GetCMSClubUserLimitRedRequest) returns (GetCMSClubUserLimitRedResponse);
 
 
     // 暂时没啥用
