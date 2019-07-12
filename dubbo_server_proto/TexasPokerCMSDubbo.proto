@@ -1365,8 +1365,8 @@ message GetClubLimitRedCMSRequest{
 }
 message GetClubLimitRedCMSResponse{
     required int32 iErrCode = 1;                                    // 错误码
-    required int64 lClubId = 2;                                     // 设置的俱乐部ID
-    required int64 lLimitRed = 3;                                   // 限定的下注值
+    optional int64 lClubId = 2;                                     // 设置的俱乐部ID
+    optional int64 lLimitRed = 3;                                   // 限定的下注值
 }
 
 // 设置俱乐部玩家限红
@@ -1388,9 +1388,9 @@ message GetClubUserLimitRedCMSRequest{
 }
 message GetClubUserLimitRedCMSResponse{
     required int32 iErrCode = 1;                                     // 错误码
-    required int64 lClubId = 2;                                     // 设置的俱乐部ID
-    required int64 uuid = 3;                                        // 设置的玩家uuid
-    required int64 lLimitRed = 4;                                   // 限定的下注值
+    optional int64 lClubId = 2;                                     // 设置的俱乐部ID
+    optional int64 uuid = 3;                                        // 设置的玩家uuid
+    optional int64 lLimitRed = 4;                                   // 限定的下注值
 }
 
 
