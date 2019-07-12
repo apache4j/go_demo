@@ -326,6 +326,7 @@ message SetCMSClubUserLimitRedRequest{
     required int64 lClubId = 1;                                     // 设置的俱乐部ID
     required int64 uuid = 2;                                        // 设置的玩家uuid
     required int64 lLimitRed = 3;                                   // 限定的下注值
+    required int64 operator = 4;                                    // 操作人
 }
 message SetCMSClubUserLimitRedResponse{
     required ERROR_CODE_TYPE eErrCode = 1;                          // 错误码
@@ -342,7 +343,29 @@ message GetCMSClubUserLimitRedResponse{
     required ERROR_CODE_TYPE eErrCode = 1;                          // 错误码
     required int64 lClubId = 2;                                     // 设置的俱乐部ID
     required int64 uuid = 3;                                        // 设置的玩家uuid
-    required int64 lLimitRed = 4;                                   // 限定的下注值
+    optional int64 lLimitRed = 4;                                   // 限定的下注值
+    optional int64 operator = 5;                                    // 操作人
+}
+
+// 删除俱乐部的特定限红
+message RemoveCMSClubLimitRedRequest{
+    required int64 lClubId = 1;                                     // 俱乐部ID
+    optional int64 operator = 2;                                    // 操作人
+}
+message RemoveCMSClubLimitRedResponse{
+    required ERROR_CODE_TYPE eErrCode = 1;                          // 错误码
+    required int64 lClubId = 2;                                     // 俱乐部ID
+}
+
+// 删除俱乐部的特定限红
+message RemoveCMSClubUserLimitRedRequest{
+    required int64 lClubId = 1;                                     // 俱乐部ID
+    optional int64 uuid = 2;                                        // 删除的玩家
+    optional int64 operator = 3;                                    // 操作人
+}
+message RemoveCMSClubUserLimitRedResponse{
+    required ERROR_CODE_TYPE eErrCode = 1;                          // 错误码
+    required int64 lClubId = 2;                                     // 俱乐部ID
 }
 
 service CowBoyGameService {
@@ -400,7 +423,10 @@ service CowBoyGameService {
     rpc setCMSClubUserLimitRed(SetCMSClubUserLimitRedRequest) returns (SetCMSClubUserLimitRedResponse);
     // CMS设置俱乐部玩家特定限红
     rpc getCMSClubUserLimitRed(GetCMSClubUserLimitRedRequest) returns (GetCMSClubUserLimitRedResponse);
-
+    // CMS移除俱乐部的特定限红
+    rpc removeCMSClubLimitRed(RemoveCMSClubLimitRedRequest) returns (RemoveCMSClubLimitRedResponse);
+    // CMS移除俱乐部某个用户的特定限红
+    rpc removeCMSClubUserLimitRed(RemoveCMSClubUserLimitRedRequest) returns (RemoveCMSClubUserLimitRedResponse);
 
     // 暂时没啥用
     rpc removeCowBoyGameRoomInfosDebug(RemoveCowBoyGameRoomInfosRequest) returns (RemoveCowBoyGameRoomInfosResponse);
