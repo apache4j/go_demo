@@ -1347,6 +1347,57 @@ message GetPlayerLoginInfomationResponse{
       required int32 iErrCode = 1;
 }
 
+
+// 设置俱乐部级别限红
+message SetClubLimitRedCMSRequest{
+    required int64 lClubId = 1;                                     // 设置的俱乐部ID
+    required int64 lLimitRed = 2;                                   // 限定的下注值
+    required int64 lUuid = 3;                                       //操作用户ID
+}
+message SetClubLimitRedCMSResponse{
+    required int32 iErrCode = 1;                                    // 错误码
+}
+
+// 查询俱乐部级别限红
+message GetClubLimitRedCMSRequest{
+    required int64 lUuid = 1;                                       //用户ID
+    required int64 lClubId = 2;                                     // 设置的俱乐部ID
+}
+message GetClubLimitRedCMSResponse{
+    required int32 iErrCode = 1;                                    // 错误码
+    required int64 lClubId = 2;                                     // 设置的俱乐部ID
+    required int64 lLimitRed = 3;                                   // 限定的下注值
+}
+
+// 设置俱乐部玩家限红
+message SetClubUserLimitRedCMSRequest{
+    required int64 lClubId = 1;                                     // 设置的俱乐部ID
+    required int64 uuid = 2;                                        // 设置的玩家uuid
+    required int64 lLimitRed = 3;                                   // 限定的下注值
+    required int64 lOuuid = 4;                                      //操作用户ID
+}
+message SetClubUserLimitRedCMSResponse{
+    required int32 iErrCode = 1;                                     // 错误码
+}
+
+// 查询俱乐部玩家限红
+message GetClubUserLimitRedCMSRequest{
+    required int64 lClubId = 1;                                     // 设置的俱乐部ID
+    required int64 uuid = 2;                                        // 设置的玩家uuid
+    required int64 lOuuid = 3;                                      //操作用户ID
+}
+message GetClubUserLimitRedCMSResponse{
+    required int32 iErrCode = 1;                                     // 错误码
+    required int64 lClubId = 2;                                     // 设置的俱乐部ID
+    required int64 uuid = 3;                                        // 设置的玩家uuid
+    required int64 lLimitRed = 4;                                   // 限定的下注值
+}
+
+
+
+
+
+
 service CMSService {
     rpc removeClubUser(RemoveClubUserRequest) returns (RemoveClubUserResponse);
     rpc setClubFund(SetClubFundRequest) returns (SetClubFundResponse);
@@ -1423,6 +1474,16 @@ service CMSService {
     rpc setCMSRetainLimitLose(SetCMSRetainLimitLoseRequest) returns(SetCMSRetainLimitLoseResponse);
     rpc setCMSCommonProportion(SetCMSCommonProportionRequest) returns(SetCMSCommonProportionResponse);
     rpc getPlayerLoginInfomation(GetPlayerLoginInfomationRequest) returns(GetPlayerLoginInfomationResponse);
+
+
+    //牛仔限红设置
+    rpc setClubLimitRedCMS(SetClubLimitRedCMSRequest) returns(SetClubLimitRedCMSResponse);
+    
+    rpc getClubLimitRedCMS(GetClubLimitRedCMSRequest) returns(GetClubLimitRedCMSResponse);
+
+    rpc setClubUserLimitRedCMS(SetClubUserLimitRedCMSRequest) returns(SetClubUserLimitRedCMSResponse);
+
+    rpc getClubUserLimitRedCMS(GetClubUserLimitRedCMSRequest) returns(GetClubUserLimitRedCMSResponse);
 }
 
 option java_generic_services = true;

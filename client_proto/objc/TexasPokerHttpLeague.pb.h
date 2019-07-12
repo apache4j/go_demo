@@ -1893,11 +1893,13 @@ BOOL LEAGUE_MESSAGE_TYPEIsValidValue(LEAGUE_MESSAGE_TYPE value);
   BOOL hasLLeagueId_:1;
   BOOL hasLUuid_:1;
   BOOL hasLClubId_:1;
+  BOOL hasLReaminCoins_:1;
   BOOL hasILevel_:1;
   BOOL hasEErrCode_:1;
   SInt64 lLeagueId;
   SInt64 lUuid;
   SInt64 lClubId;
+  SInt64 lReaminCoins;
   SInt32 iLevel;
   ERROR_CODE_TYPE eErrCode;
 }
@@ -1906,11 +1908,13 @@ BOOL LEAGUE_MESSAGE_TYPEIsValidValue(LEAGUE_MESSAGE_TYPE value);
 - (BOOL) hasLUuid;
 - (BOOL) hasLClubId;
 - (BOOL) hasILevel;
+- (BOOL) hasLReaminCoins;
 @property (readonly) ERROR_CODE_TYPE eErrCode;
 @property (readonly) SInt64 lLeagueId;
 @property (readonly) SInt64 lUuid;
 @property (readonly) SInt64 lClubId;
 @property (readonly) SInt32 iLevel;
+@property (readonly) SInt64 lReaminCoins;
 
 + (SCUpdateLeagueLevelRsp*) defaultInstance;
 - (SCUpdateLeagueLevelRsp*) defaultInstance;
@@ -1971,6 +1975,11 @@ BOOL LEAGUE_MESSAGE_TYPEIsValidValue(LEAGUE_MESSAGE_TYPE value);
 - (SInt32) iLevel;
 - (SCUpdateLeagueLevelRspBuilder*) setILevel:(SInt32) value;
 - (SCUpdateLeagueLevelRspBuilder*) clearILevel;
+
+- (BOOL) hasLReaminCoins;
+- (SInt64) lReaminCoins;
+- (SCUpdateLeagueLevelRspBuilder*) setLReaminCoins:(SInt64) value;
+- (SCUpdateLeagueLevelRspBuilder*) clearLReaminCoins;
 @end
 
 @interface CSGetLeagueLevel : PBGeneratedMessage {
