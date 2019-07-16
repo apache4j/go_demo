@@ -133,6 +133,7 @@ message CSCreateCrbGameRoom {
     optional int32 bBuyinControl = 16;                          // 是否开启控制玩家带入
     optional int32 IMinDealerBuyinMultiple = 17;       
     optional int32 bPaidStart = 18;                             //是否付费开局，默认0是不付费，1付费
+    optional int64 lDealerBuyin = 19;                           // 加勒比新版 创建房间时 庄家买入上传
 };
 
 // 创建加勒比房间回包
