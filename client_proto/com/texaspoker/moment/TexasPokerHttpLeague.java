@@ -19932,6 +19932,23 @@ public final class TexasPokerHttpLeague {
      * </pre>
      */
     long getLReaminCoins();
+
+    /**
+     * <code>optional int32 iMaxMembers = 7;</code>
+     *
+     * <pre>
+     *成员数量
+     * </pre>
+     */
+    boolean hasIMaxMembers();
+    /**
+     * <code>optional int32 iMaxMembers = 7;</code>
+     *
+     * <pre>
+     *成员数量
+     * </pre>
+     */
+    int getIMaxMembers();
   }
   /**
    * Protobuf type {@code texaspoker.SCUpdateLeagueLevelRsp}
@@ -20019,6 +20036,11 @@ public final class TexasPokerHttpLeague {
             case 48: {
               bitField0_ |= 0x00000020;
               lReaminCoins_ = input.readInt64();
+              break;
+            }
+            case 56: {
+              bitField0_ |= 0x00000040;
+              iMaxMembers_ = input.readInt32();
               break;
             }
           }
@@ -20183,6 +20205,29 @@ public final class TexasPokerHttpLeague {
       return lReaminCoins_;
     }
 
+    public static final int IMAXMEMBERS_FIELD_NUMBER = 7;
+    private int iMaxMembers_;
+    /**
+     * <code>optional int32 iMaxMembers = 7;</code>
+     *
+     * <pre>
+     *成员数量
+     * </pre>
+     */
+    public boolean hasIMaxMembers() {
+      return ((bitField0_ & 0x00000040) == 0x00000040);
+    }
+    /**
+     * <code>optional int32 iMaxMembers = 7;</code>
+     *
+     * <pre>
+     *成员数量
+     * </pre>
+     */
+    public int getIMaxMembers() {
+      return iMaxMembers_;
+    }
+
     private void initFields() {
       eErrCode_ = com.texaspoker.moment.TexasPokerCommon.ERROR_CODE_TYPE.ERROR_CODE_TYPE_SUCCESS;
       lLeagueID_ = 0L;
@@ -20190,6 +20235,7 @@ public final class TexasPokerHttpLeague {
       lClubID_ = 0L;
       iLevel_ = 0;
       lReaminCoins_ = 0L;
+      iMaxMembers_ = 0;
     }
     private byte memoizedIsInitialized = -1;
     public final boolean isInitialized() {
@@ -20226,6 +20272,9 @@ public final class TexasPokerHttpLeague {
       if (((bitField0_ & 0x00000020) == 0x00000020)) {
         output.writeInt64(6, lReaminCoins_);
       }
+      if (((bitField0_ & 0x00000040) == 0x00000040)) {
+        output.writeInt32(7, iMaxMembers_);
+      }
       getUnknownFields().writeTo(output);
     }
 
@@ -20258,6 +20307,10 @@ public final class TexasPokerHttpLeague {
       if (((bitField0_ & 0x00000020) == 0x00000020)) {
         size += com.google.protobuf.CodedOutputStream
           .computeInt64Size(6, lReaminCoins_);
+      }
+      if (((bitField0_ & 0x00000040) == 0x00000040)) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeInt32Size(7, iMaxMembers_);
       }
       size += getUnknownFields().getSerializedSize();
       memoizedSerializedSize = size;
@@ -20388,6 +20441,8 @@ public final class TexasPokerHttpLeague {
         bitField0_ = (bitField0_ & ~0x00000010);
         lReaminCoins_ = 0L;
         bitField0_ = (bitField0_ & ~0x00000020);
+        iMaxMembers_ = 0;
+        bitField0_ = (bitField0_ & ~0x00000040);
         return this;
       }
 
@@ -20440,6 +20495,10 @@ public final class TexasPokerHttpLeague {
           to_bitField0_ |= 0x00000020;
         }
         result.lReaminCoins_ = lReaminCoins_;
+        if (((from_bitField0_ & 0x00000040) == 0x00000040)) {
+          to_bitField0_ |= 0x00000040;
+        }
+        result.iMaxMembers_ = iMaxMembers_;
         result.bitField0_ = to_bitField0_;
         onBuilt();
         return result;
@@ -20473,6 +20532,9 @@ public final class TexasPokerHttpLeague {
         }
         if (other.hasLReaminCoins()) {
           setLReaminCoins(other.getLReaminCoins());
+        }
+        if (other.hasIMaxMembers()) {
+          setIMaxMembers(other.getIMaxMembers());
         }
         this.mergeUnknownFields(other.getUnknownFields());
         return this;
@@ -20760,6 +20822,54 @@ public final class TexasPokerHttpLeague {
       public Builder clearLReaminCoins() {
         bitField0_ = (bitField0_ & ~0x00000020);
         lReaminCoins_ = 0L;
+        onChanged();
+        return this;
+      }
+
+      private int iMaxMembers_ ;
+      /**
+       * <code>optional int32 iMaxMembers = 7;</code>
+       *
+       * <pre>
+       *成员数量
+       * </pre>
+       */
+      public boolean hasIMaxMembers() {
+        return ((bitField0_ & 0x00000040) == 0x00000040);
+      }
+      /**
+       * <code>optional int32 iMaxMembers = 7;</code>
+       *
+       * <pre>
+       *成员数量
+       * </pre>
+       */
+      public int getIMaxMembers() {
+        return iMaxMembers_;
+      }
+      /**
+       * <code>optional int32 iMaxMembers = 7;</code>
+       *
+       * <pre>
+       *成员数量
+       * </pre>
+       */
+      public Builder setIMaxMembers(int value) {
+        bitField0_ |= 0x00000040;
+        iMaxMembers_ = value;
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>optional int32 iMaxMembers = 7;</code>
+       *
+       * <pre>
+       *成员数量
+       * </pre>
+       */
+      public Builder clearIMaxMembers() {
+        bitField0_ = (bitField0_ & ~0x00000040);
+        iMaxMembers_ = 0;
         onChanged();
         return this;
       }
@@ -25296,34 +25406,35 @@ public final class TexasPokerHttpLeague {
       ".ERROR_CODE_TYPE\022\017\n\007lClubID\030\002 \001(\003\022\023\n\013iMa" +
       "xMembers\030\003 \001(\005\"X\n\023CSUpdateLeagueLevel\022\021\n",
       "\tlLeagueID\030\001 \002(\003\022\r\n\005lUuid\030\002 \002(\003\022\017\n\007lClub" +
-      "ID\030\003 \002(\003\022\016\n\006iLevel\030\004 \001(\005\"\240\001\n\026SCUpdateLea" +
+      "ID\030\003 \002(\003\022\016\n\006iLevel\030\004 \001(\005\"\265\001\n\026SCUpdateLea" +
       "gueLevelRsp\022-\n\010eErrCode\030\001 \002(\0162\033.texaspok" +
       "er.ERROR_CODE_TYPE\022\021\n\tlLeagueID\030\002 \001(\003\022\r\n" +
       "\005lUuid\030\003 \001(\003\022\017\n\007lClubID\030\004 \001(\003\022\016\n\006iLevel\030" +
-      "\005 \001(\005\022\024\n\014lReaminCoins\030\006 \001(\003\"3\n\020CSGetLeag" +
-      "ueLevel\022\014\n\004uuid\030\001 \002(\003\022\021\n\tlLeagueID\030\002 \002(\003" +
-      "\"g\n\023SCGetLeagueLevelRsp\022-\n\010eErrCode\030\001 \002(" +
-      "\0162\033.texaspoker.ERROR_CODE_TYPE\022\016\n\006lLevel" +
-      "\030\002 \001(\003\022\021\n\tlLeagueID\030\003 \001(\003\"\240\002\n\rLeaguePush",
-      "Msg\022\016\n\006lMsgID\030\001 \002(\003\022;\n\022eLeagueMessageTyp" +
-      "e\030\002 \002(\0162\037.texaspoker.LEAGUE_MESSAGE_TYPE" +
-      "\022,\n\nstFromClub\030\003 \001(\0132\030.texaspoker.ClubBa" +
-      "seInfo\022*\n\010stToClub\030\004 \001(\0132\030.texaspoker.Cl" +
-      "ubBaseInfo\0224\n\020stLeagueBaseInfo\030\005 \001(\0132\032.t" +
-      "exaspoker.LeagueBaseInfo\022\014\n\004sMsg\030\006 \001(\t\022\021" +
-      "\n\tlFromUuid\030\007 \001(\003\022\021\n\tsFromNick\030\010 \001(\t\"=\n\021" +
-      "SCSystemLeagueMsg\022(\n\005vMsgs\030\001 \003(\0132\031.texas" +
-      "poker.LeaguePushMsg\"5\n\024CSSystemLeagueMsg" +
-      "Rsp\022\014\n\004uuid\030\001 \002(\003\022\017\n\007vMsgIds\030\002 \003(\003*X\n\nLE",
-      "AGUE_ACT\022\030\n\024LEAGUE_ACCEPT_INVITE\020\001\022\026\n\022LE" +
-      "AGUE_DENY_INVITE\020\002\022\030\n\024LEAGUE_REMOVE_INVI" +
-      "TE\020\003**\n\022LEAGUE_SEARCH_TYPE\022\024\n\020LEAGUE_ID_" +
-      "SEARCH\020\001*\261\001\n\023LEAGUE_MESSAGE_TYPE\022\030\n\024LEAG" +
-      "UE_MESSAGE_APPLY\020\001\022\031\n\025LEAGUE_MESSAGE_ACC" +
-      "EPT\020\002\022\027\n\023LEAGUE_MESSAGE_DENY\020\003\022\031\n\025LEAGUE" +
-      "_MESSAGE_REMOVE\020\004\022\027\n\023LEAGUE_MESSAGE_QUIT" +
-      "\020\005\022\030\n\024LEAGUE_MESSAGE_ENTER\020\006B-\n\025com.texa" +
-      "spoker.momentB\024TexasPokerHttpLeague"
+      "\005 \001(\005\022\024\n\014lReaminCoins\030\006 \001(\003\022\023\n\013iMaxMembe" +
+      "rs\030\007 \001(\005\"3\n\020CSGetLeagueLevel\022\014\n\004uuid\030\001 \002" +
+      "(\003\022\021\n\tlLeagueID\030\002 \002(\003\"g\n\023SCGetLeagueLeve" +
+      "lRsp\022-\n\010eErrCode\030\001 \002(\0162\033.texaspoker.ERRO" +
+      "R_CODE_TYPE\022\016\n\006lLevel\030\002 \001(\003\022\021\n\tlLeagueID",
+      "\030\003 \001(\003\"\240\002\n\rLeaguePushMsg\022\016\n\006lMsgID\030\001 \002(\003" +
+      "\022;\n\022eLeagueMessageType\030\002 \002(\0162\037.texaspoke" +
+      "r.LEAGUE_MESSAGE_TYPE\022,\n\nstFromClub\030\003 \001(" +
+      "\0132\030.texaspoker.ClubBaseInfo\022*\n\010stToClub\030" +
+      "\004 \001(\0132\030.texaspoker.ClubBaseInfo\0224\n\020stLea" +
+      "gueBaseInfo\030\005 \001(\0132\032.texaspoker.LeagueBas" +
+      "eInfo\022\014\n\004sMsg\030\006 \001(\t\022\021\n\tlFromUuid\030\007 \001(\003\022\021" +
+      "\n\tsFromNick\030\010 \001(\t\"=\n\021SCSystemLeagueMsg\022(" +
+      "\n\005vMsgs\030\001 \003(\0132\031.texaspoker.LeaguePushMsg" +
+      "\"5\n\024CSSystemLeagueMsgRsp\022\014\n\004uuid\030\001 \002(\003\022\017",
+      "\n\007vMsgIds\030\002 \003(\003*X\n\nLEAGUE_ACT\022\030\n\024LEAGUE_" +
+      "ACCEPT_INVITE\020\001\022\026\n\022LEAGUE_DENY_INVITE\020\002\022" +
+      "\030\n\024LEAGUE_REMOVE_INVITE\020\003**\n\022LEAGUE_SEAR" +
+      "CH_TYPE\022\024\n\020LEAGUE_ID_SEARCH\020\001*\261\001\n\023LEAGUE" +
+      "_MESSAGE_TYPE\022\030\n\024LEAGUE_MESSAGE_APPLY\020\001\022" +
+      "\031\n\025LEAGUE_MESSAGE_ACCEPT\020\002\022\027\n\023LEAGUE_MES" +
+      "SAGE_DENY\020\003\022\031\n\025LEAGUE_MESSAGE_REMOVE\020\004\022\027" +
+      "\n\023LEAGUE_MESSAGE_QUIT\020\005\022\030\n\024LEAGUE_MESSAG" +
+      "E_ENTER\020\006B-\n\025com.texaspoker.momentB\024Texa" +
+      "sPokerHttpLeague"
     };
     com.google.protobuf.Descriptors.FileDescriptor.InternalDescriptorAssigner assigner =
         new com.google.protobuf.Descriptors.FileDescriptor.    InternalDescriptorAssigner() {
@@ -25481,7 +25592,7 @@ public final class TexasPokerHttpLeague {
     internal_static_texaspoker_SCUpdateLeagueLevelRsp_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_texaspoker_SCUpdateLeagueLevelRsp_descriptor,
-        new java.lang.String[] { "EErrCode", "LLeagueID", "LUuid", "LClubID", "ILevel", "LReaminCoins", });
+        new java.lang.String[] { "EErrCode", "LLeagueID", "LUuid", "LClubID", "ILevel", "LReaminCoins", "IMaxMembers", });
     internal_static_texaspoker_CSGetLeagueLevel_descriptor =
       getDescriptor().getMessageTypes().get(24);
     internal_static_texaspoker_CSGetLeagueLevel_fieldAccessorTable = new

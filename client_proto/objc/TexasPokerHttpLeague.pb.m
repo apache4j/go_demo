@@ -7989,6 +7989,7 @@ static CSUpdateLeagueLevel* defaultCSUpdateLeagueLevelInstance = nil;
 @property SInt64 lClubId;
 @property SInt32 iLevel;
 @property SInt64 lReaminCoins;
+@property SInt32 iMaxMembers;
 @end
 
 @implementation SCUpdateLeagueLevelRsp
@@ -8035,6 +8036,13 @@ static CSUpdateLeagueLevel* defaultCSUpdateLeagueLevelInstance = nil;
   hasLReaminCoins_ = !!value_;
 }
 @synthesize lReaminCoins;
+- (BOOL) hasIMaxMembers {
+  return !!hasIMaxMembers_;
+}
+- (void) setHasIMaxMembers:(BOOL) value_ {
+  hasIMaxMembers_ = !!value_;
+}
+@synthesize iMaxMembers;
 - (id) init {
   if ((self = [super init])) {
     self.eErrCode = ERROR_CODE_TYPEErrorCodeTypeSuccess;
@@ -8043,6 +8051,7 @@ static CSUpdateLeagueLevel* defaultCSUpdateLeagueLevelInstance = nil;
     self.lClubId = 0L;
     self.iLevel = 0;
     self.lReaminCoins = 0L;
+    self.iMaxMembers = 0;
   }
   return self;
 }
@@ -8083,6 +8092,9 @@ static SCUpdateLeagueLevelRsp* defaultSCUpdateLeagueLevelRspInstance = nil;
   if (self.hasLReaminCoins) {
     [output writeInt64:6 value:self.lReaminCoins];
   }
+  if (self.hasIMaxMembers) {
+    [output writeInt32:7 value:self.iMaxMembers];
+  }
   [self.unknownFields writeToCodedOutputStream:output];
 }
 - (SInt32) serializedSize {
@@ -8109,6 +8121,9 @@ static SCUpdateLeagueLevelRsp* defaultSCUpdateLeagueLevelRspInstance = nil;
   }
   if (self.hasLReaminCoins) {
     size_ += computeInt64Size(6, self.lReaminCoins);
+  }
+  if (self.hasIMaxMembers) {
+    size_ += computeInt32Size(7, self.iMaxMembers);
   }
   size_ += self.unknownFields.serializedSize;
   memoizedSerializedSize = size_;
@@ -8163,6 +8178,9 @@ static SCUpdateLeagueLevelRsp* defaultSCUpdateLeagueLevelRspInstance = nil;
   if (self.hasLReaminCoins) {
     [output appendFormat:@"%@%@: %@\n", indent, @"lReaminCoins", [NSNumber numberWithLongLong:self.lReaminCoins]];
   }
+  if (self.hasIMaxMembers) {
+    [output appendFormat:@"%@%@: %@\n", indent, @"iMaxMembers", [NSNumber numberWithInteger:self.iMaxMembers]];
+  }
   [self.unknownFields writeDescriptionTo:output withIndent:indent];
 }
 - (BOOL) isEqual:(id)other {
@@ -8186,6 +8204,8 @@ static SCUpdateLeagueLevelRsp* defaultSCUpdateLeagueLevelRspInstance = nil;
       (!self.hasILevel || self.iLevel == otherMessage.iLevel) &&
       self.hasLReaminCoins == otherMessage.hasLReaminCoins &&
       (!self.hasLReaminCoins || self.lReaminCoins == otherMessage.lReaminCoins) &&
+      self.hasIMaxMembers == otherMessage.hasIMaxMembers &&
+      (!self.hasIMaxMembers || self.iMaxMembers == otherMessage.iMaxMembers) &&
       (self.unknownFields == otherMessage.unknownFields || (self.unknownFields != nil && [self.unknownFields isEqual:otherMessage.unknownFields]));
 }
 - (NSUInteger) hash {
@@ -8207,6 +8227,9 @@ static SCUpdateLeagueLevelRsp* defaultSCUpdateLeagueLevelRspInstance = nil;
   }
   if (self.hasLReaminCoins) {
     hashCode = hashCode * 31 + [[NSNumber numberWithLongLong:self.lReaminCoins] hash];
+  }
+  if (self.hasIMaxMembers) {
+    hashCode = hashCode * 31 + [[NSNumber numberWithInteger:self.iMaxMembers] hash];
   }
   hashCode = hashCode * 31 + [self.unknownFields hash];
   return hashCode;
@@ -8269,6 +8292,9 @@ static SCUpdateLeagueLevelRsp* defaultSCUpdateLeagueLevelRspInstance = nil;
   if (other.hasLReaminCoins) {
     [self setLReaminCoins:other.lReaminCoins];
   }
+  if (other.hasIMaxMembers) {
+    [self setIMaxMembers:other.iMaxMembers];
+  }
   [self mergeUnknownFields:other.unknownFields];
   return self;
 }
@@ -8317,6 +8343,10 @@ static SCUpdateLeagueLevelRsp* defaultSCUpdateLeagueLevelRspInstance = nil;
       }
       case 48: {
         [self setLReaminCoins:[input readInt64]];
+        break;
+      }
+      case 56: {
+        [self setIMaxMembers:[input readInt32]];
         break;
       }
     }
@@ -8416,6 +8446,22 @@ static SCUpdateLeagueLevelRsp* defaultSCUpdateLeagueLevelRspInstance = nil;
 - (SCUpdateLeagueLevelRspBuilder*) clearLReaminCoins {
   result.hasLReaminCoins = NO;
   result.lReaminCoins = 0L;
+  return self;
+}
+- (BOOL) hasIMaxMembers {
+  return result.hasIMaxMembers;
+}
+- (SInt32) iMaxMembers {
+  return result.iMaxMembers;
+}
+- (SCUpdateLeagueLevelRspBuilder*) setIMaxMembers:(SInt32) value {
+  result.hasIMaxMembers = YES;
+  result.iMaxMembers = value;
+  return self;
+}
+- (SCUpdateLeagueLevelRspBuilder*) clearIMaxMembers {
+  result.hasIMaxMembers = NO;
+  result.iMaxMembers = 0;
   return self;
 }
 @end
