@@ -197,6 +197,7 @@ message SCUpdateLeagueLevelRsp{
     optional int64 lClubID = 4;  
     optional int32 iLevel = 5;                                  //升到几级   
     optional int64 lReaminCoins = 6;                            //剩余钻石数量
+    optional int32 iMaxMembers = 7;                             //成员数量
 }
 
 
