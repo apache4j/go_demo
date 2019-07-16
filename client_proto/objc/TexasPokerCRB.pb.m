@@ -3359,6 +3359,7 @@ static SCCreateCrbPotRsp* defaultSCCreateCrbPotRspInstance = nil;
 @property SInt32 bBuyinControl;
 @property SInt32 iminDealerBuyinMultiple;
 @property SInt32 bPaidStart;
+@property SInt64 lDealerBuyin;
 @end
 
 @implementation CSCreateCrbGameRoom
@@ -3489,6 +3490,13 @@ static SCCreateCrbPotRsp* defaultSCCreateCrbPotRspInstance = nil;
   hasBPaidStart_ = !!value_;
 }
 @synthesize bPaidStart;
+- (BOOL) hasLDealerBuyin {
+  return !!hasLDealerBuyin_;
+}
+- (void) setHasLDealerBuyin:(BOOL) value_ {
+  hasLDealerBuyin_ = !!value_;
+}
+@synthesize lDealerBuyin;
 - (id) init {
   if ((self = [super init])) {
     self.uuid = 0L;
@@ -3509,6 +3517,7 @@ static SCCreateCrbPotRsp* defaultSCCreateCrbPotRspInstance = nil;
     self.bBuyinControl = 0;
     self.iminDealerBuyinMultiple = 0;
     self.bPaidStart = 0;
+    self.lDealerBuyin = 0L;
   }
   return self;
 }
@@ -3585,6 +3594,9 @@ static CSCreateCrbGameRoom* defaultCSCreateCrbGameRoomInstance = nil;
   if (self.hasBPaidStart) {
     [output writeInt32:18 value:self.bPaidStart];
   }
+  if (self.hasLDealerBuyin) {
+    [output writeInt64:19 value:self.lDealerBuyin];
+  }
   [self.unknownFields writeToCodedOutputStream:output];
 }
 - (SInt32) serializedSize {
@@ -3647,6 +3659,9 @@ static CSCreateCrbGameRoom* defaultCSCreateCrbGameRoomInstance = nil;
   }
   if (self.hasBPaidStart) {
     size_ += computeInt32Size(18, self.bPaidStart);
+  }
+  if (self.hasLDealerBuyin) {
+    size_ += computeInt64Size(19, self.lDealerBuyin);
   }
   size_ += self.unknownFields.serializedSize;
   memoizedSerializedSize = size_;
@@ -3737,6 +3752,9 @@ static CSCreateCrbGameRoom* defaultCSCreateCrbGameRoomInstance = nil;
   if (self.hasBPaidStart) {
     [output appendFormat:@"%@%@: %@\n", indent, @"bPaidStart", [NSNumber numberWithInteger:self.bPaidStart]];
   }
+  if (self.hasLDealerBuyin) {
+    [output appendFormat:@"%@%@: %@\n", indent, @"lDealerBuyin", [NSNumber numberWithLongLong:self.lDealerBuyin]];
+  }
   [self.unknownFields writeDescriptionTo:output withIndent:indent];
 }
 - (BOOL) isEqual:(id)other {
@@ -3784,6 +3802,8 @@ static CSCreateCrbGameRoom* defaultCSCreateCrbGameRoomInstance = nil;
       (!self.hasIminDealerBuyinMultiple || self.iminDealerBuyinMultiple == otherMessage.iminDealerBuyinMultiple) &&
       self.hasBPaidStart == otherMessage.hasBPaidStart &&
       (!self.hasBPaidStart || self.bPaidStart == otherMessage.bPaidStart) &&
+      self.hasLDealerBuyin == otherMessage.hasLDealerBuyin &&
+      (!self.hasLDealerBuyin || self.lDealerBuyin == otherMessage.lDealerBuyin) &&
       (self.unknownFields == otherMessage.unknownFields || (self.unknownFields != nil && [self.unknownFields isEqual:otherMessage.unknownFields]));
 }
 - (NSUInteger) hash {
@@ -3841,6 +3861,9 @@ static CSCreateCrbGameRoom* defaultCSCreateCrbGameRoomInstance = nil;
   }
   if (self.hasBPaidStart) {
     hashCode = hashCode * 31 + [[NSNumber numberWithInteger:self.bPaidStart] hash];
+  }
+  if (self.hasLDealerBuyin) {
+    hashCode = hashCode * 31 + [[NSNumber numberWithLongLong:self.lDealerBuyin] hash];
   }
   hashCode = hashCode * 31 + [self.unknownFields hash];
   return hashCode;
@@ -3939,6 +3962,9 @@ static CSCreateCrbGameRoom* defaultCSCreateCrbGameRoomInstance = nil;
   if (other.hasBPaidStart) {
     [self setBPaidStart:other.bPaidStart];
   }
+  if (other.hasLDealerBuyin) {
+    [self setLDealerBuyin:other.lDealerBuyin];
+  }
   [self mergeUnknownFields:other.unknownFields];
   return self;
 }
@@ -4030,6 +4056,10 @@ static CSCreateCrbGameRoom* defaultCSCreateCrbGameRoomInstance = nil;
       }
       case 144: {
         [self setBPaidStart:[input readInt32]];
+        break;
+      }
+      case 152: {
+        [self setLDealerBuyin:[input readInt64]];
         break;
       }
     }
@@ -4321,6 +4351,22 @@ static CSCreateCrbGameRoom* defaultCSCreateCrbGameRoomInstance = nil;
 - (CSCreateCrbGameRoomBuilder*) clearBPaidStart {
   result.hasBPaidStart = NO;
   result.bPaidStart = 0;
+  return self;
+}
+- (BOOL) hasLDealerBuyin {
+  return result.hasLDealerBuyin;
+}
+- (SInt64) lDealerBuyin {
+  return result.lDealerBuyin;
+}
+- (CSCreateCrbGameRoomBuilder*) setLDealerBuyin:(SInt64) value {
+  result.hasLDealerBuyin = YES;
+  result.lDealerBuyin = value;
+  return self;
+}
+- (CSCreateCrbGameRoomBuilder*) clearLDealerBuyin {
+  result.hasLDealerBuyin = NO;
+  result.lDealerBuyin = 0L;
   return self;
 }
 @end

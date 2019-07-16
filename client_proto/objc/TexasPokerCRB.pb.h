@@ -1658,6 +1658,7 @@ BOOL CRB_GAME_ACT_TYPEIsValidValue(CRB_GAME_ACT_TYPE value);
   BOOL hasLChatRoomId_:1;
   BOOL hasLDuration_:1;
   BOOL hasLLeagueId_:1;
+  BOOL hasLDealerBuyin_:1;
   BOOL hasLMinBuyInMultiple_:1;
   BOOL hasLMaxBuyInMultiple_:1;
   BOOL hasIRoomSeats_:1;
@@ -1676,6 +1677,7 @@ BOOL CRB_GAME_ACT_TYPEIsValidValue(CRB_GAME_ACT_TYPE value);
   SInt64 lChatRoomId;
   SInt64 lDuration;
   SInt64 lLeagueId;
+  SInt64 lDealerBuyin;
   SInt32 lMinBuyInMultiple;
   SInt32 lMaxBuyInMultiple;
   SInt32 iRoomSeats;
@@ -1704,6 +1706,7 @@ BOOL CRB_GAME_ACT_TYPEIsValidValue(CRB_GAME_ACT_TYPE value);
 - (BOOL) hasBBuyinControl;
 - (BOOL) hasIminDealerBuyinMultiple;
 - (BOOL) hasBPaidStart;
+- (BOOL) hasLDealerBuyin;
 @property (readonly) SInt64 uuid;
 @property (readonly, strong) NSString* sRoomName;
 @property (readonly) SInt64 lMinBet;
@@ -1722,6 +1725,7 @@ BOOL CRB_GAME_ACT_TYPEIsValidValue(CRB_GAME_ACT_TYPE value);
 @property (readonly) SInt32 bBuyinControl;
 @property (readonly) SInt32 iminDealerBuyinMultiple;
 @property (readonly) SInt32 bPaidStart;
+@property (readonly) SInt64 lDealerBuyin;
 
 + (CSCreateCrbGameRoom*) defaultInstance;
 - (CSCreateCrbGameRoom*) defaultInstance;
@@ -1847,6 +1851,11 @@ BOOL CRB_GAME_ACT_TYPEIsValidValue(CRB_GAME_ACT_TYPE value);
 - (SInt32) bPaidStart;
 - (CSCreateCrbGameRoomBuilder*) setBPaidStart:(SInt32) value;
 - (CSCreateCrbGameRoomBuilder*) clearBPaidStart;
+
+- (BOOL) hasLDealerBuyin;
+- (SInt64) lDealerBuyin;
+- (CSCreateCrbGameRoomBuilder*) setLDealerBuyin:(SInt64) value;
+- (CSCreateCrbGameRoomBuilder*) clearLDealerBuyin;
 @end
 
 @interface SCCreateCrbGameRoomRsp : PBGeneratedMessage {
