@@ -58,6 +58,7 @@ message CSCreateLeague{
 message SCCreateLeagueRsp{
     required ERROR_CODE_TYPE eErrCode = 1;                      //命令是否成功 0 成功 1 不成功
     optional LeagueInfo stLeagueInfo = 2;                       //返回联盟信息
+    optional int64 lReaminCoins =3 ;                            //用户剩余钻石
 };
 
 //申请加入联盟
