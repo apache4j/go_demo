@@ -1826,6 +1826,7 @@ static CSCreateLeague* defaultCSCreateLeagueInstance = nil;
 @interface SCCreateLeagueRsp ()
 @property ERROR_CODE_TYPE eErrCode;
 @property (strong) LeagueInfo* stLeagueInfo;
+@property SInt64 lReaminCoins;
 @end
 
 @implementation SCCreateLeagueRsp
@@ -1844,10 +1845,18 @@ static CSCreateLeague* defaultCSCreateLeagueInstance = nil;
   hasStLeagueInfo_ = !!value_;
 }
 @synthesize stLeagueInfo;
+- (BOOL) hasLReaminCoins {
+  return !!hasLReaminCoins_;
+}
+- (void) setHasLReaminCoins:(BOOL) value_ {
+  hasLReaminCoins_ = !!value_;
+}
+@synthesize lReaminCoins;
 - (id) init {
   if ((self = [super init])) {
     self.eErrCode = ERROR_CODE_TYPEErrorCodeTypeSuccess;
     self.stLeagueInfo = [LeagueInfo defaultInstance];
+    self.lReaminCoins = 0L;
   }
   return self;
 }
@@ -1881,6 +1890,9 @@ static SCCreateLeagueRsp* defaultSCCreateLeagueRspInstance = nil;
   if (self.hasStLeagueInfo) {
     [output writeMessage:2 value:self.stLeagueInfo];
   }
+  if (self.hasLReaminCoins) {
+    [output writeInt64:3 value:self.lReaminCoins];
+  }
   [self.unknownFields writeToCodedOutputStream:output];
 }
 - (SInt32) serializedSize {
@@ -1895,6 +1907,9 @@ static SCCreateLeagueRsp* defaultSCCreateLeagueRspInstance = nil;
   }
   if (self.hasStLeagueInfo) {
     size_ += computeMessageSize(2, self.stLeagueInfo);
+  }
+  if (self.hasLReaminCoins) {
+    size_ += computeInt64Size(3, self.lReaminCoins);
   }
   size_ += self.unknownFields.serializedSize;
   memoizedSerializedSize = size_;
@@ -1940,6 +1955,9 @@ static SCCreateLeagueRsp* defaultSCCreateLeagueRspInstance = nil;
                          withIndent:[NSString stringWithFormat:@"%@  ", indent]];
     [output appendFormat:@"%@}\n", indent];
   }
+  if (self.hasLReaminCoins) {
+    [output appendFormat:@"%@%@: %@\n", indent, @"lReaminCoins", [NSNumber numberWithLongLong:self.lReaminCoins]];
+  }
   [self.unknownFields writeDescriptionTo:output withIndent:indent];
 }
 - (BOOL) isEqual:(id)other {
@@ -1955,6 +1973,8 @@ static SCCreateLeagueRsp* defaultSCCreateLeagueRspInstance = nil;
       (!self.hasEErrCode || self.eErrCode == otherMessage.eErrCode) &&
       self.hasStLeagueInfo == otherMessage.hasStLeagueInfo &&
       (!self.hasStLeagueInfo || [self.stLeagueInfo isEqual:otherMessage.stLeagueInfo]) &&
+      self.hasLReaminCoins == otherMessage.hasLReaminCoins &&
+      (!self.hasLReaminCoins || self.lReaminCoins == otherMessage.lReaminCoins) &&
       (self.unknownFields == otherMessage.unknownFields || (self.unknownFields != nil && [self.unknownFields isEqual:otherMessage.unknownFields]));
 }
 - (NSUInteger) hash {
@@ -1964,6 +1984,9 @@ static SCCreateLeagueRsp* defaultSCCreateLeagueRspInstance = nil;
   }
   if (self.hasStLeagueInfo) {
     hashCode = hashCode * 31 + [self.stLeagueInfo hash];
+  }
+  if (self.hasLReaminCoins) {
+    hashCode = hashCode * 31 + [[NSNumber numberWithLongLong:self.lReaminCoins] hash];
   }
   hashCode = hashCode * 31 + [self.unknownFields hash];
   return hashCode;
@@ -2014,6 +2037,9 @@ static SCCreateLeagueRsp* defaultSCCreateLeagueRspInstance = nil;
   if (other.hasStLeagueInfo) {
     [self mergeStLeagueInfo:other.stLeagueInfo];
   }
+  if (other.hasLReaminCoins) {
+    [self setLReaminCoins:other.lReaminCoins];
+  }
   [self mergeUnknownFields:other.unknownFields];
   return self;
 }
@@ -2051,6 +2077,10 @@ static SCCreateLeagueRsp* defaultSCCreateLeagueRspInstance = nil;
         }
         [input readMessage:subBuilder extensionRegistry:extensionRegistry];
         [self setStLeagueInfo:[subBuilder buildPartial]];
+        break;
+      }
+      case 24: {
+        [self setLReaminCoins:[input readInt64]];
         break;
       }
     }
@@ -2100,6 +2130,22 @@ static SCCreateLeagueRsp* defaultSCCreateLeagueRspInstance = nil;
 - (SCCreateLeagueRspBuilder*) clearStLeagueInfo {
   result.hasStLeagueInfo = NO;
   result.stLeagueInfo = [LeagueInfo defaultInstance];
+  return self;
+}
+- (BOOL) hasLReaminCoins {
+  return result.hasLReaminCoins;
+}
+- (SInt64) lReaminCoins {
+  return result.lReaminCoins;
+}
+- (SCCreateLeagueRspBuilder*) setLReaminCoins:(SInt64) value {
+  result.hasLReaminCoins = YES;
+  result.lReaminCoins = value;
+  return self;
+}
+- (SCCreateLeagueRspBuilder*) clearLReaminCoins {
+  result.hasLReaminCoins = NO;
+  result.lReaminCoins = 0L;
   return self;
 }
 @end

@@ -556,15 +556,19 @@ BOOL LEAGUE_MESSAGE_TYPEIsValidValue(LEAGUE_MESSAGE_TYPE value);
 
 @interface SCCreateLeagueRsp : PBGeneratedMessage {
 @private
+  BOOL hasLReaminCoins_:1;
   BOOL hasStLeagueInfo_:1;
   BOOL hasEErrCode_:1;
+  SInt64 lReaminCoins;
   LeagueInfo* stLeagueInfo;
   ERROR_CODE_TYPE eErrCode;
 }
 - (BOOL) hasEErrCode;
 - (BOOL) hasStLeagueInfo;
+- (BOOL) hasLReaminCoins;
 @property (readonly) ERROR_CODE_TYPE eErrCode;
 @property (readonly, strong) LeagueInfo* stLeagueInfo;
+@property (readonly) SInt64 lReaminCoins;
 
 + (SCCreateLeagueRsp*) defaultInstance;
 - (SCCreateLeagueRsp*) defaultInstance;
@@ -612,6 +616,11 @@ BOOL LEAGUE_MESSAGE_TYPEIsValidValue(LEAGUE_MESSAGE_TYPE value);
 - (SCCreateLeagueRspBuilder*) setStLeagueInfoBuilder:(LeagueInfoBuilder*) builderForValue;
 - (SCCreateLeagueRspBuilder*) mergeStLeagueInfo:(LeagueInfo*) value;
 - (SCCreateLeagueRspBuilder*) clearStLeagueInfo;
+
+- (BOOL) hasLReaminCoins;
+- (SInt64) lReaminCoins;
+- (SCCreateLeagueRspBuilder*) setLReaminCoins:(SInt64) value;
+- (SCCreateLeagueRspBuilder*) clearLReaminCoins;
 @end
 
 @interface CSEnterLeague : PBGeneratedMessage {
