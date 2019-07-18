@@ -82,6 +82,7 @@ message CreateGameRoomPushRequest{
     optional int64 lSmallBlind = 4;
     optional int32 iAnte = 5;
     optional string sGameRoomType = 6;                                          //牌局类型
+    optional int32 bFiveCardsOmaha = 7;                                         //是否5张奥马哈 0 不是 1 是
 }
 
 message CreateGameRoomPushResponse{
