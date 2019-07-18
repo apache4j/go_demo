@@ -6949,6 +6949,23 @@ public final class TexasPokerAPNService {
      */
     com.google.protobuf.ByteString
         getSGameRoomTypeBytes();
+
+    /**
+     * <code>optional int32 bFiveCardsOmaha = 7;</code>
+     *
+     * <pre>
+     *是否5张奥马哈 0 不是 1 是
+     * </pre>
+     */
+    boolean hasBFiveCardsOmaha();
+    /**
+     * <code>optional int32 bFiveCardsOmaha = 7;</code>
+     *
+     * <pre>
+     *是否5张奥马哈 0 不是 1 是
+     * </pre>
+     */
+    int getBFiveCardsOmaha();
   }
   /**
    * Protobuf type {@code texaspoker.CreateGameRoomPushRequest}
@@ -7039,6 +7056,11 @@ public final class TexasPokerAPNService {
               com.google.protobuf.ByteString bs = input.readBytes();
               bitField0_ |= 0x00000020;
               sGameRoomType_ = bs;
+              break;
+            }
+            case 56: {
+              bitField0_ |= 0x00000040;
+              bFiveCardsOmaha_ = input.readInt32();
               break;
             }
           }
@@ -7272,6 +7294,29 @@ public final class TexasPokerAPNService {
       }
     }
 
+    public static final int BFIVECARDSOMAHA_FIELD_NUMBER = 7;
+    private int bFiveCardsOmaha_;
+    /**
+     * <code>optional int32 bFiveCardsOmaha = 7;</code>
+     *
+     * <pre>
+     *是否5张奥马哈 0 不是 1 是
+     * </pre>
+     */
+    public boolean hasBFiveCardsOmaha() {
+      return ((bitField0_ & 0x00000040) == 0x00000040);
+    }
+    /**
+     * <code>optional int32 bFiveCardsOmaha = 7;</code>
+     *
+     * <pre>
+     *是否5张奥马哈 0 不是 1 是
+     * </pre>
+     */
+    public int getBFiveCardsOmaha() {
+      return bFiveCardsOmaha_;
+    }
+
     private void initFields() {
       lClubID_ = 0L;
       sGameRoomName_ = "";
@@ -7279,6 +7324,7 @@ public final class TexasPokerAPNService {
       lSmallBlind_ = 0L;
       iAnte_ = 0;
       sGameRoomType_ = "";
+      bFiveCardsOmaha_ = 0;
     }
     private byte memoizedIsInitialized = -1;
     public final boolean isInitialized() {
@@ -7310,6 +7356,9 @@ public final class TexasPokerAPNService {
       }
       if (((bitField0_ & 0x00000020) == 0x00000020)) {
         output.writeBytes(6, getSGameRoomTypeBytes());
+      }
+      if (((bitField0_ & 0x00000040) == 0x00000040)) {
+        output.writeInt32(7, bFiveCardsOmaha_);
       }
       getUnknownFields().writeTo(output);
     }
@@ -7343,6 +7392,10 @@ public final class TexasPokerAPNService {
       if (((bitField0_ & 0x00000020) == 0x00000020)) {
         size += com.google.protobuf.CodedOutputStream
           .computeBytesSize(6, getSGameRoomTypeBytes());
+      }
+      if (((bitField0_ & 0x00000040) == 0x00000040)) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeInt32Size(7, bFiveCardsOmaha_);
       }
       size += getUnknownFields().getSerializedSize();
       memoizedSerializedSize = size;
@@ -7479,6 +7532,8 @@ public final class TexasPokerAPNService {
         bitField0_ = (bitField0_ & ~0x00000010);
         sGameRoomType_ = "";
         bitField0_ = (bitField0_ & ~0x00000020);
+        bFiveCardsOmaha_ = 0;
+        bitField0_ = (bitField0_ & ~0x00000040);
         return this;
       }
 
@@ -7531,6 +7586,10 @@ public final class TexasPokerAPNService {
           to_bitField0_ |= 0x00000020;
         }
         result.sGameRoomType_ = sGameRoomType_;
+        if (((from_bitField0_ & 0x00000040) == 0x00000040)) {
+          to_bitField0_ |= 0x00000040;
+        }
+        result.bFiveCardsOmaha_ = bFiveCardsOmaha_;
         result.bitField0_ = to_bitField0_;
         onBuilt();
         return result;
@@ -7570,6 +7629,9 @@ public final class TexasPokerAPNService {
           bitField0_ |= 0x00000020;
           sGameRoomType_ = other.sGameRoomType_;
           onChanged();
+        }
+        if (other.hasBFiveCardsOmaha()) {
+          setBFiveCardsOmaha(other.getBFiveCardsOmaha());
         }
         this.mergeUnknownFields(other.getUnknownFields());
         return this;
@@ -7958,6 +8020,54 @@ public final class TexasPokerAPNService {
   }
   bitField0_ |= 0x00000020;
         sGameRoomType_ = value;
+        onChanged();
+        return this;
+      }
+
+      private int bFiveCardsOmaha_ ;
+      /**
+       * <code>optional int32 bFiveCardsOmaha = 7;</code>
+       *
+       * <pre>
+       *是否5张奥马哈 0 不是 1 是
+       * </pre>
+       */
+      public boolean hasBFiveCardsOmaha() {
+        return ((bitField0_ & 0x00000040) == 0x00000040);
+      }
+      /**
+       * <code>optional int32 bFiveCardsOmaha = 7;</code>
+       *
+       * <pre>
+       *是否5张奥马哈 0 不是 1 是
+       * </pre>
+       */
+      public int getBFiveCardsOmaha() {
+        return bFiveCardsOmaha_;
+      }
+      /**
+       * <code>optional int32 bFiveCardsOmaha = 7;</code>
+       *
+       * <pre>
+       *是否5张奥马哈 0 不是 1 是
+       * </pre>
+       */
+      public Builder setBFiveCardsOmaha(int value) {
+        bitField0_ |= 0x00000040;
+        bFiveCardsOmaha_ = value;
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>optional int32 bFiveCardsOmaha = 7;</code>
+       *
+       * <pre>
+       *是否5张奥马哈 0 不是 1 是
+       * </pre>
+       */
+      public Builder clearBFiveCardsOmaha() {
+        bitField0_ = (bitField0_ & ~0x00000040);
+        bFiveCardsOmaha_ = 0;
         onChanged();
         return this;
       }
@@ -25052,99 +25162,100 @@ public final class TexasPokerAPNService {
       "yinPushRequest\022\017\n\007lToUuid\030\001 \001(\003\022\023\n\013strRo" +
       "omName\030\002 \001(\t\022\017\n\007strNick\030\003 \001(\t\022\016\n\006iBadge\030" +
       "\004 \001(\t\"%\n\021BuyinPushResponse\022\020\n\010iErrCode\030\001" +
-      " \002(\005\"\215\001\n\031CreateGameRoomPushRequest\022\017\n\007lC" +
+      " \002(\005\"\246\001\n\031CreateGameRoomPushRequest\022\017\n\007lC" +
       "lubID\030\001 \001(\003\022\025\n\rsGameRoomName\030\002 \001(\t\022\r\n\005sH",
       "our\030\003 \001(\t\022\023\n\013lSmallBlind\030\004 \001(\003\022\r\n\005iAnte\030" +
-      "\005 \001(\005\022\025\n\rsGameRoomType\030\006 \001(\t\".\n\032CreateGa" +
-      "meRoomPushResponse\022\020\n\010iErrCode\030\001 \002(\005\"i\n\034" +
-      "CreateOfcGameRoomPushRequest\022\017\n\007lClubId\030" +
-      "\001 \001(\003\022\025\n\rsGameRoomName\030\002 \001(\t\022\021\n\tsDuratio" +
-      "n\030\003 \001(\t\022\016\n\006lPoint\030\004 \001(\003\"1\n\035CreateOfcGame" +
-      "RoomPushResponse\022\020\n\010iErrCode\030\001 \002(\005\"j\n\035Cr" +
-      "eateBullGameRoomPushRequest\022\017\n\007lClubId\030\001" +
-      " \001(\003\022\025\n\rsGameRoomName\030\002 \001(\t\022\021\n\tsDuration" +
-      "\030\003 \001(\t\022\016\n\006lPoint\030\004 \001(\003\"2\n\036CreateBullGame",
-      "RoomPushResponse\022\020\n\010iErrCode\030\001 \002(\005\"]\n\034Cr" +
-      "eateSNGGameRoomPushRequest\022\017\n\007lClubID\030\001 " +
-      "\001(\003\022\025\n\rsGameRoomName\030\002 \001(\t\022\025\n\riMaxGameUs" +
-      "ers\030\003 \001(\005\"1\n\035CreateSNGGameRoomPushRespon" +
-      "se\022\020\n\010iErrCode\030\001 \002(\005\"B\n\030StartGameRoomPus" +
-      "hRequest\022\017\n\007lToUuid\030\001 \001(\003\022\025\n\rsGameRoomNa" +
-      "me\030\002 \001(\t\"-\n\031StartGameRoomPushResponse\022\020\n" +
-      "\010iErrCode\030\001 \002(\005\"\214\001\n\030EmptyGameRoomPushReq" +
-      "uest\022\017\n\007lClubID\030\001 \001(\003\022\025\n\rsGameRoomName\030\002" +
-      " \001(\t\022\r\n\005sHour\030\003 \001(\t\022\023\n\013lSmallBlind\030\004 \001(\003",
-      "\022\r\n\005iAnte\030\005 \001(\005\022\025\n\rsGameRoomType\030\006 \001(\t\"-" +
-      "\n\031EmptyGameRoomPushResponse\022\020\n\010iErrCode\030" +
-      "\001 \002(\005\"\234\001\n\034CancelMTTGameRoomPushRequest\022\020" +
-      "\n\010vToUuids\030\001 \003(\003\022\026\n\016lMTTGameRoomID\030\002 \002(\003" +
-      "\022\023\n\013sMTTTitleCN\030\003 \002(\t\022\023\n\013sMTTTitleEN\030\004 \002" +
-      "(\t\022\023\n\013sMTTTitleTW\030\005 \002(\t\022\023\n\013sMTTTitleJA\030\006" +
-      " \002(\t\"1\n\035CancelMTTGameRoomPushResponse\022\020\n" +
-      "\010iErrCode\030\001 \002(\005\"\233\001\n\033StartMTTGameRoomPush" +
-      "Request\022\020\n\010vToUuids\030\001 \003(\003\022\026\n\016lMTTGameRoo" +
-      "mID\030\002 \002(\003\022\023\n\013sMTTTitleCN\030\003 \002(\t\022\023\n\013sMTTTi",
-      "tleEN\030\004 \002(\t\022\023\n\013sMTTTitleTW\030\005 \002(\t\022\023\n\013sMTT" +
-      "TitleJA\030\006 \002(\t\"0\n\034StartMTTGameRoomPushRes" +
-      "ponse\022\020\n\010iErrCode\030\001 \002(\005\"L\n\026ClubMessagePu" +
-      "shRequest\022\014\n\004uuid\030\001 \003(\003\022\016\n\006clubid\030\002 \002(\003\022" +
-      "\024\n\014sPushContent\030\003 \002(\t\"+\n\027ClubMessagePush" +
-      "Response\022\020\n\010iErrCode\030\001 \002(\005\":\n\027FullGameRo" +
-      "omPushRequest\022\014\n\004uuid\030\001 \003(\003\022\021\n\tsRoomName" +
-      "\030\002 \002(\t\",\n\030FullGameRoomPushResponse\022\020\n\010iE" +
-      "rrCode\030\001 \002(\005\"j\n\034CreateCrbGameRoomPushReq" +
-      "uest\022\017\n\007lClubId\030\001 \001(\003\022\025\n\rsGameRoomName\030\002",
-      " \001(\t\022\021\n\tsDuration\030\003 \001(\t\022\017\n\007lMinBet\030\004 \001(\003" +
-      "\"1\n\035CreateCrbGameRoomPushResponse\022\020\n\010iEr" +
-      "rCode\030\001 \002(\005\"o\n\037CreateCowboyGameRoomPushR" +
-      "equest\022\017\n\007lClubId\030\001 \001(\003\022\025\n\rsGameRoomName" +
-      "\030\002 \001(\t\022\021\n\tsDuration\030\003 \001(\t\022\021\n\tlLimitRed\030\004" +
-      " \001(\003\"4\n CreateCowboyGameRoomPushResponse" +
-      "\022\020\n\010iErrCode\030\001 \002(\0052\252\r\n\nAPNService\022F\n\rpus" +
-      "hFriendMsg\022\031.texaspoker.APNMsgRequest\032\032." +
-      "texaspoker.APNMsgResponse\022Q\n\014gameOverPus" +
-      "h\022\037.texaspoker.GameOverPushRequest\032 .tex",
-      "aspoker.GameOverPushResponse\022`\n\021enterGam" +
-      "eRoomPush\022$.texaspoker.EnterGameRoomPush" +
-      "Request\032%.texaspoker.EnterGameRoomPushRe" +
-      "sponse\022f\n\023signSNGGameRoomPush\022&.texaspok" +
-      "er.SignSNGGameRoomPushRequest\032\'.texaspok" +
-      "er.SignSNGGameRoomPushResponse\022H\n\tbuyinP" +
-      "ush\022\034.texaspoker.BuyinPushRequest\032\035.texa" +
-      "spoker.BuyinPushResponse\022c\n\022createGameRo" +
-      "omPush\022%.texaspoker.CreateGameRoomPushRe" +
-      "quest\032&.texaspoker.CreateGameRoomPushRes",
-      "ponse\022l\n\025createOfcGameRoomPush\022(.texaspo" +
-      "ker.CreateOfcGameRoomPushRequest\032).texas" +
-      "poker.CreateOfcGameRoomPushResponse\022`\n\021s" +
-      "tartGameRoomPush\022$.texaspoker.StartGameR" +
-      "oomPushRequest\032%.texaspoker.StartGameRoo" +
-      "mPushResponse\022`\n\021emptyGameRoomPush\022$.tex" +
-      "aspoker.EmptyGameRoomPushRequest\032%.texas" +
-      "poker.EmptyGameRoomPushResponse\022l\n\025creat" +
-      "eSNGGameRoomPush\022(.texaspoker.CreateSNGG" +
-      "ameRoomPushRequest\032).texaspoker.CreateSN",
-      "GGameRoomPushResponse\022o\n\026createBullGameR" +
-      "oomPush\022).texaspoker.CreateBullGameRoomP" +
-      "ushRequest\032*.texaspoker.CreateBullGameRo" +
-      "omPushResponse\022l\n\025cancelMTTGameRoomPush\022" +
-      "(.texaspoker.CancelMTTGameRoomPushReques" +
-      "t\032).texaspoker.CancelMTTGameRoomPushResp" +
-      "onse\022i\n\024startMTTGameRoomPush\022\'.texaspoke" +
-      "r.StartMTTGameRoomPushRequest\032(.texaspok" +
-      "er.StartMTTGameRoomPushResponse\022Z\n\017clubM" +
-      "essagePush\022\".texaspoker.ClubMessagePushR",
-      "equest\032#.texaspoker.ClubMessagePushRespo" +
-      "nse\022]\n\020fullGameRoomPush\022#.texaspoker.Ful" +
-      "lGameRoomPushRequest\032$.texaspoker.FullGa" +
-      "meRoomPushResponse\022l\n\025createCrbGameRoomP" +
-      "ush\022(.texaspoker.CreateCrbGameRoomPushRe" +
-      "quest\032).texaspoker.CreateCrbGameRoomPush" +
-      "Response\022u\n\030createCowboyGameRoomPush\022+.t" +
-      "exaspoker.CreateCowboyGameRoomPushReques" +
-      "t\032,.texaspoker.CreateCowboyGameRoomPushR" +
-      "esponseB0\n\025com.texaspoker.momentB\024TexasP",
-      "okerAPNService\210\001\001"
+      "\005 \001(\005\022\025\n\rsGameRoomType\030\006 \001(\t\022\027\n\017bFiveCar" +
+      "dsOmaha\030\007 \001(\005\".\n\032CreateGameRoomPushRespo" +
+      "nse\022\020\n\010iErrCode\030\001 \002(\005\"i\n\034CreateOfcGameRo" +
+      "omPushRequest\022\017\n\007lClubId\030\001 \001(\003\022\025\n\rsGameR" +
+      "oomName\030\002 \001(\t\022\021\n\tsDuration\030\003 \001(\t\022\016\n\006lPoi" +
+      "nt\030\004 \001(\003\"1\n\035CreateOfcGameRoomPushRespons" +
+      "e\022\020\n\010iErrCode\030\001 \002(\005\"j\n\035CreateBullGameRoo" +
+      "mPushRequest\022\017\n\007lClubId\030\001 \001(\003\022\025\n\rsGameRo" +
+      "omName\030\002 \001(\t\022\021\n\tsDuration\030\003 \001(\t\022\016\n\006lPoin",
+      "t\030\004 \001(\003\"2\n\036CreateBullGameRoomPushRespons" +
+      "e\022\020\n\010iErrCode\030\001 \002(\005\"]\n\034CreateSNGGameRoom" +
+      "PushRequest\022\017\n\007lClubID\030\001 \001(\003\022\025\n\rsGameRoo" +
+      "mName\030\002 \001(\t\022\025\n\riMaxGameUsers\030\003 \001(\005\"1\n\035Cr" +
+      "eateSNGGameRoomPushResponse\022\020\n\010iErrCode\030" +
+      "\001 \002(\005\"B\n\030StartGameRoomPushRequest\022\017\n\007lTo" +
+      "Uuid\030\001 \001(\003\022\025\n\rsGameRoomName\030\002 \001(\t\"-\n\031Sta" +
+      "rtGameRoomPushResponse\022\020\n\010iErrCode\030\001 \002(\005" +
+      "\"\214\001\n\030EmptyGameRoomPushRequest\022\017\n\007lClubID" +
+      "\030\001 \001(\003\022\025\n\rsGameRoomName\030\002 \001(\t\022\r\n\005sHour\030\003",
+      " \001(\t\022\023\n\013lSmallBlind\030\004 \001(\003\022\r\n\005iAnte\030\005 \001(\005" +
+      "\022\025\n\rsGameRoomType\030\006 \001(\t\"-\n\031EmptyGameRoom" +
+      "PushResponse\022\020\n\010iErrCode\030\001 \002(\005\"\234\001\n\034Cance" +
+      "lMTTGameRoomPushRequest\022\020\n\010vToUuids\030\001 \003(" +
+      "\003\022\026\n\016lMTTGameRoomID\030\002 \002(\003\022\023\n\013sMTTTitleCN" +
+      "\030\003 \002(\t\022\023\n\013sMTTTitleEN\030\004 \002(\t\022\023\n\013sMTTTitle" +
+      "TW\030\005 \002(\t\022\023\n\013sMTTTitleJA\030\006 \002(\t\"1\n\035CancelM" +
+      "TTGameRoomPushResponse\022\020\n\010iErrCode\030\001 \002(\005" +
+      "\"\233\001\n\033StartMTTGameRoomPushRequest\022\020\n\010vToU" +
+      "uids\030\001 \003(\003\022\026\n\016lMTTGameRoomID\030\002 \002(\003\022\023\n\013sM",
+      "TTTitleCN\030\003 \002(\t\022\023\n\013sMTTTitleEN\030\004 \002(\t\022\023\n\013" +
+      "sMTTTitleTW\030\005 \002(\t\022\023\n\013sMTTTitleJA\030\006 \002(\t\"0" +
+      "\n\034StartMTTGameRoomPushResponse\022\020\n\010iErrCo" +
+      "de\030\001 \002(\005\"L\n\026ClubMessagePushRequest\022\014\n\004uu" +
+      "id\030\001 \003(\003\022\016\n\006clubid\030\002 \002(\003\022\024\n\014sPushContent" +
+      "\030\003 \002(\t\"+\n\027ClubMessagePushResponse\022\020\n\010iEr" +
+      "rCode\030\001 \002(\005\":\n\027FullGameRoomPushRequest\022\014" +
+      "\n\004uuid\030\001 \003(\003\022\021\n\tsRoomName\030\002 \002(\t\",\n\030FullG" +
+      "ameRoomPushResponse\022\020\n\010iErrCode\030\001 \002(\005\"j\n" +
+      "\034CreateCrbGameRoomPushRequest\022\017\n\007lClubId",
+      "\030\001 \001(\003\022\025\n\rsGameRoomName\030\002 \001(\t\022\021\n\tsDurati" +
+      "on\030\003 \001(\t\022\017\n\007lMinBet\030\004 \001(\003\"1\n\035CreateCrbGa" +
+      "meRoomPushResponse\022\020\n\010iErrCode\030\001 \002(\005\"o\n\037" +
+      "CreateCowboyGameRoomPushRequest\022\017\n\007lClub" +
+      "Id\030\001 \001(\003\022\025\n\rsGameRoomName\030\002 \001(\t\022\021\n\tsDura" +
+      "tion\030\003 \001(\t\022\021\n\tlLimitRed\030\004 \001(\003\"4\n CreateC" +
+      "owboyGameRoomPushResponse\022\020\n\010iErrCode\030\001 " +
+      "\002(\0052\252\r\n\nAPNService\022F\n\rpushFriendMsg\022\031.te" +
+      "xaspoker.APNMsgRequest\032\032.texaspoker.APNM" +
+      "sgResponse\022Q\n\014gameOverPush\022\037.texaspoker.",
+      "GameOverPushRequest\032 .texaspoker.GameOve" +
+      "rPushResponse\022`\n\021enterGameRoomPush\022$.tex" +
+      "aspoker.EnterGameRoomPushRequest\032%.texas" +
+      "poker.EnterGameRoomPushResponse\022f\n\023signS" +
+      "NGGameRoomPush\022&.texaspoker.SignSNGGameR" +
+      "oomPushRequest\032\'.texaspoker.SignSNGGameR" +
+      "oomPushResponse\022H\n\tbuyinPush\022\034.texaspoke" +
+      "r.BuyinPushRequest\032\035.texaspoker.BuyinPus" +
+      "hResponse\022c\n\022createGameRoomPush\022%.texasp" +
+      "oker.CreateGameRoomPushRequest\032&.texaspo",
+      "ker.CreateGameRoomPushResponse\022l\n\025create" +
+      "OfcGameRoomPush\022(.texaspoker.CreateOfcGa" +
+      "meRoomPushRequest\032).texaspoker.CreateOfc" +
+      "GameRoomPushResponse\022`\n\021startGameRoomPus" +
+      "h\022$.texaspoker.StartGameRoomPushRequest\032" +
+      "%.texaspoker.StartGameRoomPushResponse\022`" +
+      "\n\021emptyGameRoomPush\022$.texaspoker.EmptyGa" +
+      "meRoomPushRequest\032%.texaspoker.EmptyGame" +
+      "RoomPushResponse\022l\n\025createSNGGameRoomPus" +
+      "h\022(.texaspoker.CreateSNGGameRoomPushRequ",
+      "est\032).texaspoker.CreateSNGGameRoomPushRe" +
+      "sponse\022o\n\026createBullGameRoomPush\022).texas" +
+      "poker.CreateBullGameRoomPushRequest\032*.te" +
+      "xaspoker.CreateBullGameRoomPushResponse\022" +
+      "l\n\025cancelMTTGameRoomPush\022(.texaspoker.Ca" +
+      "ncelMTTGameRoomPushRequest\032).texaspoker." +
+      "CancelMTTGameRoomPushResponse\022i\n\024startMT" +
+      "TGameRoomPush\022\'.texaspoker.StartMTTGameR" +
+      "oomPushRequest\032(.texaspoker.StartMTTGame" +
+      "RoomPushResponse\022Z\n\017clubMessagePush\022\".te",
+      "xaspoker.ClubMessagePushRequest\032#.texasp" +
+      "oker.ClubMessagePushResponse\022]\n\020fullGame" +
+      "RoomPush\022#.texaspoker.FullGameRoomPushRe" +
+      "quest\032$.texaspoker.FullGameRoomPushRespo" +
+      "nse\022l\n\025createCrbGameRoomPush\022(.texaspoke" +
+      "r.CreateCrbGameRoomPushRequest\032).texaspo" +
+      "ker.CreateCrbGameRoomPushResponse\022u\n\030cre" +
+      "ateCowboyGameRoomPush\022+.texaspoker.Creat" +
+      "eCowboyGameRoomPushRequest\032,.texaspoker." +
+      "CreateCowboyGameRoomPushResponseB0\n\025com.",
+      "texaspoker.momentB\024TexasPokerAPNService\210" +
+      "\001\001"
     };
     com.google.protobuf.Descriptors.FileDescriptor.InternalDescriptorAssigner assigner =
         new com.google.protobuf.Descriptors.FileDescriptor.    InternalDescriptorAssigner() {
@@ -25223,7 +25334,7 @@ public final class TexasPokerAPNService {
     internal_static_texaspoker_CreateGameRoomPushRequest_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_texaspoker_CreateGameRoomPushRequest_descriptor,
-        new java.lang.String[] { "LClubID", "SGameRoomName", "SHour", "LSmallBlind", "IAnte", "SGameRoomType", });
+        new java.lang.String[] { "LClubID", "SGameRoomName", "SHour", "LSmallBlind", "IAnte", "SGameRoomType", "BFiveCardsOmaha", });
     internal_static_texaspoker_CreateGameRoomPushResponse_descriptor =
       getDescriptor().getMessageTypes().get(11);
     internal_static_texaspoker_CreateGameRoomPushResponse_fieldAccessorTable = new
