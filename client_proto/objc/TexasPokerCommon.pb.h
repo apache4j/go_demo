@@ -294,6 +294,7 @@ typedef enum {
   ERROR_CODE_TYPEErrorCodeTypeUnknownError = 155,
   ERROR_CODE_TYPEErrorCodeTypeVerifyCodeExpired = 156,
   ERROR_CODE_TYPEErrorCodeTypeCrbBetLimit = 157,
+  ERROR_CODE_TYPEErrorCodeTypeUserBetLimit = 158,
   ERROR_CODE_TYPEErrorCodeTypeMiniGameInvalidUser = 9001,
   ERROR_CODE_TYPEErrorCodeTypeMiniGameNoMoney = 9002,
   ERROR_CODE_TYPEErrorCodeTypeMiniGameInvalidCmd = 9003,
