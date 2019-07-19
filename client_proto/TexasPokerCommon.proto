@@ -455,7 +455,7 @@ enum ERROR_CODE_TYPE{
     ERROR_CODE_TYPE_UNKNOWN_ERROR = 155;                    //未知错误,请联系俱乐部管理员
     ERROR_CODE_TYPE_VERIFY_CODE_EXPIRED = 156;              //注册码过期
     ERROR_CODE_TYPE_CRB_BET_LIMIT = 157;                    //加勒比下注已达限额
-    ERROR_CODE_TYPE_BET_LIMIT =158;                         //此区域个人下注限红,无法下注 
+    ERROR_CODE_TYPE_USER_BET_LIMIT =158;                    //此区域个人下注限红,无法下注 
 
 
     ERROR_CODE_TYPE_MINI_GAME_INVALID_USER = 9001;          //非法用户
