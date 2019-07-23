@@ -106009,5 +106009,2888 @@ static SCPushClubMessageRsp* defaultSCPushClubMessageRspInstance = nil;
 }
 @end
 
+@interface CSSetProtectStatus ()
+@property SInt64 uuid;
+@property SInt32 iStatus;
+@end
+
+@implementation CSSetProtectStatus
+
+- (BOOL) hasUuid {
+  return !!hasUuid_;
+}
+- (void) setHasUuid:(BOOL) value_ {
+  hasUuid_ = !!value_;
+}
+@synthesize uuid;
+- (BOOL) hasIStatus {
+  return !!hasIStatus_;
+}
+- (void) setHasIStatus:(BOOL) value_ {
+  hasIStatus_ = !!value_;
+}
+@synthesize iStatus;
+- (id) init {
+  if ((self = [super init])) {
+    self.uuid = 0L;
+    self.iStatus = 0;
+  }
+  return self;
+}
+static CSSetProtectStatus* defaultCSSetProtectStatusInstance = nil;
++ (void) initialize {
+  if (self == [CSSetProtectStatus class]) {
+    defaultCSSetProtectStatusInstance = [[CSSetProtectStatus alloc] init];
+  }
+}
++ (CSSetProtectStatus*) defaultInstance {
+  return defaultCSSetProtectStatusInstance;
+}
+- (CSSetProtectStatus*) defaultInstance {
+  return defaultCSSetProtectStatusInstance;
+}
+- (BOOL) isInitialized {
+  if (!self.hasUuid) {
+    return NO;
+  }
+  return YES;
+}
+- (void) writeToCodedOutputStream:(PBCodedOutputStream*) output {
+  if (self.hasUuid) {
+    [output writeInt64:1 value:self.uuid];
+  }
+  if (self.hasIStatus) {
+    [output writeInt32:2 value:self.iStatus];
+  }
+  [self.unknownFields writeToCodedOutputStream:output];
+}
+- (SInt32) serializedSize {
+  __block SInt32 size_ = memoizedSerializedSize;
+  if (size_ != -1) {
+    return size_;
+  }
+
+  size_ = 0;
+  if (self.hasUuid) {
+    size_ += computeInt64Size(1, self.uuid);
+  }
+  if (self.hasIStatus) {
+    size_ += computeInt32Size(2, self.iStatus);
+  }
+  size_ += self.unknownFields.serializedSize;
+  memoizedSerializedSize = size_;
+  return size_;
+}
++ (CSSetProtectStatus*) parseFromData:(NSData*) data {
+  return (CSSetProtectStatus*)[[[CSSetProtectStatus builder] mergeFromData:data] build];
+}
++ (CSSetProtectStatus*) parseFromData:(NSData*) data extensionRegistry:(PBExtensionRegistry*) extensionRegistry {
+  return (CSSetProtectStatus*)[[[CSSetProtectStatus builder] mergeFromData:data extensionRegistry:extensionRegistry] build];
+}
++ (CSSetProtectStatus*) parseFromInputStream:(NSInputStream*) input {
+  return (CSSetProtectStatus*)[[[CSSetProtectStatus builder] mergeFromInputStream:input] build];
+}
++ (CSSetProtectStatus*) parseFromInputStream:(NSInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry {
+  return (CSSetProtectStatus*)[[[CSSetProtectStatus builder] mergeFromInputStream:input extensionRegistry:extensionRegistry] build];
+}
++ (CSSetProtectStatus*) parseFromCodedInputStream:(PBCodedInputStream*) input {
+  return (CSSetProtectStatus*)[[[CSSetProtectStatus builder] mergeFromCodedInputStream:input] build];
+}
++ (CSSetProtectStatus*) parseFromCodedInputStream:(PBCodedInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry {
+  return (CSSetProtectStatus*)[[[CSSetProtectStatus builder] mergeFromCodedInputStream:input extensionRegistry:extensionRegistry] build];
+}
++ (CSSetProtectStatusBuilder*) builder {
+  return [[CSSetProtectStatusBuilder alloc] init];
+}
++ (CSSetProtectStatusBuilder*) builderWithPrototype:(CSSetProtectStatus*) prototype {
+  return [[CSSetProtectStatus builder] mergeFrom:prototype];
+}
+- (CSSetProtectStatusBuilder*) builder {
+  return [CSSetProtectStatus builder];
+}
+- (CSSetProtectStatusBuilder*) toBuilder {
+  return [CSSetProtectStatus builderWithPrototype:self];
+}
+- (void) writeDescriptionTo:(NSMutableString*) output withIndent:(NSString*) indent {
+  if (self.hasUuid) {
+    [output appendFormat:@"%@%@: %@\n", indent, @"uuid", [NSNumber numberWithLongLong:self.uuid]];
+  }
+  if (self.hasIStatus) {
+    [output appendFormat:@"%@%@: %@\n", indent, @"iStatus", [NSNumber numberWithInteger:self.iStatus]];
+  }
+  [self.unknownFields writeDescriptionTo:output withIndent:indent];
+}
+- (BOOL) isEqual:(id)other {
+  if (other == self) {
+    return YES;
+  }
+  if (![other isKindOfClass:[CSSetProtectStatus class]]) {
+    return NO;
+  }
+  CSSetProtectStatus *otherMessage = other;
+  return
+      self.hasUuid == otherMessage.hasUuid &&
+      (!self.hasUuid || self.uuid == otherMessage.uuid) &&
+      self.hasIStatus == otherMessage.hasIStatus &&
+      (!self.hasIStatus || self.iStatus == otherMessage.iStatus) &&
+      (self.unknownFields == otherMessage.unknownFields || (self.unknownFields != nil && [self.unknownFields isEqual:otherMessage.unknownFields]));
+}
+- (NSUInteger) hash {
+  __block NSUInteger hashCode = 7;
+  if (self.hasUuid) {
+    hashCode = hashCode * 31 + [[NSNumber numberWithLongLong:self.uuid] hash];
+  }
+  if (self.hasIStatus) {
+    hashCode = hashCode * 31 + [[NSNumber numberWithInteger:self.iStatus] hash];
+  }
+  hashCode = hashCode * 31 + [self.unknownFields hash];
+  return hashCode;
+}
+@end
+
+@interface CSSetProtectStatusBuilder()
+@property (strong) CSSetProtectStatus* result;
+@end
+
+@implementation CSSetProtectStatusBuilder
+@synthesize result;
+- (id) init {
+  if ((self = [super init])) {
+    self.result = [[CSSetProtectStatus alloc] init];
+  }
+  return self;
+}
+- (PBGeneratedMessage*) internalGetResult {
+  return result;
+}
+- (CSSetProtectStatusBuilder*) clear {
+  self.result = [[CSSetProtectStatus alloc] init];
+  return self;
+}
+- (CSSetProtectStatusBuilder*) clone {
+  return [CSSetProtectStatus builderWithPrototype:result];
+}
+- (CSSetProtectStatus*) defaultInstance {
+  return [CSSetProtectStatus defaultInstance];
+}
+- (CSSetProtectStatus*) build {
+  [self checkInitialized];
+  return [self buildPartial];
+}
+- (CSSetProtectStatus*) buildPartial {
+  CSSetProtectStatus* returnMe = result;
+  self.result = nil;
+  return returnMe;
+}
+- (CSSetProtectStatusBuilder*) mergeFrom:(CSSetProtectStatus*) other {
+  if (other == [CSSetProtectStatus defaultInstance]) {
+    return self;
+  }
+  if (other.hasUuid) {
+    [self setUuid:other.uuid];
+  }
+  if (other.hasIStatus) {
+    [self setIStatus:other.iStatus];
+  }
+  [self mergeUnknownFields:other.unknownFields];
+  return self;
+}
+- (CSSetProtectStatusBuilder*) mergeFromCodedInputStream:(PBCodedInputStream*) input {
+  return [self mergeFromCodedInputStream:input extensionRegistry:[PBExtensionRegistry emptyRegistry]];
+}
+- (CSSetProtectStatusBuilder*) mergeFromCodedInputStream:(PBCodedInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry {
+  PBUnknownFieldSetBuilder* unknownFields = [PBUnknownFieldSet builderWithUnknownFields:self.unknownFields];
+  while (YES) {
+    SInt32 tag = [input readTag];
+    switch (tag) {
+      case 0:
+        [self setUnknownFields:[unknownFields build]];
+        return self;
+      default: {
+        if (![self parseUnknownField:input unknownFields:unknownFields extensionRegistry:extensionRegistry tag:tag]) {
+          [self setUnknownFields:[unknownFields build]];
+          return self;
+        }
+        break;
+      }
+      case 8: {
+        [self setUuid:[input readInt64]];
+        break;
+      }
+      case 16: {
+        [self setIStatus:[input readInt32]];
+        break;
+      }
+    }
+  }
+}
+- (BOOL) hasUuid {
+  return result.hasUuid;
+}
+- (SInt64) uuid {
+  return result.uuid;
+}
+- (CSSetProtectStatusBuilder*) setUuid:(SInt64) value {
+  result.hasUuid = YES;
+  result.uuid = value;
+  return self;
+}
+- (CSSetProtectStatusBuilder*) clearUuid {
+  result.hasUuid = NO;
+  result.uuid = 0L;
+  return self;
+}
+- (BOOL) hasIStatus {
+  return result.hasIStatus;
+}
+- (SInt32) iStatus {
+  return result.iStatus;
+}
+- (CSSetProtectStatusBuilder*) setIStatus:(SInt32) value {
+  result.hasIStatus = YES;
+  result.iStatus = value;
+  return self;
+}
+- (CSSetProtectStatusBuilder*) clearIStatus {
+  result.hasIStatus = NO;
+  result.iStatus = 0;
+  return self;
+}
+@end
+
+@interface SCSetProtectStatusRsp ()
+@property ERROR_CODE_TYPE eErrCode;
+@end
+
+@implementation SCSetProtectStatusRsp
+
+- (BOOL) hasEErrCode {
+  return !!hasEErrCode_;
+}
+- (void) setHasEErrCode:(BOOL) value_ {
+  hasEErrCode_ = !!value_;
+}
+@synthesize eErrCode;
+- (id) init {
+  if ((self = [super init])) {
+    self.eErrCode = ERROR_CODE_TYPEErrorCodeTypeSuccess;
+  }
+  return self;
+}
+static SCSetProtectStatusRsp* defaultSCSetProtectStatusRspInstance = nil;
++ (void) initialize {
+  if (self == [SCSetProtectStatusRsp class]) {
+    defaultSCSetProtectStatusRspInstance = [[SCSetProtectStatusRsp alloc] init];
+  }
+}
++ (SCSetProtectStatusRsp*) defaultInstance {
+  return defaultSCSetProtectStatusRspInstance;
+}
+- (SCSetProtectStatusRsp*) defaultInstance {
+  return defaultSCSetProtectStatusRspInstance;
+}
+- (BOOL) isInitialized {
+  if (!self.hasEErrCode) {
+    return NO;
+  }
+  return YES;
+}
+- (void) writeToCodedOutputStream:(PBCodedOutputStream*) output {
+  if (self.hasEErrCode) {
+    [output writeEnum:1 value:self.eErrCode];
+  }
+  [self.unknownFields writeToCodedOutputStream:output];
+}
+- (SInt32) serializedSize {
+  __block SInt32 size_ = memoizedSerializedSize;
+  if (size_ != -1) {
+    return size_;
+  }
+
+  size_ = 0;
+  if (self.hasEErrCode) {
+    size_ += computeEnumSize(1, self.eErrCode);
+  }
+  size_ += self.unknownFields.serializedSize;
+  memoizedSerializedSize = size_;
+  return size_;
+}
++ (SCSetProtectStatusRsp*) parseFromData:(NSData*) data {
+  return (SCSetProtectStatusRsp*)[[[SCSetProtectStatusRsp builder] mergeFromData:data] build];
+}
++ (SCSetProtectStatusRsp*) parseFromData:(NSData*) data extensionRegistry:(PBExtensionRegistry*) extensionRegistry {
+  return (SCSetProtectStatusRsp*)[[[SCSetProtectStatusRsp builder] mergeFromData:data extensionRegistry:extensionRegistry] build];
+}
++ (SCSetProtectStatusRsp*) parseFromInputStream:(NSInputStream*) input {
+  return (SCSetProtectStatusRsp*)[[[SCSetProtectStatusRsp builder] mergeFromInputStream:input] build];
+}
++ (SCSetProtectStatusRsp*) parseFromInputStream:(NSInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry {
+  return (SCSetProtectStatusRsp*)[[[SCSetProtectStatusRsp builder] mergeFromInputStream:input extensionRegistry:extensionRegistry] build];
+}
++ (SCSetProtectStatusRsp*) parseFromCodedInputStream:(PBCodedInputStream*) input {
+  return (SCSetProtectStatusRsp*)[[[SCSetProtectStatusRsp builder] mergeFromCodedInputStream:input] build];
+}
++ (SCSetProtectStatusRsp*) parseFromCodedInputStream:(PBCodedInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry {
+  return (SCSetProtectStatusRsp*)[[[SCSetProtectStatusRsp builder] mergeFromCodedInputStream:input extensionRegistry:extensionRegistry] build];
+}
++ (SCSetProtectStatusRspBuilder*) builder {
+  return [[SCSetProtectStatusRspBuilder alloc] init];
+}
++ (SCSetProtectStatusRspBuilder*) builderWithPrototype:(SCSetProtectStatusRsp*) prototype {
+  return [[SCSetProtectStatusRsp builder] mergeFrom:prototype];
+}
+- (SCSetProtectStatusRspBuilder*) builder {
+  return [SCSetProtectStatusRsp builder];
+}
+- (SCSetProtectStatusRspBuilder*) toBuilder {
+  return [SCSetProtectStatusRsp builderWithPrototype:self];
+}
+- (void) writeDescriptionTo:(NSMutableString*) output withIndent:(NSString*) indent {
+  if (self.hasEErrCode) {
+    [output appendFormat:@"%@%@: %d\n", indent, @"eErrCode", self.eErrCode];
+  }
+  [self.unknownFields writeDescriptionTo:output withIndent:indent];
+}
+- (BOOL) isEqual:(id)other {
+  if (other == self) {
+    return YES;
+  }
+  if (![other isKindOfClass:[SCSetProtectStatusRsp class]]) {
+    return NO;
+  }
+  SCSetProtectStatusRsp *otherMessage = other;
+  return
+      self.hasEErrCode == otherMessage.hasEErrCode &&
+      (!self.hasEErrCode || self.eErrCode == otherMessage.eErrCode) &&
+      (self.unknownFields == otherMessage.unknownFields || (self.unknownFields != nil && [self.unknownFields isEqual:otherMessage.unknownFields]));
+}
+- (NSUInteger) hash {
+  __block NSUInteger hashCode = 7;
+  if (self.hasEErrCode) {
+    hashCode = hashCode * 31 + self.eErrCode;
+  }
+  hashCode = hashCode * 31 + [self.unknownFields hash];
+  return hashCode;
+}
+@end
+
+@interface SCSetProtectStatusRspBuilder()
+@property (strong) SCSetProtectStatusRsp* result;
+@end
+
+@implementation SCSetProtectStatusRspBuilder
+@synthesize result;
+- (id) init {
+  if ((self = [super init])) {
+    self.result = [[SCSetProtectStatusRsp alloc] init];
+  }
+  return self;
+}
+- (PBGeneratedMessage*) internalGetResult {
+  return result;
+}
+- (SCSetProtectStatusRspBuilder*) clear {
+  self.result = [[SCSetProtectStatusRsp alloc] init];
+  return self;
+}
+- (SCSetProtectStatusRspBuilder*) clone {
+  return [SCSetProtectStatusRsp builderWithPrototype:result];
+}
+- (SCSetProtectStatusRsp*) defaultInstance {
+  return [SCSetProtectStatusRsp defaultInstance];
+}
+- (SCSetProtectStatusRsp*) build {
+  [self checkInitialized];
+  return [self buildPartial];
+}
+- (SCSetProtectStatusRsp*) buildPartial {
+  SCSetProtectStatusRsp* returnMe = result;
+  self.result = nil;
+  return returnMe;
+}
+- (SCSetProtectStatusRspBuilder*) mergeFrom:(SCSetProtectStatusRsp*) other {
+  if (other == [SCSetProtectStatusRsp defaultInstance]) {
+    return self;
+  }
+  if (other.hasEErrCode) {
+    [self setEErrCode:other.eErrCode];
+  }
+  [self mergeUnknownFields:other.unknownFields];
+  return self;
+}
+- (SCSetProtectStatusRspBuilder*) mergeFromCodedInputStream:(PBCodedInputStream*) input {
+  return [self mergeFromCodedInputStream:input extensionRegistry:[PBExtensionRegistry emptyRegistry]];
+}
+- (SCSetProtectStatusRspBuilder*) mergeFromCodedInputStream:(PBCodedInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry {
+  PBUnknownFieldSetBuilder* unknownFields = [PBUnknownFieldSet builderWithUnknownFields:self.unknownFields];
+  while (YES) {
+    SInt32 tag = [input readTag];
+    switch (tag) {
+      case 0:
+        [self setUnknownFields:[unknownFields build]];
+        return self;
+      default: {
+        if (![self parseUnknownField:input unknownFields:unknownFields extensionRegistry:extensionRegistry tag:tag]) {
+          [self setUnknownFields:[unknownFields build]];
+          return self;
+        }
+        break;
+      }
+      case 8: {
+        ERROR_CODE_TYPE value = (ERROR_CODE_TYPE)[input readEnum];
+        if (ERROR_CODE_TYPEIsValidValue(value)) {
+          [self setEErrCode:value];
+        } else {
+          [unknownFields mergeVarintField:1 value:value];
+        }
+        break;
+      }
+    }
+  }
+}
+- (BOOL) hasEErrCode {
+  return result.hasEErrCode;
+}
+- (ERROR_CODE_TYPE) eErrCode {
+  return result.eErrCode;
+}
+- (SCSetProtectStatusRspBuilder*) setEErrCode:(ERROR_CODE_TYPE) value {
+  result.hasEErrCode = YES;
+  result.eErrCode = value;
+  return self;
+}
+- (SCSetProtectStatusRspBuilder*) clearEErrCode {
+  result.hasEErrCode = NO;
+  result.eErrCode = ERROR_CODE_TYPEErrorCodeTypeSuccess;
+  return self;
+}
+@end
+
+@interface CSSetSecurityStatus ()
+@property SInt64 uuid;
+@property SInt32 iStatus;
+@end
+
+@implementation CSSetSecurityStatus
+
+- (BOOL) hasUuid {
+  return !!hasUuid_;
+}
+- (void) setHasUuid:(BOOL) value_ {
+  hasUuid_ = !!value_;
+}
+@synthesize uuid;
+- (BOOL) hasIStatus {
+  return !!hasIStatus_;
+}
+- (void) setHasIStatus:(BOOL) value_ {
+  hasIStatus_ = !!value_;
+}
+@synthesize iStatus;
+- (id) init {
+  if ((self = [super init])) {
+    self.uuid = 0L;
+    self.iStatus = 0;
+  }
+  return self;
+}
+static CSSetSecurityStatus* defaultCSSetSecurityStatusInstance = nil;
++ (void) initialize {
+  if (self == [CSSetSecurityStatus class]) {
+    defaultCSSetSecurityStatusInstance = [[CSSetSecurityStatus alloc] init];
+  }
+}
++ (CSSetSecurityStatus*) defaultInstance {
+  return defaultCSSetSecurityStatusInstance;
+}
+- (CSSetSecurityStatus*) defaultInstance {
+  return defaultCSSetSecurityStatusInstance;
+}
+- (BOOL) isInitialized {
+  if (!self.hasUuid) {
+    return NO;
+  }
+  return YES;
+}
+- (void) writeToCodedOutputStream:(PBCodedOutputStream*) output {
+  if (self.hasUuid) {
+    [output writeInt64:1 value:self.uuid];
+  }
+  if (self.hasIStatus) {
+    [output writeInt32:2 value:self.iStatus];
+  }
+  [self.unknownFields writeToCodedOutputStream:output];
+}
+- (SInt32) serializedSize {
+  __block SInt32 size_ = memoizedSerializedSize;
+  if (size_ != -1) {
+    return size_;
+  }
+
+  size_ = 0;
+  if (self.hasUuid) {
+    size_ += computeInt64Size(1, self.uuid);
+  }
+  if (self.hasIStatus) {
+    size_ += computeInt32Size(2, self.iStatus);
+  }
+  size_ += self.unknownFields.serializedSize;
+  memoizedSerializedSize = size_;
+  return size_;
+}
++ (CSSetSecurityStatus*) parseFromData:(NSData*) data {
+  return (CSSetSecurityStatus*)[[[CSSetSecurityStatus builder] mergeFromData:data] build];
+}
++ (CSSetSecurityStatus*) parseFromData:(NSData*) data extensionRegistry:(PBExtensionRegistry*) extensionRegistry {
+  return (CSSetSecurityStatus*)[[[CSSetSecurityStatus builder] mergeFromData:data extensionRegistry:extensionRegistry] build];
+}
++ (CSSetSecurityStatus*) parseFromInputStream:(NSInputStream*) input {
+  return (CSSetSecurityStatus*)[[[CSSetSecurityStatus builder] mergeFromInputStream:input] build];
+}
++ (CSSetSecurityStatus*) parseFromInputStream:(NSInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry {
+  return (CSSetSecurityStatus*)[[[CSSetSecurityStatus builder] mergeFromInputStream:input extensionRegistry:extensionRegistry] build];
+}
++ (CSSetSecurityStatus*) parseFromCodedInputStream:(PBCodedInputStream*) input {
+  return (CSSetSecurityStatus*)[[[CSSetSecurityStatus builder] mergeFromCodedInputStream:input] build];
+}
++ (CSSetSecurityStatus*) parseFromCodedInputStream:(PBCodedInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry {
+  return (CSSetSecurityStatus*)[[[CSSetSecurityStatus builder] mergeFromCodedInputStream:input extensionRegistry:extensionRegistry] build];
+}
++ (CSSetSecurityStatusBuilder*) builder {
+  return [[CSSetSecurityStatusBuilder alloc] init];
+}
++ (CSSetSecurityStatusBuilder*) builderWithPrototype:(CSSetSecurityStatus*) prototype {
+  return [[CSSetSecurityStatus builder] mergeFrom:prototype];
+}
+- (CSSetSecurityStatusBuilder*) builder {
+  return [CSSetSecurityStatus builder];
+}
+- (CSSetSecurityStatusBuilder*) toBuilder {
+  return [CSSetSecurityStatus builderWithPrototype:self];
+}
+- (void) writeDescriptionTo:(NSMutableString*) output withIndent:(NSString*) indent {
+  if (self.hasUuid) {
+    [output appendFormat:@"%@%@: %@\n", indent, @"uuid", [NSNumber numberWithLongLong:self.uuid]];
+  }
+  if (self.hasIStatus) {
+    [output appendFormat:@"%@%@: %@\n", indent, @"iStatus", [NSNumber numberWithInteger:self.iStatus]];
+  }
+  [self.unknownFields writeDescriptionTo:output withIndent:indent];
+}
+- (BOOL) isEqual:(id)other {
+  if (other == self) {
+    return YES;
+  }
+  if (![other isKindOfClass:[CSSetSecurityStatus class]]) {
+    return NO;
+  }
+  CSSetSecurityStatus *otherMessage = other;
+  return
+      self.hasUuid == otherMessage.hasUuid &&
+      (!self.hasUuid || self.uuid == otherMessage.uuid) &&
+      self.hasIStatus == otherMessage.hasIStatus &&
+      (!self.hasIStatus || self.iStatus == otherMessage.iStatus) &&
+      (self.unknownFields == otherMessage.unknownFields || (self.unknownFields != nil && [self.unknownFields isEqual:otherMessage.unknownFields]));
+}
+- (NSUInteger) hash {
+  __block NSUInteger hashCode = 7;
+  if (self.hasUuid) {
+    hashCode = hashCode * 31 + [[NSNumber numberWithLongLong:self.uuid] hash];
+  }
+  if (self.hasIStatus) {
+    hashCode = hashCode * 31 + [[NSNumber numberWithInteger:self.iStatus] hash];
+  }
+  hashCode = hashCode * 31 + [self.unknownFields hash];
+  return hashCode;
+}
+@end
+
+@interface CSSetSecurityStatusBuilder()
+@property (strong) CSSetSecurityStatus* result;
+@end
+
+@implementation CSSetSecurityStatusBuilder
+@synthesize result;
+- (id) init {
+  if ((self = [super init])) {
+    self.result = [[CSSetSecurityStatus alloc] init];
+  }
+  return self;
+}
+- (PBGeneratedMessage*) internalGetResult {
+  return result;
+}
+- (CSSetSecurityStatusBuilder*) clear {
+  self.result = [[CSSetSecurityStatus alloc] init];
+  return self;
+}
+- (CSSetSecurityStatusBuilder*) clone {
+  return [CSSetSecurityStatus builderWithPrototype:result];
+}
+- (CSSetSecurityStatus*) defaultInstance {
+  return [CSSetSecurityStatus defaultInstance];
+}
+- (CSSetSecurityStatus*) build {
+  [self checkInitialized];
+  return [self buildPartial];
+}
+- (CSSetSecurityStatus*) buildPartial {
+  CSSetSecurityStatus* returnMe = result;
+  self.result = nil;
+  return returnMe;
+}
+- (CSSetSecurityStatusBuilder*) mergeFrom:(CSSetSecurityStatus*) other {
+  if (other == [CSSetSecurityStatus defaultInstance]) {
+    return self;
+  }
+  if (other.hasUuid) {
+    [self setUuid:other.uuid];
+  }
+  if (other.hasIStatus) {
+    [self setIStatus:other.iStatus];
+  }
+  [self mergeUnknownFields:other.unknownFields];
+  return self;
+}
+- (CSSetSecurityStatusBuilder*) mergeFromCodedInputStream:(PBCodedInputStream*) input {
+  return [self mergeFromCodedInputStream:input extensionRegistry:[PBExtensionRegistry emptyRegistry]];
+}
+- (CSSetSecurityStatusBuilder*) mergeFromCodedInputStream:(PBCodedInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry {
+  PBUnknownFieldSetBuilder* unknownFields = [PBUnknownFieldSet builderWithUnknownFields:self.unknownFields];
+  while (YES) {
+    SInt32 tag = [input readTag];
+    switch (tag) {
+      case 0:
+        [self setUnknownFields:[unknownFields build]];
+        return self;
+      default: {
+        if (![self parseUnknownField:input unknownFields:unknownFields extensionRegistry:extensionRegistry tag:tag]) {
+          [self setUnknownFields:[unknownFields build]];
+          return self;
+        }
+        break;
+      }
+      case 8: {
+        [self setUuid:[input readInt64]];
+        break;
+      }
+      case 16: {
+        [self setIStatus:[input readInt32]];
+        break;
+      }
+    }
+  }
+}
+- (BOOL) hasUuid {
+  return result.hasUuid;
+}
+- (SInt64) uuid {
+  return result.uuid;
+}
+- (CSSetSecurityStatusBuilder*) setUuid:(SInt64) value {
+  result.hasUuid = YES;
+  result.uuid = value;
+  return self;
+}
+- (CSSetSecurityStatusBuilder*) clearUuid {
+  result.hasUuid = NO;
+  result.uuid = 0L;
+  return self;
+}
+- (BOOL) hasIStatus {
+  return result.hasIStatus;
+}
+- (SInt32) iStatus {
+  return result.iStatus;
+}
+- (CSSetSecurityStatusBuilder*) setIStatus:(SInt32) value {
+  result.hasIStatus = YES;
+  result.iStatus = value;
+  return self;
+}
+- (CSSetSecurityStatusBuilder*) clearIStatus {
+  result.hasIStatus = NO;
+  result.iStatus = 0;
+  return self;
+}
+@end
+
+@interface SCSetSecurityStatusRsp ()
+@property ERROR_CODE_TYPE eErrCode;
+@property SInt32 iInitSecurityCode;
+@end
+
+@implementation SCSetSecurityStatusRsp
+
+- (BOOL) hasEErrCode {
+  return !!hasEErrCode_;
+}
+- (void) setHasEErrCode:(BOOL) value_ {
+  hasEErrCode_ = !!value_;
+}
+@synthesize eErrCode;
+- (BOOL) hasIInitSecurityCode {
+  return !!hasIInitSecurityCode_;
+}
+- (void) setHasIInitSecurityCode:(BOOL) value_ {
+  hasIInitSecurityCode_ = !!value_;
+}
+@synthesize iInitSecurityCode;
+- (id) init {
+  if ((self = [super init])) {
+    self.eErrCode = ERROR_CODE_TYPEErrorCodeTypeSuccess;
+    self.iInitSecurityCode = 0;
+  }
+  return self;
+}
+static SCSetSecurityStatusRsp* defaultSCSetSecurityStatusRspInstance = nil;
++ (void) initialize {
+  if (self == [SCSetSecurityStatusRsp class]) {
+    defaultSCSetSecurityStatusRspInstance = [[SCSetSecurityStatusRsp alloc] init];
+  }
+}
++ (SCSetSecurityStatusRsp*) defaultInstance {
+  return defaultSCSetSecurityStatusRspInstance;
+}
+- (SCSetSecurityStatusRsp*) defaultInstance {
+  return defaultSCSetSecurityStatusRspInstance;
+}
+- (BOOL) isInitialized {
+  if (!self.hasEErrCode) {
+    return NO;
+  }
+  return YES;
+}
+- (void) writeToCodedOutputStream:(PBCodedOutputStream*) output {
+  if (self.hasEErrCode) {
+    [output writeEnum:1 value:self.eErrCode];
+  }
+  if (self.hasIInitSecurityCode) {
+    [output writeInt32:2 value:self.iInitSecurityCode];
+  }
+  [self.unknownFields writeToCodedOutputStream:output];
+}
+- (SInt32) serializedSize {
+  __block SInt32 size_ = memoizedSerializedSize;
+  if (size_ != -1) {
+    return size_;
+  }
+
+  size_ = 0;
+  if (self.hasEErrCode) {
+    size_ += computeEnumSize(1, self.eErrCode);
+  }
+  if (self.hasIInitSecurityCode) {
+    size_ += computeInt32Size(2, self.iInitSecurityCode);
+  }
+  size_ += self.unknownFields.serializedSize;
+  memoizedSerializedSize = size_;
+  return size_;
+}
++ (SCSetSecurityStatusRsp*) parseFromData:(NSData*) data {
+  return (SCSetSecurityStatusRsp*)[[[SCSetSecurityStatusRsp builder] mergeFromData:data] build];
+}
++ (SCSetSecurityStatusRsp*) parseFromData:(NSData*) data extensionRegistry:(PBExtensionRegistry*) extensionRegistry {
+  return (SCSetSecurityStatusRsp*)[[[SCSetSecurityStatusRsp builder] mergeFromData:data extensionRegistry:extensionRegistry] build];
+}
++ (SCSetSecurityStatusRsp*) parseFromInputStream:(NSInputStream*) input {
+  return (SCSetSecurityStatusRsp*)[[[SCSetSecurityStatusRsp builder] mergeFromInputStream:input] build];
+}
++ (SCSetSecurityStatusRsp*) parseFromInputStream:(NSInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry {
+  return (SCSetSecurityStatusRsp*)[[[SCSetSecurityStatusRsp builder] mergeFromInputStream:input extensionRegistry:extensionRegistry] build];
+}
++ (SCSetSecurityStatusRsp*) parseFromCodedInputStream:(PBCodedInputStream*) input {
+  return (SCSetSecurityStatusRsp*)[[[SCSetSecurityStatusRsp builder] mergeFromCodedInputStream:input] build];
+}
++ (SCSetSecurityStatusRsp*) parseFromCodedInputStream:(PBCodedInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry {
+  return (SCSetSecurityStatusRsp*)[[[SCSetSecurityStatusRsp builder] mergeFromCodedInputStream:input extensionRegistry:extensionRegistry] build];
+}
++ (SCSetSecurityStatusRspBuilder*) builder {
+  return [[SCSetSecurityStatusRspBuilder alloc] init];
+}
++ (SCSetSecurityStatusRspBuilder*) builderWithPrototype:(SCSetSecurityStatusRsp*) prototype {
+  return [[SCSetSecurityStatusRsp builder] mergeFrom:prototype];
+}
+- (SCSetSecurityStatusRspBuilder*) builder {
+  return [SCSetSecurityStatusRsp builder];
+}
+- (SCSetSecurityStatusRspBuilder*) toBuilder {
+  return [SCSetSecurityStatusRsp builderWithPrototype:self];
+}
+- (void) writeDescriptionTo:(NSMutableString*) output withIndent:(NSString*) indent {
+  if (self.hasEErrCode) {
+    [output appendFormat:@"%@%@: %d\n", indent, @"eErrCode", self.eErrCode];
+  }
+  if (self.hasIInitSecurityCode) {
+    [output appendFormat:@"%@%@: %@\n", indent, @"iInitSecurityCode", [NSNumber numberWithInteger:self.iInitSecurityCode]];
+  }
+  [self.unknownFields writeDescriptionTo:output withIndent:indent];
+}
+- (BOOL) isEqual:(id)other {
+  if (other == self) {
+    return YES;
+  }
+  if (![other isKindOfClass:[SCSetSecurityStatusRsp class]]) {
+    return NO;
+  }
+  SCSetSecurityStatusRsp *otherMessage = other;
+  return
+      self.hasEErrCode == otherMessage.hasEErrCode &&
+      (!self.hasEErrCode || self.eErrCode == otherMessage.eErrCode) &&
+      self.hasIInitSecurityCode == otherMessage.hasIInitSecurityCode &&
+      (!self.hasIInitSecurityCode || self.iInitSecurityCode == otherMessage.iInitSecurityCode) &&
+      (self.unknownFields == otherMessage.unknownFields || (self.unknownFields != nil && [self.unknownFields isEqual:otherMessage.unknownFields]));
+}
+- (NSUInteger) hash {
+  __block NSUInteger hashCode = 7;
+  if (self.hasEErrCode) {
+    hashCode = hashCode * 31 + self.eErrCode;
+  }
+  if (self.hasIInitSecurityCode) {
+    hashCode = hashCode * 31 + [[NSNumber numberWithInteger:self.iInitSecurityCode] hash];
+  }
+  hashCode = hashCode * 31 + [self.unknownFields hash];
+  return hashCode;
+}
+@end
+
+@interface SCSetSecurityStatusRspBuilder()
+@property (strong) SCSetSecurityStatusRsp* result;
+@end
+
+@implementation SCSetSecurityStatusRspBuilder
+@synthesize result;
+- (id) init {
+  if ((self = [super init])) {
+    self.result = [[SCSetSecurityStatusRsp alloc] init];
+  }
+  return self;
+}
+- (PBGeneratedMessage*) internalGetResult {
+  return result;
+}
+- (SCSetSecurityStatusRspBuilder*) clear {
+  self.result = [[SCSetSecurityStatusRsp alloc] init];
+  return self;
+}
+- (SCSetSecurityStatusRspBuilder*) clone {
+  return [SCSetSecurityStatusRsp builderWithPrototype:result];
+}
+- (SCSetSecurityStatusRsp*) defaultInstance {
+  return [SCSetSecurityStatusRsp defaultInstance];
+}
+- (SCSetSecurityStatusRsp*) build {
+  [self checkInitialized];
+  return [self buildPartial];
+}
+- (SCSetSecurityStatusRsp*) buildPartial {
+  SCSetSecurityStatusRsp* returnMe = result;
+  self.result = nil;
+  return returnMe;
+}
+- (SCSetSecurityStatusRspBuilder*) mergeFrom:(SCSetSecurityStatusRsp*) other {
+  if (other == [SCSetSecurityStatusRsp defaultInstance]) {
+    return self;
+  }
+  if (other.hasEErrCode) {
+    [self setEErrCode:other.eErrCode];
+  }
+  if (other.hasIInitSecurityCode) {
+    [self setIInitSecurityCode:other.iInitSecurityCode];
+  }
+  [self mergeUnknownFields:other.unknownFields];
+  return self;
+}
+- (SCSetSecurityStatusRspBuilder*) mergeFromCodedInputStream:(PBCodedInputStream*) input {
+  return [self mergeFromCodedInputStream:input extensionRegistry:[PBExtensionRegistry emptyRegistry]];
+}
+- (SCSetSecurityStatusRspBuilder*) mergeFromCodedInputStream:(PBCodedInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry {
+  PBUnknownFieldSetBuilder* unknownFields = [PBUnknownFieldSet builderWithUnknownFields:self.unknownFields];
+  while (YES) {
+    SInt32 tag = [input readTag];
+    switch (tag) {
+      case 0:
+        [self setUnknownFields:[unknownFields build]];
+        return self;
+      default: {
+        if (![self parseUnknownField:input unknownFields:unknownFields extensionRegistry:extensionRegistry tag:tag]) {
+          [self setUnknownFields:[unknownFields build]];
+          return self;
+        }
+        break;
+      }
+      case 8: {
+        ERROR_CODE_TYPE value = (ERROR_CODE_TYPE)[input readEnum];
+        if (ERROR_CODE_TYPEIsValidValue(value)) {
+          [self setEErrCode:value];
+        } else {
+          [unknownFields mergeVarintField:1 value:value];
+        }
+        break;
+      }
+      case 16: {
+        [self setIInitSecurityCode:[input readInt32]];
+        break;
+      }
+    }
+  }
+}
+- (BOOL) hasEErrCode {
+  return result.hasEErrCode;
+}
+- (ERROR_CODE_TYPE) eErrCode {
+  return result.eErrCode;
+}
+- (SCSetSecurityStatusRspBuilder*) setEErrCode:(ERROR_CODE_TYPE) value {
+  result.hasEErrCode = YES;
+  result.eErrCode = value;
+  return self;
+}
+- (SCSetSecurityStatusRspBuilder*) clearEErrCode {
+  result.hasEErrCode = NO;
+  result.eErrCode = ERROR_CODE_TYPEErrorCodeTypeSuccess;
+  return self;
+}
+- (BOOL) hasIInitSecurityCode {
+  return result.hasIInitSecurityCode;
+}
+- (SInt32) iInitSecurityCode {
+  return result.iInitSecurityCode;
+}
+- (SCSetSecurityStatusRspBuilder*) setIInitSecurityCode:(SInt32) value {
+  result.hasIInitSecurityCode = YES;
+  result.iInitSecurityCode = value;
+  return self;
+}
+- (SCSetSecurityStatusRspBuilder*) clearIInitSecurityCode {
+  result.hasIInitSecurityCode = NO;
+  result.iInitSecurityCode = 0;
+  return self;
+}
+@end
+
+@interface CSSetSecurityCode ()
+@property SInt64 uuid;
+@property (strong) NSString* sCode;
+@end
+
+@implementation CSSetSecurityCode
+
+- (BOOL) hasUuid {
+  return !!hasUuid_;
+}
+- (void) setHasUuid:(BOOL) value_ {
+  hasUuid_ = !!value_;
+}
+@synthesize uuid;
+- (BOOL) hasSCode {
+  return !!hasSCode_;
+}
+- (void) setHasSCode:(BOOL) value_ {
+  hasSCode_ = !!value_;
+}
+@synthesize sCode;
+- (id) init {
+  if ((self = [super init])) {
+    self.uuid = 0L;
+    self.sCode = @"";
+  }
+  return self;
+}
+static CSSetSecurityCode* defaultCSSetSecurityCodeInstance = nil;
++ (void) initialize {
+  if (self == [CSSetSecurityCode class]) {
+    defaultCSSetSecurityCodeInstance = [[CSSetSecurityCode alloc] init];
+  }
+}
++ (CSSetSecurityCode*) defaultInstance {
+  return defaultCSSetSecurityCodeInstance;
+}
+- (CSSetSecurityCode*) defaultInstance {
+  return defaultCSSetSecurityCodeInstance;
+}
+- (BOOL) isInitialized {
+  if (!self.hasUuid) {
+    return NO;
+  }
+  return YES;
+}
+- (void) writeToCodedOutputStream:(PBCodedOutputStream*) output {
+  if (self.hasUuid) {
+    [output writeInt64:1 value:self.uuid];
+  }
+  if (self.hasSCode) {
+    [output writeString:2 value:self.sCode];
+  }
+  [self.unknownFields writeToCodedOutputStream:output];
+}
+- (SInt32) serializedSize {
+  __block SInt32 size_ = memoizedSerializedSize;
+  if (size_ != -1) {
+    return size_;
+  }
+
+  size_ = 0;
+  if (self.hasUuid) {
+    size_ += computeInt64Size(1, self.uuid);
+  }
+  if (self.hasSCode) {
+    size_ += computeStringSize(2, self.sCode);
+  }
+  size_ += self.unknownFields.serializedSize;
+  memoizedSerializedSize = size_;
+  return size_;
+}
++ (CSSetSecurityCode*) parseFromData:(NSData*) data {
+  return (CSSetSecurityCode*)[[[CSSetSecurityCode builder] mergeFromData:data] build];
+}
++ (CSSetSecurityCode*) parseFromData:(NSData*) data extensionRegistry:(PBExtensionRegistry*) extensionRegistry {
+  return (CSSetSecurityCode*)[[[CSSetSecurityCode builder] mergeFromData:data extensionRegistry:extensionRegistry] build];
+}
++ (CSSetSecurityCode*) parseFromInputStream:(NSInputStream*) input {
+  return (CSSetSecurityCode*)[[[CSSetSecurityCode builder] mergeFromInputStream:input] build];
+}
++ (CSSetSecurityCode*) parseFromInputStream:(NSInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry {
+  return (CSSetSecurityCode*)[[[CSSetSecurityCode builder] mergeFromInputStream:input extensionRegistry:extensionRegistry] build];
+}
++ (CSSetSecurityCode*) parseFromCodedInputStream:(PBCodedInputStream*) input {
+  return (CSSetSecurityCode*)[[[CSSetSecurityCode builder] mergeFromCodedInputStream:input] build];
+}
++ (CSSetSecurityCode*) parseFromCodedInputStream:(PBCodedInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry {
+  return (CSSetSecurityCode*)[[[CSSetSecurityCode builder] mergeFromCodedInputStream:input extensionRegistry:extensionRegistry] build];
+}
++ (CSSetSecurityCodeBuilder*) builder {
+  return [[CSSetSecurityCodeBuilder alloc] init];
+}
++ (CSSetSecurityCodeBuilder*) builderWithPrototype:(CSSetSecurityCode*) prototype {
+  return [[CSSetSecurityCode builder] mergeFrom:prototype];
+}
+- (CSSetSecurityCodeBuilder*) builder {
+  return [CSSetSecurityCode builder];
+}
+- (CSSetSecurityCodeBuilder*) toBuilder {
+  return [CSSetSecurityCode builderWithPrototype:self];
+}
+- (void) writeDescriptionTo:(NSMutableString*) output withIndent:(NSString*) indent {
+  if (self.hasUuid) {
+    [output appendFormat:@"%@%@: %@\n", indent, @"uuid", [NSNumber numberWithLongLong:self.uuid]];
+  }
+  if (self.hasSCode) {
+    [output appendFormat:@"%@%@: %@\n", indent, @"sCode", self.sCode];
+  }
+  [self.unknownFields writeDescriptionTo:output withIndent:indent];
+}
+- (BOOL) isEqual:(id)other {
+  if (other == self) {
+    return YES;
+  }
+  if (![other isKindOfClass:[CSSetSecurityCode class]]) {
+    return NO;
+  }
+  CSSetSecurityCode *otherMessage = other;
+  return
+      self.hasUuid == otherMessage.hasUuid &&
+      (!self.hasUuid || self.uuid == otherMessage.uuid) &&
+      self.hasSCode == otherMessage.hasSCode &&
+      (!self.hasSCode || [self.sCode isEqual:otherMessage.sCode]) &&
+      (self.unknownFields == otherMessage.unknownFields || (self.unknownFields != nil && [self.unknownFields isEqual:otherMessage.unknownFields]));
+}
+- (NSUInteger) hash {
+  __block NSUInteger hashCode = 7;
+  if (self.hasUuid) {
+    hashCode = hashCode * 31 + [[NSNumber numberWithLongLong:self.uuid] hash];
+  }
+  if (self.hasSCode) {
+    hashCode = hashCode * 31 + [self.sCode hash];
+  }
+  hashCode = hashCode * 31 + [self.unknownFields hash];
+  return hashCode;
+}
+@end
+
+@interface CSSetSecurityCodeBuilder()
+@property (strong) CSSetSecurityCode* result;
+@end
+
+@implementation CSSetSecurityCodeBuilder
+@synthesize result;
+- (id) init {
+  if ((self = [super init])) {
+    self.result = [[CSSetSecurityCode alloc] init];
+  }
+  return self;
+}
+- (PBGeneratedMessage*) internalGetResult {
+  return result;
+}
+- (CSSetSecurityCodeBuilder*) clear {
+  self.result = [[CSSetSecurityCode alloc] init];
+  return self;
+}
+- (CSSetSecurityCodeBuilder*) clone {
+  return [CSSetSecurityCode builderWithPrototype:result];
+}
+- (CSSetSecurityCode*) defaultInstance {
+  return [CSSetSecurityCode defaultInstance];
+}
+- (CSSetSecurityCode*) build {
+  [self checkInitialized];
+  return [self buildPartial];
+}
+- (CSSetSecurityCode*) buildPartial {
+  CSSetSecurityCode* returnMe = result;
+  self.result = nil;
+  return returnMe;
+}
+- (CSSetSecurityCodeBuilder*) mergeFrom:(CSSetSecurityCode*) other {
+  if (other == [CSSetSecurityCode defaultInstance]) {
+    return self;
+  }
+  if (other.hasUuid) {
+    [self setUuid:other.uuid];
+  }
+  if (other.hasSCode) {
+    [self setSCode:other.sCode];
+  }
+  [self mergeUnknownFields:other.unknownFields];
+  return self;
+}
+- (CSSetSecurityCodeBuilder*) mergeFromCodedInputStream:(PBCodedInputStream*) input {
+  return [self mergeFromCodedInputStream:input extensionRegistry:[PBExtensionRegistry emptyRegistry]];
+}
+- (CSSetSecurityCodeBuilder*) mergeFromCodedInputStream:(PBCodedInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry {
+  PBUnknownFieldSetBuilder* unknownFields = [PBUnknownFieldSet builderWithUnknownFields:self.unknownFields];
+  while (YES) {
+    SInt32 tag = [input readTag];
+    switch (tag) {
+      case 0:
+        [self setUnknownFields:[unknownFields build]];
+        return self;
+      default: {
+        if (![self parseUnknownField:input unknownFields:unknownFields extensionRegistry:extensionRegistry tag:tag]) {
+          [self setUnknownFields:[unknownFields build]];
+          return self;
+        }
+        break;
+      }
+      case 8: {
+        [self setUuid:[input readInt64]];
+        break;
+      }
+      case 18: {
+        [self setSCode:[input readString]];
+        break;
+      }
+    }
+  }
+}
+- (BOOL) hasUuid {
+  return result.hasUuid;
+}
+- (SInt64) uuid {
+  return result.uuid;
+}
+- (CSSetSecurityCodeBuilder*) setUuid:(SInt64) value {
+  result.hasUuid = YES;
+  result.uuid = value;
+  return self;
+}
+- (CSSetSecurityCodeBuilder*) clearUuid {
+  result.hasUuid = NO;
+  result.uuid = 0L;
+  return self;
+}
+- (BOOL) hasSCode {
+  return result.hasSCode;
+}
+- (NSString*) sCode {
+  return result.sCode;
+}
+- (CSSetSecurityCodeBuilder*) setSCode:(NSString*) value {
+  result.hasSCode = YES;
+  result.sCode = value;
+  return self;
+}
+- (CSSetSecurityCodeBuilder*) clearSCode {
+  result.hasSCode = NO;
+  result.sCode = @"";
+  return self;
+}
+@end
+
+@interface SCSetSecurityCodeRsp ()
+@property ERROR_CODE_TYPE eErrCode;
+@end
+
+@implementation SCSetSecurityCodeRsp
+
+- (BOOL) hasEErrCode {
+  return !!hasEErrCode_;
+}
+- (void) setHasEErrCode:(BOOL) value_ {
+  hasEErrCode_ = !!value_;
+}
+@synthesize eErrCode;
+- (id) init {
+  if ((self = [super init])) {
+    self.eErrCode = ERROR_CODE_TYPEErrorCodeTypeSuccess;
+  }
+  return self;
+}
+static SCSetSecurityCodeRsp* defaultSCSetSecurityCodeRspInstance = nil;
++ (void) initialize {
+  if (self == [SCSetSecurityCodeRsp class]) {
+    defaultSCSetSecurityCodeRspInstance = [[SCSetSecurityCodeRsp alloc] init];
+  }
+}
++ (SCSetSecurityCodeRsp*) defaultInstance {
+  return defaultSCSetSecurityCodeRspInstance;
+}
+- (SCSetSecurityCodeRsp*) defaultInstance {
+  return defaultSCSetSecurityCodeRspInstance;
+}
+- (BOOL) isInitialized {
+  if (!self.hasEErrCode) {
+    return NO;
+  }
+  return YES;
+}
+- (void) writeToCodedOutputStream:(PBCodedOutputStream*) output {
+  if (self.hasEErrCode) {
+    [output writeEnum:1 value:self.eErrCode];
+  }
+  [self.unknownFields writeToCodedOutputStream:output];
+}
+- (SInt32) serializedSize {
+  __block SInt32 size_ = memoizedSerializedSize;
+  if (size_ != -1) {
+    return size_;
+  }
+
+  size_ = 0;
+  if (self.hasEErrCode) {
+    size_ += computeEnumSize(1, self.eErrCode);
+  }
+  size_ += self.unknownFields.serializedSize;
+  memoizedSerializedSize = size_;
+  return size_;
+}
++ (SCSetSecurityCodeRsp*) parseFromData:(NSData*) data {
+  return (SCSetSecurityCodeRsp*)[[[SCSetSecurityCodeRsp builder] mergeFromData:data] build];
+}
++ (SCSetSecurityCodeRsp*) parseFromData:(NSData*) data extensionRegistry:(PBExtensionRegistry*) extensionRegistry {
+  return (SCSetSecurityCodeRsp*)[[[SCSetSecurityCodeRsp builder] mergeFromData:data extensionRegistry:extensionRegistry] build];
+}
++ (SCSetSecurityCodeRsp*) parseFromInputStream:(NSInputStream*) input {
+  return (SCSetSecurityCodeRsp*)[[[SCSetSecurityCodeRsp builder] mergeFromInputStream:input] build];
+}
++ (SCSetSecurityCodeRsp*) parseFromInputStream:(NSInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry {
+  return (SCSetSecurityCodeRsp*)[[[SCSetSecurityCodeRsp builder] mergeFromInputStream:input extensionRegistry:extensionRegistry] build];
+}
++ (SCSetSecurityCodeRsp*) parseFromCodedInputStream:(PBCodedInputStream*) input {
+  return (SCSetSecurityCodeRsp*)[[[SCSetSecurityCodeRsp builder] mergeFromCodedInputStream:input] build];
+}
++ (SCSetSecurityCodeRsp*) parseFromCodedInputStream:(PBCodedInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry {
+  return (SCSetSecurityCodeRsp*)[[[SCSetSecurityCodeRsp builder] mergeFromCodedInputStream:input extensionRegistry:extensionRegistry] build];
+}
++ (SCSetSecurityCodeRspBuilder*) builder {
+  return [[SCSetSecurityCodeRspBuilder alloc] init];
+}
++ (SCSetSecurityCodeRspBuilder*) builderWithPrototype:(SCSetSecurityCodeRsp*) prototype {
+  return [[SCSetSecurityCodeRsp builder] mergeFrom:prototype];
+}
+- (SCSetSecurityCodeRspBuilder*) builder {
+  return [SCSetSecurityCodeRsp builder];
+}
+- (SCSetSecurityCodeRspBuilder*) toBuilder {
+  return [SCSetSecurityCodeRsp builderWithPrototype:self];
+}
+- (void) writeDescriptionTo:(NSMutableString*) output withIndent:(NSString*) indent {
+  if (self.hasEErrCode) {
+    [output appendFormat:@"%@%@: %d\n", indent, @"eErrCode", self.eErrCode];
+  }
+  [self.unknownFields writeDescriptionTo:output withIndent:indent];
+}
+- (BOOL) isEqual:(id)other {
+  if (other == self) {
+    return YES;
+  }
+  if (![other isKindOfClass:[SCSetSecurityCodeRsp class]]) {
+    return NO;
+  }
+  SCSetSecurityCodeRsp *otherMessage = other;
+  return
+      self.hasEErrCode == otherMessage.hasEErrCode &&
+      (!self.hasEErrCode || self.eErrCode == otherMessage.eErrCode) &&
+      (self.unknownFields == otherMessage.unknownFields || (self.unknownFields != nil && [self.unknownFields isEqual:otherMessage.unknownFields]));
+}
+- (NSUInteger) hash {
+  __block NSUInteger hashCode = 7;
+  if (self.hasEErrCode) {
+    hashCode = hashCode * 31 + self.eErrCode;
+  }
+  hashCode = hashCode * 31 + [self.unknownFields hash];
+  return hashCode;
+}
+@end
+
+@interface SCSetSecurityCodeRspBuilder()
+@property (strong) SCSetSecurityCodeRsp* result;
+@end
+
+@implementation SCSetSecurityCodeRspBuilder
+@synthesize result;
+- (id) init {
+  if ((self = [super init])) {
+    self.result = [[SCSetSecurityCodeRsp alloc] init];
+  }
+  return self;
+}
+- (PBGeneratedMessage*) internalGetResult {
+  return result;
+}
+- (SCSetSecurityCodeRspBuilder*) clear {
+  self.result = [[SCSetSecurityCodeRsp alloc] init];
+  return self;
+}
+- (SCSetSecurityCodeRspBuilder*) clone {
+  return [SCSetSecurityCodeRsp builderWithPrototype:result];
+}
+- (SCSetSecurityCodeRsp*) defaultInstance {
+  return [SCSetSecurityCodeRsp defaultInstance];
+}
+- (SCSetSecurityCodeRsp*) build {
+  [self checkInitialized];
+  return [self buildPartial];
+}
+- (SCSetSecurityCodeRsp*) buildPartial {
+  SCSetSecurityCodeRsp* returnMe = result;
+  self.result = nil;
+  return returnMe;
+}
+- (SCSetSecurityCodeRspBuilder*) mergeFrom:(SCSetSecurityCodeRsp*) other {
+  if (other == [SCSetSecurityCodeRsp defaultInstance]) {
+    return self;
+  }
+  if (other.hasEErrCode) {
+    [self setEErrCode:other.eErrCode];
+  }
+  [self mergeUnknownFields:other.unknownFields];
+  return self;
+}
+- (SCSetSecurityCodeRspBuilder*) mergeFromCodedInputStream:(PBCodedInputStream*) input {
+  return [self mergeFromCodedInputStream:input extensionRegistry:[PBExtensionRegistry emptyRegistry]];
+}
+- (SCSetSecurityCodeRspBuilder*) mergeFromCodedInputStream:(PBCodedInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry {
+  PBUnknownFieldSetBuilder* unknownFields = [PBUnknownFieldSet builderWithUnknownFields:self.unknownFields];
+  while (YES) {
+    SInt32 tag = [input readTag];
+    switch (tag) {
+      case 0:
+        [self setUnknownFields:[unknownFields build]];
+        return self;
+      default: {
+        if (![self parseUnknownField:input unknownFields:unknownFields extensionRegistry:extensionRegistry tag:tag]) {
+          [self setUnknownFields:[unknownFields build]];
+          return self;
+        }
+        break;
+      }
+      case 8: {
+        ERROR_CODE_TYPE value = (ERROR_CODE_TYPE)[input readEnum];
+        if (ERROR_CODE_TYPEIsValidValue(value)) {
+          [self setEErrCode:value];
+        } else {
+          [unknownFields mergeVarintField:1 value:value];
+        }
+        break;
+      }
+    }
+  }
+}
+- (BOOL) hasEErrCode {
+  return result.hasEErrCode;
+}
+- (ERROR_CODE_TYPE) eErrCode {
+  return result.eErrCode;
+}
+- (SCSetSecurityCodeRspBuilder*) setEErrCode:(ERROR_CODE_TYPE) value {
+  result.hasEErrCode = YES;
+  result.eErrCode = value;
+  return self;
+}
+- (SCSetSecurityCodeRspBuilder*) clearEErrCode {
+  result.hasEErrCode = NO;
+  result.eErrCode = ERROR_CODE_TYPEErrorCodeTypeSuccess;
+  return self;
+}
+@end
+
+@interface CSResetSecurityCode ()
+@property SInt64 uuid;
+@end
+
+@implementation CSResetSecurityCode
+
+- (BOOL) hasUuid {
+  return !!hasUuid_;
+}
+- (void) setHasUuid:(BOOL) value_ {
+  hasUuid_ = !!value_;
+}
+@synthesize uuid;
+- (id) init {
+  if ((self = [super init])) {
+    self.uuid = 0L;
+  }
+  return self;
+}
+static CSResetSecurityCode* defaultCSResetSecurityCodeInstance = nil;
++ (void) initialize {
+  if (self == [CSResetSecurityCode class]) {
+    defaultCSResetSecurityCodeInstance = [[CSResetSecurityCode alloc] init];
+  }
+}
++ (CSResetSecurityCode*) defaultInstance {
+  return defaultCSResetSecurityCodeInstance;
+}
+- (CSResetSecurityCode*) defaultInstance {
+  return defaultCSResetSecurityCodeInstance;
+}
+- (BOOL) isInitialized {
+  if (!self.hasUuid) {
+    return NO;
+  }
+  return YES;
+}
+- (void) writeToCodedOutputStream:(PBCodedOutputStream*) output {
+  if (self.hasUuid) {
+    [output writeInt64:1 value:self.uuid];
+  }
+  [self.unknownFields writeToCodedOutputStream:output];
+}
+- (SInt32) serializedSize {
+  __block SInt32 size_ = memoizedSerializedSize;
+  if (size_ != -1) {
+    return size_;
+  }
+
+  size_ = 0;
+  if (self.hasUuid) {
+    size_ += computeInt64Size(1, self.uuid);
+  }
+  size_ += self.unknownFields.serializedSize;
+  memoizedSerializedSize = size_;
+  return size_;
+}
++ (CSResetSecurityCode*) parseFromData:(NSData*) data {
+  return (CSResetSecurityCode*)[[[CSResetSecurityCode builder] mergeFromData:data] build];
+}
++ (CSResetSecurityCode*) parseFromData:(NSData*) data extensionRegistry:(PBExtensionRegistry*) extensionRegistry {
+  return (CSResetSecurityCode*)[[[CSResetSecurityCode builder] mergeFromData:data extensionRegistry:extensionRegistry] build];
+}
++ (CSResetSecurityCode*) parseFromInputStream:(NSInputStream*) input {
+  return (CSResetSecurityCode*)[[[CSResetSecurityCode builder] mergeFromInputStream:input] build];
+}
++ (CSResetSecurityCode*) parseFromInputStream:(NSInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry {
+  return (CSResetSecurityCode*)[[[CSResetSecurityCode builder] mergeFromInputStream:input extensionRegistry:extensionRegistry] build];
+}
++ (CSResetSecurityCode*) parseFromCodedInputStream:(PBCodedInputStream*) input {
+  return (CSResetSecurityCode*)[[[CSResetSecurityCode builder] mergeFromCodedInputStream:input] build];
+}
++ (CSResetSecurityCode*) parseFromCodedInputStream:(PBCodedInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry {
+  return (CSResetSecurityCode*)[[[CSResetSecurityCode builder] mergeFromCodedInputStream:input extensionRegistry:extensionRegistry] build];
+}
++ (CSResetSecurityCodeBuilder*) builder {
+  return [[CSResetSecurityCodeBuilder alloc] init];
+}
++ (CSResetSecurityCodeBuilder*) builderWithPrototype:(CSResetSecurityCode*) prototype {
+  return [[CSResetSecurityCode builder] mergeFrom:prototype];
+}
+- (CSResetSecurityCodeBuilder*) builder {
+  return [CSResetSecurityCode builder];
+}
+- (CSResetSecurityCodeBuilder*) toBuilder {
+  return [CSResetSecurityCode builderWithPrototype:self];
+}
+- (void) writeDescriptionTo:(NSMutableString*) output withIndent:(NSString*) indent {
+  if (self.hasUuid) {
+    [output appendFormat:@"%@%@: %@\n", indent, @"uuid", [NSNumber numberWithLongLong:self.uuid]];
+  }
+  [self.unknownFields writeDescriptionTo:output withIndent:indent];
+}
+- (BOOL) isEqual:(id)other {
+  if (other == self) {
+    return YES;
+  }
+  if (![other isKindOfClass:[CSResetSecurityCode class]]) {
+    return NO;
+  }
+  CSResetSecurityCode *otherMessage = other;
+  return
+      self.hasUuid == otherMessage.hasUuid &&
+      (!self.hasUuid || self.uuid == otherMessage.uuid) &&
+      (self.unknownFields == otherMessage.unknownFields || (self.unknownFields != nil && [self.unknownFields isEqual:otherMessage.unknownFields]));
+}
+- (NSUInteger) hash {
+  __block NSUInteger hashCode = 7;
+  if (self.hasUuid) {
+    hashCode = hashCode * 31 + [[NSNumber numberWithLongLong:self.uuid] hash];
+  }
+  hashCode = hashCode * 31 + [self.unknownFields hash];
+  return hashCode;
+}
+@end
+
+@interface CSResetSecurityCodeBuilder()
+@property (strong) CSResetSecurityCode* result;
+@end
+
+@implementation CSResetSecurityCodeBuilder
+@synthesize result;
+- (id) init {
+  if ((self = [super init])) {
+    self.result = [[CSResetSecurityCode alloc] init];
+  }
+  return self;
+}
+- (PBGeneratedMessage*) internalGetResult {
+  return result;
+}
+- (CSResetSecurityCodeBuilder*) clear {
+  self.result = [[CSResetSecurityCode alloc] init];
+  return self;
+}
+- (CSResetSecurityCodeBuilder*) clone {
+  return [CSResetSecurityCode builderWithPrototype:result];
+}
+- (CSResetSecurityCode*) defaultInstance {
+  return [CSResetSecurityCode defaultInstance];
+}
+- (CSResetSecurityCode*) build {
+  [self checkInitialized];
+  return [self buildPartial];
+}
+- (CSResetSecurityCode*) buildPartial {
+  CSResetSecurityCode* returnMe = result;
+  self.result = nil;
+  return returnMe;
+}
+- (CSResetSecurityCodeBuilder*) mergeFrom:(CSResetSecurityCode*) other {
+  if (other == [CSResetSecurityCode defaultInstance]) {
+    return self;
+  }
+  if (other.hasUuid) {
+    [self setUuid:other.uuid];
+  }
+  [self mergeUnknownFields:other.unknownFields];
+  return self;
+}
+- (CSResetSecurityCodeBuilder*) mergeFromCodedInputStream:(PBCodedInputStream*) input {
+  return [self mergeFromCodedInputStream:input extensionRegistry:[PBExtensionRegistry emptyRegistry]];
+}
+- (CSResetSecurityCodeBuilder*) mergeFromCodedInputStream:(PBCodedInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry {
+  PBUnknownFieldSetBuilder* unknownFields = [PBUnknownFieldSet builderWithUnknownFields:self.unknownFields];
+  while (YES) {
+    SInt32 tag = [input readTag];
+    switch (tag) {
+      case 0:
+        [self setUnknownFields:[unknownFields build]];
+        return self;
+      default: {
+        if (![self parseUnknownField:input unknownFields:unknownFields extensionRegistry:extensionRegistry tag:tag]) {
+          [self setUnknownFields:[unknownFields build]];
+          return self;
+        }
+        break;
+      }
+      case 8: {
+        [self setUuid:[input readInt64]];
+        break;
+      }
+    }
+  }
+}
+- (BOOL) hasUuid {
+  return result.hasUuid;
+}
+- (SInt64) uuid {
+  return result.uuid;
+}
+- (CSResetSecurityCodeBuilder*) setUuid:(SInt64) value {
+  result.hasUuid = YES;
+  result.uuid = value;
+  return self;
+}
+- (CSResetSecurityCodeBuilder*) clearUuid {
+  result.hasUuid = NO;
+  result.uuid = 0L;
+  return self;
+}
+@end
+
+@interface SCResetSecurityCodeRsp ()
+@property ERROR_CODE_TYPE eErrCode;
+@end
+
+@implementation SCResetSecurityCodeRsp
+
+- (BOOL) hasEErrCode {
+  return !!hasEErrCode_;
+}
+- (void) setHasEErrCode:(BOOL) value_ {
+  hasEErrCode_ = !!value_;
+}
+@synthesize eErrCode;
+- (id) init {
+  if ((self = [super init])) {
+    self.eErrCode = ERROR_CODE_TYPEErrorCodeTypeSuccess;
+  }
+  return self;
+}
+static SCResetSecurityCodeRsp* defaultSCResetSecurityCodeRspInstance = nil;
++ (void) initialize {
+  if (self == [SCResetSecurityCodeRsp class]) {
+    defaultSCResetSecurityCodeRspInstance = [[SCResetSecurityCodeRsp alloc] init];
+  }
+}
++ (SCResetSecurityCodeRsp*) defaultInstance {
+  return defaultSCResetSecurityCodeRspInstance;
+}
+- (SCResetSecurityCodeRsp*) defaultInstance {
+  return defaultSCResetSecurityCodeRspInstance;
+}
+- (BOOL) isInitialized {
+  if (!self.hasEErrCode) {
+    return NO;
+  }
+  return YES;
+}
+- (void) writeToCodedOutputStream:(PBCodedOutputStream*) output {
+  if (self.hasEErrCode) {
+    [output writeEnum:1 value:self.eErrCode];
+  }
+  [self.unknownFields writeToCodedOutputStream:output];
+}
+- (SInt32) serializedSize {
+  __block SInt32 size_ = memoizedSerializedSize;
+  if (size_ != -1) {
+    return size_;
+  }
+
+  size_ = 0;
+  if (self.hasEErrCode) {
+    size_ += computeEnumSize(1, self.eErrCode);
+  }
+  size_ += self.unknownFields.serializedSize;
+  memoizedSerializedSize = size_;
+  return size_;
+}
++ (SCResetSecurityCodeRsp*) parseFromData:(NSData*) data {
+  return (SCResetSecurityCodeRsp*)[[[SCResetSecurityCodeRsp builder] mergeFromData:data] build];
+}
++ (SCResetSecurityCodeRsp*) parseFromData:(NSData*) data extensionRegistry:(PBExtensionRegistry*) extensionRegistry {
+  return (SCResetSecurityCodeRsp*)[[[SCResetSecurityCodeRsp builder] mergeFromData:data extensionRegistry:extensionRegistry] build];
+}
++ (SCResetSecurityCodeRsp*) parseFromInputStream:(NSInputStream*) input {
+  return (SCResetSecurityCodeRsp*)[[[SCResetSecurityCodeRsp builder] mergeFromInputStream:input] build];
+}
++ (SCResetSecurityCodeRsp*) parseFromInputStream:(NSInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry {
+  return (SCResetSecurityCodeRsp*)[[[SCResetSecurityCodeRsp builder] mergeFromInputStream:input extensionRegistry:extensionRegistry] build];
+}
++ (SCResetSecurityCodeRsp*) parseFromCodedInputStream:(PBCodedInputStream*) input {
+  return (SCResetSecurityCodeRsp*)[[[SCResetSecurityCodeRsp builder] mergeFromCodedInputStream:input] build];
+}
++ (SCResetSecurityCodeRsp*) parseFromCodedInputStream:(PBCodedInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry {
+  return (SCResetSecurityCodeRsp*)[[[SCResetSecurityCodeRsp builder] mergeFromCodedInputStream:input extensionRegistry:extensionRegistry] build];
+}
++ (SCResetSecurityCodeRspBuilder*) builder {
+  return [[SCResetSecurityCodeRspBuilder alloc] init];
+}
++ (SCResetSecurityCodeRspBuilder*) builderWithPrototype:(SCResetSecurityCodeRsp*) prototype {
+  return [[SCResetSecurityCodeRsp builder] mergeFrom:prototype];
+}
+- (SCResetSecurityCodeRspBuilder*) builder {
+  return [SCResetSecurityCodeRsp builder];
+}
+- (SCResetSecurityCodeRspBuilder*) toBuilder {
+  return [SCResetSecurityCodeRsp builderWithPrototype:self];
+}
+- (void) writeDescriptionTo:(NSMutableString*) output withIndent:(NSString*) indent {
+  if (self.hasEErrCode) {
+    [output appendFormat:@"%@%@: %d\n", indent, @"eErrCode", self.eErrCode];
+  }
+  [self.unknownFields writeDescriptionTo:output withIndent:indent];
+}
+- (BOOL) isEqual:(id)other {
+  if (other == self) {
+    return YES;
+  }
+  if (![other isKindOfClass:[SCResetSecurityCodeRsp class]]) {
+    return NO;
+  }
+  SCResetSecurityCodeRsp *otherMessage = other;
+  return
+      self.hasEErrCode == otherMessage.hasEErrCode &&
+      (!self.hasEErrCode || self.eErrCode == otherMessage.eErrCode) &&
+      (self.unknownFields == otherMessage.unknownFields || (self.unknownFields != nil && [self.unknownFields isEqual:otherMessage.unknownFields]));
+}
+- (NSUInteger) hash {
+  __block NSUInteger hashCode = 7;
+  if (self.hasEErrCode) {
+    hashCode = hashCode * 31 + self.eErrCode;
+  }
+  hashCode = hashCode * 31 + [self.unknownFields hash];
+  return hashCode;
+}
+@end
+
+@interface SCResetSecurityCodeRspBuilder()
+@property (strong) SCResetSecurityCodeRsp* result;
+@end
+
+@implementation SCResetSecurityCodeRspBuilder
+@synthesize result;
+- (id) init {
+  if ((self = [super init])) {
+    self.result = [[SCResetSecurityCodeRsp alloc] init];
+  }
+  return self;
+}
+- (PBGeneratedMessage*) internalGetResult {
+  return result;
+}
+- (SCResetSecurityCodeRspBuilder*) clear {
+  self.result = [[SCResetSecurityCodeRsp alloc] init];
+  return self;
+}
+- (SCResetSecurityCodeRspBuilder*) clone {
+  return [SCResetSecurityCodeRsp builderWithPrototype:result];
+}
+- (SCResetSecurityCodeRsp*) defaultInstance {
+  return [SCResetSecurityCodeRsp defaultInstance];
+}
+- (SCResetSecurityCodeRsp*) build {
+  [self checkInitialized];
+  return [self buildPartial];
+}
+- (SCResetSecurityCodeRsp*) buildPartial {
+  SCResetSecurityCodeRsp* returnMe = result;
+  self.result = nil;
+  return returnMe;
+}
+- (SCResetSecurityCodeRspBuilder*) mergeFrom:(SCResetSecurityCodeRsp*) other {
+  if (other == [SCResetSecurityCodeRsp defaultInstance]) {
+    return self;
+  }
+  if (other.hasEErrCode) {
+    [self setEErrCode:other.eErrCode];
+  }
+  [self mergeUnknownFields:other.unknownFields];
+  return self;
+}
+- (SCResetSecurityCodeRspBuilder*) mergeFromCodedInputStream:(PBCodedInputStream*) input {
+  return [self mergeFromCodedInputStream:input extensionRegistry:[PBExtensionRegistry emptyRegistry]];
+}
+- (SCResetSecurityCodeRspBuilder*) mergeFromCodedInputStream:(PBCodedInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry {
+  PBUnknownFieldSetBuilder* unknownFields = [PBUnknownFieldSet builderWithUnknownFields:self.unknownFields];
+  while (YES) {
+    SInt32 tag = [input readTag];
+    switch (tag) {
+      case 0:
+        [self setUnknownFields:[unknownFields build]];
+        return self;
+      default: {
+        if (![self parseUnknownField:input unknownFields:unknownFields extensionRegistry:extensionRegistry tag:tag]) {
+          [self setUnknownFields:[unknownFields build]];
+          return self;
+        }
+        break;
+      }
+      case 8: {
+        ERROR_CODE_TYPE value = (ERROR_CODE_TYPE)[input readEnum];
+        if (ERROR_CODE_TYPEIsValidValue(value)) {
+          [self setEErrCode:value];
+        } else {
+          [unknownFields mergeVarintField:1 value:value];
+        }
+        break;
+      }
+    }
+  }
+}
+- (BOOL) hasEErrCode {
+  return result.hasEErrCode;
+}
+- (ERROR_CODE_TYPE) eErrCode {
+  return result.eErrCode;
+}
+- (SCResetSecurityCodeRspBuilder*) setEErrCode:(ERROR_CODE_TYPE) value {
+  result.hasEErrCode = YES;
+  result.eErrCode = value;
+  return self;
+}
+- (SCResetSecurityCodeRspBuilder*) clearEErrCode {
+  result.hasEErrCode = NO;
+  result.eErrCode = ERROR_CODE_TYPEErrorCodeTypeSuccess;
+  return self;
+}
+@end
+
+@interface CSResetSecurityVerifyCode ()
+@property SInt64 uuid;
+@property (strong) NSString* sVerifyCode;
+@end
+
+@implementation CSResetSecurityVerifyCode
+
+- (BOOL) hasUuid {
+  return !!hasUuid_;
+}
+- (void) setHasUuid:(BOOL) value_ {
+  hasUuid_ = !!value_;
+}
+@synthesize uuid;
+- (BOOL) hasSVerifyCode {
+  return !!hasSVerifyCode_;
+}
+- (void) setHasSVerifyCode:(BOOL) value_ {
+  hasSVerifyCode_ = !!value_;
+}
+@synthesize sVerifyCode;
+- (id) init {
+  if ((self = [super init])) {
+    self.uuid = 0L;
+    self.sVerifyCode = @"";
+  }
+  return self;
+}
+static CSResetSecurityVerifyCode* defaultCSResetSecurityVerifyCodeInstance = nil;
++ (void) initialize {
+  if (self == [CSResetSecurityVerifyCode class]) {
+    defaultCSResetSecurityVerifyCodeInstance = [[CSResetSecurityVerifyCode alloc] init];
+  }
+}
++ (CSResetSecurityVerifyCode*) defaultInstance {
+  return defaultCSResetSecurityVerifyCodeInstance;
+}
+- (CSResetSecurityVerifyCode*) defaultInstance {
+  return defaultCSResetSecurityVerifyCodeInstance;
+}
+- (BOOL) isInitialized {
+  if (!self.hasUuid) {
+    return NO;
+  }
+  return YES;
+}
+- (void) writeToCodedOutputStream:(PBCodedOutputStream*) output {
+  if (self.hasUuid) {
+    [output writeInt64:1 value:self.uuid];
+  }
+  if (self.hasSVerifyCode) {
+    [output writeString:2 value:self.sVerifyCode];
+  }
+  [self.unknownFields writeToCodedOutputStream:output];
+}
+- (SInt32) serializedSize {
+  __block SInt32 size_ = memoizedSerializedSize;
+  if (size_ != -1) {
+    return size_;
+  }
+
+  size_ = 0;
+  if (self.hasUuid) {
+    size_ += computeInt64Size(1, self.uuid);
+  }
+  if (self.hasSVerifyCode) {
+    size_ += computeStringSize(2, self.sVerifyCode);
+  }
+  size_ += self.unknownFields.serializedSize;
+  memoizedSerializedSize = size_;
+  return size_;
+}
++ (CSResetSecurityVerifyCode*) parseFromData:(NSData*) data {
+  return (CSResetSecurityVerifyCode*)[[[CSResetSecurityVerifyCode builder] mergeFromData:data] build];
+}
++ (CSResetSecurityVerifyCode*) parseFromData:(NSData*) data extensionRegistry:(PBExtensionRegistry*) extensionRegistry {
+  return (CSResetSecurityVerifyCode*)[[[CSResetSecurityVerifyCode builder] mergeFromData:data extensionRegistry:extensionRegistry] build];
+}
++ (CSResetSecurityVerifyCode*) parseFromInputStream:(NSInputStream*) input {
+  return (CSResetSecurityVerifyCode*)[[[CSResetSecurityVerifyCode builder] mergeFromInputStream:input] build];
+}
++ (CSResetSecurityVerifyCode*) parseFromInputStream:(NSInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry {
+  return (CSResetSecurityVerifyCode*)[[[CSResetSecurityVerifyCode builder] mergeFromInputStream:input extensionRegistry:extensionRegistry] build];
+}
++ (CSResetSecurityVerifyCode*) parseFromCodedInputStream:(PBCodedInputStream*) input {
+  return (CSResetSecurityVerifyCode*)[[[CSResetSecurityVerifyCode builder] mergeFromCodedInputStream:input] build];
+}
++ (CSResetSecurityVerifyCode*) parseFromCodedInputStream:(PBCodedInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry {
+  return (CSResetSecurityVerifyCode*)[[[CSResetSecurityVerifyCode builder] mergeFromCodedInputStream:input extensionRegistry:extensionRegistry] build];
+}
++ (CSResetSecurityVerifyCodeBuilder*) builder {
+  return [[CSResetSecurityVerifyCodeBuilder alloc] init];
+}
++ (CSResetSecurityVerifyCodeBuilder*) builderWithPrototype:(CSResetSecurityVerifyCode*) prototype {
+  return [[CSResetSecurityVerifyCode builder] mergeFrom:prototype];
+}
+- (CSResetSecurityVerifyCodeBuilder*) builder {
+  return [CSResetSecurityVerifyCode builder];
+}
+- (CSResetSecurityVerifyCodeBuilder*) toBuilder {
+  return [CSResetSecurityVerifyCode builderWithPrototype:self];
+}
+- (void) writeDescriptionTo:(NSMutableString*) output withIndent:(NSString*) indent {
+  if (self.hasUuid) {
+    [output appendFormat:@"%@%@: %@\n", indent, @"uuid", [NSNumber numberWithLongLong:self.uuid]];
+  }
+  if (self.hasSVerifyCode) {
+    [output appendFormat:@"%@%@: %@\n", indent, @"sVerifyCode", self.sVerifyCode];
+  }
+  [self.unknownFields writeDescriptionTo:output withIndent:indent];
+}
+- (BOOL) isEqual:(id)other {
+  if (other == self) {
+    return YES;
+  }
+  if (![other isKindOfClass:[CSResetSecurityVerifyCode class]]) {
+    return NO;
+  }
+  CSResetSecurityVerifyCode *otherMessage = other;
+  return
+      self.hasUuid == otherMessage.hasUuid &&
+      (!self.hasUuid || self.uuid == otherMessage.uuid) &&
+      self.hasSVerifyCode == otherMessage.hasSVerifyCode &&
+      (!self.hasSVerifyCode || [self.sVerifyCode isEqual:otherMessage.sVerifyCode]) &&
+      (self.unknownFields == otherMessage.unknownFields || (self.unknownFields != nil && [self.unknownFields isEqual:otherMessage.unknownFields]));
+}
+- (NSUInteger) hash {
+  __block NSUInteger hashCode = 7;
+  if (self.hasUuid) {
+    hashCode = hashCode * 31 + [[NSNumber numberWithLongLong:self.uuid] hash];
+  }
+  if (self.hasSVerifyCode) {
+    hashCode = hashCode * 31 + [self.sVerifyCode hash];
+  }
+  hashCode = hashCode * 31 + [self.unknownFields hash];
+  return hashCode;
+}
+@end
+
+@interface CSResetSecurityVerifyCodeBuilder()
+@property (strong) CSResetSecurityVerifyCode* result;
+@end
+
+@implementation CSResetSecurityVerifyCodeBuilder
+@synthesize result;
+- (id) init {
+  if ((self = [super init])) {
+    self.result = [[CSResetSecurityVerifyCode alloc] init];
+  }
+  return self;
+}
+- (PBGeneratedMessage*) internalGetResult {
+  return result;
+}
+- (CSResetSecurityVerifyCodeBuilder*) clear {
+  self.result = [[CSResetSecurityVerifyCode alloc] init];
+  return self;
+}
+- (CSResetSecurityVerifyCodeBuilder*) clone {
+  return [CSResetSecurityVerifyCode builderWithPrototype:result];
+}
+- (CSResetSecurityVerifyCode*) defaultInstance {
+  return [CSResetSecurityVerifyCode defaultInstance];
+}
+- (CSResetSecurityVerifyCode*) build {
+  [self checkInitialized];
+  return [self buildPartial];
+}
+- (CSResetSecurityVerifyCode*) buildPartial {
+  CSResetSecurityVerifyCode* returnMe = result;
+  self.result = nil;
+  return returnMe;
+}
+- (CSResetSecurityVerifyCodeBuilder*) mergeFrom:(CSResetSecurityVerifyCode*) other {
+  if (other == [CSResetSecurityVerifyCode defaultInstance]) {
+    return self;
+  }
+  if (other.hasUuid) {
+    [self setUuid:other.uuid];
+  }
+  if (other.hasSVerifyCode) {
+    [self setSVerifyCode:other.sVerifyCode];
+  }
+  [self mergeUnknownFields:other.unknownFields];
+  return self;
+}
+- (CSResetSecurityVerifyCodeBuilder*) mergeFromCodedInputStream:(PBCodedInputStream*) input {
+  return [self mergeFromCodedInputStream:input extensionRegistry:[PBExtensionRegistry emptyRegistry]];
+}
+- (CSResetSecurityVerifyCodeBuilder*) mergeFromCodedInputStream:(PBCodedInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry {
+  PBUnknownFieldSetBuilder* unknownFields = [PBUnknownFieldSet builderWithUnknownFields:self.unknownFields];
+  while (YES) {
+    SInt32 tag = [input readTag];
+    switch (tag) {
+      case 0:
+        [self setUnknownFields:[unknownFields build]];
+        return self;
+      default: {
+        if (![self parseUnknownField:input unknownFields:unknownFields extensionRegistry:extensionRegistry tag:tag]) {
+          [self setUnknownFields:[unknownFields build]];
+          return self;
+        }
+        break;
+      }
+      case 8: {
+        [self setUuid:[input readInt64]];
+        break;
+      }
+      case 18: {
+        [self setSVerifyCode:[input readString]];
+        break;
+      }
+    }
+  }
+}
+- (BOOL) hasUuid {
+  return result.hasUuid;
+}
+- (SInt64) uuid {
+  return result.uuid;
+}
+- (CSResetSecurityVerifyCodeBuilder*) setUuid:(SInt64) value {
+  result.hasUuid = YES;
+  result.uuid = value;
+  return self;
+}
+- (CSResetSecurityVerifyCodeBuilder*) clearUuid {
+  result.hasUuid = NO;
+  result.uuid = 0L;
+  return self;
+}
+- (BOOL) hasSVerifyCode {
+  return result.hasSVerifyCode;
+}
+- (NSString*) sVerifyCode {
+  return result.sVerifyCode;
+}
+- (CSResetSecurityVerifyCodeBuilder*) setSVerifyCode:(NSString*) value {
+  result.hasSVerifyCode = YES;
+  result.sVerifyCode = value;
+  return self;
+}
+- (CSResetSecurityVerifyCodeBuilder*) clearSVerifyCode {
+  result.hasSVerifyCode = NO;
+  result.sVerifyCode = @"";
+  return self;
+}
+@end
+
+@interface CSResetSecurityVerifyCodeRsp ()
+@property ERROR_CODE_TYPE eErrCode;
+@end
+
+@implementation CSResetSecurityVerifyCodeRsp
+
+- (BOOL) hasEErrCode {
+  return !!hasEErrCode_;
+}
+- (void) setHasEErrCode:(BOOL) value_ {
+  hasEErrCode_ = !!value_;
+}
+@synthesize eErrCode;
+- (id) init {
+  if ((self = [super init])) {
+    self.eErrCode = ERROR_CODE_TYPEErrorCodeTypeSuccess;
+  }
+  return self;
+}
+static CSResetSecurityVerifyCodeRsp* defaultCSResetSecurityVerifyCodeRspInstance = nil;
++ (void) initialize {
+  if (self == [CSResetSecurityVerifyCodeRsp class]) {
+    defaultCSResetSecurityVerifyCodeRspInstance = [[CSResetSecurityVerifyCodeRsp alloc] init];
+  }
+}
++ (CSResetSecurityVerifyCodeRsp*) defaultInstance {
+  return defaultCSResetSecurityVerifyCodeRspInstance;
+}
+- (CSResetSecurityVerifyCodeRsp*) defaultInstance {
+  return defaultCSResetSecurityVerifyCodeRspInstance;
+}
+- (BOOL) isInitialized {
+  if (!self.hasEErrCode) {
+    return NO;
+  }
+  return YES;
+}
+- (void) writeToCodedOutputStream:(PBCodedOutputStream*) output {
+  if (self.hasEErrCode) {
+    [output writeEnum:1 value:self.eErrCode];
+  }
+  [self.unknownFields writeToCodedOutputStream:output];
+}
+- (SInt32) serializedSize {
+  __block SInt32 size_ = memoizedSerializedSize;
+  if (size_ != -1) {
+    return size_;
+  }
+
+  size_ = 0;
+  if (self.hasEErrCode) {
+    size_ += computeEnumSize(1, self.eErrCode);
+  }
+  size_ += self.unknownFields.serializedSize;
+  memoizedSerializedSize = size_;
+  return size_;
+}
++ (CSResetSecurityVerifyCodeRsp*) parseFromData:(NSData*) data {
+  return (CSResetSecurityVerifyCodeRsp*)[[[CSResetSecurityVerifyCodeRsp builder] mergeFromData:data] build];
+}
++ (CSResetSecurityVerifyCodeRsp*) parseFromData:(NSData*) data extensionRegistry:(PBExtensionRegistry*) extensionRegistry {
+  return (CSResetSecurityVerifyCodeRsp*)[[[CSResetSecurityVerifyCodeRsp builder] mergeFromData:data extensionRegistry:extensionRegistry] build];
+}
++ (CSResetSecurityVerifyCodeRsp*) parseFromInputStream:(NSInputStream*) input {
+  return (CSResetSecurityVerifyCodeRsp*)[[[CSResetSecurityVerifyCodeRsp builder] mergeFromInputStream:input] build];
+}
++ (CSResetSecurityVerifyCodeRsp*) parseFromInputStream:(NSInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry {
+  return (CSResetSecurityVerifyCodeRsp*)[[[CSResetSecurityVerifyCodeRsp builder] mergeFromInputStream:input extensionRegistry:extensionRegistry] build];
+}
++ (CSResetSecurityVerifyCodeRsp*) parseFromCodedInputStream:(PBCodedInputStream*) input {
+  return (CSResetSecurityVerifyCodeRsp*)[[[CSResetSecurityVerifyCodeRsp builder] mergeFromCodedInputStream:input] build];
+}
++ (CSResetSecurityVerifyCodeRsp*) parseFromCodedInputStream:(PBCodedInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry {
+  return (CSResetSecurityVerifyCodeRsp*)[[[CSResetSecurityVerifyCodeRsp builder] mergeFromCodedInputStream:input extensionRegistry:extensionRegistry] build];
+}
++ (CSResetSecurityVerifyCodeRspBuilder*) builder {
+  return [[CSResetSecurityVerifyCodeRspBuilder alloc] init];
+}
++ (CSResetSecurityVerifyCodeRspBuilder*) builderWithPrototype:(CSResetSecurityVerifyCodeRsp*) prototype {
+  return [[CSResetSecurityVerifyCodeRsp builder] mergeFrom:prototype];
+}
+- (CSResetSecurityVerifyCodeRspBuilder*) builder {
+  return [CSResetSecurityVerifyCodeRsp builder];
+}
+- (CSResetSecurityVerifyCodeRspBuilder*) toBuilder {
+  return [CSResetSecurityVerifyCodeRsp builderWithPrototype:self];
+}
+- (void) writeDescriptionTo:(NSMutableString*) output withIndent:(NSString*) indent {
+  if (self.hasEErrCode) {
+    [output appendFormat:@"%@%@: %d\n", indent, @"eErrCode", self.eErrCode];
+  }
+  [self.unknownFields writeDescriptionTo:output withIndent:indent];
+}
+- (BOOL) isEqual:(id)other {
+  if (other == self) {
+    return YES;
+  }
+  if (![other isKindOfClass:[CSResetSecurityVerifyCodeRsp class]]) {
+    return NO;
+  }
+  CSResetSecurityVerifyCodeRsp *otherMessage = other;
+  return
+      self.hasEErrCode == otherMessage.hasEErrCode &&
+      (!self.hasEErrCode || self.eErrCode == otherMessage.eErrCode) &&
+      (self.unknownFields == otherMessage.unknownFields || (self.unknownFields != nil && [self.unknownFields isEqual:otherMessage.unknownFields]));
+}
+- (NSUInteger) hash {
+  __block NSUInteger hashCode = 7;
+  if (self.hasEErrCode) {
+    hashCode = hashCode * 31 + self.eErrCode;
+  }
+  hashCode = hashCode * 31 + [self.unknownFields hash];
+  return hashCode;
+}
+@end
+
+@interface CSResetSecurityVerifyCodeRspBuilder()
+@property (strong) CSResetSecurityVerifyCodeRsp* result;
+@end
+
+@implementation CSResetSecurityVerifyCodeRspBuilder
+@synthesize result;
+- (id) init {
+  if ((self = [super init])) {
+    self.result = [[CSResetSecurityVerifyCodeRsp alloc] init];
+  }
+  return self;
+}
+- (PBGeneratedMessage*) internalGetResult {
+  return result;
+}
+- (CSResetSecurityVerifyCodeRspBuilder*) clear {
+  self.result = [[CSResetSecurityVerifyCodeRsp alloc] init];
+  return self;
+}
+- (CSResetSecurityVerifyCodeRspBuilder*) clone {
+  return [CSResetSecurityVerifyCodeRsp builderWithPrototype:result];
+}
+- (CSResetSecurityVerifyCodeRsp*) defaultInstance {
+  return [CSResetSecurityVerifyCodeRsp defaultInstance];
+}
+- (CSResetSecurityVerifyCodeRsp*) build {
+  [self checkInitialized];
+  return [self buildPartial];
+}
+- (CSResetSecurityVerifyCodeRsp*) buildPartial {
+  CSResetSecurityVerifyCodeRsp* returnMe = result;
+  self.result = nil;
+  return returnMe;
+}
+- (CSResetSecurityVerifyCodeRspBuilder*) mergeFrom:(CSResetSecurityVerifyCodeRsp*) other {
+  if (other == [CSResetSecurityVerifyCodeRsp defaultInstance]) {
+    return self;
+  }
+  if (other.hasEErrCode) {
+    [self setEErrCode:other.eErrCode];
+  }
+  [self mergeUnknownFields:other.unknownFields];
+  return self;
+}
+- (CSResetSecurityVerifyCodeRspBuilder*) mergeFromCodedInputStream:(PBCodedInputStream*) input {
+  return [self mergeFromCodedInputStream:input extensionRegistry:[PBExtensionRegistry emptyRegistry]];
+}
+- (CSResetSecurityVerifyCodeRspBuilder*) mergeFromCodedInputStream:(PBCodedInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry {
+  PBUnknownFieldSetBuilder* unknownFields = [PBUnknownFieldSet builderWithUnknownFields:self.unknownFields];
+  while (YES) {
+    SInt32 tag = [input readTag];
+    switch (tag) {
+      case 0:
+        [self setUnknownFields:[unknownFields build]];
+        return self;
+      default: {
+        if (![self parseUnknownField:input unknownFields:unknownFields extensionRegistry:extensionRegistry tag:tag]) {
+          [self setUnknownFields:[unknownFields build]];
+          return self;
+        }
+        break;
+      }
+      case 8: {
+        ERROR_CODE_TYPE value = (ERROR_CODE_TYPE)[input readEnum];
+        if (ERROR_CODE_TYPEIsValidValue(value)) {
+          [self setEErrCode:value];
+        } else {
+          [unknownFields mergeVarintField:1 value:value];
+        }
+        break;
+      }
+    }
+  }
+}
+- (BOOL) hasEErrCode {
+  return result.hasEErrCode;
+}
+- (ERROR_CODE_TYPE) eErrCode {
+  return result.eErrCode;
+}
+- (CSResetSecurityVerifyCodeRspBuilder*) setEErrCode:(ERROR_CODE_TYPE) value {
+  result.hasEErrCode = YES;
+  result.eErrCode = value;
+  return self;
+}
+- (CSResetSecurityVerifyCodeRspBuilder*) clearEErrCode {
+  result.hasEErrCode = NO;
+  result.eErrCode = ERROR_CODE_TYPEErrorCodeTypeSuccess;
+  return self;
+}
+@end
+
+@interface CSUploadSecurityCode ()
+@property SInt64 uuid;
+@property (strong) NSString* securityCode;
+@end
+
+@implementation CSUploadSecurityCode
+
+- (BOOL) hasUuid {
+  return !!hasUuid_;
+}
+- (void) setHasUuid:(BOOL) value_ {
+  hasUuid_ = !!value_;
+}
+@synthesize uuid;
+- (BOOL) hasSecurityCode {
+  return !!hasSecurityCode_;
+}
+- (void) setHasSecurityCode:(BOOL) value_ {
+  hasSecurityCode_ = !!value_;
+}
+@synthesize securityCode;
+- (id) init {
+  if ((self = [super init])) {
+    self.uuid = 0L;
+    self.securityCode = @"";
+  }
+  return self;
+}
+static CSUploadSecurityCode* defaultCSUploadSecurityCodeInstance = nil;
++ (void) initialize {
+  if (self == [CSUploadSecurityCode class]) {
+    defaultCSUploadSecurityCodeInstance = [[CSUploadSecurityCode alloc] init];
+  }
+}
++ (CSUploadSecurityCode*) defaultInstance {
+  return defaultCSUploadSecurityCodeInstance;
+}
+- (CSUploadSecurityCode*) defaultInstance {
+  return defaultCSUploadSecurityCodeInstance;
+}
+- (BOOL) isInitialized {
+  if (!self.hasUuid) {
+    return NO;
+  }
+  if (!self.hasSecurityCode) {
+    return NO;
+  }
+  return YES;
+}
+- (void) writeToCodedOutputStream:(PBCodedOutputStream*) output {
+  if (self.hasUuid) {
+    [output writeInt64:1 value:self.uuid];
+  }
+  if (self.hasSecurityCode) {
+    [output writeString:2 value:self.securityCode];
+  }
+  [self.unknownFields writeToCodedOutputStream:output];
+}
+- (SInt32) serializedSize {
+  __block SInt32 size_ = memoizedSerializedSize;
+  if (size_ != -1) {
+    return size_;
+  }
+
+  size_ = 0;
+  if (self.hasUuid) {
+    size_ += computeInt64Size(1, self.uuid);
+  }
+  if (self.hasSecurityCode) {
+    size_ += computeStringSize(2, self.securityCode);
+  }
+  size_ += self.unknownFields.serializedSize;
+  memoizedSerializedSize = size_;
+  return size_;
+}
++ (CSUploadSecurityCode*) parseFromData:(NSData*) data {
+  return (CSUploadSecurityCode*)[[[CSUploadSecurityCode builder] mergeFromData:data] build];
+}
++ (CSUploadSecurityCode*) parseFromData:(NSData*) data extensionRegistry:(PBExtensionRegistry*) extensionRegistry {
+  return (CSUploadSecurityCode*)[[[CSUploadSecurityCode builder] mergeFromData:data extensionRegistry:extensionRegistry] build];
+}
++ (CSUploadSecurityCode*) parseFromInputStream:(NSInputStream*) input {
+  return (CSUploadSecurityCode*)[[[CSUploadSecurityCode builder] mergeFromInputStream:input] build];
+}
++ (CSUploadSecurityCode*) parseFromInputStream:(NSInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry {
+  return (CSUploadSecurityCode*)[[[CSUploadSecurityCode builder] mergeFromInputStream:input extensionRegistry:extensionRegistry] build];
+}
++ (CSUploadSecurityCode*) parseFromCodedInputStream:(PBCodedInputStream*) input {
+  return (CSUploadSecurityCode*)[[[CSUploadSecurityCode builder] mergeFromCodedInputStream:input] build];
+}
++ (CSUploadSecurityCode*) parseFromCodedInputStream:(PBCodedInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry {
+  return (CSUploadSecurityCode*)[[[CSUploadSecurityCode builder] mergeFromCodedInputStream:input extensionRegistry:extensionRegistry] build];
+}
++ (CSUploadSecurityCodeBuilder*) builder {
+  return [[CSUploadSecurityCodeBuilder alloc] init];
+}
++ (CSUploadSecurityCodeBuilder*) builderWithPrototype:(CSUploadSecurityCode*) prototype {
+  return [[CSUploadSecurityCode builder] mergeFrom:prototype];
+}
+- (CSUploadSecurityCodeBuilder*) builder {
+  return [CSUploadSecurityCode builder];
+}
+- (CSUploadSecurityCodeBuilder*) toBuilder {
+  return [CSUploadSecurityCode builderWithPrototype:self];
+}
+- (void) writeDescriptionTo:(NSMutableString*) output withIndent:(NSString*) indent {
+  if (self.hasUuid) {
+    [output appendFormat:@"%@%@: %@\n", indent, @"uuid", [NSNumber numberWithLongLong:self.uuid]];
+  }
+  if (self.hasSecurityCode) {
+    [output appendFormat:@"%@%@: %@\n", indent, @"securityCode", self.securityCode];
+  }
+  [self.unknownFields writeDescriptionTo:output withIndent:indent];
+}
+- (BOOL) isEqual:(id)other {
+  if (other == self) {
+    return YES;
+  }
+  if (![other isKindOfClass:[CSUploadSecurityCode class]]) {
+    return NO;
+  }
+  CSUploadSecurityCode *otherMessage = other;
+  return
+      self.hasUuid == otherMessage.hasUuid &&
+      (!self.hasUuid || self.uuid == otherMessage.uuid) &&
+      self.hasSecurityCode == otherMessage.hasSecurityCode &&
+      (!self.hasSecurityCode || [self.securityCode isEqual:otherMessage.securityCode]) &&
+      (self.unknownFields == otherMessage.unknownFields || (self.unknownFields != nil && [self.unknownFields isEqual:otherMessage.unknownFields]));
+}
+- (NSUInteger) hash {
+  __block NSUInteger hashCode = 7;
+  if (self.hasUuid) {
+    hashCode = hashCode * 31 + [[NSNumber numberWithLongLong:self.uuid] hash];
+  }
+  if (self.hasSecurityCode) {
+    hashCode = hashCode * 31 + [self.securityCode hash];
+  }
+  hashCode = hashCode * 31 + [self.unknownFields hash];
+  return hashCode;
+}
+@end
+
+@interface CSUploadSecurityCodeBuilder()
+@property (strong) CSUploadSecurityCode* result;
+@end
+
+@implementation CSUploadSecurityCodeBuilder
+@synthesize result;
+- (id) init {
+  if ((self = [super init])) {
+    self.result = [[CSUploadSecurityCode alloc] init];
+  }
+  return self;
+}
+- (PBGeneratedMessage*) internalGetResult {
+  return result;
+}
+- (CSUploadSecurityCodeBuilder*) clear {
+  self.result = [[CSUploadSecurityCode alloc] init];
+  return self;
+}
+- (CSUploadSecurityCodeBuilder*) clone {
+  return [CSUploadSecurityCode builderWithPrototype:result];
+}
+- (CSUploadSecurityCode*) defaultInstance {
+  return [CSUploadSecurityCode defaultInstance];
+}
+- (CSUploadSecurityCode*) build {
+  [self checkInitialized];
+  return [self buildPartial];
+}
+- (CSUploadSecurityCode*) buildPartial {
+  CSUploadSecurityCode* returnMe = result;
+  self.result = nil;
+  return returnMe;
+}
+- (CSUploadSecurityCodeBuilder*) mergeFrom:(CSUploadSecurityCode*) other {
+  if (other == [CSUploadSecurityCode defaultInstance]) {
+    return self;
+  }
+  if (other.hasUuid) {
+    [self setUuid:other.uuid];
+  }
+  if (other.hasSecurityCode) {
+    [self setSecurityCode:other.securityCode];
+  }
+  [self mergeUnknownFields:other.unknownFields];
+  return self;
+}
+- (CSUploadSecurityCodeBuilder*) mergeFromCodedInputStream:(PBCodedInputStream*) input {
+  return [self mergeFromCodedInputStream:input extensionRegistry:[PBExtensionRegistry emptyRegistry]];
+}
+- (CSUploadSecurityCodeBuilder*) mergeFromCodedInputStream:(PBCodedInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry {
+  PBUnknownFieldSetBuilder* unknownFields = [PBUnknownFieldSet builderWithUnknownFields:self.unknownFields];
+  while (YES) {
+    SInt32 tag = [input readTag];
+    switch (tag) {
+      case 0:
+        [self setUnknownFields:[unknownFields build]];
+        return self;
+      default: {
+        if (![self parseUnknownField:input unknownFields:unknownFields extensionRegistry:extensionRegistry tag:tag]) {
+          [self setUnknownFields:[unknownFields build]];
+          return self;
+        }
+        break;
+      }
+      case 8: {
+        [self setUuid:[input readInt64]];
+        break;
+      }
+      case 18: {
+        [self setSecurityCode:[input readString]];
+        break;
+      }
+    }
+  }
+}
+- (BOOL) hasUuid {
+  return result.hasUuid;
+}
+- (SInt64) uuid {
+  return result.uuid;
+}
+- (CSUploadSecurityCodeBuilder*) setUuid:(SInt64) value {
+  result.hasUuid = YES;
+  result.uuid = value;
+  return self;
+}
+- (CSUploadSecurityCodeBuilder*) clearUuid {
+  result.hasUuid = NO;
+  result.uuid = 0L;
+  return self;
+}
+- (BOOL) hasSecurityCode {
+  return result.hasSecurityCode;
+}
+- (NSString*) securityCode {
+  return result.securityCode;
+}
+- (CSUploadSecurityCodeBuilder*) setSecurityCode:(NSString*) value {
+  result.hasSecurityCode = YES;
+  result.securityCode = value;
+  return self;
+}
+- (CSUploadSecurityCodeBuilder*) clearSecurityCode {
+  result.hasSecurityCode = NO;
+  result.securityCode = @"";
+  return self;
+}
+@end
+
+@interface SCUploadSecurityCodeRsp ()
+@property ERROR_CODE_TYPE eErrCode;
+@property SInt32 iErrortimes;
+@property SInt32 iRemaintimes;
+@property SInt64 lRetryTime;
+@end
+
+@implementation SCUploadSecurityCodeRsp
+
+- (BOOL) hasEErrCode {
+  return !!hasEErrCode_;
+}
+- (void) setHasEErrCode:(BOOL) value_ {
+  hasEErrCode_ = !!value_;
+}
+@synthesize eErrCode;
+- (BOOL) hasIErrortimes {
+  return !!hasIErrortimes_;
+}
+- (void) setHasIErrortimes:(BOOL) value_ {
+  hasIErrortimes_ = !!value_;
+}
+@synthesize iErrortimes;
+- (BOOL) hasIRemaintimes {
+  return !!hasIRemaintimes_;
+}
+- (void) setHasIRemaintimes:(BOOL) value_ {
+  hasIRemaintimes_ = !!value_;
+}
+@synthesize iRemaintimes;
+- (BOOL) hasLRetryTime {
+  return !!hasLRetryTime_;
+}
+- (void) setHasLRetryTime:(BOOL) value_ {
+  hasLRetryTime_ = !!value_;
+}
+@synthesize lRetryTime;
+- (id) init {
+  if ((self = [super init])) {
+    self.eErrCode = ERROR_CODE_TYPEErrorCodeTypeSuccess;
+    self.iErrortimes = 0;
+    self.iRemaintimes = 0;
+    self.lRetryTime = 0L;
+  }
+  return self;
+}
+static SCUploadSecurityCodeRsp* defaultSCUploadSecurityCodeRspInstance = nil;
++ (void) initialize {
+  if (self == [SCUploadSecurityCodeRsp class]) {
+    defaultSCUploadSecurityCodeRspInstance = [[SCUploadSecurityCodeRsp alloc] init];
+  }
+}
++ (SCUploadSecurityCodeRsp*) defaultInstance {
+  return defaultSCUploadSecurityCodeRspInstance;
+}
+- (SCUploadSecurityCodeRsp*) defaultInstance {
+  return defaultSCUploadSecurityCodeRspInstance;
+}
+- (BOOL) isInitialized {
+  if (!self.hasEErrCode) {
+    return NO;
+  }
+  return YES;
+}
+- (void) writeToCodedOutputStream:(PBCodedOutputStream*) output {
+  if (self.hasEErrCode) {
+    [output writeEnum:1 value:self.eErrCode];
+  }
+  if (self.hasIErrortimes) {
+    [output writeInt32:2 value:self.iErrortimes];
+  }
+  if (self.hasIRemaintimes) {
+    [output writeInt32:3 value:self.iRemaintimes];
+  }
+  if (self.hasLRetryTime) {
+    [output writeInt64:4 value:self.lRetryTime];
+  }
+  [self.unknownFields writeToCodedOutputStream:output];
+}
+- (SInt32) serializedSize {
+  __block SInt32 size_ = memoizedSerializedSize;
+  if (size_ != -1) {
+    return size_;
+  }
+
+  size_ = 0;
+  if (self.hasEErrCode) {
+    size_ += computeEnumSize(1, self.eErrCode);
+  }
+  if (self.hasIErrortimes) {
+    size_ += computeInt32Size(2, self.iErrortimes);
+  }
+  if (self.hasIRemaintimes) {
+    size_ += computeInt32Size(3, self.iRemaintimes);
+  }
+  if (self.hasLRetryTime) {
+    size_ += computeInt64Size(4, self.lRetryTime);
+  }
+  size_ += self.unknownFields.serializedSize;
+  memoizedSerializedSize = size_;
+  return size_;
+}
++ (SCUploadSecurityCodeRsp*) parseFromData:(NSData*) data {
+  return (SCUploadSecurityCodeRsp*)[[[SCUploadSecurityCodeRsp builder] mergeFromData:data] build];
+}
++ (SCUploadSecurityCodeRsp*) parseFromData:(NSData*) data extensionRegistry:(PBExtensionRegistry*) extensionRegistry {
+  return (SCUploadSecurityCodeRsp*)[[[SCUploadSecurityCodeRsp builder] mergeFromData:data extensionRegistry:extensionRegistry] build];
+}
++ (SCUploadSecurityCodeRsp*) parseFromInputStream:(NSInputStream*) input {
+  return (SCUploadSecurityCodeRsp*)[[[SCUploadSecurityCodeRsp builder] mergeFromInputStream:input] build];
+}
++ (SCUploadSecurityCodeRsp*) parseFromInputStream:(NSInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry {
+  return (SCUploadSecurityCodeRsp*)[[[SCUploadSecurityCodeRsp builder] mergeFromInputStream:input extensionRegistry:extensionRegistry] build];
+}
++ (SCUploadSecurityCodeRsp*) parseFromCodedInputStream:(PBCodedInputStream*) input {
+  return (SCUploadSecurityCodeRsp*)[[[SCUploadSecurityCodeRsp builder] mergeFromCodedInputStream:input] build];
+}
++ (SCUploadSecurityCodeRsp*) parseFromCodedInputStream:(PBCodedInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry {
+  return (SCUploadSecurityCodeRsp*)[[[SCUploadSecurityCodeRsp builder] mergeFromCodedInputStream:input extensionRegistry:extensionRegistry] build];
+}
++ (SCUploadSecurityCodeRspBuilder*) builder {
+  return [[SCUploadSecurityCodeRspBuilder alloc] init];
+}
++ (SCUploadSecurityCodeRspBuilder*) builderWithPrototype:(SCUploadSecurityCodeRsp*) prototype {
+  return [[SCUploadSecurityCodeRsp builder] mergeFrom:prototype];
+}
+- (SCUploadSecurityCodeRspBuilder*) builder {
+  return [SCUploadSecurityCodeRsp builder];
+}
+- (SCUploadSecurityCodeRspBuilder*) toBuilder {
+  return [SCUploadSecurityCodeRsp builderWithPrototype:self];
+}
+- (void) writeDescriptionTo:(NSMutableString*) output withIndent:(NSString*) indent {
+  if (self.hasEErrCode) {
+    [output appendFormat:@"%@%@: %d\n", indent, @"eErrCode", self.eErrCode];
+  }
+  if (self.hasIErrortimes) {
+    [output appendFormat:@"%@%@: %@\n", indent, @"iErrortimes", [NSNumber numberWithInteger:self.iErrortimes]];
+  }
+  if (self.hasIRemaintimes) {
+    [output appendFormat:@"%@%@: %@\n", indent, @"iRemaintimes", [NSNumber numberWithInteger:self.iRemaintimes]];
+  }
+  if (self.hasLRetryTime) {
+    [output appendFormat:@"%@%@: %@\n", indent, @"lRetryTime", [NSNumber numberWithLongLong:self.lRetryTime]];
+  }
+  [self.unknownFields writeDescriptionTo:output withIndent:indent];
+}
+- (BOOL) isEqual:(id)other {
+  if (other == self) {
+    return YES;
+  }
+  if (![other isKindOfClass:[SCUploadSecurityCodeRsp class]]) {
+    return NO;
+  }
+  SCUploadSecurityCodeRsp *otherMessage = other;
+  return
+      self.hasEErrCode == otherMessage.hasEErrCode &&
+      (!self.hasEErrCode || self.eErrCode == otherMessage.eErrCode) &&
+      self.hasIErrortimes == otherMessage.hasIErrortimes &&
+      (!self.hasIErrortimes || self.iErrortimes == otherMessage.iErrortimes) &&
+      self.hasIRemaintimes == otherMessage.hasIRemaintimes &&
+      (!self.hasIRemaintimes || self.iRemaintimes == otherMessage.iRemaintimes) &&
+      self.hasLRetryTime == otherMessage.hasLRetryTime &&
+      (!self.hasLRetryTime || self.lRetryTime == otherMessage.lRetryTime) &&
+      (self.unknownFields == otherMessage.unknownFields || (self.unknownFields != nil && [self.unknownFields isEqual:otherMessage.unknownFields]));
+}
+- (NSUInteger) hash {
+  __block NSUInteger hashCode = 7;
+  if (self.hasEErrCode) {
+    hashCode = hashCode * 31 + self.eErrCode;
+  }
+  if (self.hasIErrortimes) {
+    hashCode = hashCode * 31 + [[NSNumber numberWithInteger:self.iErrortimes] hash];
+  }
+  if (self.hasIRemaintimes) {
+    hashCode = hashCode * 31 + [[NSNumber numberWithInteger:self.iRemaintimes] hash];
+  }
+  if (self.hasLRetryTime) {
+    hashCode = hashCode * 31 + [[NSNumber numberWithLongLong:self.lRetryTime] hash];
+  }
+  hashCode = hashCode * 31 + [self.unknownFields hash];
+  return hashCode;
+}
+@end
+
+@interface SCUploadSecurityCodeRspBuilder()
+@property (strong) SCUploadSecurityCodeRsp* result;
+@end
+
+@implementation SCUploadSecurityCodeRspBuilder
+@synthesize result;
+- (id) init {
+  if ((self = [super init])) {
+    self.result = [[SCUploadSecurityCodeRsp alloc] init];
+  }
+  return self;
+}
+- (PBGeneratedMessage*) internalGetResult {
+  return result;
+}
+- (SCUploadSecurityCodeRspBuilder*) clear {
+  self.result = [[SCUploadSecurityCodeRsp alloc] init];
+  return self;
+}
+- (SCUploadSecurityCodeRspBuilder*) clone {
+  return [SCUploadSecurityCodeRsp builderWithPrototype:result];
+}
+- (SCUploadSecurityCodeRsp*) defaultInstance {
+  return [SCUploadSecurityCodeRsp defaultInstance];
+}
+- (SCUploadSecurityCodeRsp*) build {
+  [self checkInitialized];
+  return [self buildPartial];
+}
+- (SCUploadSecurityCodeRsp*) buildPartial {
+  SCUploadSecurityCodeRsp* returnMe = result;
+  self.result = nil;
+  return returnMe;
+}
+- (SCUploadSecurityCodeRspBuilder*) mergeFrom:(SCUploadSecurityCodeRsp*) other {
+  if (other == [SCUploadSecurityCodeRsp defaultInstance]) {
+    return self;
+  }
+  if (other.hasEErrCode) {
+    [self setEErrCode:other.eErrCode];
+  }
+  if (other.hasIErrortimes) {
+    [self setIErrortimes:other.iErrortimes];
+  }
+  if (other.hasIRemaintimes) {
+    [self setIRemaintimes:other.iRemaintimes];
+  }
+  if (other.hasLRetryTime) {
+    [self setLRetryTime:other.lRetryTime];
+  }
+  [self mergeUnknownFields:other.unknownFields];
+  return self;
+}
+- (SCUploadSecurityCodeRspBuilder*) mergeFromCodedInputStream:(PBCodedInputStream*) input {
+  return [self mergeFromCodedInputStream:input extensionRegistry:[PBExtensionRegistry emptyRegistry]];
+}
+- (SCUploadSecurityCodeRspBuilder*) mergeFromCodedInputStream:(PBCodedInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry {
+  PBUnknownFieldSetBuilder* unknownFields = [PBUnknownFieldSet builderWithUnknownFields:self.unknownFields];
+  while (YES) {
+    SInt32 tag = [input readTag];
+    switch (tag) {
+      case 0:
+        [self setUnknownFields:[unknownFields build]];
+        return self;
+      default: {
+        if (![self parseUnknownField:input unknownFields:unknownFields extensionRegistry:extensionRegistry tag:tag]) {
+          [self setUnknownFields:[unknownFields build]];
+          return self;
+        }
+        break;
+      }
+      case 8: {
+        ERROR_CODE_TYPE value = (ERROR_CODE_TYPE)[input readEnum];
+        if (ERROR_CODE_TYPEIsValidValue(value)) {
+          [self setEErrCode:value];
+        } else {
+          [unknownFields mergeVarintField:1 value:value];
+        }
+        break;
+      }
+      case 16: {
+        [self setIErrortimes:[input readInt32]];
+        break;
+      }
+      case 24: {
+        [self setIRemaintimes:[input readInt32]];
+        break;
+      }
+      case 32: {
+        [self setLRetryTime:[input readInt64]];
+        break;
+      }
+    }
+  }
+}
+- (BOOL) hasEErrCode {
+  return result.hasEErrCode;
+}
+- (ERROR_CODE_TYPE) eErrCode {
+  return result.eErrCode;
+}
+- (SCUploadSecurityCodeRspBuilder*) setEErrCode:(ERROR_CODE_TYPE) value {
+  result.hasEErrCode = YES;
+  result.eErrCode = value;
+  return self;
+}
+- (SCUploadSecurityCodeRspBuilder*) clearEErrCode {
+  result.hasEErrCode = NO;
+  result.eErrCode = ERROR_CODE_TYPEErrorCodeTypeSuccess;
+  return self;
+}
+- (BOOL) hasIErrortimes {
+  return result.hasIErrortimes;
+}
+- (SInt32) iErrortimes {
+  return result.iErrortimes;
+}
+- (SCUploadSecurityCodeRspBuilder*) setIErrortimes:(SInt32) value {
+  result.hasIErrortimes = YES;
+  result.iErrortimes = value;
+  return self;
+}
+- (SCUploadSecurityCodeRspBuilder*) clearIErrortimes {
+  result.hasIErrortimes = NO;
+  result.iErrortimes = 0;
+  return self;
+}
+- (BOOL) hasIRemaintimes {
+  return result.hasIRemaintimes;
+}
+- (SInt32) iRemaintimes {
+  return result.iRemaintimes;
+}
+- (SCUploadSecurityCodeRspBuilder*) setIRemaintimes:(SInt32) value {
+  result.hasIRemaintimes = YES;
+  result.iRemaintimes = value;
+  return self;
+}
+- (SCUploadSecurityCodeRspBuilder*) clearIRemaintimes {
+  result.hasIRemaintimes = NO;
+  result.iRemaintimes = 0;
+  return self;
+}
+- (BOOL) hasLRetryTime {
+  return result.hasLRetryTime;
+}
+- (SInt64) lRetryTime {
+  return result.lRetryTime;
+}
+- (SCUploadSecurityCodeRspBuilder*) setLRetryTime:(SInt64) value {
+  result.hasLRetryTime = YES;
+  result.lRetryTime = value;
+  return self;
+}
+- (SCUploadSecurityCodeRspBuilder*) clearLRetryTime {
+  result.hasLRetryTime = NO;
+  result.lRetryTime = 0L;
+  return self;
+}
+@end
+
 
 // @@protoc_insertion_point(global_scope)

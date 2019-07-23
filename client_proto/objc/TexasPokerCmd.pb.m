@@ -446,6 +446,12 @@ BOOL TEXAS_CMDIsValidValue(TEXAS_CMD value) {
     case TEXAS_CMDCmdCscowboyHorizontalScreenLog:
     case TEXAS_CMDCmdCsupdateLeagueLevel:
     case TEXAS_CMDCmdCsgetLeagueLevel:
+    case TEXAS_CMDCmdCssetProtectStatus:
+    case TEXAS_CMDCmdCssetSecurityStatus:
+    case TEXAS_CMDCmdCssetSecurityCode:
+    case TEXAS_CMDCmdCsresetSecurityCode:
+    case TEXAS_CMDCmdCsresetSecurityVerifyCode:
+    case TEXAS_CMDCmdCsuploadSecurityCode:
     case TEXAS_CMDCmdScregisterRsp:
     case TEXAS_CMDCmdScuploadPhoneNumberRsp:
     case TEXAS_CMDCmdScuploadVerifyCodeRsp:
@@ -869,6 +875,12 @@ BOOL TEXAS_CMDIsValidValue(TEXAS_CMD value) {
     case TEXAS_CMDCmdSccowboyHorizontalScreenLogRsp:
     case TEXAS_CMDCmdScupdateLeagueLevelRsp:
     case TEXAS_CMDCmdScgetLeagueLevelRsp:
+    case TEXAS_CMDCmdScsetProtectStatusRsp:
+    case TEXAS_CMDCmdScsetSecurityStatusRsp:
+    case TEXAS_CMDCmdScsetSecurityCodeRsp:
+    case TEXAS_CMDCmdScresetSecurityCodeRsp:
+    case TEXAS_CMDCmdScresetSecurityVerifyCodeRsp:
+    case TEXAS_CMDCmdScuploadSecurityCodeRsp:
     case TEXAS_CMDCmdCsminiGameStart:
     case TEXAS_CMDCmdCsminiGameChange:
     case TEXAS_CMDCmdCsminiGameDouble:

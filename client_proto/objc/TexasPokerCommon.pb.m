@@ -894,6 +894,8 @@ static BannerInfo* defaultBannerInfoInstance = nil;
 @property SInt32 iCurrentVersion;
 @property SInt32 iCreateGameLimit;
 @property (strong) NSString* sEmail;
+@property SInt32 iSecurityStatus;
+@property SInt32 iSecurityProtectStatus;
 @end
 
 @implementation UserBaseInfoNet
@@ -1119,6 +1121,20 @@ static BannerInfo* defaultBannerInfoInstance = nil;
   hasSEmail_ = !!value_;
 }
 @synthesize sEmail;
+- (BOOL) hasISecurityStatus {
+  return !!hasISecurityStatus_;
+}
+- (void) setHasISecurityStatus:(BOOL) value_ {
+  hasISecurityStatus_ = !!value_;
+}
+@synthesize iSecurityStatus;
+- (BOOL) hasISecurityProtectStatus {
+  return !!hasISecurityProtectStatus_;
+}
+- (void) setHasISecurityProtectStatus:(BOOL) value_ {
+  hasISecurityProtectStatus_ = !!value_;
+}
+@synthesize iSecurityProtectStatus;
 - (id) init {
   if ((self = [super init])) {
     self.uuid = 0L;
@@ -1152,6 +1168,8 @@ static BannerInfo* defaultBannerInfoInstance = nil;
     self.iCurrentVersion = 0;
     self.iCreateGameLimit = 0;
     self.sEmail = @"";
+    self.iSecurityStatus = 0;
+    self.iSecurityProtectStatus = 0;
   }
   return self;
 }
@@ -1294,6 +1312,12 @@ static UserBaseInfoNet* defaultUserBaseInfoNetInstance = nil;
   if (self.hasSEmail) {
     [output writeString:33 value:self.sEmail];
   }
+  if (self.hasISecurityStatus) {
+    [output writeInt32:34 value:self.iSecurityStatus];
+  }
+  if (self.hasISecurityProtectStatus) {
+    [output writeInt32:35 value:self.iSecurityProtectStatus];
+  }
   [self.unknownFields writeToCodedOutputStream:output];
 }
 - (SInt32) serializedSize {
@@ -1413,6 +1437,12 @@ static UserBaseInfoNet* defaultUserBaseInfoNetInstance = nil;
   }
   if (self.hasSEmail) {
     size_ += computeStringSize(33, self.sEmail);
+  }
+  if (self.hasISecurityStatus) {
+    size_ += computeInt32Size(34, self.iSecurityStatus);
+  }
+  if (self.hasISecurityProtectStatus) {
+    size_ += computeInt32Size(35, self.iSecurityProtectStatus);
   }
   size_ += self.unknownFields.serializedSize;
   memoizedSerializedSize = size_;
@@ -1548,6 +1578,12 @@ static UserBaseInfoNet* defaultUserBaseInfoNetInstance = nil;
   if (self.hasSEmail) {
     [output appendFormat:@"%@%@: %@\n", indent, @"sEmail", self.sEmail];
   }
+  if (self.hasISecurityStatus) {
+    [output appendFormat:@"%@%@: %@\n", indent, @"iSecurityStatus", [NSNumber numberWithInteger:self.iSecurityStatus]];
+  }
+  if (self.hasISecurityProtectStatus) {
+    [output appendFormat:@"%@%@: %@\n", indent, @"iSecurityProtectStatus", [NSNumber numberWithInteger:self.iSecurityProtectStatus]];
+  }
   [self.unknownFields writeDescriptionTo:output withIndent:indent];
 }
 - (BOOL) isEqual:(id)other {
@@ -1623,6 +1659,10 @@ static UserBaseInfoNet* defaultUserBaseInfoNetInstance = nil;
       (!self.hasICreateGameLimit || self.iCreateGameLimit == otherMessage.iCreateGameLimit) &&
       self.hasSEmail == otherMessage.hasSEmail &&
       (!self.hasSEmail || [self.sEmail isEqual:otherMessage.sEmail]) &&
+      self.hasISecurityStatus == otherMessage.hasISecurityStatus &&
+      (!self.hasISecurityStatus || self.iSecurityStatus == otherMessage.iSecurityStatus) &&
+      self.hasISecurityProtectStatus == otherMessage.hasISecurityProtectStatus &&
+      (!self.hasISecurityProtectStatus || self.iSecurityProtectStatus == otherMessage.iSecurityProtectStatus) &&
       (self.unknownFields == otherMessage.unknownFields || (self.unknownFields != nil && [self.unknownFields isEqual:otherMessage.unknownFields]));
 }
 - (NSUInteger) hash {
@@ -1725,6 +1765,12 @@ static UserBaseInfoNet* defaultUserBaseInfoNetInstance = nil;
   }
   if (self.hasSEmail) {
     hashCode = hashCode * 31 + [self.sEmail hash];
+  }
+  if (self.hasISecurityStatus) {
+    hashCode = hashCode * 31 + [[NSNumber numberWithInteger:self.iSecurityStatus] hash];
+  }
+  if (self.hasISecurityProtectStatus) {
+    hashCode = hashCode * 31 + [[NSNumber numberWithInteger:self.iSecurityProtectStatus] hash];
   }
   hashCode = hashCode * 31 + [self.unknownFields hash];
   return hashCode;
@@ -1875,6 +1921,12 @@ static UserBaseInfoNet* defaultUserBaseInfoNetInstance = nil;
   }
   if (other.hasSEmail) {
     [self setSEmail:other.sEmail];
+  }
+  if (other.hasISecurityStatus) {
+    [self setISecurityStatus:other.iSecurityStatus];
+  }
+  if (other.hasISecurityProtectStatus) {
+    [self setISecurityProtectStatus:other.iSecurityProtectStatus];
   }
   [self mergeUnknownFields:other.unknownFields];
   return self;
@@ -2047,6 +2099,14 @@ static UserBaseInfoNet* defaultUserBaseInfoNetInstance = nil;
       }
       case 266: {
         [self setSEmail:[input readString]];
+        break;
+      }
+      case 272: {
+        [self setISecurityStatus:[input readInt32]];
+        break;
+      }
+      case 280: {
+        [self setISecurityProtectStatus:[input readInt32]];
         break;
       }
     }
@@ -2588,6 +2648,38 @@ static UserBaseInfoNet* defaultUserBaseInfoNetInstance = nil;
 - (UserBaseInfoNetBuilder*) clearSEmail {
   result.hasSEmail = NO;
   result.sEmail = @"";
+  return self;
+}
+- (BOOL) hasISecurityStatus {
+  return result.hasISecurityStatus;
+}
+- (SInt32) iSecurityStatus {
+  return result.iSecurityStatus;
+}
+- (UserBaseInfoNetBuilder*) setISecurityStatus:(SInt32) value {
+  result.hasISecurityStatus = YES;
+  result.iSecurityStatus = value;
+  return self;
+}
+- (UserBaseInfoNetBuilder*) clearISecurityStatus {
+  result.hasISecurityStatus = NO;
+  result.iSecurityStatus = 0;
+  return self;
+}
+- (BOOL) hasISecurityProtectStatus {
+  return result.hasISecurityProtectStatus;
+}
+- (SInt32) iSecurityProtectStatus {
+  return result.iSecurityProtectStatus;
+}
+- (UserBaseInfoNetBuilder*) setISecurityProtectStatus:(SInt32) value {
+  result.hasISecurityProtectStatus = YES;
+  result.iSecurityProtectStatus = value;
+  return self;
+}
+- (UserBaseInfoNetBuilder*) clearISecurityProtectStatus {
+  result.hasISecurityProtectStatus = NO;
+  result.iSecurityProtectStatus = 0;
   return self;
 }
 @end
