@@ -197,6 +197,7 @@ message CSCreateQuickOfcGameRoom {
     optional int32 bGpsLimit = 15;                              // 是否开启 GPS 限制
     optional int32 bEnableExitAnytime = 16;                     // 是否开启提前退出功能
     optional int32 bPaidStart = 17;                             // 是否付费开局，默认0是不付费，1付费
+    optional int32 bIosLimit = 18;                              // 是否仅支持苹果手机,默认0不开启
 };
 
 message SCCreateQuickOfcGameRoomRsp {
@@ -247,6 +248,7 @@ message CSCreateOfcGameRoom {
     optional CREATE_ROOM_TYPE eCreateRoomType = 18;             // 是由那种类型的聊天室创建的牌局
     optional int32 bEnableExitAnytime = 19;                     // 是否开启提前退出功能
     optional int32 bPaidStart = 20;                             // 是否付费开局，默认0是不付费，1付费
+    optional int32 bIosLimit = 21;                              // 是否仅支持苹果手机,默认0不开启
 };
 
 // 创建大菠萝房间回包

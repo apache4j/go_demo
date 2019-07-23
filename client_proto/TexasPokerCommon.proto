@@ -704,6 +704,7 @@ message OfcGameRoomBaseInfo {
     optional int32 bPaidStart = 37;                             // 是否付费开局，默认0是不付费，1付费
     optional int32 bCredit=38;                                  // 默认为0,非授信牌局 1授信牌局
     optional int32 iSeatFeeRate=39;                             // 座位消耗 10000倍,收10%手续费，则传值1000
+    optional int32 bIosLimit=40;                                // 是否仅支持苹果手机,默认0不开启
 };
 
 // BULL房间基本属性
