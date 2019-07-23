@@ -2269,6 +2269,7 @@ BOOL OFC_USER_GAME_STATEIsValidValue(OFC_USER_GAME_STATE value);
   BOOL hasBGpsLimit_:1;
   BOOL hasBEnableExitAnytime_:1;
   BOOL hasBPaidStart_:1;
+  BOOL hasBIosLimit_:1;
   BOOL hasSRoomName_:1;
   BOOL hasEOfcProgressiveMode_:1;
   BOOL hasEOfcDealCardsType_:1;
@@ -2286,6 +2287,7 @@ BOOL OFC_USER_GAME_STATEIsValidValue(OFC_USER_GAME_STATE value);
   SInt32 bGpsLimit;
   SInt32 bEnableExitAnytime;
   SInt32 bPaidStart;
+  SInt32 bIosLimit;
   NSString* sRoomName;
   OFC_PROGRESSIVE_MODE eOfcProgressiveMode;
   OFC_DEAL_CARDS_TYPE eOfcDealCardsType;
@@ -2307,6 +2309,7 @@ BOOL OFC_USER_GAME_STATEIsValidValue(OFC_USER_GAME_STATE value);
 - (BOOL) hasBGpsLimit;
 - (BOOL) hasBEnableExitAnytime;
 - (BOOL) hasBPaidStart;
+- (BOOL) hasBIosLimit;
 @property (readonly) SInt64 uuid;
 @property (readonly, strong) NSString* sRoomName;
 @property (readonly) OFC_PROGRESSIVE_MODE eOfcProgressiveMode;
@@ -2324,6 +2327,7 @@ BOOL OFC_USER_GAME_STATEIsValidValue(OFC_USER_GAME_STATE value);
 @property (readonly) SInt32 bGpsLimit;
 @property (readonly) SInt32 bEnableExitAnytime;
 @property (readonly) SInt32 bPaidStart;
+@property (readonly) SInt32 bIosLimit;
 
 + (CSCreateQuickOfcGameRoom*) defaultInstance;
 - (CSCreateQuickOfcGameRoom*) defaultInstance;
@@ -2444,6 +2448,11 @@ BOOL OFC_USER_GAME_STATEIsValidValue(OFC_USER_GAME_STATE value);
 - (SInt32) bPaidStart;
 - (CSCreateQuickOfcGameRoomBuilder*) setBPaidStart:(SInt32) value;
 - (CSCreateQuickOfcGameRoomBuilder*) clearBPaidStart;
+
+- (BOOL) hasBIosLimit;
+- (SInt32) bIosLimit;
+- (CSCreateQuickOfcGameRoomBuilder*) setBIosLimit:(SInt32) value;
+- (CSCreateQuickOfcGameRoomBuilder*) clearBIosLimit;
 @end
 
 @interface SCCreateQuickOfcGameRoomRsp : PBGeneratedMessage {
@@ -2749,6 +2758,7 @@ BOOL OFC_USER_GAME_STATEIsValidValue(OFC_USER_GAME_STATE value);
   BOOL hasBGpsLimit_:1;
   BOOL hasBEnableExitAnytime_:1;
   BOOL hasBPaidStart_:1;
+  BOOL hasBIosLimit_:1;
   BOOL hasSRoomName_:1;
   BOOL hasEOfcProgressiveMode_:1;
   BOOL hasEOfcDealCardsType_:1;
@@ -2769,6 +2779,7 @@ BOOL OFC_USER_GAME_STATEIsValidValue(OFC_USER_GAME_STATE value);
   SInt32 bGpsLimit;
   SInt32 bEnableExitAnytime;
   SInt32 bPaidStart;
+  SInt32 bIosLimit;
   NSString* sRoomName;
   OFC_PROGRESSIVE_MODE eOfcProgressiveMode;
   OFC_DEAL_CARDS_TYPE eOfcDealCardsType;
@@ -2794,6 +2805,7 @@ BOOL OFC_USER_GAME_STATEIsValidValue(OFC_USER_GAME_STATE value);
 - (BOOL) hasECreateRoomType;
 - (BOOL) hasBEnableExitAnytime;
 - (BOOL) hasBPaidStart;
+- (BOOL) hasBIosLimit;
 @property (readonly) SInt64 uuid;
 @property (readonly, strong) NSString* sRoomName;
 @property (readonly) SInt64 lChatRoomId;
@@ -2814,6 +2826,7 @@ BOOL OFC_USER_GAME_STATEIsValidValue(OFC_USER_GAME_STATE value);
 @property (readonly) CREATE_ROOM_TYPE eCreateRoomType;
 @property (readonly) SInt32 bEnableExitAnytime;
 @property (readonly) SInt32 bPaidStart;
+@property (readonly) SInt32 bIosLimit;
 
 + (CSCreateOfcGameRoom*) defaultInstance;
 - (CSCreateOfcGameRoom*) defaultInstance;
@@ -2949,6 +2962,11 @@ BOOL OFC_USER_GAME_STATEIsValidValue(OFC_USER_GAME_STATE value);
 - (SInt32) bPaidStart;
 - (CSCreateOfcGameRoomBuilder*) setBPaidStart:(SInt32) value;
 - (CSCreateOfcGameRoomBuilder*) clearBPaidStart;
+
+- (BOOL) hasBIosLimit;
+- (SInt32) bIosLimit;
+- (CSCreateOfcGameRoomBuilder*) setBIosLimit:(SInt32) value;
+- (CSCreateOfcGameRoomBuilder*) clearBIosLimit;
 @end
 
 @interface SCCreateOfcGameRoomRsp : PBGeneratedMessage {

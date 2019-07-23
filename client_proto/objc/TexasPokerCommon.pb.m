@@ -17227,6 +17227,7 @@ static MTTGameRoomBaseInfo* defaultMTTGameRoomBaseInfoInstance = nil;
 @property SInt32 bPaidStart;
 @property SInt32 bCredit;
 @property SInt32 iSeatFeeRate;
+@property SInt32 bIosLimit;
 @end
 
 @implementation OfcGameRoomBaseInfo
@@ -17504,6 +17505,13 @@ static MTTGameRoomBaseInfo* defaultMTTGameRoomBaseInfoInstance = nil;
   hasISeatFeeRate_ = !!value_;
 }
 @synthesize iSeatFeeRate;
+- (BOOL) hasBIosLimit {
+  return !!hasBIosLimit_;
+}
+- (void) setHasBIosLimit:(BOOL) value_ {
+  hasBIosLimit_ = !!value_;
+}
+@synthesize bIosLimit;
 - (id) init {
   if ((self = [super init])) {
     self.lOfcGameRoomId = 0L;
@@ -17545,6 +17553,7 @@ static MTTGameRoomBaseInfo* defaultMTTGameRoomBaseInfoInstance = nil;
     self.bPaidStart = 0;
     self.bCredit = 0;
     self.iSeatFeeRate = 0;
+    self.bIosLimit = 0;
   }
   return self;
 }
@@ -17698,6 +17707,9 @@ static OfcGameRoomBaseInfo* defaultOfcGameRoomBaseInfoInstance = nil;
   if (self.hasISeatFeeRate) {
     [output writeInt32:39 value:self.iSeatFeeRate];
   }
+  if (self.hasBIosLimit) {
+    [output writeInt32:40 value:self.bIosLimit];
+  }
   [self.unknownFields writeToCodedOutputStream:output];
 }
 - (SInt32) serializedSize {
@@ -17823,6 +17835,9 @@ static OfcGameRoomBaseInfo* defaultOfcGameRoomBaseInfoInstance = nil;
   }
   if (self.hasISeatFeeRate) {
     size_ += computeInt32Size(39, self.iSeatFeeRate);
+  }
+  if (self.hasBIosLimit) {
+    size_ += computeInt32Size(40, self.bIosLimit);
   }
   size_ += self.unknownFields.serializedSize;
   memoizedSerializedSize = size_;
@@ -17979,6 +17994,9 @@ static OfcGameRoomBaseInfo* defaultOfcGameRoomBaseInfoInstance = nil;
   if (self.hasISeatFeeRate) {
     [output appendFormat:@"%@%@: %@\n", indent, @"iSeatFeeRate", [NSNumber numberWithInteger:self.iSeatFeeRate]];
   }
+  if (self.hasBIosLimit) {
+    [output appendFormat:@"%@%@: %@\n", indent, @"bIosLimit", [NSNumber numberWithInteger:self.bIosLimit]];
+  }
   [self.unknownFields writeDescriptionTo:output withIndent:indent];
 }
 - (BOOL) isEqual:(id)other {
@@ -18068,6 +18086,8 @@ static OfcGameRoomBaseInfo* defaultOfcGameRoomBaseInfoInstance = nil;
       (!self.hasBCredit || self.bCredit == otherMessage.bCredit) &&
       self.hasISeatFeeRate == otherMessage.hasISeatFeeRate &&
       (!self.hasISeatFeeRate || self.iSeatFeeRate == otherMessage.iSeatFeeRate) &&
+      self.hasBIosLimit == otherMessage.hasBIosLimit &&
+      (!self.hasBIosLimit || self.bIosLimit == otherMessage.bIosLimit) &&
       (self.unknownFields == otherMessage.unknownFields || (self.unknownFields != nil && [self.unknownFields isEqual:otherMessage.unknownFields]));
 }
 - (NSUInteger) hash {
@@ -18188,6 +18208,9 @@ static OfcGameRoomBaseInfo* defaultOfcGameRoomBaseInfoInstance = nil;
   }
   if (self.hasISeatFeeRate) {
     hashCode = hashCode * 31 + [[NSNumber numberWithInteger:self.iSeatFeeRate] hash];
+  }
+  if (self.hasBIosLimit) {
+    hashCode = hashCode * 31 + [[NSNumber numberWithInteger:self.bIosLimit] hash];
   }
   hashCode = hashCode * 31 + [self.unknownFields hash];
   return hashCode;
@@ -18348,6 +18371,9 @@ static OfcGameRoomBaseInfo* defaultOfcGameRoomBaseInfoInstance = nil;
   }
   if (other.hasISeatFeeRate) {
     [self setISeatFeeRate:other.iSeatFeeRate];
+  }
+  if (other.hasBIosLimit) {
+    [self setBIosLimit:other.bIosLimit];
   }
   [self mergeUnknownFields:other.unknownFields];
   return self;
@@ -18544,6 +18570,10 @@ static OfcGameRoomBaseInfo* defaultOfcGameRoomBaseInfoInstance = nil;
       }
       case 312: {
         [self setISeatFeeRate:[input readInt32]];
+        break;
+      }
+      case 320: {
+        [self setBIosLimit:[input readInt32]];
         break;
       }
     }
@@ -19185,6 +19215,22 @@ static OfcGameRoomBaseInfo* defaultOfcGameRoomBaseInfoInstance = nil;
 - (OfcGameRoomBaseInfoBuilder*) clearISeatFeeRate {
   result.hasISeatFeeRate = NO;
   result.iSeatFeeRate = 0;
+  return self;
+}
+- (BOOL) hasBIosLimit {
+  return result.hasBIosLimit;
+}
+- (SInt32) bIosLimit {
+  return result.bIosLimit;
+}
+- (OfcGameRoomBaseInfoBuilder*) setBIosLimit:(SInt32) value {
+  result.hasBIosLimit = YES;
+  result.bIosLimit = value;
+  return self;
+}
+- (OfcGameRoomBaseInfoBuilder*) clearBIosLimit {
+  result.hasBIosLimit = NO;
+  result.bIosLimit = 0;
   return self;
 }
 @end

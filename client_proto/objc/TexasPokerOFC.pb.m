@@ -6143,6 +6143,7 @@ static OfcUserGameInfoNet* defaultOfcUserGameInfoNetInstance = nil;
 @property SInt32 bGpsLimit;
 @property SInt32 bEnableExitAnytime;
 @property SInt32 bPaidStart;
+@property SInt32 bIosLimit;
 @end
 
 @implementation CSCreateQuickOfcGameRoom
@@ -6266,6 +6267,13 @@ static OfcUserGameInfoNet* defaultOfcUserGameInfoNetInstance = nil;
   hasBPaidStart_ = !!value_;
 }
 @synthesize bPaidStart;
+- (BOOL) hasBIosLimit {
+  return !!hasBIosLimit_;
+}
+- (void) setHasBIosLimit:(BOOL) value_ {
+  hasBIosLimit_ = !!value_;
+}
+@synthesize bIosLimit;
 - (id) init {
   if ((self = [super init])) {
     self.uuid = 0L;
@@ -6285,6 +6293,7 @@ static OfcUserGameInfoNet* defaultOfcUserGameInfoNetInstance = nil;
     self.bGpsLimit = 0;
     self.bEnableExitAnytime = 0;
     self.bPaidStart = 0;
+    self.bIosLimit = 0;
   }
   return self;
 }
@@ -6361,6 +6370,9 @@ static CSCreateQuickOfcGameRoom* defaultCSCreateQuickOfcGameRoomInstance = nil;
   if (self.hasBPaidStart) {
     [output writeInt32:17 value:self.bPaidStart];
   }
+  if (self.hasBIosLimit) {
+    [output writeInt32:18 value:self.bIosLimit];
+  }
   [self.unknownFields writeToCodedOutputStream:output];
 }
 - (SInt32) serializedSize {
@@ -6420,6 +6432,9 @@ static CSCreateQuickOfcGameRoom* defaultCSCreateQuickOfcGameRoomInstance = nil;
   }
   if (self.hasBPaidStart) {
     size_ += computeInt32Size(17, self.bPaidStart);
+  }
+  if (self.hasBIosLimit) {
+    size_ += computeInt32Size(18, self.bIosLimit);
   }
   size_ += self.unknownFields.serializedSize;
   memoizedSerializedSize = size_;
@@ -6507,6 +6522,9 @@ static CSCreateQuickOfcGameRoom* defaultCSCreateQuickOfcGameRoomInstance = nil;
   if (self.hasBPaidStart) {
     [output appendFormat:@"%@%@: %@\n", indent, @"bPaidStart", [NSNumber numberWithInteger:self.bPaidStart]];
   }
+  if (self.hasBIosLimit) {
+    [output appendFormat:@"%@%@: %@\n", indent, @"bIosLimit", [NSNumber numberWithInteger:self.bIosLimit]];
+  }
   [self.unknownFields writeDescriptionTo:output withIndent:indent];
 }
 - (BOOL) isEqual:(id)other {
@@ -6552,6 +6570,8 @@ static CSCreateQuickOfcGameRoom* defaultCSCreateQuickOfcGameRoomInstance = nil;
       (!self.hasBEnableExitAnytime || self.bEnableExitAnytime == otherMessage.bEnableExitAnytime) &&
       self.hasBPaidStart == otherMessage.hasBPaidStart &&
       (!self.hasBPaidStart || self.bPaidStart == otherMessage.bPaidStart) &&
+      self.hasBIosLimit == otherMessage.hasBIosLimit &&
+      (!self.hasBIosLimit || self.bIosLimit == otherMessage.bIosLimit) &&
       (self.unknownFields == otherMessage.unknownFields || (self.unknownFields != nil && [self.unknownFields isEqual:otherMessage.unknownFields]));
 }
 - (NSUInteger) hash {
@@ -6606,6 +6626,9 @@ static CSCreateQuickOfcGameRoom* defaultCSCreateQuickOfcGameRoomInstance = nil;
   }
   if (self.hasBPaidStart) {
     hashCode = hashCode * 31 + [[NSNumber numberWithInteger:self.bPaidStart] hash];
+  }
+  if (self.hasBIosLimit) {
+    hashCode = hashCode * 31 + [[NSNumber numberWithInteger:self.bIosLimit] hash];
   }
   hashCode = hashCode * 31 + [self.unknownFields hash];
   return hashCode;
@@ -6700,6 +6723,9 @@ static CSCreateQuickOfcGameRoom* defaultCSCreateQuickOfcGameRoomInstance = nil;
   }
   if (other.hasBPaidStart) {
     [self setBPaidStart:other.bPaidStart];
+  }
+  if (other.hasBIosLimit) {
+    [self setBIosLimit:other.bIosLimit];
   }
   [self mergeUnknownFields:other.unknownFields];
   return self;
@@ -6798,6 +6824,10 @@ static CSCreateQuickOfcGameRoom* defaultCSCreateQuickOfcGameRoomInstance = nil;
       }
       case 136: {
         [self setBPaidStart:[input readInt32]];
+        break;
+      }
+      case 144: {
+        [self setBIosLimit:[input readInt32]];
         break;
       }
     }
@@ -7073,6 +7103,22 @@ static CSCreateQuickOfcGameRoom* defaultCSCreateQuickOfcGameRoomInstance = nil;
 - (CSCreateQuickOfcGameRoomBuilder*) clearBPaidStart {
   result.hasBPaidStart = NO;
   result.bPaidStart = 0;
+  return self;
+}
+- (BOOL) hasBIosLimit {
+  return result.hasBIosLimit;
+}
+- (SInt32) bIosLimit {
+  return result.bIosLimit;
+}
+- (CSCreateQuickOfcGameRoomBuilder*) setBIosLimit:(SInt32) value {
+  result.hasBIosLimit = YES;
+  result.bIosLimit = value;
+  return self;
+}
+- (CSCreateQuickOfcGameRoomBuilder*) clearBIosLimit {
+  result.hasBIosLimit = NO;
+  result.bIosLimit = 0;
   return self;
 }
 @end
@@ -8390,6 +8436,7 @@ static SCGetMyQuickOfcGameRoomRsp* defaultSCGetMyQuickOfcGameRoomRspInstance = n
 @property CREATE_ROOM_TYPE eCreateRoomType;
 @property SInt32 bEnableExitAnytime;
 @property SInt32 bPaidStart;
+@property SInt32 bIosLimit;
 @end
 
 @implementation CSCreateOfcGameRoom
@@ -8534,6 +8581,13 @@ static SCGetMyQuickOfcGameRoomRsp* defaultSCGetMyQuickOfcGameRoomRspInstance = n
   hasBPaidStart_ = !!value_;
 }
 @synthesize bPaidStart;
+- (BOOL) hasBIosLimit {
+  return !!hasBIosLimit_;
+}
+- (void) setHasBIosLimit:(BOOL) value_ {
+  hasBIosLimit_ = !!value_;
+}
+@synthesize bIosLimit;
 - (id) init {
   if ((self = [super init])) {
     self.uuid = 0L;
@@ -8556,6 +8610,7 @@ static SCGetMyQuickOfcGameRoomRsp* defaultSCGetMyQuickOfcGameRoomRspInstance = n
     self.eCreateRoomType = CREATE_ROOM_TYPECahtRoom;
     self.bEnableExitAnytime = 0;
     self.bPaidStart = 0;
+    self.bIosLimit = 0;
   }
   return self;
 }
@@ -8641,6 +8696,9 @@ static CSCreateOfcGameRoom* defaultCSCreateOfcGameRoomInstance = nil;
   if (self.hasBPaidStart) {
     [output writeInt32:20 value:self.bPaidStart];
   }
+  if (self.hasBIosLimit) {
+    [output writeInt32:21 value:self.bIosLimit];
+  }
   [self.unknownFields writeToCodedOutputStream:output];
 }
 - (SInt32) serializedSize {
@@ -8709,6 +8767,9 @@ static CSCreateOfcGameRoom* defaultCSCreateOfcGameRoomInstance = nil;
   }
   if (self.hasBPaidStart) {
     size_ += computeInt32Size(20, self.bPaidStart);
+  }
+  if (self.hasBIosLimit) {
+    size_ += computeInt32Size(21, self.bIosLimit);
   }
   size_ += self.unknownFields.serializedSize;
   memoizedSerializedSize = size_;
@@ -8805,6 +8866,9 @@ static CSCreateOfcGameRoom* defaultCSCreateOfcGameRoomInstance = nil;
   if (self.hasBPaidStart) {
     [output appendFormat:@"%@%@: %@\n", indent, @"bPaidStart", [NSNumber numberWithInteger:self.bPaidStart]];
   }
+  if (self.hasBIosLimit) {
+    [output appendFormat:@"%@%@: %@\n", indent, @"bIosLimit", [NSNumber numberWithInteger:self.bIosLimit]];
+  }
   [self.unknownFields writeDescriptionTo:output withIndent:indent];
 }
 - (BOOL) isEqual:(id)other {
@@ -8856,6 +8920,8 @@ static CSCreateOfcGameRoom* defaultCSCreateOfcGameRoomInstance = nil;
       (!self.hasBEnableExitAnytime || self.bEnableExitAnytime == otherMessage.bEnableExitAnytime) &&
       self.hasBPaidStart == otherMessage.hasBPaidStart &&
       (!self.hasBPaidStart || self.bPaidStart == otherMessage.bPaidStart) &&
+      self.hasBIosLimit == otherMessage.hasBIosLimit &&
+      (!self.hasBIosLimit || self.bIosLimit == otherMessage.bIosLimit) &&
       (self.unknownFields == otherMessage.unknownFields || (self.unknownFields != nil && [self.unknownFields isEqual:otherMessage.unknownFields]));
 }
 - (NSUInteger) hash {
@@ -8919,6 +8985,9 @@ static CSCreateOfcGameRoom* defaultCSCreateOfcGameRoomInstance = nil;
   }
   if (self.hasBPaidStart) {
     hashCode = hashCode * 31 + [[NSNumber numberWithInteger:self.bPaidStart] hash];
+  }
+  if (self.hasBIosLimit) {
+    hashCode = hashCode * 31 + [[NSNumber numberWithInteger:self.bIosLimit] hash];
   }
   hashCode = hashCode * 31 + [self.unknownFields hash];
   return hashCode;
@@ -9022,6 +9091,9 @@ static CSCreateOfcGameRoom* defaultCSCreateOfcGameRoomInstance = nil;
   }
   if (other.hasBPaidStart) {
     [self setBPaidStart:other.bPaidStart];
+  }
+  if (other.hasBIosLimit) {
+    [self setBIosLimit:other.bIosLimit];
   }
   [self mergeUnknownFields:other.unknownFields];
   return self;
@@ -9137,6 +9209,10 @@ static CSCreateOfcGameRoom* defaultCSCreateOfcGameRoomInstance = nil;
       }
       case 160: {
         [self setBPaidStart:[input readInt32]];
+        break;
+      }
+      case 168: {
+        [self setBIosLimit:[input readInt32]];
         break;
       }
     }
@@ -9460,6 +9536,22 @@ static CSCreateOfcGameRoom* defaultCSCreateOfcGameRoomInstance = nil;
 - (CSCreateOfcGameRoomBuilder*) clearBPaidStart {
   result.hasBPaidStart = NO;
   result.bPaidStart = 0;
+  return self;
+}
+- (BOOL) hasBIosLimit {
+  return result.hasBIosLimit;
+}
+- (SInt32) bIosLimit {
+  return result.bIosLimit;
+}
+- (CSCreateOfcGameRoomBuilder*) setBIosLimit:(SInt32) value {
+  result.hasBIosLimit = YES;
+  result.bIosLimit = value;
+  return self;
+}
+- (CSCreateOfcGameRoomBuilder*) clearBIosLimit {
+  result.hasBIosLimit = NO;
+  result.bIosLimit = 0;
   return self;
 }
 @end

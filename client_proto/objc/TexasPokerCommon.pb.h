@@ -3859,6 +3859,7 @@ BOOL POKER_PATTERN_TYPEIsValidValue(POKER_PATTERN_TYPE value);
   BOOL hasBGpsLimit_:1;
   BOOL hasBLeagueSynced_:1;
   BOOL hasIPlacingTimeUpperLimit_:1;
+  BOOL hasBIosLimit_:1;
   BOOL hasIRoomSeats_:1;
   BOOL hasBJoinedGame_:1;
   BOOL hasBStartedGame_:1;
@@ -3877,8 +3878,8 @@ BOOL POKER_PATTERN_TYPEIsValidValue(POKER_PATTERN_TYPE value);
   BOOL hasSRoomName_:1;
   BOOL hasStCreateUserBaseInfo_:1;
   BOOL hasEOfcDealCardsType_:1;
-  BOOL hasECreateRoomType_:1;
   BOOL hasEOfcProgressiveMode_:1;
+  BOOL hasECreateRoomType_:1;
   SInt64 lOfcGameRoomId;
   SInt64 lCreateTime;
   SInt64 lStartTime;
@@ -3898,6 +3899,7 @@ BOOL POKER_PATTERN_TYPEIsValidValue(POKER_PATTERN_TYPE value);
   SInt32 bGpsLimit;
   SInt32 bLeagueSynced;
   SInt32 iPlacingTimeUpperLimit;
+  SInt32 bIosLimit;
   SInt32 iRoomSeats;
   SInt32 bJoinedGame;
   SInt32 bStartedGame;
@@ -3916,8 +3918,8 @@ BOOL POKER_PATTERN_TYPEIsValidValue(POKER_PATTERN_TYPE value);
   NSString* sRoomName;
   UserBaseInfoNet* stCreateUserBaseInfo;
   OFC_DEAL_CARDS_TYPE eOfcDealCardsType;
-  CREATE_ROOM_TYPE eCreateRoomType;
   OFC_PROGRESSIVE_MODE eOfcProgressiveMode;
+  CREATE_ROOM_TYPE eCreateRoomType;
 }
 - (BOOL) hasLOfcGameRoomId;
 - (BOOL) hasLCreateTime;
@@ -3958,6 +3960,7 @@ BOOL POKER_PATTERN_TYPEIsValidValue(POKER_PATTERN_TYPE value);
 - (BOOL) hasBPaidStart;
 - (BOOL) hasBCredit;
 - (BOOL) hasISeatFeeRate;
+- (BOOL) hasBIosLimit;
 @property (readonly) SInt64 lOfcGameRoomId;
 @property (readonly) SInt64 lCreateTime;
 @property (readonly) SInt64 lStartTime;
@@ -3997,6 +4000,7 @@ BOOL POKER_PATTERN_TYPEIsValidValue(POKER_PATTERN_TYPE value);
 @property (readonly) SInt32 bPaidStart;
 @property (readonly) SInt32 bCredit;
 @property (readonly) SInt32 iSeatFeeRate;
+@property (readonly) SInt32 bIosLimit;
 
 + (OfcGameRoomBaseInfo*) defaultInstance;
 - (OfcGameRoomBaseInfo*) defaultInstance;
@@ -4229,6 +4233,11 @@ BOOL POKER_PATTERN_TYPEIsValidValue(POKER_PATTERN_TYPE value);
 - (SInt32) iSeatFeeRate;
 - (OfcGameRoomBaseInfoBuilder*) setISeatFeeRate:(SInt32) value;
 - (OfcGameRoomBaseInfoBuilder*) clearISeatFeeRate;
+
+- (BOOL) hasBIosLimit;
+- (SInt32) bIosLimit;
+- (OfcGameRoomBaseInfoBuilder*) setBIosLimit:(SInt32) value;
+- (OfcGameRoomBaseInfoBuilder*) clearBIosLimit;
 @end
 
 @interface BullGameRoomBaseInfo : PBGeneratedMessage {

@@ -876,7 +876,7 @@ public final class TexasPokerHttpClub {
      * <code>CREDIT_MSG_TYPE_CLUB_UPDATE_USER = 8;</code>
      *
      * <pre>
-     *俱乐部管理员修改玩家
+     *俱乐部管理员修改玩家        channel 1app 2cms 99外部接口
      * </pre>
      */
     CREDIT_MSG_TYPE_CLUB_UPDATE_USER(7, 8),
@@ -1102,7 +1102,7 @@ public final class TexasPokerHttpClub {
      * <code>CREDIT_MSG_TYPE_CLUB_UPDATE_USER = 8;</code>
      *
      * <pre>
-     *俱乐部管理员修改玩家
+     *俱乐部管理员修改玩家        channel 1app 2cms 99外部接口
      * </pre>
      */
     public static final int CREDIT_MSG_TYPE_CLUB_UPDATE_USER_VALUE = 8;
