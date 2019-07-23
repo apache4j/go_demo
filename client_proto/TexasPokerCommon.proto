@@ -88,6 +88,8 @@ message UserBaseInfoNet
     optional int32 iCurrentVersion = 31;        //用户当前使用的版本 
     optional int32 iCreateGameLimit = 32;       //0没有限制，1限制  
     optional string sEmail = 33;                //邮箱 
+    optional int32 iSecurityStatus = 34 ;       //是否开始安全码模式
+    optional int32 iSecurityProtectStatus = 35 ;  //安全码模式保护开关  (在开启安全码模式下才生效) 
 }
 
 // [玩家基本信息]

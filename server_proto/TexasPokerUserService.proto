@@ -692,6 +692,39 @@ message GetUserBaseInfosByBatchResponse
     repeated UserBaseInfoNet vUserBaseInfoNets = 2;                         //批量获取用户信息
 };
 
+
+
+//设置用户安全状态 
+message SetUserSecurityStatusRequest{
+    required int64 uuid = 1;
+    optional int32 iStatus = 2;                                              //0关闭 1开启
+}
+message SetUserSecurityStatusResponse{
+     required int32 iErrorCode = 1;                                          //成功码
+}
+
+
+//设置用户保护状态
+message SetUserProtectStatusRequest{
+    required int64 uuid = 1;
+    optional int32 iStatus = 2;                                              //0关闭 1开启
+}
+message SetUserProtectStatusResponse{
+    required int32 iErrorCode = 1;                                          //成功码
+}
+
+//设置安全码
+message SetUserSecurityCodeRequest{
+     required int64 uuid = 1;
+     optional string sCode = 2;                                              //0关闭 1开启
+}
+
+message SetUserSecurityCodeResponse{
+     required int32 iErrorCode = 1;                                          //成功码 
+}
+
+
+
 service UserService {
     rpc getUserBaseInfo(UserBaseInfoUuid) returns (UserBaseInfoNet);
     rpc getUserBaseInfoByShowID(GetUserBaseInfoByShowIDRequest) returns (GetUserBaseInfoByShowIDResponse);
@@ -780,6 +813,11 @@ service UserService {
     rpc getUuidByStrid(GetUuidByStridRequest) returns(GetUuidByStridResponse);
     
     rpc getUserBaseInfosByBatch(GetUserBaseInfosByBatchRequest) returns(GetUserBaseInfosByBatchResponse);
+
+    rpc setUserSecurityStatus(SetUserSecurityStatusRequest) returns(SetUserSecurityStatusResponse);
+    rpc setUserProtectStatus(SetUserProtectStatusRequest) returns(SetUserProtectStatusResponse);
+    rpc setUserSecurityCode(SetUserSecurityCodeRequest) returns(SetUserSecurityCodeResponse);
+    
 
 }
 

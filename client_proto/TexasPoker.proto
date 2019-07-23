@@ -2572,3 +2572,71 @@ message SCPushClubMessageRsp {
     optional int64 lMsgId=3;                                                    //用来做判断的msgid
     optional int64 lCoin = 4;                                                   //用户的钻石剩余数量
 };
+
+///////////////////////////////////////////////////////////////////////////
+//安全码验证相关功能
+///////////////////////////////////////////////////////////////////////////
+
+//保护开关
+message CSSetProtectStatus{
+    required int64 uuid = 1 ;
+    optional int32 iStatus = 2 ;                    //0关闭 1开启  
+}
+
+message SCSetSecurityStatusRsp{
+    required ERROR_CODE_TYPE eErrCode = 1;                                      //错误类型
+}
+
+//安全码模式开关
+message CSSetSecurityStatus{
+    required int64 uuid = 1 ;
+    optional int32 iStatus = 2 ;                    //0关闭 1开启
+}
+message SCSetSecurityStatusRsp{
+    required ERROR_CODE_TYPE eErrCode = 1;                                      //错误类型
+    optional int32 iInitSecurityCode = 2;                                       //0 不需要 1需要初始化安全码
+}
+
+//设置安全码
+message CSSetSecurityCode{
+    required int64 uuid = 1 ;
+    optional string sCode =2 ;                                                 
+}
+messgae SCSetSecurityCodeRsp{
+     required ERROR_CODE_TYPE eErrCode = 1;                                      //错误类型 
+}
+
+//重置安全码
+message CSResetSecurityCode{
+    required int64 uuid = 1 ;                                                  
+}
+message SCResetSecurityCodeRsp{
+    required ERROR_CODE_TYPE eErrCode = 1;                                      //错误类型 
+}
+
+
+//重置安全码 手机/邮箱 安全码验证
+message CSResetSecurityVerifyCode{
+    required int64 uuid = 1 ;
+    optional string sVerifyCode = 2;                                            //验证     
+}
+
+message CSResetSecurityVerifyCodeRsp{
+     required ERROR_CODE_TYPE eErrCode = 1;                                      //错误类型 
+}
+
+//上传安全码  (会更新保护状态)
+message CSUploadSecurityCode {
+     required int64 uuid = 1 ; 
+     required string SecurityCode =2;
+}
+message SCUploadSecurityCodeRsp{
+     required ERROR_CODE_TYPE eErrCode = 1;                                      //错误类型
+     optional int32 iErrortimes  =2 ;
+     optional int32 iRemaintimes =3 ;
+     optional int64 lRetryTime = 4 ;                                             //错误重试时间
+}
+
+
+
+
