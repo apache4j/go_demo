@@ -444,6 +444,12 @@ enum TEXAS_CMD{
     Cmd_CSUpdateLeagueLevel = 442;                        // 联盟升级扩口
 
     Cmd_CSGetLeagueLevel = 443;                         //获取联盟等级
+    Cmd_CSSetProtectStatus =444;
+    Cmd_CSSetSecurityStatus = 445;
+    Cmd_CSSetSecurityCode = 446;
+    Cmd_CSResetSecurityCode =447;
+    Cmd_CSResetSecurityVerifyCode =448;
+    Cmd_CSUploadSecurityCode = 449;                     
 
 
     Cmd_SCRegisterRsp = 1001;			                //用户注册返回包
@@ -878,6 +884,13 @@ enum TEXAS_CMD{
     Cmd_SCCowboyHorizontalScreenLogRsp = 10441;     
     Cmd_SCUpdateLeagueLevelRsp = 10442 ;                     //联盟升级扩口
     Cmd_SCGetLeagueLevelRsp = 10443;    
+    Cmd_SCSetProtectStatusRsp =444;
+    Cmd_SCSetSecurityStatusRsp = 445;
+    Cmd_SCSetSecurityCodeRsp = 446;
+    Cmd_SCResetSecurityCodeRsp =447;
+    Cmd_SCResetSecurityVerifyCodeRsp =448;
+    Cmd_SCUploadSecurityCodeRsp = 449;                     
+
 
     //小游戏
     Cmd_CSMiniGameStart = 9000;           //游戏开始命令，请求5张牌

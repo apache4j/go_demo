@@ -2583,7 +2583,7 @@ message CSSetProtectStatus{
     optional int32 iStatus = 2 ;                    //0关闭 1开启  
 }
 
-message SCSetSecurityStatusRsp{
+message SCSetProtectStatusRsp{
     required ERROR_CODE_TYPE eErrCode = 1;                                      //错误类型
 }
 
