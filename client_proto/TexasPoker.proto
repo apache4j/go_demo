@@ -2606,8 +2606,7 @@ messgae SCSetSecurityCodeRsp{
      required ERROR_CODE_TYPE eErrCode = 1;                                      //错误类型 
 }
 
-//重置安全码
-message CSResetSecurityCode{
+messgae CSResetSecurityCode{
     required int64 uuid = 1 ;                                                  
 }
 message SCResetSecurityCodeRsp{
