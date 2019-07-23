@@ -725,7 +725,7 @@ enum CREDIT_MSG_TYPE
     CREDIT_MSG_TYPE_INSURANCE = 5;                  //保险
     CREDIT_MSG_TYPE_LEAGUE_UPDATE_CLUB = 6;         //联盟管理员修改俱乐部授信
     CREDIT_MSG_TYPE_LEAGUE_KICK_CLUB= 7;            //联盟踢出俱乐部
-    CREDIT_MSG_TYPE_CLUB_UPDATE_USER= 8;            //俱乐部管理员修改玩家
+    CREDIT_MSG_TYPE_CLUB_UPDATE_USER= 8;            //俱乐部管理员修改玩家        channel 1app 2cms 99外部接口
     CREDIT_MSG_TYPE_CLUB_KICK_USER= 9;              //俱乐部踢出玩家
     CREDIT_MSG_TYPE_LEAGUE_ADD_CREDIT=10;           //联盟授信充值
     CREDIT_MSG_TYPE_CRB_DISPATCH= 11;               //加勒比再分配 INSURANCE insurance
