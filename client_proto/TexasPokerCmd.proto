@@ -880,16 +880,16 @@ enum TEXAS_CMD{
     Cmd_SCUploadVerifyCodeEmailRsp = 10438;                 //上传邮箱验证码
 
     Cmd_SCResetPwdUploadEmailRsp = 10439;                   //重设密码
-    Cmd_SCResetPwdVerifyCodeEmailRsp = 10440;                  //重设密码发送验证吗
+    Cmd_SCResetPwdVerifyCodeEmailRsp = 10440;               //重设密码发送验证吗
     Cmd_SCCowboyHorizontalScreenLogRsp = 10441;     
-    Cmd_SCUpdateLeagueLevelRsp = 10442 ;                     //联盟升级扩口
+    Cmd_SCUpdateLeagueLevelRsp = 10442 ;                    //联盟升级扩口
     Cmd_SCGetLeagueLevelRsp = 10443;    
-    Cmd_SCSetProtectStatusRsp =444;
-    Cmd_SCSetSecurityStatusRsp = 445;
-    Cmd_SCSetSecurityCodeRsp = 446;
-    Cmd_SCResetSecurityCodeRsp =447;
-    Cmd_SCResetSecurityVerifyCodeRsp =448;
-    Cmd_SCUploadSecurityCodeRsp = 449;                     
+    Cmd_SCSetProtectStatusRsp =10444;
+    Cmd_SCSetSecurityStatusRsp = 10445;
+    Cmd_SCSetSecurityCodeRsp = 10446;
+    Cmd_SCResetSecurityCodeRsp =10447;
+    Cmd_SCResetSecurityVerifyCodeRsp =10448;
+    Cmd_SCUploadSecurityCodeRsp = 10449;                     
 
 
     //小游戏
