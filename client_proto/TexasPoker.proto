@@ -2601,11 +2601,11 @@ message CSSetSecurityCode{
     required int64 uuid = 1 ;
     optional string sCode =2 ;                                                 
 };
-messgae SCSetSecurityCodeRsp{
+message SCSetSecurityCodeRsp{
      required ERROR_CODE_TYPE eErrCode = 1;                                      //错误类型 
 };
 
-messgae CSResetSecurityCode{
+message CSResetSecurityCode{
     required int64 uuid = 1 ;                                                  
 };
 message SCResetSecurityCodeRsp{
