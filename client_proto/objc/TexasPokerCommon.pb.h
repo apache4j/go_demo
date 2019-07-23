@@ -4285,6 +4285,8 @@ BOOL POKER_PATTERN_TYPEIsValidValue(POKER_PATTERN_TYPE value);
   BOOL hasBPausedGame_:1;
   BOOL hasIPlayerTakeSeat_:1;
   BOOL hasBClosedGame_:1;
+  BOOL hasBCredit_:1;
+  BOOL hasISeatFeeRate_:1;
   BOOL hasSSyncedLeagueName_:1;
   BOOL hasSFromClubName_:1;
   BOOL hasSFromClubUrl_:1;
@@ -4319,6 +4321,8 @@ BOOL POKER_PATTERN_TYPEIsValidValue(POKER_PATTERN_TYPE value);
   SInt32 bPausedGame;
   SInt32 iPlayerTakeSeat;
   SInt32 bClosedGame;
+  SInt32 bCredit;
+  SInt32 iSeatFeeRate;
   NSString* sSyncedLeagueName;
   NSString* sFromClubName;
   NSString* sFromClubUrl;
@@ -4363,6 +4367,8 @@ BOOL POKER_PATTERN_TYPEIsValidValue(POKER_PATTERN_TYPE value);
 - (BOOL) hasSFromMsg;
 - (BOOL) hasIPlayerTakeSeat;
 - (BOOL) hasBClosedGame;
+- (BOOL) hasBCredit;
+- (BOOL) hasISeatFeeRate;
 @property (readonly) SInt64 lBullGameRoomId;
 @property (readonly) SInt64 lCreateTime;
 @property (readonly) SInt64 lStartTime;
@@ -4397,6 +4403,8 @@ BOOL POKER_PATTERN_TYPEIsValidValue(POKER_PATTERN_TYPE value);
 @property (readonly, strong) NSString* sFromMsg;
 @property (readonly) SInt32 iPlayerTakeSeat;
 @property (readonly) SInt32 bClosedGame;
+@property (readonly) SInt32 bCredit;
+@property (readonly) SInt32 iSeatFeeRate;
 
 + (BullGameRoomBaseInfo*) defaultInstance;
 - (BullGameRoomBaseInfo*) defaultInstance;
@@ -4604,6 +4612,16 @@ BOOL POKER_PATTERN_TYPEIsValidValue(POKER_PATTERN_TYPE value);
 - (SInt32) bClosedGame;
 - (BullGameRoomBaseInfoBuilder*) setBClosedGame:(SInt32) value;
 - (BullGameRoomBaseInfoBuilder*) clearBClosedGame;
+
+- (BOOL) hasBCredit;
+- (SInt32) bCredit;
+- (BullGameRoomBaseInfoBuilder*) setBCredit:(SInt32) value;
+- (BullGameRoomBaseInfoBuilder*) clearBCredit;
+
+- (BOOL) hasISeatFeeRate;
+- (SInt32) iSeatFeeRate;
+- (BullGameRoomBaseInfoBuilder*) setISeatFeeRate:(SInt32) value;
+- (BullGameRoomBaseInfoBuilder*) clearISeatFeeRate;
 @end
 
 @interface TicketInfo : PBGeneratedMessage {
