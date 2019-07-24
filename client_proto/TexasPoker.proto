@@ -420,7 +420,7 @@ message SCRegisterByEmailRsp{
 //获取验证码协议
 message CSGetCaptcha{
     optional int32 iAppType = 1;
-    optional int32 iRequestType = 2;                            //1注册2注册重发3忘记密码4忘记密码重发
+    optional int32 iRequestType = 2;                            //1注册2注册重发3忘记密码4忘记密码重发 5安全验证重置
     optional int32 iLanguageType = 3;                           //用户使用的语言包   
 };
 
@@ -2628,7 +2628,7 @@ message CSRegetCommonVerifyCode{
     optional int32  iAppType = 2; 
     optional string sTicket = 3;                                //验证码票据信息
     optional string sRandstr = 4;                               //验证码客户端验证回调的随机串     
-    optional int32 iType = 5;                                   //0重置安全码的验证码    
+    optional int32 iType = 5;                                   //0 重置安全码的验证码    
 }
 message SCRegetCommonVerifyCodeRsp{
     required ERROR_CODE_TYPE eErrCode = 1;                                      //错误类型 
