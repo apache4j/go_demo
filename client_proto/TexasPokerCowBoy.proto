@@ -477,3 +477,29 @@ message CSCowboyHorizontalScreenLog {
 message SCCowboyHorizontalScreenLogRsp {
     required ERROR_CODE_TYPE eErrCode = 1;                              
 }
+
+//牛仔结算详细信息 下注区域 下注  赢取
+message CowBoyResultInfo{
+    optional BET_POSITION eBetPosition = 1;                            //下注区域
+    optional int64 lBet = 2;                                           //下注额
+    optional int64 lWin = 3;                                           //赢取
+}
+
+//获取上局回顾信息
+message CSGetCowBoyUpperBoardReview{
+    required int64 uuid = 1;                                           //用户的uuid
+    required int64 lGameRoomID = 2;                                    //牌局id
+    required int64 lHandID = 3;                                        //手数id
+}
+
+message SCGetCowBoyUpperBoardReviewRsp{
+    required ERROR_CODE_TYPE eErrCode=1;
+    optional int64 lGameRoomID = 2;                                    //牌局id
+    repeated int32 vTableCards = 3;                                    //牌桌上的牌， -1 代表没有
+    repeated int32 vCowBoyCards = 4;                                   //牛仔的手牌， -1 代表没有
+    repeated int32 vCowCards = 5;                                      //牛的手牌 ， -1 代表没有
+    repeated BET_POSITION vWinBetPosition = 6;                         //当手命中区域
+    repeated CowBoyResultInfo vCowBoyResultInfo = 7;                   //玩家结算详细信息
+    optional int64 lTotalBet = 8;                                      //总下注额
+    optional int64 lTotalWin = 9;                                      //总赢取
+}

@@ -122,6 +122,8 @@
 @class CSGetCowBoyRoomTotalReturnsByRoomIdsBuilder;
 @class CSGetCowBoyStandByList;
 @class CSGetCowBoyStandByListBuilder;
+@class CSGetCowBoyUpperBoardReview;
+@class CSGetCowBoyUpperBoardReviewBuilder;
 @class CSGetCrbBillInfoByBillID;
 @class CSGetCrbBillInfoByBillIDBuilder;
 @class CSGetCrbBillInfoByRoomID;
@@ -262,6 +264,12 @@
 @class CSResetPwdVerifyCodeBuilder;
 @class CSResetPwdVerifyCodeEmail;
 @class CSResetPwdVerifyCodeEmailBuilder;
+@class CSResetSecurityCode;
+@class CSResetSecurityCodeBuilder;
+@class CSResetSecurityVerifyCode;
+@class CSResetSecurityVerifyCodeBuilder;
+@class CSResetSecurityVerifyCodeRsp;
+@class CSResetSecurityVerifyCodeRspBuilder;
 @class CSReturnGame;
 @class CSReturnGameBuilder;
 @class CSSearchFriend;
@@ -288,10 +296,16 @@
 @class CSSetGamingMuteBuilder;
 @class CSSetPreAction;
 @class CSSetPreActionBuilder;
+@class CSSetProtectStatus;
+@class CSSetProtectStatusBuilder;
 @class CSSetRaiseAssistant;
 @class CSSetRaiseAssistantBuilder;
 @class CSSetRaiseShortcuts;
 @class CSSetRaiseShortcutsBuilder;
+@class CSSetSecurityCode;
+@class CSSetSecurityCodeBuilder;
+@class CSSetSecurityStatus;
+@class CSSetSecurityStatusBuilder;
 @class CSSetStraddle;
 @class CSSetStraddleBuilder;
 @class CSSetTableTheme;
@@ -358,6 +372,8 @@
 @class CSUploadPhoneNumberBuilder;
 @class CSUploadSGScore;
 @class CSUploadSGScoreBuilder;
+@class CSUploadSecurityCode;
+@class CSUploadSecurityCodeBuilder;
 @class CSUploadUserCover;
 @class CSUploadUserCoverBuilder;
 @class CSUploadVerifyCode;
@@ -424,6 +440,8 @@
 @class CowBoyQueuedBankInfoBuilder;
 @class CowBoyQuickGameRoomInfo;
 @class CowBoyQuickGameRoomInfoBuilder;
+@class CowBoyResultInfo;
+@class CowBoyResultInfoBuilder;
 @class CowBoyUserGameInfoNet;
 @class CowBoyUserGameInfoNetBuilder;
 @class CrbBillBaseInfoNet;
@@ -648,6 +666,8 @@
 @class SCGetCowBoyRoomTotalReturnsByRoomIdsRspBuilder;
 @class SCGetCowBoyStandByListRsp;
 @class SCGetCowBoyStandByListRspBuilder;
+@class SCGetCowBoyUpperBoardReviewRsp;
+@class SCGetCowBoyUpperBoardReviewRspBuilder;
 @class SCGetCrbBillInfoByBillIDRsp;
 @class SCGetCrbBillInfoByBillIDRspBuilder;
 @class SCGetCrbBillInfoByRoomIDRsp;
@@ -790,6 +810,8 @@
 @class SCResetPwdVerifyCodeEmailRspBuilder;
 @class SCResetPwdVerifyCodeRsp;
 @class SCResetPwdVerifyCodeRspBuilder;
+@class SCResetSecurityCodeRsp;
+@class SCResetSecurityCodeRspBuilder;
 @class SCReturnGameRsp;
 @class SCReturnGameRspBuilder;
 @class SCSearchFriendRsp;
@@ -816,10 +838,16 @@
 @class SCSetGamingMuteRspBuilder;
 @class SCSetPreActionRsp;
 @class SCSetPreActionRspBuilder;
+@class SCSetProtectStatusRsp;
+@class SCSetProtectStatusRspBuilder;
 @class SCSetRaiseAssistantRsp;
 @class SCSetRaiseAssistantRspBuilder;
 @class SCSetRaiseShortcutsRsp;
 @class SCSetRaiseShortcutsRspBuilder;
+@class SCSetSecurityCodeRsp;
+@class SCSetSecurityCodeRspBuilder;
+@class SCSetSecurityStatusRsp;
+@class SCSetSecurityStatusRspBuilder;
 @class SCSetStraddleRsp;
 @class SCSetStraddleRspBuilder;
 @class SCSetTableThemeRsp;
@@ -886,6 +914,8 @@
 @class SCUploadPhoneNumberRspBuilder;
 @class SCUploadSGScoreRsp;
 @class SCUploadSGScoreRspBuilder;
+@class SCUploadSecurityCodeRsp;
+@class SCUploadSecurityCodeRspBuilder;
 @class SCUploadUserCoverRsp;
 @class SCUploadUserCoverRspBuilder;
 @class SCUploadVerifyCodeEmailRsp;
@@ -5261,6 +5291,265 @@ BOOL WIN_STATEIsValidValue(WIN_STATE value);
 - (ERROR_CODE_TYPE) eErrCode;
 - (SCCowboyHorizontalScreenLogRspBuilder*) setEErrCode:(ERROR_CODE_TYPE) value;
 - (SCCowboyHorizontalScreenLogRspBuilder*) clearEErrCode;
+@end
+
+@interface CowBoyResultInfo : PBGeneratedMessage {
+@private
+  BOOL hasLBet_:1;
+  BOOL hasLWin_:1;
+  BOOL hasEBetPosition_:1;
+  SInt64 lBet;
+  SInt64 lWin;
+  BET_POSITION eBetPosition;
+}
+- (BOOL) hasEBetPosition;
+- (BOOL) hasLBet;
+- (BOOL) hasLWin;
+@property (readonly) BET_POSITION eBetPosition;
+@property (readonly) SInt64 lBet;
+@property (readonly) SInt64 lWin;
+
++ (CowBoyResultInfo*) defaultInstance;
+- (CowBoyResultInfo*) defaultInstance;
+
+- (BOOL) isInitialized;
+- (void) writeToCodedOutputStream:(PBCodedOutputStream*) output;
+- (CowBoyResultInfoBuilder*) builder;
++ (CowBoyResultInfoBuilder*) builder;
++ (CowBoyResultInfoBuilder*) builderWithPrototype:(CowBoyResultInfo*) prototype;
+- (CowBoyResultInfoBuilder*) toBuilder;
+
++ (CowBoyResultInfo*) parseFromData:(NSData*) data;
++ (CowBoyResultInfo*) parseFromData:(NSData*) data extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
++ (CowBoyResultInfo*) parseFromInputStream:(NSInputStream*) input;
++ (CowBoyResultInfo*) parseFromInputStream:(NSInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
++ (CowBoyResultInfo*) parseFromCodedInputStream:(PBCodedInputStream*) input;
++ (CowBoyResultInfo*) parseFromCodedInputStream:(PBCodedInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
+@end
+
+@interface CowBoyResultInfoBuilder : PBGeneratedMessageBuilder {
+@private
+  CowBoyResultInfo* result;
+}
+
+- (CowBoyResultInfo*) defaultInstance;
+
+- (CowBoyResultInfoBuilder*) clear;
+- (CowBoyResultInfoBuilder*) clone;
+
+- (CowBoyResultInfo*) build;
+- (CowBoyResultInfo*) buildPartial;
+
+- (CowBoyResultInfoBuilder*) mergeFrom:(CowBoyResultInfo*) other;
+- (CowBoyResultInfoBuilder*) mergeFromCodedInputStream:(PBCodedInputStream*) input;
+- (CowBoyResultInfoBuilder*) mergeFromCodedInputStream:(PBCodedInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
+
+- (BOOL) hasEBetPosition;
+- (BET_POSITION) eBetPosition;
+- (CowBoyResultInfoBuilder*) setEBetPosition:(BET_POSITION) value;
+- (CowBoyResultInfoBuilder*) clearEBetPosition;
+
+- (BOOL) hasLBet;
+- (SInt64) lBet;
+- (CowBoyResultInfoBuilder*) setLBet:(SInt64) value;
+- (CowBoyResultInfoBuilder*) clearLBet;
+
+- (BOOL) hasLWin;
+- (SInt64) lWin;
+- (CowBoyResultInfoBuilder*) setLWin:(SInt64) value;
+- (CowBoyResultInfoBuilder*) clearLWin;
+@end
+
+@interface CSGetCowBoyUpperBoardReview : PBGeneratedMessage {
+@private
+  BOOL hasUuid_:1;
+  BOOL hasLGameRoomId_:1;
+  BOOL hasLHandId_:1;
+  SInt64 uuid;
+  SInt64 lGameRoomId;
+  SInt64 lHandId;
+}
+- (BOOL) hasUuid;
+- (BOOL) hasLGameRoomId;
+- (BOOL) hasLHandId;
+@property (readonly) SInt64 uuid;
+@property (readonly) SInt64 lGameRoomId;
+@property (readonly) SInt64 lHandId;
+
++ (CSGetCowBoyUpperBoardReview*) defaultInstance;
+- (CSGetCowBoyUpperBoardReview*) defaultInstance;
+
+- (BOOL) isInitialized;
+- (void) writeToCodedOutputStream:(PBCodedOutputStream*) output;
+- (CSGetCowBoyUpperBoardReviewBuilder*) builder;
++ (CSGetCowBoyUpperBoardReviewBuilder*) builder;
++ (CSGetCowBoyUpperBoardReviewBuilder*) builderWithPrototype:(CSGetCowBoyUpperBoardReview*) prototype;
+- (CSGetCowBoyUpperBoardReviewBuilder*) toBuilder;
+
++ (CSGetCowBoyUpperBoardReview*) parseFromData:(NSData*) data;
++ (CSGetCowBoyUpperBoardReview*) parseFromData:(NSData*) data extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
++ (CSGetCowBoyUpperBoardReview*) parseFromInputStream:(NSInputStream*) input;
++ (CSGetCowBoyUpperBoardReview*) parseFromInputStream:(NSInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
++ (CSGetCowBoyUpperBoardReview*) parseFromCodedInputStream:(PBCodedInputStream*) input;
++ (CSGetCowBoyUpperBoardReview*) parseFromCodedInputStream:(PBCodedInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
+@end
+
+@interface CSGetCowBoyUpperBoardReviewBuilder : PBGeneratedMessageBuilder {
+@private
+  CSGetCowBoyUpperBoardReview* result;
+}
+
+- (CSGetCowBoyUpperBoardReview*) defaultInstance;
+
+- (CSGetCowBoyUpperBoardReviewBuilder*) clear;
+- (CSGetCowBoyUpperBoardReviewBuilder*) clone;
+
+- (CSGetCowBoyUpperBoardReview*) build;
+- (CSGetCowBoyUpperBoardReview*) buildPartial;
+
+- (CSGetCowBoyUpperBoardReviewBuilder*) mergeFrom:(CSGetCowBoyUpperBoardReview*) other;
+- (CSGetCowBoyUpperBoardReviewBuilder*) mergeFromCodedInputStream:(PBCodedInputStream*) input;
+- (CSGetCowBoyUpperBoardReviewBuilder*) mergeFromCodedInputStream:(PBCodedInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
+
+- (BOOL) hasUuid;
+- (SInt64) uuid;
+- (CSGetCowBoyUpperBoardReviewBuilder*) setUuid:(SInt64) value;
+- (CSGetCowBoyUpperBoardReviewBuilder*) clearUuid;
+
+- (BOOL) hasLGameRoomId;
+- (SInt64) lGameRoomId;
+- (CSGetCowBoyUpperBoardReviewBuilder*) setLGameRoomId:(SInt64) value;
+- (CSGetCowBoyUpperBoardReviewBuilder*) clearLGameRoomId;
+
+- (BOOL) hasLHandId;
+- (SInt64) lHandId;
+- (CSGetCowBoyUpperBoardReviewBuilder*) setLHandId:(SInt64) value;
+- (CSGetCowBoyUpperBoardReviewBuilder*) clearLHandId;
+@end
+
+@interface SCGetCowBoyUpperBoardReviewRsp : PBGeneratedMessage {
+@private
+  BOOL hasLGameRoomId_:1;
+  BOOL hasLTotalBet_:1;
+  BOOL hasLTotalWin_:1;
+  BOOL hasEErrCode_:1;
+  SInt64 lGameRoomId;
+  SInt64 lTotalBet;
+  SInt64 lTotalWin;
+  ERROR_CODE_TYPE eErrCode;
+  PBAppendableArray * vTableCardsArray;
+  PBAppendableArray * vCowBoyCardsArray;
+  PBAppendableArray * vCowCardsArray;
+  NSMutableArray * vCowBoyResultInfoArray;
+  PBAppendableArray * vWinBetPositionArray;
+}
+- (BOOL) hasEErrCode;
+- (BOOL) hasLGameRoomId;
+- (BOOL) hasLTotalBet;
+- (BOOL) hasLTotalWin;
+@property (readonly) ERROR_CODE_TYPE eErrCode;
+@property (readonly) SInt64 lGameRoomId;
+@property (readonly, strong) PBArray * vTableCards;
+@property (readonly, strong) PBArray * vCowBoyCards;
+@property (readonly, strong) PBArray * vCowCards;
+@property (readonly, strong) PBArray * vWinBetPosition;
+@property (readonly, strong) NSArray * vCowBoyResultInfo;
+@property (readonly) SInt64 lTotalBet;
+@property (readonly) SInt64 lTotalWin;
+- (SInt32)vTableCardsAtIndex:(NSUInteger)index;
+- (SInt32)vCowBoyCardsAtIndex:(NSUInteger)index;
+- (SInt32)vCowCardsAtIndex:(NSUInteger)index;
+- (BET_POSITION)vWinBetPositionAtIndex:(NSUInteger)index;
+- (CowBoyResultInfo*)vCowBoyResultInfoAtIndex:(NSUInteger)index;
+
++ (SCGetCowBoyUpperBoardReviewRsp*) defaultInstance;
+- (SCGetCowBoyUpperBoardReviewRsp*) defaultInstance;
+
+- (BOOL) isInitialized;
+- (void) writeToCodedOutputStream:(PBCodedOutputStream*) output;
+- (SCGetCowBoyUpperBoardReviewRspBuilder*) builder;
++ (SCGetCowBoyUpperBoardReviewRspBuilder*) builder;
++ (SCGetCowBoyUpperBoardReviewRspBuilder*) builderWithPrototype:(SCGetCowBoyUpperBoardReviewRsp*) prototype;
+- (SCGetCowBoyUpperBoardReviewRspBuilder*) toBuilder;
+
++ (SCGetCowBoyUpperBoardReviewRsp*) parseFromData:(NSData*) data;
++ (SCGetCowBoyUpperBoardReviewRsp*) parseFromData:(NSData*) data extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
++ (SCGetCowBoyUpperBoardReviewRsp*) parseFromInputStream:(NSInputStream*) input;
++ (SCGetCowBoyUpperBoardReviewRsp*) parseFromInputStream:(NSInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
++ (SCGetCowBoyUpperBoardReviewRsp*) parseFromCodedInputStream:(PBCodedInputStream*) input;
++ (SCGetCowBoyUpperBoardReviewRsp*) parseFromCodedInputStream:(PBCodedInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
+@end
+
+@interface SCGetCowBoyUpperBoardReviewRspBuilder : PBGeneratedMessageBuilder {
+@private
+  SCGetCowBoyUpperBoardReviewRsp* result;
+}
+
+- (SCGetCowBoyUpperBoardReviewRsp*) defaultInstance;
+
+- (SCGetCowBoyUpperBoardReviewRspBuilder*) clear;
+- (SCGetCowBoyUpperBoardReviewRspBuilder*) clone;
+
+- (SCGetCowBoyUpperBoardReviewRsp*) build;
+- (SCGetCowBoyUpperBoardReviewRsp*) buildPartial;
+
+- (SCGetCowBoyUpperBoardReviewRspBuilder*) mergeFrom:(SCGetCowBoyUpperBoardReviewRsp*) other;
+- (SCGetCowBoyUpperBoardReviewRspBuilder*) mergeFromCodedInputStream:(PBCodedInputStream*) input;
+- (SCGetCowBoyUpperBoardReviewRspBuilder*) mergeFromCodedInputStream:(PBCodedInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
+
+- (BOOL) hasEErrCode;
+- (ERROR_CODE_TYPE) eErrCode;
+- (SCGetCowBoyUpperBoardReviewRspBuilder*) setEErrCode:(ERROR_CODE_TYPE) value;
+- (SCGetCowBoyUpperBoardReviewRspBuilder*) clearEErrCode;
+
+- (BOOL) hasLGameRoomId;
+- (SInt64) lGameRoomId;
+- (SCGetCowBoyUpperBoardReviewRspBuilder*) setLGameRoomId:(SInt64) value;
+- (SCGetCowBoyUpperBoardReviewRspBuilder*) clearLGameRoomId;
+
+- (PBAppendableArray *)vTableCards;
+- (SInt32)vTableCardsAtIndex:(NSUInteger)index;
+- (SCGetCowBoyUpperBoardReviewRspBuilder *)addVTableCards:(SInt32)value;
+- (SCGetCowBoyUpperBoardReviewRspBuilder *)setVTableCardsArray:(NSArray *)array;
+- (SCGetCowBoyUpperBoardReviewRspBuilder *)setVTableCardsValues:(const SInt32 *)values count:(NSUInteger)count;
+- (SCGetCowBoyUpperBoardReviewRspBuilder *)clearVTableCards;
+
+- (PBAppendableArray *)vCowBoyCards;
+- (SInt32)vCowBoyCardsAtIndex:(NSUInteger)index;
+- (SCGetCowBoyUpperBoardReviewRspBuilder *)addVCowBoyCards:(SInt32)value;
+- (SCGetCowBoyUpperBoardReviewRspBuilder *)setVCowBoyCardsArray:(NSArray *)array;
+- (SCGetCowBoyUpperBoardReviewRspBuilder *)setVCowBoyCardsValues:(const SInt32 *)values count:(NSUInteger)count;
+- (SCGetCowBoyUpperBoardReviewRspBuilder *)clearVCowBoyCards;
+
+- (PBAppendableArray *)vCowCards;
+- (SInt32)vCowCardsAtIndex:(NSUInteger)index;
+- (SCGetCowBoyUpperBoardReviewRspBuilder *)addVCowCards:(SInt32)value;
+- (SCGetCowBoyUpperBoardReviewRspBuilder *)setVCowCardsArray:(NSArray *)array;
+- (SCGetCowBoyUpperBoardReviewRspBuilder *)setVCowCardsValues:(const SInt32 *)values count:(NSUInteger)count;
+- (SCGetCowBoyUpperBoardReviewRspBuilder *)clearVCowCards;
+
+- (PBAppendableArray *)vWinBetPosition;
+- (BET_POSITION)vWinBetPositionAtIndex:(NSUInteger)index;
+- (SCGetCowBoyUpperBoardReviewRspBuilder *)addVWinBetPosition:(BET_POSITION)value;
+- (SCGetCowBoyUpperBoardReviewRspBuilder *)setVWinBetPositionArray:(NSArray *)array;
+- (SCGetCowBoyUpperBoardReviewRspBuilder *)setVWinBetPositionValues:(const BET_POSITION *)values count:(NSUInteger)count;
+- (SCGetCowBoyUpperBoardReviewRspBuilder *)clearVWinBetPosition;
+
+- (NSMutableArray *)vCowBoyResultInfo;
+- (CowBoyResultInfo*)vCowBoyResultInfoAtIndex:(NSUInteger)index;
+- (SCGetCowBoyUpperBoardReviewRspBuilder *)addVCowBoyResultInfo:(CowBoyResultInfo*)value;
+- (SCGetCowBoyUpperBoardReviewRspBuilder *)setVCowBoyResultInfoArray:(NSArray *)array;
+- (SCGetCowBoyUpperBoardReviewRspBuilder *)clearVCowBoyResultInfo;
+
+- (BOOL) hasLTotalBet;
+- (SInt64) lTotalBet;
+- (SCGetCowBoyUpperBoardReviewRspBuilder*) setLTotalBet:(SInt64) value;
+- (SCGetCowBoyUpperBoardReviewRspBuilder*) clearLTotalBet;
+
+- (BOOL) hasLTotalWin;
+- (SInt64) lTotalWin;
+- (SCGetCowBoyUpperBoardReviewRspBuilder*) setLTotalWin:(SInt64) value;
+- (SCGetCowBoyUpperBoardReviewRspBuilder*) clearLTotalWin;
 @end
 
 

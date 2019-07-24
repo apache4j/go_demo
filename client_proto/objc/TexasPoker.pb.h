@@ -228,6 +228,12 @@
 @class CSResetPwdVerifyCodeBuilder;
 @class CSResetPwdVerifyCodeEmail;
 @class CSResetPwdVerifyCodeEmailBuilder;
+@class CSResetSecurityCode;
+@class CSResetSecurityCodeBuilder;
+@class CSResetSecurityVerifyCode;
+@class CSResetSecurityVerifyCodeBuilder;
+@class CSResetSecurityVerifyCodeRsp;
+@class CSResetSecurityVerifyCodeRspBuilder;
 @class CSReturnGame;
 @class CSReturnGameBuilder;
 @class CSSearchFriend;
@@ -254,10 +260,16 @@
 @class CSSetGamingMuteBuilder;
 @class CSSetPreAction;
 @class CSSetPreActionBuilder;
+@class CSSetProtectStatus;
+@class CSSetProtectStatusBuilder;
 @class CSSetRaiseAssistant;
 @class CSSetRaiseAssistantBuilder;
 @class CSSetRaiseShortcuts;
 @class CSSetRaiseShortcutsBuilder;
+@class CSSetSecurityCode;
+@class CSSetSecurityCodeBuilder;
+@class CSSetSecurityStatus;
+@class CSSetSecurityStatusBuilder;
 @class CSSetStraddle;
 @class CSSetStraddleBuilder;
 @class CSSetTableTheme;
@@ -318,6 +330,8 @@
 @class CSUploadPhoneNumberBuilder;
 @class CSUploadSGScore;
 @class CSUploadSGScoreBuilder;
+@class CSUploadSecurityCode;
+@class CSUploadSecurityCodeBuilder;
 @class CSUploadUserCover;
 @class CSUploadUserCoverBuilder;
 @class CSUploadVerifyCode;
@@ -688,6 +702,8 @@
 @class SCResetPwdVerifyCodeEmailRspBuilder;
 @class SCResetPwdVerifyCodeRsp;
 @class SCResetPwdVerifyCodeRspBuilder;
+@class SCResetSecurityCodeRsp;
+@class SCResetSecurityCodeRspBuilder;
 @class SCReturnGameRsp;
 @class SCReturnGameRspBuilder;
 @class SCSearchFriendRsp;
@@ -714,10 +730,16 @@
 @class SCSetGamingMuteRspBuilder;
 @class SCSetPreActionRsp;
 @class SCSetPreActionRspBuilder;
+@class SCSetProtectStatusRsp;
+@class SCSetProtectStatusRspBuilder;
 @class SCSetRaiseAssistantRsp;
 @class SCSetRaiseAssistantRspBuilder;
 @class SCSetRaiseShortcutsRsp;
 @class SCSetRaiseShortcutsRspBuilder;
+@class SCSetSecurityCodeRsp;
+@class SCSetSecurityCodeRspBuilder;
+@class SCSetSecurityStatusRsp;
+@class SCSetSecurityStatusRspBuilder;
 @class SCSetStraddleRsp;
 @class SCSetStraddleRspBuilder;
 @class SCSetTableThemeRsp;
@@ -778,6 +800,8 @@
 @class SCUploadPhoneNumberRspBuilder;
 @class SCUploadSGScoreRsp;
 @class SCUploadSGScoreRspBuilder;
+@class SCUploadSecurityCodeRsp;
+@class SCUploadSecurityCodeRspBuilder;
 @class SCUploadUserCoverRsp;
 @class SCUploadUserCoverRspBuilder;
 @class SCUploadVerifyCodeEmailRsp;
@@ -23154,6 +23178,675 @@ BOOL INSURANCE_STATUSIsValidValue(INSURANCE_STATUS value);
 - (SInt64) lCoin;
 - (SCPushClubMessageRspBuilder*) setLCoin:(SInt64) value;
 - (SCPushClubMessageRspBuilder*) clearLCoin;
+@end
+
+@interface CSSetProtectStatus : PBGeneratedMessage {
+@private
+  BOOL hasUuid_:1;
+  BOOL hasIStatus_:1;
+  SInt64 uuid;
+  SInt32 iStatus;
+}
+- (BOOL) hasUuid;
+- (BOOL) hasIStatus;
+@property (readonly) SInt64 uuid;
+@property (readonly) SInt32 iStatus;
+
++ (CSSetProtectStatus*) defaultInstance;
+- (CSSetProtectStatus*) defaultInstance;
+
+- (BOOL) isInitialized;
+- (void) writeToCodedOutputStream:(PBCodedOutputStream*) output;
+- (CSSetProtectStatusBuilder*) builder;
++ (CSSetProtectStatusBuilder*) builder;
++ (CSSetProtectStatusBuilder*) builderWithPrototype:(CSSetProtectStatus*) prototype;
+- (CSSetProtectStatusBuilder*) toBuilder;
+
++ (CSSetProtectStatus*) parseFromData:(NSData*) data;
++ (CSSetProtectStatus*) parseFromData:(NSData*) data extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
++ (CSSetProtectStatus*) parseFromInputStream:(NSInputStream*) input;
++ (CSSetProtectStatus*) parseFromInputStream:(NSInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
++ (CSSetProtectStatus*) parseFromCodedInputStream:(PBCodedInputStream*) input;
++ (CSSetProtectStatus*) parseFromCodedInputStream:(PBCodedInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
+@end
+
+@interface CSSetProtectStatusBuilder : PBGeneratedMessageBuilder {
+@private
+  CSSetProtectStatus* result;
+}
+
+- (CSSetProtectStatus*) defaultInstance;
+
+- (CSSetProtectStatusBuilder*) clear;
+- (CSSetProtectStatusBuilder*) clone;
+
+- (CSSetProtectStatus*) build;
+- (CSSetProtectStatus*) buildPartial;
+
+- (CSSetProtectStatusBuilder*) mergeFrom:(CSSetProtectStatus*) other;
+- (CSSetProtectStatusBuilder*) mergeFromCodedInputStream:(PBCodedInputStream*) input;
+- (CSSetProtectStatusBuilder*) mergeFromCodedInputStream:(PBCodedInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
+
+- (BOOL) hasUuid;
+- (SInt64) uuid;
+- (CSSetProtectStatusBuilder*) setUuid:(SInt64) value;
+- (CSSetProtectStatusBuilder*) clearUuid;
+
+- (BOOL) hasIStatus;
+- (SInt32) iStatus;
+- (CSSetProtectStatusBuilder*) setIStatus:(SInt32) value;
+- (CSSetProtectStatusBuilder*) clearIStatus;
+@end
+
+@interface SCSetProtectStatusRsp : PBGeneratedMessage {
+@private
+  BOOL hasEErrCode_:1;
+  ERROR_CODE_TYPE eErrCode;
+}
+- (BOOL) hasEErrCode;
+@property (readonly) ERROR_CODE_TYPE eErrCode;
+
++ (SCSetProtectStatusRsp*) defaultInstance;
+- (SCSetProtectStatusRsp*) defaultInstance;
+
+- (BOOL) isInitialized;
+- (void) writeToCodedOutputStream:(PBCodedOutputStream*) output;
+- (SCSetProtectStatusRspBuilder*) builder;
++ (SCSetProtectStatusRspBuilder*) builder;
++ (SCSetProtectStatusRspBuilder*) builderWithPrototype:(SCSetProtectStatusRsp*) prototype;
+- (SCSetProtectStatusRspBuilder*) toBuilder;
+
++ (SCSetProtectStatusRsp*) parseFromData:(NSData*) data;
++ (SCSetProtectStatusRsp*) parseFromData:(NSData*) data extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
++ (SCSetProtectStatusRsp*) parseFromInputStream:(NSInputStream*) input;
++ (SCSetProtectStatusRsp*) parseFromInputStream:(NSInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
++ (SCSetProtectStatusRsp*) parseFromCodedInputStream:(PBCodedInputStream*) input;
++ (SCSetProtectStatusRsp*) parseFromCodedInputStream:(PBCodedInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
+@end
+
+@interface SCSetProtectStatusRspBuilder : PBGeneratedMessageBuilder {
+@private
+  SCSetProtectStatusRsp* result;
+}
+
+- (SCSetProtectStatusRsp*) defaultInstance;
+
+- (SCSetProtectStatusRspBuilder*) clear;
+- (SCSetProtectStatusRspBuilder*) clone;
+
+- (SCSetProtectStatusRsp*) build;
+- (SCSetProtectStatusRsp*) buildPartial;
+
+- (SCSetProtectStatusRspBuilder*) mergeFrom:(SCSetProtectStatusRsp*) other;
+- (SCSetProtectStatusRspBuilder*) mergeFromCodedInputStream:(PBCodedInputStream*) input;
+- (SCSetProtectStatusRspBuilder*) mergeFromCodedInputStream:(PBCodedInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
+
+- (BOOL) hasEErrCode;
+- (ERROR_CODE_TYPE) eErrCode;
+- (SCSetProtectStatusRspBuilder*) setEErrCode:(ERROR_CODE_TYPE) value;
+- (SCSetProtectStatusRspBuilder*) clearEErrCode;
+@end
+
+@interface CSSetSecurityStatus : PBGeneratedMessage {
+@private
+  BOOL hasUuid_:1;
+  BOOL hasIStatus_:1;
+  SInt64 uuid;
+  SInt32 iStatus;
+}
+- (BOOL) hasUuid;
+- (BOOL) hasIStatus;
+@property (readonly) SInt64 uuid;
+@property (readonly) SInt32 iStatus;
+
++ (CSSetSecurityStatus*) defaultInstance;
+- (CSSetSecurityStatus*) defaultInstance;
+
+- (BOOL) isInitialized;
+- (void) writeToCodedOutputStream:(PBCodedOutputStream*) output;
+- (CSSetSecurityStatusBuilder*) builder;
++ (CSSetSecurityStatusBuilder*) builder;
++ (CSSetSecurityStatusBuilder*) builderWithPrototype:(CSSetSecurityStatus*) prototype;
+- (CSSetSecurityStatusBuilder*) toBuilder;
+
++ (CSSetSecurityStatus*) parseFromData:(NSData*) data;
++ (CSSetSecurityStatus*) parseFromData:(NSData*) data extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
++ (CSSetSecurityStatus*) parseFromInputStream:(NSInputStream*) input;
++ (CSSetSecurityStatus*) parseFromInputStream:(NSInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
++ (CSSetSecurityStatus*) parseFromCodedInputStream:(PBCodedInputStream*) input;
++ (CSSetSecurityStatus*) parseFromCodedInputStream:(PBCodedInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
+@end
+
+@interface CSSetSecurityStatusBuilder : PBGeneratedMessageBuilder {
+@private
+  CSSetSecurityStatus* result;
+}
+
+- (CSSetSecurityStatus*) defaultInstance;
+
+- (CSSetSecurityStatusBuilder*) clear;
+- (CSSetSecurityStatusBuilder*) clone;
+
+- (CSSetSecurityStatus*) build;
+- (CSSetSecurityStatus*) buildPartial;
+
+- (CSSetSecurityStatusBuilder*) mergeFrom:(CSSetSecurityStatus*) other;
+- (CSSetSecurityStatusBuilder*) mergeFromCodedInputStream:(PBCodedInputStream*) input;
+- (CSSetSecurityStatusBuilder*) mergeFromCodedInputStream:(PBCodedInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
+
+- (BOOL) hasUuid;
+- (SInt64) uuid;
+- (CSSetSecurityStatusBuilder*) setUuid:(SInt64) value;
+- (CSSetSecurityStatusBuilder*) clearUuid;
+
+- (BOOL) hasIStatus;
+- (SInt32) iStatus;
+- (CSSetSecurityStatusBuilder*) setIStatus:(SInt32) value;
+- (CSSetSecurityStatusBuilder*) clearIStatus;
+@end
+
+@interface SCSetSecurityStatusRsp : PBGeneratedMessage {
+@private
+  BOOL hasIInitSecurityCode_:1;
+  BOOL hasEErrCode_:1;
+  SInt32 iInitSecurityCode;
+  ERROR_CODE_TYPE eErrCode;
+}
+- (BOOL) hasEErrCode;
+- (BOOL) hasIInitSecurityCode;
+@property (readonly) ERROR_CODE_TYPE eErrCode;
+@property (readonly) SInt32 iInitSecurityCode;
+
++ (SCSetSecurityStatusRsp*) defaultInstance;
+- (SCSetSecurityStatusRsp*) defaultInstance;
+
+- (BOOL) isInitialized;
+- (void) writeToCodedOutputStream:(PBCodedOutputStream*) output;
+- (SCSetSecurityStatusRspBuilder*) builder;
++ (SCSetSecurityStatusRspBuilder*) builder;
++ (SCSetSecurityStatusRspBuilder*) builderWithPrototype:(SCSetSecurityStatusRsp*) prototype;
+- (SCSetSecurityStatusRspBuilder*) toBuilder;
+
++ (SCSetSecurityStatusRsp*) parseFromData:(NSData*) data;
++ (SCSetSecurityStatusRsp*) parseFromData:(NSData*) data extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
++ (SCSetSecurityStatusRsp*) parseFromInputStream:(NSInputStream*) input;
++ (SCSetSecurityStatusRsp*) parseFromInputStream:(NSInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
++ (SCSetSecurityStatusRsp*) parseFromCodedInputStream:(PBCodedInputStream*) input;
++ (SCSetSecurityStatusRsp*) parseFromCodedInputStream:(PBCodedInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
+@end
+
+@interface SCSetSecurityStatusRspBuilder : PBGeneratedMessageBuilder {
+@private
+  SCSetSecurityStatusRsp* result;
+}
+
+- (SCSetSecurityStatusRsp*) defaultInstance;
+
+- (SCSetSecurityStatusRspBuilder*) clear;
+- (SCSetSecurityStatusRspBuilder*) clone;
+
+- (SCSetSecurityStatusRsp*) build;
+- (SCSetSecurityStatusRsp*) buildPartial;
+
+- (SCSetSecurityStatusRspBuilder*) mergeFrom:(SCSetSecurityStatusRsp*) other;
+- (SCSetSecurityStatusRspBuilder*) mergeFromCodedInputStream:(PBCodedInputStream*) input;
+- (SCSetSecurityStatusRspBuilder*) mergeFromCodedInputStream:(PBCodedInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
+
+- (BOOL) hasEErrCode;
+- (ERROR_CODE_TYPE) eErrCode;
+- (SCSetSecurityStatusRspBuilder*) setEErrCode:(ERROR_CODE_TYPE) value;
+- (SCSetSecurityStatusRspBuilder*) clearEErrCode;
+
+- (BOOL) hasIInitSecurityCode;
+- (SInt32) iInitSecurityCode;
+- (SCSetSecurityStatusRspBuilder*) setIInitSecurityCode:(SInt32) value;
+- (SCSetSecurityStatusRspBuilder*) clearIInitSecurityCode;
+@end
+
+@interface CSSetSecurityCode : PBGeneratedMessage {
+@private
+  BOOL hasUuid_:1;
+  BOOL hasSCode_:1;
+  SInt64 uuid;
+  NSString* sCode;
+}
+- (BOOL) hasUuid;
+- (BOOL) hasSCode;
+@property (readonly) SInt64 uuid;
+@property (readonly, strong) NSString* sCode;
+
++ (CSSetSecurityCode*) defaultInstance;
+- (CSSetSecurityCode*) defaultInstance;
+
+- (BOOL) isInitialized;
+- (void) writeToCodedOutputStream:(PBCodedOutputStream*) output;
+- (CSSetSecurityCodeBuilder*) builder;
++ (CSSetSecurityCodeBuilder*) builder;
++ (CSSetSecurityCodeBuilder*) builderWithPrototype:(CSSetSecurityCode*) prototype;
+- (CSSetSecurityCodeBuilder*) toBuilder;
+
++ (CSSetSecurityCode*) parseFromData:(NSData*) data;
++ (CSSetSecurityCode*) parseFromData:(NSData*) data extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
++ (CSSetSecurityCode*) parseFromInputStream:(NSInputStream*) input;
++ (CSSetSecurityCode*) parseFromInputStream:(NSInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
++ (CSSetSecurityCode*) parseFromCodedInputStream:(PBCodedInputStream*) input;
++ (CSSetSecurityCode*) parseFromCodedInputStream:(PBCodedInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
+@end
+
+@interface CSSetSecurityCodeBuilder : PBGeneratedMessageBuilder {
+@private
+  CSSetSecurityCode* result;
+}
+
+- (CSSetSecurityCode*) defaultInstance;
+
+- (CSSetSecurityCodeBuilder*) clear;
+- (CSSetSecurityCodeBuilder*) clone;
+
+- (CSSetSecurityCode*) build;
+- (CSSetSecurityCode*) buildPartial;
+
+- (CSSetSecurityCodeBuilder*) mergeFrom:(CSSetSecurityCode*) other;
+- (CSSetSecurityCodeBuilder*) mergeFromCodedInputStream:(PBCodedInputStream*) input;
+- (CSSetSecurityCodeBuilder*) mergeFromCodedInputStream:(PBCodedInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
+
+- (BOOL) hasUuid;
+- (SInt64) uuid;
+- (CSSetSecurityCodeBuilder*) setUuid:(SInt64) value;
+- (CSSetSecurityCodeBuilder*) clearUuid;
+
+- (BOOL) hasSCode;
+- (NSString*) sCode;
+- (CSSetSecurityCodeBuilder*) setSCode:(NSString*) value;
+- (CSSetSecurityCodeBuilder*) clearSCode;
+@end
+
+@interface SCSetSecurityCodeRsp : PBGeneratedMessage {
+@private
+  BOOL hasEErrCode_:1;
+  ERROR_CODE_TYPE eErrCode;
+}
+- (BOOL) hasEErrCode;
+@property (readonly) ERROR_CODE_TYPE eErrCode;
+
++ (SCSetSecurityCodeRsp*) defaultInstance;
+- (SCSetSecurityCodeRsp*) defaultInstance;
+
+- (BOOL) isInitialized;
+- (void) writeToCodedOutputStream:(PBCodedOutputStream*) output;
+- (SCSetSecurityCodeRspBuilder*) builder;
++ (SCSetSecurityCodeRspBuilder*) builder;
++ (SCSetSecurityCodeRspBuilder*) builderWithPrototype:(SCSetSecurityCodeRsp*) prototype;
+- (SCSetSecurityCodeRspBuilder*) toBuilder;
+
++ (SCSetSecurityCodeRsp*) parseFromData:(NSData*) data;
++ (SCSetSecurityCodeRsp*) parseFromData:(NSData*) data extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
++ (SCSetSecurityCodeRsp*) parseFromInputStream:(NSInputStream*) input;
++ (SCSetSecurityCodeRsp*) parseFromInputStream:(NSInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
++ (SCSetSecurityCodeRsp*) parseFromCodedInputStream:(PBCodedInputStream*) input;
++ (SCSetSecurityCodeRsp*) parseFromCodedInputStream:(PBCodedInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
+@end
+
+@interface SCSetSecurityCodeRspBuilder : PBGeneratedMessageBuilder {
+@private
+  SCSetSecurityCodeRsp* result;
+}
+
+- (SCSetSecurityCodeRsp*) defaultInstance;
+
+- (SCSetSecurityCodeRspBuilder*) clear;
+- (SCSetSecurityCodeRspBuilder*) clone;
+
+- (SCSetSecurityCodeRsp*) build;
+- (SCSetSecurityCodeRsp*) buildPartial;
+
+- (SCSetSecurityCodeRspBuilder*) mergeFrom:(SCSetSecurityCodeRsp*) other;
+- (SCSetSecurityCodeRspBuilder*) mergeFromCodedInputStream:(PBCodedInputStream*) input;
+- (SCSetSecurityCodeRspBuilder*) mergeFromCodedInputStream:(PBCodedInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
+
+- (BOOL) hasEErrCode;
+- (ERROR_CODE_TYPE) eErrCode;
+- (SCSetSecurityCodeRspBuilder*) setEErrCode:(ERROR_CODE_TYPE) value;
+- (SCSetSecurityCodeRspBuilder*) clearEErrCode;
+@end
+
+@interface CSResetSecurityCode : PBGeneratedMessage {
+@private
+  BOOL hasUuid_:1;
+  SInt64 uuid;
+}
+- (BOOL) hasUuid;
+@property (readonly) SInt64 uuid;
+
++ (CSResetSecurityCode*) defaultInstance;
+- (CSResetSecurityCode*) defaultInstance;
+
+- (BOOL) isInitialized;
+- (void) writeToCodedOutputStream:(PBCodedOutputStream*) output;
+- (CSResetSecurityCodeBuilder*) builder;
++ (CSResetSecurityCodeBuilder*) builder;
++ (CSResetSecurityCodeBuilder*) builderWithPrototype:(CSResetSecurityCode*) prototype;
+- (CSResetSecurityCodeBuilder*) toBuilder;
+
++ (CSResetSecurityCode*) parseFromData:(NSData*) data;
++ (CSResetSecurityCode*) parseFromData:(NSData*) data extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
++ (CSResetSecurityCode*) parseFromInputStream:(NSInputStream*) input;
++ (CSResetSecurityCode*) parseFromInputStream:(NSInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
++ (CSResetSecurityCode*) parseFromCodedInputStream:(PBCodedInputStream*) input;
++ (CSResetSecurityCode*) parseFromCodedInputStream:(PBCodedInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
+@end
+
+@interface CSResetSecurityCodeBuilder : PBGeneratedMessageBuilder {
+@private
+  CSResetSecurityCode* result;
+}
+
+- (CSResetSecurityCode*) defaultInstance;
+
+- (CSResetSecurityCodeBuilder*) clear;
+- (CSResetSecurityCodeBuilder*) clone;
+
+- (CSResetSecurityCode*) build;
+- (CSResetSecurityCode*) buildPartial;
+
+- (CSResetSecurityCodeBuilder*) mergeFrom:(CSResetSecurityCode*) other;
+- (CSResetSecurityCodeBuilder*) mergeFromCodedInputStream:(PBCodedInputStream*) input;
+- (CSResetSecurityCodeBuilder*) mergeFromCodedInputStream:(PBCodedInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
+
+- (BOOL) hasUuid;
+- (SInt64) uuid;
+- (CSResetSecurityCodeBuilder*) setUuid:(SInt64) value;
+- (CSResetSecurityCodeBuilder*) clearUuid;
+@end
+
+@interface SCResetSecurityCodeRsp : PBGeneratedMessage {
+@private
+  BOOL hasEErrCode_:1;
+  ERROR_CODE_TYPE eErrCode;
+}
+- (BOOL) hasEErrCode;
+@property (readonly) ERROR_CODE_TYPE eErrCode;
+
++ (SCResetSecurityCodeRsp*) defaultInstance;
+- (SCResetSecurityCodeRsp*) defaultInstance;
+
+- (BOOL) isInitialized;
+- (void) writeToCodedOutputStream:(PBCodedOutputStream*) output;
+- (SCResetSecurityCodeRspBuilder*) builder;
++ (SCResetSecurityCodeRspBuilder*) builder;
++ (SCResetSecurityCodeRspBuilder*) builderWithPrototype:(SCResetSecurityCodeRsp*) prototype;
+- (SCResetSecurityCodeRspBuilder*) toBuilder;
+
++ (SCResetSecurityCodeRsp*) parseFromData:(NSData*) data;
++ (SCResetSecurityCodeRsp*) parseFromData:(NSData*) data extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
++ (SCResetSecurityCodeRsp*) parseFromInputStream:(NSInputStream*) input;
++ (SCResetSecurityCodeRsp*) parseFromInputStream:(NSInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
++ (SCResetSecurityCodeRsp*) parseFromCodedInputStream:(PBCodedInputStream*) input;
++ (SCResetSecurityCodeRsp*) parseFromCodedInputStream:(PBCodedInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
+@end
+
+@interface SCResetSecurityCodeRspBuilder : PBGeneratedMessageBuilder {
+@private
+  SCResetSecurityCodeRsp* result;
+}
+
+- (SCResetSecurityCodeRsp*) defaultInstance;
+
+- (SCResetSecurityCodeRspBuilder*) clear;
+- (SCResetSecurityCodeRspBuilder*) clone;
+
+- (SCResetSecurityCodeRsp*) build;
+- (SCResetSecurityCodeRsp*) buildPartial;
+
+- (SCResetSecurityCodeRspBuilder*) mergeFrom:(SCResetSecurityCodeRsp*) other;
+- (SCResetSecurityCodeRspBuilder*) mergeFromCodedInputStream:(PBCodedInputStream*) input;
+- (SCResetSecurityCodeRspBuilder*) mergeFromCodedInputStream:(PBCodedInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
+
+- (BOOL) hasEErrCode;
+- (ERROR_CODE_TYPE) eErrCode;
+- (SCResetSecurityCodeRspBuilder*) setEErrCode:(ERROR_CODE_TYPE) value;
+- (SCResetSecurityCodeRspBuilder*) clearEErrCode;
+@end
+
+@interface CSResetSecurityVerifyCode : PBGeneratedMessage {
+@private
+  BOOL hasUuid_:1;
+  BOOL hasSVerifyCode_:1;
+  SInt64 uuid;
+  NSString* sVerifyCode;
+}
+- (BOOL) hasUuid;
+- (BOOL) hasSVerifyCode;
+@property (readonly) SInt64 uuid;
+@property (readonly, strong) NSString* sVerifyCode;
+
++ (CSResetSecurityVerifyCode*) defaultInstance;
+- (CSResetSecurityVerifyCode*) defaultInstance;
+
+- (BOOL) isInitialized;
+- (void) writeToCodedOutputStream:(PBCodedOutputStream*) output;
+- (CSResetSecurityVerifyCodeBuilder*) builder;
++ (CSResetSecurityVerifyCodeBuilder*) builder;
++ (CSResetSecurityVerifyCodeBuilder*) builderWithPrototype:(CSResetSecurityVerifyCode*) prototype;
+- (CSResetSecurityVerifyCodeBuilder*) toBuilder;
+
++ (CSResetSecurityVerifyCode*) parseFromData:(NSData*) data;
++ (CSResetSecurityVerifyCode*) parseFromData:(NSData*) data extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
++ (CSResetSecurityVerifyCode*) parseFromInputStream:(NSInputStream*) input;
++ (CSResetSecurityVerifyCode*) parseFromInputStream:(NSInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
++ (CSResetSecurityVerifyCode*) parseFromCodedInputStream:(PBCodedInputStream*) input;
++ (CSResetSecurityVerifyCode*) parseFromCodedInputStream:(PBCodedInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
+@end
+
+@interface CSResetSecurityVerifyCodeBuilder : PBGeneratedMessageBuilder {
+@private
+  CSResetSecurityVerifyCode* result;
+}
+
+- (CSResetSecurityVerifyCode*) defaultInstance;
+
+- (CSResetSecurityVerifyCodeBuilder*) clear;
+- (CSResetSecurityVerifyCodeBuilder*) clone;
+
+- (CSResetSecurityVerifyCode*) build;
+- (CSResetSecurityVerifyCode*) buildPartial;
+
+- (CSResetSecurityVerifyCodeBuilder*) mergeFrom:(CSResetSecurityVerifyCode*) other;
+- (CSResetSecurityVerifyCodeBuilder*) mergeFromCodedInputStream:(PBCodedInputStream*) input;
+- (CSResetSecurityVerifyCodeBuilder*) mergeFromCodedInputStream:(PBCodedInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
+
+- (BOOL) hasUuid;
+- (SInt64) uuid;
+- (CSResetSecurityVerifyCodeBuilder*) setUuid:(SInt64) value;
+- (CSResetSecurityVerifyCodeBuilder*) clearUuid;
+
+- (BOOL) hasSVerifyCode;
+- (NSString*) sVerifyCode;
+- (CSResetSecurityVerifyCodeBuilder*) setSVerifyCode:(NSString*) value;
+- (CSResetSecurityVerifyCodeBuilder*) clearSVerifyCode;
+@end
+
+@interface CSResetSecurityVerifyCodeRsp : PBGeneratedMessage {
+@private
+  BOOL hasEErrCode_:1;
+  ERROR_CODE_TYPE eErrCode;
+}
+- (BOOL) hasEErrCode;
+@property (readonly) ERROR_CODE_TYPE eErrCode;
+
++ (CSResetSecurityVerifyCodeRsp*) defaultInstance;
+- (CSResetSecurityVerifyCodeRsp*) defaultInstance;
+
+- (BOOL) isInitialized;
+- (void) writeToCodedOutputStream:(PBCodedOutputStream*) output;
+- (CSResetSecurityVerifyCodeRspBuilder*) builder;
++ (CSResetSecurityVerifyCodeRspBuilder*) builder;
++ (CSResetSecurityVerifyCodeRspBuilder*) builderWithPrototype:(CSResetSecurityVerifyCodeRsp*) prototype;
+- (CSResetSecurityVerifyCodeRspBuilder*) toBuilder;
+
++ (CSResetSecurityVerifyCodeRsp*) parseFromData:(NSData*) data;
++ (CSResetSecurityVerifyCodeRsp*) parseFromData:(NSData*) data extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
++ (CSResetSecurityVerifyCodeRsp*) parseFromInputStream:(NSInputStream*) input;
++ (CSResetSecurityVerifyCodeRsp*) parseFromInputStream:(NSInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
++ (CSResetSecurityVerifyCodeRsp*) parseFromCodedInputStream:(PBCodedInputStream*) input;
++ (CSResetSecurityVerifyCodeRsp*) parseFromCodedInputStream:(PBCodedInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
+@end
+
+@interface CSResetSecurityVerifyCodeRspBuilder : PBGeneratedMessageBuilder {
+@private
+  CSResetSecurityVerifyCodeRsp* result;
+}
+
+- (CSResetSecurityVerifyCodeRsp*) defaultInstance;
+
+- (CSResetSecurityVerifyCodeRspBuilder*) clear;
+- (CSResetSecurityVerifyCodeRspBuilder*) clone;
+
+- (CSResetSecurityVerifyCodeRsp*) build;
+- (CSResetSecurityVerifyCodeRsp*) buildPartial;
+
+- (CSResetSecurityVerifyCodeRspBuilder*) mergeFrom:(CSResetSecurityVerifyCodeRsp*) other;
+- (CSResetSecurityVerifyCodeRspBuilder*) mergeFromCodedInputStream:(PBCodedInputStream*) input;
+- (CSResetSecurityVerifyCodeRspBuilder*) mergeFromCodedInputStream:(PBCodedInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
+
+- (BOOL) hasEErrCode;
+- (ERROR_CODE_TYPE) eErrCode;
+- (CSResetSecurityVerifyCodeRspBuilder*) setEErrCode:(ERROR_CODE_TYPE) value;
+- (CSResetSecurityVerifyCodeRspBuilder*) clearEErrCode;
+@end
+
+@interface CSUploadSecurityCode : PBGeneratedMessage {
+@private
+  BOOL hasUuid_:1;
+  BOOL hasSecurityCode_:1;
+  SInt64 uuid;
+  NSString* securityCode;
+}
+- (BOOL) hasUuid;
+- (BOOL) hasSecurityCode;
+@property (readonly) SInt64 uuid;
+@property (readonly, strong) NSString* securityCode;
+
++ (CSUploadSecurityCode*) defaultInstance;
+- (CSUploadSecurityCode*) defaultInstance;
+
+- (BOOL) isInitialized;
+- (void) writeToCodedOutputStream:(PBCodedOutputStream*) output;
+- (CSUploadSecurityCodeBuilder*) builder;
++ (CSUploadSecurityCodeBuilder*) builder;
++ (CSUploadSecurityCodeBuilder*) builderWithPrototype:(CSUploadSecurityCode*) prototype;
+- (CSUploadSecurityCodeBuilder*) toBuilder;
+
++ (CSUploadSecurityCode*) parseFromData:(NSData*) data;
++ (CSUploadSecurityCode*) parseFromData:(NSData*) data extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
++ (CSUploadSecurityCode*) parseFromInputStream:(NSInputStream*) input;
++ (CSUploadSecurityCode*) parseFromInputStream:(NSInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
++ (CSUploadSecurityCode*) parseFromCodedInputStream:(PBCodedInputStream*) input;
++ (CSUploadSecurityCode*) parseFromCodedInputStream:(PBCodedInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
+@end
+
+@interface CSUploadSecurityCodeBuilder : PBGeneratedMessageBuilder {
+@private
+  CSUploadSecurityCode* result;
+}
+
+- (CSUploadSecurityCode*) defaultInstance;
+
+- (CSUploadSecurityCodeBuilder*) clear;
+- (CSUploadSecurityCodeBuilder*) clone;
+
+- (CSUploadSecurityCode*) build;
+- (CSUploadSecurityCode*) buildPartial;
+
+- (CSUploadSecurityCodeBuilder*) mergeFrom:(CSUploadSecurityCode*) other;
+- (CSUploadSecurityCodeBuilder*) mergeFromCodedInputStream:(PBCodedInputStream*) input;
+- (CSUploadSecurityCodeBuilder*) mergeFromCodedInputStream:(PBCodedInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
+
+- (BOOL) hasUuid;
+- (SInt64) uuid;
+- (CSUploadSecurityCodeBuilder*) setUuid:(SInt64) value;
+- (CSUploadSecurityCodeBuilder*) clearUuid;
+
+- (BOOL) hasSecurityCode;
+- (NSString*) securityCode;
+- (CSUploadSecurityCodeBuilder*) setSecurityCode:(NSString*) value;
+- (CSUploadSecurityCodeBuilder*) clearSecurityCode;
+@end
+
+@interface SCUploadSecurityCodeRsp : PBGeneratedMessage {
+@private
+  BOOL hasLRetryTime_:1;
+  BOOL hasIErrortimes_:1;
+  BOOL hasIRemaintimes_:1;
+  BOOL hasEErrCode_:1;
+  SInt64 lRetryTime;
+  SInt32 iErrortimes;
+  SInt32 iRemaintimes;
+  ERROR_CODE_TYPE eErrCode;
+}
+- (BOOL) hasEErrCode;
+- (BOOL) hasIErrortimes;
+- (BOOL) hasIRemaintimes;
+- (BOOL) hasLRetryTime;
+@property (readonly) ERROR_CODE_TYPE eErrCode;
+@property (readonly) SInt32 iErrortimes;
+@property (readonly) SInt32 iRemaintimes;
+@property (readonly) SInt64 lRetryTime;
+
++ (SCUploadSecurityCodeRsp*) defaultInstance;
+- (SCUploadSecurityCodeRsp*) defaultInstance;
+
+- (BOOL) isInitialized;
+- (void) writeToCodedOutputStream:(PBCodedOutputStream*) output;
+- (SCUploadSecurityCodeRspBuilder*) builder;
++ (SCUploadSecurityCodeRspBuilder*) builder;
++ (SCUploadSecurityCodeRspBuilder*) builderWithPrototype:(SCUploadSecurityCodeRsp*) prototype;
+- (SCUploadSecurityCodeRspBuilder*) toBuilder;
+
++ (SCUploadSecurityCodeRsp*) parseFromData:(NSData*) data;
++ (SCUploadSecurityCodeRsp*) parseFromData:(NSData*) data extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
++ (SCUploadSecurityCodeRsp*) parseFromInputStream:(NSInputStream*) input;
++ (SCUploadSecurityCodeRsp*) parseFromInputStream:(NSInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
++ (SCUploadSecurityCodeRsp*) parseFromCodedInputStream:(PBCodedInputStream*) input;
++ (SCUploadSecurityCodeRsp*) parseFromCodedInputStream:(PBCodedInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
+@end
+
+@interface SCUploadSecurityCodeRspBuilder : PBGeneratedMessageBuilder {
+@private
+  SCUploadSecurityCodeRsp* result;
+}
+
+- (SCUploadSecurityCodeRsp*) defaultInstance;
+
+- (SCUploadSecurityCodeRspBuilder*) clear;
+- (SCUploadSecurityCodeRspBuilder*) clone;
+
+- (SCUploadSecurityCodeRsp*) build;
+- (SCUploadSecurityCodeRsp*) buildPartial;
+
+- (SCUploadSecurityCodeRspBuilder*) mergeFrom:(SCUploadSecurityCodeRsp*) other;
+- (SCUploadSecurityCodeRspBuilder*) mergeFromCodedInputStream:(PBCodedInputStream*) input;
+- (SCUploadSecurityCodeRspBuilder*) mergeFromCodedInputStream:(PBCodedInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
+
+- (BOOL) hasEErrCode;
+- (ERROR_CODE_TYPE) eErrCode;
+- (SCUploadSecurityCodeRspBuilder*) setEErrCode:(ERROR_CODE_TYPE) value;
+- (SCUploadSecurityCodeRspBuilder*) clearEErrCode;
+
+- (BOOL) hasIErrortimes;
+- (SInt32) iErrortimes;
+- (SCUploadSecurityCodeRspBuilder*) setIErrortimes:(SInt32) value;
+- (SCUploadSecurityCodeRspBuilder*) clearIErrortimes;
+
+- (BOOL) hasIRemaintimes;
+- (SInt32) iRemaintimes;
+- (SCUploadSecurityCodeRspBuilder*) setIRemaintimes:(SInt32) value;
+- (SCUploadSecurityCodeRspBuilder*) clearIRemaintimes;
+
+- (BOOL) hasLRetryTime;
+- (SInt64) lRetryTime;
+- (SCUploadSecurityCodeRspBuilder*) setLRetryTime:(SInt64) value;
+- (SCUploadSecurityCodeRspBuilder*) clearLRetryTime;
 @end
 
 

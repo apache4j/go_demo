@@ -368,6 +368,24 @@ message RemoveCMSClubUserLimitRedResponse{
     required int64 lClubId = 2;                                     // 俱乐部ID
 }
 
+// 获取上局回顾信息
+message GetCowBoyUpperBoardReviewRequest{
+    required int64 uuid = 1;                                           //用户的uuid
+    required int64 lGameRoomID = 2;                                    //牌局id
+    required int64 lHandID = 3;                                        //手数id
+}
+message GetCowBoyUpperBoardReviewResponse{
+    required ERROR_CODE_TYPE eErrCode=1;
+    optional int64 lGameRoomID = 2;                                    //牌局id
+    repeated int32 vTableCards = 3;                                    //牌桌上的牌， -1 代表没有
+    repeated int32 vCowBoyCards = 4;                                   //牛仔的手牌， -1 代表没有
+    repeated int32 vCowCards = 5;                                      //牛的手牌 ， -1 代表没有
+    repeated BET_POSITION vWinBetPosition = 6;                         //当手命中区域
+    repeated CowBoyResultInfo vCowBoyResultInfo = 7;                   //玩家结算详细信息
+    optional int64 lTotalBet = 8;                                      //总下注额
+    optional int64 lTotalWin = 9;                                      //总赢取
+}
+
 service CowBoyGameService {
     // 创建房间
     rpc createCowBoyGameRoom(CreateCowBoyGameRoomRequest) returns (CreateCowBoyGameRoomResponse);
@@ -413,6 +431,8 @@ service CowBoyGameService {
     rpc getCowBoyRoadMap(GetCowBoyRoadMapRequest) returns (GetCowBoyRoadMapResponse);
     // 依据牌局ID查询牌局赔付总额
     rpc getTotalReturnsByRoomIds(GetTotalReturnsByRoomIdsRequest) returns (GetTotalReturnsByRoomIdsResponse);
+    // 获取上局回顾信息
+    rpc getCowBoyUpperBoardReview(GetCowBoyUpperBoardReviewRequest) returns (GetCowBoyUpperBoardReviewResponse);
 
 
     // CMS设置俱乐部特定限红

@@ -894,6 +894,8 @@ static BannerInfo* defaultBannerInfoInstance = nil;
 @property SInt32 iCurrentVersion;
 @property SInt32 iCreateGameLimit;
 @property (strong) NSString* sEmail;
+@property SInt32 iSecurityStatus;
+@property SInt32 iSecurityProtectStatus;
 @end
 
 @implementation UserBaseInfoNet
@@ -1119,6 +1121,20 @@ static BannerInfo* defaultBannerInfoInstance = nil;
   hasSEmail_ = !!value_;
 }
 @synthesize sEmail;
+- (BOOL) hasISecurityStatus {
+  return !!hasISecurityStatus_;
+}
+- (void) setHasISecurityStatus:(BOOL) value_ {
+  hasISecurityStatus_ = !!value_;
+}
+@synthesize iSecurityStatus;
+- (BOOL) hasISecurityProtectStatus {
+  return !!hasISecurityProtectStatus_;
+}
+- (void) setHasISecurityProtectStatus:(BOOL) value_ {
+  hasISecurityProtectStatus_ = !!value_;
+}
+@synthesize iSecurityProtectStatus;
 - (id) init {
   if ((self = [super init])) {
     self.uuid = 0L;
@@ -1152,6 +1168,8 @@ static BannerInfo* defaultBannerInfoInstance = nil;
     self.iCurrentVersion = 0;
     self.iCreateGameLimit = 0;
     self.sEmail = @"";
+    self.iSecurityStatus = 0;
+    self.iSecurityProtectStatus = 0;
   }
   return self;
 }
@@ -1294,6 +1312,12 @@ static UserBaseInfoNet* defaultUserBaseInfoNetInstance = nil;
   if (self.hasSEmail) {
     [output writeString:33 value:self.sEmail];
   }
+  if (self.hasISecurityStatus) {
+    [output writeInt32:34 value:self.iSecurityStatus];
+  }
+  if (self.hasISecurityProtectStatus) {
+    [output writeInt32:35 value:self.iSecurityProtectStatus];
+  }
   [self.unknownFields writeToCodedOutputStream:output];
 }
 - (SInt32) serializedSize {
@@ -1413,6 +1437,12 @@ static UserBaseInfoNet* defaultUserBaseInfoNetInstance = nil;
   }
   if (self.hasSEmail) {
     size_ += computeStringSize(33, self.sEmail);
+  }
+  if (self.hasISecurityStatus) {
+    size_ += computeInt32Size(34, self.iSecurityStatus);
+  }
+  if (self.hasISecurityProtectStatus) {
+    size_ += computeInt32Size(35, self.iSecurityProtectStatus);
   }
   size_ += self.unknownFields.serializedSize;
   memoizedSerializedSize = size_;
@@ -1548,6 +1578,12 @@ static UserBaseInfoNet* defaultUserBaseInfoNetInstance = nil;
   if (self.hasSEmail) {
     [output appendFormat:@"%@%@: %@\n", indent, @"sEmail", self.sEmail];
   }
+  if (self.hasISecurityStatus) {
+    [output appendFormat:@"%@%@: %@\n", indent, @"iSecurityStatus", [NSNumber numberWithInteger:self.iSecurityStatus]];
+  }
+  if (self.hasISecurityProtectStatus) {
+    [output appendFormat:@"%@%@: %@\n", indent, @"iSecurityProtectStatus", [NSNumber numberWithInteger:self.iSecurityProtectStatus]];
+  }
   [self.unknownFields writeDescriptionTo:output withIndent:indent];
 }
 - (BOOL) isEqual:(id)other {
@@ -1623,6 +1659,10 @@ static UserBaseInfoNet* defaultUserBaseInfoNetInstance = nil;
       (!self.hasICreateGameLimit || self.iCreateGameLimit == otherMessage.iCreateGameLimit) &&
       self.hasSEmail == otherMessage.hasSEmail &&
       (!self.hasSEmail || [self.sEmail isEqual:otherMessage.sEmail]) &&
+      self.hasISecurityStatus == otherMessage.hasISecurityStatus &&
+      (!self.hasISecurityStatus || self.iSecurityStatus == otherMessage.iSecurityStatus) &&
+      self.hasISecurityProtectStatus == otherMessage.hasISecurityProtectStatus &&
+      (!self.hasISecurityProtectStatus || self.iSecurityProtectStatus == otherMessage.iSecurityProtectStatus) &&
       (self.unknownFields == otherMessage.unknownFields || (self.unknownFields != nil && [self.unknownFields isEqual:otherMessage.unknownFields]));
 }
 - (NSUInteger) hash {
@@ -1725,6 +1765,12 @@ static UserBaseInfoNet* defaultUserBaseInfoNetInstance = nil;
   }
   if (self.hasSEmail) {
     hashCode = hashCode * 31 + [self.sEmail hash];
+  }
+  if (self.hasISecurityStatus) {
+    hashCode = hashCode * 31 + [[NSNumber numberWithInteger:self.iSecurityStatus] hash];
+  }
+  if (self.hasISecurityProtectStatus) {
+    hashCode = hashCode * 31 + [[NSNumber numberWithInteger:self.iSecurityProtectStatus] hash];
   }
   hashCode = hashCode * 31 + [self.unknownFields hash];
   return hashCode;
@@ -1875,6 +1921,12 @@ static UserBaseInfoNet* defaultUserBaseInfoNetInstance = nil;
   }
   if (other.hasSEmail) {
     [self setSEmail:other.sEmail];
+  }
+  if (other.hasISecurityStatus) {
+    [self setISecurityStatus:other.iSecurityStatus];
+  }
+  if (other.hasISecurityProtectStatus) {
+    [self setISecurityProtectStatus:other.iSecurityProtectStatus];
   }
   [self mergeUnknownFields:other.unknownFields];
   return self;
@@ -2047,6 +2099,14 @@ static UserBaseInfoNet* defaultUserBaseInfoNetInstance = nil;
       }
       case 266: {
         [self setSEmail:[input readString]];
+        break;
+      }
+      case 272: {
+        [self setISecurityStatus:[input readInt32]];
+        break;
+      }
+      case 280: {
+        [self setISecurityProtectStatus:[input readInt32]];
         break;
       }
     }
@@ -2588,6 +2648,38 @@ static UserBaseInfoNet* defaultUserBaseInfoNetInstance = nil;
 - (UserBaseInfoNetBuilder*) clearSEmail {
   result.hasSEmail = NO;
   result.sEmail = @"";
+  return self;
+}
+- (BOOL) hasISecurityStatus {
+  return result.hasISecurityStatus;
+}
+- (SInt32) iSecurityStatus {
+  return result.iSecurityStatus;
+}
+- (UserBaseInfoNetBuilder*) setISecurityStatus:(SInt32) value {
+  result.hasISecurityStatus = YES;
+  result.iSecurityStatus = value;
+  return self;
+}
+- (UserBaseInfoNetBuilder*) clearISecurityStatus {
+  result.hasISecurityStatus = NO;
+  result.iSecurityStatus = 0;
+  return self;
+}
+- (BOOL) hasISecurityProtectStatus {
+  return result.hasISecurityProtectStatus;
+}
+- (SInt32) iSecurityProtectStatus {
+  return result.iSecurityProtectStatus;
+}
+- (UserBaseInfoNetBuilder*) setISecurityProtectStatus:(SInt32) value {
+  result.hasISecurityProtectStatus = YES;
+  result.iSecurityProtectStatus = value;
+  return self;
+}
+- (UserBaseInfoNetBuilder*) clearISecurityProtectStatus {
+  result.hasISecurityProtectStatus = NO;
+  result.iSecurityProtectStatus = 0;
   return self;
 }
 @end
@@ -19270,6 +19362,8 @@ static OfcGameRoomBaseInfo* defaultOfcGameRoomBaseInfoInstance = nil;
 @property (strong) NSString* sFromMsg;
 @property SInt32 iPlayerTakeSeat;
 @property SInt32 bClosedGame;
+@property SInt32 bCredit;
+@property SInt32 iSeatFeeRate;
 @end
 
 @implementation BullGameRoomBaseInfo
@@ -19512,6 +19606,20 @@ static OfcGameRoomBaseInfo* defaultOfcGameRoomBaseInfoInstance = nil;
   hasBClosedGame_ = !!value_;
 }
 @synthesize bClosedGame;
+- (BOOL) hasBCredit {
+  return !!hasBCredit_;
+}
+- (void) setHasBCredit:(BOOL) value_ {
+  hasBCredit_ = !!value_;
+}
+@synthesize bCredit;
+- (BOOL) hasISeatFeeRate {
+  return !!hasISeatFeeRate_;
+}
+- (void) setHasISeatFeeRate:(BOOL) value_ {
+  hasISeatFeeRate_ = !!value_;
+}
+@synthesize iSeatFeeRate;
 - (id) init {
   if ((self = [super init])) {
     self.lBullGameRoomId = 0L;
@@ -19548,6 +19656,8 @@ static OfcGameRoomBaseInfo* defaultOfcGameRoomBaseInfoInstance = nil;
     self.sFromMsg = @"";
     self.iPlayerTakeSeat = 0;
     self.bClosedGame = 0;
+    self.bCredit = 0;
+    self.iSeatFeeRate = 0;
   }
   return self;
 }
@@ -19686,6 +19796,12 @@ static BullGameRoomBaseInfo* defaultBullGameRoomBaseInfoInstance = nil;
   if (self.hasBClosedGame) {
     [output writeInt32:34 value:self.bClosedGame];
   }
+  if (self.hasBCredit) {
+    [output writeInt32:35 value:self.bCredit];
+  }
+  if (self.hasISeatFeeRate) {
+    [output writeInt32:36 value:self.iSeatFeeRate];
+  }
   [self.unknownFields writeToCodedOutputStream:output];
 }
 - (SInt32) serializedSize {
@@ -19796,6 +19912,12 @@ static BullGameRoomBaseInfo* defaultBullGameRoomBaseInfoInstance = nil;
   }
   if (self.hasBClosedGame) {
     size_ += computeInt32Size(34, self.bClosedGame);
+  }
+  if (self.hasBCredit) {
+    size_ += computeInt32Size(35, self.bCredit);
+  }
+  if (self.hasISeatFeeRate) {
+    size_ += computeInt32Size(36, self.iSeatFeeRate);
   }
   size_ += self.unknownFields.serializedSize;
   memoizedSerializedSize = size_;
@@ -19937,6 +20059,12 @@ static BullGameRoomBaseInfo* defaultBullGameRoomBaseInfoInstance = nil;
   if (self.hasBClosedGame) {
     [output appendFormat:@"%@%@: %@\n", indent, @"bClosedGame", [NSNumber numberWithInteger:self.bClosedGame]];
   }
+  if (self.hasBCredit) {
+    [output appendFormat:@"%@%@: %@\n", indent, @"bCredit", [NSNumber numberWithInteger:self.bCredit]];
+  }
+  if (self.hasISeatFeeRate) {
+    [output appendFormat:@"%@%@: %@\n", indent, @"iSeatFeeRate", [NSNumber numberWithInteger:self.iSeatFeeRate]];
+  }
   [self.unknownFields writeDescriptionTo:output withIndent:indent];
 }
 - (BOOL) isEqual:(id)other {
@@ -20016,6 +20144,10 @@ static BullGameRoomBaseInfo* defaultBullGameRoomBaseInfoInstance = nil;
       (!self.hasIPlayerTakeSeat || self.iPlayerTakeSeat == otherMessage.iPlayerTakeSeat) &&
       self.hasBClosedGame == otherMessage.hasBClosedGame &&
       (!self.hasBClosedGame || self.bClosedGame == otherMessage.bClosedGame) &&
+      self.hasBCredit == otherMessage.hasBCredit &&
+      (!self.hasBCredit || self.bCredit == otherMessage.bCredit) &&
+      self.hasISeatFeeRate == otherMessage.hasISeatFeeRate &&
+      (!self.hasISeatFeeRate || self.iSeatFeeRate == otherMessage.iSeatFeeRate) &&
       (self.unknownFields == otherMessage.unknownFields || (self.unknownFields != nil && [self.unknownFields isEqual:otherMessage.unknownFields]));
 }
 - (NSUInteger) hash {
@@ -20121,6 +20253,12 @@ static BullGameRoomBaseInfo* defaultBullGameRoomBaseInfoInstance = nil;
   }
   if (self.hasBClosedGame) {
     hashCode = hashCode * 31 + [[NSNumber numberWithInteger:self.bClosedGame] hash];
+  }
+  if (self.hasBCredit) {
+    hashCode = hashCode * 31 + [[NSNumber numberWithInteger:self.bCredit] hash];
+  }
+  if (self.hasISeatFeeRate) {
+    hashCode = hashCode * 31 + [[NSNumber numberWithInteger:self.iSeatFeeRate] hash];
   }
   hashCode = hashCode * 31 + [self.unknownFields hash];
   return hashCode;
@@ -20266,6 +20404,12 @@ static BullGameRoomBaseInfo* defaultBullGameRoomBaseInfoInstance = nil;
   }
   if (other.hasBClosedGame) {
     [self setBClosedGame:other.bClosedGame];
+  }
+  if (other.hasBCredit) {
+    [self setBCredit:other.bCredit];
+  }
+  if (other.hasISeatFeeRate) {
+    [self setISeatFeeRate:other.iSeatFeeRate];
   }
   [self mergeUnknownFields:other.unknownFields];
   return self;
@@ -20437,6 +20581,14 @@ static BullGameRoomBaseInfo* defaultBullGameRoomBaseInfoInstance = nil;
       }
       case 272: {
         [self setBClosedGame:[input readInt32]];
+        break;
+      }
+      case 280: {
+        [self setBCredit:[input readInt32]];
+        break;
+      }
+      case 288: {
+        [self setISeatFeeRate:[input readInt32]];
         break;
       }
     }
@@ -20998,6 +21150,38 @@ static BullGameRoomBaseInfo* defaultBullGameRoomBaseInfoInstance = nil;
 - (BullGameRoomBaseInfoBuilder*) clearBClosedGame {
   result.hasBClosedGame = NO;
   result.bClosedGame = 0;
+  return self;
+}
+- (BOOL) hasBCredit {
+  return result.hasBCredit;
+}
+- (SInt32) bCredit {
+  return result.bCredit;
+}
+- (BullGameRoomBaseInfoBuilder*) setBCredit:(SInt32) value {
+  result.hasBCredit = YES;
+  result.bCredit = value;
+  return self;
+}
+- (BullGameRoomBaseInfoBuilder*) clearBCredit {
+  result.hasBCredit = NO;
+  result.bCredit = 0;
+  return self;
+}
+- (BOOL) hasISeatFeeRate {
+  return result.hasISeatFeeRate;
+}
+- (SInt32) iSeatFeeRate {
+  return result.iSeatFeeRate;
+}
+- (BullGameRoomBaseInfoBuilder*) setISeatFeeRate:(SInt32) value {
+  result.hasISeatFeeRate = YES;
+  result.iSeatFeeRate = value;
+  return self;
+}
+- (BullGameRoomBaseInfoBuilder*) clearISeatFeeRate {
+  result.hasISeatFeeRate = NO;
+  result.iSeatFeeRate = 0;
   return self;
 }
 @end

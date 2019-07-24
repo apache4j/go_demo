@@ -747,6 +747,8 @@ message BullGameRoomBaseInfo {
     optional string sFromMsg = 32;                              // 房间来源信息
     optional int32 iPlayerTakeSeat = 33;                        // 已入座玩家数
     optional int32 bClosedGame = 34;                            // 房间是否已结束
+    optional int32 bCredit=35;                                  // 默认为0,非授信牌局 1授信牌局
+    optional int32 iSeatFeeRate=36;                             // 座位消耗 10000倍,收10%手续费，则传值1000
 };
 
 // BULL房间游戏模式

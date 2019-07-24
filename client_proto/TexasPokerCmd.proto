@@ -449,7 +449,8 @@ enum TEXAS_CMD{
     Cmd_CSSetSecurityCode = 446;
     Cmd_CSResetSecurityCode =447;
     Cmd_CSResetSecurityVerifyCode =448;
-    Cmd_CSUploadSecurityCode = 449;                     
+    Cmd_CSUploadSecurityCode = 449;
+    Cmd_CSGetCowBoyUpperBoardReview = 450;              //牛仔获取上局回顾
 
 
     Cmd_SCRegisterRsp = 1001;			                //用户注册返回包
@@ -889,7 +890,8 @@ enum TEXAS_CMD{
     Cmd_SCSetSecurityCodeRsp = 10446;
     Cmd_SCResetSecurityCodeRsp =10447;
     Cmd_SCResetSecurityVerifyCodeRsp =10448;
-    Cmd_SCUploadSecurityCodeRsp = 10449;                     
+    Cmd_SCUploadSecurityCodeRsp = 10449;
+    Cmd_SCGetCowBoyUpperBoardReviewRsp = 10450;
 
 
     //小游戏
