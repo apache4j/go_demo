@@ -23361,14 +23361,18 @@ BOOL INSURANCE_STATUSIsValidValue(INSURANCE_STATUS value);
 @interface SCSetSecurityStatusRsp : PBGeneratedMessage {
 @private
   BOOL hasIInitSecurityCode_:1;
+  BOOL hasISecurityStatus_:1;
   BOOL hasEErrCode_:1;
   SInt32 iInitSecurityCode;
+  SInt32 iSecurityStatus;
   ERROR_CODE_TYPE eErrCode;
 }
 - (BOOL) hasEErrCode;
 - (BOOL) hasIInitSecurityCode;
+- (BOOL) hasISecurityStatus;
 @property (readonly) ERROR_CODE_TYPE eErrCode;
 @property (readonly) SInt32 iInitSecurityCode;
+@property (readonly) SInt32 iSecurityStatus;
 
 + (SCSetSecurityStatusRsp*) defaultInstance;
 - (SCSetSecurityStatusRsp*) defaultInstance;
@@ -23414,6 +23418,11 @@ BOOL INSURANCE_STATUSIsValidValue(INSURANCE_STATUS value);
 - (SInt32) iInitSecurityCode;
 - (SCSetSecurityStatusRspBuilder*) setIInitSecurityCode:(SInt32) value;
 - (SCSetSecurityStatusRspBuilder*) clearIInitSecurityCode;
+
+- (BOOL) hasISecurityStatus;
+- (SInt32) iSecurityStatus;
+- (SCSetSecurityStatusRspBuilder*) setISecurityStatus:(SInt32) value;
+- (SCSetSecurityStatusRspBuilder*) clearISecurityStatus;
 @end
 
 @interface CSSetSecurityCode : PBGeneratedMessage {
@@ -23485,15 +23494,11 @@ BOOL INSURANCE_STATUSIsValidValue(INSURANCE_STATUS value);
 
 @interface SCSetSecurityCodeRsp : PBGeneratedMessage {
 @private
-  BOOL hasISecurityStatus_:1;
   BOOL hasEErrCode_:1;
-  SInt32 iSecurityStatus;
   ERROR_CODE_TYPE eErrCode;
 }
 - (BOOL) hasEErrCode;
-- (BOOL) hasISecurityStatus;
 @property (readonly) ERROR_CODE_TYPE eErrCode;
-@property (readonly) SInt32 iSecurityStatus;
 
 + (SCSetSecurityCodeRsp*) defaultInstance;
 - (SCSetSecurityCodeRsp*) defaultInstance;
@@ -23534,11 +23539,6 @@ BOOL INSURANCE_STATUSIsValidValue(INSURANCE_STATUS value);
 - (ERROR_CODE_TYPE) eErrCode;
 - (SCSetSecurityCodeRspBuilder*) setEErrCode:(ERROR_CODE_TYPE) value;
 - (SCSetSecurityCodeRspBuilder*) clearEErrCode;
-
-- (BOOL) hasISecurityStatus;
-- (SInt32) iSecurityStatus;
-- (SCSetSecurityCodeRspBuilder*) setISecurityStatus:(SInt32) value;
-- (SCSetSecurityCodeRspBuilder*) clearISecurityStatus;
 @end
 
 @interface CSResetSecurityCode : PBGeneratedMessage {

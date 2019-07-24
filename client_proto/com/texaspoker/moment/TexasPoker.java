@@ -28889,7 +28889,7 @@ public final class TexasPoker {
      * <code>optional int32 iRequestType = 2;</code>
      *
      * <pre>
-     *1注册2注册重发3忘记密码4忘记密码重发
+     *1注册2注册重发3忘记密码4忘记密码重发 5安全验证重置
      * </pre>
      */
     boolean hasIRequestType();
@@ -28897,7 +28897,7 @@ public final class TexasPoker {
      * <code>optional int32 iRequestType = 2;</code>
      *
      * <pre>
-     *1注册2注册重发3忘记密码4忘记密码重发
+     *1注册2注册重发3忘记密码4忘记密码重发 5安全验证重置
      * </pre>
      */
     int getIRequestType();
@@ -29051,7 +29051,7 @@ public final class TexasPoker {
      * <code>optional int32 iRequestType = 2;</code>
      *
      * <pre>
-     *1注册2注册重发3忘记密码4忘记密码重发
+     *1注册2注册重发3忘记密码4忘记密码重发 5安全验证重置
      * </pre>
      */
     public boolean hasIRequestType() {
@@ -29061,7 +29061,7 @@ public final class TexasPoker {
      * <code>optional int32 iRequestType = 2;</code>
      *
      * <pre>
-     *1注册2注册重发3忘记密码4忘记密码重发
+     *1注册2注册重发3忘记密码4忘记密码重发 5安全验证重置
      * </pre>
      */
     public int getIRequestType() {
@@ -29395,7 +29395,7 @@ public final class TexasPoker {
        * <code>optional int32 iRequestType = 2;</code>
        *
        * <pre>
-       *1注册2注册重发3忘记密码4忘记密码重发
+       *1注册2注册重发3忘记密码4忘记密码重发 5安全验证重置
        * </pre>
        */
       public boolean hasIRequestType() {
@@ -29405,7 +29405,7 @@ public final class TexasPoker {
        * <code>optional int32 iRequestType = 2;</code>
        *
        * <pre>
-       *1注册2注册重发3忘记密码4忘记密码重发
+       *1注册2注册重发3忘记密码4忘记密码重发 5安全验证重置
        * </pre>
        */
       public int getIRequestType() {
@@ -29415,7 +29415,7 @@ public final class TexasPoker {
        * <code>optional int32 iRequestType = 2;</code>
        *
        * <pre>
-       *1注册2注册重发3忘记密码4忘记密码重发
+       *1注册2注册重发3忘记密码4忘记密码重发 5安全验证重置
        * </pre>
        */
       public Builder setIRequestType(int value) {
@@ -29428,7 +29428,7 @@ public final class TexasPoker {
        * <code>optional int32 iRequestType = 2;</code>
        *
        * <pre>
-       *1注册2注册重发3忘记密码4忘记密码重发
+       *1注册2注册重发3忘记密码4忘记密码重发 5安全验证重置
        * </pre>
        */
       public Builder clearIRequestType() {
@@ -286005,7 +286005,7 @@ public final class TexasPoker {
      * <code>optional int32 iProtectStatus = 2;</code>
      *
      * <pre>
-     *0关闭 1开启  
+     *0关闭 1开启  回包携带
      * </pre>
      */
     boolean hasIProtectStatus();
@@ -286013,7 +286013,7 @@ public final class TexasPoker {
      * <code>optional int32 iProtectStatus = 2;</code>
      *
      * <pre>
-     *0关闭 1开启  
+     *0关闭 1开启  回包携带
      * </pre>
      */
     int getIProtectStatus();
@@ -286155,7 +286155,7 @@ public final class TexasPoker {
      * <code>optional int32 iProtectStatus = 2;</code>
      *
      * <pre>
-     *0关闭 1开启  
+     *0关闭 1开启  回包携带
      * </pre>
      */
     public boolean hasIProtectStatus() {
@@ -286165,7 +286165,7 @@ public final class TexasPoker {
      * <code>optional int32 iProtectStatus = 2;</code>
      *
      * <pre>
-     *0关闭 1开启  
+     *0关闭 1开启  回包携带
      * </pre>
      */
     public int getIProtectStatus() {
@@ -286482,7 +286482,7 @@ public final class TexasPoker {
        * <code>optional int32 iProtectStatus = 2;</code>
        *
        * <pre>
-       *0关闭 1开启  
+       *0关闭 1开启  回包携带
        * </pre>
        */
       public boolean hasIProtectStatus() {
@@ -286492,7 +286492,7 @@ public final class TexasPoker {
        * <code>optional int32 iProtectStatus = 2;</code>
        *
        * <pre>
-       *0关闭 1开启  
+       *0关闭 1开启  回包携带
        * </pre>
        */
       public int getIProtectStatus() {
@@ -286502,7 +286502,7 @@ public final class TexasPoker {
        * <code>optional int32 iProtectStatus = 2;</code>
        *
        * <pre>
-       *0关闭 1开启  
+       *0关闭 1开启  回包携带
        * </pre>
        */
       public Builder setIProtectStatus(int value) {
@@ -286515,7 +286515,7 @@ public final class TexasPoker {
        * <code>optional int32 iProtectStatus = 2;</code>
        *
        * <pre>
-       *0关闭 1开启  
+       *0关闭 1开启  回包携带
        * </pre>
        */
       public Builder clearIProtectStatus() {
@@ -287096,6 +287096,23 @@ public final class TexasPoker {
      * </pre>
      */
     int getIInitSecurityCode();
+
+    /**
+     * <code>optional int32 iSecurityStatus = 3;</code>
+     *
+     * <pre>
+     *0关闭 1开启   回包携带
+     * </pre>
+     */
+    boolean hasISecurityStatus();
+    /**
+     * <code>optional int32 iSecurityStatus = 3;</code>
+     *
+     * <pre>
+     *0关闭 1开启   回包携带
+     * </pre>
+     */
+    int getISecurityStatus();
   }
   /**
    * Protobuf type {@code texaspoker.SCSetSecurityStatusRsp}
@@ -287163,6 +287180,11 @@ public final class TexasPoker {
             case 16: {
               bitField0_ |= 0x00000002;
               iInitSecurityCode_ = input.readInt32();
+              break;
+            }
+            case 24: {
+              bitField0_ |= 0x00000004;
+              iSecurityStatus_ = input.readInt32();
               break;
             }
           }
@@ -287251,9 +287273,33 @@ public final class TexasPoker {
       return iInitSecurityCode_;
     }
 
+    public static final int ISECURITYSTATUS_FIELD_NUMBER = 3;
+    private int iSecurityStatus_;
+    /**
+     * <code>optional int32 iSecurityStatus = 3;</code>
+     *
+     * <pre>
+     *0关闭 1开启   回包携带
+     * </pre>
+     */
+    public boolean hasISecurityStatus() {
+      return ((bitField0_ & 0x00000004) == 0x00000004);
+    }
+    /**
+     * <code>optional int32 iSecurityStatus = 3;</code>
+     *
+     * <pre>
+     *0关闭 1开启   回包携带
+     * </pre>
+     */
+    public int getISecurityStatus() {
+      return iSecurityStatus_;
+    }
+
     private void initFields() {
       eErrCode_ = com.texaspoker.moment.TexasPokerCommon.ERROR_CODE_TYPE.ERROR_CODE_TYPE_SUCCESS;
       iInitSecurityCode_ = 0;
+      iSecurityStatus_ = 0;
     }
     private byte memoizedIsInitialized = -1;
     public final boolean isInitialized() {
@@ -287278,6 +287324,9 @@ public final class TexasPoker {
       if (((bitField0_ & 0x00000002) == 0x00000002)) {
         output.writeInt32(2, iInitSecurityCode_);
       }
+      if (((bitField0_ & 0x00000004) == 0x00000004)) {
+        output.writeInt32(3, iSecurityStatus_);
+      }
       getUnknownFields().writeTo(output);
     }
 
@@ -287294,6 +287343,10 @@ public final class TexasPoker {
       if (((bitField0_ & 0x00000002) == 0x00000002)) {
         size += com.google.protobuf.CodedOutputStream
           .computeInt32Size(2, iInitSecurityCode_);
+      }
+      if (((bitField0_ & 0x00000004) == 0x00000004)) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeInt32Size(3, iSecurityStatus_);
       }
       size += getUnknownFields().getSerializedSize();
       memoizedSerializedSize = size;
@@ -287416,6 +287469,8 @@ public final class TexasPoker {
         bitField0_ = (bitField0_ & ~0x00000001);
         iInitSecurityCode_ = 0;
         bitField0_ = (bitField0_ & ~0x00000002);
+        iSecurityStatus_ = 0;
+        bitField0_ = (bitField0_ & ~0x00000004);
         return this;
       }
 
@@ -287452,6 +287507,10 @@ public final class TexasPoker {
           to_bitField0_ |= 0x00000002;
         }
         result.iInitSecurityCode_ = iInitSecurityCode_;
+        if (((from_bitField0_ & 0x00000004) == 0x00000004)) {
+          to_bitField0_ |= 0x00000004;
+        }
+        result.iSecurityStatus_ = iSecurityStatus_;
         result.bitField0_ = to_bitField0_;
         onBuilt();
         return result;
@@ -287473,6 +287532,9 @@ public final class TexasPoker {
         }
         if (other.hasIInitSecurityCode()) {
           setIInitSecurityCode(other.getIInitSecurityCode());
+        }
+        if (other.hasISecurityStatus()) {
+          setISecurityStatus(other.getISecurityStatus());
         }
         this.mergeUnknownFields(other.getUnknownFields());
         return this;
@@ -287600,6 +287662,54 @@ public final class TexasPoker {
       public Builder clearIInitSecurityCode() {
         bitField0_ = (bitField0_ & ~0x00000002);
         iInitSecurityCode_ = 0;
+        onChanged();
+        return this;
+      }
+
+      private int iSecurityStatus_ ;
+      /**
+       * <code>optional int32 iSecurityStatus = 3;</code>
+       *
+       * <pre>
+       *0关闭 1开启   回包携带
+       * </pre>
+       */
+      public boolean hasISecurityStatus() {
+        return ((bitField0_ & 0x00000004) == 0x00000004);
+      }
+      /**
+       * <code>optional int32 iSecurityStatus = 3;</code>
+       *
+       * <pre>
+       *0关闭 1开启   回包携带
+       * </pre>
+       */
+      public int getISecurityStatus() {
+        return iSecurityStatus_;
+      }
+      /**
+       * <code>optional int32 iSecurityStatus = 3;</code>
+       *
+       * <pre>
+       *0关闭 1开启   回包携带
+       * </pre>
+       */
+      public Builder setISecurityStatus(int value) {
+        bitField0_ |= 0x00000004;
+        iSecurityStatus_ = value;
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>optional int32 iSecurityStatus = 3;</code>
+       *
+       * <pre>
+       *0关闭 1开启   回包携带
+       * </pre>
+       */
+      public Builder clearISecurityStatus() {
+        bitField0_ = (bitField0_ & ~0x00000004);
+        iSecurityStatus_ = 0;
         onChanged();
         return this;
       }
@@ -288410,23 +288520,6 @@ public final class TexasPoker {
      * </pre>
      */
     com.texaspoker.moment.TexasPokerCommon.ERROR_CODE_TYPE getEErrCode();
-
-    /**
-     * <code>optional int32 iSecurityStatus = 2;</code>
-     *
-     * <pre>
-     *0关闭 1开启  
-     * </pre>
-     */
-    boolean hasISecurityStatus();
-    /**
-     * <code>optional int32 iSecurityStatus = 2;</code>
-     *
-     * <pre>
-     *0关闭 1开启  
-     * </pre>
-     */
-    int getISecurityStatus();
   }
   /**
    * Protobuf type {@code texaspoker.SCSetSecurityCodeRsp}
@@ -288489,11 +288582,6 @@ public final class TexasPoker {
                 bitField0_ |= 0x00000001;
                 eErrCode_ = value;
               }
-              break;
-            }
-            case 16: {
-              bitField0_ |= 0x00000002;
-              iSecurityStatus_ = input.readInt32();
               break;
             }
           }
@@ -288559,32 +288647,8 @@ public final class TexasPoker {
       return eErrCode_;
     }
 
-    public static final int ISECURITYSTATUS_FIELD_NUMBER = 2;
-    private int iSecurityStatus_;
-    /**
-     * <code>optional int32 iSecurityStatus = 2;</code>
-     *
-     * <pre>
-     *0关闭 1开启  
-     * </pre>
-     */
-    public boolean hasISecurityStatus() {
-      return ((bitField0_ & 0x00000002) == 0x00000002);
-    }
-    /**
-     * <code>optional int32 iSecurityStatus = 2;</code>
-     *
-     * <pre>
-     *0关闭 1开启  
-     * </pre>
-     */
-    public int getISecurityStatus() {
-      return iSecurityStatus_;
-    }
-
     private void initFields() {
       eErrCode_ = com.texaspoker.moment.TexasPokerCommon.ERROR_CODE_TYPE.ERROR_CODE_TYPE_SUCCESS;
-      iSecurityStatus_ = 0;
     }
     private byte memoizedIsInitialized = -1;
     public final boolean isInitialized() {
@@ -288606,9 +288670,6 @@ public final class TexasPoker {
       if (((bitField0_ & 0x00000001) == 0x00000001)) {
         output.writeEnum(1, eErrCode_.getNumber());
       }
-      if (((bitField0_ & 0x00000002) == 0x00000002)) {
-        output.writeInt32(2, iSecurityStatus_);
-      }
       getUnknownFields().writeTo(output);
     }
 
@@ -288621,10 +288682,6 @@ public final class TexasPoker {
       if (((bitField0_ & 0x00000001) == 0x00000001)) {
         size += com.google.protobuf.CodedOutputStream
           .computeEnumSize(1, eErrCode_.getNumber());
-      }
-      if (((bitField0_ & 0x00000002) == 0x00000002)) {
-        size += com.google.protobuf.CodedOutputStream
-          .computeInt32Size(2, iSecurityStatus_);
       }
       size += getUnknownFields().getSerializedSize();
       memoizedSerializedSize = size;
@@ -288745,8 +288802,6 @@ public final class TexasPoker {
         super.clear();
         eErrCode_ = com.texaspoker.moment.TexasPokerCommon.ERROR_CODE_TYPE.ERROR_CODE_TYPE_SUCCESS;
         bitField0_ = (bitField0_ & ~0x00000001);
-        iSecurityStatus_ = 0;
-        bitField0_ = (bitField0_ & ~0x00000002);
         return this;
       }
 
@@ -288779,10 +288834,6 @@ public final class TexasPoker {
           to_bitField0_ |= 0x00000001;
         }
         result.eErrCode_ = eErrCode_;
-        if (((from_bitField0_ & 0x00000002) == 0x00000002)) {
-          to_bitField0_ |= 0x00000002;
-        }
-        result.iSecurityStatus_ = iSecurityStatus_;
         result.bitField0_ = to_bitField0_;
         onBuilt();
         return result;
@@ -288801,9 +288852,6 @@ public final class TexasPoker {
         if (other == com.texaspoker.moment.TexasPoker.SCSetSecurityCodeRsp.getDefaultInstance()) return this;
         if (other.hasEErrCode()) {
           setEErrCode(other.getEErrCode());
-        }
-        if (other.hasISecurityStatus()) {
-          setISecurityStatus(other.getISecurityStatus());
         }
         this.mergeUnknownFields(other.getUnknownFields());
         return this;
@@ -288883,54 +288931,6 @@ public final class TexasPoker {
       public Builder clearEErrCode() {
         bitField0_ = (bitField0_ & ~0x00000001);
         eErrCode_ = com.texaspoker.moment.TexasPokerCommon.ERROR_CODE_TYPE.ERROR_CODE_TYPE_SUCCESS;
-        onChanged();
-        return this;
-      }
-
-      private int iSecurityStatus_ ;
-      /**
-       * <code>optional int32 iSecurityStatus = 2;</code>
-       *
-       * <pre>
-       *0关闭 1开启  
-       * </pre>
-       */
-      public boolean hasISecurityStatus() {
-        return ((bitField0_ & 0x00000002) == 0x00000002);
-      }
-      /**
-       * <code>optional int32 iSecurityStatus = 2;</code>
-       *
-       * <pre>
-       *0关闭 1开启  
-       * </pre>
-       */
-      public int getISecurityStatus() {
-        return iSecurityStatus_;
-      }
-      /**
-       * <code>optional int32 iSecurityStatus = 2;</code>
-       *
-       * <pre>
-       *0关闭 1开启  
-       * </pre>
-       */
-      public Builder setISecurityStatus(int value) {
-        bitField0_ |= 0x00000002;
-        iSecurityStatus_ = value;
-        onChanged();
-        return this;
-      }
-      /**
-       * <code>optional int32 iSecurityStatus = 2;</code>
-       *
-       * <pre>
-       *0关闭 1开启  
-       * </pre>
-       */
-      public Builder clearISecurityStatus() {
-        bitField0_ = (bitField0_ & ~0x00000002);
-        iSecurityStatus_ = 0;
         onChanged();
         return this;
       }
@@ -290371,7 +290371,7 @@ public final class TexasPoker {
      * <code>optional int32 iType = 5;</code>
      *
      * <pre>
-     *0重置安全码的验证码    
+     *0 重置安全码的验证码    
      * </pre>
      */
     boolean hasIType();
@@ -290379,7 +290379,7 @@ public final class TexasPoker {
      * <code>optional int32 iType = 5;</code>
      *
      * <pre>
-     *0重置安全码的验证码    
+     *0 重置安全码的验证码    
      * </pre>
      */
     int getIType();
@@ -290651,7 +290651,7 @@ public final class TexasPoker {
      * <code>optional int32 iType = 5;</code>
      *
      * <pre>
-     *0重置安全码的验证码    
+     *0 重置安全码的验证码    
      * </pre>
      */
     public boolean hasIType() {
@@ -290661,7 +290661,7 @@ public final class TexasPoker {
      * <code>optional int32 iType = 5;</code>
      *
      * <pre>
-     *0重置安全码的验证码    
+     *0 重置安全码的验证码    
      * </pre>
      */
     public int getIType() {
@@ -291250,7 +291250,7 @@ public final class TexasPoker {
        * <code>optional int32 iType = 5;</code>
        *
        * <pre>
-       *0重置安全码的验证码    
+       *0 重置安全码的验证码    
        * </pre>
        */
       public boolean hasIType() {
@@ -291260,7 +291260,7 @@ public final class TexasPoker {
        * <code>optional int32 iType = 5;</code>
        *
        * <pre>
-       *0重置安全码的验证码    
+       *0 重置安全码的验证码    
        * </pre>
        */
       public int getIType() {
@@ -291270,7 +291270,7 @@ public final class TexasPoker {
        * <code>optional int32 iType = 5;</code>
        *
        * <pre>
-       *0重置安全码的验证码    
+       *0 重置安全码的验证码    
        * </pre>
        */
       public Builder setIType(int value) {
@@ -291283,7 +291283,7 @@ public final class TexasPoker {
        * <code>optional int32 iType = 5;</code>
        *
        * <pre>
-       *0重置安全码的验证码    
+       *0 重置安全码的验证码    
        * </pre>
        */
       public Builder clearIType() {
@@ -296553,13 +296553,13 @@ public final class TexasPoker {
       "tatusRsp\022-\n\010eErrCode\030\001 \002(\0162\033.texaspoker." +
       "ERROR_CODE_TYPE\022\026\n\016iProtectStatus\030\002 \001(\005\"" +
       "4\n\023CSSetSecurityStatus\022\014\n\004uuid\030\001 \002(\003\022\017\n\007" +
-      "iStatus\030\002 \001(\005\"b\n\026SCSetSecurityStatusRsp\022" +
+      "iStatus\030\002 \001(\005\"{\n\026SCSetSecurityStatusRsp\022" +
       "-\n\010eErrCode\030\001 \002(\0162\033.texaspoker.ERROR_COD" +
-      "E_TYPE\022\031\n\021iInitSecurityCode\030\002 \001(\005\"E\n\021CSS" +
-      "etSecurityCode\022\014\n\004uuid\030\001 \002(\003\022\r\n\005sCode\030\002 " +
-      "\001(\t\022\023\n\013sVerifyCode\030\003 \001(\t\"^\n\024SCSetSecurit",
-      "yCodeRsp\022-\n\010eErrCode\030\001 \002(\0162\033.texaspoker." +
-      "ERROR_CODE_TYPE\022\027\n\017iSecurityStatus\030\002 \001(\005" +
+      "E_TYPE\022\031\n\021iInitSecurityCode\030\002 \001(\005\022\027\n\017iSe" +
+      "curityStatus\030\003 \001(\005\"E\n\021CSSetSecurityCode\022" +
+      "\014\n\004uuid\030\001 \002(\003\022\r\n\005sCode\030\002 \001(\t\022\023\n\013sVerifyC",
+      "ode\030\003 \001(\t\"E\n\024SCSetSecurityCodeRsp\022-\n\010eEr" +
+      "rCode\030\001 \002(\0162\033.texaspoker.ERROR_CODE_TYPE" +
       "\"X\n\023CSResetSecurityCode\022\014\n\004uuid\030\001 \002(\003\022\020\n" +
       "\010iAppType\030\002 \001(\005\022\017\n\007sTicket\030\003 \001(\t\022\020\n\010sRan" +
       "dstr\030\004 \001(\t\"G\n\026SCResetSecurityCodeRsp\022-\n\010" +
@@ -298317,7 +298317,7 @@ public final class TexasPoker {
     internal_static_texaspoker_SCSetSecurityStatusRsp_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_texaspoker_SCSetSecurityStatusRsp_descriptor,
-        new java.lang.String[] { "EErrCode", "IInitSecurityCode", });
+        new java.lang.String[] { "EErrCode", "IInitSecurityCode", "ISecurityStatus", });
     internal_static_texaspoker_CSSetSecurityCode_descriptor =
       getDescriptor().getMessageTypes().get(261);
     internal_static_texaspoker_CSSetSecurityCode_fieldAccessorTable = new
@@ -298329,7 +298329,7 @@ public final class TexasPoker {
     internal_static_texaspoker_SCSetSecurityCodeRsp_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_texaspoker_SCSetSecurityCodeRsp_descriptor,
-        new java.lang.String[] { "EErrCode", "ISecurityStatus", });
+        new java.lang.String[] { "EErrCode", });
     internal_static_texaspoker_CSResetSecurityCode_descriptor =
       getDescriptor().getMessageTypes().get(263);
     internal_static_texaspoker_CSResetSecurityCode_fieldAccessorTable = new

@@ -106764,6 +106764,7 @@ static CSSetSecurityStatus* defaultCSSetSecurityStatusInstance = nil;
 @interface SCSetSecurityStatusRsp ()
 @property ERROR_CODE_TYPE eErrCode;
 @property SInt32 iInitSecurityCode;
+@property SInt32 iSecurityStatus;
 @end
 
 @implementation SCSetSecurityStatusRsp
@@ -106782,10 +106783,18 @@ static CSSetSecurityStatus* defaultCSSetSecurityStatusInstance = nil;
   hasIInitSecurityCode_ = !!value_;
 }
 @synthesize iInitSecurityCode;
+- (BOOL) hasISecurityStatus {
+  return !!hasISecurityStatus_;
+}
+- (void) setHasISecurityStatus:(BOOL) value_ {
+  hasISecurityStatus_ = !!value_;
+}
+@synthesize iSecurityStatus;
 - (id) init {
   if ((self = [super init])) {
     self.eErrCode = ERROR_CODE_TYPEErrorCodeTypeSuccess;
     self.iInitSecurityCode = 0;
+    self.iSecurityStatus = 0;
   }
   return self;
 }
@@ -106814,6 +106823,9 @@ static SCSetSecurityStatusRsp* defaultSCSetSecurityStatusRspInstance = nil;
   if (self.hasIInitSecurityCode) {
     [output writeInt32:2 value:self.iInitSecurityCode];
   }
+  if (self.hasISecurityStatus) {
+    [output writeInt32:3 value:self.iSecurityStatus];
+  }
   [self.unknownFields writeToCodedOutputStream:output];
 }
 - (SInt32) serializedSize {
@@ -106828,6 +106840,9 @@ static SCSetSecurityStatusRsp* defaultSCSetSecurityStatusRspInstance = nil;
   }
   if (self.hasIInitSecurityCode) {
     size_ += computeInt32Size(2, self.iInitSecurityCode);
+  }
+  if (self.hasISecurityStatus) {
+    size_ += computeInt32Size(3, self.iSecurityStatus);
   }
   size_ += self.unknownFields.serializedSize;
   memoizedSerializedSize = size_;
@@ -106870,6 +106885,9 @@ static SCSetSecurityStatusRsp* defaultSCSetSecurityStatusRspInstance = nil;
   if (self.hasIInitSecurityCode) {
     [output appendFormat:@"%@%@: %@\n", indent, @"iInitSecurityCode", [NSNumber numberWithInteger:self.iInitSecurityCode]];
   }
+  if (self.hasISecurityStatus) {
+    [output appendFormat:@"%@%@: %@\n", indent, @"iSecurityStatus", [NSNumber numberWithInteger:self.iSecurityStatus]];
+  }
   [self.unknownFields writeDescriptionTo:output withIndent:indent];
 }
 - (BOOL) isEqual:(id)other {
@@ -106885,6 +106903,8 @@ static SCSetSecurityStatusRsp* defaultSCSetSecurityStatusRspInstance = nil;
       (!self.hasEErrCode || self.eErrCode == otherMessage.eErrCode) &&
       self.hasIInitSecurityCode == otherMessage.hasIInitSecurityCode &&
       (!self.hasIInitSecurityCode || self.iInitSecurityCode == otherMessage.iInitSecurityCode) &&
+      self.hasISecurityStatus == otherMessage.hasISecurityStatus &&
+      (!self.hasISecurityStatus || self.iSecurityStatus == otherMessage.iSecurityStatus) &&
       (self.unknownFields == otherMessage.unknownFields || (self.unknownFields != nil && [self.unknownFields isEqual:otherMessage.unknownFields]));
 }
 - (NSUInteger) hash {
@@ -106894,6 +106914,9 @@ static SCSetSecurityStatusRsp* defaultSCSetSecurityStatusRspInstance = nil;
   }
   if (self.hasIInitSecurityCode) {
     hashCode = hashCode * 31 + [[NSNumber numberWithInteger:self.iInitSecurityCode] hash];
+  }
+  if (self.hasISecurityStatus) {
+    hashCode = hashCode * 31 + [[NSNumber numberWithInteger:self.iSecurityStatus] hash];
   }
   hashCode = hashCode * 31 + [self.unknownFields hash];
   return hashCode;
@@ -106944,6 +106967,9 @@ static SCSetSecurityStatusRsp* defaultSCSetSecurityStatusRspInstance = nil;
   if (other.hasIInitSecurityCode) {
     [self setIInitSecurityCode:other.iInitSecurityCode];
   }
+  if (other.hasISecurityStatus) {
+    [self setISecurityStatus:other.iSecurityStatus];
+  }
   [self mergeUnknownFields:other.unknownFields];
   return self;
 }
@@ -106976,6 +107002,10 @@ static SCSetSecurityStatusRsp* defaultSCSetSecurityStatusRspInstance = nil;
       }
       case 16: {
         [self setIInitSecurityCode:[input readInt32]];
+        break;
+      }
+      case 24: {
+        [self setISecurityStatus:[input readInt32]];
         break;
       }
     }
@@ -107011,6 +107041,22 @@ static SCSetSecurityStatusRsp* defaultSCSetSecurityStatusRspInstance = nil;
 - (SCSetSecurityStatusRspBuilder*) clearIInitSecurityCode {
   result.hasIInitSecurityCode = NO;
   result.iInitSecurityCode = 0;
+  return self;
+}
+- (BOOL) hasISecurityStatus {
+  return result.hasISecurityStatus;
+}
+- (SInt32) iSecurityStatus {
+  return result.iSecurityStatus;
+}
+- (SCSetSecurityStatusRspBuilder*) setISecurityStatus:(SInt32) value {
+  result.hasISecurityStatus = YES;
+  result.iSecurityStatus = value;
+  return self;
+}
+- (SCSetSecurityStatusRspBuilder*) clearISecurityStatus {
+  result.hasISecurityStatus = NO;
+  result.iSecurityStatus = 0;
   return self;
 }
 @end
@@ -107312,7 +107358,6 @@ static CSSetSecurityCode* defaultCSSetSecurityCodeInstance = nil;
 
 @interface SCSetSecurityCodeRsp ()
 @property ERROR_CODE_TYPE eErrCode;
-@property SInt32 iSecurityStatus;
 @end
 
 @implementation SCSetSecurityCodeRsp
@@ -107324,17 +107369,9 @@ static CSSetSecurityCode* defaultCSSetSecurityCodeInstance = nil;
   hasEErrCode_ = !!value_;
 }
 @synthesize eErrCode;
-- (BOOL) hasISecurityStatus {
-  return !!hasISecurityStatus_;
-}
-- (void) setHasISecurityStatus:(BOOL) value_ {
-  hasISecurityStatus_ = !!value_;
-}
-@synthesize iSecurityStatus;
 - (id) init {
   if ((self = [super init])) {
     self.eErrCode = ERROR_CODE_TYPEErrorCodeTypeSuccess;
-    self.iSecurityStatus = 0;
   }
   return self;
 }
@@ -107360,9 +107397,6 @@ static SCSetSecurityCodeRsp* defaultSCSetSecurityCodeRspInstance = nil;
   if (self.hasEErrCode) {
     [output writeEnum:1 value:self.eErrCode];
   }
-  if (self.hasISecurityStatus) {
-    [output writeInt32:2 value:self.iSecurityStatus];
-  }
   [self.unknownFields writeToCodedOutputStream:output];
 }
 - (SInt32) serializedSize {
@@ -107374,9 +107408,6 @@ static SCSetSecurityCodeRsp* defaultSCSetSecurityCodeRspInstance = nil;
   size_ = 0;
   if (self.hasEErrCode) {
     size_ += computeEnumSize(1, self.eErrCode);
-  }
-  if (self.hasISecurityStatus) {
-    size_ += computeInt32Size(2, self.iSecurityStatus);
   }
   size_ += self.unknownFields.serializedSize;
   memoizedSerializedSize = size_;
@@ -107416,9 +107447,6 @@ static SCSetSecurityCodeRsp* defaultSCSetSecurityCodeRspInstance = nil;
   if (self.hasEErrCode) {
     [output appendFormat:@"%@%@: %d\n", indent, @"eErrCode", self.eErrCode];
   }
-  if (self.hasISecurityStatus) {
-    [output appendFormat:@"%@%@: %@\n", indent, @"iSecurityStatus", [NSNumber numberWithInteger:self.iSecurityStatus]];
-  }
   [self.unknownFields writeDescriptionTo:output withIndent:indent];
 }
 - (BOOL) isEqual:(id)other {
@@ -107432,17 +107460,12 @@ static SCSetSecurityCodeRsp* defaultSCSetSecurityCodeRspInstance = nil;
   return
       self.hasEErrCode == otherMessage.hasEErrCode &&
       (!self.hasEErrCode || self.eErrCode == otherMessage.eErrCode) &&
-      self.hasISecurityStatus == otherMessage.hasISecurityStatus &&
-      (!self.hasISecurityStatus || self.iSecurityStatus == otherMessage.iSecurityStatus) &&
       (self.unknownFields == otherMessage.unknownFields || (self.unknownFields != nil && [self.unknownFields isEqual:otherMessage.unknownFields]));
 }
 - (NSUInteger) hash {
   __block NSUInteger hashCode = 7;
   if (self.hasEErrCode) {
     hashCode = hashCode * 31 + self.eErrCode;
-  }
-  if (self.hasISecurityStatus) {
-    hashCode = hashCode * 31 + [[NSNumber numberWithInteger:self.iSecurityStatus] hash];
   }
   hashCode = hashCode * 31 + [self.unknownFields hash];
   return hashCode;
@@ -107490,9 +107513,6 @@ static SCSetSecurityCodeRsp* defaultSCSetSecurityCodeRspInstance = nil;
   if (other.hasEErrCode) {
     [self setEErrCode:other.eErrCode];
   }
-  if (other.hasISecurityStatus) {
-    [self setISecurityStatus:other.iSecurityStatus];
-  }
   [self mergeUnknownFields:other.unknownFields];
   return self;
 }
@@ -107523,10 +107543,6 @@ static SCSetSecurityCodeRsp* defaultSCSetSecurityCodeRspInstance = nil;
         }
         break;
       }
-      case 16: {
-        [self setISecurityStatus:[input readInt32]];
-        break;
-      }
     }
   }
 }
@@ -107544,22 +107560,6 @@ static SCSetSecurityCodeRsp* defaultSCSetSecurityCodeRspInstance = nil;
 - (SCSetSecurityCodeRspBuilder*) clearEErrCode {
   result.hasEErrCode = NO;
   result.eErrCode = ERROR_CODE_TYPEErrorCodeTypeSuccess;
-  return self;
-}
-- (BOOL) hasISecurityStatus {
-  return result.hasISecurityStatus;
-}
-- (SInt32) iSecurityStatus {
-  return result.iSecurityStatus;
-}
-- (SCSetSecurityCodeRspBuilder*) setISecurityStatus:(SInt32) value {
-  result.hasISecurityStatus = YES;
-  result.iSecurityStatus = value;
-  return self;
-}
-- (SCSetSecurityCodeRspBuilder*) clearISecurityStatus {
-  result.hasISecurityStatus = NO;
-  result.iSecurityStatus = 0;
   return self;
 }
 @end
