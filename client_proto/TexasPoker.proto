@@ -2585,7 +2585,7 @@ message CSSetProtectStatus{
 
 message SCSetProtectStatusRsp{
     required ERROR_CODE_TYPE eErrCode = 1;                                      //错误类型
-    optional int32 iProtectStatus=2;                                           //0关闭 1开启  
+    optional int32 iProtectStatus=2;                                           //0关闭 1开启  回包携带
 };
 
 //安全码模式开关
@@ -2596,6 +2596,7 @@ message CSSetSecurityStatus{
 message SCSetSecurityStatusRsp{
     required ERROR_CODE_TYPE eErrCode = 1;                                      //错误类型
     optional int32 iInitSecurityCode = 2;                                       //0 不需要 1需要初始化安全码
+    optional int32 iSecurityStatus=3;                                           //0关闭 1开启   回包携带
 };
 
 
@@ -2607,7 +2608,6 @@ message CSSetSecurityCode{
 };
 message SCSetSecurityCodeRsp{
      required ERROR_CODE_TYPE eErrCode = 1;                                      //错误类型 
-     optional int32 iSecurityStatus=2;                                           //0关闭 1开启  
 };
 
 
