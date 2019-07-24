@@ -2585,6 +2585,7 @@ message CSSetProtectStatus{
 
 message SCSetProtectStatusRsp{
     required ERROR_CODE_TYPE eErrCode = 1;                                      //错误类型
+    optional int32 iProtectStatus=2;                                           //0关闭 1开启  
 };
 
 //安全码模式开关
@@ -2596,21 +2597,29 @@ message SCSetSecurityStatusRsp{
     required ERROR_CODE_TYPE eErrCode = 1;                                      //错误类型
     optional int32 iInitSecurityCode = 2;                                       //0 不需要 1需要初始化安全码
 };
-//设置安全码
+
+
+//设置/重置 安全码
 message CSSetSecurityCode{
     required int64 uuid = 1 ;
-    optional string sCode =2 ;                                                 
+    optional string sCode =2 ;     
+    optional string sVerifyCode=3;                                               //重置安全码上传                                        
 };
 message SCSetSecurityCodeRsp{
      required ERROR_CODE_TYPE eErrCode = 1;                                      //错误类型 
+     optional int32 iSecurityStatus=2;                                           //0关闭 1开启  
 };
 
+
+//发送验证码
 message CSResetSecurityCode{
     required int64 uuid = 1 ;                                                  
 };
 message SCResetSecurityCodeRsp{
     required ERROR_CODE_TYPE eErrCode = 1;                                      //错误类型 
 };
+
+
 //重置安全码 手机/邮箱 安全码验证
 message CSResetSecurityVerifyCode{
     required int64 uuid = 1 ;
