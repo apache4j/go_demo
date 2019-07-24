@@ -2654,3 +2654,14 @@ message SCUploadSecurityCodeRsp{
      optional int32 iRemaintimes =3 ;
      optional int64 lRetryTime = 4 ;                                             //错误重试时间
 };
+message CSGetUserStrID{
+    required int64 uuid= 1;
+}
+message SCGetUserStrIDRsp{
+    required ERROR_CODE_TYPE eErrCode = 1;                                      //错误类型
+    optional string strID = 2;                                                  //邮箱或者手机
+    optional int32 iType =3 ;                                                   //0手机 1邮箱
+}
+
+
+
