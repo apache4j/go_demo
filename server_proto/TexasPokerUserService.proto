@@ -720,7 +720,7 @@ message SetUserSecurityCodeRequest{
 }
 
 message SetUserSecurityCodeResponse{
-     required int32 iErrorCode = 1;                                          //成功码 
+     required int32 iErrorCode = 1;                                          //成功码   0成功 1失败 2成功(需要初始化安全码)
 }
 
 

@@ -2613,19 +2613,33 @@ message SCSetSecurityCodeRsp{
 
 //发送验证码
 message CSResetSecurityCode{
-    required int64 uuid = 1 ;                                                  
+    required int64 uuid = 1 ;     
+    optional int32  iAppType = 2; 
+    optional string sTicket = 3;                                //验证码票据信息
+    optional string sRandstr = 4;                               //验证码客户端验证回调的随机串                                              
 };
 message SCResetSecurityCodeRsp{
     required ERROR_CODE_TYPE eErrCode = 1;                                      //错误类型 
 };
 
+//重新获取验证码
+message CSRegetCommonVerifyCode{
+    required int64 uuid = 1 ;     
+    optional int32  iAppType = 2; 
+    optional string sTicket = 3;                                //验证码票据信息
+    optional string sRandstr = 4;                               //验证码客户端验证回调的随机串     
+    optional int32 iType = 5;                                   //0重置安全码的验证码    
+}
+messgae SCRegetCommonVerifyCodeRsp{
+    required ERROR_CODE_TYPE eErrCode = 1;                                      //错误类型 
+}
 
 //重置安全码 手机/邮箱 安全码验证
 message CSResetSecurityVerifyCode{
     required int64 uuid = 1 ;
     optional string sVerifyCode = 2;                                            //验证     
 };
-message CSResetSecurityVerifyCodeRsp{
+message SCResetSecurityVerifyCodeRsp{
      required ERROR_CODE_TYPE eErrCode = 1;                                      //错误类型 
 };
 

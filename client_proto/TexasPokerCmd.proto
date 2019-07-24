@@ -451,6 +451,7 @@ enum TEXAS_CMD{
     Cmd_CSResetSecurityVerifyCode =448;
     Cmd_CSUploadSecurityCode = 449;
     Cmd_CSGetCowBoyUpperBoardReview = 450;              //牛仔获取上局回顾
+    Cmd_CSRegetCommonVerifyCode = 451;             //再次获取重置二级密码的验证码
 
 
     Cmd_SCRegisterRsp = 1001;			                //用户注册返回包
@@ -892,6 +893,7 @@ enum TEXAS_CMD{
     Cmd_SCResetSecurityVerifyCodeRsp =10448;
     Cmd_SCUploadSecurityCodeRsp = 10449;
     Cmd_SCGetCowBoyUpperBoardReviewRsp = 10450;
+    Cmd_SCRegetCommonVerifyCodeRsp = 10451;
 
 
     //小游戏
