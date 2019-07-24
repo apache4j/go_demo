@@ -188,6 +188,8 @@
 @class CSQuitQuickGameRoomBuilder;
 @class CSReconnect;
 @class CSReconnectBuilder;
+@class CSRegetCommonVerifyCode;
+@class CSRegetCommonVerifyCodeBuilder;
 @class CSRegetVerifyCode;
 @class CSRegetVerifyCodeBuilder;
 @class CSRegetVerifyCodeByEmail;
@@ -232,8 +234,6 @@
 @class CSResetSecurityCodeBuilder;
 @class CSResetSecurityVerifyCode;
 @class CSResetSecurityVerifyCodeBuilder;
-@class CSResetSecurityVerifyCodeRsp;
-@class CSResetSecurityVerifyCodeRspBuilder;
 @class CSReturnGame;
 @class CSReturnGameBuilder;
 @class CSSearchFriend;
@@ -662,6 +662,8 @@
 @class SCQuitQuickGameRoomRspBuilder;
 @class SCReconnectRsp;
 @class SCReconnectRspBuilder;
+@class SCRegetCommonVerifyCodeRsp;
+@class SCRegetCommonVerifyCodeRspBuilder;
 @class SCRegetVerifyCodeByEmailRsp;
 @class SCRegetVerifyCodeByEmailRspBuilder;
 @class SCRegetVerifyCodeRsp;
@@ -704,6 +706,8 @@
 @class SCResetPwdVerifyCodeRspBuilder;
 @class SCResetSecurityCodeRsp;
 @class SCResetSecurityCodeRspBuilder;
+@class SCResetSecurityVerifyCodeRsp;
+@class SCResetSecurityVerifyCodeRspBuilder;
 @class SCReturnGameRsp;
 @class SCReturnGameRspBuilder;
 @class SCSearchFriendRsp;
@@ -23540,10 +23544,22 @@ BOOL INSURANCE_STATUSIsValidValue(INSURANCE_STATUS value);
 @interface CSResetSecurityCode : PBGeneratedMessage {
 @private
   BOOL hasUuid_:1;
+  BOOL hasIAppType_:1;
+  BOOL hasSTicket_:1;
+  BOOL hasSRandstr_:1;
   SInt64 uuid;
+  SInt32 iAppType;
+  NSString* sTicket;
+  NSString* sRandstr;
 }
 - (BOOL) hasUuid;
+- (BOOL) hasIAppType;
+- (BOOL) hasSTicket;
+- (BOOL) hasSRandstr;
 @property (readonly) SInt64 uuid;
+@property (readonly) SInt32 iAppType;
+@property (readonly, strong) NSString* sTicket;
+@property (readonly, strong) NSString* sRandstr;
 
 + (CSResetSecurityCode*) defaultInstance;
 - (CSResetSecurityCode*) defaultInstance;
@@ -23584,6 +23600,21 @@ BOOL INSURANCE_STATUSIsValidValue(INSURANCE_STATUS value);
 - (SInt64) uuid;
 - (CSResetSecurityCodeBuilder*) setUuid:(SInt64) value;
 - (CSResetSecurityCodeBuilder*) clearUuid;
+
+- (BOOL) hasIAppType;
+- (SInt32) iAppType;
+- (CSResetSecurityCodeBuilder*) setIAppType:(SInt32) value;
+- (CSResetSecurityCodeBuilder*) clearIAppType;
+
+- (BOOL) hasSTicket;
+- (NSString*) sTicket;
+- (CSResetSecurityCodeBuilder*) setSTicket:(NSString*) value;
+- (CSResetSecurityCodeBuilder*) clearSTicket;
+
+- (BOOL) hasSRandstr;
+- (NSString*) sRandstr;
+- (CSResetSecurityCodeBuilder*) setSRandstr:(NSString*) value;
+- (CSResetSecurityCodeBuilder*) clearSRandstr;
 @end
 
 @interface SCResetSecurityCodeRsp : PBGeneratedMessage {
@@ -23633,6 +23664,140 @@ BOOL INSURANCE_STATUSIsValidValue(INSURANCE_STATUS value);
 - (ERROR_CODE_TYPE) eErrCode;
 - (SCResetSecurityCodeRspBuilder*) setEErrCode:(ERROR_CODE_TYPE) value;
 - (SCResetSecurityCodeRspBuilder*) clearEErrCode;
+@end
+
+@interface CSRegetCommonVerifyCode : PBGeneratedMessage {
+@private
+  BOOL hasUuid_:1;
+  BOOL hasIAppType_:1;
+  BOOL hasIType_:1;
+  BOOL hasSTicket_:1;
+  BOOL hasSRandstr_:1;
+  SInt64 uuid;
+  SInt32 iAppType;
+  SInt32 iType;
+  NSString* sTicket;
+  NSString* sRandstr;
+}
+- (BOOL) hasUuid;
+- (BOOL) hasIAppType;
+- (BOOL) hasSTicket;
+- (BOOL) hasSRandstr;
+- (BOOL) hasIType;
+@property (readonly) SInt64 uuid;
+@property (readonly) SInt32 iAppType;
+@property (readonly, strong) NSString* sTicket;
+@property (readonly, strong) NSString* sRandstr;
+@property (readonly) SInt32 iType;
+
++ (CSRegetCommonVerifyCode*) defaultInstance;
+- (CSRegetCommonVerifyCode*) defaultInstance;
+
+- (BOOL) isInitialized;
+- (void) writeToCodedOutputStream:(PBCodedOutputStream*) output;
+- (CSRegetCommonVerifyCodeBuilder*) builder;
++ (CSRegetCommonVerifyCodeBuilder*) builder;
++ (CSRegetCommonVerifyCodeBuilder*) builderWithPrototype:(CSRegetCommonVerifyCode*) prototype;
+- (CSRegetCommonVerifyCodeBuilder*) toBuilder;
+
++ (CSRegetCommonVerifyCode*) parseFromData:(NSData*) data;
++ (CSRegetCommonVerifyCode*) parseFromData:(NSData*) data extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
++ (CSRegetCommonVerifyCode*) parseFromInputStream:(NSInputStream*) input;
++ (CSRegetCommonVerifyCode*) parseFromInputStream:(NSInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
++ (CSRegetCommonVerifyCode*) parseFromCodedInputStream:(PBCodedInputStream*) input;
++ (CSRegetCommonVerifyCode*) parseFromCodedInputStream:(PBCodedInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
+@end
+
+@interface CSRegetCommonVerifyCodeBuilder : PBGeneratedMessageBuilder {
+@private
+  CSRegetCommonVerifyCode* result;
+}
+
+- (CSRegetCommonVerifyCode*) defaultInstance;
+
+- (CSRegetCommonVerifyCodeBuilder*) clear;
+- (CSRegetCommonVerifyCodeBuilder*) clone;
+
+- (CSRegetCommonVerifyCode*) build;
+- (CSRegetCommonVerifyCode*) buildPartial;
+
+- (CSRegetCommonVerifyCodeBuilder*) mergeFrom:(CSRegetCommonVerifyCode*) other;
+- (CSRegetCommonVerifyCodeBuilder*) mergeFromCodedInputStream:(PBCodedInputStream*) input;
+- (CSRegetCommonVerifyCodeBuilder*) mergeFromCodedInputStream:(PBCodedInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
+
+- (BOOL) hasUuid;
+- (SInt64) uuid;
+- (CSRegetCommonVerifyCodeBuilder*) setUuid:(SInt64) value;
+- (CSRegetCommonVerifyCodeBuilder*) clearUuid;
+
+- (BOOL) hasIAppType;
+- (SInt32) iAppType;
+- (CSRegetCommonVerifyCodeBuilder*) setIAppType:(SInt32) value;
+- (CSRegetCommonVerifyCodeBuilder*) clearIAppType;
+
+- (BOOL) hasSTicket;
+- (NSString*) sTicket;
+- (CSRegetCommonVerifyCodeBuilder*) setSTicket:(NSString*) value;
+- (CSRegetCommonVerifyCodeBuilder*) clearSTicket;
+
+- (BOOL) hasSRandstr;
+- (NSString*) sRandstr;
+- (CSRegetCommonVerifyCodeBuilder*) setSRandstr:(NSString*) value;
+- (CSRegetCommonVerifyCodeBuilder*) clearSRandstr;
+
+- (BOOL) hasIType;
+- (SInt32) iType;
+- (CSRegetCommonVerifyCodeBuilder*) setIType:(SInt32) value;
+- (CSRegetCommonVerifyCodeBuilder*) clearIType;
+@end
+
+@interface SCRegetCommonVerifyCodeRsp : PBGeneratedMessage {
+@private
+  BOOL hasEErrCode_:1;
+  ERROR_CODE_TYPE eErrCode;
+}
+- (BOOL) hasEErrCode;
+@property (readonly) ERROR_CODE_TYPE eErrCode;
+
++ (SCRegetCommonVerifyCodeRsp*) defaultInstance;
+- (SCRegetCommonVerifyCodeRsp*) defaultInstance;
+
+- (BOOL) isInitialized;
+- (void) writeToCodedOutputStream:(PBCodedOutputStream*) output;
+- (SCRegetCommonVerifyCodeRspBuilder*) builder;
++ (SCRegetCommonVerifyCodeRspBuilder*) builder;
++ (SCRegetCommonVerifyCodeRspBuilder*) builderWithPrototype:(SCRegetCommonVerifyCodeRsp*) prototype;
+- (SCRegetCommonVerifyCodeRspBuilder*) toBuilder;
+
++ (SCRegetCommonVerifyCodeRsp*) parseFromData:(NSData*) data;
++ (SCRegetCommonVerifyCodeRsp*) parseFromData:(NSData*) data extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
++ (SCRegetCommonVerifyCodeRsp*) parseFromInputStream:(NSInputStream*) input;
++ (SCRegetCommonVerifyCodeRsp*) parseFromInputStream:(NSInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
++ (SCRegetCommonVerifyCodeRsp*) parseFromCodedInputStream:(PBCodedInputStream*) input;
++ (SCRegetCommonVerifyCodeRsp*) parseFromCodedInputStream:(PBCodedInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
+@end
+
+@interface SCRegetCommonVerifyCodeRspBuilder : PBGeneratedMessageBuilder {
+@private
+  SCRegetCommonVerifyCodeRsp* result;
+}
+
+- (SCRegetCommonVerifyCodeRsp*) defaultInstance;
+
+- (SCRegetCommonVerifyCodeRspBuilder*) clear;
+- (SCRegetCommonVerifyCodeRspBuilder*) clone;
+
+- (SCRegetCommonVerifyCodeRsp*) build;
+- (SCRegetCommonVerifyCodeRsp*) buildPartial;
+
+- (SCRegetCommonVerifyCodeRspBuilder*) mergeFrom:(SCRegetCommonVerifyCodeRsp*) other;
+- (SCRegetCommonVerifyCodeRspBuilder*) mergeFromCodedInputStream:(PBCodedInputStream*) input;
+- (SCRegetCommonVerifyCodeRspBuilder*) mergeFromCodedInputStream:(PBCodedInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
+
+- (BOOL) hasEErrCode;
+- (ERROR_CODE_TYPE) eErrCode;
+- (SCRegetCommonVerifyCodeRspBuilder*) setEErrCode:(ERROR_CODE_TYPE) value;
+- (SCRegetCommonVerifyCodeRspBuilder*) clearEErrCode;
 @end
 
 @interface CSResetSecurityVerifyCode : PBGeneratedMessage {
@@ -23693,7 +23858,7 @@ BOOL INSURANCE_STATUSIsValidValue(INSURANCE_STATUS value);
 - (CSResetSecurityVerifyCodeBuilder*) clearSVerifyCode;
 @end
 
-@interface CSResetSecurityVerifyCodeRsp : PBGeneratedMessage {
+@interface SCResetSecurityVerifyCodeRsp : PBGeneratedMessage {
 @private
   BOOL hasEErrCode_:1;
   ERROR_CODE_TYPE eErrCode;
@@ -23701,45 +23866,45 @@ BOOL INSURANCE_STATUSIsValidValue(INSURANCE_STATUS value);
 - (BOOL) hasEErrCode;
 @property (readonly) ERROR_CODE_TYPE eErrCode;
 
-+ (CSResetSecurityVerifyCodeRsp*) defaultInstance;
-- (CSResetSecurityVerifyCodeRsp*) defaultInstance;
++ (SCResetSecurityVerifyCodeRsp*) defaultInstance;
+- (SCResetSecurityVerifyCodeRsp*) defaultInstance;
 
 - (BOOL) isInitialized;
 - (void) writeToCodedOutputStream:(PBCodedOutputStream*) output;
-- (CSResetSecurityVerifyCodeRspBuilder*) builder;
-+ (CSResetSecurityVerifyCodeRspBuilder*) builder;
-+ (CSResetSecurityVerifyCodeRspBuilder*) builderWithPrototype:(CSResetSecurityVerifyCodeRsp*) prototype;
-- (CSResetSecurityVerifyCodeRspBuilder*) toBuilder;
+- (SCResetSecurityVerifyCodeRspBuilder*) builder;
++ (SCResetSecurityVerifyCodeRspBuilder*) builder;
++ (SCResetSecurityVerifyCodeRspBuilder*) builderWithPrototype:(SCResetSecurityVerifyCodeRsp*) prototype;
+- (SCResetSecurityVerifyCodeRspBuilder*) toBuilder;
 
-+ (CSResetSecurityVerifyCodeRsp*) parseFromData:(NSData*) data;
-+ (CSResetSecurityVerifyCodeRsp*) parseFromData:(NSData*) data extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
-+ (CSResetSecurityVerifyCodeRsp*) parseFromInputStream:(NSInputStream*) input;
-+ (CSResetSecurityVerifyCodeRsp*) parseFromInputStream:(NSInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
-+ (CSResetSecurityVerifyCodeRsp*) parseFromCodedInputStream:(PBCodedInputStream*) input;
-+ (CSResetSecurityVerifyCodeRsp*) parseFromCodedInputStream:(PBCodedInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
++ (SCResetSecurityVerifyCodeRsp*) parseFromData:(NSData*) data;
++ (SCResetSecurityVerifyCodeRsp*) parseFromData:(NSData*) data extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
++ (SCResetSecurityVerifyCodeRsp*) parseFromInputStream:(NSInputStream*) input;
++ (SCResetSecurityVerifyCodeRsp*) parseFromInputStream:(NSInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
++ (SCResetSecurityVerifyCodeRsp*) parseFromCodedInputStream:(PBCodedInputStream*) input;
++ (SCResetSecurityVerifyCodeRsp*) parseFromCodedInputStream:(PBCodedInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
 @end
 
-@interface CSResetSecurityVerifyCodeRspBuilder : PBGeneratedMessageBuilder {
+@interface SCResetSecurityVerifyCodeRspBuilder : PBGeneratedMessageBuilder {
 @private
-  CSResetSecurityVerifyCodeRsp* result;
+  SCResetSecurityVerifyCodeRsp* result;
 }
 
-- (CSResetSecurityVerifyCodeRsp*) defaultInstance;
+- (SCResetSecurityVerifyCodeRsp*) defaultInstance;
 
-- (CSResetSecurityVerifyCodeRspBuilder*) clear;
-- (CSResetSecurityVerifyCodeRspBuilder*) clone;
+- (SCResetSecurityVerifyCodeRspBuilder*) clear;
+- (SCResetSecurityVerifyCodeRspBuilder*) clone;
 
-- (CSResetSecurityVerifyCodeRsp*) build;
-- (CSResetSecurityVerifyCodeRsp*) buildPartial;
+- (SCResetSecurityVerifyCodeRsp*) build;
+- (SCResetSecurityVerifyCodeRsp*) buildPartial;
 
-- (CSResetSecurityVerifyCodeRspBuilder*) mergeFrom:(CSResetSecurityVerifyCodeRsp*) other;
-- (CSResetSecurityVerifyCodeRspBuilder*) mergeFromCodedInputStream:(PBCodedInputStream*) input;
-- (CSResetSecurityVerifyCodeRspBuilder*) mergeFromCodedInputStream:(PBCodedInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
+- (SCResetSecurityVerifyCodeRspBuilder*) mergeFrom:(SCResetSecurityVerifyCodeRsp*) other;
+- (SCResetSecurityVerifyCodeRspBuilder*) mergeFromCodedInputStream:(PBCodedInputStream*) input;
+- (SCResetSecurityVerifyCodeRspBuilder*) mergeFromCodedInputStream:(PBCodedInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
 
 - (BOOL) hasEErrCode;
 - (ERROR_CODE_TYPE) eErrCode;
-- (CSResetSecurityVerifyCodeRspBuilder*) setEErrCode:(ERROR_CODE_TYPE) value;
-- (CSResetSecurityVerifyCodeRspBuilder*) clearEErrCode;
+- (SCResetSecurityVerifyCodeRspBuilder*) setEErrCode:(ERROR_CODE_TYPE) value;
+- (SCResetSecurityVerifyCodeRspBuilder*) clearEErrCode;
 @end
 
 @interface CSUploadSecurityCode : PBGeneratedMessage {

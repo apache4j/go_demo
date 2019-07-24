@@ -218,6 +218,8 @@
 @class CSReconnectBuilder;
 @class CSReentryMTTGameRoom;
 @class CSReentryMTTGameRoomBuilder;
+@class CSRegetCommonVerifyCode;
+@class CSRegetCommonVerifyCodeBuilder;
 @class CSRegetVerifyCode;
 @class CSRegetVerifyCodeBuilder;
 @class CSRegetVerifyCodeByEmail;
@@ -262,8 +264,6 @@
 @class CSResetSecurityCodeBuilder;
 @class CSResetSecurityVerifyCode;
 @class CSResetSecurityVerifyCodeBuilder;
-@class CSResetSecurityVerifyCodeRsp;
-@class CSResetSecurityVerifyCodeRspBuilder;
 @class CSReturnGame;
 @class CSReturnGameBuilder;
 @class CSReturnMTTGameRoom;
@@ -754,6 +754,8 @@
 @class SCReconnectRspBuilder;
 @class SCReentryMTTGameRoomRsp;
 @class SCReentryMTTGameRoomRspBuilder;
+@class SCRegetCommonVerifyCodeRsp;
+@class SCRegetCommonVerifyCodeRspBuilder;
 @class SCRegetVerifyCodeByEmailRsp;
 @class SCRegetVerifyCodeByEmailRspBuilder;
 @class SCRegetVerifyCodeRsp;
@@ -796,6 +798,8 @@
 @class SCResetPwdVerifyCodeRspBuilder;
 @class SCResetSecurityCodeRsp;
 @class SCResetSecurityCodeRspBuilder;
+@class SCResetSecurityVerifyCodeRsp;
+@class SCResetSecurityVerifyCodeRspBuilder;
 @class SCReturnGameRsp;
 @class SCReturnGameRspBuilder;
 @class SCReturnMTTGameRoomRsp;

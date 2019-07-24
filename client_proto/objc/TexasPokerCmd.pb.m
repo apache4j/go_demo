@@ -453,6 +453,7 @@ BOOL TEXAS_CMDIsValidValue(TEXAS_CMD value) {
     case TEXAS_CMDCmdCsresetSecurityVerifyCode:
     case TEXAS_CMDCmdCsuploadSecurityCode:
     case TEXAS_CMDCmdCsgetCowBoyUpperBoardReview:
+    case TEXAS_CMDCmdCsregetCommonVerifyCode:
     case TEXAS_CMDCmdScregisterRsp:
     case TEXAS_CMDCmdScuploadPhoneNumberRsp:
     case TEXAS_CMDCmdScuploadVerifyCodeRsp:
@@ -883,6 +884,7 @@ BOOL TEXAS_CMDIsValidValue(TEXAS_CMD value) {
     case TEXAS_CMDCmdScresetSecurityVerifyCodeRsp:
     case TEXAS_CMDCmdScuploadSecurityCodeRsp:
     case TEXAS_CMDCmdScgetCowBoyUpperBoardReviewRsp:
+    case TEXAS_CMDCmdScregetCommonVerifyCodeRsp:
     case TEXAS_CMDCmdCsminiGameStart:
     case TEXAS_CMDCmdCsminiGameChange:
     case TEXAS_CMDCmdCsminiGameDouble:

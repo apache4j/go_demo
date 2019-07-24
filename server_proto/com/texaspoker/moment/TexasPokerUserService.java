@@ -69696,7 +69696,7 @@ public final class TexasPokerUserService {
      * <code>required int32 iErrorCode = 1;</code>
      *
      * <pre>
-     *成功码 
+     *成功码   0成功 1失败 2成功(需要初始化安全码)
      * </pre>
      */
     boolean hasIErrorCode();
@@ -69704,7 +69704,7 @@ public final class TexasPokerUserService {
      * <code>required int32 iErrorCode = 1;</code>
      *
      * <pre>
-     *成功码 
+     *成功码   0成功 1失败 2成功(需要初始化安全码)
      * </pre>
      */
     int getIErrorCode();
@@ -69812,7 +69812,7 @@ public final class TexasPokerUserService {
      * <code>required int32 iErrorCode = 1;</code>
      *
      * <pre>
-     *成功码 
+     *成功码   0成功 1失败 2成功(需要初始化安全码)
      * </pre>
      */
     public boolean hasIErrorCode() {
@@ -69822,7 +69822,7 @@ public final class TexasPokerUserService {
      * <code>required int32 iErrorCode = 1;</code>
      *
      * <pre>
-     *成功码 
+     *成功码   0成功 1失败 2成功(需要初始化安全码)
      * </pre>
      */
     public int getIErrorCode() {
@@ -70071,7 +70071,7 @@ public final class TexasPokerUserService {
        * <code>required int32 iErrorCode = 1;</code>
        *
        * <pre>
-       *成功码 
+       *成功码   0成功 1失败 2成功(需要初始化安全码)
        * </pre>
        */
       public boolean hasIErrorCode() {
@@ -70081,7 +70081,7 @@ public final class TexasPokerUserService {
        * <code>required int32 iErrorCode = 1;</code>
        *
        * <pre>
-       *成功码 
+       *成功码   0成功 1失败 2成功(需要初始化安全码)
        * </pre>
        */
       public int getIErrorCode() {
@@ -70091,7 +70091,7 @@ public final class TexasPokerUserService {
        * <code>required int32 iErrorCode = 1;</code>
        *
        * <pre>
-       *成功码 
+       *成功码   0成功 1失败 2成功(需要初始化安全码)
        * </pre>
        */
       public Builder setIErrorCode(int value) {
@@ -70104,7 +70104,7 @@ public final class TexasPokerUserService {
        * <code>required int32 iErrorCode = 1;</code>
        *
        * <pre>
-       *成功码 
+       *成功码   0成功 1失败 2成功(需要初始化安全码)
        * </pre>
        */
       public Builder clearIErrorCode() {
