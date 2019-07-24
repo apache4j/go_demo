@@ -2630,7 +2630,7 @@ message CSRegetCommonVerifyCode{
     optional string sRandstr = 4;                               //验证码客户端验证回调的随机串     
     optional int32 iType = 5;                                   //0重置安全码的验证码    
 }
-messgae SCRegetCommonVerifyCodeRsp{
+message SCRegetCommonVerifyCodeRsp{
     required ERROR_CODE_TYPE eErrCode = 1;                                      //错误类型 
 }
 
