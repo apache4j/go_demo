@@ -861,7 +861,7 @@ message CrbGameRoomBaseInfo {
     optional int32 iSeatFeeRate=40;                             // 座位消耗 10000倍,收10%手续费，则传值1000
     optional int64 lDealerBuyin = 41;                           // 加勒比新版 创建房间时 庄家买入上传
     repeated int32 lBetButton = 42 ;                            // 新版下注按键值
-    optional int32 bRecommend=41;                               // 推荐标示 0 关闭 1开启
+    optional int32 bRecommend=43;                               // 推荐标示 0 关闭 1开启
 }
 
 // 牛仔的房间基本信息，该结构体内的信息创建后基本不会改变或只会改一次
