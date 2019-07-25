@@ -420,7 +420,7 @@ message SCRegisterByEmailRsp{
 //获取验证码协议
 message CSGetCaptcha{
     optional int32 iAppType = 1;
-    optional int32 iRequestType = 2;                            //1注册2注册重发3忘记密码4忘记密码重发 5安全验证重置
+    optional int32 iRequestType = 2;                            //1注册2注册重发3忘记密码4忘记密码重发 5安全验证重置 6 安全验证码重发
     optional int32 iLanguageType = 3;                           //用户使用的语言包   
 };
 
@@ -2653,6 +2653,7 @@ message SCUploadSecurityCodeRsp{
      optional int32 iErrortimes  =2 ;
      optional int32 iRemaintimes =3 ;
      optional int64 lRetryTime = 4 ;                                             //错误重试时间
+     optional int32 iSecurityStatus=5;                                           //0关闭 1开启   回包携带
 };
 message CSGetUserStrID{
     required int64 uuid= 1;
