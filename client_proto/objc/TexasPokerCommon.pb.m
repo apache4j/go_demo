@@ -229,6 +229,7 @@ BOOL ERROR_CODE_TYPEIsValidValue(ERROR_CODE_TYPE value) {
     case ERROR_CODE_TYPEErrorCodeTypeSecurityCodeError:
     case ERROR_CODE_TYPEErrorCodeTypeSecurityCodeLimit:
     case ERROR_CODE_TYPEErrorCodeTypeSecurityProtect:
+    case ERROR_CODE_TYPEErrorCodeTypeFacebookNotSupport:
     case ERROR_CODE_TYPEErrorCodeTypeMiniGameInvalidUser:
     case ERROR_CODE_TYPEErrorCodeTypeMiniGameNoMoney:
     case ERROR_CODE_TYPEErrorCodeTypeMiniGameInvalidCmd:
