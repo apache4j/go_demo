@@ -2653,7 +2653,7 @@ message SCUploadSecurityCodeRsp{
      optional int32 iErrortimes  =2 ;
      optional int32 iRemaintimes =3 ;
      optional int64 lRetryTime = 4 ;                                             //错误重试时间
-     optional int32 iSecurityStatus=5;                                           //0关闭 1开启   回包携带
+     optional int32 iProtectStatus=5;                                           //0关闭 1开启   回包携带
 };
 message CSGetUserStrID{
     required int64 uuid= 1;
