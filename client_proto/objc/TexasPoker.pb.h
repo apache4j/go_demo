@@ -23974,20 +23974,24 @@ BOOL INSURANCE_STATUSIsValidValue(INSURANCE_STATUS value);
   BOOL hasLRetryTime_:1;
   BOOL hasIErrortimes_:1;
   BOOL hasIRemaintimes_:1;
+  BOOL hasIProtectStatus_:1;
   BOOL hasEErrCode_:1;
   SInt64 lRetryTime;
   SInt32 iErrortimes;
   SInt32 iRemaintimes;
+  SInt32 iProtectStatus;
   ERROR_CODE_TYPE eErrCode;
 }
 - (BOOL) hasEErrCode;
 - (BOOL) hasIErrortimes;
 - (BOOL) hasIRemaintimes;
 - (BOOL) hasLRetryTime;
+- (BOOL) hasIProtectStatus;
 @property (readonly) ERROR_CODE_TYPE eErrCode;
 @property (readonly) SInt32 iErrortimes;
 @property (readonly) SInt32 iRemaintimes;
 @property (readonly) SInt64 lRetryTime;
+@property (readonly) SInt32 iProtectStatus;
 
 + (SCUploadSecurityCodeRsp*) defaultInstance;
 - (SCUploadSecurityCodeRsp*) defaultInstance;
@@ -24043,6 +24047,11 @@ BOOL INSURANCE_STATUSIsValidValue(INSURANCE_STATUS value);
 - (SInt64) lRetryTime;
 - (SCUploadSecurityCodeRspBuilder*) setLRetryTime:(SInt64) value;
 - (SCUploadSecurityCodeRspBuilder*) clearLRetryTime;
+
+- (BOOL) hasIProtectStatus;
+- (SInt32) iProtectStatus;
+- (SCUploadSecurityCodeRspBuilder*) setIProtectStatus:(SInt32) value;
+- (SCUploadSecurityCodeRspBuilder*) clearIProtectStatus;
 @end
 
 @interface CSGetUserStrID : PBGeneratedMessage {
