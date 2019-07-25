@@ -460,7 +460,7 @@ enum ERROR_CODE_TYPE{
     ERROR_CODE_TYPE_USER_BET_LIMIT =158;                    //此区域个人下注限红,无法下注 
     ERROR_CODE_TYPE_SECURITY_CODE_ERROR =159;               //安全码错误
     ERROR_CODE_TYPE_SECURITY_CODE_LIMIT = 160;              //安全码错误次数已达上限
-    ERROR_CODE_TYPE_SECURITY_PROTECT = 161                  //当前处于安全保护模式
+    ERROR_CODE_TYPE_SECURITY_PROTECT = 161;                 //当前处于安全保护模式
 
     ERROR_CODE_TYPE_MINI_GAME_INVALID_USER = 9001;          //非法用户
     ERROR_CODE_TYPE_MINI_GAME_NO_MONEY = 9002;              //余额不足
