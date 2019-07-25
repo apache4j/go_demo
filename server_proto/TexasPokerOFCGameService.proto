@@ -393,6 +393,16 @@ message CancelAllGameRoomResponse{
     required ERROR_CODE_TYPE eErrCode = 1;
 }
 
+
+message SetOfcGameRecommendRequest{
+    required int64 roomid = 1;                                                                  //房间id
+    optional int32 iRecommend=2;                                                                //0关闭 1开启
+}
+
+message SetOfcGameRecommendResponse{
+    required ERROR_CODE_TYPE eErrCode = 1;              
+}
+
 service OfcGameService {
     rpc createQuickOfcGameRoom(CreateQuickOfcGameRoomRequest) returns (CreateQuickOfcGameRoomResponse);
     rpc enterQuickOfcGameRoom(EnterQuickOfcGameRoomRequest) returns (EnterQuickOfcGameRoomResponse);
@@ -432,6 +442,8 @@ service OfcGameService {
 
     rpc debugOfcGameRoomInfo(DebugOfcGameRoomInfoRequest) returns (DebugOfcGameRoomInfoResponse);
     rpc cancelAllGameRoom(CancelAllGameRoomRequest) returns (CancelAllGameRoomResponse);
+
+    rpc setOfcGameRecommend(SetOfcGameRecommendRequest) returns(SetOfcGameRecommendResponse);
 };
 
 option java_generic_services = true;

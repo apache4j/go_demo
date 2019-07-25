@@ -386,6 +386,15 @@ message GetCowBoyUpperBoardReviewResponse{
     optional int64 lTotalWin = 9;                                      //总赢取
 }
 
+message SetCowBoyGameRecommendRequest{
+    required int64 roomid = 1;                                                                  //房间id
+    optional int32 iRecommend=2;                                                                //0关闭 1开启
+}
+
+message SetCowBoyGameRecommendResponse{
+    required ERROR_CODE_TYPE eErrCode = 1;              
+}
+
 service CowBoyGameService {
     // 创建房间
     rpc createCowBoyGameRoom(CreateCowBoyGameRoomRequest) returns (CreateCowBoyGameRoomResponse);
@@ -447,6 +456,8 @@ service CowBoyGameService {
     rpc removeCMSClubLimitRed(RemoveCMSClubLimitRedRequest) returns (RemoveCMSClubLimitRedResponse);
     // CMS移除俱乐部某个用户的特定限红
     rpc removeCMSClubUserLimitRed(RemoveCMSClubUserLimitRedRequest) returns (RemoveCMSClubUserLimitRedResponse);
+    //推荐位
+    rpc setCowBoyGameRecommend(SetCowBoyGameRecommendRequest) returns(SetCowBoyGameRecommendResponse);
 
     // 暂时没啥用
     rpc removeCowBoyGameRoomInfosDebug(RemoveCowBoyGameRoomInfosRequest) returns (RemoveCowBoyGameRoomInfosResponse);

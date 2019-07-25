@@ -380,6 +380,15 @@ message SetCurrentBetDoubleResponse{
     required int64 lGameRoomId = 2; 
 }
 
+message SetBullGameRecommendRequest{
+    required int64 roomid = 1;                                                                  //房间id
+    optional int32 iRecommend=2;                                                                //0关闭 1开启
+}
+
+message SetBullGameRecommendResponse{
+    required ERROR_CODE_TYPE eErrCode = 1;              
+}
+
 service BullGameService {
 //    rpc createQuickBullGameRoom(CreateQuickBullGameRoomRequest) returns (CreateQuickBullGameRoomResponse);
 //    rpc enterQuickBullGameRoom(EnterQuickBullGameRoomRequest) returns (EnterQuickBullGameRoomResponse);
@@ -415,6 +424,9 @@ service BullGameService {
 
     rpc useItem(UseItemRequest) returns (UseItemResponse);
     rpc useDelayItem(UseDelayItemRequest) returns (UseDelayItemResponse);
+
+    //推荐位设置
+    rpc setBullGameRecommend(SetBullGameRecommendRequest) returns(SetBullGameRecommendResponse);
 
     rpc getBullGameRoomBaseInfos(GetBullGameRoomBaseInfosRequest) returns (GetBullGameRoomBaseInfosResponse);
     rpc setCurrentBetMultiple(SetCurrentBetMultipleRequest) returns (SetCurrentBetDoubleResponse);

@@ -607,6 +607,16 @@ message GetGameRoomBaseInfoListResponse {
     repeated GameRoomBaseInfo vGameRoomBaseInfos = 2;                                         //房间基本信息列表
 };
 
+message SetGameRecommendRequest{
+    required int64 roomid = 1;                                                                  //房间id
+    optional int32 iRecommend=2;                                                                //0关闭 1开启
+}
+
+message SetGameRecommendResponse{
+    required ERROR_CODE_TYPE eErrCode = 1;              
+}
+
+
 
 service GameService {
     rpc createGameRoom(CreateGameRoomRequest) returns (CreateGameRoomResponse);
@@ -672,6 +682,9 @@ service GameService {
     
     //重启结算所有游戏
     rpc clearAllGame(ClearAllGameRequest) returns (ClearAllGameResponse);
+
+    //推荐位
+    rpc setGameRecommend(SetGameRecommendRequest) returns(SetGameRecommendResponse);
 
     rpc getGameRoomBaseInfo(GetGameRoomBaseInfoRequest) returns (GetGameRoomBaseInfoResponse);
     rpc getGameRoomBaseInfoList(GetGameRoomBaseInfoListRequest) returns (GetGameRoomBaseInfoListResponse);

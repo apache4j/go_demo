@@ -312,6 +312,17 @@ message GetCrbGameRoomBaseInfoListResponse {
 };
 
 
+message SetCrbGameRecommendRequest{
+    required int64 roomid = 1;                                                                  //房间id
+    optional int32 iRecommend=2;                                                                //0关闭 1开启
+}
+
+message SetCrbGameRecommendResponse{
+    required ERROR_CODE_TYPE eErrCode = 1;              
+}
+
+
+
 
 service CrbGameService {
 
@@ -357,6 +368,8 @@ service CrbGameService {
     rpc setCrbBuyinControlState(SetCrbBuyinControlStateRequest) returns (SetCrbBuyinControlStateResponse);
 
     rpc getCrbGameRoomBaseInfoList(GetCrbGameRoomBaseInfoListRequest) returns(GetCrbGameRoomBaseInfoListResponse);
+
+    rpc setCrbGameRecommend(SetCrbGameRecommendRequest) returns(SetCrbGameRecommendResponse);
 
     
     
