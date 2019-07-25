@@ -109763,5 +109763,508 @@ static SCUploadSecurityCodeRsp* defaultSCUploadSecurityCodeRspInstance = nil;
 }
 @end
 
+@interface CSGetUserStrID ()
+@property SInt64 uuid;
+@end
+
+@implementation CSGetUserStrID
+
+- (BOOL) hasUuid {
+  return !!hasUuid_;
+}
+- (void) setHasUuid:(BOOL) value_ {
+  hasUuid_ = !!value_;
+}
+@synthesize uuid;
+- (id) init {
+  if ((self = [super init])) {
+    self.uuid = 0L;
+  }
+  return self;
+}
+static CSGetUserStrID* defaultCSGetUserStrIDInstance = nil;
++ (void) initialize {
+  if (self == [CSGetUserStrID class]) {
+    defaultCSGetUserStrIDInstance = [[CSGetUserStrID alloc] init];
+  }
+}
++ (CSGetUserStrID*) defaultInstance {
+  return defaultCSGetUserStrIDInstance;
+}
+- (CSGetUserStrID*) defaultInstance {
+  return defaultCSGetUserStrIDInstance;
+}
+- (BOOL) isInitialized {
+  if (!self.hasUuid) {
+    return NO;
+  }
+  return YES;
+}
+- (void) writeToCodedOutputStream:(PBCodedOutputStream*) output {
+  if (self.hasUuid) {
+    [output writeInt64:1 value:self.uuid];
+  }
+  [self.unknownFields writeToCodedOutputStream:output];
+}
+- (SInt32) serializedSize {
+  __block SInt32 size_ = memoizedSerializedSize;
+  if (size_ != -1) {
+    return size_;
+  }
+
+  size_ = 0;
+  if (self.hasUuid) {
+    size_ += computeInt64Size(1, self.uuid);
+  }
+  size_ += self.unknownFields.serializedSize;
+  memoizedSerializedSize = size_;
+  return size_;
+}
++ (CSGetUserStrID*) parseFromData:(NSData*) data {
+  return (CSGetUserStrID*)[[[CSGetUserStrID builder] mergeFromData:data] build];
+}
++ (CSGetUserStrID*) parseFromData:(NSData*) data extensionRegistry:(PBExtensionRegistry*) extensionRegistry {
+  return (CSGetUserStrID*)[[[CSGetUserStrID builder] mergeFromData:data extensionRegistry:extensionRegistry] build];
+}
++ (CSGetUserStrID*) parseFromInputStream:(NSInputStream*) input {
+  return (CSGetUserStrID*)[[[CSGetUserStrID builder] mergeFromInputStream:input] build];
+}
++ (CSGetUserStrID*) parseFromInputStream:(NSInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry {
+  return (CSGetUserStrID*)[[[CSGetUserStrID builder] mergeFromInputStream:input extensionRegistry:extensionRegistry] build];
+}
++ (CSGetUserStrID*) parseFromCodedInputStream:(PBCodedInputStream*) input {
+  return (CSGetUserStrID*)[[[CSGetUserStrID builder] mergeFromCodedInputStream:input] build];
+}
++ (CSGetUserStrID*) parseFromCodedInputStream:(PBCodedInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry {
+  return (CSGetUserStrID*)[[[CSGetUserStrID builder] mergeFromCodedInputStream:input extensionRegistry:extensionRegistry] build];
+}
++ (CSGetUserStrIDBuilder*) builder {
+  return [[CSGetUserStrIDBuilder alloc] init];
+}
++ (CSGetUserStrIDBuilder*) builderWithPrototype:(CSGetUserStrID*) prototype {
+  return [[CSGetUserStrID builder] mergeFrom:prototype];
+}
+- (CSGetUserStrIDBuilder*) builder {
+  return [CSGetUserStrID builder];
+}
+- (CSGetUserStrIDBuilder*) toBuilder {
+  return [CSGetUserStrID builderWithPrototype:self];
+}
+- (void) writeDescriptionTo:(NSMutableString*) output withIndent:(NSString*) indent {
+  if (self.hasUuid) {
+    [output appendFormat:@"%@%@: %@\n", indent, @"uuid", [NSNumber numberWithLongLong:self.uuid]];
+  }
+  [self.unknownFields writeDescriptionTo:output withIndent:indent];
+}
+- (BOOL) isEqual:(id)other {
+  if (other == self) {
+    return YES;
+  }
+  if (![other isKindOfClass:[CSGetUserStrID class]]) {
+    return NO;
+  }
+  CSGetUserStrID *otherMessage = other;
+  return
+      self.hasUuid == otherMessage.hasUuid &&
+      (!self.hasUuid || self.uuid == otherMessage.uuid) &&
+      (self.unknownFields == otherMessage.unknownFields || (self.unknownFields != nil && [self.unknownFields isEqual:otherMessage.unknownFields]));
+}
+- (NSUInteger) hash {
+  __block NSUInteger hashCode = 7;
+  if (self.hasUuid) {
+    hashCode = hashCode * 31 + [[NSNumber numberWithLongLong:self.uuid] hash];
+  }
+  hashCode = hashCode * 31 + [self.unknownFields hash];
+  return hashCode;
+}
+@end
+
+@interface CSGetUserStrIDBuilder()
+@property (strong) CSGetUserStrID* result;
+@end
+
+@implementation CSGetUserStrIDBuilder
+@synthesize result;
+- (id) init {
+  if ((self = [super init])) {
+    self.result = [[CSGetUserStrID alloc] init];
+  }
+  return self;
+}
+- (PBGeneratedMessage*) internalGetResult {
+  return result;
+}
+- (CSGetUserStrIDBuilder*) clear {
+  self.result = [[CSGetUserStrID alloc] init];
+  return self;
+}
+- (CSGetUserStrIDBuilder*) clone {
+  return [CSGetUserStrID builderWithPrototype:result];
+}
+- (CSGetUserStrID*) defaultInstance {
+  return [CSGetUserStrID defaultInstance];
+}
+- (CSGetUserStrID*) build {
+  [self checkInitialized];
+  return [self buildPartial];
+}
+- (CSGetUserStrID*) buildPartial {
+  CSGetUserStrID* returnMe = result;
+  self.result = nil;
+  return returnMe;
+}
+- (CSGetUserStrIDBuilder*) mergeFrom:(CSGetUserStrID*) other {
+  if (other == [CSGetUserStrID defaultInstance]) {
+    return self;
+  }
+  if (other.hasUuid) {
+    [self setUuid:other.uuid];
+  }
+  [self mergeUnknownFields:other.unknownFields];
+  return self;
+}
+- (CSGetUserStrIDBuilder*) mergeFromCodedInputStream:(PBCodedInputStream*) input {
+  return [self mergeFromCodedInputStream:input extensionRegistry:[PBExtensionRegistry emptyRegistry]];
+}
+- (CSGetUserStrIDBuilder*) mergeFromCodedInputStream:(PBCodedInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry {
+  PBUnknownFieldSetBuilder* unknownFields = [PBUnknownFieldSet builderWithUnknownFields:self.unknownFields];
+  while (YES) {
+    SInt32 tag = [input readTag];
+    switch (tag) {
+      case 0:
+        [self setUnknownFields:[unknownFields build]];
+        return self;
+      default: {
+        if (![self parseUnknownField:input unknownFields:unknownFields extensionRegistry:extensionRegistry tag:tag]) {
+          [self setUnknownFields:[unknownFields build]];
+          return self;
+        }
+        break;
+      }
+      case 8: {
+        [self setUuid:[input readInt64]];
+        break;
+      }
+    }
+  }
+}
+- (BOOL) hasUuid {
+  return result.hasUuid;
+}
+- (SInt64) uuid {
+  return result.uuid;
+}
+- (CSGetUserStrIDBuilder*) setUuid:(SInt64) value {
+  result.hasUuid = YES;
+  result.uuid = value;
+  return self;
+}
+- (CSGetUserStrIDBuilder*) clearUuid {
+  result.hasUuid = NO;
+  result.uuid = 0L;
+  return self;
+}
+@end
+
+@interface SCGetUserStrIDRsp ()
+@property ERROR_CODE_TYPE eErrCode;
+@property (strong) NSString* strId;
+@property SInt32 iType;
+@end
+
+@implementation SCGetUserStrIDRsp
+
+- (BOOL) hasEErrCode {
+  return !!hasEErrCode_;
+}
+- (void) setHasEErrCode:(BOOL) value_ {
+  hasEErrCode_ = !!value_;
+}
+@synthesize eErrCode;
+- (BOOL) hasStrId {
+  return !!hasStrId_;
+}
+- (void) setHasStrId:(BOOL) value_ {
+  hasStrId_ = !!value_;
+}
+@synthesize strId;
+- (BOOL) hasIType {
+  return !!hasIType_;
+}
+- (void) setHasIType:(BOOL) value_ {
+  hasIType_ = !!value_;
+}
+@synthesize iType;
+- (id) init {
+  if ((self = [super init])) {
+    self.eErrCode = ERROR_CODE_TYPEErrorCodeTypeSuccess;
+    self.strId = @"";
+    self.iType = 0;
+  }
+  return self;
+}
+static SCGetUserStrIDRsp* defaultSCGetUserStrIDRspInstance = nil;
++ (void) initialize {
+  if (self == [SCGetUserStrIDRsp class]) {
+    defaultSCGetUserStrIDRspInstance = [[SCGetUserStrIDRsp alloc] init];
+  }
+}
++ (SCGetUserStrIDRsp*) defaultInstance {
+  return defaultSCGetUserStrIDRspInstance;
+}
+- (SCGetUserStrIDRsp*) defaultInstance {
+  return defaultSCGetUserStrIDRspInstance;
+}
+- (BOOL) isInitialized {
+  if (!self.hasEErrCode) {
+    return NO;
+  }
+  return YES;
+}
+- (void) writeToCodedOutputStream:(PBCodedOutputStream*) output {
+  if (self.hasEErrCode) {
+    [output writeEnum:1 value:self.eErrCode];
+  }
+  if (self.hasStrId) {
+    [output writeString:2 value:self.strId];
+  }
+  if (self.hasIType) {
+    [output writeInt32:3 value:self.iType];
+  }
+  [self.unknownFields writeToCodedOutputStream:output];
+}
+- (SInt32) serializedSize {
+  __block SInt32 size_ = memoizedSerializedSize;
+  if (size_ != -1) {
+    return size_;
+  }
+
+  size_ = 0;
+  if (self.hasEErrCode) {
+    size_ += computeEnumSize(1, self.eErrCode);
+  }
+  if (self.hasStrId) {
+    size_ += computeStringSize(2, self.strId);
+  }
+  if (self.hasIType) {
+    size_ += computeInt32Size(3, self.iType);
+  }
+  size_ += self.unknownFields.serializedSize;
+  memoizedSerializedSize = size_;
+  return size_;
+}
++ (SCGetUserStrIDRsp*) parseFromData:(NSData*) data {
+  return (SCGetUserStrIDRsp*)[[[SCGetUserStrIDRsp builder] mergeFromData:data] build];
+}
++ (SCGetUserStrIDRsp*) parseFromData:(NSData*) data extensionRegistry:(PBExtensionRegistry*) extensionRegistry {
+  return (SCGetUserStrIDRsp*)[[[SCGetUserStrIDRsp builder] mergeFromData:data extensionRegistry:extensionRegistry] build];
+}
++ (SCGetUserStrIDRsp*) parseFromInputStream:(NSInputStream*) input {
+  return (SCGetUserStrIDRsp*)[[[SCGetUserStrIDRsp builder] mergeFromInputStream:input] build];
+}
++ (SCGetUserStrIDRsp*) parseFromInputStream:(NSInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry {
+  return (SCGetUserStrIDRsp*)[[[SCGetUserStrIDRsp builder] mergeFromInputStream:input extensionRegistry:extensionRegistry] build];
+}
++ (SCGetUserStrIDRsp*) parseFromCodedInputStream:(PBCodedInputStream*) input {
+  return (SCGetUserStrIDRsp*)[[[SCGetUserStrIDRsp builder] mergeFromCodedInputStream:input] build];
+}
++ (SCGetUserStrIDRsp*) parseFromCodedInputStream:(PBCodedInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry {
+  return (SCGetUserStrIDRsp*)[[[SCGetUserStrIDRsp builder] mergeFromCodedInputStream:input extensionRegistry:extensionRegistry] build];
+}
++ (SCGetUserStrIDRspBuilder*) builder {
+  return [[SCGetUserStrIDRspBuilder alloc] init];
+}
++ (SCGetUserStrIDRspBuilder*) builderWithPrototype:(SCGetUserStrIDRsp*) prototype {
+  return [[SCGetUserStrIDRsp builder] mergeFrom:prototype];
+}
+- (SCGetUserStrIDRspBuilder*) builder {
+  return [SCGetUserStrIDRsp builder];
+}
+- (SCGetUserStrIDRspBuilder*) toBuilder {
+  return [SCGetUserStrIDRsp builderWithPrototype:self];
+}
+- (void) writeDescriptionTo:(NSMutableString*) output withIndent:(NSString*) indent {
+  if (self.hasEErrCode) {
+    [output appendFormat:@"%@%@: %d\n", indent, @"eErrCode", self.eErrCode];
+  }
+  if (self.hasStrId) {
+    [output appendFormat:@"%@%@: %@\n", indent, @"strId", self.strId];
+  }
+  if (self.hasIType) {
+    [output appendFormat:@"%@%@: %@\n", indent, @"iType", [NSNumber numberWithInteger:self.iType]];
+  }
+  [self.unknownFields writeDescriptionTo:output withIndent:indent];
+}
+- (BOOL) isEqual:(id)other {
+  if (other == self) {
+    return YES;
+  }
+  if (![other isKindOfClass:[SCGetUserStrIDRsp class]]) {
+    return NO;
+  }
+  SCGetUserStrIDRsp *otherMessage = other;
+  return
+      self.hasEErrCode == otherMessage.hasEErrCode &&
+      (!self.hasEErrCode || self.eErrCode == otherMessage.eErrCode) &&
+      self.hasStrId == otherMessage.hasStrId &&
+      (!self.hasStrId || [self.strId isEqual:otherMessage.strId]) &&
+      self.hasIType == otherMessage.hasIType &&
+      (!self.hasIType || self.iType == otherMessage.iType) &&
+      (self.unknownFields == otherMessage.unknownFields || (self.unknownFields != nil && [self.unknownFields isEqual:otherMessage.unknownFields]));
+}
+- (NSUInteger) hash {
+  __block NSUInteger hashCode = 7;
+  if (self.hasEErrCode) {
+    hashCode = hashCode * 31 + self.eErrCode;
+  }
+  if (self.hasStrId) {
+    hashCode = hashCode * 31 + [self.strId hash];
+  }
+  if (self.hasIType) {
+    hashCode = hashCode * 31 + [[NSNumber numberWithInteger:self.iType] hash];
+  }
+  hashCode = hashCode * 31 + [self.unknownFields hash];
+  return hashCode;
+}
+@end
+
+@interface SCGetUserStrIDRspBuilder()
+@property (strong) SCGetUserStrIDRsp* result;
+@end
+
+@implementation SCGetUserStrIDRspBuilder
+@synthesize result;
+- (id) init {
+  if ((self = [super init])) {
+    self.result = [[SCGetUserStrIDRsp alloc] init];
+  }
+  return self;
+}
+- (PBGeneratedMessage*) internalGetResult {
+  return result;
+}
+- (SCGetUserStrIDRspBuilder*) clear {
+  self.result = [[SCGetUserStrIDRsp alloc] init];
+  return self;
+}
+- (SCGetUserStrIDRspBuilder*) clone {
+  return [SCGetUserStrIDRsp builderWithPrototype:result];
+}
+- (SCGetUserStrIDRsp*) defaultInstance {
+  return [SCGetUserStrIDRsp defaultInstance];
+}
+- (SCGetUserStrIDRsp*) build {
+  [self checkInitialized];
+  return [self buildPartial];
+}
+- (SCGetUserStrIDRsp*) buildPartial {
+  SCGetUserStrIDRsp* returnMe = result;
+  self.result = nil;
+  return returnMe;
+}
+- (SCGetUserStrIDRspBuilder*) mergeFrom:(SCGetUserStrIDRsp*) other {
+  if (other == [SCGetUserStrIDRsp defaultInstance]) {
+    return self;
+  }
+  if (other.hasEErrCode) {
+    [self setEErrCode:other.eErrCode];
+  }
+  if (other.hasStrId) {
+    [self setStrId:other.strId];
+  }
+  if (other.hasIType) {
+    [self setIType:other.iType];
+  }
+  [self mergeUnknownFields:other.unknownFields];
+  return self;
+}
+- (SCGetUserStrIDRspBuilder*) mergeFromCodedInputStream:(PBCodedInputStream*) input {
+  return [self mergeFromCodedInputStream:input extensionRegistry:[PBExtensionRegistry emptyRegistry]];
+}
+- (SCGetUserStrIDRspBuilder*) mergeFromCodedInputStream:(PBCodedInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry {
+  PBUnknownFieldSetBuilder* unknownFields = [PBUnknownFieldSet builderWithUnknownFields:self.unknownFields];
+  while (YES) {
+    SInt32 tag = [input readTag];
+    switch (tag) {
+      case 0:
+        [self setUnknownFields:[unknownFields build]];
+        return self;
+      default: {
+        if (![self parseUnknownField:input unknownFields:unknownFields extensionRegistry:extensionRegistry tag:tag]) {
+          [self setUnknownFields:[unknownFields build]];
+          return self;
+        }
+        break;
+      }
+      case 8: {
+        ERROR_CODE_TYPE value = (ERROR_CODE_TYPE)[input readEnum];
+        if (ERROR_CODE_TYPEIsValidValue(value)) {
+          [self setEErrCode:value];
+        } else {
+          [unknownFields mergeVarintField:1 value:value];
+        }
+        break;
+      }
+      case 18: {
+        [self setStrId:[input readString]];
+        break;
+      }
+      case 24: {
+        [self setIType:[input readInt32]];
+        break;
+      }
+    }
+  }
+}
+- (BOOL) hasEErrCode {
+  return result.hasEErrCode;
+}
+- (ERROR_CODE_TYPE) eErrCode {
+  return result.eErrCode;
+}
+- (SCGetUserStrIDRspBuilder*) setEErrCode:(ERROR_CODE_TYPE) value {
+  result.hasEErrCode = YES;
+  result.eErrCode = value;
+  return self;
+}
+- (SCGetUserStrIDRspBuilder*) clearEErrCode {
+  result.hasEErrCode = NO;
+  result.eErrCode = ERROR_CODE_TYPEErrorCodeTypeSuccess;
+  return self;
+}
+- (BOOL) hasStrId {
+  return result.hasStrId;
+}
+- (NSString*) strId {
+  return result.strId;
+}
+- (SCGetUserStrIDRspBuilder*) setStrId:(NSString*) value {
+  result.hasStrId = YES;
+  result.strId = value;
+  return self;
+}
+- (SCGetUserStrIDRspBuilder*) clearStrId {
+  result.hasStrId = NO;
+  result.strId = @"";
+  return self;
+}
+- (BOOL) hasIType {
+  return result.hasIType;
+}
+- (SInt32) iType {
+  return result.iType;
+}
+- (SCGetUserStrIDRspBuilder*) setIType:(SInt32) value {
+  result.hasIType = YES;
+  result.iType = value;
+  return self;
+}
+- (SCGetUserStrIDRspBuilder*) clearIType {
+  result.hasIType = NO;
+  result.iType = 0;
+  return self;
+}
+@end
+
 
 // @@protoc_insertion_point(global_scope)

@@ -257,6 +257,8 @@
 @class CSGetUserBaseInfoByShowIDBuilder;
 @class CSGetUserInfoV4;
 @class CSGetUserInfoV4Builder;
+@class CSGetUserStrID;
+@class CSGetUserStrIDBuilder;
 @class CSGiveMoney;
 @class CSGiveMoneyBuilder;
 @class CSGiveMoneyPushMsgRsp;
@@ -957,6 +959,8 @@
 @class SCGetUserBaseInfoRspBuilder;
 @class SCGetUserInfoV4Rsp;
 @class SCGetUserInfoV4RspBuilder;
+@class SCGetUserStrIDRsp;
+@class SCGetUserStrIDRspBuilder;
 @class SCGiveMoneyPushMsg;
 @class SCGiveMoneyPushMsgBuilder;
 @class SCGiveMoneyRsp;

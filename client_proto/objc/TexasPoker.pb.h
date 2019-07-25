@@ -144,6 +144,8 @@
 @class CSGetUserBaseInfoByShowIDBuilder;
 @class CSGetUserInfoV4;
 @class CSGetUserInfoV4Builder;
+@class CSGetUserStrID;
+@class CSGetUserStrIDBuilder;
 @class CSGiveMoney;
 @class CSGiveMoneyBuilder;
 @class CSGiveMoneyPushMsgRsp;
@@ -616,6 +618,8 @@
 @class SCGetUserBaseInfoRspBuilder;
 @class SCGetUserInfoV4Rsp;
 @class SCGetUserInfoV4RspBuilder;
+@class SCGetUserStrIDRsp;
+@class SCGetUserStrIDRspBuilder;
 @class SCGiveMoneyPushMsg;
 @class SCGiveMoneyPushMsgBuilder;
 @class SCGiveMoneyRsp;
@@ -24039,6 +24043,122 @@ BOOL INSURANCE_STATUSIsValidValue(INSURANCE_STATUS value);
 - (SInt64) lRetryTime;
 - (SCUploadSecurityCodeRspBuilder*) setLRetryTime:(SInt64) value;
 - (SCUploadSecurityCodeRspBuilder*) clearLRetryTime;
+@end
+
+@interface CSGetUserStrID : PBGeneratedMessage {
+@private
+  BOOL hasUuid_:1;
+  SInt64 uuid;
+}
+- (BOOL) hasUuid;
+@property (readonly) SInt64 uuid;
+
++ (CSGetUserStrID*) defaultInstance;
+- (CSGetUserStrID*) defaultInstance;
+
+- (BOOL) isInitialized;
+- (void) writeToCodedOutputStream:(PBCodedOutputStream*) output;
+- (CSGetUserStrIDBuilder*) builder;
++ (CSGetUserStrIDBuilder*) builder;
++ (CSGetUserStrIDBuilder*) builderWithPrototype:(CSGetUserStrID*) prototype;
+- (CSGetUserStrIDBuilder*) toBuilder;
+
++ (CSGetUserStrID*) parseFromData:(NSData*) data;
++ (CSGetUserStrID*) parseFromData:(NSData*) data extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
++ (CSGetUserStrID*) parseFromInputStream:(NSInputStream*) input;
++ (CSGetUserStrID*) parseFromInputStream:(NSInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
++ (CSGetUserStrID*) parseFromCodedInputStream:(PBCodedInputStream*) input;
++ (CSGetUserStrID*) parseFromCodedInputStream:(PBCodedInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
+@end
+
+@interface CSGetUserStrIDBuilder : PBGeneratedMessageBuilder {
+@private
+  CSGetUserStrID* result;
+}
+
+- (CSGetUserStrID*) defaultInstance;
+
+- (CSGetUserStrIDBuilder*) clear;
+- (CSGetUserStrIDBuilder*) clone;
+
+- (CSGetUserStrID*) build;
+- (CSGetUserStrID*) buildPartial;
+
+- (CSGetUserStrIDBuilder*) mergeFrom:(CSGetUserStrID*) other;
+- (CSGetUserStrIDBuilder*) mergeFromCodedInputStream:(PBCodedInputStream*) input;
+- (CSGetUserStrIDBuilder*) mergeFromCodedInputStream:(PBCodedInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
+
+- (BOOL) hasUuid;
+- (SInt64) uuid;
+- (CSGetUserStrIDBuilder*) setUuid:(SInt64) value;
+- (CSGetUserStrIDBuilder*) clearUuid;
+@end
+
+@interface SCGetUserStrIDRsp : PBGeneratedMessage {
+@private
+  BOOL hasIType_:1;
+  BOOL hasStrId_:1;
+  BOOL hasEErrCode_:1;
+  SInt32 iType;
+  NSString* strId;
+  ERROR_CODE_TYPE eErrCode;
+}
+- (BOOL) hasEErrCode;
+- (BOOL) hasStrId;
+- (BOOL) hasIType;
+@property (readonly) ERROR_CODE_TYPE eErrCode;
+@property (readonly, strong) NSString* strId;
+@property (readonly) SInt32 iType;
+
++ (SCGetUserStrIDRsp*) defaultInstance;
+- (SCGetUserStrIDRsp*) defaultInstance;
+
+- (BOOL) isInitialized;
+- (void) writeToCodedOutputStream:(PBCodedOutputStream*) output;
+- (SCGetUserStrIDRspBuilder*) builder;
++ (SCGetUserStrIDRspBuilder*) builder;
++ (SCGetUserStrIDRspBuilder*) builderWithPrototype:(SCGetUserStrIDRsp*) prototype;
+- (SCGetUserStrIDRspBuilder*) toBuilder;
+
++ (SCGetUserStrIDRsp*) parseFromData:(NSData*) data;
++ (SCGetUserStrIDRsp*) parseFromData:(NSData*) data extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
++ (SCGetUserStrIDRsp*) parseFromInputStream:(NSInputStream*) input;
++ (SCGetUserStrIDRsp*) parseFromInputStream:(NSInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
++ (SCGetUserStrIDRsp*) parseFromCodedInputStream:(PBCodedInputStream*) input;
++ (SCGetUserStrIDRsp*) parseFromCodedInputStream:(PBCodedInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
+@end
+
+@interface SCGetUserStrIDRspBuilder : PBGeneratedMessageBuilder {
+@private
+  SCGetUserStrIDRsp* result;
+}
+
+- (SCGetUserStrIDRsp*) defaultInstance;
+
+- (SCGetUserStrIDRspBuilder*) clear;
+- (SCGetUserStrIDRspBuilder*) clone;
+
+- (SCGetUserStrIDRsp*) build;
+- (SCGetUserStrIDRsp*) buildPartial;
+
+- (SCGetUserStrIDRspBuilder*) mergeFrom:(SCGetUserStrIDRsp*) other;
+- (SCGetUserStrIDRspBuilder*) mergeFromCodedInputStream:(PBCodedInputStream*) input;
+- (SCGetUserStrIDRspBuilder*) mergeFromCodedInputStream:(PBCodedInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
+
+- (BOOL) hasEErrCode;
+- (ERROR_CODE_TYPE) eErrCode;
+- (SCGetUserStrIDRspBuilder*) setEErrCode:(ERROR_CODE_TYPE) value;
+- (SCGetUserStrIDRspBuilder*) clearEErrCode;
+
+- (BOOL) hasStrId;
+- (NSString*) strId;
+- (SCGetUserStrIDRspBuilder*) setStrId:(NSString*) value;
+- (SCGetUserStrIDRspBuilder*) clearStrId;
+
+- (BOOL) hasIType;
+- (SInt32) iType;
+- (SCGetUserStrIDRspBuilder*) setIType:(SInt32) value;
+- (SCGetUserStrIDRspBuilder*) clearIType;
 @end
 
 

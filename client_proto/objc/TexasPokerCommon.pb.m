@@ -228,6 +228,7 @@ BOOL ERROR_CODE_TYPEIsValidValue(ERROR_CODE_TYPE value) {
     case ERROR_CODE_TYPEErrorCodeTypeUserBetLimit:
     case ERROR_CODE_TYPEErrorCodeTypeSecurityCodeError:
     case ERROR_CODE_TYPEErrorCodeTypeSecurityCodeLimit:
+    case ERROR_CODE_TYPEErrorCodeTypeSecurityProtect:
     case ERROR_CODE_TYPEErrorCodeTypeMiniGameInvalidUser:
     case ERROR_CODE_TYPEErrorCodeTypeMiniGameNoMoney:
     case ERROR_CODE_TYPEErrorCodeTypeMiniGameInvalidCmd:
@@ -17322,6 +17323,7 @@ static MTTGameRoomBaseInfo* defaultMTTGameRoomBaseInfoInstance = nil;
 @property SInt32 bCredit;
 @property SInt32 iSeatFeeRate;
 @property SInt32 bIosLimit;
+@property SInt32 bRecommend;
 @end
 
 @implementation OfcGameRoomBaseInfo
@@ -17606,6 +17608,13 @@ static MTTGameRoomBaseInfo* defaultMTTGameRoomBaseInfoInstance = nil;
   hasBIosLimit_ = !!value_;
 }
 @synthesize bIosLimit;
+- (BOOL) hasBRecommend {
+  return !!hasBRecommend_;
+}
+- (void) setHasBRecommend:(BOOL) value_ {
+  hasBRecommend_ = !!value_;
+}
+@synthesize bRecommend;
 - (id) init {
   if ((self = [super init])) {
     self.lOfcGameRoomId = 0L;
@@ -17648,6 +17657,7 @@ static MTTGameRoomBaseInfo* defaultMTTGameRoomBaseInfoInstance = nil;
     self.bCredit = 0;
     self.iSeatFeeRate = 0;
     self.bIosLimit = 0;
+    self.bRecommend = 0;
   }
   return self;
 }
@@ -17804,6 +17814,9 @@ static OfcGameRoomBaseInfo* defaultOfcGameRoomBaseInfoInstance = nil;
   if (self.hasBIosLimit) {
     [output writeInt32:40 value:self.bIosLimit];
   }
+  if (self.hasBRecommend) {
+    [output writeInt32:41 value:self.bRecommend];
+  }
   [self.unknownFields writeToCodedOutputStream:output];
 }
 - (SInt32) serializedSize {
@@ -17932,6 +17945,9 @@ static OfcGameRoomBaseInfo* defaultOfcGameRoomBaseInfoInstance = nil;
   }
   if (self.hasBIosLimit) {
     size_ += computeInt32Size(40, self.bIosLimit);
+  }
+  if (self.hasBRecommend) {
+    size_ += computeInt32Size(41, self.bRecommend);
   }
   size_ += self.unknownFields.serializedSize;
   memoizedSerializedSize = size_;
@@ -18091,6 +18107,9 @@ static OfcGameRoomBaseInfo* defaultOfcGameRoomBaseInfoInstance = nil;
   if (self.hasBIosLimit) {
     [output appendFormat:@"%@%@: %@\n", indent, @"bIosLimit", [NSNumber numberWithInteger:self.bIosLimit]];
   }
+  if (self.hasBRecommend) {
+    [output appendFormat:@"%@%@: %@\n", indent, @"bRecommend", [NSNumber numberWithInteger:self.bRecommend]];
+  }
   [self.unknownFields writeDescriptionTo:output withIndent:indent];
 }
 - (BOOL) isEqual:(id)other {
@@ -18182,6 +18201,8 @@ static OfcGameRoomBaseInfo* defaultOfcGameRoomBaseInfoInstance = nil;
       (!self.hasISeatFeeRate || self.iSeatFeeRate == otherMessage.iSeatFeeRate) &&
       self.hasBIosLimit == otherMessage.hasBIosLimit &&
       (!self.hasBIosLimit || self.bIosLimit == otherMessage.bIosLimit) &&
+      self.hasBRecommend == otherMessage.hasBRecommend &&
+      (!self.hasBRecommend || self.bRecommend == otherMessage.bRecommend) &&
       (self.unknownFields == otherMessage.unknownFields || (self.unknownFields != nil && [self.unknownFields isEqual:otherMessage.unknownFields]));
 }
 - (NSUInteger) hash {
@@ -18305,6 +18326,9 @@ static OfcGameRoomBaseInfo* defaultOfcGameRoomBaseInfoInstance = nil;
   }
   if (self.hasBIosLimit) {
     hashCode = hashCode * 31 + [[NSNumber numberWithInteger:self.bIosLimit] hash];
+  }
+  if (self.hasBRecommend) {
+    hashCode = hashCode * 31 + [[NSNumber numberWithInteger:self.bRecommend] hash];
   }
   hashCode = hashCode * 31 + [self.unknownFields hash];
   return hashCode;
@@ -18468,6 +18492,9 @@ static OfcGameRoomBaseInfo* defaultOfcGameRoomBaseInfoInstance = nil;
   }
   if (other.hasBIosLimit) {
     [self setBIosLimit:other.bIosLimit];
+  }
+  if (other.hasBRecommend) {
+    [self setBRecommend:other.bRecommend];
   }
   [self mergeUnknownFields:other.unknownFields];
   return self;
@@ -18668,6 +18695,10 @@ static OfcGameRoomBaseInfo* defaultOfcGameRoomBaseInfoInstance = nil;
       }
       case 320: {
         [self setBIosLimit:[input readInt32]];
+        break;
+      }
+      case 328: {
+        [self setBRecommend:[input readInt32]];
         break;
       }
     }
@@ -19327,6 +19358,22 @@ static OfcGameRoomBaseInfo* defaultOfcGameRoomBaseInfoInstance = nil;
   result.bIosLimit = 0;
   return self;
 }
+- (BOOL) hasBRecommend {
+  return result.hasBRecommend;
+}
+- (SInt32) bRecommend {
+  return result.bRecommend;
+}
+- (OfcGameRoomBaseInfoBuilder*) setBRecommend:(SInt32) value {
+  result.hasBRecommend = YES;
+  result.bRecommend = value;
+  return self;
+}
+- (OfcGameRoomBaseInfoBuilder*) clearBRecommend {
+  result.hasBRecommend = NO;
+  result.bRecommend = 0;
+  return self;
+}
 @end
 
 @interface BullGameRoomBaseInfo ()
@@ -19366,6 +19413,7 @@ static OfcGameRoomBaseInfo* defaultOfcGameRoomBaseInfoInstance = nil;
 @property SInt32 bClosedGame;
 @property SInt32 bCredit;
 @property SInt32 iSeatFeeRate;
+@property SInt32 bRecommend;
 @end
 
 @implementation BullGameRoomBaseInfo
@@ -19622,6 +19670,13 @@ static OfcGameRoomBaseInfo* defaultOfcGameRoomBaseInfoInstance = nil;
   hasISeatFeeRate_ = !!value_;
 }
 @synthesize iSeatFeeRate;
+- (BOOL) hasBRecommend {
+  return !!hasBRecommend_;
+}
+- (void) setHasBRecommend:(BOOL) value_ {
+  hasBRecommend_ = !!value_;
+}
+@synthesize bRecommend;
 - (id) init {
   if ((self = [super init])) {
     self.lBullGameRoomId = 0L;
@@ -19660,6 +19715,7 @@ static OfcGameRoomBaseInfo* defaultOfcGameRoomBaseInfoInstance = nil;
     self.bClosedGame = 0;
     self.bCredit = 0;
     self.iSeatFeeRate = 0;
+    self.bRecommend = 0;
   }
   return self;
 }
@@ -19804,6 +19860,9 @@ static BullGameRoomBaseInfo* defaultBullGameRoomBaseInfoInstance = nil;
   if (self.hasISeatFeeRate) {
     [output writeInt32:36 value:self.iSeatFeeRate];
   }
+  if (self.hasBRecommend) {
+    [output writeInt32:37 value:self.bRecommend];
+  }
   [self.unknownFields writeToCodedOutputStream:output];
 }
 - (SInt32) serializedSize {
@@ -19920,6 +19979,9 @@ static BullGameRoomBaseInfo* defaultBullGameRoomBaseInfoInstance = nil;
   }
   if (self.hasISeatFeeRate) {
     size_ += computeInt32Size(36, self.iSeatFeeRate);
+  }
+  if (self.hasBRecommend) {
+    size_ += computeInt32Size(37, self.bRecommend);
   }
   size_ += self.unknownFields.serializedSize;
   memoizedSerializedSize = size_;
@@ -20067,6 +20129,9 @@ static BullGameRoomBaseInfo* defaultBullGameRoomBaseInfoInstance = nil;
   if (self.hasISeatFeeRate) {
     [output appendFormat:@"%@%@: %@\n", indent, @"iSeatFeeRate", [NSNumber numberWithInteger:self.iSeatFeeRate]];
   }
+  if (self.hasBRecommend) {
+    [output appendFormat:@"%@%@: %@\n", indent, @"bRecommend", [NSNumber numberWithInteger:self.bRecommend]];
+  }
   [self.unknownFields writeDescriptionTo:output withIndent:indent];
 }
 - (BOOL) isEqual:(id)other {
@@ -20150,6 +20215,8 @@ static BullGameRoomBaseInfo* defaultBullGameRoomBaseInfoInstance = nil;
       (!self.hasBCredit || self.bCredit == otherMessage.bCredit) &&
       self.hasISeatFeeRate == otherMessage.hasISeatFeeRate &&
       (!self.hasISeatFeeRate || self.iSeatFeeRate == otherMessage.iSeatFeeRate) &&
+      self.hasBRecommend == otherMessage.hasBRecommend &&
+      (!self.hasBRecommend || self.bRecommend == otherMessage.bRecommend) &&
       (self.unknownFields == otherMessage.unknownFields || (self.unknownFields != nil && [self.unknownFields isEqual:otherMessage.unknownFields]));
 }
 - (NSUInteger) hash {
@@ -20261,6 +20328,9 @@ static BullGameRoomBaseInfo* defaultBullGameRoomBaseInfoInstance = nil;
   }
   if (self.hasISeatFeeRate) {
     hashCode = hashCode * 31 + [[NSNumber numberWithInteger:self.iSeatFeeRate] hash];
+  }
+  if (self.hasBRecommend) {
+    hashCode = hashCode * 31 + [[NSNumber numberWithInteger:self.bRecommend] hash];
   }
   hashCode = hashCode * 31 + [self.unknownFields hash];
   return hashCode;
@@ -20412,6 +20482,9 @@ static BullGameRoomBaseInfo* defaultBullGameRoomBaseInfoInstance = nil;
   }
   if (other.hasISeatFeeRate) {
     [self setISeatFeeRate:other.iSeatFeeRate];
+  }
+  if (other.hasBRecommend) {
+    [self setBRecommend:other.bRecommend];
   }
   [self mergeUnknownFields:other.unknownFields];
   return self;
@@ -20591,6 +20664,10 @@ static BullGameRoomBaseInfo* defaultBullGameRoomBaseInfoInstance = nil;
       }
       case 288: {
         [self setISeatFeeRate:[input readInt32]];
+        break;
+      }
+      case 296: {
+        [self setBRecommend:[input readInt32]];
         break;
       }
     }
@@ -21184,6 +21261,22 @@ static BullGameRoomBaseInfo* defaultBullGameRoomBaseInfoInstance = nil;
 - (BullGameRoomBaseInfoBuilder*) clearISeatFeeRate {
   result.hasISeatFeeRate = NO;
   result.iSeatFeeRate = 0;
+  return self;
+}
+- (BOOL) hasBRecommend {
+  return result.hasBRecommend;
+}
+- (SInt32) bRecommend {
+  return result.bRecommend;
+}
+- (BullGameRoomBaseInfoBuilder*) setBRecommend:(SInt32) value {
+  result.hasBRecommend = YES;
+  result.bRecommend = value;
+  return self;
+}
+- (BullGameRoomBaseInfoBuilder*) clearBRecommend {
+  result.hasBRecommend = NO;
+  result.bRecommend = 0;
   return self;
 }
 @end
@@ -22750,6 +22843,7 @@ static MiniGameInfo* defaultMiniGameInfoInstance = nil;
 @property SInt32 iSeatFeeRate;
 @property SInt64 lDealerBuyin;
 @property (strong) PBAppendableArray * lBetButtonArray;
+@property SInt32 bRecommend;
 @end
 
 @implementation CrbGameRoomBaseInfo
@@ -23043,6 +23137,13 @@ static MiniGameInfo* defaultMiniGameInfoInstance = nil;
 @synthesize lDealerBuyin;
 @synthesize lBetButtonArray;
 @dynamic lBetButton;
+- (BOOL) hasBRecommend {
+  return !!hasBRecommend_;
+}
+- (void) setHasBRecommend:(BOOL) value_ {
+  hasBRecommend_ = !!value_;
+}
+@synthesize bRecommend;
 - (id) init {
   if ((self = [super init])) {
     self.lCrbGameRoomId = 0L;
@@ -23086,6 +23187,7 @@ static MiniGameInfo* defaultMiniGameInfoInstance = nil;
     self.bCredit = 0;
     self.iSeatFeeRate = 0;
     self.lDealerBuyin = 0L;
+    self.bRecommend = 0;
   }
   return self;
 }
@@ -23273,6 +23375,9 @@ static CrbGameRoomBaseInfo* defaultCrbGameRoomBaseInfoInstance = nil;
       [output writeInt32:42 value:values[i]];
     }
   }
+  if (self.hasBRecommend) {
+    [output writeInt32:43 value:self.bRecommend];
+  }
   [self.unknownFields writeToCodedOutputStream:output];
 }
 - (SInt32) serializedSize {
@@ -23414,6 +23519,9 @@ static CrbGameRoomBaseInfo* defaultCrbGameRoomBaseInfoInstance = nil;
     }
     size_ += dataSize;
     size_ += (SInt32)(2 * count);
+  }
+  if (self.hasBRecommend) {
+    size_ += computeInt32Size(43, self.bRecommend);
   }
   size_ += self.unknownFields.serializedSize;
   memoizedSerializedSize = size_;
@@ -23579,6 +23687,9 @@ static CrbGameRoomBaseInfo* defaultCrbGameRoomBaseInfoInstance = nil;
   [self.lBetButtonArray enumerateObjectsUsingBlock:^(id obj, NSUInteger idx, BOOL *stop) {
     [output appendFormat:@"%@%@: %@\n", indent, @"lBetButton", obj];
   }];
+  if (self.hasBRecommend) {
+    [output appendFormat:@"%@%@: %@\n", indent, @"bRecommend", [NSNumber numberWithInteger:self.bRecommend]];
+  }
   [self.unknownFields writeDescriptionTo:output withIndent:indent];
 }
 - (BOOL) isEqual:(id)other {
@@ -23673,6 +23784,8 @@ static CrbGameRoomBaseInfo* defaultCrbGameRoomBaseInfoInstance = nil;
       self.hasLDealerBuyin == otherMessage.hasLDealerBuyin &&
       (!self.hasLDealerBuyin || self.lDealerBuyin == otherMessage.lDealerBuyin) &&
       [self.lBetButtonArray isEqualToArray:otherMessage.lBetButtonArray] &&
+      self.hasBRecommend == otherMessage.hasBRecommend &&
+      (!self.hasBRecommend || self.bRecommend == otherMessage.bRecommend) &&
       (self.unknownFields == otherMessage.unknownFields || (self.unknownFields != nil && [self.unknownFields isEqual:otherMessage.unknownFields]));
 }
 - (NSUInteger) hash {
@@ -23803,6 +23916,9 @@ static CrbGameRoomBaseInfo* defaultCrbGameRoomBaseInfoInstance = nil;
   [self.lBetButtonArray enumerateObjectsUsingBlock:^(id obj, NSUInteger idx, BOOL *stop) {
     hashCode = hashCode * 31 + [obj longValue];
   }];
+  if (self.hasBRecommend) {
+    hashCode = hashCode * 31 + [[NSNumber numberWithInteger:self.bRecommend] hash];
+  }
   hashCode = hashCode * 31 + [self.unknownFields hash];
   return hashCode;
 }
@@ -23975,6 +24091,9 @@ static CrbGameRoomBaseInfo* defaultCrbGameRoomBaseInfoInstance = nil;
     } else {
       [result.lBetButtonArray appendArray:other.lBetButtonArray];
     }
+  }
+  if (other.hasBRecommend) {
+    [self setBRecommend:other.bRecommend];
   }
   [self mergeUnknownFields:other.unknownFields];
   return self;
@@ -24173,6 +24292,10 @@ static CrbGameRoomBaseInfo* defaultCrbGameRoomBaseInfoInstance = nil;
       }
       case 336: {
         [self addLBetButton:[input readInt32]];
+        break;
+      }
+      case 344: {
+        [self setBRecommend:[input readInt32]];
         break;
       }
     }
@@ -24873,6 +24996,22 @@ static CrbGameRoomBaseInfo* defaultCrbGameRoomBaseInfoInstance = nil;
   result.lBetButtonArray = nil;
   return self;
 }
+- (BOOL) hasBRecommend {
+  return result.hasBRecommend;
+}
+- (SInt32) bRecommend {
+  return result.bRecommend;
+}
+- (CrbGameRoomBaseInfoBuilder*) setBRecommend:(SInt32) value {
+  result.hasBRecommend = YES;
+  result.bRecommend = value;
+  return self;
+}
+- (CrbGameRoomBaseInfoBuilder*) clearBRecommend {
+  result.hasBRecommend = NO;
+  result.bRecommend = 0;
+  return self;
+}
 @end
 
 @interface CowBoyGameRoomBaseInfo ()
@@ -24909,6 +25048,7 @@ static CrbGameRoomBaseInfo* defaultCrbGameRoomBaseInfoInstance = nil;
 @property SInt32 iCreatorBankPercent;
 @property SInt32 iSeatFeeRate;
 @property SInt64 lTotalReturn;
+@property SInt32 bRecommend;
 @end
 
 @implementation CowBoyGameRoomBaseInfo
@@ -25144,6 +25284,13 @@ static CrbGameRoomBaseInfo* defaultCrbGameRoomBaseInfoInstance = nil;
   hasLTotalReturn_ = !!value_;
 }
 @synthesize lTotalReturn;
+- (BOOL) hasBRecommend {
+  return !!hasBRecommend_;
+}
+- (void) setHasBRecommend:(BOOL) value_ {
+  hasBRecommend_ = !!value_;
+}
+@synthesize bRecommend;
 - (id) init {
   if ((self = [super init])) {
     self.lGameRoomId = 0L;
@@ -25179,6 +25326,7 @@ static CrbGameRoomBaseInfo* defaultCrbGameRoomBaseInfoInstance = nil;
     self.iCreatorBankPercent = 0;
     self.iSeatFeeRate = 0;
     self.lTotalReturn = 0L;
+    self.bRecommend = 0;
   }
   return self;
 }
@@ -25310,6 +25458,9 @@ static CowBoyGameRoomBaseInfo* defaultCowBoyGameRoomBaseInfoInstance = nil;
   if (self.hasLTotalReturn) {
     [output writeInt64:33 value:self.lTotalReturn];
   }
+  if (self.hasBRecommend) {
+    [output writeInt32:34 value:self.bRecommend];
+  }
   [self.unknownFields writeToCodedOutputStream:output];
 }
 - (SInt32) serializedSize {
@@ -25417,6 +25568,9 @@ static CowBoyGameRoomBaseInfo* defaultCowBoyGameRoomBaseInfoInstance = nil;
   }
   if (self.hasLTotalReturn) {
     size_ += computeInt64Size(33, self.lTotalReturn);
+  }
+  if (self.hasBRecommend) {
+    size_ += computeInt32Size(34, self.bRecommend);
   }
   size_ += self.unknownFields.serializedSize;
   memoizedSerializedSize = size_;
@@ -25558,6 +25712,9 @@ static CowBoyGameRoomBaseInfo* defaultCowBoyGameRoomBaseInfoInstance = nil;
   if (self.hasLTotalReturn) {
     [output appendFormat:@"%@%@: %@\n", indent, @"lTotalReturn", [NSNumber numberWithLongLong:self.lTotalReturn]];
   }
+  if (self.hasBRecommend) {
+    [output appendFormat:@"%@%@: %@\n", indent, @"bRecommend", [NSNumber numberWithInteger:self.bRecommend]];
+  }
   [self.unknownFields writeDescriptionTo:output withIndent:indent];
 }
 - (BOOL) isEqual:(id)other {
@@ -25635,6 +25792,8 @@ static CowBoyGameRoomBaseInfo* defaultCowBoyGameRoomBaseInfoInstance = nil;
       (!self.hasISeatFeeRate || self.iSeatFeeRate == otherMessage.iSeatFeeRate) &&
       self.hasLTotalReturn == otherMessage.hasLTotalReturn &&
       (!self.hasLTotalReturn || self.lTotalReturn == otherMessage.lTotalReturn) &&
+      self.hasBRecommend == otherMessage.hasBRecommend &&
+      (!self.hasBRecommend || self.bRecommend == otherMessage.bRecommend) &&
       (self.unknownFields == otherMessage.unknownFields || (self.unknownFields != nil && [self.unknownFields isEqual:otherMessage.unknownFields]));
 }
 - (NSUInteger) hash {
@@ -25737,6 +25896,9 @@ static CowBoyGameRoomBaseInfo* defaultCowBoyGameRoomBaseInfoInstance = nil;
   }
   if (self.hasLTotalReturn) {
     hashCode = hashCode * 31 + [[NSNumber numberWithLongLong:self.lTotalReturn] hash];
+  }
+  if (self.hasBRecommend) {
+    hashCode = hashCode * 31 + [[NSNumber numberWithInteger:self.bRecommend] hash];
   }
   hashCode = hashCode * 31 + [self.unknownFields hash];
   return hashCode;
@@ -25879,6 +26041,9 @@ static CowBoyGameRoomBaseInfo* defaultCowBoyGameRoomBaseInfoInstance = nil;
   }
   if (other.hasLTotalReturn) {
     [self setLTotalReturn:other.lTotalReturn];
+  }
+  if (other.hasBRecommend) {
+    [self setBRecommend:other.bRecommend];
   }
   [self mergeUnknownFields:other.unknownFields];
   return self;
@@ -26056,6 +26221,10 @@ static CowBoyGameRoomBaseInfo* defaultCowBoyGameRoomBaseInfoInstance = nil;
       }
       case 264: {
         [self setLTotalReturn:[input readInt64]];
+        break;
+      }
+      case 272: {
+        [self setBRecommend:[input readInt32]];
         break;
       }
     }
@@ -26615,6 +26784,22 @@ static CowBoyGameRoomBaseInfo* defaultCowBoyGameRoomBaseInfoInstance = nil;
 - (CowBoyGameRoomBaseInfoBuilder*) clearLTotalReturn {
   result.hasLTotalReturn = NO;
   result.lTotalReturn = 0L;
+  return self;
+}
+- (BOOL) hasBRecommend {
+  return result.hasBRecommend;
+}
+- (SInt32) bRecommend {
+  return result.bRecommend;
+}
+- (CowBoyGameRoomBaseInfoBuilder*) setBRecommend:(SInt32) value {
+  result.hasBRecommend = YES;
+  result.bRecommend = value;
+  return self;
+}
+- (CowBoyGameRoomBaseInfoBuilder*) clearBRecommend {
+  result.hasBRecommend = NO;
+  result.bRecommend = 0;
   return self;
 }
 @end

@@ -297,6 +297,7 @@ typedef enum {
   ERROR_CODE_TYPEErrorCodeTypeUserBetLimit = 158,
   ERROR_CODE_TYPEErrorCodeTypeSecurityCodeError = 159,
   ERROR_CODE_TYPEErrorCodeTypeSecurityCodeLimit = 160,
+  ERROR_CODE_TYPEErrorCodeTypeSecurityProtect = 161,
   ERROR_CODE_TYPEErrorCodeTypeMiniGameInvalidUser = 9001,
   ERROR_CODE_TYPEErrorCodeTypeMiniGameNoMoney = 9002,
   ERROR_CODE_TYPEErrorCodeTypeMiniGameInvalidCmd = 9003,
@@ -3879,7 +3880,7 @@ BOOL POKER_PATTERN_TYPEIsValidValue(POKER_PATTERN_TYPE value);
   BOOL hasBGpsLimit_:1;
   BOOL hasBLeagueSynced_:1;
   BOOL hasIPlacingTimeUpperLimit_:1;
-  BOOL hasBIosLimit_:1;
+  BOOL hasBRecommend_:1;
   BOOL hasIRoomSeats_:1;
   BOOL hasBJoinedGame_:1;
   BOOL hasBStartedGame_:1;
@@ -3890,6 +3891,7 @@ BOOL POKER_PATTERN_TYPEIsValidValue(POKER_PATTERN_TYPE value);
   BOOL hasBPaidStart_:1;
   BOOL hasBCredit_:1;
   BOOL hasISeatFeeRate_:1;
+  BOOL hasBIosLimit_:1;
   BOOL hasSSyncedLeagueName_:1;
   BOOL hasSFromClubName_:1;
   BOOL hasSFromClubUrl_:1;
@@ -3919,7 +3921,7 @@ BOOL POKER_PATTERN_TYPEIsValidValue(POKER_PATTERN_TYPE value);
   SInt32 bGpsLimit;
   SInt32 bLeagueSynced;
   SInt32 iPlacingTimeUpperLimit;
-  SInt32 bIosLimit;
+  SInt32 bRecommend;
   SInt32 iRoomSeats;
   SInt32 bJoinedGame;
   SInt32 bStartedGame;
@@ -3930,6 +3932,7 @@ BOOL POKER_PATTERN_TYPEIsValidValue(POKER_PATTERN_TYPE value);
   SInt32 bPaidStart;
   SInt32 bCredit;
   SInt32 iSeatFeeRate;
+  SInt32 bIosLimit;
   NSString* sSyncedLeagueName;
   NSString* sFromClubName;
   NSString* sFromClubUrl;
@@ -3981,6 +3984,7 @@ BOOL POKER_PATTERN_TYPEIsValidValue(POKER_PATTERN_TYPE value);
 - (BOOL) hasBCredit;
 - (BOOL) hasISeatFeeRate;
 - (BOOL) hasBIosLimit;
+- (BOOL) hasBRecommend;
 @property (readonly) SInt64 lOfcGameRoomId;
 @property (readonly) SInt64 lCreateTime;
 @property (readonly) SInt64 lStartTime;
@@ -4021,6 +4025,7 @@ BOOL POKER_PATTERN_TYPEIsValidValue(POKER_PATTERN_TYPE value);
 @property (readonly) SInt32 bCredit;
 @property (readonly) SInt32 iSeatFeeRate;
 @property (readonly) SInt32 bIosLimit;
+@property (readonly) SInt32 bRecommend;
 
 + (OfcGameRoomBaseInfo*) defaultInstance;
 - (OfcGameRoomBaseInfo*) defaultInstance;
@@ -4258,6 +4263,11 @@ BOOL POKER_PATTERN_TYPEIsValidValue(POKER_PATTERN_TYPE value);
 - (SInt32) bIosLimit;
 - (OfcGameRoomBaseInfoBuilder*) setBIosLimit:(SInt32) value;
 - (OfcGameRoomBaseInfoBuilder*) clearBIosLimit;
+
+- (BOOL) hasBRecommend;
+- (SInt32) bRecommend;
+- (OfcGameRoomBaseInfoBuilder*) setBRecommend:(SInt32) value;
+- (OfcGameRoomBaseInfoBuilder*) clearBRecommend;
 @end
 
 @interface BullGameRoomBaseInfo : PBGeneratedMessage {
@@ -4289,6 +4299,7 @@ BOOL POKER_PATTERN_TYPEIsValidValue(POKER_PATTERN_TYPE value);
   BOOL hasBClosedGame_:1;
   BOOL hasBCredit_:1;
   BOOL hasISeatFeeRate_:1;
+  BOOL hasBRecommend_:1;
   BOOL hasSSyncedLeagueName_:1;
   BOOL hasSFromClubName_:1;
   BOOL hasSFromClubUrl_:1;
@@ -4325,6 +4336,7 @@ BOOL POKER_PATTERN_TYPEIsValidValue(POKER_PATTERN_TYPE value);
   SInt32 bClosedGame;
   SInt32 bCredit;
   SInt32 iSeatFeeRate;
+  SInt32 bRecommend;
   NSString* sSyncedLeagueName;
   NSString* sFromClubName;
   NSString* sFromClubUrl;
@@ -4371,6 +4383,7 @@ BOOL POKER_PATTERN_TYPEIsValidValue(POKER_PATTERN_TYPE value);
 - (BOOL) hasBClosedGame;
 - (BOOL) hasBCredit;
 - (BOOL) hasISeatFeeRate;
+- (BOOL) hasBRecommend;
 @property (readonly) SInt64 lBullGameRoomId;
 @property (readonly) SInt64 lCreateTime;
 @property (readonly) SInt64 lStartTime;
@@ -4407,6 +4420,7 @@ BOOL POKER_PATTERN_TYPEIsValidValue(POKER_PATTERN_TYPE value);
 @property (readonly) SInt32 bClosedGame;
 @property (readonly) SInt32 bCredit;
 @property (readonly) SInt32 iSeatFeeRate;
+@property (readonly) SInt32 bRecommend;
 
 + (BullGameRoomBaseInfo*) defaultInstance;
 - (BullGameRoomBaseInfo*) defaultInstance;
@@ -4624,6 +4638,11 @@ BOOL POKER_PATTERN_TYPEIsValidValue(POKER_PATTERN_TYPE value);
 - (SInt32) iSeatFeeRate;
 - (BullGameRoomBaseInfoBuilder*) setISeatFeeRate:(SInt32) value;
 - (BullGameRoomBaseInfoBuilder*) clearISeatFeeRate;
+
+- (BOOL) hasBRecommend;
+- (SInt32) bRecommend;
+- (BullGameRoomBaseInfoBuilder*) setBRecommend:(SInt32) value;
+- (BullGameRoomBaseInfoBuilder*) clearBRecommend;
 @end
 
 @interface TicketInfo : PBGeneratedMessage {
@@ -4979,6 +4998,7 @@ BOOL POKER_PATTERN_TYPEIsValidValue(POKER_PATTERN_TYPE value);
   BOOL hasBPaidStart_:1;
   BOOL hasBCredit_:1;
   BOOL hasISeatFeeRate_:1;
+  BOOL hasBRecommend_:1;
   BOOL hasSSyncedLeagueName_:1;
   BOOL hasSFromClubName_:1;
   BOOL hasSFromClubUrl_:1;
@@ -5020,6 +5040,7 @@ BOOL POKER_PATTERN_TYPEIsValidValue(POKER_PATTERN_TYPE value);
   SInt32 bPaidStart;
   SInt32 bCredit;
   SInt32 iSeatFeeRate;
+  SInt32 bRecommend;
   NSString* sSyncedLeagueName;
   NSString* sFromClubName;
   NSString* sFromClubUrl;
@@ -5071,6 +5092,7 @@ BOOL POKER_PATTERN_TYPEIsValidValue(POKER_PATTERN_TYPE value);
 - (BOOL) hasBCredit;
 - (BOOL) hasISeatFeeRate;
 - (BOOL) hasLDealerBuyin;
+- (BOOL) hasBRecommend;
 @property (readonly) SInt64 lCrbGameRoomId;
 @property (readonly, strong) NSString* sRoomName;
 @property (readonly) SInt64 lMinBet;
@@ -5113,6 +5135,7 @@ BOOL POKER_PATTERN_TYPEIsValidValue(POKER_PATTERN_TYPE value);
 @property (readonly) SInt32 iSeatFeeRate;
 @property (readonly) SInt64 lDealerBuyin;
 @property (readonly, strong) PBArray * lBetButton;
+@property (readonly) SInt32 bRecommend;
 - (SInt32)lBetButtonAtIndex:(NSUInteger)index;
 
 + (CrbGameRoomBaseInfo*) defaultInstance;
@@ -5363,6 +5386,11 @@ BOOL POKER_PATTERN_TYPEIsValidValue(POKER_PATTERN_TYPE value);
 - (CrbGameRoomBaseInfoBuilder *)setLBetButtonArray:(NSArray *)array;
 - (CrbGameRoomBaseInfoBuilder *)setLBetButtonValues:(const SInt32 *)values count:(NSUInteger)count;
 - (CrbGameRoomBaseInfoBuilder *)clearLBetButton;
+
+- (BOOL) hasBRecommend;
+- (SInt32) bRecommend;
+- (CrbGameRoomBaseInfoBuilder*) setBRecommend:(SInt32) value;
+- (CrbGameRoomBaseInfoBuilder*) clearBRecommend;
 @end
 
 @interface CowBoyGameRoomBaseInfo : PBGeneratedMessage {
@@ -5382,6 +5410,7 @@ BOOL POKER_PATTERN_TYPEIsValidValue(POKER_PATTERN_TYPE value);
   BOOL hasLBetDuration_:1;
   BOOL hasLRoomDuration_:1;
   BOOL hasLLeagueId_:1;
+  BOOL hasBRecommend_:1;
   BOOL hasIAutoStartPlayerNumber_:1;
   BOOL hasIMaxPlayerNumber_:1;
   BOOL hasIMinBetRate_:1;
@@ -5398,8 +5427,8 @@ BOOL POKER_PATTERN_TYPEIsValidValue(POKER_PATTERN_TYPE value);
   BOOL hasStCowBoyOddsAndLimitInfos_:1;
   BOOL hasStCreaterBaseInfoNet_:1;
   BOOL hasECreateRoomType_:1;
-  BOOL hasEGameRoomType_:1;
   BOOL hasERoomState_:1;
+  BOOL hasEGameRoomType_:1;
   SInt64 lGameRoomId;
   SInt64 lTotalReturn;
   SInt64 sFromClubCreatorId;
@@ -5415,6 +5444,7 @@ BOOL POKER_PATTERN_TYPEIsValidValue(POKER_PATTERN_TYPE value);
   SInt64 lBetDuration;
   SInt64 lRoomDuration;
   SInt64 lLeagueId;
+  SInt32 bRecommend;
   SInt32 iAutoStartPlayerNumber;
   SInt32 iMaxPlayerNumber;
   SInt32 iMinBetRate;
@@ -5431,8 +5461,8 @@ BOOL POKER_PATTERN_TYPEIsValidValue(POKER_PATTERN_TYPE value);
   CowBoyOddsAndLimitInfos* stCowBoyOddsAndLimitInfos;
   UserBaseInfoNet* stCreaterBaseInfoNet;
   CREATE_ROOM_TYPE eCreateRoomType;
-  GAME_ROOM_TYPE eGameRoomType;
   ROOM_STATE eRoomState;
+  GAME_ROOM_TYPE eGameRoomType;
 }
 - (BOOL) hasLGameRoomId;
 - (BOOL) hasSGameRoomName;
@@ -5467,6 +5497,7 @@ BOOL POKER_PATTERN_TYPEIsValidValue(POKER_PATTERN_TYPE value);
 - (BOOL) hasICreatorBankPercent;
 - (BOOL) hasISeatFeeRate;
 - (BOOL) hasLTotalReturn;
+- (BOOL) hasBRecommend;
 @property (readonly) SInt64 lGameRoomId;
 @property (readonly, strong) NSString* sGameRoomName;
 @property (readonly, strong) UserBaseInfoNet* stCreaterBaseInfoNet;
@@ -5500,6 +5531,7 @@ BOOL POKER_PATTERN_TYPEIsValidValue(POKER_PATTERN_TYPE value);
 @property (readonly) SInt32 iCreatorBankPercent;
 @property (readonly) SInt32 iSeatFeeRate;
 @property (readonly) SInt64 lTotalReturn;
+@property (readonly) SInt32 bRecommend;
 
 + (CowBoyGameRoomBaseInfo*) defaultInstance;
 - (CowBoyGameRoomBaseInfo*) defaultInstance;
@@ -5704,6 +5736,11 @@ BOOL POKER_PATTERN_TYPEIsValidValue(POKER_PATTERN_TYPE value);
 - (SInt64) lTotalReturn;
 - (CowBoyGameRoomBaseInfoBuilder*) setLTotalReturn:(SInt64) value;
 - (CowBoyGameRoomBaseInfoBuilder*) clearLTotalReturn;
+
+- (BOOL) hasBRecommend;
+- (SInt32) bRecommend;
+- (CowBoyGameRoomBaseInfoBuilder*) setBRecommend:(SInt32) value;
+- (CowBoyGameRoomBaseInfoBuilder*) clearBRecommend;
 @end
 
 @interface CowBoyOddsAndLimitInfos : PBGeneratedMessage {

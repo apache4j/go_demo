@@ -220,6 +220,8 @@
 @class CSGetUserInfoV4Builder;
 @class CSGetUserLeagueCreditInfo;
 @class CSGetUserLeagueCreditInfoBuilder;
+@class CSGetUserStrID;
+@class CSGetUserStrIDBuilder;
 @class CSGiveMoney;
 @class CSGiveMoneyBuilder;
 @class CSGiveMoneyPushMsgRsp;
@@ -830,6 +832,8 @@
 @class SCGetUserInfoV4RspBuilder;
 @class SCGetUserLeagueCreditInfoRsp;
 @class SCGetUserLeagueCreditInfoRspBuilder;
+@class SCGetUserStrIDRsp;
+@class SCGetUserStrIDRspBuilder;
 @class SCGiveMoneyPushMsg;
 @class SCGiveMoneyPushMsgBuilder;
 @class SCGiveMoneyRsp;

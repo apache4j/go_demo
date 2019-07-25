@@ -45831,6 +45831,967 @@ public final class TexasPokerCowBoyGameService {
     // @@protoc_insertion_point(class_scope:texaspoker.GetCowBoyUpperBoardReviewResponse)
   }
 
+  public interface SetCowBoyGameRecommendRequestOrBuilder extends
+      // @@protoc_insertion_point(interface_extends:texaspoker.SetCowBoyGameRecommendRequest)
+      com.google.protobuf.MessageOrBuilder {
+
+    /**
+     * <code>required int64 roomid = 1;</code>
+     *
+     * <pre>
+     *房间id
+     * </pre>
+     */
+    boolean hasRoomid();
+    /**
+     * <code>required int64 roomid = 1;</code>
+     *
+     * <pre>
+     *房间id
+     * </pre>
+     */
+    long getRoomid();
+
+    /**
+     * <code>optional int32 iRecommend = 2;</code>
+     *
+     * <pre>
+     *0关闭 1开启
+     * </pre>
+     */
+    boolean hasIRecommend();
+    /**
+     * <code>optional int32 iRecommend = 2;</code>
+     *
+     * <pre>
+     *0关闭 1开启
+     * </pre>
+     */
+    int getIRecommend();
+  }
+  /**
+   * Protobuf type {@code texaspoker.SetCowBoyGameRecommendRequest}
+   */
+  public static final class SetCowBoyGameRecommendRequest extends
+      com.google.protobuf.GeneratedMessage implements
+      // @@protoc_insertion_point(message_implements:texaspoker.SetCowBoyGameRecommendRequest)
+      SetCowBoyGameRecommendRequestOrBuilder {
+    // Use SetCowBoyGameRecommendRequest.newBuilder() to construct.
+    private SetCowBoyGameRecommendRequest(com.google.protobuf.GeneratedMessage.Builder<?> builder) {
+      super(builder);
+      this.unknownFields = builder.getUnknownFields();
+    }
+    private SetCowBoyGameRecommendRequest(boolean noInit) { this.unknownFields = com.google.protobuf.UnknownFieldSet.getDefaultInstance(); }
+
+    private static final SetCowBoyGameRecommendRequest defaultInstance;
+    public static SetCowBoyGameRecommendRequest getDefaultInstance() {
+      return defaultInstance;
+    }
+
+    public SetCowBoyGameRecommendRequest getDefaultInstanceForType() {
+      return defaultInstance;
+    }
+
+    private final com.google.protobuf.UnknownFieldSet unknownFields;
+    @java.lang.Override
+    public final com.google.protobuf.UnknownFieldSet
+        getUnknownFields() {
+      return this.unknownFields;
+    }
+    private SetCowBoyGameRecommendRequest(
+        com.google.protobuf.CodedInputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      initFields();
+      int mutable_bitField0_ = 0;
+      com.google.protobuf.UnknownFieldSet.Builder unknownFields =
+          com.google.protobuf.UnknownFieldSet.newBuilder();
+      try {
+        boolean done = false;
+        while (!done) {
+          int tag = input.readTag();
+          switch (tag) {
+            case 0:
+              done = true;
+              break;
+            default: {
+              if (!parseUnknownField(input, unknownFields,
+                                     extensionRegistry, tag)) {
+                done = true;
+              }
+              break;
+            }
+            case 8: {
+              bitField0_ |= 0x00000001;
+              roomid_ = input.readInt64();
+              break;
+            }
+            case 16: {
+              bitField0_ |= 0x00000002;
+              iRecommend_ = input.readInt32();
+              break;
+            }
+          }
+        }
+      } catch (com.google.protobuf.InvalidProtocolBufferException e) {
+        throw e.setUnfinishedMessage(this);
+      } catch (java.io.IOException e) {
+        throw new com.google.protobuf.InvalidProtocolBufferException(
+            e.getMessage()).setUnfinishedMessage(this);
+      } finally {
+        this.unknownFields = unknownFields.build();
+        makeExtensionsImmutable();
+      }
+    }
+    public static final com.google.protobuf.Descriptors.Descriptor
+        getDescriptor() {
+      return com.texaspoker.moment.TexasPokerCowBoyGameService.internal_static_texaspoker_SetCowBoyGameRecommendRequest_descriptor;
+    }
+
+    protected com.google.protobuf.GeneratedMessage.FieldAccessorTable
+        internalGetFieldAccessorTable() {
+      return com.texaspoker.moment.TexasPokerCowBoyGameService.internal_static_texaspoker_SetCowBoyGameRecommendRequest_fieldAccessorTable
+          .ensureFieldAccessorsInitialized(
+              com.texaspoker.moment.TexasPokerCowBoyGameService.SetCowBoyGameRecommendRequest.class, com.texaspoker.moment.TexasPokerCowBoyGameService.SetCowBoyGameRecommendRequest.Builder.class);
+    }
+
+    public static com.google.protobuf.Parser<SetCowBoyGameRecommendRequest> PARSER =
+        new com.google.protobuf.AbstractParser<SetCowBoyGameRecommendRequest>() {
+      public SetCowBoyGameRecommendRequest parsePartialFrom(
+          com.google.protobuf.CodedInputStream input,
+          com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+          throws com.google.protobuf.InvalidProtocolBufferException {
+        return new SetCowBoyGameRecommendRequest(input, extensionRegistry);
+      }
+    };
+
+    @java.lang.Override
+    public com.google.protobuf.Parser<SetCowBoyGameRecommendRequest> getParserForType() {
+      return PARSER;
+    }
+
+    private int bitField0_;
+    public static final int ROOMID_FIELD_NUMBER = 1;
+    private long roomid_;
+    /**
+     * <code>required int64 roomid = 1;</code>
+     *
+     * <pre>
+     *房间id
+     * </pre>
+     */
+    public boolean hasRoomid() {
+      return ((bitField0_ & 0x00000001) == 0x00000001);
+    }
+    /**
+     * <code>required int64 roomid = 1;</code>
+     *
+     * <pre>
+     *房间id
+     * </pre>
+     */
+    public long getRoomid() {
+      return roomid_;
+    }
+
+    public static final int IRECOMMEND_FIELD_NUMBER = 2;
+    private int iRecommend_;
+    /**
+     * <code>optional int32 iRecommend = 2;</code>
+     *
+     * <pre>
+     *0关闭 1开启
+     * </pre>
+     */
+    public boolean hasIRecommend() {
+      return ((bitField0_ & 0x00000002) == 0x00000002);
+    }
+    /**
+     * <code>optional int32 iRecommend = 2;</code>
+     *
+     * <pre>
+     *0关闭 1开启
+     * </pre>
+     */
+    public int getIRecommend() {
+      return iRecommend_;
+    }
+
+    private void initFields() {
+      roomid_ = 0L;
+      iRecommend_ = 0;
+    }
+    private byte memoizedIsInitialized = -1;
+    public final boolean isInitialized() {
+      byte isInitialized = memoizedIsInitialized;
+      if (isInitialized == 1) return true;
+      if (isInitialized == 0) return false;
+
+      if (!hasRoomid()) {
+        memoizedIsInitialized = 0;
+        return false;
+      }
+      memoizedIsInitialized = 1;
+      return true;
+    }
+
+    public void writeTo(com.google.protobuf.CodedOutputStream output)
+                        throws java.io.IOException {
+      getSerializedSize();
+      if (((bitField0_ & 0x00000001) == 0x00000001)) {
+        output.writeInt64(1, roomid_);
+      }
+      if (((bitField0_ & 0x00000002) == 0x00000002)) {
+        output.writeInt32(2, iRecommend_);
+      }
+      getUnknownFields().writeTo(output);
+    }
+
+    private int memoizedSerializedSize = -1;
+    public int getSerializedSize() {
+      int size = memoizedSerializedSize;
+      if (size != -1) return size;
+
+      size = 0;
+      if (((bitField0_ & 0x00000001) == 0x00000001)) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeInt64Size(1, roomid_);
+      }
+      if (((bitField0_ & 0x00000002) == 0x00000002)) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeInt32Size(2, iRecommend_);
+      }
+      size += getUnknownFields().getSerializedSize();
+      memoizedSerializedSize = size;
+      return size;
+    }
+
+    private static final long serialVersionUID = 0L;
+    @java.lang.Override
+    protected java.lang.Object writeReplace()
+        throws java.io.ObjectStreamException {
+      return super.writeReplace();
+    }
+
+    public static com.texaspoker.moment.TexasPokerCowBoyGameService.SetCowBoyGameRecommendRequest parseFrom(
+        com.google.protobuf.ByteString data)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data);
+    }
+    public static com.texaspoker.moment.TexasPokerCowBoyGameService.SetCowBoyGameRecommendRequest parseFrom(
+        com.google.protobuf.ByteString data,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data, extensionRegistry);
+    }
+    public static com.texaspoker.moment.TexasPokerCowBoyGameService.SetCowBoyGameRecommendRequest parseFrom(byte[] data)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data);
+    }
+    public static com.texaspoker.moment.TexasPokerCowBoyGameService.SetCowBoyGameRecommendRequest parseFrom(
+        byte[] data,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data, extensionRegistry);
+    }
+    public static com.texaspoker.moment.TexasPokerCowBoyGameService.SetCowBoyGameRecommendRequest parseFrom(java.io.InputStream input)
+        throws java.io.IOException {
+      return PARSER.parseFrom(input);
+    }
+    public static com.texaspoker.moment.TexasPokerCowBoyGameService.SetCowBoyGameRecommendRequest parseFrom(
+        java.io.InputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws java.io.IOException {
+      return PARSER.parseFrom(input, extensionRegistry);
+    }
+    public static com.texaspoker.moment.TexasPokerCowBoyGameService.SetCowBoyGameRecommendRequest parseDelimitedFrom(java.io.InputStream input)
+        throws java.io.IOException {
+      return PARSER.parseDelimitedFrom(input);
+    }
+    public static com.texaspoker.moment.TexasPokerCowBoyGameService.SetCowBoyGameRecommendRequest parseDelimitedFrom(
+        java.io.InputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws java.io.IOException {
+      return PARSER.parseDelimitedFrom(input, extensionRegistry);
+    }
+    public static com.texaspoker.moment.TexasPokerCowBoyGameService.SetCowBoyGameRecommendRequest parseFrom(
+        com.google.protobuf.CodedInputStream input)
+        throws java.io.IOException {
+      return PARSER.parseFrom(input);
+    }
+    public static com.texaspoker.moment.TexasPokerCowBoyGameService.SetCowBoyGameRecommendRequest parseFrom(
+        com.google.protobuf.CodedInputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws java.io.IOException {
+      return PARSER.parseFrom(input, extensionRegistry);
+    }
+
+    public static Builder newBuilder() { return Builder.create(); }
+    public Builder newBuilderForType() { return newBuilder(); }
+    public static Builder newBuilder(com.texaspoker.moment.TexasPokerCowBoyGameService.SetCowBoyGameRecommendRequest prototype) {
+      return newBuilder().mergeFrom(prototype);
+    }
+    public Builder toBuilder() { return newBuilder(this); }
+
+    @java.lang.Override
+    protected Builder newBuilderForType(
+        com.google.protobuf.GeneratedMessage.BuilderParent parent) {
+      Builder builder = new Builder(parent);
+      return builder;
+    }
+    /**
+     * Protobuf type {@code texaspoker.SetCowBoyGameRecommendRequest}
+     */
+    public static final class Builder extends
+        com.google.protobuf.GeneratedMessage.Builder<Builder> implements
+        // @@protoc_insertion_point(builder_implements:texaspoker.SetCowBoyGameRecommendRequest)
+        com.texaspoker.moment.TexasPokerCowBoyGameService.SetCowBoyGameRecommendRequestOrBuilder {
+      public static final com.google.protobuf.Descriptors.Descriptor
+          getDescriptor() {
+        return com.texaspoker.moment.TexasPokerCowBoyGameService.internal_static_texaspoker_SetCowBoyGameRecommendRequest_descriptor;
+      }
+
+      protected com.google.protobuf.GeneratedMessage.FieldAccessorTable
+          internalGetFieldAccessorTable() {
+        return com.texaspoker.moment.TexasPokerCowBoyGameService.internal_static_texaspoker_SetCowBoyGameRecommendRequest_fieldAccessorTable
+            .ensureFieldAccessorsInitialized(
+                com.texaspoker.moment.TexasPokerCowBoyGameService.SetCowBoyGameRecommendRequest.class, com.texaspoker.moment.TexasPokerCowBoyGameService.SetCowBoyGameRecommendRequest.Builder.class);
+      }
+
+      // Construct using com.texaspoker.moment.TexasPokerCowBoyGameService.SetCowBoyGameRecommendRequest.newBuilder()
+      private Builder() {
+        maybeForceBuilderInitialization();
+      }
+
+      private Builder(
+          com.google.protobuf.GeneratedMessage.BuilderParent parent) {
+        super(parent);
+        maybeForceBuilderInitialization();
+      }
+      private void maybeForceBuilderInitialization() {
+        if (com.google.protobuf.GeneratedMessage.alwaysUseFieldBuilders) {
+        }
+      }
+      private static Builder create() {
+        return new Builder();
+      }
+
+      public Builder clear() {
+        super.clear();
+        roomid_ = 0L;
+        bitField0_ = (bitField0_ & ~0x00000001);
+        iRecommend_ = 0;
+        bitField0_ = (bitField0_ & ~0x00000002);
+        return this;
+      }
+
+      public Builder clone() {
+        return create().mergeFrom(buildPartial());
+      }
+
+      public com.google.protobuf.Descriptors.Descriptor
+          getDescriptorForType() {
+        return com.texaspoker.moment.TexasPokerCowBoyGameService.internal_static_texaspoker_SetCowBoyGameRecommendRequest_descriptor;
+      }
+
+      public com.texaspoker.moment.TexasPokerCowBoyGameService.SetCowBoyGameRecommendRequest getDefaultInstanceForType() {
+        return com.texaspoker.moment.TexasPokerCowBoyGameService.SetCowBoyGameRecommendRequest.getDefaultInstance();
+      }
+
+      public com.texaspoker.moment.TexasPokerCowBoyGameService.SetCowBoyGameRecommendRequest build() {
+        com.texaspoker.moment.TexasPokerCowBoyGameService.SetCowBoyGameRecommendRequest result = buildPartial();
+        if (!result.isInitialized()) {
+          throw newUninitializedMessageException(result);
+        }
+        return result;
+      }
+
+      public com.texaspoker.moment.TexasPokerCowBoyGameService.SetCowBoyGameRecommendRequest buildPartial() {
+        com.texaspoker.moment.TexasPokerCowBoyGameService.SetCowBoyGameRecommendRequest result = new com.texaspoker.moment.TexasPokerCowBoyGameService.SetCowBoyGameRecommendRequest(this);
+        int from_bitField0_ = bitField0_;
+        int to_bitField0_ = 0;
+        if (((from_bitField0_ & 0x00000001) == 0x00000001)) {
+          to_bitField0_ |= 0x00000001;
+        }
+        result.roomid_ = roomid_;
+        if (((from_bitField0_ & 0x00000002) == 0x00000002)) {
+          to_bitField0_ |= 0x00000002;
+        }
+        result.iRecommend_ = iRecommend_;
+        result.bitField0_ = to_bitField0_;
+        onBuilt();
+        return result;
+      }
+
+      public Builder mergeFrom(com.google.protobuf.Message other) {
+        if (other instanceof com.texaspoker.moment.TexasPokerCowBoyGameService.SetCowBoyGameRecommendRequest) {
+          return mergeFrom((com.texaspoker.moment.TexasPokerCowBoyGameService.SetCowBoyGameRecommendRequest)other);
+        } else {
+          super.mergeFrom(other);
+          return this;
+        }
+      }
+
+      public Builder mergeFrom(com.texaspoker.moment.TexasPokerCowBoyGameService.SetCowBoyGameRecommendRequest other) {
+        if (other == com.texaspoker.moment.TexasPokerCowBoyGameService.SetCowBoyGameRecommendRequest.getDefaultInstance()) return this;
+        if (other.hasRoomid()) {
+          setRoomid(other.getRoomid());
+        }
+        if (other.hasIRecommend()) {
+          setIRecommend(other.getIRecommend());
+        }
+        this.mergeUnknownFields(other.getUnknownFields());
+        return this;
+      }
+
+      public final boolean isInitialized() {
+        if (!hasRoomid()) {
+          
+          return false;
+        }
+        return true;
+      }
+
+      public Builder mergeFrom(
+          com.google.protobuf.CodedInputStream input,
+          com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+          throws java.io.IOException {
+        com.texaspoker.moment.TexasPokerCowBoyGameService.SetCowBoyGameRecommendRequest parsedMessage = null;
+        try {
+          parsedMessage = PARSER.parsePartialFrom(input, extensionRegistry);
+        } catch (com.google.protobuf.InvalidProtocolBufferException e) {
+          parsedMessage = (com.texaspoker.moment.TexasPokerCowBoyGameService.SetCowBoyGameRecommendRequest) e.getUnfinishedMessage();
+          throw e;
+        } finally {
+          if (parsedMessage != null) {
+            mergeFrom(parsedMessage);
+          }
+        }
+        return this;
+      }
+      private int bitField0_;
+
+      private long roomid_ ;
+      /**
+       * <code>required int64 roomid = 1;</code>
+       *
+       * <pre>
+       *房间id
+       * </pre>
+       */
+      public boolean hasRoomid() {
+        return ((bitField0_ & 0x00000001) == 0x00000001);
+      }
+      /**
+       * <code>required int64 roomid = 1;</code>
+       *
+       * <pre>
+       *房间id
+       * </pre>
+       */
+      public long getRoomid() {
+        return roomid_;
+      }
+      /**
+       * <code>required int64 roomid = 1;</code>
+       *
+       * <pre>
+       *房间id
+       * </pre>
+       */
+      public Builder setRoomid(long value) {
+        bitField0_ |= 0x00000001;
+        roomid_ = value;
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>required int64 roomid = 1;</code>
+       *
+       * <pre>
+       *房间id
+       * </pre>
+       */
+      public Builder clearRoomid() {
+        bitField0_ = (bitField0_ & ~0x00000001);
+        roomid_ = 0L;
+        onChanged();
+        return this;
+      }
+
+      private int iRecommend_ ;
+      /**
+       * <code>optional int32 iRecommend = 2;</code>
+       *
+       * <pre>
+       *0关闭 1开启
+       * </pre>
+       */
+      public boolean hasIRecommend() {
+        return ((bitField0_ & 0x00000002) == 0x00000002);
+      }
+      /**
+       * <code>optional int32 iRecommend = 2;</code>
+       *
+       * <pre>
+       *0关闭 1开启
+       * </pre>
+       */
+      public int getIRecommend() {
+        return iRecommend_;
+      }
+      /**
+       * <code>optional int32 iRecommend = 2;</code>
+       *
+       * <pre>
+       *0关闭 1开启
+       * </pre>
+       */
+      public Builder setIRecommend(int value) {
+        bitField0_ |= 0x00000002;
+        iRecommend_ = value;
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>optional int32 iRecommend = 2;</code>
+       *
+       * <pre>
+       *0关闭 1开启
+       * </pre>
+       */
+      public Builder clearIRecommend() {
+        bitField0_ = (bitField0_ & ~0x00000002);
+        iRecommend_ = 0;
+        onChanged();
+        return this;
+      }
+
+      // @@protoc_insertion_point(builder_scope:texaspoker.SetCowBoyGameRecommendRequest)
+    }
+
+    static {
+      defaultInstance = new SetCowBoyGameRecommendRequest(true);
+      defaultInstance.initFields();
+    }
+
+    // @@protoc_insertion_point(class_scope:texaspoker.SetCowBoyGameRecommendRequest)
+  }
+
+  public interface SetCowBoyGameRecommendResponseOrBuilder extends
+      // @@protoc_insertion_point(interface_extends:texaspoker.SetCowBoyGameRecommendResponse)
+      com.google.protobuf.MessageOrBuilder {
+
+    /**
+     * <code>required .texaspoker.ERROR_CODE_TYPE eErrCode = 1;</code>
+     */
+    boolean hasEErrCode();
+    /**
+     * <code>required .texaspoker.ERROR_CODE_TYPE eErrCode = 1;</code>
+     */
+    com.texaspoker.moment.TexasPokerCommon.ERROR_CODE_TYPE getEErrCode();
+  }
+  /**
+   * Protobuf type {@code texaspoker.SetCowBoyGameRecommendResponse}
+   */
+  public static final class SetCowBoyGameRecommendResponse extends
+      com.google.protobuf.GeneratedMessage implements
+      // @@protoc_insertion_point(message_implements:texaspoker.SetCowBoyGameRecommendResponse)
+      SetCowBoyGameRecommendResponseOrBuilder {
+    // Use SetCowBoyGameRecommendResponse.newBuilder() to construct.
+    private SetCowBoyGameRecommendResponse(com.google.protobuf.GeneratedMessage.Builder<?> builder) {
+      super(builder);
+      this.unknownFields = builder.getUnknownFields();
+    }
+    private SetCowBoyGameRecommendResponse(boolean noInit) { this.unknownFields = com.google.protobuf.UnknownFieldSet.getDefaultInstance(); }
+
+    private static final SetCowBoyGameRecommendResponse defaultInstance;
+    public static SetCowBoyGameRecommendResponse getDefaultInstance() {
+      return defaultInstance;
+    }
+
+    public SetCowBoyGameRecommendResponse getDefaultInstanceForType() {
+      return defaultInstance;
+    }
+
+    private final com.google.protobuf.UnknownFieldSet unknownFields;
+    @java.lang.Override
+    public final com.google.protobuf.UnknownFieldSet
+        getUnknownFields() {
+      return this.unknownFields;
+    }
+    private SetCowBoyGameRecommendResponse(
+        com.google.protobuf.CodedInputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      initFields();
+      int mutable_bitField0_ = 0;
+      com.google.protobuf.UnknownFieldSet.Builder unknownFields =
+          com.google.protobuf.UnknownFieldSet.newBuilder();
+      try {
+        boolean done = false;
+        while (!done) {
+          int tag = input.readTag();
+          switch (tag) {
+            case 0:
+              done = true;
+              break;
+            default: {
+              if (!parseUnknownField(input, unknownFields,
+                                     extensionRegistry, tag)) {
+                done = true;
+              }
+              break;
+            }
+            case 8: {
+              int rawValue = input.readEnum();
+              com.texaspoker.moment.TexasPokerCommon.ERROR_CODE_TYPE value = com.texaspoker.moment.TexasPokerCommon.ERROR_CODE_TYPE.valueOf(rawValue);
+              if (value == null) {
+                unknownFields.mergeVarintField(1, rawValue);
+              } else {
+                bitField0_ |= 0x00000001;
+                eErrCode_ = value;
+              }
+              break;
+            }
+          }
+        }
+      } catch (com.google.protobuf.InvalidProtocolBufferException e) {
+        throw e.setUnfinishedMessage(this);
+      } catch (java.io.IOException e) {
+        throw new com.google.protobuf.InvalidProtocolBufferException(
+            e.getMessage()).setUnfinishedMessage(this);
+      } finally {
+        this.unknownFields = unknownFields.build();
+        makeExtensionsImmutable();
+      }
+    }
+    public static final com.google.protobuf.Descriptors.Descriptor
+        getDescriptor() {
+      return com.texaspoker.moment.TexasPokerCowBoyGameService.internal_static_texaspoker_SetCowBoyGameRecommendResponse_descriptor;
+    }
+
+    protected com.google.protobuf.GeneratedMessage.FieldAccessorTable
+        internalGetFieldAccessorTable() {
+      return com.texaspoker.moment.TexasPokerCowBoyGameService.internal_static_texaspoker_SetCowBoyGameRecommendResponse_fieldAccessorTable
+          .ensureFieldAccessorsInitialized(
+              com.texaspoker.moment.TexasPokerCowBoyGameService.SetCowBoyGameRecommendResponse.class, com.texaspoker.moment.TexasPokerCowBoyGameService.SetCowBoyGameRecommendResponse.Builder.class);
+    }
+
+    public static com.google.protobuf.Parser<SetCowBoyGameRecommendResponse> PARSER =
+        new com.google.protobuf.AbstractParser<SetCowBoyGameRecommendResponse>() {
+      public SetCowBoyGameRecommendResponse parsePartialFrom(
+          com.google.protobuf.CodedInputStream input,
+          com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+          throws com.google.protobuf.InvalidProtocolBufferException {
+        return new SetCowBoyGameRecommendResponse(input, extensionRegistry);
+      }
+    };
+
+    @java.lang.Override
+    public com.google.protobuf.Parser<SetCowBoyGameRecommendResponse> getParserForType() {
+      return PARSER;
+    }
+
+    private int bitField0_;
+    public static final int EERRCODE_FIELD_NUMBER = 1;
+    private com.texaspoker.moment.TexasPokerCommon.ERROR_CODE_TYPE eErrCode_;
+    /**
+     * <code>required .texaspoker.ERROR_CODE_TYPE eErrCode = 1;</code>
+     */
+    public boolean hasEErrCode() {
+      return ((bitField0_ & 0x00000001) == 0x00000001);
+    }
+    /**
+     * <code>required .texaspoker.ERROR_CODE_TYPE eErrCode = 1;</code>
+     */
+    public com.texaspoker.moment.TexasPokerCommon.ERROR_CODE_TYPE getEErrCode() {
+      return eErrCode_;
+    }
+
+    private void initFields() {
+      eErrCode_ = com.texaspoker.moment.TexasPokerCommon.ERROR_CODE_TYPE.ERROR_CODE_TYPE_SUCCESS;
+    }
+    private byte memoizedIsInitialized = -1;
+    public final boolean isInitialized() {
+      byte isInitialized = memoizedIsInitialized;
+      if (isInitialized == 1) return true;
+      if (isInitialized == 0) return false;
+
+      if (!hasEErrCode()) {
+        memoizedIsInitialized = 0;
+        return false;
+      }
+      memoizedIsInitialized = 1;
+      return true;
+    }
+
+    public void writeTo(com.google.protobuf.CodedOutputStream output)
+                        throws java.io.IOException {
+      getSerializedSize();
+      if (((bitField0_ & 0x00000001) == 0x00000001)) {
+        output.writeEnum(1, eErrCode_.getNumber());
+      }
+      getUnknownFields().writeTo(output);
+    }
+
+    private int memoizedSerializedSize = -1;
+    public int getSerializedSize() {
+      int size = memoizedSerializedSize;
+      if (size != -1) return size;
+
+      size = 0;
+      if (((bitField0_ & 0x00000001) == 0x00000001)) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeEnumSize(1, eErrCode_.getNumber());
+      }
+      size += getUnknownFields().getSerializedSize();
+      memoizedSerializedSize = size;
+      return size;
+    }
+
+    private static final long serialVersionUID = 0L;
+    @java.lang.Override
+    protected java.lang.Object writeReplace()
+        throws java.io.ObjectStreamException {
+      return super.writeReplace();
+    }
+
+    public static com.texaspoker.moment.TexasPokerCowBoyGameService.SetCowBoyGameRecommendResponse parseFrom(
+        com.google.protobuf.ByteString data)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data);
+    }
+    public static com.texaspoker.moment.TexasPokerCowBoyGameService.SetCowBoyGameRecommendResponse parseFrom(
+        com.google.protobuf.ByteString data,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data, extensionRegistry);
+    }
+    public static com.texaspoker.moment.TexasPokerCowBoyGameService.SetCowBoyGameRecommendResponse parseFrom(byte[] data)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data);
+    }
+    public static com.texaspoker.moment.TexasPokerCowBoyGameService.SetCowBoyGameRecommendResponse parseFrom(
+        byte[] data,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data, extensionRegistry);
+    }
+    public static com.texaspoker.moment.TexasPokerCowBoyGameService.SetCowBoyGameRecommendResponse parseFrom(java.io.InputStream input)
+        throws java.io.IOException {
+      return PARSER.parseFrom(input);
+    }
+    public static com.texaspoker.moment.TexasPokerCowBoyGameService.SetCowBoyGameRecommendResponse parseFrom(
+        java.io.InputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws java.io.IOException {
+      return PARSER.parseFrom(input, extensionRegistry);
+    }
+    public static com.texaspoker.moment.TexasPokerCowBoyGameService.SetCowBoyGameRecommendResponse parseDelimitedFrom(java.io.InputStream input)
+        throws java.io.IOException {
+      return PARSER.parseDelimitedFrom(input);
+    }
+    public static com.texaspoker.moment.TexasPokerCowBoyGameService.SetCowBoyGameRecommendResponse parseDelimitedFrom(
+        java.io.InputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws java.io.IOException {
+      return PARSER.parseDelimitedFrom(input, extensionRegistry);
+    }
+    public static com.texaspoker.moment.TexasPokerCowBoyGameService.SetCowBoyGameRecommendResponse parseFrom(
+        com.google.protobuf.CodedInputStream input)
+        throws java.io.IOException {
+      return PARSER.parseFrom(input);
+    }
+    public static com.texaspoker.moment.TexasPokerCowBoyGameService.SetCowBoyGameRecommendResponse parseFrom(
+        com.google.protobuf.CodedInputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws java.io.IOException {
+      return PARSER.parseFrom(input, extensionRegistry);
+    }
+
+    public static Builder newBuilder() { return Builder.create(); }
+    public Builder newBuilderForType() { return newBuilder(); }
+    public static Builder newBuilder(com.texaspoker.moment.TexasPokerCowBoyGameService.SetCowBoyGameRecommendResponse prototype) {
+      return newBuilder().mergeFrom(prototype);
+    }
+    public Builder toBuilder() { return newBuilder(this); }
+
+    @java.lang.Override
+    protected Builder newBuilderForType(
+        com.google.protobuf.GeneratedMessage.BuilderParent parent) {
+      Builder builder = new Builder(parent);
+      return builder;
+    }
+    /**
+     * Protobuf type {@code texaspoker.SetCowBoyGameRecommendResponse}
+     */
+    public static final class Builder extends
+        com.google.protobuf.GeneratedMessage.Builder<Builder> implements
+        // @@protoc_insertion_point(builder_implements:texaspoker.SetCowBoyGameRecommendResponse)
+        com.texaspoker.moment.TexasPokerCowBoyGameService.SetCowBoyGameRecommendResponseOrBuilder {
+      public static final com.google.protobuf.Descriptors.Descriptor
+          getDescriptor() {
+        return com.texaspoker.moment.TexasPokerCowBoyGameService.internal_static_texaspoker_SetCowBoyGameRecommendResponse_descriptor;
+      }
+
+      protected com.google.protobuf.GeneratedMessage.FieldAccessorTable
+          internalGetFieldAccessorTable() {
+        return com.texaspoker.moment.TexasPokerCowBoyGameService.internal_static_texaspoker_SetCowBoyGameRecommendResponse_fieldAccessorTable
+            .ensureFieldAccessorsInitialized(
+                com.texaspoker.moment.TexasPokerCowBoyGameService.SetCowBoyGameRecommendResponse.class, com.texaspoker.moment.TexasPokerCowBoyGameService.SetCowBoyGameRecommendResponse.Builder.class);
+      }
+
+      // Construct using com.texaspoker.moment.TexasPokerCowBoyGameService.SetCowBoyGameRecommendResponse.newBuilder()
+      private Builder() {
+        maybeForceBuilderInitialization();
+      }
+
+      private Builder(
+          com.google.protobuf.GeneratedMessage.BuilderParent parent) {
+        super(parent);
+        maybeForceBuilderInitialization();
+      }
+      private void maybeForceBuilderInitialization() {
+        if (com.google.protobuf.GeneratedMessage.alwaysUseFieldBuilders) {
+        }
+      }
+      private static Builder create() {
+        return new Builder();
+      }
+
+      public Builder clear() {
+        super.clear();
+        eErrCode_ = com.texaspoker.moment.TexasPokerCommon.ERROR_CODE_TYPE.ERROR_CODE_TYPE_SUCCESS;
+        bitField0_ = (bitField0_ & ~0x00000001);
+        return this;
+      }
+
+      public Builder clone() {
+        return create().mergeFrom(buildPartial());
+      }
+
+      public com.google.protobuf.Descriptors.Descriptor
+          getDescriptorForType() {
+        return com.texaspoker.moment.TexasPokerCowBoyGameService.internal_static_texaspoker_SetCowBoyGameRecommendResponse_descriptor;
+      }
+
+      public com.texaspoker.moment.TexasPokerCowBoyGameService.SetCowBoyGameRecommendResponse getDefaultInstanceForType() {
+        return com.texaspoker.moment.TexasPokerCowBoyGameService.SetCowBoyGameRecommendResponse.getDefaultInstance();
+      }
+
+      public com.texaspoker.moment.TexasPokerCowBoyGameService.SetCowBoyGameRecommendResponse build() {
+        com.texaspoker.moment.TexasPokerCowBoyGameService.SetCowBoyGameRecommendResponse result = buildPartial();
+        if (!result.isInitialized()) {
+          throw newUninitializedMessageException(result);
+        }
+        return result;
+      }
+
+      public com.texaspoker.moment.TexasPokerCowBoyGameService.SetCowBoyGameRecommendResponse buildPartial() {
+        com.texaspoker.moment.TexasPokerCowBoyGameService.SetCowBoyGameRecommendResponse result = new com.texaspoker.moment.TexasPokerCowBoyGameService.SetCowBoyGameRecommendResponse(this);
+        int from_bitField0_ = bitField0_;
+        int to_bitField0_ = 0;
+        if (((from_bitField0_ & 0x00000001) == 0x00000001)) {
+          to_bitField0_ |= 0x00000001;
+        }
+        result.eErrCode_ = eErrCode_;
+        result.bitField0_ = to_bitField0_;
+        onBuilt();
+        return result;
+      }
+
+      public Builder mergeFrom(com.google.protobuf.Message other) {
+        if (other instanceof com.texaspoker.moment.TexasPokerCowBoyGameService.SetCowBoyGameRecommendResponse) {
+          return mergeFrom((com.texaspoker.moment.TexasPokerCowBoyGameService.SetCowBoyGameRecommendResponse)other);
+        } else {
+          super.mergeFrom(other);
+          return this;
+        }
+      }
+
+      public Builder mergeFrom(com.texaspoker.moment.TexasPokerCowBoyGameService.SetCowBoyGameRecommendResponse other) {
+        if (other == com.texaspoker.moment.TexasPokerCowBoyGameService.SetCowBoyGameRecommendResponse.getDefaultInstance()) return this;
+        if (other.hasEErrCode()) {
+          setEErrCode(other.getEErrCode());
+        }
+        this.mergeUnknownFields(other.getUnknownFields());
+        return this;
+      }
+
+      public final boolean isInitialized() {
+        if (!hasEErrCode()) {
+          
+          return false;
+        }
+        return true;
+      }
+
+      public Builder mergeFrom(
+          com.google.protobuf.CodedInputStream input,
+          com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+          throws java.io.IOException {
+        com.texaspoker.moment.TexasPokerCowBoyGameService.SetCowBoyGameRecommendResponse parsedMessage = null;
+        try {
+          parsedMessage = PARSER.parsePartialFrom(input, extensionRegistry);
+        } catch (com.google.protobuf.InvalidProtocolBufferException e) {
+          parsedMessage = (com.texaspoker.moment.TexasPokerCowBoyGameService.SetCowBoyGameRecommendResponse) e.getUnfinishedMessage();
+          throw e;
+        } finally {
+          if (parsedMessage != null) {
+            mergeFrom(parsedMessage);
+          }
+        }
+        return this;
+      }
+      private int bitField0_;
+
+      private com.texaspoker.moment.TexasPokerCommon.ERROR_CODE_TYPE eErrCode_ = com.texaspoker.moment.TexasPokerCommon.ERROR_CODE_TYPE.ERROR_CODE_TYPE_SUCCESS;
+      /**
+       * <code>required .texaspoker.ERROR_CODE_TYPE eErrCode = 1;</code>
+       */
+      public boolean hasEErrCode() {
+        return ((bitField0_ & 0x00000001) == 0x00000001);
+      }
+      /**
+       * <code>required .texaspoker.ERROR_CODE_TYPE eErrCode = 1;</code>
+       */
+      public com.texaspoker.moment.TexasPokerCommon.ERROR_CODE_TYPE getEErrCode() {
+        return eErrCode_;
+      }
+      /**
+       * <code>required .texaspoker.ERROR_CODE_TYPE eErrCode = 1;</code>
+       */
+      public Builder setEErrCode(com.texaspoker.moment.TexasPokerCommon.ERROR_CODE_TYPE value) {
+        if (value == null) {
+          throw new NullPointerException();
+        }
+        bitField0_ |= 0x00000001;
+        eErrCode_ = value;
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>required .texaspoker.ERROR_CODE_TYPE eErrCode = 1;</code>
+       */
+      public Builder clearEErrCode() {
+        bitField0_ = (bitField0_ & ~0x00000001);
+        eErrCode_ = com.texaspoker.moment.TexasPokerCommon.ERROR_CODE_TYPE.ERROR_CODE_TYPE_SUCCESS;
+        onChanged();
+        return this;
+      }
+
+      // @@protoc_insertion_point(builder_scope:texaspoker.SetCowBoyGameRecommendResponse)
+    }
+
+    static {
+      defaultInstance = new SetCowBoyGameRecommendResponse(true);
+      defaultInstance.initFields();
+    }
+
+    // @@protoc_insertion_point(class_scope:texaspoker.SetCowBoyGameRecommendResponse)
+  }
+
   /**
    * Protobuf service {@code texaspoker.CowBoyGameService}
    */
@@ -46188,6 +47149,18 @@ public final class TexasPokerCowBoyGameService {
           com.google.protobuf.RpcCallback<com.texaspoker.moment.TexasPokerCowBoyGameService.RemoveCMSClubUserLimitRedResponse> done);
 
       /**
+       * <code>rpc setCowBoyGameRecommend(.texaspoker.SetCowBoyGameRecommendRequest) returns (.texaspoker.SetCowBoyGameRecommendResponse);</code>
+       *
+       * <pre>
+       *推荐位
+       * </pre>
+       */
+      public abstract void setCowBoyGameRecommend(
+          com.google.protobuf.RpcController controller,
+          com.texaspoker.moment.TexasPokerCowBoyGameService.SetCowBoyGameRecommendRequest request,
+          com.google.protobuf.RpcCallback<com.texaspoker.moment.TexasPokerCowBoyGameService.SetCowBoyGameRecommendResponse> done);
+
+      /**
        * <code>rpc removeCowBoyGameRoomInfosDebug(.texaspoker.RemoveCowBoyGameRoomInfosRequest) returns (.texaspoker.RemoveCowBoyGameRoomInfosResponse);</code>
        *
        * <pre>
@@ -46445,6 +47418,14 @@ public final class TexasPokerCowBoyGameService {
         }
 
         @java.lang.Override
+        public  void setCowBoyGameRecommend(
+            com.google.protobuf.RpcController controller,
+            com.texaspoker.moment.TexasPokerCowBoyGameService.SetCowBoyGameRecommendRequest request,
+            com.google.protobuf.RpcCallback<com.texaspoker.moment.TexasPokerCowBoyGameService.SetCowBoyGameRecommendResponse> done) {
+          impl.setCowBoyGameRecommend(controller, request, done);
+        }
+
+        @java.lang.Override
         public  void removeCowBoyGameRoomInfosDebug(
             com.google.protobuf.RpcController controller,
             com.texaspoker.moment.TexasPokerCowBoyGameService.RemoveCowBoyGameRoomInfosRequest request,
@@ -46541,8 +47522,10 @@ public final class TexasPokerCowBoyGameService {
             case 28:
               return impl.removeCMSClubUserLimitRed(controller, (com.texaspoker.moment.TexasPokerCowBoyGameService.RemoveCMSClubUserLimitRedRequest)request);
             case 29:
-              return impl.removeCowBoyGameRoomInfosDebug(controller, (com.texaspoker.moment.TexasPokerCowBoyGameService.RemoveCowBoyGameRoomInfosRequest)request);
+              return impl.setCowBoyGameRecommend(controller, (com.texaspoker.moment.TexasPokerCowBoyGameService.SetCowBoyGameRecommendRequest)request);
             case 30:
+              return impl.removeCowBoyGameRoomInfosDebug(controller, (com.texaspoker.moment.TexasPokerCowBoyGameService.RemoveCowBoyGameRoomInfosRequest)request);
+            case 31:
               return impl.getCowBoyGameRoomInfosDebug(controller, (com.texaspoker.moment.TexasPokerCowBoyGameService.GetCowBoyGameRoomInfosRequest)request);
             default:
               throw new java.lang.AssertionError("Can't get here.");
@@ -46617,8 +47600,10 @@ public final class TexasPokerCowBoyGameService {
             case 28:
               return com.texaspoker.moment.TexasPokerCowBoyGameService.RemoveCMSClubUserLimitRedRequest.getDefaultInstance();
             case 29:
-              return com.texaspoker.moment.TexasPokerCowBoyGameService.RemoveCowBoyGameRoomInfosRequest.getDefaultInstance();
+              return com.texaspoker.moment.TexasPokerCowBoyGameService.SetCowBoyGameRecommendRequest.getDefaultInstance();
             case 30:
+              return com.texaspoker.moment.TexasPokerCowBoyGameService.RemoveCowBoyGameRoomInfosRequest.getDefaultInstance();
+            case 31:
               return com.texaspoker.moment.TexasPokerCowBoyGameService.GetCowBoyGameRoomInfosRequest.getDefaultInstance();
             default:
               throw new java.lang.AssertionError("Can't get here.");
@@ -46693,8 +47678,10 @@ public final class TexasPokerCowBoyGameService {
             case 28:
               return com.texaspoker.moment.TexasPokerCowBoyGameService.RemoveCMSClubUserLimitRedResponse.getDefaultInstance();
             case 29:
-              return com.texaspoker.moment.TexasPokerCowBoyGameService.RemoveCowBoyGameRoomInfosResponse.getDefaultInstance();
+              return com.texaspoker.moment.TexasPokerCowBoyGameService.SetCowBoyGameRecommendResponse.getDefaultInstance();
             case 30:
+              return com.texaspoker.moment.TexasPokerCowBoyGameService.RemoveCowBoyGameRoomInfosResponse.getDefaultInstance();
+            case 31:
               return com.texaspoker.moment.TexasPokerCowBoyGameService.GetCowBoyGameRoomInfosResponse.getDefaultInstance();
             default:
               throw new java.lang.AssertionError("Can't get here.");
@@ -47053,6 +48040,18 @@ public final class TexasPokerCowBoyGameService {
         com.google.protobuf.RpcCallback<com.texaspoker.moment.TexasPokerCowBoyGameService.RemoveCMSClubUserLimitRedResponse> done);
 
     /**
+     * <code>rpc setCowBoyGameRecommend(.texaspoker.SetCowBoyGameRecommendRequest) returns (.texaspoker.SetCowBoyGameRecommendResponse);</code>
+     *
+     * <pre>
+     *推荐位
+     * </pre>
+     */
+    public abstract void setCowBoyGameRecommend(
+        com.google.protobuf.RpcController controller,
+        com.texaspoker.moment.TexasPokerCowBoyGameService.SetCowBoyGameRecommendRequest request,
+        com.google.protobuf.RpcCallback<com.texaspoker.moment.TexasPokerCowBoyGameService.SetCowBoyGameRecommendResponse> done);
+
+    /**
      * <code>rpc removeCowBoyGameRoomInfosDebug(.texaspoker.RemoveCowBoyGameRoomInfosRequest) returns (.texaspoker.RemoveCowBoyGameRoomInfosResponse);</code>
      *
      * <pre>
@@ -47240,11 +48239,16 @@ public final class TexasPokerCowBoyGameService {
               done));
           return;
         case 29:
+          this.setCowBoyGameRecommend(controller, (com.texaspoker.moment.TexasPokerCowBoyGameService.SetCowBoyGameRecommendRequest)request,
+            com.google.protobuf.RpcUtil.<com.texaspoker.moment.TexasPokerCowBoyGameService.SetCowBoyGameRecommendResponse>specializeCallback(
+              done));
+          return;
+        case 30:
           this.removeCowBoyGameRoomInfosDebug(controller, (com.texaspoker.moment.TexasPokerCowBoyGameService.RemoveCowBoyGameRoomInfosRequest)request,
             com.google.protobuf.RpcUtil.<com.texaspoker.moment.TexasPokerCowBoyGameService.RemoveCowBoyGameRoomInfosResponse>specializeCallback(
               done));
           return;
-        case 30:
+        case 31:
           this.getCowBoyGameRoomInfosDebug(controller, (com.texaspoker.moment.TexasPokerCowBoyGameService.GetCowBoyGameRoomInfosRequest)request,
             com.google.protobuf.RpcUtil.<com.texaspoker.moment.TexasPokerCowBoyGameService.GetCowBoyGameRoomInfosResponse>specializeCallback(
               done));
@@ -47322,8 +48326,10 @@ public final class TexasPokerCowBoyGameService {
         case 28:
           return com.texaspoker.moment.TexasPokerCowBoyGameService.RemoveCMSClubUserLimitRedRequest.getDefaultInstance();
         case 29:
-          return com.texaspoker.moment.TexasPokerCowBoyGameService.RemoveCowBoyGameRoomInfosRequest.getDefaultInstance();
+          return com.texaspoker.moment.TexasPokerCowBoyGameService.SetCowBoyGameRecommendRequest.getDefaultInstance();
         case 30:
+          return com.texaspoker.moment.TexasPokerCowBoyGameService.RemoveCowBoyGameRoomInfosRequest.getDefaultInstance();
+        case 31:
           return com.texaspoker.moment.TexasPokerCowBoyGameService.GetCowBoyGameRoomInfosRequest.getDefaultInstance();
         default:
           throw new java.lang.AssertionError("Can't get here.");
@@ -47398,8 +48404,10 @@ public final class TexasPokerCowBoyGameService {
         case 28:
           return com.texaspoker.moment.TexasPokerCowBoyGameService.RemoveCMSClubUserLimitRedResponse.getDefaultInstance();
         case 29:
-          return com.texaspoker.moment.TexasPokerCowBoyGameService.RemoveCowBoyGameRoomInfosResponse.getDefaultInstance();
+          return com.texaspoker.moment.TexasPokerCowBoyGameService.SetCowBoyGameRecommendResponse.getDefaultInstance();
         case 30:
+          return com.texaspoker.moment.TexasPokerCowBoyGameService.RemoveCowBoyGameRoomInfosResponse.getDefaultInstance();
+        case 31:
           return com.texaspoker.moment.TexasPokerCowBoyGameService.GetCowBoyGameRoomInfosResponse.getDefaultInstance();
         default:
           throw new java.lang.AssertionError("Can't get here.");
@@ -47857,12 +48865,27 @@ public final class TexasPokerCowBoyGameService {
             com.texaspoker.moment.TexasPokerCowBoyGameService.RemoveCMSClubUserLimitRedResponse.getDefaultInstance()));
       }
 
+      public  void setCowBoyGameRecommend(
+          com.google.protobuf.RpcController controller,
+          com.texaspoker.moment.TexasPokerCowBoyGameService.SetCowBoyGameRecommendRequest request,
+          com.google.protobuf.RpcCallback<com.texaspoker.moment.TexasPokerCowBoyGameService.SetCowBoyGameRecommendResponse> done) {
+        channel.callMethod(
+          getDescriptor().getMethods().get(29),
+          controller,
+          request,
+          com.texaspoker.moment.TexasPokerCowBoyGameService.SetCowBoyGameRecommendResponse.getDefaultInstance(),
+          com.google.protobuf.RpcUtil.generalizeCallback(
+            done,
+            com.texaspoker.moment.TexasPokerCowBoyGameService.SetCowBoyGameRecommendResponse.class,
+            com.texaspoker.moment.TexasPokerCowBoyGameService.SetCowBoyGameRecommendResponse.getDefaultInstance()));
+      }
+
       public  void removeCowBoyGameRoomInfosDebug(
           com.google.protobuf.RpcController controller,
           com.texaspoker.moment.TexasPokerCowBoyGameService.RemoveCowBoyGameRoomInfosRequest request,
           com.google.protobuf.RpcCallback<com.texaspoker.moment.TexasPokerCowBoyGameService.RemoveCowBoyGameRoomInfosResponse> done) {
         channel.callMethod(
-          getDescriptor().getMethods().get(29),
+          getDescriptor().getMethods().get(30),
           controller,
           request,
           com.texaspoker.moment.TexasPokerCowBoyGameService.RemoveCowBoyGameRoomInfosResponse.getDefaultInstance(),
@@ -47877,7 +48900,7 @@ public final class TexasPokerCowBoyGameService {
           com.texaspoker.moment.TexasPokerCowBoyGameService.GetCowBoyGameRoomInfosRequest request,
           com.google.protobuf.RpcCallback<com.texaspoker.moment.TexasPokerCowBoyGameService.GetCowBoyGameRoomInfosResponse> done) {
         channel.callMethod(
-          getDescriptor().getMethods().get(30),
+          getDescriptor().getMethods().get(31),
           controller,
           request,
           com.texaspoker.moment.TexasPokerCowBoyGameService.GetCowBoyGameRoomInfosResponse.getDefaultInstance(),
@@ -48037,6 +49060,11 @@ public final class TexasPokerCowBoyGameService {
       public com.texaspoker.moment.TexasPokerCowBoyGameService.RemoveCMSClubUserLimitRedResponse removeCMSClubUserLimitRed(
           com.google.protobuf.RpcController controller,
           com.texaspoker.moment.TexasPokerCowBoyGameService.RemoveCMSClubUserLimitRedRequest request)
+          throws com.google.protobuf.ServiceException;
+
+      public com.texaspoker.moment.TexasPokerCowBoyGameService.SetCowBoyGameRecommendResponse setCowBoyGameRecommend(
+          com.google.protobuf.RpcController controller,
+          com.texaspoker.moment.TexasPokerCowBoyGameService.SetCowBoyGameRecommendRequest request)
           throws com.google.protobuf.ServiceException;
 
       public com.texaspoker.moment.TexasPokerCowBoyGameService.RemoveCowBoyGameRoomInfosResponse removeCowBoyGameRoomInfosDebug(
@@ -48405,12 +49433,24 @@ public final class TexasPokerCowBoyGameService {
       }
 
 
+      public com.texaspoker.moment.TexasPokerCowBoyGameService.SetCowBoyGameRecommendResponse setCowBoyGameRecommend(
+          com.google.protobuf.RpcController controller,
+          com.texaspoker.moment.TexasPokerCowBoyGameService.SetCowBoyGameRecommendRequest request)
+          throws com.google.protobuf.ServiceException {
+        return (com.texaspoker.moment.TexasPokerCowBoyGameService.SetCowBoyGameRecommendResponse) channel.callBlockingMethod(
+          getDescriptor().getMethods().get(29),
+          controller,
+          request,
+          com.texaspoker.moment.TexasPokerCowBoyGameService.SetCowBoyGameRecommendResponse.getDefaultInstance());
+      }
+
+
       public com.texaspoker.moment.TexasPokerCowBoyGameService.RemoveCowBoyGameRoomInfosResponse removeCowBoyGameRoomInfosDebug(
           com.google.protobuf.RpcController controller,
           com.texaspoker.moment.TexasPokerCowBoyGameService.RemoveCowBoyGameRoomInfosRequest request)
           throws com.google.protobuf.ServiceException {
         return (com.texaspoker.moment.TexasPokerCowBoyGameService.RemoveCowBoyGameRoomInfosResponse) channel.callBlockingMethod(
-          getDescriptor().getMethods().get(29),
+          getDescriptor().getMethods().get(30),
           controller,
           request,
           com.texaspoker.moment.TexasPokerCowBoyGameService.RemoveCowBoyGameRoomInfosResponse.getDefaultInstance());
@@ -48422,7 +49462,7 @@ public final class TexasPokerCowBoyGameService {
           com.texaspoker.moment.TexasPokerCowBoyGameService.GetCowBoyGameRoomInfosRequest request)
           throws com.google.protobuf.ServiceException {
         return (com.texaspoker.moment.TexasPokerCowBoyGameService.GetCowBoyGameRoomInfosResponse) channel.callBlockingMethod(
-          getDescriptor().getMethods().get(30),
+          getDescriptor().getMethods().get(31),
           controller,
           request,
           com.texaspoker.moment.TexasPokerCowBoyGameService.GetCowBoyGameRoomInfosResponse.getDefaultInstance());
@@ -48743,6 +49783,16 @@ public final class TexasPokerCowBoyGameService {
   private static
     com.google.protobuf.GeneratedMessage.FieldAccessorTable
       internal_static_texaspoker_GetCowBoyUpperBoardReviewResponse_fieldAccessorTable;
+  private static final com.google.protobuf.Descriptors.Descriptor
+    internal_static_texaspoker_SetCowBoyGameRecommendRequest_descriptor;
+  private static
+    com.google.protobuf.GeneratedMessage.FieldAccessorTable
+      internal_static_texaspoker_SetCowBoyGameRecommendRequest_fieldAccessorTable;
+  private static final com.google.protobuf.Descriptors.Descriptor
+    internal_static_texaspoker_SetCowBoyGameRecommendResponse_descriptor;
+  private static
+    com.google.protobuf.GeneratedMessage.FieldAccessorTable
+      internal_static_texaspoker_SetCowBoyGameRecommendResponse_fieldAccessorTable;
 
   public static com.google.protobuf.Descriptors.FileDescriptor
       getDescriptor() {
@@ -48930,89 +49980,95 @@ public final class TexasPokerCowBoyGameService {
       "etPosition\030\006 \003(\0162\030.texaspoker.BET_POSITI" +
       "ON\0227\n\021vCowBoyResultInfo\030\007 \003(\0132\034.texaspok" +
       "er.CowBoyResultInfo\022\021\n\tlTotalBet\030\010 \001(\003\022\021" +
-      "\n\tlTotalWin\030\t \001(\0032\215\031\n\021CowBoyGameService\022" +
-      "i\n\024createCowBoyGameRoom\022\'.texaspoker.Cre",
-      "ateCowBoyGameRoomRequest\032(.texaspoker.Cr" +
-      "eateCowBoyGameRoomResponse\022f\n\023startCowBo" +
-      "yGameRoom\022&.texaspoker.StartCowBoyGameRo" +
-      "omRequest\032\'.texaspoker.StartCowBoyGameRo" +
-      "omResponse\022f\n\023enterCowBoyGameRoom\022&.texa" +
-      "spoker.EnterCowBoyGameRoomRequest\032\'.texa" +
-      "spoker.EnterCowBoyGameRoomResponse\022W\n\016jo" +
-      "inCowBoyGame\022!.texaspoker.JoinCowBoyGame" +
-      "Request\032\".texaspoker.JoinCowBoyGameRespo" +
-      "nse\022E\n\010buyChips\022\033.texaspoker.BuyChipsReq",
-      "uest\032\034.texaspoker.BuyChipsResponse\022B\n\003be" +
-      "t\022\034.texaspoker.PlayerBetRequest\032\035.texasp" +
-      "oker.PlayerBetResponse\022N\n\013buyBankChip\022\036." +
-      "texaspoker.BuyBankChipRequest\032\037.texaspok" +
-      "er.BuyBankChipResponse\022E\n\010callBank\022\033.tex" +
-      "aspoker.CallBankRequest\032\034.texaspoker.Cal" +
-      "lBankResponse\022W\n\016cancelCallBank\022!.texasp" +
-      "oker.CancelCallBankRequest\032\".texaspoker." +
-      "CancelCallBankResponse\022i\n\024getBankInfosBy" +
-      "RoomId\022\'.texaspoker.GetBankInfosByRoomId",
-      "Request\032(.texaspoker.GetBankInfosByRoomI" +
-      "dResponse\022`\n\021initiativeStandUp\022$.texaspo" +
-      "ker.InitiativeStandUpReuqest\032%.texaspoke" +
-      "r.InitiativeStandUpResponse\022Q\n\014quitGameR" +
-      "oom\022\037.texaspoker.QuitGameRoomRequest\032 .t" +
-      "exaspoker.QuitGameRoomResponse\022{\n\032getCow" +
-      "BoyGameRoomBaseInfos\022-.texaspoker.GetCow" +
-      "BoyGameRoomBaseInfosRequest\032..texaspoker" +
-      ".GetCowBoyGameRoomBaseInfosResponse\022o\n\026g" +
-      "etCowBoyGameRoomInfos\022).texaspoker.GetCo",
-      "wBoyGameRoomInfosRequest\032*.texaspoker.Ge" +
-      "tCowBoyGameRoomInfosResponse\022\212\001\n\037getAllC" +
-      "owBoyGameRoomHandHistory\0222.texaspoker.Ge" +
-      "tAllCowBoyGameRoomHandHistoryRequest\0323.t" +
-      "exaspoker.GetAllCowBoyGameRoomHandHistor" +
-      "yResponse\022H\n\thelloGame\022\034.texaspoker.Hell" +
-      "oGameRequest\032\035.texaspoker.HelloGameRespo" +
-      "nse\022Z\n\017getStandByInfos\022\".texaspoker.GetS" +
-      "tandByInfosRequest\032#.texaspoker.GetStand" +
-      "ByInfosResponse\022Z\n\017disbandGameRoom\022\".tex",
-      "aspoker.DisbandGameRoomRequest\032#.texaspo" +
-      "ker.DisbandGameRoomResponse\022`\n\021cancelAll" +
-      "GameRoom\022$.texaspoker.CancelAllGameRoomR" +
-      "equest\032%.texaspoker.CancelAllGameRoomRes" +
-      "ponse\022\220\001\n!getLastNCowBoyGameRoomHandHist" +
-      "ory\0224.texaspoker.GetLastNCowBoyGameRoomH" +
-      "andHistoryRequest\0325.texaspoker.GetLastNC" +
-      "owBoyGameRoomHandHistoryResponse\022]\n\020getC" +
-      "owBoyRoadMap\022#.texaspoker.GetCowBoyRoadM" +
-      "apRequest\032$.texaspoker.GetCowBoyRoadMapR",
-      "esponse\022u\n\030getTotalReturnsByRoomIds\022+.te" +
-      "xaspoker.GetTotalReturnsByRoomIdsRequest" +
-      "\032,.texaspoker.GetTotalReturnsByRoomIdsRe" +
-      "sponse\022x\n\031getCowBoyUpperBoardReview\022,.te" +
-      "xaspoker.GetCowBoyUpperBoardReviewReques" +
-      "t\032-.texaspoker.GetCowBoyUpperBoardReview" +
-      "Response\022c\n\022setCMSClubLimitRed\022%.texaspo" +
-      "ker.SetCMSClubLimitRedRequest\032&.texaspok" +
-      "er.SetCMSClubLimitRedResponse\022c\n\022getCMSC" +
-      "lubLimitRed\022%.texaspoker.GetCMSClubLimit",
-      "RedRequest\032&.texaspoker.GetCMSClubLimitR" +
-      "edResponse\022o\n\026setCMSClubUserLimitRed\022).t" +
-      "exaspoker.SetCMSClubUserLimitRedRequest\032" +
-      "*.texaspoker.SetCMSClubUserLimitRedRespo" +
-      "nse\022o\n\026getCMSClubUserLimitRed\022).texaspok" +
-      "er.GetCMSClubUserLimitRedRequest\032*.texas" +
-      "poker.GetCMSClubUserLimitRedResponse\022l\n\025" +
-      "removeCMSClubLimitRed\022(.texaspoker.Remov" +
-      "eCMSClubLimitRedRequest\032).texaspoker.Rem" +
-      "oveCMSClubLimitRedResponse\022x\n\031removeCMSC",
-      "lubUserLimitRed\022,.texaspoker.RemoveCMSCl" +
-      "ubUserLimitRedRequest\032-.texaspoker.Remov" +
-      "eCMSClubUserLimitRedResponse\022}\n\036removeCo" +
-      "wBoyGameRoomInfosDebug\022,.texaspoker.Remo" +
-      "veCowBoyGameRoomInfosRequest\032-.texaspoke" +
-      "r.RemoveCowBoyGameRoomInfosResponse\022t\n\033g" +
-      "etCowBoyGameRoomInfosDebug\022).texaspoker." +
-      "GetCowBoyGameRoomInfosRequest\032*.texaspok" +
-      "er.GetCowBoyGameRoomInfosResponseB7\n\025com" +
-      ".texaspoker.momentB\033TexasPokerCowBoyGame",
-      "Service\210\001\001"
+      "\n\tlTotalWin\030\t \001(\003\"C\n\035SetCowBoyGameRecomm" +
+      "endRequest\022\016\n\006roomid\030\001 \002(\003\022\022\n\niRecommend",
+      "\030\002 \001(\005\"O\n\036SetCowBoyGameRecommendResponse" +
+      "\022-\n\010eErrCode\030\001 \002(\0162\033.texaspoker.ERROR_CO" +
+      "DE_TYPE2\376\031\n\021CowBoyGameService\022i\n\024createC" +
+      "owBoyGameRoom\022\'.texaspoker.CreateCowBoyG" +
+      "ameRoomRequest\032(.texaspoker.CreateCowBoy" +
+      "GameRoomResponse\022f\n\023startCowBoyGameRoom\022" +
+      "&.texaspoker.StartCowBoyGameRoomRequest\032" +
+      "\'.texaspoker.StartCowBoyGameRoomResponse" +
+      "\022f\n\023enterCowBoyGameRoom\022&.texaspoker.Ent" +
+      "erCowBoyGameRoomRequest\032\'.texaspoker.Ent",
+      "erCowBoyGameRoomResponse\022W\n\016joinCowBoyGa" +
+      "me\022!.texaspoker.JoinCowBoyGameRequest\032\"." +
+      "texaspoker.JoinCowBoyGameResponse\022E\n\010buy" +
+      "Chips\022\033.texaspoker.BuyChipsRequest\032\034.tex" +
+      "aspoker.BuyChipsResponse\022B\n\003bet\022\034.texasp" +
+      "oker.PlayerBetRequest\032\035.texaspoker.Playe" +
+      "rBetResponse\022N\n\013buyBankChip\022\036.texaspoker" +
+      ".BuyBankChipRequest\032\037.texaspoker.BuyBank" +
+      "ChipResponse\022E\n\010callBank\022\033.texaspoker.Ca" +
+      "llBankRequest\032\034.texaspoker.CallBankRespo",
+      "nse\022W\n\016cancelCallBank\022!.texaspoker.Cance" +
+      "lCallBankRequest\032\".texaspoker.CancelCall" +
+      "BankResponse\022i\n\024getBankInfosByRoomId\022\'.t" +
+      "exaspoker.GetBankInfosByRoomIdRequest\032(." +
+      "texaspoker.GetBankInfosByRoomIdResponse\022" +
+      "`\n\021initiativeStandUp\022$.texaspoker.Initia" +
+      "tiveStandUpReuqest\032%.texaspoker.Initiati" +
+      "veStandUpResponse\022Q\n\014quitGameRoom\022\037.texa" +
+      "spoker.QuitGameRoomRequest\032 .texaspoker." +
+      "QuitGameRoomResponse\022{\n\032getCowBoyGameRoo",
+      "mBaseInfos\022-.texaspoker.GetCowBoyGameRoo" +
+      "mBaseInfosRequest\032..texaspoker.GetCowBoy" +
+      "GameRoomBaseInfosResponse\022o\n\026getCowBoyGa" +
+      "meRoomInfos\022).texaspoker.GetCowBoyGameRo" +
+      "omInfosRequest\032*.texaspoker.GetCowBoyGam" +
+      "eRoomInfosResponse\022\212\001\n\037getAllCowBoyGameR" +
+      "oomHandHistory\0222.texaspoker.GetAllCowBoy" +
+      "GameRoomHandHistoryRequest\0323.texaspoker." +
+      "GetAllCowBoyGameRoomHandHistoryResponse\022" +
+      "H\n\thelloGame\022\034.texaspoker.HelloGameReque",
+      "st\032\035.texaspoker.HelloGameResponse\022Z\n\017get" +
+      "StandByInfos\022\".texaspoker.GetStandByInfo" +
+      "sRequest\032#.texaspoker.GetStandByInfosRes" +
+      "ponse\022Z\n\017disbandGameRoom\022\".texaspoker.Di" +
+      "sbandGameRoomRequest\032#.texaspoker.Disban" +
+      "dGameRoomResponse\022`\n\021cancelAllGameRoom\022$" +
+      ".texaspoker.CancelAllGameRoomRequest\032%.t" +
+      "exaspoker.CancelAllGameRoomResponse\022\220\001\n!" +
+      "getLastNCowBoyGameRoomHandHistory\0224.texa" +
+      "spoker.GetLastNCowBoyGameRoomHandHistory",
+      "Request\0325.texaspoker.GetLastNCowBoyGameR" +
+      "oomHandHistoryResponse\022]\n\020getCowBoyRoadM" +
+      "ap\022#.texaspoker.GetCowBoyRoadMapRequest\032" +
+      "$.texaspoker.GetCowBoyRoadMapResponse\022u\n" +
+      "\030getTotalReturnsByRoomIds\022+.texaspoker.G" +
+      "etTotalReturnsByRoomIdsRequest\032,.texaspo" +
+      "ker.GetTotalReturnsByRoomIdsResponse\022x\n\031" +
+      "getCowBoyUpperBoardReview\022,.texaspoker.G" +
+      "etCowBoyUpperBoardReviewRequest\032-.texasp" +
+      "oker.GetCowBoyUpperBoardReviewResponse\022c",
+      "\n\022setCMSClubLimitRed\022%.texaspoker.SetCMS" +
+      "ClubLimitRedRequest\032&.texaspoker.SetCMSC" +
+      "lubLimitRedResponse\022c\n\022getCMSClubLimitRe" +
+      "d\022%.texaspoker.GetCMSClubLimitRedRequest" +
+      "\032&.texaspoker.GetCMSClubLimitRedResponse" +
+      "\022o\n\026setCMSClubUserLimitRed\022).texaspoker." +
+      "SetCMSClubUserLimitRedRequest\032*.texaspok" +
+      "er.SetCMSClubUserLimitRedResponse\022o\n\026get" +
+      "CMSClubUserLimitRed\022).texaspoker.GetCMSC" +
+      "lubUserLimitRedRequest\032*.texaspoker.GetC",
+      "MSClubUserLimitRedResponse\022l\n\025removeCMSC" +
+      "lubLimitRed\022(.texaspoker.RemoveCMSClubLi" +
+      "mitRedRequest\032).texaspoker.RemoveCMSClub" +
+      "LimitRedResponse\022x\n\031removeCMSClubUserLim" +
+      "itRed\022,.texaspoker.RemoveCMSClubUserLimi" +
+      "tRedRequest\032-.texaspoker.RemoveCMSClubUs" +
+      "erLimitRedResponse\022o\n\026setCowBoyGameRecom" +
+      "mend\022).texaspoker.SetCowBoyGameRecommend" +
+      "Request\032*.texaspoker.SetCowBoyGameRecomm" +
+      "endResponse\022}\n\036removeCowBoyGameRoomInfos",
+      "Debug\022,.texaspoker.RemoveCowBoyGameRoomI" +
+      "nfosRequest\032-.texaspoker.RemoveCowBoyGam" +
+      "eRoomInfosResponse\022t\n\033getCowBoyGameRoomI" +
+      "nfosDebug\022).texaspoker.GetCowBoyGameRoom" +
+      "InfosRequest\032*.texaspoker.GetCowBoyGameR" +
+      "oomInfosResponseB7\n\025com.texaspoker.momen" +
+      "tB\033TexasPokerCowBoyGameService\210\001\001"
     };
     com.google.protobuf.Descriptors.FileDescriptor.InternalDescriptorAssigner assigner =
         new com.google.protobuf.Descriptors.FileDescriptor.    InternalDescriptorAssigner() {
@@ -49400,6 +50456,18 @@ public final class TexasPokerCowBoyGameService {
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_texaspoker_GetCowBoyUpperBoardReviewResponse_descriptor,
         new java.lang.String[] { "EErrCode", "LGameRoomID", "VTableCards", "VCowBoyCards", "VCowCards", "VWinBetPosition", "VCowBoyResultInfo", "LTotalBet", "LTotalWin", });
+    internal_static_texaspoker_SetCowBoyGameRecommendRequest_descriptor =
+      getDescriptor().getMessageTypes().get(62);
+    internal_static_texaspoker_SetCowBoyGameRecommendRequest_fieldAccessorTable = new
+      com.google.protobuf.GeneratedMessage.FieldAccessorTable(
+        internal_static_texaspoker_SetCowBoyGameRecommendRequest_descriptor,
+        new java.lang.String[] { "Roomid", "IRecommend", });
+    internal_static_texaspoker_SetCowBoyGameRecommendResponse_descriptor =
+      getDescriptor().getMessageTypes().get(63);
+    internal_static_texaspoker_SetCowBoyGameRecommendResponse_fieldAccessorTable = new
+      com.google.protobuf.GeneratedMessage.FieldAccessorTable(
+        internal_static_texaspoker_SetCowBoyGameRecommendResponse_descriptor,
+        new java.lang.String[] { "EErrCode", });
     com.texaspoker.moment.TexasPokerCowBoy.getDescriptor();
     com.texaspoker.moment.TexasPokerCommon.getDescriptor();
   }
