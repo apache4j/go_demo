@@ -23498,11 +23498,19 @@ BOOL INSURANCE_STATUSIsValidValue(INSURANCE_STATUS value);
 
 @interface SCSetSecurityCodeRsp : PBGeneratedMessage {
 @private
+  BOOL hasIProtectStatus_:1;
+  BOOL hasISecurityStatus_:1;
   BOOL hasEErrCode_:1;
+  SInt32 iProtectStatus;
+  SInt32 iSecurityStatus;
   ERROR_CODE_TYPE eErrCode;
 }
 - (BOOL) hasEErrCode;
+- (BOOL) hasIProtectStatus;
+- (BOOL) hasISecurityStatus;
 @property (readonly) ERROR_CODE_TYPE eErrCode;
+@property (readonly) SInt32 iProtectStatus;
+@property (readonly) SInt32 iSecurityStatus;
 
 + (SCSetSecurityCodeRsp*) defaultInstance;
 - (SCSetSecurityCodeRsp*) defaultInstance;
@@ -23543,6 +23551,16 @@ BOOL INSURANCE_STATUSIsValidValue(INSURANCE_STATUS value);
 - (ERROR_CODE_TYPE) eErrCode;
 - (SCSetSecurityCodeRspBuilder*) setEErrCode:(ERROR_CODE_TYPE) value;
 - (SCSetSecurityCodeRspBuilder*) clearEErrCode;
+
+- (BOOL) hasIProtectStatus;
+- (SInt32) iProtectStatus;
+- (SCSetSecurityCodeRspBuilder*) setIProtectStatus:(SInt32) value;
+- (SCSetSecurityCodeRspBuilder*) clearIProtectStatus;
+
+- (BOOL) hasISecurityStatus;
+- (SInt32) iSecurityStatus;
+- (SCSetSecurityCodeRspBuilder*) setISecurityStatus:(SInt32) value;
+- (SCSetSecurityCodeRspBuilder*) clearISecurityStatus;
 @end
 
 @interface CSResetSecurityCode : PBGeneratedMessage {
