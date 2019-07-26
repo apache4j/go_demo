@@ -23914,14 +23914,18 @@ BOOL INSURANCE_STATUSIsValidValue(INSURANCE_STATUS value);
 @interface CSUploadSecurityCode : PBGeneratedMessage {
 @private
   BOOL hasUuid_:1;
+  BOOL hasIType_:1;
   BOOL hasSecurityCode_:1;
   SInt64 uuid;
+  SInt32 iType;
   NSString* securityCode;
 }
 - (BOOL) hasUuid;
 - (BOOL) hasSecurityCode;
+- (BOOL) hasIType;
 @property (readonly) SInt64 uuid;
 @property (readonly, strong) NSString* securityCode;
+@property (readonly) SInt32 iType;
 
 + (CSUploadSecurityCode*) defaultInstance;
 - (CSUploadSecurityCode*) defaultInstance;
@@ -23967,6 +23971,11 @@ BOOL INSURANCE_STATUSIsValidValue(INSURANCE_STATUS value);
 - (NSString*) securityCode;
 - (CSUploadSecurityCodeBuilder*) setSecurityCode:(NSString*) value;
 - (CSUploadSecurityCodeBuilder*) clearSecurityCode;
+
+- (BOOL) hasIType;
+- (SInt32) iType;
+- (CSUploadSecurityCodeBuilder*) setIType:(SInt32) value;
+- (CSUploadSecurityCodeBuilder*) clearIType;
 @end
 
 @interface SCUploadSecurityCodeRsp : PBGeneratedMessage {
@@ -23975,11 +23984,13 @@ BOOL INSURANCE_STATUSIsValidValue(INSURANCE_STATUS value);
   BOOL hasIErrortimes_:1;
   BOOL hasIRemaintimes_:1;
   BOOL hasIProtectStatus_:1;
+  BOOL hasISecurityStatus_:1;
   BOOL hasEErrCode_:1;
   SInt64 lRetryTime;
   SInt32 iErrortimes;
   SInt32 iRemaintimes;
   SInt32 iProtectStatus;
+  SInt32 iSecurityStatus;
   ERROR_CODE_TYPE eErrCode;
 }
 - (BOOL) hasEErrCode;
@@ -23987,11 +23998,13 @@ BOOL INSURANCE_STATUSIsValidValue(INSURANCE_STATUS value);
 - (BOOL) hasIRemaintimes;
 - (BOOL) hasLRetryTime;
 - (BOOL) hasIProtectStatus;
+- (BOOL) hasISecurityStatus;
 @property (readonly) ERROR_CODE_TYPE eErrCode;
 @property (readonly) SInt32 iErrortimes;
 @property (readonly) SInt32 iRemaintimes;
 @property (readonly) SInt64 lRetryTime;
 @property (readonly) SInt32 iProtectStatus;
+@property (readonly) SInt32 iSecurityStatus;
 
 + (SCUploadSecurityCodeRsp*) defaultInstance;
 - (SCUploadSecurityCodeRsp*) defaultInstance;
@@ -24052,6 +24065,11 @@ BOOL INSURANCE_STATUSIsValidValue(INSURANCE_STATUS value);
 - (SInt32) iProtectStatus;
 - (SCUploadSecurityCodeRspBuilder*) setIProtectStatus:(SInt32) value;
 - (SCUploadSecurityCodeRspBuilder*) clearIProtectStatus;
+
+- (BOOL) hasISecurityStatus;
+- (SInt32) iSecurityStatus;
+- (SCUploadSecurityCodeRspBuilder*) setISecurityStatus:(SInt32) value;
+- (SCUploadSecurityCodeRspBuilder*) clearISecurityStatus;
 @end
 
 @interface CSGetUserStrID : PBGeneratedMessage {

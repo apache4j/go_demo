@@ -109168,6 +109168,7 @@ static SCResetSecurityVerifyCodeRsp* defaultSCResetSecurityVerifyCodeRspInstance
 @interface CSUploadSecurityCode ()
 @property SInt64 uuid;
 @property (strong) NSString* securityCode;
+@property SInt32 iType;
 @end
 
 @implementation CSUploadSecurityCode
@@ -109186,10 +109187,18 @@ static SCResetSecurityVerifyCodeRsp* defaultSCResetSecurityVerifyCodeRspInstance
   hasSecurityCode_ = !!value_;
 }
 @synthesize securityCode;
+- (BOOL) hasIType {
+  return !!hasIType_;
+}
+- (void) setHasIType:(BOOL) value_ {
+  hasIType_ = !!value_;
+}
+@synthesize iType;
 - (id) init {
   if ((self = [super init])) {
     self.uuid = 0L;
     self.securityCode = @"";
+    self.iType = 0;
   }
   return self;
 }
@@ -109221,6 +109230,9 @@ static CSUploadSecurityCode* defaultCSUploadSecurityCodeInstance = nil;
   if (self.hasSecurityCode) {
     [output writeString:2 value:self.securityCode];
   }
+  if (self.hasIType) {
+    [output writeInt32:3 value:self.iType];
+  }
   [self.unknownFields writeToCodedOutputStream:output];
 }
 - (SInt32) serializedSize {
@@ -109235,6 +109247,9 @@ static CSUploadSecurityCode* defaultCSUploadSecurityCodeInstance = nil;
   }
   if (self.hasSecurityCode) {
     size_ += computeStringSize(2, self.securityCode);
+  }
+  if (self.hasIType) {
+    size_ += computeInt32Size(3, self.iType);
   }
   size_ += self.unknownFields.serializedSize;
   memoizedSerializedSize = size_;
@@ -109277,6 +109292,9 @@ static CSUploadSecurityCode* defaultCSUploadSecurityCodeInstance = nil;
   if (self.hasSecurityCode) {
     [output appendFormat:@"%@%@: %@\n", indent, @"securityCode", self.securityCode];
   }
+  if (self.hasIType) {
+    [output appendFormat:@"%@%@: %@\n", indent, @"iType", [NSNumber numberWithInteger:self.iType]];
+  }
   [self.unknownFields writeDescriptionTo:output withIndent:indent];
 }
 - (BOOL) isEqual:(id)other {
@@ -109292,6 +109310,8 @@ static CSUploadSecurityCode* defaultCSUploadSecurityCodeInstance = nil;
       (!self.hasUuid || self.uuid == otherMessage.uuid) &&
       self.hasSecurityCode == otherMessage.hasSecurityCode &&
       (!self.hasSecurityCode || [self.securityCode isEqual:otherMessage.securityCode]) &&
+      self.hasIType == otherMessage.hasIType &&
+      (!self.hasIType || self.iType == otherMessage.iType) &&
       (self.unknownFields == otherMessage.unknownFields || (self.unknownFields != nil && [self.unknownFields isEqual:otherMessage.unknownFields]));
 }
 - (NSUInteger) hash {
@@ -109301,6 +109321,9 @@ static CSUploadSecurityCode* defaultCSUploadSecurityCodeInstance = nil;
   }
   if (self.hasSecurityCode) {
     hashCode = hashCode * 31 + [self.securityCode hash];
+  }
+  if (self.hasIType) {
+    hashCode = hashCode * 31 + [[NSNumber numberWithInteger:self.iType] hash];
   }
   hashCode = hashCode * 31 + [self.unknownFields hash];
   return hashCode;
@@ -109351,6 +109374,9 @@ static CSUploadSecurityCode* defaultCSUploadSecurityCodeInstance = nil;
   if (other.hasSecurityCode) {
     [self setSecurityCode:other.securityCode];
   }
+  if (other.hasIType) {
+    [self setIType:other.iType];
+  }
   [self mergeUnknownFields:other.unknownFields];
   return self;
 }
@@ -109378,6 +109404,10 @@ static CSUploadSecurityCode* defaultCSUploadSecurityCodeInstance = nil;
       }
       case 18: {
         [self setSecurityCode:[input readString]];
+        break;
+      }
+      case 24: {
+        [self setIType:[input readInt32]];
         break;
       }
     }
@@ -109415,6 +109445,22 @@ static CSUploadSecurityCode* defaultCSUploadSecurityCodeInstance = nil;
   result.securityCode = @"";
   return self;
 }
+- (BOOL) hasIType {
+  return result.hasIType;
+}
+- (SInt32) iType {
+  return result.iType;
+}
+- (CSUploadSecurityCodeBuilder*) setIType:(SInt32) value {
+  result.hasIType = YES;
+  result.iType = value;
+  return self;
+}
+- (CSUploadSecurityCodeBuilder*) clearIType {
+  result.hasIType = NO;
+  result.iType = 0;
+  return self;
+}
 @end
 
 @interface SCUploadSecurityCodeRsp ()
@@ -109423,6 +109469,7 @@ static CSUploadSecurityCode* defaultCSUploadSecurityCodeInstance = nil;
 @property SInt32 iRemaintimes;
 @property SInt64 lRetryTime;
 @property SInt32 iProtectStatus;
+@property SInt32 iSecurityStatus;
 @end
 
 @implementation SCUploadSecurityCodeRsp
@@ -109462,6 +109509,13 @@ static CSUploadSecurityCode* defaultCSUploadSecurityCodeInstance = nil;
   hasIProtectStatus_ = !!value_;
 }
 @synthesize iProtectStatus;
+- (BOOL) hasISecurityStatus {
+  return !!hasISecurityStatus_;
+}
+- (void) setHasISecurityStatus:(BOOL) value_ {
+  hasISecurityStatus_ = !!value_;
+}
+@synthesize iSecurityStatus;
 - (id) init {
   if ((self = [super init])) {
     self.eErrCode = ERROR_CODE_TYPEErrorCodeTypeSuccess;
@@ -109469,6 +109523,7 @@ static CSUploadSecurityCode* defaultCSUploadSecurityCodeInstance = nil;
     self.iRemaintimes = 0;
     self.lRetryTime = 0L;
     self.iProtectStatus = 0;
+    self.iSecurityStatus = 0;
   }
   return self;
 }
@@ -109506,6 +109561,9 @@ static SCUploadSecurityCodeRsp* defaultSCUploadSecurityCodeRspInstance = nil;
   if (self.hasIProtectStatus) {
     [output writeInt32:5 value:self.iProtectStatus];
   }
+  if (self.hasISecurityStatus) {
+    [output writeInt32:6 value:self.iSecurityStatus];
+  }
   [self.unknownFields writeToCodedOutputStream:output];
 }
 - (SInt32) serializedSize {
@@ -109529,6 +109587,9 @@ static SCUploadSecurityCodeRsp* defaultSCUploadSecurityCodeRspInstance = nil;
   }
   if (self.hasIProtectStatus) {
     size_ += computeInt32Size(5, self.iProtectStatus);
+  }
+  if (self.hasISecurityStatus) {
+    size_ += computeInt32Size(6, self.iSecurityStatus);
   }
   size_ += self.unknownFields.serializedSize;
   memoizedSerializedSize = size_;
@@ -109580,6 +109641,9 @@ static SCUploadSecurityCodeRsp* defaultSCUploadSecurityCodeRspInstance = nil;
   if (self.hasIProtectStatus) {
     [output appendFormat:@"%@%@: %@\n", indent, @"iProtectStatus", [NSNumber numberWithInteger:self.iProtectStatus]];
   }
+  if (self.hasISecurityStatus) {
+    [output appendFormat:@"%@%@: %@\n", indent, @"iSecurityStatus", [NSNumber numberWithInteger:self.iSecurityStatus]];
+  }
   [self.unknownFields writeDescriptionTo:output withIndent:indent];
 }
 - (BOOL) isEqual:(id)other {
@@ -109601,6 +109665,8 @@ static SCUploadSecurityCodeRsp* defaultSCUploadSecurityCodeRspInstance = nil;
       (!self.hasLRetryTime || self.lRetryTime == otherMessage.lRetryTime) &&
       self.hasIProtectStatus == otherMessage.hasIProtectStatus &&
       (!self.hasIProtectStatus || self.iProtectStatus == otherMessage.iProtectStatus) &&
+      self.hasISecurityStatus == otherMessage.hasISecurityStatus &&
+      (!self.hasISecurityStatus || self.iSecurityStatus == otherMessage.iSecurityStatus) &&
       (self.unknownFields == otherMessage.unknownFields || (self.unknownFields != nil && [self.unknownFields isEqual:otherMessage.unknownFields]));
 }
 - (NSUInteger) hash {
@@ -109619,6 +109685,9 @@ static SCUploadSecurityCodeRsp* defaultSCUploadSecurityCodeRspInstance = nil;
   }
   if (self.hasIProtectStatus) {
     hashCode = hashCode * 31 + [[NSNumber numberWithInteger:self.iProtectStatus] hash];
+  }
+  if (self.hasISecurityStatus) {
+    hashCode = hashCode * 31 + [[NSNumber numberWithInteger:self.iSecurityStatus] hash];
   }
   hashCode = hashCode * 31 + [self.unknownFields hash];
   return hashCode;
@@ -109678,6 +109747,9 @@ static SCUploadSecurityCodeRsp* defaultSCUploadSecurityCodeRspInstance = nil;
   if (other.hasIProtectStatus) {
     [self setIProtectStatus:other.iProtectStatus];
   }
+  if (other.hasISecurityStatus) {
+    [self setISecurityStatus:other.iSecurityStatus];
+  }
   [self mergeUnknownFields:other.unknownFields];
   return self;
 }
@@ -109722,6 +109794,10 @@ static SCUploadSecurityCodeRsp* defaultSCUploadSecurityCodeRspInstance = nil;
       }
       case 40: {
         [self setIProtectStatus:[input readInt32]];
+        break;
+      }
+      case 48: {
+        [self setISecurityStatus:[input readInt32]];
         break;
       }
     }
@@ -109805,6 +109881,22 @@ static SCUploadSecurityCodeRsp* defaultSCUploadSecurityCodeRspInstance = nil;
 - (SCUploadSecurityCodeRspBuilder*) clearIProtectStatus {
   result.hasIProtectStatus = NO;
   result.iProtectStatus = 0;
+  return self;
+}
+- (BOOL) hasISecurityStatus {
+  return result.hasISecurityStatus;
+}
+- (SInt32) iSecurityStatus {
+  return result.iSecurityStatus;
+}
+- (SCUploadSecurityCodeRspBuilder*) setISecurityStatus:(SInt32) value {
+  result.hasISecurityStatus = YES;
+  result.iSecurityStatus = value;
+  return self;
+}
+- (SCUploadSecurityCodeRspBuilder*) clearISecurityStatus {
+  result.hasISecurityStatus = NO;
+  result.iSecurityStatus = 0;
   return self;
 }
 @end

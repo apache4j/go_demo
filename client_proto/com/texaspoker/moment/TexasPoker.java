@@ -292840,6 +292840,23 @@ public final class TexasPoker {
      */
     com.google.protobuf.ByteString
         getSecurityCodeBytes();
+
+    /**
+     * <code>optional int32 iType = 3;</code>
+     *
+     * <pre>
+     *0解锁调用 1 关闭调用
+     * </pre>
+     */
+    boolean hasIType();
+    /**
+     * <code>optional int32 iType = 3;</code>
+     *
+     * <pre>
+     *0解锁调用 1 关闭调用
+     * </pre>
+     */
+    int getIType();
   }
   /**
    * Protobuf type {@code texaspoker.CSUploadSecurityCode}
@@ -292906,6 +292923,11 @@ public final class TexasPoker {
               com.google.protobuf.ByteString bs = input.readBytes();
               bitField0_ |= 0x00000002;
               securityCode_ = bs;
+              break;
+            }
+            case 24: {
+              bitField0_ |= 0x00000004;
+              iType_ = input.readInt32();
               break;
             }
           }
@@ -293005,9 +293027,33 @@ public final class TexasPoker {
       }
     }
 
+    public static final int ITYPE_FIELD_NUMBER = 3;
+    private int iType_;
+    /**
+     * <code>optional int32 iType = 3;</code>
+     *
+     * <pre>
+     *0解锁调用 1 关闭调用
+     * </pre>
+     */
+    public boolean hasIType() {
+      return ((bitField0_ & 0x00000004) == 0x00000004);
+    }
+    /**
+     * <code>optional int32 iType = 3;</code>
+     *
+     * <pre>
+     *0解锁调用 1 关闭调用
+     * </pre>
+     */
+    public int getIType() {
+      return iType_;
+    }
+
     private void initFields() {
       uuid_ = 0L;
       securityCode_ = "";
+      iType_ = 0;
     }
     private byte memoizedIsInitialized = -1;
     public final boolean isInitialized() {
@@ -293036,6 +293082,9 @@ public final class TexasPoker {
       if (((bitField0_ & 0x00000002) == 0x00000002)) {
         output.writeBytes(2, getSecurityCodeBytes());
       }
+      if (((bitField0_ & 0x00000004) == 0x00000004)) {
+        output.writeInt32(3, iType_);
+      }
       getUnknownFields().writeTo(output);
     }
 
@@ -293052,6 +293101,10 @@ public final class TexasPoker {
       if (((bitField0_ & 0x00000002) == 0x00000002)) {
         size += com.google.protobuf.CodedOutputStream
           .computeBytesSize(2, getSecurityCodeBytes());
+      }
+      if (((bitField0_ & 0x00000004) == 0x00000004)) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeInt32Size(3, iType_);
       }
       size += getUnknownFields().getSerializedSize();
       memoizedSerializedSize = size;
@@ -293178,6 +293231,8 @@ public final class TexasPoker {
         bitField0_ = (bitField0_ & ~0x00000001);
         securityCode_ = "";
         bitField0_ = (bitField0_ & ~0x00000002);
+        iType_ = 0;
+        bitField0_ = (bitField0_ & ~0x00000004);
         return this;
       }
 
@@ -293214,6 +293269,10 @@ public final class TexasPoker {
           to_bitField0_ |= 0x00000002;
         }
         result.securityCode_ = securityCode_;
+        if (((from_bitField0_ & 0x00000004) == 0x00000004)) {
+          to_bitField0_ |= 0x00000004;
+        }
+        result.iType_ = iType_;
         result.bitField0_ = to_bitField0_;
         onBuilt();
         return result;
@@ -293237,6 +293296,9 @@ public final class TexasPoker {
           bitField0_ |= 0x00000002;
           securityCode_ = other.securityCode_;
           onChanged();
+        }
+        if (other.hasIType()) {
+          setIType(other.getIType());
         }
         this.mergeUnknownFields(other.getUnknownFields());
         return this;
@@ -293381,6 +293443,54 @@ public final class TexasPoker {
         return this;
       }
 
+      private int iType_ ;
+      /**
+       * <code>optional int32 iType = 3;</code>
+       *
+       * <pre>
+       *0解锁调用 1 关闭调用
+       * </pre>
+       */
+      public boolean hasIType() {
+        return ((bitField0_ & 0x00000004) == 0x00000004);
+      }
+      /**
+       * <code>optional int32 iType = 3;</code>
+       *
+       * <pre>
+       *0解锁调用 1 关闭调用
+       * </pre>
+       */
+      public int getIType() {
+        return iType_;
+      }
+      /**
+       * <code>optional int32 iType = 3;</code>
+       *
+       * <pre>
+       *0解锁调用 1 关闭调用
+       * </pre>
+       */
+      public Builder setIType(int value) {
+        bitField0_ |= 0x00000004;
+        iType_ = value;
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>optional int32 iType = 3;</code>
+       *
+       * <pre>
+       *0解锁调用 1 关闭调用
+       * </pre>
+       */
+      public Builder clearIType() {
+        bitField0_ = (bitField0_ & ~0x00000004);
+        iType_ = 0;
+        onChanged();
+        return this;
+      }
+
       // @@protoc_insertion_point(builder_scope:texaspoker.CSUploadSecurityCode)
     }
 
@@ -293464,6 +293574,23 @@ public final class TexasPoker {
      * </pre>
      */
     int getIProtectStatus();
+
+    /**
+     * <code>optional int32 iSecurityStatus = 6;</code>
+     *
+     * <pre>
+     *0关闭 1开启   回包携带
+     * </pre>
+     */
+    boolean hasISecurityStatus();
+    /**
+     * <code>optional int32 iSecurityStatus = 6;</code>
+     *
+     * <pre>
+     *0关闭 1开启   回包携带
+     * </pre>
+     */
+    int getISecurityStatus();
   }
   /**
    * Protobuf type {@code texaspoker.SCUploadSecurityCodeRsp}
@@ -293546,6 +293673,11 @@ public final class TexasPoker {
             case 40: {
               bitField0_ |= 0x00000010;
               iProtectStatus_ = input.readInt32();
+              break;
+            }
+            case 48: {
+              bitField0_ |= 0x00000020;
+              iSecurityStatus_ = input.readInt32();
               break;
             }
           }
@@ -293687,12 +293819,36 @@ public final class TexasPoker {
       return iProtectStatus_;
     }
 
+    public static final int ISECURITYSTATUS_FIELD_NUMBER = 6;
+    private int iSecurityStatus_;
+    /**
+     * <code>optional int32 iSecurityStatus = 6;</code>
+     *
+     * <pre>
+     *0关闭 1开启   回包携带
+     * </pre>
+     */
+    public boolean hasISecurityStatus() {
+      return ((bitField0_ & 0x00000020) == 0x00000020);
+    }
+    /**
+     * <code>optional int32 iSecurityStatus = 6;</code>
+     *
+     * <pre>
+     *0关闭 1开启   回包携带
+     * </pre>
+     */
+    public int getISecurityStatus() {
+      return iSecurityStatus_;
+    }
+
     private void initFields() {
       eErrCode_ = com.texaspoker.moment.TexasPokerCommon.ERROR_CODE_TYPE.ERROR_CODE_TYPE_SUCCESS;
       iErrortimes_ = 0;
       iRemaintimes_ = 0;
       lRetryTime_ = 0L;
       iProtectStatus_ = 0;
+      iSecurityStatus_ = 0;
     }
     private byte memoizedIsInitialized = -1;
     public final boolean isInitialized() {
@@ -293726,6 +293882,9 @@ public final class TexasPoker {
       if (((bitField0_ & 0x00000010) == 0x00000010)) {
         output.writeInt32(5, iProtectStatus_);
       }
+      if (((bitField0_ & 0x00000020) == 0x00000020)) {
+        output.writeInt32(6, iSecurityStatus_);
+      }
       getUnknownFields().writeTo(output);
     }
 
@@ -293754,6 +293913,10 @@ public final class TexasPoker {
       if (((bitField0_ & 0x00000010) == 0x00000010)) {
         size += com.google.protobuf.CodedOutputStream
           .computeInt32Size(5, iProtectStatus_);
+      }
+      if (((bitField0_ & 0x00000020) == 0x00000020)) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeInt32Size(6, iSecurityStatus_);
       }
       size += getUnknownFields().getSerializedSize();
       memoizedSerializedSize = size;
@@ -293882,6 +294045,8 @@ public final class TexasPoker {
         bitField0_ = (bitField0_ & ~0x00000008);
         iProtectStatus_ = 0;
         bitField0_ = (bitField0_ & ~0x00000010);
+        iSecurityStatus_ = 0;
+        bitField0_ = (bitField0_ & ~0x00000020);
         return this;
       }
 
@@ -293930,6 +294095,10 @@ public final class TexasPoker {
           to_bitField0_ |= 0x00000010;
         }
         result.iProtectStatus_ = iProtectStatus_;
+        if (((from_bitField0_ & 0x00000020) == 0x00000020)) {
+          to_bitField0_ |= 0x00000020;
+        }
+        result.iSecurityStatus_ = iSecurityStatus_;
         result.bitField0_ = to_bitField0_;
         onBuilt();
         return result;
@@ -293960,6 +294129,9 @@ public final class TexasPoker {
         }
         if (other.hasIProtectStatus()) {
           setIProtectStatus(other.getIProtectStatus());
+        }
+        if (other.hasISecurityStatus()) {
+          setISecurityStatus(other.getISecurityStatus());
         }
         this.mergeUnknownFields(other.getUnknownFields());
         return this;
@@ -294199,6 +294371,54 @@ public final class TexasPoker {
       public Builder clearIProtectStatus() {
         bitField0_ = (bitField0_ & ~0x00000010);
         iProtectStatus_ = 0;
+        onChanged();
+        return this;
+      }
+
+      private int iSecurityStatus_ ;
+      /**
+       * <code>optional int32 iSecurityStatus = 6;</code>
+       *
+       * <pre>
+       *0关闭 1开启   回包携带
+       * </pre>
+       */
+      public boolean hasISecurityStatus() {
+        return ((bitField0_ & 0x00000020) == 0x00000020);
+      }
+      /**
+       * <code>optional int32 iSecurityStatus = 6;</code>
+       *
+       * <pre>
+       *0关闭 1开启   回包携带
+       * </pre>
+       */
+      public int getISecurityStatus() {
+        return iSecurityStatus_;
+      }
+      /**
+       * <code>optional int32 iSecurityStatus = 6;</code>
+       *
+       * <pre>
+       *0关闭 1开启   回包携带
+       * </pre>
+       */
+      public Builder setISecurityStatus(int value) {
+        bitField0_ |= 0x00000020;
+        iSecurityStatus_ = value;
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>optional int32 iSecurityStatus = 6;</code>
+       *
+       * <pre>
+       *0关闭 1开启   回包携带
+       * </pre>
+       */
+      public Builder clearISecurityStatus() {
+        bitField0_ = (bitField0_ & ~0x00000020);
+        iSecurityStatus_ = 0;
         onChanged();
         return this;
       }
@@ -297858,12 +298078,13 @@ public final class TexasPoker {
       "SecurityVerifyCode\022\014\n\004uuid\030\001 \002(\003\022\023\n\013sVer" +
       "ifyCode\030\002 \001(\t\"M\n\034SCResetSecurityVerifyCo" +
       "deRsp\022-\n\010eErrCode\030\001 \002(\0162\033.texaspoker.ERR" +
-      "OR_CODE_TYPE\":\n\024CSUploadSecurityCode\022\014\n\004" +
-      "uuid\030\001 \002(\003\022\024\n\014SecurityCode\030\002 \002(\t\"\237\001\n\027SCU" +
-      "ploadSecurityCodeRsp\022-\n\010eErrCode\030\001 \002(\0162\033" +
-      ".texaspoker.ERROR_CODE_TYPE\022\023\n\013iErrortim" +
-      "es\030\002 \001(\005\022\024\n\014iRemaintimes\030\003 \001(\005\022\022\n\nlRetry" +
-      "Time\030\004 \001(\003\022\026\n\016iProtectStatus\030\005 \001(\005\"\036\n\016CS",
+      "OR_CODE_TYPE\"I\n\024CSUploadSecurityCode\022\014\n\004" +
+      "uuid\030\001 \002(\003\022\024\n\014SecurityCode\030\002 \002(\t\022\r\n\005iTyp" +
+      "e\030\003 \001(\005\"\270\001\n\027SCUploadSecurityCodeRsp\022-\n\010e" +
+      "ErrCode\030\001 \002(\0162\033.texaspoker.ERROR_CODE_TY" +
+      "PE\022\023\n\013iErrortimes\030\002 \001(\005\022\024\n\014iRemaintimes\030" +
+      "\003 \001(\005\022\022\n\nlRetryTime\030\004 \001(\003\022\026\n\016iProtectSta",
+      "tus\030\005 \001(\005\022\027\n\017iSecurityStatus\030\006 \001(\005\"\036\n\016CS" +
       "GetUserStrID\022\014\n\004uuid\030\001 \002(\003\"`\n\021SCGetUserS" +
       "trIDRsp\022-\n\010eErrCode\030\001 \002(\0162\033.texaspoker.E" +
       "RROR_CODE_TYPE\022\r\n\005strID\030\002 \001(\t\022\r\n\005iType\030\003" +
@@ -297872,8 +298093,8 @@ public final class TexasPoker {
       "\031\n\025USER_GAME_STATE_READY\020\003\022\033\n\027USER_GAME_" +
       "STATE_BETTING\020\004\022\030\n\024USER_GAME_STATE_FOLD\020" +
       "\005\022\031\n\025USER_GAME_STATE_CHECK\020\007\022\030\n\024USER_GAM" +
-      "E_STATE_CALL\020\010\022\031\n\025USER_GAME_STATE_RAISE\020" +
-      "\t\022\031\n\025USER_GAME_STATE_ALLIN\020\n\022\031\n\025USER_GAM",
+      "E_STATE_CALL\020\010\022\031\n\025USER_GAME_STATE_RAISE\020",
+      "\t\022\031\n\025USER_GAME_STATE_ALLIN\020\n\022\031\n\025USER_GAM" +
       "E_STATE_BLIND\020\013\022\030\n\024USER_GAME_STATE_DEAD\020" +
       "\014\022\030\n\024USER_GAME_STATE_DEAL\020\r*\237\001\n\016USER_GAM" +
       "E_ROLE\022\027\n\023USER_GAME_ROLE_DEAL\020\001\022\036\n\032USER_" +
@@ -297882,8 +298103,8 @@ public final class TexasPoker {
       "\022\033\n\027USER_GAME_ROLE_STRADDLE\020\005*\330\001\n\rHAND_P" +
       "ATTERNS\022\022\n\016HAND_PATTERN_1\020\001\022\022\n\016HAND_PATT" +
       "ERN_2\020\002\022\022\n\016HAND_PATTERN_3\020\003\022\022\n\016HAND_PATT" +
-      "ERN_4\020\004\022\022\n\016HAND_PATTERN_5\020\005\022\022\n\016HAND_PATT" +
-      "ERN_6\020\006\022\022\n\016HAND_PATTERN_7\020\007\022\022\n\016HAND_PATT",
+      "ERN_4\020\004\022\022\n\016HAND_PATTERN_5\020\005\022\022\n\016HAND_PATT",
+      "ERN_6\020\006\022\022\n\016HAND_PATTERN_7\020\007\022\022\n\016HAND_PATT" +
       "ERN_8\020\010\022\022\n\016HAND_PATTERN_9\020\t\022\023\n\017HAND_PATT" +
       "ERN_10\020\n*\213\001\n\023RECOMMEND_USER_TYPE\022\031\n\025RECO" +
       "MMEND_BEAUTY_USER\020\001\022\031\n\025RECOMMEND_HUNTER_" +
@@ -297892,8 +298113,8 @@ public final class TexasPoker {
       "MESSAGE_FROM\022\030\n\024CHAT_MESSAGE_FROM_ME\020\001\022\034" +
       "\n\030CHAT_MESSAGE_FROM_FRIEND\020\002\022\032\n\026CHAT_MES" +
       "SAGE_FROM_TIME\020\003\022\034\n\030CHAT_MESSAGE_FROM_SY" +
-      "STEM\020\004*\375\004\n\021CHAT_MESSAGE_TYPE\022\032\n\026CHAT_MES" +
-      "SAGE_TYPE_TEXT\020\001\022\033\n\027CHAT_MESSAGE_TYPE_VO",
+      "STEM\020\004*\375\004\n\021CHAT_MESSAGE_TYPE\022\032\n\026CHAT_MES",
+      "SAGE_TYPE_TEXT\020\001\022\033\n\027CHAT_MESSAGE_TYPE_VO" +
       "ICE\020\002\022\032\n\026CHAT_MESSAGE_TYPE_BILL\020\003\022#\n\037CHA" +
       "T_MESSAGE_TYPE_POKER_PROCESS\020\004\022!\n\035CHAT_M" +
       "ESSAGE_TYPE_GAME_CREATE\020\005\022\031\n\025CHAT_MESSAG" +
@@ -297902,8 +298123,8 @@ public final class TexasPoker {
       "HAT_MESSAGE_TYPE_WEBPAGE\020\t\022\034\n\030CHAT_MESSA" +
       "GE_TYPE_SYSTEM\020\n\022!\n\035CHAT_MESSAGE_TYPE_GA" +
       "ME_SYSTEM\020\013\022#\n\037CHAT_MESSAGE_TYPE_POKER_H" +
-      "ISTORY\020\014\022\036\n\032CHAT_MESSAGE_TYPE_MTT_BILL\020\r" +
-      "\022%\n!CHAT_MESSAGE_TYPE_SHARE_REWARDING\020\016\022",
+      "ISTORY\020\014\022\036\n\032CHAT_MESSAGE_TYPE_MTT_BILL\020\r",
+      "\022%\n!CHAT_MESSAGE_TYPE_SHARE_REWARDING\020\016\022" +
       "%\n!CHAT_MESSAGE_TYPE_OFFER_REWARDING\020\017\022\035" +
       "\n\031CHAT_MESSAGE_TYPE_BARRAGE\020\020\022\037\n\033CHAT_ME" +
       "SSAGE_TYPE_CLUB_PUSH\020\021\022\036\n\032CHAT_MESSAGE_T" +
@@ -297912,8 +298133,8 @@ public final class TexasPoker {
       "SAGE_APPLY\020\001\022\027\n\023CLUB_MESSAGE_ACCEPT\020\002\022\025\n" +
       "\021CLUB_MESSAGE_DENY\020\003\022\027\n\023CLUB_MESSAGE_REM" +
       "OVE\020\004\022\025\n\021CLUB_MESSAGE_QUIT\020\005\022\026\n\022CLUB_MES" +
-      "SAGE_ENTER\020\006\022\027\n\023CLUB_MESSAGE_DELETE\020\007\022\035\n" +
-      "\031CLUB_MESSAGE_GAME_MANAGER\020\010\022\030\n\024CLUB_MES",
+      "SAGE_ENTER\020\006\022\027\n\023CLUB_MESSAGE_DELETE\020\007\022\035\n",
+      "\031CLUB_MESSAGE_GAME_MANAGER\020\010\022\030\n\024CLUB_MES" +
       "SAGE_JIUNIOR\020\t\022\025\n\021CLUB_MESSAGE_FUND\020\n\022 \n" +
       "\034CLUB_MESSAGE_AFFAIRS_MANAGER\020\013*\217\001\n\023SYST" +
       "EM_MESSAGE_TYPE\022\031\n\025SYSTEM_MESSAGE_NOTICE" +
@@ -297922,8 +298143,8 @@ public final class TexasPoker {
       "AGE_FRIEND_GIFT\020\004*\315\001\n\026CHAT_ROOM_MESSAGE_" +
       "TYPE\022\034\n\030CHAT_ROOM_MESSAGE_INVITE\020\001\022\033\n\027CH" +
       "AT_ROOM_MESSAGE_ENTER\020\002\022\033\n\027CHAT_ROOM_MES" +
-      "SAGE_LEAVE\020\003\022\032\n\026CHAT_ROOM_MESSAGE_KICK\020\004" +
-      "\022\031\n\025CHAT_ROOM_MESSAGE_SET\020\005\022$\n CHAT_ROOM",
+      "SAGE_LEAVE\020\003\022\032\n\026CHAT_ROOM_MESSAGE_KICK\020\004",
+      "\022\031\n\025CHAT_ROOM_MESSAGE_SET\020\005\022$\n CHAT_ROOM" +
       "_MESSAGE_REMOVECHATROOM\020\006*\326\001\n\034QUICK_GAME" +
       "_ROOM_MESSAGE_TYPE\022!\n\035QUICK_GAME_ROOM_ME" +
       "SSAGE_ENTER\020\001\022 \n\034QUICK_GAME_ROOM_MESSAGE" +
@@ -297932,8 +298153,8 @@ public final class TexasPoker {
       "H\020\004\022%\n!QUICK_GAME_ROOM_MESSAGE_STARTGAME" +
       "\020\005*\214\r\n\026GAME_ROOM_MESSAGE_TYPE\022\034\n\030GAME_RO" +
       "OM_MESSAGE_INVITE\020\001\022\033\n\027GAME_ROOM_MESSAGE" +
-      "_ENTER\020\002\022\033\n\027GAME_ROOM_MESSAGE_LEAVE\020\003\022\032\n" +
-      "\026GAME_ROOM_MESSAGE_OVER\020\004\022\035\n\031GAME_ROOM_M",
+      "_ENTER\020\002\022\033\n\027GAME_ROOM_MESSAGE_LEAVE\020\003\022\032\n",
+      "\026GAME_ROOM_MESSAGE_OVER\020\004\022\035\n\031GAME_ROOM_M" +
       "ESSAGE_SITDOWN\020\005\022\035\n\031GAME_ROOM_MESSAGE_ST" +
       "ANDUP\020\006\022\033\n\027GAME_ROOM_MESSAGE_BUYIN\020\007\022\033\n\027" +
       "GAME_ROOM_MESSAGE_DELAY\020\010\022\'\n#GAME_ROOM_M" +
@@ -297942,8 +298163,8 @@ public final class TexasPoker {
       "UME\020\013\022 \n\034GAME_ROOM_MESSAGE_RETURNGAME\020\014\022" +
       " \n\034GAME_ROOM_MESSAGE_BLINDRAISE\020\r\022\036\n\032GAM" +
       "E_ROOM_MESSAGE_DELEGATE\020\016\022\034\n\030GAME_ROOM_M" +
-      "ESSAGE_CANCEL\020\017\022*\n&GAME_ROOM_MESSAGE_INS" +
-      "URANCEABLE_CHANGE\020\020\022%\n!GAME_ROOM_MESSAGE",
+      "ESSAGE_CANCEL\020\017\022*\n&GAME_ROOM_MESSAGE_INS",
+      "URANCEABLE_CHANGE\020\020\022%\n!GAME_ROOM_MESSAGE" +
       "_INSURANCE_DELAY\020\021\022#\n\037GAME_ROOM_MESSAGE_" +
       "BUY_INSURANCE\020\022\022\'\n#GAME_ROOM_MESSAGE_INS" +
       "URANCE_TIMEOUT\020\023\022\033\n\027GAME_ROOM_MESSAGE_ST" +
@@ -297952,8 +298173,8 @@ public final class TexasPoker {
       "OM_MESSAGE_FORCE_STANDUP\020\027\022\"\n\036GAME_ROOM_" +
       "MESSAGE_SET_STRADDLE\020\030\022-\n)GAME_ROOM_MESS" +
       "AGE_RESET_THINKING_INTERVAL\020\031\022\037\n\033GAME_RO" +
-      "OM_MESSAGE_MTT_BREAK\020\032\022\"\n\036GAME_ROOM_MESS" +
-      "AGE_MTT_SAMETIME\020\033\022#\n\037GAME_ROOM_MESSAGE_",
+      "OM_MESSAGE_MTT_BREAK\020\032\022\"\n\036GAME_ROOM_MESS",
+      "AGE_MTT_SAMETIME\020\033\022#\n\037GAME_ROOM_MESSAGE_" +
       "MTT_MOVETABLE\020\034\022%\n!GAME_ROOM_MESSAGE_MTT" +
       "_READYTOPLAY\020\035\022\'\n#GAME_ROOM_MESSAGE_TEMP" +
       "ORARILY_LEAVE\020\036\022.\n*GAME_ROOM_MESSAGE_TEM" +
@@ -297962,8 +298183,8 @@ public final class TexasPoker {
       "OOM_MESSAGE_FULL_TABLE\020!\022$\n GAME_ROOM_ME" +
       "SSAGE_UNLOAD_SUCCESS\020\"\022\"\n\036GAME_ROOM_MESS" +
       "AGE_UNLOAD_FAILD\020#\022-\n)GAME_ROOM_MESSAGE_" +
-      "UNLOAD_STACK_NOT_ENOUGH\020$\022\035\n\031GAME_ROOM_M" +
-      "ESSAGE_WIN_POT\020%\022!\n\035GAME_ROOM_MESSAGE_BA",
+      "UNLOAD_STACK_NOT_ENOUGH\020$\022\035\n\031GAME_ROOM_M",
+      "ESSAGE_WIN_POT\020%\022!\n\035GAME_ROOM_MESSAGE_BA" +
       "NK_BOOMED\020&\022(\n$GAME_ROOM_MESSAGE_CLUB_CR" +
       "EDIT_FROZEN\020\'\022!\n\035GAME_ROOM_MESSAGE_BANK_" +
       "LEAVED\020(\022\"\n\036GAME_ROOM_MESSAGE_BANK_ENTRA" +
@@ -297972,8 +298193,8 @@ public final class TexasPoker {
       "ALER\020+\022\036\n\032GAME_ROOM_MESSAGE_BULL_BET\020,\022%" +
       "\n!GAME_ROOM_MESSAGE_BULL_PLACE_CARD\020-\022*\n" +
       "&GAME_ROOM_MESSAGE_COWBOY_BANK_CANCELED\020" +
-      ".*\241\001\n\rGAME_ACT_TYPE\022\026\n\022GAME_ACT_TYPE_FOL" +
-      "D\020\001\022\026\n\022GAME_ACT_TYPE_CALL\020\002\022\025\n\021GAME_ACT_",
+      ".*\241\001\n\rGAME_ACT_TYPE\022\026\n\022GAME_ACT_TYPE_FOL",
+      "D\020\001\022\026\n\022GAME_ACT_TYPE_CALL\020\002\022\025\n\021GAME_ACT_" +
       "TYPE_BET\020\003\022\027\n\023GAME_ACT_TYPE_CHECK\020\004\022\027\n\023G" +
       "AME_ACT_TYPE_RAISE\020\005\022\027\n\023GAME_ACT_TYPE_AL" +
       "LIN\020\006*C\n\016GAME_INFO_TYPE\022\007\n\003ALL\020\001\022\013\n\007MY_G" +
@@ -297982,8 +298203,8 @@ public final class TexasPoker {
       "PE_GROUP\020\002\022\022\n\016CHAT_TYPE_CLUB\020\003*W\n\025GAME_R" +
       "OOM_SENIOR_TYPE\022\034\n\030GAME_ROOM_SENIOR_TYPE" +
       "_NO\020\000\022 \n\034GAME_ROOM_SENIOR_TYPE_NORMAL\020\002*" +
-      "m\n\026QUICK_GAME_ROOM_STATUS\022\034\n\030QUICK_GAME_" +
-      "ROOM_NOTSTART\020\001\022\031\n\025QUICK_GAME_ROOM_START",
+      "m\n\026QUICK_GAME_ROOM_STATUS\022\034\n\030QUICK_GAME_",
+      "ROOM_NOTSTART\020\001\022\031\n\025QUICK_GAME_ROOM_START" +
       "\020\002\022\032\n\026QUICK_GAME_ROOM_FINISH\020\003*k\n\017TABLE_" +
       "USE_STATE\022\024\n\020TABLE_STATE_Play\020\001\022\025\n\021TABLE" +
       "_STATE_Ready\020\002\022\024\n\020TABLE_STATE_OVer\020\003\022\025\n\021" +
@@ -297992,8 +298213,8 @@ public final class TexasPoker {
       "_INVITE\020\001\022%\n!BUYIN_CONTROL_MESSAGE_TYPE_" +
       "ACCEPT\020\002\022#\n\037BUYIN_CONTROL_MESSAGE_TYPE_D" +
       "ENY\020\003\022%\n!BUYIN_CONTROL_MESSAGE_TYPE_ENAB" +
-      "LE\020\004\022&\n\"BUYIN_CONTROL_MESSAGE_TYPE_DISAB" +
-      "LE\020\005\022(\n$BUYIN_CONTROL_MESSAGE_TYPE_SNG_S",
+      "LE\020\004\022&\n\"BUYIN_CONTROL_MESSAGE_TYPE_DISAB",
+      "LE\020\005\022(\n$BUYIN_CONTROL_MESSAGE_TYPE_SNG_S" +
       "TART\020\006\022)\n%BUYIN_CONTROL_MESSAGE_TYPE_SNG" +
       "_CANCEL\020\007\022/\n+BUYIN_CONTROL_MESSAGE_TYPE_" +
       "LEAGUECOIN_APPLY\020\010*P\n\022BUYIN_CONTROL_TYPE" +
@@ -298002,8 +298223,8 @@ public final class TexasPoker {
       "ATUS\022\037\n\033BUYIN_CONTROL_STATUS_BUYING\020\001\022!\n" +
       "\035BUYIN_CONTROL_STATUS_BUYIN_OK\020\002\022#\n\037BUYI" +
       "N_CONTROL_STATUS_BUYIN_DENY\020\003*\252\003\n\024GAME_R" +
-      "OOM_GAME_STATE\022\034\n\030ROOM_GAME_STATE_GameWa" +
-      "it\020\001\022\035\n\031ROOM_GAME_STATE_GameStart\020\002\022\033\n\027R",
+      "OOM_GAME_STATE\022\034\n\030ROOM_GAME_STATE_GameWa",
+      "it\020\001\022\035\n\031ROOM_GAME_STATE_GameStart\020\002\022\033\n\027R" +
       "OOM_GAME_STATE_PreFlop\020\003\022\030\n\024ROOM_GAME_ST" +
       "ATE_Flop\020\004\022\030\n\024ROOM_GAME_STATE_Turn\020\005\022\031\n\025" +
       "ROOM_GAME_STATE_River\020\006\022\032\n\026ROOM_GAME_STA" +
@@ -298012,8 +298233,8 @@ public final class TexasPoker {
       "_STATE_GamePrepare\020\n\022\030\n\024ROOM_GAME_STATE_" +
       "Ante\020\013\022\034\n\030ROOM_GAME_STATE_Flop_One\020\014\022\034\n\030" +
       "ROOM_GAME_STATE_Flop_Two\020\r\022\036\n\032ROOM_GAME_" +
-      "STATE_Flop_Three\020\016*Q\n\014BARRAGE_TYPE\022\024\n\020BA" +
-      "RRAGE_TYPE_LOW\020\001\022\024\n\020BARRAGE_TYPE_MID\020\002\022\025",
+      "STATE_Flop_Three\020\016*Q\n\014BARRAGE_TYPE\022\024\n\020BA",
+      "RRAGE_TYPE_LOW\020\001\022\024\n\020BARRAGE_TYPE_MID\020\002\022\025" +
       "\n\021BARRAGE_TYPE_HIGH\020\003*b\n\024INSURANCE_BET_S" +
       "TATUS\022\031\n\025INSURANCE_BET_BETTING\020\001\022\026\n\022INSU" +
       "RANCE_BET_FOLD\020\002\022\027\n\023INSURANCE_BET_BETED\020" +
@@ -299661,13 +299882,13 @@ public final class TexasPoker {
     internal_static_texaspoker_CSUploadSecurityCode_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_texaspoker_CSUploadSecurityCode_descriptor,
-        new java.lang.String[] { "Uuid", "SecurityCode", });
+        new java.lang.String[] { "Uuid", "SecurityCode", "IType", });
     internal_static_texaspoker_SCUploadSecurityCodeRsp_descriptor =
       getDescriptor().getMessageTypes().get(270);
     internal_static_texaspoker_SCUploadSecurityCodeRsp_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_texaspoker_SCUploadSecurityCodeRsp_descriptor,
-        new java.lang.String[] { "EErrCode", "IErrortimes", "IRemaintimes", "LRetryTime", "IProtectStatus", });
+        new java.lang.String[] { "EErrCode", "IErrortimes", "IRemaintimes", "LRetryTime", "IProtectStatus", "ISecurityStatus", });
     internal_static_texaspoker_CSGetUserStrID_descriptor =
       getDescriptor().getMessageTypes().get(271);
     internal_static_texaspoker_CSGetUserStrID_fieldAccessorTable = new
