@@ -179,6 +179,8 @@
 @class CSGetPokerBullHandResultByHandIDBuilder;
 @class CSGetQuickGameRoom;
 @class CSGetQuickGameRoomBuilder;
+@class CSGetSimpleUseInfo;
+@class CSGetSimpleUseInfoBuilder;
 @class CSGetStandbyInfos;
 @class CSGetStandbyInfosBuilder;
 @class CSGetUserBaseInfo;
@@ -713,6 +715,8 @@
 @class SCGetPokerBullHandResultByHandIDRspBuilder;
 @class SCGetQuickGameRoomRsp;
 @class SCGetQuickGameRoomRspBuilder;
+@class SCGetSimpleUserInfoRsp;
+@class SCGetSimpleUserInfoRspBuilder;
 @class SCGetStandbyInfosRsp;
 @class SCGetStandbyInfosRspBuilder;
 @class SCGetUserBaseInfoByShowIDRsp;

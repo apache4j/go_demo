@@ -239,6 +239,8 @@
 @class CSGetQuickGameRoomBuilder;
 @class CSGetShareUrl;
 @class CSGetShareUrlBuilder;
+@class CSGetSimpleUseInfo;
+@class CSGetSimpleUseInfoBuilder;
 @class CSGetStandByUuids;
 @class CSGetStandByUuidsBuilder;
 @class CSGetStandbyInfos;
@@ -941,6 +943,8 @@
 @class SCGetQuickGameRoomRspBuilder;
 @class SCGetShareUrlRsp;
 @class SCGetShareUrlRspBuilder;
+@class SCGetSimpleUserInfoRsp;
+@class SCGetSimpleUserInfoRspBuilder;
 @class SCGetStandByUuidsRsp;
 @class SCGetStandByUuidsRspBuilder;
 @class SCGetStandbyInfosRsp;

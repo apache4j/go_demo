@@ -156,6 +156,8 @@
 @class CSGetOfcStandByListBuilder;
 @class CSGetQuickGameRoom;
 @class CSGetQuickGameRoomBuilder;
+@class CSGetSimpleUseInfo;
+@class CSGetSimpleUseInfoBuilder;
 @class CSGetStandByUuids;
 @class CSGetStandByUuidsBuilder;
 @class CSGetStandbyInfos;
@@ -700,6 +702,8 @@
 @class SCGetOfcStandByListRspBuilder;
 @class SCGetQuickGameRoomRsp;
 @class SCGetQuickGameRoomRspBuilder;
+@class SCGetSimpleUserInfoRsp;
+@class SCGetSimpleUserInfoRspBuilder;
 @class SCGetStandByUuidsRsp;
 @class SCGetStandByUuidsRspBuilder;
 @class SCGetStandbyInfosRsp;
