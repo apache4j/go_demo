@@ -2668,5 +2668,13 @@ message SCGetUserStrIDRsp{
     optional int32 iType =3 ;                                                   //0手机 1邮箱
 }
 
+message CSGetSimpleUseInfo{
+    required int64 uuid= 1;
+}
+message SCGetSimpleUserInfoRsp{
+   required ERROR_CODE_TYPE eErrCode = 1;                                      //错误类型
+   optional UserBaseInfoNet stUserInfo = 2;                                        
+
+}
 
 
