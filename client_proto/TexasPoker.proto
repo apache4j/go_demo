@@ -1040,6 +1040,7 @@ message GameRoomBaseInfo{
     optional int32 iHandsLimit=60;                                  //总手数限制,0不限制,50表示总手数低于50不能入座
     optional int32 bIosLimit=61;                                    //是否仅支持苹果手机,默认0不开启
     optional int32 bRecommend=62;                                   //推荐位
+    optional int32 bBlindSupportDecimal=63;                         //是否支持大小盲小数,默认0不支持 新版本支持 大小盲注,买入,前注都*100倍
 };
 
 
@@ -1156,6 +1157,7 @@ message CSCreateGameRoom{
     optional int32 bFiveCardsOmaha=41;                                      //是否是五张奥马哈，默认是传0。0表示非五张奥马哈
     optional int32 iHandsLimit=42;                                          //总手数限制,0不限制,50表示总手数低于50不能入座
     optional int32 bIosLimit=43;                                            //是否仅支持苹果手机,默认0不开启
+    optional int32 bBlindSupportDecimal=44;                                 //是否支持大小盲小数,默认0不支持 新版本支持 大小盲注,买入,前注都*100倍
 };
 
 message SCCreateGameRoomRsp{
