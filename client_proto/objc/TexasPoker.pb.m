@@ -34734,6 +34734,7 @@ static SCSetChatInfoSettingRsp* defaultSCSetChatInfoSettingRspInstance = nil;
 @property SInt32 bFiveCardsOmaha;
 @property SInt32 iHandsLimit;
 @property SInt32 bIosLimit;
+@property SInt32 bRecommend;
 @end
 
 @implementation GameRoomBaseInfo
@@ -35165,6 +35166,13 @@ static SCSetChatInfoSettingRsp* defaultSCSetChatInfoSettingRspInstance = nil;
   hasBIosLimit_ = !!value_;
 }
 @synthesize bIosLimit;
+- (BOOL) hasBRecommend {
+  return !!hasBRecommend_;
+}
+- (void) setHasBRecommend:(BOOL) value_ {
+  hasBRecommend_ = !!value_;
+}
+@synthesize bRecommend;
 - (id) init {
   if ((self = [super init])) {
     self.lGameRoomId = 0L;
@@ -35228,6 +35236,7 @@ static SCSetChatInfoSettingRsp* defaultSCSetChatInfoSettingRspInstance = nil;
     self.bFiveCardsOmaha = 0;
     self.iHandsLimit = 0;
     self.bIosLimit = 0;
+    self.bRecommend = 0;
   }
   return self;
 }
@@ -35463,6 +35472,9 @@ static GameRoomBaseInfo* defaultGameRoomBaseInfoInstance = nil;
   if (self.hasBIosLimit) {
     [output writeInt32:61 value:self.bIosLimit];
   }
+  if (self.hasBRecommend) {
+    [output writeInt32:62 value:self.bRecommend];
+  }
   [self.unknownFields writeToCodedOutputStream:output];
 }
 - (SInt32) serializedSize {
@@ -35654,6 +35666,9 @@ static GameRoomBaseInfo* defaultGameRoomBaseInfoInstance = nil;
   }
   if (self.hasBIosLimit) {
     size_ += computeInt32Size(61, self.bIosLimit);
+  }
+  if (self.hasBRecommend) {
+    size_ += computeInt32Size(62, self.bRecommend);
   }
   size_ += self.unknownFields.serializedSize;
   memoizedSerializedSize = size_;
@@ -35876,6 +35891,9 @@ static GameRoomBaseInfo* defaultGameRoomBaseInfoInstance = nil;
   if (self.hasBIosLimit) {
     [output appendFormat:@"%@%@: %@\n", indent, @"bIosLimit", [NSNumber numberWithInteger:self.bIosLimit]];
   }
+  if (self.hasBRecommend) {
+    [output appendFormat:@"%@%@: %@\n", indent, @"bRecommend", [NSNumber numberWithInteger:self.bRecommend]];
+  }
   [self.unknownFields writeDescriptionTo:output withIndent:indent];
 }
 - (BOOL) isEqual:(id)other {
@@ -36009,6 +36027,8 @@ static GameRoomBaseInfo* defaultGameRoomBaseInfoInstance = nil;
       (!self.hasIHandsLimit || self.iHandsLimit == otherMessage.iHandsLimit) &&
       self.hasBIosLimit == otherMessage.hasBIosLimit &&
       (!self.hasBIosLimit || self.bIosLimit == otherMessage.bIosLimit) &&
+      self.hasBRecommend == otherMessage.hasBRecommend &&
+      (!self.hasBRecommend || self.bRecommend == otherMessage.bRecommend) &&
       (self.unknownFields == otherMessage.unknownFields || (self.unknownFields != nil && [self.unknownFields isEqual:otherMessage.unknownFields]));
 }
 - (NSUInteger) hash {
@@ -36195,6 +36215,9 @@ static GameRoomBaseInfo* defaultGameRoomBaseInfoInstance = nil;
   }
   if (self.hasBIosLimit) {
     hashCode = hashCode * 31 + [[NSNumber numberWithInteger:self.bIosLimit] hash];
+  }
+  if (self.hasBRecommend) {
+    hashCode = hashCode * 31 + [[NSNumber numberWithInteger:self.bRecommend] hash];
   }
   hashCode = hashCode * 31 + [self.unknownFields hash];
   return hashCode;
@@ -36421,6 +36444,9 @@ static GameRoomBaseInfo* defaultGameRoomBaseInfoInstance = nil;
   }
   if (other.hasBIosLimit) {
     [self setBIosLimit:other.bIosLimit];
+  }
+  if (other.hasBRecommend) {
+    [self setBRecommend:other.bRecommend];
   }
   [self mergeUnknownFields:other.unknownFields];
   return self;
@@ -36705,6 +36731,10 @@ static GameRoomBaseInfo* defaultGameRoomBaseInfoInstance = nil;
       }
       case 488: {
         [self setBIosLimit:[input readInt32]];
+        break;
+      }
+      case 496: {
+        [self setBRecommend:[input readInt32]];
         break;
       }
     }
@@ -37700,6 +37730,22 @@ static GameRoomBaseInfo* defaultGameRoomBaseInfoInstance = nil;
   result.bIosLimit = 0;
   return self;
 }
+- (BOOL) hasBRecommend {
+  return result.hasBRecommend;
+}
+- (SInt32) bRecommend {
+  return result.bRecommend;
+}
+- (GameRoomBaseInfoBuilder*) setBRecommend:(SInt32) value {
+  result.hasBRecommend = YES;
+  result.bRecommend = value;
+  return self;
+}
+- (GameRoomBaseInfoBuilder*) clearBRecommend {
+  result.hasBRecommend = NO;
+  result.bRecommend = 0;
+  return self;
+}
 @end
 
 @interface SNGGameRoomBaseInfo ()
@@ -37737,6 +37783,7 @@ static GameRoomBaseInfo* defaultGameRoomBaseInfoInstance = nil;
 @property SInt32 iThinkingInterval;
 @property SInt32 bBuyin;
 @property SInt32 bPaidStart;
+@property SInt32 bRecommend;
 @end
 
 @implementation SNGGameRoomBaseInfo
@@ -37974,6 +38021,13 @@ static GameRoomBaseInfo* defaultGameRoomBaseInfoInstance = nil;
   hasBPaidStart_ = !!value_;
 }
 @synthesize bPaidStart;
+- (BOOL) hasBRecommend {
+  return !!hasBRecommend_;
+}
+- (void) setHasBRecommend:(BOOL) value_ {
+  hasBRecommend_ = !!value_;
+}
+@synthesize bRecommend;
 - (id) init {
   if ((self = [super init])) {
     self.lGameRoomId = 0L;
@@ -38009,6 +38063,7 @@ static GameRoomBaseInfo* defaultGameRoomBaseInfoInstance = nil;
     self.iThinkingInterval = 0;
     self.bBuyin = 0;
     self.bPaidStart = 0;
+    self.bRecommend = 0;
   }
   return self;
 }
@@ -38152,6 +38207,9 @@ static SNGGameRoomBaseInfo* defaultSNGGameRoomBaseInfoInstance = nil;
   if (self.hasBPaidStart) {
     [output writeInt32:34 value:self.bPaidStart];
   }
+  if (self.hasBRecommend) {
+    [output writeInt32:35 value:self.bRecommend];
+  }
   [self.unknownFields writeToCodedOutputStream:output];
 }
 - (SInt32) serializedSize {
@@ -38269,6 +38327,9 @@ static SNGGameRoomBaseInfo* defaultSNGGameRoomBaseInfoInstance = nil;
   }
   if (self.hasBPaidStart) {
     size_ += computeInt32Size(34, self.bPaidStart);
+  }
+  if (self.hasBRecommend) {
+    size_ += computeInt32Size(35, self.bRecommend);
   }
   size_ += self.unknownFields.serializedSize;
   memoizedSerializedSize = size_;
@@ -38410,6 +38471,9 @@ static SNGGameRoomBaseInfo* defaultSNGGameRoomBaseInfoInstance = nil;
   if (self.hasBPaidStart) {
     [output appendFormat:@"%@%@: %@\n", indent, @"bPaidStart", [NSNumber numberWithInteger:self.bPaidStart]];
   }
+  if (self.hasBRecommend) {
+    [output appendFormat:@"%@%@: %@\n", indent, @"bRecommend", [NSNumber numberWithInteger:self.bRecommend]];
+  }
   [self.unknownFields writeDescriptionTo:output withIndent:indent];
 }
 - (BOOL) isEqual:(id)other {
@@ -38488,6 +38552,8 @@ static SNGGameRoomBaseInfo* defaultSNGGameRoomBaseInfoInstance = nil;
       (!self.hasBBuyin || self.bBuyin == otherMessage.bBuyin) &&
       self.hasBPaidStart == otherMessage.hasBPaidStart &&
       (!self.hasBPaidStart || self.bPaidStart == otherMessage.bPaidStart) &&
+      self.hasBRecommend == otherMessage.hasBRecommend &&
+      (!self.hasBRecommend || self.bRecommend == otherMessage.bRecommend) &&
       (self.unknownFields == otherMessage.unknownFields || (self.unknownFields != nil && [self.unknownFields isEqual:otherMessage.unknownFields]));
 }
 - (NSUInteger) hash {
@@ -38593,6 +38659,9 @@ static SNGGameRoomBaseInfo* defaultSNGGameRoomBaseInfoInstance = nil;
   }
   if (self.hasBPaidStart) {
     hashCode = hashCode * 31 + [[NSNumber numberWithInteger:self.bPaidStart] hash];
+  }
+  if (self.hasBRecommend) {
+    hashCode = hashCode * 31 + [[NSNumber numberWithInteger:self.bRecommend] hash];
   }
   hashCode = hashCode * 31 + [self.unknownFields hash];
   return hashCode;
@@ -38742,6 +38811,9 @@ static SNGGameRoomBaseInfo* defaultSNGGameRoomBaseInfoInstance = nil;
   }
   if (other.hasBPaidStart) {
     [self setBPaidStart:other.bPaidStart];
+  }
+  if (other.hasBRecommend) {
+    [self setBRecommend:other.bRecommend];
   }
   [self mergeUnknownFields:other.unknownFields];
   return self;
@@ -38913,6 +38985,10 @@ static SNGGameRoomBaseInfo* defaultSNGGameRoomBaseInfoInstance = nil;
       }
       case 272: {
         [self setBPaidStart:[input readInt32]];
+        break;
+      }
+      case 280: {
+        [self setBRecommend:[input readInt32]];
         break;
       }
     }
@@ -39483,6 +39559,22 @@ static SNGGameRoomBaseInfo* defaultSNGGameRoomBaseInfoInstance = nil;
 - (SNGGameRoomBaseInfoBuilder*) clearBPaidStart {
   result.hasBPaidStart = NO;
   result.bPaidStart = 0;
+  return self;
+}
+- (BOOL) hasBRecommend {
+  return result.hasBRecommend;
+}
+- (SInt32) bRecommend {
+  return result.bRecommend;
+}
+- (SNGGameRoomBaseInfoBuilder*) setBRecommend:(SInt32) value {
+  result.hasBRecommend = YES;
+  result.bRecommend = value;
+  return self;
+}
+- (SNGGameRoomBaseInfoBuilder*) clearBRecommend {
+  result.hasBRecommend = NO;
+  result.bRecommend = 0;
   return self;
 }
 @end
