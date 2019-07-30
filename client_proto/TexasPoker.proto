@@ -1039,6 +1039,7 @@ message GameRoomBaseInfo{
     optional int32 bFiveCardsOmaha=59;                              //是否是五张奥马哈，默认是传0。0表示非五张奥马哈
     optional int32 iHandsLimit=60;                                  //总手数限制,0不限制,50表示总手数低于50不能入座
     optional int32 bIosLimit=61;                                    //是否仅支持苹果手机,默认0不开启
+    optional int32 bRecommend=62;                                   //推荐位
 };
 
 
@@ -1078,6 +1079,7 @@ message SNGGameRoomBaseInfo{
     optional int32 iThinkingInterval=32;                                        //思考的时间间隔
     optional int32 bBuyin = 33;                                                 //用户是否已经买入
     optional int32 bPaidStart = 34;                                             //是否付费开局，默认0是不付费，1付费
+    optional int32 bRecommend=35;                                               //推荐位补充
 };
 
 //分池的基本信息
