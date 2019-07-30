@@ -208,8 +208,6 @@
 @class CSGetQuickGameRoomBuilder;
 @class CSGetRecommendClubs;
 @class CSGetRecommendClubsBuilder;
-@class CSGetSimpleUseInfo;
-@class CSGetSimpleUseInfoBuilder;
 @class CSGetStandbyInfos;
 @class CSGetStandbyInfosBuilder;
 @class CSGetUserBaseInfo;
@@ -822,8 +820,6 @@
 @class SCGetQuickGameRoomRspBuilder;
 @class SCGetRecommendClubsRsp;
 @class SCGetRecommendClubsRspBuilder;
-@class SCGetSimpleUserInfoRsp;
-@class SCGetSimpleUserInfoRspBuilder;
 @class SCGetStandbyInfosRsp;
 @class SCGetStandbyInfosRspBuilder;
 @class SCGetUserBaseInfoByShowIDRsp;

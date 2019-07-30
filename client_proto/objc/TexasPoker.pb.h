@@ -136,8 +136,6 @@
 @class CSGetOfcBillInfosBuilder;
 @class CSGetQuickGameRoom;
 @class CSGetQuickGameRoomBuilder;
-@class CSGetSimpleUseInfo;
-@class CSGetSimpleUseInfoBuilder;
 @class CSGetStandbyInfos;
 @class CSGetStandbyInfosBuilder;
 @class CSGetUserBaseInfo;
@@ -612,8 +610,6 @@
 @class SCGetOfcBillInfosRspBuilder;
 @class SCGetQuickGameRoomRsp;
 @class SCGetQuickGameRoomRspBuilder;
-@class SCGetSimpleUserInfoRsp;
-@class SCGetSimpleUserInfoRspBuilder;
 @class SCGetStandbyInfosRsp;
 @class SCGetStandbyInfosRspBuilder;
 @class SCGetUserBaseInfoByShowIDRsp;
@@ -24208,115 +24204,6 @@ BOOL INSURANCE_STATUSIsValidValue(INSURANCE_STATUS value);
 - (SInt32) iType;
 - (SCGetUserStrIDRspBuilder*) setIType:(SInt32) value;
 - (SCGetUserStrIDRspBuilder*) clearIType;
-@end
-
-@interface CSGetSimpleUseInfo : PBGeneratedMessage {
-@private
-  BOOL hasUuid_:1;
-  SInt64 uuid;
-}
-- (BOOL) hasUuid;
-@property (readonly) SInt64 uuid;
-
-+ (CSGetSimpleUseInfo*) defaultInstance;
-- (CSGetSimpleUseInfo*) defaultInstance;
-
-- (BOOL) isInitialized;
-- (void) writeToCodedOutputStream:(PBCodedOutputStream*) output;
-- (CSGetSimpleUseInfoBuilder*) builder;
-+ (CSGetSimpleUseInfoBuilder*) builder;
-+ (CSGetSimpleUseInfoBuilder*) builderWithPrototype:(CSGetSimpleUseInfo*) prototype;
-- (CSGetSimpleUseInfoBuilder*) toBuilder;
-
-+ (CSGetSimpleUseInfo*) parseFromData:(NSData*) data;
-+ (CSGetSimpleUseInfo*) parseFromData:(NSData*) data extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
-+ (CSGetSimpleUseInfo*) parseFromInputStream:(NSInputStream*) input;
-+ (CSGetSimpleUseInfo*) parseFromInputStream:(NSInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
-+ (CSGetSimpleUseInfo*) parseFromCodedInputStream:(PBCodedInputStream*) input;
-+ (CSGetSimpleUseInfo*) parseFromCodedInputStream:(PBCodedInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
-@end
-
-@interface CSGetSimpleUseInfoBuilder : PBGeneratedMessageBuilder {
-@private
-  CSGetSimpleUseInfo* result;
-}
-
-- (CSGetSimpleUseInfo*) defaultInstance;
-
-- (CSGetSimpleUseInfoBuilder*) clear;
-- (CSGetSimpleUseInfoBuilder*) clone;
-
-- (CSGetSimpleUseInfo*) build;
-- (CSGetSimpleUseInfo*) buildPartial;
-
-- (CSGetSimpleUseInfoBuilder*) mergeFrom:(CSGetSimpleUseInfo*) other;
-- (CSGetSimpleUseInfoBuilder*) mergeFromCodedInputStream:(PBCodedInputStream*) input;
-- (CSGetSimpleUseInfoBuilder*) mergeFromCodedInputStream:(PBCodedInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
-
-- (BOOL) hasUuid;
-- (SInt64) uuid;
-- (CSGetSimpleUseInfoBuilder*) setUuid:(SInt64) value;
-- (CSGetSimpleUseInfoBuilder*) clearUuid;
-@end
-
-@interface SCGetSimpleUserInfoRsp : PBGeneratedMessage {
-@private
-  BOOL hasStUserInfo_:1;
-  BOOL hasEErrCode_:1;
-  UserBaseInfoNet* stUserInfo;
-  ERROR_CODE_TYPE eErrCode;
-}
-- (BOOL) hasEErrCode;
-- (BOOL) hasStUserInfo;
-@property (readonly) ERROR_CODE_TYPE eErrCode;
-@property (readonly, strong) UserBaseInfoNet* stUserInfo;
-
-+ (SCGetSimpleUserInfoRsp*) defaultInstance;
-- (SCGetSimpleUserInfoRsp*) defaultInstance;
-
-- (BOOL) isInitialized;
-- (void) writeToCodedOutputStream:(PBCodedOutputStream*) output;
-- (SCGetSimpleUserInfoRspBuilder*) builder;
-+ (SCGetSimpleUserInfoRspBuilder*) builder;
-+ (SCGetSimpleUserInfoRspBuilder*) builderWithPrototype:(SCGetSimpleUserInfoRsp*) prototype;
-- (SCGetSimpleUserInfoRspBuilder*) toBuilder;
-
-+ (SCGetSimpleUserInfoRsp*) parseFromData:(NSData*) data;
-+ (SCGetSimpleUserInfoRsp*) parseFromData:(NSData*) data extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
-+ (SCGetSimpleUserInfoRsp*) parseFromInputStream:(NSInputStream*) input;
-+ (SCGetSimpleUserInfoRsp*) parseFromInputStream:(NSInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
-+ (SCGetSimpleUserInfoRsp*) parseFromCodedInputStream:(PBCodedInputStream*) input;
-+ (SCGetSimpleUserInfoRsp*) parseFromCodedInputStream:(PBCodedInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
-@end
-
-@interface SCGetSimpleUserInfoRspBuilder : PBGeneratedMessageBuilder {
-@private
-  SCGetSimpleUserInfoRsp* result;
-}
-
-- (SCGetSimpleUserInfoRsp*) defaultInstance;
-
-- (SCGetSimpleUserInfoRspBuilder*) clear;
-- (SCGetSimpleUserInfoRspBuilder*) clone;
-
-- (SCGetSimpleUserInfoRsp*) build;
-- (SCGetSimpleUserInfoRsp*) buildPartial;
-
-- (SCGetSimpleUserInfoRspBuilder*) mergeFrom:(SCGetSimpleUserInfoRsp*) other;
-- (SCGetSimpleUserInfoRspBuilder*) mergeFromCodedInputStream:(PBCodedInputStream*) input;
-- (SCGetSimpleUserInfoRspBuilder*) mergeFromCodedInputStream:(PBCodedInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
-
-- (BOOL) hasEErrCode;
-- (ERROR_CODE_TYPE) eErrCode;
-- (SCGetSimpleUserInfoRspBuilder*) setEErrCode:(ERROR_CODE_TYPE) value;
-- (SCGetSimpleUserInfoRspBuilder*) clearEErrCode;
-
-- (BOOL) hasStUserInfo;
-- (UserBaseInfoNet*) stUserInfo;
-- (SCGetSimpleUserInfoRspBuilder*) setStUserInfo:(UserBaseInfoNet*) value;
-- (SCGetSimpleUserInfoRspBuilder*) setStUserInfoBuilder:(UserBaseInfoNetBuilder*) builderForValue;
-- (SCGetSimpleUserInfoRspBuilder*) mergeStUserInfo:(UserBaseInfoNet*) value;
-- (SCGetSimpleUserInfoRspBuilder*) clearStUserInfo;
 @end
 
 
