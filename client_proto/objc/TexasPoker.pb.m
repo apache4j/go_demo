@@ -34735,6 +34735,7 @@ static SCSetChatInfoSettingRsp* defaultSCSetChatInfoSettingRspInstance = nil;
 @property SInt32 iHandsLimit;
 @property SInt32 bIosLimit;
 @property SInt32 bRecommend;
+@property SInt32 bBlindSupportDecimal;
 @end
 
 @implementation GameRoomBaseInfo
@@ -35173,6 +35174,13 @@ static SCSetChatInfoSettingRsp* defaultSCSetChatInfoSettingRspInstance = nil;
   hasBRecommend_ = !!value_;
 }
 @synthesize bRecommend;
+- (BOOL) hasBBlindSupportDecimal {
+  return !!hasBBlindSupportDecimal_;
+}
+- (void) setHasBBlindSupportDecimal:(BOOL) value_ {
+  hasBBlindSupportDecimal_ = !!value_;
+}
+@synthesize bBlindSupportDecimal;
 - (id) init {
   if ((self = [super init])) {
     self.lGameRoomId = 0L;
@@ -35237,6 +35245,7 @@ static SCSetChatInfoSettingRsp* defaultSCSetChatInfoSettingRspInstance = nil;
     self.iHandsLimit = 0;
     self.bIosLimit = 0;
     self.bRecommend = 0;
+    self.bBlindSupportDecimal = 0;
   }
   return self;
 }
@@ -35475,6 +35484,9 @@ static GameRoomBaseInfo* defaultGameRoomBaseInfoInstance = nil;
   if (self.hasBRecommend) {
     [output writeInt32:62 value:self.bRecommend];
   }
+  if (self.hasBBlindSupportDecimal) {
+    [output writeInt32:63 value:self.bBlindSupportDecimal];
+  }
   [self.unknownFields writeToCodedOutputStream:output];
 }
 - (SInt32) serializedSize {
@@ -35669,6 +35681,9 @@ static GameRoomBaseInfo* defaultGameRoomBaseInfoInstance = nil;
   }
   if (self.hasBRecommend) {
     size_ += computeInt32Size(62, self.bRecommend);
+  }
+  if (self.hasBBlindSupportDecimal) {
+    size_ += computeInt32Size(63, self.bBlindSupportDecimal);
   }
   size_ += self.unknownFields.serializedSize;
   memoizedSerializedSize = size_;
@@ -35894,6 +35909,9 @@ static GameRoomBaseInfo* defaultGameRoomBaseInfoInstance = nil;
   if (self.hasBRecommend) {
     [output appendFormat:@"%@%@: %@\n", indent, @"bRecommend", [NSNumber numberWithInteger:self.bRecommend]];
   }
+  if (self.hasBBlindSupportDecimal) {
+    [output appendFormat:@"%@%@: %@\n", indent, @"bBlindSupportDecimal", [NSNumber numberWithInteger:self.bBlindSupportDecimal]];
+  }
   [self.unknownFields writeDescriptionTo:output withIndent:indent];
 }
 - (BOOL) isEqual:(id)other {
@@ -36029,6 +36047,8 @@ static GameRoomBaseInfo* defaultGameRoomBaseInfoInstance = nil;
       (!self.hasBIosLimit || self.bIosLimit == otherMessage.bIosLimit) &&
       self.hasBRecommend == otherMessage.hasBRecommend &&
       (!self.hasBRecommend || self.bRecommend == otherMessage.bRecommend) &&
+      self.hasBBlindSupportDecimal == otherMessage.hasBBlindSupportDecimal &&
+      (!self.hasBBlindSupportDecimal || self.bBlindSupportDecimal == otherMessage.bBlindSupportDecimal) &&
       (self.unknownFields == otherMessage.unknownFields || (self.unknownFields != nil && [self.unknownFields isEqual:otherMessage.unknownFields]));
 }
 - (NSUInteger) hash {
@@ -36218,6 +36238,9 @@ static GameRoomBaseInfo* defaultGameRoomBaseInfoInstance = nil;
   }
   if (self.hasBRecommend) {
     hashCode = hashCode * 31 + [[NSNumber numberWithInteger:self.bRecommend] hash];
+  }
+  if (self.hasBBlindSupportDecimal) {
+    hashCode = hashCode * 31 + [[NSNumber numberWithInteger:self.bBlindSupportDecimal] hash];
   }
   hashCode = hashCode * 31 + [self.unknownFields hash];
   return hashCode;
@@ -36447,6 +36470,9 @@ static GameRoomBaseInfo* defaultGameRoomBaseInfoInstance = nil;
   }
   if (other.hasBRecommend) {
     [self setBRecommend:other.bRecommend];
+  }
+  if (other.hasBBlindSupportDecimal) {
+    [self setBBlindSupportDecimal:other.bBlindSupportDecimal];
   }
   [self mergeUnknownFields:other.unknownFields];
   return self;
@@ -36735,6 +36761,10 @@ static GameRoomBaseInfo* defaultGameRoomBaseInfoInstance = nil;
       }
       case 496: {
         [self setBRecommend:[input readInt32]];
+        break;
+      }
+      case 504: {
+        [self setBBlindSupportDecimal:[input readInt32]];
         break;
       }
     }
@@ -37744,6 +37774,22 @@ static GameRoomBaseInfo* defaultGameRoomBaseInfoInstance = nil;
 - (GameRoomBaseInfoBuilder*) clearBRecommend {
   result.hasBRecommend = NO;
   result.bRecommend = 0;
+  return self;
+}
+- (BOOL) hasBBlindSupportDecimal {
+  return result.hasBBlindSupportDecimal;
+}
+- (SInt32) bBlindSupportDecimal {
+  return result.bBlindSupportDecimal;
+}
+- (GameRoomBaseInfoBuilder*) setBBlindSupportDecimal:(SInt32) value {
+  result.hasBBlindSupportDecimal = YES;
+  result.bBlindSupportDecimal = value;
+  return self;
+}
+- (GameRoomBaseInfoBuilder*) clearBBlindSupportDecimal {
+  result.hasBBlindSupportDecimal = NO;
+  result.bBlindSupportDecimal = 0;
   return self;
 }
 @end
@@ -41209,6 +41255,7 @@ static GameRoomInfo* defaultGameRoomInfoInstance = nil;
 @property SInt32 bFiveCardsOmaha;
 @property SInt32 iHandsLimit;
 @property SInt32 bIosLimit;
+@property SInt32 bBlindSupportDecimal;
 @end
 
 @implementation CSCreateGameRoom
@@ -41509,6 +41556,13 @@ static GameRoomInfo* defaultGameRoomInfoInstance = nil;
   hasBIosLimit_ = !!value_;
 }
 @synthesize bIosLimit;
+- (BOOL) hasBBlindSupportDecimal {
+  return !!hasBBlindSupportDecimal_;
+}
+- (void) setHasBBlindSupportDecimal:(BOOL) value_ {
+  hasBBlindSupportDecimal_ = !!value_;
+}
+@synthesize bBlindSupportDecimal;
 - (id) init {
   if ((self = [super init])) {
     self.uuid = 0L;
@@ -41553,6 +41607,7 @@ static GameRoomInfo* defaultGameRoomInfoInstance = nil;
     self.bFiveCardsOmaha = 0;
     self.iHandsLimit = 0;
     self.bIosLimit = 0;
+    self.bBlindSupportDecimal = 0;
   }
   return self;
 }
@@ -41742,6 +41797,9 @@ static CSCreateGameRoom* defaultCSCreateGameRoomInstance = nil;
   if (self.hasBIosLimit) {
     [output writeInt32:43 value:self.bIosLimit];
   }
+  if (self.hasBBlindSupportDecimal) {
+    [output writeInt32:44 value:self.bBlindSupportDecimal];
+  }
   [self.unknownFields writeToCodedOutputStream:output];
 }
 - (SInt32) serializedSize {
@@ -41879,6 +41937,9 @@ static CSCreateGameRoom* defaultCSCreateGameRoomInstance = nil;
   }
   if (self.hasBIosLimit) {
     size_ += computeInt32Size(43, self.bIosLimit);
+  }
+  if (self.hasBBlindSupportDecimal) {
+    size_ += computeInt32Size(44, self.bBlindSupportDecimal);
   }
   size_ += self.unknownFields.serializedSize;
   memoizedSerializedSize = size_;
@@ -42047,6 +42108,9 @@ static CSCreateGameRoom* defaultCSCreateGameRoomInstance = nil;
   if (self.hasBIosLimit) {
     [output appendFormat:@"%@%@: %@\n", indent, @"bIosLimit", [NSNumber numberWithInteger:self.bIosLimit]];
   }
+  if (self.hasBBlindSupportDecimal) {
+    [output appendFormat:@"%@%@: %@\n", indent, @"bBlindSupportDecimal", [NSNumber numberWithInteger:self.bBlindSupportDecimal]];
+  }
   [self.unknownFields writeDescriptionTo:output withIndent:indent];
 }
 - (BOOL) isEqual:(id)other {
@@ -42143,6 +42207,8 @@ static CSCreateGameRoom* defaultCSCreateGameRoomInstance = nil;
       (!self.hasIHandsLimit || self.iHandsLimit == otherMessage.iHandsLimit) &&
       self.hasBIosLimit == otherMessage.hasBIosLimit &&
       (!self.hasBIosLimit || self.bIosLimit == otherMessage.bIosLimit) &&
+      self.hasBBlindSupportDecimal == otherMessage.hasBBlindSupportDecimal &&
+      (!self.hasBBlindSupportDecimal || self.bBlindSupportDecimal == otherMessage.bBlindSupportDecimal) &&
       (self.unknownFields == otherMessage.unknownFields || (self.unknownFields != nil && [self.unknownFields isEqual:otherMessage.unknownFields]));
 }
 - (NSUInteger) hash {
@@ -42275,6 +42341,9 @@ static CSCreateGameRoom* defaultCSCreateGameRoomInstance = nil;
   }
   if (self.hasBIosLimit) {
     hashCode = hashCode * 31 + [[NSNumber numberWithInteger:self.bIosLimit] hash];
+  }
+  if (self.hasBBlindSupportDecimal) {
+    hashCode = hashCode * 31 + [[NSNumber numberWithInteger:self.bBlindSupportDecimal] hash];
   }
   hashCode = hashCode * 31 + [self.unknownFields hash];
   return hashCode;
@@ -42451,6 +42520,9 @@ static CSCreateGameRoom* defaultCSCreateGameRoomInstance = nil;
   }
   if (other.hasBIosLimit) {
     [self setBIosLimit:other.bIosLimit];
+  }
+  if (other.hasBBlindSupportDecimal) {
+    [self setBBlindSupportDecimal:other.bBlindSupportDecimal];
   }
   [self mergeUnknownFields:other.unknownFields];
   return self;
@@ -42660,6 +42732,10 @@ static CSCreateGameRoom* defaultCSCreateGameRoomInstance = nil;
       }
       case 344: {
         [self setBIosLimit:[input readInt32]];
+        break;
+      }
+      case 352: {
+        [self setBBlindSupportDecimal:[input readInt32]];
         break;
       }
     }
@@ -43356,6 +43432,22 @@ static CSCreateGameRoom* defaultCSCreateGameRoomInstance = nil;
 - (CSCreateGameRoomBuilder*) clearBIosLimit {
   result.hasBIosLimit = NO;
   result.bIosLimit = 0;
+  return self;
+}
+- (BOOL) hasBBlindSupportDecimal {
+  return result.hasBBlindSupportDecimal;
+}
+- (SInt32) bBlindSupportDecimal {
+  return result.bBlindSupportDecimal;
+}
+- (CSCreateGameRoomBuilder*) setBBlindSupportDecimal:(SInt32) value {
+  result.hasBBlindSupportDecimal = YES;
+  result.bBlindSupportDecimal = value;
+  return self;
+}
+- (CSCreateGameRoomBuilder*) clearBBlindSupportDecimal {
+  result.hasBBlindSupportDecimal = NO;
+  result.bBlindSupportDecimal = 0;
   return self;
 }
 @end
