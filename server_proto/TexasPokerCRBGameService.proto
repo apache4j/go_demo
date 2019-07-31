@@ -171,6 +171,7 @@ message CrbGameActionResponse{
     optional int64 lStacks = 4;                         //下注筹码
     optional int64 lRemainStacks = 5;                   //剩余筹码数
     optional int64 lBettingID = 6;
+    optional int64 lTotalPotNum = 7;                    //彩池数目
 };
 
 
