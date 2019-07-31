@@ -733,6 +733,13 @@ message GetUserSecurityCodeResponse{
      optional string sCode = 2;                                              //0关闭 1开启
 }
 
+//debug接口 清理内存user信息
+message DebugClearUserInfoRequest{
+     required int64 uuid = 1;
+}
+message DebugClearUserInfoResponse{
+      required int32 iErrorCode = 1;                                          //成功码   
+}
 
 
 service UserService {
@@ -828,6 +835,8 @@ service UserService {
     rpc setUserProtectStatus(SetUserProtectStatusRequest) returns(SetUserProtectStatusResponse);
     rpc setUserSecurityCode(SetUserSecurityCodeRequest) returns(SetUserSecurityCodeResponse);
     rpc getUserSecurityCode(GetUserSecurityCodeRequest) returns(GetUserSecurityCodeResponse);
+
+    rpc debugClearUserInfo(DebugClearUserInfoRequest) returns(DebugClearUserInfoResponse);
 
 }
 
