@@ -4205,6 +4205,9 @@ static GameServiceRate* defaultGameServiceRateInstance = nil;
 @property (strong) PBAppendableArray * vShortAntesArray;
 @property (strong) CrbGameRoomSetting* stCrbGameRoomSetting;
 @property (strong) CowBoyGameRoomSetting* stCowBoyGameRoomSetting;
+@property (strong) PBAppendableArray * vCreditSbsArray;
+@property (strong) PBAppendableArray * vCreditOmahaSbsArray;
+@property (strong) PBAppendableArray * vCreditShortAntesArray;
 @end
 
 @implementation DefaultSettingInfoNet
@@ -4347,6 +4350,12 @@ static GameServiceRate* defaultGameServiceRateInstance = nil;
   hasStCowBoyGameRoomSetting_ = !!value_;
 }
 @synthesize stCowBoyGameRoomSetting;
+@synthesize vCreditSbsArray;
+@dynamic vCreditSbs;
+@synthesize vCreditOmahaSbsArray;
+@dynamic vCreditOmahaSbs;
+@synthesize vCreditShortAntesArray;
+@dynamic vCreditShortAntes;
 - (id) init {
   if ((self = [super init])) {
     self.iMaxInGameUserInfo = 0;
@@ -4457,6 +4466,24 @@ static DefaultSettingInfoNet* defaultDefaultSettingInfoNetInstance = nil;
 }
 - (SInt32)vShortAntesAtIndex:(NSUInteger)index {
   return [vShortAntesArray int32AtIndex:index];
+}
+- (PBArray *)vCreditSbs {
+  return vCreditSbsArray;
+}
+- (SInt32)vCreditSbsAtIndex:(NSUInteger)index {
+  return [vCreditSbsArray int32AtIndex:index];
+}
+- (PBArray *)vCreditOmahaSbs {
+  return vCreditOmahaSbsArray;
+}
+- (SInt32)vCreditOmahaSbsAtIndex:(NSUInteger)index {
+  return [vCreditOmahaSbsArray int32AtIndex:index];
+}
+- (PBArray *)vCreditShortAntes {
+  return vCreditShortAntesArray;
+}
+- (SInt32)vCreditShortAntesAtIndex:(NSUInteger)index {
+  return [vCreditShortAntesArray int32AtIndex:index];
 }
 - (BOOL) isInitialized {
   if (!self.hasIMaxInGameUserInfo) {
@@ -4662,6 +4689,27 @@ static DefaultSettingInfoNet* defaultDefaultSettingInfoNetInstance = nil;
   if (self.hasStCowBoyGameRoomSetting) {
     [output writeMessage:29 value:self.stCowBoyGameRoomSetting];
   }
+  const NSUInteger vCreditSbsArrayCount = self.vCreditSbsArray.count;
+  if (vCreditSbsArrayCount > 0) {
+    const SInt32 *values = (const SInt32 *)self.vCreditSbsArray.data;
+    for (NSUInteger i = 0; i < vCreditSbsArrayCount; ++i) {
+      [output writeInt32:30 value:values[i]];
+    }
+  }
+  const NSUInteger vCreditOmahaSbsArrayCount = self.vCreditOmahaSbsArray.count;
+  if (vCreditOmahaSbsArrayCount > 0) {
+    const SInt32 *values = (const SInt32 *)self.vCreditOmahaSbsArray.data;
+    for (NSUInteger i = 0; i < vCreditOmahaSbsArrayCount; ++i) {
+      [output writeInt32:31 value:values[i]];
+    }
+  }
+  const NSUInteger vCreditShortAntesArrayCount = self.vCreditShortAntesArray.count;
+  if (vCreditShortAntesArrayCount > 0) {
+    const SInt32 *values = (const SInt32 *)self.vCreditShortAntesArray.data;
+    for (NSUInteger i = 0; i < vCreditShortAntesArrayCount; ++i) {
+      [output writeInt32:32 value:values[i]];
+    }
+  }
   [self.unknownFields writeToCodedOutputStream:output];
 }
 - (SInt32) serializedSize {
@@ -4785,6 +4833,36 @@ static DefaultSettingInfoNet* defaultDefaultSettingInfoNetInstance = nil;
   }
   if (self.hasStCowBoyGameRoomSetting) {
     size_ += computeMessageSize(29, self.stCowBoyGameRoomSetting);
+  }
+  {
+    __block SInt32 dataSize = 0;
+    const NSUInteger count = self.vCreditSbsArray.count;
+    const SInt32 *values = (const SInt32 *)self.vCreditSbsArray.data;
+    for (NSUInteger i = 0; i < count; ++i) {
+      dataSize += computeInt32SizeNoTag(values[i]);
+    }
+    size_ += dataSize;
+    size_ += (SInt32)(2 * count);
+  }
+  {
+    __block SInt32 dataSize = 0;
+    const NSUInteger count = self.vCreditOmahaSbsArray.count;
+    const SInt32 *values = (const SInt32 *)self.vCreditOmahaSbsArray.data;
+    for (NSUInteger i = 0; i < count; ++i) {
+      dataSize += computeInt32SizeNoTag(values[i]);
+    }
+    size_ += dataSize;
+    size_ += (SInt32)(2 * count);
+  }
+  {
+    __block SInt32 dataSize = 0;
+    const NSUInteger count = self.vCreditShortAntesArray.count;
+    const SInt32 *values = (const SInt32 *)self.vCreditShortAntesArray.data;
+    for (NSUInteger i = 0; i < count; ++i) {
+      dataSize += computeInt32SizeNoTag(values[i]);
+    }
+    size_ += dataSize;
+    size_ += (SInt32)(2 * count);
   }
   size_ += self.unknownFields.serializedSize;
   memoizedSerializedSize = size_;
@@ -4941,6 +5019,15 @@ static DefaultSettingInfoNet* defaultDefaultSettingInfoNetInstance = nil;
                          withIndent:[NSString stringWithFormat:@"%@  ", indent]];
     [output appendFormat:@"%@}\n", indent];
   }
+  [self.vCreditSbsArray enumerateObjectsUsingBlock:^(id obj, NSUInteger idx, BOOL *stop) {
+    [output appendFormat:@"%@%@: %@\n", indent, @"vCreditSbs", obj];
+  }];
+  [self.vCreditOmahaSbsArray enumerateObjectsUsingBlock:^(id obj, NSUInteger idx, BOOL *stop) {
+    [output appendFormat:@"%@%@: %@\n", indent, @"vCreditOmahaSbs", obj];
+  }];
+  [self.vCreditShortAntesArray enumerateObjectsUsingBlock:^(id obj, NSUInteger idx, BOOL *stop) {
+    [output appendFormat:@"%@%@: %@\n", indent, @"vCreditShortAntes", obj];
+  }];
   [self.unknownFields writeDescriptionTo:output withIndent:indent];
 }
 - (BOOL) isEqual:(id)other {
@@ -4997,6 +5084,9 @@ static DefaultSettingInfoNet* defaultDefaultSettingInfoNetInstance = nil;
       (!self.hasStCrbGameRoomSetting || [self.stCrbGameRoomSetting isEqual:otherMessage.stCrbGameRoomSetting]) &&
       self.hasStCowBoyGameRoomSetting == otherMessage.hasStCowBoyGameRoomSetting &&
       (!self.hasStCowBoyGameRoomSetting || [self.stCowBoyGameRoomSetting isEqual:otherMessage.stCowBoyGameRoomSetting]) &&
+      [self.vCreditSbsArray isEqualToArray:otherMessage.vCreditSbsArray] &&
+      [self.vCreditOmahaSbsArray isEqualToArray:otherMessage.vCreditOmahaSbsArray] &&
+      [self.vCreditShortAntesArray isEqualToArray:otherMessage.vCreditShortAntesArray] &&
       (self.unknownFields == otherMessage.unknownFields || (self.unknownFields != nil && [self.unknownFields isEqual:otherMessage.unknownFields]));
 }
 - (NSUInteger) hash {
@@ -5088,6 +5178,15 @@ static DefaultSettingInfoNet* defaultDefaultSettingInfoNetInstance = nil;
   if (self.hasStCowBoyGameRoomSetting) {
     hashCode = hashCode * 31 + [self.stCowBoyGameRoomSetting hash];
   }
+  [self.vCreditSbsArray enumerateObjectsUsingBlock:^(id obj, NSUInteger idx, BOOL *stop) {
+    hashCode = hashCode * 31 + [obj longValue];
+  }];
+  [self.vCreditOmahaSbsArray enumerateObjectsUsingBlock:^(id obj, NSUInteger idx, BOOL *stop) {
+    hashCode = hashCode * 31 + [obj longValue];
+  }];
+  [self.vCreditShortAntesArray enumerateObjectsUsingBlock:^(id obj, NSUInteger idx, BOOL *stop) {
+    hashCode = hashCode * 31 + [obj longValue];
+  }];
   hashCode = hashCode * 31 + [self.unknownFields hash];
   return hashCode;
 }
@@ -5270,6 +5369,27 @@ static DefaultSettingInfoNet* defaultDefaultSettingInfoNetInstance = nil;
   if (other.hasStCowBoyGameRoomSetting) {
     [self mergeStCowBoyGameRoomSetting:other.stCowBoyGameRoomSetting];
   }
+  if (other.vCreditSbsArray.count > 0) {
+    if (result.vCreditSbsArray == nil) {
+      result.vCreditSbsArray = [other.vCreditSbsArray copy];
+    } else {
+      [result.vCreditSbsArray appendArray:other.vCreditSbsArray];
+    }
+  }
+  if (other.vCreditOmahaSbsArray.count > 0) {
+    if (result.vCreditOmahaSbsArray == nil) {
+      result.vCreditOmahaSbsArray = [other.vCreditOmahaSbsArray copy];
+    } else {
+      [result.vCreditOmahaSbsArray appendArray:other.vCreditOmahaSbsArray];
+    }
+  }
+  if (other.vCreditShortAntesArray.count > 0) {
+    if (result.vCreditShortAntesArray == nil) {
+      result.vCreditShortAntesArray = [other.vCreditShortAntesArray copy];
+    } else {
+      [result.vCreditShortAntesArray appendArray:other.vCreditShortAntesArray];
+    }
+  }
   [self mergeUnknownFields:other.unknownFields];
   return self;
 }
@@ -5433,6 +5553,18 @@ static DefaultSettingInfoNet* defaultDefaultSettingInfoNetInstance = nil;
         }
         [input readMessage:subBuilder extensionRegistry:extensionRegistry];
         [self setStCowBoyGameRoomSetting:[subBuilder buildPartial]];
+        break;
+      }
+      case 240: {
+        [self addVCreditSbs:[input readInt32]];
+        break;
+      }
+      case 248: {
+        [self addVCreditOmahaSbs:[input readInt32]];
+        break;
+      }
+      case 256: {
+        [self addVCreditShortAntes:[input readInt32]];
         break;
       }
     }
@@ -6009,6 +6141,81 @@ static DefaultSettingInfoNet* defaultDefaultSettingInfoNetInstance = nil;
 - (DefaultSettingInfoNetBuilder*) clearStCowBoyGameRoomSetting {
   result.hasStCowBoyGameRoomSetting = NO;
   result.stCowBoyGameRoomSetting = [CowBoyGameRoomSetting defaultInstance];
+  return self;
+}
+- (PBAppendableArray *)vCreditSbs {
+  return result.vCreditSbsArray;
+}
+- (SInt32)vCreditSbsAtIndex:(NSUInteger)index {
+  return [result vCreditSbsAtIndex:index];
+}
+- (DefaultSettingInfoNetBuilder *)addVCreditSbs:(SInt32)value {
+  if (result.vCreditSbsArray == nil) {
+    result.vCreditSbsArray = [PBAppendableArray arrayWithValueType:PBArrayValueTypeInt32];
+  }
+  [result.vCreditSbsArray addInt32:value];
+  return self;
+}
+- (DefaultSettingInfoNetBuilder *)setVCreditSbsArray:(NSArray *)array {
+  result.vCreditSbsArray = [PBAppendableArray arrayWithArray:array valueType:PBArrayValueTypeInt32];
+  return self;
+}
+- (DefaultSettingInfoNetBuilder *)setVCreditSbsValues:(const SInt32 *)values count:(NSUInteger)count {
+  result.vCreditSbsArray = [PBAppendableArray arrayWithValues:values count:count valueType:PBArrayValueTypeInt32];
+  return self;
+}
+- (DefaultSettingInfoNetBuilder *)clearVCreditSbs {
+  result.vCreditSbsArray = nil;
+  return self;
+}
+- (PBAppendableArray *)vCreditOmahaSbs {
+  return result.vCreditOmahaSbsArray;
+}
+- (SInt32)vCreditOmahaSbsAtIndex:(NSUInteger)index {
+  return [result vCreditOmahaSbsAtIndex:index];
+}
+- (DefaultSettingInfoNetBuilder *)addVCreditOmahaSbs:(SInt32)value {
+  if (result.vCreditOmahaSbsArray == nil) {
+    result.vCreditOmahaSbsArray = [PBAppendableArray arrayWithValueType:PBArrayValueTypeInt32];
+  }
+  [result.vCreditOmahaSbsArray addInt32:value];
+  return self;
+}
+- (DefaultSettingInfoNetBuilder *)setVCreditOmahaSbsArray:(NSArray *)array {
+  result.vCreditOmahaSbsArray = [PBAppendableArray arrayWithArray:array valueType:PBArrayValueTypeInt32];
+  return self;
+}
+- (DefaultSettingInfoNetBuilder *)setVCreditOmahaSbsValues:(const SInt32 *)values count:(NSUInteger)count {
+  result.vCreditOmahaSbsArray = [PBAppendableArray arrayWithValues:values count:count valueType:PBArrayValueTypeInt32];
+  return self;
+}
+- (DefaultSettingInfoNetBuilder *)clearVCreditOmahaSbs {
+  result.vCreditOmahaSbsArray = nil;
+  return self;
+}
+- (PBAppendableArray *)vCreditShortAntes {
+  return result.vCreditShortAntesArray;
+}
+- (SInt32)vCreditShortAntesAtIndex:(NSUInteger)index {
+  return [result vCreditShortAntesAtIndex:index];
+}
+- (DefaultSettingInfoNetBuilder *)addVCreditShortAntes:(SInt32)value {
+  if (result.vCreditShortAntesArray == nil) {
+    result.vCreditShortAntesArray = [PBAppendableArray arrayWithValueType:PBArrayValueTypeInt32];
+  }
+  [result.vCreditShortAntesArray addInt32:value];
+  return self;
+}
+- (DefaultSettingInfoNetBuilder *)setVCreditShortAntesArray:(NSArray *)array {
+  result.vCreditShortAntesArray = [PBAppendableArray arrayWithArray:array valueType:PBArrayValueTypeInt32];
+  return self;
+}
+- (DefaultSettingInfoNetBuilder *)setVCreditShortAntesValues:(const SInt32 *)values count:(NSUInteger)count {
+  result.vCreditShortAntesArray = [PBAppendableArray arrayWithValues:values count:count valueType:PBArrayValueTypeInt32];
+  return self;
+}
+- (DefaultSettingInfoNetBuilder *)clearVCreditShortAntes {
+  result.vCreditShortAntesArray = nil;
   return self;
 }
 @end
