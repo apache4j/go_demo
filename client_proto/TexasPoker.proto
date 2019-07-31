@@ -352,6 +352,9 @@ message DefaultSettingInfoNet
     repeated int32 vShortAntes = 27 ;                                        //可以设置短牌的前注
     optional CrbGameRoomSetting stCrbGameRoomSetting = 28;                   //加勒比创建牌局设置
     optional CowBoyGameRoomSetting stCowBoyGameRoomSetting = 29;             //德州牛仔创建牌局设置
+    repeated int32 vCreditSBs = 30;                                          //可以设置授信德州局的小盲 *100了
+    repeated int32 vCreditOmahaSBs = 31;                                     //可以设置授信奥马哈小盲 *100了
+    repeated int32 vCreditShortAntes = 32;                                   //可以设置授信短牌的前注 *100了
 };
 
 
