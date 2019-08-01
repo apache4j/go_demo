@@ -8316,6 +8316,7 @@ static CSCrbGameAction* defaultCSCrbGameActionInstance = nil;
 @property SInt64 lPotAnte;
 @property SInt64 lRemainStacks;
 @property SInt64 lBettingId;
+@property SInt64 lTotalPotNum;
 @end
 
 @implementation SCCrbGameActionRsp
@@ -8369,6 +8370,13 @@ static CSCrbGameAction* defaultCSCrbGameActionInstance = nil;
   hasLBettingId_ = !!value_;
 }
 @synthesize lBettingId;
+- (BOOL) hasLTotalPotNum {
+  return !!hasLTotalPotNum_;
+}
+- (void) setHasLTotalPotNum:(BOOL) value_ {
+  hasLTotalPotNum_ = !!value_;
+}
+@synthesize lTotalPotNum;
 - (id) init {
   if ((self = [super init])) {
     self.eErrCode = ERROR_CODE_TYPEErrorCodeTypeSuccess;
@@ -8378,6 +8386,7 @@ static CSCrbGameAction* defaultCSCrbGameActionInstance = nil;
     self.lPotAnte = 0L;
     self.lRemainStacks = 0L;
     self.lBettingId = 0L;
+    self.lTotalPotNum = 0L;
   }
   return self;
 }
@@ -8421,6 +8430,9 @@ static SCCrbGameActionRsp* defaultSCCrbGameActionRspInstance = nil;
   if (self.hasLBettingId) {
     [output writeInt64:7 value:self.lBettingId];
   }
+  if (self.hasLTotalPotNum) {
+    [output writeInt64:8 value:self.lTotalPotNum];
+  }
   [self.unknownFields writeToCodedOutputStream:output];
 }
 - (SInt32) serializedSize {
@@ -8450,6 +8462,9 @@ static SCCrbGameActionRsp* defaultSCCrbGameActionRspInstance = nil;
   }
   if (self.hasLBettingId) {
     size_ += computeInt64Size(7, self.lBettingId);
+  }
+  if (self.hasLTotalPotNum) {
+    size_ += computeInt64Size(8, self.lTotalPotNum);
   }
   size_ += self.unknownFields.serializedSize;
   memoizedSerializedSize = size_;
@@ -8507,6 +8522,9 @@ static SCCrbGameActionRsp* defaultSCCrbGameActionRspInstance = nil;
   if (self.hasLBettingId) {
     [output appendFormat:@"%@%@: %@\n", indent, @"lBettingId", [NSNumber numberWithLongLong:self.lBettingId]];
   }
+  if (self.hasLTotalPotNum) {
+    [output appendFormat:@"%@%@: %@\n", indent, @"lTotalPotNum", [NSNumber numberWithLongLong:self.lTotalPotNum]];
+  }
   [self.unknownFields writeDescriptionTo:output withIndent:indent];
 }
 - (BOOL) isEqual:(id)other {
@@ -8532,6 +8550,8 @@ static SCCrbGameActionRsp* defaultSCCrbGameActionRspInstance = nil;
       (!self.hasLRemainStacks || self.lRemainStacks == otherMessage.lRemainStacks) &&
       self.hasLBettingId == otherMessage.hasLBettingId &&
       (!self.hasLBettingId || self.lBettingId == otherMessage.lBettingId) &&
+      self.hasLTotalPotNum == otherMessage.hasLTotalPotNum &&
+      (!self.hasLTotalPotNum || self.lTotalPotNum == otherMessage.lTotalPotNum) &&
       (self.unknownFields == otherMessage.unknownFields || (self.unknownFields != nil && [self.unknownFields isEqual:otherMessage.unknownFields]));
 }
 - (NSUInteger) hash {
@@ -8556,6 +8576,9 @@ static SCCrbGameActionRsp* defaultSCCrbGameActionRspInstance = nil;
   }
   if (self.hasLBettingId) {
     hashCode = hashCode * 31 + [[NSNumber numberWithLongLong:self.lBettingId] hash];
+  }
+  if (self.hasLTotalPotNum) {
+    hashCode = hashCode * 31 + [[NSNumber numberWithLongLong:self.lTotalPotNum] hash];
   }
   hashCode = hashCode * 31 + [self.unknownFields hash];
   return hashCode;
@@ -8621,6 +8644,9 @@ static SCCrbGameActionRsp* defaultSCCrbGameActionRspInstance = nil;
   if (other.hasLBettingId) {
     [self setLBettingId:other.lBettingId];
   }
+  if (other.hasLTotalPotNum) {
+    [self setLTotalPotNum:other.lTotalPotNum];
+  }
   [self mergeUnknownFields:other.unknownFields];
   return self;
 }
@@ -8678,6 +8704,10 @@ static SCCrbGameActionRsp* defaultSCCrbGameActionRspInstance = nil;
       }
       case 56: {
         [self setLBettingId:[input readInt64]];
+        break;
+      }
+      case 64: {
+        [self setLTotalPotNum:[input readInt64]];
         break;
       }
     }
@@ -8793,6 +8823,22 @@ static SCCrbGameActionRsp* defaultSCCrbGameActionRspInstance = nil;
 - (SCCrbGameActionRspBuilder*) clearLBettingId {
   result.hasLBettingId = NO;
   result.lBettingId = 0L;
+  return self;
+}
+- (BOOL) hasLTotalPotNum {
+  return result.hasLTotalPotNum;
+}
+- (SInt64) lTotalPotNum {
+  return result.lTotalPotNum;
+}
+- (SCCrbGameActionRspBuilder*) setLTotalPotNum:(SInt64) value {
+  result.hasLTotalPotNum = YES;
+  result.lTotalPotNum = value;
+  return self;
+}
+- (SCCrbGameActionRspBuilder*) clearLTotalPotNum {
+  result.hasLTotalPotNum = NO;
+  result.lTotalPotNum = 0L;
   return self;
 }
 @end

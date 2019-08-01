@@ -2717,6 +2717,7 @@ BOOL CRB_GAME_ACT_TYPEIsValidValue(CRB_GAME_ACT_TYPE value);
   BOOL hasLPotAnte_:1;
   BOOL hasLRemainStacks_:1;
   BOOL hasLBettingId_:1;
+  BOOL hasLTotalPotNum_:1;
   BOOL hasEErrCode_:1;
   BOOL hasEGameActType_:1;
   SInt64 lRoomId;
@@ -2724,6 +2725,7 @@ BOOL CRB_GAME_ACT_TYPEIsValidValue(CRB_GAME_ACT_TYPE value);
   SInt64 lPotAnte;
   SInt64 lRemainStacks;
   SInt64 lBettingId;
+  SInt64 lTotalPotNum;
   ERROR_CODE_TYPE eErrCode;
   CRB_GAME_ACT_TYPE eGameActType;
 }
@@ -2734,6 +2736,7 @@ BOOL CRB_GAME_ACT_TYPEIsValidValue(CRB_GAME_ACT_TYPE value);
 - (BOOL) hasLPotAnte;
 - (BOOL) hasLRemainStacks;
 - (BOOL) hasLBettingId;
+- (BOOL) hasLTotalPotNum;
 @property (readonly) ERROR_CODE_TYPE eErrCode;
 @property (readonly) SInt64 lRoomId;
 @property (readonly) CRB_GAME_ACT_TYPE eGameActType;
@@ -2741,6 +2744,7 @@ BOOL CRB_GAME_ACT_TYPEIsValidValue(CRB_GAME_ACT_TYPE value);
 @property (readonly) SInt64 lPotAnte;
 @property (readonly) SInt64 lRemainStacks;
 @property (readonly) SInt64 lBettingId;
+@property (readonly) SInt64 lTotalPotNum;
 
 + (SCCrbGameActionRsp*) defaultInstance;
 - (SCCrbGameActionRsp*) defaultInstance;
@@ -2811,6 +2815,11 @@ BOOL CRB_GAME_ACT_TYPEIsValidValue(CRB_GAME_ACT_TYPE value);
 - (SInt64) lBettingId;
 - (SCCrbGameActionRspBuilder*) setLBettingId:(SInt64) value;
 - (SCCrbGameActionRspBuilder*) clearLBettingId;
+
+- (BOOL) hasLTotalPotNum;
+- (SInt64) lTotalPotNum;
+- (SCCrbGameActionRspBuilder*) setLTotalPotNum:(SInt64) value;
+- (SCCrbGameActionRspBuilder*) clearLTotalPotNum;
 @end
 
 @interface SCCrbGameRoomStateChange : PBGeneratedMessage {
