@@ -233,6 +233,7 @@ message SCCrbGameActionRsp{
     optional int64 lPotAnte = 5;                        //下彩金的数量 0为没有下   
     optional int64 lRemainStacks = 6;                   //目前还剩下得筹码数
     optional int64 lBettingID = 7;
+    optional int64 lTotalPotNum = 8;                    //彩池
 };
 
 
