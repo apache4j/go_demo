@@ -690,6 +690,7 @@ static CrbGameRoomInfo* defaultCrbGameRoomInfoInstance = nil;
 @property SInt64 lTotalRaiseStacks;
 @property SInt64 lLastBet;
 @property SInt32 bClosePot;
+@property SInt64 iLastPotAnte;
 @end
 
 @implementation CrbUserGameInfoNet
@@ -976,6 +977,13 @@ static CrbGameRoomInfo* defaultCrbGameRoomInfoInstance = nil;
   hasBClosePot_ = !!value_;
 }
 @synthesize bClosePot;
+- (BOOL) hasILastPotAnte {
+  return !!hasILastPotAnte_;
+}
+- (void) setHasILastPotAnte:(BOOL) value_ {
+  hasILastPotAnte_ = !!value_;
+}
+@synthesize iLastPotAnte;
 - (id) init {
   if ((self = [super init])) {
     self.stUserInfo = [UserBaseInfoNet defaultInstance];
@@ -1018,6 +1026,7 @@ static CrbGameRoomInfo* defaultCrbGameRoomInfoInstance = nil;
     self.lTotalRaiseStacks = 0L;
     self.lLastBet = 0L;
     self.bClosePot = 0;
+    self.iLastPotAnte = 0L;
   }
   return self;
 }
@@ -1185,6 +1194,9 @@ static CrbUserGameInfoNet* defaultCrbUserGameInfoNetInstance = nil;
   if (self.hasBClosePot) {
     [output writeInt32:41 value:self.bClosePot];
   }
+  if (self.hasILastPotAnte) {
+    [output writeInt64:42 value:self.iLastPotAnte];
+  }
   [self.unknownFields writeToCodedOutputStream:output];
 }
 - (SInt32) serializedSize {
@@ -1323,6 +1335,9 @@ static CrbUserGameInfoNet* defaultCrbUserGameInfoNetInstance = nil;
   }
   if (self.hasBClosePot) {
     size_ += computeInt32Size(41, self.bClosePot);
+  }
+  if (self.hasILastPotAnte) {
+    size_ += computeInt64Size(42, self.iLastPotAnte);
   }
   size_ += self.unknownFields.serializedSize;
   memoizedSerializedSize = size_;
@@ -1485,6 +1500,9 @@ static CrbUserGameInfoNet* defaultCrbUserGameInfoNetInstance = nil;
   if (self.hasBClosePot) {
     [output appendFormat:@"%@%@: %@\n", indent, @"bClosePot", [NSNumber numberWithInteger:self.bClosePot]];
   }
+  if (self.hasILastPotAnte) {
+    [output appendFormat:@"%@%@: %@\n", indent, @"iLastPotAnte", [NSNumber numberWithLongLong:self.iLastPotAnte]];
+  }
   [self.unknownFields writeDescriptionTo:output withIndent:indent];
 }
 - (BOOL) isEqual:(id)other {
@@ -1577,6 +1595,8 @@ static CrbUserGameInfoNet* defaultCrbUserGameInfoNetInstance = nil;
       (!self.hasLLastBet || self.lLastBet == otherMessage.lLastBet) &&
       self.hasBClosePot == otherMessage.hasBClosePot &&
       (!self.hasBClosePot || self.bClosePot == otherMessage.bClosePot) &&
+      self.hasILastPotAnte == otherMessage.hasILastPotAnte &&
+      (!self.hasILastPotAnte || self.iLastPotAnte == otherMessage.iLastPotAnte) &&
       (self.unknownFields == otherMessage.unknownFields || (self.unknownFields != nil && [self.unknownFields isEqual:otherMessage.unknownFields]));
 }
 - (NSUInteger) hash {
@@ -1703,6 +1723,9 @@ static CrbUserGameInfoNet* defaultCrbUserGameInfoNetInstance = nil;
   }
   if (self.hasBClosePot) {
     hashCode = hashCode * 31 + [[NSNumber numberWithInteger:self.bClosePot] hash];
+  }
+  if (self.hasILastPotAnte) {
+    hashCode = hashCode * 31 + [[NSNumber numberWithLongLong:self.iLastPotAnte] hash];
   }
   hashCode = hashCode * 31 + [self.unknownFields hash];
   return hashCode;
@@ -1873,6 +1896,9 @@ static CrbUserGameInfoNet* defaultCrbUserGameInfoNetInstance = nil;
   }
   if (other.hasBClosePot) {
     [self setBClosePot:other.bClosePot];
+  }
+  if (other.hasILastPotAnte) {
+    [self setILastPotAnte:other.iLastPotAnte];
   }
   [self mergeUnknownFields:other.unknownFields];
   return self;
@@ -2072,6 +2098,10 @@ static CrbUserGameInfoNet* defaultCrbUserGameInfoNetInstance = nil;
       }
       case 328: {
         [self setBClosePot:[input readInt32]];
+        break;
+      }
+      case 336: {
+        [self setILastPotAnte:[input readInt64]];
         break;
       }
     }
@@ -2754,6 +2784,22 @@ static CrbUserGameInfoNet* defaultCrbUserGameInfoNetInstance = nil;
 - (CrbUserGameInfoNetBuilder*) clearBClosePot {
   result.hasBClosePot = NO;
   result.bClosePot = 0;
+  return self;
+}
+- (BOOL) hasILastPotAnte {
+  return result.hasILastPotAnte;
+}
+- (SInt64) iLastPotAnte {
+  return result.iLastPotAnte;
+}
+- (CrbUserGameInfoNetBuilder*) setILastPotAnte:(SInt64) value {
+  result.hasILastPotAnte = YES;
+  result.iLastPotAnte = value;
+  return self;
+}
+- (CrbUserGameInfoNetBuilder*) clearILastPotAnte {
+  result.hasILastPotAnte = NO;
+  result.iLastPotAnte = 0L;
   return self;
 }
 @end
