@@ -10,6 +10,10 @@ enum ID_TYPE
 {
     ID_TYPE_PHONE = 1;          //手机账户
     ID_TYPE_FACEBOOK = 2;       //FACEBOOK账户
+    ID_TYPE_RENREN = 3;         //人人账户
+    ID_TYPE_SINAWEIBO = 4;      //新浪微博账户
+    ID_TYPE_QQWEIBO = 5;        //QQ账户
+    ID_TYPE_NA = 6;
 };
 
 //[用户的vip种类]
