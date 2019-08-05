@@ -587,6 +587,8 @@ enum GAME_ROOM_TYPE{
     GAME_ROOM_CRB = 12;                           //加勒比海
     GAME_ROOM_COW_BOY = 13;                       //德州牛仔
     GAME_ROOM_BULL = 14;                          //牛牛(BULL)牌局
+    GAME_ROOM_NORMAL_INSURANCE_NEW = 15;
+    GAME_ROOM_OMAHA_INSURANCE_NEW = 16;         
 };
 
 // [牌局类型]
