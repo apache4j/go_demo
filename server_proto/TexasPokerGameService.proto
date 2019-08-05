@@ -616,6 +616,15 @@ message SetGameRecommendResponse{
     required ERROR_CODE_TYPE eErrCode = 1;              
 }
 
+//设置买入弹框超时时间
+message SetBuyinTimeOutTimeRequest{
+    optional int64 lTime = 1;                                                                  //时间 单位:毫秒
+}
+
+message SetBuyinTimeOutTimeResponse{
+    required ERROR_CODE_TYPE eErrCode = 1;
+}
+
 
 
 service GameService {
@@ -685,6 +694,7 @@ service GameService {
 
     //推荐位
     rpc setGameRecommend(SetGameRecommendRequest) returns(SetGameRecommendResponse);
+    rpc setBuyinTimeOutTime(SetBuyinTimeOutTimeRequest) returns(SetBuyinTimeOutTimeResponse);
 
     rpc getGameRoomBaseInfo(GetGameRoomBaseInfoRequest) returns (GetGameRoomBaseInfoResponse);
     rpc getGameRoomBaseInfoList(GetGameRoomBaseInfoListRequest) returns (GetGameRoomBaseInfoListResponse);
