@@ -278,6 +278,8 @@ BOOL GAME_ROOM_TYPEIsValidValue(GAME_ROOM_TYPE value) {
     case GAME_ROOM_TYPEGameRoomCrb:
     case GAME_ROOM_TYPEGameRoomCowBoy:
     case GAME_ROOM_TYPEGameRoomBull:
+    case GAME_ROOM_TYPEGameRoomNormalInsuranceNew:
+    case GAME_ROOM_TYPEGameRoomOmahaInsuranceNew:
       return YES;
     default:
       return NO;

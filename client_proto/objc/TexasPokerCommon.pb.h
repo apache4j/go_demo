@@ -343,6 +343,8 @@ typedef enum {
   GAME_ROOM_TYPEGameRoomCrb = 12,
   GAME_ROOM_TYPEGameRoomCowBoy = 13,
   GAME_ROOM_TYPEGameRoomBull = 14,
+  GAME_ROOM_TYPEGameRoomNormalInsuranceNew = 15,
+  GAME_ROOM_TYPEGameRoomOmahaInsuranceNew = 16,
 } GAME_ROOM_TYPE;
 
 BOOL GAME_ROOM_TYPEIsValidValue(GAME_ROOM_TYPE value);
