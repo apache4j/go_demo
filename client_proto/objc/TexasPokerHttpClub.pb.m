@@ -122,6 +122,8 @@ BOOL CREDIT_MSG_TYPEIsValidValue(CREDIT_MSG_TYPE value) {
     case CREDIT_MSG_TYPECreditMsgTypeFloplottoDispatch:
     case CREDIT_MSG_TYPECreditMsgTypeOfcDispatch:
     case CREDIT_MSG_TYPECreditMsgTypeLeagueOfcDraw:
+    case CREDIT_MSG_TYPECreditMsgTypeBullDispatch:
+    case CREDIT_MSG_TYPECreditMsgTypeLeagueBullDraw:
       return YES;
     default:
       return NO;

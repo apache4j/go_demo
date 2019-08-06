@@ -1040,6 +1040,22 @@ public final class TexasPokerHttpClub {
      * </pre>
      */
     CREDIT_MSG_TYPE_LEAGUE_OFC_DRAW(27, 28),
+    /**
+     * <code>CREDIT_MSG_TYPE_BULL_DISPATCH = 29;</code>
+     *
+     * <pre>
+     *牛牛再分配 
+     * </pre>
+     */
+    CREDIT_MSG_TYPE_BULL_DISPATCH(28, 29),
+    /**
+     * <code>CREDIT_MSG_TYPE_LEAGUE_BULL_DRAW = 30;</code>
+     *
+     * <pre>
+     *牛牛联盟抽水 
+     * </pre>
+     */
+    CREDIT_MSG_TYPE_LEAGUE_BULL_DRAW(29, 30),
     ;
 
     /**
@@ -1266,6 +1282,22 @@ public final class TexasPokerHttpClub {
      * </pre>
      */
     public static final int CREDIT_MSG_TYPE_LEAGUE_OFC_DRAW_VALUE = 28;
+    /**
+     * <code>CREDIT_MSG_TYPE_BULL_DISPATCH = 29;</code>
+     *
+     * <pre>
+     *牛牛再分配 
+     * </pre>
+     */
+    public static final int CREDIT_MSG_TYPE_BULL_DISPATCH_VALUE = 29;
+    /**
+     * <code>CREDIT_MSG_TYPE_LEAGUE_BULL_DRAW = 30;</code>
+     *
+     * <pre>
+     *牛牛联盟抽水 
+     * </pre>
+     */
+    public static final int CREDIT_MSG_TYPE_LEAGUE_BULL_DRAW_VALUE = 30;
 
 
     public final int getNumber() { return value; }
@@ -1300,6 +1332,8 @@ public final class TexasPokerHttpClub {
         case 26: return CREDIT_MSG_TYPE_FLOPLOTTO_DISPATCH;
         case 27: return CREDIT_MSG_TYPE_OFC_DISPATCH;
         case 28: return CREDIT_MSG_TYPE_LEAGUE_OFC_DRAW;
+        case 29: return CREDIT_MSG_TYPE_BULL_DISPATCH;
+        case 30: return CREDIT_MSG_TYPE_LEAGUE_BULL_DRAW;
         default: return null;
       }
     }
@@ -93884,7 +93918,7 @@ public final class TexasPokerHttpClub {
       "N\020\001\022 \n\034CLUB_SELLING_ITEM_POPULARITY\020\002*o\n" +
       "\023APPLY_CREDIT_STATUS\022\036\n\032APPLY_CREDIT_STA" +
       "TUS_BUYING\020\001\022\032\n\026APPLY_CREDIT_STATUS_OK\020\002" +
-      "\022\034\n\030APPLY_CREDIT_STATUS_DENY\020\003*\370\007\n\017CREDI" +
+      "\022\034\n\030APPLY_CREDIT_STATUS_DENY\020\003*\301\010\n\017CREDI" +
       "T_MSG_TYPE\022\031\n\025CREDIT_MSG_TYPE_COUNT\020\001\022\030\n",
       "\024CREDIT_MSG_TYPE_DRAW\020\002\022#\n\037CREDIT_MSG_TY" +
       "PE_LEAGUE_DISPATCH\020\003\022\031\n\025CREDIT_MSG_TYPE_" +
@@ -93910,8 +93944,10 @@ public final class TexasPokerHttpClub {
       "E_USER_FLOPLOTTO\020\031\022&\n\"CREDIT_MSG_TYPE_FL" +
       "OPLOTTO_DISPATCH\020\032\022 \n\034CREDIT_MSG_TYPE_OF" +
       "C_DISPATCH\020\033\022#\n\037CREDIT_MSG_TYPE_LEAGUE_O" +
-      "FC_DRAW\020\034B+\n\025com.texaspoker.momentB\022Texa" +
-      "sPokerHttpClub"
+      "FC_DRAW\020\034\022!\n\035CREDIT_MSG_TYPE_BULL_DISPAT" +
+      "CH\020\035\022$\n CREDIT_MSG_TYPE_LEAGUE_BULL_DRAW" +
+      "\020\036B+\n\025com.texaspoker.momentB\022TexasPokerH" +
+      "ttpClub"
     };
     com.google.protobuf.Descriptors.FileDescriptor.InternalDescriptorAssigner assigner =
         new com.google.protobuf.Descriptors.FileDescriptor.    InternalDescriptorAssigner() {

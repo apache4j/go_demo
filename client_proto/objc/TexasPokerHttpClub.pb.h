@@ -1241,6 +1241,8 @@ typedef enum {
   CREDIT_MSG_TYPECreditMsgTypeFloplottoDispatch = 26,
   CREDIT_MSG_TYPECreditMsgTypeOfcDispatch = 27,
   CREDIT_MSG_TYPECreditMsgTypeLeagueOfcDraw = 28,
+  CREDIT_MSG_TYPECreditMsgTypeBullDispatch = 29,
+  CREDIT_MSG_TYPECreditMsgTypeLeagueBullDraw = 30,
 } CREDIT_MSG_TYPE;
 
 BOOL CREDIT_MSG_TYPEIsValidValue(CREDIT_MSG_TYPE value);
