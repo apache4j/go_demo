@@ -746,6 +746,8 @@ enum CREDIT_MSG_TYPE
     CREDIT_MSG_TYPE_FLOPLOTTO_DISPATCH =26;         //野保险再分配     
     CREDIT_MSG_TYPE_OFC_DISPATCH =27;               //大菠萝再分配 
     CREDIT_MSG_TYPE_LEAGUE_OFC_DRAW =28;            //大菠萝联盟抽水 
+    CREDIT_MSG_TYPE_BULL_DISPATCH =29;               //牛牛再分配 
+    CREDIT_MSG_TYPE_LEAGUE_BULL_DRAW =30;            //牛牛联盟抽水 
 };
 //联盟币变化记录
 message CreditMsgData 
