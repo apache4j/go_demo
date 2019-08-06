@@ -1013,7 +1013,7 @@ message BullDispatchRequest{
 }
 message BullDispatchResponse{
     required int32 iErrorCode = 1;                                    //成功码 0成功
-    repeated CrbDispathInfo stCrbInfos = 2;
+    repeated DrawUserCreditInfo vDrawUserCreditInfos = 2;
 }
 
 
