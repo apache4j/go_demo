@@ -1004,11 +1004,12 @@ message CowBoyDispatchResponse{
     repeated CrbDispathInfo stCrbInfos = 2;
 }
 
+
 message BullDispatchRequest{
     optional int64 lLeagueID= 1;
     optional int64 lRoomID= 2;
     optional string sRoomName = 3;
-    repeated CrbDispathInfo stCrbInfos = 4;
+    repeated DrawUserCreditInfo vDrawUserCreditInfos= 4;             //底池抽水模型
 }
 message BullDispatchResponse{
     required int32 iErrorCode = 1;                                    //成功码 0成功
