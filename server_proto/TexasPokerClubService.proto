@@ -1305,7 +1305,8 @@ message PotDrawCreditResponse{
 //设置底池抽水联盟总比例(默认比例)
 message SetLeaguePotDispatchRequest{
     required int64 lLeagueID =1; 
-    optional double dClubBackNum =2;                                    
+    optional double dClubBackNum =2;   
+    optional int32 iGameType = 3;                                     //默认0为德州  游戏类型                                 
 }
 message SetLeaguePotDispatchResponse{
     required int32 iErrorCode = 1;                                    //成功码 0成功          
@@ -1317,7 +1318,8 @@ message SetLeaguePotDispatchByClubRequest{
     required int64 lLeagueID =1; 
     optional int64 lClubID = 2;
     optional double dClubBackNum =3;
-    optional int32  iType = 4;                                        //0单独设置  1随联盟默认设置  (默认值 99999999900)                                  
+    optional int32  iType = 4;                                        //0单独设置  1随联盟默认设置  (默认值 99999999900)  
+    optional int32  iGameType = 5;                                    //0默认为德州游戏     14 牛牛                            
 }
 message SetLeaguePotDispatchByClubResponse{
     required int32 iErrorCode = 1;                                    //成功码 0成功          
