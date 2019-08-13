@@ -74,6 +74,7 @@ BOOL LEAGUE_MESSAGE_TYPEIsValidValue(LEAGUE_MESSAGE_TYPE value) {
 @property SInt64 lOfcWinBackNum;
 @property SInt64 lOfcLoseBackNum;
 @property SInt32 iLevel;
+@property SInt64 lBullPotBackNum;
 @end
 
 @implementation LeagueBaseInfo
@@ -225,6 +226,13 @@ BOOL LEAGUE_MESSAGE_TYPEIsValidValue(LEAGUE_MESSAGE_TYPE value) {
   hasILevel_ = !!value_;
 }
 @synthesize iLevel;
+- (BOOL) hasLBullPotBackNum {
+  return !!hasLBullPotBackNum_;
+}
+- (void) setHasLBullPotBackNum:(BOOL) value_ {
+  hasLBullPotBackNum_ = !!value_;
+}
+@synthesize lBullPotBackNum;
 - (id) init {
   if ((self = [super init])) {
     self.lLeagueId = 0L;
@@ -248,6 +256,7 @@ BOOL LEAGUE_MESSAGE_TYPEIsValidValue(LEAGUE_MESSAGE_TYPE value) {
     self.lOfcWinBackNum = 0L;
     self.lOfcLoseBackNum = 0L;
     self.iLevel = 0;
+    self.lBullPotBackNum = 0L;
   }
   return self;
 }
@@ -339,6 +348,9 @@ static LeagueBaseInfo* defaultLeagueBaseInfoInstance = nil;
   if (self.hasILevel) {
     [output writeInt32:21 value:self.iLevel];
   }
+  if (self.hasLBullPotBackNum) {
+    [output writeInt64:22 value:self.lBullPotBackNum];
+  }
   [self.unknownFields writeToCodedOutputStream:output];
 }
 - (SInt32) serializedSize {
@@ -410,6 +422,9 @@ static LeagueBaseInfo* defaultLeagueBaseInfoInstance = nil;
   }
   if (self.hasILevel) {
     size_ += computeInt32Size(21, self.iLevel);
+  }
+  if (self.hasLBullPotBackNum) {
+    size_ += computeInt64Size(22, self.lBullPotBackNum);
   }
   size_ += self.unknownFields.serializedSize;
   memoizedSerializedSize = size_;
@@ -509,6 +524,9 @@ static LeagueBaseInfo* defaultLeagueBaseInfoInstance = nil;
   if (self.hasILevel) {
     [output appendFormat:@"%@%@: %@\n", indent, @"iLevel", [NSNumber numberWithInteger:self.iLevel]];
   }
+  if (self.hasLBullPotBackNum) {
+    [output appendFormat:@"%@%@: %@\n", indent, @"lBullPotBackNum", [NSNumber numberWithLongLong:self.lBullPotBackNum]];
+  }
   [self.unknownFields writeDescriptionTo:output withIndent:indent];
 }
 - (BOOL) isEqual:(id)other {
@@ -562,6 +580,8 @@ static LeagueBaseInfo* defaultLeagueBaseInfoInstance = nil;
       (!self.hasLOfcLoseBackNum || self.lOfcLoseBackNum == otherMessage.lOfcLoseBackNum) &&
       self.hasILevel == otherMessage.hasILevel &&
       (!self.hasILevel || self.iLevel == otherMessage.iLevel) &&
+      self.hasLBullPotBackNum == otherMessage.hasLBullPotBackNum &&
+      (!self.hasLBullPotBackNum || self.lBullPotBackNum == otherMessage.lBullPotBackNum) &&
       (self.unknownFields == otherMessage.unknownFields || (self.unknownFields != nil && [self.unknownFields isEqual:otherMessage.unknownFields]));
 }
 - (NSUInteger) hash {
@@ -628,6 +648,9 @@ static LeagueBaseInfo* defaultLeagueBaseInfoInstance = nil;
   }
   if (self.hasILevel) {
     hashCode = hashCode * 31 + [[NSNumber numberWithInteger:self.iLevel] hash];
+  }
+  if (self.hasLBullPotBackNum) {
+    hashCode = hashCode * 31 + [[NSNumber numberWithLongLong:self.lBullPotBackNum] hash];
   }
   hashCode = hashCode * 31 + [self.unknownFields hash];
   return hashCode;
@@ -735,6 +758,9 @@ static LeagueBaseInfo* defaultLeagueBaseInfoInstance = nil;
   if (other.hasILevel) {
     [self setILevel:other.iLevel];
   }
+  if (other.hasLBullPotBackNum) {
+    [self setLBullPotBackNum:other.lBullPotBackNum];
+  }
   [self mergeUnknownFields:other.unknownFields];
   return self;
 }
@@ -838,6 +864,10 @@ static LeagueBaseInfo* defaultLeagueBaseInfoInstance = nil;
       }
       case 168: {
         [self setILevel:[input readInt32]];
+        break;
+      }
+      case 176: {
+        [self setLBullPotBackNum:[input readInt64]];
         break;
       }
     }
@@ -1177,6 +1207,22 @@ static LeagueBaseInfo* defaultLeagueBaseInfoInstance = nil;
 - (LeagueBaseInfoBuilder*) clearILevel {
   result.hasILevel = NO;
   result.iLevel = 0;
+  return self;
+}
+- (BOOL) hasLBullPotBackNum {
+  return result.hasLBullPotBackNum;
+}
+- (SInt64) lBullPotBackNum {
+  return result.lBullPotBackNum;
+}
+- (LeagueBaseInfoBuilder*) setLBullPotBackNum:(SInt64) value {
+  result.hasLBullPotBackNum = YES;
+  result.lBullPotBackNum = value;
+  return self;
+}
+- (LeagueBaseInfoBuilder*) clearLBullPotBackNum {
+  result.hasLBullPotBackNum = NO;
+  result.lBullPotBackNum = 0L;
   return self;
 }
 @end

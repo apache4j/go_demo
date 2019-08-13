@@ -131,6 +131,50 @@ message GetAllPlayerUuidsByRoomIdResponse{
     repeated int64 vUuids = 2;                                      // 玩家UUID
 }
 
+//站起锁水，玩家站起时调用，游戏服仅仅调用
+message StandUpToBullBillRequest{
+    required int64 uuid = 1;
+    required int64 lGameRoomID= 2;
+    optional int64 lBetStacks=3;                         //该手玩家下注值
+    optional int64 lHandId=4;                            //房间当前手术id
+    optional GAME_ROOM_TYPE eGameType=5;                 //房间类型
+    optional string sRoomName=6;
+    optional string msgKey = 7 ;                         //消息id 游戏服传入
+};
+message StandUpToBullBillResponse{
+    required int32 iErrorCode = 1;
+};
+
+//坐下返水，玩家坐下时调用，游戏服仅仅调用
+message SitDownToBullBillRequest{
+    required int64 uuid = 1;
+    required int64 lGameRoomID= 2;
+    optional int64 lHandId = 3;
+    optional GAME_ROOM_TYPE eGameType=4;                 //房间类型
+    optional string sRoomName=5;
+    optional string msgKey = 6 ;                         //消息id 游戏服传入
+};
+message SitDownToBullBillResponse{
+    required ERROR_CODE_TYPE eErrorCode = 1;             //错误码
+};
+
+//牛牛底池抽水授信接口，牌局结局记录玩家抽水
+//玩家底池抽水结构体
+message UserBullPotDrawInfo{
+    required int64 uuid= 1;
+    required int64 lGameRoomID= 2;
+    optional int64 lDrawNum=3;                                 //抽水值
+    optional int64 lPotContribution=4;                         //玩家底池抽水贡献值(合计 计算原始战记用)
+}
+message SetBullPotDrawCreditRequest{
+    optional int64 lGameRoomID= 1;
+    repeated UserBullPotDrawInfo vUserPotDrawInfos= 2;
+}
+
+message SetBullPotDrawCreditResponse{
+    required int32 iErrorCode = 1;                                    //成功码 0成功
+}
+
 service BullBillService {
     rpc getBullRoomInfo(GetBullRoomInfoRequest) returns (GetBullRoomInfoResponse);                                          // 拉取进行中的牌局信息 不包含来源俱乐部相关信息
     rpc getBullRoomBaseInfo(GetBullRoomBaseInfoRequest) returns (GetBullRoomBaseInfoResponse);                              // 拉取进行中的牌局信息 完整信息
@@ -148,6 +192,11 @@ service BullBillService {
 
     rpc loadBillIDsByUuid(LoadBullBillIDsByUuidRequest) returns (LoadBullBillIDsByUuidResponse);
     rpc getAllPlayerUuidsByRoomId (GetAllPlayerUuidsByRoomIdRequest) returns (GetAllPlayerUuidsByRoomIdResponse);        // 获取房间内 所有参与过牌局的玩家的uuid
+    // 牛牛授信牌局抽水相关
+    rpc setBullPotDrawCredit(SetBullPotDrawCreditRequest) returns (SetBullPotDrawCreditResponse);
+    rpc standUpToBill(StandUpToBullBillRequest) returns (StandUpToBullBillResponse);
+    rpc sitDownToBill(SitDownToBullBillRequest) returns (SitDownToBullBillResponse);
+
 };
 
 option java_generic_services = true;
