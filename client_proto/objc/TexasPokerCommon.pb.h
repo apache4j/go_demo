@@ -4303,7 +4303,6 @@ BOOL POKER_PATTERN_TYPEIsValidValue(POKER_PATTERN_TYPE value);
   BOOL hasBCredit_:1;
   BOOL hasISeatFeeRate_:1;
   BOOL hasBRecommend_:1;
-  BOOL hasIPotDrawFee_:1;
   BOOL hasSSyncedLeagueName_:1;
   BOOL hasSFromClubName_:1;
   BOOL hasSFromClubUrl_:1;
@@ -4341,7 +4340,6 @@ BOOL POKER_PATTERN_TYPEIsValidValue(POKER_PATTERN_TYPE value);
   SInt32 bCredit;
   SInt32 iSeatFeeRate;
   SInt32 bRecommend;
-  SInt32 iPotDrawFee;
   NSString* sSyncedLeagueName;
   NSString* sFromClubName;
   NSString* sFromClubUrl;
@@ -4389,7 +4387,6 @@ BOOL POKER_PATTERN_TYPEIsValidValue(POKER_PATTERN_TYPE value);
 - (BOOL) hasBCredit;
 - (BOOL) hasISeatFeeRate;
 - (BOOL) hasBRecommend;
-- (BOOL) hasIPotDrawFee;
 @property (readonly) SInt64 lBullGameRoomId;
 @property (readonly) SInt64 lCreateTime;
 @property (readonly) SInt64 lStartTime;
@@ -4427,7 +4424,6 @@ BOOL POKER_PATTERN_TYPEIsValidValue(POKER_PATTERN_TYPE value);
 @property (readonly) SInt32 bCredit;
 @property (readonly) SInt32 iSeatFeeRate;
 @property (readonly) SInt32 bRecommend;
-@property (readonly) SInt32 iPotDrawFee;
 
 + (BullGameRoomBaseInfo*) defaultInstance;
 - (BullGameRoomBaseInfo*) defaultInstance;
@@ -4650,11 +4646,6 @@ BOOL POKER_PATTERN_TYPEIsValidValue(POKER_PATTERN_TYPE value);
 - (SInt32) bRecommend;
 - (BullGameRoomBaseInfoBuilder*) setBRecommend:(SInt32) value;
 - (BullGameRoomBaseInfoBuilder*) clearBRecommend;
-
-- (BOOL) hasIPotDrawFee;
-- (SInt32) iPotDrawFee;
-- (BullGameRoomBaseInfoBuilder*) setIPotDrawFee:(SInt32) value;
-- (BullGameRoomBaseInfoBuilder*) clearIPotDrawFee;
 @end
 
 @interface TicketInfo : PBGeneratedMessage {
@@ -6472,23 +6463,27 @@ BOOL POKER_PATTERN_TYPEIsValidValue(POKER_PATTERN_TYPE value);
 
 @interface CrbNewSetting : PBGeneratedMessage {
 @private
-  BOOL hasLMinBets_:1;
-  BOOL hasLMaxBets_:1;
+  BOOL hasLLowerBets_:1;
+  BOOL hasLUpperBets_:1;
+  BOOL hasLBetLimit_:1;
   BOOL hasIMinDealerBuyin_:1;
   BOOL hasIMinPlayerBuyin_:1;
-  SInt64 lMinBets;
-  SInt64 lMaxBets;
+  SInt64 lLowerBets;
+  SInt64 lUpperBets;
+  SInt64 lBetLimit;
   SInt32 iMinDealerBuyin;
   SInt32 iMinPlayerBuyin;
 }
-- (BOOL) hasLMinBets;
-- (BOOL) hasLMaxBets;
+- (BOOL) hasLLowerBets;
+- (BOOL) hasLUpperBets;
 - (BOOL) hasIMinDealerBuyin;
 - (BOOL) hasIMinPlayerBuyin;
-@property (readonly) SInt64 lMinBets;
-@property (readonly) SInt64 lMaxBets;
+- (BOOL) hasLBetLimit;
+@property (readonly) SInt64 lLowerBets;
+@property (readonly) SInt64 lUpperBets;
 @property (readonly) SInt32 iMinDealerBuyin;
 @property (readonly) SInt32 iMinPlayerBuyin;
+@property (readonly) SInt64 lBetLimit;
 
 + (CrbNewSetting*) defaultInstance;
 - (CrbNewSetting*) defaultInstance;
@@ -6525,15 +6520,15 @@ BOOL POKER_PATTERN_TYPEIsValidValue(POKER_PATTERN_TYPE value);
 - (CrbNewSettingBuilder*) mergeFromCodedInputStream:(PBCodedInputStream*) input;
 - (CrbNewSettingBuilder*) mergeFromCodedInputStream:(PBCodedInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
 
-- (BOOL) hasLMinBets;
-- (SInt64) lMinBets;
-- (CrbNewSettingBuilder*) setLMinBets:(SInt64) value;
-- (CrbNewSettingBuilder*) clearLMinBets;
+- (BOOL) hasLLowerBets;
+- (SInt64) lLowerBets;
+- (CrbNewSettingBuilder*) setLLowerBets:(SInt64) value;
+- (CrbNewSettingBuilder*) clearLLowerBets;
 
-- (BOOL) hasLMaxBets;
-- (SInt64) lMaxBets;
-- (CrbNewSettingBuilder*) setLMaxBets:(SInt64) value;
-- (CrbNewSettingBuilder*) clearLMaxBets;
+- (BOOL) hasLUpperBets;
+- (SInt64) lUpperBets;
+- (CrbNewSettingBuilder*) setLUpperBets:(SInt64) value;
+- (CrbNewSettingBuilder*) clearLUpperBets;
 
 - (BOOL) hasIMinDealerBuyin;
 - (SInt32) iMinDealerBuyin;
@@ -6544,6 +6539,11 @@ BOOL POKER_PATTERN_TYPEIsValidValue(POKER_PATTERN_TYPE value);
 - (SInt32) iMinPlayerBuyin;
 - (CrbNewSettingBuilder*) setIMinPlayerBuyin:(SInt32) value;
 - (CrbNewSettingBuilder*) clearIMinPlayerBuyin;
+
+- (BOOL) hasLBetLimit;
+- (SInt64) lBetLimit;
+- (CrbNewSettingBuilder*) setLBetLimit:(SInt64) value;
+- (CrbNewSettingBuilder*) clearLBetLimit;
 @end
 
 
