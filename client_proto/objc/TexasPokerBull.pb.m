@@ -6338,6 +6338,7 @@ static SCGetMyQuickBullGameRoomRsp* defaultSCGetMyQuickBullGameRoomRspInstance =
 @property SInt64 lSyncedLeagueId;
 @property CREATE_ROOM_TYPE eCreateRoomType;
 @property SInt32 iPushBetMultiple;
+@property SInt32 iPotDrawFee;
 @end
 
 @implementation CSCreateBullGameRoom
@@ -6468,6 +6469,13 @@ static SCGetMyQuickBullGameRoomRsp* defaultSCGetMyQuickBullGameRoomRspInstance =
   hasIPushBetMultiple_ = !!value_;
 }
 @synthesize iPushBetMultiple;
+- (BOOL) hasIPotDrawFee {
+  return !!hasIPotDrawFee_;
+}
+- (void) setHasIPotDrawFee:(BOOL) value_ {
+  hasIPotDrawFee_ = !!value_;
+}
+@synthesize iPotDrawFee;
 - (id) init {
   if ((self = [super init])) {
     self.uuid = 0L;
@@ -6488,6 +6496,7 @@ static SCGetMyQuickBullGameRoomRsp* defaultSCGetMyQuickBullGameRoomRspInstance =
     self.lSyncedLeagueId = 0L;
     self.eCreateRoomType = CREATE_ROOM_TYPECahtRoom;
     self.iPushBetMultiple = 0;
+    self.iPotDrawFee = 0;
   }
   return self;
 }
@@ -6567,6 +6576,9 @@ static CSCreateBullGameRoom* defaultCSCreateBullGameRoomInstance = nil;
   if (self.hasIPushBetMultiple) {
     [output writeInt32:18 value:self.iPushBetMultiple];
   }
+  if (self.hasIPotDrawFee) {
+    [output writeInt32:19 value:self.iPotDrawFee];
+  }
   [self.unknownFields writeToCodedOutputStream:output];
 }
 - (SInt32) serializedSize {
@@ -6629,6 +6641,9 @@ static CSCreateBullGameRoom* defaultCSCreateBullGameRoomInstance = nil;
   }
   if (self.hasIPushBetMultiple) {
     size_ += computeInt32Size(18, self.iPushBetMultiple);
+  }
+  if (self.hasIPotDrawFee) {
+    size_ += computeInt32Size(19, self.iPotDrawFee);
   }
   size_ += self.unknownFields.serializedSize;
   memoizedSerializedSize = size_;
@@ -6719,6 +6734,9 @@ static CSCreateBullGameRoom* defaultCSCreateBullGameRoomInstance = nil;
   if (self.hasIPushBetMultiple) {
     [output appendFormat:@"%@%@: %@\n", indent, @"iPushBetMultiple", [NSNumber numberWithInteger:self.iPushBetMultiple]];
   }
+  if (self.hasIPotDrawFee) {
+    [output appendFormat:@"%@%@: %@\n", indent, @"iPotDrawFee", [NSNumber numberWithInteger:self.iPotDrawFee]];
+  }
   [self.unknownFields writeDescriptionTo:output withIndent:indent];
 }
 - (BOOL) isEqual:(id)other {
@@ -6766,6 +6784,8 @@ static CSCreateBullGameRoom* defaultCSCreateBullGameRoomInstance = nil;
       (!self.hasECreateRoomType || self.eCreateRoomType == otherMessage.eCreateRoomType) &&
       self.hasIPushBetMultiple == otherMessage.hasIPushBetMultiple &&
       (!self.hasIPushBetMultiple || self.iPushBetMultiple == otherMessage.iPushBetMultiple) &&
+      self.hasIPotDrawFee == otherMessage.hasIPotDrawFee &&
+      (!self.hasIPotDrawFee || self.iPotDrawFee == otherMessage.iPotDrawFee) &&
       (self.unknownFields == otherMessage.unknownFields || (self.unknownFields != nil && [self.unknownFields isEqual:otherMessage.unknownFields]));
 }
 - (NSUInteger) hash {
@@ -6823,6 +6843,9 @@ static CSCreateBullGameRoom* defaultCSCreateBullGameRoomInstance = nil;
   }
   if (self.hasIPushBetMultiple) {
     hashCode = hashCode * 31 + [[NSNumber numberWithInteger:self.iPushBetMultiple] hash];
+  }
+  if (self.hasIPotDrawFee) {
+    hashCode = hashCode * 31 + [[NSNumber numberWithInteger:self.iPotDrawFee] hash];
   }
   hashCode = hashCode * 31 + [self.unknownFields hash];
   return hashCode;
@@ -6920,6 +6943,9 @@ static CSCreateBullGameRoom* defaultCSCreateBullGameRoomInstance = nil;
   }
   if (other.hasIPushBetMultiple) {
     [self setIPushBetMultiple:other.iPushBetMultiple];
+  }
+  if (other.hasIPotDrawFee) {
+    [self setIPotDrawFee:other.iPotDrawFee];
   }
   [self mergeUnknownFields:other.unknownFields];
   return self;
@@ -7022,6 +7048,10 @@ static CSCreateBullGameRoom* defaultCSCreateBullGameRoomInstance = nil;
       }
       case 144: {
         [self setIPushBetMultiple:[input readInt32]];
+        break;
+      }
+      case 152: {
+        [self setIPotDrawFee:[input readInt32]];
         break;
       }
     }
@@ -7313,6 +7343,22 @@ static CSCreateBullGameRoom* defaultCSCreateBullGameRoomInstance = nil;
 - (CSCreateBullGameRoomBuilder*) clearIPushBetMultiple {
   result.hasIPushBetMultiple = NO;
   result.iPushBetMultiple = 0;
+  return self;
+}
+- (BOOL) hasIPotDrawFee {
+  return result.hasIPotDrawFee;
+}
+- (SInt32) iPotDrawFee {
+  return result.iPotDrawFee;
+}
+- (CSCreateBullGameRoomBuilder*) setIPotDrawFee:(SInt32) value {
+  result.hasIPotDrawFee = YES;
+  result.iPotDrawFee = value;
+  return self;
+}
+- (CSCreateBullGameRoomBuilder*) clearIPotDrawFee {
+  result.hasIPotDrawFee = NO;
+  result.iPotDrawFee = 0;
   return self;
 }
 @end

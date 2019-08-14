@@ -2360,6 +2360,7 @@ BOOL BULL_GAME_ACT_TYPEIsValidValue(BULL_GAME_ACT_TYPE value);
   BOOL hasBIpLimit_:1;
   BOOL hasBGpsLimit_:1;
   BOOL hasIPushBetMultiple_:1;
+  BOOL hasIPotDrawFee_:1;
   BOOL hasSRoomName_:1;
   BOOL hasEBullProgressiveMode_:1;
   BOOL hasECreateRoomType_:1;
@@ -2378,6 +2379,7 @@ BOOL BULL_GAME_ACT_TYPEIsValidValue(BULL_GAME_ACT_TYPE value);
   SInt32 bIpLimit;
   SInt32 bGpsLimit;
   SInt32 iPushBetMultiple;
+  SInt32 iPotDrawFee;
   NSString* sRoomName;
   BULL_PROGRESSIVE_MODE eBullProgressiveMode;
   CREATE_ROOM_TYPE eCreateRoomType;
@@ -2400,6 +2402,7 @@ BOOL BULL_GAME_ACT_TYPEIsValidValue(BULL_GAME_ACT_TYPE value);
 - (BOOL) hasLSyncedLeagueId;
 - (BOOL) hasECreateRoomType;
 - (BOOL) hasIPushBetMultiple;
+- (BOOL) hasIPotDrawFee;
 @property (readonly) SInt64 uuid;
 @property (readonly, strong) NSString* sRoomName;
 @property (readonly) SInt64 lChatRoomId;
@@ -2418,6 +2421,7 @@ BOOL BULL_GAME_ACT_TYPEIsValidValue(BULL_GAME_ACT_TYPE value);
 @property (readonly) SInt64 lSyncedLeagueId;
 @property (readonly) CREATE_ROOM_TYPE eCreateRoomType;
 @property (readonly) SInt32 iPushBetMultiple;
+@property (readonly) SInt32 iPotDrawFee;
 
 + (CSCreateBullGameRoom*) defaultInstance;
 - (CSCreateBullGameRoom*) defaultInstance;
@@ -2543,6 +2547,11 @@ BOOL BULL_GAME_ACT_TYPEIsValidValue(BULL_GAME_ACT_TYPE value);
 - (SInt32) iPushBetMultiple;
 - (CSCreateBullGameRoomBuilder*) setIPushBetMultiple:(SInt32) value;
 - (CSCreateBullGameRoomBuilder*) clearIPushBetMultiple;
+
+- (BOOL) hasIPotDrawFee;
+- (SInt32) iPotDrawFee;
+- (CSCreateBullGameRoomBuilder*) setIPotDrawFee:(SInt32) value;
+- (CSCreateBullGameRoomBuilder*) clearIPotDrawFee;
 @end
 
 @interface SCCreateBullGameRoomRsp : PBGeneratedMessage {

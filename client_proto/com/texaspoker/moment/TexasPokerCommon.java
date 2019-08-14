@@ -5929,7 +5929,7 @@ public final class TexasPokerCommon {
      * <code>optional int32 iType = 6;</code>
      *
      * <pre>
-     *Banner的类型，0是默认普通，1是春节数据分享
+     *Banner的类型，0是默认普通，1是春节数据分享，2是分享到外部浏览器（20190814添加）
      * </pre>
      */
     boolean hasIType();
@@ -5937,7 +5937,7 @@ public final class TexasPokerCommon {
      * <code>optional int32 iType = 6;</code>
      *
      * <pre>
-     *Banner的类型，0是默认普通，1是春节数据分享
+     *Banner的类型，0是默认普通，1是春节数据分享，2是分享到外部浏览器（20190814添加）
      * </pre>
      */
     int getIType();
@@ -6317,7 +6317,7 @@ public final class TexasPokerCommon {
      * <code>optional int32 iType = 6;</code>
      *
      * <pre>
-     *Banner的类型，0是默认普通，1是春节数据分享
+     *Banner的类型，0是默认普通，1是春节数据分享，2是分享到外部浏览器（20190814添加）
      * </pre>
      */
     public boolean hasIType() {
@@ -6327,7 +6327,7 @@ public final class TexasPokerCommon {
      * <code>optional int32 iType = 6;</code>
      *
      * <pre>
-     *Banner的类型，0是默认普通，1是春节数据分享
+     *Banner的类型，0是默认普通，1是春节数据分享，2是分享到外部浏览器（20190814添加）
      * </pre>
      */
     public int getIType() {
@@ -7129,7 +7129,7 @@ public final class TexasPokerCommon {
        * <code>optional int32 iType = 6;</code>
        *
        * <pre>
-       *Banner的类型，0是默认普通，1是春节数据分享
+       *Banner的类型，0是默认普通，1是春节数据分享，2是分享到外部浏览器（20190814添加）
        * </pre>
        */
       public boolean hasIType() {
@@ -7139,7 +7139,7 @@ public final class TexasPokerCommon {
        * <code>optional int32 iType = 6;</code>
        *
        * <pre>
-       *Banner的类型，0是默认普通，1是春节数据分享
+       *Banner的类型，0是默认普通，1是春节数据分享，2是分享到外部浏览器（20190814添加）
        * </pre>
        */
       public int getIType() {
@@ -7149,7 +7149,7 @@ public final class TexasPokerCommon {
        * <code>optional int32 iType = 6;</code>
        *
        * <pre>
-       *Banner的类型，0是默认普通，1是春节数据分享
+       *Banner的类型，0是默认普通，1是春节数据分享，2是分享到外部浏览器（20190814添加）
        * </pre>
        */
       public Builder setIType(int value) {
@@ -7162,7 +7162,7 @@ public final class TexasPokerCommon {
        * <code>optional int32 iType = 6;</code>
        *
        * <pre>
-       *Banner的类型，0是默认普通，1是春节数据分享
+       *Banner的类型，0是默认普通，1是春节数据分享，2是分享到外部浏览器（20190814添加）
        * </pre>
        */
       public Builder clearIType() {
