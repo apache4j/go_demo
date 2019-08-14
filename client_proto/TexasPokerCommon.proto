@@ -756,7 +756,6 @@ message BullGameRoomBaseInfo {
     optional int32 bCredit=35;                                  // 默认为0,非授信牌局 1授信牌局
     optional int32 iSeatFeeRate=36;                             // 座位消耗 10000倍,收10%手续费，则传值1000
     optional int32 bRecommend=37;                               // 推荐标示 0 关闭 1开启
-    optional int32 iPotDrawFee = 38;                            // 底池抽水费率，服务费列表，10000倍
 };
 
 // BULL房间游戏模式
@@ -1026,10 +1025,11 @@ message CrbGameRoomSetting {
 
 
 message CrbNewSetting{
-    optional int64 lMinBets = 1;                 //区间 最小下注
-    optional int64 lMaxBets = 2;                 //区间 最大下注 
+    optional int64 lLowerBets = 1;               //区间 最小下注
+    optional int64 lUpperBets = 2;               //区间 最大下注 
     optional int32 iMinDealerBuyin = 3;          //庄家最小带入 
-    optional int32 iMinPlayerBuyin = 4;          //玩家最小带入      
+    optional int32 iMinPlayerBuyin = 4;          //玩家最小带入  
+    optional int64 lBetLimit = 5;                //下注上限     
 }
 
 

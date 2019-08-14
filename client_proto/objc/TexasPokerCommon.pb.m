@@ -30328,28 +30328,29 @@ static CrbGameRoomSetting* defaultCrbGameRoomSettingInstance = nil;
 @end
 
 @interface CrbNewSetting ()
-@property SInt64 lMinBets;
-@property SInt64 lMaxBets;
+@property SInt64 lLowerBets;
+@property SInt64 lUpperBets;
 @property SInt32 iMinDealerBuyin;
 @property SInt32 iMinPlayerBuyin;
+@property SInt64 lBetLimit;
 @end
 
 @implementation CrbNewSetting
 
-- (BOOL) hasLMinBets {
-  return !!hasLMinBets_;
+- (BOOL) hasLLowerBets {
+  return !!hasLLowerBets_;
 }
-- (void) setHasLMinBets:(BOOL) value_ {
-  hasLMinBets_ = !!value_;
+- (void) setHasLLowerBets:(BOOL) value_ {
+  hasLLowerBets_ = !!value_;
 }
-@synthesize lMinBets;
-- (BOOL) hasLMaxBets {
-  return !!hasLMaxBets_;
+@synthesize lLowerBets;
+- (BOOL) hasLUpperBets {
+  return !!hasLUpperBets_;
 }
-- (void) setHasLMaxBets:(BOOL) value_ {
-  hasLMaxBets_ = !!value_;
+- (void) setHasLUpperBets:(BOOL) value_ {
+  hasLUpperBets_ = !!value_;
 }
-@synthesize lMaxBets;
+@synthesize lUpperBets;
 - (BOOL) hasIMinDealerBuyin {
   return !!hasIMinDealerBuyin_;
 }
@@ -30364,12 +30365,20 @@ static CrbGameRoomSetting* defaultCrbGameRoomSettingInstance = nil;
   hasIMinPlayerBuyin_ = !!value_;
 }
 @synthesize iMinPlayerBuyin;
+- (BOOL) hasLBetLimit {
+  return !!hasLBetLimit_;
+}
+- (void) setHasLBetLimit:(BOOL) value_ {
+  hasLBetLimit_ = !!value_;
+}
+@synthesize lBetLimit;
 - (id) init {
   if ((self = [super init])) {
-    self.lMinBets = 0L;
-    self.lMaxBets = 0L;
+    self.lLowerBets = 0L;
+    self.lUpperBets = 0L;
     self.iMinDealerBuyin = 0;
     self.iMinPlayerBuyin = 0;
+    self.lBetLimit = 0L;
   }
   return self;
 }
@@ -30389,17 +30398,20 @@ static CrbNewSetting* defaultCrbNewSettingInstance = nil;
   return YES;
 }
 - (void) writeToCodedOutputStream:(PBCodedOutputStream*) output {
-  if (self.hasLMinBets) {
-    [output writeInt64:1 value:self.lMinBets];
+  if (self.hasLLowerBets) {
+    [output writeInt64:1 value:self.lLowerBets];
   }
-  if (self.hasLMaxBets) {
-    [output writeInt64:2 value:self.lMaxBets];
+  if (self.hasLUpperBets) {
+    [output writeInt64:2 value:self.lUpperBets];
   }
   if (self.hasIMinDealerBuyin) {
     [output writeInt32:3 value:self.iMinDealerBuyin];
   }
   if (self.hasIMinPlayerBuyin) {
     [output writeInt32:4 value:self.iMinPlayerBuyin];
+  }
+  if (self.hasLBetLimit) {
+    [output writeInt64:5 value:self.lBetLimit];
   }
   [self.unknownFields writeToCodedOutputStream:output];
 }
@@ -30410,17 +30422,20 @@ static CrbNewSetting* defaultCrbNewSettingInstance = nil;
   }
 
   size_ = 0;
-  if (self.hasLMinBets) {
-    size_ += computeInt64Size(1, self.lMinBets);
+  if (self.hasLLowerBets) {
+    size_ += computeInt64Size(1, self.lLowerBets);
   }
-  if (self.hasLMaxBets) {
-    size_ += computeInt64Size(2, self.lMaxBets);
+  if (self.hasLUpperBets) {
+    size_ += computeInt64Size(2, self.lUpperBets);
   }
   if (self.hasIMinDealerBuyin) {
     size_ += computeInt32Size(3, self.iMinDealerBuyin);
   }
   if (self.hasIMinPlayerBuyin) {
     size_ += computeInt32Size(4, self.iMinPlayerBuyin);
+  }
+  if (self.hasLBetLimit) {
+    size_ += computeInt64Size(5, self.lBetLimit);
   }
   size_ += self.unknownFields.serializedSize;
   memoizedSerializedSize = size_;
@@ -30457,17 +30472,20 @@ static CrbNewSetting* defaultCrbNewSettingInstance = nil;
   return [CrbNewSetting builderWithPrototype:self];
 }
 - (void) writeDescriptionTo:(NSMutableString*) output withIndent:(NSString*) indent {
-  if (self.hasLMinBets) {
-    [output appendFormat:@"%@%@: %@\n", indent, @"lMinBets", [NSNumber numberWithLongLong:self.lMinBets]];
+  if (self.hasLLowerBets) {
+    [output appendFormat:@"%@%@: %@\n", indent, @"lLowerBets", [NSNumber numberWithLongLong:self.lLowerBets]];
   }
-  if (self.hasLMaxBets) {
-    [output appendFormat:@"%@%@: %@\n", indent, @"lMaxBets", [NSNumber numberWithLongLong:self.lMaxBets]];
+  if (self.hasLUpperBets) {
+    [output appendFormat:@"%@%@: %@\n", indent, @"lUpperBets", [NSNumber numberWithLongLong:self.lUpperBets]];
   }
   if (self.hasIMinDealerBuyin) {
     [output appendFormat:@"%@%@: %@\n", indent, @"iMinDealerBuyin", [NSNumber numberWithInteger:self.iMinDealerBuyin]];
   }
   if (self.hasIMinPlayerBuyin) {
     [output appendFormat:@"%@%@: %@\n", indent, @"iMinPlayerBuyin", [NSNumber numberWithInteger:self.iMinPlayerBuyin]];
+  }
+  if (self.hasLBetLimit) {
+    [output appendFormat:@"%@%@: %@\n", indent, @"lBetLimit", [NSNumber numberWithLongLong:self.lBetLimit]];
   }
   [self.unknownFields writeDescriptionTo:output withIndent:indent];
 }
@@ -30480,29 +30498,34 @@ static CrbNewSetting* defaultCrbNewSettingInstance = nil;
   }
   CrbNewSetting *otherMessage = other;
   return
-      self.hasLMinBets == otherMessage.hasLMinBets &&
-      (!self.hasLMinBets || self.lMinBets == otherMessage.lMinBets) &&
-      self.hasLMaxBets == otherMessage.hasLMaxBets &&
-      (!self.hasLMaxBets || self.lMaxBets == otherMessage.lMaxBets) &&
+      self.hasLLowerBets == otherMessage.hasLLowerBets &&
+      (!self.hasLLowerBets || self.lLowerBets == otherMessage.lLowerBets) &&
+      self.hasLUpperBets == otherMessage.hasLUpperBets &&
+      (!self.hasLUpperBets || self.lUpperBets == otherMessage.lUpperBets) &&
       self.hasIMinDealerBuyin == otherMessage.hasIMinDealerBuyin &&
       (!self.hasIMinDealerBuyin || self.iMinDealerBuyin == otherMessage.iMinDealerBuyin) &&
       self.hasIMinPlayerBuyin == otherMessage.hasIMinPlayerBuyin &&
       (!self.hasIMinPlayerBuyin || self.iMinPlayerBuyin == otherMessage.iMinPlayerBuyin) &&
+      self.hasLBetLimit == otherMessage.hasLBetLimit &&
+      (!self.hasLBetLimit || self.lBetLimit == otherMessage.lBetLimit) &&
       (self.unknownFields == otherMessage.unknownFields || (self.unknownFields != nil && [self.unknownFields isEqual:otherMessage.unknownFields]));
 }
 - (NSUInteger) hash {
   __block NSUInteger hashCode = 7;
-  if (self.hasLMinBets) {
-    hashCode = hashCode * 31 + [[NSNumber numberWithLongLong:self.lMinBets] hash];
+  if (self.hasLLowerBets) {
+    hashCode = hashCode * 31 + [[NSNumber numberWithLongLong:self.lLowerBets] hash];
   }
-  if (self.hasLMaxBets) {
-    hashCode = hashCode * 31 + [[NSNumber numberWithLongLong:self.lMaxBets] hash];
+  if (self.hasLUpperBets) {
+    hashCode = hashCode * 31 + [[NSNumber numberWithLongLong:self.lUpperBets] hash];
   }
   if (self.hasIMinDealerBuyin) {
     hashCode = hashCode * 31 + [[NSNumber numberWithInteger:self.iMinDealerBuyin] hash];
   }
   if (self.hasIMinPlayerBuyin) {
     hashCode = hashCode * 31 + [[NSNumber numberWithInteger:self.iMinPlayerBuyin] hash];
+  }
+  if (self.hasLBetLimit) {
+    hashCode = hashCode * 31 + [[NSNumber numberWithLongLong:self.lBetLimit] hash];
   }
   hashCode = hashCode * 31 + [self.unknownFields hash];
   return hashCode;
@@ -30547,17 +30570,20 @@ static CrbNewSetting* defaultCrbNewSettingInstance = nil;
   if (other == [CrbNewSetting defaultInstance]) {
     return self;
   }
-  if (other.hasLMinBets) {
-    [self setLMinBets:other.lMinBets];
+  if (other.hasLLowerBets) {
+    [self setLLowerBets:other.lLowerBets];
   }
-  if (other.hasLMaxBets) {
-    [self setLMaxBets:other.lMaxBets];
+  if (other.hasLUpperBets) {
+    [self setLUpperBets:other.lUpperBets];
   }
   if (other.hasIMinDealerBuyin) {
     [self setIMinDealerBuyin:other.iMinDealerBuyin];
   }
   if (other.hasIMinPlayerBuyin) {
     [self setIMinPlayerBuyin:other.iMinPlayerBuyin];
+  }
+  if (other.hasLBetLimit) {
+    [self setLBetLimit:other.lBetLimit];
   }
   [self mergeUnknownFields:other.unknownFields];
   return self;
@@ -30581,11 +30607,11 @@ static CrbNewSetting* defaultCrbNewSettingInstance = nil;
         break;
       }
       case 8: {
-        [self setLMinBets:[input readInt64]];
+        [self setLLowerBets:[input readInt64]];
         break;
       }
       case 16: {
-        [self setLMaxBets:[input readInt64]];
+        [self setLUpperBets:[input readInt64]];
         break;
       }
       case 24: {
@@ -30596,39 +30622,43 @@ static CrbNewSetting* defaultCrbNewSettingInstance = nil;
         [self setIMinPlayerBuyin:[input readInt32]];
         break;
       }
+      case 40: {
+        [self setLBetLimit:[input readInt64]];
+        break;
+      }
     }
   }
 }
-- (BOOL) hasLMinBets {
-  return result.hasLMinBets;
+- (BOOL) hasLLowerBets {
+  return result.hasLLowerBets;
 }
-- (SInt64) lMinBets {
-  return result.lMinBets;
+- (SInt64) lLowerBets {
+  return result.lLowerBets;
 }
-- (CrbNewSettingBuilder*) setLMinBets:(SInt64) value {
-  result.hasLMinBets = YES;
-  result.lMinBets = value;
+- (CrbNewSettingBuilder*) setLLowerBets:(SInt64) value {
+  result.hasLLowerBets = YES;
+  result.lLowerBets = value;
   return self;
 }
-- (CrbNewSettingBuilder*) clearLMinBets {
-  result.hasLMinBets = NO;
-  result.lMinBets = 0L;
+- (CrbNewSettingBuilder*) clearLLowerBets {
+  result.hasLLowerBets = NO;
+  result.lLowerBets = 0L;
   return self;
 }
-- (BOOL) hasLMaxBets {
-  return result.hasLMaxBets;
+- (BOOL) hasLUpperBets {
+  return result.hasLUpperBets;
 }
-- (SInt64) lMaxBets {
-  return result.lMaxBets;
+- (SInt64) lUpperBets {
+  return result.lUpperBets;
 }
-- (CrbNewSettingBuilder*) setLMaxBets:(SInt64) value {
-  result.hasLMaxBets = YES;
-  result.lMaxBets = value;
+- (CrbNewSettingBuilder*) setLUpperBets:(SInt64) value {
+  result.hasLUpperBets = YES;
+  result.lUpperBets = value;
   return self;
 }
-- (CrbNewSettingBuilder*) clearLMaxBets {
-  result.hasLMaxBets = NO;
-  result.lMaxBets = 0L;
+- (CrbNewSettingBuilder*) clearLUpperBets {
+  result.hasLUpperBets = NO;
+  result.lUpperBets = 0L;
   return self;
 }
 - (BOOL) hasIMinDealerBuyin {
@@ -30661,6 +30691,22 @@ static CrbNewSetting* defaultCrbNewSettingInstance = nil;
 - (CrbNewSettingBuilder*) clearIMinPlayerBuyin {
   result.hasIMinPlayerBuyin = NO;
   result.iMinPlayerBuyin = 0;
+  return self;
+}
+- (BOOL) hasLBetLimit {
+  return result.hasLBetLimit;
+}
+- (SInt64) lBetLimit {
+  return result.lBetLimit;
+}
+- (CrbNewSettingBuilder*) setLBetLimit:(SInt64) value {
+  result.hasLBetLimit = YES;
+  result.lBetLimit = value;
+  return self;
+}
+- (CrbNewSettingBuilder*) clearLBetLimit {
+  result.hasLBetLimit = NO;
+  result.lBetLimit = 0L;
   return self;
 }
 @end
