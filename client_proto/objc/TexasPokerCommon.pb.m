@@ -19417,6 +19417,7 @@ static OfcGameRoomBaseInfo* defaultOfcGameRoomBaseInfoInstance = nil;
 @property SInt32 bCredit;
 @property SInt32 iSeatFeeRate;
 @property SInt32 bRecommend;
+@property SInt32 iPotDrawFee;
 @end
 
 @implementation BullGameRoomBaseInfo
@@ -19680,6 +19681,13 @@ static OfcGameRoomBaseInfo* defaultOfcGameRoomBaseInfoInstance = nil;
   hasBRecommend_ = !!value_;
 }
 @synthesize bRecommend;
+- (BOOL) hasIPotDrawFee {
+  return !!hasIPotDrawFee_;
+}
+- (void) setHasIPotDrawFee:(BOOL) value_ {
+  hasIPotDrawFee_ = !!value_;
+}
+@synthesize iPotDrawFee;
 - (id) init {
   if ((self = [super init])) {
     self.lBullGameRoomId = 0L;
@@ -19719,6 +19727,7 @@ static OfcGameRoomBaseInfo* defaultOfcGameRoomBaseInfoInstance = nil;
     self.bCredit = 0;
     self.iSeatFeeRate = 0;
     self.bRecommend = 0;
+    self.iPotDrawFee = 0;
   }
   return self;
 }
@@ -19866,6 +19875,9 @@ static BullGameRoomBaseInfo* defaultBullGameRoomBaseInfoInstance = nil;
   if (self.hasBRecommend) {
     [output writeInt32:37 value:self.bRecommend];
   }
+  if (self.hasIPotDrawFee) {
+    [output writeInt32:38 value:self.iPotDrawFee];
+  }
   [self.unknownFields writeToCodedOutputStream:output];
 }
 - (SInt32) serializedSize {
@@ -19985,6 +19997,9 @@ static BullGameRoomBaseInfo* defaultBullGameRoomBaseInfoInstance = nil;
   }
   if (self.hasBRecommend) {
     size_ += computeInt32Size(37, self.bRecommend);
+  }
+  if (self.hasIPotDrawFee) {
+    size_ += computeInt32Size(38, self.iPotDrawFee);
   }
   size_ += self.unknownFields.serializedSize;
   memoizedSerializedSize = size_;
@@ -20135,6 +20150,9 @@ static BullGameRoomBaseInfo* defaultBullGameRoomBaseInfoInstance = nil;
   if (self.hasBRecommend) {
     [output appendFormat:@"%@%@: %@\n", indent, @"bRecommend", [NSNumber numberWithInteger:self.bRecommend]];
   }
+  if (self.hasIPotDrawFee) {
+    [output appendFormat:@"%@%@: %@\n", indent, @"iPotDrawFee", [NSNumber numberWithInteger:self.iPotDrawFee]];
+  }
   [self.unknownFields writeDescriptionTo:output withIndent:indent];
 }
 - (BOOL) isEqual:(id)other {
@@ -20220,6 +20238,8 @@ static BullGameRoomBaseInfo* defaultBullGameRoomBaseInfoInstance = nil;
       (!self.hasISeatFeeRate || self.iSeatFeeRate == otherMessage.iSeatFeeRate) &&
       self.hasBRecommend == otherMessage.hasBRecommend &&
       (!self.hasBRecommend || self.bRecommend == otherMessage.bRecommend) &&
+      self.hasIPotDrawFee == otherMessage.hasIPotDrawFee &&
+      (!self.hasIPotDrawFee || self.iPotDrawFee == otherMessage.iPotDrawFee) &&
       (self.unknownFields == otherMessage.unknownFields || (self.unknownFields != nil && [self.unknownFields isEqual:otherMessage.unknownFields]));
 }
 - (NSUInteger) hash {
@@ -20334,6 +20354,9 @@ static BullGameRoomBaseInfo* defaultBullGameRoomBaseInfoInstance = nil;
   }
   if (self.hasBRecommend) {
     hashCode = hashCode * 31 + [[NSNumber numberWithInteger:self.bRecommend] hash];
+  }
+  if (self.hasIPotDrawFee) {
+    hashCode = hashCode * 31 + [[NSNumber numberWithInteger:self.iPotDrawFee] hash];
   }
   hashCode = hashCode * 31 + [self.unknownFields hash];
   return hashCode;
@@ -20488,6 +20511,9 @@ static BullGameRoomBaseInfo* defaultBullGameRoomBaseInfoInstance = nil;
   }
   if (other.hasBRecommend) {
     [self setBRecommend:other.bRecommend];
+  }
+  if (other.hasIPotDrawFee) {
+    [self setIPotDrawFee:other.iPotDrawFee];
   }
   [self mergeUnknownFields:other.unknownFields];
   return self;
@@ -20671,6 +20697,10 @@ static BullGameRoomBaseInfo* defaultBullGameRoomBaseInfoInstance = nil;
       }
       case 296: {
         [self setBRecommend:[input readInt32]];
+        break;
+      }
+      case 304: {
+        [self setIPotDrawFee:[input readInt32]];
         break;
       }
     }
@@ -21280,6 +21310,22 @@ static BullGameRoomBaseInfo* defaultBullGameRoomBaseInfoInstance = nil;
 - (BullGameRoomBaseInfoBuilder*) clearBRecommend {
   result.hasBRecommend = NO;
   result.bRecommend = 0;
+  return self;
+}
+- (BOOL) hasIPotDrawFee {
+  return result.hasIPotDrawFee;
+}
+- (SInt32) iPotDrawFee {
+  return result.iPotDrawFee;
+}
+- (BullGameRoomBaseInfoBuilder*) setIPotDrawFee:(SInt32) value {
+  result.hasIPotDrawFee = YES;
+  result.iPotDrawFee = value;
+  return self;
+}
+- (BullGameRoomBaseInfoBuilder*) clearIPotDrawFee {
+  result.hasIPotDrawFee = NO;
+  result.iPotDrawFee = 0;
   return self;
 }
 @end

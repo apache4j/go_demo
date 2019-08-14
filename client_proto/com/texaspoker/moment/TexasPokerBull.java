@@ -17945,7 +17945,7 @@ public final class TexasPokerBull {
      * <code>optional int32 iPotDrawFee = 19;</code>
      *
      * <pre>
-     *底池抽水费率，服务费列表，10000倍
+     * 底池抽水费率，服务费列表，10000倍
      * </pre>
      */
     boolean hasIPotDrawFee();
@@ -17953,7 +17953,7 @@ public final class TexasPokerBull {
      * <code>optional int32 iPotDrawFee = 19;</code>
      *
      * <pre>
-     *底池抽水费率，服务费列表，10000倍
+     * 底池抽水费率，服务费列表，10000倍
      * </pre>
      */
     int getIPotDrawFee();
@@ -18605,7 +18605,7 @@ public final class TexasPokerBull {
      * <code>optional int32 iPotDrawFee = 19;</code>
      *
      * <pre>
-     *底池抽水费率，服务费列表，10000倍
+     * 底池抽水费率，服务费列表，10000倍
      * </pre>
      */
     public boolean hasIPotDrawFee() {
@@ -18615,7 +18615,7 @@ public final class TexasPokerBull {
      * <code>optional int32 iPotDrawFee = 19;</code>
      *
      * <pre>
-     *底池抽水费率，服务费列表，10000倍
+     * 底池抽水费率，服务费列表，10000倍
      * </pre>
      */
     public int getIPotDrawFee() {
@@ -20090,7 +20090,7 @@ public final class TexasPokerBull {
        * <code>optional int32 iPotDrawFee = 19;</code>
        *
        * <pre>
-       *底池抽水费率，服务费列表，10000倍
+       * 底池抽水费率，服务费列表，10000倍
        * </pre>
        */
       public boolean hasIPotDrawFee() {
@@ -20100,7 +20100,7 @@ public final class TexasPokerBull {
        * <code>optional int32 iPotDrawFee = 19;</code>
        *
        * <pre>
-       *底池抽水费率，服务费列表，10000倍
+       * 底池抽水费率，服务费列表，10000倍
        * </pre>
        */
       public int getIPotDrawFee() {
@@ -20110,7 +20110,7 @@ public final class TexasPokerBull {
        * <code>optional int32 iPotDrawFee = 19;</code>
        *
        * <pre>
-       *底池抽水费率，服务费列表，10000倍
+       * 底池抽水费率，服务费列表，10000倍
        * </pre>
        */
       public Builder setIPotDrawFee(int value) {
@@ -20123,7 +20123,7 @@ public final class TexasPokerBull {
        * <code>optional int32 iPotDrawFee = 19;</code>
        *
        * <pre>
-       *底池抽水费率，服务费列表，10000倍
+       * 底池抽水费率，服务费列表，10000倍
        * </pre>
        */
       public Builder clearIPotDrawFee() {

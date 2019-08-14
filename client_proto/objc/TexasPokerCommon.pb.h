@@ -4303,6 +4303,7 @@ BOOL POKER_PATTERN_TYPEIsValidValue(POKER_PATTERN_TYPE value);
   BOOL hasBCredit_:1;
   BOOL hasISeatFeeRate_:1;
   BOOL hasBRecommend_:1;
+  BOOL hasIPotDrawFee_:1;
   BOOL hasSSyncedLeagueName_:1;
   BOOL hasSFromClubName_:1;
   BOOL hasSFromClubUrl_:1;
@@ -4340,6 +4341,7 @@ BOOL POKER_PATTERN_TYPEIsValidValue(POKER_PATTERN_TYPE value);
   SInt32 bCredit;
   SInt32 iSeatFeeRate;
   SInt32 bRecommend;
+  SInt32 iPotDrawFee;
   NSString* sSyncedLeagueName;
   NSString* sFromClubName;
   NSString* sFromClubUrl;
@@ -4387,6 +4389,7 @@ BOOL POKER_PATTERN_TYPEIsValidValue(POKER_PATTERN_TYPE value);
 - (BOOL) hasBCredit;
 - (BOOL) hasISeatFeeRate;
 - (BOOL) hasBRecommend;
+- (BOOL) hasIPotDrawFee;
 @property (readonly) SInt64 lBullGameRoomId;
 @property (readonly) SInt64 lCreateTime;
 @property (readonly) SInt64 lStartTime;
@@ -4424,6 +4427,7 @@ BOOL POKER_PATTERN_TYPEIsValidValue(POKER_PATTERN_TYPE value);
 @property (readonly) SInt32 bCredit;
 @property (readonly) SInt32 iSeatFeeRate;
 @property (readonly) SInt32 bRecommend;
+@property (readonly) SInt32 iPotDrawFee;
 
 + (BullGameRoomBaseInfo*) defaultInstance;
 - (BullGameRoomBaseInfo*) defaultInstance;
@@ -4646,6 +4650,11 @@ BOOL POKER_PATTERN_TYPEIsValidValue(POKER_PATTERN_TYPE value);
 - (SInt32) bRecommend;
 - (BullGameRoomBaseInfoBuilder*) setBRecommend:(SInt32) value;
 - (BullGameRoomBaseInfoBuilder*) clearBRecommend;
+
+- (BOOL) hasIPotDrawFee;
+- (SInt32) iPotDrawFee;
+- (BullGameRoomBaseInfoBuilder*) setIPotDrawFee:(SInt32) value;
+- (BullGameRoomBaseInfoBuilder*) clearIPotDrawFee;
 @end
 
 @interface TicketInfo : PBGeneratedMessage {
