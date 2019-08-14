@@ -48,7 +48,7 @@ message BannerInfo{
     optional int64 lBannerID = 3;                       //Banner的ID
     optional string sTitle = 4;              	           //广告位标题
     optional string sSummary = 5;              	   //广告位简介
-    optional int32 iType = 6;                           //Banner的类型，0是默认普通，1是春节数据分享
+    optional int32 iType = 6;                           //Banner的类型，0是默认普通，1是春节数据分享，2是分享到外部浏览器（20190814添加）
 };
 
 

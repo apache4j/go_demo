@@ -201,6 +201,7 @@ message CSCreateBullGameRoom {
     optional int64 lSyncedLeagueId = 16;                        // 本字段请赋值 0 代表不同步到联盟，或赋值待同步的联盟 ID 代表同步到联盟
     optional CREATE_ROOM_TYPE eCreateRoomType = 17;             // 是由那种类型的聊天室创建的牌局
     optional int32 iPushBetMultiple = 18;                       // 可推注倍数
+    optional int32 iPotDrawFee = 19;                                          //底池抽水费率，服务费列表，10000倍
 };
 
 // 创建BULL房间回包
