@@ -177,6 +177,7 @@ message CSCreateCowBoyGameRoom {
     optional int32 iMaxPlayerNumber = 6;                                // 最大（买入）玩家数
     optional int64 lClubID= 7;                                          // 建局俱乐部ID
     optional int32 iCreatorBankPercent = 8;                             // 房主拥有股份
+    optional int64 lMinBankChips = 9;                                   // 坐庄所需最少筹码
 }
 
 message SCCreateCowBoyGameRoomRsp {
