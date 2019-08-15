@@ -5211,6 +5211,7 @@ static CowBoyBetPositionStatisticsRecord* defaultCowBoyBetPositionStatisticsReco
 @property SInt32 iMaxPlayerNumber;
 @property SInt64 lClubId;
 @property SInt32 iCreatorBankPercent;
+@property SInt64 lMinBankChips;
 @end
 
 @implementation CSCreateCowBoyGameRoom
@@ -5271,6 +5272,13 @@ static CowBoyBetPositionStatisticsRecord* defaultCowBoyBetPositionStatisticsReco
   hasICreatorBankPercent_ = !!value_;
 }
 @synthesize iCreatorBankPercent;
+- (BOOL) hasLMinBankChips {
+  return !!hasLMinBankChips_;
+}
+- (void) setHasLMinBankChips:(BOOL) value_ {
+  hasLMinBankChips_ = !!value_;
+}
+@synthesize lMinBankChips;
 - (id) init {
   if ((self = [super init])) {
     self.uuid = 0L;
@@ -5281,6 +5289,7 @@ static CowBoyBetPositionStatisticsRecord* defaultCowBoyBetPositionStatisticsReco
     self.iMaxPlayerNumber = 0;
     self.lClubId = 0L;
     self.iCreatorBankPercent = 0;
+    self.lMinBankChips = 0L;
   }
   return self;
 }
@@ -5330,6 +5339,9 @@ static CSCreateCowBoyGameRoom* defaultCSCreateCowBoyGameRoomInstance = nil;
   if (self.hasICreatorBankPercent) {
     [output writeInt32:8 value:self.iCreatorBankPercent];
   }
+  if (self.hasLMinBankChips) {
+    [output writeInt64:9 value:self.lMinBankChips];
+  }
   [self.unknownFields writeToCodedOutputStream:output];
 }
 - (SInt32) serializedSize {
@@ -5362,6 +5374,9 @@ static CSCreateCowBoyGameRoom* defaultCSCreateCowBoyGameRoomInstance = nil;
   }
   if (self.hasICreatorBankPercent) {
     size_ += computeInt32Size(8, self.iCreatorBankPercent);
+  }
+  if (self.hasLMinBankChips) {
+    size_ += computeInt64Size(9, self.lMinBankChips);
   }
   size_ += self.unknownFields.serializedSize;
   memoizedSerializedSize = size_;
@@ -5422,6 +5437,9 @@ static CSCreateCowBoyGameRoom* defaultCSCreateCowBoyGameRoomInstance = nil;
   if (self.hasICreatorBankPercent) {
     [output appendFormat:@"%@%@: %@\n", indent, @"iCreatorBankPercent", [NSNumber numberWithInteger:self.iCreatorBankPercent]];
   }
+  if (self.hasLMinBankChips) {
+    [output appendFormat:@"%@%@: %@\n", indent, @"lMinBankChips", [NSNumber numberWithLongLong:self.lMinBankChips]];
+  }
   [self.unknownFields writeDescriptionTo:output withIndent:indent];
 }
 - (BOOL) isEqual:(id)other {
@@ -5449,6 +5467,8 @@ static CSCreateCowBoyGameRoom* defaultCSCreateCowBoyGameRoomInstance = nil;
       (!self.hasLClubId || self.lClubId == otherMessage.lClubId) &&
       self.hasICreatorBankPercent == otherMessage.hasICreatorBankPercent &&
       (!self.hasICreatorBankPercent || self.iCreatorBankPercent == otherMessage.iCreatorBankPercent) &&
+      self.hasLMinBankChips == otherMessage.hasLMinBankChips &&
+      (!self.hasLMinBankChips || self.lMinBankChips == otherMessage.lMinBankChips) &&
       (self.unknownFields == otherMessage.unknownFields || (self.unknownFields != nil && [self.unknownFields isEqual:otherMessage.unknownFields]));
 }
 - (NSUInteger) hash {
@@ -5476,6 +5496,9 @@ static CSCreateCowBoyGameRoom* defaultCSCreateCowBoyGameRoomInstance = nil;
   }
   if (self.hasICreatorBankPercent) {
     hashCode = hashCode * 31 + [[NSNumber numberWithInteger:self.iCreatorBankPercent] hash];
+  }
+  if (self.hasLMinBankChips) {
+    hashCode = hashCode * 31 + [[NSNumber numberWithLongLong:self.lMinBankChips] hash];
   }
   hashCode = hashCode * 31 + [self.unknownFields hash];
   return hashCode;
@@ -5544,6 +5567,9 @@ static CSCreateCowBoyGameRoom* defaultCSCreateCowBoyGameRoomInstance = nil;
   if (other.hasICreatorBankPercent) {
     [self setICreatorBankPercent:other.iCreatorBankPercent];
   }
+  if (other.hasLMinBankChips) {
+    [self setLMinBankChips:other.lMinBankChips];
+  }
   [self mergeUnknownFields:other.unknownFields];
   return self;
 }
@@ -5595,6 +5621,10 @@ static CSCreateCowBoyGameRoom* defaultCSCreateCowBoyGameRoomInstance = nil;
       }
       case 64: {
         [self setICreatorBankPercent:[input readInt32]];
+        break;
+      }
+      case 72: {
+        [self setLMinBankChips:[input readInt64]];
         break;
       }
     }
@@ -5726,6 +5756,22 @@ static CSCreateCowBoyGameRoom* defaultCSCreateCowBoyGameRoomInstance = nil;
 - (CSCreateCowBoyGameRoomBuilder*) clearICreatorBankPercent {
   result.hasICreatorBankPercent = NO;
   result.iCreatorBankPercent = 0;
+  return self;
+}
+- (BOOL) hasLMinBankChips {
+  return result.hasLMinBankChips;
+}
+- (SInt64) lMinBankChips {
+  return result.lMinBankChips;
+}
+- (CSCreateCowBoyGameRoomBuilder*) setLMinBankChips:(SInt64) value {
+  result.hasLMinBankChips = YES;
+  result.lMinBankChips = value;
+  return self;
+}
+- (CSCreateCowBoyGameRoomBuilder*) clearLMinBankChips {
+  result.hasLMinBankChips = NO;
+  result.lMinBankChips = 0L;
   return self;
 }
 @end
