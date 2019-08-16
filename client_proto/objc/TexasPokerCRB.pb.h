@@ -1901,11 +1901,11 @@ BOOL CRB_GAME_ACT_TYPEIsValidValue(CRB_GAME_ACT_TYPE value);
 
 @interface SCCreateCrbGameRoomRsp : PBGeneratedMessage {
 @private
-  BOOL hasLDealCredit_:1;
+  BOOL hasLDealNum_:1;
   BOOL hasStCrbGameRoomBaseInfo_:1;
   BOOL hasStUserBaseInfoNet_:1;
   BOOL hasEErrCode_:1;
-  SInt64 lDealCredit;
+  SInt64 lDealNum;
   CrbGameRoomBaseInfo* stCrbGameRoomBaseInfo;
   UserBaseInfoNet* stUserBaseInfoNet;
   ERROR_CODE_TYPE eErrCode;
@@ -1913,11 +1913,11 @@ BOOL CRB_GAME_ACT_TYPEIsValidValue(CRB_GAME_ACT_TYPE value);
 - (BOOL) hasEErrCode;
 - (BOOL) hasStCrbGameRoomBaseInfo;
 - (BOOL) hasStUserBaseInfoNet;
-- (BOOL) hasLDealCredit;
+- (BOOL) hasLDealNum;
 @property (readonly) ERROR_CODE_TYPE eErrCode;
 @property (readonly, strong) CrbGameRoomBaseInfo* stCrbGameRoomBaseInfo;
 @property (readonly, strong) UserBaseInfoNet* stUserBaseInfoNet;
-@property (readonly) SInt64 lDealCredit;
+@property (readonly) SInt64 lDealNum;
 
 + (SCCreateCrbGameRoomRsp*) defaultInstance;
 - (SCCreateCrbGameRoomRsp*) defaultInstance;
@@ -1973,10 +1973,10 @@ BOOL CRB_GAME_ACT_TYPEIsValidValue(CRB_GAME_ACT_TYPE value);
 - (SCCreateCrbGameRoomRspBuilder*) mergeStUserBaseInfoNet:(UserBaseInfoNet*) value;
 - (SCCreateCrbGameRoomRspBuilder*) clearStUserBaseInfoNet;
 
-- (BOOL) hasLDealCredit;
-- (SInt64) lDealCredit;
-- (SCCreateCrbGameRoomRspBuilder*) setLDealCredit:(SInt64) value;
-- (SCCreateCrbGameRoomRspBuilder*) clearLDealCredit;
+- (BOOL) hasLDealNum;
+- (SInt64) lDealNum;
+- (SCCreateCrbGameRoomRspBuilder*) setLDealNum:(SInt64) value;
+- (SCCreateCrbGameRoomRspBuilder*) clearLDealNum;
 @end
 
 @interface CSEnterCrbGameRoom : PBGeneratedMessage {

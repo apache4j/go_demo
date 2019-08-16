@@ -4421,7 +4421,7 @@ static CSCreateCrbGameRoom* defaultCSCreateCrbGameRoomInstance = nil;
 @property ERROR_CODE_TYPE eErrCode;
 @property (strong) CrbGameRoomBaseInfo* stCrbGameRoomBaseInfo;
 @property (strong) UserBaseInfoNet* stUserBaseInfoNet;
-@property SInt64 lDealCredit;
+@property SInt64 lDealNum;
 @end
 
 @implementation SCCreateCrbGameRoomRsp
@@ -4447,19 +4447,19 @@ static CSCreateCrbGameRoom* defaultCSCreateCrbGameRoomInstance = nil;
   hasStUserBaseInfoNet_ = !!value_;
 }
 @synthesize stUserBaseInfoNet;
-- (BOOL) hasLDealCredit {
-  return !!hasLDealCredit_;
+- (BOOL) hasLDealNum {
+  return !!hasLDealNum_;
 }
-- (void) setHasLDealCredit:(BOOL) value_ {
-  hasLDealCredit_ = !!value_;
+- (void) setHasLDealNum:(BOOL) value_ {
+  hasLDealNum_ = !!value_;
 }
-@synthesize lDealCredit;
+@synthesize lDealNum;
 - (id) init {
   if ((self = [super init])) {
     self.eErrCode = ERROR_CODE_TYPEErrorCodeTypeSuccess;
     self.stCrbGameRoomBaseInfo = [CrbGameRoomBaseInfo defaultInstance];
     self.stUserBaseInfoNet = [UserBaseInfoNet defaultInstance];
-    self.lDealCredit = 0L;
+    self.lDealNum = 0L;
   }
   return self;
 }
@@ -4501,8 +4501,8 @@ static SCCreateCrbGameRoomRsp* defaultSCCreateCrbGameRoomRspInstance = nil;
   if (self.hasStUserBaseInfoNet) {
     [output writeMessage:3 value:self.stUserBaseInfoNet];
   }
-  if (self.hasLDealCredit) {
-    [output writeInt64:4 value:self.lDealCredit];
+  if (self.hasLDealNum) {
+    [output writeInt64:4 value:self.lDealNum];
   }
   [self.unknownFields writeToCodedOutputStream:output];
 }
@@ -4522,8 +4522,8 @@ static SCCreateCrbGameRoomRsp* defaultSCCreateCrbGameRoomRspInstance = nil;
   if (self.hasStUserBaseInfoNet) {
     size_ += computeMessageSize(3, self.stUserBaseInfoNet);
   }
-  if (self.hasLDealCredit) {
-    size_ += computeInt64Size(4, self.lDealCredit);
+  if (self.hasLDealNum) {
+    size_ += computeInt64Size(4, self.lDealNum);
   }
   size_ += self.unknownFields.serializedSize;
   memoizedSerializedSize = size_;
@@ -4575,8 +4575,8 @@ static SCCreateCrbGameRoomRsp* defaultSCCreateCrbGameRoomRspInstance = nil;
                          withIndent:[NSString stringWithFormat:@"%@  ", indent]];
     [output appendFormat:@"%@}\n", indent];
   }
-  if (self.hasLDealCredit) {
-    [output appendFormat:@"%@%@: %@\n", indent, @"lDealCredit", [NSNumber numberWithLongLong:self.lDealCredit]];
+  if (self.hasLDealNum) {
+    [output appendFormat:@"%@%@: %@\n", indent, @"lDealNum", [NSNumber numberWithLongLong:self.lDealNum]];
   }
   [self.unknownFields writeDescriptionTo:output withIndent:indent];
 }
@@ -4595,8 +4595,8 @@ static SCCreateCrbGameRoomRsp* defaultSCCreateCrbGameRoomRspInstance = nil;
       (!self.hasStCrbGameRoomBaseInfo || [self.stCrbGameRoomBaseInfo isEqual:otherMessage.stCrbGameRoomBaseInfo]) &&
       self.hasStUserBaseInfoNet == otherMessage.hasStUserBaseInfoNet &&
       (!self.hasStUserBaseInfoNet || [self.stUserBaseInfoNet isEqual:otherMessage.stUserBaseInfoNet]) &&
-      self.hasLDealCredit == otherMessage.hasLDealCredit &&
-      (!self.hasLDealCredit || self.lDealCredit == otherMessage.lDealCredit) &&
+      self.hasLDealNum == otherMessage.hasLDealNum &&
+      (!self.hasLDealNum || self.lDealNum == otherMessage.lDealNum) &&
       (self.unknownFields == otherMessage.unknownFields || (self.unknownFields != nil && [self.unknownFields isEqual:otherMessage.unknownFields]));
 }
 - (NSUInteger) hash {
@@ -4610,8 +4610,8 @@ static SCCreateCrbGameRoomRsp* defaultSCCreateCrbGameRoomRspInstance = nil;
   if (self.hasStUserBaseInfoNet) {
     hashCode = hashCode * 31 + [self.stUserBaseInfoNet hash];
   }
-  if (self.hasLDealCredit) {
-    hashCode = hashCode * 31 + [[NSNumber numberWithLongLong:self.lDealCredit] hash];
+  if (self.hasLDealNum) {
+    hashCode = hashCode * 31 + [[NSNumber numberWithLongLong:self.lDealNum] hash];
   }
   hashCode = hashCode * 31 + [self.unknownFields hash];
   return hashCode;
@@ -4665,8 +4665,8 @@ static SCCreateCrbGameRoomRsp* defaultSCCreateCrbGameRoomRspInstance = nil;
   if (other.hasStUserBaseInfoNet) {
     [self mergeStUserBaseInfoNet:other.stUserBaseInfoNet];
   }
-  if (other.hasLDealCredit) {
-    [self setLDealCredit:other.lDealCredit];
+  if (other.hasLDealNum) {
+    [self setLDealNum:other.lDealNum];
   }
   [self mergeUnknownFields:other.unknownFields];
   return self;
@@ -4717,7 +4717,7 @@ static SCCreateCrbGameRoomRsp* defaultSCCreateCrbGameRoomRspInstance = nil;
         break;
       }
       case 32: {
-        [self setLDealCredit:[input readInt64]];
+        [self setLDealNum:[input readInt64]];
         break;
       }
     }
@@ -4799,20 +4799,20 @@ static SCCreateCrbGameRoomRsp* defaultSCCreateCrbGameRoomRspInstance = nil;
   result.stUserBaseInfoNet = [UserBaseInfoNet defaultInstance];
   return self;
 }
-- (BOOL) hasLDealCredit {
-  return result.hasLDealCredit;
+- (BOOL) hasLDealNum {
+  return result.hasLDealNum;
 }
-- (SInt64) lDealCredit {
-  return result.lDealCredit;
+- (SInt64) lDealNum {
+  return result.lDealNum;
 }
-- (SCCreateCrbGameRoomRspBuilder*) setLDealCredit:(SInt64) value {
-  result.hasLDealCredit = YES;
-  result.lDealCredit = value;
+- (SCCreateCrbGameRoomRspBuilder*) setLDealNum:(SInt64) value {
+  result.hasLDealNum = YES;
+  result.lDealNum = value;
   return self;
 }
-- (SCCreateCrbGameRoomRspBuilder*) clearLDealCredit {
-  result.hasLDealCredit = NO;
-  result.lDealCredit = 0L;
+- (SCCreateCrbGameRoomRspBuilder*) clearLDealNum {
+  result.hasLDealNum = NO;
+  result.lDealNum = 0L;
   return self;
 }
 @end
