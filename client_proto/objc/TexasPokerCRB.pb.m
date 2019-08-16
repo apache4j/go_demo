@@ -4421,6 +4421,7 @@ static CSCreateCrbGameRoom* defaultCSCreateCrbGameRoomInstance = nil;
 @property ERROR_CODE_TYPE eErrCode;
 @property (strong) CrbGameRoomBaseInfo* stCrbGameRoomBaseInfo;
 @property (strong) UserBaseInfoNet* stUserBaseInfoNet;
+@property SInt64 lDealCredit;
 @end
 
 @implementation SCCreateCrbGameRoomRsp
@@ -4446,11 +4447,19 @@ static CSCreateCrbGameRoom* defaultCSCreateCrbGameRoomInstance = nil;
   hasStUserBaseInfoNet_ = !!value_;
 }
 @synthesize stUserBaseInfoNet;
+- (BOOL) hasLDealCredit {
+  return !!hasLDealCredit_;
+}
+- (void) setHasLDealCredit:(BOOL) value_ {
+  hasLDealCredit_ = !!value_;
+}
+@synthesize lDealCredit;
 - (id) init {
   if ((self = [super init])) {
     self.eErrCode = ERROR_CODE_TYPEErrorCodeTypeSuccess;
     self.stCrbGameRoomBaseInfo = [CrbGameRoomBaseInfo defaultInstance];
     self.stUserBaseInfoNet = [UserBaseInfoNet defaultInstance];
+    self.lDealCredit = 0L;
   }
   return self;
 }
@@ -4492,6 +4501,9 @@ static SCCreateCrbGameRoomRsp* defaultSCCreateCrbGameRoomRspInstance = nil;
   if (self.hasStUserBaseInfoNet) {
     [output writeMessage:3 value:self.stUserBaseInfoNet];
   }
+  if (self.hasLDealCredit) {
+    [output writeInt64:4 value:self.lDealCredit];
+  }
   [self.unknownFields writeToCodedOutputStream:output];
 }
 - (SInt32) serializedSize {
@@ -4509,6 +4521,9 @@ static SCCreateCrbGameRoomRsp* defaultSCCreateCrbGameRoomRspInstance = nil;
   }
   if (self.hasStUserBaseInfoNet) {
     size_ += computeMessageSize(3, self.stUserBaseInfoNet);
+  }
+  if (self.hasLDealCredit) {
+    size_ += computeInt64Size(4, self.lDealCredit);
   }
   size_ += self.unknownFields.serializedSize;
   memoizedSerializedSize = size_;
@@ -4560,6 +4575,9 @@ static SCCreateCrbGameRoomRsp* defaultSCCreateCrbGameRoomRspInstance = nil;
                          withIndent:[NSString stringWithFormat:@"%@  ", indent]];
     [output appendFormat:@"%@}\n", indent];
   }
+  if (self.hasLDealCredit) {
+    [output appendFormat:@"%@%@: %@\n", indent, @"lDealCredit", [NSNumber numberWithLongLong:self.lDealCredit]];
+  }
   [self.unknownFields writeDescriptionTo:output withIndent:indent];
 }
 - (BOOL) isEqual:(id)other {
@@ -4577,6 +4595,8 @@ static SCCreateCrbGameRoomRsp* defaultSCCreateCrbGameRoomRspInstance = nil;
       (!self.hasStCrbGameRoomBaseInfo || [self.stCrbGameRoomBaseInfo isEqual:otherMessage.stCrbGameRoomBaseInfo]) &&
       self.hasStUserBaseInfoNet == otherMessage.hasStUserBaseInfoNet &&
       (!self.hasStUserBaseInfoNet || [self.stUserBaseInfoNet isEqual:otherMessage.stUserBaseInfoNet]) &&
+      self.hasLDealCredit == otherMessage.hasLDealCredit &&
+      (!self.hasLDealCredit || self.lDealCredit == otherMessage.lDealCredit) &&
       (self.unknownFields == otherMessage.unknownFields || (self.unknownFields != nil && [self.unknownFields isEqual:otherMessage.unknownFields]));
 }
 - (NSUInteger) hash {
@@ -4589,6 +4609,9 @@ static SCCreateCrbGameRoomRsp* defaultSCCreateCrbGameRoomRspInstance = nil;
   }
   if (self.hasStUserBaseInfoNet) {
     hashCode = hashCode * 31 + [self.stUserBaseInfoNet hash];
+  }
+  if (self.hasLDealCredit) {
+    hashCode = hashCode * 31 + [[NSNumber numberWithLongLong:self.lDealCredit] hash];
   }
   hashCode = hashCode * 31 + [self.unknownFields hash];
   return hashCode;
@@ -4642,6 +4665,9 @@ static SCCreateCrbGameRoomRsp* defaultSCCreateCrbGameRoomRspInstance = nil;
   if (other.hasStUserBaseInfoNet) {
     [self mergeStUserBaseInfoNet:other.stUserBaseInfoNet];
   }
+  if (other.hasLDealCredit) {
+    [self setLDealCredit:other.lDealCredit];
+  }
   [self mergeUnknownFields:other.unknownFields];
   return self;
 }
@@ -4688,6 +4714,10 @@ static SCCreateCrbGameRoomRsp* defaultSCCreateCrbGameRoomRspInstance = nil;
         }
         [input readMessage:subBuilder extensionRegistry:extensionRegistry];
         [self setStUserBaseInfoNet:[subBuilder buildPartial]];
+        break;
+      }
+      case 32: {
+        [self setLDealCredit:[input readInt64]];
         break;
       }
     }
@@ -4767,6 +4797,22 @@ static SCCreateCrbGameRoomRsp* defaultSCCreateCrbGameRoomRspInstance = nil;
 - (SCCreateCrbGameRoomRspBuilder*) clearStUserBaseInfoNet {
   result.hasStUserBaseInfoNet = NO;
   result.stUserBaseInfoNet = [UserBaseInfoNet defaultInstance];
+  return self;
+}
+- (BOOL) hasLDealCredit {
+  return result.hasLDealCredit;
+}
+- (SInt64) lDealCredit {
+  return result.lDealCredit;
+}
+- (SCCreateCrbGameRoomRspBuilder*) setLDealCredit:(SInt64) value {
+  result.hasLDealCredit = YES;
+  result.lDealCredit = value;
+  return self;
+}
+- (SCCreateCrbGameRoomRspBuilder*) clearLDealCredit {
+  result.hasLDealCredit = NO;
+  result.lDealCredit = 0L;
   return self;
 }
 @end
