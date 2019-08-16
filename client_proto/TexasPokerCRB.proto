@@ -142,6 +142,8 @@ message SCCreateCrbGameRoomRsp {
     required ERROR_CODE_TYPE eErrCode = 1;
     optional CrbGameRoomBaseInfo stCrbGameRoomBaseInfo = 2;         // 已创建的加勒比房间基本属性
     optional UserBaseInfoNet stUserBaseInfoNet = 3;                 // 最新的创建玩家数据
+    optional int64 lDealCredit =4;                                  // 刷新庄家授信
+
 };
 
 

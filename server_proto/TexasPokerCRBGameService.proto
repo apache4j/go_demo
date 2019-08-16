@@ -19,6 +19,8 @@ message CreateCrbGameRoomResponse {
     optional int64 lCrbGameRoomId = 2;                              // 大菠萝房间ID
     optional CrbGameRoomBaseInfo stCrbGameRoomBaseInfo = 3;         // 已创建房间基本属性
     optional UserBaseInfoNet stUserBaseInfoNet = 4;                 // 返回玩家最新数据信息
+    optional int64 lDealCredit =5;                                  // 刷新庄家授信
+
 };
 
 
