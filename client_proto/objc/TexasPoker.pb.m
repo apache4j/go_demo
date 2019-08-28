@@ -4208,6 +4208,7 @@ static GameServiceRate* defaultGameServiceRateInstance = nil;
 @property (strong) PBAppendableArray * vCreditSbsArray;
 @property (strong) PBAppendableArray * vCreditOmahaSbsArray;
 @property (strong) PBAppendableArray * vCreditShortAntesArray;
+@property (strong) PBAppendableArray * iBullMinBuyInArray;
 @end
 
 @implementation DefaultSettingInfoNet
@@ -4356,6 +4357,8 @@ static GameServiceRate* defaultGameServiceRateInstance = nil;
 @dynamic vCreditOmahaSbs;
 @synthesize vCreditShortAntesArray;
 @dynamic vCreditShortAntes;
+@synthesize iBullMinBuyInArray;
+@dynamic iBullMinBuyIn;
 - (id) init {
   if ((self = [super init])) {
     self.iMaxInGameUserInfo = 0;
@@ -4484,6 +4487,12 @@ static DefaultSettingInfoNet* defaultDefaultSettingInfoNetInstance = nil;
 }
 - (SInt32)vCreditShortAntesAtIndex:(NSUInteger)index {
   return [vCreditShortAntesArray int32AtIndex:index];
+}
+- (PBArray *)iBullMinBuyIn {
+  return iBullMinBuyInArray;
+}
+- (SInt32)iBullMinBuyInAtIndex:(NSUInteger)index {
+  return [iBullMinBuyInArray int32AtIndex:index];
 }
 - (BOOL) isInitialized {
   if (!self.hasIMaxInGameUserInfo) {
@@ -4710,6 +4719,13 @@ static DefaultSettingInfoNet* defaultDefaultSettingInfoNetInstance = nil;
       [output writeInt32:32 value:values[i]];
     }
   }
+  const NSUInteger iBullMinBuyInArrayCount = self.iBullMinBuyInArray.count;
+  if (iBullMinBuyInArrayCount > 0) {
+    const SInt32 *values = (const SInt32 *)self.iBullMinBuyInArray.data;
+    for (NSUInteger i = 0; i < iBullMinBuyInArrayCount; ++i) {
+      [output writeInt32:33 value:values[i]];
+    }
+  }
   [self.unknownFields writeToCodedOutputStream:output];
 }
 - (SInt32) serializedSize {
@@ -4858,6 +4874,16 @@ static DefaultSettingInfoNet* defaultDefaultSettingInfoNetInstance = nil;
     __block SInt32 dataSize = 0;
     const NSUInteger count = self.vCreditShortAntesArray.count;
     const SInt32 *values = (const SInt32 *)self.vCreditShortAntesArray.data;
+    for (NSUInteger i = 0; i < count; ++i) {
+      dataSize += computeInt32SizeNoTag(values[i]);
+    }
+    size_ += dataSize;
+    size_ += (SInt32)(2 * count);
+  }
+  {
+    __block SInt32 dataSize = 0;
+    const NSUInteger count = self.iBullMinBuyInArray.count;
+    const SInt32 *values = (const SInt32 *)self.iBullMinBuyInArray.data;
     for (NSUInteger i = 0; i < count; ++i) {
       dataSize += computeInt32SizeNoTag(values[i]);
     }
@@ -5028,6 +5054,9 @@ static DefaultSettingInfoNet* defaultDefaultSettingInfoNetInstance = nil;
   [self.vCreditShortAntesArray enumerateObjectsUsingBlock:^(id obj, NSUInteger idx, BOOL *stop) {
     [output appendFormat:@"%@%@: %@\n", indent, @"vCreditShortAntes", obj];
   }];
+  [self.iBullMinBuyInArray enumerateObjectsUsingBlock:^(id obj, NSUInteger idx, BOOL *stop) {
+    [output appendFormat:@"%@%@: %@\n", indent, @"iBullMinBuyIn", obj];
+  }];
   [self.unknownFields writeDescriptionTo:output withIndent:indent];
 }
 - (BOOL) isEqual:(id)other {
@@ -5087,6 +5116,7 @@ static DefaultSettingInfoNet* defaultDefaultSettingInfoNetInstance = nil;
       [self.vCreditSbsArray isEqualToArray:otherMessage.vCreditSbsArray] &&
       [self.vCreditOmahaSbsArray isEqualToArray:otherMessage.vCreditOmahaSbsArray] &&
       [self.vCreditShortAntesArray isEqualToArray:otherMessage.vCreditShortAntesArray] &&
+      [self.iBullMinBuyInArray isEqualToArray:otherMessage.iBullMinBuyInArray] &&
       (self.unknownFields == otherMessage.unknownFields || (self.unknownFields != nil && [self.unknownFields isEqual:otherMessage.unknownFields]));
 }
 - (NSUInteger) hash {
@@ -5185,6 +5215,9 @@ static DefaultSettingInfoNet* defaultDefaultSettingInfoNetInstance = nil;
     hashCode = hashCode * 31 + [obj longValue];
   }];
   [self.vCreditShortAntesArray enumerateObjectsUsingBlock:^(id obj, NSUInteger idx, BOOL *stop) {
+    hashCode = hashCode * 31 + [obj longValue];
+  }];
+  [self.iBullMinBuyInArray enumerateObjectsUsingBlock:^(id obj, NSUInteger idx, BOOL *stop) {
     hashCode = hashCode * 31 + [obj longValue];
   }];
   hashCode = hashCode * 31 + [self.unknownFields hash];
@@ -5390,6 +5423,13 @@ static DefaultSettingInfoNet* defaultDefaultSettingInfoNetInstance = nil;
       [result.vCreditShortAntesArray appendArray:other.vCreditShortAntesArray];
     }
   }
+  if (other.iBullMinBuyInArray.count > 0) {
+    if (result.iBullMinBuyInArray == nil) {
+      result.iBullMinBuyInArray = [other.iBullMinBuyInArray copy];
+    } else {
+      [result.iBullMinBuyInArray appendArray:other.iBullMinBuyInArray];
+    }
+  }
   [self mergeUnknownFields:other.unknownFields];
   return self;
 }
@@ -5565,6 +5605,10 @@ static DefaultSettingInfoNet* defaultDefaultSettingInfoNetInstance = nil;
       }
       case 256: {
         [self addVCreditShortAntes:[input readInt32]];
+        break;
+      }
+      case 264: {
+        [self addIBullMinBuyIn:[input readInt32]];
         break;
       }
     }
@@ -6216,6 +6260,31 @@ static DefaultSettingInfoNet* defaultDefaultSettingInfoNetInstance = nil;
 }
 - (DefaultSettingInfoNetBuilder *)clearVCreditShortAntes {
   result.vCreditShortAntesArray = nil;
+  return self;
+}
+- (PBAppendableArray *)iBullMinBuyIn {
+  return result.iBullMinBuyInArray;
+}
+- (SInt32)iBullMinBuyInAtIndex:(NSUInteger)index {
+  return [result iBullMinBuyInAtIndex:index];
+}
+- (DefaultSettingInfoNetBuilder *)addIBullMinBuyIn:(SInt32)value {
+  if (result.iBullMinBuyInArray == nil) {
+    result.iBullMinBuyInArray = [PBAppendableArray arrayWithValueType:PBArrayValueTypeInt32];
+  }
+  [result.iBullMinBuyInArray addInt32:value];
+  return self;
+}
+- (DefaultSettingInfoNetBuilder *)setIBullMinBuyInArray:(NSArray *)array {
+  result.iBullMinBuyInArray = [PBAppendableArray arrayWithArray:array valueType:PBArrayValueTypeInt32];
+  return self;
+}
+- (DefaultSettingInfoNetBuilder *)setIBullMinBuyInValues:(const SInt32 *)values count:(NSUInteger)count {
+  result.iBullMinBuyInArray = [PBAppendableArray arrayWithValues:values count:count valueType:PBArrayValueTypeInt32];
+  return self;
+}
+- (DefaultSettingInfoNetBuilder *)clearIBullMinBuyIn {
+  result.iBullMinBuyInArray = nil;
   return self;
 }
 @end

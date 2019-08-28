@@ -2051,6 +2051,7 @@ BOOL INSURANCE_STATUSIsValidValue(INSURANCE_STATUS value);
   PBAppendableArray * vCreditSbsArray;
   PBAppendableArray * vCreditOmahaSbsArray;
   PBAppendableArray * vCreditShortAntesArray;
+  PBAppendableArray * iBullMinBuyInArray;
   NSMutableArray * vGameServiceRatesArray;
   NSMutableArray * vLeagueGameFeeLaddersArray;
   NSMutableArray * vShowCardItemFeesArray;
@@ -2109,6 +2110,7 @@ BOOL INSURANCE_STATUSIsValidValue(INSURANCE_STATUS value);
 @property (readonly, strong) PBArray * vCreditSbs;
 @property (readonly, strong) PBArray * vCreditOmahaSbs;
 @property (readonly, strong) PBArray * vCreditShortAntes;
+@property (readonly, strong) PBArray * iBullMinBuyIn;
 - (SInt32)vSbsAtIndex:(NSUInteger)index;
 - (SInt64)vPlayDurationAtIndex:(NSUInteger)index;
 - (SNGBlindsStructure*)vSngblindsStructuresAtIndex:(NSUInteger)index;
@@ -2125,6 +2127,7 @@ BOOL INSURANCE_STATUSIsValidValue(INSURANCE_STATUS value);
 - (SInt32)vCreditSbsAtIndex:(NSUInteger)index;
 - (SInt32)vCreditOmahaSbsAtIndex:(NSUInteger)index;
 - (SInt32)vCreditShortAntesAtIndex:(NSUInteger)index;
+- (SInt32)iBullMinBuyInAtIndex:(NSUInteger)index;
 
 + (DefaultSettingInfoNet*) defaultInstance;
 - (DefaultSettingInfoNet*) defaultInstance;
@@ -2347,6 +2350,13 @@ BOOL INSURANCE_STATUSIsValidValue(INSURANCE_STATUS value);
 - (DefaultSettingInfoNetBuilder *)setVCreditShortAntesArray:(NSArray *)array;
 - (DefaultSettingInfoNetBuilder *)setVCreditShortAntesValues:(const SInt32 *)values count:(NSUInteger)count;
 - (DefaultSettingInfoNetBuilder *)clearVCreditShortAntes;
+
+- (PBAppendableArray *)iBullMinBuyIn;
+- (SInt32)iBullMinBuyInAtIndex:(NSUInteger)index;
+- (DefaultSettingInfoNetBuilder *)addIBullMinBuyIn:(SInt32)value;
+- (DefaultSettingInfoNetBuilder *)setIBullMinBuyInArray:(NSArray *)array;
+- (DefaultSettingInfoNetBuilder *)setIBullMinBuyInValues:(const SInt32 *)values count:(NSUInteger)count;
+- (DefaultSettingInfoNetBuilder *)clearIBullMinBuyIn;
 @end
 
 @interface GlobalDefaultSettingInfoNet : PBGeneratedMessage {
