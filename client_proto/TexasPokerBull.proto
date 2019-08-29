@@ -237,6 +237,8 @@ message CSSitDownBullGameRoom {
 message SCSitDownBullGameRoomRsp {
     required ERROR_CODE_TYPE eErrCode = 1;
     optional BullGameRoomInfo stBullGameRoomInfo = 2;               // 离开的牌局信息
+    optional int64 lCreditCoin = 3;                                 // 联盟币/游戏币余额
+    optional int64 lClubID = 4;                                     // 俱乐部ID
 };
 
 // 带入BULL房间
@@ -254,6 +256,8 @@ message SCBullBuyBuyInRsp {
     optional int32 bWaitingBuyinConfirmation = 4;
     optional int64 lBuyinTime = 5;                                  // 带入发起时间
     optional int64 lGameRoomId = 6;                                 // 房间 ID
+    optional int64 lCreditCoin = 7;                                 // 联盟币/游戏币余额
+    optional int64 lClubID = 8;                                     // 俱乐部ID
 };
 
 // 设置BULL房间带入控制
