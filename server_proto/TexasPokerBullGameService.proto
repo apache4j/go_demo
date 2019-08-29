@@ -94,6 +94,8 @@ message SitDownBullGameRoomRequest {
 message SitDownBullGameRoomResponse {
     required ERROR_CODE_TYPE eErrCode = 1;                          // 命令是否成功 0 成功 1 不成功
     optional BullGameRoomInfo stBullGameRoomInfo = 2;               // 入座的牌局信息
+    optional int64 lCreditCoin = 3;                                 // 联盟币/游戏币余额
+    optional int64 lClubID = 4;                                     // 俱乐部ID
 };
 
 // 取消托管
@@ -119,6 +121,8 @@ message BullBuyBuyInResponse {
     required ERROR_CODE_TYPE eErrCode = 1;
     optional BullGameRoomInfo stBullGameRoomInfo = 2;               // 带入的牌局信息
     optional int32 bWaitingBuyinConfirmation = 3;
+    optional int64 lCreditCoin = 4;                                 // 联盟币/游戏币余额
+    optional int64 lClubID = 5;                                     // 俱乐部ID
 };
 
 // 站起房间
