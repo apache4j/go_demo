@@ -2860,20 +2860,24 @@ BOOL BULL_GAME_ACT_TYPEIsValidValue(BULL_GAME_ACT_TYPE value);
   BOOL hasLCreditCoin_:1;
   BOOL hasLClubId_:1;
   BOOL hasStBullGameRoomInfo_:1;
+  BOOL hasStUserBaseInfoNet_:1;
   BOOL hasEErrCode_:1;
   SInt64 lCreditCoin;
   SInt64 lClubId;
   BullGameRoomInfo* stBullGameRoomInfo;
+  UserBaseInfoNet* stUserBaseInfoNet;
   ERROR_CODE_TYPE eErrCode;
 }
 - (BOOL) hasEErrCode;
 - (BOOL) hasStBullGameRoomInfo;
 - (BOOL) hasLCreditCoin;
 - (BOOL) hasLClubId;
+- (BOOL) hasStUserBaseInfoNet;
 @property (readonly) ERROR_CODE_TYPE eErrCode;
 @property (readonly, strong) BullGameRoomInfo* stBullGameRoomInfo;
 @property (readonly) SInt64 lCreditCoin;
 @property (readonly) SInt64 lClubId;
+@property (readonly, strong) UserBaseInfoNet* stUserBaseInfoNet;
 
 + (SCSitDownBullGameRoomRsp*) defaultInstance;
 - (SCSitDownBullGameRoomRsp*) defaultInstance;
@@ -2931,6 +2935,13 @@ BOOL BULL_GAME_ACT_TYPEIsValidValue(BULL_GAME_ACT_TYPE value);
 - (SInt64) lClubId;
 - (SCSitDownBullGameRoomRspBuilder*) setLClubId:(SInt64) value;
 - (SCSitDownBullGameRoomRspBuilder*) clearLClubId;
+
+- (BOOL) hasStUserBaseInfoNet;
+- (UserBaseInfoNet*) stUserBaseInfoNet;
+- (SCSitDownBullGameRoomRspBuilder*) setStUserBaseInfoNet:(UserBaseInfoNet*) value;
+- (SCSitDownBullGameRoomRspBuilder*) setStUserBaseInfoNetBuilder:(UserBaseInfoNetBuilder*) builderForValue;
+- (SCSitDownBullGameRoomRspBuilder*) mergeStUserBaseInfoNet:(UserBaseInfoNet*) value;
+- (SCSitDownBullGameRoomRspBuilder*) clearStUserBaseInfoNet;
 @end
 
 @interface CSBullBuyBuyIn : PBGeneratedMessage {
