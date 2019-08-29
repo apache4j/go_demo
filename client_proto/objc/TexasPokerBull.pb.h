@@ -2857,15 +2857,23 @@ BOOL BULL_GAME_ACT_TYPEIsValidValue(BULL_GAME_ACT_TYPE value);
 
 @interface SCSitDownBullGameRoomRsp : PBGeneratedMessage {
 @private
+  BOOL hasLCreditCoin_:1;
+  BOOL hasLClubId_:1;
   BOOL hasStBullGameRoomInfo_:1;
   BOOL hasEErrCode_:1;
+  SInt64 lCreditCoin;
+  SInt64 lClubId;
   BullGameRoomInfo* stBullGameRoomInfo;
   ERROR_CODE_TYPE eErrCode;
 }
 - (BOOL) hasEErrCode;
 - (BOOL) hasStBullGameRoomInfo;
+- (BOOL) hasLCreditCoin;
+- (BOOL) hasLClubId;
 @property (readonly) ERROR_CODE_TYPE eErrCode;
 @property (readonly, strong) BullGameRoomInfo* stBullGameRoomInfo;
+@property (readonly) SInt64 lCreditCoin;
+@property (readonly) SInt64 lClubId;
 
 + (SCSitDownBullGameRoomRsp*) defaultInstance;
 - (SCSitDownBullGameRoomRsp*) defaultInstance;
@@ -2913,6 +2921,16 @@ BOOL BULL_GAME_ACT_TYPEIsValidValue(BULL_GAME_ACT_TYPE value);
 - (SCSitDownBullGameRoomRspBuilder*) setStBullGameRoomInfoBuilder:(BullGameRoomInfoBuilder*) builderForValue;
 - (SCSitDownBullGameRoomRspBuilder*) mergeStBullGameRoomInfo:(BullGameRoomInfo*) value;
 - (SCSitDownBullGameRoomRspBuilder*) clearStBullGameRoomInfo;
+
+- (BOOL) hasLCreditCoin;
+- (SInt64) lCreditCoin;
+- (SCSitDownBullGameRoomRspBuilder*) setLCreditCoin:(SInt64) value;
+- (SCSitDownBullGameRoomRspBuilder*) clearLCreditCoin;
+
+- (BOOL) hasLClubId;
+- (SInt64) lClubId;
+- (SCSitDownBullGameRoomRspBuilder*) setLClubId:(SInt64) value;
+- (SCSitDownBullGameRoomRspBuilder*) clearLClubId;
 @end
 
 @interface CSBullBuyBuyIn : PBGeneratedMessage {
@@ -2995,12 +3013,16 @@ BOOL BULL_GAME_ACT_TYPEIsValidValue(BULL_GAME_ACT_TYPE value);
 @private
   BOOL hasLBuyinTime_:1;
   BOOL hasLGameRoomId_:1;
+  BOOL hasLCreditCoin_:1;
+  BOOL hasLClubId_:1;
   BOOL hasBWaitingBuyinConfirmation_:1;
   BOOL hasStBullGameRoomInfo_:1;
   BOOL hasStUserBaseInfoNet_:1;
   BOOL hasEErrCode_:1;
   SInt64 lBuyinTime;
   SInt64 lGameRoomId;
+  SInt64 lCreditCoin;
+  SInt64 lClubId;
   SInt32 bWaitingBuyinConfirmation;
   BullGameRoomInfo* stBullGameRoomInfo;
   UserBaseInfoNet* stUserBaseInfoNet;
@@ -3012,12 +3034,16 @@ BOOL BULL_GAME_ACT_TYPEIsValidValue(BULL_GAME_ACT_TYPE value);
 - (BOOL) hasBWaitingBuyinConfirmation;
 - (BOOL) hasLBuyinTime;
 - (BOOL) hasLGameRoomId;
+- (BOOL) hasLCreditCoin;
+- (BOOL) hasLClubId;
 @property (readonly) ERROR_CODE_TYPE eErrCode;
 @property (readonly, strong) BullGameRoomInfo* stBullGameRoomInfo;
 @property (readonly, strong) UserBaseInfoNet* stUserBaseInfoNet;
 @property (readonly) SInt32 bWaitingBuyinConfirmation;
 @property (readonly) SInt64 lBuyinTime;
 @property (readonly) SInt64 lGameRoomId;
+@property (readonly) SInt64 lCreditCoin;
+@property (readonly) SInt64 lClubId;
 
 + (SCBullBuyBuyInRsp*) defaultInstance;
 - (SCBullBuyBuyInRsp*) defaultInstance;
@@ -3087,6 +3113,16 @@ BOOL BULL_GAME_ACT_TYPEIsValidValue(BULL_GAME_ACT_TYPE value);
 - (SInt64) lGameRoomId;
 - (SCBullBuyBuyInRspBuilder*) setLGameRoomId:(SInt64) value;
 - (SCBullBuyBuyInRspBuilder*) clearLGameRoomId;
+
+- (BOOL) hasLCreditCoin;
+- (SInt64) lCreditCoin;
+- (SCBullBuyBuyInRspBuilder*) setLCreditCoin:(SInt64) value;
+- (SCBullBuyBuyInRspBuilder*) clearLCreditCoin;
+
+- (BOOL) hasLClubId;
+- (SInt64) lClubId;
+- (SCBullBuyBuyInRspBuilder*) setLClubId:(SInt64) value;
+- (SCBullBuyBuyInRspBuilder*) clearLClubId;
 @end
 
 @interface CSSetBullBuyinControlState : PBGeneratedMessage {
