@@ -96,6 +96,7 @@ message SitDownBullGameRoomResponse {
     optional BullGameRoomInfo stBullGameRoomInfo = 2;               // 入座的牌局信息
     optional int64 lCreditCoin = 3;                                 // 联盟币/游戏币余额
     optional int64 lClubID = 4;                                     // 俱乐部ID
+    optional UserBaseInfoNet stUserBaseInfoNet = 5;                 // 返回最新数据信息
 };
 
 // 取消托管
