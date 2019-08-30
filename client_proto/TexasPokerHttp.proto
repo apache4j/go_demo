@@ -83,6 +83,7 @@ message CSGetBannerInfos{
     required int64 uuid=1;                                          //用户的uuid
     required int32 iOffset=2;                                       //获取的偏移量
     required int32 iNum=3;                                          //获取的数量
+    optional int32 iBannerType=4;                                   //0 老版 1 新版
 };
 
 message SCGetBannerInfosRsp{
