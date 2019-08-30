@@ -1898,16 +1898,20 @@ BOOL TICKET_HISTORY_TYPEIsValidValue(TICKET_HISTORY_TYPE value);
   BOOL hasUuid_:1;
   BOOL hasIOffset_:1;
   BOOL hasINum_:1;
+  BOOL hasIBannerType_:1;
   SInt64 uuid;
   SInt32 iOffset;
   SInt32 iNum;
+  SInt32 iBannerType;
 }
 - (BOOL) hasUuid;
 - (BOOL) hasIOffset;
 - (BOOL) hasINum;
+- (BOOL) hasIBannerType;
 @property (readonly) SInt64 uuid;
 @property (readonly) SInt32 iOffset;
 @property (readonly) SInt32 iNum;
+@property (readonly) SInt32 iBannerType;
 
 + (CSGetBannerInfos*) defaultInstance;
 - (CSGetBannerInfos*) defaultInstance;
@@ -1958,6 +1962,11 @@ BOOL TICKET_HISTORY_TYPEIsValidValue(TICKET_HISTORY_TYPE value);
 - (SInt32) iNum;
 - (CSGetBannerInfosBuilder*) setINum:(SInt32) value;
 - (CSGetBannerInfosBuilder*) clearINum;
+
+- (BOOL) hasIBannerType;
+- (SInt32) iBannerType;
+- (CSGetBannerInfosBuilder*) setIBannerType:(SInt32) value;
+- (CSGetBannerInfosBuilder*) clearIBannerType;
 @end
 
 @interface SCGetBannerInfosRsp : PBGeneratedMessage {

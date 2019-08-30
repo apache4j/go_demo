@@ -2484,6 +2484,7 @@ static SCFeedbackRsp* defaultSCFeedbackRspInstance = nil;
 @property SInt64 uuid;
 @property SInt32 iOffset;
 @property SInt32 iNum;
+@property SInt32 iBannerType;
 @end
 
 @implementation CSGetBannerInfos
@@ -2509,11 +2510,19 @@ static SCFeedbackRsp* defaultSCFeedbackRspInstance = nil;
   hasINum_ = !!value_;
 }
 @synthesize iNum;
+- (BOOL) hasIBannerType {
+  return !!hasIBannerType_;
+}
+- (void) setHasIBannerType:(BOOL) value_ {
+  hasIBannerType_ = !!value_;
+}
+@synthesize iBannerType;
 - (id) init {
   if ((self = [super init])) {
     self.uuid = 0L;
     self.iOffset = 0;
     self.iNum = 0;
+    self.iBannerType = 0;
   }
   return self;
 }
@@ -2551,6 +2560,9 @@ static CSGetBannerInfos* defaultCSGetBannerInfosInstance = nil;
   if (self.hasINum) {
     [output writeInt32:3 value:self.iNum];
   }
+  if (self.hasIBannerType) {
+    [output writeInt32:4 value:self.iBannerType];
+  }
   [self.unknownFields writeToCodedOutputStream:output];
 }
 - (SInt32) serializedSize {
@@ -2568,6 +2580,9 @@ static CSGetBannerInfos* defaultCSGetBannerInfosInstance = nil;
   }
   if (self.hasINum) {
     size_ += computeInt32Size(3, self.iNum);
+  }
+  if (self.hasIBannerType) {
+    size_ += computeInt32Size(4, self.iBannerType);
   }
   size_ += self.unknownFields.serializedSize;
   memoizedSerializedSize = size_;
@@ -2613,6 +2628,9 @@ static CSGetBannerInfos* defaultCSGetBannerInfosInstance = nil;
   if (self.hasINum) {
     [output appendFormat:@"%@%@: %@\n", indent, @"iNum", [NSNumber numberWithInteger:self.iNum]];
   }
+  if (self.hasIBannerType) {
+    [output appendFormat:@"%@%@: %@\n", indent, @"iBannerType", [NSNumber numberWithInteger:self.iBannerType]];
+  }
   [self.unknownFields writeDescriptionTo:output withIndent:indent];
 }
 - (BOOL) isEqual:(id)other {
@@ -2630,6 +2648,8 @@ static CSGetBannerInfos* defaultCSGetBannerInfosInstance = nil;
       (!self.hasIOffset || self.iOffset == otherMessage.iOffset) &&
       self.hasINum == otherMessage.hasINum &&
       (!self.hasINum || self.iNum == otherMessage.iNum) &&
+      self.hasIBannerType == otherMessage.hasIBannerType &&
+      (!self.hasIBannerType || self.iBannerType == otherMessage.iBannerType) &&
       (self.unknownFields == otherMessage.unknownFields || (self.unknownFields != nil && [self.unknownFields isEqual:otherMessage.unknownFields]));
 }
 - (NSUInteger) hash {
@@ -2642,6 +2662,9 @@ static CSGetBannerInfos* defaultCSGetBannerInfosInstance = nil;
   }
   if (self.hasINum) {
     hashCode = hashCode * 31 + [[NSNumber numberWithInteger:self.iNum] hash];
+  }
+  if (self.hasIBannerType) {
+    hashCode = hashCode * 31 + [[NSNumber numberWithInteger:self.iBannerType] hash];
   }
   hashCode = hashCode * 31 + [self.unknownFields hash];
   return hashCode;
@@ -2695,6 +2718,9 @@ static CSGetBannerInfos* defaultCSGetBannerInfosInstance = nil;
   if (other.hasINum) {
     [self setINum:other.iNum];
   }
+  if (other.hasIBannerType) {
+    [self setIBannerType:other.iBannerType];
+  }
   [self mergeUnknownFields:other.unknownFields];
   return self;
 }
@@ -2726,6 +2752,10 @@ static CSGetBannerInfos* defaultCSGetBannerInfosInstance = nil;
       }
       case 24: {
         [self setINum:[input readInt32]];
+        break;
+      }
+      case 32: {
+        [self setIBannerType:[input readInt32]];
         break;
       }
     }
@@ -2777,6 +2807,22 @@ static CSGetBannerInfos* defaultCSGetBannerInfosInstance = nil;
 - (CSGetBannerInfosBuilder*) clearINum {
   result.hasINum = NO;
   result.iNum = 0;
+  return self;
+}
+- (BOOL) hasIBannerType {
+  return result.hasIBannerType;
+}
+- (SInt32) iBannerType {
+  return result.iBannerType;
+}
+- (CSGetBannerInfosBuilder*) setIBannerType:(SInt32) value {
+  result.hasIBannerType = YES;
+  result.iBannerType = value;
+  return self;
+}
+- (CSGetBannerInfosBuilder*) clearIBannerType {
+  result.hasIBannerType = NO;
+  result.iBannerType = 0;
   return self;
 }
 @end
