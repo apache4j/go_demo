@@ -259,7 +259,6 @@ message SCBullBuyBuyInRsp {
     optional int64 lGameRoomId = 6;                                 // 房间 ID
     optional int64 lCreditCoin = 7;                                 // 联盟币/游戏币余额
     optional int64 lClubID = 8;                                     // 俱乐部ID
-    optional UserBaseInfoNet stUserBaseInfoNet = 9;                 // 返回最新数据信息
 };
 
 // 设置BULL房间带入控制
