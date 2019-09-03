@@ -2666,6 +2666,9 @@ message SCUploadSecurityCodeRsp{
      optional int64 lRetryTime = 4 ;                                             //错误重试时间
      optional int32 iProtectStatus=5;                                           //0关闭 1开启   回包携带
      optional int32 iSecurityStatus=6;                                           //0关闭 1开启   回包携带
+
+     optional int64 lCountdownTime = 7;                                          //错误重试时间 倒计时 时间戳
+     optional int64 lRetryTimeStamp = 8;                                         //错误重试时间       时间戳  (新版用)
 };
 message CSGetUserStrID{
     required int64 uuid= 1;
