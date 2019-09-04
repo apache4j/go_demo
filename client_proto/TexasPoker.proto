@@ -2679,3 +2679,15 @@ message SCGetUserStrIDRsp{
     optional int32 iType =3 ;                                                   //0手机 1邮箱
 }
 
+//声纹验证弹框push
+message SCPushVoicePrintVerification{
+    required int64 roomid = 1;                                                  //房间id
+    required int64 uuid = 2;                                                    //玩家uuid
+    required int64 verificationTime = 3;                                        //验证开始的时间戳
+    required int64 countDownTime = 4;                                           //弹框倒计时时间 单位:秒
+}
+
+message CSPushVoicePrintVerificationRsp{
+    required ERROR_CODE_TYPE eErrCode = 1;
+}
+

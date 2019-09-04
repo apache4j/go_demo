@@ -463,6 +463,18 @@ message PushFlopLottoBarrageResponse{
     required ERROR_CODE_TYPE eErrCode = 1;
 }
 
+//声纹验证push
+message PushVoicePrintVerificationRequest{
+    required int64 roomid = 1;                                                  //房间id
+    required int64 uuid = 2;                                                    //玩家uuid
+    required int64 verificationTime = 3;                                        //验证开始的时间戳
+    required int64 countDownTime = 4;                                           //弹框倒计时时间 单位:秒
+}
+
+message PushVoicePrintVerificationResponse{
+    required ERROR_CODE_TYPE eErrCode = 1;
+}
+
 service MsgService {
     rpc pushFriendMsg(FriendMsgRequest) returns (FriendMsgResponse);
     rpc pushClubMsg(ClubMsgRequest) returns (ClubMsgResponse);
@@ -524,6 +536,9 @@ service MsgService {
     rpc pushFlopLottoLiveInfo(PushFlopLottoLiveInfoRequest) returns (PushFlopLottoLiveInfoResponse);//下注动作下发，适于在桌且开启弹窗时
     rpc pushFlopLottoLiveInfoLite(PushFlopLottoLiveInfoLiteRequest) returns (PushFlopLottoLiveInfoLiteResponse);// 精简信息下发，适于在桌且关闭弹窗时
     rpc pushFlopLottoBarrage(PushFlopLottoBarrageRequest) returns (PushFlopLottoBarrageResponse);//牌局弹幕下发
+
+    //声纹验证push
+    rpc pushVoicePrintVerification(PushVoicePrintVerificationRequest) returns (PushVoicePrintVerificationResponse);//触发玩家验证时下发
 };
 
 option java_generic_services = true;

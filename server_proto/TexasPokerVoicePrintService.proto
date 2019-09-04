@@ -1,0 +1,6 @@
+// See README.txt for information and build instructions.
+
+package texaspoker;
+
+option java_package = "com.texaspoker.moment";
+option java_outer_classname = "TexasPokerVoicePrintService";

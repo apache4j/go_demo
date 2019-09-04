@@ -625,6 +625,17 @@ message SetBuyinTimeOutTimeResponse{
     required ERROR_CODE_TYPE eErrCode = 1;
 }
 
+//cms手动触发玩家进行声纹验证
+message VerificationVoicePrintRequest{
+    required int64 roomid = 1;                                                                //房间id
+    required int64 fromUuid = 2;                                                              //触发玩家uuid(房主或管理员)
+    required int64 toUuid = 3;                                                                //被验证玩家uuid
+}
+
+message VerificationVoicePrintResponse{
+    required ERROR_CODE_TYPE eErrCode = 1;
+}
+
 
 
 service GameService {
@@ -698,6 +709,8 @@ service GameService {
 
     rpc getGameRoomBaseInfo(GetGameRoomBaseInfoRequest) returns (GetGameRoomBaseInfoResponse);
     rpc getGameRoomBaseInfoList(GetGameRoomBaseInfoListRequest) returns (GetGameRoomBaseInfoListResponse);
+    //cms手动触发玩家声纹验证
+    rpc verificationVoicePrint(VerificationVoicePrintRequest) returns (VerificationVoicePrintResponse);
 };
 
 option java_generic_services = true;
