@@ -31,6 +31,7 @@ protoc  --java_out=./client_proto ./client_proto/TexasPokerHttpBillCowBoy.proto
 protoc  --java_out=./client_proto ./client_proto/TexasPokerBull.proto
 protoc  --java_out=./client_proto ./client_proto/TexasPokerHttpBillBull.proto
 protoc  --java_out=./client_proto ./client_proto/TexasPokerFlopLotto.proto
+protoc  --java_out=./client_proto ./client_proto/TexasPokerHttpVoice.proto
 #客户端用协议
 protoc  --java_out=./cms_client_server ./cms_client_server/TexasPokerCMS.proto
 
@@ -115,4 +116,5 @@ protoc  --objc_out=./client_proto/objc ./client_proto/TexasPokerHttpBillCowBoy.p
 protoc  --objc_out=./client_proto/objc ./client_proto/TexasPokerBull.proto
 protoc  --objc_out=./client_proto/objc ./client_proto/TexasPokerHttpBillBull.proto
 protoc  --objc_out=./client_proto/objc ./client_proto/TexasPokerFlopLotto.proto
+protoc  --objc_out=./client_proto/objc ./client_proto/TexasPokerHttpVoice.proto
 
