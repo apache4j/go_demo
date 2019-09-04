@@ -4,3 +4,25 @@ package texaspoker;
 
 option java_package = "com.texaspoker.moment";
 option java_outer_classname = "TexasPokerVoicePrintService";
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+service VoicePrintService{
+
+}
+
+option java_generic_services = true;
