@@ -24310,19 +24310,23 @@ BOOL INSURANCE_STATUSIsValidValue(INSURANCE_STATUS value);
   BOOL hasUuid_:1;
   BOOL hasVerificationTime_:1;
   BOOL hasCountDownTime_:1;
+  BOOL hasPhrase_:1;
   SInt64 roomid;
   SInt64 uuid;
   SInt64 verificationTime;
   SInt64 countDownTime;
+  NSString* phrase;
 }
 - (BOOL) hasRoomid;
 - (BOOL) hasUuid;
 - (BOOL) hasVerificationTime;
 - (BOOL) hasCountDownTime;
+- (BOOL) hasPhrase;
 @property (readonly) SInt64 roomid;
 @property (readonly) SInt64 uuid;
 @property (readonly) SInt64 verificationTime;
 @property (readonly) SInt64 countDownTime;
+@property (readonly, strong) NSString* phrase;
 
 + (SCPushVoicePrintVerification*) defaultInstance;
 - (SCPushVoicePrintVerification*) defaultInstance;
@@ -24378,6 +24382,11 @@ BOOL INSURANCE_STATUSIsValidValue(INSURANCE_STATUS value);
 - (SInt64) countDownTime;
 - (SCPushVoicePrintVerificationBuilder*) setCountDownTime:(SInt64) value;
 - (SCPushVoicePrintVerificationBuilder*) clearCountDownTime;
+
+- (BOOL) hasPhrase;
+- (NSString*) phrase;
+- (SCPushVoicePrintVerificationBuilder*) setPhrase:(NSString*) value;
+- (SCPushVoicePrintVerificationBuilder*) clearPhrase;
 @end
 
 @interface CSPushVoicePrintVerificationRsp : PBGeneratedMessage {

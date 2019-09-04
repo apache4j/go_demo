@@ -111053,6 +111053,7 @@ static SCGetUserStrIDRsp* defaultSCGetUserStrIDRspInstance = nil;
 @property SInt64 uuid;
 @property SInt64 verificationTime;
 @property SInt64 countDownTime;
+@property (strong) NSString* phrase;
 @end
 
 @implementation SCPushVoicePrintVerification
@@ -111085,12 +111086,20 @@ static SCGetUserStrIDRsp* defaultSCGetUserStrIDRspInstance = nil;
   hasCountDownTime_ = !!value_;
 }
 @synthesize countDownTime;
+- (BOOL) hasPhrase {
+  return !!hasPhrase_;
+}
+- (void) setHasPhrase:(BOOL) value_ {
+  hasPhrase_ = !!value_;
+}
+@synthesize phrase;
 - (id) init {
   if ((self = [super init])) {
     self.roomid = 0L;
     self.uuid = 0L;
     self.verificationTime = 0L;
     self.countDownTime = 0L;
+    self.phrase = @"";
   }
   return self;
 }
@@ -111119,6 +111128,9 @@ static SCPushVoicePrintVerification* defaultSCPushVoicePrintVerificationInstance
   if (!self.hasCountDownTime) {
     return NO;
   }
+  if (!self.hasPhrase) {
+    return NO;
+  }
   return YES;
 }
 - (void) writeToCodedOutputStream:(PBCodedOutputStream*) output {
@@ -111133,6 +111145,9 @@ static SCPushVoicePrintVerification* defaultSCPushVoicePrintVerificationInstance
   }
   if (self.hasCountDownTime) {
     [output writeInt64:4 value:self.countDownTime];
+  }
+  if (self.hasPhrase) {
+    [output writeString:5 value:self.phrase];
   }
   [self.unknownFields writeToCodedOutputStream:output];
 }
@@ -111154,6 +111169,9 @@ static SCPushVoicePrintVerification* defaultSCPushVoicePrintVerificationInstance
   }
   if (self.hasCountDownTime) {
     size_ += computeInt64Size(4, self.countDownTime);
+  }
+  if (self.hasPhrase) {
+    size_ += computeStringSize(5, self.phrase);
   }
   size_ += self.unknownFields.serializedSize;
   memoizedSerializedSize = size_;
@@ -111202,6 +111220,9 @@ static SCPushVoicePrintVerification* defaultSCPushVoicePrintVerificationInstance
   if (self.hasCountDownTime) {
     [output appendFormat:@"%@%@: %@\n", indent, @"countDownTime", [NSNumber numberWithLongLong:self.countDownTime]];
   }
+  if (self.hasPhrase) {
+    [output appendFormat:@"%@%@: %@\n", indent, @"phrase", self.phrase];
+  }
   [self.unknownFields writeDescriptionTo:output withIndent:indent];
 }
 - (BOOL) isEqual:(id)other {
@@ -111221,6 +111242,8 @@ static SCPushVoicePrintVerification* defaultSCPushVoicePrintVerificationInstance
       (!self.hasVerificationTime || self.verificationTime == otherMessage.verificationTime) &&
       self.hasCountDownTime == otherMessage.hasCountDownTime &&
       (!self.hasCountDownTime || self.countDownTime == otherMessage.countDownTime) &&
+      self.hasPhrase == otherMessage.hasPhrase &&
+      (!self.hasPhrase || [self.phrase isEqual:otherMessage.phrase]) &&
       (self.unknownFields == otherMessage.unknownFields || (self.unknownFields != nil && [self.unknownFields isEqual:otherMessage.unknownFields]));
 }
 - (NSUInteger) hash {
@@ -111236,6 +111259,9 @@ static SCPushVoicePrintVerification* defaultSCPushVoicePrintVerificationInstance
   }
   if (self.hasCountDownTime) {
     hashCode = hashCode * 31 + [[NSNumber numberWithLongLong:self.countDownTime] hash];
+  }
+  if (self.hasPhrase) {
+    hashCode = hashCode * 31 + [self.phrase hash];
   }
   hashCode = hashCode * 31 + [self.unknownFields hash];
   return hashCode;
@@ -111292,6 +111318,9 @@ static SCPushVoicePrintVerification* defaultSCPushVoicePrintVerificationInstance
   if (other.hasCountDownTime) {
     [self setCountDownTime:other.countDownTime];
   }
+  if (other.hasPhrase) {
+    [self setPhrase:other.phrase];
+  }
   [self mergeUnknownFields:other.unknownFields];
   return self;
 }
@@ -111327,6 +111356,10 @@ static SCPushVoicePrintVerification* defaultSCPushVoicePrintVerificationInstance
       }
       case 32: {
         [self setCountDownTime:[input readInt64]];
+        break;
+      }
+      case 42: {
+        [self setPhrase:[input readString]];
         break;
       }
     }
@@ -111394,6 +111427,22 @@ static SCPushVoicePrintVerification* defaultSCPushVoicePrintVerificationInstance
 - (SCPushVoicePrintVerificationBuilder*) clearCountDownTime {
   result.hasCountDownTime = NO;
   result.countDownTime = 0L;
+  return self;
+}
+- (BOOL) hasPhrase {
+  return result.hasPhrase;
+}
+- (NSString*) phrase {
+  return result.phrase;
+}
+- (SCPushVoicePrintVerificationBuilder*) setPhrase:(NSString*) value {
+  result.hasPhrase = YES;
+  result.phrase = value;
+  return self;
+}
+- (SCPushVoicePrintVerificationBuilder*) clearPhrase {
+  result.hasPhrase = NO;
+  result.phrase = @"";
   return self;
 }
 @end

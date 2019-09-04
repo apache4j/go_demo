@@ -902,6 +902,7 @@ static BannerInfo* defaultBannerInfoInstance = nil;
 @property (strong) NSString* sEmail;
 @property SInt32 iSecurityStatus;
 @property SInt32 iSecurityProtectStatus;
+@property SInt32 iVoiceRecognition;
 @end
 
 @implementation UserBaseInfoNet
@@ -1141,6 +1142,13 @@ static BannerInfo* defaultBannerInfoInstance = nil;
   hasISecurityProtectStatus_ = !!value_;
 }
 @synthesize iSecurityProtectStatus;
+- (BOOL) hasIVoiceRecognition {
+  return !!hasIVoiceRecognition_;
+}
+- (void) setHasIVoiceRecognition:(BOOL) value_ {
+  hasIVoiceRecognition_ = !!value_;
+}
+@synthesize iVoiceRecognition;
 - (id) init {
   if ((self = [super init])) {
     self.uuid = 0L;
@@ -1176,6 +1184,7 @@ static BannerInfo* defaultBannerInfoInstance = nil;
     self.sEmail = @"";
     self.iSecurityStatus = 0;
     self.iSecurityProtectStatus = 0;
+    self.iVoiceRecognition = 0;
   }
   return self;
 }
@@ -1324,6 +1333,9 @@ static UserBaseInfoNet* defaultUserBaseInfoNetInstance = nil;
   if (self.hasISecurityProtectStatus) {
     [output writeInt32:35 value:self.iSecurityProtectStatus];
   }
+  if (self.hasIVoiceRecognition) {
+    [output writeInt32:36 value:self.iVoiceRecognition];
+  }
   [self.unknownFields writeToCodedOutputStream:output];
 }
 - (SInt32) serializedSize {
@@ -1449,6 +1461,9 @@ static UserBaseInfoNet* defaultUserBaseInfoNetInstance = nil;
   }
   if (self.hasISecurityProtectStatus) {
     size_ += computeInt32Size(35, self.iSecurityProtectStatus);
+  }
+  if (self.hasIVoiceRecognition) {
+    size_ += computeInt32Size(36, self.iVoiceRecognition);
   }
   size_ += self.unknownFields.serializedSize;
   memoizedSerializedSize = size_;
@@ -1590,6 +1605,9 @@ static UserBaseInfoNet* defaultUserBaseInfoNetInstance = nil;
   if (self.hasISecurityProtectStatus) {
     [output appendFormat:@"%@%@: %@\n", indent, @"iSecurityProtectStatus", [NSNumber numberWithInteger:self.iSecurityProtectStatus]];
   }
+  if (self.hasIVoiceRecognition) {
+    [output appendFormat:@"%@%@: %@\n", indent, @"iVoiceRecognition", [NSNumber numberWithInteger:self.iVoiceRecognition]];
+  }
   [self.unknownFields writeDescriptionTo:output withIndent:indent];
 }
 - (BOOL) isEqual:(id)other {
@@ -1669,6 +1687,8 @@ static UserBaseInfoNet* defaultUserBaseInfoNetInstance = nil;
       (!self.hasISecurityStatus || self.iSecurityStatus == otherMessage.iSecurityStatus) &&
       self.hasISecurityProtectStatus == otherMessage.hasISecurityProtectStatus &&
       (!self.hasISecurityProtectStatus || self.iSecurityProtectStatus == otherMessage.iSecurityProtectStatus) &&
+      self.hasIVoiceRecognition == otherMessage.hasIVoiceRecognition &&
+      (!self.hasIVoiceRecognition || self.iVoiceRecognition == otherMessage.iVoiceRecognition) &&
       (self.unknownFields == otherMessage.unknownFields || (self.unknownFields != nil && [self.unknownFields isEqual:otherMessage.unknownFields]));
 }
 - (NSUInteger) hash {
@@ -1777,6 +1797,9 @@ static UserBaseInfoNet* defaultUserBaseInfoNetInstance = nil;
   }
   if (self.hasISecurityProtectStatus) {
     hashCode = hashCode * 31 + [[NSNumber numberWithInteger:self.iSecurityProtectStatus] hash];
+  }
+  if (self.hasIVoiceRecognition) {
+    hashCode = hashCode * 31 + [[NSNumber numberWithInteger:self.iVoiceRecognition] hash];
   }
   hashCode = hashCode * 31 + [self.unknownFields hash];
   return hashCode;
@@ -1933,6 +1956,9 @@ static UserBaseInfoNet* defaultUserBaseInfoNetInstance = nil;
   }
   if (other.hasISecurityProtectStatus) {
     [self setISecurityProtectStatus:other.iSecurityProtectStatus];
+  }
+  if (other.hasIVoiceRecognition) {
+    [self setIVoiceRecognition:other.iVoiceRecognition];
   }
   [self mergeUnknownFields:other.unknownFields];
   return self;
@@ -2113,6 +2139,10 @@ static UserBaseInfoNet* defaultUserBaseInfoNetInstance = nil;
       }
       case 280: {
         [self setISecurityProtectStatus:[input readInt32]];
+        break;
+      }
+      case 288: {
+        [self setIVoiceRecognition:[input readInt32]];
         break;
       }
     }
@@ -2686,6 +2716,22 @@ static UserBaseInfoNet* defaultUserBaseInfoNetInstance = nil;
 - (UserBaseInfoNetBuilder*) clearISecurityProtectStatus {
   result.hasISecurityProtectStatus = NO;
   result.iSecurityProtectStatus = 0;
+  return self;
+}
+- (BOOL) hasIVoiceRecognition {
+  return result.hasIVoiceRecognition;
+}
+- (SInt32) iVoiceRecognition {
+  return result.iVoiceRecognition;
+}
+- (UserBaseInfoNetBuilder*) setIVoiceRecognition:(SInt32) value {
+  result.hasIVoiceRecognition = YES;
+  result.iVoiceRecognition = value;
+  return self;
+}
+- (UserBaseInfoNetBuilder*) clearIVoiceRecognition {
+  result.hasIVoiceRecognition = NO;
+  result.iVoiceRecognition = 0;
   return self;
 }
 @end
