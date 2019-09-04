@@ -2685,6 +2685,7 @@ message SCPushVoicePrintVerification{
     required int64 uuid = 2;                                                    //玩家uuid
     required int64 verificationTime = 3;                                        //验证开始的时间戳
     required int64 countDownTime = 4;                                           //弹框倒计时时间 单位:秒
+    required string phrase = 5;                                                 //短语
 }
 
 message CSPushVoicePrintVerificationRsp{
