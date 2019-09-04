@@ -184,6 +184,8 @@
 @class CSPushClubMessageBuilder;
 @class CSPushMsgRsp;
 @class CSPushMsgRspBuilder;
+@class CSPushVoicePrintVerificationRsp;
+@class CSPushVoicePrintVerificationRspBuilder;
 @class CSQuickLogin;
 @class CSQuickLoginBuilder;
 @class CSQuitQuickGameRoom;
@@ -660,6 +662,8 @@
 @class SCPushKickOffBuilder;
 @class SCPushMsg;
 @class SCPushMsgBuilder;
+@class SCPushVoicePrintVerification;
+@class SCPushVoicePrintVerificationBuilder;
 @class SCQuickLoginRsp;
 @class SCQuickLoginRspBuilder;
 @class SCQuitQuickGameRoomRsp;
@@ -24298,6 +24302,131 @@ BOOL INSURANCE_STATUSIsValidValue(INSURANCE_STATUS value);
 - (SInt32) iType;
 - (SCGetUserStrIDRspBuilder*) setIType:(SInt32) value;
 - (SCGetUserStrIDRspBuilder*) clearIType;
+@end
+
+@interface SCPushVoicePrintVerification : PBGeneratedMessage {
+@private
+  BOOL hasRoomid_:1;
+  BOOL hasUuid_:1;
+  BOOL hasVerificationTime_:1;
+  BOOL hasCountDownTime_:1;
+  SInt64 roomid;
+  SInt64 uuid;
+  SInt64 verificationTime;
+  SInt64 countDownTime;
+}
+- (BOOL) hasRoomid;
+- (BOOL) hasUuid;
+- (BOOL) hasVerificationTime;
+- (BOOL) hasCountDownTime;
+@property (readonly) SInt64 roomid;
+@property (readonly) SInt64 uuid;
+@property (readonly) SInt64 verificationTime;
+@property (readonly) SInt64 countDownTime;
+
++ (SCPushVoicePrintVerification*) defaultInstance;
+- (SCPushVoicePrintVerification*) defaultInstance;
+
+- (BOOL) isInitialized;
+- (void) writeToCodedOutputStream:(PBCodedOutputStream*) output;
+- (SCPushVoicePrintVerificationBuilder*) builder;
++ (SCPushVoicePrintVerificationBuilder*) builder;
++ (SCPushVoicePrintVerificationBuilder*) builderWithPrototype:(SCPushVoicePrintVerification*) prototype;
+- (SCPushVoicePrintVerificationBuilder*) toBuilder;
+
++ (SCPushVoicePrintVerification*) parseFromData:(NSData*) data;
++ (SCPushVoicePrintVerification*) parseFromData:(NSData*) data extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
++ (SCPushVoicePrintVerification*) parseFromInputStream:(NSInputStream*) input;
++ (SCPushVoicePrintVerification*) parseFromInputStream:(NSInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
++ (SCPushVoicePrintVerification*) parseFromCodedInputStream:(PBCodedInputStream*) input;
++ (SCPushVoicePrintVerification*) parseFromCodedInputStream:(PBCodedInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
+@end
+
+@interface SCPushVoicePrintVerificationBuilder : PBGeneratedMessageBuilder {
+@private
+  SCPushVoicePrintVerification* result;
+}
+
+- (SCPushVoicePrintVerification*) defaultInstance;
+
+- (SCPushVoicePrintVerificationBuilder*) clear;
+- (SCPushVoicePrintVerificationBuilder*) clone;
+
+- (SCPushVoicePrintVerification*) build;
+- (SCPushVoicePrintVerification*) buildPartial;
+
+- (SCPushVoicePrintVerificationBuilder*) mergeFrom:(SCPushVoicePrintVerification*) other;
+- (SCPushVoicePrintVerificationBuilder*) mergeFromCodedInputStream:(PBCodedInputStream*) input;
+- (SCPushVoicePrintVerificationBuilder*) mergeFromCodedInputStream:(PBCodedInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
+
+- (BOOL) hasRoomid;
+- (SInt64) roomid;
+- (SCPushVoicePrintVerificationBuilder*) setRoomid:(SInt64) value;
+- (SCPushVoicePrintVerificationBuilder*) clearRoomid;
+
+- (BOOL) hasUuid;
+- (SInt64) uuid;
+- (SCPushVoicePrintVerificationBuilder*) setUuid:(SInt64) value;
+- (SCPushVoicePrintVerificationBuilder*) clearUuid;
+
+- (BOOL) hasVerificationTime;
+- (SInt64) verificationTime;
+- (SCPushVoicePrintVerificationBuilder*) setVerificationTime:(SInt64) value;
+- (SCPushVoicePrintVerificationBuilder*) clearVerificationTime;
+
+- (BOOL) hasCountDownTime;
+- (SInt64) countDownTime;
+- (SCPushVoicePrintVerificationBuilder*) setCountDownTime:(SInt64) value;
+- (SCPushVoicePrintVerificationBuilder*) clearCountDownTime;
+@end
+
+@interface CSPushVoicePrintVerificationRsp : PBGeneratedMessage {
+@private
+  BOOL hasEErrCode_:1;
+  ERROR_CODE_TYPE eErrCode;
+}
+- (BOOL) hasEErrCode;
+@property (readonly) ERROR_CODE_TYPE eErrCode;
+
++ (CSPushVoicePrintVerificationRsp*) defaultInstance;
+- (CSPushVoicePrintVerificationRsp*) defaultInstance;
+
+- (BOOL) isInitialized;
+- (void) writeToCodedOutputStream:(PBCodedOutputStream*) output;
+- (CSPushVoicePrintVerificationRspBuilder*) builder;
++ (CSPushVoicePrintVerificationRspBuilder*) builder;
++ (CSPushVoicePrintVerificationRspBuilder*) builderWithPrototype:(CSPushVoicePrintVerificationRsp*) prototype;
+- (CSPushVoicePrintVerificationRspBuilder*) toBuilder;
+
++ (CSPushVoicePrintVerificationRsp*) parseFromData:(NSData*) data;
++ (CSPushVoicePrintVerificationRsp*) parseFromData:(NSData*) data extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
++ (CSPushVoicePrintVerificationRsp*) parseFromInputStream:(NSInputStream*) input;
++ (CSPushVoicePrintVerificationRsp*) parseFromInputStream:(NSInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
++ (CSPushVoicePrintVerificationRsp*) parseFromCodedInputStream:(PBCodedInputStream*) input;
++ (CSPushVoicePrintVerificationRsp*) parseFromCodedInputStream:(PBCodedInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
+@end
+
+@interface CSPushVoicePrintVerificationRspBuilder : PBGeneratedMessageBuilder {
+@private
+  CSPushVoicePrintVerificationRsp* result;
+}
+
+- (CSPushVoicePrintVerificationRsp*) defaultInstance;
+
+- (CSPushVoicePrintVerificationRspBuilder*) clear;
+- (CSPushVoicePrintVerificationRspBuilder*) clone;
+
+- (CSPushVoicePrintVerificationRsp*) build;
+- (CSPushVoicePrintVerificationRsp*) buildPartial;
+
+- (CSPushVoicePrintVerificationRspBuilder*) mergeFrom:(CSPushVoicePrintVerificationRsp*) other;
+- (CSPushVoicePrintVerificationRspBuilder*) mergeFromCodedInputStream:(PBCodedInputStream*) input;
+- (CSPushVoicePrintVerificationRspBuilder*) mergeFromCodedInputStream:(PBCodedInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
+
+- (BOOL) hasEErrCode;
+- (ERROR_CODE_TYPE) eErrCode;
+- (CSPushVoicePrintVerificationRspBuilder*) setEErrCode:(ERROR_CODE_TYPE) value;
+- (CSPushVoicePrintVerificationRspBuilder*) clearEErrCode;
 @end
 
 

@@ -111048,5 +111048,563 @@ static SCGetUserStrIDRsp* defaultSCGetUserStrIDRspInstance = nil;
 }
 @end
 
+@interface SCPushVoicePrintVerification ()
+@property SInt64 roomid;
+@property SInt64 uuid;
+@property SInt64 verificationTime;
+@property SInt64 countDownTime;
+@end
+
+@implementation SCPushVoicePrintVerification
+
+- (BOOL) hasRoomid {
+  return !!hasRoomid_;
+}
+- (void) setHasRoomid:(BOOL) value_ {
+  hasRoomid_ = !!value_;
+}
+@synthesize roomid;
+- (BOOL) hasUuid {
+  return !!hasUuid_;
+}
+- (void) setHasUuid:(BOOL) value_ {
+  hasUuid_ = !!value_;
+}
+@synthesize uuid;
+- (BOOL) hasVerificationTime {
+  return !!hasVerificationTime_;
+}
+- (void) setHasVerificationTime:(BOOL) value_ {
+  hasVerificationTime_ = !!value_;
+}
+@synthesize verificationTime;
+- (BOOL) hasCountDownTime {
+  return !!hasCountDownTime_;
+}
+- (void) setHasCountDownTime:(BOOL) value_ {
+  hasCountDownTime_ = !!value_;
+}
+@synthesize countDownTime;
+- (id) init {
+  if ((self = [super init])) {
+    self.roomid = 0L;
+    self.uuid = 0L;
+    self.verificationTime = 0L;
+    self.countDownTime = 0L;
+  }
+  return self;
+}
+static SCPushVoicePrintVerification* defaultSCPushVoicePrintVerificationInstance = nil;
++ (void) initialize {
+  if (self == [SCPushVoicePrintVerification class]) {
+    defaultSCPushVoicePrintVerificationInstance = [[SCPushVoicePrintVerification alloc] init];
+  }
+}
++ (SCPushVoicePrintVerification*) defaultInstance {
+  return defaultSCPushVoicePrintVerificationInstance;
+}
+- (SCPushVoicePrintVerification*) defaultInstance {
+  return defaultSCPushVoicePrintVerificationInstance;
+}
+- (BOOL) isInitialized {
+  if (!self.hasRoomid) {
+    return NO;
+  }
+  if (!self.hasUuid) {
+    return NO;
+  }
+  if (!self.hasVerificationTime) {
+    return NO;
+  }
+  if (!self.hasCountDownTime) {
+    return NO;
+  }
+  return YES;
+}
+- (void) writeToCodedOutputStream:(PBCodedOutputStream*) output {
+  if (self.hasRoomid) {
+    [output writeInt64:1 value:self.roomid];
+  }
+  if (self.hasUuid) {
+    [output writeInt64:2 value:self.uuid];
+  }
+  if (self.hasVerificationTime) {
+    [output writeInt64:3 value:self.verificationTime];
+  }
+  if (self.hasCountDownTime) {
+    [output writeInt64:4 value:self.countDownTime];
+  }
+  [self.unknownFields writeToCodedOutputStream:output];
+}
+- (SInt32) serializedSize {
+  __block SInt32 size_ = memoizedSerializedSize;
+  if (size_ != -1) {
+    return size_;
+  }
+
+  size_ = 0;
+  if (self.hasRoomid) {
+    size_ += computeInt64Size(1, self.roomid);
+  }
+  if (self.hasUuid) {
+    size_ += computeInt64Size(2, self.uuid);
+  }
+  if (self.hasVerificationTime) {
+    size_ += computeInt64Size(3, self.verificationTime);
+  }
+  if (self.hasCountDownTime) {
+    size_ += computeInt64Size(4, self.countDownTime);
+  }
+  size_ += self.unknownFields.serializedSize;
+  memoizedSerializedSize = size_;
+  return size_;
+}
++ (SCPushVoicePrintVerification*) parseFromData:(NSData*) data {
+  return (SCPushVoicePrintVerification*)[[[SCPushVoicePrintVerification builder] mergeFromData:data] build];
+}
++ (SCPushVoicePrintVerification*) parseFromData:(NSData*) data extensionRegistry:(PBExtensionRegistry*) extensionRegistry {
+  return (SCPushVoicePrintVerification*)[[[SCPushVoicePrintVerification builder] mergeFromData:data extensionRegistry:extensionRegistry] build];
+}
++ (SCPushVoicePrintVerification*) parseFromInputStream:(NSInputStream*) input {
+  return (SCPushVoicePrintVerification*)[[[SCPushVoicePrintVerification builder] mergeFromInputStream:input] build];
+}
++ (SCPushVoicePrintVerification*) parseFromInputStream:(NSInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry {
+  return (SCPushVoicePrintVerification*)[[[SCPushVoicePrintVerification builder] mergeFromInputStream:input extensionRegistry:extensionRegistry] build];
+}
++ (SCPushVoicePrintVerification*) parseFromCodedInputStream:(PBCodedInputStream*) input {
+  return (SCPushVoicePrintVerification*)[[[SCPushVoicePrintVerification builder] mergeFromCodedInputStream:input] build];
+}
++ (SCPushVoicePrintVerification*) parseFromCodedInputStream:(PBCodedInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry {
+  return (SCPushVoicePrintVerification*)[[[SCPushVoicePrintVerification builder] mergeFromCodedInputStream:input extensionRegistry:extensionRegistry] build];
+}
++ (SCPushVoicePrintVerificationBuilder*) builder {
+  return [[SCPushVoicePrintVerificationBuilder alloc] init];
+}
++ (SCPushVoicePrintVerificationBuilder*) builderWithPrototype:(SCPushVoicePrintVerification*) prototype {
+  return [[SCPushVoicePrintVerification builder] mergeFrom:prototype];
+}
+- (SCPushVoicePrintVerificationBuilder*) builder {
+  return [SCPushVoicePrintVerification builder];
+}
+- (SCPushVoicePrintVerificationBuilder*) toBuilder {
+  return [SCPushVoicePrintVerification builderWithPrototype:self];
+}
+- (void) writeDescriptionTo:(NSMutableString*) output withIndent:(NSString*) indent {
+  if (self.hasRoomid) {
+    [output appendFormat:@"%@%@: %@\n", indent, @"roomid", [NSNumber numberWithLongLong:self.roomid]];
+  }
+  if (self.hasUuid) {
+    [output appendFormat:@"%@%@: %@\n", indent, @"uuid", [NSNumber numberWithLongLong:self.uuid]];
+  }
+  if (self.hasVerificationTime) {
+    [output appendFormat:@"%@%@: %@\n", indent, @"verificationTime", [NSNumber numberWithLongLong:self.verificationTime]];
+  }
+  if (self.hasCountDownTime) {
+    [output appendFormat:@"%@%@: %@\n", indent, @"countDownTime", [NSNumber numberWithLongLong:self.countDownTime]];
+  }
+  [self.unknownFields writeDescriptionTo:output withIndent:indent];
+}
+- (BOOL) isEqual:(id)other {
+  if (other == self) {
+    return YES;
+  }
+  if (![other isKindOfClass:[SCPushVoicePrintVerification class]]) {
+    return NO;
+  }
+  SCPushVoicePrintVerification *otherMessage = other;
+  return
+      self.hasRoomid == otherMessage.hasRoomid &&
+      (!self.hasRoomid || self.roomid == otherMessage.roomid) &&
+      self.hasUuid == otherMessage.hasUuid &&
+      (!self.hasUuid || self.uuid == otherMessage.uuid) &&
+      self.hasVerificationTime == otherMessage.hasVerificationTime &&
+      (!self.hasVerificationTime || self.verificationTime == otherMessage.verificationTime) &&
+      self.hasCountDownTime == otherMessage.hasCountDownTime &&
+      (!self.hasCountDownTime || self.countDownTime == otherMessage.countDownTime) &&
+      (self.unknownFields == otherMessage.unknownFields || (self.unknownFields != nil && [self.unknownFields isEqual:otherMessage.unknownFields]));
+}
+- (NSUInteger) hash {
+  __block NSUInteger hashCode = 7;
+  if (self.hasRoomid) {
+    hashCode = hashCode * 31 + [[NSNumber numberWithLongLong:self.roomid] hash];
+  }
+  if (self.hasUuid) {
+    hashCode = hashCode * 31 + [[NSNumber numberWithLongLong:self.uuid] hash];
+  }
+  if (self.hasVerificationTime) {
+    hashCode = hashCode * 31 + [[NSNumber numberWithLongLong:self.verificationTime] hash];
+  }
+  if (self.hasCountDownTime) {
+    hashCode = hashCode * 31 + [[NSNumber numberWithLongLong:self.countDownTime] hash];
+  }
+  hashCode = hashCode * 31 + [self.unknownFields hash];
+  return hashCode;
+}
+@end
+
+@interface SCPushVoicePrintVerificationBuilder()
+@property (strong) SCPushVoicePrintVerification* result;
+@end
+
+@implementation SCPushVoicePrintVerificationBuilder
+@synthesize result;
+- (id) init {
+  if ((self = [super init])) {
+    self.result = [[SCPushVoicePrintVerification alloc] init];
+  }
+  return self;
+}
+- (PBGeneratedMessage*) internalGetResult {
+  return result;
+}
+- (SCPushVoicePrintVerificationBuilder*) clear {
+  self.result = [[SCPushVoicePrintVerification alloc] init];
+  return self;
+}
+- (SCPushVoicePrintVerificationBuilder*) clone {
+  return [SCPushVoicePrintVerification builderWithPrototype:result];
+}
+- (SCPushVoicePrintVerification*) defaultInstance {
+  return [SCPushVoicePrintVerification defaultInstance];
+}
+- (SCPushVoicePrintVerification*) build {
+  [self checkInitialized];
+  return [self buildPartial];
+}
+- (SCPushVoicePrintVerification*) buildPartial {
+  SCPushVoicePrintVerification* returnMe = result;
+  self.result = nil;
+  return returnMe;
+}
+- (SCPushVoicePrintVerificationBuilder*) mergeFrom:(SCPushVoicePrintVerification*) other {
+  if (other == [SCPushVoicePrintVerification defaultInstance]) {
+    return self;
+  }
+  if (other.hasRoomid) {
+    [self setRoomid:other.roomid];
+  }
+  if (other.hasUuid) {
+    [self setUuid:other.uuid];
+  }
+  if (other.hasVerificationTime) {
+    [self setVerificationTime:other.verificationTime];
+  }
+  if (other.hasCountDownTime) {
+    [self setCountDownTime:other.countDownTime];
+  }
+  [self mergeUnknownFields:other.unknownFields];
+  return self;
+}
+- (SCPushVoicePrintVerificationBuilder*) mergeFromCodedInputStream:(PBCodedInputStream*) input {
+  return [self mergeFromCodedInputStream:input extensionRegistry:[PBExtensionRegistry emptyRegistry]];
+}
+- (SCPushVoicePrintVerificationBuilder*) mergeFromCodedInputStream:(PBCodedInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry {
+  PBUnknownFieldSetBuilder* unknownFields = [PBUnknownFieldSet builderWithUnknownFields:self.unknownFields];
+  while (YES) {
+    SInt32 tag = [input readTag];
+    switch (tag) {
+      case 0:
+        [self setUnknownFields:[unknownFields build]];
+        return self;
+      default: {
+        if (![self parseUnknownField:input unknownFields:unknownFields extensionRegistry:extensionRegistry tag:tag]) {
+          [self setUnknownFields:[unknownFields build]];
+          return self;
+        }
+        break;
+      }
+      case 8: {
+        [self setRoomid:[input readInt64]];
+        break;
+      }
+      case 16: {
+        [self setUuid:[input readInt64]];
+        break;
+      }
+      case 24: {
+        [self setVerificationTime:[input readInt64]];
+        break;
+      }
+      case 32: {
+        [self setCountDownTime:[input readInt64]];
+        break;
+      }
+    }
+  }
+}
+- (BOOL) hasRoomid {
+  return result.hasRoomid;
+}
+- (SInt64) roomid {
+  return result.roomid;
+}
+- (SCPushVoicePrintVerificationBuilder*) setRoomid:(SInt64) value {
+  result.hasRoomid = YES;
+  result.roomid = value;
+  return self;
+}
+- (SCPushVoicePrintVerificationBuilder*) clearRoomid {
+  result.hasRoomid = NO;
+  result.roomid = 0L;
+  return self;
+}
+- (BOOL) hasUuid {
+  return result.hasUuid;
+}
+- (SInt64) uuid {
+  return result.uuid;
+}
+- (SCPushVoicePrintVerificationBuilder*) setUuid:(SInt64) value {
+  result.hasUuid = YES;
+  result.uuid = value;
+  return self;
+}
+- (SCPushVoicePrintVerificationBuilder*) clearUuid {
+  result.hasUuid = NO;
+  result.uuid = 0L;
+  return self;
+}
+- (BOOL) hasVerificationTime {
+  return result.hasVerificationTime;
+}
+- (SInt64) verificationTime {
+  return result.verificationTime;
+}
+- (SCPushVoicePrintVerificationBuilder*) setVerificationTime:(SInt64) value {
+  result.hasVerificationTime = YES;
+  result.verificationTime = value;
+  return self;
+}
+- (SCPushVoicePrintVerificationBuilder*) clearVerificationTime {
+  result.hasVerificationTime = NO;
+  result.verificationTime = 0L;
+  return self;
+}
+- (BOOL) hasCountDownTime {
+  return result.hasCountDownTime;
+}
+- (SInt64) countDownTime {
+  return result.countDownTime;
+}
+- (SCPushVoicePrintVerificationBuilder*) setCountDownTime:(SInt64) value {
+  result.hasCountDownTime = YES;
+  result.countDownTime = value;
+  return self;
+}
+- (SCPushVoicePrintVerificationBuilder*) clearCountDownTime {
+  result.hasCountDownTime = NO;
+  result.countDownTime = 0L;
+  return self;
+}
+@end
+
+@interface CSPushVoicePrintVerificationRsp ()
+@property ERROR_CODE_TYPE eErrCode;
+@end
+
+@implementation CSPushVoicePrintVerificationRsp
+
+- (BOOL) hasEErrCode {
+  return !!hasEErrCode_;
+}
+- (void) setHasEErrCode:(BOOL) value_ {
+  hasEErrCode_ = !!value_;
+}
+@synthesize eErrCode;
+- (id) init {
+  if ((self = [super init])) {
+    self.eErrCode = ERROR_CODE_TYPEErrorCodeTypeSuccess;
+  }
+  return self;
+}
+static CSPushVoicePrintVerificationRsp* defaultCSPushVoicePrintVerificationRspInstance = nil;
++ (void) initialize {
+  if (self == [CSPushVoicePrintVerificationRsp class]) {
+    defaultCSPushVoicePrintVerificationRspInstance = [[CSPushVoicePrintVerificationRsp alloc] init];
+  }
+}
++ (CSPushVoicePrintVerificationRsp*) defaultInstance {
+  return defaultCSPushVoicePrintVerificationRspInstance;
+}
+- (CSPushVoicePrintVerificationRsp*) defaultInstance {
+  return defaultCSPushVoicePrintVerificationRspInstance;
+}
+- (BOOL) isInitialized {
+  if (!self.hasEErrCode) {
+    return NO;
+  }
+  return YES;
+}
+- (void) writeToCodedOutputStream:(PBCodedOutputStream*) output {
+  if (self.hasEErrCode) {
+    [output writeEnum:1 value:self.eErrCode];
+  }
+  [self.unknownFields writeToCodedOutputStream:output];
+}
+- (SInt32) serializedSize {
+  __block SInt32 size_ = memoizedSerializedSize;
+  if (size_ != -1) {
+    return size_;
+  }
+
+  size_ = 0;
+  if (self.hasEErrCode) {
+    size_ += computeEnumSize(1, self.eErrCode);
+  }
+  size_ += self.unknownFields.serializedSize;
+  memoizedSerializedSize = size_;
+  return size_;
+}
++ (CSPushVoicePrintVerificationRsp*) parseFromData:(NSData*) data {
+  return (CSPushVoicePrintVerificationRsp*)[[[CSPushVoicePrintVerificationRsp builder] mergeFromData:data] build];
+}
++ (CSPushVoicePrintVerificationRsp*) parseFromData:(NSData*) data extensionRegistry:(PBExtensionRegistry*) extensionRegistry {
+  return (CSPushVoicePrintVerificationRsp*)[[[CSPushVoicePrintVerificationRsp builder] mergeFromData:data extensionRegistry:extensionRegistry] build];
+}
++ (CSPushVoicePrintVerificationRsp*) parseFromInputStream:(NSInputStream*) input {
+  return (CSPushVoicePrintVerificationRsp*)[[[CSPushVoicePrintVerificationRsp builder] mergeFromInputStream:input] build];
+}
++ (CSPushVoicePrintVerificationRsp*) parseFromInputStream:(NSInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry {
+  return (CSPushVoicePrintVerificationRsp*)[[[CSPushVoicePrintVerificationRsp builder] mergeFromInputStream:input extensionRegistry:extensionRegistry] build];
+}
++ (CSPushVoicePrintVerificationRsp*) parseFromCodedInputStream:(PBCodedInputStream*) input {
+  return (CSPushVoicePrintVerificationRsp*)[[[CSPushVoicePrintVerificationRsp builder] mergeFromCodedInputStream:input] build];
+}
++ (CSPushVoicePrintVerificationRsp*) parseFromCodedInputStream:(PBCodedInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry {
+  return (CSPushVoicePrintVerificationRsp*)[[[CSPushVoicePrintVerificationRsp builder] mergeFromCodedInputStream:input extensionRegistry:extensionRegistry] build];
+}
++ (CSPushVoicePrintVerificationRspBuilder*) builder {
+  return [[CSPushVoicePrintVerificationRspBuilder alloc] init];
+}
++ (CSPushVoicePrintVerificationRspBuilder*) builderWithPrototype:(CSPushVoicePrintVerificationRsp*) prototype {
+  return [[CSPushVoicePrintVerificationRsp builder] mergeFrom:prototype];
+}
+- (CSPushVoicePrintVerificationRspBuilder*) builder {
+  return [CSPushVoicePrintVerificationRsp builder];
+}
+- (CSPushVoicePrintVerificationRspBuilder*) toBuilder {
+  return [CSPushVoicePrintVerificationRsp builderWithPrototype:self];
+}
+- (void) writeDescriptionTo:(NSMutableString*) output withIndent:(NSString*) indent {
+  if (self.hasEErrCode) {
+    [output appendFormat:@"%@%@: %d\n", indent, @"eErrCode", self.eErrCode];
+  }
+  [self.unknownFields writeDescriptionTo:output withIndent:indent];
+}
+- (BOOL) isEqual:(id)other {
+  if (other == self) {
+    return YES;
+  }
+  if (![other isKindOfClass:[CSPushVoicePrintVerificationRsp class]]) {
+    return NO;
+  }
+  CSPushVoicePrintVerificationRsp *otherMessage = other;
+  return
+      self.hasEErrCode == otherMessage.hasEErrCode &&
+      (!self.hasEErrCode || self.eErrCode == otherMessage.eErrCode) &&
+      (self.unknownFields == otherMessage.unknownFields || (self.unknownFields != nil && [self.unknownFields isEqual:otherMessage.unknownFields]));
+}
+- (NSUInteger) hash {
+  __block NSUInteger hashCode = 7;
+  if (self.hasEErrCode) {
+    hashCode = hashCode * 31 + self.eErrCode;
+  }
+  hashCode = hashCode * 31 + [self.unknownFields hash];
+  return hashCode;
+}
+@end
+
+@interface CSPushVoicePrintVerificationRspBuilder()
+@property (strong) CSPushVoicePrintVerificationRsp* result;
+@end
+
+@implementation CSPushVoicePrintVerificationRspBuilder
+@synthesize result;
+- (id) init {
+  if ((self = [super init])) {
+    self.result = [[CSPushVoicePrintVerificationRsp alloc] init];
+  }
+  return self;
+}
+- (PBGeneratedMessage*) internalGetResult {
+  return result;
+}
+- (CSPushVoicePrintVerificationRspBuilder*) clear {
+  self.result = [[CSPushVoicePrintVerificationRsp alloc] init];
+  return self;
+}
+- (CSPushVoicePrintVerificationRspBuilder*) clone {
+  return [CSPushVoicePrintVerificationRsp builderWithPrototype:result];
+}
+- (CSPushVoicePrintVerificationRsp*) defaultInstance {
+  return [CSPushVoicePrintVerificationRsp defaultInstance];
+}
+- (CSPushVoicePrintVerificationRsp*) build {
+  [self checkInitialized];
+  return [self buildPartial];
+}
+- (CSPushVoicePrintVerificationRsp*) buildPartial {
+  CSPushVoicePrintVerificationRsp* returnMe = result;
+  self.result = nil;
+  return returnMe;
+}
+- (CSPushVoicePrintVerificationRspBuilder*) mergeFrom:(CSPushVoicePrintVerificationRsp*) other {
+  if (other == [CSPushVoicePrintVerificationRsp defaultInstance]) {
+    return self;
+  }
+  if (other.hasEErrCode) {
+    [self setEErrCode:other.eErrCode];
+  }
+  [self mergeUnknownFields:other.unknownFields];
+  return self;
+}
+- (CSPushVoicePrintVerificationRspBuilder*) mergeFromCodedInputStream:(PBCodedInputStream*) input {
+  return [self mergeFromCodedInputStream:input extensionRegistry:[PBExtensionRegistry emptyRegistry]];
+}
+- (CSPushVoicePrintVerificationRspBuilder*) mergeFromCodedInputStream:(PBCodedInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry {
+  PBUnknownFieldSetBuilder* unknownFields = [PBUnknownFieldSet builderWithUnknownFields:self.unknownFields];
+  while (YES) {
+    SInt32 tag = [input readTag];
+    switch (tag) {
+      case 0:
+        [self setUnknownFields:[unknownFields build]];
+        return self;
+      default: {
+        if (![self parseUnknownField:input unknownFields:unknownFields extensionRegistry:extensionRegistry tag:tag]) {
+          [self setUnknownFields:[unknownFields build]];
+          return self;
+        }
+        break;
+      }
+      case 8: {
+        ERROR_CODE_TYPE value = (ERROR_CODE_TYPE)[input readEnum];
+        if (ERROR_CODE_TYPEIsValidValue(value)) {
+          [self setEErrCode:value];
+        } else {
+          [unknownFields mergeVarintField:1 value:value];
+        }
+        break;
+      }
+    }
+  }
+}
+- (BOOL) hasEErrCode {
+  return result.hasEErrCode;
+}
+- (ERROR_CODE_TYPE) eErrCode {
+  return result.eErrCode;
+}
+- (CSPushVoicePrintVerificationRspBuilder*) setEErrCode:(ERROR_CODE_TYPE) value {
+  result.hasEErrCode = YES;
+  result.eErrCode = value;
+  return self;
+}
+- (CSPushVoicePrintVerificationRspBuilder*) clearEErrCode {
+  result.hasEErrCode = NO;
+  result.eErrCode = ERROR_CODE_TYPEErrorCodeTypeSuccess;
+  return self;
+}
+@end
+
 
 // @@protoc_insertion_point(global_scope)

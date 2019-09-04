@@ -231,6 +231,8 @@
 @class CSPushClubMessageBuilder;
 @class CSPushMsgRsp;
 @class CSPushMsgRspBuilder;
+@class CSPushVoicePrintVerificationRsp;
+@class CSPushVoicePrintVerificationRspBuilder;
 @class CSQuickLogin;
 @class CSQuickLoginBuilder;
 @class CSQuitQuickGameRoom;
@@ -767,6 +769,8 @@
 @class SCPushKickOffBuilder;
 @class SCPushMsg;
 @class SCPushMsgBuilder;
+@class SCPushVoicePrintVerification;
+@class SCPushVoicePrintVerificationBuilder;
 @class SCQuickLoginRsp;
 @class SCQuickLoginRspBuilder;
 @class SCQuitQuickGameRoomRsp;
