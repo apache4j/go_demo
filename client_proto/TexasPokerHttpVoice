@@ -1,0 +1,61 @@
+import "client_proto/TexasPokerCommon.proto";
+
+package texaspoker;
+option java_package = "com.texaspoker.moment";
+option java_outer_classname = "TexasPokerHttpVoice";
+
+
+
+//开启注册声纹
+message CSRegisterVoice{
+    required int64 uuid = 1 ;
+    optional int32 iLanguageType = 2;               //语言类型
+}
+
+message SCRegisterVoiceRsp{
+    required ERROR_CODE_TYPE eErrCode = 1;
+    repeated string vWords = 2;
+}
+
+
+//设置声纹
+message CSSetVoice{
+    required int64 uuid = 1
+    optional bytes voiceData = 2                   //声音数据
+    string   sWord = 3;                            //验证单词 
+};
+
+message SCSetVoiceRsp{
+    required int32 iErrCode=1;             // -1 超时失败  0 单次失败 1 单次成功 2 单词成功 3 整体流程成功 
+    optional string words = 2;             // 下一个单词 
+
+};
+
+//取消注册声纹
+message CSCancelRegisterVoice{
+    required int64 uuid = 1
+}
+message SCCancelRegisterVoice{
+     required ERROR_CODE_TYPE eErrCode=1;
+}
+
+//验证协议
+message CSUploadVoice{
+    required int64 uuid = 1
+    optional bytes voiceData = 2                   //声音数据
+    string   sWord = 3;                            //验证单词 
+};
+
+message SCUploadVoiceRsp{
+    required ERROR_CODE_TYPE eErrCode=1;
+    optional int32 = 2 ;                            //错误次数
+};
+
+
+//取消验证协议  
+message CSCancelUploadVoice{
+    required int64 uuid = 1
+}
+message SCCancelUploadVoice{
+     required ERROR_CODE_TYPE eErrCode=1;
+}

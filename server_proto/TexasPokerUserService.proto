@@ -733,6 +733,18 @@ message GetUserSecurityCodeResponse{
      optional string sCode = 2;                                              //0关闭 1开启
 }
 
+
+//设置安全码
+message SetUserVoiceRecognitionRequest{
+     required int64 uuid = 1;
+     optional int32 iType = 2;                                              //0关闭 1开启
+}
+
+message SetUserVoiceRecognitionResponse{
+     required int32 iErrorCode = 1;                                          //成功码   
+}
+
+
 //debug接口 清理内存user信息
 message DebugClearUserInfoRequest{
      required int64 uuid = 1;
@@ -835,6 +847,8 @@ service UserService {
     rpc setUserProtectStatus(SetUserProtectStatusRequest) returns(SetUserProtectStatusResponse);
     rpc setUserSecurityCode(SetUserSecurityCodeRequest) returns(SetUserSecurityCodeResponse);
     rpc getUserSecurityCode(GetUserSecurityCodeRequest) returns(GetUserSecurityCodeResponse);
+
+    rpc setUserVoiceRecognition(SetUserVoiceRecognitionRequest) returns(SetUserVoiceRecognitionResponse);
 
     rpc debugClearUserInfo(DebugClearUserInfoRequest) returns(DebugClearUserInfoResponse);
 

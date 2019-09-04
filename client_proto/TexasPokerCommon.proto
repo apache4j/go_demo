@@ -90,6 +90,7 @@ message UserBaseInfoNet
     optional string sEmail = 33;                //邮箱 
     optional int32 iSecurityStatus = 34 ;       //是否开始安全码模式
     optional int32 iSecurityProtectStatus = 35 ;  //安全码模式保护开关  (在开启安全码模式下才生效) 
+    optional int32 iVoiceRecognition = 36 ;       //声纹识别 0未录入 1 录入
 }
 
 // [玩家基本信息]
