@@ -24075,12 +24075,16 @@ BOOL INSURANCE_STATUSIsValidValue(INSURANCE_STATUS value);
 @interface SCUploadSecurityCodeRsp : PBGeneratedMessage {
 @private
   BOOL hasLRetryTime_:1;
+  BOOL hasLCountdownTime_:1;
+  BOOL hasLRetryTimeStamp_:1;
   BOOL hasIErrortimes_:1;
   BOOL hasIRemaintimes_:1;
   BOOL hasIProtectStatus_:1;
   BOOL hasISecurityStatus_:1;
   BOOL hasEErrCode_:1;
   SInt64 lRetryTime;
+  SInt64 lCountdownTime;
+  SInt64 lRetryTimeStamp;
   SInt32 iErrortimes;
   SInt32 iRemaintimes;
   SInt32 iProtectStatus;
@@ -24093,12 +24097,16 @@ BOOL INSURANCE_STATUSIsValidValue(INSURANCE_STATUS value);
 - (BOOL) hasLRetryTime;
 - (BOOL) hasIProtectStatus;
 - (BOOL) hasISecurityStatus;
+- (BOOL) hasLCountdownTime;
+- (BOOL) hasLRetryTimeStamp;
 @property (readonly) ERROR_CODE_TYPE eErrCode;
 @property (readonly) SInt32 iErrortimes;
 @property (readonly) SInt32 iRemaintimes;
 @property (readonly) SInt64 lRetryTime;
 @property (readonly) SInt32 iProtectStatus;
 @property (readonly) SInt32 iSecurityStatus;
+@property (readonly) SInt64 lCountdownTime;
+@property (readonly) SInt64 lRetryTimeStamp;
 
 + (SCUploadSecurityCodeRsp*) defaultInstance;
 - (SCUploadSecurityCodeRsp*) defaultInstance;
@@ -24164,6 +24172,16 @@ BOOL INSURANCE_STATUSIsValidValue(INSURANCE_STATUS value);
 - (SInt32) iSecurityStatus;
 - (SCUploadSecurityCodeRspBuilder*) setISecurityStatus:(SInt32) value;
 - (SCUploadSecurityCodeRspBuilder*) clearISecurityStatus;
+
+- (BOOL) hasLCountdownTime;
+- (SInt64) lCountdownTime;
+- (SCUploadSecurityCodeRspBuilder*) setLCountdownTime:(SInt64) value;
+- (SCUploadSecurityCodeRspBuilder*) clearLCountdownTime;
+
+- (BOOL) hasLRetryTimeStamp;
+- (SInt64) lRetryTimeStamp;
+- (SCUploadSecurityCodeRspBuilder*) setLRetryTimeStamp:(SInt64) value;
+- (SCUploadSecurityCodeRspBuilder*) clearLRetryTimeStamp;
 @end
 
 @interface CSGetUserStrID : PBGeneratedMessage {

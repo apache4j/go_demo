@@ -4791,14 +4791,20 @@ BOOL BULL_GAME_ACT_TYPEIsValidValue(BULL_GAME_ACT_TYPE value);
   BOOL hasEErrCode_:1;
   SInt64 lGameRoomId;
   ERROR_CODE_TYPE eErrCode;
+  PBAppendableArray * lClubIdArray;
   NSMutableArray * vClubBaseInfosArray;
+  NSMutableArray * vUserClubCreditCoinsArray;
 }
 - (BOOL) hasEErrCode;
 - (BOOL) hasLGameRoomId;
 @property (readonly) ERROR_CODE_TYPE eErrCode;
 @property (readonly) SInt64 lGameRoomId;
 @property (readonly, strong) NSArray * vClubBaseInfos;
+@property (readonly, strong) NSArray * vUserClubCreditCoins;
+@property (readonly, strong) PBArray * lClubId;
 - (ClubBaseInfo*)vClubBaseInfosAtIndex:(NSUInteger)index;
+- (UserClubCreditCoin*)vUserClubCreditCoinsAtIndex:(NSUInteger)index;
+- (SInt64)lClubIdAtIndex:(NSUInteger)index;
 
 + (SCGetBullGameRoomLeagueClubsRsp*) defaultInstance;
 - (SCGetBullGameRoomLeagueClubsRsp*) defaultInstance;
@@ -4850,6 +4856,19 @@ BOOL BULL_GAME_ACT_TYPEIsValidValue(BULL_GAME_ACT_TYPE value);
 - (SCGetBullGameRoomLeagueClubsRspBuilder *)addVClubBaseInfos:(ClubBaseInfo*)value;
 - (SCGetBullGameRoomLeagueClubsRspBuilder *)setVClubBaseInfosArray:(NSArray *)array;
 - (SCGetBullGameRoomLeagueClubsRspBuilder *)clearVClubBaseInfos;
+
+- (NSMutableArray *)vUserClubCreditCoins;
+- (UserClubCreditCoin*)vUserClubCreditCoinsAtIndex:(NSUInteger)index;
+- (SCGetBullGameRoomLeagueClubsRspBuilder *)addVUserClubCreditCoins:(UserClubCreditCoin*)value;
+- (SCGetBullGameRoomLeagueClubsRspBuilder *)setVUserClubCreditCoinsArray:(NSArray *)array;
+- (SCGetBullGameRoomLeagueClubsRspBuilder *)clearVUserClubCreditCoins;
+
+- (PBAppendableArray *)lClubId;
+- (SInt64)lClubIdAtIndex:(NSUInteger)index;
+- (SCGetBullGameRoomLeagueClubsRspBuilder *)addLClubId:(SInt64)value;
+- (SCGetBullGameRoomLeagueClubsRspBuilder *)setLClubIdArray:(NSArray *)array;
+- (SCGetBullGameRoomLeagueClubsRspBuilder *)setLClubIdValues:(const SInt64 *)values count:(NSUInteger)count;
+- (SCGetBullGameRoomLeagueClubsRspBuilder *)clearLClubId;
 @end
 
 @interface CSSetCurrentBetMultiple : PBGeneratedMessage {

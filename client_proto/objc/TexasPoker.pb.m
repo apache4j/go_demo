@@ -110022,6 +110022,8 @@ static CSUploadSecurityCode* defaultCSUploadSecurityCodeInstance = nil;
 @property SInt64 lRetryTime;
 @property SInt32 iProtectStatus;
 @property SInt32 iSecurityStatus;
+@property SInt64 lCountdownTime;
+@property SInt64 lRetryTimeStamp;
 @end
 
 @implementation SCUploadSecurityCodeRsp
@@ -110068,6 +110070,20 @@ static CSUploadSecurityCode* defaultCSUploadSecurityCodeInstance = nil;
   hasISecurityStatus_ = !!value_;
 }
 @synthesize iSecurityStatus;
+- (BOOL) hasLCountdownTime {
+  return !!hasLCountdownTime_;
+}
+- (void) setHasLCountdownTime:(BOOL) value_ {
+  hasLCountdownTime_ = !!value_;
+}
+@synthesize lCountdownTime;
+- (BOOL) hasLRetryTimeStamp {
+  return !!hasLRetryTimeStamp_;
+}
+- (void) setHasLRetryTimeStamp:(BOOL) value_ {
+  hasLRetryTimeStamp_ = !!value_;
+}
+@synthesize lRetryTimeStamp;
 - (id) init {
   if ((self = [super init])) {
     self.eErrCode = ERROR_CODE_TYPEErrorCodeTypeSuccess;
@@ -110076,6 +110092,8 @@ static CSUploadSecurityCode* defaultCSUploadSecurityCodeInstance = nil;
     self.lRetryTime = 0L;
     self.iProtectStatus = 0;
     self.iSecurityStatus = 0;
+    self.lCountdownTime = 0L;
+    self.lRetryTimeStamp = 0L;
   }
   return self;
 }
@@ -110116,6 +110134,12 @@ static SCUploadSecurityCodeRsp* defaultSCUploadSecurityCodeRspInstance = nil;
   if (self.hasISecurityStatus) {
     [output writeInt32:6 value:self.iSecurityStatus];
   }
+  if (self.hasLCountdownTime) {
+    [output writeInt64:7 value:self.lCountdownTime];
+  }
+  if (self.hasLRetryTimeStamp) {
+    [output writeInt64:8 value:self.lRetryTimeStamp];
+  }
   [self.unknownFields writeToCodedOutputStream:output];
 }
 - (SInt32) serializedSize {
@@ -110142,6 +110166,12 @@ static SCUploadSecurityCodeRsp* defaultSCUploadSecurityCodeRspInstance = nil;
   }
   if (self.hasISecurityStatus) {
     size_ += computeInt32Size(6, self.iSecurityStatus);
+  }
+  if (self.hasLCountdownTime) {
+    size_ += computeInt64Size(7, self.lCountdownTime);
+  }
+  if (self.hasLRetryTimeStamp) {
+    size_ += computeInt64Size(8, self.lRetryTimeStamp);
   }
   size_ += self.unknownFields.serializedSize;
   memoizedSerializedSize = size_;
@@ -110196,6 +110226,12 @@ static SCUploadSecurityCodeRsp* defaultSCUploadSecurityCodeRspInstance = nil;
   if (self.hasISecurityStatus) {
     [output appendFormat:@"%@%@: %@\n", indent, @"iSecurityStatus", [NSNumber numberWithInteger:self.iSecurityStatus]];
   }
+  if (self.hasLCountdownTime) {
+    [output appendFormat:@"%@%@: %@\n", indent, @"lCountdownTime", [NSNumber numberWithLongLong:self.lCountdownTime]];
+  }
+  if (self.hasLRetryTimeStamp) {
+    [output appendFormat:@"%@%@: %@\n", indent, @"lRetryTimeStamp", [NSNumber numberWithLongLong:self.lRetryTimeStamp]];
+  }
   [self.unknownFields writeDescriptionTo:output withIndent:indent];
 }
 - (BOOL) isEqual:(id)other {
@@ -110219,6 +110255,10 @@ static SCUploadSecurityCodeRsp* defaultSCUploadSecurityCodeRspInstance = nil;
       (!self.hasIProtectStatus || self.iProtectStatus == otherMessage.iProtectStatus) &&
       self.hasISecurityStatus == otherMessage.hasISecurityStatus &&
       (!self.hasISecurityStatus || self.iSecurityStatus == otherMessage.iSecurityStatus) &&
+      self.hasLCountdownTime == otherMessage.hasLCountdownTime &&
+      (!self.hasLCountdownTime || self.lCountdownTime == otherMessage.lCountdownTime) &&
+      self.hasLRetryTimeStamp == otherMessage.hasLRetryTimeStamp &&
+      (!self.hasLRetryTimeStamp || self.lRetryTimeStamp == otherMessage.lRetryTimeStamp) &&
       (self.unknownFields == otherMessage.unknownFields || (self.unknownFields != nil && [self.unknownFields isEqual:otherMessage.unknownFields]));
 }
 - (NSUInteger) hash {
@@ -110240,6 +110280,12 @@ static SCUploadSecurityCodeRsp* defaultSCUploadSecurityCodeRspInstance = nil;
   }
   if (self.hasISecurityStatus) {
     hashCode = hashCode * 31 + [[NSNumber numberWithInteger:self.iSecurityStatus] hash];
+  }
+  if (self.hasLCountdownTime) {
+    hashCode = hashCode * 31 + [[NSNumber numberWithLongLong:self.lCountdownTime] hash];
+  }
+  if (self.hasLRetryTimeStamp) {
+    hashCode = hashCode * 31 + [[NSNumber numberWithLongLong:self.lRetryTimeStamp] hash];
   }
   hashCode = hashCode * 31 + [self.unknownFields hash];
   return hashCode;
@@ -110302,6 +110348,12 @@ static SCUploadSecurityCodeRsp* defaultSCUploadSecurityCodeRspInstance = nil;
   if (other.hasISecurityStatus) {
     [self setISecurityStatus:other.iSecurityStatus];
   }
+  if (other.hasLCountdownTime) {
+    [self setLCountdownTime:other.lCountdownTime];
+  }
+  if (other.hasLRetryTimeStamp) {
+    [self setLRetryTimeStamp:other.lRetryTimeStamp];
+  }
   [self mergeUnknownFields:other.unknownFields];
   return self;
 }
@@ -110350,6 +110402,14 @@ static SCUploadSecurityCodeRsp* defaultSCUploadSecurityCodeRspInstance = nil;
       }
       case 48: {
         [self setISecurityStatus:[input readInt32]];
+        break;
+      }
+      case 56: {
+        [self setLCountdownTime:[input readInt64]];
+        break;
+      }
+      case 64: {
+        [self setLRetryTimeStamp:[input readInt64]];
         break;
       }
     }
@@ -110449,6 +110509,38 @@ static SCUploadSecurityCodeRsp* defaultSCUploadSecurityCodeRspInstance = nil;
 - (SCUploadSecurityCodeRspBuilder*) clearISecurityStatus {
   result.hasISecurityStatus = NO;
   result.iSecurityStatus = 0;
+  return self;
+}
+- (BOOL) hasLCountdownTime {
+  return result.hasLCountdownTime;
+}
+- (SInt64) lCountdownTime {
+  return result.lCountdownTime;
+}
+- (SCUploadSecurityCodeRspBuilder*) setLCountdownTime:(SInt64) value {
+  result.hasLCountdownTime = YES;
+  result.lCountdownTime = value;
+  return self;
+}
+- (SCUploadSecurityCodeRspBuilder*) clearLCountdownTime {
+  result.hasLCountdownTime = NO;
+  result.lCountdownTime = 0L;
+  return self;
+}
+- (BOOL) hasLRetryTimeStamp {
+  return result.hasLRetryTimeStamp;
+}
+- (SInt64) lRetryTimeStamp {
+  return result.lRetryTimeStamp;
+}
+- (SCUploadSecurityCodeRspBuilder*) setLRetryTimeStamp:(SInt64) value {
+  result.hasLRetryTimeStamp = YES;
+  result.lRetryTimeStamp = value;
+  return self;
+}
+- (SCUploadSecurityCodeRspBuilder*) clearLRetryTimeStamp {
+  result.hasLRetryTimeStamp = NO;
+  result.lRetryTimeStamp = 0L;
   return self;
 }
 @end
