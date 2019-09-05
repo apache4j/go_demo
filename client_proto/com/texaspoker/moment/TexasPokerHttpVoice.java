@@ -3383,6 +3383,15 @@ public final class TexasPokerHttpVoice {
      */
     com.google.protobuf.ByteString
         getSWordBytes();
+
+    /**
+     * <code>optional int64 lRoomID = 4;</code>
+     */
+    boolean hasLRoomID();
+    /**
+     * <code>optional int64 lRoomID = 4;</code>
+     */
+    long getLRoomID();
   }
   /**
    * Protobuf type {@code texaspoker.CSUploadVoice}
@@ -3454,6 +3463,11 @@ public final class TexasPokerHttpVoice {
               com.google.protobuf.ByteString bs = input.readBytes();
               bitField0_ |= 0x00000004;
               sWord_ = bs;
+              break;
+            }
+            case 32: {
+              bitField0_ |= 0x00000008;
+              lRoomID_ = input.readInt64();
               break;
             }
           }
@@ -3588,10 +3602,26 @@ public final class TexasPokerHttpVoice {
       }
     }
 
+    public static final int LROOMID_FIELD_NUMBER = 4;
+    private long lRoomID_;
+    /**
+     * <code>optional int64 lRoomID = 4;</code>
+     */
+    public boolean hasLRoomID() {
+      return ((bitField0_ & 0x00000008) == 0x00000008);
+    }
+    /**
+     * <code>optional int64 lRoomID = 4;</code>
+     */
+    public long getLRoomID() {
+      return lRoomID_;
+    }
+
     private void initFields() {
       uuid_ = 0L;
       voiceData_ = com.google.protobuf.ByteString.EMPTY;
       sWord_ = "";
+      lRoomID_ = 0L;
     }
     private byte memoizedIsInitialized = -1;
     public final boolean isInitialized() {
@@ -3619,6 +3649,9 @@ public final class TexasPokerHttpVoice {
       if (((bitField0_ & 0x00000004) == 0x00000004)) {
         output.writeBytes(3, getSWordBytes());
       }
+      if (((bitField0_ & 0x00000008) == 0x00000008)) {
+        output.writeInt64(4, lRoomID_);
+      }
       getUnknownFields().writeTo(output);
     }
 
@@ -3639,6 +3672,10 @@ public final class TexasPokerHttpVoice {
       if (((bitField0_ & 0x00000004) == 0x00000004)) {
         size += com.google.protobuf.CodedOutputStream
           .computeBytesSize(3, getSWordBytes());
+      }
+      if (((bitField0_ & 0x00000008) == 0x00000008)) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeInt64Size(4, lRoomID_);
       }
       size += getUnknownFields().getSerializedSize();
       memoizedSerializedSize = size;
@@ -3767,6 +3804,8 @@ public final class TexasPokerHttpVoice {
         bitField0_ = (bitField0_ & ~0x00000002);
         sWord_ = "";
         bitField0_ = (bitField0_ & ~0x00000004);
+        lRoomID_ = 0L;
+        bitField0_ = (bitField0_ & ~0x00000008);
         return this;
       }
 
@@ -3807,6 +3846,10 @@ public final class TexasPokerHttpVoice {
           to_bitField0_ |= 0x00000004;
         }
         result.sWord_ = sWord_;
+        if (((from_bitField0_ & 0x00000008) == 0x00000008)) {
+          to_bitField0_ |= 0x00000008;
+        }
+        result.lRoomID_ = lRoomID_;
         result.bitField0_ = to_bitField0_;
         onBuilt();
         return result;
@@ -3833,6 +3876,9 @@ public final class TexasPokerHttpVoice {
           bitField0_ |= 0x00000004;
           sWord_ = other.sWord_;
           onChanged();
+        }
+        if (other.hasLRoomID()) {
+          setLRoomID(other.getLRoomID());
         }
         this.mergeUnknownFields(other.getUnknownFields());
         return this;
@@ -4044,6 +4090,38 @@ public final class TexasPokerHttpVoice {
   }
   bitField0_ |= 0x00000004;
         sWord_ = value;
+        onChanged();
+        return this;
+      }
+
+      private long lRoomID_ ;
+      /**
+       * <code>optional int64 lRoomID = 4;</code>
+       */
+      public boolean hasLRoomID() {
+        return ((bitField0_ & 0x00000008) == 0x00000008);
+      }
+      /**
+       * <code>optional int64 lRoomID = 4;</code>
+       */
+      public long getLRoomID() {
+        return lRoomID_;
+      }
+      /**
+       * <code>optional int64 lRoomID = 4;</code>
+       */
+      public Builder setLRoomID(long value) {
+        bitField0_ |= 0x00000008;
+        lRoomID_ = value;
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>optional int64 lRoomID = 4;</code>
+       */
+      public Builder clearLRoomID() {
+        bitField0_ = (bitField0_ & ~0x00000008);
+        lRoomID_ = 0L;
         onChanged();
         return this;
       }
@@ -5480,14 +5558,15 @@ public final class TexasPokerHttpVoice {
       "e\030\001 \002(\005\022\r\n\005words\030\002 \001(\t\"%\n\025CSCancelRegist" +
       "erVoice\022\014\n\004uuid\030\001 \002(\003\"F\n\025SCCancelRegiste",
       "rVoice\022-\n\010eErrCode\030\001 \002(\0162\033.texaspoker.ER" +
-      "ROR_CODE_TYPE\"?\n\rCSUploadVoice\022\014\n\004uuid\030\001" +
-      " \002(\003\022\021\n\tvoiceData\030\002 \001(\014\022\r\n\005sWord\030\003 \001(\t\"V" +
-      "\n\020SCUploadVoiceRsp\022-\n\010eErrCode\030\001 \002(\0162\033.t" +
-      "exaspoker.ERROR_CODE_TYPE\022\023\n\013iErrorTimes" +
-      "\030\002 \001(\005\"#\n\023CSCancelUploadVoice\022\014\n\004uuid\030\001 " +
-      "\002(\003\"D\n\023SCCancelUploadVoice\022-\n\010eErrCode\030\001" +
-      " \002(\0162\033.texaspoker.ERROR_CODE_TYPEB,\n\025com" +
-      ".texaspoker.momentB\023TexasPokerHttpVoice"
+      "ROR_CODE_TYPE\"P\n\rCSUploadVoice\022\014\n\004uuid\030\001" +
+      " \002(\003\022\021\n\tvoiceData\030\002 \001(\014\022\r\n\005sWord\030\003 \001(\t\022\017" +
+      "\n\007lRoomID\030\004 \001(\003\"V\n\020SCUploadVoiceRsp\022-\n\010e" +
+      "ErrCode\030\001 \002(\0162\033.texaspoker.ERROR_CODE_TY" +
+      "PE\022\023\n\013iErrorTimes\030\002 \001(\005\"#\n\023CSCancelUploa" +
+      "dVoice\022\014\n\004uuid\030\001 \002(\003\"D\n\023SCCancelUploadVo" +
+      "ice\022-\n\010eErrCode\030\001 \002(\0162\033.texaspoker.ERROR" +
+      "_CODE_TYPEB,\n\025com.texaspoker.momentB\023Tex" +
+      "asPokerHttpVoice"
     };
     com.google.protobuf.Descriptors.FileDescriptor.InternalDescriptorAssigner assigner =
         new com.google.protobuf.Descriptors.FileDescriptor.    InternalDescriptorAssigner() {
@@ -5543,7 +5622,7 @@ public final class TexasPokerHttpVoice {
     internal_static_texaspoker_CSUploadVoice_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_texaspoker_CSUploadVoice_descriptor,
-        new java.lang.String[] { "Uuid", "VoiceData", "SWord", });
+        new java.lang.String[] { "Uuid", "VoiceData", "SWord", "LRoomID", });
     internal_static_texaspoker_SCUploadVoiceRsp_descriptor =
       getDescriptor().getMessageTypes().get(7);
     internal_static_texaspoker_SCUploadVoiceRsp_fieldAccessorTable = new

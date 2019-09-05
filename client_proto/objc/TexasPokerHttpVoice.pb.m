@@ -1497,6 +1497,7 @@ static SCCancelRegisterVoice* defaultSCCancelRegisterVoiceInstance = nil;
 @property SInt64 uuid;
 @property (strong) NSData* voiceData;
 @property (strong) NSString* sWord;
+@property SInt64 lRoomId;
 @end
 
 @implementation CSUploadVoice
@@ -1522,11 +1523,19 @@ static SCCancelRegisterVoice* defaultSCCancelRegisterVoiceInstance = nil;
   hasSWord_ = !!value_;
 }
 @synthesize sWord;
+- (BOOL) hasLRoomId {
+  return !!hasLRoomId_;
+}
+- (void) setHasLRoomId:(BOOL) value_ {
+  hasLRoomId_ = !!value_;
+}
+@synthesize lRoomId;
 - (id) init {
   if ((self = [super init])) {
     self.uuid = 0L;
     self.voiceData = [NSData data];
     self.sWord = @"";
+    self.lRoomId = 0L;
   }
   return self;
 }
@@ -1558,6 +1567,9 @@ static CSUploadVoice* defaultCSUploadVoiceInstance = nil;
   if (self.hasSWord) {
     [output writeString:3 value:self.sWord];
   }
+  if (self.hasLRoomId) {
+    [output writeInt64:4 value:self.lRoomId];
+  }
   [self.unknownFields writeToCodedOutputStream:output];
 }
 - (SInt32) serializedSize {
@@ -1575,6 +1587,9 @@ static CSUploadVoice* defaultCSUploadVoiceInstance = nil;
   }
   if (self.hasSWord) {
     size_ += computeStringSize(3, self.sWord);
+  }
+  if (self.hasLRoomId) {
+    size_ += computeInt64Size(4, self.lRoomId);
   }
   size_ += self.unknownFields.serializedSize;
   memoizedSerializedSize = size_;
@@ -1620,6 +1635,9 @@ static CSUploadVoice* defaultCSUploadVoiceInstance = nil;
   if (self.hasSWord) {
     [output appendFormat:@"%@%@: %@\n", indent, @"sWord", self.sWord];
   }
+  if (self.hasLRoomId) {
+    [output appendFormat:@"%@%@: %@\n", indent, @"lRoomId", [NSNumber numberWithLongLong:self.lRoomId]];
+  }
   [self.unknownFields writeDescriptionTo:output withIndent:indent];
 }
 - (BOOL) isEqual:(id)other {
@@ -1637,6 +1655,8 @@ static CSUploadVoice* defaultCSUploadVoiceInstance = nil;
       (!self.hasVoiceData || [self.voiceData isEqual:otherMessage.voiceData]) &&
       self.hasSWord == otherMessage.hasSWord &&
       (!self.hasSWord || [self.sWord isEqual:otherMessage.sWord]) &&
+      self.hasLRoomId == otherMessage.hasLRoomId &&
+      (!self.hasLRoomId || self.lRoomId == otherMessage.lRoomId) &&
       (self.unknownFields == otherMessage.unknownFields || (self.unknownFields != nil && [self.unknownFields isEqual:otherMessage.unknownFields]));
 }
 - (NSUInteger) hash {
@@ -1649,6 +1669,9 @@ static CSUploadVoice* defaultCSUploadVoiceInstance = nil;
   }
   if (self.hasSWord) {
     hashCode = hashCode * 31 + [self.sWord hash];
+  }
+  if (self.hasLRoomId) {
+    hashCode = hashCode * 31 + [[NSNumber numberWithLongLong:self.lRoomId] hash];
   }
   hashCode = hashCode * 31 + [self.unknownFields hash];
   return hashCode;
@@ -1702,6 +1725,9 @@ static CSUploadVoice* defaultCSUploadVoiceInstance = nil;
   if (other.hasSWord) {
     [self setSWord:other.sWord];
   }
+  if (other.hasLRoomId) {
+    [self setLRoomId:other.lRoomId];
+  }
   [self mergeUnknownFields:other.unknownFields];
   return self;
 }
@@ -1733,6 +1759,10 @@ static CSUploadVoice* defaultCSUploadVoiceInstance = nil;
       }
       case 26: {
         [self setSWord:[input readString]];
+        break;
+      }
+      case 32: {
+        [self setLRoomId:[input readInt64]];
         break;
       }
     }
@@ -1784,6 +1814,22 @@ static CSUploadVoice* defaultCSUploadVoiceInstance = nil;
 - (CSUploadVoiceBuilder*) clearSWord {
   result.hasSWord = NO;
   result.sWord = @"";
+  return self;
+}
+- (BOOL) hasLRoomId {
+  return result.hasLRoomId;
+}
+- (SInt64) lRoomId {
+  return result.lRoomId;
+}
+- (CSUploadVoiceBuilder*) setLRoomId:(SInt64) value {
+  result.hasLRoomId = YES;
+  result.lRoomId = value;
+  return self;
+}
+- (CSUploadVoiceBuilder*) clearLRoomId {
+  result.hasLRoomId = NO;
+  result.lRoomId = 0L;
   return self;
 }
 @end

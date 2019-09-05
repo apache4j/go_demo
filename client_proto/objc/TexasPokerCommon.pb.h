@@ -299,6 +299,8 @@ typedef enum {
   ERROR_CODE_TYPEErrorCodeTypeSecurityCodeLimit = 160,
   ERROR_CODE_TYPEErrorCodeTypeSecurityProtect = 161,
   ERROR_CODE_TYPEErrorCodeTypeFacebookNotSupport = 162,
+  ERROR_CODE_TYPEErrorCodeTypeUserVoiceLimit = 163,
+  ERROR_CODE_TYPEErrorCodeTypeUserLoginTokenLimit = 164,
   ERROR_CODE_TYPEErrorCodeTypeMiniGameInvalidUser = 9001,
   ERROR_CODE_TYPEErrorCodeTypeMiniGameNoMoney = 9002,
   ERROR_CODE_TYPEErrorCodeTypeMiniGameInvalidCmd = 9003,

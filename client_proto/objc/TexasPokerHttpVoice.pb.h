@@ -468,18 +468,22 @@
 @interface CSUploadVoice : PBGeneratedMessage {
 @private
   BOOL hasUuid_:1;
+  BOOL hasLRoomId_:1;
   BOOL hasSWord_:1;
   BOOL hasVoiceData_:1;
   SInt64 uuid;
+  SInt64 lRoomId;
   NSString* sWord;
   NSData* voiceData;
 }
 - (BOOL) hasUuid;
 - (BOOL) hasVoiceData;
 - (BOOL) hasSWord;
+- (BOOL) hasLRoomId;
 @property (readonly) SInt64 uuid;
 @property (readonly, strong) NSData* voiceData;
 @property (readonly, strong) NSString* sWord;
+@property (readonly) SInt64 lRoomId;
 
 + (CSUploadVoice*) defaultInstance;
 - (CSUploadVoice*) defaultInstance;
@@ -530,6 +534,11 @@
 - (NSString*) sWord;
 - (CSUploadVoiceBuilder*) setSWord:(NSString*) value;
 - (CSUploadVoiceBuilder*) clearSWord;
+
+- (BOOL) hasLRoomId;
+- (SInt64) lRoomId;
+- (CSUploadVoiceBuilder*) setLRoomId:(SInt64) value;
+- (CSUploadVoiceBuilder*) clearLRoomId;
 @end
 
 @interface SCUploadVoiceRsp : PBGeneratedMessage {
