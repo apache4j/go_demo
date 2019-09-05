@@ -43,7 +43,8 @@ message SCCancelRegisterVoice{
 message CSUploadVoice{
     required int64 uuid = 1 ;
     optional bytes voiceData = 2  ;                 //声音数据
-    optional string   sWord = 3;                            //验证单词 
+    optional string sWord = 3;                            //验证单词 
+    optional int64  lRoomID = 4;
 };
 
 message SCUploadVoiceRsp{

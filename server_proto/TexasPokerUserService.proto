@@ -744,23 +744,42 @@ message SetUserVoiceRecognitionResponse{
      required int32 iErrorCode = 1;                                          //成功码   
 }
 
+
+message LoginTokenInfo{
+    optional string sTokens = 1;
+    optional string sDeviceType = 2;
+
+}
 //更新User限制token
 message UpdateUserLimtTokenRequest{
      required int64 uuid = 1;
-     repeated string vTokens =2 ;
+     repeated LoginTokenInfo vTokenInfos =2 ;
 }
 message UpdateUserLimtTokenResponse{
      required int32 iErrorCode = 1;                                          //成功码   
 }
 
-//获取用户限制token
-message GetUserLimtTokenRequest{
+
+//检测用户是否被限制token
+message CheckUserLimtTokenRequest{
      required int64 uuid = 1;
 }
-message GetUserLimtTokenResponse{
+message CheckUserLimtTokenResponse{
      required int32 iErrorCode = 1;                                          //成功码   
-     repeated string vTokens =2 ;
 }
+
+
+//设置用户最近一次登录token
+message SetLastUserLoginTokenRequest{
+    required int64 uuid = 1;
+    optional string sToken = 2;
+}
+
+message SetLastUserLoginTokenResponse{
+    required int32 iErrorCode = 1;                                          //成功码   
+}
+
+
 
 
 //debug接口 清理内存user信息
@@ -867,7 +886,8 @@ service UserService {
     rpc getUserSecurityCode(GetUserSecurityCodeRequest) returns(GetUserSecurityCodeResponse);
 
     rpc updateUserLimtToken(UpdateUserLimtTokenRequest) returns(UpdateUserLimtTokenResponse);
-    rpc getUserLimtToken(GetUserLimtTokenRequest) returns(GetUserLimtTokenResponse);
+    rpc setLastUserLoginToken(SetLastUserLoginTokenRequest) returns(SetLastUserLoginTokenResponse);
+    rpc checkUserLimtToken(CheckUserLimtTokenRequest) returns(CheckUserLimtTokenResponse);
 
     rpc setUserVoiceRecognition(SetUserVoiceRecognitionRequest) returns(SetUserVoiceRecognitionResponse);
 
