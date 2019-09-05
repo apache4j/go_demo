@@ -97,15 +97,15 @@ message deleteGroupResponse{
 
 
 service VoicePrintService{
-	    rpc getAllPhrases(getAllPhrasesRequest)	returns(getAllPhrasesResponse)
-    	rpc createVoiceEnrollment(createVoiceEnrollmentRequest)	returns(createVoiceEnrollmentResponse)
-    	rpc deRegist(deRegistRequest) returns(deRegistResponse)
-    	rpc getOnePhrase(getOnePhraseRequest) returns(getOnePhraseResponse)
-    	rpc receiveCurrentTime(receiveCurrentTimeRequest) returns(receiveCurrentTimeResponse)
-    	rpc verifyVoice(verifyVoiceRequest) returns(verifyVoiceResponse)
-    	rpc deVerifyVoice(deVerifyVoiceRequest) returns(deVerifyVoiceResponse)
-    	rpc createGroup(createGroupRequest) returns(createGroupResponse)
-    	rpc deleteGroup(deleteGroupRequest) returns(deleteGroupRequestResponse)
+	    rpc getAllPhrases(getAllPhrasesRequest)	returns(getAllPhrasesResponse);
+    	rpc createVoiceEnrollment(createVoiceEnrollmentRequest)	returns(createVoiceEnrollmentResponse);
+    	rpc deRegist(deRegistRequest) returns(deRegistResponse);
+    	rpc getOnePhrase(getOnePhraseRequest) returns(getOnePhraseResponse);
+    	rpc receiveCurrentTime(receiveCurrentTimeRequest) returns(receiveCurrentTimeResponse);
+    	rpc verifyVoice(verifyVoiceRequest) returns(verifyVoiceResponse);
+    	rpc deVerifyVoice(deVerifyVoiceRequest) returns(deVerifyVoiceResponse);
+    	rpc createGroup(createGroupRequest) returns(createGroupResponse);
+    	rpc deleteGroup(deleteGroupRequest) returns(deleteGroupRequestResponse);
 }
 
 option java_generic_services = true;
