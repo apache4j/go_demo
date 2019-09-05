@@ -3,7 +3,7 @@
 package texaspoker;
 
 option java_package = "com.texaspoker.moment";
-option java_outer_classname = "TexasPokerVoicePriantService";
+option java_outer_classname = "TexasPokerVoicePrintService";
 
 //注册拉取短语
 message getAllPhrasesRequest{
