@@ -757,7 +757,7 @@ message UpdateUserLimtTokenResponse{
 message GetUserLimtTokenRequest{
      required int64 uuid = 1;
 }
-message GetUserLimtTokenRequest{
+message GetUserLimtTokenResponse{
      required int32 iErrorCode = 1;                                          //成功码   
      repeated string vTokens =2 ;
 }

@@ -22,7 +22,7 @@ message SCRegisterVoiceRsp{
 message CSSetVoice{
     required int64 uuid = 1;
     optional bytes voiceData = 2  ;                 //声音数据
-    string   sWord = 3;                            //验证单词 
+    optional string   sWord = 3;                            //验证单词 
 };
 
 message SCSetVoiceRsp{
@@ -43,12 +43,12 @@ message SCCancelRegisterVoice{
 message CSUploadVoice{
     required int64 uuid = 1 ;
     optional bytes voiceData = 2  ;                 //声音数据
-    string   sWord = 3;                            //验证单词 
+    optional string   sWord = 3;                            //验证单词 
 };
 
 message SCUploadVoiceRsp{
     required ERROR_CODE_TYPE eErrCode=1;
-    optional int32 = 2 ;                            //错误次数
+    optional int32 iErrorTimes= 2 ;                            //错误次数
 };
 
 
