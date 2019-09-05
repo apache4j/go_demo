@@ -120,8 +120,8 @@ service VoicePrintService{
     	rpc deVerifyVoice(deVerifyVoiceRequest) returns(deVerifyVoiceResponse);
     	rpc createGroup(createGroupRequest) returns(createGroupResponse);
     	rpc deleteGroup(deleteGroupRequest) returns(deleteGroupRequestResponse);
-    	rpc addUserToGroup(addUserToGroupRequest) returns(addUserToGroupResponse)
-    	rpc removeUserFromGroup(removeUserFromGroupRequest) returns(removeUserFromGroupResponse)
+    	rpc addUserToGroup(addUserToGroupRequest) returns(addUserToGroupResponse);
+    	rpc removeUserFromGroup(removeUserFromGroupRequest) returns(removeUserFromGroupResponse);
 }
 
 option java_generic_services = true;
