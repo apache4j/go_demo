@@ -11,22 +11,19 @@ message getAllPhrasesRequest{
 }
 
 message getAllPhrasesResponse{
-	required ERROR_CODE_TYPE eErrCode = 1;//状态,成功或失败
-	repeated String phrase = 2 ;//注册所需要的短语
+	required int32 vErrCode = 1;// 1-成功 0-失败
+	repeated string phrase = 2 ;//注册所需要的短语
 }
 
 //注册声纹
 message createVoiceEnrollmentRequest{
 	required int64 uuid = 1 ;
-	required String phrase = 2 ;//用户选择的注册短语
-	required String filePath = 3 ;//语音文件路径
+	optional string phrase = 2 ;//用户选择的注册短语
+	optional bytes vVoiceDatas = 3 ;//语音文件路径
 }
 
 message createVoiceEnrollmentResponse{
-	//SUCC, MISP, DDNE, IFAD, INCP, INPP, SRNR, SSTQ, SSTL, NEHSD, STTF, RWPU and UNFD
-	//第三方可能出现的状态码.需要做统一
-	required ERROR_CODE_TYPE eErrCode = 1;
-
+	required int32 vErrCode = 1;
 }
 
 //取消验证
@@ -34,7 +31,7 @@ message deRegistRequest{
 	required int64 uuid = 1 ;
 }
 message deRegistResponse{
-	required ERROR_CODE_TYPE eErrCode = 1;//成功
+	required int32 vErrCode = 1;//成功
 }
 
 
@@ -43,30 +40,30 @@ message getOnePhraseRequest{
 	required int64 uuid = 1;
 }
 message getOnePhraseResponse{
-	required ERROR_CODE_TYPE eErrCode = 1;
-	optional String phrase = 2 ;//验证所需要的短语
+	required int32 vErrCode = 1;
+	optional string phrase = 2 ;//验证所需要的短语
 }
 
 //时间戳
 message receiveCurrentTimeRequest{
 	required int64 uuid = 1;
-	required int64 currentTime = 2; //当前时间戳
+	optional int64 currentTime = 2; //当前时间戳
 }
 message receiveCurrentTimeResponse{
-	required ERROR_CODE_TYPE eErrCode = 1;//成功
+	required int32 vErrCode = 1;
 }
 
 //验证是否本人
 message verifyVoiceRequest{
 	required int64 uuid = 1 ;
-	required String phrase = 2 ;//用户验证的短语文本
-	required String filePath = 3 ;//语音文件路径
-	required int64 currentTime = 4;//当前时间戳
+	optional String phrase = 2 ;//用户验证的短语文本
+	optional bytes vVoiceDatas = 3 ;//语音文件
+	optional int64 currentTime = 4;//当前时间戳
 }
 message verifyVoiceResponse{
-	required ERROR_CODE_TYPE eErrCode = 1;
-	required int32 count = 2;//验证失败提示还可以验证几次
-	required int32 totalCount = 3;//当前玩家今日验证总次数
+	required int32 vErrCode = 1;
+	optional int32 count = 2;//验证失败提示还可以验证几次
+	optional int32 totalCount = 3;//当前玩家今日验证总次数
 }
 
 //取消验证
@@ -74,7 +71,7 @@ message deVerifyVoiceRequest{
 	required int64 uuid = 1;
 }
 message deVerifyVoiceResponse{
-	required ERROR_CODE_TYPE eErrCode = 1;//成功
+	required int32 vErrCode = 1;
 }
 
 
@@ -84,7 +81,7 @@ message createGroupRequest{
 	required int64 roomId = 1;
 }
 message createGroupResponse{
-	required ERROR_CODE_TYPE eErrCode = 1;
+	required int32 vErrCode = 1;
 }
 
 //删除组
@@ -92,9 +89,26 @@ message deleteGroupRequest{
 	required int64 roomId = 1 ;
 }
 message deleteGroupResponse{
-	required ERROR_CODE_TYPE eErrCode = 1;
+	required int32 vErrCode = 1;
 }
 
+//用户进组
+message addUserToGroupRequest{
+    required int64 roomId = 1 ;
+    required int64 uuid = 2;
+}
+message addUserToGroupResponse{
+    required int32 vErrCode = 1;
+}
+
+//用户出组
+message removeUserFromGroupRequest{
+    required int64 roomId = 1 ;
+    required int64 uuid = 2;
+}
+message removeUserFromGroupResponse{
+    required int32 vErrCode = 1;
+}
 
 service VoicePrintService{
 	    rpc getAllPhrases(getAllPhrasesRequest)	returns(getAllPhrasesResponse);
@@ -106,6 +120,8 @@ service VoicePrintService{
     	rpc deVerifyVoice(deVerifyVoiceRequest) returns(deVerifyVoiceResponse);
     	rpc createGroup(createGroupRequest) returns(createGroupResponse);
     	rpc deleteGroup(deleteGroupRequest) returns(deleteGroupRequestResponse);
+    	rpc addUserToGroup(addUserToGroupRequest) returns(addUserToGroupResponse)
+    	rpc removeUserFromGroup(removeUserFromGroupRequest) returns(removeUserFromGroupResponse)
 }
 
 option java_generic_services = true;
