@@ -56,7 +56,7 @@ message receiveCurrentTimeResponse{
 //验证是否本人
 message verifyVoiceRequest{
 	required int64 uuid = 1 ;
-	optional String phrase = 2 ;//用户验证的短语文本
+	optional string phrase = 2 ;//用户验证的短语文本
 	optional bytes vVoiceDatas = 3 ;//语音文件
 	optional int64 currentTime = 4;//当前时间戳
 }
@@ -119,7 +119,7 @@ service VoicePrintService{
     	rpc verifyVoice(verifyVoiceRequest) returns(verifyVoiceResponse);
     	rpc deVerifyVoice(deVerifyVoiceRequest) returns(deVerifyVoiceResponse);
     	rpc createGroup(createGroupRequest) returns(createGroupResponse);
-    	rpc deleteGroup(deleteGroupRequest) returns(deleteGroupRequestResponse);
+    	rpc deleteGroup(deleteGroupRequest) returns(deleteGroupResponse);
     	rpc addUserToGroup(addUserToGroupRequest) returns(addUserToGroupResponse);
     	rpc removeUserFromGroup(removeUserFromGroupRequest) returns(removeUserFromGroupResponse);
 }
