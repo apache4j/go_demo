@@ -1412,7 +1412,14 @@ message RemoveClubUserLimitRedCMSResponse{
     required int32 iErrCode = 1;                          // 错误码
 }
 
-
+//更新User限制token
+message UpdateUserLimtTokenCMSRequest{
+     required int64 uuid = 1;
+     repeated string vTokens =2 ;
+}
+message UpdateUserLimtTokenCMSResponse{
+     required int32 iErrorCode = 1;                                          //成功码   
+}
 
 
 service CMSService {
@@ -1491,8 +1498,7 @@ service CMSService {
     rpc setCMSRetainLimitLose(SetCMSRetainLimitLoseRequest) returns(SetCMSRetainLimitLoseResponse);
     rpc setCMSCommonProportion(SetCMSCommonProportionRequest) returns(SetCMSCommonProportionResponse);
     rpc getPlayerLoginInfomation(GetPlayerLoginInfomationRequest) returns(GetPlayerLoginInfomationResponse);
-
-
+    
     //牛仔限红设置
     rpc setClubLimitRedCMS(SetClubLimitRedCMSRequest) returns(SetClubLimitRedCMSResponse);
     
@@ -1505,6 +1511,9 @@ service CMSService {
     rpc removeClubLimitRedCMS(RemoveClubLimitRedCMSRequest) returns(RemoveClubLimitRedCMSResponse);
 
     rpc removeClubUserLimitRedCMS(RemoveClubUserLimitRedCMSRequest) returns(RemoveClubUserLimitRedCMSResponse);
+    
+    //用户Token限制
+    rpc updateUserLimtToken(UpdateUserLimtTokenCMSRequest) returns(UpdateUserLimtTokenCMSResponse);
 }
 
 option java_generic_services = true;
