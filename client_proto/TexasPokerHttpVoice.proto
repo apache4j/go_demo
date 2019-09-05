@@ -20,8 +20,8 @@ message SCRegisterVoiceRsp{
 
 //设置声纹
 message CSSetVoice{
-    required int64 uuid = 1
-    optional bytes voiceData = 2                   //声音数据
+    required int64 uuid = 1;
+    optional bytes voiceData = 2  ;                 //声音数据
     string   sWord = 3;                            //验证单词 
 };
 
@@ -33,7 +33,7 @@ message SCSetVoiceRsp{
 
 //取消注册声纹
 message CSCancelRegisterVoice{
-    required int64 uuid = 1
+    required int64 uuid = 1 ;
 }
 message SCCancelRegisterVoice{
      required ERROR_CODE_TYPE eErrCode=1;
@@ -41,8 +41,8 @@ message SCCancelRegisterVoice{
 
 //验证协议
 message CSUploadVoice{
-    required int64 uuid = 1
-    optional bytes voiceData = 2                   //声音数据
+    required int64 uuid = 1 ;
+    optional bytes voiceData = 2  ;                 //声音数据
     string   sWord = 3;                            //验证单词 
 };
 
@@ -54,7 +54,7 @@ message SCUploadVoiceRsp{
 
 //取消验证协议  
 message CSCancelUploadVoice{
-    required int64 uuid = 1
+    required int64 uuid = 1 ; 
 }
 message SCCancelUploadVoice{
      required ERROR_CODE_TYPE eErrCode=1;
