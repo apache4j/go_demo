@@ -52,8 +52,12 @@
 @class CSCreateChatRoomBuilder;
 @class CSCreateGameRoom;
 @class CSCreateGameRoomBuilder;
+@class CSCreateGameRoomH5;
+@class CSCreateGameRoomH5Builder;
 @class CSCreateQuickGameRoom;
 @class CSCreateQuickGameRoomBuilder;
+@class CSCreateQuickGameRoomH5;
+@class CSCreateQuickGameRoomH5Builder;
 @class CSCreateQuickSNGGameRoom;
 @class CSCreateQuickSNGGameRoomBuilder;
 @class CSCreateSNGGameRoom;
@@ -64,6 +68,8 @@
 @class CSDeleteUserCoverBuilder;
 @class CSEnterGameRoom;
 @class CSEnterGameRoomBuilder;
+@class CSEnterGameRoomH5;
+@class CSEnterGameRoomH5Builder;
 @class CSEnterQuickGameRoom;
 @class CSEnterQuickGameRoomBuilder;
 @class CSForceBB;
@@ -112,6 +118,8 @@
 @class CSGetFrontPageInfoV4Builder;
 @class CSGetGameRoomInfoByRoomID;
 @class CSGetGameRoomInfoByRoomIDBuilder;
+@class CSGetGameRoomInfoByRoomIDH5;
+@class CSGetGameRoomInfoByRoomIDH5Builder;
 @class CSGetGameRoomLeagueClubs;
 @class CSGetGameRoomLeagueClubsBuilder;
 @class CSGetGameSetting;
@@ -154,6 +162,8 @@
 @class CSHelloBuilder;
 @class CSHelloGame;
 @class CSHelloGameBuilder;
+@class CSHelloGameH5;
+@class CSHelloGameH5Builder;
 @class CSInviteAction;
 @class CSInviteActionBuilder;
 @class CSKickUserGameRoom;
@@ -292,6 +302,8 @@
 @class CSShareOutBuilder;
 @class CSShowCard;
 @class CSShowCardBuilder;
+@class CSShowCardsH5;
+@class CSShowCardsH5Builder;
 @class CSShowTableCards;
 @class CSShowTableCardsBuilder;
 @class CSSignUpSNGGameRoom;
@@ -524,8 +536,12 @@
 @class SCCheckNicknameStatusRspBuilder;
 @class SCCreateChatRoomRsp;
 @class SCCreateChatRoomRspBuilder;
+@class SCCreateGameRoomH5Rsp;
+@class SCCreateGameRoomH5RspBuilder;
 @class SCCreateGameRoomRsp;
 @class SCCreateGameRoomRspBuilder;
+@class SCCreateQuickGameRoomH5Rsp;
+@class SCCreateQuickGameRoomH5RspBuilder;
 @class SCCreateQuickGameRoomRsp;
 @class SCCreateQuickGameRoomRspBuilder;
 @class SCCreateQuickSNGGameRoomRsp;
@@ -536,6 +552,8 @@
 @class SCCreatorInsuranceSettingRspBuilder;
 @class SCDeleteUserCoverRsp;
 @class SCDeleteUserCoverRspBuilder;
+@class SCEnterGameRoomH5Rsp;
+@class SCEnterGameRoomH5RspBuilder;
 @class SCEnterGameRoomRsp;
 @class SCEnterGameRoomRspBuilder;
 @class SCEnterQuickGameRoomRsp;
@@ -586,6 +604,8 @@
 @class SCGetFrontPageInfoV3RspBuilder;
 @class SCGetFrontPageInfoV4Rsp;
 @class SCGetFrontPageInfoV4RspBuilder;
+@class SCGetGameRoomInfoByRoomIDH5Rsp;
+@class SCGetGameRoomInfoByRoomIDH5RspBuilder;
 @class SCGetGameRoomInfoByRoomIDRsp;
 @class SCGetGameRoomInfoByRoomIDRspBuilder;
 @class SCGetGameRoomLeagueClubsRsp;
@@ -626,6 +646,8 @@
 @class SCGiveMoneyPushMsgBuilder;
 @class SCGiveMoneyRsp;
 @class SCGiveMoneyRspBuilder;
+@class SCHelloGameH5Rsp;
+@class SCHelloGameH5RspBuilder;
 @class SCHelloGameRsp;
 @class SCHelloGameRspBuilder;
 @class SCHelloRsp;
@@ -768,6 +790,8 @@
 @class SCSetUserInfoSettingRspBuilder;
 @class SCShareOutRsp;
 @class SCShareOutRspBuilder;
+@class SCShowCardH5Rsp;
+@class SCShowCardH5RspBuilder;
 @class SCShowCardRsp;
 @class SCShowCardRspBuilder;
 @class SCShowTableCardsRsp;
@@ -24436,6 +24460,753 @@ BOOL INSURANCE_STATUSIsValidValue(INSURANCE_STATUS value);
 - (ERROR_CODE_TYPE) eErrCode;
 - (CSPushVoicePrintVerificationRspBuilder*) setEErrCode:(ERROR_CODE_TYPE) value;
 - (CSPushVoicePrintVerificationRspBuilder*) clearEErrCode;
+@end
+
+@interface CSEnterGameRoomH5 : PBGeneratedMessage {
+@private
+  BOOL hasUuid_:1;
+  BOOL hasLGameRoomId_:1;
+  BOOL hasLClubId_:1;
+  BOOL hasSClubName_:1;
+  SInt64 uuid;
+  SInt64 lGameRoomId;
+  SInt64 lClubId;
+  NSString* sClubName;
+}
+- (BOOL) hasUuid;
+- (BOOL) hasLGameRoomId;
+- (BOOL) hasLClubId;
+- (BOOL) hasSClubName;
+@property (readonly) SInt64 uuid;
+@property (readonly) SInt64 lGameRoomId;
+@property (readonly) SInt64 lClubId;
+@property (readonly, strong) NSString* sClubName;
+
++ (CSEnterGameRoomH5*) defaultInstance;
+- (CSEnterGameRoomH5*) defaultInstance;
+
+- (BOOL) isInitialized;
+- (void) writeToCodedOutputStream:(PBCodedOutputStream*) output;
+- (CSEnterGameRoomH5Builder*) builder;
++ (CSEnterGameRoomH5Builder*) builder;
++ (CSEnterGameRoomH5Builder*) builderWithPrototype:(CSEnterGameRoomH5*) prototype;
+- (CSEnterGameRoomH5Builder*) toBuilder;
+
++ (CSEnterGameRoomH5*) parseFromData:(NSData*) data;
++ (CSEnterGameRoomH5*) parseFromData:(NSData*) data extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
++ (CSEnterGameRoomH5*) parseFromInputStream:(NSInputStream*) input;
++ (CSEnterGameRoomH5*) parseFromInputStream:(NSInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
++ (CSEnterGameRoomH5*) parseFromCodedInputStream:(PBCodedInputStream*) input;
++ (CSEnterGameRoomH5*) parseFromCodedInputStream:(PBCodedInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
+@end
+
+@interface CSEnterGameRoomH5Builder : PBGeneratedMessageBuilder {
+@private
+  CSEnterGameRoomH5* result;
+}
+
+- (CSEnterGameRoomH5*) defaultInstance;
+
+- (CSEnterGameRoomH5Builder*) clear;
+- (CSEnterGameRoomH5Builder*) clone;
+
+- (CSEnterGameRoomH5*) build;
+- (CSEnterGameRoomH5*) buildPartial;
+
+- (CSEnterGameRoomH5Builder*) mergeFrom:(CSEnterGameRoomH5*) other;
+- (CSEnterGameRoomH5Builder*) mergeFromCodedInputStream:(PBCodedInputStream*) input;
+- (CSEnterGameRoomH5Builder*) mergeFromCodedInputStream:(PBCodedInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
+
+- (BOOL) hasUuid;
+- (SInt64) uuid;
+- (CSEnterGameRoomH5Builder*) setUuid:(SInt64) value;
+- (CSEnterGameRoomH5Builder*) clearUuid;
+
+- (BOOL) hasLGameRoomId;
+- (SInt64) lGameRoomId;
+- (CSEnterGameRoomH5Builder*) setLGameRoomId:(SInt64) value;
+- (CSEnterGameRoomH5Builder*) clearLGameRoomId;
+
+- (BOOL) hasLClubId;
+- (SInt64) lClubId;
+- (CSEnterGameRoomH5Builder*) setLClubId:(SInt64) value;
+- (CSEnterGameRoomH5Builder*) clearLClubId;
+
+- (BOOL) hasSClubName;
+- (NSString*) sClubName;
+- (CSEnterGameRoomH5Builder*) setSClubName:(NSString*) value;
+- (CSEnterGameRoomH5Builder*) clearSClubName;
+@end
+
+@interface SCEnterGameRoomH5Rsp : PBGeneratedMessage {
+@private
+  BOOL hasLGameRoomId_:1;
+  BOOL hasLClubId_:1;
+  BOOL hasSClubName_:1;
+  BOOL hasSCryptCode_:1;
+  BOOL hasStGameRoomInfo_:1;
+  BOOL hasEErrCode_:1;
+  SInt64 lGameRoomId;
+  SInt64 lClubId;
+  NSString* sClubName;
+  NSString* sCryptCode;
+  GameRoomInfo* stGameRoomInfo;
+  ERROR_CODE_TYPE eErrCode;
+}
+- (BOOL) hasEErrCode;
+- (BOOL) hasStGameRoomInfo;
+- (BOOL) hasLGameRoomId;
+- (BOOL) hasLClubId;
+- (BOOL) hasSClubName;
+- (BOOL) hasSCryptCode;
+@property (readonly) ERROR_CODE_TYPE eErrCode;
+@property (readonly, strong) GameRoomInfo* stGameRoomInfo;
+@property (readonly) SInt64 lGameRoomId;
+@property (readonly) SInt64 lClubId;
+@property (readonly, strong) NSString* sClubName;
+@property (readonly, strong) NSString* sCryptCode;
+
++ (SCEnterGameRoomH5Rsp*) defaultInstance;
+- (SCEnterGameRoomH5Rsp*) defaultInstance;
+
+- (BOOL) isInitialized;
+- (void) writeToCodedOutputStream:(PBCodedOutputStream*) output;
+- (SCEnterGameRoomH5RspBuilder*) builder;
++ (SCEnterGameRoomH5RspBuilder*) builder;
++ (SCEnterGameRoomH5RspBuilder*) builderWithPrototype:(SCEnterGameRoomH5Rsp*) prototype;
+- (SCEnterGameRoomH5RspBuilder*) toBuilder;
+
++ (SCEnterGameRoomH5Rsp*) parseFromData:(NSData*) data;
++ (SCEnterGameRoomH5Rsp*) parseFromData:(NSData*) data extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
++ (SCEnterGameRoomH5Rsp*) parseFromInputStream:(NSInputStream*) input;
++ (SCEnterGameRoomH5Rsp*) parseFromInputStream:(NSInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
++ (SCEnterGameRoomH5Rsp*) parseFromCodedInputStream:(PBCodedInputStream*) input;
++ (SCEnterGameRoomH5Rsp*) parseFromCodedInputStream:(PBCodedInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
+@end
+
+@interface SCEnterGameRoomH5RspBuilder : PBGeneratedMessageBuilder {
+@private
+  SCEnterGameRoomH5Rsp* result;
+}
+
+- (SCEnterGameRoomH5Rsp*) defaultInstance;
+
+- (SCEnterGameRoomH5RspBuilder*) clear;
+- (SCEnterGameRoomH5RspBuilder*) clone;
+
+- (SCEnterGameRoomH5Rsp*) build;
+- (SCEnterGameRoomH5Rsp*) buildPartial;
+
+- (SCEnterGameRoomH5RspBuilder*) mergeFrom:(SCEnterGameRoomH5Rsp*) other;
+- (SCEnterGameRoomH5RspBuilder*) mergeFromCodedInputStream:(PBCodedInputStream*) input;
+- (SCEnterGameRoomH5RspBuilder*) mergeFromCodedInputStream:(PBCodedInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
+
+- (BOOL) hasEErrCode;
+- (ERROR_CODE_TYPE) eErrCode;
+- (SCEnterGameRoomH5RspBuilder*) setEErrCode:(ERROR_CODE_TYPE) value;
+- (SCEnterGameRoomH5RspBuilder*) clearEErrCode;
+
+- (BOOL) hasStGameRoomInfo;
+- (GameRoomInfo*) stGameRoomInfo;
+- (SCEnterGameRoomH5RspBuilder*) setStGameRoomInfo:(GameRoomInfo*) value;
+- (SCEnterGameRoomH5RspBuilder*) setStGameRoomInfoBuilder:(GameRoomInfoBuilder*) builderForValue;
+- (SCEnterGameRoomH5RspBuilder*) mergeStGameRoomInfo:(GameRoomInfo*) value;
+- (SCEnterGameRoomH5RspBuilder*) clearStGameRoomInfo;
+
+- (BOOL) hasLGameRoomId;
+- (SInt64) lGameRoomId;
+- (SCEnterGameRoomH5RspBuilder*) setLGameRoomId:(SInt64) value;
+- (SCEnterGameRoomH5RspBuilder*) clearLGameRoomId;
+
+- (BOOL) hasLClubId;
+- (SInt64) lClubId;
+- (SCEnterGameRoomH5RspBuilder*) setLClubId:(SInt64) value;
+- (SCEnterGameRoomH5RspBuilder*) clearLClubId;
+
+- (BOOL) hasSClubName;
+- (NSString*) sClubName;
+- (SCEnterGameRoomH5RspBuilder*) setSClubName:(NSString*) value;
+- (SCEnterGameRoomH5RspBuilder*) clearSClubName;
+
+- (BOOL) hasSCryptCode;
+- (NSString*) sCryptCode;
+- (SCEnterGameRoomH5RspBuilder*) setSCryptCode:(NSString*) value;
+- (SCEnterGameRoomH5RspBuilder*) clearSCryptCode;
+@end
+
+@interface CSShowCardsH5 : PBGeneratedMessage {
+@private
+  BOOL hasUuid_:1;
+  BOOL hasLGameRoomId_:1;
+  BOOL hasLGameId_:1;
+  BOOL hasBShowCardOne_:1;
+  BOOL hasBShowCardTwo_:1;
+  BOOL hasBShowCardThree_:1;
+  BOOL hasBShowCardFour_:1;
+  BOOL hasBShowCardFive_:1;
+  SInt64 uuid;
+  SInt64 lGameRoomId;
+  SInt64 lGameId;
+  SInt32 bShowCardOne;
+  SInt32 bShowCardTwo;
+  SInt32 bShowCardThree;
+  SInt32 bShowCardFour;
+  SInt32 bShowCardFive;
+}
+- (BOOL) hasUuid;
+- (BOOL) hasLGameRoomId;
+- (BOOL) hasLGameId;
+- (BOOL) hasBShowCardOne;
+- (BOOL) hasBShowCardTwo;
+- (BOOL) hasBShowCardThree;
+- (BOOL) hasBShowCardFour;
+- (BOOL) hasBShowCardFive;
+@property (readonly) SInt64 uuid;
+@property (readonly) SInt64 lGameRoomId;
+@property (readonly) SInt64 lGameId;
+@property (readonly) SInt32 bShowCardOne;
+@property (readonly) SInt32 bShowCardTwo;
+@property (readonly) SInt32 bShowCardThree;
+@property (readonly) SInt32 bShowCardFour;
+@property (readonly) SInt32 bShowCardFive;
+
++ (CSShowCardsH5*) defaultInstance;
+- (CSShowCardsH5*) defaultInstance;
+
+- (BOOL) isInitialized;
+- (void) writeToCodedOutputStream:(PBCodedOutputStream*) output;
+- (CSShowCardsH5Builder*) builder;
++ (CSShowCardsH5Builder*) builder;
++ (CSShowCardsH5Builder*) builderWithPrototype:(CSShowCardsH5*) prototype;
+- (CSShowCardsH5Builder*) toBuilder;
+
++ (CSShowCardsH5*) parseFromData:(NSData*) data;
++ (CSShowCardsH5*) parseFromData:(NSData*) data extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
++ (CSShowCardsH5*) parseFromInputStream:(NSInputStream*) input;
++ (CSShowCardsH5*) parseFromInputStream:(NSInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
++ (CSShowCardsH5*) parseFromCodedInputStream:(PBCodedInputStream*) input;
++ (CSShowCardsH5*) parseFromCodedInputStream:(PBCodedInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
+@end
+
+@interface CSShowCardsH5Builder : PBGeneratedMessageBuilder {
+@private
+  CSShowCardsH5* result;
+}
+
+- (CSShowCardsH5*) defaultInstance;
+
+- (CSShowCardsH5Builder*) clear;
+- (CSShowCardsH5Builder*) clone;
+
+- (CSShowCardsH5*) build;
+- (CSShowCardsH5*) buildPartial;
+
+- (CSShowCardsH5Builder*) mergeFrom:(CSShowCardsH5*) other;
+- (CSShowCardsH5Builder*) mergeFromCodedInputStream:(PBCodedInputStream*) input;
+- (CSShowCardsH5Builder*) mergeFromCodedInputStream:(PBCodedInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
+
+- (BOOL) hasUuid;
+- (SInt64) uuid;
+- (CSShowCardsH5Builder*) setUuid:(SInt64) value;
+- (CSShowCardsH5Builder*) clearUuid;
+
+- (BOOL) hasLGameRoomId;
+- (SInt64) lGameRoomId;
+- (CSShowCardsH5Builder*) setLGameRoomId:(SInt64) value;
+- (CSShowCardsH5Builder*) clearLGameRoomId;
+
+- (BOOL) hasLGameId;
+- (SInt64) lGameId;
+- (CSShowCardsH5Builder*) setLGameId:(SInt64) value;
+- (CSShowCardsH5Builder*) clearLGameId;
+
+- (BOOL) hasBShowCardOne;
+- (SInt32) bShowCardOne;
+- (CSShowCardsH5Builder*) setBShowCardOne:(SInt32) value;
+- (CSShowCardsH5Builder*) clearBShowCardOne;
+
+- (BOOL) hasBShowCardTwo;
+- (SInt32) bShowCardTwo;
+- (CSShowCardsH5Builder*) setBShowCardTwo:(SInt32) value;
+- (CSShowCardsH5Builder*) clearBShowCardTwo;
+
+- (BOOL) hasBShowCardThree;
+- (SInt32) bShowCardThree;
+- (CSShowCardsH5Builder*) setBShowCardThree:(SInt32) value;
+- (CSShowCardsH5Builder*) clearBShowCardThree;
+
+- (BOOL) hasBShowCardFour;
+- (SInt32) bShowCardFour;
+- (CSShowCardsH5Builder*) setBShowCardFour:(SInt32) value;
+- (CSShowCardsH5Builder*) clearBShowCardFour;
+
+- (BOOL) hasBShowCardFive;
+- (SInt32) bShowCardFive;
+- (CSShowCardsH5Builder*) setBShowCardFive:(SInt32) value;
+- (CSShowCardsH5Builder*) clearBShowCardFive;
+@end
+
+@interface SCShowCardH5Rsp : PBGeneratedMessage {
+@private
+  BOOL hasLGameRoomId_:1;
+  BOOL hasStGameRoomInfo_:1;
+  BOOL hasEErrCode_:1;
+  SInt64 lGameRoomId;
+  GameRoomInfo* stGameRoomInfo;
+  ERROR_CODE_TYPE eErrCode;
+}
+- (BOOL) hasEErrCode;
+- (BOOL) hasStGameRoomInfo;
+- (BOOL) hasLGameRoomId;
+@property (readonly) ERROR_CODE_TYPE eErrCode;
+@property (readonly, strong) GameRoomInfo* stGameRoomInfo;
+@property (readonly) SInt64 lGameRoomId;
+
++ (SCShowCardH5Rsp*) defaultInstance;
+- (SCShowCardH5Rsp*) defaultInstance;
+
+- (BOOL) isInitialized;
+- (void) writeToCodedOutputStream:(PBCodedOutputStream*) output;
+- (SCShowCardH5RspBuilder*) builder;
++ (SCShowCardH5RspBuilder*) builder;
++ (SCShowCardH5RspBuilder*) builderWithPrototype:(SCShowCardH5Rsp*) prototype;
+- (SCShowCardH5RspBuilder*) toBuilder;
+
++ (SCShowCardH5Rsp*) parseFromData:(NSData*) data;
++ (SCShowCardH5Rsp*) parseFromData:(NSData*) data extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
++ (SCShowCardH5Rsp*) parseFromInputStream:(NSInputStream*) input;
++ (SCShowCardH5Rsp*) parseFromInputStream:(NSInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
++ (SCShowCardH5Rsp*) parseFromCodedInputStream:(PBCodedInputStream*) input;
++ (SCShowCardH5Rsp*) parseFromCodedInputStream:(PBCodedInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
+@end
+
+@interface SCShowCardH5RspBuilder : PBGeneratedMessageBuilder {
+@private
+  SCShowCardH5Rsp* result;
+}
+
+- (SCShowCardH5Rsp*) defaultInstance;
+
+- (SCShowCardH5RspBuilder*) clear;
+- (SCShowCardH5RspBuilder*) clone;
+
+- (SCShowCardH5Rsp*) build;
+- (SCShowCardH5Rsp*) buildPartial;
+
+- (SCShowCardH5RspBuilder*) mergeFrom:(SCShowCardH5Rsp*) other;
+- (SCShowCardH5RspBuilder*) mergeFromCodedInputStream:(PBCodedInputStream*) input;
+- (SCShowCardH5RspBuilder*) mergeFromCodedInputStream:(PBCodedInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
+
+- (BOOL) hasEErrCode;
+- (ERROR_CODE_TYPE) eErrCode;
+- (SCShowCardH5RspBuilder*) setEErrCode:(ERROR_CODE_TYPE) value;
+- (SCShowCardH5RspBuilder*) clearEErrCode;
+
+- (BOOL) hasStGameRoomInfo;
+- (GameRoomInfo*) stGameRoomInfo;
+- (SCShowCardH5RspBuilder*) setStGameRoomInfo:(GameRoomInfo*) value;
+- (SCShowCardH5RspBuilder*) setStGameRoomInfoBuilder:(GameRoomInfoBuilder*) builderForValue;
+- (SCShowCardH5RspBuilder*) mergeStGameRoomInfo:(GameRoomInfo*) value;
+- (SCShowCardH5RspBuilder*) clearStGameRoomInfo;
+
+- (BOOL) hasLGameRoomId;
+- (SInt64) lGameRoomId;
+- (SCShowCardH5RspBuilder*) setLGameRoomId:(SInt64) value;
+- (SCShowCardH5RspBuilder*) clearLGameRoomId;
+@end
+
+@interface CSGetGameRoomInfoByRoomIDH5 : PBGeneratedMessage {
+@private
+  BOOL hasLRoomId_:1;
+  BOOL hasUuid_:1;
+  SInt64 lRoomId;
+  SInt64 uuid;
+}
+- (BOOL) hasLRoomId;
+- (BOOL) hasUuid;
+@property (readonly) SInt64 lRoomId;
+@property (readonly) SInt64 uuid;
+
++ (CSGetGameRoomInfoByRoomIDH5*) defaultInstance;
+- (CSGetGameRoomInfoByRoomIDH5*) defaultInstance;
+
+- (BOOL) isInitialized;
+- (void) writeToCodedOutputStream:(PBCodedOutputStream*) output;
+- (CSGetGameRoomInfoByRoomIDH5Builder*) builder;
++ (CSGetGameRoomInfoByRoomIDH5Builder*) builder;
++ (CSGetGameRoomInfoByRoomIDH5Builder*) builderWithPrototype:(CSGetGameRoomInfoByRoomIDH5*) prototype;
+- (CSGetGameRoomInfoByRoomIDH5Builder*) toBuilder;
+
++ (CSGetGameRoomInfoByRoomIDH5*) parseFromData:(NSData*) data;
++ (CSGetGameRoomInfoByRoomIDH5*) parseFromData:(NSData*) data extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
++ (CSGetGameRoomInfoByRoomIDH5*) parseFromInputStream:(NSInputStream*) input;
++ (CSGetGameRoomInfoByRoomIDH5*) parseFromInputStream:(NSInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
++ (CSGetGameRoomInfoByRoomIDH5*) parseFromCodedInputStream:(PBCodedInputStream*) input;
++ (CSGetGameRoomInfoByRoomIDH5*) parseFromCodedInputStream:(PBCodedInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
+@end
+
+@interface CSGetGameRoomInfoByRoomIDH5Builder : PBGeneratedMessageBuilder {
+@private
+  CSGetGameRoomInfoByRoomIDH5* result;
+}
+
+- (CSGetGameRoomInfoByRoomIDH5*) defaultInstance;
+
+- (CSGetGameRoomInfoByRoomIDH5Builder*) clear;
+- (CSGetGameRoomInfoByRoomIDH5Builder*) clone;
+
+- (CSGetGameRoomInfoByRoomIDH5*) build;
+- (CSGetGameRoomInfoByRoomIDH5*) buildPartial;
+
+- (CSGetGameRoomInfoByRoomIDH5Builder*) mergeFrom:(CSGetGameRoomInfoByRoomIDH5*) other;
+- (CSGetGameRoomInfoByRoomIDH5Builder*) mergeFromCodedInputStream:(PBCodedInputStream*) input;
+- (CSGetGameRoomInfoByRoomIDH5Builder*) mergeFromCodedInputStream:(PBCodedInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
+
+- (BOOL) hasLRoomId;
+- (SInt64) lRoomId;
+- (CSGetGameRoomInfoByRoomIDH5Builder*) setLRoomId:(SInt64) value;
+- (CSGetGameRoomInfoByRoomIDH5Builder*) clearLRoomId;
+
+- (BOOL) hasUuid;
+- (SInt64) uuid;
+- (CSGetGameRoomInfoByRoomIDH5Builder*) setUuid:(SInt64) value;
+- (CSGetGameRoomInfoByRoomIDH5Builder*) clearUuid;
+@end
+
+@interface SCGetGameRoomInfoByRoomIDH5Rsp : PBGeneratedMessage {
+@private
+  BOOL hasLGameRoomId_:1;
+  BOOL hasStGameRoomInfo_:1;
+  BOOL hasEErrCode_:1;
+  SInt64 lGameRoomId;
+  GameRoomInfo* stGameRoomInfo;
+  ERROR_CODE_TYPE eErrCode;
+}
+- (BOOL) hasEErrCode;
+- (BOOL) hasStGameRoomInfo;
+- (BOOL) hasLGameRoomId;
+@property (readonly) ERROR_CODE_TYPE eErrCode;
+@property (readonly, strong) GameRoomInfo* stGameRoomInfo;
+@property (readonly) SInt64 lGameRoomId;
+
++ (SCGetGameRoomInfoByRoomIDH5Rsp*) defaultInstance;
+- (SCGetGameRoomInfoByRoomIDH5Rsp*) defaultInstance;
+
+- (BOOL) isInitialized;
+- (void) writeToCodedOutputStream:(PBCodedOutputStream*) output;
+- (SCGetGameRoomInfoByRoomIDH5RspBuilder*) builder;
++ (SCGetGameRoomInfoByRoomIDH5RspBuilder*) builder;
++ (SCGetGameRoomInfoByRoomIDH5RspBuilder*) builderWithPrototype:(SCGetGameRoomInfoByRoomIDH5Rsp*) prototype;
+- (SCGetGameRoomInfoByRoomIDH5RspBuilder*) toBuilder;
+
++ (SCGetGameRoomInfoByRoomIDH5Rsp*) parseFromData:(NSData*) data;
++ (SCGetGameRoomInfoByRoomIDH5Rsp*) parseFromData:(NSData*) data extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
++ (SCGetGameRoomInfoByRoomIDH5Rsp*) parseFromInputStream:(NSInputStream*) input;
++ (SCGetGameRoomInfoByRoomIDH5Rsp*) parseFromInputStream:(NSInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
++ (SCGetGameRoomInfoByRoomIDH5Rsp*) parseFromCodedInputStream:(PBCodedInputStream*) input;
++ (SCGetGameRoomInfoByRoomIDH5Rsp*) parseFromCodedInputStream:(PBCodedInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
+@end
+
+@interface SCGetGameRoomInfoByRoomIDH5RspBuilder : PBGeneratedMessageBuilder {
+@private
+  SCGetGameRoomInfoByRoomIDH5Rsp* result;
+}
+
+- (SCGetGameRoomInfoByRoomIDH5Rsp*) defaultInstance;
+
+- (SCGetGameRoomInfoByRoomIDH5RspBuilder*) clear;
+- (SCGetGameRoomInfoByRoomIDH5RspBuilder*) clone;
+
+- (SCGetGameRoomInfoByRoomIDH5Rsp*) build;
+- (SCGetGameRoomInfoByRoomIDH5Rsp*) buildPartial;
+
+- (SCGetGameRoomInfoByRoomIDH5RspBuilder*) mergeFrom:(SCGetGameRoomInfoByRoomIDH5Rsp*) other;
+- (SCGetGameRoomInfoByRoomIDH5RspBuilder*) mergeFromCodedInputStream:(PBCodedInputStream*) input;
+- (SCGetGameRoomInfoByRoomIDH5RspBuilder*) mergeFromCodedInputStream:(PBCodedInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
+
+- (BOOL) hasEErrCode;
+- (ERROR_CODE_TYPE) eErrCode;
+- (SCGetGameRoomInfoByRoomIDH5RspBuilder*) setEErrCode:(ERROR_CODE_TYPE) value;
+- (SCGetGameRoomInfoByRoomIDH5RspBuilder*) clearEErrCode;
+
+- (BOOL) hasStGameRoomInfo;
+- (GameRoomInfo*) stGameRoomInfo;
+- (SCGetGameRoomInfoByRoomIDH5RspBuilder*) setStGameRoomInfo:(GameRoomInfo*) value;
+- (SCGetGameRoomInfoByRoomIDH5RspBuilder*) setStGameRoomInfoBuilder:(GameRoomInfoBuilder*) builderForValue;
+- (SCGetGameRoomInfoByRoomIDH5RspBuilder*) mergeStGameRoomInfo:(GameRoomInfo*) value;
+- (SCGetGameRoomInfoByRoomIDH5RspBuilder*) clearStGameRoomInfo;
+
+- (BOOL) hasLGameRoomId;
+- (SInt64) lGameRoomId;
+- (SCGetGameRoomInfoByRoomIDH5RspBuilder*) setLGameRoomId:(SInt64) value;
+- (SCGetGameRoomInfoByRoomIDH5RspBuilder*) clearLGameRoomId;
+@end
+
+@interface CSCreateGameRoomH5 : PBGeneratedMessage {
+@private
+}
+
++ (CSCreateGameRoomH5*) defaultInstance;
+- (CSCreateGameRoomH5*) defaultInstance;
+
+- (BOOL) isInitialized;
+- (void) writeToCodedOutputStream:(PBCodedOutputStream*) output;
+- (CSCreateGameRoomH5Builder*) builder;
++ (CSCreateGameRoomH5Builder*) builder;
++ (CSCreateGameRoomH5Builder*) builderWithPrototype:(CSCreateGameRoomH5*) prototype;
+- (CSCreateGameRoomH5Builder*) toBuilder;
+
++ (CSCreateGameRoomH5*) parseFromData:(NSData*) data;
++ (CSCreateGameRoomH5*) parseFromData:(NSData*) data extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
++ (CSCreateGameRoomH5*) parseFromInputStream:(NSInputStream*) input;
++ (CSCreateGameRoomH5*) parseFromInputStream:(NSInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
++ (CSCreateGameRoomH5*) parseFromCodedInputStream:(PBCodedInputStream*) input;
++ (CSCreateGameRoomH5*) parseFromCodedInputStream:(PBCodedInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
+@end
+
+@interface CSCreateGameRoomH5Builder : PBGeneratedMessageBuilder {
+@private
+  CSCreateGameRoomH5* result;
+}
+
+- (CSCreateGameRoomH5*) defaultInstance;
+
+- (CSCreateGameRoomH5Builder*) clear;
+- (CSCreateGameRoomH5Builder*) clone;
+
+- (CSCreateGameRoomH5*) build;
+- (CSCreateGameRoomH5*) buildPartial;
+
+- (CSCreateGameRoomH5Builder*) mergeFrom:(CSCreateGameRoomH5*) other;
+- (CSCreateGameRoomH5Builder*) mergeFromCodedInputStream:(PBCodedInputStream*) input;
+- (CSCreateGameRoomH5Builder*) mergeFromCodedInputStream:(PBCodedInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
+@end
+
+@interface SCCreateGameRoomH5Rsp : PBGeneratedMessage {
+@private
+}
+
++ (SCCreateGameRoomH5Rsp*) defaultInstance;
+- (SCCreateGameRoomH5Rsp*) defaultInstance;
+
+- (BOOL) isInitialized;
+- (void) writeToCodedOutputStream:(PBCodedOutputStream*) output;
+- (SCCreateGameRoomH5RspBuilder*) builder;
++ (SCCreateGameRoomH5RspBuilder*) builder;
++ (SCCreateGameRoomH5RspBuilder*) builderWithPrototype:(SCCreateGameRoomH5Rsp*) prototype;
+- (SCCreateGameRoomH5RspBuilder*) toBuilder;
+
++ (SCCreateGameRoomH5Rsp*) parseFromData:(NSData*) data;
++ (SCCreateGameRoomH5Rsp*) parseFromData:(NSData*) data extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
++ (SCCreateGameRoomH5Rsp*) parseFromInputStream:(NSInputStream*) input;
++ (SCCreateGameRoomH5Rsp*) parseFromInputStream:(NSInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
++ (SCCreateGameRoomH5Rsp*) parseFromCodedInputStream:(PBCodedInputStream*) input;
++ (SCCreateGameRoomH5Rsp*) parseFromCodedInputStream:(PBCodedInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
+@end
+
+@interface SCCreateGameRoomH5RspBuilder : PBGeneratedMessageBuilder {
+@private
+  SCCreateGameRoomH5Rsp* result;
+}
+
+- (SCCreateGameRoomH5Rsp*) defaultInstance;
+
+- (SCCreateGameRoomH5RspBuilder*) clear;
+- (SCCreateGameRoomH5RspBuilder*) clone;
+
+- (SCCreateGameRoomH5Rsp*) build;
+- (SCCreateGameRoomH5Rsp*) buildPartial;
+
+- (SCCreateGameRoomH5RspBuilder*) mergeFrom:(SCCreateGameRoomH5Rsp*) other;
+- (SCCreateGameRoomH5RspBuilder*) mergeFromCodedInputStream:(PBCodedInputStream*) input;
+- (SCCreateGameRoomH5RspBuilder*) mergeFromCodedInputStream:(PBCodedInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
+@end
+
+@interface CSCreateQuickGameRoomH5 : PBGeneratedMessage {
+@private
+}
+
++ (CSCreateQuickGameRoomH5*) defaultInstance;
+- (CSCreateQuickGameRoomH5*) defaultInstance;
+
+- (BOOL) isInitialized;
+- (void) writeToCodedOutputStream:(PBCodedOutputStream*) output;
+- (CSCreateQuickGameRoomH5Builder*) builder;
++ (CSCreateQuickGameRoomH5Builder*) builder;
++ (CSCreateQuickGameRoomH5Builder*) builderWithPrototype:(CSCreateQuickGameRoomH5*) prototype;
+- (CSCreateQuickGameRoomH5Builder*) toBuilder;
+
++ (CSCreateQuickGameRoomH5*) parseFromData:(NSData*) data;
++ (CSCreateQuickGameRoomH5*) parseFromData:(NSData*) data extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
++ (CSCreateQuickGameRoomH5*) parseFromInputStream:(NSInputStream*) input;
++ (CSCreateQuickGameRoomH5*) parseFromInputStream:(NSInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
++ (CSCreateQuickGameRoomH5*) parseFromCodedInputStream:(PBCodedInputStream*) input;
++ (CSCreateQuickGameRoomH5*) parseFromCodedInputStream:(PBCodedInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
+@end
+
+@interface CSCreateQuickGameRoomH5Builder : PBGeneratedMessageBuilder {
+@private
+  CSCreateQuickGameRoomH5* result;
+}
+
+- (CSCreateQuickGameRoomH5*) defaultInstance;
+
+- (CSCreateQuickGameRoomH5Builder*) clear;
+- (CSCreateQuickGameRoomH5Builder*) clone;
+
+- (CSCreateQuickGameRoomH5*) build;
+- (CSCreateQuickGameRoomH5*) buildPartial;
+
+- (CSCreateQuickGameRoomH5Builder*) mergeFrom:(CSCreateQuickGameRoomH5*) other;
+- (CSCreateQuickGameRoomH5Builder*) mergeFromCodedInputStream:(PBCodedInputStream*) input;
+- (CSCreateQuickGameRoomH5Builder*) mergeFromCodedInputStream:(PBCodedInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
+@end
+
+@interface SCCreateQuickGameRoomH5Rsp : PBGeneratedMessage {
+@private
+}
+
++ (SCCreateQuickGameRoomH5Rsp*) defaultInstance;
+- (SCCreateQuickGameRoomH5Rsp*) defaultInstance;
+
+- (BOOL) isInitialized;
+- (void) writeToCodedOutputStream:(PBCodedOutputStream*) output;
+- (SCCreateQuickGameRoomH5RspBuilder*) builder;
++ (SCCreateQuickGameRoomH5RspBuilder*) builder;
++ (SCCreateQuickGameRoomH5RspBuilder*) builderWithPrototype:(SCCreateQuickGameRoomH5Rsp*) prototype;
+- (SCCreateQuickGameRoomH5RspBuilder*) toBuilder;
+
++ (SCCreateQuickGameRoomH5Rsp*) parseFromData:(NSData*) data;
++ (SCCreateQuickGameRoomH5Rsp*) parseFromData:(NSData*) data extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
++ (SCCreateQuickGameRoomH5Rsp*) parseFromInputStream:(NSInputStream*) input;
++ (SCCreateQuickGameRoomH5Rsp*) parseFromInputStream:(NSInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
++ (SCCreateQuickGameRoomH5Rsp*) parseFromCodedInputStream:(PBCodedInputStream*) input;
++ (SCCreateQuickGameRoomH5Rsp*) parseFromCodedInputStream:(PBCodedInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
+@end
+
+@interface SCCreateQuickGameRoomH5RspBuilder : PBGeneratedMessageBuilder {
+@private
+  SCCreateQuickGameRoomH5Rsp* result;
+}
+
+- (SCCreateQuickGameRoomH5Rsp*) defaultInstance;
+
+- (SCCreateQuickGameRoomH5RspBuilder*) clear;
+- (SCCreateQuickGameRoomH5RspBuilder*) clone;
+
+- (SCCreateQuickGameRoomH5Rsp*) build;
+- (SCCreateQuickGameRoomH5Rsp*) buildPartial;
+
+- (SCCreateQuickGameRoomH5RspBuilder*) mergeFrom:(SCCreateQuickGameRoomH5Rsp*) other;
+- (SCCreateQuickGameRoomH5RspBuilder*) mergeFromCodedInputStream:(PBCodedInputStream*) input;
+- (SCCreateQuickGameRoomH5RspBuilder*) mergeFromCodedInputStream:(PBCodedInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
+@end
+
+@interface CSHelloGameH5 : PBGeneratedMessage {
+@private
+  BOOL hasUuid_:1;
+  BOOL hasLGameRoomId_:1;
+  SInt64 uuid;
+  SInt64 lGameRoomId;
+}
+- (BOOL) hasUuid;
+- (BOOL) hasLGameRoomId;
+@property (readonly) SInt64 uuid;
+@property (readonly) SInt64 lGameRoomId;
+
++ (CSHelloGameH5*) defaultInstance;
+- (CSHelloGameH5*) defaultInstance;
+
+- (BOOL) isInitialized;
+- (void) writeToCodedOutputStream:(PBCodedOutputStream*) output;
+- (CSHelloGameH5Builder*) builder;
++ (CSHelloGameH5Builder*) builder;
++ (CSHelloGameH5Builder*) builderWithPrototype:(CSHelloGameH5*) prototype;
+- (CSHelloGameH5Builder*) toBuilder;
+
++ (CSHelloGameH5*) parseFromData:(NSData*) data;
++ (CSHelloGameH5*) parseFromData:(NSData*) data extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
++ (CSHelloGameH5*) parseFromInputStream:(NSInputStream*) input;
++ (CSHelloGameH5*) parseFromInputStream:(NSInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
++ (CSHelloGameH5*) parseFromCodedInputStream:(PBCodedInputStream*) input;
++ (CSHelloGameH5*) parseFromCodedInputStream:(PBCodedInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
+@end
+
+@interface CSHelloGameH5Builder : PBGeneratedMessageBuilder {
+@private
+  CSHelloGameH5* result;
+}
+
+- (CSHelloGameH5*) defaultInstance;
+
+- (CSHelloGameH5Builder*) clear;
+- (CSHelloGameH5Builder*) clone;
+
+- (CSHelloGameH5*) build;
+- (CSHelloGameH5*) buildPartial;
+
+- (CSHelloGameH5Builder*) mergeFrom:(CSHelloGameH5*) other;
+- (CSHelloGameH5Builder*) mergeFromCodedInputStream:(PBCodedInputStream*) input;
+- (CSHelloGameH5Builder*) mergeFromCodedInputStream:(PBCodedInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
+
+- (BOOL) hasUuid;
+- (SInt64) uuid;
+- (CSHelloGameH5Builder*) setUuid:(SInt64) value;
+- (CSHelloGameH5Builder*) clearUuid;
+
+- (BOOL) hasLGameRoomId;
+- (SInt64) lGameRoomId;
+- (CSHelloGameH5Builder*) setLGameRoomId:(SInt64) value;
+- (CSHelloGameH5Builder*) clearLGameRoomId;
+@end
+
+@interface SCHelloGameH5Rsp : PBGeneratedMessage {
+@private
+  BOOL hasEErrCode_:1;
+  ERROR_CODE_TYPE eErrCode;
+}
+- (BOOL) hasEErrCode;
+@property (readonly) ERROR_CODE_TYPE eErrCode;
+
++ (SCHelloGameH5Rsp*) defaultInstance;
+- (SCHelloGameH5Rsp*) defaultInstance;
+
+- (BOOL) isInitialized;
+- (void) writeToCodedOutputStream:(PBCodedOutputStream*) output;
+- (SCHelloGameH5RspBuilder*) builder;
++ (SCHelloGameH5RspBuilder*) builder;
++ (SCHelloGameH5RspBuilder*) builderWithPrototype:(SCHelloGameH5Rsp*) prototype;
+- (SCHelloGameH5RspBuilder*) toBuilder;
+
++ (SCHelloGameH5Rsp*) parseFromData:(NSData*) data;
++ (SCHelloGameH5Rsp*) parseFromData:(NSData*) data extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
++ (SCHelloGameH5Rsp*) parseFromInputStream:(NSInputStream*) input;
++ (SCHelloGameH5Rsp*) parseFromInputStream:(NSInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
++ (SCHelloGameH5Rsp*) parseFromCodedInputStream:(PBCodedInputStream*) input;
++ (SCHelloGameH5Rsp*) parseFromCodedInputStream:(PBCodedInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
+@end
+
+@interface SCHelloGameH5RspBuilder : PBGeneratedMessageBuilder {
+@private
+  SCHelloGameH5Rsp* result;
+}
+
+- (SCHelloGameH5Rsp*) defaultInstance;
+
+- (SCHelloGameH5RspBuilder*) clear;
+- (SCHelloGameH5RspBuilder*) clone;
+
+- (SCHelloGameH5Rsp*) build;
+- (SCHelloGameH5Rsp*) buildPartial;
+
+- (SCHelloGameH5RspBuilder*) mergeFrom:(SCHelloGameH5Rsp*) other;
+- (SCHelloGameH5RspBuilder*) mergeFromCodedInputStream:(PBCodedInputStream*) input;
+- (SCHelloGameH5RspBuilder*) mergeFromCodedInputStream:(PBCodedInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
+
+- (BOOL) hasEErrCode;
+- (ERROR_CODE_TYPE) eErrCode;
+- (SCHelloGameH5RspBuilder*) setEErrCode:(ERROR_CODE_TYPE) value;
+- (SCHelloGameH5RspBuilder*) clearEErrCode;
 @end
 
 

@@ -70,8 +70,12 @@
 @class CSCreateChatRoomBuilder;
 @class CSCreateGameRoom;
 @class CSCreateGameRoomBuilder;
+@class CSCreateGameRoomH5;
+@class CSCreateGameRoomH5Builder;
 @class CSCreateQuickGameRoom;
 @class CSCreateQuickGameRoomBuilder;
+@class CSCreateQuickGameRoomH5;
+@class CSCreateQuickGameRoomH5Builder;
 @class CSCreateQuickSNGGameRoom;
 @class CSCreateQuickSNGGameRoomBuilder;
 @class CSCreateSNGGameRoom;
@@ -84,6 +88,8 @@
 @class CSEnterBullGameRoomBuilder;
 @class CSEnterGameRoom;
 @class CSEnterGameRoomBuilder;
+@class CSEnterGameRoomH5;
+@class CSEnterGameRoomH5Builder;
 @class CSEnterQuickGameRoom;
 @class CSEnterQuickGameRoomBuilder;
 @class CSForceBB;
@@ -140,6 +146,8 @@
 @class CSGetFrontPageInfoV4Builder;
 @class CSGetGameRoomInfoByRoomID;
 @class CSGetGameRoomInfoByRoomIDBuilder;
+@class CSGetGameRoomInfoByRoomIDH5;
+@class CSGetGameRoomInfoByRoomIDH5Builder;
 @class CSGetGameRoomLeagueClubs;
 @class CSGetGameRoomLeagueClubsBuilder;
 @class CSGetGameSetting;
@@ -184,6 +192,8 @@
 @class CSHelloBuilder;
 @class CSHelloGame;
 @class CSHelloGameBuilder;
+@class CSHelloGameH5;
+@class CSHelloGameH5Builder;
 @class CSInviteAction;
 @class CSInviteActionBuilder;
 @class CSKickUserGameRoom;
@@ -330,6 +340,8 @@
 @class CSShareOutBuilder;
 @class CSShowCard;
 @class CSShowCardBuilder;
+@class CSShowCardsH5;
+@class CSShowCardsH5Builder;
 @class CSShowTableCards;
 @class CSShowTableCardsBuilder;
 @class CSSignUpSNGGameRoom;
@@ -592,8 +604,12 @@
 @class SCCreateBullGameRoomRspBuilder;
 @class SCCreateChatRoomRsp;
 @class SCCreateChatRoomRspBuilder;
+@class SCCreateGameRoomH5Rsp;
+@class SCCreateGameRoomH5RspBuilder;
 @class SCCreateGameRoomRsp;
 @class SCCreateGameRoomRspBuilder;
+@class SCCreateQuickGameRoomH5Rsp;
+@class SCCreateQuickGameRoomH5RspBuilder;
 @class SCCreateQuickGameRoomRsp;
 @class SCCreateQuickGameRoomRspBuilder;
 @class SCCreateQuickSNGGameRoomRsp;
@@ -606,6 +622,8 @@
 @class SCDeleteUserCoverRspBuilder;
 @class SCEnterBullGameRoomRsp;
 @class SCEnterBullGameRoomRspBuilder;
+@class SCEnterGameRoomH5Rsp;
+@class SCEnterGameRoomH5RspBuilder;
 @class SCEnterGameRoomRsp;
 @class SCEnterGameRoomRspBuilder;
 @class SCEnterQuickGameRoomRsp;
@@ -664,6 +682,8 @@
 @class SCGetFrontPageInfoV3RspBuilder;
 @class SCGetFrontPageInfoV4Rsp;
 @class SCGetFrontPageInfoV4RspBuilder;
+@class SCGetGameRoomInfoByRoomIDH5Rsp;
+@class SCGetGameRoomInfoByRoomIDH5RspBuilder;
 @class SCGetGameRoomInfoByRoomIDRsp;
 @class SCGetGameRoomInfoByRoomIDRspBuilder;
 @class SCGetGameRoomLeagueClubsRsp;
@@ -706,6 +726,8 @@
 @class SCGiveMoneyPushMsgBuilder;
 @class SCGiveMoneyRsp;
 @class SCGiveMoneyRspBuilder;
+@class SCHelloGameH5Rsp;
+@class SCHelloGameH5RspBuilder;
 @class SCHelloGameRsp;
 @class SCHelloGameRspBuilder;
 @class SCHelloRsp;
@@ -856,6 +878,8 @@
 @class SCSetUserInfoSettingRspBuilder;
 @class SCShareOutRsp;
 @class SCShareOutRspBuilder;
+@class SCShowCardH5Rsp;
+@class SCShowCardH5RspBuilder;
 @class SCShowCardRsp;
 @class SCShowCardRspBuilder;
 @class SCShowTableCardsRsp;

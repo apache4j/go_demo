@@ -111655,5 +111655,3321 @@ static CSPushVoicePrintVerificationRsp* defaultCSPushVoicePrintVerificationRspIn
 }
 @end
 
+@interface CSEnterGameRoomH5 ()
+@property SInt64 uuid;
+@property SInt64 lGameRoomId;
+@property SInt64 lClubId;
+@property (strong) NSString* sClubName;
+@end
+
+@implementation CSEnterGameRoomH5
+
+- (BOOL) hasUuid {
+  return !!hasUuid_;
+}
+- (void) setHasUuid:(BOOL) value_ {
+  hasUuid_ = !!value_;
+}
+@synthesize uuid;
+- (BOOL) hasLGameRoomId {
+  return !!hasLGameRoomId_;
+}
+- (void) setHasLGameRoomId:(BOOL) value_ {
+  hasLGameRoomId_ = !!value_;
+}
+@synthesize lGameRoomId;
+- (BOOL) hasLClubId {
+  return !!hasLClubId_;
+}
+- (void) setHasLClubId:(BOOL) value_ {
+  hasLClubId_ = !!value_;
+}
+@synthesize lClubId;
+- (BOOL) hasSClubName {
+  return !!hasSClubName_;
+}
+- (void) setHasSClubName:(BOOL) value_ {
+  hasSClubName_ = !!value_;
+}
+@synthesize sClubName;
+- (id) init {
+  if ((self = [super init])) {
+    self.uuid = 0L;
+    self.lGameRoomId = 0L;
+    self.lClubId = 0L;
+    self.sClubName = @"";
+  }
+  return self;
+}
+static CSEnterGameRoomH5* defaultCSEnterGameRoomH5Instance = nil;
++ (void) initialize {
+  if (self == [CSEnterGameRoomH5 class]) {
+    defaultCSEnterGameRoomH5Instance = [[CSEnterGameRoomH5 alloc] init];
+  }
+}
++ (CSEnterGameRoomH5*) defaultInstance {
+  return defaultCSEnterGameRoomH5Instance;
+}
+- (CSEnterGameRoomH5*) defaultInstance {
+  return defaultCSEnterGameRoomH5Instance;
+}
+- (BOOL) isInitialized {
+  if (!self.hasUuid) {
+    return NO;
+  }
+  if (!self.hasLGameRoomId) {
+    return NO;
+  }
+  return YES;
+}
+- (void) writeToCodedOutputStream:(PBCodedOutputStream*) output {
+  if (self.hasUuid) {
+    [output writeInt64:1 value:self.uuid];
+  }
+  if (self.hasLGameRoomId) {
+    [output writeInt64:2 value:self.lGameRoomId];
+  }
+  if (self.hasLClubId) {
+    [output writeInt64:3 value:self.lClubId];
+  }
+  if (self.hasSClubName) {
+    [output writeString:4 value:self.sClubName];
+  }
+  [self.unknownFields writeToCodedOutputStream:output];
+}
+- (SInt32) serializedSize {
+  __block SInt32 size_ = memoizedSerializedSize;
+  if (size_ != -1) {
+    return size_;
+  }
+
+  size_ = 0;
+  if (self.hasUuid) {
+    size_ += computeInt64Size(1, self.uuid);
+  }
+  if (self.hasLGameRoomId) {
+    size_ += computeInt64Size(2, self.lGameRoomId);
+  }
+  if (self.hasLClubId) {
+    size_ += computeInt64Size(3, self.lClubId);
+  }
+  if (self.hasSClubName) {
+    size_ += computeStringSize(4, self.sClubName);
+  }
+  size_ += self.unknownFields.serializedSize;
+  memoizedSerializedSize = size_;
+  return size_;
+}
++ (CSEnterGameRoomH5*) parseFromData:(NSData*) data {
+  return (CSEnterGameRoomH5*)[[[CSEnterGameRoomH5 builder] mergeFromData:data] build];
+}
++ (CSEnterGameRoomH5*) parseFromData:(NSData*) data extensionRegistry:(PBExtensionRegistry*) extensionRegistry {
+  return (CSEnterGameRoomH5*)[[[CSEnterGameRoomH5 builder] mergeFromData:data extensionRegistry:extensionRegistry] build];
+}
++ (CSEnterGameRoomH5*) parseFromInputStream:(NSInputStream*) input {
+  return (CSEnterGameRoomH5*)[[[CSEnterGameRoomH5 builder] mergeFromInputStream:input] build];
+}
++ (CSEnterGameRoomH5*) parseFromInputStream:(NSInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry {
+  return (CSEnterGameRoomH5*)[[[CSEnterGameRoomH5 builder] mergeFromInputStream:input extensionRegistry:extensionRegistry] build];
+}
++ (CSEnterGameRoomH5*) parseFromCodedInputStream:(PBCodedInputStream*) input {
+  return (CSEnterGameRoomH5*)[[[CSEnterGameRoomH5 builder] mergeFromCodedInputStream:input] build];
+}
++ (CSEnterGameRoomH5*) parseFromCodedInputStream:(PBCodedInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry {
+  return (CSEnterGameRoomH5*)[[[CSEnterGameRoomH5 builder] mergeFromCodedInputStream:input extensionRegistry:extensionRegistry] build];
+}
++ (CSEnterGameRoomH5Builder*) builder {
+  return [[CSEnterGameRoomH5Builder alloc] init];
+}
++ (CSEnterGameRoomH5Builder*) builderWithPrototype:(CSEnterGameRoomH5*) prototype {
+  return [[CSEnterGameRoomH5 builder] mergeFrom:prototype];
+}
+- (CSEnterGameRoomH5Builder*) builder {
+  return [CSEnterGameRoomH5 builder];
+}
+- (CSEnterGameRoomH5Builder*) toBuilder {
+  return [CSEnterGameRoomH5 builderWithPrototype:self];
+}
+- (void) writeDescriptionTo:(NSMutableString*) output withIndent:(NSString*) indent {
+  if (self.hasUuid) {
+    [output appendFormat:@"%@%@: %@\n", indent, @"uuid", [NSNumber numberWithLongLong:self.uuid]];
+  }
+  if (self.hasLGameRoomId) {
+    [output appendFormat:@"%@%@: %@\n", indent, @"lGameRoomId", [NSNumber numberWithLongLong:self.lGameRoomId]];
+  }
+  if (self.hasLClubId) {
+    [output appendFormat:@"%@%@: %@\n", indent, @"lClubId", [NSNumber numberWithLongLong:self.lClubId]];
+  }
+  if (self.hasSClubName) {
+    [output appendFormat:@"%@%@: %@\n", indent, @"sClubName", self.sClubName];
+  }
+  [self.unknownFields writeDescriptionTo:output withIndent:indent];
+}
+- (BOOL) isEqual:(id)other {
+  if (other == self) {
+    return YES;
+  }
+  if (![other isKindOfClass:[CSEnterGameRoomH5 class]]) {
+    return NO;
+  }
+  CSEnterGameRoomH5 *otherMessage = other;
+  return
+      self.hasUuid == otherMessage.hasUuid &&
+      (!self.hasUuid || self.uuid == otherMessage.uuid) &&
+      self.hasLGameRoomId == otherMessage.hasLGameRoomId &&
+      (!self.hasLGameRoomId || self.lGameRoomId == otherMessage.lGameRoomId) &&
+      self.hasLClubId == otherMessage.hasLClubId &&
+      (!self.hasLClubId || self.lClubId == otherMessage.lClubId) &&
+      self.hasSClubName == otherMessage.hasSClubName &&
+      (!self.hasSClubName || [self.sClubName isEqual:otherMessage.sClubName]) &&
+      (self.unknownFields == otherMessage.unknownFields || (self.unknownFields != nil && [self.unknownFields isEqual:otherMessage.unknownFields]));
+}
+- (NSUInteger) hash {
+  __block NSUInteger hashCode = 7;
+  if (self.hasUuid) {
+    hashCode = hashCode * 31 + [[NSNumber numberWithLongLong:self.uuid] hash];
+  }
+  if (self.hasLGameRoomId) {
+    hashCode = hashCode * 31 + [[NSNumber numberWithLongLong:self.lGameRoomId] hash];
+  }
+  if (self.hasLClubId) {
+    hashCode = hashCode * 31 + [[NSNumber numberWithLongLong:self.lClubId] hash];
+  }
+  if (self.hasSClubName) {
+    hashCode = hashCode * 31 + [self.sClubName hash];
+  }
+  hashCode = hashCode * 31 + [self.unknownFields hash];
+  return hashCode;
+}
+@end
+
+@interface CSEnterGameRoomH5Builder()
+@property (strong) CSEnterGameRoomH5* result;
+@end
+
+@implementation CSEnterGameRoomH5Builder
+@synthesize result;
+- (id) init {
+  if ((self = [super init])) {
+    self.result = [[CSEnterGameRoomH5 alloc] init];
+  }
+  return self;
+}
+- (PBGeneratedMessage*) internalGetResult {
+  return result;
+}
+- (CSEnterGameRoomH5Builder*) clear {
+  self.result = [[CSEnterGameRoomH5 alloc] init];
+  return self;
+}
+- (CSEnterGameRoomH5Builder*) clone {
+  return [CSEnterGameRoomH5 builderWithPrototype:result];
+}
+- (CSEnterGameRoomH5*) defaultInstance {
+  return [CSEnterGameRoomH5 defaultInstance];
+}
+- (CSEnterGameRoomH5*) build {
+  [self checkInitialized];
+  return [self buildPartial];
+}
+- (CSEnterGameRoomH5*) buildPartial {
+  CSEnterGameRoomH5* returnMe = result;
+  self.result = nil;
+  return returnMe;
+}
+- (CSEnterGameRoomH5Builder*) mergeFrom:(CSEnterGameRoomH5*) other {
+  if (other == [CSEnterGameRoomH5 defaultInstance]) {
+    return self;
+  }
+  if (other.hasUuid) {
+    [self setUuid:other.uuid];
+  }
+  if (other.hasLGameRoomId) {
+    [self setLGameRoomId:other.lGameRoomId];
+  }
+  if (other.hasLClubId) {
+    [self setLClubId:other.lClubId];
+  }
+  if (other.hasSClubName) {
+    [self setSClubName:other.sClubName];
+  }
+  [self mergeUnknownFields:other.unknownFields];
+  return self;
+}
+- (CSEnterGameRoomH5Builder*) mergeFromCodedInputStream:(PBCodedInputStream*) input {
+  return [self mergeFromCodedInputStream:input extensionRegistry:[PBExtensionRegistry emptyRegistry]];
+}
+- (CSEnterGameRoomH5Builder*) mergeFromCodedInputStream:(PBCodedInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry {
+  PBUnknownFieldSetBuilder* unknownFields = [PBUnknownFieldSet builderWithUnknownFields:self.unknownFields];
+  while (YES) {
+    SInt32 tag = [input readTag];
+    switch (tag) {
+      case 0:
+        [self setUnknownFields:[unknownFields build]];
+        return self;
+      default: {
+        if (![self parseUnknownField:input unknownFields:unknownFields extensionRegistry:extensionRegistry tag:tag]) {
+          [self setUnknownFields:[unknownFields build]];
+          return self;
+        }
+        break;
+      }
+      case 8: {
+        [self setUuid:[input readInt64]];
+        break;
+      }
+      case 16: {
+        [self setLGameRoomId:[input readInt64]];
+        break;
+      }
+      case 24: {
+        [self setLClubId:[input readInt64]];
+        break;
+      }
+      case 34: {
+        [self setSClubName:[input readString]];
+        break;
+      }
+    }
+  }
+}
+- (BOOL) hasUuid {
+  return result.hasUuid;
+}
+- (SInt64) uuid {
+  return result.uuid;
+}
+- (CSEnterGameRoomH5Builder*) setUuid:(SInt64) value {
+  result.hasUuid = YES;
+  result.uuid = value;
+  return self;
+}
+- (CSEnterGameRoomH5Builder*) clearUuid {
+  result.hasUuid = NO;
+  result.uuid = 0L;
+  return self;
+}
+- (BOOL) hasLGameRoomId {
+  return result.hasLGameRoomId;
+}
+- (SInt64) lGameRoomId {
+  return result.lGameRoomId;
+}
+- (CSEnterGameRoomH5Builder*) setLGameRoomId:(SInt64) value {
+  result.hasLGameRoomId = YES;
+  result.lGameRoomId = value;
+  return self;
+}
+- (CSEnterGameRoomH5Builder*) clearLGameRoomId {
+  result.hasLGameRoomId = NO;
+  result.lGameRoomId = 0L;
+  return self;
+}
+- (BOOL) hasLClubId {
+  return result.hasLClubId;
+}
+- (SInt64) lClubId {
+  return result.lClubId;
+}
+- (CSEnterGameRoomH5Builder*) setLClubId:(SInt64) value {
+  result.hasLClubId = YES;
+  result.lClubId = value;
+  return self;
+}
+- (CSEnterGameRoomH5Builder*) clearLClubId {
+  result.hasLClubId = NO;
+  result.lClubId = 0L;
+  return self;
+}
+- (BOOL) hasSClubName {
+  return result.hasSClubName;
+}
+- (NSString*) sClubName {
+  return result.sClubName;
+}
+- (CSEnterGameRoomH5Builder*) setSClubName:(NSString*) value {
+  result.hasSClubName = YES;
+  result.sClubName = value;
+  return self;
+}
+- (CSEnterGameRoomH5Builder*) clearSClubName {
+  result.hasSClubName = NO;
+  result.sClubName = @"";
+  return self;
+}
+@end
+
+@interface SCEnterGameRoomH5Rsp ()
+@property ERROR_CODE_TYPE eErrCode;
+@property (strong) GameRoomInfo* stGameRoomInfo;
+@property SInt64 lGameRoomId;
+@property SInt64 lClubId;
+@property (strong) NSString* sClubName;
+@property (strong) NSString* sCryptCode;
+@end
+
+@implementation SCEnterGameRoomH5Rsp
+
+- (BOOL) hasEErrCode {
+  return !!hasEErrCode_;
+}
+- (void) setHasEErrCode:(BOOL) value_ {
+  hasEErrCode_ = !!value_;
+}
+@synthesize eErrCode;
+- (BOOL) hasStGameRoomInfo {
+  return !!hasStGameRoomInfo_;
+}
+- (void) setHasStGameRoomInfo:(BOOL) value_ {
+  hasStGameRoomInfo_ = !!value_;
+}
+@synthesize stGameRoomInfo;
+- (BOOL) hasLGameRoomId {
+  return !!hasLGameRoomId_;
+}
+- (void) setHasLGameRoomId:(BOOL) value_ {
+  hasLGameRoomId_ = !!value_;
+}
+@synthesize lGameRoomId;
+- (BOOL) hasLClubId {
+  return !!hasLClubId_;
+}
+- (void) setHasLClubId:(BOOL) value_ {
+  hasLClubId_ = !!value_;
+}
+@synthesize lClubId;
+- (BOOL) hasSClubName {
+  return !!hasSClubName_;
+}
+- (void) setHasSClubName:(BOOL) value_ {
+  hasSClubName_ = !!value_;
+}
+@synthesize sClubName;
+- (BOOL) hasSCryptCode {
+  return !!hasSCryptCode_;
+}
+- (void) setHasSCryptCode:(BOOL) value_ {
+  hasSCryptCode_ = !!value_;
+}
+@synthesize sCryptCode;
+- (id) init {
+  if ((self = [super init])) {
+    self.eErrCode = ERROR_CODE_TYPEErrorCodeTypeSuccess;
+    self.stGameRoomInfo = [GameRoomInfo defaultInstance];
+    self.lGameRoomId = 0L;
+    self.lClubId = 0L;
+    self.sClubName = @"";
+    self.sCryptCode = @"";
+  }
+  return self;
+}
+static SCEnterGameRoomH5Rsp* defaultSCEnterGameRoomH5RspInstance = nil;
++ (void) initialize {
+  if (self == [SCEnterGameRoomH5Rsp class]) {
+    defaultSCEnterGameRoomH5RspInstance = [[SCEnterGameRoomH5Rsp alloc] init];
+  }
+}
++ (SCEnterGameRoomH5Rsp*) defaultInstance {
+  return defaultSCEnterGameRoomH5RspInstance;
+}
+- (SCEnterGameRoomH5Rsp*) defaultInstance {
+  return defaultSCEnterGameRoomH5RspInstance;
+}
+- (BOOL) isInitialized {
+  if (!self.hasEErrCode) {
+    return NO;
+  }
+  if (self.hasStGameRoomInfo) {
+    if (!self.stGameRoomInfo.isInitialized) {
+      return NO;
+    }
+  }
+  return YES;
+}
+- (void) writeToCodedOutputStream:(PBCodedOutputStream*) output {
+  if (self.hasEErrCode) {
+    [output writeEnum:1 value:self.eErrCode];
+  }
+  if (self.hasStGameRoomInfo) {
+    [output writeMessage:2 value:self.stGameRoomInfo];
+  }
+  if (self.hasLGameRoomId) {
+    [output writeInt64:3 value:self.lGameRoomId];
+  }
+  if (self.hasLClubId) {
+    [output writeInt64:4 value:self.lClubId];
+  }
+  if (self.hasSClubName) {
+    [output writeString:5 value:self.sClubName];
+  }
+  if (self.hasSCryptCode) {
+    [output writeString:6 value:self.sCryptCode];
+  }
+  [self.unknownFields writeToCodedOutputStream:output];
+}
+- (SInt32) serializedSize {
+  __block SInt32 size_ = memoizedSerializedSize;
+  if (size_ != -1) {
+    return size_;
+  }
+
+  size_ = 0;
+  if (self.hasEErrCode) {
+    size_ += computeEnumSize(1, self.eErrCode);
+  }
+  if (self.hasStGameRoomInfo) {
+    size_ += computeMessageSize(2, self.stGameRoomInfo);
+  }
+  if (self.hasLGameRoomId) {
+    size_ += computeInt64Size(3, self.lGameRoomId);
+  }
+  if (self.hasLClubId) {
+    size_ += computeInt64Size(4, self.lClubId);
+  }
+  if (self.hasSClubName) {
+    size_ += computeStringSize(5, self.sClubName);
+  }
+  if (self.hasSCryptCode) {
+    size_ += computeStringSize(6, self.sCryptCode);
+  }
+  size_ += self.unknownFields.serializedSize;
+  memoizedSerializedSize = size_;
+  return size_;
+}
++ (SCEnterGameRoomH5Rsp*) parseFromData:(NSData*) data {
+  return (SCEnterGameRoomH5Rsp*)[[[SCEnterGameRoomH5Rsp builder] mergeFromData:data] build];
+}
++ (SCEnterGameRoomH5Rsp*) parseFromData:(NSData*) data extensionRegistry:(PBExtensionRegistry*) extensionRegistry {
+  return (SCEnterGameRoomH5Rsp*)[[[SCEnterGameRoomH5Rsp builder] mergeFromData:data extensionRegistry:extensionRegistry] build];
+}
++ (SCEnterGameRoomH5Rsp*) parseFromInputStream:(NSInputStream*) input {
+  return (SCEnterGameRoomH5Rsp*)[[[SCEnterGameRoomH5Rsp builder] mergeFromInputStream:input] build];
+}
++ (SCEnterGameRoomH5Rsp*) parseFromInputStream:(NSInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry {
+  return (SCEnterGameRoomH5Rsp*)[[[SCEnterGameRoomH5Rsp builder] mergeFromInputStream:input extensionRegistry:extensionRegistry] build];
+}
++ (SCEnterGameRoomH5Rsp*) parseFromCodedInputStream:(PBCodedInputStream*) input {
+  return (SCEnterGameRoomH5Rsp*)[[[SCEnterGameRoomH5Rsp builder] mergeFromCodedInputStream:input] build];
+}
++ (SCEnterGameRoomH5Rsp*) parseFromCodedInputStream:(PBCodedInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry {
+  return (SCEnterGameRoomH5Rsp*)[[[SCEnterGameRoomH5Rsp builder] mergeFromCodedInputStream:input extensionRegistry:extensionRegistry] build];
+}
++ (SCEnterGameRoomH5RspBuilder*) builder {
+  return [[SCEnterGameRoomH5RspBuilder alloc] init];
+}
++ (SCEnterGameRoomH5RspBuilder*) builderWithPrototype:(SCEnterGameRoomH5Rsp*) prototype {
+  return [[SCEnterGameRoomH5Rsp builder] mergeFrom:prototype];
+}
+- (SCEnterGameRoomH5RspBuilder*) builder {
+  return [SCEnterGameRoomH5Rsp builder];
+}
+- (SCEnterGameRoomH5RspBuilder*) toBuilder {
+  return [SCEnterGameRoomH5Rsp builderWithPrototype:self];
+}
+- (void) writeDescriptionTo:(NSMutableString*) output withIndent:(NSString*) indent {
+  if (self.hasEErrCode) {
+    [output appendFormat:@"%@%@: %d\n", indent, @"eErrCode", self.eErrCode];
+  }
+  if (self.hasStGameRoomInfo) {
+    [output appendFormat:@"%@%@ {\n", indent, @"stGameRoomInfo"];
+    [self.stGameRoomInfo writeDescriptionTo:output
+                         withIndent:[NSString stringWithFormat:@"%@  ", indent]];
+    [output appendFormat:@"%@}\n", indent];
+  }
+  if (self.hasLGameRoomId) {
+    [output appendFormat:@"%@%@: %@\n", indent, @"lGameRoomId", [NSNumber numberWithLongLong:self.lGameRoomId]];
+  }
+  if (self.hasLClubId) {
+    [output appendFormat:@"%@%@: %@\n", indent, @"lClubId", [NSNumber numberWithLongLong:self.lClubId]];
+  }
+  if (self.hasSClubName) {
+    [output appendFormat:@"%@%@: %@\n", indent, @"sClubName", self.sClubName];
+  }
+  if (self.hasSCryptCode) {
+    [output appendFormat:@"%@%@: %@\n", indent, @"sCryptCode", self.sCryptCode];
+  }
+  [self.unknownFields writeDescriptionTo:output withIndent:indent];
+}
+- (BOOL) isEqual:(id)other {
+  if (other == self) {
+    return YES;
+  }
+  if (![other isKindOfClass:[SCEnterGameRoomH5Rsp class]]) {
+    return NO;
+  }
+  SCEnterGameRoomH5Rsp *otherMessage = other;
+  return
+      self.hasEErrCode == otherMessage.hasEErrCode &&
+      (!self.hasEErrCode || self.eErrCode == otherMessage.eErrCode) &&
+      self.hasStGameRoomInfo == otherMessage.hasStGameRoomInfo &&
+      (!self.hasStGameRoomInfo || [self.stGameRoomInfo isEqual:otherMessage.stGameRoomInfo]) &&
+      self.hasLGameRoomId == otherMessage.hasLGameRoomId &&
+      (!self.hasLGameRoomId || self.lGameRoomId == otherMessage.lGameRoomId) &&
+      self.hasLClubId == otherMessage.hasLClubId &&
+      (!self.hasLClubId || self.lClubId == otherMessage.lClubId) &&
+      self.hasSClubName == otherMessage.hasSClubName &&
+      (!self.hasSClubName || [self.sClubName isEqual:otherMessage.sClubName]) &&
+      self.hasSCryptCode == otherMessage.hasSCryptCode &&
+      (!self.hasSCryptCode || [self.sCryptCode isEqual:otherMessage.sCryptCode]) &&
+      (self.unknownFields == otherMessage.unknownFields || (self.unknownFields != nil && [self.unknownFields isEqual:otherMessage.unknownFields]));
+}
+- (NSUInteger) hash {
+  __block NSUInteger hashCode = 7;
+  if (self.hasEErrCode) {
+    hashCode = hashCode * 31 + self.eErrCode;
+  }
+  if (self.hasStGameRoomInfo) {
+    hashCode = hashCode * 31 + [self.stGameRoomInfo hash];
+  }
+  if (self.hasLGameRoomId) {
+    hashCode = hashCode * 31 + [[NSNumber numberWithLongLong:self.lGameRoomId] hash];
+  }
+  if (self.hasLClubId) {
+    hashCode = hashCode * 31 + [[NSNumber numberWithLongLong:self.lClubId] hash];
+  }
+  if (self.hasSClubName) {
+    hashCode = hashCode * 31 + [self.sClubName hash];
+  }
+  if (self.hasSCryptCode) {
+    hashCode = hashCode * 31 + [self.sCryptCode hash];
+  }
+  hashCode = hashCode * 31 + [self.unknownFields hash];
+  return hashCode;
+}
+@end
+
+@interface SCEnterGameRoomH5RspBuilder()
+@property (strong) SCEnterGameRoomH5Rsp* result;
+@end
+
+@implementation SCEnterGameRoomH5RspBuilder
+@synthesize result;
+- (id) init {
+  if ((self = [super init])) {
+    self.result = [[SCEnterGameRoomH5Rsp alloc] init];
+  }
+  return self;
+}
+- (PBGeneratedMessage*) internalGetResult {
+  return result;
+}
+- (SCEnterGameRoomH5RspBuilder*) clear {
+  self.result = [[SCEnterGameRoomH5Rsp alloc] init];
+  return self;
+}
+- (SCEnterGameRoomH5RspBuilder*) clone {
+  return [SCEnterGameRoomH5Rsp builderWithPrototype:result];
+}
+- (SCEnterGameRoomH5Rsp*) defaultInstance {
+  return [SCEnterGameRoomH5Rsp defaultInstance];
+}
+- (SCEnterGameRoomH5Rsp*) build {
+  [self checkInitialized];
+  return [self buildPartial];
+}
+- (SCEnterGameRoomH5Rsp*) buildPartial {
+  SCEnterGameRoomH5Rsp* returnMe = result;
+  self.result = nil;
+  return returnMe;
+}
+- (SCEnterGameRoomH5RspBuilder*) mergeFrom:(SCEnterGameRoomH5Rsp*) other {
+  if (other == [SCEnterGameRoomH5Rsp defaultInstance]) {
+    return self;
+  }
+  if (other.hasEErrCode) {
+    [self setEErrCode:other.eErrCode];
+  }
+  if (other.hasStGameRoomInfo) {
+    [self mergeStGameRoomInfo:other.stGameRoomInfo];
+  }
+  if (other.hasLGameRoomId) {
+    [self setLGameRoomId:other.lGameRoomId];
+  }
+  if (other.hasLClubId) {
+    [self setLClubId:other.lClubId];
+  }
+  if (other.hasSClubName) {
+    [self setSClubName:other.sClubName];
+  }
+  if (other.hasSCryptCode) {
+    [self setSCryptCode:other.sCryptCode];
+  }
+  [self mergeUnknownFields:other.unknownFields];
+  return self;
+}
+- (SCEnterGameRoomH5RspBuilder*) mergeFromCodedInputStream:(PBCodedInputStream*) input {
+  return [self mergeFromCodedInputStream:input extensionRegistry:[PBExtensionRegistry emptyRegistry]];
+}
+- (SCEnterGameRoomH5RspBuilder*) mergeFromCodedInputStream:(PBCodedInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry {
+  PBUnknownFieldSetBuilder* unknownFields = [PBUnknownFieldSet builderWithUnknownFields:self.unknownFields];
+  while (YES) {
+    SInt32 tag = [input readTag];
+    switch (tag) {
+      case 0:
+        [self setUnknownFields:[unknownFields build]];
+        return self;
+      default: {
+        if (![self parseUnknownField:input unknownFields:unknownFields extensionRegistry:extensionRegistry tag:tag]) {
+          [self setUnknownFields:[unknownFields build]];
+          return self;
+        }
+        break;
+      }
+      case 8: {
+        ERROR_CODE_TYPE value = (ERROR_CODE_TYPE)[input readEnum];
+        if (ERROR_CODE_TYPEIsValidValue(value)) {
+          [self setEErrCode:value];
+        } else {
+          [unknownFields mergeVarintField:1 value:value];
+        }
+        break;
+      }
+      case 18: {
+        GameRoomInfoBuilder* subBuilder = [GameRoomInfo builder];
+        if (self.hasStGameRoomInfo) {
+          [subBuilder mergeFrom:self.stGameRoomInfo];
+        }
+        [input readMessage:subBuilder extensionRegistry:extensionRegistry];
+        [self setStGameRoomInfo:[subBuilder buildPartial]];
+        break;
+      }
+      case 24: {
+        [self setLGameRoomId:[input readInt64]];
+        break;
+      }
+      case 32: {
+        [self setLClubId:[input readInt64]];
+        break;
+      }
+      case 42: {
+        [self setSClubName:[input readString]];
+        break;
+      }
+      case 50: {
+        [self setSCryptCode:[input readString]];
+        break;
+      }
+    }
+  }
+}
+- (BOOL) hasEErrCode {
+  return result.hasEErrCode;
+}
+- (ERROR_CODE_TYPE) eErrCode {
+  return result.eErrCode;
+}
+- (SCEnterGameRoomH5RspBuilder*) setEErrCode:(ERROR_CODE_TYPE) value {
+  result.hasEErrCode = YES;
+  result.eErrCode = value;
+  return self;
+}
+- (SCEnterGameRoomH5RspBuilder*) clearEErrCode {
+  result.hasEErrCode = NO;
+  result.eErrCode = ERROR_CODE_TYPEErrorCodeTypeSuccess;
+  return self;
+}
+- (BOOL) hasStGameRoomInfo {
+  return result.hasStGameRoomInfo;
+}
+- (GameRoomInfo*) stGameRoomInfo {
+  return result.stGameRoomInfo;
+}
+- (SCEnterGameRoomH5RspBuilder*) setStGameRoomInfo:(GameRoomInfo*) value {
+  result.hasStGameRoomInfo = YES;
+  result.stGameRoomInfo = value;
+  return self;
+}
+- (SCEnterGameRoomH5RspBuilder*) setStGameRoomInfoBuilder:(GameRoomInfoBuilder*) builderForValue {
+  return [self setStGameRoomInfo:[builderForValue build]];
+}
+- (SCEnterGameRoomH5RspBuilder*) mergeStGameRoomInfo:(GameRoomInfo*) value {
+  if (result.hasStGameRoomInfo &&
+      result.stGameRoomInfo != [GameRoomInfo defaultInstance]) {
+    result.stGameRoomInfo =
+      [[[GameRoomInfo builderWithPrototype:result.stGameRoomInfo] mergeFrom:value] buildPartial];
+  } else {
+    result.stGameRoomInfo = value;
+  }
+  result.hasStGameRoomInfo = YES;
+  return self;
+}
+- (SCEnterGameRoomH5RspBuilder*) clearStGameRoomInfo {
+  result.hasStGameRoomInfo = NO;
+  result.stGameRoomInfo = [GameRoomInfo defaultInstance];
+  return self;
+}
+- (BOOL) hasLGameRoomId {
+  return result.hasLGameRoomId;
+}
+- (SInt64) lGameRoomId {
+  return result.lGameRoomId;
+}
+- (SCEnterGameRoomH5RspBuilder*) setLGameRoomId:(SInt64) value {
+  result.hasLGameRoomId = YES;
+  result.lGameRoomId = value;
+  return self;
+}
+- (SCEnterGameRoomH5RspBuilder*) clearLGameRoomId {
+  result.hasLGameRoomId = NO;
+  result.lGameRoomId = 0L;
+  return self;
+}
+- (BOOL) hasLClubId {
+  return result.hasLClubId;
+}
+- (SInt64) lClubId {
+  return result.lClubId;
+}
+- (SCEnterGameRoomH5RspBuilder*) setLClubId:(SInt64) value {
+  result.hasLClubId = YES;
+  result.lClubId = value;
+  return self;
+}
+- (SCEnterGameRoomH5RspBuilder*) clearLClubId {
+  result.hasLClubId = NO;
+  result.lClubId = 0L;
+  return self;
+}
+- (BOOL) hasSClubName {
+  return result.hasSClubName;
+}
+- (NSString*) sClubName {
+  return result.sClubName;
+}
+- (SCEnterGameRoomH5RspBuilder*) setSClubName:(NSString*) value {
+  result.hasSClubName = YES;
+  result.sClubName = value;
+  return self;
+}
+- (SCEnterGameRoomH5RspBuilder*) clearSClubName {
+  result.hasSClubName = NO;
+  result.sClubName = @"";
+  return self;
+}
+- (BOOL) hasSCryptCode {
+  return result.hasSCryptCode;
+}
+- (NSString*) sCryptCode {
+  return result.sCryptCode;
+}
+- (SCEnterGameRoomH5RspBuilder*) setSCryptCode:(NSString*) value {
+  result.hasSCryptCode = YES;
+  result.sCryptCode = value;
+  return self;
+}
+- (SCEnterGameRoomH5RspBuilder*) clearSCryptCode {
+  result.hasSCryptCode = NO;
+  result.sCryptCode = @"";
+  return self;
+}
+@end
+
+@interface CSShowCardsH5 ()
+@property SInt64 uuid;
+@property SInt64 lGameRoomId;
+@property SInt64 lGameId;
+@property SInt32 bShowCardOne;
+@property SInt32 bShowCardTwo;
+@property SInt32 bShowCardThree;
+@property SInt32 bShowCardFour;
+@property SInt32 bShowCardFive;
+@end
+
+@implementation CSShowCardsH5
+
+- (BOOL) hasUuid {
+  return !!hasUuid_;
+}
+- (void) setHasUuid:(BOOL) value_ {
+  hasUuid_ = !!value_;
+}
+@synthesize uuid;
+- (BOOL) hasLGameRoomId {
+  return !!hasLGameRoomId_;
+}
+- (void) setHasLGameRoomId:(BOOL) value_ {
+  hasLGameRoomId_ = !!value_;
+}
+@synthesize lGameRoomId;
+- (BOOL) hasLGameId {
+  return !!hasLGameId_;
+}
+- (void) setHasLGameId:(BOOL) value_ {
+  hasLGameId_ = !!value_;
+}
+@synthesize lGameId;
+- (BOOL) hasBShowCardOne {
+  return !!hasBShowCardOne_;
+}
+- (void) setHasBShowCardOne:(BOOL) value_ {
+  hasBShowCardOne_ = !!value_;
+}
+@synthesize bShowCardOne;
+- (BOOL) hasBShowCardTwo {
+  return !!hasBShowCardTwo_;
+}
+- (void) setHasBShowCardTwo:(BOOL) value_ {
+  hasBShowCardTwo_ = !!value_;
+}
+@synthesize bShowCardTwo;
+- (BOOL) hasBShowCardThree {
+  return !!hasBShowCardThree_;
+}
+- (void) setHasBShowCardThree:(BOOL) value_ {
+  hasBShowCardThree_ = !!value_;
+}
+@synthesize bShowCardThree;
+- (BOOL) hasBShowCardFour {
+  return !!hasBShowCardFour_;
+}
+- (void) setHasBShowCardFour:(BOOL) value_ {
+  hasBShowCardFour_ = !!value_;
+}
+@synthesize bShowCardFour;
+- (BOOL) hasBShowCardFive {
+  return !!hasBShowCardFive_;
+}
+- (void) setHasBShowCardFive:(BOOL) value_ {
+  hasBShowCardFive_ = !!value_;
+}
+@synthesize bShowCardFive;
+- (id) init {
+  if ((self = [super init])) {
+    self.uuid = 0L;
+    self.lGameRoomId = 0L;
+    self.lGameId = 0L;
+    self.bShowCardOne = 0;
+    self.bShowCardTwo = 0;
+    self.bShowCardThree = 0;
+    self.bShowCardFour = 0;
+    self.bShowCardFive = 0;
+  }
+  return self;
+}
+static CSShowCardsH5* defaultCSShowCardsH5Instance = nil;
++ (void) initialize {
+  if (self == [CSShowCardsH5 class]) {
+    defaultCSShowCardsH5Instance = [[CSShowCardsH5 alloc] init];
+  }
+}
++ (CSShowCardsH5*) defaultInstance {
+  return defaultCSShowCardsH5Instance;
+}
+- (CSShowCardsH5*) defaultInstance {
+  return defaultCSShowCardsH5Instance;
+}
+- (BOOL) isInitialized {
+  if (!self.hasUuid) {
+    return NO;
+  }
+  if (!self.hasLGameRoomId) {
+    return NO;
+  }
+  return YES;
+}
+- (void) writeToCodedOutputStream:(PBCodedOutputStream*) output {
+  if (self.hasUuid) {
+    [output writeInt64:1 value:self.uuid];
+  }
+  if (self.hasLGameRoomId) {
+    [output writeInt64:2 value:self.lGameRoomId];
+  }
+  if (self.hasLGameId) {
+    [output writeInt64:3 value:self.lGameId];
+  }
+  if (self.hasBShowCardOne) {
+    [output writeInt32:4 value:self.bShowCardOne];
+  }
+  if (self.hasBShowCardTwo) {
+    [output writeInt32:5 value:self.bShowCardTwo];
+  }
+  if (self.hasBShowCardThree) {
+    [output writeInt32:6 value:self.bShowCardThree];
+  }
+  if (self.hasBShowCardFour) {
+    [output writeInt32:7 value:self.bShowCardFour];
+  }
+  if (self.hasBShowCardFive) {
+    [output writeInt32:8 value:self.bShowCardFive];
+  }
+  [self.unknownFields writeToCodedOutputStream:output];
+}
+- (SInt32) serializedSize {
+  __block SInt32 size_ = memoizedSerializedSize;
+  if (size_ != -1) {
+    return size_;
+  }
+
+  size_ = 0;
+  if (self.hasUuid) {
+    size_ += computeInt64Size(1, self.uuid);
+  }
+  if (self.hasLGameRoomId) {
+    size_ += computeInt64Size(2, self.lGameRoomId);
+  }
+  if (self.hasLGameId) {
+    size_ += computeInt64Size(3, self.lGameId);
+  }
+  if (self.hasBShowCardOne) {
+    size_ += computeInt32Size(4, self.bShowCardOne);
+  }
+  if (self.hasBShowCardTwo) {
+    size_ += computeInt32Size(5, self.bShowCardTwo);
+  }
+  if (self.hasBShowCardThree) {
+    size_ += computeInt32Size(6, self.bShowCardThree);
+  }
+  if (self.hasBShowCardFour) {
+    size_ += computeInt32Size(7, self.bShowCardFour);
+  }
+  if (self.hasBShowCardFive) {
+    size_ += computeInt32Size(8, self.bShowCardFive);
+  }
+  size_ += self.unknownFields.serializedSize;
+  memoizedSerializedSize = size_;
+  return size_;
+}
++ (CSShowCardsH5*) parseFromData:(NSData*) data {
+  return (CSShowCardsH5*)[[[CSShowCardsH5 builder] mergeFromData:data] build];
+}
++ (CSShowCardsH5*) parseFromData:(NSData*) data extensionRegistry:(PBExtensionRegistry*) extensionRegistry {
+  return (CSShowCardsH5*)[[[CSShowCardsH5 builder] mergeFromData:data extensionRegistry:extensionRegistry] build];
+}
++ (CSShowCardsH5*) parseFromInputStream:(NSInputStream*) input {
+  return (CSShowCardsH5*)[[[CSShowCardsH5 builder] mergeFromInputStream:input] build];
+}
++ (CSShowCardsH5*) parseFromInputStream:(NSInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry {
+  return (CSShowCardsH5*)[[[CSShowCardsH5 builder] mergeFromInputStream:input extensionRegistry:extensionRegistry] build];
+}
++ (CSShowCardsH5*) parseFromCodedInputStream:(PBCodedInputStream*) input {
+  return (CSShowCardsH5*)[[[CSShowCardsH5 builder] mergeFromCodedInputStream:input] build];
+}
++ (CSShowCardsH5*) parseFromCodedInputStream:(PBCodedInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry {
+  return (CSShowCardsH5*)[[[CSShowCardsH5 builder] mergeFromCodedInputStream:input extensionRegistry:extensionRegistry] build];
+}
++ (CSShowCardsH5Builder*) builder {
+  return [[CSShowCardsH5Builder alloc] init];
+}
++ (CSShowCardsH5Builder*) builderWithPrototype:(CSShowCardsH5*) prototype {
+  return [[CSShowCardsH5 builder] mergeFrom:prototype];
+}
+- (CSShowCardsH5Builder*) builder {
+  return [CSShowCardsH5 builder];
+}
+- (CSShowCardsH5Builder*) toBuilder {
+  return [CSShowCardsH5 builderWithPrototype:self];
+}
+- (void) writeDescriptionTo:(NSMutableString*) output withIndent:(NSString*) indent {
+  if (self.hasUuid) {
+    [output appendFormat:@"%@%@: %@\n", indent, @"uuid", [NSNumber numberWithLongLong:self.uuid]];
+  }
+  if (self.hasLGameRoomId) {
+    [output appendFormat:@"%@%@: %@\n", indent, @"lGameRoomId", [NSNumber numberWithLongLong:self.lGameRoomId]];
+  }
+  if (self.hasLGameId) {
+    [output appendFormat:@"%@%@: %@\n", indent, @"lGameId", [NSNumber numberWithLongLong:self.lGameId]];
+  }
+  if (self.hasBShowCardOne) {
+    [output appendFormat:@"%@%@: %@\n", indent, @"bShowCardOne", [NSNumber numberWithInteger:self.bShowCardOne]];
+  }
+  if (self.hasBShowCardTwo) {
+    [output appendFormat:@"%@%@: %@\n", indent, @"bShowCardTwo", [NSNumber numberWithInteger:self.bShowCardTwo]];
+  }
+  if (self.hasBShowCardThree) {
+    [output appendFormat:@"%@%@: %@\n", indent, @"bShowCardThree", [NSNumber numberWithInteger:self.bShowCardThree]];
+  }
+  if (self.hasBShowCardFour) {
+    [output appendFormat:@"%@%@: %@\n", indent, @"bShowCardFour", [NSNumber numberWithInteger:self.bShowCardFour]];
+  }
+  if (self.hasBShowCardFive) {
+    [output appendFormat:@"%@%@: %@\n", indent, @"bShowCardFive", [NSNumber numberWithInteger:self.bShowCardFive]];
+  }
+  [self.unknownFields writeDescriptionTo:output withIndent:indent];
+}
+- (BOOL) isEqual:(id)other {
+  if (other == self) {
+    return YES;
+  }
+  if (![other isKindOfClass:[CSShowCardsH5 class]]) {
+    return NO;
+  }
+  CSShowCardsH5 *otherMessage = other;
+  return
+      self.hasUuid == otherMessage.hasUuid &&
+      (!self.hasUuid || self.uuid == otherMessage.uuid) &&
+      self.hasLGameRoomId == otherMessage.hasLGameRoomId &&
+      (!self.hasLGameRoomId || self.lGameRoomId == otherMessage.lGameRoomId) &&
+      self.hasLGameId == otherMessage.hasLGameId &&
+      (!self.hasLGameId || self.lGameId == otherMessage.lGameId) &&
+      self.hasBShowCardOne == otherMessage.hasBShowCardOne &&
+      (!self.hasBShowCardOne || self.bShowCardOne == otherMessage.bShowCardOne) &&
+      self.hasBShowCardTwo == otherMessage.hasBShowCardTwo &&
+      (!self.hasBShowCardTwo || self.bShowCardTwo == otherMessage.bShowCardTwo) &&
+      self.hasBShowCardThree == otherMessage.hasBShowCardThree &&
+      (!self.hasBShowCardThree || self.bShowCardThree == otherMessage.bShowCardThree) &&
+      self.hasBShowCardFour == otherMessage.hasBShowCardFour &&
+      (!self.hasBShowCardFour || self.bShowCardFour == otherMessage.bShowCardFour) &&
+      self.hasBShowCardFive == otherMessage.hasBShowCardFive &&
+      (!self.hasBShowCardFive || self.bShowCardFive == otherMessage.bShowCardFive) &&
+      (self.unknownFields == otherMessage.unknownFields || (self.unknownFields != nil && [self.unknownFields isEqual:otherMessage.unknownFields]));
+}
+- (NSUInteger) hash {
+  __block NSUInteger hashCode = 7;
+  if (self.hasUuid) {
+    hashCode = hashCode * 31 + [[NSNumber numberWithLongLong:self.uuid] hash];
+  }
+  if (self.hasLGameRoomId) {
+    hashCode = hashCode * 31 + [[NSNumber numberWithLongLong:self.lGameRoomId] hash];
+  }
+  if (self.hasLGameId) {
+    hashCode = hashCode * 31 + [[NSNumber numberWithLongLong:self.lGameId] hash];
+  }
+  if (self.hasBShowCardOne) {
+    hashCode = hashCode * 31 + [[NSNumber numberWithInteger:self.bShowCardOne] hash];
+  }
+  if (self.hasBShowCardTwo) {
+    hashCode = hashCode * 31 + [[NSNumber numberWithInteger:self.bShowCardTwo] hash];
+  }
+  if (self.hasBShowCardThree) {
+    hashCode = hashCode * 31 + [[NSNumber numberWithInteger:self.bShowCardThree] hash];
+  }
+  if (self.hasBShowCardFour) {
+    hashCode = hashCode * 31 + [[NSNumber numberWithInteger:self.bShowCardFour] hash];
+  }
+  if (self.hasBShowCardFive) {
+    hashCode = hashCode * 31 + [[NSNumber numberWithInteger:self.bShowCardFive] hash];
+  }
+  hashCode = hashCode * 31 + [self.unknownFields hash];
+  return hashCode;
+}
+@end
+
+@interface CSShowCardsH5Builder()
+@property (strong) CSShowCardsH5* result;
+@end
+
+@implementation CSShowCardsH5Builder
+@synthesize result;
+- (id) init {
+  if ((self = [super init])) {
+    self.result = [[CSShowCardsH5 alloc] init];
+  }
+  return self;
+}
+- (PBGeneratedMessage*) internalGetResult {
+  return result;
+}
+- (CSShowCardsH5Builder*) clear {
+  self.result = [[CSShowCardsH5 alloc] init];
+  return self;
+}
+- (CSShowCardsH5Builder*) clone {
+  return [CSShowCardsH5 builderWithPrototype:result];
+}
+- (CSShowCardsH5*) defaultInstance {
+  return [CSShowCardsH5 defaultInstance];
+}
+- (CSShowCardsH5*) build {
+  [self checkInitialized];
+  return [self buildPartial];
+}
+- (CSShowCardsH5*) buildPartial {
+  CSShowCardsH5* returnMe = result;
+  self.result = nil;
+  return returnMe;
+}
+- (CSShowCardsH5Builder*) mergeFrom:(CSShowCardsH5*) other {
+  if (other == [CSShowCardsH5 defaultInstance]) {
+    return self;
+  }
+  if (other.hasUuid) {
+    [self setUuid:other.uuid];
+  }
+  if (other.hasLGameRoomId) {
+    [self setLGameRoomId:other.lGameRoomId];
+  }
+  if (other.hasLGameId) {
+    [self setLGameId:other.lGameId];
+  }
+  if (other.hasBShowCardOne) {
+    [self setBShowCardOne:other.bShowCardOne];
+  }
+  if (other.hasBShowCardTwo) {
+    [self setBShowCardTwo:other.bShowCardTwo];
+  }
+  if (other.hasBShowCardThree) {
+    [self setBShowCardThree:other.bShowCardThree];
+  }
+  if (other.hasBShowCardFour) {
+    [self setBShowCardFour:other.bShowCardFour];
+  }
+  if (other.hasBShowCardFive) {
+    [self setBShowCardFive:other.bShowCardFive];
+  }
+  [self mergeUnknownFields:other.unknownFields];
+  return self;
+}
+- (CSShowCardsH5Builder*) mergeFromCodedInputStream:(PBCodedInputStream*) input {
+  return [self mergeFromCodedInputStream:input extensionRegistry:[PBExtensionRegistry emptyRegistry]];
+}
+- (CSShowCardsH5Builder*) mergeFromCodedInputStream:(PBCodedInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry {
+  PBUnknownFieldSetBuilder* unknownFields = [PBUnknownFieldSet builderWithUnknownFields:self.unknownFields];
+  while (YES) {
+    SInt32 tag = [input readTag];
+    switch (tag) {
+      case 0:
+        [self setUnknownFields:[unknownFields build]];
+        return self;
+      default: {
+        if (![self parseUnknownField:input unknownFields:unknownFields extensionRegistry:extensionRegistry tag:tag]) {
+          [self setUnknownFields:[unknownFields build]];
+          return self;
+        }
+        break;
+      }
+      case 8: {
+        [self setUuid:[input readInt64]];
+        break;
+      }
+      case 16: {
+        [self setLGameRoomId:[input readInt64]];
+        break;
+      }
+      case 24: {
+        [self setLGameId:[input readInt64]];
+        break;
+      }
+      case 32: {
+        [self setBShowCardOne:[input readInt32]];
+        break;
+      }
+      case 40: {
+        [self setBShowCardTwo:[input readInt32]];
+        break;
+      }
+      case 48: {
+        [self setBShowCardThree:[input readInt32]];
+        break;
+      }
+      case 56: {
+        [self setBShowCardFour:[input readInt32]];
+        break;
+      }
+      case 64: {
+        [self setBShowCardFive:[input readInt32]];
+        break;
+      }
+    }
+  }
+}
+- (BOOL) hasUuid {
+  return result.hasUuid;
+}
+- (SInt64) uuid {
+  return result.uuid;
+}
+- (CSShowCardsH5Builder*) setUuid:(SInt64) value {
+  result.hasUuid = YES;
+  result.uuid = value;
+  return self;
+}
+- (CSShowCardsH5Builder*) clearUuid {
+  result.hasUuid = NO;
+  result.uuid = 0L;
+  return self;
+}
+- (BOOL) hasLGameRoomId {
+  return result.hasLGameRoomId;
+}
+- (SInt64) lGameRoomId {
+  return result.lGameRoomId;
+}
+- (CSShowCardsH5Builder*) setLGameRoomId:(SInt64) value {
+  result.hasLGameRoomId = YES;
+  result.lGameRoomId = value;
+  return self;
+}
+- (CSShowCardsH5Builder*) clearLGameRoomId {
+  result.hasLGameRoomId = NO;
+  result.lGameRoomId = 0L;
+  return self;
+}
+- (BOOL) hasLGameId {
+  return result.hasLGameId;
+}
+- (SInt64) lGameId {
+  return result.lGameId;
+}
+- (CSShowCardsH5Builder*) setLGameId:(SInt64) value {
+  result.hasLGameId = YES;
+  result.lGameId = value;
+  return self;
+}
+- (CSShowCardsH5Builder*) clearLGameId {
+  result.hasLGameId = NO;
+  result.lGameId = 0L;
+  return self;
+}
+- (BOOL) hasBShowCardOne {
+  return result.hasBShowCardOne;
+}
+- (SInt32) bShowCardOne {
+  return result.bShowCardOne;
+}
+- (CSShowCardsH5Builder*) setBShowCardOne:(SInt32) value {
+  result.hasBShowCardOne = YES;
+  result.bShowCardOne = value;
+  return self;
+}
+- (CSShowCardsH5Builder*) clearBShowCardOne {
+  result.hasBShowCardOne = NO;
+  result.bShowCardOne = 0;
+  return self;
+}
+- (BOOL) hasBShowCardTwo {
+  return result.hasBShowCardTwo;
+}
+- (SInt32) bShowCardTwo {
+  return result.bShowCardTwo;
+}
+- (CSShowCardsH5Builder*) setBShowCardTwo:(SInt32) value {
+  result.hasBShowCardTwo = YES;
+  result.bShowCardTwo = value;
+  return self;
+}
+- (CSShowCardsH5Builder*) clearBShowCardTwo {
+  result.hasBShowCardTwo = NO;
+  result.bShowCardTwo = 0;
+  return self;
+}
+- (BOOL) hasBShowCardThree {
+  return result.hasBShowCardThree;
+}
+- (SInt32) bShowCardThree {
+  return result.bShowCardThree;
+}
+- (CSShowCardsH5Builder*) setBShowCardThree:(SInt32) value {
+  result.hasBShowCardThree = YES;
+  result.bShowCardThree = value;
+  return self;
+}
+- (CSShowCardsH5Builder*) clearBShowCardThree {
+  result.hasBShowCardThree = NO;
+  result.bShowCardThree = 0;
+  return self;
+}
+- (BOOL) hasBShowCardFour {
+  return result.hasBShowCardFour;
+}
+- (SInt32) bShowCardFour {
+  return result.bShowCardFour;
+}
+- (CSShowCardsH5Builder*) setBShowCardFour:(SInt32) value {
+  result.hasBShowCardFour = YES;
+  result.bShowCardFour = value;
+  return self;
+}
+- (CSShowCardsH5Builder*) clearBShowCardFour {
+  result.hasBShowCardFour = NO;
+  result.bShowCardFour = 0;
+  return self;
+}
+- (BOOL) hasBShowCardFive {
+  return result.hasBShowCardFive;
+}
+- (SInt32) bShowCardFive {
+  return result.bShowCardFive;
+}
+- (CSShowCardsH5Builder*) setBShowCardFive:(SInt32) value {
+  result.hasBShowCardFive = YES;
+  result.bShowCardFive = value;
+  return self;
+}
+- (CSShowCardsH5Builder*) clearBShowCardFive {
+  result.hasBShowCardFive = NO;
+  result.bShowCardFive = 0;
+  return self;
+}
+@end
+
+@interface SCShowCardH5Rsp ()
+@property ERROR_CODE_TYPE eErrCode;
+@property (strong) GameRoomInfo* stGameRoomInfo;
+@property SInt64 lGameRoomId;
+@end
+
+@implementation SCShowCardH5Rsp
+
+- (BOOL) hasEErrCode {
+  return !!hasEErrCode_;
+}
+- (void) setHasEErrCode:(BOOL) value_ {
+  hasEErrCode_ = !!value_;
+}
+@synthesize eErrCode;
+- (BOOL) hasStGameRoomInfo {
+  return !!hasStGameRoomInfo_;
+}
+- (void) setHasStGameRoomInfo:(BOOL) value_ {
+  hasStGameRoomInfo_ = !!value_;
+}
+@synthesize stGameRoomInfo;
+- (BOOL) hasLGameRoomId {
+  return !!hasLGameRoomId_;
+}
+- (void) setHasLGameRoomId:(BOOL) value_ {
+  hasLGameRoomId_ = !!value_;
+}
+@synthesize lGameRoomId;
+- (id) init {
+  if ((self = [super init])) {
+    self.eErrCode = ERROR_CODE_TYPEErrorCodeTypeSuccess;
+    self.stGameRoomInfo = [GameRoomInfo defaultInstance];
+    self.lGameRoomId = 0L;
+  }
+  return self;
+}
+static SCShowCardH5Rsp* defaultSCShowCardH5RspInstance = nil;
++ (void) initialize {
+  if (self == [SCShowCardH5Rsp class]) {
+    defaultSCShowCardH5RspInstance = [[SCShowCardH5Rsp alloc] init];
+  }
+}
++ (SCShowCardH5Rsp*) defaultInstance {
+  return defaultSCShowCardH5RspInstance;
+}
+- (SCShowCardH5Rsp*) defaultInstance {
+  return defaultSCShowCardH5RspInstance;
+}
+- (BOOL) isInitialized {
+  if (!self.hasEErrCode) {
+    return NO;
+  }
+  if (self.hasStGameRoomInfo) {
+    if (!self.stGameRoomInfo.isInitialized) {
+      return NO;
+    }
+  }
+  return YES;
+}
+- (void) writeToCodedOutputStream:(PBCodedOutputStream*) output {
+  if (self.hasEErrCode) {
+    [output writeEnum:1 value:self.eErrCode];
+  }
+  if (self.hasStGameRoomInfo) {
+    [output writeMessage:2 value:self.stGameRoomInfo];
+  }
+  if (self.hasLGameRoomId) {
+    [output writeInt64:3 value:self.lGameRoomId];
+  }
+  [self.unknownFields writeToCodedOutputStream:output];
+}
+- (SInt32) serializedSize {
+  __block SInt32 size_ = memoizedSerializedSize;
+  if (size_ != -1) {
+    return size_;
+  }
+
+  size_ = 0;
+  if (self.hasEErrCode) {
+    size_ += computeEnumSize(1, self.eErrCode);
+  }
+  if (self.hasStGameRoomInfo) {
+    size_ += computeMessageSize(2, self.stGameRoomInfo);
+  }
+  if (self.hasLGameRoomId) {
+    size_ += computeInt64Size(3, self.lGameRoomId);
+  }
+  size_ += self.unknownFields.serializedSize;
+  memoizedSerializedSize = size_;
+  return size_;
+}
++ (SCShowCardH5Rsp*) parseFromData:(NSData*) data {
+  return (SCShowCardH5Rsp*)[[[SCShowCardH5Rsp builder] mergeFromData:data] build];
+}
++ (SCShowCardH5Rsp*) parseFromData:(NSData*) data extensionRegistry:(PBExtensionRegistry*) extensionRegistry {
+  return (SCShowCardH5Rsp*)[[[SCShowCardH5Rsp builder] mergeFromData:data extensionRegistry:extensionRegistry] build];
+}
++ (SCShowCardH5Rsp*) parseFromInputStream:(NSInputStream*) input {
+  return (SCShowCardH5Rsp*)[[[SCShowCardH5Rsp builder] mergeFromInputStream:input] build];
+}
++ (SCShowCardH5Rsp*) parseFromInputStream:(NSInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry {
+  return (SCShowCardH5Rsp*)[[[SCShowCardH5Rsp builder] mergeFromInputStream:input extensionRegistry:extensionRegistry] build];
+}
++ (SCShowCardH5Rsp*) parseFromCodedInputStream:(PBCodedInputStream*) input {
+  return (SCShowCardH5Rsp*)[[[SCShowCardH5Rsp builder] mergeFromCodedInputStream:input] build];
+}
++ (SCShowCardH5Rsp*) parseFromCodedInputStream:(PBCodedInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry {
+  return (SCShowCardH5Rsp*)[[[SCShowCardH5Rsp builder] mergeFromCodedInputStream:input extensionRegistry:extensionRegistry] build];
+}
++ (SCShowCardH5RspBuilder*) builder {
+  return [[SCShowCardH5RspBuilder alloc] init];
+}
++ (SCShowCardH5RspBuilder*) builderWithPrototype:(SCShowCardH5Rsp*) prototype {
+  return [[SCShowCardH5Rsp builder] mergeFrom:prototype];
+}
+- (SCShowCardH5RspBuilder*) builder {
+  return [SCShowCardH5Rsp builder];
+}
+- (SCShowCardH5RspBuilder*) toBuilder {
+  return [SCShowCardH5Rsp builderWithPrototype:self];
+}
+- (void) writeDescriptionTo:(NSMutableString*) output withIndent:(NSString*) indent {
+  if (self.hasEErrCode) {
+    [output appendFormat:@"%@%@: %d\n", indent, @"eErrCode", self.eErrCode];
+  }
+  if (self.hasStGameRoomInfo) {
+    [output appendFormat:@"%@%@ {\n", indent, @"stGameRoomInfo"];
+    [self.stGameRoomInfo writeDescriptionTo:output
+                         withIndent:[NSString stringWithFormat:@"%@  ", indent]];
+    [output appendFormat:@"%@}\n", indent];
+  }
+  if (self.hasLGameRoomId) {
+    [output appendFormat:@"%@%@: %@\n", indent, @"lGameRoomId", [NSNumber numberWithLongLong:self.lGameRoomId]];
+  }
+  [self.unknownFields writeDescriptionTo:output withIndent:indent];
+}
+- (BOOL) isEqual:(id)other {
+  if (other == self) {
+    return YES;
+  }
+  if (![other isKindOfClass:[SCShowCardH5Rsp class]]) {
+    return NO;
+  }
+  SCShowCardH5Rsp *otherMessage = other;
+  return
+      self.hasEErrCode == otherMessage.hasEErrCode &&
+      (!self.hasEErrCode || self.eErrCode == otherMessage.eErrCode) &&
+      self.hasStGameRoomInfo == otherMessage.hasStGameRoomInfo &&
+      (!self.hasStGameRoomInfo || [self.stGameRoomInfo isEqual:otherMessage.stGameRoomInfo]) &&
+      self.hasLGameRoomId == otherMessage.hasLGameRoomId &&
+      (!self.hasLGameRoomId || self.lGameRoomId == otherMessage.lGameRoomId) &&
+      (self.unknownFields == otherMessage.unknownFields || (self.unknownFields != nil && [self.unknownFields isEqual:otherMessage.unknownFields]));
+}
+- (NSUInteger) hash {
+  __block NSUInteger hashCode = 7;
+  if (self.hasEErrCode) {
+    hashCode = hashCode * 31 + self.eErrCode;
+  }
+  if (self.hasStGameRoomInfo) {
+    hashCode = hashCode * 31 + [self.stGameRoomInfo hash];
+  }
+  if (self.hasLGameRoomId) {
+    hashCode = hashCode * 31 + [[NSNumber numberWithLongLong:self.lGameRoomId] hash];
+  }
+  hashCode = hashCode * 31 + [self.unknownFields hash];
+  return hashCode;
+}
+@end
+
+@interface SCShowCardH5RspBuilder()
+@property (strong) SCShowCardH5Rsp* result;
+@end
+
+@implementation SCShowCardH5RspBuilder
+@synthesize result;
+- (id) init {
+  if ((self = [super init])) {
+    self.result = [[SCShowCardH5Rsp alloc] init];
+  }
+  return self;
+}
+- (PBGeneratedMessage*) internalGetResult {
+  return result;
+}
+- (SCShowCardH5RspBuilder*) clear {
+  self.result = [[SCShowCardH5Rsp alloc] init];
+  return self;
+}
+- (SCShowCardH5RspBuilder*) clone {
+  return [SCShowCardH5Rsp builderWithPrototype:result];
+}
+- (SCShowCardH5Rsp*) defaultInstance {
+  return [SCShowCardH5Rsp defaultInstance];
+}
+- (SCShowCardH5Rsp*) build {
+  [self checkInitialized];
+  return [self buildPartial];
+}
+- (SCShowCardH5Rsp*) buildPartial {
+  SCShowCardH5Rsp* returnMe = result;
+  self.result = nil;
+  return returnMe;
+}
+- (SCShowCardH5RspBuilder*) mergeFrom:(SCShowCardH5Rsp*) other {
+  if (other == [SCShowCardH5Rsp defaultInstance]) {
+    return self;
+  }
+  if (other.hasEErrCode) {
+    [self setEErrCode:other.eErrCode];
+  }
+  if (other.hasStGameRoomInfo) {
+    [self mergeStGameRoomInfo:other.stGameRoomInfo];
+  }
+  if (other.hasLGameRoomId) {
+    [self setLGameRoomId:other.lGameRoomId];
+  }
+  [self mergeUnknownFields:other.unknownFields];
+  return self;
+}
+- (SCShowCardH5RspBuilder*) mergeFromCodedInputStream:(PBCodedInputStream*) input {
+  return [self mergeFromCodedInputStream:input extensionRegistry:[PBExtensionRegistry emptyRegistry]];
+}
+- (SCShowCardH5RspBuilder*) mergeFromCodedInputStream:(PBCodedInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry {
+  PBUnknownFieldSetBuilder* unknownFields = [PBUnknownFieldSet builderWithUnknownFields:self.unknownFields];
+  while (YES) {
+    SInt32 tag = [input readTag];
+    switch (tag) {
+      case 0:
+        [self setUnknownFields:[unknownFields build]];
+        return self;
+      default: {
+        if (![self parseUnknownField:input unknownFields:unknownFields extensionRegistry:extensionRegistry tag:tag]) {
+          [self setUnknownFields:[unknownFields build]];
+          return self;
+        }
+        break;
+      }
+      case 8: {
+        ERROR_CODE_TYPE value = (ERROR_CODE_TYPE)[input readEnum];
+        if (ERROR_CODE_TYPEIsValidValue(value)) {
+          [self setEErrCode:value];
+        } else {
+          [unknownFields mergeVarintField:1 value:value];
+        }
+        break;
+      }
+      case 18: {
+        GameRoomInfoBuilder* subBuilder = [GameRoomInfo builder];
+        if (self.hasStGameRoomInfo) {
+          [subBuilder mergeFrom:self.stGameRoomInfo];
+        }
+        [input readMessage:subBuilder extensionRegistry:extensionRegistry];
+        [self setStGameRoomInfo:[subBuilder buildPartial]];
+        break;
+      }
+      case 24: {
+        [self setLGameRoomId:[input readInt64]];
+        break;
+      }
+    }
+  }
+}
+- (BOOL) hasEErrCode {
+  return result.hasEErrCode;
+}
+- (ERROR_CODE_TYPE) eErrCode {
+  return result.eErrCode;
+}
+- (SCShowCardH5RspBuilder*) setEErrCode:(ERROR_CODE_TYPE) value {
+  result.hasEErrCode = YES;
+  result.eErrCode = value;
+  return self;
+}
+- (SCShowCardH5RspBuilder*) clearEErrCode {
+  result.hasEErrCode = NO;
+  result.eErrCode = ERROR_CODE_TYPEErrorCodeTypeSuccess;
+  return self;
+}
+- (BOOL) hasStGameRoomInfo {
+  return result.hasStGameRoomInfo;
+}
+- (GameRoomInfo*) stGameRoomInfo {
+  return result.stGameRoomInfo;
+}
+- (SCShowCardH5RspBuilder*) setStGameRoomInfo:(GameRoomInfo*) value {
+  result.hasStGameRoomInfo = YES;
+  result.stGameRoomInfo = value;
+  return self;
+}
+- (SCShowCardH5RspBuilder*) setStGameRoomInfoBuilder:(GameRoomInfoBuilder*) builderForValue {
+  return [self setStGameRoomInfo:[builderForValue build]];
+}
+- (SCShowCardH5RspBuilder*) mergeStGameRoomInfo:(GameRoomInfo*) value {
+  if (result.hasStGameRoomInfo &&
+      result.stGameRoomInfo != [GameRoomInfo defaultInstance]) {
+    result.stGameRoomInfo =
+      [[[GameRoomInfo builderWithPrototype:result.stGameRoomInfo] mergeFrom:value] buildPartial];
+  } else {
+    result.stGameRoomInfo = value;
+  }
+  result.hasStGameRoomInfo = YES;
+  return self;
+}
+- (SCShowCardH5RspBuilder*) clearStGameRoomInfo {
+  result.hasStGameRoomInfo = NO;
+  result.stGameRoomInfo = [GameRoomInfo defaultInstance];
+  return self;
+}
+- (BOOL) hasLGameRoomId {
+  return result.hasLGameRoomId;
+}
+- (SInt64) lGameRoomId {
+  return result.lGameRoomId;
+}
+- (SCShowCardH5RspBuilder*) setLGameRoomId:(SInt64) value {
+  result.hasLGameRoomId = YES;
+  result.lGameRoomId = value;
+  return self;
+}
+- (SCShowCardH5RspBuilder*) clearLGameRoomId {
+  result.hasLGameRoomId = NO;
+  result.lGameRoomId = 0L;
+  return self;
+}
+@end
+
+@interface CSGetGameRoomInfoByRoomIDH5 ()
+@property SInt64 lRoomId;
+@property SInt64 uuid;
+@end
+
+@implementation CSGetGameRoomInfoByRoomIDH5
+
+- (BOOL) hasLRoomId {
+  return !!hasLRoomId_;
+}
+- (void) setHasLRoomId:(BOOL) value_ {
+  hasLRoomId_ = !!value_;
+}
+@synthesize lRoomId;
+- (BOOL) hasUuid {
+  return !!hasUuid_;
+}
+- (void) setHasUuid:(BOOL) value_ {
+  hasUuid_ = !!value_;
+}
+@synthesize uuid;
+- (id) init {
+  if ((self = [super init])) {
+    self.lRoomId = 0L;
+    self.uuid = 0L;
+  }
+  return self;
+}
+static CSGetGameRoomInfoByRoomIDH5* defaultCSGetGameRoomInfoByRoomIDH5Instance = nil;
++ (void) initialize {
+  if (self == [CSGetGameRoomInfoByRoomIDH5 class]) {
+    defaultCSGetGameRoomInfoByRoomIDH5Instance = [[CSGetGameRoomInfoByRoomIDH5 alloc] init];
+  }
+}
++ (CSGetGameRoomInfoByRoomIDH5*) defaultInstance {
+  return defaultCSGetGameRoomInfoByRoomIDH5Instance;
+}
+- (CSGetGameRoomInfoByRoomIDH5*) defaultInstance {
+  return defaultCSGetGameRoomInfoByRoomIDH5Instance;
+}
+- (BOOL) isInitialized {
+  if (!self.hasLRoomId) {
+    return NO;
+  }
+  return YES;
+}
+- (void) writeToCodedOutputStream:(PBCodedOutputStream*) output {
+  if (self.hasLRoomId) {
+    [output writeInt64:1 value:self.lRoomId];
+  }
+  if (self.hasUuid) {
+    [output writeInt64:2 value:self.uuid];
+  }
+  [self.unknownFields writeToCodedOutputStream:output];
+}
+- (SInt32) serializedSize {
+  __block SInt32 size_ = memoizedSerializedSize;
+  if (size_ != -1) {
+    return size_;
+  }
+
+  size_ = 0;
+  if (self.hasLRoomId) {
+    size_ += computeInt64Size(1, self.lRoomId);
+  }
+  if (self.hasUuid) {
+    size_ += computeInt64Size(2, self.uuid);
+  }
+  size_ += self.unknownFields.serializedSize;
+  memoizedSerializedSize = size_;
+  return size_;
+}
++ (CSGetGameRoomInfoByRoomIDH5*) parseFromData:(NSData*) data {
+  return (CSGetGameRoomInfoByRoomIDH5*)[[[CSGetGameRoomInfoByRoomIDH5 builder] mergeFromData:data] build];
+}
++ (CSGetGameRoomInfoByRoomIDH5*) parseFromData:(NSData*) data extensionRegistry:(PBExtensionRegistry*) extensionRegistry {
+  return (CSGetGameRoomInfoByRoomIDH5*)[[[CSGetGameRoomInfoByRoomIDH5 builder] mergeFromData:data extensionRegistry:extensionRegistry] build];
+}
++ (CSGetGameRoomInfoByRoomIDH5*) parseFromInputStream:(NSInputStream*) input {
+  return (CSGetGameRoomInfoByRoomIDH5*)[[[CSGetGameRoomInfoByRoomIDH5 builder] mergeFromInputStream:input] build];
+}
++ (CSGetGameRoomInfoByRoomIDH5*) parseFromInputStream:(NSInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry {
+  return (CSGetGameRoomInfoByRoomIDH5*)[[[CSGetGameRoomInfoByRoomIDH5 builder] mergeFromInputStream:input extensionRegistry:extensionRegistry] build];
+}
++ (CSGetGameRoomInfoByRoomIDH5*) parseFromCodedInputStream:(PBCodedInputStream*) input {
+  return (CSGetGameRoomInfoByRoomIDH5*)[[[CSGetGameRoomInfoByRoomIDH5 builder] mergeFromCodedInputStream:input] build];
+}
++ (CSGetGameRoomInfoByRoomIDH5*) parseFromCodedInputStream:(PBCodedInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry {
+  return (CSGetGameRoomInfoByRoomIDH5*)[[[CSGetGameRoomInfoByRoomIDH5 builder] mergeFromCodedInputStream:input extensionRegistry:extensionRegistry] build];
+}
++ (CSGetGameRoomInfoByRoomIDH5Builder*) builder {
+  return [[CSGetGameRoomInfoByRoomIDH5Builder alloc] init];
+}
++ (CSGetGameRoomInfoByRoomIDH5Builder*) builderWithPrototype:(CSGetGameRoomInfoByRoomIDH5*) prototype {
+  return [[CSGetGameRoomInfoByRoomIDH5 builder] mergeFrom:prototype];
+}
+- (CSGetGameRoomInfoByRoomIDH5Builder*) builder {
+  return [CSGetGameRoomInfoByRoomIDH5 builder];
+}
+- (CSGetGameRoomInfoByRoomIDH5Builder*) toBuilder {
+  return [CSGetGameRoomInfoByRoomIDH5 builderWithPrototype:self];
+}
+- (void) writeDescriptionTo:(NSMutableString*) output withIndent:(NSString*) indent {
+  if (self.hasLRoomId) {
+    [output appendFormat:@"%@%@: %@\n", indent, @"lRoomId", [NSNumber numberWithLongLong:self.lRoomId]];
+  }
+  if (self.hasUuid) {
+    [output appendFormat:@"%@%@: %@\n", indent, @"uuid", [NSNumber numberWithLongLong:self.uuid]];
+  }
+  [self.unknownFields writeDescriptionTo:output withIndent:indent];
+}
+- (BOOL) isEqual:(id)other {
+  if (other == self) {
+    return YES;
+  }
+  if (![other isKindOfClass:[CSGetGameRoomInfoByRoomIDH5 class]]) {
+    return NO;
+  }
+  CSGetGameRoomInfoByRoomIDH5 *otherMessage = other;
+  return
+      self.hasLRoomId == otherMessage.hasLRoomId &&
+      (!self.hasLRoomId || self.lRoomId == otherMessage.lRoomId) &&
+      self.hasUuid == otherMessage.hasUuid &&
+      (!self.hasUuid || self.uuid == otherMessage.uuid) &&
+      (self.unknownFields == otherMessage.unknownFields || (self.unknownFields != nil && [self.unknownFields isEqual:otherMessage.unknownFields]));
+}
+- (NSUInteger) hash {
+  __block NSUInteger hashCode = 7;
+  if (self.hasLRoomId) {
+    hashCode = hashCode * 31 + [[NSNumber numberWithLongLong:self.lRoomId] hash];
+  }
+  if (self.hasUuid) {
+    hashCode = hashCode * 31 + [[NSNumber numberWithLongLong:self.uuid] hash];
+  }
+  hashCode = hashCode * 31 + [self.unknownFields hash];
+  return hashCode;
+}
+@end
+
+@interface CSGetGameRoomInfoByRoomIDH5Builder()
+@property (strong) CSGetGameRoomInfoByRoomIDH5* result;
+@end
+
+@implementation CSGetGameRoomInfoByRoomIDH5Builder
+@synthesize result;
+- (id) init {
+  if ((self = [super init])) {
+    self.result = [[CSGetGameRoomInfoByRoomIDH5 alloc] init];
+  }
+  return self;
+}
+- (PBGeneratedMessage*) internalGetResult {
+  return result;
+}
+- (CSGetGameRoomInfoByRoomIDH5Builder*) clear {
+  self.result = [[CSGetGameRoomInfoByRoomIDH5 alloc] init];
+  return self;
+}
+- (CSGetGameRoomInfoByRoomIDH5Builder*) clone {
+  return [CSGetGameRoomInfoByRoomIDH5 builderWithPrototype:result];
+}
+- (CSGetGameRoomInfoByRoomIDH5*) defaultInstance {
+  return [CSGetGameRoomInfoByRoomIDH5 defaultInstance];
+}
+- (CSGetGameRoomInfoByRoomIDH5*) build {
+  [self checkInitialized];
+  return [self buildPartial];
+}
+- (CSGetGameRoomInfoByRoomIDH5*) buildPartial {
+  CSGetGameRoomInfoByRoomIDH5* returnMe = result;
+  self.result = nil;
+  return returnMe;
+}
+- (CSGetGameRoomInfoByRoomIDH5Builder*) mergeFrom:(CSGetGameRoomInfoByRoomIDH5*) other {
+  if (other == [CSGetGameRoomInfoByRoomIDH5 defaultInstance]) {
+    return self;
+  }
+  if (other.hasLRoomId) {
+    [self setLRoomId:other.lRoomId];
+  }
+  if (other.hasUuid) {
+    [self setUuid:other.uuid];
+  }
+  [self mergeUnknownFields:other.unknownFields];
+  return self;
+}
+- (CSGetGameRoomInfoByRoomIDH5Builder*) mergeFromCodedInputStream:(PBCodedInputStream*) input {
+  return [self mergeFromCodedInputStream:input extensionRegistry:[PBExtensionRegistry emptyRegistry]];
+}
+- (CSGetGameRoomInfoByRoomIDH5Builder*) mergeFromCodedInputStream:(PBCodedInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry {
+  PBUnknownFieldSetBuilder* unknownFields = [PBUnknownFieldSet builderWithUnknownFields:self.unknownFields];
+  while (YES) {
+    SInt32 tag = [input readTag];
+    switch (tag) {
+      case 0:
+        [self setUnknownFields:[unknownFields build]];
+        return self;
+      default: {
+        if (![self parseUnknownField:input unknownFields:unknownFields extensionRegistry:extensionRegistry tag:tag]) {
+          [self setUnknownFields:[unknownFields build]];
+          return self;
+        }
+        break;
+      }
+      case 8: {
+        [self setLRoomId:[input readInt64]];
+        break;
+      }
+      case 16: {
+        [self setUuid:[input readInt64]];
+        break;
+      }
+    }
+  }
+}
+- (BOOL) hasLRoomId {
+  return result.hasLRoomId;
+}
+- (SInt64) lRoomId {
+  return result.lRoomId;
+}
+- (CSGetGameRoomInfoByRoomIDH5Builder*) setLRoomId:(SInt64) value {
+  result.hasLRoomId = YES;
+  result.lRoomId = value;
+  return self;
+}
+- (CSGetGameRoomInfoByRoomIDH5Builder*) clearLRoomId {
+  result.hasLRoomId = NO;
+  result.lRoomId = 0L;
+  return self;
+}
+- (BOOL) hasUuid {
+  return result.hasUuid;
+}
+- (SInt64) uuid {
+  return result.uuid;
+}
+- (CSGetGameRoomInfoByRoomIDH5Builder*) setUuid:(SInt64) value {
+  result.hasUuid = YES;
+  result.uuid = value;
+  return self;
+}
+- (CSGetGameRoomInfoByRoomIDH5Builder*) clearUuid {
+  result.hasUuid = NO;
+  result.uuid = 0L;
+  return self;
+}
+@end
+
+@interface SCGetGameRoomInfoByRoomIDH5Rsp ()
+@property ERROR_CODE_TYPE eErrCode;
+@property (strong) GameRoomInfo* stGameRoomInfo;
+@property SInt64 lGameRoomId;
+@end
+
+@implementation SCGetGameRoomInfoByRoomIDH5Rsp
+
+- (BOOL) hasEErrCode {
+  return !!hasEErrCode_;
+}
+- (void) setHasEErrCode:(BOOL) value_ {
+  hasEErrCode_ = !!value_;
+}
+@synthesize eErrCode;
+- (BOOL) hasStGameRoomInfo {
+  return !!hasStGameRoomInfo_;
+}
+- (void) setHasStGameRoomInfo:(BOOL) value_ {
+  hasStGameRoomInfo_ = !!value_;
+}
+@synthesize stGameRoomInfo;
+- (BOOL) hasLGameRoomId {
+  return !!hasLGameRoomId_;
+}
+- (void) setHasLGameRoomId:(BOOL) value_ {
+  hasLGameRoomId_ = !!value_;
+}
+@synthesize lGameRoomId;
+- (id) init {
+  if ((self = [super init])) {
+    self.eErrCode = ERROR_CODE_TYPEErrorCodeTypeSuccess;
+    self.stGameRoomInfo = [GameRoomInfo defaultInstance];
+    self.lGameRoomId = 0L;
+  }
+  return self;
+}
+static SCGetGameRoomInfoByRoomIDH5Rsp* defaultSCGetGameRoomInfoByRoomIDH5RspInstance = nil;
++ (void) initialize {
+  if (self == [SCGetGameRoomInfoByRoomIDH5Rsp class]) {
+    defaultSCGetGameRoomInfoByRoomIDH5RspInstance = [[SCGetGameRoomInfoByRoomIDH5Rsp alloc] init];
+  }
+}
++ (SCGetGameRoomInfoByRoomIDH5Rsp*) defaultInstance {
+  return defaultSCGetGameRoomInfoByRoomIDH5RspInstance;
+}
+- (SCGetGameRoomInfoByRoomIDH5Rsp*) defaultInstance {
+  return defaultSCGetGameRoomInfoByRoomIDH5RspInstance;
+}
+- (BOOL) isInitialized {
+  if (!self.hasEErrCode) {
+    return NO;
+  }
+  if (self.hasStGameRoomInfo) {
+    if (!self.stGameRoomInfo.isInitialized) {
+      return NO;
+    }
+  }
+  return YES;
+}
+- (void) writeToCodedOutputStream:(PBCodedOutputStream*) output {
+  if (self.hasEErrCode) {
+    [output writeEnum:1 value:self.eErrCode];
+  }
+  if (self.hasStGameRoomInfo) {
+    [output writeMessage:2 value:self.stGameRoomInfo];
+  }
+  if (self.hasLGameRoomId) {
+    [output writeInt64:3 value:self.lGameRoomId];
+  }
+  [self.unknownFields writeToCodedOutputStream:output];
+}
+- (SInt32) serializedSize {
+  __block SInt32 size_ = memoizedSerializedSize;
+  if (size_ != -1) {
+    return size_;
+  }
+
+  size_ = 0;
+  if (self.hasEErrCode) {
+    size_ += computeEnumSize(1, self.eErrCode);
+  }
+  if (self.hasStGameRoomInfo) {
+    size_ += computeMessageSize(2, self.stGameRoomInfo);
+  }
+  if (self.hasLGameRoomId) {
+    size_ += computeInt64Size(3, self.lGameRoomId);
+  }
+  size_ += self.unknownFields.serializedSize;
+  memoizedSerializedSize = size_;
+  return size_;
+}
++ (SCGetGameRoomInfoByRoomIDH5Rsp*) parseFromData:(NSData*) data {
+  return (SCGetGameRoomInfoByRoomIDH5Rsp*)[[[SCGetGameRoomInfoByRoomIDH5Rsp builder] mergeFromData:data] build];
+}
++ (SCGetGameRoomInfoByRoomIDH5Rsp*) parseFromData:(NSData*) data extensionRegistry:(PBExtensionRegistry*) extensionRegistry {
+  return (SCGetGameRoomInfoByRoomIDH5Rsp*)[[[SCGetGameRoomInfoByRoomIDH5Rsp builder] mergeFromData:data extensionRegistry:extensionRegistry] build];
+}
++ (SCGetGameRoomInfoByRoomIDH5Rsp*) parseFromInputStream:(NSInputStream*) input {
+  return (SCGetGameRoomInfoByRoomIDH5Rsp*)[[[SCGetGameRoomInfoByRoomIDH5Rsp builder] mergeFromInputStream:input] build];
+}
++ (SCGetGameRoomInfoByRoomIDH5Rsp*) parseFromInputStream:(NSInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry {
+  return (SCGetGameRoomInfoByRoomIDH5Rsp*)[[[SCGetGameRoomInfoByRoomIDH5Rsp builder] mergeFromInputStream:input extensionRegistry:extensionRegistry] build];
+}
++ (SCGetGameRoomInfoByRoomIDH5Rsp*) parseFromCodedInputStream:(PBCodedInputStream*) input {
+  return (SCGetGameRoomInfoByRoomIDH5Rsp*)[[[SCGetGameRoomInfoByRoomIDH5Rsp builder] mergeFromCodedInputStream:input] build];
+}
++ (SCGetGameRoomInfoByRoomIDH5Rsp*) parseFromCodedInputStream:(PBCodedInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry {
+  return (SCGetGameRoomInfoByRoomIDH5Rsp*)[[[SCGetGameRoomInfoByRoomIDH5Rsp builder] mergeFromCodedInputStream:input extensionRegistry:extensionRegistry] build];
+}
++ (SCGetGameRoomInfoByRoomIDH5RspBuilder*) builder {
+  return [[SCGetGameRoomInfoByRoomIDH5RspBuilder alloc] init];
+}
++ (SCGetGameRoomInfoByRoomIDH5RspBuilder*) builderWithPrototype:(SCGetGameRoomInfoByRoomIDH5Rsp*) prototype {
+  return [[SCGetGameRoomInfoByRoomIDH5Rsp builder] mergeFrom:prototype];
+}
+- (SCGetGameRoomInfoByRoomIDH5RspBuilder*) builder {
+  return [SCGetGameRoomInfoByRoomIDH5Rsp builder];
+}
+- (SCGetGameRoomInfoByRoomIDH5RspBuilder*) toBuilder {
+  return [SCGetGameRoomInfoByRoomIDH5Rsp builderWithPrototype:self];
+}
+- (void) writeDescriptionTo:(NSMutableString*) output withIndent:(NSString*) indent {
+  if (self.hasEErrCode) {
+    [output appendFormat:@"%@%@: %d\n", indent, @"eErrCode", self.eErrCode];
+  }
+  if (self.hasStGameRoomInfo) {
+    [output appendFormat:@"%@%@ {\n", indent, @"stGameRoomInfo"];
+    [self.stGameRoomInfo writeDescriptionTo:output
+                         withIndent:[NSString stringWithFormat:@"%@  ", indent]];
+    [output appendFormat:@"%@}\n", indent];
+  }
+  if (self.hasLGameRoomId) {
+    [output appendFormat:@"%@%@: %@\n", indent, @"lGameRoomId", [NSNumber numberWithLongLong:self.lGameRoomId]];
+  }
+  [self.unknownFields writeDescriptionTo:output withIndent:indent];
+}
+- (BOOL) isEqual:(id)other {
+  if (other == self) {
+    return YES;
+  }
+  if (![other isKindOfClass:[SCGetGameRoomInfoByRoomIDH5Rsp class]]) {
+    return NO;
+  }
+  SCGetGameRoomInfoByRoomIDH5Rsp *otherMessage = other;
+  return
+      self.hasEErrCode == otherMessage.hasEErrCode &&
+      (!self.hasEErrCode || self.eErrCode == otherMessage.eErrCode) &&
+      self.hasStGameRoomInfo == otherMessage.hasStGameRoomInfo &&
+      (!self.hasStGameRoomInfo || [self.stGameRoomInfo isEqual:otherMessage.stGameRoomInfo]) &&
+      self.hasLGameRoomId == otherMessage.hasLGameRoomId &&
+      (!self.hasLGameRoomId || self.lGameRoomId == otherMessage.lGameRoomId) &&
+      (self.unknownFields == otherMessage.unknownFields || (self.unknownFields != nil && [self.unknownFields isEqual:otherMessage.unknownFields]));
+}
+- (NSUInteger) hash {
+  __block NSUInteger hashCode = 7;
+  if (self.hasEErrCode) {
+    hashCode = hashCode * 31 + self.eErrCode;
+  }
+  if (self.hasStGameRoomInfo) {
+    hashCode = hashCode * 31 + [self.stGameRoomInfo hash];
+  }
+  if (self.hasLGameRoomId) {
+    hashCode = hashCode * 31 + [[NSNumber numberWithLongLong:self.lGameRoomId] hash];
+  }
+  hashCode = hashCode * 31 + [self.unknownFields hash];
+  return hashCode;
+}
+@end
+
+@interface SCGetGameRoomInfoByRoomIDH5RspBuilder()
+@property (strong) SCGetGameRoomInfoByRoomIDH5Rsp* result;
+@end
+
+@implementation SCGetGameRoomInfoByRoomIDH5RspBuilder
+@synthesize result;
+- (id) init {
+  if ((self = [super init])) {
+    self.result = [[SCGetGameRoomInfoByRoomIDH5Rsp alloc] init];
+  }
+  return self;
+}
+- (PBGeneratedMessage*) internalGetResult {
+  return result;
+}
+- (SCGetGameRoomInfoByRoomIDH5RspBuilder*) clear {
+  self.result = [[SCGetGameRoomInfoByRoomIDH5Rsp alloc] init];
+  return self;
+}
+- (SCGetGameRoomInfoByRoomIDH5RspBuilder*) clone {
+  return [SCGetGameRoomInfoByRoomIDH5Rsp builderWithPrototype:result];
+}
+- (SCGetGameRoomInfoByRoomIDH5Rsp*) defaultInstance {
+  return [SCGetGameRoomInfoByRoomIDH5Rsp defaultInstance];
+}
+- (SCGetGameRoomInfoByRoomIDH5Rsp*) build {
+  [self checkInitialized];
+  return [self buildPartial];
+}
+- (SCGetGameRoomInfoByRoomIDH5Rsp*) buildPartial {
+  SCGetGameRoomInfoByRoomIDH5Rsp* returnMe = result;
+  self.result = nil;
+  return returnMe;
+}
+- (SCGetGameRoomInfoByRoomIDH5RspBuilder*) mergeFrom:(SCGetGameRoomInfoByRoomIDH5Rsp*) other {
+  if (other == [SCGetGameRoomInfoByRoomIDH5Rsp defaultInstance]) {
+    return self;
+  }
+  if (other.hasEErrCode) {
+    [self setEErrCode:other.eErrCode];
+  }
+  if (other.hasStGameRoomInfo) {
+    [self mergeStGameRoomInfo:other.stGameRoomInfo];
+  }
+  if (other.hasLGameRoomId) {
+    [self setLGameRoomId:other.lGameRoomId];
+  }
+  [self mergeUnknownFields:other.unknownFields];
+  return self;
+}
+- (SCGetGameRoomInfoByRoomIDH5RspBuilder*) mergeFromCodedInputStream:(PBCodedInputStream*) input {
+  return [self mergeFromCodedInputStream:input extensionRegistry:[PBExtensionRegistry emptyRegistry]];
+}
+- (SCGetGameRoomInfoByRoomIDH5RspBuilder*) mergeFromCodedInputStream:(PBCodedInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry {
+  PBUnknownFieldSetBuilder* unknownFields = [PBUnknownFieldSet builderWithUnknownFields:self.unknownFields];
+  while (YES) {
+    SInt32 tag = [input readTag];
+    switch (tag) {
+      case 0:
+        [self setUnknownFields:[unknownFields build]];
+        return self;
+      default: {
+        if (![self parseUnknownField:input unknownFields:unknownFields extensionRegistry:extensionRegistry tag:tag]) {
+          [self setUnknownFields:[unknownFields build]];
+          return self;
+        }
+        break;
+      }
+      case 8: {
+        ERROR_CODE_TYPE value = (ERROR_CODE_TYPE)[input readEnum];
+        if (ERROR_CODE_TYPEIsValidValue(value)) {
+          [self setEErrCode:value];
+        } else {
+          [unknownFields mergeVarintField:1 value:value];
+        }
+        break;
+      }
+      case 18: {
+        GameRoomInfoBuilder* subBuilder = [GameRoomInfo builder];
+        if (self.hasStGameRoomInfo) {
+          [subBuilder mergeFrom:self.stGameRoomInfo];
+        }
+        [input readMessage:subBuilder extensionRegistry:extensionRegistry];
+        [self setStGameRoomInfo:[subBuilder buildPartial]];
+        break;
+      }
+      case 24: {
+        [self setLGameRoomId:[input readInt64]];
+        break;
+      }
+    }
+  }
+}
+- (BOOL) hasEErrCode {
+  return result.hasEErrCode;
+}
+- (ERROR_CODE_TYPE) eErrCode {
+  return result.eErrCode;
+}
+- (SCGetGameRoomInfoByRoomIDH5RspBuilder*) setEErrCode:(ERROR_CODE_TYPE) value {
+  result.hasEErrCode = YES;
+  result.eErrCode = value;
+  return self;
+}
+- (SCGetGameRoomInfoByRoomIDH5RspBuilder*) clearEErrCode {
+  result.hasEErrCode = NO;
+  result.eErrCode = ERROR_CODE_TYPEErrorCodeTypeSuccess;
+  return self;
+}
+- (BOOL) hasStGameRoomInfo {
+  return result.hasStGameRoomInfo;
+}
+- (GameRoomInfo*) stGameRoomInfo {
+  return result.stGameRoomInfo;
+}
+- (SCGetGameRoomInfoByRoomIDH5RspBuilder*) setStGameRoomInfo:(GameRoomInfo*) value {
+  result.hasStGameRoomInfo = YES;
+  result.stGameRoomInfo = value;
+  return self;
+}
+- (SCGetGameRoomInfoByRoomIDH5RspBuilder*) setStGameRoomInfoBuilder:(GameRoomInfoBuilder*) builderForValue {
+  return [self setStGameRoomInfo:[builderForValue build]];
+}
+- (SCGetGameRoomInfoByRoomIDH5RspBuilder*) mergeStGameRoomInfo:(GameRoomInfo*) value {
+  if (result.hasStGameRoomInfo &&
+      result.stGameRoomInfo != [GameRoomInfo defaultInstance]) {
+    result.stGameRoomInfo =
+      [[[GameRoomInfo builderWithPrototype:result.stGameRoomInfo] mergeFrom:value] buildPartial];
+  } else {
+    result.stGameRoomInfo = value;
+  }
+  result.hasStGameRoomInfo = YES;
+  return self;
+}
+- (SCGetGameRoomInfoByRoomIDH5RspBuilder*) clearStGameRoomInfo {
+  result.hasStGameRoomInfo = NO;
+  result.stGameRoomInfo = [GameRoomInfo defaultInstance];
+  return self;
+}
+- (BOOL) hasLGameRoomId {
+  return result.hasLGameRoomId;
+}
+- (SInt64) lGameRoomId {
+  return result.lGameRoomId;
+}
+- (SCGetGameRoomInfoByRoomIDH5RspBuilder*) setLGameRoomId:(SInt64) value {
+  result.hasLGameRoomId = YES;
+  result.lGameRoomId = value;
+  return self;
+}
+- (SCGetGameRoomInfoByRoomIDH5RspBuilder*) clearLGameRoomId {
+  result.hasLGameRoomId = NO;
+  result.lGameRoomId = 0L;
+  return self;
+}
+@end
+
+@interface CSCreateGameRoomH5 ()
+@end
+
+@implementation CSCreateGameRoomH5
+
+- (id) init {
+  if ((self = [super init])) {
+  }
+  return self;
+}
+static CSCreateGameRoomH5* defaultCSCreateGameRoomH5Instance = nil;
++ (void) initialize {
+  if (self == [CSCreateGameRoomH5 class]) {
+    defaultCSCreateGameRoomH5Instance = [[CSCreateGameRoomH5 alloc] init];
+  }
+}
++ (CSCreateGameRoomH5*) defaultInstance {
+  return defaultCSCreateGameRoomH5Instance;
+}
+- (CSCreateGameRoomH5*) defaultInstance {
+  return defaultCSCreateGameRoomH5Instance;
+}
+- (BOOL) isInitialized {
+  return YES;
+}
+- (void) writeToCodedOutputStream:(PBCodedOutputStream*) output {
+  [self.unknownFields writeToCodedOutputStream:output];
+}
+- (SInt32) serializedSize {
+  __block SInt32 size_ = memoizedSerializedSize;
+  if (size_ != -1) {
+    return size_;
+  }
+
+  size_ = 0;
+  size_ += self.unknownFields.serializedSize;
+  memoizedSerializedSize = size_;
+  return size_;
+}
++ (CSCreateGameRoomH5*) parseFromData:(NSData*) data {
+  return (CSCreateGameRoomH5*)[[[CSCreateGameRoomH5 builder] mergeFromData:data] build];
+}
++ (CSCreateGameRoomH5*) parseFromData:(NSData*) data extensionRegistry:(PBExtensionRegistry*) extensionRegistry {
+  return (CSCreateGameRoomH5*)[[[CSCreateGameRoomH5 builder] mergeFromData:data extensionRegistry:extensionRegistry] build];
+}
++ (CSCreateGameRoomH5*) parseFromInputStream:(NSInputStream*) input {
+  return (CSCreateGameRoomH5*)[[[CSCreateGameRoomH5 builder] mergeFromInputStream:input] build];
+}
++ (CSCreateGameRoomH5*) parseFromInputStream:(NSInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry {
+  return (CSCreateGameRoomH5*)[[[CSCreateGameRoomH5 builder] mergeFromInputStream:input extensionRegistry:extensionRegistry] build];
+}
++ (CSCreateGameRoomH5*) parseFromCodedInputStream:(PBCodedInputStream*) input {
+  return (CSCreateGameRoomH5*)[[[CSCreateGameRoomH5 builder] mergeFromCodedInputStream:input] build];
+}
++ (CSCreateGameRoomH5*) parseFromCodedInputStream:(PBCodedInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry {
+  return (CSCreateGameRoomH5*)[[[CSCreateGameRoomH5 builder] mergeFromCodedInputStream:input extensionRegistry:extensionRegistry] build];
+}
++ (CSCreateGameRoomH5Builder*) builder {
+  return [[CSCreateGameRoomH5Builder alloc] init];
+}
++ (CSCreateGameRoomH5Builder*) builderWithPrototype:(CSCreateGameRoomH5*) prototype {
+  return [[CSCreateGameRoomH5 builder] mergeFrom:prototype];
+}
+- (CSCreateGameRoomH5Builder*) builder {
+  return [CSCreateGameRoomH5 builder];
+}
+- (CSCreateGameRoomH5Builder*) toBuilder {
+  return [CSCreateGameRoomH5 builderWithPrototype:self];
+}
+- (void) writeDescriptionTo:(NSMutableString*) output withIndent:(NSString*) indent {
+  [self.unknownFields writeDescriptionTo:output withIndent:indent];
+}
+- (BOOL) isEqual:(id)other {
+  if (other == self) {
+    return YES;
+  }
+  if (![other isKindOfClass:[CSCreateGameRoomH5 class]]) {
+    return NO;
+  }
+  CSCreateGameRoomH5 *otherMessage = other;
+  return
+      (self.unknownFields == otherMessage.unknownFields || (self.unknownFields != nil && [self.unknownFields isEqual:otherMessage.unknownFields]));
+}
+- (NSUInteger) hash {
+  __block NSUInteger hashCode = 7;
+  hashCode = hashCode * 31 + [self.unknownFields hash];
+  return hashCode;
+}
+@end
+
+@interface CSCreateGameRoomH5Builder()
+@property (strong) CSCreateGameRoomH5* result;
+@end
+
+@implementation CSCreateGameRoomH5Builder
+@synthesize result;
+- (id) init {
+  if ((self = [super init])) {
+    self.result = [[CSCreateGameRoomH5 alloc] init];
+  }
+  return self;
+}
+- (PBGeneratedMessage*) internalGetResult {
+  return result;
+}
+- (CSCreateGameRoomH5Builder*) clear {
+  self.result = [[CSCreateGameRoomH5 alloc] init];
+  return self;
+}
+- (CSCreateGameRoomH5Builder*) clone {
+  return [CSCreateGameRoomH5 builderWithPrototype:result];
+}
+- (CSCreateGameRoomH5*) defaultInstance {
+  return [CSCreateGameRoomH5 defaultInstance];
+}
+- (CSCreateGameRoomH5*) build {
+  [self checkInitialized];
+  return [self buildPartial];
+}
+- (CSCreateGameRoomH5*) buildPartial {
+  CSCreateGameRoomH5* returnMe = result;
+  self.result = nil;
+  return returnMe;
+}
+- (CSCreateGameRoomH5Builder*) mergeFrom:(CSCreateGameRoomH5*) other {
+  if (other == [CSCreateGameRoomH5 defaultInstance]) {
+    return self;
+  }
+  [self mergeUnknownFields:other.unknownFields];
+  return self;
+}
+- (CSCreateGameRoomH5Builder*) mergeFromCodedInputStream:(PBCodedInputStream*) input {
+  return [self mergeFromCodedInputStream:input extensionRegistry:[PBExtensionRegistry emptyRegistry]];
+}
+- (CSCreateGameRoomH5Builder*) mergeFromCodedInputStream:(PBCodedInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry {
+  PBUnknownFieldSetBuilder* unknownFields = [PBUnknownFieldSet builderWithUnknownFields:self.unknownFields];
+  while (YES) {
+    SInt32 tag = [input readTag];
+    switch (tag) {
+      case 0:
+        [self setUnknownFields:[unknownFields build]];
+        return self;
+      default: {
+        if (![self parseUnknownField:input unknownFields:unknownFields extensionRegistry:extensionRegistry tag:tag]) {
+          [self setUnknownFields:[unknownFields build]];
+          return self;
+        }
+        break;
+      }
+    }
+  }
+}
+@end
+
+@interface SCCreateGameRoomH5Rsp ()
+@end
+
+@implementation SCCreateGameRoomH5Rsp
+
+- (id) init {
+  if ((self = [super init])) {
+  }
+  return self;
+}
+static SCCreateGameRoomH5Rsp* defaultSCCreateGameRoomH5RspInstance = nil;
++ (void) initialize {
+  if (self == [SCCreateGameRoomH5Rsp class]) {
+    defaultSCCreateGameRoomH5RspInstance = [[SCCreateGameRoomH5Rsp alloc] init];
+  }
+}
++ (SCCreateGameRoomH5Rsp*) defaultInstance {
+  return defaultSCCreateGameRoomH5RspInstance;
+}
+- (SCCreateGameRoomH5Rsp*) defaultInstance {
+  return defaultSCCreateGameRoomH5RspInstance;
+}
+- (BOOL) isInitialized {
+  return YES;
+}
+- (void) writeToCodedOutputStream:(PBCodedOutputStream*) output {
+  [self.unknownFields writeToCodedOutputStream:output];
+}
+- (SInt32) serializedSize {
+  __block SInt32 size_ = memoizedSerializedSize;
+  if (size_ != -1) {
+    return size_;
+  }
+
+  size_ = 0;
+  size_ += self.unknownFields.serializedSize;
+  memoizedSerializedSize = size_;
+  return size_;
+}
++ (SCCreateGameRoomH5Rsp*) parseFromData:(NSData*) data {
+  return (SCCreateGameRoomH5Rsp*)[[[SCCreateGameRoomH5Rsp builder] mergeFromData:data] build];
+}
++ (SCCreateGameRoomH5Rsp*) parseFromData:(NSData*) data extensionRegistry:(PBExtensionRegistry*) extensionRegistry {
+  return (SCCreateGameRoomH5Rsp*)[[[SCCreateGameRoomH5Rsp builder] mergeFromData:data extensionRegistry:extensionRegistry] build];
+}
++ (SCCreateGameRoomH5Rsp*) parseFromInputStream:(NSInputStream*) input {
+  return (SCCreateGameRoomH5Rsp*)[[[SCCreateGameRoomH5Rsp builder] mergeFromInputStream:input] build];
+}
++ (SCCreateGameRoomH5Rsp*) parseFromInputStream:(NSInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry {
+  return (SCCreateGameRoomH5Rsp*)[[[SCCreateGameRoomH5Rsp builder] mergeFromInputStream:input extensionRegistry:extensionRegistry] build];
+}
++ (SCCreateGameRoomH5Rsp*) parseFromCodedInputStream:(PBCodedInputStream*) input {
+  return (SCCreateGameRoomH5Rsp*)[[[SCCreateGameRoomH5Rsp builder] mergeFromCodedInputStream:input] build];
+}
++ (SCCreateGameRoomH5Rsp*) parseFromCodedInputStream:(PBCodedInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry {
+  return (SCCreateGameRoomH5Rsp*)[[[SCCreateGameRoomH5Rsp builder] mergeFromCodedInputStream:input extensionRegistry:extensionRegistry] build];
+}
++ (SCCreateGameRoomH5RspBuilder*) builder {
+  return [[SCCreateGameRoomH5RspBuilder alloc] init];
+}
++ (SCCreateGameRoomH5RspBuilder*) builderWithPrototype:(SCCreateGameRoomH5Rsp*) prototype {
+  return [[SCCreateGameRoomH5Rsp builder] mergeFrom:prototype];
+}
+- (SCCreateGameRoomH5RspBuilder*) builder {
+  return [SCCreateGameRoomH5Rsp builder];
+}
+- (SCCreateGameRoomH5RspBuilder*) toBuilder {
+  return [SCCreateGameRoomH5Rsp builderWithPrototype:self];
+}
+- (void) writeDescriptionTo:(NSMutableString*) output withIndent:(NSString*) indent {
+  [self.unknownFields writeDescriptionTo:output withIndent:indent];
+}
+- (BOOL) isEqual:(id)other {
+  if (other == self) {
+    return YES;
+  }
+  if (![other isKindOfClass:[SCCreateGameRoomH5Rsp class]]) {
+    return NO;
+  }
+  SCCreateGameRoomH5Rsp *otherMessage = other;
+  return
+      (self.unknownFields == otherMessage.unknownFields || (self.unknownFields != nil && [self.unknownFields isEqual:otherMessage.unknownFields]));
+}
+- (NSUInteger) hash {
+  __block NSUInteger hashCode = 7;
+  hashCode = hashCode * 31 + [self.unknownFields hash];
+  return hashCode;
+}
+@end
+
+@interface SCCreateGameRoomH5RspBuilder()
+@property (strong) SCCreateGameRoomH5Rsp* result;
+@end
+
+@implementation SCCreateGameRoomH5RspBuilder
+@synthesize result;
+- (id) init {
+  if ((self = [super init])) {
+    self.result = [[SCCreateGameRoomH5Rsp alloc] init];
+  }
+  return self;
+}
+- (PBGeneratedMessage*) internalGetResult {
+  return result;
+}
+- (SCCreateGameRoomH5RspBuilder*) clear {
+  self.result = [[SCCreateGameRoomH5Rsp alloc] init];
+  return self;
+}
+- (SCCreateGameRoomH5RspBuilder*) clone {
+  return [SCCreateGameRoomH5Rsp builderWithPrototype:result];
+}
+- (SCCreateGameRoomH5Rsp*) defaultInstance {
+  return [SCCreateGameRoomH5Rsp defaultInstance];
+}
+- (SCCreateGameRoomH5Rsp*) build {
+  [self checkInitialized];
+  return [self buildPartial];
+}
+- (SCCreateGameRoomH5Rsp*) buildPartial {
+  SCCreateGameRoomH5Rsp* returnMe = result;
+  self.result = nil;
+  return returnMe;
+}
+- (SCCreateGameRoomH5RspBuilder*) mergeFrom:(SCCreateGameRoomH5Rsp*) other {
+  if (other == [SCCreateGameRoomH5Rsp defaultInstance]) {
+    return self;
+  }
+  [self mergeUnknownFields:other.unknownFields];
+  return self;
+}
+- (SCCreateGameRoomH5RspBuilder*) mergeFromCodedInputStream:(PBCodedInputStream*) input {
+  return [self mergeFromCodedInputStream:input extensionRegistry:[PBExtensionRegistry emptyRegistry]];
+}
+- (SCCreateGameRoomH5RspBuilder*) mergeFromCodedInputStream:(PBCodedInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry {
+  PBUnknownFieldSetBuilder* unknownFields = [PBUnknownFieldSet builderWithUnknownFields:self.unknownFields];
+  while (YES) {
+    SInt32 tag = [input readTag];
+    switch (tag) {
+      case 0:
+        [self setUnknownFields:[unknownFields build]];
+        return self;
+      default: {
+        if (![self parseUnknownField:input unknownFields:unknownFields extensionRegistry:extensionRegistry tag:tag]) {
+          [self setUnknownFields:[unknownFields build]];
+          return self;
+        }
+        break;
+      }
+    }
+  }
+}
+@end
+
+@interface CSCreateQuickGameRoomH5 ()
+@end
+
+@implementation CSCreateQuickGameRoomH5
+
+- (id) init {
+  if ((self = [super init])) {
+  }
+  return self;
+}
+static CSCreateQuickGameRoomH5* defaultCSCreateQuickGameRoomH5Instance = nil;
++ (void) initialize {
+  if (self == [CSCreateQuickGameRoomH5 class]) {
+    defaultCSCreateQuickGameRoomH5Instance = [[CSCreateQuickGameRoomH5 alloc] init];
+  }
+}
++ (CSCreateQuickGameRoomH5*) defaultInstance {
+  return defaultCSCreateQuickGameRoomH5Instance;
+}
+- (CSCreateQuickGameRoomH5*) defaultInstance {
+  return defaultCSCreateQuickGameRoomH5Instance;
+}
+- (BOOL) isInitialized {
+  return YES;
+}
+- (void) writeToCodedOutputStream:(PBCodedOutputStream*) output {
+  [self.unknownFields writeToCodedOutputStream:output];
+}
+- (SInt32) serializedSize {
+  __block SInt32 size_ = memoizedSerializedSize;
+  if (size_ != -1) {
+    return size_;
+  }
+
+  size_ = 0;
+  size_ += self.unknownFields.serializedSize;
+  memoizedSerializedSize = size_;
+  return size_;
+}
++ (CSCreateQuickGameRoomH5*) parseFromData:(NSData*) data {
+  return (CSCreateQuickGameRoomH5*)[[[CSCreateQuickGameRoomH5 builder] mergeFromData:data] build];
+}
++ (CSCreateQuickGameRoomH5*) parseFromData:(NSData*) data extensionRegistry:(PBExtensionRegistry*) extensionRegistry {
+  return (CSCreateQuickGameRoomH5*)[[[CSCreateQuickGameRoomH5 builder] mergeFromData:data extensionRegistry:extensionRegistry] build];
+}
++ (CSCreateQuickGameRoomH5*) parseFromInputStream:(NSInputStream*) input {
+  return (CSCreateQuickGameRoomH5*)[[[CSCreateQuickGameRoomH5 builder] mergeFromInputStream:input] build];
+}
++ (CSCreateQuickGameRoomH5*) parseFromInputStream:(NSInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry {
+  return (CSCreateQuickGameRoomH5*)[[[CSCreateQuickGameRoomH5 builder] mergeFromInputStream:input extensionRegistry:extensionRegistry] build];
+}
++ (CSCreateQuickGameRoomH5*) parseFromCodedInputStream:(PBCodedInputStream*) input {
+  return (CSCreateQuickGameRoomH5*)[[[CSCreateQuickGameRoomH5 builder] mergeFromCodedInputStream:input] build];
+}
++ (CSCreateQuickGameRoomH5*) parseFromCodedInputStream:(PBCodedInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry {
+  return (CSCreateQuickGameRoomH5*)[[[CSCreateQuickGameRoomH5 builder] mergeFromCodedInputStream:input extensionRegistry:extensionRegistry] build];
+}
++ (CSCreateQuickGameRoomH5Builder*) builder {
+  return [[CSCreateQuickGameRoomH5Builder alloc] init];
+}
++ (CSCreateQuickGameRoomH5Builder*) builderWithPrototype:(CSCreateQuickGameRoomH5*) prototype {
+  return [[CSCreateQuickGameRoomH5 builder] mergeFrom:prototype];
+}
+- (CSCreateQuickGameRoomH5Builder*) builder {
+  return [CSCreateQuickGameRoomH5 builder];
+}
+- (CSCreateQuickGameRoomH5Builder*) toBuilder {
+  return [CSCreateQuickGameRoomH5 builderWithPrototype:self];
+}
+- (void) writeDescriptionTo:(NSMutableString*) output withIndent:(NSString*) indent {
+  [self.unknownFields writeDescriptionTo:output withIndent:indent];
+}
+- (BOOL) isEqual:(id)other {
+  if (other == self) {
+    return YES;
+  }
+  if (![other isKindOfClass:[CSCreateQuickGameRoomH5 class]]) {
+    return NO;
+  }
+  CSCreateQuickGameRoomH5 *otherMessage = other;
+  return
+      (self.unknownFields == otherMessage.unknownFields || (self.unknownFields != nil && [self.unknownFields isEqual:otherMessage.unknownFields]));
+}
+- (NSUInteger) hash {
+  __block NSUInteger hashCode = 7;
+  hashCode = hashCode * 31 + [self.unknownFields hash];
+  return hashCode;
+}
+@end
+
+@interface CSCreateQuickGameRoomH5Builder()
+@property (strong) CSCreateQuickGameRoomH5* result;
+@end
+
+@implementation CSCreateQuickGameRoomH5Builder
+@synthesize result;
+- (id) init {
+  if ((self = [super init])) {
+    self.result = [[CSCreateQuickGameRoomH5 alloc] init];
+  }
+  return self;
+}
+- (PBGeneratedMessage*) internalGetResult {
+  return result;
+}
+- (CSCreateQuickGameRoomH5Builder*) clear {
+  self.result = [[CSCreateQuickGameRoomH5 alloc] init];
+  return self;
+}
+- (CSCreateQuickGameRoomH5Builder*) clone {
+  return [CSCreateQuickGameRoomH5 builderWithPrototype:result];
+}
+- (CSCreateQuickGameRoomH5*) defaultInstance {
+  return [CSCreateQuickGameRoomH5 defaultInstance];
+}
+- (CSCreateQuickGameRoomH5*) build {
+  [self checkInitialized];
+  return [self buildPartial];
+}
+- (CSCreateQuickGameRoomH5*) buildPartial {
+  CSCreateQuickGameRoomH5* returnMe = result;
+  self.result = nil;
+  return returnMe;
+}
+- (CSCreateQuickGameRoomH5Builder*) mergeFrom:(CSCreateQuickGameRoomH5*) other {
+  if (other == [CSCreateQuickGameRoomH5 defaultInstance]) {
+    return self;
+  }
+  [self mergeUnknownFields:other.unknownFields];
+  return self;
+}
+- (CSCreateQuickGameRoomH5Builder*) mergeFromCodedInputStream:(PBCodedInputStream*) input {
+  return [self mergeFromCodedInputStream:input extensionRegistry:[PBExtensionRegistry emptyRegistry]];
+}
+- (CSCreateQuickGameRoomH5Builder*) mergeFromCodedInputStream:(PBCodedInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry {
+  PBUnknownFieldSetBuilder* unknownFields = [PBUnknownFieldSet builderWithUnknownFields:self.unknownFields];
+  while (YES) {
+    SInt32 tag = [input readTag];
+    switch (tag) {
+      case 0:
+        [self setUnknownFields:[unknownFields build]];
+        return self;
+      default: {
+        if (![self parseUnknownField:input unknownFields:unknownFields extensionRegistry:extensionRegistry tag:tag]) {
+          [self setUnknownFields:[unknownFields build]];
+          return self;
+        }
+        break;
+      }
+    }
+  }
+}
+@end
+
+@interface SCCreateQuickGameRoomH5Rsp ()
+@end
+
+@implementation SCCreateQuickGameRoomH5Rsp
+
+- (id) init {
+  if ((self = [super init])) {
+  }
+  return self;
+}
+static SCCreateQuickGameRoomH5Rsp* defaultSCCreateQuickGameRoomH5RspInstance = nil;
++ (void) initialize {
+  if (self == [SCCreateQuickGameRoomH5Rsp class]) {
+    defaultSCCreateQuickGameRoomH5RspInstance = [[SCCreateQuickGameRoomH5Rsp alloc] init];
+  }
+}
++ (SCCreateQuickGameRoomH5Rsp*) defaultInstance {
+  return defaultSCCreateQuickGameRoomH5RspInstance;
+}
+- (SCCreateQuickGameRoomH5Rsp*) defaultInstance {
+  return defaultSCCreateQuickGameRoomH5RspInstance;
+}
+- (BOOL) isInitialized {
+  return YES;
+}
+- (void) writeToCodedOutputStream:(PBCodedOutputStream*) output {
+  [self.unknownFields writeToCodedOutputStream:output];
+}
+- (SInt32) serializedSize {
+  __block SInt32 size_ = memoizedSerializedSize;
+  if (size_ != -1) {
+    return size_;
+  }
+
+  size_ = 0;
+  size_ += self.unknownFields.serializedSize;
+  memoizedSerializedSize = size_;
+  return size_;
+}
++ (SCCreateQuickGameRoomH5Rsp*) parseFromData:(NSData*) data {
+  return (SCCreateQuickGameRoomH5Rsp*)[[[SCCreateQuickGameRoomH5Rsp builder] mergeFromData:data] build];
+}
++ (SCCreateQuickGameRoomH5Rsp*) parseFromData:(NSData*) data extensionRegistry:(PBExtensionRegistry*) extensionRegistry {
+  return (SCCreateQuickGameRoomH5Rsp*)[[[SCCreateQuickGameRoomH5Rsp builder] mergeFromData:data extensionRegistry:extensionRegistry] build];
+}
++ (SCCreateQuickGameRoomH5Rsp*) parseFromInputStream:(NSInputStream*) input {
+  return (SCCreateQuickGameRoomH5Rsp*)[[[SCCreateQuickGameRoomH5Rsp builder] mergeFromInputStream:input] build];
+}
++ (SCCreateQuickGameRoomH5Rsp*) parseFromInputStream:(NSInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry {
+  return (SCCreateQuickGameRoomH5Rsp*)[[[SCCreateQuickGameRoomH5Rsp builder] mergeFromInputStream:input extensionRegistry:extensionRegistry] build];
+}
++ (SCCreateQuickGameRoomH5Rsp*) parseFromCodedInputStream:(PBCodedInputStream*) input {
+  return (SCCreateQuickGameRoomH5Rsp*)[[[SCCreateQuickGameRoomH5Rsp builder] mergeFromCodedInputStream:input] build];
+}
++ (SCCreateQuickGameRoomH5Rsp*) parseFromCodedInputStream:(PBCodedInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry {
+  return (SCCreateQuickGameRoomH5Rsp*)[[[SCCreateQuickGameRoomH5Rsp builder] mergeFromCodedInputStream:input extensionRegistry:extensionRegistry] build];
+}
++ (SCCreateQuickGameRoomH5RspBuilder*) builder {
+  return [[SCCreateQuickGameRoomH5RspBuilder alloc] init];
+}
++ (SCCreateQuickGameRoomH5RspBuilder*) builderWithPrototype:(SCCreateQuickGameRoomH5Rsp*) prototype {
+  return [[SCCreateQuickGameRoomH5Rsp builder] mergeFrom:prototype];
+}
+- (SCCreateQuickGameRoomH5RspBuilder*) builder {
+  return [SCCreateQuickGameRoomH5Rsp builder];
+}
+- (SCCreateQuickGameRoomH5RspBuilder*) toBuilder {
+  return [SCCreateQuickGameRoomH5Rsp builderWithPrototype:self];
+}
+- (void) writeDescriptionTo:(NSMutableString*) output withIndent:(NSString*) indent {
+  [self.unknownFields writeDescriptionTo:output withIndent:indent];
+}
+- (BOOL) isEqual:(id)other {
+  if (other == self) {
+    return YES;
+  }
+  if (![other isKindOfClass:[SCCreateQuickGameRoomH5Rsp class]]) {
+    return NO;
+  }
+  SCCreateQuickGameRoomH5Rsp *otherMessage = other;
+  return
+      (self.unknownFields == otherMessage.unknownFields || (self.unknownFields != nil && [self.unknownFields isEqual:otherMessage.unknownFields]));
+}
+- (NSUInteger) hash {
+  __block NSUInteger hashCode = 7;
+  hashCode = hashCode * 31 + [self.unknownFields hash];
+  return hashCode;
+}
+@end
+
+@interface SCCreateQuickGameRoomH5RspBuilder()
+@property (strong) SCCreateQuickGameRoomH5Rsp* result;
+@end
+
+@implementation SCCreateQuickGameRoomH5RspBuilder
+@synthesize result;
+- (id) init {
+  if ((self = [super init])) {
+    self.result = [[SCCreateQuickGameRoomH5Rsp alloc] init];
+  }
+  return self;
+}
+- (PBGeneratedMessage*) internalGetResult {
+  return result;
+}
+- (SCCreateQuickGameRoomH5RspBuilder*) clear {
+  self.result = [[SCCreateQuickGameRoomH5Rsp alloc] init];
+  return self;
+}
+- (SCCreateQuickGameRoomH5RspBuilder*) clone {
+  return [SCCreateQuickGameRoomH5Rsp builderWithPrototype:result];
+}
+- (SCCreateQuickGameRoomH5Rsp*) defaultInstance {
+  return [SCCreateQuickGameRoomH5Rsp defaultInstance];
+}
+- (SCCreateQuickGameRoomH5Rsp*) build {
+  [self checkInitialized];
+  return [self buildPartial];
+}
+- (SCCreateQuickGameRoomH5Rsp*) buildPartial {
+  SCCreateQuickGameRoomH5Rsp* returnMe = result;
+  self.result = nil;
+  return returnMe;
+}
+- (SCCreateQuickGameRoomH5RspBuilder*) mergeFrom:(SCCreateQuickGameRoomH5Rsp*) other {
+  if (other == [SCCreateQuickGameRoomH5Rsp defaultInstance]) {
+    return self;
+  }
+  [self mergeUnknownFields:other.unknownFields];
+  return self;
+}
+- (SCCreateQuickGameRoomH5RspBuilder*) mergeFromCodedInputStream:(PBCodedInputStream*) input {
+  return [self mergeFromCodedInputStream:input extensionRegistry:[PBExtensionRegistry emptyRegistry]];
+}
+- (SCCreateQuickGameRoomH5RspBuilder*) mergeFromCodedInputStream:(PBCodedInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry {
+  PBUnknownFieldSetBuilder* unknownFields = [PBUnknownFieldSet builderWithUnknownFields:self.unknownFields];
+  while (YES) {
+    SInt32 tag = [input readTag];
+    switch (tag) {
+      case 0:
+        [self setUnknownFields:[unknownFields build]];
+        return self;
+      default: {
+        if (![self parseUnknownField:input unknownFields:unknownFields extensionRegistry:extensionRegistry tag:tag]) {
+          [self setUnknownFields:[unknownFields build]];
+          return self;
+        }
+        break;
+      }
+    }
+  }
+}
+@end
+
+@interface CSHelloGameH5 ()
+@property SInt64 uuid;
+@property SInt64 lGameRoomId;
+@end
+
+@implementation CSHelloGameH5
+
+- (BOOL) hasUuid {
+  return !!hasUuid_;
+}
+- (void) setHasUuid:(BOOL) value_ {
+  hasUuid_ = !!value_;
+}
+@synthesize uuid;
+- (BOOL) hasLGameRoomId {
+  return !!hasLGameRoomId_;
+}
+- (void) setHasLGameRoomId:(BOOL) value_ {
+  hasLGameRoomId_ = !!value_;
+}
+@synthesize lGameRoomId;
+- (id) init {
+  if ((self = [super init])) {
+    self.uuid = 0L;
+    self.lGameRoomId = 0L;
+  }
+  return self;
+}
+static CSHelloGameH5* defaultCSHelloGameH5Instance = nil;
++ (void) initialize {
+  if (self == [CSHelloGameH5 class]) {
+    defaultCSHelloGameH5Instance = [[CSHelloGameH5 alloc] init];
+  }
+}
++ (CSHelloGameH5*) defaultInstance {
+  return defaultCSHelloGameH5Instance;
+}
+- (CSHelloGameH5*) defaultInstance {
+  return defaultCSHelloGameH5Instance;
+}
+- (BOOL) isInitialized {
+  if (!self.hasUuid) {
+    return NO;
+  }
+  if (!self.hasLGameRoomId) {
+    return NO;
+  }
+  return YES;
+}
+- (void) writeToCodedOutputStream:(PBCodedOutputStream*) output {
+  if (self.hasUuid) {
+    [output writeInt64:1 value:self.uuid];
+  }
+  if (self.hasLGameRoomId) {
+    [output writeInt64:2 value:self.lGameRoomId];
+  }
+  [self.unknownFields writeToCodedOutputStream:output];
+}
+- (SInt32) serializedSize {
+  __block SInt32 size_ = memoizedSerializedSize;
+  if (size_ != -1) {
+    return size_;
+  }
+
+  size_ = 0;
+  if (self.hasUuid) {
+    size_ += computeInt64Size(1, self.uuid);
+  }
+  if (self.hasLGameRoomId) {
+    size_ += computeInt64Size(2, self.lGameRoomId);
+  }
+  size_ += self.unknownFields.serializedSize;
+  memoizedSerializedSize = size_;
+  return size_;
+}
++ (CSHelloGameH5*) parseFromData:(NSData*) data {
+  return (CSHelloGameH5*)[[[CSHelloGameH5 builder] mergeFromData:data] build];
+}
++ (CSHelloGameH5*) parseFromData:(NSData*) data extensionRegistry:(PBExtensionRegistry*) extensionRegistry {
+  return (CSHelloGameH5*)[[[CSHelloGameH5 builder] mergeFromData:data extensionRegistry:extensionRegistry] build];
+}
++ (CSHelloGameH5*) parseFromInputStream:(NSInputStream*) input {
+  return (CSHelloGameH5*)[[[CSHelloGameH5 builder] mergeFromInputStream:input] build];
+}
++ (CSHelloGameH5*) parseFromInputStream:(NSInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry {
+  return (CSHelloGameH5*)[[[CSHelloGameH5 builder] mergeFromInputStream:input extensionRegistry:extensionRegistry] build];
+}
++ (CSHelloGameH5*) parseFromCodedInputStream:(PBCodedInputStream*) input {
+  return (CSHelloGameH5*)[[[CSHelloGameH5 builder] mergeFromCodedInputStream:input] build];
+}
++ (CSHelloGameH5*) parseFromCodedInputStream:(PBCodedInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry {
+  return (CSHelloGameH5*)[[[CSHelloGameH5 builder] mergeFromCodedInputStream:input extensionRegistry:extensionRegistry] build];
+}
++ (CSHelloGameH5Builder*) builder {
+  return [[CSHelloGameH5Builder alloc] init];
+}
++ (CSHelloGameH5Builder*) builderWithPrototype:(CSHelloGameH5*) prototype {
+  return [[CSHelloGameH5 builder] mergeFrom:prototype];
+}
+- (CSHelloGameH5Builder*) builder {
+  return [CSHelloGameH5 builder];
+}
+- (CSHelloGameH5Builder*) toBuilder {
+  return [CSHelloGameH5 builderWithPrototype:self];
+}
+- (void) writeDescriptionTo:(NSMutableString*) output withIndent:(NSString*) indent {
+  if (self.hasUuid) {
+    [output appendFormat:@"%@%@: %@\n", indent, @"uuid", [NSNumber numberWithLongLong:self.uuid]];
+  }
+  if (self.hasLGameRoomId) {
+    [output appendFormat:@"%@%@: %@\n", indent, @"lGameRoomId", [NSNumber numberWithLongLong:self.lGameRoomId]];
+  }
+  [self.unknownFields writeDescriptionTo:output withIndent:indent];
+}
+- (BOOL) isEqual:(id)other {
+  if (other == self) {
+    return YES;
+  }
+  if (![other isKindOfClass:[CSHelloGameH5 class]]) {
+    return NO;
+  }
+  CSHelloGameH5 *otherMessage = other;
+  return
+      self.hasUuid == otherMessage.hasUuid &&
+      (!self.hasUuid || self.uuid == otherMessage.uuid) &&
+      self.hasLGameRoomId == otherMessage.hasLGameRoomId &&
+      (!self.hasLGameRoomId || self.lGameRoomId == otherMessage.lGameRoomId) &&
+      (self.unknownFields == otherMessage.unknownFields || (self.unknownFields != nil && [self.unknownFields isEqual:otherMessage.unknownFields]));
+}
+- (NSUInteger) hash {
+  __block NSUInteger hashCode = 7;
+  if (self.hasUuid) {
+    hashCode = hashCode * 31 + [[NSNumber numberWithLongLong:self.uuid] hash];
+  }
+  if (self.hasLGameRoomId) {
+    hashCode = hashCode * 31 + [[NSNumber numberWithLongLong:self.lGameRoomId] hash];
+  }
+  hashCode = hashCode * 31 + [self.unknownFields hash];
+  return hashCode;
+}
+@end
+
+@interface CSHelloGameH5Builder()
+@property (strong) CSHelloGameH5* result;
+@end
+
+@implementation CSHelloGameH5Builder
+@synthesize result;
+- (id) init {
+  if ((self = [super init])) {
+    self.result = [[CSHelloGameH5 alloc] init];
+  }
+  return self;
+}
+- (PBGeneratedMessage*) internalGetResult {
+  return result;
+}
+- (CSHelloGameH5Builder*) clear {
+  self.result = [[CSHelloGameH5 alloc] init];
+  return self;
+}
+- (CSHelloGameH5Builder*) clone {
+  return [CSHelloGameH5 builderWithPrototype:result];
+}
+- (CSHelloGameH5*) defaultInstance {
+  return [CSHelloGameH5 defaultInstance];
+}
+- (CSHelloGameH5*) build {
+  [self checkInitialized];
+  return [self buildPartial];
+}
+- (CSHelloGameH5*) buildPartial {
+  CSHelloGameH5* returnMe = result;
+  self.result = nil;
+  return returnMe;
+}
+- (CSHelloGameH5Builder*) mergeFrom:(CSHelloGameH5*) other {
+  if (other == [CSHelloGameH5 defaultInstance]) {
+    return self;
+  }
+  if (other.hasUuid) {
+    [self setUuid:other.uuid];
+  }
+  if (other.hasLGameRoomId) {
+    [self setLGameRoomId:other.lGameRoomId];
+  }
+  [self mergeUnknownFields:other.unknownFields];
+  return self;
+}
+- (CSHelloGameH5Builder*) mergeFromCodedInputStream:(PBCodedInputStream*) input {
+  return [self mergeFromCodedInputStream:input extensionRegistry:[PBExtensionRegistry emptyRegistry]];
+}
+- (CSHelloGameH5Builder*) mergeFromCodedInputStream:(PBCodedInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry {
+  PBUnknownFieldSetBuilder* unknownFields = [PBUnknownFieldSet builderWithUnknownFields:self.unknownFields];
+  while (YES) {
+    SInt32 tag = [input readTag];
+    switch (tag) {
+      case 0:
+        [self setUnknownFields:[unknownFields build]];
+        return self;
+      default: {
+        if (![self parseUnknownField:input unknownFields:unknownFields extensionRegistry:extensionRegistry tag:tag]) {
+          [self setUnknownFields:[unknownFields build]];
+          return self;
+        }
+        break;
+      }
+      case 8: {
+        [self setUuid:[input readInt64]];
+        break;
+      }
+      case 16: {
+        [self setLGameRoomId:[input readInt64]];
+        break;
+      }
+    }
+  }
+}
+- (BOOL) hasUuid {
+  return result.hasUuid;
+}
+- (SInt64) uuid {
+  return result.uuid;
+}
+- (CSHelloGameH5Builder*) setUuid:(SInt64) value {
+  result.hasUuid = YES;
+  result.uuid = value;
+  return self;
+}
+- (CSHelloGameH5Builder*) clearUuid {
+  result.hasUuid = NO;
+  result.uuid = 0L;
+  return self;
+}
+- (BOOL) hasLGameRoomId {
+  return result.hasLGameRoomId;
+}
+- (SInt64) lGameRoomId {
+  return result.lGameRoomId;
+}
+- (CSHelloGameH5Builder*) setLGameRoomId:(SInt64) value {
+  result.hasLGameRoomId = YES;
+  result.lGameRoomId = value;
+  return self;
+}
+- (CSHelloGameH5Builder*) clearLGameRoomId {
+  result.hasLGameRoomId = NO;
+  result.lGameRoomId = 0L;
+  return self;
+}
+@end
+
+@interface SCHelloGameH5Rsp ()
+@property ERROR_CODE_TYPE eErrCode;
+@end
+
+@implementation SCHelloGameH5Rsp
+
+- (BOOL) hasEErrCode {
+  return !!hasEErrCode_;
+}
+- (void) setHasEErrCode:(BOOL) value_ {
+  hasEErrCode_ = !!value_;
+}
+@synthesize eErrCode;
+- (id) init {
+  if ((self = [super init])) {
+    self.eErrCode = ERROR_CODE_TYPEErrorCodeTypeSuccess;
+  }
+  return self;
+}
+static SCHelloGameH5Rsp* defaultSCHelloGameH5RspInstance = nil;
++ (void) initialize {
+  if (self == [SCHelloGameH5Rsp class]) {
+    defaultSCHelloGameH5RspInstance = [[SCHelloGameH5Rsp alloc] init];
+  }
+}
++ (SCHelloGameH5Rsp*) defaultInstance {
+  return defaultSCHelloGameH5RspInstance;
+}
+- (SCHelloGameH5Rsp*) defaultInstance {
+  return defaultSCHelloGameH5RspInstance;
+}
+- (BOOL) isInitialized {
+  if (!self.hasEErrCode) {
+    return NO;
+  }
+  return YES;
+}
+- (void) writeToCodedOutputStream:(PBCodedOutputStream*) output {
+  if (self.hasEErrCode) {
+    [output writeEnum:1 value:self.eErrCode];
+  }
+  [self.unknownFields writeToCodedOutputStream:output];
+}
+- (SInt32) serializedSize {
+  __block SInt32 size_ = memoizedSerializedSize;
+  if (size_ != -1) {
+    return size_;
+  }
+
+  size_ = 0;
+  if (self.hasEErrCode) {
+    size_ += computeEnumSize(1, self.eErrCode);
+  }
+  size_ += self.unknownFields.serializedSize;
+  memoizedSerializedSize = size_;
+  return size_;
+}
++ (SCHelloGameH5Rsp*) parseFromData:(NSData*) data {
+  return (SCHelloGameH5Rsp*)[[[SCHelloGameH5Rsp builder] mergeFromData:data] build];
+}
++ (SCHelloGameH5Rsp*) parseFromData:(NSData*) data extensionRegistry:(PBExtensionRegistry*) extensionRegistry {
+  return (SCHelloGameH5Rsp*)[[[SCHelloGameH5Rsp builder] mergeFromData:data extensionRegistry:extensionRegistry] build];
+}
++ (SCHelloGameH5Rsp*) parseFromInputStream:(NSInputStream*) input {
+  return (SCHelloGameH5Rsp*)[[[SCHelloGameH5Rsp builder] mergeFromInputStream:input] build];
+}
++ (SCHelloGameH5Rsp*) parseFromInputStream:(NSInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry {
+  return (SCHelloGameH5Rsp*)[[[SCHelloGameH5Rsp builder] mergeFromInputStream:input extensionRegistry:extensionRegistry] build];
+}
++ (SCHelloGameH5Rsp*) parseFromCodedInputStream:(PBCodedInputStream*) input {
+  return (SCHelloGameH5Rsp*)[[[SCHelloGameH5Rsp builder] mergeFromCodedInputStream:input] build];
+}
++ (SCHelloGameH5Rsp*) parseFromCodedInputStream:(PBCodedInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry {
+  return (SCHelloGameH5Rsp*)[[[SCHelloGameH5Rsp builder] mergeFromCodedInputStream:input extensionRegistry:extensionRegistry] build];
+}
++ (SCHelloGameH5RspBuilder*) builder {
+  return [[SCHelloGameH5RspBuilder alloc] init];
+}
++ (SCHelloGameH5RspBuilder*) builderWithPrototype:(SCHelloGameH5Rsp*) prototype {
+  return [[SCHelloGameH5Rsp builder] mergeFrom:prototype];
+}
+- (SCHelloGameH5RspBuilder*) builder {
+  return [SCHelloGameH5Rsp builder];
+}
+- (SCHelloGameH5RspBuilder*) toBuilder {
+  return [SCHelloGameH5Rsp builderWithPrototype:self];
+}
+- (void) writeDescriptionTo:(NSMutableString*) output withIndent:(NSString*) indent {
+  if (self.hasEErrCode) {
+    [output appendFormat:@"%@%@: %d\n", indent, @"eErrCode", self.eErrCode];
+  }
+  [self.unknownFields writeDescriptionTo:output withIndent:indent];
+}
+- (BOOL) isEqual:(id)other {
+  if (other == self) {
+    return YES;
+  }
+  if (![other isKindOfClass:[SCHelloGameH5Rsp class]]) {
+    return NO;
+  }
+  SCHelloGameH5Rsp *otherMessage = other;
+  return
+      self.hasEErrCode == otherMessage.hasEErrCode &&
+      (!self.hasEErrCode || self.eErrCode == otherMessage.eErrCode) &&
+      (self.unknownFields == otherMessage.unknownFields || (self.unknownFields != nil && [self.unknownFields isEqual:otherMessage.unknownFields]));
+}
+- (NSUInteger) hash {
+  __block NSUInteger hashCode = 7;
+  if (self.hasEErrCode) {
+    hashCode = hashCode * 31 + self.eErrCode;
+  }
+  hashCode = hashCode * 31 + [self.unknownFields hash];
+  return hashCode;
+}
+@end
+
+@interface SCHelloGameH5RspBuilder()
+@property (strong) SCHelloGameH5Rsp* result;
+@end
+
+@implementation SCHelloGameH5RspBuilder
+@synthesize result;
+- (id) init {
+  if ((self = [super init])) {
+    self.result = [[SCHelloGameH5Rsp alloc] init];
+  }
+  return self;
+}
+- (PBGeneratedMessage*) internalGetResult {
+  return result;
+}
+- (SCHelloGameH5RspBuilder*) clear {
+  self.result = [[SCHelloGameH5Rsp alloc] init];
+  return self;
+}
+- (SCHelloGameH5RspBuilder*) clone {
+  return [SCHelloGameH5Rsp builderWithPrototype:result];
+}
+- (SCHelloGameH5Rsp*) defaultInstance {
+  return [SCHelloGameH5Rsp defaultInstance];
+}
+- (SCHelloGameH5Rsp*) build {
+  [self checkInitialized];
+  return [self buildPartial];
+}
+- (SCHelloGameH5Rsp*) buildPartial {
+  SCHelloGameH5Rsp* returnMe = result;
+  self.result = nil;
+  return returnMe;
+}
+- (SCHelloGameH5RspBuilder*) mergeFrom:(SCHelloGameH5Rsp*) other {
+  if (other == [SCHelloGameH5Rsp defaultInstance]) {
+    return self;
+  }
+  if (other.hasEErrCode) {
+    [self setEErrCode:other.eErrCode];
+  }
+  [self mergeUnknownFields:other.unknownFields];
+  return self;
+}
+- (SCHelloGameH5RspBuilder*) mergeFromCodedInputStream:(PBCodedInputStream*) input {
+  return [self mergeFromCodedInputStream:input extensionRegistry:[PBExtensionRegistry emptyRegistry]];
+}
+- (SCHelloGameH5RspBuilder*) mergeFromCodedInputStream:(PBCodedInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry {
+  PBUnknownFieldSetBuilder* unknownFields = [PBUnknownFieldSet builderWithUnknownFields:self.unknownFields];
+  while (YES) {
+    SInt32 tag = [input readTag];
+    switch (tag) {
+      case 0:
+        [self setUnknownFields:[unknownFields build]];
+        return self;
+      default: {
+        if (![self parseUnknownField:input unknownFields:unknownFields extensionRegistry:extensionRegistry tag:tag]) {
+          [self setUnknownFields:[unknownFields build]];
+          return self;
+        }
+        break;
+      }
+      case 8: {
+        ERROR_CODE_TYPE value = (ERROR_CODE_TYPE)[input readEnum];
+        if (ERROR_CODE_TYPEIsValidValue(value)) {
+          [self setEErrCode:value];
+        } else {
+          [unknownFields mergeVarintField:1 value:value];
+        }
+        break;
+      }
+    }
+  }
+}
+- (BOOL) hasEErrCode {
+  return result.hasEErrCode;
+}
+- (ERROR_CODE_TYPE) eErrCode {
+  return result.eErrCode;
+}
+- (SCHelloGameH5RspBuilder*) setEErrCode:(ERROR_CODE_TYPE) value {
+  result.hasEErrCode = YES;
+  result.eErrCode = value;
+  return self;
+}
+- (SCHelloGameH5RspBuilder*) clearEErrCode {
+  result.hasEErrCode = NO;
+  result.eErrCode = ERROR_CODE_TYPEErrorCodeTypeSuccess;
+  return self;
+}
+@end
+
 
 // @@protoc_insertion_point(global_scope)

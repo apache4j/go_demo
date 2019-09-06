@@ -456,6 +456,12 @@ BOOL TEXAS_CMDIsValidValue(TEXAS_CMD value) {
     case TEXAS_CMDCmdCsregetCommonVerifyCode:
     case TEXAS_CMDCmdCsgetUserStrId:
     case TEXAS_CMDCmdScpushVoicePrintVerification:
+    case TEXAS_CMDCmdCsenterGameRoomH5:
+    case TEXAS_CMDCmdCsshowCardsH5:
+    case TEXAS_CMDCmdCsgetGameRoomInfoByRoomIdh5:
+    case TEXAS_CMDCmdCscreateGameRoomH5:
+    case TEXAS_CMDCmdCscreateQuickGameRoomH5:
+    case TEXAS_CMDCmdCshelloGameH5:
     case TEXAS_CMDCmdScregisterRsp:
     case TEXAS_CMDCmdScuploadPhoneNumberRsp:
     case TEXAS_CMDCmdScuploadVerifyCodeRsp:
@@ -889,6 +895,12 @@ BOOL TEXAS_CMDIsValidValue(TEXAS_CMD value) {
     case TEXAS_CMDCmdScregetCommonVerifyCodeRsp:
     case TEXAS_CMDCmdScgetUserStrIdrsp:
     case TEXAS_CMDCmdCspushVoicePrintVerificationRsp:
+    case TEXAS_CMDCmdScenterGameRoomH5Rsp:
+    case TEXAS_CMDCmdScshowCardsH5Rsp:
+    case TEXAS_CMDCmdScgetGameRoomInfoByRoomIdh5Rsp:
+    case TEXAS_CMDCmdSccreateGameRoomH5Rsp:
+    case TEXAS_CMDCmdSccreateQuickGameRoomH5Rsp:
+    case TEXAS_CMDCmdSchelloGameH5Rsp:
     case TEXAS_CMDCmdCsminiGameStart:
     case TEXAS_CMDCmdCsminiGameChange:
     case TEXAS_CMDCmdCsminiGameDouble:
