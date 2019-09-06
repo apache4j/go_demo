@@ -1419,8 +1419,10 @@ message LoginTokenCMSInfo{
 }
 //更新User限制token
 message UpdateUserLimtTokenCMSRequest{
-     required int64 uuid = 1;
-     repeated LoginTokenCMSInfo vTokenInfos =2 ;
+     required int64 luuid = 1;
+     required int64 loperator =2;
+     required int64  lClubId = 3;
+     repeated LoginTokenCMSInfo vTokenInfos =4 ;
 }
 message UpdateUserLimtTokenCMSResponse{
      required int32 iErrorCode = 1;                                          //成功码   
