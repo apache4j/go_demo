@@ -2692,3 +2692,67 @@ message CSPushVoicePrintVerificationRsp{
     required ERROR_CODE_TYPE eErrCode = 1;
 }
 
+/////////////////////////////////////////////////////////////////////////////////////////////////////
+//H5相关预研
+/////////////////////////////////////////////////////////////////////////////////////////////////////
+
+message CSEnterGameRoomH5{
+    required int64 uuid=1;                                          //用户的uuid
+    required int64 lGameRoomID=2;                                   //牌局的id
+    optional int64 lClubID=3;                                       //俱乐部id
+    optional string sClubName=4;                                    //俱乐部名称
+}
+message SCEnterGameRoomH5Rsp{
+    required ERROR_CODE_TYPE eErrCode = 1;                          //命令是否成功 0 成功 1 不成功
+    optional GameRoomInfo stGameRoomInfo=2;                         //牌局信息
+    optional int64 lGameRoomID=3;                                   //牌局的id
+    optional int64 lClubID=4;                                       //俱乐部id
+    optional string sClubName=5;                                    //俱乐部名称
+    optional string sCryptCode=6;                                   //如果是快速局的话，则为快速码
+};
+
+message CSShowCardsH5{
+    required int64 uuid=1;
+    required int64 lGameRoomID=2;
+    optional int64 lGameID = 3;
+    optional int32 bShowCardOne = 4;
+    optional int32 bShowCardTwo = 5;
+    optional int32 bShowCardThree = 6;
+    optional int32 bShowCardFour = 7;
+    optional int32 bShowCardFive = 8;
+}
+message SCShowCardH5Rsp{
+    required ERROR_CODE_TYPE eErrCode = 1;                                  //0成功，1失败
+    optional GameRoomInfo stGameRoomInfo=2;                                 //牌局信息
+    optional int64 lGameRoomID=3;                                           //牌局的id
+};
+
+message CSGetGameRoomInfoByRoomIDH5{
+    required int64 lRoomID=1;                                           //用户的uuid
+    optional int64 uuid=2;                                              //用户的uuid
+}
+message SCGetGameRoomInfoByRoomIDH5Rsp{
+    required ERROR_CODE_TYPE eErrCode = 1;                              //命令是否成功 0 成功 1 不成功
+    optional GameRoomInfo stGameRoomInfo=2;                             //聊天室信息
+    optional int64 lGameRoomID=3;                                       //牌局的id
+};
+
+message CSCreateGameRoomH5{
+}
+message SCCreateGameRoomH5Rsp{ 
+}
+
+message CSCreateQuickGameRoomH5{ 
+}
+message SCCreateQuickGameRoomH5Rsp{ 
+}
+
+message CSHelloGameH5{
+    required int64 uuid=1;
+    required int64 lGameRoomID=2;
+}
+message SCHelloGameH5Rsp{
+    required ERROR_CODE_TYPE eErrCode = 1;                              //命令是否成功 0 成功 1 不成功
+}
+
+

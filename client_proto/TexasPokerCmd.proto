@@ -455,6 +455,14 @@ enum TEXAS_CMD{
     Cmd_CSGetUserStrID = 452;                           //拉取用户StrID
     Cmd_SCPushVoicePrintVerification = 453;             //声纹验证push
 
+    //H5客户端预研   预留一部分数字给主线
+    Cmd_CSEnterGameRoomH5 = 470;                        //H5客户端 加入游戏房间
+    Cmd_CSShowCardsH5 = 471;                            //H5客户端 显示手牌
+    Cmd_CSGetGameRoomInfoByRoomIDH5 = 472;              //H5客户端 获取房间信息
+    Cmd_CSCreateGameRoomH5 = 473;                       //H5客户端 创建游戏房间
+    Cmd_CSCreateQuickGameRoomH5 = 474;                  //H5客户端 创建快速局
+    Cmd_CSHelloGameH5 = 475;              
+
 
 
     Cmd_SCRegisterRsp = 1001;			                //用户注册返回包
@@ -899,6 +907,14 @@ enum TEXAS_CMD{
     Cmd_SCRegetCommonVerifyCodeRsp = 10451;
     Cmd_SCGetUserStrIDRsp = 10452;                           //拉取用户StrID
     Cmd_CSPushVoicePrintVerificationRsp = 10453;
+
+    //H5客户端预研   预留一部分数字给主线
+    Cmd_SCEnterGameRoomH5Rsp = 10470;                        //H5客户端 加入游戏房间
+    Cmd_SCShowCardsH5Rsp = 10471;                              //H5客户端 显示手牌
+    Cmd_SCGetGameRoomInfoByRoomIDH5Rsp = 10472;              //H5客户端 获取房间信息
+    Cmd_SCCreateGameRoomH5Rsp = 10473;                       //H5客户端 创建游戏房间
+    Cmd_SCCreateQuickGameRoomH5Rsp = 10474;                  //H5客户端 创建快速局
+    Cmd_SCHelloGameH5Rsp = 10475;    
 
 
     //小游戏
