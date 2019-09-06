@@ -751,11 +751,11 @@ message LoginTokenInfo{
 
 }
 //更新User限制token
-message UpdateUserLimtTokenRequest{
+message UpdateUserLimitTokenRequest{
      required int64 uuid = 1;
      repeated LoginTokenInfo vTokenInfos =2 ;
 }
-message UpdateUserLimtTokenResponse{
+message UpdateUserLimitTokenResponse{
      required int32 iErrorCode = 1;                                          //成功码   
 }
 
@@ -885,7 +885,7 @@ service UserService {
     rpc setUserSecurityCode(SetUserSecurityCodeRequest) returns(SetUserSecurityCodeResponse);
     rpc getUserSecurityCode(GetUserSecurityCodeRequest) returns(GetUserSecurityCodeResponse);
 
-    rpc updateUserLimtToken(UpdateUserLimtTokenRequest) returns(UpdateUserLimtTokenResponse);
+    rpc updateUserLimitToken(UpdateUserLimitTokenRequest) returns(UpdateUserLimitTokenResponse);
     rpc setLastUserLoginToken(SetLastUserLoginTokenRequest) returns(SetLastUserLoginTokenResponse);
     rpc checkUserLimtToken(CheckUserLimtTokenRequest) returns(CheckUserLimtTokenResponse);
 
