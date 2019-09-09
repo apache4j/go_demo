@@ -1285,11 +1285,11 @@ static CSCancelRegisterVoice* defaultCSCancelRegisterVoiceInstance = nil;
 }
 @end
 
-@interface SCCancelRegisterVoice ()
+@interface SCCancelRegisterVoiceRsp ()
 @property ERROR_CODE_TYPE eErrCode;
 @end
 
-@implementation SCCancelRegisterVoice
+@implementation SCCancelRegisterVoiceRsp
 
 - (BOOL) hasEErrCode {
   return !!hasEErrCode_;
@@ -1304,17 +1304,17 @@ static CSCancelRegisterVoice* defaultCSCancelRegisterVoiceInstance = nil;
   }
   return self;
 }
-static SCCancelRegisterVoice* defaultSCCancelRegisterVoiceInstance = nil;
+static SCCancelRegisterVoiceRsp* defaultSCCancelRegisterVoiceRspInstance = nil;
 + (void) initialize {
-  if (self == [SCCancelRegisterVoice class]) {
-    defaultSCCancelRegisterVoiceInstance = [[SCCancelRegisterVoice alloc] init];
+  if (self == [SCCancelRegisterVoiceRsp class]) {
+    defaultSCCancelRegisterVoiceRspInstance = [[SCCancelRegisterVoiceRsp alloc] init];
   }
 }
-+ (SCCancelRegisterVoice*) defaultInstance {
-  return defaultSCCancelRegisterVoiceInstance;
++ (SCCancelRegisterVoiceRsp*) defaultInstance {
+  return defaultSCCancelRegisterVoiceRspInstance;
 }
-- (SCCancelRegisterVoice*) defaultInstance {
-  return defaultSCCancelRegisterVoiceInstance;
+- (SCCancelRegisterVoiceRsp*) defaultInstance {
+  return defaultSCCancelRegisterVoiceRspInstance;
 }
 - (BOOL) isInitialized {
   if (!self.hasEErrCode) {
@@ -1342,35 +1342,35 @@ static SCCancelRegisterVoice* defaultSCCancelRegisterVoiceInstance = nil;
   memoizedSerializedSize = size_;
   return size_;
 }
-+ (SCCancelRegisterVoice*) parseFromData:(NSData*) data {
-  return (SCCancelRegisterVoice*)[[[SCCancelRegisterVoice builder] mergeFromData:data] build];
++ (SCCancelRegisterVoiceRsp*) parseFromData:(NSData*) data {
+  return (SCCancelRegisterVoiceRsp*)[[[SCCancelRegisterVoiceRsp builder] mergeFromData:data] build];
 }
-+ (SCCancelRegisterVoice*) parseFromData:(NSData*) data extensionRegistry:(PBExtensionRegistry*) extensionRegistry {
-  return (SCCancelRegisterVoice*)[[[SCCancelRegisterVoice builder] mergeFromData:data extensionRegistry:extensionRegistry] build];
++ (SCCancelRegisterVoiceRsp*) parseFromData:(NSData*) data extensionRegistry:(PBExtensionRegistry*) extensionRegistry {
+  return (SCCancelRegisterVoiceRsp*)[[[SCCancelRegisterVoiceRsp builder] mergeFromData:data extensionRegistry:extensionRegistry] build];
 }
-+ (SCCancelRegisterVoice*) parseFromInputStream:(NSInputStream*) input {
-  return (SCCancelRegisterVoice*)[[[SCCancelRegisterVoice builder] mergeFromInputStream:input] build];
++ (SCCancelRegisterVoiceRsp*) parseFromInputStream:(NSInputStream*) input {
+  return (SCCancelRegisterVoiceRsp*)[[[SCCancelRegisterVoiceRsp builder] mergeFromInputStream:input] build];
 }
-+ (SCCancelRegisterVoice*) parseFromInputStream:(NSInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry {
-  return (SCCancelRegisterVoice*)[[[SCCancelRegisterVoice builder] mergeFromInputStream:input extensionRegistry:extensionRegistry] build];
++ (SCCancelRegisterVoiceRsp*) parseFromInputStream:(NSInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry {
+  return (SCCancelRegisterVoiceRsp*)[[[SCCancelRegisterVoiceRsp builder] mergeFromInputStream:input extensionRegistry:extensionRegistry] build];
 }
-+ (SCCancelRegisterVoice*) parseFromCodedInputStream:(PBCodedInputStream*) input {
-  return (SCCancelRegisterVoice*)[[[SCCancelRegisterVoice builder] mergeFromCodedInputStream:input] build];
++ (SCCancelRegisterVoiceRsp*) parseFromCodedInputStream:(PBCodedInputStream*) input {
+  return (SCCancelRegisterVoiceRsp*)[[[SCCancelRegisterVoiceRsp builder] mergeFromCodedInputStream:input] build];
 }
-+ (SCCancelRegisterVoice*) parseFromCodedInputStream:(PBCodedInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry {
-  return (SCCancelRegisterVoice*)[[[SCCancelRegisterVoice builder] mergeFromCodedInputStream:input extensionRegistry:extensionRegistry] build];
++ (SCCancelRegisterVoiceRsp*) parseFromCodedInputStream:(PBCodedInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry {
+  return (SCCancelRegisterVoiceRsp*)[[[SCCancelRegisterVoiceRsp builder] mergeFromCodedInputStream:input extensionRegistry:extensionRegistry] build];
 }
-+ (SCCancelRegisterVoiceBuilder*) builder {
-  return [[SCCancelRegisterVoiceBuilder alloc] init];
++ (SCCancelRegisterVoiceRspBuilder*) builder {
+  return [[SCCancelRegisterVoiceRspBuilder alloc] init];
 }
-+ (SCCancelRegisterVoiceBuilder*) builderWithPrototype:(SCCancelRegisterVoice*) prototype {
-  return [[SCCancelRegisterVoice builder] mergeFrom:prototype];
++ (SCCancelRegisterVoiceRspBuilder*) builderWithPrototype:(SCCancelRegisterVoiceRsp*) prototype {
+  return [[SCCancelRegisterVoiceRsp builder] mergeFrom:prototype];
 }
-- (SCCancelRegisterVoiceBuilder*) builder {
-  return [SCCancelRegisterVoice builder];
+- (SCCancelRegisterVoiceRspBuilder*) builder {
+  return [SCCancelRegisterVoiceRsp builder];
 }
-- (SCCancelRegisterVoiceBuilder*) toBuilder {
-  return [SCCancelRegisterVoice builderWithPrototype:self];
+- (SCCancelRegisterVoiceRspBuilder*) toBuilder {
+  return [SCCancelRegisterVoiceRsp builderWithPrototype:self];
 }
 - (void) writeDescriptionTo:(NSMutableString*) output withIndent:(NSString*) indent {
   if (self.hasEErrCode) {
@@ -1382,10 +1382,10 @@ static SCCancelRegisterVoice* defaultSCCancelRegisterVoiceInstance = nil;
   if (other == self) {
     return YES;
   }
-  if (![other isKindOfClass:[SCCancelRegisterVoice class]]) {
+  if (![other isKindOfClass:[SCCancelRegisterVoiceRsp class]]) {
     return NO;
   }
-  SCCancelRegisterVoice *otherMessage = other;
+  SCCancelRegisterVoiceRsp *otherMessage = other;
   return
       self.hasEErrCode == otherMessage.hasEErrCode &&
       (!self.hasEErrCode || self.eErrCode == otherMessage.eErrCode) &&
@@ -1401,42 +1401,42 @@ static SCCancelRegisterVoice* defaultSCCancelRegisterVoiceInstance = nil;
 }
 @end
 
-@interface SCCancelRegisterVoiceBuilder()
-@property (strong) SCCancelRegisterVoice* result;
+@interface SCCancelRegisterVoiceRspBuilder()
+@property (strong) SCCancelRegisterVoiceRsp* result;
 @end
 
-@implementation SCCancelRegisterVoiceBuilder
+@implementation SCCancelRegisterVoiceRspBuilder
 @synthesize result;
 - (id) init {
   if ((self = [super init])) {
-    self.result = [[SCCancelRegisterVoice alloc] init];
+    self.result = [[SCCancelRegisterVoiceRsp alloc] init];
   }
   return self;
 }
 - (PBGeneratedMessage*) internalGetResult {
   return result;
 }
-- (SCCancelRegisterVoiceBuilder*) clear {
-  self.result = [[SCCancelRegisterVoice alloc] init];
+- (SCCancelRegisterVoiceRspBuilder*) clear {
+  self.result = [[SCCancelRegisterVoiceRsp alloc] init];
   return self;
 }
-- (SCCancelRegisterVoiceBuilder*) clone {
-  return [SCCancelRegisterVoice builderWithPrototype:result];
+- (SCCancelRegisterVoiceRspBuilder*) clone {
+  return [SCCancelRegisterVoiceRsp builderWithPrototype:result];
 }
-- (SCCancelRegisterVoice*) defaultInstance {
-  return [SCCancelRegisterVoice defaultInstance];
+- (SCCancelRegisterVoiceRsp*) defaultInstance {
+  return [SCCancelRegisterVoiceRsp defaultInstance];
 }
-- (SCCancelRegisterVoice*) build {
+- (SCCancelRegisterVoiceRsp*) build {
   [self checkInitialized];
   return [self buildPartial];
 }
-- (SCCancelRegisterVoice*) buildPartial {
-  SCCancelRegisterVoice* returnMe = result;
+- (SCCancelRegisterVoiceRsp*) buildPartial {
+  SCCancelRegisterVoiceRsp* returnMe = result;
   self.result = nil;
   return returnMe;
 }
-- (SCCancelRegisterVoiceBuilder*) mergeFrom:(SCCancelRegisterVoice*) other {
-  if (other == [SCCancelRegisterVoice defaultInstance]) {
+- (SCCancelRegisterVoiceRspBuilder*) mergeFrom:(SCCancelRegisterVoiceRsp*) other {
+  if (other == [SCCancelRegisterVoiceRsp defaultInstance]) {
     return self;
   }
   if (other.hasEErrCode) {
@@ -1445,10 +1445,10 @@ static SCCancelRegisterVoice* defaultSCCancelRegisterVoiceInstance = nil;
   [self mergeUnknownFields:other.unknownFields];
   return self;
 }
-- (SCCancelRegisterVoiceBuilder*) mergeFromCodedInputStream:(PBCodedInputStream*) input {
+- (SCCancelRegisterVoiceRspBuilder*) mergeFromCodedInputStream:(PBCodedInputStream*) input {
   return [self mergeFromCodedInputStream:input extensionRegistry:[PBExtensionRegistry emptyRegistry]];
 }
-- (SCCancelRegisterVoiceBuilder*) mergeFromCodedInputStream:(PBCodedInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry {
+- (SCCancelRegisterVoiceRspBuilder*) mergeFromCodedInputStream:(PBCodedInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry {
   PBUnknownFieldSetBuilder* unknownFields = [PBUnknownFieldSet builderWithUnknownFields:self.unknownFields];
   while (YES) {
     SInt32 tag = [input readTag];
@@ -1481,12 +1481,12 @@ static SCCancelRegisterVoice* defaultSCCancelRegisterVoiceInstance = nil;
 - (ERROR_CODE_TYPE) eErrCode {
   return result.eErrCode;
 }
-- (SCCancelRegisterVoiceBuilder*) setEErrCode:(ERROR_CODE_TYPE) value {
+- (SCCancelRegisterVoiceRspBuilder*) setEErrCode:(ERROR_CODE_TYPE) value {
   result.hasEErrCode = YES;
   result.eErrCode = value;
   return self;
 }
-- (SCCancelRegisterVoiceBuilder*) clearEErrCode {
+- (SCCancelRegisterVoiceRspBuilder*) clearEErrCode {
   result.hasEErrCode = NO;
   result.eErrCode = ERROR_CODE_TYPEErrorCodeTypeSuccess;
   return self;
@@ -2291,11 +2291,11 @@ static CSCancelUploadVoice* defaultCSCancelUploadVoiceInstance = nil;
 }
 @end
 
-@interface SCCancelUploadVoice ()
+@interface SCCancelUploadVoiceRsp ()
 @property ERROR_CODE_TYPE eErrCode;
 @end
 
-@implementation SCCancelUploadVoice
+@implementation SCCancelUploadVoiceRsp
 
 - (BOOL) hasEErrCode {
   return !!hasEErrCode_;
@@ -2310,17 +2310,17 @@ static CSCancelUploadVoice* defaultCSCancelUploadVoiceInstance = nil;
   }
   return self;
 }
-static SCCancelUploadVoice* defaultSCCancelUploadVoiceInstance = nil;
+static SCCancelUploadVoiceRsp* defaultSCCancelUploadVoiceRspInstance = nil;
 + (void) initialize {
-  if (self == [SCCancelUploadVoice class]) {
-    defaultSCCancelUploadVoiceInstance = [[SCCancelUploadVoice alloc] init];
+  if (self == [SCCancelUploadVoiceRsp class]) {
+    defaultSCCancelUploadVoiceRspInstance = [[SCCancelUploadVoiceRsp alloc] init];
   }
 }
-+ (SCCancelUploadVoice*) defaultInstance {
-  return defaultSCCancelUploadVoiceInstance;
++ (SCCancelUploadVoiceRsp*) defaultInstance {
+  return defaultSCCancelUploadVoiceRspInstance;
 }
-- (SCCancelUploadVoice*) defaultInstance {
-  return defaultSCCancelUploadVoiceInstance;
+- (SCCancelUploadVoiceRsp*) defaultInstance {
+  return defaultSCCancelUploadVoiceRspInstance;
 }
 - (BOOL) isInitialized {
   if (!self.hasEErrCode) {
@@ -2348,35 +2348,35 @@ static SCCancelUploadVoice* defaultSCCancelUploadVoiceInstance = nil;
   memoizedSerializedSize = size_;
   return size_;
 }
-+ (SCCancelUploadVoice*) parseFromData:(NSData*) data {
-  return (SCCancelUploadVoice*)[[[SCCancelUploadVoice builder] mergeFromData:data] build];
++ (SCCancelUploadVoiceRsp*) parseFromData:(NSData*) data {
+  return (SCCancelUploadVoiceRsp*)[[[SCCancelUploadVoiceRsp builder] mergeFromData:data] build];
 }
-+ (SCCancelUploadVoice*) parseFromData:(NSData*) data extensionRegistry:(PBExtensionRegistry*) extensionRegistry {
-  return (SCCancelUploadVoice*)[[[SCCancelUploadVoice builder] mergeFromData:data extensionRegistry:extensionRegistry] build];
++ (SCCancelUploadVoiceRsp*) parseFromData:(NSData*) data extensionRegistry:(PBExtensionRegistry*) extensionRegistry {
+  return (SCCancelUploadVoiceRsp*)[[[SCCancelUploadVoiceRsp builder] mergeFromData:data extensionRegistry:extensionRegistry] build];
 }
-+ (SCCancelUploadVoice*) parseFromInputStream:(NSInputStream*) input {
-  return (SCCancelUploadVoice*)[[[SCCancelUploadVoice builder] mergeFromInputStream:input] build];
++ (SCCancelUploadVoiceRsp*) parseFromInputStream:(NSInputStream*) input {
+  return (SCCancelUploadVoiceRsp*)[[[SCCancelUploadVoiceRsp builder] mergeFromInputStream:input] build];
 }
-+ (SCCancelUploadVoice*) parseFromInputStream:(NSInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry {
-  return (SCCancelUploadVoice*)[[[SCCancelUploadVoice builder] mergeFromInputStream:input extensionRegistry:extensionRegistry] build];
++ (SCCancelUploadVoiceRsp*) parseFromInputStream:(NSInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry {
+  return (SCCancelUploadVoiceRsp*)[[[SCCancelUploadVoiceRsp builder] mergeFromInputStream:input extensionRegistry:extensionRegistry] build];
 }
-+ (SCCancelUploadVoice*) parseFromCodedInputStream:(PBCodedInputStream*) input {
-  return (SCCancelUploadVoice*)[[[SCCancelUploadVoice builder] mergeFromCodedInputStream:input] build];
++ (SCCancelUploadVoiceRsp*) parseFromCodedInputStream:(PBCodedInputStream*) input {
+  return (SCCancelUploadVoiceRsp*)[[[SCCancelUploadVoiceRsp builder] mergeFromCodedInputStream:input] build];
 }
-+ (SCCancelUploadVoice*) parseFromCodedInputStream:(PBCodedInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry {
-  return (SCCancelUploadVoice*)[[[SCCancelUploadVoice builder] mergeFromCodedInputStream:input extensionRegistry:extensionRegistry] build];
++ (SCCancelUploadVoiceRsp*) parseFromCodedInputStream:(PBCodedInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry {
+  return (SCCancelUploadVoiceRsp*)[[[SCCancelUploadVoiceRsp builder] mergeFromCodedInputStream:input extensionRegistry:extensionRegistry] build];
 }
-+ (SCCancelUploadVoiceBuilder*) builder {
-  return [[SCCancelUploadVoiceBuilder alloc] init];
++ (SCCancelUploadVoiceRspBuilder*) builder {
+  return [[SCCancelUploadVoiceRspBuilder alloc] init];
 }
-+ (SCCancelUploadVoiceBuilder*) builderWithPrototype:(SCCancelUploadVoice*) prototype {
-  return [[SCCancelUploadVoice builder] mergeFrom:prototype];
++ (SCCancelUploadVoiceRspBuilder*) builderWithPrototype:(SCCancelUploadVoiceRsp*) prototype {
+  return [[SCCancelUploadVoiceRsp builder] mergeFrom:prototype];
 }
-- (SCCancelUploadVoiceBuilder*) builder {
-  return [SCCancelUploadVoice builder];
+- (SCCancelUploadVoiceRspBuilder*) builder {
+  return [SCCancelUploadVoiceRsp builder];
 }
-- (SCCancelUploadVoiceBuilder*) toBuilder {
-  return [SCCancelUploadVoice builderWithPrototype:self];
+- (SCCancelUploadVoiceRspBuilder*) toBuilder {
+  return [SCCancelUploadVoiceRsp builderWithPrototype:self];
 }
 - (void) writeDescriptionTo:(NSMutableString*) output withIndent:(NSString*) indent {
   if (self.hasEErrCode) {
@@ -2388,10 +2388,10 @@ static SCCancelUploadVoice* defaultSCCancelUploadVoiceInstance = nil;
   if (other == self) {
     return YES;
   }
-  if (![other isKindOfClass:[SCCancelUploadVoice class]]) {
+  if (![other isKindOfClass:[SCCancelUploadVoiceRsp class]]) {
     return NO;
   }
-  SCCancelUploadVoice *otherMessage = other;
+  SCCancelUploadVoiceRsp *otherMessage = other;
   return
       self.hasEErrCode == otherMessage.hasEErrCode &&
       (!self.hasEErrCode || self.eErrCode == otherMessage.eErrCode) &&
@@ -2407,42 +2407,42 @@ static SCCancelUploadVoice* defaultSCCancelUploadVoiceInstance = nil;
 }
 @end
 
-@interface SCCancelUploadVoiceBuilder()
-@property (strong) SCCancelUploadVoice* result;
+@interface SCCancelUploadVoiceRspBuilder()
+@property (strong) SCCancelUploadVoiceRsp* result;
 @end
 
-@implementation SCCancelUploadVoiceBuilder
+@implementation SCCancelUploadVoiceRspBuilder
 @synthesize result;
 - (id) init {
   if ((self = [super init])) {
-    self.result = [[SCCancelUploadVoice alloc] init];
+    self.result = [[SCCancelUploadVoiceRsp alloc] init];
   }
   return self;
 }
 - (PBGeneratedMessage*) internalGetResult {
   return result;
 }
-- (SCCancelUploadVoiceBuilder*) clear {
-  self.result = [[SCCancelUploadVoice alloc] init];
+- (SCCancelUploadVoiceRspBuilder*) clear {
+  self.result = [[SCCancelUploadVoiceRsp alloc] init];
   return self;
 }
-- (SCCancelUploadVoiceBuilder*) clone {
-  return [SCCancelUploadVoice builderWithPrototype:result];
+- (SCCancelUploadVoiceRspBuilder*) clone {
+  return [SCCancelUploadVoiceRsp builderWithPrototype:result];
 }
-- (SCCancelUploadVoice*) defaultInstance {
-  return [SCCancelUploadVoice defaultInstance];
+- (SCCancelUploadVoiceRsp*) defaultInstance {
+  return [SCCancelUploadVoiceRsp defaultInstance];
 }
-- (SCCancelUploadVoice*) build {
+- (SCCancelUploadVoiceRsp*) build {
   [self checkInitialized];
   return [self buildPartial];
 }
-- (SCCancelUploadVoice*) buildPartial {
-  SCCancelUploadVoice* returnMe = result;
+- (SCCancelUploadVoiceRsp*) buildPartial {
+  SCCancelUploadVoiceRsp* returnMe = result;
   self.result = nil;
   return returnMe;
 }
-- (SCCancelUploadVoiceBuilder*) mergeFrom:(SCCancelUploadVoice*) other {
-  if (other == [SCCancelUploadVoice defaultInstance]) {
+- (SCCancelUploadVoiceRspBuilder*) mergeFrom:(SCCancelUploadVoiceRsp*) other {
+  if (other == [SCCancelUploadVoiceRsp defaultInstance]) {
     return self;
   }
   if (other.hasEErrCode) {
@@ -2451,10 +2451,10 @@ static SCCancelUploadVoice* defaultSCCancelUploadVoiceInstance = nil;
   [self mergeUnknownFields:other.unknownFields];
   return self;
 }
-- (SCCancelUploadVoiceBuilder*) mergeFromCodedInputStream:(PBCodedInputStream*) input {
+- (SCCancelUploadVoiceRspBuilder*) mergeFromCodedInputStream:(PBCodedInputStream*) input {
   return [self mergeFromCodedInputStream:input extensionRegistry:[PBExtensionRegistry emptyRegistry]];
 }
-- (SCCancelUploadVoiceBuilder*) mergeFromCodedInputStream:(PBCodedInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry {
+- (SCCancelUploadVoiceRspBuilder*) mergeFromCodedInputStream:(PBCodedInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry {
   PBUnknownFieldSetBuilder* unknownFields = [PBUnknownFieldSet builderWithUnknownFields:self.unknownFields];
   while (YES) {
     SInt32 tag = [input readTag];
@@ -2487,12 +2487,12 @@ static SCCancelUploadVoice* defaultSCCancelUploadVoiceInstance = nil;
 - (ERROR_CODE_TYPE) eErrCode {
   return result.eErrCode;
 }
-- (SCCancelUploadVoiceBuilder*) setEErrCode:(ERROR_CODE_TYPE) value {
+- (SCCancelUploadVoiceRspBuilder*) setEErrCode:(ERROR_CODE_TYPE) value {
   result.hasEErrCode = YES;
   result.eErrCode = value;
   return self;
 }
-- (SCCancelUploadVoiceBuilder*) clearEErrCode {
+- (SCCancelUploadVoiceRspBuilder*) clearEErrCode {
   result.hasEErrCode = NO;
   result.eErrCode = ERROR_CODE_TYPEErrorCodeTypeSuccess;
   return self;

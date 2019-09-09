@@ -462,6 +462,11 @@ BOOL TEXAS_CMDIsValidValue(TEXAS_CMD value) {
     case TEXAS_CMDCmdCscreateGameRoomH5:
     case TEXAS_CMDCmdCscreateQuickGameRoomH5:
     case TEXAS_CMDCmdCshelloGameH5:
+    case TEXAS_CMDCmdCsregisterVoice:
+    case TEXAS_CMDCmdCssetVoice:
+    case TEXAS_CMDCmdCscancelRegisterVoice:
+    case TEXAS_CMDCmdCsuploadVoice:
+    case TEXAS_CMDCmdCscancelUploadVoice:
     case TEXAS_CMDCmdScregisterRsp:
     case TEXAS_CMDCmdScuploadPhoneNumberRsp:
     case TEXAS_CMDCmdScuploadVerifyCodeRsp:
@@ -901,6 +906,11 @@ BOOL TEXAS_CMDIsValidValue(TEXAS_CMD value) {
     case TEXAS_CMDCmdSccreateGameRoomH5Rsp:
     case TEXAS_CMDCmdSccreateQuickGameRoomH5Rsp:
     case TEXAS_CMDCmdSchelloGameH5Rsp:
+    case TEXAS_CMDCmdScregisterVoiceRsp:
+    case TEXAS_CMDCmdScsetVoiceRsp:
+    case TEXAS_CMDCmdSccancelRegisterVoiceRsp:
+    case TEXAS_CMDCmdScuploadVoiceRsp:
+    case TEXAS_CMDCmdSccancelUploadVoiceRsp:
     case TEXAS_CMDCmdCsminiGameStart:
     case TEXAS_CMDCmdCsminiGameChange:
     case TEXAS_CMDCmdCsminiGameDouble:

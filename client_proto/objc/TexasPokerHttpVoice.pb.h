@@ -85,10 +85,10 @@
 @class PoolInfoBuilder;
 @class PoolWinner;
 @class PoolWinnerBuilder;
-@class SCCancelRegisterVoice;
-@class SCCancelRegisterVoiceBuilder;
-@class SCCancelUploadVoice;
-@class SCCancelUploadVoiceBuilder;
+@class SCCancelRegisterVoiceRsp;
+@class SCCancelRegisterVoiceRspBuilder;
+@class SCCancelUploadVoiceRsp;
+@class SCCancelUploadVoiceRspBuilder;
 @class SCRegisterVoiceRsp;
 @class SCRegisterVoiceRspBuilder;
 @class SCSetVoiceRsp;
@@ -416,7 +416,7 @@
 - (CSCancelRegisterVoiceBuilder*) clearUuid;
 @end
 
-@interface SCCancelRegisterVoice : PBGeneratedMessage {
+@interface SCCancelRegisterVoiceRsp : PBGeneratedMessage {
 @private
   BOOL hasEErrCode_:1;
   ERROR_CODE_TYPE eErrCode;
@@ -424,45 +424,45 @@
 - (BOOL) hasEErrCode;
 @property (readonly) ERROR_CODE_TYPE eErrCode;
 
-+ (SCCancelRegisterVoice*) defaultInstance;
-- (SCCancelRegisterVoice*) defaultInstance;
++ (SCCancelRegisterVoiceRsp*) defaultInstance;
+- (SCCancelRegisterVoiceRsp*) defaultInstance;
 
 - (BOOL) isInitialized;
 - (void) writeToCodedOutputStream:(PBCodedOutputStream*) output;
-- (SCCancelRegisterVoiceBuilder*) builder;
-+ (SCCancelRegisterVoiceBuilder*) builder;
-+ (SCCancelRegisterVoiceBuilder*) builderWithPrototype:(SCCancelRegisterVoice*) prototype;
-- (SCCancelRegisterVoiceBuilder*) toBuilder;
+- (SCCancelRegisterVoiceRspBuilder*) builder;
++ (SCCancelRegisterVoiceRspBuilder*) builder;
++ (SCCancelRegisterVoiceRspBuilder*) builderWithPrototype:(SCCancelRegisterVoiceRsp*) prototype;
+- (SCCancelRegisterVoiceRspBuilder*) toBuilder;
 
-+ (SCCancelRegisterVoice*) parseFromData:(NSData*) data;
-+ (SCCancelRegisterVoice*) parseFromData:(NSData*) data extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
-+ (SCCancelRegisterVoice*) parseFromInputStream:(NSInputStream*) input;
-+ (SCCancelRegisterVoice*) parseFromInputStream:(NSInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
-+ (SCCancelRegisterVoice*) parseFromCodedInputStream:(PBCodedInputStream*) input;
-+ (SCCancelRegisterVoice*) parseFromCodedInputStream:(PBCodedInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
++ (SCCancelRegisterVoiceRsp*) parseFromData:(NSData*) data;
++ (SCCancelRegisterVoiceRsp*) parseFromData:(NSData*) data extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
++ (SCCancelRegisterVoiceRsp*) parseFromInputStream:(NSInputStream*) input;
++ (SCCancelRegisterVoiceRsp*) parseFromInputStream:(NSInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
++ (SCCancelRegisterVoiceRsp*) parseFromCodedInputStream:(PBCodedInputStream*) input;
++ (SCCancelRegisterVoiceRsp*) parseFromCodedInputStream:(PBCodedInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
 @end
 
-@interface SCCancelRegisterVoiceBuilder : PBGeneratedMessageBuilder {
+@interface SCCancelRegisterVoiceRspBuilder : PBGeneratedMessageBuilder {
 @private
-  SCCancelRegisterVoice* result;
+  SCCancelRegisterVoiceRsp* result;
 }
 
-- (SCCancelRegisterVoice*) defaultInstance;
+- (SCCancelRegisterVoiceRsp*) defaultInstance;
 
-- (SCCancelRegisterVoiceBuilder*) clear;
-- (SCCancelRegisterVoiceBuilder*) clone;
+- (SCCancelRegisterVoiceRspBuilder*) clear;
+- (SCCancelRegisterVoiceRspBuilder*) clone;
 
-- (SCCancelRegisterVoice*) build;
-- (SCCancelRegisterVoice*) buildPartial;
+- (SCCancelRegisterVoiceRsp*) build;
+- (SCCancelRegisterVoiceRsp*) buildPartial;
 
-- (SCCancelRegisterVoiceBuilder*) mergeFrom:(SCCancelRegisterVoice*) other;
-- (SCCancelRegisterVoiceBuilder*) mergeFromCodedInputStream:(PBCodedInputStream*) input;
-- (SCCancelRegisterVoiceBuilder*) mergeFromCodedInputStream:(PBCodedInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
+- (SCCancelRegisterVoiceRspBuilder*) mergeFrom:(SCCancelRegisterVoiceRsp*) other;
+- (SCCancelRegisterVoiceRspBuilder*) mergeFromCodedInputStream:(PBCodedInputStream*) input;
+- (SCCancelRegisterVoiceRspBuilder*) mergeFromCodedInputStream:(PBCodedInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
 
 - (BOOL) hasEErrCode;
 - (ERROR_CODE_TYPE) eErrCode;
-- (SCCancelRegisterVoiceBuilder*) setEErrCode:(ERROR_CODE_TYPE) value;
-- (SCCancelRegisterVoiceBuilder*) clearEErrCode;
+- (SCCancelRegisterVoiceRspBuilder*) setEErrCode:(ERROR_CODE_TYPE) value;
+- (SCCancelRegisterVoiceRspBuilder*) clearEErrCode;
 @end
 
 @interface CSUploadVoice : PBGeneratedMessage {
@@ -648,7 +648,7 @@
 - (CSCancelUploadVoiceBuilder*) clearUuid;
 @end
 
-@interface SCCancelUploadVoice : PBGeneratedMessage {
+@interface SCCancelUploadVoiceRsp : PBGeneratedMessage {
 @private
   BOOL hasEErrCode_:1;
   ERROR_CODE_TYPE eErrCode;
@@ -656,45 +656,45 @@
 - (BOOL) hasEErrCode;
 @property (readonly) ERROR_CODE_TYPE eErrCode;
 
-+ (SCCancelUploadVoice*) defaultInstance;
-- (SCCancelUploadVoice*) defaultInstance;
++ (SCCancelUploadVoiceRsp*) defaultInstance;
+- (SCCancelUploadVoiceRsp*) defaultInstance;
 
 - (BOOL) isInitialized;
 - (void) writeToCodedOutputStream:(PBCodedOutputStream*) output;
-- (SCCancelUploadVoiceBuilder*) builder;
-+ (SCCancelUploadVoiceBuilder*) builder;
-+ (SCCancelUploadVoiceBuilder*) builderWithPrototype:(SCCancelUploadVoice*) prototype;
-- (SCCancelUploadVoiceBuilder*) toBuilder;
+- (SCCancelUploadVoiceRspBuilder*) builder;
++ (SCCancelUploadVoiceRspBuilder*) builder;
++ (SCCancelUploadVoiceRspBuilder*) builderWithPrototype:(SCCancelUploadVoiceRsp*) prototype;
+- (SCCancelUploadVoiceRspBuilder*) toBuilder;
 
-+ (SCCancelUploadVoice*) parseFromData:(NSData*) data;
-+ (SCCancelUploadVoice*) parseFromData:(NSData*) data extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
-+ (SCCancelUploadVoice*) parseFromInputStream:(NSInputStream*) input;
-+ (SCCancelUploadVoice*) parseFromInputStream:(NSInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
-+ (SCCancelUploadVoice*) parseFromCodedInputStream:(PBCodedInputStream*) input;
-+ (SCCancelUploadVoice*) parseFromCodedInputStream:(PBCodedInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
++ (SCCancelUploadVoiceRsp*) parseFromData:(NSData*) data;
++ (SCCancelUploadVoiceRsp*) parseFromData:(NSData*) data extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
++ (SCCancelUploadVoiceRsp*) parseFromInputStream:(NSInputStream*) input;
++ (SCCancelUploadVoiceRsp*) parseFromInputStream:(NSInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
++ (SCCancelUploadVoiceRsp*) parseFromCodedInputStream:(PBCodedInputStream*) input;
++ (SCCancelUploadVoiceRsp*) parseFromCodedInputStream:(PBCodedInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
 @end
 
-@interface SCCancelUploadVoiceBuilder : PBGeneratedMessageBuilder {
+@interface SCCancelUploadVoiceRspBuilder : PBGeneratedMessageBuilder {
 @private
-  SCCancelUploadVoice* result;
+  SCCancelUploadVoiceRsp* result;
 }
 
-- (SCCancelUploadVoice*) defaultInstance;
+- (SCCancelUploadVoiceRsp*) defaultInstance;
 
-- (SCCancelUploadVoiceBuilder*) clear;
-- (SCCancelUploadVoiceBuilder*) clone;
+- (SCCancelUploadVoiceRspBuilder*) clear;
+- (SCCancelUploadVoiceRspBuilder*) clone;
 
-- (SCCancelUploadVoice*) build;
-- (SCCancelUploadVoice*) buildPartial;
+- (SCCancelUploadVoiceRsp*) build;
+- (SCCancelUploadVoiceRsp*) buildPartial;
 
-- (SCCancelUploadVoiceBuilder*) mergeFrom:(SCCancelUploadVoice*) other;
-- (SCCancelUploadVoiceBuilder*) mergeFromCodedInputStream:(PBCodedInputStream*) input;
-- (SCCancelUploadVoiceBuilder*) mergeFromCodedInputStream:(PBCodedInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
+- (SCCancelUploadVoiceRspBuilder*) mergeFrom:(SCCancelUploadVoiceRsp*) other;
+- (SCCancelUploadVoiceRspBuilder*) mergeFromCodedInputStream:(PBCodedInputStream*) input;
+- (SCCancelUploadVoiceRspBuilder*) mergeFromCodedInputStream:(PBCodedInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
 
 - (BOOL) hasEErrCode;
 - (ERROR_CODE_TYPE) eErrCode;
-- (SCCancelUploadVoiceBuilder*) setEErrCode:(ERROR_CODE_TYPE) value;
-- (SCCancelUploadVoiceBuilder*) clearEErrCode;
+- (SCCancelUploadVoiceRspBuilder*) setEErrCode:(ERROR_CODE_TYPE) value;
+- (SCCancelUploadVoiceRspBuilder*) clearEErrCode;
 @end
 
 
