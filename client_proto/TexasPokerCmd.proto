@@ -464,6 +464,14 @@ enum TEXAS_CMD{
     Cmd_CSHelloGameH5 = 475;              
 
 
+    //声纹相关
+    Cmd_CSRegisterVoice = 476;                         //开启注册声纹
+    Cmd_CSSetVoice = 477;                              //设置声纹
+    Cmd_CSCancelRegisterVoice = 478;                   //取消注册声纹
+    Cmd_CSUploadVoice = 479;                           //验证协议
+    Cmd_CSCancelUploadVoice = 480;                     //取消验证协议
+
+
 
     Cmd_SCRegisterRsp = 1001;			                //用户注册返回包
     Cmd_SCUploadPhoneNumberRsp = 1002;         			//用户登录返回包
@@ -915,6 +923,13 @@ enum TEXAS_CMD{
     Cmd_SCCreateGameRoomH5Rsp = 10473;                       //H5客户端 创建游戏房间
     Cmd_SCCreateQuickGameRoomH5Rsp = 10474;                  //H5客户端 创建快速局
     Cmd_SCHelloGameH5Rsp = 10475;    
+
+    //声纹相关
+    Cmd_SCRegisterVoiceRsp = 10476;
+    Cmd_SCSetVoiceRsp = 10477;
+    Cmd_SCCancelRegisterVoiceRsp = 10478;
+    Cmd_SCUploadVoiceRsp = 10479;
+    Cmd_SCCancelUploadVoiceRsp = 10480;
 
 
     //小游戏

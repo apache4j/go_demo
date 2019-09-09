@@ -35,7 +35,7 @@ message SCSetVoiceRsp{
 message CSCancelRegisterVoice{
     required int64 uuid = 1 ;
 }
-message SCCancelRegisterVoice{
+message SCCancelRegisterVoiceRsp{
      required ERROR_CODE_TYPE eErrCode=1;
 }
 
@@ -57,6 +57,6 @@ message SCUploadVoiceRsp{
 message CSCancelUploadVoice{
     required int64 uuid = 1 ; 
 }
-message SCCancelUploadVoice{
+message SCCancelUploadVoiceRsp{
      required ERROR_CODE_TYPE eErrCode=1;
 }
