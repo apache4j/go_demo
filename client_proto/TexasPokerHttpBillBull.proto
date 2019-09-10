@@ -28,6 +28,7 @@ message BullBillInfoNet {
     optional string sSyncedLeagueName = 17;                                                 // 已同步的联盟名称
     optional int64 lProfitStacks = 18;                                                      // 用户盈利筹码
     optional int64 lMaxPoint = 19;                                                          // 单局最大分值
+    optional int32 bCredit=20;                                                              // 默认为0,非授信牌局账单 1授信牌局账单
 };
 
 // Bull账单外层结构体 主要是联盟相关内容
@@ -38,6 +39,8 @@ message BullBillBaseInfoNet{
     optional string sFromClubUrl=4;                                                         // 来源俱乐部头像
     optional string sFromClubCreatorName=5;                                                 // 来源俱乐部创建昵称
     optional int64 lFromClubCreatorNameUuid=6;                                              // 来源俱乐部创建Uuid
+    optional string sBillUrl=7;                                                             // 战绩详情url
+    optional string sBillShareUrl=8;                                                        // 战绩详情分享url
 };
 
 // Bull玩家个人游戏得分数据
