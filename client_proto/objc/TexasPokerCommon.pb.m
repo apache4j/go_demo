@@ -13715,6 +13715,7 @@ static Header* defaultHeaderInstance = nil;
 @property SInt32 iCreditStatus;
 @property SInt64 lPotBackRate;
 @property SInt64 lReferLimitLose;
+@property SInt32 bOpenVoiceLimt;
 @end
 
 @implementation ClubBaseInfo
@@ -13982,6 +13983,13 @@ static Header* defaultHeaderInstance = nil;
   hasLReferLimitLose_ = !!value_;
 }
 @synthesize lReferLimitLose;
+- (BOOL) hasBOpenVoiceLimt {
+  return !!hasBOpenVoiceLimt_;
+}
+- (void) setHasBOpenVoiceLimt:(BOOL) value_ {
+  hasBOpenVoiceLimt_ = !!value_;
+}
+@synthesize bOpenVoiceLimt;
 - (id) init {
   if ((self = [super init])) {
     self.lClubId = 0L;
@@ -14021,6 +14029,7 @@ static Header* defaultHeaderInstance = nil;
     self.iCreditStatus = 0;
     self.lPotBackRate = 0L;
     self.lReferLimitLose = 0L;
+    self.bOpenVoiceLimt = 0;
   }
   return self;
 }
@@ -14184,6 +14193,9 @@ static ClubBaseInfo* defaultClubBaseInfoInstance = nil;
   if (self.hasLReferLimitLose) {
     [output writeInt64:39 value:self.lReferLimitLose];
   }
+  if (self.hasBOpenVoiceLimt) {
+    [output writeInt32:40 value:self.bOpenVoiceLimt];
+  }
   [self.unknownFields writeToCodedOutputStream:output];
 }
 - (SInt32) serializedSize {
@@ -14321,6 +14333,9 @@ static ClubBaseInfo* defaultClubBaseInfoInstance = nil;
   }
   if (self.hasLReferLimitLose) {
     size_ += computeInt64Size(39, self.lReferLimitLose);
+  }
+  if (self.hasBOpenVoiceLimt) {
+    size_ += computeInt32Size(40, self.bOpenVoiceLimt);
   }
   size_ += self.unknownFields.serializedSize;
   memoizedSerializedSize = size_;
@@ -14477,6 +14492,9 @@ static ClubBaseInfo* defaultClubBaseInfoInstance = nil;
   if (self.hasLReferLimitLose) {
     [output appendFormat:@"%@%@: %@\n", indent, @"lReferLimitLose", [NSNumber numberWithLongLong:self.lReferLimitLose]];
   }
+  if (self.hasBOpenVoiceLimt) {
+    [output appendFormat:@"%@%@: %@\n", indent, @"bOpenVoiceLimt", [NSNumber numberWithInteger:self.bOpenVoiceLimt]];
+  }
   [self.unknownFields writeDescriptionTo:output withIndent:indent];
 }
 - (BOOL) isEqual:(id)other {
@@ -14564,6 +14582,8 @@ static ClubBaseInfo* defaultClubBaseInfoInstance = nil;
       (!self.hasLPotBackRate || self.lPotBackRate == otherMessage.lPotBackRate) &&
       self.hasLReferLimitLose == otherMessage.hasLReferLimitLose &&
       (!self.hasLReferLimitLose || self.lReferLimitLose == otherMessage.lReferLimitLose) &&
+      self.hasBOpenVoiceLimt == otherMessage.hasBOpenVoiceLimt &&
+      (!self.hasBOpenVoiceLimt || self.bOpenVoiceLimt == otherMessage.bOpenVoiceLimt) &&
       (self.unknownFields == otherMessage.unknownFields || (self.unknownFields != nil && [self.unknownFields isEqual:otherMessage.unknownFields]));
 }
 - (NSUInteger) hash {
@@ -14684,6 +14704,9 @@ static ClubBaseInfo* defaultClubBaseInfoInstance = nil;
   }
   if (self.hasLReferLimitLose) {
     hashCode = hashCode * 31 + [[NSNumber numberWithLongLong:self.lReferLimitLose] hash];
+  }
+  if (self.hasBOpenVoiceLimt) {
+    hashCode = hashCode * 31 + [[NSNumber numberWithInteger:self.bOpenVoiceLimt] hash];
   }
   hashCode = hashCode * 31 + [self.unknownFields hash];
   return hashCode;
@@ -14852,6 +14875,9 @@ static ClubBaseInfo* defaultClubBaseInfoInstance = nil;
   }
   if (other.hasLReferLimitLose) {
     [self setLReferLimitLose:other.lReferLimitLose];
+  }
+  if (other.hasBOpenVoiceLimt) {
+    [self setBOpenVoiceLimt:other.bOpenVoiceLimt];
   }
   [self mergeUnknownFields:other.unknownFields];
   return self;
@@ -15033,6 +15059,10 @@ static ClubBaseInfo* defaultClubBaseInfoInstance = nil;
       }
       case 312: {
         [self setLReferLimitLose:[input readInt64]];
+        break;
+      }
+      case 320: {
+        [self setBOpenVoiceLimt:[input readInt32]];
         break;
       }
     }
@@ -15684,6 +15714,22 @@ static ClubBaseInfo* defaultClubBaseInfoInstance = nil;
 - (ClubBaseInfoBuilder*) clearLReferLimitLose {
   result.hasLReferLimitLose = NO;
   result.lReferLimitLose = 0L;
+  return self;
+}
+- (BOOL) hasBOpenVoiceLimt {
+  return result.hasBOpenVoiceLimt;
+}
+- (SInt32) bOpenVoiceLimt {
+  return result.bOpenVoiceLimt;
+}
+- (ClubBaseInfoBuilder*) setBOpenVoiceLimt:(SInt32) value {
+  result.hasBOpenVoiceLimt = YES;
+  result.bOpenVoiceLimt = value;
+  return self;
+}
+- (ClubBaseInfoBuilder*) clearBOpenVoiceLimt {
+  result.hasBOpenVoiceLimt = NO;
+  result.bOpenVoiceLimt = 0;
   return self;
 }
 @end
