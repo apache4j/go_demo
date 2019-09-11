@@ -6,122 +6,124 @@ option java_package = "com.texaspoker.moment";
 option java_outer_classname = "TexasPokerVoicePrintService";
 
 //注册拉取短语
-message getAllPhrasesRequest{
+message GetAllPhrasesRequest{
 	required int64 uuid = 1;
 }
 
-message getAllPhrasesResponse{
+message GetAllPhrasesResponse{
 	required int32 vErrCode = 1;// 1-成功 0-失败
 	repeated string phrase = 2 ;//注册所需要的短语
 }
 
 //注册声纹
-message createVoiceEnrollmentRequest{
+message CreateVoiceEnrollmentRequest{
 	required int64 uuid = 1 ;
 	optional string phrase = 2 ;//用户选择的注册短语
-	optional bytes vVoiceDatas = 3 ;//语音文件路径
+	optional string filePath = 3 ;//语音文件路径
 }
 
-message createVoiceEnrollmentResponse{
+message CreateVoiceEnrollmentResponse{
 	required int32 vErrCode = 1;
 }
 
 //取消验证
-message deRegistRequest{
+message DeRegistRequest{
 	required int64 uuid = 1 ;
 }
-message deRegistResponse{
+message DeRegistResponse{
 	required int32 vErrCode = 1;//成功
 }
 
 
 //验证拉取短语
-message getOnePhraseRequest{
+message GetOnePhraseRequest{
 	required int64 uuid = 1;
 }
-message getOnePhraseResponse{
+message GetOnePhraseResponse{
 	required int32 vErrCode = 1;
 	optional string phrase = 2 ;//验证所需要的短语
 }
 
 //时间戳
-message receiveCurrentTimeRequest{
+message ReceiveCurrentTimeRequest{
 	required int64 uuid = 1;
 	optional int64 currentTime = 2; //当前时间戳
 }
-message receiveCurrentTimeResponse{
+message ReceiveCurrentTimeResponse{
 	required int32 vErrCode = 1;
 }
 
 //验证是否本人
-message verifyVoiceRequest{
+message VerifyVoiceRequest{
 	required int64 uuid = 1 ;
 	optional string phrase = 2 ;//用户验证的短语文本
-	optional bytes vVoiceDatas = 3 ;//语音文件
+	optional string filePath = 3 ;//语音文件路径
 	optional int64 currentTime = 4;//当前时间戳
+	optional int64 leagueid = 5;//联盟id
+	optional int64 clubid = 6;//俱乐部id
 }
-message verifyVoiceResponse{
+message VerifyVoiceResponse{
 	required int32 vErrCode = 1;
 	optional int32 count = 2;//验证失败提示还可以验证几次
 	optional int32 totalCount = 3;//当前玩家今日验证总次数
 }
 
 //取消验证
-message deVerifyVoiceRequest{
+message DeVerifyVoiceRequest{
 	required int64 uuid = 1;
 }
-message deVerifyVoiceResponse{
+message DeVerifyVoiceResponse{
 	required int32 vErrCode = 1;
 }
 
 
 
 //创建组
-message createGroupRequest{
+message CreateGroupRequest{
 	required int64 roomId = 1;
 }
-message createGroupResponse{
+message CreateGroupResponse{
 	required int32 vErrCode = 1;
 }
 
 //删除组
-message deleteGroupRequest{
+message DeleteGroupRequest{
 	required int64 roomId = 1 ;
 }
-message deleteGroupResponse{
+message DeleteGroupResponse{
 	required int32 vErrCode = 1;
 }
 
 //用户进组
-message addUserToGroupRequest{
+message AddUserToGroupRequest{
     required int64 roomId = 1 ;
     required int64 uuid = 2;
 }
-message addUserToGroupResponse{
+message AddUserToGroupResponse{
     required int32 vErrCode = 1;
 }
 
 //用户出组
-message removeUserFromGroupRequest{
+message RemoveUserFromGroupRequest{
     required int64 roomId = 1 ;
     required int64 uuid = 2;
 }
-message removeUserFromGroupResponse{
+message RemoveUserFromGroupResponse{
     required int32 vErrCode = 1;
 }
 
 service VoicePrintService{
-	    rpc getAllPhrases(getAllPhrasesRequest)	returns(getAllPhrasesResponse);
-    	rpc createVoiceEnrollment(createVoiceEnrollmentRequest)	returns(createVoiceEnrollmentResponse);
-    	rpc deRegist(deRegistRequest) returns(deRegistResponse);
-    	rpc getOnePhrase(getOnePhraseRequest) returns(getOnePhraseResponse);
-    	rpc receiveCurrentTime(receiveCurrentTimeRequest) returns(receiveCurrentTimeResponse);
-    	rpc verifyVoice(verifyVoiceRequest) returns(verifyVoiceResponse);
-    	rpc deVerifyVoice(deVerifyVoiceRequest) returns(deVerifyVoiceResponse);
-    	rpc createGroup(createGroupRequest) returns(createGroupResponse);
-    	rpc deleteGroup(deleteGroupRequest) returns(deleteGroupResponse);
-    	rpc addUserToGroup(addUserToGroupRequest) returns(addUserToGroupResponse);
-    	rpc removeUserFromGroup(removeUserFromGroupRequest) returns(removeUserFromGroupResponse);
+	    rpc getAllPhrases(GetAllPhrasesRequest)	returns(GetAllPhrasesResponse);
+    	rpc createVoiceEnrollment(CreateVoiceEnrollmentRequest)	returns(CreateVoiceEnrollmentResponse);
+    	rpc deRegist(DeRegistRequest) returns(DeRegistResponse);
+    	rpc getOnePhrase(GetOnePhraseRequest) returns(GetOnePhraseResponse);
+    	rpc receiveCurrentTime(ReceiveCurrentTimeRequest) returns(ReceiveCurrentTimeResponse);
+    	rpc verifyVoice(VerifyVoiceRequest) returns(VerifyVoiceResponse);
+    	rpc deVerifyVoice(DeVerifyVoiceRequest) returns(DeVerifyVoiceResponse);
+    	rpc createGroup(CreateGroupRequest) returns(CreateGroupResponse);
+    	rpc deleteGroup(DeleteGroupRequest) returns(DeleteGroupResponse);
+    	rpc addUserToGroup(AddUserToGroupRequest) returns(AddUserToGroupResponse);
+    	rpc removeUserFromGroup(RemoveUserFromGroupRequest) returns(RemoveUserFromGroupResponse);
 }
 
 option java_generic_services = true;
