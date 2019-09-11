@@ -8,8 +8,8 @@ public final class TexasPokerVoicePrintService {
   public static void registerAllExtensions(
       com.google.protobuf.ExtensionRegistry registry) {
   }
-  public interface getAllPhrasesRequestOrBuilder extends
-      // @@protoc_insertion_point(interface_extends:texaspoker.getAllPhrasesRequest)
+  public interface GetAllPhrasesRequestOrBuilder extends
+      // @@protoc_insertion_point(interface_extends:texaspoker.GetAllPhrasesRequest)
       com.google.protobuf.MessageOrBuilder {
 
     /**
@@ -22,29 +22,29 @@ public final class TexasPokerVoicePrintService {
     long getUuid();
   }
   /**
-   * Protobuf type {@code texaspoker.getAllPhrasesRequest}
+   * Protobuf type {@code texaspoker.GetAllPhrasesRequest}
    *
    * <pre>
    *注册拉取短语
    * </pre>
    */
-  public static final class getAllPhrasesRequest extends
+  public static final class GetAllPhrasesRequest extends
       com.google.protobuf.GeneratedMessage implements
-      // @@protoc_insertion_point(message_implements:texaspoker.getAllPhrasesRequest)
-      getAllPhrasesRequestOrBuilder {
-    // Use getAllPhrasesRequest.newBuilder() to construct.
-    private getAllPhrasesRequest(com.google.protobuf.GeneratedMessage.Builder<?> builder) {
+      // @@protoc_insertion_point(message_implements:texaspoker.GetAllPhrasesRequest)
+      GetAllPhrasesRequestOrBuilder {
+    // Use GetAllPhrasesRequest.newBuilder() to construct.
+    private GetAllPhrasesRequest(com.google.protobuf.GeneratedMessage.Builder<?> builder) {
       super(builder);
       this.unknownFields = builder.getUnknownFields();
     }
-    private getAllPhrasesRequest(boolean noInit) { this.unknownFields = com.google.protobuf.UnknownFieldSet.getDefaultInstance(); }
+    private GetAllPhrasesRequest(boolean noInit) { this.unknownFields = com.google.protobuf.UnknownFieldSet.getDefaultInstance(); }
 
-    private static final getAllPhrasesRequest defaultInstance;
-    public static getAllPhrasesRequest getDefaultInstance() {
+    private static final GetAllPhrasesRequest defaultInstance;
+    public static GetAllPhrasesRequest getDefaultInstance() {
       return defaultInstance;
     }
 
-    public getAllPhrasesRequest getDefaultInstanceForType() {
+    public GetAllPhrasesRequest getDefaultInstanceForType() {
       return defaultInstance;
     }
 
@@ -54,7 +54,7 @@ public final class TexasPokerVoicePrintService {
         getUnknownFields() {
       return this.unknownFields;
     }
-    private getAllPhrasesRequest(
+    private GetAllPhrasesRequest(
         com.google.protobuf.CodedInputStream input,
         com.google.protobuf.ExtensionRegistryLite extensionRegistry)
         throws com.google.protobuf.InvalidProtocolBufferException {
@@ -96,28 +96,28 @@ public final class TexasPokerVoicePrintService {
     }
     public static final com.google.protobuf.Descriptors.Descriptor
         getDescriptor() {
-      return com.texaspoker.moment.TexasPokerVoicePrintService.internal_static_texaspoker_getAllPhrasesRequest_descriptor;
+      return com.texaspoker.moment.TexasPokerVoicePrintService.internal_static_texaspoker_GetAllPhrasesRequest_descriptor;
     }
 
     protected com.google.protobuf.GeneratedMessage.FieldAccessorTable
         internalGetFieldAccessorTable() {
-      return com.texaspoker.moment.TexasPokerVoicePrintService.internal_static_texaspoker_getAllPhrasesRequest_fieldAccessorTable
+      return com.texaspoker.moment.TexasPokerVoicePrintService.internal_static_texaspoker_GetAllPhrasesRequest_fieldAccessorTable
           .ensureFieldAccessorsInitialized(
-              com.texaspoker.moment.TexasPokerVoicePrintService.getAllPhrasesRequest.class, com.texaspoker.moment.TexasPokerVoicePrintService.getAllPhrasesRequest.Builder.class);
+              com.texaspoker.moment.TexasPokerVoicePrintService.GetAllPhrasesRequest.class, com.texaspoker.moment.TexasPokerVoicePrintService.GetAllPhrasesRequest.Builder.class);
     }
 
-    public static com.google.protobuf.Parser<getAllPhrasesRequest> PARSER =
-        new com.google.protobuf.AbstractParser<getAllPhrasesRequest>() {
-      public getAllPhrasesRequest parsePartialFrom(
+    public static com.google.protobuf.Parser<GetAllPhrasesRequest> PARSER =
+        new com.google.protobuf.AbstractParser<GetAllPhrasesRequest>() {
+      public GetAllPhrasesRequest parsePartialFrom(
           com.google.protobuf.CodedInputStream input,
           com.google.protobuf.ExtensionRegistryLite extensionRegistry)
           throws com.google.protobuf.InvalidProtocolBufferException {
-        return new getAllPhrasesRequest(input, extensionRegistry);
+        return new GetAllPhrasesRequest(input, extensionRegistry);
       }
     };
 
     @java.lang.Override
-    public com.google.protobuf.Parser<getAllPhrasesRequest> getParserForType() {
+    public com.google.protobuf.Parser<GetAllPhrasesRequest> getParserForType() {
       return PARSER;
     }
 
@@ -185,53 +185,53 @@ public final class TexasPokerVoicePrintService {
       return super.writeReplace();
     }
 
-    public static com.texaspoker.moment.TexasPokerVoicePrintService.getAllPhrasesRequest parseFrom(
+    public static com.texaspoker.moment.TexasPokerVoicePrintService.GetAllPhrasesRequest parseFrom(
         com.google.protobuf.ByteString data)
         throws com.google.protobuf.InvalidProtocolBufferException {
       return PARSER.parseFrom(data);
     }
-    public static com.texaspoker.moment.TexasPokerVoicePrintService.getAllPhrasesRequest parseFrom(
+    public static com.texaspoker.moment.TexasPokerVoicePrintService.GetAllPhrasesRequest parseFrom(
         com.google.protobuf.ByteString data,
         com.google.protobuf.ExtensionRegistryLite extensionRegistry)
         throws com.google.protobuf.InvalidProtocolBufferException {
       return PARSER.parseFrom(data, extensionRegistry);
     }
-    public static com.texaspoker.moment.TexasPokerVoicePrintService.getAllPhrasesRequest parseFrom(byte[] data)
+    public static com.texaspoker.moment.TexasPokerVoicePrintService.GetAllPhrasesRequest parseFrom(byte[] data)
         throws com.google.protobuf.InvalidProtocolBufferException {
       return PARSER.parseFrom(data);
     }
-    public static com.texaspoker.moment.TexasPokerVoicePrintService.getAllPhrasesRequest parseFrom(
+    public static com.texaspoker.moment.TexasPokerVoicePrintService.GetAllPhrasesRequest parseFrom(
         byte[] data,
         com.google.protobuf.ExtensionRegistryLite extensionRegistry)
         throws com.google.protobuf.InvalidProtocolBufferException {
       return PARSER.parseFrom(data, extensionRegistry);
     }
-    public static com.texaspoker.moment.TexasPokerVoicePrintService.getAllPhrasesRequest parseFrom(java.io.InputStream input)
+    public static com.texaspoker.moment.TexasPokerVoicePrintService.GetAllPhrasesRequest parseFrom(java.io.InputStream input)
         throws java.io.IOException {
       return PARSER.parseFrom(input);
     }
-    public static com.texaspoker.moment.TexasPokerVoicePrintService.getAllPhrasesRequest parseFrom(
+    public static com.texaspoker.moment.TexasPokerVoicePrintService.GetAllPhrasesRequest parseFrom(
         java.io.InputStream input,
         com.google.protobuf.ExtensionRegistryLite extensionRegistry)
         throws java.io.IOException {
       return PARSER.parseFrom(input, extensionRegistry);
     }
-    public static com.texaspoker.moment.TexasPokerVoicePrintService.getAllPhrasesRequest parseDelimitedFrom(java.io.InputStream input)
+    public static com.texaspoker.moment.TexasPokerVoicePrintService.GetAllPhrasesRequest parseDelimitedFrom(java.io.InputStream input)
         throws java.io.IOException {
       return PARSER.parseDelimitedFrom(input);
     }
-    public static com.texaspoker.moment.TexasPokerVoicePrintService.getAllPhrasesRequest parseDelimitedFrom(
+    public static com.texaspoker.moment.TexasPokerVoicePrintService.GetAllPhrasesRequest parseDelimitedFrom(
         java.io.InputStream input,
         com.google.protobuf.ExtensionRegistryLite extensionRegistry)
         throws java.io.IOException {
       return PARSER.parseDelimitedFrom(input, extensionRegistry);
     }
-    public static com.texaspoker.moment.TexasPokerVoicePrintService.getAllPhrasesRequest parseFrom(
+    public static com.texaspoker.moment.TexasPokerVoicePrintService.GetAllPhrasesRequest parseFrom(
         com.google.protobuf.CodedInputStream input)
         throws java.io.IOException {
       return PARSER.parseFrom(input);
     }
-    public static com.texaspoker.moment.TexasPokerVoicePrintService.getAllPhrasesRequest parseFrom(
+    public static com.texaspoker.moment.TexasPokerVoicePrintService.GetAllPhrasesRequest parseFrom(
         com.google.protobuf.CodedInputStream input,
         com.google.protobuf.ExtensionRegistryLite extensionRegistry)
         throws java.io.IOException {
@@ -240,7 +240,7 @@ public final class TexasPokerVoicePrintService {
 
     public static Builder newBuilder() { return Builder.create(); }
     public Builder newBuilderForType() { return newBuilder(); }
-    public static Builder newBuilder(com.texaspoker.moment.TexasPokerVoicePrintService.getAllPhrasesRequest prototype) {
+    public static Builder newBuilder(com.texaspoker.moment.TexasPokerVoicePrintService.GetAllPhrasesRequest prototype) {
       return newBuilder().mergeFrom(prototype);
     }
     public Builder toBuilder() { return newBuilder(this); }
@@ -252,7 +252,7 @@ public final class TexasPokerVoicePrintService {
       return builder;
     }
     /**
-     * Protobuf type {@code texaspoker.getAllPhrasesRequest}
+     * Protobuf type {@code texaspoker.GetAllPhrasesRequest}
      *
      * <pre>
      *注册拉取短语
@@ -260,21 +260,21 @@ public final class TexasPokerVoicePrintService {
      */
     public static final class Builder extends
         com.google.protobuf.GeneratedMessage.Builder<Builder> implements
-        // @@protoc_insertion_point(builder_implements:texaspoker.getAllPhrasesRequest)
-        com.texaspoker.moment.TexasPokerVoicePrintService.getAllPhrasesRequestOrBuilder {
+        // @@protoc_insertion_point(builder_implements:texaspoker.GetAllPhrasesRequest)
+        com.texaspoker.moment.TexasPokerVoicePrintService.GetAllPhrasesRequestOrBuilder {
       public static final com.google.protobuf.Descriptors.Descriptor
           getDescriptor() {
-        return com.texaspoker.moment.TexasPokerVoicePrintService.internal_static_texaspoker_getAllPhrasesRequest_descriptor;
+        return com.texaspoker.moment.TexasPokerVoicePrintService.internal_static_texaspoker_GetAllPhrasesRequest_descriptor;
       }
 
       protected com.google.protobuf.GeneratedMessage.FieldAccessorTable
           internalGetFieldAccessorTable() {
-        return com.texaspoker.moment.TexasPokerVoicePrintService.internal_static_texaspoker_getAllPhrasesRequest_fieldAccessorTable
+        return com.texaspoker.moment.TexasPokerVoicePrintService.internal_static_texaspoker_GetAllPhrasesRequest_fieldAccessorTable
             .ensureFieldAccessorsInitialized(
-                com.texaspoker.moment.TexasPokerVoicePrintService.getAllPhrasesRequest.class, com.texaspoker.moment.TexasPokerVoicePrintService.getAllPhrasesRequest.Builder.class);
+                com.texaspoker.moment.TexasPokerVoicePrintService.GetAllPhrasesRequest.class, com.texaspoker.moment.TexasPokerVoicePrintService.GetAllPhrasesRequest.Builder.class);
       }
 
-      // Construct using com.texaspoker.moment.TexasPokerVoicePrintService.getAllPhrasesRequest.newBuilder()
+      // Construct using com.texaspoker.moment.TexasPokerVoicePrintService.GetAllPhrasesRequest.newBuilder()
       private Builder() {
         maybeForceBuilderInitialization();
       }
@@ -305,23 +305,23 @@ public final class TexasPokerVoicePrintService {
 
       public com.google.protobuf.Descriptors.Descriptor
           getDescriptorForType() {
-        return com.texaspoker.moment.TexasPokerVoicePrintService.internal_static_texaspoker_getAllPhrasesRequest_descriptor;
+        return com.texaspoker.moment.TexasPokerVoicePrintService.internal_static_texaspoker_GetAllPhrasesRequest_descriptor;
       }
 
-      public com.texaspoker.moment.TexasPokerVoicePrintService.getAllPhrasesRequest getDefaultInstanceForType() {
-        return com.texaspoker.moment.TexasPokerVoicePrintService.getAllPhrasesRequest.getDefaultInstance();
+      public com.texaspoker.moment.TexasPokerVoicePrintService.GetAllPhrasesRequest getDefaultInstanceForType() {
+        return com.texaspoker.moment.TexasPokerVoicePrintService.GetAllPhrasesRequest.getDefaultInstance();
       }
 
-      public com.texaspoker.moment.TexasPokerVoicePrintService.getAllPhrasesRequest build() {
-        com.texaspoker.moment.TexasPokerVoicePrintService.getAllPhrasesRequest result = buildPartial();
+      public com.texaspoker.moment.TexasPokerVoicePrintService.GetAllPhrasesRequest build() {
+        com.texaspoker.moment.TexasPokerVoicePrintService.GetAllPhrasesRequest result = buildPartial();
         if (!result.isInitialized()) {
           throw newUninitializedMessageException(result);
         }
         return result;
       }
 
-      public com.texaspoker.moment.TexasPokerVoicePrintService.getAllPhrasesRequest buildPartial() {
-        com.texaspoker.moment.TexasPokerVoicePrintService.getAllPhrasesRequest result = new com.texaspoker.moment.TexasPokerVoicePrintService.getAllPhrasesRequest(this);
+      public com.texaspoker.moment.TexasPokerVoicePrintService.GetAllPhrasesRequest buildPartial() {
+        com.texaspoker.moment.TexasPokerVoicePrintService.GetAllPhrasesRequest result = new com.texaspoker.moment.TexasPokerVoicePrintService.GetAllPhrasesRequest(this);
         int from_bitField0_ = bitField0_;
         int to_bitField0_ = 0;
         if (((from_bitField0_ & 0x00000001) == 0x00000001)) {
@@ -334,16 +334,16 @@ public final class TexasPokerVoicePrintService {
       }
 
       public Builder mergeFrom(com.google.protobuf.Message other) {
-        if (other instanceof com.texaspoker.moment.TexasPokerVoicePrintService.getAllPhrasesRequest) {
-          return mergeFrom((com.texaspoker.moment.TexasPokerVoicePrintService.getAllPhrasesRequest)other);
+        if (other instanceof com.texaspoker.moment.TexasPokerVoicePrintService.GetAllPhrasesRequest) {
+          return mergeFrom((com.texaspoker.moment.TexasPokerVoicePrintService.GetAllPhrasesRequest)other);
         } else {
           super.mergeFrom(other);
           return this;
         }
       }
 
-      public Builder mergeFrom(com.texaspoker.moment.TexasPokerVoicePrintService.getAllPhrasesRequest other) {
-        if (other == com.texaspoker.moment.TexasPokerVoicePrintService.getAllPhrasesRequest.getDefaultInstance()) return this;
+      public Builder mergeFrom(com.texaspoker.moment.TexasPokerVoicePrintService.GetAllPhrasesRequest other) {
+        if (other == com.texaspoker.moment.TexasPokerVoicePrintService.GetAllPhrasesRequest.getDefaultInstance()) return this;
         if (other.hasUuid()) {
           setUuid(other.getUuid());
         }
@@ -363,11 +363,11 @@ public final class TexasPokerVoicePrintService {
           com.google.protobuf.CodedInputStream input,
           com.google.protobuf.ExtensionRegistryLite extensionRegistry)
           throws java.io.IOException {
-        com.texaspoker.moment.TexasPokerVoicePrintService.getAllPhrasesRequest parsedMessage = null;
+        com.texaspoker.moment.TexasPokerVoicePrintService.GetAllPhrasesRequest parsedMessage = null;
         try {
           parsedMessage = PARSER.parsePartialFrom(input, extensionRegistry);
         } catch (com.google.protobuf.InvalidProtocolBufferException e) {
-          parsedMessage = (com.texaspoker.moment.TexasPokerVoicePrintService.getAllPhrasesRequest) e.getUnfinishedMessage();
+          parsedMessage = (com.texaspoker.moment.TexasPokerVoicePrintService.GetAllPhrasesRequest) e.getUnfinishedMessage();
           throw e;
         } finally {
           if (parsedMessage != null) {
@@ -410,19 +410,19 @@ public final class TexasPokerVoicePrintService {
         return this;
       }
 
-      // @@protoc_insertion_point(builder_scope:texaspoker.getAllPhrasesRequest)
+      // @@protoc_insertion_point(builder_scope:texaspoker.GetAllPhrasesRequest)
     }
 
     static {
-      defaultInstance = new getAllPhrasesRequest(true);
+      defaultInstance = new GetAllPhrasesRequest(true);
       defaultInstance.initFields();
     }
 
-    // @@protoc_insertion_point(class_scope:texaspoker.getAllPhrasesRequest)
+    // @@protoc_insertion_point(class_scope:texaspoker.GetAllPhrasesRequest)
   }
 
-  public interface getAllPhrasesResponseOrBuilder extends
-      // @@protoc_insertion_point(interface_extends:texaspoker.getAllPhrasesResponse)
+  public interface GetAllPhrasesResponseOrBuilder extends
+      // @@protoc_insertion_point(interface_extends:texaspoker.GetAllPhrasesResponse)
       com.google.protobuf.MessageOrBuilder {
 
     /**
@@ -478,25 +478,25 @@ public final class TexasPokerVoicePrintService {
         getPhraseBytes(int index);
   }
   /**
-   * Protobuf type {@code texaspoker.getAllPhrasesResponse}
+   * Protobuf type {@code texaspoker.GetAllPhrasesResponse}
    */
-  public static final class getAllPhrasesResponse extends
+  public static final class GetAllPhrasesResponse extends
       com.google.protobuf.GeneratedMessage implements
-      // @@protoc_insertion_point(message_implements:texaspoker.getAllPhrasesResponse)
-      getAllPhrasesResponseOrBuilder {
-    // Use getAllPhrasesResponse.newBuilder() to construct.
-    private getAllPhrasesResponse(com.google.protobuf.GeneratedMessage.Builder<?> builder) {
+      // @@protoc_insertion_point(message_implements:texaspoker.GetAllPhrasesResponse)
+      GetAllPhrasesResponseOrBuilder {
+    // Use GetAllPhrasesResponse.newBuilder() to construct.
+    private GetAllPhrasesResponse(com.google.protobuf.GeneratedMessage.Builder<?> builder) {
       super(builder);
       this.unknownFields = builder.getUnknownFields();
     }
-    private getAllPhrasesResponse(boolean noInit) { this.unknownFields = com.google.protobuf.UnknownFieldSet.getDefaultInstance(); }
+    private GetAllPhrasesResponse(boolean noInit) { this.unknownFields = com.google.protobuf.UnknownFieldSet.getDefaultInstance(); }
 
-    private static final getAllPhrasesResponse defaultInstance;
-    public static getAllPhrasesResponse getDefaultInstance() {
+    private static final GetAllPhrasesResponse defaultInstance;
+    public static GetAllPhrasesResponse getDefaultInstance() {
       return defaultInstance;
     }
 
-    public getAllPhrasesResponse getDefaultInstanceForType() {
+    public GetAllPhrasesResponse getDefaultInstanceForType() {
       return defaultInstance;
     }
 
@@ -506,7 +506,7 @@ public final class TexasPokerVoicePrintService {
         getUnknownFields() {
       return this.unknownFields;
     }
-    private getAllPhrasesResponse(
+    private GetAllPhrasesResponse(
         com.google.protobuf.CodedInputStream input,
         com.google.protobuf.ExtensionRegistryLite extensionRegistry)
         throws com.google.protobuf.InvalidProtocolBufferException {
@@ -560,28 +560,28 @@ public final class TexasPokerVoicePrintService {
     }
     public static final com.google.protobuf.Descriptors.Descriptor
         getDescriptor() {
-      return com.texaspoker.moment.TexasPokerVoicePrintService.internal_static_texaspoker_getAllPhrasesResponse_descriptor;
+      return com.texaspoker.moment.TexasPokerVoicePrintService.internal_static_texaspoker_GetAllPhrasesResponse_descriptor;
     }
 
     protected com.google.protobuf.GeneratedMessage.FieldAccessorTable
         internalGetFieldAccessorTable() {
-      return com.texaspoker.moment.TexasPokerVoicePrintService.internal_static_texaspoker_getAllPhrasesResponse_fieldAccessorTable
+      return com.texaspoker.moment.TexasPokerVoicePrintService.internal_static_texaspoker_GetAllPhrasesResponse_fieldAccessorTable
           .ensureFieldAccessorsInitialized(
-              com.texaspoker.moment.TexasPokerVoicePrintService.getAllPhrasesResponse.class, com.texaspoker.moment.TexasPokerVoicePrintService.getAllPhrasesResponse.Builder.class);
+              com.texaspoker.moment.TexasPokerVoicePrintService.GetAllPhrasesResponse.class, com.texaspoker.moment.TexasPokerVoicePrintService.GetAllPhrasesResponse.Builder.class);
     }
 
-    public static com.google.protobuf.Parser<getAllPhrasesResponse> PARSER =
-        new com.google.protobuf.AbstractParser<getAllPhrasesResponse>() {
-      public getAllPhrasesResponse parsePartialFrom(
+    public static com.google.protobuf.Parser<GetAllPhrasesResponse> PARSER =
+        new com.google.protobuf.AbstractParser<GetAllPhrasesResponse>() {
+      public GetAllPhrasesResponse parsePartialFrom(
           com.google.protobuf.CodedInputStream input,
           com.google.protobuf.ExtensionRegistryLite extensionRegistry)
           throws com.google.protobuf.InvalidProtocolBufferException {
-        return new getAllPhrasesResponse(input, extensionRegistry);
+        return new GetAllPhrasesResponse(input, extensionRegistry);
       }
     };
 
     @java.lang.Override
-    public com.google.protobuf.Parser<getAllPhrasesResponse> getParserForType() {
+    public com.google.protobuf.Parser<GetAllPhrasesResponse> getParserForType() {
       return PARSER;
     }
 
@@ -715,53 +715,53 @@ public final class TexasPokerVoicePrintService {
       return super.writeReplace();
     }
 
-    public static com.texaspoker.moment.TexasPokerVoicePrintService.getAllPhrasesResponse parseFrom(
+    public static com.texaspoker.moment.TexasPokerVoicePrintService.GetAllPhrasesResponse parseFrom(
         com.google.protobuf.ByteString data)
         throws com.google.protobuf.InvalidProtocolBufferException {
       return PARSER.parseFrom(data);
     }
-    public static com.texaspoker.moment.TexasPokerVoicePrintService.getAllPhrasesResponse parseFrom(
+    public static com.texaspoker.moment.TexasPokerVoicePrintService.GetAllPhrasesResponse parseFrom(
         com.google.protobuf.ByteString data,
         com.google.protobuf.ExtensionRegistryLite extensionRegistry)
         throws com.google.protobuf.InvalidProtocolBufferException {
       return PARSER.parseFrom(data, extensionRegistry);
     }
-    public static com.texaspoker.moment.TexasPokerVoicePrintService.getAllPhrasesResponse parseFrom(byte[] data)
+    public static com.texaspoker.moment.TexasPokerVoicePrintService.GetAllPhrasesResponse parseFrom(byte[] data)
         throws com.google.protobuf.InvalidProtocolBufferException {
       return PARSER.parseFrom(data);
     }
-    public static com.texaspoker.moment.TexasPokerVoicePrintService.getAllPhrasesResponse parseFrom(
+    public static com.texaspoker.moment.TexasPokerVoicePrintService.GetAllPhrasesResponse parseFrom(
         byte[] data,
         com.google.protobuf.ExtensionRegistryLite extensionRegistry)
         throws com.google.protobuf.InvalidProtocolBufferException {
       return PARSER.parseFrom(data, extensionRegistry);
     }
-    public static com.texaspoker.moment.TexasPokerVoicePrintService.getAllPhrasesResponse parseFrom(java.io.InputStream input)
+    public static com.texaspoker.moment.TexasPokerVoicePrintService.GetAllPhrasesResponse parseFrom(java.io.InputStream input)
         throws java.io.IOException {
       return PARSER.parseFrom(input);
     }
-    public static com.texaspoker.moment.TexasPokerVoicePrintService.getAllPhrasesResponse parseFrom(
+    public static com.texaspoker.moment.TexasPokerVoicePrintService.GetAllPhrasesResponse parseFrom(
         java.io.InputStream input,
         com.google.protobuf.ExtensionRegistryLite extensionRegistry)
         throws java.io.IOException {
       return PARSER.parseFrom(input, extensionRegistry);
     }
-    public static com.texaspoker.moment.TexasPokerVoicePrintService.getAllPhrasesResponse parseDelimitedFrom(java.io.InputStream input)
+    public static com.texaspoker.moment.TexasPokerVoicePrintService.GetAllPhrasesResponse parseDelimitedFrom(java.io.InputStream input)
         throws java.io.IOException {
       return PARSER.parseDelimitedFrom(input);
     }
-    public static com.texaspoker.moment.TexasPokerVoicePrintService.getAllPhrasesResponse parseDelimitedFrom(
+    public static com.texaspoker.moment.TexasPokerVoicePrintService.GetAllPhrasesResponse parseDelimitedFrom(
         java.io.InputStream input,
         com.google.protobuf.ExtensionRegistryLite extensionRegistry)
         throws java.io.IOException {
       return PARSER.parseDelimitedFrom(input, extensionRegistry);
     }
-    public static com.texaspoker.moment.TexasPokerVoicePrintService.getAllPhrasesResponse parseFrom(
+    public static com.texaspoker.moment.TexasPokerVoicePrintService.GetAllPhrasesResponse parseFrom(
         com.google.protobuf.CodedInputStream input)
         throws java.io.IOException {
       return PARSER.parseFrom(input);
     }
-    public static com.texaspoker.moment.TexasPokerVoicePrintService.getAllPhrasesResponse parseFrom(
+    public static com.texaspoker.moment.TexasPokerVoicePrintService.GetAllPhrasesResponse parseFrom(
         com.google.protobuf.CodedInputStream input,
         com.google.protobuf.ExtensionRegistryLite extensionRegistry)
         throws java.io.IOException {
@@ -770,7 +770,7 @@ public final class TexasPokerVoicePrintService {
 
     public static Builder newBuilder() { return Builder.create(); }
     public Builder newBuilderForType() { return newBuilder(); }
-    public static Builder newBuilder(com.texaspoker.moment.TexasPokerVoicePrintService.getAllPhrasesResponse prototype) {
+    public static Builder newBuilder(com.texaspoker.moment.TexasPokerVoicePrintService.GetAllPhrasesResponse prototype) {
       return newBuilder().mergeFrom(prototype);
     }
     public Builder toBuilder() { return newBuilder(this); }
@@ -782,25 +782,25 @@ public final class TexasPokerVoicePrintService {
       return builder;
     }
     /**
-     * Protobuf type {@code texaspoker.getAllPhrasesResponse}
+     * Protobuf type {@code texaspoker.GetAllPhrasesResponse}
      */
     public static final class Builder extends
         com.google.protobuf.GeneratedMessage.Builder<Builder> implements
-        // @@protoc_insertion_point(builder_implements:texaspoker.getAllPhrasesResponse)
-        com.texaspoker.moment.TexasPokerVoicePrintService.getAllPhrasesResponseOrBuilder {
+        // @@protoc_insertion_point(builder_implements:texaspoker.GetAllPhrasesResponse)
+        com.texaspoker.moment.TexasPokerVoicePrintService.GetAllPhrasesResponseOrBuilder {
       public static final com.google.protobuf.Descriptors.Descriptor
           getDescriptor() {
-        return com.texaspoker.moment.TexasPokerVoicePrintService.internal_static_texaspoker_getAllPhrasesResponse_descriptor;
+        return com.texaspoker.moment.TexasPokerVoicePrintService.internal_static_texaspoker_GetAllPhrasesResponse_descriptor;
       }
 
       protected com.google.protobuf.GeneratedMessage.FieldAccessorTable
           internalGetFieldAccessorTable() {
-        return com.texaspoker.moment.TexasPokerVoicePrintService.internal_static_texaspoker_getAllPhrasesResponse_fieldAccessorTable
+        return com.texaspoker.moment.TexasPokerVoicePrintService.internal_static_texaspoker_GetAllPhrasesResponse_fieldAccessorTable
             .ensureFieldAccessorsInitialized(
-                com.texaspoker.moment.TexasPokerVoicePrintService.getAllPhrasesResponse.class, com.texaspoker.moment.TexasPokerVoicePrintService.getAllPhrasesResponse.Builder.class);
+                com.texaspoker.moment.TexasPokerVoicePrintService.GetAllPhrasesResponse.class, com.texaspoker.moment.TexasPokerVoicePrintService.GetAllPhrasesResponse.Builder.class);
       }
 
-      // Construct using com.texaspoker.moment.TexasPokerVoicePrintService.getAllPhrasesResponse.newBuilder()
+      // Construct using com.texaspoker.moment.TexasPokerVoicePrintService.GetAllPhrasesResponse.newBuilder()
       private Builder() {
         maybeForceBuilderInitialization();
       }
@@ -833,23 +833,23 @@ public final class TexasPokerVoicePrintService {
 
       public com.google.protobuf.Descriptors.Descriptor
           getDescriptorForType() {
-        return com.texaspoker.moment.TexasPokerVoicePrintService.internal_static_texaspoker_getAllPhrasesResponse_descriptor;
+        return com.texaspoker.moment.TexasPokerVoicePrintService.internal_static_texaspoker_GetAllPhrasesResponse_descriptor;
       }
 
-      public com.texaspoker.moment.TexasPokerVoicePrintService.getAllPhrasesResponse getDefaultInstanceForType() {
-        return com.texaspoker.moment.TexasPokerVoicePrintService.getAllPhrasesResponse.getDefaultInstance();
+      public com.texaspoker.moment.TexasPokerVoicePrintService.GetAllPhrasesResponse getDefaultInstanceForType() {
+        return com.texaspoker.moment.TexasPokerVoicePrintService.GetAllPhrasesResponse.getDefaultInstance();
       }
 
-      public com.texaspoker.moment.TexasPokerVoicePrintService.getAllPhrasesResponse build() {
-        com.texaspoker.moment.TexasPokerVoicePrintService.getAllPhrasesResponse result = buildPartial();
+      public com.texaspoker.moment.TexasPokerVoicePrintService.GetAllPhrasesResponse build() {
+        com.texaspoker.moment.TexasPokerVoicePrintService.GetAllPhrasesResponse result = buildPartial();
         if (!result.isInitialized()) {
           throw newUninitializedMessageException(result);
         }
         return result;
       }
 
-      public com.texaspoker.moment.TexasPokerVoicePrintService.getAllPhrasesResponse buildPartial() {
-        com.texaspoker.moment.TexasPokerVoicePrintService.getAllPhrasesResponse result = new com.texaspoker.moment.TexasPokerVoicePrintService.getAllPhrasesResponse(this);
+      public com.texaspoker.moment.TexasPokerVoicePrintService.GetAllPhrasesResponse buildPartial() {
+        com.texaspoker.moment.TexasPokerVoicePrintService.GetAllPhrasesResponse result = new com.texaspoker.moment.TexasPokerVoicePrintService.GetAllPhrasesResponse(this);
         int from_bitField0_ = bitField0_;
         int to_bitField0_ = 0;
         if (((from_bitField0_ & 0x00000001) == 0x00000001)) {
@@ -867,16 +867,16 @@ public final class TexasPokerVoicePrintService {
       }
 
       public Builder mergeFrom(com.google.protobuf.Message other) {
-        if (other instanceof com.texaspoker.moment.TexasPokerVoicePrintService.getAllPhrasesResponse) {
-          return mergeFrom((com.texaspoker.moment.TexasPokerVoicePrintService.getAllPhrasesResponse)other);
+        if (other instanceof com.texaspoker.moment.TexasPokerVoicePrintService.GetAllPhrasesResponse) {
+          return mergeFrom((com.texaspoker.moment.TexasPokerVoicePrintService.GetAllPhrasesResponse)other);
         } else {
           super.mergeFrom(other);
           return this;
         }
       }
 
-      public Builder mergeFrom(com.texaspoker.moment.TexasPokerVoicePrintService.getAllPhrasesResponse other) {
-        if (other == com.texaspoker.moment.TexasPokerVoicePrintService.getAllPhrasesResponse.getDefaultInstance()) return this;
+      public Builder mergeFrom(com.texaspoker.moment.TexasPokerVoicePrintService.GetAllPhrasesResponse other) {
+        if (other == com.texaspoker.moment.TexasPokerVoicePrintService.GetAllPhrasesResponse.getDefaultInstance()) return this;
         if (other.hasVErrCode()) {
           setVErrCode(other.getVErrCode());
         }
@@ -906,11 +906,11 @@ public final class TexasPokerVoicePrintService {
           com.google.protobuf.CodedInputStream input,
           com.google.protobuf.ExtensionRegistryLite extensionRegistry)
           throws java.io.IOException {
-        com.texaspoker.moment.TexasPokerVoicePrintService.getAllPhrasesResponse parsedMessage = null;
+        com.texaspoker.moment.TexasPokerVoicePrintService.GetAllPhrasesResponse parsedMessage = null;
         try {
           parsedMessage = PARSER.parsePartialFrom(input, extensionRegistry);
         } catch (com.google.protobuf.InvalidProtocolBufferException e) {
-          parsedMessage = (com.texaspoker.moment.TexasPokerVoicePrintService.getAllPhrasesResponse) e.getUnfinishedMessage();
+          parsedMessage = (com.texaspoker.moment.TexasPokerVoicePrintService.GetAllPhrasesResponse) e.getUnfinishedMessage();
           throw e;
         } finally {
           if (parsedMessage != null) {
@@ -1098,19 +1098,19 @@ public final class TexasPokerVoicePrintService {
         return this;
       }
 
-      // @@protoc_insertion_point(builder_scope:texaspoker.getAllPhrasesResponse)
+      // @@protoc_insertion_point(builder_scope:texaspoker.GetAllPhrasesResponse)
     }
 
     static {
-      defaultInstance = new getAllPhrasesResponse(true);
+      defaultInstance = new GetAllPhrasesResponse(true);
       defaultInstance.initFields();
     }
 
-    // @@protoc_insertion_point(class_scope:texaspoker.getAllPhrasesResponse)
+    // @@protoc_insertion_point(class_scope:texaspoker.GetAllPhrasesResponse)
   }
 
-  public interface createVoiceEnrollmentRequestOrBuilder extends
-      // @@protoc_insertion_point(interface_extends:texaspoker.createVoiceEnrollmentRequest)
+  public interface CreateVoiceEnrollmentRequestOrBuilder extends
+      // @@protoc_insertion_point(interface_extends:texaspoker.CreateVoiceEnrollmentRequest)
       com.google.protobuf.MessageOrBuilder {
 
     /**
@@ -1149,46 +1149,55 @@ public final class TexasPokerVoicePrintService {
         getPhraseBytes();
 
     /**
-     * <code>optional bytes vVoiceDatas = 3;</code>
+     * <code>optional string filePath = 3;</code>
      *
      * <pre>
      *语音文件路径
      * </pre>
      */
-    boolean hasVVoiceDatas();
+    boolean hasFilePath();
     /**
-     * <code>optional bytes vVoiceDatas = 3;</code>
+     * <code>optional string filePath = 3;</code>
      *
      * <pre>
      *语音文件路径
      * </pre>
      */
-    com.google.protobuf.ByteString getVVoiceDatas();
+    java.lang.String getFilePath();
+    /**
+     * <code>optional string filePath = 3;</code>
+     *
+     * <pre>
+     *语音文件路径
+     * </pre>
+     */
+    com.google.protobuf.ByteString
+        getFilePathBytes();
   }
   /**
-   * Protobuf type {@code texaspoker.createVoiceEnrollmentRequest}
+   * Protobuf type {@code texaspoker.CreateVoiceEnrollmentRequest}
    *
    * <pre>
    *注册声纹
    * </pre>
    */
-  public static final class createVoiceEnrollmentRequest extends
+  public static final class CreateVoiceEnrollmentRequest extends
       com.google.protobuf.GeneratedMessage implements
-      // @@protoc_insertion_point(message_implements:texaspoker.createVoiceEnrollmentRequest)
-      createVoiceEnrollmentRequestOrBuilder {
-    // Use createVoiceEnrollmentRequest.newBuilder() to construct.
-    private createVoiceEnrollmentRequest(com.google.protobuf.GeneratedMessage.Builder<?> builder) {
+      // @@protoc_insertion_point(message_implements:texaspoker.CreateVoiceEnrollmentRequest)
+      CreateVoiceEnrollmentRequestOrBuilder {
+    // Use CreateVoiceEnrollmentRequest.newBuilder() to construct.
+    private CreateVoiceEnrollmentRequest(com.google.protobuf.GeneratedMessage.Builder<?> builder) {
       super(builder);
       this.unknownFields = builder.getUnknownFields();
     }
-    private createVoiceEnrollmentRequest(boolean noInit) { this.unknownFields = com.google.protobuf.UnknownFieldSet.getDefaultInstance(); }
+    private CreateVoiceEnrollmentRequest(boolean noInit) { this.unknownFields = com.google.protobuf.UnknownFieldSet.getDefaultInstance(); }
 
-    private static final createVoiceEnrollmentRequest defaultInstance;
-    public static createVoiceEnrollmentRequest getDefaultInstance() {
+    private static final CreateVoiceEnrollmentRequest defaultInstance;
+    public static CreateVoiceEnrollmentRequest getDefaultInstance() {
       return defaultInstance;
     }
 
-    public createVoiceEnrollmentRequest getDefaultInstanceForType() {
+    public CreateVoiceEnrollmentRequest getDefaultInstanceForType() {
       return defaultInstance;
     }
 
@@ -1198,7 +1207,7 @@ public final class TexasPokerVoicePrintService {
         getUnknownFields() {
       return this.unknownFields;
     }
-    private createVoiceEnrollmentRequest(
+    private CreateVoiceEnrollmentRequest(
         com.google.protobuf.CodedInputStream input,
         com.google.protobuf.ExtensionRegistryLite extensionRegistry)
         throws com.google.protobuf.InvalidProtocolBufferException {
@@ -1233,8 +1242,9 @@ public final class TexasPokerVoicePrintService {
               break;
             }
             case 26: {
+              com.google.protobuf.ByteString bs = input.readBytes();
               bitField0_ |= 0x00000004;
-              vVoiceDatas_ = input.readBytes();
+              filePath_ = bs;
               break;
             }
           }
@@ -1251,28 +1261,28 @@ public final class TexasPokerVoicePrintService {
     }
     public static final com.google.protobuf.Descriptors.Descriptor
         getDescriptor() {
-      return com.texaspoker.moment.TexasPokerVoicePrintService.internal_static_texaspoker_createVoiceEnrollmentRequest_descriptor;
+      return com.texaspoker.moment.TexasPokerVoicePrintService.internal_static_texaspoker_CreateVoiceEnrollmentRequest_descriptor;
     }
 
     protected com.google.protobuf.GeneratedMessage.FieldAccessorTable
         internalGetFieldAccessorTable() {
-      return com.texaspoker.moment.TexasPokerVoicePrintService.internal_static_texaspoker_createVoiceEnrollmentRequest_fieldAccessorTable
+      return com.texaspoker.moment.TexasPokerVoicePrintService.internal_static_texaspoker_CreateVoiceEnrollmentRequest_fieldAccessorTable
           .ensureFieldAccessorsInitialized(
-              com.texaspoker.moment.TexasPokerVoicePrintService.createVoiceEnrollmentRequest.class, com.texaspoker.moment.TexasPokerVoicePrintService.createVoiceEnrollmentRequest.Builder.class);
+              com.texaspoker.moment.TexasPokerVoicePrintService.CreateVoiceEnrollmentRequest.class, com.texaspoker.moment.TexasPokerVoicePrintService.CreateVoiceEnrollmentRequest.Builder.class);
     }
 
-    public static com.google.protobuf.Parser<createVoiceEnrollmentRequest> PARSER =
-        new com.google.protobuf.AbstractParser<createVoiceEnrollmentRequest>() {
-      public createVoiceEnrollmentRequest parsePartialFrom(
+    public static com.google.protobuf.Parser<CreateVoiceEnrollmentRequest> PARSER =
+        new com.google.protobuf.AbstractParser<CreateVoiceEnrollmentRequest>() {
+      public CreateVoiceEnrollmentRequest parsePartialFrom(
           com.google.protobuf.CodedInputStream input,
           com.google.protobuf.ExtensionRegistryLite extensionRegistry)
           throws com.google.protobuf.InvalidProtocolBufferException {
-        return new createVoiceEnrollmentRequest(input, extensionRegistry);
+        return new CreateVoiceEnrollmentRequest(input, extensionRegistry);
       }
     };
 
     @java.lang.Override
-    public com.google.protobuf.Parser<createVoiceEnrollmentRequest> getParserForType() {
+    public com.google.protobuf.Parser<CreateVoiceEnrollmentRequest> getParserForType() {
       return PARSER;
     }
 
@@ -1346,33 +1356,64 @@ public final class TexasPokerVoicePrintService {
       }
     }
 
-    public static final int VVOICEDATAS_FIELD_NUMBER = 3;
-    private com.google.protobuf.ByteString vVoiceDatas_;
+    public static final int FILEPATH_FIELD_NUMBER = 3;
+    private java.lang.Object filePath_;
     /**
-     * <code>optional bytes vVoiceDatas = 3;</code>
+     * <code>optional string filePath = 3;</code>
      *
      * <pre>
      *语音文件路径
      * </pre>
      */
-    public boolean hasVVoiceDatas() {
+    public boolean hasFilePath() {
       return ((bitField0_ & 0x00000004) == 0x00000004);
     }
     /**
-     * <code>optional bytes vVoiceDatas = 3;</code>
+     * <code>optional string filePath = 3;</code>
      *
      * <pre>
      *语音文件路径
      * </pre>
      */
-    public com.google.protobuf.ByteString getVVoiceDatas() {
-      return vVoiceDatas_;
+    public java.lang.String getFilePath() {
+      java.lang.Object ref = filePath_;
+      if (ref instanceof java.lang.String) {
+        return (java.lang.String) ref;
+      } else {
+        com.google.protobuf.ByteString bs = 
+            (com.google.protobuf.ByteString) ref;
+        java.lang.String s = bs.toStringUtf8();
+        if (bs.isValidUtf8()) {
+          filePath_ = s;
+        }
+        return s;
+      }
+    }
+    /**
+     * <code>optional string filePath = 3;</code>
+     *
+     * <pre>
+     *语音文件路径
+     * </pre>
+     */
+    public com.google.protobuf.ByteString
+        getFilePathBytes() {
+      java.lang.Object ref = filePath_;
+      if (ref instanceof java.lang.String) {
+        com.google.protobuf.ByteString b = 
+            com.google.protobuf.ByteString.copyFromUtf8(
+                (java.lang.String) ref);
+        filePath_ = b;
+        return b;
+      } else {
+        return (com.google.protobuf.ByteString) ref;
+      }
     }
 
     private void initFields() {
       uuid_ = 0L;
       phrase_ = "";
-      vVoiceDatas_ = com.google.protobuf.ByteString.EMPTY;
+      filePath_ = "";
     }
     private byte memoizedIsInitialized = -1;
     public final boolean isInitialized() {
@@ -1398,7 +1439,7 @@ public final class TexasPokerVoicePrintService {
         output.writeBytes(2, getPhraseBytes());
       }
       if (((bitField0_ & 0x00000004) == 0x00000004)) {
-        output.writeBytes(3, vVoiceDatas_);
+        output.writeBytes(3, getFilePathBytes());
       }
       getUnknownFields().writeTo(output);
     }
@@ -1419,7 +1460,7 @@ public final class TexasPokerVoicePrintService {
       }
       if (((bitField0_ & 0x00000004) == 0x00000004)) {
         size += com.google.protobuf.CodedOutputStream
-          .computeBytesSize(3, vVoiceDatas_);
+          .computeBytesSize(3, getFilePathBytes());
       }
       size += getUnknownFields().getSerializedSize();
       memoizedSerializedSize = size;
@@ -1433,53 +1474,53 @@ public final class TexasPokerVoicePrintService {
       return super.writeReplace();
     }
 
-    public static com.texaspoker.moment.TexasPokerVoicePrintService.createVoiceEnrollmentRequest parseFrom(
+    public static com.texaspoker.moment.TexasPokerVoicePrintService.CreateVoiceEnrollmentRequest parseFrom(
         com.google.protobuf.ByteString data)
         throws com.google.protobuf.InvalidProtocolBufferException {
       return PARSER.parseFrom(data);
     }
-    public static com.texaspoker.moment.TexasPokerVoicePrintService.createVoiceEnrollmentRequest parseFrom(
+    public static com.texaspoker.moment.TexasPokerVoicePrintService.CreateVoiceEnrollmentRequest parseFrom(
         com.google.protobuf.ByteString data,
         com.google.protobuf.ExtensionRegistryLite extensionRegistry)
         throws com.google.protobuf.InvalidProtocolBufferException {
       return PARSER.parseFrom(data, extensionRegistry);
     }
-    public static com.texaspoker.moment.TexasPokerVoicePrintService.createVoiceEnrollmentRequest parseFrom(byte[] data)
+    public static com.texaspoker.moment.TexasPokerVoicePrintService.CreateVoiceEnrollmentRequest parseFrom(byte[] data)
         throws com.google.protobuf.InvalidProtocolBufferException {
       return PARSER.parseFrom(data);
     }
-    public static com.texaspoker.moment.TexasPokerVoicePrintService.createVoiceEnrollmentRequest parseFrom(
+    public static com.texaspoker.moment.TexasPokerVoicePrintService.CreateVoiceEnrollmentRequest parseFrom(
         byte[] data,
         com.google.protobuf.ExtensionRegistryLite extensionRegistry)
         throws com.google.protobuf.InvalidProtocolBufferException {
       return PARSER.parseFrom(data, extensionRegistry);
     }
-    public static com.texaspoker.moment.TexasPokerVoicePrintService.createVoiceEnrollmentRequest parseFrom(java.io.InputStream input)
+    public static com.texaspoker.moment.TexasPokerVoicePrintService.CreateVoiceEnrollmentRequest parseFrom(java.io.InputStream input)
         throws java.io.IOException {
       return PARSER.parseFrom(input);
     }
-    public static com.texaspoker.moment.TexasPokerVoicePrintService.createVoiceEnrollmentRequest parseFrom(
+    public static com.texaspoker.moment.TexasPokerVoicePrintService.CreateVoiceEnrollmentRequest parseFrom(
         java.io.InputStream input,
         com.google.protobuf.ExtensionRegistryLite extensionRegistry)
         throws java.io.IOException {
       return PARSER.parseFrom(input, extensionRegistry);
     }
-    public static com.texaspoker.moment.TexasPokerVoicePrintService.createVoiceEnrollmentRequest parseDelimitedFrom(java.io.InputStream input)
+    public static com.texaspoker.moment.TexasPokerVoicePrintService.CreateVoiceEnrollmentRequest parseDelimitedFrom(java.io.InputStream input)
         throws java.io.IOException {
       return PARSER.parseDelimitedFrom(input);
     }
-    public static com.texaspoker.moment.TexasPokerVoicePrintService.createVoiceEnrollmentRequest parseDelimitedFrom(
+    public static com.texaspoker.moment.TexasPokerVoicePrintService.CreateVoiceEnrollmentRequest parseDelimitedFrom(
         java.io.InputStream input,
         com.google.protobuf.ExtensionRegistryLite extensionRegistry)
         throws java.io.IOException {
       return PARSER.parseDelimitedFrom(input, extensionRegistry);
     }
-    public static com.texaspoker.moment.TexasPokerVoicePrintService.createVoiceEnrollmentRequest parseFrom(
+    public static com.texaspoker.moment.TexasPokerVoicePrintService.CreateVoiceEnrollmentRequest parseFrom(
         com.google.protobuf.CodedInputStream input)
         throws java.io.IOException {
       return PARSER.parseFrom(input);
     }
-    public static com.texaspoker.moment.TexasPokerVoicePrintService.createVoiceEnrollmentRequest parseFrom(
+    public static com.texaspoker.moment.TexasPokerVoicePrintService.CreateVoiceEnrollmentRequest parseFrom(
         com.google.protobuf.CodedInputStream input,
         com.google.protobuf.ExtensionRegistryLite extensionRegistry)
         throws java.io.IOException {
@@ -1488,7 +1529,7 @@ public final class TexasPokerVoicePrintService {
 
     public static Builder newBuilder() { return Builder.create(); }
     public Builder newBuilderForType() { return newBuilder(); }
-    public static Builder newBuilder(com.texaspoker.moment.TexasPokerVoicePrintService.createVoiceEnrollmentRequest prototype) {
+    public static Builder newBuilder(com.texaspoker.moment.TexasPokerVoicePrintService.CreateVoiceEnrollmentRequest prototype) {
       return newBuilder().mergeFrom(prototype);
     }
     public Builder toBuilder() { return newBuilder(this); }
@@ -1500,7 +1541,7 @@ public final class TexasPokerVoicePrintService {
       return builder;
     }
     /**
-     * Protobuf type {@code texaspoker.createVoiceEnrollmentRequest}
+     * Protobuf type {@code texaspoker.CreateVoiceEnrollmentRequest}
      *
      * <pre>
      *注册声纹
@@ -1508,21 +1549,21 @@ public final class TexasPokerVoicePrintService {
      */
     public static final class Builder extends
         com.google.protobuf.GeneratedMessage.Builder<Builder> implements
-        // @@protoc_insertion_point(builder_implements:texaspoker.createVoiceEnrollmentRequest)
-        com.texaspoker.moment.TexasPokerVoicePrintService.createVoiceEnrollmentRequestOrBuilder {
+        // @@protoc_insertion_point(builder_implements:texaspoker.CreateVoiceEnrollmentRequest)
+        com.texaspoker.moment.TexasPokerVoicePrintService.CreateVoiceEnrollmentRequestOrBuilder {
       public static final com.google.protobuf.Descriptors.Descriptor
           getDescriptor() {
-        return com.texaspoker.moment.TexasPokerVoicePrintService.internal_static_texaspoker_createVoiceEnrollmentRequest_descriptor;
+        return com.texaspoker.moment.TexasPokerVoicePrintService.internal_static_texaspoker_CreateVoiceEnrollmentRequest_descriptor;
       }
 
       protected com.google.protobuf.GeneratedMessage.FieldAccessorTable
           internalGetFieldAccessorTable() {
-        return com.texaspoker.moment.TexasPokerVoicePrintService.internal_static_texaspoker_createVoiceEnrollmentRequest_fieldAccessorTable
+        return com.texaspoker.moment.TexasPokerVoicePrintService.internal_static_texaspoker_CreateVoiceEnrollmentRequest_fieldAccessorTable
             .ensureFieldAccessorsInitialized(
-                com.texaspoker.moment.TexasPokerVoicePrintService.createVoiceEnrollmentRequest.class, com.texaspoker.moment.TexasPokerVoicePrintService.createVoiceEnrollmentRequest.Builder.class);
+                com.texaspoker.moment.TexasPokerVoicePrintService.CreateVoiceEnrollmentRequest.class, com.texaspoker.moment.TexasPokerVoicePrintService.CreateVoiceEnrollmentRequest.Builder.class);
       }
 
-      // Construct using com.texaspoker.moment.TexasPokerVoicePrintService.createVoiceEnrollmentRequest.newBuilder()
+      // Construct using com.texaspoker.moment.TexasPokerVoicePrintService.CreateVoiceEnrollmentRequest.newBuilder()
       private Builder() {
         maybeForceBuilderInitialization();
       }
@@ -1546,7 +1587,7 @@ public final class TexasPokerVoicePrintService {
         bitField0_ = (bitField0_ & ~0x00000001);
         phrase_ = "";
         bitField0_ = (bitField0_ & ~0x00000002);
-        vVoiceDatas_ = com.google.protobuf.ByteString.EMPTY;
+        filePath_ = "";
         bitField0_ = (bitField0_ & ~0x00000004);
         return this;
       }
@@ -1557,23 +1598,23 @@ public final class TexasPokerVoicePrintService {
 
       public com.google.protobuf.Descriptors.Descriptor
           getDescriptorForType() {
-        return com.texaspoker.moment.TexasPokerVoicePrintService.internal_static_texaspoker_createVoiceEnrollmentRequest_descriptor;
+        return com.texaspoker.moment.TexasPokerVoicePrintService.internal_static_texaspoker_CreateVoiceEnrollmentRequest_descriptor;
       }
 
-      public com.texaspoker.moment.TexasPokerVoicePrintService.createVoiceEnrollmentRequest getDefaultInstanceForType() {
-        return com.texaspoker.moment.TexasPokerVoicePrintService.createVoiceEnrollmentRequest.getDefaultInstance();
+      public com.texaspoker.moment.TexasPokerVoicePrintService.CreateVoiceEnrollmentRequest getDefaultInstanceForType() {
+        return com.texaspoker.moment.TexasPokerVoicePrintService.CreateVoiceEnrollmentRequest.getDefaultInstance();
       }
 
-      public com.texaspoker.moment.TexasPokerVoicePrintService.createVoiceEnrollmentRequest build() {
-        com.texaspoker.moment.TexasPokerVoicePrintService.createVoiceEnrollmentRequest result = buildPartial();
+      public com.texaspoker.moment.TexasPokerVoicePrintService.CreateVoiceEnrollmentRequest build() {
+        com.texaspoker.moment.TexasPokerVoicePrintService.CreateVoiceEnrollmentRequest result = buildPartial();
         if (!result.isInitialized()) {
           throw newUninitializedMessageException(result);
         }
         return result;
       }
 
-      public com.texaspoker.moment.TexasPokerVoicePrintService.createVoiceEnrollmentRequest buildPartial() {
-        com.texaspoker.moment.TexasPokerVoicePrintService.createVoiceEnrollmentRequest result = new com.texaspoker.moment.TexasPokerVoicePrintService.createVoiceEnrollmentRequest(this);
+      public com.texaspoker.moment.TexasPokerVoicePrintService.CreateVoiceEnrollmentRequest buildPartial() {
+        com.texaspoker.moment.TexasPokerVoicePrintService.CreateVoiceEnrollmentRequest result = new com.texaspoker.moment.TexasPokerVoicePrintService.CreateVoiceEnrollmentRequest(this);
         int from_bitField0_ = bitField0_;
         int to_bitField0_ = 0;
         if (((from_bitField0_ & 0x00000001) == 0x00000001)) {
@@ -1587,23 +1628,23 @@ public final class TexasPokerVoicePrintService {
         if (((from_bitField0_ & 0x00000004) == 0x00000004)) {
           to_bitField0_ |= 0x00000004;
         }
-        result.vVoiceDatas_ = vVoiceDatas_;
+        result.filePath_ = filePath_;
         result.bitField0_ = to_bitField0_;
         onBuilt();
         return result;
       }
 
       public Builder mergeFrom(com.google.protobuf.Message other) {
-        if (other instanceof com.texaspoker.moment.TexasPokerVoicePrintService.createVoiceEnrollmentRequest) {
-          return mergeFrom((com.texaspoker.moment.TexasPokerVoicePrintService.createVoiceEnrollmentRequest)other);
+        if (other instanceof com.texaspoker.moment.TexasPokerVoicePrintService.CreateVoiceEnrollmentRequest) {
+          return mergeFrom((com.texaspoker.moment.TexasPokerVoicePrintService.CreateVoiceEnrollmentRequest)other);
         } else {
           super.mergeFrom(other);
           return this;
         }
       }
 
-      public Builder mergeFrom(com.texaspoker.moment.TexasPokerVoicePrintService.createVoiceEnrollmentRequest other) {
-        if (other == com.texaspoker.moment.TexasPokerVoicePrintService.createVoiceEnrollmentRequest.getDefaultInstance()) return this;
+      public Builder mergeFrom(com.texaspoker.moment.TexasPokerVoicePrintService.CreateVoiceEnrollmentRequest other) {
+        if (other == com.texaspoker.moment.TexasPokerVoicePrintService.CreateVoiceEnrollmentRequest.getDefaultInstance()) return this;
         if (other.hasUuid()) {
           setUuid(other.getUuid());
         }
@@ -1612,8 +1653,10 @@ public final class TexasPokerVoicePrintService {
           phrase_ = other.phrase_;
           onChanged();
         }
-        if (other.hasVVoiceDatas()) {
-          setVVoiceDatas(other.getVVoiceDatas());
+        if (other.hasFilePath()) {
+          bitField0_ |= 0x00000004;
+          filePath_ = other.filePath_;
+          onChanged();
         }
         this.mergeUnknownFields(other.getUnknownFields());
         return this;
@@ -1631,11 +1674,11 @@ public final class TexasPokerVoicePrintService {
           com.google.protobuf.CodedInputStream input,
           com.google.protobuf.ExtensionRegistryLite extensionRegistry)
           throws java.io.IOException {
-        com.texaspoker.moment.TexasPokerVoicePrintService.createVoiceEnrollmentRequest parsedMessage = null;
+        com.texaspoker.moment.TexasPokerVoicePrintService.CreateVoiceEnrollmentRequest parsedMessage = null;
         try {
           parsedMessage = PARSER.parsePartialFrom(input, extensionRegistry);
         } catch (com.google.protobuf.InvalidProtocolBufferException e) {
-          parsedMessage = (com.texaspoker.moment.TexasPokerVoicePrintService.createVoiceEnrollmentRequest) e.getUnfinishedMessage();
+          parsedMessage = (com.texaspoker.moment.TexasPokerVoicePrintService.CreateVoiceEnrollmentRequest) e.getUnfinishedMessage();
           throw e;
         } finally {
           if (parsedMessage != null) {
@@ -1778,70 +1821,119 @@ public final class TexasPokerVoicePrintService {
         return this;
       }
 
-      private com.google.protobuf.ByteString vVoiceDatas_ = com.google.protobuf.ByteString.EMPTY;
+      private java.lang.Object filePath_ = "";
       /**
-       * <code>optional bytes vVoiceDatas = 3;</code>
+       * <code>optional string filePath = 3;</code>
        *
        * <pre>
        *语音文件路径
        * </pre>
        */
-      public boolean hasVVoiceDatas() {
+      public boolean hasFilePath() {
         return ((bitField0_ & 0x00000004) == 0x00000004);
       }
       /**
-       * <code>optional bytes vVoiceDatas = 3;</code>
+       * <code>optional string filePath = 3;</code>
        *
        * <pre>
        *语音文件路径
        * </pre>
        */
-      public com.google.protobuf.ByteString getVVoiceDatas() {
-        return vVoiceDatas_;
+      public java.lang.String getFilePath() {
+        java.lang.Object ref = filePath_;
+        if (!(ref instanceof java.lang.String)) {
+          com.google.protobuf.ByteString bs =
+              (com.google.protobuf.ByteString) ref;
+          java.lang.String s = bs.toStringUtf8();
+          if (bs.isValidUtf8()) {
+            filePath_ = s;
+          }
+          return s;
+        } else {
+          return (java.lang.String) ref;
+        }
       }
       /**
-       * <code>optional bytes vVoiceDatas = 3;</code>
+       * <code>optional string filePath = 3;</code>
        *
        * <pre>
        *语音文件路径
        * </pre>
        */
-      public Builder setVVoiceDatas(com.google.protobuf.ByteString value) {
+      public com.google.protobuf.ByteString
+          getFilePathBytes() {
+        java.lang.Object ref = filePath_;
+        if (ref instanceof String) {
+          com.google.protobuf.ByteString b = 
+              com.google.protobuf.ByteString.copyFromUtf8(
+                  (java.lang.String) ref);
+          filePath_ = b;
+          return b;
+        } else {
+          return (com.google.protobuf.ByteString) ref;
+        }
+      }
+      /**
+       * <code>optional string filePath = 3;</code>
+       *
+       * <pre>
+       *语音文件路径
+       * </pre>
+       */
+      public Builder setFilePath(
+          java.lang.String value) {
         if (value == null) {
     throw new NullPointerException();
   }
   bitField0_ |= 0x00000004;
-        vVoiceDatas_ = value;
+        filePath_ = value;
         onChanged();
         return this;
       }
       /**
-       * <code>optional bytes vVoiceDatas = 3;</code>
+       * <code>optional string filePath = 3;</code>
        *
        * <pre>
        *语音文件路径
        * </pre>
        */
-      public Builder clearVVoiceDatas() {
+      public Builder clearFilePath() {
         bitField0_ = (bitField0_ & ~0x00000004);
-        vVoiceDatas_ = getDefaultInstance().getVVoiceDatas();
+        filePath_ = getDefaultInstance().getFilePath();
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>optional string filePath = 3;</code>
+       *
+       * <pre>
+       *语音文件路径
+       * </pre>
+       */
+      public Builder setFilePathBytes(
+          com.google.protobuf.ByteString value) {
+        if (value == null) {
+    throw new NullPointerException();
+  }
+  bitField0_ |= 0x00000004;
+        filePath_ = value;
         onChanged();
         return this;
       }
 
-      // @@protoc_insertion_point(builder_scope:texaspoker.createVoiceEnrollmentRequest)
+      // @@protoc_insertion_point(builder_scope:texaspoker.CreateVoiceEnrollmentRequest)
     }
 
     static {
-      defaultInstance = new createVoiceEnrollmentRequest(true);
+      defaultInstance = new CreateVoiceEnrollmentRequest(true);
       defaultInstance.initFields();
     }
 
-    // @@protoc_insertion_point(class_scope:texaspoker.createVoiceEnrollmentRequest)
+    // @@protoc_insertion_point(class_scope:texaspoker.CreateVoiceEnrollmentRequest)
   }
 
-  public interface createVoiceEnrollmentResponseOrBuilder extends
-      // @@protoc_insertion_point(interface_extends:texaspoker.createVoiceEnrollmentResponse)
+  public interface CreateVoiceEnrollmentResponseOrBuilder extends
+      // @@protoc_insertion_point(interface_extends:texaspoker.CreateVoiceEnrollmentResponse)
       com.google.protobuf.MessageOrBuilder {
 
     /**
@@ -1854,25 +1946,25 @@ public final class TexasPokerVoicePrintService {
     int getVErrCode();
   }
   /**
-   * Protobuf type {@code texaspoker.createVoiceEnrollmentResponse}
+   * Protobuf type {@code texaspoker.CreateVoiceEnrollmentResponse}
    */
-  public static final class createVoiceEnrollmentResponse extends
+  public static final class CreateVoiceEnrollmentResponse extends
       com.google.protobuf.GeneratedMessage implements
-      // @@protoc_insertion_point(message_implements:texaspoker.createVoiceEnrollmentResponse)
-      createVoiceEnrollmentResponseOrBuilder {
-    // Use createVoiceEnrollmentResponse.newBuilder() to construct.
-    private createVoiceEnrollmentResponse(com.google.protobuf.GeneratedMessage.Builder<?> builder) {
+      // @@protoc_insertion_point(message_implements:texaspoker.CreateVoiceEnrollmentResponse)
+      CreateVoiceEnrollmentResponseOrBuilder {
+    // Use CreateVoiceEnrollmentResponse.newBuilder() to construct.
+    private CreateVoiceEnrollmentResponse(com.google.protobuf.GeneratedMessage.Builder<?> builder) {
       super(builder);
       this.unknownFields = builder.getUnknownFields();
     }
-    private createVoiceEnrollmentResponse(boolean noInit) { this.unknownFields = com.google.protobuf.UnknownFieldSet.getDefaultInstance(); }
+    private CreateVoiceEnrollmentResponse(boolean noInit) { this.unknownFields = com.google.protobuf.UnknownFieldSet.getDefaultInstance(); }
 
-    private static final createVoiceEnrollmentResponse defaultInstance;
-    public static createVoiceEnrollmentResponse getDefaultInstance() {
+    private static final CreateVoiceEnrollmentResponse defaultInstance;
+    public static CreateVoiceEnrollmentResponse getDefaultInstance() {
       return defaultInstance;
     }
 
-    public createVoiceEnrollmentResponse getDefaultInstanceForType() {
+    public CreateVoiceEnrollmentResponse getDefaultInstanceForType() {
       return defaultInstance;
     }
 
@@ -1882,7 +1974,7 @@ public final class TexasPokerVoicePrintService {
         getUnknownFields() {
       return this.unknownFields;
     }
-    private createVoiceEnrollmentResponse(
+    private CreateVoiceEnrollmentResponse(
         com.google.protobuf.CodedInputStream input,
         com.google.protobuf.ExtensionRegistryLite extensionRegistry)
         throws com.google.protobuf.InvalidProtocolBufferException {
@@ -1924,28 +2016,28 @@ public final class TexasPokerVoicePrintService {
     }
     public static final com.google.protobuf.Descriptors.Descriptor
         getDescriptor() {
-      return com.texaspoker.moment.TexasPokerVoicePrintService.internal_static_texaspoker_createVoiceEnrollmentResponse_descriptor;
+      return com.texaspoker.moment.TexasPokerVoicePrintService.internal_static_texaspoker_CreateVoiceEnrollmentResponse_descriptor;
     }
 
     protected com.google.protobuf.GeneratedMessage.FieldAccessorTable
         internalGetFieldAccessorTable() {
-      return com.texaspoker.moment.TexasPokerVoicePrintService.internal_static_texaspoker_createVoiceEnrollmentResponse_fieldAccessorTable
+      return com.texaspoker.moment.TexasPokerVoicePrintService.internal_static_texaspoker_CreateVoiceEnrollmentResponse_fieldAccessorTable
           .ensureFieldAccessorsInitialized(
-              com.texaspoker.moment.TexasPokerVoicePrintService.createVoiceEnrollmentResponse.class, com.texaspoker.moment.TexasPokerVoicePrintService.createVoiceEnrollmentResponse.Builder.class);
+              com.texaspoker.moment.TexasPokerVoicePrintService.CreateVoiceEnrollmentResponse.class, com.texaspoker.moment.TexasPokerVoicePrintService.CreateVoiceEnrollmentResponse.Builder.class);
     }
 
-    public static com.google.protobuf.Parser<createVoiceEnrollmentResponse> PARSER =
-        new com.google.protobuf.AbstractParser<createVoiceEnrollmentResponse>() {
-      public createVoiceEnrollmentResponse parsePartialFrom(
+    public static com.google.protobuf.Parser<CreateVoiceEnrollmentResponse> PARSER =
+        new com.google.protobuf.AbstractParser<CreateVoiceEnrollmentResponse>() {
+      public CreateVoiceEnrollmentResponse parsePartialFrom(
           com.google.protobuf.CodedInputStream input,
           com.google.protobuf.ExtensionRegistryLite extensionRegistry)
           throws com.google.protobuf.InvalidProtocolBufferException {
-        return new createVoiceEnrollmentResponse(input, extensionRegistry);
+        return new CreateVoiceEnrollmentResponse(input, extensionRegistry);
       }
     };
 
     @java.lang.Override
-    public com.google.protobuf.Parser<createVoiceEnrollmentResponse> getParserForType() {
+    public com.google.protobuf.Parser<CreateVoiceEnrollmentResponse> getParserForType() {
       return PARSER;
     }
 
@@ -2013,53 +2105,53 @@ public final class TexasPokerVoicePrintService {
       return super.writeReplace();
     }
 
-    public static com.texaspoker.moment.TexasPokerVoicePrintService.createVoiceEnrollmentResponse parseFrom(
+    public static com.texaspoker.moment.TexasPokerVoicePrintService.CreateVoiceEnrollmentResponse parseFrom(
         com.google.protobuf.ByteString data)
         throws com.google.protobuf.InvalidProtocolBufferException {
       return PARSER.parseFrom(data);
     }
-    public static com.texaspoker.moment.TexasPokerVoicePrintService.createVoiceEnrollmentResponse parseFrom(
+    public static com.texaspoker.moment.TexasPokerVoicePrintService.CreateVoiceEnrollmentResponse parseFrom(
         com.google.protobuf.ByteString data,
         com.google.protobuf.ExtensionRegistryLite extensionRegistry)
         throws com.google.protobuf.InvalidProtocolBufferException {
       return PARSER.parseFrom(data, extensionRegistry);
     }
-    public static com.texaspoker.moment.TexasPokerVoicePrintService.createVoiceEnrollmentResponse parseFrom(byte[] data)
+    public static com.texaspoker.moment.TexasPokerVoicePrintService.CreateVoiceEnrollmentResponse parseFrom(byte[] data)
         throws com.google.protobuf.InvalidProtocolBufferException {
       return PARSER.parseFrom(data);
     }
-    public static com.texaspoker.moment.TexasPokerVoicePrintService.createVoiceEnrollmentResponse parseFrom(
+    public static com.texaspoker.moment.TexasPokerVoicePrintService.CreateVoiceEnrollmentResponse parseFrom(
         byte[] data,
         com.google.protobuf.ExtensionRegistryLite extensionRegistry)
         throws com.google.protobuf.InvalidProtocolBufferException {
       return PARSER.parseFrom(data, extensionRegistry);
     }
-    public static com.texaspoker.moment.TexasPokerVoicePrintService.createVoiceEnrollmentResponse parseFrom(java.io.InputStream input)
+    public static com.texaspoker.moment.TexasPokerVoicePrintService.CreateVoiceEnrollmentResponse parseFrom(java.io.InputStream input)
         throws java.io.IOException {
       return PARSER.parseFrom(input);
     }
-    public static com.texaspoker.moment.TexasPokerVoicePrintService.createVoiceEnrollmentResponse parseFrom(
+    public static com.texaspoker.moment.TexasPokerVoicePrintService.CreateVoiceEnrollmentResponse parseFrom(
         java.io.InputStream input,
         com.google.protobuf.ExtensionRegistryLite extensionRegistry)
         throws java.io.IOException {
       return PARSER.parseFrom(input, extensionRegistry);
     }
-    public static com.texaspoker.moment.TexasPokerVoicePrintService.createVoiceEnrollmentResponse parseDelimitedFrom(java.io.InputStream input)
+    public static com.texaspoker.moment.TexasPokerVoicePrintService.CreateVoiceEnrollmentResponse parseDelimitedFrom(java.io.InputStream input)
         throws java.io.IOException {
       return PARSER.parseDelimitedFrom(input);
     }
-    public static com.texaspoker.moment.TexasPokerVoicePrintService.createVoiceEnrollmentResponse parseDelimitedFrom(
+    public static com.texaspoker.moment.TexasPokerVoicePrintService.CreateVoiceEnrollmentResponse parseDelimitedFrom(
         java.io.InputStream input,
         com.google.protobuf.ExtensionRegistryLite extensionRegistry)
         throws java.io.IOException {
       return PARSER.parseDelimitedFrom(input, extensionRegistry);
     }
-    public static com.texaspoker.moment.TexasPokerVoicePrintService.createVoiceEnrollmentResponse parseFrom(
+    public static com.texaspoker.moment.TexasPokerVoicePrintService.CreateVoiceEnrollmentResponse parseFrom(
         com.google.protobuf.CodedInputStream input)
         throws java.io.IOException {
       return PARSER.parseFrom(input);
     }
-    public static com.texaspoker.moment.TexasPokerVoicePrintService.createVoiceEnrollmentResponse parseFrom(
+    public static com.texaspoker.moment.TexasPokerVoicePrintService.CreateVoiceEnrollmentResponse parseFrom(
         com.google.protobuf.CodedInputStream input,
         com.google.protobuf.ExtensionRegistryLite extensionRegistry)
         throws java.io.IOException {
@@ -2068,7 +2160,7 @@ public final class TexasPokerVoicePrintService {
 
     public static Builder newBuilder() { return Builder.create(); }
     public Builder newBuilderForType() { return newBuilder(); }
-    public static Builder newBuilder(com.texaspoker.moment.TexasPokerVoicePrintService.createVoiceEnrollmentResponse prototype) {
+    public static Builder newBuilder(com.texaspoker.moment.TexasPokerVoicePrintService.CreateVoiceEnrollmentResponse prototype) {
       return newBuilder().mergeFrom(prototype);
     }
     public Builder toBuilder() { return newBuilder(this); }
@@ -2080,25 +2172,25 @@ public final class TexasPokerVoicePrintService {
       return builder;
     }
     /**
-     * Protobuf type {@code texaspoker.createVoiceEnrollmentResponse}
+     * Protobuf type {@code texaspoker.CreateVoiceEnrollmentResponse}
      */
     public static final class Builder extends
         com.google.protobuf.GeneratedMessage.Builder<Builder> implements
-        // @@protoc_insertion_point(builder_implements:texaspoker.createVoiceEnrollmentResponse)
-        com.texaspoker.moment.TexasPokerVoicePrintService.createVoiceEnrollmentResponseOrBuilder {
+        // @@protoc_insertion_point(builder_implements:texaspoker.CreateVoiceEnrollmentResponse)
+        com.texaspoker.moment.TexasPokerVoicePrintService.CreateVoiceEnrollmentResponseOrBuilder {
       public static final com.google.protobuf.Descriptors.Descriptor
           getDescriptor() {
-        return com.texaspoker.moment.TexasPokerVoicePrintService.internal_static_texaspoker_createVoiceEnrollmentResponse_descriptor;
+        return com.texaspoker.moment.TexasPokerVoicePrintService.internal_static_texaspoker_CreateVoiceEnrollmentResponse_descriptor;
       }
 
       protected com.google.protobuf.GeneratedMessage.FieldAccessorTable
           internalGetFieldAccessorTable() {
-        return com.texaspoker.moment.TexasPokerVoicePrintService.internal_static_texaspoker_createVoiceEnrollmentResponse_fieldAccessorTable
+        return com.texaspoker.moment.TexasPokerVoicePrintService.internal_static_texaspoker_CreateVoiceEnrollmentResponse_fieldAccessorTable
             .ensureFieldAccessorsInitialized(
-                com.texaspoker.moment.TexasPokerVoicePrintService.createVoiceEnrollmentResponse.class, com.texaspoker.moment.TexasPokerVoicePrintService.createVoiceEnrollmentResponse.Builder.class);
+                com.texaspoker.moment.TexasPokerVoicePrintService.CreateVoiceEnrollmentResponse.class, com.texaspoker.moment.TexasPokerVoicePrintService.CreateVoiceEnrollmentResponse.Builder.class);
       }
 
-      // Construct using com.texaspoker.moment.TexasPokerVoicePrintService.createVoiceEnrollmentResponse.newBuilder()
+      // Construct using com.texaspoker.moment.TexasPokerVoicePrintService.CreateVoiceEnrollmentResponse.newBuilder()
       private Builder() {
         maybeForceBuilderInitialization();
       }
@@ -2129,23 +2221,23 @@ public final class TexasPokerVoicePrintService {
 
       public com.google.protobuf.Descriptors.Descriptor
           getDescriptorForType() {
-        return com.texaspoker.moment.TexasPokerVoicePrintService.internal_static_texaspoker_createVoiceEnrollmentResponse_descriptor;
+        return com.texaspoker.moment.TexasPokerVoicePrintService.internal_static_texaspoker_CreateVoiceEnrollmentResponse_descriptor;
       }
 
-      public com.texaspoker.moment.TexasPokerVoicePrintService.createVoiceEnrollmentResponse getDefaultInstanceForType() {
-        return com.texaspoker.moment.TexasPokerVoicePrintService.createVoiceEnrollmentResponse.getDefaultInstance();
+      public com.texaspoker.moment.TexasPokerVoicePrintService.CreateVoiceEnrollmentResponse getDefaultInstanceForType() {
+        return com.texaspoker.moment.TexasPokerVoicePrintService.CreateVoiceEnrollmentResponse.getDefaultInstance();
       }
 
-      public com.texaspoker.moment.TexasPokerVoicePrintService.createVoiceEnrollmentResponse build() {
-        com.texaspoker.moment.TexasPokerVoicePrintService.createVoiceEnrollmentResponse result = buildPartial();
+      public com.texaspoker.moment.TexasPokerVoicePrintService.CreateVoiceEnrollmentResponse build() {
+        com.texaspoker.moment.TexasPokerVoicePrintService.CreateVoiceEnrollmentResponse result = buildPartial();
         if (!result.isInitialized()) {
           throw newUninitializedMessageException(result);
         }
         return result;
       }
 
-      public com.texaspoker.moment.TexasPokerVoicePrintService.createVoiceEnrollmentResponse buildPartial() {
-        com.texaspoker.moment.TexasPokerVoicePrintService.createVoiceEnrollmentResponse result = new com.texaspoker.moment.TexasPokerVoicePrintService.createVoiceEnrollmentResponse(this);
+      public com.texaspoker.moment.TexasPokerVoicePrintService.CreateVoiceEnrollmentResponse buildPartial() {
+        com.texaspoker.moment.TexasPokerVoicePrintService.CreateVoiceEnrollmentResponse result = new com.texaspoker.moment.TexasPokerVoicePrintService.CreateVoiceEnrollmentResponse(this);
         int from_bitField0_ = bitField0_;
         int to_bitField0_ = 0;
         if (((from_bitField0_ & 0x00000001) == 0x00000001)) {
@@ -2158,16 +2250,16 @@ public final class TexasPokerVoicePrintService {
       }
 
       public Builder mergeFrom(com.google.protobuf.Message other) {
-        if (other instanceof com.texaspoker.moment.TexasPokerVoicePrintService.createVoiceEnrollmentResponse) {
-          return mergeFrom((com.texaspoker.moment.TexasPokerVoicePrintService.createVoiceEnrollmentResponse)other);
+        if (other instanceof com.texaspoker.moment.TexasPokerVoicePrintService.CreateVoiceEnrollmentResponse) {
+          return mergeFrom((com.texaspoker.moment.TexasPokerVoicePrintService.CreateVoiceEnrollmentResponse)other);
         } else {
           super.mergeFrom(other);
           return this;
         }
       }
 
-      public Builder mergeFrom(com.texaspoker.moment.TexasPokerVoicePrintService.createVoiceEnrollmentResponse other) {
-        if (other == com.texaspoker.moment.TexasPokerVoicePrintService.createVoiceEnrollmentResponse.getDefaultInstance()) return this;
+      public Builder mergeFrom(com.texaspoker.moment.TexasPokerVoicePrintService.CreateVoiceEnrollmentResponse other) {
+        if (other == com.texaspoker.moment.TexasPokerVoicePrintService.CreateVoiceEnrollmentResponse.getDefaultInstance()) return this;
         if (other.hasVErrCode()) {
           setVErrCode(other.getVErrCode());
         }
@@ -2187,11 +2279,11 @@ public final class TexasPokerVoicePrintService {
           com.google.protobuf.CodedInputStream input,
           com.google.protobuf.ExtensionRegistryLite extensionRegistry)
           throws java.io.IOException {
-        com.texaspoker.moment.TexasPokerVoicePrintService.createVoiceEnrollmentResponse parsedMessage = null;
+        com.texaspoker.moment.TexasPokerVoicePrintService.CreateVoiceEnrollmentResponse parsedMessage = null;
         try {
           parsedMessage = PARSER.parsePartialFrom(input, extensionRegistry);
         } catch (com.google.protobuf.InvalidProtocolBufferException e) {
-          parsedMessage = (com.texaspoker.moment.TexasPokerVoicePrintService.createVoiceEnrollmentResponse) e.getUnfinishedMessage();
+          parsedMessage = (com.texaspoker.moment.TexasPokerVoicePrintService.CreateVoiceEnrollmentResponse) e.getUnfinishedMessage();
           throw e;
         } finally {
           if (parsedMessage != null) {
@@ -2234,19 +2326,19 @@ public final class TexasPokerVoicePrintService {
         return this;
       }
 
-      // @@protoc_insertion_point(builder_scope:texaspoker.createVoiceEnrollmentResponse)
+      // @@protoc_insertion_point(builder_scope:texaspoker.CreateVoiceEnrollmentResponse)
     }
 
     static {
-      defaultInstance = new createVoiceEnrollmentResponse(true);
+      defaultInstance = new CreateVoiceEnrollmentResponse(true);
       defaultInstance.initFields();
     }
 
-    // @@protoc_insertion_point(class_scope:texaspoker.createVoiceEnrollmentResponse)
+    // @@protoc_insertion_point(class_scope:texaspoker.CreateVoiceEnrollmentResponse)
   }
 
-  public interface deRegistRequestOrBuilder extends
-      // @@protoc_insertion_point(interface_extends:texaspoker.deRegistRequest)
+  public interface DeRegistRequestOrBuilder extends
+      // @@protoc_insertion_point(interface_extends:texaspoker.DeRegistRequest)
       com.google.protobuf.MessageOrBuilder {
 
     /**
@@ -2259,29 +2351,29 @@ public final class TexasPokerVoicePrintService {
     long getUuid();
   }
   /**
-   * Protobuf type {@code texaspoker.deRegistRequest}
+   * Protobuf type {@code texaspoker.DeRegistRequest}
    *
    * <pre>
    *取消验证
    * </pre>
    */
-  public static final class deRegistRequest extends
+  public static final class DeRegistRequest extends
       com.google.protobuf.GeneratedMessage implements
-      // @@protoc_insertion_point(message_implements:texaspoker.deRegistRequest)
-      deRegistRequestOrBuilder {
-    // Use deRegistRequest.newBuilder() to construct.
-    private deRegistRequest(com.google.protobuf.GeneratedMessage.Builder<?> builder) {
+      // @@protoc_insertion_point(message_implements:texaspoker.DeRegistRequest)
+      DeRegistRequestOrBuilder {
+    // Use DeRegistRequest.newBuilder() to construct.
+    private DeRegistRequest(com.google.protobuf.GeneratedMessage.Builder<?> builder) {
       super(builder);
       this.unknownFields = builder.getUnknownFields();
     }
-    private deRegistRequest(boolean noInit) { this.unknownFields = com.google.protobuf.UnknownFieldSet.getDefaultInstance(); }
+    private DeRegistRequest(boolean noInit) { this.unknownFields = com.google.protobuf.UnknownFieldSet.getDefaultInstance(); }
 
-    private static final deRegistRequest defaultInstance;
-    public static deRegistRequest getDefaultInstance() {
+    private static final DeRegistRequest defaultInstance;
+    public static DeRegistRequest getDefaultInstance() {
       return defaultInstance;
     }
 
-    public deRegistRequest getDefaultInstanceForType() {
+    public DeRegistRequest getDefaultInstanceForType() {
       return defaultInstance;
     }
 
@@ -2291,7 +2383,7 @@ public final class TexasPokerVoicePrintService {
         getUnknownFields() {
       return this.unknownFields;
     }
-    private deRegistRequest(
+    private DeRegistRequest(
         com.google.protobuf.CodedInputStream input,
         com.google.protobuf.ExtensionRegistryLite extensionRegistry)
         throws com.google.protobuf.InvalidProtocolBufferException {
@@ -2333,28 +2425,28 @@ public final class TexasPokerVoicePrintService {
     }
     public static final com.google.protobuf.Descriptors.Descriptor
         getDescriptor() {
-      return com.texaspoker.moment.TexasPokerVoicePrintService.internal_static_texaspoker_deRegistRequest_descriptor;
+      return com.texaspoker.moment.TexasPokerVoicePrintService.internal_static_texaspoker_DeRegistRequest_descriptor;
     }
 
     protected com.google.protobuf.GeneratedMessage.FieldAccessorTable
         internalGetFieldAccessorTable() {
-      return com.texaspoker.moment.TexasPokerVoicePrintService.internal_static_texaspoker_deRegistRequest_fieldAccessorTable
+      return com.texaspoker.moment.TexasPokerVoicePrintService.internal_static_texaspoker_DeRegistRequest_fieldAccessorTable
           .ensureFieldAccessorsInitialized(
-              com.texaspoker.moment.TexasPokerVoicePrintService.deRegistRequest.class, com.texaspoker.moment.TexasPokerVoicePrintService.deRegistRequest.Builder.class);
+              com.texaspoker.moment.TexasPokerVoicePrintService.DeRegistRequest.class, com.texaspoker.moment.TexasPokerVoicePrintService.DeRegistRequest.Builder.class);
     }
 
-    public static com.google.protobuf.Parser<deRegistRequest> PARSER =
-        new com.google.protobuf.AbstractParser<deRegistRequest>() {
-      public deRegistRequest parsePartialFrom(
+    public static com.google.protobuf.Parser<DeRegistRequest> PARSER =
+        new com.google.protobuf.AbstractParser<DeRegistRequest>() {
+      public DeRegistRequest parsePartialFrom(
           com.google.protobuf.CodedInputStream input,
           com.google.protobuf.ExtensionRegistryLite extensionRegistry)
           throws com.google.protobuf.InvalidProtocolBufferException {
-        return new deRegistRequest(input, extensionRegistry);
+        return new DeRegistRequest(input, extensionRegistry);
       }
     };
 
     @java.lang.Override
-    public com.google.protobuf.Parser<deRegistRequest> getParserForType() {
+    public com.google.protobuf.Parser<DeRegistRequest> getParserForType() {
       return PARSER;
     }
 
@@ -2422,53 +2514,53 @@ public final class TexasPokerVoicePrintService {
       return super.writeReplace();
     }
 
-    public static com.texaspoker.moment.TexasPokerVoicePrintService.deRegistRequest parseFrom(
+    public static com.texaspoker.moment.TexasPokerVoicePrintService.DeRegistRequest parseFrom(
         com.google.protobuf.ByteString data)
         throws com.google.protobuf.InvalidProtocolBufferException {
       return PARSER.parseFrom(data);
     }
-    public static com.texaspoker.moment.TexasPokerVoicePrintService.deRegistRequest parseFrom(
+    public static com.texaspoker.moment.TexasPokerVoicePrintService.DeRegistRequest parseFrom(
         com.google.protobuf.ByteString data,
         com.google.protobuf.ExtensionRegistryLite extensionRegistry)
         throws com.google.protobuf.InvalidProtocolBufferException {
       return PARSER.parseFrom(data, extensionRegistry);
     }
-    public static com.texaspoker.moment.TexasPokerVoicePrintService.deRegistRequest parseFrom(byte[] data)
+    public static com.texaspoker.moment.TexasPokerVoicePrintService.DeRegistRequest parseFrom(byte[] data)
         throws com.google.protobuf.InvalidProtocolBufferException {
       return PARSER.parseFrom(data);
     }
-    public static com.texaspoker.moment.TexasPokerVoicePrintService.deRegistRequest parseFrom(
+    public static com.texaspoker.moment.TexasPokerVoicePrintService.DeRegistRequest parseFrom(
         byte[] data,
         com.google.protobuf.ExtensionRegistryLite extensionRegistry)
         throws com.google.protobuf.InvalidProtocolBufferException {
       return PARSER.parseFrom(data, extensionRegistry);
     }
-    public static com.texaspoker.moment.TexasPokerVoicePrintService.deRegistRequest parseFrom(java.io.InputStream input)
+    public static com.texaspoker.moment.TexasPokerVoicePrintService.DeRegistRequest parseFrom(java.io.InputStream input)
         throws java.io.IOException {
       return PARSER.parseFrom(input);
     }
-    public static com.texaspoker.moment.TexasPokerVoicePrintService.deRegistRequest parseFrom(
+    public static com.texaspoker.moment.TexasPokerVoicePrintService.DeRegistRequest parseFrom(
         java.io.InputStream input,
         com.google.protobuf.ExtensionRegistryLite extensionRegistry)
         throws java.io.IOException {
       return PARSER.parseFrom(input, extensionRegistry);
     }
-    public static com.texaspoker.moment.TexasPokerVoicePrintService.deRegistRequest parseDelimitedFrom(java.io.InputStream input)
+    public static com.texaspoker.moment.TexasPokerVoicePrintService.DeRegistRequest parseDelimitedFrom(java.io.InputStream input)
         throws java.io.IOException {
       return PARSER.parseDelimitedFrom(input);
     }
-    public static com.texaspoker.moment.TexasPokerVoicePrintService.deRegistRequest parseDelimitedFrom(
+    public static com.texaspoker.moment.TexasPokerVoicePrintService.DeRegistRequest parseDelimitedFrom(
         java.io.InputStream input,
         com.google.protobuf.ExtensionRegistryLite extensionRegistry)
         throws java.io.IOException {
       return PARSER.parseDelimitedFrom(input, extensionRegistry);
     }
-    public static com.texaspoker.moment.TexasPokerVoicePrintService.deRegistRequest parseFrom(
+    public static com.texaspoker.moment.TexasPokerVoicePrintService.DeRegistRequest parseFrom(
         com.google.protobuf.CodedInputStream input)
         throws java.io.IOException {
       return PARSER.parseFrom(input);
     }
-    public static com.texaspoker.moment.TexasPokerVoicePrintService.deRegistRequest parseFrom(
+    public static com.texaspoker.moment.TexasPokerVoicePrintService.DeRegistRequest parseFrom(
         com.google.protobuf.CodedInputStream input,
         com.google.protobuf.ExtensionRegistryLite extensionRegistry)
         throws java.io.IOException {
@@ -2477,7 +2569,7 @@ public final class TexasPokerVoicePrintService {
 
     public static Builder newBuilder() { return Builder.create(); }
     public Builder newBuilderForType() { return newBuilder(); }
-    public static Builder newBuilder(com.texaspoker.moment.TexasPokerVoicePrintService.deRegistRequest prototype) {
+    public static Builder newBuilder(com.texaspoker.moment.TexasPokerVoicePrintService.DeRegistRequest prototype) {
       return newBuilder().mergeFrom(prototype);
     }
     public Builder toBuilder() { return newBuilder(this); }
@@ -2489,7 +2581,7 @@ public final class TexasPokerVoicePrintService {
       return builder;
     }
     /**
-     * Protobuf type {@code texaspoker.deRegistRequest}
+     * Protobuf type {@code texaspoker.DeRegistRequest}
      *
      * <pre>
      *取消验证
@@ -2497,21 +2589,21 @@ public final class TexasPokerVoicePrintService {
      */
     public static final class Builder extends
         com.google.protobuf.GeneratedMessage.Builder<Builder> implements
-        // @@protoc_insertion_point(builder_implements:texaspoker.deRegistRequest)
-        com.texaspoker.moment.TexasPokerVoicePrintService.deRegistRequestOrBuilder {
+        // @@protoc_insertion_point(builder_implements:texaspoker.DeRegistRequest)
+        com.texaspoker.moment.TexasPokerVoicePrintService.DeRegistRequestOrBuilder {
       public static final com.google.protobuf.Descriptors.Descriptor
           getDescriptor() {
-        return com.texaspoker.moment.TexasPokerVoicePrintService.internal_static_texaspoker_deRegistRequest_descriptor;
+        return com.texaspoker.moment.TexasPokerVoicePrintService.internal_static_texaspoker_DeRegistRequest_descriptor;
       }
 
       protected com.google.protobuf.GeneratedMessage.FieldAccessorTable
           internalGetFieldAccessorTable() {
-        return com.texaspoker.moment.TexasPokerVoicePrintService.internal_static_texaspoker_deRegistRequest_fieldAccessorTable
+        return com.texaspoker.moment.TexasPokerVoicePrintService.internal_static_texaspoker_DeRegistRequest_fieldAccessorTable
             .ensureFieldAccessorsInitialized(
-                com.texaspoker.moment.TexasPokerVoicePrintService.deRegistRequest.class, com.texaspoker.moment.TexasPokerVoicePrintService.deRegistRequest.Builder.class);
+                com.texaspoker.moment.TexasPokerVoicePrintService.DeRegistRequest.class, com.texaspoker.moment.TexasPokerVoicePrintService.DeRegistRequest.Builder.class);
       }
 
-      // Construct using com.texaspoker.moment.TexasPokerVoicePrintService.deRegistRequest.newBuilder()
+      // Construct using com.texaspoker.moment.TexasPokerVoicePrintService.DeRegistRequest.newBuilder()
       private Builder() {
         maybeForceBuilderInitialization();
       }
@@ -2542,23 +2634,23 @@ public final class TexasPokerVoicePrintService {
 
       public com.google.protobuf.Descriptors.Descriptor
           getDescriptorForType() {
-        return com.texaspoker.moment.TexasPokerVoicePrintService.internal_static_texaspoker_deRegistRequest_descriptor;
+        return com.texaspoker.moment.TexasPokerVoicePrintService.internal_static_texaspoker_DeRegistRequest_descriptor;
       }
 
-      public com.texaspoker.moment.TexasPokerVoicePrintService.deRegistRequest getDefaultInstanceForType() {
-        return com.texaspoker.moment.TexasPokerVoicePrintService.deRegistRequest.getDefaultInstance();
+      public com.texaspoker.moment.TexasPokerVoicePrintService.DeRegistRequest getDefaultInstanceForType() {
+        return com.texaspoker.moment.TexasPokerVoicePrintService.DeRegistRequest.getDefaultInstance();
       }
 
-      public com.texaspoker.moment.TexasPokerVoicePrintService.deRegistRequest build() {
-        com.texaspoker.moment.TexasPokerVoicePrintService.deRegistRequest result = buildPartial();
+      public com.texaspoker.moment.TexasPokerVoicePrintService.DeRegistRequest build() {
+        com.texaspoker.moment.TexasPokerVoicePrintService.DeRegistRequest result = buildPartial();
         if (!result.isInitialized()) {
           throw newUninitializedMessageException(result);
         }
         return result;
       }
 
-      public com.texaspoker.moment.TexasPokerVoicePrintService.deRegistRequest buildPartial() {
-        com.texaspoker.moment.TexasPokerVoicePrintService.deRegistRequest result = new com.texaspoker.moment.TexasPokerVoicePrintService.deRegistRequest(this);
+      public com.texaspoker.moment.TexasPokerVoicePrintService.DeRegistRequest buildPartial() {
+        com.texaspoker.moment.TexasPokerVoicePrintService.DeRegistRequest result = new com.texaspoker.moment.TexasPokerVoicePrintService.DeRegistRequest(this);
         int from_bitField0_ = bitField0_;
         int to_bitField0_ = 0;
         if (((from_bitField0_ & 0x00000001) == 0x00000001)) {
@@ -2571,16 +2663,16 @@ public final class TexasPokerVoicePrintService {
       }
 
       public Builder mergeFrom(com.google.protobuf.Message other) {
-        if (other instanceof com.texaspoker.moment.TexasPokerVoicePrintService.deRegistRequest) {
-          return mergeFrom((com.texaspoker.moment.TexasPokerVoicePrintService.deRegistRequest)other);
+        if (other instanceof com.texaspoker.moment.TexasPokerVoicePrintService.DeRegistRequest) {
+          return mergeFrom((com.texaspoker.moment.TexasPokerVoicePrintService.DeRegistRequest)other);
         } else {
           super.mergeFrom(other);
           return this;
         }
       }
 
-      public Builder mergeFrom(com.texaspoker.moment.TexasPokerVoicePrintService.deRegistRequest other) {
-        if (other == com.texaspoker.moment.TexasPokerVoicePrintService.deRegistRequest.getDefaultInstance()) return this;
+      public Builder mergeFrom(com.texaspoker.moment.TexasPokerVoicePrintService.DeRegistRequest other) {
+        if (other == com.texaspoker.moment.TexasPokerVoicePrintService.DeRegistRequest.getDefaultInstance()) return this;
         if (other.hasUuid()) {
           setUuid(other.getUuid());
         }
@@ -2600,11 +2692,11 @@ public final class TexasPokerVoicePrintService {
           com.google.protobuf.CodedInputStream input,
           com.google.protobuf.ExtensionRegistryLite extensionRegistry)
           throws java.io.IOException {
-        com.texaspoker.moment.TexasPokerVoicePrintService.deRegistRequest parsedMessage = null;
+        com.texaspoker.moment.TexasPokerVoicePrintService.DeRegistRequest parsedMessage = null;
         try {
           parsedMessage = PARSER.parsePartialFrom(input, extensionRegistry);
         } catch (com.google.protobuf.InvalidProtocolBufferException e) {
-          parsedMessage = (com.texaspoker.moment.TexasPokerVoicePrintService.deRegistRequest) e.getUnfinishedMessage();
+          parsedMessage = (com.texaspoker.moment.TexasPokerVoicePrintService.DeRegistRequest) e.getUnfinishedMessage();
           throw e;
         } finally {
           if (parsedMessage != null) {
@@ -2647,19 +2739,19 @@ public final class TexasPokerVoicePrintService {
         return this;
       }
 
-      // @@protoc_insertion_point(builder_scope:texaspoker.deRegistRequest)
+      // @@protoc_insertion_point(builder_scope:texaspoker.DeRegistRequest)
     }
 
     static {
-      defaultInstance = new deRegistRequest(true);
+      defaultInstance = new DeRegistRequest(true);
       defaultInstance.initFields();
     }
 
-    // @@protoc_insertion_point(class_scope:texaspoker.deRegistRequest)
+    // @@protoc_insertion_point(class_scope:texaspoker.DeRegistRequest)
   }
 
-  public interface deRegistResponseOrBuilder extends
-      // @@protoc_insertion_point(interface_extends:texaspoker.deRegistResponse)
+  public interface DeRegistResponseOrBuilder extends
+      // @@protoc_insertion_point(interface_extends:texaspoker.DeRegistResponse)
       com.google.protobuf.MessageOrBuilder {
 
     /**
@@ -2680,25 +2772,25 @@ public final class TexasPokerVoicePrintService {
     int getVErrCode();
   }
   /**
-   * Protobuf type {@code texaspoker.deRegistResponse}
+   * Protobuf type {@code texaspoker.DeRegistResponse}
    */
-  public static final class deRegistResponse extends
+  public static final class DeRegistResponse extends
       com.google.protobuf.GeneratedMessage implements
-      // @@protoc_insertion_point(message_implements:texaspoker.deRegistResponse)
-      deRegistResponseOrBuilder {
-    // Use deRegistResponse.newBuilder() to construct.
-    private deRegistResponse(com.google.protobuf.GeneratedMessage.Builder<?> builder) {
+      // @@protoc_insertion_point(message_implements:texaspoker.DeRegistResponse)
+      DeRegistResponseOrBuilder {
+    // Use DeRegistResponse.newBuilder() to construct.
+    private DeRegistResponse(com.google.protobuf.GeneratedMessage.Builder<?> builder) {
       super(builder);
       this.unknownFields = builder.getUnknownFields();
     }
-    private deRegistResponse(boolean noInit) { this.unknownFields = com.google.protobuf.UnknownFieldSet.getDefaultInstance(); }
+    private DeRegistResponse(boolean noInit) { this.unknownFields = com.google.protobuf.UnknownFieldSet.getDefaultInstance(); }
 
-    private static final deRegistResponse defaultInstance;
-    public static deRegistResponse getDefaultInstance() {
+    private static final DeRegistResponse defaultInstance;
+    public static DeRegistResponse getDefaultInstance() {
       return defaultInstance;
     }
 
-    public deRegistResponse getDefaultInstanceForType() {
+    public DeRegistResponse getDefaultInstanceForType() {
       return defaultInstance;
     }
 
@@ -2708,7 +2800,7 @@ public final class TexasPokerVoicePrintService {
         getUnknownFields() {
       return this.unknownFields;
     }
-    private deRegistResponse(
+    private DeRegistResponse(
         com.google.protobuf.CodedInputStream input,
         com.google.protobuf.ExtensionRegistryLite extensionRegistry)
         throws com.google.protobuf.InvalidProtocolBufferException {
@@ -2750,28 +2842,28 @@ public final class TexasPokerVoicePrintService {
     }
     public static final com.google.protobuf.Descriptors.Descriptor
         getDescriptor() {
-      return com.texaspoker.moment.TexasPokerVoicePrintService.internal_static_texaspoker_deRegistResponse_descriptor;
+      return com.texaspoker.moment.TexasPokerVoicePrintService.internal_static_texaspoker_DeRegistResponse_descriptor;
     }
 
     protected com.google.protobuf.GeneratedMessage.FieldAccessorTable
         internalGetFieldAccessorTable() {
-      return com.texaspoker.moment.TexasPokerVoicePrintService.internal_static_texaspoker_deRegistResponse_fieldAccessorTable
+      return com.texaspoker.moment.TexasPokerVoicePrintService.internal_static_texaspoker_DeRegistResponse_fieldAccessorTable
           .ensureFieldAccessorsInitialized(
-              com.texaspoker.moment.TexasPokerVoicePrintService.deRegistResponse.class, com.texaspoker.moment.TexasPokerVoicePrintService.deRegistResponse.Builder.class);
+              com.texaspoker.moment.TexasPokerVoicePrintService.DeRegistResponse.class, com.texaspoker.moment.TexasPokerVoicePrintService.DeRegistResponse.Builder.class);
     }
 
-    public static com.google.protobuf.Parser<deRegistResponse> PARSER =
-        new com.google.protobuf.AbstractParser<deRegistResponse>() {
-      public deRegistResponse parsePartialFrom(
+    public static com.google.protobuf.Parser<DeRegistResponse> PARSER =
+        new com.google.protobuf.AbstractParser<DeRegistResponse>() {
+      public DeRegistResponse parsePartialFrom(
           com.google.protobuf.CodedInputStream input,
           com.google.protobuf.ExtensionRegistryLite extensionRegistry)
           throws com.google.protobuf.InvalidProtocolBufferException {
-        return new deRegistResponse(input, extensionRegistry);
+        return new DeRegistResponse(input, extensionRegistry);
       }
     };
 
     @java.lang.Override
-    public com.google.protobuf.Parser<deRegistResponse> getParserForType() {
+    public com.google.protobuf.Parser<DeRegistResponse> getParserForType() {
       return PARSER;
     }
 
@@ -2847,53 +2939,53 @@ public final class TexasPokerVoicePrintService {
       return super.writeReplace();
     }
 
-    public static com.texaspoker.moment.TexasPokerVoicePrintService.deRegistResponse parseFrom(
+    public static com.texaspoker.moment.TexasPokerVoicePrintService.DeRegistResponse parseFrom(
         com.google.protobuf.ByteString data)
         throws com.google.protobuf.InvalidProtocolBufferException {
       return PARSER.parseFrom(data);
     }
-    public static com.texaspoker.moment.TexasPokerVoicePrintService.deRegistResponse parseFrom(
+    public static com.texaspoker.moment.TexasPokerVoicePrintService.DeRegistResponse parseFrom(
         com.google.protobuf.ByteString data,
         com.google.protobuf.ExtensionRegistryLite extensionRegistry)
         throws com.google.protobuf.InvalidProtocolBufferException {
       return PARSER.parseFrom(data, extensionRegistry);
     }
-    public static com.texaspoker.moment.TexasPokerVoicePrintService.deRegistResponse parseFrom(byte[] data)
+    public static com.texaspoker.moment.TexasPokerVoicePrintService.DeRegistResponse parseFrom(byte[] data)
         throws com.google.protobuf.InvalidProtocolBufferException {
       return PARSER.parseFrom(data);
     }
-    public static com.texaspoker.moment.TexasPokerVoicePrintService.deRegistResponse parseFrom(
+    public static com.texaspoker.moment.TexasPokerVoicePrintService.DeRegistResponse parseFrom(
         byte[] data,
         com.google.protobuf.ExtensionRegistryLite extensionRegistry)
         throws com.google.protobuf.InvalidProtocolBufferException {
       return PARSER.parseFrom(data, extensionRegistry);
     }
-    public static com.texaspoker.moment.TexasPokerVoicePrintService.deRegistResponse parseFrom(java.io.InputStream input)
+    public static com.texaspoker.moment.TexasPokerVoicePrintService.DeRegistResponse parseFrom(java.io.InputStream input)
         throws java.io.IOException {
       return PARSER.parseFrom(input);
     }
-    public static com.texaspoker.moment.TexasPokerVoicePrintService.deRegistResponse parseFrom(
+    public static com.texaspoker.moment.TexasPokerVoicePrintService.DeRegistResponse parseFrom(
         java.io.InputStream input,
         com.google.protobuf.ExtensionRegistryLite extensionRegistry)
         throws java.io.IOException {
       return PARSER.parseFrom(input, extensionRegistry);
     }
-    public static com.texaspoker.moment.TexasPokerVoicePrintService.deRegistResponse parseDelimitedFrom(java.io.InputStream input)
+    public static com.texaspoker.moment.TexasPokerVoicePrintService.DeRegistResponse parseDelimitedFrom(java.io.InputStream input)
         throws java.io.IOException {
       return PARSER.parseDelimitedFrom(input);
     }
-    public static com.texaspoker.moment.TexasPokerVoicePrintService.deRegistResponse parseDelimitedFrom(
+    public static com.texaspoker.moment.TexasPokerVoicePrintService.DeRegistResponse parseDelimitedFrom(
         java.io.InputStream input,
         com.google.protobuf.ExtensionRegistryLite extensionRegistry)
         throws java.io.IOException {
       return PARSER.parseDelimitedFrom(input, extensionRegistry);
     }
-    public static com.texaspoker.moment.TexasPokerVoicePrintService.deRegistResponse parseFrom(
+    public static com.texaspoker.moment.TexasPokerVoicePrintService.DeRegistResponse parseFrom(
         com.google.protobuf.CodedInputStream input)
         throws java.io.IOException {
       return PARSER.parseFrom(input);
     }
-    public static com.texaspoker.moment.TexasPokerVoicePrintService.deRegistResponse parseFrom(
+    public static com.texaspoker.moment.TexasPokerVoicePrintService.DeRegistResponse parseFrom(
         com.google.protobuf.CodedInputStream input,
         com.google.protobuf.ExtensionRegistryLite extensionRegistry)
         throws java.io.IOException {
@@ -2902,7 +2994,7 @@ public final class TexasPokerVoicePrintService {
 
     public static Builder newBuilder() { return Builder.create(); }
     public Builder newBuilderForType() { return newBuilder(); }
-    public static Builder newBuilder(com.texaspoker.moment.TexasPokerVoicePrintService.deRegistResponse prototype) {
+    public static Builder newBuilder(com.texaspoker.moment.TexasPokerVoicePrintService.DeRegistResponse prototype) {
       return newBuilder().mergeFrom(prototype);
     }
     public Builder toBuilder() { return newBuilder(this); }
@@ -2914,25 +3006,25 @@ public final class TexasPokerVoicePrintService {
       return builder;
     }
     /**
-     * Protobuf type {@code texaspoker.deRegistResponse}
+     * Protobuf type {@code texaspoker.DeRegistResponse}
      */
     public static final class Builder extends
         com.google.protobuf.GeneratedMessage.Builder<Builder> implements
-        // @@protoc_insertion_point(builder_implements:texaspoker.deRegistResponse)
-        com.texaspoker.moment.TexasPokerVoicePrintService.deRegistResponseOrBuilder {
+        // @@protoc_insertion_point(builder_implements:texaspoker.DeRegistResponse)
+        com.texaspoker.moment.TexasPokerVoicePrintService.DeRegistResponseOrBuilder {
       public static final com.google.protobuf.Descriptors.Descriptor
           getDescriptor() {
-        return com.texaspoker.moment.TexasPokerVoicePrintService.internal_static_texaspoker_deRegistResponse_descriptor;
+        return com.texaspoker.moment.TexasPokerVoicePrintService.internal_static_texaspoker_DeRegistResponse_descriptor;
       }
 
       protected com.google.protobuf.GeneratedMessage.FieldAccessorTable
           internalGetFieldAccessorTable() {
-        return com.texaspoker.moment.TexasPokerVoicePrintService.internal_static_texaspoker_deRegistResponse_fieldAccessorTable
+        return com.texaspoker.moment.TexasPokerVoicePrintService.internal_static_texaspoker_DeRegistResponse_fieldAccessorTable
             .ensureFieldAccessorsInitialized(
-                com.texaspoker.moment.TexasPokerVoicePrintService.deRegistResponse.class, com.texaspoker.moment.TexasPokerVoicePrintService.deRegistResponse.Builder.class);
+                com.texaspoker.moment.TexasPokerVoicePrintService.DeRegistResponse.class, com.texaspoker.moment.TexasPokerVoicePrintService.DeRegistResponse.Builder.class);
       }
 
-      // Construct using com.texaspoker.moment.TexasPokerVoicePrintService.deRegistResponse.newBuilder()
+      // Construct using com.texaspoker.moment.TexasPokerVoicePrintService.DeRegistResponse.newBuilder()
       private Builder() {
         maybeForceBuilderInitialization();
       }
@@ -2963,23 +3055,23 @@ public final class TexasPokerVoicePrintService {
 
       public com.google.protobuf.Descriptors.Descriptor
           getDescriptorForType() {
-        return com.texaspoker.moment.TexasPokerVoicePrintService.internal_static_texaspoker_deRegistResponse_descriptor;
+        return com.texaspoker.moment.TexasPokerVoicePrintService.internal_static_texaspoker_DeRegistResponse_descriptor;
       }
 
-      public com.texaspoker.moment.TexasPokerVoicePrintService.deRegistResponse getDefaultInstanceForType() {
-        return com.texaspoker.moment.TexasPokerVoicePrintService.deRegistResponse.getDefaultInstance();
+      public com.texaspoker.moment.TexasPokerVoicePrintService.DeRegistResponse getDefaultInstanceForType() {
+        return com.texaspoker.moment.TexasPokerVoicePrintService.DeRegistResponse.getDefaultInstance();
       }
 
-      public com.texaspoker.moment.TexasPokerVoicePrintService.deRegistResponse build() {
-        com.texaspoker.moment.TexasPokerVoicePrintService.deRegistResponse result = buildPartial();
+      public com.texaspoker.moment.TexasPokerVoicePrintService.DeRegistResponse build() {
+        com.texaspoker.moment.TexasPokerVoicePrintService.DeRegistResponse result = buildPartial();
         if (!result.isInitialized()) {
           throw newUninitializedMessageException(result);
         }
         return result;
       }
 
-      public com.texaspoker.moment.TexasPokerVoicePrintService.deRegistResponse buildPartial() {
-        com.texaspoker.moment.TexasPokerVoicePrintService.deRegistResponse result = new com.texaspoker.moment.TexasPokerVoicePrintService.deRegistResponse(this);
+      public com.texaspoker.moment.TexasPokerVoicePrintService.DeRegistResponse buildPartial() {
+        com.texaspoker.moment.TexasPokerVoicePrintService.DeRegistResponse result = new com.texaspoker.moment.TexasPokerVoicePrintService.DeRegistResponse(this);
         int from_bitField0_ = bitField0_;
         int to_bitField0_ = 0;
         if (((from_bitField0_ & 0x00000001) == 0x00000001)) {
@@ -2992,16 +3084,16 @@ public final class TexasPokerVoicePrintService {
       }
 
       public Builder mergeFrom(com.google.protobuf.Message other) {
-        if (other instanceof com.texaspoker.moment.TexasPokerVoicePrintService.deRegistResponse) {
-          return mergeFrom((com.texaspoker.moment.TexasPokerVoicePrintService.deRegistResponse)other);
+        if (other instanceof com.texaspoker.moment.TexasPokerVoicePrintService.DeRegistResponse) {
+          return mergeFrom((com.texaspoker.moment.TexasPokerVoicePrintService.DeRegistResponse)other);
         } else {
           super.mergeFrom(other);
           return this;
         }
       }
 
-      public Builder mergeFrom(com.texaspoker.moment.TexasPokerVoicePrintService.deRegistResponse other) {
-        if (other == com.texaspoker.moment.TexasPokerVoicePrintService.deRegistResponse.getDefaultInstance()) return this;
+      public Builder mergeFrom(com.texaspoker.moment.TexasPokerVoicePrintService.DeRegistResponse other) {
+        if (other == com.texaspoker.moment.TexasPokerVoicePrintService.DeRegistResponse.getDefaultInstance()) return this;
         if (other.hasVErrCode()) {
           setVErrCode(other.getVErrCode());
         }
@@ -3021,11 +3113,11 @@ public final class TexasPokerVoicePrintService {
           com.google.protobuf.CodedInputStream input,
           com.google.protobuf.ExtensionRegistryLite extensionRegistry)
           throws java.io.IOException {
-        com.texaspoker.moment.TexasPokerVoicePrintService.deRegistResponse parsedMessage = null;
+        com.texaspoker.moment.TexasPokerVoicePrintService.DeRegistResponse parsedMessage = null;
         try {
           parsedMessage = PARSER.parsePartialFrom(input, extensionRegistry);
         } catch (com.google.protobuf.InvalidProtocolBufferException e) {
-          parsedMessage = (com.texaspoker.moment.TexasPokerVoicePrintService.deRegistResponse) e.getUnfinishedMessage();
+          parsedMessage = (com.texaspoker.moment.TexasPokerVoicePrintService.DeRegistResponse) e.getUnfinishedMessage();
           throw e;
         } finally {
           if (parsedMessage != null) {
@@ -3084,19 +3176,19 @@ public final class TexasPokerVoicePrintService {
         return this;
       }
 
-      // @@protoc_insertion_point(builder_scope:texaspoker.deRegistResponse)
+      // @@protoc_insertion_point(builder_scope:texaspoker.DeRegistResponse)
     }
 
     static {
-      defaultInstance = new deRegistResponse(true);
+      defaultInstance = new DeRegistResponse(true);
       defaultInstance.initFields();
     }
 
-    // @@protoc_insertion_point(class_scope:texaspoker.deRegistResponse)
+    // @@protoc_insertion_point(class_scope:texaspoker.DeRegistResponse)
   }
 
-  public interface getOnePhraseRequestOrBuilder extends
-      // @@protoc_insertion_point(interface_extends:texaspoker.getOnePhraseRequest)
+  public interface GetOnePhraseRequestOrBuilder extends
+      // @@protoc_insertion_point(interface_extends:texaspoker.GetOnePhraseRequest)
       com.google.protobuf.MessageOrBuilder {
 
     /**
@@ -3109,29 +3201,29 @@ public final class TexasPokerVoicePrintService {
     long getUuid();
   }
   /**
-   * Protobuf type {@code texaspoker.getOnePhraseRequest}
+   * Protobuf type {@code texaspoker.GetOnePhraseRequest}
    *
    * <pre>
    *验证拉取短语
    * </pre>
    */
-  public static final class getOnePhraseRequest extends
+  public static final class GetOnePhraseRequest extends
       com.google.protobuf.GeneratedMessage implements
-      // @@protoc_insertion_point(message_implements:texaspoker.getOnePhraseRequest)
-      getOnePhraseRequestOrBuilder {
-    // Use getOnePhraseRequest.newBuilder() to construct.
-    private getOnePhraseRequest(com.google.protobuf.GeneratedMessage.Builder<?> builder) {
+      // @@protoc_insertion_point(message_implements:texaspoker.GetOnePhraseRequest)
+      GetOnePhraseRequestOrBuilder {
+    // Use GetOnePhraseRequest.newBuilder() to construct.
+    private GetOnePhraseRequest(com.google.protobuf.GeneratedMessage.Builder<?> builder) {
       super(builder);
       this.unknownFields = builder.getUnknownFields();
     }
-    private getOnePhraseRequest(boolean noInit) { this.unknownFields = com.google.protobuf.UnknownFieldSet.getDefaultInstance(); }
+    private GetOnePhraseRequest(boolean noInit) { this.unknownFields = com.google.protobuf.UnknownFieldSet.getDefaultInstance(); }
 
-    private static final getOnePhraseRequest defaultInstance;
-    public static getOnePhraseRequest getDefaultInstance() {
+    private static final GetOnePhraseRequest defaultInstance;
+    public static GetOnePhraseRequest getDefaultInstance() {
       return defaultInstance;
     }
 
-    public getOnePhraseRequest getDefaultInstanceForType() {
+    public GetOnePhraseRequest getDefaultInstanceForType() {
       return defaultInstance;
     }
 
@@ -3141,7 +3233,7 @@ public final class TexasPokerVoicePrintService {
         getUnknownFields() {
       return this.unknownFields;
     }
-    private getOnePhraseRequest(
+    private GetOnePhraseRequest(
         com.google.protobuf.CodedInputStream input,
         com.google.protobuf.ExtensionRegistryLite extensionRegistry)
         throws com.google.protobuf.InvalidProtocolBufferException {
@@ -3183,28 +3275,28 @@ public final class TexasPokerVoicePrintService {
     }
     public static final com.google.protobuf.Descriptors.Descriptor
         getDescriptor() {
-      return com.texaspoker.moment.TexasPokerVoicePrintService.internal_static_texaspoker_getOnePhraseRequest_descriptor;
+      return com.texaspoker.moment.TexasPokerVoicePrintService.internal_static_texaspoker_GetOnePhraseRequest_descriptor;
     }
 
     protected com.google.protobuf.GeneratedMessage.FieldAccessorTable
         internalGetFieldAccessorTable() {
-      return com.texaspoker.moment.TexasPokerVoicePrintService.internal_static_texaspoker_getOnePhraseRequest_fieldAccessorTable
+      return com.texaspoker.moment.TexasPokerVoicePrintService.internal_static_texaspoker_GetOnePhraseRequest_fieldAccessorTable
           .ensureFieldAccessorsInitialized(
-              com.texaspoker.moment.TexasPokerVoicePrintService.getOnePhraseRequest.class, com.texaspoker.moment.TexasPokerVoicePrintService.getOnePhraseRequest.Builder.class);
+              com.texaspoker.moment.TexasPokerVoicePrintService.GetOnePhraseRequest.class, com.texaspoker.moment.TexasPokerVoicePrintService.GetOnePhraseRequest.Builder.class);
     }
 
-    public static com.google.protobuf.Parser<getOnePhraseRequest> PARSER =
-        new com.google.protobuf.AbstractParser<getOnePhraseRequest>() {
-      public getOnePhraseRequest parsePartialFrom(
+    public static com.google.protobuf.Parser<GetOnePhraseRequest> PARSER =
+        new com.google.protobuf.AbstractParser<GetOnePhraseRequest>() {
+      public GetOnePhraseRequest parsePartialFrom(
           com.google.protobuf.CodedInputStream input,
           com.google.protobuf.ExtensionRegistryLite extensionRegistry)
           throws com.google.protobuf.InvalidProtocolBufferException {
-        return new getOnePhraseRequest(input, extensionRegistry);
+        return new GetOnePhraseRequest(input, extensionRegistry);
       }
     };
 
     @java.lang.Override
-    public com.google.protobuf.Parser<getOnePhraseRequest> getParserForType() {
+    public com.google.protobuf.Parser<GetOnePhraseRequest> getParserForType() {
       return PARSER;
     }
 
@@ -3272,53 +3364,53 @@ public final class TexasPokerVoicePrintService {
       return super.writeReplace();
     }
 
-    public static com.texaspoker.moment.TexasPokerVoicePrintService.getOnePhraseRequest parseFrom(
+    public static com.texaspoker.moment.TexasPokerVoicePrintService.GetOnePhraseRequest parseFrom(
         com.google.protobuf.ByteString data)
         throws com.google.protobuf.InvalidProtocolBufferException {
       return PARSER.parseFrom(data);
     }
-    public static com.texaspoker.moment.TexasPokerVoicePrintService.getOnePhraseRequest parseFrom(
+    public static com.texaspoker.moment.TexasPokerVoicePrintService.GetOnePhraseRequest parseFrom(
         com.google.protobuf.ByteString data,
         com.google.protobuf.ExtensionRegistryLite extensionRegistry)
         throws com.google.protobuf.InvalidProtocolBufferException {
       return PARSER.parseFrom(data, extensionRegistry);
     }
-    public static com.texaspoker.moment.TexasPokerVoicePrintService.getOnePhraseRequest parseFrom(byte[] data)
+    public static com.texaspoker.moment.TexasPokerVoicePrintService.GetOnePhraseRequest parseFrom(byte[] data)
         throws com.google.protobuf.InvalidProtocolBufferException {
       return PARSER.parseFrom(data);
     }
-    public static com.texaspoker.moment.TexasPokerVoicePrintService.getOnePhraseRequest parseFrom(
+    public static com.texaspoker.moment.TexasPokerVoicePrintService.GetOnePhraseRequest parseFrom(
         byte[] data,
         com.google.protobuf.ExtensionRegistryLite extensionRegistry)
         throws com.google.protobuf.InvalidProtocolBufferException {
       return PARSER.parseFrom(data, extensionRegistry);
     }
-    public static com.texaspoker.moment.TexasPokerVoicePrintService.getOnePhraseRequest parseFrom(java.io.InputStream input)
+    public static com.texaspoker.moment.TexasPokerVoicePrintService.GetOnePhraseRequest parseFrom(java.io.InputStream input)
         throws java.io.IOException {
       return PARSER.parseFrom(input);
     }
-    public static com.texaspoker.moment.TexasPokerVoicePrintService.getOnePhraseRequest parseFrom(
+    public static com.texaspoker.moment.TexasPokerVoicePrintService.GetOnePhraseRequest parseFrom(
         java.io.InputStream input,
         com.google.protobuf.ExtensionRegistryLite extensionRegistry)
         throws java.io.IOException {
       return PARSER.parseFrom(input, extensionRegistry);
     }
-    public static com.texaspoker.moment.TexasPokerVoicePrintService.getOnePhraseRequest parseDelimitedFrom(java.io.InputStream input)
+    public static com.texaspoker.moment.TexasPokerVoicePrintService.GetOnePhraseRequest parseDelimitedFrom(java.io.InputStream input)
         throws java.io.IOException {
       return PARSER.parseDelimitedFrom(input);
     }
-    public static com.texaspoker.moment.TexasPokerVoicePrintService.getOnePhraseRequest parseDelimitedFrom(
+    public static com.texaspoker.moment.TexasPokerVoicePrintService.GetOnePhraseRequest parseDelimitedFrom(
         java.io.InputStream input,
         com.google.protobuf.ExtensionRegistryLite extensionRegistry)
         throws java.io.IOException {
       return PARSER.parseDelimitedFrom(input, extensionRegistry);
     }
-    public static com.texaspoker.moment.TexasPokerVoicePrintService.getOnePhraseRequest parseFrom(
+    public static com.texaspoker.moment.TexasPokerVoicePrintService.GetOnePhraseRequest parseFrom(
         com.google.protobuf.CodedInputStream input)
         throws java.io.IOException {
       return PARSER.parseFrom(input);
     }
-    public static com.texaspoker.moment.TexasPokerVoicePrintService.getOnePhraseRequest parseFrom(
+    public static com.texaspoker.moment.TexasPokerVoicePrintService.GetOnePhraseRequest parseFrom(
         com.google.protobuf.CodedInputStream input,
         com.google.protobuf.ExtensionRegistryLite extensionRegistry)
         throws java.io.IOException {
@@ -3327,7 +3419,7 @@ public final class TexasPokerVoicePrintService {
 
     public static Builder newBuilder() { return Builder.create(); }
     public Builder newBuilderForType() { return newBuilder(); }
-    public static Builder newBuilder(com.texaspoker.moment.TexasPokerVoicePrintService.getOnePhraseRequest prototype) {
+    public static Builder newBuilder(com.texaspoker.moment.TexasPokerVoicePrintService.GetOnePhraseRequest prototype) {
       return newBuilder().mergeFrom(prototype);
     }
     public Builder toBuilder() { return newBuilder(this); }
@@ -3339,7 +3431,7 @@ public final class TexasPokerVoicePrintService {
       return builder;
     }
     /**
-     * Protobuf type {@code texaspoker.getOnePhraseRequest}
+     * Protobuf type {@code texaspoker.GetOnePhraseRequest}
      *
      * <pre>
      *验证拉取短语
@@ -3347,21 +3439,21 @@ public final class TexasPokerVoicePrintService {
      */
     public static final class Builder extends
         com.google.protobuf.GeneratedMessage.Builder<Builder> implements
-        // @@protoc_insertion_point(builder_implements:texaspoker.getOnePhraseRequest)
-        com.texaspoker.moment.TexasPokerVoicePrintService.getOnePhraseRequestOrBuilder {
+        // @@protoc_insertion_point(builder_implements:texaspoker.GetOnePhraseRequest)
+        com.texaspoker.moment.TexasPokerVoicePrintService.GetOnePhraseRequestOrBuilder {
       public static final com.google.protobuf.Descriptors.Descriptor
           getDescriptor() {
-        return com.texaspoker.moment.TexasPokerVoicePrintService.internal_static_texaspoker_getOnePhraseRequest_descriptor;
+        return com.texaspoker.moment.TexasPokerVoicePrintService.internal_static_texaspoker_GetOnePhraseRequest_descriptor;
       }
 
       protected com.google.protobuf.GeneratedMessage.FieldAccessorTable
           internalGetFieldAccessorTable() {
-        return com.texaspoker.moment.TexasPokerVoicePrintService.internal_static_texaspoker_getOnePhraseRequest_fieldAccessorTable
+        return com.texaspoker.moment.TexasPokerVoicePrintService.internal_static_texaspoker_GetOnePhraseRequest_fieldAccessorTable
             .ensureFieldAccessorsInitialized(
-                com.texaspoker.moment.TexasPokerVoicePrintService.getOnePhraseRequest.class, com.texaspoker.moment.TexasPokerVoicePrintService.getOnePhraseRequest.Builder.class);
+                com.texaspoker.moment.TexasPokerVoicePrintService.GetOnePhraseRequest.class, com.texaspoker.moment.TexasPokerVoicePrintService.GetOnePhraseRequest.Builder.class);
       }
 
-      // Construct using com.texaspoker.moment.TexasPokerVoicePrintService.getOnePhraseRequest.newBuilder()
+      // Construct using com.texaspoker.moment.TexasPokerVoicePrintService.GetOnePhraseRequest.newBuilder()
       private Builder() {
         maybeForceBuilderInitialization();
       }
@@ -3392,23 +3484,23 @@ public final class TexasPokerVoicePrintService {
 
       public com.google.protobuf.Descriptors.Descriptor
           getDescriptorForType() {
-        return com.texaspoker.moment.TexasPokerVoicePrintService.internal_static_texaspoker_getOnePhraseRequest_descriptor;
+        return com.texaspoker.moment.TexasPokerVoicePrintService.internal_static_texaspoker_GetOnePhraseRequest_descriptor;
       }
 
-      public com.texaspoker.moment.TexasPokerVoicePrintService.getOnePhraseRequest getDefaultInstanceForType() {
-        return com.texaspoker.moment.TexasPokerVoicePrintService.getOnePhraseRequest.getDefaultInstance();
+      public com.texaspoker.moment.TexasPokerVoicePrintService.GetOnePhraseRequest getDefaultInstanceForType() {
+        return com.texaspoker.moment.TexasPokerVoicePrintService.GetOnePhraseRequest.getDefaultInstance();
       }
 
-      public com.texaspoker.moment.TexasPokerVoicePrintService.getOnePhraseRequest build() {
-        com.texaspoker.moment.TexasPokerVoicePrintService.getOnePhraseRequest result = buildPartial();
+      public com.texaspoker.moment.TexasPokerVoicePrintService.GetOnePhraseRequest build() {
+        com.texaspoker.moment.TexasPokerVoicePrintService.GetOnePhraseRequest result = buildPartial();
         if (!result.isInitialized()) {
           throw newUninitializedMessageException(result);
         }
         return result;
       }
 
-      public com.texaspoker.moment.TexasPokerVoicePrintService.getOnePhraseRequest buildPartial() {
-        com.texaspoker.moment.TexasPokerVoicePrintService.getOnePhraseRequest result = new com.texaspoker.moment.TexasPokerVoicePrintService.getOnePhraseRequest(this);
+      public com.texaspoker.moment.TexasPokerVoicePrintService.GetOnePhraseRequest buildPartial() {
+        com.texaspoker.moment.TexasPokerVoicePrintService.GetOnePhraseRequest result = new com.texaspoker.moment.TexasPokerVoicePrintService.GetOnePhraseRequest(this);
         int from_bitField0_ = bitField0_;
         int to_bitField0_ = 0;
         if (((from_bitField0_ & 0x00000001) == 0x00000001)) {
@@ -3421,16 +3513,16 @@ public final class TexasPokerVoicePrintService {
       }
 
       public Builder mergeFrom(com.google.protobuf.Message other) {
-        if (other instanceof com.texaspoker.moment.TexasPokerVoicePrintService.getOnePhraseRequest) {
-          return mergeFrom((com.texaspoker.moment.TexasPokerVoicePrintService.getOnePhraseRequest)other);
+        if (other instanceof com.texaspoker.moment.TexasPokerVoicePrintService.GetOnePhraseRequest) {
+          return mergeFrom((com.texaspoker.moment.TexasPokerVoicePrintService.GetOnePhraseRequest)other);
         } else {
           super.mergeFrom(other);
           return this;
         }
       }
 
-      public Builder mergeFrom(com.texaspoker.moment.TexasPokerVoicePrintService.getOnePhraseRequest other) {
-        if (other == com.texaspoker.moment.TexasPokerVoicePrintService.getOnePhraseRequest.getDefaultInstance()) return this;
+      public Builder mergeFrom(com.texaspoker.moment.TexasPokerVoicePrintService.GetOnePhraseRequest other) {
+        if (other == com.texaspoker.moment.TexasPokerVoicePrintService.GetOnePhraseRequest.getDefaultInstance()) return this;
         if (other.hasUuid()) {
           setUuid(other.getUuid());
         }
@@ -3450,11 +3542,11 @@ public final class TexasPokerVoicePrintService {
           com.google.protobuf.CodedInputStream input,
           com.google.protobuf.ExtensionRegistryLite extensionRegistry)
           throws java.io.IOException {
-        com.texaspoker.moment.TexasPokerVoicePrintService.getOnePhraseRequest parsedMessage = null;
+        com.texaspoker.moment.TexasPokerVoicePrintService.GetOnePhraseRequest parsedMessage = null;
         try {
           parsedMessage = PARSER.parsePartialFrom(input, extensionRegistry);
         } catch (com.google.protobuf.InvalidProtocolBufferException e) {
-          parsedMessage = (com.texaspoker.moment.TexasPokerVoicePrintService.getOnePhraseRequest) e.getUnfinishedMessage();
+          parsedMessage = (com.texaspoker.moment.TexasPokerVoicePrintService.GetOnePhraseRequest) e.getUnfinishedMessage();
           throw e;
         } finally {
           if (parsedMessage != null) {
@@ -3497,19 +3589,19 @@ public final class TexasPokerVoicePrintService {
         return this;
       }
 
-      // @@protoc_insertion_point(builder_scope:texaspoker.getOnePhraseRequest)
+      // @@protoc_insertion_point(builder_scope:texaspoker.GetOnePhraseRequest)
     }
 
     static {
-      defaultInstance = new getOnePhraseRequest(true);
+      defaultInstance = new GetOnePhraseRequest(true);
       defaultInstance.initFields();
     }
 
-    // @@protoc_insertion_point(class_scope:texaspoker.getOnePhraseRequest)
+    // @@protoc_insertion_point(class_scope:texaspoker.GetOnePhraseRequest)
   }
 
-  public interface getOnePhraseResponseOrBuilder extends
-      // @@protoc_insertion_point(interface_extends:texaspoker.getOnePhraseResponse)
+  public interface GetOnePhraseResponseOrBuilder extends
+      // @@protoc_insertion_point(interface_extends:texaspoker.GetOnePhraseResponse)
       com.google.protobuf.MessageOrBuilder {
 
     /**
@@ -3548,25 +3640,25 @@ public final class TexasPokerVoicePrintService {
         getPhraseBytes();
   }
   /**
-   * Protobuf type {@code texaspoker.getOnePhraseResponse}
+   * Protobuf type {@code texaspoker.GetOnePhraseResponse}
    */
-  public static final class getOnePhraseResponse extends
+  public static final class GetOnePhraseResponse extends
       com.google.protobuf.GeneratedMessage implements
-      // @@protoc_insertion_point(message_implements:texaspoker.getOnePhraseResponse)
-      getOnePhraseResponseOrBuilder {
-    // Use getOnePhraseResponse.newBuilder() to construct.
-    private getOnePhraseResponse(com.google.protobuf.GeneratedMessage.Builder<?> builder) {
+      // @@protoc_insertion_point(message_implements:texaspoker.GetOnePhraseResponse)
+      GetOnePhraseResponseOrBuilder {
+    // Use GetOnePhraseResponse.newBuilder() to construct.
+    private GetOnePhraseResponse(com.google.protobuf.GeneratedMessage.Builder<?> builder) {
       super(builder);
       this.unknownFields = builder.getUnknownFields();
     }
-    private getOnePhraseResponse(boolean noInit) { this.unknownFields = com.google.protobuf.UnknownFieldSet.getDefaultInstance(); }
+    private GetOnePhraseResponse(boolean noInit) { this.unknownFields = com.google.protobuf.UnknownFieldSet.getDefaultInstance(); }
 
-    private static final getOnePhraseResponse defaultInstance;
-    public static getOnePhraseResponse getDefaultInstance() {
+    private static final GetOnePhraseResponse defaultInstance;
+    public static GetOnePhraseResponse getDefaultInstance() {
       return defaultInstance;
     }
 
-    public getOnePhraseResponse getDefaultInstanceForType() {
+    public GetOnePhraseResponse getDefaultInstanceForType() {
       return defaultInstance;
     }
 
@@ -3576,7 +3668,7 @@ public final class TexasPokerVoicePrintService {
         getUnknownFields() {
       return this.unknownFields;
     }
-    private getOnePhraseResponse(
+    private GetOnePhraseResponse(
         com.google.protobuf.CodedInputStream input,
         com.google.protobuf.ExtensionRegistryLite extensionRegistry)
         throws com.google.protobuf.InvalidProtocolBufferException {
@@ -3624,28 +3716,28 @@ public final class TexasPokerVoicePrintService {
     }
     public static final com.google.protobuf.Descriptors.Descriptor
         getDescriptor() {
-      return com.texaspoker.moment.TexasPokerVoicePrintService.internal_static_texaspoker_getOnePhraseResponse_descriptor;
+      return com.texaspoker.moment.TexasPokerVoicePrintService.internal_static_texaspoker_GetOnePhraseResponse_descriptor;
     }
 
     protected com.google.protobuf.GeneratedMessage.FieldAccessorTable
         internalGetFieldAccessorTable() {
-      return com.texaspoker.moment.TexasPokerVoicePrintService.internal_static_texaspoker_getOnePhraseResponse_fieldAccessorTable
+      return com.texaspoker.moment.TexasPokerVoicePrintService.internal_static_texaspoker_GetOnePhraseResponse_fieldAccessorTable
           .ensureFieldAccessorsInitialized(
-              com.texaspoker.moment.TexasPokerVoicePrintService.getOnePhraseResponse.class, com.texaspoker.moment.TexasPokerVoicePrintService.getOnePhraseResponse.Builder.class);
+              com.texaspoker.moment.TexasPokerVoicePrintService.GetOnePhraseResponse.class, com.texaspoker.moment.TexasPokerVoicePrintService.GetOnePhraseResponse.Builder.class);
     }
 
-    public static com.google.protobuf.Parser<getOnePhraseResponse> PARSER =
-        new com.google.protobuf.AbstractParser<getOnePhraseResponse>() {
-      public getOnePhraseResponse parsePartialFrom(
+    public static com.google.protobuf.Parser<GetOnePhraseResponse> PARSER =
+        new com.google.protobuf.AbstractParser<GetOnePhraseResponse>() {
+      public GetOnePhraseResponse parsePartialFrom(
           com.google.protobuf.CodedInputStream input,
           com.google.protobuf.ExtensionRegistryLite extensionRegistry)
           throws com.google.protobuf.InvalidProtocolBufferException {
-        return new getOnePhraseResponse(input, extensionRegistry);
+        return new GetOnePhraseResponse(input, extensionRegistry);
       }
     };
 
     @java.lang.Override
-    public com.google.protobuf.Parser<getOnePhraseResponse> getParserForType() {
+    public com.google.protobuf.Parser<GetOnePhraseResponse> getParserForType() {
       return PARSER;
     }
 
@@ -3775,53 +3867,53 @@ public final class TexasPokerVoicePrintService {
       return super.writeReplace();
     }
 
-    public static com.texaspoker.moment.TexasPokerVoicePrintService.getOnePhraseResponse parseFrom(
+    public static com.texaspoker.moment.TexasPokerVoicePrintService.GetOnePhraseResponse parseFrom(
         com.google.protobuf.ByteString data)
         throws com.google.protobuf.InvalidProtocolBufferException {
       return PARSER.parseFrom(data);
     }
-    public static com.texaspoker.moment.TexasPokerVoicePrintService.getOnePhraseResponse parseFrom(
+    public static com.texaspoker.moment.TexasPokerVoicePrintService.GetOnePhraseResponse parseFrom(
         com.google.protobuf.ByteString data,
         com.google.protobuf.ExtensionRegistryLite extensionRegistry)
         throws com.google.protobuf.InvalidProtocolBufferException {
       return PARSER.parseFrom(data, extensionRegistry);
     }
-    public static com.texaspoker.moment.TexasPokerVoicePrintService.getOnePhraseResponse parseFrom(byte[] data)
+    public static com.texaspoker.moment.TexasPokerVoicePrintService.GetOnePhraseResponse parseFrom(byte[] data)
         throws com.google.protobuf.InvalidProtocolBufferException {
       return PARSER.parseFrom(data);
     }
-    public static com.texaspoker.moment.TexasPokerVoicePrintService.getOnePhraseResponse parseFrom(
+    public static com.texaspoker.moment.TexasPokerVoicePrintService.GetOnePhraseResponse parseFrom(
         byte[] data,
         com.google.protobuf.ExtensionRegistryLite extensionRegistry)
         throws com.google.protobuf.InvalidProtocolBufferException {
       return PARSER.parseFrom(data, extensionRegistry);
     }
-    public static com.texaspoker.moment.TexasPokerVoicePrintService.getOnePhraseResponse parseFrom(java.io.InputStream input)
+    public static com.texaspoker.moment.TexasPokerVoicePrintService.GetOnePhraseResponse parseFrom(java.io.InputStream input)
         throws java.io.IOException {
       return PARSER.parseFrom(input);
     }
-    public static com.texaspoker.moment.TexasPokerVoicePrintService.getOnePhraseResponse parseFrom(
+    public static com.texaspoker.moment.TexasPokerVoicePrintService.GetOnePhraseResponse parseFrom(
         java.io.InputStream input,
         com.google.protobuf.ExtensionRegistryLite extensionRegistry)
         throws java.io.IOException {
       return PARSER.parseFrom(input, extensionRegistry);
     }
-    public static com.texaspoker.moment.TexasPokerVoicePrintService.getOnePhraseResponse parseDelimitedFrom(java.io.InputStream input)
+    public static com.texaspoker.moment.TexasPokerVoicePrintService.GetOnePhraseResponse parseDelimitedFrom(java.io.InputStream input)
         throws java.io.IOException {
       return PARSER.parseDelimitedFrom(input);
     }
-    public static com.texaspoker.moment.TexasPokerVoicePrintService.getOnePhraseResponse parseDelimitedFrom(
+    public static com.texaspoker.moment.TexasPokerVoicePrintService.GetOnePhraseResponse parseDelimitedFrom(
         java.io.InputStream input,
         com.google.protobuf.ExtensionRegistryLite extensionRegistry)
         throws java.io.IOException {
       return PARSER.parseDelimitedFrom(input, extensionRegistry);
     }
-    public static com.texaspoker.moment.TexasPokerVoicePrintService.getOnePhraseResponse parseFrom(
+    public static com.texaspoker.moment.TexasPokerVoicePrintService.GetOnePhraseResponse parseFrom(
         com.google.protobuf.CodedInputStream input)
         throws java.io.IOException {
       return PARSER.parseFrom(input);
     }
-    public static com.texaspoker.moment.TexasPokerVoicePrintService.getOnePhraseResponse parseFrom(
+    public static com.texaspoker.moment.TexasPokerVoicePrintService.GetOnePhraseResponse parseFrom(
         com.google.protobuf.CodedInputStream input,
         com.google.protobuf.ExtensionRegistryLite extensionRegistry)
         throws java.io.IOException {
@@ -3830,7 +3922,7 @@ public final class TexasPokerVoicePrintService {
 
     public static Builder newBuilder() { return Builder.create(); }
     public Builder newBuilderForType() { return newBuilder(); }
-    public static Builder newBuilder(com.texaspoker.moment.TexasPokerVoicePrintService.getOnePhraseResponse prototype) {
+    public static Builder newBuilder(com.texaspoker.moment.TexasPokerVoicePrintService.GetOnePhraseResponse prototype) {
       return newBuilder().mergeFrom(prototype);
     }
     public Builder toBuilder() { return newBuilder(this); }
@@ -3842,25 +3934,25 @@ public final class TexasPokerVoicePrintService {
       return builder;
     }
     /**
-     * Protobuf type {@code texaspoker.getOnePhraseResponse}
+     * Protobuf type {@code texaspoker.GetOnePhraseResponse}
      */
     public static final class Builder extends
         com.google.protobuf.GeneratedMessage.Builder<Builder> implements
-        // @@protoc_insertion_point(builder_implements:texaspoker.getOnePhraseResponse)
-        com.texaspoker.moment.TexasPokerVoicePrintService.getOnePhraseResponseOrBuilder {
+        // @@protoc_insertion_point(builder_implements:texaspoker.GetOnePhraseResponse)
+        com.texaspoker.moment.TexasPokerVoicePrintService.GetOnePhraseResponseOrBuilder {
       public static final com.google.protobuf.Descriptors.Descriptor
           getDescriptor() {
-        return com.texaspoker.moment.TexasPokerVoicePrintService.internal_static_texaspoker_getOnePhraseResponse_descriptor;
+        return com.texaspoker.moment.TexasPokerVoicePrintService.internal_static_texaspoker_GetOnePhraseResponse_descriptor;
       }
 
       protected com.google.protobuf.GeneratedMessage.FieldAccessorTable
           internalGetFieldAccessorTable() {
-        return com.texaspoker.moment.TexasPokerVoicePrintService.internal_static_texaspoker_getOnePhraseResponse_fieldAccessorTable
+        return com.texaspoker.moment.TexasPokerVoicePrintService.internal_static_texaspoker_GetOnePhraseResponse_fieldAccessorTable
             .ensureFieldAccessorsInitialized(
-                com.texaspoker.moment.TexasPokerVoicePrintService.getOnePhraseResponse.class, com.texaspoker.moment.TexasPokerVoicePrintService.getOnePhraseResponse.Builder.class);
+                com.texaspoker.moment.TexasPokerVoicePrintService.GetOnePhraseResponse.class, com.texaspoker.moment.TexasPokerVoicePrintService.GetOnePhraseResponse.Builder.class);
       }
 
-      // Construct using com.texaspoker.moment.TexasPokerVoicePrintService.getOnePhraseResponse.newBuilder()
+      // Construct using com.texaspoker.moment.TexasPokerVoicePrintService.GetOnePhraseResponse.newBuilder()
       private Builder() {
         maybeForceBuilderInitialization();
       }
@@ -3893,23 +3985,23 @@ public final class TexasPokerVoicePrintService {
 
       public com.google.protobuf.Descriptors.Descriptor
           getDescriptorForType() {
-        return com.texaspoker.moment.TexasPokerVoicePrintService.internal_static_texaspoker_getOnePhraseResponse_descriptor;
+        return com.texaspoker.moment.TexasPokerVoicePrintService.internal_static_texaspoker_GetOnePhraseResponse_descriptor;
       }
 
-      public com.texaspoker.moment.TexasPokerVoicePrintService.getOnePhraseResponse getDefaultInstanceForType() {
-        return com.texaspoker.moment.TexasPokerVoicePrintService.getOnePhraseResponse.getDefaultInstance();
+      public com.texaspoker.moment.TexasPokerVoicePrintService.GetOnePhraseResponse getDefaultInstanceForType() {
+        return com.texaspoker.moment.TexasPokerVoicePrintService.GetOnePhraseResponse.getDefaultInstance();
       }
 
-      public com.texaspoker.moment.TexasPokerVoicePrintService.getOnePhraseResponse build() {
-        com.texaspoker.moment.TexasPokerVoicePrintService.getOnePhraseResponse result = buildPartial();
+      public com.texaspoker.moment.TexasPokerVoicePrintService.GetOnePhraseResponse build() {
+        com.texaspoker.moment.TexasPokerVoicePrintService.GetOnePhraseResponse result = buildPartial();
         if (!result.isInitialized()) {
           throw newUninitializedMessageException(result);
         }
         return result;
       }
 
-      public com.texaspoker.moment.TexasPokerVoicePrintService.getOnePhraseResponse buildPartial() {
-        com.texaspoker.moment.TexasPokerVoicePrintService.getOnePhraseResponse result = new com.texaspoker.moment.TexasPokerVoicePrintService.getOnePhraseResponse(this);
+      public com.texaspoker.moment.TexasPokerVoicePrintService.GetOnePhraseResponse buildPartial() {
+        com.texaspoker.moment.TexasPokerVoicePrintService.GetOnePhraseResponse result = new com.texaspoker.moment.TexasPokerVoicePrintService.GetOnePhraseResponse(this);
         int from_bitField0_ = bitField0_;
         int to_bitField0_ = 0;
         if (((from_bitField0_ & 0x00000001) == 0x00000001)) {
@@ -3926,16 +4018,16 @@ public final class TexasPokerVoicePrintService {
       }
 
       public Builder mergeFrom(com.google.protobuf.Message other) {
-        if (other instanceof com.texaspoker.moment.TexasPokerVoicePrintService.getOnePhraseResponse) {
-          return mergeFrom((com.texaspoker.moment.TexasPokerVoicePrintService.getOnePhraseResponse)other);
+        if (other instanceof com.texaspoker.moment.TexasPokerVoicePrintService.GetOnePhraseResponse) {
+          return mergeFrom((com.texaspoker.moment.TexasPokerVoicePrintService.GetOnePhraseResponse)other);
         } else {
           super.mergeFrom(other);
           return this;
         }
       }
 
-      public Builder mergeFrom(com.texaspoker.moment.TexasPokerVoicePrintService.getOnePhraseResponse other) {
-        if (other == com.texaspoker.moment.TexasPokerVoicePrintService.getOnePhraseResponse.getDefaultInstance()) return this;
+      public Builder mergeFrom(com.texaspoker.moment.TexasPokerVoicePrintService.GetOnePhraseResponse other) {
+        if (other == com.texaspoker.moment.TexasPokerVoicePrintService.GetOnePhraseResponse.getDefaultInstance()) return this;
         if (other.hasVErrCode()) {
           setVErrCode(other.getVErrCode());
         }
@@ -3960,11 +4052,11 @@ public final class TexasPokerVoicePrintService {
           com.google.protobuf.CodedInputStream input,
           com.google.protobuf.ExtensionRegistryLite extensionRegistry)
           throws java.io.IOException {
-        com.texaspoker.moment.TexasPokerVoicePrintService.getOnePhraseResponse parsedMessage = null;
+        com.texaspoker.moment.TexasPokerVoicePrintService.GetOnePhraseResponse parsedMessage = null;
         try {
           parsedMessage = PARSER.parsePartialFrom(input, extensionRegistry);
         } catch (com.google.protobuf.InvalidProtocolBufferException e) {
-          parsedMessage = (com.texaspoker.moment.TexasPokerVoicePrintService.getOnePhraseResponse) e.getUnfinishedMessage();
+          parsedMessage = (com.texaspoker.moment.TexasPokerVoicePrintService.GetOnePhraseResponse) e.getUnfinishedMessage();
           throw e;
         } finally {
           if (parsedMessage != null) {
@@ -4107,19 +4199,19 @@ public final class TexasPokerVoicePrintService {
         return this;
       }
 
-      // @@protoc_insertion_point(builder_scope:texaspoker.getOnePhraseResponse)
+      // @@protoc_insertion_point(builder_scope:texaspoker.GetOnePhraseResponse)
     }
 
     static {
-      defaultInstance = new getOnePhraseResponse(true);
+      defaultInstance = new GetOnePhraseResponse(true);
       defaultInstance.initFields();
     }
 
-    // @@protoc_insertion_point(class_scope:texaspoker.getOnePhraseResponse)
+    // @@protoc_insertion_point(class_scope:texaspoker.GetOnePhraseResponse)
   }
 
-  public interface receiveCurrentTimeRequestOrBuilder extends
-      // @@protoc_insertion_point(interface_extends:texaspoker.receiveCurrentTimeRequest)
+  public interface ReceiveCurrentTimeRequestOrBuilder extends
+      // @@protoc_insertion_point(interface_extends:texaspoker.ReceiveCurrentTimeRequest)
       com.google.protobuf.MessageOrBuilder {
 
     /**
@@ -4149,29 +4241,29 @@ public final class TexasPokerVoicePrintService {
     long getCurrentTime();
   }
   /**
-   * Protobuf type {@code texaspoker.receiveCurrentTimeRequest}
+   * Protobuf type {@code texaspoker.ReceiveCurrentTimeRequest}
    *
    * <pre>
    *时间戳
    * </pre>
    */
-  public static final class receiveCurrentTimeRequest extends
+  public static final class ReceiveCurrentTimeRequest extends
       com.google.protobuf.GeneratedMessage implements
-      // @@protoc_insertion_point(message_implements:texaspoker.receiveCurrentTimeRequest)
-      receiveCurrentTimeRequestOrBuilder {
-    // Use receiveCurrentTimeRequest.newBuilder() to construct.
-    private receiveCurrentTimeRequest(com.google.protobuf.GeneratedMessage.Builder<?> builder) {
+      // @@protoc_insertion_point(message_implements:texaspoker.ReceiveCurrentTimeRequest)
+      ReceiveCurrentTimeRequestOrBuilder {
+    // Use ReceiveCurrentTimeRequest.newBuilder() to construct.
+    private ReceiveCurrentTimeRequest(com.google.protobuf.GeneratedMessage.Builder<?> builder) {
       super(builder);
       this.unknownFields = builder.getUnknownFields();
     }
-    private receiveCurrentTimeRequest(boolean noInit) { this.unknownFields = com.google.protobuf.UnknownFieldSet.getDefaultInstance(); }
+    private ReceiveCurrentTimeRequest(boolean noInit) { this.unknownFields = com.google.protobuf.UnknownFieldSet.getDefaultInstance(); }
 
-    private static final receiveCurrentTimeRequest defaultInstance;
-    public static receiveCurrentTimeRequest getDefaultInstance() {
+    private static final ReceiveCurrentTimeRequest defaultInstance;
+    public static ReceiveCurrentTimeRequest getDefaultInstance() {
       return defaultInstance;
     }
 
-    public receiveCurrentTimeRequest getDefaultInstanceForType() {
+    public ReceiveCurrentTimeRequest getDefaultInstanceForType() {
       return defaultInstance;
     }
 
@@ -4181,7 +4273,7 @@ public final class TexasPokerVoicePrintService {
         getUnknownFields() {
       return this.unknownFields;
     }
-    private receiveCurrentTimeRequest(
+    private ReceiveCurrentTimeRequest(
         com.google.protobuf.CodedInputStream input,
         com.google.protobuf.ExtensionRegistryLite extensionRegistry)
         throws com.google.protobuf.InvalidProtocolBufferException {
@@ -4228,28 +4320,28 @@ public final class TexasPokerVoicePrintService {
     }
     public static final com.google.protobuf.Descriptors.Descriptor
         getDescriptor() {
-      return com.texaspoker.moment.TexasPokerVoicePrintService.internal_static_texaspoker_receiveCurrentTimeRequest_descriptor;
+      return com.texaspoker.moment.TexasPokerVoicePrintService.internal_static_texaspoker_ReceiveCurrentTimeRequest_descriptor;
     }
 
     protected com.google.protobuf.GeneratedMessage.FieldAccessorTable
         internalGetFieldAccessorTable() {
-      return com.texaspoker.moment.TexasPokerVoicePrintService.internal_static_texaspoker_receiveCurrentTimeRequest_fieldAccessorTable
+      return com.texaspoker.moment.TexasPokerVoicePrintService.internal_static_texaspoker_ReceiveCurrentTimeRequest_fieldAccessorTable
           .ensureFieldAccessorsInitialized(
-              com.texaspoker.moment.TexasPokerVoicePrintService.receiveCurrentTimeRequest.class, com.texaspoker.moment.TexasPokerVoicePrintService.receiveCurrentTimeRequest.Builder.class);
+              com.texaspoker.moment.TexasPokerVoicePrintService.ReceiveCurrentTimeRequest.class, com.texaspoker.moment.TexasPokerVoicePrintService.ReceiveCurrentTimeRequest.Builder.class);
     }
 
-    public static com.google.protobuf.Parser<receiveCurrentTimeRequest> PARSER =
-        new com.google.protobuf.AbstractParser<receiveCurrentTimeRequest>() {
-      public receiveCurrentTimeRequest parsePartialFrom(
+    public static com.google.protobuf.Parser<ReceiveCurrentTimeRequest> PARSER =
+        new com.google.protobuf.AbstractParser<ReceiveCurrentTimeRequest>() {
+      public ReceiveCurrentTimeRequest parsePartialFrom(
           com.google.protobuf.CodedInputStream input,
           com.google.protobuf.ExtensionRegistryLite extensionRegistry)
           throws com.google.protobuf.InvalidProtocolBufferException {
-        return new receiveCurrentTimeRequest(input, extensionRegistry);
+        return new ReceiveCurrentTimeRequest(input, extensionRegistry);
       }
     };
 
     @java.lang.Override
-    public com.google.protobuf.Parser<receiveCurrentTimeRequest> getParserForType() {
+    public com.google.protobuf.Parser<ReceiveCurrentTimeRequest> getParserForType() {
       return PARSER;
     }
 
@@ -4348,53 +4440,53 @@ public final class TexasPokerVoicePrintService {
       return super.writeReplace();
     }
 
-    public static com.texaspoker.moment.TexasPokerVoicePrintService.receiveCurrentTimeRequest parseFrom(
+    public static com.texaspoker.moment.TexasPokerVoicePrintService.ReceiveCurrentTimeRequest parseFrom(
         com.google.protobuf.ByteString data)
         throws com.google.protobuf.InvalidProtocolBufferException {
       return PARSER.parseFrom(data);
     }
-    public static com.texaspoker.moment.TexasPokerVoicePrintService.receiveCurrentTimeRequest parseFrom(
+    public static com.texaspoker.moment.TexasPokerVoicePrintService.ReceiveCurrentTimeRequest parseFrom(
         com.google.protobuf.ByteString data,
         com.google.protobuf.ExtensionRegistryLite extensionRegistry)
         throws com.google.protobuf.InvalidProtocolBufferException {
       return PARSER.parseFrom(data, extensionRegistry);
     }
-    public static com.texaspoker.moment.TexasPokerVoicePrintService.receiveCurrentTimeRequest parseFrom(byte[] data)
+    public static com.texaspoker.moment.TexasPokerVoicePrintService.ReceiveCurrentTimeRequest parseFrom(byte[] data)
         throws com.google.protobuf.InvalidProtocolBufferException {
       return PARSER.parseFrom(data);
     }
-    public static com.texaspoker.moment.TexasPokerVoicePrintService.receiveCurrentTimeRequest parseFrom(
+    public static com.texaspoker.moment.TexasPokerVoicePrintService.ReceiveCurrentTimeRequest parseFrom(
         byte[] data,
         com.google.protobuf.ExtensionRegistryLite extensionRegistry)
         throws com.google.protobuf.InvalidProtocolBufferException {
       return PARSER.parseFrom(data, extensionRegistry);
     }
-    public static com.texaspoker.moment.TexasPokerVoicePrintService.receiveCurrentTimeRequest parseFrom(java.io.InputStream input)
+    public static com.texaspoker.moment.TexasPokerVoicePrintService.ReceiveCurrentTimeRequest parseFrom(java.io.InputStream input)
         throws java.io.IOException {
       return PARSER.parseFrom(input);
     }
-    public static com.texaspoker.moment.TexasPokerVoicePrintService.receiveCurrentTimeRequest parseFrom(
+    public static com.texaspoker.moment.TexasPokerVoicePrintService.ReceiveCurrentTimeRequest parseFrom(
         java.io.InputStream input,
         com.google.protobuf.ExtensionRegistryLite extensionRegistry)
         throws java.io.IOException {
       return PARSER.parseFrom(input, extensionRegistry);
     }
-    public static com.texaspoker.moment.TexasPokerVoicePrintService.receiveCurrentTimeRequest parseDelimitedFrom(java.io.InputStream input)
+    public static com.texaspoker.moment.TexasPokerVoicePrintService.ReceiveCurrentTimeRequest parseDelimitedFrom(java.io.InputStream input)
         throws java.io.IOException {
       return PARSER.parseDelimitedFrom(input);
     }
-    public static com.texaspoker.moment.TexasPokerVoicePrintService.receiveCurrentTimeRequest parseDelimitedFrom(
+    public static com.texaspoker.moment.TexasPokerVoicePrintService.ReceiveCurrentTimeRequest parseDelimitedFrom(
         java.io.InputStream input,
         com.google.protobuf.ExtensionRegistryLite extensionRegistry)
         throws java.io.IOException {
       return PARSER.parseDelimitedFrom(input, extensionRegistry);
     }
-    public static com.texaspoker.moment.TexasPokerVoicePrintService.receiveCurrentTimeRequest parseFrom(
+    public static com.texaspoker.moment.TexasPokerVoicePrintService.ReceiveCurrentTimeRequest parseFrom(
         com.google.protobuf.CodedInputStream input)
         throws java.io.IOException {
       return PARSER.parseFrom(input);
     }
-    public static com.texaspoker.moment.TexasPokerVoicePrintService.receiveCurrentTimeRequest parseFrom(
+    public static com.texaspoker.moment.TexasPokerVoicePrintService.ReceiveCurrentTimeRequest parseFrom(
         com.google.protobuf.CodedInputStream input,
         com.google.protobuf.ExtensionRegistryLite extensionRegistry)
         throws java.io.IOException {
@@ -4403,7 +4495,7 @@ public final class TexasPokerVoicePrintService {
 
     public static Builder newBuilder() { return Builder.create(); }
     public Builder newBuilderForType() { return newBuilder(); }
-    public static Builder newBuilder(com.texaspoker.moment.TexasPokerVoicePrintService.receiveCurrentTimeRequest prototype) {
+    public static Builder newBuilder(com.texaspoker.moment.TexasPokerVoicePrintService.ReceiveCurrentTimeRequest prototype) {
       return newBuilder().mergeFrom(prototype);
     }
     public Builder toBuilder() { return newBuilder(this); }
@@ -4415,7 +4507,7 @@ public final class TexasPokerVoicePrintService {
       return builder;
     }
     /**
-     * Protobuf type {@code texaspoker.receiveCurrentTimeRequest}
+     * Protobuf type {@code texaspoker.ReceiveCurrentTimeRequest}
      *
      * <pre>
      *时间戳
@@ -4423,21 +4515,21 @@ public final class TexasPokerVoicePrintService {
      */
     public static final class Builder extends
         com.google.protobuf.GeneratedMessage.Builder<Builder> implements
-        // @@protoc_insertion_point(builder_implements:texaspoker.receiveCurrentTimeRequest)
-        com.texaspoker.moment.TexasPokerVoicePrintService.receiveCurrentTimeRequestOrBuilder {
+        // @@protoc_insertion_point(builder_implements:texaspoker.ReceiveCurrentTimeRequest)
+        com.texaspoker.moment.TexasPokerVoicePrintService.ReceiveCurrentTimeRequestOrBuilder {
       public static final com.google.protobuf.Descriptors.Descriptor
           getDescriptor() {
-        return com.texaspoker.moment.TexasPokerVoicePrintService.internal_static_texaspoker_receiveCurrentTimeRequest_descriptor;
+        return com.texaspoker.moment.TexasPokerVoicePrintService.internal_static_texaspoker_ReceiveCurrentTimeRequest_descriptor;
       }
 
       protected com.google.protobuf.GeneratedMessage.FieldAccessorTable
           internalGetFieldAccessorTable() {
-        return com.texaspoker.moment.TexasPokerVoicePrintService.internal_static_texaspoker_receiveCurrentTimeRequest_fieldAccessorTable
+        return com.texaspoker.moment.TexasPokerVoicePrintService.internal_static_texaspoker_ReceiveCurrentTimeRequest_fieldAccessorTable
             .ensureFieldAccessorsInitialized(
-                com.texaspoker.moment.TexasPokerVoicePrintService.receiveCurrentTimeRequest.class, com.texaspoker.moment.TexasPokerVoicePrintService.receiveCurrentTimeRequest.Builder.class);
+                com.texaspoker.moment.TexasPokerVoicePrintService.ReceiveCurrentTimeRequest.class, com.texaspoker.moment.TexasPokerVoicePrintService.ReceiveCurrentTimeRequest.Builder.class);
       }
 
-      // Construct using com.texaspoker.moment.TexasPokerVoicePrintService.receiveCurrentTimeRequest.newBuilder()
+      // Construct using com.texaspoker.moment.TexasPokerVoicePrintService.ReceiveCurrentTimeRequest.newBuilder()
       private Builder() {
         maybeForceBuilderInitialization();
       }
@@ -4470,23 +4562,23 @@ public final class TexasPokerVoicePrintService {
 
       public com.google.protobuf.Descriptors.Descriptor
           getDescriptorForType() {
-        return com.texaspoker.moment.TexasPokerVoicePrintService.internal_static_texaspoker_receiveCurrentTimeRequest_descriptor;
+        return com.texaspoker.moment.TexasPokerVoicePrintService.internal_static_texaspoker_ReceiveCurrentTimeRequest_descriptor;
       }
 
-      public com.texaspoker.moment.TexasPokerVoicePrintService.receiveCurrentTimeRequest getDefaultInstanceForType() {
-        return com.texaspoker.moment.TexasPokerVoicePrintService.receiveCurrentTimeRequest.getDefaultInstance();
+      public com.texaspoker.moment.TexasPokerVoicePrintService.ReceiveCurrentTimeRequest getDefaultInstanceForType() {
+        return com.texaspoker.moment.TexasPokerVoicePrintService.ReceiveCurrentTimeRequest.getDefaultInstance();
       }
 
-      public com.texaspoker.moment.TexasPokerVoicePrintService.receiveCurrentTimeRequest build() {
-        com.texaspoker.moment.TexasPokerVoicePrintService.receiveCurrentTimeRequest result = buildPartial();
+      public com.texaspoker.moment.TexasPokerVoicePrintService.ReceiveCurrentTimeRequest build() {
+        com.texaspoker.moment.TexasPokerVoicePrintService.ReceiveCurrentTimeRequest result = buildPartial();
         if (!result.isInitialized()) {
           throw newUninitializedMessageException(result);
         }
         return result;
       }
 
-      public com.texaspoker.moment.TexasPokerVoicePrintService.receiveCurrentTimeRequest buildPartial() {
-        com.texaspoker.moment.TexasPokerVoicePrintService.receiveCurrentTimeRequest result = new com.texaspoker.moment.TexasPokerVoicePrintService.receiveCurrentTimeRequest(this);
+      public com.texaspoker.moment.TexasPokerVoicePrintService.ReceiveCurrentTimeRequest buildPartial() {
+        com.texaspoker.moment.TexasPokerVoicePrintService.ReceiveCurrentTimeRequest result = new com.texaspoker.moment.TexasPokerVoicePrintService.ReceiveCurrentTimeRequest(this);
         int from_bitField0_ = bitField0_;
         int to_bitField0_ = 0;
         if (((from_bitField0_ & 0x00000001) == 0x00000001)) {
@@ -4503,16 +4595,16 @@ public final class TexasPokerVoicePrintService {
       }
 
       public Builder mergeFrom(com.google.protobuf.Message other) {
-        if (other instanceof com.texaspoker.moment.TexasPokerVoicePrintService.receiveCurrentTimeRequest) {
-          return mergeFrom((com.texaspoker.moment.TexasPokerVoicePrintService.receiveCurrentTimeRequest)other);
+        if (other instanceof com.texaspoker.moment.TexasPokerVoicePrintService.ReceiveCurrentTimeRequest) {
+          return mergeFrom((com.texaspoker.moment.TexasPokerVoicePrintService.ReceiveCurrentTimeRequest)other);
         } else {
           super.mergeFrom(other);
           return this;
         }
       }
 
-      public Builder mergeFrom(com.texaspoker.moment.TexasPokerVoicePrintService.receiveCurrentTimeRequest other) {
-        if (other == com.texaspoker.moment.TexasPokerVoicePrintService.receiveCurrentTimeRequest.getDefaultInstance()) return this;
+      public Builder mergeFrom(com.texaspoker.moment.TexasPokerVoicePrintService.ReceiveCurrentTimeRequest other) {
+        if (other == com.texaspoker.moment.TexasPokerVoicePrintService.ReceiveCurrentTimeRequest.getDefaultInstance()) return this;
         if (other.hasUuid()) {
           setUuid(other.getUuid());
         }
@@ -4535,11 +4627,11 @@ public final class TexasPokerVoicePrintService {
           com.google.protobuf.CodedInputStream input,
           com.google.protobuf.ExtensionRegistryLite extensionRegistry)
           throws java.io.IOException {
-        com.texaspoker.moment.TexasPokerVoicePrintService.receiveCurrentTimeRequest parsedMessage = null;
+        com.texaspoker.moment.TexasPokerVoicePrintService.ReceiveCurrentTimeRequest parsedMessage = null;
         try {
           parsedMessage = PARSER.parsePartialFrom(input, extensionRegistry);
         } catch (com.google.protobuf.InvalidProtocolBufferException e) {
-          parsedMessage = (com.texaspoker.moment.TexasPokerVoicePrintService.receiveCurrentTimeRequest) e.getUnfinishedMessage();
+          parsedMessage = (com.texaspoker.moment.TexasPokerVoicePrintService.ReceiveCurrentTimeRequest) e.getUnfinishedMessage();
           throw e;
         } finally {
           if (parsedMessage != null) {
@@ -4630,19 +4722,19 @@ public final class TexasPokerVoicePrintService {
         return this;
       }
 
-      // @@protoc_insertion_point(builder_scope:texaspoker.receiveCurrentTimeRequest)
+      // @@protoc_insertion_point(builder_scope:texaspoker.ReceiveCurrentTimeRequest)
     }
 
     static {
-      defaultInstance = new receiveCurrentTimeRequest(true);
+      defaultInstance = new ReceiveCurrentTimeRequest(true);
       defaultInstance.initFields();
     }
 
-    // @@protoc_insertion_point(class_scope:texaspoker.receiveCurrentTimeRequest)
+    // @@protoc_insertion_point(class_scope:texaspoker.ReceiveCurrentTimeRequest)
   }
 
-  public interface receiveCurrentTimeResponseOrBuilder extends
-      // @@protoc_insertion_point(interface_extends:texaspoker.receiveCurrentTimeResponse)
+  public interface ReceiveCurrentTimeResponseOrBuilder extends
+      // @@protoc_insertion_point(interface_extends:texaspoker.ReceiveCurrentTimeResponse)
       com.google.protobuf.MessageOrBuilder {
 
     /**
@@ -4655,25 +4747,25 @@ public final class TexasPokerVoicePrintService {
     int getVErrCode();
   }
   /**
-   * Protobuf type {@code texaspoker.receiveCurrentTimeResponse}
+   * Protobuf type {@code texaspoker.ReceiveCurrentTimeResponse}
    */
-  public static final class receiveCurrentTimeResponse extends
+  public static final class ReceiveCurrentTimeResponse extends
       com.google.protobuf.GeneratedMessage implements
-      // @@protoc_insertion_point(message_implements:texaspoker.receiveCurrentTimeResponse)
-      receiveCurrentTimeResponseOrBuilder {
-    // Use receiveCurrentTimeResponse.newBuilder() to construct.
-    private receiveCurrentTimeResponse(com.google.protobuf.GeneratedMessage.Builder<?> builder) {
+      // @@protoc_insertion_point(message_implements:texaspoker.ReceiveCurrentTimeResponse)
+      ReceiveCurrentTimeResponseOrBuilder {
+    // Use ReceiveCurrentTimeResponse.newBuilder() to construct.
+    private ReceiveCurrentTimeResponse(com.google.protobuf.GeneratedMessage.Builder<?> builder) {
       super(builder);
       this.unknownFields = builder.getUnknownFields();
     }
-    private receiveCurrentTimeResponse(boolean noInit) { this.unknownFields = com.google.protobuf.UnknownFieldSet.getDefaultInstance(); }
+    private ReceiveCurrentTimeResponse(boolean noInit) { this.unknownFields = com.google.protobuf.UnknownFieldSet.getDefaultInstance(); }
 
-    private static final receiveCurrentTimeResponse defaultInstance;
-    public static receiveCurrentTimeResponse getDefaultInstance() {
+    private static final ReceiveCurrentTimeResponse defaultInstance;
+    public static ReceiveCurrentTimeResponse getDefaultInstance() {
       return defaultInstance;
     }
 
-    public receiveCurrentTimeResponse getDefaultInstanceForType() {
+    public ReceiveCurrentTimeResponse getDefaultInstanceForType() {
       return defaultInstance;
     }
 
@@ -4683,7 +4775,7 @@ public final class TexasPokerVoicePrintService {
         getUnknownFields() {
       return this.unknownFields;
     }
-    private receiveCurrentTimeResponse(
+    private ReceiveCurrentTimeResponse(
         com.google.protobuf.CodedInputStream input,
         com.google.protobuf.ExtensionRegistryLite extensionRegistry)
         throws com.google.protobuf.InvalidProtocolBufferException {
@@ -4725,28 +4817,28 @@ public final class TexasPokerVoicePrintService {
     }
     public static final com.google.protobuf.Descriptors.Descriptor
         getDescriptor() {
-      return com.texaspoker.moment.TexasPokerVoicePrintService.internal_static_texaspoker_receiveCurrentTimeResponse_descriptor;
+      return com.texaspoker.moment.TexasPokerVoicePrintService.internal_static_texaspoker_ReceiveCurrentTimeResponse_descriptor;
     }
 
     protected com.google.protobuf.GeneratedMessage.FieldAccessorTable
         internalGetFieldAccessorTable() {
-      return com.texaspoker.moment.TexasPokerVoicePrintService.internal_static_texaspoker_receiveCurrentTimeResponse_fieldAccessorTable
+      return com.texaspoker.moment.TexasPokerVoicePrintService.internal_static_texaspoker_ReceiveCurrentTimeResponse_fieldAccessorTable
           .ensureFieldAccessorsInitialized(
-              com.texaspoker.moment.TexasPokerVoicePrintService.receiveCurrentTimeResponse.class, com.texaspoker.moment.TexasPokerVoicePrintService.receiveCurrentTimeResponse.Builder.class);
+              com.texaspoker.moment.TexasPokerVoicePrintService.ReceiveCurrentTimeResponse.class, com.texaspoker.moment.TexasPokerVoicePrintService.ReceiveCurrentTimeResponse.Builder.class);
     }
 
-    public static com.google.protobuf.Parser<receiveCurrentTimeResponse> PARSER =
-        new com.google.protobuf.AbstractParser<receiveCurrentTimeResponse>() {
-      public receiveCurrentTimeResponse parsePartialFrom(
+    public static com.google.protobuf.Parser<ReceiveCurrentTimeResponse> PARSER =
+        new com.google.protobuf.AbstractParser<ReceiveCurrentTimeResponse>() {
+      public ReceiveCurrentTimeResponse parsePartialFrom(
           com.google.protobuf.CodedInputStream input,
           com.google.protobuf.ExtensionRegistryLite extensionRegistry)
           throws com.google.protobuf.InvalidProtocolBufferException {
-        return new receiveCurrentTimeResponse(input, extensionRegistry);
+        return new ReceiveCurrentTimeResponse(input, extensionRegistry);
       }
     };
 
     @java.lang.Override
-    public com.google.protobuf.Parser<receiveCurrentTimeResponse> getParserForType() {
+    public com.google.protobuf.Parser<ReceiveCurrentTimeResponse> getParserForType() {
       return PARSER;
     }
 
@@ -4814,53 +4906,53 @@ public final class TexasPokerVoicePrintService {
       return super.writeReplace();
     }
 
-    public static com.texaspoker.moment.TexasPokerVoicePrintService.receiveCurrentTimeResponse parseFrom(
+    public static com.texaspoker.moment.TexasPokerVoicePrintService.ReceiveCurrentTimeResponse parseFrom(
         com.google.protobuf.ByteString data)
         throws com.google.protobuf.InvalidProtocolBufferException {
       return PARSER.parseFrom(data);
     }
-    public static com.texaspoker.moment.TexasPokerVoicePrintService.receiveCurrentTimeResponse parseFrom(
+    public static com.texaspoker.moment.TexasPokerVoicePrintService.ReceiveCurrentTimeResponse parseFrom(
         com.google.protobuf.ByteString data,
         com.google.protobuf.ExtensionRegistryLite extensionRegistry)
         throws com.google.protobuf.InvalidProtocolBufferException {
       return PARSER.parseFrom(data, extensionRegistry);
     }
-    public static com.texaspoker.moment.TexasPokerVoicePrintService.receiveCurrentTimeResponse parseFrom(byte[] data)
+    public static com.texaspoker.moment.TexasPokerVoicePrintService.ReceiveCurrentTimeResponse parseFrom(byte[] data)
         throws com.google.protobuf.InvalidProtocolBufferException {
       return PARSER.parseFrom(data);
     }
-    public static com.texaspoker.moment.TexasPokerVoicePrintService.receiveCurrentTimeResponse parseFrom(
+    public static com.texaspoker.moment.TexasPokerVoicePrintService.ReceiveCurrentTimeResponse parseFrom(
         byte[] data,
         com.google.protobuf.ExtensionRegistryLite extensionRegistry)
         throws com.google.protobuf.InvalidProtocolBufferException {
       return PARSER.parseFrom(data, extensionRegistry);
     }
-    public static com.texaspoker.moment.TexasPokerVoicePrintService.receiveCurrentTimeResponse parseFrom(java.io.InputStream input)
+    public static com.texaspoker.moment.TexasPokerVoicePrintService.ReceiveCurrentTimeResponse parseFrom(java.io.InputStream input)
         throws java.io.IOException {
       return PARSER.parseFrom(input);
     }
-    public static com.texaspoker.moment.TexasPokerVoicePrintService.receiveCurrentTimeResponse parseFrom(
+    public static com.texaspoker.moment.TexasPokerVoicePrintService.ReceiveCurrentTimeResponse parseFrom(
         java.io.InputStream input,
         com.google.protobuf.ExtensionRegistryLite extensionRegistry)
         throws java.io.IOException {
       return PARSER.parseFrom(input, extensionRegistry);
     }
-    public static com.texaspoker.moment.TexasPokerVoicePrintService.receiveCurrentTimeResponse parseDelimitedFrom(java.io.InputStream input)
+    public static com.texaspoker.moment.TexasPokerVoicePrintService.ReceiveCurrentTimeResponse parseDelimitedFrom(java.io.InputStream input)
         throws java.io.IOException {
       return PARSER.parseDelimitedFrom(input);
     }
-    public static com.texaspoker.moment.TexasPokerVoicePrintService.receiveCurrentTimeResponse parseDelimitedFrom(
+    public static com.texaspoker.moment.TexasPokerVoicePrintService.ReceiveCurrentTimeResponse parseDelimitedFrom(
         java.io.InputStream input,
         com.google.protobuf.ExtensionRegistryLite extensionRegistry)
         throws java.io.IOException {
       return PARSER.parseDelimitedFrom(input, extensionRegistry);
     }
-    public static com.texaspoker.moment.TexasPokerVoicePrintService.receiveCurrentTimeResponse parseFrom(
+    public static com.texaspoker.moment.TexasPokerVoicePrintService.ReceiveCurrentTimeResponse parseFrom(
         com.google.protobuf.CodedInputStream input)
         throws java.io.IOException {
       return PARSER.parseFrom(input);
     }
-    public static com.texaspoker.moment.TexasPokerVoicePrintService.receiveCurrentTimeResponse parseFrom(
+    public static com.texaspoker.moment.TexasPokerVoicePrintService.ReceiveCurrentTimeResponse parseFrom(
         com.google.protobuf.CodedInputStream input,
         com.google.protobuf.ExtensionRegistryLite extensionRegistry)
         throws java.io.IOException {
@@ -4869,7 +4961,7 @@ public final class TexasPokerVoicePrintService {
 
     public static Builder newBuilder() { return Builder.create(); }
     public Builder newBuilderForType() { return newBuilder(); }
-    public static Builder newBuilder(com.texaspoker.moment.TexasPokerVoicePrintService.receiveCurrentTimeResponse prototype) {
+    public static Builder newBuilder(com.texaspoker.moment.TexasPokerVoicePrintService.ReceiveCurrentTimeResponse prototype) {
       return newBuilder().mergeFrom(prototype);
     }
     public Builder toBuilder() { return newBuilder(this); }
@@ -4881,25 +4973,25 @@ public final class TexasPokerVoicePrintService {
       return builder;
     }
     /**
-     * Protobuf type {@code texaspoker.receiveCurrentTimeResponse}
+     * Protobuf type {@code texaspoker.ReceiveCurrentTimeResponse}
      */
     public static final class Builder extends
         com.google.protobuf.GeneratedMessage.Builder<Builder> implements
-        // @@protoc_insertion_point(builder_implements:texaspoker.receiveCurrentTimeResponse)
-        com.texaspoker.moment.TexasPokerVoicePrintService.receiveCurrentTimeResponseOrBuilder {
+        // @@protoc_insertion_point(builder_implements:texaspoker.ReceiveCurrentTimeResponse)
+        com.texaspoker.moment.TexasPokerVoicePrintService.ReceiveCurrentTimeResponseOrBuilder {
       public static final com.google.protobuf.Descriptors.Descriptor
           getDescriptor() {
-        return com.texaspoker.moment.TexasPokerVoicePrintService.internal_static_texaspoker_receiveCurrentTimeResponse_descriptor;
+        return com.texaspoker.moment.TexasPokerVoicePrintService.internal_static_texaspoker_ReceiveCurrentTimeResponse_descriptor;
       }
 
       protected com.google.protobuf.GeneratedMessage.FieldAccessorTable
           internalGetFieldAccessorTable() {
-        return com.texaspoker.moment.TexasPokerVoicePrintService.internal_static_texaspoker_receiveCurrentTimeResponse_fieldAccessorTable
+        return com.texaspoker.moment.TexasPokerVoicePrintService.internal_static_texaspoker_ReceiveCurrentTimeResponse_fieldAccessorTable
             .ensureFieldAccessorsInitialized(
-                com.texaspoker.moment.TexasPokerVoicePrintService.receiveCurrentTimeResponse.class, com.texaspoker.moment.TexasPokerVoicePrintService.receiveCurrentTimeResponse.Builder.class);
+                com.texaspoker.moment.TexasPokerVoicePrintService.ReceiveCurrentTimeResponse.class, com.texaspoker.moment.TexasPokerVoicePrintService.ReceiveCurrentTimeResponse.Builder.class);
       }
 
-      // Construct using com.texaspoker.moment.TexasPokerVoicePrintService.receiveCurrentTimeResponse.newBuilder()
+      // Construct using com.texaspoker.moment.TexasPokerVoicePrintService.ReceiveCurrentTimeResponse.newBuilder()
       private Builder() {
         maybeForceBuilderInitialization();
       }
@@ -4930,23 +5022,23 @@ public final class TexasPokerVoicePrintService {
 
       public com.google.protobuf.Descriptors.Descriptor
           getDescriptorForType() {
-        return com.texaspoker.moment.TexasPokerVoicePrintService.internal_static_texaspoker_receiveCurrentTimeResponse_descriptor;
+        return com.texaspoker.moment.TexasPokerVoicePrintService.internal_static_texaspoker_ReceiveCurrentTimeResponse_descriptor;
       }
 
-      public com.texaspoker.moment.TexasPokerVoicePrintService.receiveCurrentTimeResponse getDefaultInstanceForType() {
-        return com.texaspoker.moment.TexasPokerVoicePrintService.receiveCurrentTimeResponse.getDefaultInstance();
+      public com.texaspoker.moment.TexasPokerVoicePrintService.ReceiveCurrentTimeResponse getDefaultInstanceForType() {
+        return com.texaspoker.moment.TexasPokerVoicePrintService.ReceiveCurrentTimeResponse.getDefaultInstance();
       }
 
-      public com.texaspoker.moment.TexasPokerVoicePrintService.receiveCurrentTimeResponse build() {
-        com.texaspoker.moment.TexasPokerVoicePrintService.receiveCurrentTimeResponse result = buildPartial();
+      public com.texaspoker.moment.TexasPokerVoicePrintService.ReceiveCurrentTimeResponse build() {
+        com.texaspoker.moment.TexasPokerVoicePrintService.ReceiveCurrentTimeResponse result = buildPartial();
         if (!result.isInitialized()) {
           throw newUninitializedMessageException(result);
         }
         return result;
       }
 
-      public com.texaspoker.moment.TexasPokerVoicePrintService.receiveCurrentTimeResponse buildPartial() {
-        com.texaspoker.moment.TexasPokerVoicePrintService.receiveCurrentTimeResponse result = new com.texaspoker.moment.TexasPokerVoicePrintService.receiveCurrentTimeResponse(this);
+      public com.texaspoker.moment.TexasPokerVoicePrintService.ReceiveCurrentTimeResponse buildPartial() {
+        com.texaspoker.moment.TexasPokerVoicePrintService.ReceiveCurrentTimeResponse result = new com.texaspoker.moment.TexasPokerVoicePrintService.ReceiveCurrentTimeResponse(this);
         int from_bitField0_ = bitField0_;
         int to_bitField0_ = 0;
         if (((from_bitField0_ & 0x00000001) == 0x00000001)) {
@@ -4959,16 +5051,16 @@ public final class TexasPokerVoicePrintService {
       }
 
       public Builder mergeFrom(com.google.protobuf.Message other) {
-        if (other instanceof com.texaspoker.moment.TexasPokerVoicePrintService.receiveCurrentTimeResponse) {
-          return mergeFrom((com.texaspoker.moment.TexasPokerVoicePrintService.receiveCurrentTimeResponse)other);
+        if (other instanceof com.texaspoker.moment.TexasPokerVoicePrintService.ReceiveCurrentTimeResponse) {
+          return mergeFrom((com.texaspoker.moment.TexasPokerVoicePrintService.ReceiveCurrentTimeResponse)other);
         } else {
           super.mergeFrom(other);
           return this;
         }
       }
 
-      public Builder mergeFrom(com.texaspoker.moment.TexasPokerVoicePrintService.receiveCurrentTimeResponse other) {
-        if (other == com.texaspoker.moment.TexasPokerVoicePrintService.receiveCurrentTimeResponse.getDefaultInstance()) return this;
+      public Builder mergeFrom(com.texaspoker.moment.TexasPokerVoicePrintService.ReceiveCurrentTimeResponse other) {
+        if (other == com.texaspoker.moment.TexasPokerVoicePrintService.ReceiveCurrentTimeResponse.getDefaultInstance()) return this;
         if (other.hasVErrCode()) {
           setVErrCode(other.getVErrCode());
         }
@@ -4988,11 +5080,11 @@ public final class TexasPokerVoicePrintService {
           com.google.protobuf.CodedInputStream input,
           com.google.protobuf.ExtensionRegistryLite extensionRegistry)
           throws java.io.IOException {
-        com.texaspoker.moment.TexasPokerVoicePrintService.receiveCurrentTimeResponse parsedMessage = null;
+        com.texaspoker.moment.TexasPokerVoicePrintService.ReceiveCurrentTimeResponse parsedMessage = null;
         try {
           parsedMessage = PARSER.parsePartialFrom(input, extensionRegistry);
         } catch (com.google.protobuf.InvalidProtocolBufferException e) {
-          parsedMessage = (com.texaspoker.moment.TexasPokerVoicePrintService.receiveCurrentTimeResponse) e.getUnfinishedMessage();
+          parsedMessage = (com.texaspoker.moment.TexasPokerVoicePrintService.ReceiveCurrentTimeResponse) e.getUnfinishedMessage();
           throw e;
         } finally {
           if (parsedMessage != null) {
@@ -5035,19 +5127,19 @@ public final class TexasPokerVoicePrintService {
         return this;
       }
 
-      // @@protoc_insertion_point(builder_scope:texaspoker.receiveCurrentTimeResponse)
+      // @@protoc_insertion_point(builder_scope:texaspoker.ReceiveCurrentTimeResponse)
     }
 
     static {
-      defaultInstance = new receiveCurrentTimeResponse(true);
+      defaultInstance = new ReceiveCurrentTimeResponse(true);
       defaultInstance.initFields();
     }
 
-    // @@protoc_insertion_point(class_scope:texaspoker.receiveCurrentTimeResponse)
+    // @@protoc_insertion_point(class_scope:texaspoker.ReceiveCurrentTimeResponse)
   }
 
-  public interface verifyVoiceRequestOrBuilder extends
-      // @@protoc_insertion_point(interface_extends:texaspoker.verifyVoiceRequest)
+  public interface VerifyVoiceRequestOrBuilder extends
+      // @@protoc_insertion_point(interface_extends:texaspoker.VerifyVoiceRequest)
       com.google.protobuf.MessageOrBuilder {
 
     /**
@@ -5086,21 +5178,30 @@ public final class TexasPokerVoicePrintService {
         getPhraseBytes();
 
     /**
-     * <code>optional bytes vVoiceDatas = 3;</code>
+     * <code>optional string filePath = 3;</code>
      *
      * <pre>
-     *语音文件
+     *语音文件路径
      * </pre>
      */
-    boolean hasVVoiceDatas();
+    boolean hasFilePath();
     /**
-     * <code>optional bytes vVoiceDatas = 3;</code>
+     * <code>optional string filePath = 3;</code>
      *
      * <pre>
-     *语音文件
+     *语音文件路径
      * </pre>
      */
-    com.google.protobuf.ByteString getVVoiceDatas();
+    java.lang.String getFilePath();
+    /**
+     * <code>optional string filePath = 3;</code>
+     *
+     * <pre>
+     *语音文件路径
+     * </pre>
+     */
+    com.google.protobuf.ByteString
+        getFilePathBytes();
 
     /**
      * <code>optional int64 currentTime = 4;</code>
@@ -5118,31 +5219,65 @@ public final class TexasPokerVoicePrintService {
      * </pre>
      */
     long getCurrentTime();
+
+    /**
+     * <code>optional int64 leagueid = 5;</code>
+     *
+     * <pre>
+     *联盟id
+     * </pre>
+     */
+    boolean hasLeagueid();
+    /**
+     * <code>optional int64 leagueid = 5;</code>
+     *
+     * <pre>
+     *联盟id
+     * </pre>
+     */
+    long getLeagueid();
+
+    /**
+     * <code>optional int64 clubid = 6;</code>
+     *
+     * <pre>
+     *俱乐部id
+     * </pre>
+     */
+    boolean hasClubid();
+    /**
+     * <code>optional int64 clubid = 6;</code>
+     *
+     * <pre>
+     *俱乐部id
+     * </pre>
+     */
+    long getClubid();
   }
   /**
-   * Protobuf type {@code texaspoker.verifyVoiceRequest}
+   * Protobuf type {@code texaspoker.VerifyVoiceRequest}
    *
    * <pre>
    *验证是否本人
    * </pre>
    */
-  public static final class verifyVoiceRequest extends
+  public static final class VerifyVoiceRequest extends
       com.google.protobuf.GeneratedMessage implements
-      // @@protoc_insertion_point(message_implements:texaspoker.verifyVoiceRequest)
-      verifyVoiceRequestOrBuilder {
-    // Use verifyVoiceRequest.newBuilder() to construct.
-    private verifyVoiceRequest(com.google.protobuf.GeneratedMessage.Builder<?> builder) {
+      // @@protoc_insertion_point(message_implements:texaspoker.VerifyVoiceRequest)
+      VerifyVoiceRequestOrBuilder {
+    // Use VerifyVoiceRequest.newBuilder() to construct.
+    private VerifyVoiceRequest(com.google.protobuf.GeneratedMessage.Builder<?> builder) {
       super(builder);
       this.unknownFields = builder.getUnknownFields();
     }
-    private verifyVoiceRequest(boolean noInit) { this.unknownFields = com.google.protobuf.UnknownFieldSet.getDefaultInstance(); }
+    private VerifyVoiceRequest(boolean noInit) { this.unknownFields = com.google.protobuf.UnknownFieldSet.getDefaultInstance(); }
 
-    private static final verifyVoiceRequest defaultInstance;
-    public static verifyVoiceRequest getDefaultInstance() {
+    private static final VerifyVoiceRequest defaultInstance;
+    public static VerifyVoiceRequest getDefaultInstance() {
       return defaultInstance;
     }
 
-    public verifyVoiceRequest getDefaultInstanceForType() {
+    public VerifyVoiceRequest getDefaultInstanceForType() {
       return defaultInstance;
     }
 
@@ -5152,7 +5287,7 @@ public final class TexasPokerVoicePrintService {
         getUnknownFields() {
       return this.unknownFields;
     }
-    private verifyVoiceRequest(
+    private VerifyVoiceRequest(
         com.google.protobuf.CodedInputStream input,
         com.google.protobuf.ExtensionRegistryLite extensionRegistry)
         throws com.google.protobuf.InvalidProtocolBufferException {
@@ -5187,13 +5322,24 @@ public final class TexasPokerVoicePrintService {
               break;
             }
             case 26: {
+              com.google.protobuf.ByteString bs = input.readBytes();
               bitField0_ |= 0x00000004;
-              vVoiceDatas_ = input.readBytes();
+              filePath_ = bs;
               break;
             }
             case 32: {
               bitField0_ |= 0x00000008;
               currentTime_ = input.readInt64();
+              break;
+            }
+            case 40: {
+              bitField0_ |= 0x00000010;
+              leagueid_ = input.readInt64();
+              break;
+            }
+            case 48: {
+              bitField0_ |= 0x00000020;
+              clubid_ = input.readInt64();
               break;
             }
           }
@@ -5210,28 +5356,28 @@ public final class TexasPokerVoicePrintService {
     }
     public static final com.google.protobuf.Descriptors.Descriptor
         getDescriptor() {
-      return com.texaspoker.moment.TexasPokerVoicePrintService.internal_static_texaspoker_verifyVoiceRequest_descriptor;
+      return com.texaspoker.moment.TexasPokerVoicePrintService.internal_static_texaspoker_VerifyVoiceRequest_descriptor;
     }
 
     protected com.google.protobuf.GeneratedMessage.FieldAccessorTable
         internalGetFieldAccessorTable() {
-      return com.texaspoker.moment.TexasPokerVoicePrintService.internal_static_texaspoker_verifyVoiceRequest_fieldAccessorTable
+      return com.texaspoker.moment.TexasPokerVoicePrintService.internal_static_texaspoker_VerifyVoiceRequest_fieldAccessorTable
           .ensureFieldAccessorsInitialized(
-              com.texaspoker.moment.TexasPokerVoicePrintService.verifyVoiceRequest.class, com.texaspoker.moment.TexasPokerVoicePrintService.verifyVoiceRequest.Builder.class);
+              com.texaspoker.moment.TexasPokerVoicePrintService.VerifyVoiceRequest.class, com.texaspoker.moment.TexasPokerVoicePrintService.VerifyVoiceRequest.Builder.class);
     }
 
-    public static com.google.protobuf.Parser<verifyVoiceRequest> PARSER =
-        new com.google.protobuf.AbstractParser<verifyVoiceRequest>() {
-      public verifyVoiceRequest parsePartialFrom(
+    public static com.google.protobuf.Parser<VerifyVoiceRequest> PARSER =
+        new com.google.protobuf.AbstractParser<VerifyVoiceRequest>() {
+      public VerifyVoiceRequest parsePartialFrom(
           com.google.protobuf.CodedInputStream input,
           com.google.protobuf.ExtensionRegistryLite extensionRegistry)
           throws com.google.protobuf.InvalidProtocolBufferException {
-        return new verifyVoiceRequest(input, extensionRegistry);
+        return new VerifyVoiceRequest(input, extensionRegistry);
       }
     };
 
     @java.lang.Override
-    public com.google.protobuf.Parser<verifyVoiceRequest> getParserForType() {
+    public com.google.protobuf.Parser<VerifyVoiceRequest> getParserForType() {
       return PARSER;
     }
 
@@ -5305,27 +5451,58 @@ public final class TexasPokerVoicePrintService {
       }
     }
 
-    public static final int VVOICEDATAS_FIELD_NUMBER = 3;
-    private com.google.protobuf.ByteString vVoiceDatas_;
+    public static final int FILEPATH_FIELD_NUMBER = 3;
+    private java.lang.Object filePath_;
     /**
-     * <code>optional bytes vVoiceDatas = 3;</code>
+     * <code>optional string filePath = 3;</code>
      *
      * <pre>
-     *语音文件
+     *语音文件路径
      * </pre>
      */
-    public boolean hasVVoiceDatas() {
+    public boolean hasFilePath() {
       return ((bitField0_ & 0x00000004) == 0x00000004);
     }
     /**
-     * <code>optional bytes vVoiceDatas = 3;</code>
+     * <code>optional string filePath = 3;</code>
      *
      * <pre>
-     *语音文件
+     *语音文件路径
      * </pre>
      */
-    public com.google.protobuf.ByteString getVVoiceDatas() {
-      return vVoiceDatas_;
+    public java.lang.String getFilePath() {
+      java.lang.Object ref = filePath_;
+      if (ref instanceof java.lang.String) {
+        return (java.lang.String) ref;
+      } else {
+        com.google.protobuf.ByteString bs = 
+            (com.google.protobuf.ByteString) ref;
+        java.lang.String s = bs.toStringUtf8();
+        if (bs.isValidUtf8()) {
+          filePath_ = s;
+        }
+        return s;
+      }
+    }
+    /**
+     * <code>optional string filePath = 3;</code>
+     *
+     * <pre>
+     *语音文件路径
+     * </pre>
+     */
+    public com.google.protobuf.ByteString
+        getFilePathBytes() {
+      java.lang.Object ref = filePath_;
+      if (ref instanceof java.lang.String) {
+        com.google.protobuf.ByteString b = 
+            com.google.protobuf.ByteString.copyFromUtf8(
+                (java.lang.String) ref);
+        filePath_ = b;
+        return b;
+      } else {
+        return (com.google.protobuf.ByteString) ref;
+      }
     }
 
     public static final int CURRENTTIME_FIELD_NUMBER = 4;
@@ -5351,11 +5528,59 @@ public final class TexasPokerVoicePrintService {
       return currentTime_;
     }
 
+    public static final int LEAGUEID_FIELD_NUMBER = 5;
+    private long leagueid_;
+    /**
+     * <code>optional int64 leagueid = 5;</code>
+     *
+     * <pre>
+     *联盟id
+     * </pre>
+     */
+    public boolean hasLeagueid() {
+      return ((bitField0_ & 0x00000010) == 0x00000010);
+    }
+    /**
+     * <code>optional int64 leagueid = 5;</code>
+     *
+     * <pre>
+     *联盟id
+     * </pre>
+     */
+    public long getLeagueid() {
+      return leagueid_;
+    }
+
+    public static final int CLUBID_FIELD_NUMBER = 6;
+    private long clubid_;
+    /**
+     * <code>optional int64 clubid = 6;</code>
+     *
+     * <pre>
+     *俱乐部id
+     * </pre>
+     */
+    public boolean hasClubid() {
+      return ((bitField0_ & 0x00000020) == 0x00000020);
+    }
+    /**
+     * <code>optional int64 clubid = 6;</code>
+     *
+     * <pre>
+     *俱乐部id
+     * </pre>
+     */
+    public long getClubid() {
+      return clubid_;
+    }
+
     private void initFields() {
       uuid_ = 0L;
       phrase_ = "";
-      vVoiceDatas_ = com.google.protobuf.ByteString.EMPTY;
+      filePath_ = "";
       currentTime_ = 0L;
+      leagueid_ = 0L;
+      clubid_ = 0L;
     }
     private byte memoizedIsInitialized = -1;
     public final boolean isInitialized() {
@@ -5381,10 +5606,16 @@ public final class TexasPokerVoicePrintService {
         output.writeBytes(2, getPhraseBytes());
       }
       if (((bitField0_ & 0x00000004) == 0x00000004)) {
-        output.writeBytes(3, vVoiceDatas_);
+        output.writeBytes(3, getFilePathBytes());
       }
       if (((bitField0_ & 0x00000008) == 0x00000008)) {
         output.writeInt64(4, currentTime_);
+      }
+      if (((bitField0_ & 0x00000010) == 0x00000010)) {
+        output.writeInt64(5, leagueid_);
+      }
+      if (((bitField0_ & 0x00000020) == 0x00000020)) {
+        output.writeInt64(6, clubid_);
       }
       getUnknownFields().writeTo(output);
     }
@@ -5405,11 +5636,19 @@ public final class TexasPokerVoicePrintService {
       }
       if (((bitField0_ & 0x00000004) == 0x00000004)) {
         size += com.google.protobuf.CodedOutputStream
-          .computeBytesSize(3, vVoiceDatas_);
+          .computeBytesSize(3, getFilePathBytes());
       }
       if (((bitField0_ & 0x00000008) == 0x00000008)) {
         size += com.google.protobuf.CodedOutputStream
           .computeInt64Size(4, currentTime_);
+      }
+      if (((bitField0_ & 0x00000010) == 0x00000010)) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeInt64Size(5, leagueid_);
+      }
+      if (((bitField0_ & 0x00000020) == 0x00000020)) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeInt64Size(6, clubid_);
       }
       size += getUnknownFields().getSerializedSize();
       memoizedSerializedSize = size;
@@ -5423,53 +5662,53 @@ public final class TexasPokerVoicePrintService {
       return super.writeReplace();
     }
 
-    public static com.texaspoker.moment.TexasPokerVoicePrintService.verifyVoiceRequest parseFrom(
+    public static com.texaspoker.moment.TexasPokerVoicePrintService.VerifyVoiceRequest parseFrom(
         com.google.protobuf.ByteString data)
         throws com.google.protobuf.InvalidProtocolBufferException {
       return PARSER.parseFrom(data);
     }
-    public static com.texaspoker.moment.TexasPokerVoicePrintService.verifyVoiceRequest parseFrom(
+    public static com.texaspoker.moment.TexasPokerVoicePrintService.VerifyVoiceRequest parseFrom(
         com.google.protobuf.ByteString data,
         com.google.protobuf.ExtensionRegistryLite extensionRegistry)
         throws com.google.protobuf.InvalidProtocolBufferException {
       return PARSER.parseFrom(data, extensionRegistry);
     }
-    public static com.texaspoker.moment.TexasPokerVoicePrintService.verifyVoiceRequest parseFrom(byte[] data)
+    public static com.texaspoker.moment.TexasPokerVoicePrintService.VerifyVoiceRequest parseFrom(byte[] data)
         throws com.google.protobuf.InvalidProtocolBufferException {
       return PARSER.parseFrom(data);
     }
-    public static com.texaspoker.moment.TexasPokerVoicePrintService.verifyVoiceRequest parseFrom(
+    public static com.texaspoker.moment.TexasPokerVoicePrintService.VerifyVoiceRequest parseFrom(
         byte[] data,
         com.google.protobuf.ExtensionRegistryLite extensionRegistry)
         throws com.google.protobuf.InvalidProtocolBufferException {
       return PARSER.parseFrom(data, extensionRegistry);
     }
-    public static com.texaspoker.moment.TexasPokerVoicePrintService.verifyVoiceRequest parseFrom(java.io.InputStream input)
+    public static com.texaspoker.moment.TexasPokerVoicePrintService.VerifyVoiceRequest parseFrom(java.io.InputStream input)
         throws java.io.IOException {
       return PARSER.parseFrom(input);
     }
-    public static com.texaspoker.moment.TexasPokerVoicePrintService.verifyVoiceRequest parseFrom(
+    public static com.texaspoker.moment.TexasPokerVoicePrintService.VerifyVoiceRequest parseFrom(
         java.io.InputStream input,
         com.google.protobuf.ExtensionRegistryLite extensionRegistry)
         throws java.io.IOException {
       return PARSER.parseFrom(input, extensionRegistry);
     }
-    public static com.texaspoker.moment.TexasPokerVoicePrintService.verifyVoiceRequest parseDelimitedFrom(java.io.InputStream input)
+    public static com.texaspoker.moment.TexasPokerVoicePrintService.VerifyVoiceRequest parseDelimitedFrom(java.io.InputStream input)
         throws java.io.IOException {
       return PARSER.parseDelimitedFrom(input);
     }
-    public static com.texaspoker.moment.TexasPokerVoicePrintService.verifyVoiceRequest parseDelimitedFrom(
+    public static com.texaspoker.moment.TexasPokerVoicePrintService.VerifyVoiceRequest parseDelimitedFrom(
         java.io.InputStream input,
         com.google.protobuf.ExtensionRegistryLite extensionRegistry)
         throws java.io.IOException {
       return PARSER.parseDelimitedFrom(input, extensionRegistry);
     }
-    public static com.texaspoker.moment.TexasPokerVoicePrintService.verifyVoiceRequest parseFrom(
+    public static com.texaspoker.moment.TexasPokerVoicePrintService.VerifyVoiceRequest parseFrom(
         com.google.protobuf.CodedInputStream input)
         throws java.io.IOException {
       return PARSER.parseFrom(input);
     }
-    public static com.texaspoker.moment.TexasPokerVoicePrintService.verifyVoiceRequest parseFrom(
+    public static com.texaspoker.moment.TexasPokerVoicePrintService.VerifyVoiceRequest parseFrom(
         com.google.protobuf.CodedInputStream input,
         com.google.protobuf.ExtensionRegistryLite extensionRegistry)
         throws java.io.IOException {
@@ -5478,7 +5717,7 @@ public final class TexasPokerVoicePrintService {
 
     public static Builder newBuilder() { return Builder.create(); }
     public Builder newBuilderForType() { return newBuilder(); }
-    public static Builder newBuilder(com.texaspoker.moment.TexasPokerVoicePrintService.verifyVoiceRequest prototype) {
+    public static Builder newBuilder(com.texaspoker.moment.TexasPokerVoicePrintService.VerifyVoiceRequest prototype) {
       return newBuilder().mergeFrom(prototype);
     }
     public Builder toBuilder() { return newBuilder(this); }
@@ -5490,7 +5729,7 @@ public final class TexasPokerVoicePrintService {
       return builder;
     }
     /**
-     * Protobuf type {@code texaspoker.verifyVoiceRequest}
+     * Protobuf type {@code texaspoker.VerifyVoiceRequest}
      *
      * <pre>
      *验证是否本人
@@ -5498,21 +5737,21 @@ public final class TexasPokerVoicePrintService {
      */
     public static final class Builder extends
         com.google.protobuf.GeneratedMessage.Builder<Builder> implements
-        // @@protoc_insertion_point(builder_implements:texaspoker.verifyVoiceRequest)
-        com.texaspoker.moment.TexasPokerVoicePrintService.verifyVoiceRequestOrBuilder {
+        // @@protoc_insertion_point(builder_implements:texaspoker.VerifyVoiceRequest)
+        com.texaspoker.moment.TexasPokerVoicePrintService.VerifyVoiceRequestOrBuilder {
       public static final com.google.protobuf.Descriptors.Descriptor
           getDescriptor() {
-        return com.texaspoker.moment.TexasPokerVoicePrintService.internal_static_texaspoker_verifyVoiceRequest_descriptor;
+        return com.texaspoker.moment.TexasPokerVoicePrintService.internal_static_texaspoker_VerifyVoiceRequest_descriptor;
       }
 
       protected com.google.protobuf.GeneratedMessage.FieldAccessorTable
           internalGetFieldAccessorTable() {
-        return com.texaspoker.moment.TexasPokerVoicePrintService.internal_static_texaspoker_verifyVoiceRequest_fieldAccessorTable
+        return com.texaspoker.moment.TexasPokerVoicePrintService.internal_static_texaspoker_VerifyVoiceRequest_fieldAccessorTable
             .ensureFieldAccessorsInitialized(
-                com.texaspoker.moment.TexasPokerVoicePrintService.verifyVoiceRequest.class, com.texaspoker.moment.TexasPokerVoicePrintService.verifyVoiceRequest.Builder.class);
+                com.texaspoker.moment.TexasPokerVoicePrintService.VerifyVoiceRequest.class, com.texaspoker.moment.TexasPokerVoicePrintService.VerifyVoiceRequest.Builder.class);
       }
 
-      // Construct using com.texaspoker.moment.TexasPokerVoicePrintService.verifyVoiceRequest.newBuilder()
+      // Construct using com.texaspoker.moment.TexasPokerVoicePrintService.VerifyVoiceRequest.newBuilder()
       private Builder() {
         maybeForceBuilderInitialization();
       }
@@ -5536,10 +5775,14 @@ public final class TexasPokerVoicePrintService {
         bitField0_ = (bitField0_ & ~0x00000001);
         phrase_ = "";
         bitField0_ = (bitField0_ & ~0x00000002);
-        vVoiceDatas_ = com.google.protobuf.ByteString.EMPTY;
+        filePath_ = "";
         bitField0_ = (bitField0_ & ~0x00000004);
         currentTime_ = 0L;
         bitField0_ = (bitField0_ & ~0x00000008);
+        leagueid_ = 0L;
+        bitField0_ = (bitField0_ & ~0x00000010);
+        clubid_ = 0L;
+        bitField0_ = (bitField0_ & ~0x00000020);
         return this;
       }
 
@@ -5549,23 +5792,23 @@ public final class TexasPokerVoicePrintService {
 
       public com.google.protobuf.Descriptors.Descriptor
           getDescriptorForType() {
-        return com.texaspoker.moment.TexasPokerVoicePrintService.internal_static_texaspoker_verifyVoiceRequest_descriptor;
+        return com.texaspoker.moment.TexasPokerVoicePrintService.internal_static_texaspoker_VerifyVoiceRequest_descriptor;
       }
 
-      public com.texaspoker.moment.TexasPokerVoicePrintService.verifyVoiceRequest getDefaultInstanceForType() {
-        return com.texaspoker.moment.TexasPokerVoicePrintService.verifyVoiceRequest.getDefaultInstance();
+      public com.texaspoker.moment.TexasPokerVoicePrintService.VerifyVoiceRequest getDefaultInstanceForType() {
+        return com.texaspoker.moment.TexasPokerVoicePrintService.VerifyVoiceRequest.getDefaultInstance();
       }
 
-      public com.texaspoker.moment.TexasPokerVoicePrintService.verifyVoiceRequest build() {
-        com.texaspoker.moment.TexasPokerVoicePrintService.verifyVoiceRequest result = buildPartial();
+      public com.texaspoker.moment.TexasPokerVoicePrintService.VerifyVoiceRequest build() {
+        com.texaspoker.moment.TexasPokerVoicePrintService.VerifyVoiceRequest result = buildPartial();
         if (!result.isInitialized()) {
           throw newUninitializedMessageException(result);
         }
         return result;
       }
 
-      public com.texaspoker.moment.TexasPokerVoicePrintService.verifyVoiceRequest buildPartial() {
-        com.texaspoker.moment.TexasPokerVoicePrintService.verifyVoiceRequest result = new com.texaspoker.moment.TexasPokerVoicePrintService.verifyVoiceRequest(this);
+      public com.texaspoker.moment.TexasPokerVoicePrintService.VerifyVoiceRequest buildPartial() {
+        com.texaspoker.moment.TexasPokerVoicePrintService.VerifyVoiceRequest result = new com.texaspoker.moment.TexasPokerVoicePrintService.VerifyVoiceRequest(this);
         int from_bitField0_ = bitField0_;
         int to_bitField0_ = 0;
         if (((from_bitField0_ & 0x00000001) == 0x00000001)) {
@@ -5579,27 +5822,35 @@ public final class TexasPokerVoicePrintService {
         if (((from_bitField0_ & 0x00000004) == 0x00000004)) {
           to_bitField0_ |= 0x00000004;
         }
-        result.vVoiceDatas_ = vVoiceDatas_;
+        result.filePath_ = filePath_;
         if (((from_bitField0_ & 0x00000008) == 0x00000008)) {
           to_bitField0_ |= 0x00000008;
         }
         result.currentTime_ = currentTime_;
+        if (((from_bitField0_ & 0x00000010) == 0x00000010)) {
+          to_bitField0_ |= 0x00000010;
+        }
+        result.leagueid_ = leagueid_;
+        if (((from_bitField0_ & 0x00000020) == 0x00000020)) {
+          to_bitField0_ |= 0x00000020;
+        }
+        result.clubid_ = clubid_;
         result.bitField0_ = to_bitField0_;
         onBuilt();
         return result;
       }
 
       public Builder mergeFrom(com.google.protobuf.Message other) {
-        if (other instanceof com.texaspoker.moment.TexasPokerVoicePrintService.verifyVoiceRequest) {
-          return mergeFrom((com.texaspoker.moment.TexasPokerVoicePrintService.verifyVoiceRequest)other);
+        if (other instanceof com.texaspoker.moment.TexasPokerVoicePrintService.VerifyVoiceRequest) {
+          return mergeFrom((com.texaspoker.moment.TexasPokerVoicePrintService.VerifyVoiceRequest)other);
         } else {
           super.mergeFrom(other);
           return this;
         }
       }
 
-      public Builder mergeFrom(com.texaspoker.moment.TexasPokerVoicePrintService.verifyVoiceRequest other) {
-        if (other == com.texaspoker.moment.TexasPokerVoicePrintService.verifyVoiceRequest.getDefaultInstance()) return this;
+      public Builder mergeFrom(com.texaspoker.moment.TexasPokerVoicePrintService.VerifyVoiceRequest other) {
+        if (other == com.texaspoker.moment.TexasPokerVoicePrintService.VerifyVoiceRequest.getDefaultInstance()) return this;
         if (other.hasUuid()) {
           setUuid(other.getUuid());
         }
@@ -5608,11 +5859,19 @@ public final class TexasPokerVoicePrintService {
           phrase_ = other.phrase_;
           onChanged();
         }
-        if (other.hasVVoiceDatas()) {
-          setVVoiceDatas(other.getVVoiceDatas());
+        if (other.hasFilePath()) {
+          bitField0_ |= 0x00000004;
+          filePath_ = other.filePath_;
+          onChanged();
         }
         if (other.hasCurrentTime()) {
           setCurrentTime(other.getCurrentTime());
+        }
+        if (other.hasLeagueid()) {
+          setLeagueid(other.getLeagueid());
+        }
+        if (other.hasClubid()) {
+          setClubid(other.getClubid());
         }
         this.mergeUnknownFields(other.getUnknownFields());
         return this;
@@ -5630,11 +5889,11 @@ public final class TexasPokerVoicePrintService {
           com.google.protobuf.CodedInputStream input,
           com.google.protobuf.ExtensionRegistryLite extensionRegistry)
           throws java.io.IOException {
-        com.texaspoker.moment.TexasPokerVoicePrintService.verifyVoiceRequest parsedMessage = null;
+        com.texaspoker.moment.TexasPokerVoicePrintService.VerifyVoiceRequest parsedMessage = null;
         try {
           parsedMessage = PARSER.parsePartialFrom(input, extensionRegistry);
         } catch (com.google.protobuf.InvalidProtocolBufferException e) {
-          parsedMessage = (com.texaspoker.moment.TexasPokerVoicePrintService.verifyVoiceRequest) e.getUnfinishedMessage();
+          parsedMessage = (com.texaspoker.moment.TexasPokerVoicePrintService.VerifyVoiceRequest) e.getUnfinishedMessage();
           throw e;
         } finally {
           if (parsedMessage != null) {
@@ -5777,53 +6036,102 @@ public final class TexasPokerVoicePrintService {
         return this;
       }
 
-      private com.google.protobuf.ByteString vVoiceDatas_ = com.google.protobuf.ByteString.EMPTY;
+      private java.lang.Object filePath_ = "";
       /**
-       * <code>optional bytes vVoiceDatas = 3;</code>
+       * <code>optional string filePath = 3;</code>
        *
        * <pre>
-       *语音文件
+       *语音文件路径
        * </pre>
        */
-      public boolean hasVVoiceDatas() {
+      public boolean hasFilePath() {
         return ((bitField0_ & 0x00000004) == 0x00000004);
       }
       /**
-       * <code>optional bytes vVoiceDatas = 3;</code>
+       * <code>optional string filePath = 3;</code>
        *
        * <pre>
-       *语音文件
+       *语音文件路径
        * </pre>
        */
-      public com.google.protobuf.ByteString getVVoiceDatas() {
-        return vVoiceDatas_;
+      public java.lang.String getFilePath() {
+        java.lang.Object ref = filePath_;
+        if (!(ref instanceof java.lang.String)) {
+          com.google.protobuf.ByteString bs =
+              (com.google.protobuf.ByteString) ref;
+          java.lang.String s = bs.toStringUtf8();
+          if (bs.isValidUtf8()) {
+            filePath_ = s;
+          }
+          return s;
+        } else {
+          return (java.lang.String) ref;
+        }
       }
       /**
-       * <code>optional bytes vVoiceDatas = 3;</code>
+       * <code>optional string filePath = 3;</code>
        *
        * <pre>
-       *语音文件
+       *语音文件路径
        * </pre>
        */
-      public Builder setVVoiceDatas(com.google.protobuf.ByteString value) {
+      public com.google.protobuf.ByteString
+          getFilePathBytes() {
+        java.lang.Object ref = filePath_;
+        if (ref instanceof String) {
+          com.google.protobuf.ByteString b = 
+              com.google.protobuf.ByteString.copyFromUtf8(
+                  (java.lang.String) ref);
+          filePath_ = b;
+          return b;
+        } else {
+          return (com.google.protobuf.ByteString) ref;
+        }
+      }
+      /**
+       * <code>optional string filePath = 3;</code>
+       *
+       * <pre>
+       *语音文件路径
+       * </pre>
+       */
+      public Builder setFilePath(
+          java.lang.String value) {
         if (value == null) {
     throw new NullPointerException();
   }
   bitField0_ |= 0x00000004;
-        vVoiceDatas_ = value;
+        filePath_ = value;
         onChanged();
         return this;
       }
       /**
-       * <code>optional bytes vVoiceDatas = 3;</code>
+       * <code>optional string filePath = 3;</code>
        *
        * <pre>
-       *语音文件
+       *语音文件路径
        * </pre>
        */
-      public Builder clearVVoiceDatas() {
+      public Builder clearFilePath() {
         bitField0_ = (bitField0_ & ~0x00000004);
-        vVoiceDatas_ = getDefaultInstance().getVVoiceDatas();
+        filePath_ = getDefaultInstance().getFilePath();
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>optional string filePath = 3;</code>
+       *
+       * <pre>
+       *语音文件路径
+       * </pre>
+       */
+      public Builder setFilePathBytes(
+          com.google.protobuf.ByteString value) {
+        if (value == null) {
+    throw new NullPointerException();
+  }
+  bitField0_ |= 0x00000004;
+        filePath_ = value;
         onChanged();
         return this;
       }
@@ -5876,19 +6184,115 @@ public final class TexasPokerVoicePrintService {
         return this;
       }
 
-      // @@protoc_insertion_point(builder_scope:texaspoker.verifyVoiceRequest)
+      private long leagueid_ ;
+      /**
+       * <code>optional int64 leagueid = 5;</code>
+       *
+       * <pre>
+       *联盟id
+       * </pre>
+       */
+      public boolean hasLeagueid() {
+        return ((bitField0_ & 0x00000010) == 0x00000010);
+      }
+      /**
+       * <code>optional int64 leagueid = 5;</code>
+       *
+       * <pre>
+       *联盟id
+       * </pre>
+       */
+      public long getLeagueid() {
+        return leagueid_;
+      }
+      /**
+       * <code>optional int64 leagueid = 5;</code>
+       *
+       * <pre>
+       *联盟id
+       * </pre>
+       */
+      public Builder setLeagueid(long value) {
+        bitField0_ |= 0x00000010;
+        leagueid_ = value;
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>optional int64 leagueid = 5;</code>
+       *
+       * <pre>
+       *联盟id
+       * </pre>
+       */
+      public Builder clearLeagueid() {
+        bitField0_ = (bitField0_ & ~0x00000010);
+        leagueid_ = 0L;
+        onChanged();
+        return this;
+      }
+
+      private long clubid_ ;
+      /**
+       * <code>optional int64 clubid = 6;</code>
+       *
+       * <pre>
+       *俱乐部id
+       * </pre>
+       */
+      public boolean hasClubid() {
+        return ((bitField0_ & 0x00000020) == 0x00000020);
+      }
+      /**
+       * <code>optional int64 clubid = 6;</code>
+       *
+       * <pre>
+       *俱乐部id
+       * </pre>
+       */
+      public long getClubid() {
+        return clubid_;
+      }
+      /**
+       * <code>optional int64 clubid = 6;</code>
+       *
+       * <pre>
+       *俱乐部id
+       * </pre>
+       */
+      public Builder setClubid(long value) {
+        bitField0_ |= 0x00000020;
+        clubid_ = value;
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>optional int64 clubid = 6;</code>
+       *
+       * <pre>
+       *俱乐部id
+       * </pre>
+       */
+      public Builder clearClubid() {
+        bitField0_ = (bitField0_ & ~0x00000020);
+        clubid_ = 0L;
+        onChanged();
+        return this;
+      }
+
+      // @@protoc_insertion_point(builder_scope:texaspoker.VerifyVoiceRequest)
     }
 
     static {
-      defaultInstance = new verifyVoiceRequest(true);
+      defaultInstance = new VerifyVoiceRequest(true);
       defaultInstance.initFields();
     }
 
-    // @@protoc_insertion_point(class_scope:texaspoker.verifyVoiceRequest)
+    // @@protoc_insertion_point(class_scope:texaspoker.VerifyVoiceRequest)
   }
 
-  public interface verifyVoiceResponseOrBuilder extends
-      // @@protoc_insertion_point(interface_extends:texaspoker.verifyVoiceResponse)
+  public interface VerifyVoiceResponseOrBuilder extends
+      // @@protoc_insertion_point(interface_extends:texaspoker.VerifyVoiceResponse)
       com.google.protobuf.MessageOrBuilder {
 
     /**
@@ -5935,25 +6339,25 @@ public final class TexasPokerVoicePrintService {
     int getTotalCount();
   }
   /**
-   * Protobuf type {@code texaspoker.verifyVoiceResponse}
+   * Protobuf type {@code texaspoker.VerifyVoiceResponse}
    */
-  public static final class verifyVoiceResponse extends
+  public static final class VerifyVoiceResponse extends
       com.google.protobuf.GeneratedMessage implements
-      // @@protoc_insertion_point(message_implements:texaspoker.verifyVoiceResponse)
-      verifyVoiceResponseOrBuilder {
-    // Use verifyVoiceResponse.newBuilder() to construct.
-    private verifyVoiceResponse(com.google.protobuf.GeneratedMessage.Builder<?> builder) {
+      // @@protoc_insertion_point(message_implements:texaspoker.VerifyVoiceResponse)
+      VerifyVoiceResponseOrBuilder {
+    // Use VerifyVoiceResponse.newBuilder() to construct.
+    private VerifyVoiceResponse(com.google.protobuf.GeneratedMessage.Builder<?> builder) {
       super(builder);
       this.unknownFields = builder.getUnknownFields();
     }
-    private verifyVoiceResponse(boolean noInit) { this.unknownFields = com.google.protobuf.UnknownFieldSet.getDefaultInstance(); }
+    private VerifyVoiceResponse(boolean noInit) { this.unknownFields = com.google.protobuf.UnknownFieldSet.getDefaultInstance(); }
 
-    private static final verifyVoiceResponse defaultInstance;
-    public static verifyVoiceResponse getDefaultInstance() {
+    private static final VerifyVoiceResponse defaultInstance;
+    public static VerifyVoiceResponse getDefaultInstance() {
       return defaultInstance;
     }
 
-    public verifyVoiceResponse getDefaultInstanceForType() {
+    public VerifyVoiceResponse getDefaultInstanceForType() {
       return defaultInstance;
     }
 
@@ -5963,7 +6367,7 @@ public final class TexasPokerVoicePrintService {
         getUnknownFields() {
       return this.unknownFields;
     }
-    private verifyVoiceResponse(
+    private VerifyVoiceResponse(
         com.google.protobuf.CodedInputStream input,
         com.google.protobuf.ExtensionRegistryLite extensionRegistry)
         throws com.google.protobuf.InvalidProtocolBufferException {
@@ -6015,28 +6419,28 @@ public final class TexasPokerVoicePrintService {
     }
     public static final com.google.protobuf.Descriptors.Descriptor
         getDescriptor() {
-      return com.texaspoker.moment.TexasPokerVoicePrintService.internal_static_texaspoker_verifyVoiceResponse_descriptor;
+      return com.texaspoker.moment.TexasPokerVoicePrintService.internal_static_texaspoker_VerifyVoiceResponse_descriptor;
     }
 
     protected com.google.protobuf.GeneratedMessage.FieldAccessorTable
         internalGetFieldAccessorTable() {
-      return com.texaspoker.moment.TexasPokerVoicePrintService.internal_static_texaspoker_verifyVoiceResponse_fieldAccessorTable
+      return com.texaspoker.moment.TexasPokerVoicePrintService.internal_static_texaspoker_VerifyVoiceResponse_fieldAccessorTable
           .ensureFieldAccessorsInitialized(
-              com.texaspoker.moment.TexasPokerVoicePrintService.verifyVoiceResponse.class, com.texaspoker.moment.TexasPokerVoicePrintService.verifyVoiceResponse.Builder.class);
+              com.texaspoker.moment.TexasPokerVoicePrintService.VerifyVoiceResponse.class, com.texaspoker.moment.TexasPokerVoicePrintService.VerifyVoiceResponse.Builder.class);
     }
 
-    public static com.google.protobuf.Parser<verifyVoiceResponse> PARSER =
-        new com.google.protobuf.AbstractParser<verifyVoiceResponse>() {
-      public verifyVoiceResponse parsePartialFrom(
+    public static com.google.protobuf.Parser<VerifyVoiceResponse> PARSER =
+        new com.google.protobuf.AbstractParser<VerifyVoiceResponse>() {
+      public VerifyVoiceResponse parsePartialFrom(
           com.google.protobuf.CodedInputStream input,
           com.google.protobuf.ExtensionRegistryLite extensionRegistry)
           throws com.google.protobuf.InvalidProtocolBufferException {
-        return new verifyVoiceResponse(input, extensionRegistry);
+        return new VerifyVoiceResponse(input, extensionRegistry);
       }
     };
 
     @java.lang.Override
-    public com.google.protobuf.Parser<verifyVoiceResponse> getParserForType() {
+    public com.google.protobuf.Parser<VerifyVoiceResponse> getParserForType() {
       return PARSER;
     }
 
@@ -6166,53 +6570,53 @@ public final class TexasPokerVoicePrintService {
       return super.writeReplace();
     }
 
-    public static com.texaspoker.moment.TexasPokerVoicePrintService.verifyVoiceResponse parseFrom(
+    public static com.texaspoker.moment.TexasPokerVoicePrintService.VerifyVoiceResponse parseFrom(
         com.google.protobuf.ByteString data)
         throws com.google.protobuf.InvalidProtocolBufferException {
       return PARSER.parseFrom(data);
     }
-    public static com.texaspoker.moment.TexasPokerVoicePrintService.verifyVoiceResponse parseFrom(
+    public static com.texaspoker.moment.TexasPokerVoicePrintService.VerifyVoiceResponse parseFrom(
         com.google.protobuf.ByteString data,
         com.google.protobuf.ExtensionRegistryLite extensionRegistry)
         throws com.google.protobuf.InvalidProtocolBufferException {
       return PARSER.parseFrom(data, extensionRegistry);
     }
-    public static com.texaspoker.moment.TexasPokerVoicePrintService.verifyVoiceResponse parseFrom(byte[] data)
+    public static com.texaspoker.moment.TexasPokerVoicePrintService.VerifyVoiceResponse parseFrom(byte[] data)
         throws com.google.protobuf.InvalidProtocolBufferException {
       return PARSER.parseFrom(data);
     }
-    public static com.texaspoker.moment.TexasPokerVoicePrintService.verifyVoiceResponse parseFrom(
+    public static com.texaspoker.moment.TexasPokerVoicePrintService.VerifyVoiceResponse parseFrom(
         byte[] data,
         com.google.protobuf.ExtensionRegistryLite extensionRegistry)
         throws com.google.protobuf.InvalidProtocolBufferException {
       return PARSER.parseFrom(data, extensionRegistry);
     }
-    public static com.texaspoker.moment.TexasPokerVoicePrintService.verifyVoiceResponse parseFrom(java.io.InputStream input)
+    public static com.texaspoker.moment.TexasPokerVoicePrintService.VerifyVoiceResponse parseFrom(java.io.InputStream input)
         throws java.io.IOException {
       return PARSER.parseFrom(input);
     }
-    public static com.texaspoker.moment.TexasPokerVoicePrintService.verifyVoiceResponse parseFrom(
+    public static com.texaspoker.moment.TexasPokerVoicePrintService.VerifyVoiceResponse parseFrom(
         java.io.InputStream input,
         com.google.protobuf.ExtensionRegistryLite extensionRegistry)
         throws java.io.IOException {
       return PARSER.parseFrom(input, extensionRegistry);
     }
-    public static com.texaspoker.moment.TexasPokerVoicePrintService.verifyVoiceResponse parseDelimitedFrom(java.io.InputStream input)
+    public static com.texaspoker.moment.TexasPokerVoicePrintService.VerifyVoiceResponse parseDelimitedFrom(java.io.InputStream input)
         throws java.io.IOException {
       return PARSER.parseDelimitedFrom(input);
     }
-    public static com.texaspoker.moment.TexasPokerVoicePrintService.verifyVoiceResponse parseDelimitedFrom(
+    public static com.texaspoker.moment.TexasPokerVoicePrintService.VerifyVoiceResponse parseDelimitedFrom(
         java.io.InputStream input,
         com.google.protobuf.ExtensionRegistryLite extensionRegistry)
         throws java.io.IOException {
       return PARSER.parseDelimitedFrom(input, extensionRegistry);
     }
-    public static com.texaspoker.moment.TexasPokerVoicePrintService.verifyVoiceResponse parseFrom(
+    public static com.texaspoker.moment.TexasPokerVoicePrintService.VerifyVoiceResponse parseFrom(
         com.google.protobuf.CodedInputStream input)
         throws java.io.IOException {
       return PARSER.parseFrom(input);
     }
-    public static com.texaspoker.moment.TexasPokerVoicePrintService.verifyVoiceResponse parseFrom(
+    public static com.texaspoker.moment.TexasPokerVoicePrintService.VerifyVoiceResponse parseFrom(
         com.google.protobuf.CodedInputStream input,
         com.google.protobuf.ExtensionRegistryLite extensionRegistry)
         throws java.io.IOException {
@@ -6221,7 +6625,7 @@ public final class TexasPokerVoicePrintService {
 
     public static Builder newBuilder() { return Builder.create(); }
     public Builder newBuilderForType() { return newBuilder(); }
-    public static Builder newBuilder(com.texaspoker.moment.TexasPokerVoicePrintService.verifyVoiceResponse prototype) {
+    public static Builder newBuilder(com.texaspoker.moment.TexasPokerVoicePrintService.VerifyVoiceResponse prototype) {
       return newBuilder().mergeFrom(prototype);
     }
     public Builder toBuilder() { return newBuilder(this); }
@@ -6233,25 +6637,25 @@ public final class TexasPokerVoicePrintService {
       return builder;
     }
     /**
-     * Protobuf type {@code texaspoker.verifyVoiceResponse}
+     * Protobuf type {@code texaspoker.VerifyVoiceResponse}
      */
     public static final class Builder extends
         com.google.protobuf.GeneratedMessage.Builder<Builder> implements
-        // @@protoc_insertion_point(builder_implements:texaspoker.verifyVoiceResponse)
-        com.texaspoker.moment.TexasPokerVoicePrintService.verifyVoiceResponseOrBuilder {
+        // @@protoc_insertion_point(builder_implements:texaspoker.VerifyVoiceResponse)
+        com.texaspoker.moment.TexasPokerVoicePrintService.VerifyVoiceResponseOrBuilder {
       public static final com.google.protobuf.Descriptors.Descriptor
           getDescriptor() {
-        return com.texaspoker.moment.TexasPokerVoicePrintService.internal_static_texaspoker_verifyVoiceResponse_descriptor;
+        return com.texaspoker.moment.TexasPokerVoicePrintService.internal_static_texaspoker_VerifyVoiceResponse_descriptor;
       }
 
       protected com.google.protobuf.GeneratedMessage.FieldAccessorTable
           internalGetFieldAccessorTable() {
-        return com.texaspoker.moment.TexasPokerVoicePrintService.internal_static_texaspoker_verifyVoiceResponse_fieldAccessorTable
+        return com.texaspoker.moment.TexasPokerVoicePrintService.internal_static_texaspoker_VerifyVoiceResponse_fieldAccessorTable
             .ensureFieldAccessorsInitialized(
-                com.texaspoker.moment.TexasPokerVoicePrintService.verifyVoiceResponse.class, com.texaspoker.moment.TexasPokerVoicePrintService.verifyVoiceResponse.Builder.class);
+                com.texaspoker.moment.TexasPokerVoicePrintService.VerifyVoiceResponse.class, com.texaspoker.moment.TexasPokerVoicePrintService.VerifyVoiceResponse.Builder.class);
       }
 
-      // Construct using com.texaspoker.moment.TexasPokerVoicePrintService.verifyVoiceResponse.newBuilder()
+      // Construct using com.texaspoker.moment.TexasPokerVoicePrintService.VerifyVoiceResponse.newBuilder()
       private Builder() {
         maybeForceBuilderInitialization();
       }
@@ -6286,23 +6690,23 @@ public final class TexasPokerVoicePrintService {
 
       public com.google.protobuf.Descriptors.Descriptor
           getDescriptorForType() {
-        return com.texaspoker.moment.TexasPokerVoicePrintService.internal_static_texaspoker_verifyVoiceResponse_descriptor;
+        return com.texaspoker.moment.TexasPokerVoicePrintService.internal_static_texaspoker_VerifyVoiceResponse_descriptor;
       }
 
-      public com.texaspoker.moment.TexasPokerVoicePrintService.verifyVoiceResponse getDefaultInstanceForType() {
-        return com.texaspoker.moment.TexasPokerVoicePrintService.verifyVoiceResponse.getDefaultInstance();
+      public com.texaspoker.moment.TexasPokerVoicePrintService.VerifyVoiceResponse getDefaultInstanceForType() {
+        return com.texaspoker.moment.TexasPokerVoicePrintService.VerifyVoiceResponse.getDefaultInstance();
       }
 
-      public com.texaspoker.moment.TexasPokerVoicePrintService.verifyVoiceResponse build() {
-        com.texaspoker.moment.TexasPokerVoicePrintService.verifyVoiceResponse result = buildPartial();
+      public com.texaspoker.moment.TexasPokerVoicePrintService.VerifyVoiceResponse build() {
+        com.texaspoker.moment.TexasPokerVoicePrintService.VerifyVoiceResponse result = buildPartial();
         if (!result.isInitialized()) {
           throw newUninitializedMessageException(result);
         }
         return result;
       }
 
-      public com.texaspoker.moment.TexasPokerVoicePrintService.verifyVoiceResponse buildPartial() {
-        com.texaspoker.moment.TexasPokerVoicePrintService.verifyVoiceResponse result = new com.texaspoker.moment.TexasPokerVoicePrintService.verifyVoiceResponse(this);
+      public com.texaspoker.moment.TexasPokerVoicePrintService.VerifyVoiceResponse buildPartial() {
+        com.texaspoker.moment.TexasPokerVoicePrintService.VerifyVoiceResponse result = new com.texaspoker.moment.TexasPokerVoicePrintService.VerifyVoiceResponse(this);
         int from_bitField0_ = bitField0_;
         int to_bitField0_ = 0;
         if (((from_bitField0_ & 0x00000001) == 0x00000001)) {
@@ -6323,16 +6727,16 @@ public final class TexasPokerVoicePrintService {
       }
 
       public Builder mergeFrom(com.google.protobuf.Message other) {
-        if (other instanceof com.texaspoker.moment.TexasPokerVoicePrintService.verifyVoiceResponse) {
-          return mergeFrom((com.texaspoker.moment.TexasPokerVoicePrintService.verifyVoiceResponse)other);
+        if (other instanceof com.texaspoker.moment.TexasPokerVoicePrintService.VerifyVoiceResponse) {
+          return mergeFrom((com.texaspoker.moment.TexasPokerVoicePrintService.VerifyVoiceResponse)other);
         } else {
           super.mergeFrom(other);
           return this;
         }
       }
 
-      public Builder mergeFrom(com.texaspoker.moment.TexasPokerVoicePrintService.verifyVoiceResponse other) {
-        if (other == com.texaspoker.moment.TexasPokerVoicePrintService.verifyVoiceResponse.getDefaultInstance()) return this;
+      public Builder mergeFrom(com.texaspoker.moment.TexasPokerVoicePrintService.VerifyVoiceResponse other) {
+        if (other == com.texaspoker.moment.TexasPokerVoicePrintService.VerifyVoiceResponse.getDefaultInstance()) return this;
         if (other.hasVErrCode()) {
           setVErrCode(other.getVErrCode());
         }
@@ -6358,11 +6762,11 @@ public final class TexasPokerVoicePrintService {
           com.google.protobuf.CodedInputStream input,
           com.google.protobuf.ExtensionRegistryLite extensionRegistry)
           throws java.io.IOException {
-        com.texaspoker.moment.TexasPokerVoicePrintService.verifyVoiceResponse parsedMessage = null;
+        com.texaspoker.moment.TexasPokerVoicePrintService.VerifyVoiceResponse parsedMessage = null;
         try {
           parsedMessage = PARSER.parsePartialFrom(input, extensionRegistry);
         } catch (com.google.protobuf.InvalidProtocolBufferException e) {
-          parsedMessage = (com.texaspoker.moment.TexasPokerVoicePrintService.verifyVoiceResponse) e.getUnfinishedMessage();
+          parsedMessage = (com.texaspoker.moment.TexasPokerVoicePrintService.VerifyVoiceResponse) e.getUnfinishedMessage();
           throw e;
         } finally {
           if (parsedMessage != null) {
@@ -6501,19 +6905,19 @@ public final class TexasPokerVoicePrintService {
         return this;
       }
 
-      // @@protoc_insertion_point(builder_scope:texaspoker.verifyVoiceResponse)
+      // @@protoc_insertion_point(builder_scope:texaspoker.VerifyVoiceResponse)
     }
 
     static {
-      defaultInstance = new verifyVoiceResponse(true);
+      defaultInstance = new VerifyVoiceResponse(true);
       defaultInstance.initFields();
     }
 
-    // @@protoc_insertion_point(class_scope:texaspoker.verifyVoiceResponse)
+    // @@protoc_insertion_point(class_scope:texaspoker.VerifyVoiceResponse)
   }
 
-  public interface deVerifyVoiceRequestOrBuilder extends
-      // @@protoc_insertion_point(interface_extends:texaspoker.deVerifyVoiceRequest)
+  public interface DeVerifyVoiceRequestOrBuilder extends
+      // @@protoc_insertion_point(interface_extends:texaspoker.DeVerifyVoiceRequest)
       com.google.protobuf.MessageOrBuilder {
 
     /**
@@ -6526,29 +6930,29 @@ public final class TexasPokerVoicePrintService {
     long getUuid();
   }
   /**
-   * Protobuf type {@code texaspoker.deVerifyVoiceRequest}
+   * Protobuf type {@code texaspoker.DeVerifyVoiceRequest}
    *
    * <pre>
    *取消验证
    * </pre>
    */
-  public static final class deVerifyVoiceRequest extends
+  public static final class DeVerifyVoiceRequest extends
       com.google.protobuf.GeneratedMessage implements
-      // @@protoc_insertion_point(message_implements:texaspoker.deVerifyVoiceRequest)
-      deVerifyVoiceRequestOrBuilder {
-    // Use deVerifyVoiceRequest.newBuilder() to construct.
-    private deVerifyVoiceRequest(com.google.protobuf.GeneratedMessage.Builder<?> builder) {
+      // @@protoc_insertion_point(message_implements:texaspoker.DeVerifyVoiceRequest)
+      DeVerifyVoiceRequestOrBuilder {
+    // Use DeVerifyVoiceRequest.newBuilder() to construct.
+    private DeVerifyVoiceRequest(com.google.protobuf.GeneratedMessage.Builder<?> builder) {
       super(builder);
       this.unknownFields = builder.getUnknownFields();
     }
-    private deVerifyVoiceRequest(boolean noInit) { this.unknownFields = com.google.protobuf.UnknownFieldSet.getDefaultInstance(); }
+    private DeVerifyVoiceRequest(boolean noInit) { this.unknownFields = com.google.protobuf.UnknownFieldSet.getDefaultInstance(); }
 
-    private static final deVerifyVoiceRequest defaultInstance;
-    public static deVerifyVoiceRequest getDefaultInstance() {
+    private static final DeVerifyVoiceRequest defaultInstance;
+    public static DeVerifyVoiceRequest getDefaultInstance() {
       return defaultInstance;
     }
 
-    public deVerifyVoiceRequest getDefaultInstanceForType() {
+    public DeVerifyVoiceRequest getDefaultInstanceForType() {
       return defaultInstance;
     }
 
@@ -6558,7 +6962,7 @@ public final class TexasPokerVoicePrintService {
         getUnknownFields() {
       return this.unknownFields;
     }
-    private deVerifyVoiceRequest(
+    private DeVerifyVoiceRequest(
         com.google.protobuf.CodedInputStream input,
         com.google.protobuf.ExtensionRegistryLite extensionRegistry)
         throws com.google.protobuf.InvalidProtocolBufferException {
@@ -6600,28 +7004,28 @@ public final class TexasPokerVoicePrintService {
     }
     public static final com.google.protobuf.Descriptors.Descriptor
         getDescriptor() {
-      return com.texaspoker.moment.TexasPokerVoicePrintService.internal_static_texaspoker_deVerifyVoiceRequest_descriptor;
+      return com.texaspoker.moment.TexasPokerVoicePrintService.internal_static_texaspoker_DeVerifyVoiceRequest_descriptor;
     }
 
     protected com.google.protobuf.GeneratedMessage.FieldAccessorTable
         internalGetFieldAccessorTable() {
-      return com.texaspoker.moment.TexasPokerVoicePrintService.internal_static_texaspoker_deVerifyVoiceRequest_fieldAccessorTable
+      return com.texaspoker.moment.TexasPokerVoicePrintService.internal_static_texaspoker_DeVerifyVoiceRequest_fieldAccessorTable
           .ensureFieldAccessorsInitialized(
-              com.texaspoker.moment.TexasPokerVoicePrintService.deVerifyVoiceRequest.class, com.texaspoker.moment.TexasPokerVoicePrintService.deVerifyVoiceRequest.Builder.class);
+              com.texaspoker.moment.TexasPokerVoicePrintService.DeVerifyVoiceRequest.class, com.texaspoker.moment.TexasPokerVoicePrintService.DeVerifyVoiceRequest.Builder.class);
     }
 
-    public static com.google.protobuf.Parser<deVerifyVoiceRequest> PARSER =
-        new com.google.protobuf.AbstractParser<deVerifyVoiceRequest>() {
-      public deVerifyVoiceRequest parsePartialFrom(
+    public static com.google.protobuf.Parser<DeVerifyVoiceRequest> PARSER =
+        new com.google.protobuf.AbstractParser<DeVerifyVoiceRequest>() {
+      public DeVerifyVoiceRequest parsePartialFrom(
           com.google.protobuf.CodedInputStream input,
           com.google.protobuf.ExtensionRegistryLite extensionRegistry)
           throws com.google.protobuf.InvalidProtocolBufferException {
-        return new deVerifyVoiceRequest(input, extensionRegistry);
+        return new DeVerifyVoiceRequest(input, extensionRegistry);
       }
     };
 
     @java.lang.Override
-    public com.google.protobuf.Parser<deVerifyVoiceRequest> getParserForType() {
+    public com.google.protobuf.Parser<DeVerifyVoiceRequest> getParserForType() {
       return PARSER;
     }
 
@@ -6689,53 +7093,53 @@ public final class TexasPokerVoicePrintService {
       return super.writeReplace();
     }
 
-    public static com.texaspoker.moment.TexasPokerVoicePrintService.deVerifyVoiceRequest parseFrom(
+    public static com.texaspoker.moment.TexasPokerVoicePrintService.DeVerifyVoiceRequest parseFrom(
         com.google.protobuf.ByteString data)
         throws com.google.protobuf.InvalidProtocolBufferException {
       return PARSER.parseFrom(data);
     }
-    public static com.texaspoker.moment.TexasPokerVoicePrintService.deVerifyVoiceRequest parseFrom(
+    public static com.texaspoker.moment.TexasPokerVoicePrintService.DeVerifyVoiceRequest parseFrom(
         com.google.protobuf.ByteString data,
         com.google.protobuf.ExtensionRegistryLite extensionRegistry)
         throws com.google.protobuf.InvalidProtocolBufferException {
       return PARSER.parseFrom(data, extensionRegistry);
     }
-    public static com.texaspoker.moment.TexasPokerVoicePrintService.deVerifyVoiceRequest parseFrom(byte[] data)
+    public static com.texaspoker.moment.TexasPokerVoicePrintService.DeVerifyVoiceRequest parseFrom(byte[] data)
         throws com.google.protobuf.InvalidProtocolBufferException {
       return PARSER.parseFrom(data);
     }
-    public static com.texaspoker.moment.TexasPokerVoicePrintService.deVerifyVoiceRequest parseFrom(
+    public static com.texaspoker.moment.TexasPokerVoicePrintService.DeVerifyVoiceRequest parseFrom(
         byte[] data,
         com.google.protobuf.ExtensionRegistryLite extensionRegistry)
         throws com.google.protobuf.InvalidProtocolBufferException {
       return PARSER.parseFrom(data, extensionRegistry);
     }
-    public static com.texaspoker.moment.TexasPokerVoicePrintService.deVerifyVoiceRequest parseFrom(java.io.InputStream input)
+    public static com.texaspoker.moment.TexasPokerVoicePrintService.DeVerifyVoiceRequest parseFrom(java.io.InputStream input)
         throws java.io.IOException {
       return PARSER.parseFrom(input);
     }
-    public static com.texaspoker.moment.TexasPokerVoicePrintService.deVerifyVoiceRequest parseFrom(
+    public static com.texaspoker.moment.TexasPokerVoicePrintService.DeVerifyVoiceRequest parseFrom(
         java.io.InputStream input,
         com.google.protobuf.ExtensionRegistryLite extensionRegistry)
         throws java.io.IOException {
       return PARSER.parseFrom(input, extensionRegistry);
     }
-    public static com.texaspoker.moment.TexasPokerVoicePrintService.deVerifyVoiceRequest parseDelimitedFrom(java.io.InputStream input)
+    public static com.texaspoker.moment.TexasPokerVoicePrintService.DeVerifyVoiceRequest parseDelimitedFrom(java.io.InputStream input)
         throws java.io.IOException {
       return PARSER.parseDelimitedFrom(input);
     }
-    public static com.texaspoker.moment.TexasPokerVoicePrintService.deVerifyVoiceRequest parseDelimitedFrom(
+    public static com.texaspoker.moment.TexasPokerVoicePrintService.DeVerifyVoiceRequest parseDelimitedFrom(
         java.io.InputStream input,
         com.google.protobuf.ExtensionRegistryLite extensionRegistry)
         throws java.io.IOException {
       return PARSER.parseDelimitedFrom(input, extensionRegistry);
     }
-    public static com.texaspoker.moment.TexasPokerVoicePrintService.deVerifyVoiceRequest parseFrom(
+    public static com.texaspoker.moment.TexasPokerVoicePrintService.DeVerifyVoiceRequest parseFrom(
         com.google.protobuf.CodedInputStream input)
         throws java.io.IOException {
       return PARSER.parseFrom(input);
     }
-    public static com.texaspoker.moment.TexasPokerVoicePrintService.deVerifyVoiceRequest parseFrom(
+    public static com.texaspoker.moment.TexasPokerVoicePrintService.DeVerifyVoiceRequest parseFrom(
         com.google.protobuf.CodedInputStream input,
         com.google.protobuf.ExtensionRegistryLite extensionRegistry)
         throws java.io.IOException {
@@ -6744,7 +7148,7 @@ public final class TexasPokerVoicePrintService {
 
     public static Builder newBuilder() { return Builder.create(); }
     public Builder newBuilderForType() { return newBuilder(); }
-    public static Builder newBuilder(com.texaspoker.moment.TexasPokerVoicePrintService.deVerifyVoiceRequest prototype) {
+    public static Builder newBuilder(com.texaspoker.moment.TexasPokerVoicePrintService.DeVerifyVoiceRequest prototype) {
       return newBuilder().mergeFrom(prototype);
     }
     public Builder toBuilder() { return newBuilder(this); }
@@ -6756,7 +7160,7 @@ public final class TexasPokerVoicePrintService {
       return builder;
     }
     /**
-     * Protobuf type {@code texaspoker.deVerifyVoiceRequest}
+     * Protobuf type {@code texaspoker.DeVerifyVoiceRequest}
      *
      * <pre>
      *取消验证
@@ -6764,21 +7168,21 @@ public final class TexasPokerVoicePrintService {
      */
     public static final class Builder extends
         com.google.protobuf.GeneratedMessage.Builder<Builder> implements
-        // @@protoc_insertion_point(builder_implements:texaspoker.deVerifyVoiceRequest)
-        com.texaspoker.moment.TexasPokerVoicePrintService.deVerifyVoiceRequestOrBuilder {
+        // @@protoc_insertion_point(builder_implements:texaspoker.DeVerifyVoiceRequest)
+        com.texaspoker.moment.TexasPokerVoicePrintService.DeVerifyVoiceRequestOrBuilder {
       public static final com.google.protobuf.Descriptors.Descriptor
           getDescriptor() {
-        return com.texaspoker.moment.TexasPokerVoicePrintService.internal_static_texaspoker_deVerifyVoiceRequest_descriptor;
+        return com.texaspoker.moment.TexasPokerVoicePrintService.internal_static_texaspoker_DeVerifyVoiceRequest_descriptor;
       }
 
       protected com.google.protobuf.GeneratedMessage.FieldAccessorTable
           internalGetFieldAccessorTable() {
-        return com.texaspoker.moment.TexasPokerVoicePrintService.internal_static_texaspoker_deVerifyVoiceRequest_fieldAccessorTable
+        return com.texaspoker.moment.TexasPokerVoicePrintService.internal_static_texaspoker_DeVerifyVoiceRequest_fieldAccessorTable
             .ensureFieldAccessorsInitialized(
-                com.texaspoker.moment.TexasPokerVoicePrintService.deVerifyVoiceRequest.class, com.texaspoker.moment.TexasPokerVoicePrintService.deVerifyVoiceRequest.Builder.class);
+                com.texaspoker.moment.TexasPokerVoicePrintService.DeVerifyVoiceRequest.class, com.texaspoker.moment.TexasPokerVoicePrintService.DeVerifyVoiceRequest.Builder.class);
       }
 
-      // Construct using com.texaspoker.moment.TexasPokerVoicePrintService.deVerifyVoiceRequest.newBuilder()
+      // Construct using com.texaspoker.moment.TexasPokerVoicePrintService.DeVerifyVoiceRequest.newBuilder()
       private Builder() {
         maybeForceBuilderInitialization();
       }
@@ -6809,23 +7213,23 @@ public final class TexasPokerVoicePrintService {
 
       public com.google.protobuf.Descriptors.Descriptor
           getDescriptorForType() {
-        return com.texaspoker.moment.TexasPokerVoicePrintService.internal_static_texaspoker_deVerifyVoiceRequest_descriptor;
+        return com.texaspoker.moment.TexasPokerVoicePrintService.internal_static_texaspoker_DeVerifyVoiceRequest_descriptor;
       }
 
-      public com.texaspoker.moment.TexasPokerVoicePrintService.deVerifyVoiceRequest getDefaultInstanceForType() {
-        return com.texaspoker.moment.TexasPokerVoicePrintService.deVerifyVoiceRequest.getDefaultInstance();
+      public com.texaspoker.moment.TexasPokerVoicePrintService.DeVerifyVoiceRequest getDefaultInstanceForType() {
+        return com.texaspoker.moment.TexasPokerVoicePrintService.DeVerifyVoiceRequest.getDefaultInstance();
       }
 
-      public com.texaspoker.moment.TexasPokerVoicePrintService.deVerifyVoiceRequest build() {
-        com.texaspoker.moment.TexasPokerVoicePrintService.deVerifyVoiceRequest result = buildPartial();
+      public com.texaspoker.moment.TexasPokerVoicePrintService.DeVerifyVoiceRequest build() {
+        com.texaspoker.moment.TexasPokerVoicePrintService.DeVerifyVoiceRequest result = buildPartial();
         if (!result.isInitialized()) {
           throw newUninitializedMessageException(result);
         }
         return result;
       }
 
-      public com.texaspoker.moment.TexasPokerVoicePrintService.deVerifyVoiceRequest buildPartial() {
-        com.texaspoker.moment.TexasPokerVoicePrintService.deVerifyVoiceRequest result = new com.texaspoker.moment.TexasPokerVoicePrintService.deVerifyVoiceRequest(this);
+      public com.texaspoker.moment.TexasPokerVoicePrintService.DeVerifyVoiceRequest buildPartial() {
+        com.texaspoker.moment.TexasPokerVoicePrintService.DeVerifyVoiceRequest result = new com.texaspoker.moment.TexasPokerVoicePrintService.DeVerifyVoiceRequest(this);
         int from_bitField0_ = bitField0_;
         int to_bitField0_ = 0;
         if (((from_bitField0_ & 0x00000001) == 0x00000001)) {
@@ -6838,16 +7242,16 @@ public final class TexasPokerVoicePrintService {
       }
 
       public Builder mergeFrom(com.google.protobuf.Message other) {
-        if (other instanceof com.texaspoker.moment.TexasPokerVoicePrintService.deVerifyVoiceRequest) {
-          return mergeFrom((com.texaspoker.moment.TexasPokerVoicePrintService.deVerifyVoiceRequest)other);
+        if (other instanceof com.texaspoker.moment.TexasPokerVoicePrintService.DeVerifyVoiceRequest) {
+          return mergeFrom((com.texaspoker.moment.TexasPokerVoicePrintService.DeVerifyVoiceRequest)other);
         } else {
           super.mergeFrom(other);
           return this;
         }
       }
 
-      public Builder mergeFrom(com.texaspoker.moment.TexasPokerVoicePrintService.deVerifyVoiceRequest other) {
-        if (other == com.texaspoker.moment.TexasPokerVoicePrintService.deVerifyVoiceRequest.getDefaultInstance()) return this;
+      public Builder mergeFrom(com.texaspoker.moment.TexasPokerVoicePrintService.DeVerifyVoiceRequest other) {
+        if (other == com.texaspoker.moment.TexasPokerVoicePrintService.DeVerifyVoiceRequest.getDefaultInstance()) return this;
         if (other.hasUuid()) {
           setUuid(other.getUuid());
         }
@@ -6867,11 +7271,11 @@ public final class TexasPokerVoicePrintService {
           com.google.protobuf.CodedInputStream input,
           com.google.protobuf.ExtensionRegistryLite extensionRegistry)
           throws java.io.IOException {
-        com.texaspoker.moment.TexasPokerVoicePrintService.deVerifyVoiceRequest parsedMessage = null;
+        com.texaspoker.moment.TexasPokerVoicePrintService.DeVerifyVoiceRequest parsedMessage = null;
         try {
           parsedMessage = PARSER.parsePartialFrom(input, extensionRegistry);
         } catch (com.google.protobuf.InvalidProtocolBufferException e) {
-          parsedMessage = (com.texaspoker.moment.TexasPokerVoicePrintService.deVerifyVoiceRequest) e.getUnfinishedMessage();
+          parsedMessage = (com.texaspoker.moment.TexasPokerVoicePrintService.DeVerifyVoiceRequest) e.getUnfinishedMessage();
           throw e;
         } finally {
           if (parsedMessage != null) {
@@ -6914,19 +7318,19 @@ public final class TexasPokerVoicePrintService {
         return this;
       }
 
-      // @@protoc_insertion_point(builder_scope:texaspoker.deVerifyVoiceRequest)
+      // @@protoc_insertion_point(builder_scope:texaspoker.DeVerifyVoiceRequest)
     }
 
     static {
-      defaultInstance = new deVerifyVoiceRequest(true);
+      defaultInstance = new DeVerifyVoiceRequest(true);
       defaultInstance.initFields();
     }
 
-    // @@protoc_insertion_point(class_scope:texaspoker.deVerifyVoiceRequest)
+    // @@protoc_insertion_point(class_scope:texaspoker.DeVerifyVoiceRequest)
   }
 
-  public interface deVerifyVoiceResponseOrBuilder extends
-      // @@protoc_insertion_point(interface_extends:texaspoker.deVerifyVoiceResponse)
+  public interface DeVerifyVoiceResponseOrBuilder extends
+      // @@protoc_insertion_point(interface_extends:texaspoker.DeVerifyVoiceResponse)
       com.google.protobuf.MessageOrBuilder {
 
     /**
@@ -6939,25 +7343,25 @@ public final class TexasPokerVoicePrintService {
     int getVErrCode();
   }
   /**
-   * Protobuf type {@code texaspoker.deVerifyVoiceResponse}
+   * Protobuf type {@code texaspoker.DeVerifyVoiceResponse}
    */
-  public static final class deVerifyVoiceResponse extends
+  public static final class DeVerifyVoiceResponse extends
       com.google.protobuf.GeneratedMessage implements
-      // @@protoc_insertion_point(message_implements:texaspoker.deVerifyVoiceResponse)
-      deVerifyVoiceResponseOrBuilder {
-    // Use deVerifyVoiceResponse.newBuilder() to construct.
-    private deVerifyVoiceResponse(com.google.protobuf.GeneratedMessage.Builder<?> builder) {
+      // @@protoc_insertion_point(message_implements:texaspoker.DeVerifyVoiceResponse)
+      DeVerifyVoiceResponseOrBuilder {
+    // Use DeVerifyVoiceResponse.newBuilder() to construct.
+    private DeVerifyVoiceResponse(com.google.protobuf.GeneratedMessage.Builder<?> builder) {
       super(builder);
       this.unknownFields = builder.getUnknownFields();
     }
-    private deVerifyVoiceResponse(boolean noInit) { this.unknownFields = com.google.protobuf.UnknownFieldSet.getDefaultInstance(); }
+    private DeVerifyVoiceResponse(boolean noInit) { this.unknownFields = com.google.protobuf.UnknownFieldSet.getDefaultInstance(); }
 
-    private static final deVerifyVoiceResponse defaultInstance;
-    public static deVerifyVoiceResponse getDefaultInstance() {
+    private static final DeVerifyVoiceResponse defaultInstance;
+    public static DeVerifyVoiceResponse getDefaultInstance() {
       return defaultInstance;
     }
 
-    public deVerifyVoiceResponse getDefaultInstanceForType() {
+    public DeVerifyVoiceResponse getDefaultInstanceForType() {
       return defaultInstance;
     }
 
@@ -6967,7 +7371,7 @@ public final class TexasPokerVoicePrintService {
         getUnknownFields() {
       return this.unknownFields;
     }
-    private deVerifyVoiceResponse(
+    private DeVerifyVoiceResponse(
         com.google.protobuf.CodedInputStream input,
         com.google.protobuf.ExtensionRegistryLite extensionRegistry)
         throws com.google.protobuf.InvalidProtocolBufferException {
@@ -7009,28 +7413,28 @@ public final class TexasPokerVoicePrintService {
     }
     public static final com.google.protobuf.Descriptors.Descriptor
         getDescriptor() {
-      return com.texaspoker.moment.TexasPokerVoicePrintService.internal_static_texaspoker_deVerifyVoiceResponse_descriptor;
+      return com.texaspoker.moment.TexasPokerVoicePrintService.internal_static_texaspoker_DeVerifyVoiceResponse_descriptor;
     }
 
     protected com.google.protobuf.GeneratedMessage.FieldAccessorTable
         internalGetFieldAccessorTable() {
-      return com.texaspoker.moment.TexasPokerVoicePrintService.internal_static_texaspoker_deVerifyVoiceResponse_fieldAccessorTable
+      return com.texaspoker.moment.TexasPokerVoicePrintService.internal_static_texaspoker_DeVerifyVoiceResponse_fieldAccessorTable
           .ensureFieldAccessorsInitialized(
-              com.texaspoker.moment.TexasPokerVoicePrintService.deVerifyVoiceResponse.class, com.texaspoker.moment.TexasPokerVoicePrintService.deVerifyVoiceResponse.Builder.class);
+              com.texaspoker.moment.TexasPokerVoicePrintService.DeVerifyVoiceResponse.class, com.texaspoker.moment.TexasPokerVoicePrintService.DeVerifyVoiceResponse.Builder.class);
     }
 
-    public static com.google.protobuf.Parser<deVerifyVoiceResponse> PARSER =
-        new com.google.protobuf.AbstractParser<deVerifyVoiceResponse>() {
-      public deVerifyVoiceResponse parsePartialFrom(
+    public static com.google.protobuf.Parser<DeVerifyVoiceResponse> PARSER =
+        new com.google.protobuf.AbstractParser<DeVerifyVoiceResponse>() {
+      public DeVerifyVoiceResponse parsePartialFrom(
           com.google.protobuf.CodedInputStream input,
           com.google.protobuf.ExtensionRegistryLite extensionRegistry)
           throws com.google.protobuf.InvalidProtocolBufferException {
-        return new deVerifyVoiceResponse(input, extensionRegistry);
+        return new DeVerifyVoiceResponse(input, extensionRegistry);
       }
     };
 
     @java.lang.Override
-    public com.google.protobuf.Parser<deVerifyVoiceResponse> getParserForType() {
+    public com.google.protobuf.Parser<DeVerifyVoiceResponse> getParserForType() {
       return PARSER;
     }
 
@@ -7098,53 +7502,53 @@ public final class TexasPokerVoicePrintService {
       return super.writeReplace();
     }
 
-    public static com.texaspoker.moment.TexasPokerVoicePrintService.deVerifyVoiceResponse parseFrom(
+    public static com.texaspoker.moment.TexasPokerVoicePrintService.DeVerifyVoiceResponse parseFrom(
         com.google.protobuf.ByteString data)
         throws com.google.protobuf.InvalidProtocolBufferException {
       return PARSER.parseFrom(data);
     }
-    public static com.texaspoker.moment.TexasPokerVoicePrintService.deVerifyVoiceResponse parseFrom(
+    public static com.texaspoker.moment.TexasPokerVoicePrintService.DeVerifyVoiceResponse parseFrom(
         com.google.protobuf.ByteString data,
         com.google.protobuf.ExtensionRegistryLite extensionRegistry)
         throws com.google.protobuf.InvalidProtocolBufferException {
       return PARSER.parseFrom(data, extensionRegistry);
     }
-    public static com.texaspoker.moment.TexasPokerVoicePrintService.deVerifyVoiceResponse parseFrom(byte[] data)
+    public static com.texaspoker.moment.TexasPokerVoicePrintService.DeVerifyVoiceResponse parseFrom(byte[] data)
         throws com.google.protobuf.InvalidProtocolBufferException {
       return PARSER.parseFrom(data);
     }
-    public static com.texaspoker.moment.TexasPokerVoicePrintService.deVerifyVoiceResponse parseFrom(
+    public static com.texaspoker.moment.TexasPokerVoicePrintService.DeVerifyVoiceResponse parseFrom(
         byte[] data,
         com.google.protobuf.ExtensionRegistryLite extensionRegistry)
         throws com.google.protobuf.InvalidProtocolBufferException {
       return PARSER.parseFrom(data, extensionRegistry);
     }
-    public static com.texaspoker.moment.TexasPokerVoicePrintService.deVerifyVoiceResponse parseFrom(java.io.InputStream input)
+    public static com.texaspoker.moment.TexasPokerVoicePrintService.DeVerifyVoiceResponse parseFrom(java.io.InputStream input)
         throws java.io.IOException {
       return PARSER.parseFrom(input);
     }
-    public static com.texaspoker.moment.TexasPokerVoicePrintService.deVerifyVoiceResponse parseFrom(
+    public static com.texaspoker.moment.TexasPokerVoicePrintService.DeVerifyVoiceResponse parseFrom(
         java.io.InputStream input,
         com.google.protobuf.ExtensionRegistryLite extensionRegistry)
         throws java.io.IOException {
       return PARSER.parseFrom(input, extensionRegistry);
     }
-    public static com.texaspoker.moment.TexasPokerVoicePrintService.deVerifyVoiceResponse parseDelimitedFrom(java.io.InputStream input)
+    public static com.texaspoker.moment.TexasPokerVoicePrintService.DeVerifyVoiceResponse parseDelimitedFrom(java.io.InputStream input)
         throws java.io.IOException {
       return PARSER.parseDelimitedFrom(input);
     }
-    public static com.texaspoker.moment.TexasPokerVoicePrintService.deVerifyVoiceResponse parseDelimitedFrom(
+    public static com.texaspoker.moment.TexasPokerVoicePrintService.DeVerifyVoiceResponse parseDelimitedFrom(
         java.io.InputStream input,
         com.google.protobuf.ExtensionRegistryLite extensionRegistry)
         throws java.io.IOException {
       return PARSER.parseDelimitedFrom(input, extensionRegistry);
     }
-    public static com.texaspoker.moment.TexasPokerVoicePrintService.deVerifyVoiceResponse parseFrom(
+    public static com.texaspoker.moment.TexasPokerVoicePrintService.DeVerifyVoiceResponse parseFrom(
         com.google.protobuf.CodedInputStream input)
         throws java.io.IOException {
       return PARSER.parseFrom(input);
     }
-    public static com.texaspoker.moment.TexasPokerVoicePrintService.deVerifyVoiceResponse parseFrom(
+    public static com.texaspoker.moment.TexasPokerVoicePrintService.DeVerifyVoiceResponse parseFrom(
         com.google.protobuf.CodedInputStream input,
         com.google.protobuf.ExtensionRegistryLite extensionRegistry)
         throws java.io.IOException {
@@ -7153,7 +7557,7 @@ public final class TexasPokerVoicePrintService {
 
     public static Builder newBuilder() { return Builder.create(); }
     public Builder newBuilderForType() { return newBuilder(); }
-    public static Builder newBuilder(com.texaspoker.moment.TexasPokerVoicePrintService.deVerifyVoiceResponse prototype) {
+    public static Builder newBuilder(com.texaspoker.moment.TexasPokerVoicePrintService.DeVerifyVoiceResponse prototype) {
       return newBuilder().mergeFrom(prototype);
     }
     public Builder toBuilder() { return newBuilder(this); }
@@ -7165,25 +7569,25 @@ public final class TexasPokerVoicePrintService {
       return builder;
     }
     /**
-     * Protobuf type {@code texaspoker.deVerifyVoiceResponse}
+     * Protobuf type {@code texaspoker.DeVerifyVoiceResponse}
      */
     public static final class Builder extends
         com.google.protobuf.GeneratedMessage.Builder<Builder> implements
-        // @@protoc_insertion_point(builder_implements:texaspoker.deVerifyVoiceResponse)
-        com.texaspoker.moment.TexasPokerVoicePrintService.deVerifyVoiceResponseOrBuilder {
+        // @@protoc_insertion_point(builder_implements:texaspoker.DeVerifyVoiceResponse)
+        com.texaspoker.moment.TexasPokerVoicePrintService.DeVerifyVoiceResponseOrBuilder {
       public static final com.google.protobuf.Descriptors.Descriptor
           getDescriptor() {
-        return com.texaspoker.moment.TexasPokerVoicePrintService.internal_static_texaspoker_deVerifyVoiceResponse_descriptor;
+        return com.texaspoker.moment.TexasPokerVoicePrintService.internal_static_texaspoker_DeVerifyVoiceResponse_descriptor;
       }
 
       protected com.google.protobuf.GeneratedMessage.FieldAccessorTable
           internalGetFieldAccessorTable() {
-        return com.texaspoker.moment.TexasPokerVoicePrintService.internal_static_texaspoker_deVerifyVoiceResponse_fieldAccessorTable
+        return com.texaspoker.moment.TexasPokerVoicePrintService.internal_static_texaspoker_DeVerifyVoiceResponse_fieldAccessorTable
             .ensureFieldAccessorsInitialized(
-                com.texaspoker.moment.TexasPokerVoicePrintService.deVerifyVoiceResponse.class, com.texaspoker.moment.TexasPokerVoicePrintService.deVerifyVoiceResponse.Builder.class);
+                com.texaspoker.moment.TexasPokerVoicePrintService.DeVerifyVoiceResponse.class, com.texaspoker.moment.TexasPokerVoicePrintService.DeVerifyVoiceResponse.Builder.class);
       }
 
-      // Construct using com.texaspoker.moment.TexasPokerVoicePrintService.deVerifyVoiceResponse.newBuilder()
+      // Construct using com.texaspoker.moment.TexasPokerVoicePrintService.DeVerifyVoiceResponse.newBuilder()
       private Builder() {
         maybeForceBuilderInitialization();
       }
@@ -7214,23 +7618,23 @@ public final class TexasPokerVoicePrintService {
 
       public com.google.protobuf.Descriptors.Descriptor
           getDescriptorForType() {
-        return com.texaspoker.moment.TexasPokerVoicePrintService.internal_static_texaspoker_deVerifyVoiceResponse_descriptor;
+        return com.texaspoker.moment.TexasPokerVoicePrintService.internal_static_texaspoker_DeVerifyVoiceResponse_descriptor;
       }
 
-      public com.texaspoker.moment.TexasPokerVoicePrintService.deVerifyVoiceResponse getDefaultInstanceForType() {
-        return com.texaspoker.moment.TexasPokerVoicePrintService.deVerifyVoiceResponse.getDefaultInstance();
+      public com.texaspoker.moment.TexasPokerVoicePrintService.DeVerifyVoiceResponse getDefaultInstanceForType() {
+        return com.texaspoker.moment.TexasPokerVoicePrintService.DeVerifyVoiceResponse.getDefaultInstance();
       }
 
-      public com.texaspoker.moment.TexasPokerVoicePrintService.deVerifyVoiceResponse build() {
-        com.texaspoker.moment.TexasPokerVoicePrintService.deVerifyVoiceResponse result = buildPartial();
+      public com.texaspoker.moment.TexasPokerVoicePrintService.DeVerifyVoiceResponse build() {
+        com.texaspoker.moment.TexasPokerVoicePrintService.DeVerifyVoiceResponse result = buildPartial();
         if (!result.isInitialized()) {
           throw newUninitializedMessageException(result);
         }
         return result;
       }
 
-      public com.texaspoker.moment.TexasPokerVoicePrintService.deVerifyVoiceResponse buildPartial() {
-        com.texaspoker.moment.TexasPokerVoicePrintService.deVerifyVoiceResponse result = new com.texaspoker.moment.TexasPokerVoicePrintService.deVerifyVoiceResponse(this);
+      public com.texaspoker.moment.TexasPokerVoicePrintService.DeVerifyVoiceResponse buildPartial() {
+        com.texaspoker.moment.TexasPokerVoicePrintService.DeVerifyVoiceResponse result = new com.texaspoker.moment.TexasPokerVoicePrintService.DeVerifyVoiceResponse(this);
         int from_bitField0_ = bitField0_;
         int to_bitField0_ = 0;
         if (((from_bitField0_ & 0x00000001) == 0x00000001)) {
@@ -7243,16 +7647,16 @@ public final class TexasPokerVoicePrintService {
       }
 
       public Builder mergeFrom(com.google.protobuf.Message other) {
-        if (other instanceof com.texaspoker.moment.TexasPokerVoicePrintService.deVerifyVoiceResponse) {
-          return mergeFrom((com.texaspoker.moment.TexasPokerVoicePrintService.deVerifyVoiceResponse)other);
+        if (other instanceof com.texaspoker.moment.TexasPokerVoicePrintService.DeVerifyVoiceResponse) {
+          return mergeFrom((com.texaspoker.moment.TexasPokerVoicePrintService.DeVerifyVoiceResponse)other);
         } else {
           super.mergeFrom(other);
           return this;
         }
       }
 
-      public Builder mergeFrom(com.texaspoker.moment.TexasPokerVoicePrintService.deVerifyVoiceResponse other) {
-        if (other == com.texaspoker.moment.TexasPokerVoicePrintService.deVerifyVoiceResponse.getDefaultInstance()) return this;
+      public Builder mergeFrom(com.texaspoker.moment.TexasPokerVoicePrintService.DeVerifyVoiceResponse other) {
+        if (other == com.texaspoker.moment.TexasPokerVoicePrintService.DeVerifyVoiceResponse.getDefaultInstance()) return this;
         if (other.hasVErrCode()) {
           setVErrCode(other.getVErrCode());
         }
@@ -7272,11 +7676,11 @@ public final class TexasPokerVoicePrintService {
           com.google.protobuf.CodedInputStream input,
           com.google.protobuf.ExtensionRegistryLite extensionRegistry)
           throws java.io.IOException {
-        com.texaspoker.moment.TexasPokerVoicePrintService.deVerifyVoiceResponse parsedMessage = null;
+        com.texaspoker.moment.TexasPokerVoicePrintService.DeVerifyVoiceResponse parsedMessage = null;
         try {
           parsedMessage = PARSER.parsePartialFrom(input, extensionRegistry);
         } catch (com.google.protobuf.InvalidProtocolBufferException e) {
-          parsedMessage = (com.texaspoker.moment.TexasPokerVoicePrintService.deVerifyVoiceResponse) e.getUnfinishedMessage();
+          parsedMessage = (com.texaspoker.moment.TexasPokerVoicePrintService.DeVerifyVoiceResponse) e.getUnfinishedMessage();
           throw e;
         } finally {
           if (parsedMessage != null) {
@@ -7319,19 +7723,19 @@ public final class TexasPokerVoicePrintService {
         return this;
       }
 
-      // @@protoc_insertion_point(builder_scope:texaspoker.deVerifyVoiceResponse)
+      // @@protoc_insertion_point(builder_scope:texaspoker.DeVerifyVoiceResponse)
     }
 
     static {
-      defaultInstance = new deVerifyVoiceResponse(true);
+      defaultInstance = new DeVerifyVoiceResponse(true);
       defaultInstance.initFields();
     }
 
-    // @@protoc_insertion_point(class_scope:texaspoker.deVerifyVoiceResponse)
+    // @@protoc_insertion_point(class_scope:texaspoker.DeVerifyVoiceResponse)
   }
 
-  public interface createGroupRequestOrBuilder extends
-      // @@protoc_insertion_point(interface_extends:texaspoker.createGroupRequest)
+  public interface CreateGroupRequestOrBuilder extends
+      // @@protoc_insertion_point(interface_extends:texaspoker.CreateGroupRequest)
       com.google.protobuf.MessageOrBuilder {
 
     /**
@@ -7344,29 +7748,29 @@ public final class TexasPokerVoicePrintService {
     long getRoomId();
   }
   /**
-   * Protobuf type {@code texaspoker.createGroupRequest}
+   * Protobuf type {@code texaspoker.CreateGroupRequest}
    *
    * <pre>
    *创建组
    * </pre>
    */
-  public static final class createGroupRequest extends
+  public static final class CreateGroupRequest extends
       com.google.protobuf.GeneratedMessage implements
-      // @@protoc_insertion_point(message_implements:texaspoker.createGroupRequest)
-      createGroupRequestOrBuilder {
-    // Use createGroupRequest.newBuilder() to construct.
-    private createGroupRequest(com.google.protobuf.GeneratedMessage.Builder<?> builder) {
+      // @@protoc_insertion_point(message_implements:texaspoker.CreateGroupRequest)
+      CreateGroupRequestOrBuilder {
+    // Use CreateGroupRequest.newBuilder() to construct.
+    private CreateGroupRequest(com.google.protobuf.GeneratedMessage.Builder<?> builder) {
       super(builder);
       this.unknownFields = builder.getUnknownFields();
     }
-    private createGroupRequest(boolean noInit) { this.unknownFields = com.google.protobuf.UnknownFieldSet.getDefaultInstance(); }
+    private CreateGroupRequest(boolean noInit) { this.unknownFields = com.google.protobuf.UnknownFieldSet.getDefaultInstance(); }
 
-    private static final createGroupRequest defaultInstance;
-    public static createGroupRequest getDefaultInstance() {
+    private static final CreateGroupRequest defaultInstance;
+    public static CreateGroupRequest getDefaultInstance() {
       return defaultInstance;
     }
 
-    public createGroupRequest getDefaultInstanceForType() {
+    public CreateGroupRequest getDefaultInstanceForType() {
       return defaultInstance;
     }
 
@@ -7376,7 +7780,7 @@ public final class TexasPokerVoicePrintService {
         getUnknownFields() {
       return this.unknownFields;
     }
-    private createGroupRequest(
+    private CreateGroupRequest(
         com.google.protobuf.CodedInputStream input,
         com.google.protobuf.ExtensionRegistryLite extensionRegistry)
         throws com.google.protobuf.InvalidProtocolBufferException {
@@ -7418,28 +7822,28 @@ public final class TexasPokerVoicePrintService {
     }
     public static final com.google.protobuf.Descriptors.Descriptor
         getDescriptor() {
-      return com.texaspoker.moment.TexasPokerVoicePrintService.internal_static_texaspoker_createGroupRequest_descriptor;
+      return com.texaspoker.moment.TexasPokerVoicePrintService.internal_static_texaspoker_CreateGroupRequest_descriptor;
     }
 
     protected com.google.protobuf.GeneratedMessage.FieldAccessorTable
         internalGetFieldAccessorTable() {
-      return com.texaspoker.moment.TexasPokerVoicePrintService.internal_static_texaspoker_createGroupRequest_fieldAccessorTable
+      return com.texaspoker.moment.TexasPokerVoicePrintService.internal_static_texaspoker_CreateGroupRequest_fieldAccessorTable
           .ensureFieldAccessorsInitialized(
-              com.texaspoker.moment.TexasPokerVoicePrintService.createGroupRequest.class, com.texaspoker.moment.TexasPokerVoicePrintService.createGroupRequest.Builder.class);
+              com.texaspoker.moment.TexasPokerVoicePrintService.CreateGroupRequest.class, com.texaspoker.moment.TexasPokerVoicePrintService.CreateGroupRequest.Builder.class);
     }
 
-    public static com.google.protobuf.Parser<createGroupRequest> PARSER =
-        new com.google.protobuf.AbstractParser<createGroupRequest>() {
-      public createGroupRequest parsePartialFrom(
+    public static com.google.protobuf.Parser<CreateGroupRequest> PARSER =
+        new com.google.protobuf.AbstractParser<CreateGroupRequest>() {
+      public CreateGroupRequest parsePartialFrom(
           com.google.protobuf.CodedInputStream input,
           com.google.protobuf.ExtensionRegistryLite extensionRegistry)
           throws com.google.protobuf.InvalidProtocolBufferException {
-        return new createGroupRequest(input, extensionRegistry);
+        return new CreateGroupRequest(input, extensionRegistry);
       }
     };
 
     @java.lang.Override
-    public com.google.protobuf.Parser<createGroupRequest> getParserForType() {
+    public com.google.protobuf.Parser<CreateGroupRequest> getParserForType() {
       return PARSER;
     }
 
@@ -7507,53 +7911,53 @@ public final class TexasPokerVoicePrintService {
       return super.writeReplace();
     }
 
-    public static com.texaspoker.moment.TexasPokerVoicePrintService.createGroupRequest parseFrom(
+    public static com.texaspoker.moment.TexasPokerVoicePrintService.CreateGroupRequest parseFrom(
         com.google.protobuf.ByteString data)
         throws com.google.protobuf.InvalidProtocolBufferException {
       return PARSER.parseFrom(data);
     }
-    public static com.texaspoker.moment.TexasPokerVoicePrintService.createGroupRequest parseFrom(
+    public static com.texaspoker.moment.TexasPokerVoicePrintService.CreateGroupRequest parseFrom(
         com.google.protobuf.ByteString data,
         com.google.protobuf.ExtensionRegistryLite extensionRegistry)
         throws com.google.protobuf.InvalidProtocolBufferException {
       return PARSER.parseFrom(data, extensionRegistry);
     }
-    public static com.texaspoker.moment.TexasPokerVoicePrintService.createGroupRequest parseFrom(byte[] data)
+    public static com.texaspoker.moment.TexasPokerVoicePrintService.CreateGroupRequest parseFrom(byte[] data)
         throws com.google.protobuf.InvalidProtocolBufferException {
       return PARSER.parseFrom(data);
     }
-    public static com.texaspoker.moment.TexasPokerVoicePrintService.createGroupRequest parseFrom(
+    public static com.texaspoker.moment.TexasPokerVoicePrintService.CreateGroupRequest parseFrom(
         byte[] data,
         com.google.protobuf.ExtensionRegistryLite extensionRegistry)
         throws com.google.protobuf.InvalidProtocolBufferException {
       return PARSER.parseFrom(data, extensionRegistry);
     }
-    public static com.texaspoker.moment.TexasPokerVoicePrintService.createGroupRequest parseFrom(java.io.InputStream input)
+    public static com.texaspoker.moment.TexasPokerVoicePrintService.CreateGroupRequest parseFrom(java.io.InputStream input)
         throws java.io.IOException {
       return PARSER.parseFrom(input);
     }
-    public static com.texaspoker.moment.TexasPokerVoicePrintService.createGroupRequest parseFrom(
+    public static com.texaspoker.moment.TexasPokerVoicePrintService.CreateGroupRequest parseFrom(
         java.io.InputStream input,
         com.google.protobuf.ExtensionRegistryLite extensionRegistry)
         throws java.io.IOException {
       return PARSER.parseFrom(input, extensionRegistry);
     }
-    public static com.texaspoker.moment.TexasPokerVoicePrintService.createGroupRequest parseDelimitedFrom(java.io.InputStream input)
+    public static com.texaspoker.moment.TexasPokerVoicePrintService.CreateGroupRequest parseDelimitedFrom(java.io.InputStream input)
         throws java.io.IOException {
       return PARSER.parseDelimitedFrom(input);
     }
-    public static com.texaspoker.moment.TexasPokerVoicePrintService.createGroupRequest parseDelimitedFrom(
+    public static com.texaspoker.moment.TexasPokerVoicePrintService.CreateGroupRequest parseDelimitedFrom(
         java.io.InputStream input,
         com.google.protobuf.ExtensionRegistryLite extensionRegistry)
         throws java.io.IOException {
       return PARSER.parseDelimitedFrom(input, extensionRegistry);
     }
-    public static com.texaspoker.moment.TexasPokerVoicePrintService.createGroupRequest parseFrom(
+    public static com.texaspoker.moment.TexasPokerVoicePrintService.CreateGroupRequest parseFrom(
         com.google.protobuf.CodedInputStream input)
         throws java.io.IOException {
       return PARSER.parseFrom(input);
     }
-    public static com.texaspoker.moment.TexasPokerVoicePrintService.createGroupRequest parseFrom(
+    public static com.texaspoker.moment.TexasPokerVoicePrintService.CreateGroupRequest parseFrom(
         com.google.protobuf.CodedInputStream input,
         com.google.protobuf.ExtensionRegistryLite extensionRegistry)
         throws java.io.IOException {
@@ -7562,7 +7966,7 @@ public final class TexasPokerVoicePrintService {
 
     public static Builder newBuilder() { return Builder.create(); }
     public Builder newBuilderForType() { return newBuilder(); }
-    public static Builder newBuilder(com.texaspoker.moment.TexasPokerVoicePrintService.createGroupRequest prototype) {
+    public static Builder newBuilder(com.texaspoker.moment.TexasPokerVoicePrintService.CreateGroupRequest prototype) {
       return newBuilder().mergeFrom(prototype);
     }
     public Builder toBuilder() { return newBuilder(this); }
@@ -7574,7 +7978,7 @@ public final class TexasPokerVoicePrintService {
       return builder;
     }
     /**
-     * Protobuf type {@code texaspoker.createGroupRequest}
+     * Protobuf type {@code texaspoker.CreateGroupRequest}
      *
      * <pre>
      *创建组
@@ -7582,21 +7986,21 @@ public final class TexasPokerVoicePrintService {
      */
     public static final class Builder extends
         com.google.protobuf.GeneratedMessage.Builder<Builder> implements
-        // @@protoc_insertion_point(builder_implements:texaspoker.createGroupRequest)
-        com.texaspoker.moment.TexasPokerVoicePrintService.createGroupRequestOrBuilder {
+        // @@protoc_insertion_point(builder_implements:texaspoker.CreateGroupRequest)
+        com.texaspoker.moment.TexasPokerVoicePrintService.CreateGroupRequestOrBuilder {
       public static final com.google.protobuf.Descriptors.Descriptor
           getDescriptor() {
-        return com.texaspoker.moment.TexasPokerVoicePrintService.internal_static_texaspoker_createGroupRequest_descriptor;
+        return com.texaspoker.moment.TexasPokerVoicePrintService.internal_static_texaspoker_CreateGroupRequest_descriptor;
       }
 
       protected com.google.protobuf.GeneratedMessage.FieldAccessorTable
           internalGetFieldAccessorTable() {
-        return com.texaspoker.moment.TexasPokerVoicePrintService.internal_static_texaspoker_createGroupRequest_fieldAccessorTable
+        return com.texaspoker.moment.TexasPokerVoicePrintService.internal_static_texaspoker_CreateGroupRequest_fieldAccessorTable
             .ensureFieldAccessorsInitialized(
-                com.texaspoker.moment.TexasPokerVoicePrintService.createGroupRequest.class, com.texaspoker.moment.TexasPokerVoicePrintService.createGroupRequest.Builder.class);
+                com.texaspoker.moment.TexasPokerVoicePrintService.CreateGroupRequest.class, com.texaspoker.moment.TexasPokerVoicePrintService.CreateGroupRequest.Builder.class);
       }
 
-      // Construct using com.texaspoker.moment.TexasPokerVoicePrintService.createGroupRequest.newBuilder()
+      // Construct using com.texaspoker.moment.TexasPokerVoicePrintService.CreateGroupRequest.newBuilder()
       private Builder() {
         maybeForceBuilderInitialization();
       }
@@ -7627,23 +8031,23 @@ public final class TexasPokerVoicePrintService {
 
       public com.google.protobuf.Descriptors.Descriptor
           getDescriptorForType() {
-        return com.texaspoker.moment.TexasPokerVoicePrintService.internal_static_texaspoker_createGroupRequest_descriptor;
+        return com.texaspoker.moment.TexasPokerVoicePrintService.internal_static_texaspoker_CreateGroupRequest_descriptor;
       }
 
-      public com.texaspoker.moment.TexasPokerVoicePrintService.createGroupRequest getDefaultInstanceForType() {
-        return com.texaspoker.moment.TexasPokerVoicePrintService.createGroupRequest.getDefaultInstance();
+      public com.texaspoker.moment.TexasPokerVoicePrintService.CreateGroupRequest getDefaultInstanceForType() {
+        return com.texaspoker.moment.TexasPokerVoicePrintService.CreateGroupRequest.getDefaultInstance();
       }
 
-      public com.texaspoker.moment.TexasPokerVoicePrintService.createGroupRequest build() {
-        com.texaspoker.moment.TexasPokerVoicePrintService.createGroupRequest result = buildPartial();
+      public com.texaspoker.moment.TexasPokerVoicePrintService.CreateGroupRequest build() {
+        com.texaspoker.moment.TexasPokerVoicePrintService.CreateGroupRequest result = buildPartial();
         if (!result.isInitialized()) {
           throw newUninitializedMessageException(result);
         }
         return result;
       }
 
-      public com.texaspoker.moment.TexasPokerVoicePrintService.createGroupRequest buildPartial() {
-        com.texaspoker.moment.TexasPokerVoicePrintService.createGroupRequest result = new com.texaspoker.moment.TexasPokerVoicePrintService.createGroupRequest(this);
+      public com.texaspoker.moment.TexasPokerVoicePrintService.CreateGroupRequest buildPartial() {
+        com.texaspoker.moment.TexasPokerVoicePrintService.CreateGroupRequest result = new com.texaspoker.moment.TexasPokerVoicePrintService.CreateGroupRequest(this);
         int from_bitField0_ = bitField0_;
         int to_bitField0_ = 0;
         if (((from_bitField0_ & 0x00000001) == 0x00000001)) {
@@ -7656,16 +8060,16 @@ public final class TexasPokerVoicePrintService {
       }
 
       public Builder mergeFrom(com.google.protobuf.Message other) {
-        if (other instanceof com.texaspoker.moment.TexasPokerVoicePrintService.createGroupRequest) {
-          return mergeFrom((com.texaspoker.moment.TexasPokerVoicePrintService.createGroupRequest)other);
+        if (other instanceof com.texaspoker.moment.TexasPokerVoicePrintService.CreateGroupRequest) {
+          return mergeFrom((com.texaspoker.moment.TexasPokerVoicePrintService.CreateGroupRequest)other);
         } else {
           super.mergeFrom(other);
           return this;
         }
       }
 
-      public Builder mergeFrom(com.texaspoker.moment.TexasPokerVoicePrintService.createGroupRequest other) {
-        if (other == com.texaspoker.moment.TexasPokerVoicePrintService.createGroupRequest.getDefaultInstance()) return this;
+      public Builder mergeFrom(com.texaspoker.moment.TexasPokerVoicePrintService.CreateGroupRequest other) {
+        if (other == com.texaspoker.moment.TexasPokerVoicePrintService.CreateGroupRequest.getDefaultInstance()) return this;
         if (other.hasRoomId()) {
           setRoomId(other.getRoomId());
         }
@@ -7685,11 +8089,11 @@ public final class TexasPokerVoicePrintService {
           com.google.protobuf.CodedInputStream input,
           com.google.protobuf.ExtensionRegistryLite extensionRegistry)
           throws java.io.IOException {
-        com.texaspoker.moment.TexasPokerVoicePrintService.createGroupRequest parsedMessage = null;
+        com.texaspoker.moment.TexasPokerVoicePrintService.CreateGroupRequest parsedMessage = null;
         try {
           parsedMessage = PARSER.parsePartialFrom(input, extensionRegistry);
         } catch (com.google.protobuf.InvalidProtocolBufferException e) {
-          parsedMessage = (com.texaspoker.moment.TexasPokerVoicePrintService.createGroupRequest) e.getUnfinishedMessage();
+          parsedMessage = (com.texaspoker.moment.TexasPokerVoicePrintService.CreateGroupRequest) e.getUnfinishedMessage();
           throw e;
         } finally {
           if (parsedMessage != null) {
@@ -7732,19 +8136,19 @@ public final class TexasPokerVoicePrintService {
         return this;
       }
 
-      // @@protoc_insertion_point(builder_scope:texaspoker.createGroupRequest)
+      // @@protoc_insertion_point(builder_scope:texaspoker.CreateGroupRequest)
     }
 
     static {
-      defaultInstance = new createGroupRequest(true);
+      defaultInstance = new CreateGroupRequest(true);
       defaultInstance.initFields();
     }
 
-    // @@protoc_insertion_point(class_scope:texaspoker.createGroupRequest)
+    // @@protoc_insertion_point(class_scope:texaspoker.CreateGroupRequest)
   }
 
-  public interface createGroupResponseOrBuilder extends
-      // @@protoc_insertion_point(interface_extends:texaspoker.createGroupResponse)
+  public interface CreateGroupResponseOrBuilder extends
+      // @@protoc_insertion_point(interface_extends:texaspoker.CreateGroupResponse)
       com.google.protobuf.MessageOrBuilder {
 
     /**
@@ -7757,25 +8161,25 @@ public final class TexasPokerVoicePrintService {
     int getVErrCode();
   }
   /**
-   * Protobuf type {@code texaspoker.createGroupResponse}
+   * Protobuf type {@code texaspoker.CreateGroupResponse}
    */
-  public static final class createGroupResponse extends
+  public static final class CreateGroupResponse extends
       com.google.protobuf.GeneratedMessage implements
-      // @@protoc_insertion_point(message_implements:texaspoker.createGroupResponse)
-      createGroupResponseOrBuilder {
-    // Use createGroupResponse.newBuilder() to construct.
-    private createGroupResponse(com.google.protobuf.GeneratedMessage.Builder<?> builder) {
+      // @@protoc_insertion_point(message_implements:texaspoker.CreateGroupResponse)
+      CreateGroupResponseOrBuilder {
+    // Use CreateGroupResponse.newBuilder() to construct.
+    private CreateGroupResponse(com.google.protobuf.GeneratedMessage.Builder<?> builder) {
       super(builder);
       this.unknownFields = builder.getUnknownFields();
     }
-    private createGroupResponse(boolean noInit) { this.unknownFields = com.google.protobuf.UnknownFieldSet.getDefaultInstance(); }
+    private CreateGroupResponse(boolean noInit) { this.unknownFields = com.google.protobuf.UnknownFieldSet.getDefaultInstance(); }
 
-    private static final createGroupResponse defaultInstance;
-    public static createGroupResponse getDefaultInstance() {
+    private static final CreateGroupResponse defaultInstance;
+    public static CreateGroupResponse getDefaultInstance() {
       return defaultInstance;
     }
 
-    public createGroupResponse getDefaultInstanceForType() {
+    public CreateGroupResponse getDefaultInstanceForType() {
       return defaultInstance;
     }
 
@@ -7785,7 +8189,7 @@ public final class TexasPokerVoicePrintService {
         getUnknownFields() {
       return this.unknownFields;
     }
-    private createGroupResponse(
+    private CreateGroupResponse(
         com.google.protobuf.CodedInputStream input,
         com.google.protobuf.ExtensionRegistryLite extensionRegistry)
         throws com.google.protobuf.InvalidProtocolBufferException {
@@ -7827,28 +8231,28 @@ public final class TexasPokerVoicePrintService {
     }
     public static final com.google.protobuf.Descriptors.Descriptor
         getDescriptor() {
-      return com.texaspoker.moment.TexasPokerVoicePrintService.internal_static_texaspoker_createGroupResponse_descriptor;
+      return com.texaspoker.moment.TexasPokerVoicePrintService.internal_static_texaspoker_CreateGroupResponse_descriptor;
     }
 
     protected com.google.protobuf.GeneratedMessage.FieldAccessorTable
         internalGetFieldAccessorTable() {
-      return com.texaspoker.moment.TexasPokerVoicePrintService.internal_static_texaspoker_createGroupResponse_fieldAccessorTable
+      return com.texaspoker.moment.TexasPokerVoicePrintService.internal_static_texaspoker_CreateGroupResponse_fieldAccessorTable
           .ensureFieldAccessorsInitialized(
-              com.texaspoker.moment.TexasPokerVoicePrintService.createGroupResponse.class, com.texaspoker.moment.TexasPokerVoicePrintService.createGroupResponse.Builder.class);
+              com.texaspoker.moment.TexasPokerVoicePrintService.CreateGroupResponse.class, com.texaspoker.moment.TexasPokerVoicePrintService.CreateGroupResponse.Builder.class);
     }
 
-    public static com.google.protobuf.Parser<createGroupResponse> PARSER =
-        new com.google.protobuf.AbstractParser<createGroupResponse>() {
-      public createGroupResponse parsePartialFrom(
+    public static com.google.protobuf.Parser<CreateGroupResponse> PARSER =
+        new com.google.protobuf.AbstractParser<CreateGroupResponse>() {
+      public CreateGroupResponse parsePartialFrom(
           com.google.protobuf.CodedInputStream input,
           com.google.protobuf.ExtensionRegistryLite extensionRegistry)
           throws com.google.protobuf.InvalidProtocolBufferException {
-        return new createGroupResponse(input, extensionRegistry);
+        return new CreateGroupResponse(input, extensionRegistry);
       }
     };
 
     @java.lang.Override
-    public com.google.protobuf.Parser<createGroupResponse> getParserForType() {
+    public com.google.protobuf.Parser<CreateGroupResponse> getParserForType() {
       return PARSER;
     }
 
@@ -7916,53 +8320,53 @@ public final class TexasPokerVoicePrintService {
       return super.writeReplace();
     }
 
-    public static com.texaspoker.moment.TexasPokerVoicePrintService.createGroupResponse parseFrom(
+    public static com.texaspoker.moment.TexasPokerVoicePrintService.CreateGroupResponse parseFrom(
         com.google.protobuf.ByteString data)
         throws com.google.protobuf.InvalidProtocolBufferException {
       return PARSER.parseFrom(data);
     }
-    public static com.texaspoker.moment.TexasPokerVoicePrintService.createGroupResponse parseFrom(
+    public static com.texaspoker.moment.TexasPokerVoicePrintService.CreateGroupResponse parseFrom(
         com.google.protobuf.ByteString data,
         com.google.protobuf.ExtensionRegistryLite extensionRegistry)
         throws com.google.protobuf.InvalidProtocolBufferException {
       return PARSER.parseFrom(data, extensionRegistry);
     }
-    public static com.texaspoker.moment.TexasPokerVoicePrintService.createGroupResponse parseFrom(byte[] data)
+    public static com.texaspoker.moment.TexasPokerVoicePrintService.CreateGroupResponse parseFrom(byte[] data)
         throws com.google.protobuf.InvalidProtocolBufferException {
       return PARSER.parseFrom(data);
     }
-    public static com.texaspoker.moment.TexasPokerVoicePrintService.createGroupResponse parseFrom(
+    public static com.texaspoker.moment.TexasPokerVoicePrintService.CreateGroupResponse parseFrom(
         byte[] data,
         com.google.protobuf.ExtensionRegistryLite extensionRegistry)
         throws com.google.protobuf.InvalidProtocolBufferException {
       return PARSER.parseFrom(data, extensionRegistry);
     }
-    public static com.texaspoker.moment.TexasPokerVoicePrintService.createGroupResponse parseFrom(java.io.InputStream input)
+    public static com.texaspoker.moment.TexasPokerVoicePrintService.CreateGroupResponse parseFrom(java.io.InputStream input)
         throws java.io.IOException {
       return PARSER.parseFrom(input);
     }
-    public static com.texaspoker.moment.TexasPokerVoicePrintService.createGroupResponse parseFrom(
+    public static com.texaspoker.moment.TexasPokerVoicePrintService.CreateGroupResponse parseFrom(
         java.io.InputStream input,
         com.google.protobuf.ExtensionRegistryLite extensionRegistry)
         throws java.io.IOException {
       return PARSER.parseFrom(input, extensionRegistry);
     }
-    public static com.texaspoker.moment.TexasPokerVoicePrintService.createGroupResponse parseDelimitedFrom(java.io.InputStream input)
+    public static com.texaspoker.moment.TexasPokerVoicePrintService.CreateGroupResponse parseDelimitedFrom(java.io.InputStream input)
         throws java.io.IOException {
       return PARSER.parseDelimitedFrom(input);
     }
-    public static com.texaspoker.moment.TexasPokerVoicePrintService.createGroupResponse parseDelimitedFrom(
+    public static com.texaspoker.moment.TexasPokerVoicePrintService.CreateGroupResponse parseDelimitedFrom(
         java.io.InputStream input,
         com.google.protobuf.ExtensionRegistryLite extensionRegistry)
         throws java.io.IOException {
       return PARSER.parseDelimitedFrom(input, extensionRegistry);
     }
-    public static com.texaspoker.moment.TexasPokerVoicePrintService.createGroupResponse parseFrom(
+    public static com.texaspoker.moment.TexasPokerVoicePrintService.CreateGroupResponse parseFrom(
         com.google.protobuf.CodedInputStream input)
         throws java.io.IOException {
       return PARSER.parseFrom(input);
     }
-    public static com.texaspoker.moment.TexasPokerVoicePrintService.createGroupResponse parseFrom(
+    public static com.texaspoker.moment.TexasPokerVoicePrintService.CreateGroupResponse parseFrom(
         com.google.protobuf.CodedInputStream input,
         com.google.protobuf.ExtensionRegistryLite extensionRegistry)
         throws java.io.IOException {
@@ -7971,7 +8375,7 @@ public final class TexasPokerVoicePrintService {
 
     public static Builder newBuilder() { return Builder.create(); }
     public Builder newBuilderForType() { return newBuilder(); }
-    public static Builder newBuilder(com.texaspoker.moment.TexasPokerVoicePrintService.createGroupResponse prototype) {
+    public static Builder newBuilder(com.texaspoker.moment.TexasPokerVoicePrintService.CreateGroupResponse prototype) {
       return newBuilder().mergeFrom(prototype);
     }
     public Builder toBuilder() { return newBuilder(this); }
@@ -7983,25 +8387,25 @@ public final class TexasPokerVoicePrintService {
       return builder;
     }
     /**
-     * Protobuf type {@code texaspoker.createGroupResponse}
+     * Protobuf type {@code texaspoker.CreateGroupResponse}
      */
     public static final class Builder extends
         com.google.protobuf.GeneratedMessage.Builder<Builder> implements
-        // @@protoc_insertion_point(builder_implements:texaspoker.createGroupResponse)
-        com.texaspoker.moment.TexasPokerVoicePrintService.createGroupResponseOrBuilder {
+        // @@protoc_insertion_point(builder_implements:texaspoker.CreateGroupResponse)
+        com.texaspoker.moment.TexasPokerVoicePrintService.CreateGroupResponseOrBuilder {
       public static final com.google.protobuf.Descriptors.Descriptor
           getDescriptor() {
-        return com.texaspoker.moment.TexasPokerVoicePrintService.internal_static_texaspoker_createGroupResponse_descriptor;
+        return com.texaspoker.moment.TexasPokerVoicePrintService.internal_static_texaspoker_CreateGroupResponse_descriptor;
       }
 
       protected com.google.protobuf.GeneratedMessage.FieldAccessorTable
           internalGetFieldAccessorTable() {
-        return com.texaspoker.moment.TexasPokerVoicePrintService.internal_static_texaspoker_createGroupResponse_fieldAccessorTable
+        return com.texaspoker.moment.TexasPokerVoicePrintService.internal_static_texaspoker_CreateGroupResponse_fieldAccessorTable
             .ensureFieldAccessorsInitialized(
-                com.texaspoker.moment.TexasPokerVoicePrintService.createGroupResponse.class, com.texaspoker.moment.TexasPokerVoicePrintService.createGroupResponse.Builder.class);
+                com.texaspoker.moment.TexasPokerVoicePrintService.CreateGroupResponse.class, com.texaspoker.moment.TexasPokerVoicePrintService.CreateGroupResponse.Builder.class);
       }
 
-      // Construct using com.texaspoker.moment.TexasPokerVoicePrintService.createGroupResponse.newBuilder()
+      // Construct using com.texaspoker.moment.TexasPokerVoicePrintService.CreateGroupResponse.newBuilder()
       private Builder() {
         maybeForceBuilderInitialization();
       }
@@ -8032,23 +8436,23 @@ public final class TexasPokerVoicePrintService {
 
       public com.google.protobuf.Descriptors.Descriptor
           getDescriptorForType() {
-        return com.texaspoker.moment.TexasPokerVoicePrintService.internal_static_texaspoker_createGroupResponse_descriptor;
+        return com.texaspoker.moment.TexasPokerVoicePrintService.internal_static_texaspoker_CreateGroupResponse_descriptor;
       }
 
-      public com.texaspoker.moment.TexasPokerVoicePrintService.createGroupResponse getDefaultInstanceForType() {
-        return com.texaspoker.moment.TexasPokerVoicePrintService.createGroupResponse.getDefaultInstance();
+      public com.texaspoker.moment.TexasPokerVoicePrintService.CreateGroupResponse getDefaultInstanceForType() {
+        return com.texaspoker.moment.TexasPokerVoicePrintService.CreateGroupResponse.getDefaultInstance();
       }
 
-      public com.texaspoker.moment.TexasPokerVoicePrintService.createGroupResponse build() {
-        com.texaspoker.moment.TexasPokerVoicePrintService.createGroupResponse result = buildPartial();
+      public com.texaspoker.moment.TexasPokerVoicePrintService.CreateGroupResponse build() {
+        com.texaspoker.moment.TexasPokerVoicePrintService.CreateGroupResponse result = buildPartial();
         if (!result.isInitialized()) {
           throw newUninitializedMessageException(result);
         }
         return result;
       }
 
-      public com.texaspoker.moment.TexasPokerVoicePrintService.createGroupResponse buildPartial() {
-        com.texaspoker.moment.TexasPokerVoicePrintService.createGroupResponse result = new com.texaspoker.moment.TexasPokerVoicePrintService.createGroupResponse(this);
+      public com.texaspoker.moment.TexasPokerVoicePrintService.CreateGroupResponse buildPartial() {
+        com.texaspoker.moment.TexasPokerVoicePrintService.CreateGroupResponse result = new com.texaspoker.moment.TexasPokerVoicePrintService.CreateGroupResponse(this);
         int from_bitField0_ = bitField0_;
         int to_bitField0_ = 0;
         if (((from_bitField0_ & 0x00000001) == 0x00000001)) {
@@ -8061,16 +8465,16 @@ public final class TexasPokerVoicePrintService {
       }
 
       public Builder mergeFrom(com.google.protobuf.Message other) {
-        if (other instanceof com.texaspoker.moment.TexasPokerVoicePrintService.createGroupResponse) {
-          return mergeFrom((com.texaspoker.moment.TexasPokerVoicePrintService.createGroupResponse)other);
+        if (other instanceof com.texaspoker.moment.TexasPokerVoicePrintService.CreateGroupResponse) {
+          return mergeFrom((com.texaspoker.moment.TexasPokerVoicePrintService.CreateGroupResponse)other);
         } else {
           super.mergeFrom(other);
           return this;
         }
       }
 
-      public Builder mergeFrom(com.texaspoker.moment.TexasPokerVoicePrintService.createGroupResponse other) {
-        if (other == com.texaspoker.moment.TexasPokerVoicePrintService.createGroupResponse.getDefaultInstance()) return this;
+      public Builder mergeFrom(com.texaspoker.moment.TexasPokerVoicePrintService.CreateGroupResponse other) {
+        if (other == com.texaspoker.moment.TexasPokerVoicePrintService.CreateGroupResponse.getDefaultInstance()) return this;
         if (other.hasVErrCode()) {
           setVErrCode(other.getVErrCode());
         }
@@ -8090,11 +8494,11 @@ public final class TexasPokerVoicePrintService {
           com.google.protobuf.CodedInputStream input,
           com.google.protobuf.ExtensionRegistryLite extensionRegistry)
           throws java.io.IOException {
-        com.texaspoker.moment.TexasPokerVoicePrintService.createGroupResponse parsedMessage = null;
+        com.texaspoker.moment.TexasPokerVoicePrintService.CreateGroupResponse parsedMessage = null;
         try {
           parsedMessage = PARSER.parsePartialFrom(input, extensionRegistry);
         } catch (com.google.protobuf.InvalidProtocolBufferException e) {
-          parsedMessage = (com.texaspoker.moment.TexasPokerVoicePrintService.createGroupResponse) e.getUnfinishedMessage();
+          parsedMessage = (com.texaspoker.moment.TexasPokerVoicePrintService.CreateGroupResponse) e.getUnfinishedMessage();
           throw e;
         } finally {
           if (parsedMessage != null) {
@@ -8137,19 +8541,19 @@ public final class TexasPokerVoicePrintService {
         return this;
       }
 
-      // @@protoc_insertion_point(builder_scope:texaspoker.createGroupResponse)
+      // @@protoc_insertion_point(builder_scope:texaspoker.CreateGroupResponse)
     }
 
     static {
-      defaultInstance = new createGroupResponse(true);
+      defaultInstance = new CreateGroupResponse(true);
       defaultInstance.initFields();
     }
 
-    // @@protoc_insertion_point(class_scope:texaspoker.createGroupResponse)
+    // @@protoc_insertion_point(class_scope:texaspoker.CreateGroupResponse)
   }
 
-  public interface deleteGroupRequestOrBuilder extends
-      // @@protoc_insertion_point(interface_extends:texaspoker.deleteGroupRequest)
+  public interface DeleteGroupRequestOrBuilder extends
+      // @@protoc_insertion_point(interface_extends:texaspoker.DeleteGroupRequest)
       com.google.protobuf.MessageOrBuilder {
 
     /**
@@ -8162,29 +8566,29 @@ public final class TexasPokerVoicePrintService {
     long getRoomId();
   }
   /**
-   * Protobuf type {@code texaspoker.deleteGroupRequest}
+   * Protobuf type {@code texaspoker.DeleteGroupRequest}
    *
    * <pre>
    *删除组
    * </pre>
    */
-  public static final class deleteGroupRequest extends
+  public static final class DeleteGroupRequest extends
       com.google.protobuf.GeneratedMessage implements
-      // @@protoc_insertion_point(message_implements:texaspoker.deleteGroupRequest)
-      deleteGroupRequestOrBuilder {
-    // Use deleteGroupRequest.newBuilder() to construct.
-    private deleteGroupRequest(com.google.protobuf.GeneratedMessage.Builder<?> builder) {
+      // @@protoc_insertion_point(message_implements:texaspoker.DeleteGroupRequest)
+      DeleteGroupRequestOrBuilder {
+    // Use DeleteGroupRequest.newBuilder() to construct.
+    private DeleteGroupRequest(com.google.protobuf.GeneratedMessage.Builder<?> builder) {
       super(builder);
       this.unknownFields = builder.getUnknownFields();
     }
-    private deleteGroupRequest(boolean noInit) { this.unknownFields = com.google.protobuf.UnknownFieldSet.getDefaultInstance(); }
+    private DeleteGroupRequest(boolean noInit) { this.unknownFields = com.google.protobuf.UnknownFieldSet.getDefaultInstance(); }
 
-    private static final deleteGroupRequest defaultInstance;
-    public static deleteGroupRequest getDefaultInstance() {
+    private static final DeleteGroupRequest defaultInstance;
+    public static DeleteGroupRequest getDefaultInstance() {
       return defaultInstance;
     }
 
-    public deleteGroupRequest getDefaultInstanceForType() {
+    public DeleteGroupRequest getDefaultInstanceForType() {
       return defaultInstance;
     }
 
@@ -8194,7 +8598,7 @@ public final class TexasPokerVoicePrintService {
         getUnknownFields() {
       return this.unknownFields;
     }
-    private deleteGroupRequest(
+    private DeleteGroupRequest(
         com.google.protobuf.CodedInputStream input,
         com.google.protobuf.ExtensionRegistryLite extensionRegistry)
         throws com.google.protobuf.InvalidProtocolBufferException {
@@ -8236,28 +8640,28 @@ public final class TexasPokerVoicePrintService {
     }
     public static final com.google.protobuf.Descriptors.Descriptor
         getDescriptor() {
-      return com.texaspoker.moment.TexasPokerVoicePrintService.internal_static_texaspoker_deleteGroupRequest_descriptor;
+      return com.texaspoker.moment.TexasPokerVoicePrintService.internal_static_texaspoker_DeleteGroupRequest_descriptor;
     }
 
     protected com.google.protobuf.GeneratedMessage.FieldAccessorTable
         internalGetFieldAccessorTable() {
-      return com.texaspoker.moment.TexasPokerVoicePrintService.internal_static_texaspoker_deleteGroupRequest_fieldAccessorTable
+      return com.texaspoker.moment.TexasPokerVoicePrintService.internal_static_texaspoker_DeleteGroupRequest_fieldAccessorTable
           .ensureFieldAccessorsInitialized(
-              com.texaspoker.moment.TexasPokerVoicePrintService.deleteGroupRequest.class, com.texaspoker.moment.TexasPokerVoicePrintService.deleteGroupRequest.Builder.class);
+              com.texaspoker.moment.TexasPokerVoicePrintService.DeleteGroupRequest.class, com.texaspoker.moment.TexasPokerVoicePrintService.DeleteGroupRequest.Builder.class);
     }
 
-    public static com.google.protobuf.Parser<deleteGroupRequest> PARSER =
-        new com.google.protobuf.AbstractParser<deleteGroupRequest>() {
-      public deleteGroupRequest parsePartialFrom(
+    public static com.google.protobuf.Parser<DeleteGroupRequest> PARSER =
+        new com.google.protobuf.AbstractParser<DeleteGroupRequest>() {
+      public DeleteGroupRequest parsePartialFrom(
           com.google.protobuf.CodedInputStream input,
           com.google.protobuf.ExtensionRegistryLite extensionRegistry)
           throws com.google.protobuf.InvalidProtocolBufferException {
-        return new deleteGroupRequest(input, extensionRegistry);
+        return new DeleteGroupRequest(input, extensionRegistry);
       }
     };
 
     @java.lang.Override
-    public com.google.protobuf.Parser<deleteGroupRequest> getParserForType() {
+    public com.google.protobuf.Parser<DeleteGroupRequest> getParserForType() {
       return PARSER;
     }
 
@@ -8325,53 +8729,53 @@ public final class TexasPokerVoicePrintService {
       return super.writeReplace();
     }
 
-    public static com.texaspoker.moment.TexasPokerVoicePrintService.deleteGroupRequest parseFrom(
+    public static com.texaspoker.moment.TexasPokerVoicePrintService.DeleteGroupRequest parseFrom(
         com.google.protobuf.ByteString data)
         throws com.google.protobuf.InvalidProtocolBufferException {
       return PARSER.parseFrom(data);
     }
-    public static com.texaspoker.moment.TexasPokerVoicePrintService.deleteGroupRequest parseFrom(
+    public static com.texaspoker.moment.TexasPokerVoicePrintService.DeleteGroupRequest parseFrom(
         com.google.protobuf.ByteString data,
         com.google.protobuf.ExtensionRegistryLite extensionRegistry)
         throws com.google.protobuf.InvalidProtocolBufferException {
       return PARSER.parseFrom(data, extensionRegistry);
     }
-    public static com.texaspoker.moment.TexasPokerVoicePrintService.deleteGroupRequest parseFrom(byte[] data)
+    public static com.texaspoker.moment.TexasPokerVoicePrintService.DeleteGroupRequest parseFrom(byte[] data)
         throws com.google.protobuf.InvalidProtocolBufferException {
       return PARSER.parseFrom(data);
     }
-    public static com.texaspoker.moment.TexasPokerVoicePrintService.deleteGroupRequest parseFrom(
+    public static com.texaspoker.moment.TexasPokerVoicePrintService.DeleteGroupRequest parseFrom(
         byte[] data,
         com.google.protobuf.ExtensionRegistryLite extensionRegistry)
         throws com.google.protobuf.InvalidProtocolBufferException {
       return PARSER.parseFrom(data, extensionRegistry);
     }
-    public static com.texaspoker.moment.TexasPokerVoicePrintService.deleteGroupRequest parseFrom(java.io.InputStream input)
+    public static com.texaspoker.moment.TexasPokerVoicePrintService.DeleteGroupRequest parseFrom(java.io.InputStream input)
         throws java.io.IOException {
       return PARSER.parseFrom(input);
     }
-    public static com.texaspoker.moment.TexasPokerVoicePrintService.deleteGroupRequest parseFrom(
+    public static com.texaspoker.moment.TexasPokerVoicePrintService.DeleteGroupRequest parseFrom(
         java.io.InputStream input,
         com.google.protobuf.ExtensionRegistryLite extensionRegistry)
         throws java.io.IOException {
       return PARSER.parseFrom(input, extensionRegistry);
     }
-    public static com.texaspoker.moment.TexasPokerVoicePrintService.deleteGroupRequest parseDelimitedFrom(java.io.InputStream input)
+    public static com.texaspoker.moment.TexasPokerVoicePrintService.DeleteGroupRequest parseDelimitedFrom(java.io.InputStream input)
         throws java.io.IOException {
       return PARSER.parseDelimitedFrom(input);
     }
-    public static com.texaspoker.moment.TexasPokerVoicePrintService.deleteGroupRequest parseDelimitedFrom(
+    public static com.texaspoker.moment.TexasPokerVoicePrintService.DeleteGroupRequest parseDelimitedFrom(
         java.io.InputStream input,
         com.google.protobuf.ExtensionRegistryLite extensionRegistry)
         throws java.io.IOException {
       return PARSER.parseDelimitedFrom(input, extensionRegistry);
     }
-    public static com.texaspoker.moment.TexasPokerVoicePrintService.deleteGroupRequest parseFrom(
+    public static com.texaspoker.moment.TexasPokerVoicePrintService.DeleteGroupRequest parseFrom(
         com.google.protobuf.CodedInputStream input)
         throws java.io.IOException {
       return PARSER.parseFrom(input);
     }
-    public static com.texaspoker.moment.TexasPokerVoicePrintService.deleteGroupRequest parseFrom(
+    public static com.texaspoker.moment.TexasPokerVoicePrintService.DeleteGroupRequest parseFrom(
         com.google.protobuf.CodedInputStream input,
         com.google.protobuf.ExtensionRegistryLite extensionRegistry)
         throws java.io.IOException {
@@ -8380,7 +8784,7 @@ public final class TexasPokerVoicePrintService {
 
     public static Builder newBuilder() { return Builder.create(); }
     public Builder newBuilderForType() { return newBuilder(); }
-    public static Builder newBuilder(com.texaspoker.moment.TexasPokerVoicePrintService.deleteGroupRequest prototype) {
+    public static Builder newBuilder(com.texaspoker.moment.TexasPokerVoicePrintService.DeleteGroupRequest prototype) {
       return newBuilder().mergeFrom(prototype);
     }
     public Builder toBuilder() { return newBuilder(this); }
@@ -8392,7 +8796,7 @@ public final class TexasPokerVoicePrintService {
       return builder;
     }
     /**
-     * Protobuf type {@code texaspoker.deleteGroupRequest}
+     * Protobuf type {@code texaspoker.DeleteGroupRequest}
      *
      * <pre>
      *删除组
@@ -8400,21 +8804,21 @@ public final class TexasPokerVoicePrintService {
      */
     public static final class Builder extends
         com.google.protobuf.GeneratedMessage.Builder<Builder> implements
-        // @@protoc_insertion_point(builder_implements:texaspoker.deleteGroupRequest)
-        com.texaspoker.moment.TexasPokerVoicePrintService.deleteGroupRequestOrBuilder {
+        // @@protoc_insertion_point(builder_implements:texaspoker.DeleteGroupRequest)
+        com.texaspoker.moment.TexasPokerVoicePrintService.DeleteGroupRequestOrBuilder {
       public static final com.google.protobuf.Descriptors.Descriptor
           getDescriptor() {
-        return com.texaspoker.moment.TexasPokerVoicePrintService.internal_static_texaspoker_deleteGroupRequest_descriptor;
+        return com.texaspoker.moment.TexasPokerVoicePrintService.internal_static_texaspoker_DeleteGroupRequest_descriptor;
       }
 
       protected com.google.protobuf.GeneratedMessage.FieldAccessorTable
           internalGetFieldAccessorTable() {
-        return com.texaspoker.moment.TexasPokerVoicePrintService.internal_static_texaspoker_deleteGroupRequest_fieldAccessorTable
+        return com.texaspoker.moment.TexasPokerVoicePrintService.internal_static_texaspoker_DeleteGroupRequest_fieldAccessorTable
             .ensureFieldAccessorsInitialized(
-                com.texaspoker.moment.TexasPokerVoicePrintService.deleteGroupRequest.class, com.texaspoker.moment.TexasPokerVoicePrintService.deleteGroupRequest.Builder.class);
+                com.texaspoker.moment.TexasPokerVoicePrintService.DeleteGroupRequest.class, com.texaspoker.moment.TexasPokerVoicePrintService.DeleteGroupRequest.Builder.class);
       }
 
-      // Construct using com.texaspoker.moment.TexasPokerVoicePrintService.deleteGroupRequest.newBuilder()
+      // Construct using com.texaspoker.moment.TexasPokerVoicePrintService.DeleteGroupRequest.newBuilder()
       private Builder() {
         maybeForceBuilderInitialization();
       }
@@ -8445,23 +8849,23 @@ public final class TexasPokerVoicePrintService {
 
       public com.google.protobuf.Descriptors.Descriptor
           getDescriptorForType() {
-        return com.texaspoker.moment.TexasPokerVoicePrintService.internal_static_texaspoker_deleteGroupRequest_descriptor;
+        return com.texaspoker.moment.TexasPokerVoicePrintService.internal_static_texaspoker_DeleteGroupRequest_descriptor;
       }
 
-      public com.texaspoker.moment.TexasPokerVoicePrintService.deleteGroupRequest getDefaultInstanceForType() {
-        return com.texaspoker.moment.TexasPokerVoicePrintService.deleteGroupRequest.getDefaultInstance();
+      public com.texaspoker.moment.TexasPokerVoicePrintService.DeleteGroupRequest getDefaultInstanceForType() {
+        return com.texaspoker.moment.TexasPokerVoicePrintService.DeleteGroupRequest.getDefaultInstance();
       }
 
-      public com.texaspoker.moment.TexasPokerVoicePrintService.deleteGroupRequest build() {
-        com.texaspoker.moment.TexasPokerVoicePrintService.deleteGroupRequest result = buildPartial();
+      public com.texaspoker.moment.TexasPokerVoicePrintService.DeleteGroupRequest build() {
+        com.texaspoker.moment.TexasPokerVoicePrintService.DeleteGroupRequest result = buildPartial();
         if (!result.isInitialized()) {
           throw newUninitializedMessageException(result);
         }
         return result;
       }
 
-      public com.texaspoker.moment.TexasPokerVoicePrintService.deleteGroupRequest buildPartial() {
-        com.texaspoker.moment.TexasPokerVoicePrintService.deleteGroupRequest result = new com.texaspoker.moment.TexasPokerVoicePrintService.deleteGroupRequest(this);
+      public com.texaspoker.moment.TexasPokerVoicePrintService.DeleteGroupRequest buildPartial() {
+        com.texaspoker.moment.TexasPokerVoicePrintService.DeleteGroupRequest result = new com.texaspoker.moment.TexasPokerVoicePrintService.DeleteGroupRequest(this);
         int from_bitField0_ = bitField0_;
         int to_bitField0_ = 0;
         if (((from_bitField0_ & 0x00000001) == 0x00000001)) {
@@ -8474,16 +8878,16 @@ public final class TexasPokerVoicePrintService {
       }
 
       public Builder mergeFrom(com.google.protobuf.Message other) {
-        if (other instanceof com.texaspoker.moment.TexasPokerVoicePrintService.deleteGroupRequest) {
-          return mergeFrom((com.texaspoker.moment.TexasPokerVoicePrintService.deleteGroupRequest)other);
+        if (other instanceof com.texaspoker.moment.TexasPokerVoicePrintService.DeleteGroupRequest) {
+          return mergeFrom((com.texaspoker.moment.TexasPokerVoicePrintService.DeleteGroupRequest)other);
         } else {
           super.mergeFrom(other);
           return this;
         }
       }
 
-      public Builder mergeFrom(com.texaspoker.moment.TexasPokerVoicePrintService.deleteGroupRequest other) {
-        if (other == com.texaspoker.moment.TexasPokerVoicePrintService.deleteGroupRequest.getDefaultInstance()) return this;
+      public Builder mergeFrom(com.texaspoker.moment.TexasPokerVoicePrintService.DeleteGroupRequest other) {
+        if (other == com.texaspoker.moment.TexasPokerVoicePrintService.DeleteGroupRequest.getDefaultInstance()) return this;
         if (other.hasRoomId()) {
           setRoomId(other.getRoomId());
         }
@@ -8503,11 +8907,11 @@ public final class TexasPokerVoicePrintService {
           com.google.protobuf.CodedInputStream input,
           com.google.protobuf.ExtensionRegistryLite extensionRegistry)
           throws java.io.IOException {
-        com.texaspoker.moment.TexasPokerVoicePrintService.deleteGroupRequest parsedMessage = null;
+        com.texaspoker.moment.TexasPokerVoicePrintService.DeleteGroupRequest parsedMessage = null;
         try {
           parsedMessage = PARSER.parsePartialFrom(input, extensionRegistry);
         } catch (com.google.protobuf.InvalidProtocolBufferException e) {
-          parsedMessage = (com.texaspoker.moment.TexasPokerVoicePrintService.deleteGroupRequest) e.getUnfinishedMessage();
+          parsedMessage = (com.texaspoker.moment.TexasPokerVoicePrintService.DeleteGroupRequest) e.getUnfinishedMessage();
           throw e;
         } finally {
           if (parsedMessage != null) {
@@ -8550,19 +8954,19 @@ public final class TexasPokerVoicePrintService {
         return this;
       }
 
-      // @@protoc_insertion_point(builder_scope:texaspoker.deleteGroupRequest)
+      // @@protoc_insertion_point(builder_scope:texaspoker.DeleteGroupRequest)
     }
 
     static {
-      defaultInstance = new deleteGroupRequest(true);
+      defaultInstance = new DeleteGroupRequest(true);
       defaultInstance.initFields();
     }
 
-    // @@protoc_insertion_point(class_scope:texaspoker.deleteGroupRequest)
+    // @@protoc_insertion_point(class_scope:texaspoker.DeleteGroupRequest)
   }
 
-  public interface deleteGroupResponseOrBuilder extends
-      // @@protoc_insertion_point(interface_extends:texaspoker.deleteGroupResponse)
+  public interface DeleteGroupResponseOrBuilder extends
+      // @@protoc_insertion_point(interface_extends:texaspoker.DeleteGroupResponse)
       com.google.protobuf.MessageOrBuilder {
 
     /**
@@ -8575,25 +8979,25 @@ public final class TexasPokerVoicePrintService {
     int getVErrCode();
   }
   /**
-   * Protobuf type {@code texaspoker.deleteGroupResponse}
+   * Protobuf type {@code texaspoker.DeleteGroupResponse}
    */
-  public static final class deleteGroupResponse extends
+  public static final class DeleteGroupResponse extends
       com.google.protobuf.GeneratedMessage implements
-      // @@protoc_insertion_point(message_implements:texaspoker.deleteGroupResponse)
-      deleteGroupResponseOrBuilder {
-    // Use deleteGroupResponse.newBuilder() to construct.
-    private deleteGroupResponse(com.google.protobuf.GeneratedMessage.Builder<?> builder) {
+      // @@protoc_insertion_point(message_implements:texaspoker.DeleteGroupResponse)
+      DeleteGroupResponseOrBuilder {
+    // Use DeleteGroupResponse.newBuilder() to construct.
+    private DeleteGroupResponse(com.google.protobuf.GeneratedMessage.Builder<?> builder) {
       super(builder);
       this.unknownFields = builder.getUnknownFields();
     }
-    private deleteGroupResponse(boolean noInit) { this.unknownFields = com.google.protobuf.UnknownFieldSet.getDefaultInstance(); }
+    private DeleteGroupResponse(boolean noInit) { this.unknownFields = com.google.protobuf.UnknownFieldSet.getDefaultInstance(); }
 
-    private static final deleteGroupResponse defaultInstance;
-    public static deleteGroupResponse getDefaultInstance() {
+    private static final DeleteGroupResponse defaultInstance;
+    public static DeleteGroupResponse getDefaultInstance() {
       return defaultInstance;
     }
 
-    public deleteGroupResponse getDefaultInstanceForType() {
+    public DeleteGroupResponse getDefaultInstanceForType() {
       return defaultInstance;
     }
 
@@ -8603,7 +9007,7 @@ public final class TexasPokerVoicePrintService {
         getUnknownFields() {
       return this.unknownFields;
     }
-    private deleteGroupResponse(
+    private DeleteGroupResponse(
         com.google.protobuf.CodedInputStream input,
         com.google.protobuf.ExtensionRegistryLite extensionRegistry)
         throws com.google.protobuf.InvalidProtocolBufferException {
@@ -8645,28 +9049,28 @@ public final class TexasPokerVoicePrintService {
     }
     public static final com.google.protobuf.Descriptors.Descriptor
         getDescriptor() {
-      return com.texaspoker.moment.TexasPokerVoicePrintService.internal_static_texaspoker_deleteGroupResponse_descriptor;
+      return com.texaspoker.moment.TexasPokerVoicePrintService.internal_static_texaspoker_DeleteGroupResponse_descriptor;
     }
 
     protected com.google.protobuf.GeneratedMessage.FieldAccessorTable
         internalGetFieldAccessorTable() {
-      return com.texaspoker.moment.TexasPokerVoicePrintService.internal_static_texaspoker_deleteGroupResponse_fieldAccessorTable
+      return com.texaspoker.moment.TexasPokerVoicePrintService.internal_static_texaspoker_DeleteGroupResponse_fieldAccessorTable
           .ensureFieldAccessorsInitialized(
-              com.texaspoker.moment.TexasPokerVoicePrintService.deleteGroupResponse.class, com.texaspoker.moment.TexasPokerVoicePrintService.deleteGroupResponse.Builder.class);
+              com.texaspoker.moment.TexasPokerVoicePrintService.DeleteGroupResponse.class, com.texaspoker.moment.TexasPokerVoicePrintService.DeleteGroupResponse.Builder.class);
     }
 
-    public static com.google.protobuf.Parser<deleteGroupResponse> PARSER =
-        new com.google.protobuf.AbstractParser<deleteGroupResponse>() {
-      public deleteGroupResponse parsePartialFrom(
+    public static com.google.protobuf.Parser<DeleteGroupResponse> PARSER =
+        new com.google.protobuf.AbstractParser<DeleteGroupResponse>() {
+      public DeleteGroupResponse parsePartialFrom(
           com.google.protobuf.CodedInputStream input,
           com.google.protobuf.ExtensionRegistryLite extensionRegistry)
           throws com.google.protobuf.InvalidProtocolBufferException {
-        return new deleteGroupResponse(input, extensionRegistry);
+        return new DeleteGroupResponse(input, extensionRegistry);
       }
     };
 
     @java.lang.Override
-    public com.google.protobuf.Parser<deleteGroupResponse> getParserForType() {
+    public com.google.protobuf.Parser<DeleteGroupResponse> getParserForType() {
       return PARSER;
     }
 
@@ -8734,53 +9138,53 @@ public final class TexasPokerVoicePrintService {
       return super.writeReplace();
     }
 
-    public static com.texaspoker.moment.TexasPokerVoicePrintService.deleteGroupResponse parseFrom(
+    public static com.texaspoker.moment.TexasPokerVoicePrintService.DeleteGroupResponse parseFrom(
         com.google.protobuf.ByteString data)
         throws com.google.protobuf.InvalidProtocolBufferException {
       return PARSER.parseFrom(data);
     }
-    public static com.texaspoker.moment.TexasPokerVoicePrintService.deleteGroupResponse parseFrom(
+    public static com.texaspoker.moment.TexasPokerVoicePrintService.DeleteGroupResponse parseFrom(
         com.google.protobuf.ByteString data,
         com.google.protobuf.ExtensionRegistryLite extensionRegistry)
         throws com.google.protobuf.InvalidProtocolBufferException {
       return PARSER.parseFrom(data, extensionRegistry);
     }
-    public static com.texaspoker.moment.TexasPokerVoicePrintService.deleteGroupResponse parseFrom(byte[] data)
+    public static com.texaspoker.moment.TexasPokerVoicePrintService.DeleteGroupResponse parseFrom(byte[] data)
         throws com.google.protobuf.InvalidProtocolBufferException {
       return PARSER.parseFrom(data);
     }
-    public static com.texaspoker.moment.TexasPokerVoicePrintService.deleteGroupResponse parseFrom(
+    public static com.texaspoker.moment.TexasPokerVoicePrintService.DeleteGroupResponse parseFrom(
         byte[] data,
         com.google.protobuf.ExtensionRegistryLite extensionRegistry)
         throws com.google.protobuf.InvalidProtocolBufferException {
       return PARSER.parseFrom(data, extensionRegistry);
     }
-    public static com.texaspoker.moment.TexasPokerVoicePrintService.deleteGroupResponse parseFrom(java.io.InputStream input)
+    public static com.texaspoker.moment.TexasPokerVoicePrintService.DeleteGroupResponse parseFrom(java.io.InputStream input)
         throws java.io.IOException {
       return PARSER.parseFrom(input);
     }
-    public static com.texaspoker.moment.TexasPokerVoicePrintService.deleteGroupResponse parseFrom(
+    public static com.texaspoker.moment.TexasPokerVoicePrintService.DeleteGroupResponse parseFrom(
         java.io.InputStream input,
         com.google.protobuf.ExtensionRegistryLite extensionRegistry)
         throws java.io.IOException {
       return PARSER.parseFrom(input, extensionRegistry);
     }
-    public static com.texaspoker.moment.TexasPokerVoicePrintService.deleteGroupResponse parseDelimitedFrom(java.io.InputStream input)
+    public static com.texaspoker.moment.TexasPokerVoicePrintService.DeleteGroupResponse parseDelimitedFrom(java.io.InputStream input)
         throws java.io.IOException {
       return PARSER.parseDelimitedFrom(input);
     }
-    public static com.texaspoker.moment.TexasPokerVoicePrintService.deleteGroupResponse parseDelimitedFrom(
+    public static com.texaspoker.moment.TexasPokerVoicePrintService.DeleteGroupResponse parseDelimitedFrom(
         java.io.InputStream input,
         com.google.protobuf.ExtensionRegistryLite extensionRegistry)
         throws java.io.IOException {
       return PARSER.parseDelimitedFrom(input, extensionRegistry);
     }
-    public static com.texaspoker.moment.TexasPokerVoicePrintService.deleteGroupResponse parseFrom(
+    public static com.texaspoker.moment.TexasPokerVoicePrintService.DeleteGroupResponse parseFrom(
         com.google.protobuf.CodedInputStream input)
         throws java.io.IOException {
       return PARSER.parseFrom(input);
     }
-    public static com.texaspoker.moment.TexasPokerVoicePrintService.deleteGroupResponse parseFrom(
+    public static com.texaspoker.moment.TexasPokerVoicePrintService.DeleteGroupResponse parseFrom(
         com.google.protobuf.CodedInputStream input,
         com.google.protobuf.ExtensionRegistryLite extensionRegistry)
         throws java.io.IOException {
@@ -8789,7 +9193,7 @@ public final class TexasPokerVoicePrintService {
 
     public static Builder newBuilder() { return Builder.create(); }
     public Builder newBuilderForType() { return newBuilder(); }
-    public static Builder newBuilder(com.texaspoker.moment.TexasPokerVoicePrintService.deleteGroupResponse prototype) {
+    public static Builder newBuilder(com.texaspoker.moment.TexasPokerVoicePrintService.DeleteGroupResponse prototype) {
       return newBuilder().mergeFrom(prototype);
     }
     public Builder toBuilder() { return newBuilder(this); }
@@ -8801,25 +9205,25 @@ public final class TexasPokerVoicePrintService {
       return builder;
     }
     /**
-     * Protobuf type {@code texaspoker.deleteGroupResponse}
+     * Protobuf type {@code texaspoker.DeleteGroupResponse}
      */
     public static final class Builder extends
         com.google.protobuf.GeneratedMessage.Builder<Builder> implements
-        // @@protoc_insertion_point(builder_implements:texaspoker.deleteGroupResponse)
-        com.texaspoker.moment.TexasPokerVoicePrintService.deleteGroupResponseOrBuilder {
+        // @@protoc_insertion_point(builder_implements:texaspoker.DeleteGroupResponse)
+        com.texaspoker.moment.TexasPokerVoicePrintService.DeleteGroupResponseOrBuilder {
       public static final com.google.protobuf.Descriptors.Descriptor
           getDescriptor() {
-        return com.texaspoker.moment.TexasPokerVoicePrintService.internal_static_texaspoker_deleteGroupResponse_descriptor;
+        return com.texaspoker.moment.TexasPokerVoicePrintService.internal_static_texaspoker_DeleteGroupResponse_descriptor;
       }
 
       protected com.google.protobuf.GeneratedMessage.FieldAccessorTable
           internalGetFieldAccessorTable() {
-        return com.texaspoker.moment.TexasPokerVoicePrintService.internal_static_texaspoker_deleteGroupResponse_fieldAccessorTable
+        return com.texaspoker.moment.TexasPokerVoicePrintService.internal_static_texaspoker_DeleteGroupResponse_fieldAccessorTable
             .ensureFieldAccessorsInitialized(
-                com.texaspoker.moment.TexasPokerVoicePrintService.deleteGroupResponse.class, com.texaspoker.moment.TexasPokerVoicePrintService.deleteGroupResponse.Builder.class);
+                com.texaspoker.moment.TexasPokerVoicePrintService.DeleteGroupResponse.class, com.texaspoker.moment.TexasPokerVoicePrintService.DeleteGroupResponse.Builder.class);
       }
 
-      // Construct using com.texaspoker.moment.TexasPokerVoicePrintService.deleteGroupResponse.newBuilder()
+      // Construct using com.texaspoker.moment.TexasPokerVoicePrintService.DeleteGroupResponse.newBuilder()
       private Builder() {
         maybeForceBuilderInitialization();
       }
@@ -8850,23 +9254,23 @@ public final class TexasPokerVoicePrintService {
 
       public com.google.protobuf.Descriptors.Descriptor
           getDescriptorForType() {
-        return com.texaspoker.moment.TexasPokerVoicePrintService.internal_static_texaspoker_deleteGroupResponse_descriptor;
+        return com.texaspoker.moment.TexasPokerVoicePrintService.internal_static_texaspoker_DeleteGroupResponse_descriptor;
       }
 
-      public com.texaspoker.moment.TexasPokerVoicePrintService.deleteGroupResponse getDefaultInstanceForType() {
-        return com.texaspoker.moment.TexasPokerVoicePrintService.deleteGroupResponse.getDefaultInstance();
+      public com.texaspoker.moment.TexasPokerVoicePrintService.DeleteGroupResponse getDefaultInstanceForType() {
+        return com.texaspoker.moment.TexasPokerVoicePrintService.DeleteGroupResponse.getDefaultInstance();
       }
 
-      public com.texaspoker.moment.TexasPokerVoicePrintService.deleteGroupResponse build() {
-        com.texaspoker.moment.TexasPokerVoicePrintService.deleteGroupResponse result = buildPartial();
+      public com.texaspoker.moment.TexasPokerVoicePrintService.DeleteGroupResponse build() {
+        com.texaspoker.moment.TexasPokerVoicePrintService.DeleteGroupResponse result = buildPartial();
         if (!result.isInitialized()) {
           throw newUninitializedMessageException(result);
         }
         return result;
       }
 
-      public com.texaspoker.moment.TexasPokerVoicePrintService.deleteGroupResponse buildPartial() {
-        com.texaspoker.moment.TexasPokerVoicePrintService.deleteGroupResponse result = new com.texaspoker.moment.TexasPokerVoicePrintService.deleteGroupResponse(this);
+      public com.texaspoker.moment.TexasPokerVoicePrintService.DeleteGroupResponse buildPartial() {
+        com.texaspoker.moment.TexasPokerVoicePrintService.DeleteGroupResponse result = new com.texaspoker.moment.TexasPokerVoicePrintService.DeleteGroupResponse(this);
         int from_bitField0_ = bitField0_;
         int to_bitField0_ = 0;
         if (((from_bitField0_ & 0x00000001) == 0x00000001)) {
@@ -8879,16 +9283,16 @@ public final class TexasPokerVoicePrintService {
       }
 
       public Builder mergeFrom(com.google.protobuf.Message other) {
-        if (other instanceof com.texaspoker.moment.TexasPokerVoicePrintService.deleteGroupResponse) {
-          return mergeFrom((com.texaspoker.moment.TexasPokerVoicePrintService.deleteGroupResponse)other);
+        if (other instanceof com.texaspoker.moment.TexasPokerVoicePrintService.DeleteGroupResponse) {
+          return mergeFrom((com.texaspoker.moment.TexasPokerVoicePrintService.DeleteGroupResponse)other);
         } else {
           super.mergeFrom(other);
           return this;
         }
       }
 
-      public Builder mergeFrom(com.texaspoker.moment.TexasPokerVoicePrintService.deleteGroupResponse other) {
-        if (other == com.texaspoker.moment.TexasPokerVoicePrintService.deleteGroupResponse.getDefaultInstance()) return this;
+      public Builder mergeFrom(com.texaspoker.moment.TexasPokerVoicePrintService.DeleteGroupResponse other) {
+        if (other == com.texaspoker.moment.TexasPokerVoicePrintService.DeleteGroupResponse.getDefaultInstance()) return this;
         if (other.hasVErrCode()) {
           setVErrCode(other.getVErrCode());
         }
@@ -8908,11 +9312,11 @@ public final class TexasPokerVoicePrintService {
           com.google.protobuf.CodedInputStream input,
           com.google.protobuf.ExtensionRegistryLite extensionRegistry)
           throws java.io.IOException {
-        com.texaspoker.moment.TexasPokerVoicePrintService.deleteGroupResponse parsedMessage = null;
+        com.texaspoker.moment.TexasPokerVoicePrintService.DeleteGroupResponse parsedMessage = null;
         try {
           parsedMessage = PARSER.parsePartialFrom(input, extensionRegistry);
         } catch (com.google.protobuf.InvalidProtocolBufferException e) {
-          parsedMessage = (com.texaspoker.moment.TexasPokerVoicePrintService.deleteGroupResponse) e.getUnfinishedMessage();
+          parsedMessage = (com.texaspoker.moment.TexasPokerVoicePrintService.DeleteGroupResponse) e.getUnfinishedMessage();
           throw e;
         } finally {
           if (parsedMessage != null) {
@@ -8955,19 +9359,19 @@ public final class TexasPokerVoicePrintService {
         return this;
       }
 
-      // @@protoc_insertion_point(builder_scope:texaspoker.deleteGroupResponse)
+      // @@protoc_insertion_point(builder_scope:texaspoker.DeleteGroupResponse)
     }
 
     static {
-      defaultInstance = new deleteGroupResponse(true);
+      defaultInstance = new DeleteGroupResponse(true);
       defaultInstance.initFields();
     }
 
-    // @@protoc_insertion_point(class_scope:texaspoker.deleteGroupResponse)
+    // @@protoc_insertion_point(class_scope:texaspoker.DeleteGroupResponse)
   }
 
-  public interface addUserToGroupRequestOrBuilder extends
-      // @@protoc_insertion_point(interface_extends:texaspoker.addUserToGroupRequest)
+  public interface AddUserToGroupRequestOrBuilder extends
+      // @@protoc_insertion_point(interface_extends:texaspoker.AddUserToGroupRequest)
       com.google.protobuf.MessageOrBuilder {
 
     /**
@@ -8989,29 +9393,29 @@ public final class TexasPokerVoicePrintService {
     long getUuid();
   }
   /**
-   * Protobuf type {@code texaspoker.addUserToGroupRequest}
+   * Protobuf type {@code texaspoker.AddUserToGroupRequest}
    *
    * <pre>
    *用户进组
    * </pre>
    */
-  public static final class addUserToGroupRequest extends
+  public static final class AddUserToGroupRequest extends
       com.google.protobuf.GeneratedMessage implements
-      // @@protoc_insertion_point(message_implements:texaspoker.addUserToGroupRequest)
-      addUserToGroupRequestOrBuilder {
-    // Use addUserToGroupRequest.newBuilder() to construct.
-    private addUserToGroupRequest(com.google.protobuf.GeneratedMessage.Builder<?> builder) {
+      // @@protoc_insertion_point(message_implements:texaspoker.AddUserToGroupRequest)
+      AddUserToGroupRequestOrBuilder {
+    // Use AddUserToGroupRequest.newBuilder() to construct.
+    private AddUserToGroupRequest(com.google.protobuf.GeneratedMessage.Builder<?> builder) {
       super(builder);
       this.unknownFields = builder.getUnknownFields();
     }
-    private addUserToGroupRequest(boolean noInit) { this.unknownFields = com.google.protobuf.UnknownFieldSet.getDefaultInstance(); }
+    private AddUserToGroupRequest(boolean noInit) { this.unknownFields = com.google.protobuf.UnknownFieldSet.getDefaultInstance(); }
 
-    private static final addUserToGroupRequest defaultInstance;
-    public static addUserToGroupRequest getDefaultInstance() {
+    private static final AddUserToGroupRequest defaultInstance;
+    public static AddUserToGroupRequest getDefaultInstance() {
       return defaultInstance;
     }
 
-    public addUserToGroupRequest getDefaultInstanceForType() {
+    public AddUserToGroupRequest getDefaultInstanceForType() {
       return defaultInstance;
     }
 
@@ -9021,7 +9425,7 @@ public final class TexasPokerVoicePrintService {
         getUnknownFields() {
       return this.unknownFields;
     }
-    private addUserToGroupRequest(
+    private AddUserToGroupRequest(
         com.google.protobuf.CodedInputStream input,
         com.google.protobuf.ExtensionRegistryLite extensionRegistry)
         throws com.google.protobuf.InvalidProtocolBufferException {
@@ -9068,28 +9472,28 @@ public final class TexasPokerVoicePrintService {
     }
     public static final com.google.protobuf.Descriptors.Descriptor
         getDescriptor() {
-      return com.texaspoker.moment.TexasPokerVoicePrintService.internal_static_texaspoker_addUserToGroupRequest_descriptor;
+      return com.texaspoker.moment.TexasPokerVoicePrintService.internal_static_texaspoker_AddUserToGroupRequest_descriptor;
     }
 
     protected com.google.protobuf.GeneratedMessage.FieldAccessorTable
         internalGetFieldAccessorTable() {
-      return com.texaspoker.moment.TexasPokerVoicePrintService.internal_static_texaspoker_addUserToGroupRequest_fieldAccessorTable
+      return com.texaspoker.moment.TexasPokerVoicePrintService.internal_static_texaspoker_AddUserToGroupRequest_fieldAccessorTable
           .ensureFieldAccessorsInitialized(
-              com.texaspoker.moment.TexasPokerVoicePrintService.addUserToGroupRequest.class, com.texaspoker.moment.TexasPokerVoicePrintService.addUserToGroupRequest.Builder.class);
+              com.texaspoker.moment.TexasPokerVoicePrintService.AddUserToGroupRequest.class, com.texaspoker.moment.TexasPokerVoicePrintService.AddUserToGroupRequest.Builder.class);
     }
 
-    public static com.google.protobuf.Parser<addUserToGroupRequest> PARSER =
-        new com.google.protobuf.AbstractParser<addUserToGroupRequest>() {
-      public addUserToGroupRequest parsePartialFrom(
+    public static com.google.protobuf.Parser<AddUserToGroupRequest> PARSER =
+        new com.google.protobuf.AbstractParser<AddUserToGroupRequest>() {
+      public AddUserToGroupRequest parsePartialFrom(
           com.google.protobuf.CodedInputStream input,
           com.google.protobuf.ExtensionRegistryLite extensionRegistry)
           throws com.google.protobuf.InvalidProtocolBufferException {
-        return new addUserToGroupRequest(input, extensionRegistry);
+        return new AddUserToGroupRequest(input, extensionRegistry);
       }
     };
 
     @java.lang.Override
-    public com.google.protobuf.Parser<addUserToGroupRequest> getParserForType() {
+    public com.google.protobuf.Parser<AddUserToGroupRequest> getParserForType() {
       return PARSER;
     }
 
@@ -9184,53 +9588,53 @@ public final class TexasPokerVoicePrintService {
       return super.writeReplace();
     }
 
-    public static com.texaspoker.moment.TexasPokerVoicePrintService.addUserToGroupRequest parseFrom(
+    public static com.texaspoker.moment.TexasPokerVoicePrintService.AddUserToGroupRequest parseFrom(
         com.google.protobuf.ByteString data)
         throws com.google.protobuf.InvalidProtocolBufferException {
       return PARSER.parseFrom(data);
     }
-    public static com.texaspoker.moment.TexasPokerVoicePrintService.addUserToGroupRequest parseFrom(
+    public static com.texaspoker.moment.TexasPokerVoicePrintService.AddUserToGroupRequest parseFrom(
         com.google.protobuf.ByteString data,
         com.google.protobuf.ExtensionRegistryLite extensionRegistry)
         throws com.google.protobuf.InvalidProtocolBufferException {
       return PARSER.parseFrom(data, extensionRegistry);
     }
-    public static com.texaspoker.moment.TexasPokerVoicePrintService.addUserToGroupRequest parseFrom(byte[] data)
+    public static com.texaspoker.moment.TexasPokerVoicePrintService.AddUserToGroupRequest parseFrom(byte[] data)
         throws com.google.protobuf.InvalidProtocolBufferException {
       return PARSER.parseFrom(data);
     }
-    public static com.texaspoker.moment.TexasPokerVoicePrintService.addUserToGroupRequest parseFrom(
+    public static com.texaspoker.moment.TexasPokerVoicePrintService.AddUserToGroupRequest parseFrom(
         byte[] data,
         com.google.protobuf.ExtensionRegistryLite extensionRegistry)
         throws com.google.protobuf.InvalidProtocolBufferException {
       return PARSER.parseFrom(data, extensionRegistry);
     }
-    public static com.texaspoker.moment.TexasPokerVoicePrintService.addUserToGroupRequest parseFrom(java.io.InputStream input)
+    public static com.texaspoker.moment.TexasPokerVoicePrintService.AddUserToGroupRequest parseFrom(java.io.InputStream input)
         throws java.io.IOException {
       return PARSER.parseFrom(input);
     }
-    public static com.texaspoker.moment.TexasPokerVoicePrintService.addUserToGroupRequest parseFrom(
+    public static com.texaspoker.moment.TexasPokerVoicePrintService.AddUserToGroupRequest parseFrom(
         java.io.InputStream input,
         com.google.protobuf.ExtensionRegistryLite extensionRegistry)
         throws java.io.IOException {
       return PARSER.parseFrom(input, extensionRegistry);
     }
-    public static com.texaspoker.moment.TexasPokerVoicePrintService.addUserToGroupRequest parseDelimitedFrom(java.io.InputStream input)
+    public static com.texaspoker.moment.TexasPokerVoicePrintService.AddUserToGroupRequest parseDelimitedFrom(java.io.InputStream input)
         throws java.io.IOException {
       return PARSER.parseDelimitedFrom(input);
     }
-    public static com.texaspoker.moment.TexasPokerVoicePrintService.addUserToGroupRequest parseDelimitedFrom(
+    public static com.texaspoker.moment.TexasPokerVoicePrintService.AddUserToGroupRequest parseDelimitedFrom(
         java.io.InputStream input,
         com.google.protobuf.ExtensionRegistryLite extensionRegistry)
         throws java.io.IOException {
       return PARSER.parseDelimitedFrom(input, extensionRegistry);
     }
-    public static com.texaspoker.moment.TexasPokerVoicePrintService.addUserToGroupRequest parseFrom(
+    public static com.texaspoker.moment.TexasPokerVoicePrintService.AddUserToGroupRequest parseFrom(
         com.google.protobuf.CodedInputStream input)
         throws java.io.IOException {
       return PARSER.parseFrom(input);
     }
-    public static com.texaspoker.moment.TexasPokerVoicePrintService.addUserToGroupRequest parseFrom(
+    public static com.texaspoker.moment.TexasPokerVoicePrintService.AddUserToGroupRequest parseFrom(
         com.google.protobuf.CodedInputStream input,
         com.google.protobuf.ExtensionRegistryLite extensionRegistry)
         throws java.io.IOException {
@@ -9239,7 +9643,7 @@ public final class TexasPokerVoicePrintService {
 
     public static Builder newBuilder() { return Builder.create(); }
     public Builder newBuilderForType() { return newBuilder(); }
-    public static Builder newBuilder(com.texaspoker.moment.TexasPokerVoicePrintService.addUserToGroupRequest prototype) {
+    public static Builder newBuilder(com.texaspoker.moment.TexasPokerVoicePrintService.AddUserToGroupRequest prototype) {
       return newBuilder().mergeFrom(prototype);
     }
     public Builder toBuilder() { return newBuilder(this); }
@@ -9251,7 +9655,7 @@ public final class TexasPokerVoicePrintService {
       return builder;
     }
     /**
-     * Protobuf type {@code texaspoker.addUserToGroupRequest}
+     * Protobuf type {@code texaspoker.AddUserToGroupRequest}
      *
      * <pre>
      *用户进组
@@ -9259,21 +9663,21 @@ public final class TexasPokerVoicePrintService {
      */
     public static final class Builder extends
         com.google.protobuf.GeneratedMessage.Builder<Builder> implements
-        // @@protoc_insertion_point(builder_implements:texaspoker.addUserToGroupRequest)
-        com.texaspoker.moment.TexasPokerVoicePrintService.addUserToGroupRequestOrBuilder {
+        // @@protoc_insertion_point(builder_implements:texaspoker.AddUserToGroupRequest)
+        com.texaspoker.moment.TexasPokerVoicePrintService.AddUserToGroupRequestOrBuilder {
       public static final com.google.protobuf.Descriptors.Descriptor
           getDescriptor() {
-        return com.texaspoker.moment.TexasPokerVoicePrintService.internal_static_texaspoker_addUserToGroupRequest_descriptor;
+        return com.texaspoker.moment.TexasPokerVoicePrintService.internal_static_texaspoker_AddUserToGroupRequest_descriptor;
       }
 
       protected com.google.protobuf.GeneratedMessage.FieldAccessorTable
           internalGetFieldAccessorTable() {
-        return com.texaspoker.moment.TexasPokerVoicePrintService.internal_static_texaspoker_addUserToGroupRequest_fieldAccessorTable
+        return com.texaspoker.moment.TexasPokerVoicePrintService.internal_static_texaspoker_AddUserToGroupRequest_fieldAccessorTable
             .ensureFieldAccessorsInitialized(
-                com.texaspoker.moment.TexasPokerVoicePrintService.addUserToGroupRequest.class, com.texaspoker.moment.TexasPokerVoicePrintService.addUserToGroupRequest.Builder.class);
+                com.texaspoker.moment.TexasPokerVoicePrintService.AddUserToGroupRequest.class, com.texaspoker.moment.TexasPokerVoicePrintService.AddUserToGroupRequest.Builder.class);
       }
 
-      // Construct using com.texaspoker.moment.TexasPokerVoicePrintService.addUserToGroupRequest.newBuilder()
+      // Construct using com.texaspoker.moment.TexasPokerVoicePrintService.AddUserToGroupRequest.newBuilder()
       private Builder() {
         maybeForceBuilderInitialization();
       }
@@ -9306,23 +9710,23 @@ public final class TexasPokerVoicePrintService {
 
       public com.google.protobuf.Descriptors.Descriptor
           getDescriptorForType() {
-        return com.texaspoker.moment.TexasPokerVoicePrintService.internal_static_texaspoker_addUserToGroupRequest_descriptor;
+        return com.texaspoker.moment.TexasPokerVoicePrintService.internal_static_texaspoker_AddUserToGroupRequest_descriptor;
       }
 
-      public com.texaspoker.moment.TexasPokerVoicePrintService.addUserToGroupRequest getDefaultInstanceForType() {
-        return com.texaspoker.moment.TexasPokerVoicePrintService.addUserToGroupRequest.getDefaultInstance();
+      public com.texaspoker.moment.TexasPokerVoicePrintService.AddUserToGroupRequest getDefaultInstanceForType() {
+        return com.texaspoker.moment.TexasPokerVoicePrintService.AddUserToGroupRequest.getDefaultInstance();
       }
 
-      public com.texaspoker.moment.TexasPokerVoicePrintService.addUserToGroupRequest build() {
-        com.texaspoker.moment.TexasPokerVoicePrintService.addUserToGroupRequest result = buildPartial();
+      public com.texaspoker.moment.TexasPokerVoicePrintService.AddUserToGroupRequest build() {
+        com.texaspoker.moment.TexasPokerVoicePrintService.AddUserToGroupRequest result = buildPartial();
         if (!result.isInitialized()) {
           throw newUninitializedMessageException(result);
         }
         return result;
       }
 
-      public com.texaspoker.moment.TexasPokerVoicePrintService.addUserToGroupRequest buildPartial() {
-        com.texaspoker.moment.TexasPokerVoicePrintService.addUserToGroupRequest result = new com.texaspoker.moment.TexasPokerVoicePrintService.addUserToGroupRequest(this);
+      public com.texaspoker.moment.TexasPokerVoicePrintService.AddUserToGroupRequest buildPartial() {
+        com.texaspoker.moment.TexasPokerVoicePrintService.AddUserToGroupRequest result = new com.texaspoker.moment.TexasPokerVoicePrintService.AddUserToGroupRequest(this);
         int from_bitField0_ = bitField0_;
         int to_bitField0_ = 0;
         if (((from_bitField0_ & 0x00000001) == 0x00000001)) {
@@ -9339,16 +9743,16 @@ public final class TexasPokerVoicePrintService {
       }
 
       public Builder mergeFrom(com.google.protobuf.Message other) {
-        if (other instanceof com.texaspoker.moment.TexasPokerVoicePrintService.addUserToGroupRequest) {
-          return mergeFrom((com.texaspoker.moment.TexasPokerVoicePrintService.addUserToGroupRequest)other);
+        if (other instanceof com.texaspoker.moment.TexasPokerVoicePrintService.AddUserToGroupRequest) {
+          return mergeFrom((com.texaspoker.moment.TexasPokerVoicePrintService.AddUserToGroupRequest)other);
         } else {
           super.mergeFrom(other);
           return this;
         }
       }
 
-      public Builder mergeFrom(com.texaspoker.moment.TexasPokerVoicePrintService.addUserToGroupRequest other) {
-        if (other == com.texaspoker.moment.TexasPokerVoicePrintService.addUserToGroupRequest.getDefaultInstance()) return this;
+      public Builder mergeFrom(com.texaspoker.moment.TexasPokerVoicePrintService.AddUserToGroupRequest other) {
+        if (other == com.texaspoker.moment.TexasPokerVoicePrintService.AddUserToGroupRequest.getDefaultInstance()) return this;
         if (other.hasRoomId()) {
           setRoomId(other.getRoomId());
         }
@@ -9375,11 +9779,11 @@ public final class TexasPokerVoicePrintService {
           com.google.protobuf.CodedInputStream input,
           com.google.protobuf.ExtensionRegistryLite extensionRegistry)
           throws java.io.IOException {
-        com.texaspoker.moment.TexasPokerVoicePrintService.addUserToGroupRequest parsedMessage = null;
+        com.texaspoker.moment.TexasPokerVoicePrintService.AddUserToGroupRequest parsedMessage = null;
         try {
           parsedMessage = PARSER.parsePartialFrom(input, extensionRegistry);
         } catch (com.google.protobuf.InvalidProtocolBufferException e) {
-          parsedMessage = (com.texaspoker.moment.TexasPokerVoicePrintService.addUserToGroupRequest) e.getUnfinishedMessage();
+          parsedMessage = (com.texaspoker.moment.TexasPokerVoicePrintService.AddUserToGroupRequest) e.getUnfinishedMessage();
           throw e;
         } finally {
           if (parsedMessage != null) {
@@ -9454,19 +9858,19 @@ public final class TexasPokerVoicePrintService {
         return this;
       }
 
-      // @@protoc_insertion_point(builder_scope:texaspoker.addUserToGroupRequest)
+      // @@protoc_insertion_point(builder_scope:texaspoker.AddUserToGroupRequest)
     }
 
     static {
-      defaultInstance = new addUserToGroupRequest(true);
+      defaultInstance = new AddUserToGroupRequest(true);
       defaultInstance.initFields();
     }
 
-    // @@protoc_insertion_point(class_scope:texaspoker.addUserToGroupRequest)
+    // @@protoc_insertion_point(class_scope:texaspoker.AddUserToGroupRequest)
   }
 
-  public interface addUserToGroupResponseOrBuilder extends
-      // @@protoc_insertion_point(interface_extends:texaspoker.addUserToGroupResponse)
+  public interface AddUserToGroupResponseOrBuilder extends
+      // @@protoc_insertion_point(interface_extends:texaspoker.AddUserToGroupResponse)
       com.google.protobuf.MessageOrBuilder {
 
     /**
@@ -9479,25 +9883,25 @@ public final class TexasPokerVoicePrintService {
     int getVErrCode();
   }
   /**
-   * Protobuf type {@code texaspoker.addUserToGroupResponse}
+   * Protobuf type {@code texaspoker.AddUserToGroupResponse}
    */
-  public static final class addUserToGroupResponse extends
+  public static final class AddUserToGroupResponse extends
       com.google.protobuf.GeneratedMessage implements
-      // @@protoc_insertion_point(message_implements:texaspoker.addUserToGroupResponse)
-      addUserToGroupResponseOrBuilder {
-    // Use addUserToGroupResponse.newBuilder() to construct.
-    private addUserToGroupResponse(com.google.protobuf.GeneratedMessage.Builder<?> builder) {
+      // @@protoc_insertion_point(message_implements:texaspoker.AddUserToGroupResponse)
+      AddUserToGroupResponseOrBuilder {
+    // Use AddUserToGroupResponse.newBuilder() to construct.
+    private AddUserToGroupResponse(com.google.protobuf.GeneratedMessage.Builder<?> builder) {
       super(builder);
       this.unknownFields = builder.getUnknownFields();
     }
-    private addUserToGroupResponse(boolean noInit) { this.unknownFields = com.google.protobuf.UnknownFieldSet.getDefaultInstance(); }
+    private AddUserToGroupResponse(boolean noInit) { this.unknownFields = com.google.protobuf.UnknownFieldSet.getDefaultInstance(); }
 
-    private static final addUserToGroupResponse defaultInstance;
-    public static addUserToGroupResponse getDefaultInstance() {
+    private static final AddUserToGroupResponse defaultInstance;
+    public static AddUserToGroupResponse getDefaultInstance() {
       return defaultInstance;
     }
 
-    public addUserToGroupResponse getDefaultInstanceForType() {
+    public AddUserToGroupResponse getDefaultInstanceForType() {
       return defaultInstance;
     }
 
@@ -9507,7 +9911,7 @@ public final class TexasPokerVoicePrintService {
         getUnknownFields() {
       return this.unknownFields;
     }
-    private addUserToGroupResponse(
+    private AddUserToGroupResponse(
         com.google.protobuf.CodedInputStream input,
         com.google.protobuf.ExtensionRegistryLite extensionRegistry)
         throws com.google.protobuf.InvalidProtocolBufferException {
@@ -9549,28 +9953,28 @@ public final class TexasPokerVoicePrintService {
     }
     public static final com.google.protobuf.Descriptors.Descriptor
         getDescriptor() {
-      return com.texaspoker.moment.TexasPokerVoicePrintService.internal_static_texaspoker_addUserToGroupResponse_descriptor;
+      return com.texaspoker.moment.TexasPokerVoicePrintService.internal_static_texaspoker_AddUserToGroupResponse_descriptor;
     }
 
     protected com.google.protobuf.GeneratedMessage.FieldAccessorTable
         internalGetFieldAccessorTable() {
-      return com.texaspoker.moment.TexasPokerVoicePrintService.internal_static_texaspoker_addUserToGroupResponse_fieldAccessorTable
+      return com.texaspoker.moment.TexasPokerVoicePrintService.internal_static_texaspoker_AddUserToGroupResponse_fieldAccessorTable
           .ensureFieldAccessorsInitialized(
-              com.texaspoker.moment.TexasPokerVoicePrintService.addUserToGroupResponse.class, com.texaspoker.moment.TexasPokerVoicePrintService.addUserToGroupResponse.Builder.class);
+              com.texaspoker.moment.TexasPokerVoicePrintService.AddUserToGroupResponse.class, com.texaspoker.moment.TexasPokerVoicePrintService.AddUserToGroupResponse.Builder.class);
     }
 
-    public static com.google.protobuf.Parser<addUserToGroupResponse> PARSER =
-        new com.google.protobuf.AbstractParser<addUserToGroupResponse>() {
-      public addUserToGroupResponse parsePartialFrom(
+    public static com.google.protobuf.Parser<AddUserToGroupResponse> PARSER =
+        new com.google.protobuf.AbstractParser<AddUserToGroupResponse>() {
+      public AddUserToGroupResponse parsePartialFrom(
           com.google.protobuf.CodedInputStream input,
           com.google.protobuf.ExtensionRegistryLite extensionRegistry)
           throws com.google.protobuf.InvalidProtocolBufferException {
-        return new addUserToGroupResponse(input, extensionRegistry);
+        return new AddUserToGroupResponse(input, extensionRegistry);
       }
     };
 
     @java.lang.Override
-    public com.google.protobuf.Parser<addUserToGroupResponse> getParserForType() {
+    public com.google.protobuf.Parser<AddUserToGroupResponse> getParserForType() {
       return PARSER;
     }
 
@@ -9638,53 +10042,53 @@ public final class TexasPokerVoicePrintService {
       return super.writeReplace();
     }
 
-    public static com.texaspoker.moment.TexasPokerVoicePrintService.addUserToGroupResponse parseFrom(
+    public static com.texaspoker.moment.TexasPokerVoicePrintService.AddUserToGroupResponse parseFrom(
         com.google.protobuf.ByteString data)
         throws com.google.protobuf.InvalidProtocolBufferException {
       return PARSER.parseFrom(data);
     }
-    public static com.texaspoker.moment.TexasPokerVoicePrintService.addUserToGroupResponse parseFrom(
+    public static com.texaspoker.moment.TexasPokerVoicePrintService.AddUserToGroupResponse parseFrom(
         com.google.protobuf.ByteString data,
         com.google.protobuf.ExtensionRegistryLite extensionRegistry)
         throws com.google.protobuf.InvalidProtocolBufferException {
       return PARSER.parseFrom(data, extensionRegistry);
     }
-    public static com.texaspoker.moment.TexasPokerVoicePrintService.addUserToGroupResponse parseFrom(byte[] data)
+    public static com.texaspoker.moment.TexasPokerVoicePrintService.AddUserToGroupResponse parseFrom(byte[] data)
         throws com.google.protobuf.InvalidProtocolBufferException {
       return PARSER.parseFrom(data);
     }
-    public static com.texaspoker.moment.TexasPokerVoicePrintService.addUserToGroupResponse parseFrom(
+    public static com.texaspoker.moment.TexasPokerVoicePrintService.AddUserToGroupResponse parseFrom(
         byte[] data,
         com.google.protobuf.ExtensionRegistryLite extensionRegistry)
         throws com.google.protobuf.InvalidProtocolBufferException {
       return PARSER.parseFrom(data, extensionRegistry);
     }
-    public static com.texaspoker.moment.TexasPokerVoicePrintService.addUserToGroupResponse parseFrom(java.io.InputStream input)
+    public static com.texaspoker.moment.TexasPokerVoicePrintService.AddUserToGroupResponse parseFrom(java.io.InputStream input)
         throws java.io.IOException {
       return PARSER.parseFrom(input);
     }
-    public static com.texaspoker.moment.TexasPokerVoicePrintService.addUserToGroupResponse parseFrom(
+    public static com.texaspoker.moment.TexasPokerVoicePrintService.AddUserToGroupResponse parseFrom(
         java.io.InputStream input,
         com.google.protobuf.ExtensionRegistryLite extensionRegistry)
         throws java.io.IOException {
       return PARSER.parseFrom(input, extensionRegistry);
     }
-    public static com.texaspoker.moment.TexasPokerVoicePrintService.addUserToGroupResponse parseDelimitedFrom(java.io.InputStream input)
+    public static com.texaspoker.moment.TexasPokerVoicePrintService.AddUserToGroupResponse parseDelimitedFrom(java.io.InputStream input)
         throws java.io.IOException {
       return PARSER.parseDelimitedFrom(input);
     }
-    public static com.texaspoker.moment.TexasPokerVoicePrintService.addUserToGroupResponse parseDelimitedFrom(
+    public static com.texaspoker.moment.TexasPokerVoicePrintService.AddUserToGroupResponse parseDelimitedFrom(
         java.io.InputStream input,
         com.google.protobuf.ExtensionRegistryLite extensionRegistry)
         throws java.io.IOException {
       return PARSER.parseDelimitedFrom(input, extensionRegistry);
     }
-    public static com.texaspoker.moment.TexasPokerVoicePrintService.addUserToGroupResponse parseFrom(
+    public static com.texaspoker.moment.TexasPokerVoicePrintService.AddUserToGroupResponse parseFrom(
         com.google.protobuf.CodedInputStream input)
         throws java.io.IOException {
       return PARSER.parseFrom(input);
     }
-    public static com.texaspoker.moment.TexasPokerVoicePrintService.addUserToGroupResponse parseFrom(
+    public static com.texaspoker.moment.TexasPokerVoicePrintService.AddUserToGroupResponse parseFrom(
         com.google.protobuf.CodedInputStream input,
         com.google.protobuf.ExtensionRegistryLite extensionRegistry)
         throws java.io.IOException {
@@ -9693,7 +10097,7 @@ public final class TexasPokerVoicePrintService {
 
     public static Builder newBuilder() { return Builder.create(); }
     public Builder newBuilderForType() { return newBuilder(); }
-    public static Builder newBuilder(com.texaspoker.moment.TexasPokerVoicePrintService.addUserToGroupResponse prototype) {
+    public static Builder newBuilder(com.texaspoker.moment.TexasPokerVoicePrintService.AddUserToGroupResponse prototype) {
       return newBuilder().mergeFrom(prototype);
     }
     public Builder toBuilder() { return newBuilder(this); }
@@ -9705,25 +10109,25 @@ public final class TexasPokerVoicePrintService {
       return builder;
     }
     /**
-     * Protobuf type {@code texaspoker.addUserToGroupResponse}
+     * Protobuf type {@code texaspoker.AddUserToGroupResponse}
      */
     public static final class Builder extends
         com.google.protobuf.GeneratedMessage.Builder<Builder> implements
-        // @@protoc_insertion_point(builder_implements:texaspoker.addUserToGroupResponse)
-        com.texaspoker.moment.TexasPokerVoicePrintService.addUserToGroupResponseOrBuilder {
+        // @@protoc_insertion_point(builder_implements:texaspoker.AddUserToGroupResponse)
+        com.texaspoker.moment.TexasPokerVoicePrintService.AddUserToGroupResponseOrBuilder {
       public static final com.google.protobuf.Descriptors.Descriptor
           getDescriptor() {
-        return com.texaspoker.moment.TexasPokerVoicePrintService.internal_static_texaspoker_addUserToGroupResponse_descriptor;
+        return com.texaspoker.moment.TexasPokerVoicePrintService.internal_static_texaspoker_AddUserToGroupResponse_descriptor;
       }
 
       protected com.google.protobuf.GeneratedMessage.FieldAccessorTable
           internalGetFieldAccessorTable() {
-        return com.texaspoker.moment.TexasPokerVoicePrintService.internal_static_texaspoker_addUserToGroupResponse_fieldAccessorTable
+        return com.texaspoker.moment.TexasPokerVoicePrintService.internal_static_texaspoker_AddUserToGroupResponse_fieldAccessorTable
             .ensureFieldAccessorsInitialized(
-                com.texaspoker.moment.TexasPokerVoicePrintService.addUserToGroupResponse.class, com.texaspoker.moment.TexasPokerVoicePrintService.addUserToGroupResponse.Builder.class);
+                com.texaspoker.moment.TexasPokerVoicePrintService.AddUserToGroupResponse.class, com.texaspoker.moment.TexasPokerVoicePrintService.AddUserToGroupResponse.Builder.class);
       }
 
-      // Construct using com.texaspoker.moment.TexasPokerVoicePrintService.addUserToGroupResponse.newBuilder()
+      // Construct using com.texaspoker.moment.TexasPokerVoicePrintService.AddUserToGroupResponse.newBuilder()
       private Builder() {
         maybeForceBuilderInitialization();
       }
@@ -9754,23 +10158,23 @@ public final class TexasPokerVoicePrintService {
 
       public com.google.protobuf.Descriptors.Descriptor
           getDescriptorForType() {
-        return com.texaspoker.moment.TexasPokerVoicePrintService.internal_static_texaspoker_addUserToGroupResponse_descriptor;
+        return com.texaspoker.moment.TexasPokerVoicePrintService.internal_static_texaspoker_AddUserToGroupResponse_descriptor;
       }
 
-      public com.texaspoker.moment.TexasPokerVoicePrintService.addUserToGroupResponse getDefaultInstanceForType() {
-        return com.texaspoker.moment.TexasPokerVoicePrintService.addUserToGroupResponse.getDefaultInstance();
+      public com.texaspoker.moment.TexasPokerVoicePrintService.AddUserToGroupResponse getDefaultInstanceForType() {
+        return com.texaspoker.moment.TexasPokerVoicePrintService.AddUserToGroupResponse.getDefaultInstance();
       }
 
-      public com.texaspoker.moment.TexasPokerVoicePrintService.addUserToGroupResponse build() {
-        com.texaspoker.moment.TexasPokerVoicePrintService.addUserToGroupResponse result = buildPartial();
+      public com.texaspoker.moment.TexasPokerVoicePrintService.AddUserToGroupResponse build() {
+        com.texaspoker.moment.TexasPokerVoicePrintService.AddUserToGroupResponse result = buildPartial();
         if (!result.isInitialized()) {
           throw newUninitializedMessageException(result);
         }
         return result;
       }
 
-      public com.texaspoker.moment.TexasPokerVoicePrintService.addUserToGroupResponse buildPartial() {
-        com.texaspoker.moment.TexasPokerVoicePrintService.addUserToGroupResponse result = new com.texaspoker.moment.TexasPokerVoicePrintService.addUserToGroupResponse(this);
+      public com.texaspoker.moment.TexasPokerVoicePrintService.AddUserToGroupResponse buildPartial() {
+        com.texaspoker.moment.TexasPokerVoicePrintService.AddUserToGroupResponse result = new com.texaspoker.moment.TexasPokerVoicePrintService.AddUserToGroupResponse(this);
         int from_bitField0_ = bitField0_;
         int to_bitField0_ = 0;
         if (((from_bitField0_ & 0x00000001) == 0x00000001)) {
@@ -9783,16 +10187,16 @@ public final class TexasPokerVoicePrintService {
       }
 
       public Builder mergeFrom(com.google.protobuf.Message other) {
-        if (other instanceof com.texaspoker.moment.TexasPokerVoicePrintService.addUserToGroupResponse) {
-          return mergeFrom((com.texaspoker.moment.TexasPokerVoicePrintService.addUserToGroupResponse)other);
+        if (other instanceof com.texaspoker.moment.TexasPokerVoicePrintService.AddUserToGroupResponse) {
+          return mergeFrom((com.texaspoker.moment.TexasPokerVoicePrintService.AddUserToGroupResponse)other);
         } else {
           super.mergeFrom(other);
           return this;
         }
       }
 
-      public Builder mergeFrom(com.texaspoker.moment.TexasPokerVoicePrintService.addUserToGroupResponse other) {
-        if (other == com.texaspoker.moment.TexasPokerVoicePrintService.addUserToGroupResponse.getDefaultInstance()) return this;
+      public Builder mergeFrom(com.texaspoker.moment.TexasPokerVoicePrintService.AddUserToGroupResponse other) {
+        if (other == com.texaspoker.moment.TexasPokerVoicePrintService.AddUserToGroupResponse.getDefaultInstance()) return this;
         if (other.hasVErrCode()) {
           setVErrCode(other.getVErrCode());
         }
@@ -9812,11 +10216,11 @@ public final class TexasPokerVoicePrintService {
           com.google.protobuf.CodedInputStream input,
           com.google.protobuf.ExtensionRegistryLite extensionRegistry)
           throws java.io.IOException {
-        com.texaspoker.moment.TexasPokerVoicePrintService.addUserToGroupResponse parsedMessage = null;
+        com.texaspoker.moment.TexasPokerVoicePrintService.AddUserToGroupResponse parsedMessage = null;
         try {
           parsedMessage = PARSER.parsePartialFrom(input, extensionRegistry);
         } catch (com.google.protobuf.InvalidProtocolBufferException e) {
-          parsedMessage = (com.texaspoker.moment.TexasPokerVoicePrintService.addUserToGroupResponse) e.getUnfinishedMessage();
+          parsedMessage = (com.texaspoker.moment.TexasPokerVoicePrintService.AddUserToGroupResponse) e.getUnfinishedMessage();
           throw e;
         } finally {
           if (parsedMessage != null) {
@@ -9859,19 +10263,19 @@ public final class TexasPokerVoicePrintService {
         return this;
       }
 
-      // @@protoc_insertion_point(builder_scope:texaspoker.addUserToGroupResponse)
+      // @@protoc_insertion_point(builder_scope:texaspoker.AddUserToGroupResponse)
     }
 
     static {
-      defaultInstance = new addUserToGroupResponse(true);
+      defaultInstance = new AddUserToGroupResponse(true);
       defaultInstance.initFields();
     }
 
-    // @@protoc_insertion_point(class_scope:texaspoker.addUserToGroupResponse)
+    // @@protoc_insertion_point(class_scope:texaspoker.AddUserToGroupResponse)
   }
 
-  public interface removeUserFromGroupRequestOrBuilder extends
-      // @@protoc_insertion_point(interface_extends:texaspoker.removeUserFromGroupRequest)
+  public interface RemoveUserFromGroupRequestOrBuilder extends
+      // @@protoc_insertion_point(interface_extends:texaspoker.RemoveUserFromGroupRequest)
       com.google.protobuf.MessageOrBuilder {
 
     /**
@@ -9893,29 +10297,29 @@ public final class TexasPokerVoicePrintService {
     long getUuid();
   }
   /**
-   * Protobuf type {@code texaspoker.removeUserFromGroupRequest}
+   * Protobuf type {@code texaspoker.RemoveUserFromGroupRequest}
    *
    * <pre>
    *用户出组
    * </pre>
    */
-  public static final class removeUserFromGroupRequest extends
+  public static final class RemoveUserFromGroupRequest extends
       com.google.protobuf.GeneratedMessage implements
-      // @@protoc_insertion_point(message_implements:texaspoker.removeUserFromGroupRequest)
-      removeUserFromGroupRequestOrBuilder {
-    // Use removeUserFromGroupRequest.newBuilder() to construct.
-    private removeUserFromGroupRequest(com.google.protobuf.GeneratedMessage.Builder<?> builder) {
+      // @@protoc_insertion_point(message_implements:texaspoker.RemoveUserFromGroupRequest)
+      RemoveUserFromGroupRequestOrBuilder {
+    // Use RemoveUserFromGroupRequest.newBuilder() to construct.
+    private RemoveUserFromGroupRequest(com.google.protobuf.GeneratedMessage.Builder<?> builder) {
       super(builder);
       this.unknownFields = builder.getUnknownFields();
     }
-    private removeUserFromGroupRequest(boolean noInit) { this.unknownFields = com.google.protobuf.UnknownFieldSet.getDefaultInstance(); }
+    private RemoveUserFromGroupRequest(boolean noInit) { this.unknownFields = com.google.protobuf.UnknownFieldSet.getDefaultInstance(); }
 
-    private static final removeUserFromGroupRequest defaultInstance;
-    public static removeUserFromGroupRequest getDefaultInstance() {
+    private static final RemoveUserFromGroupRequest defaultInstance;
+    public static RemoveUserFromGroupRequest getDefaultInstance() {
       return defaultInstance;
     }
 
-    public removeUserFromGroupRequest getDefaultInstanceForType() {
+    public RemoveUserFromGroupRequest getDefaultInstanceForType() {
       return defaultInstance;
     }
 
@@ -9925,7 +10329,7 @@ public final class TexasPokerVoicePrintService {
         getUnknownFields() {
       return this.unknownFields;
     }
-    private removeUserFromGroupRequest(
+    private RemoveUserFromGroupRequest(
         com.google.protobuf.CodedInputStream input,
         com.google.protobuf.ExtensionRegistryLite extensionRegistry)
         throws com.google.protobuf.InvalidProtocolBufferException {
@@ -9972,28 +10376,28 @@ public final class TexasPokerVoicePrintService {
     }
     public static final com.google.protobuf.Descriptors.Descriptor
         getDescriptor() {
-      return com.texaspoker.moment.TexasPokerVoicePrintService.internal_static_texaspoker_removeUserFromGroupRequest_descriptor;
+      return com.texaspoker.moment.TexasPokerVoicePrintService.internal_static_texaspoker_RemoveUserFromGroupRequest_descriptor;
     }
 
     protected com.google.protobuf.GeneratedMessage.FieldAccessorTable
         internalGetFieldAccessorTable() {
-      return com.texaspoker.moment.TexasPokerVoicePrintService.internal_static_texaspoker_removeUserFromGroupRequest_fieldAccessorTable
+      return com.texaspoker.moment.TexasPokerVoicePrintService.internal_static_texaspoker_RemoveUserFromGroupRequest_fieldAccessorTable
           .ensureFieldAccessorsInitialized(
-              com.texaspoker.moment.TexasPokerVoicePrintService.removeUserFromGroupRequest.class, com.texaspoker.moment.TexasPokerVoicePrintService.removeUserFromGroupRequest.Builder.class);
+              com.texaspoker.moment.TexasPokerVoicePrintService.RemoveUserFromGroupRequest.class, com.texaspoker.moment.TexasPokerVoicePrintService.RemoveUserFromGroupRequest.Builder.class);
     }
 
-    public static com.google.protobuf.Parser<removeUserFromGroupRequest> PARSER =
-        new com.google.protobuf.AbstractParser<removeUserFromGroupRequest>() {
-      public removeUserFromGroupRequest parsePartialFrom(
+    public static com.google.protobuf.Parser<RemoveUserFromGroupRequest> PARSER =
+        new com.google.protobuf.AbstractParser<RemoveUserFromGroupRequest>() {
+      public RemoveUserFromGroupRequest parsePartialFrom(
           com.google.protobuf.CodedInputStream input,
           com.google.protobuf.ExtensionRegistryLite extensionRegistry)
           throws com.google.protobuf.InvalidProtocolBufferException {
-        return new removeUserFromGroupRequest(input, extensionRegistry);
+        return new RemoveUserFromGroupRequest(input, extensionRegistry);
       }
     };
 
     @java.lang.Override
-    public com.google.protobuf.Parser<removeUserFromGroupRequest> getParserForType() {
+    public com.google.protobuf.Parser<RemoveUserFromGroupRequest> getParserForType() {
       return PARSER;
     }
 
@@ -10088,53 +10492,53 @@ public final class TexasPokerVoicePrintService {
       return super.writeReplace();
     }
 
-    public static com.texaspoker.moment.TexasPokerVoicePrintService.removeUserFromGroupRequest parseFrom(
+    public static com.texaspoker.moment.TexasPokerVoicePrintService.RemoveUserFromGroupRequest parseFrom(
         com.google.protobuf.ByteString data)
         throws com.google.protobuf.InvalidProtocolBufferException {
       return PARSER.parseFrom(data);
     }
-    public static com.texaspoker.moment.TexasPokerVoicePrintService.removeUserFromGroupRequest parseFrom(
+    public static com.texaspoker.moment.TexasPokerVoicePrintService.RemoveUserFromGroupRequest parseFrom(
         com.google.protobuf.ByteString data,
         com.google.protobuf.ExtensionRegistryLite extensionRegistry)
         throws com.google.protobuf.InvalidProtocolBufferException {
       return PARSER.parseFrom(data, extensionRegistry);
     }
-    public static com.texaspoker.moment.TexasPokerVoicePrintService.removeUserFromGroupRequest parseFrom(byte[] data)
+    public static com.texaspoker.moment.TexasPokerVoicePrintService.RemoveUserFromGroupRequest parseFrom(byte[] data)
         throws com.google.protobuf.InvalidProtocolBufferException {
       return PARSER.parseFrom(data);
     }
-    public static com.texaspoker.moment.TexasPokerVoicePrintService.removeUserFromGroupRequest parseFrom(
+    public static com.texaspoker.moment.TexasPokerVoicePrintService.RemoveUserFromGroupRequest parseFrom(
         byte[] data,
         com.google.protobuf.ExtensionRegistryLite extensionRegistry)
         throws com.google.protobuf.InvalidProtocolBufferException {
       return PARSER.parseFrom(data, extensionRegistry);
     }
-    public static com.texaspoker.moment.TexasPokerVoicePrintService.removeUserFromGroupRequest parseFrom(java.io.InputStream input)
+    public static com.texaspoker.moment.TexasPokerVoicePrintService.RemoveUserFromGroupRequest parseFrom(java.io.InputStream input)
         throws java.io.IOException {
       return PARSER.parseFrom(input);
     }
-    public static com.texaspoker.moment.TexasPokerVoicePrintService.removeUserFromGroupRequest parseFrom(
+    public static com.texaspoker.moment.TexasPokerVoicePrintService.RemoveUserFromGroupRequest parseFrom(
         java.io.InputStream input,
         com.google.protobuf.ExtensionRegistryLite extensionRegistry)
         throws java.io.IOException {
       return PARSER.parseFrom(input, extensionRegistry);
     }
-    public static com.texaspoker.moment.TexasPokerVoicePrintService.removeUserFromGroupRequest parseDelimitedFrom(java.io.InputStream input)
+    public static com.texaspoker.moment.TexasPokerVoicePrintService.RemoveUserFromGroupRequest parseDelimitedFrom(java.io.InputStream input)
         throws java.io.IOException {
       return PARSER.parseDelimitedFrom(input);
     }
-    public static com.texaspoker.moment.TexasPokerVoicePrintService.removeUserFromGroupRequest parseDelimitedFrom(
+    public static com.texaspoker.moment.TexasPokerVoicePrintService.RemoveUserFromGroupRequest parseDelimitedFrom(
         java.io.InputStream input,
         com.google.protobuf.ExtensionRegistryLite extensionRegistry)
         throws java.io.IOException {
       return PARSER.parseDelimitedFrom(input, extensionRegistry);
     }
-    public static com.texaspoker.moment.TexasPokerVoicePrintService.removeUserFromGroupRequest parseFrom(
+    public static com.texaspoker.moment.TexasPokerVoicePrintService.RemoveUserFromGroupRequest parseFrom(
         com.google.protobuf.CodedInputStream input)
         throws java.io.IOException {
       return PARSER.parseFrom(input);
     }
-    public static com.texaspoker.moment.TexasPokerVoicePrintService.removeUserFromGroupRequest parseFrom(
+    public static com.texaspoker.moment.TexasPokerVoicePrintService.RemoveUserFromGroupRequest parseFrom(
         com.google.protobuf.CodedInputStream input,
         com.google.protobuf.ExtensionRegistryLite extensionRegistry)
         throws java.io.IOException {
@@ -10143,7 +10547,7 @@ public final class TexasPokerVoicePrintService {
 
     public static Builder newBuilder() { return Builder.create(); }
     public Builder newBuilderForType() { return newBuilder(); }
-    public static Builder newBuilder(com.texaspoker.moment.TexasPokerVoicePrintService.removeUserFromGroupRequest prototype) {
+    public static Builder newBuilder(com.texaspoker.moment.TexasPokerVoicePrintService.RemoveUserFromGroupRequest prototype) {
       return newBuilder().mergeFrom(prototype);
     }
     public Builder toBuilder() { return newBuilder(this); }
@@ -10155,7 +10559,7 @@ public final class TexasPokerVoicePrintService {
       return builder;
     }
     /**
-     * Protobuf type {@code texaspoker.removeUserFromGroupRequest}
+     * Protobuf type {@code texaspoker.RemoveUserFromGroupRequest}
      *
      * <pre>
      *用户出组
@@ -10163,21 +10567,21 @@ public final class TexasPokerVoicePrintService {
      */
     public static final class Builder extends
         com.google.protobuf.GeneratedMessage.Builder<Builder> implements
-        // @@protoc_insertion_point(builder_implements:texaspoker.removeUserFromGroupRequest)
-        com.texaspoker.moment.TexasPokerVoicePrintService.removeUserFromGroupRequestOrBuilder {
+        // @@protoc_insertion_point(builder_implements:texaspoker.RemoveUserFromGroupRequest)
+        com.texaspoker.moment.TexasPokerVoicePrintService.RemoveUserFromGroupRequestOrBuilder {
       public static final com.google.protobuf.Descriptors.Descriptor
           getDescriptor() {
-        return com.texaspoker.moment.TexasPokerVoicePrintService.internal_static_texaspoker_removeUserFromGroupRequest_descriptor;
+        return com.texaspoker.moment.TexasPokerVoicePrintService.internal_static_texaspoker_RemoveUserFromGroupRequest_descriptor;
       }
 
       protected com.google.protobuf.GeneratedMessage.FieldAccessorTable
           internalGetFieldAccessorTable() {
-        return com.texaspoker.moment.TexasPokerVoicePrintService.internal_static_texaspoker_removeUserFromGroupRequest_fieldAccessorTable
+        return com.texaspoker.moment.TexasPokerVoicePrintService.internal_static_texaspoker_RemoveUserFromGroupRequest_fieldAccessorTable
             .ensureFieldAccessorsInitialized(
-                com.texaspoker.moment.TexasPokerVoicePrintService.removeUserFromGroupRequest.class, com.texaspoker.moment.TexasPokerVoicePrintService.removeUserFromGroupRequest.Builder.class);
+                com.texaspoker.moment.TexasPokerVoicePrintService.RemoveUserFromGroupRequest.class, com.texaspoker.moment.TexasPokerVoicePrintService.RemoveUserFromGroupRequest.Builder.class);
       }
 
-      // Construct using com.texaspoker.moment.TexasPokerVoicePrintService.removeUserFromGroupRequest.newBuilder()
+      // Construct using com.texaspoker.moment.TexasPokerVoicePrintService.RemoveUserFromGroupRequest.newBuilder()
       private Builder() {
         maybeForceBuilderInitialization();
       }
@@ -10210,23 +10614,23 @@ public final class TexasPokerVoicePrintService {
 
       public com.google.protobuf.Descriptors.Descriptor
           getDescriptorForType() {
-        return com.texaspoker.moment.TexasPokerVoicePrintService.internal_static_texaspoker_removeUserFromGroupRequest_descriptor;
+        return com.texaspoker.moment.TexasPokerVoicePrintService.internal_static_texaspoker_RemoveUserFromGroupRequest_descriptor;
       }
 
-      public com.texaspoker.moment.TexasPokerVoicePrintService.removeUserFromGroupRequest getDefaultInstanceForType() {
-        return com.texaspoker.moment.TexasPokerVoicePrintService.removeUserFromGroupRequest.getDefaultInstance();
+      public com.texaspoker.moment.TexasPokerVoicePrintService.RemoveUserFromGroupRequest getDefaultInstanceForType() {
+        return com.texaspoker.moment.TexasPokerVoicePrintService.RemoveUserFromGroupRequest.getDefaultInstance();
       }
 
-      public com.texaspoker.moment.TexasPokerVoicePrintService.removeUserFromGroupRequest build() {
-        com.texaspoker.moment.TexasPokerVoicePrintService.removeUserFromGroupRequest result = buildPartial();
+      public com.texaspoker.moment.TexasPokerVoicePrintService.RemoveUserFromGroupRequest build() {
+        com.texaspoker.moment.TexasPokerVoicePrintService.RemoveUserFromGroupRequest result = buildPartial();
         if (!result.isInitialized()) {
           throw newUninitializedMessageException(result);
         }
         return result;
       }
 
-      public com.texaspoker.moment.TexasPokerVoicePrintService.removeUserFromGroupRequest buildPartial() {
-        com.texaspoker.moment.TexasPokerVoicePrintService.removeUserFromGroupRequest result = new com.texaspoker.moment.TexasPokerVoicePrintService.removeUserFromGroupRequest(this);
+      public com.texaspoker.moment.TexasPokerVoicePrintService.RemoveUserFromGroupRequest buildPartial() {
+        com.texaspoker.moment.TexasPokerVoicePrintService.RemoveUserFromGroupRequest result = new com.texaspoker.moment.TexasPokerVoicePrintService.RemoveUserFromGroupRequest(this);
         int from_bitField0_ = bitField0_;
         int to_bitField0_ = 0;
         if (((from_bitField0_ & 0x00000001) == 0x00000001)) {
@@ -10243,16 +10647,16 @@ public final class TexasPokerVoicePrintService {
       }
 
       public Builder mergeFrom(com.google.protobuf.Message other) {
-        if (other instanceof com.texaspoker.moment.TexasPokerVoicePrintService.removeUserFromGroupRequest) {
-          return mergeFrom((com.texaspoker.moment.TexasPokerVoicePrintService.removeUserFromGroupRequest)other);
+        if (other instanceof com.texaspoker.moment.TexasPokerVoicePrintService.RemoveUserFromGroupRequest) {
+          return mergeFrom((com.texaspoker.moment.TexasPokerVoicePrintService.RemoveUserFromGroupRequest)other);
         } else {
           super.mergeFrom(other);
           return this;
         }
       }
 
-      public Builder mergeFrom(com.texaspoker.moment.TexasPokerVoicePrintService.removeUserFromGroupRequest other) {
-        if (other == com.texaspoker.moment.TexasPokerVoicePrintService.removeUserFromGroupRequest.getDefaultInstance()) return this;
+      public Builder mergeFrom(com.texaspoker.moment.TexasPokerVoicePrintService.RemoveUserFromGroupRequest other) {
+        if (other == com.texaspoker.moment.TexasPokerVoicePrintService.RemoveUserFromGroupRequest.getDefaultInstance()) return this;
         if (other.hasRoomId()) {
           setRoomId(other.getRoomId());
         }
@@ -10279,11 +10683,11 @@ public final class TexasPokerVoicePrintService {
           com.google.protobuf.CodedInputStream input,
           com.google.protobuf.ExtensionRegistryLite extensionRegistry)
           throws java.io.IOException {
-        com.texaspoker.moment.TexasPokerVoicePrintService.removeUserFromGroupRequest parsedMessage = null;
+        com.texaspoker.moment.TexasPokerVoicePrintService.RemoveUserFromGroupRequest parsedMessage = null;
         try {
           parsedMessage = PARSER.parsePartialFrom(input, extensionRegistry);
         } catch (com.google.protobuf.InvalidProtocolBufferException e) {
-          parsedMessage = (com.texaspoker.moment.TexasPokerVoicePrintService.removeUserFromGroupRequest) e.getUnfinishedMessage();
+          parsedMessage = (com.texaspoker.moment.TexasPokerVoicePrintService.RemoveUserFromGroupRequest) e.getUnfinishedMessage();
           throw e;
         } finally {
           if (parsedMessage != null) {
@@ -10358,19 +10762,19 @@ public final class TexasPokerVoicePrintService {
         return this;
       }
 
-      // @@protoc_insertion_point(builder_scope:texaspoker.removeUserFromGroupRequest)
+      // @@protoc_insertion_point(builder_scope:texaspoker.RemoveUserFromGroupRequest)
     }
 
     static {
-      defaultInstance = new removeUserFromGroupRequest(true);
+      defaultInstance = new RemoveUserFromGroupRequest(true);
       defaultInstance.initFields();
     }
 
-    // @@protoc_insertion_point(class_scope:texaspoker.removeUserFromGroupRequest)
+    // @@protoc_insertion_point(class_scope:texaspoker.RemoveUserFromGroupRequest)
   }
 
-  public interface removeUserFromGroupResponseOrBuilder extends
-      // @@protoc_insertion_point(interface_extends:texaspoker.removeUserFromGroupResponse)
+  public interface RemoveUserFromGroupResponseOrBuilder extends
+      // @@protoc_insertion_point(interface_extends:texaspoker.RemoveUserFromGroupResponse)
       com.google.protobuf.MessageOrBuilder {
 
     /**
@@ -10383,25 +10787,25 @@ public final class TexasPokerVoicePrintService {
     int getVErrCode();
   }
   /**
-   * Protobuf type {@code texaspoker.removeUserFromGroupResponse}
+   * Protobuf type {@code texaspoker.RemoveUserFromGroupResponse}
    */
-  public static final class removeUserFromGroupResponse extends
+  public static final class RemoveUserFromGroupResponse extends
       com.google.protobuf.GeneratedMessage implements
-      // @@protoc_insertion_point(message_implements:texaspoker.removeUserFromGroupResponse)
-      removeUserFromGroupResponseOrBuilder {
-    // Use removeUserFromGroupResponse.newBuilder() to construct.
-    private removeUserFromGroupResponse(com.google.protobuf.GeneratedMessage.Builder<?> builder) {
+      // @@protoc_insertion_point(message_implements:texaspoker.RemoveUserFromGroupResponse)
+      RemoveUserFromGroupResponseOrBuilder {
+    // Use RemoveUserFromGroupResponse.newBuilder() to construct.
+    private RemoveUserFromGroupResponse(com.google.protobuf.GeneratedMessage.Builder<?> builder) {
       super(builder);
       this.unknownFields = builder.getUnknownFields();
     }
-    private removeUserFromGroupResponse(boolean noInit) { this.unknownFields = com.google.protobuf.UnknownFieldSet.getDefaultInstance(); }
+    private RemoveUserFromGroupResponse(boolean noInit) { this.unknownFields = com.google.protobuf.UnknownFieldSet.getDefaultInstance(); }
 
-    private static final removeUserFromGroupResponse defaultInstance;
-    public static removeUserFromGroupResponse getDefaultInstance() {
+    private static final RemoveUserFromGroupResponse defaultInstance;
+    public static RemoveUserFromGroupResponse getDefaultInstance() {
       return defaultInstance;
     }
 
-    public removeUserFromGroupResponse getDefaultInstanceForType() {
+    public RemoveUserFromGroupResponse getDefaultInstanceForType() {
       return defaultInstance;
     }
 
@@ -10411,7 +10815,7 @@ public final class TexasPokerVoicePrintService {
         getUnknownFields() {
       return this.unknownFields;
     }
-    private removeUserFromGroupResponse(
+    private RemoveUserFromGroupResponse(
         com.google.protobuf.CodedInputStream input,
         com.google.protobuf.ExtensionRegistryLite extensionRegistry)
         throws com.google.protobuf.InvalidProtocolBufferException {
@@ -10453,28 +10857,28 @@ public final class TexasPokerVoicePrintService {
     }
     public static final com.google.protobuf.Descriptors.Descriptor
         getDescriptor() {
-      return com.texaspoker.moment.TexasPokerVoicePrintService.internal_static_texaspoker_removeUserFromGroupResponse_descriptor;
+      return com.texaspoker.moment.TexasPokerVoicePrintService.internal_static_texaspoker_RemoveUserFromGroupResponse_descriptor;
     }
 
     protected com.google.protobuf.GeneratedMessage.FieldAccessorTable
         internalGetFieldAccessorTable() {
-      return com.texaspoker.moment.TexasPokerVoicePrintService.internal_static_texaspoker_removeUserFromGroupResponse_fieldAccessorTable
+      return com.texaspoker.moment.TexasPokerVoicePrintService.internal_static_texaspoker_RemoveUserFromGroupResponse_fieldAccessorTable
           .ensureFieldAccessorsInitialized(
-              com.texaspoker.moment.TexasPokerVoicePrintService.removeUserFromGroupResponse.class, com.texaspoker.moment.TexasPokerVoicePrintService.removeUserFromGroupResponse.Builder.class);
+              com.texaspoker.moment.TexasPokerVoicePrintService.RemoveUserFromGroupResponse.class, com.texaspoker.moment.TexasPokerVoicePrintService.RemoveUserFromGroupResponse.Builder.class);
     }
 
-    public static com.google.protobuf.Parser<removeUserFromGroupResponse> PARSER =
-        new com.google.protobuf.AbstractParser<removeUserFromGroupResponse>() {
-      public removeUserFromGroupResponse parsePartialFrom(
+    public static com.google.protobuf.Parser<RemoveUserFromGroupResponse> PARSER =
+        new com.google.protobuf.AbstractParser<RemoveUserFromGroupResponse>() {
+      public RemoveUserFromGroupResponse parsePartialFrom(
           com.google.protobuf.CodedInputStream input,
           com.google.protobuf.ExtensionRegistryLite extensionRegistry)
           throws com.google.protobuf.InvalidProtocolBufferException {
-        return new removeUserFromGroupResponse(input, extensionRegistry);
+        return new RemoveUserFromGroupResponse(input, extensionRegistry);
       }
     };
 
     @java.lang.Override
-    public com.google.protobuf.Parser<removeUserFromGroupResponse> getParserForType() {
+    public com.google.protobuf.Parser<RemoveUserFromGroupResponse> getParserForType() {
       return PARSER;
     }
 
@@ -10542,53 +10946,53 @@ public final class TexasPokerVoicePrintService {
       return super.writeReplace();
     }
 
-    public static com.texaspoker.moment.TexasPokerVoicePrintService.removeUserFromGroupResponse parseFrom(
+    public static com.texaspoker.moment.TexasPokerVoicePrintService.RemoveUserFromGroupResponse parseFrom(
         com.google.protobuf.ByteString data)
         throws com.google.protobuf.InvalidProtocolBufferException {
       return PARSER.parseFrom(data);
     }
-    public static com.texaspoker.moment.TexasPokerVoicePrintService.removeUserFromGroupResponse parseFrom(
+    public static com.texaspoker.moment.TexasPokerVoicePrintService.RemoveUserFromGroupResponse parseFrom(
         com.google.protobuf.ByteString data,
         com.google.protobuf.ExtensionRegistryLite extensionRegistry)
         throws com.google.protobuf.InvalidProtocolBufferException {
       return PARSER.parseFrom(data, extensionRegistry);
     }
-    public static com.texaspoker.moment.TexasPokerVoicePrintService.removeUserFromGroupResponse parseFrom(byte[] data)
+    public static com.texaspoker.moment.TexasPokerVoicePrintService.RemoveUserFromGroupResponse parseFrom(byte[] data)
         throws com.google.protobuf.InvalidProtocolBufferException {
       return PARSER.parseFrom(data);
     }
-    public static com.texaspoker.moment.TexasPokerVoicePrintService.removeUserFromGroupResponse parseFrom(
+    public static com.texaspoker.moment.TexasPokerVoicePrintService.RemoveUserFromGroupResponse parseFrom(
         byte[] data,
         com.google.protobuf.ExtensionRegistryLite extensionRegistry)
         throws com.google.protobuf.InvalidProtocolBufferException {
       return PARSER.parseFrom(data, extensionRegistry);
     }
-    public static com.texaspoker.moment.TexasPokerVoicePrintService.removeUserFromGroupResponse parseFrom(java.io.InputStream input)
+    public static com.texaspoker.moment.TexasPokerVoicePrintService.RemoveUserFromGroupResponse parseFrom(java.io.InputStream input)
         throws java.io.IOException {
       return PARSER.parseFrom(input);
     }
-    public static com.texaspoker.moment.TexasPokerVoicePrintService.removeUserFromGroupResponse parseFrom(
+    public static com.texaspoker.moment.TexasPokerVoicePrintService.RemoveUserFromGroupResponse parseFrom(
         java.io.InputStream input,
         com.google.protobuf.ExtensionRegistryLite extensionRegistry)
         throws java.io.IOException {
       return PARSER.parseFrom(input, extensionRegistry);
     }
-    public static com.texaspoker.moment.TexasPokerVoicePrintService.removeUserFromGroupResponse parseDelimitedFrom(java.io.InputStream input)
+    public static com.texaspoker.moment.TexasPokerVoicePrintService.RemoveUserFromGroupResponse parseDelimitedFrom(java.io.InputStream input)
         throws java.io.IOException {
       return PARSER.parseDelimitedFrom(input);
     }
-    public static com.texaspoker.moment.TexasPokerVoicePrintService.removeUserFromGroupResponse parseDelimitedFrom(
+    public static com.texaspoker.moment.TexasPokerVoicePrintService.RemoveUserFromGroupResponse parseDelimitedFrom(
         java.io.InputStream input,
         com.google.protobuf.ExtensionRegistryLite extensionRegistry)
         throws java.io.IOException {
       return PARSER.parseDelimitedFrom(input, extensionRegistry);
     }
-    public static com.texaspoker.moment.TexasPokerVoicePrintService.removeUserFromGroupResponse parseFrom(
+    public static com.texaspoker.moment.TexasPokerVoicePrintService.RemoveUserFromGroupResponse parseFrom(
         com.google.protobuf.CodedInputStream input)
         throws java.io.IOException {
       return PARSER.parseFrom(input);
     }
-    public static com.texaspoker.moment.TexasPokerVoicePrintService.removeUserFromGroupResponse parseFrom(
+    public static com.texaspoker.moment.TexasPokerVoicePrintService.RemoveUserFromGroupResponse parseFrom(
         com.google.protobuf.CodedInputStream input,
         com.google.protobuf.ExtensionRegistryLite extensionRegistry)
         throws java.io.IOException {
@@ -10597,7 +11001,7 @@ public final class TexasPokerVoicePrintService {
 
     public static Builder newBuilder() { return Builder.create(); }
     public Builder newBuilderForType() { return newBuilder(); }
-    public static Builder newBuilder(com.texaspoker.moment.TexasPokerVoicePrintService.removeUserFromGroupResponse prototype) {
+    public static Builder newBuilder(com.texaspoker.moment.TexasPokerVoicePrintService.RemoveUserFromGroupResponse prototype) {
       return newBuilder().mergeFrom(prototype);
     }
     public Builder toBuilder() { return newBuilder(this); }
@@ -10609,25 +11013,25 @@ public final class TexasPokerVoicePrintService {
       return builder;
     }
     /**
-     * Protobuf type {@code texaspoker.removeUserFromGroupResponse}
+     * Protobuf type {@code texaspoker.RemoveUserFromGroupResponse}
      */
     public static final class Builder extends
         com.google.protobuf.GeneratedMessage.Builder<Builder> implements
-        // @@protoc_insertion_point(builder_implements:texaspoker.removeUserFromGroupResponse)
-        com.texaspoker.moment.TexasPokerVoicePrintService.removeUserFromGroupResponseOrBuilder {
+        // @@protoc_insertion_point(builder_implements:texaspoker.RemoveUserFromGroupResponse)
+        com.texaspoker.moment.TexasPokerVoicePrintService.RemoveUserFromGroupResponseOrBuilder {
       public static final com.google.protobuf.Descriptors.Descriptor
           getDescriptor() {
-        return com.texaspoker.moment.TexasPokerVoicePrintService.internal_static_texaspoker_removeUserFromGroupResponse_descriptor;
+        return com.texaspoker.moment.TexasPokerVoicePrintService.internal_static_texaspoker_RemoveUserFromGroupResponse_descriptor;
       }
 
       protected com.google.protobuf.GeneratedMessage.FieldAccessorTable
           internalGetFieldAccessorTable() {
-        return com.texaspoker.moment.TexasPokerVoicePrintService.internal_static_texaspoker_removeUserFromGroupResponse_fieldAccessorTable
+        return com.texaspoker.moment.TexasPokerVoicePrintService.internal_static_texaspoker_RemoveUserFromGroupResponse_fieldAccessorTable
             .ensureFieldAccessorsInitialized(
-                com.texaspoker.moment.TexasPokerVoicePrintService.removeUserFromGroupResponse.class, com.texaspoker.moment.TexasPokerVoicePrintService.removeUserFromGroupResponse.Builder.class);
+                com.texaspoker.moment.TexasPokerVoicePrintService.RemoveUserFromGroupResponse.class, com.texaspoker.moment.TexasPokerVoicePrintService.RemoveUserFromGroupResponse.Builder.class);
       }
 
-      // Construct using com.texaspoker.moment.TexasPokerVoicePrintService.removeUserFromGroupResponse.newBuilder()
+      // Construct using com.texaspoker.moment.TexasPokerVoicePrintService.RemoveUserFromGroupResponse.newBuilder()
       private Builder() {
         maybeForceBuilderInitialization();
       }
@@ -10658,23 +11062,23 @@ public final class TexasPokerVoicePrintService {
 
       public com.google.protobuf.Descriptors.Descriptor
           getDescriptorForType() {
-        return com.texaspoker.moment.TexasPokerVoicePrintService.internal_static_texaspoker_removeUserFromGroupResponse_descriptor;
+        return com.texaspoker.moment.TexasPokerVoicePrintService.internal_static_texaspoker_RemoveUserFromGroupResponse_descriptor;
       }
 
-      public com.texaspoker.moment.TexasPokerVoicePrintService.removeUserFromGroupResponse getDefaultInstanceForType() {
-        return com.texaspoker.moment.TexasPokerVoicePrintService.removeUserFromGroupResponse.getDefaultInstance();
+      public com.texaspoker.moment.TexasPokerVoicePrintService.RemoveUserFromGroupResponse getDefaultInstanceForType() {
+        return com.texaspoker.moment.TexasPokerVoicePrintService.RemoveUserFromGroupResponse.getDefaultInstance();
       }
 
-      public com.texaspoker.moment.TexasPokerVoicePrintService.removeUserFromGroupResponse build() {
-        com.texaspoker.moment.TexasPokerVoicePrintService.removeUserFromGroupResponse result = buildPartial();
+      public com.texaspoker.moment.TexasPokerVoicePrintService.RemoveUserFromGroupResponse build() {
+        com.texaspoker.moment.TexasPokerVoicePrintService.RemoveUserFromGroupResponse result = buildPartial();
         if (!result.isInitialized()) {
           throw newUninitializedMessageException(result);
         }
         return result;
       }
 
-      public com.texaspoker.moment.TexasPokerVoicePrintService.removeUserFromGroupResponse buildPartial() {
-        com.texaspoker.moment.TexasPokerVoicePrintService.removeUserFromGroupResponse result = new com.texaspoker.moment.TexasPokerVoicePrintService.removeUserFromGroupResponse(this);
+      public com.texaspoker.moment.TexasPokerVoicePrintService.RemoveUserFromGroupResponse buildPartial() {
+        com.texaspoker.moment.TexasPokerVoicePrintService.RemoveUserFromGroupResponse result = new com.texaspoker.moment.TexasPokerVoicePrintService.RemoveUserFromGroupResponse(this);
         int from_bitField0_ = bitField0_;
         int to_bitField0_ = 0;
         if (((from_bitField0_ & 0x00000001) == 0x00000001)) {
@@ -10687,16 +11091,16 @@ public final class TexasPokerVoicePrintService {
       }
 
       public Builder mergeFrom(com.google.protobuf.Message other) {
-        if (other instanceof com.texaspoker.moment.TexasPokerVoicePrintService.removeUserFromGroupResponse) {
-          return mergeFrom((com.texaspoker.moment.TexasPokerVoicePrintService.removeUserFromGroupResponse)other);
+        if (other instanceof com.texaspoker.moment.TexasPokerVoicePrintService.RemoveUserFromGroupResponse) {
+          return mergeFrom((com.texaspoker.moment.TexasPokerVoicePrintService.RemoveUserFromGroupResponse)other);
         } else {
           super.mergeFrom(other);
           return this;
         }
       }
 
-      public Builder mergeFrom(com.texaspoker.moment.TexasPokerVoicePrintService.removeUserFromGroupResponse other) {
-        if (other == com.texaspoker.moment.TexasPokerVoicePrintService.removeUserFromGroupResponse.getDefaultInstance()) return this;
+      public Builder mergeFrom(com.texaspoker.moment.TexasPokerVoicePrintService.RemoveUserFromGroupResponse other) {
+        if (other == com.texaspoker.moment.TexasPokerVoicePrintService.RemoveUserFromGroupResponse.getDefaultInstance()) return this;
         if (other.hasVErrCode()) {
           setVErrCode(other.getVErrCode());
         }
@@ -10716,11 +11120,11 @@ public final class TexasPokerVoicePrintService {
           com.google.protobuf.CodedInputStream input,
           com.google.protobuf.ExtensionRegistryLite extensionRegistry)
           throws java.io.IOException {
-        com.texaspoker.moment.TexasPokerVoicePrintService.removeUserFromGroupResponse parsedMessage = null;
+        com.texaspoker.moment.TexasPokerVoicePrintService.RemoveUserFromGroupResponse parsedMessage = null;
         try {
           parsedMessage = PARSER.parsePartialFrom(input, extensionRegistry);
         } catch (com.google.protobuf.InvalidProtocolBufferException e) {
-          parsedMessage = (com.texaspoker.moment.TexasPokerVoicePrintService.removeUserFromGroupResponse) e.getUnfinishedMessage();
+          parsedMessage = (com.texaspoker.moment.TexasPokerVoicePrintService.RemoveUserFromGroupResponse) e.getUnfinishedMessage();
           throw e;
         } finally {
           if (parsedMessage != null) {
@@ -10763,15 +11167,15 @@ public final class TexasPokerVoicePrintService {
         return this;
       }
 
-      // @@protoc_insertion_point(builder_scope:texaspoker.removeUserFromGroupResponse)
+      // @@protoc_insertion_point(builder_scope:texaspoker.RemoveUserFromGroupResponse)
     }
 
     static {
-      defaultInstance = new removeUserFromGroupResponse(true);
+      defaultInstance = new RemoveUserFromGroupResponse(true);
       defaultInstance.initFields();
     }
 
-    // @@protoc_insertion_point(class_scope:texaspoker.removeUserFromGroupResponse)
+    // @@protoc_insertion_point(class_scope:texaspoker.RemoveUserFromGroupResponse)
   }
 
   /**
@@ -10783,92 +11187,92 @@ public final class TexasPokerVoicePrintService {
 
     public interface Interface {
       /**
-       * <code>rpc getAllPhrases(.texaspoker.getAllPhrasesRequest) returns (.texaspoker.getAllPhrasesResponse);</code>
+       * <code>rpc getAllPhrases(.texaspoker.GetAllPhrasesRequest) returns (.texaspoker.GetAllPhrasesResponse);</code>
        */
       public abstract void getAllPhrases(
           com.google.protobuf.RpcController controller,
-          com.texaspoker.moment.TexasPokerVoicePrintService.getAllPhrasesRequest request,
-          com.google.protobuf.RpcCallback<com.texaspoker.moment.TexasPokerVoicePrintService.getAllPhrasesResponse> done);
+          com.texaspoker.moment.TexasPokerVoicePrintService.GetAllPhrasesRequest request,
+          com.google.protobuf.RpcCallback<com.texaspoker.moment.TexasPokerVoicePrintService.GetAllPhrasesResponse> done);
 
       /**
-       * <code>rpc createVoiceEnrollment(.texaspoker.createVoiceEnrollmentRequest) returns (.texaspoker.createVoiceEnrollmentResponse);</code>
+       * <code>rpc createVoiceEnrollment(.texaspoker.CreateVoiceEnrollmentRequest) returns (.texaspoker.CreateVoiceEnrollmentResponse);</code>
        */
       public abstract void createVoiceEnrollment(
           com.google.protobuf.RpcController controller,
-          com.texaspoker.moment.TexasPokerVoicePrintService.createVoiceEnrollmentRequest request,
-          com.google.protobuf.RpcCallback<com.texaspoker.moment.TexasPokerVoicePrintService.createVoiceEnrollmentResponse> done);
+          com.texaspoker.moment.TexasPokerVoicePrintService.CreateVoiceEnrollmentRequest request,
+          com.google.protobuf.RpcCallback<com.texaspoker.moment.TexasPokerVoicePrintService.CreateVoiceEnrollmentResponse> done);
 
       /**
-       * <code>rpc deRegist(.texaspoker.deRegistRequest) returns (.texaspoker.deRegistResponse);</code>
+       * <code>rpc deRegist(.texaspoker.DeRegistRequest) returns (.texaspoker.DeRegistResponse);</code>
        */
       public abstract void deRegist(
           com.google.protobuf.RpcController controller,
-          com.texaspoker.moment.TexasPokerVoicePrintService.deRegistRequest request,
-          com.google.protobuf.RpcCallback<com.texaspoker.moment.TexasPokerVoicePrintService.deRegistResponse> done);
+          com.texaspoker.moment.TexasPokerVoicePrintService.DeRegistRequest request,
+          com.google.protobuf.RpcCallback<com.texaspoker.moment.TexasPokerVoicePrintService.DeRegistResponse> done);
 
       /**
-       * <code>rpc getOnePhrase(.texaspoker.getOnePhraseRequest) returns (.texaspoker.getOnePhraseResponse);</code>
+       * <code>rpc getOnePhrase(.texaspoker.GetOnePhraseRequest) returns (.texaspoker.GetOnePhraseResponse);</code>
        */
       public abstract void getOnePhrase(
           com.google.protobuf.RpcController controller,
-          com.texaspoker.moment.TexasPokerVoicePrintService.getOnePhraseRequest request,
-          com.google.protobuf.RpcCallback<com.texaspoker.moment.TexasPokerVoicePrintService.getOnePhraseResponse> done);
+          com.texaspoker.moment.TexasPokerVoicePrintService.GetOnePhraseRequest request,
+          com.google.protobuf.RpcCallback<com.texaspoker.moment.TexasPokerVoicePrintService.GetOnePhraseResponse> done);
 
       /**
-       * <code>rpc receiveCurrentTime(.texaspoker.receiveCurrentTimeRequest) returns (.texaspoker.receiveCurrentTimeResponse);</code>
+       * <code>rpc receiveCurrentTime(.texaspoker.ReceiveCurrentTimeRequest) returns (.texaspoker.ReceiveCurrentTimeResponse);</code>
        */
       public abstract void receiveCurrentTime(
           com.google.protobuf.RpcController controller,
-          com.texaspoker.moment.TexasPokerVoicePrintService.receiveCurrentTimeRequest request,
-          com.google.protobuf.RpcCallback<com.texaspoker.moment.TexasPokerVoicePrintService.receiveCurrentTimeResponse> done);
+          com.texaspoker.moment.TexasPokerVoicePrintService.ReceiveCurrentTimeRequest request,
+          com.google.protobuf.RpcCallback<com.texaspoker.moment.TexasPokerVoicePrintService.ReceiveCurrentTimeResponse> done);
 
       /**
-       * <code>rpc verifyVoice(.texaspoker.verifyVoiceRequest) returns (.texaspoker.verifyVoiceResponse);</code>
+       * <code>rpc verifyVoice(.texaspoker.VerifyVoiceRequest) returns (.texaspoker.VerifyVoiceResponse);</code>
        */
       public abstract void verifyVoice(
           com.google.protobuf.RpcController controller,
-          com.texaspoker.moment.TexasPokerVoicePrintService.verifyVoiceRequest request,
-          com.google.protobuf.RpcCallback<com.texaspoker.moment.TexasPokerVoicePrintService.verifyVoiceResponse> done);
+          com.texaspoker.moment.TexasPokerVoicePrintService.VerifyVoiceRequest request,
+          com.google.protobuf.RpcCallback<com.texaspoker.moment.TexasPokerVoicePrintService.VerifyVoiceResponse> done);
 
       /**
-       * <code>rpc deVerifyVoice(.texaspoker.deVerifyVoiceRequest) returns (.texaspoker.deVerifyVoiceResponse);</code>
+       * <code>rpc deVerifyVoice(.texaspoker.DeVerifyVoiceRequest) returns (.texaspoker.DeVerifyVoiceResponse);</code>
        */
       public abstract void deVerifyVoice(
           com.google.protobuf.RpcController controller,
-          com.texaspoker.moment.TexasPokerVoicePrintService.deVerifyVoiceRequest request,
-          com.google.protobuf.RpcCallback<com.texaspoker.moment.TexasPokerVoicePrintService.deVerifyVoiceResponse> done);
+          com.texaspoker.moment.TexasPokerVoicePrintService.DeVerifyVoiceRequest request,
+          com.google.protobuf.RpcCallback<com.texaspoker.moment.TexasPokerVoicePrintService.DeVerifyVoiceResponse> done);
 
       /**
-       * <code>rpc createGroup(.texaspoker.createGroupRequest) returns (.texaspoker.createGroupResponse);</code>
+       * <code>rpc createGroup(.texaspoker.CreateGroupRequest) returns (.texaspoker.CreateGroupResponse);</code>
        */
       public abstract void createGroup(
           com.google.protobuf.RpcController controller,
-          com.texaspoker.moment.TexasPokerVoicePrintService.createGroupRequest request,
-          com.google.protobuf.RpcCallback<com.texaspoker.moment.TexasPokerVoicePrintService.createGroupResponse> done);
+          com.texaspoker.moment.TexasPokerVoicePrintService.CreateGroupRequest request,
+          com.google.protobuf.RpcCallback<com.texaspoker.moment.TexasPokerVoicePrintService.CreateGroupResponse> done);
 
       /**
-       * <code>rpc deleteGroup(.texaspoker.deleteGroupRequest) returns (.texaspoker.deleteGroupResponse);</code>
+       * <code>rpc deleteGroup(.texaspoker.DeleteGroupRequest) returns (.texaspoker.DeleteGroupResponse);</code>
        */
       public abstract void deleteGroup(
           com.google.protobuf.RpcController controller,
-          com.texaspoker.moment.TexasPokerVoicePrintService.deleteGroupRequest request,
-          com.google.protobuf.RpcCallback<com.texaspoker.moment.TexasPokerVoicePrintService.deleteGroupResponse> done);
+          com.texaspoker.moment.TexasPokerVoicePrintService.DeleteGroupRequest request,
+          com.google.protobuf.RpcCallback<com.texaspoker.moment.TexasPokerVoicePrintService.DeleteGroupResponse> done);
 
       /**
-       * <code>rpc addUserToGroup(.texaspoker.addUserToGroupRequest) returns (.texaspoker.addUserToGroupResponse);</code>
+       * <code>rpc addUserToGroup(.texaspoker.AddUserToGroupRequest) returns (.texaspoker.AddUserToGroupResponse);</code>
        */
       public abstract void addUserToGroup(
           com.google.protobuf.RpcController controller,
-          com.texaspoker.moment.TexasPokerVoicePrintService.addUserToGroupRequest request,
-          com.google.protobuf.RpcCallback<com.texaspoker.moment.TexasPokerVoicePrintService.addUserToGroupResponse> done);
+          com.texaspoker.moment.TexasPokerVoicePrintService.AddUserToGroupRequest request,
+          com.google.protobuf.RpcCallback<com.texaspoker.moment.TexasPokerVoicePrintService.AddUserToGroupResponse> done);
 
       /**
-       * <code>rpc removeUserFromGroup(.texaspoker.removeUserFromGroupRequest) returns (.texaspoker.removeUserFromGroupResponse);</code>
+       * <code>rpc removeUserFromGroup(.texaspoker.RemoveUserFromGroupRequest) returns (.texaspoker.RemoveUserFromGroupResponse);</code>
        */
       public abstract void removeUserFromGroup(
           com.google.protobuf.RpcController controller,
-          com.texaspoker.moment.TexasPokerVoicePrintService.removeUserFromGroupRequest request,
-          com.google.protobuf.RpcCallback<com.texaspoker.moment.TexasPokerVoicePrintService.removeUserFromGroupResponse> done);
+          com.texaspoker.moment.TexasPokerVoicePrintService.RemoveUserFromGroupRequest request,
+          com.google.protobuf.RpcCallback<com.texaspoker.moment.TexasPokerVoicePrintService.RemoveUserFromGroupResponse> done);
 
     }
 
@@ -10878,88 +11282,88 @@ public final class TexasPokerVoicePrintService {
         @java.lang.Override
         public  void getAllPhrases(
             com.google.protobuf.RpcController controller,
-            com.texaspoker.moment.TexasPokerVoicePrintService.getAllPhrasesRequest request,
-            com.google.protobuf.RpcCallback<com.texaspoker.moment.TexasPokerVoicePrintService.getAllPhrasesResponse> done) {
+            com.texaspoker.moment.TexasPokerVoicePrintService.GetAllPhrasesRequest request,
+            com.google.protobuf.RpcCallback<com.texaspoker.moment.TexasPokerVoicePrintService.GetAllPhrasesResponse> done) {
           impl.getAllPhrases(controller, request, done);
         }
 
         @java.lang.Override
         public  void createVoiceEnrollment(
             com.google.protobuf.RpcController controller,
-            com.texaspoker.moment.TexasPokerVoicePrintService.createVoiceEnrollmentRequest request,
-            com.google.protobuf.RpcCallback<com.texaspoker.moment.TexasPokerVoicePrintService.createVoiceEnrollmentResponse> done) {
+            com.texaspoker.moment.TexasPokerVoicePrintService.CreateVoiceEnrollmentRequest request,
+            com.google.protobuf.RpcCallback<com.texaspoker.moment.TexasPokerVoicePrintService.CreateVoiceEnrollmentResponse> done) {
           impl.createVoiceEnrollment(controller, request, done);
         }
 
         @java.lang.Override
         public  void deRegist(
             com.google.protobuf.RpcController controller,
-            com.texaspoker.moment.TexasPokerVoicePrintService.deRegistRequest request,
-            com.google.protobuf.RpcCallback<com.texaspoker.moment.TexasPokerVoicePrintService.deRegistResponse> done) {
+            com.texaspoker.moment.TexasPokerVoicePrintService.DeRegistRequest request,
+            com.google.protobuf.RpcCallback<com.texaspoker.moment.TexasPokerVoicePrintService.DeRegistResponse> done) {
           impl.deRegist(controller, request, done);
         }
 
         @java.lang.Override
         public  void getOnePhrase(
             com.google.protobuf.RpcController controller,
-            com.texaspoker.moment.TexasPokerVoicePrintService.getOnePhraseRequest request,
-            com.google.protobuf.RpcCallback<com.texaspoker.moment.TexasPokerVoicePrintService.getOnePhraseResponse> done) {
+            com.texaspoker.moment.TexasPokerVoicePrintService.GetOnePhraseRequest request,
+            com.google.protobuf.RpcCallback<com.texaspoker.moment.TexasPokerVoicePrintService.GetOnePhraseResponse> done) {
           impl.getOnePhrase(controller, request, done);
         }
 
         @java.lang.Override
         public  void receiveCurrentTime(
             com.google.protobuf.RpcController controller,
-            com.texaspoker.moment.TexasPokerVoicePrintService.receiveCurrentTimeRequest request,
-            com.google.protobuf.RpcCallback<com.texaspoker.moment.TexasPokerVoicePrintService.receiveCurrentTimeResponse> done) {
+            com.texaspoker.moment.TexasPokerVoicePrintService.ReceiveCurrentTimeRequest request,
+            com.google.protobuf.RpcCallback<com.texaspoker.moment.TexasPokerVoicePrintService.ReceiveCurrentTimeResponse> done) {
           impl.receiveCurrentTime(controller, request, done);
         }
 
         @java.lang.Override
         public  void verifyVoice(
             com.google.protobuf.RpcController controller,
-            com.texaspoker.moment.TexasPokerVoicePrintService.verifyVoiceRequest request,
-            com.google.protobuf.RpcCallback<com.texaspoker.moment.TexasPokerVoicePrintService.verifyVoiceResponse> done) {
+            com.texaspoker.moment.TexasPokerVoicePrintService.VerifyVoiceRequest request,
+            com.google.protobuf.RpcCallback<com.texaspoker.moment.TexasPokerVoicePrintService.VerifyVoiceResponse> done) {
           impl.verifyVoice(controller, request, done);
         }
 
         @java.lang.Override
         public  void deVerifyVoice(
             com.google.protobuf.RpcController controller,
-            com.texaspoker.moment.TexasPokerVoicePrintService.deVerifyVoiceRequest request,
-            com.google.protobuf.RpcCallback<com.texaspoker.moment.TexasPokerVoicePrintService.deVerifyVoiceResponse> done) {
+            com.texaspoker.moment.TexasPokerVoicePrintService.DeVerifyVoiceRequest request,
+            com.google.protobuf.RpcCallback<com.texaspoker.moment.TexasPokerVoicePrintService.DeVerifyVoiceResponse> done) {
           impl.deVerifyVoice(controller, request, done);
         }
 
         @java.lang.Override
         public  void createGroup(
             com.google.protobuf.RpcController controller,
-            com.texaspoker.moment.TexasPokerVoicePrintService.createGroupRequest request,
-            com.google.protobuf.RpcCallback<com.texaspoker.moment.TexasPokerVoicePrintService.createGroupResponse> done) {
+            com.texaspoker.moment.TexasPokerVoicePrintService.CreateGroupRequest request,
+            com.google.protobuf.RpcCallback<com.texaspoker.moment.TexasPokerVoicePrintService.CreateGroupResponse> done) {
           impl.createGroup(controller, request, done);
         }
 
         @java.lang.Override
         public  void deleteGroup(
             com.google.protobuf.RpcController controller,
-            com.texaspoker.moment.TexasPokerVoicePrintService.deleteGroupRequest request,
-            com.google.protobuf.RpcCallback<com.texaspoker.moment.TexasPokerVoicePrintService.deleteGroupResponse> done) {
+            com.texaspoker.moment.TexasPokerVoicePrintService.DeleteGroupRequest request,
+            com.google.protobuf.RpcCallback<com.texaspoker.moment.TexasPokerVoicePrintService.DeleteGroupResponse> done) {
           impl.deleteGroup(controller, request, done);
         }
 
         @java.lang.Override
         public  void addUserToGroup(
             com.google.protobuf.RpcController controller,
-            com.texaspoker.moment.TexasPokerVoicePrintService.addUserToGroupRequest request,
-            com.google.protobuf.RpcCallback<com.texaspoker.moment.TexasPokerVoicePrintService.addUserToGroupResponse> done) {
+            com.texaspoker.moment.TexasPokerVoicePrintService.AddUserToGroupRequest request,
+            com.google.protobuf.RpcCallback<com.texaspoker.moment.TexasPokerVoicePrintService.AddUserToGroupResponse> done) {
           impl.addUserToGroup(controller, request, done);
         }
 
         @java.lang.Override
         public  void removeUserFromGroup(
             com.google.protobuf.RpcController controller,
-            com.texaspoker.moment.TexasPokerVoicePrintService.removeUserFromGroupRequest request,
-            com.google.protobuf.RpcCallback<com.texaspoker.moment.TexasPokerVoicePrintService.removeUserFromGroupResponse> done) {
+            com.texaspoker.moment.TexasPokerVoicePrintService.RemoveUserFromGroupRequest request,
+            com.google.protobuf.RpcCallback<com.texaspoker.moment.TexasPokerVoicePrintService.RemoveUserFromGroupResponse> done) {
           impl.removeUserFromGroup(controller, request, done);
         }
 
@@ -10986,27 +11390,27 @@ public final class TexasPokerVoicePrintService {
           }
           switch(method.getIndex()) {
             case 0:
-              return impl.getAllPhrases(controller, (com.texaspoker.moment.TexasPokerVoicePrintService.getAllPhrasesRequest)request);
+              return impl.getAllPhrases(controller, (com.texaspoker.moment.TexasPokerVoicePrintService.GetAllPhrasesRequest)request);
             case 1:
-              return impl.createVoiceEnrollment(controller, (com.texaspoker.moment.TexasPokerVoicePrintService.createVoiceEnrollmentRequest)request);
+              return impl.createVoiceEnrollment(controller, (com.texaspoker.moment.TexasPokerVoicePrintService.CreateVoiceEnrollmentRequest)request);
             case 2:
-              return impl.deRegist(controller, (com.texaspoker.moment.TexasPokerVoicePrintService.deRegistRequest)request);
+              return impl.deRegist(controller, (com.texaspoker.moment.TexasPokerVoicePrintService.DeRegistRequest)request);
             case 3:
-              return impl.getOnePhrase(controller, (com.texaspoker.moment.TexasPokerVoicePrintService.getOnePhraseRequest)request);
+              return impl.getOnePhrase(controller, (com.texaspoker.moment.TexasPokerVoicePrintService.GetOnePhraseRequest)request);
             case 4:
-              return impl.receiveCurrentTime(controller, (com.texaspoker.moment.TexasPokerVoicePrintService.receiveCurrentTimeRequest)request);
+              return impl.receiveCurrentTime(controller, (com.texaspoker.moment.TexasPokerVoicePrintService.ReceiveCurrentTimeRequest)request);
             case 5:
-              return impl.verifyVoice(controller, (com.texaspoker.moment.TexasPokerVoicePrintService.verifyVoiceRequest)request);
+              return impl.verifyVoice(controller, (com.texaspoker.moment.TexasPokerVoicePrintService.VerifyVoiceRequest)request);
             case 6:
-              return impl.deVerifyVoice(controller, (com.texaspoker.moment.TexasPokerVoicePrintService.deVerifyVoiceRequest)request);
+              return impl.deVerifyVoice(controller, (com.texaspoker.moment.TexasPokerVoicePrintService.DeVerifyVoiceRequest)request);
             case 7:
-              return impl.createGroup(controller, (com.texaspoker.moment.TexasPokerVoicePrintService.createGroupRequest)request);
+              return impl.createGroup(controller, (com.texaspoker.moment.TexasPokerVoicePrintService.CreateGroupRequest)request);
             case 8:
-              return impl.deleteGroup(controller, (com.texaspoker.moment.TexasPokerVoicePrintService.deleteGroupRequest)request);
+              return impl.deleteGroup(controller, (com.texaspoker.moment.TexasPokerVoicePrintService.DeleteGroupRequest)request);
             case 9:
-              return impl.addUserToGroup(controller, (com.texaspoker.moment.TexasPokerVoicePrintService.addUserToGroupRequest)request);
+              return impl.addUserToGroup(controller, (com.texaspoker.moment.TexasPokerVoicePrintService.AddUserToGroupRequest)request);
             case 10:
-              return impl.removeUserFromGroup(controller, (com.texaspoker.moment.TexasPokerVoicePrintService.removeUserFromGroupRequest)request);
+              return impl.removeUserFromGroup(controller, (com.texaspoker.moment.TexasPokerVoicePrintService.RemoveUserFromGroupRequest)request);
             default:
               throw new java.lang.AssertionError("Can't get here.");
           }
@@ -11022,27 +11426,27 @@ public final class TexasPokerVoicePrintService {
           }
           switch(method.getIndex()) {
             case 0:
-              return com.texaspoker.moment.TexasPokerVoicePrintService.getAllPhrasesRequest.getDefaultInstance();
+              return com.texaspoker.moment.TexasPokerVoicePrintService.GetAllPhrasesRequest.getDefaultInstance();
             case 1:
-              return com.texaspoker.moment.TexasPokerVoicePrintService.createVoiceEnrollmentRequest.getDefaultInstance();
+              return com.texaspoker.moment.TexasPokerVoicePrintService.CreateVoiceEnrollmentRequest.getDefaultInstance();
             case 2:
-              return com.texaspoker.moment.TexasPokerVoicePrintService.deRegistRequest.getDefaultInstance();
+              return com.texaspoker.moment.TexasPokerVoicePrintService.DeRegistRequest.getDefaultInstance();
             case 3:
-              return com.texaspoker.moment.TexasPokerVoicePrintService.getOnePhraseRequest.getDefaultInstance();
+              return com.texaspoker.moment.TexasPokerVoicePrintService.GetOnePhraseRequest.getDefaultInstance();
             case 4:
-              return com.texaspoker.moment.TexasPokerVoicePrintService.receiveCurrentTimeRequest.getDefaultInstance();
+              return com.texaspoker.moment.TexasPokerVoicePrintService.ReceiveCurrentTimeRequest.getDefaultInstance();
             case 5:
-              return com.texaspoker.moment.TexasPokerVoicePrintService.verifyVoiceRequest.getDefaultInstance();
+              return com.texaspoker.moment.TexasPokerVoicePrintService.VerifyVoiceRequest.getDefaultInstance();
             case 6:
-              return com.texaspoker.moment.TexasPokerVoicePrintService.deVerifyVoiceRequest.getDefaultInstance();
+              return com.texaspoker.moment.TexasPokerVoicePrintService.DeVerifyVoiceRequest.getDefaultInstance();
             case 7:
-              return com.texaspoker.moment.TexasPokerVoicePrintService.createGroupRequest.getDefaultInstance();
+              return com.texaspoker.moment.TexasPokerVoicePrintService.CreateGroupRequest.getDefaultInstance();
             case 8:
-              return com.texaspoker.moment.TexasPokerVoicePrintService.deleteGroupRequest.getDefaultInstance();
+              return com.texaspoker.moment.TexasPokerVoicePrintService.DeleteGroupRequest.getDefaultInstance();
             case 9:
-              return com.texaspoker.moment.TexasPokerVoicePrintService.addUserToGroupRequest.getDefaultInstance();
+              return com.texaspoker.moment.TexasPokerVoicePrintService.AddUserToGroupRequest.getDefaultInstance();
             case 10:
-              return com.texaspoker.moment.TexasPokerVoicePrintService.removeUserFromGroupRequest.getDefaultInstance();
+              return com.texaspoker.moment.TexasPokerVoicePrintService.RemoveUserFromGroupRequest.getDefaultInstance();
             default:
               throw new java.lang.AssertionError("Can't get here.");
           }
@@ -11058,27 +11462,27 @@ public final class TexasPokerVoicePrintService {
           }
           switch(method.getIndex()) {
             case 0:
-              return com.texaspoker.moment.TexasPokerVoicePrintService.getAllPhrasesResponse.getDefaultInstance();
+              return com.texaspoker.moment.TexasPokerVoicePrintService.GetAllPhrasesResponse.getDefaultInstance();
             case 1:
-              return com.texaspoker.moment.TexasPokerVoicePrintService.createVoiceEnrollmentResponse.getDefaultInstance();
+              return com.texaspoker.moment.TexasPokerVoicePrintService.CreateVoiceEnrollmentResponse.getDefaultInstance();
             case 2:
-              return com.texaspoker.moment.TexasPokerVoicePrintService.deRegistResponse.getDefaultInstance();
+              return com.texaspoker.moment.TexasPokerVoicePrintService.DeRegistResponse.getDefaultInstance();
             case 3:
-              return com.texaspoker.moment.TexasPokerVoicePrintService.getOnePhraseResponse.getDefaultInstance();
+              return com.texaspoker.moment.TexasPokerVoicePrintService.GetOnePhraseResponse.getDefaultInstance();
             case 4:
-              return com.texaspoker.moment.TexasPokerVoicePrintService.receiveCurrentTimeResponse.getDefaultInstance();
+              return com.texaspoker.moment.TexasPokerVoicePrintService.ReceiveCurrentTimeResponse.getDefaultInstance();
             case 5:
-              return com.texaspoker.moment.TexasPokerVoicePrintService.verifyVoiceResponse.getDefaultInstance();
+              return com.texaspoker.moment.TexasPokerVoicePrintService.VerifyVoiceResponse.getDefaultInstance();
             case 6:
-              return com.texaspoker.moment.TexasPokerVoicePrintService.deVerifyVoiceResponse.getDefaultInstance();
+              return com.texaspoker.moment.TexasPokerVoicePrintService.DeVerifyVoiceResponse.getDefaultInstance();
             case 7:
-              return com.texaspoker.moment.TexasPokerVoicePrintService.createGroupResponse.getDefaultInstance();
+              return com.texaspoker.moment.TexasPokerVoicePrintService.CreateGroupResponse.getDefaultInstance();
             case 8:
-              return com.texaspoker.moment.TexasPokerVoicePrintService.deleteGroupResponse.getDefaultInstance();
+              return com.texaspoker.moment.TexasPokerVoicePrintService.DeleteGroupResponse.getDefaultInstance();
             case 9:
-              return com.texaspoker.moment.TexasPokerVoicePrintService.addUserToGroupResponse.getDefaultInstance();
+              return com.texaspoker.moment.TexasPokerVoicePrintService.AddUserToGroupResponse.getDefaultInstance();
             case 10:
-              return com.texaspoker.moment.TexasPokerVoicePrintService.removeUserFromGroupResponse.getDefaultInstance();
+              return com.texaspoker.moment.TexasPokerVoicePrintService.RemoveUserFromGroupResponse.getDefaultInstance();
             default:
               throw new java.lang.AssertionError("Can't get here.");
           }
@@ -11088,92 +11492,92 @@ public final class TexasPokerVoicePrintService {
     }
 
     /**
-     * <code>rpc getAllPhrases(.texaspoker.getAllPhrasesRequest) returns (.texaspoker.getAllPhrasesResponse);</code>
+     * <code>rpc getAllPhrases(.texaspoker.GetAllPhrasesRequest) returns (.texaspoker.GetAllPhrasesResponse);</code>
      */
     public abstract void getAllPhrases(
         com.google.protobuf.RpcController controller,
-        com.texaspoker.moment.TexasPokerVoicePrintService.getAllPhrasesRequest request,
-        com.google.protobuf.RpcCallback<com.texaspoker.moment.TexasPokerVoicePrintService.getAllPhrasesResponse> done);
+        com.texaspoker.moment.TexasPokerVoicePrintService.GetAllPhrasesRequest request,
+        com.google.protobuf.RpcCallback<com.texaspoker.moment.TexasPokerVoicePrintService.GetAllPhrasesResponse> done);
 
     /**
-     * <code>rpc createVoiceEnrollment(.texaspoker.createVoiceEnrollmentRequest) returns (.texaspoker.createVoiceEnrollmentResponse);</code>
+     * <code>rpc createVoiceEnrollment(.texaspoker.CreateVoiceEnrollmentRequest) returns (.texaspoker.CreateVoiceEnrollmentResponse);</code>
      */
     public abstract void createVoiceEnrollment(
         com.google.protobuf.RpcController controller,
-        com.texaspoker.moment.TexasPokerVoicePrintService.createVoiceEnrollmentRequest request,
-        com.google.protobuf.RpcCallback<com.texaspoker.moment.TexasPokerVoicePrintService.createVoiceEnrollmentResponse> done);
+        com.texaspoker.moment.TexasPokerVoicePrintService.CreateVoiceEnrollmentRequest request,
+        com.google.protobuf.RpcCallback<com.texaspoker.moment.TexasPokerVoicePrintService.CreateVoiceEnrollmentResponse> done);
 
     /**
-     * <code>rpc deRegist(.texaspoker.deRegistRequest) returns (.texaspoker.deRegistResponse);</code>
+     * <code>rpc deRegist(.texaspoker.DeRegistRequest) returns (.texaspoker.DeRegistResponse);</code>
      */
     public abstract void deRegist(
         com.google.protobuf.RpcController controller,
-        com.texaspoker.moment.TexasPokerVoicePrintService.deRegistRequest request,
-        com.google.protobuf.RpcCallback<com.texaspoker.moment.TexasPokerVoicePrintService.deRegistResponse> done);
+        com.texaspoker.moment.TexasPokerVoicePrintService.DeRegistRequest request,
+        com.google.protobuf.RpcCallback<com.texaspoker.moment.TexasPokerVoicePrintService.DeRegistResponse> done);
 
     /**
-     * <code>rpc getOnePhrase(.texaspoker.getOnePhraseRequest) returns (.texaspoker.getOnePhraseResponse);</code>
+     * <code>rpc getOnePhrase(.texaspoker.GetOnePhraseRequest) returns (.texaspoker.GetOnePhraseResponse);</code>
      */
     public abstract void getOnePhrase(
         com.google.protobuf.RpcController controller,
-        com.texaspoker.moment.TexasPokerVoicePrintService.getOnePhraseRequest request,
-        com.google.protobuf.RpcCallback<com.texaspoker.moment.TexasPokerVoicePrintService.getOnePhraseResponse> done);
+        com.texaspoker.moment.TexasPokerVoicePrintService.GetOnePhraseRequest request,
+        com.google.protobuf.RpcCallback<com.texaspoker.moment.TexasPokerVoicePrintService.GetOnePhraseResponse> done);
 
     /**
-     * <code>rpc receiveCurrentTime(.texaspoker.receiveCurrentTimeRequest) returns (.texaspoker.receiveCurrentTimeResponse);</code>
+     * <code>rpc receiveCurrentTime(.texaspoker.ReceiveCurrentTimeRequest) returns (.texaspoker.ReceiveCurrentTimeResponse);</code>
      */
     public abstract void receiveCurrentTime(
         com.google.protobuf.RpcController controller,
-        com.texaspoker.moment.TexasPokerVoicePrintService.receiveCurrentTimeRequest request,
-        com.google.protobuf.RpcCallback<com.texaspoker.moment.TexasPokerVoicePrintService.receiveCurrentTimeResponse> done);
+        com.texaspoker.moment.TexasPokerVoicePrintService.ReceiveCurrentTimeRequest request,
+        com.google.protobuf.RpcCallback<com.texaspoker.moment.TexasPokerVoicePrintService.ReceiveCurrentTimeResponse> done);
 
     /**
-     * <code>rpc verifyVoice(.texaspoker.verifyVoiceRequest) returns (.texaspoker.verifyVoiceResponse);</code>
+     * <code>rpc verifyVoice(.texaspoker.VerifyVoiceRequest) returns (.texaspoker.VerifyVoiceResponse);</code>
      */
     public abstract void verifyVoice(
         com.google.protobuf.RpcController controller,
-        com.texaspoker.moment.TexasPokerVoicePrintService.verifyVoiceRequest request,
-        com.google.protobuf.RpcCallback<com.texaspoker.moment.TexasPokerVoicePrintService.verifyVoiceResponse> done);
+        com.texaspoker.moment.TexasPokerVoicePrintService.VerifyVoiceRequest request,
+        com.google.protobuf.RpcCallback<com.texaspoker.moment.TexasPokerVoicePrintService.VerifyVoiceResponse> done);
 
     /**
-     * <code>rpc deVerifyVoice(.texaspoker.deVerifyVoiceRequest) returns (.texaspoker.deVerifyVoiceResponse);</code>
+     * <code>rpc deVerifyVoice(.texaspoker.DeVerifyVoiceRequest) returns (.texaspoker.DeVerifyVoiceResponse);</code>
      */
     public abstract void deVerifyVoice(
         com.google.protobuf.RpcController controller,
-        com.texaspoker.moment.TexasPokerVoicePrintService.deVerifyVoiceRequest request,
-        com.google.protobuf.RpcCallback<com.texaspoker.moment.TexasPokerVoicePrintService.deVerifyVoiceResponse> done);
+        com.texaspoker.moment.TexasPokerVoicePrintService.DeVerifyVoiceRequest request,
+        com.google.protobuf.RpcCallback<com.texaspoker.moment.TexasPokerVoicePrintService.DeVerifyVoiceResponse> done);
 
     /**
-     * <code>rpc createGroup(.texaspoker.createGroupRequest) returns (.texaspoker.createGroupResponse);</code>
+     * <code>rpc createGroup(.texaspoker.CreateGroupRequest) returns (.texaspoker.CreateGroupResponse);</code>
      */
     public abstract void createGroup(
         com.google.protobuf.RpcController controller,
-        com.texaspoker.moment.TexasPokerVoicePrintService.createGroupRequest request,
-        com.google.protobuf.RpcCallback<com.texaspoker.moment.TexasPokerVoicePrintService.createGroupResponse> done);
+        com.texaspoker.moment.TexasPokerVoicePrintService.CreateGroupRequest request,
+        com.google.protobuf.RpcCallback<com.texaspoker.moment.TexasPokerVoicePrintService.CreateGroupResponse> done);
 
     /**
-     * <code>rpc deleteGroup(.texaspoker.deleteGroupRequest) returns (.texaspoker.deleteGroupResponse);</code>
+     * <code>rpc deleteGroup(.texaspoker.DeleteGroupRequest) returns (.texaspoker.DeleteGroupResponse);</code>
      */
     public abstract void deleteGroup(
         com.google.protobuf.RpcController controller,
-        com.texaspoker.moment.TexasPokerVoicePrintService.deleteGroupRequest request,
-        com.google.protobuf.RpcCallback<com.texaspoker.moment.TexasPokerVoicePrintService.deleteGroupResponse> done);
+        com.texaspoker.moment.TexasPokerVoicePrintService.DeleteGroupRequest request,
+        com.google.protobuf.RpcCallback<com.texaspoker.moment.TexasPokerVoicePrintService.DeleteGroupResponse> done);
 
     /**
-     * <code>rpc addUserToGroup(.texaspoker.addUserToGroupRequest) returns (.texaspoker.addUserToGroupResponse);</code>
+     * <code>rpc addUserToGroup(.texaspoker.AddUserToGroupRequest) returns (.texaspoker.AddUserToGroupResponse);</code>
      */
     public abstract void addUserToGroup(
         com.google.protobuf.RpcController controller,
-        com.texaspoker.moment.TexasPokerVoicePrintService.addUserToGroupRequest request,
-        com.google.protobuf.RpcCallback<com.texaspoker.moment.TexasPokerVoicePrintService.addUserToGroupResponse> done);
+        com.texaspoker.moment.TexasPokerVoicePrintService.AddUserToGroupRequest request,
+        com.google.protobuf.RpcCallback<com.texaspoker.moment.TexasPokerVoicePrintService.AddUserToGroupResponse> done);
 
     /**
-     * <code>rpc removeUserFromGroup(.texaspoker.removeUserFromGroupRequest) returns (.texaspoker.removeUserFromGroupResponse);</code>
+     * <code>rpc removeUserFromGroup(.texaspoker.RemoveUserFromGroupRequest) returns (.texaspoker.RemoveUserFromGroupResponse);</code>
      */
     public abstract void removeUserFromGroup(
         com.google.protobuf.RpcController controller,
-        com.texaspoker.moment.TexasPokerVoicePrintService.removeUserFromGroupRequest request,
-        com.google.protobuf.RpcCallback<com.texaspoker.moment.TexasPokerVoicePrintService.removeUserFromGroupResponse> done);
+        com.texaspoker.moment.TexasPokerVoicePrintService.RemoveUserFromGroupRequest request,
+        com.google.protobuf.RpcCallback<com.texaspoker.moment.TexasPokerVoicePrintService.RemoveUserFromGroupResponse> done);
 
     public static final
         com.google.protobuf.Descriptors.ServiceDescriptor
@@ -11198,58 +11602,58 @@ public final class TexasPokerVoicePrintService {
       }
       switch(method.getIndex()) {
         case 0:
-          this.getAllPhrases(controller, (com.texaspoker.moment.TexasPokerVoicePrintService.getAllPhrasesRequest)request,
-            com.google.protobuf.RpcUtil.<com.texaspoker.moment.TexasPokerVoicePrintService.getAllPhrasesResponse>specializeCallback(
+          this.getAllPhrases(controller, (com.texaspoker.moment.TexasPokerVoicePrintService.GetAllPhrasesRequest)request,
+            com.google.protobuf.RpcUtil.<com.texaspoker.moment.TexasPokerVoicePrintService.GetAllPhrasesResponse>specializeCallback(
               done));
           return;
         case 1:
-          this.createVoiceEnrollment(controller, (com.texaspoker.moment.TexasPokerVoicePrintService.createVoiceEnrollmentRequest)request,
-            com.google.protobuf.RpcUtil.<com.texaspoker.moment.TexasPokerVoicePrintService.createVoiceEnrollmentResponse>specializeCallback(
+          this.createVoiceEnrollment(controller, (com.texaspoker.moment.TexasPokerVoicePrintService.CreateVoiceEnrollmentRequest)request,
+            com.google.protobuf.RpcUtil.<com.texaspoker.moment.TexasPokerVoicePrintService.CreateVoiceEnrollmentResponse>specializeCallback(
               done));
           return;
         case 2:
-          this.deRegist(controller, (com.texaspoker.moment.TexasPokerVoicePrintService.deRegistRequest)request,
-            com.google.protobuf.RpcUtil.<com.texaspoker.moment.TexasPokerVoicePrintService.deRegistResponse>specializeCallback(
+          this.deRegist(controller, (com.texaspoker.moment.TexasPokerVoicePrintService.DeRegistRequest)request,
+            com.google.protobuf.RpcUtil.<com.texaspoker.moment.TexasPokerVoicePrintService.DeRegistResponse>specializeCallback(
               done));
           return;
         case 3:
-          this.getOnePhrase(controller, (com.texaspoker.moment.TexasPokerVoicePrintService.getOnePhraseRequest)request,
-            com.google.protobuf.RpcUtil.<com.texaspoker.moment.TexasPokerVoicePrintService.getOnePhraseResponse>specializeCallback(
+          this.getOnePhrase(controller, (com.texaspoker.moment.TexasPokerVoicePrintService.GetOnePhraseRequest)request,
+            com.google.protobuf.RpcUtil.<com.texaspoker.moment.TexasPokerVoicePrintService.GetOnePhraseResponse>specializeCallback(
               done));
           return;
         case 4:
-          this.receiveCurrentTime(controller, (com.texaspoker.moment.TexasPokerVoicePrintService.receiveCurrentTimeRequest)request,
-            com.google.protobuf.RpcUtil.<com.texaspoker.moment.TexasPokerVoicePrintService.receiveCurrentTimeResponse>specializeCallback(
+          this.receiveCurrentTime(controller, (com.texaspoker.moment.TexasPokerVoicePrintService.ReceiveCurrentTimeRequest)request,
+            com.google.protobuf.RpcUtil.<com.texaspoker.moment.TexasPokerVoicePrintService.ReceiveCurrentTimeResponse>specializeCallback(
               done));
           return;
         case 5:
-          this.verifyVoice(controller, (com.texaspoker.moment.TexasPokerVoicePrintService.verifyVoiceRequest)request,
-            com.google.protobuf.RpcUtil.<com.texaspoker.moment.TexasPokerVoicePrintService.verifyVoiceResponse>specializeCallback(
+          this.verifyVoice(controller, (com.texaspoker.moment.TexasPokerVoicePrintService.VerifyVoiceRequest)request,
+            com.google.protobuf.RpcUtil.<com.texaspoker.moment.TexasPokerVoicePrintService.VerifyVoiceResponse>specializeCallback(
               done));
           return;
         case 6:
-          this.deVerifyVoice(controller, (com.texaspoker.moment.TexasPokerVoicePrintService.deVerifyVoiceRequest)request,
-            com.google.protobuf.RpcUtil.<com.texaspoker.moment.TexasPokerVoicePrintService.deVerifyVoiceResponse>specializeCallback(
+          this.deVerifyVoice(controller, (com.texaspoker.moment.TexasPokerVoicePrintService.DeVerifyVoiceRequest)request,
+            com.google.protobuf.RpcUtil.<com.texaspoker.moment.TexasPokerVoicePrintService.DeVerifyVoiceResponse>specializeCallback(
               done));
           return;
         case 7:
-          this.createGroup(controller, (com.texaspoker.moment.TexasPokerVoicePrintService.createGroupRequest)request,
-            com.google.protobuf.RpcUtil.<com.texaspoker.moment.TexasPokerVoicePrintService.createGroupResponse>specializeCallback(
+          this.createGroup(controller, (com.texaspoker.moment.TexasPokerVoicePrintService.CreateGroupRequest)request,
+            com.google.protobuf.RpcUtil.<com.texaspoker.moment.TexasPokerVoicePrintService.CreateGroupResponse>specializeCallback(
               done));
           return;
         case 8:
-          this.deleteGroup(controller, (com.texaspoker.moment.TexasPokerVoicePrintService.deleteGroupRequest)request,
-            com.google.protobuf.RpcUtil.<com.texaspoker.moment.TexasPokerVoicePrintService.deleteGroupResponse>specializeCallback(
+          this.deleteGroup(controller, (com.texaspoker.moment.TexasPokerVoicePrintService.DeleteGroupRequest)request,
+            com.google.protobuf.RpcUtil.<com.texaspoker.moment.TexasPokerVoicePrintService.DeleteGroupResponse>specializeCallback(
               done));
           return;
         case 9:
-          this.addUserToGroup(controller, (com.texaspoker.moment.TexasPokerVoicePrintService.addUserToGroupRequest)request,
-            com.google.protobuf.RpcUtil.<com.texaspoker.moment.TexasPokerVoicePrintService.addUserToGroupResponse>specializeCallback(
+          this.addUserToGroup(controller, (com.texaspoker.moment.TexasPokerVoicePrintService.AddUserToGroupRequest)request,
+            com.google.protobuf.RpcUtil.<com.texaspoker.moment.TexasPokerVoicePrintService.AddUserToGroupResponse>specializeCallback(
               done));
           return;
         case 10:
-          this.removeUserFromGroup(controller, (com.texaspoker.moment.TexasPokerVoicePrintService.removeUserFromGroupRequest)request,
-            com.google.protobuf.RpcUtil.<com.texaspoker.moment.TexasPokerVoicePrintService.removeUserFromGroupResponse>specializeCallback(
+          this.removeUserFromGroup(controller, (com.texaspoker.moment.TexasPokerVoicePrintService.RemoveUserFromGroupRequest)request,
+            com.google.protobuf.RpcUtil.<com.texaspoker.moment.TexasPokerVoicePrintService.RemoveUserFromGroupResponse>specializeCallback(
               done));
           return;
         default:
@@ -11267,27 +11671,27 @@ public final class TexasPokerVoicePrintService {
       }
       switch(method.getIndex()) {
         case 0:
-          return com.texaspoker.moment.TexasPokerVoicePrintService.getAllPhrasesRequest.getDefaultInstance();
+          return com.texaspoker.moment.TexasPokerVoicePrintService.GetAllPhrasesRequest.getDefaultInstance();
         case 1:
-          return com.texaspoker.moment.TexasPokerVoicePrintService.createVoiceEnrollmentRequest.getDefaultInstance();
+          return com.texaspoker.moment.TexasPokerVoicePrintService.CreateVoiceEnrollmentRequest.getDefaultInstance();
         case 2:
-          return com.texaspoker.moment.TexasPokerVoicePrintService.deRegistRequest.getDefaultInstance();
+          return com.texaspoker.moment.TexasPokerVoicePrintService.DeRegistRequest.getDefaultInstance();
         case 3:
-          return com.texaspoker.moment.TexasPokerVoicePrintService.getOnePhraseRequest.getDefaultInstance();
+          return com.texaspoker.moment.TexasPokerVoicePrintService.GetOnePhraseRequest.getDefaultInstance();
         case 4:
-          return com.texaspoker.moment.TexasPokerVoicePrintService.receiveCurrentTimeRequest.getDefaultInstance();
+          return com.texaspoker.moment.TexasPokerVoicePrintService.ReceiveCurrentTimeRequest.getDefaultInstance();
         case 5:
-          return com.texaspoker.moment.TexasPokerVoicePrintService.verifyVoiceRequest.getDefaultInstance();
+          return com.texaspoker.moment.TexasPokerVoicePrintService.VerifyVoiceRequest.getDefaultInstance();
         case 6:
-          return com.texaspoker.moment.TexasPokerVoicePrintService.deVerifyVoiceRequest.getDefaultInstance();
+          return com.texaspoker.moment.TexasPokerVoicePrintService.DeVerifyVoiceRequest.getDefaultInstance();
         case 7:
-          return com.texaspoker.moment.TexasPokerVoicePrintService.createGroupRequest.getDefaultInstance();
+          return com.texaspoker.moment.TexasPokerVoicePrintService.CreateGroupRequest.getDefaultInstance();
         case 8:
-          return com.texaspoker.moment.TexasPokerVoicePrintService.deleteGroupRequest.getDefaultInstance();
+          return com.texaspoker.moment.TexasPokerVoicePrintService.DeleteGroupRequest.getDefaultInstance();
         case 9:
-          return com.texaspoker.moment.TexasPokerVoicePrintService.addUserToGroupRequest.getDefaultInstance();
+          return com.texaspoker.moment.TexasPokerVoicePrintService.AddUserToGroupRequest.getDefaultInstance();
         case 10:
-          return com.texaspoker.moment.TexasPokerVoicePrintService.removeUserFromGroupRequest.getDefaultInstance();
+          return com.texaspoker.moment.TexasPokerVoicePrintService.RemoveUserFromGroupRequest.getDefaultInstance();
         default:
           throw new java.lang.AssertionError("Can't get here.");
       }
@@ -11303,27 +11707,27 @@ public final class TexasPokerVoicePrintService {
       }
       switch(method.getIndex()) {
         case 0:
-          return com.texaspoker.moment.TexasPokerVoicePrintService.getAllPhrasesResponse.getDefaultInstance();
+          return com.texaspoker.moment.TexasPokerVoicePrintService.GetAllPhrasesResponse.getDefaultInstance();
         case 1:
-          return com.texaspoker.moment.TexasPokerVoicePrintService.createVoiceEnrollmentResponse.getDefaultInstance();
+          return com.texaspoker.moment.TexasPokerVoicePrintService.CreateVoiceEnrollmentResponse.getDefaultInstance();
         case 2:
-          return com.texaspoker.moment.TexasPokerVoicePrintService.deRegistResponse.getDefaultInstance();
+          return com.texaspoker.moment.TexasPokerVoicePrintService.DeRegistResponse.getDefaultInstance();
         case 3:
-          return com.texaspoker.moment.TexasPokerVoicePrintService.getOnePhraseResponse.getDefaultInstance();
+          return com.texaspoker.moment.TexasPokerVoicePrintService.GetOnePhraseResponse.getDefaultInstance();
         case 4:
-          return com.texaspoker.moment.TexasPokerVoicePrintService.receiveCurrentTimeResponse.getDefaultInstance();
+          return com.texaspoker.moment.TexasPokerVoicePrintService.ReceiveCurrentTimeResponse.getDefaultInstance();
         case 5:
-          return com.texaspoker.moment.TexasPokerVoicePrintService.verifyVoiceResponse.getDefaultInstance();
+          return com.texaspoker.moment.TexasPokerVoicePrintService.VerifyVoiceResponse.getDefaultInstance();
         case 6:
-          return com.texaspoker.moment.TexasPokerVoicePrintService.deVerifyVoiceResponse.getDefaultInstance();
+          return com.texaspoker.moment.TexasPokerVoicePrintService.DeVerifyVoiceResponse.getDefaultInstance();
         case 7:
-          return com.texaspoker.moment.TexasPokerVoicePrintService.createGroupResponse.getDefaultInstance();
+          return com.texaspoker.moment.TexasPokerVoicePrintService.CreateGroupResponse.getDefaultInstance();
         case 8:
-          return com.texaspoker.moment.TexasPokerVoicePrintService.deleteGroupResponse.getDefaultInstance();
+          return com.texaspoker.moment.TexasPokerVoicePrintService.DeleteGroupResponse.getDefaultInstance();
         case 9:
-          return com.texaspoker.moment.TexasPokerVoicePrintService.addUserToGroupResponse.getDefaultInstance();
+          return com.texaspoker.moment.TexasPokerVoicePrintService.AddUserToGroupResponse.getDefaultInstance();
         case 10:
-          return com.texaspoker.moment.TexasPokerVoicePrintService.removeUserFromGroupResponse.getDefaultInstance();
+          return com.texaspoker.moment.TexasPokerVoicePrintService.RemoveUserFromGroupResponse.getDefaultInstance();
         default:
           throw new java.lang.AssertionError("Can't get here.");
       }
@@ -11347,167 +11751,167 @@ public final class TexasPokerVoicePrintService {
 
       public  void getAllPhrases(
           com.google.protobuf.RpcController controller,
-          com.texaspoker.moment.TexasPokerVoicePrintService.getAllPhrasesRequest request,
-          com.google.protobuf.RpcCallback<com.texaspoker.moment.TexasPokerVoicePrintService.getAllPhrasesResponse> done) {
+          com.texaspoker.moment.TexasPokerVoicePrintService.GetAllPhrasesRequest request,
+          com.google.protobuf.RpcCallback<com.texaspoker.moment.TexasPokerVoicePrintService.GetAllPhrasesResponse> done) {
         channel.callMethod(
           getDescriptor().getMethods().get(0),
           controller,
           request,
-          com.texaspoker.moment.TexasPokerVoicePrintService.getAllPhrasesResponse.getDefaultInstance(),
+          com.texaspoker.moment.TexasPokerVoicePrintService.GetAllPhrasesResponse.getDefaultInstance(),
           com.google.protobuf.RpcUtil.generalizeCallback(
             done,
-            com.texaspoker.moment.TexasPokerVoicePrintService.getAllPhrasesResponse.class,
-            com.texaspoker.moment.TexasPokerVoicePrintService.getAllPhrasesResponse.getDefaultInstance()));
+            com.texaspoker.moment.TexasPokerVoicePrintService.GetAllPhrasesResponse.class,
+            com.texaspoker.moment.TexasPokerVoicePrintService.GetAllPhrasesResponse.getDefaultInstance()));
       }
 
       public  void createVoiceEnrollment(
           com.google.protobuf.RpcController controller,
-          com.texaspoker.moment.TexasPokerVoicePrintService.createVoiceEnrollmentRequest request,
-          com.google.protobuf.RpcCallback<com.texaspoker.moment.TexasPokerVoicePrintService.createVoiceEnrollmentResponse> done) {
+          com.texaspoker.moment.TexasPokerVoicePrintService.CreateVoiceEnrollmentRequest request,
+          com.google.protobuf.RpcCallback<com.texaspoker.moment.TexasPokerVoicePrintService.CreateVoiceEnrollmentResponse> done) {
         channel.callMethod(
           getDescriptor().getMethods().get(1),
           controller,
           request,
-          com.texaspoker.moment.TexasPokerVoicePrintService.createVoiceEnrollmentResponse.getDefaultInstance(),
+          com.texaspoker.moment.TexasPokerVoicePrintService.CreateVoiceEnrollmentResponse.getDefaultInstance(),
           com.google.protobuf.RpcUtil.generalizeCallback(
             done,
-            com.texaspoker.moment.TexasPokerVoicePrintService.createVoiceEnrollmentResponse.class,
-            com.texaspoker.moment.TexasPokerVoicePrintService.createVoiceEnrollmentResponse.getDefaultInstance()));
+            com.texaspoker.moment.TexasPokerVoicePrintService.CreateVoiceEnrollmentResponse.class,
+            com.texaspoker.moment.TexasPokerVoicePrintService.CreateVoiceEnrollmentResponse.getDefaultInstance()));
       }
 
       public  void deRegist(
           com.google.protobuf.RpcController controller,
-          com.texaspoker.moment.TexasPokerVoicePrintService.deRegistRequest request,
-          com.google.protobuf.RpcCallback<com.texaspoker.moment.TexasPokerVoicePrintService.deRegistResponse> done) {
+          com.texaspoker.moment.TexasPokerVoicePrintService.DeRegistRequest request,
+          com.google.protobuf.RpcCallback<com.texaspoker.moment.TexasPokerVoicePrintService.DeRegistResponse> done) {
         channel.callMethod(
           getDescriptor().getMethods().get(2),
           controller,
           request,
-          com.texaspoker.moment.TexasPokerVoicePrintService.deRegistResponse.getDefaultInstance(),
+          com.texaspoker.moment.TexasPokerVoicePrintService.DeRegistResponse.getDefaultInstance(),
           com.google.protobuf.RpcUtil.generalizeCallback(
             done,
-            com.texaspoker.moment.TexasPokerVoicePrintService.deRegistResponse.class,
-            com.texaspoker.moment.TexasPokerVoicePrintService.deRegistResponse.getDefaultInstance()));
+            com.texaspoker.moment.TexasPokerVoicePrintService.DeRegistResponse.class,
+            com.texaspoker.moment.TexasPokerVoicePrintService.DeRegistResponse.getDefaultInstance()));
       }
 
       public  void getOnePhrase(
           com.google.protobuf.RpcController controller,
-          com.texaspoker.moment.TexasPokerVoicePrintService.getOnePhraseRequest request,
-          com.google.protobuf.RpcCallback<com.texaspoker.moment.TexasPokerVoicePrintService.getOnePhraseResponse> done) {
+          com.texaspoker.moment.TexasPokerVoicePrintService.GetOnePhraseRequest request,
+          com.google.protobuf.RpcCallback<com.texaspoker.moment.TexasPokerVoicePrintService.GetOnePhraseResponse> done) {
         channel.callMethod(
           getDescriptor().getMethods().get(3),
           controller,
           request,
-          com.texaspoker.moment.TexasPokerVoicePrintService.getOnePhraseResponse.getDefaultInstance(),
+          com.texaspoker.moment.TexasPokerVoicePrintService.GetOnePhraseResponse.getDefaultInstance(),
           com.google.protobuf.RpcUtil.generalizeCallback(
             done,
-            com.texaspoker.moment.TexasPokerVoicePrintService.getOnePhraseResponse.class,
-            com.texaspoker.moment.TexasPokerVoicePrintService.getOnePhraseResponse.getDefaultInstance()));
+            com.texaspoker.moment.TexasPokerVoicePrintService.GetOnePhraseResponse.class,
+            com.texaspoker.moment.TexasPokerVoicePrintService.GetOnePhraseResponse.getDefaultInstance()));
       }
 
       public  void receiveCurrentTime(
           com.google.protobuf.RpcController controller,
-          com.texaspoker.moment.TexasPokerVoicePrintService.receiveCurrentTimeRequest request,
-          com.google.protobuf.RpcCallback<com.texaspoker.moment.TexasPokerVoicePrintService.receiveCurrentTimeResponse> done) {
+          com.texaspoker.moment.TexasPokerVoicePrintService.ReceiveCurrentTimeRequest request,
+          com.google.protobuf.RpcCallback<com.texaspoker.moment.TexasPokerVoicePrintService.ReceiveCurrentTimeResponse> done) {
         channel.callMethod(
           getDescriptor().getMethods().get(4),
           controller,
           request,
-          com.texaspoker.moment.TexasPokerVoicePrintService.receiveCurrentTimeResponse.getDefaultInstance(),
+          com.texaspoker.moment.TexasPokerVoicePrintService.ReceiveCurrentTimeResponse.getDefaultInstance(),
           com.google.protobuf.RpcUtil.generalizeCallback(
             done,
-            com.texaspoker.moment.TexasPokerVoicePrintService.receiveCurrentTimeResponse.class,
-            com.texaspoker.moment.TexasPokerVoicePrintService.receiveCurrentTimeResponse.getDefaultInstance()));
+            com.texaspoker.moment.TexasPokerVoicePrintService.ReceiveCurrentTimeResponse.class,
+            com.texaspoker.moment.TexasPokerVoicePrintService.ReceiveCurrentTimeResponse.getDefaultInstance()));
       }
 
       public  void verifyVoice(
           com.google.protobuf.RpcController controller,
-          com.texaspoker.moment.TexasPokerVoicePrintService.verifyVoiceRequest request,
-          com.google.protobuf.RpcCallback<com.texaspoker.moment.TexasPokerVoicePrintService.verifyVoiceResponse> done) {
+          com.texaspoker.moment.TexasPokerVoicePrintService.VerifyVoiceRequest request,
+          com.google.protobuf.RpcCallback<com.texaspoker.moment.TexasPokerVoicePrintService.VerifyVoiceResponse> done) {
         channel.callMethod(
           getDescriptor().getMethods().get(5),
           controller,
           request,
-          com.texaspoker.moment.TexasPokerVoicePrintService.verifyVoiceResponse.getDefaultInstance(),
+          com.texaspoker.moment.TexasPokerVoicePrintService.VerifyVoiceResponse.getDefaultInstance(),
           com.google.protobuf.RpcUtil.generalizeCallback(
             done,
-            com.texaspoker.moment.TexasPokerVoicePrintService.verifyVoiceResponse.class,
-            com.texaspoker.moment.TexasPokerVoicePrintService.verifyVoiceResponse.getDefaultInstance()));
+            com.texaspoker.moment.TexasPokerVoicePrintService.VerifyVoiceResponse.class,
+            com.texaspoker.moment.TexasPokerVoicePrintService.VerifyVoiceResponse.getDefaultInstance()));
       }
 
       public  void deVerifyVoice(
           com.google.protobuf.RpcController controller,
-          com.texaspoker.moment.TexasPokerVoicePrintService.deVerifyVoiceRequest request,
-          com.google.protobuf.RpcCallback<com.texaspoker.moment.TexasPokerVoicePrintService.deVerifyVoiceResponse> done) {
+          com.texaspoker.moment.TexasPokerVoicePrintService.DeVerifyVoiceRequest request,
+          com.google.protobuf.RpcCallback<com.texaspoker.moment.TexasPokerVoicePrintService.DeVerifyVoiceResponse> done) {
         channel.callMethod(
           getDescriptor().getMethods().get(6),
           controller,
           request,
-          com.texaspoker.moment.TexasPokerVoicePrintService.deVerifyVoiceResponse.getDefaultInstance(),
+          com.texaspoker.moment.TexasPokerVoicePrintService.DeVerifyVoiceResponse.getDefaultInstance(),
           com.google.protobuf.RpcUtil.generalizeCallback(
             done,
-            com.texaspoker.moment.TexasPokerVoicePrintService.deVerifyVoiceResponse.class,
-            com.texaspoker.moment.TexasPokerVoicePrintService.deVerifyVoiceResponse.getDefaultInstance()));
+            com.texaspoker.moment.TexasPokerVoicePrintService.DeVerifyVoiceResponse.class,
+            com.texaspoker.moment.TexasPokerVoicePrintService.DeVerifyVoiceResponse.getDefaultInstance()));
       }
 
       public  void createGroup(
           com.google.protobuf.RpcController controller,
-          com.texaspoker.moment.TexasPokerVoicePrintService.createGroupRequest request,
-          com.google.protobuf.RpcCallback<com.texaspoker.moment.TexasPokerVoicePrintService.createGroupResponse> done) {
+          com.texaspoker.moment.TexasPokerVoicePrintService.CreateGroupRequest request,
+          com.google.protobuf.RpcCallback<com.texaspoker.moment.TexasPokerVoicePrintService.CreateGroupResponse> done) {
         channel.callMethod(
           getDescriptor().getMethods().get(7),
           controller,
           request,
-          com.texaspoker.moment.TexasPokerVoicePrintService.createGroupResponse.getDefaultInstance(),
+          com.texaspoker.moment.TexasPokerVoicePrintService.CreateGroupResponse.getDefaultInstance(),
           com.google.protobuf.RpcUtil.generalizeCallback(
             done,
-            com.texaspoker.moment.TexasPokerVoicePrintService.createGroupResponse.class,
-            com.texaspoker.moment.TexasPokerVoicePrintService.createGroupResponse.getDefaultInstance()));
+            com.texaspoker.moment.TexasPokerVoicePrintService.CreateGroupResponse.class,
+            com.texaspoker.moment.TexasPokerVoicePrintService.CreateGroupResponse.getDefaultInstance()));
       }
 
       public  void deleteGroup(
           com.google.protobuf.RpcController controller,
-          com.texaspoker.moment.TexasPokerVoicePrintService.deleteGroupRequest request,
-          com.google.protobuf.RpcCallback<com.texaspoker.moment.TexasPokerVoicePrintService.deleteGroupResponse> done) {
+          com.texaspoker.moment.TexasPokerVoicePrintService.DeleteGroupRequest request,
+          com.google.protobuf.RpcCallback<com.texaspoker.moment.TexasPokerVoicePrintService.DeleteGroupResponse> done) {
         channel.callMethod(
           getDescriptor().getMethods().get(8),
           controller,
           request,
-          com.texaspoker.moment.TexasPokerVoicePrintService.deleteGroupResponse.getDefaultInstance(),
+          com.texaspoker.moment.TexasPokerVoicePrintService.DeleteGroupResponse.getDefaultInstance(),
           com.google.protobuf.RpcUtil.generalizeCallback(
             done,
-            com.texaspoker.moment.TexasPokerVoicePrintService.deleteGroupResponse.class,
-            com.texaspoker.moment.TexasPokerVoicePrintService.deleteGroupResponse.getDefaultInstance()));
+            com.texaspoker.moment.TexasPokerVoicePrintService.DeleteGroupResponse.class,
+            com.texaspoker.moment.TexasPokerVoicePrintService.DeleteGroupResponse.getDefaultInstance()));
       }
 
       public  void addUserToGroup(
           com.google.protobuf.RpcController controller,
-          com.texaspoker.moment.TexasPokerVoicePrintService.addUserToGroupRequest request,
-          com.google.protobuf.RpcCallback<com.texaspoker.moment.TexasPokerVoicePrintService.addUserToGroupResponse> done) {
+          com.texaspoker.moment.TexasPokerVoicePrintService.AddUserToGroupRequest request,
+          com.google.protobuf.RpcCallback<com.texaspoker.moment.TexasPokerVoicePrintService.AddUserToGroupResponse> done) {
         channel.callMethod(
           getDescriptor().getMethods().get(9),
           controller,
           request,
-          com.texaspoker.moment.TexasPokerVoicePrintService.addUserToGroupResponse.getDefaultInstance(),
+          com.texaspoker.moment.TexasPokerVoicePrintService.AddUserToGroupResponse.getDefaultInstance(),
           com.google.protobuf.RpcUtil.generalizeCallback(
             done,
-            com.texaspoker.moment.TexasPokerVoicePrintService.addUserToGroupResponse.class,
-            com.texaspoker.moment.TexasPokerVoicePrintService.addUserToGroupResponse.getDefaultInstance()));
+            com.texaspoker.moment.TexasPokerVoicePrintService.AddUserToGroupResponse.class,
+            com.texaspoker.moment.TexasPokerVoicePrintService.AddUserToGroupResponse.getDefaultInstance()));
       }
 
       public  void removeUserFromGroup(
           com.google.protobuf.RpcController controller,
-          com.texaspoker.moment.TexasPokerVoicePrintService.removeUserFromGroupRequest request,
-          com.google.protobuf.RpcCallback<com.texaspoker.moment.TexasPokerVoicePrintService.removeUserFromGroupResponse> done) {
+          com.texaspoker.moment.TexasPokerVoicePrintService.RemoveUserFromGroupRequest request,
+          com.google.protobuf.RpcCallback<com.texaspoker.moment.TexasPokerVoicePrintService.RemoveUserFromGroupResponse> done) {
         channel.callMethod(
           getDescriptor().getMethods().get(10),
           controller,
           request,
-          com.texaspoker.moment.TexasPokerVoicePrintService.removeUserFromGroupResponse.getDefaultInstance(),
+          com.texaspoker.moment.TexasPokerVoicePrintService.RemoveUserFromGroupResponse.getDefaultInstance(),
           com.google.protobuf.RpcUtil.generalizeCallback(
             done,
-            com.texaspoker.moment.TexasPokerVoicePrintService.removeUserFromGroupResponse.class,
-            com.texaspoker.moment.TexasPokerVoicePrintService.removeUserFromGroupResponse.getDefaultInstance()));
+            com.texaspoker.moment.TexasPokerVoicePrintService.RemoveUserFromGroupResponse.class,
+            com.texaspoker.moment.TexasPokerVoicePrintService.RemoveUserFromGroupResponse.getDefaultInstance()));
       }
     }
 
@@ -11517,59 +11921,59 @@ public final class TexasPokerVoicePrintService {
     }
 
     public interface BlockingInterface {
-      public com.texaspoker.moment.TexasPokerVoicePrintService.getAllPhrasesResponse getAllPhrases(
+      public com.texaspoker.moment.TexasPokerVoicePrintService.GetAllPhrasesResponse getAllPhrases(
           com.google.protobuf.RpcController controller,
-          com.texaspoker.moment.TexasPokerVoicePrintService.getAllPhrasesRequest request)
+          com.texaspoker.moment.TexasPokerVoicePrintService.GetAllPhrasesRequest request)
           throws com.google.protobuf.ServiceException;
 
-      public com.texaspoker.moment.TexasPokerVoicePrintService.createVoiceEnrollmentResponse createVoiceEnrollment(
+      public com.texaspoker.moment.TexasPokerVoicePrintService.CreateVoiceEnrollmentResponse createVoiceEnrollment(
           com.google.protobuf.RpcController controller,
-          com.texaspoker.moment.TexasPokerVoicePrintService.createVoiceEnrollmentRequest request)
+          com.texaspoker.moment.TexasPokerVoicePrintService.CreateVoiceEnrollmentRequest request)
           throws com.google.protobuf.ServiceException;
 
-      public com.texaspoker.moment.TexasPokerVoicePrintService.deRegistResponse deRegist(
+      public com.texaspoker.moment.TexasPokerVoicePrintService.DeRegistResponse deRegist(
           com.google.protobuf.RpcController controller,
-          com.texaspoker.moment.TexasPokerVoicePrintService.deRegistRequest request)
+          com.texaspoker.moment.TexasPokerVoicePrintService.DeRegistRequest request)
           throws com.google.protobuf.ServiceException;
 
-      public com.texaspoker.moment.TexasPokerVoicePrintService.getOnePhraseResponse getOnePhrase(
+      public com.texaspoker.moment.TexasPokerVoicePrintService.GetOnePhraseResponse getOnePhrase(
           com.google.protobuf.RpcController controller,
-          com.texaspoker.moment.TexasPokerVoicePrintService.getOnePhraseRequest request)
+          com.texaspoker.moment.TexasPokerVoicePrintService.GetOnePhraseRequest request)
           throws com.google.protobuf.ServiceException;
 
-      public com.texaspoker.moment.TexasPokerVoicePrintService.receiveCurrentTimeResponse receiveCurrentTime(
+      public com.texaspoker.moment.TexasPokerVoicePrintService.ReceiveCurrentTimeResponse receiveCurrentTime(
           com.google.protobuf.RpcController controller,
-          com.texaspoker.moment.TexasPokerVoicePrintService.receiveCurrentTimeRequest request)
+          com.texaspoker.moment.TexasPokerVoicePrintService.ReceiveCurrentTimeRequest request)
           throws com.google.protobuf.ServiceException;
 
-      public com.texaspoker.moment.TexasPokerVoicePrintService.verifyVoiceResponse verifyVoice(
+      public com.texaspoker.moment.TexasPokerVoicePrintService.VerifyVoiceResponse verifyVoice(
           com.google.protobuf.RpcController controller,
-          com.texaspoker.moment.TexasPokerVoicePrintService.verifyVoiceRequest request)
+          com.texaspoker.moment.TexasPokerVoicePrintService.VerifyVoiceRequest request)
           throws com.google.protobuf.ServiceException;
 
-      public com.texaspoker.moment.TexasPokerVoicePrintService.deVerifyVoiceResponse deVerifyVoice(
+      public com.texaspoker.moment.TexasPokerVoicePrintService.DeVerifyVoiceResponse deVerifyVoice(
           com.google.protobuf.RpcController controller,
-          com.texaspoker.moment.TexasPokerVoicePrintService.deVerifyVoiceRequest request)
+          com.texaspoker.moment.TexasPokerVoicePrintService.DeVerifyVoiceRequest request)
           throws com.google.protobuf.ServiceException;
 
-      public com.texaspoker.moment.TexasPokerVoicePrintService.createGroupResponse createGroup(
+      public com.texaspoker.moment.TexasPokerVoicePrintService.CreateGroupResponse createGroup(
           com.google.protobuf.RpcController controller,
-          com.texaspoker.moment.TexasPokerVoicePrintService.createGroupRequest request)
+          com.texaspoker.moment.TexasPokerVoicePrintService.CreateGroupRequest request)
           throws com.google.protobuf.ServiceException;
 
-      public com.texaspoker.moment.TexasPokerVoicePrintService.deleteGroupResponse deleteGroup(
+      public com.texaspoker.moment.TexasPokerVoicePrintService.DeleteGroupResponse deleteGroup(
           com.google.protobuf.RpcController controller,
-          com.texaspoker.moment.TexasPokerVoicePrintService.deleteGroupRequest request)
+          com.texaspoker.moment.TexasPokerVoicePrintService.DeleteGroupRequest request)
           throws com.google.protobuf.ServiceException;
 
-      public com.texaspoker.moment.TexasPokerVoicePrintService.addUserToGroupResponse addUserToGroup(
+      public com.texaspoker.moment.TexasPokerVoicePrintService.AddUserToGroupResponse addUserToGroup(
           com.google.protobuf.RpcController controller,
-          com.texaspoker.moment.TexasPokerVoicePrintService.addUserToGroupRequest request)
+          com.texaspoker.moment.TexasPokerVoicePrintService.AddUserToGroupRequest request)
           throws com.google.protobuf.ServiceException;
 
-      public com.texaspoker.moment.TexasPokerVoicePrintService.removeUserFromGroupResponse removeUserFromGroup(
+      public com.texaspoker.moment.TexasPokerVoicePrintService.RemoveUserFromGroupResponse removeUserFromGroup(
           com.google.protobuf.RpcController controller,
-          com.texaspoker.moment.TexasPokerVoicePrintService.removeUserFromGroupRequest request)
+          com.texaspoker.moment.TexasPokerVoicePrintService.RemoveUserFromGroupRequest request)
           throws com.google.protobuf.ServiceException;
     }
 
@@ -11580,135 +11984,135 @@ public final class TexasPokerVoicePrintService {
 
       private final com.google.protobuf.BlockingRpcChannel channel;
 
-      public com.texaspoker.moment.TexasPokerVoicePrintService.getAllPhrasesResponse getAllPhrases(
+      public com.texaspoker.moment.TexasPokerVoicePrintService.GetAllPhrasesResponse getAllPhrases(
           com.google.protobuf.RpcController controller,
-          com.texaspoker.moment.TexasPokerVoicePrintService.getAllPhrasesRequest request)
+          com.texaspoker.moment.TexasPokerVoicePrintService.GetAllPhrasesRequest request)
           throws com.google.protobuf.ServiceException {
-        return (com.texaspoker.moment.TexasPokerVoicePrintService.getAllPhrasesResponse) channel.callBlockingMethod(
+        return (com.texaspoker.moment.TexasPokerVoicePrintService.GetAllPhrasesResponse) channel.callBlockingMethod(
           getDescriptor().getMethods().get(0),
           controller,
           request,
-          com.texaspoker.moment.TexasPokerVoicePrintService.getAllPhrasesResponse.getDefaultInstance());
+          com.texaspoker.moment.TexasPokerVoicePrintService.GetAllPhrasesResponse.getDefaultInstance());
       }
 
 
-      public com.texaspoker.moment.TexasPokerVoicePrintService.createVoiceEnrollmentResponse createVoiceEnrollment(
+      public com.texaspoker.moment.TexasPokerVoicePrintService.CreateVoiceEnrollmentResponse createVoiceEnrollment(
           com.google.protobuf.RpcController controller,
-          com.texaspoker.moment.TexasPokerVoicePrintService.createVoiceEnrollmentRequest request)
+          com.texaspoker.moment.TexasPokerVoicePrintService.CreateVoiceEnrollmentRequest request)
           throws com.google.protobuf.ServiceException {
-        return (com.texaspoker.moment.TexasPokerVoicePrintService.createVoiceEnrollmentResponse) channel.callBlockingMethod(
+        return (com.texaspoker.moment.TexasPokerVoicePrintService.CreateVoiceEnrollmentResponse) channel.callBlockingMethod(
           getDescriptor().getMethods().get(1),
           controller,
           request,
-          com.texaspoker.moment.TexasPokerVoicePrintService.createVoiceEnrollmentResponse.getDefaultInstance());
+          com.texaspoker.moment.TexasPokerVoicePrintService.CreateVoiceEnrollmentResponse.getDefaultInstance());
       }
 
 
-      public com.texaspoker.moment.TexasPokerVoicePrintService.deRegistResponse deRegist(
+      public com.texaspoker.moment.TexasPokerVoicePrintService.DeRegistResponse deRegist(
           com.google.protobuf.RpcController controller,
-          com.texaspoker.moment.TexasPokerVoicePrintService.deRegistRequest request)
+          com.texaspoker.moment.TexasPokerVoicePrintService.DeRegistRequest request)
           throws com.google.protobuf.ServiceException {
-        return (com.texaspoker.moment.TexasPokerVoicePrintService.deRegistResponse) channel.callBlockingMethod(
+        return (com.texaspoker.moment.TexasPokerVoicePrintService.DeRegistResponse) channel.callBlockingMethod(
           getDescriptor().getMethods().get(2),
           controller,
           request,
-          com.texaspoker.moment.TexasPokerVoicePrintService.deRegistResponse.getDefaultInstance());
+          com.texaspoker.moment.TexasPokerVoicePrintService.DeRegistResponse.getDefaultInstance());
       }
 
 
-      public com.texaspoker.moment.TexasPokerVoicePrintService.getOnePhraseResponse getOnePhrase(
+      public com.texaspoker.moment.TexasPokerVoicePrintService.GetOnePhraseResponse getOnePhrase(
           com.google.protobuf.RpcController controller,
-          com.texaspoker.moment.TexasPokerVoicePrintService.getOnePhraseRequest request)
+          com.texaspoker.moment.TexasPokerVoicePrintService.GetOnePhraseRequest request)
           throws com.google.protobuf.ServiceException {
-        return (com.texaspoker.moment.TexasPokerVoicePrintService.getOnePhraseResponse) channel.callBlockingMethod(
+        return (com.texaspoker.moment.TexasPokerVoicePrintService.GetOnePhraseResponse) channel.callBlockingMethod(
           getDescriptor().getMethods().get(3),
           controller,
           request,
-          com.texaspoker.moment.TexasPokerVoicePrintService.getOnePhraseResponse.getDefaultInstance());
+          com.texaspoker.moment.TexasPokerVoicePrintService.GetOnePhraseResponse.getDefaultInstance());
       }
 
 
-      public com.texaspoker.moment.TexasPokerVoicePrintService.receiveCurrentTimeResponse receiveCurrentTime(
+      public com.texaspoker.moment.TexasPokerVoicePrintService.ReceiveCurrentTimeResponse receiveCurrentTime(
           com.google.protobuf.RpcController controller,
-          com.texaspoker.moment.TexasPokerVoicePrintService.receiveCurrentTimeRequest request)
+          com.texaspoker.moment.TexasPokerVoicePrintService.ReceiveCurrentTimeRequest request)
           throws com.google.protobuf.ServiceException {
-        return (com.texaspoker.moment.TexasPokerVoicePrintService.receiveCurrentTimeResponse) channel.callBlockingMethod(
+        return (com.texaspoker.moment.TexasPokerVoicePrintService.ReceiveCurrentTimeResponse) channel.callBlockingMethod(
           getDescriptor().getMethods().get(4),
           controller,
           request,
-          com.texaspoker.moment.TexasPokerVoicePrintService.receiveCurrentTimeResponse.getDefaultInstance());
+          com.texaspoker.moment.TexasPokerVoicePrintService.ReceiveCurrentTimeResponse.getDefaultInstance());
       }
 
 
-      public com.texaspoker.moment.TexasPokerVoicePrintService.verifyVoiceResponse verifyVoice(
+      public com.texaspoker.moment.TexasPokerVoicePrintService.VerifyVoiceResponse verifyVoice(
           com.google.protobuf.RpcController controller,
-          com.texaspoker.moment.TexasPokerVoicePrintService.verifyVoiceRequest request)
+          com.texaspoker.moment.TexasPokerVoicePrintService.VerifyVoiceRequest request)
           throws com.google.protobuf.ServiceException {
-        return (com.texaspoker.moment.TexasPokerVoicePrintService.verifyVoiceResponse) channel.callBlockingMethod(
+        return (com.texaspoker.moment.TexasPokerVoicePrintService.VerifyVoiceResponse) channel.callBlockingMethod(
           getDescriptor().getMethods().get(5),
           controller,
           request,
-          com.texaspoker.moment.TexasPokerVoicePrintService.verifyVoiceResponse.getDefaultInstance());
+          com.texaspoker.moment.TexasPokerVoicePrintService.VerifyVoiceResponse.getDefaultInstance());
       }
 
 
-      public com.texaspoker.moment.TexasPokerVoicePrintService.deVerifyVoiceResponse deVerifyVoice(
+      public com.texaspoker.moment.TexasPokerVoicePrintService.DeVerifyVoiceResponse deVerifyVoice(
           com.google.protobuf.RpcController controller,
-          com.texaspoker.moment.TexasPokerVoicePrintService.deVerifyVoiceRequest request)
+          com.texaspoker.moment.TexasPokerVoicePrintService.DeVerifyVoiceRequest request)
           throws com.google.protobuf.ServiceException {
-        return (com.texaspoker.moment.TexasPokerVoicePrintService.deVerifyVoiceResponse) channel.callBlockingMethod(
+        return (com.texaspoker.moment.TexasPokerVoicePrintService.DeVerifyVoiceResponse) channel.callBlockingMethod(
           getDescriptor().getMethods().get(6),
           controller,
           request,
-          com.texaspoker.moment.TexasPokerVoicePrintService.deVerifyVoiceResponse.getDefaultInstance());
+          com.texaspoker.moment.TexasPokerVoicePrintService.DeVerifyVoiceResponse.getDefaultInstance());
       }
 
 
-      public com.texaspoker.moment.TexasPokerVoicePrintService.createGroupResponse createGroup(
+      public com.texaspoker.moment.TexasPokerVoicePrintService.CreateGroupResponse createGroup(
           com.google.protobuf.RpcController controller,
-          com.texaspoker.moment.TexasPokerVoicePrintService.createGroupRequest request)
+          com.texaspoker.moment.TexasPokerVoicePrintService.CreateGroupRequest request)
           throws com.google.protobuf.ServiceException {
-        return (com.texaspoker.moment.TexasPokerVoicePrintService.createGroupResponse) channel.callBlockingMethod(
+        return (com.texaspoker.moment.TexasPokerVoicePrintService.CreateGroupResponse) channel.callBlockingMethod(
           getDescriptor().getMethods().get(7),
           controller,
           request,
-          com.texaspoker.moment.TexasPokerVoicePrintService.createGroupResponse.getDefaultInstance());
+          com.texaspoker.moment.TexasPokerVoicePrintService.CreateGroupResponse.getDefaultInstance());
       }
 
 
-      public com.texaspoker.moment.TexasPokerVoicePrintService.deleteGroupResponse deleteGroup(
+      public com.texaspoker.moment.TexasPokerVoicePrintService.DeleteGroupResponse deleteGroup(
           com.google.protobuf.RpcController controller,
-          com.texaspoker.moment.TexasPokerVoicePrintService.deleteGroupRequest request)
+          com.texaspoker.moment.TexasPokerVoicePrintService.DeleteGroupRequest request)
           throws com.google.protobuf.ServiceException {
-        return (com.texaspoker.moment.TexasPokerVoicePrintService.deleteGroupResponse) channel.callBlockingMethod(
+        return (com.texaspoker.moment.TexasPokerVoicePrintService.DeleteGroupResponse) channel.callBlockingMethod(
           getDescriptor().getMethods().get(8),
           controller,
           request,
-          com.texaspoker.moment.TexasPokerVoicePrintService.deleteGroupResponse.getDefaultInstance());
+          com.texaspoker.moment.TexasPokerVoicePrintService.DeleteGroupResponse.getDefaultInstance());
       }
 
 
-      public com.texaspoker.moment.TexasPokerVoicePrintService.addUserToGroupResponse addUserToGroup(
+      public com.texaspoker.moment.TexasPokerVoicePrintService.AddUserToGroupResponse addUserToGroup(
           com.google.protobuf.RpcController controller,
-          com.texaspoker.moment.TexasPokerVoicePrintService.addUserToGroupRequest request)
+          com.texaspoker.moment.TexasPokerVoicePrintService.AddUserToGroupRequest request)
           throws com.google.protobuf.ServiceException {
-        return (com.texaspoker.moment.TexasPokerVoicePrintService.addUserToGroupResponse) channel.callBlockingMethod(
+        return (com.texaspoker.moment.TexasPokerVoicePrintService.AddUserToGroupResponse) channel.callBlockingMethod(
           getDescriptor().getMethods().get(9),
           controller,
           request,
-          com.texaspoker.moment.TexasPokerVoicePrintService.addUserToGroupResponse.getDefaultInstance());
+          com.texaspoker.moment.TexasPokerVoicePrintService.AddUserToGroupResponse.getDefaultInstance());
       }
 
 
-      public com.texaspoker.moment.TexasPokerVoicePrintService.removeUserFromGroupResponse removeUserFromGroup(
+      public com.texaspoker.moment.TexasPokerVoicePrintService.RemoveUserFromGroupResponse removeUserFromGroup(
           com.google.protobuf.RpcController controller,
-          com.texaspoker.moment.TexasPokerVoicePrintService.removeUserFromGroupRequest request)
+          com.texaspoker.moment.TexasPokerVoicePrintService.RemoveUserFromGroupRequest request)
           throws com.google.protobuf.ServiceException {
-        return (com.texaspoker.moment.TexasPokerVoicePrintService.removeUserFromGroupResponse) channel.callBlockingMethod(
+        return (com.texaspoker.moment.TexasPokerVoicePrintService.RemoveUserFromGroupResponse) channel.callBlockingMethod(
           getDescriptor().getMethods().get(10),
           controller,
           request,
-          com.texaspoker.moment.TexasPokerVoicePrintService.removeUserFromGroupResponse.getDefaultInstance());
+          com.texaspoker.moment.TexasPokerVoicePrintService.RemoveUserFromGroupResponse.getDefaultInstance());
       }
 
     }
@@ -11717,115 +12121,115 @@ public final class TexasPokerVoicePrintService {
   }
 
   private static final com.google.protobuf.Descriptors.Descriptor
-    internal_static_texaspoker_getAllPhrasesRequest_descriptor;
+    internal_static_texaspoker_GetAllPhrasesRequest_descriptor;
   private static
     com.google.protobuf.GeneratedMessage.FieldAccessorTable
-      internal_static_texaspoker_getAllPhrasesRequest_fieldAccessorTable;
+      internal_static_texaspoker_GetAllPhrasesRequest_fieldAccessorTable;
   private static final com.google.protobuf.Descriptors.Descriptor
-    internal_static_texaspoker_getAllPhrasesResponse_descriptor;
+    internal_static_texaspoker_GetAllPhrasesResponse_descriptor;
   private static
     com.google.protobuf.GeneratedMessage.FieldAccessorTable
-      internal_static_texaspoker_getAllPhrasesResponse_fieldAccessorTable;
+      internal_static_texaspoker_GetAllPhrasesResponse_fieldAccessorTable;
   private static final com.google.protobuf.Descriptors.Descriptor
-    internal_static_texaspoker_createVoiceEnrollmentRequest_descriptor;
+    internal_static_texaspoker_CreateVoiceEnrollmentRequest_descriptor;
   private static
     com.google.protobuf.GeneratedMessage.FieldAccessorTable
-      internal_static_texaspoker_createVoiceEnrollmentRequest_fieldAccessorTable;
+      internal_static_texaspoker_CreateVoiceEnrollmentRequest_fieldAccessorTable;
   private static final com.google.protobuf.Descriptors.Descriptor
-    internal_static_texaspoker_createVoiceEnrollmentResponse_descriptor;
+    internal_static_texaspoker_CreateVoiceEnrollmentResponse_descriptor;
   private static
     com.google.protobuf.GeneratedMessage.FieldAccessorTable
-      internal_static_texaspoker_createVoiceEnrollmentResponse_fieldAccessorTable;
+      internal_static_texaspoker_CreateVoiceEnrollmentResponse_fieldAccessorTable;
   private static final com.google.protobuf.Descriptors.Descriptor
-    internal_static_texaspoker_deRegistRequest_descriptor;
+    internal_static_texaspoker_DeRegistRequest_descriptor;
   private static
     com.google.protobuf.GeneratedMessage.FieldAccessorTable
-      internal_static_texaspoker_deRegistRequest_fieldAccessorTable;
+      internal_static_texaspoker_DeRegistRequest_fieldAccessorTable;
   private static final com.google.protobuf.Descriptors.Descriptor
-    internal_static_texaspoker_deRegistResponse_descriptor;
+    internal_static_texaspoker_DeRegistResponse_descriptor;
   private static
     com.google.protobuf.GeneratedMessage.FieldAccessorTable
-      internal_static_texaspoker_deRegistResponse_fieldAccessorTable;
+      internal_static_texaspoker_DeRegistResponse_fieldAccessorTable;
   private static final com.google.protobuf.Descriptors.Descriptor
-    internal_static_texaspoker_getOnePhraseRequest_descriptor;
+    internal_static_texaspoker_GetOnePhraseRequest_descriptor;
   private static
     com.google.protobuf.GeneratedMessage.FieldAccessorTable
-      internal_static_texaspoker_getOnePhraseRequest_fieldAccessorTable;
+      internal_static_texaspoker_GetOnePhraseRequest_fieldAccessorTable;
   private static final com.google.protobuf.Descriptors.Descriptor
-    internal_static_texaspoker_getOnePhraseResponse_descriptor;
+    internal_static_texaspoker_GetOnePhraseResponse_descriptor;
   private static
     com.google.protobuf.GeneratedMessage.FieldAccessorTable
-      internal_static_texaspoker_getOnePhraseResponse_fieldAccessorTable;
+      internal_static_texaspoker_GetOnePhraseResponse_fieldAccessorTable;
   private static final com.google.protobuf.Descriptors.Descriptor
-    internal_static_texaspoker_receiveCurrentTimeRequest_descriptor;
+    internal_static_texaspoker_ReceiveCurrentTimeRequest_descriptor;
   private static
     com.google.protobuf.GeneratedMessage.FieldAccessorTable
-      internal_static_texaspoker_receiveCurrentTimeRequest_fieldAccessorTable;
+      internal_static_texaspoker_ReceiveCurrentTimeRequest_fieldAccessorTable;
   private static final com.google.protobuf.Descriptors.Descriptor
-    internal_static_texaspoker_receiveCurrentTimeResponse_descriptor;
+    internal_static_texaspoker_ReceiveCurrentTimeResponse_descriptor;
   private static
     com.google.protobuf.GeneratedMessage.FieldAccessorTable
-      internal_static_texaspoker_receiveCurrentTimeResponse_fieldAccessorTable;
+      internal_static_texaspoker_ReceiveCurrentTimeResponse_fieldAccessorTable;
   private static final com.google.protobuf.Descriptors.Descriptor
-    internal_static_texaspoker_verifyVoiceRequest_descriptor;
+    internal_static_texaspoker_VerifyVoiceRequest_descriptor;
   private static
     com.google.protobuf.GeneratedMessage.FieldAccessorTable
-      internal_static_texaspoker_verifyVoiceRequest_fieldAccessorTable;
+      internal_static_texaspoker_VerifyVoiceRequest_fieldAccessorTable;
   private static final com.google.protobuf.Descriptors.Descriptor
-    internal_static_texaspoker_verifyVoiceResponse_descriptor;
+    internal_static_texaspoker_VerifyVoiceResponse_descriptor;
   private static
     com.google.protobuf.GeneratedMessage.FieldAccessorTable
-      internal_static_texaspoker_verifyVoiceResponse_fieldAccessorTable;
+      internal_static_texaspoker_VerifyVoiceResponse_fieldAccessorTable;
   private static final com.google.protobuf.Descriptors.Descriptor
-    internal_static_texaspoker_deVerifyVoiceRequest_descriptor;
+    internal_static_texaspoker_DeVerifyVoiceRequest_descriptor;
   private static
     com.google.protobuf.GeneratedMessage.FieldAccessorTable
-      internal_static_texaspoker_deVerifyVoiceRequest_fieldAccessorTable;
+      internal_static_texaspoker_DeVerifyVoiceRequest_fieldAccessorTable;
   private static final com.google.protobuf.Descriptors.Descriptor
-    internal_static_texaspoker_deVerifyVoiceResponse_descriptor;
+    internal_static_texaspoker_DeVerifyVoiceResponse_descriptor;
   private static
     com.google.protobuf.GeneratedMessage.FieldAccessorTable
-      internal_static_texaspoker_deVerifyVoiceResponse_fieldAccessorTable;
+      internal_static_texaspoker_DeVerifyVoiceResponse_fieldAccessorTable;
   private static final com.google.protobuf.Descriptors.Descriptor
-    internal_static_texaspoker_createGroupRequest_descriptor;
+    internal_static_texaspoker_CreateGroupRequest_descriptor;
   private static
     com.google.protobuf.GeneratedMessage.FieldAccessorTable
-      internal_static_texaspoker_createGroupRequest_fieldAccessorTable;
+      internal_static_texaspoker_CreateGroupRequest_fieldAccessorTable;
   private static final com.google.protobuf.Descriptors.Descriptor
-    internal_static_texaspoker_createGroupResponse_descriptor;
+    internal_static_texaspoker_CreateGroupResponse_descriptor;
   private static
     com.google.protobuf.GeneratedMessage.FieldAccessorTable
-      internal_static_texaspoker_createGroupResponse_fieldAccessorTable;
+      internal_static_texaspoker_CreateGroupResponse_fieldAccessorTable;
   private static final com.google.protobuf.Descriptors.Descriptor
-    internal_static_texaspoker_deleteGroupRequest_descriptor;
+    internal_static_texaspoker_DeleteGroupRequest_descriptor;
   private static
     com.google.protobuf.GeneratedMessage.FieldAccessorTable
-      internal_static_texaspoker_deleteGroupRequest_fieldAccessorTable;
+      internal_static_texaspoker_DeleteGroupRequest_fieldAccessorTable;
   private static final com.google.protobuf.Descriptors.Descriptor
-    internal_static_texaspoker_deleteGroupResponse_descriptor;
+    internal_static_texaspoker_DeleteGroupResponse_descriptor;
   private static
     com.google.protobuf.GeneratedMessage.FieldAccessorTable
-      internal_static_texaspoker_deleteGroupResponse_fieldAccessorTable;
+      internal_static_texaspoker_DeleteGroupResponse_fieldAccessorTable;
   private static final com.google.protobuf.Descriptors.Descriptor
-    internal_static_texaspoker_addUserToGroupRequest_descriptor;
+    internal_static_texaspoker_AddUserToGroupRequest_descriptor;
   private static
     com.google.protobuf.GeneratedMessage.FieldAccessorTable
-      internal_static_texaspoker_addUserToGroupRequest_fieldAccessorTable;
+      internal_static_texaspoker_AddUserToGroupRequest_fieldAccessorTable;
   private static final com.google.protobuf.Descriptors.Descriptor
-    internal_static_texaspoker_addUserToGroupResponse_descriptor;
+    internal_static_texaspoker_AddUserToGroupResponse_descriptor;
   private static
     com.google.protobuf.GeneratedMessage.FieldAccessorTable
-      internal_static_texaspoker_addUserToGroupResponse_fieldAccessorTable;
+      internal_static_texaspoker_AddUserToGroupResponse_fieldAccessorTable;
   private static final com.google.protobuf.Descriptors.Descriptor
-    internal_static_texaspoker_removeUserFromGroupRequest_descriptor;
+    internal_static_texaspoker_RemoveUserFromGroupRequest_descriptor;
   private static
     com.google.protobuf.GeneratedMessage.FieldAccessorTable
-      internal_static_texaspoker_removeUserFromGroupRequest_fieldAccessorTable;
+      internal_static_texaspoker_RemoveUserFromGroupRequest_fieldAccessorTable;
   private static final com.google.protobuf.Descriptors.Descriptor
-    internal_static_texaspoker_removeUserFromGroupResponse_descriptor;
+    internal_static_texaspoker_RemoveUserFromGroupResponse_descriptor;
   private static
     com.google.protobuf.GeneratedMessage.FieldAccessorTable
-      internal_static_texaspoker_removeUserFromGroupResponse_fieldAccessorTable;
+      internal_static_texaspoker_RemoveUserFromGroupResponse_fieldAccessorTable;
 
   public static com.google.protobuf.Descriptors.FileDescriptor
       getDescriptor() {
@@ -11836,61 +12240,62 @@ public final class TexasPokerVoicePrintService {
   static {
     java.lang.String[] descriptorData = {
       "\n.server_proto/TexasPokerVoicePrintServi" +
-      "ce.proto\022\ntexaspoker\"$\n\024getAllPhrasesReq" +
-      "uest\022\014\n\004uuid\030\001 \002(\003\"9\n\025getAllPhrasesRespo" +
-      "nse\022\020\n\010vErrCode\030\001 \002(\005\022\016\n\006phrase\030\002 \003(\t\"Q\n" +
-      "\034createVoiceEnrollmentRequest\022\014\n\004uuid\030\001 " +
-      "\002(\003\022\016\n\006phrase\030\002 \001(\t\022\023\n\013vVoiceDatas\030\003 \001(\014" +
-      "\"1\n\035createVoiceEnrollmentResponse\022\020\n\010vEr" +
-      "rCode\030\001 \002(\005\"\037\n\017deRegistRequest\022\014\n\004uuid\030\001" +
-      " \002(\003\"$\n\020deRegistResponse\022\020\n\010vErrCode\030\001 \002" +
-      "(\005\"#\n\023getOnePhraseRequest\022\014\n\004uuid\030\001 \002(\003\"",
-      "8\n\024getOnePhraseResponse\022\020\n\010vErrCode\030\001 \002(" +
-      "\005\022\016\n\006phrase\030\002 \001(\t\">\n\031receiveCurrentTimeR" +
-      "equest\022\014\n\004uuid\030\001 \002(\003\022\023\n\013currentTime\030\002 \001(" +
-      "\003\".\n\032receiveCurrentTimeResponse\022\020\n\010vErrC" +
-      "ode\030\001 \002(\005\"\\\n\022verifyVoiceRequest\022\014\n\004uuid\030" +
-      "\001 \002(\003\022\016\n\006phrase\030\002 \001(\t\022\023\n\013vVoiceDatas\030\003 \001" +
-      "(\014\022\023\n\013currentTime\030\004 \001(\003\"J\n\023verifyVoiceRe" +
-      "sponse\022\020\n\010vErrCode\030\001 \002(\005\022\r\n\005count\030\002 \001(\005\022" +
-      "\022\n\ntotalCount\030\003 \001(\005\"$\n\024deVerifyVoiceRequ" +
-      "est\022\014\n\004uuid\030\001 \002(\003\")\n\025deVerifyVoiceRespon",
-      "se\022\020\n\010vErrCode\030\001 \002(\005\"$\n\022createGroupReque" +
-      "st\022\016\n\006roomId\030\001 \002(\003\"\'\n\023createGroupRespons" +
-      "e\022\020\n\010vErrCode\030\001 \002(\005\"$\n\022deleteGroupReques" +
-      "t\022\016\n\006roomId\030\001 \002(\003\"\'\n\023deleteGroupResponse" +
-      "\022\020\n\010vErrCode\030\001 \002(\005\"5\n\025addUserToGroupRequ" +
-      "est\022\016\n\006roomId\030\001 \002(\003\022\014\n\004uuid\030\002 \002(\003\"*\n\026add" +
-      "UserToGroupResponse\022\020\n\010vErrCode\030\001 \002(\005\":\n" +
-      "\032removeUserFromGroupRequest\022\016\n\006roomId\030\001 " +
-      "\002(\003\022\014\n\004uuid\030\002 \002(\003\"/\n\033removeUserFromGroup" +
-      "Response\022\020\n\010vErrCode\030\001 \002(\0052\335\007\n\021VoicePrin",
-      "tService\022T\n\rgetAllPhrases\022 .texaspoker.g" +
-      "etAllPhrasesRequest\032!.texaspoker.getAllP" +
-      "hrasesResponse\022l\n\025createVoiceEnrollment\022" +
-      "(.texaspoker.createVoiceEnrollmentReques" +
-      "t\032).texaspoker.createVoiceEnrollmentResp" +
-      "onse\022E\n\010deRegist\022\033.texaspoker.deRegistRe" +
-      "quest\032\034.texaspoker.deRegistResponse\022Q\n\014g" +
-      "etOnePhrase\022\037.texaspoker.getOnePhraseReq" +
-      "uest\032 .texaspoker.getOnePhraseResponse\022c" +
-      "\n\022receiveCurrentTime\022%.texaspoker.receiv",
-      "eCurrentTimeRequest\032&.texaspoker.receive" +
-      "CurrentTimeResponse\022N\n\013verifyVoice\022\036.tex" +
-      "aspoker.verifyVoiceRequest\032\037.texaspoker." +
-      "verifyVoiceResponse\022T\n\rdeVerifyVoice\022 .t" +
-      "exaspoker.deVerifyVoiceRequest\032!.texaspo" +
-      "ker.deVerifyVoiceResponse\022N\n\013createGroup" +
-      "\022\036.texaspoker.createGroupRequest\032\037.texas" +
-      "poker.createGroupResponse\022N\n\013deleteGroup" +
-      "\022\036.texaspoker.deleteGroupRequest\032\037.texas" +
-      "poker.deleteGroupResponse\022W\n\016addUserToGr",
-      "oup\022!.texaspoker.addUserToGroupRequest\032\"" +
-      ".texaspoker.addUserToGroupResponse\022f\n\023re" +
-      "moveUserFromGroup\022&.texaspoker.removeUse" +
-      "rFromGroupRequest\032\'.texaspoker.removeUse" +
-      "rFromGroupResponseB7\n\025com.texaspoker.mom" +
-      "entB\033TexasPokerVoicePrintService\210\001\001"
+      "ce.proto\022\ntexaspoker\"$\n\024GetAllPhrasesReq" +
+      "uest\022\014\n\004uuid\030\001 \002(\003\"9\n\025GetAllPhrasesRespo" +
+      "nse\022\020\n\010vErrCode\030\001 \002(\005\022\016\n\006phrase\030\002 \003(\t\"N\n" +
+      "\034CreateVoiceEnrollmentRequest\022\014\n\004uuid\030\001 " +
+      "\002(\003\022\016\n\006phrase\030\002 \001(\t\022\020\n\010filePath\030\003 \001(\t\"1\n" +
+      "\035CreateVoiceEnrollmentResponse\022\020\n\010vErrCo" +
+      "de\030\001 \002(\005\"\037\n\017DeRegistRequest\022\014\n\004uuid\030\001 \002(" +
+      "\003\"$\n\020DeRegistResponse\022\020\n\010vErrCode\030\001 \002(\005\"" +
+      "#\n\023GetOnePhraseRequest\022\014\n\004uuid\030\001 \002(\003\"8\n\024",
+      "GetOnePhraseResponse\022\020\n\010vErrCode\030\001 \002(\005\022\016" +
+      "\n\006phrase\030\002 \001(\t\">\n\031ReceiveCurrentTimeRequ" +
+      "est\022\014\n\004uuid\030\001 \002(\003\022\023\n\013currentTime\030\002 \001(\003\"." +
+      "\n\032ReceiveCurrentTimeResponse\022\020\n\010vErrCode" +
+      "\030\001 \002(\005\"{\n\022VerifyVoiceRequest\022\014\n\004uuid\030\001 \002" +
+      "(\003\022\016\n\006phrase\030\002 \001(\t\022\020\n\010filePath\030\003 \001(\t\022\023\n\013" +
+      "currentTime\030\004 \001(\003\022\020\n\010leagueid\030\005 \001(\003\022\016\n\006c" +
+      "lubid\030\006 \001(\003\"J\n\023VerifyVoiceResponse\022\020\n\010vE" +
+      "rrCode\030\001 \002(\005\022\r\n\005count\030\002 \001(\005\022\022\n\ntotalCoun" +
+      "t\030\003 \001(\005\"$\n\024DeVerifyVoiceRequest\022\014\n\004uuid\030",
+      "\001 \002(\003\")\n\025DeVerifyVoiceResponse\022\020\n\010vErrCo" +
+      "de\030\001 \002(\005\"$\n\022CreateGroupRequest\022\016\n\006roomId" +
+      "\030\001 \002(\003\"\'\n\023CreateGroupResponse\022\020\n\010vErrCod" +
+      "e\030\001 \002(\005\"$\n\022DeleteGroupRequest\022\016\n\006roomId\030" +
+      "\001 \002(\003\"\'\n\023DeleteGroupResponse\022\020\n\010vErrCode" +
+      "\030\001 \002(\005\"5\n\025AddUserToGroupRequest\022\016\n\006roomI" +
+      "d\030\001 \002(\003\022\014\n\004uuid\030\002 \002(\003\"*\n\026AddUserToGroupR" +
+      "esponse\022\020\n\010vErrCode\030\001 \002(\005\":\n\032RemoveUserF" +
+      "romGroupRequest\022\016\n\006roomId\030\001 \002(\003\022\014\n\004uuid\030" +
+      "\002 \002(\003\"/\n\033RemoveUserFromGroupResponse\022\020\n\010",
+      "vErrCode\030\001 \002(\0052\335\007\n\021VoicePrintService\022T\n\r" +
+      "getAllPhrases\022 .texaspoker.GetAllPhrases" +
+      "Request\032!.texaspoker.GetAllPhrasesRespon" +
+      "se\022l\n\025createVoiceEnrollment\022(.texaspoker" +
+      ".CreateVoiceEnrollmentRequest\032).texaspok" +
+      "er.CreateVoiceEnrollmentResponse\022E\n\010deRe" +
+      "gist\022\033.texaspoker.DeRegistRequest\032\034.texa" +
+      "spoker.DeRegistResponse\022Q\n\014getOnePhrase\022" +
+      "\037.texaspoker.GetOnePhraseRequest\032 .texas" +
+      "poker.GetOnePhraseResponse\022c\n\022receiveCur",
+      "rentTime\022%.texaspoker.ReceiveCurrentTime" +
+      "Request\032&.texaspoker.ReceiveCurrentTimeR" +
+      "esponse\022N\n\013verifyVoice\022\036.texaspoker.Veri" +
+      "fyVoiceRequest\032\037.texaspoker.VerifyVoiceR" +
+      "esponse\022T\n\rdeVerifyVoice\022 .texaspoker.De" +
+      "VerifyVoiceRequest\032!.texaspoker.DeVerify" +
+      "VoiceResponse\022N\n\013createGroup\022\036.texaspoke" +
+      "r.CreateGroupRequest\032\037.texaspoker.Create" +
+      "GroupResponse\022N\n\013deleteGroup\022\036.texaspoke" +
+      "r.DeleteGroupRequest\032\037.texaspoker.Delete",
+      "GroupResponse\022W\n\016addUserToGroup\022!.texasp" +
+      "oker.AddUserToGroupRequest\032\".texaspoker." +
+      "AddUserToGroupResponse\022f\n\023removeUserFrom" +
+      "Group\022&.texaspoker.RemoveUserFromGroupRe" +
+      "quest\032\'.texaspoker.RemoveUserFromGroupRe" +
+      "sponseB7\n\025com.texaspoker.momentB\033TexasPo" +
+      "kerVoicePrintService\210\001\001"
     };
     com.google.protobuf.Descriptors.FileDescriptor.InternalDescriptorAssigner assigner =
         new com.google.protobuf.Descriptors.FileDescriptor.    InternalDescriptorAssigner() {
@@ -11904,137 +12309,137 @@ public final class TexasPokerVoicePrintService {
       .internalBuildGeneratedFileFrom(descriptorData,
         new com.google.protobuf.Descriptors.FileDescriptor[] {
         }, assigner);
-    internal_static_texaspoker_getAllPhrasesRequest_descriptor =
+    internal_static_texaspoker_GetAllPhrasesRequest_descriptor =
       getDescriptor().getMessageTypes().get(0);
-    internal_static_texaspoker_getAllPhrasesRequest_fieldAccessorTable = new
+    internal_static_texaspoker_GetAllPhrasesRequest_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
-        internal_static_texaspoker_getAllPhrasesRequest_descriptor,
+        internal_static_texaspoker_GetAllPhrasesRequest_descriptor,
         new java.lang.String[] { "Uuid", });
-    internal_static_texaspoker_getAllPhrasesResponse_descriptor =
+    internal_static_texaspoker_GetAllPhrasesResponse_descriptor =
       getDescriptor().getMessageTypes().get(1);
-    internal_static_texaspoker_getAllPhrasesResponse_fieldAccessorTable = new
+    internal_static_texaspoker_GetAllPhrasesResponse_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
-        internal_static_texaspoker_getAllPhrasesResponse_descriptor,
+        internal_static_texaspoker_GetAllPhrasesResponse_descriptor,
         new java.lang.String[] { "VErrCode", "Phrase", });
-    internal_static_texaspoker_createVoiceEnrollmentRequest_descriptor =
+    internal_static_texaspoker_CreateVoiceEnrollmentRequest_descriptor =
       getDescriptor().getMessageTypes().get(2);
-    internal_static_texaspoker_createVoiceEnrollmentRequest_fieldAccessorTable = new
+    internal_static_texaspoker_CreateVoiceEnrollmentRequest_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
-        internal_static_texaspoker_createVoiceEnrollmentRequest_descriptor,
-        new java.lang.String[] { "Uuid", "Phrase", "VVoiceDatas", });
-    internal_static_texaspoker_createVoiceEnrollmentResponse_descriptor =
+        internal_static_texaspoker_CreateVoiceEnrollmentRequest_descriptor,
+        new java.lang.String[] { "Uuid", "Phrase", "FilePath", });
+    internal_static_texaspoker_CreateVoiceEnrollmentResponse_descriptor =
       getDescriptor().getMessageTypes().get(3);
-    internal_static_texaspoker_createVoiceEnrollmentResponse_fieldAccessorTable = new
+    internal_static_texaspoker_CreateVoiceEnrollmentResponse_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
-        internal_static_texaspoker_createVoiceEnrollmentResponse_descriptor,
+        internal_static_texaspoker_CreateVoiceEnrollmentResponse_descriptor,
         new java.lang.String[] { "VErrCode", });
-    internal_static_texaspoker_deRegistRequest_descriptor =
+    internal_static_texaspoker_DeRegistRequest_descriptor =
       getDescriptor().getMessageTypes().get(4);
-    internal_static_texaspoker_deRegistRequest_fieldAccessorTable = new
+    internal_static_texaspoker_DeRegistRequest_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
-        internal_static_texaspoker_deRegistRequest_descriptor,
+        internal_static_texaspoker_DeRegistRequest_descriptor,
         new java.lang.String[] { "Uuid", });
-    internal_static_texaspoker_deRegistResponse_descriptor =
+    internal_static_texaspoker_DeRegistResponse_descriptor =
       getDescriptor().getMessageTypes().get(5);
-    internal_static_texaspoker_deRegistResponse_fieldAccessorTable = new
+    internal_static_texaspoker_DeRegistResponse_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
-        internal_static_texaspoker_deRegistResponse_descriptor,
+        internal_static_texaspoker_DeRegistResponse_descriptor,
         new java.lang.String[] { "VErrCode", });
-    internal_static_texaspoker_getOnePhraseRequest_descriptor =
+    internal_static_texaspoker_GetOnePhraseRequest_descriptor =
       getDescriptor().getMessageTypes().get(6);
-    internal_static_texaspoker_getOnePhraseRequest_fieldAccessorTable = new
+    internal_static_texaspoker_GetOnePhraseRequest_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
-        internal_static_texaspoker_getOnePhraseRequest_descriptor,
+        internal_static_texaspoker_GetOnePhraseRequest_descriptor,
         new java.lang.String[] { "Uuid", });
-    internal_static_texaspoker_getOnePhraseResponse_descriptor =
+    internal_static_texaspoker_GetOnePhraseResponse_descriptor =
       getDescriptor().getMessageTypes().get(7);
-    internal_static_texaspoker_getOnePhraseResponse_fieldAccessorTable = new
+    internal_static_texaspoker_GetOnePhraseResponse_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
-        internal_static_texaspoker_getOnePhraseResponse_descriptor,
+        internal_static_texaspoker_GetOnePhraseResponse_descriptor,
         new java.lang.String[] { "VErrCode", "Phrase", });
-    internal_static_texaspoker_receiveCurrentTimeRequest_descriptor =
+    internal_static_texaspoker_ReceiveCurrentTimeRequest_descriptor =
       getDescriptor().getMessageTypes().get(8);
-    internal_static_texaspoker_receiveCurrentTimeRequest_fieldAccessorTable = new
+    internal_static_texaspoker_ReceiveCurrentTimeRequest_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
-        internal_static_texaspoker_receiveCurrentTimeRequest_descriptor,
+        internal_static_texaspoker_ReceiveCurrentTimeRequest_descriptor,
         new java.lang.String[] { "Uuid", "CurrentTime", });
-    internal_static_texaspoker_receiveCurrentTimeResponse_descriptor =
+    internal_static_texaspoker_ReceiveCurrentTimeResponse_descriptor =
       getDescriptor().getMessageTypes().get(9);
-    internal_static_texaspoker_receiveCurrentTimeResponse_fieldAccessorTable = new
+    internal_static_texaspoker_ReceiveCurrentTimeResponse_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
-        internal_static_texaspoker_receiveCurrentTimeResponse_descriptor,
+        internal_static_texaspoker_ReceiveCurrentTimeResponse_descriptor,
         new java.lang.String[] { "VErrCode", });
-    internal_static_texaspoker_verifyVoiceRequest_descriptor =
+    internal_static_texaspoker_VerifyVoiceRequest_descriptor =
       getDescriptor().getMessageTypes().get(10);
-    internal_static_texaspoker_verifyVoiceRequest_fieldAccessorTable = new
+    internal_static_texaspoker_VerifyVoiceRequest_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
-        internal_static_texaspoker_verifyVoiceRequest_descriptor,
-        new java.lang.String[] { "Uuid", "Phrase", "VVoiceDatas", "CurrentTime", });
-    internal_static_texaspoker_verifyVoiceResponse_descriptor =
+        internal_static_texaspoker_VerifyVoiceRequest_descriptor,
+        new java.lang.String[] { "Uuid", "Phrase", "FilePath", "CurrentTime", "Leagueid", "Clubid", });
+    internal_static_texaspoker_VerifyVoiceResponse_descriptor =
       getDescriptor().getMessageTypes().get(11);
-    internal_static_texaspoker_verifyVoiceResponse_fieldAccessorTable = new
+    internal_static_texaspoker_VerifyVoiceResponse_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
-        internal_static_texaspoker_verifyVoiceResponse_descriptor,
+        internal_static_texaspoker_VerifyVoiceResponse_descriptor,
         new java.lang.String[] { "VErrCode", "Count", "TotalCount", });
-    internal_static_texaspoker_deVerifyVoiceRequest_descriptor =
+    internal_static_texaspoker_DeVerifyVoiceRequest_descriptor =
       getDescriptor().getMessageTypes().get(12);
-    internal_static_texaspoker_deVerifyVoiceRequest_fieldAccessorTable = new
+    internal_static_texaspoker_DeVerifyVoiceRequest_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
-        internal_static_texaspoker_deVerifyVoiceRequest_descriptor,
+        internal_static_texaspoker_DeVerifyVoiceRequest_descriptor,
         new java.lang.String[] { "Uuid", });
-    internal_static_texaspoker_deVerifyVoiceResponse_descriptor =
+    internal_static_texaspoker_DeVerifyVoiceResponse_descriptor =
       getDescriptor().getMessageTypes().get(13);
-    internal_static_texaspoker_deVerifyVoiceResponse_fieldAccessorTable = new
+    internal_static_texaspoker_DeVerifyVoiceResponse_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
-        internal_static_texaspoker_deVerifyVoiceResponse_descriptor,
+        internal_static_texaspoker_DeVerifyVoiceResponse_descriptor,
         new java.lang.String[] { "VErrCode", });
-    internal_static_texaspoker_createGroupRequest_descriptor =
+    internal_static_texaspoker_CreateGroupRequest_descriptor =
       getDescriptor().getMessageTypes().get(14);
-    internal_static_texaspoker_createGroupRequest_fieldAccessorTable = new
+    internal_static_texaspoker_CreateGroupRequest_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
-        internal_static_texaspoker_createGroupRequest_descriptor,
+        internal_static_texaspoker_CreateGroupRequest_descriptor,
         new java.lang.String[] { "RoomId", });
-    internal_static_texaspoker_createGroupResponse_descriptor =
+    internal_static_texaspoker_CreateGroupResponse_descriptor =
       getDescriptor().getMessageTypes().get(15);
-    internal_static_texaspoker_createGroupResponse_fieldAccessorTable = new
+    internal_static_texaspoker_CreateGroupResponse_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
-        internal_static_texaspoker_createGroupResponse_descriptor,
+        internal_static_texaspoker_CreateGroupResponse_descriptor,
         new java.lang.String[] { "VErrCode", });
-    internal_static_texaspoker_deleteGroupRequest_descriptor =
+    internal_static_texaspoker_DeleteGroupRequest_descriptor =
       getDescriptor().getMessageTypes().get(16);
-    internal_static_texaspoker_deleteGroupRequest_fieldAccessorTable = new
+    internal_static_texaspoker_DeleteGroupRequest_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
-        internal_static_texaspoker_deleteGroupRequest_descriptor,
+        internal_static_texaspoker_DeleteGroupRequest_descriptor,
         new java.lang.String[] { "RoomId", });
-    internal_static_texaspoker_deleteGroupResponse_descriptor =
+    internal_static_texaspoker_DeleteGroupResponse_descriptor =
       getDescriptor().getMessageTypes().get(17);
-    internal_static_texaspoker_deleteGroupResponse_fieldAccessorTable = new
+    internal_static_texaspoker_DeleteGroupResponse_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
-        internal_static_texaspoker_deleteGroupResponse_descriptor,
+        internal_static_texaspoker_DeleteGroupResponse_descriptor,
         new java.lang.String[] { "VErrCode", });
-    internal_static_texaspoker_addUserToGroupRequest_descriptor =
+    internal_static_texaspoker_AddUserToGroupRequest_descriptor =
       getDescriptor().getMessageTypes().get(18);
-    internal_static_texaspoker_addUserToGroupRequest_fieldAccessorTable = new
+    internal_static_texaspoker_AddUserToGroupRequest_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
-        internal_static_texaspoker_addUserToGroupRequest_descriptor,
+        internal_static_texaspoker_AddUserToGroupRequest_descriptor,
         new java.lang.String[] { "RoomId", "Uuid", });
-    internal_static_texaspoker_addUserToGroupResponse_descriptor =
+    internal_static_texaspoker_AddUserToGroupResponse_descriptor =
       getDescriptor().getMessageTypes().get(19);
-    internal_static_texaspoker_addUserToGroupResponse_fieldAccessorTable = new
+    internal_static_texaspoker_AddUserToGroupResponse_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
-        internal_static_texaspoker_addUserToGroupResponse_descriptor,
+        internal_static_texaspoker_AddUserToGroupResponse_descriptor,
         new java.lang.String[] { "VErrCode", });
-    internal_static_texaspoker_removeUserFromGroupRequest_descriptor =
+    internal_static_texaspoker_RemoveUserFromGroupRequest_descriptor =
       getDescriptor().getMessageTypes().get(20);
-    internal_static_texaspoker_removeUserFromGroupRequest_fieldAccessorTable = new
+    internal_static_texaspoker_RemoveUserFromGroupRequest_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
-        internal_static_texaspoker_removeUserFromGroupRequest_descriptor,
+        internal_static_texaspoker_RemoveUserFromGroupRequest_descriptor,
         new java.lang.String[] { "RoomId", "Uuid", });
-    internal_static_texaspoker_removeUserFromGroupResponse_descriptor =
+    internal_static_texaspoker_RemoveUserFromGroupResponse_descriptor =
       getDescriptor().getMessageTypes().get(21);
-    internal_static_texaspoker_removeUserFromGroupResponse_fieldAccessorTable = new
+    internal_static_texaspoker_RemoveUserFromGroupResponse_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
-        internal_static_texaspoker_removeUserFromGroupResponse_descriptor,
+        internal_static_texaspoker_RemoveUserFromGroupResponse_descriptor,
         new java.lang.String[] { "VErrCode", });
   }
 
