@@ -396,6 +396,23 @@ public final class TexasPokerHttpBillBull {
      * </pre>
      */
     long getLMaxPoint();
+
+    /**
+     * <code>optional int32 bCredit = 20;</code>
+     *
+     * <pre>
+     * 默认为0,非授信牌局账单 1授信牌局账单
+     * </pre>
+     */
+    boolean hasBCredit();
+    /**
+     * <code>optional int32 bCredit = 20;</code>
+     *
+     * <pre>
+     * 默认为0,非授信牌局账单 1授信牌局账单
+     * </pre>
+     */
+    int getBCredit();
   }
   /**
    * Protobuf type {@code texaspoker.BullBillInfoNet}
@@ -566,6 +583,11 @@ public final class TexasPokerHttpBillBull {
             case 152: {
               bitField0_ |= 0x00020000;
               lMaxPoint_ = input.readInt64();
+              break;
+            }
+            case 160: {
+              bitField0_ |= 0x00040000;
+              bCredit_ = input.readInt32();
               break;
             }
           }
@@ -1183,6 +1205,29 @@ public final class TexasPokerHttpBillBull {
       return lMaxPoint_;
     }
 
+    public static final int BCREDIT_FIELD_NUMBER = 20;
+    private int bCredit_;
+    /**
+     * <code>optional int32 bCredit = 20;</code>
+     *
+     * <pre>
+     * 默认为0,非授信牌局账单 1授信牌局账单
+     * </pre>
+     */
+    public boolean hasBCredit() {
+      return ((bitField0_ & 0x00040000) == 0x00040000);
+    }
+    /**
+     * <code>optional int32 bCredit = 20;</code>
+     *
+     * <pre>
+     * 默认为0,非授信牌局账单 1授信牌局账单
+     * </pre>
+     */
+    public int getBCredit() {
+      return bCredit_;
+    }
+
     private void initFields() {
       lBillID_ = 0L;
       bOwnerDeleted_ = 0;
@@ -1203,6 +1248,7 @@ public final class TexasPokerHttpBillBull {
       sSyncedLeagueName_ = "";
       lProfitStacks_ = 0L;
       lMaxPoint_ = 0L;
+      bCredit_ = 0;
     }
     private byte memoizedIsInitialized = -1;
     public final boolean isInitialized() {
@@ -1290,6 +1336,9 @@ public final class TexasPokerHttpBillBull {
       if (((bitField0_ & 0x00020000) == 0x00020000)) {
         output.writeInt64(19, lMaxPoint_);
       }
+      if (((bitField0_ & 0x00040000) == 0x00040000)) {
+        output.writeInt32(20, bCredit_);
+      }
       getUnknownFields().writeTo(output);
     }
 
@@ -1374,6 +1423,10 @@ public final class TexasPokerHttpBillBull {
       if (((bitField0_ & 0x00020000) == 0x00020000)) {
         size += com.google.protobuf.CodedOutputStream
           .computeInt64Size(19, lMaxPoint_);
+      }
+      if (((bitField0_ & 0x00040000) == 0x00040000)) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeInt32Size(20, bCredit_);
       }
       size += getUnknownFields().getSerializedSize();
       memoizedSerializedSize = size;
@@ -1544,6 +1597,8 @@ public final class TexasPokerHttpBillBull {
         bitField0_ = (bitField0_ & ~0x00020000);
         lMaxPoint_ = 0L;
         bitField0_ = (bitField0_ & ~0x00040000);
+        bCredit_ = 0;
+        bitField0_ = (bitField0_ & ~0x00080000);
         return this;
       }
 
@@ -1657,6 +1712,10 @@ public final class TexasPokerHttpBillBull {
           to_bitField0_ |= 0x00020000;
         }
         result.lMaxPoint_ = lMaxPoint_;
+        if (((from_bitField0_ & 0x00080000) == 0x00080000)) {
+          to_bitField0_ |= 0x00040000;
+        }
+        result.bCredit_ = bCredit_;
         result.bitField0_ = to_bitField0_;
         onBuilt();
         return result;
@@ -1758,6 +1817,9 @@ public final class TexasPokerHttpBillBull {
         }
         if (other.hasLMaxPoint()) {
           setLMaxPoint(other.getLMaxPoint());
+        }
+        if (other.hasBCredit()) {
+          setBCredit(other.getBCredit());
         }
         this.mergeUnknownFields(other.getUnknownFields());
         return this;
@@ -3241,6 +3303,54 @@ public final class TexasPokerHttpBillBull {
         return this;
       }
 
+      private int bCredit_ ;
+      /**
+       * <code>optional int32 bCredit = 20;</code>
+       *
+       * <pre>
+       * 默认为0,非授信牌局账单 1授信牌局账单
+       * </pre>
+       */
+      public boolean hasBCredit() {
+        return ((bitField0_ & 0x00080000) == 0x00080000);
+      }
+      /**
+       * <code>optional int32 bCredit = 20;</code>
+       *
+       * <pre>
+       * 默认为0,非授信牌局账单 1授信牌局账单
+       * </pre>
+       */
+      public int getBCredit() {
+        return bCredit_;
+      }
+      /**
+       * <code>optional int32 bCredit = 20;</code>
+       *
+       * <pre>
+       * 默认为0,非授信牌局账单 1授信牌局账单
+       * </pre>
+       */
+      public Builder setBCredit(int value) {
+        bitField0_ |= 0x00080000;
+        bCredit_ = value;
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>optional int32 bCredit = 20;</code>
+       *
+       * <pre>
+       * 默认为0,非授信牌局账单 1授信牌局账单
+       * </pre>
+       */
+      public Builder clearBCredit() {
+        bitField0_ = (bitField0_ & ~0x00080000);
+        bCredit_ = 0;
+        onChanged();
+        return this;
+      }
+
       // @@protoc_insertion_point(builder_scope:texaspoker.BullBillInfoNet)
     }
 
@@ -3392,6 +3502,58 @@ public final class TexasPokerHttpBillBull {
      * </pre>
      */
     long getLFromClubCreatorNameUuid();
+
+    /**
+     * <code>optional string sBillUrl = 7;</code>
+     *
+     * <pre>
+     * 战绩详情url
+     * </pre>
+     */
+    boolean hasSBillUrl();
+    /**
+     * <code>optional string sBillUrl = 7;</code>
+     *
+     * <pre>
+     * 战绩详情url
+     * </pre>
+     */
+    java.lang.String getSBillUrl();
+    /**
+     * <code>optional string sBillUrl = 7;</code>
+     *
+     * <pre>
+     * 战绩详情url
+     * </pre>
+     */
+    com.google.protobuf.ByteString
+        getSBillUrlBytes();
+
+    /**
+     * <code>optional string sBillShareUrl = 8;</code>
+     *
+     * <pre>
+     * 战绩详情分享url
+     * </pre>
+     */
+    boolean hasSBillShareUrl();
+    /**
+     * <code>optional string sBillShareUrl = 8;</code>
+     *
+     * <pre>
+     * 战绩详情分享url
+     * </pre>
+     */
+    java.lang.String getSBillShareUrl();
+    /**
+     * <code>optional string sBillShareUrl = 8;</code>
+     *
+     * <pre>
+     * 战绩详情分享url
+     * </pre>
+     */
+    com.google.protobuf.ByteString
+        getSBillShareUrlBytes();
   }
   /**
    * Protobuf type {@code texaspoker.BullBillBaseInfoNet}
@@ -3488,6 +3650,18 @@ public final class TexasPokerHttpBillBull {
             case 48: {
               bitField0_ |= 0x00000020;
               lFromClubCreatorNameUuid_ = input.readInt64();
+              break;
+            }
+            case 58: {
+              com.google.protobuf.ByteString bs = input.readBytes();
+              bitField0_ |= 0x00000040;
+              sBillUrl_ = bs;
+              break;
+            }
+            case 66: {
+              com.google.protobuf.ByteString bs = input.readBytes();
+              bitField0_ |= 0x00000080;
+              sBillShareUrl_ = bs;
               break;
             }
           }
@@ -3771,6 +3945,114 @@ public final class TexasPokerHttpBillBull {
       return lFromClubCreatorNameUuid_;
     }
 
+    public static final int SBILLURL_FIELD_NUMBER = 7;
+    private java.lang.Object sBillUrl_;
+    /**
+     * <code>optional string sBillUrl = 7;</code>
+     *
+     * <pre>
+     * 战绩详情url
+     * </pre>
+     */
+    public boolean hasSBillUrl() {
+      return ((bitField0_ & 0x00000040) == 0x00000040);
+    }
+    /**
+     * <code>optional string sBillUrl = 7;</code>
+     *
+     * <pre>
+     * 战绩详情url
+     * </pre>
+     */
+    public java.lang.String getSBillUrl() {
+      java.lang.Object ref = sBillUrl_;
+      if (ref instanceof java.lang.String) {
+        return (java.lang.String) ref;
+      } else {
+        com.google.protobuf.ByteString bs = 
+            (com.google.protobuf.ByteString) ref;
+        java.lang.String s = bs.toStringUtf8();
+        if (bs.isValidUtf8()) {
+          sBillUrl_ = s;
+        }
+        return s;
+      }
+    }
+    /**
+     * <code>optional string sBillUrl = 7;</code>
+     *
+     * <pre>
+     * 战绩详情url
+     * </pre>
+     */
+    public com.google.protobuf.ByteString
+        getSBillUrlBytes() {
+      java.lang.Object ref = sBillUrl_;
+      if (ref instanceof java.lang.String) {
+        com.google.protobuf.ByteString b = 
+            com.google.protobuf.ByteString.copyFromUtf8(
+                (java.lang.String) ref);
+        sBillUrl_ = b;
+        return b;
+      } else {
+        return (com.google.protobuf.ByteString) ref;
+      }
+    }
+
+    public static final int SBILLSHAREURL_FIELD_NUMBER = 8;
+    private java.lang.Object sBillShareUrl_;
+    /**
+     * <code>optional string sBillShareUrl = 8;</code>
+     *
+     * <pre>
+     * 战绩详情分享url
+     * </pre>
+     */
+    public boolean hasSBillShareUrl() {
+      return ((bitField0_ & 0x00000080) == 0x00000080);
+    }
+    /**
+     * <code>optional string sBillShareUrl = 8;</code>
+     *
+     * <pre>
+     * 战绩详情分享url
+     * </pre>
+     */
+    public java.lang.String getSBillShareUrl() {
+      java.lang.Object ref = sBillShareUrl_;
+      if (ref instanceof java.lang.String) {
+        return (java.lang.String) ref;
+      } else {
+        com.google.protobuf.ByteString bs = 
+            (com.google.protobuf.ByteString) ref;
+        java.lang.String s = bs.toStringUtf8();
+        if (bs.isValidUtf8()) {
+          sBillShareUrl_ = s;
+        }
+        return s;
+      }
+    }
+    /**
+     * <code>optional string sBillShareUrl = 8;</code>
+     *
+     * <pre>
+     * 战绩详情分享url
+     * </pre>
+     */
+    public com.google.protobuf.ByteString
+        getSBillShareUrlBytes() {
+      java.lang.Object ref = sBillShareUrl_;
+      if (ref instanceof java.lang.String) {
+        com.google.protobuf.ByteString b = 
+            com.google.protobuf.ByteString.copyFromUtf8(
+                (java.lang.String) ref);
+        sBillShareUrl_ = b;
+        return b;
+      } else {
+        return (com.google.protobuf.ByteString) ref;
+      }
+    }
+
     private void initFields() {
       stBullBillInfoNet_ = com.texaspoker.moment.TexasPokerHttpBillBull.BullBillInfoNet.getDefaultInstance();
       bClubManager_ = 0;
@@ -3778,6 +4060,8 @@ public final class TexasPokerHttpBillBull {
       sFromClubUrl_ = "";
       sFromClubCreatorName_ = "";
       lFromClubCreatorNameUuid_ = 0L;
+      sBillUrl_ = "";
+      sBillShareUrl_ = "";
     }
     private byte memoizedIsInitialized = -1;
     public final boolean isInitialized() {
@@ -3816,6 +4100,12 @@ public final class TexasPokerHttpBillBull {
       if (((bitField0_ & 0x00000020) == 0x00000020)) {
         output.writeInt64(6, lFromClubCreatorNameUuid_);
       }
+      if (((bitField0_ & 0x00000040) == 0x00000040)) {
+        output.writeBytes(7, getSBillUrlBytes());
+      }
+      if (((bitField0_ & 0x00000080) == 0x00000080)) {
+        output.writeBytes(8, getSBillShareUrlBytes());
+      }
       getUnknownFields().writeTo(output);
     }
 
@@ -3848,6 +4138,14 @@ public final class TexasPokerHttpBillBull {
       if (((bitField0_ & 0x00000020) == 0x00000020)) {
         size += com.google.protobuf.CodedOutputStream
           .computeInt64Size(6, lFromClubCreatorNameUuid_);
+      }
+      if (((bitField0_ & 0x00000040) == 0x00000040)) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeBytesSize(7, getSBillUrlBytes());
+      }
+      if (((bitField0_ & 0x00000080) == 0x00000080)) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeBytesSize(8, getSBillShareUrlBytes());
       }
       size += getUnknownFields().getSerializedSize();
       memoizedSerializedSize = size;
@@ -3987,6 +4285,10 @@ public final class TexasPokerHttpBillBull {
         bitField0_ = (bitField0_ & ~0x00000010);
         lFromClubCreatorNameUuid_ = 0L;
         bitField0_ = (bitField0_ & ~0x00000020);
+        sBillUrl_ = "";
+        bitField0_ = (bitField0_ & ~0x00000040);
+        sBillShareUrl_ = "";
+        bitField0_ = (bitField0_ & ~0x00000080);
         return this;
       }
 
@@ -4043,6 +4345,14 @@ public final class TexasPokerHttpBillBull {
           to_bitField0_ |= 0x00000020;
         }
         result.lFromClubCreatorNameUuid_ = lFromClubCreatorNameUuid_;
+        if (((from_bitField0_ & 0x00000040) == 0x00000040)) {
+          to_bitField0_ |= 0x00000040;
+        }
+        result.sBillUrl_ = sBillUrl_;
+        if (((from_bitField0_ & 0x00000080) == 0x00000080)) {
+          to_bitField0_ |= 0x00000080;
+        }
+        result.sBillShareUrl_ = sBillShareUrl_;
         result.bitField0_ = to_bitField0_;
         onBuilt();
         return result;
@@ -4082,6 +4392,16 @@ public final class TexasPokerHttpBillBull {
         }
         if (other.hasLFromClubCreatorNameUuid()) {
           setLFromClubCreatorNameUuid(other.getLFromClubCreatorNameUuid());
+        }
+        if (other.hasSBillUrl()) {
+          bitField0_ |= 0x00000040;
+          sBillUrl_ = other.sBillUrl_;
+          onChanged();
+        }
+        if (other.hasSBillShareUrl()) {
+          bitField0_ |= 0x00000080;
+          sBillShareUrl_ = other.sBillShareUrl_;
+          onChanged();
         }
         this.mergeUnknownFields(other.getUnknownFields());
         return this;
@@ -4660,6 +4980,206 @@ public final class TexasPokerHttpBillBull {
       public Builder clearLFromClubCreatorNameUuid() {
         bitField0_ = (bitField0_ & ~0x00000020);
         lFromClubCreatorNameUuid_ = 0L;
+        onChanged();
+        return this;
+      }
+
+      private java.lang.Object sBillUrl_ = "";
+      /**
+       * <code>optional string sBillUrl = 7;</code>
+       *
+       * <pre>
+       * 战绩详情url
+       * </pre>
+       */
+      public boolean hasSBillUrl() {
+        return ((bitField0_ & 0x00000040) == 0x00000040);
+      }
+      /**
+       * <code>optional string sBillUrl = 7;</code>
+       *
+       * <pre>
+       * 战绩详情url
+       * </pre>
+       */
+      public java.lang.String getSBillUrl() {
+        java.lang.Object ref = sBillUrl_;
+        if (!(ref instanceof java.lang.String)) {
+          com.google.protobuf.ByteString bs =
+              (com.google.protobuf.ByteString) ref;
+          java.lang.String s = bs.toStringUtf8();
+          if (bs.isValidUtf8()) {
+            sBillUrl_ = s;
+          }
+          return s;
+        } else {
+          return (java.lang.String) ref;
+        }
+      }
+      /**
+       * <code>optional string sBillUrl = 7;</code>
+       *
+       * <pre>
+       * 战绩详情url
+       * </pre>
+       */
+      public com.google.protobuf.ByteString
+          getSBillUrlBytes() {
+        java.lang.Object ref = sBillUrl_;
+        if (ref instanceof String) {
+          com.google.protobuf.ByteString b = 
+              com.google.protobuf.ByteString.copyFromUtf8(
+                  (java.lang.String) ref);
+          sBillUrl_ = b;
+          return b;
+        } else {
+          return (com.google.protobuf.ByteString) ref;
+        }
+      }
+      /**
+       * <code>optional string sBillUrl = 7;</code>
+       *
+       * <pre>
+       * 战绩详情url
+       * </pre>
+       */
+      public Builder setSBillUrl(
+          java.lang.String value) {
+        if (value == null) {
+    throw new NullPointerException();
+  }
+  bitField0_ |= 0x00000040;
+        sBillUrl_ = value;
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>optional string sBillUrl = 7;</code>
+       *
+       * <pre>
+       * 战绩详情url
+       * </pre>
+       */
+      public Builder clearSBillUrl() {
+        bitField0_ = (bitField0_ & ~0x00000040);
+        sBillUrl_ = getDefaultInstance().getSBillUrl();
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>optional string sBillUrl = 7;</code>
+       *
+       * <pre>
+       * 战绩详情url
+       * </pre>
+       */
+      public Builder setSBillUrlBytes(
+          com.google.protobuf.ByteString value) {
+        if (value == null) {
+    throw new NullPointerException();
+  }
+  bitField0_ |= 0x00000040;
+        sBillUrl_ = value;
+        onChanged();
+        return this;
+      }
+
+      private java.lang.Object sBillShareUrl_ = "";
+      /**
+       * <code>optional string sBillShareUrl = 8;</code>
+       *
+       * <pre>
+       * 战绩详情分享url
+       * </pre>
+       */
+      public boolean hasSBillShareUrl() {
+        return ((bitField0_ & 0x00000080) == 0x00000080);
+      }
+      /**
+       * <code>optional string sBillShareUrl = 8;</code>
+       *
+       * <pre>
+       * 战绩详情分享url
+       * </pre>
+       */
+      public java.lang.String getSBillShareUrl() {
+        java.lang.Object ref = sBillShareUrl_;
+        if (!(ref instanceof java.lang.String)) {
+          com.google.protobuf.ByteString bs =
+              (com.google.protobuf.ByteString) ref;
+          java.lang.String s = bs.toStringUtf8();
+          if (bs.isValidUtf8()) {
+            sBillShareUrl_ = s;
+          }
+          return s;
+        } else {
+          return (java.lang.String) ref;
+        }
+      }
+      /**
+       * <code>optional string sBillShareUrl = 8;</code>
+       *
+       * <pre>
+       * 战绩详情分享url
+       * </pre>
+       */
+      public com.google.protobuf.ByteString
+          getSBillShareUrlBytes() {
+        java.lang.Object ref = sBillShareUrl_;
+        if (ref instanceof String) {
+          com.google.protobuf.ByteString b = 
+              com.google.protobuf.ByteString.copyFromUtf8(
+                  (java.lang.String) ref);
+          sBillShareUrl_ = b;
+          return b;
+        } else {
+          return (com.google.protobuf.ByteString) ref;
+        }
+      }
+      /**
+       * <code>optional string sBillShareUrl = 8;</code>
+       *
+       * <pre>
+       * 战绩详情分享url
+       * </pre>
+       */
+      public Builder setSBillShareUrl(
+          java.lang.String value) {
+        if (value == null) {
+    throw new NullPointerException();
+  }
+  bitField0_ |= 0x00000080;
+        sBillShareUrl_ = value;
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>optional string sBillShareUrl = 8;</code>
+       *
+       * <pre>
+       * 战绩详情分享url
+       * </pre>
+       */
+      public Builder clearSBillShareUrl() {
+        bitField0_ = (bitField0_ & ~0x00000080);
+        sBillShareUrl_ = getDefaultInstance().getSBillShareUrl();
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>optional string sBillShareUrl = 8;</code>
+       *
+       * <pre>
+       * 战绩详情分享url
+       * </pre>
+       */
+      public Builder setSBillShareUrlBytes(
+          com.google.protobuf.ByteString value) {
+        if (value == null) {
+    throw new NullPointerException();
+  }
+  bitField0_ |= 0x00000080;
+        sBillShareUrl_ = value;
         onChanged();
         return this;
       }
@@ -16084,7 +16604,7 @@ public final class TexasPokerHttpBillBull {
       "oto\022\ntexaspoker\032#client_proto/TexasPoker" +
       "Common.proto\032%client_proto/TexasPokerHtt" +
       "pUser.proto\032!client_proto/TexasPokerBull" +
-      ".proto\"\224\004\n\017BullBillInfoNet\022\017\n\007lBillID\030\001 " +
+      ".proto\"\245\004\n\017BullBillInfoNet\022\017\n\007lBillID\030\001 " +
       "\002(\003\022\025\n\rbOwnerDeleted\030\002 \001(\005\022\021\n\tsRoomName\030" +
       "\003 \001(\t\0229\n\024stCreateUserBaseInfo\030\004 \001(\0132\033.te" +
       "xaspoker.UserBaseInfoNet\022\023\n\013lCreateTime\030" +
@@ -16097,55 +16617,56 @@ public final class TexasPokerHttpBillBull {
       "OM_TYPE\022\021\n\tsFromText\030\016 \001(\t\022\023\n\013lFromRoomI" +
       "d\030\017 \001(\003\022\027\n\017lSyncedLeagueId\030\020 \001(\003\022\031\n\021sSyn" +
       "cedLeagueName\030\021 \001(\t\022\025\n\rlProfitStacks\030\022 \001" +
-      "(\003\022\021\n\tlMaxPoint\030\023 \001(\003\"\320\001\n\023BullBillBaseIn" +
-      "foNet\0226\n\021stBullBillInfoNet\030\001 \001(\0132\033.texas" +
-      "poker.BullBillInfoNet\022\024\n\014bClubManager\030\002 ",
-      "\001(\005\022\025\n\rsFromClubName\030\003 \001(\t\022\024\n\014sFromClubU" +
-      "rl\030\004 \001(\t\022\034\n\024sFromClubCreatorName\030\005 \001(\t\022 " +
-      "\n\030lFromClubCreatorNameUuid\030\006 \001(\003\"z\n\023User" +
-      "BullBillInfoNet\022\014\n\004uuid\030\001 \002(\003\022\027\n\017lTotalB" +
-      "uyStacks\030\002 \001(\003\022\030\n\020lRemainBuyStacks\030\003 \001(\003" +
-      "\022\017\n\007lClubId\030\004 \001(\003\022\021\n\tsClubName\030\005 \001(\t\"j\n\024" +
-      "ShareBullBillInfoNet\022>\n\025stBullBillBaseIn" +
-      "foNet\030\001 \002(\0132\037.texaspoker.BullBillBaseInf" +
-      "oNet\022\022\n\nlShareUuid\030\002 \001(\003\":\n\031CSGetBullBil" +
-      "lInfoByRoomID\022\014\n\004uuid\030\001 \002(\003\022\017\n\007lRoomID\030\002",
-      " \001(\003\"\274\002\n\034SCGetBullBillInfoByRoomIDRsp\022-\n" +
-      "\010eErrCode\030\001 \002(\0162\033.texaspoker.ERROR_CODE_" +
-      "TYPE\022>\n\025stBullBillBaseInfoNet\030\002 \001(\0132\037.te" +
-      "xaspoker.BullBillBaseInfoNet\022+\n\006vPlays\030\003" +
-      " \003(\0132\033.texaspoker.UserBaseInfoNet\0224\n\017vSt" +
-      "andBysOnline\030\004 \003(\0132\033.texaspoker.UserBase" +
-      "InfoNet\0225\n\020vStandBysOffline\030\005 \003(\0132\033.texa" +
-      "spoker.UserBaseInfoNet\022\023\n\013lGameRoomID\030\006 " +
-      "\001(\003\"1\n\020CSRemoveBullBill\022\017\n\007lBillID\030\001 \002(\003" +
-      "\022\014\n\004uuid\030\002 \002(\003\"U\n\023SCRemoveBullBillRsp\022-\n",
-      "\010eErrCode\030\001 \002(\0162\033.texaspoker.ERROR_CODE_" +
-      "TYPE\022\017\n\007lBillID\030\002 \001(\003\"k\n\022CSGetBullBillIn" +
-      "fos\022\014\n\004uuid\030\001 \002(\003\022\017\n\007lClubId\030\002 \001(\003\022\023\n\013lN" +
-      "ewestTime\030\003 \001(\003\022\014\n\004iNum\030\004 \001(\005\022\023\n\013sTimeZo" +
-      "neId\030\005 \002(\t\"\205\002\n\025SCGetBullBillInfosRsp\022-\n\010" +
-      "eErrCode\030\001 \002(\0162\033.texaspoker.ERROR_CODE_T" +
-      "YPE\022\017\n\007lClubId\030\002 \001(\003\022\014\n\004iNum\030\003 \001(\005\022=\n\024vB" +
-      "ullBillBaseInfoNet\030\004 \003(\0132\037.texaspoker.Bu" +
-      "llBillBaseInfoNet\022\023\n\013lNewestTime\030\005 \001(\003\022J" +
-      "\n\033stUserStatisticsInfoNetBull\030\006 \003(\0132%.te",
-      "xaspoker.UserStatisticsInfoNetBull\"N\n\031CS" +
-      "GetBullBillInfoByBillID\022\014\n\004uuid\030\001 \002(\003\022\017\n" +
-      "\007lBillID\030\002 \002(\003\022\022\n\niShareFlag\030\003 \001(\005\"\272\001\n\034S" +
-      "CGetBullBillInfoByBillIDRsp\022-\n\010eErrCode\030" +
-      "\001 \002(\0162\033.texaspoker.ERROR_CODE_TYPE\022>\n\025st" +
-      "BullBillBaseInfoNet\030\002 \001(\0132\037.texaspoker.B" +
-      "ullBillBaseInfoNet\022\022\n\niShareFlag\030\003 \001(\005\022\027" +
-      "\n\017sHandHistroyUrl\030\004 \001(\t\"R\n CSGetPokerBul" +
-      "lHandResultByHandID\022\014\n\004uuid\030\001 \002(\003\022\017\n\007lBi" +
-      "llID\030\002 \002(\003\022\017\n\007lHandID\030\003 \002(\003\"\245\001\n#SCGetPok",
-      "erBullHandResultByHandIDRsp\022-\n\010eErrCode\030" +
-      "\001 \002(\0162\033.texaspoker.ERROR_CODE_TYPE\022\017\n\007lB" +
-      "illID\030\002 \002(\003\022>\n\025stPokerBullHandResult\030\003 \001" +
-      "(\0132\037.texaspoker.PokerBullHandResultB/\n\025c" +
-      "om.texaspoker.momentB\026TexasPokerHttpBill" +
-      "Bull"
+      "(\003\022\021\n\tlMaxPoint\030\023 \001(\003\022\017\n\007bCredit\030\024 \001(\005\"\371" +
+      "\001\n\023BullBillBaseInfoNet\0226\n\021stBullBillInfo" +
+      "Net\030\001 \001(\0132\033.texaspoker.BullBillInfoNet\022\024",
+      "\n\014bClubManager\030\002 \001(\005\022\025\n\rsFromClubName\030\003 " +
+      "\001(\t\022\024\n\014sFromClubUrl\030\004 \001(\t\022\034\n\024sFromClubCr" +
+      "eatorName\030\005 \001(\t\022 \n\030lFromClubCreatorNameU" +
+      "uid\030\006 \001(\003\022\020\n\010sBillUrl\030\007 \001(\t\022\025\n\rsBillShar" +
+      "eUrl\030\010 \001(\t\"z\n\023UserBullBillInfoNet\022\014\n\004uui" +
+      "d\030\001 \002(\003\022\027\n\017lTotalBuyStacks\030\002 \001(\003\022\030\n\020lRem" +
+      "ainBuyStacks\030\003 \001(\003\022\017\n\007lClubId\030\004 \001(\003\022\021\n\ts" +
+      "ClubName\030\005 \001(\t\"j\n\024ShareBullBillInfoNet\022>" +
+      "\n\025stBullBillBaseInfoNet\030\001 \002(\0132\037.texaspok" +
+      "er.BullBillBaseInfoNet\022\022\n\nlShareUuid\030\002 \001",
+      "(\003\":\n\031CSGetBullBillInfoByRoomID\022\014\n\004uuid\030" +
+      "\001 \002(\003\022\017\n\007lRoomID\030\002 \001(\003\"\274\002\n\034SCGetBullBill" +
+      "InfoByRoomIDRsp\022-\n\010eErrCode\030\001 \002(\0162\033.texa" +
+      "spoker.ERROR_CODE_TYPE\022>\n\025stBullBillBase" +
+      "InfoNet\030\002 \001(\0132\037.texaspoker.BullBillBaseI" +
+      "nfoNet\022+\n\006vPlays\030\003 \003(\0132\033.texaspoker.User" +
+      "BaseInfoNet\0224\n\017vStandBysOnline\030\004 \003(\0132\033.t" +
+      "exaspoker.UserBaseInfoNet\0225\n\020vStandBysOf" +
+      "fline\030\005 \003(\0132\033.texaspoker.UserBaseInfoNet" +
+      "\022\023\n\013lGameRoomID\030\006 \001(\003\"1\n\020CSRemoveBullBil",
+      "l\022\017\n\007lBillID\030\001 \002(\003\022\014\n\004uuid\030\002 \002(\003\"U\n\023SCRe" +
+      "moveBullBillRsp\022-\n\010eErrCode\030\001 \002(\0162\033.texa" +
+      "spoker.ERROR_CODE_TYPE\022\017\n\007lBillID\030\002 \001(\003\"" +
+      "k\n\022CSGetBullBillInfos\022\014\n\004uuid\030\001 \002(\003\022\017\n\007l" +
+      "ClubId\030\002 \001(\003\022\023\n\013lNewestTime\030\003 \001(\003\022\014\n\004iNu" +
+      "m\030\004 \001(\005\022\023\n\013sTimeZoneId\030\005 \002(\t\"\205\002\n\025SCGetBu" +
+      "llBillInfosRsp\022-\n\010eErrCode\030\001 \002(\0162\033.texas" +
+      "poker.ERROR_CODE_TYPE\022\017\n\007lClubId\030\002 \001(\003\022\014" +
+      "\n\004iNum\030\003 \001(\005\022=\n\024vBullBillBaseInfoNet\030\004 \003" +
+      "(\0132\037.texaspoker.BullBillBaseInfoNet\022\023\n\013l",
+      "NewestTime\030\005 \001(\003\022J\n\033stUserStatisticsInfo" +
+      "NetBull\030\006 \003(\0132%.texaspoker.UserStatistic" +
+      "sInfoNetBull\"N\n\031CSGetBullBillInfoByBillI" +
+      "D\022\014\n\004uuid\030\001 \002(\003\022\017\n\007lBillID\030\002 \002(\003\022\022\n\niSha" +
+      "reFlag\030\003 \001(\005\"\272\001\n\034SCGetBullBillInfoByBill" +
+      "IDRsp\022-\n\010eErrCode\030\001 \002(\0162\033.texaspoker.ERR" +
+      "OR_CODE_TYPE\022>\n\025stBullBillBaseInfoNet\030\002 " +
+      "\001(\0132\037.texaspoker.BullBillBaseInfoNet\022\022\n\n" +
+      "iShareFlag\030\003 \001(\005\022\027\n\017sHandHistroyUrl\030\004 \001(" +
+      "\t\"R\n CSGetPokerBullHandResultByHandID\022\014\n",
+      "\004uuid\030\001 \002(\003\022\017\n\007lBillID\030\002 \002(\003\022\017\n\007lHandID\030" +
+      "\003 \002(\003\"\245\001\n#SCGetPokerBullHandResultByHand" +
+      "IDRsp\022-\n\010eErrCode\030\001 \002(\0162\033.texaspoker.ERR" +
+      "OR_CODE_TYPE\022\017\n\007lBillID\030\002 \002(\003\022>\n\025stPoker" +
+      "BullHandResult\030\003 \001(\0132\037.texaspoker.PokerB" +
+      "ullHandResultB/\n\025com.texaspoker.momentB\026" +
+      "TexasPokerHttpBillBull"
     };
     com.google.protobuf.Descriptors.FileDescriptor.InternalDescriptorAssigner assigner =
         new com.google.protobuf.Descriptors.FileDescriptor.    InternalDescriptorAssigner() {
@@ -16167,13 +16688,13 @@ public final class TexasPokerHttpBillBull {
     internal_static_texaspoker_BullBillInfoNet_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_texaspoker_BullBillInfoNet_descriptor,
-        new java.lang.String[] { "LBillID", "BOwnerDeleted", "SRoomName", "StCreateUserBaseInfo", "LCreateTime", "LStartTime", "LPoint", "LRoomTimeLimit", "IRoomSeats", "LTotalBuyin", "LTotalGameNum", "VUserBullBillInfoNet", "ECreateRoomType", "SFromText", "LFromRoomId", "LSyncedLeagueId", "SSyncedLeagueName", "LProfitStacks", "LMaxPoint", });
+        new java.lang.String[] { "LBillID", "BOwnerDeleted", "SRoomName", "StCreateUserBaseInfo", "LCreateTime", "LStartTime", "LPoint", "LRoomTimeLimit", "IRoomSeats", "LTotalBuyin", "LTotalGameNum", "VUserBullBillInfoNet", "ECreateRoomType", "SFromText", "LFromRoomId", "LSyncedLeagueId", "SSyncedLeagueName", "LProfitStacks", "LMaxPoint", "BCredit", });
     internal_static_texaspoker_BullBillBaseInfoNet_descriptor =
       getDescriptor().getMessageTypes().get(1);
     internal_static_texaspoker_BullBillBaseInfoNet_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_texaspoker_BullBillBaseInfoNet_descriptor,
-        new java.lang.String[] { "StBullBillInfoNet", "BClubManager", "SFromClubName", "SFromClubUrl", "SFromClubCreatorName", "LFromClubCreatorNameUuid", });
+        new java.lang.String[] { "StBullBillInfoNet", "BClubManager", "SFromClubName", "SFromClubUrl", "SFromClubCreatorName", "LFromClubCreatorNameUuid", "SBillUrl", "SBillShareUrl", });
     internal_static_texaspoker_UserBullBillInfoNet_descriptor =
       getDescriptor().getMessageTypes().get(2);
     internal_static_texaspoker_UserBullBillInfoNet_fieldAccessorTable = new

@@ -43,6 +43,7 @@ static PBExtensionRegistry* extensionRegistry = nil;
 @property (strong) NSString* sSyncedLeagueName;
 @property SInt64 lProfitStacks;
 @property SInt64 lMaxPoint;
+@property SInt32 bCredit;
 @end
 
 @implementation BullBillInfoNet
@@ -175,6 +176,13 @@ static PBExtensionRegistry* extensionRegistry = nil;
   hasLMaxPoint_ = !!value_;
 }
 @synthesize lMaxPoint;
+- (BOOL) hasBCredit {
+  return !!hasBCredit_;
+}
+- (void) setHasBCredit:(BOOL) value_ {
+  hasBCredit_ = !!value_;
+}
+@synthesize bCredit;
 - (id) init {
   if ((self = [super init])) {
     self.lBillId = 0L;
@@ -195,6 +203,7 @@ static PBExtensionRegistry* extensionRegistry = nil;
     self.sSyncedLeagueName = @"";
     self.lProfitStacks = 0L;
     self.lMaxPoint = 0L;
+    self.bCredit = 0;
   }
   return self;
 }
@@ -293,6 +302,9 @@ static BullBillInfoNet* defaultBullBillInfoNetInstance = nil;
   if (self.hasLMaxPoint) {
     [output writeInt64:19 value:self.lMaxPoint];
   }
+  if (self.hasBCredit) {
+    [output writeInt32:20 value:self.bCredit];
+  }
   [self.unknownFields writeToCodedOutputStream:output];
 }
 - (SInt32) serializedSize {
@@ -358,6 +370,9 @@ static BullBillInfoNet* defaultBullBillInfoNetInstance = nil;
   }
   if (self.hasLMaxPoint) {
     size_ += computeInt64Size(19, self.lMaxPoint);
+  }
+  if (self.hasBCredit) {
+    size_ += computeInt32Size(20, self.bCredit);
   }
   size_ += self.unknownFields.serializedSize;
   memoizedSerializedSize = size_;
@@ -457,6 +472,9 @@ static BullBillInfoNet* defaultBullBillInfoNetInstance = nil;
   if (self.hasLMaxPoint) {
     [output appendFormat:@"%@%@: %@\n", indent, @"lMaxPoint", [NSNumber numberWithLongLong:self.lMaxPoint]];
   }
+  if (self.hasBCredit) {
+    [output appendFormat:@"%@%@: %@\n", indent, @"bCredit", [NSNumber numberWithInteger:self.bCredit]];
+  }
   [self.unknownFields writeDescriptionTo:output withIndent:indent];
 }
 - (BOOL) isEqual:(id)other {
@@ -505,6 +523,8 @@ static BullBillInfoNet* defaultBullBillInfoNetInstance = nil;
       (!self.hasLProfitStacks || self.lProfitStacks == otherMessage.lProfitStacks) &&
       self.hasLMaxPoint == otherMessage.hasLMaxPoint &&
       (!self.hasLMaxPoint || self.lMaxPoint == otherMessage.lMaxPoint) &&
+      self.hasBCredit == otherMessage.hasBCredit &&
+      (!self.hasBCredit || self.bCredit == otherMessage.bCredit) &&
       (self.unknownFields == otherMessage.unknownFields || (self.unknownFields != nil && [self.unknownFields isEqual:otherMessage.unknownFields]));
 }
 - (NSUInteger) hash {
@@ -565,6 +585,9 @@ static BullBillInfoNet* defaultBullBillInfoNetInstance = nil;
   }
   if (self.hasLMaxPoint) {
     hashCode = hashCode * 31 + [[NSNumber numberWithLongLong:self.lMaxPoint] hash];
+  }
+  if (self.hasBCredit) {
+    hashCode = hashCode * 31 + [[NSNumber numberWithInteger:self.bCredit] hash];
   }
   hashCode = hashCode * 31 + [self.unknownFields hash];
   return hashCode;
@@ -669,6 +692,9 @@ static BullBillInfoNet* defaultBullBillInfoNetInstance = nil;
   }
   if (other.hasLMaxPoint) {
     [self setLMaxPoint:other.lMaxPoint];
+  }
+  if (other.hasBCredit) {
+    [self setBCredit:other.bCredit];
   }
   [self mergeUnknownFields:other.unknownFields];
   return self;
@@ -777,6 +803,10 @@ static BullBillInfoNet* defaultBullBillInfoNetInstance = nil;
       }
       case 152: {
         [self setLMaxPoint:[input readInt64]];
+        break;
+      }
+      case 160: {
+        [self setBCredit:[input readInt32]];
         break;
       }
     }
@@ -1105,6 +1135,22 @@ static BullBillInfoNet* defaultBullBillInfoNetInstance = nil;
   result.lMaxPoint = 0L;
   return self;
 }
+- (BOOL) hasBCredit {
+  return result.hasBCredit;
+}
+- (SInt32) bCredit {
+  return result.bCredit;
+}
+- (BullBillInfoNetBuilder*) setBCredit:(SInt32) value {
+  result.hasBCredit = YES;
+  result.bCredit = value;
+  return self;
+}
+- (BullBillInfoNetBuilder*) clearBCredit {
+  result.hasBCredit = NO;
+  result.bCredit = 0;
+  return self;
+}
 @end
 
 @interface BullBillBaseInfoNet ()
@@ -1114,6 +1160,8 @@ static BullBillInfoNet* defaultBullBillInfoNetInstance = nil;
 @property (strong) NSString* sFromClubUrl;
 @property (strong) NSString* sFromClubCreatorName;
 @property SInt64 lFromClubCreatorNameUuid;
+@property (strong) NSString* sBillUrl;
+@property (strong) NSString* sBillShareUrl;
 @end
 
 @implementation BullBillBaseInfoNet
@@ -1160,6 +1208,20 @@ static BullBillInfoNet* defaultBullBillInfoNetInstance = nil;
   hasLFromClubCreatorNameUuid_ = !!value_;
 }
 @synthesize lFromClubCreatorNameUuid;
+- (BOOL) hasSBillUrl {
+  return !!hasSBillUrl_;
+}
+- (void) setHasSBillUrl:(BOOL) value_ {
+  hasSBillUrl_ = !!value_;
+}
+@synthesize sBillUrl;
+- (BOOL) hasSBillShareUrl {
+  return !!hasSBillShareUrl_;
+}
+- (void) setHasSBillShareUrl:(BOOL) value_ {
+  hasSBillShareUrl_ = !!value_;
+}
+@synthesize sBillShareUrl;
 - (id) init {
   if ((self = [super init])) {
     self.stBullBillInfoNet = [BullBillInfoNet defaultInstance];
@@ -1168,6 +1230,8 @@ static BullBillInfoNet* defaultBullBillInfoNetInstance = nil;
     self.sFromClubUrl = @"";
     self.sFromClubCreatorName = @"";
     self.lFromClubCreatorNameUuid = 0L;
+    self.sBillUrl = @"";
+    self.sBillShareUrl = @"";
   }
   return self;
 }
@@ -1210,6 +1274,12 @@ static BullBillBaseInfoNet* defaultBullBillBaseInfoNetInstance = nil;
   if (self.hasLFromClubCreatorNameUuid) {
     [output writeInt64:6 value:self.lFromClubCreatorNameUuid];
   }
+  if (self.hasSBillUrl) {
+    [output writeString:7 value:self.sBillUrl];
+  }
+  if (self.hasSBillShareUrl) {
+    [output writeString:8 value:self.sBillShareUrl];
+  }
   [self.unknownFields writeToCodedOutputStream:output];
 }
 - (SInt32) serializedSize {
@@ -1236,6 +1306,12 @@ static BullBillBaseInfoNet* defaultBullBillBaseInfoNetInstance = nil;
   }
   if (self.hasLFromClubCreatorNameUuid) {
     size_ += computeInt64Size(6, self.lFromClubCreatorNameUuid);
+  }
+  if (self.hasSBillUrl) {
+    size_ += computeStringSize(7, self.sBillUrl);
+  }
+  if (self.hasSBillShareUrl) {
+    size_ += computeStringSize(8, self.sBillShareUrl);
   }
   size_ += self.unknownFields.serializedSize;
   memoizedSerializedSize = size_;
@@ -1293,6 +1369,12 @@ static BullBillBaseInfoNet* defaultBullBillBaseInfoNetInstance = nil;
   if (self.hasLFromClubCreatorNameUuid) {
     [output appendFormat:@"%@%@: %@\n", indent, @"lFromClubCreatorNameUuid", [NSNumber numberWithLongLong:self.lFromClubCreatorNameUuid]];
   }
+  if (self.hasSBillUrl) {
+    [output appendFormat:@"%@%@: %@\n", indent, @"sBillUrl", self.sBillUrl];
+  }
+  if (self.hasSBillShareUrl) {
+    [output appendFormat:@"%@%@: %@\n", indent, @"sBillShareUrl", self.sBillShareUrl];
+  }
   [self.unknownFields writeDescriptionTo:output withIndent:indent];
 }
 - (BOOL) isEqual:(id)other {
@@ -1316,6 +1398,10 @@ static BullBillBaseInfoNet* defaultBullBillBaseInfoNetInstance = nil;
       (!self.hasSFromClubCreatorName || [self.sFromClubCreatorName isEqual:otherMessage.sFromClubCreatorName]) &&
       self.hasLFromClubCreatorNameUuid == otherMessage.hasLFromClubCreatorNameUuid &&
       (!self.hasLFromClubCreatorNameUuid || self.lFromClubCreatorNameUuid == otherMessage.lFromClubCreatorNameUuid) &&
+      self.hasSBillUrl == otherMessage.hasSBillUrl &&
+      (!self.hasSBillUrl || [self.sBillUrl isEqual:otherMessage.sBillUrl]) &&
+      self.hasSBillShareUrl == otherMessage.hasSBillShareUrl &&
+      (!self.hasSBillShareUrl || [self.sBillShareUrl isEqual:otherMessage.sBillShareUrl]) &&
       (self.unknownFields == otherMessage.unknownFields || (self.unknownFields != nil && [self.unknownFields isEqual:otherMessage.unknownFields]));
 }
 - (NSUInteger) hash {
@@ -1337,6 +1423,12 @@ static BullBillBaseInfoNet* defaultBullBillBaseInfoNetInstance = nil;
   }
   if (self.hasLFromClubCreatorNameUuid) {
     hashCode = hashCode * 31 + [[NSNumber numberWithLongLong:self.lFromClubCreatorNameUuid] hash];
+  }
+  if (self.hasSBillUrl) {
+    hashCode = hashCode * 31 + [self.sBillUrl hash];
+  }
+  if (self.hasSBillShareUrl) {
+    hashCode = hashCode * 31 + [self.sBillShareUrl hash];
   }
   hashCode = hashCode * 31 + [self.unknownFields hash];
   return hashCode;
@@ -1399,6 +1491,12 @@ static BullBillBaseInfoNet* defaultBullBillBaseInfoNetInstance = nil;
   if (other.hasLFromClubCreatorNameUuid) {
     [self setLFromClubCreatorNameUuid:other.lFromClubCreatorNameUuid];
   }
+  if (other.hasSBillUrl) {
+    [self setSBillUrl:other.sBillUrl];
+  }
+  if (other.hasSBillShareUrl) {
+    [self setSBillShareUrl:other.sBillShareUrl];
+  }
   [self mergeUnknownFields:other.unknownFields];
   return self;
 }
@@ -1447,6 +1545,14 @@ static BullBillBaseInfoNet* defaultBullBillBaseInfoNetInstance = nil;
       }
       case 48: {
         [self setLFromClubCreatorNameUuid:[input readInt64]];
+        break;
+      }
+      case 58: {
+        [self setSBillUrl:[input readString]];
+        break;
+      }
+      case 66: {
+        [self setSBillShareUrl:[input readString]];
         break;
       }
     }
@@ -1560,6 +1666,38 @@ static BullBillBaseInfoNet* defaultBullBillBaseInfoNetInstance = nil;
 - (BullBillBaseInfoNetBuilder*) clearLFromClubCreatorNameUuid {
   result.hasLFromClubCreatorNameUuid = NO;
   result.lFromClubCreatorNameUuid = 0L;
+  return self;
+}
+- (BOOL) hasSBillUrl {
+  return result.hasSBillUrl;
+}
+- (NSString*) sBillUrl {
+  return result.sBillUrl;
+}
+- (BullBillBaseInfoNetBuilder*) setSBillUrl:(NSString*) value {
+  result.hasSBillUrl = YES;
+  result.sBillUrl = value;
+  return self;
+}
+- (BullBillBaseInfoNetBuilder*) clearSBillUrl {
+  result.hasSBillUrl = NO;
+  result.sBillUrl = @"";
+  return self;
+}
+- (BOOL) hasSBillShareUrl {
+  return result.hasSBillShareUrl;
+}
+- (NSString*) sBillShareUrl {
+  return result.sBillShareUrl;
+}
+- (BullBillBaseInfoNetBuilder*) setSBillShareUrl:(NSString*) value {
+  result.hasSBillShareUrl = YES;
+  result.sBillShareUrl = value;
+  return self;
+}
+- (BullBillBaseInfoNetBuilder*) clearSBillShareUrl {
+  result.hasSBillShareUrl = NO;
+  result.sBillShareUrl = @"";
   return self;
 }
 @end

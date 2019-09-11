@@ -1073,6 +1073,7 @@
   BOOL hasLMaxPoint_:1;
   BOOL hasBOwnerDeleted_:1;
   BOOL hasIRoomSeats_:1;
+  BOOL hasBCredit_:1;
   BOOL hasSRoomName_:1;
   BOOL hasSFromText_:1;
   BOOL hasSSyncedLeagueName_:1;
@@ -1091,6 +1092,7 @@
   SInt64 lMaxPoint;
   SInt32 bOwnerDeleted;
   SInt32 iRoomSeats;
+  SInt32 bCredit;
   NSString* sRoomName;
   NSString* sFromText;
   NSString* sSyncedLeagueName;
@@ -1116,6 +1118,7 @@
 - (BOOL) hasSSyncedLeagueName;
 - (BOOL) hasLProfitStacks;
 - (BOOL) hasLMaxPoint;
+- (BOOL) hasBCredit;
 @property (readonly) SInt64 lBillId;
 @property (readonly) SInt32 bOwnerDeleted;
 @property (readonly, strong) NSString* sRoomName;
@@ -1135,6 +1138,7 @@
 @property (readonly, strong) NSString* sSyncedLeagueName;
 @property (readonly) SInt64 lProfitStacks;
 @property (readonly) SInt64 lMaxPoint;
+@property (readonly) SInt32 bCredit;
 - (UserBullBillInfoNet*)vUserBullBillInfoNetAtIndex:(NSUInteger)index;
 
 + (BullBillInfoNet*) defaultInstance;
@@ -1269,6 +1273,11 @@
 - (SInt64) lMaxPoint;
 - (BullBillInfoNetBuilder*) setLMaxPoint:(SInt64) value;
 - (BullBillInfoNetBuilder*) clearLMaxPoint;
+
+- (BOOL) hasBCredit;
+- (SInt32) bCredit;
+- (BullBillInfoNetBuilder*) setBCredit:(SInt32) value;
+- (BullBillInfoNetBuilder*) clearBCredit;
 @end
 
 @interface BullBillBaseInfoNet : PBGeneratedMessage {
@@ -1278,12 +1287,16 @@
   BOOL hasSFromClubName_:1;
   BOOL hasSFromClubUrl_:1;
   BOOL hasSFromClubCreatorName_:1;
+  BOOL hasSBillUrl_:1;
+  BOOL hasSBillShareUrl_:1;
   BOOL hasStBullBillInfoNet_:1;
   SInt64 lFromClubCreatorNameUuid;
   SInt32 bClubManager;
   NSString* sFromClubName;
   NSString* sFromClubUrl;
   NSString* sFromClubCreatorName;
+  NSString* sBillUrl;
+  NSString* sBillShareUrl;
   BullBillInfoNet* stBullBillInfoNet;
 }
 - (BOOL) hasStBullBillInfoNet;
@@ -1292,12 +1305,16 @@
 - (BOOL) hasSFromClubUrl;
 - (BOOL) hasSFromClubCreatorName;
 - (BOOL) hasLFromClubCreatorNameUuid;
+- (BOOL) hasSBillUrl;
+- (BOOL) hasSBillShareUrl;
 @property (readonly, strong) BullBillInfoNet* stBullBillInfoNet;
 @property (readonly) SInt32 bClubManager;
 @property (readonly, strong) NSString* sFromClubName;
 @property (readonly, strong) NSString* sFromClubUrl;
 @property (readonly, strong) NSString* sFromClubCreatorName;
 @property (readonly) SInt64 lFromClubCreatorNameUuid;
+@property (readonly, strong) NSString* sBillUrl;
+@property (readonly, strong) NSString* sBillShareUrl;
 
 + (BullBillBaseInfoNet*) defaultInstance;
 - (BullBillBaseInfoNet*) defaultInstance;
@@ -1365,6 +1382,16 @@
 - (SInt64) lFromClubCreatorNameUuid;
 - (BullBillBaseInfoNetBuilder*) setLFromClubCreatorNameUuid:(SInt64) value;
 - (BullBillBaseInfoNetBuilder*) clearLFromClubCreatorNameUuid;
+
+- (BOOL) hasSBillUrl;
+- (NSString*) sBillUrl;
+- (BullBillBaseInfoNetBuilder*) setSBillUrl:(NSString*) value;
+- (BullBillBaseInfoNetBuilder*) clearSBillUrl;
+
+- (BOOL) hasSBillShareUrl;
+- (NSString*) sBillShareUrl;
+- (BullBillBaseInfoNetBuilder*) setSBillShareUrl:(NSString*) value;
+- (BullBillBaseInfoNetBuilder*) clearSBillShareUrl;
 @end
 
 @interface UserBullBillInfoNet : PBGeneratedMessage {
