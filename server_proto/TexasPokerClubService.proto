@@ -1654,12 +1654,12 @@ message UpdateUserCreditInGameAckResponse{
 
 
 //设置俱乐部是否开启声纹
-message SetClubGameVoiceLimtRequest{
+message SetClubGameVoiceLimitRequest{
     required int64 lClubID = 1;
     optional int32 bOpen = 2;                                       //0关闭 1开启
 }
 
-message SetClubGameVoiceLimtResponse{
+message SetClubGameVoiceLimitResponse{
     required int32 iErrorCode = 1;                                   // 0 失败  1 成功
 }
 
@@ -1800,6 +1800,10 @@ service ClubService {
 
     //牛牛
     rpc bullDispatch(BullDispatchRequest) returns(BullDispatchResponse);
+
+
+    //声纹 
+    rpc setClubGameVoiceLimit(SetClubGameVoiceLimitRequest) returns (SetClubGameVoiceLimitResponse);
 
     //调试接口
     rpc getClubInfoDebug(GetClubInfoDebugRequest) returns (GetClubInfoDebugResponse);
