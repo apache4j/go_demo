@@ -1652,6 +1652,18 @@ message UpdateUserCreditInGameAckResponse{
 }
 
 
+
+//设置俱乐部是否开启声纹
+message SetClubGameVoiceLimtRequest{
+    required int64 lClubID = 1;
+    optional int32 bOpen = 2;                                       //0关闭 1开启
+}
+
+message SetClubGameVoiceLimtResponse{
+    required int32 iErrorCode = 1;                                   // 0 失败  1 成功
+}
+
+
 service ClubService {
     //俱乐部相关接口
     rpc getClubInfo(GetClubInfoRequest) returns (GetClubInfoResponse);
