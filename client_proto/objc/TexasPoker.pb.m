@@ -425,6 +425,9 @@ BOOL INSURANCE_STATUSIsValidValue(INSURANCE_STATUS value) {
 @property SInt64 lUnloadStacks;
 @property SInt32 bShowCardFive;
 @property SInt32 lVoiceVerificationStatus;
+@property SInt64 lVerificationStartTime;
+@property SInt32 lVerificationContinueTime;
+@property (strong) NSString* phrase;
 @end
 
 @implementation UserGameInfoNet
@@ -678,6 +681,27 @@ BOOL INSURANCE_STATUSIsValidValue(INSURANCE_STATUS value) {
   hasLVoiceVerificationStatus_ = !!value_;
 }
 @synthesize lVoiceVerificationStatus;
+- (BOOL) hasLVerificationStartTime {
+  return !!hasLVerificationStartTime_;
+}
+- (void) setHasLVerificationStartTime:(BOOL) value_ {
+  hasLVerificationStartTime_ = !!value_;
+}
+@synthesize lVerificationStartTime;
+- (BOOL) hasLVerificationContinueTime {
+  return !!hasLVerificationContinueTime_;
+}
+- (void) setHasLVerificationContinueTime:(BOOL) value_ {
+  hasLVerificationContinueTime_ = !!value_;
+}
+@synthesize lVerificationContinueTime;
+- (BOOL) hasPhrase {
+  return !!hasPhrase_;
+}
+- (void) setHasPhrase:(BOOL) value_ {
+  hasPhrase_ = !!value_;
+}
+@synthesize phrase;
 - (id) init {
   if ((self = [super init])) {
     self.stUserInfo = [UserBaseInfoNet defaultInstance];
@@ -715,6 +739,9 @@ BOOL INSURANCE_STATUSIsValidValue(INSURANCE_STATUS value) {
     self.lUnloadStacks = 0L;
     self.bShowCardFive = 0;
     self.lVoiceVerificationStatus = 0;
+    self.lVerificationStartTime = 0L;
+    self.lVerificationContinueTime = 0;
+    self.phrase = @"";
   }
   return self;
 }
@@ -880,6 +907,15 @@ static UserGameInfoNet* defaultUserGameInfoNetInstance = nil;
   if (self.hasLVoiceVerificationStatus) {
     [output writeInt32:37 value:self.lVoiceVerificationStatus];
   }
+  if (self.hasLVerificationStartTime) {
+    [output writeInt64:38 value:self.lVerificationStartTime];
+  }
+  if (self.hasLVerificationContinueTime) {
+    [output writeInt32:39 value:self.lVerificationContinueTime];
+  }
+  if (self.hasPhrase) {
+    [output writeString:40 value:self.phrase];
+  }
   [self.unknownFields writeToCodedOutputStream:output];
 }
 - (SInt32) serializedSize {
@@ -1013,6 +1049,15 @@ static UserGameInfoNet* defaultUserGameInfoNetInstance = nil;
   }
   if (self.hasLVoiceVerificationStatus) {
     size_ += computeInt32Size(37, self.lVoiceVerificationStatus);
+  }
+  if (self.hasLVerificationStartTime) {
+    size_ += computeInt64Size(38, self.lVerificationStartTime);
+  }
+  if (self.hasLVerificationContinueTime) {
+    size_ += computeInt32Size(39, self.lVerificationContinueTime);
+  }
+  if (self.hasPhrase) {
+    size_ += computeStringSize(40, self.phrase);
   }
   size_ += self.unknownFields.serializedSize;
   memoizedSerializedSize = size_;
@@ -1163,6 +1208,15 @@ static UserGameInfoNet* defaultUserGameInfoNetInstance = nil;
   if (self.hasLVoiceVerificationStatus) {
     [output appendFormat:@"%@%@: %@\n", indent, @"lVoiceVerificationStatus", [NSNumber numberWithInteger:self.lVoiceVerificationStatus]];
   }
+  if (self.hasLVerificationStartTime) {
+    [output appendFormat:@"%@%@: %@\n", indent, @"lVerificationStartTime", [NSNumber numberWithLongLong:self.lVerificationStartTime]];
+  }
+  if (self.hasLVerificationContinueTime) {
+    [output appendFormat:@"%@%@: %@\n", indent, @"lVerificationContinueTime", [NSNumber numberWithInteger:self.lVerificationContinueTime]];
+  }
+  if (self.hasPhrase) {
+    [output appendFormat:@"%@%@: %@\n", indent, @"phrase", self.phrase];
+  }
   [self.unknownFields writeDescriptionTo:output withIndent:indent];
 }
 - (BOOL) isEqual:(id)other {
@@ -1246,6 +1300,12 @@ static UserGameInfoNet* defaultUserGameInfoNetInstance = nil;
       (!self.hasBShowCardFive || self.bShowCardFive == otherMessage.bShowCardFive) &&
       self.hasLVoiceVerificationStatus == otherMessage.hasLVoiceVerificationStatus &&
       (!self.hasLVoiceVerificationStatus || self.lVoiceVerificationStatus == otherMessage.lVoiceVerificationStatus) &&
+      self.hasLVerificationStartTime == otherMessage.hasLVerificationStartTime &&
+      (!self.hasLVerificationStartTime || self.lVerificationStartTime == otherMessage.lVerificationStartTime) &&
+      self.hasLVerificationContinueTime == otherMessage.hasLVerificationContinueTime &&
+      (!self.hasLVerificationContinueTime || self.lVerificationContinueTime == otherMessage.lVerificationContinueTime) &&
+      self.hasPhrase == otherMessage.hasPhrase &&
+      (!self.hasPhrase || [self.phrase isEqual:otherMessage.phrase]) &&
       (self.unknownFields == otherMessage.unknownFields || (self.unknownFields != nil && [self.unknownFields isEqual:otherMessage.unknownFields]));
 }
 - (NSUInteger) hash {
@@ -1360,6 +1420,15 @@ static UserGameInfoNet* defaultUserGameInfoNetInstance = nil;
   }
   if (self.hasLVoiceVerificationStatus) {
     hashCode = hashCode * 31 + [[NSNumber numberWithInteger:self.lVoiceVerificationStatus] hash];
+  }
+  if (self.hasLVerificationStartTime) {
+    hashCode = hashCode * 31 + [[NSNumber numberWithLongLong:self.lVerificationStartTime] hash];
+  }
+  if (self.hasLVerificationContinueTime) {
+    hashCode = hashCode * 31 + [[NSNumber numberWithInteger:self.lVerificationContinueTime] hash];
+  }
+  if (self.hasPhrase) {
+    hashCode = hashCode * 31 + [self.phrase hash];
   }
   hashCode = hashCode * 31 + [self.unknownFields hash];
   return hashCode;
@@ -1522,6 +1591,15 @@ static UserGameInfoNet* defaultUserGameInfoNetInstance = nil;
   }
   if (other.hasLVoiceVerificationStatus) {
     [self setLVoiceVerificationStatus:other.lVoiceVerificationStatus];
+  }
+  if (other.hasLVerificationStartTime) {
+    [self setLVerificationStartTime:other.lVerificationStartTime];
+  }
+  if (other.hasLVerificationContinueTime) {
+    [self setLVerificationContinueTime:other.lVerificationContinueTime];
+  }
+  if (other.hasPhrase) {
+    [self setPhrase:other.phrase];
   }
   [self mergeUnknownFields:other.unknownFields];
   return self;
@@ -1710,6 +1788,18 @@ static UserGameInfoNet* defaultUserGameInfoNetInstance = nil;
       }
       case 296: {
         [self setLVoiceVerificationStatus:[input readInt32]];
+        break;
+      }
+      case 304: {
+        [self setLVerificationStartTime:[input readInt64]];
+        break;
+      }
+      case 312: {
+        [self setLVerificationContinueTime:[input readInt32]];
+        break;
+      }
+      case 322: {
+        [self setPhrase:[input readString]];
         break;
       }
     }
@@ -2337,6 +2427,54 @@ static UserGameInfoNet* defaultUserGameInfoNetInstance = nil;
 - (UserGameInfoNetBuilder*) clearLVoiceVerificationStatus {
   result.hasLVoiceVerificationStatus = NO;
   result.lVoiceVerificationStatus = 0;
+  return self;
+}
+- (BOOL) hasLVerificationStartTime {
+  return result.hasLVerificationStartTime;
+}
+- (SInt64) lVerificationStartTime {
+  return result.lVerificationStartTime;
+}
+- (UserGameInfoNetBuilder*) setLVerificationStartTime:(SInt64) value {
+  result.hasLVerificationStartTime = YES;
+  result.lVerificationStartTime = value;
+  return self;
+}
+- (UserGameInfoNetBuilder*) clearLVerificationStartTime {
+  result.hasLVerificationStartTime = NO;
+  result.lVerificationStartTime = 0L;
+  return self;
+}
+- (BOOL) hasLVerificationContinueTime {
+  return result.hasLVerificationContinueTime;
+}
+- (SInt32) lVerificationContinueTime {
+  return result.lVerificationContinueTime;
+}
+- (UserGameInfoNetBuilder*) setLVerificationContinueTime:(SInt32) value {
+  result.hasLVerificationContinueTime = YES;
+  result.lVerificationContinueTime = value;
+  return self;
+}
+- (UserGameInfoNetBuilder*) clearLVerificationContinueTime {
+  result.hasLVerificationContinueTime = NO;
+  result.lVerificationContinueTime = 0;
+  return self;
+}
+- (BOOL) hasPhrase {
+  return result.hasPhrase;
+}
+- (NSString*) phrase {
+  return result.phrase;
+}
+- (UserGameInfoNetBuilder*) setPhrase:(NSString*) value {
+  result.hasPhrase = YES;
+  result.phrase = value;
+  return self;
+}
+- (UserGameInfoNetBuilder*) clearPhrase {
+  result.hasPhrase = NO;
+  result.phrase = @"";
   return self;
 }
 @end
