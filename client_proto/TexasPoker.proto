@@ -265,7 +265,10 @@ message UserGameInfoNet
     optional int32 bUnloadingStacks=34;             //是否正在卸码，必须等一次卸码操作完成后，才能进行第二次卸码操作
     optional int64 lUnloadStacks=35;                //用户已经卸码的数量
     optional int32 bShowCardFive=36;                //是否亮手牌5
-    optional int32 lVoiceVerificationStatus=37;     //声纹验证状态 0未通过 1验证通过
+    optional int32 lVoiceVerificationStatus=37;     //声纹验证状态 0默认无状态 1验证未通过 2验证通过
+    optional int64 lVerificationStartTime=38;       //验证开始时间戳
+    optional int32 lVerificationContinueTime=39;    //验证持续时间 单位 秒  默认60s
+    optional string phrase=40;                      //验证短语
 };
 
 // [房间使用状态]
