@@ -61,6 +61,7 @@ message VerifyVoiceRequest{
 	optional int64 currentTime = 4;//当前时间戳
 	optional int64 leagueid = 5;//联盟id
 	optional int64 clubid = 6;//俱乐部id
+    optional int64 roomid = 7;//房间id
 }
 message VerifyVoiceResponse{
 	required int32 vErrCode = 1;
