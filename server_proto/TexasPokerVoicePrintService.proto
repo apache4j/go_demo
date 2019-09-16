@@ -65,7 +65,6 @@ message VerifyVoiceRequest{
 message VerifyVoiceResponse{
 	required int32 vErrCode = 1;
 	optional int32 count = 2;//验证失败提示还可以验证几次
-	optional int32 totalCount = 3;//当前玩家今日验证总次数
 }
 
 //取消验证
@@ -75,8 +74,6 @@ message DeVerifyVoiceRequest{
 message DeVerifyVoiceResponse{
 	required int32 vErrCode = 1;
 }
-
-
 
 //创建组
 message CreateGroupRequest{
@@ -94,22 +91,14 @@ message DeleteGroupResponse{
 	required int32 vErrCode = 1;
 }
 
-//用户进组
-message AddUserToGroupRequest{
-    required int64 roomId = 1 ;
-    required int64 uuid = 2;
-}
-message AddUserToGroupResponse{
-    required int32 vErrCode = 1;
-}
 
-//用户出组
-message RemoveUserFromGroupRequest{
-    required int64 roomId = 1 ;
-    required int64 uuid = 2;
+//获得玩家今日验证总次数
+message GetVerifyCountRequest{
+	required int64 uuid = 1;
 }
-message RemoveUserFromGroupResponse{
-    required int32 vErrCode = 1;
+message GetVerifyCountResponse{
+	required int32 vErrCode = 1;
+	required int32 totalCount =2;
 }
 
 service VoicePrintService{
@@ -122,8 +111,8 @@ service VoicePrintService{
     	rpc deVerifyVoice(DeVerifyVoiceRequest) returns(DeVerifyVoiceResponse);
     	rpc createGroup(CreateGroupRequest) returns(CreateGroupResponse);
     	rpc deleteGroup(DeleteGroupRequest) returns(DeleteGroupResponse);
-    	rpc addUserToGroup(AddUserToGroupRequest) returns(AddUserToGroupResponse);
-    	rpc removeUserFromGroup(RemoveUserFromGroupRequest) returns(RemoveUserFromGroupResponse);
+    	rpc getVerifyCount(GetVerifyCountRequest) returns(GetVerifyCountResponse);
+
 }
 
 option java_generic_services = true;
