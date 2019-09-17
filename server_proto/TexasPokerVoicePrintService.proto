@@ -110,7 +110,7 @@ message VerificationVoicePrintRequest{
 }
 
 message VerificationVoicePrintResponse{
-	required ERROR_CODE_TYPE eErrCode = 1;
+	required int32 vErrCode = 1;
 }
 
 service VoicePrintService{
