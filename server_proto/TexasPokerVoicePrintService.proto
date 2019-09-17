@@ -102,6 +102,17 @@ message GetVerifyCountResponse{
 	required int32 totalCount =2;
 }
 
+//cms手动触发玩家进行声纹验证
+message VerificationVoicePrintRequest{
+	required int64 roomid = 1;                                                                //房间id
+	required int64 fromUuid = 2;                                                              //触发玩家uuid(房主或管理员)
+	required int64 toUuid = 3;                                                                //被验证玩家uuid
+}
+
+message VerificationVoicePrintResponse{
+	required ERROR_CODE_TYPE eErrCode = 1;
+}
+
 service VoicePrintService{
 	    rpc getAllPhrases(GetAllPhrasesRequest)	returns(GetAllPhrasesResponse);
     	rpc createVoiceEnrollment(CreateVoiceEnrollmentRequest)	returns(CreateVoiceEnrollmentResponse);
@@ -113,6 +124,8 @@ service VoicePrintService{
     	rpc createGroup(CreateGroupRequest) returns(CreateGroupResponse);
     	rpc deleteGroup(DeleteGroupRequest) returns(DeleteGroupResponse);
     	rpc getVerifyCount(GetVerifyCountRequest) returns(GetVerifyCountResponse);
+		//cms手动触发玩家声纹验证
+		rpc verificationVoicePrint(VerificationVoicePrintRequest) returns (VerificationVoicePrintResponse);
 
 }
 
