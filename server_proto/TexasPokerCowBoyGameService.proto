@@ -387,18 +387,6 @@ message GetCowBoyUpperBoardReviewResponse{
     repeated AllCowBoyUpperBoardReview lAllCowBoyUpperBoardReview = 10;//包含当前手及前10手的数据
 }
 
-message AllCowBoyUpperBoardReview{
-    optional int64 lGameRoomID = 1;                                    //牌局id
-    optional int32 lhandid = 2;                                        //手数id
-    repeated int32 vTableCards = 3;                                    //牌桌上的牌， -1 代表没有
-    repeated int32 vCowBoyCards = 4;                                   //牛仔的手牌， -1 代表没有
-    repeated int32 vCowCards = 5;                                      //牛的手牌 ， -1 代表没有
-    repeated BET_POSITION vWinBetPosition = 6;                         //当手命中区域
-    repeated CowBoyResultInfo vCowBoyResultInfo = 7;                   //玩家结算详细信息
-    optional int64 lTotalBet = 8;                                      //总下注额
-    optional int64 lTotalWin = 9;                                      //总赢取
-}
-
 message SetCowBoyGameRecommendRequest{
     required int64 roomid = 1;                                                                  //房间id
     optional int32 iRecommend=2;                                                                //0关闭 1开启
