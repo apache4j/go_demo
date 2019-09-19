@@ -4393,6 +4393,7 @@ static GameServiceRate* defaultGameServiceRateInstance = nil;
 @property (strong) PBAppendableArray * vCreditOmahaSbsArray;
 @property (strong) PBAppendableArray * vCreditShortAntesArray;
 @property (strong) PBAppendableArray * iBullMinBuyInArray;
+@property (strong) BullGameRoomSetting* stBullGameRoomSetting;
 @end
 
 @implementation DefaultSettingInfoNet
@@ -4543,6 +4544,13 @@ static GameServiceRate* defaultGameServiceRateInstance = nil;
 @dynamic vCreditShortAntes;
 @synthesize iBullMinBuyInArray;
 @dynamic iBullMinBuyIn;
+- (BOOL) hasStBullGameRoomSetting {
+  return !!hasStBullGameRoomSetting_;
+}
+- (void) setHasStBullGameRoomSetting:(BOOL) value_ {
+  hasStBullGameRoomSetting_ = !!value_;
+}
+@synthesize stBullGameRoomSetting;
 - (id) init {
   if ((self = [super init])) {
     self.iMaxInGameUserInfo = 0;
@@ -4561,6 +4569,7 @@ static GameServiceRate* defaultGameServiceRateInstance = nil;
     self.iOffstagingLevel = 0;
     self.stCrbGameRoomSetting = [CrbGameRoomSetting defaultInstance];
     self.stCowBoyGameRoomSetting = [CowBoyGameRoomSetting defaultInstance];
+    self.stBullGameRoomSetting = [BullGameRoomSetting defaultInstance];
   }
   return self;
 }
@@ -4910,6 +4919,9 @@ static DefaultSettingInfoNet* defaultDefaultSettingInfoNetInstance = nil;
       [output writeInt32:33 value:values[i]];
     }
   }
+  if (self.hasStBullGameRoomSetting) {
+    [output writeMessage:34 value:self.stBullGameRoomSetting];
+  }
   [self.unknownFields writeToCodedOutputStream:output];
 }
 - (SInt32) serializedSize {
@@ -5073,6 +5085,9 @@ static DefaultSettingInfoNet* defaultDefaultSettingInfoNetInstance = nil;
     }
     size_ += dataSize;
     size_ += (SInt32)(2 * count);
+  }
+  if (self.hasStBullGameRoomSetting) {
+    size_ += computeMessageSize(34, self.stBullGameRoomSetting);
   }
   size_ += self.unknownFields.serializedSize;
   memoizedSerializedSize = size_;
@@ -5241,6 +5256,12 @@ static DefaultSettingInfoNet* defaultDefaultSettingInfoNetInstance = nil;
   [self.iBullMinBuyInArray enumerateObjectsUsingBlock:^(id obj, NSUInteger idx, BOOL *stop) {
     [output appendFormat:@"%@%@: %@\n", indent, @"iBullMinBuyIn", obj];
   }];
+  if (self.hasStBullGameRoomSetting) {
+    [output appendFormat:@"%@%@ {\n", indent, @"stBullGameRoomSetting"];
+    [self.stBullGameRoomSetting writeDescriptionTo:output
+                         withIndent:[NSString stringWithFormat:@"%@  ", indent]];
+    [output appendFormat:@"%@}\n", indent];
+  }
   [self.unknownFields writeDescriptionTo:output withIndent:indent];
 }
 - (BOOL) isEqual:(id)other {
@@ -5301,6 +5322,8 @@ static DefaultSettingInfoNet* defaultDefaultSettingInfoNetInstance = nil;
       [self.vCreditOmahaSbsArray isEqualToArray:otherMessage.vCreditOmahaSbsArray] &&
       [self.vCreditShortAntesArray isEqualToArray:otherMessage.vCreditShortAntesArray] &&
       [self.iBullMinBuyInArray isEqualToArray:otherMessage.iBullMinBuyInArray] &&
+      self.hasStBullGameRoomSetting == otherMessage.hasStBullGameRoomSetting &&
+      (!self.hasStBullGameRoomSetting || [self.stBullGameRoomSetting isEqual:otherMessage.stBullGameRoomSetting]) &&
       (self.unknownFields == otherMessage.unknownFields || (self.unknownFields != nil && [self.unknownFields isEqual:otherMessage.unknownFields]));
 }
 - (NSUInteger) hash {
@@ -5404,6 +5427,9 @@ static DefaultSettingInfoNet* defaultDefaultSettingInfoNetInstance = nil;
   [self.iBullMinBuyInArray enumerateObjectsUsingBlock:^(id obj, NSUInteger idx, BOOL *stop) {
     hashCode = hashCode * 31 + [obj longValue];
   }];
+  if (self.hasStBullGameRoomSetting) {
+    hashCode = hashCode * 31 + [self.stBullGameRoomSetting hash];
+  }
   hashCode = hashCode * 31 + [self.unknownFields hash];
   return hashCode;
 }
@@ -5614,6 +5640,9 @@ static DefaultSettingInfoNet* defaultDefaultSettingInfoNetInstance = nil;
       [result.iBullMinBuyInArray appendArray:other.iBullMinBuyInArray];
     }
   }
+  if (other.hasStBullGameRoomSetting) {
+    [self mergeStBullGameRoomSetting:other.stBullGameRoomSetting];
+  }
   [self mergeUnknownFields:other.unknownFields];
   return self;
 }
@@ -5793,6 +5822,15 @@ static DefaultSettingInfoNet* defaultDefaultSettingInfoNetInstance = nil;
       }
       case 264: {
         [self addIBullMinBuyIn:[input readInt32]];
+        break;
+      }
+      case 274: {
+        BullGameRoomSettingBuilder* subBuilder = [BullGameRoomSetting builder];
+        if (self.hasStBullGameRoomSetting) {
+          [subBuilder mergeFrom:self.stBullGameRoomSetting];
+        }
+        [input readMessage:subBuilder extensionRegistry:extensionRegistry];
+        [self setStBullGameRoomSetting:[subBuilder buildPartial]];
         break;
       }
     }
@@ -6469,6 +6507,36 @@ static DefaultSettingInfoNet* defaultDefaultSettingInfoNetInstance = nil;
 }
 - (DefaultSettingInfoNetBuilder *)clearIBullMinBuyIn {
   result.iBullMinBuyInArray = nil;
+  return self;
+}
+- (BOOL) hasStBullGameRoomSetting {
+  return result.hasStBullGameRoomSetting;
+}
+- (BullGameRoomSetting*) stBullGameRoomSetting {
+  return result.stBullGameRoomSetting;
+}
+- (DefaultSettingInfoNetBuilder*) setStBullGameRoomSetting:(BullGameRoomSetting*) value {
+  result.hasStBullGameRoomSetting = YES;
+  result.stBullGameRoomSetting = value;
+  return self;
+}
+- (DefaultSettingInfoNetBuilder*) setStBullGameRoomSettingBuilder:(BullGameRoomSettingBuilder*) builderForValue {
+  return [self setStBullGameRoomSetting:[builderForValue build]];
+}
+- (DefaultSettingInfoNetBuilder*) mergeStBullGameRoomSetting:(BullGameRoomSetting*) value {
+  if (result.hasStBullGameRoomSetting &&
+      result.stBullGameRoomSetting != [BullGameRoomSetting defaultInstance]) {
+    result.stBullGameRoomSetting =
+      [[[BullGameRoomSetting builderWithPrototype:result.stBullGameRoomSetting] mergeFrom:value] buildPartial];
+  } else {
+    result.stBullGameRoomSetting = value;
+  }
+  result.hasStBullGameRoomSetting = YES;
+  return self;
+}
+- (DefaultSettingInfoNetBuilder*) clearStBullGameRoomSetting {
+  result.hasStBullGameRoomSetting = NO;
+  result.stBullGameRoomSetting = [BullGameRoomSetting defaultInstance];
   return self;
 }
 @end

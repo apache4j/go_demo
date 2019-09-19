@@ -22,6 +22,8 @@
 @class BullGameRoomInfoBuilder;
 @class BullGameRoomPushMsg;
 @class BullGameRoomPushMsgBuilder;
+@class BullGameRoomSetting;
+@class BullGameRoomSettingBuilder;
 @class BullQuickGameRoomInfo;
 @class BullQuickGameRoomInfoBuilder;
 @class BullScoreInfo;

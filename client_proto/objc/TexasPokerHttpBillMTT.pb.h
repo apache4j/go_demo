@@ -19,6 +19,8 @@
 @class BravoPokerHistoryInfoBuilder;
 @class BullGameRoomBaseInfo;
 @class BullGameRoomBaseInfoBuilder;
+@class BullGameRoomSetting;
+@class BullGameRoomSettingBuilder;
 @class CSBuyNickname;
 @class CSBuyNicknameBuilder;
 @class CSCheckNicknameStatus;

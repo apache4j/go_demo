@@ -15,6 +15,8 @@
 @class BravoPokerHistoryInfoBuilder;
 @class BullGameRoomBaseInfo;
 @class BullGameRoomBaseInfoBuilder;
+@class BullGameRoomSetting;
+@class BullGameRoomSettingBuilder;
 @class CSRedAndBlackBet;
 @class CSRedAndBlackBetBuilder;
 @class CSRedAndBlackChangeTable;

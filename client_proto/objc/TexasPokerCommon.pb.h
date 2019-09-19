@@ -13,6 +13,8 @@
 @class BravoPokerHistoryInfoBuilder;
 @class BullGameRoomBaseInfo;
 @class BullGameRoomBaseInfoBuilder;
+@class BullGameRoomSetting;
+@class BullGameRoomSettingBuilder;
 @class ClubBaseInfo;
 @class ClubBaseInfoBuilder;
 @class ClubMessagePushInfo;
@@ -6573,6 +6575,56 @@ BOOL POKER_PATTERN_TYPEIsValidValue(POKER_PATTERN_TYPE value);
 - (SInt64) lBetLimit;
 - (CrbNewSettingBuilder*) setLBetLimit:(SInt64) value;
 - (CrbNewSettingBuilder*) clearLBetLimit;
+@end
+
+@interface BullGameRoomSetting : PBGeneratedMessage {
+@private
+  PBAppendableArray * vDurationsArray;
+}
+@property (readonly, strong) PBArray * vDurations;
+- (SInt64)vDurationsAtIndex:(NSUInteger)index;
+
++ (BullGameRoomSetting*) defaultInstance;
+- (BullGameRoomSetting*) defaultInstance;
+
+- (BOOL) isInitialized;
+- (void) writeToCodedOutputStream:(PBCodedOutputStream*) output;
+- (BullGameRoomSettingBuilder*) builder;
++ (BullGameRoomSettingBuilder*) builder;
++ (BullGameRoomSettingBuilder*) builderWithPrototype:(BullGameRoomSetting*) prototype;
+- (BullGameRoomSettingBuilder*) toBuilder;
+
++ (BullGameRoomSetting*) parseFromData:(NSData*) data;
++ (BullGameRoomSetting*) parseFromData:(NSData*) data extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
++ (BullGameRoomSetting*) parseFromInputStream:(NSInputStream*) input;
++ (BullGameRoomSetting*) parseFromInputStream:(NSInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
++ (BullGameRoomSetting*) parseFromCodedInputStream:(PBCodedInputStream*) input;
++ (BullGameRoomSetting*) parseFromCodedInputStream:(PBCodedInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
+@end
+
+@interface BullGameRoomSettingBuilder : PBGeneratedMessageBuilder {
+@private
+  BullGameRoomSetting* result;
+}
+
+- (BullGameRoomSetting*) defaultInstance;
+
+- (BullGameRoomSettingBuilder*) clear;
+- (BullGameRoomSettingBuilder*) clone;
+
+- (BullGameRoomSetting*) build;
+- (BullGameRoomSetting*) buildPartial;
+
+- (BullGameRoomSettingBuilder*) mergeFrom:(BullGameRoomSetting*) other;
+- (BullGameRoomSettingBuilder*) mergeFromCodedInputStream:(PBCodedInputStream*) input;
+- (BullGameRoomSettingBuilder*) mergeFromCodedInputStream:(PBCodedInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
+
+- (PBAppendableArray *)vDurations;
+- (SInt64)vDurationsAtIndex:(NSUInteger)index;
+- (BullGameRoomSettingBuilder *)addVDurations:(SInt64)value;
+- (BullGameRoomSettingBuilder *)setVDurationsArray:(NSArray *)array;
+- (BullGameRoomSettingBuilder *)setVDurationsValues:(const SInt64 *)values count:(NSUInteger)count;
+- (BullGameRoomSettingBuilder *)clearVDurations;
 @end
 
 
