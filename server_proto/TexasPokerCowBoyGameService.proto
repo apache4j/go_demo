@@ -384,7 +384,7 @@ message GetCowBoyUpperBoardReviewResponse{
     repeated CowBoyResultInfo vCowBoyResultInfo = 7;                   //玩家结算详细信息
     optional int64 lTotalBet = 8;                                      //总下注额
     optional int64 lTotalWin = 9;                                      //总赢取    
-    repeated AllCowBoyUpperBoardReview lAllCowBoyUpperBoardReview = 10;//包含当前手及前10手的数据
+    repeated AllCowBoyUpperBoardReview vAllCowBoyUpperBoardReview = 10;//包含当前手及前10手的数据
 }
 
 message SetCowBoyGameRecommendRequest{
