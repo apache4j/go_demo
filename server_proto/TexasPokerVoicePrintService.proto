@@ -5,14 +5,6 @@ package texaspoker;
 option java_package = "com.texaspoker.moment";
 option java_outer_classname = "TexasPokerVoicePrintService";
 
-// [牌局类型]
-enum GAME_ROOM_TYPE{
-    GAME_ROOM_NORMAL = 1;                         //普通局
-    GAME_ROOM_NORMAL_INSURANCE = 2;               //保险局
-    GAME_ROOM_OMAHA = 3;                          //奥马哈牌局
-    GAME_ROOM_OMAHA_INSURANCE = 4;                //奥马哈保险
-    GAME_ROOM_SHORT_DECK = 5;                    //短牌
-};
 //注册拉取短语
 message GetAllPhrasesRequest{
 	required int64 uuid = 1;

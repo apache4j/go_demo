@@ -8,159 +8,6 @@ public final class TexasPokerVoicePrintService {
   public static void registerAllExtensions(
       com.google.protobuf.ExtensionRegistry registry) {
   }
-  /**
-   * Protobuf enum {@code texaspoker.GAME_ROOM_TYPE}
-   *
-   * <pre>
-   * [牌局类型]
-   * </pre>
-   */
-  public enum GAME_ROOM_TYPE
-      implements com.google.protobuf.ProtocolMessageEnum {
-    /**
-     * <code>GAME_ROOM_NORMAL = 1;</code>
-     *
-     * <pre>
-     *普通局
-     * </pre>
-     */
-    GAME_ROOM_NORMAL(0, 1),
-    /**
-     * <code>GAME_ROOM_NORMAL_INSURANCE = 2;</code>
-     *
-     * <pre>
-     *保险局
-     * </pre>
-     */
-    GAME_ROOM_NORMAL_INSURANCE(1, 2),
-    /**
-     * <code>GAME_ROOM_OMAHA = 3;</code>
-     *
-     * <pre>
-     *奥马哈牌局
-     * </pre>
-     */
-    GAME_ROOM_OMAHA(2, 3),
-    /**
-     * <code>GAME_ROOM_OMAHA_INSURANCE = 4;</code>
-     *
-     * <pre>
-     *奥马哈保险
-     * </pre>
-     */
-    GAME_ROOM_OMAHA_INSURANCE(3, 4),
-    /**
-     * <code>GAME_ROOM_SHORT_DECK = 5;</code>
-     *
-     * <pre>
-     *短牌
-     * </pre>
-     */
-    GAME_ROOM_SHORT_DECK(4, 5),
-    ;
-
-    /**
-     * <code>GAME_ROOM_NORMAL = 1;</code>
-     *
-     * <pre>
-     *普通局
-     * </pre>
-     */
-    public static final int GAME_ROOM_NORMAL_VALUE = 1;
-    /**
-     * <code>GAME_ROOM_NORMAL_INSURANCE = 2;</code>
-     *
-     * <pre>
-     *保险局
-     * </pre>
-     */
-    public static final int GAME_ROOM_NORMAL_INSURANCE_VALUE = 2;
-    /**
-     * <code>GAME_ROOM_OMAHA = 3;</code>
-     *
-     * <pre>
-     *奥马哈牌局
-     * </pre>
-     */
-    public static final int GAME_ROOM_OMAHA_VALUE = 3;
-    /**
-     * <code>GAME_ROOM_OMAHA_INSURANCE = 4;</code>
-     *
-     * <pre>
-     *奥马哈保险
-     * </pre>
-     */
-    public static final int GAME_ROOM_OMAHA_INSURANCE_VALUE = 4;
-    /**
-     * <code>GAME_ROOM_SHORT_DECK = 5;</code>
-     *
-     * <pre>
-     *短牌
-     * </pre>
-     */
-    public static final int GAME_ROOM_SHORT_DECK_VALUE = 5;
-
-
-    public final int getNumber() { return value; }
-
-    public static GAME_ROOM_TYPE valueOf(int value) {
-      switch (value) {
-        case 1: return GAME_ROOM_NORMAL;
-        case 2: return GAME_ROOM_NORMAL_INSURANCE;
-        case 3: return GAME_ROOM_OMAHA;
-        case 4: return GAME_ROOM_OMAHA_INSURANCE;
-        case 5: return GAME_ROOM_SHORT_DECK;
-        default: return null;
-      }
-    }
-
-    public static com.google.protobuf.Internal.EnumLiteMap<GAME_ROOM_TYPE>
-        internalGetValueMap() {
-      return internalValueMap;
-    }
-    private static com.google.protobuf.Internal.EnumLiteMap<GAME_ROOM_TYPE>
-        internalValueMap =
-          new com.google.protobuf.Internal.EnumLiteMap<GAME_ROOM_TYPE>() {
-            public GAME_ROOM_TYPE findValueByNumber(int number) {
-              return GAME_ROOM_TYPE.valueOf(number);
-            }
-          };
-
-    public final com.google.protobuf.Descriptors.EnumValueDescriptor
-        getValueDescriptor() {
-      return getDescriptor().getValues().get(index);
-    }
-    public final com.google.protobuf.Descriptors.EnumDescriptor
-        getDescriptorForType() {
-      return getDescriptor();
-    }
-    public static final com.google.protobuf.Descriptors.EnumDescriptor
-        getDescriptor() {
-      return com.texaspoker.moment.TexasPokerVoicePrintService.getDescriptor().getEnumTypes().get(0);
-    }
-
-    private static final GAME_ROOM_TYPE[] VALUES = values();
-
-    public static GAME_ROOM_TYPE valueOf(
-        com.google.protobuf.Descriptors.EnumValueDescriptor desc) {
-      if (desc.getType() != getDescriptor()) {
-        throw new java.lang.IllegalArgumentException(
-          "EnumValueDescriptor is not for this type.");
-      }
-      return VALUES[desc.getIndex()];
-    }
-
-    private final int index;
-    private final int value;
-
-    private GAME_ROOM_TYPE(int index, int value) {
-      this.index = index;
-      this.value = value;
-    }
-
-    // @@protoc_insertion_point(enum_scope:texaspoker.GAME_ROOM_TYPE)
-  }
-
   public interface GetAllPhrasesRequestOrBuilder extends
       // @@protoc_insertion_point(interface_extends:texaspoker.GetAllPhrasesRequest)
       com.google.protobuf.MessageOrBuilder {
@@ -12763,37 +12610,34 @@ public final class TexasPokerVoicePrintService {
       "onVoicePrintRequest\022\016\n\006roomid\030\001 \002(\003\022\020\n\010f" +
       "romUuid\030\002 \002(\003\022\016\n\006toUuid\030\003 \002(\003\022\024\n\014roomTyp",
       "eCode\030\004 \002(\005\"2\n\036VerificationVoicePrintRes" +
-      "ponse\022\020\n\010vErrCode\030\001 \002(\005*\224\001\n\016GAME_ROOM_TY" +
-      "PE\022\024\n\020GAME_ROOM_NORMAL\020\001\022\036\n\032GAME_ROOM_NO" +
-      "RMAL_INSURANCE\020\002\022\023\n\017GAME_ROOM_OMAHA\020\003\022\035\n" +
-      "\031GAME_ROOM_OMAHA_INSURANCE\020\004\022\030\n\024GAME_ROO" +
-      "M_SHORT_DECK\020\0052\346\007\n\021VoicePrintService\022T\n\r" +
-      "getAllPhrases\022 .texaspoker.GetAllPhrases" +
-      "Request\032!.texaspoker.GetAllPhrasesRespon" +
-      "se\022l\n\025createVoiceEnrollment\022(.texaspoker" +
-      ".CreateVoiceEnrollmentRequest\032).texaspok",
-      "er.CreateVoiceEnrollmentResponse\022E\n\010deRe" +
-      "gist\022\033.texaspoker.DeRegistRequest\032\034.texa" +
-      "spoker.DeRegistResponse\022Q\n\014getOnePhrase\022" +
-      "\037.texaspoker.GetOnePhraseRequest\032 .texas" +
-      "poker.GetOnePhraseResponse\022c\n\022receiveCur" +
-      "rentTime\022%.texaspoker.ReceiveCurrentTime" +
-      "Request\032&.texaspoker.ReceiveCurrentTimeR" +
-      "esponse\022N\n\013verifyVoice\022\036.texaspoker.Veri" +
-      "fyVoiceRequest\032\037.texaspoker.VerifyVoiceR" +
-      "esponse\022T\n\rdeVerifyVoice\022 .texaspoker.De",
-      "VerifyVoiceRequest\032!.texaspoker.DeVerify" +
-      "VoiceResponse\022N\n\013createGroup\022\036.texaspoke" +
-      "r.CreateGroupRequest\032\037.texaspoker.Create" +
-      "GroupResponse\022N\n\013deleteGroup\022\036.texaspoke" +
-      "r.DeleteGroupRequest\032\037.texaspoker.Delete" +
-      "GroupResponse\022W\n\016getVerifyCount\022!.texasp" +
-      "oker.GetVerifyCountRequest\032\".texaspoker." +
-      "GetVerifyCountResponse\022o\n\026verificationVo" +
-      "icePrint\022).texaspoker.VerificationVoiceP" +
-      "rintRequest\032*.texaspoker.VerificationVoi",
-      "cePrintResponseB7\n\025com.texaspoker.moment" +
-      "B\033TexasPokerVoicePrintService\210\001\001"
+      "ponse\022\020\n\010vErrCode\030\001 \002(\0052\346\007\n\021VoicePrintSe" +
+      "rvice\022T\n\rgetAllPhrases\022 .texaspoker.GetA" +
+      "llPhrasesRequest\032!.texaspoker.GetAllPhra" +
+      "sesResponse\022l\n\025createVoiceEnrollment\022(.t" +
+      "exaspoker.CreateVoiceEnrollmentRequest\032)" +
+      ".texaspoker.CreateVoiceEnrollmentRespons" +
+      "e\022E\n\010deRegist\022\033.texaspoker.DeRegistReque" +
+      "st\032\034.texaspoker.DeRegistResponse\022Q\n\014getO" +
+      "nePhrase\022\037.texaspoker.GetOnePhraseReques",
+      "t\032 .texaspoker.GetOnePhraseResponse\022c\n\022r" +
+      "eceiveCurrentTime\022%.texaspoker.ReceiveCu" +
+      "rrentTimeRequest\032&.texaspoker.ReceiveCur" +
+      "rentTimeResponse\022N\n\013verifyVoice\022\036.texasp" +
+      "oker.VerifyVoiceRequest\032\037.texaspoker.Ver" +
+      "ifyVoiceResponse\022T\n\rdeVerifyVoice\022 .texa" +
+      "spoker.DeVerifyVoiceRequest\032!.texaspoker" +
+      ".DeVerifyVoiceResponse\022N\n\013createGroup\022\036." +
+      "texaspoker.CreateGroupRequest\032\037.texaspok" +
+      "er.CreateGroupResponse\022N\n\013deleteGroup\022\036.",
+      "texaspoker.DeleteGroupRequest\032\037.texaspok" +
+      "er.DeleteGroupResponse\022W\n\016getVerifyCount" +
+      "\022!.texaspoker.GetVerifyCountRequest\032\".te" +
+      "xaspoker.GetVerifyCountResponse\022o\n\026verif" +
+      "icationVoicePrint\022).texaspoker.Verificat" +
+      "ionVoicePrintRequest\032*.texaspoker.Verifi" +
+      "cationVoicePrintResponseB7\n\025com.texaspok" +
+      "er.momentB\033TexasPokerVoicePrintService\210\001" +
+      "\001"
     };
     com.google.protobuf.Descriptors.FileDescriptor.InternalDescriptorAssigner assigner =
         new com.google.protobuf.Descriptors.FileDescriptor.    InternalDescriptorAssigner() {

@@ -30851,5 +30851,228 @@ static CrbNewSetting* defaultCrbNewSettingInstance = nil;
 }
 @end
 
+@interface BullGameRoomSetting ()
+@property (strong) PBAppendableArray * vDurationsArray;
+@end
+
+@implementation BullGameRoomSetting
+
+@synthesize vDurationsArray;
+@dynamic vDurations;
+- (id) init {
+  if ((self = [super init])) {
+  }
+  return self;
+}
+static BullGameRoomSetting* defaultBullGameRoomSettingInstance = nil;
++ (void) initialize {
+  if (self == [BullGameRoomSetting class]) {
+    defaultBullGameRoomSettingInstance = [[BullGameRoomSetting alloc] init];
+  }
+}
++ (BullGameRoomSetting*) defaultInstance {
+  return defaultBullGameRoomSettingInstance;
+}
+- (BullGameRoomSetting*) defaultInstance {
+  return defaultBullGameRoomSettingInstance;
+}
+- (PBArray *)vDurations {
+  return vDurationsArray;
+}
+- (SInt64)vDurationsAtIndex:(NSUInteger)index {
+  return [vDurationsArray int64AtIndex:index];
+}
+- (BOOL) isInitialized {
+  return YES;
+}
+- (void) writeToCodedOutputStream:(PBCodedOutputStream*) output {
+  const NSUInteger vDurationsArrayCount = self.vDurationsArray.count;
+  if (vDurationsArrayCount > 0) {
+    const SInt64 *values = (const SInt64 *)self.vDurationsArray.data;
+    for (NSUInteger i = 0; i < vDurationsArrayCount; ++i) {
+      [output writeInt64:1 value:values[i]];
+    }
+  }
+  [self.unknownFields writeToCodedOutputStream:output];
+}
+- (SInt32) serializedSize {
+  __block SInt32 size_ = memoizedSerializedSize;
+  if (size_ != -1) {
+    return size_;
+  }
+
+  size_ = 0;
+  {
+    __block SInt32 dataSize = 0;
+    const NSUInteger count = self.vDurationsArray.count;
+    const SInt64 *values = (const SInt64 *)self.vDurationsArray.data;
+    for (NSUInteger i = 0; i < count; ++i) {
+      dataSize += computeInt64SizeNoTag(values[i]);
+    }
+    size_ += dataSize;
+    size_ += (SInt32)(1 * count);
+  }
+  size_ += self.unknownFields.serializedSize;
+  memoizedSerializedSize = size_;
+  return size_;
+}
++ (BullGameRoomSetting*) parseFromData:(NSData*) data {
+  return (BullGameRoomSetting*)[[[BullGameRoomSetting builder] mergeFromData:data] build];
+}
++ (BullGameRoomSetting*) parseFromData:(NSData*) data extensionRegistry:(PBExtensionRegistry*) extensionRegistry {
+  return (BullGameRoomSetting*)[[[BullGameRoomSetting builder] mergeFromData:data extensionRegistry:extensionRegistry] build];
+}
++ (BullGameRoomSetting*) parseFromInputStream:(NSInputStream*) input {
+  return (BullGameRoomSetting*)[[[BullGameRoomSetting builder] mergeFromInputStream:input] build];
+}
++ (BullGameRoomSetting*) parseFromInputStream:(NSInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry {
+  return (BullGameRoomSetting*)[[[BullGameRoomSetting builder] mergeFromInputStream:input extensionRegistry:extensionRegistry] build];
+}
++ (BullGameRoomSetting*) parseFromCodedInputStream:(PBCodedInputStream*) input {
+  return (BullGameRoomSetting*)[[[BullGameRoomSetting builder] mergeFromCodedInputStream:input] build];
+}
++ (BullGameRoomSetting*) parseFromCodedInputStream:(PBCodedInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry {
+  return (BullGameRoomSetting*)[[[BullGameRoomSetting builder] mergeFromCodedInputStream:input extensionRegistry:extensionRegistry] build];
+}
++ (BullGameRoomSettingBuilder*) builder {
+  return [[BullGameRoomSettingBuilder alloc] init];
+}
++ (BullGameRoomSettingBuilder*) builderWithPrototype:(BullGameRoomSetting*) prototype {
+  return [[BullGameRoomSetting builder] mergeFrom:prototype];
+}
+- (BullGameRoomSettingBuilder*) builder {
+  return [BullGameRoomSetting builder];
+}
+- (BullGameRoomSettingBuilder*) toBuilder {
+  return [BullGameRoomSetting builderWithPrototype:self];
+}
+- (void) writeDescriptionTo:(NSMutableString*) output withIndent:(NSString*) indent {
+  [self.vDurationsArray enumerateObjectsUsingBlock:^(id obj, NSUInteger idx, BOOL *stop) {
+    [output appendFormat:@"%@%@: %@\n", indent, @"vDurations", obj];
+  }];
+  [self.unknownFields writeDescriptionTo:output withIndent:indent];
+}
+- (BOOL) isEqual:(id)other {
+  if (other == self) {
+    return YES;
+  }
+  if (![other isKindOfClass:[BullGameRoomSetting class]]) {
+    return NO;
+  }
+  BullGameRoomSetting *otherMessage = other;
+  return
+      [self.vDurationsArray isEqualToArray:otherMessage.vDurationsArray] &&
+      (self.unknownFields == otherMessage.unknownFields || (self.unknownFields != nil && [self.unknownFields isEqual:otherMessage.unknownFields]));
+}
+- (NSUInteger) hash {
+  __block NSUInteger hashCode = 7;
+  [self.vDurationsArray enumerateObjectsUsingBlock:^(id obj, NSUInteger idx, BOOL *stop) {
+    hashCode = hashCode * 31 + [obj longValue];
+  }];
+  hashCode = hashCode * 31 + [self.unknownFields hash];
+  return hashCode;
+}
+@end
+
+@interface BullGameRoomSettingBuilder()
+@property (strong) BullGameRoomSetting* result;
+@end
+
+@implementation BullGameRoomSettingBuilder
+@synthesize result;
+- (id) init {
+  if ((self = [super init])) {
+    self.result = [[BullGameRoomSetting alloc] init];
+  }
+  return self;
+}
+- (PBGeneratedMessage*) internalGetResult {
+  return result;
+}
+- (BullGameRoomSettingBuilder*) clear {
+  self.result = [[BullGameRoomSetting alloc] init];
+  return self;
+}
+- (BullGameRoomSettingBuilder*) clone {
+  return [BullGameRoomSetting builderWithPrototype:result];
+}
+- (BullGameRoomSetting*) defaultInstance {
+  return [BullGameRoomSetting defaultInstance];
+}
+- (BullGameRoomSetting*) build {
+  [self checkInitialized];
+  return [self buildPartial];
+}
+- (BullGameRoomSetting*) buildPartial {
+  BullGameRoomSetting* returnMe = result;
+  self.result = nil;
+  return returnMe;
+}
+- (BullGameRoomSettingBuilder*) mergeFrom:(BullGameRoomSetting*) other {
+  if (other == [BullGameRoomSetting defaultInstance]) {
+    return self;
+  }
+  if (other.vDurationsArray.count > 0) {
+    if (result.vDurationsArray == nil) {
+      result.vDurationsArray = [other.vDurationsArray copy];
+    } else {
+      [result.vDurationsArray appendArray:other.vDurationsArray];
+    }
+  }
+  [self mergeUnknownFields:other.unknownFields];
+  return self;
+}
+- (BullGameRoomSettingBuilder*) mergeFromCodedInputStream:(PBCodedInputStream*) input {
+  return [self mergeFromCodedInputStream:input extensionRegistry:[PBExtensionRegistry emptyRegistry]];
+}
+- (BullGameRoomSettingBuilder*) mergeFromCodedInputStream:(PBCodedInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry {
+  PBUnknownFieldSetBuilder* unknownFields = [PBUnknownFieldSet builderWithUnknownFields:self.unknownFields];
+  while (YES) {
+    SInt32 tag = [input readTag];
+    switch (tag) {
+      case 0:
+        [self setUnknownFields:[unknownFields build]];
+        return self;
+      default: {
+        if (![self parseUnknownField:input unknownFields:unknownFields extensionRegistry:extensionRegistry tag:tag]) {
+          [self setUnknownFields:[unknownFields build]];
+          return self;
+        }
+        break;
+      }
+      case 8: {
+        [self addVDurations:[input readInt64]];
+        break;
+      }
+    }
+  }
+}
+- (PBAppendableArray *)vDurations {
+  return result.vDurationsArray;
+}
+- (SInt64)vDurationsAtIndex:(NSUInteger)index {
+  return [result vDurationsAtIndex:index];
+}
+- (BullGameRoomSettingBuilder *)addVDurations:(SInt64)value {
+  if (result.vDurationsArray == nil) {
+    result.vDurationsArray = [PBAppendableArray arrayWithValueType:PBArrayValueTypeInt64];
+  }
+  [result.vDurationsArray addInt64:value];
+  return self;
+}
+- (BullGameRoomSettingBuilder *)setVDurationsArray:(NSArray *)array {
+  result.vDurationsArray = [PBAppendableArray arrayWithArray:array valueType:PBArrayValueTypeInt64];
+  return self;
+}
+- (BullGameRoomSettingBuilder *)setVDurationsValues:(const SInt64 *)values count:(NSUInteger)count {
+  result.vDurationsArray = [PBAppendableArray arrayWithValues:values count:count valueType:PBArrayValueTypeInt64];
+  return self;
+}
+- (BullGameRoomSettingBuilder *)clearVDurations {
+  result.vDurationsArray = nil;
+  return self;
+}
+@end
+
 
 // @@protoc_insertion_point(global_scope)

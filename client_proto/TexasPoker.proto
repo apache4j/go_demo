@@ -360,6 +360,7 @@ message DefaultSettingInfoNet
     repeated int32 vCreditOmahaSBs = 31;                                     //可以设置授信奥马哈小盲 *100了
     repeated int32 vCreditShortAntes = 32;                                   //可以设置授信短牌的前注 *100了
     repeated int32 iBullMinBuyIn  = 33;                                      //牛牛牌局最低带入
+    optional BullGameRoomSetting stBullGameRoomSetting = 34;                 //牛牛创建牌局设置
 };
 
 

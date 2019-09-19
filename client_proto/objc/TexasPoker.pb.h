@@ -22,6 +22,8 @@
 @class BravoPokerHistoryInfoBuilder;
 @class BullGameRoomBaseInfo;
 @class BullGameRoomBaseInfoBuilder;
+@class BullGameRoomSetting;
+@class BullGameRoomSettingBuilder;
 @class BullQuickGameRoomInfo;
 @class BullQuickGameRoomInfoBuilder;
 @class BuyInsuranceInfo;
@@ -2092,6 +2094,7 @@ BOOL INSURANCE_STATUSIsValidValue(INSURANCE_STATUS value);
   BOOL hasIEnableFourColorDeck_:1;
   BOOL hasStCrbGameRoomSetting_:1;
   BOOL hasStCowBoyGameRoomSetting_:1;
+  BOOL hasStBullGameRoomSetting_:1;
   SInt32 iMaxInGameUserInfo;
   SInt32 iSimultaneousPlays;
   SInt32 iKickOff;
@@ -2108,6 +2111,7 @@ BOOL INSURANCE_STATUSIsValidValue(INSURANCE_STATUS value);
   SInt32 iEnableFourColorDeck;
   CrbGameRoomSetting* stCrbGameRoomSetting;
   CowBoyGameRoomSetting* stCowBoyGameRoomSetting;
+  BullGameRoomSetting* stBullGameRoomSetting;
   PBAppendableArray * vPlayDurationArray;
   PBAppendableArray * vSbsArray;
   PBAppendableArray * vOmahaSbsArray;
@@ -2142,6 +2146,7 @@ BOOL INSURANCE_STATUSIsValidValue(INSURANCE_STATUS value);
 - (BOOL) hasIOffstagingLevel;
 - (BOOL) hasStCrbGameRoomSetting;
 - (BOOL) hasStCowBoyGameRoomSetting;
+- (BOOL) hasStBullGameRoomSetting;
 @property (readonly) SInt32 iMaxInGameUserInfo;
 @property (readonly) SInt32 iSimultaneousPlays;
 @property (readonly) SInt32 iKickOff;
@@ -2175,6 +2180,7 @@ BOOL INSURANCE_STATUSIsValidValue(INSURANCE_STATUS value);
 @property (readonly, strong) PBArray * vCreditOmahaSbs;
 @property (readonly, strong) PBArray * vCreditShortAntes;
 @property (readonly, strong) PBArray * iBullMinBuyIn;
+@property (readonly, strong) BullGameRoomSetting* stBullGameRoomSetting;
 - (SInt32)vSbsAtIndex:(NSUInteger)index;
 - (SInt64)vPlayDurationAtIndex:(NSUInteger)index;
 - (SNGBlindsStructure*)vSngblindsStructuresAtIndex:(NSUInteger)index;
@@ -2421,6 +2427,13 @@ BOOL INSURANCE_STATUSIsValidValue(INSURANCE_STATUS value);
 - (DefaultSettingInfoNetBuilder *)setIBullMinBuyInArray:(NSArray *)array;
 - (DefaultSettingInfoNetBuilder *)setIBullMinBuyInValues:(const SInt32 *)values count:(NSUInteger)count;
 - (DefaultSettingInfoNetBuilder *)clearIBullMinBuyIn;
+
+- (BOOL) hasStBullGameRoomSetting;
+- (BullGameRoomSetting*) stBullGameRoomSetting;
+- (DefaultSettingInfoNetBuilder*) setStBullGameRoomSetting:(BullGameRoomSetting*) value;
+- (DefaultSettingInfoNetBuilder*) setStBullGameRoomSettingBuilder:(BullGameRoomSettingBuilder*) builderForValue;
+- (DefaultSettingInfoNetBuilder*) mergeStBullGameRoomSetting:(BullGameRoomSetting*) value;
+- (DefaultSettingInfoNetBuilder*) clearStBullGameRoomSetting;
 @end
 
 @interface GlobalDefaultSettingInfoNet : PBGeneratedMessage {

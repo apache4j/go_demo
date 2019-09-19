@@ -13,6 +13,8 @@
 @class BravoPokerHistoryInfoBuilder;
 @class BullGameRoomBaseInfo;
 @class BullGameRoomBaseInfoBuilder;
+@class BullGameRoomSetting;
+@class BullGameRoomSettingBuilder;
 @class CSCaribbeanStudCheck;
 @class CSCaribbeanStudCheckBuilder;
 @class CSCaribbeanStudIni;

@@ -1038,4 +1038,9 @@ message CrbNewSetting{
     optional int64 lBetLimit = 5;                //下注上限     
 }
 
+//牛牛创建房间设置
+message BullGameRoomSetting {
+    repeated int64 vDurations = 1;                                       // 牌局持续时间列表，按秒计
+}
+
 
