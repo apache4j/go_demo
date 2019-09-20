@@ -21569,7 +21569,7 @@ static AllCowBoyUpperBoardReview* defaultAllCowBoyUpperBoardReviewInstance = nil
 @property (strong) NSMutableArray * vCowBoyResultInfoArray;
 @property SInt64 lTotalBet;
 @property SInt64 lTotalWin;
-@property (strong) NSMutableArray * allCowBoyUpperBoardReviewArray;
+@property (strong) NSMutableArray * vAllCowBoyUpperBoardReviewArray;
 @end
 
 @implementation SCGetCowBoyUpperBoardReviewRsp
@@ -21612,8 +21612,8 @@ static AllCowBoyUpperBoardReview* defaultAllCowBoyUpperBoardReviewInstance = nil
   hasLTotalWin_ = !!value_;
 }
 @synthesize lTotalWin;
-@synthesize allCowBoyUpperBoardReviewArray;
-@dynamic allCowBoyUpperBoardReview;
+@synthesize vAllCowBoyUpperBoardReviewArray;
+@dynamic vAllCowBoyUpperBoardReview;
 - (id) init {
   if ((self = [super init])) {
     self.eErrCode = ERROR_CODE_TYPEErrorCodeTypeSuccess;
@@ -21665,11 +21665,11 @@ static SCGetCowBoyUpperBoardReviewRsp* defaultSCGetCowBoyUpperBoardReviewRspInst
 - (CowBoyResultInfo*)vCowBoyResultInfoAtIndex:(NSUInteger)index {
   return [vCowBoyResultInfoArray objectAtIndex:index];
 }
-- (NSArray *)allCowBoyUpperBoardReview {
-  return allCowBoyUpperBoardReviewArray;
+- (NSArray *)vAllCowBoyUpperBoardReview {
+  return vAllCowBoyUpperBoardReviewArray;
 }
-- (AllCowBoyUpperBoardReview*)allCowBoyUpperBoardReviewAtIndex:(NSUInteger)index {
-  return [allCowBoyUpperBoardReviewArray objectAtIndex:index];
+- (AllCowBoyUpperBoardReview*)vAllCowBoyUpperBoardReviewAtIndex:(NSUInteger)index {
+  return [vAllCowBoyUpperBoardReviewArray objectAtIndex:index];
 }
 - (BOOL) isInitialized {
   if (!self.hasEErrCode) {
@@ -21719,7 +21719,7 @@ static SCGetCowBoyUpperBoardReviewRsp* defaultSCGetCowBoyUpperBoardReviewRspInst
   if (self.hasLTotalWin) {
     [output writeInt64:9 value:self.lTotalWin];
   }
-  [self.allCowBoyUpperBoardReviewArray enumerateObjectsUsingBlock:^(AllCowBoyUpperBoardReview *element, NSUInteger idx, BOOL *stop) {
+  [self.vAllCowBoyUpperBoardReviewArray enumerateObjectsUsingBlock:^(AllCowBoyUpperBoardReview *element, NSUInteger idx, BOOL *stop) {
     [output writeMessage:10 value:element];
   }];
   [self.unknownFields writeToCodedOutputStream:output];
@@ -21786,7 +21786,7 @@ static SCGetCowBoyUpperBoardReviewRsp* defaultSCGetCowBoyUpperBoardReviewRspInst
   if (self.hasLTotalWin) {
     size_ += computeInt64Size(9, self.lTotalWin);
   }
-  [self.allCowBoyUpperBoardReviewArray enumerateObjectsUsingBlock:^(AllCowBoyUpperBoardReview *element, NSUInteger idx, BOOL *stop) {
+  [self.vAllCowBoyUpperBoardReviewArray enumerateObjectsUsingBlock:^(AllCowBoyUpperBoardReview *element, NSUInteger idx, BOOL *stop) {
     size_ += computeMessageSize(10, element);
   }];
   size_ += self.unknownFields.serializedSize;
@@ -21854,8 +21854,8 @@ static SCGetCowBoyUpperBoardReviewRsp* defaultSCGetCowBoyUpperBoardReviewRspInst
   if (self.hasLTotalWin) {
     [output appendFormat:@"%@%@: %@\n", indent, @"lTotalWin", [NSNumber numberWithLongLong:self.lTotalWin]];
   }
-  [self.allCowBoyUpperBoardReviewArray enumerateObjectsUsingBlock:^(AllCowBoyUpperBoardReview *element, NSUInteger idx, BOOL *stop) {
-    [output appendFormat:@"%@%@ {\n", indent, @"allCowBoyUpperBoardReview"];
+  [self.vAllCowBoyUpperBoardReviewArray enumerateObjectsUsingBlock:^(AllCowBoyUpperBoardReview *element, NSUInteger idx, BOOL *stop) {
+    [output appendFormat:@"%@%@ {\n", indent, @"vAllCowBoyUpperBoardReview"];
     [element writeDescriptionTo:output
                      withIndent:[NSString stringWithFormat:@"%@  ", indent]];
     [output appendFormat:@"%@}\n", indent];
@@ -21884,7 +21884,7 @@ static SCGetCowBoyUpperBoardReviewRsp* defaultSCGetCowBoyUpperBoardReviewRspInst
       (!self.hasLTotalBet || self.lTotalBet == otherMessage.lTotalBet) &&
       self.hasLTotalWin == otherMessage.hasLTotalWin &&
       (!self.hasLTotalWin || self.lTotalWin == otherMessage.lTotalWin) &&
-      [self.allCowBoyUpperBoardReviewArray isEqualToArray:otherMessage.allCowBoyUpperBoardReviewArray] &&
+      [self.vAllCowBoyUpperBoardReviewArray isEqualToArray:otherMessage.vAllCowBoyUpperBoardReviewArray] &&
       (self.unknownFields == otherMessage.unknownFields || (self.unknownFields != nil && [self.unknownFields isEqual:otherMessage.unknownFields]));
 }
 - (NSUInteger) hash {
@@ -21916,7 +21916,7 @@ static SCGetCowBoyUpperBoardReviewRsp* defaultSCGetCowBoyUpperBoardReviewRspInst
   if (self.hasLTotalWin) {
     hashCode = hashCode * 31 + [[NSNumber numberWithLongLong:self.lTotalWin] hash];
   }
-  [self.allCowBoyUpperBoardReviewArray enumerateObjectsUsingBlock:^(AllCowBoyUpperBoardReview *element, NSUInteger idx, BOOL *stop) {
+  [self.vAllCowBoyUpperBoardReviewArray enumerateObjectsUsingBlock:^(AllCowBoyUpperBoardReview *element, NSUInteger idx, BOOL *stop) {
     hashCode = hashCode * 31 + [element hash];
   }];
   hashCode = hashCode * 31 + [self.unknownFields hash];
@@ -22009,11 +22009,11 @@ static SCGetCowBoyUpperBoardReviewRsp* defaultSCGetCowBoyUpperBoardReviewRspInst
   if (other.hasLTotalWin) {
     [self setLTotalWin:other.lTotalWin];
   }
-  if (other.allCowBoyUpperBoardReviewArray.count > 0) {
-    if (result.allCowBoyUpperBoardReviewArray == nil) {
-      result.allCowBoyUpperBoardReviewArray = [[NSMutableArray alloc] initWithArray:other.allCowBoyUpperBoardReviewArray];
+  if (other.vAllCowBoyUpperBoardReviewArray.count > 0) {
+    if (result.vAllCowBoyUpperBoardReviewArray == nil) {
+      result.vAllCowBoyUpperBoardReviewArray = [[NSMutableArray alloc] initWithArray:other.vAllCowBoyUpperBoardReviewArray];
     } else {
-      [result.allCowBoyUpperBoardReviewArray addObjectsFromArray:other.allCowBoyUpperBoardReviewArray];
+      [result.vAllCowBoyUpperBoardReviewArray addObjectsFromArray:other.vAllCowBoyUpperBoardReviewArray];
     }
   }
   [self mergeUnknownFields:other.unknownFields];
@@ -22088,7 +22088,7 @@ static SCGetCowBoyUpperBoardReviewRsp* defaultSCGetCowBoyUpperBoardReviewRspInst
       case 82: {
         AllCowBoyUpperBoardReviewBuilder* subBuilder = [AllCowBoyUpperBoardReview builder];
         [input readMessage:subBuilder extensionRegistry:extensionRegistry];
-        [self addAllCowBoyUpperBoardReview:[subBuilder buildPartial]];
+        [self addVAllCowBoyUpperBoardReview:[subBuilder buildPartial]];
         break;
       }
     }
@@ -22279,25 +22279,25 @@ static SCGetCowBoyUpperBoardReviewRsp* defaultSCGetCowBoyUpperBoardReviewRspInst
   result.lTotalWin = 0L;
   return self;
 }
-- (NSMutableArray *)allCowBoyUpperBoardReview {
-  return result.allCowBoyUpperBoardReviewArray;
+- (NSMutableArray *)vAllCowBoyUpperBoardReview {
+  return result.vAllCowBoyUpperBoardReviewArray;
 }
-- (AllCowBoyUpperBoardReview*)allCowBoyUpperBoardReviewAtIndex:(NSUInteger)index {
-  return [result allCowBoyUpperBoardReviewAtIndex:index];
+- (AllCowBoyUpperBoardReview*)vAllCowBoyUpperBoardReviewAtIndex:(NSUInteger)index {
+  return [result vAllCowBoyUpperBoardReviewAtIndex:index];
 }
-- (SCGetCowBoyUpperBoardReviewRspBuilder *)addAllCowBoyUpperBoardReview:(AllCowBoyUpperBoardReview*)value {
-  if (result.allCowBoyUpperBoardReviewArray == nil) {
-    result.allCowBoyUpperBoardReviewArray = [[NSMutableArray alloc]init];
+- (SCGetCowBoyUpperBoardReviewRspBuilder *)addVAllCowBoyUpperBoardReview:(AllCowBoyUpperBoardReview*)value {
+  if (result.vAllCowBoyUpperBoardReviewArray == nil) {
+    result.vAllCowBoyUpperBoardReviewArray = [[NSMutableArray alloc]init];
   }
-  [result.allCowBoyUpperBoardReviewArray addObject:value];
+  [result.vAllCowBoyUpperBoardReviewArray addObject:value];
   return self;
 }
-- (SCGetCowBoyUpperBoardReviewRspBuilder *)setAllCowBoyUpperBoardReviewArray:(NSArray *)array {
-  result.allCowBoyUpperBoardReviewArray = [[NSMutableArray alloc]initWithArray:array];
+- (SCGetCowBoyUpperBoardReviewRspBuilder *)setVAllCowBoyUpperBoardReviewArray:(NSArray *)array {
+  result.vAllCowBoyUpperBoardReviewArray = [[NSMutableArray alloc]initWithArray:array];
   return self;
 }
-- (SCGetCowBoyUpperBoardReviewRspBuilder *)clearAllCowBoyUpperBoardReview {
-  result.allCowBoyUpperBoardReviewArray = nil;
+- (SCGetCowBoyUpperBoardReviewRspBuilder *)clearVAllCowBoyUpperBoardReview {
+  result.vAllCowBoyUpperBoardReviewArray = nil;
   return self;
 }
 @end

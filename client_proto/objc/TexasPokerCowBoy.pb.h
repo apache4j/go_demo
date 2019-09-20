@@ -5615,7 +5615,7 @@ BOOL WIN_STATEIsValidValue(WIN_STATE value);
   PBAppendableArray * vCowBoyCardsArray;
   PBAppendableArray * vCowCardsArray;
   NSMutableArray * vCowBoyResultInfoArray;
-  NSMutableArray * allCowBoyUpperBoardReviewArray;
+  NSMutableArray * vAllCowBoyUpperBoardReviewArray;
   PBAppendableArray * vWinBetPositionArray;
 }
 - (BOOL) hasEErrCode;
@@ -5631,13 +5631,13 @@ BOOL WIN_STATEIsValidValue(WIN_STATE value);
 @property (readonly, strong) NSArray * vCowBoyResultInfo;
 @property (readonly) SInt64 lTotalBet;
 @property (readonly) SInt64 lTotalWin;
-@property (readonly, strong) NSArray * allCowBoyUpperBoardReview;
+@property (readonly, strong) NSArray * vAllCowBoyUpperBoardReview;
 - (SInt32)vTableCardsAtIndex:(NSUInteger)index;
 - (SInt32)vCowBoyCardsAtIndex:(NSUInteger)index;
 - (SInt32)vCowCardsAtIndex:(NSUInteger)index;
 - (BET_POSITION)vWinBetPositionAtIndex:(NSUInteger)index;
 - (CowBoyResultInfo*)vCowBoyResultInfoAtIndex:(NSUInteger)index;
-- (AllCowBoyUpperBoardReview*)allCowBoyUpperBoardReviewAtIndex:(NSUInteger)index;
+- (AllCowBoyUpperBoardReview*)vAllCowBoyUpperBoardReviewAtIndex:(NSUInteger)index;
 
 + (SCGetCowBoyUpperBoardReviewRsp*) defaultInstance;
 - (SCGetCowBoyUpperBoardReviewRsp*) defaultInstance;
@@ -5728,11 +5728,11 @@ BOOL WIN_STATEIsValidValue(WIN_STATE value);
 - (SCGetCowBoyUpperBoardReviewRspBuilder*) setLTotalWin:(SInt64) value;
 - (SCGetCowBoyUpperBoardReviewRspBuilder*) clearLTotalWin;
 
-- (NSMutableArray *)allCowBoyUpperBoardReview;
-- (AllCowBoyUpperBoardReview*)allCowBoyUpperBoardReviewAtIndex:(NSUInteger)index;
-- (SCGetCowBoyUpperBoardReviewRspBuilder *)addAllCowBoyUpperBoardReview:(AllCowBoyUpperBoardReview*)value;
-- (SCGetCowBoyUpperBoardReviewRspBuilder *)setAllCowBoyUpperBoardReviewArray:(NSArray *)array;
-- (SCGetCowBoyUpperBoardReviewRspBuilder *)clearAllCowBoyUpperBoardReview;
+- (NSMutableArray *)vAllCowBoyUpperBoardReview;
+- (AllCowBoyUpperBoardReview*)vAllCowBoyUpperBoardReviewAtIndex:(NSUInteger)index;
+- (SCGetCowBoyUpperBoardReviewRspBuilder *)addVAllCowBoyUpperBoardReview:(AllCowBoyUpperBoardReview*)value;
+- (SCGetCowBoyUpperBoardReviewRspBuilder *)setVAllCowBoyUpperBoardReviewArray:(NSArray *)array;
+- (SCGetCowBoyUpperBoardReviewRspBuilder *)clearVAllCowBoyUpperBoardReview;
 @end
 
 
