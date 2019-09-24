@@ -48,6 +48,8 @@ message GetOnePhraseResponse{
 message ReceiveCurrentTimeRequest{
 	required int64 uuid = 1;
 	optional int64 currentTime = 2; //当前时间戳
+	required int64 roomid =3 ;
+	required int32 timeTaken = 4;
 }
 message ReceiveCurrentTimeResponse{
 	required int32 vErrCode = 1;
