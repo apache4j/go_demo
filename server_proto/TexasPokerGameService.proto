@@ -636,6 +636,17 @@ message VerificationVoicePrintResponse{
     required ERROR_CODE_TYPE eErrCode = 1;
 }
 
+//设置玩家声纹验证状态
+message SetUserVoiceStatusRequest{
+    required int64 roomid = 1;
+    required int64 uuid = 2;
+    optional int32 bPass = 3;                                                                //验证是否通过 0 未通过  1 通过
+}
+
+message SetUserVoiceStatusResponse{
+    required ERROR_CODE_TYPE eErrCode = 1;
+}
+
 
 
 service GameService {
@@ -711,6 +722,8 @@ service GameService {
     rpc getGameRoomBaseInfoList(GetGameRoomBaseInfoListRequest) returns (GetGameRoomBaseInfoListResponse);
     //cms手动触发玩家声纹验证
     rpc verificationVoicePrint(VerificationVoicePrintRequest) returns (VerificationVoicePrintResponse);
+    //设置玩家声纹验证的状态
+    rpc setUserVoiceStatus(SetUserVoiceStatusRequest) returns (SetUserVoiceStatusResponse);
 };
 
 option java_generic_services = true;

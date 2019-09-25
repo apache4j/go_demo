@@ -1,5 +1,7 @@
 // See README.txt for information and build instructions.
 
+import "client_proto/TexasPokerCommon.proto";
+
 package texaspoker;
 
 option java_package = "com.texaspoker.moment";
@@ -50,6 +52,7 @@ message ReceiveCurrentTimeRequest{
 	optional int64 currentTime = 2; //当前时间戳
 	required int64 roomid =3 ;
 	required int32 timeTaken = 4;
+	optional GAME_ROOM_TYPE eGameRoomType = 5; //牌局类型
 }
 message ReceiveCurrentTimeResponse{
 	required int32 vErrCode = 1;
