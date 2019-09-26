@@ -21,7 +21,7 @@ message GetAllPhrasesResponse{
 message CreateVoiceEnrollmentRequest{
 	required int64 uuid = 1 ;   //采集一次成功,返回1 采集一个短语成功,返回2 采集全部成功,返回3
 	optional string phrase = 2 ;//用户选择的注册短语
-	optional string filePath = 3 ;//语音文件路径
+	optional bytes file = 3 ;//语音文件路径
 }
 
 message CreateVoiceEnrollmentResponse{
