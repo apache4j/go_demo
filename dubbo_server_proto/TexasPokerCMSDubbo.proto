@@ -178,6 +178,7 @@ message CMSBULLGameRoomBaseInfo{
     optional int32 iSeatFeeRate=36;                             // 座位消耗 10000倍,收10%手续费，则传值1000
     optional int32 bRecommend=37;                               // 推荐标示 0 关闭 1开启
     optional int32 iPotDrawFee = 38;                            // 底池抽水费率，服务费列表，10000倍
+    optional int64 lGameHandId=39;                              // 手数
 };
 
 
@@ -439,7 +440,6 @@ message GetClubGamesResponse{
     required int32 iErrCode = 1;                                                            //命令是否成功 0 成功 1 不成功
     optional int64 lClubID=2;                                                               //俱乐部ID
     repeated CMSGameRoomBaseInfo vCMSGameRoomBaseInfos=3;                                   //所有牌局基本信息
-    required int64 lGameHandId=4;                                                           //手数
 };
 
 ////////////////////////////////////////////////////////////////////////////
