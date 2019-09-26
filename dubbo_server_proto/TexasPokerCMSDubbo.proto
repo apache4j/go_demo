@@ -439,6 +439,7 @@ message GetClubGamesResponse{
     required int32 iErrCode = 1;                                                            //命令是否成功 0 成功 1 不成功
     optional int64 lClubID=2;                                                               //俱乐部ID
     repeated CMSGameRoomBaseInfo vCMSGameRoomBaseInfos=3;                                   //所有牌局基本信息
+    required int64 lGameHandId=4;                                                           //手数
 };
 
 ////////////////////////////////////////////////////////////////////////////
