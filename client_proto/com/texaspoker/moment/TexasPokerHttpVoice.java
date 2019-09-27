@@ -3342,56 +3342,115 @@ public final class TexasPokerHttpVoice {
     long getUuid();
 
     /**
-     * <code>optional bytes voiceData = 2;</code>
+     * <code>optional string phrase = 2;</code>
      *
      * <pre>
-     *声音数据
+     *用户验证的短语文本
      * </pre>
      */
-    boolean hasVoiceData();
+    boolean hasPhrase();
     /**
-     * <code>optional bytes voiceData = 2;</code>
+     * <code>optional string phrase = 2;</code>
      *
      * <pre>
-     *声音数据
+     *用户验证的短语文本
      * </pre>
      */
-    com.google.protobuf.ByteString getVoiceData();
-
+    java.lang.String getPhrase();
     /**
-     * <code>optional string sWord = 3;</code>
+     * <code>optional string phrase = 2;</code>
      *
      * <pre>
-     *验证单词 
-     * </pre>
-     */
-    boolean hasSWord();
-    /**
-     * <code>optional string sWord = 3;</code>
-     *
-     * <pre>
-     *验证单词 
-     * </pre>
-     */
-    java.lang.String getSWord();
-    /**
-     * <code>optional string sWord = 3;</code>
-     *
-     * <pre>
-     *验证单词 
+     *用户验证的短语文本
      * </pre>
      */
     com.google.protobuf.ByteString
-        getSWordBytes();
+        getPhraseBytes();
 
     /**
-     * <code>optional int64 lRoomID = 4;</code>
+     * <code>optional bytes file = 3;</code>
+     *
+     * <pre>
+     *语音文件路径
+     * </pre>
      */
-    boolean hasLRoomID();
+    boolean hasFile();
     /**
-     * <code>optional int64 lRoomID = 4;</code>
+     * <code>optional bytes file = 3;</code>
+     *
+     * <pre>
+     *语音文件路径
+     * </pre>
      */
-    long getLRoomID();
+    com.google.protobuf.ByteString getFile();
+
+    /**
+     * <code>optional int64 currentTime = 4;</code>
+     *
+     * <pre>
+     *当前时间戳
+     * </pre>
+     */
+    boolean hasCurrentTime();
+    /**
+     * <code>optional int64 currentTime = 4;</code>
+     *
+     * <pre>
+     *当前时间戳
+     * </pre>
+     */
+    long getCurrentTime();
+
+    /**
+     * <code>optional int64 leagueid = 5;</code>
+     *
+     * <pre>
+     *联盟id
+     * </pre>
+     */
+    boolean hasLeagueid();
+    /**
+     * <code>optional int64 leagueid = 5;</code>
+     *
+     * <pre>
+     *联盟id
+     * </pre>
+     */
+    long getLeagueid();
+
+    /**
+     * <code>optional int64 clubid = 6;</code>
+     *
+     * <pre>
+     *俱乐部id
+     * </pre>
+     */
+    boolean hasClubid();
+    /**
+     * <code>optional int64 clubid = 6;</code>
+     *
+     * <pre>
+     *俱乐部id
+     * </pre>
+     */
+    long getClubid();
+
+    /**
+     * <code>optional int64 roomid = 7;</code>
+     *
+     * <pre>
+     *房间id
+     * </pre>
+     */
+    boolean hasRoomid();
+    /**
+     * <code>optional int64 roomid = 7;</code>
+     *
+     * <pre>
+     *房间id
+     * </pre>
+     */
+    long getRoomid();
   }
   /**
    * Protobuf type {@code texaspoker.CSUploadVoice}
@@ -3455,19 +3514,34 @@ public final class TexasPokerHttpVoice {
               break;
             }
             case 18: {
+              com.google.protobuf.ByteString bs = input.readBytes();
               bitField0_ |= 0x00000002;
-              voiceData_ = input.readBytes();
+              phrase_ = bs;
               break;
             }
             case 26: {
-              com.google.protobuf.ByteString bs = input.readBytes();
               bitField0_ |= 0x00000004;
-              sWord_ = bs;
+              file_ = input.readBytes();
               break;
             }
             case 32: {
               bitField0_ |= 0x00000008;
-              lRoomID_ = input.readInt64();
+              currentTime_ = input.readInt64();
+              break;
+            }
+            case 40: {
+              bitField0_ |= 0x00000010;
+              leagueid_ = input.readInt64();
+              break;
+            }
+            case 48: {
+              bitField0_ |= 0x00000020;
+              clubid_ = input.readInt64();
+              break;
+            }
+            case 56: {
+              bitField0_ |= 0x00000040;
+              roomid_ = input.readInt64();
               break;
             }
           }
@@ -3525,50 +3599,27 @@ public final class TexasPokerHttpVoice {
       return uuid_;
     }
 
-    public static final int VOICEDATA_FIELD_NUMBER = 2;
-    private com.google.protobuf.ByteString voiceData_;
+    public static final int PHRASE_FIELD_NUMBER = 2;
+    private java.lang.Object phrase_;
     /**
-     * <code>optional bytes voiceData = 2;</code>
+     * <code>optional string phrase = 2;</code>
      *
      * <pre>
-     *声音数据
+     *用户验证的短语文本
      * </pre>
      */
-    public boolean hasVoiceData() {
+    public boolean hasPhrase() {
       return ((bitField0_ & 0x00000002) == 0x00000002);
     }
     /**
-     * <code>optional bytes voiceData = 2;</code>
+     * <code>optional string phrase = 2;</code>
      *
      * <pre>
-     *声音数据
+     *用户验证的短语文本
      * </pre>
      */
-    public com.google.protobuf.ByteString getVoiceData() {
-      return voiceData_;
-    }
-
-    public static final int SWORD_FIELD_NUMBER = 3;
-    private java.lang.Object sWord_;
-    /**
-     * <code>optional string sWord = 3;</code>
-     *
-     * <pre>
-     *验证单词 
-     * </pre>
-     */
-    public boolean hasSWord() {
-      return ((bitField0_ & 0x00000004) == 0x00000004);
-    }
-    /**
-     * <code>optional string sWord = 3;</code>
-     *
-     * <pre>
-     *验证单词 
-     * </pre>
-     */
-    public java.lang.String getSWord() {
-      java.lang.Object ref = sWord_;
+    public java.lang.String getPhrase() {
+      java.lang.Object ref = phrase_;
       if (ref instanceof java.lang.String) {
         return (java.lang.String) ref;
       } else {
@@ -3576,52 +3627,155 @@ public final class TexasPokerHttpVoice {
             (com.google.protobuf.ByteString) ref;
         java.lang.String s = bs.toStringUtf8();
         if (bs.isValidUtf8()) {
-          sWord_ = s;
+          phrase_ = s;
         }
         return s;
       }
     }
     /**
-     * <code>optional string sWord = 3;</code>
+     * <code>optional string phrase = 2;</code>
      *
      * <pre>
-     *验证单词 
+     *用户验证的短语文本
      * </pre>
      */
     public com.google.protobuf.ByteString
-        getSWordBytes() {
-      java.lang.Object ref = sWord_;
+        getPhraseBytes() {
+      java.lang.Object ref = phrase_;
       if (ref instanceof java.lang.String) {
         com.google.protobuf.ByteString b = 
             com.google.protobuf.ByteString.copyFromUtf8(
                 (java.lang.String) ref);
-        sWord_ = b;
+        phrase_ = b;
         return b;
       } else {
         return (com.google.protobuf.ByteString) ref;
       }
     }
 
-    public static final int LROOMID_FIELD_NUMBER = 4;
-    private long lRoomID_;
+    public static final int FILE_FIELD_NUMBER = 3;
+    private com.google.protobuf.ByteString file_;
     /**
-     * <code>optional int64 lRoomID = 4;</code>
+     * <code>optional bytes file = 3;</code>
+     *
+     * <pre>
+     *语音文件路径
+     * </pre>
      */
-    public boolean hasLRoomID() {
+    public boolean hasFile() {
+      return ((bitField0_ & 0x00000004) == 0x00000004);
+    }
+    /**
+     * <code>optional bytes file = 3;</code>
+     *
+     * <pre>
+     *语音文件路径
+     * </pre>
+     */
+    public com.google.protobuf.ByteString getFile() {
+      return file_;
+    }
+
+    public static final int CURRENTTIME_FIELD_NUMBER = 4;
+    private long currentTime_;
+    /**
+     * <code>optional int64 currentTime = 4;</code>
+     *
+     * <pre>
+     *当前时间戳
+     * </pre>
+     */
+    public boolean hasCurrentTime() {
       return ((bitField0_ & 0x00000008) == 0x00000008);
     }
     /**
-     * <code>optional int64 lRoomID = 4;</code>
+     * <code>optional int64 currentTime = 4;</code>
+     *
+     * <pre>
+     *当前时间戳
+     * </pre>
      */
-    public long getLRoomID() {
-      return lRoomID_;
+    public long getCurrentTime() {
+      return currentTime_;
+    }
+
+    public static final int LEAGUEID_FIELD_NUMBER = 5;
+    private long leagueid_;
+    /**
+     * <code>optional int64 leagueid = 5;</code>
+     *
+     * <pre>
+     *联盟id
+     * </pre>
+     */
+    public boolean hasLeagueid() {
+      return ((bitField0_ & 0x00000010) == 0x00000010);
+    }
+    /**
+     * <code>optional int64 leagueid = 5;</code>
+     *
+     * <pre>
+     *联盟id
+     * </pre>
+     */
+    public long getLeagueid() {
+      return leagueid_;
+    }
+
+    public static final int CLUBID_FIELD_NUMBER = 6;
+    private long clubid_;
+    /**
+     * <code>optional int64 clubid = 6;</code>
+     *
+     * <pre>
+     *俱乐部id
+     * </pre>
+     */
+    public boolean hasClubid() {
+      return ((bitField0_ & 0x00000020) == 0x00000020);
+    }
+    /**
+     * <code>optional int64 clubid = 6;</code>
+     *
+     * <pre>
+     *俱乐部id
+     * </pre>
+     */
+    public long getClubid() {
+      return clubid_;
+    }
+
+    public static final int ROOMID_FIELD_NUMBER = 7;
+    private long roomid_;
+    /**
+     * <code>optional int64 roomid = 7;</code>
+     *
+     * <pre>
+     *房间id
+     * </pre>
+     */
+    public boolean hasRoomid() {
+      return ((bitField0_ & 0x00000040) == 0x00000040);
+    }
+    /**
+     * <code>optional int64 roomid = 7;</code>
+     *
+     * <pre>
+     *房间id
+     * </pre>
+     */
+    public long getRoomid() {
+      return roomid_;
     }
 
     private void initFields() {
       uuid_ = 0L;
-      voiceData_ = com.google.protobuf.ByteString.EMPTY;
-      sWord_ = "";
-      lRoomID_ = 0L;
+      phrase_ = "";
+      file_ = com.google.protobuf.ByteString.EMPTY;
+      currentTime_ = 0L;
+      leagueid_ = 0L;
+      clubid_ = 0L;
+      roomid_ = 0L;
     }
     private byte memoizedIsInitialized = -1;
     public final boolean isInitialized() {
@@ -3644,13 +3798,22 @@ public final class TexasPokerHttpVoice {
         output.writeInt64(1, uuid_);
       }
       if (((bitField0_ & 0x00000002) == 0x00000002)) {
-        output.writeBytes(2, voiceData_);
+        output.writeBytes(2, getPhraseBytes());
       }
       if (((bitField0_ & 0x00000004) == 0x00000004)) {
-        output.writeBytes(3, getSWordBytes());
+        output.writeBytes(3, file_);
       }
       if (((bitField0_ & 0x00000008) == 0x00000008)) {
-        output.writeInt64(4, lRoomID_);
+        output.writeInt64(4, currentTime_);
+      }
+      if (((bitField0_ & 0x00000010) == 0x00000010)) {
+        output.writeInt64(5, leagueid_);
+      }
+      if (((bitField0_ & 0x00000020) == 0x00000020)) {
+        output.writeInt64(6, clubid_);
+      }
+      if (((bitField0_ & 0x00000040) == 0x00000040)) {
+        output.writeInt64(7, roomid_);
       }
       getUnknownFields().writeTo(output);
     }
@@ -3667,15 +3830,27 @@ public final class TexasPokerHttpVoice {
       }
       if (((bitField0_ & 0x00000002) == 0x00000002)) {
         size += com.google.protobuf.CodedOutputStream
-          .computeBytesSize(2, voiceData_);
+          .computeBytesSize(2, getPhraseBytes());
       }
       if (((bitField0_ & 0x00000004) == 0x00000004)) {
         size += com.google.protobuf.CodedOutputStream
-          .computeBytesSize(3, getSWordBytes());
+          .computeBytesSize(3, file_);
       }
       if (((bitField0_ & 0x00000008) == 0x00000008)) {
         size += com.google.protobuf.CodedOutputStream
-          .computeInt64Size(4, lRoomID_);
+          .computeInt64Size(4, currentTime_);
+      }
+      if (((bitField0_ & 0x00000010) == 0x00000010)) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeInt64Size(5, leagueid_);
+      }
+      if (((bitField0_ & 0x00000020) == 0x00000020)) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeInt64Size(6, clubid_);
+      }
+      if (((bitField0_ & 0x00000040) == 0x00000040)) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeInt64Size(7, roomid_);
       }
       size += getUnknownFields().getSerializedSize();
       memoizedSerializedSize = size;
@@ -3800,12 +3975,18 @@ public final class TexasPokerHttpVoice {
         super.clear();
         uuid_ = 0L;
         bitField0_ = (bitField0_ & ~0x00000001);
-        voiceData_ = com.google.protobuf.ByteString.EMPTY;
+        phrase_ = "";
         bitField0_ = (bitField0_ & ~0x00000002);
-        sWord_ = "";
+        file_ = com.google.protobuf.ByteString.EMPTY;
         bitField0_ = (bitField0_ & ~0x00000004);
-        lRoomID_ = 0L;
+        currentTime_ = 0L;
         bitField0_ = (bitField0_ & ~0x00000008);
+        leagueid_ = 0L;
+        bitField0_ = (bitField0_ & ~0x00000010);
+        clubid_ = 0L;
+        bitField0_ = (bitField0_ & ~0x00000020);
+        roomid_ = 0L;
+        bitField0_ = (bitField0_ & ~0x00000040);
         return this;
       }
 
@@ -3841,15 +4022,27 @@ public final class TexasPokerHttpVoice {
         if (((from_bitField0_ & 0x00000002) == 0x00000002)) {
           to_bitField0_ |= 0x00000002;
         }
-        result.voiceData_ = voiceData_;
+        result.phrase_ = phrase_;
         if (((from_bitField0_ & 0x00000004) == 0x00000004)) {
           to_bitField0_ |= 0x00000004;
         }
-        result.sWord_ = sWord_;
+        result.file_ = file_;
         if (((from_bitField0_ & 0x00000008) == 0x00000008)) {
           to_bitField0_ |= 0x00000008;
         }
-        result.lRoomID_ = lRoomID_;
+        result.currentTime_ = currentTime_;
+        if (((from_bitField0_ & 0x00000010) == 0x00000010)) {
+          to_bitField0_ |= 0x00000010;
+        }
+        result.leagueid_ = leagueid_;
+        if (((from_bitField0_ & 0x00000020) == 0x00000020)) {
+          to_bitField0_ |= 0x00000020;
+        }
+        result.clubid_ = clubid_;
+        if (((from_bitField0_ & 0x00000040) == 0x00000040)) {
+          to_bitField0_ |= 0x00000040;
+        }
+        result.roomid_ = roomid_;
         result.bitField0_ = to_bitField0_;
         onBuilt();
         return result;
@@ -3869,16 +4062,25 @@ public final class TexasPokerHttpVoice {
         if (other.hasUuid()) {
           setUuid(other.getUuid());
         }
-        if (other.hasVoiceData()) {
-          setVoiceData(other.getVoiceData());
-        }
-        if (other.hasSWord()) {
-          bitField0_ |= 0x00000004;
-          sWord_ = other.sWord_;
+        if (other.hasPhrase()) {
+          bitField0_ |= 0x00000002;
+          phrase_ = other.phrase_;
           onChanged();
         }
-        if (other.hasLRoomID()) {
-          setLRoomID(other.getLRoomID());
+        if (other.hasFile()) {
+          setFile(other.getFile());
+        }
+        if (other.hasCurrentTime()) {
+          setCurrentTime(other.getCurrentTime());
+        }
+        if (other.hasLeagueid()) {
+          setLeagueid(other.getLeagueid());
+        }
+        if (other.hasClubid()) {
+          setClubid(other.getClubid());
+        }
+        if (other.hasRoomid()) {
+          setRoomid(other.getRoomid());
         }
         this.mergeUnknownFields(other.getUnknownFields());
         return this;
@@ -3943,83 +4145,32 @@ public final class TexasPokerHttpVoice {
         return this;
       }
 
-      private com.google.protobuf.ByteString voiceData_ = com.google.protobuf.ByteString.EMPTY;
+      private java.lang.Object phrase_ = "";
       /**
-       * <code>optional bytes voiceData = 2;</code>
+       * <code>optional string phrase = 2;</code>
        *
        * <pre>
-       *声音数据
+       *用户验证的短语文本
        * </pre>
        */
-      public boolean hasVoiceData() {
+      public boolean hasPhrase() {
         return ((bitField0_ & 0x00000002) == 0x00000002);
       }
       /**
-       * <code>optional bytes voiceData = 2;</code>
+       * <code>optional string phrase = 2;</code>
        *
        * <pre>
-       *声音数据
+       *用户验证的短语文本
        * </pre>
        */
-      public com.google.protobuf.ByteString getVoiceData() {
-        return voiceData_;
-      }
-      /**
-       * <code>optional bytes voiceData = 2;</code>
-       *
-       * <pre>
-       *声音数据
-       * </pre>
-       */
-      public Builder setVoiceData(com.google.protobuf.ByteString value) {
-        if (value == null) {
-    throw new NullPointerException();
-  }
-  bitField0_ |= 0x00000002;
-        voiceData_ = value;
-        onChanged();
-        return this;
-      }
-      /**
-       * <code>optional bytes voiceData = 2;</code>
-       *
-       * <pre>
-       *声音数据
-       * </pre>
-       */
-      public Builder clearVoiceData() {
-        bitField0_ = (bitField0_ & ~0x00000002);
-        voiceData_ = getDefaultInstance().getVoiceData();
-        onChanged();
-        return this;
-      }
-
-      private java.lang.Object sWord_ = "";
-      /**
-       * <code>optional string sWord = 3;</code>
-       *
-       * <pre>
-       *验证单词 
-       * </pre>
-       */
-      public boolean hasSWord() {
-        return ((bitField0_ & 0x00000004) == 0x00000004);
-      }
-      /**
-       * <code>optional string sWord = 3;</code>
-       *
-       * <pre>
-       *验证单词 
-       * </pre>
-       */
-      public java.lang.String getSWord() {
-        java.lang.Object ref = sWord_;
+      public java.lang.String getPhrase() {
+        java.lang.Object ref = phrase_;
         if (!(ref instanceof java.lang.String)) {
           com.google.protobuf.ByteString bs =
               (com.google.protobuf.ByteString) ref;
           java.lang.String s = bs.toStringUtf8();
           if (bs.isValidUtf8()) {
-            sWord_ = s;
+            phrase_ = s;
           }
           return s;
         } else {
@@ -4027,101 +4178,312 @@ public final class TexasPokerHttpVoice {
         }
       }
       /**
-       * <code>optional string sWord = 3;</code>
+       * <code>optional string phrase = 2;</code>
        *
        * <pre>
-       *验证单词 
+       *用户验证的短语文本
        * </pre>
        */
       public com.google.protobuf.ByteString
-          getSWordBytes() {
-        java.lang.Object ref = sWord_;
+          getPhraseBytes() {
+        java.lang.Object ref = phrase_;
         if (ref instanceof String) {
           com.google.protobuf.ByteString b = 
               com.google.protobuf.ByteString.copyFromUtf8(
                   (java.lang.String) ref);
-          sWord_ = b;
+          phrase_ = b;
           return b;
         } else {
           return (com.google.protobuf.ByteString) ref;
         }
       }
       /**
-       * <code>optional string sWord = 3;</code>
+       * <code>optional string phrase = 2;</code>
        *
        * <pre>
-       *验证单词 
+       *用户验证的短语文本
        * </pre>
        */
-      public Builder setSWord(
+      public Builder setPhrase(
           java.lang.String value) {
         if (value == null) {
     throw new NullPointerException();
   }
-  bitField0_ |= 0x00000004;
-        sWord_ = value;
+  bitField0_ |= 0x00000002;
+        phrase_ = value;
         onChanged();
         return this;
       }
       /**
-       * <code>optional string sWord = 3;</code>
+       * <code>optional string phrase = 2;</code>
        *
        * <pre>
-       *验证单词 
+       *用户验证的短语文本
        * </pre>
        */
-      public Builder clearSWord() {
-        bitField0_ = (bitField0_ & ~0x00000004);
-        sWord_ = getDefaultInstance().getSWord();
+      public Builder clearPhrase() {
+        bitField0_ = (bitField0_ & ~0x00000002);
+        phrase_ = getDefaultInstance().getPhrase();
         onChanged();
         return this;
       }
       /**
-       * <code>optional string sWord = 3;</code>
+       * <code>optional string phrase = 2;</code>
        *
        * <pre>
-       *验证单词 
+       *用户验证的短语文本
        * </pre>
        */
-      public Builder setSWordBytes(
+      public Builder setPhraseBytes(
           com.google.protobuf.ByteString value) {
         if (value == null) {
     throw new NullPointerException();
   }
-  bitField0_ |= 0x00000004;
-        sWord_ = value;
+  bitField0_ |= 0x00000002;
+        phrase_ = value;
         onChanged();
         return this;
       }
 
-      private long lRoomID_ ;
+      private com.google.protobuf.ByteString file_ = com.google.protobuf.ByteString.EMPTY;
       /**
-       * <code>optional int64 lRoomID = 4;</code>
+       * <code>optional bytes file = 3;</code>
+       *
+       * <pre>
+       *语音文件路径
+       * </pre>
        */
-      public boolean hasLRoomID() {
-        return ((bitField0_ & 0x00000008) == 0x00000008);
+      public boolean hasFile() {
+        return ((bitField0_ & 0x00000004) == 0x00000004);
       }
       /**
-       * <code>optional int64 lRoomID = 4;</code>
+       * <code>optional bytes file = 3;</code>
+       *
+       * <pre>
+       *语音文件路径
+       * </pre>
        */
-      public long getLRoomID() {
-        return lRoomID_;
+      public com.google.protobuf.ByteString getFile() {
+        return file_;
       }
       /**
-       * <code>optional int64 lRoomID = 4;</code>
+       * <code>optional bytes file = 3;</code>
+       *
+       * <pre>
+       *语音文件路径
+       * </pre>
        */
-      public Builder setLRoomID(long value) {
-        bitField0_ |= 0x00000008;
-        lRoomID_ = value;
+      public Builder setFile(com.google.protobuf.ByteString value) {
+        if (value == null) {
+    throw new NullPointerException();
+  }
+  bitField0_ |= 0x00000004;
+        file_ = value;
         onChanged();
         return this;
       }
       /**
-       * <code>optional int64 lRoomID = 4;</code>
+       * <code>optional bytes file = 3;</code>
+       *
+       * <pre>
+       *语音文件路径
+       * </pre>
        */
-      public Builder clearLRoomID() {
+      public Builder clearFile() {
+        bitField0_ = (bitField0_ & ~0x00000004);
+        file_ = getDefaultInstance().getFile();
+        onChanged();
+        return this;
+      }
+
+      private long currentTime_ ;
+      /**
+       * <code>optional int64 currentTime = 4;</code>
+       *
+       * <pre>
+       *当前时间戳
+       * </pre>
+       */
+      public boolean hasCurrentTime() {
+        return ((bitField0_ & 0x00000008) == 0x00000008);
+      }
+      /**
+       * <code>optional int64 currentTime = 4;</code>
+       *
+       * <pre>
+       *当前时间戳
+       * </pre>
+       */
+      public long getCurrentTime() {
+        return currentTime_;
+      }
+      /**
+       * <code>optional int64 currentTime = 4;</code>
+       *
+       * <pre>
+       *当前时间戳
+       * </pre>
+       */
+      public Builder setCurrentTime(long value) {
+        bitField0_ |= 0x00000008;
+        currentTime_ = value;
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>optional int64 currentTime = 4;</code>
+       *
+       * <pre>
+       *当前时间戳
+       * </pre>
+       */
+      public Builder clearCurrentTime() {
         bitField0_ = (bitField0_ & ~0x00000008);
-        lRoomID_ = 0L;
+        currentTime_ = 0L;
+        onChanged();
+        return this;
+      }
+
+      private long leagueid_ ;
+      /**
+       * <code>optional int64 leagueid = 5;</code>
+       *
+       * <pre>
+       *联盟id
+       * </pre>
+       */
+      public boolean hasLeagueid() {
+        return ((bitField0_ & 0x00000010) == 0x00000010);
+      }
+      /**
+       * <code>optional int64 leagueid = 5;</code>
+       *
+       * <pre>
+       *联盟id
+       * </pre>
+       */
+      public long getLeagueid() {
+        return leagueid_;
+      }
+      /**
+       * <code>optional int64 leagueid = 5;</code>
+       *
+       * <pre>
+       *联盟id
+       * </pre>
+       */
+      public Builder setLeagueid(long value) {
+        bitField0_ |= 0x00000010;
+        leagueid_ = value;
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>optional int64 leagueid = 5;</code>
+       *
+       * <pre>
+       *联盟id
+       * </pre>
+       */
+      public Builder clearLeagueid() {
+        bitField0_ = (bitField0_ & ~0x00000010);
+        leagueid_ = 0L;
+        onChanged();
+        return this;
+      }
+
+      private long clubid_ ;
+      /**
+       * <code>optional int64 clubid = 6;</code>
+       *
+       * <pre>
+       *俱乐部id
+       * </pre>
+       */
+      public boolean hasClubid() {
+        return ((bitField0_ & 0x00000020) == 0x00000020);
+      }
+      /**
+       * <code>optional int64 clubid = 6;</code>
+       *
+       * <pre>
+       *俱乐部id
+       * </pre>
+       */
+      public long getClubid() {
+        return clubid_;
+      }
+      /**
+       * <code>optional int64 clubid = 6;</code>
+       *
+       * <pre>
+       *俱乐部id
+       * </pre>
+       */
+      public Builder setClubid(long value) {
+        bitField0_ |= 0x00000020;
+        clubid_ = value;
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>optional int64 clubid = 6;</code>
+       *
+       * <pre>
+       *俱乐部id
+       * </pre>
+       */
+      public Builder clearClubid() {
+        bitField0_ = (bitField0_ & ~0x00000020);
+        clubid_ = 0L;
+        onChanged();
+        return this;
+      }
+
+      private long roomid_ ;
+      /**
+       * <code>optional int64 roomid = 7;</code>
+       *
+       * <pre>
+       *房间id
+       * </pre>
+       */
+      public boolean hasRoomid() {
+        return ((bitField0_ & 0x00000040) == 0x00000040);
+      }
+      /**
+       * <code>optional int64 roomid = 7;</code>
+       *
+       * <pre>
+       *房间id
+       * </pre>
+       */
+      public long getRoomid() {
+        return roomid_;
+      }
+      /**
+       * <code>optional int64 roomid = 7;</code>
+       *
+       * <pre>
+       *房间id
+       * </pre>
+       */
+      public Builder setRoomid(long value) {
+        bitField0_ |= 0x00000040;
+        roomid_ = value;
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>optional int64 roomid = 7;</code>
+       *
+       * <pre>
+       *房间id
+       * </pre>
+       */
+      public Builder clearRoomid() {
+        bitField0_ = (bitField0_ & ~0x00000040);
+        roomid_ = 0L;
         onChanged();
         return this;
       }
@@ -4151,21 +4513,21 @@ public final class TexasPokerHttpVoice {
     com.texaspoker.moment.TexasPokerCommon.ERROR_CODE_TYPE getEErrCode();
 
     /**
-     * <code>optional int32 iErrorTimes = 2;</code>
+     * <code>optional int32 count = 2;</code>
      *
      * <pre>
-     *错误次数
+     *验证失败提示还可以验证几次
      * </pre>
      */
-    boolean hasIErrorTimes();
+    boolean hasCount();
     /**
-     * <code>optional int32 iErrorTimes = 2;</code>
+     * <code>optional int32 count = 2;</code>
      *
      * <pre>
-     *错误次数
+     *验证失败提示还可以验证几次
      * </pre>
      */
-    int getIErrorTimes();
+    int getCount();
   }
   /**
    * Protobuf type {@code texaspoker.SCUploadVoiceRsp}
@@ -4232,7 +4594,7 @@ public final class TexasPokerHttpVoice {
             }
             case 16: {
               bitField0_ |= 0x00000002;
-              iErrorTimes_ = input.readInt32();
+              count_ = input.readInt32();
               break;
             }
           }
@@ -4290,32 +4652,32 @@ public final class TexasPokerHttpVoice {
       return eErrCode_;
     }
 
-    public static final int IERRORTIMES_FIELD_NUMBER = 2;
-    private int iErrorTimes_;
+    public static final int COUNT_FIELD_NUMBER = 2;
+    private int count_;
     /**
-     * <code>optional int32 iErrorTimes = 2;</code>
+     * <code>optional int32 count = 2;</code>
      *
      * <pre>
-     *错误次数
+     *验证失败提示还可以验证几次
      * </pre>
      */
-    public boolean hasIErrorTimes() {
+    public boolean hasCount() {
       return ((bitField0_ & 0x00000002) == 0x00000002);
     }
     /**
-     * <code>optional int32 iErrorTimes = 2;</code>
+     * <code>optional int32 count = 2;</code>
      *
      * <pre>
-     *错误次数
+     *验证失败提示还可以验证几次
      * </pre>
      */
-    public int getIErrorTimes() {
-      return iErrorTimes_;
+    public int getCount() {
+      return count_;
     }
 
     private void initFields() {
       eErrCode_ = com.texaspoker.moment.TexasPokerCommon.ERROR_CODE_TYPE.ERROR_CODE_TYPE_SUCCESS;
-      iErrorTimes_ = 0;
+      count_ = 0;
     }
     private byte memoizedIsInitialized = -1;
     public final boolean isInitialized() {
@@ -4338,7 +4700,7 @@ public final class TexasPokerHttpVoice {
         output.writeEnum(1, eErrCode_.getNumber());
       }
       if (((bitField0_ & 0x00000002) == 0x00000002)) {
-        output.writeInt32(2, iErrorTimes_);
+        output.writeInt32(2, count_);
       }
       getUnknownFields().writeTo(output);
     }
@@ -4355,7 +4717,7 @@ public final class TexasPokerHttpVoice {
       }
       if (((bitField0_ & 0x00000002) == 0x00000002)) {
         size += com.google.protobuf.CodedOutputStream
-          .computeInt32Size(2, iErrorTimes_);
+          .computeInt32Size(2, count_);
       }
       size += getUnknownFields().getSerializedSize();
       memoizedSerializedSize = size;
@@ -4476,7 +4838,7 @@ public final class TexasPokerHttpVoice {
         super.clear();
         eErrCode_ = com.texaspoker.moment.TexasPokerCommon.ERROR_CODE_TYPE.ERROR_CODE_TYPE_SUCCESS;
         bitField0_ = (bitField0_ & ~0x00000001);
-        iErrorTimes_ = 0;
+        count_ = 0;
         bitField0_ = (bitField0_ & ~0x00000002);
         return this;
       }
@@ -4513,7 +4875,7 @@ public final class TexasPokerHttpVoice {
         if (((from_bitField0_ & 0x00000002) == 0x00000002)) {
           to_bitField0_ |= 0x00000002;
         }
-        result.iErrorTimes_ = iErrorTimes_;
+        result.count_ = count_;
         result.bitField0_ = to_bitField0_;
         onBuilt();
         return result;
@@ -4533,8 +4895,8 @@ public final class TexasPokerHttpVoice {
         if (other.hasEErrCode()) {
           setEErrCode(other.getEErrCode());
         }
-        if (other.hasIErrorTimes()) {
-          setIErrorTimes(other.getIErrorTimes());
+        if (other.hasCount()) {
+          setCount(other.getCount());
         }
         this.mergeUnknownFields(other.getUnknownFields());
         return this;
@@ -4602,50 +4964,50 @@ public final class TexasPokerHttpVoice {
         return this;
       }
 
-      private int iErrorTimes_ ;
+      private int count_ ;
       /**
-       * <code>optional int32 iErrorTimes = 2;</code>
+       * <code>optional int32 count = 2;</code>
        *
        * <pre>
-       *错误次数
+       *验证失败提示还可以验证几次
        * </pre>
        */
-      public boolean hasIErrorTimes() {
+      public boolean hasCount() {
         return ((bitField0_ & 0x00000002) == 0x00000002);
       }
       /**
-       * <code>optional int32 iErrorTimes = 2;</code>
+       * <code>optional int32 count = 2;</code>
        *
        * <pre>
-       *错误次数
+       *验证失败提示还可以验证几次
        * </pre>
        */
-      public int getIErrorTimes() {
-        return iErrorTimes_;
+      public int getCount() {
+        return count_;
       }
       /**
-       * <code>optional int32 iErrorTimes = 2;</code>
+       * <code>optional int32 count = 2;</code>
        *
        * <pre>
-       *错误次数
+       *验证失败提示还可以验证几次
        * </pre>
        */
-      public Builder setIErrorTimes(int value) {
+      public Builder setCount(int value) {
         bitField0_ |= 0x00000002;
-        iErrorTimes_ = value;
+        count_ = value;
         onChanged();
         return this;
       }
       /**
-       * <code>optional int32 iErrorTimes = 2;</code>
+       * <code>optional int32 count = 2;</code>
        *
        * <pre>
-       *错误次数
+       *验证失败提示还可以验证几次
        * </pre>
        */
-      public Builder clearIErrorTimes() {
+      public Builder clearCount() {
         bitField0_ = (bitField0_ & ~0x00000002);
-        iErrorTimes_ = 0;
+        count_ = 0;
         onChanged();
         return this;
       }
@@ -5558,15 +5920,16 @@ public final class TexasPokerHttpVoice {
       "e\030\001 \002(\005\022\r\n\005words\030\002 \001(\t\"%\n\025CSCancelRegist" +
       "erVoice\022\014\n\004uuid\030\001 \002(\003\"I\n\030SCCancelRegiste",
       "rVoiceRsp\022-\n\010eErrCode\030\001 \002(\0162\033.texaspoker" +
-      ".ERROR_CODE_TYPE\"P\n\rCSUploadVoice\022\014\n\004uui" +
-      "d\030\001 \002(\003\022\021\n\tvoiceData\030\002 \001(\014\022\r\n\005sWord\030\003 \001(" +
-      "\t\022\017\n\007lRoomID\030\004 \001(\003\"V\n\020SCUploadVoiceRsp\022-" +
-      "\n\010eErrCode\030\001 \002(\0162\033.texaspoker.ERROR_CODE" +
-      "_TYPE\022\023\n\013iErrorTimes\030\002 \001(\005\"#\n\023CSCancelUp" +
-      "loadVoice\022\014\n\004uuid\030\001 \002(\003\"G\n\026SCCancelUploa" +
+      ".ERROR_CODE_TYPE\"\202\001\n\rCSUploadVoice\022\014\n\004uu" +
+      "id\030\001 \002(\003\022\016\n\006phrase\030\002 \001(\t\022\014\n\004file\030\003 \001(\014\022\023" +
+      "\n\013currentTime\030\004 \001(\003\022\020\n\010leagueid\030\005 \001(\003\022\016\n" +
+      "\006clubid\030\006 \001(\003\022\016\n\006roomid\030\007 \001(\003\"P\n\020SCUploa" +
       "dVoiceRsp\022-\n\010eErrCode\030\001 \002(\0162\033.texaspoker" +
-      ".ERROR_CODE_TYPEB,\n\025com.texaspoker.momen" +
-      "tB\023TexasPokerHttpVoice"
+      ".ERROR_CODE_TYPE\022\r\n\005count\030\002 \001(\005\"#\n\023CSCan" +
+      "celUploadVoice\022\014\n\004uuid\030\001 \002(\003\"G\n\026SCCancel" +
+      "UploadVoiceRsp\022-\n\010eErrCode\030\001 \002(\0162\033.texas" +
+      "poker.ERROR_CODE_TYPEB,\n\025com.texaspoker.",
+      "momentB\023TexasPokerHttpVoice"
     };
     com.google.protobuf.Descriptors.FileDescriptor.InternalDescriptorAssigner assigner =
         new com.google.protobuf.Descriptors.FileDescriptor.    InternalDescriptorAssigner() {
@@ -5622,13 +5985,13 @@ public final class TexasPokerHttpVoice {
     internal_static_texaspoker_CSUploadVoice_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_texaspoker_CSUploadVoice_descriptor,
-        new java.lang.String[] { "Uuid", "VoiceData", "SWord", "LRoomID", });
+        new java.lang.String[] { "Uuid", "Phrase", "File", "CurrentTime", "Leagueid", "Clubid", "Roomid", });
     internal_static_texaspoker_SCUploadVoiceRsp_descriptor =
       getDescriptor().getMessageTypes().get(7);
     internal_static_texaspoker_SCUploadVoiceRsp_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_texaspoker_SCUploadVoiceRsp_descriptor,
-        new java.lang.String[] { "EErrCode", "IErrorTimes", });
+        new java.lang.String[] { "EErrCode", "Count", });
     internal_static_texaspoker_CSCancelUploadVoice_descriptor =
       getDescriptor().getMessageTypes().get(8);
     internal_static_texaspoker_CSCancelUploadVoice_fieldAccessorTable = new

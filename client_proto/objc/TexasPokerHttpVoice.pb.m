@@ -1495,9 +1495,12 @@ static SCCancelRegisterVoiceRsp* defaultSCCancelRegisterVoiceRspInstance = nil;
 
 @interface CSUploadVoice ()
 @property SInt64 uuid;
-@property (strong) NSData* voiceData;
-@property (strong) NSString* sWord;
-@property SInt64 lRoomId;
+@property (strong) NSString* phrase;
+@property (strong) NSData* file;
+@property SInt64 currentTime;
+@property SInt64 leagueid;
+@property SInt64 clubid;
+@property SInt64 roomid;
 @end
 
 @implementation CSUploadVoice
@@ -1509,33 +1512,57 @@ static SCCancelRegisterVoiceRsp* defaultSCCancelRegisterVoiceRspInstance = nil;
   hasUuid_ = !!value_;
 }
 @synthesize uuid;
-- (BOOL) hasVoiceData {
-  return !!hasVoiceData_;
+- (BOOL) hasPhrase {
+  return !!hasPhrase_;
 }
-- (void) setHasVoiceData:(BOOL) value_ {
-  hasVoiceData_ = !!value_;
+- (void) setHasPhrase:(BOOL) value_ {
+  hasPhrase_ = !!value_;
 }
-@synthesize voiceData;
-- (BOOL) hasSWord {
-  return !!hasSWord_;
+@synthesize phrase;
+- (BOOL) hasFile {
+  return !!hasFile_;
 }
-- (void) setHasSWord:(BOOL) value_ {
-  hasSWord_ = !!value_;
+- (void) setHasFile:(BOOL) value_ {
+  hasFile_ = !!value_;
 }
-@synthesize sWord;
-- (BOOL) hasLRoomId {
-  return !!hasLRoomId_;
+@synthesize file;
+- (BOOL) hasCurrentTime {
+  return !!hasCurrentTime_;
 }
-- (void) setHasLRoomId:(BOOL) value_ {
-  hasLRoomId_ = !!value_;
+- (void) setHasCurrentTime:(BOOL) value_ {
+  hasCurrentTime_ = !!value_;
 }
-@synthesize lRoomId;
+@synthesize currentTime;
+- (BOOL) hasLeagueid {
+  return !!hasLeagueid_;
+}
+- (void) setHasLeagueid:(BOOL) value_ {
+  hasLeagueid_ = !!value_;
+}
+@synthesize leagueid;
+- (BOOL) hasClubid {
+  return !!hasClubid_;
+}
+- (void) setHasClubid:(BOOL) value_ {
+  hasClubid_ = !!value_;
+}
+@synthesize clubid;
+- (BOOL) hasRoomid {
+  return !!hasRoomid_;
+}
+- (void) setHasRoomid:(BOOL) value_ {
+  hasRoomid_ = !!value_;
+}
+@synthesize roomid;
 - (id) init {
   if ((self = [super init])) {
     self.uuid = 0L;
-    self.voiceData = [NSData data];
-    self.sWord = @"";
-    self.lRoomId = 0L;
+    self.phrase = @"";
+    self.file = [NSData data];
+    self.currentTime = 0L;
+    self.leagueid = 0L;
+    self.clubid = 0L;
+    self.roomid = 0L;
   }
   return self;
 }
@@ -1561,14 +1588,23 @@ static CSUploadVoice* defaultCSUploadVoiceInstance = nil;
   if (self.hasUuid) {
     [output writeInt64:1 value:self.uuid];
   }
-  if (self.hasVoiceData) {
-    [output writeData:2 value:self.voiceData];
+  if (self.hasPhrase) {
+    [output writeString:2 value:self.phrase];
   }
-  if (self.hasSWord) {
-    [output writeString:3 value:self.sWord];
+  if (self.hasFile) {
+    [output writeData:3 value:self.file];
   }
-  if (self.hasLRoomId) {
-    [output writeInt64:4 value:self.lRoomId];
+  if (self.hasCurrentTime) {
+    [output writeInt64:4 value:self.currentTime];
+  }
+  if (self.hasLeagueid) {
+    [output writeInt64:5 value:self.leagueid];
+  }
+  if (self.hasClubid) {
+    [output writeInt64:6 value:self.clubid];
+  }
+  if (self.hasRoomid) {
+    [output writeInt64:7 value:self.roomid];
   }
   [self.unknownFields writeToCodedOutputStream:output];
 }
@@ -1582,14 +1618,23 @@ static CSUploadVoice* defaultCSUploadVoiceInstance = nil;
   if (self.hasUuid) {
     size_ += computeInt64Size(1, self.uuid);
   }
-  if (self.hasVoiceData) {
-    size_ += computeDataSize(2, self.voiceData);
+  if (self.hasPhrase) {
+    size_ += computeStringSize(2, self.phrase);
   }
-  if (self.hasSWord) {
-    size_ += computeStringSize(3, self.sWord);
+  if (self.hasFile) {
+    size_ += computeDataSize(3, self.file);
   }
-  if (self.hasLRoomId) {
-    size_ += computeInt64Size(4, self.lRoomId);
+  if (self.hasCurrentTime) {
+    size_ += computeInt64Size(4, self.currentTime);
+  }
+  if (self.hasLeagueid) {
+    size_ += computeInt64Size(5, self.leagueid);
+  }
+  if (self.hasClubid) {
+    size_ += computeInt64Size(6, self.clubid);
+  }
+  if (self.hasRoomid) {
+    size_ += computeInt64Size(7, self.roomid);
   }
   size_ += self.unknownFields.serializedSize;
   memoizedSerializedSize = size_;
@@ -1629,14 +1674,23 @@ static CSUploadVoice* defaultCSUploadVoiceInstance = nil;
   if (self.hasUuid) {
     [output appendFormat:@"%@%@: %@\n", indent, @"uuid", [NSNumber numberWithLongLong:self.uuid]];
   }
-  if (self.hasVoiceData) {
-    [output appendFormat:@"%@%@: %@\n", indent, @"voiceData", self.voiceData];
+  if (self.hasPhrase) {
+    [output appendFormat:@"%@%@: %@\n", indent, @"phrase", self.phrase];
   }
-  if (self.hasSWord) {
-    [output appendFormat:@"%@%@: %@\n", indent, @"sWord", self.sWord];
+  if (self.hasFile) {
+    [output appendFormat:@"%@%@: %@\n", indent, @"file", self.file];
   }
-  if (self.hasLRoomId) {
-    [output appendFormat:@"%@%@: %@\n", indent, @"lRoomId", [NSNumber numberWithLongLong:self.lRoomId]];
+  if (self.hasCurrentTime) {
+    [output appendFormat:@"%@%@: %@\n", indent, @"currentTime", [NSNumber numberWithLongLong:self.currentTime]];
+  }
+  if (self.hasLeagueid) {
+    [output appendFormat:@"%@%@: %@\n", indent, @"leagueid", [NSNumber numberWithLongLong:self.leagueid]];
+  }
+  if (self.hasClubid) {
+    [output appendFormat:@"%@%@: %@\n", indent, @"clubid", [NSNumber numberWithLongLong:self.clubid]];
+  }
+  if (self.hasRoomid) {
+    [output appendFormat:@"%@%@: %@\n", indent, @"roomid", [NSNumber numberWithLongLong:self.roomid]];
   }
   [self.unknownFields writeDescriptionTo:output withIndent:indent];
 }
@@ -1651,12 +1705,18 @@ static CSUploadVoice* defaultCSUploadVoiceInstance = nil;
   return
       self.hasUuid == otherMessage.hasUuid &&
       (!self.hasUuid || self.uuid == otherMessage.uuid) &&
-      self.hasVoiceData == otherMessage.hasVoiceData &&
-      (!self.hasVoiceData || [self.voiceData isEqual:otherMessage.voiceData]) &&
-      self.hasSWord == otherMessage.hasSWord &&
-      (!self.hasSWord || [self.sWord isEqual:otherMessage.sWord]) &&
-      self.hasLRoomId == otherMessage.hasLRoomId &&
-      (!self.hasLRoomId || self.lRoomId == otherMessage.lRoomId) &&
+      self.hasPhrase == otherMessage.hasPhrase &&
+      (!self.hasPhrase || [self.phrase isEqual:otherMessage.phrase]) &&
+      self.hasFile == otherMessage.hasFile &&
+      (!self.hasFile || [self.file isEqual:otherMessage.file]) &&
+      self.hasCurrentTime == otherMessage.hasCurrentTime &&
+      (!self.hasCurrentTime || self.currentTime == otherMessage.currentTime) &&
+      self.hasLeagueid == otherMessage.hasLeagueid &&
+      (!self.hasLeagueid || self.leagueid == otherMessage.leagueid) &&
+      self.hasClubid == otherMessage.hasClubid &&
+      (!self.hasClubid || self.clubid == otherMessage.clubid) &&
+      self.hasRoomid == otherMessage.hasRoomid &&
+      (!self.hasRoomid || self.roomid == otherMessage.roomid) &&
       (self.unknownFields == otherMessage.unknownFields || (self.unknownFields != nil && [self.unknownFields isEqual:otherMessage.unknownFields]));
 }
 - (NSUInteger) hash {
@@ -1664,14 +1724,23 @@ static CSUploadVoice* defaultCSUploadVoiceInstance = nil;
   if (self.hasUuid) {
     hashCode = hashCode * 31 + [[NSNumber numberWithLongLong:self.uuid] hash];
   }
-  if (self.hasVoiceData) {
-    hashCode = hashCode * 31 + [self.voiceData hash];
+  if (self.hasPhrase) {
+    hashCode = hashCode * 31 + [self.phrase hash];
   }
-  if (self.hasSWord) {
-    hashCode = hashCode * 31 + [self.sWord hash];
+  if (self.hasFile) {
+    hashCode = hashCode * 31 + [self.file hash];
   }
-  if (self.hasLRoomId) {
-    hashCode = hashCode * 31 + [[NSNumber numberWithLongLong:self.lRoomId] hash];
+  if (self.hasCurrentTime) {
+    hashCode = hashCode * 31 + [[NSNumber numberWithLongLong:self.currentTime] hash];
+  }
+  if (self.hasLeagueid) {
+    hashCode = hashCode * 31 + [[NSNumber numberWithLongLong:self.leagueid] hash];
+  }
+  if (self.hasClubid) {
+    hashCode = hashCode * 31 + [[NSNumber numberWithLongLong:self.clubid] hash];
+  }
+  if (self.hasRoomid) {
+    hashCode = hashCode * 31 + [[NSNumber numberWithLongLong:self.roomid] hash];
   }
   hashCode = hashCode * 31 + [self.unknownFields hash];
   return hashCode;
@@ -1719,14 +1788,23 @@ static CSUploadVoice* defaultCSUploadVoiceInstance = nil;
   if (other.hasUuid) {
     [self setUuid:other.uuid];
   }
-  if (other.hasVoiceData) {
-    [self setVoiceData:other.voiceData];
+  if (other.hasPhrase) {
+    [self setPhrase:other.phrase];
   }
-  if (other.hasSWord) {
-    [self setSWord:other.sWord];
+  if (other.hasFile) {
+    [self setFile:other.file];
   }
-  if (other.hasLRoomId) {
-    [self setLRoomId:other.lRoomId];
+  if (other.hasCurrentTime) {
+    [self setCurrentTime:other.currentTime];
+  }
+  if (other.hasLeagueid) {
+    [self setLeagueid:other.leagueid];
+  }
+  if (other.hasClubid) {
+    [self setClubid:other.clubid];
+  }
+  if (other.hasRoomid) {
+    [self setRoomid:other.roomid];
   }
   [self mergeUnknownFields:other.unknownFields];
   return self;
@@ -1754,15 +1832,27 @@ static CSUploadVoice* defaultCSUploadVoiceInstance = nil;
         break;
       }
       case 18: {
-        [self setVoiceData:[input readData]];
+        [self setPhrase:[input readString]];
         break;
       }
       case 26: {
-        [self setSWord:[input readString]];
+        [self setFile:[input readData]];
         break;
       }
       case 32: {
-        [self setLRoomId:[input readInt64]];
+        [self setCurrentTime:[input readInt64]];
+        break;
+      }
+      case 40: {
+        [self setLeagueid:[input readInt64]];
+        break;
+      }
+      case 48: {
+        [self setClubid:[input readInt64]];
+        break;
+      }
+      case 56: {
+        [self setRoomid:[input readInt64]];
         break;
       }
     }
@@ -1784,59 +1874,107 @@ static CSUploadVoice* defaultCSUploadVoiceInstance = nil;
   result.uuid = 0L;
   return self;
 }
-- (BOOL) hasVoiceData {
-  return result.hasVoiceData;
+- (BOOL) hasPhrase {
+  return result.hasPhrase;
 }
-- (NSData*) voiceData {
-  return result.voiceData;
+- (NSString*) phrase {
+  return result.phrase;
 }
-- (CSUploadVoiceBuilder*) setVoiceData:(NSData*) value {
-  result.hasVoiceData = YES;
-  result.voiceData = value;
+- (CSUploadVoiceBuilder*) setPhrase:(NSString*) value {
+  result.hasPhrase = YES;
+  result.phrase = value;
   return self;
 }
-- (CSUploadVoiceBuilder*) clearVoiceData {
-  result.hasVoiceData = NO;
-  result.voiceData = [NSData data];
+- (CSUploadVoiceBuilder*) clearPhrase {
+  result.hasPhrase = NO;
+  result.phrase = @"";
   return self;
 }
-- (BOOL) hasSWord {
-  return result.hasSWord;
+- (BOOL) hasFile {
+  return result.hasFile;
 }
-- (NSString*) sWord {
-  return result.sWord;
+- (NSData*) file {
+  return result.file;
 }
-- (CSUploadVoiceBuilder*) setSWord:(NSString*) value {
-  result.hasSWord = YES;
-  result.sWord = value;
+- (CSUploadVoiceBuilder*) setFile:(NSData*) value {
+  result.hasFile = YES;
+  result.file = value;
   return self;
 }
-- (CSUploadVoiceBuilder*) clearSWord {
-  result.hasSWord = NO;
-  result.sWord = @"";
+- (CSUploadVoiceBuilder*) clearFile {
+  result.hasFile = NO;
+  result.file = [NSData data];
   return self;
 }
-- (BOOL) hasLRoomId {
-  return result.hasLRoomId;
+- (BOOL) hasCurrentTime {
+  return result.hasCurrentTime;
 }
-- (SInt64) lRoomId {
-  return result.lRoomId;
+- (SInt64) currentTime {
+  return result.currentTime;
 }
-- (CSUploadVoiceBuilder*) setLRoomId:(SInt64) value {
-  result.hasLRoomId = YES;
-  result.lRoomId = value;
+- (CSUploadVoiceBuilder*) setCurrentTime:(SInt64) value {
+  result.hasCurrentTime = YES;
+  result.currentTime = value;
   return self;
 }
-- (CSUploadVoiceBuilder*) clearLRoomId {
-  result.hasLRoomId = NO;
-  result.lRoomId = 0L;
+- (CSUploadVoiceBuilder*) clearCurrentTime {
+  result.hasCurrentTime = NO;
+  result.currentTime = 0L;
+  return self;
+}
+- (BOOL) hasLeagueid {
+  return result.hasLeagueid;
+}
+- (SInt64) leagueid {
+  return result.leagueid;
+}
+- (CSUploadVoiceBuilder*) setLeagueid:(SInt64) value {
+  result.hasLeagueid = YES;
+  result.leagueid = value;
+  return self;
+}
+- (CSUploadVoiceBuilder*) clearLeagueid {
+  result.hasLeagueid = NO;
+  result.leagueid = 0L;
+  return self;
+}
+- (BOOL) hasClubid {
+  return result.hasClubid;
+}
+- (SInt64) clubid {
+  return result.clubid;
+}
+- (CSUploadVoiceBuilder*) setClubid:(SInt64) value {
+  result.hasClubid = YES;
+  result.clubid = value;
+  return self;
+}
+- (CSUploadVoiceBuilder*) clearClubid {
+  result.hasClubid = NO;
+  result.clubid = 0L;
+  return self;
+}
+- (BOOL) hasRoomid {
+  return result.hasRoomid;
+}
+- (SInt64) roomid {
+  return result.roomid;
+}
+- (CSUploadVoiceBuilder*) setRoomid:(SInt64) value {
+  result.hasRoomid = YES;
+  result.roomid = value;
+  return self;
+}
+- (CSUploadVoiceBuilder*) clearRoomid {
+  result.hasRoomid = NO;
+  result.roomid = 0L;
   return self;
 }
 @end
 
 @interface SCUploadVoiceRsp ()
 @property ERROR_CODE_TYPE eErrCode;
-@property SInt32 iErrorTimes;
+@property SInt32 count;
 @end
 
 @implementation SCUploadVoiceRsp
@@ -1848,17 +1986,17 @@ static CSUploadVoice* defaultCSUploadVoiceInstance = nil;
   hasEErrCode_ = !!value_;
 }
 @synthesize eErrCode;
-- (BOOL) hasIErrorTimes {
-  return !!hasIErrorTimes_;
+- (BOOL) hasCount {
+  return !!hasCount_;
 }
-- (void) setHasIErrorTimes:(BOOL) value_ {
-  hasIErrorTimes_ = !!value_;
+- (void) setHasCount:(BOOL) value_ {
+  hasCount_ = !!value_;
 }
-@synthesize iErrorTimes;
+@synthesize count;
 - (id) init {
   if ((self = [super init])) {
     self.eErrCode = ERROR_CODE_TYPEErrorCodeTypeSuccess;
-    self.iErrorTimes = 0;
+    self.count = 0;
   }
   return self;
 }
@@ -1884,8 +2022,8 @@ static SCUploadVoiceRsp* defaultSCUploadVoiceRspInstance = nil;
   if (self.hasEErrCode) {
     [output writeEnum:1 value:self.eErrCode];
   }
-  if (self.hasIErrorTimes) {
-    [output writeInt32:2 value:self.iErrorTimes];
+  if (self.hasCount) {
+    [output writeInt32:2 value:self.count];
   }
   [self.unknownFields writeToCodedOutputStream:output];
 }
@@ -1899,8 +2037,8 @@ static SCUploadVoiceRsp* defaultSCUploadVoiceRspInstance = nil;
   if (self.hasEErrCode) {
     size_ += computeEnumSize(1, self.eErrCode);
   }
-  if (self.hasIErrorTimes) {
-    size_ += computeInt32Size(2, self.iErrorTimes);
+  if (self.hasCount) {
+    size_ += computeInt32Size(2, self.count);
   }
   size_ += self.unknownFields.serializedSize;
   memoizedSerializedSize = size_;
@@ -1940,8 +2078,8 @@ static SCUploadVoiceRsp* defaultSCUploadVoiceRspInstance = nil;
   if (self.hasEErrCode) {
     [output appendFormat:@"%@%@: %d\n", indent, @"eErrCode", self.eErrCode];
   }
-  if (self.hasIErrorTimes) {
-    [output appendFormat:@"%@%@: %@\n", indent, @"iErrorTimes", [NSNumber numberWithInteger:self.iErrorTimes]];
+  if (self.hasCount) {
+    [output appendFormat:@"%@%@: %@\n", indent, @"count", [NSNumber numberWithInteger:self.count]];
   }
   [self.unknownFields writeDescriptionTo:output withIndent:indent];
 }
@@ -1956,8 +2094,8 @@ static SCUploadVoiceRsp* defaultSCUploadVoiceRspInstance = nil;
   return
       self.hasEErrCode == otherMessage.hasEErrCode &&
       (!self.hasEErrCode || self.eErrCode == otherMessage.eErrCode) &&
-      self.hasIErrorTimes == otherMessage.hasIErrorTimes &&
-      (!self.hasIErrorTimes || self.iErrorTimes == otherMessage.iErrorTimes) &&
+      self.hasCount == otherMessage.hasCount &&
+      (!self.hasCount || self.count == otherMessage.count) &&
       (self.unknownFields == otherMessage.unknownFields || (self.unknownFields != nil && [self.unknownFields isEqual:otherMessage.unknownFields]));
 }
 - (NSUInteger) hash {
@@ -1965,8 +2103,8 @@ static SCUploadVoiceRsp* defaultSCUploadVoiceRspInstance = nil;
   if (self.hasEErrCode) {
     hashCode = hashCode * 31 + self.eErrCode;
   }
-  if (self.hasIErrorTimes) {
-    hashCode = hashCode * 31 + [[NSNumber numberWithInteger:self.iErrorTimes] hash];
+  if (self.hasCount) {
+    hashCode = hashCode * 31 + [[NSNumber numberWithInteger:self.count] hash];
   }
   hashCode = hashCode * 31 + [self.unknownFields hash];
   return hashCode;
@@ -2014,8 +2152,8 @@ static SCUploadVoiceRsp* defaultSCUploadVoiceRspInstance = nil;
   if (other.hasEErrCode) {
     [self setEErrCode:other.eErrCode];
   }
-  if (other.hasIErrorTimes) {
-    [self setIErrorTimes:other.iErrorTimes];
+  if (other.hasCount) {
+    [self setCount:other.count];
   }
   [self mergeUnknownFields:other.unknownFields];
   return self;
@@ -2048,7 +2186,7 @@ static SCUploadVoiceRsp* defaultSCUploadVoiceRspInstance = nil;
         break;
       }
       case 16: {
-        [self setIErrorTimes:[input readInt32]];
+        [self setCount:[input readInt32]];
         break;
       }
     }
@@ -2070,20 +2208,20 @@ static SCUploadVoiceRsp* defaultSCUploadVoiceRspInstance = nil;
   result.eErrCode = ERROR_CODE_TYPEErrorCodeTypeSuccess;
   return self;
 }
-- (BOOL) hasIErrorTimes {
-  return result.hasIErrorTimes;
+- (BOOL) hasCount {
+  return result.hasCount;
 }
-- (SInt32) iErrorTimes {
-  return result.iErrorTimes;
+- (SInt32) count {
+  return result.count;
 }
-- (SCUploadVoiceRspBuilder*) setIErrorTimes:(SInt32) value {
-  result.hasIErrorTimes = YES;
-  result.iErrorTimes = value;
+- (SCUploadVoiceRspBuilder*) setCount:(SInt32) value {
+  result.hasCount = YES;
+  result.count = value;
   return self;
 }
-- (SCUploadVoiceRspBuilder*) clearIErrorTimes {
-  result.hasIErrorTimes = NO;
-  result.iErrorTimes = 0;
+- (SCUploadVoiceRspBuilder*) clearCount {
+  result.hasCount = NO;
+  result.count = 0;
   return self;
 }
 @end

@@ -470,22 +470,34 @@
 @interface CSUploadVoice : PBGeneratedMessage {
 @private
   BOOL hasUuid_:1;
-  BOOL hasLRoomId_:1;
-  BOOL hasSWord_:1;
-  BOOL hasVoiceData_:1;
+  BOOL hasCurrentTime_:1;
+  BOOL hasLeagueid_:1;
+  BOOL hasClubid_:1;
+  BOOL hasRoomid_:1;
+  BOOL hasPhrase_:1;
+  BOOL hasFile_:1;
   SInt64 uuid;
-  SInt64 lRoomId;
-  NSString* sWord;
-  NSData* voiceData;
+  SInt64 currentTime;
+  SInt64 leagueid;
+  SInt64 clubid;
+  SInt64 roomid;
+  NSString* phrase;
+  NSData* file;
 }
 - (BOOL) hasUuid;
-- (BOOL) hasVoiceData;
-- (BOOL) hasSWord;
-- (BOOL) hasLRoomId;
+- (BOOL) hasPhrase;
+- (BOOL) hasFile;
+- (BOOL) hasCurrentTime;
+- (BOOL) hasLeagueid;
+- (BOOL) hasClubid;
+- (BOOL) hasRoomid;
 @property (readonly) SInt64 uuid;
-@property (readonly, strong) NSData* voiceData;
-@property (readonly, strong) NSString* sWord;
-@property (readonly) SInt64 lRoomId;
+@property (readonly, strong) NSString* phrase;
+@property (readonly, strong) NSData* file;
+@property (readonly) SInt64 currentTime;
+@property (readonly) SInt64 leagueid;
+@property (readonly) SInt64 clubid;
+@property (readonly) SInt64 roomid;
 
 + (CSUploadVoice*) defaultInstance;
 - (CSUploadVoice*) defaultInstance;
@@ -527,33 +539,48 @@
 - (CSUploadVoiceBuilder*) setUuid:(SInt64) value;
 - (CSUploadVoiceBuilder*) clearUuid;
 
-- (BOOL) hasVoiceData;
-- (NSData*) voiceData;
-- (CSUploadVoiceBuilder*) setVoiceData:(NSData*) value;
-- (CSUploadVoiceBuilder*) clearVoiceData;
+- (BOOL) hasPhrase;
+- (NSString*) phrase;
+- (CSUploadVoiceBuilder*) setPhrase:(NSString*) value;
+- (CSUploadVoiceBuilder*) clearPhrase;
 
-- (BOOL) hasSWord;
-- (NSString*) sWord;
-- (CSUploadVoiceBuilder*) setSWord:(NSString*) value;
-- (CSUploadVoiceBuilder*) clearSWord;
+- (BOOL) hasFile;
+- (NSData*) file;
+- (CSUploadVoiceBuilder*) setFile:(NSData*) value;
+- (CSUploadVoiceBuilder*) clearFile;
 
-- (BOOL) hasLRoomId;
-- (SInt64) lRoomId;
-- (CSUploadVoiceBuilder*) setLRoomId:(SInt64) value;
-- (CSUploadVoiceBuilder*) clearLRoomId;
+- (BOOL) hasCurrentTime;
+- (SInt64) currentTime;
+- (CSUploadVoiceBuilder*) setCurrentTime:(SInt64) value;
+- (CSUploadVoiceBuilder*) clearCurrentTime;
+
+- (BOOL) hasLeagueid;
+- (SInt64) leagueid;
+- (CSUploadVoiceBuilder*) setLeagueid:(SInt64) value;
+- (CSUploadVoiceBuilder*) clearLeagueid;
+
+- (BOOL) hasClubid;
+- (SInt64) clubid;
+- (CSUploadVoiceBuilder*) setClubid:(SInt64) value;
+- (CSUploadVoiceBuilder*) clearClubid;
+
+- (BOOL) hasRoomid;
+- (SInt64) roomid;
+- (CSUploadVoiceBuilder*) setRoomid:(SInt64) value;
+- (CSUploadVoiceBuilder*) clearRoomid;
 @end
 
 @interface SCUploadVoiceRsp : PBGeneratedMessage {
 @private
-  BOOL hasIErrorTimes_:1;
+  BOOL hasCount_:1;
   BOOL hasEErrCode_:1;
-  SInt32 iErrorTimes;
+  SInt32 count;
   ERROR_CODE_TYPE eErrCode;
 }
 - (BOOL) hasEErrCode;
-- (BOOL) hasIErrorTimes;
+- (BOOL) hasCount;
 @property (readonly) ERROR_CODE_TYPE eErrCode;
-@property (readonly) SInt32 iErrorTimes;
+@property (readonly) SInt32 count;
 
 + (SCUploadVoiceRsp*) defaultInstance;
 - (SCUploadVoiceRsp*) defaultInstance;
@@ -595,10 +622,10 @@
 - (SCUploadVoiceRspBuilder*) setEErrCode:(ERROR_CODE_TYPE) value;
 - (SCUploadVoiceRspBuilder*) clearEErrCode;
 
-- (BOOL) hasIErrorTimes;
-- (SInt32) iErrorTimes;
-- (SCUploadVoiceRspBuilder*) setIErrorTimes:(SInt32) value;
-- (SCUploadVoiceRspBuilder*) clearIErrorTimes;
+- (BOOL) hasCount;
+- (SInt32) count;
+- (SCUploadVoiceRspBuilder*) setCount:(SInt32) value;
+- (SCUploadVoiceRspBuilder*) clearCount;
 @end
 
 @interface CSCancelUploadVoice : PBGeneratedMessage {
