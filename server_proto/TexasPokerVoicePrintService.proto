@@ -111,7 +111,7 @@ message GetVerifyCountResponse{
 message VerificationVoicePrintRequest{
 	required int64 roomid = 1;                                                                //房间id
 	required int64 fromUuid = 2;                                                              //触发玩家uuid(房主或管理员)
-	required int64 toUuid = 3; //被验证玩家uuid
+	repeated int64 toUuids = 3; //被验证玩家uuid(至少一个)
     required int32 roomTypeCode = 4;//牌局类型
 }
 
