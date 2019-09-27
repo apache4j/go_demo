@@ -62,7 +62,7 @@ message ReceiveCurrentTimeResponse{
 message VerifyVoiceRequest{
 	required int64 uuid = 1 ;
 	optional string phrase = 2 ;//用户验证的短语文本
-	optional string filePath = 3 ;//语音文件路径
+	optional bytes file = 3 ;//语音文件路径
 	optional int64 currentTime = 4;//当前时间戳
 	optional int64 leagueid = 5;//联盟id
 	optional int64 clubid = 6;//俱乐部id
