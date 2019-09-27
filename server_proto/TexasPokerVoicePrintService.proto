@@ -51,7 +51,7 @@ message ReceiveCurrentTimeRequest{
 	required int64 uuid = 1;
 	optional int64 currentTime = 2; //当前时间戳
 	required int64 roomid =3 ;
-	required int32 timeTaken = 4;
+	required int32 timeTaken = 4;//给定验证总时长
 	optional GAME_ROOM_TYPE eGameRoomType = 5; //牌局类型
 }
 message ReceiveCurrentTimeResponse{
@@ -104,7 +104,7 @@ message GetVerifyCountRequest{
 }
 message GetVerifyCountResponse{
 	required int32 vErrCode = 1;
-	required int32 totalCount =2;
+	required int32 totalCount =2;//玩家当日验证总次数
 }
 
 //cms手动触发玩家进行声纹验证
