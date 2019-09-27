@@ -1157,30 +1157,21 @@ public final class TexasPokerVoicePrintService {
         getPhraseBytes();
 
     /**
-     * <code>optional string filePath = 3;</code>
+     * <code>optional bytes file = 3;</code>
      *
      * <pre>
      *语音文件路径
      * </pre>
      */
-    boolean hasFilePath();
+    boolean hasFile();
     /**
-     * <code>optional string filePath = 3;</code>
+     * <code>optional bytes file = 3;</code>
      *
      * <pre>
      *语音文件路径
      * </pre>
      */
-    java.lang.String getFilePath();
-    /**
-     * <code>optional string filePath = 3;</code>
-     *
-     * <pre>
-     *语音文件路径
-     * </pre>
-     */
-    com.google.protobuf.ByteString
-        getFilePathBytes();
+    com.google.protobuf.ByteString getFile();
   }
   /**
    * Protobuf type {@code texaspoker.CreateVoiceEnrollmentRequest}
@@ -1250,9 +1241,8 @@ public final class TexasPokerVoicePrintService {
               break;
             }
             case 26: {
-              com.google.protobuf.ByteString bs = input.readBytes();
               bitField0_ |= 0x00000004;
-              filePath_ = bs;
+              file_ = input.readBytes();
               break;
             }
           }
@@ -1372,64 +1362,33 @@ public final class TexasPokerVoicePrintService {
       }
     }
 
-    public static final int FILEPATH_FIELD_NUMBER = 3;
-    private java.lang.Object filePath_;
+    public static final int FILE_FIELD_NUMBER = 3;
+    private com.google.protobuf.ByteString file_;
     /**
-     * <code>optional string filePath = 3;</code>
+     * <code>optional bytes file = 3;</code>
      *
      * <pre>
      *语音文件路径
      * </pre>
      */
-    public boolean hasFilePath() {
+    public boolean hasFile() {
       return ((bitField0_ & 0x00000004) == 0x00000004);
     }
     /**
-     * <code>optional string filePath = 3;</code>
+     * <code>optional bytes file = 3;</code>
      *
      * <pre>
      *语音文件路径
      * </pre>
      */
-    public java.lang.String getFilePath() {
-      java.lang.Object ref = filePath_;
-      if (ref instanceof java.lang.String) {
-        return (java.lang.String) ref;
-      } else {
-        com.google.protobuf.ByteString bs = 
-            (com.google.protobuf.ByteString) ref;
-        java.lang.String s = bs.toStringUtf8();
-        if (bs.isValidUtf8()) {
-          filePath_ = s;
-        }
-        return s;
-      }
-    }
-    /**
-     * <code>optional string filePath = 3;</code>
-     *
-     * <pre>
-     *语音文件路径
-     * </pre>
-     */
-    public com.google.protobuf.ByteString
-        getFilePathBytes() {
-      java.lang.Object ref = filePath_;
-      if (ref instanceof java.lang.String) {
-        com.google.protobuf.ByteString b = 
-            com.google.protobuf.ByteString.copyFromUtf8(
-                (java.lang.String) ref);
-        filePath_ = b;
-        return b;
-      } else {
-        return (com.google.protobuf.ByteString) ref;
-      }
+    public com.google.protobuf.ByteString getFile() {
+      return file_;
     }
 
     private void initFields() {
       uuid_ = 0L;
       phrase_ = "";
-      filePath_ = "";
+      file_ = com.google.protobuf.ByteString.EMPTY;
     }
     private byte memoizedIsInitialized = -1;
     public final boolean isInitialized() {
@@ -1455,7 +1414,7 @@ public final class TexasPokerVoicePrintService {
         output.writeBytes(2, getPhraseBytes());
       }
       if (((bitField0_ & 0x00000004) == 0x00000004)) {
-        output.writeBytes(3, getFilePathBytes());
+        output.writeBytes(3, file_);
       }
       getUnknownFields().writeTo(output);
     }
@@ -1476,7 +1435,7 @@ public final class TexasPokerVoicePrintService {
       }
       if (((bitField0_ & 0x00000004) == 0x00000004)) {
         size += com.google.protobuf.CodedOutputStream
-          .computeBytesSize(3, getFilePathBytes());
+          .computeBytesSize(3, file_);
       }
       size += getUnknownFields().getSerializedSize();
       memoizedSerializedSize = size;
@@ -1603,7 +1562,7 @@ public final class TexasPokerVoicePrintService {
         bitField0_ = (bitField0_ & ~0x00000001);
         phrase_ = "";
         bitField0_ = (bitField0_ & ~0x00000002);
-        filePath_ = "";
+        file_ = com.google.protobuf.ByteString.EMPTY;
         bitField0_ = (bitField0_ & ~0x00000004);
         return this;
       }
@@ -1644,7 +1603,7 @@ public final class TexasPokerVoicePrintService {
         if (((from_bitField0_ & 0x00000004) == 0x00000004)) {
           to_bitField0_ |= 0x00000004;
         }
-        result.filePath_ = filePath_;
+        result.file_ = file_;
         result.bitField0_ = to_bitField0_;
         onBuilt();
         return result;
@@ -1669,10 +1628,8 @@ public final class TexasPokerVoicePrintService {
           phrase_ = other.phrase_;
           onChanged();
         }
-        if (other.hasFilePath()) {
-          bitField0_ |= 0x00000004;
-          filePath_ = other.filePath_;
-          onChanged();
+        if (other.hasFile()) {
+          setFile(other.getFile());
         }
         this.mergeUnknownFields(other.getUnknownFields());
         return this;
@@ -1853,102 +1810,53 @@ public final class TexasPokerVoicePrintService {
         return this;
       }
 
-      private java.lang.Object filePath_ = "";
+      private com.google.protobuf.ByteString file_ = com.google.protobuf.ByteString.EMPTY;
       /**
-       * <code>optional string filePath = 3;</code>
+       * <code>optional bytes file = 3;</code>
        *
        * <pre>
        *语音文件路径
        * </pre>
        */
-      public boolean hasFilePath() {
+      public boolean hasFile() {
         return ((bitField0_ & 0x00000004) == 0x00000004);
       }
       /**
-       * <code>optional string filePath = 3;</code>
+       * <code>optional bytes file = 3;</code>
        *
        * <pre>
        *语音文件路径
        * </pre>
        */
-      public java.lang.String getFilePath() {
-        java.lang.Object ref = filePath_;
-        if (!(ref instanceof java.lang.String)) {
-          com.google.protobuf.ByteString bs =
-              (com.google.protobuf.ByteString) ref;
-          java.lang.String s = bs.toStringUtf8();
-          if (bs.isValidUtf8()) {
-            filePath_ = s;
-          }
-          return s;
-        } else {
-          return (java.lang.String) ref;
-        }
+      public com.google.protobuf.ByteString getFile() {
+        return file_;
       }
       /**
-       * <code>optional string filePath = 3;</code>
+       * <code>optional bytes file = 3;</code>
        *
        * <pre>
        *语音文件路径
        * </pre>
        */
-      public com.google.protobuf.ByteString
-          getFilePathBytes() {
-        java.lang.Object ref = filePath_;
-        if (ref instanceof String) {
-          com.google.protobuf.ByteString b = 
-              com.google.protobuf.ByteString.copyFromUtf8(
-                  (java.lang.String) ref);
-          filePath_ = b;
-          return b;
-        } else {
-          return (com.google.protobuf.ByteString) ref;
-        }
-      }
-      /**
-       * <code>optional string filePath = 3;</code>
-       *
-       * <pre>
-       *语音文件路径
-       * </pre>
-       */
-      public Builder setFilePath(
-          java.lang.String value) {
+      public Builder setFile(com.google.protobuf.ByteString value) {
         if (value == null) {
     throw new NullPointerException();
   }
   bitField0_ |= 0x00000004;
-        filePath_ = value;
+        file_ = value;
         onChanged();
         return this;
       }
       /**
-       * <code>optional string filePath = 3;</code>
+       * <code>optional bytes file = 3;</code>
        *
        * <pre>
        *语音文件路径
        * </pre>
        */
-      public Builder clearFilePath() {
+      public Builder clearFile() {
         bitField0_ = (bitField0_ & ~0x00000004);
-        filePath_ = getDefaultInstance().getFilePath();
-        onChanged();
-        return this;
-      }
-      /**
-       * <code>optional string filePath = 3;</code>
-       *
-       * <pre>
-       *语音文件路径
-       * </pre>
-       */
-      public Builder setFilePathBytes(
-          com.google.protobuf.ByteString value) {
-        if (value == null) {
-    throw new NullPointerException();
-  }
-  bitField0_ |= 0x00000004;
-        filePath_ = value;
+        file_ = getDefaultInstance().getFile();
         onChanged();
         return this;
       }
@@ -5501,30 +5409,21 @@ public final class TexasPokerVoicePrintService {
         getPhraseBytes();
 
     /**
-     * <code>optional string filePath = 3;</code>
+     * <code>optional bytes file = 3;</code>
      *
      * <pre>
      *语音文件路径
      * </pre>
      */
-    boolean hasFilePath();
+    boolean hasFile();
     /**
-     * <code>optional string filePath = 3;</code>
+     * <code>optional bytes file = 3;</code>
      *
      * <pre>
      *语音文件路径
      * </pre>
      */
-    java.lang.String getFilePath();
-    /**
-     * <code>optional string filePath = 3;</code>
-     *
-     * <pre>
-     *语音文件路径
-     * </pre>
-     */
-    com.google.protobuf.ByteString
-        getFilePathBytes();
+    com.google.protobuf.ByteString getFile();
 
     /**
      * <code>optional int64 currentTime = 4;</code>
@@ -5662,9 +5561,8 @@ public final class TexasPokerVoicePrintService {
               break;
             }
             case 26: {
-              com.google.protobuf.ByteString bs = input.readBytes();
               bitField0_ |= 0x00000004;
-              filePath_ = bs;
+              file_ = input.readBytes();
               break;
             }
             case 32: {
@@ -5796,58 +5694,27 @@ public final class TexasPokerVoicePrintService {
       }
     }
 
-    public static final int FILEPATH_FIELD_NUMBER = 3;
-    private java.lang.Object filePath_;
+    public static final int FILE_FIELD_NUMBER = 3;
+    private com.google.protobuf.ByteString file_;
     /**
-     * <code>optional string filePath = 3;</code>
+     * <code>optional bytes file = 3;</code>
      *
      * <pre>
      *语音文件路径
      * </pre>
      */
-    public boolean hasFilePath() {
+    public boolean hasFile() {
       return ((bitField0_ & 0x00000004) == 0x00000004);
     }
     /**
-     * <code>optional string filePath = 3;</code>
+     * <code>optional bytes file = 3;</code>
      *
      * <pre>
      *语音文件路径
      * </pre>
      */
-    public java.lang.String getFilePath() {
-      java.lang.Object ref = filePath_;
-      if (ref instanceof java.lang.String) {
-        return (java.lang.String) ref;
-      } else {
-        com.google.protobuf.ByteString bs = 
-            (com.google.protobuf.ByteString) ref;
-        java.lang.String s = bs.toStringUtf8();
-        if (bs.isValidUtf8()) {
-          filePath_ = s;
-        }
-        return s;
-      }
-    }
-    /**
-     * <code>optional string filePath = 3;</code>
-     *
-     * <pre>
-     *语音文件路径
-     * </pre>
-     */
-    public com.google.protobuf.ByteString
-        getFilePathBytes() {
-      java.lang.Object ref = filePath_;
-      if (ref instanceof java.lang.String) {
-        com.google.protobuf.ByteString b = 
-            com.google.protobuf.ByteString.copyFromUtf8(
-                (java.lang.String) ref);
-        filePath_ = b;
-        return b;
-      } else {
-        return (com.google.protobuf.ByteString) ref;
-      }
+    public com.google.protobuf.ByteString getFile() {
+      return file_;
     }
 
     public static final int CURRENTTIME_FIELD_NUMBER = 4;
@@ -5945,7 +5812,7 @@ public final class TexasPokerVoicePrintService {
     private void initFields() {
       uuid_ = 0L;
       phrase_ = "";
-      filePath_ = "";
+      file_ = com.google.protobuf.ByteString.EMPTY;
       currentTime_ = 0L;
       leagueid_ = 0L;
       clubid_ = 0L;
@@ -5975,7 +5842,7 @@ public final class TexasPokerVoicePrintService {
         output.writeBytes(2, getPhraseBytes());
       }
       if (((bitField0_ & 0x00000004) == 0x00000004)) {
-        output.writeBytes(3, getFilePathBytes());
+        output.writeBytes(3, file_);
       }
       if (((bitField0_ & 0x00000008) == 0x00000008)) {
         output.writeInt64(4, currentTime_);
@@ -6008,7 +5875,7 @@ public final class TexasPokerVoicePrintService {
       }
       if (((bitField0_ & 0x00000004) == 0x00000004)) {
         size += com.google.protobuf.CodedOutputStream
-          .computeBytesSize(3, getFilePathBytes());
+          .computeBytesSize(3, file_);
       }
       if (((bitField0_ & 0x00000008) == 0x00000008)) {
         size += com.google.protobuf.CodedOutputStream
@@ -6151,7 +6018,7 @@ public final class TexasPokerVoicePrintService {
         bitField0_ = (bitField0_ & ~0x00000001);
         phrase_ = "";
         bitField0_ = (bitField0_ & ~0x00000002);
-        filePath_ = "";
+        file_ = com.google.protobuf.ByteString.EMPTY;
         bitField0_ = (bitField0_ & ~0x00000004);
         currentTime_ = 0L;
         bitField0_ = (bitField0_ & ~0x00000008);
@@ -6200,7 +6067,7 @@ public final class TexasPokerVoicePrintService {
         if (((from_bitField0_ & 0x00000004) == 0x00000004)) {
           to_bitField0_ |= 0x00000004;
         }
-        result.filePath_ = filePath_;
+        result.file_ = file_;
         if (((from_bitField0_ & 0x00000008) == 0x00000008)) {
           to_bitField0_ |= 0x00000008;
         }
@@ -6241,10 +6108,8 @@ public final class TexasPokerVoicePrintService {
           phrase_ = other.phrase_;
           onChanged();
         }
-        if (other.hasFilePath()) {
-          bitField0_ |= 0x00000004;
-          filePath_ = other.filePath_;
-          onChanged();
+        if (other.hasFile()) {
+          setFile(other.getFile());
         }
         if (other.hasCurrentTime()) {
           setCurrentTime(other.getCurrentTime());
@@ -6421,102 +6286,53 @@ public final class TexasPokerVoicePrintService {
         return this;
       }
 
-      private java.lang.Object filePath_ = "";
+      private com.google.protobuf.ByteString file_ = com.google.protobuf.ByteString.EMPTY;
       /**
-       * <code>optional string filePath = 3;</code>
+       * <code>optional bytes file = 3;</code>
        *
        * <pre>
        *语音文件路径
        * </pre>
        */
-      public boolean hasFilePath() {
+      public boolean hasFile() {
         return ((bitField0_ & 0x00000004) == 0x00000004);
       }
       /**
-       * <code>optional string filePath = 3;</code>
+       * <code>optional bytes file = 3;</code>
        *
        * <pre>
        *语音文件路径
        * </pre>
        */
-      public java.lang.String getFilePath() {
-        java.lang.Object ref = filePath_;
-        if (!(ref instanceof java.lang.String)) {
-          com.google.protobuf.ByteString bs =
-              (com.google.protobuf.ByteString) ref;
-          java.lang.String s = bs.toStringUtf8();
-          if (bs.isValidUtf8()) {
-            filePath_ = s;
-          }
-          return s;
-        } else {
-          return (java.lang.String) ref;
-        }
+      public com.google.protobuf.ByteString getFile() {
+        return file_;
       }
       /**
-       * <code>optional string filePath = 3;</code>
+       * <code>optional bytes file = 3;</code>
        *
        * <pre>
        *语音文件路径
        * </pre>
        */
-      public com.google.protobuf.ByteString
-          getFilePathBytes() {
-        java.lang.Object ref = filePath_;
-        if (ref instanceof String) {
-          com.google.protobuf.ByteString b = 
-              com.google.protobuf.ByteString.copyFromUtf8(
-                  (java.lang.String) ref);
-          filePath_ = b;
-          return b;
-        } else {
-          return (com.google.protobuf.ByteString) ref;
-        }
-      }
-      /**
-       * <code>optional string filePath = 3;</code>
-       *
-       * <pre>
-       *语音文件路径
-       * </pre>
-       */
-      public Builder setFilePath(
-          java.lang.String value) {
+      public Builder setFile(com.google.protobuf.ByteString value) {
         if (value == null) {
     throw new NullPointerException();
   }
   bitField0_ |= 0x00000004;
-        filePath_ = value;
+        file_ = value;
         onChanged();
         return this;
       }
       /**
-       * <code>optional string filePath = 3;</code>
+       * <code>optional bytes file = 3;</code>
        *
        * <pre>
        *语音文件路径
        * </pre>
        */
-      public Builder clearFilePath() {
+      public Builder clearFile() {
         bitField0_ = (bitField0_ & ~0x00000004);
-        filePath_ = getDefaultInstance().getFilePath();
-        onChanged();
-        return this;
-      }
-      /**
-       * <code>optional string filePath = 3;</code>
-       *
-       * <pre>
-       *语音文件路径
-       * </pre>
-       */
-      public Builder setFilePathBytes(
-          com.google.protobuf.ByteString value) {
-        if (value == null) {
-    throw new NullPointerException();
-  }
-  bitField0_ |= 0x00000004;
-        filePath_ = value;
+        file_ = getDefaultInstance().getFile();
         onChanged();
         return this;
       }
@@ -12874,64 +12690,63 @@ public final class TexasPokerVoicePrintService {
       "ce.proto\022\ntexaspoker\032#client_proto/Texas" +
       "PokerCommon.proto\"$\n\024GetAllPhrasesReques" +
       "t\022\014\n\004uuid\030\001 \002(\003\"9\n\025GetAllPhrasesResponse" +
-      "\022\020\n\010vErrCode\030\001 \002(\005\022\016\n\006phrase\030\002 \003(\t\"N\n\034Cr" +
+      "\022\020\n\010vErrCode\030\001 \002(\005\022\016\n\006phrase\030\002 \003(\t\"J\n\034Cr" +
       "eateVoiceEnrollmentRequest\022\014\n\004uuid\030\001 \002(\003" +
-      "\022\016\n\006phrase\030\002 \001(\t\022\020\n\010filePath\030\003 \001(\t\"1\n\035Cr" +
-      "eateVoiceEnrollmentResponse\022\020\n\010vErrCode\030" +
-      "\001 \002(\005\"\037\n\017DeRegistRequest\022\014\n\004uuid\030\001 \002(\003\"$" +
-      "\n\020DeRegistResponse\022\020\n\010vErrCode\030\001 \002(\005\"#\n\023",
-      "GetOnePhraseRequest\022\014\n\004uuid\030\001 \002(\003\"8\n\024Get" +
-      "OnePhraseResponse\022\020\n\010vErrCode\030\001 \002(\005\022\016\n\006p" +
-      "hrase\030\002 \001(\t\"\224\001\n\031ReceiveCurrentTimeReques" +
-      "t\022\014\n\004uuid\030\001 \002(\003\022\023\n\013currentTime\030\002 \001(\003\022\016\n\006" +
-      "roomid\030\003 \002(\003\022\021\n\ttimeTaken\030\004 \002(\005\0221\n\reGame" +
-      "RoomType\030\005 \001(\0162\032.texaspoker.GAME_ROOM_TY" +
-      "PE\".\n\032ReceiveCurrentTimeResponse\022\020\n\010vErr" +
-      "Code\030\001 \002(\005\"\213\001\n\022VerifyVoiceRequest\022\014\n\004uui" +
-      "d\030\001 \002(\003\022\016\n\006phrase\030\002 \001(\t\022\020\n\010filePath\030\003 \001(" +
-      "\t\022\023\n\013currentTime\030\004 \001(\003\022\020\n\010leagueid\030\005 \001(\003",
-      "\022\016\n\006clubid\030\006 \001(\003\022\016\n\006roomid\030\007 \001(\003\"6\n\023Veri" +
-      "fyVoiceResponse\022\020\n\010vErrCode\030\001 \002(\005\022\r\n\005cou" +
-      "nt\030\002 \001(\005\"$\n\024DeVerifyVoiceRequest\022\014\n\004uuid" +
-      "\030\001 \002(\003\")\n\025DeVerifyVoiceResponse\022\020\n\010vErrC" +
-      "ode\030\001 \002(\005\"$\n\022CreateGroupRequest\022\016\n\006roomI" +
-      "d\030\001 \002(\003\"\'\n\023CreateGroupResponse\022\020\n\010vErrCo" +
-      "de\030\001 \002(\005\"$\n\022DeleteGroupRequest\022\016\n\006roomId" +
-      "\030\001 \002(\003\"\'\n\023DeleteGroupResponse\022\020\n\010vErrCod" +
-      "e\030\001 \002(\005\"%\n\025GetVerifyCountRequest\022\014\n\004uuid" +
-      "\030\001 \002(\003\">\n\026GetVerifyCountResponse\022\020\n\010vErr",
-      "Code\030\001 \002(\005\022\022\n\ntotalCount\030\002 \002(\005\"g\n\035Verifi" +
-      "cationVoicePrintRequest\022\016\n\006roomid\030\001 \002(\003\022" +
-      "\020\n\010fromUuid\030\002 \002(\003\022\016\n\006toUuid\030\003 \002(\003\022\024\n\014roo" +
-      "mTypeCode\030\004 \002(\005\"2\n\036VerificationVoicePrin" +
-      "tResponse\022\020\n\010vErrCode\030\001 \002(\0052\346\007\n\021VoicePri" +
-      "ntService\022T\n\rgetAllPhrases\022 .texaspoker." +
-      "GetAllPhrasesRequest\032!.texaspoker.GetAll" +
-      "PhrasesResponse\022l\n\025createVoiceEnrollment" +
-      "\022(.texaspoker.CreateVoiceEnrollmentReque" +
-      "st\032).texaspoker.CreateVoiceEnrollmentRes",
-      "ponse\022E\n\010deRegist\022\033.texaspoker.DeRegistR" +
-      "equest\032\034.texaspoker.DeRegistResponse\022Q\n\014" +
-      "getOnePhrase\022\037.texaspoker.GetOnePhraseRe" +
-      "quest\032 .texaspoker.GetOnePhraseResponse\022" +
-      "c\n\022receiveCurrentTime\022%.texaspoker.Recei" +
-      "veCurrentTimeRequest\032&.texaspoker.Receiv" +
-      "eCurrentTimeResponse\022N\n\013verifyVoice\022\036.te" +
-      "xaspoker.VerifyVoiceRequest\032\037.texaspoker" +
-      ".VerifyVoiceResponse\022T\n\rdeVerifyVoice\022 ." +
-      "texaspoker.DeVerifyVoiceRequest\032!.texasp",
-      "oker.DeVerifyVoiceResponse\022N\n\013createGrou" +
-      "p\022\036.texaspoker.CreateGroupRequest\032\037.texa" +
-      "spoker.CreateGroupResponse\022N\n\013deleteGrou" +
-      "p\022\036.texaspoker.DeleteGroupRequest\032\037.texa" +
-      "spoker.DeleteGroupResponse\022W\n\016getVerifyC" +
-      "ount\022!.texaspoker.GetVerifyCountRequest\032" +
-      "\".texaspoker.GetVerifyCountResponse\022o\n\026v" +
-      "erificationVoicePrint\022).texaspoker.Verif" +
-      "icationVoicePrintRequest\032*.texaspoker.Ve" +
-      "rificationVoicePrintResponseB7\n\025com.texa",
-      "spoker.momentB\033TexasPokerVoicePrintServi" +
-      "ce\210\001\001"
+      "\022\016\n\006phrase\030\002 \001(\t\022\014\n\004file\030\003 \001(\014\"1\n\035Create" +
+      "VoiceEnrollmentResponse\022\020\n\010vErrCode\030\001 \002(" +
+      "\005\"\037\n\017DeRegistRequest\022\014\n\004uuid\030\001 \002(\003\"$\n\020De" +
+      "RegistResponse\022\020\n\010vErrCode\030\001 \002(\005\"#\n\023GetO",
+      "nePhraseRequest\022\014\n\004uuid\030\001 \002(\003\"8\n\024GetOneP" +
+      "hraseResponse\022\020\n\010vErrCode\030\001 \002(\005\022\016\n\006phras" +
+      "e\030\002 \001(\t\"\224\001\n\031ReceiveCurrentTimeRequest\022\014\n" +
+      "\004uuid\030\001 \002(\003\022\023\n\013currentTime\030\002 \001(\003\022\016\n\006room" +
+      "id\030\003 \002(\003\022\021\n\ttimeTaken\030\004 \002(\005\0221\n\reGameRoom" +
+      "Type\030\005 \001(\0162\032.texaspoker.GAME_ROOM_TYPE\"." +
+      "\n\032ReceiveCurrentTimeResponse\022\020\n\010vErrCode" +
+      "\030\001 \002(\005\"\207\001\n\022VerifyVoiceRequest\022\014\n\004uuid\030\001 " +
+      "\002(\003\022\016\n\006phrase\030\002 \001(\t\022\014\n\004file\030\003 \001(\014\022\023\n\013cur" +
+      "rentTime\030\004 \001(\003\022\020\n\010leagueid\030\005 \001(\003\022\016\n\006club",
+      "id\030\006 \001(\003\022\016\n\006roomid\030\007 \001(\003\"6\n\023VerifyVoiceR" +
+      "esponse\022\020\n\010vErrCode\030\001 \002(\005\022\r\n\005count\030\002 \001(\005" +
+      "\"$\n\024DeVerifyVoiceRequest\022\014\n\004uuid\030\001 \002(\003\")" +
+      "\n\025DeVerifyVoiceResponse\022\020\n\010vErrCode\030\001 \002(" +
+      "\005\"$\n\022CreateGroupRequest\022\016\n\006roomId\030\001 \002(\003\"" +
+      "\'\n\023CreateGroupResponse\022\020\n\010vErrCode\030\001 \002(\005" +
+      "\"$\n\022DeleteGroupRequest\022\016\n\006roomId\030\001 \002(\003\"\'" +
+      "\n\023DeleteGroupResponse\022\020\n\010vErrCode\030\001 \002(\005\"" +
+      "%\n\025GetVerifyCountRequest\022\014\n\004uuid\030\001 \002(\003\">" +
+      "\n\026GetVerifyCountResponse\022\020\n\010vErrCode\030\001 \002",
+      "(\005\022\022\n\ntotalCount\030\002 \002(\005\"g\n\035VerificationVo" +
+      "icePrintRequest\022\016\n\006roomid\030\001 \002(\003\022\020\n\010fromU" +
+      "uid\030\002 \002(\003\022\016\n\006toUuid\030\003 \002(\003\022\024\n\014roomTypeCod" +
+      "e\030\004 \002(\005\"2\n\036VerificationVoicePrintRespons" +
+      "e\022\020\n\010vErrCode\030\001 \002(\0052\346\007\n\021VoicePrintServic" +
+      "e\022T\n\rgetAllPhrases\022 .texaspoker.GetAllPh" +
+      "rasesRequest\032!.texaspoker.GetAllPhrasesR" +
+      "esponse\022l\n\025createVoiceEnrollment\022(.texas" +
+      "poker.CreateVoiceEnrollmentRequest\032).tex" +
+      "aspoker.CreateVoiceEnrollmentResponse\022E\n",
+      "\010deRegist\022\033.texaspoker.DeRegistRequest\032\034" +
+      ".texaspoker.DeRegistResponse\022Q\n\014getOnePh" +
+      "rase\022\037.texaspoker.GetOnePhraseRequest\032 ." +
+      "texaspoker.GetOnePhraseResponse\022c\n\022recei" +
+      "veCurrentTime\022%.texaspoker.ReceiveCurren" +
+      "tTimeRequest\032&.texaspoker.ReceiveCurrent" +
+      "TimeResponse\022N\n\013verifyVoice\022\036.texaspoker" +
+      ".VerifyVoiceRequest\032\037.texaspoker.VerifyV" +
+      "oiceResponse\022T\n\rdeVerifyVoice\022 .texaspok" +
+      "er.DeVerifyVoiceRequest\032!.texaspoker.DeV",
+      "erifyVoiceResponse\022N\n\013createGroup\022\036.texa" +
+      "spoker.CreateGroupRequest\032\037.texaspoker.C" +
+      "reateGroupResponse\022N\n\013deleteGroup\022\036.texa" +
+      "spoker.DeleteGroupRequest\032\037.texaspoker.D" +
+      "eleteGroupResponse\022W\n\016getVerifyCount\022!.t" +
+      "exaspoker.GetVerifyCountRequest\032\".texasp" +
+      "oker.GetVerifyCountResponse\022o\n\026verificat" +
+      "ionVoicePrint\022).texaspoker.VerificationV" +
+      "oicePrintRequest\032*.texaspoker.Verificati" +
+      "onVoicePrintResponseB7\n\025com.texaspoker.m",
+      "omentB\033TexasPokerVoicePrintService\210\001\001"
     };
     com.google.protobuf.Descriptors.FileDescriptor.InternalDescriptorAssigner assigner =
         new com.google.protobuf.Descriptors.FileDescriptor.    InternalDescriptorAssigner() {
@@ -12963,7 +12778,7 @@ public final class TexasPokerVoicePrintService {
     internal_static_texaspoker_CreateVoiceEnrollmentRequest_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_texaspoker_CreateVoiceEnrollmentRequest_descriptor,
-        new java.lang.String[] { "Uuid", "Phrase", "FilePath", });
+        new java.lang.String[] { "Uuid", "Phrase", "File", });
     internal_static_texaspoker_CreateVoiceEnrollmentResponse_descriptor =
       getDescriptor().getMessageTypes().get(3);
     internal_static_texaspoker_CreateVoiceEnrollmentResponse_fieldAccessorTable = new
@@ -13011,7 +12826,7 @@ public final class TexasPokerVoicePrintService {
     internal_static_texaspoker_VerifyVoiceRequest_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_texaspoker_VerifyVoiceRequest_descriptor,
-        new java.lang.String[] { "Uuid", "Phrase", "FilePath", "CurrentTime", "Leagueid", "Clubid", "Roomid", });
+        new java.lang.String[] { "Uuid", "Phrase", "File", "CurrentTime", "Leagueid", "Clubid", "Roomid", });
     internal_static_texaspoker_VerifyVoiceResponse_descriptor =
       getDescriptor().getMessageTypes().get(11);
     internal_static_texaspoker_VerifyVoiceResponse_fieldAccessorTable = new
