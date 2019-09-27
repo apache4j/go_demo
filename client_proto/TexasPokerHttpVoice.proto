@@ -41,15 +41,21 @@ message SCCancelRegisterVoiceRsp{
 
 //验证协议
 message CSUploadVoice{
-    required int64 uuid = 1 ;
-    optional bytes voiceData = 2  ;                 //声音数据
-    optional string sWord = 3;                            //验证单词 
-    optional int64  lRoomID = 4;
+
+	required int64 uuid = 1 ;
+	optional string phrase = 2 ;//用户验证的短语文本
+	optional bytes file = 3 ;//语音文件路径
+	optional int64 currentTime = 4;//当前时间戳
+	optional int64 leagueid = 5;//联盟id
+	optional int64 clubid = 6;//俱乐部id
+    optional int64 roomid = 7;//房间id
+
 };
 
 message SCUploadVoiceRsp{
-    required ERROR_CODE_TYPE eErrCode=1;
-    optional int32 iErrorTimes= 2 ;                            //错误次数
+
+	required ERROR_CODE_TYPE eErrCode = 1;
+	optional int32 count = 2;//验证失败提示还可以验证几次
 };
 
 
