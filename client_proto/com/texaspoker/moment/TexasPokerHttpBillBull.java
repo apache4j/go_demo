@@ -5292,6 +5292,23 @@ public final class TexasPokerHttpBillBull {
      */
     com.google.protobuf.ByteString
         getSClubNameBytes();
+
+    /**
+     * <code>optional int64 lWinStacks = 6;</code>
+     *
+     * <pre>
+     * 玩家本局赢的筹码
+     * </pre>
+     */
+    boolean hasLWinStacks();
+    /**
+     * <code>optional int64 lWinStacks = 6;</code>
+     *
+     * <pre>
+     * 玩家本局赢的筹码
+     * </pre>
+     */
+    long getLWinStacks();
   }
   /**
    * Protobuf type {@code texaspoker.UserBullBillInfoNet}
@@ -5373,6 +5390,11 @@ public final class TexasPokerHttpBillBull {
               com.google.protobuf.ByteString bs = input.readBytes();
               bitField0_ |= 0x00000010;
               sClubName_ = bs;
+              break;
+            }
+            case 48: {
+              bitField0_ |= 0x00000020;
+              lWinStacks_ = input.readInt64();
               break;
             }
           }
@@ -5561,12 +5583,36 @@ public final class TexasPokerHttpBillBull {
       }
     }
 
+    public static final int LWINSTACKS_FIELD_NUMBER = 6;
+    private long lWinStacks_;
+    /**
+     * <code>optional int64 lWinStacks = 6;</code>
+     *
+     * <pre>
+     * 玩家本局赢的筹码
+     * </pre>
+     */
+    public boolean hasLWinStacks() {
+      return ((bitField0_ & 0x00000020) == 0x00000020);
+    }
+    /**
+     * <code>optional int64 lWinStacks = 6;</code>
+     *
+     * <pre>
+     * 玩家本局赢的筹码
+     * </pre>
+     */
+    public long getLWinStacks() {
+      return lWinStacks_;
+    }
+
     private void initFields() {
       uuid_ = 0L;
       lTotalBuyStacks_ = 0L;
       lRemainBuyStacks_ = 0L;
       lClubId_ = 0L;
       sClubName_ = "";
+      lWinStacks_ = 0L;
     }
     private byte memoizedIsInitialized = -1;
     public final boolean isInitialized() {
@@ -5600,6 +5646,9 @@ public final class TexasPokerHttpBillBull {
       if (((bitField0_ & 0x00000010) == 0x00000010)) {
         output.writeBytes(5, getSClubNameBytes());
       }
+      if (((bitField0_ & 0x00000020) == 0x00000020)) {
+        output.writeInt64(6, lWinStacks_);
+      }
       getUnknownFields().writeTo(output);
     }
 
@@ -5628,6 +5677,10 @@ public final class TexasPokerHttpBillBull {
       if (((bitField0_ & 0x00000010) == 0x00000010)) {
         size += com.google.protobuf.CodedOutputStream
           .computeBytesSize(5, getSClubNameBytes());
+      }
+      if (((bitField0_ & 0x00000020) == 0x00000020)) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeInt64Size(6, lWinStacks_);
       }
       size += getUnknownFields().getSerializedSize();
       memoizedSerializedSize = size;
@@ -5760,6 +5813,8 @@ public final class TexasPokerHttpBillBull {
         bitField0_ = (bitField0_ & ~0x00000008);
         sClubName_ = "";
         bitField0_ = (bitField0_ & ~0x00000010);
+        lWinStacks_ = 0L;
+        bitField0_ = (bitField0_ & ~0x00000020);
         return this;
       }
 
@@ -5808,6 +5863,10 @@ public final class TexasPokerHttpBillBull {
           to_bitField0_ |= 0x00000010;
         }
         result.sClubName_ = sClubName_;
+        if (((from_bitField0_ & 0x00000020) == 0x00000020)) {
+          to_bitField0_ |= 0x00000020;
+        }
+        result.lWinStacks_ = lWinStacks_;
         result.bitField0_ = to_bitField0_;
         onBuilt();
         return result;
@@ -5840,6 +5899,9 @@ public final class TexasPokerHttpBillBull {
           bitField0_ |= 0x00000010;
           sClubName_ = other.sClubName_;
           onChanged();
+        }
+        if (other.hasLWinStacks()) {
+          setLWinStacks(other.getLWinStacks());
         }
         this.mergeUnknownFields(other.getUnknownFields());
         return this;
@@ -6160,6 +6222,54 @@ public final class TexasPokerHttpBillBull {
   }
   bitField0_ |= 0x00000010;
         sClubName_ = value;
+        onChanged();
+        return this;
+      }
+
+      private long lWinStacks_ ;
+      /**
+       * <code>optional int64 lWinStacks = 6;</code>
+       *
+       * <pre>
+       * 玩家本局赢的筹码
+       * </pre>
+       */
+      public boolean hasLWinStacks() {
+        return ((bitField0_ & 0x00000020) == 0x00000020);
+      }
+      /**
+       * <code>optional int64 lWinStacks = 6;</code>
+       *
+       * <pre>
+       * 玩家本局赢的筹码
+       * </pre>
+       */
+      public long getLWinStacks() {
+        return lWinStacks_;
+      }
+      /**
+       * <code>optional int64 lWinStacks = 6;</code>
+       *
+       * <pre>
+       * 玩家本局赢的筹码
+       * </pre>
+       */
+      public Builder setLWinStacks(long value) {
+        bitField0_ |= 0x00000020;
+        lWinStacks_ = value;
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>optional int64 lWinStacks = 6;</code>
+       *
+       * <pre>
+       * 玩家本局赢的筹码
+       * </pre>
+       */
+      public Builder clearLWinStacks() {
+        bitField0_ = (bitField0_ & ~0x00000020);
+        lWinStacks_ = 0L;
         onChanged();
         return this;
       }
@@ -16624,49 +16734,50 @@ public final class TexasPokerHttpBillBull {
       "\001(\t\022\024\n\014sFromClubUrl\030\004 \001(\t\022\034\n\024sFromClubCr" +
       "eatorName\030\005 \001(\t\022 \n\030lFromClubCreatorNameU" +
       "uid\030\006 \001(\003\022\020\n\010sBillUrl\030\007 \001(\t\022\025\n\rsBillShar" +
-      "eUrl\030\010 \001(\t\"z\n\023UserBullBillInfoNet\022\014\n\004uui" +
-      "d\030\001 \002(\003\022\027\n\017lTotalBuyStacks\030\002 \001(\003\022\030\n\020lRem" +
-      "ainBuyStacks\030\003 \001(\003\022\017\n\007lClubId\030\004 \001(\003\022\021\n\ts" +
-      "ClubName\030\005 \001(\t\"j\n\024ShareBullBillInfoNet\022>" +
-      "\n\025stBullBillBaseInfoNet\030\001 \002(\0132\037.texaspok" +
-      "er.BullBillBaseInfoNet\022\022\n\nlShareUuid\030\002 \001",
-      "(\003\":\n\031CSGetBullBillInfoByRoomID\022\014\n\004uuid\030" +
-      "\001 \002(\003\022\017\n\007lRoomID\030\002 \001(\003\"\274\002\n\034SCGetBullBill" +
-      "InfoByRoomIDRsp\022-\n\010eErrCode\030\001 \002(\0162\033.texa" +
-      "spoker.ERROR_CODE_TYPE\022>\n\025stBullBillBase" +
-      "InfoNet\030\002 \001(\0132\037.texaspoker.BullBillBaseI" +
-      "nfoNet\022+\n\006vPlays\030\003 \003(\0132\033.texaspoker.User" +
-      "BaseInfoNet\0224\n\017vStandBysOnline\030\004 \003(\0132\033.t" +
-      "exaspoker.UserBaseInfoNet\0225\n\020vStandBysOf" +
-      "fline\030\005 \003(\0132\033.texaspoker.UserBaseInfoNet" +
-      "\022\023\n\013lGameRoomID\030\006 \001(\003\"1\n\020CSRemoveBullBil",
-      "l\022\017\n\007lBillID\030\001 \002(\003\022\014\n\004uuid\030\002 \002(\003\"U\n\023SCRe" +
-      "moveBullBillRsp\022-\n\010eErrCode\030\001 \002(\0162\033.texa" +
-      "spoker.ERROR_CODE_TYPE\022\017\n\007lBillID\030\002 \001(\003\"" +
-      "k\n\022CSGetBullBillInfos\022\014\n\004uuid\030\001 \002(\003\022\017\n\007l" +
-      "ClubId\030\002 \001(\003\022\023\n\013lNewestTime\030\003 \001(\003\022\014\n\004iNu" +
-      "m\030\004 \001(\005\022\023\n\013sTimeZoneId\030\005 \002(\t\"\205\002\n\025SCGetBu" +
-      "llBillInfosRsp\022-\n\010eErrCode\030\001 \002(\0162\033.texas" +
-      "poker.ERROR_CODE_TYPE\022\017\n\007lClubId\030\002 \001(\003\022\014" +
-      "\n\004iNum\030\003 \001(\005\022=\n\024vBullBillBaseInfoNet\030\004 \003" +
-      "(\0132\037.texaspoker.BullBillBaseInfoNet\022\023\n\013l",
-      "NewestTime\030\005 \001(\003\022J\n\033stUserStatisticsInfo" +
-      "NetBull\030\006 \003(\0132%.texaspoker.UserStatistic" +
-      "sInfoNetBull\"N\n\031CSGetBullBillInfoByBillI" +
-      "D\022\014\n\004uuid\030\001 \002(\003\022\017\n\007lBillID\030\002 \002(\003\022\022\n\niSha" +
-      "reFlag\030\003 \001(\005\"\272\001\n\034SCGetBullBillInfoByBill" +
-      "IDRsp\022-\n\010eErrCode\030\001 \002(\0162\033.texaspoker.ERR" +
-      "OR_CODE_TYPE\022>\n\025stBullBillBaseInfoNet\030\002 " +
-      "\001(\0132\037.texaspoker.BullBillBaseInfoNet\022\022\n\n" +
-      "iShareFlag\030\003 \001(\005\022\027\n\017sHandHistroyUrl\030\004 \001(" +
-      "\t\"R\n CSGetPokerBullHandResultByHandID\022\014\n",
-      "\004uuid\030\001 \002(\003\022\017\n\007lBillID\030\002 \002(\003\022\017\n\007lHandID\030" +
-      "\003 \002(\003\"\245\001\n#SCGetPokerBullHandResultByHand" +
-      "IDRsp\022-\n\010eErrCode\030\001 \002(\0162\033.texaspoker.ERR" +
-      "OR_CODE_TYPE\022\017\n\007lBillID\030\002 \002(\003\022>\n\025stPoker" +
-      "BullHandResult\030\003 \001(\0132\037.texaspoker.PokerB" +
-      "ullHandResultB/\n\025com.texaspoker.momentB\026" +
-      "TexasPokerHttpBillBull"
+      "eUrl\030\010 \001(\t\"\216\001\n\023UserBullBillInfoNet\022\014\n\004uu" +
+      "id\030\001 \002(\003\022\027\n\017lTotalBuyStacks\030\002 \001(\003\022\030\n\020lRe" +
+      "mainBuyStacks\030\003 \001(\003\022\017\n\007lClubId\030\004 \001(\003\022\021\n\t" +
+      "sClubName\030\005 \001(\t\022\022\n\nlWinStacks\030\006 \001(\003\"j\n\024S" +
+      "hareBullBillInfoNet\022>\n\025stBullBillBaseInf" +
+      "oNet\030\001 \002(\0132\037.texaspoker.BullBillBaseInfo",
+      "Net\022\022\n\nlShareUuid\030\002 \001(\003\":\n\031CSGetBullBill" +
+      "InfoByRoomID\022\014\n\004uuid\030\001 \002(\003\022\017\n\007lRoomID\030\002 " +
+      "\001(\003\"\274\002\n\034SCGetBullBillInfoByRoomIDRsp\022-\n\010" +
+      "eErrCode\030\001 \002(\0162\033.texaspoker.ERROR_CODE_T" +
+      "YPE\022>\n\025stBullBillBaseInfoNet\030\002 \001(\0132\037.tex" +
+      "aspoker.BullBillBaseInfoNet\022+\n\006vPlays\030\003 " +
+      "\003(\0132\033.texaspoker.UserBaseInfoNet\0224\n\017vSta" +
+      "ndBysOnline\030\004 \003(\0132\033.texaspoker.UserBaseI" +
+      "nfoNet\0225\n\020vStandBysOffline\030\005 \003(\0132\033.texas" +
+      "poker.UserBaseInfoNet\022\023\n\013lGameRoomID\030\006 \001",
+      "(\003\"1\n\020CSRemoveBullBill\022\017\n\007lBillID\030\001 \002(\003\022" +
+      "\014\n\004uuid\030\002 \002(\003\"U\n\023SCRemoveBullBillRsp\022-\n\010" +
+      "eErrCode\030\001 \002(\0162\033.texaspoker.ERROR_CODE_T" +
+      "YPE\022\017\n\007lBillID\030\002 \001(\003\"k\n\022CSGetBullBillInf" +
+      "os\022\014\n\004uuid\030\001 \002(\003\022\017\n\007lClubId\030\002 \001(\003\022\023\n\013lNe" +
+      "westTime\030\003 \001(\003\022\014\n\004iNum\030\004 \001(\005\022\023\n\013sTimeZon" +
+      "eId\030\005 \002(\t\"\205\002\n\025SCGetBullBillInfosRsp\022-\n\010e" +
+      "ErrCode\030\001 \002(\0162\033.texaspoker.ERROR_CODE_TY" +
+      "PE\022\017\n\007lClubId\030\002 \001(\003\022\014\n\004iNum\030\003 \001(\005\022=\n\024vBu" +
+      "llBillBaseInfoNet\030\004 \003(\0132\037.texaspoker.Bul",
+      "lBillBaseInfoNet\022\023\n\013lNewestTime\030\005 \001(\003\022J\n" +
+      "\033stUserStatisticsInfoNetBull\030\006 \003(\0132%.tex" +
+      "aspoker.UserStatisticsInfoNetBull\"N\n\031CSG" +
+      "etBullBillInfoByBillID\022\014\n\004uuid\030\001 \002(\003\022\017\n\007" +
+      "lBillID\030\002 \002(\003\022\022\n\niShareFlag\030\003 \001(\005\"\272\001\n\034SC" +
+      "GetBullBillInfoByBillIDRsp\022-\n\010eErrCode\030\001" +
+      " \002(\0162\033.texaspoker.ERROR_CODE_TYPE\022>\n\025stB" +
+      "ullBillBaseInfoNet\030\002 \001(\0132\037.texaspoker.Bu" +
+      "llBillBaseInfoNet\022\022\n\niShareFlag\030\003 \001(\005\022\027\n" +
+      "\017sHandHistroyUrl\030\004 \001(\t\"R\n CSGetPokerBull",
+      "HandResultByHandID\022\014\n\004uuid\030\001 \002(\003\022\017\n\007lBil" +
+      "lID\030\002 \002(\003\022\017\n\007lHandID\030\003 \002(\003\"\245\001\n#SCGetPoke" +
+      "rBullHandResultByHandIDRsp\022-\n\010eErrCode\030\001" +
+      " \002(\0162\033.texaspoker.ERROR_CODE_TYPE\022\017\n\007lBi" +
+      "llID\030\002 \002(\003\022>\n\025stPokerBullHandResult\030\003 \001(" +
+      "\0132\037.texaspoker.PokerBullHandResultB/\n\025co" +
+      "m.texaspoker.momentB\026TexasPokerHttpBillB" +
+      "ull"
     };
     com.google.protobuf.Descriptors.FileDescriptor.InternalDescriptorAssigner assigner =
         new com.google.protobuf.Descriptors.FileDescriptor.    InternalDescriptorAssigner() {
@@ -16700,7 +16811,7 @@ public final class TexasPokerHttpBillBull {
     internal_static_texaspoker_UserBullBillInfoNet_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_texaspoker_UserBullBillInfoNet_descriptor,
-        new java.lang.String[] { "Uuid", "LTotalBuyStacks", "LRemainBuyStacks", "LClubId", "SClubName", });
+        new java.lang.String[] { "Uuid", "LTotalBuyStacks", "LRemainBuyStacks", "LClubId", "SClubName", "LWinStacks", });
     internal_static_texaspoker_ShareBullBillInfoNet_descriptor =
       getDescriptor().getMessageTypes().get(3);
     internal_static_texaspoker_ShareBullBillInfoNet_fieldAccessorTable = new

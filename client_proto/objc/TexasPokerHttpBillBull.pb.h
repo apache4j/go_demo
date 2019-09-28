@@ -1402,11 +1402,13 @@
   BOOL hasLTotalBuyStacks_:1;
   BOOL hasLRemainBuyStacks_:1;
   BOOL hasLClubId_:1;
+  BOOL hasLWinStacks_:1;
   BOOL hasSClubName_:1;
   SInt64 uuid;
   SInt64 lTotalBuyStacks;
   SInt64 lRemainBuyStacks;
   SInt64 lClubId;
+  SInt64 lWinStacks;
   NSString* sClubName;
 }
 - (BOOL) hasUuid;
@@ -1414,11 +1416,13 @@
 - (BOOL) hasLRemainBuyStacks;
 - (BOOL) hasLClubId;
 - (BOOL) hasSClubName;
+- (BOOL) hasLWinStacks;
 @property (readonly) SInt64 uuid;
 @property (readonly) SInt64 lTotalBuyStacks;
 @property (readonly) SInt64 lRemainBuyStacks;
 @property (readonly) SInt64 lClubId;
 @property (readonly, strong) NSString* sClubName;
+@property (readonly) SInt64 lWinStacks;
 
 + (UserBullBillInfoNet*) defaultInstance;
 - (UserBullBillInfoNet*) defaultInstance;
@@ -1479,6 +1483,11 @@
 - (NSString*) sClubName;
 - (UserBullBillInfoNetBuilder*) setSClubName:(NSString*) value;
 - (UserBullBillInfoNetBuilder*) clearSClubName;
+
+- (BOOL) hasLWinStacks;
+- (SInt64) lWinStacks;
+- (UserBullBillInfoNetBuilder*) setLWinStacks:(SInt64) value;
+- (UserBullBillInfoNetBuilder*) clearLWinStacks;
 @end
 
 @interface ShareBullBillInfoNet : PBGeneratedMessage {

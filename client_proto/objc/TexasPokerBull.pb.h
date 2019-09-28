@@ -1853,6 +1853,7 @@ BOOL BULL_GAME_ACT_TYPEIsValidValue(BULL_GAME_ACT_TYPE value);
   BOOL hasIDelayDuration_:1;
   BOOL hasLActionMultiple_:1;
   BOOL hasBLastVictoryMultiple_:1;
+  BOOL hasISitDownDiff_:1;
   BOOL hasBGameRoleDealer_:1;
   BOOL hasBBuyin_:1;
   BOOL hasLBuyinStacks_:1;
@@ -1880,6 +1881,7 @@ BOOL BULL_GAME_ACT_TYPEIsValidValue(BULL_GAME_ACT_TYPE value);
   SInt64 iDelayDuration;
   SInt64 lActionMultiple;
   SInt64 bLastVictoryMultiple;
+  SInt64 iSitDownDiff;
   SInt32 bGameRoleDealer;
   SInt32 bBuyin;
   SInt32 lBuyinStacks;
@@ -1927,6 +1929,7 @@ BOOL BULL_GAME_ACT_TYPEIsValidValue(BULL_GAME_ACT_TYPE value);
 - (BOOL) hasBLastPushBet;
 - (BOOL) hasBLastVictoryMultiple;
 - (BOOL) hasBCurrentHighestDealerFail;
+- (BOOL) hasISitDownDiff;
 @property (readonly, strong) UserBaseInfoNet* stUserInfo;
 @property (readonly, strong) PBArray * vCards;
 @property (readonly, strong) BullScoreInfo* stBullScoreInfo;
@@ -1956,6 +1959,7 @@ BOOL BULL_GAME_ACT_TYPEIsValidValue(BULL_GAME_ACT_TYPE value);
 @property (readonly) SInt32 bLastPushBet;
 @property (readonly) SInt64 bLastVictoryMultiple;
 @property (readonly) SInt32 bCurrentHighestDealerFail;
+@property (readonly) SInt64 iSitDownDiff;
 - (SInt32)vCardsAtIndex:(NSUInteger)index;
 - (SInt32)vInPlacingCardsAtIndex:(NSUInteger)index;
 
@@ -2146,6 +2150,11 @@ BOOL BULL_GAME_ACT_TYPEIsValidValue(BULL_GAME_ACT_TYPE value);
 - (SInt32) bCurrentHighestDealerFail;
 - (BullUserGameInfoNetBuilder*) setBCurrentHighestDealerFail:(SInt32) value;
 - (BullUserGameInfoNetBuilder*) clearBCurrentHighestDealerFail;
+
+- (BOOL) hasISitDownDiff;
+- (SInt64) iSitDownDiff;
+- (BullUserGameInfoNetBuilder*) setISitDownDiff:(SInt64) value;
+- (BullUserGameInfoNetBuilder*) clearISitDownDiff;
 @end
 
 @interface CSStartQuickBullGameRoom : PBGeneratedMessage {
