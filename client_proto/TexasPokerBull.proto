@@ -149,6 +149,7 @@ message BullUserGameInfoNet {
     optional int32 bLastPushBet = 27;                       // 上一局是否操作推注,默认0不是
     optional int64 bLastVictoryMultiple = 28;               // 上一局赢的筹码数
     optional int32 bCurrentHighestDealerFail = 29;          // 是否当前手以最高倍数抢庄失败,默认0不是
+    optional int64 iSitDownDiff = 30;                       // 买入坐下差额
 
 };
 

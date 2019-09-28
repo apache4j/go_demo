@@ -153,6 +153,7 @@ message SitDownToBullBillRequest{
     optional GAME_ROOM_TYPE eGameType=4;                 //房间类型
     optional string sRoomName=5;
     optional string msgKey = 6 ;                         //消息id 游戏服传入
+    optional int64 sitDownDiff = 7;                   // 本次坐下和上次站起之间的差额
 };
 message SitDownToBullBillResponse{
     required ERROR_CODE_TYPE eErrorCode = 1;             //错误码
