@@ -1527,6 +1527,20 @@ message UpdateUserLimtTokenCMSResponse{
      required int32 iErrorCode = 1;                                          //成功码   
 }
 
+//获取在桌玩家信息
+message GetGameRoomInTablePlayerInfoRequest {
+    required int64 lUuid = 1;
+    required int64 lClubid =2;
+    required int64 lRoomId = 3;
+    optional CMS_GAME_ROOM_TYPE gameType = 4;  //对应房间类型
+
+}
+
+message GetGameRoomInTablePlayerInfoResponse {
+    required int32 iErrCode = 1;
+    repeated int64 uuids = 2;
+}
+
 
 service CMSService {
     rpc removeClubUser(RemoveClubUserRequest) returns (RemoveClubUserResponse);
@@ -1620,6 +1634,8 @@ service CMSService {
     
     //用户Token限制
     rpc updateUserLimtToken(UpdateUserLimtTokenCMSRequest) returns(UpdateUserLimtTokenCMSResponse);
+    rpc getGameRoomInTablePlayerInfo(GetGameRoomInTablePlayerInfoRequest) returns(GetGameRoomInTablePlayerInfoResponse);
+
 }
 
 option java_generic_services = true;
