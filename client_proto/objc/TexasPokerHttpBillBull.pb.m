@@ -1708,6 +1708,7 @@ static BullBillBaseInfoNet* defaultBullBillBaseInfoNetInstance = nil;
 @property SInt64 lRemainBuyStacks;
 @property SInt64 lClubId;
 @property (strong) NSString* sClubName;
+@property SInt64 lWinStacks;
 @end
 
 @implementation UserBullBillInfoNet
@@ -1747,6 +1748,13 @@ static BullBillBaseInfoNet* defaultBullBillBaseInfoNetInstance = nil;
   hasSClubName_ = !!value_;
 }
 @synthesize sClubName;
+- (BOOL) hasLWinStacks {
+  return !!hasLWinStacks_;
+}
+- (void) setHasLWinStacks:(BOOL) value_ {
+  hasLWinStacks_ = !!value_;
+}
+@synthesize lWinStacks;
 - (id) init {
   if ((self = [super init])) {
     self.uuid = 0L;
@@ -1754,6 +1762,7 @@ static BullBillBaseInfoNet* defaultBullBillBaseInfoNetInstance = nil;
     self.lRemainBuyStacks = 0L;
     self.lClubId = 0L;
     self.sClubName = @"";
+    self.lWinStacks = 0L;
   }
   return self;
 }
@@ -1791,6 +1800,9 @@ static UserBullBillInfoNet* defaultUserBullBillInfoNetInstance = nil;
   if (self.hasSClubName) {
     [output writeString:5 value:self.sClubName];
   }
+  if (self.hasLWinStacks) {
+    [output writeInt64:6 value:self.lWinStacks];
+  }
   [self.unknownFields writeToCodedOutputStream:output];
 }
 - (SInt32) serializedSize {
@@ -1814,6 +1826,9 @@ static UserBullBillInfoNet* defaultUserBullBillInfoNetInstance = nil;
   }
   if (self.hasSClubName) {
     size_ += computeStringSize(5, self.sClubName);
+  }
+  if (self.hasLWinStacks) {
+    size_ += computeInt64Size(6, self.lWinStacks);
   }
   size_ += self.unknownFields.serializedSize;
   memoizedSerializedSize = size_;
@@ -1865,6 +1880,9 @@ static UserBullBillInfoNet* defaultUserBullBillInfoNetInstance = nil;
   if (self.hasSClubName) {
     [output appendFormat:@"%@%@: %@\n", indent, @"sClubName", self.sClubName];
   }
+  if (self.hasLWinStacks) {
+    [output appendFormat:@"%@%@: %@\n", indent, @"lWinStacks", [NSNumber numberWithLongLong:self.lWinStacks]];
+  }
   [self.unknownFields writeDescriptionTo:output withIndent:indent];
 }
 - (BOOL) isEqual:(id)other {
@@ -1886,6 +1904,8 @@ static UserBullBillInfoNet* defaultUserBullBillInfoNetInstance = nil;
       (!self.hasLClubId || self.lClubId == otherMessage.lClubId) &&
       self.hasSClubName == otherMessage.hasSClubName &&
       (!self.hasSClubName || [self.sClubName isEqual:otherMessage.sClubName]) &&
+      self.hasLWinStacks == otherMessage.hasLWinStacks &&
+      (!self.hasLWinStacks || self.lWinStacks == otherMessage.lWinStacks) &&
       (self.unknownFields == otherMessage.unknownFields || (self.unknownFields != nil && [self.unknownFields isEqual:otherMessage.unknownFields]));
 }
 - (NSUInteger) hash {
@@ -1904,6 +1924,9 @@ static UserBullBillInfoNet* defaultUserBullBillInfoNetInstance = nil;
   }
   if (self.hasSClubName) {
     hashCode = hashCode * 31 + [self.sClubName hash];
+  }
+  if (self.hasLWinStacks) {
+    hashCode = hashCode * 31 + [[NSNumber numberWithLongLong:self.lWinStacks] hash];
   }
   hashCode = hashCode * 31 + [self.unknownFields hash];
   return hashCode;
@@ -1963,6 +1986,9 @@ static UserBullBillInfoNet* defaultUserBullBillInfoNetInstance = nil;
   if (other.hasSClubName) {
     [self setSClubName:other.sClubName];
   }
+  if (other.hasLWinStacks) {
+    [self setLWinStacks:other.lWinStacks];
+  }
   [self mergeUnknownFields:other.unknownFields];
   return self;
 }
@@ -2002,6 +2028,10 @@ static UserBullBillInfoNet* defaultUserBullBillInfoNetInstance = nil;
       }
       case 42: {
         [self setSClubName:[input readString]];
+        break;
+      }
+      case 48: {
+        [self setLWinStacks:[input readInt64]];
         break;
       }
     }
@@ -2085,6 +2115,22 @@ static UserBullBillInfoNet* defaultUserBullBillInfoNetInstance = nil;
 - (UserBullBillInfoNetBuilder*) clearSClubName {
   result.hasSClubName = NO;
   result.sClubName = @"";
+  return self;
+}
+- (BOOL) hasLWinStacks {
+  return result.hasLWinStacks;
+}
+- (SInt64) lWinStacks {
+  return result.lWinStacks;
+}
+- (UserBullBillInfoNetBuilder*) setLWinStacks:(SInt64) value {
+  result.hasLWinStacks = YES;
+  result.lWinStacks = value;
+  return self;
+}
+- (UserBullBillInfoNetBuilder*) clearLWinStacks {
+  result.hasLWinStacks = NO;
+  result.lWinStacks = 0L;
   return self;
 }
 @end

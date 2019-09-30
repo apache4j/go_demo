@@ -50,6 +50,7 @@ message UserBullBillInfoNet {
     optional int64 lRemainBuyStacks = 3;                                                    // 玩家剩余记分牌
     optional int64 lClubId = 4;                                                             // 俱乐部 ID
     optional string sClubName = 5;                                                          // 俱乐部名称
+    optional int64 lWinStacks = 6;                                                          // 玩家本局赢的筹码
 };
 
 // 分享Bull账单信息

@@ -3740,6 +3740,7 @@ static PokerBullHandSaveInfo* defaultPokerBullHandSaveInfoInstance = nil;
 @property SInt32 bLastPushBet;
 @property SInt64 bLastVictoryMultiple;
 @property SInt32 bCurrentHighestDealerFail;
+@property SInt64 iSitDownDiff;
 @end
 
 @implementation BullUserGameInfoNet
@@ -3937,6 +3938,13 @@ static PokerBullHandSaveInfo* defaultPokerBullHandSaveInfoInstance = nil;
   hasBCurrentHighestDealerFail_ = !!value_;
 }
 @synthesize bCurrentHighestDealerFail;
+- (BOOL) hasISitDownDiff {
+  return !!hasISitDownDiff_;
+}
+- (void) setHasISitDownDiff:(BOOL) value_ {
+  hasISitDownDiff_ = !!value_;
+}
+@synthesize iSitDownDiff;
 - (id) init {
   if ((self = [super init])) {
     self.stUserInfo = [UserBaseInfoNet defaultInstance];
@@ -3966,6 +3974,7 @@ static PokerBullHandSaveInfo* defaultPokerBullHandSaveInfoInstance = nil;
     self.bLastPushBet = 0;
     self.bLastVictoryMultiple = 0L;
     self.bCurrentHighestDealerFail = 0;
+    self.iSitDownDiff = 0L;
   }
   return self;
 }
@@ -4107,6 +4116,9 @@ static BullUserGameInfoNet* defaultBullUserGameInfoNetInstance = nil;
   if (self.hasBCurrentHighestDealerFail) {
     [output writeInt32:29 value:self.bCurrentHighestDealerFail];
   }
+  if (self.hasISitDownDiff) {
+    [output writeInt64:30 value:self.iSitDownDiff];
+  }
   [self.unknownFields writeToCodedOutputStream:output];
 }
 - (SInt32) serializedSize {
@@ -4216,6 +4228,9 @@ static BullUserGameInfoNet* defaultBullUserGameInfoNetInstance = nil;
   }
   if (self.hasBCurrentHighestDealerFail) {
     size_ += computeInt32Size(29, self.bCurrentHighestDealerFail);
+  }
+  if (self.hasISitDownDiff) {
+    size_ += computeInt64Size(30, self.iSitDownDiff);
   }
   size_ += self.unknownFields.serializedSize;
   memoizedSerializedSize = size_;
@@ -4345,6 +4360,9 @@ static BullUserGameInfoNet* defaultBullUserGameInfoNetInstance = nil;
   if (self.hasBCurrentHighestDealerFail) {
     [output appendFormat:@"%@%@: %@\n", indent, @"bCurrentHighestDealerFail", [NSNumber numberWithInteger:self.bCurrentHighestDealerFail]];
   }
+  if (self.hasISitDownDiff) {
+    [output appendFormat:@"%@%@: %@\n", indent, @"iSitDownDiff", [NSNumber numberWithLongLong:self.iSitDownDiff]];
+  }
   [self.unknownFields writeDescriptionTo:output withIndent:indent];
 }
 - (BOOL) isEqual:(id)other {
@@ -4412,6 +4430,8 @@ static BullUserGameInfoNet* defaultBullUserGameInfoNetInstance = nil;
       (!self.hasBLastVictoryMultiple || self.bLastVictoryMultiple == otherMessage.bLastVictoryMultiple) &&
       self.hasBCurrentHighestDealerFail == otherMessage.hasBCurrentHighestDealerFail &&
       (!self.hasBCurrentHighestDealerFail || self.bCurrentHighestDealerFail == otherMessage.bCurrentHighestDealerFail) &&
+      self.hasISitDownDiff == otherMessage.hasISitDownDiff &&
+      (!self.hasISitDownDiff || self.iSitDownDiff == otherMessage.iSitDownDiff) &&
       (self.unknownFields == otherMessage.unknownFields || (self.unknownFields != nil && [self.unknownFields isEqual:otherMessage.unknownFields]));
 }
 - (NSUInteger) hash {
@@ -4502,6 +4522,9 @@ static BullUserGameInfoNet* defaultBullUserGameInfoNetInstance = nil;
   }
   if (self.hasBCurrentHighestDealerFail) {
     hashCode = hashCode * 31 + [[NSNumber numberWithInteger:self.bCurrentHighestDealerFail] hash];
+  }
+  if (self.hasISitDownDiff) {
+    hashCode = hashCode * 31 + [[NSNumber numberWithLongLong:self.iSitDownDiff] hash];
   }
   hashCode = hashCode * 31 + [self.unknownFields hash];
   return hashCode;
@@ -4640,6 +4663,9 @@ static BullUserGameInfoNet* defaultBullUserGameInfoNetInstance = nil;
   }
   if (other.hasBCurrentHighestDealerFail) {
     [self setBCurrentHighestDealerFail:other.bCurrentHighestDealerFail];
+  }
+  if (other.hasISitDownDiff) {
+    [self setISitDownDiff:other.iSitDownDiff];
   }
   [self mergeUnknownFields:other.unknownFields];
   return self;
@@ -4791,6 +4817,10 @@ static BullUserGameInfoNet* defaultBullUserGameInfoNetInstance = nil;
       }
       case 232: {
         [self setBCurrentHighestDealerFail:[input readInt32]];
+        break;
+      }
+      case 240: {
+        [self setISitDownDiff:[input readInt64]];
         break;
       }
     }
@@ -5304,6 +5334,22 @@ static BullUserGameInfoNet* defaultBullUserGameInfoNetInstance = nil;
 - (BullUserGameInfoNetBuilder*) clearBCurrentHighestDealerFail {
   result.hasBCurrentHighestDealerFail = NO;
   result.bCurrentHighestDealerFail = 0;
+  return self;
+}
+- (BOOL) hasISitDownDiff {
+  return result.hasISitDownDiff;
+}
+- (SInt64) iSitDownDiff {
+  return result.iSitDownDiff;
+}
+- (BullUserGameInfoNetBuilder*) setISitDownDiff:(SInt64) value {
+  result.hasISitDownDiff = YES;
+  result.iSitDownDiff = value;
+  return self;
+}
+- (BullUserGameInfoNetBuilder*) clearISitDownDiff {
+  result.hasISitDownDiff = NO;
+  result.iSitDownDiff = 0L;
   return self;
 }
 @end
