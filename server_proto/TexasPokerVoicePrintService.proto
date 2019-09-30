@@ -26,6 +26,7 @@ message CreateVoiceEnrollmentRequest{
 
 message CreateVoiceEnrollmentResponse{
 	required int32 vErrCode = 1;
+	optional string phrase = 2 ;//当错误码为2时返回下一个短语
 }
 
 //取消验证
