@@ -1884,6 +1884,32 @@ public final class TexasPokerVoicePrintService {
      * <code>required int32 vErrCode = 1;</code>
      */
     int getVErrCode();
+
+    /**
+     * <code>optional string phrase = 2;</code>
+     *
+     * <pre>
+     *当错误码为2时返回下一个短语
+     * </pre>
+     */
+    boolean hasPhrase();
+    /**
+     * <code>optional string phrase = 2;</code>
+     *
+     * <pre>
+     *当错误码为2时返回下一个短语
+     * </pre>
+     */
+    java.lang.String getPhrase();
+    /**
+     * <code>optional string phrase = 2;</code>
+     *
+     * <pre>
+     *当错误码为2时返回下一个短语
+     * </pre>
+     */
+    com.google.protobuf.ByteString
+        getPhraseBytes();
   }
   /**
    * Protobuf type {@code texaspoker.CreateVoiceEnrollmentResponse}
@@ -1942,6 +1968,12 @@ public final class TexasPokerVoicePrintService {
               vErrCode_ = input.readInt32();
               break;
             }
+            case 18: {
+              com.google.protobuf.ByteString bs = input.readBytes();
+              bitField0_ |= 0x00000002;
+              phrase_ = bs;
+              break;
+            }
           }
         }
       } catch (com.google.protobuf.InvalidProtocolBufferException e) {
@@ -1997,8 +2029,63 @@ public final class TexasPokerVoicePrintService {
       return vErrCode_;
     }
 
+    public static final int PHRASE_FIELD_NUMBER = 2;
+    private java.lang.Object phrase_;
+    /**
+     * <code>optional string phrase = 2;</code>
+     *
+     * <pre>
+     *当错误码为2时返回下一个短语
+     * </pre>
+     */
+    public boolean hasPhrase() {
+      return ((bitField0_ & 0x00000002) == 0x00000002);
+    }
+    /**
+     * <code>optional string phrase = 2;</code>
+     *
+     * <pre>
+     *当错误码为2时返回下一个短语
+     * </pre>
+     */
+    public java.lang.String getPhrase() {
+      java.lang.Object ref = phrase_;
+      if (ref instanceof java.lang.String) {
+        return (java.lang.String) ref;
+      } else {
+        com.google.protobuf.ByteString bs = 
+            (com.google.protobuf.ByteString) ref;
+        java.lang.String s = bs.toStringUtf8();
+        if (bs.isValidUtf8()) {
+          phrase_ = s;
+        }
+        return s;
+      }
+    }
+    /**
+     * <code>optional string phrase = 2;</code>
+     *
+     * <pre>
+     *当错误码为2时返回下一个短语
+     * </pre>
+     */
+    public com.google.protobuf.ByteString
+        getPhraseBytes() {
+      java.lang.Object ref = phrase_;
+      if (ref instanceof java.lang.String) {
+        com.google.protobuf.ByteString b = 
+            com.google.protobuf.ByteString.copyFromUtf8(
+                (java.lang.String) ref);
+        phrase_ = b;
+        return b;
+      } else {
+        return (com.google.protobuf.ByteString) ref;
+      }
+    }
+
     private void initFields() {
       vErrCode_ = 0;
+      phrase_ = "";
     }
     private byte memoizedIsInitialized = -1;
     public final boolean isInitialized() {
@@ -2020,6 +2107,9 @@ public final class TexasPokerVoicePrintService {
       if (((bitField0_ & 0x00000001) == 0x00000001)) {
         output.writeInt32(1, vErrCode_);
       }
+      if (((bitField0_ & 0x00000002) == 0x00000002)) {
+        output.writeBytes(2, getPhraseBytes());
+      }
       getUnknownFields().writeTo(output);
     }
 
@@ -2032,6 +2122,10 @@ public final class TexasPokerVoicePrintService {
       if (((bitField0_ & 0x00000001) == 0x00000001)) {
         size += com.google.protobuf.CodedOutputStream
           .computeInt32Size(1, vErrCode_);
+      }
+      if (((bitField0_ & 0x00000002) == 0x00000002)) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeBytesSize(2, getPhraseBytes());
       }
       size += getUnknownFields().getSerializedSize();
       memoizedSerializedSize = size;
@@ -2152,6 +2246,8 @@ public final class TexasPokerVoicePrintService {
         super.clear();
         vErrCode_ = 0;
         bitField0_ = (bitField0_ & ~0x00000001);
+        phrase_ = "";
+        bitField0_ = (bitField0_ & ~0x00000002);
         return this;
       }
 
@@ -2184,6 +2280,10 @@ public final class TexasPokerVoicePrintService {
           to_bitField0_ |= 0x00000001;
         }
         result.vErrCode_ = vErrCode_;
+        if (((from_bitField0_ & 0x00000002) == 0x00000002)) {
+          to_bitField0_ |= 0x00000002;
+        }
+        result.phrase_ = phrase_;
         result.bitField0_ = to_bitField0_;
         onBuilt();
         return result;
@@ -2202,6 +2302,11 @@ public final class TexasPokerVoicePrintService {
         if (other == com.texaspoker.moment.TexasPokerVoicePrintService.CreateVoiceEnrollmentResponse.getDefaultInstance()) return this;
         if (other.hasVErrCode()) {
           setVErrCode(other.getVErrCode());
+        }
+        if (other.hasPhrase()) {
+          bitField0_ |= 0x00000002;
+          phrase_ = other.phrase_;
+          onChanged();
         }
         this.mergeUnknownFields(other.getUnknownFields());
         return this;
@@ -2262,6 +2367,106 @@ public final class TexasPokerVoicePrintService {
       public Builder clearVErrCode() {
         bitField0_ = (bitField0_ & ~0x00000001);
         vErrCode_ = 0;
+        onChanged();
+        return this;
+      }
+
+      private java.lang.Object phrase_ = "";
+      /**
+       * <code>optional string phrase = 2;</code>
+       *
+       * <pre>
+       *当错误码为2时返回下一个短语
+       * </pre>
+       */
+      public boolean hasPhrase() {
+        return ((bitField0_ & 0x00000002) == 0x00000002);
+      }
+      /**
+       * <code>optional string phrase = 2;</code>
+       *
+       * <pre>
+       *当错误码为2时返回下一个短语
+       * </pre>
+       */
+      public java.lang.String getPhrase() {
+        java.lang.Object ref = phrase_;
+        if (!(ref instanceof java.lang.String)) {
+          com.google.protobuf.ByteString bs =
+              (com.google.protobuf.ByteString) ref;
+          java.lang.String s = bs.toStringUtf8();
+          if (bs.isValidUtf8()) {
+            phrase_ = s;
+          }
+          return s;
+        } else {
+          return (java.lang.String) ref;
+        }
+      }
+      /**
+       * <code>optional string phrase = 2;</code>
+       *
+       * <pre>
+       *当错误码为2时返回下一个短语
+       * </pre>
+       */
+      public com.google.protobuf.ByteString
+          getPhraseBytes() {
+        java.lang.Object ref = phrase_;
+        if (ref instanceof String) {
+          com.google.protobuf.ByteString b = 
+              com.google.protobuf.ByteString.copyFromUtf8(
+                  (java.lang.String) ref);
+          phrase_ = b;
+          return b;
+        } else {
+          return (com.google.protobuf.ByteString) ref;
+        }
+      }
+      /**
+       * <code>optional string phrase = 2;</code>
+       *
+       * <pre>
+       *当错误码为2时返回下一个短语
+       * </pre>
+       */
+      public Builder setPhrase(
+          java.lang.String value) {
+        if (value == null) {
+    throw new NullPointerException();
+  }
+  bitField0_ |= 0x00000002;
+        phrase_ = value;
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>optional string phrase = 2;</code>
+       *
+       * <pre>
+       *当错误码为2时返回下一个短语
+       * </pre>
+       */
+      public Builder clearPhrase() {
+        bitField0_ = (bitField0_ & ~0x00000002);
+        phrase_ = getDefaultInstance().getPhrase();
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>optional string phrase = 2;</code>
+       *
+       * <pre>
+       *当错误码为2时返回下一个短语
+       * </pre>
+       */
+      public Builder setPhraseBytes(
+          com.google.protobuf.ByteString value) {
+        if (value == null) {
+    throw new NullPointerException();
+  }
+  bitField0_ |= 0x00000002;
+        phrase_ = value;
         onChanged();
         return this;
       }
@@ -12874,62 +13079,62 @@ public final class TexasPokerVoicePrintService {
       "t\022\014\n\004uuid\030\001 \002(\003\"9\n\025GetAllPhrasesResponse" +
       "\022\020\n\010vErrCode\030\001 \002(\005\022\016\n\006phrase\030\002 \003(\t\"J\n\034Cr" +
       "eateVoiceEnrollmentRequest\022\014\n\004uuid\030\001 \002(\003" +
-      "\022\016\n\006phrase\030\002 \001(\t\022\014\n\004file\030\003 \001(\014\"1\n\035Create" +
+      "\022\016\n\006phrase\030\002 \001(\t\022\014\n\004file\030\003 \001(\014\"A\n\035Create" +
       "VoiceEnrollmentResponse\022\020\n\010vErrCode\030\001 \002(" +
-      "\005\"\037\n\017DeRegistRequest\022\014\n\004uuid\030\001 \002(\003\"$\n\020De" +
-      "RegistResponse\022\020\n\010vErrCode\030\001 \002(\005\"#\n\023GetO",
-      "nePhraseRequest\022\014\n\004uuid\030\001 \002(\003\"8\n\024GetOneP" +
-      "hraseResponse\022\020\n\010vErrCode\030\001 \002(\005\022\016\n\006phras" +
-      "e\030\002 \001(\t\"\224\001\n\031ReceiveCurrentTimeRequest\022\014\n" +
-      "\004uuid\030\001 \002(\003\022\023\n\013currentTime\030\002 \001(\003\022\016\n\006room" +
-      "id\030\003 \002(\003\022\021\n\ttimeTaken\030\004 \002(\005\0221\n\reGameRoom" +
-      "Type\030\005 \001(\0162\032.texaspoker.GAME_ROOM_TYPE\"." +
-      "\n\032ReceiveCurrentTimeResponse\022\020\n\010vErrCode" +
-      "\030\001 \002(\005\"\207\001\n\022VerifyVoiceRequest\022\014\n\004uuid\030\001 " +
-      "\002(\003\022\016\n\006phrase\030\002 \001(\t\022\014\n\004file\030\003 \001(\014\022\023\n\013cur" +
-      "rentTime\030\004 \001(\003\022\020\n\010leagueid\030\005 \001(\003\022\016\n\006club",
-      "id\030\006 \001(\003\022\016\n\006roomid\030\007 \001(\003\"6\n\023VerifyVoiceR" +
-      "esponse\022\020\n\010vErrCode\030\001 \002(\005\022\r\n\005count\030\002 \001(\005" +
-      "\"$\n\024DeVerifyVoiceRequest\022\014\n\004uuid\030\001 \002(\003\")" +
-      "\n\025DeVerifyVoiceResponse\022\020\n\010vErrCode\030\001 \002(" +
-      "\005\"$\n\022CreateGroupRequest\022\016\n\006roomId\030\001 \002(\003\"" +
-      "\'\n\023CreateGroupResponse\022\020\n\010vErrCode\030\001 \002(\005" +
-      "\"$\n\022DeleteGroupRequest\022\016\n\006roomId\030\001 \002(\003\"\'" +
-      "\n\023DeleteGroupResponse\022\020\n\010vErrCode\030\001 \002(\005\"" +
-      "%\n\025GetVerifyCountRequest\022\014\n\004uuid\030\001 \002(\003\">" +
-      "\n\026GetVerifyCountResponse\022\020\n\010vErrCode\030\001 \002",
-      "(\005\022\022\n\ntotalCount\030\002 \002(\005\"w\n\035VerificationVo" +
-      "icePrintRequest\022\016\n\006roomid\030\001 \002(\003\022\020\n\010fromU" +
-      "uid\030\002 \002(\003\022\016\n\006toUuid\030\003 \002(\003\022\016\n\006clubid\030\004 \002(" +
-      "\003\022\024\n\014roomTypeCode\030\005 \002(\005\"2\n\036VerificationV" +
-      "oicePrintResponse\022\020\n\010vErrCode\030\001 \002(\0052\346\007\n\021" +
-      "VoicePrintService\022T\n\rgetAllPhrases\022 .tex" +
-      "aspoker.GetAllPhrasesRequest\032!.texaspoke" +
-      "r.GetAllPhrasesResponse\022l\n\025createVoiceEn" +
-      "rollment\022(.texaspoker.CreateVoiceEnrollm" +
-      "entRequest\032).texaspoker.CreateVoiceEnrol",
-      "lmentResponse\022E\n\010deRegist\022\033.texaspoker.D" +
-      "eRegistRequest\032\034.texaspoker.DeRegistResp" +
-      "onse\022Q\n\014getOnePhrase\022\037.texaspoker.GetOne" +
-      "PhraseRequest\032 .texaspoker.GetOnePhraseR" +
-      "esponse\022c\n\022receiveCurrentTime\022%.texaspok" +
-      "er.ReceiveCurrentTimeRequest\032&.texaspoke" +
-      "r.ReceiveCurrentTimeResponse\022N\n\013verifyVo" +
-      "ice\022\036.texaspoker.VerifyVoiceRequest\032\037.te" +
-      "xaspoker.VerifyVoiceResponse\022T\n\rdeVerify" +
-      "Voice\022 .texaspoker.DeVerifyVoiceRequest\032",
-      "!.texaspoker.DeVerifyVoiceResponse\022N\n\013cr" +
-      "eateGroup\022\036.texaspoker.CreateGroupReques" +
-      "t\032\037.texaspoker.CreateGroupResponse\022N\n\013de" +
-      "leteGroup\022\036.texaspoker.DeleteGroupReques" +
-      "t\032\037.texaspoker.DeleteGroupResponse\022W\n\016ge" +
-      "tVerifyCount\022!.texaspoker.GetVerifyCount" +
-      "Request\032\".texaspoker.GetVerifyCountRespo" +
-      "nse\022o\n\026verificationVoicePrint\022).texaspok" +
-      "er.VerificationVoicePrintRequest\032*.texas" +
-      "poker.VerificationVoicePrintResponseB7\n\025",
-      "com.texaspoker.momentB\033TexasPokerVoicePr" +
-      "intService\210\001\001"
+      "\005\022\016\n\006phrase\030\002 \001(\t\"\037\n\017DeRegistRequest\022\014\n\004" +
+      "uuid\030\001 \002(\003\"$\n\020DeRegistResponse\022\020\n\010vErrCo",
+      "de\030\001 \002(\005\"#\n\023GetOnePhraseRequest\022\014\n\004uuid\030" +
+      "\001 \002(\003\"8\n\024GetOnePhraseResponse\022\020\n\010vErrCod" +
+      "e\030\001 \002(\005\022\016\n\006phrase\030\002 \001(\t\"\224\001\n\031ReceiveCurre" +
+      "ntTimeRequest\022\014\n\004uuid\030\001 \002(\003\022\023\n\013currentTi" +
+      "me\030\002 \001(\003\022\016\n\006roomid\030\003 \002(\003\022\021\n\ttimeTaken\030\004 " +
+      "\002(\005\0221\n\reGameRoomType\030\005 \001(\0162\032.texaspoker." +
+      "GAME_ROOM_TYPE\".\n\032ReceiveCurrentTimeResp" +
+      "onse\022\020\n\010vErrCode\030\001 \002(\005\"\207\001\n\022VerifyVoiceRe" +
+      "quest\022\014\n\004uuid\030\001 \002(\003\022\016\n\006phrase\030\002 \001(\t\022\014\n\004f" +
+      "ile\030\003 \001(\014\022\023\n\013currentTime\030\004 \001(\003\022\020\n\010league",
+      "id\030\005 \001(\003\022\016\n\006clubid\030\006 \001(\003\022\016\n\006roomid\030\007 \001(\003" +
+      "\"6\n\023VerifyVoiceResponse\022\020\n\010vErrCode\030\001 \002(" +
+      "\005\022\r\n\005count\030\002 \001(\005\"$\n\024DeVerifyVoiceRequest" +
+      "\022\014\n\004uuid\030\001 \002(\003\")\n\025DeVerifyVoiceResponse\022" +
+      "\020\n\010vErrCode\030\001 \002(\005\"$\n\022CreateGroupRequest\022" +
+      "\016\n\006roomId\030\001 \002(\003\"\'\n\023CreateGroupResponse\022\020" +
+      "\n\010vErrCode\030\001 \002(\005\"$\n\022DeleteGroupRequest\022\016" +
+      "\n\006roomId\030\001 \002(\003\"\'\n\023DeleteGroupResponse\022\020\n" +
+      "\010vErrCode\030\001 \002(\005\"%\n\025GetVerifyCountRequest" +
+      "\022\014\n\004uuid\030\001 \002(\003\">\n\026GetVerifyCountResponse",
+      "\022\020\n\010vErrCode\030\001 \002(\005\022\022\n\ntotalCount\030\002 \002(\005\"w" +
+      "\n\035VerificationVoicePrintRequest\022\016\n\006roomi" +
+      "d\030\001 \002(\003\022\020\n\010fromUuid\030\002 \002(\003\022\016\n\006toUuid\030\003 \002(" +
+      "\003\022\016\n\006clubid\030\004 \002(\003\022\024\n\014roomTypeCode\030\005 \002(\005\"" +
+      "2\n\036VerificationVoicePrintResponse\022\020\n\010vEr" +
+      "rCode\030\001 \002(\0052\346\007\n\021VoicePrintService\022T\n\rget" +
+      "AllPhrases\022 .texaspoker.GetAllPhrasesReq" +
+      "uest\032!.texaspoker.GetAllPhrasesResponse\022" +
+      "l\n\025createVoiceEnrollment\022(.texaspoker.Cr" +
+      "eateVoiceEnrollmentRequest\032).texaspoker.",
+      "CreateVoiceEnrollmentResponse\022E\n\010deRegis" +
+      "t\022\033.texaspoker.DeRegistRequest\032\034.texaspo" +
+      "ker.DeRegistResponse\022Q\n\014getOnePhrase\022\037.t" +
+      "exaspoker.GetOnePhraseRequest\032 .texaspok" +
+      "er.GetOnePhraseResponse\022c\n\022receiveCurren" +
+      "tTime\022%.texaspoker.ReceiveCurrentTimeReq" +
+      "uest\032&.texaspoker.ReceiveCurrentTimeResp" +
+      "onse\022N\n\013verifyVoice\022\036.texaspoker.VerifyV" +
+      "oiceRequest\032\037.texaspoker.VerifyVoiceResp" +
+      "onse\022T\n\rdeVerifyVoice\022 .texaspoker.DeVer",
+      "ifyVoiceRequest\032!.texaspoker.DeVerifyVoi" +
+      "ceResponse\022N\n\013createGroup\022\036.texaspoker.C" +
+      "reateGroupRequest\032\037.texaspoker.CreateGro" +
+      "upResponse\022N\n\013deleteGroup\022\036.texaspoker.D" +
+      "eleteGroupRequest\032\037.texaspoker.DeleteGro" +
+      "upResponse\022W\n\016getVerifyCount\022!.texaspoke" +
+      "r.GetVerifyCountRequest\032\".texaspoker.Get" +
+      "VerifyCountResponse\022o\n\026verificationVoice" +
+      "Print\022).texaspoker.VerificationVoicePrin" +
+      "tRequest\032*.texaspoker.VerificationVoiceP",
+      "rintResponseB7\n\025com.texaspoker.momentB\033T" +
+      "exasPokerVoicePrintService\210\001\001"
     };
     com.google.protobuf.Descriptors.FileDescriptor.InternalDescriptorAssigner assigner =
         new com.google.protobuf.Descriptors.FileDescriptor.    InternalDescriptorAssigner() {
@@ -12967,7 +13172,7 @@ public final class TexasPokerVoicePrintService {
     internal_static_texaspoker_CreateVoiceEnrollmentResponse_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_texaspoker_CreateVoiceEnrollmentResponse_descriptor,
-        new java.lang.String[] { "VErrCode", });
+        new java.lang.String[] { "VErrCode", "Phrase", });
     internal_static_texaspoker_DeRegistRequest_descriptor =
       getDescriptor().getMessageTypes().get(4);
     internal_static_texaspoker_DeRegistRequest_fieldAccessorTable = new
