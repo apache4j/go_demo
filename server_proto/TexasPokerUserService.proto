@@ -129,6 +129,7 @@ message UserAddCoinRequest
 {
     required int64 uuid=1;                                  //俱乐部ID
     required int64 lCoin=2;                                 //添加的钻石
+    optional int32 iType =3 ;                               //0 无限制   1限制不能为负
 };
 
 message UserAddCoinResponse
