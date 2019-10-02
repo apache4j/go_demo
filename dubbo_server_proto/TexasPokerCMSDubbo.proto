@@ -107,6 +107,7 @@ message CMSNormalGameRoomBaseInfo{
     optional int32 bTwiceAnte = 18;                                                     //两倍ante
     optional int32 bStraightBig = 19;                                                   //是否顺子大
     optional int32 iStandbyPlayerCount = 20;                                            //等待玩家数量
+    optional int32 bVoice=21;                                         //是否声纹牌局,0不开启1开启
 };
 
 ////////////////////////////////////////////////////////////////////////////
