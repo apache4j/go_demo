@@ -232,6 +232,7 @@ BOOL ERROR_CODE_TYPEIsValidValue(ERROR_CODE_TYPE value) {
     case ERROR_CODE_TYPEErrorCodeTypeFacebookNotSupport:
     case ERROR_CODE_TYPEErrorCodeTypeUserVoiceLimit:
     case ERROR_CODE_TYPEErrorCodeTypeUserLoginTokenLimit:
+    case ERROR_CODE_TYPEErrorCodeTypeUserVoiceNeedOpen:
     case ERROR_CODE_TYPEErrorCodeTypeMiniGameInvalidUser:
     case ERROR_CODE_TYPEErrorCodeTypeMiniGameNoMoney:
     case ERROR_CODE_TYPEErrorCodeTypeMiniGameInvalidCmd:
