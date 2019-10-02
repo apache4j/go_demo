@@ -465,6 +465,7 @@ enum ERROR_CODE_TYPE{
     ERROR_CODE_TYPE_FACEBOOK_NOT_SUPPORT = 162;             //此功能暂不支持facebook用户
     ERROR_CODE_TYPE_USER_VOICE_LIMIT = 163;                 //声纹限制
     ERROR_CODE_TYPE_USER_LOGIN_TOKEN_LIMIT = 164;           //登录设备异常 请联系管理员操作
+    ERROR_CODE_TYPE_USER_VOICE_NEED_OPEN = 165;                 //声纹未开启
 
 
     ERROR_CODE_TYPE_MINI_GAME_INVALID_USER = 9001;          //非法用户
@@ -584,7 +585,7 @@ enum GAME_ROOM_TYPE{
     GAME_ROOM_SIX = 4;                            //6+牌局
     GAME_ROOM_OMAHA = 5;                          //奥马哈牌局
     GAME_ROOM_OMAHA_INSURANCE = 6;                //奥马哈保险
-    GAME_ROOM_MIXED = 7;                          //混合所有牌局类型，用于某些不应区分具体牌局类型的情况
+    GAME_ROOM_MIXED = 7;                          //混合所有牌局类型，用于某些不应区分具体牌局类型的情况 
     GAME_ROOM_MTT = 8;                            //MTT牌局
     GAME_ROOM_OFC = 9;                            //大菠萝(OFC)牌局
     GAME_ROOM_SHORT_DECK = 10;                    //短牌
