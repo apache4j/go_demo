@@ -572,15 +572,15 @@
 
 @interface SCUploadVoiceRsp : PBGeneratedMessage {
 @private
-  BOOL hasCount_:1;
+  BOOL hasINum_:1;
   BOOL hasEErrCode_:1;
-  SInt32 count;
+  SInt32 iNum;
   ERROR_CODE_TYPE eErrCode;
 }
 - (BOOL) hasEErrCode;
-- (BOOL) hasCount;
+- (BOOL) hasINum;
 @property (readonly) ERROR_CODE_TYPE eErrCode;
-@property (readonly) SInt32 count;
+@property (readonly) SInt32 iNum;
 
 + (SCUploadVoiceRsp*) defaultInstance;
 - (SCUploadVoiceRsp*) defaultInstance;
@@ -622,10 +622,10 @@
 - (SCUploadVoiceRspBuilder*) setEErrCode:(ERROR_CODE_TYPE) value;
 - (SCUploadVoiceRspBuilder*) clearEErrCode;
 
-- (BOOL) hasCount;
-- (SInt32) count;
-- (SCUploadVoiceRspBuilder*) setCount:(SInt32) value;
-- (SCUploadVoiceRspBuilder*) clearCount;
+- (BOOL) hasINum;
+- (SInt32) iNum;
+- (SCUploadVoiceRspBuilder*) setINum:(SInt32) value;
+- (SCUploadVoiceRspBuilder*) clearINum;
 @end
 
 @interface CSCancelUploadVoice : PBGeneratedMessage {

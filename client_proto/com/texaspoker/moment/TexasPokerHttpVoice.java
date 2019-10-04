@@ -4513,21 +4513,21 @@ public final class TexasPokerHttpVoice {
     com.texaspoker.moment.TexasPokerCommon.ERROR_CODE_TYPE getEErrCode();
 
     /**
-     * <code>optional int32 count = 2;</code>
+     * <code>optional int32 iNum = 2;</code>
      *
      * <pre>
      *验证失败提示还可以验证几次
      * </pre>
      */
-    boolean hasCount();
+    boolean hasINum();
     /**
-     * <code>optional int32 count = 2;</code>
+     * <code>optional int32 iNum = 2;</code>
      *
      * <pre>
      *验证失败提示还可以验证几次
      * </pre>
      */
-    int getCount();
+    int getINum();
   }
   /**
    * Protobuf type {@code texaspoker.SCUploadVoiceRsp}
@@ -4594,7 +4594,7 @@ public final class TexasPokerHttpVoice {
             }
             case 16: {
               bitField0_ |= 0x00000002;
-              count_ = input.readInt32();
+              iNum_ = input.readInt32();
               break;
             }
           }
@@ -4652,32 +4652,32 @@ public final class TexasPokerHttpVoice {
       return eErrCode_;
     }
 
-    public static final int COUNT_FIELD_NUMBER = 2;
-    private int count_;
+    public static final int INUM_FIELD_NUMBER = 2;
+    private int iNum_;
     /**
-     * <code>optional int32 count = 2;</code>
+     * <code>optional int32 iNum = 2;</code>
      *
      * <pre>
      *验证失败提示还可以验证几次
      * </pre>
      */
-    public boolean hasCount() {
+    public boolean hasINum() {
       return ((bitField0_ & 0x00000002) == 0x00000002);
     }
     /**
-     * <code>optional int32 count = 2;</code>
+     * <code>optional int32 iNum = 2;</code>
      *
      * <pre>
      *验证失败提示还可以验证几次
      * </pre>
      */
-    public int getCount() {
-      return count_;
+    public int getINum() {
+      return iNum_;
     }
 
     private void initFields() {
       eErrCode_ = com.texaspoker.moment.TexasPokerCommon.ERROR_CODE_TYPE.ERROR_CODE_TYPE_SUCCESS;
-      count_ = 0;
+      iNum_ = 0;
     }
     private byte memoizedIsInitialized = -1;
     public final boolean isInitialized() {
@@ -4700,7 +4700,7 @@ public final class TexasPokerHttpVoice {
         output.writeEnum(1, eErrCode_.getNumber());
       }
       if (((bitField0_ & 0x00000002) == 0x00000002)) {
-        output.writeInt32(2, count_);
+        output.writeInt32(2, iNum_);
       }
       getUnknownFields().writeTo(output);
     }
@@ -4717,7 +4717,7 @@ public final class TexasPokerHttpVoice {
       }
       if (((bitField0_ & 0x00000002) == 0x00000002)) {
         size += com.google.protobuf.CodedOutputStream
-          .computeInt32Size(2, count_);
+          .computeInt32Size(2, iNum_);
       }
       size += getUnknownFields().getSerializedSize();
       memoizedSerializedSize = size;
@@ -4838,7 +4838,7 @@ public final class TexasPokerHttpVoice {
         super.clear();
         eErrCode_ = com.texaspoker.moment.TexasPokerCommon.ERROR_CODE_TYPE.ERROR_CODE_TYPE_SUCCESS;
         bitField0_ = (bitField0_ & ~0x00000001);
-        count_ = 0;
+        iNum_ = 0;
         bitField0_ = (bitField0_ & ~0x00000002);
         return this;
       }
@@ -4875,7 +4875,7 @@ public final class TexasPokerHttpVoice {
         if (((from_bitField0_ & 0x00000002) == 0x00000002)) {
           to_bitField0_ |= 0x00000002;
         }
-        result.count_ = count_;
+        result.iNum_ = iNum_;
         result.bitField0_ = to_bitField0_;
         onBuilt();
         return result;
@@ -4895,8 +4895,8 @@ public final class TexasPokerHttpVoice {
         if (other.hasEErrCode()) {
           setEErrCode(other.getEErrCode());
         }
-        if (other.hasCount()) {
-          setCount(other.getCount());
+        if (other.hasINum()) {
+          setINum(other.getINum());
         }
         this.mergeUnknownFields(other.getUnknownFields());
         return this;
@@ -4964,50 +4964,50 @@ public final class TexasPokerHttpVoice {
         return this;
       }
 
-      private int count_ ;
+      private int iNum_ ;
       /**
-       * <code>optional int32 count = 2;</code>
+       * <code>optional int32 iNum = 2;</code>
        *
        * <pre>
        *验证失败提示还可以验证几次
        * </pre>
        */
-      public boolean hasCount() {
+      public boolean hasINum() {
         return ((bitField0_ & 0x00000002) == 0x00000002);
       }
       /**
-       * <code>optional int32 count = 2;</code>
+       * <code>optional int32 iNum = 2;</code>
        *
        * <pre>
        *验证失败提示还可以验证几次
        * </pre>
        */
-      public int getCount() {
-        return count_;
+      public int getINum() {
+        return iNum_;
       }
       /**
-       * <code>optional int32 count = 2;</code>
+       * <code>optional int32 iNum = 2;</code>
        *
        * <pre>
        *验证失败提示还可以验证几次
        * </pre>
        */
-      public Builder setCount(int value) {
+      public Builder setINum(int value) {
         bitField0_ |= 0x00000002;
-        count_ = value;
+        iNum_ = value;
         onChanged();
         return this;
       }
       /**
-       * <code>optional int32 count = 2;</code>
+       * <code>optional int32 iNum = 2;</code>
        *
        * <pre>
        *验证失败提示还可以验证几次
        * </pre>
        */
-      public Builder clearCount() {
+      public Builder clearINum() {
         bitField0_ = (bitField0_ & ~0x00000002);
-        count_ = 0;
+        iNum_ = 0;
         onChanged();
         return this;
       }
@@ -5923,13 +5923,13 @@ public final class TexasPokerHttpVoice {
       ".ERROR_CODE_TYPE\"\202\001\n\rCSUploadVoice\022\014\n\004uu" +
       "id\030\001 \002(\003\022\016\n\006phrase\030\002 \001(\t\022\014\n\004file\030\003 \001(\014\022\023" +
       "\n\013currentTime\030\004 \001(\003\022\020\n\010leagueid\030\005 \001(\003\022\016\n" +
-      "\006clubid\030\006 \001(\003\022\016\n\006roomid\030\007 \001(\003\"P\n\020SCUploa" +
+      "\006clubid\030\006 \001(\003\022\016\n\006roomid\030\007 \001(\003\"O\n\020SCUploa" +
       "dVoiceRsp\022-\n\010eErrCode\030\001 \002(\0162\033.texaspoker" +
-      ".ERROR_CODE_TYPE\022\r\n\005count\030\002 \001(\005\"#\n\023CSCan" +
-      "celUploadVoice\022\014\n\004uuid\030\001 \002(\003\"G\n\026SCCancel" +
-      "UploadVoiceRsp\022-\n\010eErrCode\030\001 \002(\0162\033.texas" +
-      "poker.ERROR_CODE_TYPEB,\n\025com.texaspoker.",
-      "momentB\023TexasPokerHttpVoice"
+      ".ERROR_CODE_TYPE\022\014\n\004iNum\030\002 \001(\005\"#\n\023CSCanc" +
+      "elUploadVoice\022\014\n\004uuid\030\001 \002(\003\"G\n\026SCCancelU" +
+      "ploadVoiceRsp\022-\n\010eErrCode\030\001 \002(\0162\033.texasp" +
+      "oker.ERROR_CODE_TYPEB,\n\025com.texaspoker.m",
+      "omentB\023TexasPokerHttpVoice"
     };
     com.google.protobuf.Descriptors.FileDescriptor.InternalDescriptorAssigner assigner =
         new com.google.protobuf.Descriptors.FileDescriptor.    InternalDescriptorAssigner() {
@@ -5991,7 +5991,7 @@ public final class TexasPokerHttpVoice {
     internal_static_texaspoker_SCUploadVoiceRsp_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_texaspoker_SCUploadVoiceRsp_descriptor,
-        new java.lang.String[] { "EErrCode", "Count", });
+        new java.lang.String[] { "EErrCode", "INum", });
     internal_static_texaspoker_CSCancelUploadVoice_descriptor =
       getDescriptor().getMessageTypes().get(8);
     internal_static_texaspoker_CSCancelUploadVoice_fieldAccessorTable = new

@@ -1974,7 +1974,7 @@ static CSUploadVoice* defaultCSUploadVoiceInstance = nil;
 
 @interface SCUploadVoiceRsp ()
 @property ERROR_CODE_TYPE eErrCode;
-@property SInt32 count;
+@property SInt32 iNum;
 @end
 
 @implementation SCUploadVoiceRsp
@@ -1986,17 +1986,17 @@ static CSUploadVoice* defaultCSUploadVoiceInstance = nil;
   hasEErrCode_ = !!value_;
 }
 @synthesize eErrCode;
-- (BOOL) hasCount {
-  return !!hasCount_;
+- (BOOL) hasINum {
+  return !!hasINum_;
 }
-- (void) setHasCount:(BOOL) value_ {
-  hasCount_ = !!value_;
+- (void) setHasINum:(BOOL) value_ {
+  hasINum_ = !!value_;
 }
-@synthesize count;
+@synthesize iNum;
 - (id) init {
   if ((self = [super init])) {
     self.eErrCode = ERROR_CODE_TYPEErrorCodeTypeSuccess;
-    self.count = 0;
+    self.iNum = 0;
   }
   return self;
 }
@@ -2022,8 +2022,8 @@ static SCUploadVoiceRsp* defaultSCUploadVoiceRspInstance = nil;
   if (self.hasEErrCode) {
     [output writeEnum:1 value:self.eErrCode];
   }
-  if (self.hasCount) {
-    [output writeInt32:2 value:self.count];
+  if (self.hasINum) {
+    [output writeInt32:2 value:self.iNum];
   }
   [self.unknownFields writeToCodedOutputStream:output];
 }
@@ -2037,8 +2037,8 @@ static SCUploadVoiceRsp* defaultSCUploadVoiceRspInstance = nil;
   if (self.hasEErrCode) {
     size_ += computeEnumSize(1, self.eErrCode);
   }
-  if (self.hasCount) {
-    size_ += computeInt32Size(2, self.count);
+  if (self.hasINum) {
+    size_ += computeInt32Size(2, self.iNum);
   }
   size_ += self.unknownFields.serializedSize;
   memoizedSerializedSize = size_;
@@ -2078,8 +2078,8 @@ static SCUploadVoiceRsp* defaultSCUploadVoiceRspInstance = nil;
   if (self.hasEErrCode) {
     [output appendFormat:@"%@%@: %d\n", indent, @"eErrCode", self.eErrCode];
   }
-  if (self.hasCount) {
-    [output appendFormat:@"%@%@: %@\n", indent, @"count", [NSNumber numberWithInteger:self.count]];
+  if (self.hasINum) {
+    [output appendFormat:@"%@%@: %@\n", indent, @"iNum", [NSNumber numberWithInteger:self.iNum]];
   }
   [self.unknownFields writeDescriptionTo:output withIndent:indent];
 }
@@ -2094,8 +2094,8 @@ static SCUploadVoiceRsp* defaultSCUploadVoiceRspInstance = nil;
   return
       self.hasEErrCode == otherMessage.hasEErrCode &&
       (!self.hasEErrCode || self.eErrCode == otherMessage.eErrCode) &&
-      self.hasCount == otherMessage.hasCount &&
-      (!self.hasCount || self.count == otherMessage.count) &&
+      self.hasINum == otherMessage.hasINum &&
+      (!self.hasINum || self.iNum == otherMessage.iNum) &&
       (self.unknownFields == otherMessage.unknownFields || (self.unknownFields != nil && [self.unknownFields isEqual:otherMessage.unknownFields]));
 }
 - (NSUInteger) hash {
@@ -2103,8 +2103,8 @@ static SCUploadVoiceRsp* defaultSCUploadVoiceRspInstance = nil;
   if (self.hasEErrCode) {
     hashCode = hashCode * 31 + self.eErrCode;
   }
-  if (self.hasCount) {
-    hashCode = hashCode * 31 + [[NSNumber numberWithInteger:self.count] hash];
+  if (self.hasINum) {
+    hashCode = hashCode * 31 + [[NSNumber numberWithInteger:self.iNum] hash];
   }
   hashCode = hashCode * 31 + [self.unknownFields hash];
   return hashCode;
@@ -2152,8 +2152,8 @@ static SCUploadVoiceRsp* defaultSCUploadVoiceRspInstance = nil;
   if (other.hasEErrCode) {
     [self setEErrCode:other.eErrCode];
   }
-  if (other.hasCount) {
-    [self setCount:other.count];
+  if (other.hasINum) {
+    [self setINum:other.iNum];
   }
   [self mergeUnknownFields:other.unknownFields];
   return self;
@@ -2186,7 +2186,7 @@ static SCUploadVoiceRsp* defaultSCUploadVoiceRspInstance = nil;
         break;
       }
       case 16: {
-        [self setCount:[input readInt32]];
+        [self setINum:[input readInt32]];
         break;
       }
     }
@@ -2208,20 +2208,20 @@ static SCUploadVoiceRsp* defaultSCUploadVoiceRspInstance = nil;
   result.eErrCode = ERROR_CODE_TYPEErrorCodeTypeSuccess;
   return self;
 }
-- (BOOL) hasCount {
-  return result.hasCount;
+- (BOOL) hasINum {
+  return result.hasINum;
 }
-- (SInt32) count {
-  return result.count;
+- (SInt32) iNum {
+  return result.iNum;
 }
-- (SCUploadVoiceRspBuilder*) setCount:(SInt32) value {
-  result.hasCount = YES;
-  result.count = value;
+- (SCUploadVoiceRspBuilder*) setINum:(SInt32) value {
+  result.hasINum = YES;
+  result.iNum = value;
   return self;
 }
-- (SCUploadVoiceRspBuilder*) clearCount {
-  result.hasCount = NO;
-  result.count = 0;
+- (SCUploadVoiceRspBuilder*) clearINum {
+  result.hasINum = NO;
+  result.iNum = 0;
   return self;
 }
 @end
