@@ -1668,12 +1668,13 @@ message SetClubGameVoiceLimitResponse{
 message GetLeagueClubManagersRequest{
     required int64 lLeagueID = 1;
     optional int32 iType = 2;                                       //0 所有  1 开启声纹的
+    optional int32 lClubID = 3;                                     //拉取俱乐部管理员id     lLeagueID传0      
 }
 
 
 message GetLeagueClubManagersResponse{
      required int32 iErrorCode = 1;                                   // 0 失败  1 成功
-     repeated int64 stClubManagerID = 2;                                  //联盟下管理员id
+     repeated int64 stClubManagerID = 2;                              // 联盟下管理员id
 }
 
 
