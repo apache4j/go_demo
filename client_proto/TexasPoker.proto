@@ -2703,7 +2703,7 @@ message CSPushVoicePrintVerificationRsp{
 message CSGetLeagueClubMembers{
     required int64 lLeagueID = 1;
     optional int32 iType =2;                                                //0所有管理员id  1开启声纹的管理员id    
-    optional int32 lClubID = 3;                                             //拉取俱乐部管理员id     拉俱乐部管理员时 lLeagueID传0      
+    optional int64 lClubID = 3;                                             //拉取俱乐部管理员id     拉俱乐部管理员时 lLeagueID传0      
 }
 
 message SCGetLeagueClubMembersRsp{

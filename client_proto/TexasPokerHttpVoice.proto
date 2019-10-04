@@ -41,7 +41,6 @@ message SCCancelRegisterVoiceRsp{
 
 //验证协议
 message CSUploadVoice{
-
 	required int64 uuid = 1 ;
 	optional string phrase = 2 ;//用户验证的短语文本
 	optional bytes file = 3 ;//语音文件路径
@@ -53,7 +52,6 @@ message CSUploadVoice{
 };
 
 message SCUploadVoiceRsp{
-
 	required ERROR_CODE_TYPE eErrCode = 1;
 	optional int32 iNum = 2;//验证失败提示还可以验证几次
 };
