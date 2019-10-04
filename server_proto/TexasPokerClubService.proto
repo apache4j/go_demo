@@ -1664,6 +1664,16 @@ message SetClubGameVoiceLimitResponse{
 }
 
 
+messgae getLeagueClubManagersRequest{
+    required int64 lLeagueID = 1;
+}
+
+message getLeagueClubManagersResponse{
+     required int32 iErrorCode = 1;                                   // 0 失败  1 成功
+     repeated int64 stClubManagerID = 2;                                  //联盟下管理员id
+}
+
+
 service ClubService {
     //俱乐部相关接口
     rpc getClubInfo(GetClubInfoRequest) returns (GetClubInfoResponse);
@@ -1728,6 +1738,8 @@ service ClubService {
     rpc updateLeagueStatus(UpdateLeagueStatusRequest) returns(UpdateLeagueStatusResponse);
     rpc checkLeagueGameLimit(CheckLeagueGameLimitRequest) returns(CheckLeagueGameLimitResponse);
     rpc setLeagueGameLimit(SetLeagueGameLimitRequest) returns(SetLeagueGameLimitResponse);
+
+    rpc getLeagueClubManagers(getLeagueClubManagersRequest) returns(getLeagueClubManagersResponse);
 
     //授信相关
     rpc updateUserCreditInGame(UpdateUserCreditInGameRequest) returns(UpdateUserCreditInGameResponse);
