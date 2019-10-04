@@ -1667,6 +1667,7 @@ message SetClubGameVoiceLimitResponse{
 
 message GetLeagueClubManagersRequest{
     required int64 lLeagueID = 1;
+    optional int32 iType = 2;                                       //0 所有  1 开启声纹的
 }
 
 

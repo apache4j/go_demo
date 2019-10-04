@@ -455,6 +455,8 @@ enum TEXAS_CMD{
     Cmd_CSGetUserStrID = 452;                           //拉取用户StrID
     Cmd_SCPushVoicePrintVerification = 453;             //声纹验证push
 
+    Cmd_CSGetLeagueClubMembers = 454;                   //拉取联盟所有管理员id
+
     //H5客户端预研   预留一部分数字给主线
     Cmd_CSEnterGameRoomH5 = 470;                        //H5客户端 加入游戏房间
     Cmd_CSShowCardsH5 = 471;                            //H5客户端 显示手牌
@@ -915,6 +917,8 @@ enum TEXAS_CMD{
     Cmd_SCRegetCommonVerifyCodeRsp = 10451;
     Cmd_SCGetUserStrIDRsp = 10452;                           //拉取用户StrID
     Cmd_CSPushVoicePrintVerificationRsp = 10453;
+
+    Cmd_SCGetLeagueClubMembersRsp = 10454;                  //拉取联盟下所有管理员
 
     //H5客户端预研   预留一部分数字给主线
     Cmd_SCEnterGameRoomH5Rsp = 10470;                        //H5客户端 加入游戏房间
