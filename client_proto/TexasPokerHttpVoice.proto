@@ -55,7 +55,7 @@ message CSUploadVoice{
 message SCUploadVoiceRsp{
 
 	required ERROR_CODE_TYPE eErrCode = 1;
-	optional int32 count = 2;//验证失败提示还可以验证几次
+	optional int32 iNum = 2;//验证失败提示还可以验证几次
 };
 
 
