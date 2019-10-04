@@ -112045,6 +112045,532 @@ static CSPushVoicePrintVerificationRsp* defaultCSPushVoicePrintVerificationRspIn
 }
 @end
 
+@interface CSGetLeagueClubMembers ()
+@property SInt64 lLeagueId;
+@property SInt32 iType;
+@end
+
+@implementation CSGetLeagueClubMembers
+
+- (BOOL) hasLLeagueId {
+  return !!hasLLeagueId_;
+}
+- (void) setHasLLeagueId:(BOOL) value_ {
+  hasLLeagueId_ = !!value_;
+}
+@synthesize lLeagueId;
+- (BOOL) hasIType {
+  return !!hasIType_;
+}
+- (void) setHasIType:(BOOL) value_ {
+  hasIType_ = !!value_;
+}
+@synthesize iType;
+- (id) init {
+  if ((self = [super init])) {
+    self.lLeagueId = 0L;
+    self.iType = 0;
+  }
+  return self;
+}
+static CSGetLeagueClubMembers* defaultCSGetLeagueClubMembersInstance = nil;
++ (void) initialize {
+  if (self == [CSGetLeagueClubMembers class]) {
+    defaultCSGetLeagueClubMembersInstance = [[CSGetLeagueClubMembers alloc] init];
+  }
+}
++ (CSGetLeagueClubMembers*) defaultInstance {
+  return defaultCSGetLeagueClubMembersInstance;
+}
+- (CSGetLeagueClubMembers*) defaultInstance {
+  return defaultCSGetLeagueClubMembersInstance;
+}
+- (BOOL) isInitialized {
+  if (!self.hasLLeagueId) {
+    return NO;
+  }
+  return YES;
+}
+- (void) writeToCodedOutputStream:(PBCodedOutputStream*) output {
+  if (self.hasLLeagueId) {
+    [output writeInt64:1 value:self.lLeagueId];
+  }
+  if (self.hasIType) {
+    [output writeInt32:2 value:self.iType];
+  }
+  [self.unknownFields writeToCodedOutputStream:output];
+}
+- (SInt32) serializedSize {
+  __block SInt32 size_ = memoizedSerializedSize;
+  if (size_ != -1) {
+    return size_;
+  }
+
+  size_ = 0;
+  if (self.hasLLeagueId) {
+    size_ += computeInt64Size(1, self.lLeagueId);
+  }
+  if (self.hasIType) {
+    size_ += computeInt32Size(2, self.iType);
+  }
+  size_ += self.unknownFields.serializedSize;
+  memoizedSerializedSize = size_;
+  return size_;
+}
++ (CSGetLeagueClubMembers*) parseFromData:(NSData*) data {
+  return (CSGetLeagueClubMembers*)[[[CSGetLeagueClubMembers builder] mergeFromData:data] build];
+}
++ (CSGetLeagueClubMembers*) parseFromData:(NSData*) data extensionRegistry:(PBExtensionRegistry*) extensionRegistry {
+  return (CSGetLeagueClubMembers*)[[[CSGetLeagueClubMembers builder] mergeFromData:data extensionRegistry:extensionRegistry] build];
+}
++ (CSGetLeagueClubMembers*) parseFromInputStream:(NSInputStream*) input {
+  return (CSGetLeagueClubMembers*)[[[CSGetLeagueClubMembers builder] mergeFromInputStream:input] build];
+}
++ (CSGetLeagueClubMembers*) parseFromInputStream:(NSInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry {
+  return (CSGetLeagueClubMembers*)[[[CSGetLeagueClubMembers builder] mergeFromInputStream:input extensionRegistry:extensionRegistry] build];
+}
++ (CSGetLeagueClubMembers*) parseFromCodedInputStream:(PBCodedInputStream*) input {
+  return (CSGetLeagueClubMembers*)[[[CSGetLeagueClubMembers builder] mergeFromCodedInputStream:input] build];
+}
++ (CSGetLeagueClubMembers*) parseFromCodedInputStream:(PBCodedInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry {
+  return (CSGetLeagueClubMembers*)[[[CSGetLeagueClubMembers builder] mergeFromCodedInputStream:input extensionRegistry:extensionRegistry] build];
+}
++ (CSGetLeagueClubMembersBuilder*) builder {
+  return [[CSGetLeagueClubMembersBuilder alloc] init];
+}
++ (CSGetLeagueClubMembersBuilder*) builderWithPrototype:(CSGetLeagueClubMembers*) prototype {
+  return [[CSGetLeagueClubMembers builder] mergeFrom:prototype];
+}
+- (CSGetLeagueClubMembersBuilder*) builder {
+  return [CSGetLeagueClubMembers builder];
+}
+- (CSGetLeagueClubMembersBuilder*) toBuilder {
+  return [CSGetLeagueClubMembers builderWithPrototype:self];
+}
+- (void) writeDescriptionTo:(NSMutableString*) output withIndent:(NSString*) indent {
+  if (self.hasLLeagueId) {
+    [output appendFormat:@"%@%@: %@\n", indent, @"lLeagueId", [NSNumber numberWithLongLong:self.lLeagueId]];
+  }
+  if (self.hasIType) {
+    [output appendFormat:@"%@%@: %@\n", indent, @"iType", [NSNumber numberWithInteger:self.iType]];
+  }
+  [self.unknownFields writeDescriptionTo:output withIndent:indent];
+}
+- (BOOL) isEqual:(id)other {
+  if (other == self) {
+    return YES;
+  }
+  if (![other isKindOfClass:[CSGetLeagueClubMembers class]]) {
+    return NO;
+  }
+  CSGetLeagueClubMembers *otherMessage = other;
+  return
+      self.hasLLeagueId == otherMessage.hasLLeagueId &&
+      (!self.hasLLeagueId || self.lLeagueId == otherMessage.lLeagueId) &&
+      self.hasIType == otherMessage.hasIType &&
+      (!self.hasIType || self.iType == otherMessage.iType) &&
+      (self.unknownFields == otherMessage.unknownFields || (self.unknownFields != nil && [self.unknownFields isEqual:otherMessage.unknownFields]));
+}
+- (NSUInteger) hash {
+  __block NSUInteger hashCode = 7;
+  if (self.hasLLeagueId) {
+    hashCode = hashCode * 31 + [[NSNumber numberWithLongLong:self.lLeagueId] hash];
+  }
+  if (self.hasIType) {
+    hashCode = hashCode * 31 + [[NSNumber numberWithInteger:self.iType] hash];
+  }
+  hashCode = hashCode * 31 + [self.unknownFields hash];
+  return hashCode;
+}
+@end
+
+@interface CSGetLeagueClubMembersBuilder()
+@property (strong) CSGetLeagueClubMembers* result;
+@end
+
+@implementation CSGetLeagueClubMembersBuilder
+@synthesize result;
+- (id) init {
+  if ((self = [super init])) {
+    self.result = [[CSGetLeagueClubMembers alloc] init];
+  }
+  return self;
+}
+- (PBGeneratedMessage*) internalGetResult {
+  return result;
+}
+- (CSGetLeagueClubMembersBuilder*) clear {
+  self.result = [[CSGetLeagueClubMembers alloc] init];
+  return self;
+}
+- (CSGetLeagueClubMembersBuilder*) clone {
+  return [CSGetLeagueClubMembers builderWithPrototype:result];
+}
+- (CSGetLeagueClubMembers*) defaultInstance {
+  return [CSGetLeagueClubMembers defaultInstance];
+}
+- (CSGetLeagueClubMembers*) build {
+  [self checkInitialized];
+  return [self buildPartial];
+}
+- (CSGetLeagueClubMembers*) buildPartial {
+  CSGetLeagueClubMembers* returnMe = result;
+  self.result = nil;
+  return returnMe;
+}
+- (CSGetLeagueClubMembersBuilder*) mergeFrom:(CSGetLeagueClubMembers*) other {
+  if (other == [CSGetLeagueClubMembers defaultInstance]) {
+    return self;
+  }
+  if (other.hasLLeagueId) {
+    [self setLLeagueId:other.lLeagueId];
+  }
+  if (other.hasIType) {
+    [self setIType:other.iType];
+  }
+  [self mergeUnknownFields:other.unknownFields];
+  return self;
+}
+- (CSGetLeagueClubMembersBuilder*) mergeFromCodedInputStream:(PBCodedInputStream*) input {
+  return [self mergeFromCodedInputStream:input extensionRegistry:[PBExtensionRegistry emptyRegistry]];
+}
+- (CSGetLeagueClubMembersBuilder*) mergeFromCodedInputStream:(PBCodedInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry {
+  PBUnknownFieldSetBuilder* unknownFields = [PBUnknownFieldSet builderWithUnknownFields:self.unknownFields];
+  while (YES) {
+    SInt32 tag = [input readTag];
+    switch (tag) {
+      case 0:
+        [self setUnknownFields:[unknownFields build]];
+        return self;
+      default: {
+        if (![self parseUnknownField:input unknownFields:unknownFields extensionRegistry:extensionRegistry tag:tag]) {
+          [self setUnknownFields:[unknownFields build]];
+          return self;
+        }
+        break;
+      }
+      case 8: {
+        [self setLLeagueId:[input readInt64]];
+        break;
+      }
+      case 16: {
+        [self setIType:[input readInt32]];
+        break;
+      }
+    }
+  }
+}
+- (BOOL) hasLLeagueId {
+  return result.hasLLeagueId;
+}
+- (SInt64) lLeagueId {
+  return result.lLeagueId;
+}
+- (CSGetLeagueClubMembersBuilder*) setLLeagueId:(SInt64) value {
+  result.hasLLeagueId = YES;
+  result.lLeagueId = value;
+  return self;
+}
+- (CSGetLeagueClubMembersBuilder*) clearLLeagueId {
+  result.hasLLeagueId = NO;
+  result.lLeagueId = 0L;
+  return self;
+}
+- (BOOL) hasIType {
+  return result.hasIType;
+}
+- (SInt32) iType {
+  return result.iType;
+}
+- (CSGetLeagueClubMembersBuilder*) setIType:(SInt32) value {
+  result.hasIType = YES;
+  result.iType = value;
+  return self;
+}
+- (CSGetLeagueClubMembersBuilder*) clearIType {
+  result.hasIType = NO;
+  result.iType = 0;
+  return self;
+}
+@end
+
+@interface SCGetLeagueClubMembersRsp ()
+@property ERROR_CODE_TYPE eErrCode;
+@property (strong) PBAppendableArray * vClubManagerIdArray;
+@end
+
+@implementation SCGetLeagueClubMembersRsp
+
+- (BOOL) hasEErrCode {
+  return !!hasEErrCode_;
+}
+- (void) setHasEErrCode:(BOOL) value_ {
+  hasEErrCode_ = !!value_;
+}
+@synthesize eErrCode;
+@synthesize vClubManagerIdArray;
+@dynamic vClubManagerId;
+- (id) init {
+  if ((self = [super init])) {
+    self.eErrCode = ERROR_CODE_TYPEErrorCodeTypeSuccess;
+  }
+  return self;
+}
+static SCGetLeagueClubMembersRsp* defaultSCGetLeagueClubMembersRspInstance = nil;
++ (void) initialize {
+  if (self == [SCGetLeagueClubMembersRsp class]) {
+    defaultSCGetLeagueClubMembersRspInstance = [[SCGetLeagueClubMembersRsp alloc] init];
+  }
+}
++ (SCGetLeagueClubMembersRsp*) defaultInstance {
+  return defaultSCGetLeagueClubMembersRspInstance;
+}
+- (SCGetLeagueClubMembersRsp*) defaultInstance {
+  return defaultSCGetLeagueClubMembersRspInstance;
+}
+- (PBArray *)vClubManagerId {
+  return vClubManagerIdArray;
+}
+- (SInt64)vClubManagerIdAtIndex:(NSUInteger)index {
+  return [vClubManagerIdArray int64AtIndex:index];
+}
+- (BOOL) isInitialized {
+  if (!self.hasEErrCode) {
+    return NO;
+  }
+  return YES;
+}
+- (void) writeToCodedOutputStream:(PBCodedOutputStream*) output {
+  if (self.hasEErrCode) {
+    [output writeEnum:1 value:self.eErrCode];
+  }
+  const NSUInteger vClubManagerIdArrayCount = self.vClubManagerIdArray.count;
+  if (vClubManagerIdArrayCount > 0) {
+    const SInt64 *values = (const SInt64 *)self.vClubManagerIdArray.data;
+    for (NSUInteger i = 0; i < vClubManagerIdArrayCount; ++i) {
+      [output writeInt64:2 value:values[i]];
+    }
+  }
+  [self.unknownFields writeToCodedOutputStream:output];
+}
+- (SInt32) serializedSize {
+  __block SInt32 size_ = memoizedSerializedSize;
+  if (size_ != -1) {
+    return size_;
+  }
+
+  size_ = 0;
+  if (self.hasEErrCode) {
+    size_ += computeEnumSize(1, self.eErrCode);
+  }
+  {
+    __block SInt32 dataSize = 0;
+    const NSUInteger count = self.vClubManagerIdArray.count;
+    const SInt64 *values = (const SInt64 *)self.vClubManagerIdArray.data;
+    for (NSUInteger i = 0; i < count; ++i) {
+      dataSize += computeInt64SizeNoTag(values[i]);
+    }
+    size_ += dataSize;
+    size_ += (SInt32)(1 * count);
+  }
+  size_ += self.unknownFields.serializedSize;
+  memoizedSerializedSize = size_;
+  return size_;
+}
++ (SCGetLeagueClubMembersRsp*) parseFromData:(NSData*) data {
+  return (SCGetLeagueClubMembersRsp*)[[[SCGetLeagueClubMembersRsp builder] mergeFromData:data] build];
+}
++ (SCGetLeagueClubMembersRsp*) parseFromData:(NSData*) data extensionRegistry:(PBExtensionRegistry*) extensionRegistry {
+  return (SCGetLeagueClubMembersRsp*)[[[SCGetLeagueClubMembersRsp builder] mergeFromData:data extensionRegistry:extensionRegistry] build];
+}
++ (SCGetLeagueClubMembersRsp*) parseFromInputStream:(NSInputStream*) input {
+  return (SCGetLeagueClubMembersRsp*)[[[SCGetLeagueClubMembersRsp builder] mergeFromInputStream:input] build];
+}
++ (SCGetLeagueClubMembersRsp*) parseFromInputStream:(NSInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry {
+  return (SCGetLeagueClubMembersRsp*)[[[SCGetLeagueClubMembersRsp builder] mergeFromInputStream:input extensionRegistry:extensionRegistry] build];
+}
++ (SCGetLeagueClubMembersRsp*) parseFromCodedInputStream:(PBCodedInputStream*) input {
+  return (SCGetLeagueClubMembersRsp*)[[[SCGetLeagueClubMembersRsp builder] mergeFromCodedInputStream:input] build];
+}
++ (SCGetLeagueClubMembersRsp*) parseFromCodedInputStream:(PBCodedInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry {
+  return (SCGetLeagueClubMembersRsp*)[[[SCGetLeagueClubMembersRsp builder] mergeFromCodedInputStream:input extensionRegistry:extensionRegistry] build];
+}
++ (SCGetLeagueClubMembersRspBuilder*) builder {
+  return [[SCGetLeagueClubMembersRspBuilder alloc] init];
+}
++ (SCGetLeagueClubMembersRspBuilder*) builderWithPrototype:(SCGetLeagueClubMembersRsp*) prototype {
+  return [[SCGetLeagueClubMembersRsp builder] mergeFrom:prototype];
+}
+- (SCGetLeagueClubMembersRspBuilder*) builder {
+  return [SCGetLeagueClubMembersRsp builder];
+}
+- (SCGetLeagueClubMembersRspBuilder*) toBuilder {
+  return [SCGetLeagueClubMembersRsp builderWithPrototype:self];
+}
+- (void) writeDescriptionTo:(NSMutableString*) output withIndent:(NSString*) indent {
+  if (self.hasEErrCode) {
+    [output appendFormat:@"%@%@: %d\n", indent, @"eErrCode", self.eErrCode];
+  }
+  [self.vClubManagerIdArray enumerateObjectsUsingBlock:^(id obj, NSUInteger idx, BOOL *stop) {
+    [output appendFormat:@"%@%@: %@\n", indent, @"vClubManagerId", obj];
+  }];
+  [self.unknownFields writeDescriptionTo:output withIndent:indent];
+}
+- (BOOL) isEqual:(id)other {
+  if (other == self) {
+    return YES;
+  }
+  if (![other isKindOfClass:[SCGetLeagueClubMembersRsp class]]) {
+    return NO;
+  }
+  SCGetLeagueClubMembersRsp *otherMessage = other;
+  return
+      self.hasEErrCode == otherMessage.hasEErrCode &&
+      (!self.hasEErrCode || self.eErrCode == otherMessage.eErrCode) &&
+      [self.vClubManagerIdArray isEqualToArray:otherMessage.vClubManagerIdArray] &&
+      (self.unknownFields == otherMessage.unknownFields || (self.unknownFields != nil && [self.unknownFields isEqual:otherMessage.unknownFields]));
+}
+- (NSUInteger) hash {
+  __block NSUInteger hashCode = 7;
+  if (self.hasEErrCode) {
+    hashCode = hashCode * 31 + self.eErrCode;
+  }
+  [self.vClubManagerIdArray enumerateObjectsUsingBlock:^(id obj, NSUInteger idx, BOOL *stop) {
+    hashCode = hashCode * 31 + [obj longValue];
+  }];
+  hashCode = hashCode * 31 + [self.unknownFields hash];
+  return hashCode;
+}
+@end
+
+@interface SCGetLeagueClubMembersRspBuilder()
+@property (strong) SCGetLeagueClubMembersRsp* result;
+@end
+
+@implementation SCGetLeagueClubMembersRspBuilder
+@synthesize result;
+- (id) init {
+  if ((self = [super init])) {
+    self.result = [[SCGetLeagueClubMembersRsp alloc] init];
+  }
+  return self;
+}
+- (PBGeneratedMessage*) internalGetResult {
+  return result;
+}
+- (SCGetLeagueClubMembersRspBuilder*) clear {
+  self.result = [[SCGetLeagueClubMembersRsp alloc] init];
+  return self;
+}
+- (SCGetLeagueClubMembersRspBuilder*) clone {
+  return [SCGetLeagueClubMembersRsp builderWithPrototype:result];
+}
+- (SCGetLeagueClubMembersRsp*) defaultInstance {
+  return [SCGetLeagueClubMembersRsp defaultInstance];
+}
+- (SCGetLeagueClubMembersRsp*) build {
+  [self checkInitialized];
+  return [self buildPartial];
+}
+- (SCGetLeagueClubMembersRsp*) buildPartial {
+  SCGetLeagueClubMembersRsp* returnMe = result;
+  self.result = nil;
+  return returnMe;
+}
+- (SCGetLeagueClubMembersRspBuilder*) mergeFrom:(SCGetLeagueClubMembersRsp*) other {
+  if (other == [SCGetLeagueClubMembersRsp defaultInstance]) {
+    return self;
+  }
+  if (other.hasEErrCode) {
+    [self setEErrCode:other.eErrCode];
+  }
+  if (other.vClubManagerIdArray.count > 0) {
+    if (result.vClubManagerIdArray == nil) {
+      result.vClubManagerIdArray = [other.vClubManagerIdArray copy];
+    } else {
+      [result.vClubManagerIdArray appendArray:other.vClubManagerIdArray];
+    }
+  }
+  [self mergeUnknownFields:other.unknownFields];
+  return self;
+}
+- (SCGetLeagueClubMembersRspBuilder*) mergeFromCodedInputStream:(PBCodedInputStream*) input {
+  return [self mergeFromCodedInputStream:input extensionRegistry:[PBExtensionRegistry emptyRegistry]];
+}
+- (SCGetLeagueClubMembersRspBuilder*) mergeFromCodedInputStream:(PBCodedInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry {
+  PBUnknownFieldSetBuilder* unknownFields = [PBUnknownFieldSet builderWithUnknownFields:self.unknownFields];
+  while (YES) {
+    SInt32 tag = [input readTag];
+    switch (tag) {
+      case 0:
+        [self setUnknownFields:[unknownFields build]];
+        return self;
+      default: {
+        if (![self parseUnknownField:input unknownFields:unknownFields extensionRegistry:extensionRegistry tag:tag]) {
+          [self setUnknownFields:[unknownFields build]];
+          return self;
+        }
+        break;
+      }
+      case 8: {
+        ERROR_CODE_TYPE value = (ERROR_CODE_TYPE)[input readEnum];
+        if (ERROR_CODE_TYPEIsValidValue(value)) {
+          [self setEErrCode:value];
+        } else {
+          [unknownFields mergeVarintField:1 value:value];
+        }
+        break;
+      }
+      case 16: {
+        [self addVClubManagerId:[input readInt64]];
+        break;
+      }
+    }
+  }
+}
+- (BOOL) hasEErrCode {
+  return result.hasEErrCode;
+}
+- (ERROR_CODE_TYPE) eErrCode {
+  return result.eErrCode;
+}
+- (SCGetLeagueClubMembersRspBuilder*) setEErrCode:(ERROR_CODE_TYPE) value {
+  result.hasEErrCode = YES;
+  result.eErrCode = value;
+  return self;
+}
+- (SCGetLeagueClubMembersRspBuilder*) clearEErrCode {
+  result.hasEErrCode = NO;
+  result.eErrCode = ERROR_CODE_TYPEErrorCodeTypeSuccess;
+  return self;
+}
+- (PBAppendableArray *)vClubManagerId {
+  return result.vClubManagerIdArray;
+}
+- (SInt64)vClubManagerIdAtIndex:(NSUInteger)index {
+  return [result vClubManagerIdAtIndex:index];
+}
+- (SCGetLeagueClubMembersRspBuilder *)addVClubManagerId:(SInt64)value {
+  if (result.vClubManagerIdArray == nil) {
+    result.vClubManagerIdArray = [PBAppendableArray arrayWithValueType:PBArrayValueTypeInt64];
+  }
+  [result.vClubManagerIdArray addInt64:value];
+  return self;
+}
+- (SCGetLeagueClubMembersRspBuilder *)setVClubManagerIdArray:(NSArray *)array {
+  result.vClubManagerIdArray = [PBAppendableArray arrayWithArray:array valueType:PBArrayValueTypeInt64];
+  return self;
+}
+- (SCGetLeagueClubMembersRspBuilder *)setVClubManagerIdValues:(const SInt64 *)values count:(NSUInteger)count {
+  result.vClubManagerIdArray = [PBAppendableArray arrayWithValues:values count:count valueType:PBArrayValueTypeInt64];
+  return self;
+}
+- (SCGetLeagueClubMembersRspBuilder *)clearVClubManagerId {
+  result.vClubManagerIdArray = nil;
+  return self;
+}
+@end
+
 @interface CSEnterGameRoomH5 ()
 @property SInt64 uuid;
 @property SInt64 lGameRoomId;

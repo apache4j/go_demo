@@ -194,6 +194,8 @@
 @class CSGetLeagueBaseInfoByLeagueIDBuilder;
 @class CSGetLeagueByLeagueID;
 @class CSGetLeagueByLeagueIDBuilder;
+@class CSGetLeagueClubMembers;
+@class CSGetLeagueClubMembersBuilder;
 @class CSGetLeagueInfoByClubID;
 @class CSGetLeagueInfoByClubIDBuilder;
 @class CSGetLeagueLevel;
@@ -820,6 +822,8 @@
 @class SCGetLeagueBaseInfoByLeagueIDRspBuilder;
 @class SCGetLeagueByLeagueIDRsp;
 @class SCGetLeagueByLeagueIDRspBuilder;
+@class SCGetLeagueClubMembersRsp;
+@class SCGetLeagueClubMembersRspBuilder;
 @class SCGetLeagueInfoByClubIDRsp;
 @class SCGetLeagueInfoByClubIDRspBuilder;
 @class SCGetLeagueLevelRsp;

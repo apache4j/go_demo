@@ -160,6 +160,8 @@
 @class CSGetHistoryBuyinControlsBuilder;
 @class CSGetItemPackage;
 @class CSGetItemPackageBuilder;
+@class CSGetLeagueClubMembers;
+@class CSGetLeagueClubMembersBuilder;
 @class CSGetLoginReward;
 @class CSGetLoginRewardBuilder;
 @class CSGetMTTBillInfoByRoomID;
@@ -698,6 +700,8 @@
 @class SCGetHistoryBuyinControlsRspBuilder;
 @class SCGetItemPackageRsp;
 @class SCGetItemPackageRspBuilder;
+@class SCGetLeagueClubMembersRsp;
+@class SCGetLeagueClubMembersRspBuilder;
 @class SCGetLoginRewardRsp;
 @class SCGetLoginRewardRspBuilder;
 @class SCGetMTTBillInfoByRoomIDRsp;

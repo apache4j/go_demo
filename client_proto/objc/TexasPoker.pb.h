@@ -132,6 +132,8 @@
 @class CSGetHistoryBuyinControlsBuilder;
 @class CSGetItemPackage;
 @class CSGetItemPackageBuilder;
+@class CSGetLeagueClubMembers;
+@class CSGetLeagueClubMembersBuilder;
 @class CSGetLoginReward;
 @class CSGetLoginRewardBuilder;
 @class CSGetMTTBillInfoByRoomID;
@@ -620,6 +622,8 @@
 @class SCGetHistoryBuyinControlsRspBuilder;
 @class SCGetItemPackageRsp;
 @class SCGetItemPackageRspBuilder;
+@class SCGetLeagueClubMembersRsp;
+@class SCGetLeagueClubMembersRspBuilder;
 @class SCGetLoginRewardRsp;
 @class SCGetLoginRewardRspBuilder;
 @class SCGetMTTBillInfoByRoomIDRsp;
@@ -24536,6 +24540,123 @@ BOOL INSURANCE_STATUSIsValidValue(INSURANCE_STATUS value);
 - (ERROR_CODE_TYPE) eErrCode;
 - (CSPushVoicePrintVerificationRspBuilder*) setEErrCode:(ERROR_CODE_TYPE) value;
 - (CSPushVoicePrintVerificationRspBuilder*) clearEErrCode;
+@end
+
+@interface CSGetLeagueClubMembers : PBGeneratedMessage {
+@private
+  BOOL hasLLeagueId_:1;
+  BOOL hasIType_:1;
+  SInt64 lLeagueId;
+  SInt32 iType;
+}
+- (BOOL) hasLLeagueId;
+- (BOOL) hasIType;
+@property (readonly) SInt64 lLeagueId;
+@property (readonly) SInt32 iType;
+
++ (CSGetLeagueClubMembers*) defaultInstance;
+- (CSGetLeagueClubMembers*) defaultInstance;
+
+- (BOOL) isInitialized;
+- (void) writeToCodedOutputStream:(PBCodedOutputStream*) output;
+- (CSGetLeagueClubMembersBuilder*) builder;
++ (CSGetLeagueClubMembersBuilder*) builder;
++ (CSGetLeagueClubMembersBuilder*) builderWithPrototype:(CSGetLeagueClubMembers*) prototype;
+- (CSGetLeagueClubMembersBuilder*) toBuilder;
+
++ (CSGetLeagueClubMembers*) parseFromData:(NSData*) data;
++ (CSGetLeagueClubMembers*) parseFromData:(NSData*) data extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
++ (CSGetLeagueClubMembers*) parseFromInputStream:(NSInputStream*) input;
++ (CSGetLeagueClubMembers*) parseFromInputStream:(NSInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
++ (CSGetLeagueClubMembers*) parseFromCodedInputStream:(PBCodedInputStream*) input;
++ (CSGetLeagueClubMembers*) parseFromCodedInputStream:(PBCodedInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
+@end
+
+@interface CSGetLeagueClubMembersBuilder : PBGeneratedMessageBuilder {
+@private
+  CSGetLeagueClubMembers* result;
+}
+
+- (CSGetLeagueClubMembers*) defaultInstance;
+
+- (CSGetLeagueClubMembersBuilder*) clear;
+- (CSGetLeagueClubMembersBuilder*) clone;
+
+- (CSGetLeagueClubMembers*) build;
+- (CSGetLeagueClubMembers*) buildPartial;
+
+- (CSGetLeagueClubMembersBuilder*) mergeFrom:(CSGetLeagueClubMembers*) other;
+- (CSGetLeagueClubMembersBuilder*) mergeFromCodedInputStream:(PBCodedInputStream*) input;
+- (CSGetLeagueClubMembersBuilder*) mergeFromCodedInputStream:(PBCodedInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
+
+- (BOOL) hasLLeagueId;
+- (SInt64) lLeagueId;
+- (CSGetLeagueClubMembersBuilder*) setLLeagueId:(SInt64) value;
+- (CSGetLeagueClubMembersBuilder*) clearLLeagueId;
+
+- (BOOL) hasIType;
+- (SInt32) iType;
+- (CSGetLeagueClubMembersBuilder*) setIType:(SInt32) value;
+- (CSGetLeagueClubMembersBuilder*) clearIType;
+@end
+
+@interface SCGetLeagueClubMembersRsp : PBGeneratedMessage {
+@private
+  BOOL hasEErrCode_:1;
+  ERROR_CODE_TYPE eErrCode;
+  PBAppendableArray * vClubManagerIdArray;
+}
+- (BOOL) hasEErrCode;
+@property (readonly) ERROR_CODE_TYPE eErrCode;
+@property (readonly, strong) PBArray * vClubManagerId;
+- (SInt64)vClubManagerIdAtIndex:(NSUInteger)index;
+
++ (SCGetLeagueClubMembersRsp*) defaultInstance;
+- (SCGetLeagueClubMembersRsp*) defaultInstance;
+
+- (BOOL) isInitialized;
+- (void) writeToCodedOutputStream:(PBCodedOutputStream*) output;
+- (SCGetLeagueClubMembersRspBuilder*) builder;
++ (SCGetLeagueClubMembersRspBuilder*) builder;
++ (SCGetLeagueClubMembersRspBuilder*) builderWithPrototype:(SCGetLeagueClubMembersRsp*) prototype;
+- (SCGetLeagueClubMembersRspBuilder*) toBuilder;
+
++ (SCGetLeagueClubMembersRsp*) parseFromData:(NSData*) data;
++ (SCGetLeagueClubMembersRsp*) parseFromData:(NSData*) data extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
++ (SCGetLeagueClubMembersRsp*) parseFromInputStream:(NSInputStream*) input;
++ (SCGetLeagueClubMembersRsp*) parseFromInputStream:(NSInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
++ (SCGetLeagueClubMembersRsp*) parseFromCodedInputStream:(PBCodedInputStream*) input;
++ (SCGetLeagueClubMembersRsp*) parseFromCodedInputStream:(PBCodedInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
+@end
+
+@interface SCGetLeagueClubMembersRspBuilder : PBGeneratedMessageBuilder {
+@private
+  SCGetLeagueClubMembersRsp* result;
+}
+
+- (SCGetLeagueClubMembersRsp*) defaultInstance;
+
+- (SCGetLeagueClubMembersRspBuilder*) clear;
+- (SCGetLeagueClubMembersRspBuilder*) clone;
+
+- (SCGetLeagueClubMembersRsp*) build;
+- (SCGetLeagueClubMembersRsp*) buildPartial;
+
+- (SCGetLeagueClubMembersRspBuilder*) mergeFrom:(SCGetLeagueClubMembersRsp*) other;
+- (SCGetLeagueClubMembersRspBuilder*) mergeFromCodedInputStream:(PBCodedInputStream*) input;
+- (SCGetLeagueClubMembersRspBuilder*) mergeFromCodedInputStream:(PBCodedInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
+
+- (BOOL) hasEErrCode;
+- (ERROR_CODE_TYPE) eErrCode;
+- (SCGetLeagueClubMembersRspBuilder*) setEErrCode:(ERROR_CODE_TYPE) value;
+- (SCGetLeagueClubMembersRspBuilder*) clearEErrCode;
+
+- (PBAppendableArray *)vClubManagerId;
+- (SInt64)vClubManagerIdAtIndex:(NSUInteger)index;
+- (SCGetLeagueClubMembersRspBuilder *)addVClubManagerId:(SInt64)value;
+- (SCGetLeagueClubMembersRspBuilder *)setVClubManagerIdArray:(NSArray *)array;
+- (SCGetLeagueClubMembersRspBuilder *)setVClubManagerIdValues:(const SInt64 *)values count:(NSUInteger)count;
+- (SCGetLeagueClubMembersRspBuilder *)clearVClubManagerId;
 @end
 
 @interface CSEnterGameRoomH5 : PBGeneratedMessage {
