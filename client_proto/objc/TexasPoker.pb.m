@@ -112048,6 +112048,7 @@ static CSPushVoicePrintVerificationRsp* defaultCSPushVoicePrintVerificationRspIn
 @interface CSGetLeagueClubMembers ()
 @property SInt64 lLeagueId;
 @property SInt32 iType;
+@property SInt32 lClubId;
 @end
 
 @implementation CSGetLeagueClubMembers
@@ -112066,10 +112067,18 @@ static CSPushVoicePrintVerificationRsp* defaultCSPushVoicePrintVerificationRspIn
   hasIType_ = !!value_;
 }
 @synthesize iType;
+- (BOOL) hasLClubId {
+  return !!hasLClubId_;
+}
+- (void) setHasLClubId:(BOOL) value_ {
+  hasLClubId_ = !!value_;
+}
+@synthesize lClubId;
 - (id) init {
   if ((self = [super init])) {
     self.lLeagueId = 0L;
     self.iType = 0;
+    self.lClubId = 0;
   }
   return self;
 }
@@ -112098,6 +112107,9 @@ static CSGetLeagueClubMembers* defaultCSGetLeagueClubMembersInstance = nil;
   if (self.hasIType) {
     [output writeInt32:2 value:self.iType];
   }
+  if (self.hasLClubId) {
+    [output writeInt32:3 value:self.lClubId];
+  }
   [self.unknownFields writeToCodedOutputStream:output];
 }
 - (SInt32) serializedSize {
@@ -112112,6 +112124,9 @@ static CSGetLeagueClubMembers* defaultCSGetLeagueClubMembersInstance = nil;
   }
   if (self.hasIType) {
     size_ += computeInt32Size(2, self.iType);
+  }
+  if (self.hasLClubId) {
+    size_ += computeInt32Size(3, self.lClubId);
   }
   size_ += self.unknownFields.serializedSize;
   memoizedSerializedSize = size_;
@@ -112154,6 +112169,9 @@ static CSGetLeagueClubMembers* defaultCSGetLeagueClubMembersInstance = nil;
   if (self.hasIType) {
     [output appendFormat:@"%@%@: %@\n", indent, @"iType", [NSNumber numberWithInteger:self.iType]];
   }
+  if (self.hasLClubId) {
+    [output appendFormat:@"%@%@: %@\n", indent, @"lClubId", [NSNumber numberWithInteger:self.lClubId]];
+  }
   [self.unknownFields writeDescriptionTo:output withIndent:indent];
 }
 - (BOOL) isEqual:(id)other {
@@ -112169,6 +112187,8 @@ static CSGetLeagueClubMembers* defaultCSGetLeagueClubMembersInstance = nil;
       (!self.hasLLeagueId || self.lLeagueId == otherMessage.lLeagueId) &&
       self.hasIType == otherMessage.hasIType &&
       (!self.hasIType || self.iType == otherMessage.iType) &&
+      self.hasLClubId == otherMessage.hasLClubId &&
+      (!self.hasLClubId || self.lClubId == otherMessage.lClubId) &&
       (self.unknownFields == otherMessage.unknownFields || (self.unknownFields != nil && [self.unknownFields isEqual:otherMessage.unknownFields]));
 }
 - (NSUInteger) hash {
@@ -112178,6 +112198,9 @@ static CSGetLeagueClubMembers* defaultCSGetLeagueClubMembersInstance = nil;
   }
   if (self.hasIType) {
     hashCode = hashCode * 31 + [[NSNumber numberWithInteger:self.iType] hash];
+  }
+  if (self.hasLClubId) {
+    hashCode = hashCode * 31 + [[NSNumber numberWithInteger:self.lClubId] hash];
   }
   hashCode = hashCode * 31 + [self.unknownFields hash];
   return hashCode;
@@ -112228,6 +112251,9 @@ static CSGetLeagueClubMembers* defaultCSGetLeagueClubMembersInstance = nil;
   if (other.hasIType) {
     [self setIType:other.iType];
   }
+  if (other.hasLClubId) {
+    [self setLClubId:other.lClubId];
+  }
   [self mergeUnknownFields:other.unknownFields];
   return self;
 }
@@ -112255,6 +112281,10 @@ static CSGetLeagueClubMembers* defaultCSGetLeagueClubMembersInstance = nil;
       }
       case 16: {
         [self setIType:[input readInt32]];
+        break;
+      }
+      case 24: {
+        [self setLClubId:[input readInt32]];
         break;
       }
     }
@@ -112290,6 +112320,22 @@ static CSGetLeagueClubMembers* defaultCSGetLeagueClubMembersInstance = nil;
 - (CSGetLeagueClubMembersBuilder*) clearIType {
   result.hasIType = NO;
   result.iType = 0;
+  return self;
+}
+- (BOOL) hasLClubId {
+  return result.hasLClubId;
+}
+- (SInt32) lClubId {
+  return result.lClubId;
+}
+- (CSGetLeagueClubMembersBuilder*) setLClubId:(SInt32) value {
+  result.hasLClubId = YES;
+  result.lClubId = value;
+  return self;
+}
+- (CSGetLeagueClubMembersBuilder*) clearLClubId {
+  result.hasLClubId = NO;
+  result.lClubId = 0;
   return self;
 }
 @end
