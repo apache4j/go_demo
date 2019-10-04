@@ -24545,18 +24545,18 @@ BOOL INSURANCE_STATUSIsValidValue(INSURANCE_STATUS value);
 @interface CSGetLeagueClubMembers : PBGeneratedMessage {
 @private
   BOOL hasLLeagueId_:1;
-  BOOL hasIType_:1;
   BOOL hasLClubId_:1;
+  BOOL hasIType_:1;
   SInt64 lLeagueId;
+  SInt64 lClubId;
   SInt32 iType;
-  SInt32 lClubId;
 }
 - (BOOL) hasLLeagueId;
 - (BOOL) hasIType;
 - (BOOL) hasLClubId;
 @property (readonly) SInt64 lLeagueId;
 @property (readonly) SInt32 iType;
-@property (readonly) SInt32 lClubId;
+@property (readonly) SInt64 lClubId;
 
 + (CSGetLeagueClubMembers*) defaultInstance;
 - (CSGetLeagueClubMembers*) defaultInstance;
@@ -24604,8 +24604,8 @@ BOOL INSURANCE_STATUSIsValidValue(INSURANCE_STATUS value);
 - (CSGetLeagueClubMembersBuilder*) clearIType;
 
 - (BOOL) hasLClubId;
-- (SInt32) lClubId;
-- (CSGetLeagueClubMembersBuilder*) setLClubId:(SInt32) value;
+- (SInt64) lClubId;
+- (CSGetLeagueClubMembersBuilder*) setLClubId:(SInt64) value;
 - (CSGetLeagueClubMembersBuilder*) clearLClubId;
 @end
 
