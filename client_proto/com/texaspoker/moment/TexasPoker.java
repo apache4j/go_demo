@@ -299882,7 +299882,7 @@ public final class TexasPoker {
     int getIType();
 
     /**
-     * <code>optional int32 lClubID = 3;</code>
+     * <code>optional int64 lClubID = 3;</code>
      *
      * <pre>
      *拉取俱乐部管理员id     拉俱乐部管理员时 lLeagueID传0      
@@ -299890,13 +299890,13 @@ public final class TexasPoker {
      */
     boolean hasLClubID();
     /**
-     * <code>optional int32 lClubID = 3;</code>
+     * <code>optional int64 lClubID = 3;</code>
      *
      * <pre>
      *拉取俱乐部管理员id     拉俱乐部管理员时 lLeagueID传0      
      * </pre>
      */
-    int getLClubID();
+    long getLClubID();
   }
   /**
    * Protobuf type {@code texaspoker.CSGetLeagueClubMembers}
@@ -299962,7 +299962,7 @@ public final class TexasPoker {
             }
             case 24: {
               bitField0_ |= 0x00000004;
-              lClubID_ = input.readInt32();
+              lClubID_ = input.readInt64();
               break;
             }
           }
@@ -300044,9 +300044,9 @@ public final class TexasPoker {
     }
 
     public static final int LCLUBID_FIELD_NUMBER = 3;
-    private int lClubID_;
+    private long lClubID_;
     /**
-     * <code>optional int32 lClubID = 3;</code>
+     * <code>optional int64 lClubID = 3;</code>
      *
      * <pre>
      *拉取俱乐部管理员id     拉俱乐部管理员时 lLeagueID传0      
@@ -300056,20 +300056,20 @@ public final class TexasPoker {
       return ((bitField0_ & 0x00000004) == 0x00000004);
     }
     /**
-     * <code>optional int32 lClubID = 3;</code>
+     * <code>optional int64 lClubID = 3;</code>
      *
      * <pre>
      *拉取俱乐部管理员id     拉俱乐部管理员时 lLeagueID传0      
      * </pre>
      */
-    public int getLClubID() {
+    public long getLClubID() {
       return lClubID_;
     }
 
     private void initFields() {
       lLeagueID_ = 0L;
       iType_ = 0;
-      lClubID_ = 0;
+      lClubID_ = 0L;
     }
     private byte memoizedIsInitialized = -1;
     public final boolean isInitialized() {
@@ -300095,7 +300095,7 @@ public final class TexasPoker {
         output.writeInt32(2, iType_);
       }
       if (((bitField0_ & 0x00000004) == 0x00000004)) {
-        output.writeInt32(3, lClubID_);
+        output.writeInt64(3, lClubID_);
       }
       getUnknownFields().writeTo(output);
     }
@@ -300116,7 +300116,7 @@ public final class TexasPoker {
       }
       if (((bitField0_ & 0x00000004) == 0x00000004)) {
         size += com.google.protobuf.CodedOutputStream
-          .computeInt32Size(3, lClubID_);
+          .computeInt64Size(3, lClubID_);
       }
       size += getUnknownFields().getSerializedSize();
       memoizedSerializedSize = size;
@@ -300239,7 +300239,7 @@ public final class TexasPoker {
         bitField0_ = (bitField0_ & ~0x00000001);
         iType_ = 0;
         bitField0_ = (bitField0_ & ~0x00000002);
-        lClubID_ = 0;
+        lClubID_ = 0L;
         bitField0_ = (bitField0_ & ~0x00000004);
         return this;
       }
@@ -300417,9 +300417,9 @@ public final class TexasPoker {
         return this;
       }
 
-      private int lClubID_ ;
+      private long lClubID_ ;
       /**
-       * <code>optional int32 lClubID = 3;</code>
+       * <code>optional int64 lClubID = 3;</code>
        *
        * <pre>
        *拉取俱乐部管理员id     拉俱乐部管理员时 lLeagueID传0      
@@ -300429,30 +300429,30 @@ public final class TexasPoker {
         return ((bitField0_ & 0x00000004) == 0x00000004);
       }
       /**
-       * <code>optional int32 lClubID = 3;</code>
+       * <code>optional int64 lClubID = 3;</code>
        *
        * <pre>
        *拉取俱乐部管理员id     拉俱乐部管理员时 lLeagueID传0      
        * </pre>
        */
-      public int getLClubID() {
+      public long getLClubID() {
         return lClubID_;
       }
       /**
-       * <code>optional int32 lClubID = 3;</code>
+       * <code>optional int64 lClubID = 3;</code>
        *
        * <pre>
        *拉取俱乐部管理员id     拉俱乐部管理员时 lLeagueID传0      
        * </pre>
        */
-      public Builder setLClubID(int value) {
+      public Builder setLClubID(long value) {
         bitField0_ |= 0x00000004;
         lClubID_ = value;
         onChanged();
         return this;
       }
       /**
-       * <code>optional int32 lClubID = 3;</code>
+       * <code>optional int64 lClubID = 3;</code>
        *
        * <pre>
        *拉取俱乐部管理员id     拉俱乐部管理员时 lLeagueID传0      
@@ -300460,7 +300460,7 @@ public final class TexasPoker {
        */
       public Builder clearLClubID() {
         bitField0_ = (bitField0_ & ~0x00000004);
-        lClubID_ = 0;
+        lClubID_ = 0L;
         onChanged();
         return this;
       }
@@ -311221,7 +311221,7 @@ public final class TexasPoker {
       "ationRsp\022-\n\010eErrCode\030\001 \002(\0162\033.texaspoker." +
       "ERROR_CODE_TYPE\"K\n\026CSGetLeagueClubMember" +
       "s\022\021\n\tlLeagueID\030\001 \002(\003\022\r\n\005iType\030\002 \001(\005\022\017\n\007l" +
-      "ClubID\030\003 \001(\005\"b\n\031SCGetLeagueClubMembersRs" +
+      "ClubID\030\003 \001(\003\"b\n\031SCGetLeagueClubMembersRs" +
       "p\022-\n\010eErrCode\030\001 \002(\0162\033.texaspoker.ERROR_C" +
       "ODE_TYPE\022\026\n\016vClubManagerID\030\002 \003(\003\"Z\n\021CSEn" +
       "terGameRoomH5\022\014\n\004uuid\030\001 \002(\003\022\023\n\013lGameRoom" +
