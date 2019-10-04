@@ -205,6 +205,8 @@
 @class CSGetLastPokerHandResultBuilder;
 @class CSGetLastPokerTextHandResult;
 @class CSGetLastPokerTextHandResultBuilder;
+@class CSGetLeagueClubMembers;
+@class CSGetLeagueClubMembersBuilder;
 @class CSGetLoginReward;
 @class CSGetLoginRewardBuilder;
 @class CSGetMTTBillInfoByRoomID;
@@ -921,6 +923,8 @@
 @class SCGetLastPokerHandResultRspBuilder;
 @class SCGetLastPokerTextHandResultRsp;
 @class SCGetLastPokerTextHandResultRspBuilder;
+@class SCGetLeagueClubMembersRsp;
+@class SCGetLeagueClubMembersRspBuilder;
 @class SCGetLoginRewardRsp;
 @class SCGetLoginRewardRspBuilder;
 @class SCGetMTTBillInfoByRoomIDRsp;

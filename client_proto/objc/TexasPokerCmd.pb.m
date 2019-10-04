@@ -456,6 +456,7 @@ BOOL TEXAS_CMDIsValidValue(TEXAS_CMD value) {
     case TEXAS_CMDCmdCsregetCommonVerifyCode:
     case TEXAS_CMDCmdCsgetUserStrId:
     case TEXAS_CMDCmdScpushVoicePrintVerification:
+    case TEXAS_CMDCmdCsgetLeagueClubMembers:
     case TEXAS_CMDCmdCsenterGameRoomH5:
     case TEXAS_CMDCmdCsshowCardsH5:
     case TEXAS_CMDCmdCsgetGameRoomInfoByRoomIdh5:
@@ -900,6 +901,7 @@ BOOL TEXAS_CMDIsValidValue(TEXAS_CMD value) {
     case TEXAS_CMDCmdScregetCommonVerifyCodeRsp:
     case TEXAS_CMDCmdScgetUserStrIdrsp:
     case TEXAS_CMDCmdCspushVoicePrintVerificationRsp:
+    case TEXAS_CMDCmdScgetLeagueClubMembersRsp:
     case TEXAS_CMDCmdScenterGameRoomH5Rsp:
     case TEXAS_CMDCmdScshowCardsH5Rsp:
     case TEXAS_CMDCmdScgetGameRoomInfoByRoomIdh5Rsp:
