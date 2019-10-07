@@ -19,12 +19,27 @@ message GetAllPhrasesResponse{
 
 //注册声纹
 message CreateVoiceEnrollmentRequest{
-	required int64 uuid = 1 ;   //采集一次成功,返回1 采集一个短语成功,返回2 采集全部成功,返回3
+	required int64 uuid = 1 ;
 	optional string phrase = 2 ;//用户选择的注册短语
 	optional bytes file = 3 ;//语音文件路径
 }
 
 message CreateVoiceEnrollmentResponse{
+	//采集一次成功,返回1 采集一个短语成功,返回2 采集全部成功,
+	/*	SUCC	Successful API call							//注册成功
+        MISP	Missing Parameters							//缺少参数             		返回11
+        INCP	Incorrect contentLanguage Parameters		//不正确的语言参数				返回12
+        INPP	Incorrect phrase Parameter 					//短语不正确					返回13
+        DDNE	Data does not exist							//数据不存在					返回14
+        IFAD	Incorrect formatted audio Data				//格式错误的音频数据			返回15
+        SRNR	Sound recording does not meet requirements	//录音不符合要求				返回16
+        SSTQ	Speaker is speaking too quiet				//演讲者说话太安静				返回17
+        SSTL	Speaker is speaking too loud				//演讲者说话太大声				返回18
+        NEHSD	Not enough human speech detected			//未检测到足够的人类语音		返回19
+        STTF	Speech to text failed						//文字对话失败(不是念的短语)	返回20
+        RWPU	Recording was previously used				//以前使用过录音				返回21
+        UNFD	User not found								//用户不存在					返回22
+        */
 	required int32 vErrCode = 1;
 	optional string phrase = 2 ;//当错误码为2时返回下一个短语
 }
@@ -70,6 +85,20 @@ message VerifyVoiceRequest{
     optional int64 roomid = 7;//房间id
 }
 message VerifyVoiceResponse{
+	/*		SUCC	Successful API call							//注册成功					返回1
+			FAIL	The API call completed but failed. Example: Verification Unsuccessful	返回10
+        	MISP	Missing Parameters							//缺少参数             		返回11
+        	INCP	Incorrect contentLanguage Parameters		//不正确的语言参数				返回12
+        	INPP	Incorrect phrase Parameter 					//短语不正确					返回13
+        	DDNE	Data does not exist							//数据不存在					返回14
+        	IFAD	Incorrect formatted audio Data				//格式错误的音频数据			返回15
+        	SRNR	Sound recording does not meet requirements	//录音不符合要求				返回16
+        	SSTQ	Speaker is speaking too quiet				//演讲者说话太安静				返回17
+        	SSTL	Speaker is speaking too loud				//演讲者说话太大声				返回18
+        	NEHSD	Not enough human speech detected			//未检测到足够的人类语音		返回19
+        	STTF	Speech to text failed						//文字对话失败(不是念的短语)	返回20
+        	RWPU	Recording was previously used				//以前使用过录音				返回21
+        	UNFD	User not found								//用户不存在					返回22*/
 	required int32 vErrCode = 1;
 	optional int32 count = 2;//验证失败提示还可以验证几次
 }
