@@ -25,8 +25,8 @@ message CreateVoiceEnrollmentRequest{
 }
 
 message CreateVoiceEnrollmentResponse{
-	//采集一次成功,返回1 采集一个短语成功,返回2 采集全部成功,
-	/*	SUCC	Successful API call							//注册成功
+	//采集一次成功,返回1 采集一个短语成功,返回2 采集全部成功,3,(除了返回1 ,其他都是采集失败)
+	/*	SUCC	Successful API call							//注册成功					返回1
         MISP	Missing Parameters							//缺少参数             		返回11
         INCP	Incorrect contentLanguage Parameters		//不正确的语言参数				返回12
         INPP	Incorrect phrase Parameter 					//短语不正确					返回13
