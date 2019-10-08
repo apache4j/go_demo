@@ -131,6 +131,7 @@ message DeleteGroupResponse{
 //获得玩家今日验证总次数
 message GetVerifyCountRequest{
 	required int64 uuid = 1;
+	optional int64 currentTime = 2;//当前时间戳
 }
 message GetVerifyCountResponse{
 	required int32 vErrCode = 1;
