@@ -3371,7 +3371,7 @@ public final class TexasPokerHttpVoice {
      * <code>optional bytes file = 3;</code>
      *
      * <pre>
-     *语音文件路径
+     *语音字节数组
      * </pre>
      */
     boolean hasFile();
@@ -3379,7 +3379,7 @@ public final class TexasPokerHttpVoice {
      * <code>optional bytes file = 3;</code>
      *
      * <pre>
-     *语音文件路径
+     *语音字节数组
      * </pre>
      */
     com.google.protobuf.ByteString getFile();
@@ -3659,7 +3659,7 @@ public final class TexasPokerHttpVoice {
      * <code>optional bytes file = 3;</code>
      *
      * <pre>
-     *语音文件路径
+     *语音字节数组
      * </pre>
      */
     public boolean hasFile() {
@@ -3669,7 +3669,7 @@ public final class TexasPokerHttpVoice {
      * <code>optional bytes file = 3;</code>
      *
      * <pre>
-     *语音文件路径
+     *语音字节数组
      * </pre>
      */
     public com.google.protobuf.ByteString getFile() {
@@ -4250,7 +4250,7 @@ public final class TexasPokerHttpVoice {
        * <code>optional bytes file = 3;</code>
        *
        * <pre>
-       *语音文件路径
+       *语音字节数组
        * </pre>
        */
       public boolean hasFile() {
@@ -4260,7 +4260,7 @@ public final class TexasPokerHttpVoice {
        * <code>optional bytes file = 3;</code>
        *
        * <pre>
-       *语音文件路径
+       *语音字节数组
        * </pre>
        */
       public com.google.protobuf.ByteString getFile() {
@@ -4270,7 +4270,7 @@ public final class TexasPokerHttpVoice {
        * <code>optional bytes file = 3;</code>
        *
        * <pre>
-       *语音文件路径
+       *语音字节数组
        * </pre>
        */
       public Builder setFile(com.google.protobuf.ByteString value) {
@@ -4286,7 +4286,7 @@ public final class TexasPokerHttpVoice {
        * <code>optional bytes file = 3;</code>
        *
        * <pre>
-       *语音文件路径
+       *语音字节数组
        * </pre>
        */
       public Builder clearFile() {

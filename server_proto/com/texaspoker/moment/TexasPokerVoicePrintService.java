@@ -1115,18 +1115,10 @@ public final class TexasPokerVoicePrintService {
 
     /**
      * <code>required int64 uuid = 1;</code>
-     *
-     * <pre>
-     *采集一次成功,返回1 采集一个短语成功,返回2 采集全部成功,返回3
-     * </pre>
      */
     boolean hasUuid();
     /**
      * <code>required int64 uuid = 1;</code>
-     *
-     * <pre>
-     *采集一次成功,返回1 采集一个短语成功,返回2 采集全部成功,返回3
-     * </pre>
      */
     long getUuid();
 
@@ -1289,20 +1281,12 @@ public final class TexasPokerVoicePrintService {
     private long uuid_;
     /**
      * <code>required int64 uuid = 1;</code>
-     *
-     * <pre>
-     *采集一次成功,返回1 采集一个短语成功,返回2 采集全部成功,返回3
-     * </pre>
      */
     public boolean hasUuid() {
       return ((bitField0_ & 0x00000001) == 0x00000001);
     }
     /**
      * <code>required int64 uuid = 1;</code>
-     *
-     * <pre>
-     *采集一次成功,返回1 采集一个短语成功,返回2 采集全部成功,返回3
-     * </pre>
      */
     public long getUuid() {
       return uuid_;
@@ -1665,30 +1649,18 @@ public final class TexasPokerVoicePrintService {
       private long uuid_ ;
       /**
        * <code>required int64 uuid = 1;</code>
-       *
-       * <pre>
-       *采集一次成功,返回1 采集一个短语成功,返回2 采集全部成功,返回3
-       * </pre>
        */
       public boolean hasUuid() {
         return ((bitField0_ & 0x00000001) == 0x00000001);
       }
       /**
        * <code>required int64 uuid = 1;</code>
-       *
-       * <pre>
-       *采集一次成功,返回1 采集一个短语成功,返回2 采集全部成功,返回3
-       * </pre>
        */
       public long getUuid() {
         return uuid_;
       }
       /**
        * <code>required int64 uuid = 1;</code>
-       *
-       * <pre>
-       *采集一次成功,返回1 采集一个短语成功,返回2 采集全部成功,返回3
-       * </pre>
        */
       public Builder setUuid(long value) {
         bitField0_ |= 0x00000001;
@@ -1698,10 +1670,6 @@ public final class TexasPokerVoicePrintService {
       }
       /**
        * <code>required int64 uuid = 1;</code>
-       *
-       * <pre>
-       *采集一次成功,返回1 采集一个短语成功,返回2 采集全部成功,返回3
-       * </pre>
        */
       public Builder clearUuid() {
         bitField0_ = (bitField0_ & ~0x00000001);
@@ -1878,10 +1846,42 @@ public final class TexasPokerVoicePrintService {
 
     /**
      * <code>required int32 vErrCode = 1;</code>
+     *
+     * <pre>
+     *	SUCC	Successful API call							//注册成功					返回1
+     *MISP	Missing Parameters							//缺少参数             		返回11
+     *INCP	Incorrect contentLanguage Parameters		//不正确的语言参数				返回12
+     *INPP	Incorrect phrase Parameter 					//短语不正确					返回13
+     *DDNE	Data does not exist							//数据不存在					返回14
+     *IFAD	Incorrect formatted audio Data				//格式错误的音频数据			返回15
+     *SRNR	Sound recording does not meet requirements	//录音不符合要求				返回16
+     *SSTQ	Speaker is speaking too quiet				//演讲者说话太安静				返回17
+     *SSTL	Speaker is speaking too loud				//演讲者说话太大声				返回18
+     *NEHSD	Not enough human speech detected			//未检测到足够的人类语音		返回19
+     *STTF	Speech to text failed						//文字对话失败(不是念的短语)	返回20
+     *RWPU	Recording was previously used				//以前使用过录音				返回21
+     *UNFD	User not found								//用户不存在					返回22
+     * </pre>
      */
     boolean hasVErrCode();
     /**
      * <code>required int32 vErrCode = 1;</code>
+     *
+     * <pre>
+     *	SUCC	Successful API call							//注册成功					返回1
+     *MISP	Missing Parameters							//缺少参数             		返回11
+     *INCP	Incorrect contentLanguage Parameters		//不正确的语言参数				返回12
+     *INPP	Incorrect phrase Parameter 					//短语不正确					返回13
+     *DDNE	Data does not exist							//数据不存在					返回14
+     *IFAD	Incorrect formatted audio Data				//格式错误的音频数据			返回15
+     *SRNR	Sound recording does not meet requirements	//录音不符合要求				返回16
+     *SSTQ	Speaker is speaking too quiet				//演讲者说话太安静				返回17
+     *SSTL	Speaker is speaking too loud				//演讲者说话太大声				返回18
+     *NEHSD	Not enough human speech detected			//未检测到足够的人类语音		返回19
+     *STTF	Speech to text failed						//文字对话失败(不是念的短语)	返回20
+     *RWPU	Recording was previously used				//以前使用过录音				返回21
+     *UNFD	User not found								//用户不存在					返回22
+     * </pre>
      */
     int getVErrCode();
 
@@ -1913,6 +1913,10 @@ public final class TexasPokerVoicePrintService {
   }
   /**
    * Protobuf type {@code texaspoker.CreateVoiceEnrollmentResponse}
+   *
+   * <pre>
+   *采集一次成功,返回1 采集一个短语成功,返回2 采集全部成功,3,(除了返回1 ,其他都是采集失败)
+   * </pre>
    */
   public static final class CreateVoiceEnrollmentResponse extends
       com.google.protobuf.GeneratedMessage implements
@@ -2018,12 +2022,44 @@ public final class TexasPokerVoicePrintService {
     private int vErrCode_;
     /**
      * <code>required int32 vErrCode = 1;</code>
+     *
+     * <pre>
+     *	SUCC	Successful API call							//注册成功					返回1
+     *MISP	Missing Parameters							//缺少参数             		返回11
+     *INCP	Incorrect contentLanguage Parameters		//不正确的语言参数				返回12
+     *INPP	Incorrect phrase Parameter 					//短语不正确					返回13
+     *DDNE	Data does not exist							//数据不存在					返回14
+     *IFAD	Incorrect formatted audio Data				//格式错误的音频数据			返回15
+     *SRNR	Sound recording does not meet requirements	//录音不符合要求				返回16
+     *SSTQ	Speaker is speaking too quiet				//演讲者说话太安静				返回17
+     *SSTL	Speaker is speaking too loud				//演讲者说话太大声				返回18
+     *NEHSD	Not enough human speech detected			//未检测到足够的人类语音		返回19
+     *STTF	Speech to text failed						//文字对话失败(不是念的短语)	返回20
+     *RWPU	Recording was previously used				//以前使用过录音				返回21
+     *UNFD	User not found								//用户不存在					返回22
+     * </pre>
      */
     public boolean hasVErrCode() {
       return ((bitField0_ & 0x00000001) == 0x00000001);
     }
     /**
      * <code>required int32 vErrCode = 1;</code>
+     *
+     * <pre>
+     *	SUCC	Successful API call							//注册成功					返回1
+     *MISP	Missing Parameters							//缺少参数             		返回11
+     *INCP	Incorrect contentLanguage Parameters		//不正确的语言参数				返回12
+     *INPP	Incorrect phrase Parameter 					//短语不正确					返回13
+     *DDNE	Data does not exist							//数据不存在					返回14
+     *IFAD	Incorrect formatted audio Data				//格式错误的音频数据			返回15
+     *SRNR	Sound recording does not meet requirements	//录音不符合要求				返回16
+     *SSTQ	Speaker is speaking too quiet				//演讲者说话太安静				返回17
+     *SSTL	Speaker is speaking too loud				//演讲者说话太大声				返回18
+     *NEHSD	Not enough human speech detected			//未检测到足够的人类语音		返回19
+     *STTF	Speech to text failed						//文字对话失败(不是念的短语)	返回20
+     *RWPU	Recording was previously used				//以前使用过录音				返回21
+     *UNFD	User not found								//用户不存在					返回22
+     * </pre>
      */
     public int getVErrCode() {
       return vErrCode_;
@@ -2207,6 +2243,10 @@ public final class TexasPokerVoicePrintService {
     }
     /**
      * Protobuf type {@code texaspoker.CreateVoiceEnrollmentResponse}
+     *
+     * <pre>
+     *采集一次成功,返回1 采集一个短语成功,返回2 采集全部成功,3,(除了返回1 ,其他都是采集失败)
+     * </pre>
      */
     public static final class Builder extends
         com.google.protobuf.GeneratedMessage.Builder<Builder> implements
@@ -2342,18 +2382,66 @@ public final class TexasPokerVoicePrintService {
       private int vErrCode_ ;
       /**
        * <code>required int32 vErrCode = 1;</code>
+       *
+       * <pre>
+       *	SUCC	Successful API call							//注册成功					返回1
+       *MISP	Missing Parameters							//缺少参数             		返回11
+       *INCP	Incorrect contentLanguage Parameters		//不正确的语言参数				返回12
+       *INPP	Incorrect phrase Parameter 					//短语不正确					返回13
+       *DDNE	Data does not exist							//数据不存在					返回14
+       *IFAD	Incorrect formatted audio Data				//格式错误的音频数据			返回15
+       *SRNR	Sound recording does not meet requirements	//录音不符合要求				返回16
+       *SSTQ	Speaker is speaking too quiet				//演讲者说话太安静				返回17
+       *SSTL	Speaker is speaking too loud				//演讲者说话太大声				返回18
+       *NEHSD	Not enough human speech detected			//未检测到足够的人类语音		返回19
+       *STTF	Speech to text failed						//文字对话失败(不是念的短语)	返回20
+       *RWPU	Recording was previously used				//以前使用过录音				返回21
+       *UNFD	User not found								//用户不存在					返回22
+       * </pre>
        */
       public boolean hasVErrCode() {
         return ((bitField0_ & 0x00000001) == 0x00000001);
       }
       /**
        * <code>required int32 vErrCode = 1;</code>
+       *
+       * <pre>
+       *	SUCC	Successful API call							//注册成功					返回1
+       *MISP	Missing Parameters							//缺少参数             		返回11
+       *INCP	Incorrect contentLanguage Parameters		//不正确的语言参数				返回12
+       *INPP	Incorrect phrase Parameter 					//短语不正确					返回13
+       *DDNE	Data does not exist							//数据不存在					返回14
+       *IFAD	Incorrect formatted audio Data				//格式错误的音频数据			返回15
+       *SRNR	Sound recording does not meet requirements	//录音不符合要求				返回16
+       *SSTQ	Speaker is speaking too quiet				//演讲者说话太安静				返回17
+       *SSTL	Speaker is speaking too loud				//演讲者说话太大声				返回18
+       *NEHSD	Not enough human speech detected			//未检测到足够的人类语音		返回19
+       *STTF	Speech to text failed						//文字对话失败(不是念的短语)	返回20
+       *RWPU	Recording was previously used				//以前使用过录音				返回21
+       *UNFD	User not found								//用户不存在					返回22
+       * </pre>
        */
       public int getVErrCode() {
         return vErrCode_;
       }
       /**
        * <code>required int32 vErrCode = 1;</code>
+       *
+       * <pre>
+       *	SUCC	Successful API call							//注册成功					返回1
+       *MISP	Missing Parameters							//缺少参数             		返回11
+       *INCP	Incorrect contentLanguage Parameters		//不正确的语言参数				返回12
+       *INPP	Incorrect phrase Parameter 					//短语不正确					返回13
+       *DDNE	Data does not exist							//数据不存在					返回14
+       *IFAD	Incorrect formatted audio Data				//格式错误的音频数据			返回15
+       *SRNR	Sound recording does not meet requirements	//录音不符合要求				返回16
+       *SSTQ	Speaker is speaking too quiet				//演讲者说话太安静				返回17
+       *SSTL	Speaker is speaking too loud				//演讲者说话太大声				返回18
+       *NEHSD	Not enough human speech detected			//未检测到足够的人类语音		返回19
+       *STTF	Speech to text failed						//文字对话失败(不是念的短语)	返回20
+       *RWPU	Recording was previously used				//以前使用过录音				返回21
+       *UNFD	User not found								//用户不存在					返回22
+       * </pre>
        */
       public Builder setVErrCode(int value) {
         bitField0_ |= 0x00000001;
@@ -2363,6 +2451,22 @@ public final class TexasPokerVoicePrintService {
       }
       /**
        * <code>required int32 vErrCode = 1;</code>
+       *
+       * <pre>
+       *	SUCC	Successful API call							//注册成功					返回1
+       *MISP	Missing Parameters							//缺少参数             		返回11
+       *INCP	Incorrect contentLanguage Parameters		//不正确的语言参数				返回12
+       *INPP	Incorrect phrase Parameter 					//短语不正确					返回13
+       *DDNE	Data does not exist							//数据不存在					返回14
+       *IFAD	Incorrect formatted audio Data				//格式错误的音频数据			返回15
+       *SRNR	Sound recording does not meet requirements	//录音不符合要求				返回16
+       *SSTQ	Speaker is speaking too quiet				//演讲者说话太安静				返回17
+       *SSTL	Speaker is speaking too loud				//演讲者说话太大声				返回18
+       *NEHSD	Not enough human speech detected			//未检测到足够的人类语音		返回19
+       *STTF	Speech to text failed						//文字对话失败(不是念的短语)	返回20
+       *RWPU	Recording was previously used				//以前使用过录音				返回21
+       *UNFD	User not found								//用户不存在					返回22
+       * </pre>
        */
       public Builder clearVErrCode() {
         bitField0_ = (bitField0_ & ~0x00000001);
@@ -6783,10 +6887,44 @@ public final class TexasPokerVoicePrintService {
 
     /**
      * <code>required int32 vErrCode = 1;</code>
+     *
+     * <pre>
+     *		SUCC	Successful API call							//注册成功					返回1
+     *FAIL	The API call completed but failed. Example: Verification Unsuccessful	返回10
+     *MISP	Missing Parameters							//缺少参数             		返回11
+     *INCP	Incorrect contentLanguage Parameters		//不正确的语言参数				返回12
+     *INPP	Incorrect phrase Parameter 					//短语不正确					返回13
+     *DDNE	Data does not exist							//数据不存在					返回14
+     *IFAD	Incorrect formatted audio Data				//格式错误的音频数据			返回15
+     *SRNR	Sound recording does not meet requirements	//录音不符合要求				返回16
+     *SSTQ	Speaker is speaking too quiet				//演讲者说话太安静				返回17
+     *SSTL	Speaker is speaking too loud				//演讲者说话太大声				返回18
+     *NEHSD	Not enough human speech detected			//未检测到足够的人类语音		返回19
+     *STTF	Speech to text failed						//文字对话失败(不是念的短语)	返回20
+     *RWPU	Recording was previously used				//以前使用过录音				返回21
+     *UNFD	User not found								//用户不存在					返回22
+     * </pre>
      */
     boolean hasVErrCode();
     /**
      * <code>required int32 vErrCode = 1;</code>
+     *
+     * <pre>
+     *		SUCC	Successful API call							//注册成功					返回1
+     *FAIL	The API call completed but failed. Example: Verification Unsuccessful	返回10
+     *MISP	Missing Parameters							//缺少参数             		返回11
+     *INCP	Incorrect contentLanguage Parameters		//不正确的语言参数				返回12
+     *INPP	Incorrect phrase Parameter 					//短语不正确					返回13
+     *DDNE	Data does not exist							//数据不存在					返回14
+     *IFAD	Incorrect formatted audio Data				//格式错误的音频数据			返回15
+     *SRNR	Sound recording does not meet requirements	//录音不符合要求				返回16
+     *SSTQ	Speaker is speaking too quiet				//演讲者说话太安静				返回17
+     *SSTL	Speaker is speaking too loud				//演讲者说话太大声				返回18
+     *NEHSD	Not enough human speech detected			//未检测到足够的人类语音		返回19
+     *STTF	Speech to text failed						//文字对话失败(不是念的短语)	返回20
+     *RWPU	Recording was previously used				//以前使用过录音				返回21
+     *UNFD	User not found								//用户不存在					返回22
+     * </pre>
      */
     int getVErrCode();
 
@@ -6913,12 +7051,46 @@ public final class TexasPokerVoicePrintService {
     private int vErrCode_;
     /**
      * <code>required int32 vErrCode = 1;</code>
+     *
+     * <pre>
+     *		SUCC	Successful API call							//注册成功					返回1
+     *FAIL	The API call completed but failed. Example: Verification Unsuccessful	返回10
+     *MISP	Missing Parameters							//缺少参数             		返回11
+     *INCP	Incorrect contentLanguage Parameters		//不正确的语言参数				返回12
+     *INPP	Incorrect phrase Parameter 					//短语不正确					返回13
+     *DDNE	Data does not exist							//数据不存在					返回14
+     *IFAD	Incorrect formatted audio Data				//格式错误的音频数据			返回15
+     *SRNR	Sound recording does not meet requirements	//录音不符合要求				返回16
+     *SSTQ	Speaker is speaking too quiet				//演讲者说话太安静				返回17
+     *SSTL	Speaker is speaking too loud				//演讲者说话太大声				返回18
+     *NEHSD	Not enough human speech detected			//未检测到足够的人类语音		返回19
+     *STTF	Speech to text failed						//文字对话失败(不是念的短语)	返回20
+     *RWPU	Recording was previously used				//以前使用过录音				返回21
+     *UNFD	User not found								//用户不存在					返回22
+     * </pre>
      */
     public boolean hasVErrCode() {
       return ((bitField0_ & 0x00000001) == 0x00000001);
     }
     /**
      * <code>required int32 vErrCode = 1;</code>
+     *
+     * <pre>
+     *		SUCC	Successful API call							//注册成功					返回1
+     *FAIL	The API call completed but failed. Example: Verification Unsuccessful	返回10
+     *MISP	Missing Parameters							//缺少参数             		返回11
+     *INCP	Incorrect contentLanguage Parameters		//不正确的语言参数				返回12
+     *INPP	Incorrect phrase Parameter 					//短语不正确					返回13
+     *DDNE	Data does not exist							//数据不存在					返回14
+     *IFAD	Incorrect formatted audio Data				//格式错误的音频数据			返回15
+     *SRNR	Sound recording does not meet requirements	//录音不符合要求				返回16
+     *SSTQ	Speaker is speaking too quiet				//演讲者说话太安静				返回17
+     *SSTL	Speaker is speaking too loud				//演讲者说话太大声				返回18
+     *NEHSD	Not enough human speech detected			//未检测到足够的人类语音		返回19
+     *STTF	Speech to text failed						//文字对话失败(不是念的短语)	返回20
+     *RWPU	Recording was previously used				//以前使用过录音				返回21
+     *UNFD	User not found								//用户不存在					返回22
+     * </pre>
      */
     public int getVErrCode() {
       return vErrCode_;
@@ -7204,18 +7376,69 @@ public final class TexasPokerVoicePrintService {
       private int vErrCode_ ;
       /**
        * <code>required int32 vErrCode = 1;</code>
+       *
+       * <pre>
+       *		SUCC	Successful API call							//注册成功					返回1
+       *FAIL	The API call completed but failed. Example: Verification Unsuccessful	返回10
+       *MISP	Missing Parameters							//缺少参数             		返回11
+       *INCP	Incorrect contentLanguage Parameters		//不正确的语言参数				返回12
+       *INPP	Incorrect phrase Parameter 					//短语不正确					返回13
+       *DDNE	Data does not exist							//数据不存在					返回14
+       *IFAD	Incorrect formatted audio Data				//格式错误的音频数据			返回15
+       *SRNR	Sound recording does not meet requirements	//录音不符合要求				返回16
+       *SSTQ	Speaker is speaking too quiet				//演讲者说话太安静				返回17
+       *SSTL	Speaker is speaking too loud				//演讲者说话太大声				返回18
+       *NEHSD	Not enough human speech detected			//未检测到足够的人类语音		返回19
+       *STTF	Speech to text failed						//文字对话失败(不是念的短语)	返回20
+       *RWPU	Recording was previously used				//以前使用过录音				返回21
+       *UNFD	User not found								//用户不存在					返回22
+       * </pre>
        */
       public boolean hasVErrCode() {
         return ((bitField0_ & 0x00000001) == 0x00000001);
       }
       /**
        * <code>required int32 vErrCode = 1;</code>
+       *
+       * <pre>
+       *		SUCC	Successful API call							//注册成功					返回1
+       *FAIL	The API call completed but failed. Example: Verification Unsuccessful	返回10
+       *MISP	Missing Parameters							//缺少参数             		返回11
+       *INCP	Incorrect contentLanguage Parameters		//不正确的语言参数				返回12
+       *INPP	Incorrect phrase Parameter 					//短语不正确					返回13
+       *DDNE	Data does not exist							//数据不存在					返回14
+       *IFAD	Incorrect formatted audio Data				//格式错误的音频数据			返回15
+       *SRNR	Sound recording does not meet requirements	//录音不符合要求				返回16
+       *SSTQ	Speaker is speaking too quiet				//演讲者说话太安静				返回17
+       *SSTL	Speaker is speaking too loud				//演讲者说话太大声				返回18
+       *NEHSD	Not enough human speech detected			//未检测到足够的人类语音		返回19
+       *STTF	Speech to text failed						//文字对话失败(不是念的短语)	返回20
+       *RWPU	Recording was previously used				//以前使用过录音				返回21
+       *UNFD	User not found								//用户不存在					返回22
+       * </pre>
        */
       public int getVErrCode() {
         return vErrCode_;
       }
       /**
        * <code>required int32 vErrCode = 1;</code>
+       *
+       * <pre>
+       *		SUCC	Successful API call							//注册成功					返回1
+       *FAIL	The API call completed but failed. Example: Verification Unsuccessful	返回10
+       *MISP	Missing Parameters							//缺少参数             		返回11
+       *INCP	Incorrect contentLanguage Parameters		//不正确的语言参数				返回12
+       *INPP	Incorrect phrase Parameter 					//短语不正确					返回13
+       *DDNE	Data does not exist							//数据不存在					返回14
+       *IFAD	Incorrect formatted audio Data				//格式错误的音频数据			返回15
+       *SRNR	Sound recording does not meet requirements	//录音不符合要求				返回16
+       *SSTQ	Speaker is speaking too quiet				//演讲者说话太安静				返回17
+       *SSTL	Speaker is speaking too loud				//演讲者说话太大声				返回18
+       *NEHSD	Not enough human speech detected			//未检测到足够的人类语音		返回19
+       *STTF	Speech to text failed						//文字对话失败(不是念的短语)	返回20
+       *RWPU	Recording was previously used				//以前使用过录音				返回21
+       *UNFD	User not found								//用户不存在					返回22
+       * </pre>
        */
       public Builder setVErrCode(int value) {
         bitField0_ |= 0x00000001;
@@ -7225,6 +7448,23 @@ public final class TexasPokerVoicePrintService {
       }
       /**
        * <code>required int32 vErrCode = 1;</code>
+       *
+       * <pre>
+       *		SUCC	Successful API call							//注册成功					返回1
+       *FAIL	The API call completed but failed. Example: Verification Unsuccessful	返回10
+       *MISP	Missing Parameters							//缺少参数             		返回11
+       *INCP	Incorrect contentLanguage Parameters		//不正确的语言参数				返回12
+       *INPP	Incorrect phrase Parameter 					//短语不正确					返回13
+       *DDNE	Data does not exist							//数据不存在					返回14
+       *IFAD	Incorrect formatted audio Data				//格式错误的音频数据			返回15
+       *SRNR	Sound recording does not meet requirements	//录音不符合要求				返回16
+       *SSTQ	Speaker is speaking too quiet				//演讲者说话太安静				返回17
+       *SSTL	Speaker is speaking too loud				//演讲者说话太大声				返回18
+       *NEHSD	Not enough human speech detected			//未检测到足够的人类语音		返回19
+       *STTF	Speech to text failed						//文字对话失败(不是念的短语)	返回20
+       *RWPU	Recording was previously used				//以前使用过录音				返回21
+       *UNFD	User not found								//用户不存在					返回22
+       * </pre>
        */
       public Builder clearVErrCode() {
         bitField0_ = (bitField0_ & ~0x00000001);
@@ -9758,6 +9998,23 @@ public final class TexasPokerVoicePrintService {
      * <code>required int64 uuid = 1;</code>
      */
     long getUuid();
+
+    /**
+     * <code>optional int64 currentTime = 2;</code>
+     *
+     * <pre>
+     *当前时间戳
+     * </pre>
+     */
+    boolean hasCurrentTime();
+    /**
+     * <code>optional int64 currentTime = 2;</code>
+     *
+     * <pre>
+     *当前时间戳
+     * </pre>
+     */
+    long getCurrentTime();
   }
   /**
    * Protobuf type {@code texaspoker.GetVerifyCountRequest}
@@ -9820,6 +10077,11 @@ public final class TexasPokerVoicePrintService {
               uuid_ = input.readInt64();
               break;
             }
+            case 16: {
+              bitField0_ |= 0x00000002;
+              currentTime_ = input.readInt64();
+              break;
+            }
           }
         }
       } catch (com.google.protobuf.InvalidProtocolBufferException e) {
@@ -9875,8 +10137,32 @@ public final class TexasPokerVoicePrintService {
       return uuid_;
     }
 
+    public static final int CURRENTTIME_FIELD_NUMBER = 2;
+    private long currentTime_;
+    /**
+     * <code>optional int64 currentTime = 2;</code>
+     *
+     * <pre>
+     *当前时间戳
+     * </pre>
+     */
+    public boolean hasCurrentTime() {
+      return ((bitField0_ & 0x00000002) == 0x00000002);
+    }
+    /**
+     * <code>optional int64 currentTime = 2;</code>
+     *
+     * <pre>
+     *当前时间戳
+     * </pre>
+     */
+    public long getCurrentTime() {
+      return currentTime_;
+    }
+
     private void initFields() {
       uuid_ = 0L;
+      currentTime_ = 0L;
     }
     private byte memoizedIsInitialized = -1;
     public final boolean isInitialized() {
@@ -9898,6 +10184,9 @@ public final class TexasPokerVoicePrintService {
       if (((bitField0_ & 0x00000001) == 0x00000001)) {
         output.writeInt64(1, uuid_);
       }
+      if (((bitField0_ & 0x00000002) == 0x00000002)) {
+        output.writeInt64(2, currentTime_);
+      }
       getUnknownFields().writeTo(output);
     }
 
@@ -9910,6 +10199,10 @@ public final class TexasPokerVoicePrintService {
       if (((bitField0_ & 0x00000001) == 0x00000001)) {
         size += com.google.protobuf.CodedOutputStream
           .computeInt64Size(1, uuid_);
+      }
+      if (((bitField0_ & 0x00000002) == 0x00000002)) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeInt64Size(2, currentTime_);
       }
       size += getUnknownFields().getSerializedSize();
       memoizedSerializedSize = size;
@@ -10034,6 +10327,8 @@ public final class TexasPokerVoicePrintService {
         super.clear();
         uuid_ = 0L;
         bitField0_ = (bitField0_ & ~0x00000001);
+        currentTime_ = 0L;
+        bitField0_ = (bitField0_ & ~0x00000002);
         return this;
       }
 
@@ -10066,6 +10361,10 @@ public final class TexasPokerVoicePrintService {
           to_bitField0_ |= 0x00000001;
         }
         result.uuid_ = uuid_;
+        if (((from_bitField0_ & 0x00000002) == 0x00000002)) {
+          to_bitField0_ |= 0x00000002;
+        }
+        result.currentTime_ = currentTime_;
         result.bitField0_ = to_bitField0_;
         onBuilt();
         return result;
@@ -10084,6 +10383,9 @@ public final class TexasPokerVoicePrintService {
         if (other == com.texaspoker.moment.TexasPokerVoicePrintService.GetVerifyCountRequest.getDefaultInstance()) return this;
         if (other.hasUuid()) {
           setUuid(other.getUuid());
+        }
+        if (other.hasCurrentTime()) {
+          setCurrentTime(other.getCurrentTime());
         }
         this.mergeUnknownFields(other.getUnknownFields());
         return this;
@@ -10144,6 +10446,54 @@ public final class TexasPokerVoicePrintService {
       public Builder clearUuid() {
         bitField0_ = (bitField0_ & ~0x00000001);
         uuid_ = 0L;
+        onChanged();
+        return this;
+      }
+
+      private long currentTime_ ;
+      /**
+       * <code>optional int64 currentTime = 2;</code>
+       *
+       * <pre>
+       *当前时间戳
+       * </pre>
+       */
+      public boolean hasCurrentTime() {
+        return ((bitField0_ & 0x00000002) == 0x00000002);
+      }
+      /**
+       * <code>optional int64 currentTime = 2;</code>
+       *
+       * <pre>
+       *当前时间戳
+       * </pre>
+       */
+      public long getCurrentTime() {
+        return currentTime_;
+      }
+      /**
+       * <code>optional int64 currentTime = 2;</code>
+       *
+       * <pre>
+       *当前时间戳
+       * </pre>
+       */
+      public Builder setCurrentTime(long value) {
+        bitField0_ |= 0x00000002;
+        currentTime_ = value;
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>optional int64 currentTime = 2;</code>
+       *
+       * <pre>
+       *当前时间戳
+       * </pre>
+       */
+      public Builder clearCurrentTime() {
+        bitField0_ = (bitField0_ & ~0x00000002);
+        currentTime_ = 0L;
         onChanged();
         return this;
       }
@@ -13101,40 +13451,41 @@ public final class TexasPokerVoicePrintService {
       "\016\n\006roomId\030\001 \002(\003\"\'\n\023CreateGroupResponse\022\020" +
       "\n\010vErrCode\030\001 \002(\005\"$\n\022DeleteGroupRequest\022\016" +
       "\n\006roomId\030\001 \002(\003\"\'\n\023DeleteGroupResponse\022\020\n" +
-      "\010vErrCode\030\001 \002(\005\"%\n\025GetVerifyCountRequest" +
-      "\022\014\n\004uuid\030\001 \002(\003\">\n\026GetVerifyCountResponse",
-      "\022\020\n\010vErrCode\030\001 \002(\005\022\022\n\ntotalCount\030\002 \002(\005\"w" +
-      "\n\035VerificationVoicePrintRequest\022\016\n\006roomi" +
-      "d\030\001 \002(\003\022\020\n\010fromUuid\030\002 \002(\003\022\016\n\006toUuid\030\003 \002(" +
-      "\003\022\016\n\006clubid\030\004 \002(\003\022\024\n\014roomTypeCode\030\005 \002(\005\"" +
-      "2\n\036VerificationVoicePrintResponse\022\020\n\010vEr" +
-      "rCode\030\001 \002(\0052\346\007\n\021VoicePrintService\022T\n\rget" +
-      "AllPhrases\022 .texaspoker.GetAllPhrasesReq" +
-      "uest\032!.texaspoker.GetAllPhrasesResponse\022" +
-      "l\n\025createVoiceEnrollment\022(.texaspoker.Cr" +
-      "eateVoiceEnrollmentRequest\032).texaspoker.",
-      "CreateVoiceEnrollmentResponse\022E\n\010deRegis" +
-      "t\022\033.texaspoker.DeRegistRequest\032\034.texaspo" +
-      "ker.DeRegistResponse\022Q\n\014getOnePhrase\022\037.t" +
-      "exaspoker.GetOnePhraseRequest\032 .texaspok" +
-      "er.GetOnePhraseResponse\022c\n\022receiveCurren" +
-      "tTime\022%.texaspoker.ReceiveCurrentTimeReq" +
-      "uest\032&.texaspoker.ReceiveCurrentTimeResp" +
-      "onse\022N\n\013verifyVoice\022\036.texaspoker.VerifyV" +
-      "oiceRequest\032\037.texaspoker.VerifyVoiceResp" +
-      "onse\022T\n\rdeVerifyVoice\022 .texaspoker.DeVer",
-      "ifyVoiceRequest\032!.texaspoker.DeVerifyVoi" +
-      "ceResponse\022N\n\013createGroup\022\036.texaspoker.C" +
-      "reateGroupRequest\032\037.texaspoker.CreateGro" +
-      "upResponse\022N\n\013deleteGroup\022\036.texaspoker.D" +
-      "eleteGroupRequest\032\037.texaspoker.DeleteGro" +
-      "upResponse\022W\n\016getVerifyCount\022!.texaspoke" +
-      "r.GetVerifyCountRequest\032\".texaspoker.Get" +
-      "VerifyCountResponse\022o\n\026verificationVoice" +
-      "Print\022).texaspoker.VerificationVoicePrin" +
-      "tRequest\032*.texaspoker.VerificationVoiceP",
-      "rintResponseB7\n\025com.texaspoker.momentB\033T" +
-      "exasPokerVoicePrintService\210\001\001"
+      "\010vErrCode\030\001 \002(\005\":\n\025GetVerifyCountRequest" +
+      "\022\014\n\004uuid\030\001 \002(\003\022\023\n\013currentTime\030\002 \001(\003\">\n\026G",
+      "etVerifyCountResponse\022\020\n\010vErrCode\030\001 \002(\005\022" +
+      "\022\n\ntotalCount\030\002 \002(\005\"w\n\035VerificationVoice" +
+      "PrintRequest\022\016\n\006roomid\030\001 \002(\003\022\020\n\010fromUuid" +
+      "\030\002 \002(\003\022\016\n\006toUuid\030\003 \002(\003\022\016\n\006clubid\030\004 \002(\003\022\024" +
+      "\n\014roomTypeCode\030\005 \002(\005\"2\n\036VerificationVoic" +
+      "ePrintResponse\022\020\n\010vErrCode\030\001 \002(\0052\346\007\n\021Voi" +
+      "cePrintService\022T\n\rgetAllPhrases\022 .texasp" +
+      "oker.GetAllPhrasesRequest\032!.texaspoker.G" +
+      "etAllPhrasesResponse\022l\n\025createVoiceEnrol" +
+      "lment\022(.texaspoker.CreateVoiceEnrollment",
+      "Request\032).texaspoker.CreateVoiceEnrollme" +
+      "ntResponse\022E\n\010deRegist\022\033.texaspoker.DeRe" +
+      "gistRequest\032\034.texaspoker.DeRegistRespons" +
+      "e\022Q\n\014getOnePhrase\022\037.texaspoker.GetOnePhr" +
+      "aseRequest\032 .texaspoker.GetOnePhraseResp" +
+      "onse\022c\n\022receiveCurrentTime\022%.texaspoker." +
+      "ReceiveCurrentTimeRequest\032&.texaspoker.R" +
+      "eceiveCurrentTimeResponse\022N\n\013verifyVoice" +
+      "\022\036.texaspoker.VerifyVoiceRequest\032\037.texas" +
+      "poker.VerifyVoiceResponse\022T\n\rdeVerifyVoi",
+      "ce\022 .texaspoker.DeVerifyVoiceRequest\032!.t" +
+      "exaspoker.DeVerifyVoiceResponse\022N\n\013creat" +
+      "eGroup\022\036.texaspoker.CreateGroupRequest\032\037" +
+      ".texaspoker.CreateGroupResponse\022N\n\013delet" +
+      "eGroup\022\036.texaspoker.DeleteGroupRequest\032\037" +
+      ".texaspoker.DeleteGroupResponse\022W\n\016getVe" +
+      "rifyCount\022!.texaspoker.GetVerifyCountReq" +
+      "uest\032\".texaspoker.GetVerifyCountResponse" +
+      "\022o\n\026verificationVoicePrint\022).texaspoker." +
+      "VerificationVoicePrintRequest\032*.texaspok",
+      "er.VerificationVoicePrintResponseB7\n\025com" +
+      ".texaspoker.momentB\033TexasPokerVoicePrint" +
+      "Service\210\001\001"
     };
     com.google.protobuf.Descriptors.FileDescriptor.InternalDescriptorAssigner assigner =
         new com.google.protobuf.Descriptors.FileDescriptor.    InternalDescriptorAssigner() {
@@ -13262,7 +13613,7 @@ public final class TexasPokerVoicePrintService {
     internal_static_texaspoker_GetVerifyCountRequest_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_texaspoker_GetVerifyCountRequest_descriptor,
-        new java.lang.String[] { "Uuid", });
+        new java.lang.String[] { "Uuid", "CurrentTime", });
     internal_static_texaspoker_GetVerifyCountResponse_descriptor =
       getDescriptor().getMessageTypes().get(19);
     internal_static_texaspoker_GetVerifyCountResponse_fieldAccessorTable = new
