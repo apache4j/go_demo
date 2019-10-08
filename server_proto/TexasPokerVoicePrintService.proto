@@ -114,6 +114,7 @@ message DeVerifyVoiceResponse{
 //创建组
 message CreateGroupRequest{
 	required int64 roomId = 1;
+	optional GAME_ROOM_TYPE eGameRoomType = 2; //牌局类型
 }
 message CreateGroupResponse{
 	required int32 vErrCode = 1;
