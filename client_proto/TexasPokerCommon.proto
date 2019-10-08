@@ -465,7 +465,20 @@ enum ERROR_CODE_TYPE{
     ERROR_CODE_TYPE_FACEBOOK_NOT_SUPPORT = 162;             //此功能暂不支持facebook用户
     ERROR_CODE_TYPE_USER_VOICE_LIMIT = 163;                 //声纹限制
     ERROR_CODE_TYPE_USER_LOGIN_TOKEN_LIMIT = 164;           //登录设备异常 请联系管理员操作
-    ERROR_CODE_TYPE_USER_VOICE_NEED_OPEN = 165;                 //声纹未开启
+    ERROR_CODE_TYPE_USER_VOICE_NEED_OPEN = 165;             //声纹未开启
+    ERROR_CODE_TYPE_USER_VOICE_MISP = 166;                  //缺少参数
+    ERROR_CODE_TYPE_USER_VOICE_INCP = 167;                  //不正确的语言参数
+    ERROR_CODE_TYPE_USER_VOICE_INPP = 168;                  //短语不正确
+    ERROR_CODE_TYPE_USER_VOICE_DDNE = 169;                  //数据不存在
+    ERROR_CODE_TYPE_USER_VOICE_IFAD = 170;                  //格式错误的音频数据
+    ERROR_CODE_TYPE_USER_VOICE_SRNR = 171;                  //录音不符合要求
+    ERROR_CODE_TYPE_USER_VOICE_SSTQ = 172;                  //演讲者说话太安静
+    ERROR_CODE_TYPE_USER_VOICE_SSTL = 173;                  //演讲者说话太大声
+    ERROR_CODE_TYPE_USER_VOICE_NEHSD = 174;                 //未检测到足够的人类语音
+    ERROR_CODE_TYPE_USER_VOICE_STTF = 175;                  //文字对话失败(不是念的短语)
+    ERROR_CODE_TYPE_USER_VOICE_RWPU = 176;                  //以前使用过录音
+    ERROR_CODE_TYPE_USER_VOICE_UNFD = 177;                  //用户不存在
+
 
 
     ERROR_CODE_TYPE_MINI_GAME_INVALID_USER = 9001;          //非法用户
