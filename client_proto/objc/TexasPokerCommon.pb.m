@@ -233,6 +233,18 @@ BOOL ERROR_CODE_TYPEIsValidValue(ERROR_CODE_TYPE value) {
     case ERROR_CODE_TYPEErrorCodeTypeUserVoiceLimit:
     case ERROR_CODE_TYPEErrorCodeTypeUserLoginTokenLimit:
     case ERROR_CODE_TYPEErrorCodeTypeUserVoiceNeedOpen:
+    case ERROR_CODE_TYPEErrorCodeTypeUserVoiceMisp:
+    case ERROR_CODE_TYPEErrorCodeTypeUserVoiceIncp:
+    case ERROR_CODE_TYPEErrorCodeTypeUserVoiceInpp:
+    case ERROR_CODE_TYPEErrorCodeTypeUserVoiceDdne:
+    case ERROR_CODE_TYPEErrorCodeTypeUserVoiceIfad:
+    case ERROR_CODE_TYPEErrorCodeTypeUserVoiceSrnr:
+    case ERROR_CODE_TYPEErrorCodeTypeUserVoiceSstq:
+    case ERROR_CODE_TYPEErrorCodeTypeUserVoiceSstl:
+    case ERROR_CODE_TYPEErrorCodeTypeUserVoiceNehsd:
+    case ERROR_CODE_TYPEErrorCodeTypeUserVoiceSttf:
+    case ERROR_CODE_TYPEErrorCodeTypeUserVoiceRwpu:
+    case ERROR_CODE_TYPEErrorCodeTypeUserVoiceUnfd:
     case ERROR_CODE_TYPEErrorCodeTypeMiniGameInvalidUser:
     case ERROR_CODE_TYPEErrorCodeTypeMiniGameNoMoney:
     case ERROR_CODE_TYPEErrorCodeTypeMiniGameInvalidCmd:
