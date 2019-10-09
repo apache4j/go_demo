@@ -26,7 +26,7 @@ message CSSetVoice{
 };
 
 message SCSetVoiceRsp{
-    required int32 iErrCode=1;             // -1 超时失败  0 单次失败 1 单次成功 2 单词成功 3 整体流程成功 
+    required ERROR_CODE_TYPE iErrCode=1;
     optional string words = 2;             // 下一个单词 
 
 };
