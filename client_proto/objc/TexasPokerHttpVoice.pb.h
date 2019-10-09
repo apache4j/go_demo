@@ -313,14 +313,14 @@
 
 @interface SCSetVoiceRsp : PBGeneratedMessage {
 @private
-  BOOL hasIErrCode_:1;
   BOOL hasWords_:1;
-  SInt32 iErrCode;
+  BOOL hasIErrCode_:1;
   NSString* words;
+  ERROR_CODE_TYPE iErrCode;
 }
 - (BOOL) hasIErrCode;
 - (BOOL) hasWords;
-@property (readonly) SInt32 iErrCode;
+@property (readonly) ERROR_CODE_TYPE iErrCode;
 @property (readonly, strong) NSString* words;
 
 + (SCSetVoiceRsp*) defaultInstance;
@@ -359,8 +359,8 @@
 - (SCSetVoiceRspBuilder*) mergeFromCodedInputStream:(PBCodedInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
 
 - (BOOL) hasIErrCode;
-- (SInt32) iErrCode;
-- (SCSetVoiceRspBuilder*) setIErrCode:(SInt32) value;
+- (ERROR_CODE_TYPE) iErrCode;
+- (SCSetVoiceRspBuilder*) setIErrCode:(ERROR_CODE_TYPE) value;
 - (SCSetVoiceRspBuilder*) clearIErrCode;
 
 - (BOOL) hasWords;

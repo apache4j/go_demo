@@ -1864,21 +1864,13 @@ public final class TexasPokerHttpVoice {
       com.google.protobuf.MessageOrBuilder {
 
     /**
-     * <code>required int32 iErrCode = 1;</code>
-     *
-     * <pre>
-     * -1 超时失败  0 单次失败 1 单次成功 2 单词成功 3 整体流程成功 
-     * </pre>
+     * <code>required .texaspoker.ERROR_CODE_TYPE iErrCode = 1;</code>
      */
     boolean hasIErrCode();
     /**
-     * <code>required int32 iErrCode = 1;</code>
-     *
-     * <pre>
-     * -1 超时失败  0 单次失败 1 单次成功 2 单词成功 3 整体流程成功 
-     * </pre>
+     * <code>required .texaspoker.ERROR_CODE_TYPE iErrCode = 1;</code>
      */
-    int getIErrCode();
+    com.texaspoker.moment.TexasPokerCommon.ERROR_CODE_TYPE getIErrCode();
 
     /**
      * <code>optional string words = 2;</code>
@@ -1959,8 +1951,14 @@ public final class TexasPokerHttpVoice {
               break;
             }
             case 8: {
-              bitField0_ |= 0x00000001;
-              iErrCode_ = input.readInt32();
+              int rawValue = input.readEnum();
+              com.texaspoker.moment.TexasPokerCommon.ERROR_CODE_TYPE value = com.texaspoker.moment.TexasPokerCommon.ERROR_CODE_TYPE.valueOf(rawValue);
+              if (value == null) {
+                unknownFields.mergeVarintField(1, rawValue);
+              } else {
+                bitField0_ |= 0x00000001;
+                iErrCode_ = value;
+              }
               break;
             }
             case 18: {
@@ -2010,25 +2008,17 @@ public final class TexasPokerHttpVoice {
 
     private int bitField0_;
     public static final int IERRCODE_FIELD_NUMBER = 1;
-    private int iErrCode_;
+    private com.texaspoker.moment.TexasPokerCommon.ERROR_CODE_TYPE iErrCode_;
     /**
-     * <code>required int32 iErrCode = 1;</code>
-     *
-     * <pre>
-     * -1 超时失败  0 单次失败 1 单次成功 2 单词成功 3 整体流程成功 
-     * </pre>
+     * <code>required .texaspoker.ERROR_CODE_TYPE iErrCode = 1;</code>
      */
     public boolean hasIErrCode() {
       return ((bitField0_ & 0x00000001) == 0x00000001);
     }
     /**
-     * <code>required int32 iErrCode = 1;</code>
-     *
-     * <pre>
-     * -1 超时失败  0 单次失败 1 单次成功 2 单词成功 3 整体流程成功 
-     * </pre>
+     * <code>required .texaspoker.ERROR_CODE_TYPE iErrCode = 1;</code>
      */
-    public int getIErrCode() {
+    public com.texaspoker.moment.TexasPokerCommon.ERROR_CODE_TYPE getIErrCode() {
       return iErrCode_;
     }
 
@@ -2087,7 +2077,7 @@ public final class TexasPokerHttpVoice {
     }
 
     private void initFields() {
-      iErrCode_ = 0;
+      iErrCode_ = com.texaspoker.moment.TexasPokerCommon.ERROR_CODE_TYPE.ERROR_CODE_TYPE_SUCCESS;
       words_ = "";
     }
     private byte memoizedIsInitialized = -1;
@@ -2108,7 +2098,7 @@ public final class TexasPokerHttpVoice {
                         throws java.io.IOException {
       getSerializedSize();
       if (((bitField0_ & 0x00000001) == 0x00000001)) {
-        output.writeInt32(1, iErrCode_);
+        output.writeEnum(1, iErrCode_.getNumber());
       }
       if (((bitField0_ & 0x00000002) == 0x00000002)) {
         output.writeBytes(2, getWordsBytes());
@@ -2124,7 +2114,7 @@ public final class TexasPokerHttpVoice {
       size = 0;
       if (((bitField0_ & 0x00000001) == 0x00000001)) {
         size += com.google.protobuf.CodedOutputStream
-          .computeInt32Size(1, iErrCode_);
+          .computeEnumSize(1, iErrCode_.getNumber());
       }
       if (((bitField0_ & 0x00000002) == 0x00000002)) {
         size += com.google.protobuf.CodedOutputStream
@@ -2247,7 +2237,7 @@ public final class TexasPokerHttpVoice {
 
       public Builder clear() {
         super.clear();
-        iErrCode_ = 0;
+        iErrCode_ = com.texaspoker.moment.TexasPokerCommon.ERROR_CODE_TYPE.ERROR_CODE_TYPE_SUCCESS;
         bitField0_ = (bitField0_ & ~0x00000001);
         words_ = "";
         bitField0_ = (bitField0_ & ~0x00000002);
@@ -2342,50 +2332,37 @@ public final class TexasPokerHttpVoice {
       }
       private int bitField0_;
 
-      private int iErrCode_ ;
+      private com.texaspoker.moment.TexasPokerCommon.ERROR_CODE_TYPE iErrCode_ = com.texaspoker.moment.TexasPokerCommon.ERROR_CODE_TYPE.ERROR_CODE_TYPE_SUCCESS;
       /**
-       * <code>required int32 iErrCode = 1;</code>
-       *
-       * <pre>
-       * -1 超时失败  0 单次失败 1 单次成功 2 单词成功 3 整体流程成功 
-       * </pre>
+       * <code>required .texaspoker.ERROR_CODE_TYPE iErrCode = 1;</code>
        */
       public boolean hasIErrCode() {
         return ((bitField0_ & 0x00000001) == 0x00000001);
       }
       /**
-       * <code>required int32 iErrCode = 1;</code>
-       *
-       * <pre>
-       * -1 超时失败  0 单次失败 1 单次成功 2 单词成功 3 整体流程成功 
-       * </pre>
+       * <code>required .texaspoker.ERROR_CODE_TYPE iErrCode = 1;</code>
        */
-      public int getIErrCode() {
+      public com.texaspoker.moment.TexasPokerCommon.ERROR_CODE_TYPE getIErrCode() {
         return iErrCode_;
       }
       /**
-       * <code>required int32 iErrCode = 1;</code>
-       *
-       * <pre>
-       * -1 超时失败  0 单次失败 1 单次成功 2 单词成功 3 整体流程成功 
-       * </pre>
+       * <code>required .texaspoker.ERROR_CODE_TYPE iErrCode = 1;</code>
        */
-      public Builder setIErrCode(int value) {
+      public Builder setIErrCode(com.texaspoker.moment.TexasPokerCommon.ERROR_CODE_TYPE value) {
+        if (value == null) {
+          throw new NullPointerException();
+        }
         bitField0_ |= 0x00000001;
         iErrCode_ = value;
         onChanged();
         return this;
       }
       /**
-       * <code>required int32 iErrCode = 1;</code>
-       *
-       * <pre>
-       * -1 超时失败  0 单次失败 1 单次成功 2 单词成功 3 整体流程成功 
-       * </pre>
+       * <code>required .texaspoker.ERROR_CODE_TYPE iErrCode = 1;</code>
        */
       public Builder clearIErrCode() {
         bitField0_ = (bitField0_ & ~0x00000001);
-        iErrCode_ = 0;
+        iErrCode_ = com.texaspoker.moment.TexasPokerCommon.ERROR_CODE_TYPE.ERROR_CODE_TYPE_SUCCESS;
         onChanged();
         return this;
       }
@@ -5916,20 +5893,21 @@ public final class TexasPokerHttpVoice {
       "oiceRsp\022-\n\010eErrCode\030\001 \002(\0162\033.texaspoker.E" +
       "RROR_CODE_TYPE\022\016\n\006vWords\030\002 \003(\t\"<\n\nCSSetV" +
       "oice\022\014\n\004uuid\030\001 \002(\003\022\021\n\tvoiceData\030\002 \001(\014\022\r\n" +
-      "\005sWord\030\003 \001(\t\"0\n\rSCSetVoiceRsp\022\020\n\010iErrCod" +
-      "e\030\001 \002(\005\022\r\n\005words\030\002 \001(\t\"%\n\025CSCancelRegist" +
-      "erVoice\022\014\n\004uuid\030\001 \002(\003\"I\n\030SCCancelRegiste",
-      "rVoiceRsp\022-\n\010eErrCode\030\001 \002(\0162\033.texaspoker" +
-      ".ERROR_CODE_TYPE\"\202\001\n\rCSUploadVoice\022\014\n\004uu" +
-      "id\030\001 \002(\003\022\016\n\006phrase\030\002 \001(\t\022\014\n\004file\030\003 \001(\014\022\023" +
-      "\n\013currentTime\030\004 \001(\003\022\020\n\010leagueid\030\005 \001(\003\022\016\n" +
-      "\006clubid\030\006 \001(\003\022\016\n\006roomid\030\007 \001(\003\"O\n\020SCUploa" +
-      "dVoiceRsp\022-\n\010eErrCode\030\001 \002(\0162\033.texaspoker" +
-      ".ERROR_CODE_TYPE\022\014\n\004iNum\030\002 \001(\005\"#\n\023CSCanc" +
-      "elUploadVoice\022\014\n\004uuid\030\001 \002(\003\"G\n\026SCCancelU" +
-      "ploadVoiceRsp\022-\n\010eErrCode\030\001 \002(\0162\033.texasp" +
-      "oker.ERROR_CODE_TYPEB,\n\025com.texaspoker.m",
-      "omentB\023TexasPokerHttpVoice"
+      "\005sWord\030\003 \001(\t\"M\n\rSCSetVoiceRsp\022-\n\010iErrCod" +
+      "e\030\001 \002(\0162\033.texaspoker.ERROR_CODE_TYPE\022\r\n\005" +
+      "words\030\002 \001(\t\"%\n\025CSCancelRegisterVoice\022\014\n\004",
+      "uuid\030\001 \002(\003\"I\n\030SCCancelRegisterVoiceRsp\022-" +
+      "\n\010eErrCode\030\001 \002(\0162\033.texaspoker.ERROR_CODE" +
+      "_TYPE\"\202\001\n\rCSUploadVoice\022\014\n\004uuid\030\001 \002(\003\022\016\n" +
+      "\006phrase\030\002 \001(\t\022\014\n\004file\030\003 \001(\014\022\023\n\013currentTi" +
+      "me\030\004 \001(\003\022\020\n\010leagueid\030\005 \001(\003\022\016\n\006clubid\030\006 \001" +
+      "(\003\022\016\n\006roomid\030\007 \001(\003\"O\n\020SCUploadVoiceRsp\022-" +
+      "\n\010eErrCode\030\001 \002(\0162\033.texaspoker.ERROR_CODE" +
+      "_TYPE\022\014\n\004iNum\030\002 \001(\005\"#\n\023CSCancelUploadVoi" +
+      "ce\022\014\n\004uuid\030\001 \002(\003\"G\n\026SCCancelUploadVoiceR" +
+      "sp\022-\n\010eErrCode\030\001 \002(\0162\033.texaspoker.ERROR_",
+      "CODE_TYPEB,\n\025com.texaspoker.momentB\023Texa" +
+      "sPokerHttpVoice"
     };
     com.google.protobuf.Descriptors.FileDescriptor.InternalDescriptorAssigner assigner =
         new com.google.protobuf.Descriptors.FileDescriptor.    InternalDescriptorAssigner() {

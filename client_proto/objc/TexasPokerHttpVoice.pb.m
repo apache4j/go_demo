@@ -834,7 +834,7 @@ static CSSetVoice* defaultCSSetVoiceInstance = nil;
 @end
 
 @interface SCSetVoiceRsp ()
-@property SInt32 iErrCode;
+@property ERROR_CODE_TYPE iErrCode;
 @property (strong) NSString* words;
 @end
 
@@ -856,7 +856,7 @@ static CSSetVoice* defaultCSSetVoiceInstance = nil;
 @synthesize words;
 - (id) init {
   if ((self = [super init])) {
-    self.iErrCode = 0;
+    self.iErrCode = ERROR_CODE_TYPEErrorCodeTypeSuccess;
     self.words = @"";
   }
   return self;
@@ -881,7 +881,7 @@ static SCSetVoiceRsp* defaultSCSetVoiceRspInstance = nil;
 }
 - (void) writeToCodedOutputStream:(PBCodedOutputStream*) output {
   if (self.hasIErrCode) {
-    [output writeInt32:1 value:self.iErrCode];
+    [output writeEnum:1 value:self.iErrCode];
   }
   if (self.hasWords) {
     [output writeString:2 value:self.words];
@@ -896,7 +896,7 @@ static SCSetVoiceRsp* defaultSCSetVoiceRspInstance = nil;
 
   size_ = 0;
   if (self.hasIErrCode) {
-    size_ += computeInt32Size(1, self.iErrCode);
+    size_ += computeEnumSize(1, self.iErrCode);
   }
   if (self.hasWords) {
     size_ += computeStringSize(2, self.words);
@@ -937,7 +937,7 @@ static SCSetVoiceRsp* defaultSCSetVoiceRspInstance = nil;
 }
 - (void) writeDescriptionTo:(NSMutableString*) output withIndent:(NSString*) indent {
   if (self.hasIErrCode) {
-    [output appendFormat:@"%@%@: %@\n", indent, @"iErrCode", [NSNumber numberWithInteger:self.iErrCode]];
+    [output appendFormat:@"%@%@: %d\n", indent, @"iErrCode", self.iErrCode];
   }
   if (self.hasWords) {
     [output appendFormat:@"%@%@: %@\n", indent, @"words", self.words];
@@ -962,7 +962,7 @@ static SCSetVoiceRsp* defaultSCSetVoiceRspInstance = nil;
 - (NSUInteger) hash {
   __block NSUInteger hashCode = 7;
   if (self.hasIErrCode) {
-    hashCode = hashCode * 31 + [[NSNumber numberWithInteger:self.iErrCode] hash];
+    hashCode = hashCode * 31 + self.iErrCode;
   }
   if (self.hasWords) {
     hashCode = hashCode * 31 + [self.words hash];
@@ -1038,7 +1038,12 @@ static SCSetVoiceRsp* defaultSCSetVoiceRspInstance = nil;
         break;
       }
       case 8: {
-        [self setIErrCode:[input readInt32]];
+        ERROR_CODE_TYPE value = (ERROR_CODE_TYPE)[input readEnum];
+        if (ERROR_CODE_TYPEIsValidValue(value)) {
+          [self setIErrCode:value];
+        } else {
+          [unknownFields mergeVarintField:1 value:value];
+        }
         break;
       }
       case 18: {
@@ -1051,17 +1056,17 @@ static SCSetVoiceRsp* defaultSCSetVoiceRspInstance = nil;
 - (BOOL) hasIErrCode {
   return result.hasIErrCode;
 }
-- (SInt32) iErrCode {
+- (ERROR_CODE_TYPE) iErrCode {
   return result.iErrCode;
 }
-- (SCSetVoiceRspBuilder*) setIErrCode:(SInt32) value {
+- (SCSetVoiceRspBuilder*) setIErrCode:(ERROR_CODE_TYPE) value {
   result.hasIErrCode = YES;
   result.iErrCode = value;
   return self;
 }
 - (SCSetVoiceRspBuilder*) clearIErrCode {
   result.hasIErrCode = NO;
-  result.iErrCode = 0;
+  result.iErrCode = ERROR_CODE_TYPEErrorCodeTypeSuccess;
   return self;
 }
 - (BOOL) hasWords {
